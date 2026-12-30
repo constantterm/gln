@@ -16,17 +16,52 @@ One exit from this directory is [OpenSubgroupRank](OpenSubgroupRank.lean), impor
 
 [UniformWeights/OpenSubgroupRank](OpenSubgroupRank.lean) → [WeightCriterion/AffineCocycle](../../../ProPGrothendieckConjecture/SurfaceGroupActions/WeightCriterion/AffineCocycle.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OpenSubgroupRank.lean](OpenSubgroupRank.lean#L209) at line 209
+## Statement of `conjCyc_iff_mem_procyclicConjugateUnion`
 
-~~~lean
-theorem riemannHurwitzSurfaceGroup_holds : riemannHurwitzSurfaceGroup p := by
-~~~
+In this directory, [UniformWeights.OpenStabiliser](OpenStabiliser.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeightOrthogonality.lean](WeightOrthogonality.lean#L197) at line 197
+- $\lbrace c \thinspace x : F \rbrace$
 
-~~~lean
-theorem u0_h2_iso : WeightsOrthogonalOfSumNeOne p := by
-~~~
+- $( \mathsf{hx} : \mathsf{MaxCyc} \thinspace x )$
+
+Here $\mathbf{N1}$ denotes `procyclicConjugateUnion`.
+
+The conclusion is
+
+$$
+\mathsf{ConjCyc} \thinspace c \thinspace x \leftrightarrow x \in \mathbf{N1} \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conjCyc_iff_mem_procyclicConjugateUnion
+    {c x : F}
+    (hx : MaxCyc x) :
+    ConjCyc c x ↔ x ∈ procyclicConjugateUnion c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProcyclicUnder<br/>Automorphisms"]
+    m1["OpenStabiliser"]
+    m2["ProcyclicSubgroups"]
+    m3["ProcyclicClassStabiliser"]
+    m4["Finiteness"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[UniformWeights.ProcyclicUnderAutomorphisms](ProcyclicUnderAutomorphisms.lean) · [UniformWeights.OpenStabiliser](OpenStabiliser.lean) · [CuspGroups.ProcyclicSubgroups](../../PuncturedSurfaceWeights/CuspGroups/ProcyclicSubgroups.lean) · [VertexCurves.ProcyclicClassStabiliser](../../NodalCurves/VertexCurves/ProcyclicClassStabiliser.lean) · [StableClasses.Finiteness](../../ClosedSurfaceGroups/StableClasses/Finiteness.lean)
 
 ## Files here
 
@@ -79,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProPGrothendieckConjecture | 13 | [UniformWeights/ConjugationCosetSums](ConjugationCosetSums.lean) → [WeightCriterion/AffineCocycle](../../../ProPGrothendieckConjecture/SurfaceGroupActions/WeightCriterion/AffineCocycle.lean) |
 | ClosedSurfaceGroups | 12 | [UniformWeights/FormMultiplier](FormMultiplier.lean) → [Assembly/OpenSubgroups](../../ClosedSurfaceGroups/Assembly/OpenSubgroups.lean) |
 | PuncturedSurfaceWeights | 10 | [UniformWeights/GaloisInvarianceOfWeight](GaloisInvarianceOfWeight.lean) → [WeightOfLifts/Main](../../PuncturedSurfaceWeights/WeightOfLifts/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

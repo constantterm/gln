@@ -16,17 +16,53 @@ One exit from this directory is [CrossingNumber](CrossingNumber.lean), imported 
 
 [Examples/CrossingNumber](CrossingNumber.lean) → [Line/Nonvanishing](../FormsAtInfinity/CuspFormClass/Line/Nonvanishing.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [CrossingNumber.lean](CrossingNumber.lean#L33) at line 33
+## Statement of `not_thick`
 
-~~~lean
-theorem closed (three : 3 ≤ frank n) {S₀ α} {f : RamanujanBound.Cusp.GA (frank n) (Fld n) → ℂ} (form : Grand.Cusp.IsForm S₀ α f) (ne : f ≠ 0) :
-~~~
+In this directory, [Examples.JointSmallness](JointSmallness.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JointSmallness.lean](JointSmallness.lean#L45) at line 45
+- $\lbrace S : \mathsf{Square} \thinspace L \thinspace n \rbrace$
 
-~~~lean
-theorem joint {P : Type} [Fintype P] [DecidableEq P] {q : P → ℕ} [∀ p, Fact (q p).Prime] (ι : ∀ p, Fld n →+* ℚ_[q p]) (inj : q.Injective)
-~~~
+- $( h : \mathsf{NoContact} \thinspace S )$
+
+- $( A \thinspace \theta \thinspace D )$
+
+The conclusion is
+
+$$
+S . \mathsf{length} \thinspace A \thinspace \theta \thinspace D = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem not_thick
+    {S : Square L n}
+    (h : NoContact S)
+    (A θ D) :
+    S.length A θ D = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["JointSmallness"]
+    m2["SideConditions"]
+    m3["Cells"]
+    m4["EnoughThetaFunctions"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ShtukaSquare.Main](../ShtukaSquare/Main.lean) · [Examples.JointSmallness](JointSmallness.lean) · [ModuleRanks.SideConditions](../ShtukaSquare/ModuleRanks/SideConditions.lean) · [ModuleRanks.Cells](../ShtukaSquare/ModuleRanks/Cells.lean) · [Polytopes.EnoughThetaFunctions](../MainTheorem/Robustness/Polytopes/EnoughThetaFunctions.lean)
 
 ## Files here
 
@@ -61,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FormsAtInfinity | 1 | [Examples/CrossingNumber](CrossingNumber.lean) → [Line/Nonvanishing](../FormsAtInfinity/CuspFormClass/Line/Nonvanishing.lean) |
 | SheafTests | 1 | [Examples/StructureSheaf](StructureSheaf.lean) → [TotalSpace/StructureSheafComplete](../SheafTests/TotalSpace/StructureSheafComplete.lean) |
 | ShtukaSquare | 1 | [Examples/JointSmallness](JointSmallness.lean) → [ModuleRanks/SideConditions](../ShtukaSquare/ModuleRanks/SideConditions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

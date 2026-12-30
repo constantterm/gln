@@ -16,11 +16,52 @@ One exit from this directory is [Defs](Defs.lean), imported by [SenOperatorWeigh
 
 [ThickLeaves/Defs](Defs.lean) → [EulerOperator/LeafForms](../SenOperatorWeights/EulerOperator/LeafForms.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L10) at line 10
+## Statement of `pointForm_succ_single_atEveryPrime`
 
-~~~lean
-structure DatAtEveryPrime where
-~~~
+In a related module on the import path, [EulerOperator.LeafForms](../SenOperatorWeights/EulerOperator/LeafForms.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( i : \mathsf{Fin} \thinspace m )$
+
+- $( l : \mathsf{Fin} \thinspace M . h )$
+
+The conclusion is
+
+$$
+M . \mathsf{bt} \thinspace G \thinspace c \thinspace b \thinspace i . \mathsf{succ} \thinspace ( \mathsf{Pi} . \mathsf{single} \thinspace l \thinspace 1 ) = G . \mathsf{io} \thinspace ( b \thinspace i \thinspace l )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pointForm_succ_single_atEveryPrime
+    (i : Fin m)
+    (l : Fin M.h) :
+    M.bt G c b i.succ (Pi.single l 1) = G.io (b i l)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AtEveryPrime.AbsoluteGrothendieck<br/>Conjecture.ThickLeaves.Defs"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>SenOperatorWeights.EulerOperator.LeafForms"]
+    m2["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.ThickLeaves.Defs"]
+    m3["SplittingStatements"]
+    m4["LeafRestrictionValues"]
+    m5["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>SenOperatorWeights.EulerOperator.LeafForms"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m5 --> m1
+```
+
+[ThickLeaves.Defs](Defs.lean) · [EulerOperator.LeafForms](../SenOperatorWeights/EulerOperator/LeafForms.lean) · [ThickLeaves.Defs](../../../AbsoluteGrothendieckConjecture/ThickLeaves/Defs.lean) · [ClosedGroupsModuloCusps.SplittingStatements](../ClosedGroupsModuloCusps/SplittingStatements.lean) · [EulerOperator.LeafRestrictionValues](../SenOperatorWeights/EulerOperator/LeafRestrictionValues.lean) · [EulerOperator.LeafForms](../../../AbsoluteGrothendieckConjecture/SenOperatorWeights/EulerOperator/LeafForms.lean)
 
 ## Files here
 
@@ -47,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedGroupsModuloCusps | 2 | [ThickLeaves/Defs](Defs.lean) → [ClosedGroupsModuloCusps/SplittingStatements](../ClosedGroupsModuloCusps/SplittingStatements.lean) |
 | LeafConnection | 2 | [ThickLeaves/Defs](Defs.lean) → [FormCompletion/QuotientSections](../LeafConnection/FormCompletion/QuotientSections.lean) |
 | SenOperatorWeights | 2 | [ThickLeaves/Defs](Defs.lean) → [EulerOperator/LeafForms](../SenOperatorWeights/EulerOperator/LeafForms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

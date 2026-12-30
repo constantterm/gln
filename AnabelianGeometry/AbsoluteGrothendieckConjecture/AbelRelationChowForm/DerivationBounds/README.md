@@ -16,17 +16,46 @@ One exit from this directory is [KummerStep](KummerStep.lean), imported by [Abel
 
 [DerivationBounds/KummerStep](KummerStep.lean) → [DerivationBoundReduction/Main](../DerivationBoundReduction/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [KummerStep.lean](KummerStep.lean#L12) at line 12
+## Statement of `x2_phi_zero`
 
-~~~lean
-theorem norm_logDerivation_le_kummer_step (hC : InC p) (hG : GaussFieldCocycleHypotheses p) (hDU : DerivationAgreementNormBound p) (N k : ℕ) {g h : ℕ} (G : GaussField₂ p g)
-~~~
+In this directory, [DerivationBounds.FlowHomomorphism](FlowHomomorphism.lean#L24) gives the following theorem. Section variables and instances remain in scope.
 
-From [SimpleExtension.lean](SimpleExtension.lean#L27) at line 27
+Here $\mathbf{N1}$ denotes `x2_phi`.
 
-~~~lean
-theorem norm_derivation_le_simple_extension {CC : Type} [NontriviallyNormedField CC] [IsUltrametricDist CC] [CompleteSpace CC]
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace D \thinspace t \thinspace 0 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem x2_phi_zero :
+    x2_phi D t 0 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FlowSeries"]
+    m1["FlowHomomorphism"]
+    m2["SymmetricFunctionBounds"]
+    m3["SimpleExtension"]
+    m4["MinimalPolynomialBounds"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[DerivationBounds.FlowSeries](FlowSeries.lean) · [DerivationBounds.FlowHomomorphism](FlowHomomorphism.lean) · [DerivationBounds.SymmetricFunctionBounds](SymmetricFunctionBounds.lean) · [DerivationBounds.SimpleExtension](SimpleExtension.lean) · [DerivationBounds.MinimalPolynomialBounds](MinimalPolynomialBounds.lean)
 
 ## Files here
 
@@ -68,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 2 | [DerivationBounds/KummerStep](KummerStep.lean) → [DerivationBounds/KummerStep](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/AbelRelationChowForm/DerivationBounds/KummerStep.lean) |
 | DerivationBoundReduction | 2 | [DerivationBounds/KummerStep](KummerStep.lean) → [DerivationBoundReduction/Main](../DerivationBoundReduction/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

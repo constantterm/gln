@@ -16,17 +16,45 @@ One exit from this directory is [MayerVietorisBound](MayerVietorisBound.lean), i
 
 [MayerVietoris/MayerVietorisBound](MayerVietorisBound.lean) → [Degeneration/MayerVietoris](../MayerVietoris.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MayerVietorisBound.lean](MayerVietorisBound.lean#L207) at line 207
+## Statement of `exists_coset`
 
-~~~lean
-theorem exists_primitive_of_not_isBridge {e : S.E} (he : ¬ IsBridge (ends S U) (coset U _ e 1)) :
-~~~
+In this directory, [MayerVietoris.CoveringGraph](CoveringGraph.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Potentials.lean](Potentials.lean#L161) at line 161
+- $( c : \mathsf{cusps} \thinspace U \thinspace D \thinspace I )$
 
-~~~lean
-theorem trace_graphClasses
-~~~
+The conclusion is
+
+$$
+\exists b \thinspace x , c = \mathsf{coset} \thinspace U \thinspace I \thinspace b \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_coset
+    (c : cusps U D I) :
+    ∃ b x, c = coset U I b x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Classes"]
+    m1["CoveringGraph"]
+    m2["Graphs"]
+    m3["Potentials"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[MayerVietoris.Classes](Classes.lean) · [MayerVietoris.CoveringGraph](CoveringGraph.lean) · [MayerVietoris.Graphs](Graphs.lean) · [MayerVietoris.Potentials](Potentials.lean)
 
 ## Files here
 
@@ -55,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MayerVietoris.lean | 1 | [MayerVietoris/MayerVietorisBound](MayerVietorisBound.lean) → [Degeneration/MayerVietoris](../MayerVietoris.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

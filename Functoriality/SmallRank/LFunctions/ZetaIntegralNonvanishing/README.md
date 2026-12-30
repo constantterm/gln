@@ -16,17 +16,52 @@ One exit from this directory is [PeterWeylAveraging](PeterWeylAveraging.lean), i
 
 [ZetaIntegralNonvanishing/PeterWeylAveraging](PeterWeylAveraging.lean) → [LocalComponents/IsotypicModules](../../AutomorphicForms/LocalComponents/IsotypicModules.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PeterWeylAveraging.lean](PeterWeylAveraging.lean#L183) at line 183
+## Statement of `sec_psi`
 
-~~~lean
-theorem exists_level_of_mem_nhds_KR : ∀ U ∈ 𝓝 (1 : SemilocalMaximalCompact₂ (F := F) S0 n), ∃ m : ℕ, ∀ k : SemilocalMaximalCompact₂ S0 n, k.1.1 = 1 →
-~~~
+In this directory, [ZetaIntegralNonvanishing.FinitenessAndLevel](FinitenessAndLevel.lean#L211) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OpenCell.lean](OpenCell.lean#L104) at line 104
+- $( h : \mathsf{Sec} \thinspace C \thinspace M \thinspace \rho \thinspace \mathsf{false} \thinspace f )$
 
-~~~lean
-theorem cut_cont {κ : Matrix (Fin n) (Fin n) R → ℂ} (hκ : Continuous κ) (hs : HasCompactSupport κ)
-~~~
+- $( x )$
+
+The conclusion is
+
+$$
+\exists \varphi \in \rho , \mathsf{Psi} \thinspace f \thinspace x = \mathsf{ex} \thinspace \varphi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sec_psi
+    (h : Sec C M ρ false f)
+    (x) :
+    ∃ φ ∈ ρ, Psi f x = ex φ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PeterWeylAveraging"]
+    m1["FinitenessAndLevel"]
+    m2["SymplecticIsomorphism"]
+    m3["WhittakerDecay"]
+    m4["GenuineFunction"]
+    m5["DualWhittakerModels"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ZetaIntegralNonvanishing.PeterWeylAveraging](PeterWeylAveraging.lean) · [ZetaIntegralNonvanishing.FinitenessAndLevel](FinitenessAndLevel.lean) · [ZetaIntegralNonvanishing.SymplecticIsomorphism](SymplecticIsomorphism.lean) · [GenuineSections.WhittakerDecay](../../AutomorphicForms/GenuineSections/WhittakerDecay.lean) · [ZetaIntegralNonvanishing.GenuineFunction](GenuineFunction.lean) · [GenuineSections.DualWhittakerModels](../../AutomorphicForms/GenuineSections/DualWhittakerModels.lean)
 
 ## Files here
 
@@ -65,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinConjecture | 1 | [ZetaIntegralNonvanishing/OpenCell](OpenCell.lean) → [FunctionalCalculus/HeckeAdjointKey](../../../../ArtinConjecture/GaloisFields/HeckeAlgebras/FunctionalCalculus/HeckeAdjointKey.lean) |
 | Assembly | 1 | [ZetaIntegralNonvanishing/Main](Main.lean) → [SymplecticTransfer/ReducedHypotheses](../../Assembly/SymplecticTransfer/ReducedHypotheses.lean) |
 | HarmonicAnalysis | 1 | [ZetaIntegralNonvanishing/OpenCell](OpenCell.lean) → [WeilRepresentation/MetaplecticExistence](../../HarmonicAnalysis/WeilRepresentation/MetaplecticExistence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

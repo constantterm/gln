@@ -16,17 +16,49 @@ One exit from this directory is [ClassFromTower](ClassFromTower.lean), imported 
 
 [TowerClasses/ClassFromTower](ClassFromTower.lean) → [Towers/TowerExistence](../Towers/TowerExistence.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ClassFromTower.lean](ClassFromTower.lean#L92) at line 92
+## Statement of `cl_m0`
 
-~~~lean
-theorem visibleClassFromTower_holds₈ (hI : In p) : CrossedTowerAuxiliary.VisibleClassFromTower p := by
-~~~
+In this directory, [TowerClasses.UltrafilterLimits](UltrafilterLimits.lean#L80) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClassesAtPoint.lean](ClassesAtPoint.lean#L165) at line 165
+- $( x : \Phi . I \thinspace 0 )$
 
-~~~lean
-theorem cl_B0 (hI : In p) (hD : WeightZeroOneDecomposition p) : AncestorLimitsBaseLevel p := by
-~~~
+The conclusion is
+
+$$
+\Phi . m \thinspace 0 \thinspace x = ( \Phi . z \thinspace 0 ) . m \thinspace ( \Phi . \mathsf{x0} \thinspace x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cl_m0
+    (x : Φ.I 0) :
+    Φ.m 0 x = (Φ.z 0).m (Φ.x0 x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["UltrafilterLimits"]
+    m2["Statements"]
+    m3["Part02"]
+    m4["ClassesAtPoint"]
+    m5["TransportChains"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CompleteCurveTowers.Defs](../../../NonsplitCompleteCurves/CrossedProductTowers/CompleteCurveTowers/Defs.lean) · [TowerClasses.UltrafilterLimits](UltrafilterLimits.lean) · [Classes.Statements](../Classes/Statements.lean) · [Notation.Part02](../Notation/Part02.lean) · [TowerClasses.ClassesAtPoint](ClassesAtPoint.lean) · [TowerClasses.TransportChains](TransportChains.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Tower | 5 | [TowerClasses/ClassesAtPoint](ClassesAtPoint.lean) → [Tower/Main](../Tower/Main.lean) |
 | LimitForm | 2 | [TowerClasses/ClassesAtPoint](ClassesAtPoint.lean) → [LimitForm/ConjugatePoints](../LimitForm/ConjugatePoints.lean) |
 | Stabilisers | 1 | [TowerClasses/EtaLowerBound](EtaLowerBound.lean) → [Stabilisers/ProcyclicStabiliser](../Stabilisers/ProcyclicStabiliser.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

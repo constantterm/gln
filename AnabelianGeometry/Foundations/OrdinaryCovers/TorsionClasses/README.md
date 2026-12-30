@@ -16,17 +16,51 @@ One exit from this directory is [InvariantRepresentatives](InvariantRepresentati
 
 [TorsionClasses/InvariantRepresentatives](InvariantRepresentatives.lean) → [PicardTorsionFiniteField/Main](../../Curves/Curves/PicardTorsionFiniteField/Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InvariantRepresentatives.lean](InvariantRepresentatives.lean#L25) at line 25
+## Statement of `pos_coprime_of_mul_coprime`
 
-~~~lean
-theorem classesInvariantUnderSomePower_holds : PadicSections.K.TorsionClassesInvariantUnderSomePower := by
-~~~
+In this directory, [TorsionClasses.MultiplicityCount](MultiplicityCount.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GeometricSum.lean](GeometricSum.lean#L24) at line 24
+- $\lbrace a \thinspace b \thinspace p : \mathbb{N} \rbrace$
 
-~~~lean
-theorem padicGeomSumNormNearOne_holds : PadicSections.K.PadicGeomSumNormNearOne := by
-~~~
+- $( \mathsf{hN} : 1 \le a \cdot b )$
+
+- $( \mathsf{hcop} : ( a \cdot b ) . \mathsf{Coprime} \thinspace p )$
+
+The conclusion is
+
+$$
+1 \le a \land a . \mathsf{Coprime} \thinspace p \land 1 \le b \land b . \mathsf{Coprime} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pos_coprime_of_mul_coprime
+    {a b p : ℕ}
+    (hN : 1 ≤ a * b)
+    (hcop : (a * b).Coprime p) :
+    1 ≤ a ∧ a.Coprime p ∧ 1 ≤ b ∧ b.Coprime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TorsionInjection"]
+    m1["MultiplicityCount"]
+    m2["Statement"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[HyperellipticPicardDivisibility.TorsionInjection](../../Curves/Curves/HyperellipticPicardDivisibility/TorsionInjection.lean) · [TorsionClasses.MultiplicityCount](MultiplicityCount.lean) · [PicardTorsionFiniteField.Statement](../../Curves/Curves/PicardTorsionFiniteField/Statement.lean) · [PicardTorsionFiniteField.Main](../../Curves/Curves/PicardTorsionFiniteField/Main.lean)
 
 ## Files here
 
@@ -54,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Curves | 4 | [TorsionClasses/GeometricSum](GeometricSum.lean) → [PicardTorsionFiniteField/Main](../../Curves/Curves/PicardTorsionFiniteField/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

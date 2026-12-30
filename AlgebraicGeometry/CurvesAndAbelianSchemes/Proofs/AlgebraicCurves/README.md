@@ -16,17 +16,47 @@ One exit from this directory is [ResidueTheorem](ResidueTheorem.lean), imported 
 
 [AlgebraicCurves/ResidueTheorem](ResidueTheorem.lean) → [RiemannRoch/AlgebraicallyClosed](../../Theorems/Curves/RiemannRoch/AlgebraicallyClosed.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ResidueTheorem.lean](ResidueTheorem.lean#L8106) at line 8106
+## Statement of `_root_.AlgebraicCurve.Place.exists_mem_poleSubmodule`
 
-~~~lean
-theorem solution
-~~~
+In this directory, [AlgebraicCurves.ResidueTheoremRationalFunctions](ResidueTheoremRationalFunctions.lean#L4340) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ResidueTheoremRationalFunctions.lean](ResidueTheoremRationalFunctions.lean#L13164) at line 13164
+- $( f : F )$
 
-~~~lean
-theorem solution
-~~~
+The conclusion is
+
+$$
+\exists n , f \in v . \mathsf{poleSubmodule} \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem _root_.AlgebraicCurve.Place.exists_mem_poleSubmodule
+    (f : F) :
+    ∃ n, f ∈ v.poleSubmodule n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdelicIndex"]
+    m1["ResidueTheorem<br/>RationalFunctions"]
+    m2["CanonicalDivisor"]
+    m3["DivisorClassGroup"]
+    m4["ResidueTheorem"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AlgebraicCurve.AdelicIndex](../../Definitions/AlgebraicCurve/AdelicIndex.lean) · [AlgebraicCurves.ResidueTheoremRationalFunctions](ResidueTheoremRationalFunctions.lean) · [AlgebraicCurve.CanonicalDivisor](../../Definitions/AlgebraicCurve/CanonicalDivisor.lean) · [AlgebraicCurve.DivisorClassGroup](../../Definitions/AlgebraicCurve/DivisorClassGroup.lean) · [RationalFunctionField.ResidueTheorem](../../Theorems/Curves/RationalFunctionField/ResidueTheorem.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Theorems | 3 | [AlgebraicCurves/ResidueTheorem](ResidueTheorem.lean) → [RiemannRoch/AlgebraicallyClosed](../../Theorems/Curves/RiemannRoch/AlgebraicallyClosed.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

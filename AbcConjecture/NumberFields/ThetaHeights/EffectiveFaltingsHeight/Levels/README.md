@@ -16,17 +16,49 @@ One exit from this directory is [Image](Image.lean), imported by [AbelianVarieti
 
 [Levels/Image](Image.lean) → [ThetaSpan/GaussianSums](../../../../../AbelianVarieties/ThetaSpan/GaussianSums.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Image.lean](Image.lean#L18) at line 18
+## Statement of `intVector_add`
 
-~~~lean
-def HermiteProductBoundWith (C : ℕ → ℝ) : Prop :=
-~~~
+In a related module on the import path, [EffectiveFaltingsHeight.ThetaCongruenceTransformation](../ThetaCongruenceTransformation.lean#L147) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Conjugate.lean](Conjugate.lean#L19) at line 19
+- $( u \thinspace v : \mathsf{Fin} \thinspace g \to \mathbb{Z} )$
 
-~~~lean
-def ThetaBiconeClosedOffAt (g M : ℕ) : Prop :=
-~~~
+The conclusion is
+
+$$
+\mathsf{intVector} \thinspace ( u + v ) = \mathsf{intVector} \thinspace u + \mathsf{intVector} \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma intVector_add
+    (u v : Fin g → ℤ) :
+    intVector (u + v) = intVector u + intVector v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Conjugate"]
+    m1["ThetaCongruence<br/>Transformation"]
+    m2["Defs"]
+    m3["ThetaCone.Statement"]
+    m4["Bicone.Statement"]
+    m5["ThetaFunctionNonzero"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m5 --> m1
+```
+
+[Levels.Conjugate](Conjugate.lean) · [EffectiveFaltingsHeight.ThetaCongruenceTransformation](../ThetaCongruenceTransformation.lean) · [Levels.Defs](Defs.lean) · [ThetaCone.Statement](../../ThetaImage/ThetaCone/Statement.lean) · [Bicone.Statement](../../ThetaImage/Bicone/Statement.lean) · [FaltingsNormBounds.ThetaFunctionNonzero](../../FaltingsNormBounds/ThetaFunctionNonzero.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FrameJacobianNonvanishingReduced.lean | 1 | [Levels/Image](Image.lean) → [EffectiveFaltingsHeight/FrameJacobianNonvanishingReduced](../FrameJacobianNonvanishingReduced.lean) |
 | ThetaCongruenceTransformation.lean | 1 | [Levels/Conjugate](Conjugate.lean) → [EffectiveFaltingsHeight/ThetaCongruenceTransformation](../ThetaCongruenceTransformation.lean) |
 | ThetaConstantBoundsReduced.lean | 1 | [Levels/Image](Image.lean) → [EffectiveFaltingsHeight/ThetaConstantBoundsReduced](../ThetaConstantBoundsReduced.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

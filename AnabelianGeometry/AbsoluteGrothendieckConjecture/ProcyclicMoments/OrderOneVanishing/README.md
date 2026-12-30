@@ -16,17 +16,63 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [OrderOneVanishing/Main](Main.lean) → [ProcyclicMoments/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `cell_trans`
 
-~~~lean
-theorem s_main : AbsoluteGrothendieck.ScaledProcyclicMoments.GrowthDescent.S_Cut p :=
-~~~
+In this directory, [OrderOneVanishing.Estimate](Estimate.lean#L19) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalConstruction.lean](LocalConstruction.lean#L9) at line 9
+- $\lbrace h : \mathbb{N} \rbrace$
 
-~~~lean
-def LocalConstruction : Prop :=
-~~~
+- $\lbrace a \thinspace b \thinspace x : \mathsf{Lat} \thinspace p \thinspace ( \mathsf{Fin} \thinspace h ) \rbrace$
+
+- $\lbrace m \thinspace \mathsf{n1} \thinspace \mathsf{n2} : \mathbb{N} \rbrace$
+
+- $( \mathsf{h1} : m \le \mathsf{n1} )$
+
+- $( \mathsf{h2} : m \le \mathsf{n2} )$
+
+- $( \mathsf{hx} : x \in \mathsf{cell} \thinspace p \thinspace \mathsf{n1} \thinspace b )$
+
+- $( \mathsf{hb} : b \in \mathsf{cell} \thinspace p \thinspace \mathsf{n2} \thinspace a )$
+
+The conclusion is
+
+$$
+x \in \mathsf{cell} \thinspace p \thinspace m \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma cell_trans
+    {h : ℕ}
+    {a b x : Lat p (Fin h)}
+    {m n1 n2 : ℕ}
+    (h1 : m ≤ n1)
+    (h2 : m ≤ n2)
+    (hx : x ∈ cell p n1 b)
+    (hb : b ∈ cell p n2 a) :
+    x ∈ cell p m a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LinearForms"]
+    m1["Estimate"]
+    m2["LatticePushforward<br/>Statements"]
+    m3["Assembly"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[OrderOneVanishing.LinearForms](LinearForms.lean) · [OrderOneVanishing.Estimate](Estimate.lean) · [GrowthDescent.LatticePushforwardStatements](../GrowthDescent/LatticePushforwardStatements.lean) · [OrderOneVanishing.Assembly](Assembly.lean)
 
 ## Files here
 
@@ -61,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GrowthDescent | 1 | [OrderOneVanishing/LocalConstruction](LocalConstruction.lean) → [GrowthDescent/LatticeParametrisation](../GrowthDescent/LatticeParametrisation.lean) |
 | Main.lean | 1 | [OrderOneVanishing/Main](Main.lean) → [ProcyclicMoments/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

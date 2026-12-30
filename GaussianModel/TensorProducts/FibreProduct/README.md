@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [GaussianModel/Te
 
 [FibreProduct/Main](Main.lean) → [TensorProducts/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L81) at line 81
+## Statement of `toClass_cl`
 
-~~~lean
-theorem exists_setting [Nonempty I] (n : I → ℕ) (two : ∀ i, 2 ≤ n i) : ∃ P : Type, Nonempty (Setting I n P) := by
-~~~
+In this directory, [FibreProduct.Lift](Lift.lean#L102) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Transfer/SiegelLemma.lean](Transfer/SiegelLemma.lean#L14) at line 14
+- $\lbrace u : Q \to \mathbb{R} \rbrace$
 
-~~~lean
-theorem siuInequalityTransfer_of_counts (c : Counts 𝓜 Y) : SiuInequalityTransfer Y Y (.id E) := fun ε e => by
-~~~
+The conclusion is
+
+$$
+\mathsf{IsDivisor} \thinspace u \to \mathsf{toClass} \thinspace ( \mathsf{cl} \thinspace u ) = \mathsf{cls} \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem toClass_cl
+    {u : Q → ℝ} :
+    IsDivisor u → toClass (cl u) = cls u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Majorant"]
+    m1["Lift"]
+    m2["Units"]
+    m3["TameClasses"]
+    m4["Places"]
+    m5["RuzsaInequality"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ToricClasses.Majorant](../../AllRanks/Limit/ToricClasses/Majorant.lean) · [FibreProduct.Lift](Lift.lean) · [Limit.Units](../../AllRanks/Limit/Units.lean) · [Limit.TameClasses](../../AllRanks/Limit/TameClasses.lean) · [FibreProduct.Places](Places.lean) · [FibreProduct.RuzsaInequality](RuzsaInequality.lean)
 
 ## Subdirectories
 
@@ -75,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Base | 2 | [FibreProduct/Rational](Rational.lean) → [Infinity/PointMass](../Base/Infinity/PointMass.lean) |
 | AutomorphicForms | 1 | [FibreProduct/Main](Main.lean) → [UnramifiedPlaces/Tempered](../../../AutomorphicForms/UnramifiedPlaces/Tempered.lean) |
 | Hodge | 1 | [FibreProduct/Rational](Rational.lean) → [Hodge/LatticeGaussians](../Hodge/LatticeGaussians.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

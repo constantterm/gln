@@ -16,11 +16,50 @@ One exit from this directory is [Existence](Existence.lean), imported by [RankIn
 
 [CoefficientSubring/Existence](Existence.lean) → [ObstructionVanishing/ArtinianReduction](../ObstructionVanishing/ArtinianReduction.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L268) at line 268
+## Statement of `tail_inv_mul_tail`
 
-~~~lean
-theorem lgOf_map_one : solutionToMatrixAlgebra P 1 = 1 := by
-~~~
+In this directory, [CoefficientSubring.Existence](Existence.lean#L263) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( j : \mathsf{Fin} \thinspace n )$
+
+- $( g : F . G )$
+
+The conclusion is
+
+$$
+\mathsf{tail} \thinspace j \thinspace ( P . x \thinspace g^{-1} ) . y \cdot \mathsf{tail} \thinspace j \thinspace ( P . x \thinspace g ) . y = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tail_inv_mul_tail
+    (j : Fin n)
+    (g : F.G) :
+    tail j (P.x g⁻¹).y * tail j (P.x g).y = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProPGroup"]
+    m1["Existence"]
+    m2["UltrapowerPolydisc"]
+    m3["SeriesRings"]
+    m4["ArtinianReduction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Ladder.ProPGroup](../../../AllFields/EisensteinDivisor/Ladder/ProPGroup.lean) · [CoefficientSubring.Existence](Existence.lean) · [Complexes.UltrapowerPolydisc](../../../AllFields/EveryField/RankInduction/Complexes/UltrapowerPolydisc.lean) · [RankInduction.SeriesRings](../../../AllFields/EveryField/RankInduction/SeriesRings.lean) · [ObstructionVanishing.ArtinianReduction](../ObstructionVanishing/ArtinianReduction.lean)
 
 ## Files here
 
@@ -45,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ObstructionVanishing | 1 | [CoefficientSubring/Existence](Existence.lean) → [ObstructionVanishing/ArtinianReduction](../ObstructionVanishing/ArtinianReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

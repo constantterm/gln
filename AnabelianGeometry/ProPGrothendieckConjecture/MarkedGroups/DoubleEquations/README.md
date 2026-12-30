@@ -16,11 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [MarkedGroups/Ine
 
 [DoubleEquations/Main](Main.lean) → [InertiaPreservation/ExponentWeight](../InertiaPreservation/ExponentWeight.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L123) at line 123
+## Statement of `inclusion_eq_conj_of_mem_cyclic`
 
-~~~lean
-theorem proTwoSectionsEllipticCurve_holds₄ : DoubleOfMapProperties := by
-~~~
+In this directory, [DoubleEquations.Main](Main.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace c : \mathsf{Fin} \thinspace ( M . n + 1 ) \rbrace$
+
+- $\lbrace w : M . Q \rbrace$
+
+- $( h : w \in \mathsf{Cyc} \thinspace ( M . x \thinspace c ) )$
+
+The conclusion is
+
+$$
+M . i \thinspace w = M . t \thinspace c \cdot M . i^{\prime} \thinspace w \cdot ( M . t \thinspace c )^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inclusion_eq_conj_of_mem_cyclic
+    {c : Fin (M.n + 1)}
+    {w : M.Q}
+    (h : w ∈ Cyc (M.x c)) :
+    M.i w = M.t c * M.i' w * (M.t c)⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MaximalProcyclic<br/>Subgroups"]
+    m1["DoubleEquations.Main"]
+    m2["DoubleDefs"]
+    m3["ActionOnDouble.Main"]
+    m4["ExponentWeight"]
+    m5["MultiplierTheorem"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[NodalSurfaceGroups.MaximalProcyclicSubgroups](../../../AbsoluteGrothendieckConjecture/NodalSurfaceGroups/MaximalProcyclicSubgroups.lean) · [DoubleEquations.Main](Main.lean) · [MarkedGroups.DoubleDefs](../DoubleDefs.lean) · [ActionOnDouble.Main](../../../AbsoluteGrothendieckConjecture/PuncturedSurfaceWeights/ActionOnDouble/Main.lean) · [InertiaPreservation.ExponentWeight](../InertiaPreservation/ExponentWeight.lean) · [GraphsOfSurfaceGroups.MultiplierTheorem](../../InfiniteGeometricImage/GraphsOfSurfaceGroups/MultiplierTheorem.lean)
 
 ## Files here
 
@@ -50,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MarkedCurveFamilies | 2 | [DoubleEquations/Main](Main.lean) → [MarkedCurveFamilies/ImageOfPlace](../MarkedCurveFamilies/ImageOfPlace.lean) |
 | AffineCurveTowers | 1 | [DoubleEquations/Main](Main.lean) → [AffineCurveTowers/HyperellipticQuotient](../AffineCurveTowers/HyperellipticQuotient.lean) |
 | InertiaAndFiniteOrbits | 1 | [DoubleEquations/Main](Main.lean) → [InertiaAndFiniteOrbits/FiniteOrbitsDouble](../InertiaAndFiniteOrbits/FiniteOrbitsDouble.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

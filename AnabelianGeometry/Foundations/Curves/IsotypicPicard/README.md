@@ -16,17 +16,55 @@ One exit from this directory is [FixedElementExistence](FixedElementExistence.le
 
 [IsotypicPicard/FixedElementExistence](FixedElementExistence.lean) → [EquivariantFrame/Main](../EquivariantFrame/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FixedElementExistence.lean](FixedElementExistence.lean#L13) at line 13
+## Statement of `dlog_algebraMap`
 
-~~~lean
-theorem fixedElementOfNonprincipal_of (hAu0 : CurveAutomorphismProperties) (hDe : DerivationStatement) (hDe2 : DerivationStatementTwo) (hInducedJacobianMapProperty : InducedJacobianMapProperty) (hPv : P…
-~~~
+In this directory, [IsotypicPicard.LogarithmicDerivative](LogarithmicDerivative.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CartierInjectiveCoverStatement.lean](CartierInjectiveCoverStatement.lean#L29) at line 29
+- $\lbrace C : \mathsf{Cv} \thinspace k \thinspace \Omega \rbrace$
 
-~~~lean
-theorem ordinaryDifferentialExists_of (hRamanujanPartCartierDecomposition : RamanujanPartCartierDecomposition) (hZ1s : CoverWithCartierInjective) : OrdinaryDifferentialExists := by
-~~~
+$$
+( \Delta : \mathbf{N1}_{2} \thinspace C )
+$$
+
+- $( c : \Omega )$
+
+Here $\mathbf{N1}$ denotes `CoordinateDerivation`.
+
+The conclusion is
+
+$$
+\Delta . \mathsf{dl} \thinspace ( \mathsf{algebraMap} \thinspace \Omega \thinspace C . F \thinspace c ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dlog_algebraMap
+    {C : Cv k Ω}
+    (Δ : CoordinateDerivation₂ C)
+    (c : Ω) :
+    Δ.dl (algebraMap Ω C.F c) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IdempotentOnDivisors"]
+    m1["LogarithmicDerivative"]
+    m2["FixedElementExistence"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[IsotypicPicard.IdempotentOnDivisors](IdempotentOnDivisors.lean) · [IsotypicPicard.LogarithmicDerivative](LogarithmicDerivative.lean) · [IsotypicPicard.FixedElementExistence](FixedElementExistence.lean) · [EquivariantFrame.Main](../EquivariantFrame/Main.lean)
 
 ## Files here
 
@@ -80,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EquivariantFrame | 5 | [IsotypicPicard/CartierInjectiveCover](CartierInjectiveCover.lean) → [EquivariantFrame/Main](../EquivariantFrame/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

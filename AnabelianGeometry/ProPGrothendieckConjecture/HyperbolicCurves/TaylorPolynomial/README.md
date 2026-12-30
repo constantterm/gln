@@ -16,11 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [HyperbolicCurves
 
 [TaylorPolynomial/Main](Main.lean) → [HomTheorem/Statement](../HomTheorem/Statement.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L79) at line 79
+## Statement of `orderOfZeroOfForms_holds`
 
-~~~lean
-theorem orderOfZeroOfForms_holds : OrderOfZeroOfForms := by
-~~~
+In this directory, [TaylorPolynomial.Main](Main.lean#L79) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `OrderOfZeroOfForms`.
+
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem orderOfZeroOfForms_holds :
+    OrderOfZeroOfForms
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Assembly.Main"]
+    m1["TaylorPolynomial.Main"]
+    m2["UnramifiedMap"]
+    m3["Statement"]
+    m4["LeastOrder"]
+    m5["OrderAtZero"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Assembly.Main](../../SurfaceGroupActions/PadicSimpson/Assembly/Main.lean) · [TaylorPolynomial.Main](Main.lean) · [Reductions.UnramifiedMap](../Reductions/UnramifiedMap.lean) · [HomTheorem.Statement](../HomTheorem/Statement.lean) · [Genericity.LeastOrder](../AffineCurves/Genericity/LeastOrder.lean) · [DoubleZero.OrderAtZero](../MetabelianUnipotent/DoubleZero/OrderAtZero.lean)
 
 ## Files here
 
@@ -50,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FieldMaps | 1 | [TaylorPolynomial/Main](Main.lean) → [LinearCoefficient/Formula](../FieldMaps/LinearCoefficient/Formula.lean) |
 | HomTheorem | 1 | [TaylorPolynomial/Main](Main.lean) → [HomTheorem/Statement](../HomTheorem/Statement.lean) |
 | MetabelianUnipotent | 1 | [TaylorPolynomial/Main](Main.lean) → [DoubleZero/OrderAtZero](../MetabelianUnipotent/DoubleZero/OrderAtZero.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

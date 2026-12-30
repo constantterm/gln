@@ -16,17 +16,49 @@ One exit from this directory is [TangentVectors](TangentVectors.lean), imported 
 
 [FlaggedLoci/TangentVectors](TangentVectors.lean) → [OrdinaryZero/Characters](../../Automorphy/TrivialZeros/OrdinaryZero/Characters.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TangentVectors.lean](TangentVectors.lean#L82) at line 82
+## Statement of `chr_apply`
 
-~~~lean
-theorem exists_tan_y {d} (hd : d ∈ Tan f (𝔠.loc O n)) (hδ : ∀ v g i, d ((uL O F n).δ v g i) = 0) (Z : ∀ v : WildPrime F, Dec v.1 → Mat n B)
-~~~
+In this directory, [FlaggedLoci.TangentVectors](TangentVectors.lean#L79) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenericComponentSpan.lean](GenericComponentSpan.lean#L105) at line 105
+- $( v \thinspace i \thinspace g )$
 
-~~~lean
-theorem exists_commutatorEntry_notMem_sat (h : 𝔠.Valid n) (f1 : F.F1) (pos : ∀ v : WildPrime F, 0 < v.1.place.locDeg F.G) {v} (c : 𝔠.cut v = ∅) (t : v ∉ 𝔠.tie)
-~~~
+The conclusion is
+
+$$
+\mathsf{chr} \thinspace l \thinspace v \thinspace i \thinspace g = f \thinspace ( ( \mathsf{uL} \thinspace O \thinspace F \thinspace n ) . \delta \thinspace v \thinspace g \thinspace i )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem chr_apply
+    (v i g) :
+    chr l v i g = f ((uL O F n).δ v g i)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConditionIdeals"]
+    m1["TangentVectors"]
+    m2["GroupIdentities"]
+    m3["InvariantDerivations"]
+    m4["CoreRegularity"]
+    m5["GenericComponentSpan"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FlaggedLoci.ConditionIdeals](ConditionIdeals.lean) · [FlaggedLoci.TangentVectors](TangentVectors.lean) · [GaloisPoints.GroupIdentities](../../../GaloisPoints/GroupIdentities.lean) · [FixedPrimes.InvariantDerivations](../../../../SolubleLayers/LinearMethod/FixedPrimes/InvariantDerivations.lean) · [FlaggedLoci.CoreRegularity](CoreRegularity.lean) · [FlaggedLoci.GenericComponentSpan](GenericComponentSpan.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MainConjecture | 3 | [FlaggedLoci/CoreRegularity](CoreRegularity.lean) → [Thin/Point](../../MainConjecture/Thin/Point.lean) |
 | Exchange | 2 | [FlaggedLoci/TangentVectors](TangentVectors.lean) → [LociLemmas/FrameChanges](../Exchange/LociLemmas/FrameChanges.lean) |
 | Loci.lean | 2 | [FlaggedLoci/CoreRegularity](CoreRegularity.lean) → [RankInduction/Loci](../Loci.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

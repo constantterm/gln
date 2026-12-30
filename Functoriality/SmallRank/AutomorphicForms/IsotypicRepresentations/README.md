@@ -16,11 +16,54 @@ One exit from this directory is [PureVectors](PureVectors.lean), imported by [Au
 
 [IsotypicRepresentations/PureVectors](PureVectors.lean) → [CohomologyGL2/Main](../CohomologyGL2/Main.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PureVectors.lean](PureVectors.lean#L788) at line 788
+## Statement of `cpt_mul`
 
-~~~lean
-theorem cuspFormToClassOfInputs_holds₂ : CuspFormToClassOfInputs := LevelFixedVectors.cuspFormToClassOfInputs_holds
-~~~
+In this directory, [IsotypicRepresentations.PureVectors](PureVectors.lean#L215) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( v : \mathsf{Pl} \thinspace E )$
+
+- $( x \thinspace y : \mathbf{N1} \thinspace E )$
+
+Here $\mathbf{N1}$ denotes `GLTwoFiniteAdelic`.
+
+The conclusion is
+
+$$
+\mathsf{cpt} \thinspace v \thinspace ( x \cdot y ) = \mathsf{cpt} \thinspace v \thinspace x \cdot \mathsf{cpt} \thinspace v \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cpt_mul
+    (v : Pl E)
+    (x y : GLTwoFiniteAdelic E) :
+    cpt v (x * y) = cpt v x * cpt v y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Langlands<br/>Classification.Main"]
+    m1["PureVectors"]
+    m2["ProductGroup<br/>Representations"]
+    m3["InertExponentBound"]
+    m4["CohomologyGL2.Main"]
+    m5["Constituents"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LanglandsClassification.Main](../../RealGroups/LanglandsClassification/Main.lean) · [IsotypicRepresentations.PureVectors](PureVectors.lean) · [QuaternionToUnitary.ProductGroupRepresentations](../QuaternionToUnitary/ProductGroupRepresentations.lean) · [UnitaryAscent.InertExponentBound](../../TraceFormula/UnitaryAscent/InertExponentBound.lean) · [CohomologyGL2.Main](../CohomologyGL2/Main.lean) · [HarmonicModule.Constituents](../../../../ArtinConjecture/GaloisFields/AutomorphicForms/HarmonicModule/Constituents.lean)
 
 ## Files here
 
@@ -52,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CohomologyGL2 | 1 | [IsotypicRepresentations/PureVectors](PureVectors.lean) → [CohomologyGL2/Main](../CohomologyGL2/Main.lean) |
 | GaloisRepresentations | 1 | [IsotypicRepresentations/PureVectors](PureVectors.lean) → [CMFieldCuspForms/ReducibleTrace](../../GaloisRepresentations/CMFieldCuspForms/ReducibleTrace.lean) |
 | Reciprocity | 1 | [IsotypicRepresentations/PureVectors](PureVectors.lean) → [HarmonicForms/IrreducibleConstituents](../../../../Reciprocity/RegularWeight/AutomorphicForms/HarmonicForms/IrreducibleConstituents.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

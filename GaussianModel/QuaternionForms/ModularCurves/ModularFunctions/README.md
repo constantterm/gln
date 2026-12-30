@@ -16,17 +16,47 @@ One exit from this directory is [Level](Level.lean), imported by [ModularCurves/
 
 [ModularFunctions/Level](Level.lean) → [Kummer/Characters](../Kummer/Characters.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Level.lean](Level.lean#L105) at line 105
+## Statement of `int₄`
 
-~~~lean
-theorem exists_denominator {s : Set Fn} (hs : s.Finite) :
-~~~
+In this directory, [ModularFunctions.LevelOne](LevelOne.lean#L87) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [QExpansionPrinciple.lean](QExpansionPrinciple.lean#L248) at line 248
+- $( \alpha : \mathbb{Q} )$
 
-~~~lean
-theorem norm_exAt_le (h : f ∈ P.tame) (γ δ) : P.norm (exAt γ f) ≤ P.norm (exAt δ f) := by
-~~~
+The conclusion is
+
+$$
+\exists n : \mathbb{Z} , ( \mathsf{series} \thinspace E_{4} ) . \mathsf{coeff} \thinspace \alpha = n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem int₄
+    (α : ℚ) :
+    ∃ n : ℤ, (series E₄).coeff α = n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Ring"]
+    m1["LevelOne"]
+    m2["GaussNorm"]
+    m3["Level"]
+    m4["QExpansionPrinciple"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[ModularFunctions.Ring](Ring.lean) · [ModularFunctions.LevelOne](LevelOne.lean) · [QSeries.GaussNorm](../QSeries/GaussNorm.lean) · [ModularFunctions.Level](Level.lean) · [ModularFunctions.QExpansionPrinciple](QExpansionPrinciple.lean)
 
 ## Files here
 
@@ -54,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Kummer | 2 | [ModularFunctions/Level](Level.lean) → [Kummer/Characters](../Kummer/Characters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [Deformations](Deformations.lean), imported by [
 
 [SerreNebentypus/Deformations](Deformations.lean) → [ModularityLiftingCM/Statements](../ModularityLiftingCM/Statements.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Deformations.lean](Deformations.lean#L1147) at line 1147
+## Statement of `chi_eq`
 
-~~~lean
-theorem cnt : T.Cnt := fun _ _ _ _ _ _ _ h D _ _ _ _ _ _ _ _ _ hA hL hF hC hm =>
-~~~
+In this directory, [SerreNebentypus.Main](Main.lean#L620) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L944) at line 944
+- $( h \rho : \mathsf{IsHom} \thinspace ( \mathsf{Gal} \thinspace k ) \thinspace \rho )$
 
-~~~lean
-theorem top : SerreFiniteFlatAnyCharacter ∧ SerreFlat ∧ FontaineMazurOrdinaryAnyCharacter ∧ FontaineMazurOrdinaryLevelPrimeToP ∧ OrdinaryCompatibleSystemModular ∧ SerreModularityOrdinary.Main ∧ SerreMod…
-~~~
+- $( g : \mathsf{Gal} \thinspace k )$
+
+The conclusion is
+
+$$
+\mathsf{chi} \thinspace h \rho \thinspace g = 1 \leftrightarrow ( \rho \thinspace g . 1 ) . \mathsf{val} . \mathsf{det} = \mathsf{eps} \thinspace l \thinspace g . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma chi_eq
+    (hρ : IsHom (Gal k) ρ)
+    (g : Gal k) :
+    chi hρ g = 1 ↔ (ρ g.1).val.det = eps l g.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Deformations"]
+    m1["Main"]
+    m2["CharacteristicZeroLift"]
+    m3["Finiteness"]
+    m4["TotallyRealModularity"]
+    m5["MainTheorems"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SerreNebentypus.Deformations](Deformations.lean) · [SerreNebentypus.Main](Main.lean) · [SerreNebentypus.CharacteristicZeroLift](CharacteristicZeroLift.lean) · [SerreNebentypus.Finiteness](Finiteness.lean) · [EllipticCurves.TotallyRealModularity](../../Assembly/EllipticCurves/TotallyRealModularity.lean) · [EllipticCurves.MainTheorems](../../Assembly/EllipticCurves/MainTheorems.lean)
 
 ## Files here
 
@@ -64,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ModularityLiftingCM | 1 | [SerreNebentypus/Deformations](Deformations.lean) → [ModularityLiftingCM/Statements](../ModularityLiftingCM/Statements.lean) |
 | PadicHodgeTheory | 1 | [SerreNebentypus/Deformations](Deformations.lean) → [FontaineLaffailleRankTwo/FlatReductionShapes](../../PadicHodgeTheory/FontaineLaffailleRankTwo/FlatReductionShapes.lean) |
 | Reciprocity | 1 | [SerreNebentypus/Main](Main.lean) → [AllWeights/ConjugateDual](../../../../Reciprocity/RegularWeight/GaloisRepresentations/AllWeights/ConjugateDual.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [ChainRule](ChainRule.lean), imported by [SenDat
 
 [LeafPullback/ChainRule](ChainRule.lean) → [DualityForm/InversionEulerOperator](../../SenDataSplitting/DualityForm/InversionEulerOperator.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ChainRule.lean](ChainRule.lean#L88) at line 88
+## Statement of `monoZeroRingHom₂_apply`
 
-~~~lean
-theorem eq_zero_of_pderiv {K : Type*} [Field K] [CharZero K] {g : ℕ}
-~~~
+In this directory, [LeafPullback.Exponential](Exponential.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RestrictedSubstitution.lean](RestrictedSubstitution.lean#L220) at line 220
+- $( S : \mathsf{W4Base} \thinspace p \thinspace \mathsf{Cp} \thinspace G )$
 
-~~~lean
-theorem map_tate {K' : Type*} [NontriviallyNormedField K'] [IsUltrametricDist K'] (φ : K →+* K')
-~~~
+- $( f : S . \mathsf{PS} )$
+
+Here $\mathbf{N1}$ denotes `monoZeroRingHom`.
+
+The conclusion is
+
+$$
+\mathbf{N1}_{2} \thinspace S \thinspace f = S . \mathsf{mono} \thinspace 0 \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem monoZeroRingHom₂_apply
+    (S : W4Base p Cp G)
+    (f : S.PS) :
+    monoZeroRingHom₂ S f = S.mono 0 f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Exponential"]
+    m2["SmallExponentSubgroup"]
+    m3["BoundFromCoordinates"]
+    m4["LogarithmicDerivative"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Statements.Defs](../Statements/Defs.lean) · [LeafPullback.Exponential](Exponential.lean) · [Invariants.SmallExponentSubgroup](../../PadicPeriodAnalysis/Invariants/SmallExponentSubgroup.lean) · [MultiplicativeLeafOperator.BoundFromCoordinates](../../SingleWeightOne/MultiplicativeLeafOperator/BoundFromCoordinates.lean) · [LeafPullback.LogarithmicDerivative](LogarithmicDerivative.lean)
 
 ## Files here
 
@@ -69,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TorsionTranslateInvariance | 2 | [LeafPullback/CocyclePullback](CocyclePullback.lean) → [FoxCalculus/SenOperatorCompatibility](../../TorsionTranslateInvariance/FoxCalculus/SenOperatorCompatibility.lean) |
 | OpenGroupSplitting | 1 | [LeafPullback/RestrictedSubstitution](RestrictedSubstitution.lean) → [SenTransport/Substitution](../../OpenGroupSplitting/SenTransport/Substitution.lean) |
 | RankOneSenTheory | 1 | [LeafPullback/ChainRule](ChainRule.lean) → [Instances/CoboundaryData](../../RankOneSenTheory/TwoTateTwists/Instances/CoboundaryData.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

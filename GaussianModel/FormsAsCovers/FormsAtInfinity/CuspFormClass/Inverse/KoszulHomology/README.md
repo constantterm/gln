@@ -16,17 +16,47 @@ One exit from this directory is [KoszulLengths](KoszulLengths.lean), imported by
 
 [KoszulHomology/KoszulLengths](KoszulLengths.lean) → [Hodge/IteratedConeKoszul](../../../../MainTheorem/Robustness/Hodge/IteratedConeKoszul.lean) → … 12 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [KoszulLengths.lean](KoszulLengths.lean#L159) at line 159
+## Statement of `kl_low`
 
-~~~lean
-theorem kl_res (φ : B' →+* B) (mem) {l' : List (Subring.center B')} (h : l'.Forall₂ (fun (y' : Subring.center B') (y : Subring.center B) => y'.1 ∈ 𝒜' 1 ∧ φ y' = y.1) l) :
-~~~
+In this directory, [KoszulHomology.KoszulLengths](KoszulLengths.lean#L120) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FreeComplex.lean](FreeComplex.lean#L116) at line 116
+- $( h : \forall b \lt a , \forall j , \mathsf{rl} \thinspace K \thinspace b \thinspace j = 0 )$
 
-~~~lean
-theorem exists_free (V : GradedComplex (spaceDeg r) R) : ∃ F V', Tri F V V' ∧ (∀ j, rl V' a j = 0) ∧ (∀ b < a, ∀ j, rl F b j = 0) ∧ ∀ b ≠ a, ∀ j, kl (all (plain r)) F b j = 0 := by
-~~~
+The conclusion is
+
+$$
+\mathsf{kl} \thinspace l \thinspace K \thinspace a \thinspace j = \mathsf{rl} \thinspace K \thinspace a \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem kl_low
+    (h : ∀ b < a, ∀ j, rl K b j = 0) :
+    kl l K a j = rl K a j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConesCommute"]
+    m1["KoszulLengths"]
+    m2["ProjectiveCone"]
+    m3["Depth"]
+    m4["IteratedConeKoszul"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Complexes.ConesCommute](../../../../SheafTests/Complexes/ConesCommute.lean) · [KoszulHomology.KoszulLengths](KoszulLengths.lean) · [Complexes.ProjectiveCone](../../../../../AllRanks/Complexes/ProjectiveCone.lean) · [KoszulHomology.Depth](Depth.lean) · [Hodge.IteratedConeKoszul](../../../../MainTheorem/Robustness/Hodge/IteratedConeKoszul.lean)
 
 ## Files here
 
@@ -55,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MainTheorem | 3 | [KoszulHomology/KoszulLengths](KoszulLengths.lean) → [Hodge/IteratedConeKoszul](../../../../MainTheorem/Robustness/Hodge/IteratedConeKoszul.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

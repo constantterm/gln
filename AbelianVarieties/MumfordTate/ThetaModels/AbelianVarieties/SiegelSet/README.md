@@ -16,11 +16,48 @@ One exit from this directory is [Defs](Defs.lean), imported by [HeightLimitLatti
 
 [SiegelSet/Defs](Defs.lean) → [Heights/AbelianReduction](../../../../PadicPeriodBound/HeightLimitLattices/Heights/AbelianReduction.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L313) at line 313
+## Statement of `exists_minimal_basis`
 
-~~~lean
-theorem exists_hermiteReduced {Y : Matrix (Fin g) (Fin g) ℝ} (h : Y.PosDef) :
-~~~
+In this directory, [SiegelSet.Defs](Defs.lean#L99) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( h : Y . \mathsf{PosDef} )$
+
+- $( k : \nu )$
+
+The conclusion is
+
+$$
+\exists U : \mathsf{GL} \thinspace \nu \thinspace \mathbb{Z} , \forall ( W : \mathsf{GL} \thinspace \nu \thinspace \mathbb{Z} ) \thinspace i , \mathsf{inBasis} \thinspace U \thinspace Y \thinspace k \thinspace k \le \mathsf{inBasis} \thinspace W \thinspace Y \thinspace i \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_minimal_basis
+    (h : Y.PosDef)
+    (k : ν) :
+    ∃ U : GL ν ℤ, ∀ (W : GL ν ℤ) i, inBasis U Y k k ≤ inBasis W Y i i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Convergence"]
+    m1["Defs"]
+    m2["AbelianReduction"]
+    m3["Classical<br/>PropertiesProofs"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ThetaFunction.Convergence](../../Foundations/ThetaFunction/Convergence.lean) · [SiegelSet.Defs](Defs.lean) · [Heights.AbelianReduction](../../../../PadicPeriodBound/HeightLimitLattices/Heights/AbelianReduction.lean) · [ThetaSeries.ClassicalPropertiesProofs](../../../../PadicPeriodBound/SiegelFamilies/ThetaSeries/ClassicalPropertiesProofs.lean)
 
 ## Files here
 
@@ -45,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PadicPeriodBound | 1 | [SiegelSet/Defs](Defs.lean) → [Heights/AbelianReduction](../../../../PadicPeriodBound/HeightLimitLattices/Heights/AbelianReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [OneLocalCurveSufficesAtTwo](OneLocalCurveSuffic
 
 [CurveFromOneDyadicPlace/OneLocalCurveSufficesAtTwo](OneLocalCurveSufficesAtTwo.lean) → [ReciprocityAtEveryPrime/ReductionToPrimeTwoAndGluing](../ReductionToPrimeTwoAndGluing.lean) → [ReciprocityAtEveryPrime/ProPReciprocityAtEveryPrime](../ProPReciprocityAtEveryPrime.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OneLocalCurveSufficesAtTwo.lean](OneLocalCurveSufficesAtTwo.lean#L8) at line 8
+## Statement of `curveOfLocalCurve_of_periodBound`
 
-~~~lean
-theorem curveOfLocalCurve_of_periodBound [Forms.Rigidity.RiemannExistence] (H : Two.Inputs) (parts : WeilMembersAreParts 2) :
-~~~
+In this directory, [CurveFromOneDyadicPlace.OneLocalCurveSufficesAtTwo](OneLocalCurveSufficesAtTwo.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CurveFromLocalBigMonodromy.lean](CurveFromLocalBigMonodromy.lean#L11) at line 11
+- $[ \mathsf{Forms} . \mathsf{Rigidity} . \mathbf{N1} ]$
 
-~~~lean
-theorem curveOfLocalCurve_of_localBigMonodromy [Forms.Rigidity.RiemannExistence] {ι : ℂ ≃+* ℂ_[2]}
-~~~
+- $( H : \mathsf{Two} . \mathsf{Inputs} )$
+
+- $( \mathsf{parts} : \mathbf{N2} \thinspace 2 )$
+
+Here $\mathbf{N1}$ denotes `RiemannExistence`, $\mathbf{N2}$ denotes `WeilMembersAreParts`, $\mathbf{N3}$ denotes `CurveOfLocalCurve`.
+
+The conclusion is
+
+$$
+\mathbf{N3} \thinspace 2
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem curveOfLocalCurve_of_periodBound
+    [Forms.Rigidity.RiemannExistence]
+    (H : Two.Inputs)
+    (parts : WeilMembersAreParts 2) :
+    CurveOfLocalCurve 2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CurveFromLocal<br/>BigMonodromy"]
+    m1["OneLocalCurve<br/>SufficesAtTwo"]
+    m2["ConditionalLaw<br/>AtEveryPrime"]
+    m3["ReductionToPrime<br/>TwoAndGluing"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CurveFromOneDyadicPlace.CurveFromLocalBigMonodromy](CurveFromLocalBigMonodromy.lean) · [CurveFromOneDyadicPlace.OneLocalCurveSufficesAtTwo](OneLocalCurveSufficesAtTwo.lean) · [PrimeTwo.ConditionalLawAtEveryPrime](../../PrimeTwo/ConditionalLawAtEveryPrime.lean) · [ReciprocityAtEveryPrime.ReductionToPrimeTwoAndGluing](../ReductionToPrimeTwoAndGluing.lean)
 
 ## Files here
 
@@ -54,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ReductionToPrimeTwoAndGluing.lean | 1 | [CurveFromOneDyadicPlace/OneLocalCurveSufficesAtTwo](OneLocalCurveSufficesAtTwo.lean) → [ReciprocityAtEveryPrime/ReductionToPrimeTwoAndGluing](../ReductionToPrimeTwoAndGluing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

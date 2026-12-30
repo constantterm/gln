@@ -16,17 +16,49 @@ One exit from this directory is [Shtukas](Shtukas.lean), imported by [AllRanks/H
 
 [Variety/Shtukas](Shtukas.lean) → [HodgeSign/Shtukas](../HodgeSign/Shtukas.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Shtukas.lean](Shtukas.lean#L49) at line 49
+## Statement of `mem_tens`
 
-~~~lean
-theorem Setting.exists_variety (𝓖 : Setting L n) (s : Finset (Exponent n)) : ∃ (E : Type) (_ : AddCommGroup E) (_ : Module ℚ E) (f : E →+ Exponent n)
-~~~
+In this directory, [Variety.SystemProducts](SystemProducts.lean#L63) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Cover/Units.lean](Cover/Units.lean#L198) at line 198
+- $\lbrace z : F \rbrace$
 
-~~~lean
-theorem exists_variety {Q} (p : IsPolytope Q) (big : 0 < Volume.vol (U.numbers 𝓢) Q) (s : Finset E) :
-~~~
+The conclusion is
+
+$$
+z \in \mathsf{tens} \thinspace S \thinspace T \leftrightarrow \exists s \in S , \exists t \in T , \mathsf{ev} \thinspace s \cdot \mathsf{od} \thinspace t = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_tens
+    {z : F} :
+    z ∈ tens S T ↔ ∃ s ∈ S, ∃ t ∈ T, ev s * od t = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AmbientSpace"]
+    m1["SystemProducts"]
+    m2["CommutingActions"]
+    m3["Existence"]
+    m4["CommonDenominators"]
+    m5["LimitDimensions"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Variety.AmbientSpace](AmbientSpace.lean) · [Variety.SystemProducts](SystemProducts.lean) · [Action.CommutingActions](../../QuaternionForms/Rings/Action/CommutingActions.lean) · [GenericMaps.Existence](../../QuaternionForms/ValuedField/GenericMaps/Existence.lean) · [Variety.CommonDenominators](CommonDenominators.lean) · [Variety.LimitDimensions](LimitDimensions.lean)
 
 ## Subdirectories
 
@@ -86,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HodgeSign | 2 | [Variety/Shtukas](Shtukas.lean) → [HodgeSign/Shtukas](../HodgeSign/Shtukas.lean) |
 | LefschetzLift | 2 | [Variety/AmbientSpace](AmbientSpace.lean) → [LefschetzLift/AmbientSpaces](../LefschetzLift/AmbientSpaces.lean) |
 | Volume | 2 | [Variety/CommonDenominators](CommonDenominators.lean) → [Volume/SystemsNearUnits](../Volume/SystemsNearUnits.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

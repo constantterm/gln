@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [EveryField/Block
 
 [BlockCutUnitCase/Main](Main.lean) → [BlockStep/Basic](../../../AllFields/EveryField/BlockStep/Basic.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L19) at line 19
+## Statement of `deg_cons`
 
-~~~lean
-theorem cut_unit (t : Table p ι₀ ι k O) {π : A →+* O} {𝔟 : Ideal A} {f : k → A} {Y : BoundarySequence A} {Φ : Maps r Y} {g : ℤ}
-~~~
+In this directory, [BlockCutUnitCase.CyclesModuloBoundaries](CyclesModuloBoundaries.lean#L116) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CyclesModuloBoundaries.lean](CyclesModuloBoundaries.lean#L230) at line 230
+- $\lbrace r : \mathbb{N} \rbrace$
 
-~~~lean
-theorem intertwinesModBoundariesUnitCase_linearEval_pow {ℓ : ι →₀ k} {ca cb : A} (h : ∀ ν ∈ ℓ.support, IntertwinesModBoundariesUnitCase 𝔟 n φ (ca • a ν) (cb • b ν)) :
-~~~
+- $( c : \mathsf{Cap} \thinspace r )$
+
+- $( \eta : \mathsf{List} \thinspace ( \mathsf{Cap} \thinspace r ) )$
+
+The conclusion is
+
+$$
+\mathsf{deg} \thinspace ( c : : \eta ) = \mathsf{capDeg} \thinspace c + \mathsf{deg} \thinspace \eta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deg_cons
+    {r : ℕ}
+    (c : Cap r)
+    (η : List (Cap r)) :
+    deg (c :: η) = capDeg c + deg η
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MatrixDefs"]
+    m1["CyclesModuloBoundaries"]
+    m2["LawsDefs"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[BlockStep.MatrixDefs](../../../AllFields/EveryField/BlockStep/MatrixDefs.lean) · [BlockCutUnitCase.CyclesModuloBoundaries](CyclesModuloBoundaries.lean) · [BlockStep.LawsDefs](../../../AllFields/EveryField/BlockStep/LawsDefs.lean) · [BlockCutUnitCase.Main](Main.lean)
 
 ## Files here
 
@@ -53,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [BlockCutUnitCase/Main](Main.lean) → [BlockStep/Basic](../../../AllFields/EveryField/BlockStep/Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

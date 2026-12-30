@@ -16,17 +16,45 @@ One exit from this directory is [CyclicSubspaceProjection](CyclicSubspaceProject
 
 [LatticeComparison/CyclicSubspaceProjection](CyclicSubspaceProjection.lean) → [TwistedTraceFormula/SpectralSide](../TwistedTraceFormula/SpectralSide.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CyclicSubspaceProjection.lean](CyclicSubspaceProjection.lean#L94) at line 94
+## Statement of `one_lp`
 
-~~~lean
-theorem cyclic_subspace_projection : CyclicSubspaceProjection := by
-~~~
+In this directory, [LatticeComparison.CyclicSubspaceProjection](CyclicSubspaceProjection.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GeometricSide.lean](GeometricSide.lean#L107) at line 107
+- $( a : \mathsf{Lp} \thinspace V \thinspace 2 \thinspace \mu )$
 
-~~~lean
-theorem s_geo : St_geo := by
-~~~
+The conclusion is
+
+$$
+( 1 : V \to L [ \mathbb{C} ] \thinspace V ) . \mathsf{compLp} \thinspace a = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_lp
+    (a : Lp V 2 μ) :
+    (1 : V →L[ℂ] V).compLp a = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["CyclicSubspaceProjection"]
+    m2["SpectralSide"]
+    m3["FromCyclicAlgebra"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[LatticeComparison.Statement](Statement.lean) · [LatticeComparison.CyclicSubspaceProjection](CyclicSubspaceProjection.lean) · [TwistedTraceFormula.SpectralSide](../TwistedTraceFormula/SpectralSide.lean) · [SteinbergParameters.FromCyclicAlgebra](../../AutomorphicForms/SteinbergParameters/FromCyclicAlgebra.lean)
 
 ## Files here
 
@@ -64,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AutomorphicForms | 8 | [LatticeComparison/CyclicSubspaceProjection](CyclicSubspaceProjection.lean) → [SteinbergParameters/FromCyclicAlgebra](../../AutomorphicForms/SteinbergParameters/FromCyclicAlgebra.lean) |
 | TwistedTraceFormula | 6 | [LatticeComparison/CyclicSubspaceProjection](CyclicSubspaceProjection.lean) → [TwistedTraceFormula/SpectralSide](../TwistedTraceFormula/SpectralSide.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [FrobeniusEigenvalues](FrobeniusEigenvalues.lean
 
 [AdjointLift/FrobeniusEigenvalues](FrobeniusEigenvalues.lean) → [ReciprocityModels/AdicReciprocity](../../../../Results/Clauses/NumberFields/ReciprocityModels/AdicReciprocity.lean) → [ReciprocityModels/Main](../../../../Results/Clauses/NumberFields/ReciprocityModels/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FrobeniusEigenvalues.lean](FrobeniusEigenvalues.lean#L446) at line 446
+## Statement of `pair_cases`
 
-~~~lean
-theorem frobeniusOperationsReduction_holds : FrobeniusOperationsReduction := by
-~~~
+In this directory, [AdjointLift.FrobeniusEigenvalues](FrobeniusEigenvalues.lean#L202) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalLifts.lean](LocalLifts.lean#L142) at line 142
+- $\lbrace a \thinspace b \thinspace c \thinspace d : \mathbb{C} \rbrace$
 
-~~~lean
-theorem inf_sq (hQ : SqA) {F : Type} [Field F] (τ : F →+* ℂ) (t : k →+* ℂ) (hr : ComplexEmbedding.IsReal τ ↔ (mk t).IsReal)
-~~~
+- $( h : ( \lbrace a , b \rbrace : \mathsf{Multiset} \thinspace \mathbb{C} ) = \lbrace c , d \rbrace )$
+
+The conclusion is
+
+$$
+( a = c \land b = d ) \lor ( a = d \land b = c )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pair_cases
+    {a b c d : ℂ}
+    (h : ({a, b} : Multiset ℂ) = {c, d}) :
+    (a = c ∧ b = d) ∨ (a = d ∧ b = c)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Contragredient"]
+    m1["FrobeniusEigenvalues"]
+    m2["InductionUniqueness"]
+    m3["WeilDeligneOperations"]
+    m4["AdicReciprocity"]
+    m5["DirichletCharacter"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CompletedLFunctions.Contragredient](../../LFunctions/CompletedLFunctions/Contragredient.lean) · [AdjointLift.FrobeniusEigenvalues](FrobeniusEigenvalues.lean) · [LocalGlobal.InductionUniqueness](../../Assembly/LocalGlobal/InductionUniqueness.lean) · [LocalGlobal.WeilDeligneOperations](../../Assembly/LocalGlobal/WeilDeligneOperations.lean) · [ReciprocityModels.AdicReciprocity](../../../../Results/Clauses/NumberFields/ReciprocityModels/AdicReciprocity.lean) · [ArtinLFunctions.DirichletCharacter](../../LFunctions/ArtinLFunctions/DirichletCharacter.lean)
 
 ## Files here
 
@@ -64,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinConjecture | 1 | [AdjointLift/TraceZeroEndomorphisms](TraceZeroEndomorphisms.lean) → [Assembly/AuxiliaryHeckeAlgebra](../../../../ArtinConjecture/SolubleLayers/LinearMethod/Assembly/AuxiliaryHeckeAlgebra.lean) |
 | Assembly | 1 | [AdjointLift/TraceZeroEndomorphisms](TraceZeroEndomorphisms.lean) → [AutomorphicRepresentations/Complements](../../Assembly/AutomorphicRepresentations/Complements.lean) |
 | ClassesOfFields | 1 | [AdjointLift/Equidistribution](Equidistribution.lean) → [ClassesOfFields/Main](../../../ClassesOfFields/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

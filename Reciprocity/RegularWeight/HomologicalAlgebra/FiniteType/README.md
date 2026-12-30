@@ -16,17 +16,51 @@ One exit from this directory is [ChainComplexComparison](ChainComplexComparison.
 
 [FiniteType/ChainComplexComparison](ChainComplexComparison.lean) → [EigensystemFiniteness/BoundedLevel](../../../../ArtinConjecture/GaloisFields/AutomorphicForms/EigensystemFiniteness/BoundedLevel.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ChainComplexComparison.lean](ChainComplexComparison.lean#L390) at line 390
+## Statement of `ihom_asLinearMap_add`
 
-~~~lean
-theorem topC_holds : NormFunctor.TorsionSystemsToEigenclasses := topC_of generalLinear_geometricData partGL pullS finTop_holds baseCh_holds shP vanQ cohV psepV
-~~~
+In this directory, [FiniteType.TensorResolution](TensorResolution.lean#L546) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TensorResolution.lean](TensorResolution.lean#L823) at line 823
+$$
+( y \thinspace z : ( ( \mathsf{ihom} \thinspace ( \mathsf{vRep} \thinspace \Gamma \thinspace S ) ) . \mathsf{obj} \thinspace ( \mathsf{intRep}_{2} \thinspace \rho ) ) . V )
+$$
 
-~~~lean
-theorem eCoch_d (hχ : ∀ k, L.χ k = 1) (i i' : ℕ) (x) :
-~~~
+The conclusion is
+
+$$
+\mathsf{asL} \thinspace \rho \thinspace ( y + z ) = \mathsf{asL} \thinspace \rho \thinspace y + \mathsf{asL} \thinspace \rho \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ihom_asLinearMap_add
+    (y z : ((ihom (vRep Γ S)).obj (intRep₂ ρ)).V) :
+    asL ρ (y + z) = asL ρ y + asL ρ z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FormalProperties"]
+    m1["TensorResolution"]
+    m2["FiniteKernels"]
+    m3["ChainComplexComparison"]
+    m4["HomologyViaResolution"]
+    m5["LatticeBasis"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[ArithmeticCohomology.FormalProperties](../../Statements/ArithmeticCohomology/FormalProperties.lean) · [FiniteType.TensorResolution](TensorResolution.lean) · [CompactSupports.FiniteKernels](../CompactSupports/FiniteKernels.lean) · [FiniteType.ChainComplexComparison](ChainComplexComparison.lean) · [FiniteType.HomologyViaResolution](HomologyViaResolution.lean) · [CochainModel.LatticeBasis](../../../../ArtinConjecture/GaloisFields/Families/CochainModel/LatticeBasis.lean)
 
 ## Files here
 
@@ -61,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 5 | [FiniteType/ChainComplexComparison](ChainComplexComparison.lean) → [Reciprocity/ParahoricLifting](../../Assembly/Reciprocity/ParahoricLifting.lean) |
 | HeckeAlgebras | 2 | [FiniteType/ChainComplexComparison](ChainComplexComparison.lean) → [PatchedCohomology/InvariantRingAction](../../HeckeAlgebras/PatchedCohomology/InvariantRingAction.lean) |
 | Annihilators | 1 | [FiniteType/ChainComplexComparison](ChainComplexComparison.lean) → [Annihilators/LevelAnnihilation](../Annihilators/LevelAnnihilation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

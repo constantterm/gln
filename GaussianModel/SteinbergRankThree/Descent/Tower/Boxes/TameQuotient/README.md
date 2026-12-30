@@ -16,17 +16,57 @@ One exit from this directory is [Main](Main.lean), imported by [Tower/Boxes/Main
 
 [TameQuotient/Main](Main.lean) → [Boxes/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L53) at line 53
+## Statement of `Tame.skewHt_zero`
 
-~~~lean
-theorem exists_tame (m : T ∈ B.v.frames) (fits : B.S.Fits T α) (_small : B.S.nhd ∈ 𝓝ˢ (tsupport α)) (_wide : B.S.bound * α.peak < T.width) (ne : α ≠ 0)
-~~~
+In this directory, [TameQuotient.LiftSlopes](LiftSlopes.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KernelSlopeBound.lean](KernelSlopeBound.lean#L12) at line 12
+- $\lbrace L : \mathsf{Lin} \rbrace$
 
-~~~lean
-theorem ht_kernel_le (h : B.v.tower.Fits T α) {X} (le : X ≤ R.emb (T.K B.v.pt α)) (x : R.surf.V.family.Subsheaf fun _ => X) (i) :
-~~~
+- $[ \mathsf{World} \thinspace L ]$
+
+- $\lbrace u : \mathbb{R} \rbrace$
+
+- $( p : 0 \le u )$
+
+- $( A : L . \mathsf{Sub} \thinspace \mathsf{Unit} )$
+
+The conclusion is
+
+$$
+\mathsf{skewHt} \thinspace 0 \thinspace u \thinspace A = 0 \land \mathsf{skewHt} \thinspace u \thinspace 0 \thinspace A = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Tame.skewHt_zero
+    {L : Lin}
+    [World L]
+    {u : ℝ}
+    (p : 0 ≤ u)
+    (A : L.Sub Unit) :
+    skewHt 0 u A = 0 ∧ skewHt u 0 A = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["LiftSlopes"]
+    m2["Flow"]
+    m3["KernelSlopeBound"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Boxes.Defs](../Defs.lean) · [TameQuotient.LiftSlopes](LiftSlopes.lean) · [RuledSurface.Flow](../../../RuledSurface/Flow.lean) · [TameQuotient.KernelSlopeBound](KernelSlopeBound.lean)
 
 ## Files here
 
@@ -58,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 1 | [TameQuotient/Main](Main.lean) → [Boxes/Main](../Main.lean) |
 | NearlyConstantJets | 1 | [TameQuotient/Main](Main.lean) → [NearlyConstantJets/KernelInclusion](../NearlyConstantJets/KernelInclusion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

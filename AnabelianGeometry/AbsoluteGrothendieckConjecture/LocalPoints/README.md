@@ -16,17 +16,45 @@ One exit from this directory is [InducedRepresentations/CupProductRepresentation
 
 [InducedRepresentations/CupProductRepresentation](InducedRepresentations/CupProductRepresentation.lean) → [VirtualSections/ProfiniteCharacters](../VirtualSections/ProfiniteCharacters.lean) → … 14 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [InducedRepresentations/CupProductRepresentation.lean](InducedRepresentations/CupProductRepresentation.lean#L108) at line 108
+## Statement of `additiveChar_map_one_eq_zero`
 
-~~~lean
-theorem isCh_trace_of_isLocallyConstant {H : Type} [Group H] [TopologicalSpace H] {ι : Type} [Fintype ι] [DecidableEq ι]
-~~~
+In this subtree, [InducedRepresentations.CupProductRepresentation](InducedRepresentations/CupProductRepresentation.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InducedRepresentations/InducedCharacter.lean](InducedRepresentations/InducedCharacter.lean#L50) at line 50
+- $( \mathsf{ha} : \forall g \thinspace h , a \thinspace ( g \cdot h ) = a \thinspace g + a \thinspace h )$
 
-~~~lean
-theorem existsClopenIndicator_holds₂ : TopologicalExistenceClaim := by
-~~~
+The conclusion is
+
+$$
+a \thinspace 1 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem additiveChar_map_one_eq_zero
+    (ha : ∀ g h, a (g * h) = a g + a h) :
+    a 1 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RootsOfUnity"]
+    m1["CupProductRepresentation"]
+    m2["ProfiniteCharacters"]
+    m3["ResidueFields"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[LinearCharacters.RootsOfUnity](../VirtualCharacters/LinearCharacters/RootsOfUnity.lean) · [InducedRepresentations.CupProductRepresentation](InducedRepresentations/CupProductRepresentation.lean) · [VirtualSections.ProfiniteCharacters](../VirtualSections/ProfiniteCharacters.lean) · [LegendreCurvesDensity.ResidueFields](../LegendreCurvesDensity/ResidueFields.lean)
 
 ## Subdirectories
 
@@ -61,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | VirtualSections | 3 | [InducedRepresentations/CupProductRepresentation](InducedRepresentations/CupProductRepresentation.lean) → [VirtualSections/ProfiniteCharacters](../VirtualSections/ProfiniteCharacters.lean) |
 | ClassMaps | 1 | [LocalPoints/Statement](Statement.lean) → [ClassMaps/Statement](../ClassMaps/Statement.lean) |
 | LegendreCurvesDensity | 1 | [LocalPoints/Statement](Statement.lean) → [LegendreCurvesDensity/Statement](../LegendreCurvesDensity/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [Scales](Scales.lean), imported by [Hull/Boxes/M
 
 [Words/Scales](Scales.lean) → [Boxes/Main](../Boxes/Main.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Scales.lean](Scales.lean#L10) at line 10
+## Statement of `Recipe.mem_hull_map`
 
-~~~lean
-def Scales (ι : F →+* ℂ) : Prop :=
-~~~
+In this directory, [Words.Basic](Basic.lean#L89) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L20) at line 20
+- $( R : \mathsf{Recipe} \thinspace F \thinspace m \thinspace \sigma \thinspace \gamma \thinspace \alpha )$
 
-~~~lean
-inductive Letter (F σ γ α : Type)
-~~~
+- $( a : \mathbb{R} )$
+
+- $( v : \mathsf{Jet} \thinspace m \thinspace \sigma \thinspace M \thinspace F )$
+
+The conclusion is
+
+$$
+\tau \thinspace \circ v \in R . \mathsf{hull} \thinspace ( e . \mathsf{map} \thinspace \tau ) \thinspace M \thinspace a \leftrightarrow v \in R . \mathsf{hull} \thinspace e \thinspace M \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Recipe.mem_hull_map
+    (R : Recipe F m σ γ α)
+    (a : ℝ)
+    (v : Jet m σ M F) :
+    τ ∘ v ∈ R.hull (e.map τ) M a ↔ v ∈ R.hull e M a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Sizes"]
+    m1["Basic"]
+    m2["Legs"]
+    m3["Word"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Discs.Sizes](../Discs/Sizes.lean) · [Words.Basic](Basic.lean) · [Discs.Legs](../Discs/Legs.lean) · [Discs.Word](../Discs/Word.lean)
 
 ## Files here
 
@@ -58,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Descent | 1 | [Words/Defs](Defs.lean) → [Descent/Defs](../Descent/Defs.lean) |
 | Lengths | 1 | [Words/Scales](Scales.lean) → [Lengths/Main](../Lengths/Main.lean) |
 | Steps | 1 | [Words/Defs](Defs.lean) → [Steps/Linear](../Steps/Linear.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

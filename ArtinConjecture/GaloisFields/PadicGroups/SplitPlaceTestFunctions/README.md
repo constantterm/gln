@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicFamil
 
 [SplitPlaceTestFunctions/Main](Main.lean) → [UnramifiedTestFunctions/SplitPlaces](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/UnramifiedTestFunctions/SplitPlaces.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L5) at line 5
+## Statement of `exists_mem_KO_val_eq_of_CongO_zero`
 
-~~~lean
-theorem ArtinGalois.ConditionalImplications.localOutsideSplitOfSatake_holds : ArtinGalois.ConditionalImplications.LocalOutsideSplitOfSatake := by
-~~~
+In this directory, [SplitPlaceTestFunctions.IntegralCongruence](IntegralCongruence.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Reduction.lean](Reduction.lean#L19) at line 19
+- $\lbrace M : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace x . K \rbrace$
 
-~~~lean
-theorem unramifiedSplitLocalData_of_basicFunction (hO : KOmega) (hS : ArtinGalois.AutomorphicHeckeAnalysis.SatM.SatakeExpansionSymmetricMonomial) (hF : ArtinGalois.AutomorphicHeckeAnalysis.UnramifiedFam…
-~~~
+- $( \mathsf{hM} : \mathbf{N1} \thinspace M \thinspace 0 )$
+
+Here $\mathbf{N1}$ denotes `IsPrincipalCongruent`, $\mathbf{N2}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+\exists g : x . G \thinspace N , g \in \mathbf{N2} . \mathsf{KO} \thinspace x . v \thinspace N \land g . \mathsf{val} = M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_KO_val_eq_of_CongO_zero
+    {M : Matrix (Fin N) (Fin N) x.K}
+    (hM : IsPrincipalCongruent M 0) :
+    ∃ g : x.G N, g ∈ RamanujanSelberg.KO x.v N ∧ g.val = M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnramifiedCharacter"]
+    m1["IntegralCongruence"]
+    m2["CongruenceSubgroups"]
+    m3["BasicFunction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SplitPlaceTestFunctions.UnramifiedCharacter](UnramifiedCharacter.lean) · [SplitPlaceTestFunctions.IntegralCongruence](IntegralCongruence.lean) · [ToralDimension.CongruenceSubgroups](../ToralDimension/CongruenceSubgroups.lean) · [SplitPlaceTestFunctions.BasicFunction](BasicFunction.lean)
 
 ## Files here
 
@@ -74,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | HeckeAlgebras | 2 | [SplitPlaceTestFunctions/Reduction](Reduction.lean) → [LocalDataSplitUnramified/Assembly](../../HeckeAlgebras/LocalDataSplitUnramified/Assembly.lean) |
 | SolubleLayers | 1 | [SplitPlaceTestFunctions/Main](Main.lean) → [UnramifiedTestFunctions/SplitPlaces](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/UnramifiedTestFunctions/SplitPlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

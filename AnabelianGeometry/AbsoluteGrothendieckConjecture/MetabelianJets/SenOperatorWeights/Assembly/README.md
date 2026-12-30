@@ -16,17 +16,49 @@ One exit from this directory is [LocalData](LocalData.lean), imported by [Unifor
 
 [Assembly/LocalData](LocalData.lean) → [MaximalLeafSemisimplicity/Main](../../../UniformWeights/MaximalLeafSemisimplicity/Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LocalData.lean](LocalData.lean#L37) at line 37
+## Statement of `as_lat`
 
-~~~lean
-theorem as_locof : LocOf_Cut p := by
-~~~
+In this directory, [Assembly.LocalData](LocalData.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HodgeTateJets.lean](HodgeTateJets.lean#L120) at line 120
+- $( M : \mathsf{Dat} \thinspace p )$
 
-~~~lean
-theorem as_jet : Jet_Cut p := fun X hX M ζ hζ j =>
-~~~
+The conclusion is
+
+$$
+\mathsf{Lat} \thinspace p \thinspace M . \mathsf{act} \thinspace M . N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem as_lat
+    (M : Dat p) :
+    Lat p M.act M.N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InertiaProjectivity.Main"]
+    m1["LocalData"]
+    m2["Statements"]
+    m3["MaximalLeaf<br/>Semisimplicity.Main"]
+    m4["SenOperatorTheorems"]
+    m5["TwistedConjugation.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[InertiaProjectivity.Main](../../../InertiaProjectivity/Main.lean) · [Assembly.LocalData](LocalData.lean) · [SenOperatorWeights.Statements](../Statements.lean) · [MaximalLeafSemisimplicity.Main](../../../UniformWeights/MaximalLeafSemisimplicity/Main.lean) · [MetabelianJets.SenOperatorTheorems](../../SenOperatorTheorems.lean) · [TwistedConjugation.Main](../TwistedConjugation/Main.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CosetComponents | 1 | [Assembly/LocalData](LocalData.lean) → [CosetComponents/InclusionMatrix](../CosetComponents/InclusionMatrix.lean) |
 | SemisimpleJets | 1 | [Assembly/LocalData](LocalData.lean) → [SemisimpleJets/Eigenvectors](../SemisimpleJets/Eigenvectors.lean) |
 | TwistedConjugation | 1 | [Assembly/LocalData](LocalData.lean) → [TwistedConjugation/Main](../TwistedConjugation/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

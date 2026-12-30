@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [WhittakerFunctions/Main](Main.lean) → [EveryPlace/Assembly](../../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `flip_flip_fin`
 
-~~~lean
-theorem main : ArchimedeanWhittakerIntegrals.ModulusCharacterKernelRules → FunctionalCoefficientsSmooth → ArchimedeanModels.St_wt := by
-~~~
+In this directory, [WhittakerFunctions.Dual](Dual.lean#L59) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Dual.lean](Dual.lean#L156) at line 156
+- $( i : \mathsf{Fin} \thinspace n )$
 
-~~~lean
-theorem wt_sign {c : 𝕜} {W : GL (Fin n) 𝕜 → ℂ} (h : IsWhittakerTypeWithGauges c W) : IsWhittakerTypeWithGauges (-c) fun g => W (dg sg * g) := by
-~~~
+The conclusion is
+
+$$
+\mathsf{fl} \thinspace ( \mathsf{fl} \thinspace i ) = i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem flip_flip_fin
+    (i : Fin n) :
+    fl (fl i) = i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LongWeylElement"]
+    m1["Dual"]
+    m2["IwasawaBounds"]
+    m3["Main"]
+    m4["DualWeight"]
+    m5["Right"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Matrices.LongWeylElement](../../../ConverseTheoremPreliminaries/Matrices/LongWeylElement.lean) · [WhittakerFunctions.Dual](Dual.lean) · [SmoothFunctions.IwasawaBounds](../../../JacquetFunctionals/SmoothFunctions/IwasawaBounds.lean) · [Matrices.Main](../../../ReductionTheory/Matrices/Main.lean) · [InfinitesimalCharacter.DualWeight](../../../ArchimedeanParameters/InfinitesimalCharacter/DualWeight.lean) · [TriangularIntegrals.Right](../../../ArchimedeanRankinSelberg/TriangularIntegrals/Right.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanParameters | 1 | [WhittakerFunctions/Dual](Dual.lean) → [InfinitesimalCharacter/DualWeight](../../../ArchimedeanParameters/InfinitesimalCharacter/DualWeight.lean) |
 | EveryPlace | 1 | [WhittakerFunctions/Main](Main.lean) → [EveryPlace/Assembly](../../../../EveryPlace/Assembly.lean) |
 | LFunctions | 1 | [WhittakerFunctions/Dual](Dual.lean) → [ArchimedeanGodementJacquet/Transposition](../../LFunctions/ArchimedeanGodementJacquet/Transposition.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

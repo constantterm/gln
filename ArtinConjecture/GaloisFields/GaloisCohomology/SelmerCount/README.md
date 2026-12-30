@@ -16,17 +16,50 @@ One exit from this directory is [ComplexConjugationCount](ComplexConjugationCoun
 
 [SelmerCount/ComplexConjugationCount](ComplexConjugationCount.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ComplexConjugationCount.lean](ComplexConjugationCount.lean#L73) at line 73
+## Statement of `index_gal`
 
-~~~lean
-theorem ArtinGalois.Sel.complexConjugationFixedCount_holds : ArtinGalois.Sel.ComplexConjugationFixedCount := by
-~~~
+In this directory, [SelmerCount.InertiaAwayFromP](InertiaAwayFromP.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalDegrees.lean](LocalDegrees.lean#L8) at line 8
+- $( F : \mathsf{Fld} )$
 
-~~~lean
-theorem ArtinGalois.Sel.locDeg_holds : ArtinGalois.Sel.LocDeg := by
-~~~
+- $[ \mathbf{N1} \thinspace \mathbb{Q} \thinspace F ]$
+
+Here $\mathbf{N1}$ denotes `FiniteDimensional`.
+
+The conclusion is
+
+$$
+( \mathsf{Gal} \thinspace F ) . \mathsf{index} = \mathsf{Module} . \mathsf{finrank} \thinspace \mathbb{Q} \thinspace F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem index_gal
+    (F : Fld)
+    [FiniteDimensional ℚ F] :
+    (Gal F).index = Module.finrank ℚ F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GreenbergWilesInequality"]
+    m1["InertiaAwayFromP"]
+    m2["CocycleComparison"]
+    m3["LocalOrthogonality"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SelmerCount.GreenbergWilesInequality](GreenbergWilesInequality.lean) · [SelmerCount.InertiaAwayFromP](InertiaAwayFromP.lean) · [SelmerCount.CocycleComparison](CocycleComparison.lean) · [SelmerCount.LocalOrthogonality](LocalOrthogonality.lean)
 
 ## Files here
 
@@ -61,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 3 | [SelmerCount/ComplexConjugationCount](ComplexConjugationCount.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

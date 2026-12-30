@@ -16,17 +16,49 @@ One exit from this directory is [RepresentationDerivative](RepresentationDerivat
 
 [DeRhamSquareZero/RepresentationDerivative](RepresentationDerivative.lean) → [SignLemma/FromHypotheses](../SignLemma/FromHypotheses.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RepresentationDerivative.lean](RepresentationDerivative.lean#L20) at line 20
+## Statement of `Y1_add`
 
-~~~lean
-theorem ArtinGalois.HarmonicFormComparison.derivedRepBilinearBracket_holds : ArtinGalois.HarmonicFormComparison.DerivedRepBilinearBracket := by
-~~~
+In this directory, [DeRhamSquareZero.RightDerivatives](RightDerivatives.lean#L78) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L19) at line 19
+- $( Z \thinspace Z^{\prime} : \mathbf{N1} \thinspace D )$
 
-~~~lean
-theorem ArtinGalois.HarmonicFormComparison.deRhamSqZeroOfLinearBracket_holds : ArtinGalois.HarmonicFormComparison.DeRhamSqZeroOfLinearBracket := by
-~~~
+Here $\mathbf{N1}$ denotes `ComplexLieAlgebraCoordinates`.
+
+The conclusion is
+
+$$
+\mathsf{Y1} \thinspace D \thinspace j \thinspace ( Z + Z^{\prime} ) = \mathsf{Y1} \thinspace D \thinspace j \thinspace Z + \mathsf{Y1} \thinspace D \thinspace j \thinspace Z^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Y1_add
+    (Z Z' : ComplexLieAlgebraCoordinates D) :
+    Y1 D j (Z + Z') = Y1 D j Z + Y1 D j Z'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RightDerivativeBracket"]
+    m1["RightDerivatives"]
+    m2["DifferentialSquareZero"]
+    m3["FromHypotheses"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[DeRhamSquareZero.RightDerivativeBracket](RightDerivativeBracket.lean) · [DeRhamSquareZero.RightDerivatives](RightDerivatives.lean) · [CochainModel.DifferentialSquareZero](../../Statements/CochainModel/DifferentialSquareZero.lean) · [SignLemma.FromHypotheses](../SignLemma/FromHypotheses.lean) · [CentralRepresentative.Main](../CentralRepresentative/Main.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SignLemma | 3 | [DeRhamSquareZero/Main](Main.lean) → [SignLemma/FromHypotheses](../SignLemma/FromHypotheses.lean) |
 | HarmonicForms | 2 | [DeRhamSquareZero/RepresentationDerivative](RepresentationDerivative.lean) → [HarmonicForms/ComparisonAdditive](../HarmonicForms/ComparisonAdditive.lean) |
 | RealGroups | 1 | [DeRhamSquareZero/RightDerivativeSmoothness](RightDerivativeSmoothness.lean) → [Smoothness/LocalGluing](../../RealGroups/Smoothness/LocalGluing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

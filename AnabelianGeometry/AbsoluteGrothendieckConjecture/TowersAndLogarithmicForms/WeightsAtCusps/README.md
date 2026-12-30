@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [WeightsAtCusps/Main](Main.lean) → [TowersAndLogarithmicForms/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `exists_ne_ne_of_three_le₂`
 
-~~~lean
-theorem genusZeroCuspWeightNorm_holds : AbsoluteGrothendieck.CrossedProductTowers.GenusZeroCuspWeightNorm p := by
-~~~
+In this directory, [WeightsAtCusps.RootsOfUnityFunctions](RootsOfUnityFunctions.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CosetsAndCusps.lean](CosetsAndCusps.lean#L66) at line 66
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem cuspCosetMap_bijective (hp : p ≠ 2) (hP : ProP p F) {g n : ℕ} {α β : Fin g → F} {x : Fin n → F}
-~~~
+- $( \mathsf{hn} : 3 \le n )$
+
+- $( a \thinspace b : \mathsf{Fin} \thinspace n )$
+
+The conclusion is
+
+$$
+\exists c , a \ne c \land b \ne c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ne_ne_of_three_le₂
+    {n : ℕ}
+    (hn : 3 ≤ n)
+    (a b : Fin n) :
+    ∃ c, a ≠ c ∧ b ≠ c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CappedGroupStatements"]
+    m1["RootsOfUnityFunctions"]
+    m2["WeightNorm"]
+    m3["SemidirectProduct"]
+    m4["CharacterFunctions"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[TowersAndLogarithmicForms.CappedGroupStatements](../CappedGroupStatements.lean) · [WeightsAtCusps.RootsOfUnityFunctions](RootsOfUnityFunctions.lean) · [WeightsAtCusps.WeightNorm](WeightNorm.lean) · [SplitExtensions.SemidirectProduct](../SplitExtensions/SemidirectProduct.lean) · [WeightsAtCusps.CharacterFunctions](CharacterFunctions.lean)
 
 ## Files here
 
@@ -67,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CompleteCurvesLocalTheorem | 1 | [WeightsAtCusps/IsotypicProjection](IsotypicProjection.lean) → [AbelRelation/CrossedHomomorphismCount](../../CompleteCurvesLocalTheorem/ClosedSurfaceGroups/AbelRelation/CrossedHomomorphismCount.lean) |
 | FirstOrderJets | 1 | [WeightsAtCusps/IsotypicProjection](IsotypicProjection.lean) → [CuspidalHomomorphisms/TwistedWeightOneClasses](../../FirstOrderJets/CuspidalHomomorphisms/TwistedWeightOneClasses.lean) |
 | Main.lean | 1 | [WeightsAtCusps/Main](Main.lean) → [TowersAndLogarithmicForms/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

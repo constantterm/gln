@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [ConstantClasses/
 
 [JetCocycleTriviality/Main](Main.lean) → [Nonpersistence/NoPersistentClass](../Nonpersistence/NoPersistentClass.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `degreeVanishingSubmodule_le_comap_theta`
 
-~~~lean
-theorem cocycleTrivialModPow_holds (p : ℕ) [Fact p.Prime] : CocycleTrivialModPow p := by
-~~~
+In this directory, [JetCocycleTriviality.DegreeFiltration](DegreeFiltration.lean#L88) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JetIndependence.lean](JetIndependence.lean#L48) at line 48
+- $( T : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace R ) \thinspace ( \mathsf{Fin} \thinspace R ) \thinspace ( \mathbf{N1} \thinspace K ) )$
 
-~~~lean
-theorem coeff_eq_zero_of_sum_mem_degreeVanishingSubmodule (T C' : Matrix (Fin R) (Fin R) (IteratedPowerSeries K)) (hT : (1 - T) * T = (X : IteratedPowerSeries K) • C')
-~~~
+Here $\mathbf{N1}$ denotes `IteratedPowerSeries`, $\mathbf{N2}$ denotes `degreeVanishingSubmodule`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace K \thinspace k \thinspace R \le ( \mathbf{N2} \thinspace K \thinspace k \thinspace R ) . \mathsf{comap} \thinspace ( \mathsf{thetaLinearMap} \thinspace T )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem degreeVanishingSubmodule_le_comap_theta
+    (T : Matrix (Fin R) (Fin R) (IteratedPowerSeries K)) :
+    degreeVanishingSubmodule K k R ≤ (degreeVanishingSubmodule K k R).comap (thetaLinearMap T)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StepStatements"]
+    m1["DegreeFiltration"]
+    m2["JetIndependence"]
+    m3["Main"]
+    m4["Statement"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[ConstantClasses.StepStatements](../StepStatements.lean) · [JetCocycleTriviality.DegreeFiltration](DegreeFiltration.lean) · [JetCocycleTriviality.JetIndependence](JetIndependence.lean) · [JetCocycleTriviality.Main](Main.lean) · [GenusBound.Statement](../../GenusBound/Statement.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 1 | [JetCocycleTriviality/Main](Main.lean) → [JetCocycleTriviality/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ConstantClasses/JetCocycleTriviality/Main.lean) |
 | ClosedSurfaceGroups | 1 | [JetCocycleTriviality/Main](Main.lean) → [OneCuspVector/FormalSolutions](../../ClosedSurfaceGroups/OneCuspVector/FormalSolutions.lean) |
 | Nonpersistence | 1 | [JetCocycleTriviality/Main](Main.lean) → [Nonpersistence/NoPersistentClass](../Nonpersistence/NoPersistentClass.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

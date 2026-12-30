@@ -16,17 +16,56 @@ One exit from this directory is [RayDefect](RayDefect.lean), imported by [Places
 
 [Degeneration/RayDefect](RayDefect.lean) → [JoinDegree/Graded](../JoinDegree/Graded.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RayDefect.lean](RayDefect.lean#L109) at line 109
+## Statement of `spread_nonneg`
 
-~~~lean
-theorem tendsto_loss (na : ∀ a, z.law {a} = 0) :
-~~~
+In this directory, [Degeneration.RayDefect](RayDefect.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Level.lean](Level.lean#L81) at line 81
+- $( z : \mathsf{Fil} \thinspace L )$
 
-~~~lean
-theorem length_colSpan_sub_grMap_le [DecidableEq ρ] (hv : HasUnits v) (C : M.FChain) {U : κ → M.Sub Unit}
-~~~
+- $( g : \mathbb{R} )$
+
+- $\lbrace r : \mathbb{R} \rbrace$
+
+- $( \mathsf{hr} : 0 \le r )$
+
+The conclusion is
+
+$$
+0 \le \mathsf{spread} \thinspace z \thinspace g \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem spread_nonneg
+    (z : Fil L)
+    (g : ℝ)
+    {r : ℝ}
+    (hr : 0 ≤ r) :
+    0 ≤ spread z g r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Level"]
+    m1["RayDefect"]
+    m2["Associativity"]
+    m3["Basic"]
+    m4["Graded"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Degeneration.Level](Level.lean) · [Degeneration.RayDefect](RayDefect.lean) · [Filtrations.Associativity](../../Preliminaries/Filtrations/Associativity.lean) · [JoinDegree.Basic](../JoinDegree/Basic.lean) · [JoinDegree.Graded](../JoinDegree/Graded.lean)
 
 ## Files here
 
@@ -55,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | JoinDegree | 1 | [Degeneration/RayDefect](RayDefect.lean) → [JoinDegree/Graded](../JoinDegree/Graded.lean) |
 | ModelLaws | 1 | [Degeneration/Level](Level.lean) → [ModelLaws/IndependentJoin](../ModelLaws/IndependentJoin.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

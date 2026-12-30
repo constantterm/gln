@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [Main/Layers/Asse
 
 [ParameterFamilies/Main](Main.lean) → [Layers/Assembly](../../../SolubleLayers/Main/Layers/Assembly.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L102) at line 102
+## Statement of `ind_congr`
 
-~~~lean
-theorem familyExistenceOfLocalGlobal_holds : ArtinGalois.ComparisonReductions.FamilyExistenceOfLocalGlobal := by
-~~~
+In this directory, [ParameterFamilies.WeilDeligneInductionCongruence](WeilDeligneInductionCongruence.lean#L71) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InductionRestriction.lean](InductionRestriction.lean#L61) at line 61
+- $\lbrace V \thinspace V^{\prime} : \forall i , \mathsf{WD} \thinspace ( z \thinspace i ) \thinspace m \rbrace$
 
-~~~lean
-theorem ArtinGalois.EN.inductionComparisonReduction_holds : ArtinGalois.EN.InductionComparisonReduction := by
-~~~
+- $\lbrace U \thinspace U^{\prime} : \mathsf{WD} \thinspace x \thinspace n \rbrace$
+
+- $( \mathsf{hV} : \forall i , ( V \thinspace i ) . \mathsf{Iso} \thinspace ( V^{\prime} \thinspace i ) )$
+
+- $( \mathsf{hU} : U . \mathsf{Iso} \thinspace U^{\prime} )$
+
+The conclusion is
+
+$$
+\mathsf{WD} . \mathsf{IsInd} \thinspace e \thinspace V \thinspace U \leftrightarrow \mathsf{WD} . \mathsf{IsInd} \thinspace e \thinspace V^{\prime} \thinspace U^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ind_congr
+    {V V' : ∀ i, WD (z i) m}
+    {U U' : WD x n}
+    (hV : ∀ i, (V i).Iso (V' i))
+    (hU : U.Iso U') :
+    WD.IsInd e V U ↔ WD.IsInd e V' U'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Propositions"]
+    m1["WeilDeligne<br/>InductionCongruence"]
+    m2["InductionRestriction"]
+    m3["TwistsAndSums"]
+    m4["FrobeniusEigenvalues"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[LocalConstants.Propositions](../../Statements/LocalConstants/Propositions.lean) · [ParameterFamilies.WeilDeligneInductionCongruence](WeilDeligneInductionCongruence.lean) · [ParameterFamilies.InductionRestriction](InductionRestriction.lean) · [InductionBaseChange.TwistsAndSums](../../Assembly/InductionBaseChange/TwistsAndSums.lean) · [CyclicBaseChange.FrobeniusEigenvalues](../../AutomorphicForms/CyclicBaseChange/FrobeniusEigenvalues.lean)
 
 ## Files here
 
@@ -64,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 5 | [ParameterFamilies/InductionRestriction](InductionRestriction.lean) → [InductionBaseChange/Main](../../Assembly/InductionBaseChange/Main.lean) |
 | AutomorphicForms | 3 | [ParameterFamilies/WeilDeligneInductionCongruence](WeilDeligneInductionCongruence.lean) → [CyclicBaseChange/FrobeniusEigenvalues](../../AutomorphicForms/CyclicBaseChange/FrobeniusEigenvalues.lean) |
 | LFunctions | 2 | [ParameterFamilies/Main](Main.lean) → [ConverseTwist/UnramifiedTwists](../../LFunctions/ConverseTwist/UnramifiedTwists.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

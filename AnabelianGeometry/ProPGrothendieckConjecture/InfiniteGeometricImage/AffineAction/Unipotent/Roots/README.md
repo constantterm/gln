@@ -16,17 +16,50 @@ One exit from this directory is [Characters](Characters.lean), imported by [Infi
 
 [Roots/Characters](Characters.lean) → [AffineAction/Lemmas](../../Lemmas.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Characters.lean](Characters.lean#L20) at line 20
+## Statement of `form_eq_zero_on_saturatedLogarithmImage`
 
-~~~lean
-theorem auxiliary_statement_of_inputs (t0 : F.T0) (rt : SO.U.UnipotentRoots) : RootsAreHomomorphisms := by
-~~~
+In this directory, [Roots.UnipotentPower](UnipotentPower.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteOrderInner.lean](FiniteOrderInner.lean#L6) at line 6
+- $( h : \mathbf{N1} \thinspace V \thinspace l )$
 
-~~~lean
-theorem inner_of_small_of_pow_mem_inner (au : S.CompactAutomorphismMultiplier) (hi : F.InnerOverFieldAtAllDepths) : ForallSurfaceGroups fun p _ Y => ∀ k : MulAut Y.Q, HyperbolicCurves.ActsTriviallyOnFra…
-~~~
+- $( z : \forall t \in G , \mathsf{lg} \thinspace t \thinspace l = 0 )$
+
+Here $\mathbf{N1}$ denotes `IsZeroExtendedHom`, $\mathbf{N2}$ denotes `SaturatedLogarithmImage`.
+
+The conclusion is
+
+$$
+\forall b \in \mathbf{N2} \thinspace G \thinspace V , l \thinspace b = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem form_eq_zero_on_saturatedLogarithmImage
+    (h : IsZeroExtendedHom V l)
+    (z : ∀ t ∈ G, lg t l = 0) :
+    ∀ b ∈ SaturatedLogarithmImage G V, l b = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SaturatedLogarithm<br/>Statements"]
+    m1["UnipotentPower"]
+    m2["OrthogonalWeightZero"]
+    m3["OpenSubgroups"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[AffineAction.SaturatedLogarithmStatements](../../SaturatedLogarithmStatements.lean) · [Roots.UnipotentPower](UnipotentPower.lean) · [Roots.OrthogonalWeightZero](../../../WeightsOfLogarithms/Roots/OrthogonalWeightZero.lean) · [Roots.OpenSubgroups](OpenSubgroups.lean)
 
 ## Files here
 
@@ -62,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 4 | [Roots/Characters](Characters.lean) → [Assembly/Main](../Assembly/Main.lean) |
 | Lemmas.lean | 1 | [Roots/Characters](Characters.lean) → [AffineAction/Lemmas](../../Lemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

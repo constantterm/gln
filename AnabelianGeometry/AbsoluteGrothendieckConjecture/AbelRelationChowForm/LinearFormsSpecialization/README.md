@@ -16,17 +16,50 @@ One exit from this directory is [ChainRule](ChainRule.lean), imported by [Absolu
 
 [LinearFormsSpecialization/ChainRule](ChainRule.lean) → [AbelRelationChowForm/Reductions](../Reductions.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ChainRule.lean](ChainRule.lean#L49) at line 49
+## Statement of `mem_classStabilizer_iff_eqv`
 
-~~~lean
-theorem implicitDifferentialTrdegOne_holds : ImplicitDifferentialTrdegOne p := by
-~~~
+In this directory, [LinearFormsSpecialization.ClassGroupCocycle](ClassGroupCocycle.lean#L67) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProductSpecialization.lean](ProductSpecialization.lean#L11) at line 11
+- $( x : z . G . \mathsf{CC} )$
 
-~~~lean
-theorem linearProductSpecializes_holds₂ : LinearProductSpecializes p := by
-~~~
+- $( \sigma : z . G . \mathsf{De} )$
+
+Here $\mathbf{N1}$ denotes `pointClassStabilizer`.
+
+The conclusion is
+
+$$
+\sigma \in \mathbf{N1} \thinspace z \thinspace x \leftrightarrow \mathsf{Eqv} \thinspace z . \beta \thinspace x \thinspace ( \sigma . 1 \thinspace x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_classStabilizer_iff_eqv
+    (x : z.G.CC)
+    (σ : z.G.De) :
+    σ ∈ pointClassStabilizer z x ↔ Eqv z.β x (σ.1 x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.Abel<br/>RelationChowForm.LinearFormsSpecialization.ClassGroupCocycle"]
+    m2["IndexInduction"]
+    m3["AtEveryPrime.AbsoluteGrothendieckConjecture.AbelRelation<br/>ChowForm.LinearFormsSpecialization.ClassGroupCocycle"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[AbelRelationChowForm.Statement](../Statement.lean) · [LinearFormsSpecialization.ClassGroupCocycle](ClassGroupCocycle.lean) · [DerivationBoundReduction.IndexInduction](../DerivationBoundReduction/IndexInduction.lean) · [LinearFormsSpecialization.ClassGroupCocycle](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/AbelRelationChowForm/LinearFormsSpecialization/ClassGroupCocycle.lean)
 
 ## Files here
 
@@ -62,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 1 | [LinearFormsSpecialization/ClassGroupCocycle](ClassGroupCocycle.lean) → [LinearFormsSpecialization/ClassGroupCocycle](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/AbelRelationChowForm/LinearFormsSpecialization/ClassGroupCocycle.lean) |
 | ChowForm | 1 | [LinearFormsSpecialization/ProductsOfLinearForms](ProductsOfLinearForms.lean) → [ChowForm/Main02](../ChowForm/Main02.lean) |
 | DerivationBoundReduction | 1 | [LinearFormsSpecialization/ClassGroupCocycle](ClassGroupCocycle.lean) → [DerivationBoundReduction/IndexInduction](../DerivationBoundReduction/IndexInduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [StripSplitting/Main](Main.lean) → [HolomorphicSplitting/Theorems](../Theorems.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `verticalKernelIntegral_sub_ne_zero`
 
-~~~lean
-theorem additiveSplittingStrips_of_shift_of_parametric (hS : Shift_Cut) (hP : Par_Cut) : AdditiveSplittingStrips := by
-~~~
+In this directory, [StripSplitting.KernelIntegral](KernelIntegral.lean#L67) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TransformJump.lean](TransformJump.lean#L48) at line 48
+- $( M : \mathbb{R} )$
 
-~~~lean
-theorem differentiableOn_of_eqOn_open_cover (U V W : Set ℂ) (hV : IsOpen V) (hW : IsOpen W) (hU : ∀ z ∈ U, z ∈ V ∨ z ∈ W) (l g h : ℂ → E)
-~~~
+- $( \mathsf{hM} : 0 \lt M )$
+
+Here $\mathbf{N1}$ denotes `VerticalKernelIntegral`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace M \thinspace 1 - \mathbf{N1} \thinspace M \thinspace ( - ( M / 2 ) ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem verticalKernelIntegral_sub_ne_zero
+    (M : ℝ)
+    (hM : 0 < M) :
+    VerticalKernelIntegral M 1 - VerticalKernelIntegral M (-(M / 2)) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LineTransform"]
+    m1["KernelIntegral"]
+    m2["RemovablePole"]
+    m3["TransformJump"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[StripSplitting.LineTransform](LineTransform.lean) · [StripSplitting.KernelIntegral](KernelIntegral.lean) · [StripSplitting.RemovablePole](RemovablePole.lean) · [StripSplitting.TransformJump](TransformJump.lean)
 
 ## Files here
 
@@ -56,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Theorems.lean | 1 | [StripSplitting/Main](Main.lean) → [HolomorphicSplitting/Theorems](../Theorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

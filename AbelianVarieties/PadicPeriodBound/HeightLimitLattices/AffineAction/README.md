@@ -16,17 +16,45 @@ One exit from this directory is [AffineMaps](AffineMaps.lean), imported by [Padi
 
 [AffineAction/AffineMaps](AffineMaps.lean) → [GradedLattices/ReductionWithMultiplicity](../../GradedLattices/ReductionWithMultiplicity.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AffineMaps.lean](AffineMaps.lean#L159) at line 159
+## Statement of `mem_R₁`
 
-~~~lean
-theorem one_le_N (j) : |(1 : ℤ)| ≤ S.N j := by
-~~~
+In this directory, [AffineAction.Stabiliser](Stabiliser.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SizeBounds.lean](SizeBounds.lean#L192) at line 192
+- $\lbrace r \rbrace$
 
-~~~lean
-theorem tau_bd (hT : MonomialMatrixTauStatement) {c j} {h : Aff R (S.C j) ℂ} (a : S.IsBoundedAffineMap c j h) (d e) :
-~~~
+The conclusion is
+
+$$
+r \in E . D . R_{1} \leftrightarrow r \ne \mathsf{Cr} . \mathsf{sp} \thinspace 1 \land r \ne \mathsf{Cr} . \mathsf{sp} \thinspace 2
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_R₁
+    {r} :
+    r ∈ E.D.R₁ ↔ r ≠ Cr.sp 1 ∧ r ≠ Cr.sp 2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TranslationsRationalRows"]
+    m1["Stabiliser"]
+    m2["UpperBound"]
+    m3["ShearsWithMultiplicity"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[AffineAction.TranslationsRationalRows](TranslationsRationalRows.lean) · [AffineAction.Stabiliser](Stabiliser.lean) · [AffineAction.UpperBound](UpperBound.lean) · [GradedLattices.ShearsWithMultiplicity](../../GradedLattices/ShearsWithMultiplicity.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GradedLattices | 5 | [AffineAction/AffineMaps](AffineMaps.lean) → [GradedLattices/ReductionWithMultiplicity](../../GradedLattices/ReductionWithMultiplicity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

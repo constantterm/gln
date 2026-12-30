@@ -16,17 +16,48 @@ One exit from this directory is [Sections](Sections.lean), imported by [Grothend
 
 [Normalization/Sections](Sections.lean) → [Cover/Normalization](../Normalization.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Sections.lean](Sections.lean#L84) at line 84
+## Statement of `range_embed_mono`
 
-~~~lean
-theorem etale (h : ∀ x : X, ∃ (U : X.Opens) (_ : Nonempty U),
-~~~
+In this directory, [Normalization.Sections](Sections.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Construction.lean](Construction.lean#L112) at line 112
+- $[ \mathsf{Nonempty} \thinspace V ]$
 
-~~~lean
-theorem Normalization.nonempty : Nonempty (Normalization X M) := by
-~~~
+- $( h : V \le U )$
+
+The conclusion is
+
+$$
+( N . \mathsf{embed} \thinspace U ) . \mathsf{range} \le ( N . \mathsf{embed} \thinspace V ) . \mathsf{range}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem range_embed_mono
+    [Nonempty V]
+    (h : V ≤ U) :
+    (N.embed U).range ≤ (N.embed V).range
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Construction"]
+    m1["Sections"]
+    m2["Normalization"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Normalization.Construction](Construction.lean) · [Normalization.Sections](Sections.lean) · [Cover.Normalization](../Normalization.lean) · [GrothendieckKatz.Main](../../Main.lean)
 
 ## Files here
 
@@ -44,5 +75,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Normalization.lean | 1 | [Normalization/Sections](Sections.lean) → [Cover/Normalization](../Normalization.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

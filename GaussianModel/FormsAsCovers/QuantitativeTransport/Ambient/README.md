@@ -16,17 +16,52 @@ One exit from this directory is [CompleteLength](CompleteLength.lean), imported 
 
 [Ambient/CompleteLength](CompleteLength.lean) → [Model/Defs](../../MainTheorem/Model/Defs.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CompleteLength.lean](CompleteLength.lean#L139) at line 139
+## Statement of `exists_ev`
 
-~~~lean
-theorem exists_retraction {X : Spaces Kᵐᵒᵖ} (φ : X ⟶ free K ι) [Mono φ] : ∃ p, φ ≫ p = 𝟙 _ := by
-~~~
+In this directory, [Ambient.Subquotients](Subquotients.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Subquotients.lean](Subquotients.lean#L157) at line 157
+- $\lbrace s : K \rbrace$
 
-~~~lean
-theorem Over.presentation {ρ : B →+* K} (const : ∀ c : K, ∃ s ∈ 𝒜 0, ρ s = ev c) {M} (h : Over (ambientMod 𝒜 ρ) M) : Nonempty (Presentation ρ M) := by
-~~~
+- $( h : \mathsf{Lies} \thinspace ( \mathsf{range} \thinspace \mathsf{even} ) \thinspace s )$
+
+The conclusion is
+
+$$
+\exists t , \mathsf{ev} \thinspace t = s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ev
+    {s : K}
+    (h : Lies (range even) s) :
+    ∃ t, ev t = s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompleteLength"]
+    m1["Subquotients"]
+    m2["Mixture"]
+    m3["Defs"]
+    m4["Hull"]
+    m5["Flanders"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Ambient.CompleteLength](CompleteLength.lean) · [Ambient.Subquotients](Subquotients.lean) · [Variety.Mixture](../../../AllRanks/Variety/Mixture.lean) · [QuantitativeTransport.Defs](../Defs.lean) · [Model.Hull](../../MainTheorem/Model/Hull.lean) · [Free.Flanders](../../MainTheorem/Model/Free/Flanders.lean)
 
 ## Files here
 
@@ -56,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MainTheorem | 5 | [Ambient/CompleteLength](CompleteLength.lean) → [Model/Defs](../../MainTheorem/Model/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

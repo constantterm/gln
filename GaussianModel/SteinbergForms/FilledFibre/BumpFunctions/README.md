@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [FilledFibre/Ultr
 
 [BumpFunctions/Main](Main.lean) → [Ultralimit/Main](../Ultralimit/Main.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L58) at line 58
+## Statement of `mem_wallsOf`
 
-~~~lean
-theorem _root_.SteinbergForms.Filling.Limit.Levels.Orders.bumps [(m + 1).AtLeastTwo] [Unbounded (𝒰 : Filter I)] (R : Z.Orders)
-~~~
+In this directory, [BumpFunctions.Cutoff](Cutoff.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L16) at line 16
+- $\lbrace l \rbrace$
 
-~~~lean
-structure IsBump (Γ : Subgroup (G × SL(n, ℚ_[ℓ]))) (y : Roots Cl) (D : Divisor n) (c : ℝ) (Z : Set G) (f : Shtuka Cl n → Cl) : Prop where
-~~~
+The conclusion is
+
+$$
+l \in \mathsf{wallsOf} \thinspace D \leftrightarrow l \in D . \mathsf{support} \lor l \in \mathsf{range} \thinspace ( \mathsf{Function} . \mathsf{uncurry} \thinspace \mathsf{Wall} . \mathsf{coord} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_wallsOf
+    {l} :
+    l ∈ wallsOf D ↔ l ∈ D.support ∨ l ∈ range (Function.uncurry Wall.coord)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Cutoff"]
+    m2["PoincareSeries"]
+    m3["WeightLimits"]
+    m4["StageFraction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[BumpFunctions.Defs](Defs.lean) · [BumpFunctions.Cutoff](Cutoff.lean) · [BumpFunctions.PoincareSeries](PoincareSeries.lean) · [Ultralimit.WeightLimits](../Ultralimit/WeightLimits.lean) · [BumpFunctions.StageFraction](StageFraction.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | HodgeMetric | 1 | [BumpFunctions/Defs](Defs.lean) → [Points/BumpFunctions](../../HodgeMetric/Points/BumpFunctions.lean) |
 | Ultralimit | 1 | [BumpFunctions/Main](Main.lean) → [Ultralimit/Main](../Ultralimit/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

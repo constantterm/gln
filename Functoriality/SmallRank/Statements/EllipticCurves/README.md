@@ -16,17 +16,58 @@ One exit from this directory is [ConductorFunctionalEquation](ConductorFunctiona
 
 [EllipticCurves/ConductorFunctionalEquation](ConductorFunctionalEquation.lean) → [Conductor/StatementComparison](../../EllipticCurves/Conductor/StatementComparison.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConductorFunctionalEquation.lean](ConductorFunctionalEquation.lean#L11) at line 11
+## Statement of `completed_eq_zero_iff`
 
-~~~lean
-def ramGrp (i : ℕ) : Set Gal(L/F) := {σ | ∀ x : 𝓞 L, σ • x - x ∈ P ^ (i + 1)}
-~~~
+In this directory, [EllipticCurves.AnalyticContinuation](AnalyticContinuation.lean#L74) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConductorAndLevel.lean](ConductorAndLevel.lean#L21) at line 21
+- $\lbrace A : \mathbb{R} \rbrace$
 
-~~~lean
-structure IsDivisionField (l : ℕ) : Prop where
-~~~
+- $( \mathsf{hA} : 0 \lt A )$
+
+- $( n : \mathbb{N} )$
+
+- $( L : \mathbb{C} \to \mathbb{C} )$
+
+- $\lbrace s : \mathbb{C} \rbrace$
+
+- $( \mathsf{hs} : \mathsf{OffPoles} \thinspace s )$
+
+The conclusion is
+
+$$
+\mathsf{completed} \thinspace A \thinspace n \thinspace L \thinspace s = 0 \leftrightarrow L \thinspace s = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem completed_eq_zero_iff
+    {A : ℝ}
+    (hA : 0 < A)
+    (n : ℕ)
+    (L : ℂ → ℂ)
+    {s : ℂ}
+    (hs : OffPoles s) :
+    completed A n L s = 0 ↔ L s = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnalyticContinuation"]
+    m1["ReductionType"]
+    m2["Main"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[EllipticCurves.AnalyticContinuation](AnalyticContinuation.lean) · [HasseWeil.ReductionType](../../EllipticCurves/HasseWeil/ReductionType.lean) · [HasseWeil.Main](../../EllipticCurves/HasseWeil/Main.lean)
 
 ## Files here
 
@@ -66,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Results | 2 | [EllipticCurves/ConductorFunctionalEquation](ConductorFunctionalEquation.lean) → [Modularity/Statement](../../../../Results/Clauses/EllipticCurves/Modularity/Statement.lean) |
 | Icosahedral | 1 | [EllipticCurves/ComplexMultiplicationModularity](ComplexMultiplicationModularity.lean) → [Icosahedral/EllipticCurvesQuadraticStatement](../../../Icosahedral/EllipticCurvesQuadraticStatement.lean) |
 | Reciprocity | 1 | [EllipticCurves/HasseWeil](HasseWeil.lean) → [Parameters/Reduction](../../../../Reciprocity/FontaineMazur/Automorphy/Parameters/Reduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

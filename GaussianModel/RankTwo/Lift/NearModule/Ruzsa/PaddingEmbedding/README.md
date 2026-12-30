@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [NearModule/Ruzsa
 
 [PaddingEmbedding/Main](Main.lean) → [Ruzsa/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L113) at line 113
+## Statement of `exists_top`
 
-~~~lean
-theorem hasPads {Ω E : Lin} [Tensor Ω] [Complete Ω] [Tensor E] [Complete E] [IsRich E] {S : GenericSurface Ω} {j : SitedFieldEmbedding S.const.lin E} (𝓛 : Legs S j) :
-~~~
+In this directory, [PaddingEmbedding.BoxEmbedding](BoxEmbedding.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L11) at line 11
+- $\lbrace a \thinspace D \rbrace$
 
-~~~lean
-def Pad.Embeds (Z : Pad S) (b : Fin 2 → ℝ) (e : ℝ) : Prop := ∀ δ > 0, ∃ (F : Form 𝓛) (U : Set Site), U.Countable ∧ F.sites ⊆ U ∧
-~~~
+- $( h : \mathsf{Degrees} \thinspace S \thinspace j \thinspace a \thinspace D )$
+
+The conclusion is
+
+$$
+\exists A , \mathsf{Degrees} \thinspace S \thinspace j \thinspace a \thinspace ( \mathsf{sys} \thinspace \top \thinspace A ) \land \mathsf{Sys} . \mathsf{Incl} \thinspace ( \mathsf{surface} \thinspace S \thinspace j ) . \mathsf{const} \thinspace 0 \thinspace D \thinspace ( \mathsf{sys} \thinspace \top \thinspace A )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_top
+    {a D}
+    (h : Degrees S j a D) :
+    ∃ A, Degrees S j a (sys ⊤ A) ∧ Sys.Incl (surface S j).const 0 D (sys ⊤ A)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EmbeddingLemmaBox"]
+    m1["BoxEmbedding"]
+    m2["Module"]
+    m3["PaddingImage"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Frames.EmbeddingLemmaBox](../../../../Descent/Frames/EmbeddingLemmaBox.lean) · [PaddingEmbedding.BoxEmbedding](BoxEmbedding.lean) · [Descent.Module](../../../../Descent/Module.lean) · [FrobeniusScaling.PaddingImage](../../../../FatPointMass/FatDiagonals/FrobeniusScaling/PaddingImage.lean) · [PaddingEmbedding.Main](Main.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [PaddingEmbedding/Main](Main.lean) → [Ruzsa/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

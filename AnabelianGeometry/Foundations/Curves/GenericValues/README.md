@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Implica
 
 [GenericValues/Main](Main.lean) → [Implications/Part01](../../Assembly/Implications/Part01.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `exists_nonconstant_of_Md0`
 
-~~~lean
-theorem genericValuesStatement_holds : GenericValuesStatement := by
-~~~
+In this directory, [GenericValues.PrescribedValue](PrescribedValue.lean#L120) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PrescribedValue.lean](PrescribedValue.lean#L135) at line 135
+- $( \mathsf{hmd} : C . \mathsf{IsCurveModel} )$
 
-~~~lean
-theorem exists_place_placeValue_eq (hF : B.IsFunField Ω C.F) (hΩ : IsAlgClosed Ω) {t : C.F}
-~~~
+The conclusion is
+
+$$
+\exists t \in C . F_{0} , t \notin \mathsf{Set} . \mathsf{range} \thinspace ( \mathsf{algebraMap} \thinspace \Omega \thinspace C . F )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_nonconstant_of_Md0
+    (hmd : C.IsCurveModel) :
+    ∃ t ∈ C.F₀, t ∉ Set.range (algebraMap Ω C.F)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConstantField"]
+    m1["PrescribedValue"]
+    m2["AlgebraicDependence"]
+    m3["InfinityExistence"]
+    m4["Main"]
+    m5["FiniteGeneration"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GenericValues.ConstantField](ConstantField.lean) · [GenericValues.PrescribedValue](PrescribedValue.lean) · [LaurentExpansion.AlgebraicDependence](../LaurentExpansion/AlgebraicDependence.lean) · [ArtinSchreierPlaces.InfinityExistence](../ArtinSchreierPlaces/InfinityExistence.lean) · [GenericValues.Main](Main.lean) · [GeneratingCurves.FiniteGeneration](../../AbelianVarieties/GeneratingCurves/FiniteGeneration.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PlaceSpecialization | 3 | [GenericValues/ConstantField](ConstantField.lean) → [PlaceSpecialization/GenericPointConjugacy](../PlaceSpecialization/GenericPointConjugacy.lean) |
 | RationalPlaces | 3 | [GenericValues/Main](Main.lean) → [RationalPlaces/LocalRingMain](../RationalPlaces/LocalRingMain.lean) |
 | Assembly | 2 | [GenericValues/Main](Main.lean) → [Implications/Part01](../../Assembly/Implications/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

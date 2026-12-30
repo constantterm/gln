@@ -16,17 +16,54 @@ One exit from this directory is [Grading/Main](Grading/Main.lean), imported by [
 
 [Grading/Main](Grading/Main.lean) → [Construction/Main](../../Main.lean) → [RationalPoints/Main](../../../Main.lean) → [Results/Definitions](../../../../../Results/Definitions.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Grading/Main.lean](Grading/Main.lean#L40) at line 40
+## Statement of `exists_name`
 
-~~~lean
-theorem Link.exists_graded {R₀ : W₀.Marked k 𝒰} {R : W.Marked k 𝒰} {x v e} (D : Link R₀ R x v e) (framed : D.Framed 𝒰) {y₀ : FlatSheafReading Unit R₀.sheaf}
-~~~
+In this directory, [GradedSheaves.FinitelyManyClasses](FinitelyManyClasses.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Labels/Main.lean](Labels/Main.lean#L40) at line 40
+- $( r : \mathsf{Chern} )$
 
-~~~lean
-theorem Splits.framed : h.degeneration.Framed (hyperfilter ℕ) :=
-~~~
+- $( s : \mathsf{Finset} \thinspace \mathsf{Chern} )$
+
+- $\lbrace \delta : \mathbb{R} \rbrace$
+
+- $( \mathsf{pos} : 0 \lt \delta )$
+
+The conclusion is
+
+$$
+\exists r^{\prime} \notin s , \mathsf{dist} \thinspace r^{\prime} \thinspace r \le \delta \land \forall i , r^{\prime} \thinspace ( 1 , i ) = r \thinspace ( 1 , i )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_name
+    (r : Chern)
+    (s : Finset Chern)
+    {δ : ℝ}
+    (pos : 0 < δ) :
+    ∃ r' ∉ s, dist r' r ≤ δ ∧ ∀ i, r' (1, i) = r (1, i)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FactorTests"]
+    m1["FinitelyManyClasses"]
+    m2["Defs"]
+    m3["RoundedTest"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[GradedSheaves.FactorTests](FactorTests.lean) · [GradedSheaves.FinitelyManyClasses](FinitelyManyClasses.lean) · [BellInequality.Defs](../Defs.lean) · [GradedSheaves.RoundedTest](RoundedTest.lean)
 
 ## Subdirectories
 
@@ -76,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Defs.lean | 1 | [GradedSheaves/Refinement](Refinement.lean) → [BellInequality/Defs](../Defs.lean) |
 | Isotropic | 1 | [GradedSheaves/Defs](Defs.lean) → [Powers/BellProperty](../../../Isotropic/Powers/BellProperty.lean) |
 | Transport | 1 | [GradedSheaves/FactorTests](FactorTests.lean) → [Transport/Testability](../../Transport/Testability.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

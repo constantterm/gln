@@ -16,17 +16,48 @@ One exit from this directory is [AnalyticBounds](AnalyticBounds.lean), imported 
 
 [CommutatorFunctionals/AnalyticBounds](AnalyticBounds.lean) → [AllJets/Main](../Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AnalyticBounds.lean](AnalyticBounds.lean#L62) at line 62
+## Statement of `invPrimePow_antitone`
 
-~~~lean
-theorem analyticBounds_of_lowDegreeFormRelations (p : ℕ) [Fact p.Prime] (hT : TensorStep) : CommutatorFunctionalAnalyticBounds p := by
-~~~
+In this directory, [CommutatorFunctionals.LipschitzFunctions](LipschitzFunctions.lean#L67) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Measures.lean](Measures.lean#L144) at line 144
+- $\lbrace k \thinspace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem taylor_functional_prod_eq_sum_limits {J : Type} [Fintype J] [DecidableEq J] (y : J → V → ℂ_[p]) (hy : ∀ i, y i ∈ HomsKillingCusps p V) (τ : Finset J → ℂ_[p])
-~~~
+- $( h : k \le n )$
+
+The conclusion is
+
+$$
+\mathsf{invPrimePow} \thinspace p \thinspace n \le \mathsf{invPrimePow} \thinspace p \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem invPrimePow_antitone
+    {k n : ℕ}
+    (h : k ≤ n) :
+    invPrimePow p n ≤ invPrimePow p k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Functionals"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>AllJets.CommutatorFunctionals.LipschitzFunctions"]
+    m2["Measures"]
+    m3["AtEveryPrime.AbsoluteGrothendieckConjecture.All<br/>Jets.CommutatorFunctionals.LipschitzFunctions"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[FiniteOrderOperators.Functionals](../FiniteOrderOperators/Functionals.lean) · [CommutatorFunctionals.LipschitzFunctions](LipschitzFunctions.lean) · [CommutatorFunctionals.Measures](Measures.lean) · [CommutatorFunctionals.LipschitzFunctions](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/AllJets/CommutatorFunctionals/LipschitzFunctions.lean)
 
 ## Files here
 
@@ -61,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 3 | [CommutatorFunctionals/AnalyticBounds](AnalyticBounds.lean) → [CommutatorFunctionals/AnalyticBounds](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/AllJets/CommutatorFunctionals/AnalyticBounds.lean) |
 | Main.lean | 1 | [CommutatorFunctionals/AnalyticBounds](AnalyticBounds.lean) → [AllJets/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

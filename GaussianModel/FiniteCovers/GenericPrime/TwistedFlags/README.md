@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [FiniteCovers/Gen
 
 [TwistedFlags/Main](Main.lean) → [GenericPrime/Main](../Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L31) at line 31
+## Statement of `d2_bar`
 
-~~~lean
-theorem twisted (marks : MarksTwist T X.G X.toCoef) (tests : TestFunctionsTwist T X.G X.toCoef) (M) {S : Setting Z} (eΛ : S.Λ = P.toLocal) (ef : S.f = X.f)
-~~~
+In this directory, [TwistedFlags.FamilyPairings](FamilyPairings.lean#L30) gives the following theorem. Section variables and instances remain in scope.
 
-From [FamilyPairings.lean](FamilyPairings.lean#L104) at line 104
+The conclusion is
 
-~~~lean
-theorem isTest_of_families {x y h : ℝ} {S' U A B Γ u τ i} {p : Nat.Primes} {E : Finset Nat.Primes} (n : Negligible c.b y ε η) (hx : 0 ≤ x) (hh : 0 ≤ h)
-~~~
+$$
+\mathsf{d2} \thinspace ( \mathsf{bar} \thinspace b \thinspace y ) \thinspace y \le \mathsf{toleranceBound} \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem d2_bar :
+    d2 (bar b y) y ≤ toleranceBound b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MarksAndTests"]
+    m1["FamilyPairings"]
+    m2["Defs"]
+    m3["IndependentGenericPrimes"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TwistedFlags.MarksAndTests](MarksAndTests.lean) · [TwistedFlags.FamilyPairings](FamilyPairings.lean) · [CellTests.Defs](../CellTests/Defs.lean) · [Fibre.IndependentGenericPrimes](../Fibre/IndependentGenericPrimes.lean) · [TwistedFlags.Main](Main.lean)
 
 ## Files here
 
@@ -57,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [TwistedFlags/Main](Main.lean) → [GenericPrime/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,44 @@ One exit from this directory is [LeastSaturatingFamily](LeastSaturatingFamily.le
 
 [Saturation/LeastSaturatingFamily](LeastSaturatingFamily.lean) → [SpectralMeasure/Defs](../SpectralMeasure/Defs.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LeastSaturatingFamily.lean](LeastSaturatingFamily.lean#L105) at line 105
+## Statement of `le_leastSaturating`
 
-~~~lean
-theorem dilate_leastSaturating_le {c : ℝ≥0} (ne : c ≠ 0) :
-~~~
+In this directory, [Saturation.LeastSaturatingFamily](LeastSaturatingFamily.lean#L71) gives the following theorem. Section variables and instances remain in scope.
 
-From [PencilFibre.lean](PencilFibre.lean#L110) at line 110
+Here $\mathbf{N1}$ denotes `leastSaturating`.
 
-~~~lean
-theorem saturates_leastSaturating_self (killed : f.restrict (nsmulAddMonoidHom p) = 0) :
-~~~
+The conclusion is
+
+$$
+f \le \mathbf{N1} \thinspace p \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_leastSaturating :
+    f ≤ leastSaturating p f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["LeastSaturatingFamily"]
+    m2["PencilFibre"]
+    m3["Defs"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Saturation.Basic](Basic.lean) · [Saturation.LeastSaturatingFamily](LeastSaturatingFamily.lean) · [Saturation.PencilFibre](PencilFibre.lean) · [SpectralMeasure.Defs](../SpectralMeasure/Defs.lean)
 
 ## Files here
 
@@ -57,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SpectralMeasure | 2 | [Saturation/LeastSaturatingFamily](LeastSaturatingFamily.lean) → [SpectralMeasure/Defs](../SpectralMeasure/Defs.lean) |
 | Arc | 1 | [Saturation/PencilFibre](PencilFibre.lean) → [Arc/ArcRestriction](../Arc/ArcRestriction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

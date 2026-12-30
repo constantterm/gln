@@ -16,17 +16,50 @@ One exit from this directory is [GaloisEquivariant](GaloisEquivariant.lean), imp
 
 [LimitComparison/GaloisEquivariant](GaloisEquivariant.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GaloisEquivariant.lean](GaloisEquivariant.lean#L4) at line 4
+## Statement of `range_compl`
 
-~~~lean
-theorem ArtinGalois.Fam.padicGaloisComparisonOfFiniteModel_holds : ArtinGalois.Fam.PadicGaloisComparisonOfFiniteModel := ArtinGaloisProofs.GaloisLimitComparison.join
-~~~
+In this directory, [LimitComparison.CommutingIdempotents](CommutingIdempotents.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L4) at line 4
+- $\lbrace P : \mathsf{Module} . \mathsf{End} \thinspace R \thinspace M \rbrace$
 
-~~~lean
-theorem ArtinGalois.Fam.leviComparisonOfFiniteModel_holds : ArtinGalois.Fam.LeviComparisonOfFiniteModel := ArtinGaloisProofs.RationalComparisonLimit.head
-~~~
+- $( h : P \cdot P = P )$
+
+The conclusion is
+
+$$
+\mathsf{LinearMap} . \mathsf{range} \thinspace ( 1 - P ) = \mathsf{LinearMap} . \mathsf{ker} \thinspace P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem range_compl
+    {P : Module.End R M}
+    (h : P * P = P) :
+    LinearMap.range (1 - P) = LinearMap.ker P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IdempotentLimits"]
+    m1["CommutingIdempotents"]
+    m2["IntegralEigenvalues"]
+    m3["SlopeDecomposition"]
+    m4["ExactLimit"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[LimitComparison.IdempotentLimits](IdempotentLimits.lean) · [LimitComparison.CommutingIdempotents](CommutingIdempotents.lean) · [LimitComparison.IntegralEigenvalues](IntegralEigenvalues.lean) · [LimitComparison.SlopeDecomposition](SlopeDecomposition.lean) · [LimitComparison.ExactLimit](ExactLimit.lean)
 
 ## Files here
 
@@ -71,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FiniteModel | 2 | [LimitComparison/Gluing](Gluing.lean) → [FiniteModel/LeviOperators](../FiniteModel/LeviOperators.lean) |
 | HeckeOperators | 1 | [LimitComparison/Gluing](Gluing.lean) → [HeckeOperators/Commutation](../HeckeOperators/Commutation.lean) |
 | NaturalModel | 1 | [LimitComparison/Gluing](Gluing.lean) → [NaturalModel/CohomologyIsomorphism](../NaturalModel/CohomologyIsomorphism.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

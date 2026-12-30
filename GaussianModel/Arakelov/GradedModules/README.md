@@ -16,17 +16,49 @@ One exit from this directory is [BaseChange](BaseChange.lean), imported by [Thet
 
 [GradedModules/BaseChange](BaseChange.lean) → [KanExtension/Defs](../ThetaMultipliers/KanExtension/Defs.lean) → … 13 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [BaseChange.lean](BaseChange.lean#L131) at line 131
+## Statement of `strict_eq_zero`
 
-~~~lean
-theorem Ops.regular_iff {x : 𝒜.Axes r} {W} : o.mod.Regular (x.tensor R) W ↔ T.Regular x W := by simp only [Mod.regular_iff, koszulDefect_tensor]
-~~~
+In this directory, [GradedModules.GaugeHomology](GaugeHomology.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SegreProducts.lean](SegreProducts.lean#L18) at line 18
+- $\lbrace X \thinspace Y : \mathsf{Submodule} \thinspace \Lambda \thinspace M \rbrace$
 
-~~~lean
-theorem along_segre {x : σ → 𝒜.Central} {y : τ → 𝒜.Central} (hx : ∀ j, (x j).deg = u) (hy : ∀ j, (y j).deg = v) {s : υ → σ × τ} (onto : Surjective s)
-~~~
+The conclusion is
+
+$$
+\mathsf{strict} \thinspace \Lambda \thinspace X \thinspace Y = 0 \leftrightarrow X \le Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem strict_eq_zero
+    {X Y : Submodule Λ M} :
+    strict Λ X Y = 0 ↔ X ≤ Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Gauge"]
+    m1["GaugeHomology"]
+    m2["RelativeLength"]
+    m3["Basic"]
+    m4["KoszulSubspaces"]
+    m5["FiniteHeightSubspaces"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Length.Gauge](../../QuaternionForms/Length/Gauge.lean) · [GradedModules.GaugeHomology](GaugeHomology.lean) · [Jets.RelativeLength](../../Varieties/Jets/RelativeLength.lean) · [GradedModules.Basic](Basic.lean) · [GradedModules.KoszulSubspaces](KoszulSubspaces.lean) · [Sheaves.FiniteHeightSubspaces](../Motives/Sheaves/FiniteHeightSubspaces.lean)
 
 ## Files here
 
@@ -79,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ThetaMultipliers | 3 | [GradedModules/BaseChange](BaseChange.lean) → [KanExtension/Defs](../ThetaMultipliers/KanExtension/Defs.lean) |
 | Motives | 1 | [GradedModules/GaugeHomology](GaugeHomology.lean) → [Sheaves/FiniteHeightSubspaces](../Motives/Sheaves/FiniteHeightSubspaces.lean) |
 | RootRings | 1 | [GradedModules/SegreProducts](SegreProducts.lean) → [RootRings/RegularRing](../RootRings/RegularRing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

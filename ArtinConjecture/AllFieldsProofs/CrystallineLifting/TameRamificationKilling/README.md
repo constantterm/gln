@@ -16,17 +16,49 @@ One exit from this directory is [Averaging](Averaging.lean), imported by [Crysta
 
 [TameRamificationKilling/Averaging](Averaging.lean) → [ResiduallyTrivialRestriction/GaloisTameExtension](../ResiduallyTrivialRestriction/GaloisTameExtension.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Averaging.lean](Averaging.lean#L116) at line 116
+## Statement of `isIntegral`
 
-~~~lean
-theorem tame_kill' (𝒦₁ : PField p) (h1 : Plain 𝒦₁) (B : ℕ) :
-~~~
+In this directory, [TameRamificationKilling.Norm](Norm.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L149) at line 149
+- $( x : ( \mathsf{PadicAlgCl} \thinspace p ) )$
 
-~~~lean
-theorem Dat.plain (D : Dat (p := p) m₀) (𝒦₁ : IntermediateField ℚ_[p] (PadicAlgCl p)) (h1 : Plain 𝒦₁) : Plain (D.K2 𝒦₁) := by
-~~~
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\mathsf{IsIntegral} \thinspace \mathbb{Q} \mathbf{N1} [ p ] \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isIntegral
+    (x : (PadicAlgCl p)) :
+    IsIntegral ℚ_[p] x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DomainFamiliesDefs"]
+    m1["Norm"]
+    m2["ResiduePower"]
+    m3["Potential<br/>DiagonalisabilityDefs"]
+    m4["WildInertia"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Automorphy.DomainFamiliesDefs](../../../AllFields/EveryField/Automorphy/DomainFamiliesDefs.lean) · [TameRamificationKilling.Norm](Norm.lean) · [TameRamificationKilling.ResiduePower](ResiduePower.lean) · [Automorphy.PotentialDiagonalisabilityDefs](../../../AllFields/EveryField/Automorphy/PotentialDiagonalisabilityDefs.lean) · [TameRamificationKilling.WildInertia](WildInertia.lean)
 
 ## Files here
 
@@ -57,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ResiduallyTrivialRestriction | 1 | [TameRamificationKilling/Averaging](Averaging.lean) → [ResiduallyTrivialRestriction/GaloisTameExtension](../ResiduallyTrivialRestriction/GaloisTameExtension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

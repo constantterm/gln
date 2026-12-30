@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [SenOperatorWeigh
 
 [JetFunctionals/Main](Main.lean) → [Assembly/HodgeTateJets](../Assembly/HodgeTateJets.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `pr_groupLift_eq_self`
 
-~~~lean
-theorem jetFunctionals_spanned_by_weight_vectors : relationFunctionalsWeightSpanned p := by
-~~~
+In this directory, [JetFunctionals.GroupLift](GroupLift.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GroupLift.lean](GroupLift.lean#L77) at line 77
+- $( X : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem continuous_translatedJetFunctional_extend_zero : Continuous fun y : X.F => if y ∈ M.V then translatedJetFunctional hζ l (M.D (surfaceGroupLiftSection p X y)) else 0 := by
-~~~
+- $( y : X . F )$
+
+Here $\mathbf{N1}$ denotes `SurfaceGroupLiftData`, $\mathbf{N2}$ denotes `surfaceGroupLiftSection`.
+
+The conclusion is
+
+$$
+X . \mathsf{pr} \thinspace ( \mathbf{N2} \thinspace p \thinspace X \thinspace y ) = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pr_groupLift_eq_self
+    (X : SurfaceGroupLiftData p)
+    (y : X.F) :
+    X.pr (surfaceGroupLiftSection p X y) = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Continuity"]
+    m1["GroupLift"]
+    m2["Span"]
+    m3["Statements"]
+    m4["Main"]
+    m5["ActionOnJets"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[JetFunctionals.Continuity](Continuity.lean) · [JetFunctionals.GroupLift](GroupLift.lean) · [Relations.Span](../Relations/Span.lean) · [SemisimpleJets.Statements](../SemisimpleJets/Statements.lean) · [JetFunctionals.Main](Main.lean) · [MaximalLeafSemisimplicity.ActionOnJets](../../../UniformWeights/MaximalLeafSemisimplicity/ActionOnJets.lean)
 
 ## Files here
 
@@ -60,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | UniformWeights | 3 | [JetFunctionals/GroupLift](GroupLift.lean) → [MaximalLeafSemisimplicity/ActionOnJets](../../../UniformWeights/MaximalLeafSemisimplicity/ActionOnJets.lean) |
 | Assembly | 1 | [JetFunctionals/Main](Main.lean) → [Assembly/HodgeTateJets](../Assembly/HodgeTateJets.lean) |
 | SemisimpleJets | 1 | [JetFunctionals/Main](Main.lean) → [SemisimpleJets/Eigenvectors](../SemisimpleJets/Eigenvectors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

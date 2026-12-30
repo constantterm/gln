@@ -16,17 +16,52 @@ One exit from this directory is [RiemannHypothesis](RiemannHypothesis.lean), imp
 
 [Assembly/RiemannHypothesis](RiemannHypothesis.lean) → [Foundations/RiemannHypothesisAndCodes](../RiemannHypothesisAndCodes.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [RiemannHypothesis.lean](RiemannHypothesis.lean#L18) at line 18
+## Statement of `completed_eq`
 
-~~~lean
-theorem Join.weilBound (K : Type) [Field K] [NumberField K] : WeilBound K := Theta.weilBound K
-~~~
+In this directory, [Assembly.CriticalLine](CriticalLine.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CriticalLine.lean](CriticalLine.lean#L30) at line 30
+- $( \psi : \mathsf{Hecke} \thinspace K )$
 
-~~~lean
-theorem RiemannHypothesis.criticalLine (rh : RiemannHypothesis) : CriticalLine K where
-~~~
+- $( s : \mathbb{C} )$
+
+The conclusion is
+
+$$
+\psi . \mathsf{completed} \thinspace s = \psi . \mathsf{factor} \thinspace s \cdot \psi . \mathsf{series} \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem completed_eq
+    (ψ : Hecke K)
+    (s : ℂ) :
+    ψ.completed s = ψ.factor s * ψ.series s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["Assembly.CriticalLine"]
+    m2["Statement.CriticalLine"]
+    m3["RiemannHypothesis<br/>AndCodes"]
+    m4["FunctionalEquation"]
+    m5["Continuation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Hecke.Main](../Hecke/Main.lean) · [Assembly.CriticalLine](CriticalLine.lean) · [Statement.CriticalLine](../Statement/CriticalLine.lean) · [Foundations.RiemannHypothesisAndCodes](../RiemannHypothesisAndCodes.lean) · [GaussianPrimes.FunctionalEquation](../../FiniteCovers/InfinitePlace/GaussianPrimes/FunctionalEquation.lean) · [AdjointSquare.Continuation](../../RankTwo/Automorphic/AdjointSquare/Continuation.lean)
 
 ## Files here
 
@@ -63,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Categories | 2 | [Assembly/RiemannHypothesis](RiemannHypothesis.lean) → [RescaledCodes/Main](../Categories/RescaledCodes/Main.lean) |
 | FiniteCovers | 1 | [Assembly/CriticalLine](CriticalLine.lean) → [GaussianPrimes/FunctionalEquation](../../FiniteCovers/InfinitePlace/GaussianPrimes/FunctionalEquation.lean) |
 | Integers | 1 | [Assembly/RiemannHypothesis](RiemannHypothesis.lean) → [Integers/Main](../Integers/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

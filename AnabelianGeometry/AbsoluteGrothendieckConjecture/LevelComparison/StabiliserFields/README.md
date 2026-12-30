@@ -16,17 +16,56 @@ One exit from this directory is [Theorem](Theorem.lean), imported by [AbsoluteGr
 
 [StabiliserFields/Theorem](Theorem.lean) → [LevelComparison/Main](../Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Theorem.lean](Theorem.lean#L14) at line 14
+## Statement of `fd_mem_nz`
 
-~~~lean
-theorem fd_top : OneCaseStatement p → LevelKernelGroupsProperty p → TwistedConjugationAction p → InvertedEdgeVanishes p → Fld_Cut p :=
-~~~
+In this directory, [StabiliserFields.VertexGroups](VertexGroups.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L15) at line 15
+- $\lbrace F : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem fd_main (hI : fd_In p) (hD : fd_D p) (h1 : OneCaseStatement p) (hKs : LevelKernelGroupsProperty p) (hTw : TwistedConjugationAction p)
-~~~
+- $[ \mathsf{Group} \thinspace F ]$
+
+- $\lbrace X : \mathsf{Subgroup} \thinspace F \rbrace$
+
+- $\lbrace s : F \rbrace$
+
+The conclusion is
+
+$$
+s \in \mathsf{nz} \thinspace X \leftrightarrow ( \forall a \in X , s \cdot a \cdot s^{-1} \in X ) \land \forall a \in X , s^{-1} \cdot a \cdot s^{-1 -1} \in X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fd_mem_nz
+    {F : Type}
+    [Group F]
+    {X : Subgroup F}
+    {s : F} :
+    s ∈ nz X ↔ (∀ a ∈ X, s * a * s⁻¹ ∈ X) ∧ ∀ a ∈ X, s⁻¹ * a * s⁻¹⁻¹ ∈ X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CuspGroupsModKernel"]
+    m1["LevelComparison.Stabiliser<br/>Fields.VertexGroups"]
+    m2["Conjugation"]
+    m3["Main"]
+    m4["ClosedSurfaceLevels.<br/>StabiliserFields.VertexGroups"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Malnormality.CuspGroupsModKernel](../../ProfiniteSurfaceGroup/Malnormality/CuspGroupsModKernel.lean) · [StabiliserFields.VertexGroups](VertexGroups.lean) · [Subgroups.Conjugation](../Subgroups/Conjugation.lean) · [StabiliserFields.Main](Main.lean) · [StabiliserFields.VertexGroups](../../ClosedSurfaceLevels/StabiliserFields/VertexGroups.lean)
 
 ## Files here
 
@@ -71,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ClosedSurfaceLevels | 4 | [StabiliserFields/Theorem](Theorem.lean) → [StabiliserFields/Conclusion](../../ClosedSurfaceLevels/StabiliserFields/Conclusion.lean) |
 | Main.lean | 1 | [StabiliserFields/Theorem](Theorem.lean) → [LevelComparison/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

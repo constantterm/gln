@@ -16,17 +16,46 @@ One exit from this directory is [ClosedCriterion](ClosedCriterion.lean), importe
 
 [DeRhamFamilies/ClosedCriterion](ClosedCriterion.lean) → [KisinComponent/FamilyStep](../../RankInduction/PotentialDiagonalizability/KisinComponent/FamilyStep.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ClosedCriterion.lean](ClosedCriterion.lean#L10) at line 10
+## Statement of `crit`
 
-~~~lean
-theorem crit : LocalLiftingRing.T.Crit PadicHodge.D := PadicHodge.T.ConnectsRelationProperties.crit (PadicHodge.local_connectedness_laws PadicHodge.local_admissibility_laws BreuilKisin.kisin_potentially…
-~~~
+In this directory, [DeRhamFamilies.ClosedCriterion](ClosedCriterion.lean#L10) gives the following theorem. Section variables and instances remain in scope.
 
-From [DecompositionGroupRestriction.lean](DecompositionGroupRestriction.lean#L16) at line 16
+Here $\mathbf{N1}$ denotes `LocalLiftingRing`.
 
-~~~lean
-theorem res_nhds {j : CharactersWithLocalConditions.Qb →+* PadicHodge.Qp p} {P : Ideal CharactersWithLocalConditions.Zb} (hj : PadicHodge.Ind j P) {k : CharactersWithLocalConditions.Fld}
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} . T . \mathsf{Crit} \thinspace \mathsf{PadicHodge} . D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem crit :
+    LocalLiftingRing.T.Crit PadicHodge.D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnramifiedCrystalline"]
+    m1["ClosedCriterion"]
+    m2["Main"]
+    m3["LocalToGlobal"]
+    m4["FamilyStep"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AdmissibleRepresentations.UnramifiedCrystalline](../../../../Functoriality/SmallRank/PadicHodgeTheory/AdmissibleRepresentations/UnramifiedCrystalline.lean) · [DeRhamFamilies.ClosedCriterion](ClosedCriterion.lean) · [BreuilKisinModules.Main](../../../../Functoriality/SmallRank/PadicHodgeTheory/BreuilKisinModules/Main.lean) · [PotentialDiagonalisability.LocalToGlobal](../../../../Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/LocalToGlobal.lean) · [KisinComponent.FamilyStep](../../RankInduction/PotentialDiagonalizability/KisinComponent/FamilyStep.lean)
 
 ## Files here
 
@@ -55,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 4 | [DeRhamFamilies/ClosedCriterion](ClosedCriterion.lean) → [KisinComponent/FamilyStep](../../RankInduction/PotentialDiagonalizability/KisinComponent/FamilyStep.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

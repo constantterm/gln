@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [SectionConjectur
 
 [CompletionReduction/Main](Main.lean) → [Statement/Main](../Statement/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L111) at line 111
+## Statement of `genus_le_of_isSeparable`
 
-~~~lean
-theorem SectionsAndComplements.sectionConjecture_good (hLib : FunctionField₂.RiemannRochCurve.RiemannRochHypotheses) (hRE : FunctionField₂.RiemannExistenceStatement) (hH : FunctionField₂.MochizukiHomThe…
-~~~
+In this directory, [CompletionReduction.GenusSeparableConstants](GenusSeparableConstants.lean#L219) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenusSeparableConstants.lean](GenusSeparableConstants.lean#L219) at line 219
+- $( \mathsf{hc} : \forall a : \Phi_{0} , \mathsf{IsAlgebraic} \thinspace \kappa_{0} \thinspace a \to a \in ( \mathsf{algebraMap} \thinspace \kappa_{0} \thinspace \Phi_{0} ) . \mathsf{range} )$
 
-~~~lean
-theorem genus_le_of_isSeparable (hc : ∀ a : Φ₀, IsAlgebraic κ₀ a → a ∈ (algebraMap κ₀ Φ₀).range)
-~~~
+- $( \mathsf{top} : \mathbf{N1} . \mathsf{adjoin} \thinspace \Phi_{0} \thinspace ( \mathsf{Set} . \mathsf{range} \thinspace ( \mathsf{algebraMap} \thinspace \kappa \thinspace \Phi ) ) = \top )$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`.
+
+The conclusion is
+
+$$
+\mathsf{genus} \thinspace \kappa \thinspace \Phi \le \mathsf{genus} \thinspace \kappa_{0} \thinspace \Phi_{0}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem genus_le_of_isSeparable
+    (hc : ∀ a : Φ₀, IsAlgebraic κ₀ a → a ∈ (algebraMap κ₀ Φ₀).range)
+    (top : IntermediateField.adjoin Φ₀ (Set.range (algebraMap κ Φ)) = ⊤) :
+    genus κ Φ ≤ genus κ₀ Φ₀
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RegularDifferentials"]
+    m1["GenusSeparableConstants"]
+    m2["Places"]
+    m3["Main"]
+    m4["FunctionFieldForm"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[ConstantExtensions.RegularDifferentials](../ConstantExtensions/RegularDifferentials.lean) · [CompletionReduction.GenusSeparableConstants](GenusSeparableConstants.lean) · [UnramifiedOutsideS.Places](../UnramifiedOutsideS/Places.lean) · [CompletionReduction.Main](Main.lean) · [OpenCurves.FunctionFieldForm](../OpenCurves/FunctionFieldForm.lean)
 
 ## Files here
 
@@ -58,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | OpenCurves | 1 | [CompletionReduction/GenusSeparableConstants](GenusSeparableConstants.lean) → [OpenCurves/FunctionFieldForm](../OpenCurves/FunctionFieldForm.lean) |
 | Statement | 1 | [CompletionReduction/Main](Main.lean) → [Statement/Main](../Statement/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

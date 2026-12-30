@@ -16,17 +16,49 @@ One exit from this directory is [LanglandsClassification/Main](LanglandsClassifi
 
 [LanglandsClassification/Main](LanglandsClassification/Main.lean) → [ArchimedeanComponents/CoefficientDecay](../../../Results/AllFields/ArchimedeanComponents/CoefficientDecay.lean) → [ArchimedeanComponents/Main](../../../Results/AllFields/ArchimedeanComponents/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [LanglandsClassification/Main.lean](LanglandsClassification/Main.lean#L30) at line 30
+## Statement of `col_cases`
 
-~~~lean
-theorem parR_iff {K : Type} [Field K] [NumberField K] {n : ℕ} (π : Cusp K (Fin n)) (w) (φ) :
-~~~
+In this subtree, [JacquetIntegrals.SchurComplement](JacquetIntegrals/SchurComplement.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LanglandsClassification/Statement.lean](LanglandsClassification/Statement.lean#L1661) at line 1661
+- $( j : \mathsf{Fin} \thinspace ( N + s ) )$
 
-~~~lean
-theorem DP_fin (u : PrincipalSubmoduleCarrier h) : ∃ S : Submodule ℂ (PrincipalSubmoduleCarrier h), FiniteDimensional ℂ S ∧ u ∈ S ∧ ∀ i, ∀ w ∈ S, LieAlgebraActionOnModule h (yy i) w ∈ S :=
-~~~
+The conclusion is
+
+$$
+( \exists l , j = \mathsf{iL} \thinspace l ) \lor \exists a , j = \mathsf{iR} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem col_cases
+    (j : Fin (N + s)) :
+    (∃ l, j = iL l) ∨ ∃ a, j = iR a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RealComplexStatement"]
+    m1["SchurComplement"]
+    m2["FourierInjectivity"]
+    m3["UnipotentCoordinates"]
+    m4["Main"]
+    m5["CuspFormFamily"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ArchimedeanWhittaker.RealComplexStatement](ArchimedeanWhittaker/RealComplexStatement.lean) · [JacquetIntegrals.SchurComplement](JacquetIntegrals/SchurComplement.lean) · [JacquetIntegrals.FourierInjectivity](JacquetIntegrals/FourierInjectivity.lean) · [JacquetIntegrals.UnipotentCoordinates](JacquetIntegrals/UnipotentCoordinates.lean) · [ArchimedeanZetaIntegrals.Main](ArchimedeanZetaIntegrals/Main.lean) · [CyclicBaseChange.CuspFormFamily](../AutomorphicForms/CyclicBaseChange/CuspFormFamily.lean)
 
 ## Subdirectories
 
@@ -82,5 +114,3 @@ theorem DP_fin (u : PrincipalSubmoduleCarrier h) : ∃ S : Submodule ℂ (Princi
 | LFunctions | 112 | [ArchimedeanTransfer/TwoTwists](ArchimedeanTransfer/TwoTwists.lean) → [RankinSelbergData/NonvanishingRightOfHalf](../LFunctions/RankinSelbergData/NonvanishingRightOfHalf.lean) |
 | TraceFormula | 101 | [ChainMapKernels/ConstantTerm](ChainMapKernels/ConstantTerm.lean) → [TwistedAssembly/Main](../TraceFormula/TwistedAssembly/Main.lean) |
 | Reciprocity | 86 | [ArchimedeanWhittaker/Defs](ArchimedeanWhittaker/Defs.lean) → [Compatibility/Propositions](../../../Reciprocity/LocalLanglands/Compatibility/Propositions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

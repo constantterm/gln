@@ -16,17 +16,51 @@ One exit from this directory is [GaussianFourierTransform](GaussianFourierTransf
 
 [PoissonSummation/GaussianFourierTransform](GaussianFourierTransform.lean) → [Statements/Main](../Statements/Main.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [GaussianFourierTransform.lean](GaussianFourierTransform.lean#L106) at line 106
+## Statement of `one_add_pow_two_mul_le`
 
-~~~lean
-theorem gaussianFourierMatrix_holds : GaussianFourierMatrix := by
-~~~
+In this directory, [PoissonSummation.LatticePoissonTheta](LatticePoissonTheta.lean#L263) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LatticeGaussianTail.lean](LatticeGaussianTail.lean#L91) at line 91
+- $( M : \mathbb{R} )$
 
-~~~lean
-public theorem latticeGaussianTail_holds : LatticeGaussianTail := by
-~~~
+- $( \mathsf{hM} : 0 \le M )$
+
+- $( k : \mathbb{N} )$
+
+The conclusion is
+
+$$
+( 1 + M )^{( 2 \cdot k )} \le 4^{k} \cdot ( 1 + M^{( 2 \cdot k )} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma one_add_pow_two_mul_le
+    (M : ℝ)
+    (hM : 0 ≤ M)
+    (k : ℕ) :
+    (1 + M) ^ (2 * k) ≤ 4 ^ k * (1 + M ^ (2 * k))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LatticePoissonSummation"]
+    m1["LatticePoissonTheta"]
+    m2["Statement"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[PoissonSummation.LatticePoissonSummation](LatticePoissonSummation.lean) · [PoissonSummation.LatticePoissonTheta](LatticePoissonTheta.lean) · [Statements.Statement](../Statements/Statement.lean) · [Statements.Main](../Statements/Main.lean)
 
 ## Files here
 
@@ -55,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Statements | 3 | [PoissonSummation/GaussianFourierTransform](GaussianFourierTransform.lean) → [Statements/Main](../Statements/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

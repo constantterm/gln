@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [RankTwo/Square/M
 
 [Reciprocity/Main](Main.lean) → [Square/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L58) at line 58
+## Statement of `length_perm`
 
-~~~lean
-theorem IsFn₂.tendsto_first (f : Q.IsFn₂ A) (g : Q.IsFn₂ B) (p : 0 < θ) (ξ) :
-~~~
+In this directory, [Reciprocity.ImageLength](ImageLength.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExplicitKernels.lean](ExplicitKernels.lean#L124) at line 124
+- $( g )$
 
-~~~lean
-theorem _root_.RankTwoForms.Square.reciprocal (same : ∀ p, Θ.primes.div p = W.primes.div p) : Reciprocal Θ Y.toRules := by
-~~~
+The conclusion is
+
+$$
+\mathsf{length} \thinspace v \thinspace t \thinspace f \thinspace ( \mathsf{perm} \thinspace g \thinspace X ) = \mathsf{length} \thinspace v \thinspace t \thinspace f \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem length_perm
+    (g) :
+    length v t f (perm g X) = length v t f X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["ImageLength"]
+    m2["LocalVolume"]
+    m3["TestAtPlace"]
+    m4["TaylorLengths"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Reductions.Main](../../../Foundations/Motives/Reductions/Main.lean) · [Reciprocity.ImageLength](ImageLength.lean) · [Reductions.LocalVolume](../../../Foundations/Motives/Reductions/LocalVolume.lean) · [ValuedLimits.TestAtPlace](../../Foundations/ValuedLimits/TestAtPlace.lean) · [Reciprocity.TaylorLengths](TaylorLengths.lean)
 
 ## Files here
 
@@ -70,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Interpolation | 1 | [Reciprocity/Basic](Basic.lean) → [HeightBoundsCost/TiltedHeightLimit](../Interpolation/HeightBoundsCost/TiltedHeightLimit.lean) |
 | Lift | 1 | [Reciprocity/Basic](Basic.lean) → [Series/ModerateSequences](../../Lift/NearModule/Series/ModerateSequences.lean) |
 | Main.lean | 1 | [Reciprocity/Main](Main.lean) → [Square/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

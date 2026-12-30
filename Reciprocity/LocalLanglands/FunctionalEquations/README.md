@@ -16,17 +16,47 @@ One exit from this directory is [DeligneSerre](DeligneSerre.lean), imported by [
 
 [FunctionalEquations/DeligneSerre](DeligneSerre.lean) → [Poles/PoleOrder](../../../Results/Clauses/LFunctions/Poles/PoleOrder.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [DeligneSerre.lean](DeligneSerre.lean#L119) at line 119
+## Statement of `conj_gammaReal`
 
-~~~lean
-theorem s_two : St_two := by
-~~~
+In this directory, [FunctionalEquations.DeligneSerre](DeligneSerre.lean#L99) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Comparison.lean](Comparison.lean#L93) at line 93
+- $( s : \mathbb{C} )$
 
-~~~lean
-theorem s_cmp : St_cmp := by
-~~~
+The conclusion is
+
+$$
+\mathsf{conj} \thinspace ( \mathsf{Gamma} \mathbb{R} \thinspace s ) = \mathsf{Gamma} \mathbb{R} \thinspace ( \mathsf{conj} \thinspace s )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_gammaReal
+    (s : ℂ) :
+    conj (Gammaℝ s) = Gammaℝ (conj s)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GroupPropositions"]
+    m1["DeligneSerre"]
+    m2["Products"]
+    m3["PoleOrder"]
+    m4["FromPrerequisites"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Compatibility.GroupPropositions](../Compatibility/GroupPropositions.lean) · [FunctionalEquations.DeligneSerre](DeligneSerre.lean) · [FunctionalEquations.Products](Products.lean) · [Poles.PoleOrder](../../../Results/Clauses/LFunctions/Poles/PoleOrder.lean) · [Compatibility.FromPrerequisites](../Compatibility/FromPrerequisites.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Compatibility | 3 | [FunctionalEquations/Comparison](Comparison.lean) → [Compatibility/FromPrerequisites](../Compatibility/FromPrerequisites.lean) |
 | Results | 1 | [FunctionalEquations/DeligneSerre](DeligneSerre.lean) → [Poles/PoleOrder](../../../Results/Clauses/LFunctions/Poles/PoleOrder.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

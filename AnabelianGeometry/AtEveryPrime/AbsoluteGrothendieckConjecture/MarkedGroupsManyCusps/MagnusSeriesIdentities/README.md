@@ -16,17 +16,44 @@ One exit from this directory is [FreeBasis/Part01](FreeBasis/Part01.lean), impor
 
 [FreeBasis/Part01](FreeBasis/Part01.lean) → [WeightOneNotAlone/Main](../../HomologyCharacter/WeightOneNotAlone/Main.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FreeBasis/Part01.lean](FreeBasis/Part01.lean#L8) at line 8
+## Statement of `derivSymmetricPart_holds_atEveryPrime`
 
-~~~lean
-theorem magnusIdentityOne_freeBasis_holds_atEveryPrime (p : ℕ) [Fact p.Prime] : ExistsMagnusSeriesAnyBasisAtEveryPrime p := by
-~~~
+In this directory, [MagnusSeriesIdentities.StuffleRelation](StuffleRelation.lean#L13) gives the following theorem. Section variables and instances remain in scope.
 
-From [ActionCoefficients.lean](ActionCoefficients.lean#L12) at line 12
+Here $\mathbf{N1}$ denotes `DerivSymmetricPartAtEveryPrime`.
 
-~~~lean
-theorem magnusCoordRepAnyBasis_holds_atEveryPrime : MagnusCoordRepAnyBasisAtEveryPrime p := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem derivSymmetricPart_holds_atEveryPrime :
+    DerivSymmetricPartAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FreeBasis"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Marked<br/>GroupsManyCusps.MagnusSeriesIdentities.StuffleRelation"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.Marked<br/>GroupsManyCusps.MagnusSeriesIdentities.StuffleRelation"]
+    m3["ProvedStatements"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ProjectorKernelDimension.FreeBasis](../ProjectorKernelDimension/FreeBasis.lean) · [MagnusSeriesIdentities.StuffleRelation](StuffleRelation.lean) · [MagnusSeriesIdentities.StuffleRelation](../../../../AbsoluteGrothendieckConjecture/MarkedGroupsManyCusps/MagnusSeriesIdentities/StuffleRelation.lean) · [Assembly.ProvedStatements](../Assembly/ProvedStatements.lean)
 
 ## Subdirectories
 
@@ -67,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 3 | [MagnusSeriesIdentities/ActionDerivative](ActionDerivative.lean) → [Assembly/ProvedStatements](../Assembly/ProvedStatements.lean) |
 | InnerNilpotentPart | 3 | [MagnusSeriesIdentities/ActionCoefficients](ActionCoefficients.lean) → [RankBound/MagnusDerivative](../../InnerNilpotentPart/RankBound/MagnusDerivative.lean) |
 | IwasawaAlgebraModules | 3 | [MagnusSeriesIdentities/ActionCoefficients](ActionCoefficients.lean) → [Words/LinearEigenvalues](../../IwasawaAlgebraModules/Words/LinearEigenvalues.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [CyclotomicCharacter](CyclotomicCharacter.lean),
 
 [Stabilisers/CyclotomicCharacter](CyclotomicCharacter.lean) → [HodgeTateWeights/FinitelyManyNodalPlaces](../../../ReciprocityLaw/HodgeTateWeights/FinitelyManyNodalPlaces.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CyclotomicCharacter.lean](CyclotomicCharacter.lean#L37) at line 37
+## Statement of `nodal_of_leglessNodalConclusion`
 
-~~~lean
-theorem graphFixing_conj_flag_eq_pow_cyclotomic (hS : HasHyperbolicVertexGroups G x) (b : GraphFlag k n) {g : ℕ}
-~~~
+In this directory, [Stabilisers.VertexCurves](VertexCurves.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Functoriality.lean](Functoriality.lean#L58) at line 58
+- $\lbrace k \thinspace g : \mathbb{N} \rbrace$
 
-~~~lean
-theorem st_fun (hRig : st_Rig p) (h1 : Con_Cut) (h2 : Cov_Cut) (h3 : Cpl_Cut p) : FunAuxiliaryStatement p := by
-~~~
+- $\lbrace G : \mathbf{N1} \thinspace \pi . \mathsf{ker} \thinspace k \thinspace 0 \rbrace$
+
+- $( h : \mathbf{N2} \thinspace p \thinspace \pi \thinspace g \thinspace G )$
+
+Here $\mathbf{N1}$ denotes `CuspidalGraphOfGroups`, $\mathbf{N2}$ denotes `LeglessNodalConclusion`.
+
+The conclusion is
+
+$$
+\mathsf{Nod} \thinspace p \thinspace \pi \thinspace ( \mathsf{nl} \thinspace \pi . \mathsf{ker} ) \thinspace g \thinspace G
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nodal_of_leglessNodalConclusion
+    {k g : ℕ}
+    {G : CuspidalGraphOfGroups π.ker k 0}
+    (h : LeglessNodalConclusion p π g G) :
+    Nod p π (nl π.ker) g G
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NodalDataIntermediate<br/>Statements"]
+    m1["VertexCurves"]
+    m2["ActionOnGraph"]
+    m3["NodalData"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ClosedProfiniteNodal.NodalDataIntermediateStatements](../NodalDataIntermediateStatements.lean) · [Stabilisers.VertexCurves](VertexCurves.lean) · [GraphFunctoriality.ActionOnGraph](../../NodalDataProfiniteIntegers/GraphFunctoriality/ActionOnGraph.lean) · [ClosedProfiniteNodal.NodalData](../NodalData.lean)
 
 ## Files here
 
@@ -65,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | NodalData.lean | 2 | [Stabilisers/Functoriality](Functoriality.lean) → [ClosedProfiniteNodal/NodalData](../NodalData.lean) |
 | ReciprocityLaw | 1 | [Stabilisers/CyclotomicCharacter](CyclotomicCharacter.lean) → [HodgeTateWeights/FinitelyManyNodalPlaces](../../../ReciprocityLaw/HodgeTateWeights/FinitelyManyNodalPlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

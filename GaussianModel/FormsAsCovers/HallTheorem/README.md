@@ -16,17 +16,49 @@ One exit from this directory is [Angles/OrdinaryConstructions/ImaginarySteps](An
 
 [OrdinaryConstructions/ImaginarySteps](Angles/OrdinaryConstructions/ImaginarySteps.lean) → [RationalHeart/HighTwistNarrow](../GenericFibre/RationalHeart/HighTwistNarrow.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Angles/OrdinaryConstructions/ImaginarySteps.lean](Angles/OrdinaryConstructions/ImaginarySteps.lean#L104) at line 104
+## Statement of `op_regular`
 
-~~~lean
-theorem exists_reference : ∃ K₀ > 0, ∀ β > 0, ∃ δ > 0, ∀ z : CentralCharge r, dist z (charge r 1) < δ → ∀ K > 0, ∃ ζ > 0, ∃ C, ∀ (s : Setting r) (σ : Stability s.D),
-~~~
+In this directory, [HallTheorem.PigeonholePrinciple](PigeonholePrinciple.lean#L138) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Angles/RankInHeart.lean](Angles/RankInHeart.lean#L203) at line 203
+- $( x : \mathsf{Op} \thinspace L )$
 
-~~~lean
-theorem rank_of_below' (t : IsTri f g) (h : σ.below a A) (l : a ≤ θ + π / 2 := by angles) : (σ.rankFn θ).r g = (σ.rankFn θ).dim C :=
-~~~
+The conclusion is
+
+$$
+\exists y , x \cdot y \cdot x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem op_regular
+    (x : Op L) :
+    ∃ y, x * y * x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RankRings"]
+    m1["PigeonholePrinciple"]
+    m2["EqualRanks"]
+    m3["SiteColouring"]
+    m4["SplittingIdentity"]
+    m5["Pigeonhole"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[HallTheorem.RankRings](RankRings.lean) · [HallTheorem.PigeonholePrinciple](PigeonholePrinciple.lean) · [Pigeonhole.EqualRanks](../../Ramanujan/Pigeonhole/EqualRanks.lean) · [HallTheorem.SiteColouring](SiteColouring.lean) · [HallTheorem.SplittingIdentity](SplittingIdentity.lean) · [PiecesTheorem.Pigeonhole](../MainTheorem/PiecesTheorem/Pigeonhole.lean)
 
 ## Subdirectories
 
@@ -76,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Bounds | 13 | [HallTheorem/RankRings](RankRings.lean) → [Base/Transversality](../Bounds/Base/Transversality.lean) |
 | ShtukaSquare | 8 | [HallTheorem/RankRings](RankRings.lean) → [Flatness/TriangularRank](../ShtukaSquare/Flatness/TriangularRank.lean) |
 | GenericFibre | 5 | [OrdinaryConstructions/ImaginarySteps](Angles/OrdinaryConstructions/ImaginarySteps.lean) → [RationalHeart/HighTwistNarrow](../GenericFibre/RationalHeart/HighTwistNarrow.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

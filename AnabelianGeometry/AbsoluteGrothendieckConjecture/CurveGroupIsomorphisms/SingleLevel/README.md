@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [SingleLevel/Main](Main.lean) → [CurveGroupIsomorphisms/Main](../Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L52) at line 52
+## Statement of `exists_galois_descent_of_mem_openSubgroup`
 
-~~~lean
-theorem levelIsomorphism_of_germIsomorphism {c : Prop} (hL : Lev_Cut p) (hI : IsomOverOpenSubgroupFromFields p c) : IsomTheoremAtOneLevel p c := by
-~~~
+In this directory, [SingleLevel.OpenSubgroupField](OpenSubgroupField.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CoverAsCurve.lean](CoverAsCurve.lean#L15) at line 15
+- $( h : \mathbf{N1} \thinspace p \thinspace \pi \thinspace U \thinspace q \thinspace \pi 1 \thinspace i )$
 
-~~~lean
-theorem exists_cover_isCurve_over_openSubgroup {F E J F1 M1 : Type} [Group F] [TopologicalSpace F] [Group E] [TopologicalSpace E]
-~~~
+- $( \gamma : \mathsf{GaM} \thinspace M )$
+
+- $( h \gamma : \pi \thinspace \gamma \in U )$
+
+Here $\mathbf{N1}$ denotes `identifiesOpenSubgroupField`, $\mathbf{N2}$ denotes `AlgebraicClosure`.
+
+The conclusion is
+
+$$
+\exists \gamma 1 : \mathsf{GaM} \thinspace \mathsf{M1} , \forall z : \mathbf{N2} \thinspace \mathsf{M1} , \gamma \thinspace ( i \thinspace z ) = i \thinspace ( \gamma 1 \thinspace z )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_galois_descent_of_mem_openSubgroup
+    (h : identifiesOpenSubgroupField p π U q π1 i)
+    (γ : GaM M)
+    (hγ : π γ ∈ U) :
+    ∃ γ1 : GaM M1, ∀ z : AlgebraicClosure M1, γ (i z) = i (γ1 z)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["OpenSubgroupField"]
+    m2["IsomorphismExtension"]
+    m3["CoverClosure"]
+    m4["CoverGroupAction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[CurveGroupIsomorphisms.Statement](../Statement.lean) · [SingleLevel.OpenSubgroupField](OpenSubgroupField.lean) · [Assembly.IsomorphismExtension](../../ProPIsomorphisms/Assembly/IsomorphismExtension.lean) · [SingleLevel.CoverClosure](CoverClosure.lean) · [SingleLevel.CoverGroupAction](CoverGroupAction.lean)
 
 ## Files here
 
@@ -58,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [SingleLevel/Main](Main.lean) → [CurveGroupIsomorphisms/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

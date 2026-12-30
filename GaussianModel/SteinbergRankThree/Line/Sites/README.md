@@ -16,17 +16,49 @@ One exit from this directory is [IdeleModulus](IdeleModulus.lean), imported by [
 
 [Sites/IdeleModulus](IdeleModulus.lean) → [Rationality/Descent](../Rationality/Descent.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IdeleModulus.lean](IdeleModulus.lean#L57) at line 57
+## Statement of `of_orders_ne_zero`
 
-~~~lean
-@[simp] theorem mass_pullProfile (α : Profile (Shift v)) : (pullProfile g α).mass = α.mass / modulus g := mass_pull g α
-~~~
+In this directory, [Sites.VanishingOrders](VanishingOrders.lean#L67) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Pullback.lean](Pullback.lean#L62) at line 62
+- $( h : \mathsf{orders} \thinspace r \thinspace N \thinspace D \thinspace a \ne 0 )$
 
-~~~lean
-theorem isBox_pull (m : IsBox α A B) : IsBox (pullProfile g α) (pull g A) (pull g B) := fun u' u => by simpa [smul_sub] using m (g • u') (g • u)
-~~~
+The conclusion is
+
+$$
+a \in \mathsf{disc} \thinspace v \thinspace r \land 0 \lt D \thinspace ( \mathsf{addr} \thinspace v \thinspace a )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem of_orders_ne_zero
+    (h : orders r N D a ≠ 0) :
+    a ∈ disc v r ∧ 0 < D (addr v a)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Equidistribution"]
+    m1["VanishingOrders"]
+    m2["PoleFrames"]
+    m3["Poles"]
+    m4["TwoVariableReduction"]
+    m5["GaussNorm"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Sites.Equidistribution](Equidistribution.lean) · [Sites.VanishingOrders](VanishingOrders.lean) · [Line.PoleFrames](../PoleFrames.lean) · [Sites.Poles](Poles.lean) · [Diagonals.TwoVariableReduction](../Diagonals/TwoVariableReduction.lean) · [Frames.GaussNorm](../Frames/GaussNorm.lean)
 
 ## Files here
 
@@ -69,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Coordinates | 2 | [Sites/Discs](Discs.lean) → [SpecialPoints/StandardVertex](../../Coordinates/SpecialPoints/StandardVertex.lean) |
 | Diagonals | 2 | [Sites/AffineGroup](AffineGroup.lean) → [Diagonals/FrameGroups](../Diagonals/FrameGroups.lean) |
 | Frames | 2 | [Sites/Poles](Poles.lean) → [Frames/LaurentPartialFractions](../Frames/LaurentPartialFractions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

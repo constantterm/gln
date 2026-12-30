@@ -16,17 +16,63 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Implica
 
 [FrameExistence/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L16) at line 16
+## Statement of `kAut_inv_inv`
 
-~~~lean
-theorem frameExistence_of_hypotheses (hSw : JacobianGaloisAuxiliaryE) (hAu0 : CurveAutomorphismProperties) (hDe : DerivationStatement) (hKth : Kth) (hInducedJacobianMapProperty : InducedJacobianMapPrope…
-~~~
+In this directory, [FrameExistence.PowerAutomorphism](PowerAutomorphism.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InverseAutomorphismAction.lean](InverseAutomorphismAction.lean#L46) at line 46
+- $\lbrace K \thinspace F : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem degreeZeroDivisorPushHom_inv_apply {C : Cv k Ω} {T : ThetaVarietyData k Ω} (i : T.M ≃+ ↥(B.DegreeZeroDivisors Ω C.F)) (γ : C.F ≃ₐ[Ω] C.F) (X : T.M) :
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $[ \mathsf{Algebra} \thinspace K \thinspace F ]$
+
+$$
+( s : B . \mathbf{N1}_{3} \thinspace K \thinspace F )
+$$
+
+Here $\mathbf{N1}$ denotes `ConstantPreservingAut`.
+
+The conclusion is
+
+$$
+s . \mathsf{inv} . \mathsf{inv} = s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem kAut_inv_inv
+    {K F : Type}
+    [Field K]
+    [Field F]
+    [Algebra K F]
+    (s : B.ConstantPreservingAut₃ K F) :
+    s.inv.inv = s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ModelStatements"]
+    m1["PowerAutomorphism"]
+    m2["NonTorsionSum"]
+    m3["Inverse<br/>AutomorphismAction"]
+    m4["KummerClassPrimary"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[FrameExistence.ModelStatements](ModelStatements.lean) · [FrameExistence.PowerAutomorphism](PowerAutomorphism.lean) · [FrameExistence.NonTorsionSum](NonTorsionSum.lean) · [FrameExistence.InverseAutomorphismAction](InverseAutomorphismAction.lean) · [FrameExistence.KummerClassPrimary](KummerClassPrimary.lean)
 
 ## Files here
 
@@ -90,5 +136,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FrameFrobeniusPowers | 1 | [FrameExistence/ThetaDivisorScalarMultiples](ThetaDivisorScalarMultiples.lean) → [FrameFrobeniusPowers/RootField](../FrameFrobeniusPowers/RootField.lean) |
 | IsotypicPicard | 1 | [FrameExistence/InverseAutomorphismAction](InverseAutomorphismAction.lean) → [IsotypicPicard/CombinationNonconstant](../IsotypicPicard/CombinationNonconstant.lean) |
 | NoInvolution | 1 | [FrameExistence/FunctionFieldAlgebra](FunctionFieldAlgebra.lean) → [NoInvolution/FunctionFieldAutomorphism](../NoInvolution/FunctionFieldAutomorphism.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

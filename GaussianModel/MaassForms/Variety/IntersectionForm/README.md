@@ -16,17 +16,45 @@ One exit from this directory is [ClassPolynomials](ClassPolynomials.lean), impor
 
 [IntersectionForm/ClassPolynomials](ClassPolynomials.lean) → [Toric/PositiveMixedNumbers](../../../AllRanks/Toric/PositiveMixedNumbers.lean) → … 4 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ClassPolynomials.lean](ClassPolynomials.lean#L162) at line 162
+## Statement of `exists_summands`
 
-~~~lean
-theorem moving_nonneg {c : 𝓕.Chow} (m : Moving c) (f : 𝓕.Chow →ₗ[ℝ] ℝ) (h : ∀ L, (∀ α ∈ L, Nef α) → 0 ≤ f (monomial L)) : 0 ≤ f c := by
-~~~
+In this directory, [IntersectionForm.PointCountLinearity](PointCountLinearity.lean#L69) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L34) at line 34
+- $( n : \forall \alpha \in L , \mathsf{Nef} \thinspace \alpha )$
 
-~~~lean
-theorem inter_prod_eq {α : Type} (s : Finset α) (ξ : α → 𝓕.Cl) (h : s.card = Fintype.card ι) :
-~~~
+The conclusion is
+
+$$
+\exists \gamma , \mathsf{Nef} \thinspace \gamma \land \forall \alpha \in L , \exists \beta , \mathsf{Nef} \thinspace \beta \land \gamma = \alpha + \beta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_summands
+    (n : ∀ α ∈ L, Nef α) :
+    ∃ γ, Nef γ ∧ ∀ α ∈ L, ∃ β, Nef β ∧ γ = α + β
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LineBundleRay"]
+    m1["PointCountLinearity"]
+    m2["Existence"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[IntersectionForm.LineBundleRay](LineBundleRay.lean) · [IntersectionForm.PointCountLinearity](PointCountLinearity.lean) · [IntersectionForm.Existence](Existence.lean) · [Variety.Main](../Main.lean)
 
 ## Files here
 
@@ -69,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllRanks | 2 | [IntersectionForm/ClassPolynomials](ClassPolynomials.lean) → [Toric/PositiveMixedNumbers](../../../AllRanks/Toric/PositiveMixedNumbers.lean) |
 | Classes | 2 | [IntersectionForm/Main](Main.lean) → [Invariance/NumericalRing](../../Classes/Invariance/NumericalRing.lean) |
 | FormsAsCovers | 2 | [IntersectionForm/ClassPolynomials](ClassPolynomials.lean) → [LongProducts/Toric](../../../FormsAsCovers/ShtukaSquare/LongProducts/Toric.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

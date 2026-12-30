@@ -16,17 +16,50 @@ One exit from this directory is [Bertini/ProjectiveSpace](Bertini/ProjectiveSpac
 
 [Bertini/ProjectiveSpace](Bertini/ProjectiveSpace.lean) → [AbelianVarieties/Projectivity](../../../Results/AllFields/AbelianVarieties/Projectivity.lean) → [AbelianVarieties/Main](../../../Results/AllFields/AbelianVarieties/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Bertini/ProjectiveSpace.lean](Bertini/ProjectiveSpace.lean#L153) at line 153
+## Statement of `HasCoords.exists_unit`
 
-~~~lean
-theorem IsVariety.baseChange (h : IsVariety d f) {ψ : R →+* R'} {f' : X' ⟶ Spec (.of R')} {p : X' ⟶ X}
-~~~
+In this subtree, [Bertini.HomogeneousCoordinates](Bertini/HomogeneousCoordinates.lean#L231) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Bertini/GoodModels.lean](Bertini/GoodModels.lean#L43) at line 43
+- $( h : \mathsf{HasCoords} \thinspace g \thinspace a )$
 
-~~~lean
-theorem IsVariety.eventually_model {k : Type} [Field k] [NumberField k] {X : Scheme.{0}} {f : X ⟶ Spec (.of k)} {d : ℕ} (h : IsVariety d f) :
-~~~
+- $( h^{\prime} : \mathsf{HasCoords} \thinspace g \thinspace a^{\prime} )$
+
+The conclusion is
+
+$$
+\exists u : B , \mathsf{IsUnit} \thinspace u \land \forall l , a^{\prime} \thinspace l = u \cdot a \thinspace l
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem HasCoords.exists_unit
+    (h : HasCoords g a)
+    (h' : HasCoords g a') :
+    ∃ u : B, IsUnit u ∧ ∀ l, a' l = u * a l
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["HomogeneousCoordinates"]
+    m2["ProjectiveSpace"]
+    m3["ProjectiveSpaceSmooth"]
+    m4["Statement"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[WeightMonodromy.Defs](../EtaleCohomology/WeightMonodromy/Defs.lean) · [Bertini.HomogeneousCoordinates](Bertini/HomogeneousCoordinates.lean) · [Bertini.ProjectiveSpace](Bertini/ProjectiveSpace.lean) · [IntegralModels.ProjectiveSpaceSmooth](IntegralModels/ProjectiveSpaceSmooth.lean) · [HodgeNumbers.Statement](../../../Results/Clauses/PadicHodgeTheory/HodgeNumbers/Statement.lean)
 
 ## Subdirectories
 
@@ -58,5 +91,3 @@ theorem IsVariety.eventually_model {k : Type} [Field k] [NumberField k] {X : Sch
 | RigidGeometry | 12 | [Bertini/GoodModels](Bertini/GoodModels.lean) → [EtaleCharts/SchemeTheoreticClosure](../RigidGeometry/EtaleCharts/SchemeTheoreticClosure.lean) |
 | EtaleCohomology | 11 | [Bertini/GoodModels](Bertini/GoodModels.lean) → [DelignePurity/GoodReduction](../EtaleCohomology/DelignePurity/GoodReduction.lean) |
 | PadicHodgeTheory | 9 | [IntegralModels/RestrictionOfScalars](IntegralModels/RestrictionOfScalars.lean) → [DeRhamComparison/FaltingsPadicFields](../PadicHodgeTheory/DeRhamComparison/FaltingsPadicFields.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

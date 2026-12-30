@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [LefschetzCongrue
 
 [TensorPowerTrace/Main](Main.lean) → [Lefschetz/PowerFormula](../../../AllFields/BaseChange/LefschetzCongruence/Lefschetz/PowerFormula.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L403) at line 403
+## Statement of `mem_splittingCycles_succ`
 
-~~~lean
-theorem finiteCoh_and_lefschetz_shift_eq {W : Type} [CommRing W] [IsDomain W] [CharZero W] [IsDiscreteValuationRing W] [IsAdicComplete (maximalIdeal W) W]
-~~~
+In this directory, [TensorPowerTrace.FieldSplitting](FieldSplitting.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HomotopyInvariance.lean](HomotopyInvariance.lean#L38) at line 38
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem cohIso_of_isIso (u : C ⟶ D) [IsIso u] : ArtinAllFields.Tr.CohIso u := by
-~~~
+- $\lbrace x : K . X \thinspace ( n + 1 ) \rbrace$
+
+Here $\mathbf{N1}$ denotes `SplittingCycles`.
+
+The conclusion is
+
+$$
+x \in \mathbf{N1} \thinspace K \thinspace ( n + 1 ) \leftrightarrow ( K . d \thinspace ( n + 1 ) \thinspace n ) . \mathsf{hom} \thinspace x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_splittingCycles_succ
+    {n : ℕ}
+    {x : K.X (n + 1)} :
+    x ∈ SplittingCycles K (n + 1) ↔ (K.d (n + 1) n).hom x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FieldSplitting"]
+    m1["Main"]
+    m2["PowerFormula"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[TensorPowerTrace.FieldSplitting](FieldSplitting.lean) · [TensorPowerTrace.Main](Main.lean) · [Lefschetz.PowerFormula](../../../AllFields/BaseChange/LefschetzCongruence/Lefschetz/PowerFormula.lean)
 
 ## Files here
 
@@ -61,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [TensorPowerTrace/Main](Main.lean) → [Lefschetz/PowerFormula](../../../AllFields/BaseChange/LefschetzCongruence/Lefschetz/PowerFormula.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,52 @@ One exit from this directory is [Statement](Statement.lean), imported by [Proofs
 
 [PairGroupings/Statement](Statement.lean) → [PairGroupings/TensorProduct](../Proofs/PairGroupings/TensorProduct.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L21) at line 21
+## Statement of `mem_multisetTensor_iff`
 
-~~~lean
-structure MultisetTensorRules (k : Type) [Field k] [NumberField k] : Prop where
-~~~
+In a related module on the import path, [PairGroupings.TensorMembership](../Proofs/PairGroupings/TensorMembership.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace a \thinspace b : \mathsf{Multiset} \thinspace \mathbb{C} \rbrace$
+
+- $\lbrace z : \mathbb{C} \rbrace$
+
+The conclusion is
+
+$$
+z \in \mathsf{ten} \thinspace a \thinspace b \leftrightarrow \exists x \in a , \exists y \in b , x \cdot y = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_multisetTensor_iff
+    {a b : Multiset ℂ}
+    {z : ℂ} :
+    z ∈ ten a b ↔ ∃ x ∈ a, ∃ y ∈ b, x * y = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["TensorMembership"]
+    m2["Defs"]
+    m3["ProductsAndLifts"]
+    m4["TensorProduct"]
+    m5["ConjugateFactors"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[PairGroupings.Statement](Statement.lean) · [PairGroupings.TensorMembership](../Proofs/PairGroupings/TensorMembership.lean) · [LogarithmicDerivatives.Defs](../LogarithmicDerivatives/Defs.lean) · [SatakeSystems.ProductsAndLifts](../SatakeSystems/ProductsAndLifts.lean) · [PairGroupings.TensorProduct](../Proofs/PairGroupings/TensorProduct.lean) · [PairGroupings.ConjugateFactors](../Proofs/PairGroupings/ConjugateFactors.lean)
 
 ## Files here
 
@@ -47,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Proofs | 8 | [PairGroupings/Statement](Statement.lean) → [PairGroupings/ConjugateFactors](../Proofs/PairGroupings/ConjugateFactors.lean) |
 | StandardLFunctions | 1 | [PairGroupings/Statement](Statement.lean) → [StandardLFunctions/Continuation](../StandardLFunctions/Continuation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

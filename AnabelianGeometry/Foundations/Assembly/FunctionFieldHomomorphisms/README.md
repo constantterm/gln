@@ -16,17 +16,62 @@ One exit from this directory is [GlobalStatements](GlobalStatements.lean), impor
 
 [FunctionFieldHomomorphisms/GlobalStatements](GlobalStatements.lean) → [KummerMatching/Statements](../../FieldTheory/KummerMatching/Statements.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GlobalStatements.lean](GlobalStatements.lean#L103) at line 103
+## Statement of `exists_forall_coeff_mem_omm`
 
-~~~lean
-theorem uniform_automorphism_of_steps (h1 : PointwiseAutomorphismExists) (h2 : OuterAutomorphismOffClosedSubgroup) (h3 : ClosedCoverHasOpenSubgroup) (h4 : UniformAutomorphismByCompactness) : BlockG := by
-~~~
+In this directory, [FunctionFieldHomomorphisms.GlobalStatements](GlobalStatements.lean#L93) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Local.lean](Local.lean#L8) at line 8
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem local_block_holds : BlockL := blockL_of_representationPullback representationPullback_holds
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $( D : \mathsf{HE} . \mathsf{Datum} \thinspace K )$
+
+- $( \mathsf{hmono} : \mathsf{Monotone} \thinspace D . \mathsf{Omm} )$
+
+- $( \mathsf{hex} : \forall x : D . \mathsf{Om} , \exists m , x \in D . \mathsf{Omm} \thinspace m )$
+
+- $( P : \mathsf{Polynomial} \thinspace D . \mathsf{Om} )$
+
+The conclusion is
+
+$$
+\exists M , \forall n , P . \mathsf{coeff} \thinspace n \in D . \mathsf{Omm} \thinspace M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_forall_coeff_mem_omm
+    {K : Type}
+    [Field K]
+    (D : HE.Datum K)
+    (hmono : Monotone D.Omm)
+    (hex : ∀ x : D.Om, ∃ m, x ∈ D.Omm m)
+    (P : Polynomial D.Om) :
+    ∃ M, ∀ n, P.coeff n ∈ D.Omm M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FieldMaps"]
+    m1["GlobalStatements"]
+    m2["GlobalFromParts"]
+    m3["Statements"]
+    m4["FrobeniusFixedPoints"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Reconstruction.FieldMaps](../Reconstruction/FieldMaps.lean) · [FunctionFieldHomomorphisms.GlobalStatements](GlobalStatements.lean) · [FunctionFieldHomomorphisms.GlobalFromParts](GlobalFromParts.lean) · [KummerMatching.Statements](../../FieldTheory/KummerMatching/Statements.lean) · [ConstantAutomorphismLimits.FrobeniusFixedPoints](../../FieldTheory/ConstantAutomorphismLimits/FrobeniusFixedPoints.lean)
 
 ## Files here
 
@@ -68,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | WeakChebotarevDischarged | 3 | [FunctionFieldHomomorphisms/Local](Local.lean) → [WeakChebotarevDischarged/FromOneHypothesis](../WeakChebotarevDischarged/FromOneHypothesis.lean) |
 | FundamentalGroups | 1 | [FunctionFieldHomomorphisms/LocalStructure](LocalStructure.lean) → [ExponentOne/FinitelyManyPoints](../../FundamentalGroups/ExponentOne/FinitelyManyPoints.lean) |
 | Valuations | 1 | [FunctionFieldHomomorphisms/LocalStructure](LocalStructure.lean) → [ProjectiveLinePoints/Main](../../Valuations/ProjectiveLinePoints/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

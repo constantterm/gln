@@ -16,17 +16,49 @@ One exit from this directory is [Block](Block.lean), imported by [PatchedComplex
 
 [EdgeDivisor/Block](Block.lean) → [RegularPoints/Edge](../../../AllFields/EveryField/PatchedComplexes/RegularPoints/Edge.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Block.lean](Block.lean#L110) at line 110
+## Statement of `exists_deep`
 
-~~~lean
-theorem spans_sub {k : Type} [Field k] {c : ℕ} (hc : c + 1 ≤ n) {Q : GPt D.K n k} {Q' : GPt D.K 1 k} (h : Q.Spans)
-~~~
+In a related module on the import path, [Towers.ZetaChangeOfLevel](../../../AllFields/BaseChange/Towers/ZetaChangeOfLevel.lean#L65) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FarPoints.lean](FarPoints.lean#L11) at line 11
+- $( \mathsf{hS} : S . \mathsf{Full} )$
 
-~~~lean
-theorem zeta_notMem [𝔭.IsPrime] (free : ∀ w ∈ S, ¬ S.Collides 𝔭 w) (e : corank S 𝔭 = 0) : S.zeta ∉ 𝔭 := fun hz0 => by
-~~~
+The conclusion is
+
+$$
+\exists w \in S , w . \mathsf{IsDeep} \thinspace F . G
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_deep
+    (hS : S.Full) :
+    ∃ w ∈ S, w.IsDeep F.G
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ZetaChangeOfLevel"]
+    m1["FarPoints"]
+    m2["RegularPoint"]
+    m3["Edge"]
+    m4["FullLevel"]
+    m5["CorankOne"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m4 --> m0
+    m5 --> m0
+```
+
+[Towers.ZetaChangeOfLevel](../../../AllFields/BaseChange/Towers/ZetaChangeOfLevel.lean) · [EdgeDivisor.FarPoints](FarPoints.lean) · [RegularPoints.RegularPoint](../../../AllFields/EveryField/PatchedComplexes/RegularPoints/RegularPoint.lean) · [RegularPoints.Edge](../../../AllFields/EveryField/PatchedComplexes/RegularPoints/Edge.lean) · [Units.FullLevel](../../../AllFields/BaseChange/Units/FullLevel.lean) · [SelmerClasses.CorankOne](../../../AllFields/BaseChange/SelmerClasses/CorankOne.lean)
 
 ## Files here
 
@@ -52,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 2 | [EdgeDivisor/Block](Block.lean) → [RegularPoints/Edge](../../../AllFields/EveryField/PatchedComplexes/RegularPoints/Edge.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

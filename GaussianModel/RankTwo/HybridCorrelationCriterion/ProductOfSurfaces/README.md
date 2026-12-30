@@ -16,17 +16,52 @@ One exit from this directory is [Existence/PaddingProducts](Existence/PaddingPro
 
 [Existence/PaddingProducts](Existence/PaddingProducts.lean) → [Mass/SectionCount](../Tower/Sections/Mass/SectionCount.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Existence/PaddingProducts.lean](Existence/PaddingProducts.lean#L162) at line 162
+## Statement of `exists_adjoint`
 
-~~~lean
-theorem Hom.tendsto_product (y : (B.scaled u n).Over Y) (l : 0 ≤ Λ) :
-~~~
+In this subtree, [Fibre.WeakLimit](Fibre/WeakLimit.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FlatSystems/Main.lean](FlatSystems/Main.lean#L57) at line 57
+- $( h : S . \mathsf{IsChange} \thinspace T \thinspace f )$
 
-~~~lean
-theorem exists_exchange (n : ℕ) {J : Type} (𝒱 : Ultrafilter J) : ∃ τ : PartialFieldEmb ((A.upow 𝒱).field n) (FieldUltrapower 𝒱 (MultiSurfaceFunctions n A.k)), τ.range ≤ (A.field n).upow 𝒱 ∧
-~~~
+- $( \gamma )$
+
+The conclusion is
+
+$$
+\exists \delta , \forall \beta , \mathsf{dot} \thinspace \gamma \thinspace ( h . \mathsf{cl} \thinspace \beta ) = \mathsf{dot} \thinspace \delta \thinspace \beta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_adjoint
+    (h : S.IsChange T f)
+    (γ) :
+    ∃ δ, ∀ β, dot γ (h.cl β) = dot δ β
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["WeakLimit"]
+    m2["UniformlyTameTerms"]
+    m3["Main"]
+    m4["FixedClassBundles"]
+    m5["UltrapowerClasses"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GenericSurface.Basic](../../GenericSurface/Basic.lean) · [Fibre.WeakLimit](Fibre/WeakLimit.lean) · [Limit.UniformlyTameTerms](../../TameSystems/Limit/UniformlyTameTerms.lean) · [BaseChange.Main](../../BaseChange/Main.lean) · [Fibre.FixedClassBundles](Fibre/FixedClassBundles.lean) · [Fibre.UltrapowerClasses](Fibre/UltrapowerClasses.lean)
 
 ## Subdirectories
 
@@ -77,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Tower | 8 | [Existence/PaddingProducts](Existence/PaddingProducts.lean) → [Mass/SectionCount](../Tower/Sections/Mass/SectionCount.lean) |
 | SteinbergRankThree | 4 | [Existence/Multiplicity](Existence/Multiplicity.lean) → [Smoothing/HolderPowers](../../../SteinbergRankThree/Frames/PolynomialGrowth/Smoothing/HolderPowers.lean) |
 | FormsAsCovers | 1 | [FlatSystems/Flat](FlatSystems/Flat.lean) → [Legs/FibrePower](../../../FormsAsCovers/MainTheorem/PiecesTheorem/Legs/FibrePower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

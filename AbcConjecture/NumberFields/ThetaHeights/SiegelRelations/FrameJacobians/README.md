@@ -16,17 +16,50 @@ One exit from this directory is [AnalyticProperties](AnalyticProperties.lean), i
 
 [FrameJacobians/AnalyticProperties](AnalyticProperties.lean) → [Statements/Main](../Statements/Main.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AnalyticProperties.lean](AnalyticProperties.lean#L264) at line 264
+## Statement of `mem_siegelDomain`
 
-~~~lean
-public theorem thetaAnalyticFramesOf_holds : ThetaAnalyticFramesOf := by
-~~~
+In this directory, [FrameJacobians.UpperBound](UpperBound.lean#L184) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CongruenceTransformation.lean](CongruenceTransformation.lean#L404) at line 404
+- $\lbrace \tau : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace g ) \thinspace ( \mathsf{Fin} \thinspace g ) \thinspace \mathbb{C} \rbrace$
 
-~~~lean
-theorem jacobianCongruenceOf_holds : JacobianCongruenceOf := by
-~~~
+- $( h \tau : \mathsf{Siegel} \thinspace \tau )$
+
+The conclusion is
+
+$$
+\tau \in \mathsf{siegelDomain} \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_siegelDomain
+    {τ : Matrix (Fin g) (Fin g) ℂ}
+    (hτ : Siegel τ) :
+    τ ∈ siegelDomain g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ModularTransformation"]
+    m1["UpperBound"]
+    m2["Main"]
+    m3["GoodLevel"]
+    m4["GaussianFourierTransform"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Statements.ModularTransformation](../Statements/ModularTransformation.lean) · [FrameJacobians.UpperBound](UpperBound.lean) · [Statements.Main](../Statements/Main.lean) · [ThetaHeightComparison.GoodLevel](../../../../../ZilberPink/Siegel/ThetaHeightComparison/GoodLevel.lean) · [PoissonSummation.GaussianFourierTransform](../PoissonSummation/GaussianFourierTransform.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Statements | 7 | [FrameJacobians/AnalyticProperties](AnalyticProperties.lean) → [Statements/Main](../Statements/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

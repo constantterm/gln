@@ -16,17 +16,53 @@ One exit from this directory is [CongruenceSubgroup](CongruenceSubgroup.lean), i
 
 [TowerPoints/CongruenceSubgroup](CongruenceSubgroup.lean) → [TowerPoints/CongruenceSubgroup](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TowerOfLevels/TowerPoints/CongruenceSubgroup.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CongruenceSubgroup.lean](CongruenceSubgroup.lean#L67) at line 67
+## Statement of `theta_mem_FF₃`
 
-~~~lean
-theorem tw_fix_θ {g : ℕ} (G : GaussField₂ p g) (σ : G.De) (j : Fin g) : σ.1 (G.θ j) = G.θ j :=
-~~~
+In this directory, [TowerPoints.CongruenceSubgroup](CongruenceSubgroup.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CocycleSubgroup.lean](CocycleSubgroup.lean#L58) at line 58
+- $\lbrace g : \mathbb{N} \rbrace$
 
-~~~lean
-theorem tw_q_mul {q : (Φ.z 0).G.De → X.F} (hq : Φ.IsLiftSection T τ q) {σ σ' : (Φ.z 0).G.De}
-~~~
+$$
+( G : \mathsf{GaussField}_{2} \thinspace p \thinspace g )
+$$
+
+- $( j : \mathsf{Fin} \thinspace g )$
+
+The conclusion is
+
+$$
+G . \theta \thinspace j \in G . \mathsf{FF}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem theta_mem_FF₃
+    {g : ℕ}
+    (G : GaussField₂ p g)
+    (j : Fin g) :
+    G.θ j ∈ G.FF
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CocycleSubgroup"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>TowerOfLevels.TowerPoints.CongruenceSubgroup"]
+    m2["ConjugateChain"]
+    m3["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>TowerOfLevels.TowerPoints.CongruenceSubgroup"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[TowerPoints.CocycleSubgroup](CocycleSubgroup.lean) · [TowerPoints.CongruenceSubgroup](CongruenceSubgroup.lean) · [TowerPoints.ConjugateChain](ConjugateChain.lean) · [TowerPoints.CongruenceSubgroup](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TowerOfLevels/TowerPoints/CongruenceSubgroup.lean)
 
 ## Files here
 
@@ -86,5 +122,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main02.lean | 2 | [TowerPoints/Cusp02](Cusp02.lean) → [TowerOfLevels/Main02](../Main02.lean) |
 | Results.lean | 2 | [TowerPoints/Cusp](Cusp.lean) → [TowerOfLevels/Results](../Results.lean) |
 | Equivariance | 1 | [TowerPoints/ConjugateChain](ConjugateChain.lean) → [Equivariance/PeriodEquivariance](../Equivariance/PeriodEquivariance.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [LocalComparison](LocalComparison.lean), importe
 
 [ArchimedeanParameters/LocalComparison](LocalComparison.lean) → [ArchimedeanComponents/IrreducibleModules](../../../Results/AllFields/ArchimedeanComponents/IrreducibleModules.lean) → [ArchimedeanComponents/Main](../../../Results/AllFields/ArchimedeanComponents/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [LocalComparison.lean](LocalComparison.lean#L101) at line 101
+## Statement of `fiber_eq_pair_of_card_two`
 
-~~~lean
-theorem local_dictionary : ArchimedeanWeilGroup.L1 :=
-~~~
+In this directory, [ArchimedeanParameters.StandardModuleNonzero](StandardModuleNonzero.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Restriction.lean](Restriction.lean#L50) at line 50
+- $\lbrace i : \mathsf{Fin} \thinspace \beta . r \rbrace$
 
-~~~lean
-theorem iRes (h : ArchimedeanWeilGroup.ArchimedeanWeilGroupFacts) : AutomorphicRepComparison.ArchimedeanRestrictionCompat := by
-~~~
+- $( h : ( \mathsf{fb} \thinspace \beta \thinspace i ) . \mathsf{card} = 2 )$
+
+The conclusion is
+
+$$
+\exists a \thinspace b : \mathsf{Fin} \thinspace n , a . \mathsf{val} + 1 = b . \mathsf{val} \land \mathsf{fb} \thinspace \beta \thinspace i = \lbrace a , b \rbrace
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fiber_eq_pair_of_card_two
+    {i : Fin β.r}
+    (h : (fb β i).card = 2) :
+    ∃ a b : Fin n, a.val + 1 = b.val ∧ fb β i = {a, b}
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DiscreteSeriesFourier"]
+    m1["StandardModuleNonzero"]
+    m2["ContinuousCharacters"]
+    m3["DiscreteSeriesTypes"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ArchimedeanParameters.DiscreteSeriesFourier](DiscreteSeriesFourier.lean) · [ArchimedeanParameters.StandardModuleNonzero](StandardModuleNonzero.lean) · [ArchimedeanParameters.ContinuousCharacters](ContinuousCharacters.lean) · [ArchimedeanParameters.DiscreteSeriesTypes](DiscreteSeriesTypes.lean)
 
 ## Files here
 
@@ -84,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanExactness | 11 | [ArchimedeanParameters/CuspFormStatement](CuspFormStatement.lean) → [ArchimedeanExactness/TransportStatement](../ArchimedeanExactness/TransportStatement.lean) |
 | LFunctions | 8 | [ArchimedeanParameters/Induction](Induction.lean) → [CompletedLFunctions/Contragredient](../LFunctions/CompletedLFunctions/Contragredient.lean) |
 | ArtinConjecture | 7 | [ArchimedeanParameters/GaloisRepresentations](GaloisRepresentations.lean) → [StrongArtin/InfinitePlaces](../../../ArtinConjecture/GaloisFields/Assembly/StrongArtin/InfinitePlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

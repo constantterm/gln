@@ -16,17 +16,47 @@ One exit from this directory is [LeadingTerm](LeadingTerm.lean), imported by [Hy
 
 [Jets/LeadingTerm](LeadingTerm.lean) → [Assembly/Part05](../../Assembly/Part05.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LeadingTerm.lean](LeadingTerm.lean#L64) at line 64
+## Statement of `mem_levelFunctionRing_iff_isValueSeriesSum`
 
-~~~lean
-theorem leadingCoefficientEstimate_holds : LeadingCoefficientEstimate := by
-~~~
+In this directory, [Jets.IdentityComponent](IdentityComponent.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SmallRepresentationGauge.lean](SmallRepresentationGauge.lean#L151) at line 151
+- $\lbrace F \rbrace$
 
-~~~lean
-theorem jetGauge_holds : VanishingOrderRises := by
-~~~
+Here $\mathbf{N1}$ denotes `levelFunctionRing`, $\mathbf{N2}$ denotes `isValueSeriesSum`.
+
+The conclusion is
+
+$$
+F \in \mathbf{N1}_{2} \thinspace n \thinspace l \leftrightarrow \mathbf{N2} \thinspace n \thinspace l \thinspace F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_levelFunctionRing_iff_isValueSeriesSum
+    {F} :
+    F ∈ levelFunctionRing₂ n l ↔ isValueSeriesSum n l F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FormOrder"]
+    m1["IdentityComponent"]
+    m2["ClassCoordinates"]
+    m3["CoefficientFunction"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Jets.FormOrder](FormOrder.lean) · [Jets.IdentityComponent](IdentityComponent.lean) · [Jets.ClassCoordinates](ClassCoordinates.lean) · [Jets.CoefficientFunction](CoefficientFunction.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InvariantSurjection | 4 | [Jets/LeadingTerm](LeadingTerm.lean) → [InvariantSurjection/JetEigenrows](../InvariantSurjection/JetEigenrows.lean) |
 | Assembly | 3 | [Jets/LeadingTerm](LeadingTerm.lean) → [Assembly/Part05](../../Assembly/Part05.lean) |
 | OpenCurves | 3 | [Jets/Flag](Flag.lean) → [RowsAndFlags/FreeProPBasis](../OpenCurves/RowsAndFlags/FreeProPBasis.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

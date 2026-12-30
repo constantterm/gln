@@ -16,17 +16,47 @@ One exit from this directory is [AwayFromEll](AwayFromEll.lean), imported by [Au
 
 [FinitePlaces/AwayFromEll](AwayFromEll.lean) → [IsobaricReciprocity/GeometricDirectSum](../../../../../Results/Clauses/AutomorphicForms/IsobaricReciprocity/GeometricDirectSum.lean) → [IsobaricReciprocity/Main](../../../../../Results/Clauses/AutomorphicForms/IsobaricReciprocity/Main.lean) → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AwayFromEll.lean](AwayFromEll.lean#L107) at line 107
+## Statement of `ne_zero_iff`
 
-~~~lean
-theorem IsAttached.matchesAway [Transfers] {ρ : Gal(CharactersWithLocalConditions.Qb/F) →* GL (Fin r) (PadicAlgCl ℓ)} (h : IsAttached σ.toRingHom w (extendedTrace ρ) π)
-~~~
+In this directory, [FinitePlaces.Independence](Independence.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Pure.lean](Pure.lean#L135) at line 135
+- $( h : \mathbf{N1} \thinspace H \thinspace \chi )$
 
-~~~lean
-theorem isParameterOf_of_bound {ℓ : ℕ} [Fact ℓ.Prime] (σ : PadicAlgCl ℓ ≃+* ℂ) (V : WeilDeligneRep₂ x.k x.P (PadicAlgCl ℓ) n) {φ : Par x} (tempered : IsTemperedParameter₂ φ)
-~~~
+Here $\mathbf{N1}$ denotes `IsFiniteCharacter`.
+
+The conclusion is
+
+$$
+\chi \thinspace g \ne 0 \leftrightarrow g \in H
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ne_zero_iff
+    (h : IsFiniteCharacter H χ) :
+    χ g ≠ 0 ↔ g ∈ H
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Characters"]
+    m1["Independence"]
+    m2["Separation"]
+    m3["Induced"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[CMFields.Characters](../Characters.lean) · [FinitePlaces.Independence](Independence.lean) · [FinitePlaces.Separation](Separation.lean) · [PlacesOverEll.Induced](../PlacesOverEll/Induced.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllWeights | 1 | [FinitePlaces/AwayFromEll](AwayFromEll.lean) → [WeightMonodromy/Main](../../../../AllWeights/GaloisRepresentations/WeightMonodromy/Main.lean) |
 | Induction.lean | 1 | [FinitePlaces/Mackey](Mackey.lean) → [CMFields/Induction](../Induction.lean) |
 | InfinitePlaces | 1 | [FinitePlaces/Spherical](Spherical.lean) → [InfinitePlaces/BaseChange](../InfinitePlaces/BaseChange.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

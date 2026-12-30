@@ -16,17 +16,51 @@ One exit from this directory is [Divisors](Divisors.lean), imported by [Curves/D
 
 [KummerCoverFibres/Divisors](Divisors.lean) → [DivisorPullback/Existence02](../DivisorPullback/Existence02.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Divisors.lean](Divisors.lean#L81) at line 81
+## Statement of `exists_eq_const_of_valuation_le_one`
 
-~~~lean
-theorem isDivOf_algebraMap_apply_eq_ramificationIdx_mul {W : HPlace k F₁} {V : HPlace k F} (hO : PlaceLiesOver₂ W V) {t : F} {t₁ : F₁}
-~~~
+In this directory, [KummerCoverFibres.RiemannRochSpace](RiemannRochSpace.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MatchingOrders.lean](MatchingOrders.lean#L103) at line 103
+- $( \mathsf{hL0} : \mathsf{Module} . \mathsf{finrank} \thinspace k \thinspace ( \mathsf{LSp} \thinspace ( 0 : \mathsf{HDiv} \thinspace k \thinspace F_{1} ) ) = 1 )$
 
-~~~lean
-theorem divisor_algebraMap_eq_divisorPushforward (H : KummerCoverMatchHypotheses l be be₁ h E h' y y') {g : L} {D : HDiv k L}
-~~~
+- $\lbrace z : F_{1} \rbrace$
+
+- $( \mathsf{hz} : \forall W : \mathsf{HPlace} \thinspace k \thinspace F_{1} , W . 1 . \mathsf{valuation} \thinspace z \le 1 )$
+
+The conclusion is
+
+$$
+\exists c : k , z = \mathsf{algebraMap} \thinspace k \thinspace F_{1} \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eq_const_of_valuation_le_one
+    (hL0 : Module.finrank k (LSp (0 : HDiv k F₁)) = 1)
+    {z : F₁}
+    (hz : ∀ W : HPlace k F₁, W.1.valuation z ≤ 1) :
+    ∃ c : k, z = algebraMap k F₁ c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Automorphism"]
+    m1["RiemannRochSpace"]
+    m2["LocalPoleBound"]
+    m3["MatchingOrders"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[KummerCoverFibres.Automorphism](Automorphism.lean) · [KummerCoverFibres.RiemannRochSpace](RiemannRochSpace.lean) · [KummerCoverFibres.LocalPoleBound](LocalPoleBound.lean) · [KummerCoverFibres.MatchingOrders](MatchingOrders.lean)
 
 ## Files here
 
@@ -69,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [KummerCoverFibres/Main](Main.lean) → [FieldMap/Main](../../Assembly/FieldMap/Main.lean) |
 | CyclicCovers | 1 | [KummerCoverFibres/Divisors](Divisors.lean) → [CyclicCovers/GenusBoundBelow](../CyclicCovers/GenusBoundBelow.lean) |
 | PullbackOfPlaces | 1 | [KummerCoverFibres/Divisors](Divisors.lean) → [PullbackOfPlaces/ReductionOfValues](../PullbackOfPlaces/ReductionOfValues.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

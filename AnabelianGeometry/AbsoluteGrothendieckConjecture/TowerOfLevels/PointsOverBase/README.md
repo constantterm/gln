@@ -16,17 +16,54 @@ One exit from this directory is [SaturatedClassSum](SaturatedClassSum.lean), imp
 
 [PointsOverBase/SaturatedClassSum](SaturatedClassSum.lean) → [LimitChowForm/Hyperplanes](../LimitChowForm/Hyperplanes.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SaturatedClassSum.lean](SaturatedClassSum.lean#L78) at line 78
+## Statement of `tt_konig`
 
-~~~lean
-theorem tt_inv (hI : In p) (a : Φ.J 0) (l : ℕ) (P : Φ.I l → Prop) (h1 : ∀ x, P x → tt_g Φ a l x ∧ ¬ Φ.IsEventuallyVisible₄ l x a)
-~~~
+In this directory, [PointsOverBase.KonigLemma](KonigLemma.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KonigLemma.lean](KonigLemma.lean#L118) at line 118
+- $( \alpha : \mathbb{N} \to \mathsf{Type} )$
 
-~~~lean
-theorem tt_TT (hI : In p) (hB0 : AncestorLimitsBaseLevel p) (hyy : LimitPointProperties p) : VisibleClassSumOnChains p := by
-~~~
+- $[ \forall n , \mathsf{Finite} \thinspace ( \alpha \thinspace n ) ]$
+
+- $[ \forall n , \mathsf{Nonempty} \thinspace ( \alpha \thinspace n ) ]$
+
+- $( \pi : \forall n , \alpha \thinspace ( n + 1 ) \to \alpha \thinspace n )$
+
+The conclusion is
+
+$$
+\exists f : \forall n , \alpha \thinspace n , \forall n , \pi \thinspace n \thinspace ( f \thinspace ( n + 1 ) ) = f \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tt_konig
+    (α : ℕ → Type)
+    [∀ n, Finite (α n)]
+    [∀ n, Nonempty (α n)]
+    (π : ∀ n, α (n + 1) → α n) :
+    ∃ f : ∀ n, α n, ∀ n, π n (f (n + 1)) = f n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SaturatedClassSum"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>TowerOfLevels.PointsOverBase.KonigLemma"]
+    m2["Results"]
+    m3["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>TowerOfLevels.PointsOverBase.KonigLemma"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[PointsOverBase.SaturatedClassSum](SaturatedClassSum.lean) · [PointsOverBase.KonigLemma](KonigLemma.lean) · [TowerOfLevels.Results](../Results.lean) · [PointsOverBase.KonigLemma](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TowerOfLevels/PointsOverBase/KonigLemma.lean)
 
 ## Files here
 
@@ -55,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 2 | [PointsOverBase/KonigLemma](KonigLemma.lean) → [PointsOverBase/KonigLemma](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TowerOfLevels/PointsOverBase/KonigLemma.lean) |
 | LimitChowForm | 1 | [PointsOverBase/SaturatedClassSum](SaturatedClassSum.lean) → [LimitChowForm/Hyperplanes](../LimitChowForm/Hyperplanes.lean) |
 | Results.lean | 1 | [PointsOverBase/KonigLemma](KonigLemma.lean) → [TowerOfLevels/Results](../Results.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

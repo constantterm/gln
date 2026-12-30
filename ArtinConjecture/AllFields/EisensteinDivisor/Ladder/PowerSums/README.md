@@ -16,17 +16,49 @@ One exit from this directory is [Substitution](Substitution.lean), imported by [
 
 [PowerSums/Substitution](Substitution.lean) → [Ladder/SelmerDeterminant](../SelmerDeterminant.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Substitution.lean](Substitution.lean#L199) at line 199
+## Statement of `exists_span`
 
-~~~lean
-theorem mass_mem (h : IsSelmer Th Ξ) (hγ : Axis S γ) (hf : IsTestFn S f) (hx : Th.IsPointOfSheet x) (hs : x.centre ≤ 𝔰) (j) :
-~~~
+In this directory, [PowerSums.ResiduallyTrivialModel](ResiduallyTrivialModel.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ResiduallyTrivialModel.lean](ResiduallyTrivialModel.lean#L75) at line 75
+- $( c : \rho . \mathsf{Cont} \thinspace A )$
 
-~~~lean
-theorem exists_model [IsArtinianRing R] (c : ρ.Cont A) (h : ∀ g i k, ∃ a ∈ maximalIdeal A, (ρ g - 1) i k - algebraMap A R a ∈ maximalIdeal R) :
-~~~
+The conclusion is
+
+$$
+\exists s : \mathsf{Finset} \thinspace R , \forall N : \mathsf{Submodule} \thinspace A \thinspace R , ( s : \mathsf{Set} \thinspace R ) \subseteq N \leftrightarrow \forall i \thinspace k \thinspace g , \rho \thinspace g \thinspace i \thinspace k \in N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_span
+    (c : ρ.Cont A) :
+    ∃ s : Finset R, ∀ N : Submodule A R, (s : Set R) ⊆ N ↔ ∀ i k g, ρ g i k ∈ N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["ResiduallyTrivialModel"]
+    m2["Completeness"]
+    m3["Continuity"]
+    m4["Artinian"]
+    m5["PurePoint"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../../ForMathlib/Compatibility/MemLp.lean) · [PowerSums.ResiduallyTrivialModel](ResiduallyTrivialModel.lean) · [CompleteLocalRings.Completeness](../../../../SolubleLayers/Algebra/CompleteLocalRings/Completeness.lean) · [Cochains.Continuity](../../../../SolubleLayers/SelmerGroups/Cochains/Continuity.lean) · [PowerSums.Artinian](Artinian.lean) · [EdgeLemmas.PurePoint](../../../EveryField/RankInduction/Purity/EdgeLemmas/PurePoint.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryField | 1 | [PowerSums/ResiduallyTrivialModel](ResiduallyTrivialModel.lean) → [EdgeLemmas/PurePoint](../../../EveryField/RankInduction/Purity/EdgeLemmas/PurePoint.lean) |
 | SelmerDeterminant.lean | 1 | [PowerSums/Substitution](Substitution.lean) → [Ladder/SelmerDeterminant](../SelmerDeterminant.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

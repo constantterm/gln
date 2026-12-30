@@ -16,17 +16,52 @@ One exit from this directory is [TraceDifference](TraceDifference.lean), importe
 
 [RankTwoBlocks/TraceDifference](TraceDifference.lean) → [MonodromyOverP/PolarisedBlocks](../../EllipticCurves/MonodromyOverP/PolarisedBlocks.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TraceDifference.lean](TraceDifference.lean#L1328) at line 1328
+## Statement of `not_both`
 
-~~~lean
-theorem isPotentiallyGenericAt_of_isGenericAfterTensoring {ι : Ql p ≃+* ℂ} {K : Fld} {P : Ideal Zb} {N : ℕ} {B : Rep N (Ol p)}
-~~~
+In this directory, [RankTwoBlocks.TraceDifference](TraceDifference.lean#L634) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Existence.lean](Existence.lean#L875) at line 875
+- $( I : \mathsf{Ideal} \thinspace R )$
 
-~~~lean
-theorem filCore_holds : FilCore :=
-~~~
+- $( \mathsf{hI} : I \ne \top )$
+
+The conclusion is
+
+$$
+\neg ( ( 37 : R ) \in I \land ( - 11 : R ) \in I )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem not_both
+    (I : Ideal R)
+    (hI : I ≠ ⊤) :
+    ¬ ((37 : R) ∈ I ∧ (-11 : R) ∈ I)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AwayFromP"]
+    m1["TraceDifference"]
+    m2["Statements"]
+    m3["ReciprocityStatements"]
+    m4["Existence"]
+    m5["LastTowerCharacters"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RankTwoBlocks.AwayFromP](AwayFromP.lean) · [RankTwoBlocks.TraceDifference](TraceDifference.lean) · [RankTwoBlocks.Statements](Statements.lean) · [ArtinMap.ReciprocityStatements](../../../../Functoriality/SmallRank/ClassFieldTheory/ArtinMap/ReciprocityStatements.lean) · [RankTwoBlocks.Existence](Existence.lean) · [RankTwoBlocks.LastTowerCharacters](LastTowerCharacters.lean)
 
 ## Files here
 
@@ -69,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Nonpolarised | 8 | [RankTwoBlocks/AwayFromP](AwayFromP.lean) → [Nonpolarised/SymmetricPowerTensor](../Nonpolarised/SymmetricPowerTensor.lean) |
 | Assembly | 7 | [RankTwoBlocks/DualTateModulePairing](DualTateModulePairing.lean) → [Reciprocity/PotentialAutomorphy](../../Assembly/Reciprocity/PotentialAutomorphy.lean) |
 | LinearAlgebra | 7 | [RankTwoBlocks/Statements](Statements.lean) → [JordanTypes/BlockKroneckerRanks](../../LinearAlgebra/JordanTypes/BlockKroneckerRanks.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

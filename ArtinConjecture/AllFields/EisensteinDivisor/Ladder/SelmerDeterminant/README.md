@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [EisensteinDiviso
 
 [SelmerDeterminant/Main](Main.lean) → [Ladder/SelmerDeterminant](../SelmerDeterminant.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L64) at line 64
+## Statement of `flaggedMatrixRep_apply`
 
-~~~lean
-theorem unique (hC : Th.Carries S n) (h : IsSelmer Th Ξ) {𝔱 : Ideal (T.𝔸 O (n + 1))} {Ξ' : T.BoundedMeasures 𝔱} (h' : IsSelmer Th Ξ')
-~~~
+In this directory, [SelmerDeterminant.Representations](Representations.lean#L63) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Selmer.lean](Selmer.lean#L222) at line 222
+- $( f : \mathsf{IsFlagged} \thinspace S \thinspace A \thinspace P )$
 
-~~~lean
-theorem exists_selmer (hF : Th.Fills S n) (P : Th.ComplexesTheorems) (hC : Th.Carries S n) (h : IsChainPt 𝔰) :
-~~~
+- $( g : F . G )$
+
+Here $\mathbf{N1}$ denotes `flaggedMatrixRep`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace f \thinspace g = P . \mathsf{mat} \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem flaggedMatrixRep_apply
+    (f : IsFlagged S A P)
+    (g : F.G) :
+    flaggedMatrixRep f g = P.mat g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Representations"]
+    m2["Filling"]
+    m3["LimitFields.Main"]
+    m4["SelmerDeterminant.Main"]
+    m5["Comparison"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Main.Statement](../../../BaseChange/Main/Statement.lean) · [SelmerDeterminant.Representations](Representations.lean) · [Ladder.Filling](../Filling.lean) · [LimitFields.Main](../../../../SolubleLayers/SelmerGroups/LimitFields/Main.lean) · [SelmerDeterminant.Main](Main.lean) · [SelmerDeterminant.Comparison](Comparison.lean)
 
 ## Files here
 
@@ -62,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SelmerDeterminant.lean | 2 | [SelmerDeterminant/Main](Main.lean) → [Ladder/SelmerDeterminant](../SelmerDeterminant.lean) |
 | Agreement | 1 | [SelmerDeterminant/Representations](Representations.lean) → [Agreement/Eisenstein](../Agreement/Eisenstein.lean) |
 | XiInStep.lean | 1 | [SelmerDeterminant/Main](Main.lean) → [Ladder/XiInStep](../XiInStep.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

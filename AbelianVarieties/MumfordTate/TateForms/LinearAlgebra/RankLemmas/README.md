@@ -16,17 +16,64 @@ One exit from this directory is [LocalDependence](LocalDependence.lean), importe
 
 [RankLemmas/LocalDependence](LocalDependence.lean) → [LengthsOfValues/GeneralPoint](../../../../PadicPeriodBound/TranscendenceDegreeOne/Lattices/LengthsOfValues/GeneralPoint.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LocalDependence.lean](LocalDependence.lean#L69) at line 69
+## Statement of `exists_left_inverse_of_rank_eq_card`
 
-~~~lean
-theorem loc_dep {K V U W : Type*} [Field K] [Infinite K] [AddCommGroup V] [Module K V] [AddCommGroup U] [Module K U] [AddCommGroup W] [Module K W]
-~~~
+In this directory, [RankLemmas.Tiling](Tiling.lean#L78) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NormDivisibility.lean](NormDivisibility.lean#L5) at line 5
+- $\lbrace k \thinspace N \thinspace \kappa : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem norm_dvd {k S V β τ : Type} [Field k] [CommRing S] [IsDomain S] [Fintype β] [Nonempty β] [Fintype τ] (y : MvPolynomial V k →+* S) (fr : β → S)
-~~~
+- $[ \mathsf{Field} \thinspace k ]$
+
+- $[ \mathsf{Fintype} \thinspace N ]$
+
+- $[ \mathsf{DecidableEq} \thinspace N ]$
+
+- $[ \mathsf{Fintype} \thinspace \kappa ]$
+
+- $[ \mathsf{DecidableEq} \thinspace \kappa ]$
+
+- $( P : \mathsf{Matrix} \thinspace N \thinspace \kappa \thinspace k )$
+
+- $( h : P . \mathsf{rank} = \mathsf{Fintype} . \mathsf{card} \thinspace \kappa )$
+
+The conclusion is
+
+$$
+\exists L : \mathsf{Matrix} \thinspace \kappa \thinspace N \thinspace k , L \cdot P = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_left_inverse_of_rank_eq_card
+    {k N κ : Type}
+    [Field k]
+    [Fintype N]
+    [DecidableEq N]
+    [Fintype κ]
+    [DecidableEq κ]
+    (P : Matrix N κ k)
+    (h : P.rank = Fintype.card κ) :
+    ∃ L : Matrix κ N k, L * P = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Tiling"]
+    m1["Domination"]
+    m2["Main"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[RankLemmas.Tiling](Tiling.lean) · [CoverFamilies.Domination](../../../../PadicPeriodBound/TranscendenceDegreeOne/Families/CoverFamilies/Domination.lean) · [CoverFamilies.Main](../../../../PadicPeriodBound/TranscendenceDegreeOne/Families/CoverFamilies/Main.lean)
 
 ## Files here
 
@@ -45,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PadicPeriodBound | 3 | [RankLemmas/LocalDependence](LocalDependence.lean) → [LengthsOfValues/GeneralPoint](../../../../PadicPeriodBound/TranscendenceDegreeOne/Lattices/LengthsOfValues/GeneralPoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [ThinProfiles](ThinProfiles.lean), imported by [
 
 [Profile/ThinProfiles](ThinProfiles.lean) → [Variety/CongruenceLevels](../Variety/CongruenceLevels.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ThinProfiles.lean](ThinProfiles.lean#L169) at line 169
+## Statement of `exists_le_on`
 
-~~~lean
-theorem tendsto_area_thin : Tendsto Divisor.area (thin G) (𝓝 0) := Level.thin_bot ▸ Level.tendsto_area ⊥
-~~~
+In this directory, [Profile.StrictInclusion](StrictInclusion.lean#L73) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StrictInclusion.lean](StrictInclusion.lean#L123) at line 123
+- $( c : \mathsf{IsCompact} \thinspace V )$
 
-~~~lean
-theorem SteinbergRankThree.thin_inGraphs (ψ : Profile G) (d : 0 < δ) : ∀ᶠ α in thin G, InGraphs ψ α (ψ.lower δ) := (ψ.inside_lower d).inGraphs
-~~~
+- $( t : \mathbb{R} )$
+
+The conclusion is
+
+$$
+\exists B : \mathsf{Profile} \thinspace G , \forall g \in V , t \le B \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_le_on
+    (c : IsCompact V)
+    (t : ℝ) :
+    ∃ B : Profile G, ∀ g ∈ V, t ≤ B g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ThinProfiles"]
+    m1["StrictInclusion"]
+    m2["Kernels"]
+    m3["CellProducts"]
+    m4["Profile"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Profile.ThinProfiles](ThinProfiles.lean) · [Profile.StrictInclusion](StrictInclusion.lean) · [Frames.Kernels](../Frames/Kernels.lean) · [Diagonals.CellProducts](../../Lamination/Diagonals/CellProducts.lean) · [Surface.Profile](../Profile.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SteinbergForms | 2 | [Profile/Area](Area.lean) → [Cell/Defs](../../../SteinbergForms/Variety/Cell/Defs.lean) |
 | Coordinates | 1 | [Profile/Area](Area.lean) → [ThetaForms/Profile](../../Coordinates/Algebraic/ThetaForms/Profile.lean) |
 | Profile.lean | 1 | [Profile/StrictInclusion](StrictInclusion.lean) → [Surface/Profile](../Profile.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

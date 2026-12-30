@@ -16,17 +16,46 @@ One exit from this directory is [RankOne](RankOne.lean), imported by [Curves/Sha
 
 [AlgebraicNumbers/RankOne](RankOne.lean) → [Shafarevich/RankOneClosure](../../Shafarevich/RankOneClosure.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [RankOne.lean](RankOne.lean#L22) at line 22
+## Statement of `residueFieldIsAlgClosed_holds`
 
-~~~lean
-theorem VTowBaseRk_base (hCh : V.PartsDef38) : V.FixedDiscBaseExists₂ :=
-~~~
+In this directory, [AlgebraicNumbers.ResidueFieldAlgebraicallyClosed](ResidueFieldAlgebraicallyClosed.lean#L11) gives the following theorem. Section variables and instances remain in scope.
 
-From [ResidueFieldAlgebraicallyClosed.lean](ResidueFieldAlgebraicallyClosed.lean#L11) at line 11
+Here $\mathbf{N1}$ denotes `ResidueFieldIsAlgClosed`.
 
-~~~lean
-theorem residueFieldIsAlgClosed_holds : ResidueFieldIsAlgClosed₂.{u} := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}_{2} . \lbrace u \rbrace
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem residueFieldIsAlgClosed_holds :
+    ResidueFieldIsAlgClosed₂.{u}
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MultiplicationTable"]
+    m1["ResidueField<br/>AlgebraicallyClosed"]
+    m2["Part02"]
+    m3["SpecialiseKummer"]
+    m4["IsomorphicReductions"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[AlmostAllPlaces.MultiplicationTable](../../../CurvesGoodReduction/AlmostAllPlaces/MultiplicationTable.lean) · [AlgebraicNumbers.ResidueFieldAlgebraicallyClosed](ResidueFieldAlgebraicallyClosed.lean) · [Shafarevich.Part02](../../Shafarevich/Part02.lean) · [Prym.SpecialiseKummer](../../../../ReciprocityLaw/Prym/SpecialiseKummer.lean) · [Shafarevich.IsomorphicReductions](../../Shafarevich/IsomorphicReductions.lean)
 
 ## Files here
 
@@ -57,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FundamentalGroups | 1 | [AlgebraicNumbers/PadicEmbeddingValuationRing](PadicEmbeddingValuationRing.lean) → [CompositeValuation/ConstantResidues](../../../FundamentalGroups/CompositeValuation/ConstantResidues.lean) |
 | ResidueUnramified | 1 | [AlgebraicNumbers/PadicEmbeddingValuationRing](PadicEmbeddingValuationRing.lean) → [ResidueUnramified/FixedPlaceCount](../../ResidueUnramified/FixedPlaceCount.lean) |
 | SeparatingFunction | 1 | [AlgebraicNumbers/PadicEmbeddingValuationRing](PadicEmbeddingValuationRing.lean) → [SeparatingFunction/AvoidingZeros](../../SeparatingFunction/AvoidingZeros.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

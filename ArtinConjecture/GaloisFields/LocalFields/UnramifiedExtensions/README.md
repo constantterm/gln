@@ -16,17 +16,49 @@ One exit from this directory is [NormCharacter](NormCharacter.lean), imported by
 
 [UnramifiedExtensions/NormCharacter](NormCharacter.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NormCharacter.lean](NormCharacter.lean#L251) at line 251
+## Statement of `card_residueField_eq_q₂`
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.e3NormChar_holds : ArtinGalois.EllipticWhittakerLocal.E3NormChar := ArtinGaloisProofs.NormCharacterOnUnits.main
-~~~
+In this directory, [UnramifiedExtensions.TraceSurjective](TraceSurjective.lean#L69) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PrimeDegreeGenerator.lean](PrimeDegreeGenerator.lean#L28) at line 28
+- $( x : \mathbf{N1} . \mathsf{LF} )$
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.e3GalGen_holds : ArtinGalois.EllipticWhittakerLocal.E3GalGen := by
-~~~
+Here $\mathbf{N1}$ denotes `LocalCorrespondence`, $\mathbf{N2}$ denotes `LocalResidueField`.
+
+The conclusion is
+
+$$
+\mathsf{Nat} . \mathsf{card} \thinspace ( \mathbf{N2}_{4} \thinspace x ) = x . q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem card_residueField_eq_q₂
+    (x : LocalCorrespondence.LF) :
+    Nat.card (LocalResidueField₄ x) = x.q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalField"]
+    m1["TraceSurjective"]
+    m2["InducingCharacter"]
+    m3["TraceCharacter"]
+    m4["RootIteration"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[AdelicGroups.LocalField](../../../../Functoriality/SmallRank/Adeles/AdelicGroups/LocalField.lean) · [UnramifiedExtensions.TraceSurjective](TraceSurjective.lean) · [EllipticRepresentations.InducingCharacter](../../PadicGroups/EllipticRepresentations/InducingCharacter.lean) · [UnramifiedExtensions.TraceCharacter](TraceCharacter.lean) · [ConductorRestriction.RootIteration](../../GaloisRepresentations/ConductorRestriction/RootIteration.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | WeilDeligneConductors | 2 | [UnramifiedExtensions/UnramifiedAdditiveCharacter](UnramifiedAdditiveCharacter.lean) → [WeilDeligneConductors/EpsilonExponent](../WeilDeligneConductors/EpsilonExponent.lean) |
 | LFunctions | 1 | [UnramifiedExtensions/UnramifiedAdditiveCharacter](UnramifiedAdditiveCharacter.lean) → [LocalIdentities/RankTransport](../../LFunctions/LocalIdentities/RankTransport.lean) |
 | WeilGroupOpenSubgroups | 1 | [UnramifiedExtensions/TeichmullerLift](TeichmullerLift.lean) → [WeilGroupOpenSubgroups/InertiaAndWildInertia](../WeilGroupOpenSubgroups/InertiaAndWildInertia.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

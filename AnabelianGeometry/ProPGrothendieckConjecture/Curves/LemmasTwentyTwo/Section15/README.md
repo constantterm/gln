@@ -16,17 +16,54 @@ One exit from this directory is [Part02](Part02.lean), imported by [Curves/Part0
 
 [Section15/Part02](Part02.lean) → [Part06/Part04](../../Part06/Part04.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part02.lean](Part02.lean#L12) at line 12
+## Statement of `fixed_of_mem_levelField`
 
-~~~lean
-theorem auxiliary_reduction_of (lu : CurveTowers.T.K.SmoothLayersFormModPower) : TwoTowersLemma := by
-~~~
+In this directory, [Section15.Part01](Part01.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L66) at line 66
+- $\lbrace V \rbrace$
 
-~~~lean
-theorem formsAtWeierstrassPoint_holds : FormsAtWeierstrassPoint := by
-~~~
+- $( h : a \in X . M \thinspace V )$
+
+Here $\mathbf{N1}$ denotes `IsFixedBySubgroup`.
+
+The conclusion is
+
+$$
+X . \mathbf{N1}_{6} \thinspace V \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fixed_of_mem_levelField
+    {V}
+    (h : a ∈ X.M V) :
+    X.IsFixedBySubgroup₆ V a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part03"]
+    m1["Section15.Part01"]
+    m2["Part06"]
+    m3["Part09"]
+    m4["Part02"]
+    m5["Part04.Part01"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Part03.Part03](../../Part03/Part03.lean) · [Section15.Part01](Part01.lean) · [LemmasNineteen.Part06](../../LemmasNineteen/Part06.lean) · [LemmasNineteen.Part09](../../LemmasNineteen/Part09.lean) · [Section15.Part02](Part02.lean) · [Part04.Part01](../../Part24/Part04/Part01.lean)
 
 ## Files here
 
@@ -59,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Part24 | 3 | [Section15/Part01](Part01.lean) → [Part04/Part01](../../Part24/Part04/Part01.lean) |
 | Part06 | 1 | [Section15/Part02](Part02.lean) → [Part06/Part04](../../Part06/Part04.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

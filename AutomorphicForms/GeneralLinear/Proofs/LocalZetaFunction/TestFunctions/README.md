@@ -16,17 +16,49 @@ One exit from this directory is [EulerFactorisation](EulerFactorisation.lean), i
 
 [TestFunctions/EulerFactorisation](EulerFactorisation.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [EulerFactorisation.lean](EulerFactorisation.lean#L13) at line 13
+## Statement of `all_ab`
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_psi → MatrixZetaIntegrals.St_mc → MatrixZetaIntegrals.St_eul → MatrixZetaIntegrals.TamagawaUnramifiedZeta → MatrixZetaIntegrals.St_arch → MatrixZ…
-~~~
+In this directory, [TestFunctions.AdelicPhase](AdelicPhase.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FourierTransform.lean](FourierTransform.lean#L15) at line 15
+- $( p : \mathsf{Fin} \thinspace n \to \mathsf{Fin} \thinspace n \to \mathsf{Prop} )$
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_psi → AdelicAnalysis.St_mu → AdelicAnalysis.St_scal → AdelicAnalysis.St_avg → AdelicAnalysis.ArchimedeanFourierTransform → MatrixZetaIntegrals.Bu…
-~~~
+The conclusion is
+
+$$
+( \forall a \thinspace b , p \thinspace a \thinspace b ) \leftrightarrow \forall i : \mathsf{Fin} \thinspace ( n \cdot n ) , p \thinspace i . \mathsf{divNat} \thinspace i . \mathsf{modNat}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem all_ab
+    (p : Fin n → Fin n → Prop) :
+    (∀ a b, p a b) ↔ ∀ i : Fin (n * n), p i.divNat i.modNat
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MatrixCoefficient<br/>Integrals"]
+    m1["AdelicPhase"]
+    m2["IwasawaEntryBound"]
+    m3["Modulation"]
+    m4["BallDecomposition"]
+    m5["BallTransform"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalZetaFunction.MatrixCoefficientIntegrals](../../../LocalZetaFunction/MatrixCoefficientIntegrals.lean) · [TestFunctions.AdelicPhase](AdelicPhase.lean) · [LaurentExpansion.IwasawaEntryBound](../../GammaMultiplicativity/LaurentExpansion/IwasawaEntryBound.lean) · [FourierTransform.Modulation](../../MatrixZetaIntegrals/FourierTransform/Modulation.lean) · [TestFunctions.BallDecomposition](BallDecomposition.lean) · [TestFunctions.BallTransform](BallTransform.lean)
 
 ## Files here
 
@@ -71,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ExactTransfers | 1 | [TestFunctions/Density](Density.lean) → [ExactTransfers/CasselmanShalika](../../ExactTransfers/CasselmanShalika.lean) |
 | LocalIntertwining | 1 | [TestFunctions/Density](Density.lean) → [Operator/WhittakerValue](../../LocalIntertwining/Operator/WhittakerValue.lean) |
 | SphericalVectors | 1 | [TestFunctions/Density](Density.lean) → [Intertwining/Part01](../../SphericalVectors/Intertwining/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

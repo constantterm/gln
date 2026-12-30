@@ -16,17 +16,51 @@ One exit from this directory is [Tubes](Tubes.lean), imported by [FormsAtInfinit
 
 [Walls/Tubes](Tubes.lean) → [CuspFormClass/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Tubes.lean](Tubes.lean#L93) at line 93
+## Statement of `Part.mul`
 
-~~~lean
-theorem eventually_isWall (T : Tubes j N d pr W D ε δ t l) (f : Parts n δ) (hY : IsWhole Y) (U : Tests.Flat.IsUnits fun p => (pr p).chain) (concavity : IsConvex (-W))
-~~~
+In this directory, [Walls.WeightTransfer](WeightTransfer.lean#L75) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FlatBound.lean](FlatBound.lean#L138) at line 138
+- $( h : S . \mathsf{Part} \thinspace u )$
 
-~~~lean
-theorem isWall {Φ} (s : Sound q (wider F) Z τ V W (E ⊔ 0) π K) (pt : Pointwise m (wider F) Z τ V W π Φ) (steps : Steps (wider F) Z W (E ⊔ 0) π ζ)
-~~~
+- $( m : \forall p , w \thinspace p \in \mathsf{Set} . \mathsf{Icc} \thinspace 0 \thinspace 1 )$
+
+- $( t : w \cdot u \in S . F . \mathsf{Tame} )$
+
+The conclusion is
+
+$$
+S . \mathsf{Part} \thinspace ( w \cdot u ) \land w \cdot u \le u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Part.mul
+    (h : S.Part u)
+    (m : ∀ p, w p ∈ Set.Icc 0 1)
+    (t : w * u ∈ S.F.Tame) :
+    S.Part (w * u) ∧ w * u ≤ u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DegreeSymmetry"]
+    m1["WeightTransfer"]
+    m2["FlatBound"]
+    m3["Tubes"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Walls.DegreeSymmetry](DegreeSymmetry.lean) · [Walls.WeightTransfer](WeightTransfer.lean) · [Walls.FlatBound](FlatBound.lean) · [Walls.Tubes](Tubes.lean)
 
 ## Files here
 
@@ -61,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MainTheorem | 6 | [Walls/Defs](Defs.lean) → [ExactTests/Defs](../../../MainTheorem/ExactTests/Defs.lean) |
 | Layers | 1 | [Walls/Defs](Defs.lean) → [Layers/Main](../Layers/Main.lean) |
 | Main.lean | 1 | [Walls/Tubes](Tubes.lean) → [CuspFormClass/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

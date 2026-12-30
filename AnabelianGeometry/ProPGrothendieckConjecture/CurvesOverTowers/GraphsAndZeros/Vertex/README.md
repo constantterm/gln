@@ -16,17 +16,60 @@ One exit from this directory is [Main](Main.lean), imported by [CurvesOverTowers
 
 [Vertex/Main](Main.lean) → [MainTheorems/GeometricRank](../../MainTheorems/GeometricRank.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L229) at line 229
+## Statement of `eq_zero_and_eq_zero_of_mem`
 
-~~~lean
-theorem ProPGrothendieck.CurvesOverTowers.valuesAndVerticesAtZero_holds : ProPGrothendieck.CurvesOverTowers.ValuesAndVerticesAtZero := by
-~~~
+In this directory, [Vertex.Construction](Construction.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Construction.lean](Construction.lean#L96) at line 96
+$$
+( z : \mathbf{N1}_{3} \thinspace l \thinspace \eta )
+$$
 
-~~~lean
-theorem exists_vertex_sheet_norm_bounds_at_zero {ν : ℕ} (hp : p ≠ 2) (ht : Transcendental (Qb p) t) (hJ : A.J ≤ X.PointwiseFixingSubgroup {t}) (h : IsSheetOverDisc X t ∅ A.J V ρ b) {x w : X.Ω} {n n' : ℕ…
-~~~
+- $( o : \mathbf{N2} \thinspace A \thinspace \eta \thinspace e \thinspace f \thinspace d )$
+
+- $( j : s \in A . J )$
+
+- $( h : d . \mathbf{N3} \thinspace s )$
+
+Here $\mathbf{N1}$ denotes `IsCompatibleRootsOfUnity`, $\mathbf{N2}$ denotes `IsVertexZeroSheetForClasses`, $\mathbf{N3}$ denotes `FixesPlaceAndRoots`.
+
+The conclusion is
+
+$$
+e \thinspace s = 0 \land f \thinspace s = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_zero_and_eq_zero_of_mem
+    (z : IsCompatibleRootsOfUnity₃ l η)
+    (o : IsVertexZeroSheetForClasses A η e f d)
+    (j : s ∈ A.J)
+    (h : d.FixesPlaceAndRoots s) :
+    e s = 0 ∧ f s = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalExpansion.Main"]
+    m1["Construction"]
+    m2["Graphs"]
+    m3["Part01"]
+    m4["Vertex.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LocalExpansion.Main](../../PadicSeriesOnSheets/LocalExpansion/Main.lean) · [Vertex.Construction](Construction.lean) · [Statements.Graphs](../../Statements/Graphs.lean) · [PairsFixingZeros.Part01](../../PadicSeriesOnSheets/PairsFixingZeros/Part01.lean) · [Vertex.Main](Main.lean)
 
 ## Files here
 
@@ -53,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MainTheorems | 1 | [Vertex/Main](Main.lean) → [MainTheorems/GeometricRank](../../MainTheorems/GeometricRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

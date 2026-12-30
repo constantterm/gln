@@ -16,17 +16,54 @@ One exit from this directory is [Projection](Projection.lean), imported by [Auto
 
 [UnitaryOperators/Projection](Projection.lean) → [Eigensystems/FixedVectors](../../AutomorphicForms/Eigensystems/FixedVectors.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Projection.lean](Projection.lean#L150) at line 150
+## Statement of `mem_prodLevel_iff`
 
-~~~lean
-theorem phi_op (h : Fit he K L) {y x : MonoidAlgebra Λ 𝒢} (hx : y - x ∈ (Level.triv Λ K).ideal)
-~~~
+In this directory, [UnitaryOperators.GenericElement](GenericElement.lean#L115) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenericElement.lean](GenericElement.lean#L264) at line 264
+- $\lbrace J : \mathbf{N1} \thinspace E \rbrace$
 
-~~~lean
-theorem gen_cc (hH : HeckeOperatorsCommuteModIdeal) (hP : ResultantDependsOnInitialTerms) (hℓ : ℓ.Prime) (hsp : ∀ w : Pl E, (ℓ : 𝓞 E) ∈ w.asIdeal → UnitaryLift.cP w ≠ w)
-~~~
+- $\lbrace x : \mathsf{UUa} \thinspace E \rbrace$
+
+Here $\mathbf{N1}$ denotes `LocalLevelFamily`, $\mathbf{N2}$ denotes `unitaryProductLevel`, $\mathbf{N3}$ denotes `unitaryLocalComponent`.
+
+The conclusion is
+
+$$
+x \in \mathbf{N2}_{2} \thinspace J \leftrightarrow \forall w , \mathbf{N3} \thinspace w \thinspace x \in J \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_prodLevel_iff
+    {J : LocalLevelFamily E}
+    {x : UUa E} :
+    x ∈ unitaryProductLevel₂ J ↔ ∀ w, unitaryLocalComponent w x ∈ J w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SphericalOperators"]
+    m1["GenericElement"]
+    m2["Statements"]
+    m3["LatticeStatements"]
+    m4["Transpose"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[QuasiSplitUnitary.SphericalOperators](../../AutomorphicForms/QuasiSplitUnitary/SphericalOperators.lean) · [UnitaryOperators.GenericElement](GenericElement.lean) · [SupercuspidalTypes.Statements](../../PadicGroups/SupercuspidalTypes/Statements.lean) · [CharacteristicZeroLift.LatticeStatements](../../AutomorphicForms/CharacteristicZeroLift/LatticeStatements.lean) · [UnitaryOperators.Transpose](Transpose.lean) · [GeneralLinearCohomology.Main](../../AutomorphicForms/GeneralLinearCohomology/Main.lean)
 
 ## Files here
 
@@ -58,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AutomorphicForms | 15 | [UnitaryOperators/Projection](Projection.lean) → [Eigensystems/FixedVectors](../../AutomorphicForms/Eigensystems/FixedVectors.lean) |
 | HomologicalAlgebra | 2 | [UnitaryOperators/Projection](Projection.lean) → [PeriodicComplexes/TotalComplex](../../HomologicalAlgebra/PeriodicComplexes/TotalComplex.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

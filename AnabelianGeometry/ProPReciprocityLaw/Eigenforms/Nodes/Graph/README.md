@@ -16,17 +16,48 @@ One exit from this directory is [Extension](Extension.lean), imported by [Eigenf
 
 [Graph/Extension](Extension.lean) → [Nodes/Graph](../Graph.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Extension.lean](Extension.lean#L116) at line 116
+## Statement of `mem_piece`
 
-~~~lean
-theorem exists_extension [CompactSpace F] [T2Space F] [TotallyDisconnectedSpace F] (hF : AbsoluteGrothendieck.SecondMomentDistributions.ProP p F) [V.Normal]
-~~~
+In this directory, [Graph.Gluing](Gluing.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MayerVietoris.lean](MayerVietoris.lean#L41) at line 41
+- $\lbrace O \thinspace D : \mathsf{Subgroup} \thinspace F \rbrace$
 
-~~~lean
-theorem exists_extension_by_zero₂ [T2Space F] (hF : AbsoluteGrothendieck.SecondMomentDistributions.ProP p F) (rigid : G.Rig) {A : Subgroup F} (hA : A ∈ LayerVertexGroups G V)
-~~~
+- $\lbrace g \thinspace y : F \rbrace$
+
+The conclusion is
+
+$$
+y \in \mathsf{piece} \thinspace O \thinspace D \thinspace g \leftrightarrow y \in O \land g^{-1} \cdot y \cdot g \in D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_piece
+    {O D : Subgroup F}
+    {g y : F} :
+    y ∈ piece O D g ↔ y ∈ O ∧ g⁻¹ * y * g ∈ D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part39"]
+    m1["Gluing"]
+    m2["Extension"]
+    m3["MayerVietoris"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Lemmas.Part39](../../../../ProPGrothendieckConjecture/LemmasTwo/Part20/Part02/Lemmas/Part39.lean) · [Graph.Gluing](Gluing.lean) · [Graph.Extension](Extension.lean) · [Graph.MayerVietoris](MayerVietoris.lean)
 
 ## Files here
 
@@ -60,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Graph.lean | 2 | [Graph/Extension](Extension.lean) → [Nodes/Graph](../Graph.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

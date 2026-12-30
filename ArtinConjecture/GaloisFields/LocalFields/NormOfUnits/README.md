@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/Verti
 
 [NormOfUnits/Main](Main.lean) → [VerticalStripBounds/RamifiedPlacesSupport](../../LFunctions/VerticalStripBounds/RamifiedPlacesSupport.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `ArtinGalois.PrincipalUnitNorms.normUnit_holds`
 
-~~~lean
-theorem ArtinGalois.PrincipalUnitNorms.normUnit_holds : ArtinGalois.PrincipalUnitNorms.NormUnit := by
-~~~
+In this directory, [NormOfUnits.Main](Main.lean#L8) gives the following theorem. Section variables and instances remain in scope.
 
-From [NormScaling.lean](NormScaling.lean#L71) at line 71
+Here $\mathbf{N1}$ denotes `PrincipalUnitNorms`.
 
-~~~lean
-theorem unif_facts (x : LocalCorrespondence.LF) (ϖ : x.Kˣ) (h : RamanujanSelberg.Unif x.v ϖ) :
-~~~
+The conclusion is
+
+$$
+\mathsf{ArtinGalois} . \mathbf{N1} . \mathsf{NormUnit}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ArtinGalois.PrincipalUnitNorms.normUnit_holds :
+    ArtinGalois.PrincipalUnitNorms.NormUnit
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MinpolyCoefficients"]
+    m1["Main"]
+    m2["NormCongruence"]
+    m3["NormScaling"]
+    m4["RamifiedPlacesSupport"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[NormOfUnits.MinpolyCoefficients](MinpolyCoefficients.lean) · [NormOfUnits.Main](Main.lean) · [NormOfUnits.NormCongruence](NormCongruence.lean) · [NormOfUnits.NormScaling](NormScaling.lean) · [VerticalStripBounds.RamifiedPlacesSupport](../../LFunctions/VerticalStripBounds/RamifiedPlacesSupport.lean)
 
 ## Files here
 
@@ -55,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LFunctions | 1 | [NormOfUnits/Main](Main.lean) → [VerticalStripBounds/RamifiedPlacesSupport](../../LFunctions/VerticalStripBounds/RamifiedPlacesSupport.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

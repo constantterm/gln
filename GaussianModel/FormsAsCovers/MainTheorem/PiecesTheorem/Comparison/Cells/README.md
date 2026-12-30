@@ -16,17 +16,48 @@ One exit from this directory is [ThetaDivisorUnits](ThetaDivisorUnits.lean), imp
 
 [Cells/ThetaDivisorUnits](ThetaDivisorUnits.lean) → [CoverTower/SurfaceBands](../../../Model/CoverTower/SurfaceBands.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [ThetaDivisorUnits.lean](ThetaDivisorUnits.lean#L18) at line 18
+## Statement of `IsMatrix.exists_mul_matrix_eq_of_isPlain`
 
-~~~lean
-theorem AreOrders.thetasIn (h : AreOrders R Γ 𝔼 c τ w) (half : IsHalf Γ.group) (r : Ready R (trueEquationBands R n 𝔼) 𝓕 Θ)
-~~~
+In this directory, [Cells.DegreeShift](DegreeShift.lean#L124) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SolvedSubmodules.lean](SolvedSubmodules.lean#L62) at line 62
+- $\lbrace e : \alpha \to T . \mathsf{Letter} \thinspace M \thinspace a \rbrace$
 
-~~~lean
-theorem eventually_solved (d K : ℕ) [NeZero d] (wide : Generic.reach d ≤ K + 2 * d + 2) {C : ℝ} (C0 : 0 ≤ C) : ∀ᶠ n : ℕ in atTop, ∃ (W₀ : ℕ) (E₀ : ℝ), ∀ [NeZero n] {B : Ground}
-~~~
+- $( p : \forall i , T . \mathsf{IsPlain} \thinspace ( e \thinspace i ) )$
+
+The conclusion is
+
+$$
+\exists e^{\prime} : \alpha \to T . \mathsf{Letter} \thinspace M^{\prime} \thinspace a^{\prime} , Z \cdot \mathsf{mx} \thinspace A . G \thinspace e = \mathsf{mx} \thinspace B . G \thinspace e^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsMatrix.exists_mul_matrix_eq_of_isPlain
+    {e : α → T.Letter M a}
+    (p : ∀ i, T.IsPlain (e i)) :
+    ∃ e' : α → T.Letter M' a', Z * mx A.G e = mx B.G e'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalMatrices"]
+    m1["DegreeShift"]
+    m2["SumOfTwists"]
+    m3["BoundedFieldSections"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[LimitSubmodules.LocalMatrices](../../LimitSubmodules/LocalMatrices.lean) · [Cells.DegreeShift](DegreeShift.lean) · [Cells.SumOfTwists](SumOfTwists.lean) · [SingleCell.BoundedFieldSections](../SingleCell/BoundedFieldSections.lean)
 
 ## Files here
 
@@ -77,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FaceValues | 1 | [Cells/SolvedSubmodules](SolvedSubmodules.lean) → [FaceValues/RoundFaceValue](../FaceValues/RoundFaceValue.lean) |
 | Model | 1 | [Cells/ThetaDivisorUnits](ThetaDivisorUnits.lean) → [CoverTower/SurfaceBands](../../../Model/CoverTower/SurfaceBands.lean) |
 | RichAlgebra | 1 | [Cells/CoarseBase](CoarseBase.lean) → [RichAlgebra/Existence](../RichAlgebra/Existence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

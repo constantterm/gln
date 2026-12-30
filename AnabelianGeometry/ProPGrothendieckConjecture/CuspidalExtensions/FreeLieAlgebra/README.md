@@ -16,17 +16,52 @@ One exit from this directory is [OrderFiltration](OrderFiltration.lean), importe
 
 [FreeLieAlgebra/OrderFiltration](OrderFiltration.lean) → [Assembly/MovingCuspExistence](../Assembly/MovingCuspExistence.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OrderFiltration.lean](OrderFiltration.lean#L152) at line 152
+## Statement of `leftNormedBracketSpan_B`
 
-~~~lean
-theorem RE_of : ShuffleVanishingIsLieForm := by
-~~~
+In this directory, [FreeLieAlgebra.WordLength](WordLength.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GeneratorElimination.lean](GeneratorElimination.lean#L138) at line 138
+- $( y : Y )$
 
-~~~lean
-theorem sum_eq_sum_filter_finRange {n a : ℕ} (ha : a ≤ n) {M : Type} [AddCommMonoid M] (f : List (Fin n) → List (Fin n) → M) :
-~~~
+- $( l : \mathsf{List} \thinspace Y )$
+
+Here $\mathbf{N1}$ denotes `leftNormedBracket`, $\mathbf{N2}$ denotes `leftNormedBracketSpan`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace y \thinspace l \in \mathbf{N2} \thinspace R \thinspace Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem leftNormedBracketSpan_B
+    (y : Y)
+    (l : List Y) :
+    leftNormedBracket y l ∈ leftNormedBracketSpan R Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GeneratorElimination"]
+    m1["WordLength"]
+    m2["OrderFiltration"]
+    m3["TopDifferenceOfProduct"]
+    m4["MovingCuspExistence"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[FreeLieAlgebra.GeneratorElimination](GeneratorElimination.lean) · [FreeLieAlgebra.WordLength](WordLength.lean) · [FreeLieAlgebra.OrderFiltration](OrderFiltration.lean) · [Filtration.TopDifferenceOfProduct](../Filtration/TopDifferenceOfProduct.lean) · [Assembly.MovingCuspExistence](../Assembly/MovingCuspExistence.lean)
 
 ## Files here
 
@@ -54,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [FreeLieAlgebra/OrderFiltration](OrderFiltration.lean) → [Assembly/MovingCuspExistence](../Assembly/MovingCuspExistence.lean) |
 | Filtration | 1 | [FreeLieAlgebra/GeneratorElimination](GeneratorElimination.lean) → [Filtration/TopDifferenceOfProduct](../Filtration/TopDifferenceOfProduct.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

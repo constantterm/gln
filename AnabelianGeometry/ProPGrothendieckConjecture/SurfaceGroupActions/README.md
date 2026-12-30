@@ -16,17 +16,45 @@ One exit from this directory is [WeightCriterion/AffineCocycle](WeightCriterion/
 
 [WeightCriterion/AffineCocycle](WeightCriterion/AffineCocycle.lean) → [BigMonodromy/BigImageOnDeepLevels](../../ProPReciprocityLaw/ReciprocityAtEveryPrime/BigMonodromy/BigImageOnDeepLevels.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [WeightCriterion/AffineCocycle.lean](WeightCriterion/AffineCocycle.lean#L94) at line 94
+## Statement of `rep_mul_rep_inv`
 
-~~~lean
-theorem systemsCocyclesSecondHomology_holds : SystemsCocyclesSecondHomology := by
-~~~
+In this subtree, [CupProduct.TraceFormula](RepresentationDeformations/CupProduct/TraceFormula.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CurveTowers/FamilyAssembly.lean](CurveTowers/FamilyAssembly.lean#L20) at line 20
+- $( x : G )$
 
-~~~lean
-theorem fm_holds₃ : SurfaceActionLimitTower.HyperbolicOneFibreCriterion := fm_of_f0_b1_km curveTower_F0 (curveTower_B1 SurfaceActionLimitTower.surfaceGroupActions_fu_holds familyTower_holds) levelsCore_…
-~~~
+The conclusion is
+
+$$
+r \thinspace x \cdot r \thinspace x^{-1} = 1 \land r \thinspace x^{-1} \cdot r \thinspace x = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rep_mul_rep_inv
+    (x : G) :
+    r x * r x⁻¹ = 1 ∧ r x⁻¹ * r x = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConjugationInvariance"]
+    m1["TraceFormula"]
+    m2["Properties"]
+    m3["OpenImagePart01"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[CupProduct.ConjugationInvariance](RepresentationDeformations/CupProduct/ConjugationInvariance.lean) · [CupProduct.TraceFormula](RepresentationDeformations/CupProduct/TraceFormula.lean) · [CupProduct.Properties](RepresentationDeformations/CupProduct/Properties.lean) · [Assembly.OpenImagePart01](RepresentationDeformations/Assembly/OpenImagePart01.lean)
 
 ## Subdirectories
 
@@ -134,5 +162,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | IrreducibleLayers | 161 | [Towers/RootsOfUnity](SenTheory/Towers/RootsOfUnity.lean) → [IrreducibleLayer/InertiaAtPlace](../IrreducibleLayers/IrreducibleLayer/InertiaAtPlace.lean) |
 | AtEveryPrime | 121 | [HigherDimensionalBase/WeightsInAnyDimension](HigherDimensionalBase/WeightsInAnyDimension.lean) → [HigherDimensionalBase/WeightsInAnyDimension](../../AtEveryPrime/ProPGrothendieckConjecture/SurfaceGroupActions/HigherDimensionalBase/WeightsInAnyDimension.lean) |
 | Curves | 71 | [LimitTower/DerivationExtension](LimitTower/DerivationExtension.lean) → [Part03/Part12](../Curves/Part03/Part12.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

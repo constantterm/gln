@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [ProPTrees/Assemb
 
 [RankCount/Main](Main.lean) → [Assembly/Reduction](../Assembly/Reduction.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L23) at line 23
+## Statement of `modPHom_apply_inv_conj`
 
-~~~lean
-theorem cnt_main : AbsoluteGrothendieck.ProPTreeDecomposition.CountStatement p := by
-~~~
+In this directory, [RankCount.LinearMaps](LinearMaps.lean#L73) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [VertexGroupRanks.lean](VertexGroupRanks.lean#L8) at line 8
+- $( l : \mathbf{N1} \thinspace p \thinspace F )$
 
-~~~lean
-theorem rank_of (hFD : AbsoluteGrothendieck.ProPTreeDecomposition.FD_Cut p) : AbsoluteGrothendieck.ProPTreeDecomposition.VertexGroupRankSum p := by
-~~~
+- $( x \thinspace z : F )$
+
+Here $\mathbf{N1}$ denotes `locallyConstantHomsZMod`.
+
+The conclusion is
+
+$$
+( l : F \to \mathsf{ZMod} \thinspace p ) \thinspace ( x^{-1} \cdot z \cdot x ) = ( l : F \to \mathsf{ZMod} \thinspace p ) \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem modPHom_apply_inv_conj
+    (l : locallyConstantHomsZMod p F)
+    (x z : F) :
+    (l : F → ZMod p) (x⁻¹ * z * x) = (l : F → ZMod p) z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SurfaceGroupObstruction"]
+    m1["LinearMaps"]
+    m2["Gluing"]
+    m3["LinearAlgebra"]
+    m4["Flags"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[RankCount.SurfaceGroupObstruction](SurfaceGroupObstruction.lean) · [RankCount.LinearMaps](LinearMaps.lean) · [RankCount.Gluing](Gluing.lean) · [RankCount.LinearAlgebra](LinearAlgebra.lean) · [RankCount.Flags](Flags.lean)
 
 ## Files here
 
@@ -60,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 2 | [RankCount/Main](Main.lean) → [Assembly/Reduction](../Assembly/Reduction.lean) |
 | VertexRelation | 1 | [RankCount/SurfaceGroupObstruction](SurfaceGroupObstruction.lean) → [VertexRelation/EdgeGroupInclusion](../VertexRelation/EdgeGroupInclusion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,54 @@ One exit from this directory is [FaithfulnessBounds](FaithfulnessBounds.lean), i
 
 [SurfaceGroupRigidity/FaithfulnessBounds](FaithfulnessBounds.lean) → [FilteredModuleCocycle/FaithfulCocycle](../../ProfiniteGroups/FilteredModuleCocycle/FaithfulCocycle.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FaithfulnessBounds.lean](FaithfulnessBounds.lean#L10) at line 10
+## Statement of `foxMatrixLiftData_rho_eq_one`
 
-~~~lean
-def WordRewritingModRelation : Prop := ∀ (g : ℕ) (i : Fin g) (w : List (J g)), ∃ (p : {w : List (J g) // AvoidsGeneratorPairInfix i w} →₀ ℤ) (q : List (J g) × List (J g) →₀ ℤ),
-~~~
+In a related module on the import path, [TorsionCharacterFunctions.FunctionalEquation](../../Analysis/TorsionCharacterFunctions/FunctionalEquation.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CompletedAlgebra.lean](CompletedAlgebra.lean#L15) at line 15
+- $( D : \mathbf{N1} \thinspace l \thinspace g \thinspace G \thinspace G_{0} )$
 
-~~~lean
-structure CompletedSurfaceGroupAlgebra (l : ℕ) [Fact l.Prime] (g : ℕ) (A : Type) [Ring A] [Algebra (Kb l) A] where
-~~~
+- $( \gamma : D . \mathbf{N2} )$
+
+Here $\mathbf{N1}$ denotes `FoxMatrixLiftData`, $\mathbf{N2}$ denotes `FoxRepresentationKernel`.
+
+The conclusion is
+
+$$
+D . \rho \thinspace \gamma = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem foxMatrixLiftData_rho_eq_one
+    (D : FoxMatrixLiftData l g G G₀)
+    (γ : D.FoxRepresentationKernel) :
+    D.ρ γ = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FunctionalEquation"]
+    m1["RootOfUnityValues"]
+    m2["LineDerivatives"]
+    m3["NonScalarCorner"]
+    m4["LevelCoefficients"]
+    m5["DualNumberCocycle"]
+    m0 --> m1
+    m1 --> m2
+    m3 --> m2
+    m4 --> m2
+    m2 --> m5
+```
+
+[TorsionCharacterFunctions.FunctionalEquation](../../Analysis/TorsionCharacterFunctions/FunctionalEquation.lean) · [TorsionCharacterFunctions.RootOfUnityValues](../../Analysis/TorsionCharacterFunctions/RootOfUnityValues.lean) · [SurfaceGroupRigidity.LineDerivatives](LineDerivatives.lean) · [SurfaceGroupRigidity.NonScalarCorner](NonScalarCorner.lean) · [TorsionCharacterFunctions.LevelCoefficients](../../Analysis/TorsionCharacterFunctions/LevelCoefficients.lean) · [OuterAction.DualNumberCocycle](../OuterAction/DualNumberCocycle.lean)
 
 ## Files here
 
@@ -61,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | OuterAction | 4 | [SurfaceGroupRigidity/CompletedAlgebra](CompletedAlgebra.lean) → [OuterAction/DualNumberCocycle](../OuterAction/DualNumberCocycle.lean) |
 | ProfiniteGroups | 1 | [SurfaceGroupRigidity/FaithfulnessBounds](FaithfulnessBounds.lean) → [FilteredModuleCocycle/FaithfulCocycle](../../ProfiniteGroups/FilteredModuleCocycle/FaithfulCocycle.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

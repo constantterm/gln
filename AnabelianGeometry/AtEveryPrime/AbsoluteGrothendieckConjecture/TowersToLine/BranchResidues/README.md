@@ -16,17 +16,54 @@ One exit from this directory is [NonzeroMultiplier](NonzeroMultiplier.lean), imp
 
 [BranchResidues/NonzeroMultiplier](NonzeroMultiplier.lean) → [TowersToLine/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [NonzeroMultiplier.lean](NonzeroMultiplier.lean#L15) at line 15
+## Statement of `coordinate_ne_algebraMap₂_atEveryPrime`
 
-~~~lean
-theorem exists_multiplier_ne_zero_of_cyc_ne_atEveryPrime (h : InAtEveryPrime p) (hK : KeyBranchClassStatementAtEveryPrime p) (hSp : AlgebraicFormsSpanAtEveryPrime p) (hFL : FiniteSetInFiniteExtension p)…
-~~~
+In this directory, [BranchResidues.TwoIndependentForms](TwoIndependentForms.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwoIndependentForms.lean](TwoIndependentForms.lean#L52) at line 52
+- $( T : \mathbf{N1} \thinspace A )$
 
-~~~lean
-theorem exists_two_independent_forms_small_levels_atEveryPrime (hg : CrossedProductTowers.GaloisTheoryStatementAtEveryPrime p) (ho : DifferentialOfCharacterAtEveryPrime p) (T : PreAtEveryPrime A) (hT : …
-~~~
+- $( s : \mathsf{Qb} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `Pre0AtEveryPrime`.
+
+The conclusion is
+
+$$
+T . x \ne \mathsf{algebraMap} \thinspace ( \mathsf{Qb} \thinspace p ) \thinspace T . \mathsf{KK} \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coordinate_ne_algebraMap₂_atEveryPrime
+    (T : Pre0AtEveryPrime A)
+    (s : Qb p) :
+    T.x ≠ algebraMap (Qb p) T.KK s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>TowersToLine.BranchResidues.TwoIndependentForms"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>TowersToLine.BranchResidues.TwoIndependentForms"]
+    m2["FormKillingGenerator"]
+    m3["NonzeroMultiplier"]
+    m4["BranchPlaces"]
+    m5["DistinctClasses"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[BranchResidues.TwoIndependentForms](../../../../AbsoluteGrothendieckConjecture/TowersToLine/BranchResidues/TwoIndependentForms.lean) · [BranchResidues.TwoIndependentForms](TwoIndependentForms.lean) · [CuspClasses.FormKillingGenerator](../CuspClasses/FormKillingGenerator.lean) · [BranchResidues.NonzeroMultiplier](NonzeroMultiplier.lean) · [CuspClasses.BranchPlaces](../CuspClasses/BranchPlaces.lean) · [LimitClassesOfZeros.DistinctClasses](../../TowerBranchPoint/LimitClassesOfZeros/DistinctClasses.lean)
 
 ## Files here
 
@@ -62,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TowerBranchPoint | 9 | [BranchResidues/BranchPlaceValue](BranchPlaceValue.lean) → [BranchPointDeduction/PlaceCase](../../TowerBranchPoint/BranchPointDeduction/PlaceCase.lean) |
 | CuspClasses | 2 | [BranchResidues/SameClass](SameClass.lean) → [CuspClasses/BranchPlaces](../CuspClasses/BranchPlaces.lean) |
 | Main.lean | 1 | [BranchResidues/NonzeroMultiplier](NonzeroMultiplier.lean) → [TowersToLine/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

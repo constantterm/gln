@@ -16,17 +16,47 @@ One exit from this directory is [Commutation](Commutation.lean), imported by [Ge
 
 [Operator/Commutation](Commutation.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Commutation.lean](Commutation.lean#L12) at line 12
+## Statement of `toTuple_ofFn`
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → LocalZetaFunction.ScaledCharacterConductor → ReductionTheory.St_mat → GodementJacquet.AdicCompletionProperMeasure → LocalZetaFunction.LocallyConstantOfHasLevel → L…
-~~~
+In this directory, [Operator.TorusParameters](TorusParameters.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Equivariance.lean](Equivariance.lean#L12) at line 12
+- $( \beta : \mathsf{Fin} \thinspace n \to \mathbb{C} )$
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → LocalZetaFunction.ScaledCharacterConductor → ReductionTheory.St_mat → GodementJacquet.AdicCompletionProperMeasure → LocalZetaFunction.LocallyConstantOfHasLevel → L…
-~~~
+The conclusion is
+
+$$
+\mathsf{tb} \thinspace ( \mathsf{List} . \mathsf{ofFn} \thinspace \beta ) = \beta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem toTuple_ofFn
+    (β : Fin n → ℂ) :
+    tb (List.ofFn β) = β
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TorusPointOfList"]
+    m1["TorusParameters"]
+    m2["LevelsAndContinuity"]
+    m3["FunctionalLemmas"]
+    m4["FunctionalEquation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LocalIntertwining.TorusPointOfList](../TorusPointOfList.lean) · [Operator.TorusParameters](TorusParameters.lean) · [BigCell.LevelsAndContinuity](../../LocalZetaFunction/BigCell/LevelsAndContinuity.lean) · [WhittakerFunctions.FunctionalLemmas](../../LocalZetaFunction/WhittakerFunctions/FunctionalLemmas.lean) · [Intertwining.FunctionalEquation](../../SphericalVectors/Intertwining/FunctionalEquation.lean)
 
 ## Files here
 
@@ -71,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SphericalVectors | 6 | [Operator/Existence](Existence.lean) → [Intertwining/SphericalImageStep](../../SphericalVectors/Intertwining/SphericalImageStep.lean) |
 | EveryPlace | 4 | [Operator/Commutation](Commutation.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | FlatFamilies | 2 | [Operator/RootElementMembership](RootElementMembership.lean) → [FlatFamilies/Main](../FlatFamilies/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

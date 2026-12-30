@@ -16,17 +16,47 @@ One exit from this directory is [StepStatements](StepStatements.lean), imported 
 
 [ConstantClasses/StepStatements](StepStatements.lean) → [GenusBound/Statement](../GenusBound/Statement.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [StepStatements.lean](StepStatements.lean#L49) at line 49
+## Statement of `mem_levelSubring_iff_atEveryPrime`
 
-~~~lean
-structure SrcAtEveryPrime {X : CtxAtEveryPrime p} {M : ModAtEveryPrime X} (z : PtAtEveryPrime M) where
-~~~
+In this subtree, [BoundedBasis.FractionField](BoundedBasis/FractionField.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PlaneDuality/MarkedSystem.lean](PlaneDuality/MarkedSystem.lean#L35) at line 35
+- $\lbrace f : \mathbf{N1} \thinspace D . K \rbrace$
 
-~~~lean
-theorem nonempty_markedGeneratorSystem_atEveryPrime (M : ModAtEveryPrime X) (hP : M.Perfect) : Nonempty (markedGeneratorSystemAtEveryPrime M) := by
-~~~
+Here $\mathbf{N1}$ denotes `IteratedPowerSeries`, $\mathbf{N2}$ denotes `bkSAtEveryPrime`.
+
+The conclusion is
+
+$$
+f \in \mathbf{N2} \thinspace D \thinspace n \leftrightarrow D . A \thinspace n \thinspace D . F \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_levelSubring_iff_atEveryPrime
+    {f : IteratedPowerSeries D.K} :
+    f ∈ bkSAtEveryPrime D n ↔ D.A n D.F f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SpectralNorm"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>ConstantClasses.BoundedBasis.FractionField"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>ConstantClasses.BoundedBasis.FractionField"]
+    m3["FractionFieldEmbedding"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LevelRings.SpectralNorm](LevelRings/SpectralNorm.lean) · [BoundedBasis.FractionField](BoundedBasis/FractionField.lean) · [BoundedBasis.FractionField](../../../AbsoluteGrothendieckConjecture/ConstantClasses/BoundedBasis/FractionField.lean) · [BoundedBasis.FractionFieldEmbedding](BoundedBasis/FractionFieldEmbedding.lean)
 
 ## Subdirectories
 
@@ -87,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TowerBranchPoint | 3 | [Nonpersistence/EigensectionMultiplication](Nonpersistence/EigensectionMultiplication.lean) → [ClassesOfZeros/CoordinatesAtZero](../TowerBranchPoint/ClassesOfZeros/CoordinatesAtZero.lean) |
 | GenusBound | 2 | [ConstantClasses/StepStatements](StepStatements.lean) → [GenusBound/Statement](../GenusBound/Statement.lean) |
 | NonsplitLocalTheorem | 2 | [LeafRestriction/Defs](LeafRestriction/Defs.lean) → [NonsplitLocalTheorem/Notation](../NonsplitLocalTheorem/Notation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

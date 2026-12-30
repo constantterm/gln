@@ -16,11 +16,50 @@ One exit from this directory is [Existence](Existence.lean), imported by [EveryF
 
 [MarkedElements/Existence](Existence.lean) → [RankInduction/GaloisDerivations](../../../AllFields/EveryField/RankInduction/GaloisDerivations.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L22) at line 22
+## Statement of `exists_lev`
 
-~~~lean
-theorem exists_tame (S : F.Lev) (g : F.G) (X : Finset F.Prime) :
-~~~
+In this directory, [MarkedElements.Existence](Existence.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( S : F . \mathsf{Lev} )$
+
+- $( X : \mathsf{Finset} \thinspace F . \mathsf{Prime} )$
+
+The conclusion is
+
+$$
+\exists T : F . \mathsf{Lev} , S \le T \land \forall v \in X , v . \mathsf{place} \in T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_lev
+    (S : F.Lev)
+    (X : Finset F.Prime) :
+    ∃ T : F.Lev, S ≤ T ∧ ∀ v ∈ X, v.place ∈ T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProPGroup"]
+    m1["Existence"]
+    m2["InductionDefs"]
+    m3["Basic"]
+    m4["GaloisDerivations"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Ladder.ProPGroup](../../../AllFields/EisensteinDivisor/Ladder/ProPGroup.lean) · [MarkedElements.Existence](Existence.lean) · [RankInduction.InductionDefs](../../../AllFields/EveryField/RankInduction/InductionDefs.lean) · [LimitFields.Basic](../../../SolubleLayers/SelmerGroups/LimitFields/Basic.lean) · [RankInduction.GaloisDerivations](../../../AllFields/EveryField/RankInduction/GaloisDerivations.lean)
 
 ## Files here
 
@@ -46,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [MarkedElements/Existence](Existence.lean) → [RankInduction/GaloisDerivations](../../../AllFields/EveryField/RankInduction/GaloisDerivations.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

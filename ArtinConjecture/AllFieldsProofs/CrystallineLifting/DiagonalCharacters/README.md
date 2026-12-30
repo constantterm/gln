@@ -16,17 +16,49 @@ One exit from this directory is [Characters](Characters.lean), imported by [Defo
 
 [DiagonalCharacters/Characters](Characters.lean) → [CrystallineLift/Characters](../../DeformationComponents/CrystallineLift/Characters.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Characters.lean](Characters.lean#L165) at line 165
+## Statement of `bin_one`
 
-~~~lean
-theorem ratio_at (C : Const p) (𝒦 : PField p) [FiniteDimensional ℚ_[p] 𝒦]
-~~~
+In this directory, [DiagonalCharacters.Basic](Basic.lean#L318) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L318) at line 318
+$$
+( r : \mathsf{IntegerSubring}_{2} \thinspace E )
+$$
 
-~~~lean
-theorem bin_one (r : IntegerSubring₂ E) : bin r 1 = 1 + cX r * xX := by
-~~~
+The conclusion is
+
+$$
+\mathsf{bin} \thinspace r \thinspace 1 = 1 + \mathsf{cX} \thinspace r \cdot \mathsf{xX}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bin_one
+    (r : IntegerSubring₂ E) :
+    bin r 1 = 1 + cX r * xX
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeilReciprocity"]
+    m1["Basic"]
+    m2["LocalClassFieldTheory"]
+    m3["LargeCoefficients"]
+    m4["Characters"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Blocks.WeilReciprocity](../../../SolubleLayers/LinearMethod/Blocks/WeilReciprocity.lean) · [DiagonalCharacters.Basic](Basic.lean) · [LinearMethod.LocalClassFieldTheory](../../../SolubleLayers/LinearMethod/LocalClassFieldTheory.lean) · [Statements.LargeCoefficients](../../DeformationComponents/Statements/LargeCoefficients.lean) · [DiagonalCharacters.Characters](Characters.lean)
 
 ## Files here
 
@@ -53,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 1 | [DiagonalCharacters/Characters](Characters.lean) → [CrystallineLift/Characters](../../DeformationComponents/CrystallineLift/Characters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [Ultrapatching](Ultrapatching.lean), imported by
 
 [Patching/Ultrapatching](Ultrapatching.lean) → [TaylorWilesLevel/TameSums](../../HeckeAlgebras/TaylorWilesLevel/TameSums.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Ultrapatching.lean](Ultrapatching.lean#L1289) at line 1289
+## Statement of `map_mem_cocycles_iff`
 
-~~~lean
-theorem filt [IsDomain R] {e : ℕ → σ →₀ ℕ} {r k v b : ℕ} (he : IsMonomialEnumeration e r k) (hk : 0 < k) {ϖ u : R} (hϖ : ϖ ≠ 0)
-~~~
+In this directory, [Patching.TruncatedPowerSeries](TruncatedPowerSeries.lean#L544) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TruncatedPowerSeries.lean](TruncatedPowerSeries.lean#L922) at line 922
+- $( j : \mathbb{N} )$
 
-~~~lean
-theorem normCM : ComplexOfNorms := by
-~~~
+- $( y : C . X \thinspace j )$
+
+The conclusion is
+
+$$
+\varphi \thinspace j \thinspace y \in D . Z \thinspace J \thinspace j \leftrightarrow y \in C . Z \thinspace I \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem map_mem_cocycles_iff
+    (j : ℕ)
+    (y : C.X j) :
+    φ j y ∈ D.Z J j ↔ y ∈ C.Z I j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Ultrapatching"]
+    m1["TruncatedPowerSeries"]
+    m2["NilpotentTwist"]
+    m3["LimitOfModels"]
+    m4["TameSums"]
+    m5["WeightStatements"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Patching.Ultrapatching](Ultrapatching.lean) · [Patching.TruncatedPowerSeries](TruncatedPowerSeries.lean) · [Patching.NilpotentTwist](NilpotentTwist.lean) · [Patching.LimitOfModels](LimitOfModels.lean) · [TaylorWilesLevel.TameSums](../../HeckeAlgebras/TaylorWilesLevel/TameSums.lean) · [Reciprocity.WeightStatements](../../Assembly/Reciprocity/WeightStatements.lean)
 
 ## Files here
 
@@ -67,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 10 | [Patching/CompleteLocalDomain](CompleteLocalDomain.lean) → [LimitPoints/HyperspecialWeightLattice](../../Families/LimitPoints/HyperspecialWeightLattice.lean) |
 | GaloisRepresentations | 9 | [Patching/FirstOrderDeterminant](FirstOrderDeterminant.lean) → [IwahoriPatching/Main](../../GaloisRepresentations/IwahoriPatching/Main.lean) |
 | AutomorphicForms | 7 | [Patching/ExtendingPoints](ExtendingPoints.lean) → [AutomorphyLifting/GeneralLemmas](../../AutomorphicForms/AutomorphyLifting/GeneralLemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

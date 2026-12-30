@@ -16,17 +16,54 @@ One exit from this directory is [HomologicalMotives/ChowMain](HomologicalMotives
 
 [HomologicalMotives/ChowMain](HomologicalMotives/ChowMain.lean) → [Results/Main](../../Main.lean) → [Results/All](../../All.lean)
 
-From [HomologicalMotives/ChowMain.lean](HomologicalMotives/ChowMain.lean#L32) at line 32
+## Statement of `exists_dim`
 
-~~~lean
-theorem motiveResult : MotiveResult :=
-~~~
+In this subtree, [Correspondences.GaloisOrbits](Correspondences/GaloisOrbits.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Projectors/Main.lean](Projectors/Main.lean#L14) at line 14
+- $[ \mathsf{IsIntegral} \thinspace Z ]$
 
-~~~lean
-theorem result : Result :=
-~~~
+- $( h : \mathsf{IsProjective} \thinspace z )$
+
+Here $\mathbf{N1}$ denotes `topologicalKrullDim`.
+
+The conclusion is
+
+$$
+\exists d : \mathbb{N} , \mathbf{N1} \thinspace Z = d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_dim
+    [IsIntegral Z]
+    (h : IsProjective z) :
+    ∃ d : ℕ, topologicalKrullDim Z = d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompositionSteps"]
+    m1["GaloisOrbits"]
+    m2["ChowSpreadingOut"]
+    m3["GenericSmoothness"]
+    m4["ChowMain"]
+    m5["GradedGaloisOrbit"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CorrespondenceRing.CompositionSteps](CorrespondenceRing/CompositionSteps.lean) · [Correspondences.GaloisOrbits](Correspondences/GaloisOrbits.lean) · [Correspondences.ChowSpreadingOut](Correspondences/ChowSpreadingOut.lean) · [ProjectiveSpace.GenericSmoothness](../Schemes/ProjectiveSpace/GenericSmoothness.lean) · [CorrespondenceRing.ChowMain](CorrespondenceRing/ChowMain.lean) · [ChowCorrespondences.GradedGaloisOrbit](ChowCorrespondences/GradedGaloisOrbit.lean)
 
 ## Subdirectories
 
@@ -65,5 +102,3 @@ theorem result : Result :=
 | EtaleCohomology | 6 | [ChowGeometry/SchemeDimension](ChowGeometry/SchemeDimension.lean) → [SmoothProper/Dimension](../EtaleCohomology/SmoothProper/Dimension.lean) |
 | AbelianVarieties | 3 | [Projectors/PureFrobeniusSystem](Projectors/PureFrobeniusSystem.lean) → [Modularity/CuspForms](../AbelianVarieties/Modularity/CuspForms.lean) |
 | AutomorphicForms | 2 | [Projectors/NewtonIdentities](Projectors/NewtonIdentities.lean) → [Functoriality/AlgebraicSemisimplicity](../AutomorphicForms/Functoriality/AlgebraicSemisimplicity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

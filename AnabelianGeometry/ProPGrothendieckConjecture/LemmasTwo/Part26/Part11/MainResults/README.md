@@ -16,17 +16,44 @@ One exit from this directory is [Part02](Part02.lean), imported by [Monodromy/Le
 
 [MainResults/Part02](Part02.lean) → [LemmasPart03/Main](../../../../Monodromy/LemmasPart03/Main.lean) → … 2 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Part02.lean](Part02.lean#L15) at line 15
+## Statement of `mainResults_lemma3`
 
-~~~lean
-theorem cm_head : ProPGrothendieck.MotivicMarkedExtensions.T1.K.SurfaceGroupNumberFieldStatement ∧ ProPGrothendieck.MotivicMarkedExtensions.T1.K.M.LA ∧ ProPGrothendieck.MotivicMarkedExtensions.T1.K.Clos…
-~~~
+In this directory, [MainResults.Part02](Part02.lean#L12) gives the following theorem. Section variables and instances remain in scope.
 
-From [Part03.lean](Part03.lean#L14) at line 14
+The conclusion is
 
-~~~lean
-theorem cp_head : ProPGrothendieck.MotivicMarkedExtensions.T1.K.ClosedSurfaceCurveCriterion := closedSurfaceCurveCriterion_of_inertiaAction ProPGrothendieck.MotivicMarkedExtensions.T1.Top.c1_head.1 main…
-~~~
+$$
+\mathsf{NoFiniteOrbit}_{2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mainResults_lemma3 :
+    NoFiniteOrbit₂
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part03"]
+    m1["Part02"]
+    m2["Part23.Main"]
+    m3["Combination"]
+    m4["LemmasPart03.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[MainResults.Part03](Part03.lean) · [MainResults.Part02](Part02.lean) · [Part23.Main](../../../Part23/Main.lean) · [Complements.Combination](../Complements/Combination.lean) · [LemmasPart03.Main](../../../../Monodromy/LemmasPart03/Main.lean)
 
 ## Files here
 
@@ -57,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Monodromy | 1 | [MainResults/Part02](Part02.lean) → [LemmasPart03/Main](../../../../Monodromy/LemmasPart03/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

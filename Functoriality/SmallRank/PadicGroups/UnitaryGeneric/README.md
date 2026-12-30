@@ -16,17 +16,52 @@ One exit from this directory is [CuspidalComponents](CuspidalComponents.lean), i
 
 [UnitaryGeneric/CuspidalComponents](CuspidalComponents.lean) → [Conductor/CasselmanNewVector](../../EllipticCurves/Conductor/CasselmanNewVector.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CuspidalComponents.lean](CuspidalComponents.lean#L55) at line 55
+## Statement of `loc_gen`
 
-~~~lean
-theorem loc_gen (hn : 0 < n) (h : π.IsLoc v ρ) : Generic ρ (psi v) := by
-~~~
+In this directory, [UnitaryGeneric.CuspidalComponents](CuspidalComponents.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExponentBound.lean](ExponentBound.lean#L49) at line 49
+- $( \mathsf{hn} : 0 \lt n )$
 
-~~~lean
-theorem cuspidal_exponents_small (W : WeilGroupTheorems) (P : LocalGLRepresentationTheorems) (B : T.LocalComponentsAdmissible) : CuspidalExponentsSmall := fun x n π hn u =>
-~~~
+- $( h : \pi . \mathsf{IsLoc} \thinspace v \thinspace \rho )$
+
+The conclusion is
+
+$$
+\mathsf{Generic} \thinspace \rho \thinspace ( \mathsf{psi} \thinspace v )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem loc_gen
+    (hn : 0 < n)
+    (h : π.IsLoc v ρ) :
+    Generic ρ (psi v)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RankinSelbergHolomorphy"]
+    m1["CuspidalComponents"]
+    m2["ShalikaGenericity"]
+    m3["IdeleClassCompactness"]
+    m4["ExponentBound"]
+    m5["CasselmanNewVector"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[UnitaryGeneric.RankinSelbergHolomorphy](RankinSelbergHolomorphy.lean) · [UnitaryGeneric.CuspidalComponents](CuspidalComponents.lean) · [GenericRepresentations.ShalikaGenericity](../GenericRepresentations/ShalikaGenericity.lean) · [CuspidalBasics.IdeleClassCompactness](../../AutomorphicForms/CuspidalBasics/IdeleClassCompactness.lean) · [UnitaryGeneric.ExponentBound](ExponentBound.lean) · [Conductor.CasselmanNewVector](../../EllipticCurves/Conductor/CasselmanNewVector.lean)
 
 ## Files here
 
@@ -60,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinConjecture | 1 | [UnitaryGeneric/CuspidalComponents](CuspidalComponents.lean) → [LocalComponents/SphericalWhittakerModel](../../../../ArtinConjecture/GaloisFields/AutomorphicForms/LocalComponents/SphericalWhittakerModel.lean) |
 | EllipticCurves | 1 | [UnitaryGeneric/CuspidalComponents](CuspidalComponents.lean) → [Conductor/CasselmanNewVector](../../EllipticCurves/Conductor/CasselmanNewVector.lean) |
 | GaloisRepresentations | 1 | [UnitaryGeneric/ExponentBound](ExponentBound.lean) → [AutomorphyLifting/WeightMonodromyVariants](../../GaloisRepresentations/AutomorphyLifting/WeightMonodromyVariants.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

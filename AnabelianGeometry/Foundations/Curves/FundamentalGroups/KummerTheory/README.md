@@ -16,17 +16,56 @@ One exit from this directory is [OrderOfPower](OrderOfPower.lean), imported by [
 
 [KummerTheory/OrderOfPower](OrderOfPower.lean) → [KummerTheory/Main](../../../CurvesGoodReduction/KummerTheory/Main.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [OrderOfPower.lean](OrderOfPower.lean#L50) at line 50
+## Statement of `vlt`
 
-~~~lean
-theorem div_of_dvd (n : ℕ) (h : F) (D0 : B.HDiv Om F) (hD0 : B.IsDivOf Om F h D0)
-~~~
+In this directory, [KummerTheory.RootsOfUnity](RootsOfUnity.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Kernel.lean](Kernel.lean#L16) at line 16
+- $\lbrace E : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem inKummerKernel_of [IsAlgClosed Om] [CharZero Om] [IsGalois F E] (p : ℕ) (hp : p.Prime)
-~~~
+- $[ \mathsf{Field} \thinspace E ]$
+
+- $( W : \mathbf{N1} \thinspace E )$
+
+- $( a : E )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+W . \mathsf{valuation} \thinspace a \lt 1 \leftrightarrow ( a = 0 \lor a^{-1} \notin W )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem vlt
+    {E : Type}
+    [Field E]
+    (W : ValuationSubring E)
+    (a : E) :
+    W.valuation a < 1 ↔ (a = 0 ∨ a⁻¹ ∉ W)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RootsOfUnity"]
+    m1["Kernel"]
+    m2["KummerCharacter"]
+    m3["UnitModuloMaximalIdeal"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[KummerTheory.RootsOfUnity](RootsOfUnity.lean) · [KummerTheory.Kernel](Kernel.lean) · [KummerTheory.KummerCharacter](KummerCharacter.lean) · [KummerTheory.UnitModuloMaximalIdeal](UnitModuloMaximalIdeal.lean)
 
 ## Files here
 
@@ -64,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | KummerPlaces | 1 | [KummerTheory/OrderOfPower](OrderOfPower.lean) → [KummerPlaces/Main](../../KummerPlaces/Main.lean) |
 | Specialization | 1 | [KummerTheory/RootsOfUnity](RootsOfUnity.lean) → [Specialization/Separation](../Specialization/Separation.lean) |
 | UnramifiedKummer | 1 | [KummerTheory/OrderOfPower](OrderOfPower.lean) → [UnramifiedKummer/Converse](../../UnramifiedKummer/Converse.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

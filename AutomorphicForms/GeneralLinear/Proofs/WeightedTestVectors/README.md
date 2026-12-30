@@ -16,17 +16,48 @@ One exit from this directory is [SmoothWeight](SmoothWeight.lean), imported by [
 
 [WeightedTestVectors/SmoothWeight](SmoothWeight.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SmoothWeight.lean](SmoothWeight.lean#L11) at line 11
+## Statement of `mem_ov_self_iff`
 
-~~~lean
-theorem main : St_bas → St_cmp → St_psi → St_mat → St_co1 → St_co2 → WeightedTestVectors.WeightedArchimedeanTestVectors := by
-~~~
+In this directory, [WeightedTestVectors.TrivialExtension](TrivialExtension.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConstantForm.lean](ConstantForm.lean#L26) at line 26
+- $( S : \mathsf{Set} \thinspace ( \mathsf{Pl} \thinspace k ) )$
 
-~~~lean
-theorem ten_singleton_one (a : Multiset ℂ) : ten a {1} = a := by
-~~~
+- $( w : \mathsf{Pl} \thinspace k )$
+
+The conclusion is
+
+$$
+w \in \mathsf{placesOver}_{9} \thinspace k \thinspace S \leftrightarrow w \in S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_ov_self_iff
+    (S : Set (Pl k))
+    (w : Pl k) :
+    w ∈ placesOver₉ k S ↔ w ∈ S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["TrivialExtension"]
+    m2["TwistLocalFactors"]
+    m3["Part01"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[WeightedTestVectors.Statement](../../WeightedTestVectors/Statement.lean) · [WeightedTestVectors.TrivialExtension](TrivialExtension.lean) · [TwistBounds.TwistLocalFactors](../RankinSelbergIntegrals/TwistBounds/TwistLocalFactors.lean) · [Continuation.Part01](../StandardEntire/Continuation/Part01.lean)
 
 ## Files here
 
@@ -58,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | StandardEntire | 3 | [WeightedTestVectors/ConstantForm](ConstantForm.lean) → [Continuation/Part02](../StandardEntire/Continuation/Part02.lean) |
 | EveryPlace | 1 | [WeightedTestVectors/SmoothWeight](SmoothWeight.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

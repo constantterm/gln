@@ -16,17 +16,54 @@ One exit from this directory is [ApproximateConjugate](ApproximateConjugate.lean
 
 [NearbyPoints/ApproximateConjugate](ApproximateConjugate.lean) → [Components/NearbyPoints](../../DeformationComponents/Components/NearbyPoints.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ApproximateConjugate.lean](ApproximateConjugate.lean#L83) at line 83
+## Statement of `exists_primitive`
 
-~~~lean
-theorem exists_conj (X : Dom E) (x₀ : X.Pt) {ε : ℝ} (ε0 : 0 < ε) :
-~~~
+In this directory, [NearbyPoints.ApproximateConjugate](ApproximateConjugate.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DilationPoints.lean](DilationPoints.lean#L11) at line 11
+- $( X : \mathsf{Dom} \thinspace E )$
 
-~~~lean
-theorem exists_point (X : Dom E) (x₀ : X.Pt) {r : ℕ} (g : Fin r → X) (hg : ∀ i, x₀.f (g i) = 0) (M : ℕ)
-~~~
+- $( x_{0} : X . \mathsf{Pt} )$
+
+- $\lbrace m : \mathbb{N} \rbrace$
+
+- $( e : \mathsf{Fin} \thinspace m \to X )$
+
+The conclusion is
+
+$$
+\exists ( \theta : X ) \thinspace ( P : \mathsf{Fin} \thinspace m \to \mathsf{Polynomial} \thinspace E ) , \forall i , \mathsf{aeval} \thinspace ( x_{0} . f \thinspace \theta ) \thinspace ( P \thinspace i ) = x_{0} . f \thinspace ( e \thinspace i )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_primitive
+    (X : Dom E)
+    (x₀ : X.Pt)
+    {m : ℕ}
+    (e : Fin m → X) :
+    ∃ (θ : X) (P : Fin m → Polynomial E), ∀ i, aeval (x₀.f θ) (P i) = x₀.f (e i)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DilationPoints"]
+    m1["ApproximateConjugate"]
+    m2["NearbyPoints"]
+    m3["Part03"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[NearbyPoints.DilationPoints](DilationPoints.lean) · [NearbyPoints.ApproximateConjugate](ApproximateConjugate.lean) · [Components.NearbyPoints](../../DeformationComponents/Components/NearbyPoints.lean) · [Components.Part03](../../DeformationComponents/Components/Part03.lean)
 
 ## Files here
 
@@ -52,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 1 | [NearbyPoints/ApproximateConjugate](ApproximateConjugate.lean) → [Components/NearbyPoints](../../DeformationComponents/Components/NearbyPoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

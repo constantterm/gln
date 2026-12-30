@@ -16,17 +16,48 @@ One exit from this directory is [Basic](Basic.lean), imported by [Picard/Minors/
 
 [Triangulation/Basic](Basic.lean) → [Minors/CocycleNumber](../CocycleNumber.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L165) at line 165
+## Statement of `Folded.exists_face`
 
-~~~lean
-theorem pos_of_hat (h : M.hat y z ≠ 0) {i u} (n : y i u ≠ 0) : 0 < z i u :=
-~~~
+In this directory, [Triangulation.TypeFolding](TypeFolding.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L41) at line 41
+- $\lbrace p \rbrace$
 
-~~~lean
-theorem antisymm (l : ∀ y, AffineOn (fun x => Together v ![x, y]) (F · y)) (r : ∀ x, M.Linear (F x)) (e : ∀ z, (∀ j, (v j).Sees z) → F z z = 0)
-~~~
+- $( h : \mathsf{Folded} \thinspace z \thinspace p )$
+
+The conclusion is
+
+$$
+\exists x , \mathsf{Face} \thinspace x \thinspace z \land \mathsf{types} \thinspace x = p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Folded.exists_face
+    {p}
+    (h : Folded z p) :
+    ∃ x, Face x z ∧ types x = p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Segments"]
+    m1["TypeFolding"]
+    m2["StellarSubdivision"]
+    m3["FanTriangulation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Triangulation.Segments](Segments.lean) · [Triangulation.TypeFolding](TypeFolding.lean) · [Triangulation.StellarSubdivision](StellarSubdivision.lean) · [Triangulation.FanTriangulation](FanTriangulation.lean)
 
 ## Files here
 
@@ -59,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Diagonal | 3 | [Triangulation/Main](Main.lean) → [InvariantChoice/PiecewiseLinearTensors](../Diagonal/InvariantChoice/PiecewiseLinearTensors.lean) |
 | CocycleNumber.lean | 1 | [Triangulation/Basic](Basic.lean) → [Minors/CocycleNumber](../CocycleNumber.lean) |
 | SteinbergForms | 1 | [Triangulation/StellarSubdivision](StellarSubdivision.lean) → [PiecewisePolynomials/PiecewiseLinear](../../../../SteinbergForms/Minors/PiecewisePolynomials/PiecewiseLinear.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

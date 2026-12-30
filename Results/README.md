@@ -16,17 +16,60 @@ Source headings in this subtree · 3,769 def, 512 structure, 8 inductive, 216 ab
 
 Start at [All.lean](All.lean). Its six imports assemble the solution environment selected in the comparator.
 
-From [Clauses/LFunctions/DualFunctionalEquation/Main.lean](Clauses/LFunctions/DualFunctionalEquation/Main.lean#L12) at line 12
+### Which clauses need local data?
 
-~~~lean
-theorem pureWeilDeligne : PureWeilDeligne := DualFunctionalEquation.pureWeilDeligne_of pureMotives ReciprocityAllWeights.WeightMonodromy₂.weightMonodromy
-~~~
+In [the standard and pair theorem](Main.lean#L132), let $D$ express validity of the local data $d$, let $A$ collect the four field-dependent clauses and let $B$ collect the remaining clauses before the Riemann hypothesis. Suppressing parentheses inside those bundles gives
 
-From [Clauses/AbelianVarieties/Assembly/ComparisonOfStatements.lean](Clauses/AbelianVarieties/Assembly/ComparisonOfStatements.lean#L59) at line 59
+$$
+\bigl(\forall d,\quad D(d)\Longrightarrow\forall F,\quad A(d,F)\bigr)
+\land B\land\mathrm{RH}.
+$$
 
-~~~lean
-theorem of_known : ShtukaTheory.Abelian.AbelianVarietyHypotheses → (ShtukaTheory.Abelian.AbelianVarietyHypotheses → ShtukaTheory.Abelian.TheoremB 2) →
-~~~
+The last projection can be taken without producing any $d$. This is a statement about the scope of the implication. Checking the construction of that projection still requires tracing its dependencies.
+
+## Statement of `mem_gal`
+
+In this subtree, [Transfer.GaloisExtensions](Clauses/AutomorphicForms/Transfer/GaloisExtensions.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace g : \mathsf{GQ} \rbrace$
+
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace k \leftrightarrow \forall x \in k , g \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_gal
+    {g : GQ} :
+    g ∈ Gal k ↔ ∀ x ∈ k, g x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Existence"]
+    m1["GaloisExtensions"]
+    m2["FinitePlaces"]
+    m3["PrincipalSeries<br/>QuadraticStep"]
+    m4["Main"]
+    m5["AsaiLifts"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Transfer.Existence](Clauses/AutomorphicForms/Transfer/Existence.lean) · [Transfer.GaloisExtensions](Clauses/AutomorphicForms/Transfer/GaloisExtensions.lean) · [Transfer.FinitePlaces](Clauses/AutomorphicForms/Transfer/FinitePlaces.lean) · [TowerBaseChange.PrincipalSeriesQuadraticStep](../Functoriality/SmallRank/AutomorphicForms/TowerBaseChange/PrincipalSeriesQuadraticStep.lean) · [Transfer.Main](Clauses/AutomorphicForms/Transfer/Main.lean) · [LGroup.AsaiLifts](Clauses/GaloisRepresentations/LGroup/AsaiLifts.lean)
 
 ## Subdirectories
 
@@ -69,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AnabelianGeometry | 47 | [AbstractNumberField/Statement](Clauses/AbelianVarieties/AbstractNumberField/Statement.lean) → [Forms/DeRhamStatement](../AnabelianGeometry/CoveringTowers/Forms/DeRhamStatement.lean) |
 | GaussianModel | 7 | [Assembly/GeometricTheorems](Clauses/AbelianVarieties/Assembly/GeometricTheorems.lean) → [RankTwo/CombinedTheorems](../GaussianModel/RankTwo/CombinedTheorems.lean) |
 | Reciprocity | 7 | [CompatibleSystems/IsobaricSum](Clauses/GaloisRepresentations/CompatibleSystems/IsobaricSum.lean) → [Conjugates/Purity](../Reciprocity/LocalLanglands/Conjugates/Purity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

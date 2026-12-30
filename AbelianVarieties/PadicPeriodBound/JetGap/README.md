@@ -16,17 +16,50 @@ One exit from this directory is [Part02](Part02.lean), imported by [JetModuleSys
 
 [JetGap/Part02](Part02.lean) → [PrimePowerLengths/HeightComparison](../JetModuleSystems/PrimePowerLengths/HeightComparison.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Part02.lean](Part02.lean#L210) at line 210
+## Statement of `le_ker`
 
-~~~lean
-theorem jetGap_lemma1 {W : ResData p} (c : Core W) (D : Digits c.W') {E} (u : Unif E) (N : ℕ) :
-~~~
+In this directory, [JetGap.FiniteLengthIntervals](FiniteLengthIntervals.lean#L215) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Gap/ModelSteps.lean](Gap/ModelSteps.lean#L18) at line 18
+- $( t )$
 
-~~~lean
-structure Bnd (W : ResData p) (J a : ℕ) (ν : ℝ) where
-~~~
+- $( x : ( \mathsf{iv} \thinspace A \thinspace q \thinspace \iota \thinspace \mathsf{hd} ) . L )$
+
+The conclusion is
+
+$$
+x \le \mathsf{kr}^{\prime} \thinspace t \leftrightarrow \mathsf{mp} \thinspace t \thinspace x = \bot
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_ker
+    (t)
+    (x : (iv A q ι hd).L) :
+    x ≤ kr' t ↔ mp t x = ⊥
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Ground"]
+    m1["FiniteLengthIntervals"]
+    m2["Determinant"]
+    m3["RelativeLengthBasic"]
+    m4["ColengthAdditivity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[JetGap.Ground](Ground.lean) · [JetGap.FiniteLengthIntervals](FiniteLengthIntervals.lean) · [Torsion.Determinant](../../../AbcConjecture/Foundations/Places/Torsion/Determinant.lean) · [DefinableSubmodules.RelativeLengthBasic](../../../AbcConjecture/Foundations/Preliminaries/DefinableSubmodules/RelativeLengthBasic.lean) · [PrimePowerLengths.ColengthAdditivity](../JetModuleSystems/PrimePowerLengths/ColengthAdditivity.lean)
 
 ## Subdirectories
 
@@ -74,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | JetModuleSystems | 9 | [JetGap/Part02](Part02.lean) → [PrimePowerLengths/HeightComparison](../JetModuleSystems/PrimePowerLengths/HeightComparison.lean) |
 | ConeSystems | 4 | [JetGap/Ground](Ground.lean) → [ConeSystems/ConeSystemStatements](../ConeSystems/ConeSystemStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

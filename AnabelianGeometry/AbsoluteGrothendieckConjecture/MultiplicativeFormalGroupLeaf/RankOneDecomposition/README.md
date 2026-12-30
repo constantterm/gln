@@ -16,17 +16,51 @@ One exit from this directory is [Injectivity](Injectivity.lean), imported by [Mu
 
 [RankOneDecomposition/Injectivity](Injectivity.lean) → [RestrictionSections/BijectivityAndNormBoundKey](../RestrictionSections/BijectivityAndNormBoundKey.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Injectivity.lean](Injectivity.lean#L163) at line 163
+## Statement of `scaledLatticePoint_zero`
 
-~~~lean
-theorem eq_zero_of_levelRestriction_eq_zero (hp3 : 3 ≤ p) (n : ℕ) (x : (rankOneBase P).Ainf) (hx : x ∈ (rankOneBase P).A n ⊤)
-~~~
+In this directory, [RankOneDecomposition.Injectivity](Injectivity.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Surjectivity.lean](Surjectivity.lean#L34) at line 34
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem exists_levelRestriction_eq (hp3 : 3 ≤ p) (n : ℕ) (g : MvPowerSeries (Fin 1) Cp)
-~~~
+Here $\mathbf{N1}$ denotes `scaledLatticePoint`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace P \thinspace n \thinspace 0 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem scaledLatticePoint_zero
+    (n : ℕ) :
+    scaledLatticePoint P n 0 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Decomposition"]
+    m1["Injectivity"]
+    m2["Radii"]
+    m3["Isometry"]
+    m4["Surjectivity"]
+    m5["BijectivityAnd<br/>NormBoundKey"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RankOneDecomposition.Decomposition](Decomposition.lean) · [RankOneDecomposition.Injectivity](Injectivity.lean) · [LeafWitness.Radii](../LeafWitness/Radii.lean) · [LogSubstitutionIsometryKey.Isometry](../LogSubstitutionIsometryKey/Isometry.lean) · [RankOneDecomposition.Surjectivity](Surjectivity.lean) · [RestrictionSections.BijectivityAndNormBoundKey](../RestrictionSections/BijectivityAndNormBoundKey.lean)
 
 ## Files here
 
@@ -58,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | RestrictionSections | 2 | [RankOneDecomposition/Injectivity](Injectivity.lean) → [RestrictionSections/BijectivityAndNormBoundKey](../RestrictionSections/BijectivityAndNormBoundKey.lean) |
 | LogSubstitutionIsometryKey | 1 | [RankOneDecomposition/Injectivity](Injectivity.lean) → [LogSubstitutionIsometryKey/SpectralNormBound](../LogSubstitutionIsometryKey/SpectralNormBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

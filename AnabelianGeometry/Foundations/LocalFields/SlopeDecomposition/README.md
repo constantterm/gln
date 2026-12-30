@@ -16,17 +16,45 @@ One exit from this directory is [Part04](Part04.lean), imported by [Algebra/Symm
 
 [SlopeDecomposition/Part04](Part04.lean) → [SymmetricFunctions/Slope](../../Algebra/SymmetricFunctions/Slope.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part04.lean](Part04.lean#L95) at line 95
+## Statement of `twistedConvolution_assoc`
 
-~~~lean
-theorem s4_holds : S4 := by
-~~~
+In this directory, [SlopeDecomposition.Part01](Part01.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L8) at line 8
+- $( a \thinspace b : \mathbb{N} \to K )$
 
-~~~lean
-theorem sOf_holds : SOf := by
-~~~
+The conclusion is
+
+$$
+\mathsf{cv} \thinspace \mathsf{si} \thinspace ( \mathsf{cv} \thinspace \mathsf{si} \thinspace a \thinspace b ) = \mathsf{cv} \thinspace \mathsf{si} \thinspace a \cdot \mathsf{cv} \thinspace \mathsf{si} \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem twistedConvolution_assoc
+    (a b : ℕ → K) :
+    cv si (cv si a b) = cv si a * cv si b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Slopes"]
+    m1["Part01"]
+    m2["LinearForms"]
+    m3["Part02"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[FunctionFieldLanglands.Slopes](../../Statements/FunctionFieldLanglands/Slopes.lean) · [SlopeDecomposition.Part01](Part01.lean) · [SlopeDecomposition.LinearForms](LinearForms.lean) · [SlopeDecomposition.Part02](Part02.lean)
 
 ## Files here
 
@@ -71,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Algebra | 4 | [SlopeDecomposition/Main](Main.lean) → [SymmetricFunctions/Slope](../../Algebra/SymmetricFunctions/Slope.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

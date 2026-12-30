@@ -16,17 +16,50 @@ One exit from this directory is [Expressions](Expressions.lean), imported by [Pl
 
 [Norms/Expressions](Expressions.lean) → [NormalRay/TruncationLimits](../../NormalRay/TruncationLimits.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Expressions.lean](Expressions.lean#L133) at line 133
+## Statement of `exists_mem_graph`
 
-~~~lean
-theorem PreLen.rel_fromRows (M : PreLen.{u} R) {μ : Type} [Fintype μ] {k : Matrix μ ι R} {p : Matrix κ ι R}
-~~~
+In this directory, [Norms.Graph](Graph.lean#L121) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Graph.lean](Graph.lean#L128) at line 128
+- $( \mathsf{hI} : \mathsf{Isom} \thinspace U \thinspace V )$
 
-~~~lean
-theorem comp_mem_graph (hI : Isom U V) {f : A → A} {S'' : M.toPP.Sub ι} (h : (S, S') ∈ graph U (U ∘ f) ι)
-~~~
+- $( h : S \in \mathsf{cl} \thinspace U \thinspace \iota )$
+
+The conclusion is
+
+$$
+\exists S^{\prime} , ( S , S^{\prime} ) \in \mathsf{graph} \thinspace U \thinspace V \thinspace \iota
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_graph
+    (hI : Isom U V)
+    (h : S ∈ cl U ι) :
+    ∃ S', (S, S') ∈ graph U V ι
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Expressions"]
+    m1["Graph"]
+    m2["Distance"]
+    m3["NormSystem"]
+    m4["ChangeOfAtoms"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Norms.Expressions](Expressions.lean) · [Norms.Graph](Graph.lean) · [DefinableSubmodules.Distance](../../../Preliminaries/DefinableSubmodules/Distance.lean) · [Norms.NormSystem](NormSystem.lean) · [ClosedAction.ChangeOfAtoms](../../ClosedAction/ChangeOfAtoms.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedAction | 1 | [Norms/Graph](Graph.lean) → [ClosedAction/ChangeOfAtoms](../../ClosedAction/ChangeOfAtoms.lean) |
 | NormalRay | 1 | [Norms/Expressions](Expressions.lean) → [NormalRay/TruncationLimits](../../NormalRay/TruncationLimits.lean) |
 | Norms.lean | 1 | [Norms/Values](Values.lean) → [Tags/Norms](../Norms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

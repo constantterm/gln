@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [FontaineMazur/De
 
 [Family/Main](Main.lean) → [DeRham/Main](../../Main.lean) → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L74) at line 74
+## Statement of `fibre_error_nonneg`
 
-~~~lean
-theorem eventually_moves : ∀ᶠ C : ℕ in atTop, ∀ {Ω : Type} [Field Ω] [CharZero Ω] [IsGalois ℚ Ω] [IsAlgClosed Ω]
-~~~
+In this directory, [Family.Shear](Shear.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Level.lean](Level.lean#L46) at line 46
+- $( f : M . \mathsf{IsFibre} \thinspace \sigma \thinspace \eta \thinspace e \thinspace \nu \thinspace h )$
 
-~~~lean
-theorem exists_lift (p : ℕ) (v : frobenii (Primes.ramified F) (Primes.law F) p) :
-~~~
+The conclusion is
+
+$$
+0 \le e
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fibre_error_nonneg
+    (f : M.IsFibre σ η e ν h) :
+    0 ≤ e
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MovingFamily"]
+    m1["Shear"]
+    m2["FibresOfPoints"]
+    m3["LatticeQuotient"]
+    m4["Parameters"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Integrality.MovingFamily](../../Integrality/MovingFamily.lean) · [Family.Shear](Shear.lean) · [Family.FibresOfPoints](FibresOfPoints.lean) · [FiniteGeneration.LatticeQuotient](../../FiniteGeneration/LatticeQuotient.lean) · [Family.Parameters](Parameters.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FiniteGeneration | 1 | [Family/Level](Level.lean) → [FiniteGeneration/LatticeWeights](../../FiniteGeneration/LatticeWeights.lean) |
 | Integrality | 1 | [Family/Level](Level.lean) → [Integrality/Main](../../Integrality/Main.lean) |
 | Main.lean | 1 | [Family/Main](Main.lean) → [DeRham/Main](../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

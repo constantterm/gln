@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Results/Definiti
 
 [RationalPoints/Main](Main.lean) → [Results/Definitions](../../Results/Definitions.lean) → [Results/All](../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `mem_signs`
 
-~~~lean
-theorem main : PointsAreZeros ∧ ZerosArePoints ∧ HardExampleExists := ⟨pointsAreZeros, zerosArePoints, hardExampleExists⟩
-~~~
+In this subtree, [GradedFibre.SignOperators](Construction/GradedFibre/SignOperators.lean#L88) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Elliptic/Sites/Independence.lean](Elliptic/Sites/Independence.lean#L146) at line 146
+- $\lbrace s \thinspace X \rbrace$
 
-~~~lean
-theorem separate_pi [Finite τ] {P : σ → Point k L} {Q : τ → Point k L} (p : Joint P) (q : Joint Q) (h : ∀ j l, Indep (P j line) (Q l line)) :
-~~~
+The conclusion is
+
+$$
+x \in \mathsf{signs} \thinspace \iota \thinspace Q \thinspace s \thinspace X \leftrightarrow \mathsf{sign} \thinspace Q \thinspace s \thinspace x \in X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_signs
+    {s X} :
+    x ∈ signs ι Q s X ↔ sign Q s x ∈ X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DirectSummands"]
+    m1["SignOperators"]
+    m2["Isomorphism"]
+    m3["Mixing"]
+    m4["Signs"]
+    m5["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GradedFibre.DirectSummands](Construction/GradedFibre/DirectSummands.lean) · [GradedFibre.SignOperators](Construction/GradedFibre/SignOperators.lean) · [Maass.Isomorphism](HardConstants/Maass/Isomorphism.lean) · [Maass.Mixing](HardConstants/Maass/Mixing.lean) · [CentredSheaf.Signs](Construction/FlatPieces/CentredSheaf/Signs.lean) · [GradedFibre.Defs](Construction/GradedFibre/Defs.lean)
 
 ## Subdirectories
 
@@ -75,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Arakelov | 4 | [Curves/Example](Curves/Example.lean) → [HardSubspaces/Main](../Arakelov/Spectrum/Points/HardSubspaces/Main.lean) |
 | Results | 4 | [RationalPoints/Main](Main.lean) → [Results/Definitions](../../Results/Definitions.lean) |
 | PCurvature | 1 | [ProfileCalculus/SlopeAdditivityPrice](ProfileCalculus/SlopeAdditivityPrice.lean) → [Descent/Field](../../PCurvature/Hull/Descent/Field.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

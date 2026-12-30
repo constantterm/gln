@@ -16,17 +16,47 @@ One exit from this directory is [SubquotientHypotheses](SubquotientHypotheses.le
 
 [RichAlgebra/SubquotientHypotheses](SubquotientHypotheses.lean) → [SingleCell/PowerCellGerms](../SingleCell/PowerCellGerms.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [SubquotientHypotheses.lean](SubquotientHypotheses.lean#L35) at line 35
+## Statement of `exp_half`
 
-~~~lean
-theorem IsMatched.nonempty_subquotient_hypotheses [NeZero d] (k : IsMatched le 𝓣 A 𝒩 𝓤) (fixes : ∀ s, Fixes B s) (rich : HasUnits X) (K0 : 0 ≤ K.1) {c} [HasPlainBands c]
-~~~
+In this directory, [RichAlgebra.Existence](Existence.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Existence.lean](Existence.lean#L119) at line 119
+- $( j )$
 
-~~~lean
-theorem IsMatched.exists_richAlgebra_module (k : IsMatched le 𝓣 A 𝒩 𝓤) (fixes : ∀ s, Fixes B s) (rich : HasUnits X) (K0 : 0 ≤ K.1) {c} (above : IsAbove (chainOf (chained T a)) c (f.isPull.linear ∘ₗ lowe…
-~~~
+The conclusion is
+
+$$
+\mathsf{full} . \mathsf{hom} . \mathsf{exp} \thinspace ( \mathsf{full} . \mathsf{holds} . \mathsf{half} \thinspace j ) = - \mathsf{Pi} . \mathsf{single} \thinspace \mathsf{none} \thinspace ( \mathsf{Pi} . \mathsf{single} \thinspace j \thinspace 1 , 0 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exp_half
+    (j) :
+    full.hom.exp (full.holds.half j) = -Pi.single none (Pi.single j 1, 0)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MatchingJets"]
+    m1["Existence"]
+    m2["Stage"]
+    m3["CoarseBase"]
+    m4["SubquotientHypotheses"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[RichAlgebra.MatchingJets](MatchingJets.lean) · [RichAlgebra.Existence](Existence.lean) · [FinerBases.Stage](../FinerBases/Stage.lean) · [Cells.CoarseBase](../Cells/CoarseBase.lean) · [RichAlgebra.SubquotientHypotheses](SubquotientHypotheses.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FinerCovers | 1 | [RichAlgebra/SubquotientHypotheses](SubquotientHypotheses.lean) → [FinerCovers/TwoPowerCells](../FinerCovers/TwoPowerCells.lean) |
 | SingleCell | 1 | [RichAlgebra/SubquotientHypotheses](SubquotientHypotheses.lean) → [SingleCell/PowerCellGerms](../SingleCell/PowerCellGerms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

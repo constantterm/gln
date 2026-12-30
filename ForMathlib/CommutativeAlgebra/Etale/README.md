@@ -16,17 +16,47 @@ One exit from this directory is [TranscendenceDegree](TranscendenceDegree.lean),
 
 [Etale/TranscendenceDegree](TranscendenceDegree.lean) → [Curve/FunctionField](../../Curve/FunctionField.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [TranscendenceDegree.lean](TranscendenceDegree.lean#L22) at line 22
+## Statement of `exists_derivation`
 
-~~~lean
-theorem trdeg_eq_of_isFractionRing.{u} (R : Type*) (S K : Type u) [CommRing R] [CommRing S]
-~~~
+In this directory, [Etale.Coordinates](Coordinates.lean#L223) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnramifiedNormal.lean](UnramifiedNormal.lean#L130) at line 130
+- $( c : \iota \to M )$
 
-~~~lean
-theorem FormallyUnramified.formallyEtale_and_isIntegrallyClosed [IsDomain O] :
-~~~
+The conclusion is
+
+$$
+\exists D : \mathsf{Derivation} \thinspace A \thinspace S \thinspace M , \forall i , D \thinspace ( u \thinspace i ) = c \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_derivation
+    (c : ι → M) :
+    ∃ D : Derivation A S M, ∀ i, D (u i) = c i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TranscendenceDegree"]
+    m1["Coordinates"]
+    m2["MaximalDeterminantBasis"]
+    m3["Unramified"]
+    m4["Local"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Etale.TranscendenceDegree](TranscendenceDegree.lean) · [Etale.Coordinates](Coordinates.lean) · [Determinant.MaximalDeterminantBasis](../../LinearAlgebra/Determinant/MaximalDeterminantBasis.lean) · [Derivation.Unramified](../../Derivation/Unramified.lean) · [Smooth.Local](../Smooth/Local.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Field | 1 | [Etale/TranscendenceDegree](TranscendenceDegree.lean) → [Transcendence/Dimension](../../Field/Transcendence/Dimension.lean) |
 | Smooth | 1 | [Etale/Coordinates](Coordinates.lean) → [Smooth/Local](../Smooth/Local.lean) |
 | Valuation | 1 | [Etale/UnramifiedNormal](UnramifiedNormal.lean) → [Inertia/Field](../../Valuation/Inertia/Field.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

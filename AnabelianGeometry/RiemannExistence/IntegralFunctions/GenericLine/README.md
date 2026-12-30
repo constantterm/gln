@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [RiemannExistence
 
 [GenericLine/Main](Main.lean) → [Assembly/Main](../../Assembly/Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L277) at line 277
+## Statement of `coord_sub_notMem_lineZeroSet`
 
-~~~lean
-theorem genericLineReduction_proof : GenericLineReduction := by
-~~~
+In this directory, [GenericLine.Main](Main.lean#L88) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PulledBackCoverings.lean](PulledBackCoverings.lean#L445) at line 445
+- $( w : \uparrow ( \mathsf{A5V} \thinspace h \thinspace x \thinspace s ) )$
 
-~~~lean
-theorem Phi_eq (hp : IsCoveringMap p) (cf : Y → ℂ) (gs : ℂ[X]) {σ : Fin n → ℂ}
-~~~
+The conclusion is
+
+$$
+( w . 1 : \mathsf{Fin} \thinspace ( n + 1 ) \to \mathbb{C} ) \thinspace 0 - x \thinspace 0 \notin \mathsf{LineZeroSet} \thinspace h \thinspace x \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coord_sub_notMem_lineZeroSet
+    (w : ↑(A5V h x s)) :
+    (w.1 : Fin (n + 1) → ℂ) 0 - x 0 ∉ LineZeroSet h x s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Integrality"]
+    m1["GenericLine.Main"]
+    m2["PulledBackCoverings"]
+    m3["Extension"]
+    m4["Assembly.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[GenericLine.Integrality](Integrality.lean) · [GenericLine.Main](Main.lean) · [GenericLine.PulledBackCoverings](PulledBackCoverings.lean) · [IntegralFunctions.Extension](../Extension.lean) · [Assembly.Main](../../Assembly/Main.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [GenericLine/Main](Main.lean) → [Assembly/Main](../../Assembly/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [InitialStep](InitialStep.lean), imported by [No
 
 [Levels/InitialStep](InitialStep.lean) → [CrossedProductTower/BranchPoint](../../CrossedProductTower/BranchPoint.lean) → … 6 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [InitialStep.lean](InitialStep.lean#L12) at line 12
+## Statement of `semidirectConjHom_apply_inv₈_atEveryPrime`
 
-~~~lean
-theorem oneStepClusters_holds₄_atEveryPrime : StepZeroStatementAtEveryPrime p := Mult.step0_main_atEveryPrime p (w71_Ex_atEveryPrime p) (gaussFieldIsometricEmbeddings_holds₂ p)
-~~~
+In this directory, [Levels.CuspConjugation](CuspConjugation.lean#L115) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L9) at line 9
+- $( e : \mathbf{N1} \thinspace A )$
 
-~~~lean
-theorem cuspCondition_of_inputs₂_atEveryPrime (hI : InAtEveryPrime p) : CuspConditionAtEveryPrime p :=
-~~~
+- $( v : X . F )$
+
+Here $\mathbf{N1}$ denotes `GroupCrossedProductAtEveryPrime`, $\mathbf{N2}$ denotes `semidirectConjHomAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace e \thinspace ( \mathbf{N2} \thinspace e^{-1} \thinspace v ) = v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem semidirectConjHom_apply_inv₈_atEveryPrime
+    (e : GroupCrossedProductAtEveryPrime A)
+    (v : X.F) :
+    semidirectConjHomAtEveryPrime e (semidirectConjHomAtEveryPrime e⁻¹ v) = v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>NonsplitLocalTheorem.Towers.Levels.CuspConjugation"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>NonsplitLocalTheorem.Towers.Levels.CuspConjugation"]
+    m2["GaussPointClasses"]
+    m3["Main"]
+    m4["PlaceStabiliser"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Levels.CuspConjugation](../../../../../AbsoluteGrothendieckConjecture/NonsplitLocalTheorem/Towers/Levels/CuspConjugation.lean) · [Levels.CuspConjugation](CuspConjugation.lean) · [GaussFields.GaussPointClasses](../GaussFields/GaussPointClasses.lean) · [Levels.Main](Main.lean) · [BranchPointSection.PlaceStabiliser](../../BranchPointSection/PlaceStabiliser.lean)
 
 ## Files here
 
@@ -58,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BranchPoint | 2 | [Levels/LatticeScaling](LatticeScaling.lean) → [BranchPoint/KernelChains](../BranchPoint/KernelChains.lean) |
 | CrossedProductTower | 2 | [Levels/InitialStep](InitialStep.lean) → [CrossedProductTower/BranchPoint](../../CrossedProductTower/BranchPoint.lean) |
 | BranchPointSection | 1 | [Levels/CuspConjugation](CuspConjugation.lean) → [BranchPointSection/PlaceStabiliser](../../BranchPointSection/PlaceStabiliser.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

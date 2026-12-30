@@ -16,17 +16,53 @@ One exit from this directory is [Cuts](Cuts.lean), imported by [JetTheory/Bands/
 
 [FiberCuts/Cuts](Cuts.lean) → [Bands/FiberComparisons](../FiberComparisons.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Cuts.lean](Cuts.lean#L75) at line 75
+## Statement of `carries_V`
 
-~~~lean
-theorem exists_cuts (h : ∀ i k, Compat (𝒢 i) (𝒢 k)) {δ : ℝ} (hδ : 0 < δ) (s : Finset ι) {ε : ℝ} (hε : 0 < ε) :
-~~~
+In this directory, [FiberCuts.PreservingGradings](PreservingGradings.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PreservingGradings.lean](PreservingGradings.lean#L81) at line 81
+- $\lbrace d : \mathsf{EDegen} \thinspace a \thinspace b \rbrace$
 
-~~~lean
-theorem keepsAt_swap_dual_planeBarycenter {Ψ : Fib X.dual ε} (hΨ : ∀ Z, Ψ.Pos 0 Z) (hc : Compat X G) :
-~~~
+- $\lbrace X^{\prime} : \mathsf{Member} \thinspace b \rbrace$
+
+- $( h : d . \mathsf{Carries} \thinspace X \thinspace X^{\prime} )$
+
+The conclusion is
+
+$$
+d . \mathsf{fil} \thinspace X . V = X^{\prime} . V \land d . \mathsf{fil} \thinspace X . V^{\prime} = X^{\prime} . V^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem carries_V
+    {d : EDegen a b}
+    {X' : Member b}
+    (h : d.Carries X X') :
+    d.fil X.V = X'.V ∧ d.fil X.V' = X'.V'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmallFrames"]
+    m1["PreservingGradings"]
+    m2["Plane"]
+    m3["FiniteLevelFibers"]
+    m4["Cuts"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FlatFamily.SmallFrames](../FlatFamily/SmallFrames.lean) · [FiberCuts.PreservingGradings](PreservingGradings.lean) · [Bands.Plane](../Plane.lean) · [Bands.FiniteLevelFibers](../FiniteLevelFibers.lean) · [FiberCuts.Cuts](Cuts.lean)
 
 ## Files here
 
@@ -55,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FiberComparisons.lean | 1 | [FiberCuts/Cuts](Cuts.lean) → [Bands/FiberComparisons](../FiberComparisons.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [Defs](Defs.lean), imported by [NumberFields/Eli
 
 [Certificate/Defs](Defs.lean) → [Elimination/Bounds](../../Elimination/Bounds.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L15) at line 15
+## Statement of `le_iteratedEliminationBound`
 
-~~~lean
-theorem s0_eq : s0 = 54 := rfl
-~~~
+In this directory, [Certificate.Computability](Computability.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AuxiliaryPolynomial.lean](AuxiliaryPolynomial.lean#L37) at line 37
+- $( S \thinspace N : \mathbb{N} )$
 
-~~~lean
-theorem auxiliaryElementOf_holds : AuxiliaryElementOf := by
-~~~
+Here $\mathbf{N1}$ denotes `iteratedEliminationBound`.
+
+The conclusion is
+
+$$
+N \le \mathbf{N1} \thinspace S \thinspace N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_iteratedEliminationBound
+    (S N : ℕ) :
+    N ≤ iteratedEliminationBound S N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Computability"]
+    m2["ComputableCalculus"]
+    m3["Assembly"]
+    m4["Elimination"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Certificate.Defs](Defs.lean) · [Certificate.Computability](Computability.lean) · [Bounds.ComputableCalculus](../Bounds/ComputableCalculus.lean) · [Certificate.Assembly](Assembly.lean) · [Certificate.Elimination](Elimination.lean) · [Bounds.Main](../Bounds/Main.lean)
 
 ## Files here
 
@@ -66,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Bounds | 1 | [Certificate/Computability](Computability.lean) → [Bounds/Main](../Bounds/Main.lean) |
 | Main.lean | 1 | [Certificate/Main](Main.lean) → [Effective/Main](../Main.lean) |
 | Plan | 1 | [Certificate/Defs](Defs.lean) → [Plan/Final](../../Plan/Final.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

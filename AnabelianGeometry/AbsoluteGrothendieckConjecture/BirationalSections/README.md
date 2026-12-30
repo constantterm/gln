@@ -16,17 +16,52 @@ One exit from this directory is [Hilbert90](Hilbert90.lean), imported by [Marked
 
 [BirationalSections/Hilbert90](Hilbert90.lean) → [MarkedExtensions/NormaliserCocycle](../MarkedLineExtensions/MarkedExtensions/NormaliserCocycle.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Hilbert90.lean](Hilbert90.lean#L5) at line 5
+## Statement of `ker_of_eq`
 
-~~~lean
-theorem hilbert90_of_trivial_on_fixingSubgroup {k L : Type} [Field k] [Field L] [Algebra k L] [IsGalois k L]
-~~~
+In a related module on the import path, [MarkedExtensions.NormaliserCocycle](../MarkedLineExtensions/MarkedExtensions/NormaliserCocycle.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntermediateStatements.lean](IntermediateStatements.lean#L8) at line 8
+- $\lbrace e \thinspace e^{\prime} : E \rbrace$
 
-~~~lean
-abbrev Sec (k K : Type) [Field k] [Field K] [Algebra k K] : Type :=
-~~~
+- $( h : \mathsf{pr} \thinspace e = \mathsf{pr} \thinspace e^{\prime} )$
+
+The conclusion is
+
+$$
+e \cdot e^{\prime -1} \in \mathsf{pr} . \mathsf{ker}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ker_of_eq
+    {e e' : E}
+    (h : pr e = pr e') :
+    e * e'⁻¹ ∈ pr.ker
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Birational<br/>Sections.Hilbert90"]
+    m1["NormaliserCocycle"]
+    m2["IntermediateStatements"]
+    m3["KummerTheory.Hilbert90"]
+    m4["Characters"]
+    m5["ProfiniteNormalisers"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m4 --> m1
+    m5 --> m1
+```
+
+[BirationalSections.Hilbert90](Hilbert90.lean) · [MarkedExtensions.NormaliserCocycle](../MarkedLineExtensions/MarkedExtensions/NormaliserCocycle.lean) · [BirationalSections.IntermediateStatements](IntermediateStatements.lean) · [KummerTheory.Hilbert90](../MarkedLineExtensions/KummerTheory/Hilbert90.lean) · [MarkedExtensions.Characters](../MarkedLineExtensions/MarkedExtensions/Characters.lean) · [MarkedExtensions.ProfiniteNormalisers](../MarkedLineExtensions/MarkedExtensions/ProfiniteNormalisers.lean)
 
 ## Files here
 
@@ -55,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | MarkedLineExtensions | 2 | [BirationalSections/Hilbert90](Hilbert90.lean) → [KummerTheory/Hilbert90](../MarkedLineExtensions/KummerTheory/Hilbert90.lean) |
 | LocalPoints | 1 | [BirationalSections/IntermediateStatements](IntermediateStatements.lean) → [LocalPoints/Defs](../LocalPoints/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

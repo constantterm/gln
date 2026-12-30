@@ -16,17 +16,47 @@ One exit from this directory is [Stability](Stability.lean), imported by [Automo
 
 [CyclotomicDescent/Stability](Stability.lean) → [TwistFamilies/BoundaryValueHypotheses](../../../SolubleLayers/AutomorphicForms/TwistFamilies/BoundaryValueHypotheses.lean) → … 23 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Stability.lean](Stability.lean#L87) at line 87
+## Statement of `exists_q`
 
-~~~lean
-theorem ArtinGalois.PadicHodgeTateDualityStatements.stab178C_holds : ArtinGalois.PadicHodgeTateDualityStatements.Stab178C := by
-~~~
+In this directory, [CyclotomicDescent.TwistedActionIdentity](TwistedActionIdentity.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ComparisonTheorem.lean](ComparisonTheorem.lean#L5) at line 5
+- $( n : \mathbb{Z} )$
 
-~~~lean
-theorem ArtinGalois.CircleBaseChangeModule.thm4j2_holds : ArtinGalois.CircleBaseChangeModule.Thm4j2 := by
-~~~
+The conclusion is
+
+$$
+\exists q : \mathbb{Z} , n + ( ( \mathsf{rX} \thinspace p \thinspace n : \mathbb{N} ) : \mathbb{Z} ) = ( p : \mathbb{Z} ) \cdot q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_q
+    (n : ℤ) :
+    ∃ q : ℤ, n + ((rX p n : ℕ) : ℤ) = (p : ℤ) * q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DigitByDigitSplitting"]
+    m1["TwistedActionIdentity"]
+    m2["ComplementSubspace"]
+    m3["Iteration"]
+    m4["SubgroupClosure"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AxSenTateTilt.DigitByDigitSplitting](../AxSenTateTilt/DigitByDigitSplitting.lean) · [CyclotomicDescent.TwistedActionIdentity](TwistedActionIdentity.lean) · [CyclotomicTilt.ComplementSubspace](../CyclotomicTilt/ComplementSubspace.lean) · [FrobeniusAnnulus.Iteration](../FrobeniusAnnulus/Iteration.lean) · [CyclotomicDescent.SubgroupClosure](SubgroupClosure.lean)
 
 ## Files here
 
@@ -78,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CircleDevissage | 1 | [CyclotomicDescent/CoefficientActions](CoefficientActions.lean) → [CircleDevissage/QuotientAlgebra](../CircleDevissage/QuotientAlgebra.lean) |
 | ContinuousAction | 1 | [CyclotomicDescent/BinomialCongruences](BinomialCongruences.lean) → [ContinuousAction/MultiplierContinuity](../ContinuousAction/MultiplierContinuity.lean) |
 | CyclotomicTilt | 1 | [CyclotomicDescent/ApproximateInvariants](ApproximateInvariants.lean) → [CyclotomicTilt/CharacterPowerValuation](../CyclotomicTilt/CharacterPowerValuation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [MainWeakLifts](MainWeakLifts.lean), imported by
 
 [Assembly/MainWeakLifts](MainWeakLifts.lean) → [MainClauses/TensorClause](../../AdmissibleClasses/MainClauses/TensorClause.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [MainWeakLifts.lean](MainWeakLifts.lean#L5) at line 5
+## Statement of `self_mem`
 
-~~~lean
-theorem joint2 : AutomorphicRepresentation.FunctorialityWithTensorRigidity := joint2Of ModusPonensForm.ga1
-~~~
+In this directory, [Assembly.SphericalConstituent](SphericalConstituent.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L8) at line 8
+- $( v : \mathbf{N1} . \mathsf{Pl} \thinspace K )$
 
-~~~lean
-theorem baseChangeAny : CyclicBaseChange.BaseChangeAny := CyclicBaseChange.C.baseChangeAny_of FontaineMazurTheory.towerPoleOrdersAllFields_holds
-~~~
+- $( \varphi : \mathsf{Fa} \thinspace K \thinspace N )$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`, $\mathbf{N2}$ denotes `LocalTranslateSpan`.
+
+The conclusion is
+
+$$
+\varphi \in \mathbf{N2}_{2} \thinspace v \thinspace \varphi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem self_mem
+    (v : RamanujanSelberg.Pl K)
+    (φ : Fa K N) :
+    φ ∈ LocalTranslateSpan₂ v φ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalHeckeOperators"]
+    m1["SphericalConstituent"]
+    m2["Basic"]
+    m3["Lemmas"]
+    m4["SphericalInducingData"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CuspFormVectors.LocalHeckeOperators](../../SmallRank/AutomorphicForms/CuspFormVectors/LocalHeckeOperators.lean) · [Assembly.SphericalConstituent](SphericalConstituent.lean) · [LocalComponents.Basic](../../SmallRank/AutomorphicForms/LocalComponents/Basic.lean) · [RankOne.Lemmas](../../SmallRank/AutomorphicForms/RankOne/Lemmas.lean) · [Assembly.SphericalInducingData](SphericalInducingData.lean)
 
 ## Files here
 
@@ -64,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AdmissibleClasses | 2 | [Assembly/MainWeakLifts](MainWeakLifts.lean) → [MainClauses/TensorClause](../../AdmissibleClasses/MainClauses/TensorClause.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

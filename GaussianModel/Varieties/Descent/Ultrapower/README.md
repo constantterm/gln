@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Varieties/Descen
 
 [Ultrapower/Main](Main.lean) → [Descent/FiniteFunctorFamily](../FiniteFunctorFamily.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `exists_extend`
 
-~~~lean
-theorem mem_rational_of_sat [IsHard (lin F)] [γ.HasSections] (h : Λ.cast γ γ.sat x ∈ γ.sat.rational X) : x ∈ γ.rational X := by
-~~~
+In this directory, [Ultrapower.GenericKernel](GenericKernel.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OmegaRemoval.lean](OmegaRemoval.lean#L49) at line 49
+- $( l : t \subseteq s )$
 
-~~~lean
-theorem remove_block {g l : ℕ} (ha : 2 * S.room ≤ a) (hg : a₀ + 2 * S.room ≤ g) (H : ∀ d (δ : List ℝ), δ.length = l → (∀ x ∈ d :: δ, 0 < x ∧ x ≤ 1) →
-~~~
+- $( w : \mathsf{Option} \thinspace J \to F )$
+
+The conclusion is
+
+$$
+\exists v , ( \forall f , \mathsf{pair} \thinspace t \thinspace w \thinspace f = \mathsf{pair} \thinspace s \thinspace v \thinspace f ) \land \forall f \thinspace g , \mathsf{best} \thinspace f \thinspace g \thinspace t \thinspace w = \mathsf{best} \thinspace f \thinspace g \thinspace s \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_extend
+    (l : t ⊆ s)
+    (w : Option J → F) :
+    ∃ v, (∀ f, pair t w f = pair s v f) ∧ ∀ f g, best f g t w = best f g s v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Ultrapower"]
+    m1["GenericKernel"]
+    m2["Transport"]
+    m3["DoubleUltrapower"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Germ.Ultrapower](../../Germ/Ultrapower.lean) · [Ultrapower.GenericKernel](GenericKernel.lean) · [Relation.Transport](../../Relation/Transport.lean) · [Ultrapower.DoubleUltrapower](DoubleUltrapower.lean)
 
 ## Files here
 
@@ -59,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FiniteFunctorFamily.lean | 1 | [Ultrapower/Main](Main.lean) → [Descent/FiniteFunctorFamily](../FiniteFunctorFamily.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

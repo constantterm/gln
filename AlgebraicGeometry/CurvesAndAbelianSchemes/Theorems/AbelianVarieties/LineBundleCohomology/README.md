@@ -16,17 +16,49 @@ One exit from this directory is [PicardH0PositiveOfTensorPower](PicardH0Positive
 
 [LineBundleCohomology/PicardH0PositiveOfTensorPower](PicardH0PositiveOfTensorPower.lean) → [CanonicalLifts/PolarisationTypeSpecialisation](../../../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/CanonicalLifts/PolarisationTypeSpecialisation.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PicardH0PositiveOfTensorPower.lean](PicardH0PositiveOfTensorPower.lean#L240) at line 240
+## Statement of `Acx_d`
 
-~~~lean
-theorem AlgebraicGeometry.Polarisation.geomFibreH0Finrank_pos_of_iso_tensorPow_tensor_of_inPicZero_of_kernelPts_finite
-~~~
+In this directory, [LineBundleCohomology.MumfordBundleEulerCharacteristic](MumfordBundleEulerCharacteristic.lean#L315) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [H0InvariantUnderPicZero.lean](H0InvariantUnderPicZero.lean#L140) at line 140
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem AlgebraicGeometry.Polarisation.geomFibreH0Finrank_tensor_eq_of_inPicZero_of_kernelPts_finite
-~~~
+The conclusion is
+
+$$
+( \mathsf{Acx} \thinspace D ) . d \thinspace n \thinspace ( n + 1 ) = \mathsf{Ad} \thinspace D \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Acx_d
+    (n : ℕ) :
+    (Acx D).d n (n + 1) = Ad D n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CechFreeComplexSeesaw"]
+    m1["MumfordBundleEuler<br/>Characteristic"]
+    m2["CechStalkCohomology<br/>Annihilated"]
+    m3["CechStripRank<br/>EqualsStalkLengths"]
+    m4["JacobianEulerCharacteristic<br/>SquareStabilizerRank"]
+    m5["ResidueFields<br/>FiniteFibres"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LineBundleCohomology.CechFreeComplexSeesaw](CechFreeComplexSeesaw.lean) · [LineBundleCohomology.MumfordBundleEulerCharacteristic](MumfordBundleEulerCharacteristic.lean) · [LineBundleCohomology.CechStalkCohomologyAnnihilated](CechStalkCohomologyAnnihilated.lean) · [LineBundleCohomology.CechStripRankEqualsStalkLengths](CechStripRankEqualsStalkLengths.lean) · [RiemannRoch.JacobianEulerCharacteristicSquareStabilizerRank](../RiemannRoch/JacobianEulerCharacteristicSquareStabilizerRank.lean) · [Correspondences.ResidueFieldsFiniteFibres](../../../../../Functoriality/SmallRank/Schemes/Correspondences/ResidueFieldsFiniteFibres.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LineBundles | 1 | [LineBundleCohomology/CechVanishingOfNontrivialOnKernel](CechVanishingOfNontrivialOnKernel.lean) → [LineBundles/JacobianStabilizerFiniteOfEulerCharacteristic](../LineBundles/JacobianStabilizerFiniteOfEulerCharacteristic.lean) |
 | Motives | 1 | [LineBundleCohomology/PicardH0PositiveOfTensorPower](PicardH0PositiveOfTensorPower.lean) → [CanonicalLifts/PolarisationTypeSpecialisation](../../../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/CanonicalLifts/PolarisationTypeSpecialisation.lean) |
 | RiemannRoch | 1 | [LineBundleCohomology/MumfordBundleEulerCharacteristic](MumfordBundleEulerCharacteristic.lean) → [RiemannRoch/JacobianEulerCharacteristicSquareStabilizerRank](../RiemannRoch/JacobianEulerCharacteristicSquareStabilizerRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [AlgebraicCount](AlgebraicCount.lean), imported 
 
 [AbstractCount/AlgebraicCount](AlgebraicCount.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AlgebraicCount.lean](AlgebraicCount.lean#L10) at line 10
+## Statement of `Psi_surj`
 
-~~~lean
-theorem countAlg_holds : CountAlg := by
-~~~
+In this directory, [AbstractCount.LatticeFreeModule](LatticeFreeModule.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L14) at line 14
+- $\lbrace f : \mathsf{Fn} \thinspace p \thinspace \Gamma_{1} \thinspace \Gamma^{\prime} \thinspace \kappa \rbrace$
 
-~~~lean
-theorem n_abs_holds : N_abs := by
-~~~
+- $( \mathsf{hf} : f \in M \thinspace \Delta \thinspace K \thinspace U^{\prime} \thinspace \tau_{1} \thinspace \tau^{\prime} )$
+
+- $( \mathsf{hi} : \mathsf{IsInt} \thinspace E \thinspace f )$
+
+The conclusion is
+
+$$
+\exists x , \mathsf{Psi} \thinspace \Delta \thinspace K \thinspace K_{1} \thinspace U^{\prime} \thinspace \tau_{1} \thinspace \tau^{\prime} \thinspace x = f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Psi_surj
+    {f : Fn p Γ₁ Γ' κ}
+    (hf : f ∈ M Δ K U' τ₁ τ')
+    (hi : IsInt E f) :
+    ∃ x, Psi Δ K K₁ U' τ₁ τ' x = f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegralProjector"]
+    m1["LatticeFreeModule"]
+    m2["Main"]
+    m3["Part02"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[AbstractCount.IntegralProjector](IntegralProjector.lean) · [AbstractCount.LatticeFreeModule](LatticeFreeModule.lean) · [AbstractCount.Main](Main.lean) · [Assembly.Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean)
 
 ## Files here
 
@@ -63,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFieldsProofs | 2 | [AbstractCount/AlgebraicCount](AlgebraicCount.lean) → [Count/DimensionCount](../../../AllFieldsProofs/RankInduction/AutomorphicCount/Count/DimensionCount.lean) |
 | SolubleLayers | 2 | [AbstractCount/AlgebraicCount](AlgebraicCount.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) |
 | PadicHodgeTheory | 1 | [AbstractCount/PadicRankBound](PadicRankBound.lean) → [CrystallineBound/Main](../../PadicHodgeTheory/CrystallineBound/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

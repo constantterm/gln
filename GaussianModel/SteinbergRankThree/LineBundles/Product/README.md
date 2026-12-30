@@ -16,17 +16,46 @@ One exit from this directory is [Exactness](Exactness.lean), imported by [Isogen
 
 [Product/Exactness](Exactness.lean) → [Twist/Main](../Isogeny/Twist/Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Exactness.lean](Exactness.lean#L14) at line 14
+## Statement of `mem_solutions`
 
-~~~lean
-structure Twist.Setup.ExactOn (F : ((I × Fin 2 → ℕ) → Submodule (UnitBallSubring₆ K) L.Fun) → Prop) : Prop where
-~~~
+In this directory, [Product.GradedModuleOfWeight](GradedModuleOfWeight.lean#L53) gives the following theorem. Section variables and instances remain in scope.
 
-From [IsogenyTwist.lean](IsogenyTwist.lean#L12) at line 12
+The conclusion is
 
-~~~lean
-structure Symbol (S : Set Site) where
-~~~
+$$
+x \in X . \mathsf{solutions} \leftrightarrow \forall a \thinspace b , X . \mathsf{eqn} \thinspace a \thinspace b \thinspace x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_solutions :
+    x ∈ X.solutions ↔ ∀ a b, X.eqn a b x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IsogenyTwist"]
+    m1["GradedModuleOfWeight"]
+    m2["GradedModules"]
+    m3["Main"]
+    m4["Flatness"]
+    m5["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Product.IsogenyTwist](IsogenyTwist.lean) · [Product.GradedModuleOfWeight](GradedModuleOfWeight.lean) · [Product.GradedModules](GradedModules.lean) · [CellDecomposition.Main](../CellDecomposition/Main.lean) · [Product.Flatness](Flatness.lean) · [TestIdeals.Defs](TestIdeals/Defs.lean)
 
 ## Subdirectories
 
@@ -84,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | IntersectionForm | 6 | [TestIdeals/TwistedModule](TestIdeals/TwistedModule.lean) → [Quotient/ForestDimension](../IntersectionForm/Quotient/ForestDimension.lean) |
 | SteinbergForms | 4 | [Odometer/DimensionMultiplicative](Odometer/DimensionMultiplicative.lean) → [ScalarSections/ScalarOperators](../../../SteinbergForms/Frames/ScalarSections/ScalarOperators.lean) |
 | WildField | 4 | [TestIdeals/LatticeSaturation](TestIdeals/LatticeSaturation.lean) → [WildField/WildCurveValues](../WildField/WildCurveValues.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

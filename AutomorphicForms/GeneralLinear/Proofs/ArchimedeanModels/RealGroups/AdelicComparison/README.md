@@ -16,17 +16,52 @@ One exit from this directory is [HaarMeasureAtInfinity](HaarMeasureAtInfinity.le
 
 [AdelicComparison/HaarMeasureAtInfinity](HaarMeasureAtInfinity.lean) → [EveryPlace/Assembly](../../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [HaarMeasureAtInfinity.lean](HaarMeasureAtInfinity.lean#L43) at line 43
+## Statement of `ex_sig`
 
-~~~lean
-theorem main : AdelicAnalysis.St_cmp → ReductionTheory.ReductionTheoryDef3 → HaarMeasureProjectsToInfinity := by
-~~~
+In this directory, [AdelicComparison.EnumerationOfPlaces](EnumerationOfPlaces.lean#L73) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IteratedConvolution.lean](IteratedConvolution.lean#L10) at line 10
+- $( \iota : \mathsf{Type} )$
 
-~~~lean
-theorem main : ArchimedeanWhittakerIntegrals.St_hg → KernelProductAsIntegralAtInfinity := by
-~~~
+- $[ \mathsf{Fintype} \thinspace \iota ]$
+
+The conclusion is
+
+$$
+\exists ( m : \mathbb{N} ) \thinspace ( \sigma : \mathsf{Fin} \thinspace m \simeq \iota ) , ( \mathsf{Finset} . \mathsf{univ} : \mathsf{Finset} \thinspace \iota ) . \mathsf{toList} = \mathsf{List} . \mathsf{ofFn} \thinspace \sigma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex_sig
+    (ι : Type)
+    [Fintype ι] :
+    ∃ (m : ℕ) (σ : Fin m ≃ ι), (Finset.univ : Finset ι).toList = List.ofFn σ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IteratedIntegral"]
+    m1["EnumerationOfPlaces"]
+    m2["MatrixEntries"]
+    m3["HaarMeasureAtInfinity"]
+    m4["IteratedConvolution"]
+    m5["ProductExtensionByZero"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AdelicComparison.IteratedIntegral](IteratedIntegral.lean) · [AdelicComparison.EnumerationOfPlaces](EnumerationOfPlaces.lean) · [AdelicGroup.MatrixEntries](../../../AdelicAnalysis/AdelicGroup/MatrixEntries.lean) · [ArchimedeanModels.HaarMeasureAtInfinity](../../../../ArchimedeanModels/HaarMeasureAtInfinity.lean) · [AdelicComparison.IteratedConvolution](IteratedConvolution.lean) · [AdelicComparison.ProductExtensionByZero](ProductExtensionByZero.lean)
 
 ## Files here
 
@@ -69,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunctions | 4 | [AdelicComparison/EnumerationOfPlaces](EnumerationOfPlaces.lean) → [PoissonSummation/CoefficientBound](../../LFunctions/PoissonSummation/CoefficientBound.lean) |
 | ArchimedeanConverse | 2 | [AdelicComparison/Main](Main.lean) → [Convolution/LebesgueMeasure](../../../ArchimedeanConverse/Convolution/LebesgueMeasure.lean) |
 | NumberFields | 1 | [AdelicComparison/MeasureExtensionality](MeasureExtensionality.lean) → [KunzeStein/BigCellMeasure](../../../../NumberFields/HarmonicAnalysis/KunzeStein/BigCellMeasure.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

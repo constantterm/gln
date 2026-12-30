@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AnabelianGeometr
 
 [BaseCases/Main](Main.lean) → [ProPReciprocityLaw/Assembly](../Assembly.lean) → [ProPReciprocityLaw/Main](../Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L21) at line 21
+## Statement of `realCharacteristic_at_zero`
 
-~~~lean
-theorem seed : Seed := seedJoin_of (classStatement_of_moebius_of_velu PeriodBoundSiegelFamilies.fld) PeriodBoundSiegelFamilies.head2.2.2.2 transports_span
-~~~
+In this subtree, [Transport.Point](Transport/Point.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Place.lean](Place.lean#L140) at line 140
+- $( M : \mathbb{N} )$
 
-~~~lean
-theorem placeStep : PlaceStep := by
-~~~
+The conclusion is
+
+$$
+\mathsf{rr} \thinspace M \thinspace ( 0 : \mathsf{Fin} \thinspace ( g + g ) \to \mathbb{Z} ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem realCharacteristic_at_zero
+    (M : ℕ) :
+    rr M (0 : Fin (g + g) → ℤ) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Point"]
+    m2["Blocks"]
+    m3["Germ"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Forms.Basic](Forms/Basic.lean) · [Transport.Point](Transport/Point.lean) · [Transport.Blocks](Transport/Blocks.lean) · [Transport.Germ](Transport/Germ.lean) · [Transport.Main](Transport/Main.lean)
 
 ## Subdirectories
 
@@ -72,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Eigenforms | 2 | [BaseCases/Main](Main.lean) → [AbelianSummands/BigMembersNotNodal](../Eigenforms/AbelianSummands/BigMembersNotNodal.lean) |
 | Assembly.lean | 1 | [BaseCases/Main](Main.lean) → [ProPReciprocityLaw/Assembly](../Assembly.lean) |
 | Comparison | 1 | [SlowGrowth/Main](SlowGrowth/Main.lean) → [Comparison/Main](../Comparison/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [Part01](Part01.lean), imported by [HomologyChar
 
 [FreeBasis/Part01](Part01.lean) → [MagnusBasis/Main](../../../HomologyCharacter/MagnusBasis/Main.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L8) at line 8
+## Statement of `magnusIdentityTwo_of_surfaceGeneratorsFreeBasis`
 
-~~~lean
-theorem magnusIdentityOne_freeBasis_holds (p : ℕ) [Fact p.Prime] : ExistsMagnusSeriesAnyBasis p := by
-~~~
+In this directory, [FreeBasis.Part02](Part02.lean#L127) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L131) at line 131
+- $( \mathsf{hF} : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem magnusIdentityTwo_holds : VanishingOnCubeIsCoordCombination p := magnusIdentityTwo_of_surfaceGeneratorsFreeBasis p (AbsoluteGrothendieck.MagnusFoxCusps.ExistsTypeProjector.surface_generators_fre…
-~~~
+Here $\mathbf{N1}$ denotes `SurfaceGeneratorsFreeBasis`, $\mathbf{N2}$ denotes `VanishingOnCubeIsCoordCombination`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem magnusIdentityTwo_of_surfaceGeneratorsFreeBasis
+    (hF : SurfaceGeneratorsFreeBasis p) :
+    VanishingOnCubeIsCoordCombination p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FreeBasisStatements"]
+    m1["Part02"]
+    m2["FreeBasis"]
+    m3["DegreeTwoSpanning"]
+    m4["LengthTwoTensors"]
+    m5["Conclusion"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Assembly.FreeBasisStatements](../../Assembly/FreeBasisStatements.lean) · [FreeBasis.Part02](Part02.lean) · [ProjectorKernelDimension.FreeBasis](../../ProjectorKernelDimension/FreeBasis.lean) · [MagnusExpansion.DegreeTwoSpanning](../../../DepthTwo/MagnusExpansion/DegreeTwoSpanning.lean) · [Assembly.LengthTwoTensors](../../../CuspSections/Assembly/LengthTwoTensors.lean) · [Assembly.Conclusion](../../Assembly/Conclusion.lean)
 
 ## Files here
 
@@ -59,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SenOperatorOnFunctions | 3 | [FreeBasis/Part01](Part01.lean) → [Assembly/Setting](../../../SenOperatorOnFunctions/Assembly/Setting.lean) |
 | FirstOrderJets | 2 | [FreeBasis/Part01](Part01.lean) → [CuspidalHomomorphisms/ClosedGroupHomomorphisms](../../../FirstOrderJets/CuspidalHomomorphisms/ClosedGroupHomomorphisms.lean) |
 | HomologyCharacter | 2 | [FreeBasis/Part01](Part01.lean) → [MagnusBasis/Main](../../../HomologyCharacter/MagnusBasis/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

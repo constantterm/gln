@@ -16,17 +16,42 @@ One exit from this directory is [LabelledRing](LabelledRing.lean), imported by [
 
 [Smooth/LabelledRing](LabelledRing.lean) → [Different/Cells](../Different/Cells.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LabelledRing.lean](LabelledRing.lean#L153) at line 153
+## Statement of `exists_le`
 
-~~~lean
-theorem isRing (D) : a.levels.IsRing (fun l => S.rels (𝓒.set l)) D where
-~~~
+In this directory, [Smooth.TranslateMeans](TranslateMeans.lean#L13) gives the following theorem. Section variables and instances remain in scope.
 
-From [Kleiman.lean](Kleiman.lean#L20) at line 20
+The conclusion is
 
-~~~lean
-theorem exists_lower {a ρ L : ℝ} {s s' : R} (ample : Y.Ample) (pos : 0 < t) (le : C * t ≤ T) (pT : 0 < T) (deg : ∀ p ∈ Rel, p.1 ∈ Set.Ico 0 T) (hi : r ≤ Nat.card Ω)
-~~~
+$$
+\mathsf{InMean} \thinspace \varphi \thinspace s \to \exists g , \varphi \thinspace g \le s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_le :
+    InMean φ s → ∃ g, φ g ≤ s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Mixture"]
+    m1["TranslateMeans"]
+    m2["MatrixAsOperator"]
+    m3["UpperBound"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Flatness.Mixture](../Flatness/Mixture.lean) · [Smooth.TranslateMeans](TranslateMeans.lean) · [Smooth.MatrixAsOperator](MatrixAsOperator.lean) · [Smooth.UpperBound](UpperBound.lean)
 
 ## Files here
 
@@ -81,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ThickDiagonal | 4 | [Smooth/Defs](Defs.lean) → [ThickDiagonal/LengthBound](../ThickDiagonal/LengthBound.lean) |
 | Different | 2 | [Smooth/LabelledRing](LabelledRing.lean) → [Different/Cells](../Different/Cells.lean) |
 | GenericFibre | 1 | [Smooth/ApproximateSplitting](ApproximateSplitting.lean) → [GenericFibre/Main](../GenericFibre/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

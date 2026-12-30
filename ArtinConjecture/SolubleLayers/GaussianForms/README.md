@@ -16,17 +16,51 @@ One exit from this directory is [IntegralGauge](IntegralGauge.lean), imported by
 
 [GaussianForms/IntegralGauge](IntegralGauge.lean) → [Bundles/AlternatingShuffle](../LinearMethod/Bundles/AlternatingShuffle.lean) → … 16 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [IntegralGauge.lean](IntegralGauge.lean#L104) at line 104
+## Statement of `row_ne`
 
-~~~lean
-theorem exists_center {R : Type} [CommRing R] (f : R →+* K) (P : Ideal R) [P.IsPrime] (h : ∀ x, f x = 0 → x ∈ P) :
-~~~
+In this directory, [GaussianForms.AffineMinors](AffineMinors.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GrassmannianForms.lean](GrassmannianForms.lean#L116) at line 116
+- $( h : v \in \mathsf{Row} \thinspace K \thinspace r \thinspace c \thinspace S \thinspace i )$
 
-~~~lean
-theorem IsForm.affine {f : Matrix m n K → K} (h : IsForm f) (w : Matrix m n K) (x : m → K) (y : n → K) (t : K) :
-~~~
+- $\lbrace j \rbrace$
+
+- $( \mathsf{ne} : v \thinspace j \ne 0 )$
+
+The conclusion is
+
+$$
+r \thinspace i = c \thinspace j \land . \mathsf{inl} \thinspace i \in S \land . \mathsf{inr} \thinspace j \in S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem row_ne
+    (h : v ∈ Row K r c S i)
+    {j}
+    (ne : v j ≠ 0) :
+    r i = c j ∧ .inl i ∈ S ∧ .inr j ∈ S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Hessian"]
+    m1["AffineMinors"]
+    m2["Coordinates"]
+    m3["Tensor"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[GaussianForms.Hessian](Hessian.lean) · [GaussianForms.AffineMinors](AffineMinors.lean) · [Purity.Coordinates](../LinearMethod/Purity/Coordinates.lean) · [StableLifts.Tensor](../LinearMethod/Purity/StableLifts/Tensor.lean)
 
 ## Files here
 
@@ -50,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LinearMethod | 8 | [GaussianForms/IntegralGauge](IntegralGauge.lean) → [Bundles/AlternatingShuffle](../LinearMethod/Bundles/AlternatingShuffle.lean) |
 | TwistPolynomials | 1 | [GaussianForms/IntegralGauge](IntegralGauge.lean) → [TwistPolynomials/Minors](../TwistPolynomials/Minors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

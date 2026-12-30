@@ -16,11 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [RankInduction/Ve
 
 [LocalBaseChange/Main](Main.lean) → [VersalDeformation/ApproximateSolutions](../../RankInduction/VersalDeformation/ApproximateSolutions.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L41) at line 41
+## Statement of `natCast_prime_eq_zero_kb`
 
-~~~lean
-theorem near_pt {y : Arc p n} (S : F.Lev) (L : Dom E) (c : Cmp F n L) (hc : ∀ v, IsLift (c v)) [ArtinSoluble.CA.IsCNL (U c S)]
-~~~
+In this directory, [LocalBaseChange.Main](Main.lean#L23) gives the following theorem. Section variables and instances remain in scope.
+
+The conclusion is
+
+$$
+( ( p : \mathbb{N} ) : \mathsf{Kb} \thinspace p ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem natCast_prime_eq_zero_kb :
+    ((p : ℕ) : Kb p) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DomainFamilies"]
+    m1["Main"]
+    m2["FrameChange"]
+    m3["SolutionMaps"]
+    m4["ApproximateSolutions"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Automorphy.DomainFamilies](../../../AllFields/EveryField/Automorphy/DomainFamilies.lean) · [LocalBaseChange.Main](Main.lean) · [Automorphy.FrameChange](../../../AllFields/EveryField/Automorphy/FrameChange.lean) · [VersalDeformation.SolutionMaps](../../RankInduction/VersalDeformation/SolutionMaps.lean) · [VersalDeformation.ApproximateSolutions](../../RankInduction/VersalDeformation/ApproximateSolutions.lean)
 
 ## Files here
 
@@ -46,5 +79,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 1 | [LocalBaseChange/Main](Main.lean) → [VersalDeformation/ApproximateSolutions](../../RankInduction/VersalDeformation/ApproximateSolutions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

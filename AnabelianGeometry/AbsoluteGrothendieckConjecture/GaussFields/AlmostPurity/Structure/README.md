@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [GaussFields/Almo
 
 [Structure/Main](Main.lean) → [AlmostPurity/FromKummerStep](../FromKummerStep.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [UnramifiedGenerator.lean](UnramifiedGenerator.lean#L186) at line 186
+## Statement of `galoisValueGroupEq_thm`
 
-~~~lean
-theorem unramifiedGeneratorExists_thm : unramifiedGeneratorExists := by
-~~~
+In this directory, [Structure.Values](Values.lean#L14) gives the following theorem. Section variables and instances remain in scope.
 
-From [ValuationRing.lean](ValuationRing.lean#L52) at line 52
+Here $\mathbf{N1}$ denotes `galoisValueGroupEq`.
 
-~~~lean
-theorem unram_of_x {N : Type} [Field N] (v : AddValuation N (WithTop ℝ)) (K : Subfield N)
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem galoisValueGroupEq_thm :
+    galoisValueGroupEq
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Values"]
+    m2["Main"]
+    m3["InertiaSubgroup"]
+    m4["UnramifiedGenerator"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Structure.Statement](Statement.lean) · [Structure.Values](Values.lean) · [Structure.Main](Main.lean) · [Structure.InertiaSubgroup](InertiaSubgroup.lean) · [Structure.UnramifiedGenerator](UnramifiedGenerator.lean)
 
 ## Files here
 
@@ -58,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FromKummerStep.lean | 1 | [Structure/Main](Main.lean) → [AlmostPurity/FromKummerStep](../FromKummerStep.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

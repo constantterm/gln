@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Fam
 
 [RankOne/Main](Main.lean) → [Families/RankOne](../RankOne.lean) → … 13 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L82) at line 82
+## Statement of `IsBasic.coeff_zero`
 
-~~~lean
-theorem Values.IsStd.exists_agree (main : ∀ z, CharacterCase.IsStd B z → CharacterCase.CharacterMainConjecture B z)
-~~~
+In a related module on the import path, [Families.AutomorphicTwists](../AutomorphicTwists.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Values.lean](Values.lean#L15) at line 15
+- $( v : \mathsf{QPlace} )$
 
-~~~lean
-theorem Values.IsStd.exists_val (hV : V.IsStd) (hK : CharacterCase.Ground B K) (hπ : IsLim B .one K π (pPlaces p) 𝒞) (one : ∀ m, (π m).IsPadicAvatar B.ι 1)
-~~~
+The conclusion is
+
+$$
+( \pi . H \thinspace B . \iota \thinspace v ) . \mathsf{coeff} \thinspace 0 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsBasic.coeff_zero
+    (v : QPlace) :
+    (π.H B.ι v).coeff 0 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AutomorphicTwists"]
+    m1["Values"]
+    m2["TrivialFormValues"]
+    m3["Main"]
+    m4["AlgebraicCharacters"]
+    m5["LocalExactness"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m4 --> m0
+    m5 --> m0
+```
+
+[Families.AutomorphicTwists](../AutomorphicTwists.lean) · [RankOne.Values](Values.lean) · [RankOne.TrivialFormValues](../../../../LinearMethod/Families/RankOne/TrivialFormValues.lean) · [RankOne.Main](Main.lean) · [LimitFields.AlgebraicCharacters](../../../../LinearMethod/Families/LimitFields/AlgebraicCharacters.lean) · [Assembly.LocalExactness](../../Assembly/LocalExactness.lean)
 
 ## Files here
 
@@ -53,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankOne.lean | 1 | [RankOne/Main](Main.lean) → [Families/RankOne](../RankOne.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

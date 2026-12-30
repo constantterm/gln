@@ -16,17 +16,54 @@ One exit from this directory is [MetabelianJets](MetabelianJets.lean), imported 
 
 [UniformWeights/MetabelianJets](MetabelianJets.lean) → [ProPGrothendieckConjecture/SurfaceGroupTowers](../../ProPGrothendieckConjecture/SurfaceGroupTowers.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [MetabelianJets.lean](MetabelianJets.lean#L10) at line 10
+## Statement of `mem_translateFinsetZMod`
 
-~~~lean
-def HasHodgeTateMetabelianJets (ρ : H0 →* MulAut F) : Prop := ∀ V : Subgroup F, V.Normal → IsOpen (V : Set F) → ∀ j : ℕ,
-~~~
+In this subtree, [TensorInduction.ProjectorNormCriterion](TensorInduction/ProjectorNormCriterion.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CycleJets.lean](CycleJets.lean#L8) at line 8
+- $( c \thinspace a : \mathsf{ZMod} \thinspace p )$
 
-~~~lean
-def PolynomialFunctionAlgebra {V : Type} {m : ℕ} (φ : Fin m → V → ℂ_[p]) : Subalgebra ℂ_[p] (V → ℂ_[p]) :=
-~~~
+- $( S : \mathsf{Finset} \thinspace ( \mathsf{ZMod} \thinspace p ) )$
+
+Here $\mathbf{N1}$ denotes `translateFinsetZMod`.
+
+The conclusion is
+
+$$
+a \in \mathbf{N1} \thinspace c \thinspace S \leftrightarrow a - c \in S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_translateFinsetZMod
+    (c a : ZMod p)
+    (S : Finset (ZMod p)) :
+    a ∈ translateFinsetZMod c S ↔ a - c ∈ S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SurfaceQuotientGroups"]
+    m1["ProjectorNormCriterion"]
+    m2["CharacterCocycle"]
+    m3["OrbitNormCriterion"]
+    m4["FlagProjectors"]
+    m5["Filtration"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[UniformWeights.SurfaceQuotientGroups](SurfaceQuotientGroups.lean) · [TensorInduction.ProjectorNormCriterion](TensorInduction/ProjectorNormCriterion.lean) · [TensorInduction.CharacterCocycle](TensorInduction/CharacterCocycle.lean) · [TensorInduction.OrbitNormCriterion](TensorInduction/OrbitNormCriterion.lean) · [TensorInduction.FlagProjectors](TensorInduction/FlagProjectors.lean) · [TensorInduction.Filtration](TensorInduction/Filtration.lean)
 
 ## Subdirectories
 
@@ -100,5 +137,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Splitting | 5 | [UniformWeights/Statement](Statement.lean) → [RadicalRank/SpanDimension](../Splitting/RadicalRank/SpanDimension.lean) |
 | CompleteCurvesLocal | 4 | [HodgeTateJets/MetabelianJets](HodgeTateJets/MetabelianJets.lean) → [Converse/SectionAtPoint](../CompleteCurvesLocal/Converse/SectionAtPoint.lean) |
 | CompleteCurvesLocalTheorem | 4 | [DemushkinWeights/WeightOrthogonality](DemushkinWeights/WeightOrthogonality.lean) → [MarkedCuspVector/Orthogonality](../CompleteCurvesLocalTheorem/MarkedCuspVector/Orthogonality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

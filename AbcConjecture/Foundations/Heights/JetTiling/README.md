@@ -16,17 +16,52 @@ One exit from this directory is [FormBases](FormBases.lean), imported by [JetCon
 
 [JetTiling/FormBases](FormBases.lean) → [Frames/StandardShear](../../../NumberFields/AllDegrees/JetContinuation/Frames/StandardShear.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FormBases.lean](FormBases.lean#L133) at line 133
+## Statement of `lev_succ`
 
-~~~lean
-theorem comb_cross_swap {s t : ZMod p} (hst : s ≠ t)
-~~~
+In this directory, [JetTiling.Parts](Parts.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Sum.lean](Sum.lean#L100) at line 100
+$$
+( a : \mathsf{Fin} \thinspace n \to \mathbb{R}_{\ge 0} )
+$$
 
-~~~lean
-theorem error_le {n k m p : ℕ} {S H L : ℝ} (hS : 0 ≤ S) (hmL : 0 ≤ m * L) (hH : H ≤ k * (n * (S * (m * L)))) :
-~~~
+- $( j : \mathsf{Fin} \thinspace n )$
+
+The conclusion is
+
+$$
+\mathsf{lev} \thinspace a \thinspace j = a \thinspace j + \mathsf{lev} \thinspace a \thinspace ( j + 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lev_succ
+    (a : Fin n → ℝ≥0)
+    (j : Fin n) :
+    lev a j = a j + lev a (j + 1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TilingLaws"]
+    m1["Parts"]
+    m2["SinglePart"]
+    m3["Perturbation"]
+    m4["IntervalTiling"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[JetTiling.TilingLaws](TilingLaws.lean) · [JetTiling.Parts](Parts.lean) · [JetTiling.SinglePart](SinglePart.lean) · [Existence.Perturbation](../../WittJets/ExactJets/Existence/Perturbation.lean) · [Existence.IntervalTiling](../../WittJets/ExactJets/Existence/IntervalTiling.lean)
 
 ## Files here
 
@@ -57,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NumberFields | 3 | [JetTiling/FormBases](FormBases.lean) → [Frames/StandardShear](../../../NumberFields/AllDegrees/JetContinuation/Frames/StandardShear.lean) |
 | WittJets | 3 | [JetTiling/SinglePart](SinglePart.lean) → [Existence/Perturbation](../../WittJets/ExactJets/Existence/Perturbation.lean) |
 | Transfer | 1 | [JetTiling/Sum](Sum.lean) → [Transfer/TilingLaws](../Transfer/TilingLaws.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

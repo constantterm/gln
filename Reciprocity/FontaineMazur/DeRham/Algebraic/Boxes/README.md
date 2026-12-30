@@ -16,17 +16,47 @@ One exit from this directory is [TraceAtPrimePowers](TraceAtPrimePowers.lean), i
 
 [Boxes/TraceAtPrimePowers](TraceAtPrimePowers.lean) → [Poles/BoxDenominators](../Poles/BoxDenominators.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TraceAtPrimePowers.lean](TraceAtPrimePowers.lean#L72) at line 72
+## Statement of `precise`
 
-~~~lean
-theorem gain_le_log (R : Rep) : ∃ C : ℕ, ∀ {n q : ℕ} {Λ J : ℝ} {Ψ : Set (ZMod (R.ℓ ^ n))},
-~~~
+In this directory, [Boxes.NegligibleNumbers](NegligibleNumbers.lean#L131) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExceptionalPrimes.lean](ExceptionalPrimes.lean#L213) at line 213
+- $\lbrace \varepsilon : \mathbb{R} \rbrace$
 
-~~~lean
-theorem exists_unseen (R : Rep) : ∃ C : ℕ, ∀ {n : ℕ} {Λ : ℝ} {Ψ Ξ : Set (ZMod (R.ℓ ^ n))} (c : ℤ_[R.ℓ]),
-~~~
+The conclusion is
+
+$$
+( s . n \thinspace i : \mathbb{R} )^{-1} \le \varepsilon \to \varepsilon \le 1 \to R . \mathsf{Precise} \thinspace ( s . M \thinspace i ) \thinspace \varepsilon \thinspace ( s . X_{1} \thinspace i )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem precise
+    {ε : ℝ} :
+    (s.n i : ℝ)⁻¹ ≤ ε → ε ≤ 1 → R.Precise (s.M i) ε (s.X₁ i)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RelativeDimension"]
+    m1["NegligibleNumbers"]
+    m2["Boxes"]
+    m3["ExceptionalPrimes"]
+    m4["Digits"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Boxes.RelativeDimension](RelativeDimension.lean) · [Boxes.NegligibleNumbers](NegligibleNumbers.lean) · [Readings.Boxes](../../../Traces/Readings/Boxes.lean) · [Boxes.ExceptionalPrimes](ExceptionalPrimes.lean) · [Boxes.Digits](Digits.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Poles | 2 | [Boxes/ExceptionalPrimes](ExceptionalPrimes.lean) → [Poles/BoxDenominators](../Poles/BoxDenominators.lean) |
 | Ranks | 1 | [Boxes/TraceAtPrimePowers](TraceAtPrimePowers.lean) → [Ranks/SeedPolynomials](../Ranks/SeedPolynomials.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,44 @@ One exit from this directory is [Statement](Statement.lean), imported by [Famili
 
 [UnramifiedDescent/Statement](Statement.lean) → [DescentLevel/Statement](../DescentLevel/Statement.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L11) at line 11
+## Statement of `ArtinGalois.Fam.CyclicDescentUnramified.pUnr_holds`
 
-~~~lean
-def DescentUnramified : Prop := ∀ [CanP], Hyp → ForallCyclicExtensionSetting fun B D D' c _ _ f Y _ _ _ a _ _ 𝓕' t0 => Y.Spl → (∃ k, f = B.p ^ k) →
-~~~
+In this directory, [UnramifiedDescent.Main](Main.lean#L6) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L8) at line 8
+Here $\mathbf{N1}$ denotes `CyclicDescentUnramified`, $\mathbf{N2}$ denotes `DescentUnramified`.
 
-~~~lean
-theorem ArtinGalois.Fam.CyclicDescentUnramified.n_join_holds : ArtinGalois.Fam.CyclicDescentUnramified.N_join := by
-~~~
+The conclusion is
+
+$$
+\mathsf{ArtinGalois} . \mathsf{Fam} . \mathbf{N1} . \mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ArtinGalois.Fam.CyclicDescentUnramified.pUnr_holds :
+    ArtinGalois.Fam.CyclicDescentUnramified.DescentUnramified
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InvariantDescent"]
+    m1["Main"]
+    m2["SecondConclusion"]
+    m3["Part02"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[UnramifiedDescent.InvariantDescent](InvariantDescent.lean) · [UnramifiedDescent.Main](Main.lean) · [HidaFamilies.SecondConclusion](../../Assembly/HidaFamilies/SecondConclusion.lean) · [Parts.Part02](../../Parts/Part02.lean)
 
 ## Files here
 
@@ -63,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BaseChangeMap | 1 | [UnramifiedDescent/Statement](Statement.lean) → [BaseChangeMap/Statement](../BaseChangeMap/Statement.lean) |
 | DescendedForm | 1 | [UnramifiedDescent/PrimeDegreeStep](PrimeDegreeStep.lean) → [DescendedForm/Unramified](../DescendedForm/Unramified.lean) |
 | Parts | 1 | [UnramifiedDescent/Main](Main.lean) → [Parts/Part02](../../Parts/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

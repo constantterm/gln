@@ -16,17 +16,50 @@ One exit from this directory is [WeilRecurrence](WeilRecurrence.lean), imported 
 
 [LocalGlobalAtP/WeilRecurrence](WeilRecurrence.lean) → [AlgebraicCentralCharacter/PadicAvatar](../../../../ArtinConjecture/GaloisFields/AutomorphicForms/AlgebraicCentralCharacter/PadicAvatar.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WeilRecurrence.lean](WeilRecurrence.lean#L758) at line 758
+## Statement of `exists_off`
 
-~~~lean
-theorem rankOne_of_deep (D : Deep) : SemisimpleCompatibilityAtP.RankOneMemberCase := by
-~~~
+In this directory, [LocalGlobalAtP.Main](Main.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CyclotomicRamification.lean](CyclotomicRamification.lean#L209) at line 209
+- $( l : \mathbb{N} )$
 
-~~~lean
-theorem ramCyc_of (ri : RamIdx) (dr : DegRel) : RamCyc := by
-~~~
+- $( \mathsf{hl0} : 0 \lt l )$
+
+The conclusion is
+
+$$
+\exists P : \mathsf{Ideal} \thinspace \mathsf{Zb} , P . \mathsf{IsMaximal} \land ( l : \mathsf{Zb} ) \notin P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_off
+    (l : ℕ)
+    (hl0 : 0 < l) :
+    ∃ P : Ideal Zb, P.IsMaximal ∧ (l : Zb) ∉ P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RegularGeometric"]
+    m1["Main"]
+    m2["Statements"]
+    m3["ParameterCentre"]
+    m4["SemistableDegreeShifting"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LocalGlobalAtP.RegularGeometric](RegularGeometric.lean) · [LocalGlobalAtP.Main](Main.lean) · [LocalGlobalAtP.Statements](Statements.lean) · [LocalGlobal.ParameterCentre](../LocalGlobal/ParameterCentre.lean) · [Reciprocity.SemistableDegreeShifting](../../Assembly/Reciprocity/SemistableDegreeShifting.lean)
 
 ## Files here
 
@@ -71,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LocalGlobal | 3 | [LocalGlobalAtP/GeometricLevels](GeometricLevels.lean) → [LocalGlobal/ParameterCentre](../LocalGlobal/ParameterCentre.lean) |
 | HeckeAlgebras | 1 | [LocalGlobalAtP/Statements](Statements.lean) → [ParahoricLevel/ParahoricFixedVector](../../HeckeAlgebras/ParahoricLevel/ParahoricFixedVector.lean) |
 | PadicHodgeTheory | 1 | [LocalGlobalAtP/PadicPowersOfUnits](PadicPowersOfUnits.lean) → [WeightChangeAtP/IntegralCrystallineCharacters](../../PadicHodgeTheory/WeightChangeAtP/IntegralCrystallineCharacters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [SplitLatticeAverageFubini/Main](Main.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L95) at line 95
+## Statement of `wt_ne`
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.splitFubiniOfWeightedConvergent_holds : ArtinGalois.EllipticWhittakerLocal.SplitFubiniOfWeightedConvergent := ArtinGaloisProofs.SplitLatticeFubini.main
-~~~
+In this directory, [SplitLatticeAverageFubini.IteratedBound](IteratedBound.lean#L68) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OuterIntegrability.lean](OuterIntegrability.lean#L25) at line 25
+- $( \mu : \mathsf{Fin} \thinspace r \to \mathbb{Z} )$
 
-~~~lean
-theorem H1g (hψ1 : ∀ z, ‖ψz z‖ = 1)
-~~~
+The conclusion is
+
+$$
+\mathsf{wt} \thinspace x \thinspace \mu \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wt_ne
+    (μ : Fin r → ℤ) :
+    wt x μ ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["JointContinuity"]
+    m1["IteratedBound"]
+    m2["PointwiseBound"]
+    m3["InnerIntegrability"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SplitLatticeAverageFubini.JointContinuity](JointContinuity.lean) · [SplitLatticeAverageFubini.IteratedBound](IteratedBound.lean) · [SplitLatticeAverageFubini.PointwiseBound](PointwiseBound.lean) · [SplitLatticeAverageFubini.InnerIntegrability](InnerIntegrability.lean)
 
 ## Files here
 
@@ -65,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SolubleLayers | 1 | [SplitLatticeAverageFubini/Main](Main.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) |
 | SplitUnfolding | 1 | [SplitLatticeAverageFubini/Main](Main.lean) → [SplitUnfolding/WeightedIntegrability](../SplitUnfolding/WeightedIntegrability.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

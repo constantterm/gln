@@ -16,17 +16,50 @@ One exit from this directory is [PositivePoint](PositivePoint.lean), imported by
 
 [Kronecker/PositivePoint](PositivePoint.lean) → [GenericMaps/AlgebraicRelations](../GenericMaps/AlgebraicRelations.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PositivePoint.lean](PositivePoint.lean#L93) at line 93
+## Statement of `sc_sc`
 
-~~~lean
-theorem ex_pos (i : Fin n) : ∃ e : WeightLaurentPolynomials n →+* ℝ, Function.Injective e ∧ (∀ a, 0 < e (tm a)) ∧ ∀ j, e (tm (Pi.single j 1)) ≤ e (tm (Pi.single i 1)) := by
-~~~
+In this directory, [Kronecker.RootsOfMonomials](RootsOfMonomials.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Permutation.lean](Permutation.lean#L43) at line 43
+- $( p \thinspace l : \mathbb{N} )$
 
-~~~lean
-theorem perm [IsAlgClosed Ω] (τ : Fin n → Ω) (h : ∀ i, ∃ M ≠ 0, ∃ a : WeightLattice n, τ i ^ M = algebraMap _ Ω (tm a))
-~~~
+- $( f : \mathbf{N1} \thinspace n )$
+
+Here $\mathbf{N1}$ denotes `WeightLaurentPolynomials`.
+
+The conclusion is
+
+$$
+\mathsf{mp} \thinspace ( \mathsf{sc} \thinspace n \thinspace p ) \thinspace ( \mathsf{mp} \thinspace ( \mathsf{sc} \thinspace n \thinspace l ) \thinspace f ) = \mathsf{mp} \thinspace ( \mathsf{sc} \thinspace n \thinspace ( p \cdot l ) ) \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sc_sc
+    (p l : ℕ)
+    (f : WeightLaurentPolynomials n) :
+    mp (sc n p) (mp (sc n l) f) = mp (sc n (p * l)) f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PrimeInduction"]
+    m1["RootsOfMonomials"]
+    m2["Permutation"]
+    m3["RecurrenceRoots"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Kronecker.PrimeInduction](PrimeInduction.lean) · [Kronecker.RootsOfMonomials](RootsOfMonomials.lean) · [Kronecker.Permutation](Permutation.lean) · [GenericMaps.RecurrenceRoots](../GenericMaps/RecurrenceRoots.lean)
 
 ## Files here
 
@@ -54,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GenericMaps | 2 | [Kronecker/Permutation](Permutation.lean) → [GenericMaps/RecurrenceRoots](../GenericMaps/RecurrenceRoots.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

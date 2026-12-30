@@ -16,11 +16,42 @@ One exit from this directory is [DualBases](DualBases.lean), imported by [Abelia
 
 [Tate/DualBases](DualBases.lean) → [TateModules/WeightOneEmbedding](../../../Shtukas/Abelian/TateModules/WeightOneEmbedding.lean) → … 6 modules … → [Results/Definitions](../../../../../Results/Definitions.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [DualBases.lean](DualBases.lean#L253) at line 253
+## Statement of `exists_inv`
 
-~~~lean
-theorem spectrum_mul [IsAlgClosed K] (h : Commute x y) (u : (0 : K) ∉ spectrum K y) {μ : K}
-~~~
+In this directory, [Tate.DualBases](DualBases.lean#L132) gives the following theorem. Section variables and instances remain in scope.
+
+The conclusion is
+
+$$
+\exists z \in A , B . \omega \cdot z = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_inv :
+    ∃ z ∈ A, B.ω * z = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TraceOnCosets"]
+    m1["DualBases"]
+    m2["WeightOneEmbedding"]
+    m3["MainTheorem"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Galois.TraceOnCosets](../TraceOnCosets.lean) · [Tate.DualBases](DualBases.lean) · [TateModules.WeightOneEmbedding](../../../Shtukas/Abelian/TateModules/WeightOneEmbedding.lean) · [TateModules.MainTheorem](../../../Shtukas/Abelian/TateModules/MainTheorem.lean)
 
 ## Files here
 
@@ -45,5 +76,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Shtukas | 1 | [Tate/DualBases](DualBases.lean) → [TateModules/WeightOneEmbedding](../../../Shtukas/Abelian/TateModules/WeightOneEmbedding.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

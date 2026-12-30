@@ -16,17 +16,48 @@ One exit from this directory is [BaseChange](BaseChange.lean), imported by [Exch
 
 [ResolutionQuotient/BaseChange](BaseChange.lean) → [Join/PrimitiveIdempotents](../../../AllFields/EveryField/RankInduction/Exchange/Join/PrimitiveIdempotents.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BaseChange.lean](BaseChange.lean#L147) at line 147
+## Statement of `one_sub`
 
-~~~lean
-theorem baseChange_map_act {Ω : Type*} (X : ArtinAllFields.EF.RankInduction₂.Ex.OrdinaryComplexParts B Ω) (e : Ω →₀ B) :
-~~~
+In this directory, [ResolutionQuotient.BaseChange](BaseChange.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RegularSequence.lean](RegularSequence.lean#L29) at line 29
+- $\lbrace i : \mathbb{Z} \rbrace$
 
-~~~lean
-theorem line_seq {P : Cx B} {j : ℤ} (ff : IsTermwiseFiniteFree P) (bd : ∀ i > j, Subsingleton (P.X i)) :
-~~~
+- $( p \thinspace q : P . X \thinspace i )$
+
+The conclusion is
+
+$$
+\mathsf{one} \thinspace f \thinspace P \thinspace i \thinspace ( p - q ) = \mathsf{one} \thinspace f \thinspace P \thinspace i \thinspace p - \mathsf{one} \thinspace f \thinspace P \thinspace i \thinspace q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_sub
+    {i : ℤ}
+    (p q : P.X i) :
+    one f P i (p - q) = one f P i p - one f P i q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CharacterPartDefs"]
+    m1["BaseChange"]
+    m2["BoundedAbove"]
+    m3["PrimitiveIdempotents"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Join.CharacterPartDefs](../../../AllFields/EveryField/RankInduction/Exchange/Join/CharacterPartDefs.lean) · [ResolutionQuotient.BaseChange](BaseChange.lean) · [Compression.BoundedAbove](../../../AllFields/PatchedComplexes/Compression/BoundedAbove.lean) · [Join.PrimitiveIdempotents](../../../AllFields/EveryField/RankInduction/Exchange/Join/PrimitiveIdempotents.lean)
 
 ## Files here
 
@@ -52,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 2 | [ResolutionQuotient/BaseChange](BaseChange.lean) → [Join/PrimitiveIdempotents](../../../AllFields/EveryField/RankInduction/Exchange/Join/PrimitiveIdempotents.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

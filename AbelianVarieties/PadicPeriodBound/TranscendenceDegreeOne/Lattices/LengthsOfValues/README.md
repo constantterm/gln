@@ -16,17 +16,46 @@ One exit from this directory is [Statement](Statement.lean), imported by [Height
 
 [LengthsOfValues/Statement](Statement.lean) → [SmallIndexReductions/Statement](../../Heights/SmallIndexReductions/Statement.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L19) at line 19
+## Statement of `euclidean_le_exp_mul`
 
-~~~lean
-structure Idx (mo : StableSubobjectModule A.toLeveledPartitionPartyModel (FieldMatrixRepresentation.nf K)) {O : Type} [CommRing O] (ρ : 𝓞 K →+* O) {M : FiniteLengthSystem.{0} O}
-~~~
+In this directory, [LengthsOfValues.CongruenceLatticeShortVectors](CongruenceLatticeShortVectors.lean#L15) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L128) at line 128
+Here $\mathbf{N1}$ denotes `EmbeddingNormSqForm`.
 
-~~~lean
-theorem lengths_of_values_main : FreePointLengthStatement ∧ GeneralPointLengthStatement := ⟨freePointLengthStatement_holds, lengths_of_values_general_point⟩
-~~~
+The conclusion is
+
+$$
+\exists c \ge 0 , \forall ( G : \mathsf{Type} ) \thinspace [ \mathsf{Fintype} \thinspace G ] \thinspace x , \mathsf{euc} \thinspace ( G \times B \thinspace K ) \thinspace x \le \mathsf{Real} . \mathsf{exp} \thinspace ( 2 \cdot c ) \cdot \mathbf{N1} \thinspace K \thinspace G \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem euclidean_le_exp_mul :
+    ∃ c ≥ 0, ∀ (G : Type) [Fintype G] x, euc (G × B K) x ≤ Real.exp (2 * c) * EmbeddingNormSqForm K G x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GeneralPoint"]
+    m1["CongruenceLattice<br/>ShortVectors"]
+    m2["LengthModule"]
+    m3["KernelLattice"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LengthsOfValues.GeneralPoint](GeneralPoint.lean) · [LengthsOfValues.CongruenceLatticeShortVectors](CongruenceLatticeShortVectors.lean) · [ModuleSystems.LengthModule](../../../JetModuleSystems/ModuleSystems/LengthModule.lean) · [FiniteIndex.KernelLattice](../../../../MumfordTate/TateForms/Lattices/FiniteIndex/KernelLattice.lean) · [LengthsOfValues.Main](Main.lean)
 
 ## Files here
 
@@ -59,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NumberFields | 2 | [LengthsOfValues/Statement](Statement.lean) → [Window/Statement](../../NumberFields/Window/Statement.lean) |
 | AnabelianGeometry | 1 | [LengthsOfValues/Main](Main.lean) → [Window/Length](../../../../../AnabelianGeometry/ProPReciprocityLaw/Bound/Window/Length.lean) |
 | Assembly | 1 | [LengthsOfValues/Main](Main.lean) → [PeriodBound/AllStatements](../../Assembly/PeriodBound/AllStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

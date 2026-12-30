@@ -16,17 +16,47 @@ One exit from this directory is [GeneralSections](GeneralSections.lean), importe
 
 [Algebra/GeneralSections](GeneralSections.lean) → [RiemannRoch/LeafSections](../../IntersectionNumbers/RiemannRoch/LeafSections.lean) → … 12 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [GeneralSections.lean](GeneralSections.lean#L164) at line 164
+## Statement of `exists_below`
 
-~~~lean
-theorem Standard.grows : Grows h 3 μ 0 X := fun a b => by
-~~~
+In this directory, [Algebra.RegularQuotient](RegularQuotient.lean#L89) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L9) at line 9
+- $( l : k_{0} + \mathsf{Pi} . \mathsf{single} \thinspace c \thinspace 1 \le k )$
 
-~~~lean
-theorem exists_exact (h l : ℕ) : ∃ (J : ℕ) (k : Fin J → ℕ), k ≤ 1 ∧ ∑ c, k c = depth ∧
-~~~
+The conclusion is
+
+$$
+\exists k^{\prime} \ge k_{0} , k^{\prime} + \mathsf{Pi} . \mathsf{single} \thinspace c \thinspace 1 = k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_below
+    (l : k₀ + Pi.single c 1 ≤ k) :
+    ∃ k' ≥ k₀, k' + Pi.single c 1 = k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KoszulMcCoy"]
+    m1["RegularQuotient"]
+    m2["NegligibleRank"]
+    m3["GeneralSections"]
+    m4["QuotientAnnihilation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Algebra.KoszulMcCoy](KoszulMcCoy.lean) · [Algebra.RegularQuotient](RegularQuotient.lean) · [Algebra.NegligibleRank](NegligibleRank.lean) · [Algebra.GeneralSections](GeneralSections.lean) · [Algebra.QuotientAnnihilation](QuotientAnnihilation.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | IntersectionNumbers | 1 | [Algebra/GeneralSections](GeneralSections.lean) → [RiemannRoch/LeafSections](../../IntersectionNumbers/RiemannRoch/LeafSections.lean) |
 | LineBundleExactness | 1 | [Algebra/Main](Main.lean) → [LineBundleExactness/Main](../LineBundleExactness/Main.lean) |
 | StableDimension | 1 | [Algebra/Defs](Defs.lean) → [StableDimension/Annihilation](../StableDimension/Annihilation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

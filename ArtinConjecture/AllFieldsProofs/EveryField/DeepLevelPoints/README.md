@@ -16,17 +16,54 @@ One exit from this directory is [BasePoint](BasePoint.lean), imported by [Patche
 
 [DeepLevelPoints/BasePoint](BasePoint.lean) → [RegularPoints/RegularPoint](../../../AllFields/EveryField/PatchedComplexes/RegularPoints/RegularPoint.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BasePoint.lean](BasePoint.lean#L56) at line 56
+## Statement of `corank_pos`
 
-~~~lean
-theorem isSeed_of_le (dp : S.IsDeep) (hS : S.Full) (hF : F.F1) (hs : y.pt.Spans) (h0 : I0 n b S ≤ y.ker)
-~~~
+In this directory, [DeepLevelPoints.Independence](Independence.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TripleCondition.lean](TripleCondition.lean#L21) at line 21
+- $( \mathsf{h0} : \mathsf{I0} \thinspace n \thinspace b \thinspace S \le z . \mathsf{ker} )$
 
-~~~lean
-theorem tripleAt_dzeta (h0 : I0 n b S ≤ z.ker) (dp : S.IsDeep) (hL1 : S.L1) (hF : F.F1) (hsp : z.pt.Spans) (j : Fin n)
-~~~
+- $( \mathsf{hs} : z . \mathsf{pt} . \mathsf{Spans} )$
+
+- $\lbrace i \thinspace l : \mathsf{Fin} \thinspace ( n + 1 ) \rbrace$
+
+- $( h : i . 1 + 1 = l . 1 \lor l . 1 + 1 = i . 1 )$
+
+The conclusion is
+
+$$
+0 \lt z . \mathsf{corank} \thinspace i \thinspace l
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem corank_pos
+    (h0 : I0 n b S ≤ z.ker)
+    (hs : z.pt.Spans)
+    {i l : Fin (n + 1)}
+    (h : i.1 + 1 = l.1 ∨ l.1 + 1 = i.1) :
+    0 < z.corank i l
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ContributingFamilies"]
+    m1["Independence"]
+    m2["BasePoint"]
+    m3["TripleCondition"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[GaloisPoints.ContributingFamilies](../../../AllFields/GaloisPoints/ContributingFamilies.lean) · [DeepLevelPoints.Independence](Independence.lean) · [DeepLevelPoints.BasePoint](BasePoint.lean) · [DeepLevelPoints.TripleCondition](TripleCondition.lean)
 
 ## Files here
 
@@ -56,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [DeepLevelPoints/BasePoint](BasePoint.lean) → [RegularPoints/RegularPoint](../../../AllFields/EveryField/PatchedComplexes/RegularPoints/RegularPoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

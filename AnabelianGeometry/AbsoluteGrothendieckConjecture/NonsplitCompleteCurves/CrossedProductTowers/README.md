@@ -16,17 +16,49 @@ One exit from this directory is [CompleteCurveTowers/Defs](CompleteCurveTowers/D
 
 [CompleteCurveTowers/Defs](CompleteCurveTowers/Defs.lean) → [CrossedTowers/Defs](../../HomologyCharacter/ClosedSurfaceGroups/CrossedTowers/Defs.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CompleteCurveTowers/Defs.lean](CompleteCurveTowers/Defs.lean#L10) at line 10
+## Statement of `mem_conjSubgroup_iff`
 
-~~~lean
-structure Pre0 {X : Base p} (A : Arith X) where
-~~~
+In this subtree, [CompleteCurveTowers.ConjugateTowers](CompleteCurveTowers/ConjugateTowers.lean#L232) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CompleteCurveTowers/LocalTheoremStatements.lean](CompleteCurveTowers/LocalTheoremStatements.lean#L17) at line 17
+- $( x : \mathsf{CrossedProduct} \thinspace A )$
 
-~~~lean
-def Spn (V : Subgroup X.F) {m : ℕ} (w : Fin m → X.F → ℂ_[p]) : Prop :=
-~~~
+The conclusion is
+
+$$
+x \in \mathsf{omE} \thinspace T \thinspace f \leftrightarrow f^{-1} \cdot x \cdot f \in T . E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_conjSubgroup_iff
+    (x : CrossedProduct A) :
+    x ∈ omE T f ↔ f⁻¹ * x * f ∈ T.E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DecompositionGroups"]
+    m1["ConjugateTowers"]
+    m2["Part03"]
+    m3["Generators"]
+    m4["TowerFromParts"]
+    m5["Conjugation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[CompleteCurveTowers.DecompositionGroups](CompleteCurveTowers/DecompositionGroups.lean) · [CompleteCurveTowers.ConjugateTowers](CompleteCurveTowers/ConjugateTowers.lean) · [Notation.Part03](Notation/Part03.lean) · [CompleteCurveTowers.Generators](CompleteCurveTowers/Generators.lean) · [SurfaceGroupTowers.TowerFromParts](SurfaceGroupTowers/TowerFromParts.lean) · [CrossedTowers.Conjugation](../../HomologyCharacter/ClosedSurfaceGroups/CrossedTowers/Conjugation.lean)
 
 ## Subdirectories
 
@@ -66,5 +98,3 @@ def Spn (V : Subgroup X.F) {m : ℕ} (w : Fin m → X.F → ℂ_[p]) : Prop :=
 | CrossedProductTower.lean | 6 | [CompleteCurveTowers/PointsOfClasses](CompleteCurveTowers/PointsOfClasses.lean) → [NonsplitCompleteCurves/CrossedProductTower](../CrossedProductTower.lean) |
 | HomologyCharacter | 6 | [CompleteCurveTowers/ConjugateTowers](CompleteCurveTowers/ConjugateTowers.lean) → [CrossedTowers/Conjugation](../../HomologyCharacter/ClosedSurfaceGroups/CrossedTowers/Conjugation.lean) |
 | IntermediateStatements.lean | 1 | [CompleteCurveTowers/LocalTheoremStatements](CompleteCurveTowers/LocalTheoremStatements.lean) → [NonsplitCompleteCurves/IntermediateStatements](../IntermediateStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,53 @@ One exit from this directory is [SumsAndProducts](SumsAndProducts.lean), importe
 
 [LeadingTerms/SumsAndProducts](SumsAndProducts.lean) → [QuadraticSectionValues/Defs](../QuadraticSectionValues/Defs.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SumsAndProducts.lean](SumsAndProducts.lean#L109) at line 109
+## Statement of `regular_smul₂`
 
-~~~lean
-theorem leadingTerm_prod (hvm : ∀ f ∈ C.FunctionSubfieldOver L0, ∀ g ∈ C.FunctionSubfieldOver L0, C.vl S.P₂ (f * g) = C.vl S.P₂ f * C.vl S.P₂ g)
-~~~
+In this directory, [LeadingTerms.SumsAndProducts](SumsAndProducts.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace c \thinspace \varphi : \Omega \rbrace$
+
+- $( \mathsf{hc} : c \in \mathsf{L0} )$
+
+- $( \mathsf{h1} : S . \mathbf{N1} \thinspace \mathsf{L0} \thinspace x \thinspace \varphi )$
+
+Here $\mathbf{N1}$ denotes `IsRegularAtPoint`.
+
+The conclusion is
+
+$$
+S . \mathbf{N1} \thinspace \mathsf{L0} \thinspace x \thinspace ( c \cdot \varphi )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem regular_smul₂
+    {c φ : Ω}
+    (hc : c ∈ L0)
+    (h1 : S.IsRegularAtPoint L0 x φ) :
+    S.IsRegularAtPoint L0 x (c * φ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part10"]
+    m1["SumsAndProducts"]
+    m2["Part12"]
+    m3["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CurvesAndJacobians.Part10](../../Statements/CurvesAndJacobians/Part10.lean) · [LeadingTerms.SumsAndProducts](SumsAndProducts.lean) · [CurvesAndJacobians.Part12](../../Statements/CurvesAndJacobians/Part12.lean) · [QuadraticSectionValues.Defs](../QuadraticSectionValues/Defs.lean)
 
 ## Files here
 
@@ -45,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | QuadraticSectionValues | 1 | [LeadingTerms/SumsAndProducts](SumsAndProducts.lean) → [QuadraticSectionValues/Defs](../QuadraticSectionValues/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

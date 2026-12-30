@@ -16,17 +16,45 @@ One exit from this directory is [Coefficients](Coefficients.lean), imported by [
 
 [TranslationCoefficients/Coefficients](Coefficients.lean) → [LengthDimension/ConjugateTranslation](../ConjugateTranslation.lean) → … 17 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Coefficients.lean](Coefficients.lean#L100) at line 100
+## Statement of `cut_apply`
 
-~~~lean
-theorem col_eq_zero {I I' : WittPolynomials.Mon (blockDepth₂ j)} {β : B} (hI : WittPolynomials.tw p I β + c * p ^ j β < WittPolynomials.tw p I' β)
-~~~
+In this directory, [TranslationCoefficients.Coefficients](Coefficients.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [VectorPolynomials.lean](VectorPolynomials.lean#L132) at line 132
+- $( l \thinspace r \thinspace a : M . \mathsf{toPP} . \mathsf{defEnd} )$
 
-~~~lean
-theorem eq_of_vectorEval_eq {x y : WittPolynomials.Mon dep →₀ V} (h : ∀ ξ : WittPolynomials.Pt p ι K, vl ξ x = vl ξ y) : x = y := by
-~~~
+The conclusion is
+
+$$
+\mathsf{cut} \thinspace l \thinspace r \thinspace a = l \cdot a \cdot r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cut_apply
+    (l r a : M.toPP.defEnd) :
+    cut l r a = l * a * r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["VectorPolynomials"]
+    m1["Coefficients"]
+    m2["Defs"]
+    m3["ConjugateTranslation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[TranslationCoefficients.VectorPolynomials](VectorPolynomials.lean) · [TranslationCoefficients.Coefficients](Coefficients.lean) · [LengthDimension.Defs](../Defs.lean) · [LengthDimension.ConjugateTranslation](../ConjugateTranslation.lean)
 
 ## Files here
 
@@ -53,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ConjugateTranslation.lean | 1 | [TranslationCoefficients/Coefficients](Coefficients.lean) → [LengthDimension/ConjugateTranslation](../ConjugateTranslation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

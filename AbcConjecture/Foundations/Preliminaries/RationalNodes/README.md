@@ -16,11 +16,48 @@ One exit from this directory is [Basic](Basic.lean), imported by [JetTheory/Digi
 
 [RationalNodes/Basic](Basic.lean) → [DigitChart/Plane](../../JetTheory/DigitChart/Plane.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L41) at line 41
+## Statement of `strongFiber_congr`
 
-~~~lean
-theorem inner_strongFiber_eq_sum (s) : ip n (hR p C z s) = ∑ v ∈ C, ip n (z v) := by
-~~~
+In this directory, [RationalNodes.Basic](Basic.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( h : \forall v \in C , z \thinspace v = z^{\prime} \thinspace v )$
+
+- $( s )$
+
+The conclusion is
+
+$$
+\mathsf{hR} \thinspace p \thinspace C \thinspace z \thinspace s = \mathsf{hR} \thinspace p \thinspace C \thinspace z^{\prime} \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem strongFiber_congr
+    (h : ∀ v ∈ C, z v = z' v)
+    (s) :
+    hR p C z s = hR p C z' s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BandUniqueness"]
+    m1["Basic"]
+    m2["Plane"]
+    m3["NearCurves"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[JetTheory.BandUniqueness](../../JetTheory/BandUniqueness.lean) · [RationalNodes.Basic](Basic.lean) · [DigitChart.Plane](../../JetTheory/DigitChart/Plane.lean) · [DigitChart.NearCurves](../../JetTheory/DigitChart/NearCurves.lean)
 
 ## Files here
 
@@ -45,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | JetTheory | 2 | [RationalNodes/Basic](Basic.lean) → [DigitChart/NearCurves](../../JetTheory/DigitChart/NearCurves.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

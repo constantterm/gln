@@ -16,17 +16,60 @@ One exit from this directory is [MarkingAndOrbits](MarkingAndOrbits.lean), impor
 
 [CuspsOfOpenSubgroups/MarkingAndOrbits](MarkingAndOrbits.lean) → [CuspReduction/InvariantOpenSubgroup](../../WeakMarkings/CrossedProducts/CuspReduction/InvariantOpenSubgroup.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [MarkingAndOrbits.lean](MarkingAndOrbits.lean#L42) at line 42
+## Statement of `mem_and_apply_eq_one_of_mem_cyc_conj_atEveryPrime`
 
-~~~lean
-theorem subgroupCusp_eq_of_cyc_generator_conj_atEveryPrime (hp : 2 ≤ p) (hP : ProP p F) (hFr : IsFreeProP p (⊤ : Subgroup F)) (hM : MarkSys p α β x)
-~~~
+In this directory, [CuspsOfOpenSubgroups.CappedCuspValues](CappedCuspValues.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L9) at line 9
+- $( h : \mathbf{N1} \thinspace A \thinspace A^{\prime} \thinspace U \thinspace \mathsf{y0} \thinspace \pi )$
 
-~~~lean
-theorem openSubgroup_cusps_statement_atEveryPrime (p : ℕ) [Fact p.Prime] : Cus_Cut_atEveryPrime p := by
-~~~
+- $\lbrace f \thinspace z : X . F \rbrace$
+
+- $( \mathsf{hf} : f \in U )$
+
+- $( \mathsf{hz} : z \in \mathsf{Cyc} \thinspace ( f \cdot \mathsf{y0} \cdot f^{-1} ) )$
+
+Here $\mathbf{N1}$ denotes `CapAtEveryPrime`.
+
+The conclusion is
+
+$$
+z \in U \land \pi \thinspace z = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_and_apply_eq_one_of_mem_cyc_conj_atEveryPrime
+    (h : CapAtEveryPrime A A' U y0 π)
+    {f z : X.F}
+    (hf : f ∈ U)
+    (hz : z ∈ Cyc (f * y0 * f⁻¹)) :
+    z ∈ U ∧ π z = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PrescribedValues"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.TowersAnd<br/>LogarithmicForms.CuspsOfOpenSubgroups.CappedCuspValues"]
+    m2["CappedGroupStatements"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.Towers<br/>AndLogarithmicForms.CuspsOfOpenSubgroups.CappedCuspValues"]
+    m4["FreeBasis"]
+    m5["CuspValues"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CuspsOfOpenSubgroups.PrescribedValues](PrescribedValues.lean) · [CuspsOfOpenSubgroups.CappedCuspValues](CappedCuspValues.lean) · [TowersAndLogarithmicForms.CappedGroupStatements](../CappedGroupStatements.lean) · [CuspsOfOpenSubgroups.CappedCuspValues](../../../../AbsoluteGrothendieckConjecture/TowersAndLogarithmicForms/CuspsOfOpenSubgroups/CappedCuspValues.lean) · [CuspsOfOpenSubgroups.FreeBasis](FreeBasis.lean) · [NodeTowers.CuspValues](../../NodalSurfaceGroups/NodeTowers/CuspValues.lean)
 
 ## Files here
 
@@ -65,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NonsplitLocalTheorem | 2 | [CuspsOfOpenSubgroups/MarkingAndOrbits](MarkingAndOrbits.lean) → [CuspidalSection/CyclotomicCharacter](../../NonsplitLocalTheorem/CuspidalSection/CyclotomicCharacter.lean) |
 | ProfiniteSurfaceGroup | 2 | [CuspsOfOpenSubgroups/MarkingAndOrbits](MarkingAndOrbits.lean) → [Malnormality/Main](../../ProfiniteSurfaceGroup/Malnormality/Main.lean) |
 | CurveGroupIsomorphisms | 1 | [CuspsOfOpenSubgroups/MarkingAndOrbits](MarkingAndOrbits.lean) → [CuspPreservation/CuspGroupClasses](../../CurveGroupIsomorphisms/CuspPreservation/CuspGroupClasses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

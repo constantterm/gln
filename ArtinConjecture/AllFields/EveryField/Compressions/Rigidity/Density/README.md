@@ -16,17 +16,47 @@ One exit from this directory is [KatzOperatorLinearity](KatzOperatorLinearity.le
 
 [Density/KatzOperatorLinearity](KatzOperatorLinearity.lean) → [Rigidity/CharacterDensity](../CharacterDensity.lean) → … 13 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [KatzOperatorLinearity.lean](KatzOperatorLinearity.lean#L128) at line 128
+## Statement of `cyc_toCl`
 
-~~~lean
-theorem exists_lin {W A M : Type} [CommRing W] [Algebra ℤ_[p] W] [∀ j, Algebra W (R j)] [CommRing A] [AddCommGroup M] [Module A M] (κ : 𝔫.KroneckerClassFamily₂ W) {x : Sh.StageRingProduct R →+* A}
-~~~
+In this directory, [Density.KatzOperatorLinearity](KatzOperatorLinearity.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StoneWeierstrass.lean](StoneWeierstrass.lean#L143) at line 143
+- $( g )$
 
-~~~lean
-theorem rigid (gF : Good F.ker) {ε} (mε : ε ∈ small p G 1) (H : ∀ χ ∈ chars p G, F χ ≠ 0 → F (ε * χ) ≠ 0 → F χ * Z (ε * χ) = F (ε * χ) * Z χ)
-~~~
+The conclusion is
+
+$$
+\mathsf{cyc} \thinspace S \thinspace ( S . \mathsf{toCl} \thinspace g ) = F . \varepsilon \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cyc_toCl
+    (g) :
+    cyc S (S.toCl g) = F.ε g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StoneWeierstrass"]
+    m1["KatzOperatorLinearity"]
+    m2["Dictionary"]
+    m3["Lemmas"]
+    m4["CharacterDensity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Density.StoneWeierstrass](StoneWeierstrass.lean) · [Density.KatzOperatorLinearity](KatzOperatorLinearity.lean) · [Theta.Dictionary](../../../MainConjecture/Theta/Dictionary.lean) · [Monodromy.Lemmas](../../../../Monodromy/Lemmas.lean) · [Rigidity.CharacterDensity](../CharacterDensity.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | CharacterDensity.lean | 1 | [Density/KatzOperatorLinearity](KatzOperatorLinearity.lean) → [Rigidity/CharacterDensity](../CharacterDensity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

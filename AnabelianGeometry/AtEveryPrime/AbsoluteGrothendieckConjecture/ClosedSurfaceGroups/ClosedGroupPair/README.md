@@ -16,17 +16,49 @@ One exit from this directory is [Basic](Basic.lean), imported by [ClosedSurfaceG
 
 [ClosedGroupPair/Basic](Basic.lean) → [Classes/LocalTheorem](../../HomologyCharacter/ClosedSurfaceGroups/Classes/LocalTheorem.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L52) at line 52
+## Statement of `two_le_prime_of_closedGroup_atEveryPrime`
 
-~~~lean
-theorem ap_cen_atEveryPrime (M : ModAtEveryPrime X) (act : OpenInertiaAction p M.h) (hP : Pair p X.ρ M.V act M.ab) (k : ℕ) {κ : X.F} (hκ : κ ∈ M.V)
-~~~
+In this directory, [ClosedGroupPair.ArithmeticSymmetries](ArithmeticSymmetries.lean#L124) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaloisConjugationTwist.lean](GaloisConjugationTwist.lean#L220) at line 220
+- $( X : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem Hw_one_comp_twistedConj_atEveryPrime (X : CtxAtEveryPrime p) (M : ModAtEveryPrime X) (act : OpenInertiaAction p M.h) (hP : SenSplittingMarkedGroup.Pair p X.ρ M.V act M.ab)
-~~~
+Here $\mathbf{N1}$ denotes `CtxAtEveryPrime`.
+
+The conclusion is
+
+$$
+2 \le p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem two_le_prime_of_closedGroup_atEveryPrime
+    (X : CtxAtEveryPrime p) :
+    2 ≤ p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConjugationSymmetry"]
+    m1["ArithmeticSymmetries"]
+    m2["Statement"]
+    m3["TwistedCocycleStatements"]
+    m4["TransportLatticeError"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ClosedGroupPair.ConjugationSymmetry](ConjugationSymmetry.lean) · [ClosedGroupPair.ArithmeticSymmetries](ArithmeticSymmetries.lean) · [ClosedSurfaceGroups.Statement](../Statement.lean) · [GaussFieldsAbelConverse.TwistedCocycleStatements](../../GaussFieldsAbelConverse/TwistedCocycleStatements.lean) · [ClosedGroupPair.TransportLatticeError](TransportLatticeError.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HomologyCharacter | 5 | [ClosedGroupPair/Basic](Basic.lean) → [Classes/LocalTheorem](../../HomologyCharacter/ClosedSurfaceGroups/Classes/LocalTheorem.lean) |
 | FromExistence.lean | 2 | [ClosedGroupPair/StepExistence](StepExistence.lean) → [ClosedSurfaceGroups/FromExistence](../FromExistence.lean) |
 | NonsplitCompleteCurves | 2 | [ClosedGroupPair/GaloisConjugationTwist](GaloisConjugationTwist.lean) → [Notation/Part01](../../NonsplitCompleteCurves/CrossedProductTowers/Notation/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

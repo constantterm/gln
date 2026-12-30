@@ -16,17 +16,53 @@ One exit from this directory is [Existence](Existence.lean), imported by [Result
 
 [RankTwo/Existence](Existence.lean) → [Results/Main](../../Main.lean) → [Results/All](../../All.lean)
 
-From [Existence.lean](Existence.lean#L6) at line 6
+## Statement of `rad_anti`
 
-~~~lean
-theorem SectionsAndComplements.Close.Two.existence : SectionsAndComplements.Close.Two.Existence := fun k _ => by
-~~~
+In this directory, [RankTwo.PrincipalCongruenceSubgroups](PrincipalCongruenceSubgroups.lean#L65) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DihedralRepresentation.lean](DihedralRepresentation.lean#L61) at line 61
+- $\lbrace p \thinspace q : \mathsf{Finset} \thinspace ( \mathsf{Pl} \thinspace K ) \times \mathbb{N} \rbrace$
 
-~~~lean
-theorem exists_irreducible {P Q : HeightOneSpectrum (𝓞 F)} (ne : P ≠ Q) : ∃ r : Gal(AlgebraicClosure F/F) →ₜ* GL (Fin 2) ℂ,
-~~~
+- $( h : p \le q )$
+
+- $( v : \mathsf{Pl} \thinspace K )$
+
+The conclusion is
+
+$$
+\mathsf{boxRadius} \thinspace q \thinspace v \le \mathsf{boxRadius} \thinspace p \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rad_anti
+    {p q : Finset (Pl K) × ℕ}
+    (h : p ≤ q)
+    (v : Pl K) :
+    boxRadius q v ≤ boxRadius p v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LatticeQuotientMeasure"]
+    m1["Principal<br/>CongruenceSubgroups"]
+    m2["GL2Steps"]
+    m3["SatakeParametersRankTwo"]
+    m4["FiniteLevel"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CuspFormVectors.LatticeQuotientMeasure](../../../Functoriality/SmallRank/AutomorphicForms/CuspFormVectors/LatticeQuotientMeasure.lean) · [RankTwo.PrincipalCongruenceSubgroups](PrincipalCongruenceSubgroups.lean) · [Eigenforms.GL2Steps](../../Clauses/AutomorphicForms/Eigenforms/GL2Steps.lean) · [Examples.SatakeParametersRankTwo](../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/Examples/SatakeParametersRankTwo.lean) · [RankTwo.FiniteLevel](FiniteLevel.lean)
 
 ## Files here
 
@@ -67,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AdelicFamilies | 1 | [RankTwo/FiniteLevel](FiniteLevel.lean) → [AdelicFamilies/CentralIdeles](../AdelicFamilies/CentralIdeles.lean) |
 | EigenvalueQuarter | 1 | [RankTwo/DihedralRepresentation](DihedralRepresentation.lean) → [EigenvalueQuarter/DihedralSigns](../EigenvalueQuarter/DihedralSigns.lean) |
 | Main.lean | 1 | [RankTwo/Existence](Existence.lean) → [Results/Main](../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

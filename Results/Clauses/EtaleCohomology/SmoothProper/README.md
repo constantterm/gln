@@ -16,17 +16,52 @@ One exit from this directory is [LFunctionMain](LFunctionMain.lean), imported by
 
 [SmoothProper/LFunctionMain](LFunctionMain.lean) → [Results/Main](../../../Main.lean) → [Results/All](../../../All.lean)
 
-From [LFunctionMain.lean](LFunctionMain.lean#L9) at line 9
+## Statement of `finite`
 
-~~~lean
-theorem lFunctions : SmoothProperLFunctions ∧ GoodReduction :=
-~~~
+In this directory, [SmoothProper.Dimension](Dimension.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L35) at line 35
+- $[ \mathbf{N1} \thinspace f ]$
 
-~~~lean
-theorem weightMonodromy : WeightMonodromy :=
-~~~
+- $[ \mathsf{QuasiCompact} \thinspace f ]$
+
+Here $\mathbf{N1}$ denotes `LocallyOfFiniteType`, $\mathbf{N2}$ denotes `topologicalKrullDim`.
+
+The conclusion is
+
+$$
+\exists d : \mathbb{N} , \mathbf{N2} \thinspace X \le d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem finite
+    [LocallyOfFiniteType f]
+    [QuasiCompact f] :
+    ∃ d : ℕ, topologicalKrullDim X ≤ d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SchemeDimension"]
+    m1["Dimension"]
+    m2["ProjectiveModification"]
+    m3["HironakaChowLemma"]
+    m4["BoundsOverNumberField"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ChowGeometry.SchemeDimension](../../Motives/ChowGeometry/SchemeDimension.lean) · [SmoothProper.Dimension](Dimension.lean) · [SmoothProper.ProjectiveModification](ProjectiveModification.lean) · [ProperCorrespondences.HironakaChowLemma](../../../AllFields/ProperCorrespondences/HironakaChowLemma.lean) · [Constituents.BoundsOverNumberField](../../../AllFields/Constituents/BoundsOverNumberField.lean)
 
 ## Files here
 
@@ -94,5 +129,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 1 | [SmoothProper/LFunctionMain](LFunctionMain.lean) → [Results/Main](../../../Main.lean) |
 | Mixed | 1 | [SmoothProper/Dimension](Dimension.lean) → [Mixed/Devissage](../Mixed/Devissage.lean) |
 | Schemes | 1 | [SmoothProper/Dimension](Dimension.lean) → [Modifications/OpenInSmoothProjective](../../Schemes/Modifications/OpenInSmoothProjective.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

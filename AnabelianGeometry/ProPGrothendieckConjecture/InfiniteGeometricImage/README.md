@@ -16,17 +16,45 @@ One exit from this directory is [OuterAutomorphisms/Main](OuterAutomorphisms/Mai
 
 [OuterAutomorphisms/Main](OuterAutomorphisms/Main.lean) → [OuterAutomorphisms/Main](../../AtEveryPrime/ProPGrothendieckConjecture/InfiniteGeometricImage/OuterAutomorphisms/Main.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [OuterAutomorphisms/Main.lean](OuterAutomorphisms/Main.lean#L19) at line 19
+## Statement of `shift_commute_and_fix_X`
 
-~~~lean
-theorem mainStatement_of_hypotheses (fx : NormalSubgroupNodeGivesNode) (h1 : H1) (h2 : H2) (h3 : H3) (h4 : H4) (h5 : H5) : P.ConstantMomentsOrInnerKernel := by
-~~~
+In this subtree, [PowerSeries.Shift](AffineAction/Unipotent/PowerSeries/Shift.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteOrbits/Steps/Part10.lean](FiniteOrbits/Steps/Part10.lean#L120) at line 120
+- $( f )$
 
-~~~lean
-theorem s0_holds : S0 := by
-~~~
+The conclusion is
+
+$$
+\sigma \thinspace ( \mathsf{aw} \thinspace f ) = \mathsf{aw} \thinspace ( \sigma \thinspace f ) \land \sigma \thinspace X = X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem shift_commute_and_fix_X
+    (f) :
+    σ (aw f) = aw (σ f) ∧ σ X = X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TopologicalNilpotence"]
+    m1["Shift"]
+    m2["Polynomial<br/>FunctionOperators"]
+    m3["SubalgebraCoefficients"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[PowerSeries.TopologicalNilpotence](AffineAction/Unipotent/PowerSeries/TopologicalNilpotence.lean) · [PowerSeries.Shift](AffineAction/Unipotent/PowerSeries/Shift.lean) · [LogarithmWeights.PolynomialFunctionOperators](LogarithmWeights/PolynomialFunctionOperators.lean) · [PowerSeries.SubalgebraCoefficients](AffineAction/Unipotent/PowerSeries/SubalgebraCoefficients.lean)
 
 ## Subdirectories
 
@@ -118,5 +146,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 5 | [OuterAutomorphisms/Main](OuterAutomorphisms/Main.lean) → [OuterAutomorphisms/Main](../../AtEveryPrime/ProPGrothendieckConjecture/InfiniteGeometricImage/OuterAutomorphisms/Main.lean) |
 | ProPReciprocityLaw | 4 | [RootsOnCover/Main](AffineAction/UniversalNorms/RootsOnCover/Main.lean) → [Nodes/Curves](../../ProPReciprocityLaw/Eigenforms/Nodes/Curves.lean) |
 | Semisimplicity | 4 | [FixedField/Part02](CyclotomicWeights/FixedField/Part02.lean) → [Semisimplicity/InvariantMaps](../Semisimplicity/InvariantMaps.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

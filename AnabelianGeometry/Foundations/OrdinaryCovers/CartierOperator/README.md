@@ -16,17 +16,53 @@ One exit from this directory is [FrobeniusCharacterisation](FrobeniusCharacteris
 
 [CartierOperator/FrobeniusCharacterisation](FrobeniusCharacterisation.lean) → [CartierOperator/ComponentRegularity](../../Curves/CartierOperator/ComponentRegularity.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FrobeniusCharacterisation.lean](FrobeniusCharacterisation.lean#L92) at line 92
+## Statement of `choose_succ_div_mul_succ_of_prime`
 
-~~~lean
-theorem cartierTopCoeffFormulaUnconditional_holds (q : ℕ) : CartierTopCoeffFormulaUnconditional.{u} q := by
-~~~
+In this directory, [CartierOperator.SumIdentity](SumIdentity.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L22) at line 22
+- $( n \thinspace i : \mathbb{N} )$
 
-~~~lean
-theorem cartier_properties (q : ℕ) :
-~~~
+- $( \mathsf{hi} : i \lt n )$
+
+- $( \mathsf{hp} : ( n + 1 ) . \mathsf{Prime} )$
+
+The conclusion is
+
+$$
+( n + 1 ) . \mathsf{choose} \thinspace ( i + 1 ) / ( n + 1 ) \cdot ( i + 1 ) = n . \mathsf{choose} \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem choose_succ_div_mul_succ_of_prime
+    (n i : ℕ)
+    (hi : i < n)
+    (hp : (n + 1).Prime) :
+    (n + 1).choose (i + 1) / (n + 1) * (i + 1) = n.choose i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SeriesAnd<br/>LogarithmicForms"]
+    m1["SumIdentity"]
+    m2["CoefficientOperator"]
+    m3["Existence"]
+    m4["ReductionToHypotheses"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[CartierOperator.SeriesAndLogarithmicForms](SeriesAndLogarithmicForms.lean) · [CartierOperator.SumIdentity](SumIdentity.lean) · [CartierOperator.CoefficientOperator](CoefficientOperator.lean) · [CartierOperator.Existence](Existence.lean) · [CartierOperator.ReductionToHypotheses](ReductionToHypotheses.lean)
 
 ## Files here
 
@@ -71,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | WildCovers | 8 | [CartierOperator/CyclicCoverNewForms](CyclicCoverNewForms.lean) → [FunctionFields/PlacesAndForms](../../WildCovers/FunctionFields/PlacesAndForms.lean) |
 | CartierValuations | 6 | [CartierOperator/Implications](Implications.lean) → [CartierValuations/SeriesUniqueness](../CartierValuations/SeriesUniqueness.lean) |
 | FundamentalGroups | 1 | [CartierOperator/Main](Main.lean) → [OddCharacteristic/TorsionCriterion](../../FundamentalGroups/OddCharacteristic/TorsionCriterion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

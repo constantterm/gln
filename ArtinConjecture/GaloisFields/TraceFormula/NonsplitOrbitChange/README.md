@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [NonsplitOrbitChange/Main](Main.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L5) at line 5
+## Statement of `bl_blocks_eq_self`
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.orbitSectionsMatchingAllFields_holds : ArtinGalois.EllipticWhittakerLocal.OrbitSectionsMatchingAllFields := by
-~~~
+In this directory, [NonsplitOrbitChange.Blocks](Blocks.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Blocks.lean](Blocks.lean#L56) at line 56
+- $( M : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace K )$
 
-~~~lean
-theorem upperRightBlock_columnUnipotent_apply (j : ℕ) (z : Fin r → Q.x.K) (i : Fin r) (b : Fin (n - r)) :
-~~~
+The conclusion is
+
+$$
+\mathsf{bl} \thinspace h \thinspace ( \mathsf{b11} \thinspace h \thinspace M ) \thinspace ( \mathsf{b12} \thinspace h \thinspace M ) \thinspace ( \mathsf{b21} \thinspace h \thinspace M ) \thinspace ( \mathsf{b22} \thinspace h \thinspace M ) = M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bl_blocks_eq_self
+    (M : Matrix (Fin n) (Fin n) K) :
+    bl h (b11 h M) (b12 h M) (b21 h M) (b22 h M) = M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BlockMatrix"]
+    m1["Blocks"]
+    m2["BlockConjugation"]
+    m3["Stabiliser"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[NonsplitOrbitChange.BlockMatrix](BlockMatrix.lean) · [NonsplitOrbitChange.Blocks](Blocks.lean) · [OrbitSectionCoordinates.BlockConjugation](../../PadicGroups/OrbitSectionCoordinates/BlockConjugation.lean) · [OrbitSectionCoordinates.Stabiliser](../../PadicGroups/OrbitSectionCoordinates/Stabiliser.lean)
 
 ## Files here
 
@@ -56,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | PadicGroups | 1 | [NonsplitOrbitChange/Blocks](Blocks.lean) → [OrbitSectionCoordinates/BlockConjugation](../../PadicGroups/OrbitSectionCoordinates/BlockConjugation.lean) |
 | SolubleLayers | 1 | [NonsplitOrbitChange/Main](Main.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

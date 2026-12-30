@@ -16,17 +16,44 @@ One exit from this directory is [PuncturedCurveTower](PuncturedCurveTower.lean),
 
 [GoodReduction/PuncturedCurveTower](PuncturedCurveTower.lean) → [AffineCurveTowers/PuncturedCurveTower](../../../MarkedGroups/AffineCurveTowers/PuncturedCurveTower.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PuncturedCurveTower.lean](PuncturedCurveTower.lean#L157) at line 157
+## Statement of `onePuncture_ML1_of_inertiaAtGoodPlace`
 
-~~~lean
-theorem puncturedCurveTower_holds : OncePuncturedCurveTower := by
-~~~
+In this directory, [GoodReduction.Existence](Existence.lean#L8) gives the following theorem. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L9) at line 9
+Here $\mathbf{N1}$ denotes `OncePuncturedFamilyOpenImage`, $\mathbf{N2}$ denotes `SurfaceActionLimitTower`.
 
-~~~lean
-def IsRamifiedOnlyAtPuncture {k Q : Type} [Field k] [CharZero k] [IsAlgClosed k] [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] (T : BranchedGaloisCover k Q) (g : ℕ) (x : Q) (P : Place k T.KK) : …
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \to \mathbf{N2} . \mathsf{ML1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem onePuncture_ML1_of_inertiaAtGoodPlace :
+    OncePuncturedFamilyOpenImage → SurfaceActionLimitTower.ML1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["GoodReduction.Existence"]
+    m2["OpenImageExample"]
+    m3["Assembly.Existence"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[GoodReduction.Defs](Defs.lean) · [GoodReduction.Existence](Existence.lean) · [OpenImageFamilies.OpenImageExample](../../OpenImageFamilies/OpenImageExample.lean) · [Assembly.Existence](../Assembly/Existence.lean)
 
 ## Files here
 
@@ -64,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 7 | [GoodReduction/Existence](Existence.lean) → [Assembly/Existence](../Assembly/Existence.lean) |
 | GenusOneOnePuncture | 6 | [GoodReduction/InertiaAtGoodPlace](InertiaAtGoodPlace.lean) → [LineFamily/SmallDisplacement](../../GenusOneOnePuncture/LineFamily/SmallDisplacement.lean) |
 | MarkedGroups | 5 | [GoodReduction/PuncturedCurveTower](PuncturedCurveTower.lean) → [AffineCurveTowers/PuncturedCurveTower](../../../MarkedGroups/AffineCurveTowers/PuncturedCurveTower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AbelianVarieties
 
 [Noise/Main](Main.lean) → [Shtukas/Main](../Main.lean) → … 4 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L91) at line 91
+## Statement of `le_iff`
 
-~~~lean
-theorem elementFunctorNoiseTheory_holds [StateTheory] : ElementFunctorNoiseTheory :=
-~~~
+In this directory, [Noise.Basic](Basic.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L457) at line 457
+- $( a : \mathsf{Def} \thinspace A )$
 
-~~~lean
-theorem mem_ball {Y : ∀ i, (S i).Boxes R M} : x ∈ φ.ball Y τ ↔
-~~~
+- $( b : \mathsf{Def} \thinspace B )$
+
+The conclusion is
+
+$$
+A \le B \leftrightarrow \mathsf{excess} \thinspace A \thinspace B \le 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_iff
+    (a : Def A)
+    (b : Def B) :
+    A ≤ B ↔ excess A B ≤ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Noise.Defs"]
+    m1["Basic"]
+    m2["AdicSize"]
+    m3["State.Defs"]
+    m4["Balls"]
+    m5["IntegralMaps"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Noise.Defs](Defs.lean) · [Noise.Basic](Basic.lean) · [Basic.AdicSize](../Basic/AdicSize.lean) · [State.Defs](../State/Defs.lean) · [Noise.Balls](Balls.lean) · [Noise.IntegralMaps](IntegralMaps.lean)
 
 ## Files here
 
@@ -63,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Abelian | 4 | [Noise/IntegralMaps](IntegralMaps.lean) → [CanonicalLifts/Main](../Abelian/Order/CanonicalLifts/Main.lean) |
 | LangTheorem | 4 | [Noise/Defs](Defs.lean) → [LangTheorem/Defs](../LangTheorem/Defs.lean) |
 | Gluing | 3 | [Noise/IntegralMaps](IntegralMaps.lean) → [Gluing/Entries](../Gluing/Entries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

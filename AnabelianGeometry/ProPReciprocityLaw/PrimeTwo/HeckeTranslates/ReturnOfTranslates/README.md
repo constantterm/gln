@@ -16,17 +16,49 @@ One exit from this directory is [Rotations](Rotations.lean), imported by [PrimeT
 
 [ReturnOfTranslates/Rotations](Rotations.lean) → [HeckeTranslates/ReturnOfTranslates](../ReturnOfTranslates.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Rotations.lean](Rotations.lean#L96) at line 96
+## Statement of `rosati_mul_eq_one`
 
-~~~lean
-theorem exists_plane_eq_pow {m : ℕ} (hm : 0 < m) : ∃ c s : ℤ, c % 5 = 3 ∧ s % 5 = 4 ∧ c ^ 2 + s ^ 2 = 25 ^ m ∧
-~~~
+In this directory, [ReturnOfTranslates.TransportOnOddTorsion](TransportOnOddTorsion.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TransportOnOddTorsion.lean](TransportOnOddTorsion.lean#L147) at line 147
+- $( h : \mathbf{N1} \thinspace \Gamma \thinspace 1 )$
 
-~~~lean
-theorem exists_transport (law : MumfordIsogenyFormula₂) (nearest : LabelsAreNearest ι) {X' Γ} (hg : 0 < g)
-~~~
+Here $\mathbf{N1}$ denotes `IsOddSymplectic`.
+
+The conclusion is
+
+$$
+\mathsf{rosati} \thinspace \Gamma \cdot \Gamma = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rosati_mul_eq_one
+    (h : IsOddSymplectic Γ 1) :
+    rosati Γ * Γ = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ThetaRecurrence<br/>Statements"]
+    m1["TransportOnOddTorsion"]
+    m2["Recursion"]
+    m3["Statements"]
+    m4["ReturnOfTranslates"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[HeckeTranslates.ThetaRecurrenceStatements](../ThetaRecurrenceStatements.lean) · [ReturnOfTranslates.TransportOnOddTorsion](TransportOnOddTorsion.lean) · [TaylorSeries.Recursion](../../../../../AbelianVarieties/MumfordTate/TateForms/Analysis/TaylorSeries/Recursion.lean) · [ThetaFormalGroup.Statements](../../ThetaFormalGroup/Statements.lean) · [HeckeTranslates.ReturnOfTranslates](../ReturnOfTranslates.lean)
 
 ## Files here
 
@@ -54,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ReturnOfTranslates.lean | 2 | [ReturnOfTranslates/Rotations](Rotations.lean) → [HeckeTranslates/ReturnOfTranslates](../ReturnOfTranslates.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

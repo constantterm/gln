@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [Slices/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `Umat_apply_diag`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.Sv.xSup_holds : ArtinGalois.AutomorphicHeckeAnalysis.Sv.SliceSupportBoundOfUnimodular := fun _ _ => ArtinGaloisProofs.SliceMinorEstimates.sllSup
-~~~
+In this directory, [Slices.MinimalSlice](MinimalSlice.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Decay.lean](Decay.lean#L11) at line 11
+- $( i : \mathsf{Fin} \thinspace N )$
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.SD.xDom_holds : ArtinGalois.AutomorphicHeckeAnalysis.SD.DifferentiationUnderIntegralClaim := by
-~~~
+The conclusion is
+
+$$
+\mathsf{SliceUnipotent} \thinspace c \thinspace b \thinspace i \thinspace i = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Umat_apply_diag
+    (i : Fin N) :
+    SliceUnipotent c b i i = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DeterminantBound"]
+    m1["MinimalSlice"]
+    m2["Statement"]
+    m3["AdelicConjugation"]
+    m4["AdelicTopology"]
+    m5["InfinitePlacesProduct"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Slices.DeterminantBound](DeterminantBound.lean) · [Slices.MinimalSlice](MinimalSlice.lean) · [Slices.Statement](Statement.lean) · [Slices.AdelicConjugation](AdelicConjugation.lean) · [Volumes.AdelicTopology](../../Statements/Volumes/AdelicTopology.lean) · [SliceIntegrand.InfinitePlacesProduct](../../TraceFormula/SliceIntegrand/InfinitePlacesProduct.lean)
 
 ## Files here
 
@@ -80,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Statements | 2 | [Slices/DecayReduction](DecayReduction.lean) → [Volumes/AdelicTopology](../../Statements/Volumes/AdelicTopology.lean) |
 | Adeles | 1 | [Slices/SupportBox](SupportBox.lean) → [IntegrandMajorant/FiniteBound](../../Adeles/IntegrandMajorant/FiniteBound.lean) |
 | PeterssonPositivity | 1 | [Slices/LevelOne](LevelOne.lean) → [PeterssonPositivity/IntegralPart](../PeterssonPositivity/IntegralPart.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

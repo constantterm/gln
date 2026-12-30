@@ -16,17 +16,50 @@ One exit from this directory is [Carry](Carry.lean), imported by [Vojta/Cover/Je
 
 [WittJets/Carry](Carry.lean) → [Cover/JetSpans](../../NumberFields/Vojta/Cover/JetSpans.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Carry.lean](Carry.lean#L245) at line 245
+## Statement of `mem_wittSubring`
 
-~~~lean
-theorem carry_mem (A : Subring S) (j : ℕ) (ha : ∀ l < j, a.coeff l ∈ A) (hb : ∀ l < j, b.coeff l ∈ A) :
-~~~
+In this directory, [WittJets.Carry](Carry.lean#L96) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Truncation.lean](Truncation.lean#L164) at line 164
+- $\lbrace A : \mathsf{Subring} \thinspace S \rbrace$
 
-~~~lean
-theorem pow_truncate [CharP S p] (h : a.coeff 0 = 1) :
-~~~
+- $\lbrace w : \mathsf{WittVector} \thinspace p \thinspace S \rbrace$
+
+The conclusion is
+
+$$
+w \in \mathsf{WittSubring}_{2} \thinspace A \leftrightarrow \forall j , w . \mathsf{coeff} \thinspace j \in A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_wittSubring
+    {A : Subring S}
+    {w : WittVector p S} :
+    w ∈ WittSubring₂ A ↔ ∀ j, w.coeff j ∈ A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeightFiltration"]
+    m1["Carry"]
+    m2["Evaluation"]
+    m3["Truncation"]
+    m4["JetSpans"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[WittJets.WeightFiltration](WeightFiltration.lean) · [WittJets.Carry](Carry.lean) · [WittJets.Evaluation](Evaluation.lean) · [WittJets.Truncation](Truncation.lean) · [Cover.JetSpans](../../NumberFields/Vojta/Cover/JetSpans.lean)
 
 ## Subdirectories
 
@@ -73,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | NumberFields | 29 | [WittJets/Carry](Carry.lean) → [Cover/JetSpans](../../NumberFields/Vojta/Cover/JetSpans.lean) |
 | Foundations | 6 | [WittJets/Evaluation](Evaluation.lean) → [WittPolynomials/Defs](../../Foundations/WittJets/WittPolynomials/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

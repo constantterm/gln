@@ -16,17 +16,59 @@ One exit from this directory is [BorelIntegration](BorelIntegration.lean), impor
 
 [TateIntegrals/BorelIntegration](BorelIntegration.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BorelIntegration.lean](BorelIntegration.lean#L36) at line 36
+## Statement of `sh_fin`
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → NumberFieldPlaces.St_q3 → SatakeUniqueness.SatakeParametersUnique₂ → AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → AdelicAnalysis.St_psi → AdelicAnalysis.St_cu…
-~~~
+In this directory, [TateIntegrals.ShellSummability](ShellSummability.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CharacterOrthogonality.lean](CharacterOrthogonality.lean#L25) at line 25
+- $( B : \mathbf{N1} \thinspace k )$
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → NumberFieldPlaces.St_q3 → SatakeUniqueness.SatakeParametersUnique₂ → AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → AdelicAnalysis.St_psi → AdelicAnalysis.St_cu…
-~~~
+- $( \mathsf{lcF} : \mathbf{N2} . \mathbf{N3} )$
+
+- $( \mu : \mathsf{Measure} \thinspace ( v . \mathsf{adicCompletion} \thinspace k ) )$
+
+- $[ \mu . \mathbf{N4} ]$
+
+- $( e : \mathbb{Z} )$
+
+Here $\mathbf{N1}$ denotes `AdeleComponentProperties`, $\mathbf{N2}$ denotes `GodementJacquet`, $\mathbf{N3}$ denotes `AdicCompletionProperMeasure`, $\mathbf{N4}$ denotes `IsAddHaarMeasure`.
+
+The conclusion is
+
+$$
+\mu \thinspace ( \mathsf{ValuationShell} \thinspace v \thinspace e ) \lt \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sh_fin
+    (B : AdeleComponentProperties k)
+    (lcF : GodementJacquet.AdicCompletionProperMeasure)
+    (μ : Measure (v.adicCompletion k))
+    [μ.IsAddHaarMeasure]
+    (e : ℤ) :
+    μ (ValuationShell v e) < ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ShellSum"]
+    m1["ShellSummability"]
+    m2["Statement"]
+    m3["DiagonalIntegral"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[TateIntegrals.ShellSum](ShellSum.lean) · [TateIntegrals.ShellSummability](ShellSummability.lean) · [SatakeUniqueness.Statement](../../../SatakeUniqueness/Statement.lean) · [TateIntegrals.DiagonalIntegral](DiagonalIntegral.lean)
 
 ## Files here
 
@@ -63,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryPlace | 5 | [TateIntegrals/BorelIntegration](BorelIntegration.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | LocalIntertwining | 2 | [TateIntegrals/ShellSum](ShellSum.lean) → [Operator/BallIntegral](../../LocalIntertwining/Operator/BallIntegral.lean) |
 | GammaMultiplicativity | 1 | [TateIntegrals/ShellSum](ShellSum.lean) → [GaussSums/UniqueShell](../../GammaMultiplicativity/GaussSums/UniqueShell.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

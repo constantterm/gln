@@ -16,17 +16,45 @@ One exit from this directory is [ShapiroAboveP](ShapiroAboveP.lean), imported by
 
 [Induction/ShapiroAboveP](ShapiroAboveP.lean) → [Galois/Induction](../../Families/Galois/Induction.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ShapiroAboveP.lean](ShapiroAboveP.lean#L214) at line 214
+## Statement of `mul_inc`
 
-~~~lean
-theorem exists_model (hS : IsStable K S) (hZ : IsStable K Z) (hu : UnramOutside K L S) {z} (hz : z ∈ Z) {Δ : (κ → 𝔾 p) → A}
-~~~
+In this directory, [Induction.Shapiro](Shapiro.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalBases.lean](LocalBases.lean#L86) at line 86
+- $( x \thinspace l )$
 
-~~~lean
-theorem exists_free [IsLocalRing R] [Nonempty ι] (hρ : ρ.Cont A) (hd : IsLocDet A ρ d) (hg : IsUnit (ρ g () () - 1))
-~~~
+The conclusion is
+
+$$
+W \thinspace ( x \cdot C . \mathsf{inc} \thinspace l ) \thinspace i \thinspace C . o = W \thinspace x \thinspace i \thinspace C . o \cdot r \thinspace l \thinspace ( ) \thinspace ( )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mul_inc
+    (x l) :
+    W (x * C.inc l) i C.o = W x i C.o * r l () ()
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Presentations"]
+    m1["Induction.Shapiro"]
+    m2["Selmer.Shapiro"]
+    m3["ShapiroAboveP"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Representations.Presentations](../../../SelmerGroups/Representations/Presentations.lean) · [Induction.Shapiro](Shapiro.lean) · [Selmer.Shapiro](../../../SelmerGroups/Selmer/Shapiro.lean) · [Induction.ShapiroAboveP](ShapiroAboveP.lean)
 
 ## Files here
 
@@ -56,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllFieldsProofs | 1 | [Induction/LocalBases](LocalBases.lean) → [ContinuationAlongCurve/HalvesAtPoint](../../../../AllFieldsProofs/RankOne/ContinuationAlongCurve/HalvesAtPoint.lean) |
 | Families | 1 | [Induction/ShapiroAboveP](ShapiroAboveP.lean) → [Galois/Induction](../../Families/Galois/Induction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

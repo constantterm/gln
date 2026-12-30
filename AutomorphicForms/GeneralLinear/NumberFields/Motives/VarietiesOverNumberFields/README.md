@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/RootN
 
 [VarietiesOverNumberFields/Main](Main.lean) → [RootNumber/CohomologySignTheorem](../../LFunctions/RootNumber/CohomologySignTheorem.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `pt_l`
 
-~~~lean
-theorem joinVarietiesOver_given (H : FormsAsCovers.Summit.Tempered.KnownAtInfinity → FormsAsCovers.Statement.Gaussian ∧ FormsAsCovers.Statement.Rational) : JoinVarietiesOver K :=
-~~~
+In this directory, [VarietiesOverNumberFields.RestrictionAlgebra](RestrictionAlgebra.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L8) at line 8
+- $( x : \iota \to B )$
 
-~~~lean
-def pointsOver {ι : Type} (S : Set (MvPolynomial ι (𝓞 K))) (E : Type) [Field E] : Set ((𝓞 K →+* E) × Projectivization E (ι → E)) := {x | ∀ f ∈ S, eval₂ x.1 x.2.rep f = 0}
-~~~
+- $( t \thinspace i )$
+
+The conclusion is
+
+$$
+\mathsf{pt} \thinspace e \thinspace x \thinspace t \thinspace ( e \thinspace ( . \mathsf{inl} \thinspace i ) ) = x \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pt_l
+    (x : ι → B)
+    (t i) :
+    pt e x t (e (.inl i)) = x i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RestrictionAlgebra"]
+    m1["RestrictionSmoothness"]
+    m2["PointCount"]
+    m3["IdempotentPart"]
+    m4["RestrictionOfScalars"]
+    m0 --> m1
+    m0 --> m2
+    m2 --> m3
+    m1 --> m4
+```
+
+[VarietiesOverNumberFields.RestrictionAlgebra](RestrictionAlgebra.lean) · [VarietiesOverNumberFields.RestrictionSmoothness](RestrictionSmoothness.lean) · [VarietiesAutomorphy.PointCount](../VarietiesAutomorphy/PointCount.lean) · [VarietiesAutomorphy.IdempotentPart](../VarietiesAutomorphy/IdempotentPart.lean) · [VarietiesOverNumberFields.RestrictionOfScalars](RestrictionOfScalars.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | VarietiesAutomorphy | 5 | [VarietiesOverNumberFields/RestrictionOfScalars](RestrictionOfScalars.lean) → [VarietiesAutomorphy/Integrality](../VarietiesAutomorphy/Integrality.lean) |
 | LFunctions | 3 | [VarietiesOverNumberFields/Main](Main.lean) → [RootNumber/CohomologySignTheorem](../../LFunctions/RootNumber/CohomologySignTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

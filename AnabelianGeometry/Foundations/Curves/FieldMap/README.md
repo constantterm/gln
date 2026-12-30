@@ -16,17 +16,58 @@ One exit from this directory is [ValuesAtPlaces](ValuesAtPlaces.lean), imported 
 
 [FieldMap/ValuesAtPlaces](ValuesAtPlaces.lean) → [ModelDescent/RationalPoint](../ModelDescent/RationalPoint.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ValuesAtPlaces.lean](ValuesAtPlaces.lean#L93) at line 93
+## Statement of `fontaineMazurCompatibleSystem₂_const`
 
-~~~lean
-theorem fontaineMazurCompatibleSystem₂_interp [IsAlgClosed k] (hF : IsFunField k F) (S : Finset (HPlace k F))
-~~~
+In this directory, [FieldMap.ValuesAtPlaces](ValuesAtPlaces.lean#L81) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L94) at line 94
+- $[ \mathsf{IsAlgClosed} \thinspace k ]$
 
-~~~lean
-theorem ringIsoInducesPlaceMap_of_fieldMapInputs {l : ℕ} (Lv : FieldMapInputs l k L k' L') (be : HPlace k L ≃ HPlace k' L') (I : FieldMapData l be) :
-~~~
+- $( \mathsf{hF} : \mathsf{IsFunField} \thinspace k \thinspace F )$
+
+- $\lbrace x : F \rbrace$
+
+- $( \mathsf{hx} : \mathsf{IsDivOf} \thinspace k \thinspace F \thinspace x \thinspace 0 )$
+
+The conclusion is
+
+$$
+\exists c : k , x = \mathsf{algebraMap} \thinspace k \thinspace F \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fontaineMazurCompatibleSystem₂_const
+    [IsAlgClosed k]
+    (hF : IsFunField k F)
+    {x : F}
+    (hx : IsDivOf k F x 0) :
+    ∃ c : k, x = algebraMap k F c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DegreeZeroClasses"]
+    m1["ValuesAtPlaces"]
+    m2["PoleDegree"]
+    m3["ValuesAtPlace"]
+    m4["CorrespondingPairs"]
+    m5["RationalPoint"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[DivisorClasses.DegreeZeroClasses](../../FinitenessOfRationalPoints/DivisorClasses/DegreeZeroClasses.lean) · [FieldMap.ValuesAtPlaces](ValuesAtPlaces.lean) · [RiemannRoch.PoleDegree](../Curves/RiemannRoch/PoleDegree.lean) · [HyperellipticReduction.ValuesAtPlace](../Curves/HyperellipticReduction/ValuesAtPlace.lean) · [FieldMap.CorrespondingPairs](CorrespondingPairs.lean) · [ModelDescent.RationalPoint](../ModelDescent/RationalPoint.lean)
 
 ## Files here
 
@@ -70,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MovingPoints | 2 | [FieldMap/ValuesAtPlaces](ValuesAtPlaces.lean) → [MovingPoints/Valuations](../MovingPoints/Valuations.lean) |
 | AbelianVarieties | 1 | [FieldMap/ValuesAtPlaces](ValuesAtPlaces.lean) → [ThetaZeroFiniteness/Lemmas](../../AbelianVarieties/ThetaZeroFiniteness/Lemmas.lean) |
 | ChebotarevDegree | 1 | [FieldMap/ValuesAtPlaces](ValuesAtPlaces.lean) → [ChebotarevDegree/FibreBound](../ChebotarevDegree/FibreBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

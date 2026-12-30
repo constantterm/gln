@@ -16,17 +16,47 @@ One exit from this directory is [TraceCompatibility](TraceCompatibility.lean), i
 
 [StandardCharacter/TraceCompatibility](TraceCompatibility.lean) → [ConductorBounds/StepBound](../../../SolubleLayers/AutomorphicForms/ConductorBounds/StepBound.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TraceCompatibility.lean](TraceCompatibility.lean#L6) at line 6
+## Statement of `infiniteTrace_add`
 
-~~~lean
-theorem ArtinGalois.StandardCharacterTrace.stdTr_holds : ArtinGalois.StandardCharacterTrace.StdTr := by
-~~~
+In this directory, [StandardCharacter.Trace](Trace.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TateCharacter.lean](TateCharacter.lean#L70) at line 70
+- $( x \thinspace y : \mathbf{N1} \thinspace F )$
 
-~~~lean
-theorem ArtinGalois.F3G.psiW_holds : ArtinGalois.F3G.ExistsGlobalAddCharAtPlace := by
-~~~
+Here $\mathbf{N1}$ denotes `ArchimedeanCompletionProduct`.
+
+The conclusion is
+
+$$
+\mathsf{trI} \thinspace ( x + y ) = \mathsf{trI} \thinspace x + \mathsf{trI} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem infiniteTrace_add
+    (x y : ArchimedeanCompletionProduct F) :
+    trI (x + y) = trI x + trI y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdeleRing"]
+    m1["Trace"]
+    m2["AdditiveCharacter"]
+    m3["TateCharacter"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[FlathNumberField.AdeleRing](../../../../Functoriality/SmallRank/AutomorphicForms/FlathNumberField/AdeleRing.lean) · [StandardCharacter.Trace](Trace.lean) · [WeilRepresentation.AdditiveCharacter](../../../../Functoriality/SmallRank/HarmonicAnalysis/WeilRepresentation/AdditiveCharacter.lean) · [StandardCharacter.TateCharacter](TateCharacter.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 4 | [StandardCharacter/TraceCompatibility](TraceCompatibility.lean) → [ConductorBounds/StepBound](../../../SolubleLayers/AutomorphicForms/ConductorBounds/StepBound.lean) |
 | Assembly | 1 | [StandardCharacter/TraceCompatibility](TraceCompatibility.lean) → [InductionBaseChange/Main](../../Assembly/InductionBaseChange/Main.lean) |
 | HeckeAlgebras | 1 | [StandardCharacter/TateCharacter](TateCharacter.lean) → [SelectedVectors/GenericComponents](../../HeckeAlgebras/SelectedVectors/GenericComponents.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [SurfaceGroupActi
 
 [NonarchimedeanAnalysis/Main](Main.lean) → [SmoothFibreTowers/Main](../SmoothFibreTowers/Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L57) at line 57
+## Statement of `exists_aeval_eq_of_mem_adjoin`
 
-~~~lean
-theorem a_member : LineThroughOneTExample ∧ ¬ ForAllFunctionFieldCharts fun _ _ _ _ _ _ _ _ _ _ => False := by
-~~~
+In this directory, [NonarchimedeanAnalysis.PrimitiveElement](PrimitiveElement.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Places.lean](Places.lean#L141) at line 141
+- $( a : \mathsf{Algebra} . \mathsf{adjoin} \thinspace k \thinspace \lbrace t \rbrace )$
 
-~~~lean
-theorem valuesAtPlaces_holds : ValuesAtPlaces := by
-~~~
+The conclusion is
+
+$$
+\exists p : k [ X ] , \mathsf{aeval} \thinspace t \thinspace p = a . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_aeval_eq_of_mem_adjoin
+    (a : Algebra.adjoin k {t}) :
+    ∃ p : k[X], aeval t p = a.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ValuesAtPlace"]
+    m1["PrimitiveElement"]
+    m2["Nonarchimedean<br/>Analysis.Main"]
+    m3["SmoothFibreTowers.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[NonarchimedeanAnalysis.ValuesAtPlace](ValuesAtPlace.lean) · [NonarchimedeanAnalysis.PrimitiveElement](PrimitiveElement.lean) · [NonarchimedeanAnalysis.Main](Main.lean) · [SmoothFibreTowers.Main](../SmoothFibreTowers/Main.lean)
 
 ## Files here
 
@@ -99,5 +127,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SmoothFibreTowers | 4 | [NonarchimedeanAnalysis/Main](Main.lean) → [SmoothFibreTowers/Main](../SmoothFibreTowers/Main.lean) |
 | AbsoluteProP | 3 | [NonarchimedeanAnalysis/ConjugateOnInvariants](ConjugateOnInvariants.lean) → [Families/ResidueAutomorphismLift](../../AbsoluteProP/Families/ResidueAutomorphismLift.lean) |
 | LimitTower | 3 | [NonarchimedeanAnalysis/Limits](Limits.lean) → [LimitTower/BoundedFunctions](../LimitTower/BoundedFunctions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

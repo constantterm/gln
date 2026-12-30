@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Poles/Integralit
 
 [Jumps/Main](Main.lean) → [Integrality/Main](../Integrality/Main.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L53) at line 53
+## Statement of `IsDegree.nonneg`
 
-~~~lean
-theorem SecondJumpProperty.exists_den [CommMonoidWithZero A] [UniqueFactorizationMonoid A] [Nontrivial A] {O} {den : α → A} {deg : A → ℝ} (h : SecondJumpProperty v O den deg)
-~~~
+In this directory, [Jumps.CommonPoles](CommonPoles.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Heights.lean](Heights.lean#L88) at line 88
+- $( d : \mathsf{IsDegree} \thinspace \mathsf{deg} )$
 
-~~~lean
-theorem FirstJumpProperty.exists_ordinary {ht : α → ℝ} (h : FirstJumpProperty v ht) : ∃ O, Ordinary v ht O := by
-~~~
+- $( h : a \ne 0 )$
+
+The conclusion is
+
+$$
+0 \le \mathsf{deg} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsDegree.nonneg
+    (d : IsDegree deg)
+    (h : a ≠ 0) :
+    0 ≤ deg a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Heights"]
+    m1["CommonPoles"]
+    m2["Jumps.Main"]
+    m3["Integrality.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Jumps.Heights](Heights.lean) · [Jumps.CommonPoles](CommonPoles.lean) · [Jumps.Main](Main.lean) · [Integrality.Main](../Integrality/Main.lean)
 
 ## Files here
 
@@ -55,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenericPrime | 3 | [Jumps/Heights](Heights.lean) → [Arithmetic/ExceptionalPrimes](../../../GenericPrime/Arithmetic/ExceptionalPrimes.lean) |
 | FunctionFields.lean | 1 | [Jumps/Main](Main.lean) → [Poles/FunctionFields](../FunctionFields.lean) |
 | Integrality | 1 | [Jumps/Main](Main.lean) → [Integrality/Main](../Integrality/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

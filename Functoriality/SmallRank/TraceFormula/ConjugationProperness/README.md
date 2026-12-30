@@ -16,17 +16,46 @@ One exit from this directory is [MatrixAlgebras](MatrixAlgebras.lean), imported 
 
 [ConjugationProperness/MatrixAlgebras](MatrixAlgebras.lean) → [UnitaryGeometricSide/Properness](../UnitaryGeometricSide/Properness.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MatrixAlgebras.lean](MatrixAlgebras.lean#L34) at line 34
+## Statement of `isCompact_Kinf`
 
-~~~lean
-theorem matrix_centralizer_proper : MatrixCentralizerProper := by
-~~~
+In this directory, [ConjugationProperness.DefiniteCase](DefiniteCase.lean#L51) gives the following theorem. Section variables and instances remain in scope.
 
-From [Reduction.lean](Reduction.lean#L47) at line 47
+Here $\mathbf{N1}$ denotes `ArchimedeanUnitaryElements`.
 
-~~~lean
-theorem isDiscreteCocompactExtension_rationalEmbedding (hs : Continuous (star : FiniteAdelicAlgebra E 𝔅 → FiniteAdelicAlgebra E 𝔅)) (hd : ∀ i p, A.sg i p = 1) [LG (DivisionAlgebraAdelicUnits (archDataWi…
-~~~
+The conclusion is
+
+$$
+\mathsf{IsCompact} \thinspace ( \mathbf{N1} \thinspace A )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isCompact_Kinf :
+    IsCompact (ArchimedeanUnitaryElements A)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Reduction"]
+    m1["DefiniteCase"]
+    m2["CharacteristicPolynomial"]
+    m3["CoefficientContinuity"]
+    m4["ConditionalLift"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ConjugationProperness.Reduction](Reduction.lean) · [ConjugationProperness.DefiniteCase](DefiniteCase.lean) · [UnitaryGeometricSide.CharacteristicPolynomial](../UnitaryGeometricSide/CharacteristicPolynomial.lean) · [UnitaryGeometricSide.CoefficientContinuity](../UnitaryGeometricSide/CoefficientContinuity.lean) · [UnitaryBaseChange.ConditionalLift](../../Assembly/UnitaryBaseChange/ConditionalLift.lean)
 
 ## Files here
 
@@ -58,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [ConjugationProperness/DefiniteCase](DefiniteCase.lean) → [UnitaryBaseChange/ConditionalLift](../../Assembly/UnitaryBaseChange/ConditionalLift.lean) |
 | UnitaryTori | 2 | [ConjugationProperness/Reduction](Reduction.lean) → [UnitaryTori/CentraliserProperness](../UnitaryTori/CentraliserProperness.lean) |
 | UnitaryGeometricSide | 1 | [ConjugationProperness/MatrixAlgebras](MatrixAlgebras.lean) → [UnitaryGeometricSide/Properness](../UnitaryGeometricSide/Properness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

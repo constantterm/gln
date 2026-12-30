@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Results/Main](..
 
 [LanglandsGroupUniqueness/Main](Main.lean) → [Results/Main](../../Main.lean) → [Results/All](../../All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `pos_mul`
 
-~~~lean
-theorem uniqueness : Uniqueness := uniqueness_of s_split s_isogenous (s_maps s_quotient frobeniusClasses_criterion)
-~~~
+In this directory, [LanglandsGroupUniqueness.Splittings](Splittings.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CompactFactorIsogeny.lean](CompactFactorIsogeny.lean#L126) at line 126
+- $( y \thinspace z )$
 
-~~~lean
-theorem s_isogenous : St_isogenous := fun D D' l l' S S' => by
-~~~
+The conclusion is
+
+$$
+\mathsf{pos} \thinspace S \thinspace ( y \cdot z ) = \mathsf{pos} \thinspace S \thinspace y + \mathsf{pos} \thinspace S \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pos_mul
+    (y z) :
+    pos S (y * z) = pos S y + pos S z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OverRationals"]
+    m1["Splittings"]
+    m2["LanglandsParameters.Main"]
+    m3["LanglandsGroup<br/>Uniqueness.Main"]
+    m4["CompactFactorIsogeny"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[LanglandsGroupUniqueness.OverRationals](OverRationals.lean) · [LanglandsGroupUniqueness.Splittings](Splittings.lean) · [LanglandsParameters.Main](../../Clauses/AutomorphicForms/LanglandsParameters/Main.lean) · [LanglandsGroupUniqueness.Main](Main.lean) · [LanglandsGroupUniqueness.CompactFactorIsogeny](CompactFactorIsogeny.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [LanglandsGroupUniqueness/Main](Main.lean) → [Results/Main](../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,60 @@ One exit from this directory is [Part04](Part04.lean), imported by [GaloisRepres
 
 [ModTwoSections/Part04](Part04.lean) → [ConjugateTwist/Part02](../../GaloisRepresentations/ConjugateTwist/Part02.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part04.lean](Part04.lean#L17) at line 17
+## Statement of `cm_inv₂`
 
-~~~lean
-def CentralizesProjectionKernel {K : Type} [Field K] (e : TripodPairGroup K 2) : Prop := ∀ f ∈ (Tpi K 2).ker, e * f = f * e
-~~~
+In a related module on the import path, [ConjugateTwist.Part02](../../GaloisRepresentations/ConjugateTwist/Part02.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L17) at line 17
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-def InertPlacePairs (S : Set (ValuationSubring K)) (W W₀ : Subgroup (HE.GK K)) (ι₀ : HE.GK K) : Type :=
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $\lbrace a : \mathbf{N1} \thinspace K \thinspace 2 \rbrace$
+
+- $( \mathsf{ha} : \mathbf{N2} \thinspace a )$
+
+Here $\mathbf{N1}$ denotes `TripodPairGroup`, $\mathbf{N2}$ denotes `CentralizesProjectionKernel`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace a^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cm_inv₂
+    {K : Type}
+    [Field K]
+    {a : TripodPairGroup K 2}
+    (ha : CentralizesProjectionKernel a) :
+    CentralizesProjectionKernel a⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part04"]
+    m1["ConjugateTwist.Part02"]
+    m2["ModTwoSections.Part02"]
+    m3["TwoLetterWords"]
+    m4["FinitelyManySections"]
+    m5["Part01"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m5 --> m1
+```
+
+[ModTwoSections.Part04](Part04.lean) · [ConjugateTwist.Part02](../../GaloisRepresentations/ConjugateTwist/Part02.lean) · [ModTwoSections.Part02](Part02.lean) · [ModTwoSections.TwoLetterWords](TwoLetterWords.lean) · [PointsAtInertPlaces.FinitelyManySections](../PointsAtInertPlaces/FinitelyManySections.lean) · [ConjugateTwist.Part01](../../GaloisRepresentations/ConjugateTwist/Part01.lean)
 
 ## Files here
 
@@ -59,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FunctionFieldReconstruction | 1 | [ModTwoSections/Part02](Part02.lean) → [FunctionFieldReconstruction/FixedFieldStatements](../FunctionFieldReconstruction/FixedFieldStatements.lean) |
 | GaloisRepresentations | 1 | [ModTwoSections/Part04](Part04.lean) → [ConjugateTwist/Part02](../../GaloisRepresentations/ConjugateTwist/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

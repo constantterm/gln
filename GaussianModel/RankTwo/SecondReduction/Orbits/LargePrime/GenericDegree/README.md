@@ -16,17 +16,47 @@ One exit from this directory is [Farey](Farey.lean), imported by [SecondReductio
 
 [GenericDegree/Farey](Farey.lean) → [TwoPrimes/Leaves](../../../TwoPrimes/Leaves.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Farey.lean](Farey.lean#L103) at line 103
+## Statement of `exists_size_on`
 
-~~~lean
-theorem fareyBound (Y : Rules W) : FareyBound Y := by
-~~~
+In this directory, [GenericDegree.CongruentValues](CongruentValues.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Limit/Main.lean](Limit/Main.lean#L36) at line 36
+- $( g \thinspace e )$
 
-~~~lean
-theorem sharp_member (m : Member) (apart : Disjoint P.low.sites Y.sites) : P.Sharp (F.value Y.toRules · m) (1 - rk (S.member m)) (ht (S.line.emb (S.member m))) ∧
-~~~
+The conclusion is
+
+$$
+\exists c \ge 0 , \forall s \thinspace w : \mathsf{Leg} , ( \mathsf{Problem} . \mathsf{ofPoint} \thinspace g \thinspace s \thinspace w \thinspace e ) . \mathsf{Size} \thinspace ( ( s + w ) \cdot c )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_size_on
+    (g e) :
+    ∃ c ≥ 0, ∀ s w : Leg, (Problem.ofPoint g s w e).Size ((s + w) * c)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["CongruentValues"]
+    m2["ShortDirections"]
+    m3["MemberDirections"]
+    m4["Farey"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[GenericDegree.Defs](Defs.lean) · [GenericDegree.CongruentValues](CongruentValues.lean) · [GenericDegree.ShortDirections](ShortDirections.lean) · [Line.MemberDirections](../../../../Points/Line/MemberDirections.lean) · [GenericDegree.Farey](Farey.lean)
 
 ## Subdirectories
 
@@ -71,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | TwoPrimes | 2 | [GenericDegree/Farey](Farey.lean) → [TwoPrimes/Leaves](../../../TwoPrimes/Leaves.lean) |
 | Frames | 1 | [Limit/AbstractLeaf](Limit/AbstractLeaf.lean) → [Frames/TorsionDegree](../../../Frames/TorsionDegree.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

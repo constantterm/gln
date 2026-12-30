@@ -16,11 +16,52 @@ One exit from this directory is [ProfinitePowers](ProfinitePowers.lean), importe
 
 [ProfiniteIntegers/ProfinitePowers](ProfinitePowers.lean) → [RationalFunctionField/ClosureGaloisGroup](../../FieldTheory/RationalFunctionField/ClosureGaloisGroup.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ProfinitePowers.lean](ProfinitePowers.lean#L6) at line 6
+## Statement of `index_pos`
 
-~~~lean
-def ProfiniteInteger : Type :=
-~~~
+In a related module on the import path, [ProfinitePowers.Existence](../ProfinitePowers/Existence.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( N : \mathsf{Subgroup} \thinspace G )$
+
+- $( \mathsf{hN} : \mathsf{IsOpen} \thinspace ( N : \mathsf{Set} \thinspace G ) )$
+
+The conclusion is
+
+$$
+0 \lt N . \mathsf{index}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem index_pos
+    (N : Subgroup G)
+    (hN : IsOpen (N : Set G)) :
+    0 < N.index
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProfinitePowers"]
+    m1["Existence"]
+    m2["ClosureGaloisGroup"]
+    m3["Defs"]
+    m4["ProfiniteFrobenius"]
+    m5["Main"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+    m0 --> m4
+    m1 --> m5
+```
+
+[ProfiniteIntegers.ProfinitePowers](ProfinitePowers.lean) · [ProfinitePowers.Existence](../ProfinitePowers/Existence.lean) · [RationalFunctionField.ClosureGaloisGroup](../../FieldTheory/RationalFunctionField/ClosureGaloisGroup.lean) · [ClosedRelations.Defs](../ClosedRelations/Defs.lean) · [ConstantFieldDegree.ProfiniteFrobenius](../../FieldTheory/ConstantFieldDegree/ProfiniteFrobenius.lean) · [SamePlace.Main](../../Valuations/SamePlace/Main.lean)
 
 ## Files here
 
@@ -41,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedRelations | 1 | [ProfiniteIntegers/ProfinitePowers](ProfinitePowers.lean) → [ClosedRelations/Defs](../ClosedRelations/Defs.lean) |
 | GaloisCohomology | 1 | [ProfiniteIntegers/ProfinitePowers](ProfinitePowers.lean) → [KummerTransfer/ProfiniteIntegerResidues](../../GaloisCohomology/KummerTransfer/ProfiniteIntegerResidues.lean) |
 | Valuations | 1 | [ProfiniteIntegers/ProfinitePowers](ProfinitePowers.lean) → [InertiaDichotomy/Degree](../../Valuations/InertiaDichotomy/Degree.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

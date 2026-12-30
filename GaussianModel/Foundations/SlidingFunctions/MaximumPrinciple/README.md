@@ -16,17 +16,47 @@ One exit from this directory is [Defs](Defs.lean), imported by [SlidingFunctions
 
 [MaximumPrinciple/Defs](Defs.lean) → [Recurrence/Main](../Recurrence/Main.lean) → … 4 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L11) at line 11
+## Statement of `moved_inv`
 
-~~~lean
-class Maximum (B : Frame M) : Prop where
-~~~
+In this directory, [MaximumPrinciple.GateDisplacement](GateDisplacement.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L15) at line 15
+- $( \tau \thinspace Y )$
 
-~~~lean
-theorem Tower.everyPrime [Space T c M] : EveryPrime T c M := Max.everyPrime T c B
-~~~
+The conclusion is
+
+$$
+\mathsf{moved} \thinspace v \thinspace a \thinspace \tau^{-1} \thinspace Y = \mathsf{moved} \thinspace v \thinspace a \thinspace \tau \thinspace Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem moved_inv
+    (τ Y) :
+    moved v a τ⁻¹ Y = moved v a τ Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["GateDisplacement"]
+    m2["Basic"]
+    m3["Styles"]
+    m4["Shifts"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Ramps.Main](../../Motives/Ramps/Main.lean) · [MaximumPrinciple.GateDisplacement](GateDisplacement.lean) · [Averages.Basic](../Averages/Basic.lean) · [Digits.Styles](../Digits/Styles.lean) · [MaximumPrinciple.Shifts](Shifts.lean)
 
 ## Files here
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Packets | 1 | [MaximumPrinciple/Defs](Defs.lean) → [Packets/Traces](../Packets/Traces.lean) |
 | Purity | 1 | [MaximumPrinciple/Defs](Defs.lean) → [Purity/Cancellation](../Purity/Cancellation.lean) |
 | Recurrence | 1 | [MaximumPrinciple/Defs](Defs.lean) → [Recurrence/Main](../Recurrence/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

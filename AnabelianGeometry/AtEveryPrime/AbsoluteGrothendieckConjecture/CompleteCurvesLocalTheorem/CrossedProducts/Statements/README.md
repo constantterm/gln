@@ -16,17 +16,46 @@ One exit from this directory is [TowerDefs](TowerDefs.lean), imported by [Crosse
 
 [Statements/TowerDefs](TowerDefs.lean) → [Towers/TowerExistence](../Towers/TowerExistence.lean) → … 8 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [TowerDefs.lean](TowerDefs.lean#L15) at line 15
+## Statement of `levelSubgroup_add_le₂_atEveryPrime`
 
-~~~lean
-structure ScAtEveryPrime {X : CtxAtEveryPrime p} (A : ArithAtEveryPrime X.toBaseAtEveryPrime) where
-~~~
+In a related module on the import path, [Stabilisers.CongruentCosets](../Stabilisers/CongruentCosets.lean#L57) gives the following theorem. Section variables and instances remain in scope.
 
-From [VisiblePoints.lean](VisiblePoints.lean#L12) at line 12
+The conclusion is
 
-~~~lean
-structure InAtEveryPrime : Prop where
-~~~
+$$
+\forall ( e \thinspace j : \mathbb{N} ) , \Phi . V \thinspace ( j + e ) \le \Phi . V \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem levelSubgroup_add_le₂_atEveryPrime :
+    ∀ (e j : ℕ), Φ.V (j + e) ≤ Φ.V j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AtEveryPrime.AbsoluteGrothendieckConjecture.Complete<br/>CurvesLocalTheorem.CrossedProducts.Statements.Tower"]
+    m1["CongruentCosets"]
+    m2["TowerDefs"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.Complete<br/>CurvesLocalTheorem.CrossedProducts.Statements.Tower"]
+    m4["FamilyExistence"]
+    m5["FormNormBound"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[Statements.Tower](Tower.lean) · [Stabilisers.CongruentCosets](../Stabilisers/CongruentCosets.lean) · [Statements.TowerDefs](TowerDefs.lean) · [Statements.Tower](../../../../../AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/CrossedProducts/Statements/Tower.lean) · [Steps.FamilyExistence](../Steps/FamilyExistence.lean) · [Stabilisers.FormNormBound](../Stabilisers/FormNormBound.lean)
 
 ## Files here
 
@@ -59,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Steps | 3 | [Statements/Tower](Tower.lean) → [Steps/FamilyExistence](../Steps/FamilyExistence.lean) |
 | Stabilisers | 2 | [Statements/Tower](Tower.lean) → [Stabilisers/FormNormBound](../Stabilisers/FormNormBound.lean) |
 | HomologyCharacter | 1 | [Statements/TowerDefs](TowerDefs.lean) → [LevelTower/Defs](../../../HomologyCharacter/ClosedSurfaceGroups/LevelTower/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

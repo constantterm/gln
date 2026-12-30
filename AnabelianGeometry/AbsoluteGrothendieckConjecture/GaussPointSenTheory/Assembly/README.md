@@ -16,11 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [GaussPointSenThe
 
 [Assembly/Main](Main.lean) → [LeafPullback/CocyclePullback](../LeafPullback/CocyclePullback.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L108) at line 108
+## Statement of `gaussPointTheoremOfLeafInput_of_gaussPointTheorem`
 
-~~~lean
-theorem gaussPointTheoremOfLeafInput_of_gaussPointTheorem (h : GaussPointTheorem) : GaussPointTheoremOfLeafInput := by
-~~~
+In this directory, [Assembly.Main](Main.lean#L108) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( h : \mathbf{N1} )$
+
+Here $\mathbf{N1}$ denotes `GaussPointTheorem`, $\mathbf{N2}$ denotes `GaussPointTheoremOfLeafInput`.
+
+The conclusion is
+
+$$
+\mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gaussPointTheoremOfLeafInput_of_gaussPointTheorem
+    (h : GaussPointTheorem) :
+    GaussPointTheoremOfLeafInput
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Assembly.Main"]
+    m2["LeafBundle.Main"]
+    m3["LatticeCase"]
+    m4["CocyclePullback"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Statements.Defs](../Statements/Defs.lean) · [Assembly.Main](Main.lean) · [LeafBundle.Main](../../SenModuleBundle/LeafBundle/Main.lean) · [LeafTheorem.LatticeCase](../../MultiplicativeFormalGroupLeaf/LeafTheorem/LatticeCase.lean) · [LeafPullback.CocyclePullback](../LeafPullback/CocyclePullback.lean)
 
 ## Files here
 
@@ -47,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LeafPullback | 1 | [Assembly/Main](Main.lean) → [LeafPullback/CocyclePullback](../LeafPullback/CocyclePullback.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

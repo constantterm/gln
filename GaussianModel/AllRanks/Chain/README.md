@@ -16,17 +16,45 @@ One exit from this directory is [Defs](Defs.lean), imported by [AllRanks/Defs/Sh
 
 [Chain/Defs](Defs.lean) → [Defs/Shtukas](../Defs/Shtukas.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L8) at line 8
+## Statement of `exists_int`
 
-~~~lean
-def Dwells {n : ℕ} (c : Chain n) (g : GL (Fin n) 𝔸) : Prop :=
-~~~
+In this directory, [Chain.AdelicBalls](AdelicBalls.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Fixed.lean](Fixed.lean#L110) at line 110
+- $( y : \mathsf{Zhat} )$
 
-~~~lean
-theorem isFixed_smul {g} (m : g ∈ linearGL n) : (g • c).IsFixed ↔ c.IsFixed := ⟨fun h => inv_smul_smul g c ▸ h.smul (inv_mem m), (·.smul m)⟩
-~~~
+The conclusion is
+
+$$
+\exists m : \mathbb{Z} , y . 1 - m \in \mathsf{multiples} \thinspace N . \mathsf{size}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_int
+    (y : Zhat) :
+    ∃ m : ℤ, y.1 - m ∈ multiples N.size
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["AdelicBalls"]
+    m2["Forms"]
+    m3["AdelicLatticeMatrix"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[TestFunctions.Defs](../TestFunctions/Defs.lean) · [Chain.AdelicBalls](AdelicBalls.lean) · [Chain.Forms](Forms.lean) · [Zeros.AdelicLatticeMatrix](../Zeros/AdelicLatticeMatrix.lean)
 
 ## Subdirectories
 
@@ -96,5 +124,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Chart | 5 | [Chain/SmoothedBall](SmoothedBall.lean) → [Chart/TestFunctions](../Chart/TestFunctions.lean) |
 | Limit | 5 | [Chain/Defs](Defs.lean) → [ToricClasses/Majorant](../Limit/ToricClasses/Majorant.lean) |
 | ModeratePlaces | 4 | [Chain/LatticeFlag](LatticeFlag.lean) → [ModeratePlaces/Exceptional](../ModeratePlaces/Exceptional.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

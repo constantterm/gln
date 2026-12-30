@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [AnabelianGeometr
 
 [EigenvalueCount/Main](Main.lean) → [PadicSection/Main](../Main.lean) → [Statement/Main](../../SectionConjecture/Statement/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L22) at line 22
+## Statement of `mem_of_mem_adjoin`
 
-~~~lean
-theorem countStep : CountStep := by
-~~~
+In this directory, [EigenvalueCount.Weierstrass](Weierstrass.lean#L70) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Discs.lean](Discs.lean#L194) at line 194
+- $( \mathsf{hO} : \forall a , \mathsf{algebraMap} \thinspace O \thinspace L \thinspace a \in v )$
 
-~~~lean
-theorem hasTwoDiscs (X : Curve p) : HasTwoDiscs X := by
-~~~
+- $( \mathsf{ht} : t \in v )$
+
+- $( \mathsf{hx} : x \in v )$
+
+The conclusion is
+
+$$
+\forall r \in \mathsf{adjoin} \thinspace O \thinspace \lbrace t , x \rbrace , r \in v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_of_mem_adjoin
+    (hO : ∀ a, algebraMap O L a ∈ v)
+    (ht : t ∈ v)
+    (hx : x ∈ v) :
+    ∀ r ∈ adjoin O {t, x}, r ∈ v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DiscDefs"]
+    m1["Weierstrass"]
+    m2["DiscRing"]
+    m3["Ultrametric"]
+    m4["Discs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[EigenvalueCount.DiscDefs](DiscDefs.lean) · [EigenvalueCount.Weierstrass](Weierstrass.lean) · [EigenvalueCount.DiscRing](DiscRing.lean) · [Basic.Ultrametric](../Basic/Ultrametric.lean) · [EigenvalueCount.Discs](Discs.lean)
 
 ## Files here
 
@@ -64,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [EigenvalueCount/Main](Main.lean) → [PadicSection/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

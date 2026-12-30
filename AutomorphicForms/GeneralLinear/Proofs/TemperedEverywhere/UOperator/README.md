@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [UOperator/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `uni_uni`
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → SatakeUniqueness.SatakeParametersUnique₂ → AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → AdelicAnalysis.St_psi → AdelicAnalysis.St_char → ReductionTheory.St_ma…
-~~~
+In this directory, [UOperator.CongruenceSubgroup](CongruenceSubgroup.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RayEigenvector.lean](RayEigenvector.lean#L16) at line 16
+- $\lbrace R : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem vec [AdeleTopologyProperties k] (B : AdeleComponentProperties k) (hc : St_cmp) (hpsi : St_psi) (hmat : ReductionTheory.St_mat) (co1 : St_co1) (co2 : St_co2) (f1 : ConverseTheoremPreliminaries.St…
-~~~
+- $[ \mathsf{CommRing} \thinspace R ]$
+
+- $\lbrace i : \mathbb{N} \rbrace$
+
+- $( b : \mathsf{Blk} \thinspace n \thinspace i \to R )$
+
+The conclusion is
+
+$$
+\mathsf{Uni} \thinspace ( \mathsf{uni} \thinspace b )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem uni_uni
+    {R : Type}
+    [CommRing R]
+    {i : ℕ}
+    (b : Blk n i → R) :
+    Uni (uni b)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Eigenvectors"]
+    m1["CongruenceSubgroup"]
+    m2["UnipotentConjugation"]
+    m3["Invariance"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[IwahoriVectors.Eigenvectors](../IwahoriVectors/Eigenvectors.lean) · [UOperator.CongruenceSubgroup](CongruenceSubgroup.lean) · [WhittakerFunctions.UnipotentConjugation](../../RecurrencesAndSeparation/WhittakerFunctions/UnipotentConjugation.lean) · [UOperator.Invariance](Invariance.lean)
 
 ## Files here
 
@@ -55,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 1 | [UOperator/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [GaloisRepresenta
 
 [FiniteGeneration/Main](Main.lean) → [Purity/MainTheorems](../../GaloisRepresentations/Purity/MainTheorems.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `LocalSystemEquidistribution.zFg_holds`
 
-~~~lean
-theorem LocalSystemEquidistribution.zFg_holds : PadicSections.G.FunctionFieldLanglands.LocalSystemEquidistribution.ZFg := by
-~~~
+In this directory, [FiniteGeneration.Main](Main.lean#L9) gives the following theorem. Section variables and instances remain in scope.
 
-From [Tower.lean](Tower.lean#L29) at line 29
+Here $\mathbf{N1}$ denotes `FunctionFieldLanglands`, $\mathbf{N2}$ denotes `LocalSystemEquidistribution`.
 
-~~~lean
-theorem tw {k L A : Type} [Field k] [Field L] [Algebra k L] [Field A] [Algebra L A] [IsAlgClosed k] [IsAlgClosed A] [Algebra.IsAlgebraic L A] (l p : ℕ) [hl : Fact l.Prime]
-~~~
+The conclusion is
+
+$$
+\mathsf{PadicSections} . G . \mathbf{N1} . \mathbf{N2} . \mathsf{ZFg}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem LocalSystemEquidistribution.zFg_holds :
+    PadicSections.G.FunctionFieldLanglands.LocalSystemEquidistribution.ZFg
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Tower"]
+    m1["FiniteGeneration.Main"]
+    m2["ConjugatePoints"]
+    m3["Part01"]
+    m4["MainTheorems"]
+    m5["FiniteDeterminant<br/>Twist.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FiniteGeneration.Tower](Tower.lean) · [FiniteGeneration.Main](Main.lean) · [FrobeniusPoints.ConjugatePoints](../../GaloisRepresentations/FrobeniusPoints/ConjugatePoints.lean) · [Specialization.Part01](../../Valuations/Specialization/Part01.lean) · [Purity.MainTheorems](../../GaloisRepresentations/Purity/MainTheorems.lean) · [FiniteDeterminantTwist.Main](../../GaloisRepresentations/FiniteDeterminantTwist/Main.lean)
 
 ## Files here
 
@@ -57,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GaloisRepresentations | 2 | [FiniteGeneration/Main](Main.lean) → [Purity/MainTheorems](../../GaloisRepresentations/Purity/MainTheorems.lean) |
 | Assembly | 1 | [FiniteGeneration/Main](Main.lean) → [UnramifiedCorrespondence/HigherDimensionalFromPushforward](../../Assembly/UnramifiedCorrespondence/HigherDimensionalFromPushforward.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

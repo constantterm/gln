@@ -16,17 +16,55 @@ One exit from this directory is [Defs](Defs.lean), imported by [DeterminantFacto
 
 [Logarithm/Defs](Defs.lean) → [IntegralLogarithm/ValueAtCharacter](../../../DeterminantFactorization/IntegralLogarithm/ValueAtCharacter.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L10) at line 10
+## Statement of `exists_isFrobeniusLog_atEveryPrime`
 
-~~~lean
-theorem exists_isFrobeniusLog_atEveryPrime (hp : 2 ≤ p) (c : padicIntMvPowerSeries p h) (hc : IsUnit c) : ∃ ν, isFrobeniusLog p c ν := by
-~~~
+In this directory, [Logarithm.Defs](Defs.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Values.lean](Values.lean#L10) at line 10
+- $( \mathsf{hp} : 2 \le p )$
 
-~~~lean
-theorem eval_frobeniusLog_eq_tsum_atEveryPrime (hp : 2 ≤ p) {c ν : padicIntMvPowerSeries p h} (h1 : isFrobeniusLog p c ν) (z : Fin h → ℂ_[p])
-~~~
+- $( c : \mathbf{N1} \thinspace p \thinspace h )$
+
+- $( \mathsf{hc} : \mathsf{IsUnit} \thinspace c )$
+
+Here $\mathbf{N1}$ denotes `padicIntMvPowerSeries`.
+
+The conclusion is
+
+$$
+\exists \nu , \mathsf{isFrobeniusLog} \thinspace p \thinspace c \thinspace \nu
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_isFrobeniusLog_atEveryPrime
+    (hp : 2 ≤ p)
+    (c : padicIntMvPowerSeries p h)
+    (hc : IsUnit c) :
+    ∃ ν, isFrobeniusLog p c ν
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>RankOneSenTheory.AbelRelation.Logarithm.Defs"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>RankOneSenTheory.AbelRelation.Logarithm.Defs"]
+    m2["ValueAtCharacter"]
+    m3["Values"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Logarithm.Defs](../../../../../AbsoluteGrothendieckConjecture/RankOneSenTheory/AbelRelation/Logarithm/Defs.lean) · [Logarithm.Defs](Defs.lean) · [IntegralLogarithm.ValueAtCharacter](../../../DeterminantFactorization/IntegralLogarithm/ValueAtCharacter.lean) · [Logarithm.Values](../../../../../AbsoluteGrothendieckConjecture/RankOneSenTheory/AbelRelation/Logarithm/Values.lean) · [IntegralLogarithm.Main](../../../DeterminantFactorization/IntegralLogarithm/Main.lean)
 
 ## Files here
 
@@ -52,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeterminantFactorization | 2 | [Logarithm/Defs](Defs.lean) → [IntegralLogarithm/ValueAtCharacter](../../../DeterminantFactorization/IntegralLogarithm/ValueAtCharacter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

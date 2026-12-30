@@ -16,17 +16,49 @@ One exit from this directory is [Defs](Defs.lean), imported by [RationalPoints/I
 
 [ProfileCalculus/Defs](Defs.lean) → [Isotropic/Defs](../Isotropic/Defs.lean) → … 3 modules … → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L174) at line 174
+## Statement of `exists_Γ`
 
-~~~lean
-theorem T_eq_pack (w : ℝ) : F.T w = pack F.Φ (F.σ.T F.n w) := Hom.map_pack _
-~~~
+In this directory, [ProfileCalculus.Defs](Defs.lean#L165) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Profile.lean](Profile.lean#L154) at line 154
+- $( A : L . \mathsf{Sub} \thinspace \iota )$
 
-~~~lean
-theorem tendsto_of {β : Type*} {l : Filter β} {φ : β → Z → ℝ} (h : ∀ i, Profile (φ i)) (k : Profile ψ)
-~~~
+The conclusion is
+
+$$
+\exists B , F . \mathsf{Off} \thinspace B \land \mathsf{Bdl} \thinspace B \land B \le A \land F . \Gamma \thinspace A = F . \mathsf{sec} \thinspace B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_Γ
+    (A : L.Sub ι) :
+    ∃ B, F.Off B ∧ Bdl B ∧ B ≤ A ∧ F.Γ A = F.sec B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Profile"]
+    m1["ProfileCalculus.Defs"]
+    m2["FactorExchange"]
+    m3["Main"]
+    m4["SlopeAdditivityPrice"]
+    m5["Isotropic.Defs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ProfileCalculus.Profile](Profile.lean) · [ProfileCalculus.Defs](Defs.lean) · [Defs.FactorExchange](../../Foundations/Defs/FactorExchange.lean) · [Fibres.Main](../../Foundations/Fibres/Main.lean) · [ProfileCalculus.SlopeAdditivityPrice](SlopeAdditivityPrice.lean) · [Isotropic.Defs](../Isotropic/Defs.lean)
 
 ## Files here
 
@@ -76,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SharpPoints | 2 | [ProfileCalculus/Defs](Defs.lean) → [SharpPoints/LimitField](../SharpPoints/LimitField.lean) |
 | SquareVolumes | 2 | [ProfileCalculus/Cutting](Cutting.lean) → [SquareVolumes/VanishingSections](../SquareVolumes/VanishingSections.lean) |
 | Curves | 1 | [ProfileCalculus/Defs](Defs.lean) → [Curves/Basic](../Curves/Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

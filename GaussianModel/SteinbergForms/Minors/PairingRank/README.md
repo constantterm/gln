@@ -16,17 +16,50 @@ One exit from this directory is [ClassCountBound](ClassCountBound.lean), importe
 
 [PairingRank/ClassCountBound](ClassCountBound.lean) → [Minors/Main](../Main.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ClassCountBound.lean](ClassCountBound.lean#L94) at line 94
+## Statement of `space_reindex`
 
-~~~lean
-theorem ObeysOver.flatRankLe (h : F.ObeysOver e (crossing c) (i.compPartialFieldEmb j)) (int : Integrable e) (ne : c ≠ 0) : Cyc.FlatRankLe j e r := by
-~~~
+In this directory, [PairingRank.PairingRankBound](PairingRankBound.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwoLegFlows.lean](TwoLegFlows.lean#L51) at line 51
+- $( Z : \mathsf{Sheaf} \thinspace \Omega \thinspace G \thinspace P \thinspace \iota )$
 
-~~~lean
-theorem exists_tower_emb (T : Legs.Tower N) {j : SitedFieldEmbedding T.k Ω} {ξ : Maass.PPoint N.field Ω} (h : HasGenericFarTranslates T.first.base j ξ) (t : Tendsto z 𝒰 (remote Z)) {w : ℕ → Z}
-~~~
+- $( e : \iota^{\prime} \simeq \iota )$
+
+The conclusion is
+
+$$
+( Z . \mathsf{reindex} \thinspace e ) . \mathsf{space} = Z . \mathsf{space}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem space_reindex
+    (Z : Sheaf Ω G P ι)
+    (e : ι' ≃ ι) :
+    (Z.reindex e).space = Z.space
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Product"]
+    m1["PairingRankBound"]
+    m2["TermBundle"]
+    m3["BundleTheory"]
+    m4["ClassCountBound"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Hull.Product](../../../MaassForms/Variety/Hull/Product.lean) · [PairingRank.PairingRankBound](PairingRankBound.lean) · [Cycles.TermBundle](../../Cycles/TermBundle.lean) · [Cycles.BundleTheory](../../Cycles/BundleTheory.lean) · [PairingRank.ClassCountBound](ClassCountBound.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 2 | [PairingRank/ClassCountBound](ClassCountBound.lean) → [Minors/Main](../Main.lean) |
 | Definite | 1 | [PairingRank/ClassCountBound](ClassCountBound.lean) → [Embeddings/LargerGroupEmbedding](../../Definite/WangSpecialCase/Embeddings/LargerGroupEmbedding.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

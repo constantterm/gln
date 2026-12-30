@@ -16,17 +16,42 @@ One exit from this directory is [IntegralScaling](IntegralScaling.lean), importe
 
 [Approximation/IntegralScaling](IntegralScaling.lean) → [Place/AbsoluteValue](../Place/AbsoluteValue.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [IntegralScaling.lean](IntegralScaling.lean#L25) at line 25
+## Statement of `exists_ne_zero_abs_le_exp`
 
-~~~lean
-theorem exists_integral_house_le (x : ι → K) :
-~~~
+In this directory, [Approximation.Covering](Covering.lean#L65) gives the following theorem. Section variables and instances remain in scope.
 
-From [Strong.lean](Strong.lean#L24) at line 24
+The conclusion is
 
-~~~lean
-theorem exists_ne_zero_abs_le_of_truncatedCount_le {f : Place K → ℝ}
-~~~
+$$
+\exists c : K , c \ne 0 \land \forall w , w . \mathsf{abs} \thinspace c \le \mathsf{exp} \thinspace ( r \thinspace w )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ne_zero_abs_le_exp :
+    ∃ c : K, c ≠ 0 ∧ ∀ w, w.abs c ≤ exp (r w)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Avoidance"]
+    m1["Covering"]
+    m2["Duality"]
+    m3["Strong"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Subspace.Avoidance](../../LinearAlgebra/Subspace/Avoidance.lean) · [Approximation.Covering](Covering.lean) · [Adelic.Duality](../Adelic/Duality.lean) · [Approximation.Strong](Strong.lean)
 
 ## Files here
 
@@ -60,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Place | 2 | [Approximation/IntegralScaling](IntegralScaling.lean) → [Place/AbsoluteValue](../Place/AbsoluteValue.lean) |
 | House | 1 | [Approximation/IntegralScaling](IntegralScaling.lean) → [House/BallSize](../House/BallSize.lean) |
 | Presentation | 1 | [Approximation/IntegralScaling](IntegralScaling.lean) → [Presentation/ShortPolynomial](../Presentation/ShortPolynomial.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

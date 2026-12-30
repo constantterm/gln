@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [InfiniteGeometri
 
 [TowerModule/Main](Main.lean) → [AffineAction/Main](../../Main.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L121) at line 121
+## Statement of `f_sur`
 
-~~~lean
-theorem existsTowerHomologyModule_of_rootTowerProperties (fr : AffineActionFrame) (tx : RootTowerProperties) : ExistsTowerHomologyModule := by
-~~~
+In this directory, [TowerModule.Pairing](Pairing.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClosureOfPowers.lean](ClosureOfPowers.lean#L6) at line 6
+- $( m : B . M )$
 
-~~~lean
-theorem unipotent_and_difference_mem_of_padic_power {p : ℕ} [Fact p.Prime] {Y : SurfaceActionWeightCriterion.ClosedProPSurfaceGroup p} {υ : Multiplicative ℤ_[p] →* MulAut Y.Q} (cυ : Continuous fun z : M…
-~~~
+The conclusion is
+
+$$
+\exists y , B . f \thinspace y = m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem f_sur
+    (m : B.M) :
+    ∃ y, B.f y = m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnipotentRoots"]
+    m1["Pairing"]
+    m2["Conjugation"]
+    m3["RelationOnForms"]
+    m4["ConjugatingElement"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[TowerModule.UnipotentRoots](UnipotentRoots.lean) · [TowerModule.Pairing](Pairing.lean) · [TowerModule.Conjugation](Conjugation.lean) · [TowerModule.RelationOnForms](RelationOnForms.lean) · [TowerModule.ConjugatingElement](ConjugatingElement.lean)
 
 ## Files here
 
@@ -71,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 1 | [TowerModule/Main](Main.lean) → [AffineAction/Main](../../Main.lean) |
 | Multiplier | 1 | [TowerModule/ClosureOfPowers](ClosureOfPowers.lean) → [Multiplier/FormsOnRoots](../Multiplier/FormsOnRoots.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

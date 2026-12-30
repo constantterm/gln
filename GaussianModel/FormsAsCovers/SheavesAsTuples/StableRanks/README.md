@@ -16,17 +16,52 @@ One exit from this directory is [MatrixPowersWords](MatrixPowersWords.lean), imp
 
 [StableRanks/MatrixPowersWords](MatrixPowersWords.lean) → [PiecesTheorem/AmalgamationClosure](../../MainTheorem/PiecesTheorem/AmalgamationClosure.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MatrixPowersWords.lean](MatrixPowersWords.lean#L68) at line 68
+## Statement of `mem_column`
 
-~~~lean
-theorem exists_word_le {k : Lin} [Tensor k] [Complete k] [Products k] {M : Mod k} {f : Op k} {n : ℕ} {r ε : ℝ}
-~~~
+In this directory, [StableRanks.HallQuiver](HallQuiver.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ImageRanks.lean](ImageRanks.lean#L50) at line 50
+- $\lbrace c : \kappa \to \mathsf{Op} \thinspace L \rbrace$
 
-~~~lean
-theorem img_mul_inf {b : Op L} (l : Lies S a) (l' : Lies Sᶜ b) (x : On S X) (y : On Sᶜ Y) : img (a * b) (X ⊓ Y) = img a X ⊓ img b Y := by
-~~~
+- $\lbrace v \rbrace$
+
+The conclusion is
+
+$$
+v \in \mathsf{column} \thinspace c \leftrightarrow \exists x , \forall k , c \thinspace k \thinspace x = v \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_column
+    {c : κ → Op L}
+    {v} :
+    v ∈ column c ↔ ∃ x, ∀ k, c k x = v k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ImageRanks"]
+    m1["HallQuiver"]
+    m2["ExactIsomorphism"]
+    m3["Hall"]
+    m4["MengerRankBound"]
+    m5["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[StableRanks.ImageRanks](ImageRanks.lean) · [StableRanks.HallQuiver](HallQuiver.lean) · [RichFields.ExactIsomorphism](../../../MaassForms/RichFields/ExactIsomorphism.lean) · [RichFields.Hall](../../../MaassForms/RichFields/Hall.lean) · [StableRanks.MengerRankBound](MengerRankBound.lean) · [WildModules.Defs](../../RankModules/WildModules/Defs.lean)
 
 ## Files here
 
@@ -67,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MainTheorem | 1 | [StableRanks/MatrixPowersWords](MatrixPowersWords.lean) → [PiecesTheorem/AmalgamationClosure](../../MainTheorem/PiecesTheorem/AmalgamationClosure.lean) |
 | StableRankField | 1 | [StableRanks/KernelCokernelIndependence](KernelCokernelIndependence.lean) → [StableRankField/GradedStableRanks](../StableRankField/GradedStableRanks.lean) |
 | StableRankInvariance.lean | 1 | [StableRanks/Main](Main.lean) → [SheavesAsTuples/StableRankInvariance](../StableRankInvariance.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

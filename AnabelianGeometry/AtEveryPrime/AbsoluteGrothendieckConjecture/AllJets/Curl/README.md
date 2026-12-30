@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [Curl/Main](Main.lean) → [AllJets/AuxiliaryTheorems](../AuxiliaryTheorems.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L16) at line 16
+## Statement of `relatorKillerIsCurl_holds₂_atEveryPrime`
 
-~~~lean
-theorem relatorKillerIsCurl_holds₂_atEveryPrime (p : ℕ) [Fact p.Prime] : RelatorKillerIsCurlAtEveryPrime p := by
-~~~
+In this directory, [Curl.Main](Main.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeightZeroDirections.lean](WeightZeroDirections.lean#L39) at line 39
+- $( p : \mathbb{N} )$
 
-~~~lean
-theorem exists_weightZero_directions_integrable_atEveryPrime (hC : CtxAtEveryPrime p ρ) (hO : IsOpenNormalOverN V) {g : ℕ} {α β : Fin g → V} (hG : Gen p ρ V g α β) (N0 : ℕ) :
-~~~
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+Here $\mathbf{N1}$ denotes `RelatorKillerIsCurlAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem relatorKillerIsCurl_holds₂_atEveryPrime
+    (p : ℕ)
+    [Fact p.Prime] :
+    RelatorKillerIsCurlAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeightZeroDirections"]
+    m1["AtEveryPrime.AbsoluteGrothendieck<br/>Conjecture.AllJets.Curl.Main"]
+    m2["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.AllJets.Curl.Main"]
+    m3["FunctionStatements"]
+    m4["AuxiliaryTheorems"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Curl.WeightZeroDirections](WeightZeroDirections.lean) · [Curl.Main](Main.lean) · [Curl.Main](../../../../AbsoluteGrothendieckConjecture/AllJets/Curl/Main.lean) · [AllJets.FunctionStatements](../FunctionStatements.lean) · [AllJets.AuxiliaryTheorems](../AuxiliaryTheorems.lean)
 
 ## Files here
 
@@ -56,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AuxiliaryTheorems.lean | 1 | [Curl/Main](Main.lean) → [AllJets/AuxiliaryTheorems](../AuxiliaryTheorems.lean) |
 | KoszulHomology | 1 | [Curl/WeightZeroDirections](WeightZeroDirections.lean) → [KoszulHomology/Main](../KoszulHomology/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

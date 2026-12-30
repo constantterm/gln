@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [SlidingFunctions
 
 [Levels/Main](Main.lean) → [Assembly/Tower](../Assembly/Tower.lean) → … 4 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L278) at line 278
+## Statement of `exists_colour`
 
-~~~lean
-theorem weakBound (I : T.MostlyIntegral M) : WeakBound T c M := by
-~~~
+In this directory, [Levels.WideAverage](WideAverage.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L13) at line 13
+- $( \sigma )$
 
-~~~lean
-class WeakBound : Prop where
-~~~
+The conclusion is
+
+$$
+\exists u , Z . \mathsf{pos} \thinspace u = 0 \land T . \mathsf{galois} \thinspace u = \sigma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_colour
+    (σ) :
+    ∃ u, Z.pos u = 0 ∧ T.galois u = σ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Errors"]
+    m1["WideAverage"]
+    m2["Marks"]
+    m3["Basic"]
+    m4["Comparison"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Levels.Errors](Errors.lean) · [Levels.WideAverage](WideAverage.lean) · [Levels.Marks](Marks.lean) · [Averages.Basic](../Averages/Basic.lean) · [Levels.Comparison](Comparison.lean)
 
 ## Files here
 
@@ -67,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [Levels/Main](Main.lean) → [Assembly/Tower](../Assembly/Tower.lean) |
 | Box | 1 | [Levels/Defs](Defs.lean) → [Box/Crossing](../Box/Crossing.lean) |
 | Recurrence | 1 | [Levels/Defs](Defs.lean) → [Recurrence/ApproximateReturns](../Recurrence/ApproximateReturns.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

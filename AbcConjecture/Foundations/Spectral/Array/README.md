@@ -16,17 +16,45 @@ One exit from this directory is [Expansion](Expansion.lean), imported by [Founda
 
 [Array/Expansion](Expansion.lean) → [Spectral/Array](../Array.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Expansion.lean](Expansion.lean#L208) at line 208
+## Statement of `exists_arm_eq`
 
-~~~lean
-theorem expand (h : Split L e b) (g k j A A' : ℕ) (θ : ℝ) :
-~~~
+In this directory, [Array.Basic](Basic.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L135) at line 135
+- $( v : \mathsf{Joint} \thinspace g )$
 
-~~~lean
-theorem exists_coarse_subst [Nonempty Q] {a h j n : ℕ} (hn : n ≤ h * k * j) :
-~~~
+The conclusion is
+
+$$
+\exists s \thinspace l , \mathsf{arm} \thinspace s \thinspace l = v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_arm_eq
+    (v : Joint g) :
+    ∃ s l, arm s l = v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ArrayDefs"]
+    m1["Basic"]
+    m2["PlacedFunctional"]
+    m3["Expansion"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Spectral.ArrayDefs](../ArrayDefs.lean) · [Array.Basic](Basic.lean) · [Spectral.PlacedFunctional](../PlacedFunctional.lean) · [Array.Expansion](Expansion.lean)
 
 ## Files here
 
@@ -54,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Array.lean | 1 | [Array/Expansion](Expansion.lean) → [Spectral/Array](../Array.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

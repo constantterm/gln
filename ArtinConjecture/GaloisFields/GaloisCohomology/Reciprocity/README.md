@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [Reciprocity/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L21) at line 21
+## Statement of `ArtinGalois.Sel.s_rec_holds`
 
-~~~lean
-theorem ArtinGalois.Sel.s_rec_holds : ArtinGalois.Sel.S_rec := by
-~~~
+In this directory, [Reciprocity.Main](Main.lean#L21) gives the following theorem. Section variables and instances remain in scope.
 
-From [LocalOrthogonality.lean](LocalOrthogonality.lean#L60) at line 60
+Here $\mathbf{N1}$ denotes `S_rec`.
 
-~~~lean
-theorem loc_q [Finite X] (hF : FiniteDimensional ℚ F) (hX : ∀ x : X, p ^ m • x = 0) (ha1 : ∀ x, a 1 x = x)
-~~~
+The conclusion is
+
+$$
+\mathsf{ArtinGalois} . \mathsf{Sel} . \mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ArtinGalois.Sel.s_rec_holds :
+    ArtinGalois.Sel.S_rec
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalOrthogonality"]
+    m1["Main"]
+    m2["Part02"]
+    m3["LinearImplication"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Reciprocity.LocalOrthogonality](LocalOrthogonality.lean) · [Reciprocity.Main](Main.lean) · [Assembly.Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) · [Assembly.LinearImplication](../../../SolubleLayers/Complements/LinearMethod/Assembly/LinearImplication.lean)
 
 ## Files here
 
@@ -54,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [Reciprocity/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

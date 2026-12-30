@@ -16,17 +16,52 @@ One exit from this directory is [Shifts](Shifts.lean), imported by [ClassFieldTh
 
 [ProModularity/Shifts](Shifts.lean) → [PrimeExponent/RealCyclicChains](../../ClassFieldTheory/PrimeExponent/RealCyclicChains.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Shifts.lean](Shifts.lean#L17) at line 17
+## Statement of `isDomain_mvPowerSeries₂`
 
-~~~lean
-def TotallyRealPadicEmbeddingLemma : Prop := ∀ (l : ℕ) [Fact l.Prime] (F : Type) [Field F] [NumberField F], IsTotallyReal F →
-~~~
+In a related module on the import path, [ModularFunctions.QuasimodularAlgebraicity](../ModularFunctions/QuasimodularAlgebraicity.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part03.lean](Part03.lean#L19) at line 19
+- $( \sigma \thinspace K : \mathsf{Type} )$
 
-~~~lean
-def IsCoefficientFieldPadicDatum (F : Type) [Field F] [NumberField F] (Ω : Subfield ℂ) (abv : AbsoluteValue Ω ℝ) (j : Ω →+* PadicAlgCl l) : Prop :=
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+The conclusion is
+
+$$
+\mathsf{IsDomain} \thinspace ( \mathsf{MvPowerSeries} \thinspace \sigma \thinspace K )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isDomain_mvPowerSeries₂
+    (σ K : Type)
+    [Field K] :
+    IsDomain (MvPowerSeries σ K)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["QuasimodularAlgebraicity"]
+    m1["Part03"]
+    m2["LinearForm"]
+    m3["Shifts"]
+    m4["VariablePrime"]
+    m5["PoissonSummation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m5 --> m0
+```
+
+[ModularFunctions.QuasimodularAlgebraicity](../ModularFunctions/QuasimodularAlgebraicity.lean) · [ProModularity.Part03](Part03.lean) · [ProModularity.LinearForm](LinearForm.lean) · [ProModularity.Shifts](Shifts.lean) · [PrimeExponent.VariablePrime](../../ClassFieldTheory/PrimeExponent/VariablePrime.lean) · [ModularFunctions.PoissonSummation](../ModularFunctions/PoissonSummation.lean)
 
 ## Files here
 
@@ -61,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClassFieldTheory | 3 | [ProModularity/Shifts](Shifts.lean) → [PrimeExponent/RealCyclicChains](../../ClassFieldTheory/PrimeExponent/RealCyclicChains.lean) |
 | Statements | 1 | [ProModularity/Shifts](Shifts.lean) → [HeckeCongruence/HeckeRecursion](../../Statements/HeckeCongruence/HeckeRecursion.lean) |
 | WeightTwo | 1 | [ProModularity/MatrixProducts](MatrixProducts.lean) → [WeightTwo/IntegralCoefficients](../WeightTwo/IntegralCoefficients.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

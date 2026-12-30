@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [FunctionalEquationKernels/Main](Main.lean) → [EveryPlace/Assembly](../../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L20) at line 20
+## Statement of `innerProduct_eq_conj`
 
-~~~lean
-theorem main : DeepCharacterPlaceSetExists → GeneralLinearForms.ArchimedeanParameters.St_cs → ExistsRadialKernelOfMellin → SchurLemmaAtInfinitePlace → LocalEquationFromGlobalKernels → FunctionalEquation…
-~~~
+In this directory, [FunctionalEquationKernels.TransferContinuousOrbit](TransferContinuousOrbit.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OnePlace.lean](OnePlace.lean#L54) at line 54
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem main : ArchimedeanWhittakerIntegrals.ModulusCharacterKernelRules → ArchimedeanWhittakerIntegrals.MatrixSchwartzFourierInversion → ArchimedeanWhittakerIntegrals.MellinEntireBoundedInStrips → Arch…
-~~~
+- $( a \thinspace b : G \thinspace k \thinspace n \to \mathbb{C} )$
+
+The conclusion is
+
+$$
+\mathsf{ip} \thinspace a \thinspace b = \mathsf{conj} \thinspace ( \mathsf{ip} \thinspace b \thinspace a )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem innerProduct_eq_conj
+    {n : ℕ}
+    (a b : G k n → ℂ) :
+    ip a b = conj (ip b a)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TranslateSpan"]
+    m1["TransferContinuousOrbit"]
+    m2["KernelExchange"]
+    m3["InnerProductFunctional"]
+    m4["Transfer"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FunctionalEquationKernels.TranslateSpan](TranslateSpan.lean) · [FunctionalEquationKernels.TransferContinuousOrbit](TransferContinuousOrbit.lean) · [CapelliEigenvalues.KernelExchange](../../RealGroups/CapelliEigenvalues/KernelExchange.lean) · [OrthogonalComplement.InnerProductFunctional](../../AutomorphicForms/OrthogonalComplement/InnerProductFunctional.lean) · [FunctionalEquationKernels.Transfer](Transfer.lean)
 
 ## Files here
 
@@ -69,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanConverse | 2 | [FunctionalEquationKernels/CompactSupportZetaIntegrals](CompactSupportZetaIntegrals.lean) → [LocalZetaIntegrals/Entire](../../../ArchimedeanConverse/LocalZetaIntegrals/Entire.lean) |
 | ArchimedeanGodementJacquet | 1 | [FunctionalEquationKernels/MellinTransformEquation](MellinTransformEquation.lean) → [ArchimedeanGodementJacquet/UniformIntegrability](../ArchimedeanGodementJacquet/UniformIntegrability.lean) |
 | ArchimedeanParameters | 1 | [FunctionalEquationKernels/CompactSupportZetaIntegrals](CompactSupportZetaIntegrals.lean) → [GodementJacquet/CompactSupportEntire](../../../ArchimedeanParameters/GodementJacquet/CompactSupportEntire.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,58 @@ One exit from this directory is [Finiteness](Finiteness.lean), imported by [Gene
 
 [TranslateSums/Finiteness](Finiteness.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Finiteness.lean](Finiteness.lean#L119) at line 119
+## Statement of `den_fin`
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_box → AdelicAnalysis.St_cmp → AdelicAnalysis.AllIdeleLogNormProperties → ReductionTheory.St_mat → ReductionTheory.ReductionTheoryDef3 → St_fin → …
-~~~
+In this directory, [TranslateSums.EntryBounds](EntryBounds.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L58) at line 58
+- $( \mathsf{hb} : \mathbf{N1} \thinspace k )$
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_box → AdelicAnalysis.St_cmp → AdelicAnalysis.St_psi → AdelicAnalysis.St_avg → ReductionTheory.St_mat → MirabolicExpansion.St_co1 → GodementJacque…
-~~~
+- $\lbrace \iota : \mathsf{Type} \rbrace$
+
+- $( s : \mathsf{Finset} \thinspace \iota )$
+
+- $( f : \iota \to \mathsf{Ad} \thinspace k )$
+
+Here $\mathbf{N1}$ denotes `AdeleComponentProperties`, $\mathbf{N2}$ denotes `IsIntegralAdele`.
+
+The conclusion is
+
+$$
+\exists N : \mathbb{N} , N \ne 0 \land \forall i \in s , \mathbf{N2}_{2} \thinspace ( ( N : \mathsf{Ad} \thinspace k ) \cdot f \thinspace i )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem den_fin
+    (hb : AdeleComponentProperties k)
+    {ι : Type}
+    (s : Finset ι)
+    (f : ι → Ad k) :
+    ∃ N : ℕ, N ≠ 0 ∧ ∀ i ∈ s, IsIntegralAdele₂ ((N : Ad k) * f i)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CutoffFiniteExpansion"]
+    m1["EntryBounds"]
+    m2["Finiteness"]
+    m3["Main"]
+    m4["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[EisensteinSums.CutoffFiniteExpansion](../../../EisensteinSums/CutoffFiniteExpansion.lean) · [TranslateSums.EntryBounds](EntryBounds.lean) · [TranslateSums.Finiteness](Finiteness.lean) · [TranslateSums.Main](Main.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -62,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanConverse | 2 | [TranslateSums/WhittakerCoefficient](WhittakerCoefficient.lean) → [ConverseData/PartsOnAndOff](../../ArchimedeanConverse/ConverseData/PartsOnAndOff.lean) |
 | EveryPlace | 2 | [TranslateSums/Finiteness](Finiteness.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | GammaMultiplicativity | 2 | [TranslateSums/CoefficientGrowth](CoefficientGrowth.lean) → [TestFunctions/Kernel](../../GammaMultiplicativity/TestFunctions/Kernel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

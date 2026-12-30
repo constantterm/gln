@@ -16,17 +16,49 @@ One exit from this directory is [GeneralLinearTransfer](GeneralLinearTransfer.le
 
 [SphericalCriterion/GeneralLinearTransfer](GeneralLinearTransfer.lean) → [SphericalOperators/SphericalUniqueness](../../HeckeAlgebras/SphericalOperators/SphericalUniqueness.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GeneralLinearTransfer.lean](GeneralLinearTransfer.lean#L132) at line 132
+## Statement of `tau_iff`
 
-~~~lean
-theorem iwahoriSpherical_of_core (C : Core) (h2 : GL2) : KHs := iwahoriSpherical_of_generalLinear (gl1 C) h2
-~~~
+In this directory, [SphericalCriterion.StringConvexity](StringConvexity.lean#L1724) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L7) at line 7
+- $( w : \mathsf{Equiv} . \mathsf{Perm} \thinspace ( \mathsf{Fin} \thinspace n ) )$
 
-~~~lean
-theorem unitarySphericalHecke_of_satakeConjugacyReduction (a : SatakeConjugacyReduction) (m : InertHeckeMultiplicativity) : UnitaryBaseChange.UnitarySphericalHeckeStatement := UnitaryBaseChange.Spherica…
-~~~
+The conclusion is
+
+$$
+\mathsf{tau} \thinspace w = w \leftrightarrow \forall i , w \thinspace i . \mathsf{rev} = ( w \thinspace i ) . \mathsf{rev}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tau_iff
+    (w : Equiv.Perm (Fin n)) :
+    tau w = w ↔ ∀ i, w i.rev = (w i).rev
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GeneralLinearTransfer"]
+    m1["StringConvexity"]
+    m2["GeneralLinearStatements"]
+    m3["UnlinkedSatakeParameter"]
+    m4["ConditionalLift"]
+    m5["ProPIwahori"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SphericalCriterion.GeneralLinearTransfer](GeneralLinearTransfer.lean) · [SphericalCriterion.StringConvexity](StringConvexity.lean) · [SphericalCriterion.GeneralLinearStatements](GeneralLinearStatements.lean) · [SphericalCriterion.UnlinkedSatakeParameter](UnlinkedSatakeParameter.lean) · [UnitaryBaseChange.ConditionalLift](../../Assembly/UnitaryBaseChange/ConditionalLift.lean) · [Parahorics.ProPIwahori](../../../../Reciprocity/RegularWeight/PadicGroups/Parahorics/ProPIwahori.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [SphericalCriterion/Main](Main.lean) → [UnitaryBaseChange/ConditionalLift](../../Assembly/UnitaryBaseChange/ConditionalLift.lean) |
 | HeckeAlgebras | 1 | [SphericalCriterion/GeneralLinearTransfer](GeneralLinearTransfer.lean) → [SphericalOperators/SphericalUniqueness](../../HeckeAlgebras/SphericalOperators/SphericalUniqueness.lean) |
 | Reciprocity | 1 | [SphericalCriterion/StringConvexity](StringConvexity.lean) → [Parahorics/ProPIwahori](../../../../Reciprocity/RegularWeight/PadicGroups/Parahorics/ProPIwahori.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

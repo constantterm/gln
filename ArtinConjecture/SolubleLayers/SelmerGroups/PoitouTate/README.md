@@ -16,17 +16,49 @@ One exit from this directory is [HomomorphismsFromLimitFields](HomomorphismsFrom
 
 [PoitouTate/HomomorphismsFromLimitFields](HomomorphismsFromLimitFields.lean) → [Stages/Places](../../../AllFields/Complexes/OrdinaryChains/Stages/Places.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HomomorphismsFromLimitFields.lean](HomomorphismsFromLimitFields.lean#L216) at line 216
+## Statement of `exists_on_le`
 
-~~~lean
-theorem bdd_local (K : LimitField p) (w : Place p) : Bdd (fun i => (pl w i).D ⊓ fld K i) fun _ => ∅ := fun M _ _ t => by
-~~~
+In this directory, [PoitouTate.HomomorphismsFromLimitFields](HomomorphismsFromLimitFields.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RelaxedConditions.lean](RelaxedConditions.lean#L90) at line 90
+- $( N : \mathsf{LimitField} \thinspace p )$
 
-~~~lean
-theorem numClasses_selmer_mul_card {ι : Type} (m : IsMod ρ H p) (t : Triv ρ J) (D : ι → Subgroup G) (Z : Finset ι) :
-~~~
+The conclusion is
+
+$$
+\exists V : \mathsf{GaloisSeq} \thinspace p , V . \mathsf{field} \le N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_on_le
+    (N : LimitField p) :
+    ∃ V : GaloisSeq p, V.field ≤ N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CochainTransfer"]
+    m1["Homomorphisms<br/>FromLimitFields"]
+    m2["RelaxedConditions"]
+    m3["PoitouTate"]
+    m4["LocalDuality"]
+    m5["Places"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PoitouTate.CochainTransfer](CochainTransfer.lean) · [PoitouTate.HomomorphismsFromLimitFields](HomomorphismsFromLimitFields.lean) · [PoitouTate.RelaxedConditions](RelaxedConditions.lean) · [ClassicalTheorems.PoitouTate](../../ClassicalTheorems/PoitouTate.lean) · [PoitouTate.LocalDuality](LocalDuality.lean) · [Stages.Places](../../../AllFields/Complexes/OrdinaryChains/Stages/Places.lean)
 
 ## Subdirectories
 
@@ -78,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GlobalDuality | 6 | [GreenbergWiles/Levels](GreenbergWiles/Levels.lean) → [GlobalDuality/Main](../GlobalDuality/Main.lean) |
 | AllFields | 4 | [PoitouTate/HomomorphismsFromLimitFields](HomomorphismsFromLimitFields.lean) → [Stages/Places](../../../AllFields/Complexes/OrdinaryChains/Stages/Places.lean) |
 | AllFieldsProofs | 4 | [PoitouTate/GlobalDuality](GlobalDuality.lean) → [SecondCohomologyVanishing/FiniteCoefficients](../../../AllFieldsProofs/CrystallineLifting/SecondCohomologyVanishing/FiniteCoefficients.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

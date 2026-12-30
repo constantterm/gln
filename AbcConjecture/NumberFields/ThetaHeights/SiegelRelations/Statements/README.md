@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [Siegel/ThetaHeig
 
 [Statements/Main](Main.lean) → [ThetaHeightComparison/GoodLevel](../../../../../ZilberPink/Siegel/ThetaHeightComparison/GoodLevel.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L147) at line 147
+## Statement of `thetaConstantModularRoots_holds`
 
-~~~lean
-theorem thetaAnalyticFrames_holds (hA : SymplecticActionSiegel) (hR : SiegelReduction)
-~~~
+In this directory, [Statements.Main](Main.lean#L99) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SiegelBound.lean](SiegelBound.lean#L201) at line 201
+- $( \mathsf{hA} : \mathbf{N1} )$
 
-~~~lean
-theorem siegelVanishing_of_split_stages (hJ : JacobianModularRoots) (hG : GeneratorsRegular)
-~~~
+Here $\mathbf{N1}$ denotes `SymplecticActionSiegel`, $\mathbf{N2}$ denotes `ThetaConstantModularRoots`.
+
+The conclusion is
+
+$$
+\mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem thetaConstantModularRoots_holds
+    (hA : SymplecticActionSiegel) :
+    ThetaConstantModularRoots
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Elements"]
+    m1["Main"]
+    m2["FiniteMapLifting"]
+    m3["OverIdeal"]
+    m4["GoodLevel"]
+    m5["SiegelBound"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[BoundedIntegral.Elements](../BoundedIntegral/Elements.lean) · [Statements.Main](Main.lean) · [BoundedIntegral.FiniteMapLifting](../BoundedIntegral/FiniteMapLifting.lean) · [BoundedIntegral.OverIdeal](../BoundedIntegral/OverIdeal.lean) · [ThetaHeightComparison.GoodLevel](../../../../../ZilberPink/Siegel/ThetaHeightComparison/GoodLevel.lean) · [BiconeDimension.SiegelBound](../../BiconeDimension/SiegelBound.lean)
 
 ## Files here
 
@@ -63,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SiegelSpace | 6 | [Statements/SiegelBound](SiegelBound.lean) → [SiegelSpace/LineMaximumPrinciple](../SiegelSpace/LineMaximumPrinciple.lean) |
 | SiegelBound | 5 | [Statements/SiegelBound](SiegelBound.lean) → [SiegelBound/DimensionBound](../SiegelBound/DimensionBound.lean) |
 | ThetaSeries | 5 | [Statements/ModularTransformation](ModularTransformation.lean) → [ThetaSeries/NoCommonZero](../ThetaSeries/NoCommonZero.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

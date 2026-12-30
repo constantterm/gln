@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Analysis/Analyti
 
 [SplitVector/Main](Main.lean) → [AnalyticPairing/LocalApproximation](../../../../AllFieldsProofs/Analysis/AnalyticPairing/LocalApproximation.lean) → … 17 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L41) at line 41
+## Statement of `Fine.small`
 
-~~~lean
-theorem split_vec (hS : S.IsUniv) (𝔉 : Vec.Frame N F) (W : Vec.Pt K → ℤ → ℂ_[p]ˣ) (ε : ℕ → (NormalClosureIntegers K)ˣ) (R : ℕ → ℕ → Finset (GL (Fin N) K))
-~~~
+In this directory, [SplitVector.LatticeFunction](LatticeFunction.lean#L76) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RiemannSum.lean](RiemannSum.lean#L24) at line 24
+- $( \mathsf{hg} : \mathsf{Fine} \thinspace e \thinspace g )$
 
-~~~lean
-theorem core (hS : S.IsUniv) {R : Finset (GL (Fin N) K)}
-~~~
+Here $\mathbf{N1}$ denotes `MahlerCoeffDivisible`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace F \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Fine.small
+    (hg : Fine e g) :
+    MahlerCoeffDivisible F g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegralBase"]
+    m1["LatticeFunction"]
+    m2["LocalOverconvergence"]
+    m3["LocalPullback"]
+    m4["RiemannSum"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CriticalModule.IntegralBase](../CriticalModule/IntegralBase.lean) · [SplitVector.LatticeFunction](LatticeFunction.lean) · [AnalyticPairing.LocalOverconvergence](../../../../AllFieldsProofs/Analysis/AnalyticPairing/LocalOverconvergence.lean) · [AnalyticPairing.LocalPullback](../../../../AllFieldsProofs/Analysis/AnalyticPairing/LocalPullback.lean) · [SplitVector.RiemannSum](RiemannSum.lean)
 
 ## Files here
 
@@ -55,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFieldsProofs | 1 | [SplitVector/Main](Main.lean) → [AnalyticPairing/LocalApproximation](../../../../AllFieldsProofs/Analysis/AnalyticPairing/LocalApproximation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

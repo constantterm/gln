@@ -16,11 +16,55 @@ One exit from this directory is [Prime](Prime.lean), imported by [ArithmeticGrou
 
 [Adic/Prime](Prime.lean) → [AdmissibleAlgebras/CyclicPresentation](../ArithmeticGroups/AdmissibleAlgebras/CyclicPresentation.lean) → … 10 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Prime.lean](Prime.lean#L34) at line 34
+## Statement of `exists_rootless`
 
-~~~lean
-@[simp] theorem ell_atPrime (p : ℕ) [Fact p.Prime] : (atPrime p).ℓ = p := rfl
-~~~
+In a related module on the import path, [DivisionAlgebra.CyclicAlgebra](../../SteinbergRankThree/ArithmeticGroup/DivisionAlgebra/CyclicAlgebra.lean#L108) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( F : \mathsf{Type} )$
+
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $[ \mathsf{Finite} \thinspace F ]$
+
+The conclusion is
+
+$$
+\exists t : F , \forall x , \mathsf{shanksCubic} \thinspace t \thinspace x \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_rootless
+    (F : Type)
+    [Field F]
+    [Finite F] :
+    ∃ t : F, ∀ x, shanksCubic t x ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CyclicAlgebra"]
+    m1["Prime"]
+    m2["PadicCompletion"]
+    m3["CoefficientFields"]
+    m4["CyclicPresentation"]
+    m5["DegreeOnePrimes"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[DivisionAlgebra.CyclicAlgebra](../../SteinbergRankThree/ArithmeticGroup/DivisionAlgebra/CyclicAlgebra.lean) · [Adic.Prime](Prime.lean) · [Places.PadicCompletion](../../SteinbergRankThree/ArithmeticGroup/Places/PadicCompletion.lean) · [PadicHalfSpace.CoefficientFields](../../SteinbergRankThree/PadicHalfSpace/CoefficientFields.lean) · [AdmissibleAlgebras.CyclicPresentation](../ArithmeticGroups/AdmissibleAlgebras/CyclicPresentation.lean) · [Fibres.DegreeOnePrimes](../Crossing/Fibres/DegreeOnePrimes.lean)
 
 ## Files here
 
@@ -48,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Crossing | 1 | [Adic/Prime](Prime.lean) → [Fibres/DegreeOnePrimes](../Crossing/Fibres/DegreeOnePrimes.lean) |
 | Sheets | 1 | [Adic/Prime](Prime.lean) → [Lines/NonconstantLine](../Sheets/Lines/NonconstantLine.lean) |
 | Theta | 1 | [Adic/Prime](Prime.lean) → [OrdinaryConfigurations/AdicEmbedding](../Theta/OrdinaryConfigurations/AdicEmbedding.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

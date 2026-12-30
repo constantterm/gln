@@ -16,17 +16,57 @@ One exit from this directory is [LatticeWithoutShortVector](LatticeWithoutShortV
 
 [Curves/LatticeWithoutShortVector](LatticeWithoutShortVector.lean) → [CanonicalLifts/HermiteReductionShortestPeriod](../../../ClassicalResults/Heights/CanonicalLifts/HermiteReductionShortestPeriod.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LatticeWithoutShortVector.lean](LatticeWithoutShortVector.lean#L105) at line 105
+## Statement of `mem_integers`
 
-~~~lean
-theorem exists_reduced : ∃ K : ℕ, ∀ (L : (ι → ℝ) ≃ₗ[ℝ] E) (ψ : Matrix ι ι ℝ), ψ.det = 1 →
-~~~
+In this directory, [Curves.Defs](Defs.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L135) at line 135
+- $\lbrace v : \mathsf{AbsoluteValue} \thinspace \mathsf{Qbar} \thinspace \mathbb{R} \rbrace$
 
-~~~lean
-theorem Moduli.HasCurves.germs {M : Moduli ℓ} (h : M.HasCurves) : M.Germs :=
-~~~
+- $( u : \mathbf{N1} \thinspace v )$
+
+- $\lbrace a : \mathsf{Qbar} \rbrace$
+
+Here $\mathbf{N1}$ denotes `IsNonarchimedean`.
+
+The conclusion is
+
+$$
+a \in \mathsf{integers} \thinspace v \leftrightarrow v \thinspace a \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_integers
+    {v : AbsoluteValue Qbar ℝ}
+    (u : IsNonarchimedean v)
+    {a : Qbar} :
+    a ∈ integers v ↔ v a ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Curves"]
+    m1["Defs"]
+    m2["Germs"]
+    m3["Patches"]
+    m4["Radius"]
+    m5["Zeros"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Statement.Curves](../../../../Shtukas/AbelianVarieties/Statement/Curves.lean) · [Curves.Defs](Defs.lean) · [Theta.Germs](../../Theta/Germs.lean) · [Curves.Patches](Patches.lean) · [Curves.Radius](Radius.lean) · [Curves.Zeros](Zeros.lean)
 
 ## Subdirectories
 
@@ -78,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Order | 2 | [Curves/Rational](Rational.lean) → [CanonicalLifts/DeligneModuleComparison](../Order/CanonicalLifts/DeligneModuleComparison.lean) |
 | Theta | 1 | [Curves/InfinitePrimes](InfinitePrimes.lean) → [Elliptic/ProductFormula](../../Theta/Elliptic/ProductFormula.lean) |
 | WeightOneOccurrence.lean | 1 | [Curves/Main](Main.lean) → [Abelian/WeightOneOccurrence](../WeightOneOccurrence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

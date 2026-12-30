@@ -16,17 +16,47 @@ One exit from this directory is [Replicas/ChevalleyReplicas](Replicas/ChevalleyR
 
 [Replicas/ChevalleyReplicas](Replicas/ChevalleyReplicas.lean) → [Functoriality/ArtinAutomorphy](../Statements/Functoriality/ArtinAutomorphy.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Replicas/ChevalleyReplicas.lean](Replicas/ChevalleyReplicas.lean#L994) at line 994
+## Statement of `mem_van`
 
-~~~lean
-theorem galP (alg : WeilDeligneTheory.LocAlg) : GalP :=
-~~~
+In this subtree, [PatchingAlgebra.FullSupport](PatchingAlgebra/FullSupport.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CentralSimpleAlgebras/ReducedNormAbsoluteValue.lean](CentralSimpleAlgebras/ReducedNormAbsoluteValue.lean#L180) at line 180
+- $\lbrace r : A . R \rbrace$
 
-~~~lean
-theorem exists_abs (hn : 0 < n) (hd : Module.finrank k D = n ^ 2) (hu : IsUnit (n : k))
-~~~
+The conclusion is
+
+$$
+r \in \mathsf{van} \thinspace A \thinspace Z \leftrightarrow \forall x \in Z , x \thinspace r = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_van
+    {r : A.R} :
+    r ∈ van A Z ↔ ∀ x ∈ Z, x r = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SupportAndPoints"]
+    m1["FullSupport"]
+    m2["LocalLifts"]
+    m3["FromGaloisCohomology"]
+    m4["MinimalLifting"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[PatchingAlgebra.SupportAndPoints](PatchingAlgebra/SupportAndPoints.lean) · [PatchingAlgebra.FullSupport](PatchingAlgebra/FullSupport.lean) · [LiftingRings.LocalLifts](../GaloisRepresentations/LiftingRings/LocalLifts.lean) · [Patching.FromGaloisCohomology](../GaloisRepresentations/Patching/FromGaloisCohomology.lean) · [Patching.MinimalLifting](../GaloisRepresentations/Patching/MinimalLifting.lean)
 
 ## Subdirectories
 
@@ -64,5 +94,3 @@ theorem exists_abs (hn : 0 < n) (hd : Module.finrank k D = n ^ 2) (hu : IsUnit (
 | AutomorphicForms | 27 | [CentralSimpleAlgebras/ReducedNormAbsoluteValue](CentralSimpleAlgebras/ReducedNormAbsoluteValue.lean) → [DefiniteUnitaryGroups/SystemOfLevels](../AutomorphicForms/DefiniteUnitaryGroups/SystemOfLevels.lean) |
 | RepresentationTheory | 21 | [LaurentPolynomials/DeepSets](LaurentPolynomials/DeepSets.lean) → [BasedRings/GaloisData](../RepresentationTheory/BasedRings/GaloisData.lean) |
 | HarmonicAnalysis | 14 | [LaurentPolynomials/DeepSets](LaurentPolynomials/DeepSets.lean) → [TorusMeasures/MaximumPrinciple](../HarmonicAnalysis/TorusMeasures/MaximumPrinciple.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

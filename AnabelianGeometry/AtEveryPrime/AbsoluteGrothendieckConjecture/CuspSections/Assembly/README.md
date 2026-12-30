@@ -16,17 +16,51 @@ One exit from this directory is [VertexStep](VertexStep.lean), imported by [Abso
 
 [Assembly/VertexStep](VertexStep.lean) → [ClosedSurfaceGroups/VertexReduction](../../ClosedSurfaceGroups/VertexReduction.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [VertexStep.lean](VertexStep.lean#L19) at line 19
+## Statement of `conditionDOfWAtCusps_of_vertexTheorem_atEveryPrime`
 
-~~~lean
-theorem conditionDOfWAtCusps_of_vertexTheorem_atEveryPrime (hZ : GraphOfGroupsVertexTheoremAtEveryPrime p) : ConditionDOfWAtCuspsAtEveryPrime p := conditionDOfWAtCusps_of_linearPartsSpan_atEveryPrime p …
-~~~
+In this directory, [Assembly.VertexStep](VertexStep.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L10) at line 10
+- $( \mathsf{hZ} : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem eigenvectorLinearPartsSpan_holds_atEveryPrime : EigenvectorLinearPartsSpanAtEveryPrime p := eigenvectorLinearPartsSpan_of_vertexTheorem_atEveryPrime p (AbsoluteGrothendieck.ProPTreeDecomposition…
-~~~
+Here $\mathbf{N1}$ denotes `GraphOfGroupsVertexTheoremAtEveryPrime`, $\mathbf{N2}$ denotes `ConditionDOfWAtCuspsAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conditionDOfWAtCusps_of_vertexTheorem_atEveryPrime
+    (hZ : GraphOfGroupsVertexTheoremAtEveryPrime p) :
+    ConditionDOfWAtCuspsAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Implications"]
+    m1["AtEveryPrime.AbsoluteGrothendieck<br/>Conjecture.CuspSections.Assembly.VertexStep"]
+    m2["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.CuspSections.Assembly.VertexStep"]
+    m3["Existence"]
+    m4["Main"]
+    m5["VertexReduction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Assembly.Implications](Implications.lean) · [Assembly.VertexStep](VertexStep.lean) · [Assembly.VertexStep](../../../../AbsoluteGrothendieckConjecture/CuspSections/Assembly/VertexStep.lean) · [Derivation.Existence](../Derivation/Existence.lean) · [Assembly.Main](Main.lean) · [ClosedSurfaceGroups.VertexReduction](../../ClosedSurfaceGroups/VertexReduction.lean)
 
 ## Files here
 
@@ -66,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedSurfaceGroups | 1 | [Assembly/VertexStep](VertexStep.lean) → [ClosedSurfaceGroups/VertexReduction](../../ClosedSurfaceGroups/VertexReduction.lean) |
 | SenOperatorBound | 1 | [Assembly/Main](Main.lean) → [SenOperatorBound/DerivativeStructure](../../SenOperatorBound/DerivativeStructure.lean) |
 | SenOperatorOnFunctions | 1 | [Assembly/Main](Main.lean) → [CosetEigenvectors/Main](../../SenOperatorOnFunctions/CosetEigenvectors/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

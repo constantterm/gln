@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [DeRham/FiniteGen
 
 [Bezout/Main](Main.lean) → [FiniteGeneration/Main](../Main.lean) → [DeRham/Main](../../Main.lean) → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L82) at line 82
+## Statement of `log_mem_of_mem_window`
 
-~~~lean
-theorem exists_bezout {ε : ℝ} (pos : 0 < ε) : ∃ ε' > 0, ∀ C ≥ (0 : ℝ), ∃ θ ∈ Ioc (0 : ℝ) 1, ∃ X₀ : ℝ,
-~~~
+In this directory, [Bezout.ConditionCount](ConditionCount.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ShortInterval.lean](ShortInterval.lean#L123) at line 123
+- $\lbrace w \thinspace x : \mathbb{R} \rbrace$
 
-~~~lean
-theorem IsSetting.eventually_le_terms_mul (h : IsSetting V t S C) (small : IsSmall r a C N)
-~~~
+- $( h : p \in \mathsf{window} \thinspace w \thinspace ( \mathsf{exp} \thinspace x ) )$
+
+The conclusion is
+
+$$
+p . \mathsf{Prime} \land x \le \mathsf{log} \thinspace p \land \mathsf{log} \thinspace p \lt w + x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem log_mem_of_mem_window
+    {w x : ℝ}
+    (h : p ∈ window w (exp x)) :
+    p.Prime ∧ x ≤ log p ∧ log p < w + x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["ConditionCount"]
+    m2["LiouvilleAlongFlag"]
+    m3["LocalContact"]
+    m4["ShortInterval"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Bezout.Defs](Defs.lean) · [Bezout.ConditionCount](ConditionCount.lean) · [Bezout.LiouvilleAlongFlag](LiouvilleAlongFlag.lean) · [Bezout.LocalContact](LocalContact.lean) · [Bezout.ShortInterval](ShortInterval.lean)
 
 ## Files here
 
@@ -61,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Bezout/Main](Main.lean) → [FiniteGeneration/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

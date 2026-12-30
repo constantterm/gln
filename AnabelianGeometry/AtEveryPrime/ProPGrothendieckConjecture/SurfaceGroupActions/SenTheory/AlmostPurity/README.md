@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [SenTheory/Assemb
 
 [AlmostPurity/Main](Main.lean) → [Assembly/Main](../Assembly/Main.lean) → … 5 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L32) at line 32
+## Statement of `cy_holds₂_atEveryPrime`
 
-~~~lean
-theorem almostPurity_of_towerGroupStatement_atEveryPrime : PlaceValuesAndConjugacyAtEveryPrime → CyclotomicTowerNormsAtEveryPrime → KummerTowerGroupAtEveryPrime → MaximumPrinciple₂AtEveryPrime → ChartRi…
-~~~
+In this directory, [AlmostPurity.Main](Main.lean#L20) gives the following theorem. Section variables and instances remain in scope.
 
-From [TameCovers.lean](TameCovers.lean#L46) at line 46
+Here $\mathbf{N1}$ denotes `CyclotomicTowerNormsAtEveryPrime`.
 
-~~~lean
-theorem tameCover_ab_atEveryPrime : PlaceValuesAndConjugacyAtEveryPrime → KummerTowerGroupAtEveryPrime → LaurentPolynomialChartBoundAtEveryPrime → MaximumPrinciple₂AtEveryPrime → AbhyankarTameRootsAtEve…
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cy_holds₂_atEveryPrime :
+    CyclotomicTowerNormsAtEveryPrime
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AlgebraicClosureDescent"]
+    m1["AlmostPurity.Main"]
+    m2["ApproximatePowers"]
+    m3["Inertia"]
+    m4["Assembly.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AlmostPurity.AlgebraicClosureDescent](AlgebraicClosureDescent.lean) · [AlmostPurity.Main](Main.lean) · [AlmostPurity.ApproximatePowers](ApproximatePowers.lean) · [AlmostPurity.Inertia](Inertia.lean) · [Assembly.Main](../Assembly/Main.lean)
 
 ## Files here
 
@@ -62,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 3 | [AlmostPurity/Main](Main.lean) → [Assembly/Main](../Assembly/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

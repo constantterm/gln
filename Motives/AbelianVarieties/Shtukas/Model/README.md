@@ -16,17 +16,49 @@ One exit from this directory is [CategoryWithReadings](CategoryWithReadings.lean
 
 [Model/CategoryWithReadings](CategoryWithReadings.lean) → [Model/Main](../../Model/Main.lean) → … 3 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CategoryWithReadings.lean](CategoryWithReadings.lean#L223) at line 223
+## Statement of `mem_neutrals`
 
-~~~lean
-theorem System.In.exists_embedded_placeSystem {L : Lin} [GaussianFoundations.World L] [Sheaves L] [Places L] {T : System} (I : T.In L) {Z : Zones L}
-~~~
+In this directory, [Model.Reductions](Reductions.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L31) at line 31
+- $\lbrace X : S . L \thinspace \Omega \rbrace$
 
-~~~lean
-theorem HeightedPlaceSystem.In.len_eval {𝒲 : HeightedPlaceSystem} {S : ModelOverPrimes.Sites Z.D} (I : 𝒲.In S) (ω Δ) {Ω} (p : Formula (𝒲.L Ω)) :
-~~~
+Here $\mathbf{N1}$ denotes `neutralSublattice`.
+
+The conclusion is
+
+$$
+X \in I . \mathbf{N1}_{2} \thinspace \Omega \leftrightarrow \mathsf{extendedHeight} \thinspace ( I . \mathsf{sub} \thinspace X ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_neutrals
+    {X : S.L Ω} :
+    X ∈ I.neutralSublattice₂ Ω ↔ extendedHeight (I.sub X) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ReductionsAnyDepth"]
+    m1["Reductions"]
+    m2["EmbeddedSystem"]
+    m3["Pushforward"]
+    m4["CategoryWithReadings"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Model.ReductionsAnyDepth](ReductionsAnyDepth.lean) · [Model.Reductions](Reductions.lean) · [Model.EmbeddedSystem](../../Model/EmbeddedSystem.lean) · [Model.Pushforward](../../Model/Pushforward.lean) · [Model.CategoryWithReadings](CategoryWithReadings.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Model | 10 | [Model/CategoryWithReadings](CategoryWithReadings.lean) → [Model/Main](../../Model/Main.lean) |
 | Positivity | 2 | [Model/Defs](Defs.lean) → [Cover/ColoursFromCover](../Positivity/Cover/ColoursFromCover.lean) |
 | Theta | 1 | [Model/ReductionsAnyDepth](ReductionsAnyDepth.lean) → [Matrix/LocalSolutions](../Theta/Matrix/LocalSolutions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

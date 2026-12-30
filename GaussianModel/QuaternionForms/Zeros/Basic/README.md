@@ -16,17 +16,45 @@ One exit from this directory is [Theorems](Theorems.lean), imported by [Zeros/Se
 
 [Basic/Theorems](Theorems.lean) → [Series/Model](../Series/Model.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ProperFunctions.lean](ProperFunctions.lean#L126) at line 126
+## Statement of `exists_le`
 
-~~~lean
-theorem IsPower.depth_eq {k A : Type} [OpField k] [NRing A] {T : Line k A} {c x} (h : Z.IsPower T c x) (i) (p : Pt R) :
-~~~
+In this directory, [Basic.ProperFunctions](ProperFunctions.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Depth.lean](Depth.lean#L135) at line 135
+- $( h : \mathsf{IsProper} \thinspace U \thinspace t \thinspace n \thinspace \psi )$
 
-~~~lean
-theorem scale (k : Z.Coord y h) (p : 0 < c) : Z.Coord (y.scale c) fun x => c * h (x.scale c⁻¹) := by
-~~~
+The conclusion is
+
+$$
+\exists \varepsilon \gt ( 0 : \mathbb{R}_{\ge 0} ) , \forall x \in U , n \cdot \mathsf{min} \thinspace ( t \thinspace x ) \thinspace \varepsilon \le \psi \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_le
+    (h : IsProper U t n ψ) :
+    ∃ ε > (0 : ℝ≥0), ∀ x ∈ U, n * min (t x) ε ≤ ψ x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Depth"]
+    m1["ProperFunctions"]
+    m2["Theorems"]
+    m3["IncreasingLimit"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Basic.Depth](Depth.lean) · [Basic.ProperFunctions](ProperFunctions.lean) · [Basic.Theorems](Theorems.lean) · [Limit.IncreasingLimit](../Limit/IncreasingLimit.lean)
 
 ## Files here
 
@@ -55,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Limit | 2 | [Basic/ProperFunctions](ProperFunctions.lean) → [Limit/IncreasingLimit](../Limit/IncreasingLimit.lean) |
 | Series | 1 | [Basic/Theorems](Theorems.lean) → [Series/Model](../Series/Model.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

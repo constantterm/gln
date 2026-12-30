@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Locally
 
 [ConeRadialIntegration/Main](Main.lean) → [LocallySymmetricSpaces/CupCone](../../Assembly/LocallySymmetricSpaces/CupCone.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L36) at line 36
+## Statement of `V_γ`
 
-~~~lean
-theorem ArtinGalois.CupProductOnCone.coneRad_holds : ArtinGalois.CupProductOnCone.ConeRad := by
-~~~
+In this directory, [ConeRadialIntegration.Parametrisation](Parametrisation.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ChangeOfVariables.lean](ChangeOfVariables.lean#L37) at line 37
+- $( j : J \thinspace X )$
 
-~~~lean
-theorem lhs_eq (η : X.ValuedDifferentialForm X.q) (β : X.ValuedDifferentialForm X.q') (hη : X.Closed0 false η) (hβ : X.Closed0 true β)
-~~~
+The conclusion is
+
+$$
+( \sigma \thinspace ( \gamma \thinspace X \thinspace \mathsf{hq} \thinspace j ) ) . 1 = V \thinspace X \thinspace \mathsf{hq} \thinspace \sigma \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem V_γ
+    (j : J X) :
+    (σ (γ X hq j)).1 = V X hq σ j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Coordinates"]
+    m1["Parametrisation"]
+    m2["Injectivity"]
+    m3["Derivative"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ConeRadialIntegration.Coordinates](Coordinates.lean) · [ConeRadialIntegration.Parametrisation](Parametrisation.lean) · [ConeRadialIntegration.Injectivity](Injectivity.lean) · [ConeRadialIntegration.Derivative](Derivative.lean)
 
 ## Files here
 
@@ -60,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [ConeRadialIntegration/Main](Main.lean) → [LocallySymmetricSpaces/CupCone](../../Assembly/LocallySymmetricSpaces/CupCone.lean) |
 | Topology | 1 | [ConeRadialIntegration/Main](Main.lean) → [CupProduct/DualFundamentalChainIntegral](../../Topology/CupProduct/DualFundamentalChainIntegral.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

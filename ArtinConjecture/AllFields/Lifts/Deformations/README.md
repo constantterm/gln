@@ -16,11 +16,51 @@ One exit from this directory is [Defs](Defs.lean), imported by [Lifts/Sheets/Def
 
 [Deformations/Defs](Defs.lean) → [Sheets/Defs](../Sheets/Defs.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L12) at line 12
+## Statement of `_root_.ArtinSoluble.isCont_int_iff`
 
-~~~lean
-structure ArtinianTestRing where
-~~~
+In a related module on the import path, [Cochains.Continuity](../../../SolubleLayers/SelmerGroups/Cochains/Continuity.lean#L168) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $[ \mathsf{CompactSpace} \thinspace T ]$
+
+Here $\mathbf{N1}$ denotes `IsLocallyConstant`.
+
+The conclusion is
+
+$$
+\mathsf{IsCont} \thinspace \mathbb{Z} \thinspace h \leftrightarrow \mathbf{N1} \thinspace h
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem _root_.ArtinSoluble.isCont_int_iff
+    [CompactSpace T] :
+    IsCont ℤ h ↔ IsLocallyConstant h
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Continuity"]
+    m1["Deformations.Defs"]
+    m2["TriangularAlgebra"]
+    m3["CompleteLocalRings.Defs"]
+    m4["Sheets.Defs"]
+    m5["SheetDefs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Cochains.Continuity](../../../SolubleLayers/SelmerGroups/Cochains/Continuity.lean) · [Deformations.Defs](Defs.lean) · [GaloisPoints.TriangularAlgebra](../../GaloisPoints/TriangularAlgebra.lean) · [CompleteLocalRings.Defs](../../../SolubleLayers/Algebra/CompleteLocalRings/Defs.lean) · [Sheets.Defs](../Sheets/Defs.lean) · [DirectSummands.SheetDefs](../DirectSummands/SheetDefs.lean)
 
 ## Files here
 
@@ -48,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | DirectSummands | 1 | [Deformations/Defs](Defs.lean) → [DirectSummands/SheetDefs](../DirectSummands/SheetDefs.lean) |
 | Sheets | 1 | [Deformations/Defs](Defs.lean) → [Sheets/Defs](../Sheets/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

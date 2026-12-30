@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [ShtukaSquare/Thi
 
 [ReductionRules/Main](Main.lean) → [ThickPoint/Main](../Main.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L158) at line 158
+## Statement of `mem_pow_iff`
 
-~~~lean
-theorem isStout {μ : Law L n} (h : μ.IsSpread 𝓖) (q : ℕ) : μ.IsStout 𝓖 q (4⁻¹ ^ (q + 1) / 144) := fun J _ a δ d0 => by
-~~~
+In this directory, [ReductionRules.Excesses](Excesses.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ReductionChain.lean](ReductionChain.lean#L110) at line 110
+- $\lbrace x : \iota \to E \rbrace$
 
-~~~lean
-theorem exists_rule (h : NearlyBoundedDimension K a q ε e (.range n) k k' δ ρ N) (lt : ρ < ρ') : ∃ (S : Set Site) (w : _) (p : K) (C X G : (lin K).Sub ι),
-~~~
+The conclusion is
+
+$$
+x \in B . \mathsf{pow} \thinspace \iota \leftrightarrow \forall i , \mathsf{ran} \thinspace ( x \thinspace i ) \le B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_pow_iff
+    {x : ι → E} :
+    x ∈ B.pow ι ↔ ∀ i, ran (x i) ≤ B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ApproximateVanishing"]
+    m1["Excesses"]
+    m2["PrimitiveRows"]
+    m3["TensorPowers"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ReductionRules.ApproximateVanishing](ApproximateVanishing.lean) · [ReductionRules.Excesses](Excesses.lean) · [ReductionRules.PrimitiveRows](PrimitiveRows.lean) · [ReductionRules.TensorPowers](TensorPowers.lean)
 
 ## Files here
 
@@ -62,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [ReductionRules/Main](Main.lean) → [ThickPoint/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

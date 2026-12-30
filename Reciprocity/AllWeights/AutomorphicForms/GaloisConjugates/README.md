@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [LocalLanglands/C
 
 [GaloisConjugates/Main](Main.lean) → [Conjugates/Main](../../../LocalLanglands/Conjugates/Main.lean) → [RankTwo/ClozelConjugation](../../../../GaussianModel/RankTwo/ClozelConjugation.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L88) at line 88
+## Statement of `isConjugate_iff`
 
-~~~lean
-theorem fromReciprocity_of : FromReciprocity := fun seam reciprocity descend F _ r P pos algebraic => by
-~~~
+In this directory, [GaloisConjugates.Main](Main.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ComplexAutomorphisms.lean](ComplexAutomorphisms.lean#L131) at line 131
+- $( h : \mathsf{Matches} \thinspace \sigma \thinspace \rho \thinspace P )$
 
-~~~lean
-theorem isIntegral_of_mem_roots {f : E[X]} (monic : f.Monic) (integral : ∀ n, IsIntegral ℤ (f.coeff n)) {z : ℂ} (hz : z ∈ (f.map ι).roots) :
-~~~
+The conclusion is
+
+$$
+\mathsf{IsConjugate} \thinspace \gamma \thinspace P \thinspace P^{\prime} \leftrightarrow \mathsf{Matches} \thinspace ( \sigma . \mathsf{trans} \thinspace \gamma ) \thinspace \rho \thinspace P^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isConjugate_iff
+    (h : Matches σ ρ P) :
+    IsConjugate γ P P' ↔ Matches (σ.trans γ) ρ P'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ComplexAutomorphisms"]
+    m1["GaloisConjugates.Main"]
+    m2["UniformWeilDeligne"]
+    m3["UnramifiedParameters"]
+    m4["Conjugates.Main"]
+    m5["InfinitePlaces"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GaloisConjugates.ComplexAutomorphisms](ComplexAutomorphisms.lean) · [GaloisConjugates.Main](Main.lean) · [GaloisConjugates.UniformWeilDeligne](UniformWeilDeligne.lean) · [GaloisConjugates.UnramifiedParameters](UnramifiedParameters.lean) · [Conjugates.Main](../../../LocalLanglands/Conjugates/Main.lean) · [Conjugates.InfinitePlaces](../../../LocalLanglands/Conjugates/InfinitePlaces.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LocalLanglands | 3 | [GaloisConjugates/Main](Main.lean) → [Conjugates/InfinitePlaces](../../../LocalLanglands/Conjugates/InfinitePlaces.lean) |
 | AdmissibleFields | 2 | [GaloisConjugates/Main](Main.lean) → [AdmissibleFields/ArithmeticCuspForms](../AdmissibleFields/ArithmeticCuspForms.lean) |
 | Assembly | 1 | [GaloisConjugates/Main](Main.lean) → [MainTheorems/ReciprocityFromHypothesisClasses](../../Assembly/MainTheorems/ReciprocityFromHypothesisClasses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

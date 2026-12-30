@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [GaussianModel/Ra
 
 [Degenerations/Main](Main.lean) → [RankTwo/Geometry](../../Geometry.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L68) at line 68
+## Statement of `dot_eq`
 
-~~~lean
-theorem eventually_nef {a} {D : F.S.Prim} (h : Nef (a, D)) : ∀ᶠ t : ℝ in 𝓝[>] 0, Nef (1 / 2, t • D) := by
-~~~
+In this directory, [Degenerations.RestrictionToSurface](RestrictionToSurface.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Projections/Main.lean](Projections/Main.lean#L15) at line 15
+- $( a : \mathsf{Agree} \thinspace h \thinspace \alpha \thinspace \beta )$
 
-~~~lean
-theorem inner_ultrapower_prim_eq_zero {F Ω : Ground} {f : F.Hom Ω} {D} (t : IsTrue D) (h : ∀ V, ⟪f.prim V, D⟫ = 0) {I : Type} (𝒰 : Ultrafilter I) (V) :
-~~~
+- $( q )$
+
+The conclusion is
+
+$$
+\mathsf{dot} \thinspace \alpha \thinspace ( h . \mathsf{cl} \thinspace q ) = \mathsf{dot} \thinspace \beta \thinspace ( h . \mathsf{cl} \thinspace q )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dot_eq
+    (a : Agree h α β)
+    (q) :
+    dot α (h.cl q) = dot β (h.cl q)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Projections.Main"]
+    m1["RestrictionToSurface"]
+    m2["ClassCalculus.Main"]
+    m3["SeveralSurfaces"]
+    m4["InductiveStep"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Projections.Main](Projections/Main.lean) · [Degenerations.RestrictionToSurface](RestrictionToSurface.lean) · [ClassCalculus.Main](../../BaseChange/ClassCalculus/Main.lean) · [ProductOfSurfaces.SeveralSurfaces](../ProductOfSurfaces/SeveralSurfaces.lean) · [Degenerations.InductiveStep](InductiveStep.lean)
 
 ## Subdirectories
 
@@ -75,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SteinbergRankThree | 13 | [Growth/FixedSystems](Growth/FixedSystems.lean) → [ProductGrowth/Main](../../../SteinbergRankThree/Descent/Tower/Boxes/ProductGrowth/Main.lean) |
 | Geometry.lean | 2 | [Degenerations/Main](Main.lean) → [RankTwo/Geometry](../../Geometry.lean) |
 | Tower | 2 | [Growth/ExtensionComparison](Growth/ExtensionComparison.lean) → [Balls/BallClassLimit](../Tower/Balls/BallClassLimit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

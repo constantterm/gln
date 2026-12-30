@@ -16,17 +16,47 @@ One exit from this directory is [PrimeSums](PrimeSums.lean), imported by [Founda
 
 [LFunctions/PrimeSums](PrimeSums.lean) → [Hecke/Main](../Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PrimeSums.lean](PrimeSums.lean#L88) at line 88
+## Statement of `additiveCharacter_eq_one`
 
-~~~lean
-theorem primeSums (rh : Statement.RiemannHypothesis) : PrimeSums := fun K _ _ ψ np ε pos => by
-~~~
+In this directory, [LFunctions.Poisson](Poisson.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Growth.lean](Growth.lean#L221) at line 221
+- $\lbrace x : \mathbb{R} \rbrace$
 
-~~~lean
-theorem logDeriv_le {δ : ℝ} (pos : 0 < δ) (le : δ ≤ 1 / 2) : ∃ C ≥ 0, ∀ {K : Type} [Field K] [NumberField K] {ψ : Hecke K}, ψ.RiemannHypothesisForCharacter →
-~~~
+The conclusion is
+
+$$
+\mathsf{ec} \thinspace x = 1 \leftrightarrow \exists n : \mathbb{Z} , x = n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem additiveCharacter_eq_one
+    {x : ℝ} :
+    ec x = 1 ↔ ∃ n : ℤ, x = n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RapidDecay"]
+    m1["Poisson"]
+    m2["IdealLatticePoisson"]
+    m3["TestFunctions"]
+    m4["PoissonSummation"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[LFunctions.RapidDecay](RapidDecay.lean) · [LFunctions.Poisson](Poisson.lean) · [LFunctions.IdealLatticePoisson](IdealLatticePoisson.lean) · [Chart.TestFunctions](../../../AllRanks/Chart/TestFunctions.lean) · [HeckeCharacters.PoissonSummation](../../../RankTwo/Automorphic/HeckeCharacters/PoissonSummation.lean)
 
 ## Files here
 
@@ -73,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 3 | [LFunctions/FunctionalEquation](FunctionalEquation.lean) → [Conductor/DedekindZeta](../../../../AutomorphicForms/GeneralLinear/NumberFields/LFunctions/Conductor/DedekindZeta.lean) |
 | Motives | 3 | [LFunctions/PrimeSums](PrimeSums.lean) → [ClassicalTheorems/PrimeWeights](../../Motives/ClassicalTheorems/PrimeWeights.lean) |
 | AllRanks | 2 | [LFunctions/Poisson](Poisson.lean) → [Chart/TestFunctions](../../../AllRanks/Chart/TestFunctions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

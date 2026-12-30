@@ -16,17 +16,49 @@ One exit from this directory is [NormalisedFrobeniusValue](NormalisedFrobeniusVa
 
 [WeightChangeAtP/NormalisedFrobeniusValue](NormalisedFrobeniusValue.lean) → [SemistableBase/Main](../SemistableBase/Main.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NormalisedFrobeniusValue.lean](NormalisedFrobeniusValue.lean#L386) at line 386
+## Statement of `bound`
 
-~~~lean
-theorem regroup {H H' : Subgroup (Γ p)} (hH' : IsOpen (H' : Set (Γ p))) (le : H' ≤ H) {T T₀ T₁ : Finset (Γ p)}
-~~~
+In this directory, [WeightChangeAtP.LefschetzShift](LefschetzShift.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ResidueDegreeElements.lean](ResidueDegreeElements.lean#L55) at line 55
+- $( \mathsf{hV} : \mathsf{iSupIndep} \thinspace V )$
 
-~~~lean
-theorem deg_mul {h F : Γ p} {f : ℕ} (hh : Deg h 0 0) (hF : Deg F 0 f) : Deg (h * F) 0 f := fun x hx => by
-~~~
+The conclusion is
+
+$$
+\exists B : \mathbb{N} , \forall j : \mathbb{Z} , B \lt j . \mathsf{natAbs} \to V \thinspace j = \bot
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bound
+    (hV : iSupIndep V) :
+    ∃ B : ℕ, ∀ j : ℤ, B < j.natAbs → V j = ⊥
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["LefschetzShift"]
+    m2["EmbeddingsAndPlaces"]
+    m3["DeRhamCoefficients"]
+    m4["IntegralCrystalline<br/>Characters"]
+    m5["BlockDiagonalBasis"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [WeightChangeAtP.LefschetzShift](LefschetzShift.lean) · [DefiniteUnitaryGroups.EmbeddingsAndPlaces](../../../../Functoriality/SmallRank/AutomorphicForms/DefiniteUnitaryGroups/EmbeddingsAndPlaces.lean) · [PeriodRings.DeRhamCoefficients](../../../../Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/DeRhamCoefficients.lean) · [WeightChangeAtP.IntegralCrystallineCharacters](IntegralCrystallineCharacters.lean) · [WeightChangeAtP.BlockDiagonalBasis](BlockDiagonalBasis.lean)
 
 ## Files here
 
@@ -75,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 11 | [WeightChangeAtP/BlockDiagonalBasis](BlockDiagonalBasis.lean) → [LocalData/DecompositionGroupTwist](../../GaloisRepresentations/LocalData/DecompositionGroupTwist.lean) |
 | DiagonalPoints | 10 | [WeightChangeAtP/CrystallineCharacterSlope](CrystallineCharacterSlope.lean) → [DiagonalPoints/ResidueDegrees](../DiagonalPoints/ResidueDegrees.lean) |
 | ArtinConjecture | 8 | [WeightChangeAtP/IntegralCrystallineCharacters](IntegralCrystallineCharacters.lean) → [UnramifiedRepresentation/Characters](../../../../ArtinConjecture/GaloisFields/GaloisRepresentations/UnramifiedRepresentation/Characters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

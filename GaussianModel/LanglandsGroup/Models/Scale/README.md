@@ -16,17 +16,45 @@ One exit from this directory is [CodesOfRescaling](CodesOfRescaling.lean), impor
 
 [Scale/CodesOfRescaling](CodesOfRescaling.lean) → [Models/MatrixModel](../MatrixModel.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CodesOfRescaling.lean](CodesOfRescaling.lean#L39) at line 39
+## Statement of `size_member`
 
-~~~lean
-theorem exists_ground (charges : HasCharges L C) :
-~~~
+In this directory, [Scale.LargeMatrices](LargeMatrices.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LargeMatrices.lean](LargeMatrices.lean#L21) at line 21
+- $( i )$
 
-~~~lean
-theorem exists_large (𝓦 : Wide τ K L) (one : 𝓦.unit = 1) : ∃ 𝓜 : LargeMatrices K L, 𝓜.div = 𝓦.div := by
-~~~
+The conclusion is
+
+$$
+\mathsf{size} \thinspace ( \mathsf{member} \thinspace \tau \thinspace i ) = \tau . N \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem size_member
+    (i) :
+    size (member τ i) = τ.N i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Matrices"]
+    m1["LargeMatrices"]
+    m2["CoordinateRanks"]
+    m3["CodesOfRescaling"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Theta.Matrices](Theta/Matrices.lean) · [Scale.LargeMatrices](LargeMatrices.lean) · [ExactSolutions.CoordinateRanks](../../../MaassForms/TwoLegs/ExactSolutions/CoordinateRanks.lean) · [Scale.CodesOfRescaling](CodesOfRescaling.lean)
 
 ## Subdirectories
 
@@ -60,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MatrixModel.lean | 1 | [Scale/CodesOfRescaling](CodesOfRescaling.lean) → [Models/MatrixModel](../MatrixModel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

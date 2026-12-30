@@ -16,17 +16,59 @@ One exit from this directory is [PrimePowerOrders](PrimePowerOrders.lean), impor
 
 [Zsigmondy/PrimePowerOrders](PrimePowerOrders.lean) → [ExponentOne/ArithmeticPart](../../FundamentalGroups/ExponentOne/ArithmeticPart.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PrimePowerOrders.lean](PrimePowerOrders.lean#L88) at line 88
+## Statement of `prime_pow_lt_of_orderOf_eq`
 
-~~~lean
-theorem existsPrimeOrderOfEqPrimePow_holds : PadicSections.G.ExistsPrimeOrderOfEqPrimePow := by
-~~~
+In a related module on the import path, [ExponentOne.ArithmeticPart](../../FundamentalGroups/ExponentOne/ArithmeticPart.lean#L25) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L6) at line 6
+- $\lbrace p \thinspace r \thinspace k \thinspace q : \mathbb{N} \rbrace$
 
-~~~lean
-def ExistsPrimeOrderOfEqPrimePow : Prop :=
-~~~
+- $( \mathsf{hr} : r . \mathsf{Prime} )$
+
+- $( \mathsf{hq} : q . \mathsf{Prime} )$
+
+- $( \mathsf{hk} : 1 \le k )$
+
+- $( h : \mathsf{orderOf} \thinspace ( p : \mathsf{ZMod} \thinspace r ) = q^{k} )$
+
+The conclusion is
+
+$$
+q^{k} \lt r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma prime_pow_lt_of_orderOf_eq
+    {p r k q : ℕ}
+    (hr : r.Prime)
+    (hq : q.Prime)
+    (hk : 1 ≤ k)
+    (h : orderOf (p : ZMod r) = q ^ k) :
+    q ^ k < r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PrimePowerOrders"]
+    m1["ArithmeticPart"]
+    m2["Statement"]
+    m3["Reduction"]
+    m4["LocalFromParts"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m1
+    m1 --> m4
+```
+
+[Zsigmondy.PrimePowerOrders](PrimePowerOrders.lean) · [ExponentOne.ArithmeticPart](../../FundamentalGroups/ExponentOne/ArithmeticPart.lean) · [Zsigmondy.Statement](Statement.lean) · [ExponentOne.Reduction](../../FundamentalGroups/ExponentOne/Reduction.lean) · [FunctionFieldHomomorphisms.LocalFromParts](../../Assembly/FunctionFieldHomomorphisms/LocalFromParts.lean)
 
 ## Files here
 
@@ -44,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FundamentalGroups | 1 | [Zsigmondy/PrimePowerOrders](PrimePowerOrders.lean) → [ExponentOne/ArithmeticPart](../../FundamentalGroups/ExponentOne/ArithmeticPart.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

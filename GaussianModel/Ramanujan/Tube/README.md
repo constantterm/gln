@@ -16,17 +16,48 @@ One exit from this directory is [WittVectors/SquareZero](WittVectors/SquareZero.
 
 [WittVectors/SquareZero](WittVectors/SquareZero.lean) → [LinearShtukas/WittDisc](../../ArthurParameters/AmbientVariety/LinearShtukas/WittDisc.lean) → … 4 modules … → [Results/Beyond](../../../Results/Beyond.lean) → [Results/All](../../../Results/All.lean)
 
-From [WittVectors/SquareZero.lean](WittVectors/SquareZero.lean#L105) at line 105
+## Statement of `exists_two_le`
 
-~~~lean
-theorem Φ_inv {g : (ParahoricSubring ι T)ˣ} (h : Tiny J X) (e : g.1.1 = 1 + X) : s.Φ g⁻¹.1 = 1 - s.conj T X := by
-~~~
+In this directory, [Tube.LocalFieldExists](LocalFieldExists.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WittVectors/Parahoric.lean](WittVectors/Parahoric.lean#L103) at line 103
+- $( p : \mathbb{N} )$
 
-~~~lean
-theorem map_conj (s' : Step ι' κ' e) (g : R →+* S) (a : ∀ c, g (ι c) = ι' c) (b : ∀ c, g (κ c) = κ' c) (h : Matrix I I (Witt ι)) :
-~~~
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+The conclusion is
+
+$$
+\exists F : \mathsf{Local} , F . p = p \land 2 \le F . f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_two_le
+    (p : ℕ)
+    [Fact p.Prime] :
+    ∃ F : Local, F.p = p ∧ 2 ≤ F.f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalField"]
+    m1["LocalFieldExists"]
+    m2["ProjectiveSpaceLoop"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[WittVectors.LocalField](WittVectors/LocalField.lean) · [Tube.LocalFieldExists](LocalFieldExists.lean) · [HodgeSign.ProjectiveSpaceLoop](../HodgeSign/ProjectiveSpaceLoop.lean) · [HodgeSign.Main](../HodgeSign/Main.lean)
 
 ## Subdirectories
 
@@ -71,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HodgeSign | 2 | [Tube/LocalFieldExists](LocalFieldExists.lean) → [HodgeSign/ProjectiveSpaceLoop](../HodgeSign/ProjectiveSpaceLoop.lean) |
 | FormalSchemes | 1 | [Foliations/Completion](FormalScheme/Foliations/Completion.lean) → [Completion/AdicCompletion](../FormalSchemes/Completion/AdicCompletion.lean) |
 | Lattice | 1 | [WittVectors/Perfect](WittVectors/Perfect.lean) → [Lattice/Defs](../Lattice/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

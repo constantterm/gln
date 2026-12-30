@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CurveMo
 
 [DivisorPullback/Main](Main.lean) → [CurveModels/Part02](../../Assembly/CurveModels/Part02.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L58) at line 58
+## Statement of `isDivOf_iff`
 
-~~~lean
-theorem divisorPullback_holds (hCl : H.CollinearPoints) (hE1 : E1) (hE2 : E2) : E3 := by
-~~~
+In this directory, [DivisorPullback.ValueZeroIffPole](ValueZeroIffPole.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalOrders.lean](LocalOrders.lean#L51) at line 51
+- $\lbrace f : L \rbrace$
 
-~~~lean
-theorem ll (hE1 : E1) (ha : IsLegendreParameter a) {x y : L} (h : (LegendreAffineCurve (algebraMap K L a)).Nonsingular x y) (hu : IsNonconstantPoint a (.some x y h : PtL a L))
-~~~
+- $( \mathsf{hf} : f \ne 0 )$
+
+- $( D : \mathsf{HDiv} \thinspace K \thinspace L )$
+
+The conclusion is
+
+$$
+\mathsf{IsDivOf} \thinspace K \thinspace L \thinspace f \thinspace D \leftrightarrow \forall Q , D \thinspace Q = \mathsf{ord} \thinspace Q \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isDivOf_iff
+    {f : L}
+    (hf : f ≠ 0)
+    (D : HDiv K L) :
+    IsDivOf K L f D ↔ ∀ Q, D Q = ord Q f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["ValueZeroIffPole"]
+    m2["RiemannRochSpaceOrders"]
+    m3["FibreDivisor"]
+    m4["RegularTranslate"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[DivisorPushforward.Main](../DivisorPushforward/Main.lean) · [DivisorPullback.ValueZeroIffPole](ValueZeroIffPole.lean) · [Divisors.RiemannRochSpaceOrders](../../Curves/Divisors/RiemannRochSpaceOrders.lean) · [DivisorPullback.FibreDivisor](FibreDivisor.lean) · [TiltMap.RegularTranslate](../../RigidGeometry/TiltMap/RegularTranslate.lean)
 
 ## Files here
 
@@ -63,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 1 | [DivisorPullback/LocalOrders](LocalOrders.lean) → [IntegralFunctions/AddConstant](../../Curves/IntegralFunctions/AddConstant.lean) |
 | ParallelogramLaw | 1 | [DivisorPullback/Main](Main.lean) → [ParallelogramLaw/DegreeNeg](../ParallelogramLaw/DegreeNeg.lean) |
 | SupersingularFrobenius | 1 | [DivisorPullback/Main](Main.lean) → [SupersingularFrobenius/GenericPoint](../SupersingularFrobenius/GenericPoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

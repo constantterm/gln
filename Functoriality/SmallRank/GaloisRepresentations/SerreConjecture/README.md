@@ -16,17 +16,49 @@ One exit from this directory is [CrystallineLogarithm](CrystallineLogarithm.lean
 
 [SerreConjecture/CrystallineLogarithm](CrystallineLogarithm.lean) → [AutomorphyLifting/KrasnerCrystalline](../AutomorphyLifting/KrasnerCrystalline.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CrystallineLogarithm.lean](CrystallineLogarithm.lean#L396) at line 396
+## Statement of `mem_coeffResidueField`
 
-~~~lean
-theorem automorphyBigResidualImage_of_fontaineMazur (h : FontaineMazurStatements.FontaineMazurParallelWeight) : RankTwoAutomorphy.AutomorphyBigResidualImage := by
-~~~
+In this directory, [SerreConjecture.HyperplanePencilLattice](HyperplanePencilLattice.lean#L289) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Polarization.lean](Polarization.lean#L214) at line 214
+- $\lbrace x : \mathsf{kl} \thinspace l \rbrace$
 
-~~~lean
-theorem knF (gl : BaseChangeAndInduction.Glob) (hU : AutomorphyLifting.E.T.UpF) (hW : AutomorphyLifting.E.JacobiSumWeightsMetabelianRigidity) (hIw : AutomorphyLifting.T.PotentiallyIwahoriLevel) (hB : Au…
-~~~
+The conclusion is
+
+$$
+x \in \mathsf{kE} \thinspace E \leftrightarrow \exists o , \mathsf{rs} \thinspace E \thinspace o = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mem_coeffResidueField
+    {x : kl l} :
+    x ∈ kE E ↔ ∃ o, rs E o = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExtensionClassTransfer"]
+    m1["HyperplanePencilLattice"]
+    m2["TeichmullerLift"]
+    m3["AnalyticCurves"]
+    m4["CocycleLift"]
+    m5["EnormousImageCommutator"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SerreConjecture.ExtensionClassTransfer](ExtensionClassTransfer.lean) · [SerreConjecture.HyperplanePencilLattice](HyperplanePencilLattice.lean) · [SerreConjecture.TeichmullerLift](TeichmullerLift.lean) · [LocalLiftingRings.AnalyticCurves](../LocalLiftingRings/AnalyticCurves.lean) · [SerreConjecture.CocycleLift](CocycleLift.lean) · [TaylorWilesCM.EnormousImageCommutator](../TaylorWilesCM/EnormousImageCommutator.lean)
 
 ## Files here
 
@@ -86,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinConjecture | 4 | [SerreConjecture/CrystallineDeterminant](CrystallineDeterminant.lean) → [CrystallineConnection/RankOneLattices](../../../../ArtinConjecture/GaloisFields/PadicHodgeTheory/CrystallineConnection/RankOneLattices.lean) |
 | Assembly | 2 | [SerreConjecture/CharacteristicZeroLift](CharacteristicZeroLift.lean) → [EllipticCurves/TotallyRealModularity](../../Assembly/EllipticCurves/TotallyRealModularity.lean) |
 | FontaineMazurGL2 | 2 | [SerreConjecture/CrystallineLogarithm](CrystallineLogarithm.lean) → [FontaineMazurGL2/Main](../FontaineMazurGL2/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

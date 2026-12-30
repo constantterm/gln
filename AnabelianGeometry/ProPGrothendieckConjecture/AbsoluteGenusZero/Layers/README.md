@@ -16,11 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [ProPGrothendieck
 
 [Layers/Main](Main.lean) → [AbsoluteGenusZero/Assembly](../Assembly.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L49) at line 49
+## Statement of `apply_mem_mp_iff`
 
-~~~lean
-theorem layersGenusZero_of_layer_lemmas (l0 : L0) (l1 : L1) (l2 : L2) : LayersGenusZero := fun p _ n P _ _ _ S => by
-~~~
+In this directory, [Layers.Main](Main.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( y : P )$
+
+The conclusion is
+
+$$
+\kappa . 1 . 1 \thinspace y \in \mathsf{CuspidalAut} . \mathsf{mp} \thinspace \kappa \thinspace O \leftrightarrow y \in O
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem apply_mem_mp_iff
+    (y : P) :
+    κ.1.1 y ∈ CuspidalAut.mp κ O ↔ y ∈ O
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CrossRatioCovering"]
+    m1["Main"]
+    m2["Assembly"]
+    m3["Part07"]
+    m4["CuspidalDivisorRoots"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[AbsoluteGenusZero.CrossRatioCovering](../CrossRatioCovering.lean) · [Layers.Main](Main.lean) · [AbsoluteGenusZero.Assembly](../Assembly.lean) · [SectionOne.Part07](../../LemmasTwo/SectionOne/Part07.lean) · [CuspCoordinates.CuspidalDivisorRoots](../CuspCoordinates/CuspidalDivisorRoots.lean)
 
 ## Files here
 
@@ -45,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly.lean | 1 | [Layers/Main](Main.lean) → [AbsoluteGenusZero/Assembly](../Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

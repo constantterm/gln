@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [CoverMultiplicities/Main](Main.lean) → [VisiblePoints/StepsAndIndependence](../StepsAndIndependence.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L14) at line 14
+## Statement of `mult80_main_atEveryPrime`
 
-~~~lean
-theorem mult80_main_atEveryPrime (p : ℕ) [Fact p.Prime] : W80.CoverMultiplicityReductionAtEveryPrime p := by
-~~~
+In this directory, [CoverMultiplicities.Main](Main.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ScaledModule.lean](ScaledModule.lean#L70) at line 70
+- $( p : \mathbb{N} )$
 
-~~~lean
-theorem scaledLatticePoint_beta_atEveryPrime {ab : X.F → M.B} {D : X.F → Fin M1.R → padicIntMvPowerSeries p M.h}
-~~~
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+Here $\mathbf{N1}$ denotes `CoverMultiplicityReductionAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathsf{W80} . \mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mult80_main_atEveryPrime
+    (p : ℕ)
+    [Fact p.Prime] :
+    W80.CoverMultiplicityReductionAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Counting"]
+    m1["Main"]
+    m2["DepthZeroStep"]
+    m3["MultiplicityStatements"]
+    m4["StepsAndIndependence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CoverMultiplicities.Counting](Counting.lean) · [CoverMultiplicities.Main](Main.lean) · [CoverMultiplicities.DepthZeroStep](DepthZeroStep.lean) · [VisiblePoints.MultiplicityStatements](../MultiplicityStatements.lean) · [VisiblePoints.StepsAndIndependence](../StepsAndIndependence.lean)
 
 ## Files here
 
@@ -57,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | StepsAndIndependence.lean | 1 | [CoverMultiplicities/Main](Main.lean) → [VisiblePoints/StepsAndIndependence](../StepsAndIndependence.lean) |
 | TowerBranchPoint | 1 | [CoverMultiplicities/ScaledModule](ScaledModule.lean) → [Multiplicities/ChainStep](../../TowerBranchPoint/Multiplicities/ChainStep.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

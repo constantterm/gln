@@ -16,17 +16,49 @@ One exit from this directory is [AdelicEigenfunctions](AdelicEigenfunctions.lean
 
 [LaplaceEigenvalues/AdelicEigenfunctions](AdelicEigenfunctions.lean) → [LaplaceEigenvalues/PositiveDeterminantPart](../Proofs/LaplaceEigenvalues/PositiveDeterminantPart.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [AdelicEigenfunctions.lean](AdelicEigenfunctions.lean#L20) at line 20
+## Statement of `wd_zero`
 
-~~~lean
-structure Psi (N : ℕ) (ψ : GL (Fin n) ℝ → ℂ) : Prop where
-~~~
+In a related module on the import path, [LaplaceEigenvalues.CasimirTranslation](../Proofs/LaplaceEigenvalues/CasimirTranslation.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CasimirOperator.lean](CasimirOperator.lean#L12) at line 12
+- $( w : \mathsf{List} \thinspace ( \mathsf{Fin} \thinspace n \times \mathsf{Fin} \thinspace n ) )$
 
-~~~lean
-def om {n : ℕ} (f : GL (Fin n) ℝ → ℂ) (x : GL (Fin n) ℝ) : ℂ := ∑ a, ∑ b, wd [(a, b), (b, a)] f x
-~~~
+The conclusion is
+
+$$
+\mathsf{wd} \thinspace w \thinspace ( 0 : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace \mathbb{R} \to \mathbb{C} ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wd_zero
+    (w : List (Fin n × Fin n)) :
+    wd w (0 : GL (Fin n) ℝ → ℂ) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CasimirOperator"]
+    m1["CasimirTranslation"]
+    m2["SphericalSquareEstimates"]
+    m3["ClassicalLaplacian"]
+    m4["AdelicEigenfunctions"]
+    m5["SumOfSquares"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[LaplaceEigenvalues.CasimirOperator](CasimirOperator.lean) · [LaplaceEigenvalues.CasimirTranslation](../Proofs/LaplaceEigenvalues/CasimirTranslation.lean) · [GodementJacquet.SphericalSquareEstimates](../GodementJacquet/SphericalSquareEstimates.lean) · [Background.ClassicalLaplacian](../Background/ClassicalLaplacian.lean) · [LaplaceEigenvalues.AdelicEigenfunctions](AdelicEigenfunctions.lean) · [LaplaceEigenvalues.SumOfSquares](../Proofs/LaplaceEigenvalues/SumOfSquares.lean)
 
 ## Files here
 
@@ -57,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Proofs | 28 | [LaplaceEigenvalues/AdelicEigenfunctions](AdelicEigenfunctions.lean) → [LaplaceEigenvalues/AdelicToMaass](../Proofs/LaplaceEigenvalues/AdelicToMaass.lean) |
 | NumberFields | 1 | [LaplaceEigenvalues/AdelicEigenfunctions](AdelicEigenfunctions.lean) → [MaassNewformsLeastEigenvalue/Steps](../NumberFields/AutomorphicForms/MaassNewformsLeastEigenvalue/Steps.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

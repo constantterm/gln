@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [GradedMatrixComparison/Main](Main.lean) → [ClosedGroupsModuloCusps/PlaneTheorems](../PlaneTheorems.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L17) at line 17
+## Statement of `mem_holomorphicFamilies_iff`
 
-~~~lean
-theorem cm_main : ClosedSurfaceClasses.Cmp_Cut p := by
-~~~
+In this directory, [GradedMatrixComparison.HolomorphicFamilyRing](HolomorphicFamilyRing.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HolomorphicFamilyRing.lean](HolomorphicFamilyRing.lean#L31) at line 31
+- $\lbrace S : \mathsf{Subring} \thinspace ( U \to \mathsf{PowerSeries} \thinspace \mathsf{CC} ) \rbrace$
 
-~~~lean
-theorem cm_const {T T' : U → Matrix (Fin R) (Fin R) (PowerSeries CC)}
-~~~
+- $\lbrace g : U \to \mathsf{PowerSeries} \thinspace \mathsf{CC} \rbrace$
+
+The conclusion is
+
+$$
+g \in \mathsf{cmK} \thinspace \mathsf{hF} \thinspace \mathsf{hio} \thinspace \mathsf{hL} \thinspace S \leftrightarrow g \in S \land \forall t , \mathsf{Hol} \thinspace ( \beta \thinspace t ) \thinspace ( g \thinspace t )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_holomorphicFamilies_iff
+    {S : Subring (U → PowerSeries CC)}
+    {g : U → PowerSeries CC} :
+    g ∈ cmK hF hio hL S ↔ g ∈ S ∧ ∀ t, Hol (β t) (g t)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalComparison"]
+    m1["HolomorphicFamilyRing"]
+    m2["PointwiseRanks"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[GradedMatrixComparison.LocalComparison](LocalComparison.lean) · [GradedMatrixComparison.HolomorphicFamilyRing](HolomorphicFamilyRing.lean) · [GradedMatrixComparison.PointwiseRanks](PointwiseRanks.lean) · [GradedMatrixComparison.Main](Main.lean)
 
 ## Files here
 
@@ -62,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 1 | [GradedMatrixComparison/Main](Main.lean) → [GradedMatrixComparison/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ClosedGroupsModuloCusps/GradedMatrixComparison/Main.lean) |
 | PlaneTheorems.lean | 1 | [GradedMatrixComparison/Main](Main.lean) → [ClosedGroupsModuloCusps/PlaneTheorems](../PlaneTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

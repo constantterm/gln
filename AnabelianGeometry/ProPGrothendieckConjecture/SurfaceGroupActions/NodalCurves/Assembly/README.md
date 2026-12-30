@@ -16,17 +16,48 @@ One exit from this directory is [Part02](Part02.lean), imported by [HyperbolicCu
 
 [Assembly/Part02](Part02.lean) → [FixedSubspaceLimit/Main](../../../HyperbolicCurves/FixedSubspaceLimit/Main.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part02.lean](Part02.lean#L41) at line 41
+## Statement of `reductionDifferentialsStatement_holds`
 
-~~~lean
-theorem nodalCurveLimits_holds : NodalCurveLimits := nodalCurveLimits_of_residueCurvesAndSheets functionAndNormValues_holds dualisingSheafSections_holds t_head.2.2.2.1 uk_holds ult_holds overValuationSu…
-~~~
+In this directory, [Assembly.Part02](Part02.lean#L38) gives the following theorem. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L75) at line 75
+Here $\mathbf{N1}$ denotes `ReductionDifferentialsStatement`.
 
-~~~lean
-theorem periodStatement_holds : PeriodStatement := per_of_nrm_gen functionAndNormValues_holds dualisingSheafSections_holds
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem reductionDifferentialsStatement_holds :
+    ReductionDifferentialsStatement
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["Part02"]
+    m2["Counting.Main"]
+    m3["PlacesOverPoint"]
+    m4["FixedSubspaceLimit.Main"]
+    m5["TraceDecomposition"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Assembly.Part01](Part01.lean) · [Assembly.Part02](Part02.lean) · [Counting.Main](../Counting/Main.lean) · [Counting.PlacesOverPoint](../Counting/PlacesOverPoint.lean) · [FixedSubspaceLimit.Main](../../../HyperbolicCurves/FixedSubspaceLimit/Main.lean) · [PuncturedCurves.TraceDecomposition](../../../HyperbolicCurves/PuncturedCurves/TraceDecomposition.lean)
 
 ## Files here
 
@@ -57,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | HyperbolicCurves | 4 | [Assembly/Part02](Part02.lean) → [FixedSubspaceLimit/Main](../../../HyperbolicCurves/FixedSubspaceLimit/Main.lean) |
 | OpenImageFamilies | 1 | [Assembly/Part02](Part02.lean) → [OpenImageFamilies/Main](../../OpenImageFamilies/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

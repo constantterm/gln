@@ -16,17 +16,46 @@ One exit from this directory is [SupercuspidalConjugation](SupercuspidalConjugat
 
 [DivisionAlgebraRepresentations/SupercuspidalConjugation](SupercuspidalConjugation.lean) → [Conjugates/Propositions](../../../../Reciprocity/LocalLanglands/Conjugates/Propositions.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SupercuspidalConjugation.lean](SupercuspidalConjugation.lean#L468) at line 468
+## Statement of `zmod_two_eq_one_or_eq_zero`
 
-~~~lean
-theorem supercuspidal_of_isConjugateRep {E : Type} [Field E] [NumberField E] {w : Pl E} {n : ℕ} {σ σ' : Rp (AutomorphicComparison.GLv (Fin n) w)}
-~~~
+In this directory, [DivisionAlgebraRepresentations.SupercuspidalConjugation](SupercuspidalConjugation.lean#L191) gives the following theorem. Section variables and instances remain in scope.
 
-From [CharactersMatchingElements.lean](CharactersMatchingElements.lean#L668) at line 668
+The conclusion is
 
-~~~lean
-theorem tSat (hP : AutomorphicRepresentationsGL.LocalGLRepresentationTheorems) (hX : AutomorphicRepresentationsGL.T.LocalLanglandsCompatibilities) (hW : T.Weil) (hD : T.Dec) (hR : T.Rec) : FirstHeckeOpe…
-~~~
+$$
+\forall y : \mathsf{ZMod} \thinspace 2 , y = 1 \lor y = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem zmod_two_eq_one_or_eq_zero :
+    ∀ y : ZMod 2, y = 1 ∨ y = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Characters<br/>MatchingElements"]
+    m1["SupercuspidalConjugation"]
+    m2["CharacterDecomposition"]
+    m3["IntermediateStatements"]
+    m4["TameCharacters"]
+    m5["Propositions"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[DivisionAlgebraRepresentations.CharactersMatchingElements](CharactersMatchingElements.lean) · [DivisionAlgebraRepresentations.SupercuspidalConjugation](SupercuspidalConjugation.lean) · [WeilDeligne.CharacterDecomposition](../../GaloisRepresentations/WeilDeligne/CharacterDecomposition.lean) · [DefiniteUnitaryGroups.IntermediateStatements](../../AutomorphicForms/DefiniteUnitaryGroups/IntermediateStatements.lean) · [DivisionAlgebraRepresentations.TameCharacters](TameCharacters.lean) · [Conjugates.Propositions](../../../../Reciprocity/LocalLanglands/Conjugates/Propositions.lean)
 
 ## Files here
 
@@ -62,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reciprocity | 2 | [DivisionAlgebraRepresentations/SupercuspidalConjugation](SupercuspidalConjugation.lean) → [Conjugates/Propositions](../../../../Reciprocity/LocalLanglands/Conjugates/Propositions.lean) |
 | TraceFormula | 2 | [DivisionAlgebraRepresentations/TameCharacters](TameCharacters.lean) → [JacquetLanglands/LocalMatching](../../TraceFormula/JacquetLanglands/LocalMatching.lean) |
 | ArtinConjecture | 1 | [DivisionAlgebraRepresentations/TameCharacters](TameCharacters.lean) → [CyclicBaseChange/Independence](../../../../ArtinConjecture/SolubleLayers/AutomorphicForms/CyclicBaseChange/Independence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

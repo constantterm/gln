@@ -16,17 +16,44 @@ One exit from this directory is [InertUniformiser](InertUniformiser.lean), impor
 
 [QuadraticExtensions/InertUniformiser](InertUniformiser.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InertUniformiser.lean](InertUniformiser.lean#L32) at line 32
+## Statement of `ArtinGalois.AutomorphicHeckeAnalysis.InertPeriodSum.inertUnif_holds`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.InertPeriodSum.inertUnif_holds : ArtinGalois.AutomorphicHeckeAnalysis.InertPeriodSum.InertUnif := by
-~~~
+In this directory, [QuadraticExtensions.InertUniformiser](InertUniformiser.lean#L32) gives the following theorem. Section variables and instances remain in scope.
 
-From [SplitConjugation.lean](SplitConjugation.lean#L6) at line 6
+Here $\mathbf{N1}$ denotes `AutomorphicHeckeAnalysis`.
 
-~~~lean
-theorem split_completion_conjugation_exists : ArtinGalois.AutomorphicHeckeAnalysis.RieszLocalDistributionExistence.CjS := by
-~~~
+The conclusion is
+
+$$
+\mathsf{ArtinGalois} . \mathbf{N1} . \mathsf{InertPeriodSum} . \mathsf{InertUnif}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ArtinGalois.AutomorphicHeckeAnalysis.InertPeriodSum.inertUnif_holds :
+    ArtinGalois.AutomorphicHeckeAnalysis.InertPeriodSum.InertUnif
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InertObjects"]
+    m1["InertUniformiser"]
+    m2["AsaiPeriodSum"]
+    m3["Part01"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[FlickerIntegrals.InertObjects](../../LFunctions/FlickerIntegrals/InertObjects.lean) · [QuadraticExtensions.InertUniformiser](InertUniformiser.lean) · [UnramifiedComputations.AsaiPeriodSum](../../Statements/UnramifiedComputations/AsaiPeriodSum.lean) · [Assembly.Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean)
 
 ## Files here
 
@@ -54,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 2 | [QuadraticExtensions/InertUniformiser](InertUniformiser.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

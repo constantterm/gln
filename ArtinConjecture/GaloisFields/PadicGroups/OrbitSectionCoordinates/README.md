@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [TraceFormula/Non
 
 [OrbitSectionCoordinates/Main](Main.lean) → [NonsplitOrbitChange/Main](../../TraceFormula/NonsplitOrbitChange/Main.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L15) at line 15
+## Statement of `indexMatching_right_inv`
 
-~~~lean
-theorem theta_holds : OrbitSectionsMeasurePreserving (F := F) (k := k) := by
-~~~
+In this directory, [OrbitSectionCoordinates.CoordinateMatching](CoordinateMatching.lean#L77) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MeasurePreserving.lean](MeasurePreserving.lean#L88) at line 88
+- $( o : \mathbf{N1} \thinspace n \thinspace r \thinspace j \thinspace L )$
 
-~~~lean
-theorem thetaE (hrj : r < j) (hjn : j < n) (hL : j + r = n + L) (h2r : 2 * r < n) (hL1 : 1 ≤ L)
-~~~
+Here $\mathbf{N1}$ denotes `AdmissibleParameters`.
+
+The conclusion is
+
+$$
+\forall i , \mathsf{e21} \thinspace o \thinspace ( \mathsf{e12} \thinspace o \thinspace i ) = i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem indexMatching_right_inv
+    (o : AdmissibleParameters n r j L) :
+    ∀ i, e21 o (e12 o i) = i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BlockFactorisation"]
+    m1["CoordinateMatching"]
+    m2["MatchingEntries"]
+    m3["LowerLevelDependence"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[OrbitSectionCoordinates.BlockFactorisation](BlockFactorisation.lean) · [OrbitSectionCoordinates.CoordinateMatching](CoordinateMatching.lean) · [NonsplitSectionChange.MatchingEntries](../../TraceFormula/NonsplitSectionChange/MatchingEntries.lean) · [OrbitSectionCoordinates.LowerLevelDependence](LowerLevelDependence.lean)
 
 ## Files here
 
@@ -69,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TraceFormula | 1 | [OrbitSectionCoordinates/Main](Main.lean) → [NonsplitOrbitChange/Main](../../TraceFormula/NonsplitOrbitChange/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

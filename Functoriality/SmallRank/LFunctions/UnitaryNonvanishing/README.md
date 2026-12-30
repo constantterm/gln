@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/Shift
 
 [UnitaryNonvanishing/Main](Main.lean) → [ShiftedNonvanishing/Main](../ShiftedNonvanishing/Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `lo_eq_lo`
 
-~~~lean
-theorem nonVan (I : AutomorphicTensorProduct.In) (F : AutomorphicTensorProduct.Fl) (hU : UnitaryLift.UnramifiedCMComparison) (h : UnitaryLift.NonVan0) : AutomorphicTensorProduct.NonVan :=
-~~~
+In this directory, [UnitaryNonvanishing.MellinArgument](MellinArgument.lean#L376) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ReferenceTwist.lean](ReferenceTwist.lean#L264) at line 264
+- $( i \thinspace j : \mathsf{Fin} \thinspace n )$
 
-~~~lean
-theorem core (I : In) (hA : GenericClassSegments) (hC : IrreducibleProductProperties) (T : Types k (2 * n + 1)) (l : ArithProgressionWeights k) (X : Isob k) (uX : AutomorphicTensorProduct.Unit X)
-~~~
+The conclusion is
+
+$$
+\mathsf{lo} \thinspace n \thinspace i = \mathsf{lo} \thinspace n \thinspace j \leftrightarrow i = j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lo_eq_lo
+    (i j : Fin n) :
+    lo n i = lo n j ↔ i = j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MatrixGroups"]
+    m1["MellinArgument"]
+    m2["IntermediateStatements"]
+    m3["Northcott"]
+    m4["AveragedIdentity"]
+    m5["Hypotheses"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AdelicGroups.MatrixGroups](../../Adeles/AdelicGroups/MatrixGroups.lean) · [UnitaryNonvanishing.MellinArgument](MellinArgument.lean) · [TemperedForms.IntermediateStatements](../../AutomorphicForms/TemperedForms/IntermediateStatements.lean) · [UnitaryConverse.Northcott](../UnitaryConverse/Northcott.lean) · [UnitaryConverse.AveragedIdentity](../UnitaryConverse/AveragedIdentity.lean) · [UnitaryConverse.Hypotheses](../UnitaryConverse/Hypotheses.lean)
 
 ## Files here
 
@@ -69,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ShiftedNonvanishing | 2 | [UnitaryNonvanishing/Main](Main.lean) → [ShiftedNonvanishing/Main](../ShiftedNonvanishing/Main.lean) |
 | Assembly | 1 | [UnitaryNonvanishing/Main](Main.lean) → [UnitaryGroups/ConvergenceNonvanishing](../../Assembly/UnitaryGroups/ConvergenceNonvanishing.lean) |
 | AutomorphicForms | 1 | [UnitaryNonvanishing/ReferenceTwist](ReferenceTwist.lean) → [Ramanujan/NoLocalPole](../../AutomorphicForms/Ramanujan/NoLocalPole.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

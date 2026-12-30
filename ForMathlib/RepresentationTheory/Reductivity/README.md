@@ -16,17 +16,47 @@ One exit from this directory is [Theorems](Theorems.lean), imported by [Characte
 
 [Reductivity/Theorems](Theorems.lean) → [Means/Average](../../../Reciprocity/FontaineMazur/Character/Means/Average.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Theorems.lean](Theorems.lean#L152) at line 152
+## Statement of `translate_one`
 
-~~~lean
-theorem semisimple_kronPow_conjMatrix {σ : G →* Matrix m m k} (h : (ofMatrix σ).IsSemisimpleRepresentation)
-~~~
+In this subtree, [Proof.Defs](Proof/Defs.lean#L82) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L16) at line 16
+- $( f : \mathsf{coeffAlgebra} \thinspace \pi )$
 
-~~~lean
-theorem semisimple_iff {ρ : Representation k G T} : ρ.IsSemisimpleRepresentation ↔ ∀ W : Submodule k T,
-~~~
+The conclusion is
+
+$$
+\mathsf{translate} \thinspace \pi \thinspace 1 \thinspace 1 \thinspace f = f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem translate_one
+    (f : coeffAlgebra π) :
+    translate π 1 1 f = f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Reductivity.Defs"]
+    m1["Proof.Defs"]
+    m2["Coefficients"]
+    m3["Lie"]
+    m4["Theorems"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Reductivity.Defs](Defs.lean) · [Proof.Defs](Proof/Defs.lean) · [Proof.Coefficients](Proof/Coefficients.lean) · [Proof.Lie](Proof/Lie.lean) · [Reductivity.Theorems](Theorems.lean)
 
 ## Subdirectories
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Reciprocity | 3 | [Reductivity/Theorems](Theorems.lean) → [Means/Average](../../../Reciprocity/FontaineMazur/Character/Means/Average.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

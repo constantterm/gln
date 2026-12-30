@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [CompletedLFunction/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L44) at line 44
+## Statement of `low`
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.FiniteOrderInStripsRules → ArchimedeanWhittaker.St_wf → ArchimedeanParameters.St_nz → ArchimedeanRankinSelberg.St_P5 → ArchimedeanWhittakerIntegrals.GammaFact…
-~~~
+In this directory, [CompletedLFunction.Lemmas](Lemmas.lean#L77) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Existence.lean](Existence.lean#L29) at line 29
+- $\lbrace \iota : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem exists_isEntireWithFunctionalEquation (hfo : FiniteOrderInStripsRules) (hP5 : St_P5) (heb : ArchimedeanWhittakerIntegrals.GammaFactorsEntireGaussianDecay) (hfoq : FiniteOrderInStripsOfMulExpType…
-~~~
+- $[ \mathsf{Fintype} \thinspace \iota ]$
+
+- $( f : \iota \to \mathbb{R} )$
+
+- $( \mathsf{hf} : \forall i , 0 \lt f \thinspace i )$
+
+The conclusion is
+
+$$
+\exists \varepsilon : \mathbb{R} , 0 \lt \varepsilon \land \forall i , \varepsilon \le f \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem low
+    {ι : Type}
+    [Fintype ι]
+    (f : ι → ℝ)
+    (hf : ∀ i, 0 < f i) :
+    ∃ ε : ℝ, 0 < ε ∧ ∀ i, ε ≤ f i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EntireContinuation"]
+    m1["Lemmas"]
+    m2["EntireFunction"]
+    m3["ExponentialType"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ArchimedeanConverse.EntireContinuation](../../../ArchimedeanConverse/EntireContinuation.lean) · [CompletedLFunction.Lemmas](Lemmas.lean) · [ArchimedeanRankinSelberg.EntireFunction](../../../ArchimedeanRankinSelberg/EntireFunction.lean) · [CompletedLFunction.ExponentialType](ExponentialType.lean)
 
 ## Files here
 
@@ -60,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 1 | [CompletedLFunction/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

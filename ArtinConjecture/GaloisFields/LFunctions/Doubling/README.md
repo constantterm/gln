@@ -16,17 +16,49 @@ One exit from this directory is [FixedVectors](FixedVectors.lean), imported by [
 
 [Doubling/FixedVectors](FixedVectors.lean) → [WeilGroupCharacters/EllipticTwist](../../LocalFields/WeilGroupCharacters/EllipticTwist.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FixedVectors.lean](FixedVectors.lean#L152) at line 152
+## Statement of `exists_ne`
 
-~~~lean
-theorem tw_ker (σ ρ : Irr x n) {χ : x.Kˣ →* ℂˣ} (h : σ.IsDetCharacterTwist χ ρ) :
-~~~
+In this directory, [Doubling.LocalFactorShift](LocalFactorShift.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalFactorShift.lean](LocalFactorShift.lean#L180) at line 180
+- $( \sigma : \mathsf{Irr} \thinspace x \thinspace n )$
 
-~~~lean
-theorem inverseLFactor_one_eq_twist_zero (L : LL) {ρ₁ ρ' : Irr x n} {ν : x.Kˣ →* ℂˣ} (hν : ∀ t, (ν t : ℂ) = (‖(t : x.K)‖ : ℂ))
-~~~
+The conclusion is
+
+$$
+\exists a : \sigma . V , a \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ne
+    (σ : Irr x n) :
+    ∃ a : σ.V, a ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnramifiedZeta"]
+    m1["LocalFactorShift"]
+    m2["GammaProductStatement"]
+    m3["TensorDualSum"]
+    m4["WhittakerUniqueness"]
+    m5["TwistedDual"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Doubling.UnramifiedZeta](UnramifiedZeta.lean) · [Doubling.LocalFactorShift](LocalFactorShift.lean) · [Doubling.GammaProductStatement](GammaProductStatement.lean) · [OperationsExistence.TensorDualSum](../../GaloisRepresentations/OperationsExistence/TensorDualSum.lean) · [SupercuspidalWeights.WhittakerUniqueness](../../AutomorphicForms/SupercuspidalWeights/WhittakerUniqueness.lean) · [LocalComponents.TwistedDual](../../Families/LocalComponents/TwistedDual.lean)
 
 ## Files here
 
@@ -80,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EpsilonFactors | 1 | [Doubling/SplitPlaceValue](SplitPlaceValue.lean) → [EpsilonFactors/TateRamifiedConstant](../EpsilonFactors/TateRamifiedConstant.lean) |
 | Families | 1 | [Doubling/LocalFactorShift](LocalFactorShift.lean) → [LocalComponents/TwistedDual](../../Families/LocalComponents/TwistedDual.lean) |
 | GaloisRepresentations | 1 | [Doubling/UnramifiedZeta](UnramifiedZeta.lean) → [UnramifiedSelfTwist/WeilDeligneLemmas](../../GaloisRepresentations/UnramifiedSelfTwist/WeilDeligneLemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

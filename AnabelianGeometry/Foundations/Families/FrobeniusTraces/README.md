@@ -16,17 +16,51 @@ One exit from this directory is [FrobeniusPowers](FrobeniusPowers.lean), importe
 
 [FrobeniusTraces/FrobeniusPowers](FrobeniusPowers.lean) → [PlacesAbove/DoubleCosets](../../LFunctions/PlacesAbove/DoubleCosets.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FrobeniusPowers.lean](FrobeniusPowers.lean#L65) at line 65
+## Statement of `conj_mem_phiN`
 
-~~~lean
-theorem fr_pow (p : ℕ) (g : HE.GK K) (u : ValuationSubring (HE.Cl K)) (d : ℕ)
-~~~
+In this directory, [FrobeniusTraces.FrobeniusPowers](FrobeniusPowers.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L67) at line 67
+- $( l : \mathbb{N} )$
 
-~~~lean
-theorem rOutR2_of (hSh : RefinedPlaceCalculusImplication) (hFS : RcLfSh) (hDef : FrobeniusTraceDefClause) (hT : EigenvalueDifferenceImplication) (hUH : UnitRootOpenSubgroupOfUnitRoot) (hEu : VirtualEige…
-~~~
+- $( F : \mathsf{Subgroup} \thinspace E )$
+
+- $( \mathsf{hF} : F . \mathsf{Normal} )$
+
+The conclusion is
+
+$$
+\forall m \thinspace ( e : E ) , \forall y \in \mathsf{frattiniSeries} \thinspace l \thinspace F \thinspace m , e \cdot y \cdot e^{-1} \in \mathsf{frattiniSeries} \thinspace l \thinspace F \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_mem_phiN
+    (l : ℕ)
+    (F : Subgroup E)
+    (hF : F.Normal) :
+    ∀ m (e : E), ∀ y ∈ frattiniSeries l F m, e * y * e⁻¹ ∈ frattiniSeries l F m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrobeniusElement"]
+    m1["FrobeniusPowers"]
+    m2["DoubleCosets"]
+    m3["Part07"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[FrobeniusTraces.FrobeniusElement](FrobeniusElement.lean) · [FrobeniusTraces.FrobeniusPowers](FrobeniusPowers.lean) · [PlacesAbove.DoubleCosets](../../LFunctions/PlacesAbove/DoubleCosets.lean) · [FunctionalEquation.Part07](../../Assembly/FunctionalEquation/Part07.lean)
 
 ## Files here
 
@@ -63,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 1 | [FrobeniusTraces/OrbitSum](OrbitSum.lean) → [WeightPushforward/PermutationEigenvalues](../../Curves/WeightPushforward/PermutationEigenvalues.lean) |
 | LFunctions | 1 | [FrobeniusTraces/FrobeniusPowers](FrobeniusPowers.lean) → [PlacesAbove/DoubleCosets](../../LFunctions/PlacesAbove/DoubleCosets.lean) |
 | PlacesAndClosedSubgroups | 1 | [FrobeniusTraces/Statement](Statement.lean) → [PlacesAndClosedSubgroups/NonUnits](../../PlacesAndClosedSubgroups/NonUnits.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

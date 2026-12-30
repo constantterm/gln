@@ -16,17 +16,56 @@ One exit from this directory is [PreadditiveLocalization](PreadditiveLocalizatio
 
 [HomotopySums/PreadditiveLocalization](PreadditiveLocalization.lean) → [HomotopyCategory/Fractions](../HomotopyCategory/Fractions.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PreadditiveLocalization.lean](PreadditiveLocalization.lean#L142) at line 142
+## Statement of `acyclic_of_isInitial`
 
-~~~lean
-theorem preadditive_of_roofs [HasBinaryCoproducts C] (L : C ⥤ D) [L.EssSurj]
-~~~
+In this directory, [HomotopySums.Basic](Basic.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SumsOnChains.lean](SumsOnChains.lean#L88) at line 88
+- $( R : \mathsf{Type} )$
 
-~~~lean
-theorem isIso_chMap_shear {X : I ⥤ GSp} {τ : (toHo p I).obj (X ⨿ X) ⟶ (toHo p I).obj (X ⨿ X)}
-~~~
+- $[ \mathsf{CommRing} \thinspace R ]$
+
+- $\lbrace X : \mathsf{GSp} \rbrace$
+
+- $( h : \mathsf{IsInitial} \thinspace X )$
+
+The conclusion is
+
+$$
+\mathsf{Acyclic} \thinspace R \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem acyclic_of_isInitial
+    (R : Type)
+    [CommRing R]
+    {X : GSp}
+    (h : IsInitial X) :
+    Acyclic R X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Properties"]
+    m1["HomotopySums.Basic"]
+    m2["ChainsAdditive"]
+    m3["SumsOnChains"]
+    m4["LadderLimits.Basic"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[StableHomology.Properties](../StableHomology/Properties.lean) · [HomotopySums.Basic](Basic.lean) · [HomotopySums.ChainsAdditive](ChainsAdditive.lean) · [HomotopySums.SumsOnChains](SumsOnChains.lean) · [LadderLimits.Basic](../LadderLimits/Basic.lean)
 
 ## Files here
 
@@ -54,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | HomotopyCategory | 2 | [HomotopySums/PreadditiveLocalization](PreadditiveLocalization.lean) → [HomotopyCategory/Fractions](../HomotopyCategory/Fractions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

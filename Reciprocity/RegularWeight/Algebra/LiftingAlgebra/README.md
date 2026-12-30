@@ -16,17 +16,54 @@ One exit from this directory is [Defs](Defs.lean), imported by [PadicHodgeTheory
 
 [LiftingAlgebra/Defs](Defs.lean) → [TangentBound/Statements](../../PadicHodgeTheory/TangentBound/Statements.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L502) at line 502
+## Statement of `mem_dualNumberIdeal_iff_fst_eq_zero`
 
-~~~lean
-theorem limAlgW (fd : FiniteDimensional ℚ_[l] E) (B : CompleteNoetherianLocalAlgebra E) {T : Type} [CommRing T] [Algebra (OE E) T]
-~~~
+In this directory, [LiftingAlgebra.Representability](Representability.lean#L71) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TangentSpace.lean](TangentSpace.lean#L111) at line 111
+- $\lbrace c_{0} : I \to \mathsf{OE} \thinspace E \rbrace$
 
-~~~lean
-theorem FramedDeformation.smoothPointLift_holds (h : FramedDeformation.T.HtPt) : FramedDeformation.T.SmoothPointLift := FramedDeformation.PointKernel.lift_of h FramedDeformation.SmoothPointConclusion.al…
-~~~
+- $\lbrace d : \mathbf{N1} \thinspace c_{0} \rbrace$
+
+Here $\mathbf{N1}$ denotes `ResidueDualNumbers`.
+
+The conclusion is
+
+$$
+d \in \mathsf{bb} \thinspace c_{0} \leftrightarrow d . \mathsf{fst} = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_dualNumberIdeal_iff_fst_eq_zero
+    {c₀ : I → OE E}
+    {d : ResidueDualNumbers c₀} :
+    d ∈ bb c₀ ↔ d.fst = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Representability"]
+    m2["MemLp"]
+    m3["Main"]
+    m4["LocalExistence"]
+    m5["Saturation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[LiftingAlgebra.Defs](Defs.lean) · [LiftingAlgebra.Representability](Representability.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [FramedDeformations.Main](../../GaloisRepresentations/FramedDeformations/Main.lean) · [GreenbergWiles.LocalExistence](../../GaloisCohomology/GreenbergWiles/LocalExistence.lean) · [CrystallineRings.Saturation](../../PadicHodgeTheory/CrystallineRings/Saturation.lean)
 
 ## Files here
 
@@ -65,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CompleteLocalRings | 6 | [LiftingAlgebra/PointHeight](PointHeight.lean) → [CompleteLocalRings/FiniteDomains](../CompleteLocalRings/FiniteDomains.lean) |
 | GaloisCohomology | 2 | [LiftingAlgebra/Defs](Defs.lean) → [PoitouTate/CohomologyModPrimePower](../../GaloisCohomology/PoitouTate/CohomologyModPrimePower.lean) |
 | PadicHodgeTheory | 2 | [LiftingAlgebra/Defs](Defs.lean) → [TangentBound/Statements](../../PadicHodgeTheory/TangentBound/Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

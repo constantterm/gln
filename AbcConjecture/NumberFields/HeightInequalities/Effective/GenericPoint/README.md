@@ -16,17 +16,47 @@ One exit from this directory is [RelativeLift](RelativeLift.lean), imported by [
 
 [GenericPoint/RelativeLift](RelativeLift.lean) → [AlgebraicPoints/Assembly](../../../AlgebraicPoints/Assembly.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [RelativeLift.lean](RelativeLift.lean#L14) at line 14
+## Statement of `toFrac_eq_zero`
 
-~~~lean
-theorem relativeLift : RelativeLift :=
-~~~
+In this directory, [GenericPoint.LiftOfPrime](LiftOfPrime.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EtaleRelations.lean](EtaleRelations.lean#L280) at line 280
+- $( r : \mathsf{MvPolynomial} \thinspace \iota \thinspace z . A )$
 
-~~~lean
-theorem etaleRelativeOf : EtaleRelativeOf := by
-~~~
+The conclusion is
+
+$$
+\mathsf{toFrac} \thinspace z \thinspace q \thinspace r = 0 \leftrightarrow r \in q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem toFrac_eq_zero
+    (r : MvPolynomial ι z.A) :
+    toFrac z q r = 0 ↔ r ∈ q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["LiftOfPrime"]
+    m2["RelativeLift"]
+    m3["Assembly"]
+    m4["EtaleJacobianDeterminant"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[GenericPoint.Statement](Statement.lean) · [GenericPoint.LiftOfPrime](LiftOfPrime.lean) · [GenericPoint.RelativeLift](RelativeLift.lean) · [AlgebraicPoints.Assembly](../../../AlgebraicPoints/Assembly.lean) · [GenericPoint.EtaleJacobianDeterminant](EtaleJacobianDeterminant.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Towers | 6 | [GenericPoint/EtaleRelations](EtaleRelations.lean) → [NormalFields/SheetAtPointConstruction](../../Towers/NormalFields/SheetAtPointConstruction.lean) |
 | AlgebraicPoints | 1 | [GenericPoint/RelativeLift](RelativeLift.lean) → [AlgebraicPoints/Assembly](../../../AlgebraicPoints/Assembly.lean) |
 | RelativeDiscriminant | 1 | [GenericPoint/RelativeLift](RelativeLift.lean) → [RelativeDiscriminant/Assembly](../../../RelativeDiscriminant/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

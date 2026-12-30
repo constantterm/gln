@@ -16,17 +16,47 @@ One exit from this directory is [Balance](Balance.lean), imported by [GeneralLin
 
 [ComplexPlaces/Balance](Balance.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Balance.lean](Balance.lean#L14) at line 14
+## Statement of `conjGL_conjGL₇`
 
-~~~lean
-theorem main : GeneralLinearForms.ComplexPlaces.SignedRootCountBalance := by
-~~~
+In this directory, [ComplexPlaces.EntrywiseConjugate](EntrywiseConjugate.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConjugateSmoothness.lean](ConjugateSmoothness.lean#L57) at line 57
+- $( x : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace \mathbb{C} )$
 
-~~~lean
-theorem main : InfinitesimalCharacterAlongConj := by
-~~~
+The conclusion is
+
+$$
+\mathsf{cjG} \thinspace n \thinspace ( \mathsf{cjG} \thinspace n \thinspace x ) = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conjGL_conjGL₇
+    (x : GL (Fin n) ℂ) :
+    cjG n (cjG n x) = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InfinitesimalCharacters"]
+    m1["EntrywiseConjugate"]
+    m2["ConjugateSmoothness"]
+    m3["Statement"]
+    m4["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ComplexPlaces.InfinitesimalCharacters](../../ComplexPlaces/InfinitesimalCharacters.lean) · [ComplexPlaces.EntrywiseConjugate](EntrywiseConjugate.lean) · [ComplexPlaces.ConjugateSmoothness](ConjugateSmoothness.lean) · [TemperedProducts.Statement](../../TemperedProducts/Statement.lean) · [EveryPlace.Assembly](../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | WeakTransferTowers | 2 | [ComplexPlaces/HeckeCharacterPowers](HeckeCharacterPowers.lean) → [WeakTransferTowers/HeckeCharacterLifts](../WeakTransferTowers/HeckeCharacterLifts.lean) |
 | LaplaceEigenvalues | 1 | [ComplexPlaces/NonzeroSmoothVector](NonzeroSmoothVector.lean) → [LaplaceEigenvalues/SmoothVectorInfinitesimalCharacter](../LaplaceEigenvalues/SmoothVectorInfinitesimalCharacter.lean) |
 | SphericalVectors | 1 | [ComplexPlaces/Conjugation](Conjugation.lean) → [Archimedean/UnitaryConjugation](../SphericalVectors/Archimedean/UnitaryConjugation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

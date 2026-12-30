@@ -16,17 +16,52 @@ One exit from this directory is [UniqueMaximalSubmodule](UniqueMaximalSubmodule.
 
 [SimpleModules/UniqueMaximalSubmodule](UniqueMaximalSubmodule.lean) → [LanglandsQuotients/Uniqueness](../../RealGroups/LanglandsQuotients/Uniqueness.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UniqueMaximalSubmodule.lean](UniqueMaximalSubmodule.lean#L72) at line 72
+## Statement of `rho_simp`
 
-~~~lean
-theorem umO : UmO := fun 𝕜 _ n χ P le gP => by
-~~~
+In this directory, [SimpleModules.TensorProducts](TensorProducts.lean#L335) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Isotypic.lean](Isotypic.lean#L665) at line 665
+- $( W : \mathsf{Submodule} \thinspace \mathbb{C} \thinspace ( \mathbf{N1} \thinspace \pi \thinspace h \thinspace v ) )$
 
-~~~lean
-theorem irrMultFreeOf (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : LanglandsQuotient.IrrMultFree := (bridgeOf hG).2.2.1 uniqueMaximal_of_no_repetition
-~~~
+- $( \mathsf{hW} : \forall p , \forall x \in W , \mathsf{rhoP} \thinspace \pi \thinspace h \thinspace v \thinspace p \thinspace x \in W )$
+
+Here $\mathbf{N1}$ denotes `LocalTensorSpace`.
+
+The conclusion is
+
+$$
+W = \bot \lor W = \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rho_simp
+    (W : Submodule ℂ (LocalTensorSpace π h v))
+    (hW : ∀ p, ∀ x ∈ W, rhoP π h v p x ∈ W) :
+    W = ⊥ ∨ W = ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InducedEmbeddings"]
+    m1["TensorProducts"]
+    m2["OrthogonalProjection"]
+    m3["IrreducibilityStatements"]
+    m4["Isotypic"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LocalLanglands.InducedEmbeddings](../../../SmallRank/PadicGroups/LocalLanglands/InducedEmbeddings.lean) · [SimpleModules.TensorProducts](TensorProducts.lean) · [InducedModules.OrthogonalProjection](../../AutomorphicForms/InducedModules/OrthogonalProjection.lean) · [LanglandsQuotients.IrreducibilityStatements](../../Statements/LanglandsQuotients/IrreducibilityStatements.lean) · [SimpleModules.Isotypic](Isotypic.lean)
 
 ## Files here
 
@@ -60,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RealGroups | 3 | [SimpleModules/Isotypic](Isotypic.lean) → [LanglandsQuotients/Uniqueness](../../RealGroups/LanglandsQuotients/Uniqueness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

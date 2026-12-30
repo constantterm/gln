@@ -16,11 +16,59 @@ One exit from this directory is [CrossPolytopeFlat](CrossPolytopeFlat.lean), imp
 
 [CatZero/CrossPolytopeFlat](CrossPolytopeFlat.lean) → [Spectral/CrossingIdentity](../../../Foundations/Spectral/CrossingIdentity.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CrossPolytopeFlat.lean](CrossPolytopeFlat.lean#L31) at line 31
+## Statement of `cat`
 
-~~~lean
-lemma cat (h : Spec K Z D) {x v r c} (hr : r ∈ Set.Icc (0:ℝ) 1) (e : M.Div D x v r c) (z) :
-~~~
+In this directory, [CatZero.CrossPolytopeFlat](CrossPolytopeFlat.lean#L31) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( h : \mathsf{Spec} \thinspace K \thinspace Z \thinspace D )$
+
+- $\lbrace x \thinspace v \thinspace r \thinspace c \rbrace$
+
+- $( \mathsf{hr} : r \in \mathsf{Set} . \mathsf{Icc} \thinspace ( 0 : \mathbb{R} ) \thinspace 1 )$
+
+- $( e : M . \mathsf{Div} \thinspace D \thinspace x \thinspace v \thinspace r \thinspace c )$
+
+- $( z )$
+
+The conclusion is
+
+$$
+D \thinspace c \thinspace z^{2} \le ( 1 - r ) \cdot D \thinspace x \thinspace z^{2} + r \cdot D \thinspace v \thinspace z^{2} - r \cdot ( 1 - r ) \cdot D \thinspace x \thinspace v^{2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma cat
+    (h : Spec K Z D)
+    {x v r c}
+    (hr : r ∈ Set.Icc (0:ℝ) 1)
+    (e : M.Div D x v r c)
+    (z) :
+    D c z ^ 2 ≤ (1 - r) * D x z ^ 2 + r * D v z ^ 2 - r * (1 - r) * D x v ^ 2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TernaryConstraints"]
+    m1["CrossPolytopeFlat"]
+    m2["BalancedNetworks"]
+    m3["CoverTowers"]
+    m4["CrossingIdentity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ParityComputable.TernaryConstraints](../ParityComputable/TernaryConstraints.lean) · [CatZero.CrossPolytopeFlat](CrossPolytopeFlat.lean) · [Plane.BalancedNetworks](../Plane/BalancedNetworks.lean) · [SortingNetworks.CoverTowers](../SortingNetworks/CoverTowers.lean) · [Spectral.CrossingIdentity](../../../Foundations/Spectral/CrossingIdentity.lean)
 
 ## Files here
 
@@ -47,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Foundations | 1 | [CatZero/CrossPolytopeFlat](CrossPolytopeFlat.lean) → [Spectral/CrossingIdentity](../../../Foundations/Spectral/CrossingIdentity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

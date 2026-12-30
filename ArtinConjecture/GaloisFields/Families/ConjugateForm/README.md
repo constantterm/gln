@@ -16,17 +16,53 @@ One exit from this directory is [Blocks](Blocks.lean), imported by [LinearMethod
 
 [ConjugateForm/Blocks](Blocks.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Blocks.lean](Blocks.lean#L8) at line 8
+## Statement of `fix_in`
 
-~~~lean
-theorem ArtinGalois.Fam.ConjugateForm.pBlk_holds : ArtinGalois.Fam.ConjugateForm.ConjugateFormBlocks₂ := by
-~~~
+In this directory, [ConjugateForm.MovedPlaces](MovedPlaces.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LevelAndSatake.lean](LevelAndSatake.lean#L110) at line 110
+- $\lbrace K : \mathsf{Fld} \rbrace$
 
-~~~lean
-theorem ArtinGalois.Fam.ConjugateForm.pSat_holds : ArtinGalois.Fam.ConjugateForm.ConjugateFormSatake := by
-~~~
+- $\lbrace g : \mathsf{AbsGaloisRat} \rbrace$
+
+- $( \mathsf{hg} : g \in \mathsf{Gal} \thinspace K )$
+
+The conclusion is
+
+$$
+\forall x \in K , g \thinspace x \in K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fix_in
+    {K : Fld}
+    {g : AbsGaloisRat}
+    (hg : g ∈ Gal K) :
+    ∀ x ∈ K, g x ∈ K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["MovedPlaces"]
+    m2["PullbackCharacterBlocks"]
+    m3["SatakeParameters"]
+    m4["BlocksAtLevel"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ConjugateForm.Statement](Statement.lean) · [ConjugateForm.MovedPlaces](MovedPlaces.lean) · [FormBaseChange.PullbackCharacterBlocks](../FormBaseChange/PullbackCharacterBlocks.lean) · [CyclicDescent.SatakeParameters](../../AutomorphicForms/CyclicDescent/SatakeParameters.lean) · [ConjugateForm.BlocksAtLevel](BlocksAtLevel.lean)
 
 ## Files here
 
@@ -68,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 8 | [ConjugateForm/Blocks](Blocks.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) |
 | Assembly | 4 | [ConjugateForm/Blocks](Blocks.lean) → [HidaFamilies/SecondConclusion](../../Assembly/HidaFamilies/SecondConclusion.lean) |
 | Statements | 1 | [ConjugateForm/Statement](Statement.lean) → [FamilyAssembly/SecondHypotheses](../../Statements/FamilyAssembly/SecondHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

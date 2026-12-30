@@ -16,11 +16,55 @@ One exit from this directory is [Lemmas](Lemmas.lean), imported by [TorsionValue
 
 [Logarithm/Lemmas](Lemmas.lean) → [WeightZero/Logarithm](../Logarithm.lean) → … 12 modules … → [Results/Main](../../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../../Results/All.lean)
 
-From [Lemmas.lean](Lemmas.lean#L9) at line 9
+## Statement of `prime_mul_sq_le_mul_of_le_mul_inv_prime`
 
-~~~lean
-theorem norm_one_add_pow_prime_sub_linear_term_le (u : ℂ_[p]) (hu : ‖u‖ ≤ 1) : ‖(1 + u) ^ p - 1 - (p : ℂ_[p]) * u‖ ≤ ‖u‖ ^ 2 := by
-~~~
+In a related module on the import path, [WeightZero.Logarithm](../Logarithm.lean#L64) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace t \thinspace c : \mathbb{R} \rbrace$
+
+- $( \mathsf{h0} : 0 \le t )$
+
+- $( h : t \le c \cdot ( p : \mathbb{R} )^{-1} )$
+
+The conclusion is
+
+$$
+p \cdot t^{2} \le c \cdot t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem prime_mul_sq_le_mul_of_le_mul_inv_prime
+    {t c : ℝ}
+    (h0 : 0 ≤ t)
+    (h : t ≤ c * (p : ℝ)⁻¹) :
+    p * t ^ 2 ≤ c * t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AtEveryPrime.AbsoluteGrothendieckConjecture.RankOneSen<br/>Theory.AbelRelation.TorsionValues.WeightZero.Logarithm.Lemmas"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.RankOneSen<br/>Theory.AbelRelation.TorsionValues.WeightZero.Logarithm"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.RankOneSen<br/>Theory.AbelRelation.TorsionValues.WeightZero.Logarithm.Lemmas"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.RankOne<br/>SenTheory.AbelRelation.TorsionValues.WeightZero.Logarithm"]
+    m4["DiscApproximation"]
+    m5["CyclotomicLogarithm"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Logarithm.Lemmas](Lemmas.lean) · [WeightZero.Logarithm](../Logarithm.lean) · [Logarithm.Lemmas](../../../../../../../AbsoluteGrothendieckConjecture/RankOneSenTheory/AbelRelation/TorsionValues/WeightZero/Logarithm/Lemmas.lean) · [WeightZero.Logarithm](../../../../../../../AbsoluteGrothendieckConjecture/RankOneSenTheory/AbelRelation/TorsionValues/WeightZero/Logarithm.lean) · [WeightZero.DiscApproximation](../DiscApproximation.lean) · [SenExponential.CyclotomicLogarithm](../../../../../AllJets/SenExponential/CyclotomicLogarithm.lean)
 
 ## Files here
 
@@ -45,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Logarithm.lean | 1 | [Logarithm/Lemmas](Lemmas.lean) → [WeightZero/Logarithm](../Logarithm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

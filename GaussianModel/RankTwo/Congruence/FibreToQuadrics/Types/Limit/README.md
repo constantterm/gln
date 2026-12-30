@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [FibreToQuadrics/
 
 [Limit/Main](Main.lean) → [Types/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L200) at line 200
+## Statement of `point_unpack`
 
-~~~lean
-theorem hasType {C : ℝ} (C0 : 0 < C) : ∀ᶠ c : ℝ in 𝓝[>] 0, ∀ {φ v Q y} {𝒦 : Kinds φ} {P : Arithmetic.Path W} {B : P.Chosen R (Canonical R)} {E : BoundedBasesWithSubsystem ℋ 𝒦 y v}
-~~~
+In this directory, [Limit.DirectSumProportions](DirectSumProportions.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RelationsAtTubePoints.lean](RelationsAtTubePoints.lean#L181) at line 181
+- $\lbrace Q^{\prime} \rbrace$
 
-~~~lean
-theorem takes {D} (s : Retraction 𝒞.field.incl D) (apart : Disjoint T D) (J : P.I → E.K.Res.Sub Unit) [HasLim J] (off : ∀ i, On Dᶜ (J i)) {A} (o' : On (T ∪ D)ᶜ A)
-~~~
+- $( h^{\prime} : \mathsf{Packs} \thinspace ( x \thinspace \Psi ) \thinspace Q^{\prime} )$
+
+- $( Y )$
+
+The conclusion is
+
+$$
+x \thinspace ( \mathsf{unpack} \thinspace \Psi \thinspace Y ) = \mathsf{unpack} \thinspace ( x \thinspace \Psi ) \thinspace ( x \thinspace Y )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem point_unpack
+    {Q'}
+    (h' : Packs (x Ψ) Q')
+    (Y) :
+    x (unpack Ψ Y) = unpack (x Ψ) (x Y)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Packing"]
+    m1["DirectSumProportions"]
+    m2["LatticeReduction"]
+    m3["CommutationWithReduction"]
+    m4["QuadricsAsLimit"]
+    m5["LatticeCopies"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Sites.Packing](../../../../../Foundations/Sites/Packing.lean) · [Limit.DirectSumProportions](DirectSumProportions.lean) · [Modules.LatticeReduction](../../../../Descent/Modules/LatticeReduction.lean) · [LatticeBases.CommutationWithReduction](../../../../Foundations/LatticeBases/CommutationWithReduction.lean) · [Limit.QuadricsAsLimit](QuadricsAsLimit.lean) · [Limit.LatticeCopies](LatticeCopies.lean)
 
 ## Files here
 
@@ -62,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Limit/Main](Main.lean) → [Types/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Part01](Part01.lean), imported by [SectionTwo/S
 
 [LemmasPart11/Part01](Part01.lean) → [SectionOne/Part04](../SectionOne/Part04.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L36) at line 36
+## Statement of `cj`
 
-~~~lean
-theorem c1_nz (G : CuspidalGraphOfGroups Q k n) (st : G.Str p x) (cs : G.Cls x) (rg : G.Rig) {e : Fin k} {s : Bool} {v v' : Fin (G.r + 1)} (ne : v ≠ v') (al : ∀ w, w = v ∨ w = v') (e1 : ∀ e', e' = e)
-~~~
+In this directory, [LemmasPart11.Part08](Part08.lean#L102) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part06.lean](Part06.lean#L59) at line 59
+- $\lbrace x \thinspace y : Z . O \rbrace$
 
-~~~lean
-theorem markedExtension_of (tu : RatioOftenRootOfUnity) (pi : PI) (nm : LocalGroupNonscalarOnTripod) (e1 : E1) : ThirdTripodClaim := by
-~~~
+The conclusion is
+
+$$
+\mathsf{ActionSendsTo} \thinspace X \thinspace e \thinspace x \thinspace y \leftrightarrow y = \kappa \thinspace h \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cj
+    {x y : Z.O} :
+    ActionSendsTo X e x y ↔ y = κ h x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part11"]
+    m1["Part08"]
+    m2["InvariantCharacter"]
+    m3["FreeSubgroupKernel"]
+    m4["Part09"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LemmasPart11.Part11](Part11.lean) · [LemmasPart11.Part08](Part08.lean) · [CharacterTransfer.InvariantCharacter](../../../AbsoluteGenusZero/CharacterTransfer/InvariantCharacter.lean) · [AbsoluteGenusZero.FreeSubgroupKernel](../../../AbsoluteGenusZero/FreeSubgroupKernel.lean) · [LemmasPart11.Part09](Part09.lean)
 
 ## Files here
 
@@ -67,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Part21 | 4 | [LemmasPart11/Part03](Part03.lean) → [Main/Part03](../../Part21/Main/Part03.lean) |
 | SectionOne | 2 | [LemmasPart11/Part01](Part01.lean) → [SectionOne/Part04](../SectionOne/Part04.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

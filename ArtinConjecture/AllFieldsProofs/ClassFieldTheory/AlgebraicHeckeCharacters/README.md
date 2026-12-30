@@ -16,17 +16,48 @@ One exit from this directory is [ComplexEmbeddings](ComplexEmbeddings.lean), imp
 
 [AlgebraicHeckeCharacters/ComplexEmbeddings](ComplexEmbeddings.lean) → [RankOne/AdelicComparison](../../../AllFields/RankOne/AdelicComparison.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ComplexEmbeddings.lean](ComplexEmbeddings.lean#L6) at line 6
+## Statement of `fix_iff`
 
-~~~lean
-theorem ArtinAllFieldsProofs.Z.G.embSurj_holds : ArtinAllFieldsProofs.Z.G.EmbSurj := by
-~~~
+In this directory, [AlgebraicHeckeCharacters.Criticality](Criticality.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Algebraicity.lean](Algebraicity.lean#L8) at line 8
+- $( B : \mathsf{Base} \thinspace p )$
 
-~~~lean
-theorem ArtinAllFieldsProofs.Z.G.algOfEqAll_holds : ArtinAllFieldsProofs.Z.G.AlgOfEqAll := by
-~~~
+- $( g : \mathsf{GQ} )$
+
+The conclusion is
+
+$$
+( \forall x \in \mathsf{fieldE} \thinspace B , g \thinspace x = x ) \leftrightarrow g \in B . E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fix_iff
+    (B : Base p)
+    (g : GQ) :
+    (∀ x ∈ fieldE B, g x = x) ↔ g ∈ B.E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ComplexEmbeddings"]
+    m1["Criticality"]
+    m2["AllPrimesStatements"]
+    m3["AdelicComparison"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[AlgebraicHeckeCharacters.ComplexEmbeddings](ComplexEmbeddings.lean) · [AlgebraicHeckeCharacters.Criticality](Criticality.lean) · [AlgebraicHeckeCharacters.AllPrimesStatements](AllPrimesStatements.lean) · [RankOne.AdelicComparison](../../../AllFields/RankOne/AdelicComparison.lean)
 
 ## Files here
 
@@ -89,5 +120,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LFunctions | 26 | [AlgebraicHeckeCharacters/Algebraicity](Algebraicity.lean) → [GaloisKatzMeasure/GammaFactors](../../LFunctions/GaloisKatzMeasure/GammaFactors.lean) |
 | AllFields | 15 | [AlgebraicHeckeCharacters/Algebraicity](Algebraicity.lean) → [RankOne/AdelicComparison](../../../AllFields/RankOne/AdelicComparison.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

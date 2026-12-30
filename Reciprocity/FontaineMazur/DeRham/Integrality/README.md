@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [FontaineMazur/De
 
 [Integrality/Main](Main.lean) → [DeRham/Main](../Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L40) at line 40
+## Statement of `exists_log_mem`
 
-~~~lean
-theorem HasLocalTheorem.areSmallIntegers :
-~~~
+In this directory, [Integrality.CommonDenominators](CommonDenominators.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MovingFamily.lean](MovingFamily.lean#L26) at line 26
+- $\lbrace D : \mathbb{R} \rbrace$
 
-~~~lean
-structure IsMoving (M : Model) (F : ∀ q, M.Place q → Equiv.Perm Ω) (C θ d x D : ℝ)
-~~~
+- $( \mathsf{le} : 4 \le D )$
+
+The conclusion is
+
+$$
+\exists T : \mathbb{N} , 0 \lt T \land D / 4 \le \mathsf{log} \thinspace T \land \mathsf{log} \thinspace T \le D / 2
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_log_mem
+    {D : ℝ}
+    (le : 4 ≤ D) :
+    ∃ T : ℕ, 0 < T ∧ D / 4 ≤ log T ∧ log T ≤ D / 2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LineInMovingFamily"]
+    m1["CommonDenominators"]
+    m2["LineModuloPrime"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Integrality.LineInMovingFamily](LineInMovingFamily.lean) · [Integrality.CommonDenominators](CommonDenominators.lean) · [Integrality.LineModuloPrime](LineModuloPrime.lean) · [Integrality.Main](Main.lean)
 
 ## Subdirectories
 
@@ -76,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 1 | [Integrality/Main](Main.lean) → [DeRham/Main](../Main.lean) |
 | MovingFamily | 1 | [Integrality/MovingFamily](MovingFamily.lean) → [Family/Shear](../MovingFamily/Family/Shear.lean) |
 | Noise | 1 | [Integrality/MovingFamily](MovingFamily.lean) → [Noise/Defs](../Noise/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

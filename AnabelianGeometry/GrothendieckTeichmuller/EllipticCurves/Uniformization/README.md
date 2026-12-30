@@ -16,17 +16,47 @@ One exit from this directory is [Assembly](Assembly.lean), imported by [Assembly
 
 [Uniformization/Assembly](Assembly.lean) → [GrothendieckTeichmuller/Main](../../Assembly/GrothendieckTeichmuller/Main.lean) → [Ihara/IharaIsomorphism](../../../TeichmullerForms/Ihara/IharaIsomorphism.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Assembly.lean](Assembly.lean#L4) at line 4
+## Statement of `exists_mem_integerStrip`
 
-~~~lean
-theorem step_of (l : BaseFacts) (el : InverseLimitImplication) (qd : TeichmullerClauseB) (a1 : ProfiniteLoopLemmas.A1) (a3 : ProfiniteLoopLemmas.A3) (a4 : ProfiniteLoopLemmas.LoopLemmaImplication) (xc :…
-~~~
+In this directory, [Uniformization.Part09](Part09.lean#L139) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part08.lean](Part08.lean#L9) at line 9
+- $( z : X \thinspace \mathsf{Unit} )$
 
-~~~lean
-theorem forgetOuterInjectiveOnFixed_of_moduliFrame (h3 : ModuliFrameLemmas.All) : ForgetOuterInjectiveOnFixed := by
-~~~
+The conclusion is
+
+$$
+\exists i : \mathsf{Fin} \thinspace 2 \times \mathbb{Z} , z . 1 . 2 \thinspace ( ) \in \mathsf{IntegerStrip} \thinspace i . 1 \thinspace i . 2
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_integerStrip
+    (z : X Unit) :
+    ∃ i : Fin 2 × ℤ, z.1.2 () ∈ IntegerStrip i.1 i.2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MainStatements"]
+    m1["Part09"]
+    m2["Main"]
+    m3["IharaIsomorphism"]
+    m4["Part06"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Uniformization.MainStatements](MainStatements.lean) · [Uniformization.Part09](Part09.lean) · [GrothendieckTeichmuller.Main](../../Assembly/GrothendieckTeichmuller/Main.lean) · [Ihara.IharaIsomorphism](../../../TeichmullerForms/Ihara/IharaIsomorphism.lean) · [Uniformization.Part06](Part06.lean)
 
 ## Files here
 
@@ -87,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ModuliSpaces | 3 | [Uniformization/MainStatements](MainStatements.lean) → [ModularCovering/Connected](../../ModuliSpaces/ModularCovering/Connected.lean) |
 | ProfiniteGroups | 1 | [Uniformization/Assembly](Assembly.lean) → [ProfiniteCompletion/AssemblyPart01](../../ProfiniteGroups/ProfiniteCompletion/AssemblyPart01.lean) |
 | UniformizationLemmas | 1 | [Uniformization/Cut](Cut.lean) → [UniformizationLemmas/Part01](../UniformizationLemmas/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

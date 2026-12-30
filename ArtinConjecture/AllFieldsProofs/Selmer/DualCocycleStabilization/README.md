@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [RankInduction/Ve
 
 [DualCocycleStabilization/Main](Main.lean) → [VersalDeformation/DualClassVanishing](../../RankInduction/VersalDeformation/DualClassVanishing.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L28) at line 28
+## Statement of `muX_mem_levelCocycles`
 
-~~~lean
-theorem good_of {A : D.Cls} (hN : ¬ p ∣ n + 1) (S₀ S₁ S : A.Level) (hy : IsFirstOrderSurjectiveSolution D S₀.1.set j ⊥ y) (h01 : S₀ ≤ S₁)
-~~~
+In this directory, [DualCocycleStabilization.DualCocycles](DualCocycles.lean#L111) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [VanishingOnImage.lean](VanishingOnImage.lean#L62) at line 62
+- $( S : D . K . \mathsf{Lev} )$
 
-~~~lean
-theorem kills_Γ {A : D.Cls} {S₀ S₁ : A.Level} (hy : IsFirstOrderSurjectiveSolution D S₀.1.set j ⊥ y) (h01 : S₀ ≤ S₁) {z : DualPowerSeriesCochain D n}
-~~~
+Here $\mathbf{N1}$ denotes `DualCocyclesKillingNewPrimes`.
+
+The conclusion is
+
+$$
+\forall z \in \mathbf{N1} \thinspace y \thinspace S_{0} \thinspace S , \mathsf{muX} \thinspace z \in \mathbf{N1} \thinspace y \thinspace S_{0} \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem muX_mem_levelCocycles
+    (S : D.K.Lev) :
+    ∀ z ∈ DualCocyclesKillingNewPrimes y S₀ S, muX z ∈ DualCocyclesKillingNewPrimes y S₀ S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ArtinianTorsionModule"]
+    m1["DualCocycles"]
+    m2["FrobeniusDetection"]
+    m3["TateDual"]
+    m4["FiniteSocle"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[DualCocycleStabilization.ArtinianTorsionModule](ArtinianTorsionModule.lean) · [DualCocycleStabilization.DualCocycles](DualCocycles.lean) · [DualCocycleStabilization.FrobeniusDetection](FrobeniusDetection.lean) · [FramedLifting.TateDual](../../../AllFields/GaloisPoints/FramedLifting/TateDual.lean) · [DualCocycleStabilization.FiniteSocle](FiniteSocle.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 1 | [DualCocycleStabilization/Main](Main.lean) → [VersalDeformation/DualClassVanishing](../../RankInduction/VersalDeformation/DualClassVanishing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

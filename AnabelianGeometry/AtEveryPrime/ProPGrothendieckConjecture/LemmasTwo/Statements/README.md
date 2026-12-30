@@ -16,17 +16,51 @@ One exit from this directory is [Part09](Part09.lean), imported by [LemmasTwo/Pa
 
 [Statements/Part09](Part09.lean) → [Part24/Part05](../Part24/Part05.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part09.lean](Part09.lean#L18) at line 18
+## Statement of `xa_of_atEveryPrime`
 
-~~~lean
-def IsFiniteIndexLocalActionAtEveryPrime : Prop := 2 ≤ p ∧ ProP p Q ∧ Continuous j ∧ Injective j ∧ Continuous r ∧ IsOpen (r.range : Set (padicAbsGaloisGroup p)) ∧ r.comp j = 1 ∧ (∀ e q, j (κ e q) = e * …
-~~~
+In a related module on the import path, [Part24.Part03](../Part24/Part03.lean#L106) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part10.lean](Part10.lean#L10) at line 10
+- $( \mathsf{ar} : \mathbf{N1} . \mathbf{N2} )$
 
-~~~lean
-def EtaNormClaimAtEveryPrime : Prop := ∀ (p : ℕ) [Fact p.Prime] (K Ω : Type) [Field K] [NumberField K] [Field Ω] [Algebra K Ω] [IsAlgClosure K Ω] (η : (Ω ≃ₐ[K] Ω) →* ℤ_[p]ˣ), 2 ≤ p → Continuous η → IsTr…
-~~~
+Here $\mathbf{N1}$ denotes `MeasureValuedCocycles`, $\mathbf{N2}$ denotes `CyclotomicArithmeticCondition`, $\mathbf{N3}$ denotes `EtaNormClaimAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N3}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem xa_of_atEveryPrime
+    (ar : MeasureValuedCocycles.CyclotomicArithmeticCondition) :
+    EtaNormClaimAtEveryPrime
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AtEveryPrime.ProPGrothendieck<br/>Conjecture.LemmasTwo.Statements.Part10"]
+    m1["Part03"]
+    m2["AnabelianGeometry.ProPGrothendieck<br/>Conjecture.LemmasTwo.Statements.Part10"]
+    m3["BaseWeights"]
+    m4["RescaledMark"]
+    m5["WeightsAndLocalLaw"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m1
+    m4 --> m1
+    m1 --> m5
+```
+
+[Statements.Part10](Part10.lean) · [Part24.Part03](../Part24/Part03.lean) · [Statements.Part10](../../../../ProPGrothendieckConjecture/LemmasTwo/Statements/Part10.lean) · [IrreducibleLayer.BaseWeights](../../IrreducibleLayers/IrreducibleLayer/BaseWeights.lean) · [CuspMatching.RescaledMark](../../OrbifoldSurfaceGroups/CuspMatching/RescaledMark.lean) · [Weights.WeightsAndLocalLaw](../../../../ProPReciprocityLaw/ReciprocityAtEveryPrime/Weights/WeightsAndLocalLaw.lean)
 
 ## Files here
 
@@ -52,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Part24 | 2 | [Statements/Part09](Part09.lean) → [Part24/Part05](../Part24/Part05.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

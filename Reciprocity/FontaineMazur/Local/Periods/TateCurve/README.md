@@ -16,17 +16,44 @@ One exit from this directory is [Basis](Basis.lean), imported by [FontaineMazur/
 
 [TateCurve/Basis](Basis.lean) → [Conclusions/EllipticCurves](../../../Conclusions/EllipticCurves.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Basis.lean](Basis.lean#L184) at line 184
+## Statement of `eq_iff`
 
-~~~lean
-theorem exists_descent (card' : ∀ n, Nat.card {x : N // ℓ ^ n • x = 0} = (ℓ ^ n) ^ 2) {f : N →+ M}
-~~~
+In this directory, [TateCurve.Basis](Basis.lean#L102) gives the following theorem. Section variables and instances remain in scope.
 
-From [Uniformisation.lean](Uniformisation.lean#L204) at line 204
+The conclusion is
 
-~~~lean
-theorem AddsOnAnnulus.uniformisation (adds : AddsOnAnnulus (algebraMap _ ℂ_[p] a)) (a0 : a ≠ 0) (a1 : ‖a‖ < 1)
-~~~
+$$
+b \thinspace n \thinspace v = b \thinspace n \thinspace w \leftrightarrow \forall i , ( v \thinspace i ) . \mathsf{toZModPow} \thinspace n = ( w \thinspace i ) . \mathsf{toZModPow} \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_iff :
+    b n v = b n w ↔ ∀ i, (v i).toZModPow n = (w i).toZModPow n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClassicalTheorems.<br/>EllipticCurves"]
+    m1["Basis"]
+    m2["Uniformisation"]
+    m3["Kummer"]
+    m4["Conclusions.<br/>EllipticCurves"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ClassicalTheorems.EllipticCurves](../../../ClassicalTheorems/EllipticCurves.lean) · [TateCurve.Basis](Basis.lean) · [TateCurve.Uniformisation](Uniformisation.lean) · [TateCurve.Kummer](Kummer.lean) · [Conclusions.EllipticCurves](../../../Conclusions/EllipticCurves.lean)
 
 ## Files here
 
@@ -65,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HodgeTateRange | 2 | [TateCurve/Defs](Defs.lean) → [HodgeTateRange/Action](../HodgeTateRange/Action.lean) |
 | Parameters | 2 | [TateCurve/Main](Main.lean) → [WeilDeligne/Functor](../../Parameters/WeilDeligne/Functor.lean) |
 | Results | 1 | [TateCurve/Basis](Basis.lean) → [ComplexMultiplication/SemisimpleTateModuleLimit](../../../../../Results/Clauses/EllipticCurves/ComplexMultiplication/SemisimpleTateModuleLimit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

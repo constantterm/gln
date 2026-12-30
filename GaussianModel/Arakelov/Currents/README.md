@@ -16,17 +16,45 @@ One exit from this directory is [CycleModels/SubvarietyNeighbourhood](CycleModel
 
 [CycleModels/SubvarietyNeighbourhood](CycleModels/SubvarietyNeighbourhood.lean) → [Hodge/CurrentsAtInfinity](../Hodge/CurrentsAtInfinity.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [CycleModels/SubvarietyNeighbourhood.lean](CycleModels/SubvarietyNeighbourhood.lean#L67) at line 67
+## Statement of `tame`
 
-~~~lean
-theorem supports [Z.Homog I] (a₀ : ℕ) : ∃ s : Finset ℕ, (∀ k ∈ s, a₀ ≤ k) ∧ ∀ a ∈ closed S, a ∈ charge S 0 →
-~~~
+In this directory, [Currents.SmoothMetrics](SmoothMetrics.lean#L85) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProductPoints.lean](ProductPoints.lean#L150) at line 150
+- $( h : Y . \mathsf{Smooth} \thinspace Z )$
 
-~~~lean
-theorem cancels_of {κ : Type} [Fintype κ] {c : κ → ℂ} {D : κ → MetrisedLineBundle S.Var S.ι} (nice : ∀ k, Nice (D k).2) {x : S.locus.sphere}
-~~~
+The conclusion is
+
+$$
+\exists C \gt 0 , \mathsf{Tame} \thinspace Y . \mathsf{sphere} \thinspace C \thinspace C \thinspace Z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tame
+    (h : Y.Smooth Z) :
+    ∃ C > 0, Tame Y.sphere C C Z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DivisionBySections"]
+    m1["SmoothMetrics"]
+    m2["AffineChart"]
+    m3["LocalCurvature"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[HermitianLineBundles.DivisionBySections](../HermitianLineBundles/DivisionBySections.lean) · [Currents.SmoothMetrics](SmoothMetrics.lean) · [Currents.AffineChart](AffineChart.lean) · [Currents.LocalCurvature](LocalCurvature.lean)
 
 ## Subdirectories
 
@@ -76,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | InfinitePlaces | 6 | [CycleModels/Main](CycleModels/Main.lean) → [InfinitePlaces/ConjugateVolumes](../InfinitePlaces/ConjugateVolumes.lean) |
 | Hodge | 2 | [CycleModels/SubvarietyNeighbourhood](CycleModels/SubvarietyNeighbourhood.lean) → [Hodge/CurrentsAtInfinity](../Hodge/CurrentsAtInfinity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

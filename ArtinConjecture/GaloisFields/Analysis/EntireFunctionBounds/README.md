@@ -16,17 +16,43 @@ One exit from this directory is [Approximation](Approximation.lean), imported by
 
 [EntireFunctionBounds/Approximation](Approximation.lean) → [InductionBaseChange/Main](../../Assembly/InductionBaseChange/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Approximation.lean](Approximation.lean#L29) at line 29
+## Statement of `phi_nonneg`
 
-~~~lean
-theorem ArtinGalois.InducedDatumApproximation.approx_holds : ArtinGalois.InducedDatumApproximation.Approx := by
-~~~
+In this directory, [EntireFunctionBounds.MarkovInequality](MarkovInequality.lean#L11) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LowerBoundOnSegment.lean](LowerBoundOnSegment.lean#L11) at line 11
+- $( x : \mathbb{R} )$
 
-~~~lean
-theorem lower {f : ℂ → ℂ} (hf : Differentiable ℂ f) {B c₀ : ℝ} (hB : 1 ≤ B) (hc₀ : 0 < c₀)
-~~~
+The conclusion is
+
+$$
+0 \le \mathsf{phi} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma phi_nonneg
+    (x : ℝ) :
+    0 ≤ phi x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MarkovInequality"]
+    m1["LowerBoundOnSegment"]
+    m2["Approximation"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[EntireFunctionBounds.MarkovInequality](MarkovInequality.lean) · [EntireFunctionBounds.LowerBoundOnSegment](LowerBoundOnSegment.lean) · [EntireFunctionBounds.Approximation](Approximation.lean)
 
 ## Files here
 
@@ -56,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [EntireFunctionBounds/Approximation](Approximation.lean) → [InductionBaseChange/Main](../../Assembly/InductionBaseChange/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

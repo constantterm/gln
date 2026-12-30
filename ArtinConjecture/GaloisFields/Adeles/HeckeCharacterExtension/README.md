@@ -16,17 +16,46 @@ One exit from this directory is [ClosedSubgroup](ClosedSubgroup.lean), imported 
 
 [HeckeCharacterExtension/ClosedSubgroup](ClosedSubgroup.lean) → [Layers/Assembly](../../../SolubleLayers/Main/Layers/Assembly.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ClosedSubgroup.lean](ClosedSubgroup.lean#L7) at line 7
+## Statement of `extC_holds`
 
-~~~lean
-theorem extC_holds : IdeleClassCharacterExtension := by
-~~~
+In this directory, [HeckeCharacterExtension.ClosedSubgroup](ClosedSubgroup.lean#L7) gives the following theorem. Section variables and instances remain in scope.
 
-From [IdeleSplitting.lean](IdeleSplitting.lean#L79) at line 79
+Here $\mathbf{N1}$ denotes `IdeleClassCharacterExtension`.
 
-~~~lean
-theorem Φ_rat (y : Fˣ) : Φ (Units.map (algebraMap F (RamanujanSelberg.Ad F)).toMonoidHom y) = AutomorphicRepresentationsGL.principalIdele₂ F y := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem extC_holds :
+    IdeleClassCharacterExtension
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IdeleSplitting"]
+    m1["ClosedSubgroup"]
+    m2["Assembly"]
+    m3["StepBound"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[HeckeCharacterExtension.IdeleSplitting](IdeleSplitting.lean) · [HeckeCharacterExtension.ClosedSubgroup](ClosedSubgroup.lean) · [Layers.Assembly](../../../SolubleLayers/Main/Layers/Assembly.lean) · [ConductorBounds.StepBound](../../../SolubleLayers/AutomorphicForms/ConductorBounds/StepBound.lean) · [InductionBaseChange.Main](../../Assembly/InductionBaseChange/Main.lean)
 
 ## Files here
 
@@ -64,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClassFieldTheory | 2 | [HeckeCharacterExtension/IdeleSplitting](IdeleSplitting.lean) → [NormCharacter/ArchimedeanIdeles](../../ClassFieldTheory/NormCharacter/ArchimedeanIdeles.lean) |
 | HeckeCharacterDensity | 2 | [HeckeCharacterExtension/IdeleSplitting](IdeleSplitting.lean) → [HeckeCharacterDensity/Approximation](../HeckeCharacterDensity/Approximation.lean) |
 | LFunctions | 1 | [HeckeCharacterExtension/IdeleSplitting](IdeleSplitting.lean) → [InducedDatumComparison/NormCharacters](../../LFunctions/InducedDatumComparison/NormCharacters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

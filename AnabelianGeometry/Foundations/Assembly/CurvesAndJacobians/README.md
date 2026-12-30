@@ -16,11 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [AbelianVarieties
 
 [CurvesAndJacobians/Main](Main.lean) → [MorphismMultiples/GenericMultiple](../../AbelianVarieties/MorphismMultiples/GenericMultiple.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L30) at line 30
+## Statement of `pp`
 
-~~~lean
-theorem dg : Mv.MultiplicationDegreeProperty := MultiplicationDegree.multiplication_degree_of_premises pp sn fN_of
-~~~
+In this directory, [CurvesAndJacobians.Main](Main.lean#L27) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `MultiplicationByIntegerProperty`.
+
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pp :
+    MultiplicationByIntegerProperty
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GeneratingCurves.Main"]
+    m1["CurvesAndJacobians.Main"]
+    m2["ProductSections.Main"]
+    m3["Vanishing"]
+    m4["GenericMultiple"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[GeneratingCurves.Main](../../AbelianVarieties/GeneratingCurves/Main.lean) · [CurvesAndJacobians.Main](Main.lean) · [ProductSections.Main](../../AbelianVarieties/ProductSections/Main.lean) · [QuadraticFunctions.Vanishing](../../Algebra/QuadraticFunctions/Vanishing.lean) · [MorphismMultiples.GenericMultiple](../../AbelianVarieties/MorphismMultiples/GenericMultiple.lean)
 
 ## Files here
 
@@ -49,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AbelianVarieties | 1 | [CurvesAndJacobians/Main](Main.lean) → [MorphismMultiples/GenericMultiple](../../AbelianVarieties/MorphismMultiples/GenericMultiple.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

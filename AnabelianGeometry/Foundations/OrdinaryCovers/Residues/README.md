@@ -16,17 +16,51 @@ One exit from this directory is [RiemannRochForForms](RiemannRochForForms.lean),
 
 [Residues/RiemannRochForForms](RiemannRochForForms.lean) → [CofinalLayers/TowerHypotheses](../../FundamentalGroups/CofinalLayers/TowerHypotheses.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RiemannRochForForms.lean](RiemannRochForForms.lean#L63) at line 63
+## Statement of `RResPairGlue_vconst`
 
-~~~lean
-theorem finrank_boundedPoleForms_eq (hRRK : RiemannRochCanonical₂.{0}) {k F : Type} [Field k] [IsAlgClosed k] [Field F]
-~~~
+In this directory, [Residues.PairingScalarMultiples](PairingScalarMultiples.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FunctionMultiples.lean](FunctionMultiples.lean#L52) at line 52
+- $( V : \mathsf{HPlace} \thinspace K \thinspace L )$
 
-~~~lean
-theorem formIn_smul_iff₂ {E Df : HDiv K L} {f : L} (hf : f ≠ 0) (hd : IsDivOf K L f Df)
-~~~
+- $\lbrace c : K \rbrace$
+
+- $( \mathsf{hc} : c \ne 0 )$
+
+The conclusion is
+
+$$
+V . 1 . \mathsf{valuation} \thinspace ( \mathsf{algebraMap} \thinspace K \thinspace L \thinspace c ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem RResPairGlue_vconst
+    (V : HPlace K L)
+    {c : K}
+    (hc : c ≠ 0) :
+    V.1.valuation (algebraMap K L c) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SimplePolePair"]
+    m1["PairingScalarMultiples"]
+    m2["FunctionMultiples"]
+    m3["RiemannRochForForms"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Residues.SimplePolePair](SimplePolePair.lean) · [Residues.PairingScalarMultiples](PairingScalarMultiples.lean) · [Residues.FunctionMultiples](FunctionMultiples.lean) · [Residues.RiemannRochForForms](RiemannRochForForms.lean)
 
 ## Files here
 
@@ -54,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FundamentalGroups | 3 | [Residues/RiemannRochForForms](RiemannRochForForms.lean) → [CofinalLayers/TowerHypotheses](../../FundamentalGroups/CofinalLayers/TowerHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

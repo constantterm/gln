@@ -16,17 +16,49 @@ One exit from this directory is [GaloisRepresentations/MumfordTateGroup/Defs](Ga
 
 [MumfordTateGroup/Defs](GaloisRepresentations/MumfordTateGroup/Defs.lean) → [TorsionCongruence/General](../../PadicPeriodBound/HeightLimitLattices/TorsionCongruence/General.lean) → [ProPReciprocityLaw/Main](../../../AnabelianGeometry/ProPReciprocityLaw/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [GaloisRepresentations/MumfordTateGroup/Defs.lean](GaloisRepresentations/MumfordTateGroup/Defs.lean#L11) at line 11
+## Statement of `blk_ex`
 
-~~~lean
-def Opn (F : IntermediateField ℚ ℂ) (γ : ℂ ≃ₐ[K] ℂ) : Prop := ∀ z ∈ F, γ z = z
-~~~
+In this subtree, [ThetaFrames.HolomorphicBlocks](AbelianVarieties/ThetaFrames/HolomorphicBlocks.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Heights/TruncatedSeries/Moving.lean](Heights/TruncatedSeries/Moving.lean#L9) at line 9
+- $( T : \mathsf{Mat} \thinspace \mathbb{C} \thinspace ( g + g ) )$
 
-~~~lean
-theorem truncatedSeriesMoving_holds : S.GeneratorAndPrimePowerElement := by
-~~~
+The conclusion is
+
+$$
+\exists a \thinspace b \thinspace c \thinspace d , T = \mathsf{blk} \thinspace a \thinspace b \thinspace c \thinspace d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem blk_ex
+    (T : Mat ℂ (g + g)) :
+    ∃ a b c d, T = blk a b c d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Jets"]
+    m1["HolomorphicBlocks"]
+    m2["Defs"]
+    m3["ThetaJetDifferentiable"]
+    m4["NormalFormInverse"]
+    m5["Level"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[KleinSystems.Jets](AbelianVarieties/KleinSystems/Jets.lean) · [ThetaFrames.HolomorphicBlocks](AbelianVarieties/ThetaFrames/HolomorphicBlocks.lean) · [SiegelHodgeLocus.Defs](ModuliSpaces/SiegelHodgeLocus/Defs.lean) · [SiegelHodgeLocus.ThetaJetDifferentiable](ModuliSpaces/SiegelHodgeLocus/ThetaJetDifferentiable.lean) · [ThetaFrames.NormalFormInverse](AbelianVarieties/ThetaFrames/NormalFormInverse.lean) · [Theta.Level](../../../AnabelianGeometry/ProPReciprocityLaw/BaseCases/Theta/Level.lean)
 
 ## Subdirectories
 
@@ -79,5 +111,3 @@ theorem truncatedSeriesMoving_holds : S.GeneratorAndPrimePowerElement := by
 | PadicPeriodBound | 247 | [MumfordTateGroup/Defs](GaloisRepresentations/MumfordTateGroup/Defs.lean) → [TorsionCongruence/General](../../PadicPeriodBound/HeightLimitLattices/TorsionCongruence/General.lean) |
 | AnabelianGeometry | 48 | [TruncatedSeries/Moving](Heights/TruncatedSeries/Moving.lean) → [Cut/Main](../../../AnabelianGeometry/ProPReciprocityLaw/Bound/Cut/Main.lean) |
 | ThetaModels | 44 | [MumfordTateGroup/ZariskiClosure](GaloisRepresentations/MumfordTateGroup/ZariskiClosure.lean) → [ThetaModels/MumfordTateFromCore](../ThetaModels/MumfordTateFromCore.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [DeformationRetraction](DeformationRetraction.le
 
 [HomologyTheory/DeformationRetraction](DeformationRetraction.lean) → [HomologyTheories/ModPIsomorphisms](../HomologyTheories/ModPIsomorphisms.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [DeformationRetraction.lean](DeformationRetraction.lean#L80) at line 80
+## Statement of `union_surj`
 
-~~~lean
-theorem factor (f : X ⟶ Y) : ∃ (Z : SSet.{0}) (g : X ⟶ Z) (r : Z ⟶ Y), Mono g ∧ Retr r ∧ g ≫ r = f := by
-~~~
+In this directory, [HomologyTheory.RelativeGroups](RelativeGroups.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CellularComplex.lean](CellularComplex.lean#L210) at line 210
+- $( x : ( h . H \thinspace i ) . \mathsf{obj} \thinspace X )$
 
-~~~lean
-theorem vanish (ac : ∀ k < n, Acyc A (ZMod p) k) (x : G h i ⟨Y, fil A n, A⟩) : (inc le_top le_rfl).m x = 0 := by
-~~~
+The conclusion is
+
+$$
+\exists j \thinspace y , ( h . H \thinspace i ) . \mathsf{map} \thinspace ( A \thinspace j ) . \iota \thinspace y = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem union_surj
+    (x : (h.H i).obj X) :
+    ∃ j y, (h.H i).map (A j).ι y = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["RelativeGroups"]
+    m2["CellularComplex"]
+    m3["StableRange"]
+    m4["DeformationRetraction"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[HomologyTheories.Defs](../HomologyTheories/Defs.lean) · [HomologyTheory.RelativeGroups](RelativeGroups.lean) · [HomologyTheory.CellularComplex](CellularComplex.lean) · [Delooping.StableRange](../../../GammaSpaces/Delooping/StableRange.lean) · [HomologyTheory.DeformationRetraction](DeformationRetraction.lean)
 
 ## Files here
 
@@ -54,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | HomologyTheories | 1 | [HomologyTheory/DeformationRetraction](DeformationRetraction.lean) → [HomologyTheories/ModPIsomorphisms](../HomologyTheories/ModPIsomorphisms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

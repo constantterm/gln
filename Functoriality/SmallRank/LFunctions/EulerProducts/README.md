@@ -16,17 +16,49 @@ One exit from this directory is [AdditiveEulerProduct](AdditiveEulerProduct.lean
 
 [EulerProducts/AdditiveEulerProduct](AdditiveEulerProduct.lean) → [Asai/Statement](../Asai/Statement.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AdditiveEulerProduct.lean](AdditiveEulerProduct.lean#L1531) at line 1531
+## Statement of `δnh_zero`
 
-~~~lean
-theorem dualLt (hG : GenDual) (hF : FacEx) (hU : CuspidalUnfolding) : DualLt := by
-~~~
+In this directory, [EulerProducts.BochnerFactorisation](BochnerFactorisation.lean#L157) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FinitePart.lean](FinitePart.lean#L1321) at line 1321
+- $( v : \mathsf{Pl} \thinspace K )$
 
-~~~lean
-theorem ent (hE : ConjugateRankinSelbergEntire) (hF : FacEx) (hP : Part) : Ent := by
-~~~
+The conclusion is
+
+$$
+\delta \mathsf{nh} \thinspace v \thinspace ( 0 : \mathsf{Fin} \thinspace n \to \mathbb{Z} ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem δnh_zero
+    (v : Pl K) :
+    δnh v (0 : Fin n → ℤ) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FactorisationStatement"]
+    m1["BochnerFactorisation"]
+    m2["Defs"]
+    m3["ArchimedeanQuotient"]
+    m4["ProductHaarMeasure"]
+    m5["FlickerIntegral"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[EulerProducts.FactorisationStatement](FactorisationStatement.lean) · [EulerProducts.BochnerFactorisation](BochnerFactorisation.lean) · [RankinSelberg.Defs](../RankinSelberg/Defs.lean) · [QuotientMeasures.ArchimedeanQuotient](../../MeasureTheory/QuotientMeasures/ArchimedeanQuotient.lean) · [EulerProducts.ProductHaarMeasure](ProductHaarMeasure.lean) · [Asai.FlickerIntegral](../Asai/FlickerIntegral.lean)
 
 ## Files here
 
@@ -68,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 7 | [EulerProducts/FinitePart](FinitePart.lean) → [PrimeRankBaseChange/SingleMember](../../AutomorphicForms/PrimeRankBaseChange/SingleMember.lean) |
 | TraceFormula | 6 | [EulerProducts/AdditiveEulerProduct](AdditiveEulerProduct.lean) → [GL2BaseChangeSpectral/GoodPairs](../../TraceFormula/GL2BaseChangeSpectral/GoodPairs.lean) |
 | Asai | 5 | [EulerProducts/AdditiveEulerProduct](AdditiveEulerProduct.lean) → [Asai/Statement](../Asai/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

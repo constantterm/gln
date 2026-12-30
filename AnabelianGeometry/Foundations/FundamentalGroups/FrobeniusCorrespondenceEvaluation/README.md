@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Reconst
 
 [FrobeniusCorrespondenceEvaluation/Main](Main.lean) → [ReconstructionThirdStep/ConditionalMain](../../Assembly/ReconstructionThirdStep/ConditionalMain.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L15) at line 15
+## Statement of `add_mem_frobeniusPeriodicSet`
 
-~~~lean
-theorem kummerCharacterIdentity_holds : PadicSections.G.KummerCharacterIdentity :=
-~~~
+In this directory, [FrobeniusCorrespondenceEvaluation.FrobeniusFixedElements](FrobeniusFixedElements.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RootsOfUnitySurjective.lean](RootsOfUnitySurjective.lean#L21) at line 21
+- $\lbrace x \thinspace y : F \rbrace$
 
-~~~lean
-theorem cLStarA1_holds : RootsFieldMapsOntoRootsOfUnity := by
-~~~
+- $( \mathsf{hx} : x \in \mathbf{N1} \thinspace p )$
+
+- $( \mathsf{hy} : y \in \mathbf{N1} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `frobeniusPeriodicSet`.
+
+The conclusion is
+
+$$
+x + y \in \mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem add_mem_frobeniusPeriodicSet
+    {x y : F}
+    (hx : x ∈ frobeniusPeriodicSet p)
+    (hy : y ∈ frobeniusPeriodicSet p) :
+    x + y ∈ frobeniusPeriodicSet p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ValuationCongruence"]
+    m1["FrobeniusFixedElements"]
+    m2["Part03"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[FrobeniusCorrespondenceEvaluation.ValuationCongruence](ValuationCongruence.lean) · [FrobeniusCorrespondenceEvaluation.FrobeniusFixedElements](FrobeniusFixedElements.lean) · [FrobeniusCorrespondenceEvaluation.Part03](Part03.lean) · [FrobeniusCorrespondenceEvaluation.Main](Main.lean)
 
 ## Files here
 
@@ -71,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FieldTheory | 4 | [FrobeniusCorrespondenceEvaluation/Divisibility](Divisibility.lean) → [RootCharacterSum/FromReduction](../../FieldTheory/RootCharacterSum/FromReduction.lean) |
 | Valuations | 4 | [FrobeniusCorrespondenceEvaluation/EvaluationTransport](EvaluationTransport.lean) → [InertiaDichotomy/InactiveCaseLemmas](../../Valuations/InertiaDichotomy/InactiveCaseLemmas.lean) |
 | Assembly | 1 | [FrobeniusCorrespondenceEvaluation/Main](Main.lean) → [ReconstructionThirdStep/ConditionalMain](../../Assembly/ReconstructionThirdStep/ConditionalMain.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [Varieties](Varieties.lean), imported by [ProPRe
 
 [Specialise/Varieties](Varieties.lean) → [Index/Main](../Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Varieties.lean](Varieties.lean#L152) at line 152
+## Statement of `exists_coord_ne_zero`
 
-~~~lean
-theorem varietiesSpecialise : VarietiesSpecialise := by
-~~~
+In this directory, [Specialise.Nulls](Nulls.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Constants.lean](Constants.lean#L59) at line 59
+- $( h : \mathsf{IsPeriodMatrix} \thinspace \Omega )$
 
-~~~lean
-theorem constantFieldIsSmall {p : ℕ} [Fact p.Prime] (ι : ℂ ≃+* ℂ_[p]) : ConstantFieldIsSmall ι := by
-~~~
+- $( y )$
+
+- $( \beta : \mathsf{Quarter} \thinspace g )$
+
+The conclusion is
+
+$$
+\exists \delta , \mathsf{coord} \thinspace \Omega \thinspace y \thinspace ( \beta + \delta + \delta ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_coord_ne_zero
+    (h : IsPeriodMatrix Ω)
+    (y)
+    (β : Quarter g) :
+    ∃ δ, coord Ω y (β + δ + δ) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Dictionary"]
+    m1["Nulls"]
+    m2["One"]
+    m3["Torsion"]
+    m4["LevelGroup"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Family.Dictionary](../../Family/Dictionary.lean) · [Specialise.Nulls](Nulls.lean) · [SiegelFamilies.One](../../../../AbelianVarieties/PadicPeriodBound/SiegelFamilies/One.lean) · [Specialise.Torsion](Torsion.lean) · [Variation.LevelGroup](../Variation/LevelGroup.lean)
 
 ## Files here
 
@@ -65,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 2 | [Specialise/Constants](Constants.lean) → [Index/Main](../Main.lean) |
 | Large | 1 | [Specialise/Hull](Hull.lean) → [Large/Specialisations](../Large/Specialisations.lean) |
 | Variation | 1 | [Specialise/Nulls](Nulls.lean) → [Variation/LevelGroup](../Variation/LevelGroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

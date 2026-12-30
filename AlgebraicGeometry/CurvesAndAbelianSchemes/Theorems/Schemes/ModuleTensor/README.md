@@ -16,17 +16,52 @@ One exit from this directory is [ZeroSchemeIdealIso](ZeroSchemeIdealIso.lean), i
 
 [ModuleTensor/ZeroSchemeIdealIso](ZeroSchemeIdealIso.lean) → [LineBundles/CubeSectionSupport](../../AbelianVarieties/LineBundles/CubeSectionSupport.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ZeroSchemeIdealIso.lean](ZeroSchemeIdealIso.lean#L85) at line 85
+## Statement of `hasSec_iff_exists_ne_zero`
 
-~~~lean
-theorem AlgebraicGeometry.Scheme.Modules.zeroSchemeIdeal_comp_eq_of_isIso
-~~~
+In a related module on the import path, [RiemannForm.TranslationStabilizerClosed](../../AbelianVarieties/RiemannForm/TranslationStabilizerClosed.lean#L101) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SheafifyTensorSections.lean](SheafifyTensorSections.lean#L123) at line 123
+- $\lbrace X : \mathsf{Scheme} . \lbrace 0 \rbrace \rbrace$
 
-~~~lean
-theorem AlgebraicGeometry.Scheme.Modules.sheafify_mu_app_tensorSections
-~~~
+- $( M : X . \mathsf{Modules} )$
+
+The conclusion is
+
+$$
+\mathsf{HasSec} \thinspace M \leftrightarrow \exists n : \Gamma ( M , \top ) , n \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hasSec_iff_exists_ne_zero
+    {X : Scheme.{0}}
+    (M : X.Modules) :
+    HasSec M ↔ ∃ n : Γ(M, ⊤), n ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnitEndomorphism<br/>Multiplication"]
+    m1["Translation<br/>StabilizerClosed"]
+    m2["Functor"]
+    m3["OpenCommand"]
+    m4["MonoidalLocalization"]
+    m5["RelativePicardZero"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m5 --> m1
+```
+
+[ModuleTensor.UnitEndomorphismMultiplication](UnitEndomorphismMultiplication.lean) · [RiemannForm.TranslationStabilizerClosed](../../AbelianVarieties/RiemannForm/TranslationStabilizerClosed.lean) · [RelativePicard.Functor](../../../Definitions/RelativePicard/Functor.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [SheafOfModules.MonoidalLocalization](../../../Definitions/SheafOfModules/MonoidalLocalization.lean) · [GoodReductionJacobian.RelativePicardZero](../../../Definitions/GoodReductionJacobian/RelativePicardZero.lean)
 
 ## Files here
 
@@ -65,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SmallExtension | 3 | [ModuleTensor/UnitAutomorphismSectionMultiplicative](UnitAutomorphismSectionMultiplicative.lean) → [SmallExtension/PicardDeformationCocycleCohomologous](../SmallExtension/PicardDeformationCocycleCohomologous.lean) |
 | Curves | 2 | [ModuleTensor/ZeroSchemeIdealIso](ZeroSchemeIdealIso.lean) → [SmoothProperCurve/FiniteMapUnitDegree](../../Curves/SmoothProperCurve/FiniteMapUnitDegree.lean) |
 | ModulePullback | 2 | [ModuleTensor/SheafifyTensorSections](SheafifyTensorSections.lean) → [ModulePullback/TensorUnitIsoUnitSection](../ModulePullback/TensorUnitIsoUnitSection.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

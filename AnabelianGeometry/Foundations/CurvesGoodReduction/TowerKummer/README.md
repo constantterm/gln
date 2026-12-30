@@ -16,17 +16,49 @@ One exit from this directory is [PointInjectivity](PointInjectivity.lean), impor
 
 [TowerKummer/PointInjectivity](PointInjectivity.lean) → [NormalityGenus/GenusFromDimensions](../../Curves/Curves/NormalityGenus/GenusFromDimensions.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PointInjectivity.lean](PointInjectivity.lean#L206) at line 206
+## Statement of `divisor_deg_add₁₉`
 
-~~~lean
-theorem degreeOnePlacesInjectPic_of_dimAddEffectiveLe (hB : UniformizersAndDivisorsExist) (hA : RiemannRochDimAddEffectiveLe) : DegreeOnePlacesInjectPic := by
-~~~
+In this directory, [TowerKummer.PointInjectivity](PointInjectivity.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FixedDivisibleClasses.lean](FixedDivisibleClasses.lean#L125) at line 125
+- $( A \thinspace B : \mathsf{HDiv} \thinspace K \thinspace \mathsf{FK} )$
 
-~~~lean
-theorem fixedClassesFinitenessGoodReduction_of_small₂ (hR : DegreeZeroClassReductionExists) (hC : ValuationRankOneResidueAlgClosed) (hS1 : FixedClassReductionFinite)
-~~~
+The conclusion is
+
+$$
+( A + B ) . \mathsf{deg} = A . \mathsf{deg} + B . \mathsf{deg}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem divisor_deg_add₁₉
+    (A B : HDiv K FK) :
+    (A + B).deg = A.deg + B.deg
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KummerStep"]
+    m1["PointInjectivity"]
+    m2["RiemannRochSpaces"]
+    m3["RiemannRochSpaceGrowth"]
+    m4["GenusFromDimensions"]
+    m5["JacobianCurveModel"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[TowerKummer.KummerStep](KummerStep.lean) · [TowerKummer.PointInjectivity](PointInjectivity.lean) · [KernelOfReduction.RiemannRochSpaces](../KernelOfReduction/RiemannRochSpaces.lean) · [TowerKummer.RiemannRochSpaceGrowth](RiemannRochSpaceGrowth.lean) · [NormalityGenus.GenusFromDimensions](../../Curves/Curves/NormalityGenus/GenusFromDimensions.lean) · [WeilPairingAdjunction.JacobianCurveModel](../../AbelianVarieties/WeilPairingAdjunction/JacobianCurveModel.lean)
 
 ## Files here
 
@@ -68,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Ordinarity | 3 | [TowerKummer/ClosedConstants](ClosedConstants.lean) → [RiemannRoch/DegreeOnePlacesInjective](../../Ordinarity/RiemannRoch/DegreeOnePlacesInjective.lean) |
 | Tower | 2 | [TowerKummer/FixedDivisibleClasses](FixedDivisibleClasses.lean) → [Tower/RankOneValuationRing](../Tower/RankOneValuationRing.lean) |
 | AbelianVarieties | 1 | [TowerKummer/PointInjectivity](PointInjectivity.lean) → [WeilPairingAdjunction/JacobianCurveModel](../../AbelianVarieties/WeilPairingAdjunction/JacobianCurveModel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

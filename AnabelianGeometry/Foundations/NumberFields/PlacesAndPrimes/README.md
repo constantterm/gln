@@ -16,17 +16,53 @@ One exit from this directory is [FrobeniusInertia](FrobeniusInertia.lean), impor
 
 [PlacesAndPrimes/FrobeniusInertia](FrobeniusInertia.lean) → [UnramifiedCharacters/FrobeniusExists](../UnramifiedCharacters/FrobeniusExists.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FrobeniusInertia.lean](FrobeniusInertia.lean#L63) at line 63
+## Statement of `mem_act_iff_inv_apply_mem₂`
 
-~~~lean
-theorem inertAt_inv_mul_of_Fb (W : Subgroup (HE.GK ℚ)) [NumberField (Fx W)] {g g' : HE.GK ℚ}
-~~~
+In this directory, [PlacesAndPrimes.FrobeniusInertia](FrobeniusInertia.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Localization.lean](Localization.lean#L70) at line 70
+- $( g : \mathsf{HE} . \mathsf{GK} \thinspace \mathbb{Q} )$
 
-~~~lean
-theorem exists_act_eq_of_pu_eq (W : Subgroup (HE.GK ℚ)) [NumberField (Fx W)] (hW : IsOpen (W : Set (HE.GK ℚ)))
-~~~
+- $( u : \mathbf{N1} \thinspace ( \mathsf{HE} . \mathsf{Cl} \thinspace \mathbb{Q} ) )$
+
+- $( a : \mathsf{HE} . \mathsf{Cl} \thinspace \mathbb{Q} )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+a \in \mathsf{HE} . \mathsf{act} \thinspace g \thinspace u \leftrightarrow g^{-1} \thinspace a \in u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_act_iff_inv_apply_mem₂
+    (g : HE.GK ℚ)
+    (u : ValuationSubring (HE.Cl ℚ))
+    (a : HE.Cl ℚ) :
+    a ∈ HE.act g u ↔ g⁻¹ a ∈ u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Localization"]
+    m1["FrobeniusInertia"]
+    m2["FrobeniusExists"]
+    m3["RationalIntegers"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[PlacesAndPrimes.Localization](Localization.lean) · [PlacesAndPrimes.FrobeniusInertia](FrobeniusInertia.lean) · [UnramifiedCharacters.FrobeniusExists](../UnramifiedCharacters/FrobeniusExists.lean) · [PadicEmbeddings.RationalIntegers](../PadicEmbeddings/RationalIntegers.lean)
 
 ## Files here
 
@@ -55,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | UnramifiedCharacters | 3 | [PlacesAndPrimes/FrobeniusInertia](FrobeniusInertia.lean) → [UnramifiedCharacters/FrobeniusExists](../UnramifiedCharacters/FrobeniusExists.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

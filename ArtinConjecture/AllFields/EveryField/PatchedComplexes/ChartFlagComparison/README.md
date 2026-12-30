@@ -16,17 +16,54 @@ One exit from this directory is [ComparisonMap](ComparisonMap.lean), imported by
 
 [ChartFlagComparison/ComparisonMap](ComparisonMap.lean) → [PatchedComplexes/ChartFlagComparison](../ChartFlagComparison.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ComparisonMap.lean](ComparisonMap.lean#L226) at line 226
+## Statement of `Low.exists_aug`
 
-~~~lean
-theorem blockComplex_map_isogeny (ae : FactorsThroughGerm x) {π π' : Tower M D.K R} (h : IsTower B.V π) (h' : IsTower B.V π') {f : π ⟶ π'} {u : StageRingProduct R} (q : ∀ᶠ i in StageUltrafilter₃, IsIsog…
-~~~
+In this directory, [ChartFlagComparison.AugmentedKoszul](AugmentedKoszul.lean#L170) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AugmentedKoszul.lean](AugmentedKoszul.lean#L181) at line 181
+- $( h : \mathsf{Low} \thinspace Z . C \thinspace W )$
 
-~~~lean
-theorem within_cones (h : Within 0 Z.C) : ∀ l : List ι, Within l.length ((Kos.cones l).obj Z).C
-~~~
+- $\lbrace l \rbrace$
+
+- $( \mathsf{all} : \forall a , a \in l )$
+
+- $( f )$
+
+The conclusion is
+
+$$
+\exists g : \mathsf{Aug} \thinspace Z \thinspace W , ( g . \mathsf{cones} \thinspace l ) . 1 = f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Low.exists_aug
+    (h : Low Z.C W)
+    {l}
+    (all : ∀ a, a ∈ l)
+    (f) :
+    ∃ g : Aug Z W, (g.cones l).1 = f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TotalComplexCone"]
+    m1["AugmentedKoszul"]
+    m2["KoszulTensor"]
+    m3["PatchedIsogeny"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[PatchedComplexes.TotalComplexCone](../TotalComplexCone.lean) · [ChartFlagComparison.AugmentedKoszul](AugmentedKoszul.lean) · [ChartFlagComparison.KoszulTensor](KoszulTensor.lean) · [WildPlaces.PatchedIsogeny](../../../../AllFieldsProofs/EveryField/Automorphy/WildPlaces/PatchedIsogeny.lean)
 
 ## Files here
 
@@ -58,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllFieldsProofs | 4 | [ChartFlagComparison/AugmentedKoszul](AugmentedKoszul.lean) → [WildPlaces/PatchedIsogeny](../../../../AllFieldsProofs/EveryField/Automorphy/WildPlaces/PatchedIsogeny.lean) |
 | ChartFlagComparison.lean | 1 | [ChartFlagComparison/ComparisonMap](ComparisonMap.lean) → [PatchedComplexes/ChartFlagComparison](../ChartFlagComparison.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

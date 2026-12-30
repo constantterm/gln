@@ -16,17 +16,50 @@ One exit from this directory is [Classification](Classification.lean), imported 
 
 [JacquetShalika/Classification](Classification.lean) → [ArtinFamilies/InductionMatching](../../GaloisRepresentations/ArtinFamilies/InductionMatching.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Classification.lean](Classification.lean#L238) at line 238
+## Statement of `poleOrder_eq_of_iso`
 
-~~~lean
-theorem jacquetShalika_classification : CuspidalityInputs → RankinSelbergFacts → JacquetShalikaClassification := by
-~~~
+In this directory, [JacquetShalika.EulerProductPoleOrder](EulerProductPoleOrder.lean#L103) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TensorNonvanishing.lean](TensorNonvanishing.lean#L269) at line 269
+- $\lbrace x \thinspace y : \mathsf{Fam} \thinspace F \rbrace$
 
-~~~lean
-theorem cusp_iff_pole_eventually : TransferCuspidality.CuspidalityInputs → TransferCuspidality.RankinSelbergFacts → TransferCuspidality.AdmissibleSecondCondition → (∀ (F : Type) [Field F] [NumberField F…
-~~~
+- $( e : \mathsf{Iso} \thinspace x \thinspace y )$
+
+The conclusion is
+
+$$
+\mathsf{pord} \thinspace x = \mathsf{pord} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem poleOrder_eq_of_iso
+    {x y : Fam F}
+    (e : Iso x y) :
+    pord x = pord y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["EulerProductPoleOrder"]
+    m2["LocalIdentities"]
+    m3["TensorNonvanishing"]
+    m4["GaloisConjugate"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Compatibility.Lemmas](../../../../ForMathlib/Compatibility/Lemmas.lean) · [JacquetShalika.EulerProductPoleOrder](EulerProductPoleOrder.lean) · [Cuspidality.LocalIdentities](../../AutomorphicForms/Cuspidality/LocalIdentities.lean) · [JacquetShalika.TensorNonvanishing](TensorNonvanishing.lean) · [BaseChangeCuspidality.GaloisConjugate](../../AutomorphicForms/BaseChangeCuspidality/GaloisConjugate.lean)
 
 ## Files here
 
@@ -60,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AutomorphicForms | 4 | [JacquetShalika/Criterion](Criterion.lean) → [BaseChangeCuspidality/GaloisConjugate](../../AutomorphicForms/BaseChangeCuspidality/GaloisConjugate.lean) |
 | GaloisRepresentations | 2 | [JacquetShalika/Classification](Classification.lean) → [ArtinFamilies/InductionMatching](../../GaloisRepresentations/ArtinFamilies/InductionMatching.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

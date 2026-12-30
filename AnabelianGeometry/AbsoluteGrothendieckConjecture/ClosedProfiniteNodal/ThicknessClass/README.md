@@ -16,17 +16,59 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [ThicknessClass/Main](Main.lean) → [ClosedProfiniteNodal/NodalData](../NodalData.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `mem_cyc_yAt_iff_coe_mem_cyc`
 
-~~~lean
-theorem edgeThicknessClassStatement_of_stabilisers (hS : Stab_Cut p) : EdgeThicknessClassStatement p := edgeThicknessClassStatement_of_kummerCocycle (parameterKummerCocycle_holds p) hS
-~~~
+In this directory, [ThicknessClass.KummerCocycle](KummerCocycle.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L29) at line 29
+- $( \mathsf{hH} : \mathbf{N1} \thinspace p \thinspace \pi \thinspace \alpha \thinspace \beta \thinspace x )$
 
-~~~lean
-theorem edgeThicknessClassStatement_of_kummerCocycle (hK : NodalCurveGraphOfGroups.KummerCocycleProperties p) (hS : Stab_Cut p) : EdgeThicknessClassStatement p := by
-~~~
+- $( \mathsf{hG} : \mathsf{Nod} \thinspace p \thinspace \pi \thinspace x \thinspace g \thinspace G )$
+
+- $\lbrace v : \mathsf{Fin} \thinspace ( G . r + 1 ) \rbrace$
+
+- $( b : \mathsf{FlagAtVertex} \thinspace G \thinspace v )$
+
+- $( d : G . D \thinspace v )$
+
+Here $\mathbf{N1}$ denotes `IsClosedSurfaceGroupExtension`.
+
+The conclusion is
+
+$$
+d \in \mathsf{Cyc} \thinspace ( \mathsf{yAt} \thinspace G \thinspace v \thinspace b ) \leftrightarrow ( d : \pi . \mathsf{ker} ) \in \mathsf{Cyc} \thinspace ( G . y \thinspace b . 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_cyc_yAt_iff_coe_mem_cyc
+    (hH : IsClosedSurfaceGroupExtension p π α β x)
+    (hG : Nod p π x g G)
+    {v : Fin (G.r + 1)}
+    (b : FlagAtVertex G v)
+    (d : G.D v) :
+    d ∈ Cyc (yAt G v b) ↔ (d : π.ker) ∈ Cyc (G.y b.1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NodalDataIntermediate<br/>Statements"]
+    m1["KummerCocycle"]
+    m2["FlagCocycle"]
+    m3["Basic"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ClosedProfiniteNodal.NodalDataIntermediateStatements](../NodalDataIntermediateStatements.lean) · [ThicknessClass.KummerCocycle](KummerCocycle.lean) · [KummerCocycles.FlagCocycle](../../NodalDataProfiniteIntegers/KummerCocycles/FlagCocycle.lean) · [ThicknessClass.Basic](Basic.lean)
 
 ## Files here
 
@@ -54,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | NodalData.lean | 1 | [ThicknessClass/Main](Main.lean) → [ClosedProfiniteNodal/NodalData](../NodalData.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

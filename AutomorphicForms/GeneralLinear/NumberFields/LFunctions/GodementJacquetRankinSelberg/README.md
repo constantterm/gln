@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [LocalLanglands/G
 
 [GodementJacquetRankinSelberg/Main](Main.lean) → [GodementJacquet/RankinSelbergFactors](../../../../../Reciprocity/LocalLanglands/GodementJacquet/RankinSelbergFactors.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L21) at line 21
+## Statement of `isUnit_iff`
 
-~~~lean
-theorem result : Result := s_result s_basic testFunctions_holds box_all functions_all means_all
-~~~
+In this directory, [GodementJacquetRankinSelberg.ExtensionByZero](ExtensionByZero.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalComponentFactors.lean](LocalComponentFactors.lean#L11) at line 11
+- $\lbrace x : \mathsf{Mx} \thinspace n \thinspace F \rbrace$
 
-~~~lean
-theorem rankinEpsilon (t : AdelicTransferComparison.Transfers) [RankinSelbergDefinitions.AdeleTopologyProperties K] : RankinEpsilon K := (rankin K).2 ((result t).2 K)
-~~~
+The conclusion is
+
+$$
+\mathsf{IsUnit} \thinspace ( \mathsf{of} \thinspace x ) \leftrightarrow ( \mathsf{of} \thinspace x ) . \mathsf{det} \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isUnit_iff
+    {x : Mx n F} :
+    IsUnit (of x) ↔ (of x).det ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["ExtensionByZero"]
+    m2["CongruenceMeans"]
+    m3["EqualityOfIntegrals"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[GodementJacquetRankinSelberg.Lemmas](Lemmas.lean) · [GodementJacquetRankinSelberg.ExtensionByZero](ExtensionByZero.lean) · [GodementJacquetRankinSelberg.CongruenceMeans](CongruenceMeans.lean) · [GodementJacquetRankinSelberg.EqualityOfIntegrals](EqualityOfIntegrals.lean)
 
 ## Files here
 
@@ -78,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RankinSelbergPairs | 4 | [GodementJacquetRankinSelberg/Defs](Defs.lean) → [RankinSelbergPairs/Defs](../RankinSelbergPairs/Defs.lean) |
 | Reciprocity | 2 | [GodementJacquetRankinSelberg/Main](Main.lean) → [GodementJacquet/RankinSelbergFactors](../../../../../Reciprocity/LocalLanglands/GodementJacquet/RankinSelbergFactors.lean) |
 | Statements | 1 | [GodementJacquetRankinSelberg/LocalComponentFactors](LocalComponentFactors.lean) → [LocalFactors/RankinSelberg](../../Statements/LocalFactors/RankinSelberg.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

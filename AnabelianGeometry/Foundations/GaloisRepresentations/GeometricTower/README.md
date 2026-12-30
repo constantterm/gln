@@ -16,17 +16,58 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Functio
 
 [GeometricTower/Main](Main.lean) → [FunctionalEquation/Part07](../../Assembly/FunctionalEquation/Part07.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `geometricSubgroup₂_mem`
 
-~~~lean
-theorem existsTowerSetup_holds : PadicSections.G.FunctionFieldLFunctionRoots.ExistsTowerSetup :=
-~~~
+In this directory, [GeometricTower.GeometricSubgroup](GeometricSubgroup.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FromPlacesAndOrder.lean](FromPlacesAndOrder.lean#L14) at line 14
+- $\lbrace p : \mathbb{N} \rbrace$
 
-~~~lean
-theorem existsTowerSetup_of2 (hH : PlacesOverFiniteNonempty) (hO : ExistsIntegralOrder) : FunctionFieldLFunctionRoots.ExistsTowerSetup :=
-~~~
+- $\lbrace K : \mathsf{Type} \rbrace$
+
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $( g : \mathsf{HE} . \mathsf{GK} \thinspace K )$
+
+Here $\mathbf{N1}$ denotes `GeometricSubgroup`.
+
+The conclusion is
+
+$$
+g \in \mathbf{N1}_{2} \thinspace p \thinspace K \leftrightarrow g \in \mathsf{HE} . \mathsf{barPart} \thinspace p \thinspace \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem geometricSubgroup₂_mem
+    {p : ℕ}
+    {K : Type}
+    [Field K]
+    (g : HE.GK K) :
+    g ∈ GeometricSubgroup₂ p K ↔ g ∈ HE.barPart p ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["GeometricSubgroup"]
+    m2["Reduction"]
+    m3["FrobeniusLift"]
+    m4["StableFiniteExtension"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[GeometricTower.Statements](Statements.lean) · [GeometricTower.GeometricSubgroup](GeometricSubgroup.lean) · [GeometricTower.Reduction](Reduction.lean) · [GeometricTower.FrobeniusLift](FrobeniusLift.lean) · [GeometricTower.StableFiniteExtension](StableFiniteExtension.lean)
 
 ## Files here
 
@@ -75,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InertiaKernel | 1 | [GeometricTower/Statements](Statements.lean) → [InertiaKernel/Statement](../InertiaKernel/Statement.lean) |
 | LFunctions | 1 | [GeometricTower/IntegralRepresentation](IntegralRepresentation.lean) → [LefschetzRationality/InverseTraceAndDegree](../../LFunctions/LefschetzRationality/InverseTraceAndDegree.lean) |
 | LocalFields | 1 | [GeometricTower/Statements](Statements.lean) → [SquareRoots/Main](../../LocalFields/SquareRoots/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

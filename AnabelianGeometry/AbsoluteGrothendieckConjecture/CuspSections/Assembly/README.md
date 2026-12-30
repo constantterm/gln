@@ -16,17 +16,46 @@ One exit from this directory is [LinearPartSubgroup](LinearPartSubgroup.lean), i
 
 [Assembly/LinearPartSubgroup](LinearPartSubgroup.lean) → [NormBounds/MagnusHomomorphismBound](../../SenOperatorOnFunctions/NormBounds/MagnusHomomorphismBound.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LinearPartSubgroup.lean](LinearPartSubgroup.lean#L162) at line 162
+## Statement of `seriesLinearPart_truncOne`
 
-~~~lean
-theorem top_d0_of (hG0 : GenusZeroStatement p) (hDW : ConditionDOfWAtCusps p) : ConditionDGenusZero p :=
-~~~
+In this directory, [Assembly.Gauge](Gauge.lean#L38) gives the following theorem. Section variables and instances remain in scope.
 
-From [VertexStep.lean](VertexStep.lean#L23) at line 23
+Here $\mathbf{N1}$ denotes `seriesLinearPart`, $\mathbf{N2}$ denotes `_`.
 
-~~~lean
-theorem conditionDGenusZero_of_vertexTheorem (hZ : GraphOfGroupsVertexTheorem p) : ConditionDGenusZero p :=
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace ( \mathsf{truncOne} : \mathsf{W0} \thinspace R \thinspace 2 \to \mathbb{C} \mathbf{N2} [ p ] ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem seriesLinearPart_truncOne :
+    seriesLinearPart (truncOne : W0 R 2 → ℂ_[p]) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MagnusTruncation"]
+    m1["Gauge"]
+    m2["LinearPartMap"]
+    m3["CocycleProduct"]
+    m4["LengthTwoTensors"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[TruncatedSeries.MagnusTruncation](../TruncatedSeries/MagnusTruncation.lean) · [Assembly.Gauge](Gauge.lean) · [Assembly.LinearPartMap](LinearPartMap.lean) · [Assembly.CocycleProduct](CocycleProduct.lean) · [Assembly.LengthTwoTensors](LengthTwoTensors.lean)
 
 ## Files here
 
@@ -70,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SenOperatorOnFunctions | 3 | [Assembly/LinearPartSubgroup](LinearPartSubgroup.lean) → [NormBounds/MagnusHomomorphismBound](../../SenOperatorOnFunctions/NormBounds/MagnusHomomorphismBound.lean) |
 | ClosedSurfaceGroups | 2 | [Assembly/VertexStep](VertexStep.lean) → [ClosedSurfaceGroups/GraphOfGroupsReduction](../../ClosedSurfaceGroups/GraphOfGroupsReduction.lean) |
 | SenOperatorBound | 2 | [Assembly/Gauge](Gauge.lean) → [Cusps/Main](../../SenOperatorBound/Cusps/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [Cone/DualClasses](Cone/DualClasses.lean), impor
 
 [Cone/DualClasses](Cone/DualClasses.lean) → [TraceBound/SpectralGap](../TraceBound/SpectralGap.lean) → … 2 modules … → [Results/Beyond](../../../Results/Beyond.lean) → [Results/All](../../../Results/All.lean)
 
-From [Cone/DualClasses.lean](Cone/DualClasses.lean#L34) at line 34
+## Statement of `exists_lineDeg`
 
-~~~lean
-theorem exists_core (h : ∀ e, path w e w.length ≠ 1 → f.mapDomain (F.weight e) = 0) : ∃ x : F.cone.stack.Point × ℤ →₀ ℂ, (∀ a ∈ x.support, ∀ l, F.cone.π l ∈ a.1.ideal) ∧
-~~~
+In this directory, [BottSamelson.PluckerEmbedding](PluckerEmbedding.lean#L91) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Cone/RetracingClass.lean](Cone/RetracingClass.lean#L70) at line 70
+- $( s : C . \mathsf{Node} )$
 
-~~~lean
-theorem ConeData.class_detector (F : G.ConeData (D ++ D.reverse) k) (one : F.q = 1) : letI z := F.cone.point (F.detector one).z
-~~~
+- $( b )$
+
+The conclusion is
+
+$$
+\exists a , 2 \cdot a = G . \mathsf{lineDeg} \thinspace b \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_lineDeg
+    (s : C.Node)
+    (b) :
+    ∃ a, 2 * a = G.lineDeg b s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HodgeLattice<br/>DeterminantDegree"]
+    m1["PluckerEmbedding"]
+    m2["Defs"]
+    m3["GalleryMaps"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[BottSamelson.HodgeLatticeDeterminantDegree](HodgeLatticeDeterminantDegree.lean) · [BottSamelson.PluckerEmbedding](PluckerEmbedding.lean) · [Trace.Defs](../Trace/Defs.lean) · [Trace.GalleryMaps](../Trace/GalleryMaps.lean)
 
 ## Subdirectories
 
@@ -86,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Ramified | 3 | [Cone/DualClasses](Cone/DualClasses.lean) → [Ramified/ConeClass](../Ramified/ConeClass.lean) |
 | TraceBound | 2 | [Cone/DualClasses](Cone/DualClasses.lean) → [TraceBound/SpectralGap](../TraceBound/SpectralGap.lean) |
 | AmbientVariety | 1 | [BottSamelson/HodgeLatticeDeterminantDegree](HodgeLatticeDeterminantDegree.lean) → [LinearShtukas/WallLattices](../AmbientVariety/LinearShtukas/WallLattices.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

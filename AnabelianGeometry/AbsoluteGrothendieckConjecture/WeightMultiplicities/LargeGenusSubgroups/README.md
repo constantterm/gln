@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [LargeGenusSubgroups/Main](Main.lean) → [WeightMultiplicities/WeightZero](../WeightZero.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L15) at line 15
+## Statement of `toTopSubgroupHom_coe`
 
-~~~lean
-theorem hypothesesPassToLargeGenus_holds : HypothesesPassToLargeGenus p := by
-~~~
+In this directory, [LargeGenusSubgroups.RestrictedWeights](RestrictedWeights.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeightBound.lean](WeightBound.lean#L85) at line 85
+- $( V : \mathsf{Subgroup} \thinspace F )$
 
-~~~lean
-theorem uniformMultiplicitiesBoundWeights_holds : UniformMultiplicitiesBoundWeights p := by
-~~~
+- $( x : ( \top : \mathsf{Subgroup} \thinspace V ) )$
+
+Here $\mathbf{N1}$ denotes `toTopSubgroupHom`.
+
+The conclusion is
+
+$$
+\mathbf{N1}_{2} \thinspace V \thinspace ( x : V ) = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem toTopSubgroupHom_coe
+    (V : Subgroup F)
+    (x : (⊤ : Subgroup V)) :
+    toTopSubgroupHom₂ V (x : V) = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["RestrictedWeights"]
+    m2["Main"]
+    m3["Reachability"]
+    m4["WeightZero"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[WeightMultiplicities.IntermediateStatements](../IntermediateStatements.lean) · [LargeGenusSubgroups.RestrictedWeights](RestrictedWeights.lean) · [LargeGenusSubgroups.Main](Main.lean) · [Assembly.Reachability](../Assembly/Reachability.lean) · [WeightMultiplicities.WeightZero](../WeightZero.lean)
 
 ## Files here
 
@@ -59,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 2 | [LargeGenusSubgroups/Main](Main.lean) → [LargeGenusSubgroups/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/WeightMultiplicities/LargeGenusSubgroups/Main.lean) |
 | WeightZero.lean | 2 | [LargeGenusSubgroups/Main](Main.lean) → [WeightMultiplicities/WeightZero](../WeightZero.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

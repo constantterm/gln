@@ -16,17 +16,49 @@ One exit from this directory is [Part01](Part01.lean), imported by [EllipticCurv
 
 [GenericTranslation/Part01](Part01.lean) → [LegendreLift/Main](../LegendreLift/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L14) at line 14
+## Statement of `eval_scaledLegendreCubic`
 
-~~~lean
-theorem exists_generic_translation : BasePointsJoinedByTwoTranslations := by
-~~~
+In this directory, [GenericTranslation.IntegralPolynomials](IntegralPolynomials.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InverseCoefficients.lean](InverseCoefficients.lean#L14) at line 14
+- $( \mathsf{la} \thinspace \kappa \thinspace m : S )$
 
-~~~lean
-theorem LtL_U2E_P_p1 : InverseCoefficientBound := by
-~~~
+Here $\mathbf{N1}$ denotes `ScaledLegendreCubic`.
+
+The conclusion is
+
+$$
+( \mathbf{N1} \thinspace \mathsf{la} \thinspace \kappa ) . \mathsf{eval} \thinspace m = \kappa \cdot ( m \cdot ( m - 1 ) \cdot ( m - \mathsf{la} ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eval_scaledLegendreCubic
+    (la κ m : S) :
+    (ScaledLegendreCubic la κ).eval m = κ * (m * (m - 1) * (m - la))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnitValues"]
+    m1["IntegralPolynomials"]
+    m2["QuadraticIdentity"]
+    m3["ConditionPolynomial"]
+    m4["Statement"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[GenericTranslation.UnitValues](UnitValues.lean) · [GenericTranslation.IntegralPolynomials](IntegralPolynomials.lean) · [GenericTranslation.QuadraticIdentity](QuadraticIdentity.lean) · [GenericTranslation.ConditionPolynomial](ConditionPolynomial.lean) · [ChordDivisor.Statement](../../RigidGeometry/ChordDivisor/Statement.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PointsNearOrigin | 1 | [GenericTranslation/Part01](Part01.lean) → [PointsNearOrigin/PointToClass](../PointsNearOrigin/PointToClass.lean) |
 | ProPGrothendieckConjecture | 1 | [GenericTranslation/Part01](Part01.lean) → [SectionEight/Part08](../../../ProPGrothendieckConjecture/LemmasOne/SectionEight/Part08.lean) |
 | TranslationPoints | 1 | [GenericTranslation/InverseCoefficients](InverseCoefficients.lean) → [TranslationPoints/Main](../TranslationPoints/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

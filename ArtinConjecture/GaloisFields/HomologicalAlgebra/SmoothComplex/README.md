@@ -16,17 +16,51 @@ One exit from this directory is [ProjectiveCoefficients](ProjectiveCoefficients.
 
 [SmoothComplex/ProjectiveCoefficients](ProjectiveCoefficients.lean) → [MiddleSpace/KernelFactor](../../Topology/MiddleSpace/KernelFactor.lean) → … 23 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ProjectiveCoefficients.lean](ProjectiveCoefficients.lean#L26) at line 26
+## Statement of `cob_add`
 
-~~~lean
-structure IsHomValuedLift (d : ℕ) (φ : E.LCω Bm) (t : E.HomValuedCochain Bm) : Prop where
-~~~
+In this directory, [SmoothComplex.Defs](Defs.lean#L76) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ThetaOnClasses.lean](ThetaOnClasses.lean#L11) at line 11
+- $\lbrace I \thinspace A : \mathsf{Type} \rbrace$
 
-~~~lean
-structure Base (S : Type) where
-~~~
+- $[ \mathsf{AddCommGroup} \thinspace A ]$
+
+- $( s : \mathsf{List} \thinspace I )$
+
+The conclusion is
+
+$$
+\forall f \thinspace g : \mathsf{List} \thinspace I \to A , \mathsf{cob} \thinspace ( f + g ) \thinspace s = \mathsf{cob} \thinspace f \thinspace s + \mathsf{cob} \thinspace g \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma cob_add
+    {I A : Type}
+    [AddCommGroup A]
+    (s : List I) :
+    ∀ f g : List I → A, cob (f + g) s = cob f s + cob g s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HermitianSpaces.Defs"]
+    m1["SmoothComplex.Defs"]
+    m2["ThetaOnClasses"]
+    m3["SubquotientComplexes"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[HermitianSpaces.Defs](../../AutomorphicForms/HermitianSpaces/Defs.lean) · [SmoothComplex.Defs](Defs.lean) · [SmoothComplex.ThetaOnClasses](ThetaOnClasses.lean) · [SmoothComplex.SubquotientComplexes](SubquotientComplexes.lean)
 
 ## Files here
 
@@ -60,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Statements | 1 | [SmoothComplex/ThetaOnClasses](ThetaOnClasses.lean) → [HermitianSpaces/SchwartzFunctions](../../Statements/HermitianSpaces/SchwartzFunctions.lean) |
 | Topology | 1 | [SmoothComplex/ProjectiveCoefficients](ProjectiveCoefficients.lean) → [MiddleSpace/KernelFactor](../../Topology/MiddleSpace/KernelFactor.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

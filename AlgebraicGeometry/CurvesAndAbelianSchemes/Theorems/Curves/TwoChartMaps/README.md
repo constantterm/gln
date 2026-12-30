@@ -16,17 +16,55 @@ One exit from this directory is [AffineFiniteLeftChart](AffineFiniteLeftChart.le
 
 [TwoChartMaps/AffineFiniteLeftChart](AffineFiniteLeftChart.lean) → [SmoothProperCurve/FiniteMapUnitDegree](../SmoothProperCurve/FiniteMapUnitDegree.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AffineFiniteLeftChart.lean](AffineFiniteLeftChart.lean#L654) at line 654
+## Statement of `mem_toSpecΓ_asIdeal_iff`
 
-~~~lean
-theorem AlgebraicGeometry.Scheme.Opens.isAffineOpen_and_finite_aeval_of_twoChart
-~~~
+In this directory, [TwoChartMaps.FiniteFibresToAffineLine](FiniteFibresToAffineLine.lean#L59) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AffineFiniteRightChart.lean](AffineFiniteRightChart.lean#L654) at line 654
+- $( X : \mathsf{Scheme} . \lbrace u \rbrace )$
 
-~~~lean
-theorem AlgebraicGeometry.Scheme.Opens.isAffineOpen_and_finite_aeval_of_twoChart_right
-~~~
+- $( x : X )$
+
+- $( t : \Gamma ( X , \top ) )$
+
+The conclusion is
+
+$$
+t \in ( X . \mathsf{toSpec} \Gamma . \mathsf{base} \thinspace x ) . \mathsf{asIdeal} \leftrightarrow x \notin X . \mathsf{basicOpen} \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_toSpecΓ_asIdeal_iff
+    (X : Scheme.{u})
+    (x : X)
+    (t : Γ(X, ⊤)) :
+    t ∈ (X.toSpecΓ.base x).asIdeal ↔ x ∉ X.basicOpen t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DivisorClassGroup"]
+    m1["FiniteFibresToAffineLine"]
+    m2["OpenCommand"]
+    m3["CurveModel"]
+    m4["AffineFiniteRightChart"]
+    m5["AffineFiniteLeftChart"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AlgebraicCurve.DivisorClassGroup](../../../Definitions/AlgebraicCurve/DivisorClassGroup.lean) · [TwoChartMaps.FiniteFibresToAffineLine](FiniteFibresToAffineLine.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [AlgebraicCurve.CurveModel](../../../Definitions/AlgebraicCurve/CurveModel.lean) · [TwoChartMaps.AffineFiniteRightChart](AffineFiniteRightChart.lean) · [TwoChartMaps.AffineFiniteLeftChart](AffineFiniteLeftChart.lean)
 
 ## Files here
 
@@ -60,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SmoothProperCurve | 3 | [TwoChartMaps/AffineFiniteLeftChart](AffineFiniteLeftChart.lean) → [SmoothProperCurve/FiniteMapUnitDegree](../SmoothProperCurve/FiniteMapUnitDegree.lean) |
 | SmoothCurves | 1 | [TwoChartMaps/FiniteFibresToAffineLine](FiniteFibresToAffineLine.lean) → [SmoothCurves/AffineOpenContainingFiniteSet](../SmoothCurves/AffineOpenContainingFiniteSet.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

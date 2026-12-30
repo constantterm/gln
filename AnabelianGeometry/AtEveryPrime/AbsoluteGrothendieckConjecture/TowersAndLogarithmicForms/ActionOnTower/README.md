@@ -16,17 +16,53 @@ One exit from this directory is [CoordinateChange](CoordinateChange.lean), impor
 
 [ActionOnTower/CoordinateChange](CoordinateChange.lean) → [TowerUniqueness/Rigidity](../../ProPIsomorphisms/TowerUniqueness/Rigidity.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CoordinateChange.lean](CoordinateChange.lean#L71) at line 71
+## Statement of `e3_cyc_conj_atEveryPrime`
 
-~~~lean
-theorem e3_tower_atEveryPrime (hGal : GaloisTheoryStatementAtEveryPrime p) (hOm : DifferentialOfCharacterAtEveryPrime p) (hPnt : Pnt_Cut_atEveryPrime p) (hGi : AbsoluteGrothendieck.DeterminantFactorizat…
-~~~
+In this directory, [ActionOnTower.ActionOnPlaces](ActionOnPlaces.lean#L84) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L41) at line 41
+- $( t : X . F )$
 
-~~~lean
-theorem existsFullTower_of_galoisTheory_of_conjugation_atEveryPrime (hGi : AbsoluteGrothendieck.DeterminantFactorization.SurfaceSubgroupFirstProperty p) (hPnt : Pnt_Cut_atEveryPrime p) (hC : Cus_Cut_atE…
-~~~
+- $\lbrace c \thinspace a : X . F \rbrace$
+
+- $( \mathsf{ha} : a \in \mathsf{Cyc} \thinspace c )$
+
+The conclusion is
+
+$$
+t \cdot a \cdot t^{-1} \in \mathsf{Cyc} \thinspace ( t \cdot c \cdot t^{-1} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem e3_cyc_conj_atEveryPrime
+    (t : X.F)
+    {c a : X.F}
+    (ha : a ∈ Cyc c) :
+    t * a * t⁻¹ ∈ Cyc (t * c * t⁻¹)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Towers<br/>AndLogarithmicForms.ActionOnTower.ActionOnPlaces"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>TowersAndLogarithmicForms.ActionOnTower.ActionOnPlaces"]
+    m3["PlaceStabilizers"]
+    m4["Level"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[ActionOnTower.Defs](Defs.lean) · [ActionOnTower.ActionOnPlaces](ActionOnPlaces.lean) · [ActionOnTower.ActionOnPlaces](../../../../AbsoluteGrothendieckConjecture/TowersAndLogarithmicForms/ActionOnTower/ActionOnPlaces.lean) · [ActionOnTower.PlaceStabilizers](PlaceStabilizers.lean) · [TowerEnlargement.Level](../../TowerBranchPoint/TowerEnlargement/Level.lean)
 
 ## Files here
 
@@ -70,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SmoothCurveNoNode | 2 | [ActionOnTower/RatioRelations](RatioRelations.lean) → [TowerForms/Part03](../../SmoothCurveNoNode/TowerForms/Part03.lean) |
 | CoordinateOnTheLine | 1 | [ActionOnTower/Forms](Forms.lean) → [CoordinateOnTheLine/DimensionLowerBound](../CoordinateOnTheLine/DimensionLowerBound.lean) |
 | Main.lean | 1 | [ActionOnTower/Main](Main.lean) → [TowersAndLogarithmicForms/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

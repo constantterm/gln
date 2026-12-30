@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [TensorProducts/A
 
 [SphericalComponent/Main](Main.lean) → [Assembly/JointReduction](../Assembly/JointReduction.lean) → … 11 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L4) at line 4
+## Statement of `ind_fin`
 
-~~~lean
-theorem sphericalComponentReplacement_holds : SphericalComponentReplacement := sphericalComponentReplacement_of_productAveraging fd productAveraging_holds abstractComponentReplacement_holds
-~~~
+In this directory, [SphericalComponent.SphericalProjection](SphericalProjection.lean#L128) gives the following theorem. Section variables and instances remain in scope.
 
-From [CompactAverage.lean](CompactAverage.lean#L78) at line 78
+Here $\mathbf{N1}$ denotes `globalInducedModule`.
 
-~~~lean
-theorem map_compactAverage_of_equivariant {τ' : Representation ℂ G X'} {D : X → X'} (hD : LinOn A D) (hA : ∀ c ∈ C, ∀ a ∈ A, τ c a ∈ A) (hs : A ≤ SmV τ)
-~~~
+The conclusion is
+
+$$
+\forall f \in \mathbf{N1} \thinspace \pi , \mathsf{Fin}^{\prime} \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ind_fin :
+    ∀ f ∈ globalInducedModule π, Fin' f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CuspidalAverages"]
+    m1["SphericalProjection"]
+    m2["Replacement"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SphericalComponent.CuspidalAverages](CuspidalAverages.lean) · [SphericalComponent.SphericalProjection](SphericalProjection.lean) · [SphericalComponent.Replacement](Replacement.lean) · [SphericalComponent.Main](Main.lean)
 
 ## Files here
 
@@ -63,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ExactParameter | 2 | [SphericalComponent/Main](Main.lean) → [ExactParameter/Main](../ExactParameter/Main.lean) |
 | Assembly | 1 | [SphericalComponent/Main](Main.lean) → [Assembly/JointReduction](../Assembly/JointReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

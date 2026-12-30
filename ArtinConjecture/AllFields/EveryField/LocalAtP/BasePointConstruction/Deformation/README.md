@@ -16,17 +16,47 @@ One exit from this directory is [Part01](Part01.lean), imported by [BasePointCon
 
 [Deformation/Part01](Part01.lean) → [Induction/Part04](../Induction/Part04.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L12) at line 12
+## Statement of `mappedBinomialSeries_add`
 
-~~~lean
-theorem deformationFamily_solution (s : Seeds D) (l : D.IsLevel A.set s.S)
-~~~
+In this directory, [Deformation.Part04](Part04.lean#L132) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part05.lean](Part05.lean#L13) at line 13
+- $( a \thinspace b : Z )$
 
-~~~lean
-theorem ptQ_pre (s : Seeds D) (l : D.IsLevel A.set s.S)
-~~~
+The conclusion is
+
+$$
+\mathsf{bs} \thinspace \rho \thinspace ( a + b ) = \mathsf{bs} \thinspace \rho \thinspace a \cdot \mathsf{bs} \thinspace \rho \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mappedBinomialSeries_add
+    (a b : Z) :
+    bs ρ (a + b) = bs ρ a * bs ρ b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ThirdDefs"]
+    m1["Deformation.Part04"]
+    m2["Part03"]
+    m3["Induction.Part04"]
+    m4["Existence"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Induction.ThirdDefs](../Induction/ThirdDefs.lean) · [Deformation.Part04](Part04.lean) · [Deformation.Part03](Part03.lean) · [Induction.Part04](../Induction/Part04.lean) · [Points.Existence](../Points/Existence.lean)
 
 ## Files here
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Induction | 4 | [Deformation/Part01](Part01.lean) → [Induction/Part04](../Induction/Part04.lean) |
 | Root | 1 | [Deformation/Separation](Separation.lean) → [Root/BasicSeparation](../Root/BasicSeparation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

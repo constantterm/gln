@@ -16,11 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [FirstOrderJets/P
 
 [Polynomial/Main](Main.lean) → [PolynomialDifferences/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `galois_stableUnderOpenSubgroup_holds_atEveryPrime`
 
-~~~lean
-theorem bidegreeSpanBasicFacts_of_frameExists_atEveryPrime (hFr : FrameExistsAtEveryPrime p) : BidegreeSpanBasicFactsAtEveryPrime p := by
-~~~
+In a related module on the import path, [PolynomialDifferences.Main](../Main.lean#L27) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `GaloisActionStepAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem galois_stableUnderOpenSubgroup_holds_atEveryPrime :
+    GaloisActionStepAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AtEveryPrime.AbsoluteGrothendieckConjecture.First<br/>OrderJets.PolynomialDifferences.Polynomial.Main"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>FirstOrderJets.PolynomialDifferences.Main"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>FirstOrderJets.PolynomialDifferences.Polynomial.Main"]
+    m3["Polynomial<br/>DifferenceStatements"]
+    m4["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>FirstOrderJets.PolynomialDifferences.Main"]
+    m5["Existence"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m1
+    m5 --> m1
+```
+
+[Polynomial.Main](Main.lean) · [PolynomialDifferences.Main](../Main.lean) · [Polynomial.Main](../../../../../AbsoluteGrothendieckConjecture/FirstOrderJets/PolynomialDifferences/Polynomial/Main.lean) · [FirstOrderJets.PolynomialDifferenceStatements](../../PolynomialDifferenceStatements.lean) · [PolynomialDifferences.Main](../../../../../AbsoluteGrothendieckConjecture/FirstOrderJets/PolynomialDifferences/Main.lean) · [Frame.Existence](../Frame/Existence.lean)
 
 ## Files here
 
@@ -46,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Polynomial/Main](Main.lean) → [PolynomialDifferences/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

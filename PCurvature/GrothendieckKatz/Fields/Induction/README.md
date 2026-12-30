@@ -16,17 +16,50 @@ One exit from this directory is [Constants](Constants.lean), imported by [Grothe
 
 [Induction/Constants](Constants.lean) → [Fields/Induction](../Induction.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Constants.lean](Constants.lean#L90) at line 90
+## Statement of `mem_constants`
 
-~~~lean
-theorem isDual_otherVariables (hx : IsTranscendenceBasis k x) (hD : IsDual x D) :
-~~~
+In this directory, [Induction.Constants](Constants.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Covariant.lean](Covariant.lean#L115) at line 115
+- $\lbrace D : \mathsf{Derivation} \thinspace k \thinspace \Omega \thinspace \Omega \rbrace$
 
-~~~lean
-theorem powersVanish_of_iterMatrix (hx : IsTranscendenceBasis k x) (hD : IsDual x D)
-~~~
+- $\lbrace z : \Omega \rbrace$
+
+The conclusion is
+
+$$
+z \in \mathsf{constants} \thinspace D \leftrightarrow D \thinspace z = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_constants
+    {D : Derivation k Ω Ω}
+    {z : Ω} :
+    z ∈ constants D ↔ D z = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Derivations"]
+    m1["Constants"]
+    m2["Induction"]
+    m3["Converse"]
+    m4["Top"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Basic.Derivations](../../Basic/Derivations.lean) · [Induction.Constants](Constants.lean) · [Fields.Induction](../Induction.lean) · [Cover.Converse](../../Cover/Converse.lean) · [GrothendieckKatz.Top](../../Top.lean)
 
 ## Files here
 
@@ -54,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Induction.lean | 3 | [Induction/Constants](Constants.lean) → [Fields/Induction](../Induction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

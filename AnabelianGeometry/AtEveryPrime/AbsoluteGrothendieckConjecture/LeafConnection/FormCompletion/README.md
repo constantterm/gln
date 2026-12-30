@@ -16,17 +16,49 @@ One exit from this directory is [QuotientSections](QuotientSections.lean), impor
 
 [FormCompletion/QuotientSections](QuotientSections.lean) → [LeafLattices/OpenStabiliser](../../ClosedGroupsModuloCusps/LeafLattices/OpenStabiliser.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [QuotientSections.lean](QuotientSections.lean#L42) at line 42
+## Statement of `ex_ac_one_atEveryPrime`
 
-~~~lean
-theorem ex_ac_cont_atEveryPrime {H : Subgroup (padicInertiaSubgroup p)} (hH : H ≤ M.act.G) (a : Fin M.h → ℤ_[p]) :
-~~~
+In this directory, [FormCompletion.QuotientSections](QuotientSections.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LatticeBasis.lean](LatticeBasis.lean#L104) at line 104
+- $( a : \mathsf{Fin} \thinspace M . h \to \mathbb{Z} \mathbf{N1} [ p ] )$
 
-~~~lean
-theorem ex_tan_atEveryPrime (li : LinearIndependent G.CC (M.bt G c b)) (hc : ∀ k, WtF p M.act 1 (c k))
-~~~
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\mathsf{acZ} \thinspace p \thinspace M . \mathsf{act} \thinspace 1 \thinspace a = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex_ac_one_atEveryPrime
+    (a : Fin M.h → ℤ_[p]) :
+    acZ p M.act 1 a = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>LeafConnection.FormCompletion.QuotientSections"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>LeafConnection.FormCompletion.QuotientSections"]
+    m2["Defs"]
+    m3["QuotientLattice"]
+    m4["OpenStabiliser"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[FormCompletion.QuotientSections](../../../../AbsoluteGrothendieckConjecture/LeafConnection/FormCompletion/QuotientSections.lean) · [FormCompletion.QuotientSections](QuotientSections.lean) · [ThickLeaves.Defs](../../ThickLeaves/Defs.lean) · [FormCompletion.QuotientLattice](QuotientLattice.lean) · [LeafLattices.OpenStabiliser](../../ClosedGroupsModuloCusps/LeafLattices/OpenStabiliser.lean)
 
 ## Files here
 
@@ -56,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ClosedGroupsModuloCusps | 3 | [FormCompletion/LatticeBasis](LatticeBasis.lean) → [LeafLattices/FormCompletion](../../ClosedGroupsModuloCusps/LeafLattices/FormCompletion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

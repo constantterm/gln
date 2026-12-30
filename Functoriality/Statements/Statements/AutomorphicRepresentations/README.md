@@ -16,17 +16,52 @@ One exit from this directory is [ParameterExistence](ParameterExistence.lean), i
 
 [AutomorphicRepresentations/ParameterExistence](ParameterExistence.lean) → [RestrictedTensorProducts/FlathTheorem](../../../../Results/AllFields/RestrictedTensorProducts/FlathTheorem.lean) → [RestrictedTensorProducts/Main](../../../../Results/AllFields/RestrictedTensorProducts/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ParameterExistence.lean](ParameterExistence.lean#L4) at line 4
+## Statement of `th_u`
 
-~~~lean
-def AllRecFin : Prop := ∀ a ε rec, LocalCorrespondence.IsLocalLanglandsData a ε rec → ∀ (F : Type) [Field F] [NumberField F] (n : ℕ) (π : Rep F n),
-~~~
+In a related module on the import path, [Ramanujan.Statement](../../../SmallRank/AutomorphicForms/Ramanujan/Statement.lean#L210) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BorelJacquetModules.lean](BorelJacquetModules.lean#L26) at line 26
+- $( I : \mathsf{In} )$
 
-~~~lean
-structure Fin' (φ : Fa K n) : Prop where
-~~~
+- $( \rho : \mathsf{CF} \thinspace k )$
+
+The conclusion is
+
+$$
+U \thinspace ( \mathsf{th} \thinspace \rho ) = U \thinspace \rho \land \mathsf{yy} \thinspace ( \mathsf{th} \thinspace \rho ) = - \mathsf{yy} \thinspace \rho
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem th_u
+    (I : In)
+    (ρ : CF k) :
+    U (th ρ) = U ρ ∧ yy (th ρ) = -yy ρ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Parameters"]
+    m2["BorelJacquetModules"]
+    m3["Functoriality"]
+    m4["FormalSumStatements"]
+    m5["LocalStatements"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Ramanujan.Statement](../../../SmallRank/AutomorphicForms/Ramanujan/Statement.lean) · [AutomorphicRepresentations.Parameters](Parameters.lean) · [AutomorphicRepresentations.BorelJacquetModules](BorelJacquetModules.lean) · [AutomorphicRepresentations.Functoriality](Functoriality.lean) · [AutomorphicRepresentations.FormalSumStatements](FormalSumStatements.lean) · [ArchimedeanParameters.LocalStatements](../../ArchimedeanParameters/LocalStatements.lean)
 
 ## Files here
 
@@ -75,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AdmissibleClasses | 25 | [AutomorphicRepresentations/Main](Main.lean) → [MainClauses/Statement](../../../AdmissibleClasses/MainClauses/Statement.lean) |
 | ArtinConjecture | 12 | [AutomorphicRepresentations/Functoriality](Functoriality.lean) → [MainTheorems/ArtinDedekind](../../../../ArtinConjecture/GaloisFields/Statements/MainTheorems/ArtinDedekind.lean) |
 | AutomorphicRepresentations | 10 | [AutomorphicRepresentations/CasselmanStatements](CasselmanStatements.lean) → [AutomorphicRepresentations/RankOneQuotientMaps](../../AutomorphicRepresentations/RankOneQuotientMaps.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

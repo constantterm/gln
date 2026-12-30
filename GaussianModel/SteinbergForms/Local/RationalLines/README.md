@@ -16,17 +16,52 @@ One exit from this directory is [RationalPeriodTubes](RationalPeriodTubes.lean),
 
 [RationalLines/RationalPeriodTubes](RationalPeriodTubes.lean) → [Sheets/GenericPointOffGraphs](../../Sheets/GenericPointOffGraphs.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RationalPeriodTubes.lean](RationalPeriodTubes.lean#L213) at line 213
+## Statement of `_root_.SteinbergForms.Local.exists_radii`
 
-~~~lean
-theorem Mesh.isNormal (H : ∀ i, Axis Y (d · i) (M.q i) (W · i) (G · i)) : IsNormal Y h d G fun y => M.tube (d y) (W y) where
-~~~
+In this directory, [RationalLines.TestModels](TestModels.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RationalPeriodPoints.lean](RationalPeriodPoints.lean#L89) at line 89
+- $\lbrace Q : \mathbb{R} \rbrace$
 
-~~~lean
-theorem exists_levels (p : 0 < r) : ∃ k ∈ integral n, Keeps o (b * k).1 ∧
-~~~
+- $( l : Q \lt 1 )$
+
+The conclusion is
+
+$$
+\exists R \gt Q , \exists c , \mathsf{Radii} \thinspace R \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem _root_.SteinbergForms.Local.exists_radii
+    {Q : ℝ}
+    (l : Q < 1) :
+    ∃ R > Q, ∃ c, Radii R c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RationalPeriodPoints"]
+    m1["TestModels"]
+    m2["Defs"]
+    m3["IdentityPrinciple"]
+    m4["LeafRanks"]
+    m5["RationalLineCounts"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RationalLines.RationalPeriodPoints](RationalPeriodPoints.lean) · [RationalLines.TestModels](TestModels.lean) · [RationalLines.Defs](Defs.lean) · [Local.IdentityPrinciple](../IdentityPrinciple.lean) · [Local.LeafRanks](../LeafRanks.lean) · [SpecialPoints.RationalLineCounts](../SpecialPoints/RationalLineCounts.lean)
 
 ## Files here
 
@@ -67,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SpecialPoints | 2 | [RationalLines/RationalPeriodPoints](RationalPeriodPoints.lean) → [SpecialPoints/RationalDirections](../SpecialPoints/RationalDirections.lean) |
 | Canonical | 1 | [RationalLines/Defs](Defs.lean) → [GaussPointTypes/AnalyticApproximation](../../Canonical/GaussPointTypes/AnalyticApproximation.lean) |
 | ChartExhaustion.lean | 1 | [RationalLines/NormalTubes](NormalTubes.lean) → [Local/ChartExhaustion](../ChartExhaustion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

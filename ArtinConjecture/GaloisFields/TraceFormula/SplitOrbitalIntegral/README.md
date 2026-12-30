@@ -16,17 +16,42 @@ One exit from this directory is [CoordinateComparison](CoordinateComparison.lean
 
 [SplitOrbitalIntegral/CoordinateComparison](CoordinateComparison.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CoordinateComparison.lean](CoordinateComparison.lean#L7) at line 7
+## Statement of `shear_eq_of_eq_on_lower_rank`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.GlobalOrbitalAtOnePlace.splitLocalIntegralProportional_holds : ArtinGalois.AutomorphicHeckeAnalysis.GlobalOrbitalAtOnePlace.SplitLocalIntegralProportional := by
-~~~
+In this directory, [SplitOrbitalIntegral.ShearCoordinates](ShearCoordinates.lean#L64) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L7) at line 7
+The conclusion is
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.LocalOrbitalFormalSeries.hLocS2_holds : ArtinGalois.AutomorphicHeckeAnalysis.LocalOrbitalFormalSeries.HLocS2 := by
-~~~
+$$
+\forall q \thinspace y \thinspace y^{\prime} , ( \forall q^{\prime} , \mathsf{rk} \thinspace n \thinspace r \thinspace q^{\prime} \lt \mathsf{rk} \thinspace n \thinspace r \thinspace q \to y \thinspace q^{\prime} = y^{\prime} \thinspace q^{\prime} ) \to \mathsf{fc} \thinspace Q \thinspace n \thinspace r \thinspace q \thinspace y = \mathsf{fc} \thinspace Q \thinspace n \thinspace r \thinspace q \thinspace y^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem shear_eq_of_eq_on_lower_rank :
+    ∀ q y y', (∀ q', rk n r q' < rk n r q → y q' = y' q') → fc Q n r q y = fc Q n r q y'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegrandComparison"]
+    m1["ShearCoordinates"]
+    m2["CayleyScaling"]
+    m3["MeasureScaling"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SplitOrbitalIntegral.IntegrandComparison](IntegrandComparison.lean) · [SplitOrbitalIntegral.ShearCoordinates](ShearCoordinates.lean) · [HaarCoordinates.CayleyScaling](../../MeasureTheory/HaarCoordinates/CayleyScaling.lean) · [SplitOrbitalIntegral.MeasureScaling](MeasureScaling.lean)
 
 ## Files here
 
@@ -71,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LocalOrbitalIntegral | 2 | [SplitOrbitalIntegral/LocalInvariance](LocalInvariance.lean) → [LocalOrbitalIntegral/BlockFormulas](../LocalOrbitalIntegral/BlockFormulas.lean) |
 | SolubleLayers | 2 | [SplitOrbitalIntegral/CoordinateComparison](CoordinateComparison.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

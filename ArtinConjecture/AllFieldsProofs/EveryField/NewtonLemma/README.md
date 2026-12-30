@@ -16,17 +16,52 @@ One exit from this directory is [DoubleApproximation](DoubleApproximation.lean),
 
 [NewtonLemma/DoubleApproximation](DoubleApproximation.lean) → [Automorphy/Newton](../../../AllFields/EveryField/Automorphy/Newton.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DoubleApproximation.lean](DoubleApproximation.lean#L151) at line 151
+## Statement of `red_sub`
 
-~~~lean
-theorem apply_twice (E : PField p) [FiniteDimensional ℚ_[p] E] (B : Dom E) (e : PowerSeries (IntegerSubring₂ E) ≃ₐ[IntegerSubring₂ E] B) (hN : ¬ p ∣ n + 1) (ν : ℕ) (hν : 1 ≤ ν) (D : Setting p) (A : D.Cl…
-~~~
+In this directory, [NewtonLemma.UniformPrimes](UniformPrimes.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExactSolution.lean](ExactSolution.lean#L11) at line 11
+- $( I : \mathsf{Ideal} \thinspace R )$
 
-~~~lean
-theorem near_of_sol (E : PField p) [FiniteDimensional ℚ_[p] E] (B : Dom E) (e : PowerSeries (IntegerSubring₂ E) ≃ₐ[IntegerSubring₂ E] B) (b : B.Pt) (hb : ∀ a, b.f (e a) = ((PowerSeries.constantCoeff a :…
-~~~
+- $( x \thinspace y : \mathsf{Mat} \thinspace n \thinspace R )$
+
+The conclusion is
+
+$$
+\mathsf{red} \thinspace I \thinspace ( x - y ) = \mathsf{red} \thinspace I \thinspace x - \mathsf{red} \thinspace I \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem red_sub
+    (I : Ideal R)
+    (x y : Mat n R) :
+    red I (x - y) = red I x - red I y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["UniformPrimes"]
+    m2["ConjugationInvariance"]
+    m3["FiniteForcing"]
+    m4["ObstructionAnnihilation"]
+    m5["FiniteLevel"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[NewtonLemma.Defs](Defs.lean) · [NewtonLemma.UniformPrimes](UniformPrimes.lean) · [UniformPrimes.ConjugationInvariance](../UniformPrimes/ConjugationInvariance.lean) · [UniformPrimes.FiniteForcing](../UniformPrimes/FiniteForcing.lean) · [NewtonLemma.ObstructionAnnihilation](ObstructionAnnihilation.lean) · [NewtonLevel.FiniteLevel](../NewtonLevel/FiniteLevel.lean)
 
 ## Files here
 
@@ -70,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NewtonStep | 3 | [NewtonLemma/Defs](Defs.lean) → [NewtonStep/Frames](../NewtonStep/Frames.lean) |
 | UniformPrimes | 3 | [NewtonLemma/Defs](Defs.lean) → [UniformPrimes/FrobeniusDensity](../UniformPrimes/FrobeniusDensity.lean) |
 | NewtonGluing | 2 | [NewtonLemma/Defs](Defs.lean) → [NewtonGluing/Lemmas](../NewtonGluing/Lemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

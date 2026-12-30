@@ -16,17 +16,45 @@ One exit from this directory is [Towers/PrimeRankDefs](Towers/PrimeRankDefs.lean
 
 [Towers/PrimeRankDefs](Towers/PrimeRankDefs.lean) → [Assembly/Statement](../../AllFields/EveryField/Assembly/Statement.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Towers/PrimeRankDefs.lean](Towers/PrimeRankDefs.lean#L14) at line 14
+## Statement of `hermitianMatrix_zero₂`
 
-~~~lean
-structure Tower2 (k : Fld) [NumberField k] [IsCMField k] extends Tower k where
-~~~
+In this subtree, [ShuffleProductCycle.SimplexMeasurable](ShuffleProductCycle/SimplexMeasurable.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AbelianTwists/Main.lean](AbelianTwists/Main.lean#L5) at line 5
+- $\lbrace N : \mathbb{N} \rbrace$
 
-~~~lean
-theorem ArtinGalois.ConditionalReductions.abelianTwistsReduction_holds : ArtinGalois.ConditionalReductions.ParameterMatchOfCharacters := by
-~~~
+The conclusion is
+
+$$
+\mathsf{hm} \thinspace ( 0 : \mathsf{Fin} \thinspace N \to \mathsf{Fin} \thinspace N \to \mathbb{R} ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hermitianMatrix_zero₂
+    {N : ℕ} :
+    hm (0 : Fin N → Fin N → ℝ) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ShuffleSummand"]
+    m1["SimplexMeasurable"]
+    m2["ArgumentsAndSign"]
+    m3["PrismRayForm"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ShuffleProductCycle.ShuffleSummand](ShuffleProductCycle/ShuffleSummand.lean) · [ShuffleProductCycle.SimplexMeasurable](ShuffleProductCycle/SimplexMeasurable.lean) · [ShuffleProductCycle.ArgumentsAndSign](ShuffleProductCycle/ArgumentsAndSign.lean) · [ShuffleProductCycle.PrismRayForm](ShuffleProductCycle/PrismRayForm.lean)
 
 ## Subdirectories
 
@@ -260,5 +288,3 @@ theorem ArtinGalois.ConditionalReductions.abelianTwistsReduction_holds : ArtinGa
 | Assembly | 133 | [Cuspidality/TotallyComplexField](Cuspidality/TotallyComplexField.lean) → [BaseChange/ParametersAllPlaces](../Assembly/BaseChange/ParametersAllPlaces.lean) |
 | AllFieldsProofs | 115 | [TotallyComplexCohomology/InductiveStep](TotallyComplexCohomology/InductiveStep.lean) → [CohomologyComparison/SphericalActionPrincipalLevel](../../AllFieldsProofs/EveryField/Automorphy/CohomologyComparison/SphericalActionPrincipalLevel.lean) |
 | LFunctions | 114 | [RankOne/Main](RankOne/Main.lean) → [TwistComparison/Main](../LFunctions/TwistComparison/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

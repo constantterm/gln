@@ -16,11 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [SemilinearTower/
 
 [KummerOrders/Main](Main.lean) → [LogarithmicForms/Main](../LogarithmicForms/Main.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L52) at line 52
+## Statement of `kummerFunctionOrder_holds₈_atEveryPrime`
 
-~~~lean
-theorem kummerFunctionOrder_holds₈_atEveryPrime : kummerFunctionOrderAtEveryPrime p := by
-~~~
+In this directory, [KummerOrders.Main](Main.lean#L52) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `kummerFunctionOrderAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem kummerFunctionOrder_holds₈_atEveryPrime :
+    kummerFunctionOrderAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Places"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Hodge<br/>TateWeights.SemilinearTower.KummerOrders.Main"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>HodgeTateWeights.SemilinearTower.KummerOrders.Main"]
+    m3["KummerStatement"]
+    m4["LogarithmicForms.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[GaloisTheory.Places](../GaloisTheory/Places.lean) · [KummerOrders.Main](Main.lean) · [KummerOrders.Main](../../../../../AbsoluteGrothendieckConjecture/HodgeTateWeights/SemilinearTower/KummerOrders/Main.lean) · [LogarithmicForms.KummerStatement](../LogarithmicForms/KummerStatement.lean) · [LogarithmicForms.Main](../LogarithmicForms/Main.lean)
 
 ## Files here
 
@@ -47,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LogarithmicForms | 1 | [KummerOrders/Main](Main.lean) → [LogarithmicForms/Main](../LogarithmicForms/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

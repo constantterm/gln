@@ -16,17 +16,52 @@ One exit from this directory is [Chain](Chain.lean), imported by [Construction/F
 
 [WeightedChains/Chain](Chain.lean) → [FlatSheaf/CombinedSequences](../CombinedSequences.lean) → … 7 modules … → [Results/Definitions](../../../../../Results/Definitions.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Chain.lean](Chain.lean#L15) at line 15
+## Statement of `pieceInstability_congr`
 
-~~~lean
-theorem sum_le (h : V.Cools χ) (fin : V.FiniteMeanSquareSlope c) (pos : P.Positive X.forms) (v : D) {a : ℝ} (p : 0 < a) {T : Finset ℕ} (sub : T ⊆ range c.n)
-~~~
+In this directory, [WeightedChains.Piece](Piece.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Weighted.lean](Weighted.lean#L112) at line 112
+- $( \mathsf{le} : A \le B )$
 
-~~~lean
-theorem weightedHeat_le : weightedHeat W c P ≠ ∞ ∧ (weightedHeat W c P).toReal + 2 * P'.eval (fun x => flagDeg (V.along (X.ev x)) W) +
-~~~
+- $( h : \forall X , A \le X \to X \le B \to d^{\prime} \thinspace X - d^{\prime} \thinspace A = d \thinspace X - d \thinspace A + l \cdot ( \mathsf{rk} \thinspace X - \mathsf{rk} \thinspace A ) )$
+
+Here $\mathbf{N1}$ denotes `pieceInstability`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace C \thinspace d^{\prime} \thinspace A \thinspace B = \mathbf{N1} \thinspace C \thinspace d \thinspace A \thinspace B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pieceInstability_congr
+    (le : A ≤ B)
+    (h : ∀ X, A ≤ X → X ≤ B → d' X - d' A = d X - d A + l * (rk X - rk A)) :
+    pieceInstability C d' A B = pieceInstability C d A B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PieceInstability"]
+    m1["Piece"]
+    m2["Chain"]
+    m3["CombinedSequences"]
+    m4["GridSums"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Instability.PieceInstability](../../Instability/PieceInstability.lean) · [WeightedChains.Piece](Piece.lean) · [WeightedChains.Chain](Chain.lean) · [FlatSheaf.CombinedSequences](../CombinedSequences.lean) · [Quotient.GridSums](../../Family/Quotient/GridSums.lean)
 
 ## Files here
 
@@ -53,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | CombinedSequences.lean | 1 | [WeightedChains/Chain](Chain.lean) → [FlatSheaf/CombinedSequences](../CombinedSequences.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

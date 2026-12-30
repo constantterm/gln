@@ -16,17 +16,47 @@ One exit from this directory is [IntegralForm](IntegralForm.lean), imported by [
 
 [Monodromy/IntegralForm](IntegralForm.lean) → [AtEll/Decomposition](../Parameters/AtEll/Decomposition.lean) → [SenTheory/Main](../../../../Results/AllFields/SenTheory/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IntegralForm.lean](IntegralForm.lean#L186) at line 186
+## Statement of `exists_exp_eq`
 
-~~~lean
-theorem eigenvalueBound_of_integralForm (h : ∀ (B : AdicBase ℓ) ⦃bad : Finset ℕ⦄ ⦃w r : ℕ⦄
-~~~
+In this directory, [Monodromy.Logarithm](Logarithm.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Purity.lean](Purity.lean#L148) at line 148
+- $( h : \mathsf{IsNilpotent} \thinspace ( u - 1 ) )$
 
-~~~lean
-theorem weightMonodromy_of_eigenvalueBound
-~~~
+The conclusion is
+
+$$
+\exists N , \mathsf{IsNilpotent} \thinspace N \land \mathsf{exp} \thinspace N = u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_exp_eq
+    (h : IsNilpotent (u - 1)) :
+    ∃ N, IsNilpotent N ∧ exp N = u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Logarithm"]
+    m1["Grothendieck"]
+    m2["WeightMonodromySummands"]
+    m3["Purity"]
+    m4["Main"]
+    m0 --> m1
+    m0 --> m2
+    m1 --> m3
+    m2 --> m4
+```
+
+[Monodromy.Logarithm](Logarithm.lean) · [Monodromy.Grothendieck](Grothendieck.lean) · [SmoothProper.WeightMonodromySummands](../../../../Results/Clauses/EtaleCohomology/SmoothProper/WeightMonodromySummands.lean) · [Monodromy.Purity](Purity.lean) · [SmoothProper.Main](../../../../Results/Clauses/EtaleCohomology/SmoothProper/Main.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllWeights | 2 | [Monodromy/Purity](Purity.lean) → [WeightMonodromy/LocalRestriction](../../../AllWeights/EtaleCohomology/WeightMonodromy/LocalRestriction.lean) |
 | Automorphy | 2 | [Monodromy/Deligne](Deligne.lean) → [PlacesOverEll/WeilGroup](../../Automorphy/CMFields/PlacesOverEll/WeilGroup.lean) |
 | Infinity | 1 | [Monodromy/Induction](Induction.lean) → [Sign/Main](../Infinity/Sign/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

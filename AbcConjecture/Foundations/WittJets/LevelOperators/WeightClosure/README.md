@@ -16,17 +16,48 @@ One exit from this directory is [InductionStep](InductionStep.lean), imported by
 
 [WeightClosure/InductionStep](InductionStep.lean) → [LevelOperators/Line](../Line.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [InductionStep.lean](InductionStep.lean#L63) at line 63
+## Statement of `mem_coordSpan_iff`
 
-~~~lean
-theorem step {G : Sm p m} (h : X.IsFineForWeight Nat.cast G) :
-~~~
+In this directory, [WeightClosure.ClosureRules](ClosureRules.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TotalWeight.lean](TotalWeight.lean#L151) at line 151
+- $\lbrace S : \mathsf{Set} \thinspace \mathbb{N} \rbrace$
 
-~~~lean
-theorem isFineForWeight_coordSpan_finset (s : Finset ℕ) : X.IsFineForWeight w (onS p m s) := by
-~~~
+- $\lbrace v : \mathsf{AA} \thinspace p \thinspace m \rbrace$
+
+The conclusion is
+
+$$
+v \in \mathsf{onS} \thinspace p \thinspace m \thinspace S \leftrightarrow \forall l , l \notin S \to v \thinspace l = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_coordSpan_iff
+    {S : Set ℕ}
+    {v : AA p m} :
+    v ∈ onS p m S ↔ ∀ l, l ∉ S → v l = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cancellation"]
+    m1["ClosureRules"]
+    m2["GeneralLinear"]
+    m3["TotalWeight"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LevelOperators.Cancellation](../Cancellation.lean) · [WeightClosure.ClosureRules](ClosureRules.lean) · [LevelOperators.GeneralLinear](../GeneralLinear.lean) · [WeightClosure.TotalWeight](TotalWeight.lean)
 
 ## Files here
 
@@ -55,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Line.lean | 1 | [WeightClosure/InductionStep](InductionStep.lean) → [LevelOperators/Line](../Line.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

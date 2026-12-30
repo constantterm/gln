@@ -16,17 +16,47 @@ One exit from this directory is [FiniteIndex](FiniteIndex.lean), imported by [Ab
 
 [FaltingsTheorems/FiniteIndex](FiniteIndex.lean) → [PeriodTheorem/Main](../PeriodTheorem/Main.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FiniteIndex.lean](FiniteIndex.lean#L60) at line 60
+## Statement of `cancel`
 
-~~~lean
-theorem bar : AlgebraicClosureFaltingsOfTori := by
-~~~
+In this directory, [FaltingsTheorems.SumOfConjugates](SumOfConjugates.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IsogenyNumberField.lean](IsogenyNumberField.lean#L178) at line 178
+- $( \sigma : G )$
 
-~~~lean
-theorem isog (h₁ : SPolar) (h₂ : SiegelFamily.PrincipalTorusInLevelThreeFamily) (h₃ : SSpread) (h₄ : MemberDefinedOverCoordinateField) : IsogenousToEmbeddedPrincipalTorus := by
-~~~
+The conclusion is
+
+$$
+\rho \thinspace \sigma \cdot \rho \thinspace \sigma^{-1} = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cancel
+    (σ : G) :
+    ρ σ * ρ σ⁻¹ = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SemisimpleEndomorphisms"]
+    m1["SumOfConjugates"]
+    m2["Polarisation"]
+    m3["TorsionPointsShort"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FaltingsTheorems.SemisimpleEndomorphisms](SemisimpleEndomorphisms.lean) · [FaltingsTheorems.SumOfConjugates](SumOfConjugates.lean) · [GroupSchemes.Polarisation](../../../../../Results/Clauses/AbelianVarieties/GroupSchemes/Polarisation.lean) · [GroupSchemes.TorsionPointsShort](../../../../../Results/Clauses/AbelianVarieties/GroupSchemes/TorsionPointsShort.lean) · [PeriodTheorem.Main](../PeriodTheorem/Main.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PeriodTheorem | 5 | [FaltingsTheorems/FiniteIndex](FiniteIndex.lean) → [PeriodTheorem/Main](../PeriodTheorem/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [JointPlaces](JointPlaces.lean), imported by [Mo
 
 [Measure/JointPlaces](JointPlaces.lean) → [FibreSquare/Defs](../../MainTheorem/Model/FibreSquare/Defs.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [JointPlaces.lean](JointPlaces.lean#L190) at line 190
+## Statement of `seg_centred`
 
-~~~lean
-theorem Sized.discard (s : Sized Y) (h : LivesOn Y (.range Pair.val)) (null : ∀ (P : Type) [PairPlaces n P], ∀ᶠ p in almost P, pair p ∈ S) :
-~~~
+In this directory, [Measure.RandomValuationLimit](RandomValuationLimit.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ToricNumberLimits.lean](ToricNumberLimits.lean#L128) at line 128
+- $( \varphi : E )$
 
-~~~lean
-theorem livesOn {S : Set P} (h : letI := Λ.meets; IsFull S) : LivesOn Y (M.val '' S) := by
-~~~
+The conclusion is
+
+$$
+\mathsf{seg} \thinspace \varphi \in \mathsf{centred} \thinspace E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem seg_centred
+    (φ : E) :
+    seg φ ∈ centred E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["RandomValuationLimit"]
+    m2["ModeratePlaces"]
+    m3["ToricDivisorLimits"]
+    m4["JointPlaces"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Measure.Defs](Defs.lean) · [Measure.RandomValuationLimit](RandomValuationLimit.lean) · [Measure.ModeratePlaces](ModeratePlaces.lean) · [Measure.ToricDivisorLimits](ToricDivisorLimits.lean) · [JointVariety.JointPlaces](../JointVariety/JointPlaces.lean)
 
 ## Files here
 
@@ -67,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FormsAtInfinity | 3 | [Measure/JointPlaces](JointPlaces.lean) → [Line/BaseDivisors](../../FormsAtInfinity/CuspFormClass/Line/BaseDivisors.lean) |
 | Cover | 2 | [Measure/PairSymmetries](PairSymmetries.lean) → [Model/Places](../../Cover/Model/Places.lean) |
 | Boundary | 1 | [Measure/PairSymmetries](PairSymmetries.lean) → [Leaf/DiagonalContinuation](../../Boundary/Leaf/DiagonalContinuation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [TrueCovers/Patching/Main](TrueCovers/Patching/M
 
 [Patching/Main](TrueCovers/Patching/Main.lean) → [RationalField/StronglyIrreducibleParameters](../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/RationalField/StronglyIrreducibleParameters.lean) → … 6 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [TrueCovers/Patching/Main.lean](TrueCovers/Patching/Main.lean#L158) at line 158
+## Statement of `cis_two_mul_eq_one_iff`
 
-~~~lean
-theorem exists_rational [Integers.Large L] [HasCovers] [NoExceptions] (transfer : Transfer) (world : Equipped L) (abs : IsAbsolute N) (Λ : Labels N ℚ) (three : 3 ≤ n)
-~~~
+In this subtree, [Complex.HermitianForms](AbelianVarieties/Complex/HermitianForms.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TrueCovers/Theorems.lean](TrueCovers/Theorems.lean#L20) at line 20
+- $\lbrace x \rbrace$
 
-~~~lean
-theorem trueRationalCovers : Statement.TrueRationalCovers := Actual.trueRationalCovers
-~~~
+The conclusion is
+
+$$
+\mathsf{cis} \thinspace ( 2 \cdot x ) = 1 \leftrightarrow \exists k : \mathbb{Z} , x = k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cis_two_mul_eq_one_iff
+    {x} :
+    cis (2 * x) = 1 ↔ ∃ k : ℤ, x = k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["HermitianForms"]
+    m2["Lattice"]
+    m3["FockPoincareSeries"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[AbelianVarieties.Defs](AbelianVarieties/Defs.lean) · [Complex.HermitianForms](AbelianVarieties/Complex/HermitianForms.lean) · [Complex.Lattice](AbelianVarieties/Complex/Lattice.lean) · [Complex.FockPoincareSeries](AbelianVarieties/Complex/FockPoincareSeries.lean)
 
 ## Subdirectories
 
@@ -93,5 +121,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 11 | [Patching/Main](TrueCovers/Patching/Main.lean) → [RationalField/StronglyIrreducibleParameters](../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/RationalField/StronglyIrreducibleParameters.lean) |
 | AllRanks | 2 | [StandardLFunction/Tamagawa](Automorphic/StandardLFunction/Tamagawa.lean) → [EulerProduct/EulerProduct](../AllRanks/Zeta/EulerProduct/EulerProduct.lean) |
 | FormsAsCovers | 2 | [StandardLFunction/Tamagawa](Automorphic/StandardLFunction/Tamagawa.lean) → [CuspidalSpectrum/Tamagawa](../FormsAsCovers/Correspondence/CuspidalSpectrum/Tamagawa.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

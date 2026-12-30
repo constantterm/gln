@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [NonsplitFolding/Main](Main.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L134) at line 134
+## Statement of `mem_stab`
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.yFold_holds : ArtinGalois.EllipticWhittakerLocal.InertFoldingAllFields := by
-~~~
+In this directory, [NonsplitFolding.DoubleCosets](DoubleCosets.lean#L123) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [QuadraticCoordinates.lean](QuadraticCoordinates.lean#L165) at line 165
+- $\lbrace g : G \rbrace$
 
-~~~lean
-theorem up_preimage {C : Set (Q.x.G n)} (hC : IsCompact C) :
-~~~
+- $\lbrace h : H \rbrace$
+
+The conclusion is
+
+$$
+h \in \mathsf{stab} \thinspace i \thinspace K \thinspace g \leftrightarrow g^{-1} \cdot i \thinspace h \cdot g \in K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_stab
+    {g : G}
+    {h : H} :
+    h ∈ stab i K g ↔ g⁻¹ * i h * g ∈ K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FoldingSteps"]
+    m1["DoubleCosets"]
+    m2["IwasawaHaarMeasure"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[InertOrbitalIntegrals.FoldingSteps](../../TraceFormula/InertOrbitalIntegrals/FoldingSteps.lean) · [NonsplitFolding.DoubleCosets](DoubleCosets.lean) · [UnipotentUnfolding.IwasawaHaarMeasure](../../PadicGroups/UnipotentUnfolding/IwasawaHaarMeasure.lean) · [NonsplitFolding.Main](Main.lean)
 
 ## Files here
 
@@ -57,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SolubleLayers | 1 | [NonsplitFolding/Main](Main.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) |
 | TraceFormula | 1 | [NonsplitFolding/QuadraticCoordinates](QuadraticCoordinates.lean) → [NonsplitLeftTranslation/IwasawaCorrection](../../TraceFormula/NonsplitLeftTranslation/IwasawaCorrection.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

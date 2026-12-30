@@ -16,17 +16,57 @@ One exit from this directory is [SpanningFamilies](SpanningFamilies.lean), impor
 
 [Tensors/SpanningFamilies](SpanningFamilies.lean) → [Span/Tensors](../../../../AnabelianGeometry/ProPReciprocityLaw/BaseCases/Span/Tensors.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SpanningFamilies.lean](SpanningFamilies.lean#L152) at line 152
+## Statement of `IsBihomogeneousForm₂.root`
 
-~~~lean
-theorem denJoin : DenJoin := by
-~~~
+In this directory, [Tensors.BihomogeneousForms](BihomogeneousForms.lean#L131) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Weights.lean](Weights.lean#L160) at line 160
+- $[ \mathsf{IsAlgClosed} \thinspace L ]$
 
-~~~lean
-theorem wtRow_of : WtRow := by
-~~~
+$$
+( h : \mathbf{N1}_{2} \thinspace a \thinspace b \thinspace F )
+$$
+
+- $( p : 0 \lt a + b )$
+
+Here $\mathbf{N1}$ denotes `IsBihomogeneousForm`.
+
+The conclusion is
+
+$$
+\exists x \ne 0 , F \thinspace x \thinspace x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsBihomogeneousForm₂.root
+    [IsAlgClosed L]
+    (h : IsBihomogeneousForm₂ a b F)
+    (p : 0 < a + b) :
+    ∃ x ≠ 0, F x x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Rows"]
+    m1["BihomogeneousForms"]
+    m2["OrbitDensity"]
+    m3["Steps"]
+    m4["Weights"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Parts.Rows](../Parts/Rows.lean) · [Tensors.BihomogeneousForms](BihomogeneousForms.lean) · [Tensors.OrbitDensity](OrbitDensity.lean) · [Varieties.Steps](../../../../AnabelianGeometry/ProPReciprocityLaw/Family/Varieties/Steps.lean) · [Tensors.Weights](Weights.lean)
 
 ## Files here
 
@@ -58,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AnabelianGeometry | 2 | [Tensors/SpanningFamilies](SpanningFamilies.lean) → [Span/Tensors](../../../../AnabelianGeometry/ProPReciprocityLaw/BaseCases/Span/Tensors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

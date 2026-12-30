@@ -16,17 +16,48 @@ One exit from this directory is [KatzConditions](KatzConditions.lean), imported 
 
 [KidaFormula/KatzConditions](KatzConditions.lean) → [Residual/KidaLayer](../KidaLayer.lean) → … 16 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [KatzConditions.lean](KatzConditions.lean#L164) at line 164
+## Statement of `Two.mat`
 
-~~~lean
-theorem katz_kida (inj : Injective (algebraMap (Iwasawa X.Λbar D.Γ) κ)) {m} : letI := comm a
-~~~
+In this directory, [KidaFormula.GroupRingTensors](GroupRingTensors.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GroupRingTensors.lean](GroupRingTensors.lean#L127) at line 127
+- $( h : \mathsf{Two} \thinspace \chi \thinspace m )$
 
-~~~lean
-theorem Two.pr (h : Two χ m) [IsLocalRing O] (inj : Injective (algebraMap O κ)) {w : Pair (ι × G) κ} {v : Bool → Pair ι κ}
-~~~
+- $( P : \mathsf{Bool} \to \mathsf{Matrix} \thinspace \alpha \thinspace \iota \thinspace \kappa )$
+
+The conclusion is
+
+$$
+\exists M : \mathsf{Matrix} \thinspace \alpha \thinspace \iota \thinspace ( \mathsf{MonoidAlgebra} \thinspace \kappa \thinspace G ) , \forall b , M . \mathsf{map} \thinspace ( \mathsf{val} \thinspace ( \chi \thinspace b ) ) = P \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Two.mat
+    (h : Two χ m)
+    (P : Bool → Matrix α ι κ) :
+    ∃ M : Matrix α ι (MonoidAlgebra κ G), ∀ b, M.map (val (χ b)) = P b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Flag"]
+    m1["GroupRingTensors"]
+    m2["Shapiro"]
+    m3["KatzConditions"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[KidaFormula.Flag](Flag.lean) · [KidaFormula.GroupRingTensors](GroupRingTensors.lean) · [KidaFormula.Shapiro](Shapiro.lean) · [KidaFormula.KatzConditions](KatzConditions.lean)
 
 ## Files here
 
@@ -58,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | KidaLayer.lean | 1 | [KidaFormula/KatzConditions](KatzConditions.lean) → [Residual/KidaLayer](../KidaLayer.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

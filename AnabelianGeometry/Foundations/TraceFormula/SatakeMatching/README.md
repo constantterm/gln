@@ -16,17 +16,61 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Unramif
 
 [SatakeMatching/Main](Main.lean) → [UnramifiedCorrespondence/Conjunctions](../../Assembly/UnramifiedCorrespondence/Conjunctions.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `zero_not_mem_sat`
 
-~~~lean
-theorem j4s_holds : J4s := by
-~~~
+In this directory, [SatakeMatching.FrobeniusEigenvalues](FrobeniusEigenvalues.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part05.lean](Part05.lean#L3) at line 3
+- $\lbrace \mathsf{ka} : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem j4t_holds : J4t := by
-~~~
+- $[ \mathsf{Field} \thinspace \mathsf{ka} ]$
+
+- $[ \mathsf{Algebra} \thinspace \mathsf{ka} \thinspace K ]$
+
+- $( R : \mathsf{Sys} \thinspace C \thinspace l \thinspace S )$
+
+- $( V )$
+
+The conclusion is
+
+$$
+0 \notin R . \mathsf{sat} \thinspace \mathsf{ka} \thinspace V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem zero_not_mem_sat
+    {ka : Type}
+    [Field ka]
+    [Algebra ka K]
+    (R : Sys C l S)
+    (V) :
+    0 ∉ R.sat ka V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AutomorphismGroupCompact"]
+    m1["FrobeniusEigenvalues"]
+    m2["GoodPoints"]
+    m3["Descent"]
+    m4["PairAsymptotics"]
+    m5["Determinant<br/>HeckeCharacter"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[LevelZeroDatum.AutomorphismGroupCompact](../../FundamentalGroups/LevelZeroDatum/AutomorphismGroupCompact.lean) · [SatakeMatching.FrobeniusEigenvalues](FrobeniusEigenvalues.lean) · [MomentMethod.GoodPoints](../MomentMethod/GoodPoints.lean) · [SatakeMatching.Descent](Descent.lean) · [CuspidalMatching.PairAsymptotics](../../AutomorphicForms/CuspidalMatching/PairAsymptotics.lean) · [LocalFactorComparison.DeterminantHeckeCharacter](../../LFunctions/LocalFactorComparison/DeterminantHeckeCharacter.lean)
 
 ## Files here
 
@@ -61,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [SatakeMatching/Main](Main.lean) → [UnramifiedCorrespondence/Conjunctions](../../Assembly/UnramifiedCorrespondence/Conjunctions.lean) |
 | AutomorphicForms | 1 | [SatakeMatching/FrobeniusEigenvalues](FrobeniusEigenvalues.lean) → [CuspidalMatching/PairAsymptotics](../../AutomorphicForms/CuspidalMatching/PairAsymptotics.lean) |
 | LFunctions | 1 | [SatakeMatching/FrobeniusEigenvalues](FrobeniusEigenvalues.lean) → [LocalFactorComparison/DeterminantHeckeCharacter](../../LFunctions/LocalFactorComparison/DeterminantHeckeCharacter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

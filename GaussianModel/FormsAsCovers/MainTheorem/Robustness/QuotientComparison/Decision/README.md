@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [QuotientComparis
 
 [Decision/Main](Main.lean) → [UniformModulus/AbstractTerms](../UniformModulus/AbstractTerms.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L90) at line 90
+## Statement of `exists_two`
 
-~~~lean
-theorem exists_whole (κ : Type) [Fintype κ] [Nonempty κ] (N₁ N₂ o G J : ℕ) : ∀ᶠ T : ℕ in atTop, ∀ᶠ o₀ : ℕ in atTop, ∃ (L : ℕ) (D : ℝ),
-~~~
+In a related module on the import path, [Cells.TupleTest](../../../PiecesTheorem/StrongRank/Cells/TupleTest.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TermHypotheses.lean](TermHypotheses.lean#L85) at line 85
+- $\lbrace \alpha : \mathsf{Bool} \to \mathsf{Type} \rbrace$
 
-~~~lean
-theorem Slender.exists_uniform_modulus_along_ray {p : Deg H} (base : Cvx Z ∧ 0 ≤ Z.1) (am : Weak.ample H p) (eff : ∃ δ > (0 : ℝ), δ • H.1 ≤ p.1) : k.choose > 0 ∧ ∀ E ≥ (1 : ℝ), ∀ ω > 0, ∀ᶠ θ : ℝ in 𝓝[>] 0,
-~~~
+- $( x : \alpha \thinspace \mathsf{true} )$
+
+- $( y : \alpha \thinspace \mathsf{false} )$
+
+The conclusion is
+
+$$
+\exists f : \forall b , \alpha \thinspace b , f \thinspace \mathsf{true} = x \land f \thinspace \mathsf{false} = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_two
+    {α : Bool → Type}
+    (x : α true)
+    (y : α false) :
+    ∃ f : ∀ b, α b, f true = x ∧ f false = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TupleTest"]
+    m1["SumsAgree"]
+    m2["TwistedSummands"]
+    m3["Repetition"]
+    m4["SinglePole"]
+    m5["TameRankLimits"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[Cells.TupleTest](../../../PiecesTheorem/StrongRank/Cells/TupleTest.lean) · [Decision.SumsAgree](SumsAgree.lean) · [Decision.TwistedSummands](TwistedSummands.lean) · [Summands.Repetition](../Summands/Repetition.lean) · [UniformModulus.SinglePole](../UniformModulus/SinglePole.lean) · [Cells.TameRankLimits](../../../PiecesTheorem/StrongRank/Cells/TameRankLimits.lean)
 
 ## Files here
 
@@ -62,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | UniformModulus | 3 | [Decision/Main](Main.lean) → [UniformModulus/AbstractTerms](../UniformModulus/AbstractTerms.lean) |
 | Summands | 2 | [Decision/TwistedSummands](TwistedSummands.lean) → [Summands/HypothesesHold](../Summands/HypothesesHold.lean) |
 | Relations | 1 | [Decision/RowConsequences](RowConsequences.lean) → [Relations/DegreeGrid](../Relations/DegreeGrid.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

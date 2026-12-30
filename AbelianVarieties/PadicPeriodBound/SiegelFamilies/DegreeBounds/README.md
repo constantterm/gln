@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [SiegelFamilies/A
 
 [DegreeBounds/Main](Main.lean) → [Assembly/Main](../Assembly/Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L71) at line 71
+## Statement of `level_iff_mem_degreePart`
 
-~~~lean
-theorem degRow_of (hX : ExRow) (hD : DerRow) (hN : NewRow) (hU : UnvRow) (hT : StarRow) : DegRow := by
-~~~
+In this directory, [DegreeBounds.CompletedRing](CompletedRing.lean#L99) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BaseLift.lean](BaseLift.lean#L34) at line 34
+- $\lbrace m \thinspace D \thinspace s \thinspace x \rbrace$
 
-~~~lean
-theorem sig [FiniteDimensional ℚ K₀] (hF : Φ.Fam l) {R} (hR : LeastEquationCondition X R) (m : ℕ) : ∃ D, ∀ q [Fact q.Prime] (j : ℂ →+* ℂ_[q]) (Λ : Type) [CommRing Λ]
-~~~
+The conclusion is
+
+$$
+Y . \mathsf{Lv} \thinspace ( \pi \thinspace \circ \gamma ) \thinspace m \thinspace D \thinspace s \thinspace x \leftrightarrow x \in ( h . \mathsf{lv} \thinspace m \thinspace s ) . S \thinspace D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem level_iff_mem_degreePart
+    {m D s x} :
+    Y.Lv (π ∘ γ) m D s x ↔ x ∈ (h.lv m s).S D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ApproximateDegrees"]
+    m1["CompletedRing"]
+    m2["DividedPowers"]
+    m3["FrobeniusLifts"]
+    m4["ReesRings"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[DegreeBounds.ApproximateDegrees](ApproximateDegrees.lean) · [DegreeBounds.CompletedRing](CompletedRing.lean) · [DegreeBounds.DividedPowers](DividedPowers.lean) · [DegreeBounds.FrobeniusLifts](FrobeniusLifts.lean) · [DegreeBounds.ReesRings](ReesRings.lean)
 
 ## Files here
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [DegreeBounds/Main](Main.lean) → [Assembly/Main](../Assembly/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

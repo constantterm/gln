@@ -16,17 +16,52 @@ One exit from this directory is [Basic](Basic.lean), imported by [ThickPoints/Ra
 
 [Flags/Basic](Basic.lean) → [RationalApproximation/WideProduct](../RationalApproximation/WideProduct.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [KernelWeightsCost.lean](KernelWeightsCost.lean#L187) at line 187
+## Statement of `flag_mono`
 
-~~~lean
-theorem isWeight_excess (F : SubField Ω) (A : Ω.Sub ι) : IsWeight F (exc · A) := (excess F).isWeight (A := A) trivial
-~~~
+In this directory, [Flags.MinimiserFlag](MinimiserFlag.lean#L79) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MinimiserFlag.lean](MinimiserFlag.lean#L131) at line 131
+- $( n : N \le N^{\prime} )$
 
-~~~lean
-theorem integral_excess_le (y : F Y) (l : Y ≤ N) : ∫ τ in 0..1, exc Y (flag F f N τ) ≤ f Y := h.integral_excess_flag_eq y ▸
-~~~
+- $( t : \sigma \le \tau )$
+
+The conclusion is
+
+$$
+\mathsf{flag} \thinspace F \thinspace f \thinspace N \thinspace \sigma \le \mathsf{flag} \thinspace F \thinspace f \thinspace N^{\prime} \thinspace \tau
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem flag_mono
+    (n : N ≤ N')
+    (t : σ ≤ τ) :
+    flag F f N σ ≤ flag F f N' τ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Subfield"]
+    m1["MinimiserFlag"]
+    m2["SupermodularMaximisers"]
+    m3["Stack"]
+    m4["KernelWeightsCost"]
+    m5["Entropy"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RichFields.Subfield](../../../../MaassForms/RichFields/Subfield.lean) · [Flags.MinimiserFlag](MinimiserFlag.lean) · [RichFields.SupermodularMaximisers](../../../../MaassForms/RichFields/SupermodularMaximisers.lean) · [RichFields.Stack](../../../../MaassForms/RichFields/Stack.lean) · [Flags.KernelWeightsCost](KernelWeightsCost.lean) · [AbsorbingSystems.Entropy](../AbsorbingSystems/Entropy.lean)
 
 ## Files here
 
@@ -62,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Minimisers | 4 | [Flags/Basic](Basic.lean) → [RationalQuotients/KernelPullback](../Minimisers/RationalQuotients/KernelPullback.lean) |
 | RationalApproximation | 1 | [Flags/Basic](Basic.lean) → [RationalApproximation/WideProduct](../RationalApproximation/WideProduct.lean) |
 | SteinbergForms | 1 | [Flags/KernelWeightsCost](KernelWeightsCost.lean) → [ThickPoints/GlobalMinimisers](../../../../SteinbergForms/Frames/ThickPoints/GlobalMinimisers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

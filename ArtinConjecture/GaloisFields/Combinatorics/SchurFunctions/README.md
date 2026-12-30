@@ -16,17 +16,50 @@ One exit from this directory is [LittlewoodIntegerWeights](LittlewoodIntegerWeig
 
 [SchurFunctions/LittlewoodIntegerWeights](LittlewoodIntegerWeights.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LittlewoodIntegerWeights.lean](LittlewoodIntegerWeights.lean#L37) at line 37
+## Statement of `toDominant_ofDominant`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.InertPeriodSum.weightedLittlewoodIdentity_holds : ArtinGalois.AutomorphicHeckeAnalysis.InertPeriodSum.WeightedLittlewoodIdentity := by
-~~~
+In this directory, [SchurFunctions.LittlewoodSum](LittlewoodSum.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BialternantJacobiTrudi.lean](BialternantJacobiTrudi.lean#L143) at line 143
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem schur_eq {N : ℕ} (l : Fin N → ℤ) (hl : Antitone l) (α : Fin N → ℂ) : schur l α = SymplecticTransfer.schur l α := by
-~~~
+- $( \nu : \mathsf{Dom} \thinspace n )$
+
+Here $\mathbf{N1}$ denotes `dominantExtendZero`.
+
+The conclusion is
+
+$$
+\mathsf{toD} \thinspace ( \mathsf{ofD} \thinspace \nu ) = \mathbf{N1} \thinspace \nu
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem toDominant_ofDominant
+    {n : ℕ}
+    (ν : Dom n) :
+    toD (ofD ν) = dominantExtendZero ν
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LittlewoodIdentity"]
+    m1["LittlewoodSum"]
+    m2["Littlewood"]
+    m3["TruncatedCauchySum"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Asai.LittlewoodIdentity](../../../../Functoriality/SmallRank/LFunctions/Asai/LittlewoodIdentity.lean) · [SchurFunctions.LittlewoodSum](LittlewoodSum.lean) · [SchurFunctions.Littlewood](Littlewood.lean) · [SchurFunctions.TruncatedCauchySum](TruncatedCauchySum.lean)
 
 ## Files here
 
@@ -66,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SolubleLayers | 3 | [SchurFunctions/BialternantJacobiTrudi](BialternantJacobiTrudi.lean) → [Unramified/SphericalKirillovNorm](../../../SolubleLayers/AutomorphicForms/RankinSelberg/Unramified/SphericalKirillovNorm.lean) |
 | PadicGroups | 2 | [SchurFunctions/ScalingConjugation](ScalingConjugation.lean) → [KirillovPairing/SphericalSeries](../../PadicGroups/KirillovPairing/SphericalSeries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

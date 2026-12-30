@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [LineBundles/Isog
 
 [FlatSheaves/Main](Main.lean) → [Isogeny/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `plane_pad`
 
-~~~lean
-theorem Sheaf.exists_copies {K : Lin} [Ranked K] [Complete K] [Scalars K] [HasCompl K] {ι : Type} [Fintype ι] [DecidableEq ι] {τ : Bool → ℍ}
-~~~
+In this directory, [FlatSheaves.SurfaceSections](SurfaceSections.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FlatLine.lean](FlatLine.lean#L139) at line 139
+- $( m : \Phi \in \mathsf{plane} \thinspace ( \Gamma \thinspace d \thinspace c ) \thinspace B )$
 
-~~~lean
-theorem realDim_eq_mul_size [FinMod S M] (d : ℕ) (c : ℂ) : realDim (Γ d c) = d * size S M := by
-~~~
+- $( l : d + 2 \le d^{\prime} )$
+
+- $( c^{\prime} \thinspace a : \mathbb{C} )$
+
+The conclusion is
+
+$$
+\exists \Psi \in \mathsf{plane} \thinspace ( \Gamma \thinspace d^{\prime} \thinspace c^{\prime} ) \thinspace B , \Psi \thinspace a = \Phi \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem plane_pad
+    (m : Φ ∈ plane (Γ d c) B)
+    (l : d + 2 ≤ d')
+    (c' a : ℂ) :
+    ∃ Ψ ∈ plane (Γ d' c') B, Ψ a = Φ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FlatLine"]
+    m1["SurfaceSections"]
+    m2["LineCovers"]
+    m3["AxisInterpolation"]
+    m4["SubmoduleQuotient"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[FlatSheaves.FlatLine](FlatLine.lean) · [FlatSheaves.SurfaceSections](SurfaceSections.lean) · [FlatSheaves.LineCovers](LineCovers.lean) · [BellInequality.AxisInterpolation](BellInequality/AxisInterpolation.lean) · [BellInequality.SubmoduleQuotient](BellInequality/SubmoduleQuotient.lean)
 
 ## Subdirectories
 
@@ -74,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LimitSheaf | 2 | [FlatSheaves/FlatLine](FlatLine.lean) → [Ultralimit/FlatLines](../LimitSheaf/ApproximateCodes/Ultralimit/FlatLines.lean) |
 | Main.lean | 1 | [FlatSheaves/Main](Main.lean) → [Isogeny/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

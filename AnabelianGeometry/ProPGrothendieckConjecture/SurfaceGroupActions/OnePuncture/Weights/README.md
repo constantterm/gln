@@ -16,17 +16,50 @@ One exit from this directory is [Lifting](Lifting.lean), imported by [GenusOneOn
 
 [Weights/Lifting](Lifting.lean) → [Weights/TwoFrames](../../GenusOneOnePuncture/Weights/TwoFrames.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Lifting.lean](Lifting.lean#L127) at line 127
+## Statement of `intIndicator_intCast_add`
 
-~~~lean
-theorem weightLifting_of_CP_WT : LoopAndCapProperties → WeightsFromThreeFrames → PuncturedWeightsAtPoint := by
-~~~
+In this directory, [Weights.BracketClasses](BracketClasses.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L6) at line 6
+- $( k : \mathbb{Z} )$
 
-~~~lean
-theorem onePunctureWeights_of_HA_PT_WW : LayerCohomologyBasis → SectionOperators → WW → WeightsFromThreeFrames := fun ha pt ww => weightsFromThreeFrames_of_weightsFromOperators ha pt ww (ZW1_of_DC_HA un…
-~~~
+- $( z : K )$
+
+The conclusion is
+
+$$
+\mathsf{intIndicator} \thinspace ( k + z ) = \mathsf{intIndicator} \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem intIndicator_intCast_add
+    (k : ℤ)
+    (z : K) :
+    intIndicator (k + z) = intIndicator z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["JordanDecomposition"]
+    m1["BracketClasses"]
+    m2["CommutingWords"]
+    m3["Commutation"]
+    m4["Part03"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Eigenfunctions.JordanDecomposition](../../RepresentationDeformations/Eigenfunctions/JordanDecomposition.lean) · [Weights.BracketClasses](BracketClasses.lean) · [Weights.CommutingWords](CommutingWords.lean) · [Weights.Commutation](Commutation.lean) · [Assembly.Part03](../../RepresentationDeformations/Assembly/Part03.lean)
 
 ## Files here
 
@@ -62,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 4 | [Weights/Commutation](Commutation.lean) → [Assembly/Reduction](../Assembly/Reduction.lean) |
 | GenusOneOnePuncture | 3 | [Weights/Lifting](Lifting.lean) → [Weights/TwoFrames](../../GenusOneOnePuncture/Weights/TwoFrames.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

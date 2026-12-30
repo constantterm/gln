@@ -16,17 +16,48 @@ One exit from this directory is [Basic](Basic.lean), imported by [AutomorphicFam
 
 [CompactMeans/Basic](Basic.lean) → [UnramifiedTestFunctions/WhittakerMean](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/UnramifiedTestFunctions/WhittakerMean.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L13) at line 13
+## Statement of `haar`
 
-~~~lean
-def KMean0 : Prop := LocalWhittakerBounds₂ → ArtinGalois.BaseChangeLemmaOfInputs.WeylSU → ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k]
-~~~
+In a related module on the import path, [UnramifiedTestFunctions.WhittakerMean](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/UnramifiedTestFunctions/WhittakerMean.lean#L11) gives the following theorem. Section variables and instances remain in scope.
 
-From [Normalised.lean](Normalised.lean#L13) at line 13
+Here $\mathbf{N1}$ denotes `splitQuotientMeasure`, $\mathbf{N2}$ denotes `IsAddHaarMeasure`.
 
-~~~lean
-def PsiNorm {F k : Type} [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k] {G : Glob F k}
-~~~
+The conclusion is
+
+$$
+Q . \mathbf{N1} . \mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem haar :
+    Q.splitQuotientMeasure.IsAddHaarMeasure
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["WhittakerMean"]
+    m2["NormalizingTranslation"]
+    m3["WhittakerFamily"]
+    m4["Statement"]
+    m5["SchurPolynomial<br/>Orthogonality"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m5 --> m1
+```
+
+[CompactMeans.Basic](Basic.lean) · [UnramifiedTestFunctions.WhittakerMean](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/UnramifiedTestFunctions/WhittakerMean.lean) · [TestFunctions.NormalizingTranslation](../TestFunctions/NormalizingTranslation.lean) · [UnramifiedFamilies.WhittakerFamily](../UnramifiedFamilies/WhittakerFamily.lean) · [SplitPlaceTestFunctions.Statement](../../PadicGroups/SplitPlaceTestFunctions/Statement.lean) · [UnramifiedTestFunctions.SchurPolynomialOrthogonality](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/UnramifiedTestFunctions/SchurPolynomialOrthogonality.lean)
 
 ## Files here
 
@@ -56,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConditionalForms | 1 | [CompactMeans/Normalised](Normalised.lean) → [ConditionalForms/Part27](../ConditionalForms/Part27.lean) |
 | HeckeAlgebras | 1 | [CompactMeans/Normalised](Normalised.lean) → [LocalDataSplitUnramified/SymmetricMonomials](../../HeckeAlgebras/LocalDataSplitUnramified/SymmetricMonomials.lean) |
 | SolubleLayers | 1 | [CompactMeans/Basic](Basic.lean) → [UnramifiedTestFunctions/WhittakerMean](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/UnramifiedTestFunctions/WhittakerMean.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

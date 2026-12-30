@@ -16,11 +16,50 @@ One exit from this directory is [Flip](Flip.lean), imported by [Tiling/TilePenci
 
 [Ends/Flip](Flip.lean) → [TilePencil/Comparison](../../Tiling/TilePencil/Comparison.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Flip.lean](Flip.lean#L37) at line 37
+## Statement of `scale_scale`
 
-~~~lean
-theorem up_mul_up (e : End A) (f : End B) (c d : ℝ) : (e.up c).mul (f.up d) = (e.mul f).up (c + d) := by
-~~~
+In this directory, [Ends.Flip](Flip.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( e : \mathsf{End} \thinspace A )$
+
+- $( s \thinspace t : \mathbb{R} )$
+
+The conclusion is
+
+$$
+( e . \mathsf{scale} \thinspace s ) . \mathsf{scale} \thinspace t = e . \mathsf{scale} \thinspace ( t \cdot s )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem scale_scale
+    (e : End A)
+    (s t : ℝ) :
+    (e.scale s).scale t = e.scale (t * s)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeightedTensor"]
+    m1["Flip"]
+    m2["Comparison"]
+    m3["Cuts"]
+    m4["BernoulliBound"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Tiling.WeightedTensor](../../Tiling/WeightedTensor.lean) · [Ends.Flip](Flip.lean) · [TilePencil.Comparison](../../Tiling/TilePencil/Comparison.lean) · [Tiling.Cuts](../../Tiling/Cuts.lean) · [ScaleFree.BernoulliBound](../../Tiling/ScaleFree/BernoulliBound.lean)
 
 ## Files here
 
@@ -45,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Tiling | 5 | [Ends/Flip](Flip.lean) → [TilePencil/Comparison](../../Tiling/TilePencil/Comparison.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

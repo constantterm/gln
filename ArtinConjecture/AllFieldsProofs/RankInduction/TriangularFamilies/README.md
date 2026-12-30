@@ -16,17 +16,46 @@ One exit from this directory is [GeneralizedMatrixAlgebra](GeneralizedMatrixAlge
 
 [TriangularFamilies/GeneralizedMatrixAlgebra](GeneralizedMatrixAlgebra.lean) → [RankInduction/BlockSpace](../../../AllFields/EveryField/RankInduction/BlockSpace.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GeneralizedMatrixAlgebra.lean](GeneralizedMatrixAlgebra.lean#L329) at line 329
+## Statement of `trace_mul_single_same`
 
-~~~lean
-theorem triangular_and_diagonal_eq (up : Bool) (ρ : G → Matrix (Fin m) (Fin m) Q) (Δ : Fin m → G → Q) (γ : G)
-~~~
+In this directory, [TriangularFamilies.GeneralizedMatrixAlgebra](GeneralizedMatrixAlgebra.lean#L139) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PadicUnitOrder.lean](PadicUnitOrder.lean#L72) at line 72
+- $( A : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace m ) \thinspace ( \mathsf{Fin} \thinspace m ) \thinspace Q )$
 
-~~~lean
-theorem padicInt_units_zpow_ne_one {p : ℕ} [Fact p.Prime] (h2 : p ≠ 2) (u : ℤ_[p]ˣ) (hu : (p : ℤ_[p]) ∣ (u : ℤ_[p]) - 1)
-~~~
+- $( l : \mathsf{Fin} \thinspace m )$
+
+The conclusion is
+
+$$
+( A \cdot \mathsf{single} \thinspace l \thinspace l \thinspace 1 ) . \mathsf{trace} = A \thinspace l \thinspace l
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem trace_mul_single_same
+    (A : Matrix (Fin m) (Fin m) Q)
+    (l : Fin m) :
+    (A * single l l 1).trace = A l l
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GeneralizedMatrixAlgebra"]
+    m1["BlockSpace"]
+    m2["GaloisRibbon"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[TriangularFamilies.GeneralizedMatrixAlgebra](GeneralizedMatrixAlgebra.lean) · [RankInduction.BlockSpace](../../../AllFields/EveryField/RankInduction/BlockSpace.lean) · [RankInduction.GaloisRibbon](../../../AllFields/EveryField/RankInduction/GaloisRibbon.lean)
 
 ## Files here
 
@@ -44,5 +73,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 2 | [TriangularFamilies/GeneralizedMatrixAlgebra](GeneralizedMatrixAlgebra.lean) → [RankInduction/BlockSpace](../../../AllFields/EveryField/RankInduction/BlockSpace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

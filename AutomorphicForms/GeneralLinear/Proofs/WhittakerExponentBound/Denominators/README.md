@@ -16,17 +16,55 @@ One exit from this directory is [GodementJacquet](GodementJacquet.lean), importe
 
 [Denominators/GodementJacquet](GodementJacquet.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [GodementJacquet.lean](GodementJacquet.lean#L69) at line 69
+## Statement of `same_n`
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → SatakeUniqueness.SatakeParametersUnique₂ → LocalZetaFunction.EigenformClassNonempty → LocalZetaFunction.OrdersUnique → WhittakerRays.St_o0 → WhittakerRays.St_o1 …
-~~~
+In this directory, [Denominators.GodementJacquet](GodementJacquet.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LeadingTerms.lean](LeadingTerms.lean#L39) at line 39
+- $( \mathsf{hq} : \mathbf{N1} . \mathbf{N2} )$
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.SphericalHeckeGeneratorsCommute → SymmetricFunctions.St_cos → GodementJacquet.St_ht → GodementJacquet.AdelicIwasawaDecomposition₃ → AdelicAnalysis.St_bas → Ad…
-~~~
+- $\lbrace f \thinspace g : \mathsf{Form} \thinspace k \rbrace$
+
+- $( h : \mathsf{Same} \thinspace f \thinspace g )$
+
+Here $\mathbf{N1}$ denotes `NumberFieldPlaces`, $\mathbf{N2}$ denotes `St_q1`.
+
+The conclusion is
+
+$$
+f . n = g . n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem same_n
+    (hq : NumberFieldPlaces.St_q1)
+    {f g : Form k}
+    (h : Same f g) :
+    f.n = g.n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RationalFunction"]
+    m1["GodementJacquet"]
+    m2["Statement"]
+    m3["GodementJacquet<br/>Denominator"]
+    m4["Assembly"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LocalZetaFunction.RationalFunction](../../../LocalZetaFunction/RationalFunction.lean) · [Denominators.GodementJacquet](GodementJacquet.lean) · [SatakeUniqueness.Statement](../../../SatakeUniqueness/Statement.lean) · [WhittakerExponentBound.GodementJacquetDenominator](../../../WhittakerExponentBound/GodementJacquetDenominator.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -57,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 3 | [Denominators/GodementJacquet](GodementJacquet.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

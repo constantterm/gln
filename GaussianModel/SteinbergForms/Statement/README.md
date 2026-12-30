@@ -16,17 +16,49 @@ One exit from this directory is [Rational](Rational.lean), imported by [TrueCove
 
 [Statement/Rational](Rational.lean) → [StandardLFunction/Defs](../TrueCovers/StandardLFunction/Defs.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Rational.lean](Rational.lean#L22) at line 22
+## Statement of `mem_order`
 
-~~~lean
-structure CuspForm where
-~~~
+In a related module on the import path, [StandardLFunction.Order](../Automorphic/StandardLFunction/Order.lean#L129) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Algebra.lean](Algebra.lean#L10) at line 10
+- $\lbrace x \rbrace$
 
-~~~lean
-structure Presentation [IsCMField F] where
-~~~
+The conclusion is
+
+$$
+x \in \mathsf{order} \thinspace f \leftrightarrow \forall v \thinspace h , \mathsf{mat} \thinspace ( f . \iota \thinspace v \thinspace h ) \thinspace x \in \mathsf{whole} \thinspace n \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_order
+    {x} :
+    x ∈ order f ↔ ∀ v h, mat (f.ι v h) x ∈ whole n v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Forms"]
+    m1["Order"]
+    m2["Ramanujan.Statement"]
+    m3["SteinbergRank<br/>Three.Statement"]
+    m4["Algebra"]
+    m5["CyclicPresentation"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[Statement.Forms](Forms.lean) · [StandardLFunction.Order](../Automorphic/StandardLFunction/Order.lean) · [Ramanujan.Statement](../../Ramanujan/Statement.lean) · [SteinbergRankThree.Statement](../../SteinbergRankThree/Statement.lean) · [Statement.Algebra](Algebra.lean) · [AdmissibleAlgebras.CyclicPresentation](../ArithmeticGroups/AdmissibleAlgebras/CyclicPresentation.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TrueCovers | 4 | [Statement/Rational](Rational.lean) → [StandardLFunction/Defs](../TrueCovers/StandardLFunction/Defs.lean) |
 | Crossing | 2 | [Statement/Algebra](Algebra.lean) → [Eigenform/Defs](../Crossing/Eigenform/Defs.lean) |
 | Statement.lean | 1 | [Statement/Algebra](Algebra.lean) → [SteinbergForms/Statement](../Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

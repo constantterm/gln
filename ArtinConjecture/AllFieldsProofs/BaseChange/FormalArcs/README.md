@@ -16,11 +16,52 @@ One exit from this directory is [Existence](Existence.lean), imported by [Eisens
 
 [FormalArcs/Existence](Existence.lean) → [Ladder/Lift](../../../AllFields/EisensteinDivisor/Ladder/Lift.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L163) at line 163
+## Statement of `formallySmooth_rat`
 
-~~~lean
-theorem exists_arc {Ω O : Type} [Field Ω] [CharZero Ω] [CommRing O] {t : O}
-~~~
+In this directory, [FormalArcs.Existence](Existence.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( K : \mathsf{Type} )$
+
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $[ \mathsf{CharZero} \thinspace K ]$
+
+- $[ \mathsf{Algebra} \thinspace \mathbb{Q} \thinspace K ]$
+
+The conclusion is
+
+$$
+\mathsf{Algebra} . \mathsf{FormallySmooth} \thinspace \mathbb{Q} \thinspace K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem formallySmooth_rat
+    (K : Type)
+    [Field K]
+    [CharZero K]
+    [Algebra ℚ K] :
+    Algebra.FormallySmooth ℚ K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Existence"]
+    m1["Lift"]
+    m2["Arc"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[FormalArcs.Existence](Existence.lean) · [Ladder.Lift](../../../AllFields/EisensteinDivisor/Ladder/Lift.lean) · [Ladder.Arc](../../../AllFields/EisensteinDivisor/Ladder/Arc.lean)
 
 ## Files here
 
@@ -37,5 +78,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [FormalArcs/Existence](Existence.lean) → [Ladder/Lift](../../../AllFields/EisensteinDivisor/Ladder/Lift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

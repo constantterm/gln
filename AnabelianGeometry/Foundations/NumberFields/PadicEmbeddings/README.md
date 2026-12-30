@@ -16,17 +16,57 @@ One exit from this directory is [ValuationFromEmbedding](ValuationFromEmbedding.
 
 [PadicEmbeddings/ValuationFromEmbedding](ValuationFromEmbedding.lean) → [VirtualRepresentations/StableLattice](../../GaloisRepresentations/VirtualRepresentations/StableLattice.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ValuationFromEmbedding.lean](ValuationFromEmbedding.lean#L17) at line 17
+## Statement of `lt_one_iff`
 
-~~~lean
-theorem pa (p : ℕ) [Fact p.Prime] (u : ValuationSubring ShimuraCanonicalModel.Qb) (hu : u.valuation (p : ShimuraCanonicalModel.Qb) < 1) :
-~~~
+In this directory, [PadicEmbeddings.UnitBall](UnitBall.lean#L6) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RationalIntegers.lean](RationalIntegers.lean#L22) at line 22
+- $\lbrace F : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem int_of (x : NumberField.RingOfIntegers (RealQuadraticModularity.Fx (⊤ : Subgroup (HE.GK ℚ)))) :
-~~~
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $( A : \mathbf{N1} \thinspace F )$
+
+- $( x : F )$
+
+- $( \mathsf{hx} : x \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+A . \mathsf{valuation} \thinspace x \lt 1 \leftrightarrow x^{-1} \notin A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lt_one_iff
+    {F : Type}
+    [Field F]
+    (A : ValuationSubring F)
+    (x : F)
+    (hx : x ≠ 0) :
+    A.valuation x < 1 ↔ x⁻¹ ∉ A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnitBall"]
+    m1["ValuationFromEmbedding"]
+    m2["StableLattice"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[PadicEmbeddings.UnitBall](UnitBall.lean) · [PadicEmbeddings.ValuationFromEmbedding](ValuationFromEmbedding.lean) · [VirtualRepresentations.StableLattice](../../GaloisRepresentations/VirtualRepresentations/StableLattice.lean)
 
 ## Files here
 
@@ -55,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GaloisRepresentations | 1 | [PadicEmbeddings/ValuationFromEmbedding](ValuationFromEmbedding.lean) → [VirtualRepresentations/StableLattice](../../GaloisRepresentations/VirtualRepresentations/StableLattice.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

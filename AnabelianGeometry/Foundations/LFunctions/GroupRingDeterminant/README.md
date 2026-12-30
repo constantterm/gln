@@ -16,17 +16,45 @@ One exit from this directory is [ConstantFieldCardinality](ConstantFieldCardinal
 
 [GroupRingDeterminant/ConstantFieldCardinality](ConstantFieldCardinality.lean) → [Duality/Reduction](../Duality/Reduction.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConstantFieldCardinality.lean](ConstantFieldCardinality.lean#L74) at line 74
+## Statement of `bm_map_sub`
 
-~~~lean
-theorem cst {l p : ℕ} {ka : Type} [Field ka] [Algebra ka K] (hB : IsFunctionFieldCharPrimeToEll l p ka K) (H : Subgroup (GK K)) (hH : IsOpenGaloisSubgroup₂ H) : ∃ r, 1 ≤ r ∧
-~~~
+In this directory, [GroupRingDeterminant.GaussianElimination](GaussianElimination.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L7) at line 7
+- $( A \thinspace B : \mathsf{Matrix} \thinspace a \thinspace b \thinspace \Lambda )$
 
-~~~lean
-theorem groupRingDeterminant_implication_holds : UniversalTopTermImplication := by
-~~~
+The conclusion is
+
+$$
+\mathsf{bm} \thinspace \rho \thinspace ( A - B ) = \mathsf{bm} \thinspace \rho \thinspace A - \mathsf{bm} \thinspace \rho \thinspace B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bm_map_sub
+    (A B : Matrix a b Λ) :
+    bm ρ (A - B) = bm ρ A - bm ρ B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["JacobsonUnits"]
+    m1["GaussianElimination"]
+    m2["LeadingCoefficient"]
+    m3["TruncatedEulerProduct"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[GroupRingDeterminant.JacobsonUnits](JacobsonUnits.lean) · [GroupRingDeterminant.GaussianElimination](GaussianElimination.lean) · [GroupRingDeterminant.LeadingCoefficient](LeadingCoefficient.lean) · [GroupRingDeterminant.TruncatedEulerProduct](TruncatedEulerProduct.lean)
 
 ## Files here
 
@@ -71,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FundamentalGroups | 1 | [GroupRingDeterminant/FoxDerivatives](FoxDerivatives.lean) → [InvariantCharacters/BoundedKernel](../../FundamentalGroups/InvariantCharacters/BoundedKernel.lean) |
 | ProductFormula | 1 | [GroupRingDeterminant/Main](Main.lean) → [ProductFormula/Assembly](../ProductFormula/Assembly.lean) |
 | RepresentationTheory | 1 | [GroupRingDeterminant/LogarithmicDerivative](LogarithmicDerivative.lean) → [CharacterInduction/InducedClassFunction](../../RepresentationTheory/CharacterInduction/InducedClassFunction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

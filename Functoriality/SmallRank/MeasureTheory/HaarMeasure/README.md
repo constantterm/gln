@@ -16,11 +16,40 @@ One exit from this directory is [RealAlgebraUnits](RealAlgebraUnits.lean), impor
 
 [HaarMeasure/RealAlgebraUnits](RealAlgebraUnits.lean) → [FiniteOrderFactorisation/TaylorKernels](../../HarmonicAnalysis/FiniteOrderFactorisation/TaylorKernels.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RealAlgebraUnits.lean](RealAlgebraUnits.lean#L17) at line 17
+## Statement of `cont_norm`
 
-~~~lean
-theorem exists_haar (ι : G →* R) (hι : IsOpenEmbedding ι) (vol : Measure R) [vol.IsAddHaarMeasure] :
-~~~
+In this directory, [HaarMeasure.RealAlgebraUnits](RealAlgebraUnits.lean#L10) gives the following theorem. Section variables and instances remain in scope.
+
+The conclusion is
+
+$$
+\mathsf{Continuous} \thinspace ( \mathsf{Algebra} . \mathsf{norm} \thinspace \mathbb{R} : R \to \mathbb{R} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cont_norm :
+    Continuous (Algebra.norm ℝ : R → ℝ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RealAlgebraUnits"]
+    m1["TaylorKernels"]
+    m2["ArchimedeanGroup"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[HaarMeasure.RealAlgebraUnits](RealAlgebraUnits.lean) · [FiniteOrderFactorisation.TaylorKernels](../../HarmonicAnalysis/FiniteOrderFactorisation/TaylorKernels.lean) · [FiniteOrderFactorisation.ArchimedeanGroup](../../HarmonicAnalysis/FiniteOrderFactorisation/ArchimedeanGroup.lean)
 
 ## Files here
 
@@ -37,5 +66,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | HarmonicAnalysis | 1 | [HaarMeasure/RealAlgebraUnits](RealAlgebraUnits.lean) → [FiniteOrderFactorisation/TaylorKernels](../../HarmonicAnalysis/FiniteOrderFactorisation/TaylorKernels.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,65 @@ One exit from this directory is [Iterates](Iterates.lean), imported by [Fundamen
 
 [TowerFrobenius/Iterates](Iterates.lean) → [FrobeniusEigenvectors/FrobeniusPeriods](../FrobeniusEigenvectors/FrobeniusPeriods.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Iterates.lean](Iterates.lean#L15) at line 15
+## Statement of `apply_mem_fixedField_of_normal`
 
-~~~lean
-theorem exists_iterate_eq_self_of_finite_orbit₂ {X : Type} (e : X → X) (he : Function.Injective e) (y : X)
-~~~
+In this directory, [TowerFrobenius.TwistStable](TwistStable.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LayerRestriction.lean](LayerRestriction.lean#L66) at line 66
+- $\lbrace S : \mathsf{Set} \thinspace ( \mathsf{HPlace} \thinspace k \thinspace L ) \rbrace$
 
-~~~lean
-theorem placePermOfAut_pow_apply {K F : Type} [Field K] [Field F] [Algebra K F] (s : ConstantPreservingAut₃ K F) (r : ℕ)
-~~~
+$$
+( N : \mathsf{Subgroup} \thinspace ( \mathbf{N1}_{2} \thinspace k \thinspace L \thinspace A \thinspace l \thinspace S ) )
+$$
+
+- $( \mathsf{hN} : N . \mathsf{Normal} )$
+
+$$
+( \mathsf{ga} : \mathbf{N1}_{2} \thinspace k \thinspace L \thinspace A \thinspace l \thinspace S )
+$$
+
+- $( y : \mathsf{twT} \thinspace k \thinspace L \thinspace A \thinspace l \thinspace S )$
+
+Here $\mathbf{N1}$ denotes `towerGaloisGroup`, $\mathbf{N2}$ denotes `IntermediateField`.
+
+The conclusion is
+
+$$
+y \in \mathbf{N2} . \mathsf{fixedField} \thinspace N \to \mathsf{ga} \thinspace y \in \mathbf{N2} . \mathsf{fixedField} \thinspace N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem apply_mem_fixedField_of_normal
+    {S : Set (HPlace k L)}
+    (N : Subgroup (towerGaloisGroup₂ k L A l S))
+    (hN : N.Normal)
+    (ga : towerGaloisGroup₂ k L A l S)
+    (y : twT k L A l S) :
+    y ∈ IntermediateField.fixedField N → ga y ∈ IntermediateField.fixedField N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["TwistStable"]
+    m2["Layer"]
+    m3["FrobeniusFixedElements"]
+    m4["Iterates"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[TowerPlaces.Statement](../TowerPlaces/Statement.lean) · [TowerFrobenius.TwistStable](TwistStable.lean) · [FrobeniusFixedPlaces.Layer](../../Curves/FrobeniusFixedPlaces/Layer.lean) · [ResidueFieldLifts.FrobeniusFixedElements](../../Valuations/ResidueFieldLifts/FrobeniusFixedElements.lean) · [TowerFrobenius.Iterates](Iterates.lean)
 
 ## Files here
 
@@ -64,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TraceFormula | 2 | [TowerFrobenius/ProjectiveLineConjugation](ProjectiveLineConjugation.lean) → [Regulators/GeometricSubgroup](../../TraceFormula/Regulators/GeometricSubgroup.lean) |
 | Valuations | 2 | [TowerFrobenius/Iterates](Iterates.lean) → [KummerChebotarev/PicardTwoPointFunction](../../Valuations/KummerChebotarev/PicardTwoPointFunction.lean) |
 | CharacteristicTwo | 1 | [TowerFrobenius/GaloisLayerFinite](GaloisLayerFinite.lean) → [CharacteristicTwo/LayerFunctionFieldReduction](../CharacteristicTwo/LayerFunctionFieldReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

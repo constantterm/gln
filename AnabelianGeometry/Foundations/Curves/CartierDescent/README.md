@@ -16,17 +16,74 @@ One exit from this directory is [Main](Main.lean), imported by [Curves/RiemannRo
 
 [CartierDescent/Main](Main.lean) → [RiemannRochReduction/SpanningReductions](../RiemannRochReduction/SpanningReductions.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L31) at line 31
+## Statement of `dlog_inv₅`
 
-~~~lean
-theorem cartierDescent_of_kernel (hDe2 : DerivationStatementTwo) (hK : KernelSpannedOverSubfield) (hP : LogDerivSolutionsArePthPowerMultiples) (hB : PthRootSpanRiemannRoch) : CurveDerivationStatementB :…
-~~~
+In this directory, [CartierDescent.Main](Main.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SpanOfPowers.lean](SpanOfPowers.lean#L13) at line 13
+- $\lbrace K \thinspace \Omega : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem span_pow (hK : KernelSpannedOverSubfield) (hP : LogDerivSolutionsArePthPowerMultiples) (p : ℕ) (K k Ω : Type) [Field K] [Field k] [Field Ω]
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $[ \mathsf{Field} \thinspace \Omega ]$
+
+- $[ \mathsf{Algebra} \thinspace K \thinspace \Omega ]$
+
+- $\lbrace C : \mathsf{Cv} \thinspace K \thinspace \Omega \rbrace$
+
+$$
+( \Delta : \mathbf{N1}_{2} \thinspace C )
+$$
+
+- $( g : C . F )$
+
+- $( \mathsf{hg} : g \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `CoordinateDerivation`.
+
+The conclusion is
+
+$$
+\Delta . \mathsf{dl} \thinspace g^{-1} = - \Delta . \mathsf{dl} \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dlog_inv₅
+    {K Ω : Type}
+    [Field K]
+    [Field Ω]
+    [Algebra K Ω]
+    {C : Cv K Ω}
+    (Δ : CoordinateDerivation₂ C)
+    (g : C.F)
+    (hg : g ≠ 0) :
+    Δ.dl g⁻¹ = -Δ.dl g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SpanOfPowers"]
+    m1["Main"]
+    m2["Difference"]
+    m3["Subgroup"]
+    m4["SpanningReductions"]
+    m5["Stability"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CartierDescent.SpanOfPowers](SpanOfPowers.lean) · [CartierDescent.Main](Main.lean) · [RationalDivisors.Difference](../RationalDivisors/Difference.lean) · [RationalDivisors.Subgroup](../RationalDivisors/Subgroup.lean) · [RiemannRochReduction.SpanningReductions](../RiemannRochReduction/SpanningReductions.lean) · [DerivationExtension.Stability](../DerivationExtension/Stability.lean)
 
 ## Files here
 
@@ -58,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | DerivationExtension | 2 | [CartierDescent/Main](Main.lean) → [DerivationExtension/Stability](../DerivationExtension/Stability.lean) |
 | RiemannRochReduction | 1 | [CartierDescent/Main](Main.lean) → [RiemannRochReduction/SpanningReductions](../RiemannRochReduction/SpanningReductions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

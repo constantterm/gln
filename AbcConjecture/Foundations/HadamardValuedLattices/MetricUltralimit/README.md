@@ -16,17 +16,49 @@ One exit from this directory is [GeodesicCharacterization](GeodesicCharacterizat
 
 [MetricUltralimit/GeodesicCharacterization](GeodesicCharacterization.lean) → [HadamardValuedLattices/HadamardProducts](../HadamardProducts.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GeodesicCharacterization.lean](GeodesicCharacterization.lean#L13) at line 13
+## Statement of `mid_comm`
 
-~~~lean
-theorem eq_geodesic_of_dist_sq_le {X : Type*} [MetricSpace X] [Hadamard X] {x y p : X} {t : ℝ} (ht : t ∈ Set.Icc (0:ℝ) 1)
-~~~
+In a related module on the import path, [HadamardValuedLattices.GeodesicLemmas](../GeodesicLemmas.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Geodesics.lean](Geodesics.lean#L38) at line 38
+- $( x \thinspace y : X )$
 
-~~~lean
-theorem hadamard_metricUltralimit : Hadamard (MetricUltralimit₂ 𝒰 X o s) where
-~~~
+The conclusion is
+
+$$
+\mathsf{mid} \thinspace x \thinspace y = \mathsf{mid} \thinspace y \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mid_comm
+    (x y : X) :
+    mid x y = mid y x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GeodesicLemmas"]
+    m1["GeodesicCharacterization"]
+    m2["Geodesics"]
+    m3["HadamardProducts"]
+    m4["Geodesic"]
+    m5["Convex"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m4 --> m0
+    m5 --> m0
+```
+
+[HadamardValuedLattices.GeodesicLemmas](../GeodesicLemmas.lean) · [MetricUltralimit.GeodesicCharacterization](GeodesicCharacterization.lean) · [MetricUltralimit.Geodesics](Geodesics.lean) · [HadamardValuedLattices.HadamardProducts](../HadamardProducts.lean) · [HadamardValuedLattices.Geodesic](../Geodesic.lean) · [Geodesics.Convex](../Geodesics/Convex.lean)
 
 ## Files here
 
@@ -57,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | HadamardProducts.lean | 1 | [MetricUltralimit/GeodesicCharacterization](GeodesicCharacterization.lean) → [HadamardValuedLattices/HadamardProducts](../HadamardProducts.lean) |
 | UltralimitHadamard.lean | 1 | [MetricUltralimit/Geodesics](Geodesics.lean) → [HadamardValuedLattices/UltralimitHadamard](../UltralimitHadamard.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

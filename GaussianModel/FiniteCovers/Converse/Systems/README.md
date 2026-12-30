@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [FiniteCovers/Con
 
 [Systems/Main](Main.lean) → [Converse/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L105) at line 105
+## Statement of `Occurs.exists_nat`
 
-~~~lean
-theorem isAlgebraic (ex : S.Existence) (h : WeilOn S.E.toCover R) : R.IsAlgebraic (ι.comp toWeil) := by
-~~~
+In this directory, [Systems.Main](Main.lean#L81) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Exponents.lean](Exponents.lean#L134) at line 134
+- $( h : \mathsf{Occurs} \thinspace S \thinspace \iota \thinspace w \thinspace p )$
 
-~~~lean
-theorem occurs_nat (i j : ℕ) : Occurs S ι (i + j) (i, j) := by
-~~~
+The conclusion is
+
+$$
+\exists i \le w , p = ( ( i : \mathbb{C} ) , ( ( w - i : \mathbb{N} ) : \mathbb{C} ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Occurs.exists_nat
+    (h : Occurs S ι w p) :
+    ∃ i ≤ w, p = ((i : ℂ), ((w - i : ℕ) : ℂ))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Exponents"]
+    m1["Systems.Main"]
+    m2["RealTraces"]
+    m3["Converse.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Systems.Exponents](Exponents.lean) · [Systems.Main](Main.lean) · [Companions.RealTraces](../../Companions/RealTraces.lean) · [Converse.Main](../Main.lean)
 
 ## Files here
 
@@ -58,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Systems/Main](Main.lean) → [Converse/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

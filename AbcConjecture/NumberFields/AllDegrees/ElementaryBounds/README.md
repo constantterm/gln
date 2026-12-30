@@ -16,17 +16,53 @@ One exit from this directory is [ThresholdLaws](ThresholdLaws.lean), imported by
 
 [ElementaryBounds/ThresholdLaws](ThresholdLaws.lean) → [RelativeDiscriminant/ChartChoice](../../RelativeDiscriminant/ChartChoice.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ThresholdLaws.lean](ThresholdLaws.lean#L18) at line 18
+## Statement of `one_le_one_add_log_finrank`
 
-~~~lean
-theorem thresholdLaws : ThresholdLaws := by
-~~~
+In this directory, [ElementaryBounds.ThresholdLaws](ThresholdLaws.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DegreeDiscriminantBound.lean](DegreeDiscriminantBound.lean#L6) at line 6
+- $( F : \mathsf{Type} )$
 
-~~~lean
-theorem finrank_le_two_mul_one_add_log_discr (F : Type) [Field F] [NumberField F] :
-~~~
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $[ \mathsf{NumberField} \thinspace F ]$
+
+The conclusion is
+
+$$
+1 \le 1 + \mathsf{Real} . \mathsf{log} \thinspace ( \mathsf{finrank} \thinspace \mathbb{Q} \thinspace F )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_le_one_add_log_finrank
+    (F : Type)
+    [Field F]
+    [NumberField F] :
+    1 ≤ 1 + Real.log (finrank ℚ F)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["ThresholdLaws"]
+    m2["ChartChoice"]
+    m3["EtaleDescent"]
+    m4["MergingPlacesExplicit"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[AllDegrees.Statement](../Statement.lean) · [ElementaryBounds.ThresholdLaws](ThresholdLaws.lean) · [RelativeDiscriminant.ChartChoice](../../RelativeDiscriminant/ChartChoice.lean) · [RelativeDiscriminant.EtaleDescent](../../RelativeDiscriminant/EtaleDescent.lean) · [AlgebraicPoints.MergingPlacesExplicit](../../HeightInequalities/AlgebraicPoints/MergingPlacesExplicit.lean)
 
 ## Files here
 
@@ -56,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TwoParameters | 3 | [ElementaryBounds/DegreeDiscriminantBound](DegreeDiscriminantBound.lean) → [TwoParameters/Main](../TwoParameters/Main.lean) |
 | RelativeDiscriminant | 2 | [ElementaryBounds/ThresholdLaws](ThresholdLaws.lean) → [RelativeDiscriminant/ChartChoice](../../RelativeDiscriminant/ChartChoice.lean) |
 | HeightInequalities | 1 | [ElementaryBounds/ThresholdLaws](ThresholdLaws.lean) → [AlgebraicPoints/MergingPlacesExplicit](../../HeightInequalities/AlgebraicPoints/MergingPlacesExplicit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

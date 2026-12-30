@@ -16,17 +16,49 @@ One exit from this directory is [RootsOnCover/Main](RootsOnCover/Main.lean), imp
 
 [RootsOnCover/Main](RootsOnCover/Main.lean) → [Nodes/Curves](../../../../ProPReciprocityLaw/Eigenforms/Nodes/Curves.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [RootsOnCover/Main.lean](RootsOnCover/Main.lean#L9) at line 9
+## Statement of `apply_mem_map_mulAut_iff`
 
-~~~lean
-theorem rk_holds : BoundedRankOnLayersAbelian := by
-~~~
+In this subtree, [RootTower.RootEquivariance](RootTower/RootEquivariance.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FreeGroupCover.lean](FreeGroupCover.lean#L56) at line 56
+- $\lbrace y : Y . Q \rbrace$
 
-~~~lean
-theorem auxiliary_lemma_of : LL := fun p _ Y X O T o dz β fam fix i => by
-~~~
+The conclusion is
+
+$$
+\kappa \thinspace y \in U . \mathsf{map} \thinspace \kappa . \mathsf{toMonoidHom} \leftrightarrow y \in U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem apply_mem_map_mulAut_iff
+    {y : Y.Q} :
+    κ y ∈ U.map κ.toMonoidHom ↔ y ∈ U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TransferStatements"]
+    m1["RootEquivariance"]
+    m2["FrattiniQuotient"]
+    m3["OrthogonalWeightZero"]
+    m4["RootsFromBelow"]
+    m5["Subgroup"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AffineAction.TransferStatements](../TransferStatements.lean) · [RootTower.RootEquivariance](RootTower/RootEquivariance.lean) · [DerivedGroup.FrattiniQuotient](../../WeightsOfLogarithms/DerivedGroup/FrattiniQuotient.lean) · [Roots.OrthogonalWeightZero](../../WeightsOfLogarithms/Roots/OrthogonalWeightZero.lean) · [Restriction.RootsFromBelow](Restriction/RootsFromBelow.lean) · [RootTower.Subgroup](RootTower/Subgroup.lean)
 
 ## Subdirectories
 
@@ -74,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Towers | 2 | [RootsOnCover/Basic](RootsOnCover/Basic.lean) → [Multiplier/FormsOnRoots](../Towers/Multiplier/FormsOnRoots.lean) |
 | ProPReciprocityLaw | 1 | [RootsOnCover/Main](RootsOnCover/Main.lean) → [Nodes/Curves](../../../../ProPReciprocityLaw/Eigenforms/Nodes/Curves.lean) |
 | RationalPlane | 1 | [RootsOnCover/Basic](RootsOnCover/Basic.lean) → [RationalPlane/PullbackMinusOne](../RationalPlane/PullbackMinusOne.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

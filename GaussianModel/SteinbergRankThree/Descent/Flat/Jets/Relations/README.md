@@ -16,17 +16,45 @@ One exit from this directory is [BoundedParts](BoundedParts.lean), imported by [
 
 [Relations/BoundedParts](BoundedParts.lean) → [Jets/Relations](../Relations.lean) → … 12 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [BoundedParts.lean](BoundedParts.lean#L90) at line 90
+## Statement of `Small.pos`
 
-~~~lean
-theorem thin_range_jets {N B : ℕ → F.Ω.Sub Unit} (b : ∀ n, F.v.const (N n) ∧ F.v.field (B n)) (o : ∀ n, On T.sitesᶜ (N n) ∧ On T.sitesᶜ (B n))
-~~~
+In this directory, [Relations.GrowthTransfer](GrowthTransfer.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Degree.lean](Degree.lean#L47) at line 47
+- $( h : \mathsf{Small} \thinspace S \thinspace \eta \thinspace \psi )$
 
-~~~lean
-theorem thin_degree_jets (l : F.H ⬝ 𝓕.proj (fun n => sys (N n) (B n)) + t < d) : ∃ᶠ ψ : Profile G in thin G,
-~~~
+The conclusion is
+
+$$
+0 \lt \eta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Small.pos
+    (h : Small S η ψ) :
+    0 < η
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GeneralSectionComparison"]
+    m1["GrowthTransfer"]
+    m2["Variety"]
+    m3["Degree"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Relations.GeneralSectionComparison](GeneralSectionComparison.lean) · [Relations.GrowthTransfer](GrowthTransfer.lean) · [Surface.Variety](../../../../Surface/Variety.lean) · [Relations.Degree](Degree.lean)
 
 ## Files here
 
@@ -61,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Relations.lean | 2 | [Relations/BoundedParts](BoundedParts.lean) → [Jets/Relations](../Relations.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

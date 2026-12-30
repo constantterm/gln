@@ -16,17 +16,53 @@ One exit from this directory is [ClassOfProduct](ClassOfProduct.lean), imported 
 
 [LineDataEvaluation/ClassOfProduct](ClassOfProduct.lean) → [SectionTwo/Part11](../../../ProPGrothendieckConjecture/LemmasOne/SectionTwo/Part11.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ClassOfProduct.lean](ClassOfProduct.lean#L87) at line 87
+## Statement of `forall_mul_mem_iff_forall_span_mul_mem`
 
-~~~lean
-theorem class_prod_of_principalUnit {ι : Type} (s : Finset ι) (u : ι → K) (h : ∀ i ∈ s, U1 (u i)) :
-~~~
+In this directory, [LineDataEvaluation.SpanProducts](SpanProducts.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L8) at line 8
+- $\lbrace \iota : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem productIdealsPointwise_holds (hL1 : L1) : ProductIdealsPointwise := by
-~~~
+- $( v : \iota \to K )$
+
+- $( s : K )$
+
+The conclusion is
+
+$$
+( \forall i , s \cdot v \thinspace i \in A ) \leftrightarrow \forall m \in \mathsf{Submodule} . \mathsf{span} \thinspace A \thinspace ( \mathsf{Set} . \mathsf{range} \thinspace v ) , s \cdot m \in A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem forall_mul_mem_iff_forall_span_mul_mem
+    {ι : Type}
+    (v : ι → K)
+    (s : K) :
+    (∀ i, s * v i ∈ A) ↔ ∀ m ∈ Submodule.span A (Set.range v), s * m ∈ A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GeneratorProducts"]
+    m1["SpanProducts"]
+    m2["GeneratorValues"]
+    m3["PointOnCurve"]
+    m4["GeneratorModules"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[LineData.GeneratorProducts](../LineData/GeneratorProducts.lean) · [LineDataEvaluation.SpanProducts](SpanProducts.lean) · [LineDataEvaluation.GeneratorValues](GeneratorValues.lean) · [LineDataEvaluation.PointOnCurve](PointOnCurve.lean) · [LineDataEvaluation.GeneratorModules](GeneratorModules.lean)
 
 ## Files here
 
@@ -66,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EllipticCurves | 1 | [LineDataEvaluation/ClassOfProduct](ClassOfProduct.lean) → [GluedLifts/Main](../../EllipticCurves/GluedLifts/Main.lean) |
 | ProPGrothendieckConjecture | 1 | [LineDataEvaluation/ClassOfProduct](ClassOfProduct.lean) → [SectionTwo/Part11](../../../ProPGrothendieckConjecture/LemmasOne/SectionTwo/Part11.lean) |
 | TwoVariableSeries | 1 | [LineDataEvaluation/Main](Main.lean) → [TwoVariableSeries/Main](../TwoVariableSeries/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

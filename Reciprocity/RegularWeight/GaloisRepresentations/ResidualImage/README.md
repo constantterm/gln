@@ -16,17 +16,55 @@ One exit from this directory is [CyclotomicEmbeddings](CyclotomicEmbeddings.lean
 
 [ResidualImage/CyclotomicEmbeddings](CyclotomicEmbeddings.lean) → [RankTwoBlocks/Existence](../RankTwoBlocks/Existence.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CyclotomicEmbeddings.lean](CyclotomicEmbeddings.lean#L933) at line 933
+## Statement of `sq_fix`
 
-~~~lean
-theorem unitEval_holds : UnitEval := DeRhamReciprocity.MonodromyResidualImage.CyclotomicEmbeddingExponents.UnitEvaluationFromCyclotomic.unitEval_of_cyc DeRhamReciprocity.MonodromyResidualImage.Cyclotomi…
-~~~
+In this directory, [ResidualImage.SymmetricFormsCharTwo](SymmetricFormsCharTwo.lean#L281) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SymmetricFormsCharTwo.lean](SymmetricFormsCharTwo.lean#L800) at line 800
+- $( f : \mathbb{N} )$
 
-~~~lean
-theorem cosetIsPrimeExponentSet_holds : CosetIsPrimeExponentSet := by
-~~~
+- $( \mathsf{hf} : 0 \lt f )$
+
+- $( x : \mathsf{fixF} \thinspace f )$
+
+The conclusion is
+
+$$
+\exists y : \mathsf{fixF} \thinspace f , y \cdot y = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sq_fix
+    (f : ℕ)
+    (hf : 0 < f)
+    (x : fixF f) :
+    ∃ y : fixF f, y * y = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmoothRepresentation<br/>Theorems"]
+    m1["SymmetricFormsCharTwo"]
+    m2["HodgeTateCharacters"]
+    m3["Completions"]
+    m4["CyclotomicEmbeddings"]
+    m5["Existence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Definitions.SmoothRepresentationTheorems](../../../../Functoriality/SmallRank/AutomorphicForms/Definitions/SmoothRepresentationTheorems.lean) · [ResidualImage.SymmetricFormsCharTwo](SymmetricFormsCharTwo.lean) · [AlgebraicCharacters.HodgeTateCharacters](../../../../Functoriality/SmallRank/ClassFieldTheory/AlgebraicCharacters/HodgeTateCharacters.lean) · [ArtinMap.Completions](../../../../Functoriality/SmallRank/ClassFieldTheory/ArtinMap/Completions.lean) · [ResidualImage.CyclotomicEmbeddings](CyclotomicEmbeddings.lean) · [RankTwoBlocks.Existence](../RankTwoBlocks/Existence.lean)
 
 ## Files here
 
@@ -64,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 2 | [ResidualImage/CyclotomicEmbeddings](CyclotomicEmbeddings.lean) → [Monodromy/PicardLefschetzUnipotence](../../Families/Monodromy/PicardLefschetzUnipotence.lean) |
 | JacobiSums | 1 | [ResidualImage/CyclotomicEmbeddings](CyclotomicEmbeddings.lean) → [JacobiSums/SumsOverZMod](../JacobiSums/SumsOverZMod.lean) |
 | NumberFields | 1 | [ResidualImage/TraceGramMatrix](TraceGramMatrix.lean) → [CyclicTowers/InertStepIwahoriBaseChange](../../NumberFields/CyclicTowers/InertStepIwahoriBaseChange.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

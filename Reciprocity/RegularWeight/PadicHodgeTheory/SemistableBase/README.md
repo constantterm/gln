@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [DeformationCompo
 
 [SemistableBase/Main](Main.lean) → [Statements/UniversalRing](../../../../ArtinConjecture/AllFieldsProofs/DeformationComponents/Statements/UniversalRing.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L1583) at line 1583
+## Statement of `mem_pos_iff_exists_ph_eq`
 
-~~~lean
-theorem tuple_base_point_holds {n₀ m : ℕ} : SemistableCompatibility.T.TupleTensorBasePointSingle p (n₀ := n₀) (m := m) :=
-~~~
+In this directory, [SemistableBase.Main](Main.lean#L324) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BasePoint.lean](BasePoint.lean#L352) at line 352
+- $( l : \mathsf{Fin} \thinspace ( n_{0} \cdot m ) )$
 
-~~~lean
-theorem sum_small {m G i : ℕ} (hG : 0 < G) (w : Fin m → ℕ)
-~~~
+The conclusion is
+
+$$
+l \in \mathsf{pos} \thinspace o \thinspace t \leftrightarrow \exists x , \mathsf{ph} \thinspace o \thinspace t \thinspace c \thinspace h \thinspace x = l
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_pos_iff_exists_ph_eq
+    (l : Fin (n₀ * m)) :
+    l ∈ pos o t ↔ ∃ x, ph o t c h x = l
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BasePoint"]
+    m1["Main"]
+    m2["ColumnOrder"]
+    m3["CompoundMatrices"]
+    m4["UniversalRing"]
+    m5["NoPeriod"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SemistableBase.BasePoint](BasePoint.lean) · [SemistableBase.Main](Main.lean) · [SemistableBase.ColumnOrder](ColumnOrder.lean) · [SemistableBase.CompoundMatrices](CompoundMatrices.lean) · [Statements.UniversalRing](../../../../ArtinConjecture/AllFieldsProofs/DeformationComponents/Statements/UniversalRing.lean) · [AdjointPeriodVanishing.NoPeriod](../../../../ArtinConjecture/AllFieldsProofs/CrystallineLifting/AdjointPeriodVanishing/NoPeriod.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 3 | [SemistableBase/Main](Main.lean) → [Reciprocity/ParahoricLifting](../../Assembly/Reciprocity/ParahoricLifting.lean) |
 | Families | 3 | [SemistableBase/BasePoint](BasePoint.lean) → [WeightChange/DiscDensity](../../Families/WeightChange/DiscDensity.lean) |
 | RefinedPoints | 1 | [SemistableBase/BasePoint](BasePoint.lean) → [RefinedPoints/ContinuousFamilies](../RefinedPoints/ContinuousFamilies.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

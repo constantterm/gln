@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [Curl/Main](Main.lean) → [AllJets/AuxiliaryTheorems](../AuxiliaryTheorems.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L55) at line 55
+## Statement of `exists_ab_eq`
 
-~~~lean
-theorem relatorKillerIsCurl_holds₂ (p : ℕ) [Fact p.Prime] : RelatorKillerIsCurl p := by
-~~~
+In this directory, [Curl.AbelianPolynomials](AbelianPolynomials.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeightZeroDirections.lean](WeightZeroDirections.lean#L39) at line 39
+- $( z : \mathsf{Abelianization} \thinspace V )$
 
-~~~lean
-theorem exists_weightZero_directions_integrable (hC : Ctx p ρ) (hO : IsOpenNormalOverN V) {g : ℕ} {α β : Fin g → V} (hG : Gen p ρ V g α β) (N0 : ℕ) :
-~~~
+The conclusion is
+
+$$
+\exists v : V , \mathsf{ab} \thinspace v = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ab_eq
+    (z : Abelianization V) :
+    ∃ v : V, ab v = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DivergenceFree"]
+    m1["AbelianPolynomials"]
+    m2["AbelianisationKernel"]
+    m3["Conjugation"]
+    m4["WeightZeroDirections"]
+    m5["GeneratorDifferences"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Curl.DivergenceFree](DivergenceFree.lean) · [Curl.AbelianPolynomials](AbelianPolynomials.lean) · [AllJets.AbelianisationKernel](../AbelianisationKernel.lean) · [DerivativeBasics.Conjugation](../../InnerNilpotentPart/DerivativeBasics/Conjugation.lean) · [Curl.WeightZeroDirections](WeightZeroDirections.lean) · [KoszulHomology.GeneratorDifferences](../KoszulHomology/GeneratorDifferences.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 3 | [Curl/Main](Main.lean) → [Curl/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/AllJets/Curl/Main.lean) |
 | KoszulHomology | 2 | [Curl/WeightZeroDirections](WeightZeroDirections.lean) → [KoszulHomology/Main](../KoszulHomology/Main.lean) |
 | AuxiliaryTheorems.lean | 1 | [Curl/Main](Main.lean) → [AllJets/AuxiliaryTheorems](../AuxiliaryTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

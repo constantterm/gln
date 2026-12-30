@@ -16,17 +16,52 @@ One exit from this directory is [LocalFields](LocalFields.lean), imported by [El
 
 [MoretBailly/LocalFields](LocalFields.lean) → [TwistedModularCurve/Main02](../../EllipticCurves/TwistedModularCurve/Main02.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalFields.lean](LocalFields.lean#L362) at line 362
+## Statement of `exists_ne`
 
-~~~lean
-theorem localCompletionsExist₂ : MoretBaillyTheory.T.LocalCompletionsExist := by
-~~~
+In this directory, [MoretBailly.Defs](Defs.lean#L627) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ZerosOfCombinations.lean](ZerosOfCombinations.lean#L1833) at line 1833
+- $\lbrace D : \mathsf{Divisor} \thinspace k \thinspace L \rbrace$
 
-~~~lean
-theorem mb : MoretBaillyPop :=
-~~~
+- $( h : \mathsf{ell} \thinspace D \ne 0 )$
+
+The conclusion is
+
+$$
+\exists f \in \mathsf{LSpace} \thinspace D , f \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ne
+    {D : Divisor k L}
+    (h : ell D ≠ 0) :
+    ∃ f ∈ LSpace D, f ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdelicIndex"]
+    m1["Defs"]
+    m2["IsCurveOver"]
+    m3["CurveOfPerfectField"]
+    m4["ZerosOfCombinations"]
+    m5["ResidueFields"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AlgebraicCurve.AdelicIndex](../../../../AlgebraicGeometry/CurvesAndAbelianSchemes/Definitions/AlgebraicCurve/AdelicIndex.lean) · [MoretBailly.Defs](Defs.lean) · [AlgebraicCurve.IsCurveOver](../../../../AlgebraicGeometry/CurvesAndAbelianSchemes/Definitions/AlgebraicCurve/IsCurveOver.lean) · [FunctionFields.CurveOfPerfectField](../../../../AlgebraicGeometry/CurvesAndAbelianSchemes/Theorems/Curves/FunctionFields/CurveOfPerfectField.lean) · [MoretBailly.ZerosOfCombinations](ZerosOfCombinations.lean) · [MoretBailly.ResidueFields](ResidueFields.lean)
 
 ## Files here
 
@@ -69,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [MoretBailly/CompletionsWeakApproximation](CompletionsWeakApproximation.lean) → [EndTheorems/Part02](../../Assembly/EndTheorems/Part02.lean) |
 | EtaleCohomology | 2 | [MoretBailly/GaloisForm](GaloisForm.lean) → [DworkFamily/LefschetzFormula](../../EtaleCohomology/DworkFamily/LefschetzFormula.lean) |
 | AutomorphicForms | 1 | [MoretBailly/CongruentUnits](CongruentUnits.lean) → [GL2BaseChange/CuspidalAlongTowers](../../AutomorphicForms/GL2BaseChange/CuspidalAlongTowers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

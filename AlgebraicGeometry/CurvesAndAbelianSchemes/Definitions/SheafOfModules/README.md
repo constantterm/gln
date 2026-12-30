@@ -16,17 +16,48 @@ One exit from this directory is [Monoidal](Monoidal.lean), imported by [AbelianV
 
 [SheafOfModules/Monoidal](Monoidal.lean) → [LineBundles/JacobianExistenceOfFiniteBySections](../../Theorems/AbelianVarieties/LineBundles/JacobianExistenceOfFiniteBySections.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Monoidal.lean](Monoidal.lean#L115) at line 115
+## Statement of `OverTotal.ofFibre_fst`
 
-~~~lean
-@[simp] theorem Scheme.Modules.tensorUnit_eq :
-~~~
+In this directory, [SheafOfModules.OverTotalPresheaf](OverTotalPresheaf.lean#L82) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MonoidalLocalization.lean](MonoidalLocalization.lean#L40) at line 40
+- $( T : \mathsf{Over} \thinspace S )$
 
-~~~lean
-@[local simp] private lemma appAt_toPresheafHom (X : Cᵒᵖ) (φ : naturalFamilies F N X) (Y : (Over X.unop)ᵒᵖ)
-~~~
+- $( x : G . \mathsf{obj} \thinspace ( \mathsf{op} \thinspace T ) )$
+
+The conclusion is
+
+$$
+( \mathsf{OverTotal} . \mathsf{ofFibre} \thinspace T \thinspace x ) . 1 = T . \mathsf{hom}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma OverTotal.ofFibre_fst
+    (T : Over S)
+    (x : G.obj (op T)) :
+    (OverTotal.ofFibre T x).1 = T.hom
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OverTotalPresheaf"]
+    m1["Representability<br/>ReducedBase"]
+    m2["SubfunctorGluing"]
+    m3["CartierOpenChart<br/>FromDivisors"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[SheafOfModules.OverTotalPresheaf](OverTotalPresheaf.lean) · [RelativePicard.RepresentabilityReducedBase](../../Theorems/Curves/RelativePicard/RepresentabilityReducedBase.lean) · [RelativePicard.SubfunctorGluing](../RelativePicard/SubfunctorGluing.lean) · [RelativePicard.CartierOpenChartFromDivisors](../../Theorems/Curves/RelativePicard/CartierOpenChartFromDivisors.lean)
 
 ## Files here
 
@@ -61,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RelativePicard | 6 | [SheafOfModules/Monoidal](Monoidal.lean) → [RelativePicard/AlgebraicallyTrivialSubgroup](../RelativePicard/AlgebraicallyTrivialSubgroup.lean) |
 | AbelianSchemes | 1 | [SheafOfModules/MonoidalLocalization](MonoidalLocalization.lean) → [AbelianSchemes/PolarisationRosati](../AbelianSchemes/PolarisationRosati.lean) |
 | Results | 1 | [SheafOfModules/Monoidal](Monoidal.lean) → [Statements/GeometricSteps](../../../../Results/Clauses/AbelianVarieties/Statements/GeometricSteps.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

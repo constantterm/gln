@@ -16,17 +16,51 @@ One exit from this directory is [IndependentCells](IndependentCells.lean), impor
 
 [GenericTranslates/IndependentCells](IndependentCells.lean) → [ReaderField/GenericTranslates](../GenericTranslates.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [IndependentCells.lean](IndependentCells.lean#L104) at line 104
+## Statement of `separates_pair`
 
-~~~lean
-theorem thin_two_area_le_excess_inf {x : Point} {g : 𝔾} (ne : g • x ≠ x) {T} (m : T ∈ frames K) :
-~~~
+In this directory, [GenericTranslates.IndependentCells](IndependentCells.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ScarceSets.lean](ScarceSets.lean#L98) at line 98
+- $\lbrace y : \mathsf{Bool} \to \mathsf{Hs} \rbrace$
 
-~~~lean
-theorem spreads (f : S.frames = frames K) : S.Spreads (.id 𝔾) (range G.toGt) := fun B few V v ε p => by
-~~~
+- $( m : \forall k , y \thinspace k \in \mathsf{region} \thinspace \mathsf{Hs} \thinspace R )$
+
+- $( \mathsf{ne} : y \thinspace \mathsf{true} \ne y \thinspace \mathsf{false} )$
+
+The conclusion is
+
+$$
+\exists Y : \mathsf{Bool} \to \mathsf{Set} \thinspace \mathsf{Hs} , ( \forall k , Y \thinspace k \subseteq \mathsf{region} \thinspace \mathsf{Hs} \thinspace R \land \exists r \gt 0 , \mathsf{disc} \thinspace ( y \thinspace k ) \thinspace r = Y \thinspace k ) \land \exists d \gt 0 , \mathsf{Separates} \thinspace y \thinspace Y \thinspace d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem separates_pair
+    {y : Bool → Hs}
+    (m : ∀ k, y k ∈ region Hs R)
+    (ne : y true ≠ y false) :
+    ∃ Y : Bool → Set Hs, (∀ k, Y k ⊆ region Hs R ∧ ∃ r > 0, disc (y k) r = Y k) ∧ ∃ d > 0, Separates y Y d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Grids"]
+    m1["IndependentCells"]
+    m2["ThinProfiles"]
+    m3["GenericTranslates"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Cells.Grids](../../../Lamination/Cells/Grids.lean) · [GenericTranslates.IndependentCells](IndependentCells.lean) · [Profile.ThinProfiles](../../../Surface/Profile/ThinProfiles.lean) · [ReaderField.GenericTranslates](../GenericTranslates.lean)
 
 ## Files here
 
@@ -55,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GenericTranslates.lean | 2 | [GenericTranslates/IndependentCells](IndependentCells.lean) → [ReaderField/GenericTranslates](../GenericTranslates.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

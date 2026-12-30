@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Curves/ArtinSchr
 
 [SmoothPoint/Main](Main.lean) → [ArtinSchreier/Points](../ArtinSchreier/Points.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L16) at line 16
+## Statement of `eval_eval_C_eq_ev`
 
-~~~lean
-theorem smoothPoint_holds : SmoothPlanePointProposition := by
-~~~
+In this directory, [SmoothPoint.TaylorExpansion](TaylorExpansion.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TaylorExpansion.lean](TaylorExpansion.lean#L14) at line 14
+- $( p : \mathsf{P2} \thinspace k )$
 
-~~~lean
-theorem taylor (Y w : F) (t s : k) (G : P2 k) :
-~~~
+- $( t \thinspace s : k )$
+
+The conclusion is
+
+$$
+( p . \mathsf{eval} \thinspace ( C \thinspace s ) ) . \mathsf{eval} \thinspace t = \mathsf{ev} \thinspace ( \mathsf{RingHom} . \mathsf{id} \thinspace k ) \thinspace t \thinspace s \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eval_eval_C_eq_ev
+    (p : P2 k)
+    (t s : k) :
+    (p.eval (C s)).eval t = ev (RingHom.id k) t s p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PicardMap"]
+    m1["TaylorExpansion"]
+    m2["Main"]
+    m3["Points"]
+    m4["Constants"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[ArtinSchreierPicard.PicardMap](../../Statements/ArtinSchreierPicard/PicardMap.lean) · [SmoothPoint.TaylorExpansion](TaylorExpansion.lean) · [SmoothPoint.Main](Main.lean) · [ArtinSchreier.Points](../ArtinSchreier/Points.lean) · [CurveModels.Constants](../../Statements/CurveModels/Constants.lean)
 
 ## Files here
 
@@ -56,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ArtinSchreier | 1 | [SmoothPoint/Main](Main.lean) → [ArtinSchreier/Points](../ArtinSchreier/Points.lean) |
 | EllipticCurves | 1 | [SmoothPoint/Main](Main.lean) → [LegendreCurve/Main](../../EllipticCurves/LegendreCurve/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

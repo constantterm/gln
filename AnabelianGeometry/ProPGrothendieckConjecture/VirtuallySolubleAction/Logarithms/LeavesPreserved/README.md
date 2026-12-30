@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [ProPGrothendieck
 
 [LeavesPreserved/Main](Main.lean) → [VirtuallySolubleAction/Main](../../Main.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L31) at line 31
+## Statement of `m2_st`
 
-~~~lean
-theorem m2_of (lg' : LogarithmsOnPolynomialFunctions) (s2 : S2) (sl : SL) (ii : IndexIsInteger) (lf : LF) (od : IndexHasOrderFour) (ad : IndexCyclicCoveringRelation) (fs : StableFlatsSuffice) (jn : Gene…
-~~~
+In this directory, [LeavesPreserved.SolubleLogarithms](SolubleLogarithms.lean#L132) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Sl2Triple.lean](Sl2Triple.lean#L118) at line 118
+- $( i : K . \mathsf{relIndex} \thinspace \kappa . \mathsf{range} \ne 0 )$
 
-~~~lean
-theorem m2_tri (s2 : S2) (sl : SL) {E : Type} [Group E] [TopologicalSpace E] [IsTopologicalGroup E] [CompactSpace E] {κ : E →* MulAut Q} (cκ : Continuous fun z : E × Q => κ z.1 z.2) (H : hasLogarithmsOn…
-~~~
+- $( s : \forall k \in K , \forall \varphi \in X , \varphi \thinspace \circ k \in X )$
+
+The conclusion is
+
+$$
+\forall k \in \kappa . \mathsf{range} , \forall \varphi \in X , \mathsf{lg} \thinspace k \thinspace \varphi \in X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem m2_st
+    (i : K.relIndex κ.range ≠ 0)
+    (s : ∀ k ∈ K, ∀ φ ∈ X, φ ∘ k ∈ X) :
+    ∀ k ∈ κ.range, ∀ φ ∈ X, lg k φ ∈ X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HighestVectors"]
+    m1["SolubleLogarithms"]
+    m2["Sl2Triple"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[LeavesPreserved.HighestVectors](HighestVectors.lean) · [LeavesPreserved.SolubleLogarithms](SolubleLogarithms.lean) · [LeavesPreserved.Sl2Triple](Sl2Triple.lean) · [LeavesPreserved.Main](Main.lean)
 
 ## Files here
 
@@ -59,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InfiniteGeometricImage | 1 | [LeavesPreserved/Sl2Triple](Sl2Triple.lean) → [GenericPoint/KernelLifting](../../../InfiniteGeometricImage/WeightsOfLogarithms/GenericPoint/KernelLifting.lean) |
 | LemmasTwo | 1 | [LeavesPreserved/Sl2Triple](Sl2Triple.lean) → [Lemmas/Part25](../../../LemmasTwo/Part20/Lemmas/Part25.lean) |
 | Main.lean | 1 | [LeavesPreserved/Main](Main.lean) → [VirtuallySolubleAction/Main](../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

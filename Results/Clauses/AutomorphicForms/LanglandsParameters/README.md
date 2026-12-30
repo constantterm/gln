@@ -16,17 +16,47 @@ One exit from this directory is [WeilDeligneParameters](WeilDeligneParameters.le
 
 [LanglandsParameters/WeilDeligneParameters](WeilDeligneParameters.lean) → [Results/Main](../../../Main.lean) → [Results/All](../../../All.lean)
 
-From [WeilDeligneParameters.lean](WeilDeligneParameters.lean#L6) at line 6
+## Statement of `mem_sub`
 
-~~~lean
-theorem MainClauses.ArithmeticGeometry.weilDeligneParameters : MainClauses.ArithmeticGeometry.WeilDeligneParameters := ⟨globalCorrespondence, weilDeligneForm⟩
-~~~
+In this directory, [LanglandsParameters.FinitePlaceComparison](FinitePlaceComparison.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L27) at line 27
+- $\lbrace z : L . Z \rbrace$
 
-~~~lean
-theorem MainClauses.ArithmeticGeometry.langlandsGroupDefinitionsAgree_holds : MainClauses.ArithmeticGeometry.LanglandsGroupDefinitionsAgree := by
-~~~
+The conclusion is
+
+$$
+z \in L . \mathsf{sub} \thinspace \varepsilon \leftrightarrow \forall a , L . \mathsf{gal} \thinspace z \thinspace ( \varepsilon \thinspace a ) = \varepsilon \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_sub
+    {z : L.Z} :
+    z ∈ L.sub ε ↔ ∀ a, L.gal z (ε a) = ε a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["FinitePlaceComparison"]
+    m2["FrobeniusElements"]
+    m3["UnramifiedPlaces"]
+    m4["ArtinFactor"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[LanglandsParameters.Defs](Defs.lean) · [LanglandsParameters.FinitePlaceComparison](FinitePlaceComparison.lean) · [WeilGroups.FrobeniusElements](../../../../Reciprocity/LocalLanglands/WeilGroups/FrobeniusElements.lean) · [LanglandsParameters.UnramifiedPlaces](UnramifiedPlaces.lean) · [LanglandsParameters.ArtinFactor](ArtinFactor.lean)
 
 ## Files here
 
@@ -87,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | JointSatoTate | 5 | [LanglandsParameters/Main](Main.lean) → [JointSatoTate/Main](../JointSatoTate/Main.lean) |
 | Eigenforms | 1 | [LanglandsParameters/Statement](Statement.lean) → [Eigenforms/ComparisonStatement](../Eigenforms/ComparisonStatement.lean) |
 | Main.lean | 1 | [LanglandsParameters/WeilDeligneParameters](WeilDeligneParameters.lean) → [Results/Main](../../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

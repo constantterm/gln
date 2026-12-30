@@ -16,17 +16,47 @@ One exit from this directory is [HaarVolume](HaarVolume.lean), imported by [Foun
 
 [Flow/HaarVolume](HaarVolume.lean) → [Defs/Code](../Defs/Code.lean) → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [HaarVolume.lean](HaarVolume.lean#L94) at line 94
+## Statement of `exists_infDist`
 
-~~~lean
-theorem uniformContinuous : UniformContinuous f := uniformContinuous_of_continuousAt_one f (map_continuous f).continuousAt
-~~~
+In this directory, [Flow.Constructions](Constructions.lean#L187) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L131) at line 131
+- $( z : Z )$
 
-~~~lean
-@[simp] theorem comp_apply (g : Hom Z' Z'') (z : Z) : g.comp f z = g (f z) := rfl
-~~~
+The conclusion is
+
+$$
+\exists s \in S , \mathsf{infDist} \thinspace z \thinspace S = \mathsf{dist} \thinspace z \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_infDist
+    (z : Z) :
+    ∃ s ∈ S, infDist z S = dist z s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HaarVolume"]
+    m1["Constructions"]
+    m2["Characters"]
+    m3["LinearFlows"]
+    m4["Group"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Flow.HaarVolume](HaarVolume.lean) · [Flow.Constructions](Constructions.lean) · [ArtinInduction.Characters](../Motives/ArtinInduction/Characters.lean) · [Cells.LinearFlows](../../FiniteCovers/Cells/LinearFlows.lean) · [Symmetry.Group](../CodesAndCurves/Symmetry/Group.lean)
 
 ## Files here
 
@@ -50,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SlidingFunctions | 4 | [Flow/HaarVolume](HaarVolume.lean) → [Purity/Exponential](../SlidingFunctions/Purity/Exponential.lean) |
 | Ideles | 3 | [Flow/HaarVolume](HaarVolume.lean) → [Ideles/Defs](../Ideles/Defs.lean) |
 | Orbits | 3 | [Flow/HaarVolume](HaarVolume.lean) → [Orbits/Separation](../Orbits/Separation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

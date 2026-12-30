@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Boundary/NarrowD
 
 [Theta/Main](Main.lean) → [NarrowDenominators/TotalSpaceTheta](../NarrowDenominators/TotalSpaceTheta.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L41) at line 41
+## Statement of `bell_zero`
 
-~~~lean
-theorem exists_le_units (h : Over.Realises x Y S) {u : P → ℝ} (c : IsConvex u) {δ : ℝ} (pos : 0 < δ) :
-~~~
+In this directory, [Theta.GaussianDifferences](GaussianDifferences.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnitBound.lean](UnitBound.lean#L147) at line 147
+- $( h : 0 \lt a )$
 
-~~~lean
-theorem exists_theta : ∃ C ≥ 0, ∀ φ : Exponent n, ∀ ε > 0, ∃ θ ∈ units P, ∀ p,
-~~~
+The conclusion is
+
+$$
+\mathsf{bell} \thinspace n \thinspace a \thinspace 0 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bell_zero
+    (h : 0 < a) :
+    bell n a 0 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["GaussianDifferences"]
+    m2["EvenFourierTransform"]
+    m3["UnitBound"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Chain.Defs](../../../../AllRanks/Chain/Defs.lean) · [Theta.GaussianDifferences](GaussianDifferences.lean) · [Bands.EvenFourierTransform](../../../ShtukaGraph/Bands/EvenFourierTransform.lean) · [Theta.UnitBound](UnitBound.lean)
 
 ## Files here
 
@@ -57,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | NarrowDenominators | 1 | [Theta/Main](Main.lean) → [NarrowDenominators/TotalSpaceTheta](../NarrowDenominators/TotalSpaceTheta.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

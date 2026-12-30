@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [CharacterSplitting/Main](Main.lean) → [Splitting/TransferStatements](../TransferStatements.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L14) at line 14
+## Statement of `sh_conj`
 
-~~~lean
-theorem sh_Shp (hOk : FloorSatisfiesDuality p) : Shp_Cut p := by
-~~~
+In this directory, [CharacterSplitting.Characters](Characters.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Annihilator.lean](Annihilator.lean#L48) at line 48
+- $( \mathsf{hC} : \mathsf{Chr} \thinspace p \thinspace W \thinspace \mathsf{ab} \thinspace \psi )$
 
-~~~lean
-theorem sh_ann_sup (S T : Submodule K (Fin R → K)) : sh_ann (S ⊔ T) = sh_ann S ⊓ sh_ann T := by
-~~~
+- $( \mathsf{hL} : \mathbf{N1} \thinspace W \thinspace \mathsf{ab} \thinspace M \thinspace k \thinspace \Xi )$
+
+Here $\mathbf{N1}$ denotes `sh_L`.
+
+The conclusion is
+
+$$
+\forall v \in W , \forall u \in M , v \cdot u \cdot v^{-1} \in M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sh_conj
+    (hC : Chr p W ab ψ)
+    (hL : sh_L W ab M k Ξ) :
+    ∀ v ∈ W, ∀ u ∈ M, v * u * v⁻¹ ∈ M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TorsionPointValues"]
+    m1["Characters"]
+    m2["CharacterOrthogonality"]
+    m3["Restriction"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[CharacterSplitting.TorsionPointValues](TorsionPointValues.lean) · [CharacterSplitting.Characters](Characters.lean) · [CharacterSplitting.CharacterOrthogonality](CharacterOrthogonality.lean) · [CharacterSplitting.Restriction](Restriction.lean)
 
 ## Files here
 
@@ -73,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | TransferStatements.lean | 1 | [CharacterSplitting/Main](Main.lean) → [Splitting/TransferStatements](../TransferStatements.lean) |
 | TrivialCharacterBasis | 1 | [CharacterSplitting/Annihilator](Annihilator.lean) → [TrivialCharacterBasis/LatticeLinearForms](../TrivialCharacterBasis/LatticeLinearForms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

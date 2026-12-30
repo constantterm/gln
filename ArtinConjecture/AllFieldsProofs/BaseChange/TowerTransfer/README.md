@@ -16,17 +16,47 @@ One exit from this directory is [PairLift](PairLift.lean), imported by [BaseChan
 
 [TowerTransfer/PairLift](PairLift.lean) → [Towers/TwoTowers](../../../AllFields/BaseChange/Towers/TwoTowers.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PairLift.lean](PairLift.lean#L22) at line 22
+## Statement of `fst_dualPt`
 
-~~~lean
-theorem pair_lift (le : F' ≤ F) (h0 : S₀ ≤ S) (hS : S.HasSplitArtinAndInjectiveUnits) (hS' : (S.above le).HasSplitArtinAndInjectiveUnits) (hS₀ : S₀.HasSplitArtinAndInjectiveUnits)
-~~~
+In this directory, [TowerTransfer.SmoothBaseChange](SmoothBaseChange.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SmoothBaseChange.lean](SmoothBaseChange.lean#L81) at line 81
+- $( \mu )$
 
-~~~lean
-theorem smooth_transfer {𝔭 : Ideal S.Λ} (le : F' ≤ F) (hd : F'.dε = F.dε ∘ Fld.res le) (hS : S.HasSplitArtinAndInjectiveUnits) (hS' : (S.above le).HasSplitArtinAndInjectiveUnits)
-~~~
+The conclusion is
+
+$$
+( \mathsf{dualPt} \thinspace \pi \thinspace \mu ) . \mathsf{fst} = \pi \thinspace \mu
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fst_dualPt
+    (μ) :
+    (dualPt π μ).fst = π μ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnitsKummerClasses"]
+    m1["SmoothBaseChange"]
+    m2["InitialPointLemmas"]
+    m3["ZetaChangeOfLevel"]
+    m4["PairLift"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Towers.UnitsKummerClasses](../../../AllFields/BaseChange/Towers/UnitsKummerClasses.lean) · [TowerTransfer.SmoothBaseChange](SmoothBaseChange.lean) · [Monodromy.InitialPointLemmas](../../../AllFields/Monodromy/InitialPointLemmas.lean) · [Towers.ZetaChangeOfLevel](../../../AllFields/BaseChange/Towers/ZetaChangeOfLevel.lean) · [TowerTransfer.PairLift](PairLift.lean)
 
 ## Files here
 
@@ -55,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [TowerTransfer/PairLift](PairLift.lean) → [Towers/TwoTowers](../../../AllFields/BaseChange/Towers/TwoTowers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

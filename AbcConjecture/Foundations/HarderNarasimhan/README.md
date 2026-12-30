@@ -16,17 +16,49 @@ One exit from this directory is [Defs](Defs.lean), imported by [Foundations/Plac
 
 [HarderNarasimhan/Defs](Defs.lean) → [Places/RunBound](../Places/RunBound.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Forms.lean](Forms.lean#L61) at line 61
+## Statement of `const_finDeg`
 
-~~~lean
-@[simp] theorem one_Q (f : ℕ) : (one K).Q f = 1 := by simp [Q, one]
-~~~
+In this directory, [HarderNarasimhan.SubbundleRank](SubbundleRank.lean#L93) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ContactBound.lean](ContactBound.lean#L34) at line 34
+- $( S : M . \mathsf{Sub} \thinspace \mathsf{Unit} )$
 
-~~~lean
-theorem frob (P i : ℕ) [Fact P.Prime] [CharP K P] [PerfectRing K P] (D D' : Data M k) (p : K × K) (hp : p ≠ 0)
-~~~
+The conclusion is
+
+$$
+( \mathsf{const} \thinspace S ) . \mathsf{FinDeg} \land ( \mathsf{const} \thinspace S ) . \mathsf{dg} = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem const_finDeg
+    (S : M.Sub Unit) :
+    (const S).FinDeg ∧ (const S).dg = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LagrangeBound"]
+    m1["SubbundleRank"]
+    m2["Subbundle"]
+    m3["SubbundleJets"]
+    m4["JetAtZero"]
+    m5["GenericFibers"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[SaturatedFamilies.LagrangeBound](SaturatedFamilies/LagrangeBound.lean) · [HarderNarasimhan.SubbundleRank](SubbundleRank.lean) · [HarderNarasimhan.Subbundle](Subbundle.lean) · [HarderNarasimhan.SubbundleJets](SubbundleJets.lean) · [SubbundleJets.JetAtZero](SubbundleJets/JetAtZero.lean) · [SectionTransport.GenericFibers](SectionTransport/GenericFibers.lean)
 
 ## Subdirectories
 
@@ -142,5 +174,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Heights | 10 | [HarderNarasimhan/DirectSum](DirectSum.lean) → [TameOperations/RoundingAndShifts](../Heights/TameOperations/RoundingAndShifts.lean) |
 | WittJets | 10 | [GradingTails/Tails](GradingTails/Tails.lean) → [LevelOperators/FunctionalCalculus](../WittJets/LevelOperators/FunctionalCalculus.lean) |
 | Places | 7 | [HarderNarasimhan/Defs](Defs.lean) → [Places/RunBound](../Places/RunBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

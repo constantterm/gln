@@ -16,17 +16,55 @@ One exit from this directory is [MoebiusCoordinate](MoebiusCoordinate.lean), imp
 
 [ChainLifting/MoebiusCoordinate](MoebiusCoordinate.lean) → [GenusZeroFiniteness/CoordinateChange](../GenusZeroFiniteness/CoordinateChange.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MoebiusCoordinate.lean](MoebiusCoordinate.lean#L79) at line 79
+## Statement of `invMem`
 
-~~~lean
-theorem reducedTowerLeResidueRange_of (hA : TowerLeChainField) (hC : ClosureResidueFieldIsAlgClosed) (hS : RatFuncMemResidueRange) (hL : ReducedChainMemResidueRange) :
-~~~
+In this directory, [ChainLifting.DistinctResidues](DistinctResidues.lean#L99) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Closure.lean](Closure.lean#L8) at line 8
+- $( x : \mathsf{HE} . \mathsf{Cl} \thinspace K )$
 
-~~~lean
-theorem closureResidueFieldIsAlgClosed_holds : ClosureResidueFieldIsAlgClosed := fun _ _ u => GrdNineADropBasic_res_algClosed u
-~~~
+- $( \mathsf{hx} : x \in u )$
+
+- $( \mathsf{h0} : \mathsf{res} \thinspace u \thinspace x \thinspace \mathsf{hx} \ne 0 )$
+
+The conclusion is
+
+$$
+\exists h : x^{-1} \in u , \mathsf{res} \thinspace u \thinspace x^{-1} \thinspace h = ( \mathsf{res} \thinspace u \thinspace x \thinspace \mathsf{hx} )^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem invMem
+    (x : HE.Cl K)
+    (hx : x ∈ u)
+    (h0 : res u x hx ≠ 0) :
+    ∃ h : x⁻¹ ∈ u, res u x⁻¹ h = (res u x hx)⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MoebiusCoordinate"]
+    m1["DistinctResidues"]
+    m2["RootsOfUnity"]
+    m3["PointsOver"]
+    m4["MoebiusReduction"]
+    m5["ImageRing"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[ChainLifting.MoebiusCoordinate](MoebiusCoordinate.lean) · [ChainLifting.DistinctResidues](DistinctResidues.lean) · [ChainLifting.RootsOfUnity](RootsOfUnity.lean) · [ChainLifting.PointsOver](PointsOver.lean) · [ReducedPlace.MoebiusReduction](../../Valuations/ReducedPlace/MoebiusReduction.lean) · [ReducedPlace.ImageRing](../../Valuations/ReducedPlace/ImageRing.lean)
 
 ## Files here
 
@@ -68,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 3 | [ChainLifting/MoebiusCoordinate](MoebiusCoordinate.lean) → [KummerChains/Statement](../../Curves/KummerChains/Statement.lean) |
 | GenusZeroFrobeniusCriterion | 2 | [ChainLifting/MoebiusCoordinate](MoebiusCoordinate.lean) → [GenusZeroFrobeniusCriterion/LocalGenusZeroData](../GenusZeroFrobeniusCriterion/LocalGenusZeroData.lean) |
 | InertiaSpecialisation | 2 | [ChainLifting/MoebiusCoordinate](MoebiusCoordinate.lean) → [InertiaSpecialisation/RootChains](../InertiaSpecialisation/RootChains.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

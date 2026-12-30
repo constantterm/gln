@@ -16,17 +16,52 @@ One exit from this directory is [SpecialisationTheorems](SpecialisationTheorems.
 
 [ValuationExtension/SpecialisationTheorems](SpecialisationTheorems.lean) → [Cone/GaloisExtensionPlaces](../../Cone/GaloisExtensionPlaces.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L73) at line 73
+## Statement of `exists_valuation`
 
-~~~lean
-theorem exists_valuation (o : ρ.Over φ) (c : consts L = (consts F).map φ.toRingHom) : ∃ w : L → EReal, IsValuation w ∧ ∀ x, w (φ x) = v x := by
-~~~
+In this directory, [ValuationExtension.Main](Main.lean#L73) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RootValues.lean](RootValues.lean#L134) at line 134
+- $( o : \rho . \mathsf{Over} \thinspace \varphi )$
 
-~~~lean
-theorem exists_point (o : ρ.Over φ) (z : Special F E) : ∃ (E' : Type) (_ : OpField E') (j : E →ₒ E') (x : Galois.Point (lin L) (lin E')),
-~~~
+- $( c : \mathsf{consts} \thinspace L = ( \mathsf{consts} \thinspace F ) . \mathsf{map} \thinspace \varphi . \mathsf{toRingHom} )$
+
+The conclusion is
+
+$$
+\exists w : L \to \mathsf{EReal} , \mathsf{IsValuation} \thinspace w \land \forall x , w \thinspace ( \varphi \thinspace x ) = v \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_valuation
+    (o : ρ.Over φ)
+    (c : consts L = (consts F).map φ.toRingHom) :
+    ∃ w : L → EReal, IsValuation w ∧ ∀ x, w (φ x) = v x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RootValues"]
+    m1["ValuationExtension.Main"]
+    m2["Scale.Main"]
+    m3["Results"]
+    m4["SpecialisationTheorems"]
+    m5["ValuationTheorems"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ValuationExtension.RootValues](RootValues.lean) · [ValuationExtension.Main](Main.lean) · [Scale.Main](../../Specialisation/Scale/Main.lean) · [Residue.Results](../../ValuedField/Residue/Results.lean) · [ValuationExtension.SpecialisationTheorems](SpecialisationTheorems.lean) · [ValuationExtension.ValuationTheorems](ValuationTheorems.lean)
 
 ## Files here
 
@@ -65,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Cone | 1 | [ValuationExtension/SpecialisationTheorems](SpecialisationTheorems.lean) → [Cone/GaloisExtensionPlaces](../../Cone/GaloisExtensionPlaces.lean) |
 | SymmetryLifts.lean | 1 | [ValuationExtension/ValuationTheorems](ValuationTheorems.lean) → [Cover/SymmetryLifts](../SymmetryLifts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

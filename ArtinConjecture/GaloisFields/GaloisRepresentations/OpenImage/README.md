@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/HidaFam
 
 [OpenImage/Main](Main.lean) → [HidaFamilies/HypothesisFreePart](../../Assembly/HidaFamilies/HypothesisFreePart.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L4) at line 4
+## Statement of `mem_gal_Kt_iff`
 
-~~~lean
-theorem ArtinGalois.Fam.openImage_totallyReal_composite_holds : ArtinGalois.Fam.AxisGaloisImageImplication := by
-~~~
+In this directory, [OpenImage.CoordinateImage](CoordinateImage.lean#L134) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CoordinateImage.lean](CoordinateImage.lean#L163) at line 163
+- $\lbrace g : \mathsf{AbsGaloisRat} \rbrace$
 
-~~~lean
-theorem coord {j : WeightGroup D →* A.Wax} (hj : A.IsWeightToAxisArtinMap j) (hL : ∃ ar ε r, LocalCorrespondence.IsLocalLanglandsData ar ε r) (v : D.P)
-~~~
+Here $\mathbf{N1}$ denotes `TildeCompositumField`.
+
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace A . \mathbf{N1} \leftrightarrow g \in \mathsf{Gal} \thinspace D . K \land g \in \mathsf{Gal} \thinspace A . \mathsf{Mt}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_gal_Kt_iff
+    {g : AbsGaloisRat} :
+    g ∈ Gal A.TildeCompositumField ↔ g ∈ Gal D.K ∧ g ∈ Gal A.Mt
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EmbeddingsAndInertia"]
+    m1["CoordinateImage"]
+    m2["KrasnerCrystalline"]
+    m3["SplitPrimes"]
+    m4["TotallyRealComposite"]
+    m5["SmallEmbeddings"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[OpenImage.EmbeddingsAndInertia](EmbeddingsAndInertia.lean) · [OpenImage.CoordinateImage](CoordinateImage.lean) · [AutomorphyLifting.KrasnerCrystalline](../../../../Functoriality/SmallRank/GaloisRepresentations/AutomorphyLifting/KrasnerCrystalline.lean) · [Towers.SplitPrimes](../../../../Functoriality/SmallRank/NumberFields/Towers/SplitPrimes.lean) · [OpenImage.TotallyRealComposite](TotallyRealComposite.lean) · [AxisWeight.SmallEmbeddings](../../Families/AxisWeight/SmallEmbeddings.lean)
 
 ## Files here
 
@@ -61,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClassFieldTheory | 3 | [OpenImage/TotallyRealComposite](TotallyRealComposite.lean) → [CharacterFromUnits/CMField](../../ClassFieldTheory/CharacterFromUnits/CMField.lean) |
 | Assembly | 1 | [OpenImage/Main](Main.lean) → [HidaFamilies/HypothesisFreePart](../../Assembly/HidaFamilies/HypothesisFreePart.lean) |
 | LocalInduction | 1 | [OpenImage/EmbeddingsAndInertia](EmbeddingsAndInertia.lean) → [LocalInduction/WeilFrobenius](../LocalInduction/WeilFrobenius.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

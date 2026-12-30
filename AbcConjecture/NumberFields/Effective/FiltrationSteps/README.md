@@ -16,17 +16,51 @@ One exit from this directory is [Laws](Laws.lean), imported by [RootDiscriminant
 
 [FiltrationSteps/Laws](Laws.lean) → [Words/StepReduction](../../RootDiscriminantBound/Words/StepReduction.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Laws.lean](Laws.lean#L12) at line 12
+## Statement of `val_red_eq`
 
-~~~lean
-theorem oneIndexStepLaws_holds : OneIndexStepLaws :=
-~~~
+In this directory, [FiltrationSteps.LatticeWordReduction](LatticeWordReduction.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Assembly.lean](Assembly.lean#L16) at line 16
+- $( A : \mathsf{Arith} )$
 
-~~~lean
-theorem stepsLaws (e1 : E1) (e2 : E2) (i1 : I1) (w1 : W1_of) (mk : MarkovOverPrimes) (mkf : MarkovFinitePrimeSum) (m2 : M2_of) (r1 : R1)
-~~~
+- $( P : \mathsf{Nat} . \mathsf{Primes} )$
+
+- $( U : A . M . \mathsf{Sub} \thinspace \mathsf{Unit} )$
+
+The conclusion is
+
+$$
+\mathsf{val} \thinspace ( A . \mathsf{red} \thinspace P \thinspace U ) = \mathsf{val} \thinspace U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem val_red_eq
+    (A : Arith)
+    (P : Nat.Primes)
+    (U : A.M.Sub Unit) :
+    val (A.red P U) = val U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NormalIntervals"]
+    m1["LatticeWordReduction"]
+    m2["Local"]
+    m3["Laws"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[FiltrationSteps.NormalIntervals](NormalIntervals.lean) · [FiltrationSteps.LatticeWordReduction](LatticeWordReduction.lean) · [FiltrationHeights.Local](../../../Foundations/Places/FiltrationHeights/Local.lean) · [FiltrationSteps.Laws](Laws.lean)
 
 ## Files here
 
@@ -64,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Exact | 2 | [FiltrationSteps/IndexBounds](IndexBounds.lean) → [Exact/TruncatedIndexInequalities](../Exact/TruncatedIndexInequalities.lean) |
 | Scale | 2 | [FiltrationSteps/Laws](Laws.lean) → [Scale/Lemmas](../Scale/Lemmas.lean) |
 | RootDiscriminantBound | 1 | [FiltrationSteps/Laws](Laws.lean) → [Words/StepReduction](../../RootDiscriminantBound/Words/StepReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

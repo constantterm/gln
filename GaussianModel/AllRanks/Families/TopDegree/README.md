@@ -16,17 +16,47 @@ One exit from this directory is [GenericCurve](GenericCurve.lean), imported by [
 
 [TopDegree/GenericCurve](GenericCurve.lean) → [Families/TopDegree](../TopDegree.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GenericCurve.lean](GenericCurve.lean#L108) at line 108
+## Statement of `exists_eval_ne`
 
-~~~lean
-theorem eventually_divides (card : #J + 1 = d) {w : V.β} (nb : b ∉ J) (nc : c ∉ insert b J) (nw : w ∉ insert c J) (eb : system u b = P) (ec : system u c = P)
-~~~
+In this directory, [TopDegree.RationalPoints](RationalPoints.lean#L110) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InjectiveSection.lean](InjectiveSection.lean#L104) at line 104
+- $( h : f \notin V . \mathsf{ideal} \thinspace R \thinspace M \thinspace J )$
 
-~~~lean
-theorem eventually_vanishes (card : #J = d) (p : IsPolytope Λ) (ha : a ∈ torus 𝒜.sec Λ) {y} (pos : ∀ j, 0 < y j) (unit : IsUnit (eval (point J y) a))
-~~~
+The conclusion is
+
+$$
+\exists y , ( \forall j , 0 \lt y \thinspace j ) \land \mathsf{eval} \thinspace ( \mathsf{point} \thinspace J \thinspace y ) \thinspace f \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eval_ne
+    (h : f ∉ V.ideal R M J) :
+    ∃ y, (∀ j, 0 < y j) ∧ eval (point J y) f ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Sections"]
+    m1["RationalPoints"]
+    m2["LinearSystem"]
+    m3["Main"]
+    m4["InjectiveSection"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Families.Sections](../Sections.lean) · [TopDegree.RationalPoints](RationalPoints.lean) · [TopDegree.LinearSystem](LinearSystem.lean) · [Transport.Main](../../Transport/Main.lean) · [TopDegree.InjectiveSection](InjectiveSection.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TopDegree.lean | 1 | [TopDegree/GenericCurve](GenericCurve.lean) → [Families/TopDegree](../TopDegree.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Eigenfunctions](Eigenfunctions.lean), imported 
 
 [Capelli/Eigenfunctions](Eigenfunctions.lean) → [SpectralTheory/Capelli](../Capelli.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Eigenfunctions.lean](Eigenfunctions.lean#L111) at line 111
+## Statement of `ev_X`
 
-~~~lean
-theorem exists_induced_of_exponent {K : CharactersWithLocalConditions.Fld} [NumberField K] {n : ℕ} {l : UnitaryConverseTheorem.Lev n} {ρ : ∀ i, AutomorphicRepresentationsGL.Cusp K (Fin (l.m i))} {R : Le…
-~~~
+In this directory, [Capelli.Newton](Newton.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Convolution.lean](Convolution.lean#L107) at line 107
+- $( s : \mathbb{C} )$
 
-~~~lean
-theorem core (Z : Fix k r) {β : RamanujanSelberg.G k r → ℂ} (hβ : IsSmoothAtInfinity₃ fun g => β g⁻¹) (cs : HasCompactSupport β) (hf : IsSmoothAtInfinity₃ f)
-~~~
+The conclusion is
+
+$$
+\mathsf{ev} \thinspace A \thinspace s \thinspace X = \mathsf{algebraMap} \thinspace \mathbb{C} \thinspace A \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ev_X
+    (s : ℂ) :
+    ev A s X = algebraMap ℂ A s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Determinant"]
+    m1["Newton"]
+    m2["CharacteristicIdentity"]
+    m3["InducedSections"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Capelli.Determinant](../../../../../../Functoriality/SmallRank/RealGroups/Capelli/Determinant.lean) · [Capelli.Newton](Newton.lean) · [WignerLemma.CharacteristicIdentity](../../../../../../Functoriality/SmallRank/LieTheory/WignerLemma/CharacteristicIdentity.lean) · [Capelli.InducedSections](InducedSections.lean)
 
 ## Files here
 
@@ -58,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Capelli.lean | 3 | [Capelli/Convolution](Convolution.lean) → [SpectralTheory/Capelli](../Capelli.lean) |
 | AutomorphicFamilies | 1 | [Capelli/Eigenfunctions](Eigenfunctions.lean) → [AutomorphicFamilies/ConvolutionCalculus](../../../AutomorphicFamilies/ConvolutionCalculus.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

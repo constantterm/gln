@@ -16,17 +16,58 @@ One exit from this directory is [WhittakerBounds](WhittakerBounds.lean), importe
 
 [GL2ConverseTheorem/WhittakerBounds](WhittakerBounds.lean) → [BaseChangeAndInduction/ConverseTheorem](../../Assembly/BaseChangeAndInduction/ConverseTheorem.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WhittakerBounds.lean](WhittakerBounds.lean#L899) at line 899
+## Statement of `exists_eps`
 
-~~~lean
-theorem whittakerSeriesConverges_of_localFamily (hF : WhittakerSpanIsLocalFamily) : WhittakerSeriesConverges := fun k _ D _ hξ => LocalWhittakerBounds₃.conv_of D (hF k D) hξ
-~~~
+In this directory, [GL2ConverseTheorem.BohrMean](BohrMean.lean#L277) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BohrMean.lean](BohrMean.lean#L673) at line 673
+- $\lbrace \iota : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem nzD (hA : WhittakerSeriesConverges) (hF : WhittakerSpanIsLocalFamily) : NzD := by
-~~~
+- $( S : \mathsf{Finset} \thinspace \iota )$
+
+- $( c : \iota \to \mathbb{R} )$
+
+- $( \mathsf{hc} : \forall i , 0 \lt c \thinspace i )$
+
+The conclusion is
+
+$$
+\exists \varepsilon \gt 0 , \forall i \in S , \varepsilon \le c \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eps
+    {ι : Type}
+    (S : Finset ι)
+    (c : ι → ℝ)
+    (hc : ∀ i, 0 < c i) :
+    ∃ ε > 0, ∀ i ∈ S, ε ≤ c i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Congruence<br/>SubgroupGenerators"]
+    m1["BohrMean"]
+    m2["FiniteDifferences"]
+    m3["AdelicTopology"]
+    m4["Gaussian<br/>FunctionalEquation"]
+    m5["Datum"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GL2ConverseTheorem.CongruenceSubgroupGenerators](CongruenceSubgroupGenerators.lean) · [GL2ConverseTheorem.BohrMean](BohrMean.lean) · [ConstantTerms.FiniteDifferences](../../AutomorphicForms/ConstantTerms/FiniteDifferences.lean) · [LocalComponents.AdelicTopology](../../AutomorphicForms/LocalComponents/AdelicTopology.lean) · [GL2ConverseTheorem.GaussianFunctionalEquation](GaussianFunctionalEquation.lean) · [GL2ConverseTheorem.Datum](Datum.lean)
 
 ## Files here
 
@@ -69,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 4 | [GL2ConverseTheorem/MellinTransforms](MellinTransforms.lean) → [AutomorphicInduction/ClassLemmas](../../AutomorphicForms/AutomorphicInduction/ClassLemmas.lean) |
 | ConverseTheorem | 3 | [GL2ConverseTheorem/GaussianFunctionalEquation02](GaussianFunctionalEquation02.lean) → [ConverseTheorem/EulerProduct](../ConverseTheorem/EulerProduct.lean) |
 | SolubleConverseTheorem | 1 | [GL2ConverseTheorem/GaussianFunctionalEquation02](GaussianFunctionalEquation02.lean) → [SolubleConverseTheorem/TateMethod](../SolubleConverseTheorem/TateMethod.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

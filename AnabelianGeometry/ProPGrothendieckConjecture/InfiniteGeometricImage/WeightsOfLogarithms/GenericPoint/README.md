@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [ProPGrothendieck
 
 [GenericPoint/Main](Main.lean) → [InfiniteGeometricImage/Main](../../Main.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L103) at line 103
+## Statement of `rationalLine_expansion_at_zero`
 
-~~~lean
-theorem go_of (ul : OneRootOnLine) : ExistsGoodGeneratorPoint := group_exists_of (go_of' ul)
-~~~
+In this directory, [GenericPoint.RationalLine](RationalLine.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KernelLifting.lean](KernelLifting.lean#L53) at line 53
+- $( y )$
 
-~~~lean
-theorem exists_kernel_lift (p2 : p ≠ 2) (hQ : ProP p Q) (u : IsUniversalSurfaceCharacter z χ) (ke : Continuous ev) (q : ∀ y, constantCoeff (ev (χ y)) = ψ y) (n1 : ψ ≠ 1) {d : MulAut Q →₀ ℂ_[p]} (B : (Fi…
-~~~
+The conclusion is
+
+$$
+\mathsf{PlaneCharacter} \thinspace x \thinspace 0 \thinspace t \thinspace y = \mathsf{gwI} \thinspace ( \Psi \thinspace y )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rationalLine_expansion_at_zero
+    (y) :
+    PlaneCharacter x 0 t y = gwI (Ψ y)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RationalLineDefs"]
+    m1["RationalLine"]
+    m2["LimitsOfSolutions"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[GenericPoint.RationalLineDefs](RationalLineDefs.lean) · [GenericPoint.RationalLine](RationalLine.lean) · [LogarithmWeights.LimitsOfSolutions](../../LogarithmWeights/LimitsOfSolutions.lean) · [GenericPoint.Main](Main.lean)
 
 ## Files here
 
@@ -68,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 1 | [GenericPoint/Main](Main.lean) → [InfiniteGeometricImage/Main](../../Main.lean) |
 | Planes | 1 | [GenericPoint/Main](Main.lean) → [Planes/Main](../Planes/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [FundamentalIdentity/Main](FundamentalIdentity/M
 
 [FundamentalIdentity/Main](FundamentalIdentity/Main.lean) → [CoversOfLine/ResidueOrders](../../ReciprocityLaw/Degeneration/CoversOfLine/ResidueOrders.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [FundamentalIdentity/Main.lean](FundamentalIdentity/Main.lean#L30) at line 30
+## Statement of `mem_dom`
 
-~~~lean
-theorem fundamentalIdentityRamification_holds : FundamentalIdentityRamification := by
-~~~
+In this subtree, [PlaceExtension.FunctionalGraph](PlaceExtension/FunctionalGraph.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaussProlongation/UnitBall.lean](GaussProlongation/UnitBall.lean#L86) at line 86
+- $\lbrace G : \mathsf{Subring} \thinspace ( \Omega \times L ) \rbrace$
 
-~~~lean
-theorem constantsResidueDatumExists_of_ax (hAx : AxLemma₄) : ConstantsResidueDatumExists := by
-~~~
+- $\lbrace a : \Omega \rbrace$
+
+The conclusion is
+
+$$
+a \in \mathsf{dom} \thinspace G \leftrightarrow \exists b : L , ( a , b ) \in G
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_dom
+    {G : Subring (Ω × L)}
+    {a : Ω} :
+    a ∈ dom G ↔ ∃ b : L, (a, b) ∈ G
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FunctionalGraph"]
+    m1["MaximalGraph"]
+    m2["ExtensionCriterion"]
+    m3["LocalDomain"]
+    m4["Main"]
+    m0 --> m1
+    m0 --> m2
+    m2 --> m3
+    m1 --> m4
+```
+
+[PlaceExtension.FunctionalGraph](PlaceExtension/FunctionalGraph.lean) · [PlaceExtension.MaximalGraph](PlaceExtension/MaximalGraph.lean) · [PlaceExtension.ExtensionCriterion](PlaceExtension/ExtensionCriterion.lean) · [PlaceExtension.LocalDomain](PlaceExtension/LocalDomain.lean) · [PlaceExtension.Main](PlaceExtension/Main.lean)
 
 ## Subdirectories
 
@@ -160,5 +193,3 @@ theorem constantsResidueDatumExists_of_ax (hAx : AxLemma₄) : ConstantsResidueD
 | Assembly | 71 | [BoundedElements/Main](BoundedElements/Main.lean) → [Implications/Part07](../Assembly/Implications/Part07.lean) |
 | ClassFieldTheory | 58 | [ConstantExtensionPlaces/ResidueFieldEmbeddings](ConstantExtensionPlaces/ResidueFieldEmbeddings.lean) → [Reciprocity/PrincipalDivisorDegree](../ClassFieldTheory/Reciprocity/PrincipalDivisorDegree.lean) |
 | FieldTheory | 48 | [FundamentalIdentity/Main02](FundamentalIdentity/Main02.lean) → [Derivations/Different](../FieldTheory/Derivations/Different.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

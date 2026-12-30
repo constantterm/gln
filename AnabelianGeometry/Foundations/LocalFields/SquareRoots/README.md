@@ -16,17 +16,61 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Functio
 
 [SquareRoots/Main](Main.lean) → [FunctionalEquation/Part05](../../Assembly/FunctionalEquation/Part05.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L51) at line 51
+## Statement of `aeval_neg_minpoly_eq_zero_of_sq_eq`
 
-~~~lean
-theorem existsIntegralOrder_holds : ExistsIntegralOrder := by
-~~~
+In this directory, [SquareRoots.Conjugate](Conjugate.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NearOne.lean](NearOne.lean#L14) at line 14
+- $\lbrace F : \mathbf{N1} \thinspace \mathbb{Q} \mathbf{N2} [ l ] \thinspace ( \mathbf{N3} \thinspace l ) \rbrace$
 
-~~~lean
-theorem exists_map_eq_sqrt_of_norm_sub_one_le {E : Type} [Field E] [Algebra ℚ_[l] E] (j : E →ₐ[ℚ_[l]] EllAdicAlgClosure l) (d : E)
-~~~
+- $( s : \mathbf{N3} \thinspace l )$
+
+- $( c : F )$
+
+- $( \mathsf{hs} : s^{2} = \mathsf{algebraMap} \thinspace F \thinspace ( \mathbf{N3} \thinspace l ) \thinspace c )$
+
+- $( \mathsf{hn} : s \notin \mathsf{Set} . \mathsf{range} \thinspace ( \mathsf{algebraMap} \thinspace F \thinspace ( \mathbf{N3} \thinspace l ) ) )$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`, $\mathbf{N2}$ denotes `_`, $\mathbf{N3}$ denotes `EllAdicAlgClosure`.
+
+The conclusion is
+
+$$
+\mathsf{aeval} \thinspace ( - s ) \thinspace ( \mathsf{minpoly} \thinspace F \thinspace s ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem aeval_neg_minpoly_eq_zero_of_sq_eq
+    {F : IntermediateField ℚ_[l] (EllAdicAlgClosure l)}
+    (s : EllAdicAlgClosure l)
+    (c : F)
+    (hs : s ^ 2 = algebraMap F (EllAdicAlgClosure l) c)
+    (hn : s ∉ Set.range (algebraMap F (EllAdicAlgClosure l))) :
+    aeval (-s) (minpoly F s) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SquareRootNearOne"]
+    m1["Conjugate"]
+    m2["NearOne"]
+    m3["Continuity"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[DeterminantSquareRoot.SquareRootNearOne](../../GaloisRepresentations/DeterminantSquareRoot/SquareRootNearOne.lean) · [SquareRoots.Conjugate](Conjugate.lean) · [SquareRoots.NearOne](NearOne.lean) · [DeterminantSquareRoot.Continuity](../../GaloisRepresentations/DeterminantSquareRoot/Continuity.lean) · [SquareRoots.Main](Main.lean)
 
 ## Files here
 
@@ -55,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [SquareRoots/Main](Main.lean) → [FunctionalEquation/Part05](../../Assembly/FunctionalEquation/Part05.lean) |
 | GaloisRepresentations | 1 | [SquareRoots/Main](Main.lean) → [GeometricTower/Main](../../GaloisRepresentations/GeometricTower/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Ramanujan/GramIn
 
 [HodgeSign/Main](Main.lean) → [GramIntersectionMatrix/Main](../GramIntersectionMatrix/Main.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L65) at line 65
+## Statement of `exists_denominator`
 
-~~~lean
-theorem sign_adelic [C.IsCarrier] [Countable Γ] [IsAdelic Γ Ω] (ν : Measure Ω) [IsProbabilityMeasure ν] [SMulInvariantMeasure Γ Ω ν]
-~~~
+In this directory, [HodgeSign.StringOfEigenvector](StringOfEigenvector.lean#L135) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProjectiveSpaceLoop.lean](ProjectiveSpaceLoop.lean#L172) at line 172
+- $( \nu : \iota \to \mathbb{Q} )$
 
-~~~lean
-theorem exists_interval (k : Type) [Field k] [IsGround k] (p : ℕ) [CharP k p] [Fact p.Prime] : ∃ x : ℝ, ∀ᶠ y in 𝓝 x, IsNumber k y := by
-~~~
+- $( h : \forall i , 0 \lt \nu \thinspace i )$
+
+The conclusion is
+
+$$
+\exists D : \mathbb{N} , 0 \lt D \land \forall i , \exists N : \mathbb{N} , N = D \cdot \nu \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_denominator
+    (ν : ι → ℚ)
+    (h : ∀ i, 0 < ν i) :
+    ∃ D : ℕ, 0 < D ∧ ∀ i, ∃ N : ℕ, N = D * ν i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PrimitiveEigenvector"]
+    m1["StringOfEigenvector"]
+    m2["ExcessIntersection"]
+    m3["Main"]
+    m4["StringNumbers"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[HodgeSign.PrimitiveEigenvector](PrimitiveEigenvector.lean) · [HodgeSign.StringOfEigenvector](StringOfEigenvector.lean) · [BlowUp.ExcessIntersection](../Cycles/BlowUp/ExcessIntersection.lean) · [Rees.Main](../Cycles/BlowUp/Rees/Main.lean) · [HodgeSign.StringNumbers](StringNumbers.lean)
 
 ## Subdirectories
 
@@ -79,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GramIntersectionMatrix | 1 | [HodgeSign/Main](Main.lean) → [GramIntersectionMatrix/Main](../GramIntersectionMatrix/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

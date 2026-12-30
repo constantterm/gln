@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [FiniteLevelDuality/Main](Main.lean) → [OpenSubgroups/Main](../OpenSubgroups/Main.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L30) at line 30
+## Statement of `mem_koszulSupport`
 
-~~~lean
-theorem automorphism_norm_maps_lattice_to_prime_smul : NormMapsLatticeIntoPrimeMultiple p := lattice_norm_mem_prime_smul (p := p)
-~~~
+In this subtree, [Descent.ChainMap](KoszulComplex/Descent/ChainMap.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Theta/Theta.lean](Theta/Theta.lean#L268) at line 268
+- $( \alpha : \mathsf{Fin} \thinspace t \to \mathbb{N} )$
 
-~~~lean
-theorem th_Theta : CrossedLiftCharacterVanishing p := by
-~~~
+- $( i : \mathsf{Fin} \thinspace t )$
+
+The conclusion is
+
+$$
+i \in \mathsf{koszulSupport} \thinspace t \thinspace \alpha \leftrightarrow \alpha \thinspace i = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_koszulSupport
+    (α : Fin t → ℕ)
+    (i : Fin t) :
+    i ∈ koszulSupport t α ↔ α i = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NormProductElements"]
+    m1["ChainMap"]
+    m2["LinearityAndSigns"]
+    m3["Descent"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Descent.NormProductElements](KoszulComplex/Descent/NormProductElements.lean) · [Descent.ChainMap](KoszulComplex/Descent/ChainMap.lean) · [Descent.LinearityAndSigns](KoszulComplex/Descent/LinearityAndSigns.lean) · [Descent.Descent](KoszulComplex/Descent/Descent.lean)
 
 ## Subdirectories
 
@@ -66,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | WeightMultiplicities | 4 | [FiniteLevelDuality/Statement](Statement.lean) → [WeightMultiplicities/Statement](../WeightMultiplicities/Statement.lean) |
 | OpenSubgroups | 2 | [FiniteLevelDuality/Main](Main.lean) → [OpenSubgroups/Main](../OpenSubgroups/Main.lean) |
 | UniformWeights | 2 | [FiniteLevelDuality/Main](Main.lean) → [NormMap/Main](../UniformWeights/NormMap/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

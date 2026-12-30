@@ -16,17 +16,48 @@ One exit from this directory is [Part01](Part01.lean), imported by [MetabelianUn
 
 [Open/Part01](Part01.lean) → [GenericForms/FinitelyManyClasses](../../MetabelianUnipotent/GenericForms/FinitelyManyClasses.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L25) at line 25
+## Statement of `openTargetMapsGeometric_and_centralizer`
 
-~~~lean
-theorem openTargetMapsGeometric_and_centralizer : OpenTargetMapsGeometric ∧ OpenCurveCentralizerGeometric ∧ NPa := ⟨((geometric_statements_implications normalized_graph_source_group_holds conjugation_gr…
-~~~
+In this directory, [Open.Part01](Part01.lean#L25) gives the following theorem. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L34) at line 34
+Here $\mathbf{N1}$ denotes `OpenTargetMapsGeometric`, $\mathbf{N2}$ denotes `OpenCurveCentralizerGeometric`.
 
-~~~lean
-theorem anySourceSurjectionGeometric_and_examples : (AnySourceSurjectionGeometric ∧ OpenTargetSurjectionExamples) ∧ InvariantMapGeometricOverBase ∧ OpenTargetSubPadicExample := ⟨⟨anySourceSurjectionGeom…
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \land \mathbf{N2} \land \mathsf{NPa}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem openTargetMapsGeometric_and_centralizer :
+    OpenTargetMapsGeometric ∧ OpenCurveCentralizerGeometric ∧ NPa
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Unit"]
+    m1["Part01"]
+    m2["Averaging"]
+    m3["CharacterExponential"]
+    m4["FinitelyManyClasses"]
+    m5["InnerElements"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Assembly.Unit](../Unit.lean) · [Open.Part01](Part01.lean) · [DiscBounds.Averaging](../../DiscBounds/Averaging.lean) · [DiscBounds.CharacterExponential](../../DiscBounds/CharacterExponential.lean) · [GenericForms.FinitelyManyClasses](../../MetabelianUnipotent/GenericForms/FinitelyManyClasses.lean) · [Assembly.InnerElements](../InnerElements.lean)
 
 ## Files here
 
@@ -57,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MetabelianUnipotent | 2 | [Open/Part01](Part01.lean) → [GenericForms/FinitelyManyClasses](../../MetabelianUnipotent/GenericForms/FinitelyManyClasses.lean) |
 | Curves | 1 | [Open/Part02](Part02.lean) → [Part03/Part20](../../../Curves/Part01/Part03/Part20.lean) |
 | InnerElements.lean | 1 | [Open/Part01](Part01.lean) → [Assembly/InnerElements](../InnerElements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

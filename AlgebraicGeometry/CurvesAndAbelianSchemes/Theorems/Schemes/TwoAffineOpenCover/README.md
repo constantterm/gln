@@ -16,17 +16,49 @@ One exit from this directory is [SectionsFlat](SectionsFlat.lean), imported by [
 
 [TwoAffineOpenCover/SectionsFlat](SectionsFlat.lean) → [CohomologyBaseChange/FlatCochains](../CohomologyBaseChange/FlatCochains.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SectionsFlat.lean](SectionsFlat.lean#L35) at line 35
+## Statement of `ofΓ_toΓ`
 
-~~~lean
-theorem AlgebraicGeometry.Scheme.TwoAffineOpenCover.flat_sections_of_flat
-~~~
+In this directory, [TwoAffineOpenCover.InvertibleIsoOfSections](InvertibleIsoOfSections.lean#L870) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GlobalSectionsH0.lean](GlobalSectionsH0.lean#L137) at line 137
+- $( s : \Gamma R \thinspace U \thinspace \mathsf{hU} \thinspace L )$
 
-~~~lean
-theorem AlgebraicGeometry.Scheme.TwoAffineOpenCover.exists_linearEquiv_sectionsOf_H0
-~~~
+The conclusion is
+
+$$
+\mathsf{of} \Gamma \thinspace U \thinspace \mathsf{hU} \thinspace L \thinspace ( \mathsf{to} \Gamma \thinspace U \thinspace \mathsf{hU} \thinspace L \thinspace s ) = s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ofΓ_toΓ
+    (s : ΓR U hU L) :
+    ofΓ U hU L (toΓ U hU L s) = s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OverlapSections<br/>BaseChange"]
+    m1["InvertibleIsoOfSections"]
+    m2["Functor"]
+    m3["OpenCommand"]
+    m4["Representability<br/>ReducedBase"]
+    m5["PicardZeroSmooth"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TwoAffineOpenCover.OverlapSectionsBaseChange](OverlapSectionsBaseChange.lean) · [TwoAffineOpenCover.InvertibleIsoOfSections](InvertibleIsoOfSections.lean) · [RelativePicard.Functor](../../../Definitions/RelativePicard/Functor.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [RelativePicard.RepresentabilityReducedBase](../../Curves/RelativePicard/RepresentabilityReducedBase.lean) · [RelativePicard.PicardZeroSmooth](../../Curves/RelativePicard/PicardZeroSmooth.lean)
 
 ## Files here
 
@@ -77,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InvertibleIdealSheaves | 2 | [TwoAffineOpenCover/CohomologyOfIso](CohomologyOfIso.lean) → [InvertibleIdealSheaves/EulerCharacteristicTwist](../InvertibleIdealSheaves/EulerCharacteristicTwist.lean) |
 | CohomologyBaseChange | 1 | [TwoAffineOpenCover/SectionsFlat](SectionsFlat.lean) → [CohomologyBaseChange/FlatCochains](../CohomologyBaseChange/FlatCochains.lean) |
 | Proofs | 1 | [TwoAffineOpenCover/StructureSheafBaseChange](StructureSheafBaseChange.lean) → [Schemes/TwoAffineCoverBaseChange](../../../Proofs/Schemes/TwoAffineCoverBaseChange.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

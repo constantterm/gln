@@ -16,17 +16,56 @@ One exit from this directory is [Completeness](Completeness.lean), imported by [
 
 [CompleteLocalRings/Completeness](Completeness.lean) → [MainConjecture/Integers](../../../AllFields/EveryField/MainConjecture/Integers.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Completeness.lean](Completeness.lean#L225) at line 225
+## Statement of `exists_lim`
 
-~~~lean
-theorem chevalley_closed (f : R →+* S) {ι : Type*} (J : ι → Ideal S) (hd : Directed (· ≥ ·) J)
-~~~
+In this directory, [CompleteLocalRings.CohenCoefficientRings](CohenCoefficientRings.lean#L75) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L5) at line 5
+- $\lbrace I : \mathsf{Ideal} \thinspace R \rbrace$
 
-~~~lean
-class IsCNL (R : Type) [CommRing R] : Prop where
-~~~
+- $[ \mathsf{IsAdicComplete} \thinspace I \thinspace R ]$
+
+- $( x : \mathbb{N} \to R )$
+
+- $( h : \forall n , x \thinspace n - x \thinspace ( n + 1 ) \in I^{n} )$
+
+The conclusion is
+
+$$
+\exists y , \forall n , y - x \thinspace n \in I^{n}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_lim
+    {I : Ideal R}
+    [IsAdicComplete I R]
+    (x : ℕ → R)
+    (h : ∀ n, x n - x (n + 1) ∈ I ^ n) :
+    ∃ y, ∀ n, y - x n ∈ I ^ n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["CohenCoefficientRings"]
+    m2["CohenRing"]
+    m3["Basic"]
+    m4["CotangentDerivation"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[CompleteLocalRings.Defs](Defs.lean) · [CompleteLocalRings.CohenCoefficientRings](CohenCoefficientRings.lean) · [Stalk.CohenRing](../../../AllFields/RigidSpaces/Stalk/CohenRing.lean) · [TangentVectors.Basic](../../../AllFieldsProofs/RigidSpaces/TangentVectors/Basic.lean) · [JacobianCriterion.CotangentDerivation](../../../AllFieldsProofs/GaloisPoints/JacobianCriterion/CotangentDerivation.lean)
 
 ## Files here
 
@@ -64,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FittingIdeals | 15 | [CompleteLocalRings/Defs](Defs.lean) → [HeckeFamily/Defs](../../FittingIdeals/HeckeFamily/Defs.lean) |
 | LinearMethod | 13 | [CompleteLocalRings/Completeness](Completeness.lean) → [BoundaryRing/Overconvergence](../../LinearMethod/BoundaryRing/Overconvergence.lean) |
 | GaloisFields | 12 | [CompleteLocalRings/Completeness](Completeness.lean) → [PowerSeriesNormality/HypersurfaceReducedness](../../../GaloisFields/Algebra/PowerSeriesNormality/HypersurfaceReducedness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

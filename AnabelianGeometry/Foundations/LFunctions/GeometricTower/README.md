@@ -16,17 +16,45 @@ One exit from this directory is [FrobeniusElement](FrobeniusElement.lean), impor
 
 [GeometricTower/FrobeniusElement](FrobeniusElement.lean) → [Reciprocity/PrincipalDivisorDegree](../../ClassFieldTheory/Reciprocity/PrincipalDivisorDegree.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FrobeniusElement.lean](FrobeniusElement.lean#L25) at line 25
+## Statement of `unit_iff`
 
-~~~lean
-theorem frobenius_element_exists : PadicSections.G.FrobeniusElementExistence₂.Stmt := by
-~~~
+In this directory, [GeometricTower.IntegerRing](IntegerRing.lean#L79) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InfinitelyManyPlaces.lean](InfinitelyManyPlaces.lean#L70) at line 70
+- $( o : \mathsf{OO} )$
 
-~~~lean
-theorem infinitelyManyPlaces_holds : InfinitelyManyPlaces₂ := by
-~~~
+The conclusion is
+
+$$
+\mathsf{IsUnit} \thinspace o \leftrightarrow \mathsf{NN} \thinspace ( o : E ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unit_iff
+    (o : OO) :
+    IsUnit o ↔ NN (o : E) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["IntegerRing"]
+    m2["IntegerEmbedding"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[GeometricTower.Defs](Defs.lean) · [GeometricTower.IntegerRing](IntegerRing.lean) · [StableLattice.IntegerEmbedding](../../Lattices/StableLattice/IntegerEmbedding.lean) · [SquareRoots.Main](../../LocalFields/SquareRoots/Main.lean)
 
 ## Files here
 
@@ -85,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClassFieldTheory | 8 | [GeometricTower/FrobeniusElement](FrobeniusElement.lean) → [Reciprocity/PrincipalDivisorDegree](../../ClassFieldTheory/Reciprocity/PrincipalDivisorDegree.lean) |
 | Valuations | 3 | [GeometricTower/InfinitelyManyPlaces](InfinitelyManyPlaces.lean) → [FunctionFieldPlaces/InfinitelyManyPlaces](../../Valuations/FunctionFieldPlaces/InfinitelyManyPlaces.lean) |
 | EtaleCohomology | 2 | [GeometricTower/TwoByTwoEigenvalues](TwoByTwoEigenvalues.lean) → [TraceMeans/Part04](../../EtaleCohomology/TraceMeans/Part04.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

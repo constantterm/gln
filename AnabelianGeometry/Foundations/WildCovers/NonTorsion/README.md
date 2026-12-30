@@ -16,17 +16,47 @@ One exit from this directory is [GeometricStages](GeometricStages.lean), importe
 
 [NonTorsion/GeometricStages](GeometricStages.lean) → [LaurentExpansion/Main](../LaurentExpansion/Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GeometricStages.lean](GeometricStages.lean#L18) at line 18
+## Statement of `mem_comap_padicComplexInt_iff₂`
 
-~~~lean
-def IsExpansionWithPoleBound {K' FY : Type u} [Field K'] [Field FY] [Algebra K' FY] {q : ℕ} [Fact q.Prime]
-~~~
+In this directory, [NonTorsion.PadicIntegerPullback](PadicIntegerPullback.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DivisorExistence.lean](DivisorExistence.lean#L12) at line 12
+- $( x : K^{\prime} )$
 
-~~~lean
-def PrincipalDivisorExists : Prop :=
-~~~
+Here $\mathbf{N1}$ denotes `PadicComplexInt`.
+
+The conclusion is
+
+$$
+x \in ( \mathbf{N1} \thinspace q ) . \mathsf{comap} \thinspace \iota \leftrightarrow \mathsf{Valued} . v \thinspace ( \iota \thinspace x ) \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_comap_padicComplexInt_iff₂
+    (x : K') :
+    x ∈ (PadicComplexInt q).comap ι ↔ Valued.v (ι x) ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HolomorphicForm"]
+    m1["PadicIntegerPullback"]
+    m2["RankOneStatements"]
+    m3["UnitConditionGeometric"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[NonTorsion.HolomorphicForm](HolomorphicForm.lean) · [NonTorsion.PadicIntegerPullback](PadicIntegerPullback.lean) · [GoodReduction.RankOneStatements](../../CurvesGoodReduction/GoodReduction/RankOneStatements.lean) · [Chart.UnitConditionGeometric](../Chart/UnitConditionGeometric.lean)
 
 ## Files here
 
@@ -70,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 1 | [NonTorsion/RiemannRochForms](RiemannRochForms.lean) → [RiemannRoch/SerreDualityStatement](../../Curves/Curves/RiemannRoch/SerreDualityStatement.lean) |
 | CurvesGoodReduction | 1 | [NonTorsion/DivisorExistence](DivisorExistence.lean) → [FunctionFields/DivisorOfFunction](../../CurvesGoodReduction/FunctionFields/DivisorOfFunction.lean) |
 | LaurentExpansion | 1 | [NonTorsion/GeometricStages](GeometricStages.lean) → [LaurentExpansion/Main](../LaurentExpansion/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

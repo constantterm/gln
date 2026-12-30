@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [AlmostInvariantOrder/Main](Main.lean) → [LeafConnection/CoordinatesAndNorms](../CoordinatesAndNorms.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `projection_of_isNormProperties_atEveryPrime`
 
-~~~lean
-theorem almostInvariantLowLevelBound_of_norm_properties_atEveryPrime (hT : ConstantIndependentOfOpenSubgroupAtEveryPrime p) (hI : IsNormProperties p) (_hD : IndependenceStatement p) (hP : FractionFieldN…
-~~~
+In this directory, [AlmostInvariantOrder.Projection](Projection.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L10) at line 10
+- $( \mathsf{hI} : \mathbf{N1} \thinspace p )$
 
-~~~lean
-def LogarithmicDerivativeProjectionBoundAtEveryPrime : Prop := 2 ≤ p → ∀ (g m : ℕ) (G : GaussField₂ p g) (B : LatticeWithFormBasis G m) (Y : Gal G B.H0) (H : Subgroup Y.Γ) (C0 : ℝ),
-~~~
+- $( \mathsf{hP} : \mathbf{N2} )$
+
+Here $\mathbf{N1}$ denotes `IsNormProperties`, $\mathbf{N2}$ denotes `FractionFieldNormCompletion`, $\mathbf{N3}$ denotes `LogarithmicDerivativeProjectionBoundAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N3} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem projection_of_isNormProperties_atEveryPrime
+    (hI : IsNormProperties p)
+    (hP : FractionFieldNormCompletion) :
+    LogarithmicDerivativeProjectionBoundAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>LeafConnection.AlmostInvariantOrder.Projection"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>LeafConnection.AlmostInvariantOrder.Projection"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[AlmostInvariantOrder.Statement](Statement.lean) · [AlmostInvariantOrder.Projection](Projection.lean) · [AlmostInvariantOrder.Projection](../../../../AbsoluteGrothendieckConjecture/LeafConnection/AlmostInvariantOrder/Projection.lean) · [AlmostInvariantOrder.Main](Main.lean)
 
 ## Files here
 
@@ -55,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | CoordinatesAndNorms.lean | 1 | [AlmostInvariantOrder/Main](Main.lean) → [LeafConnection/CoordinatesAndNorms](../CoordinatesAndNorms.lean) |
 | GridBound | 1 | [AlmostInvariantOrder/Statement](Statement.lean) → [GridBound/Main](../GridBound/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

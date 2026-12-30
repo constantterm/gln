@@ -16,17 +16,49 @@ One exit from this directory is [Basic](Basic.lean), imported by [CharacterSpace
 
 [Level/Basic](Basic.lean) → [Ends/ModulesToSheet](../Ends/ModulesToSheet.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L14) at line 14
+## Statement of `on_tors`
 
-~~~lean
-theorem Raises.lowers {Th : Theory E O} (h : Th.Raises S T) (PS : Th.UpTo S) (PT : Th.UpTo T) (le : S ≤ T)
-~~~
+In this directory, [Level.Raising](Raising.lean#L73) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L155) at line 155
+- $( h : \mathsf{Th} . \mathsf{IsPointOfSheet} \thinspace y )$
 
-~~~lean
-theorem on_of_T (reg : S.IsRegularPt 𝔰) (h : Th.T z = ⊥) : Th.IsPointOfSheet z := by
-~~~
+The conclusion is
+
+$$
+\forall t , \mathsf{IsOfFinOrder} \thinspace t \to y . \mathsf{chr} \thinspace t = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem on_tors
+    (h : Th.IsPointOfSheet y) :
+    ∀ t, IsOfFinOrder t → y.chr t = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Points"]
+    m1["Raising"]
+    m2["UnramifiedCharacters"]
+    m3["Smooth"]
+    m4["Main"]
+    m5["Point"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Level.Points](Points.lean) · [Level.Raising](Raising.lean) · [Level.UnramifiedCharacters](UnramifiedCharacters.lean) · [CharacterSpaces.Smooth](../Smooth.lean) · [Level.Main](Main.lean) · [LevelRaising.Point](../../EisensteinDivisor/Continuation/LevelRaising/Point.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EisensteinDivisor | 3 | [Level/Raising](Raising.lean) → [LevelRaising/Point](../../EisensteinDivisor/Continuation/LevelRaising/Point.lean) |
 | BaseChange | 1 | [Level/Main](Main.lean) → [Towers/LevelGeneral](../../BaseChange/Towers/LevelGeneral.lean) |
 | Ends | 1 | [Level/Basic](Basic.lean) → [Ends/ModulesToSheet](../Ends/ModulesToSheet.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

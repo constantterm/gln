@@ -16,17 +16,50 @@ One exit from this directory is [Proportions](Proportions.lean), imported by [He
 
 [Basic/Proportions](Proportions.lean) → [CompleteSystems/Basic](../../Heights/CompleteSystems/Basic.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Proportions.lean](Proportions.lean#L266) at line 266
+## Statement of `exists_bound`
 
-~~~lean
-protected theorem inf (h' : 𝓢.Has 𝒰 N Y m' k') : 𝓢.Has 𝒰 N (J ⊓ Y) (m ⊔ m') (max k k') := (h.of_le e inf_le_left).max e (h'.of_le e inf_le_right)
-~~~
+In this directory, [Basic.Dimension](Dimension.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Multiplication.lean](Multiplication.lean#L175) at line 175
+- $( m : \mathsf{Level} )$
 
-~~~lean
-theorem Sized.dim_times (n : 𝓢.Sized 𝒰 κ N) (l : Y ≤ N.lat) (m k) : 𝓢.dim 𝒰 κ (N.times E) (Y ⊓ fun i => lat (E i)) m k = 𝓢.dim 𝒰 κ N Y m k := by
-~~~
+- $( k : \mathbb{R} )$
+
+The conclusion is
+
+$$
+\exists s \gt ( 0 : \mathbb{R} ) , m \le s \land k \le s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_bound
+    (m : Level)
+    (k : ℝ) :
+    ∃ s > (0 : ℝ), m ≤ s ∧ k ≤ s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Length"]
+    m1["Dimension"]
+    m2["Multiplication"]
+    m3["ConstantExponents"]
+    m4["SeparatingLattice"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Basic.Length](Length.lean) · [Basic.Dimension](Dimension.lean) · [Basic.Multiplication](Multiplication.lean) · [Basic.ConstantExponents](ConstantExponents.lean) · [Basic.SeparatingLattice](SeparatingLattice.lean)
 
 ## Files here
 
@@ -66,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Basic.lean | 2 | [Basic/ConstantExponents](ConstantExponents.lean) → [MainComponent/Basic](../Basic.lean) |
 | Heights | 2 | [Basic/Proportions](Proportions.lean) → [CompleteSystems/Basic](../../Heights/CompleteSystems/Basic.lean) |
 | Lines | 2 | [Basic/TensorFactor](TensorFactor.lean) → [Lines/SliceStep](../Lines/SliceStep.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

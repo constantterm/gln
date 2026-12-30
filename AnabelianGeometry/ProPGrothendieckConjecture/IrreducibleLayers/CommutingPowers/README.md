@@ -16,17 +16,71 @@ One exit from this directory is [WeightsPermuted](WeightsPermuted.lean), importe
 
 [CommutingPowers/WeightsPermuted](WeightsPermuted.lean) → [Part03/Main](../../Curves/Part03/Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WeightsPermuted.lean](WeightsPermuted.lean#L69) at line 69
+## Statement of `exists_mem_center_of_normal_ne_bot`
 
-~~~lean
-theorem projectivePGroupCommutingPowers_holds : ProjectivePGroupCommutingPowers := by
-~~~
+In this directory, [CommutingPowers.WeightsPermuted](WeightsPermuted.lean#L6) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrattiniOpen.lean](FrattiniOpen.lean#L21) at line 21
+- $\lbrace p : \mathbb{N} \rbrace$
 
-~~~lean
-theorem oneLayerCriterionIff_of (t2 : T2) (r3 : R3) (vb : SmallLayersNoCommutingPowers) (vg : CofinalIrreducibilityCriterion) (hif : IrreducibleLayersCriterion) : OneLayerCriterionIff := by
-~~~
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+- $\lbrace G : \mathsf{Type} \rbrace$
+
+- $[ \mathsf{Group} \thinspace G ]$
+
+- $[ \mathsf{Finite} \thinspace G ]$
+
+- $( h : \mathsf{IsPGroup} \thinspace p \thinspace G )$
+
+- $( D : \mathsf{Subgroup} \thinspace G )$
+
+- $[ D . \mathsf{Normal} ]$
+
+- $( d : D \ne \bot )$
+
+The conclusion is
+
+$$
+\exists c \in D , c \ne 1 \land c \in \mathsf{Subgroup} . \mathsf{center} \thinspace G
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_center_of_normal_ne_bot
+    {p : ℕ}
+    [Fact p.Prime]
+    {G : Type}
+    [Group G]
+    [Finite G]
+    (h : IsPGroup p G)
+    (D : Subgroup G)
+    [D.Normal]
+    (d : D ≠ ⊥) :
+    ∃ c ∈ D, c ≠ 1 ∧ c ∈ Subgroup.center G
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CommutingPowers<br/>Statements"]
+    m1["WeightsPermuted"]
+    m2["Main"]
+    m3["SeparationJordan"]
+    m4["Part08"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[IrreducibleLayers.CommutingPowersStatements](../CommutingPowersStatements.lean) · [CommutingPowers.WeightsPermuted](WeightsPermuted.lean) · [Part03.Main](../../Curves/Part03/Main.lean) · [Prym.SeparationJordan](../../../ReciprocityLaw/Prym/SeparationJordan.lean) · [Lemmas.Part08](../../LemmasTwo/Part20/Lemmas/Part08.lean)
 
 ## Files here
 
@@ -66,5 +120,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 4 | [CommutingPowers/SurjectiveRationalPart](SurjectiveRationalPart.lean) → [Part03/Main](../../Curves/Part03/Main.lean) |
 | InertiaAction | 3 | [CommutingPowers/FrattiniOpen](FrattiniOpen.lean) → [Irreducibility/Part04](../InertiaAction/Irreducibility/Part04.lean) |
 | ReciprocityLaw | 2 | [CommutingPowers/SurjectiveRationalPart](SurjectiveRationalPart.lean) → [Prym/SeparationTorus](../../../ReciprocityLaw/Prym/SeparationTorus.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

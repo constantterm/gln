@@ -16,17 +16,55 @@ One exit from this directory is [Part07](Part07.lean), imported by [Eigenforms/N
 
 [Lemmas/Part07](Part07.lean) → [Nodes/Library](../../../../ProPReciprocityLaw/Eigenforms/Nodes/Library.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part07.lean](Part07.lean#L77) at line 77
+## Statement of `exists_edge_at_vertex₃`
 
-~~~lean
-theorem gc_of : GraphOfClosedGroup := gc_holds
-~~~
+In this directory, [Lemmas.Part29](Part29.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part31.lean](Part31.lean#L42) at line 42
+- $( \mathsf{hC} : G . \mathsf{Conn} \thinspace p )$
 
-~~~lean
-theorem ne_of (uv : IR.UV) (fn : VirtuallySolubleAction.FiniteOrbitOfAllLayers) (ls : MembersOnDeepLayers) (la : LA) (k4 : K4) (nf : CurveAtEachPlace.NoFiniteOrbit) : CurveAtEachPlace.NoEdge₂ := by
-~~~
+- $( \mathsf{k0} : 0 \lt k )$
+
+- $( v )$
+
+The conclusion is
+
+$$
+\exists e , v = G . \mathsf{vt} \thinspace e \lor v = G . \mathsf{vo} \thinspace e
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_edge_at_vertex₃
+    (hC : G.Conn p)
+    (k0 : 0 < k)
+    (v) :
+    ∃ e, v = G.vt e ∨ v = G.vo e
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CocyclesWithGivenValues"]
+    m1["Part29"]
+    m2["Part01"]
+    m3["VertexCochainGluing"]
+    m4["Part30"]
+    m5["MayerVietoris"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Cohomology.CocyclesWithGivenValues](../../../IrreducibleLayers/SurfaceGroupCase/Cohomology/CocyclesWithGivenValues.lean) · [Lemmas.Part29](Part29.lean) · [Reduction.Part01](../Reduction/Part01.lean) · [FiniteOrbits.VertexCochainGluing](../../../InfiniteGeometricImage/FiniteOrbits/VertexCochainGluing.lean) · [Lemmas.Part30](Part30.lean) · [Graph.MayerVietoris](../../../../ProPReciprocityLaw/Eigenforms/Nodes/Graph/MayerVietoris.lean)
 
 ## Files here
 
@@ -92,5 +130,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Part23 | 3 | [Lemmas/Part05](Part05.lean) → [Lemmas/Part06](../../Part23/Lemmas/Part06.lean) |
 | Monodromy | 1 | [Lemmas/Part31](Part31.lean) → [LemmasPart03/Part07](../../../Monodromy/LemmasPart03/Part07.lean) |
 | Part02 | 1 | [Lemmas/Part01](Part01.lean) → [Part02/Assembly](../Part02/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

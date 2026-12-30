@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [NonsplitLocalThe
 
 [FieldIsomorphisms/Main](Main.lean) → [Descent/OpenStabilisers](../../NonsplitLocalTheorem/Descent/OpenStabilisers.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L65) at line 65
+## Statement of `exists_place_mem_iff_of_semilinear`
 
-~~~lean
-theorem field_iso_induces_group_iso (h : ProPCurveIsomorphisms.In p) : Fun_Cut p := by
-~~~
+In this directory, [FieldIsomorphisms.ClosureConjugation](ClosureConjugation.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClosureConjugation.lean](ClosureConjugation.lean#L68) at line 68
+- $( h : \mathsf{Semi} \thinspace p \thinspace \sigma \thinspace \psi )$
 
-~~~lean
-theorem exists_continuous_hom_of_closureEquiv (hs : Semi p σ ψ)
-~~~
+- $( V : \mathsf{Place} \thinspace ( \mathsf{Qb} \thinspace p ) \thinspace M )$
+
+The conclusion is
+
+$$
+\exists W : \mathsf{Place} \thinspace ( \mathsf{Qb} \thinspace p ) \thinspace M^{\prime} , \forall z : M , z \in V . 1 \leftrightarrow \psi \thinspace z \in W . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_place_mem_iff_of_semilinear
+    (h : Semi p σ ψ)
+    (V : Place (Qb p) M) :
+    ∃ W : Place (Qb p) M', ∀ z : M, z ∈ V.1 ↔ ψ z ∈ W.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DecompositionImage"]
+    m1["ClosureConjugation"]
+    m2["IsomorphismExtension"]
+    m3["Main"]
+    m4["IsomorphismLiftLemmas"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[PlaceStabilisers.DecompositionImage](../PlaceStabilisers/DecompositionImage.lean) · [FieldIsomorphisms.ClosureConjugation](ClosureConjugation.lean) · [Assembly.IsomorphismExtension](../Assembly/IsomorphismExtension.lean) · [FieldIsomorphisms.Main](Main.lean) · [Assembly.IsomorphismLiftLemmas](../../CurveGroupIsomorphisms/Assembly/IsomorphismLiftLemmas.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Deductions.lean | 1 | [FieldIsomorphisms/Main](Main.lean) → [ProPIsomorphisms/Deductions](../Deductions.lean) |
 | NodalCurves | 1 | [FieldIsomorphisms/Main](Main.lean) → [TowerIsomorphisms/AlgebraicClosureIsomorphisms](../../NodalCurves/TowerIsomorphisms/AlgebraicClosureIsomorphisms.lean) |
 | NonsplitLocalTheorem | 1 | [FieldIsomorphisms/Main](Main.lean) → [Descent/OpenStabilisers](../../NonsplitLocalTheorem/Descent/OpenStabilisers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

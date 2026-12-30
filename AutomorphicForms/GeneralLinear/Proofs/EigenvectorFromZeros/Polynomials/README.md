@@ -16,17 +16,58 @@ One exit from this directory is [ElementarySymmetricPoint](ElementarySymmetricPo
 
 [Polynomials/ElementarySymmetricPoint](ElementarySymmetricPoint.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ElementarySymmetricPoint.lean](ElementarySymmetricPoint.lean#L70) at line 70
+## Statement of `exists_comp`
 
-~~~lean
-theorem main : GeneralLinearForms.EigenvectorFromZeros.St_pi2 := by
-~~~
+In this directory, [Polynomials.WeightedHomogeneousComponents](WeightedHomogeneousComponents.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PartialFractions.lean](PartialFractions.lean#L27) at line 27
+- $\lbrace \kappa : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem main : PartialFractionExpansions := by
-~~~
+- $( w : \kappa \to \mathbb{N} )$
+
+- $( P : \mathsf{MvPolynomial} \thinspace \kappa \thinspace \mathbb{C} )$
+
+- $( \mathsf{hP} : P \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `weightedHomogeneousComponent`.
+
+The conclusion is
+
+$$
+\exists d , \mathbf{N1} \thinspace w \thinspace d \thinspace P \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_comp
+    {κ : Type}
+    (w : κ → ℕ)
+    (P : MvPolynomial κ ℂ)
+    (hP : P ≠ 0) :
+    ∃ d, weightedHomogeneousComponent w d P ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HeckePolynomials"]
+    m1["WeightedHomogeneous<br/>Components"]
+    m2["ElementarySymmetricPoint"]
+    m3["PrimesDividing<br/>PolynomialValues"]
+    m4["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[EigenvectorFromZeros.HeckePolynomials](../../../EigenvectorFromZeros/HeckePolynomials.lean) · [Polynomials.WeightedHomogeneousComponents](WeightedHomogeneousComponents.lean) · [Polynomials.ElementarySymmetricPoint](ElementarySymmetricPoint.lean) · [Approximation.PrimesDividingPolynomialValues](../Approximation/PrimesDividingPolynomialValues.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -57,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 4 | [Polynomials/ElementarySymmetricPoint](ElementarySymmetricPoint.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

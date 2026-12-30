@@ -16,17 +16,48 @@ One exit from this directory is [Factorisation](Factorisation.lean), imported by
 
 [LocalSections/Factorisation](Factorisation.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Factorisation.lean](Factorisation.lean#L68) at line 68
+## Statement of `uni_dec`
 
-~~~lean
-theorem main : AdelicAnalysis.St_psi → AdelicAnalysis.St_avg → MirabolicExpansion.St_co1 → AdelicAnalysis.St_bas → AdelicAnalysis.AllIdeleLogNormProperties → EisensteinSums.BigCellFactorsUnique → Eisens…
-~~~
+In this directory, [LocalSections.BlockDecomposition](BlockDecomposition.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalConstancy.lean](LocalConstancy.lean#L56) at line 56
+- $( y : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace ( i + 1 ) ) \thinspace R )$
 
-~~~lean
-theorem main : EisensteinSums.BigCellFactorsUnique → AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → LocalSectionHasLevel := by
-~~~
+- $( \mathsf{hy} : \mathsf{Uni} \thinspace y )$
+
+The conclusion is
+
+$$
+\exists ( u : \mathsf{Blk} \thinspace ( i + 1 ) \thinspace i \to R ) \thinspace ( y_{1} : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace i ) \thinspace R ) , \mathsf{Uni} \thinspace y_{1} \land y = \mathsf{uni} \thinspace u \cdot \mathsf{bl} \thinspace y_{1} \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem uni_dec
+    (y : GL (Fin (i + 1)) R)
+    (hy : Uni y) :
+    ∃ (u : Blk (i + 1) i → R) (y₁ : GL (Fin i) R), Uni y₁ ∧ y = uni u * bl y₁ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BlockMatrixRules"]
+    m1["BlockDecomposition"]
+    m2["CellDecomposition"]
+    m3["Induced"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[BigCell.BlockMatrixRules](../BigCell/BlockMatrixRules.lean) · [LocalSections.BlockDecomposition](BlockDecomposition.lean) · [InducedModel.CellDecomposition](../InducedModel/CellDecomposition.lean) · [LocalSections.Induced](Induced.lean)
 
 ## Files here
 
@@ -62,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryPlace | 2 | [LocalSections/Factorisation](Factorisation.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | InducedSections | 1 | [LocalSections/Induced](Induced.lean) → [InducedSections/UnipotentSubgroup](../InducedSections/UnipotentSubgroup.lean) |
 | InductionStep | 1 | [LocalSections/FactorSplitting](FactorSplitting.lean) → [InductionStep/GlobalLemmas](../InductionStep/GlobalLemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

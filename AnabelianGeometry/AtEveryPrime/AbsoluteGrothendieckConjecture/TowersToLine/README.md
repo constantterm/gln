@@ -16,17 +16,60 @@ One exit from this directory is [Main](Main.lean), imported by [WeakMarkings/Cro
 
 [TowersToLine/Main](Main.lean) → [CrossedProducts/Notation](../WeakMarkings/CrossedProducts/Notation.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L59) at line 59
+## Statement of `cap_map_eq_one_of_mem_cyc_conj_atEveryPrime`
 
-~~~lean
-theorem picardReductionImplication_holds₃_atEveryPrime : TowerFormsPoints.GenusZeroSplitTheoremOfTowersAtEveryPrime p := fun h hC h83 h91 h92 hR => hR (cuspSectionTheoremReduction_holds_atEveryPrime p h…
-~~~
+In this subtree, [CuspClasses.CappedDerivation](CuspClasses/CappedDerivation.lean#L63) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L16) at line 16
+- $( \mathsf{hc} : \mathbf{N1} \thinspace A \thinspace A^{\prime} \thinspace U \thinspace \mathsf{y0} \thinspace \pi )$
 
-~~~lean
-structure InAtEveryPrime : Prop where
-~~~
+- $\lbrace f \thinspace d : X . F \rbrace$
+
+- $( \mathsf{hf} : f \in U )$
+
+- $( \mathsf{hd} : d \in \mathsf{Cyc} \thinspace ( f \cdot \mathsf{y0} \cdot f^{-1} ) )$
+
+Here $\mathbf{N1}$ denotes `CapAtEveryPrime`.
+
+The conclusion is
+
+$$
+d \in U \land \pi \thinspace d = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cap_map_eq_one_of_mem_cyc_conj_atEveryPrime
+    (hc : CapAtEveryPrime A A' U y0 π)
+    {f d : X.F}
+    (hf : f ∈ U)
+    (hd : d ∈ Cyc (f * y0 * f⁻¹)) :
+    d ∈ U ∧ π d = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["CappedDerivation"]
+    m2["AdditiveFunctionForm"]
+    m3["CappedGroupPreimage"]
+    m4["CuspClass"]
+    m5["FullLatticeStep"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TowersToLine.Statement](Statement.lean) · [CuspClasses.CappedDerivation](CuspClasses/CappedDerivation.lean) · [CuspGroups.AdditiveFunctionForm](CuspGroups/AdditiveFunctionForm.lean) · [CuspGroups.CappedGroupPreimage](CuspGroups/CappedGroupPreimage.lean) · [CuspClasses.CuspClass](CuspClasses/CuspClass.lean) · [CuspClasses.FullLatticeStep](../TowerBranchPoint/CuspClasses/FullLatticeStep.lean)
 
 ## Subdirectories
 
@@ -72,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProPIsomorphisms | 3 | [TowersToLine/Main](Main.lean) → [OneCusp/Main](../ProPIsomorphisms/OneCusp/Main.lean) |
 | AnyGenus | 2 | [TowersToLine/Defs](Defs.lean) → [AnyGenus/Statements](../AnyGenus/Statements.lean) |
 | SmoothCurveNoNode | 2 | [TowersToLine/Main](Main.lean) → [TowerForms/Part02](../SmoothCurveNoNode/TowerForms/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

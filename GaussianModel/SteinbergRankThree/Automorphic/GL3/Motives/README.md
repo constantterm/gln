@@ -16,17 +16,53 @@ One exit from this directory is [InducedCharacters](InducedCharacters.lean), imp
 
 [Motives/InducedCharacters](InducedCharacters.lean) → [Correspondence/WeilSubgroupLabels](../../../../FormsAsCovers/Correspondence/WeilSubgroupLabels.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [InducedCharacters.lean](InducedCharacters.lean#L73) at line 73
+## Statement of `exists_flag_incl`
 
-~~~lean
-theorem exists_hecke_rat (𝒢 : SlidingFunctions.Consequences.Lift Y) (pos : ∀ p : ℕ, p.Prime → Y.pos (𝒢.frob p) = Real.log p) (ψ : Hecke ℚ) :
-~~~
+In this directory, [Motives.Readings](Readings.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BaseField.lean](BaseField.lean#L49) at line 49
+- $\lbrace F : \mathsf{SubField} \thinspace L \rbrace$
 
-~~~lean
-theorem exists_ground {L : Lin} [World L] [Sheaves L] [Places L] [Integers.Large L] [Saturated L] [HasReadings L] {Θ : Integers.Theta L} {D}
-~~~
+- $( y : L . \mathsf{SubspaceFlag} )$
+
+- $( h : \forall t , F \thinspace ( y \thinspace t ) )$
+
+The conclusion is
+
+$$
+\exists z : F . \mathsf{lin} . \mathsf{SubspaceFlag} , z . \mathsf{map} \thinspace ( . \mathsf{ofEmb} \thinspace F . \mathsf{incl} . \mathsf{toEmb} ) = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_flag_incl
+    {F : SubField L}
+    (y : L.SubspaceFlag)
+    (h : ∀ t, F (y t)) :
+    ∃ z : F.lin.SubspaceFlag, z.map (.ofEmb F.incl.toEmb) = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Motives.Readings"]
+    m2["Main"]
+    m3["ReadingsChange<br/>OfConstants"]
+    m4["Congruence.Readings"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Integers.Basic](../../../../Foundations/Integers/Basic.lean) · [Motives.Readings](Readings.lean) · [Readings.Main](../../../../Foundations/Motives/Readings/Main.lean) · [Motives.ReadingsChangeOfConstants](ReadingsChangeOfConstants.lean) · [Congruence.Readings](../../../Congruence/Readings.lean)
 
 ## Files here
 
@@ -71,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LanglandsGroup | 3 | [Motives/BaseField](BaseField.lean) → [Motives/Representation](../../../../LanglandsGroup/AutomorphicForms/Motives/Representation.lean) |
 | CaseAnalysis | 2 | [Motives/Defs](Defs.lean) → [CaseAnalysis/CubicInduction](../CaseAnalysis/CubicInduction.lean) |
 | SteinbergForms | 2 | [Motives/InducedCharacters](InducedCharacters.lean) → [Rational/CentralCharacter](../../../../SteinbergForms/Automorphic/Rational/CentralCharacter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

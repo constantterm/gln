@@ -16,17 +16,50 @@ One exit from this directory is [Matrix/JacobiReduced](Matrix/JacobiReduced.lean
 
 [Matrix/JacobiReduced](Matrix/JacobiReduced.lean) → [ThetaHeightExplicit/JacobiReduction](../../../ZilberPink/Siegel/ThetaHeightExplicit/JacobiReduction.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Matrix/JacobiReduced.lean](Matrix/JacobiReduced.lean#L257) at line 257
+## Statement of `exists_pderiv_ne_zero`
 
-~~~lean
-theorem JacobiReduced.exists_bounds (g : ℕ) : ∃ c : ℝ, 0 < c ∧ ∀ Y : Matrix (Fin g) (Fin g) ℝ, JacobiReduced Y →
-~~~
+In this subtree, [Analysis.JacobianIndependent](Analysis/JacobianIndependent.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Analysis/HolomorphicRing.lean](Analysis/HolomorphicRing.lean#L187) at line 187
+- $\lbrace P : \mathsf{MvPolynomial} \thinspace \iota \thinspace \mathbb{C} \rbrace$
 
-~~~lean
-theorem smoothRing.isDomain (hU : Convex ℝ (U : Set (ι → ℂ))) (hne : (U : Set (ι → ℂ)).Nonempty) :
-~~~
+- $( h : P . \mathsf{totalDegree} \ne 0 )$
+
+The conclusion is
+
+$$
+\exists s , \mathsf{MvPolynomial} . \mathsf{pderiv} \thinspace s \thinspace P \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_pderiv_ne_zero
+    {P : MvPolynomial ι ℂ}
+    (h : P.totalDegree ≠ 0) :
+    ∃ s, MvPolynomial.pderiv s P ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HolomorphicRing"]
+    m1["JacobianIndependent"]
+    m2["Normalization"]
+    m3["SiegelCone"]
+    m4["Algebraic"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Analysis.HolomorphicRing](Analysis/HolomorphicRing.lean) · [Analysis.JacobianIndependent](Analysis/JacobianIndependent.lean) · [ThetaRing.Normalization](../ThetaHeights/ThetaRing/Normalization.lean) · [ThetaForms.SiegelCone](../ThetaHeights/ThetaForms/SiegelCone.lean) · [Fiber.Algebraic](../ThetaHeights/ThetaRing/Fiber/Algebraic.lean)
 
 ## Subdirectories
 
@@ -60,5 +93,3 @@ theorem smoothRing.isDomain (hU : Convex ℝ (U : Set (ι → ℂ))) (hne : (U :
 | --- | ---: | --- |
 | ThetaHeights | 44 | [Analysis/HolomorphicRing](Analysis/HolomorphicRing.lean) → [ThetaForms/SiegelCone](../ThetaHeights/ThetaForms/SiegelCone.lean) |
 | ZilberPink | 1 | [Matrix/JacobiReduced](Matrix/JacobiReduced.lean) → [ThetaHeightExplicit/JacobiReduction](../../../ZilberPink/Siegel/ThetaHeightExplicit/JacobiReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

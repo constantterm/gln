@@ -16,17 +16,55 @@ One exit from this directory is [SatakeParameters](SatakeParameters.lean), impor
 
 [StrongMultiplicityOne/SatakeParameters](SatakeParameters.lean) → [WeakBaseChange/UnitarySumParameters](../WeakBaseChange/UnitarySumParameters.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SatakeParameters.lean](SatakeParameters.lean#L66) at line 66
+## Statement of `conj_eq`
 
-~~~lean
-theorem satakeAt_of_spherical_component (hn : 0 < n) {φ : RamanujanSelberg.G F n → ℂ} (hφ : ArtinGalois.Fam.IsAlmostSphericalCuspForm φ) (π : AutomorphicRepresentationsGL.Cusp F (Fin n)) (hLk : Ramanuja…
-~~~
+In this directory, [StrongMultiplicityOne.Main](Main.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnramifiedPlaces02.lean](UnramifiedPlaces02.lean#L33) at line 33
+- $\lbrace A \thinspace B : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace \mathbb{C} \rbrace$
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.PairingFinitenessInputs.strongMultiplicityOneUnramified_holds : ArtinGalois.AutomorphicHeckeAnalysis.PairingFinitenessInputs.StrongMultiplicityOneUnramified …
-~~~
+- $( X : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace \mathbb{C} )$
+
+- $( h : B \cdot X . \mathsf{val} = X . \mathsf{val} \cdot A )$
+
+The conclusion is
+
+$$
+B = X . \mathsf{val} \cdot A \cdot X^{-1} . \mathsf{val}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_eq
+    {A B : Matrix (Fin n) (Fin n) ℂ}
+    (X : GL (Fin n) ℂ)
+    (h : B * X.val = X.val * A) :
+    B = X.val * A * X⁻¹.val
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SatakeParameters"]
+    m1["Main"]
+    m2["UnramifiedComponents"]
+    m3["Multiplicity<br/>OneBaseChange"]
+    m4["HypothesisFreePart"]
+    m5["AutomorphicHypotheses"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[StrongMultiplicityOne.SatakeParameters](SatakeParameters.lean) · [StrongMultiplicityOne.Main](Main.lean) · [StrongMultiplicityOne.UnramifiedComponents](UnramifiedComponents.lean) · [AutomorphicHypotheses.MultiplicityOneBaseChange](../../Statements/AutomorphicHypotheses/MultiplicityOneBaseChange.lean) · [HidaFamilies.HypothesisFreePart](../../Assembly/HidaFamilies/HypothesisFreePart.lean) · [HidaFamilies.AutomorphicHypotheses](../../Assembly/HidaFamilies/AutomorphicHypotheses.lean)
 
 ## Files here
 
@@ -69,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunctions | 8 | [StrongMultiplicityOne/FiniteComponents](FiniteComponents.lean) → [EpsilonFactors/UnitaryTwistComponents](../../LFunctions/EpsilonFactors/UnitaryTwistComponents.lean) |
 | Assembly | 3 | [StrongMultiplicityOne/Main](Main.lean) → [HidaFamilies/AutomorphicHypotheses](../../Assembly/HidaFamilies/AutomorphicHypotheses.lean) |
 | HeckeAlgebras | 3 | [StrongMultiplicityOne/FiniteComponents](FiniteComponents.lean) → [MiddleDegreeIrreducibility/SphericalVector](../../HeckeAlgebras/MiddleDegreeIrreducibility/SphericalVector.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

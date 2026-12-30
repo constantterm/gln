@@ -16,17 +16,64 @@ One exit from this directory is [KernelField](KernelField.lean), imported by [Cl
 
 [PPartDescent/KernelField](KernelField.lean) → [FunctionFieldReciprocity/WildInertiaStep](../FunctionFieldReciprocity/WildInertiaStep.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [KernelField.lean](KernelField.lean#L35) at line 35
+## Statement of `comap_algebraMap_ne_top_of_finiteDimensional`
 
-~~~lean
-theorem cFPCut_of (hSourceGaloisDataForLargePrimes : HeckeCharacterPullback) (hD1 : DegreeOnePlaceOfFrobeniusFixes) (hO : PullbackCharacterOrderDvd) : PrimePowerOrderReduction := by
-~~~
+In this directory, [PPartDescent.FrobeniusPowerStatement](FrobeniusPowerStatement.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrobeniusPowerStatement.lean](FrobeniusPowerStatement.lean#L22) at line 22
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem comap_algebraMap_ne_top_of_finiteDimensional {K : Type} [Field K] (K1 : IntermediateField K (HE.Cl K))
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $( \mathsf{K1} : \mathbf{N1} \thinspace K \thinspace ( \mathsf{HE} . \mathsf{Cl} \thinspace K ) )$
+
+- $[ \mathbf{N2} \thinspace K \thinspace \mathsf{K1} ]$
+
+- $( w : \mathbf{N3} \thinspace \mathsf{K1} )$
+
+- $( \mathsf{hw} : w \ne \top )$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`, $\mathbf{N2}$ denotes `FiniteDimensional`, $\mathbf{N3}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+w . \mathsf{comap} \thinspace ( \mathsf{algebraMap} \thinspace K \thinspace \mathsf{K1} ) \ne \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem comap_algebraMap_ne_top_of_finiteDimensional
+    {K : Type}
+    [Field K]
+    (K1 : IntermediateField K (HE.Cl K))
+    [FiniteDimensional K K1]
+    (w : ValuationSubring K1)
+    (hw : w ≠ ⊤) :
+    w.comap (algebraMap K K1) ≠ ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DegreeOnePlace"]
+    m1["FrobeniusPowerStatement"]
+    m2["NonInertialElement"]
+    m3["PullbackOrder"]
+    m4["ArtinSchreierDescent"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[PPartDescent.DegreeOnePlace](DegreeOnePlace.lean) · [PPartDescent.FrobeniusPowerStatement](FrobeniusPowerStatement.lean) · [InertiaCriterion.NonInertialElement](../../Valuations/InertiaCriterion/NonInertialElement.lean) · [PPartDescent.PullbackOrder](PullbackOrder.lean) · [PPartGrowth.ArtinSchreierDescent](../PPartGrowth/ArtinSchreierDescent.lean)
 
 ## Files here
 
@@ -66,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FunctionFieldReciprocity | 1 | [PPartDescent/KernelField](KernelField.lean) → [FunctionFieldReciprocity/WildInertiaStep](../FunctionFieldReciprocity/WildInertiaStep.lean) |
 | PPartGrowth | 1 | [PPartDescent/FrobeniusPowerStatement](FrobeniusPowerStatement.lean) → [PPartGrowth/ArtinSchreierDescent](../PPartGrowth/ArtinSchreierDescent.lean) |
 | UnramifiedArtinSchreier | 1 | [PPartDescent/Statements](Statements.lean) → [UnramifiedArtinSchreier/Statement](../UnramifiedArtinSchreier/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

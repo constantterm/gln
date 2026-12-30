@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [AllDegrees/Laws/
 
 [FibreInequalities/Main](Main.lean) → [Laws/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L31) at line 31
+## Statement of `cast_shift`
 
-~~~lean
-theorem curveLevelLaw : CurveLevel := curveLevel_of torsionSumLaw (levelStep taylorStep)
-~~~
+In this directory, [FibreInequalities.ContactStep](ContactStep.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TorsionLowerBound.lean](TorsionLowerBound.lean#L101) at line 101
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem torsionLower : TorsionLower := by
-~~~
+The conclusion is
+
+$$
+\mathsf{intCastMatrix}_{2} \thinspace A . F \thinspace ( \mathsf{shift} \thinspace n ) = \mathsf{mulBy} \thinspace X \thinspace n \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cast_shift
+    (n : ℕ) :
+    intCastMatrix₂ A.F (shift n) = mulBy X n n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ContactStatement"]
+    m1["ContactStep"]
+    m2["Main"]
+    m3["TorsionLowerBound"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[FibreInequalities.ContactStatement](ContactStatement.lean) · [FibreInequalities.ContactStep](ContactStep.lean) · [FibreInequalities.Main](Main.lean) · [FibreInequalities.TorsionLowerBound](TorsionLowerBound.lean)
 
 ## Files here
 
@@ -79,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Additive | 3 | [FibreInequalities/IntegerPointBound](IntegerPointBound.lean) → [Fibre/TwistedSections](../../Additive/Fibre/TwistedSections.lean) |
 | CurveFibres | 1 | [FibreInequalities/TorsionStatement](TorsionStatement.lean) → [CurveFibres/SectionDegreeStatement](../CurveFibres/SectionDegreeStatement.lean) |
 | Main.lean | 1 | [FibreInequalities/Main](Main.lean) → [Laws/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

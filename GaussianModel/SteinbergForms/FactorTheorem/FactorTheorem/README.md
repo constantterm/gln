@@ -16,17 +16,47 @@ One exit from this directory is [RescalingLimit](RescalingLimit.lean), imported 
 
 [FactorTheorem/RescalingLimit](RescalingLimit.lean) → [FactorTheorem/Main](../Main.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RescalingLimit.lean](RescalingLimit.lean#L116) at line 116
+## Statement of `exists_base`
 
-~~~lean
-theorem limit (h : S.ground.HasForms H) (f : S.IsFull) (p : ∀ i, (t i).Pos) (s : limits 𝒰 t (fun _ => S) ⊆ S'.frames)
-~~~
+In this directory, [FactorTheorem.ModuleSplitting](ModuleSplitting.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ChainOfForms.lean](ChainOfForms.lean#L166) at line 166
+- $( k : \mathsf{IsCompact} \thinspace K )$
 
-~~~lean
-theorem exists_lies (h : v.HasForms H) (l : v.const ≤ 𝔽) (w : Fin n → Width) (φ : Fin n → Cell G) (pγ : 0 < γ) (pε : 0 < ε) :
-~~~
+The conclusion is
+
+$$
+\exists P , K \subseteq \mathsf{base} \thinspace P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_base
+    (k : IsCompact K) :
+    ∃ P, K ⊆ base P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Kernels"]
+    m1["ModuleSplitting"]
+    m2["Neighbourhoods<br/>OfTranslates"]
+    m3["BoundedFiltration"]
+    m4["OpenSubgroupCells"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Frames.Kernels](../../Variety/Frames/Kernels.lean) · [FactorTheorem.ModuleSplitting](ModuleSplitting.lean) · [FactorTheorem.NeighbourhoodsOfTranslates](NeighbourhoodsOfTranslates.lean) · [FactorTheorem.BoundedFiltration](BoundedFiltration.lean) · [Restriction.OpenSubgroupCells](../../Model/Restriction/OpenSubgroupCells.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 2 | [FactorTheorem/ChainOfForms](ChainOfForms.lean) → [FactorTheorem/Main](../Main.lean) |
 | Model | 1 | [FactorTheorem/RescalingLimit](RescalingLimit.lean) → [TowerProperties/TowerLimit](../../Model/RationalFrames/TowerProperties/TowerLimit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

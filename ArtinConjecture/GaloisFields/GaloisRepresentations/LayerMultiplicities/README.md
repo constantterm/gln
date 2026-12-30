@@ -16,17 +16,52 @@ One exit from this directory is [PlaceOfEmbedding](PlaceOfEmbedding.lean), impor
 
 [LayerMultiplicities/PlaceOfEmbedding](PlaceOfEmbedding.lean) → [LayerMultiplicity/Main](../../AutomorphicForms/LayerMultiplicity/Main.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PlaceOfEmbedding.lean](PlaceOfEmbedding.lean#L18) at line 18
+## Statement of `chain_le`
 
-~~~lean
-theorem ArtinGalois.CharacterRestrictionTraces.placeEq_holds : ArtinGalois.CharacterRestrictionTraces.PlaceEq := by
-~~~
+In this directory, [LayerMultiplicities.Part03](Part03.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part03.lean](Part03.lean#L90) at line 90
+- $\lbrace F \thinspace L \thinspace a \thinspace b : \mathsf{Fld} \rbrace$
 
-~~~lean
-theorem stepC (hM : ArtinGalois.LocalGlobalCompatibilityInputs.Main) (hRk : ArtinGalois.CharacterRestrictionTraces.RankEq) (hR : ArtinGalois.CharacterMultiplicity.ResMult) (hDec : ArtinGalois.CharacterR…
-~~~
+- $( \mathsf{hc} : \mathsf{Relation} . \mathsf{ReflTransGen} \thinspace ( \mathbf{N1} \thinspace F \thinspace L ) \thinspace a \thinspace b )$
+
+Here $\mathbf{N1}$ denotes `IsPrimeIndexLayerStep`.
+
+The conclusion is
+
+$$
+b \le a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem chain_le
+    {F L a b : Fld}
+    (hc : Relation.ReflTransGen (IsPrimeIndexLayerStep F L) a b) :
+    b ≤ a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompletionMapUnique"]
+    m1["Part03"]
+    m2["Part02"]
+    m3["Isomorphism"]
+    m4["Gluing"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LayerMultiplicities.CompletionMapUnique](CompletionMapUnique.lean) · [LayerMultiplicities.Part03](Part03.lean) · [LayerMultiplicities.Part02](Part02.lean) · [LocalParameters.Isomorphism](../LocalParameters/Isomorphism.lean) · [LayerMultiplicity.Gluing](../../AutomorphicForms/LayerMultiplicity/Gluing.lean)
 
 ## Files here
 
@@ -62,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AutomorphicForms | 3 | [LayerMultiplicities/PlaceOfEmbedding](PlaceOfEmbedding.lean) → [LayerMultiplicity/Main](../../AutomorphicForms/LayerMultiplicity/Main.lean) |
 | LocalGlobalCompatibility | 1 | [LayerMultiplicities/PlaceOfEmbedding](PlaceOfEmbedding.lean) → [LocalGlobalCompatibility/PlaceData](../LocalGlobalCompatibility/PlaceData.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

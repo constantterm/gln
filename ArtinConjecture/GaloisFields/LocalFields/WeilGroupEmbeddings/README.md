@@ -16,17 +16,63 @@ One exit from this directory is [GaloisImage](GaloisImage.lean), imported by [As
 
 [WeilGroupEmbeddings/GaloisImage](GaloisImage.lean) → [HidaFamilies/FirstConclusion](../../Assembly/HidaFamilies/FirstConclusion.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GaloisImage.lean](GaloisImage.lean#L118) at line 118
+## Statement of `fix_eq`
 
-~~~lean
-theorem ArtinGalois.Fam.LocalInductionOfCharacter.lDeg_holds : ArtinGalois.Fam.LocalInductionOfCharacter.PlacesAboveLocalDegrees := by
-~~~
+In this directory, [WeilGroupEmbeddings.Density](Density.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Density.lean](Density.lean#L28) at line 28
+- $( N : \mathbf{N1} . \mathsf{Fld} )$
 
-~~~lean
-theorem ArtinGalois.Fam.EmbeddingPlaces.wDense_holds : ArtinGalois.Fam.EmbeddingPlaces.WDense := by
-~~~
+- $( \beta : \mathsf{Qb} )$
+
+- $( h \beta : \beta \in N )$
+
+- $( w \thinspace d : \mathbf{N1} . G )$
+
+- $( h : w^{-1} \cdot d \in \mathbf{N1} . \mathsf{Gal} \thinspace N )$
+
+Here $\mathbf{N1}$ denotes `CharactersWithLocalConditions`.
+
+The conclusion is
+
+$$
+d \thinspace \beta = w \thinspace \beta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fix_eq
+    (N : CharactersWithLocalConditions.Fld)
+    (β : Qb)
+    (hβ : β ∈ N)
+    (w d : CharactersWithLocalConditions.G)
+    (h : w⁻¹ * d ∈ CharactersWithLocalConditions.Gal N) :
+    d β = w β
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlaceStatement"]
+    m1["Density"]
+    m2["Main"]
+    m3["FiniteExtensions"]
+    m4["FirstConclusion"]
+    m5["HypothesisFreePart"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[WeilGroupEmbeddings.PlaceStatement](PlaceStatement.lean) · [WeilGroupEmbeddings.Density](Density.lean) · [WeilDeligne.Main](../../../../Functoriality/SmallRank/GaloisRepresentations/WeilDeligne/Main.lean) · [LocalLanglands.FiniteExtensions](../../../../Reciprocity/RegularWeight/PadicGroups/LocalLanglands/FiniteExtensions.lean) · [HidaFamilies.FirstConclusion](../../Assembly/HidaFamilies/FirstConclusion.lean) · [HidaFamilies.HypothesisFreePart](../../Assembly/HidaFamilies/HypothesisFreePart.lean)
 
 ## Files here
 
@@ -64,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 8 | [WeilGroupEmbeddings/Density](Density.lean) → [HidaFamilies/FirstConclusion](../../Assembly/HidaFamilies/FirstConclusion.lean) |
 | GaloisRepresentations | 7 | [WeilGroupEmbeddings/GaloisImage](GaloisImage.lean) → [LocalGlobalCompatibility/AwayFromP](../../GaloisRepresentations/LocalGlobalCompatibility/AwayFromP.lean) |
 | Statements | 2 | [WeilGroupEmbeddings/PlaceStatement](PlaceStatement.lean) → [FamilyAssembly/FirstHypotheses](../../Statements/FamilyAssembly/FirstHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

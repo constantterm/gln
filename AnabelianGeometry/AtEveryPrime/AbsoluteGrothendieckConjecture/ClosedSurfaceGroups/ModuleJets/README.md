@@ -16,17 +16,53 @@ One exit from this directory is [WeightBasis](WeightBasis.lean), imported by [Fi
 
 [ModuleJets/WeightBasis](WeightBasis.lean) → [CuspidalHomomorphisms/ClosedGroupHomomorphisms](../../FirstOrderJets/CuspidalHomomorphisms/ClosedGroupHomomorphisms.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [WeightBasis.lean](WeightBasis.lean#L24) at line 24
+## Statement of `rad_keep_atEveryPrime`
 
-~~~lean
-theorem exists_weight_basis_homs_killing_rad_atEveryPrime {V : Subgroup c.F} (hVn : V.Normal) (hVo : IsOpen (V : Set c.F)) (hN : Up.L0.Rad c.x ≤ V)
-~~~
+In this directory, [ModuleJets.GaloisStability](GaloisStability.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L14) at line 14
+- $( \sigma : B . \mathsf{H0} )$
 
-~~~lean
-theorem moduleJetsOfCycleJets_holds_atEveryPrime : ModuleJetsOfCycleJetsAtEveryPrime p := by
-~~~
+- $( y : c . F )$
+
+- $( \mathsf{hy} : y \in \mathsf{Up} . \mathsf{L0} . \mathsf{Rad} \thinspace c . x )$
+
+The conclusion is
+
+$$
+c . \rho \thinspace \sigma \thinspace y \in \mathsf{Up} . \mathsf{L0} . \mathsf{Rad} \thinspace c . x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rad_keep_atEveryPrime
+    (σ : B.H0)
+    (y : c.F)
+    (hy : y ∈ Up.L0.Rad c.x) :
+    c.ρ σ y ∈ Up.L0.Rad c.x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>ClosedSurfaceGroups.ModuleJets.GaloisStability"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>ClosedSurfaceGroups.ModuleJets.GaloisStability"]
+    m2["JetStatements"]
+    m3["Part01"]
+    m4["WeightBasis"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ModuleJets.GaloisStability](../../../../AbsoluteGrothendieckConjecture/ClosedSurfaceGroups/ModuleJets/GaloisStability.lean) · [ModuleJets.GaloisStability](GaloisStability.lean) · [ClosedSurfaceGroups.JetStatements](../JetStatements.lean) · [Assembly.Part01](../../SenOperatorOnFunctions/Assembly/Part01.lean) · [ModuleJets.WeightBasis](WeightBasis.lean)
 
 ## Files here
 
@@ -63,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FirstOrderJets | 1 | [ModuleJets/WeightBasis](WeightBasis.lean) → [CuspidalHomomorphisms/ClosedGroupHomomorphisms](../../FirstOrderJets/CuspidalHomomorphisms/ClosedGroupHomomorphisms.lean) |
 | Main.lean | 1 | [ModuleJets/Main](Main.lean) → [ClosedSurfaceGroups/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

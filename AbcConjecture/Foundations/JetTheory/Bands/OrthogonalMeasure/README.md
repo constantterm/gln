@@ -16,17 +16,48 @@ One exit from this directory is [ProductCalculus](ProductCalculus.lean), importe
 
 [OrthogonalMeasure/ProductCalculus](ProductCalculus.lean) → [Bands/Profile](../Profile.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ProductCalculus.lean](ProductCalculus.lean#L131) at line 131
+## Statement of `Rep.dist_eq`
 
-~~~lean
-theorem rounding_one [IsAlgClosed K] (hM : M.mass = 1) {P R : Member a} (hP : P.Unstable) (hR : R.Unstable)
-~~~
+In this directory, [OrthogonalMeasure.Integral](Integral.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ChangeOfCoordinate.lean](ChangeOfCoordinate.lean#L91) at line 91
+- $( h : \mathsf{Rep} \thinspace E \thinspace e \thinspace A \thinspace f )$
 
-~~~lean
-theorem bands [IsAlgClosed K] (hM : M.mass = 1) : Nonempty (BandSystem X) := by
-~~~
+- $( h^{\prime} : \mathsf{Rep} \thinspace E \thinspace e \thinspace B \thinspace g )$
+
+The conclusion is
+
+$$
+\mathsf{dist} \thinspace ( A . f \thinspace 0 ) \thinspace ( B . f \thinspace 0 ) = \mathsf{dist} \thinspace f \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Rep.dist_eq
+    (h : Rep E e A f)
+    (h' : Rep E e B g) :
+    dist (A.f 0) (B.f 0) = dist f g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProductCalculus"]
+    m1["Integral"]
+    m2["IntervalCone"]
+    m3["SpectralMeasure"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[OrthogonalMeasure.ProductCalculus](ProductCalculus.lean) · [OrthogonalMeasure.Integral](Integral.lean) · [Probability.IntervalCone](../../../Preliminaries/Probability/IntervalCone.lean) · [OrthogonalMeasure.SpectralMeasure](SpectralMeasure.lean)
 
 ## Files here
 
@@ -61,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MonotoneSystem.lean | 2 | [OrthogonalMeasure/ChangeOfCoordinate](ChangeOfCoordinate.lean) → [Bands/MonotoneSystem](../MonotoneSystem.lean) |
 | BandSystem.lean | 1 | [OrthogonalMeasure/ProductCalculus](ProductCalculus.lean) → [Bands/BandSystem](../BandSystem.lean) |
 | Profile.lean | 1 | [OrthogonalMeasure/ProductCalculus](ProductCalculus.lean) → [Bands/Profile](../Profile.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

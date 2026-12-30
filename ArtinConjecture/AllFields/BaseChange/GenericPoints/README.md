@@ -16,17 +16,49 @@ One exit from this directory is [Induction](Induction.lean), imported by [Ladder
 
 [GenericPoints/Induction](Induction.lean) → [TorusMap/Levels](../../EisensteinDivisor/Ladder/TorusMap/Levels.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Induction.lean](Induction.lean#L197) at line 197
+## Statement of `centre_taylor`
 
-~~~lean
-theorem chain [Infinite Ω] (P : Th.ComplexesTheorems) (hS : S.Large) (x : Pt O (S.Tor (N + 1)) R) (h : S.IsSeedPt x.centre)
-~~~
+In this directory, [GenericPoints.Induction](Induction.lean#L89) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L203) at line 203
+- $( x : \mathsf{Pt} \thinspace O \thinspace \Gamma \thinspace R )$
 
-~~~lean
-theorem generic_fibre : ∃ r, Cuts (stalkT Th x y ⊔ augIdeal Ω (lam S ψ w₀ N)) ((N + 1) * splitRank S ψ) r := by
-~~~
+The conclusion is
+
+$$
+x . \mathsf{taylor} . \mathsf{centre} = x . \mathsf{centre}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem centre_taylor
+    (x : Pt O Γ R) :
+    x.taylor.centre = x.centre
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Induction"]
+    m2["InitialPointDefs"]
+    m3["TorusPrime"]
+    m4["PrimeChain"]
+    m5["Levels"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CharacterSpaces.Basic](../../CharacterSpaces/Basic.lean) · [GenericPoints.Induction](Induction.lean) · [Main.InitialPointDefs](../Main/InitialPointDefs.lean) · [IntersectionLength.TorusPrime](../IntersectionLength/TorusPrime.lean) · [GenericPoints.PrimeChain](PrimeChain.lean) · [TorusMap.Levels](../../EisensteinDivisor/Ladder/TorusMap/Levels.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EisensteinDivisor | 1 | [GenericPoints/Induction](Induction.lean) → [TorusMap/Levels](../../EisensteinDivisor/Ladder/TorusMap/Levels.lean) |
 | Main | 1 | [GenericPoints/Main](Main.lean) → [Main/Map](../Main/Map.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

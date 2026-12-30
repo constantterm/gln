@@ -16,17 +16,49 @@ One exit from this directory is [PrecisionReduction](PrecisionReduction.lean), i
 
 [DegreeShifting/PrecisionReduction](PrecisionReduction.lean) → [ParahoricLevel/FrobeniusFlagRoots](../../HeckeAlgebras/ParahoricLevel/FrobeniusFlagRoots.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PrecisionReduction.lean](PrecisionReduction.lean#L737) at line 737
+## Statement of `tYm_cases`
 
-~~~lean
-theorem galTOf_holds : GaloisTraceStatements.GalTOf := by
-~~~
+In this directory, [DegreeShifting.GenericElement](GenericElement.lean#L302) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrobeniusApproximation.lean](FrobeniusApproximation.lean#L560) at line 560
+- $( v : \mathsf{Pl} \thinspace L )$
 
-~~~lean
-theorem limTrOf_holds : WeightedShifting.LimTrOf := by
-~~~
+Here $\mathbf{N1}$ denotes `centralHeckeMonoid`.
+
+The conclusion is
+
+$$
+\mathsf{tY} \thinspace Y \thinspace v \thinspace m \in \mathbf{N1} \thinspace Y \lor \mathsf{tY} \thinspace Y \thinspace v \thinspace m = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tYm_cases
+    (v : Pl L) :
+    tY Y v m ∈ centralHeckeMonoid Y ∨ tY Y v m = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Places"]
+    m1["GenericElement"]
+    m2["RingComparison"]
+    m3["LocalBoxes"]
+    m4["PolynomialFactor"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[UnitaryGroups.Places](../../../../Functoriality/SmallRank/GaloisRepresentations/UnitaryGroups/Places.lean) · [DegreeShifting.GenericElement](GenericElement.lean) · [AllWeights.RingComparison](../AllWeights/RingComparison.lean) · [DegreeShifting.LocalBoxes](LocalBoxes.lean) · [WeightedPoints.PolynomialFactor](../WeightedPoints/PolynomialFactor.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TraceLimits | 3 | [DegreeShifting/Congruences](Congruences.lean) → [TraceLimits/LeviLimit](../TraceLimits/LeviLimit.lean) |
 | HeckeAlgebras | 2 | [DegreeShifting/PrecisionReduction](PrecisionReduction.lean) → [ParahoricLevel/FrobeniusFlagRoots](../../HeckeAlgebras/ParahoricLevel/FrobeniusFlagRoots.lean) |
 | HomologicalAlgebra | 1 | [DegreeShifting/SkewMatrixMultiple](SkewMatrixMultiple.lean) → [WeightedShifting/IntegralEntries](../../HomologicalAlgebra/WeightedShifting/IntegralEntries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Model/Geodesic/L
 
 [NonTreeFunctional/Main](Main.lean) → [Geodesic/Liouville](../Model/Geodesic/Liouville.lean) → … 18 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L29) at line 29
+## Statement of `exists_finite`
 
-~~~lean
-theorem hasNonTreeFunctional : HasNonTreeFunctional O := by
-~~~
+In this subtree, [Tensor.AsymptoticRestriction](Tensor/AsymptoticRestriction.lean#L180) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Tensor/LogBounds.lean](Tensor/LogBounds.lean#L186) at line 186
+- $( h : \mathsf{IsApproximated} \thinspace B \thinspace C )$
 
-~~~lean
-theorem Functional.exists_comp_le {O : Type} [CommRing O] [ValuedDomainWithHeight O]
-~~~
+The conclusion is
+
+$$
+\exists C^{\prime} \subseteq C , C^{\prime} . \mathsf{Finite} \land \mathsf{IsApproximated} \thinspace B \thinspace C^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_finite
+    (h : IsApproximated B C) :
+    ∃ C' ⊆ C, C'.Finite ∧ IsApproximated B C'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Hull"]
+    m1["AsymptoticRestriction"]
+    m2["TensorPowerTrick"]
+    m3["Sums"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Tensor.Hull](Tensor/Hull.lean) · [Tensor.AsymptoticRestriction](Tensor/AsymptoticRestriction.lean) · [Analysis.TensorPowerTrick](../../../ForMathlib/Analysis/TensorPowerTrick.lean) · [Tensor.Sums](Tensor/Sums.lean)
 
 ## Subdirectories
 
@@ -62,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Model | 3 | [NonTreeFunctional/Main](Main.lean) → [Geodesic/Liouville](../Model/Geodesic/Liouville.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

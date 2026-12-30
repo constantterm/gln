@@ -16,17 +16,65 @@ One exit from this directory is [Constituents](Constituents.lean), imported by [
 
 [Decomposition/Constituents](Constituents.lean) → [VirtualCharacters/Main](../Main.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Constituents.lean](Constituents.lean#L23) at line 23
+## Statement of `mat_trace`
 
-~~~lean
-theorem virtual_constituents_of_inv_eq_conj (hC : CharacterInvEqConj) : VirtualCharacterConstituents := by
-~~~
+In this directory, [Decomposition.TraceSplitting](TraceSplitting.lean#L59) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Orthonormality.lean](Orthonormality.lean#L23) at line 23
+- $\lbrace G \thinspace V : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem irreducible_orthonormal_of_inv_eq_conj (hC : CharacterInvEqConj) : IrreducibleCharactersOrthonormal := by
-~~~
+- $[ \mathsf{Group} \thinspace G ]$
+
+- $[ \mathsf{AddCommGroup} \thinspace V ]$
+
+- $[ \mathsf{Module} \thinspace \mathbb{C} \thinspace V ]$
+
+- $[ \mathbf{N1} \thinspace \mathbb{C} \thinspace V ]$
+
+- $( \rho : \mathsf{Representation} \thinspace \mathbb{C} \thinspace G \thinspace V )$
+
+- $( g : G )$
+
+Here $\mathbf{N1}$ denotes `FiniteDimensional`.
+
+The conclusion is
+
+$$
+( \mathsf{mat} \thinspace \rho \thinspace g ) . \mathsf{trace} = \rho . \mathsf{character} \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mat_trace
+    {G V : Type}
+    [Group G]
+    [AddCommGroup V]
+    [Module ℂ V]
+    [FiniteDimensional ℂ V]
+    (ρ : Representation ℂ G V)
+    (g : G) :
+    (mat ρ g).trace = ρ.character g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CharacterDefs"]
+    m1["TraceSplitting"]
+    m2["IrreducibleSum"]
+    m3["Orthonormality"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[VirtualCharacters.CharacterDefs](../CharacterDefs.lean) · [Decomposition.TraceSplitting](TraceSplitting.lean) · [Decomposition.IrreducibleSum](IrreducibleSum.lean) · [Decomposition.Orthonormality](Orthonormality.lean)
 
 ## Files here
 
@@ -54,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Decomposition/Constituents](Constituents.lean) → [VirtualCharacters/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

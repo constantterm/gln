@@ -16,17 +16,49 @@ One exit from this directory is [DivisionTower/Main](DivisionTower/Main.lean), i
 
 [DivisionTower/Main](DivisionTower/Main.lean) → [PeriodTheorem/MasserWustholzFamily](../AbelianVarieties/PeriodTheorem/MasserWustholzFamily.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DivisionTower/Main.lean](DivisionTower/Main.lean#L64) at line 64
+## Statement of `hasCurves_iff`
 
-~~~lean
-theorem moduli (h : ∃ M : Moduli' ℓ, ∀ g, 0 < g → HasCurves' (M.family g)) :
-~~~
+In this subtree, [DivisionTower.Main](DivisionTower/Main.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InAbelianSchemes/Main.lean](InAbelianSchemes/Main.lean#L119) at line 119
+- $( B : X . \mathsf{Basic} )$
 
-~~~lean
-theorem witness_hasCurves' {ℓ : ℕ} [Fact ℓ.Prime] (W : VersalFamily.Witness ℓ 3) {g : ℕ} (hg : 0 < g) : Curves.HasCurves' (W.family g) :=
-~~~
+The conclusion is
+
+$$
+\mathsf{HasCurves}^{\prime} \thinspace X \leftrightarrow X . \mathsf{HasCurves}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hasCurves_iff
+    (B : X.Basic) :
+    HasCurves' X ↔ X.HasCurves
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ArtinRankBound"]
+    m1["Main"]
+    m2["BirkhoffGrothendieck"]
+    m3["BoundedCoefficients"]
+    m4["MasserWustholzFamily"]
+    m5["OfFirstHypotheses"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[DivisionTower.ArtinRankBound](DivisionTower/ArtinRankBound.lean) · [DivisionTower.Main](DivisionTower/Main.lean) · [DivisionTower.BirkhoffGrothendieck](DivisionTower/BirkhoffGrothendieck.lean) · [DivisionTower.BoundedCoefficients](DivisionTower/BoundedCoefficients.lean) · [PeriodTheorem.MasserWustholzFamily](../AbelianVarieties/PeriodTheorem/MasserWustholzFamily.lean) · [MainTheorems.OfFirstHypotheses](../Assembly/MainTheorems/OfFirstHypotheses.lean)
 
 ## Subdirectories
 
@@ -58,5 +90,3 @@ theorem witness_hasCurves' {ℓ : ℕ} [Fact ℓ.Prime] (W : VersalFamily.Witnes
 | Schemes | 10 | [InAbelianSchemes/Basic](InAbelianSchemes/Basic.lean) → [AffineLemmas/ModelBaseChange](../Schemes/AffineLemmas/ModelBaseChange.lean) |
 | AbelianVarieties | 5 | [DivisionTower/Main](DivisionTower/Main.lean) → [PeriodTheorem/MasserWustholzFamily](../AbelianVarieties/PeriodTheorem/MasserWustholzFamily.lean) |
 | Assembly | 3 | [InAbelianSchemes/Main](InAbelianSchemes/Main.lean) → [MainTheorems/Moduli](../Assembly/MainTheorems/Moduli.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

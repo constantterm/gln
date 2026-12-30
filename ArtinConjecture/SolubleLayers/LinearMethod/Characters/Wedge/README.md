@@ -16,17 +16,50 @@ One exit from this directory is [Evaluation](Evaluation.lean), imported by [Line
 
 [Wedge/Evaluation](Evaluation.lean) → [Characters/CharacterComparison](../CharacterComparison.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Evaluation.lean](Evaluation.lean#L195) at line 195
+## Statement of `exists_fn`
 
-~~~lean
-theorem exists_expand (y : 𝒢) : ∃ (n : ℕ) (x : Fin n → Fin a → K.fixingSubgroup) (E : Fin n → Fin a → _), (∀ l i, IsUniversalCharCocycle A (E l i)) ∧
-~~~
+In this directory, [Wedge.HodgeStar](HodgeStar.lean#L114) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Density.lean](Density.lean#L153) at line 153
+- $\lbrace h : \gamma \to G \to F \rbrace$
 
-~~~lean
-theorem den_mem (x) (y : 𝒢) (R : Rec.Char p 𝒢 → ℂ_[p] → Prop) (hR : ∀ χ t, R χ t → χ ≠ A.eps ∧ cb A χ x ≠ 0)
-~~~
+- $( \mathsf{hh} : \forall j , Z \thinspace ( h \thinspace j ) )$
+
+The conclusion is
+
+$$
+\exists H , h = V . \mathsf{fn} \thinspace H
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_fn
+    {h : γ → G → F}
+    (hh : ∀ j, Z (h j)) :
+    ∃ H, h = V.fn H
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisForms"]
+    m1["HodgeStar"]
+    m2["Evaluation"]
+    m3["TypesAndFrames"]
+    m4["CharacterComparison"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[CharacterMainConjecture.GaloisForms](../../../CharacterMainConjecture/GaloisForms.lean) · [Wedge.HodgeStar](HodgeStar.lean) · [Wedge.Evaluation](Evaluation.lean) · [Characters.TypesAndFrames](../TypesAndFrames.lean) · [Characters.CharacterComparison](../CharacterComparison.lean)
 
 ## Files here
 
@@ -63,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFields | 1 | [Wedge/Evaluation](Evaluation.lean) → [Companions/OneRelationVolume](../../../../AllFields/EveryField/Companions/OneRelationVolume.lean) |
 | CharacterComparison.lean | 1 | [Wedge/Evaluation](Evaluation.lean) → [Characters/CharacterComparison](../CharacterComparison.lean) |
 | LocalGenerator.lean | 1 | [Wedge/Evaluation](Evaluation.lean) → [Characters/LocalGenerator](../LocalGenerator.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

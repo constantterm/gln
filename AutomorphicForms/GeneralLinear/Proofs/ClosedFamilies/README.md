@@ -16,11 +16,50 @@ One exit from this directory is [CountableClosure](CountableClosure.lean), impor
 
 [ClosedFamilies/CountableClosure](CountableClosure.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CountableClosure.lean](CountableClosure.lean#L109) at line 109
+## Statement of `good`
 
-~~~lean
-theorem main : GeneralLinearForms.ClosedFamilies.ExistsClosedCountableFamily := by
-~~~
+In this directory, [ClosedFamilies.CountableClosure](CountableClosure.lean#L38) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{api} : \Theta . \mathbf{N1} \thinspace F )$
+
+- $( \mathsf{hx} : \forall x \in A , \Theta . \mathsf{Cusp} \thinspace S \thinspace x )$
+
+Here $\mathbf{N1}$ denotes `CuspClosureRules`.
+
+The conclusion is
+
+$$
+\forall n , \forall a \in \mathsf{sa} \thinspace \Theta \thinspace S \thinspace \mathsf{hP} \thinspace A \thinspace n , \Theta . \mathsf{Cusp} \thinspace S \thinspace a \land \mathsf{nz} \thinspace S \thinspace a = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma good
+    (api : Θ.CuspClosureRules F)
+    (hx : ∀ x ∈ A, Θ.Cusp S x) :
+    ∀ n, ∀ a ∈ sa Θ S hP A n, Θ.Cusp S a ∧ nz S a = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["CountableClosure"]
+    m2["ClosedFamilyStages"]
+    m3["Assembly"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ClosedFamilies.Statement](../../ClosedFamilies/Statement.lean) · [ClosedFamilies.CountableClosure](CountableClosure.lean) · [EulerProductPoles.ClosedFamilyStages](../EulerProductPoles/ClosedFamilyStages.lean) · [EveryPlace.Assembly](../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -46,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 1 | [ClosedFamilies/CountableClosure](CountableClosure.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

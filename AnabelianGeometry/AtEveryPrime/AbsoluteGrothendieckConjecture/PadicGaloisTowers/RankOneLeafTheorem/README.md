@@ -16,11 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [SingleWeightOne/
 
 [RankOneLeafTheorem/Main](Main.lean) → [TateBound/TrivialRepresentation](../../SingleWeightOne/TateBound/TrivialRepresentation.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `tateBoundTrivialRep_of_two_le_atEveryPrime`
 
-~~~lean
-theorem latticeTateCondition_rankOneTateTwistBase_atEveryPrime (p : ℕ) [Fact p.Prime] (hp3 : 2 ≤ p) : AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.SingleRepresentationInvariance.latticeTateCondit…
-~~~
+In a related module on the import path, [TateBound.TrivialRepresentation](../../SingleWeightOne/TateBound/TrivialRepresentation.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{hp3} : 2 \le p )$
+
+Here $\mathbf{N1}$ denotes `tateBoundTrivialRep`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tateBoundTrivialRep_of_two_le_atEveryPrime
+    (hp3 : 2 ≤ p) :
+    tateBoundTrivialRep p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>PadicGaloisTowers.RankOneLeafTheorem.Main"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>SingleWeightOne.TateBound.TrivialRepresentation"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>PadicGaloisTowers.RankOneLeafTheorem.Main"]
+    m3["RankOneLatticeBound.Main"]
+    m4["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>SingleWeightOne.TateBound.TrivialRepresentation"]
+    m5["DerivationKernel"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m1
+    m1 --> m5
+```
+
+[RankOneLeafTheorem.Main](Main.lean) · [TateBound.TrivialRepresentation](../../SingleWeightOne/TateBound/TrivialRepresentation.lean) · [RankOneLeafTheorem.Main](../../../../AbsoluteGrothendieckConjecture/PadicGaloisTowers/RankOneLeafTheorem/Main.lean) · [RankOneLatticeBound.Main](../RankOneLatticeBound/Main.lean) · [TateBound.TrivialRepresentation](../../../../AbsoluteGrothendieckConjecture/SingleWeightOne/TateBound/TrivialRepresentation.lean) · [Pullback.DerivationKernel](../../OpenGroupSplitting/SenOperator/Pullback/DerivationKernel.lean)
 
 ## Files here
 
@@ -46,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SingleWeightOne | 1 | [RankOneLeafTheorem/Main](Main.lean) → [TateBound/TrivialRepresentation](../../SingleWeightOne/TateBound/TrivialRepresentation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

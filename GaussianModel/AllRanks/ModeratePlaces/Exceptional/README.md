@@ -16,17 +16,45 @@ One exit from this directory is [FixedChains](FixedChains.lean), imported by [Al
 
 [Exceptional/FixedChains](FixedChains.lean) → [ModeratePlaces/Exceptional](../Exceptional.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FixedChains.lean](FixedChains.lean#L51) at line 51
+## Statement of `realBasis_mem`
 
-~~~lean
-theorem isFixed {𝒱 : Ultrafilter I} {s : I → Deep n M} (p : 0 < M) (x : Tendsto (fun i => (s i).X) 𝒱 atTop) (lin : ∀ i, (s i).IsLinear) {c : Chain n}
-~~~
+In this directory, [Exceptional.LatticeChains](LatticeChains.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Liouville.lean](Liouville.lean#L85) at line 85
+- $( i \thinspace j )$
 
-~~~lean
-theorem rk_le_of_places (H : FarHeight W n) {P : ∀ k, Finset (HeightOneSpectrum (𝓞 (H.K k)))} {z : ∀ k, HeightOneSpectrum (𝓞 (H.K k)) → ℝ} {d' : ℝ} (z0 : 0 ≤ z)
-~~~
+The conclusion is
+
+$$
+s . \mathsf{realBasis} \thinspace i \thinspace j \in \mathsf{Set} . \mathsf{Icc} \thinspace ( - M ) \thinspace M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem realBasis_mem
+    (i j) :
+    s.realBasis i j ∈ Set.Icc (-M) M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExponentSums"]
+    m1["LatticeChains"]
+    m2["LatticeFlag"]
+    m3["ScalarOrders"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Exceptional.ExponentSums](ExponentSums.lean) · [Exceptional.LatticeChains](LatticeChains.lean) · [Chain.LatticeFlag](../../Chain/LatticeFlag.lean) · [Exceptional.ScalarOrders](ScalarOrders.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Exceptional.lean | 2 | [Exceptional/FixedChains](FixedChains.lean) → [ModeratePlaces/Exceptional](../Exceptional.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

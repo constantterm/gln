@@ -16,17 +16,49 @@ One exit from this directory is [GluedTranslates](GluedTranslates.lean), importe
 
 [Series/GluedTranslates](GluedTranslates.lean) → [Lift/Main](../../Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [GluedTranslates.lean](GluedTranslates.lean#L84) at line 84
+## Statement of `volume_lattice`
 
-~~~lean
-theorem HasSeries.nearSide [Q.Gluing] [Q.Rationals] (h : HasSeries Q R t d) (same : ∀ p, Θ.primes.div p = W.primes.div p) (top : Tendsto t atTop atTop)
-~~~
+In this directory, [Series.GluedTranslates](GluedTranslates.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PrimeSequence.lean](PrimeSequence.lean#L16) at line 16
+- $( x : \mathsf{Lattices} . \mathsf{Lat} )$
 
-~~~lean
-theorem hasReference (same : ∀ p, Θ.primes.div p = W.primes.div p) (moves : Y.Faithful)
-~~~
+The conclusion is
+
+$$
+\mathsf{volume} \thinspace \lbrace x \rbrace = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem volume_lattice
+    (x : Lattices.Lat) :
+    volume {x} = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NeutralSubspaces"]
+    m1["GluedTranslates"]
+    m2["ReducedMeans"]
+    m3["SmallPlaceSets"]
+    m4["Main"]
+    m5["NearSeries"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Series.NeutralSubspaces](NeutralSubspaces.lean) · [Series.GluedTranslates](GluedTranslates.lean) · [Assembly.ReducedMeans](../../../Arithmetic/Assembly/ReducedMeans.lean) · [Assembly.SmallPlaceSets](../../../Arithmetic/Assembly/SmallPlaceSets.lean) · [Lift.Main](../../Main.lean) · [AlgebraicClasses.NearSeries](../../../SignComparison/AlgebraicClasses/NearSeries.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Limit | 4 | [Series/Main](Main.lean) → [Limit/Main](../Limit/Main.lean) |
 | SignComparison | 3 | [Series/GluedTranslates](GluedTranslates.lean) → [AlgebraicClasses/NearSeries](../../../SignComparison/AlgebraicClasses/NearSeries.lean) |
 | Main.lean | 2 | [Series/GluedTranslates](GluedTranslates.lean) → [Lift/Main](../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

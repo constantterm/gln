@@ -16,17 +16,56 @@ One exit from this directory is [Part02](Part02.lean), imported by [LemmasTwo/Se
 
 [SurfaceGroups/Part02](Part02.lean) → [SectionOne/Part24](../../LemmasTwo/SectionOne/Part24.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part02.lean](Part02.lean#L64) at line 64
+## Statement of `exists_eq_blockTuple`
 
-~~~lean
-theorem surfaceGroups_EO_holds : TwoSurfaceGroupsLemma := by
-~~~
+In this directory, [SurfaceGroups.DescendingProducts](DescendingProducts.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnitriangularMatrices.lean](UnitriangularMatrices.lean#L101) at line 101
+- $\lbrace X : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem unitriangular_CU_of_CZ : CentralisersProcyclicMalnormal → HyperbolicSurfaceCuspLemma := by
-~~~
+- $\lbrace n : \mathbb{N} \rbrace$
+
+- $( p : \mathbb{N} )$
+
+- $( u : \mathsf{Fin} \thinspace ( p \cdot n + 1 ) \to X )$
+
+The conclusion is
+
+$$
+\exists a \thinspace f , u = \mathsf{rsN} \thinspace p \thinspace a \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eq_blockTuple
+    {X : Type}
+    {n : ℕ}
+    (p : ℕ)
+    (u : Fin (p * n + 1) → X) :
+    ∃ a f, u = rsN p a f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProPGroups"]
+    m1["DescendingProducts"]
+    m2["OpenSubgroups"]
+    m3["LiftingFiniteQuotients"]
+    m4["FiniteOrderExponent"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Statements.ProPGroups](../Statements/ProPGroups.lean) · [SurfaceGroups.DescendingProducts](DescendingProducts.lean) · [SurfaceGroups.OpenSubgroups](OpenSubgroups.lean) · [SurfaceGroups.LiftingFiniteQuotients](LiftingFiniteQuotients.lean) · [Assembly.FiniteOrderExponent](../Assembly/FiniteOrderExponent.lean)
 
 ## Files here
 
@@ -83,5 +122,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LemmasTwo | 16 | [SurfaceGroups/Part02](Part02.lean) → [SectionOne/Part24](../../LemmasTwo/SectionOne/Part24.lean) |
 | MarkedExtensions | 11 | [SurfaceGroups/LiftingFiniteQuotients](LiftingFiniteQuotients.lean) → [AffineModels/TameInertia](../../MarkedExtensions/AffineModels/TameInertia.lean) |
 | OrbifoldSurfaceGroups | 8 | [SurfaceGroups/UnitriangularMatrices](UnitriangularMatrices.lean) → [Torsion/OpenSurfaceSubgroup](../../OrbifoldSurfaceGroups/Torsion/OpenSurfaceSubgroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

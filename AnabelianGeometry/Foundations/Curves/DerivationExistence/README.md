@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Curves/Logarithm
 
 [DerivationExistence/Main](Main.lean) → [LogarithmicDerivative/BasePointFree](../LogarithmicDerivative/BasePointFree.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `ev_surj`
 
-~~~lean
-theorem derivationStatement_holds : DerivationStatement := derivationExistence_glue placesDiscrete_holds pBasisOfNotPthPower_holds derivationUnitAlmostAllPlaces_holds PadicSections.G.ThetaVarieties.gn_h…
-~~~
+In this directory, [DerivationExistence.Derivation](Derivation.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UniformizerValuation.lean](UniformizerValuation.lean#L55) at line 55
+- $( f : F )$
 
-~~~lean
-theorem unif_val_eq (V : B.HPlace Ω F) {τ σ : F} (hτ : B.IsUnif V τ) (hσ : B.IsUnif V σ) :
-~~~
+The conclusion is
+
+$$
+\exists P : F [ X ] , \mathsf{ev} \thinspace p \thinspace \tau \thinspace P = f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ev_surj
+    (f : F) :
+    ∃ P : F[X], ev p τ P = f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrobeniusEvaluation"]
+    m1["Derivation"]
+    m2["Reduction"]
+    m3["NotPower"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[DerivationExistence.FrobeniusEvaluation](FrobeniusEvaluation.lean) · [DerivationExistence.Derivation](Derivation.lean) · [DerivationExistence.Reduction](Reduction.lean) · [DerivationProperties.NotPower](../DerivationProperties/NotPower.lean)
 
 ## Files here
 
@@ -74,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CanonicalRing | 1 | [DerivationExistence/UniformizerValuation](UniformizerValuation.lean) → [CanonicalRing/SimplePoleConstant](../CanonicalRing/SimplePoleConstant.lean) |
 | ConstantModel | 1 | [DerivationExistence/Main](Main.lean) → [ConstantModel/RegularLift](../ConstantModel/RegularLift.lean) |
 | LogarithmicDerivative | 1 | [DerivationExistence/Main](Main.lean) → [LogarithmicDerivative/BasePointFree](../LogarithmicDerivative/BasePointFree.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

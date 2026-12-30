@@ -16,17 +16,47 @@ One exit from this directory is [Integrability](Integrability.lean), imported by
 
 [Integral/Integrability](Integrability.lean) → [Curve/Integral](../Integral.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Integrability.lean](Integrability.lean#L235) at line 235
+## Statement of `integralA_det`
 
-~~~lean
-theorem AreaIntegrable.finite_meas (hi : S.AreaIntegrable h) : IsFiniteMeasure (S.meas h) :=
-~~~
+In this directory, [Integral.Measure](Measure.lean#L146) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Measure.lean](Measure.lean#L146) at line 146
+- $( c : \mathbb{C} )$
 
-~~~lean
-theorem integralA_det (c : ℂ) :
-~~~
+Here $\mathbf{N1}$ denotes `restrictScalars`.
+
+The conclusion is
+
+$$
+( ( ( 1 : \mathbb{C} \to L [ \mathbb{C} ] \thinspace \mathbb{C} ) . \mathsf{smulRight} \thinspace c ) . \mathbf{N1} \thinspace \mathbb{R} ) . \mathsf{det} = \mathsf{Complex} . \mathsf{normSq} \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem integralA_det
+    (c : ℂ) :
+    (((1 : ℂ →L[ℂ] ℂ).smulRight c).restrictScalars ℝ).det = Complex.normSq c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Tensors"]
+    m1["Measure"]
+    m2["Parametrization"]
+    m3["Integral"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Curve.Tensors](../Tensors.lean) · [Integral.Measure](Measure.lean) · [Integral.Parametrization](Parametrization.lean) · [Curve.Integral](../Integral.lean)
 
 ## Files here
 
@@ -54,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Integral.lean | 4 | [Integral/Integrability](Integrability.lean) → [Curve/Integral](../Integral.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

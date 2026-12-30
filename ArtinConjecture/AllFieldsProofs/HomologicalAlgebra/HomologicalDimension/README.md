@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [AllFields/Chains
 
 [HomologicalDimension/Main](Main.lean) → [Chains/HomologicalDimension](../../../AllFields/Chains/HomologicalDimension.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L64) at line 64
+## Statement of `homologicalDimension_bounds`
 
-~~~lean
-theorem arith_closed : Arith := homologicalDimension_bounds.2.2.2
-~~~
+In this directory, [HomologicalDimension.Main](Main.lean#L56) gives the following theorem. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L9) at line 9
+The conclusion is
 
-~~~lean
-def OfInjective : Prop :=
-~~~
+$$
+\mathsf{OfInjective} \land \mathsf{OfFiniteIndex} \land \mathsf{Rat} \land \mathsf{Arith}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem homologicalDimension_bounds :
+    OfInjective ∧ OfFiniteIndex ∧ Rat ∧ Arith
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AwayFromOne"]
+    m1["Main"]
+    m2["Injective<br/>HomomorphismMackey"]
+    m3["IntegralEmbedding"]
+    m4["HomologicalDimension"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[HomologicalDimension.AwayFromOne](AwayFromOne.lean) · [HomologicalDimension.Main](Main.lean) · [HomologicalDimension.InjectiveHomomorphismMackey](InjectiveHomomorphismMackey.lean) · [HomologicalDimension.IntegralEmbedding](IntegralEmbedding.lean) · [Chains.HomologicalDimension](../../../AllFields/Chains/HomologicalDimension.lean)
 
 ## Files here
 
@@ -67,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TensorInduction | 2 | [HomologicalDimension/Reduction](Reduction.lean) → [TensorInduction/Statement](../TensorInduction/Statement.lean) |
 | AllFields | 1 | [HomologicalDimension/Main](Main.lean) → [Chains/HomologicalDimension](../../../AllFields/Chains/HomologicalDimension.lean) |
 | Lattices | 1 | [HomologicalDimension/Lemmas](Lemmas.lean) → [LatticeChainComplex/Defs](../../Lattices/LatticeChainComplex/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

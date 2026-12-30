@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Complexes/Ordina
 
 [AffineTrace/Main](Main.lean) → [OrdinaryChains/Trace](../Trace.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L72) at line 72
+## Statement of `Step.exists_div`
 
-~~~lean
-theorem main : ∃ tr : List (Q × H) → Set Q → ℤ_[p],
-~~~
+In this directory, [AffineTrace.TranslationCohomology](TranslationCohomology.lean#L80) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WildTrace.lean](WildTrace.lean#L66) at line 66
+- $\lbrace t \rbrace$
 
-~~~lean
-theorem exists_wildTrace (χ : H →* ℤ_[p]) (ori : ∀ γ : H, ActsOnOrientationBy e (DistribSMul.toAddMonoidHom Q γ) (χ γ)) (π : H →* H) (cπ : Continuous π)
-~~~
+- $( h : A . \mathsf{Step} \thinspace t \thinspace N \thinspace N^{\prime} )$
+
+The conclusion is
+
+$$
+\exists V , A . \mathsf{IsOp} \thinspace V \land \forall c \thinspace s , c \thinspace s \in N^{\prime} \to A . T \thinspace t \thinspace ( V \thinspace c \thinspace s ) - c \thinspace s \in N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Step.exists_div
+    {t}
+    (h : A.Step t N N') :
+    ∃ V, A.IsOp V ∧ ∀ c s, c s ∈ N' → A.T t (V c s) - c s ∈ N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KuhnCube"]
+    m1["TranslationCohomology"]
+    m2["HochschildSerre"]
+    m3["InvariantMeasures"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Basic.KuhnCube](../../KroneckerClass/Basic/KuhnCube.lean) · [AffineTrace.TranslationCohomology](TranslationCohomology.lean) · [AffineTrace.HochschildSerre](HochschildSerre.lean) · [AffineTrace.InvariantMeasures](InvariantMeasures.lean)
 
 ## Files here
 
@@ -60,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Trace.lean | 1 | [AffineTrace/Main](Main.lean) → [OrdinaryChains/Trace](../Trace.lean) |
 | TraceDefs.lean | 1 | [AffineTrace/Main](Main.lean) → [OrdinaryChains/TraceDefs](../TraceDefs.lean) |
 | ZetaOperator | 1 | [AffineTrace/WildLattice](WildLattice.lean) → [AmalgamEnds/AdelicLatticeIndex](../../ZetaOperator/AmalgamEnds/AdelicLatticeIndex.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

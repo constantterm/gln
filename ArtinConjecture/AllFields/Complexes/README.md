@@ -16,17 +16,49 @@ One exit from this directory is [ZetaOperator/KatzMeasure/SelmerDeterminant](Zet
 
 [KatzMeasure/SelmerDeterminant](ZetaOperator/KatzMeasure/SelmerDeterminant.lean) → [ParallelLoci/Ordinary](../EveryField/ParallelLoci/Ordinary.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ZetaOperator/KatzMeasure/SelmerDeterminant.lean](ZetaOperator/KatzMeasure/SelmerDeterminant.lean#L169) at line 169
+## Statement of `iwasawa`
 
-~~~lean
-theorem katz_zeta (I : ∀ B : Base p, B.IsStd → Inputs B) [Algebra ℤ_[p] W] {κ : KroneckerClassFamily E W} (s : κ.Std) :
-~~~
+In this subtree, [Basic.BorelIwasawa](OrdinaryChains/Basic/BorelIwasawa.lean#L75) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OrdinaryChains/Stage.lean](OrdinaryChains/Stage.lean#L38) at line 38
+- $( a : \mathsf{GA} \thinspace K \thinspace N )$
 
-~~~lean
-theorem HasSplitArtinAndInjectiveUnits.units_st {S : F.Lev} (h : S.HasSplitArtinAndInjectiveUnits) (j : ℕ) : ∀ᶠ m in NatHyperfilter, ∀ u : (F.StageField m)ˣ, Cx.IsSUnit (S.st m) (Cx.princ u) →
-~~~
+The conclusion is
+
+$$
+\exists b \in \mathsf{borel}_{2} \thinspace N \thinspace K , a \cdot b \in \mathsf{cong} \thinspace 1 \thinspace K \thinspace N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem iwasawa
+    (a : GA K N) :
+    ∃ b ∈ borel₂ N K, a * b ∈ cong 1 K N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Components"]
+    m1["BorelIwasawa"]
+    m2["Epsilon"]
+    m3["CompactInduction"]
+    m4["PrincipalSeries"]
+    m5["HyperplaneLatticeSpace"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Local.Components](OrdinaryChains/Local/Components.lean) · [Basic.BorelIwasawa](OrdinaryChains/Basic/BorelIwasawa.lean) · [OrdinaryChains.Epsilon](OrdinaryChains/Epsilon.lean) · [Basic.CompactInduction](OrdinaryChains/Basic/CompactInduction.lean) · [Basic.PrincipalSeries](OrdinaryChains/Basic/PrincipalSeries.lean) · [PoleLemma.HyperplaneLatticeSpace](ZetaOperator/PoleLemma/HyperplaneLatticeSpace.lean)
 
 ## Subdirectories
 
@@ -70,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SphereSpectrum | 74 | [KroneckerClass/Affine](KroneckerClass/Affine.lean) → [SphereSpectrum/ZetaOperator](../SphereSpectrum/ZetaOperator.lean) |
 | PatchedComplexes | 48 | [KroneckerClass/KatzMeasureDefs](KroneckerClass/KatzMeasureDefs.lean) → [PatchedChains/Defs](../PatchedComplexes/PatchedChains/Defs.lean) |
 | Assembly | 8 | [Stages/Places](OrdinaryChains/Stages/Places.lean) → [Assembly/OrdinarySupport](../Assembly/OrdinarySupport.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

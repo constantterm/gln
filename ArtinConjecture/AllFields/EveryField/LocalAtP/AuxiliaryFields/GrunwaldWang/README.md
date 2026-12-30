@@ -16,17 +16,47 @@ One exit from this directory is [CyclicExtension](CyclicExtension.lean), importe
 
 [GrunwaldWang/CyclicExtension](CyclicExtension.lean) → [AuxiliaryFields/DegreePExtension](../DegreePExtension.lean) → … 6 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [CyclicExtension.lean](CyclicExtension.lean#L29) at line 29
+## Statement of `map_one`
 
-~~~lean
-theorem exists_grunwaldWang_cyclic_extension (hp : p ≠ 2) {F : LimitField p} (fx : IsFixedField F.toSubgroup) (real : ∀ g, g * complexConjugation p * g⁻¹ ∈ F)
-~~~
+In this directory, [GrunwaldWang.KernelField](KernelField.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KernelField.lean](KernelField.lean#L167) at line 167
+- $( P : \mathsf{Pre} \thinspace D \thinspace X \thinspace M \thinspace \chi )$
 
-~~~lean
-theorem Pre.exists_L₀ {D : Setting p} {X : Finset ℕ} {M : ℕ} {χ : 𝔾 p → ZMod (p ^ M)} (P : Pre D X M χ) {x : 𝔾 p}
-~~~
+The conclusion is
+
+$$
+\chi \thinspace 1 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem map_one
+    (P : Pre D X M χ) :
+    χ 1 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["KernelField"]
+    m2["UnramifiedCharacter"]
+    m3["GammaOne"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[AuxiliaryFields.Defs](../Defs.lean) · [GrunwaldWang.KernelField](KernelField.lean) · [AuxiliaryFields.UnramifiedCharacter](../UnramifiedCharacter.lean) · [AuxiliaryFields.GammaOne](../GammaOne.lean) · [AuxiliaryFields.Main](../Main.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | DegreePExtension.lean | 2 | [GrunwaldWang/CyclicExtension](CyclicExtension.lean) → [AuxiliaryFields/DegreePExtension](../DegreePExtension.lean) |
 | UnramifiedCharacter.lean | 2 | [GrunwaldWang/KernelField](KernelField.lean) → [AuxiliaryFields/UnramifiedCharacter](../UnramifiedCharacter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

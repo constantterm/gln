@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [LanglandsGroup/M
 
 [GL3/Main](Main.lean) → [Models/Main](../../Models/Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L21) at line 21
+## Statement of `symmetric_pair`
 
-~~~lean
-theorem represents_rankThree [CountablyMany] [Motives.HasReadings L]
-~~~
+In this directory, [GL3.InducedAndTwistedAdjoint](InducedAndTwistedAdjoint.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IrreducibleUniqueness.lean](IrreducibleUniqueness.lean#L71) at line 71
+- $( a \thinspace b : \mathbb{C} )$
 
-~~~lean
-theorem orthogonal_of_not [IsTopologicalGroup G] (K : AllSatisfyClassicalTheorems Q F) (tame : Tame (Q.α π))
-~~~
+The conclusion is
+
+$$
+\mathsf{symmetric} \thinspace 2 \thinspace \lbrace a , b \rbrace = \lbrace a \cdot a , a \cdot b , b \cdot b \rbrace
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem symmetric_pair
+    (a b : ℂ) :
+    symmetric 2 {a, b} = {a * a, a * b, b * b}
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Tower"]
+    m1["InducedAndTwistedAdjoint"]
+    m2["RegularRepresentation"]
+    m3["GeometricProgressions"]
+    m4["Steinberg"]
+    m5["Envelope"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Reductions.Tower](../../../Foundations/Motives/Reductions/Tower.lean) · [GL3.InducedAndTwistedAdjoint](InducedAndTwistedAdjoint.lean) · [Arithmetic.RegularRepresentation](../../../Foundations/Motives/Arithmetic/RegularRepresentation.lean) · [ArtinInduction.GeometricProgressions](../../../Foundations/Motives/ArtinInduction/GeometricProgressions.lean) · [GL3.Steinberg](Steinberg.lean) · [GL3.Envelope](Envelope.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FormsAsCovers | 1 | [GL3/IrreducibleUniqueness](IrreducibleUniqueness.lean) → [ConverseTheorem/IrreducibleCharacter](../../../FormsAsCovers/Correspondence/ConverseTheorem/IrreducibleCharacter.lean) |
 | Models | 1 | [GL3/Main](Main.lean) → [Models/Main](../../Models/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

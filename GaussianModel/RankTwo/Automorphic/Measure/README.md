@@ -16,17 +16,47 @@ One exit from this directory is [Poisson/FourierSeries](Poisson/FourierSeries.le
 
 [Poisson/FourierSeries](Poisson/FourierSeries.lean) → [Automorphic/AdelicGroups](../../../Ramanujan/Automorphic/AdelicGroups.lean) → … 2 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Poisson/FourierSeries.lean](Poisson/FourierSeries.lean#L168) at line 168
+## Statement of `exists_triangular`
 
-~~~lean
-theorem Periodic.eq_zero (p : Periodic f) (c : Continuous f) (h : ∀ a, mode f a = 0) (x) : f x = 0 :=
-~~~
+In this directory, [Measure.Iwasawa](Iwasawa.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Iwasawa.lean](Iwasawa.lean#L90) at line 90
+- $( h : g . 1 \thinspace 1 \thinspace 0 = 0 )$
 
-~~~lean
-theorem exists_iwasawa_special {g : GA F} (h : g.det = 1) :
-~~~
+The conclusion is
+
+$$
+\exists x \thinspace a \thinspace d , g = \mathsf{upperRightHom} \thinspace x \cdot \mathsf{diagonalGL} \thinspace a \thinspace d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_triangular
+    (h : g.1 1 0 = 0) :
+    ∃ x a d, g = upperRightHom x * diagonalGL a d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Iwasawa"]
+    m2["AdelicPlane"]
+    m3["Existence"]
+    m4["Averaging"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Measure.Defs](Defs.lean) · [Measure.Iwasawa](Iwasawa.lean) · [Measure.AdelicPlane](AdelicPlane.lean) · [Vectors.Existence](../Vectors/Existence.lean) · [EigenformExistence.Averaging](../EigenformExistence/Averaging.lean)
 
 ## Subdirectories
 
@@ -74,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Shimura | 6 | [Measure/Iwasawa](Iwasawa.lean) → [Mellin/TestFunction](../Shimura/Mellin/TestFunction.lean) |
 | SteinbergForms | 6 | [Poisson/BasicFunctions](Poisson/BasicFunctions.lean) → [StandardLFunction/TestFunctions](../../../SteinbergForms/TrueCovers/StandardLFunction/TestFunctions.lean) |
 | RankinSelberg | 5 | [Measure/AdelicPlane](AdelicPlane.lean) → [RankinSelberg/IntegralNotation](../RankinSelberg/IntegralNotation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

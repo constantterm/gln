@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [UnipotentPart/As
 
 [CocycleExtension/Main](Main.lean) → [Assembly/Main](../Assembly/Main.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `exists_dual_apply_eq_one_of_ne_one`
 
-~~~lean
-theorem weightsSplitExtension_of_hypotheses (r0 : R0) (w1 : W1) (fe : UniversalCharacterExists) (zv : CocyclesFromValues) (bc : UniversalCharacterBaseChange) (hs : HS) : WeightsSplitExtension := by
-~~~
+In this directory, [CocycleExtension.Cocycles](Cocycles.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Splitting.lean](Splitting.lean#L94) at line 94
+- $( h : \psi \ne 1 )$
 
-~~~lean
-theorem exists_linearMap_splitting_extension [Pf E] (w1 : W1) (hp : p ≠ 2) (ax : W.Ax) {V' : Type} [AddCommGroup V'] [Module (PadicAlgCl p) V'] {ρ' : U →* End (PadicAlgCl p) V'} {w w' : ℝ}
-~~~
+Here $\mathbf{N1}$ denotes `characterCoboundary`.
+
+The conclusion is
+
+$$
+\exists l : \mathsf{Dual} \thinspace K \thinspace ( O \to K ) , l \thinspace ( \mathbf{N1} \thinspace \psi ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_dual_apply_eq_one_of_ne_one
+    (h : ψ ≠ 1) :
+    ∃ l : Dual K (O → K), l (characterCoboundary ψ) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnipotentPartStatements"]
+    m1["Cocycles"]
+    m2["Splitting"]
+    m3["LayerHomology"]
+    m4["DualNumberTraceMain"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[MarkedExtensions.UnipotentPartStatements](../../UnipotentPartStatements.lean) · [CocycleExtension.Cocycles](Cocycles.lean) · [CocycleExtension.Splitting](Splitting.lean) · [CommonKernel.LayerHomology](../../../InfiniteGeometricImage/WeightsOfLogarithms/CommonKernel/LayerHomology.lean) · [IrreducibleLayer.DualNumberTraceMain](../../../IrreducibleLayers/IrreducibleLayer/DualNumberTraceMain.lean)
 
 ## Files here
 
@@ -57,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Cocycles | 1 | [CocycleExtension/Splitting](Splitting.lean) → [Cocycles/CocycleDimension](../Cocycles/CocycleDimension.lean) |
 | InfiniteGeometricImage | 1 | [CocycleExtension/Cocycles](Cocycles.lean) → [CommonKernel/LayerHomology](../../../InfiniteGeometricImage/WeightsOfLogarithms/CommonKernel/LayerHomology.lean) |
 | IrreducibleLayers | 1 | [CocycleExtension/Cocycles](Cocycles.lean) → [IrreducibleLayer/DualNumberTraceMain](../../../IrreducibleLayers/IrreducibleLayer/DualNumberTraceMain.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

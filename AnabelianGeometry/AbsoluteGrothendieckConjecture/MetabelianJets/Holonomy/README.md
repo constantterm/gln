@@ -16,17 +16,55 @@ One exit from this directory is [Automorphisms/Main](Automorphisms/Main.lean), i
 
 [Automorphisms/Main](Automorphisms/Main.lean) → [MetabelianJets/HolonomyTheorem](../HolonomyTheorem.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Automorphisms/Main.lean](Automorphisms/Main.lean#L27) at line 27
+## Statement of `exists_singleLevelHolonomyConclusion`
 
-~~~lean
-theorem is_main : LinePlaneAutomorphisms p := by
-~~~
+In this directory, [Holonomy.SingleLevelStatement](SingleLevelStatement.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BoundedPrimitives/Main.lean](BoundedPrimitives/Main.lean#L68) at line 68
+- $( h : \mathbf{N1} )$
 
-~~~lean
-theorem boundedPrimitivesSeparation_holds₂ (p : ℕ) [Fact p.Prime] : BoundedPrimitivesSeparation p := by
-~~~
+- $( h^{\prime} : \mathbf{N2} )$
+
+- $( m : \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `ClassOrbitHolonomy`, $\mathbf{N2}$ denotes `InvariantBlockHolonomy`, $\mathbf{N3}$ denotes `SingleLevelHolonomyConclusion`.
+
+The conclusion is
+
+$$
+\exists K , 1 \le K \land \mathbf{N3} \thinspace m \thinspace K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_singleLevelHolonomyConclusion
+    (h : ClassOrbitHolonomy)
+    (h' : InvariantBlockHolonomy)
+    (m : ℕ) :
+    ∃ K, 1 ≤ K ∧ SingleLevelHolonomyConclusion m K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["SingleLevelStatement"]
+    m2["BlockDefs"]
+    m3["Main"]
+    m4["LevelForms"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Holonomy.Statements](Statements.lean) · [Holonomy.SingleLevelStatement](SingleLevelStatement.lean) · [BlocksAndHolonomy.BlockDefs](../../BlocksAndHolonomy/BlockDefs.lean) · [ChoiceOfRadii.Main](ChoiceOfRadii/Main.lean) · [SingleLevel.LevelForms](SingleLevel/LevelForms.lean)
 
 ## Subdirectories
 
@@ -69,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | HolonomyTheorem.lean | 8 | [Automorphisms/Main](Automorphisms/Main.lean) → [MetabelianJets/HolonomyTheorem](../HolonomyTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

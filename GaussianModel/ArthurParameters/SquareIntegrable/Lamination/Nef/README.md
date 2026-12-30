@@ -16,17 +16,42 @@ One exit from this directory is [ColouredModule](ColouredModule.lean), imported 
 
 [Nef/ColouredModule](ColouredModule.lean) → [Lift/Main](../../../Tower/Lift/Main.lean) → … 5 modules … → [Results/Beyond](../../../../../Results/Beyond.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ColouredModule.lean](ColouredModule.lean#L114) at line 114
+## Statement of `presents_zero`
 
-~~~lean
-theorem additive_rootEuler : Variety.IsAdditive π.Z fun V : P.Mod => V.rootEuler p 0 := by
-~~~
+In this directory, [Nef.TensorAlgebra](TensorAlgebra.lean#L105) gives the following theorem. Section variables and instances remain in scope.
 
-From [CornerClass.lean](CornerClass.lean#L54) at line 54
+The conclusion is
 
-~~~lean
-theorem hasClass_corner (sm : P.SmoothAlong π.I) : (L.operators p sm L.c_ne).HasClass (L.action hD (cornerAtlas M G h) F)
-~~~
+$$
+\exists M \thinspace \pi , E . \mathsf{Presents} \thinspace \delta \thinspace 0 \thinspace M \thinspace \pi \land \forall v \thinspace G , \pi \thinspace ( \mathsf{letter} \thinspace X \thinspace E . U \thinspace v \cdot G ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem presents_zero :
+    ∃ M π, E.Presents δ 0 M π ∧ ∀ v G, π (letter X E.U v * G) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TensorRegular"]
+    m1["TensorAlgebra"]
+    m2["Limit"]
+    m3["WordRelations"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Nef.TensorRegular](TensorRegular.lean) · [Nef.TensorAlgebra](TensorAlgebra.lean) · [Operators.Limit](../../../../Ramanujan/Laminations/Operators/Limit.lean) · [Nef.WordRelations](WordRelations.lean)
 
 ## Files here
 
@@ -67,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Tower | 2 | [Nef/ColouredModule](ColouredModule.lean) → [Lift/Main](../../../Tower/Lift/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

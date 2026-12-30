@@ -16,17 +16,47 @@ One exit from this directory is [JacobianFixedPointOfAction](JacobianFixedPointO
 
 [PartialActions/JacobianFixedPointOfAction](JacobianFixedPointOfAction.lean) → [AlgebraicGroupStructure/JacobianProperOfTrivialAffineSubgroups](../AlgebraicGroupStructure/JacobianProperOfTrivialAffineSubgroups.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [JacobianFixedPointOfAction.lean](JacobianFixedPointOfAction.lean#L283) at line 283
+## Statement of `mem_auxiliaryOpen`
 
-~~~lean
-theorem GoodReductionJacobian.PartialAction.exists_defined_act_eq_of_forall_act_eq
-~~~
+In this directory, [PartialActions.JacobianStableSubsetOfNonProper](JacobianStableSubsetOfNonProper.lean#L170) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JacobianAffineOfFixedPoint.lean](JacobianAffineOfFixedPoint.lean#L2036) at line 2036
+- $\lbrace x : X \rbrace$
 
-~~~lean
-theorem GoodReductionJacobian.PartialAction.isAffine_of_forall_exists_defined_act_eq
-~~~
+The conclusion is
+
+$$
+x \in D . \mathsf{Uo} \leftrightarrow \forall k , x \in D . U \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mem_auxiliaryOpen
+    {x : X} :
+    x ∈ D.Uo ↔ ∀ k, x ∈ D.U k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["JacobianKrullCodimension<br/>OneImageClosure"]
+    m1["JacobianStable<br/>SubsetOfNonProper"]
+    m2["JacobianMaximal<br/>ActionAssociative"]
+    m3["RelativeGroupLaw"]
+    m4["JacobianProperOf<br/>TrivialAffineSubgroups"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PartialActions.JacobianKrullCodimensionOneImageClosure](JacobianKrullCodimensionOneImageClosure.lean) · [PartialActions.JacobianStableSubsetOfNonProper](JacobianStableSubsetOfNonProper.lean) · [PartialActions.JacobianMaximalActionAssociative](JacobianMaximalActionAssociative.lean) · [AbelianSchemes.RelativeGroupLaw](../../../Definitions/AbelianSchemes/RelativeGroupLaw.lean) · [AlgebraicGroupStructure.JacobianProperOfTrivialAffineSubgroups](../AlgebraicGroupStructure/JacobianProperOfTrivialAffineSubgroups.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AlgebraicGroupStructure | 3 | [PartialActions/JacobianAffineOfFixedPoint](JacobianAffineOfFixedPoint.lean) → [AlgebraicGroupStructure/JacobianProperOfTrivialAffineSubgroups](../AlgebraicGroupStructure/JacobianProperOfTrivialAffineSubgroups.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [Conclusion](Conclusion.lean), imported by [Abso
 
 [LatticeCellBound/Conclusion](Conclusion.lean) → [SecondMomentCircles/Lemmas](../Lemmas.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UniformLevel.lean](UniformLevel.lean#L71) at line 71
+## Statement of `exists_Pn_lt`
 
-~~~lean
-theorem exists_uniform_level_nonvanishing {G : Type} [Group G] [Finite G] {Z : Type} [TopologicalSpace Z] {ι : Type}
-~~~
+In this directory, [LatticeCellBound.UniformLevel](UniformLevel.lean#L65) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FourierBound.lean](FourierBound.lean#L62) at line 62
+- $\lbrace r : \mathbb{R} \rbrace$
 
-~~~lean
-theorem fourier_bound_res_indicator (hD1 : D1_Cut p) (hD1F : AddCharIntegerKernelFacts p) {ι : Type} [Fintype ι]
-~~~
+- $( \mathsf{hr} : 0 \lt r )$
+
+The conclusion is
+
+$$
+\exists m : \mathbb{N} , \mathsf{InvPrimePow}_{2} \thinspace p \thinspace m \lt r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_Pn_lt
+    {r : ℝ}
+    (hr : 0 < r) :
+    ∃ m : ℕ, InvPrimePow₂ p m < r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ThreeEigenformVanishing"]
+    m1["UniformLevel"]
+    m2["EigenformPieces"]
+    m3["OrbitSums"]
+    m4["LocalOrbitBound"]
+    m5["FiniteFourierAnalysis"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LatticeCellBound.ThreeEigenformVanishing](ThreeEigenformVanishing.lean) · [LatticeCellBound.UniformLevel](UniformLevel.lean) · [Statements.EigenformPieces](../Statements/EigenformPieces.lean) · [Statements.OrbitSums](../Statements/OrbitSums.lean) · [LatticeCellBound.LocalOrbitBound](LocalOrbitBound.lean) · [CuspWeights.FiniteFourierAnalysis](../../PuncturedSurfaceWeights/CuspWeights/FiniteFourierAnalysis.lean)
 
 ## Files here
 
@@ -68,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProcyclicMoments | 1 | [LatticeCellBound/FourierBound](FourierBound.lean) → [LatticeSliceGrowth/SliceFourierTransform](../../ProcyclicMoments/LatticeSliceGrowth/SliceFourierTransform.lean) |
 | PuncturedSurfaceWeights | 1 | [LatticeCellBound/UniformLevel](UniformLevel.lean) → [CuspWeights/FiniteFourierAnalysis](../../PuncturedSurfaceWeights/CuspWeights/FiniteFourierAnalysis.lean) |
 | SurfaceQuotient | 1 | [LatticeCellBound/UniformLevel](UniformLevel.lean) → [IntegralClasses/CosetFunctions](../../SurfaceQuotient/IntegralClasses/CosetFunctions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

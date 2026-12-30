@@ -16,17 +16,49 @@ One exit from this directory is [Majorant](Majorant.lean), imported by [RankinSe
 
 [Integrability/Majorant](Majorant.lean) → [LocalIntegrals/ThetaIntegrable](../ThetaIntegrable.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Majorant.lean](Majorant.lean#L85) at line 85
+## Statement of `act_eq_iff`
 
-~~~lean
-theorem major {c : RamanujanSelberg.Ad k ≃+* RamanujanSelberg.Ad k} (hc : ArtinGalois.AutomorphicAnalyticInputs.IsConj c) (pos : 0 < N) : ∃ κ : ℕ, ∀ C : Set (FiniteAdeles₄ k), IsCompact C → ∃ f : Ramanu…
-~~~
+In this directory, [Integrability.RationalOrbit](RationalOrbit.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RationalOrbit.lean](RationalOrbit.lean#L46) at line 46
+- $( x \thinspace y : \mathbf{N1} . G \thinspace k \thinspace N )$
 
-~~~lean
-theorem exists_centre {k : Type} [Field k] [NumberField k] [IsCMField k] {c : RamanujanSelberg.Ad k ≃+* RamanujanSelberg.Ad k} (hc : ArtinGalois.AutomorphicAnalyticInputs.IsConj c) {L : ℕ} (pos : 0 < L) :
-~~~
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+g . \mathsf{act} \thinspace 1 \thinspace x = g . \mathsf{act} \thinspace 1 \thinspace y \leftrightarrow g . \mathsf{bar} \thinspace ( x \cdot y^{-1} ) = x \cdot y^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem act_eq_iff
+    (x y : RamanujanSelberg.G k N) :
+    g.act 1 x = g.act 1 y ↔ g.bar (x * y⁻¹) = x * y⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RepresentativeCount"]
+    m1["RationalOrbit"]
+    m2["AdelicModel"]
+    m3["RationalEmbedding"]
+    m4["ThetaIntegrable"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ThetaConvergence.RepresentativeCount](../../../../../GaloisFields/AutomorphicForms/ThetaConvergence/RepresentativeCount.lean) · [Integrability.RationalOrbit](RationalOrbit.lean) · [UnitaryTraceFormula.AdelicModel](../../UnitaryTraceFormula/AdelicModel.lean) · [KernelUnfolding.RationalEmbedding](../../../../../GaloisFields/TraceFormula/KernelUnfolding/RationalEmbedding.lean) · [LocalIntegrals.ThetaIntegrable](../ThetaIntegrable.lean)
 
 ## Files here
 
@@ -57,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ThetaIntegrable.lean | 2 | [Integrability/Majorant](Majorant.lean) → [LocalIntegrals/ThetaIntegrable](../ThetaIntegrable.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

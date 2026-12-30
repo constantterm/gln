@@ -16,17 +16,55 @@ One exit from this directory is [Galois](Galois.lean), imported by [PatchedCompl
 
 [Refinement/Galois](Galois.lean) → [TangentVariation/Main](../../../PatchedComplexes/TangentVariation/Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Galois.lean](Galois.lean#L142) at line 142
+## Statement of `lifts`
 
-~~~lean
-theorem exists_fraction (le : I0 _ b S ≤ z.ker) (suits : Suits z a) : ∃ s ∉ z.ker, ∃ r ∉ z.ker,
-~~~
+In this directory, [Refinement.Galois](Galois.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L198) at line 198
+- $( l : S \le T )$
 
-~~~lean
-theorem continues_flat (h𝒬 : 𝒬 ∈ BaseChange₃.fresh F) (α : Root F (n + 1)) : Γ.Continues 𝒬 (Γ.Flat α) := by
-~~~
+- $( \mathsf{hT} : T . \mathsf{Full} )$
+
+- $( \mathsf{mem} : a \in S . U_{0} )$
+
+The conclusion is
+
+$$
+\exists a^{\prime} : T . H , \mathsf{Lifts} \thinspace a \thinspace a^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lifts
+    (l : S ≤ T)
+    (hT : T.Full)
+    (mem : a ∈ S.U₀) :
+    ∃ a' : T.H, Lifts a a'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["VanishingOrder.Main"]
+    m1["Galois"]
+    m2["JointDefs"]
+    m3["DiamondRationalFunction"]
+    m4["TangentVariation.Main"]
+    m5["SectionFive.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[VanishingOrder.Main](../../../BaseChange/VanishingOrder/Main.lean) · [Refinement.Galois](Galois.lean) · [Theorems.JointDefs](../Theorems/JointDefs.lean) · [GaloisPoints.DiamondRationalFunction](../../../GaloisPoints/DiamondRationalFunction.lean) · [TangentVariation.Main](../../../PatchedComplexes/TangentVariation/Main.lean) · [SectionFive.Main](../SectionFive/Main.lean)
 
 ## Files here
 
@@ -60,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PatchedComplexes | 1 | [Refinement/Galois](Galois.lean) → [TangentVariation/Main](../../../PatchedComplexes/TangentVariation/Main.lean) |
 | SectionFive | 1 | [Refinement/Galois](Galois.lean) → [SectionFive/Main](../SectionFive/Main.lean) |
 | Theorems | 1 | [Refinement/Galois](Galois.lean) → [Theorems/Level](../Theorems/Level.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

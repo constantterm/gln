@@ -16,17 +16,46 @@ One exit from this directory is [UnramifiedInvolution](UnramifiedInvolution.lean
 
 [HasseNorm/UnramifiedInvolution](UnramifiedInvolution.lean) → [AlgebrasWithInvolution/Landherr](../../Adeles/AlgebrasWithInvolution/Landherr.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UnramifiedInvolution.lean](UnramifiedInvolution.lean#L31) at line 31
+## Statement of `ex_split`
 
-~~~lean
-theorem hasseU [Algebra E M] [StarModule E M] (unr : UnitaryLift.Unr E)
-~~~
+In this directory, [HasseNorm.FieldWithInvolution](FieldWithInvolution.lean#L671) gives the following theorem. Section variables and instances remain in scope.
 
-From [FieldWithInvolution.lean](FieldWithInvolution.lean#L671) at line 671
+The conclusion is
 
-~~~lean
-theorem ex_split : ∃ w0 : Pl E, conjPlace E w0 ≠ w0 := by
-~~~
+$$
+\exists \mathsf{w0} : \mathsf{Pl} \thinspace E , \mathsf{conjPlace} \thinspace E \thinspace \mathsf{w0} \ne \mathsf{w0}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex_split :
+    ∃ w0 : Pl E, conjPlace E w0 ≠ w0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ShortNames"]
+    m1["FieldWithInvolution"]
+    m2["CyclicAlgebra"]
+    m3["UnimodularBinaryForms"]
+    m4["ArchimedeanCoordinates"]
+    m5["StrongApproximation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.ShortNames](../../../../ForMathlib/Compatibility/ShortNames.lean) · [HasseNorm.FieldWithInvolution](FieldWithInvolution.lean) · [BrauerGroup.CyclicAlgebra](../BrauerGroup/CyclicAlgebra.lean) · [Landherr.UnimodularBinaryForms](../../NumberFields/Landherr/UnimodularBinaryForms.lean) · [MatrixLatticeDatum.ArchimedeanCoordinates](../../TraceFormula/MatrixLatticeDatum/ArchimedeanCoordinates.lean) · [AlgebrasWithInvolution.StrongApproximation](../../Adeles/AlgebrasWithInvolution/StrongApproximation.lean)
 
 ## Files here
 
@@ -57,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Adeles | 3 | [HasseNorm/UnramifiedInvolution](UnramifiedInvolution.lean) → [AlgebrasWithInvolution/Landherr](../../Adeles/AlgebrasWithInvolution/Landherr.lean) |
 | TraceFormula | 3 | [HasseNorm/FieldWithInvolution](FieldWithInvolution.lean) → [MatrixLatticeDatum/ArchimedeanCoordinates](../../TraceFormula/MatrixLatticeDatum/ArchimedeanCoordinates.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

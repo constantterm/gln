@@ -16,17 +16,46 @@ One exit from this directory is [Towers](Towers.lean), imported by [Foundations/
 
 [BitsToNames/Towers](Towers.lean) → [Places/Alphabets](../Alphabets.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Towers.lean](Towers.lean#L110) at line 110
+## Statement of `limitFiltration_zero`
 
-~~~lean
-theorem towers_lim (m : ModelOn Bit) : Towers LeveledPartitionParty.Chain (joinDeg (limitFiltration m)) fun ℓ => limSys (m.Δ ℓ) :=
-~~~
+In this directory, [BitsToNames.Limit](Limit.lean#L52) gives the following theorem. Section variables and instances remain in scope.
 
-From [NormalLaws.lean](NormalLaws.lean#L48) at line 48
+Here $\mathbf{N1}$ denotes `limitFiltration`.
 
-~~~lean
-theorem tendsto_integral_normalPair {p q r : ℕ → ℝ} {p' q' r' : ℝ} (hp : Tendsto p atTop (𝓝 p'))
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace m \thinspace \mathsf{zero} = m . F \thinspace \mathsf{zero}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem limitFiltration_zero :
+    limitFiltration m zero = m.F zero
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NormalLaws"]
+    m1["Limit"]
+    m2["BitApproximants"]
+    m3["Words"]
+    m4["Towers"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[BitsToNames.NormalLaws](NormalLaws.lean) · [BitsToNames.Limit](Limit.lean) · [Alphabets.BitApproximants](../Alphabets/BitApproximants.lean) · [WordLimit.Words](../WordLimit/Words.lean) · [BitsToNames.Towers](Towers.lean)
 
 ## Files here
 
@@ -60,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ModelLaws | 1 | [BitsToNames/NormalLaws](NormalLaws.lean) → [ModelLaws/JointNormality](../ModelLaws/JointNormality.lean) |
 | NumberFields | 1 | [BitsToNames/NormalLaws](NormalLaws.lean) → [FiltrationSteps/NormalSteps](../../../NumberFields/Effective/FiltrationSteps/NormalSteps.lean) |
 | WittJets | 1 | [BitsToNames/NormalLaws](NormalLaws.lean) → [LiouvillePoints/Reduction](../../WittJets/LiouvillePoints/Reduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

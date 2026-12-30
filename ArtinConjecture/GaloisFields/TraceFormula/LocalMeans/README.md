@@ -16,17 +16,45 @@ One exit from this directory is [LocalContinuation](LocalContinuation.lean), imp
 
 [LocalMeans/LocalContinuation](LocalContinuation.lean) → [EpsilonFactors/UnitaryNorm](../../../SolubleLayers/AutomorphicForms/EpsilonFactors/UnitaryNorm.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalContinuation.lean](LocalContinuation.lean#L18) at line 18
+## Statement of `th_pos`
 
-~~~lean
-theorem locCont9_of (hSU : ArtinGalois.BaseChangeLemmaOfInputs.WeylSU) (hSp : ArtinGalois.BaseChangeLemmaOfInputs.WeylIntegrationSymplectic) (hB : SatakeBoundAndDual) (hA3 : ArtinGalois.PW.CompactGroupM…
-~~~
+In this directory, [LocalMeans.ProductLimit](ProductLimit.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DatumInBall.lean](DatumInBall.lean#L255) at line 255
+- $( R : \mathbb{N} )$
 
-~~~lean
-theorem norm_dz_le_of_reg_zero {B : Base} (W : TowerWithFamilies B) (hq : ∀ v, 2 ≤ B.q v) {R : ℕ} (K₁ : ℝ) (hK : 0 ≤ K₁)
-~~~
+The conclusion is
+
+$$
+0 \lt \mathsf{th} \thinspace R
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem th_pos
+    (R : ℕ) :
+    0 < th R
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ContinuationAlongLine"]
+    m1["ProductLimit"]
+    m2["MemLp"]
+    m3["DatumInBall"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LocalMeans.ContinuationAlongLine](ContinuationAlongLine.lean) · [LocalMeans.ProductLimit](ProductLimit.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [LocalMeans.DatumInBall](DatumInBall.lean)
 
 ## Files here
 
@@ -65,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LFunctions | 1 | [LocalMeans/DatumInBall](DatumInBall.lean) → [LocalContinuation/MeanContinuityFromWeyl](../../LFunctions/LocalContinuation/MeanContinuityFromWeyl.lean) |
 | SolubleLayers | 1 | [LocalMeans/LocalContinuation](LocalContinuation.lean) → [EpsilonFactors/UnitaryNorm](../../../SolubleLayers/AutomorphicForms/EpsilonFactors/UnitaryNorm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

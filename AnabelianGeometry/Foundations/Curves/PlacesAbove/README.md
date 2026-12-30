@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Functio
 
 [PlacesAbove/Main](Main.lean) → [FunctionalEquation/Part05](../../Assembly/FunctionalEquation/Part05.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L16) at line 16
+## Statement of `placesOverFiniteNonempty_holds`
 
-~~~lean
-theorem placesOverFiniteNonempty_holds : PadicSections.G.PlacesOverFiniteNonempty := by
-~~~
+In this directory, [PlacesAbove.Main](Main.lean#L16) gives the following theorem. Section variables and instances remain in scope.
 
-From [Finiteness.lean](Finiteness.lean#L55) at line 55
+Here $\mathbf{N1}$ denotes `PlacesOverFiniteNonempty`.
 
-~~~lean
-theorem card_le_ncard_places_above {k F K ι : Type} [Field k] [Field F] [Algebra k F]
-~~~
+The conclusion is
+
+$$
+\mathsf{PadicSections} . G . \mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem placesOverFiniteNonempty_holds :
+    PadicSections.G.PlacesOverFiniteNonempty
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Finiteness"]
+    m1["PlacesAbove.Main"]
+    m2["AlgebraicClosure"]
+    m3["MaximalProLExtension"]
+    m4["Part05"]
+    m5["GeometricTower.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PlacesAbove.Finiteness](Finiteness.lean) · [PlacesAbove.Main](Main.lean) · [ConstantField.AlgebraicClosure](../ConstantField/AlgebraicClosure.lean) · [ConstantExtension.MaximalProLExtension](../ConstantExtension/MaximalProLExtension.lean) · [FunctionalEquation.Part05](../../Assembly/FunctionalEquation/Part05.lean) · [GeometricTower.Main](../../GaloisRepresentations/GeometricTower/Main.lean)
 
 ## Files here
 
@@ -57,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [PlacesAbove/Main](Main.lean) → [FunctionalEquation/Part05](../../Assembly/FunctionalEquation/Part05.lean) |
 | GaloisRepresentations | 1 | [PlacesAbove/Main](Main.lean) → [GeometricTower/Main](../../GaloisRepresentations/GeometricTower/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

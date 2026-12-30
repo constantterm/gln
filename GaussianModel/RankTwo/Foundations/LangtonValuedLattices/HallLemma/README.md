@@ -16,17 +16,49 @@ One exit from this directory is [Uniform](Uniform.lean), imported by [NearModule
 
 [HallLemma/Uniform](Uniform.lean) → [Series/NeutralSubspaces](../../../Lift/NearModule/Series/NeutralSubspaces.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Uniform.lean](Uniform.lean#L141) at line 141
+## Statement of `packed_mono`
 
-~~~lean
-theorem exists_hall_uniform (rich : k.Rich) (all : ⊤ ≤ old k) {N : E.Sub Unit} (n : k N) (oN : On T N) (cT : T.Countable) (cR : R.Countable) (lo : 0 ≤ r)
-~~~
+In this directory, [HallLemma.Packing](Packing.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Product.lean](Product.lean#L180) at line 180
+- $( l : A \le B )$
 
-~~~lean
-theorem hullAt_smul (θ Λ : ℝ) (Z : K.Mod Unit) (M : K.Mod ι) (b : Z ≲ ball 0 := by within) (o : Lies S M := by sites) (z : Lies Sᶜ Z := by sites)
-~~~
+The conclusion is
+
+$$
+\mathsf{packed} \thinspace \Phi \thinspace A \le \mathsf{packed} \thinspace \Phi \thinspace B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem packed_mono
+    (l : A ≤ B) :
+    packed Φ A ≤ packed Φ B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegralComplements"]
+    m1["Packing"]
+    m2["Length"]
+    m3["AuxiliaryLattice"]
+    m4["BlockImprovement"]
+    m5["ExchangeableFamilies"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[LatticeBases.IntegralComplements](../../LatticeBases/IntegralComplements.lean) · [HallLemma.Packing](Packing.lean) · [TensorProducts.Length](../../TensorProducts/Length.lean) · [HallLemma.AuxiliaryLattice](AuxiliaryLattice.lean) · [HallLemma.BlockImprovement](BlockImprovement.lean) · [HallLemma.ExchangeableFamilies](ExchangeableFamilies.lean)
 
 ## Files here
 
@@ -72,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MainComponent | 10 | [HallLemma/Mean](Mean.lean) → [Pencil/Main](../../../MainComponent/Pencil/Main.lean) |
 | SteinbergForms | 8 | [HallLemma/Main](Main.lean) → [FractionOperators/OperatorProducts](../../../../SteinbergForms/FilledFibre/FractionOperators/OperatorProducts.lean) |
 | Leaf | 3 | [HallLemma/AuxiliaryLattice](AuxiliaryLattice.lean) → [Columns/PointLengths](../../../Leaf/Columns/PointLengths.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

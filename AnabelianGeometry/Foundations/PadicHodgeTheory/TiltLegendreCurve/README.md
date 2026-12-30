@@ -16,17 +16,53 @@ One exit from this directory is [DivisionTowerUnique](DivisionTowerUnique.lean),
 
 [TiltLegendreCurve/DivisionTowerUnique](DivisionTowerUnique.lean) → [QuaternionActionOnCover/Commutation](../QuaternionActionOnCover/Commutation.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DivisionTowerUnique.lean](DivisionTowerUnique.lean#L118) at line 118
+## Statement of `local_parameter_zero`
 
-~~~lean
-theorem divisionTowerUniqueness_holds (hG0 : G0) (hL0 : L0) (hL2 : L2) (hN1 : N1) : DivisionTowerUniqueness := by
-~~~
+In this directory, [TiltLegendreCurve.CoordinateFrobenius](CoordinateFrobenius.lean#L65) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PointAction.lean](PointAction.lean#L20) at line 20
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem pointMapCommutesWithRationalMap_holds : PointMapCommutesWithRationalMap := by
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $\lbrace t : K \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{tc} \thinspace ( 0 : \mathsf{Pt} \thinspace t ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem local_parameter_zero
+    {K : Type}
+    [Field K]
+    {t : K} :
+    tc (0 : Pt t) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CurveOverSubring"]
+    m1["CoordinateFrobenius"]
+    m2["ReadingInjective"]
+    m3["DivisionTowerUnique"]
+    m4["FrobeniusLift"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[TiltLegendreCurve.CurveOverSubring](CurveOverSubring.lean) · [TiltLegendreCurve.CoordinateFrobenius](CoordinateFrobenius.lean) · [CorrespondenceLevels.ReadingInjective](../../GaloisRepresentations/CorrespondenceLevels/ReadingInjective.lean) · [TiltLegendreCurve.DivisionTowerUnique](DivisionTowerUnique.lean) · [TiltLegendreCurve.FrobeniusLift](FrobeniusLift.lean)
 
 ## Files here
 
@@ -69,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | QuaternionActionOnCover | 5 | [TiltLegendreCurve/DivisionTowerUnique](DivisionTowerUnique.lean) → [QuaternionActionOnCover/Commutation](../QuaternionActionOnCover/Commutation.lean) |
 | ProPGrothendieckConjecture | 1 | [TiltLegendreCurve/LiftExistence](LiftExistence.lean) → [SectionThree/Part03](../../../ProPGrothendieckConjecture/LemmasOne/SectionThree/Part03.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

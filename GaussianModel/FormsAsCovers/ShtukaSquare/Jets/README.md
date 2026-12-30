@@ -16,17 +16,49 @@ One exit from this directory is [ThinJets](ThinJets.lean), imported by [ShtukaSq
 
 [Jets/ThinJets](ThinJets.lean) → [SoundFrames/Charts](../SoundFrames/Charts.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ThinJets.lean](ThinJets.lean#L60) at line 60
+## Statement of `IsLegLineHeight.exists_lens`
 
-~~~lean
-theorem exists_image (α₀ : Profile (FarGroup n)) (g : GL (Fin n) 𝔸) :
-~~~
+In this directory, [Jets.ThetaRows](ThetaRows.lean#L174) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L142) at line 142
+- $( \mathsf{line} : \mathbf{N1} \thinspace s )$
 
-~~~lean
-theorem mean_le : ∃ C > 0, ∀ Λ > 0, ∃ δ > 0, ∃ B, IsCompact B ∧ ∀ ν, Curves.Far B δ ν → ∀ α, Fits W α₀ α →
-~~~
+Here $\mathbf{N1}$ denotes `IsLegLineHeight`.
+
+The conclusion is
+
+$$
+\exists h , S . \mathsf{sight} \thinspace h = s \land \exists A \ge 0 , \mathsf{HasRows} \thinspace h . \mathsf{height} \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsLegLineHeight.exists_lens
+    (line : IsLegLineHeight s) :
+    ∃ h, S.sight h = s ∧ ∃ A ≥ 0, HasRows h.height A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PartialFractions"]
+    m1["ThetaRows"]
+    m2["ScalarRowHeight"]
+    m3["Units.Main"]
+    m4["Jets.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Jets.PartialFractions](PartialFractions.lean) · [Jets.ThetaRows](ThetaRows.lean) · [Jets.ScalarRowHeight](ScalarRowHeight.lean) · [Units.Main](../../../AllRanks/Units/Main.lean) · [Jets.Main](Main.lean)
 
 ## Files here
 
@@ -57,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SoundFrames | 2 | [Jets/ThinJets](ThinJets.lean) → [SoundFrames/Charts](../SoundFrames/Charts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [BaseDivisors](BaseDivisors.lean), imported by [
 
 [GenericSheaves/BaseDivisors](BaseDivisors.lean) → [TestFunctionals/NarrowBand](../../MainTheorem/PiecesTheorem/TestFunctionals/NarrowBand.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BaseDivisors.lean](BaseDivisors.lean#L142) at line 142
+## Statement of `ground_legs`
 
-~~~lean
-theorem small_min (x : P → Pair n) (a : IsSmooth ψ) (b : IsSmooth ψ') (apart : ∀ s, ψ s ≠ 0 → ψ' s = 0) :
-~~~
+In this directory, [GenericSheaves.BaseDivisors](BaseDivisors.lean#L109) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Duality/DualPlaces.lean](Duality/DualPlaces.lean#L107) at line 107
+- $( N )$
 
-~~~lean
-theorem exists_isLocal : ∃ U ∈ almost P, IsLocal {p ∈ U | (pair p).chain.z = 0} (fun p => (pair p).chain) fun p => (pair p).det := by
-~~~
+- $( z : N \ne 0 )$
+
+The conclusion is
+
+$$
+\exists j , \forall p , \mathsf{legs} \thinspace ( c \thinspace p ) \thinspace N \le ( \mathsf{ground} \thinspace \sigma \thinspace c \thinspace f ) . z \thinspace j \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ground_legs
+    (N)
+    (z : N ≠ 0) :
+    ∃ j, ∀ p, legs (c p) N ≤ (ground σ c f).z j p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GenericIndependence"]
+    m1["BaseDivisors"]
+    m2["Main"]
+    m3["NarrowBand"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Duality.GenericIndependence](Duality/GenericIndependence.lean) · [GenericSheaves.BaseDivisors](BaseDivisors.lean) · [Horoball.Main](../../ShtukaGraph/Horoball/Main.lean) · [TestFunctionals.NarrowBand](../../MainTheorem/PiecesTheorem/TestFunctionals/NarrowBand.lean)
 
 ## Subdirectories
 
@@ -65,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MainTheorem | 2 | [GenericSheaves/BaseDivisors](BaseDivisors.lean) → [TestFunctionals/NarrowBand](../../MainTheorem/PiecesTheorem/TestFunctionals/NarrowBand.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

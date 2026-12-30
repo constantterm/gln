@@ -16,17 +16,51 @@ One exit from this directory is [CuspClassLemmas](CuspClassLemmas.lean), importe
 
 [CuspClasses/CuspClassLemmas](CuspClassLemmas.lean) → [CrossedProducts/Notation](../../WeakMarkings/CrossedProducts/Notation.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CuspClassLemmas.lean](CuspClassLemmas.lean#L62) at line 62
+## Statement of `ctx_two_le_prime_atEveryPrime`
 
-~~~lean
-theorem ab_cyc_atEveryPrime {X : CtxAtEveryPrime p} (M : ModAtEveryPrime X) {y d : X.F} (hy : y ∈ M.V) (h0 : M.ab y = 0) (hd : d ∈ Cyc y) :
-~~~
+In this directory, [CuspClasses.CuspClassLemmas](CuspClassLemmas.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FullLatticeStep.lean](FullLatticeStep.lean#L12) at line 12
+- $( X : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem depthZeroStepCuspValues_of_in₂_atEveryPrime (h : InAtEveryPrime p) : DepthZeroStepCuspValuesAtEveryPrime p := by
-~~~
+Here $\mathbf{N1}$ denotes `CtxAtEveryPrime`.
+
+The conclusion is
+
+$$
+2 \le p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ctx_two_le_prime_atEveryPrime
+    (X : CtxAtEveryPrime p) :
+    2 ≤ p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>TowerBranchPoint.CuspClasses.CuspClassLemmas"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>TowerBranchPoint.CuspClasses.CuspClassLemmas"]
+    m2["Defs"]
+    m3["NormalisesCuspGroup"]
+    m4["CuspClass"]
+    m5["Notation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CuspClasses.CuspClassLemmas](../../../../AbsoluteGrothendieckConjecture/TowerBranchPoint/CuspClasses/CuspClassLemmas.lean) · [CuspClasses.CuspClassLemmas](CuspClassLemmas.lean) · [TowerBranchPoint.Defs](../Defs.lean) · [CuspClasses.NormalisesCuspGroup](../../TowersToLine/CuspClasses/NormalisesCuspGroup.lean) · [CuspClasses.CuspClass](CuspClass.lean) · [CrossedProducts.Notation](../../WeakMarkings/CrossedProducts/Notation.lean)
 
 ## Files here
 
@@ -65,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenusBound | 2 | [CuspClasses/CuspClassLemmas](CuspClassLemmas.lean) → [WeightOneConstantTerms/Main](../../GenusBound/WeightOneConstantTerms/Main.lean) |
 | NonsplitLocalTheorem | 1 | [CuspClasses/CuspClassLemmas](CuspClassLemmas.lean) → [NonsplitLocalTheorem/Notation](../../NonsplitLocalTheorem/Notation.lean) |
 | WeakMarkings | 1 | [CuspClasses/CuspClassLemmas](CuspClassLemmas.lean) → [CrossedProducts/Notation](../../WeakMarkings/CrossedProducts/Notation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

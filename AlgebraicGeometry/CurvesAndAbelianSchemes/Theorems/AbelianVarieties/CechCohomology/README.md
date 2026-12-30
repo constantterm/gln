@@ -16,17 +16,53 @@ One exit from this directory is [JacobianAffineCoverCardinality](JacobianAffineC
 
 [CechCohomology/JacobianAffineCoverCardinality](JacobianAffineCoverCardinality.lean) → [PolarisationKernel/FiniteOfFiniteBySections](../PolarisationKernel/FiniteOfFiniteBySections.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [JacobianAffineCoverCardinality.lean](JacobianAffineCoverCardinality.lean#L340) at line 340
+## Statement of `finrank_secHom`
 
-~~~lean
-theorem GoodReductionJacobian.AbelianSchemePropertyBundle.exists_orderedAffineCover_card_eq
-~~~
+In this directory, [CechCohomology.JacobianVanishingViaMultiplicationPullback](JacobianVanishingViaMultiplicationPullback.lean#L306) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JacobianVanishingViaMultiplicationPullback.lean](JacobianVanishingViaMultiplicationPullback.lean#L740) at line 740
+- $( d : \mathbb{N} )$
 
-~~~lean
-theorem solution
-~~~
+- $( \mathsf{hd} : \forall x : V , \gamma . \mathsf{finrank} \thinspace x = d )$
+
+- $( U : V . \mathsf{affineOpens} )$
+
+The conclusion is
+
+$$
+\forall q , ( \mathsf{secHom} \thinspace \gamma \thinspace U . 1 ) . \mathsf{finrank} \thinspace q = d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem finrank_secHom
+    (d : ℕ)
+    (hd : ∀ x : V, γ.finrank x = d)
+    (U : V.affineOpens) :
+    ∀ q, (secHom γ U.1).finrank q = d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RelativeGroupLaw"]
+    m1["JacobianVanishingVia<br/>MultiplicationPullback"]
+    m2["RelativePicardZero"]
+    m3["Functor"]
+    m4["SymmetricTensor<br/>PowerVanishing"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AbelianSchemes.RelativeGroupLaw](../../../Definitions/AbelianSchemes/RelativeGroupLaw.lean) · [CechCohomology.JacobianVanishingViaMultiplicationPullback](JacobianVanishingViaMultiplicationPullback.lean) · [GoodReductionJacobian.RelativePicardZero](../../../Definitions/GoodReductionJacobian/RelativePicardZero.lean) · [RelativePicard.Functor](../../../Definitions/RelativePicard/Functor.lean) · [Polarisation.SymmetricTensorPowerVanishing](../Polarisation/SymmetricTensorPowerVanishing.lean)
 
 ## Files here
 
@@ -63,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LineBundleCohomology | 1 | [CechCohomology/JacobianAffineCoverCardinality](JacobianAffineCoverCardinality.lean) → [LineBundleCohomology/MumfordBundleEulerCharacteristic](../LineBundleCohomology/MumfordBundleEulerCharacteristic.lean) |
 | Polarisation | 1 | [CechCohomology/JacobianVanishingViaMultiplicationPullback](JacobianVanishingViaMultiplicationPullback.lean) → [Polarisation/SymmetricTensorPowerVanishing](../Polarisation/SymmetricTensorPowerVanishing.lean) |
 | PolarisationKernel | 1 | [CechCohomology/JacobianAffineCoverCardinality](JacobianAffineCoverCardinality.lean) → [PolarisationKernel/FiniteOfFiniteBySections](../PolarisationKernel/FiniteOfFiniteBySections.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

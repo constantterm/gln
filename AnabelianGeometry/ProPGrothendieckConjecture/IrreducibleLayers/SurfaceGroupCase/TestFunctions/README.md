@@ -16,17 +16,54 @@ One exit from this directory is [ExtensionByZero](ExtensionByZero.lean), importe
 
 [TestFunctions/ExtensionByZero](ExtensionByZero.lean) → [Main/Main](../Main/Main.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ExtensionByZero.lean](ExtensionByZero.lean#L82) at line 82
+## Statement of `extensionByZero_con`
 
-~~~lean
-theorem auxiliaryStatement_holds₂ : ProPGrothendieck.IR.MomentMassSizeInvariance := by
-~~~
+In this directory, [TestFunctions.MetabelianJet](MetabelianJet.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MetabelianJet.lean](MetabelianJet.lean#L72) at line 72
+- $\lbrace f : V \to \mathbb{C} \mathbf{N1} [ p ] \rbrace$
 
-~~~lean
-theorem exists_metabelian_jet_on_commutator : M.ForAllGroupsWithGenerators fun p _ V _ _ _ _ => ∀ k (P : V → ℂ_[p]), IsPolynomialOfDegreeLt (k + 1) P → IsPolynomialInHoms P → ∃ (f : V → ℂ_[p]) (x y : V)…
-~~~
+- $( h : \mathbf{N2} \thinspace f )$
+
+Here $\mathbf{N1}$ denotes `_`, $\mathbf{N2}$ denotes `IsPolynomialInHoms`.
+
+The conclusion is
+
+$$
+\mathsf{Continuous} \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem extensionByZero_con
+    {f : V → ℂ_[p]}
+    (h : IsPolynomialInHoms f) :
+    Continuous f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Normalised<br/>GroupStatements"]
+    m1["MetabelianJet"]
+    m2["ClassTwoFunctions"]
+    m3["LinearUniqueness"]
+    m4["ExtensionByZero"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[IrreducibleLayers.NormalisedGroupStatements](../../NormalisedGroupStatements.lean) · [TestFunctions.MetabelianJet](MetabelianJet.lean) · [Eigenfunctions.ClassTwoFunctions](../../../SurfaceGroupActions/RepresentationDeformations/Eigenfunctions/ClassTwoFunctions.lean) · [IntegralFamilies.LinearUniqueness](../../../SurfaceGroupActions/RepresentationDeformations/IntegralFamilies/LinearUniqueness.lean) · [TestFunctions.ExtensionByZero](ExtensionByZero.lean) · [Scalars.Main](../Scalars/Main.lean)
 
 ## Files here
 
@@ -55,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main | 1 | [TestFunctions/ExtensionByZero](ExtensionByZero.lean) → [Main/Main](../Main/Main.lean) |
 | Scalars | 1 | [TestFunctions/MetabelianJet](MetabelianJet.lean) → [Scalars/Main](../Scalars/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

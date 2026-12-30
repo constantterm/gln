@@ -16,11 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [SiegelEffective/
 
 [Assembly/Main](Main.lean) → [OptimalSubvarieties/Main](../../SiegelEffective/OptimalSubvarieties/Main.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L815) at line 815
+## Statement of `mem_anticommuting_iff`
 
-~~~lean
-theorem zilberPink : SiegelZilberPink.ZilberPink := zilberPink_of_open ⟨⟩
-~~~
+In a related module on the import path, [LieAlgebra.AnticommutingIdeal](../AxSchanuel/Lemmas/LieAlgebra/AnticommutingIdeal.lean#L12) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace J \thinspace a : \mathsf{Mat} \thinspace g \thinspace \mathbb{R} \rbrace$
+
+The conclusion is
+
+$$
+a \in \mathsf{pp} \thinspace J \leftrightarrow a \cdot J + J \cdot a = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mem_anticommuting_iff
+    {J a : Mat g ℝ} :
+    a ∈ pp J ↔ a * J + J * a = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnticommutingIdeal"]
+    m1["Assembly.Main"]
+    m2["Assembly"]
+    m3["Part02"]
+    m4["GaloisAction.Main"]
+    m5["OptimalSubvarieties.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m4 --> m1
+    m1 --> m5
+```
+
+[LieAlgebra.AnticommutingIdeal](../AxSchanuel/Lemmas/LieAlgebra/AnticommutingIdeal.lean) · [Assembly.Main](Main.lean) · [PeriodTheorem.Assembly](../../MumfordTateComplexity/PeriodTheorem/Assembly.lean) · [Fields.Part02](../../MumfordTateComplexity/PeriodTheorem/Fields/Part02.lean) · [GaloisAction.Main](../GaloisAction/Main.lean) · [OptimalSubvarieties.Main](../../SiegelEffective/OptimalSubvarieties/Main.lean)
 
 ## Files here
 
@@ -49,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SiegelEffective | 3 | [Assembly/Main](Main.lean) → [OptimalSubvarieties/Main](../../SiegelEffective/OptimalSubvarieties/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

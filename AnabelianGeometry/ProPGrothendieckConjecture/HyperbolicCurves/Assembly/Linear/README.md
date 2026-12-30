@@ -16,17 +16,48 @@ One exit from this directory is [Part01](Part01.lean), imported by [MetabelianUn
 
 [Linear/Part01](Part01.lean) → [OpenCurves/OpenCurveAbove](../../MetabelianUnipotent/OpenCurves/OpenCurveAbove.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L12) at line 12
+## Statement of `puncturedLineMapsGeometric_and_examples`
 
-~~~lean
-theorem puncturedLineMapsGeometric_and_examples : PuncturedLineMapsGeometric ∧ PuncturedLineExamples₃ := ⟨puncturedLineMapsGeometric_of (z3_of (z2p_of z1_holds)) z5_holds (z6_of z4_holds z5_holds), punc…
-~~~
+In this directory, [Linear.Part01](Part01.lean#L12) gives the following theorem. Section variables and instances remain in scope.
 
-From [Action.lean](Action.lean#L62) at line 62
+Here $\mathbf{N1}$ denotes `PuncturedLineMapsGeometric`, $\mathbf{N2}$ denotes `PuncturedLineExamples`.
 
-~~~lean
-theorem linearAction_main : InvariantIsoFromUniqueCurveMap := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \land \mathbf{N2}_{3}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem puncturedLineMapsGeometric_and_examples :
+    PuncturedLineMapsGeometric ∧ PuncturedLineExamples₃
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Descent"]
+    m1["Part01"]
+    m2["NonzeroRows"]
+    m3["BasePointFree"]
+    m4["Action"]
+    m5["OpenCurveAbove"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Assembly.Descent](../Descent.lean) · [Linear.Part01](Part01.lean) · [InvariantSurjection.NonzeroRows](../../MetabelianUnipotent/InvariantSurjection/NonzeroRows.lean) · [InvariantSurjection.BasePointFree](../../MetabelianUnipotent/InvariantSurjection/BasePointFree.lean) · [Linear.Action](Action.lean) · [OpenCurves.OpenCurveAbove](../../MetabelianUnipotent/OpenCurves/OpenCurveAbove.lean)
 
 ## Files here
 
@@ -55,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MetabelianUnipotent | 3 | [Linear/Part01](Part01.lean) → [OpenCurves/OpenCurveAbove](../../MetabelianUnipotent/OpenCurves/OpenCurveAbove.lean) |
 | Homomorphisms | 1 | [Linear/Part01](Part01.lean) → [Homomorphisms/Part01](../Homomorphisms/Part01.lean) |
 | Part03.lean | 1 | [Linear/Action](Action.lean) → [Assembly/Part03](../Part03.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

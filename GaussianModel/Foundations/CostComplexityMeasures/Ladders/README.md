@@ -16,17 +16,45 @@ One exit from this directory is [Defs](Defs.lean), imported by [HardSubspace/Cos
 
 [Ladders/Defs](Defs.lean) → [Cost/RowExcess](../../../MaassForms/HardSubspace/Cost/RowExcess.lean) → … 5 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L10) at line 10
+## Statement of `one_le`
 
-~~~lean
-def Bdd {α β : Type} (B : ℝ) (T : Matrix α β ℤ) : Prop := ∀ i j, |(T i j : ℝ)| ≤ B
-~~~
+In this directory, [Ladders.Basic](Basic.lean#L145) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L218) at line 218
+- $( h : \mathsf{Net} \thinspace \tau \thinspace \rho \thinspace \rho^{\prime} \thinspace b \thinspace x \thinspace T )$
 
-~~~lean
-lemma Net.mul [Fintype A] [Fintype B] {T : Arr A B A' B' ℤ} {S : Arr C D A B ℤ}
-~~~
+The conclusion is
+
+$$
+1 \le b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma one_le
+    (h : Net τ ρ ρ' b x T) :
+    1 ≤ b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Basic"]
+    m2["FunnelsWithGap"]
+    m3["Expansion"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Ladders.Defs](Defs.lean) · [Ladders.Basic](Basic.lean) · [AuxiliaryRegisters.FunnelsWithGap](../AuxiliaryRegisters/FunnelsWithGap.lean) · [ComplexityCalculus.Expansion](../ComplexityCalculus/Expansion.lean)
 
 ## Files here
 
@@ -48,5 +76,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ComplexityCalculus | 1 | [Ladders/Basic](Basic.lean) → [ComplexityCalculus/Expansion](../ComplexityCalculus/Expansion.lean) |
 | MaassForms | 1 | [Ladders/Defs](Defs.lean) → [Cost/RowExcess](../../../MaassForms/HardSubspace/Cost/RowExcess.lean) |
 | SupportingFunctionalsPrice | 1 | [Ladders/Defs](Defs.lean) → [SupportingFunctionalsPrice/CycleNetworks](../SupportingFunctionalsPrice/CycleNetworks.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

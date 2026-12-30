@@ -16,17 +16,49 @@ One exit from this directory is [Towers](Towers.lean), imported by [Assembly/Fra
 
 [Statement/Towers](Towers.lean) → [Frames/BaseChangeFrame](../../NumberFields/Assembly/Frames/BaseChangeFrame.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Towers.lean](Towers.lean#L17) at line 17
+## Statement of `isCuspK_iff`
 
-~~~lean
-structure IsCuspK (φ : G E n → ℂ) : Prop where
-~~~
+In a related module on the import path, [Frames.BaseChangeFrame](../../NumberFields/Assembly/Frames/BaseChangeFrame.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RationalField.lean](RationalField.lean#L13) at line 13
+- $\lbrace \varphi : G \thinspace E \thinspace n \to \mathbb{C} \rbrace$
 
-~~~lean
-structure IsCusp (φ : G ℚ n → ℂ) : Prop where
-~~~
+The conclusion is
+
+$$
+\mathsf{IsCuspK} \thinspace \varphi \leftrightarrow \mathsf{RamanujanBound} . \mathsf{Statement} . \mathsf{IsCuspForm} \thinspace \varphi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isCuspK_iff
+    {φ : G E n → ℂ} :
+    IsCuspK φ ↔ RamanujanBound.Statement.IsCuspForm φ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Towers"]
+    m1["BaseChangeFrame"]
+    m2["RationalField"]
+    m3["GaussianFieldTowers"]
+    m4["UnitaryProductLifts"]
+    m5["RationalFrame"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m5 --> m1
+```
+
+[Statement.Towers](Towers.lean) · [Frames.BaseChangeFrame](../../NumberFields/Assembly/Frames/BaseChangeFrame.lean) · [Statement.RationalField](RationalField.lean) · [Statements.GaussianFieldTowers](../Statements/GaussianFieldTowers.lean) · [Statements.UnitaryProductLifts](../Statements/UnitaryProductLifts.lean) · [Frames.RationalFrame](../../NumberFields/Assembly/Frames/RationalFrame.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Statements | 4 | [Statement/Towers](Towers.lean) → [Statements/GaussianFieldTowers](../Statements/GaussianFieldTowers.lean) |
 | Theorems | 3 | [Statement/NumberFieldsConclusion](NumberFieldsConclusion.lean) → [Theorems/AllNumberFields](../Theorems/AllNumberFields.lean) |
 | UnramifiedPlaces | 1 | [Statement/Towers](Towers.lean) → [Parameters/HeckeCharacters](../../../UnramifiedPlaces/PotentialAutomorphy/Parameters/HeckeCharacters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

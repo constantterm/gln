@@ -16,11 +16,51 @@ One exit from this directory is [BitApproximants](BitApproximants.lean), importe
 
 [Alphabets/BitApproximants](BitApproximants.lean) → [Places/Alphabets](../Alphabets.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BitApproximants.lean](BitApproximants.lean#L65) at line 65
+## Statement of `pull_add`
 
-~~~lean
-theorem ModelOn.exists_move_pull (m : ModelOn Bit) {I : Finset Name} {g : Equiv.Perm (Omega Name)}
-~~~
+In this directory, [Alphabets.BitApproximants](BitApproximants.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( x \thinspace x^{\prime} : \mathbf{N1} \thinspace \mathsf{Name} )$
+
+Here $\mathbf{N1}$ denotes `LeveledPartitionParty`.
+
+The conclusion is
+
+$$
+( x . \mathsf{add} \thinspace x^{\prime} ) . \mathsf{pull} \thinspace k = ( x . \mathsf{pull} \thinspace k ) . \mathsf{add} \thinspace ( x^{\prime} . \mathsf{pull} \thinspace k )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pull_add
+    (x x' : LeveledPartitionParty Name) :
+    (x.add x').pull k = (x.pull k).add (x'.pull k)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Bits"]
+    m1["BitApproximants"]
+    m2["Pullback"]
+    m3["ModelNorms"]
+    m4["Alphabets"]
+    m5["Limit"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[BinaryApproximation.Bits](../BinaryApproximation/Bits.lean) · [Alphabets.BitApproximants](BitApproximants.lean) · [BinaryApproximation.Pullback](../BinaryApproximation/Pullback.lean) · [Places.ModelNorms](../ModelNorms.lean) · [Places.Alphabets](../Alphabets.lean) · [BitsToNames.Limit](../BitsToNames/Limit.lean)
 
 ## Files here
 
@@ -47,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Alphabets.lean | 1 | [Alphabets/BitApproximants](BitApproximants.lean) → [Places/Alphabets](../Alphabets.lean) |
 | BitsToNames | 1 | [Alphabets/BitApproximants](BitApproximants.lean) → [BitsToNames/Limit](../BitsToNames/Limit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

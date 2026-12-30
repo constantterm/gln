@@ -16,17 +16,49 @@ One exit from this directory is [Defs](Defs.lean), imported by [Lifts/Classicali
 
 [MainTheorem/Defs](Defs.lean) → [Classicality/AutomorphicDefs](../../../AllFields/Lifts/Classicality/AutomorphicDefs.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L13) at line 13
+## Statement of `zero_fin`
 
-~~~lean
-def GalExt (K K' : Fld) : Prop :=
-~~~
+In a related module on the import path, [IsobaricSums.CapelliParabolic](../../../../Functoriality/Statements/AutomorphicForms/IsobaricSums/CapelliParabolic.lean#L532) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Reductions.lean](Reductions.lean#L12) at line 12
+- $( \pi : \mathsf{Cusp} \thinspace K \thinspace ( \mathsf{Fin} \thinspace n ) )$
 
-~~~lean
-def ReduceA : Prop :=
-~~~
+The conclusion is
+
+$$
+( 0 : \mathsf{GK} \thinspace K \thinspace n \to \mathbb{C} ) \in \pi . \mathsf{fin}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem zero_fin
+    (π : Cusp K (Fin n)) :
+    (0 : GK K n → ℂ) ∈ π.fin
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Automorphic<br/>Representations.Defs"]
+    m1["CapelliParabolic"]
+    m2["MainTheorem.Defs"]
+    m3["LocalGlobalCompatibility"]
+    m4["Reductions"]
+    m5["AutomorphicDefs"]
+    m0 --> m1
+    m0 --> m2
+    m3 --> m2
+    m2 --> m4
+    m2 --> m5
+```
+
+[AutomorphicRepresentations.Defs](../../../../Functoriality/Statements/Statements/AutomorphicRepresentations/Defs.lean) · [IsobaricSums.CapelliParabolic](../../../../Functoriality/Statements/AutomorphicForms/IsobaricSums/CapelliParabolic.lean) · [MainTheorem.Defs](Defs.lean) · [EndStatements.LocalGlobalCompatibility](../../../../Reciprocity/RegularWeight/Statements/EndStatements/LocalGlobalCompatibility.lean) · [MainTheorem.Reductions](Reductions.lean) · [Classicality.AutomorphicDefs](../../../AllFields/Lifts/Classicality/AutomorphicDefs.lean)
 
 ## Files here
 
@@ -56,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFields | 1 | [MainTheorem/Defs](Defs.lean) → [Classicality/AutomorphicDefs](../../../AllFields/Lifts/Classicality/AutomorphicDefs.lean) |
 | AutomorphicForms | 1 | [MainTheorem/Defs](Defs.lean) → [ClozelConjugation/InfinitesimalCharacterUniqueness](../../AutomorphicForms/ClozelConjugation/InfinitesimalCharacterUniqueness.lean) |
 | SatoTate | 1 | [MainTheorem/Defs](Defs.lean) → [SatoTate/Basic](../SatoTate/Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

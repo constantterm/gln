@@ -16,17 +16,47 @@ One exit from this directory is [Constructions](Constructions.lean), imported by
 
 [Variety/Constructions](Constructions.lean) → [Varieties/Defs](../../Varieties/Defs.lean) → [Pascal/Field](../../Varieties/Pascal/Field.lean) → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [Constructions.lean](Constructions.lean#L249) at line 249
+## Statement of `mem_iff_proj`
 
-~~~lean
-theorem aeval_mem {σ G : Type} [AddCommGroup G] {w : σ → G} (e : G →+ X.G) {v : σ → X.A} (hv : ∀ s, v s ∈ X.deg (e (w s))) {p : MvPolynomial σ k} {g : G}
-~~~
+In this directory, [Variety.Grading](Grading.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Koszul/Complex.lean](Koszul/Complex.lean#L94) at line 94
+- $\lbrace m : M \rbrace$
 
-~~~lean
-theorem exists_d_eq_of_regular [Fintype σ]
-~~~
+The conclusion is
+
+$$
+m \in M . \mathsf{deg} \thinspace g \leftrightarrow M . \mathsf{proj} \thinspace g \thinspace m = m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_iff_proj
+    {m : M} :
+    m ∈ M.deg g ↔ M.proj g m = m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Grading"]
+    m2["IntegralOverForms"]
+    m3["GradedModules"]
+    m4["GradedFlatness"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Variety.Defs](Defs.lean) · [Variety.Grading](Grading.lean) · [Points.IntegralOverForms](Points/IntegralOverForms.lean) · [Variety.GradedModules](GradedModules.lean) · [Bundles.GradedFlatness](Smooth/Bundles/GradedFlatness.lean)
 
 ## Subdirectories
 
@@ -73,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Cycles | 91 | [CechCohomology/ProjectiveSpace](CechCohomology/ProjectiveSpace.lean) → [Degree/Points](../Cycles/Degree/Points.lean) |
 | Laminations | 64 | [Dimension/Constructions](Dimension/Constructions.lean) → [Product/Main](../Laminations/Product/Main.lean) |
 | GramIntersectionMatrix | 39 | [GradedModule/ClosedSubscheme](GradedModule/ClosedSubscheme.lean) → [GramIntersectionMatrix/IntersectionNumber](../GramIntersectionMatrix/IntersectionNumber.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

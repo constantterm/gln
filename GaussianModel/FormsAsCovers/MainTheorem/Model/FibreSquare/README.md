@@ -16,17 +16,49 @@ One exit from this directory is [ChartApproximation](ChartApproximation.lean), i
 
 [FibreSquare/ChartApproximation](ChartApproximation.lean) → [MainTheorem/InscribedPolytopes](../../MainTheorem/InscribedPolytopes.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ChartApproximation.lean](ChartApproximation.lean#L49) at line 49
+## Statement of `Index.exists_eq`
 
-~~~lean
-theorem Over.inscribes {S : Square b m} {X} (O : S.Over X) (h : X.NearlyContainsPolytopes) (e : X.weak = Graph.weak) : O.model.NearlyContainsPolytopes := fun _ c ε z => O.weak ▸
-~~~
+In this directory, [FibreSquare.FibrePower](FibrePower.lean#L64) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L180) at line 180
+- $( j : \mathsf{Index} \thinspace u )$
 
-~~~lean
-theorem nonempty_over : Nonempty (h.square.Over A.model) := let ⟨_, k⟩ := (h.eventually_above A).exists; ⟨k.over⟩
-~~~
+The conclusion is
+
+$$
+\exists i \thinspace b , . \mathsf{at}^{\prime} \thinspace i \thinspace b = j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Index.exists_eq
+    (j : Index u) :
+    ∃ i b, .at' i b = j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FibrePowerClasses"]
+    m1["FibrePower"]
+    m2["UltrapowerPowers"]
+    m3["Volumes"]
+    m4["GeneratedField"]
+    m5["ProductNumbers"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FibreSquare.FibrePowerClasses](FibrePowerClasses.lean) · [FibreSquare.FibrePower](FibrePower.lean) · [FibreSquare.UltrapowerPowers](UltrapowerPowers.lean) · [TotalSpace.Volumes](../../../FibrePowers/TotalSpace/Volumes.lean) · [FibreSquare.GeneratedField](GeneratedField.lean) · [FibreSquare.ProductNumbers](ProductNumbers.lean)
 
 ## Files here
 
@@ -79,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PiecesTheorem | 3 | [FibreSquare/FibrePower](FibrePower.lean) → [Base/Compositum](../../PiecesTheorem/Base/Compositum.lean) |
 | Boundary | 2 | [FibreSquare/ChartApproximation](ChartApproximation.lean) → [Polarisation/BaseCoordinates](../../Boundary/Polarisation/BaseCoordinates.lean) |
 | FarBound | 2 | [FibreSquare/ChartApproximation](ChartApproximation.lean) → [BoundaryContraction/ConcaveApproximation](../../FarBound/TorsionSheavesShort/BoundaryContraction/ConcaveApproximation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

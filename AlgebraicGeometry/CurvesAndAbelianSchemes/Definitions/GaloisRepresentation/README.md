@@ -16,17 +16,49 @@ One exit from this directory is [Adic](Adic.lean), imported by [Definitions/Elli
 
 [GaloisRepresentation/Adic](Adic.lean) → [EllipticCurve/TateModule](../EllipticCurve/TateModule.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Adic.lean](Adic.lean#L16) at line 16
+## Statement of `coe_neg`
 
-~~~lean
-structure GaloisRepAdic (A : Type) [CommRing A] [IsLocalRing A] : Type 1 where
-~~~
+In a related module on the import path, [EllipticCurve.TateModule](../EllipticCurve/TateModule.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RationalAbsoluteGaloisGroup.lean](RationalAbsoluteGaloisGroup.lean#L5) at line 5
+- $( x : \mathsf{TateModule} \thinspace p \thinspace M )$
 
-~~~lean
-instance AlgebraicClosure.Rat.isGalois :
-~~~
+The conclusion is
+
+$$
+( ( - x : \mathsf{TateModule} \thinspace p \thinspace M ) : \mathbb{N} \to M ) = - x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coe_neg
+    (x : TateModule p M) :
+    ((-x : TateModule p M) : ℕ → M) = -x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Adic"]
+    m1["TateModule"]
+    m2["Residual"]
+    m3["ResidualEquivalence"]
+    m4["LocalConditions"]
+    m5["WeierstrassFrobenius<br/>CharacteristicPolynomial"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m1 --> m5
+```
+
+[GaloisRepresentation.Adic](Adic.lean) · [EllipticCurve.TateModule](../EllipticCurve/TateModule.lean) · [GaloisRepresentation.Residual](Residual.lean) · [GaloisRepresentation.ResidualEquivalence](ResidualEquivalence.lean) · [GaloisRepresentation.LocalConditions](LocalConditions.lean) · [TateModule.WeierstrassFrobeniusCharacteristicPolynomial](../../Theorems/EllipticCurves/TateModule/WeierstrassFrobeniusCharacteristicPolynomial.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Proofs | 3 | [GaloisRepresentation/RationalAbsoluteGaloisGroup](RationalAbsoluteGaloisGroup.lean) → [Valuations/ValuationSubringLocalization](../../Proofs/Valuations/ValuationSubringLocalization.lean) |
 | EllipticCurve | 1 | [GaloisRepresentation/Adic](Adic.lean) → [EllipticCurve/TateModule](../EllipticCurve/TateModule.lean) |
 | Theorems | 1 | [GaloisRepresentation/LocalConditions](LocalConditions.lean) → [TateModule/WeierstrassCyclotomicDeterminant](../../Theorems/EllipticCurves/TateModule/WeierstrassCyclotomicDeterminant.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

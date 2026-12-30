@@ -16,17 +16,42 @@ One exit from this directory is [FibreIdentity](FibreIdentity.lean), imported by
 
 [ArchimedeanFibreIntegral/FibreIdentity](FibreIdentity.lean) → [ZetaCocycle/Conclusion](../../Assembly/ZetaCocycle/Conclusion.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FibreIdentity.lean](FibreIdentity.lean#L4) at line 4
+## Statement of `hermitianMatrix_map_zero`
 
-~~~lean
-theorem ArtinGalois.ConeSegmentHomotopy.kernelIntegralPropertyOfEquivariance_holds : ArtinGalois.ConeSegmentHomotopy.KernelIntegralPropertyOfEquivariance := by
-~~~
+In this directory, [ArchimedeanFibreIntegral.ShuffleIdentity](ShuffleIdentity.lean#L72) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L8) at line 8
+The conclusion is
 
-~~~lean
-theorem ArtinGalois.Z.fibre_integral_of_analytic_and_shuffle (hI : ArtinGaloisProofs.KernelOperatorEquivariance.FibreIntegralIntegrableAndSmooth) (hS : ArtinGaloisProofs.KernelOperatorEquivariance.ShP) …
-~~~
+$$
+\mathsf{hm} \thinspace ( 0 : \mathsf{Fin} \thinspace N \to \mathsf{Fin} \thinspace N \to \mathbb{R} ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hermitianMatrix_map_zero :
+    hm (0 : Fin N → Fin N → ℝ) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PermutationProducts"]
+    m1["ShuffleIdentity"]
+    m2["AnalyticReduction"]
+    m3["IntegralIsForm"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ArchimedeanFibreIntegral.PermutationProducts](PermutationProducts.lean) · [ArchimedeanFibreIntegral.ShuffleIdentity](ShuffleIdentity.lean) · [ArchimedeanFibreIntegral.AnalyticReduction](AnalyticReduction.lean) · [ArchimedeanFibreIntegral.IntegralIsForm](IntegralIsForm.lean)
 
 ## Files here
 
@@ -66,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 2 | [ArchimedeanFibreIntegral/FibreIdentity](FibreIdentity.lean) → [ZetaCocycle/Conclusion](../../Assembly/ZetaCocycle/Conclusion.lean) |
 | AutomorphicForms | 1 | [ArchimedeanFibreIntegral/TopPairing](TopPairing.lean) → [ThetaKernelShuffle/TermIdentity](../../AutomorphicForms/ThetaKernelShuffle/TermIdentity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

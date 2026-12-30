@@ -16,17 +16,58 @@ One exit from this directory is [ValuesAtPlaces](ValuesAtPlaces.lean), imported 
 
 [ReductionRiemannRoch/ValuesAtPlaces](ValuesAtPlaces.lean) → [LocalExpansion/TaylorRemainder](../../RigidGeometry/LocalExpansion/TaylorRemainder.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ValuesAtPlaces.lean](ValuesAtPlaces.lean#L89) at line 89
+## Statement of `adj_le`
 
-~~~lean
-theorem placeValueLinearMap_apply (x : HPlace κ F) (hdeg : x.deg = 1) (f : x.ring) : placeValueLinearMap x hdeg f = val x f :=
-~~~
+In this directory, [ReductionRiemannRoch.PoleDivisorSpace](PoleDivisorSpace.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ResidueFieldClosed.lean](ResidueFieldClosed.lean#L11) at line 11
+- $( V : \mathbf{N1} \thinspace F )$
 
-~~~lean
-theorem GrdNineBAlgCl_holds : ResidueFieldAlgClosed := by
-~~~
+- $( \mathsf{hc} : \forall c , \mathsf{algebraMap} \thinspace \kappa \thinspace F \thinspace c \in V )$
+
+- $\lbrace s : F \rbrace$
+
+- $( \mathsf{hs} : s \in V )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+\forall a \in \mathsf{Algebra} . \mathsf{adjoin} \thinspace \kappa \thinspace \lbrace s \rbrace , a \in V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem adj_le
+    (V : ValuationSubring F)
+    (hc : ∀ c, algebraMap κ F c ∈ V)
+    {s : F}
+    (hs : s ∈ V) :
+    ∀ a ∈ Algebra.adjoin κ {s}, a ∈ V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["PoleDivisorSpace"]
+    m2["BasicProperties"]
+    m3["PoleDegree"]
+    m4["UpperBound"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ReductionRiemannRoch.Defs](Defs.lean) · [ReductionRiemannRoch.PoleDivisorSpace](PoleDivisorSpace.lean) · [Curves.BasicProperties](../../CurvesGoodReduction/Curves/BasicProperties.lean) · [RiemannRoch.PoleDegree](../Curves/RiemannRoch/PoleDegree.lean) · [ReductionRiemannRoch.UpperBound](UpperBound.lean)
 
 ## Files here
 
@@ -77,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenusMonotone | 2 | [ReductionRiemannRoch/ResidueFieldClosed](ResidueFieldClosed.lean) → [GenusMonotone/ReductionBelow](../GenusMonotone/ReductionBelow.lean) |
 | ReductionConnectedness | 2 | [ReductionRiemannRoch/GaussInversion](GaussInversion.lean) → [ReductionConnectedness/Main](../ReductionConnectedness/Main.lean) |
 | ReductionGenusBound | 2 | [ReductionRiemannRoch/Main](Main.lean) → [ReductionGenusBound/Main](../ReductionGenusBound/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

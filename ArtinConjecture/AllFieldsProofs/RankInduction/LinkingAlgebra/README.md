@@ -16,17 +16,47 @@ One exit from this directory is [BlockProjection](BlockProjection.lean), importe
 
 [LinkingAlgebra/BlockProjection](BlockProjection.lean) → [Linking/GaloisRepresentation](../Linking/GaloisRepresentation.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BlockProjection.lean](BlockProjection.lean#L148) at line 148
+## Statement of `algOf_mul`
 
-~~~lean
-theorem conj_mem {k : Type} [Field k] (x : MatrixVectorAlgebra n k) (hx : IsUnit x) {q : MatrixVectorAlgebra n k × k} (hq : q ∈ hSub P e) :
-~~~
+In this directory, [LinkingAlgebra.UnitHomomorphism](UnitHomomorphism.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CoordinateMatrix.lean](CoordinateMatrix.lean#L62) at line 62
+- $( g \thinspace g^{\prime} : G )$
 
-~~~lean
-theorem matOf_comp_q (f g : V →ₗ[k] V) (hf : ∀ q, c q = 0 → c (f q) = 0) :
-~~~
+The conclusion is
+
+$$
+\mathsf{algOf} \thinspace x \thinspace ( g \cdot g^{\prime} ) = \mathsf{algOf} \thinspace x \thinspace g \cdot \mathsf{algOf} \thinspace x \thinspace g^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem algOf_mul
+    (g g' : G) :
+    algOf x (g * g') = algOf x g * algOf x g'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AlgebraRepresentations"]
+    m1["UnitHomomorphism"]
+    m2["GaloisRepresentation"]
+    m3["ArtinianReduction"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[DualCocycles.AlgebraRepresentations](../../../AllFields/GaloisPoints/DualCocycles/AlgebraRepresentations.lean) · [LinkingAlgebra.UnitHomomorphism](UnitHomomorphism.lean) · [Linking.GaloisRepresentation](../Linking/GaloisRepresentation.lean) · [ObstructionVanishing.ArtinianReduction](../ObstructionVanishing/ArtinianReduction.lean) · [LinkingOverField.Main](../LinkingOverField/Main.lean)
 
 ## Files here
 
@@ -53,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Linking | 3 | [LinkingAlgebra/BlockProjection](BlockProjection.lean) → [Linking/GaloisRepresentation](../Linking/GaloisRepresentation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

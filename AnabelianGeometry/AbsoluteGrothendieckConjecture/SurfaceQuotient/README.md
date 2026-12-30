@@ -16,17 +16,52 @@ One exit from this directory is [LevelRaising/Pushforward](LevelRaising/Pushforw
 
 [LevelRaising/Pushforward](LevelRaising/Pushforward.lean) → [CharacterVarieties/Part03](../../ProPGrothendieckConjecture/InfiniteGeometricImage/CharacterVarieties/Part03.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [LevelRaising/Pushforward.lean](LevelRaising/Pushforward.lean#L55) at line 55
+## Statement of `ex_ne`
 
-~~~lean
-theorem up_push_th {j h : ℕ} (y : Matrix (Fin j) (Fin h) ℤ_[p]) (z : Fin j → ℤ_[p]) :
-~~~
+In this subtree, [ProjectorExtension.Factorization](ProjectorExtension/Factorization.lean#L111) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LevelRaising/Valuation.lean](LevelRaising/Valuation.lean#L33) at line 33
+- $( A : \mathsf{Act} \thinspace L \thinspace V )$
 
-~~~lean
-theorem up_th_neg {h : ℕ} (a : Fin h → ℤ_[p]) : th p a * th p (-a) = 1 := by
-~~~
+- $( \mathsf{hh} : 1 \le L . h )$
+
+The conclusion is
+
+$$
+\exists t : \mathsf{TT} \thinspace L , A . \mathsf{dT} \thinspace t \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex_ne
+    (A : Act L V)
+    (hh : 1 ≤ L.h) :
+    ∃ t : TT L, A.dT t ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FloorActionStatements"]
+    m1["Factorization"]
+    m2["KoszulRelations"]
+    m3["GroupElements"]
+    m4["Main"]
+    m5["ChainsModPrime"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SurfaceQuotient.FloorActionStatements](FloorActionStatements.lean) · [ProjectorExtension.Factorization](ProjectorExtension/Factorization.lean) · [ProjectorExtension.KoszulRelations](ProjectorExtension/KoszulRelations.lean) · [IntegralLogarithm.GroupElements](../DeterminantFactorization/IntegralLogarithm/GroupElements.lean) · [ProjectorExtension.Main](ProjectorExtension/Main.lean) · [ProjectorExtension.ChainsModPrime](ProjectorExtension/ChainsModPrime.lean)
 
 ## Subdirectories
 
@@ -82,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProPGrothendieckConjecture | 13 | [FloorAction/RelatorCrossedHoms](FloorAction/RelatorCrossedHoms.lean) → [CharacterVarieties/Part03](../../ProPGrothendieckConjecture/InfiniteGeometricImage/CharacterVarieties/Part03.lean) |
 | Splitting | 2 | [SurfaceQuotient/Main](Main.lean) → [Splitting/SurfaceGroupQuotient](../Splitting/SurfaceGroupQuotient.lean) |
 | ClosedGroupsModuloCusps | 1 | [FloorAction/SurfaceRelator](FloorAction/SurfaceRelator.lean) → [Projectors/TrivialCharacterIndicator](../ClosedGroupsModuloCusps/Projectors/TrivialCharacterIndicator.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

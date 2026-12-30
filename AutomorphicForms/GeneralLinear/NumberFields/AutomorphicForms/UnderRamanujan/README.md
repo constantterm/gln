@@ -16,17 +16,50 @@ One exit from this directory is [Geometry](Geometry.lean), imported by [Unramifi
 
 [UnderRamanujan/Geometry](Geometry.lean) → [GaloisRepresentations/AlgebraicCuspForms](../../../../UnramifiedPlaces/GaloisRepresentations/AlgebraicCuspForms.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Geometry.lean](Geometry.lean#L18) at line 18
+## Statement of `w_add`
 
-~~~lean
-theorem geometry (ram : ∀ n, RamanujanBound.Statement.Ramanujan n) : Link.A.Geo := fun _ _ _ _ _ f h a => geometry' ram f h a
-~~~
+In this directory, [UnderRamanujan.ParameterAndWeight](ParameterAndWeight.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RationalAutomorphy.lean](RationalAutomorphy.lean#L148) at line 148
+- $( F : \mathsf{Frame4} )$
 
-~~~lean
-theorem rationalParameterCorrespondence_of_automorphic (aut : NoTransfers.AutomorphyOverRat) (wi : WeakInduction ℚ GaussianRationalField) (wb : WeakBaseChange ℚ GaussianRationalField) (ti : HalfIntegral…
-~~~
+- $( \zeta \thinspace \zeta^{\prime} )$
+
+The conclusion is
+
+$$
+F . w \thinspace ( \zeta + \zeta^{\prime} ) = F . w \thinspace \zeta \cdot F . w \thinspace \zeta^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem w_add
+    (F : Frame4)
+    (ζ ζ') :
+    F.w (ζ + ζ') = F.w ζ * F.w ζ'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Hypothesis"]
+    m1["ParameterAndWeight"]
+    m2["DeterminantTwist"]
+    m3["EulerFactorTraces"]
+    m4["CompatibleSystem"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[UnderRamanujan.Hypothesis](Hypothesis.lean) · [UnderRamanujan.ParameterAndWeight](ParameterAndWeight.lean) · [Artin.DeterminantTwist](../../../Assembly/Artin/DeterminantTwist.lean) · [Artin.EulerFactorTraces](../../../Assembly/Artin/EulerFactorTraces.lean) · [UnderRamanujan.CompatibleSystem](CompatibleSystem.lean)
 
 ## Files here
 
@@ -62,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Reciprocity | 2 | [UnderRamanujan/HalfIntegralExponents](HalfIntegralExponents.lean) → [AutomorphicToGalois/ExistenceFromRamanujan](../../../../../Reciprocity/AllWeights/GaloisRepresentations/AutomorphicToGalois/ExistenceFromRamanujan.lean) |
 | UnramifiedPlaces | 2 | [UnderRamanujan/Geometry](Geometry.lean) → [GaloisRepresentations/AlgebraicCuspForms](../../../../UnramifiedPlaces/GaloisRepresentations/AlgebraicCuspForms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

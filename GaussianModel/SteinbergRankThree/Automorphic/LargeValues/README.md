@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [SteinbergRankThr
 
 [LargeValues/Main](Main.lean) → [Automorphic/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L94) at line 94
+## Statement of `Kernel.support`
 
-~~~lean
-theorem detect {S : Finset (Place F)} {A : Series S} (h : A.IsCover) (z : 0 ≤ M) : ∃ B > (0 : ℝ), ∀ᶠ q : ℝ in atTop, ∀ c, mass (q ^ 350) c ≤ M →
-~~~
+In this directory, [LargeValues.PrimeSumDomination](PrimeSumDomination.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PrimitiveCharacters.lean](PrimitiveCharacters.lean#L88) at line 88
+- $( k : \mathsf{Kernel} \thinspace \varphi )$
 
-~~~lean
-theorem primitive [IsTotallyReal F] [HasSieve F] (S : Finset (Place F)) (tk : IsTest k) (o : 1 ≤ C) (M : ℝ) {ε : ℝ} (p : 0 < ε) : ∃ K > 0, ∀ᶠ B in atTop,
-~~~
+- $( p : 0 \lt L )$
+
+- $\lbrace v \rbrace$
+
+- $( h : \mathsf{window} \thinspace A \thinspace \varphi \thinspace L \thinspace y \thinspace v \ne 0 )$
+
+The conclusion is
+
+$$
+\mathsf{exp} \thinspace ( ( y - 2 ) \cdot L ) \lt \mathsf{pnorm} \thinspace v \land \mathsf{pnorm} \thinspace v \lt \mathsf{exp} \thinspace ( ( y + 2 ) \cdot L )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Kernel.support
+    (k : Kernel φ)
+    (p : 0 < L)
+    {v}
+    (h : window A φ L y v ≠ 0) :
+    exp ((y - 2) * L) < pnorm v ∧ pnorm v < exp ((y + 2) * L)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Logarithm"]
+    m1["PrimeSumDomination"]
+    m2["PositiveDirichletSeries"]
+    m3["DetectingPolynomial"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LargeValues.Logarithm](Logarithm.lean) · [LargeValues.PrimeSumDomination](PrimeSumDomination.lean) · [LargeValues.PositiveDirichletSeries](PositiveDirichletSeries.lean) · [LargeValues.DetectingPolynomial](DetectingPolynomial.lean)
 
 ## Files here
 
@@ -63,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [LargeValues/Main](Main.lean) → [Automorphic/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

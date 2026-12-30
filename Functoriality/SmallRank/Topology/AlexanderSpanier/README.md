@@ -16,17 +16,47 @@ One exit from this directory is [Statements](Statements.lean), imported by [Homo
 
 [AlexanderSpanier/Statements](Statements.lean) → [EquivariantCochains/Defs](../../../../Reciprocity/RegularWeight/HomologicalAlgebra/EquivariantCochains/Defs.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L1012) at line 1012
+## Statement of `tupleDifferential_zero`
 
-~~~lean
-lemma mvTwo (X : Geom ι K n) (Λ : Type) [CommRing Λ] {ε : ℝ} (hε1 : ε ≤ 1) (q : ℕ)
-~~~
+In this directory, [AlexanderSpanier.Defs](Defs.lean#L417) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StarShapedExhaustion.lean](StarShapedExhaustion.lean#L1305) at line 1305
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem box : Box := SmallZeroCochains.box_of alg acyc
-~~~
+The conclusion is
+
+$$
+\mathsf{dd} \thinspace n \thinspace ( 0 : ( \mathsf{Fin} \thinspace n \to D ) \to \Lambda ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tupleDifferential_zero
+    (n : ℕ) :
+    dd n (0 : (Fin n → D) → Λ) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ArithmeticGroup<br/>Cohomology.Defs"]
+    m1["AlexanderSpanier.Defs"]
+    m2["Statements"]
+    m3["StarShapedExhaustion"]
+    m4["EquivariantSection"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ArithmeticGroupCohomology.Defs](../../HomologicalAlgebra/ArithmeticGroupCohomology/Defs.lean) · [AlexanderSpanier.Defs](Defs.lean) · [AlexanderSpanier.Statements](Statements.lean) · [AlexanderSpanier.StarShapedExhaustion](StarShapedExhaustion.lean) · [AlexanderSpanier.EquivariantSection](EquivariantSection.lean)
 
 ## Files here
 
@@ -70,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 3 | [AlexanderSpanier/Statements](Statements.lean) → [PGL2Cohomology/TopDegreeFiniteness](../../AutomorphicForms/PGL2Cohomology/TopDegreeFiniteness.lean) |
 | GaloisRepresentations | 2 | [AlexanderSpanier/Main](Main.lean) → [LiftingOverCMFields/LevelCommutativeAlgebra](../../GaloisRepresentations/LiftingOverCMFields/LevelCommutativeAlgebra.lean) |
 | HeckeAlgebras | 2 | [AlexanderSpanier/Statements](Statements.lean) → [BianchiHomology/HeckeKernels](../../HeckeAlgebras/BianchiHomology/HeckeKernels.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

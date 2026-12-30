@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Cate
 
 [LimitCategory/Main](Main.lean) → [Categories/Main](../Main.lean) → [Foundations/RiemannHypothesisAndCodes](../../RiemannHypothesisAndCodes.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L131) at line 131
+## Statement of `exists_h₀`
 
-~~~lean
-theorem limitsExist : LimitsExist := fun C _ _ _ _ _ _ ξ => ⟨{
-~~~
+In this directory, [LimitCategory.TermInequalities](TermInequalities.lean#L83) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RanksAndDegrees.lean](RanksAndDegrees.lean#L118) at line 118
+- $( b : \mathsf{IsBundle} \thinspace E )$
 
-~~~lean
-theorem nums_add {f : M ⟶ N} {g : N ⟶ Q} (h : IsShortExact f g) : nums N = nums M + nums Q := by
-~~~
+- $( w )$
+
+The conclusion is
+
+$$
+\exists Y : \mathsf{Subobject} \thinspace E , \mathsf{sz} \thinspace ( \mathsf{chi} \thinspace w ) \thinspace Y = h_{0} \thinspace E \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_h₀
+    (b : IsBundle E)
+    (w) :
+    ∃ Y : Subobject E, sz (chi w) Y = h₀ E w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Subobjects"]
+    m1["TermInequalities"]
+    m2["TameSequences"]
+    m3["OptimalRepresentatives"]
+    m4["Distance"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Categories.Subobjects](../Subobjects.lean) · [LimitCategory.TermInequalities](TermInequalities.lean) · [LimitCategory.TameSequences](TameSequences.lean) · [LimitCategory.OptimalRepresentatives](OptimalRepresentatives.lean) · [FirstLimit.Distance](../FirstLimit/Distance.lean)
 
 ## Files here
 
@@ -63,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [LimitCategory/Main](Main.lean) → [Categories/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

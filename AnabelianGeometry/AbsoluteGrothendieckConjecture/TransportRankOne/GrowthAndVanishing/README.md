@@ -16,17 +16,49 @@ One exit from this directory is [Uniqueness](Uniqueness.lean), imported by [Clos
 
 [GrowthAndVanishing/Uniqueness](Uniqueness.lean) → [ConstantTrace/ClosedForm](../../ClosedSurfaceGroups/ConstantTrace/ClosedForm.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Uniqueness.lean](Uniqueness.lean#L129) at line 129
+## Statement of `bounded_iff_exists_hasWeightedCoeffBound`
 
-~~~lean
-theorem eq_zero_of_sum_log_mul_eq_zero (b : Fin h → padicComplexPowerSeries p h) (hb : ∀ i, Bd p (b i)) (h0 : ∑ i, logOneAddX₂ p i * b i = 0) :
-~~~
+In this directory, [GrowthAndVanishing.Uniqueness](Uniqueness.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LogarithmEstimates.lean](LogarithmEstimates.lean#L99) at line 99
+- $\lbrace f : \mathbf{N1} \thinspace p \thinspace h \rbrace$
 
-~~~lean
-theorem hasWeightedCoeffBound_of_vanishesToOrderAtTorsion {n k j : ℕ} (hnk : n ≤ k) {c : ℝ} {f : padicComplexPowerSeries p h} (hf : ConvergesOnOpenPolydisc₂ p f) (hv : vanishesToOrderAtTorsion p k j f)
-~~~
+Here $\mathbf{N1}$ denotes `padicComplexPowerSeries`, $\mathbf{N2}$ denotes `hasWeightedCoeffBound`.
+
+The conclusion is
+
+$$
+\mathsf{Bd} \thinspace p \thinspace f \leftrightarrow \exists c , \mathbf{N2}_{2} \thinspace 1 \thinspace c \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bounded_iff_exists_hasWeightedCoeffBound
+    {f : padicComplexPowerSeries p h} :
+    Bd p f ↔ ∃ c, hasWeightedCoeffBound₂ 1 c f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LogarithmEstimates"]
+    m1["Uniqueness"]
+    m2["TorsionPoint<br/>Interpolation"]
+    m3["AbsoluteGrothendieckConjecture.Closed<br/>SurfaceGroups.ConstantTrace.ClosedForm"]
+    m4["CompleteCurvesLocalTheorem.Closed<br/>SurfaceGroups.ConstantTrace.ClosedForm"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[GrowthAndVanishing.LogarithmEstimates](LogarithmEstimates.lean) · [GrowthAndVanishing.Uniqueness](Uniqueness.lean) · [GrowthAndVanishing.TorsionPointInterpolation](TorsionPointInterpolation.lean) · [ConstantTrace.ClosedForm](../../ClosedSurfaceGroups/ConstantTrace/ClosedForm.lean) · [ConstantTrace.ClosedForm](../../CompleteCurvesLocalTheorem/ClosedSurfaceGroups/ConstantTrace/ClosedForm.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CompleteCurvesLocalTheorem | 1 | [GrowthAndVanishing/Uniqueness](Uniqueness.lean) → [ConstantTrace/ClosedForm](../../CompleteCurvesLocalTheorem/ClosedSurfaceGroups/ConstantTrace/ClosedForm.lean) |
 | InnerNilpotentPart | 1 | [GrowthAndVanishing/LogarithmEstimates](LogarithmEstimates.lean) → [NormsAndFiniteness/LogarithmLifts](../../InnerNilpotentPart/NormsAndFiniteness/LogarithmLifts.lean) |
 | Main.lean | 1 | [GrowthAndVanishing/Main](Main.lean) → [TransportRankOne/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [MonodromyGroup/M
 
 [Barycentre/Main](Main.lean) → [Marks/RationalIntegral](../Marks/RationalIntegral.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L137) at line 137
+## Statement of `exists_base`
 
-~~~lean
-theorem exists_of_slope (base : G.HasBaseCurve P) (hR : Rational P atTop R) (hh : 0 < h) (hε : 0 < ε) :
-~~~
+In this directory, [Barycentre.FibreTheoremWeilPairing](FibreTheoremWeilPairing.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Rational.lean](Rational.lean#L172) at line 172
+- $\lbrace D : \mathsf{Pt} \thinspace \mathsf{OneSheet} \to \mathbb{R} \rbrace$
 
-~~~lean
-theorem rational_graph (base : G.HasBaseCurve P) (hθ : 0 < θ) (hL : 0 < L) (step : StepOn V a L J) :
-~~~
+- $( h : \mathsf{Cover} . \mathsf{IsTest} \thinspace D )$
+
+The conclusion is
+
+$$
+\exists c , D = \mathsf{base} \thinspace c \land \mathsf{Weil} . \mathsf{IsTest} \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_base
+    {D : Pt OneSheet → ℝ}
+    (h : Cover.IsTest D) :
+    ∃ c, D = base c ∧ Weil.IsTest c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["FibreTheoremWeilPairing"]
+    m2["OneSheet"]
+    m3["Rational"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Fibres.Main](../../Fibres/Main.lean) · [Barycentre.FibreTheoremWeilPairing](FibreTheoremWeilPairing.lean) · [Sheet.OneSheet](../../Cover/Sheet/OneSheet.lean) · [Barycentre.Rational](Rational.lean)
 
 ## Files here
 
@@ -62,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Equidistribution | 1 | [Barycentre/Main](Main.lean) → [Equidistribution/ClosedSetBound](../Equidistribution/ClosedSetBound.lean) |
 | Frobenius | 1 | [Barycentre/Main](Main.lean) → [Frobenius/Separated](../Frobenius/Separated.lean) |
 | Joining | 1 | [Barycentre/Main](Main.lean) → [Joining/Transfer](../Joining/Transfer.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

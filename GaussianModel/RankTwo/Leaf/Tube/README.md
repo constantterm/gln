@@ -16,17 +16,46 @@ One exit from this directory is [LengthComparison](LengthComparison.lean), impor
 
 [Tube/LengthComparison](LengthComparison.lean) → [Jensen/Main](../../SecondReduction/Jensen/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LengthComparison.lean](LengthComparison.lean#L197) at line 197
+## Statement of `error_le_iff`
 
-~~~lean
-theorem integral_gap_le (X : Marked 𝓛) (u : S.critical < ρ) {η : ℝ} (q : 0 < η) : ∀ᶠ m in atTop, ∀ g e L L', Layer 𝒜 e L L' → L ≲ ball 0 ∧ ball 0 ≲ L →
-~~~
+In this directory, [Tube.LengthComparison](LengthComparison.lean#L98) gives the following theorem. Section variables and instances remain in scope.
 
-From [DiscIntegralPolynomials.lean](DiscIntegralPolynomials.lean#L219) at line 219
+The conclusion is
 
-~~~lean
-theorem polyLat_le_inf_sup (B : Finset Qbar) (a : V.abs α ≤ V.radius t) (d : ∀ β ∈ B, V.abs (α - β) = V.radius t) (e : 0 ≤ ε) (n : ε + #B * ε ≤ v) :
-~~~
+$$
+\mathsf{error} \thinspace V \thinspace P \thinspace X \thinspace m \thinspace \rho \thinspace M \thinspace h \thinspace g \le b \leftrightarrow 0 \le b \land \mathsf{Compares} \thinspace V \thinspace P \thinspace X \thinspace m \thinspace \rho \thinspace M \thinspace h \thinspace g \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem error_le_iff :
+    error V P X m ρ M h g ≤ b ↔ 0 ≤ b ∧ Compares V P X m ρ M h g b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["JetsAndValues"]
+    m1["LengthComparison"]
+    m2["RandomTubePoint"]
+    m3["VanishingPolynomials"]
+    m4["TubePointValue"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Tube.JetsAndValues](JetsAndValues.lean) · [Tube.LengthComparison](LengthComparison.lean) · [Tube.RandomTubePoint](RandomTubePoint.lean) · [Tube.VanishingPolynomials](VanishingPolynomials.lean) · [Tube.TubePointValue](TubePointValue.lean) · [Jensen.Main](../../SecondReduction/Jensen/Main.lean)
 
 ## Files here
 
@@ -70,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Congruence | 2 | [Tube/TubePointValue](TubePointValue.lean) → [Types/TubePointSequence](../../Congruence/FibreToQuadrics/Types/TubePointSequence.lean) |
 | ColumnBlocks | 1 | [Tube/ValueLengths](ValueLengths.lean) → [Decomposition/SumsOfImages](../ColumnBlocks/Decomposition/SumsOfImages.lean) |
 | JetValueComparison | 1 | [Tube/Product](Product.lean) → [JetValueComparison/FunctionsWithJets](../JetValueComparison/FunctionsWithJets.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

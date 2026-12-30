@@ -16,17 +16,45 @@ One exit from this directory is [DivisorReduction02](DivisorReduction02.lean), i
 
 [ConstantReduction/DivisorReduction02](DivisorReduction02.lean) → [BoundedDegreePoints/OpenStabiliser](../BoundedDegreePoints/OpenStabiliser.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DivisorReduction02.lean](DivisorReduction02.lean#L134) at line 134
+## Statement of `rsHom_zero_iff`
 
-~~~lean
-theorem divisor_reduction_holds : DivisorOfReduction := by
-~~~
+In this directory, [ConstantReduction.ResidueMap02](ResidueMap02.lean#L117) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main04.lean](Main04.lean#L9) at line 9
+- $( a : U )$
 
-~~~lean
-theorem jR_holds : CurveWithFormFifthStatement := JR_of_existsFiniteRationalPoint existsFiniteRationalPoint_holds
-~~~
+The conclusion is
+
+$$
+\mathsf{rsHom} \thinspace U \thinspace \mathsf{hU} \thinspace \mathsf{hex} \thinspace a = 0 \leftrightarrow U . \mathsf{valuation} \thinspace ( a : K ) \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rsHom_zero_iff
+    (a : U) :
+    rsHom U hU hex a = 0 ↔ U.valuation (a : K) < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompositePlace"]
+    m1["ResidueMap02"]
+    m2["SeparatingElement"]
+    m3["RootMultiplicities"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ConstantReduction.CompositePlace](CompositePlace.lean) · [ConstantReduction.ResidueMap02](ResidueMap02.lean) · [ConstantReduction.SeparatingElement](SeparatingElement.lean) · [ConstantReduction.RootMultiplicities](RootMultiplicities.lean)
 
 ## Files here
 
@@ -128,5 +156,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelianVarieties | 6 | [ConstantReduction/Main04](Main04.lean) → [SumOfTwoCurves/RationalPointsSubgroup](../../AbelianVarieties/SumOfTwoCurves/RationalPointsSubgroup.lean) |
 | Assembly | 5 | [ConstantReduction/GenericReduction](GenericReduction.lean) → [Implications/Part04](../../Assembly/Implications/Part04.lean) |
 | Correspondences | 5 | [ConstantReduction/Main04](Main04.lean) → [Correspondences/PointDifference](../Correspondences/PointDifference.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

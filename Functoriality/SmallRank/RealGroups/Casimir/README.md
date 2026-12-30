@@ -16,17 +16,42 @@ One exit from this directory is [DerivativeBounds](DerivativeBounds.lean), impor
 
 [Casimir/DerivativeBounds](DerivativeBounds.lean) → [TwistedSpectralSide/CuspidalData](../../TraceFormula/TwistedSpectralSide/CuspidalData.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DerivativeBounds.lean](DerivativeBounds.lean#L148) at line 148
+## Statement of `dom_one`
 
-~~~lean
-theorem archH (T : Tp K n) (j0 : GL (Fin n) 𝕜 →* NumberFieldFlath.ArchimedeanGeneralLinear K n) (p : NumberFieldFlath.ArchimedeanGeneralLinear K n →* GL (Fin n) 𝕜) (cj : Continuous j0)
-~~~
+In this directory, [Casimir.ScalarAction](ScalarAction.lean#L15) gives the following theorem. Section variables and instances remain in scope.
 
-From [ScalarAction.lean](ScalarAction.lean#L116) at line 116
+The conclusion is
 
-~~~lean
-theorem casimir_complex_eq_smul (n : ℕ) (C : ℝ) : ∃ B : ℝ, ∀ (A : URep (GL (Fin n) ℂ)) (a0 : A.E), a0 ≠ 0 →
-~~~
+$$
+\mathsf{Dom} \thinspace 1 \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dom_one :
+    Dom 1 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InfinitesimalCharacters"]
+    m1["ScalarAction"]
+    m2["CasimirOperator"]
+    m3["CuspidalData"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ArthurClozel.InfinitesimalCharacters](../../AutomorphicForms/ArthurClozel/InfinitesimalCharacters.lean) · [Casimir.ScalarAction](ScalarAction.lean) · [FlathNumberField.CasimirOperator](../../AutomorphicForms/FlathNumberField/CasimirOperator.lean) · [TwistedSpectralSide.CuspidalData](../../TraceFormula/TwistedSpectralSide/CuspidalData.lean)
 
 ## Files here
 
@@ -54,5 +79,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TraceFormula | 2 | [Casimir/DerivativeBounds](DerivativeBounds.lean) → [TwistedSpectralSide/CuspidalData](../../TraceFormula/TwistedSpectralSide/CuspidalData.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

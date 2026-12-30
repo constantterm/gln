@@ -16,17 +16,50 @@ One exit from this directory is [Part02](Part02.lean), imported by [Assembly/Cur
 
 [ChartChange/Part02](Part02.lean) → [CurveModels/Part01](../../Assembly/CurveModels/Part01.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part02.lean](Part02.lean#L327) at line 327
+## Statement of `val_zero_iff_valuation_lt_one`
 
-~~~lean
-theorem chartChange_holds : M6 := by
-~~~
+In this directory, [ChartChange.OrderLemmas](OrderLemmas.lean#L70) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L9) at line 9
+- $\lbrace V : \mathsf{HPlace} \thinspace k \thinspace L \rbrace$
 
-~~~lean
-theorem existsChartChange_holds (hU6 : U6) (hM6 : M6) (hM1 : M1) (hM3 : M3) (hM0 : M0) : ExistsChartChange := by
-~~~
+- $\lbrace f : L \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{Val} \thinspace V \thinspace f \thinspace 0 \leftrightarrow V . 1 . \mathsf{valuation} \thinspace f \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem val_zero_iff_valuation_lt_one
+    {V : HPlace k L}
+    {f : L} :
+    Val V f 0 ↔ V.1.valuation f < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Coordinate<br/>RegularityStatement"]
+    m1["OrderLemmas"]
+    m2["BasicProperties"]
+    m3["PoleDivisorDegree"]
+    m4["DegreeCount"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ChartChange.CoordinateRegularityStatement](CoordinateRegularityStatement.lean) · [ChartChange.OrderLemmas](OrderLemmas.lean) · [Curves.BasicProperties](../../CurvesGoodReduction/Curves/BasicProperties.lean) · [PoleOrders.PoleDivisorDegree](../PoleOrders/PoleDivisorDegree.lean) · [ChartChange.DegreeCount](DegreeCount.lean)
 
 ## Files here
 
@@ -76,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [ChartChange/Part02](Part02.lean) → [CurveModels/Part01](../../Assembly/CurveModels/Part01.lean) |
 | GaloisRepresentations | 1 | [ChartChange/Main](Main.lean) → [EquivariantCorrespondence/Conditional](../../GaloisRepresentations/EquivariantCorrespondence/Conditional.lean) |
 | MovingDivisors | 1 | [ChartChange/NonconstantReduction](NonconstantReduction.lean) → [MovingDivisors/Statement](../MovingDivisors/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Family/Entropy](Family/Entropy.lean), imported 
 
 [Family/Entropy](Family/Entropy.lean) → [Registers/EntropyCone](../../../Reciprocity/FontaineMazur/Registers/EntropyCone.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Family/Entropy.lean](Family/Entropy.lean#L193) at line 193
+## Statement of `le_trans`
 
-~~~lean
-theorem dist_info_le_of_factorsThrough {V : SampleSpace → γ} (hZ : IsLocal Z) (hZ' : IsLocal Z')
-~~~
+In this subtree, [Family.Order](Family/Order.lean#L246) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Family/OppositeInformationPoint.lean](Family/OppositeInformationPoint.lean#L102) at line 102
+- $( h : x \le y )$
 
-~~~lean
-theorem IsOppositeInfo.inner_info_coneAdd_nonneg (h : IsOppositeInfo (pair Z A) o)
-~~~
+The conclusion is
+
+$$
+y \le z \to x \le z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_trans
+    (h : x ≤ y) :
+    y ≤ z → x ≤ z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Order"]
+    m2["SubtractInformation"]
+    m3["CoordinateSums"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Family.Basic](Family/Basic.lean) · [Family.Order](Family/Order.lean) · [Family.SubtractInformation](Family/SubtractInformation.lean) · [Family.CoordinateSums](Family/CoordinateSums.lean)
 
 ## Subdirectories
 
@@ -63,5 +91,3 @@ theorem IsOppositeInfo.inner_info_coneAdd_nonneg (h : IsOppositeInfo (pair Z A) 
 | Zeta | 6 | [CenteredPoint/HarderNarasimhanFibres](CenteredPoint/HarderNarasimhanFibres.lean) → [Tree/FamilyFibre](../Zeta/HeightUpperBound/Tree/FamilyFibre.lean) |
 | WittVanishing | 4 | [Orbit/Scalars](SpectralMeasure/Orbit/Scalars.lean) → [WittAction/BlockSplitting](../WittVanishing/JetDuality/WittAction/BlockSplitting.lean) |
 | AutomorphicForms | 2 | [CenteredPoint/EntropyConeModuloPrime](CenteredPoint/EntropyConeModuloPrime.lean) → [Model/ProfileLaw](../../../AutomorphicForms/EigenvalueOneQuarter/Model/ProfileLaw.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

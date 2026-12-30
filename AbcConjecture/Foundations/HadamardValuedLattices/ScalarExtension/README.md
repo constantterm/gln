@@ -16,17 +16,44 @@ One exit from this directory is [ExtendedSystem](ExtendedSystem.lean), imported 
 
 [ScalarExtension/ExtendedSystem](ExtendedSystem.lean) → [HadamardValuedLattices/BaseChange](../BaseChange.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ExtendedSystem.lean](ExtendedSystem.lean#L173) at line 173
+## Statement of `inj_zero`
 
-~~~lean
-theorem rel_ne_top (S T : (extPre K' M).toPP.Sub ι) : (extPre K' M).rel S T ≠ ∞ := ENNReal.ofReal_ne_top
-~~~
+In this directory, [ScalarExtension.TensorColumns](TensorColumns.lean#L47) gives the following theorem. Section variables and instances remain in scope.
 
-From [DenseCorrespondence.lean](DenseCorrespondence.lean#L77) at line 77
+The conclusion is
 
-~~~lean
-theorem exists_hom_of_dense_correspondence {P : ∀ (ι : Type) [Fintype ι], N.Sub ι → N'.Sub ι → Prop}
-~~~
+$$
+\mathsf{inj} \thinspace K^{\prime} \thinspace b \thinspace ( 0 : \iota \times n \to W ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inj_zero :
+    inj K' b (0 : ι × n → W) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RegularRepresentation"]
+    m1["TensorColumns"]
+    m2["Descent"]
+    m3["ExtendedSystem"]
+    m4["VariableFiltration<br/>ModelParty"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[ScalarExtension.RegularRepresentation](RegularRepresentation.lean) · [ScalarExtension.TensorColumns](TensorColumns.lean) · [ScalarExtension.Descent](Descent.lean) · [ScalarExtension.ExtendedSystem](ExtendedSystem.lean) · [FieldExtension.VariableFiltrationModelParty](../../../NumberFields/AllDegrees/FieldExtension/VariableFiltrationModelParty.lean)
 
 ## Files here
 
@@ -56,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | NumberFields | 3 | [ScalarExtension/ExtendedSystem](ExtendedSystem.lean) → [FrobeniusLaw/ExtensionOfScalars](../../../NumberFields/AllDegrees/FieldExtension/FrobeniusLaw/ExtensionOfScalars.lean) |
 | BaseChange.lean | 2 | [ScalarExtension/DenseCorrespondence](DenseCorrespondence.lean) → [HadamardValuedLattices/BaseChange](../BaseChange.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

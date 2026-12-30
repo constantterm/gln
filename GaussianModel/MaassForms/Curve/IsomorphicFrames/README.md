@@ -16,17 +16,45 @@ One exit from this directory is [ExactIsomorphism](ExactIsomorphism.lean), impor
 
 [IsomorphicFrames/ExactIsomorphism](ExactIsomorphism.lean) → [Curve/IsomorphicFrames](../IsomorphicFrames.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ExactIsomorphism.lean](ExactIsomorphism.lean#L154) at line 154
+## Statement of `rk_pos`
 
-~~~lean
-theorem exists_sends_down {E : Ω.Sub Unit} (c : Cancel S ⊥ E) (m : c.In F.toClass) (s : S.Countable) {A : Set Site} (a : A.Countable) :
-~~~
+In this directory, [IsomorphicFrames.IsomorphismsWithAuxiliarySubspacesWitness](IsomorphismsWithAuxiliarySubspacesWitness.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ThinDiagonal.lean](ThinDiagonal.lean#L78) at line 78
+- $\lbrace Y : \Omega . \mathsf{Sub} \thinspace \iota \rbrace$
 
-~~~lean
-theorem rigid {w : ℝ} (h : ∀ T ∈ C.frames, ∀ T' ∈ C.frames, ∀ U ∈ C.frames, ∀ U' ∈ C.frames, U.width = T.width → U'.width = T'.width →
-~~~
+The conclusion is
+
+$$
+0 \lt \mathsf{rk} \thinspace Y \leftrightarrow Y \ne \bot
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rk_pos
+    {Y : Ω.Sub ι} :
+    0 < rk Y ↔ Y ≠ ⊥
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SiteRelations"]
+    m1["IsomorphismsWith<br/>AuxiliarySubspacesWitness"]
+    m2["ExactIsomorphism"]
+    m3["ThinDiagonal"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[RichFields.SiteRelations](../../RichFields/SiteRelations.lean) · [IsomorphicFrames.IsomorphismsWithAuxiliarySubspacesWitness](IsomorphismsWithAuxiliarySubspacesWitness.lean) · [IsomorphicFrames.ExactIsomorphism](ExactIsomorphism.lean) · [IsomorphicFrames.ThinDiagonal](ThinDiagonal.lean)
 
 ## Files here
 
@@ -55,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | IsomorphicFrames.lean | 2 | [IsomorphicFrames/ExactIsomorphism](ExactIsomorphism.lean) → [Curve/IsomorphicFrames](../IsomorphicFrames.lean) |
 | SteinbergRankThree | 2 | [IsomorphicFrames/ExactIsomorphism](ExactIsomorphism.lean) → [Inclusions/ConstantMaps](../../../SteinbergRankThree/Frames/Inclusions/ConstantMaps.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

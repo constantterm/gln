@@ -16,17 +16,46 @@ One exit from this directory is [SeparatingCharacters](SeparatingCharacters.lean
 
 [CentralLifting/SeparatingCharacters](SeparatingCharacters.lean) → [FiniteLevels/FreeProLGroup](../../TraceFormula/FiniteLevels/FreeProLGroup.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SeparatingCharacters.lean](SeparatingCharacters.lean#L59) at line 59
+## Statement of `exists_open_normal_notMem_of_ne_one`
 
-~~~lean
-theorem exists_elements_separating_characters {l : ℕ} [hl : Fact l.Prime] {G : Type} [Group G] [TopologicalSpace G]
-~~~
+In this directory, [CentralLifting.OpenNormalSubgroups](OpenNormalSubgroups.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FreeGroupLifting.lean](FreeGroupLifting.lean#L314) at line 314
+- $( z : G )$
 
-~~~lean
-theorem exists_continuous_lift_comp_eq (hl : l.Prime) (D : SdDatum l) (hfr : freeRankFormulaByCharacters D)
-~~~
+- $( \mathsf{hz} : z \ne 1 )$
+
+The conclusion is
+
+$$
+\exists V : \mathsf{Subgroup} \thinspace G , V . \mathsf{Normal} \land \mathsf{IsOpen} \thinspace ( V : \mathsf{Set} \thinspace G ) \land z \notin V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_open_normal_notMem_of_ne_one
+    (z : G)
+    (hz : z ≠ 1) :
+    ∃ V : Subgroup G, V.Normal ∧ IsOpen (V : Set G) ∧ z ∉ V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenNormalSubgroups"]
+    m1["ProEllExponent"]
+    m2["InertiaOverBase"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[CentralLifting.OpenNormalSubgroups](OpenNormalSubgroups.lean) · [LevelTransport.ProEllExponent](../../FundamentalGroups/LevelTransport/ProEllExponent.lean) · [LevelTransport.InertiaOverBase](../../FundamentalGroups/LevelTransport/InertiaOverBase.lean)
 
 ## Files here
 
@@ -72,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GroupTheory | 2 | [CentralLifting/Filtration](Filtration.lean) → [LowerCentralSeries/Levels](../../GroupTheory/LowerCentralSeries/Levels.lean) |
 | TraceFormula | 2 | [CentralLifting/SeparatingCharacters](SeparatingCharacters.lean) → [FiniteLevels/FreeProLGroup](../../TraceFormula/FiniteLevels/FreeProLGroup.lean) |
 | CharacterCount | 1 | [CentralLifting/FreeGroupLifting](FreeGroupLifting.lean) → [CharacterCount/Lifting](../CharacterCount/Lifting.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AllFields/Eisens
 
 [Gluing/Main](Main.lean) → [EisensteinDivisor/Main](../../Main.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `der_nat`
 
-~~~lean
-theorem GenericLocalData.exists_symbols (H : Imports F Th n) {𝒜 : Base O (n + 1) b S} (Γ : GenericLocalData Th 𝒜) {𝒬} (h𝒬 : 𝒬 ∈ BaseChange₃.fresh F) :
-~~~
+In this directory, [Gluing.Algebra](Algebra.lean#L125) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Rings.lean](Rings.lean#L101) at line 101
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem pow_dvd {x : Γ.C} (hd : 𝒜.IsFlagDer α d) (h : Flat Γ.c (maximalIdeal _) 𝒜.AugmentationIdealModP (𝒜.root α ⊔ 𝒜.AugmentationIdealModP) (Ideal.Quotient.mk _) d x)
-~~~
+The conclusion is
+
+$$
+d \thinspace n = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem der_nat
+    (n : ℕ) :
+    d n = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ZariskiTangent"]
+    m1["Algebra"]
+    m2["AdicCompleteness"]
+    m3["Frames"]
+    m4["Main"]
+    m5["Rings"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GaloisPoints.ZariskiTangent](../../../GaloisPoints/ZariskiTangent.lean) · [Gluing.Algebra](Algebra.lean) · [CommutativeAlgebra.AdicCompleteness](../../../../SolubleLayers/Algebra/CommutativeAlgebra/AdicCompleteness.lean) · [Germ.Frames](../Germ/Frames.lean) · [Gluing.Main](Main.lean) · [Gluing.Rings](Rings.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 1 | [Gluing/Main](Main.lean) → [EisensteinDivisor/Main](../../Main.lean) |
 | Refinement | 1 | [Gluing/Rings](Rings.lean) → [Refinement/Main](../Refinement/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

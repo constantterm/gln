@@ -16,17 +16,47 @@ One exit from this directory is [Existence](Existence.lean), imported by [Finite
 
 [Entropy/Existence](Existence.lean) → [Algebraicity/Main](../Algebraicity/Main.lean) → [FiniteCovers/MainTheoremPart03](../MainTheoremPart03.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L12) at line 12
+## Statement of `rest_fst_eq_iff`
 
-~~~lean
-theorem exists_gauss [Integers.Large L] [HasReadings L] (φ : Ext L L') {C : Constants L'}
-~~~
+In this directory, [Entropy.FiniteEntropies](FiniteEntropies.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L6) at line 6
+- $\lbrace x \thinspace y : A \times B \rbrace$
 
-~~~lean
-theorem Gauss.countable_sites {L : Lin} [World L] {C : Constants L} (G : Gauss C) : G.sites.Countable := Set.countable_range _
-~~~
+The conclusion is
+
+$$
+\mathsf{fst} . \mathsf{rest} \thinspace x = \mathsf{fst} . \mathsf{rest} \thinspace y \leftrightarrow x . 2 = y . 2
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rest_fst_eq_iff
+    {x y : A × B} :
+    fst.rest x = fst.rest y ↔ x.2 = y.2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteEntropies"]
+    m1["GaussianModel"]
+    m2["Probability"]
+    m3["Extensions"]
+    m4["GibbsInequality"]
+    m0 --> m1
+    m0 --> m2
+    m1 --> m3
+    m2 --> m4
+```
+
+[Entropy.FiniteEntropies](FiniteEntropies.lean) · [Entropy.GaussianModel](GaussianModel.lean) · [Shannon.Probability](Shannon/Probability.lean) · [ModelConstruction.Extensions](ModelConstruction/Extensions.lean) · [Shannon.GibbsInequality](Shannon/GibbsInequality.lean)
 
 ## Subdirectories
 
@@ -76,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenericPrime | 7 | [Entropy/Defs](Defs.lean) → [Descent/CommonFlag](../GenericPrime/Descent/CommonFlag.lean) |
 | IsolatedValues | 6 | [Entropy/Defs](Defs.lean) → [IsolatedValues/CrossingPairings](../IsolatedValues/CrossingPairings.lean) |
 | Algebraicity | 3 | [Entropy/Existence](Existence.lean) → [Algebraicity/Main](../Algebraicity/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

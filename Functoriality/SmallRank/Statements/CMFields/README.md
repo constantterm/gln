@@ -16,17 +16,49 @@ One exit from this directory is [TensorSymmetricPowers](TensorSymmetricPowers.le
 
 [CMFields/TensorSymmetricPowers](TensorSymmetricPowers.lean) → [Patching/Statement](../../GaloisRepresentations/Patching/Statement.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TensorSymmetricPowers.lean](TensorSymmetricPowers.lean#L14) at line 14
+## Statement of `gW_add_eq_mul`
 
-~~~lean
-def ofUnitaryCusp (π : UC k) : CF k := ⟨π.1, π.2.1⟩
-~~~
+In this directory, [CMFields.InductionDescent](InductionDescent.lean#L333) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InductionDescent.lean](InductionDescent.lean#L497) at line 497
+- $( m \thinspace m^{\prime} \thinspace j \thinspace s )$
 
-~~~lean
-theorem one_M (M : Bk) (j : Bool) : IsProportional₂ (G (ex M) j.toNat) (gW (M.map Prod.fst) j) := by
-~~~
+The conclusion is
+
+$$
+\mathsf{gW} \thinspace ( m + m^{\prime} ) \thinspace j \thinspace s = \mathsf{gW} \thinspace m \thinspace j \thinspace s \cdot \mathsf{gW} \thinspace m^{\prime} \thinspace j \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gW_add_eq_mul
+    (m m' j s) :
+    gW (m + m') j s = gW m j s * gW m' j s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["QuadraticSteps"]
+    m1["InductionDescent"]
+    m2["Global"]
+    m3["Datum"]
+    m4["TensorSymmetricPowers"]
+    m5["BaseChange"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CMFields.QuadraticSteps](QuadraticSteps.lean) · [CMFields.InductionDescent](InductionDescent.lean) · [BaseChangeAndInduction.Global](../BaseChangeAndInduction/Global.lean) · [AutomorphicInduction.Datum](../../AutomorphicForms/AutomorphicInduction/Datum.lean) · [CMFields.TensorSymmetricPowers](TensorSymmetricPowers.lean) · [CMFields.BaseChange](BaseChange.lean)
 
 ## Files here
 
@@ -80,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reciprocity | 9 | [CMFields/QuadraticSteps](QuadraticSteps.lean) → [Compatibility/Propositions](../../../../Reciprocity/LocalLanglands/Compatibility/Propositions.lean) |
 | ArtinConjecture | 7 | [CMFields/TensorSymmetricPowers](TensorSymmetricPowers.lean) → [DihedralDescent/PlacesAndFrobenius](../../../../ArtinConjecture/GaloisFields/AutomorphicForms/DihedralDescent/PlacesAndFrobenius.lean) |
 | EllipticCurves | 6 | [CMFields/TensorSymmetricPowers](TensorSymmetricPowers.lean) → [TotallyRealModularity/IntermediateStatements](../../EllipticCurves/TotallyRealModularity/IntermediateStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

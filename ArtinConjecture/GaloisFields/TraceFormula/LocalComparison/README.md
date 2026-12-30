@@ -16,17 +16,51 @@ One exit from this directory is [Inert](Inert.lean), imported by [LinearMethod/A
 
 [LocalComparison/Inert](Inert.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Inert.lean](Inert.lean#L57) at line 57
+## Statement of `splitEmbed_apply_fst`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.SliceLocalFactorSeries.linkI2_holds : ArtinGalois.AutomorphicHeckeAnalysis.SliceLocalFactorSeries.LinkI2 := by
-~~~
+In this directory, [LocalComparison.SplitPlaces](SplitPlaces.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Split.lean](Split.lean#L47) at line 47
+- $( a \thinspace c : ( g . \mathsf{Qs} \thinspace v \thinspace h ) . x . G \thinspace r )$
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.SliceLocalFactorSeries.linkS2_holds : ArtinGalois.AutomorphicHeckeAnalysis.SliceLocalFactorSeries.LinkS2 := by
-~~~
+Here $\mathbf{N1}$ denotes `splitPlacePoint`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace g \thinspace v \thinspace h \thinspace e \thinspace a \thinspace c \thinspace ( \mathsf{i1} \thinspace g \thinspace v \thinspace h ) = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem splitEmbed_apply_fst
+    (a c : (g.Qs v h).x.G r) :
+    splitPlacePoint g v h e a c (i1 g v h) = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlacesAbove"]
+    m1["SplitPlaces"]
+    m2["Integrability"]
+    m3["SliceLocalFactor"]
+    m4["SplitGroup"]
+    m5["UnitShell"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Characters.PlacesAbove](../../Adeles/Characters/PlacesAbove.lean) · [LocalComparison.SplitPlaces](SplitPlaces.lean) · [KirillovModel.Integrability](../../PadicGroups/KirillovModel/Integrability.lean) · [LocalKernels.SliceLocalFactor](../../Statements/LocalKernels/SliceLocalFactor.lean) · [LocalComparison.SplitGroup](SplitGroup.lean) · [SplitTestFunctions.UnitShell](../SplitTestFunctions/UnitShell.lean)
 
 ## Files here
 
@@ -62,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InertSpectralKernel | 1 | [LocalComparison/InertGroup](InertGroup.lean) → [InertSpectralKernel/NormalizedCore](../InertSpectralKernel/NormalizedCore.lean) |
 | SplitSpectralKernel | 1 | [LocalComparison/SplitGroup](SplitGroup.lean) → [SplitSpectralKernel/InversionInvariance](../SplitSpectralKernel/InversionInvariance.lean) |
 | SplitTestFunctions | 1 | [LocalComparison/SplitPlaces](SplitPlaces.lean) → [SplitTestFunctions/UnitShell](../SplitTestFunctions/UnitShell.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

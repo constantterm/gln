@@ -16,17 +16,49 @@ One exit from this directory is [Hypotheses](Hypotheses.lean), imported by [Galo
 
 [TensorProductLifting/Hypotheses](Hypotheses.lean) → [WeilDeligne/Statement](../../GaloisRepresentations/WeilDeligne/Statement.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Hypotheses.lean](Hypotheses.lean#L7) at line 7
+## Statement of `wt_neg`
 
-~~~lean
-structure Ext {m : ℕ} (W : World m) where
-~~~
+In a related module on the import path, [WeilDeligne.Statement](../../GaloisRepresentations/WeilDeligne/Statement.lean#L298) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L24) at line 24
+- $\lbrace m \thinspace v \rbrace$
 
-~~~lean
-structure Cyc (m : ℕ) (F F' E₀ : Fld) (σ : Fin m → G) : Prop where
-~~~
+The conclusion is
+
+$$
+v \in \mathsf{wt} \thinspace ( - h ) \thinspace m \leftrightarrow v \in \mathsf{wt} \thinspace h \thinspace ( - m )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wt_neg
+    {m v} :
+    v ∈ wt (-h) m ↔ v ∈ wt h (-m)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Hypotheses"]
+    m1["Statement"]
+    m2["Defs"]
+    m3["AlgebraicModularForms"]
+    m4["Main"]
+    m5["LocalStatement"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m5 --> m1
+```
+
+[TensorProductLifting.Hypotheses](Hypotheses.lean) · [WeilDeligne.Statement](../../GaloisRepresentations/WeilDeligne/Statement.lean) · [TensorProductLifting.Defs](Defs.lean) · [TensorProductLifting.AlgebraicModularForms](AlgebraicModularForms.lean) · [TensorProductLifting.Main](Main.lean) · [AutomorphicComparison.LocalStatement](../../Assembly/AutomorphicComparison/LocalStatement.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 3 | [TensorProductLifting/Hypotheses](Hypotheses.lean) → [Definitions/AttachedGaloisRepresentations](../../AutomorphicForms/Definitions/AttachedGaloisRepresentations.lean) |
 | EtaleCohomology | 2 | [TensorProductLifting/Defs](Defs.lean) → [DworkFamily/FibreRepresentation](../../EtaleCohomology/DworkFamily/FibreRepresentation.lean) |
 | Assembly | 1 | [TensorProductLifting/Main](Main.lean) → [AnalyticHypotheses/Statement](../../Assembly/AnalyticHypotheses/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

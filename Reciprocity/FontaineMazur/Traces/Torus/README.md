@@ -16,17 +16,43 @@ One exit from this directory is [Characters](Characters.lean), imported by [Trac
 
 [Torus/Characters](Characters.lean) → [Poles/Shifts](../Poles/Shifts.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Characters.lean](Characters.lean#L29) at line 29
+## Statement of `boundedSpan_mono`
 
-~~~lean
-theorem IsSmall.eventually_exists_near {ℓ : ℕ} [hℓ : Fact ℓ.Prime] {Λ : ℝ} {A : Set ℚ_[ℓ]}
-~~~
+In this directory, [Torus.BoundedSpan](BoundedSpan.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DigitSet.lean](DigitSet.lean#L150) at line 150
+- $( \mathsf{le} : B \le L )$
 
-~~~lean
-theorem eventually_exists_le_spread [Nonempty κ] (indep : LinearIndependent ℤ μ) (hB : 1 ≤ B)
-~~~
+The conclusion is
+
+$$
+\mathsf{boundedSpan} \thinspace \mu \thinspace B \subseteq \mathsf{boundedSpan} \thinspace \mu \thinspace L
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem boundedSpan_mono
+    (le : B ≤ L) :
+    boundedSpan μ B ⊆ boundedSpan μ L
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BoundedSpan"]
+    m1["GenericMultipliers"]
+    m2["DigitSet"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[Torus.BoundedSpan](BoundedSpan.lean) · [Torus.GenericMultipliers](GenericMultipliers.lean) · [Torus.DigitSet](DigitSet.lean)
 
 ## Files here
 
@@ -60,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Growth | 1 | [Torus/GenericMultipliers](GenericMultipliers.lean) → [Growth/House](../Growth/House.lean) |
 | Integrality | 1 | [Torus/Characters](Characters.lean) → [Integrality/TraceCountBound](../Integrality/TraceCountBound.lean) |
 | Size | 1 | [Torus/DigitSet](DigitSet.lean) → [Size/SparsePoles](../Size/SparsePoles.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

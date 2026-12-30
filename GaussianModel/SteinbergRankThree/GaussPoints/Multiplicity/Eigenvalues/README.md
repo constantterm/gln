@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [GaussPoints/Mult
 
 [Eigenvalues/Main](Main.lean) → [Multiplicity/SubsystemWords](../SubsystemWords.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L25) at line 25
+## Statement of `push_mono`
 
-~~~lean
-theorem step (W : Whole V) (j : SitedFieldEmbedding B.κ E) (t : ∀ {ι : Type} [Finite ι] (X Y : B.κ.Sub ι), red (j (X ⊔ Y)) = red (j X) ⊔ red (j Y))
-~~~
+In this directory, [Eigenvalues.SubspaceValue](SubspaceValue.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L10) at line 10
+- $\lbrace Y \rbrace$
 
-~~~lean
-structure MatrixValuedPoint (e : Maass.PPoint k E) (R : Set Site) where
-~~~
+- $( l : Z \le Y )$
+
+The conclusion is
+
+$$
+\mathsf{push} \thinspace \varphi \thinspace Z \le \mathsf{push} \thinspace \varphi \thinspace Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem push_mono
+    {Y}
+    (l : Z ≤ Y) :
+    push φ Z ≤ push φ Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Operators"]
+    m1["SubspaceValue"]
+    m2["EigenvalueTheorem"]
+    m3["IndexPoleLength"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LatticeBases.Operators](../../../../RankTwo/Foundations/LatticeBases/Operators.lean) · [Eigenvalues.SubspaceValue](SubspaceValue.lean) · [Eigenvalues.EigenvalueTheorem](../../../../RankTwo/SecondReduction/Eigenvalues/EigenvalueTheorem.lean) · [Eigenvalues.IndexPoleLength](IndexPoleLength.lean)
 
 ## Subdirectories
 
@@ -70,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LoomisWhitney | 1 | [Eigenvalues/Defs](Defs.lean) → [LoomisWhitney/Main](../LoomisWhitney/Main.lean) |
 | Picard | 1 | [Sections/Relations](Sections/Relations.lean) → [StableDimension/TupleHulls](../../../Picard/Modules/Flat/StableDimension/TupleHulls.lean) |
 | SubsystemWords.lean | 1 | [Eigenvalues/Main](Main.lean) → [Multiplicity/SubsystemWords](../SubsystemWords.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

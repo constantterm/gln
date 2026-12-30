@@ -16,17 +16,45 @@ One exit from this directory is [Ackermann](Ackermann.lean), imported by [ForMat
 
 [Growth/Ackermann](Ackermann.lean) → [Arithmetic/DivisorBound](../Arithmetic/DivisorBound.lean) → … 6 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [Ackermann.lean](Ackermann.lean#L179) at line 179
+## Statement of `tower_tower`
 
-~~~lean
-theorem DimAbsorbs.powers_le_pow_dim {X : ℕ} (hσ : σ.DimAbsorbs (ack 4)) (le : σ s ≤ X) (c : ℕ) :
-~~~
+In this directory, [Growth.Ackermann](Ackermann.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Exponential.lean](Exponential.lean#L50) at line 50
+- $( k \thinspace l \thinspace x : \mathbb{N} )$
 
-~~~lean
-@[simp] theorem size_exp : σ.exp s = 2 ^ σ s := rfl
-~~~
+The conclusion is
+
+$$
+\mathsf{tower} \thinspace k \thinspace ( \mathsf{tower} \thinspace l \thinspace x ) = \mathsf{tower} \thinspace ( k + l ) \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tower_tower
+    (k l x : ℕ) :
+    tower k (tower l x) = tower (k + l) x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Scale"]
+    m1["Ackermann"]
+    m2["DivisorBound"]
+    m3["DegreeHeightBounds"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Growth.Scale](Scale.lean) · [Growth.Ackermann](Ackermann.lean) · [Arithmetic.DivisorBound](../Arithmetic/DivisorBound.lean) · [Elimination.DegreeHeightBounds](../Elimination/DegreeHeightBounds.lean)
 
 ## Files here
 
@@ -58,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaussianModel | 2 | [Growth/Magnitudes](Magnitudes.lean) → [Gluing/Defs](../../GaussianModel/AbcAndZeta/WittVanishing/Gluing/Defs.lean) |
 | LinearAlgebra | 2 | [Growth/Scale](Scale.lean) → [SmallEntries/EntryBound](../LinearAlgebra/SmallEntries/EntryBound.lean) |
 | Circuit | 1 | [Growth/Scale](Scale.lean) → [Circuit/Basic](../Circuit/Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

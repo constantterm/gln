@@ -16,17 +16,49 @@ One exit from this directory is [RegularStalk](RegularStalk.lean), imported by [
 
 [Stalks/RegularStalk](RegularStalk.lean) → [Reductions/Main](../Main.lean) → … 4 modules … → [Results/Definitions](../../../../../Results/Definitions.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [RegularStalk.lean](RegularStalk.lean#L121) at line 121
+## Statement of `le_iff`
 
-~~~lean
-theorem regularStalk_isAt : (regularStalk o).IsAt v where
-~~~
+In this directory, [Stalks.GrowingFamilies](GrowingFamilies.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TrivialValuation.lean](TrivialValuation.lean#L58) at line 58
+- $\lbrace F \thinspace G : ( \mathsf{Growing} \thinspace V ) . \mathsf{Sub} \thinspace \iota \rbrace$
 
-~~~lean
-theorem trivialStalk_isAt [Places L] {v : L.Place} (n : ¬RegularPlace v) : (trivialStalk L).IsAt v where
-~~~
+The conclusion is
+
+$$
+F \le G \leftrightarrow \forall N , \mathsf{member} \thinspace N \thinspace F \le \mathsf{member} \thinspace N \thinspace G
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_iff
+    {F G : (Growing V).Sub ι} :
+    F ≤ G ↔ ∀ N, member N F ≤ member N G
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MonoidAction"]
+    m1["GrowingFamilies"]
+    m2["SiteAction"]
+    m3["Product"]
+    m4["RegularStalk"]
+    m5["TrivialValuation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Sheaves.MonoidAction](../../../Sheaves/MonoidAction.lean) · [Stalks.GrowingFamilies](GrowingFamilies.lean) · [Ultralimits.SiteAction](../../../Ultralimits/SiteAction.lean) · [Ultralimits.Product](../../../Ultralimits/Product.lean) · [Stalks.RegularStalk](RegularStalk.lean) · [Stalks.TrivialValuation](TrivialValuation.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 2 | [Stalks/RegularStalk](RegularStalk.lean) → [Reductions/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,56 @@ One exit from this directory is [SubspaceTheorem/GeometryOfNumbers/HeightBaseCha
 
 [GeometryOfNumbers/HeightBaseChange](SubspaceTheorem/GeometryOfNumbers/HeightBaseChange.lean) → [CoefficientHeight/Invariance](../RelativeDiscriminant/CoefficientHeight/Invariance.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [SubspaceTheorem/GeometryOfNumbers/HeightBaseChange.lean](SubspaceTheorem/GeometryOfNumbers/HeightBaseChange.lean#L152) at line 152
+## Statement of `relativeMulHeight_zero`
 
-~~~lean
-theorem ringEquiv_comp : StGalHeight := fun M _ _ g n x =>
-~~~
+In this subtree, [GeometryOfNumbers.HeightBaseChange](SubspaceTheorem/GeometryOfNumbers/HeightBaseChange.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace K : \mathsf{Type} \rbrace$
+
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $[ \mathsf{NumberField} \thinspace K ]$
+
+- $( n : \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `relativeMulHeight`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace ( 0 : \mathsf{Fin} \thinspace n \to K ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem relativeMulHeight_zero
+    {K : Type}
+    [Field K]
+    [NumberField K]
+    (n : ℕ) :
+    relativeMulHeight (0 : Fin n → K) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["HeightBaseChange"]
+    m2["Invariance"]
+    m3["FactorHeight"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[GeometryOfNumbers.Statements](SubspaceTheorem/GeometryOfNumbers/Statements.lean) · [GeometryOfNumbers.HeightBaseChange](SubspaceTheorem/GeometryOfNumbers/HeightBaseChange.lean) · [CoefficientHeight.Invariance](../RelativeDiscriminant/CoefficientHeight/Invariance.lean) · [Fibre.FactorHeight](../HeightInequalities/Towers/Fibre/FactorHeight.lean)
 
 ## Subdirectories
 
@@ -36,5 +81,3 @@ theorem ringEquiv_comp : StGalHeight := fun M _ _ g n x =>
 | --- | ---: | --- |
 | HeightInequalities | 1 | [GeometryOfNumbers/HeightBaseChange](SubspaceTheorem/GeometryOfNumbers/HeightBaseChange.lean) → [Fibre/FactorHeight](../HeightInequalities/Towers/Fibre/FactorHeight.lean) |
 | RelativeDiscriminant | 1 | [GeometryOfNumbers/HeightBaseChange](SubspaceTheorem/GeometryOfNumbers/HeightBaseChange.lean) → [CoefficientHeight/Invariance](../RelativeDiscriminant/CoefficientHeight/Invariance.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

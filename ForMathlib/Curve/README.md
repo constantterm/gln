@@ -16,17 +16,45 @@ One exit from this directory is [Extension/Integral](Extension/Integral.lean), i
 
 [Extension/Integral](Extension/Integral.lean) → [Jacobians/DivisorOfZeros](../../AnabelianGeometry/SectionConjecture/Jacobians/DivisorOfZeros.lean) → … 3 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [Extension/Integral.lean](Extension/Integral.lean#L185) at line 185
+## Statement of `valuation_lt_one_iff`
 
-~~~lean
-theorem exists_place_ring_le_valuationSubring (O : ValuationSubring K)
-~~~
+In this directory, [Curve.Place](Place.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Reduction/Basic.lean](Reduction/Basic.lean#L99) at line 99
+- $( \mathsf{hf} : f \ne 0 )$
 
-~~~lean
-theorem exists_red_eq (x : V.Residue) : ∃ f ∈ V.ring, V.red f = x := by
-~~~
+The conclusion is
+
+$$
+P . 1 \thinspace f \lt 1 \leftrightarrow 0 \lt P . \mathsf{ord} \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_lt_one_iff
+    (hf : f ≠ 0) :
+    P.1 f < 1 ↔ 0 < P.ord f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FunctionField"]
+    m1["Place"]
+    m2["HomOn"]
+    m3["Integral"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Curve.FunctionField](FunctionField.lean) · [Curve.Place](Place.lean) · [Localization.HomOn](../CommutativeAlgebra/Localization/HomOn.lean) · [Extension.Integral](Extension/Integral.lean)
 
 ## Subdirectories
 
@@ -64,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Valuation | 2 | [Extension/Integral](Extension/Integral.lean) → [Extension/Finite](../Valuation/Extension/Finite.lean) |
 | AnabelianGeometry | 1 | [Extension/Integral](Extension/Integral.lean) → [Jacobians/DivisorOfZeros](../../AnabelianGeometry/SectionConjecture/Jacobians/DivisorOfZeros.lean) |
 | CommutativeAlgebra | 1 | [Extension/Integral](Extension/Integral.lean) → [IntegralExtension/Basic](../CommutativeAlgebra/IntegralExtension/Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

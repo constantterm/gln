@@ -16,17 +16,48 @@ One exit from this directory is [AuxiliaryCharacters/InductionIdentities](Auxili
 
 [AuxiliaryCharacters/InductionIdentities](AuxiliaryCharacters/InductionIdentities.lean) → [AutomorphicFamilies/WeilTraceSum](../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/WeilTraceSum.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [AuxiliaryCharacters/InductionIdentities.lean](AuxiliaryCharacters/InductionIdentities.lean#L150) at line 150
+## Statement of `memGal`
 
-~~~lean
-theorem diag_term (D : Dec F K K) (c₀ : Fin D.r) (hA : A1 D c₀ = A2 D c₀) (hb : Function.Bijective (A1 D c₀))
-~~~
+In this subtree, [PadicCharacterModule.CosetRepresentatives](PadicCharacterModule/CosetRepresentatives.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AdaptedCharacters/Main.lean](AdaptedCharacters/Main.lean#L6) at line 6
+- $\lbrace K : \mathsf{Fld} \rbrace$
 
-~~~lean
-theorem ArtinGalois.EN.nAdapt_holds : ArtinGalois.EN.NAdapt := fun hD hM hB =>
-~~~
+- $\lbrace g : \mathsf{AbsGaloisRat} \rbrace$
+
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace K \leftrightarrow \forall x \in K , g \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem memGal
+    {K : Fld}
+    {g : AbsGaloisRat} :
+    g ∈ Gal K ↔ ∀ x ∈ K, g x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FieldConditions"]
+    m1["CosetRepresentatives"]
+    m2["RestrictionSurjective"]
+    m3["AxisData"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[DeformationData.FieldConditions](../GaloisRepresentations/DeformationData/FieldConditions.lean) · [PadicCharacterModule.CosetRepresentatives](PadicCharacterModule/CosetRepresentatives.lean) · [LargeField.RestrictionSurjective](../NumberFields/LargeField/RestrictionSurjective.lean) · [PadicCharacterModule.AxisData](PadicCharacterModule/AxisData.lean)
 
 ## Subdirectories
 
@@ -88,5 +119,3 @@ theorem ArtinGalois.EN.nAdapt_holds : ArtinGalois.EN.NAdapt := fun hD hM hB =>
 | Families | 27 | [AxisArtinMap/EmbeddingRange](AxisArtinMap/EmbeddingRange.lean) → [DescentLevel/UniformExponent](../Families/DescentLevel/UniformExponent.lean) |
 | GaloisRepresentations | 19 | [AxisArtinMap/EmbeddingRange](AxisArtinMap/EmbeddingRange.lean) → [LocalInduction/WeilFrobenius](../GaloisRepresentations/LocalInduction/WeilFrobenius.lean) |
 | AutomorphicForms | 16 | [AdaptedCharacters/IdeleNormCharacters](AdaptedCharacters/IdeleNormCharacters.lean) → [IsobaricSums/TwistedSatakeParameters](../AutomorphicForms/IsobaricSums/TwistedSatakeParameters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

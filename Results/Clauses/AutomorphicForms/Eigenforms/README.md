@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Results/Main](..
 
 [Eigenforms/Main](Main.lean) → [Results/Main](../../../Main.lean) → [Results/All](../../../All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `exists_form`
 
-~~~lean
-theorem MainClauses.ArithmeticGeometry.Eigen.result : MainClauses.ArithmeticGeometry.Eigen.Result := glue s_centre s_casimir s_local s_artin
-~~~
+In this directory, [Eigenforms.Inputs](Inputs.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntegrabilityModuloCentre.lean](IntegrabilityModuloCentre.lean#L215) at line 215
+- $( \mathsf{pos} : 0 \lt n )$
 
-~~~lean
-theorem s_centre : St_centre := by
-~~~
+The conclusion is
+
+$$
+\exists f : \mathsf{Form} \thinspace K , f . n = n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_form
+    (pos : 0 < n) :
+    ∃ f : Form K, f.n = n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Towers.Eigenforms"]
+    m1["Inputs"]
+    m2["BaseChangeFrame"]
+    m3["EllipticTheorem"]
+    m4["Comparison"]
+    m5["ClassicalForms.<br/>Eigenforms"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Towers.Eigenforms](../../../../AutomorphicForms/GeneralLinear/Assembly/Towers/Eigenforms.lean) · [Eigenforms.Inputs](Inputs.lean) · [Frames.BaseChangeFrame](../../../../AutomorphicForms/GeneralLinear/NumberFields/Assembly/Frames/BaseChangeFrame.lean) · [Examples.EllipticTheorem](../../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/Examples/EllipticTheorem.lean) · [Eigenforms.Comparison](Comparison.lean) · [ClassicalForms.Eigenforms](../../../AllFields/ClassicalForms/Eigenforms.lean)
 
 ## Files here
 
@@ -75,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFields | 17 | [Eigenforms/Comparison](Comparison.lean) → [RankTwo/Main](../../../AllFields/RankTwo/Main.lean) |
 | GaloisRepresentations | 3 | [Eigenforms/Comparison](Comparison.lean) → [Covers/EveryPlaceMain](../../GaloisRepresentations/Covers/EveryPlaceMain.lean) |
 | Main.lean | 1 | [Eigenforms/Main](Main.lean) → [Results/Main](../../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

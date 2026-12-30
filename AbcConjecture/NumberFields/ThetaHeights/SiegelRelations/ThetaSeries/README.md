@@ -16,17 +16,50 @@ One exit from this directory is [NoCommonZero](NoCommonZero.lean), imported by [
 
 [ThetaSeries/NoCommonZero](NoCommonZero.lean) → [Statements/Main](../Statements/Main.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [NoCommonZero.lean](NoCommonZero.lean#L326) at line 326
+## Statement of `one_add_exp_pi_mul_of_odd`
 
-~~~lean
-public theorem thetaNoCommonZero_holds : ThetaNoCommonZero := by
-~~~
+In this directory, [ThetaSeries.NoCommonZero](NoCommonZero.lean#L161) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GeneratorsRegularity.lean](GeneratorsRegularity.lean#L51) at line 51
+- $\lbrace k : \mathbb{Z} \rbrace$
 
-~~~lean
-theorem generatorsRegularOf_holds : GeneratorsRegularOf := by
-~~~
+- $( \mathsf{hk} : \mathsf{Odd} \thinspace k )$
+
+The conclusion is
+
+$$
+1 + \mathsf{exp} \thinspace ( \mathsf{Real} . \mathsf{pi} \cdot I \cdot k ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma one_add_exp_pi_mul_of_odd
+    {k : ℤ}
+    (hk : Odd k) :
+    1 + exp (Real.pi * I * k) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ModularTransformation"]
+    m1["NoCommonZero"]
+    m2["Main"]
+    m3["CommonFactorAtOrigin"]
+    m4["SquareConstant"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Statements.ModularTransformation](../Statements/ModularTransformation.lean) · [ThetaSeries.NoCommonZero](NoCommonZero.lean) · [Statements.Main](../Statements/Main.lean) · [Presentations.CommonFactorAtOrigin](../../FaltingsThetaComparison/Presentations/CommonFactorAtOrigin.lean) · [ThetaNullFactor.SquareConstant](../../ThetaBicone/ThetaNullFactor/SquareConstant.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Statements | 5 | [ThetaSeries/GeneratorsRegularity](GeneratorsRegularity.lean) → [Statements/Main](../Statements/Main.lean) |
 | FaltingsThetaComparison | 1 | [ThetaSeries/NoCommonZero](NoCommonZero.lean) → [Presentations/CommonFactorAtOrigin](../../FaltingsThetaComparison/Presentations/CommonFactorAtOrigin.lean) |
 | ThetaBicone | 1 | [ThetaSeries/NoCommonZero](NoCommonZero.lean) → [ThetaNullFactor/SquareConstant](../../ThetaBicone/ThetaNullFactor/SquareConstant.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

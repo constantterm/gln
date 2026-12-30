@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [ProPReciprocityL
 
 [Model/Main](Main.lean) → [Comparison/Main](../Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `exists_hasTaylor`
 
-~~~lean
-theorem modelExists (p : ℕ) [Fact p.Prime] : ModelExists p := by
-~~~
+In this directory, [Model.Expansion](Expansion.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Family.lean](Family.lean#L165) at line 165
+- $( G : \mathsf{IsGoodFibre} \thinspace \Phi \thinspace \iota \thinspace r \thinspace y \thinspace Z )$
 
-~~~lean
-theorem IsModel.eq_map [Algebra ℚ Q] {R : Subring Q} {F U F' U'} (M : IsModel Φ ι r y F' U')
-~~~
+- $( e : \mathsf{HasExpansion} \thinspace \Phi \thinspace \iota \thinspace r \thinspace y \thinspace f \thinspace h )$
+
+The conclusion is
+
+$$
+\exists P , \mathsf{HasTaylor} \thinspace f \thinspace P \land h = G . \mathsf{expansion} \thinspace P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_hasTaylor
+    (G : IsGoodFibre Φ ι r y Z)
+    (e : HasExpansion Φ ι r y f h) :
+    ∃ P, HasTaylor f P ∧ h = G.expansion P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Taylor"]
+    m1["Expansion"]
+    m2["GoodFibre"]
+    m3["Points"]
+    m4["Basic"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Model.Taylor](Taylor.lean) · [Model.Expansion](Expansion.lean) · [Model.GoodFibre](GoodFibre.lean) · [Model.Points](Points.lean) · [Model.Basic](Basic.lean)
 
 ## Files here
 
@@ -69,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Fontaine | 2 | [Model/Basic](Basic.lean) → [Fontaine/Frames](../Fontaine/Frames.lean) |
 | Conjugates | 1 | [Model/Basic](Basic.lean) → [Conjugates/Closure](../Conjugates/Closure.lean) |
 | Endomorphisms | 1 | [Model/Basic](Basic.lean) → [Endomorphisms/Integral](../Endomorphisms/Integral.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

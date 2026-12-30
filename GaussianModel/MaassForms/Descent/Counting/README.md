@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [MaassForms/Desce
 
 [Counting/Main](Main.lean) → [Descent/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L143) at line 143
+## Statement of `exists_perm`
 
-~~~lean
-theorem exists_scale (h : IsTame c φ ρ) (h' : IsTame c φ ρ') : ∃ l > 0, ∀ N : Sys R, N.deg ρ' = l * N.deg ρ := by
-~~~
+In this directory, [Counting.Monoid](Monoid.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LinearGrowth.lean](LinearGrowth.lean#L82) at line 82
+- $( a : N . \mathsf{Is} \thinspace A )$
 
-~~~lean
-theorem growth {B : ℕ → Ω.Sub Unit} (h : Steady B) (b : ∀ n, Bdl (B n)) (r : ∀ n, 1 - rk (B n) = e) (he : 0 < e) {η : ℝ} (hη : 0 < η) :
-~~~
+- $( b : N . \mathsf{Is} \thinspace B )$
+
+The conclusion is
+
+$$
+\exists g , B = \mathsf{perm} \thinspace g \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_perm
+    (a : N.Is A)
+    (b : N.Is B) :
+    ∃ g, B = perm g A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Yomdin"]
+    m1["Monoid"]
+    m2["Pigeonhole"]
+    m3["Systems"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Counting.Yomdin](Yomdin.lean) · [Counting.Monoid](Monoid.lean) · [Counting.Pigeonhole](Pigeonhole.lean) · [Base.Systems](../../../AllRanks/Base/Systems.lean)
 
 ## Files here
 
@@ -65,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CompleteSystems | 1 | [Counting/Hull](Hull.lean) → [CompleteSystems/Kernel](../CompleteSystems/Kernel.lean) |
 | Main.lean | 1 | [Counting/Main](Main.lean) → [Descent/Main](../Main.lean) |
 | RankTwo | 1 | [Counting/Multiplicities](Multiplicities.lean) → [Bases/Entropy](../../../RankTwo/GenericSurface/Bases/Entropy.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

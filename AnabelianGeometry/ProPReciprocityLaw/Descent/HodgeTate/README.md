@@ -16,17 +16,44 @@ One exit from this directory is [Galois](Galois.lean), imported by [ProPReciproc
 
 [HodgeTate/Galois](Galois.lean) → [Descent/Mochizuki](../Mochizuki.lean) → [Descent/Examples](../Examples.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Galois.lean](Galois.lean#L143) at line 143
+## Statement of `hasRatio_zero_iff`
 
-~~~lean
-theorem hasWeights : HasWeights Φ M.toSubgroup :=
-~~~
+In this directory, [HodgeTate.Galois](Galois.lean#L128) gives the following theorem. Section variables and instances remain in scope.
 
-From [Torelli.lean](Torelli.lean#L20) at line 20
+The conclusion is
 
-~~~lean
-theorem exists_algHom_of_kernels (T : X.Theory C B) (T' : Y.Theory C B')
-~~~
+$$
+\mathsf{HasRatio} \thinspace T . \alpha_{0} \thinspace M . \mathsf{toSubgroup} \thinspace \beta \thinspace ( 0 : B ) \leftrightarrow \beta \in \mathsf{weightZero} \thinspace \Phi \thinspace M . \mathsf{toSubgroup}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hasRatio_zero_iff :
+    HasRatio T.α₀ M.toSubgroup β (0 : B) ↔ β ∈ weightZero Φ M.toSubgroup
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Eigenforms"]
+    m1["Galois"]
+    m2["Generic"]
+    m3["Theory"]
+    m4["Mochizuki"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[HodgeTate.Eigenforms](Eigenforms.lean) · [HodgeTate.Galois](Galois.lean) · [HodgeTate.Generic](Generic.lean) · [HodgeTate.Theory](Theory.lean) · [Descent.Mochizuki](../Mochizuki.lean)
 
 ## Files here
 
@@ -58,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Mochizuki.lean | 2 | [HodgeTate/Galois](Galois.lean) → [Descent/Mochizuki](../Mochizuki.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

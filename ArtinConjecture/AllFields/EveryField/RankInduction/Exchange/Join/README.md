@@ -16,17 +16,49 @@ One exit from this directory is [CriticalPartsArc](CriticalPartsArc.lean), impor
 
 [Join/CriticalPartsArc](CriticalPartsArc.lean) → [Exchange/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [CriticalPartsArc.lean](CriticalPartsArc.lean#L176) at line 176
+## Statement of `germ_mono`
 
-~~~lean
-theorem Steps.exchange : 𝔱.Exchange Z 𝔶 b := by
-~~~
+In this directory, [Join.Algebra](Algebra.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ThetaValues.lean](ThetaValues.lean#L135) at line 135
+- $( l : J \le J^{\prime} )$
 
-~~~lean
-theorem expand (m : T ∈ 𝔣.polys Z) : ∃ z : 𝔣.Ops 𝔫 →₀ OO 𝔣.Λ, (∀ T ∈ z.support, T ∈ 𝔣.monos Z) ∧ ∀ (B : Type) [CommRing B],
-~~~
+The conclusion is
+
+$$
+\mathsf{germ} \thinspace \pi \thinspace g \thinspace J \le \mathsf{germ} \thinspace \pi \thinspace g \thinspace J^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem germ_mono
+    (l : J ≤ J') :
+    germ π g J ≤ germ π g J'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NeighbourhoodDefs"]
+    m1["Algebra"]
+    m2["Germs"]
+    m3["MinimalComplexes"]
+    m4["PurePointRing"]
+    m5["PartResolution"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Join.NeighbourhoodDefs](NeighbourhoodDefs.lean) · [Join.Algebra](Algebra.lean) · [RankInduction.Germs](../../Germs.lean) · [RieszProjector.MinimalComplexes](../../../../RigidSpaces/RieszProjector/MinimalComplexes.lean) · [Join.PurePointRing](PurePointRing.lean) · [Join.PartResolution](PartResolution.lean)
 
 ## Subdirectories
 
@@ -90,5 +122,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PatchedComplexes | 2 | [Join/FlatLinePoint](FlatLinePoint.lean) → [AutomorphicLocus/PureSpecialisation](../../../PatchedComplexes/AutomorphicLocus/PureSpecialisation.lean) |
 | Compressions | 1 | [Join/ThetaValues](ThetaValues.lean) → [ThinPolynomials/HeckeFraction](../../../Compressions/ThinPolynomials/HeckeFraction.lean) |
 | Main.lean | 1 | [Join/CriticalPartsArc](CriticalPartsArc.lean) → [Exchange/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,47 @@ One exit from this directory is [Cone/Proportional](Cone/Proportional.lean), imp
 
 [Cone/Proportional](Cone/Proportional.lean) → [LinearAlgebra/ProjectiveReduction](../Valuation/LinearAlgebra/ProjectiveReduction.lean) → … 11 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [Cone/Proportional.lean](Cone/Proportional.lean#L65) at line 65
+## Statement of `proportional_iff_forall_mul_eq`
 
-~~~lean
-theorem Proportional.of_tendsto {l : Filter A} [l.NeBot] {g : A → κ → ℂ} (hx : x ≠ 0) (hy : y ≠ 0)
-~~~
+In this subtree, [Cone.Proportional](Cone/Proportional.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{hx} : x \ne 0 )$
+
+The conclusion is
+
+$$
+\mathsf{Proportional} \thinspace x \thinspace y \leftrightarrow y \ne 0 \land \forall i \thinspace j , x \thinspace i \cdot y \thinspace j = x \thinspace j \cdot y \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem proportional_iff_forall_mul_eq
+    (hx : x ≠ 0) :
+    Proportional x y ↔ y ≠ 0 ∧ ∀ i j, x i * y j = x j * y i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["Proportional"]
+    m2["ProjectiveReduction"]
+    m3["TypicalCurves"]
+    m4["Symmetric"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Compatibility02.Lemmas](../Compatibility02/Lemmas.lean) · [Cone.Proportional](Cone/Proportional.lean) · [LinearAlgebra.ProjectiveReduction](../Valuation/LinearAlgebra/ProjectiveReduction.lean) · [ExactContact.TypicalCurves](../../Reciprocity/FontaineMazur/JetTransfer/ExactContact/TypicalCurves.lean) · [Polynomial.Symmetric](../Valuation/Polynomial/Symmetric.lean)
 
 ## Subdirectories
 
@@ -43,5 +79,3 @@ theorem Proportional.of_tendsto {l : Filter A} [l.NeBot] {g : A → κ → ℂ} 
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Valuation | 1 | [Cone/Proportional](Cone/Proportional.lean) → [LinearAlgebra/ProjectiveReduction](../Valuation/LinearAlgebra/ProjectiveReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

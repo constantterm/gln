@@ -16,17 +16,47 @@ One exit from this directory is [Statements/MainTheorems/ArtinDedekind](Statemen
 
 [MainTheorems/ArtinDedekind](Statements/MainTheorems/ArtinDedekind.lean) → [EveryField/Statement](../AllFields/EveryField/Statement.lean) → … 6 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [Statements/MainTheorems/ArtinDedekind.lean](Statements/MainTheorems/ArtinDedekind.lean#L9) at line 9
+## Statement of `mem_P`
 
-~~~lean
-def ArtinAll : Prop := ∀ (F L : Type) [Field F] [NumberField F] [Field L] [Algebra F L] [IsGalois F L]
-~~~
+In this subtree, [AdicCompletion.LeftInverse](Algebra/AdicCompletion/LeftInverse.lean#L102) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AutomorphicForms/Towers/PrimeRankDefs.lean](AutomorphicForms/Towers/PrimeRankDefs.lean#L14) at line 14
+- $( q : Q \thinspace p )$
 
-~~~lean
-structure Tower2 (k : Fld) [NumberField k] [IsCMField k] extends Tower k where
-~~~
+The conclusion is
+
+$$
+q \in P \thinspace p \leftrightarrow \exists b , ( p : Q \thinspace p ) \cdot b = q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mem_P
+    (q : Q p) :
+    q ∈ P p ↔ ∃ b, (p : Q p) * b = q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CoefficientRing"]
+    m1["LeftInverse"]
+    m2["Cocycles"]
+    m3["SeriesOrders"]
+    m4["TensorTorsionFree"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AdicCompletion.CoefficientRing](Algebra/AdicCompletion/CoefficientRing.lean) · [AdicCompletion.LeftInverse](Algebra/AdicCompletion/LeftInverse.lean) · [FrobeniusAnnulus.Cocycles](PadicHodgeTheory/FrobeniusAnnulus/Cocycles.lean) · [NeumannSeries.SeriesOrders](PadicHodgeTheory/NeumannSeries/SeriesOrders.lean) · [AdicCompletion.TensorTorsionFree](Algebra/AdicCompletion/TensorTorsionFree.lean)
 
 ## Subdirectories
 
@@ -87,5 +117,3 @@ structure Tower2 (k : Fld) [NumberField k] [IsCMField k] extends Tower k where
 | SolubleLayers | 2,779 | [BaseChange/SolvableCase](Assembly/BaseChange/SolvableCase.lean) → [AutomorphicFamilies/WeilTraceSum](../SolubleLayers/AutomorphicForms/AutomorphicFamilies/WeilTraceSum.lean) |
 | AllFieldsProofs | 233 | [BaseChange/ParametersAllPlaces](Assembly/BaseChange/ParametersAllPlaces.lean) → [Devissage/CohomologyStatement](../AllFieldsProofs/EveryField/Automorphy/Devissage/CohomologyStatement.lean) |
 | AllFields | 33 | [MainTheorems/ArtinDedekind](Statements/MainTheorems/ArtinDedekind.lean) → [EveryField/Statement](../AllFields/EveryField/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

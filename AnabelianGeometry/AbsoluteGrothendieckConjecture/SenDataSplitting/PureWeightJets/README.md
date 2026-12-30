@@ -16,17 +16,57 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [PureWeightJets/Main](Main.lean) → [SenDataSplitting/GaussFieldsAndJets](../GaussFieldsAndJets.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L47) at line 47
+## Statement of `vectorJetTruncation_eq_of_seriesVanishesToOrder`
 
-~~~lean
-theorem pure_weight_jets_on_sigma_of_axFixedFields (hAx : GaussFieldAbelConverse.AxFixedFieldsTwistedInvariants) : ThetaEigenvaluePureWeightOnSigma p := by
-~~~
+In this directory, [PureWeightJets.VanishingOrder](VanishingOrder.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [VanishingOrder.lean](VanishingOrder.lean#L98) at line 98
+- $\lbrace k \thinspace R : \mathbb{N} \rbrace$
 
-~~~lean
-theorem semilinearMatrixAction_sum_C_mul {R : ℕ} {ι : Type} [Fintype ι] (W : Matrix (Fin R) (Fin R) (PowerSeries CC))
-~~~
+- $\lbrace f \thinspace g : \mathsf{Fin} \thinspace R \to \mathsf{PowerSeries} \thinspace \mathsf{CC} \rbrace$
+
+- $( \mathsf{hfg} : \forall r , \mathbf{N1} \thinspace k \thinspace ( f \thinspace r - g \thinspace r ) )$
+
+Here $\mathbf{N1}$ denotes `seriesVanishesToOrder`, $\mathbf{N2}$ denotes `vectorJetTruncation`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace k \thinspace f = \mathbf{N2} \thinspace k \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem vectorJetTruncation_eq_of_seriesVanishesToOrder
+    {k R : ℕ}
+    {f g : Fin R → PowerSeries CC}
+    (hfg : ∀ r, seriesVanishesToOrder k (f r - g r)) :
+    vectorJetTruncation k f = vectorJetTruncation k g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SemilinearMaps"]
+    m1["PureWeightJets.<br/>VanishingOrder"]
+    m2["SenOperatorJets.<br/>VanishingOrder"]
+    m3["IndependentSubfamily"]
+    m4["RestrictionSpan"]
+    m5["CyclePolynomialOperators"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[EigensectionClasses.SemilinearMaps](../EigensectionClasses/SemilinearMaps.lean) · [PureWeightJets.VanishingOrder](VanishingOrder.lean) · [SenOperatorJets.VanishingOrder](../SenOperatorJets/VanishingOrder.lean) · [PureWeightJets.IndependentSubfamily](IndependentSubfamily.lean) · [PureWeightJets.RestrictionSpan](RestrictionSpan.lean) · [LineEigenbases.CyclePolynomialOperators](../../ClosedGroupsModuloCusps/LineEigenbases/CyclePolynomialOperators.lean)
 
 ## Files here
 
@@ -64,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 2 | [PureWeightJets/Main](Main.lean) → [PureWeightJets/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/SenDataSplitting/PureWeightJets/Main.lean) |
 | ClosedSurfaceGroups | 2 | [PureWeightJets/VanishingOrder](VanishingOrder.lean) → [Transport/JetsToSeries](../../ClosedSurfaceGroups/Transport/JetsToSeries.lean) |
 | ClosedGroupsModuloCusps | 1 | [PureWeightJets/VanishingOrder](VanishingOrder.lean) → [LineEigenbases/CyclePolynomialOperators](../../ClosedGroupsModuloCusps/LineEigenbases/CyclePolynomialOperators.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

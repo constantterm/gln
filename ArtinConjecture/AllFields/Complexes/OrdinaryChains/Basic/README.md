@@ -16,17 +16,49 @@ One exit from this directory is [OrdinarySystems](OrdinarySystems.lean), importe
 
 [Basic/OrdinarySystems](OrdinarySystems.lean) → [CharacteristicZeroChains/CongruenceSubgroupFiniteness](../../../../AllFieldsProofs/HomologicalAlgebra/CharacteristicZeroChains/CongruenceSubgroupFiniteness.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [OrdinarySystems.lean](OrdinarySystems.lean#L48) at line 48
+## Statement of `iwasawa`
 
-~~~lean
-theorem exists_change (act : Ψ.act = Ψ'.act) (eqv : ∀ γ f, w ∘ Ψ.ρ γ f = Ψ'.ρ γ (w ∘ f)) (sub : ∀ s, ∀ f ∈ Ψ.sub s, w ∘ f ∈ Ψ'.sub s)
-~~~
+In this directory, [Basic.BorelIwasawa](BorelIwasawa.lean#L75) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BorelIwasawa.lean](BorelIwasawa.lean#L167) at line 167
+- $( a : \mathsf{GA} \thinspace K \thinspace N )$
 
-~~~lean
-theorem exists_chart : ∃ C L : Set (GA K N), IsCompact C ∧ (∀ c ∈ C, part S c = c) ∧ (∀ l ∈ L, part S l = 1) ∧
-~~~
+The conclusion is
+
+$$
+\exists b \in \mathsf{borel}_{2} \thinspace N \thinspace K , a \cdot b \in \mathsf{cong} \thinspace 1 \thinspace K \thinspace N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem iwasawa
+    (a : GA K N) :
+    ∃ b ∈ borel₂ N K, a * b ∈ cong 1 K N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompactInduction"]
+    m1["BorelIwasawa"]
+    m2["Components"]
+    m3["Epsilon"]
+    m4["PrincipalSeries"]
+    m5["LocalValuation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Basic.CompactInduction](CompactInduction.lean) · [Basic.BorelIwasawa](BorelIwasawa.lean) · [Local.Components](../Local/Components.lean) · [OrdinaryChains.Epsilon](../Epsilon.lean) · [Basic.PrincipalSeries](PrincipalSeries.lean) · [Block.LocalValuation](../../../EveryField/Analysis/Block/LocalValuation.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryField | 6 | [Basic/BorelIwasawa](BorelIwasawa.lean) → [Block/LocalValuation](../../../EveryField/Analysis/Block/LocalValuation.lean) |
 | SphereSpectrum | 5 | [Basic/OrdinarySystems](OrdinarySystems.lean) → [SmithTheory/Building](../../../SphereSpectrum/SmithTheory/Building.lean) |
 | Basic.lean | 1 | [Basic/PrincipalSeries](PrincipalSeries.lean) → [OrdinaryChains/Basic](../Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

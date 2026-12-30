@@ -16,17 +16,45 @@ One exit from this directory is [Block](Block.lean), imported by [Foundations/Sp
 
 [WireImages/Block](Block.lean) → [Spectral/WireImages](../WireImages.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Block.lean](Block.lean#L72) at line 72
+## Statement of `forall_leg`
 
-~~~lean
-theorem split_of_identity {J C₀ : ℕ} (hu : 2 ≤ u) (hJ : (J : ℝ) ≤ 2 ^ u)
-~~~
+In this directory, [WireImages.Square](Square.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Grid.lean](Grid.lean#L62) at line 62
+- $\lbrace p : \mathsf{Leg} \to \mathsf{Prop} \rbrace$
 
-~~~lean
-theorem array_intRestriction_wireSystem {Λ E : Type} [Nonempty Q] [Fintype Λ] [DecidableEq Λ] [Fintype E] [DecidableEq E]
-~~~
+The conclusion is
+
+$$
+( \forall l , p \thinspace l ) \leftrightarrow p \thinspace ( \mathsf{ringLeg} \thinspace 0 ) \land p \thinspace ( \mathsf{ringLeg} \thinspace 1 ) \land p \thinspace ( \mathsf{ringLeg} \thinspace 2 ) \land p \thinspace ( \mathsf{ringLeg} \thinspace 3 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem forall_leg
+    {p : Leg → Prop} :
+    (∀ l, p l) ↔ p (ringLeg 0) ∧ p (ringLeg 1) ∧ p (ringLeg 2) ∧ p (ringLeg 3)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WireSystems"]
+    m1["Square"]
+    m2["RotatedGrid"]
+    m3["SingleSite"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[WireImages.WireSystems](WireSystems.lean) · [WireImages.Square](Square.lean) · [Spectral.RotatedGrid](../RotatedGrid.lean) · [WireImages.SingleSite](SingleSite.lean)
 
 ## Files here
 
@@ -57,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | WireImages.lean | 3 | [WireImages/Block](Block.lean) → [Spectral/WireImages](../WireImages.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

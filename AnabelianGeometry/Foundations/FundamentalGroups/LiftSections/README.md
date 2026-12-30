@@ -16,17 +16,60 @@ One exit from this directory is [FunctionField](FunctionField.lean), imported by
 
 [LiftSections/FunctionField](FunctionField.lean) → [GoodReduction/PointPushingCount](../../Assembly/GoodReduction/PointPushingCount.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FunctionField.lean](FunctionField.lean#L10) at line 10
+## Statement of `eq_one_of_twStab_eq_bot`
 
-~~~lean
-theorem baseChange_isFunField : GenericPointIsFunctionField := by
-~~~
+In this directory, [LiftSections.Lifts](Lifts.lean#L87) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Continuity.lean](Continuity.lean#L16) at line 16
+- $\lbrace W : \mathsf{towerPlace} \thinspace A \thinspace F \thinspace \mathsf{AA} \thinspace l \thinspace ( \mathbf{N1} \thinspace k \thinspace L \thinspace A \thinspace F \thinspace S ) \rbrace$
 
-~~~lean
-theorem lift_section_continuous : PlaceFixingLiftContinuity := by
-~~~
+- $( \mathsf{hW} : \mathsf{twStab} \thinspace W = \bot )$
+
+$$
+\lbrace j : \mathbf{N2}_{2} \thinspace A \thinspace F \thinspace \mathsf{AA} \thinspace l \thinspace ( \mathbf{N1} \thinspace k \thinspace L \thinspace A \thinspace F \thinspace S ) \rbrace
+$$
+
+- $( \mathsf{hj} : \forall m , j \thinspace m \in W . 1 \leftrightarrow m \in W . 1 )$
+
+Here $\mathbf{N1}$ denotes `ConstantAndGenericPlaces`, $\mathbf{N2}$ denotes `towerGaloisGroup`.
+
+The conclusion is
+
+$$
+j = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_one_of_twStab_eq_bot
+    {W : towerPlace A F AA l (ConstantAndGenericPlaces k L A F S)}
+    (hW : twStab W = ⊥)
+    {j : towerGaloisGroup₂ A F AA l (ConstantAndGenericPlaces k L A F S)}
+    (hj : ∀ m, j m ∈ W.1 ↔ m ∈ W.1) :
+    j = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["LiftSections.Lifts"]
+    m2["OuterAction<br/>Factoring.Lifts"]
+    m3["Places"]
+    m4["LiftKeepingPlace"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[GenericPointLifts.Defs](../GenericPointLifts/Defs.lean) · [LiftSections.Lifts](Lifts.lean) · [OuterActionFactoring.Lifts](../OuterActionFactoring/Lifts.lean) · [AutomorphismExtension.Places](../../FieldTheory/AutomorphismExtension/Places.lean) · [LiftSections.LiftKeepingPlace](LiftKeepingPlace.lean)
 
 ## Files here
 
@@ -69,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 3 | [LiftSections/Continuity](Continuity.lean) → [GoodReduction/PointPushingCount](../../Assembly/GoodReduction/PointPushingCount.lean) |
 | SectionResidues | 1 | [LiftSections/Defs](Defs.lean) → [SectionResidues/Defs](../SectionResidues/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

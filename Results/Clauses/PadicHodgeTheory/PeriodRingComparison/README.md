@@ -16,17 +16,49 @@ One exit from this directory is [Applications](Applications.lean), imported by [
 
 [PeriodRingComparison/Applications](Applications.lean) → [Results/Main](../../../Main.lean) → [Results/All](../../../All.lean)
 
-From [Applications.lean](Applications.lean#L23) at line 23
+## Statement of `span_inv`
 
-~~~lean
-theorem weights : MainClauses.ArithmeticGeometry.Words ∧ Rings ∧ Functors ∧ FontaineDefinitionsAgree ∧ Weights :=
-~~~
+In this directory, [PeriodRingComparison.AdmissibilityComparison](AdmissibilityComparison.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L15) at line 15
+- $( h : \mathsf{HasBasis} \thinspace \sigma \thinspace K \thinspace ( \mathsf{up} \thinspace \rho ) )$
 
-~~~lean
-theorem wordsAgree : FontaineDefinitionsAgree := fontaineDefinitionsAgree_of_comparison base periodRingsComparison_holds functors
-~~~
+Here $\mathbf{N1}$ denotes `GaloisInvariantVectors`.
+
+The conclusion is
+
+$$
+\mathsf{Submodule} . \mathsf{span} \thinspace B \thinspace ( \mathbf{N1} \thinspace K \thinspace \rho \thinspace \sigma \thinspace q ) = \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem span_inv
+    (h : HasBasis σ K (up ρ)) :
+    Submodule.span B (GaloisInvariantVectors K ρ σ q) = ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NumberFieldStatement"]
+    m1["AdmissibilityComparison"]
+    m2["Statement"]
+    m3["AdmissibilityInvariants"]
+    m4["Applications"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PeriodRingComparison.NumberFieldStatement](NumberFieldStatement.lean) · [PeriodRingComparison.AdmissibilityComparison](AdmissibilityComparison.lean) · [PeriodRingComparison.Statement](Statement.lean) · [PeriodRings.AdmissibilityInvariants](../PeriodRings/AdmissibilityInvariants.lean) · [PeriodRingComparison.Applications](Applications.lean)
 
 ## Files here
 
@@ -74,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFields | 12 | [PeriodRingComparison/Applications](Applications.lean) → [Existence/Objects](../../../AllFields/Existence/Objects.lean) |
 | AnabelianGeometry | 1 | [PeriodRingComparison/Main](Main.lean) → [DeRham/RingFontaine](../../../../AnabelianGeometry/ReciprocityLaw/DeRham/RingFontaine.lean) |
 | Main.lean | 1 | [PeriodRingComparison/Applications](Applications.lean) → [Results/Main](../../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

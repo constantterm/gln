@@ -16,17 +16,49 @@ One exit from this directory is [EisensteinKroneckerDefs](EisensteinKroneckerDef
 
 [ZetaOperator/EisensteinKroneckerDefs](EisensteinKroneckerDefs.lean) → [MainConjecture/FamilyDefs](../../../AllFields/EveryField/MainConjecture/FamilyDefs.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EisensteinKroneckerDefs.lean](EisensteinKroneckerDefs.lean#L11) at line 11
+## Statement of `under_iff`
 
-~~~lean
-structure Quad (𝔈 : Curve p) where
-~~~
+In this directory, [ZetaOperator.ArtinMapLemmas](ArtinMapLemmas.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaloisCentralCharacter.lean](GaloisCentralCharacter.lean#L59) at line 59
+- $\lbrace v \thinspace w \rbrace$
 
-~~~lean
-theorem hstar_eq (ι : ℂ →+* ℂ_[p]) (w : RamanujanSelberg.Pl K) {H : ℂ[X]} {G : ℂ_[p][X]} {c : ℂ_[p]} {N} (e : H.map ι = G.comp (.C c * X)) (c0 : c ≠ 0) (d : G.natDegree = N) :
-~~~
+The conclusion is
+
+$$
+\mathsf{Under} \thinspace K \thinspace v \thinspace w \leftrightarrow \mathsf{pl} \thinspace K \thinspace v = w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem under_iff
+    {v w} :
+    Under K v w ↔ pl K v = w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Adeles"]
+    m1["ArtinMapLemmas"]
+    m2["LimitFieldLemmas"]
+    m3["HeckeCharacters"]
+    m4["ArtinMap"]
+    m5["GaloisCentralCharacter"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ZetaOperator.Adeles](Adeles.lean) · [ZetaOperator.ArtinMapLemmas](ArtinMapLemmas.lean) · [LinearMethod.LimitFieldLemmas](../LimitFieldLemmas.lean) · [LimitFields.HeckeCharacters](../Families/LimitFields/HeckeCharacters.lean) · [ZetaOperator.ArtinMap](ArtinMap.lean) · [ZetaOperator.GaloisCentralCharacter](GaloisCentralCharacter.lean)
 
 ## Subdirectories
 
@@ -120,5 +152,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFieldsProofs | 20 | [ZetaOperator/FiniteDomination](FiniteDomination.lean) → [FullSupport/Finiteness](../../../AllFieldsProofs/PatchedComplexes/ArithmeticHomologyFiniteness/FullSupport/Finiteness.lean) |
 | Families | 16 | [ZetaOperator/Deuring](Deuring.lean) → [Values/Choices](../Families/Values/Choices.lean) |
 | AutomorphicForms | 7 | [ZetaOperator/ArtinMap](ArtinMap.lean) → [PlacesAboveP/DoubleCosets](../../AutomorphicForms/PlacesAboveP/DoubleCosets.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

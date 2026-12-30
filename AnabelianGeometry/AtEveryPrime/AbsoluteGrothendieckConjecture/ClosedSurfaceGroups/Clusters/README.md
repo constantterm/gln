@@ -16,17 +16,59 @@ One exit from this directory is [IntermediateStatements](IntermediateStatements.
 
 [Clusters/IntermediateStatements](IntermediateStatements.lean) → [CuspClasses/Main](../CuspClasses/Main.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [IntermediateStatements.lean](IntermediateStatements.lean#L13) at line 13
+## Statement of `cl_ext_atEveryPrime`
 
-~~~lean
-def KernelSpannedByCuspValues₂AtEveryPrime {X : CtxAtEveryPrime p} (M : ModAtEveryPrime X) (L : Matrix (Fin M.FreeModuleRank) (Fin M.FreeModuleRank) ℂ_[p]) : Prop :=
-~~~
+In this directory, [Clusters.Representatives](Representatives.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L23) at line 23
+- $( \mathsf{hC} : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem cl_main_atEveryPrime (hC : ClassesOfPointAtEveryPrime p) (hCu : CuspStatementAtEveryPrime p) (hK : ExistsCuspKernelMatrix₂AtEveryPrime p) (hI : KernelBoundedByPowerSpaceAtEveryPrime p) (hN : Cus…
-~~~
+- $( z : \mathsf{PtAtEveryPrime} \thinspace M )$
+
+- $( S : \mathsf{Finset} \thinspace z . G . \mathsf{CC} )$
+
+- $( \mathsf{h1} : \forall x \in S , z . \mathbf{N2} \thinspace x )$
+
+- $( \mathsf{h2} : \forall x \in S , \forall x^{\prime} \in S , \mathsf{Eqv} \thinspace z . \beta \thinspace x \thinspace x^{\prime} \to x = x^{\prime} )$
+
+Here $\mathbf{N1}$ denotes `ClassesOfPointAtEveryPrime`, $\mathbf{N2}$ denotes `RepresentsMarkedClass`.
+
+The conclusion is
+
+$$
+\exists \mathsf{XX} , z . \mathsf{Reps} \thinspace \mathsf{XX} \land S \subseteq \mathsf{XX} \land \forall y \in \mathsf{XX} , y \notin S \to \forall x \in S , \neg \mathsf{Eqv} \thinspace z . \beta \thinspace x \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cl_ext_atEveryPrime
+    (hC : ClassesOfPointAtEveryPrime p)
+    (z : PtAtEveryPrime M)
+    (S : Finset z.G.CC)
+    (h1 : ∀ x ∈ S, z.RepresentsMarkedClass x)
+    (h2 : ∀ x ∈ S, ∀ x' ∈ S, Eqv z.β x x' → x = x') :
+    ∃ XX, z.Reps XX ∧ S ⊆ XX ∧ ∀ y ∈ XX, y ∉ S → ∀ x ∈ S, ¬ Eqv z.β x y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>ClosedSurfaceGroups.Clusters.Representatives"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>ClosedSurfaceGroups.Clusters.Representatives"]
+    m2["StepClusters"]
+    m3["FineStep"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Clusters.Representatives](../../../../AbsoluteGrothendieckConjecture/ClosedSurfaceGroups/Clusters/Representatives.lean) · [Clusters.Representatives](Representatives.lean) · [PointsAndTransports.StepClusters](../FreeModules/PointsAndTransports/StepClusters.lean) · [Clusters.FineStep](FineStep.lean)
 
 ## Files here
 
@@ -62,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CuspClasses | 1 | [Clusters/IntermediateStatements](IntermediateStatements.lean) → [CuspClasses/Main](../CuspClasses/Main.lean) |
 | FromExistence.lean | 1 | [Clusters/Main](Main.lean) → [ClosedSurfaceGroups/FromExistence](../FromExistence.lean) |
 | SublatticeModule | 1 | [Clusters/IntermediateStatements](IntermediateStatements.lean) → [SublatticeModule/Main](../SublatticeModule/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

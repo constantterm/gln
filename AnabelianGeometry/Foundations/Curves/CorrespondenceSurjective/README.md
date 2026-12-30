@@ -16,17 +16,42 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Reconst
 
 [CorrespondenceSurjective/Main](Main.lean) → [ReconstructionThirdStep/Main](../../Assembly/ReconstructionThirdStep/Main.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `iota_X`
 
-~~~lean
-theorem partnerExistsAtLevel_holds : PadicSections.G.PartnerExistsAtLevel :=
-~~~
+In this directory, [CorrespondenceSurjective.RationalFunctions](RationalFunctions.lean#L18) gives the following theorem. Section variables and instances remain in scope.
 
-From [Reduction.lean](Reduction.lean#L18) at line 18
+The conclusion is
 
-~~~lean
-theorem partnerExistsAtLevel_of (hFD : FrobeniusOfMultipleDegree) : PartnerExistsAtLevel := by
-~~~
+$$
+\mathsf{iota} \thinspace p \thinspace X = \mathsf{cX} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem iota_X :
+    iota p X = cX p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClosureGaloisGroup"]
+    m1["RationalFunctions"]
+    m2["Constants"]
+    m3["PowerCongruence"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RationalFunctionField.ClosureGaloisGroup](../../FieldTheory/RationalFunctionField/ClosureGaloisGroup.lean) · [CorrespondenceSurjective.RationalFunctions](RationalFunctions.lean) · [FrobeniusCorrespondenceConjugation.Constants](../../FundamentalGroups/FrobeniusCorrespondenceConjugation/Constants.lean) · [CorrespondenceSurjective.PowerCongruence](PowerCongruence.lean)
 
 ## Files here
 
@@ -67,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [CorrespondenceSurjective/Main](Main.lean) → [ReconstructionThirdStep/Main](../../Assembly/ReconstructionThirdStep/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

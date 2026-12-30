@@ -16,17 +16,49 @@ One exit from this directory is [PeriodBound/EqualityCaseToChain](PeriodBound/Eq
 
 [PeriodBound/EqualityCaseToChain](PeriodBound/EqualityCaseToChain.lean) → [EqualityCaseToChain/Centres](../Heights/EqualityCaseToChain/Centres.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PeriodBound/EqualityCaseToChain.lean](PeriodBound/EqualityCaseToChain.lean#L44) at line 44
+## Statement of `sigma_xCoordinate_surjective`
 
-~~~lean
-structure Bse (c : Cx A Φ K l k δ Ax) (p : ℕ) [Fact p.Prime] where
-~~~
+In a related module on the import path, [LegendreIsogenies.IsogenyPolynomialIdentity](../EllipticCurves/LegendreIsogenies/IsogenyPolynomialIdentity.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PeriodBound/Statement.lean](PeriodBound/Statement.lean#L43) at line 43
+- $( x : \mathbb{C} )$
 
-~~~lean
-theorem Seeded.odd {z} {e : TensorCoordinates₂ g k ℤ} (h : Φ.Seeded l K z e) (two : 2 ∣ Φ.b) : Φ.PeriodBoundDef1 l K z e :=
-~~~
+The conclusion is
+
+$$
+\exists z , s \thinspace 0 \thinspace z \ne 0 \land \mathsf{sx} \thinspace s \thinspace z = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sigma_xCoordinate_surjective
+    (x : ℂ) :
+    ∃ z, s 0 z ≠ 0 ∧ sx s z = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Isogenies<br/>TransportFrobenius"]
+    m1["IsogenyPolynomial<br/>Identity"]
+    m2["Fibre"]
+    m3["LegendreTheta.Main"]
+    m4["LegendreDisc.Main"]
+    m5["Membership"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[LegendreFamily.IsogeniesTransportFrobenius](LegendreFamily/IsogeniesTransportFrobenius.lean) · [LegendreIsogenies.IsogenyPolynomialIdentity](../EllipticCurves/LegendreIsogenies/IsogenyPolynomialIdentity.lean) · [LegendreFamily.Fibre](../EllipticCurves/LegendreFamily/Fibre.lean) · [LegendreTheta.Main](../EllipticCurves/LegendreTheta/Main.lean) · [LegendreDisc.Main](../EllipticCurves/LegendreDisc/Main.lean) · [LegendreClasses.Membership](../EllipticCurves/LegendreClasses/Membership.lean)
 
 ## Subdirectories
 
@@ -58,5 +90,3 @@ theorem Seeded.odd {z} {e : TensorCoordinates₂ g k ℤ} (h : Φ.Seeded l K z e
 | EllipticCurves | 13 | [PeriodBound/SharpConditions](PeriodBound/SharpConditions.lean) → [LegendreDisc/TensorTransport](../EllipticCurves/LegendreDisc/TensorTransport.lean) |
 | FormalGeometry | 11 | [PeriodBound/NodeJets](PeriodBound/NodeJets.lean) → [NodeJets/HurwitzSeries](../FormalGeometry/NodeJets/HurwitzSeries.lean) |
 | Parts | 8 | [PeriodBound/Chain](PeriodBound/Chain.lean) → [Parts/Part04](../Parts/Part04.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

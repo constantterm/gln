@@ -16,17 +16,57 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [LevelVanishing/Main](Main.lean) → [AllJets/AuxiliaryTheorems](../AuxiliaryTheorems.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L24) at line 24
+## Statement of `monomial_apply_pow_and_mem_homs`
 
-~~~lean
-theorem vanishingOnLevels_of_senOperatorWeightFacts (hS : SemisimplePartExists) (hT : SenOperatorWeightFacts p) : VanishingOnLevels p := by
-~~~
+In this directory, [LevelVanishing.DerivativeBound](DerivativeBound.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DerivativeBound.lean](DerivativeBound.lean#L91) at line 91
+- $\lbrace d : \mathbb{N} \times \mathbb{N} \rbrace$
 
-~~~lean
-theorem norm_fallingFactorial_correctedDerivative_le {B : ClosedSurfaceGroupGalois.L0.Base p} {c : ClosedSurfaceGroupGalois.L0.Cap p B} {T : Module.End ℂ_[p] (c.F → ℂ_[p])} (hA : SenOperatorBasicFacts p)
-~~~
+- $\lbrace m : V \to \mathbb{C} \mathbf{N1} [ p ] \rbrace$
+
+- $( \mathsf{hm} : m \in \mathsf{Mon} \thinspace p \thinspace \rho \thinspace V \thinspace d )$
+
+Here $\mathbf{N1}$ denotes `_`, $\mathbf{N2}$ denotes `HomsKillingCusps`.
+
+The conclusion is
+
+$$
+( \forall ( u : V ) \thinspace ( n : \mathbb{N} ) , m \thinspace ( u^{n} ) = ( n : \mathbb{C} \mathbf{N1} [ p ] )^{( d . 1 + d . 2 )} \cdot m \thinspace u ) \land ( d . 1 + d . 2 = 1 \to m \in \mathbf{N2} \thinspace p \thinspace V )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem monomial_apply_pow_and_mem_homs
+    {d : ℕ × ℕ}
+    {m : V → ℂ_[p]}
+    (hm : m ∈ Mon p ρ V d) :
+    (∀ (u : V) (n : ℕ), m (u ^ n) = (n : ℂ_[p]) ^ (d.1 + d.2) * m u) ∧ (d.1 + d.2 = 1 → m ∈ HomsKillingCusps p V)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LevelVanishing.Main"]
+    m1["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.AllJets.LevelVanishing.DerivativeBound"]
+    m2["HomomorphismWeights"]
+    m3["RestrictionIndices"]
+    m4["LevelOperators.Main"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>AllJets.LevelVanishing.DerivativeBound"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LevelVanishing.Main](Main.lean) · [LevelVanishing.DerivativeBound](DerivativeBound.lean) · [DerivativeBasics.HomomorphismWeights](../../InnerNilpotentPart/DerivativeBasics/HomomorphismWeights.lean) · [Transfer.RestrictionIndices](../../InnerNilpotentPart/Transfer/RestrictionIndices.lean) · [LevelOperators.Main](../LevelOperators/Main.lean) · [LevelVanishing.DerivativeBound](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/AllJets/LevelVanishing/DerivativeBound.lean)
 
 ## Files here
 
@@ -57,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 2 | [LevelVanishing/DerivativeBound](DerivativeBound.lean) → [LevelVanishing/DerivativeBound](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/AllJets/LevelVanishing/DerivativeBound.lean) |
 | AuxiliaryTheorems.lean | 1 | [LevelVanishing/Main](Main.lean) → [AllJets/AuxiliaryTheorems](../AuxiliaryTheorems.lean) |
 | LevelOperators | 1 | [LevelVanishing/DerivativeBound](DerivativeBound.lean) → [LevelOperators/Main](../LevelOperators/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

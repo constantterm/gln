@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Cube
 
 [CostComplexityMeasures/Main](Main.lean) → [Cube/Main](../Cube/Main.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L26) at line 26
+## Statement of `ind_and`
 
-~~~lean
-theorem nonempty_complexityMeasureFamily (h : Seed.Claim) : Nonempty (ComplexityMeasureFamily K) :=
-~~~
+In this subtree, [SupportingFunctionalsPrice.ArrayNetworks](SupportingFunctionalsPrice/ArrayNetworks.lean#L12) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ComplexityCalculus/LimitingComplexity.lean](ComplexityCalculus/LimitingComplexity.lean#L231) at line 231
+- $( p \thinspace q : \mathsf{Prop} )$
 
-~~~lean
-theorem compare (hε : 0 < ε) (b : ι → ℝ)
-~~~
+The conclusion is
+
+$$
+\mathsf{ind} \thinspace ( p \land q ) = \mathsf{ind} \thinspace p \cdot \mathsf{ind} \thinspace q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma ind_and
+    (p q : Prop) :
+    ind (p ∧ q) = ind p * ind q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ZeroOneArrays"]
+    m1["ArrayNetworks"]
+    m2["CycleNetworks"]
+    m3["Constructions"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[SupportingFunctionalsPrice.ZeroOneArrays](SupportingFunctionalsPrice/ZeroOneArrays.lean) · [SupportingFunctionalsPrice.ArrayNetworks](SupportingFunctionalsPrice/ArrayNetworks.lean) · [SupportingFunctionalsPrice.CycleNetworks](SupportingFunctionalsPrice/CycleNetworks.lean) · [SupportingFunctionalsPrice.Constructions](SupportingFunctionalsPrice/Constructions.lean)
 
 ## Subdirectories
 
@@ -64,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MaassForms | 10 | [CostComplexityMeasures/Main](Main.lean) → [Cost/Main](../../MaassForms/HardSubspace/Cost/Main.lean) |
 | Cube | 3 | [CostComplexityMeasures/Main](Main.lean) → [Cube/Main](../Cube/Main.lean) |
 | Ramanujan | 2 | [SupportingFunctionalsPrice/FunctionalExistence](SupportingFunctionalsPrice/FunctionalExistence.lean) → [FarMatrices/NetworkComplexity](../../Ramanujan/HardFields/FarMatrices/NetworkComplexity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

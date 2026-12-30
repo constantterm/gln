@@ -16,17 +16,49 @@ One exit from this directory is [Curves/ProjectiveLine/LinearPrimes](Curves/Proj
 
 [ProjectiveLine/LinearPrimes](Curves/ProjectiveLine/LinearPrimes.lean) → [CoversOfLine/Residue](../ReciprocityLaw/Degeneration/CoversOfLine/Residue.lean) → … 4 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [Curves/ProjectiveLine/LinearPrimes.lean](Curves/ProjectiveLine/LinearPrimes.lean#L135) at line 135
+## Statement of `den`
 
-~~~lean
-theorem fourPlaces_subset_places [Finite k] (c : k) : FourPuncturePlaces k c ⊆ PlacesOverSubfield (K := RatFunc k) k := by
-~~~
+In this subtree, [ConverseTheorem.CongruenceColumns](AutomorphicForms/ConverseTheorem/CongruenceColumns.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Curves/Curves/RiemannRoch/Main02.lean](Curves/Curves/RiemannRoch/Main02.lean#L48) at line 48
+- $( x : I \to K )$
 
-~~~lean
-theorem riemannRochForFormsAlgClosed_holds : Y.RiemannRochSerreDualityFormsAlgClosed.{0} := holomorphic_forms_of_riemannRoch CBaseT_base riemannRoch_form_divisor
-~~~
+The conclusion is
+
+$$
+\exists b : K , b \ne 0 \land \forall i , x \thinspace i \cdot b \in O
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem den
+    (x : I → K) :
+    ∃ b : K, b ≠ 0 ∧ ∀ i, x i * b ∈ O
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TwistedCuspForm"]
+    m1["CongruenceColumns"]
+    m2["GoodLocalData"]
+    m3["CentralCharacter"]
+    m4["Approximation"]
+    m5["CentralInvariance"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Twists.TwistedCuspForm](AutomorphicForms/Twists/TwistedCuspForm.lean) · [ConverseTheorem.CongruenceColumns](AutomorphicForms/ConverseTheorem/CongruenceColumns.lean) · [ConverseTheorem.GoodLocalData](AutomorphicForms/ConverseTheorem/GoodLocalData.lean) · [ConverseTheorem.CentralCharacter](AutomorphicForms/ConverseTheorem/CentralCharacter.lean) · [ConverseTheorem.Approximation](AutomorphicForms/ConverseTheorem/Approximation.lean) · [ConverseTheorem.CentralInvariance](AutomorphicForms/ConverseTheorem/CentralInvariance.lean)
 
 ## Subdirectories
 
@@ -109,5 +141,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ProPGrothendieckConjecture | 93 | [Weights/Part06](GaloisRepresentations/Weights/Part06.lean) → [Assembly/Lemmas](../ProPGrothendieckConjecture/MarkedExtensions/Assembly/Lemmas.lean) |
 | ReciprocityLaw | 34 | [ProjectiveLine/LinearPrimes](Curves/ProjectiveLine/LinearPrimes.lean) → [CoversOfLine/Residue](../ReciprocityLaw/Degeneration/CoversOfLine/Residue.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

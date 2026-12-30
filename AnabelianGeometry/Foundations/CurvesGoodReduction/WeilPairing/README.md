@@ -16,17 +16,52 @@ One exit from this directory is [PerfectnessCharZeroFiniteField](PerfectnessChar
 
 [WeilPairing/PerfectnessCharZeroFiniteField](PerfectnessCharZeroFiniteField.lean) → [FrobeniusEigenvectors/PicardTorsion](../../FundamentalGroups/FrobeniusEigenvectors/PicardTorsion.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PerfectnessCharZeroFiniteField.lean](PerfectnessCharZeroFiniteField.lean#L10) at line 10
+## Statement of `valueProdOnDivisor_ne_zero`
 
-~~~lean
-theorem CPPerfG_main : PairingPerfectCharZeroOrAlgFiniteOfPrime := by
-~~~
+In this directory, [WeilPairing.GaloisEquivariance](GaloisEquivariance.lean#L104) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LevelCompatibility.lean](LevelCompatibility.lean#L180) at line 180
+- $( f : F )$
 
-~~~lean
-theorem weilPairing_level_compatibility_universe_zero : WeilPairingLevelOfReciprocity.{0} := weilPairing_level_compatibility
-~~~
+- $( X : \mathsf{HDiv} \thinspace k \thinspace F )$
+
+Here $\mathbf{N1}$ denotes `ValueProdOnDivisor`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace f \thinspace X \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valueProdOnDivisor_ne_zero
+    (f : F)
+    (X : HDiv k F) :
+    ValueProdOnDivisor f X ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BasicProperties"]
+    m1["GaloisEquivariance"]
+    m2["DivisorValues"]
+    m3["Normalisation"]
+    m4["DiscValues"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[CurveStatements.BasicProperties](../CurveStatements/BasicProperties.lean) · [WeilPairing.GaloisEquivariance](GaloisEquivariance.lean) · [WeilPairing.DivisorValues](../../Curves/Curves/WeilPairing/DivisorValues.lean) · [KernelOfReduction.Normalisation](../../Curves/KernelOfReduction/Normalisation.lean) · [TorsionInjectivity.DiscValues](../../Curves/TorsionInjectivity/DiscValues.lean)
 
 ## Files here
 
@@ -69,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CurveStatements | 3 | [WeilPairing/PrimeLevelPerfectness](PrimeLevelPerfectness.lean) → [CurveStatements/TorsionPerfectnessResidues](../CurveStatements/TorsionPerfectnessResidues.lean) |
 | FundamentalGroups | 3 | [WeilPairing/PerfectnessCharZeroFiniteField](PerfectnessCharZeroFiniteField.lean) → [FrobeniusEigenvectors/PicardTorsion](../../FundamentalGroups/FrobeniusEigenvectors/PicardTorsion.lean) |
 | KernelOfReduction | 2 | [WeilPairing/Statements](Statements.lean) → [KernelOfReduction/RankOneStatements](../KernelOfReduction/RankOneStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

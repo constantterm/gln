@@ -16,17 +16,49 @@ One exit from this directory is [BlockSums](BlockSums.lean), imported by [Automo
 
 [Semisimple/BlockSums](BlockSums.lean) → [BaseChange/IsobaricMembers](../../AutomorphicForms/BaseChange/IsobaricMembers.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BlockSums.lean](BlockSums.lean#L800) at line 800
+## Statement of `projRight_inclLeft`
 
-~~~lean
-theorem buildI {E₀ : Fld} {N M : ℕ} {S : Set (Pl F)} {lam : Pl F → Multiset ℂ} {v : Pl F} {Gv : Multiset ℂ}
-~~~
+In this directory, [Semisimple.BlockSums](BlockSums.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CharacterSplitting.lean](CharacterSplitting.lean#L279) at line 279
+- $( y : \mathsf{Fin} \thinspace m \to K )$
 
-~~~lean
-theorem fix_zero {n : ℕ} (z : Fin (AutomorphicRepresentationsGL.borel n).r → ℂ) (φ : GLv (Fin n) v → ⨂[ℂ] i : Fin (AutomorphicRepresentationsGL.borel n).r,
-~~~
+The conclusion is
+
+$$
+\mathsf{prR} \thinspace m \thinspace n \thinspace ( \mathsf{inL} \thinspace m \thinspace n \thinspace y ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem projRight_inclLeft
+    (y : Fin m → K) :
+    prR m n (inL m n y) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HeckePolynomialLimits"]
+    m1["BlockSums"]
+    m2["AnisotropicGroup"]
+    m3["Division"]
+    m4["IsobaricMembers"]
+    m5["ScaledMultiset<br/>Polynomials"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ConjugateSelfDual.HeckePolynomialLimits](../../../../Functoriality/SmallRank/GaloisRepresentations/ConjugateSelfDual/HeckePolynomialLimits.lean) · [Semisimple.BlockSums](BlockSums.lean) · [UnitaryDefinitions.AnisotropicGroup](../../../../Functoriality/SmallRank/AutomorphicForms/UnitaryDefinitions/AnisotropicGroup.lean) · [Characters.Division](../../GroupTheory/Characters/Division.lean) · [BaseChange.IsobaricMembers](../../AutomorphicForms/BaseChange/IsobaricMembers.lean) · [SatakeMaps.ScaledMultisetPolynomials](../../HeckeAlgebras/SatakeMaps/ScaledMultisetPolynomials.lean)
 
 ## Files here
 
@@ -57,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeckeAlgebras | 3 | [Semisimple/BlockSums](BlockSums.lean) → [SatakeMaps/ScaledMultisetPolynomials](../../HeckeAlgebras/SatakeMaps/ScaledMultisetPolynomials.lean) |
 | HomologicalAlgebra | 3 | [Semisimple/BlockSums](BlockSums.lean) → [WeightedShifting/Statement](../../HomologicalAlgebra/WeightedShifting/Statement.lean) |
 | NumberFields | 1 | [Semisimple/BlockSums](BlockSums.lean) → [CMFields/PlacesUnderEmbeddings](../../NumberFields/CMFields/PlacesUnderEmbeddings.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

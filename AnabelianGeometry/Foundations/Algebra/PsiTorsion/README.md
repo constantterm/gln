@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/WordOpe
 
 [PsiTorsion/Main](Main.lean) → [WordOperators/GaloisModelTheorem](../../Assembly/WordOperators/GaloisModelTheorem.lean) → … 21 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `TT_y`
 
-~~~lean
-theorem finiteThetaAbsorption_holds : PadicSections.G.Hzk.FrobeniusLevelData.FiniteThetaAbsorption :=
-~~~
+In this directory, [PsiTorsion.TorsionSubmodule](TorsionSubmodule.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Nilpotence.lean](Nilpotence.lean#L37) at line 37
+- $\lbrace a : X . A \rbrace$
 
-~~~lean
-theorem nil_of (h7 : A7P) (h8 : A8P) : NilOf := by
-~~~
+- $( \mathsf{ha} : a \in \mathsf{TT} \thinspace \mathsf{hX} \thinspace \mathsf{n0} \thinspace \mathsf{x0} \thinspace D \thinspace \mathsf{hC} )$
+
+The conclusion is
+
+$$
+X . \mathsf{Dt} . y \cdot a \in \mathsf{TT} \thinspace \mathsf{hX} \thinspace \mathsf{n0} \thinspace \mathsf{x0} \thinspace D \thinspace \mathsf{hC}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem TT_y
+    {a : X.A}
+    (ha : a ∈ TT hX n0 x0 D hC) :
+    X.Dt.y * a ∈ TT hX n0 x0 D hC
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrobeniusStability"]
+    m1["TorsionSubmodule"]
+    m2["Nilpotence"]
+    m3["FrobeniusIterate<br/>Polynomial"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[PsiTorsion.FrobeniusStability](FrobeniusStability.lean) · [PsiTorsion.TorsionSubmodule](TorsionSubmodule.lean) · [PsiTorsion.Nilpotence](Nilpotence.lean) · [PsiOperator.FrobeniusIteratePolynomial](../PsiOperator/FrobeniusIteratePolynomial.lean)
 
 ## Files here
 
@@ -74,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [PsiTorsion/Main](Main.lean) → [WordOperators/GaloisModelTheorem](../../Assembly/WordOperators/GaloisModelTheorem.lean) |
 | Curves | 1 | [PsiTorsion/Defs](Defs.lean) → [IntegralClosureLift/Defs](../../Curves/IntegralClosureLift/Defs.lean) |
 | PsiOperator | 1 | [PsiTorsion/TorsionSubmodule](TorsionSubmodule.lean) → [PsiOperator/FrobeniusIteratePolynomial](../PsiOperator/FrobeniusIteratePolynomial.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

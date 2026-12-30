@@ -16,17 +16,44 @@ One exit from this directory is [WeightOneQuotient/WeightVectors](WeightOneQuoti
 
 [WeightOneQuotient/WeightVectors](WeightOneQuotient/WeightVectors.lean) → [PointExistence/WeightsOnInertia](../SenDataSplitting/PointExistence/WeightsOnInertia.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [WeightOneQuotient/WeightVectors.lean](WeightOneQuotient/WeightVectors.lean#L81) at line 81
+## Statement of `OpenInertiaAction.fn_one`
 
-~~~lean
-theorem weightVector_of_eigenvector (ρ : H0 →* MulAut F) {V : Subgroup F} {H : Subgroup (padicInertiaSubgroup p)} (hH0 : H ≤ H0)
-~~~
+In this directory, [OpenGroupSplitting.OpenAction](OpenAction.lean#L13) gives the following theorem. Section variables and instances remain in scope.
 
-From [HodgeTateStatements.lean](HodgeTateStatements.lean#L10) at line 10
+The conclusion is
 
-~~~lean
-def WeightFunctionSpan {X : Type} (a : padicInertiaSubgroup p → X → X) (H : Subgroup (padicInertiaSubgroup p)) (K : Set ℤ) :
-~~~
+$$
+\mathsf{act} \thinspace 1 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem OpenInertiaAction.fn_one :
+    act 1 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["OpenAction"]
+    m2["LogarithmDerivative"]
+    m3["LogarithmUniqueness"]
+    m4["Reductions"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[OpenGroupSplitting.Defs](Defs.lean) · [OpenGroupSplitting.OpenAction](OpenAction.lean) · [PowerSeries.LogarithmDerivative](SenOperator/PowerSeries/LogarithmDerivative.lean) · [PowerSeries.LogarithmUniqueness](SenOperator/PowerSeries/LogarithmUniqueness.lean) · [Assembly.Reductions](Assembly/Reductions.lean)
 
 ## Subdirectories
 
@@ -83,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 41 | [Assembly/DeterminantOperator](Assembly/DeterminantOperator.lean) → [Assembly/DeterminantOperator](../../AtEveryPrime/AbsoluteGrothendieckConjecture/OpenGroupSplitting/Assembly/DeterminantOperator.lean) |
 | ClosedSurfaceGroups | 34 | [OpenGroupSplitting/SenBaseChangeStatements](SenBaseChangeStatements.lean) → [ClosedSurfaceGroups/Statement](../ClosedSurfaceGroups/Statement.lean) |
 | SenOperatorWeights | 20 | [FoxCalculus/ActionMatrixDefs](FoxCalculus/ActionMatrixDefs.lean) → [Abelianisation/Forms](../SenOperatorWeights/Abelianisation/Forms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

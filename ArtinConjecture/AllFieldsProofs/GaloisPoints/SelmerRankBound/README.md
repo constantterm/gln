@@ -16,17 +16,49 @@ One exit from this directory is [ColumnSplitting](ColumnSplitting.lean), importe
 
 [SelmerRankBound/ColumnSplitting](ColumnSplitting.lean) → [GaloisPoints/Cone](../../../AllFields/GaloisPoints/Cone.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ColumnSplitting.lean](ColumnSplitting.lean#L117) at line 117
+## Statement of `isFlagged_trunc`
 
-~~~lean
-theorem split_col {P : GPt F (n + 1) A} [IsCNL A] (h : IsLocPt b S P) (f : A →+* R) (h0 : f (P.t (.last n)) = 0) {w : F.Prime}
-~~~
+In this directory, [SelmerRankBound.ColumnSplitting](ColumnSplitting.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PrincipalUnitOrder.lean](PrincipalUnitOrder.lean#L64) at line 64
+- $( h : \mathsf{IsFlagged} \thinspace S \thinspace A \thinspace P )$
 
-~~~lean
-theorem plain {M : MatRep F.G (Fin (n + 1)) z.k} (hM : ⇑M = z.pt.quot) (hp : (p : Y (n + 1) b S) ∈ z.ker)
-~~~
+The conclusion is
+
+$$
+\mathsf{IsFlagged} \thinspace S \thinspace A \thinspace ( P . \mathsf{trunc} \thinspace b ) \land \forall v \thinspace i \thinspace g , ( P . \mathsf{trunc} \thinspace b ) . \delta \thinspace v \thinspace i \thinspace g = P . \delta \thinspace v \thinspace i . \mathsf{castSucc} \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isFlagged_trunc
+    (h : IsFlagged S A P) :
+    IsFlagged S A (P.trunc b) ∧ ∀ v i g, (P.trunc b).δ v i g = P.δ v i.castSucc g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Truncation"]
+    m1["ColumnSplitting"]
+    m2["ArrowsWithCharts"]
+    m3["ConeDefs"]
+    m4["PrincipalUnitOrder"]
+    m5["SelmerFlag"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SelmerRankBound.Truncation](Truncation.lean) · [SelmerRankBound.ColumnSplitting](ColumnSplitting.lean) · [GaloisPoints.ArrowsWithCharts](../../../AllFields/GaloisPoints/ArrowsWithCharts.lean) · [GaloisPoints.ConeDefs](../../../AllFields/GaloisPoints/ConeDefs.lean) · [SelmerRankBound.PrincipalUnitOrder](PrincipalUnitOrder.lean) · [SelmerRankBound.SelmerFlag](SelmerFlag.lean)
 
 ## Files here
 
@@ -54,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 3 | [SelmerRankBound/ColumnSplitting](ColumnSplitting.lean) → [GaloisPoints/Cone](../../../AllFields/GaloisPoints/Cone.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

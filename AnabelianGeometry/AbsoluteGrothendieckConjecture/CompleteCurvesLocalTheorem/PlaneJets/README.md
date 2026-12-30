@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [PlaneJets/Main](Main.lean) → [CompleteCurvesLocalTheorem/Main](../Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `self_mem_jetVanishingModulo`
 
-~~~lean
-theorem planeJets_of_cuspStatement (p : ℕ) [Fact p.Prime] (hCu : CuspStatement p) : AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.OneCuspConstantClasses.Jets_Cut p := by
-~~~
+In this directory, [PlaneJets.JetsModuloVector](JetsModuloVector.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JetsAtIdentity.lean](JetsAtIdentity.lean#L49) at line 49
+- $( c : \mathsf{Fin} \thinspace R \to \mathbf{N1} \thinspace K )$
 
-~~~lean
-theorem exists_jet_family_moduloCuspVector (ho : s.OnP) {c0 : Fin M.R → padicIntMvPowerSeries p M.h}
-~~~
+Here $\mathbf{N1}$ denotes `IteratedPowerSeries`, $\mathbf{N2}$ denotes `jetVanishingModulo`.
+
+The conclusion is
+
+$$
+c \in \mathbf{N2} \thinspace k \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem self_mem_jetVanishingModulo
+    (c : Fin R → IteratedPowerSeries K) :
+    c ∈ jetVanishingModulo k c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["JetsModuloVector"]
+    m2["Span"]
+    m3["JetSpan"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LagrangianKernel.Defs](../LagrangianKernel/Defs.lean) · [PlaneJets.JetsModuloVector](JetsModuloVector.lean) · [Jets.Span](../../ConstantClasses/Jets/Span.lean) · [PlaneJets.JetSpan](JetSpan.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 3 | [PlaneJets/Main](Main.lean) → [PlaneJets/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/PlaneJets/Main.lean) |
 | Main.lean | 1 | [PlaneJets/Main](Main.lean) → [CompleteCurvesLocalTheorem/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

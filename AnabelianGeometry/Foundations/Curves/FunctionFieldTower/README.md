@@ -16,17 +16,49 @@ One exit from this directory is [PlaceStatements](PlaceStatements.lean), importe
 
 [FunctionFieldTower/PlaceStatements](PlaceStatements.lean) → [KummerRelation/SingleFieldStatements](../KummerRelation/SingleFieldStatements.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PlaceStatements.lean](PlaceStatements.lean#L14) at line 14
+## Statement of `lift_ex`
 
-~~~lean
-def TPicLeaf : Prop :=
-~~~
+In this directory, [FunctionFieldTower.PicardTorsionCard](PicardTorsionCard.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L95) at line 95
+- $( D : \mathbf{N1} \thinspace F \thinspace n )$
 
-~~~lean
-theorem tGen_fix : AlgClosedFunctionFieldProperties k (F := FixedFieldInfDelta H) :=
-~~~
+Here $\mathbf{N1}$ denotes `TorsionDegreeZeroDivisor`.
+
+The conclusion is
+
+$$
+\exists E : \mathsf{HDiv} \thinspace k \thinspace F , \mathsf{tDiv} \thinspace k \thinspace E = D . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lift_ex
+    (D : TorsionDegreeZeroDivisor F n) :
+    ∃ E : HDiv k F, tDiv k E = D.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlaceStatements"]
+    m1["PicardTorsionCard"]
+    m2["PicardTorsion"]
+    m3["LevelTorsion"]
+    m4["SingleFieldStatements"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[FunctionFieldTower.PlaceStatements](PlaceStatements.lean) · [FunctionFieldTower.PicardTorsionCard](PicardTorsionCard.lean) · [FunctionFieldTower.PicardTorsion](PicardTorsion.lean) · [PRank.LevelTorsion](../PRank/LevelTorsion.lean) · [KummerRelation.SingleFieldStatements](../KummerRelation/SingleFieldStatements.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConstantField | 6 | [FunctionFieldTower/Basic](Basic.lean) → [ConstantField/AlgebraicClosure](../ConstantField/AlgebraicClosure.lean) |
 | ClassFieldTheory | 2 | [FunctionFieldTower/PlaceRestriction](PlaceRestriction.lean) → [LargeConstantExtension/FrobeniusPower](../../ClassFieldTheory/LargeConstantExtension/FrobeniusPower.lean) |
 | KummerRelation | 2 | [FunctionFieldTower/PlaceStatements](PlaceStatements.lean) → [KummerRelation/SingleFieldStatements](../KummerRelation/SingleFieldStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [CochainAlgebra](CochainAlgebra.lean), imported 
 
 [CommutingSL2/CochainAlgebra](CochainAlgebra.lean) → [StrongApproximation/TotallyComplexField](../../Adeles/StrongApproximation/TotallyComplexField.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CochainAlgebra.lean](CochainAlgebra.lean#L540) at line 540
+## Statement of `mem_spinOneVectors`
 
-~~~lean
-theorem lam_prod_zero {n : ℕ} (e : Fin n ≃ Finset ι) (Ms : Fin n → Matrix ι ι ℝ) (lam : Fin n → ι → ℂ)
-~~~
+In this directory, [CommutingSL2.CochainAlgebra](CochainAlgebra.lean#L149) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LowestWeight.lean](LowestWeight.lean#L388) at line 388
+- $\lbrace f : V \rbrace$
 
-~~~lean
-theorem jm_apply_ne_zero (f0 : f ≠ 0) : T.jm f ≠ 0 := fun e => by
-~~~
+The conclusion is
+
+$$
+f \in T . \mathsf{SpinOneVectors} \leftrightarrow T . \mathsf{Gd} \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_spinOneVectors
+    {f : V} :
+    f ∈ T.SpinOneVectors ↔ T.Gd f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LowestWeight"]
+    m1["CochainAlgebra"]
+    m2["Defs"]
+    m3["TotallyComplexField"]
+    m4["ArchimedeanTorus"]
+    m5["GelfandInvariants"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[CommutingSL2.LowestWeight](LowestWeight.lean) · [CommutingSL2.CochainAlgebra](CochainAlgebra.lean) · [EulerPoincareKernels.Defs](../../RealGroups/EulerPoincareKernels/Defs.lean) · [StrongApproximation.TotallyComplexField](../../Adeles/StrongApproximation/TotallyComplexField.lean) · [GL2Eisenstein.ArchimedeanTorus](../../AutomorphicForms/GL2Eisenstein/ArchimedeanTorus.lean) · [RelativeLieCohomology.GelfandInvariants](../../RealGroups/RelativeLieCohomology/GelfandInvariants.lean)
 
 ## Files here
 
@@ -54,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RealGroups | 2 | [CommutingSL2/CochainAlgebra](CochainAlgebra.lean) → [RelativeLieCohomology/GelfandInvariants](../../RealGroups/RelativeLieCohomology/GelfandInvariants.lean) |
 | Adeles | 1 | [CommutingSL2/CochainAlgebra](CochainAlgebra.lean) → [StrongApproximation/TotallyComplexField](../../Adeles/StrongApproximation/TotallyComplexField.lean) |
 | AutomorphicForms | 1 | [CommutingSL2/CochainAlgebra](CochainAlgebra.lean) → [GL2Eisenstein/ArchimedeanTorus](../../AutomorphicForms/GL2Eisenstein/ArchimedeanTorus.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

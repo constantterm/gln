@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Implica
 
 [LinearDescent/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `linearDescentOfScalar_of_linear_descent`
 
-~~~lean
-theorem linearDescentOfScalar_of_linear_descent (hLD : PlaceDivisorFirstStatement) : LinearDescentOfScalar := by
-~~~
+In this directory, [LinearDescent.Main](Main.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LinearProjection.lean](LinearProjection.lean#L30) at line 30
+- $( \mathsf{hLD} : \mathbf{N1} )$
 
-~~~lean
-theorem exists_linearMap_apply_one_eq_one {K Ω : Type} [Field K] [Field Ω] [Algebra K Ω] (L : IntermediateField K Ω) :
-~~~
+Here $\mathbf{N1}$ denotes `PlaceDivisorFirstStatement`, $\mathbf{N2}$ denotes `LinearDescentOfScalar`.
+
+The conclusion is
+
+$$
+\mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem linearDescentOfScalar_of_linear_descent
+    (hLD : PlaceDivisorFirstStatement) :
+    LinearDescentOfScalar
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LinearProjection"]
+    m1["Main"]
+    m2["Part07"]
+    m3["Rational<br/>DifferentialBasis"]
+    m4["Descent"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[LinearDescent.LinearProjection](LinearProjection.lean) · [LinearDescent.Main](Main.lean) · [Implications.Part07](../../Assembly/Implications/Part07.lean) · [FormChainPoints.RationalDifferentialBasis](../FormChainPoints/RationalDifferentialBasis.lean) · [LogarithmicDerivative.Descent](../LogarithmicDerivative/Descent.lean)
 
 ## Files here
 
@@ -57,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AdeleCorrespondence | 1 | [LinearDescent/LinearProjection](LinearProjection.lean) → [AdeleCorrespondence/OrthogonalAdeles](../AdeleCorrespondence/OrthogonalAdeles.lean) |
 | Assembly | 1 | [LinearDescent/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) |
 | ChowRigidity | 1 | [LinearDescent/LinearProjection](LinearProjection.lean) → [ChowRigidity/ReducedBasis](../ChowRigidity/ReducedBasis.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

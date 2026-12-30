@@ -16,17 +16,67 @@ One exit from this directory is [TwistRestriction](TwistRestriction.lean), impor
 
 [VertexGaloisAction/TwistRestriction](TwistRestriction.lean) → [MagnusBasis/CompletedGroupRingCoordinates](../../HomologyCharacter/MagnusBasis/CompletedGroupRingCoordinates.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TwistRestriction.lean](TwistRestriction.lean#L80) at line 80
+## Statement of `mulAut_mem_iff_of_inv_mul_mem₂`
 
-~~~lean
-theorem keeps_open {H0 : Subgroup (padicInertiaSubgroup p)} {F : Type} [Group F] [TopologicalSpace F]
-~~~
+In this directory, [VertexGaloisAction.TwistRestriction](TwistRestriction.lean#L69) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NormalizingSection.lean](NormalizingSection.lean#L68) at line 68
+- $\lbrace F : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem exists_twistOn_normalising_section {H0 : Subgroup (padicInertiaSubgroup p)} {F : Type} [Group F] [TopologicalSpace F]
-~~~
+- $[ \mathsf{Group} \thinspace F ]$
+
+- $\lbrace N \thinspace V : \mathsf{Subgroup} \thinspace F \rbrace$
+
+- $( \mathsf{hNV} : N \le V )$
+
+- $( T : \mathsf{MulAut} \thinspace F )$
+
+- $( h : \forall z , z^{-1} \cdot T \thinspace z \in N )$
+
+- $( u : F )$
+
+The conclusion is
+
+$$
+T \thinspace u \in V \leftrightarrow u \in V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mulAut_mem_iff_of_inv_mul_mem₂
+    {F : Type}
+    [Group F]
+    {N V : Subgroup F}
+    (hNV : N ≤ V)
+    (T : MulAut F)
+    (h : ∀ z, z⁻¹ * T z ∈ N)
+    (u : F) :
+    T u ∈ V ↔ u ∈ V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CuspPreservingSection"]
+    m1["TwistRestriction"]
+    m2["CuspConjugators"]
+    m3["Eigenhomomorphisms<br/>KillCusps"]
+    m4["MarkedCusps"]
+    m5["CompletedGroup<br/>RingCoordinates"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[VertexGaloisAction.CuspPreservingSection](CuspPreservingSection.lean) · [VertexGaloisAction.TwistRestriction](TwistRestriction.lean) · [CuspGroups.CuspConjugators](../../PuncturedSurfaceWeights/CuspGroups/CuspConjugators.lean) · [CuspWeights.EigenhomomorphismsKillCusps](../../PuncturedSurfaceWeights/CuspWeights/EigenhomomorphismsKillCusps.lean) · [VertexGaloisAction.MarkedCusps](MarkedCusps.lean) · [MagnusBasis.CompletedGroupRingCoordinates](../../HomologyCharacter/MagnusBasis/CompletedGroupRingCoordinates.lean)
 
 ## Files here
 
@@ -68,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 1 | [VertexGaloisAction/CuspPreservingSection](CuspPreservingSection.lean) → [VertexGaloisAction/CuspPreservingSection](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ClosedSurfaceGroups/VertexGaloisAction/CuspPreservingSection.lean) |
 | CompleteCurvesLocalTheorem | 1 | [VertexGaloisAction/TwistRestriction](TwistRestriction.lean) → [FixedWeightOneVectors/DerivativeBound](../../CompleteCurvesLocalTheorem/ClosedSurfaceGroups/FixedWeightOneVectors/DerivativeBound.lean) |
 | FixedWeightOneVectors | 1 | [VertexGaloisAction/TwistRestriction](TwistRestriction.lean) → [FixedWeightOneVectors/DerivativeBound](../FixedWeightOneVectors/DerivativeBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

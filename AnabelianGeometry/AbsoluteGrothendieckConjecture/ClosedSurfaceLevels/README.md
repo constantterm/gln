@@ -16,17 +16,54 @@ One exit from this directory is [IntermediateStatements](IntermediateStatements.
 
 [ClosedSurfaceLevels/IntermediateStatements](IntermediateStatements.lean) → [MarkedExtension/Main](../ClosedProfiniteNodal/MarkedExtension/Main.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [IntermediateStatements.lean](IntermediateStatements.lean#L9) at line 9
+## Statement of `exists_levelVertex_ge_of_mem_levelFlags`
 
-~~~lean
-def Hyp {Γ : Subgroup (padicAbsGaloisGroup p)} {E : Type} [Group E] [TopologicalSpace E] [IsTopologicalGroup E] (π : E →* Γ)
-~~~
+In this subtree, [LevelIdentification.PairOfLevels](LevelIdentification/PairOfLevels.lean#L77) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Levels/Nodes.lean](Levels/Nodes.lean#L72) at line 72
+- $\lbrace X : \mathsf{Subgroup} \thinspace \pi . \mathsf{ker} \rbrace$
 
-~~~lean
-theorem nd_of_lIs {L : Lv x N} (h : LIs π L) : HasFiniteProcyclicOrbit π N := by
-~~~
+$$
+( h : X \in \mathsf{LevelFlags}_{2} \thinspace \pi \thinspace x \thinspace N^{\prime} )
+$$
+
+The conclusion is
+
+$$
+\exists V \in \mathsf{LevelVertices}_{2} \thinspace \pi \thinspace x \thinspace N^{\prime} , X \le V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_levelVertex_ge_of_mem_levelFlags
+    {X : Subgroup π.ker}
+    (h : X ∈ LevelFlags₂ π x N') :
+    ∃ V ∈ LevelVertices₂ π x N', X ≤ V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["PairOfLevels"]
+    m2["LevelPairs"]
+    m3["Kernel"]
+    m4["LocalFlags"]
+    m5["Core"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[ClosedSurfaceLevels.IntermediateStatements](IntermediateStatements.lean) · [LevelIdentification.PairOfLevels](LevelIdentification/PairOfLevels.lean) · [LevelGraphIdentification.LevelPairs](../LevelComparison/LevelGraphIdentification/LevelPairs.lean) · [TowerComparison.Kernel](TowerComparison/Kernel.lean) · [LevelIdentification.LocalFlags](LevelIdentification/LocalFlags.lean) · [TowerComparison.Core](TowerComparison/Core.lean)
 
 ## Subdirectories
 
@@ -81,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | VertexKernelTriviality | 2 | [ClosedSurfaceLevels/Main](Main.lean) → [VertexKernelTriviality/ClosedNodalFromLevels](../VertexKernelTriviality/ClosedNodalFromLevels.lean) |
 | HomologyCharacter | 1 | [ClosedSurfaceLevels/Main](Main.lean) → [NodalTheorems/ProfiniteSurfaceGroupLevels](../HomologyCharacter/NodalTheorems/ProfiniteSurfaceGroupLevels.lean) |
 | ReciprocityLaw | 1 | [ProPQuotientInvariants/Genus](ProPQuotientInvariants/Genus.lean) → [UnrestrictedRamification/FrobeniusWeightGraph](../../ReciprocityLaw/UnrestrictedRamification/FrobeniusWeightGraph.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

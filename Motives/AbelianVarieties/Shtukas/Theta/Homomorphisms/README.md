@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [Shtukas/Gluing/M
 
 [Homomorphisms/Main](Main.lean) → [Gluing/Main](../../Gluing/Main.lean) → … 4 modules … → [Results/Definitions](../../../../../Results/Definitions.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L114) at line 114
+## Statement of `IsIntegralLatticeMap.of_eq`
 
-~~~lean
-theorem bdd_of_into (into : ∀ᶠ i in I.𝒰, ∀ (v : AlgebraicPrime) (A : κ → _), v.p = 0 → (∀ q, X.HasMatrix X' (x i) (x' i) v (f q i) (A q)) →
-~~~
+In this directory, [Homomorphisms.VirtualLatticeIntegralMaps](VirtualLatticeIntegralMaps.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DirectSumVirtualLattices.lean](DirectSumVirtualLattices.lean#L70) at line 70
+- $( h : \mathbf{N1} \thinspace \varphi \thinspace Y \thinspace Y^{\prime} \thinspace f \thinspace a )$
 
-~~~lean
-theorem exists_copies [Module.Free R M] (h : W.LowLattice Y s) (κ : Type) [Fintype κ] [DecidableEq κ] :
-~~~
+- $( e : \forall i , f \thinspace i = f^{\prime} \thinspace i )$
+
+Here $\mathbf{N1}$ denotes `IsIntegralLatticeMap`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace \varphi \thinspace Y \thinspace Y^{\prime} \thinspace f^{\prime} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsIntegralLatticeMap.of_eq
+    (h : IsIntegralLatticeMap φ Y Y' f a)
+    (e : ∀ i, f i = f' i) :
+    IsIntegralLatticeMap φ Y Y' f' a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["VirtualLattice<br/>IntegralMaps"]
+    m2["AlmostAll"]
+    m3["Places"]
+    m4["BettiInfinitePlaces"]
+    m5["DirectSumVirtualLattices"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Average.Defs](../../Average/Defs.lean) · [Homomorphisms.VirtualLatticeIntegralMaps](VirtualLatticeIntegralMaps.lean) · [Basic.AlmostAll](../../Basic/AlmostAll.lean) · [Basic.Places](../../Basic/Places.lean) · [Homomorphisms.BettiInfinitePlaces](BettiInfinitePlaces.lean) · [Homomorphisms.DirectSumVirtualLattices](DirectSumVirtualLattices.lean)
 
 ## Files here
 
@@ -60,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Gluing | 1 | [Homomorphisms/Main](Main.lean) → [Gluing/Main](../../Gluing/Main.lean) |
 | Main.lean | 1 | [Homomorphisms/Main](Main.lean) → [Theta/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

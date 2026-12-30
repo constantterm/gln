@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AllFields/Restri
 
 [UnitaryGroups/Main](Main.lean) → [RestrictedTensorProducts/Hypotheses](../../../../Results/AllFields/RestrictedTensorProducts/Hypotheses.lean) → [RestrictedTensorProducts/Main](../../../../Results/AllFields/RestrictedTensorProducts/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `finrank_orth`
 
-~~~lean
-theorem galoisRepOfCuspidalGL_main (hc : HasCoh) (ub : UnitaryBaseChangeInputs) (i : AutomorphicTensorProduct.In) : GaloisRepOfCuspidalGL :=
-~~~
+In this directory, [UnitaryGroups.TransposeSemisimple](TransposeSemisimple.lean#L25) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Places.lean](Places.lean#L343) at line 343
+- $( U : \mathsf{Submodule} \thinspace K \thinspace ( \mathsf{Fin} \thinspace n \to K ) )$
 
-~~~lean
-theorem galoisRepWeightZeroUnitary_of_shimuraVariety (hSoft : StSoft) (hCr : CrystallineSemisimplificationTwist) (hA : StA) (hD : StD) (hCoh : HasCoh) (hSh : ShVar)
-~~~
+The conclusion is
+
+$$
+\mathsf{finrank} \thinspace K \thinspace ( \mathsf{orth} \thinspace U ) = n - \mathsf{finrank} \thinspace K \thinspace U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma finrank_orth
+    (U : Submodule K (Fin n → K)) :
+    finrank K (orth U) = n - finrank K U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EigenformStatements"]
+    m1["TransposeSemisimple"]
+    m2["LocalGlobalCompatibility"]
+    m3["AnalyticCurves"]
+    m4["Places"]
+    m5["HeckePolynomialLimits"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[UnitaryGroups.EigenformStatements](EigenformStatements.lean) · [UnitaryGroups.TransposeSemisimple](TransposeSemisimple.lean) · [Automorphy.LocalGlobalCompatibility](../Automorphy/LocalGlobalCompatibility.lean) · [LocalLiftingRings.AnalyticCurves](../LocalLiftingRings/AnalyticCurves.lean) · [UnitaryGroups.Places](Places.lean) · [ConjugateSelfDual.HeckePolynomialLimits](../ConjugateSelfDual/HeckePolynomialLimits.lean)
 
 ## Files here
 
@@ -68,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 7 | [UnitaryGroups/LatticesAndTraceLimits](LatticesAndTraceLimits.lean) → [PrimeRankBaseChange/SingleMember](../../AutomorphicForms/PrimeRankBaseChange/SingleMember.lean) |
 | HilbertBaseChange | 5 | [UnitaryGroups/LatticesAndTraceLimits](LatticesAndTraceLimits.lean) → [HilbertBaseChange/UltrametricIntegers](../HilbertBaseChange/UltrametricIntegers.lean) |
 | ConjugateSelfDual | 4 | [UnitaryGroups/Places](Places.lean) → [ConjugateSelfDual/HeckePolynomialLimits](../ConjugateSelfDual/HeckePolynomialLimits.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

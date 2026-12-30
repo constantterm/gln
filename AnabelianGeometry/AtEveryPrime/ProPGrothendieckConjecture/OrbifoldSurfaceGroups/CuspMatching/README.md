@@ -16,11 +16,44 @@ One exit from this directory is [RescaledMark](RescaledMark.lean), imported by [
 
 [CuspMatching/RescaledMark](RescaledMark.lean) → [Part24/Part03](../../LemmasTwo/Part24/Part03.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [RescaledMark.lean](RescaledMark.lean#L13) at line 13
+## Statement of `prime_mul_pred_ne_zero`
 
-~~~lean
-theorem padicUnit_eq_one_of_isOfFinOrder_atEveryPrime (hp : 2 ≤ p) (u : ℤ_[p]ˣ) (h : IsOfFinOrder u) (h1 : (p : ℤ_[p]) ^ 2 ∣ u - 1) : u = 1 :=
-~~~
+In a related module on the import path, [ProPGrothendieckConjecture.PadicUnitTorsion](../../PadicUnitTorsion.lean#L34) gives the following theorem. Section variables and instances remain in scope.
+
+The conclusion is
+
+$$
+p \cdot ( p - 1 ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem prime_mul_pred_ne_zero :
+    p * (p - 1) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PadicUnitTorsion"]
+    m1["AtEveryPrime.ProPGrothendieckConjecture.<br/>OrbifoldSurfaceGroups.CuspMatching.RescaledMark"]
+    m2["AnabelianGeometry.ProPGrothendieckConjecture.<br/>OrbifoldSurfaceGroups.CuspMatching.RescaledMark"]
+    m3["Part03"]
+    m4["BaseWeights"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m0 --> m4
+```
+
+[ProPGrothendieckConjecture.PadicUnitTorsion](../../PadicUnitTorsion.lean) · [CuspMatching.RescaledMark](RescaledMark.lean) · [CuspMatching.RescaledMark](../../../../ProPGrothendieckConjecture/OrbifoldSurfaceGroups/CuspMatching/RescaledMark.lean) · [Part24.Part03](../../LemmasTwo/Part24/Part03.lean) · [IrreducibleLayer.BaseWeights](../../IrreducibleLayers/IrreducibleLayer/BaseWeights.lean)
 
 ## Files here
 
@@ -46,5 +79,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LemmasTwo | 1 | [CuspMatching/RescaledMark](RescaledMark.lean) → [Part24/Part03](../../LemmasTwo/Part24/Part03.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

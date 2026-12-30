@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/UnitR
 
 [PermutationZeta/Main](Main.lean) → [UnitRootZeta/Comparison](../UnitRootZeta/Comparison.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `weightZeta_zero`
 
-~~~lean
-theorem weightZetaRules_holds : WeightZetaRules := by
-~~~
+In this directory, [PermutationZeta.Coefficients](Coefficients.lean#L115) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statements.lean](Statements.lean#L12) at line 12
+- $\lbrace k \thinspace X : \mathsf{Type} \rbrace$
 
-~~~lean
-def WeightZetaRules : Prop := ∀ (k X : Type) [Field k] (ph : Equiv.Perm X),
-~~~
+- $[ \mathsf{Field} \thinspace k ]$
+
+- $( \mathsf{ph} : \mathsf{Equiv} . \mathsf{Perm} \thinspace X )$
+
+Here $\mathbf{N1}$ denotes `weightedOrbitZeta`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace \mathsf{ph} \thinspace ( 0 : X \to k ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem weightZeta_zero
+    {k X : Type}
+    [Field k]
+    (ph : Equiv.Perm X) :
+    weightedOrbitZeta ph (0 : X → k) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["Coefficients"]
+    m2["Main"]
+    m3["Induction"]
+    m4["Multiplicativity"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[PermutationZeta.Statements](Statements.lean) · [PermutationZeta.Coefficients](Coefficients.lean) · [PermutationZeta.Main](Main.lean) · [PermutationZeta.Induction](Induction.lean) · [PermutationZeta.Multiplicativity](Multiplicativity.lean)
 
 ## Files here
 
@@ -65,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | OrbitEulerProducts | 4 | [PermutationZeta/Statements](Statements.lean) → [OrbitEulerProducts/FrobeniusPermutation](../OrbitEulerProducts/FrobeniusPermutation.lean) |
 | UnitRootZeta | 2 | [PermutationZeta/Main](Main.lean) → [UnitRootZeta/Comparison](../UnitRootZeta/Comparison.lean) |
 | Families | 1 | [PermutationZeta/Statements](Statements.lean) → [ExponentCalculus/SupportedElements](../../Families/ExponentCalculus/SupportedElements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

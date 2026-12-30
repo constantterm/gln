@@ -16,17 +16,46 @@ One exit from this directory is [TwoFixedVertices](TwoFixedVertices.lean), impor
 
 [GraphContraction/TwoFixedVertices](TwoFixedVertices.lean) → [ClosedSurfaceLevels/Main](../Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TwoFixedVertices.lean](TwoFixedVertices.lean#L20) at line 20
+## Statement of `edge_contraction_holds`
 
-~~~lean
-theorem le_edge_group_of_fixes_two_vertices : Fix_Cut p := by
-~~~
+In this directory, [GraphContraction.EdgeContraction](EdgeContraction.lean#L11) gives the following theorem. Section variables and instances remain in scope.
 
-From [BivalentVertices.lean](BivalentVertices.lean#L32) at line 32
+Here $\mathbf{N1}$ denotes `FewerEdgesLargerVertexGroups`.
 
-~~~lean
-theorem good_graph_of_bivalent_contraction : Good_Cut p := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}_{2} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem edge_contraction_holds :
+    FewerEdgesLargerVertexGroups₂ p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TwoFixedVertices"]
+    m1["EdgeContraction"]
+    m2["VertexGroups"]
+    m3["LargerStabilisers"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[GraphContraction.TwoFixedVertices](TwoFixedVertices.lean) · [GraphContraction.EdgeContraction](EdgeContraction.lean) · [Functoriality.VertexGroups](../../NodalSurfaceGroups/Functoriality/VertexGroups.lean) · [GraphContraction.LargerStabilisers](../../LevelComparison/GraphContraction/LargerStabilisers.lean) · [ClosedSurfaceLevels.Main](../Main.lean)
 
 ## Files here
 
@@ -58,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 3 | [GraphContraction/BivalentVertices](BivalentVertices.lean) → [ClosedSurfaceLevels/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

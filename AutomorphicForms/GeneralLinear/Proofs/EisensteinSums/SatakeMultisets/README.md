@@ -16,17 +16,47 @@ One exit from this directory is [Closure](Closure.lean), imported by [GeneralLin
 
 [SatakeMultisets/Closure](Closure.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Closure.lean](Closure.lean#L83) at line 83
+## Statement of `algebraMap_mem_compositum`
 
-~~~lean
-theorem main : GeneralLinearForms.EisensteinSums.CompositumGaloisClosureExists := by
-~~~
+In this directory, [SatakeMultisets.Closure](Closure.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CountingBound.lean](CountingBound.lean#L24) at line 24
+- $( x : L )$
 
-~~~lean
-theorem main : St_bd := by
-~~~
+Here $\mathbf{N1}$ denotes `BaseAlgebraicClosure`.
+
+The conclusion is
+
+$$
+\mathsf{algebraMap} \thinspace L \thinspace ( \mathbf{N1} \thinspace L ) \thinspace x \in \mathsf{MM} \thinspace L \thinspace E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem algebraMap_mem_compositum
+    (x : L) :
+    algebraMap L (BaseAlgebraicClosure L) x ∈ MM L E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompositumGaloisClosure"]
+    m1["Closure"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[EisensteinSums.CompositumGaloisClosure](../../../EisensteinSums/CompositumGaloisClosure.lean) · [SatakeMultisets.Closure](Closure.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 12 | [SatakeMultisets/Closure](Closure.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

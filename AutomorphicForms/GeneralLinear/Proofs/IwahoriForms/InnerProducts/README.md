@@ -16,17 +16,50 @@ One exit from this directory is [RamifiedHeckeIdentityKey](RamifiedHeckeIdentity
 
 [InnerProducts/RamifiedHeckeIdentityKey](RamifiedHeckeIdentityKey.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [RamifiedHeckeIdentityKey.lean](RamifiedHeckeIdentityKey.lean#L12) at line 12
+## Statement of `card_blk`
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → NumberFieldPlaces.St_q3 → SatakeUniqueness.SatakeParametersUnique₂ → AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → AdelicAnalysis.St_psi → AdelicAnalysis.St_cu…
-~~~
+In this directory, [InnerProducts.TranslateInvarianceKey](TranslateInvarianceKey.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RamifiedRepresentatives.lean](RamifiedRepresentatives.lean#L83) at line 83
+- $\lbrace i : \mathbb{N} \rbrace$
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → NumberFieldPlaces.St_q3 → SatakeUniqueness.SatakeParametersUnique₂ → AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → AdelicAnalysis.St_psi → AdelicAnalysis.St_cu…
-~~~
+- $( \mathsf{hi} : i \le n )$
+
+The conclusion is
+
+$$
+\mathsf{Fintype} . \mathsf{card} \thinspace ( \mathsf{Blk} \thinspace n \thinspace i ) = i \cdot ( n - i )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem card_blk
+    {i : ℕ}
+    (hi : i ≤ n) :
+    Fintype.card (Blk n i) = i * (n - i)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DoubleCosetInvarianceKey"]
+    m1["TranslateInvarianceKey"]
+    m2["DiagonalCharacterKey"]
+    m3["HeckeIdentityKey"]
+    m4["RamifiedEmbedding"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[InnerProducts.DoubleCosetInvarianceKey](DoubleCosetInvarianceKey.lean) · [InnerProducts.TranslateInvarianceKey](TranslateInvarianceKey.lean) · [InnerProducts.DiagonalCharacterKey](DiagonalCharacterKey.lean) · [InnerProducts.HeckeIdentityKey](HeckeIdentityKey.lean) · [PrincipalSeriesEmbedding.RamifiedEmbedding](../PrincipalSeriesEmbedding/RamifiedEmbedding.lean)
 
 ## Files here
 
@@ -68,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PoincareParseval | 2 | [InnerProducts/DiagonalCharacterKey](DiagonalCharacterKey.lean) → [PoincareParseval/Projection](../../PoincareParseval/Projection.lean) |
 | PrincipalSeriesEmbedding | 2 | [InnerProducts/HeckeIdentityKey](HeckeIdentityKey.lean) → [PrincipalSeriesEmbedding/UnramifiedEmbedding](../PrincipalSeriesEmbedding/UnramifiedEmbedding.lean) |
 | TemperedEverywhere | 2 | [InnerProducts/TranslateInvarianceKey](TranslateInvarianceKey.lean) → [IwahoriVectors/Eigenvectors](../../TemperedEverywhere/IwahoriVectors/Eigenvectors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

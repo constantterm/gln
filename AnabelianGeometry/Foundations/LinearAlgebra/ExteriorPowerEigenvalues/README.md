@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [GaloisRepresenta
 
 [ExteriorPowerEigenvalues/Main](Main.lean) → [Purity/Part06](../../GaloisRepresentations/Purity/Part06.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L40) at line 40
+## Statement of `minorMatrix_eq_zero_of_code_lt`
 
-~~~lean
-theorem exteriorPower_statement_holds : PadicSections.G.TowerRegulators.Exd := by
-~~~
+In this directory, [ExteriorPowerEigenvalues.Minors](Minors.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Minors.lean](Minors.lean#L67) at line 67
+- $( s \thinspace t : \mathsf{Set} . \mathsf{powersetCard} \thinspace ( \mathsf{Fin} \thinspace k ) \thinspace n )$
 
-~~~lean
-theorem roots_charpoly_minorMatrix : (MinorsMatrix (n := n) T).charpoly.roots = Finset.univ.val.map (fun s : Set.powersetCard (Fin k) n => ∏ i, T (ofFinEmbEquiv.symm s i) (ofFinEmbEquiv.symm s i)) := by
-~~~
+- $( h : \mathsf{code} \thinspace t \lt \mathsf{code} \thinspace s )$
+
+The conclusion is
+
+$$
+\mathsf{MinorsMatrix} \thinspace T \thinspace s \thinspace t = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem minorMatrix_eq_zero_of_code_lt
+    (s t : Set.powersetCard (Fin k) n)
+    (h : code t < code s) :
+    MinorsMatrix T s t = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Minors"]
+    m1["Main"]
+    m2["SymmetricPowerTraces"]
+    m3["Part06"]
+    m0 --> m1
+    m0 --> m2
+    m2 --> m3
+```
+
+[ExteriorPowerEigenvalues.Minors](Minors.lean) · [ExteriorPowerEigenvalues.Main](Main.lean) · [Purity.SymmetricPowerTraces](../../GaloisRepresentations/Purity/SymmetricPowerTraces.lean) · [Purity.Part06](../../GaloisRepresentations/Purity/Part06.lean)
 
 ## Files here
 
@@ -55,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GaloisRepresentations | 3 | [ExteriorPowerEigenvalues/Main](Main.lean) → [Purity/Part06](../../GaloisRepresentations/Purity/Part06.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

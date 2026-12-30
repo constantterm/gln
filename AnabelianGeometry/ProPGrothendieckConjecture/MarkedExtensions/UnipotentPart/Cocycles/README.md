@@ -16,17 +16,45 @@ One exit from this directory is [IntegralModel](IntegralModel.lean), imported by
 
 [Cocycles/IntegralModel](IntegralModel.lean) → [Assembly/Main](../Assembly/Main.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [IntegralModel.lean](IntegralModel.lean#L45) at line 45
+## Statement of `exists_relationRowVector_ne_zero`
 
-~~~lean
-theorem p4_of (r0 : R0) (w2 : W2) (fe : UniversalCharacterExists) (_zv : CocyclesFromValues) (sg : SpansForUniversalCharacter) (hs : HS) (dt : LayerDeterminantStatement) (bu : BU) (tt : TT) (ys : Weight…
-~~~
+In this directory, [Cocycles.RelationRow](RelationRow.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Commutators.lean](Commutators.lean#L132) at line 132
+- $( n : \exists x , a \thinspace ( \theta \thinspace x ) \ne 1 )$
 
-~~~lean
-theorem cupProductPerfect_of (_ : R0) (_ : SubstitutionsAndPoints) (_ : UniversalCharacterExists) (zv : CocyclesFromValues) : CupProductPerfect := by
-~~~
+The conclusion is
+
+$$
+\exists k , a \thinspace ( \mathsf{dm} \thinspace ( \theta \thinspace \circ L . z - 1 ) \thinspace k ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_relationRowVector_ne_zero
+    (n : ∃ x, a (θ x) ≠ 1) :
+    ∃ k, a (dm (θ ∘ L.z - 1) k) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ContinuousExtension"]
+    m1["RelationRow"]
+    m2["Translation"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Foundations.ContinuousExtension](../Foundations/ContinuousExtension.lean) · [Cocycles.RelationRow](RelationRow.lean) · [Determinant.Translation](../Determinant/Translation.lean) · [Assembly.Main](../Assembly/Main.lean)
 
 ## Files here
 
@@ -68,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Deformation | 1 | [Cocycles/IntegralModel](IntegralModel.lean) → [Deformation/PairingCoefficients](../Deformation/PairingCoefficients.lean) |
 | Determinant | 1 | [Cocycles/RelationRow](RelationRow.lean) → [Determinant/Translation](../Determinant/Translation.lean) |
 | Foundations | 1 | [Cocycles/SplitExtension](SplitExtension.lean) → [Foundations/ContinuousExtension](../Foundations/ContinuousExtension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

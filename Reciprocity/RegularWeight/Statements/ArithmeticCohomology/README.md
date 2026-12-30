@@ -16,17 +16,54 @@ One exit from this directory is [FormalProperties](FormalProperties.lean), impor
 
 [ArithmeticCohomology/FormalProperties](FormalProperties.lean) → [LocalGlobalCompatibility/HeckeRingsGaloisPoints](../LocalGlobalCompatibility/HeckeRingsGaloisPoints.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FormalProperties.lean](FormalProperties.lean#L76) at line 76
+## Statement of `standardHermitianForm_invariant`
 
-~~~lean
-structure Mor.Strat {Γ Γ' Y Y' : Type} [Group Γ] [Group Γ'] [MulAction Γ Y] [MulAction Γ' Y'] {𝒜 ℬ : InvariantDownwardFamily Γ Y}
-~~~
+In this directory, [ArithmeticCohomology.GeometricData](GeometricData.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GeometricData.lean](GeometricData.lean#L49) at line 49
+- $( \gamma : \mathsf{UUq} \thinspace E )$
 
-~~~lean
-theorem standardHermitianForm_invariant (γ : UUq E) (v w : UnitaryLift.EvenUnitaryIndex Rank.r → E) : standardHermitianForm (unitaryStandardRep E γ v) (unitaryStandardRep E γ w) = standardHermitianForm …
-~~~
+- $( v \thinspace w : \mathsf{UnitaryLift} . \mathbf{N1} \thinspace \mathsf{Rank} . r \to E )$
+
+Here $\mathbf{N1}$ denotes `EvenUnitaryIndex`, $\mathbf{N2}$ denotes `standardHermitianForm`, $\mathbf{N3}$ denotes `unitaryStandardRep`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace ( \mathbf{N3} \thinspace E \thinspace \gamma \thinspace v ) \thinspace ( \mathbf{N3} \thinspace E \thinspace \gamma \thinspace w ) = \mathbf{N2} \thinspace v \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem standardHermitianForm_invariant
+    (γ : UUq E)
+    (v w : UnitaryLift.EvenUnitaryIndex Rank.r → E) :
+    standardHermitianForm (unitaryStandardRep E γ v) (unitaryStandardRep E γ w) = standardHermitianForm v w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnitaryU22.Defs"]
+    m1["GeometricData"]
+    m2["UnitaryGroup.Defs"]
+    m3["EquivariantCochains.Defs"]
+    m4["FormalProperties"]
+    m5["LevelChangeMap"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[UnitaryU22.Defs](../../../../Functoriality/SmallRank/AutomorphicForms/UnitaryU22/Defs.lean) · [ArithmeticCohomology.GeometricData](GeometricData.lean) · [UnitaryGroup.Defs](../../Adeles/UnitaryGroup/Defs.lean) · [EquivariantCochains.Defs](../../HomologicalAlgebra/EquivariantCochains/Defs.lean) · [ArithmeticCohomology.FormalProperties](FormalProperties.lean) · [IntegralDuality.LevelChangeMap](../../HomologicalAlgebra/IntegralDuality/LevelChangeMap.lean)
 
 ## Files here
 
@@ -59,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinConjecture | 2 | [ArithmeticCohomology/GeometricData](GeometricData.lean) → [TotallyComplexFields/WeightsAndLevels](../../../../ArtinConjecture/GaloisFields/Statements/TotallyComplexFields/WeightsAndLevels.lean) |
 | Heights | 2 | [ArithmeticCohomology/GeometricData](GeometricData.lean) → [UnitaryReduction/CellsAndHeights](../../Heights/UnitaryReduction/CellsAndHeights.lean) |
 | Algebra | 1 | [ArithmeticCohomology/FormalProperties](FormalProperties.lean) → [CommutativeRings/CoherentRings](../../Algebra/CommutativeRings/CoherentRings.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

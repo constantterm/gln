@@ -16,17 +16,49 @@ One exit from this directory is [Extension](Extension.lean), imported by [Assemb
 
 [TeichmullerRing/Extension](Extension.lean) → [FrobeniusModels/FromFibrePoints](../../Assembly/FrobeniusModels/FromFibrePoints.lean) → … 20 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Extension.lean](Extension.lean#L43) at line 43
+## Statement of `teichmullerMap_one₆`
 
-~~~lean
-theorem teichmullerRingExtension_holds : PadicSections.G.GeoOfGalS.TruncatedWittRingHomExt := by
-~~~
+In this directory, [TeichmullerRing.ResiduePart02](ResiduePart02.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Residue.lean](Residue.lean#L14) at line 14
+- $( \mathsf{om} : \mathbf{N1} \thinspace k \thinspace p )$
 
-~~~lean
-theorem teichmullerRingResidue_holds : PadicSections.G.TeichmullerLiftProperties.WRes := by
-~~~
+Here $\mathbf{N1}$ denotes `TeichmullerMapData`.
+
+The conclusion is
+
+$$
+\mathsf{om} . \mathsf{om} \thinspace 1 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem teichmullerMap_one₆
+    (om : TeichmullerMapData k p) :
+    om.om 1 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["ResiduePart02"]
+    m2["Residue"]
+    m3["ResiduePart01"]
+    m4["Part01"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[WittLift.Statements](../../Algebra/WittLift/Statements.lean) · [TeichmullerRing.ResiduePart02](ResiduePart02.lean) · [TeichmullerRing.Residue](Residue.lean) · [TeichmullerRing.ResiduePart01](ResiduePart01.lean) · [LiftedGaloisAction.Part01](../../FormalGeometry/LiftedGaloisAction/Part01.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FormalGeometry | 2 | [TeichmullerRing/Residue](Residue.lean) → [WittLiftAxioms/Main](../../FormalGeometry/WittLiftAxioms/Main.lean) |
 | Curves | 1 | [TeichmullerRing/Extension](Extension.lean) → [AffinePoints/Homomorphisms](../../Curves/AffinePoints/Homomorphisms.lean) |
 | RigidGeometry | 1 | [TeichmullerRing/Residue](Residue.lean) → [DworkTrace/Main](../../RigidGeometry/DworkTrace/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

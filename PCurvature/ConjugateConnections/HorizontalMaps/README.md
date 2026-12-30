@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [PCurvature/Conju
 
 [HorizontalMaps/Main](Main.lean) → [ConjugateConnections/ConjugateMonodromy](../ConjugateMonodromy.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L53) at line 53
+## Statement of `exists_global`
 
-~~~lean
-theorem NearlyEquivalent.isomonodromic (h : NearlyEquivalent q A q' A') (hq : q ≠ 0) (hq' : q' ≠ 0) : Isomonodromic q A q' A' := by
-~~~
+In this directory, [HorizontalMaps.Gluing](Gluing.lean#L70) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L10) at line 10
+- $\lbrace \Omega : \mathsf{Set} \thinspace \mathbb{C} \rbrace$
 
-~~~lean
-def Isomonodromic (q : ℂ[X]) (A : Matrix μ μ ℂ[X]) (q' : ℂ[X]) (A' : Matrix μ μ ℂ[X]) : Prop :=
-~~~
+- $( h \Omega : \mathsf{IsOpen} \thinspace \Omega )$
+
+- $( h : \forall a \in \Omega , \mathsf{Nearly} \thinspace N \thinspace L \thinspace B \thinspace \Delta \thinspace P \thinspace a )$
+
+- $( \mathsf{ha} : a \in \Omega )$
+
+The conclusion is
+
+$$
+\exists S : \iota \to \mathbb{C} \to V , ( \forall n , \forall z \in \Omega , \mathsf{HasDerivAt} \thinspace ( S \thinspace n ) \thinspace ( B \thinspace z \thinspace ( S \thinspace n \thinspace z ) ) \thinspace z ) \land \mathsf{Near} \thinspace N \thinspace L \thinspace \Delta \thinspace a \thinspace P \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_global
+    {Ω : Set ℂ}
+    (hΩ : IsOpen Ω)
+    (h : ∀ a ∈ Ω, Nearly N L B Δ P a)
+    (ha : a ∈ Ω) :
+    ∃ S : ι → ℂ → V, (∀ n, ∀ z ∈ Ω, HasDerivAt (S n) (B z (S n z)) z) ∧ Near N L Δ a P S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmallWronskian"]
+    m1["Gluing"]
+    m2["Differential<br/>Equations.Main"]
+    m3["HorizontalMaps.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[HorizontalMaps.SmallWronskian](SmallWronskian.lean) · [HorizontalMaps.Gluing](Gluing.lean) · [DifferentialEquations.Main](../../DifferentialEquations/Main.lean) · [HorizontalMaps.Main](Main.lean)
 
 ## Files here
 
@@ -57,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ConjugateMonodromy.lean | 1 | [HorizontalMaps/Main](Main.lean) → [ConjugateConnections/ConjugateMonodromy](../ConjugateMonodromy.lean) |
 | RationalMaps | 1 | [HorizontalMaps/Defs](Defs.lean) → [RationalMaps/Main](../RationalMaps/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

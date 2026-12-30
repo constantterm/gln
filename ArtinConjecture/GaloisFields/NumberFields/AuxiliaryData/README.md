@@ -16,17 +16,47 @@ One exit from this directory is [BaseFieldProperties](BaseFieldProperties.lean),
 
 [AuxiliaryData/BaseFieldProperties](BaseFieldProperties.lean) → [Assembly/Part03](../../../SolubleLayers/LinearMethod/Assembly/Part03.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BaseFieldProperties.lean](BaseFieldProperties.lean#L92) at line 92
+## Statement of `sqrt_solv`
 
-~~~lean
-theorem totallyComplexNotCMClaims_holds : TotallyComplexNotCMClaims := fun d1 =>
-~~~
+In this directory, [AuxiliaryData.DerivedSeries](DerivedSeries.lean#L113) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [QuadraticFieldsProperties.lean](QuadraticFieldsProperties.lean#L20) at line 20
+- $( a : \mathbb{Q} )$
 
-~~~lean
-theorem splitUnramifiedFieldClaims_holds : ArtinGalois.BNodes2.SplitUnramifiedFieldClaims := by
-~~~
+The conclusion is
+
+$$
+\exists n , \mathsf{derivedSeries} \thinspace \mathsf{AbsGaloisRat} \thinspace n \le \mathsf{Gal} \thinspace ( \mathsf{sqrtF} \thinspace a )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sqrt_solv
+    (a : ℚ) :
+    ∃ n, derivedSeries AbsGaloisRat n ≤ Gal (sqrtF a)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmallerField"]
+    m1["DerivedSeries"]
+    m2["SolubleLayers"]
+    m3["Part02"]
+    m4["CMField"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[GlobalData.SmallerField](../../Statements/GlobalData/SmallerField.lean) · [AuxiliaryData.DerivedSeries](DerivedSeries.lean) · [AuxiliaryData.SolubleLayers](SolubleLayers.lean) · [Assembly.Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) · [AuxiliaryData.CMField](CMField.lean)
 
 ## Files here
 
@@ -77,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LargeField | 4 | [AuxiliaryData/ResidueExtensionProperties](ResidueExtensionProperties.lean) → [LargeField/EvenDegree](../LargeField/EvenDegree.lean) |
 | Assembly | 3 | [AuxiliaryData/BaseFieldProperties](BaseFieldProperties.lean) → [PartnerRepresentation/Properties](../../Assembly/PartnerRepresentation/Properties.lean) |
 | ClassFieldTheory | 3 | [AuxiliaryData/BaseFieldProperties](BaseFieldProperties.lean) → [PadicHomomorphisms/IndexTwoExtension](../../ClassFieldTheory/PadicHomomorphisms/IndexTwoExtension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

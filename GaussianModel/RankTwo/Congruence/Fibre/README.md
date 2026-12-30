@@ -16,17 +16,45 @@ One exit from this directory is [FarSubsystems](FarSubsystems.lean), imported by
 
 [Fibre/FarSubsystems](FarSubsystems.lean) → [Congruence/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FarSubsystems.lean](FarSubsystems.lean#L15) at line 15
+## Statement of `cube_mono`
 
-~~~lean
-theorem typical_hasPairs (same : ∀ p, Θ.primes.div p = W.primes.div p) (moves : Y.Faithful) :
-~~~
+In this directory, [Fibre.LayerMultiplicity](LayerMultiplicity.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L177) at line 177
+- $( l : \forall t , 0 \le t \to h \thinspace t \le h^{\prime} \thinspace t )$
 
-~~~lean
-theorem HasLeads.hasPairs {𝓢 : Component.Surface Φ.K Φ.Pt} {𝓕 : Heights.Complete.Frames 𝓢} (h : HasLeads S Y 𝓕) (f : Lattices.Form) : HasPairs S Y 𝓕 f := by
-~~~
+The conclusion is
+
+$$
+\mathsf{cube} \thinspace k \thinspace h \le \mathsf{cube} \thinspace k \thinspace h^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cube_mono
+    (l : ∀ t, 0 ≤ t → h t ≤ h' t) :
+    cube k h ≤ cube k h'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Sums"]
+    m1["LayerMultiplicity"]
+    m2["Minimiser"]
+    m3["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Counting.Sums](../Counting/Sums.lean) · [Fibre.LayerMultiplicity](LayerMultiplicity.lean) · [SampledSystems.Minimiser](../../Foundations/SampledSystems/Minimiser.lean) · [GaussFibre.Defs](GaussFibre/Defs.lean)
 
 ## Subdirectories
 
@@ -70,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Fibre/FarSubsystems](FarSubsystems.lean) → [Congruence/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

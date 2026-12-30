@@ -16,11 +16,46 @@ One exit from this directory is [Existence](Existence.lean), imported by [Absolu
 
 [BranchedTower/Existence](Existence.lean) → [WeakMarkings/Main](../../Main.lean) → … 3 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L50) at line 50
+## Statement of `stepsExist_holds₂_atEveryPrime`
 
-~~~lean
-theorem towerHasBranchPoint_holds₄_atEveryPrime : L1.TowerHasBranchPointAtEveryPrime p := W82.picardReductionImplication_holds₅_atEveryPrime p (branchPoint_in_holds_atEveryPrime p) (visibleClassFromTowe…
-~~~
+In this directory, [BranchedTower.Existence](Existence.lean#L21) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `StepsExistAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathsf{L0} . \mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem stepsExist_holds₂_atEveryPrime :
+    L0.StepsExistAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>WeakMarkings.CrossedProducts.BranchedTower.Existence"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Weak<br/>Markings.CrossedProducts.BranchedTower.Existence"]
+    m2["Hypotheses"]
+    m3["Corollaries"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[BranchedTower.Existence](../../../../../AbsoluteGrothendieckConjecture/WeakMarkings/CrossedProducts/BranchedTower/Existence.lean) · [BranchedTower.Existence](Existence.lean) · [TowerBranchPoint.Hypotheses](../../../TowerBranchPoint/Hypotheses.lean) · [BranchPoint.Corollaries](../Towers/BranchPoint/Corollaries.lean) · [WeakMarkings.Main](../../Main.lean)
 
 ## Files here
 
@@ -47,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [BranchedTower/Existence](Existence.lean) → [WeakMarkings/Main](../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

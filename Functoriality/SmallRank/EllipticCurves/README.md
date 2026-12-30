@@ -16,17 +16,49 @@ One exit from this directory is [Conductor/LevelEqualsConductor](Conductor/Level
 
 [Conductor/LevelEqualsConductor](Conductor/LevelEqualsConductor.lean) → [GrandRiemannHypothesis/Main](../../../Results/Clauses/LFunctions/GrandRiemannHypothesis/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Conductor/LevelEqualsConductor.lean](Conductor/LevelEqualsConductor.lean#L9) at line 9
+## Statement of `roots_ex`
 
-~~~lean
-theorem mainLevelB : EllipticConductorLevel.Main := EllipticConductor.main_of_newVector newV
-~~~
+In this subtree, [HasseWeil.ReductionType](HasseWeil/ReductionType.lean#L331) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Conductor/StatementComparison.lean](Conductor/StatementComparison.lean#L1801) at line 1801
+- $( x \thinspace r : \mathbb{C} )$
 
-~~~lean
-theorem san : ConductorUnique := sanCond
-~~~
+The conclusion is
+
+$$
+\exists \alpha \thinspace \beta : \mathbb{C} , \alpha + \beta = x \land \alpha \cdot \beta = r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma roots_ex
+    (x r : ℂ) :
+    ∃ α β : ℂ, α + β = x ∧ α * β = r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GoodModelTransport"]
+    m1["ReductionType"]
+    m2["LucasSequences"]
+    m3["TorsionFields"]
+    m4["Main"]
+    m5["StatementComparison"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TotallyRealModularity.GoodModelTransport](TotallyRealModularity/GoodModelTransport.lean) · [HasseWeil.ReductionType](HasseWeil/ReductionType.lean) · [LocalGlobalCompatibility.LucasSequences](LocalGlobalCompatibility/LucasSequences.lean) · [TateModule.TorsionFields](TateModule/TorsionFields.lean) · [HasseWeil.Main](HasseWeil/Main.lean) · [Conductor.StatementComparison](Conductor/StatementComparison.lean)
 
 ## Subdirectories
 
@@ -71,5 +103,3 @@ theorem san : ConductorUnique := sanCond
 | AutomorphicForms | 38 | [TotallyRealModularity/AuxiliaryFields](TotallyRealModularity/AuxiliaryFields.lean) → [PrimeRankBaseChange/SingleMember](../AutomorphicForms/PrimeRankBaseChange/SingleMember.lean) |
 | ArtinConjecture | 32 | [ComplexMultiplication/UnitaryHalfTwist](ComplexMultiplication/UnitaryHalfTwist.lean) → [SeparatingHeckeElement/LimitUniqueness](../../../ArtinConjecture/GaloisFields/Families/SeparatingHeckeElement/LimitUniqueness.lean) |
 | Results | 23 | [Conductor/LevelEqualsConductor](Conductor/LevelEqualsConductor.lean) → [Artin/Main](../../../Results/Clauses/GaloisRepresentations/Artin/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

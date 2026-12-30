@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [TensorProducts/A
 
 [Niceness/Main](Main.lean) → [Assembly/Blocks](../Assembly/Blocks.lean) → … 12 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L20) at line 20
+## Statement of `complexTensorParameter_assoc`
 
-~~~lean
-theorem tensorDatumIsNice_holds : TensorDatumIsNice := by
-~~~
+In this directory, [Niceness.ArchimedeanFactors](ArchimedeanFactors.lean#L112) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OrderedBlockData.lean](OrderedBlockData.lean#L28) at line 28
+$$
+( \varphi \thinspace \psi \thinspace \chi : \mathbf{N1}_{4} )
+$$
 
-~~~lean
-theorem blkEx : BlkEx := by
-~~~
+Here $\mathbf{N1}$ denotes `ComplexParameter`.
+
+The conclusion is
+
+$$
+\mathsf{tenC} \thinspace ( \mathsf{tenC} \thinspace \varphi \thinspace \psi ) \thinspace \chi = \mathsf{tenC} \thinspace \varphi \thinspace ( \mathsf{tenC} \thinspace \psi \thinspace \chi )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem complexTensorParameter_assoc
+    (φ ψ χ : ComplexParameter₄) :
+    tenC (tenC φ ψ) χ = tenC φ (tenC ψ χ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ParameterExistence"]
+    m1["ArchimedeanFactors"]
+    m2["ContinuousCharacters"]
+    m3["RegularParameters"]
+    m4["TensorDatum"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AutomorphicRepresentations.ParameterExistence](../../Statements/Statements/AutomorphicRepresentations/ParameterExistence.lean) · [Niceness.ArchimedeanFactors](ArchimedeanFactors.lean) · [ArchimedeanParameters.ContinuousCharacters](../../Statements/ArchimedeanParameters/ContinuousCharacters.lean) · [LocalGlobal.RegularParameters](../../Statements/Assembly/LocalGlobal/RegularParameters.lean) · [Niceness.TensorDatum](TensorDatum.lean)
 
 ## Files here
 
@@ -56,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 2 | [Niceness/Main](Main.lean) → [Assembly/Blocks](../Assembly/Blocks.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

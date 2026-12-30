@@ -16,17 +16,56 @@ One exit from this directory is [GoodBoxes](GoodBoxes.lean), imported by [EveryF
 
 [TameConstantTerm/GoodBoxes](GoodBoxes.lean) → [Operators/Cycle](../Cycle.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [GoodBoxes.lean](GoodBoxes.lean#L102) at line 102
+## Statement of `mem_co`
 
-~~~lean
-theorem big_move {O} (t : IsTest O Y) : ∀ᶠ n in big p, ∀ w ∈ lt K a b n, move (wild p K)ᶜ (1, Op.rad w) '' Y = Y := by
-~~~
+In this directory, [TameConstantTerm.ThetaIntegral](ThetaIntegral.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RationalPoints.lean](RationalPoints.lean#L102) at line 102
+- $\lbrace k : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem good_term [Fintype L] [Nontrivial L] (e : Module.Basis L k (SquareMatrix₁₃ a K × SquareMatrix₁₃ b K)) (g : ∀ U ∈ inner k e, Good 𝔠 {U} φ) {H}
-~~~
+- $[ \mathsf{Field} \thinspace k ]$
+
+- $\lbrace Z : \mathsf{Set} \thinspace J \rbrace$
+
+- $\lbrace w : J \to k \rbrace$
+
+The conclusion is
+
+$$
+w \in \mathsf{co} \thinspace k \thinspace Z \leftrightarrow \forall j \in Z , w \thinspace j = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_co
+    {k : Type}
+    [Field k]
+    {Z : Set J}
+    {w : J → k} :
+    w ∈ co k Z ↔ ∀ j ∈ Z, w j = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClassicalVector"]
+    m1["ThetaIntegral"]
+    m2["CubeLemmas"]
+    m3["ApartmentValue"]
+    m4["Coordinates"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[TameConstantTerm.ClassicalVector](ClassicalVector.lean) · [TameConstantTerm.ThetaIntegral](ThetaIntegral.lean) · [Operators.CubeLemmas](../CubeLemmas.lean) · [TameConstantTerm.ApartmentValue](ApartmentValue.lean) · [TameConstantTerm.Coordinates](Coordinates.lean)
 
 ## Files here
 
@@ -72,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConstantTermRatio | 1 | [TameConstantTerm/BlockTriangular](BlockTriangular.lean) → [ConstantTermRatio/TermRules](../ConstantTermRatio/TermRules.lean) |
 | Cycle.lean | 1 | [TameConstantTerm/GoodBoxes](GoodBoxes.lean) → [Operators/Cycle](../Cycle.lean) |
 | EulerCycles | 1 | [TameConstantTerm/CocycleInBasis](CocycleInBasis.lean) → [GaussianSeries/SymbolVanishing](../EulerCycles/GaussianSeries/SymbolVanishing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

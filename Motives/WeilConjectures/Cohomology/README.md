@@ -16,17 +16,47 @@ One exit from this directory is [WeilNumbers](WeilNumbers.lean), imported by [Et
 
 [Cohomology/WeilNumbers](WeilNumbers.lean) → [DelignePurity/ZetaRiemannHypothesis](../../../Reciprocity/AllWeights/EtaleCohomology/DelignePurity/ZetaRiemannHypothesis.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [WeilNumbers.lean](WeilNumbers.lean#L38) at line 38
+## Statement of `exists_eq_of_le`
 
-~~~lean
-theorem numbers {X : Over (Spec (.of F))} [SmoothOfRelativeDimension d X.hom]
-~~~
+In this directory, [Cohomology.Triangle](Triangle.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Axioms.lean](Axioms.lean#L96) at line 96
+- $( \mathsf{le} : a \le \mathsf{of} \thinspace M )$
 
-~~~lean
-theorem map_lagrange (c : R →+* A) :
-~~~
+The conclusion is
+
+$$
+\exists M^{\prime} , a = \mathsf{of} \thinspace M^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eq_of_le
+    (le : a ≤ of M) :
+    ∃ M', a = of M'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Triangle"]
+    m1["Axioms"]
+    m2["Multiplicity"]
+    m3["Jouanolou"]
+    m4["WeilNumbers"]
+    m0 --> m1
+    m0 --> m2
+    m1 --> m3
+    m2 --> m4
+```
+
+[Cohomology.Triangle](Triangle.lean) · [Cohomology.Axioms](Axioms.lean) · [Cohomology.Multiplicity](Multiplicity.lean) · [Geometry.Jouanolou](../Geometry/Jouanolou.lean) · [Cohomology.WeilNumbers](WeilNumbers.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Dwork | 2 | [Cohomology/Axioms](Axioms.lean) → [Dwork/Complex](../Dwork/Complex.lean) |
 | Geometry | 1 | [Cohomology/Axioms](Axioms.lean) → [Geometry/Jouanolou](../Geometry/Jouanolou.lean) |
 | Reciprocity | 1 | [Cohomology/WeilNumbers](WeilNumbers.lean) → [DelignePurity/ZetaRiemannHypothesis](../../../Reciprocity/AllWeights/EtaleCohomology/DelignePurity/ZetaRiemannHypothesis.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

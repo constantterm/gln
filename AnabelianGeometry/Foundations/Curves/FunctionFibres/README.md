@@ -16,17 +16,50 @@ One exit from this directory is [Divisors](Divisors.lean), imported by [Valuatio
 
 [FunctionFibres/Divisors](Divisors.lean) → [ResidueDiscs/InertiaCongruence](../../Valuations/ResidueDiscs/InertiaCongruence.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Divisors.lean](Divisors.lean#L73) at line 73
+## Statement of `valuation_const_le_one`
 
-~~~lean
-theorem divisorPushforward_injective {k L k' L' : Type} [Field k] [Field L] [Algebra k L] [Field k'] [Field L']
-~~~
+In this directory, [FunctionFibres.DoubleZero](DoubleZero.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L12) at line 12
+- $( V : \mathsf{HPlace} \thinspace k \thinspace L )$
 
-~~~lean
-theorem fibAll_of (l : ℕ) (k L k' L' : Type) [Field k] [Field L] [Algebra k L] [Field k']
-~~~
+- $( c : k )$
+
+The conclusion is
+
+$$
+V . 1 . \mathsf{valuation} \thinspace ( \mathsf{algebraMap} \thinspace k \thinspace L \thinspace c ) \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_const_le_one
+    (V : HPlace k L)
+    (c : k) :
+    V.1.valuation (algebraMap k L c) ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ManyReducedFibres"]
+    m1["DoubleZero"]
+    m2["Main02"]
+    m3["LaurentExpansion"]
+    m4["GenericallyReduced"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FunctionFibres.ManyReducedFibres](ManyReducedFibres.lean) · [FunctionFibres.DoubleZero](DoubleZero.lean) · [RiemannRoch.Main02](../Curves/RiemannRoch/Main02.lean) · [Residues.LaurentExpansion](../Curves/Residues/LaurentExpansion.lean) · [FunctionFibres.GenericallyReduced](GenericallyReduced.lean)
 
 ## Files here
 
@@ -66,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FieldMap | 1 | [FunctionFibres/Divisors](Divisors.lean) → [FieldMap/AddOneNonconstant](../FieldMap/AddOneNonconstant.lean) |
 | KummerGenus | 1 | [FunctionFibres/Divisors](Divisors.lean) → [KummerGenus/PicardDivisibleFunctions](../KummerGenus/PicardDivisibleFunctions.lean) |
 | MovingDivisor | 1 | [FunctionFibres/Divisors](Divisors.lean) → [MovingDivisor/FiniteNonunitPlaces](../MovingDivisor/FiniteNonunitPlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

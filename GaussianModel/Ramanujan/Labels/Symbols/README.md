@@ -16,17 +16,49 @@ One exit from this directory is [Existence](Existence.lean), imported by [Ramanu
 
 [Symbols/Existence](Existence.lean) → [Labels/Main](../Main.lean) → … 5 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L76) at line 76
+## Statement of `regular`
 
-~~~lean
-theorem Tower.stateLabel (k : Type) [Field k] [Algebra (ZMod p) k] [Algebra.IsAlgebraic (ZMod p) k] : Nonempty (StateLabel (F.upow (hyperfilter ℕ)) k Γ μ) := by
-~~~
+In this directory, [Symbols.Limit](Limit.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Limit.lean](Limit.lean#L171) at line 171
+- $( x : W . R )$
 
-~~~lean
-theorem e_smul (γ : Γ) (m : MeasurableSet C) : W.lim (W.e (γ • C)) * W.ρ γ = W.ρ γ * W.lim (W.e C) := by
-~~~
+The conclusion is
+
+$$
+\exists y , x \cdot y \cdot x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem regular
+    (x : W.R) :
+    ∃ y, x * y * x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OneStage"]
+    m1["Symbols.Limit"]
+    m2["OperatorField"]
+    m3["UltralimitMaps"]
+    m4["Existence"]
+    m5["ConstantLabels.Limit"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Symbols.OneStage](OneStage.lean) · [Symbols.Limit](Limit.lean) · [OperatorCorrespondence.OperatorField](../../../Foundations/Laurent/OperatorCorrespondence/OperatorField.lean) · [RichFields.UltralimitMaps](../../../MaassForms/RichFields/UltralimitMaps.lean) · [Symbols.Existence](Existence.lean) · [ConstantLabels.Limit](../../../SteinbergForms/ConstantLabels/Limit.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | States | 2 | [Symbols/GeneralPosition](GeneralPosition.lean) → [States/RescaledCopies](../States/RescaledCopies.lean) |
 | Main.lean | 1 | [Symbols/Existence](Existence.lean) → [Labels/Main](../Main.lean) |
 | SteinbergForms | 1 | [Symbols/Limit](Limit.lean) → [ConstantLabels/Limit](../../../SteinbergForms/ConstantLabels/Limit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

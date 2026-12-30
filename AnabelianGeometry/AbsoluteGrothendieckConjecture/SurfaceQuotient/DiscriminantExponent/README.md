@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [DiscriminantExponent/Main](Main.lean) → [SurfaceQuotient/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `evalAtFamily_apply`
 
-~~~lean
-theorem discriminantExponent_holds : Exp_Cut p := by
-~~~
+In this directory, [DiscriminantExponent.Adjugate](Adjugate.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LastLayer.lean](LastLayer.lean#L18) at line 18
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem exists_independent_of_lastLayer (p : ℕ) [Fact p.Prime] [IsDomain S] {W : Subgroup G} {θ : G →* (S ≃+* S)} {κ : W →* Sˣ}
-~~~
+- $( y : \mathsf{Fin} \thinspace n \to J )$
+
+- $( l : J \to S )$
+
+- $( j : \mathsf{Fin} \thinspace n )$
+
+The conclusion is
+
+$$
+\mathsf{evalAtFamily} \thinspace y \thinspace l \thinspace j = l \thinspace ( y \thinspace j )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem evalAtFamily_apply
+    {n : ℕ}
+    (y : Fin n → J)
+    (l : J → S)
+    (j : Fin n) :
+    evalAtFamily y l j = l (y j)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SemilinearForms"]
+    m1["Adjugate"]
+    m2["Determinant<br/>BoundNoetherian"]
+    m3["Action"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[DiscriminantExponent.SemilinearForms](SemilinearForms.lean) · [DiscriminantExponent.Adjugate](Adjugate.lean) · [DiscriminantExponent.DeterminantBoundNoetherian](DeterminantBoundNoetherian.lean) · [DiscriminantExponent.Action](Action.lean)
 
 ## Files here
 
@@ -59,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [DiscriminantExponent/Main](Main.lean) → [SurfaceQuotient/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

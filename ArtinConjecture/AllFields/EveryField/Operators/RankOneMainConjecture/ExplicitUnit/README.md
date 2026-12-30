@@ -16,17 +16,47 @@ One exit from this directory is [FormulaExistence](FormulaExistence.lean), impor
 
 [ExplicitUnit/FormulaExistence](FormulaExistence.lean) → [Companions/RankOneExactFormula](../../../Companions/RankOneExactFormula.lean) → … 8 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [FormulaExistence.lean](FormulaExistence.lean#L31) at line 31
+## Statement of `flat_of`
 
-~~~lean
-theorem nonempty_formula [Algebra (Z2 p) O] (z2 : ∀ z : Z2 p, Ints.e (algebraMap _ O z) = ((z : PadicAlgCl p) : ℂ_[p]))
-~~~
+In this directory, [ExplicitUnit.LocalFactors](LocalFactors.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwistRetraction.lean](TwistRetraction.lean#L129) at line 129
+- $( g )$
 
-~~~lean
-theorem retr_xi {χ : F.G →* Rˣ} (s : Small T (.ofChar χ)) (good : Det.Good t (j.comp (CharacterCase.CharacterBoundary.unr u.K)) (1 : MatRep F.G Unit R) c) (r : Retr 𝒯 X T) {Φ}
-~~~
+The conclusion is
+
+$$
+\mathsf{flat} \thinspace R \thinspace G \thinspace ( \mathsf{of} \thinspace R \thinspace g ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem flat_of
+    (g) :
+    flat R G (of R g) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TwistRetraction"]
+    m1["LocalFactors"]
+    m2["BoundaryVariable"]
+    m3["Defs"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ExplicitUnit.TwistRetraction](TwistRetraction.lean) · [ExplicitUnit.LocalFactors](LocalFactors.lean) · [ExplicitUnit.BoundaryVariable](BoundaryVariable.lean) · [ExplicitUnit.Defs](Defs.lean) · [ExplicitUnit.Main](Main.lean)
 
 ## Files here
 
@@ -67,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Companions | 2 | [ExplicitUnit/FormulaExistence](FormulaExistence.lean) → [Companions/RankOneExactFormula](../../../Companions/RankOneExactFormula.lean) |
 | Interpolation.lean | 1 | [ExplicitUnit/Interpolation](Interpolation.lean) → [RankOneMainConjecture/Interpolation](../Interpolation.lean) |
 | XiValues | 1 | [ExplicitUnit/Defs](Defs.lean) → [XiValues/LocalHalves](../XiValues/LocalHalves.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Rows](Rows.lean), imported by [Transport/Module
 
 [Roof/Rows](Rows.lean) → [Modules/AmpleDegreeAxes](../../MainTheorem/Transport/Modules/AmpleDegreeAxes.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Rows.lean](Rows.lean#L93) at line 93
+## Statement of `ofReal_len`
 
-~~~lean
-theorem exists_row_twist (X : 𝔸.Large R) (a g j) : ∃ e : (Row 𝔸 R a j).obj ((𝔸.twist R g).obj X) ≅ (Row 𝔸 R (a + g) j).obj X,
-~~~
+In this directory, [Roof.Rows](Rows.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Free.lean](Free.lean#L42) at line 42
+- $( X : \mathsf{Spaces} \thinspace R )$
 
-~~~lean
-theorem good_free (h : ∀ n : ℕ, 𝔸.Good (selfMod 𝒜) (b - g + n • 𝔸.h)) : 𝔸.Good (free 𝒜 V g) b := by
-~~~
+Here $\mathbf{N1}$ denotes `serreQuotientLength`.
+
+The conclusion is
+
+$$
+. \mathsf{ofReal} \thinspace ( \mathsf{len} \thinspace X ) = \mathbf{N1} \thinspace X . \mathsf{obj}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ofReal_len
+    (X : Spaces R) :
+    .ofReal (len X) = serreQuotientLength X.obj
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Rows"]
+    m2["Truncation"]
+    m3["AmpleDegreeAxes"]
+    m4["ImageModuloNull"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[QuantitativeTransport.Defs](../Defs.lean) · [Roof.Rows](Rows.lean) · [Roof.Truncation](Truncation.lean) · [Modules.AmpleDegreeAxes](../../MainTheorem/Transport/Modules/AmpleDegreeAxes.lean) · [Spans.ImageModuloNull](../../MainTheorem/Products/Spans/ImageModuloNull.lean)
 
 ## Subdirectories
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MainTheorem | 7 | [Roof/Rows](Rows.lean) → [Modules/AmpleDegreeAxes](../../MainTheorem/Transport/Modules/AmpleDegreeAxes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [FourierExpansion](FourierExpansion.lean), impor
 
 [Bicone/FourierExpansion](FourierExpansion.lean) → [Torus/BiconeFourierCoefficients](../../Torus/BiconeFourierCoefficients.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FourierExpansion.lean](FourierExpansion.lean#L58) at line 58
+## Statement of `siegelChart_zero`
 
-~~~lean
-theorem biconeFourierExpansionOf_holds : BiconeFourierExpansionOf := by
-~~~
+In this directory, [Bicone.ChartImmersion](ChartImmersion.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BihomogeneousComponents.lean](BihomogeneousComponents.lean#L43) at line 43
+- $( \tau : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace g ) \thinspace ( \mathsf{Fin} \thinspace g ) \thinspace \mathbb{C} )$
 
-~~~lean
-theorem biconeComponentsVanish_holds (g M : ℕ) : BiconeComponentsVanish g M := by
-~~~
+The conclusion is
+
+$$
+\mathsf{siegelChart} \thinspace \tau \thinspace 0 = \tau
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem siegelChart_zero
+    (τ : Matrix (Fin g) (Fin g) ℂ) :
+    siegelChart τ 0 = τ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmoothPoint"]
+    m1["ChartImmersion"]
+    m2["Main"]
+    m3["ThetaPresentations"]
+    m4["BiconePoint"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Presentations.SmoothPoint](../../FaltingsThetaComparison/Presentations/SmoothPoint.lean) · [Bicone.ChartImmersion](ChartImmersion.lean) · [Presentations.Main](../../FaltingsThetaComparison/Presentations/Main.lean) · [Torus.ThetaPresentations](../../Torus/ThetaPresentations.lean) · [GraphPresentation.BiconePoint](../GraphPresentation/BiconePoint.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FaltingsThetaComparison | 12 | [Bicone/BihomogeneousComponents](BihomogeneousComponents.lean) → [Presentations/Main](../../FaltingsThetaComparison/Presentations/Main.lean) |
 | Torus | 1 | [Bicone/FourierExpansion](FourierExpansion.lean) → [Torus/BiconeFourierCoefficients](../../Torus/BiconeFourierCoefficients.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

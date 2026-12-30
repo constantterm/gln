@@ -16,17 +16,47 @@ One exit from this directory is [TotalSpace](TotalSpace.lean), imported by [Wild
 
 [UltralimitComparison/TotalSpace](TotalSpace.lean) → [Square/ThetaHalves](../../FarBound/Wild/Square/ThetaHalves.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TotalSpace.lean](TotalSpace.lean#L42) at line 42
+## Statement of `mem_fam`
 
-~~~lean
-theorem true_holds (E : Source.Has.Embedding (W := T.source) (𝓖 := c.𝓖) (T.source.has (some true)) c.M (c.Θ.γ 0)) : ∀ᶠ A in T.counted.models,
-~~~
+In this directory, [UltralimitComparison.LosTheorem](LosTheorem.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ThetaPolytopes.lean](ThetaPolytopes.lean#L68) at line 68
+- $\lbrace x \rbrace$
 
-~~~lean
-theorem eventually_inside [Fintype ι] {H : W.Fibres 𝓖 ι} {o : ι} (same : h.hom = .ofFEmb (H.emb o)) (apart : ∀ ψ φ, H.hom.exp φ = h.exp ψ → ψ = 0) (C : H.base.Small) :
-~~~
+The conclusion is
+
+$$
+x \in \mathsf{fam} \thinspace X \leftrightarrow \forall q , x \thinspace q \in X \thinspace q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_fam
+    {x} :
+    x ∈ fam X ↔ ∀ q, x q ∈ X q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Field"]
+    m1["LosTheorem"]
+    m2["LimitModuloNegligible"]
+    m3["TilingVector"]
+    m4["FlandersDefects"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Rank.Field](../../../../QuaternionForms/Length/Rank/Field.lean) · [UltralimitComparison.LosTheorem](LosTheorem.lean) · [UltralimitComparison.LimitModuloNegligible](LimitModuloNegligible.lean) · [UltralimitComparison.TilingVector](TilingVector.lean) · [TestProducts.FlandersDefects](../../FarBound/Wild/Square/TestProducts/FlandersDefects.lean)
 
 ## Files here
 
@@ -94,5 +124,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Covers | 1 | [UltralimitComparison/LimitModuloNegligible](LimitModuloNegligible.lean) → [Covers/LatticeEmbedding](../Covers/LatticeEmbedding.lean) |
 | Diagonal | 1 | [UltralimitComparison/SmallSystemsOnRays](SmallSystemsOnRays.lean) → [ShtukaModels/QuotientBoxes](../../Diagonal/ShtukaModels/QuotientBoxes.lean) |
 | DoubleAveraging | 1 | [UltralimitComparison/SmallSystemsOnRays](SmallSystemsOnRays.lean) → [Stencil/Folner](../DoubleAveraging/Stencil/Folner.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

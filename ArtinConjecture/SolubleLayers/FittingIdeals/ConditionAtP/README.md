@@ -16,17 +16,51 @@ One exit from this directory is [Injectivity](Injectivity.lean), imported by [So
 
 [ConditionAtP/Injectivity](Injectivity.lean) → [FittingIdeals/ConditionAtP](../ConditionAtP.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Injectivity.lean](Injectivity.lean#L23) at line 23
+## Statement of `fixed_smul`
 
-~~~lean
-theorem Fn.Frame.injective {C ι : Type} [CommRing C] [Fintype ι] {V M : Fn C} {𝔫 : Ideal C} (Φ : V.Frame 𝔫 ι)
-~~~
+In this directory, [ConditionAtP.FixedVectors](FixedVectors.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LimitProperties.lean](LimitProperties.lean#L13) at line 13
+- $\lbrace w : W \rbrace$
 
-~~~lean
-theorem exists_trivialOn {V : Fn A} {ι : Type} [Fintype ι] (Φ : V.Frame 𝔫 ι) (AV : Act D.K.toSubgroup V) (n : ℕ)
-~~~
+- $( \mathsf{hw} : \forall n \in N , \rho \thinspace n \thinspace w = w )$
+
+- $( g : \Gamma )$
+
+The conclusion is
+
+$$
+\forall n \in N , \rho \thinspace n \thinspace ( \rho \thinspace g \thinspace w ) = \rho \thinspace g \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fixed_smul
+    {w : W}
+    (hw : ∀ n ∈ N, ρ n w = w)
+    (g : Γ) :
+    ∀ n ∈ N, ρ n (ρ g w) = ρ g w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FixedVectors"]
+    m1["Retraction"]
+    m2["Nakayama"]
+    m3["Basic"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[ConditionAtP.FixedVectors](FixedVectors.lean) · [ConditionAtP.Retraction](Retraction.lean) · [CechComplexes.Nakayama](../CechComplexes/Nakayama.lean) · [Bounds.Basic](../Bounds/Basic.lean)
 
 ## Files here
 
@@ -71,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CechComplexes | 1 | [ConditionAtP/FixedVectors](FixedVectors.lean) → [CechComplexes/Nakayama](../CechComplexes/Nakayama.lean) |
 | LargeModuli | 1 | [ConditionAtP/FixedVectors](FixedVectors.lean) → [LargeModuli/InflationRestriction](../LargeModuli/InflationRestriction.lean) |
 | Layers | 1 | [ConditionAtP/FixedVectors](FixedVectors.lean) → [Layers/SumChart](../Layers/SumChart.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

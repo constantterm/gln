@@ -16,17 +16,52 @@ One exit from this directory is [NarrowClassRepresentatives](NarrowClassRepresen
 
 [HilbertModularity/NarrowClassRepresentatives](NarrowClassRepresentatives.lean) → [PrimeExponent/RealCyclicChains](../../ClassFieldTheory/PrimeExponent/RealCyclicChains.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NarrowClassRepresentatives.lean](NarrowClassRepresentatives.lean#L13) at line 13
+## Statement of `isDomain_mvPowerSeries₂`
 
-~~~lean
-def IsNarrowClassRepresentatives (W : Subgroup (HE.GK ℚ)) [NumberField (Fx W)] (𝒜 : Finset (Ideal (𝓞 (Fx W)))) : Prop :=
-~~~
+In a related module on the import path, [ModularFunctions.QuasimodularAlgebraicity](../ModularFunctions/QuasimodularAlgebraicity.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PeriodicTwist.lean](PeriodicTwist.lean#L16) at line 16
+- $( \sigma \thinspace K : \mathsf{Type} )$
 
-~~~lean
-def PeriodicTwistModular : Prop := ∀ (F : Type) [Field F] [NumberField F], IsTotallyReal F → 2 ≤ Module.finrank ℚ F →
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+The conclusion is
+
+$$
+\mathsf{IsDomain} \thinspace ( \mathsf{MvPowerSeries} \thinspace \sigma \thinspace K )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isDomain_mvPowerSeries₂
+    (σ K : Type)
+    [Field K] :
+    IsDomain (MvPowerSeries σ K)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PoissonSummation"]
+    m1["QuasimodularAlgebraicity"]
+    m2["PeriodicTwist"]
+    m3["NarrowClass<br/>Representatives"]
+    m4["PrimesAndOrbits"]
+    m5["Basic"]
+    m0 --> m1
+    m0 --> m2
+    m3 --> m2
+    m4 --> m2
+    m2 --> m5
+```
+
+[ModularFunctions.PoissonSummation](../ModularFunctions/PoissonSummation.lean) · [ModularFunctions.QuasimodularAlgebraicity](../ModularFunctions/QuasimodularAlgebraicity.lean) · [HilbertModularity.PeriodicTwist](PeriodicTwist.lean) · [HilbertModularity.NarrowClassRepresentatives](NarrowClassRepresentatives.lean) · [UnramifiedCharacters.PrimesAndOrbits](../../NumberFields/UnramifiedCharacters/PrimesAndOrbits.lean) · [RealQuadraticModularity.Basic](../../Statements/RealQuadraticModularity/Basic.lean)
 
 ## Files here
 
@@ -55,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ClassFieldTheory | 1 | [HilbertModularity/NarrowClassRepresentatives](NarrowClassRepresentatives.lean) → [PrimeExponent/RealCyclicChains](../../ClassFieldTheory/PrimeExponent/RealCyclicChains.lean) |
 | Statements | 1 | [HilbertModularity/PeriodicTwist](PeriodicTwist.lean) → [RealQuadraticModularity/Basic](../../Statements/RealQuadraticModularity/Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

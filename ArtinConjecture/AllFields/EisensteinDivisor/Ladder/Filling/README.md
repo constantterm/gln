@@ -16,17 +16,52 @@ One exit from this directory is [FlagAlgebra](FlagAlgebra.lean), imported by [Ei
 
 [Filling/FlagAlgebra](FlagAlgebra.lean) → [Ladder/RankOne](../RankOne.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FlagAlgebra.lean](FlagAlgebra.lean#L241) at line 241
+## Statement of `unit_iff`
 
-~~~lean
-theorem wt_adj (j : Fin n) : wt s j.succ j.castSucc = s j := by
-~~~
+In this directory, [Filling.LinkContinuity](LinkContinuity.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Topology.lean](Topology.lean#L124) at line 124
+- $[ \mathsf{PComplete} \thinspace p \thinspace A ]$
 
-~~~lean
-theorem cocycles_of_sub [IsLocalRing R] [IsArtinianRing R] [CA.IsCNL A] [CA.IsCNL B] [iA : Algebra A R] [iB : Algebra B R]
-~~~
+- $( \mu : \mathsf{Iwasawa} \thinspace A \thinspace \Gamma )$
+
+The conclusion is
+
+$$
+\mathsf{IsUnit} \thinspace ( \mathsf{aug} \thinspace A \thinspace \Gamma \thinspace \mu ) \leftrightarrow \mathsf{IsUnit} \thinspace \mu
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unit_iff
+    [PComplete p A]
+    (μ : Iwasawa A Γ) :
+    IsUnit (aug A Γ μ) ↔ IsUnit μ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ArithmeticDefs"]
+    m1["LinkContinuity"]
+    m2["InitialPointLemmas"]
+    m3["Models"]
+    m4["Link"]
+    m5["RankOne"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Filling.ArithmeticDefs](ArithmeticDefs.lean) · [Filling.LinkContinuity](LinkContinuity.lean) · [Monodromy.InitialPointLemmas](../../../Monodromy/InitialPointLemmas.lean) · [Representations.Models](../../../../SolubleLayers/SelmerGroups/Representations/Models.lean) · [Filling.Link](Link.lean) · [Ladder.RankOne](../RankOne.lean)
 
 ## Files here
 
@@ -72,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryField | 2 | [Filling/FlagAlgebra](FlagAlgebra.lean) → [PatchedComplexes/Correspondence](../../../EveryField/PatchedComplexes/Correspondence.lean) |
 | SelmerDeterminant | 2 | [Filling/Arithmetic](Arithmetic.lean) → [SelmerDeterminant/Comparison](../SelmerDeterminant/Comparison.lean) |
 | Agreement | 1 | [Filling/Selmer](Selmer.lean) → [Agreement/Eisenstein](../Agreement/Eisenstein.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

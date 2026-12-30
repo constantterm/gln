@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Flat/Matrices/Se
 
 [Points/Main](Main.lean) → [Matrices/SemistableSubspace](../SemistableSubspace.lean) → … 16 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L60) at line 60
+## Statement of `commutes_emb`
 
-~~~lean
-theorem exists_flat_point (𝒰 : Ultrafilter I) [Unbounded (𝒰 : Filter I)] (e : ∀ i, SitedFieldEmbedding (K i) (F i)) {Z : ∀ i, (K i).Sub κ} {B : ∀ i, (F i).Sub κ}
-~~~
+In this directory, [Points.Module](Module.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Spectrum.lean](Spectrum.lean#L20) at line 20
+- $( \sigma : \mathbf{N1} \thinspace L \thinspace M )$
 
-~~~lean
-theorem exists_point [Complete F] [IsRich F] {e : SitedFieldEmbedding K F} (flat : FlatExt j) (s : Scalars i) (σ : SitedFieldEmbedding L M) (square : σ.comp j = i.comp e)
-~~~
+Here $\mathbf{N1}$ denotes `SitedFieldEmbedding`.
+
+The conclusion is
+
+$$
+\mathsf{Commutes} \thinspace ( \sigma \thinspace x ) \leftrightarrow \mathsf{Commutes} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem commutes_emb
+    (σ : SitedFieldEmbedding L M) :
+    Commutes (σ x) ↔ Commutes x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Complement"]
+    m1["Module"]
+    m2["Subfield"]
+    m3["Main"]
+    m4["Spectrum"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Points.Complement](Complement.lean) · [Points.Module](Module.lean) · [RichFields.Subfield](../../../../../MaassForms/RichFields/Subfield.lean) · [Flat.Main](../../../../../Foundations/Nullstellensatz/Flat/Main.lean) · [Points.Spectrum](Spectrum.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SemistableSubspace.lean | 1 | [Points/Main](Main.lean) → [Matrices/SemistableSubspace](../SemistableSubspace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

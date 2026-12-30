@@ -16,17 +16,47 @@ One exit from this directory is [Global](Global.lean), imported by [LinearMethod
 
 [EpsilonProducts/Global](Global.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Global.lean](Global.lean#L9) at line 9
+## Statement of `mem_ab_down`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.EpsilonProductOverPlaces.globalEpsilonOfLocalProduct_holds : ArtinGalois.AutomorphicHeckeAnalysis.EpsilonProductOverPlaces.GlobalEpsilonOfLocalProduct := by
-~~~
+In this directory, [EpsilonProducts.LocalToGlobal](LocalToGlobal.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalValues.lean](LocalValues.lean#L13) at line 13
+- $( w : \mathbf{N1} . \mathsf{Pl} \thinspace k )$
 
-~~~lean
-theorem _root_.ArtinGalois.AutomorphicHeckeAnalysis.LocalValueEpsilonFactor.xLocVal9N4_holds : ArtinGalois.AutomorphicHeckeAnalysis.LocalValueEpsilonFactor.XLocVal9N4 := by
-~~~
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+w \in \mathsf{ab} \thinspace ( \mathsf{down} \thinspace w )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_ab_down
+    (w : RamanujanSelberg.Pl k) :
+    w ∈ ab (down w)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConjugatePlaces"]
+    m1["LocalToGlobal"]
+    m2["LocalProduct"]
+    m3["Global"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SatakePowerSums.ConjugatePlaces](../SatakePowerSums/ConjugatePlaces.lean) · [EpsilonProducts.LocalToGlobal](LocalToGlobal.lean) · [EpsilonFactors.LocalProduct](../../Statements/EpsilonFactors/LocalProduct.lean) · [EpsilonProducts.Global](Global.lean)
 
 ## Files here
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 5 | [EpsilonProducts/Global](Global.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

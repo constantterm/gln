@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/PlacesA
 
 [ChebotarevOnLine/Main](Main.lean) → [PlacesAndCharacters/Main](../../Assembly/PlacesAndCharacters/Main.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L171) at line 171
+## Statement of `frob_inj`
 
-~~~lean
-theorem chebotarevTwoPoints_holds : ChebotarevTwoPoints := chebotarevTwoPoints_of_inputs FiniteFieldChoiceCoeffs.fCh_holds PadicSections.G.tau_holds
-~~~
+In this directory, [ChebotarevOnLine.FiniteOrbits](FiniteOrbits.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PointChoice.lean](PointChoice.lean#L33) at line 33
+- $\lbrace x \thinspace y : \mathbf{N1} \thinspace p \rbrace$
 
-~~~lean
-theorem pick (hC : WeakChebotarevFunctionField) {n : ℕ} (dd : Fin n → SeparablePolynomialData p) (N : Subgroup (RatFuncZModGaloisGroup p))
-~~~
+- $( j : \mathbb{N} )$
+
+- $( h : x^{( p^{j} )} = y^{( p^{j} )} )$
+
+Here $\mathbf{N1}$ denotes `RatFuncZModClosure`.
+
+The conclusion is
+
+$$
+x = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem frob_inj
+    {x y : RatFuncZModClosure p}
+    (j : ℕ)
+    (h : x ^ (p ^ j) = y ^ (p ^ j)) :
+    x = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ChebotarevStepStatement"]
+    m1["FiniteOrbits"]
+    m2["ConjugatePlaces"]
+    m3["FrobeniusAtPoint"]
+    m4["MovingAutomorphism"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[PlacesOfLine.ChebotarevStepStatement](../../Valuations/PlacesOfLine/ChebotarevStepStatement.lean) · [ChebotarevOnLine.FiniteOrbits](FiniteOrbits.lean) · [RationalFunctionFieldPlaces.ConjugatePlaces](../../Valuations/RationalFunctionFieldPlaces/ConjugatePlaces.lean) · [ChebotarevOnLine.FrobeniusAtPoint](FrobeniusAtPoint.lean) · [ChebotarevOnLine.MovingAutomorphism](MovingAutomorphism.lean)
 
 ## Files here
 
@@ -56,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [ChebotarevOnLine/Main](Main.lean) → [PlacesAndCharacters/Main](../../Assembly/PlacesAndCharacters/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

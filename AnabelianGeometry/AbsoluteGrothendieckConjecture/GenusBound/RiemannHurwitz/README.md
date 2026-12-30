@@ -16,17 +16,52 @@ One exit from this directory is [FiniteSums](FiniteSums.lean), imported by [Abso
 
 [RiemannHurwitz/FiniteSums](FiniteSums.lean) → [GenusBound/RiemannHurwitz](../RiemannHurwitz.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteSums.lean](FiniteSums.lean#L20) at line 20
+## Statement of `mem_D_of_full`
 
-~~~lean
-theorem finsum_eq_sum_finsum_mem_of_disjoint {α ι : Type} [Fintype ι] (g : α → ℤ) (t : ι → Set α) (ht : ∀ i, (t i).Finite)
-~~~
+In this directory, [RiemannHurwitz.PlacesUnderCusps](PlacesUnderCusps.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PlacesUnderCusps.lean](PlacesUnderCusps.lean#L49) at line 49
+- $( T : \mathsf{Pre0} \thinspace A )$
 
-~~~lean
-theorem stabilizer_trivial_or_over_cusp (T : Pre A) (hF : T.Full) (Oc : Fin X.n → Place (Qb p) T.KK)
-~~~
+- $( \mathsf{hF} : T . \mathsf{Full} )$
+
+The conclusion is
+
+$$
+\forall d , d \in T . D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_D_of_full
+    (T : Pre0 A)
+    (hF : T.Full) :
+    ∀ d, d ∈ T.D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlaceCount"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>GenusBound.RiemannHurwitz.PlacesUnderCusps"]
+    m2["Malnormality"]
+    m3["InducedEdgeMap"]
+    m4["RiemannHurwitz"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>GenusBound.RiemannHurwitz.PlacesUnderCusps"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RiemannHurwitz.PlaceCount](PlaceCount.lean) · [RiemannHurwitz.PlacesUnderCusps](PlacesUnderCusps.lean) · [CuspGroups.Malnormality](../../PuncturedSurfaceWeights/CuspGroups/Malnormality.lean) · [CrossedMapsCoboundaries.InducedEdgeMap](../../ProPTrees/CrossedMapsCoboundaries/InducedEdgeMap.lean) · [GenusBound.RiemannHurwitz](../RiemannHurwitz.lean) · [RiemannHurwitz.PlacesUnderCusps](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/GenusBound/RiemannHurwitz/PlacesUnderCusps.lean)
 
 ## Files here
 
@@ -61,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProPIsomorphisms | 2 | [RiemannHurwitz/FiniteSums](FiniteSums.lean) → [RiemannHurwitz/Main](../../ProPIsomorphisms/RiemannHurwitz/Main.lean) |
 | RiemannHurwitz.lean | 2 | [RiemannHurwitz/FiniteSums](FiniteSums.lean) → [GenusBound/RiemannHurwitz](../RiemannHurwitz.lean) |
 | CompleteCurvesLocal | 1 | [RiemannHurwitz/FiniteSums](FiniteSums.lean) → [RatioField/RiemannHurwitz](../../CompleteCurvesLocal/RatioField/RiemannHurwitz.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

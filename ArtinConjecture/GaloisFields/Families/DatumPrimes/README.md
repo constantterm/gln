@@ -16,17 +16,48 @@ One exit from this directory is [FieldDisjointness](FieldDisjointness.lean), imp
 
 [DatumPrimes/FieldDisjointness](FieldDisjointness.lean) → [DatumExistence/Main](../DatumExistence/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FieldDisjointness.lean](FieldDisjointness.lean#L44) at line 44
+## Statement of `mem_Gal`
 
-~~~lean
-theorem ArtinGalois.Fam.F0K_dat.pOut_holds : ArtinGalois.Fam.F0K_dat.ExistsPlaceAbovePOutside := by
-~~~
+In this directory, [DatumPrimes.PlacesAndResidueCharacters](PlacesAndResidueCharacters.lean#L10) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TorsionAndNorm.lean](TorsionAndNorm.lean#L98) at line 98
+- $\lbrace k : \mathsf{Fld} \rbrace$
 
-~~~lean
-theorem ArtinGalois.Fam.F0K_dat.pNorm_holds : ArtinGalois.Fam.F0K_dat.PlaceNormIsPower := by
-~~~
+- $\lbrace g : \mathsf{AbsGaloisRat} \rbrace$
+
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace k \leftrightarrow \forall x \in k , g \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mem_Gal
+    {k : Fld}
+    {g : AbsGaloisRat} :
+    g ∈ Gal k ↔ ∀ x ∈ k, g x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["PlacesAndResidue<br/>Characters"]
+    m2["InertiaLifting"]
+    m3["FieldInclusions"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[DatumPrimes.Statement](Statement.lean) · [DatumPrimes.PlacesAndResidueCharacters](PlacesAndResidueCharacters.lean) · [CharactersWithLocalConditions.InertiaLifting](../../../../Functoriality/SmallRank/NumberFields/CharactersWithLocalConditions/InertiaLifting.lean) · [DatumPrimes.FieldInclusions](FieldInclusions.lean)
 
 ## Files here
 
@@ -65,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | DatumExistence | 3 | [DatumPrimes/FieldDisjointness](FieldDisjointness.lean) → [DatumExistence/Main](../DatumExistence/Main.lean) |
 | Statements | 1 | [DatumPrimes/Statement](Statement.lean) → [FamilyAssembly/BaseComposition](../../Statements/FamilyAssembly/BaseComposition.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

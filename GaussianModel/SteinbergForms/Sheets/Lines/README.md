@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [SteinbergForms/S
 
 [Lines/Main](Main.lean) → [Sheets/Main](../Main.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L14) at line 14
+## Statement of `transport`
 
-~~~lean
-theorem exists_sheet : ∃ (X : O.L.Sub Unit) (u : GaussianFoundations.Flow.line), O.codes.Θ.field X ∧ O.codes.Θ.cover.act u X ≠ X ∧
-~~~
+In this directory, [Lines.GenericValue](GenericValue.lean#L87) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SheetOfGenerators.lean](SheetOfGenerators.lean#L68) at line 68
+- $\lbrace \tau \rbrace$
 
-~~~lean
-theorem exists_sheet {e : Maass.PPoint N.field K} (emb : ∃ f : PartialFieldEmb N.field K, ∀ (ι : Type) [Finite ι] (X : L.Sub ι), N.field X → f X = e X)
-~~~
+- $( t : F . \mathsf{IsTransport} \thinspace F^{\prime} \thinspace \tau )$
+
+The conclusion is
+
+$$
+F . \mathsf{field} \thinspace ( \mathsf{generic} \thinspace F \thinspace Z ) \land \tau \thinspace ( \mathsf{generic} \thinspace F \thinspace Z ) = \mathsf{generic} \thinspace F^{\prime} \thinspace Z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem transport
+    {τ}
+    (t : F.IsTransport F' τ) :
+    F.field (generic F Z) ∧ τ (generic F Z) = generic F' Z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GenericProblemType"]
+    m1["GenericValue"]
+    m2["CauchyCriterion"]
+    m3["NeumannSeries"]
+    m4["GraphCongruences"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Lines.GenericProblemType](GenericProblemType.lean) · [Lines.GenericValue](GenericValue.lean) · [RichFields.CauchyCriterion](../../../MaassForms/RichFields/CauchyCriterion.lean) · [Lines.NeumannSeries](NeumannSeries.lean) · [ZeroEstimates.GraphCongruences](../ZeroEstimates/GraphCongruences.lean)
 
 ## Files here
 
@@ -73,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ZeroEstimates | 3 | [Lines/GenericValue](GenericValue.lean) → [ZeroEstimates/GraphCongruences](../ZeroEstimates/GraphCongruences.lean) |
 | Tightness | 2 | [Lines/Main](Main.lean) → [Tightness/Lines](../Tightness/Lines.lean) |
 | Main.lean | 1 | [Lines/Main](Main.lean) → [Sheets/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

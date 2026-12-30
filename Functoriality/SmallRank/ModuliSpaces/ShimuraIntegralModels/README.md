@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [GaloisRepresenta
 
 [ShimuraIntegralModels/Main](Main.lean) → [Crystallinity/WeightZero](../../GaloisRepresentations/Crystallinity/WeightZero.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L88) at line 88
+## Statement of `crystallineOfSupercuspidalPlace₂`
 
-~~~lean
-theorem crystalline_of_supercuspidal_place : CrystallineOfSupercuspidalPlace := crystallineOfSupercuspidalPlace₂ ga1
-~~~
+In this directory, [ShimuraIntegralModels.Main](Main.lean#L79) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SplitPlaces.lean](SplitPlaces.lean#L79) at line 79
+- $( h : \mathbf{N1} )$
 
-~~~lean
-theorem shVarE (h1 : DivisionPlaceOverPrime) (h2 : ShProjE) : ShVarE :=
-~~~
+Here $\mathbf{N1}$ denotes `GaloisRepAtSplitPlaces`, $\mathbf{N2}$ denotes `CrystallineOfSupercuspidalPlace`.
+
+The conclusion is
+
+$$
+\mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem crystallineOfSupercuspidalPlace₂
+    (h : GaloisRepAtSplitPlaces) :
+    CrystallineOfSupercuspidalPlace
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisRepresentations"]
+    m1["Main"]
+    m2["SplitPlaces"]
+    m3["FromCohomology"]
+    m4["WeightZero"]
+    m5["WeightStatements"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ShimuraIntegralModels.GaloisRepresentations](GaloisRepresentations.lean) · [ShimuraIntegralModels.Main](Main.lean) · [ShimuraIntegralModels.SplitPlaces](SplitPlaces.lean) · [TensorProduct.FromCohomology](../../Assembly/TensorProduct/FromCohomology.lean) · [Crystallinity.WeightZero](../../GaloisRepresentations/Crystallinity/WeightZero.lean) · [Reciprocity.WeightStatements](../../../../Reciprocity/RegularWeight/Assembly/Reciprocity/WeightStatements.lean)
 
 ## Files here
 
@@ -60,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Reciprocity | 9 | [ShimuraIntegralModels/GaloisRepresentations](GaloisRepresentations.lean) → [CongruenceRelation/CrystallineClause](../../../../Reciprocity/RegularWeight/GaloisRepresentations/CongruenceRelation/CrystallineClause.lean) |
 | GaloisRepresentations | 1 | [ShimuraIntegralModels/Main](Main.lean) → [Crystallinity/WeightZero](../../GaloisRepresentations/Crystallinity/WeightZero.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

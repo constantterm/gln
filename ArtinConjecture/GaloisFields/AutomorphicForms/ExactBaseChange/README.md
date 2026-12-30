@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/Verti
 
 [ExactBaseChange/Main](Main.lean) → [VerticalStripBounds/FinitePlacesConclusion](../../LFunctions/VerticalStripBounds/FinitePlacesConclusion.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L4) at line 4
+## Statement of `nf_of_le`
 
-~~~lean
-theorem ArtinGalois.InducedOftenGood.bCExact_holds : ArtinGalois.InducedOftenGood.BCExact := by
-~~~
+In this directory, [ExactBaseChange.Restriction](Restriction.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Restriction.lean](Restriction.lean#L83) at line 83
+- $\lbrace E \thinspace L : \mathsf{Fld} \rbrace$
 
-~~~lean
-theorem ae_res {k' M : Fld} [NumberField k'] [NumberField M] (h1 : k ≤ k') (h2 : k' ≤ M)
-~~~
+- $[ \mathsf{NumberField} \thinspace L ]$
+
+- $( h : E \le L )$
+
+The conclusion is
+
+$$
+\mathsf{NumberField} \thinspace E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nf_of_le
+    {E L : Fld}
+    [NumberField L]
+    (h : E ≤ L) :
+    NumberField E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnitaryIsobaricSum"]
+    m1["Restriction"]
+    m2["CentralCharacter"]
+    m3["PrimeRankDefs"]
+    m4["SatakeAtPlace"]
+    m5["MultisetOccurrence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ExactBaseChange.UnitaryIsobaricSum](UnitaryIsobaricSum.lean) · [ExactBaseChange.Restriction](Restriction.lean) · [RamanujanExtensions.CentralCharacter](../../../../Functoriality/SmallRank/AutomorphicForms/RamanujanExtensions/CentralCharacter.lean) · [Towers.PrimeRankDefs](../Towers/PrimeRankDefs.lean) · [ExactBaseChange.SatakeAtPlace](SatakeAtPlace.lean) · [ArchimedeanParameters.MultisetOccurrence](../../LFunctions/ArchimedeanParameters/MultisetOccurrence.lean)
 
 ## Files here
 
@@ -64,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 2 | [ExactBaseChange/Main](Main.lean) → [ConductorBounds/FamilyConductor](../../GaloisRepresentations/ConductorBounds/FamilyConductor.lean) |
 | BaseChangeData | 1 | [ExactBaseChange/UnitaryIsobaricSum](UnitaryIsobaricSum.lean) → [BaseChangeData/AlmostEverywhere](../BaseChangeData/AlmostEverywhere.lean) |
 | MemberConductor | 1 | [ExactBaseChange/UnitaryIsobaricSum](UnitaryIsobaricSum.lean) → [MemberConductor/TrivialRestriction](../MemberConductor/TrivialRestriction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [CyclotomicBasis](CyclotomicBasis.lean), importe
 
 [ResidualBasisIrreducibility/CyclotomicBasis](CyclotomicBasis.lean) → [AutomorphicCount/ResiduallyTrivialBasis](../../RankInduction/AutomorphicCount/ResiduallyTrivialBasis.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CyclotomicBasis.lean](CyclotomicBasis.lean#L35) at line 35
+## Statement of `mA_eq_zero_iff`
 
-~~~lean
-theorem exists_flag {r r₁ : DworkFamily.St.Rep p C.N} (h : Twisted C k w r r₁) :
-~~~
+In this directory, [ResidualBasisIrreducibility.RegularityWeights](RegularityWeights.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Regularity.lean](Regularity.lean#L214) at line 214
+- $\lbrace x : \mathsf{Ainf} \thinspace p \rbrace$
 
-~~~lean
-theorem alg_dvd (a b : BmaxPlusWithCoefficients p ℤ_[p]) (hb : b ≠ 0) (P : ℤ_[p][X]) (hP : P ≠ 0)
-~~~
+The conclusion is
+
+$$
+\mathsf{mA} \thinspace p \thinspace x = 0 \leftrightarrow x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mA_eq_zero_iff
+    {x : Ainf p} :
+    mA p x = 0 ↔ x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RegularityReduction"]
+    m1["RegularityWeights"]
+    m2["Regularity"]
+    m3["ResiduallyTrivialBasis"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ResidualBasisIrreducibility.RegularityReduction](RegularityReduction.lean) · [ResidualBasisIrreducibility.RegularityWeights](RegularityWeights.lean) · [ResidualBasisIrreducibility.Regularity](Regularity.lean) · [AutomorphicCount.ResiduallyTrivialBasis](../../RankInduction/AutomorphicCount/ResiduallyTrivialBasis.lean)
 
 ## Files here
 
@@ -60,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 3 | [ResidualBasisIrreducibility/CyclotomicBasis](CyclotomicBasis.lean) → [AutomorphicCount/ResiduallyTrivialBasis](../../RankInduction/AutomorphicCount/ResiduallyTrivialBasis.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

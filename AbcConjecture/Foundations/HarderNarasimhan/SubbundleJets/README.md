@@ -16,17 +16,51 @@ One exit from this directory is [PolynomialColumns](PolynomialColumns.lean), imp
 
 [SubbundleJets/PolynomialColumns](PolynomialColumns.lean) → [SaturatedFamilies/Saturation](../SaturatedFamilies/Saturation.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PolynomialColumns.lean](PolynomialColumns.lean#L182) at line 182
+## Statement of `lt_len`
 
-~~~lean
-theorem SatBy.X_pow (h : a.Sat) (n : ℕ) : SatBy a (X ^ n) n := by
-~~~
+In this directory, [SubbundleJets.FamilyPullback](FamilyPullback.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Lengths.lean](Lengths.lean#L175) at line 175
+- $\lbrace r : \mathbb{N} \rbrace$
 
-~~~lean
-theorem app_iSup {J : Type} (A : J → M.Sub ι) :
-~~~
+- $( \mathsf{hr} : r \lt q )$
+
+- $\lbrace e \thinspace j : \mathbb{N} \rbrace$
+
+The conclusion is
+
+$$
+j \lt \mathsf{len} \thinspace q \thinspace r \thinspace e \leftrightarrow q \cdot j + r \lt e
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lt_len
+    {r : ℕ}
+    (hr : r < q)
+    {e j : ℕ} :
+    j < len q r e ↔ q * j + r < e
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PolynomialColumns"]
+    m1["FamilyPullback"]
+    m2["SubbundlePullback"]
+    m3["Subbundle"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[SubbundleJets.PolynomialColumns](PolynomialColumns.lean) · [SubbundleJets.FamilyPullback](FamilyPullback.lean) · [SubbundleJets.SubbundlePullback](SubbundlePullback.lean) · [HarderNarasimhan.Subbundle](../Subbundle.lean)
 
 ## Files here
 
@@ -62,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PlaneUpperBound | 1 | [SubbundleJets/Lengths](Lengths.lean) → [PlaneUpperBound/BinaryFormCount](../PlaneUpperBound/BinaryFormCount.lean) |
 | SaturatedFamilies | 1 | [SubbundleJets/PolynomialColumns](PolynomialColumns.lean) → [SaturatedFamilies/Saturation](../SaturatedFamilies/Saturation.lean) |
 | SectionSpans | 1 | [SubbundleJets/SeveralPoints](SeveralPoints.lean) → [SectionSpans/OneNode](../SectionSpans/OneNode.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

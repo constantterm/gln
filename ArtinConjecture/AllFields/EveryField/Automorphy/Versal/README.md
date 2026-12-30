@@ -16,17 +16,47 @@ One exit from this directory is [SmoothVersal](SmoothVersal.lean), imported by [
 
 [Versal/SmoothVersal](SmoothVersal.lean) → [VersalDeformation/EventuallyVersal](../../../../AllFieldsProofs/RankInduction/VersalDeformation/EventuallyVersal.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SmoothVersal.lean](SmoothVersal.lean#L234) at line 234
+## Statement of `Univ.fin`
 
-~~~lean
-theorem Smooth.versal (sm : Smooth y S) : Versal S y := fun E L c hc ok => by
-~~~
+In this directory, [Versal.SmoothVersal](SmoothVersal.lean#L136) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JacobianPoint.lean](JacobianPoint.lean#L168) at line 168
+- $( h : \mathsf{Univ} \thinspace S \thinspace c \thinspace P )$
 
-~~~lean
-theorem exists_branch [Algebra L U] (f : U →ₐ[L] PowerSeries (ResidueField L)) (M : Submonoid U) (hM : ∀ s ∈ M, f s ≠ 0) [Algebra U R] [Algebra L R] [IsScalarTower L U R] [IsLocalization M R]
-~~~
+The conclusion is
+
+$$
+\mathsf{Finite} \thinspace ( \mathsf{ResidueField} \thinspace V )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Univ.fin
+    (h : Univ S c P) :
+    Finite (ResidueField V)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["JacobianPoint"]
+    m1["SmoothVersal"]
+    m2["ApproximateSolutions"]
+    m3["PowerSeriesSolution"]
+    m4["EventuallyVersal"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Versal.JacobianPoint](JacobianPoint.lean) · [Versal.SmoothVersal](SmoothVersal.lean) · [VersalDeformation.ApproximateSolutions](../../../../AllFieldsProofs/RankInduction/VersalDeformation/ApproximateSolutions.lean) · [VersalDeformation.PowerSeriesSolution](../../../../AllFieldsProofs/RankInduction/VersalDeformation/PowerSeriesSolution.lean) · [VersalDeformation.EventuallyVersal](../../../../AllFieldsProofs/RankInduction/VersalDeformation/EventuallyVersal.lean)
 
 ## Files here
 
@@ -54,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFieldsProofs | 1 | [Versal/SmoothVersal](SmoothVersal.lean) → [VersalDeformation/EventuallyVersal](../../../../AllFieldsProofs/RankInduction/VersalDeformation/EventuallyVersal.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

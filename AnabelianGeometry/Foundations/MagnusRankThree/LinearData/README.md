@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Magn
 
 [LinearData/Main](Main.lean) → [MagnusExpansion/RankThreeSurface](../../MagnusExpansion/RankThreeSurface.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `list_eq_nil_or_exists_concat`
 
-~~~lean
-theorem rankThreeLinearData_holds : RankThreeLinearData :=
-~~~
+In this directory, [LinearData.LetterBracket](LetterBracket.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SymbolSubgroup.lean](SymbolSubgroup.lean#L78) at line 78
+- $( w : \mathsf{List} \thinspace E )$
 
-~~~lean
-theorem apply_nil_of_mem_rankThreeSymbolSubgroup {g : ℕ} (hg : 1 ≤ g) (f : IntWordComb (SL g)) (hf : f ∈ rankThreeSymbolSubgroup g hg) : f [] = 0 :=
-~~~
+The conclusion is
+
+$$
+w = [ ] \lor \exists m \thinspace b , w = m + + [ b ]
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem list_eq_nil_or_exists_concat
+    (w : List E) :
+    w = [] ∨ ∃ m b, w = m ++ [b]
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WordRotation"]
+    m1["LetterBracket"]
+    m2["ThreeLetterReplacement"]
+    m3["BracketVanishing"]
+    m4["Reduction"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[LinearData.WordRotation](WordRotation.lean) · [LinearData.LetterBracket](LetterBracket.lean) · [LinearData.ThreeLetterReplacement](ThreeLetterReplacement.lean) · [LinearData.BracketVanishing](BracketVanishing.lean) · [LinearData.Reduction](Reduction.lean)
 
 ## Files here
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MagnusExpansion | 1 | [LinearData/Main](Main.lean) → [MagnusExpansion/RankThreeSurface](../../MagnusExpansion/RankThreeSurface.lean) |
 | SymbolAction | 1 | [LinearData/SymbolSubgroup](SymbolSubgroup.lean) → [SymbolAction/Products](../SymbolAction/Products.lean) |
 | SymbolFiltration | 1 | [LinearData/SymbolSubgroup](SymbolSubgroup.lean) → [SymbolFiltration/DigitSymbolsAdditive](../SymbolFiltration/DigitSymbolsAdditive.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

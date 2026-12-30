@@ -16,17 +16,46 @@ One exit from this directory is [PrimitivePartAssembly](PrimitivePartAssembly.le
 
 [GaloisModule/PrimitivePartAssembly](PrimitivePartAssembly.lean) → [ArithmeticStage/CoverAndWildPlace](../ArithmeticStage/CoverAndWildPlace.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PrimitivePartAssembly.lean](PrimitivePartAssembly.lean#L11) at line 11
+## Statement of `CoordwiseGaloisAction_zero`
 
-~~~lean
-theorem galOut_of_continuousDeckTransformation (hS : PrimitivePartDeckConjunction) (p : ℕ) [Fact p.Prime] (g : ℕ) (k : Type) [Field k]
-~~~
+In this directory, [GaloisModule.ThreeIndependentVectors](ThreeIndependentVectors.lean#L47) gives the following lemma. Section variables and instances remain in scope.
 
-From [ContinuousDeckTransformation.lean](ContinuousDeckTransformation.lean#L141) at line 141
+Here $\mathbf{N1}$ denotes `CoordwiseGaloisAction`.
 
-~~~lean
-theorem deckCocyclePrimitivePartCts_of_primitivePart (h : DeckCocyclePrimitivePart) : DeckCocyclePrimitivePartCts := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace \tau \thinspace ( 0 : \mathsf{Fin} \thinspace g \times \mathsf{Bool} \to \mathsf{PadicAlgCl} \thinspace p ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma CoordwiseGaloisAction_zero :
+    CoordwiseGaloisAction τ (0 : Fin g × Bool → PadicAlgCl p) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ReductionPart02"]
+    m1["ThreeIndependentVectors"]
+    m2["FromStages"]
+    m3["WildPlaceGaloisData"]
+    m4["FromArithmeticStage"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ArithmeticStage.ReductionPart02](../ArithmeticStage/ReductionPart02.lean) · [GaloisModule.ThreeIndependentVectors](ThreeIndependentVectors.lean) · [MainTheorem.FromStages](../MainTheorem/FromStages.lean) · [ArithmeticStage.WildPlaceGaloisData](../ArithmeticStage/WildPlaceGaloisData.lean) · [MainTheorem.FromArithmeticStage](../MainTheorem/FromArithmeticStage.lean)
 
 ## Files here
 
@@ -61,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CurvesGoodReduction | 1 | [GaloisModule/ContinuousDeckTransformation](ContinuousDeckTransformation.lean) → [KummerTheory/SurfaceGroupData](../../CurvesGoodReduction/KummerTheory/SurfaceGroupData.lean) |
 | MainTheorem | 1 | [GaloisModule/ThreeIndependentVectors](ThreeIndependentVectors.lean) → [MainTheorem/FromStages](../MainTheorem/FromStages.lean) |
 | Valuations | 1 | [GaloisModule/MatrixLogarithm](MatrixLogarithm.lean) → [InertiaConjugacy/KummerRatios](../../Valuations/InertiaConjugacy/KummerRatios.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

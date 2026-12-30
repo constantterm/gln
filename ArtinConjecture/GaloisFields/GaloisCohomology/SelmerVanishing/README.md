@@ -16,17 +16,56 @@ One exit from this directory is [CoboundaryLimit](CoboundaryLimit.lean), importe
 
 [SelmerVanishing/CoboundaryLimit](CoboundaryLimit.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CoboundaryLimit.lean](CoboundaryLimit.lean#L94) at line 94
+## Statement of `mem_gal_and_apply_eq_of_mem_gal_kF`
 
-~~~lean
-theorem ArtinGalois.Sel.cobLim_holds : ArtinGalois.Sel.CobLim := ArtinGaloisProofs.CoboundaryLimit.main
-~~~
+In this directory, [SelmerVanishing.CommutantTorsion](CommutantTorsion.lean#L35) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CrystallineHypothesis.lean](CrystallineHypothesis.lean#L4) at line 4
+- $\lbrace \delta : \mathsf{Qb} \rbrace$
 
-~~~lean
-theorem ArtinGalois.Sel.r0Crys_holds : ArtinGalois.Sel.R0Crys := ArtinGaloisProofs.CrystallinityAboveP.main
-~~~
+- $\lbrace F : \mathsf{Fld} \rbrace$
+
+- $\lbrace g : G \rbrace$
+
+- $( \mathsf{hg} : g \in \mathsf{Gal} \thinspace ( \mathsf{kF} \thinspace \delta \thinspace F ) )$
+
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace F \land g \thinspace \delta = \delta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mem_gal_and_apply_eq_of_mem_gal_kF
+    {δ : Qb}
+    {F : Fld}
+    {g : G}
+    (hg : g ∈ Gal (kF δ F)) :
+    g ∈ Gal F ∧ g δ = δ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CountingLemmas"]
+    m1["CommutantTorsion"]
+    m2["InvariantsBound"]
+    m3["Part02"]
+    m4["CoboundaryLimit"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Selmer.CountingLemmas](../../Statements/Selmer/CountingLemmas.lean) · [SelmerVanishing.CommutantTorsion](CommutantTorsion.lean) · [SelmerVanishing.InvariantsBound](InvariantsBound.lean) · [Assembly.Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) · [SelmerVanishing.CoboundaryLimit](CoboundaryLimit.lean)
 
 ## Files here
 
@@ -74,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SolubleLayers | 4 | [SelmerVanishing/CoboundaryLimit](CoboundaryLimit.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) |
 | LevelCocycles | 1 | [SelmerVanishing/AdjointAtLevels](AdjointAtLevels.lean) → [LevelCocycles/LevelFunctions](../LevelCocycles/LevelFunctions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,47 @@ One exit from this directory is [Point](Point.lean), imported by [DeformationCom
 
 [TowerPoint/Point](Point.lean) → [Components/PointExists](../../DeformationComponents/Components/PointExists.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Point.lean](Point.lean#L384) at line 384
+## Statement of `resDeg_towerField`
 
-~~~lean
-theorem point (C : Const p) (w : ℕ) (𝒦 : PField p) [FiniteDimensional ℚ_[p] 𝒦] (h𝒦 : UnramifiedQuadraticBase C ≤ 𝒦)
-~~~
+In this directory, [TowerPoint.Point](Point.lean#L136) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( j : \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `RamifiedTowerField`.
+
+The conclusion is
+
+$$
+\mathsf{resDeg} \thinspace ( \mathbf{N1} \thinspace C \thinspace \pi \thinspace j ) = 2
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem resDeg_towerField
+    (j : ℕ) :
+    resDeg (RamifiedTowerField C π j) = 2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalClassFieldTheory"]
+    m1["Point"]
+    m2["ComponentExistence"]
+    m3["PointExists"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LinearMethod.LocalClassFieldTheory](../../../SolubleLayers/LinearMethod/LocalClassFieldTheory.lean) · [TowerPoint.Point](Point.lean) · [Statements.ComponentExistence](../../DeformationComponents/Statements/ComponentExistence.lean) · [Components.PointExists](../../DeformationComponents/Components/PointExists.lean)
 
 ## Files here
 
@@ -46,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 1 | [TowerPoint/Point](Point.lean) → [Components/PointExists](../../DeformationComponents/Components/PointExists.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

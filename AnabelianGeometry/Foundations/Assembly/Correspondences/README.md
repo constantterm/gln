@@ -16,11 +16,48 @@ One exit from this directory is [Part01](Part01.lean), imported by [Curves/Point
 
 [Correspondences/Part01](Part01.lean) → [PointSplitting/Main](../../Curves/PointSplitting/Main.lean) → … 21 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L13) at line 13
+## Statement of `correspondence_holds`
 
-~~~lean
-theorem correspondence_holds : PadicSections.G.WittFunctionFieldModel.IC := by
-~~~
+In this directory, [Correspondences.Part01](Part01.lean#L13) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `WittFunctionFieldModel`.
+
+The conclusion is
+
+$$
+\mathsf{PadicSections} . G . \mathbf{N1} . \mathsf{IC}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem correspondence_holds :
+    PadicSections.G.WittFunctionFieldModel.IC
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegralModel.Main"]
+    m1["Part01"]
+    m2["IntegralClosure"]
+    m3["PointSplitting.Main"]
+    m4["FromHypotheses"]
+    m5["Homomorphisms"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[IntegralModel.Main](../../Curves/IntegralModel/Main.lean) · [Correspondences.Part01](Part01.lean) · [FrobeniusModels.IntegralClosure](../../Algebra/FrobeniusModels/IntegralClosure.lean) · [PointSplitting.Main](../../Curves/PointSplitting/Main.lean) · [FrobeniusModels.FromHypotheses](../FrobeniusModels/FromHypotheses.lean) · [AffinePoints.Homomorphisms](../../Curves/AffinePoints/Homomorphisms.lean)
 
 ## Files here
 
@@ -47,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Curves | 2 | [Correspondences/Part01](Part01.lean) → [AffinePoints/Homomorphisms](../../Curves/AffinePoints/Homomorphisms.lean) |
 | FrobeniusModels | 1 | [Correspondences/Part01](Part01.lean) → [FrobeniusModels/FromHypotheses](../FrobeniusModels/FromHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

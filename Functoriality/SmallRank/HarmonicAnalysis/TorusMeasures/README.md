@@ -16,17 +16,49 @@ One exit from this directory is [FourierCoefficients](FourierCoefficients.lean),
 
 [TorusMeasures/FourierCoefficients](FourierCoefficients.lean) → [WeylIntegration/Orthogonality](../../RepresentationTheory/WeylIntegration/Orthogonality.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FourierCoefficients.lean](FourierCoefficients.lean#L384) at line 384
+## Statement of `ev_Del`
 
-~~~lean
-theorem vanishingIntegralsImplication_holds : VanishingIntegralsImplication := fun hI _ _ _ _ _ g _ _ _ hμ hD hZ =>
-~~~
+In this directory, [TorusMeasures.MaximumPrinciple](MaximumPrinciple.lean#L374) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SeparatingDirection.lean](SeparatingDirection.lean#L1760) at line 1760
+- $( y : T \thinspace n )$
 
-~~~lean
-theorem fA : CoefficientLinearityAndExpansion := fun _ _ _ _ _ _ g hE => ⟨FourierCoefficientAction.fa g hE, ParsevalIntegrality.fj g hE⟩
-~~~
+The conclusion is
+
+$$
+\mathsf{ev} \thinspace y \thinspace ( \mathsf{Del} \thinspace n ) \ne 0 \leftrightarrow \forall p \thinspace q , p \ne q \to \mathsf{fourier} \thinspace 1 \thinspace ( y \thinspace p ) \ne \mathsf{fourier} \thinspace 1 \thinspace ( y \thinspace q )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ev_Del
+    (y : T n) :
+    ev y (Del n) ≠ 0 ↔ ∀ p q, p ≠ q → fourier 1 (y p) ≠ fourier 1 (y q)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SeparatingDirection"]
+    m1["MaximumPrinciple"]
+    m2["DeepSets"]
+    m3["MassAndWeights"]
+    m4["MassDeterminantBounds"]
+    m5["GaloisData"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TorusMeasures.SeparatingDirection](SeparatingDirection.lean) · [TorusMeasures.MaximumPrinciple](MaximumPrinciple.lean) · [LaurentPolynomials.DeepSets](../../Algebra/LaurentPolynomials/DeepSets.lean) · [LaurentPolynomials.MassAndWeights](../../Algebra/LaurentPolynomials/MassAndWeights.lean) · [BasedRings.MassDeterminantBounds](../../RepresentationTheory/BasedRings/MassDeterminantBounds.lean) · [BasedRings.GaloisData](../../RepresentationTheory/BasedRings/GaloisData.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RepresentationTheory | 7 | [TorusMeasures/FourierCoefficients](FourierCoefficients.lean) → [WeylIntegration/Orthogonality](../../RepresentationTheory/WeylIntegration/Orthogonality.lean) |
 | Algebra | 4 | [TorusMeasures/SeparatingDirection](SeparatingDirection.lean) → [LaurentPolynomials/BasedRingDuality](../../Algebra/LaurentPolynomials/BasedRingDuality.lean) |
 | Assembly | 1 | [TorusMeasures/SeparatingDirection](SeparatingDirection.lean) → [SatoTate/OnePlace](../../Assembly/SatoTate/OnePlace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,55 @@ One exit from this directory is [Defs](Defs.lean), imported by [RestrictedRamifi
 
 [SubnormalSubgroups/Defs](Defs.lean) → [ClosedProPSubgroups/Defs](../ClosedProPSubgroups/Defs.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L9) at line 9
+## Statement of `additiveOn_apply_one`
 
-~~~lean
-def IsSubnormalInOpen : Prop := ∃ U : OpenSubgroup G, A ≤ U ∧ (A.subgroupOf U).IsSubnormal
-~~~
+In this directory, [SubnormalSubgroups.Lemmas](Lemmas.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NormalChain.lean](NormalChain.lean#L86) at line 86
+- $\lbrace U : \mathsf{Subgroup} \thinspace G \rbrace$
 
-~~~lean
-theorem restrictedRamificationRigidity_of_lemmas (el : SubnormalRigidityCriterion) (mu : UnramifiedUnitsArePthPowers) (mp : FiniteLayerExtensionClaim) : RestrictedRamificationRigidity := by
-~~~
+- $\lbrace \varphi : G \to R \rbrace$
+
+$$
+( \mathsf{ad} : \mathsf{IsAdditiveOn}_{2} \thinspace U \thinspace \varphi )
+$$
+
+The conclusion is
+
+$$
+\varphi \thinspace 1 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem additiveOn_apply_one
+    {U : Subgroup G}
+    {φ : G → R}
+    (ad : IsAdditiveOn₂ U φ) :
+    φ 1 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NormalChain"]
+    m1["Lemmas"]
+    m2["ProductOfConjugates"]
+    m3["Statement"]
+    m4["Part06"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[SubnormalSubgroups.NormalChain](NormalChain.lean) · [SubnormalSubgroups.Lemmas](Lemmas.lean) · [TransferCharacters.ProductOfConjugates](../TransferCharacters/ProductOfConjugates.lean) · [TransferCharacters.Statement](../TransferCharacters/Statement.lean) · [SecondLemmas.Part06](../../LemmasTwo/Part26/Part08/SecondLemmas/Part06.lean)
 
 ## Files here
 
@@ -54,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | TransferCharacters | 2 | [SubnormalSubgroups/NormalChain](NormalChain.lean) → [TransferCharacters/Statement](../TransferCharacters/Statement.lean) |
 | ClosedProPSubgroups | 1 | [SubnormalSubgroups/Defs](Defs.lean) → [ClosedProPSubgroups/Defs](../ClosedProPSubgroups/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [StepHypotheses](StepHypotheses.lean), imported 
 
 [FibreFiltration/StepHypotheses](StepHypotheses.lean) → [Spans/Defs](../Spans/Defs.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [StepHypotheses.lean](StepHypotheses.lean#L11) at line 11
+## Statement of `of_mem_whole`
 
-~~~lean
-def Family.Lasts (𝒟 : Family W) (i : Dir) (μ : ℝ) (g : Point) (I J : W.Part) (e : ℝ) : Prop :=
-~~~
+In this directory, [FibreFiltration.ChineseRemainder](ChineseRemainder.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L15) at line 15
+- $\lbrace v \rbrace$
 
-~~~lean
-structure Stairs (𝒟 : Family W) (g : Point) (f : ℚ≥0) (R : ℕ) where
-~~~
+The conclusion is
+
+$$
+\mathsf{of} \thinspace M \thinspace g \thinspace v \in \mathsf{whole} \thinspace N \thinspace g \leftrightarrow v \in N . 1 \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem of_mem_whole
+    {v} :
+    of M g v ∈ whole N g ↔ v ∈ N.1 g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Twisted<br/>EndomorphismSystems"]
+    m1["ChineseRemainder"]
+    m2["TotalModuleExactness"]
+    m3["PencilFibres"]
+    m4["FibreFormulas"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FibreFiltration.TwistedEndomorphismSystems](TwistedEndomorphismSystems.lean) · [FibreFiltration.ChineseRemainder](ChineseRemainder.lean) · [FibreFiltration.TotalModuleExactness](TotalModuleExactness.lean) · [FibreFiltration.PencilFibres](PencilFibres.lean) · [FibreFiltration.FibreFormulas](FibreFormulas.lean)
 
 ## Files here
 
@@ -83,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SubspaceLattice | 3 | [FibreFiltration/TwistedEndomorphismSystems](TwistedEndomorphismSystems.lean) → [SubspaceLattice/LimitImageLength](../SubspaceLattice/LimitImageLength.lean) |
 | DefinableSubspaces | 2 | [FibreFiltration/StepHypotheses](StepHypotheses.lean) → [DefinableSubspaces/SpanImageApproximation](../DefinableSubspaces/SpanImageApproximation.lean) |
 | Spans | 2 | [FibreFiltration/StepHypotheses](StepHypotheses.lean) → [Spans/Defs](../Spans/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

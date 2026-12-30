@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [AbcConjecture/Nu
 
 [AlgebraAtPrime/Main](Main.lean) → [NumberFields/Main](../Main.lean) → … 11 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L21) at line 21
+## Statement of `deg_zero_weight`
 
-~~~lean
-theorem algStage : AbcNumberFields.UniformInequality.AlgStage :=
-~~~
+In this directory, [AlgebraAtPrime.KoszulAssembly](KoszulAssembly.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MembershipChain.lean](MembershipChain.lean#L86) at line 86
+- $( a : \mathsf{Mon} \thinspace \mathsf{dep} )$
 
-~~~lean
-theorem stageChain : StageChain := by
-~~~
+The conclusion is
+
+$$
+\mathsf{deg} \thinspace p \thinspace ( 0 : \iota \to \mathbb{R} ) \thinspace a = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deg_zero_weight
+    (a : Mon dep) :
+    deg p (0 : ι → ℝ) a = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KoszulMembership"]
+    m1["KoszulAssembly"]
+    m2["AlgebraAtPrime.Main"]
+    m3["NumberFields.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[AlgebraAtPrime.KoszulMembership](KoszulMembership.lean) · [AlgebraAtPrime.KoszulAssembly](KoszulAssembly.lean) · [AlgebraAtPrime.Main](Main.lean) · [NumberFields.Main](../Main.lean)
 
 ## Files here
 
@@ -72,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllDegrees | 1 | [AlgebraAtPrime/MembershipChain](MembershipChain.lean) → [LocalAlgebra/Assembly](../AllDegrees/BinaryForms/LocalAlgebra/Assembly.lean) |
 | Main.lean | 1 | [AlgebraAtPrime/Main](Main.lean) → [NumberFields/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

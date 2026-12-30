@@ -16,17 +16,59 @@ One exit from this directory is [WeightSum](WeightSum.lean), imported by [FieldT
 
 [FrobeniusFixedPointCount/WeightSum](WeightSum.lean) → [CharacterSums/MinpolyPartition](../CharacterSums/MinpolyPartition.lean) → … 21 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WeightSum.lean](WeightSum.lean#L25) at line 25
+## Statement of `mem_roots_toFinset_iff_eval_eq_zero`
 
-~~~lean
-lemma wt_mul_fst (p : ℕ) [NeZero p] {ψ χ : F → AlgebraicClosure ℚ} (hχ : IsFaithfulMulChar χ)
-~~~
+In this directory, [FrobeniusFixedPointCount.ArtinSchreierIteration](ArtinSchreierIteration.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteSubfield.lean](FiniteSubfield.lean#L46) at line 46
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-lemma map_down (u : AlgebraicClosure F) (hu : u ^ Fintype.card F = u) :
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $\lbrace f : K [ X ] \rbrace$
+
+- $( \mathsf{hf} : f \ne 0 )$
+
+- $( z : K )$
+
+The conclusion is
+
+$$
+z \in f . \mathsf{roots} . \mathsf{toFinset} \leftrightarrow f . \mathsf{eval} \thinspace z = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_roots_toFinset_iff_eval_eq_zero
+    {K : Type}
+    [Field K]
+    {f : K[X]}
+    (hf : f ≠ 0)
+    (z : K) :
+    z ∈ f.roots.toFinset ↔ f.eval z = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ArtinSchreierIteration"]
+    m1["NormCondition"]
+    m2["TraceCondition"]
+    m3["FiberCount"]
+    m4["CardinalityFormula"]
+    m0 --> m1
+    m0 --> m2
+    m2 --> m3
+    m1 --> m4
+```
+
+[FrobeniusFixedPointCount.ArtinSchreierIteration](ArtinSchreierIteration.lean) · [FrobeniusFixedPointCount.NormCondition](NormCondition.lean) · [CharTwoPointCount.TraceCondition](../../Curves/CharTwoPointCount/TraceCondition.lean) · [CharTwoPointCount.FiberCount](../../Curves/CharTwoPointCount/FiberCount.lean) · [FrobeniusFixedPointCount.CardinalityFormula](CardinalityFormula.lean)
 
 ## Files here
 
@@ -64,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Curves | 5 | [FrobeniusFixedPointCount/FiniteSubfield](FiniteSubfield.lean) → [CharTwoPointCount/RootSums](../../Curves/CharTwoPointCount/RootSums.lean) |
 | CharacterSums | 3 | [FrobeniusFixedPointCount/WeightSum](WeightSum.lean) → [CharacterSums/MinpolyPartition](../CharacterSums/MinpolyPartition.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

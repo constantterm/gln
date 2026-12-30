@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [SolutionAtInfinity/Main](Main.lean) → [RiemannExistence/Main](../Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `stepFunction_congr`
 
-~~~lean
-theorem solution_at_infinity_of_logarithm : Log_Cut → Far_Cut := by
-~~~
+In this directory, [SolutionAtInfinity.StepFunction](StepFunction.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StepFunction.lean](StepFunction.lean#L48) at line 48
+- $( g : \mathsf{Fin} \thinspace m \to G )$
 
-~~~lean
-theorem stp_eventually_jump_at (hx : StrictMono x) (g : Fin m → G) (i : Fin m) :
-~~~
+- $\lbrace t \thinspace \mathsf{t0} : \mathbb{R} \rbrace$
+
+- $( h : \forall i : \mathsf{Fin} \thinspace m , x \thinspace i \lt t \leftrightarrow x \thinspace i \lt \mathsf{t0} )$
+
+The conclusion is
+
+$$
+\mathsf{stp} \thinspace x \thinspace g \thinspace t = \mathsf{stp} \thinspace x \thinspace g \thinspace \mathsf{t0}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem stepFunction_congr
+    (g : Fin m → G)
+    {t t0 : ℝ}
+    (h : ∀ i : Fin m, x i < t ↔ x i < t0) :
+    stp x g t = stp x g t0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["StepFunction"]
+    m2["SolutionAtInfinity.Main"]
+    m3["RegularRepresentation"]
+    m4["RiemannExistence.Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[RiemannExistence.Basic](../Basic.lean) · [SolutionAtInfinity.StepFunction](StepFunction.lean) · [SolutionAtInfinity.Main](Main.lean) · [FunctionRing.RegularRepresentation](../FunctionRing/RegularRepresentation.lean) · [RiemannExistence.Main](../Main.lean)
 
 ## Files here
 
@@ -53,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [SolutionAtInfinity/Main](Main.lean) → [RiemannExistence/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

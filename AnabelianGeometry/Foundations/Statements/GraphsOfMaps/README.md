@@ -16,17 +16,48 @@ One exit from this directory is [TwoRoots](TwoRoots.lean), imported by [Statemen
 
 [GraphsOfMaps/TwoRoots](TwoRoots.lean) → [FreeGroups/AbelianQuotient](../FreeGroups/AbelianQuotient.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TwoRoots.lean](TwoRoots.lean#L12) at line 12
+## Statement of `graphDichotomyOfHypotheses_holds`
 
-~~~lean
-def WeightedCharacterStatement : Prop := ForallGlobalFunctionField fun p l _ _ K _ _ => ∀ (X : Cv K) (F : HE.GK K) (n m : ℕ) (e : HE.GK K → ℤ_[l]), FiniteDimensional K X.F → F ∈ X.G → HasFrobeniusDegree…
-~~~
+In a related module on the import path, [SectionsOfLine.GraphsOfMaps](../../Assembly/SectionsOfLine/GraphsOfMaps.lean#L38) gives the following theorem. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L13) at line 13
+Here $\mathbf{N1}$ denotes `GraphDichotomyOfHypotheses`.
 
-~~~lean
-def IsGraphOfMapOverConstants : Prop := IsClosed (C : Set (HE.GK K × HE.GK K)) ∧ (∀ g, g ∈ X.G ↔ ∃ g', (g, g') ∈ C) ∧
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem graphDichotomyOfHypotheses_holds :
+    GraphDichotomyOfHypotheses
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["GraphsOfMaps"]
+    m2["Main"]
+    m3["CommonFrobenius"]
+    m4["DegreeZeroDivisors"]
+    m5["TwoPointDivisor"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[GraphsOfMaps.Basic](Basic.lean) · [SectionsOfLine.GraphsOfMaps](../../Assembly/SectionsOfLine/GraphsOfMaps.lean) · [Tripod.Main](../Tripod/Main.lean) · [KummerTheory.CommonFrobenius](../KummerTheory/CommonFrobenius.lean) · [KummerTheory.DegreeZeroDivisors](../KummerTheory/DegreeZeroDivisors.lean) · [GraphsOfMaps.TwoPointDivisor](TwoPointDivisor.lean)
 
 ## Files here
 
@@ -65,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunctions | 2 | [GraphsOfMaps/TwoRoots](TwoRoots.lean) → [TrivialZeros/Statement](../../LFunctions/TrivialZeros/Statement.lean) |
 | Assembly | 1 | [GraphsOfMaps/Basic](Basic.lean) → [SectionsOfLine/GraphsOfMaps](../../Assembly/SectionsOfLine/GraphsOfMaps.lean) |
 | FundamentalGroups | 1 | [GraphsOfMaps/Basic](Basic.lean) → [CuspWeights/Continuity](../../FundamentalGroups/CuspWeights/Continuity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [OpenMaps/TargetCurve](OpenMaps/TargetCurve.lean
 
 [OpenMaps/TargetCurve](OpenMaps/TargetCurve.lean) → [Nodes/Curves](../../ProPReciprocityLaw/Eigenforms/Nodes/Curves.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [OpenMaps/TargetCurve.lean](OpenMaps/TargetCurve.lean#L119) at line 119
+## Statement of `mem_additiveMapKernel`
 
-~~~lean
-theorem exists_proP_target_map (p : ℕ) [Fact p.Prime] (hp : p ≠ 2) : ∃ (Y : ClosedProPSurfaceGroup p) (X : ClosedCurveField p) (a : HyperbolicCurves.Cu X Y.Q), SurfaceGroupCocycleLayers.IsSurfaceOrFreeG…
-~~~
+In this subtree, [OpenMaps.AdditiveMaps](OpenMaps/AdditiveMaps.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PadicSeriesOnSheets/OrbitOfCusps.lean](PadicSeriesOnSheets/OrbitOfCusps.lean#L161) at line 161
+- $\lbrace s \rbrace$
 
-~~~lean
-theorem ev_of : CuspOrbitProperty := ev_holds
-~~~
+Here $\mathbf{N1}$ denotes `additiveMapKernel`.
+
+The conclusion is
+
+$$
+s \in \mathbf{N1} \thinspace h \leftrightarrow s \in B \land l \thinspace s = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_additiveMapKernel
+    {s} :
+    s ∈ additiveMapKernel h ↔ s ∈ B ∧ l s = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProPKernel"]
+    m1["AdditiveMaps"]
+    m2["Main"]
+    m3["Part02"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[OpenMaps.ProPKernel](OpenMaps/ProPKernel.lean) · [OpenMaps.AdditiveMaps](OpenMaps/AdditiveMaps.lean) · [Part23.Main](../LemmasTwo/Part23/Main.lean) · [MainResults.Part02](../LemmasTwo/Part26/Part11/MainResults/Part02.lean)
 
 ## Subdirectories
 
@@ -79,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InfiniteGeometricImage | 4 | [ArtinSchreierCurves/PlaceOverThree](ArtinSchreierCurves/PlaceOverThree.lean) → [CyclotomicWeights/LocalOpenImage](../InfiniteGeometricImage/CyclotomicWeights/LocalOpenImage.lean) |
 | ProPReciprocityLaw | 1 | [OpenMaps/TargetCurve](OpenMaps/TargetCurve.lean) → [Nodes/Curves](../../ProPReciprocityLaw/Eigenforms/Nodes/Curves.lean) |
 | VirtuallySolubleAction | 1 | [CuspMatching/OpenSubgroups](CuspMatching/OpenSubgroups.lean) → [CharacterExtension/Part01](../VirtuallySolubleAction/CocyclePaths/CharacterExtension/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

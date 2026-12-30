@@ -16,17 +16,52 @@ One exit from this directory is [Induction](Induction.lean), imported by [Weight
 
 [AdmissibleFunctions/Induction](Induction.lean) → [Triangularization/OpenTriangularSubgroup](../../../InfiniteGeometricImage/WeightsOfLogarithms/Triangularization/OpenTriangularSubgroup.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Induction.lean](Induction.lean#L143) at line 143
+## Statement of `comp_mem_scalarExtendedSpan`
 
-~~~lean
-theorem k1_holds : K1 := by
-~~~
+In this directory, [AdmissibleFunctions.FiniteModule](FiniteModule.lean#L88) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L64) at line 64
+- $\lbrace \varphi : Y \to Y \rbrace$
 
-~~~lean
-theorem k4_of (k1 : K1) (k2 : K2) : K4 := by
-~~~
+- $( h : \forall f \in S , f \thinspace \circ \varphi \in S )$
+
+Here $\mathbf{N1}$ denotes `scalarExtendedSpan`.
+
+The conclusion is
+
+$$
+\forall f \in \mathbf{N1} \thinspace S , f \thinspace \circ \varphi \in \mathbf{N1} \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem comp_mem_scalarExtendedSpan
+    {φ : Y → Y}
+    (h : ∀ f ∈ S, f ∘ φ ∈ S) :
+    ∀ f ∈ scalarExtendedSpan S, f ∘ φ ∈ scalarExtendedSpan S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdmissibleFunctions"]
+    m1["FiniteModule"]
+    m2["Part04"]
+    m3["SumsOfValues"]
+    m4["Tensors"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Statements.AdmissibleFunctions](../Statements/AdmissibleFunctions.lean) · [AdmissibleFunctions.FiniteModule](FiniteModule.lean) · [Assembly.Part04](../Assembly/Part04.lean) · [Representations.SumsOfValues](../Representations/SumsOfValues.lean) · [Representations.Tensors](../Representations/Tensors.lean)
 
 ## Files here
 
@@ -59,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 7 | [AdmissibleFunctions/Basic](Basic.lean) → [Assembly/Part04](../Assembly/Part04.lean) |
 | Representations | 5 | [AdmissibleFunctions/FiniteModule](FiniteModule.lean) → [Representations/SumsOfValues](../Representations/SumsOfValues.lean) |
 | InfiniteGeometricImage | 1 | [AdmissibleFunctions/Induction](Induction.lean) → [Triangularization/OpenTriangularSubgroup](../../../InfiniteGeometricImage/WeightsOfLogarithms/Triangularization/OpenTriangularSubgroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

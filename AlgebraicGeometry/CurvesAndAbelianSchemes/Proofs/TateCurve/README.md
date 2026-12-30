@@ -16,17 +16,56 @@ One exit from this directory is [NormDiscriminant](NormDiscriminant.lean), impor
 
 [TateCurve/NormDiscriminant](NormDiscriminant.lean) → [TateCurve/NormDiscriminant](../../Theorems/EllipticCurves/TateCurve/NormDiscriminant.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NormDiscriminant.lean](NormDiscriminant.lean#L39) at line 39
+## Statement of `xTerm_neg_add_one`
 
-~~~lean
-theorem solution {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
-~~~
+In this directory, [TateCurve.PointYNormalForm](PointYNormalForm.lean#L64) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PointXInverse.lean](PointXInverse.lean#L8) at line 8
+- $( \mathsf{hq0} : q \ne 0 )$
 
-~~~lean
-theorem solution {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K]
-~~~
+- $( \mathsf{hu0} : u \ne 0 )$
+
+- $( \mathsf{hu} : \forall n : \mathbb{Z} , q^{n} \cdot u \ne 1 )$
+
+- $( n : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\mathsf{xTerm} \thinspace q \thinspace u \thinspace ( - ( n + 1 ) ) = \mathsf{tateXTerm} \thinspace ( q^{( n + 1 )} \cdot u^{-1} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem xTerm_neg_add_one
+    (hq0 : q ≠ 0)
+    (hu0 : u ≠ 0)
+    (hu : ∀ n : ℤ, q ^ n * u ≠ 1)
+    (n : ℕ) :
+    xTerm q u (-(n + 1)) = tateXTerm (q ^ (n + 1) * u⁻¹)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["PointYNormalForm"]
+    m2["PointSeries"]
+    m3["DivisorSumSeries"]
+    m4["YCoordinateNormalForm"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Proofs.OpenCommand](../OpenCommand.lean) · [TateCurve.PointYNormalForm](PointYNormalForm.lean) · [TateCurve.PointSeries](../../Definitions/TateCurve/PointSeries.lean) · [TateCurve.DivisorSumSeries](../../Theorems/EllipticCurves/TateCurve/DivisorSumSeries.lean) · [TateCurve.YCoordinateNormalForm](../../Theorems/EllipticCurves/TateCurve/YCoordinateNormalForm.lean)
 
 ## Files here
 
@@ -73,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Theorems | 20 | [TateCurve/NormDiscriminant](NormDiscriminant.lean) → [TateCurve/NormDiscriminant](../../Theorems/EllipticCurves/TateCurve/NormDiscriminant.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

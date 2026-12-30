@@ -16,17 +16,49 @@ One exit from this directory is [PrimitiveRootSystems](PrimitiveRootSystems.lean
 
 [CanonicalGenerators/PrimitiveRootSystems](PrimitiveRootSystems.lean) → [PuncturedLine/MarkingRootsOfUnity](../MarkingRootsOfUnity.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PrimitiveRootSystems.lean](PrimitiveRootSystems.lean#L65) at line 65
+## Statement of `complexCanonicalGeneratorTuple_of_actOnRoots`
 
-~~~lean
-theorem primitiveRootSystems_transitive : Trans_Cut := by
-~~~
+In this directory, [CanonicalGenerators.Main](Main.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L9) at line 9
+- $( \mathsf{hA} : \mathbf{N1} )$
 
-~~~lean
-theorem complexCanonicalGeneratorTuple_of_actOnRoots (hA : GeneratorsActOnRootsByExp) : ComplexCanonicalGeneratorTuple := by
-~~~
+Here $\mathbf{N1}$ denotes `GeneratorsActOnRootsByExp`, $\mathbf{N2}$ denotes `ComplexCanonicalGeneratorTuple`.
+
+The conclusion is
+
+$$
+\mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem complexCanonicalGeneratorTuple_of_actOnRoots
+    (hA : GeneratorsActOnRootsByExp) :
+    ComplexCanonicalGeneratorTuple
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PrimitiveRootSystems"]
+    m1["Main"]
+    m2["FiniteLevels"]
+    m3["TupleLimit"]
+    m4["MarkingRootsOfUnity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CanonicalGenerators.PrimitiveRootSystems](PrimitiveRootSystems.lean) · [CanonicalGenerators.Main](Main.lean) · [CanonicalGenerators.FiniteLevels](FiniteLevels.lean) · [CanonicalGenerators.TupleLimit](TupleLimit.lean) · [PuncturedLine.MarkingRootsOfUnity](../MarkingRootsOfUnity.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MarkingRootsOfUnity.lean | 2 | [CanonicalGenerators/Main](Main.lean) → [PuncturedLine/MarkingRootsOfUnity](../MarkingRootsOfUnity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

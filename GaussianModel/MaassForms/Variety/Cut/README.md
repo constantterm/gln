@@ -16,17 +16,55 @@ One exit from this directory is [Rulings](Rulings.lean), imported by [Heights/Fa
 
 [Cut/Rulings](Rulings.lean) → [FarCycle/Ample](../../../AllRanks/Heights/FarCycle/Ample.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Rulings.lean](Rulings.lean#L119) at line 119
+## Statement of `exists_rep`
 
-~~~lean
-theorem newton (m : i ∈ s) (x : 𝓕.Over X) (v : 𝓕.Box V (Pi.single i δ)) (l : 0 ≤ Λ) (l' : 0 ≤ Λ') :
-~~~
+In this directory, [Cut.Subspaces](Subspaces.lean#L63) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Existence.lean](Existence.lean#L124) at line 124
+- $[ \mathsf{Finite} \thinspace \alpha ]$
 
-~~~lean
-theorem IsPad.hasCut {x α : ℝ} (h : 𝓕.IsPad T κ fun _ => x) (t : 𝓕.Timed V j τ) (v : 𝓕.Even V a) (o : ∀ r : ℕ, 𝓕.Absorbed (T * V ^ r) κ)
-~~~
+- $( X : \mathsf{Sys} \thinspace \Omega )$
+
+- $( Z : \alpha \to \Omega . \mathsf{Sub} \thinspace \mathsf{Unit} )$
+
+The conclusion is
+
+$$
+\exists N \thinspace A , \mathsf{sys} \thinspace N \thinspace A = X \land ( \forall a , \mathsf{Indep} \thinspace N \thinspace ( Z \thinspace a ) ) \land \forall a , \mathsf{Indep} \thinspace A \thinspace ( Z \thinspace a )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_rep
+    [Finite α]
+    (X : Sys Ω)
+    (Z : α → Ω.Sub Unit) :
+    ∃ N A, sys N A = X ∧ (∀ a, Indep N (Z a)) ∧ ∀ a, Indep A (Z a)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Subspaces"]
+    m2["Complement"]
+    m3["SiteRelations"]
+    m4["Systems"]
+    m5["CostMonotonicity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Cut.Defs](Defs.lean) · [Cut.Subspaces](Subspaces.lean) · [RichFields.Complement](../../RichFields/Complement.lean) · [RichFields.SiteRelations](../../RichFields/SiteRelations.lean) · [Cut.Systems](Systems.lean) · [ClassCalculus.CostMonotonicity](../../../RankTwo/BaseChange/ClassCalculus/CostMonotonicity.lean)
 
 ## Files here
 
@@ -72,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RiemannRoch | 4 | [Cut/Basic](Basic.lean) → [RiemannRoch/LineBundles](../RiemannRoch/LineBundles.lean) |
 | Roof | 3 | [Cut/Basic](Basic.lean) → [Roof/LargeNumbers](../Roof/LargeNumbers.lean) |
 | Axiomatic | 2 | [Cut/Basic](Basic.lean) → [Roofs/IndependentSums](../Axiomatic/Roofs/IndependentSums.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

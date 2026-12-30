@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/MeanV
 
 [SpacedPointMeans/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L267) at line 267
+## Statement of `η₀_mem`
 
-~~~lean
-theorem ArtinGalois.MeanValueTheory.spacedPointMean_holds : ArtinGalois.MeanValueTheory.FlatDifferenceMeanReduction := by
-~~~
+In this directory, [SpacedPointMeans.CoefficientMajorant](CoefficientMajorant.lean#L205) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FamilyMajorant.lean](FamilyMajorant.lean#L222) at line 222
+- $( \nu : \mathbb{R} )$
 
-~~~lean
-theorem exists_family_majorant {c : Consts} {W : TowerWithFamilies B} (hW : W.Ax c) (h k : ℕ) :
-~~~
+The conclusion is
+
+$$
+0 \le \eta_{0} \thinspace \nu \land \eta_{0} \thinspace \nu \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem η₀_mem
+    (ν : ℝ) :
+    0 ≤ η₀ ν ∧ η₀ ν ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["CoefficientMajorant"]
+    m2["Monomials"]
+    m3["BasicEstimates"]
+    m4["FamilyMajorant"]
+    m5["PairSums"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [SpacedPointMeans.CoefficientMajorant](CoefficientMajorant.lean) · [ExponentialSeries.Monomials](../ExponentialSeries/Monomials.lean) · [MeanValueTheory.BasicEstimates](../../Statements/MeanValueTheory/BasicEstimates.lean) · [SpacedPointMeans.FamilyMajorant](FamilyMajorant.lean) · [SpacedPointMeans.PairSums](PairSums.lean)
 
 ## Files here
 
@@ -57,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MeanValueAssembly | 1 | [SpacedPointMeans/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

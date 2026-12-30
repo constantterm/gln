@@ -16,17 +16,53 @@ One exit from this directory is [CyclotomicCharacterPower](CyclotomicCharacterPo
 
 [TwistedConjugation/CyclotomicCharacterPower](CyclotomicCharacterPower.lean) → [UnramifiedCharacterBound/Reduction](../UnramifiedCharacterBound/Reduction.lean) → … 22 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CyclotomicCharacterPower.lean](CyclotomicCharacterPower.lean#L6) at line 6
+## Statement of `mem_valuationSubringImage_iff`
 
-~~~lean
-theorem powerActsByCyclotomicChar_holds : PowerActsByCyclotomicChar := by
-~~~
+In this directory, [TwistedConjugation.UnramifiedSubgroup](UnramifiedSubgroup.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Dynamics.lean](Dynamics.lean#L11) at line 11
+- $( s : \mathbf{N1} \thinspace E \thinspace A )$
 
-~~~lean
-theorem normalizerDynamicsCharBound_of_finite_of_bounded (hF : UnramifiedCharsFinite) (hX : TwistedFixedCharsBounded) : NormalizerDynamicsCharBound := by
-~~~
+- $( W : \mathbf{N2} \thinspace A )$
+
+- $( a : A )$
+
+Here $\mathbf{N1}$ denotes `GaloisClosureAutGroup`, $\mathbf{N2}$ denotes `ValuationSubring`, $\mathbf{N3}$ denotes `ValuationSubringImage`.
+
+The conclusion is
+
+$$
+a \in \mathbf{N3} \thinspace s \thinspace W \leftrightarrow s . \mathsf{symm} \thinspace a \in W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_valuationSubringImage_iff
+    (s : GaloisClosureAutGroup E A)
+    (W : ValuationSubring A)
+    (a : A) :
+    a ∈ ValuationSubringImage s W ↔ s.symm a ∈ W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InertiaNormal"]
+    m1["UnramifiedSubgroup"]
+    m2["Statements"]
+    m3["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[TameInertia.InertiaNormal](../../Valuations/TameInertia/InertiaNormal.lean) · [TwistedConjugation.UnramifiedSubgroup](UnramifiedSubgroup.lean) · [UnramifiedCharacterBound.Statements](../UnramifiedCharacterBound/Statements.lean) · [TwistedConjugation.Defs](Defs.lean)
 
 ## Files here
 
@@ -63,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | UnramifiedCharacterBound | 4 | [TwistedConjugation/CyclotomicCharacterPower](CyclotomicCharacterPower.lean) → [UnramifiedCharacterBound/Reduction](../UnramifiedCharacterBound/Reduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

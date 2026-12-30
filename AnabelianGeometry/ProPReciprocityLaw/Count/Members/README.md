@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AnabelianGeometr
 
 [Members/Main](Main.lean) → [ProPReciprocityLaw/Assembly](../../Assembly.lean) → [ProPReciprocityLaw/Main](../../Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L31) at line 31
+## Statement of `aeval_eigenvalue`
 
-~~~lean
-theorem membersAgree_of (odd : p ≠ 2) (count : ∀ ι : ℂ ≃+* ℂ_[p], LocalMapsAreGlobal ι)
-~~~
+In this directory, [Members.Parts](Parts.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Parts.lean](Parts.lean#L113) at line 113
+- $[ \mathsf{Nontrivial} \thinspace V ]$
 
-~~~lean
-theorem parts_agree (count : LocalMapsAreGlobal ι) (facts : TateFacts)
-~~~
+The conclusion is
+
+$$
+\mathsf{aeval} \thinspace A . \mathsf{eigenvalue} \thinspace ( \mathsf{minpoly} \thinspace \mathbb{Q} \thinspace ( A . \varphi . \mathsf{map} \thinspace ( \mathsf{Int} . \mathsf{cast} : \mathbb{Z} \to \mathbb{Q} ) ) ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem aeval_eigenvalue
+    [Nontrivial V] :
+    aeval A.eigenvalue (minpoly ℚ (A.φ.map (Int.cast : ℤ → ℚ))) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Galois"]
+    m1["Parts"]
+    m2["Eigenbasis"]
+    m3["Reduction"]
+    m4["Curve"]
+    m5["GoodReduction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Members.Galois](Galois.lean) · [Members.Parts](Parts.lean) · [Members.Eigenbasis](Eigenbasis.lean) · [Count.Reduction](../Reduction.lean) · [Members.Curve](Curve.lean) · [Summands.GoodReduction](../../ReciprocityAtEveryPrime/Summands/GoodReduction.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Cusps | 1 | [Members/Steps](Steps.lean) → [Cusps/Conjugates](../../Cusps/Conjugates.lean) |
 | PrimeTwo | 1 | [Members/Main](Main.lean) → [TranscendenceDegreeCount/TwistedHomologyOfLevels](../../PrimeTwo/TranscendenceDegreeCount/TwistedHomologyOfLevels.lean) |
 | ReciprocityAtEveryPrime | 1 | [Members/Parts](Parts.lean) → [Summands/GoodReduction](../../ReciprocityAtEveryPrime/Summands/GoodReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

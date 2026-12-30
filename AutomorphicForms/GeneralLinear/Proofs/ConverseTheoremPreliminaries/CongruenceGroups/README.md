@@ -16,17 +16,58 @@ One exit from this directory is [CompactOpen](CompactOpen.lean), imported by [Ar
 
 [CongruenceGroups/CompactOpen](CompactOpen.lean) → [CuspidalSubspaces/LevelAveraging](../../ArchimedeanConverse/CuspidalSubspaces/LevelAveraging.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CompactOpen.lean](CompactOpen.lean#L46) at line 46
+## Statement of `pos_lb`
 
-~~~lean
-theorem main : St_base → St_f1 := by
-~~~
+In this directory, [CongruenceGroups.WeakApproximation](WeakApproximation.lean#L95) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeakApproximation.lean](WeakApproximation.lean#L158) at line 158
+- $\lbrace \iota : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem main : St_base → CongruenceSubgroupWeakApproximation := fun h k _ _ n T M =>
-~~~
+- $( s : \mathsf{Finset} \thinspace \iota )$
+
+- $( f : \iota \to \mathbb{R} )$
+
+- $( \mathsf{hf} : \forall i \in s , 0 \lt f \thinspace i )$
+
+The conclusion is
+
+$$
+\exists \delta : \mathbb{R} , 0 \lt \delta \land \forall i \in s , \delta \le f \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pos_lb
+    {ι : Type}
+    (s : Finset ι)
+    (f : ι → ℝ)
+    (hf : ∀ i ∈ s, 0 < f i) :
+    ∃ δ : ℝ, 0 < δ ∧ ∀ i ∈ s, δ ≤ f i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WhittakerSumBounds"]
+    m1["CongruenceGroups.<br/>WeakApproximation"]
+    m2["Moduli"]
+    m3["WeakAdditive"]
+    m4["DeepLevel"]
+    m5["Approximation.<br/>WeakApproximation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ConverseTheoremPreliminaries.WhittakerSumBounds](../../../ConverseTheoremPreliminaries/WhittakerSumBounds.lean) · [CongruenceGroups.WeakApproximation](WeakApproximation.lean) · [AdelicGroup.Moduli](../../AdelicAnalysis/AdelicGroup/Moduli.lean) · [Approximation.WeakAdditive](../../AdelicAnalysis/Approximation/WeakAdditive.lean) · [Preliminaries.DeepLevel](../../EigenvectorFromZeros/Preliminaries/DeepLevel.lean) · [Approximation.WeakApproximation](../../EigenvectorFromZeros/Approximation/WeakApproximation.lean)
 
 ## Files here
 
@@ -62,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanConverse | 1 | [CongruenceGroups/CompactOpen](CompactOpen.lean) → [CuspidalSubspaces/LevelAveraging](../../ArchimedeanConverse/CuspidalSubspaces/LevelAveraging.lean) |
 | EisensteinSums | 1 | [CongruenceGroups/WeakApproximation](WeakApproximation.lean) → [HeightBounds/Density](../../EisensteinSums/HeightBounds/Density.lean) |
 | FiniteTemperedness | 1 | [CongruenceGroups/CompactOpen](CompactOpen.lean) → [AdaptedVector/LevelFunctions](../../FiniteTemperedness/AdaptedVector/LevelFunctions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

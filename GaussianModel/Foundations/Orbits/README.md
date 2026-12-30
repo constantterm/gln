@@ -16,17 +16,47 @@ One exit from this directory is [ClosedOrbits](ClosedOrbits.lean), imported by [
 
 [Orbits/ClosedOrbits](ClosedOrbits.lean) → [Zeros/Defs](../Zeros/Defs.lean) → [Statement/FieldOfIntegers](../Statement/FieldOfIntegers.lean) → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [ClosedOrbits.lean](ClosedOrbits.lean#L143) at line 143
+## Statement of `exists_small`
 
-~~~lean
-theorem eq_of_mem (v : c.Periodic) {s s' : Z} (m : s ∈ domain v.period) (m' : s' ∈ domain v.period) (h : s⁻¹ * s' ∈ c.stab v.place) : s = s' := by
-~~~
+In this directory, [Orbits.ExactReturn](ExactReturn.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L7) at line 7
+- $( \mathsf{lie} : Z . \mathsf{Lie} )$
 
-~~~lean
-class CurvesHaveGraphs : Prop where
-~~~
+The conclusion is
+
+$$
+\exists r \gt 0 , \mathsf{Small} \thinspace Z \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_small
+    (lie : Z.Lie) :
+    ∃ r > 0, Small Z r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HaarVolume"]
+    m1["ExactReturn"]
+    m2["Primes"]
+    m3["Code"]
+    m4["Theorems"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Flow.HaarVolume](../Flow/HaarVolume.lean) · [Orbits.ExactReturn](ExactReturn.lean) · [Orbits.Primes](Primes.lean) · [Defs.Code](../Defs/Code.lean) · [Orbits.Theorems](Theorems.lean)
 
 ## Files here
 
@@ -73,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllRanks | 1 | [Orbits/LinearAlgebra](LinearAlgebra.lean) → [Cone/CoordinateDirections](../../AllRanks/ShtukaField/Cone/CoordinateDirections.lean) |
 | Arakelov | 1 | [Orbits/IndependentConditions](IndependentConditions.lean) → [Places/GenericPlaces](../../Arakelov/Places/GenericPlaces.lean) |
 | Assembly | 1 | [Orbits/Main](Main.lean) → [Assembly/CurveTheorems](../Assembly/CurveTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [AlgebraicFamilies](AlgebraicFamilies.lean), imp
 
 [Values/AlgebraicFamilies](AlgebraicFamilies.lean) → [Curve/Values](../Values.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AlgebraicFamilies.lean](AlgebraicFamilies.lean#L52) at line 52
+## Statement of `jets_le`
 
-~~~lean
-theorem exists_of_family [l.NeBot] (le : l ≤ far G P) (c : R.Countable) (a : ∀ᶠ y in l, On R (A y) ∧ rk (A y) = r)
-~~~
+In this directory, [Values.GeneralPointSets](GeneralPointSets.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenericPoints.lean](GenericPoints.lean#L106) at line 106
+- $\lbrace \mu : \mathbb{R} \rbrace$
 
-~~~lean
-theorem smul_pt {g : G} (h : g • v.pt = v.pt) (y : P) : g • y = y := by
-~~~
+The conclusion is
+
+$$
+T . \mathsf{jets} \thinspace E \thinspace S \thinspace X \le \varepsilon \cdot \mu \leftrightarrow \mathsf{exc} \thinspace S \thinspace ( T . \mathsf{mark} \thinspace E \thinspace X ) \le T . \mathsf{unit} \cdot \mu \cdot \varepsilon
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem jets_le
+    {μ : ℝ} :
+    T.jets E S X ≤ ε * μ ↔ exc S (T.mark E X) ≤ T.unit * μ * ε
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConstantExtension"]
+    m1["GeneralPointSets"]
+    m2["AlgebraicFamilies"]
+    m3["Diagonal"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Values.ConstantExtension](ConstantExtension.lean) · [Values.GeneralPointSets](GeneralPointSets.lean) · [Values.AlgebraicFamilies](AlgebraicFamilies.lean) · [Values.Diagonal](Diagonal.lean)
 
 ## Files here
 
@@ -62,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Values.lean | 2 | [Values/AlgebraicFamilies](AlgebraicFamilies.lean) → [Curve/Values](../Values.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

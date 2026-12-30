@@ -16,17 +16,52 @@ One exit from this directory is [RankPreservation](RankPreservation.lean), impor
 
 [Valuations/RankPreservation](RankPreservation.lean) → [GaloisClosure/FrobeniusClassWeil](../GaloisClosure/FrobeniusClassWeil.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RankPreservation.lean](RankPreservation.lean#L67) at line 67
+## Statement of `red_eq_iff`
 
-~~~lean
-theorem Typical.isFrob [Sheaves O.L] [Places O.L] {N : GaussianFoundations.Integers.Cover O.codes.Θ Z} (h : 𝔊.Typical N φ) {F : Type} [Field F] [NumberField F] {i}
-~~~
+In this directory, [Valuations.FrobeniusContraction](FrobeniusContraction.lean#L76) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExtensionToCovers.lean](ExtensionToCovers.lean#L59) at line 59
+- $( a : N . \mathsf{field} \thinspace X )$
 
-~~~lean
-theorem exists_isDiagonal [ValuedField Ω] {M : GaussianFoundations.Integers.Cover Θ Z'} {f} (r : Legs.Restricts N M f) (ξ : PartialFieldEmb N.field k) {x : SitedFieldEmbedding K Ω}
-~~~
+- $( b : N . \mathsf{field} \thinspace Y )$
+
+The conclusion is
+
+$$
+\mathsf{red} \thinspace ( e \thinspace X ) = \mathsf{red} \thinspace ( e \thinspace Y ) \leftrightarrow \mathsf{red} \thinspace ( x \thinspace ( N . \mathsf{act} \thinspace g \thinspace X ) ) = \mathsf{red} \thinspace ( x \thinspace ( N . \mathsf{act} \thinspace g \thinspace Y ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem red_eq_iff
+    (a : N.field X)
+    (b : N.field Y) :
+    red (e X) = red (e Y) ↔ red (x (N.act g X)) = red (x (N.act g Y))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Proportional"]
+    m1["FrobeniusContraction"]
+    m2["ConstantOnOrbits"]
+    m3["Reduction"]
+    m4["SoundPlace"]
+    m5["SameReduction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Valuations.Proportional](Proportional.lean) · [Valuations.FrobeniusContraction](FrobeniusContraction.lean) · [FixedLeg.ConstantOnOrbits](../../../MaassForms/TwoLegs/FixedLeg/ConstantOnOrbits.lean) · [Sheets.Reduction](../Reduction.lean) · [Valuations.SoundPlace](SoundPlace.lean) · [Splitting.SameReduction](../Splitting/SameReduction.lean)
 
 ## Files here
 
@@ -70,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Tightness | 2 | [Valuations/RankPreservation](RankPreservation.lean) → [Tightness/Main](../Tightness/Main.lean) |
 | Local | 1 | [Valuations/RankPreservation](RankPreservation.lean) → [SpecialPoints/TwoLegs](../../Local/SpecialPoints/TwoLegs.lean) |
 | Main.lean | 1 | [Valuations/RankPreservation](RankPreservation.lean) → [Sheets/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

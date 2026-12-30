@@ -16,17 +16,48 @@ One exit from this directory is [Charts](Charts.lean), imported by [Foundations/
 
 [FormMember/Charts](Charts.lean) → [JetTheory/Digits](../Digits.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Charts.lean](Charts.lean#L144) at line 144
+## Statement of `exists_finitaryGL_apply_basis_eq`
 
-~~~lean
-theorem bands_link (ι ι' : ℕ ↪ ℕ) {d : Vec p} (hd : d ≠ 0) :
-~~~
+In this directory, [FormMember.Charts](Charts.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Member.lean](Member.lean#L111) at line 111
+- $\lbrace d : \mathsf{Vec} \thinspace p \rbrace$
 
-~~~lean
-theorem hyperplaneFiltration_flat : hyperplaneFiltration W ι (eStar p 0 + eStar p 1) ⊞₂ hyperplaneFiltration W ι (eStar p 1) =
-~~~
+- $( \mathsf{hd} : d \ne 0 )$
+
+The conclusion is
+
+$$
+\exists g : \mathsf{FinitaryGL} \thinspace p , g . 1 \thinspace ( e \thinspace p \thinspace 0 ) = d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_finitaryGL_apply_basis_eq
+    {d : Vec p}
+    (hd : d ≠ 0) :
+    ∃ g : FinitaryGL p, g.1 (e p 0) = d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Member"]
+    m1["Charts"]
+    m2["Digits"]
+    m3["Jets"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[FormMember.Member](Member.lean) · [FormMember.Charts](Charts.lean) · [JetTheory.Digits](../Digits.lean) · [JetTheory.Jets](../Jets.lean)
 
 ## Files here
 
@@ -56,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Digits.lean | 1 | [FormMember/Charts](Charts.lean) → [JetTheory/Digits](../Digits.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

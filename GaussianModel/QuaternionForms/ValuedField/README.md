@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [QuaternionForms/
 
 [ValuedField/Main](Main.lean) → [Disc/Scaling](../Disc/Scaling.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L52) at line 52
+## Statement of `Valued.Basic.exists_int_inv`
 
-~~~lean
-theorem pole_eq_poleAt (a : E) : pole a = poleAt 0 a := rfl
-~~~
+In this subtree, [Splitting.Divisibility](Splitting/Divisibility.lean#L68) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Depth/Main.lean](Depth/Main.lean#L192) at line 192
+- $( h : \mathsf{Within} \thinspace 0 \thinspace 0 \thinspace a )$
 
-~~~lean
-theorem ValuedFieldHom.int_injective : Injective (ValuedFieldHom.int : (E →ᵥ E') → 𝒪 E →ᵣ 𝒪 E') := fun φ ψ h =>
-~~~
+The conclusion is
+
+$$
+\exists b , a \cdot b = 1 \land b \cdot a = 1 \land 0 \le v \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Valued.Basic.exists_int_inv
+    (h : Within 0 0 a) :
+    ∃ b, a * b = 1 ∧ b * a = 1 ∧ 0 ≤ v b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Divisibility"]
+    m2["Field"]
+    m3["Splittings"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ValuedField.Defs](Defs.lean) · [Splitting.Divisibility](Splitting/Divisibility.lean) · [ValuedField.Field](Field.lean) · [Splitting.Splittings](Splitting/Splittings.lean)
 
 ## Subdirectories
 
@@ -70,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Specialisation | 8 | [GenericMaps/Results](GenericMaps/Results.lean) → [Points/Main](../Specialisation/Points/Main.lean) |
 | Length | 6 | [Residue/Results](Residue/Results.lean) → [Rank/Main](../Length/Rank/Main.lean) |
 | Plane | 6 | [GenericMaps/Results](GenericMaps/Results.lean) → [Basic/Functions](../Plane/Basic/Functions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

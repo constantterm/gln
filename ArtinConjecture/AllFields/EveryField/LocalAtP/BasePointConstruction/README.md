@@ -16,11 +16,48 @@ One exit from this directory is [Sum/Family](Sum/Family.lean), imported by [Loca
 
 [Sum/Family](Sum/Family.lean) → [AnticyclotomicBase/Growth](../AnticyclotomicBase/Growth.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Sum/Family.lean](Sum/Family.lean#L17) at line 17
+## Statement of `exists_slice_ne`
 
-~~~lean
-theorem sum_fam (s : Seeds D) (l : D.IsLevel A.set s.S)
-~~~
+In this subtree, [Root.SubstitutionInjective](Root/SubstitutionInjective.lean#L76) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace f : \mathsf{MvPowerSeries} \thinspace \tau \thinspace R \rbrace$
+
+- $( \mathsf{hf} : f \ne 0 )$
+
+The conclusion is
+
+$$
+\exists \beta , ( \forall j \notin T , \beta \thinspace j = 0 ) \land \mathsf{slice} \thinspace T \thinspace \beta \thinspace f \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_slice_ne
+    {f : MvPowerSeries τ R}
+    (hf : f ≠ 0) :
+    ∃ β, (∀ j ∉ T, β j = 0) ∧ slice T β f ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Multiplier"]
+    m1["SubstitutionInjective"]
+    m2["Substitution"]
+    m3["Existence"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Root.Multiplier](Root/Multiplier.lean) · [Root.SubstitutionInjective](Root/SubstitutionInjective.lean) · [Root.Substitution](Root/Substitution.lean) · [Points.Existence](Points/Existence.lean)
 
 ## Subdirectories
 
@@ -51,5 +88,3 @@ theorem sum_fam (s : Seeds D) (l : D.IsLevel A.set s.S)
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AnticyclotomicBase | 1 | [Sum/Family](Sum/Family.lean) → [AnticyclotomicBase/Growth](../AnticyclotomicBase/Growth.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

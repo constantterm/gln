@@ -16,17 +16,47 @@ One exit from this directory is [Forms/Main](Forms/Main.lean), imported by [Cano
 
 [Forms/Main](Forms/Main.lean) → [LimitComparison/Purity](../../LimitComparison/Purity.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Forms/Main.lean](Forms/Main.lean#L152) at line 152
+## Statement of `layer_le_gens`
 
-~~~lean
-theorem Twigs.of_pure {Ω : Lin} [Tensor Ω] [Complete Ω] {G : DimGroup} {P : Type} [MulAction G P] {S : Variety Ω G P} {v : S.Var} {Z : ∀ p, (C p).Twinned} (h : Q.Carries v Z)
-~~~
+In this directory, [RationalGenerators.Layers](Layers.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Lifts/BasedLinesWide.lean](Lifts/BasedLinesWide.lean#L78) at line 78
+- $( p : 0 \le s )$
 
-~~~lean
-theorem Broad.wide (h : Broad X σ) : Wide X σ.div := fun u e ⟨e₀, e₁⟩ => by
-~~~
+The conclusion is
+
+$$
+\mathsf{layer} \thinspace s \thinspace M \thinspace J \le s \cdot \mathsf{gens} \thinspace M \thinspace J
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem layer_le_gens
+    (p : 0 ≤ s) :
+    layer s M J ≤ s * gens M J
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BalancedLattice"]
+    m1["Layers"]
+    m2["Descent.RationalSections"]
+    m3["RationalGenerators.<br/>RationalSections"]
+    m4["DepthRange"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Descent.BalancedLattice](../../Descent/BalancedLattice.lean) · [RationalGenerators.Layers](Layers.lean) · [Descent.RationalSections](../../Descent/RationalSections.lean) · [RationalGenerators.RationalSections](RationalSections.lean) · [RationalGenerators.DepthRange](DepthRange.lean)
 
 ## Subdirectories
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FlatLines | 1 | [Forms/Defs](Forms/Defs.lean) → [FlatLines/Main](../FlatLines/Main.lean) |
 | Lech | 1 | [Lifts/BasedLinesWide](Lifts/BasedLinesWide.lean) → [Lech/GaussValues](../Lech/GaussValues.lean) |
 | LimitComparison | 1 | [Forms/Main](Forms/Main.lean) → [LimitComparison/Purity](../../LimitComparison/Purity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

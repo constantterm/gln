@@ -16,17 +16,52 @@ One exit from this directory is [CuspidalClosure](CuspidalClosure.lean), importe
 
 [MatrixLatticeDatum/CuspidalClosure](CuspidalClosure.lean) → [TwistedSpectralSide/SpectralLocalisation](../TwistedSpectralSide/SpectralLocalisation.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CuspidalClosure.lean](CuspidalClosure.lean#L38) at line 38
+## Statement of `rho_lat`
 
-~~~lean
-theorem hom_back {G : Type} [Group G] [TopologicalSpace G] (h : CuspRep Γ 𝒩 μ D σ) (hD : IsFundamentalDomain Γ D μ)
-~~~
+In this directory, [MatrixLatticeDatum.TwistingAutomorphism](TwistingAutomorphism.lean#L97) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SmoothedCuspFormsBounded.lean](SmoothedCuspFormsBounded.lean#L72) at line 72
+- $( c : \mathbb{R} )$
 
-~~~lean
-theorem clSmt (S : Sym A₁.ArchimedeanGLProduct A' ι κ) : HasBoundedSmoothedCuspForms d S := by
-~~~
+- $( x : \mathsf{GA} \thinspace E \thinspace ( \mathsf{Fin} \thinspace ( 2 \cdot n + 1 ) ) )$
+
+The conclusion is
+
+$$
+x \in \mathsf{Gam} \thinspace E \thinspace ( 2 \cdot n + 1 ) \thinspace c \leftrightarrow \mathsf{rhoH} \thinspace x \in \mathsf{Gam} \thinspace E \thinspace ( 2 \cdot n + 1 ) \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rho_lat
+    (c : ℝ)
+    (x : GA E (Fin (2 * n + 1))) :
+    x ∈ Gam E (2 * n + 1) c ↔ rhoH x ∈ Gam E (2 * n + 1) c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ArchimedeanCoordinates"]
+    m1["TwistingAutomorphism"]
+    m2["RestrictedProduct"]
+    m3["Main"]
+    m4["Statements"]
+    m5["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[MatrixLatticeDatum.ArchimedeanCoordinates](ArchimedeanCoordinates.lean) · [MatrixLatticeDatum.TwistingAutomorphism](TwistingAutomorphism.lean) · [GeneralLinearGroup.RestrictedProduct](../../Adeles/GeneralLinearGroup/RestrictedProduct.lean) · [CuspidalSpectrum.Main](../../AutomorphicForms/CuspidalSpectrum/Main.lean) · [MatrixLatticeDatum.Statements](Statements.lean) · [LatticeDatum.Defs](../../AutomorphicForms/LatticeDatum/Defs.lean)
 
 ## Files here
 
@@ -71,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RealGroups | 3 | [MatrixLatticeDatum/ProductCoefficientSystem](ProductCoefficientSystem.lean) → [UnitaryCohomology/ProductLaplacians](../../RealGroups/UnitaryCohomology/ProductLaplacians.lean) |
 | Assembly | 1 | [MatrixLatticeDatum/Main](Main.lean) → [UnitaryBaseChange/ConditionalLift](../../Assembly/UnitaryBaseChange/ConditionalLift.lean) |
 | DivisionAlgebraLattices | 1 | [MatrixLatticeDatum/ArchimedeanCoordinates](ArchimedeanCoordinates.lean) → [DivisionAlgebraLattices/CocompactLatticeData](../DivisionAlgebraLattices/CocompactLatticeData.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [Subrings](Subrings.lean), imported by [AbcAndZe
 
 [Interpolant/Subrings](Subrings.lean) → [WittVanishing/VanishingRange](../VanishingRange.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Subrings.lean](Subrings.lean#L68) at line 68
+## Statement of `card_variable_le`
 
-~~~lean
-theorem smallInterpolantsAbove_rat : SmallInterpolantsAbove n T (⊤ : Subring (𝓞 ℚ)) := by
-~~~
+In this directory, [Interpolant.Fractions](Fractions.lean#L258) gives the following theorem. Section variables and instances remain in scope.
 
-From [Fractions.lean](Fractions.lean#L404) at line 404
+The conclusion is
 
-~~~lean
-theorem exists_isFarChain {a : ℕ} (a_pos : 0 < a) (a_le : log a ≤ S.U) : ∃ ℓ : ℕ, 1 < ℓ ∧
-~~~
+$$
+( \mathsf{Fintype} . \mathsf{card} \thinspace P . \mathsf{Variable} : \mathbb{R} ) \le S . L^{5}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem card_variable_le :
+    (Fintype.card P.Variable : ℝ) ≤ S.L ^ 5
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Fractions"]
+    m2["LemmasPart03"]
+    m3["Subrings"]
+    m4["Points"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Interpolant.Defs](Defs.lean) · [Interpolant.Fractions](Fractions.lean) · [Compatibility02.LemmasPart03](../../../../ForMathlib/Compatibility02/LemmasPart03.lean) · [Interpolant.Subrings](Subrings.lean) · [FiltrationLiouville.Points](../FiltrationLiouville/Points.lean) · [FractionHeight.Main](../FractionHeight/Main.lean)
 
 ## Files here
 
@@ -57,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FractionHeight | 2 | [Interpolant/Fractions](Fractions.lean) → [FractionHeight/Main](../FractionHeight/Main.lean) |
 | FiltrationLiouville | 1 | [Interpolant/Fractions](Fractions.lean) → [FiltrationLiouville/Points](../FiltrationLiouville/Points.lean) |
 | VanishingRange.lean | 1 | [Interpolant/Subrings](Subrings.lean) → [WittVanishing/VanishingRange](../VanishingRange.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

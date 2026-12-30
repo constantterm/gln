@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [ShimuraCurve/Main](Main.lean) → [JacquetLanglands/Main](../../AutomorphicForms/JacquetLanglands/Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L45) at line 45
+## Statement of `out_mem_iwahoriGL2_iff`
 
-~~~lean
-theorem g1_of (g : Geo) (kit : A.AllAdelicUnitaryGroupFacts) (jl : SimpleTraceFormula.LocalJacquetLanglandsTransfer) (mi : MatchedConjugateIffConjugate) (al : QuaternionAlgebraExists) :
-~~~
+In this directory, [ShimuraCurve.JointEigenvectors](JointEigenvectors.lean#L558) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HeckeCharacterTwist.lean](HeckeCharacterTwist.lean#L44) at line 44
+- $( k : \mathbf{N1} \thinspace s )$
 
-~~~lean
-theorem tw (hCr : UnitarySimilitudeShimura.CrystallineSemisimplificationTwist) (h5 : X5) : CentralCharacterTwist := by
-~~~
+Here $\mathbf{N1}$ denotes `IwahoriCosetSpace`.
+
+The conclusion is
+
+$$
+k . \mathsf{out} . 1 \in \mathsf{IwahoriGL2} \thinspace s \leftrightarrow k = k_{1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem out_mem_iwahoriGL2_iff
+    (k : IwahoriCosetSpace s) :
+    k.out.1 ∈ IwahoriGL2 s ↔ k = k₁
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StableSubspaces"]
+    m1["JointEigenvectors"]
+    m2["Statements"]
+    m3["Places"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ShimuraCurve.StableSubspaces](StableSubspaces.lean) · [ShimuraCurve.JointEigenvectors](JointEigenvectors.lean) · [ShimuraCurve.Statements](Statements.lean) · [UnitaryGroups.Places](../UnitaryGroups/Places.lean) · [ShimuraCurve.Main](Main.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AutomorphicForms | 1 | [ShimuraCurve/Main](Main.lean) → [JacquetLanglands/Main](../../AutomorphicForms/JacquetLanglands/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

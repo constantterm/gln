@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [AllRanks/Twisted
 
 [Lang/Main](Main.lean) → [Twisted/Main](../Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L120) at line 120
+## Statement of `exists_scalar_inv`
 
-~~~lean
-theorem hasLang_of {A : Maass.Curve k (Addr n) (Fin n → 𝔸)} {j : SitedFieldEmbedding k m.field} (mem : ∀ T ∈ A.frames, T.map j ∈ m.isGeneric.line.frames) :
-~~~
+In this directory, [Lang.Factors](Factors.lean#L174) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DiagonalFactors.lean](DiagonalFactors.lean#L207) at line 207
+- $( S : \mathsf{ZMod} \thinspace p \to \mathbb{R} )$
 
-~~~lean
-theorem isCross (p : 0 < δ) (et : (∫ ξ, ‖hat q.κ ξ‖) + δ / 2 = t) (lt : t ≤ s.g.T.width) (z : 0 < r) (le : ∀ u, 2 * q.β u ≤ r)
-~~~
+The conclusion is
+
+$$
+\exists a , P . \mathsf{op} \thinspace ( a \cdot \mathsf{scalarSq} \thinspace Q \thinspace S ) = P . \mathsf{op} \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_scalar_inv
+    (S : ZMod p → ℝ) :
+    ∃ a, P.op (a * scalarSq Q S) = P.op 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Action"]
+    m1["Factors"]
+    m2["Matrices"]
+    m3["Limit"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Lang.Action](Action.lean) · [Lang.Factors](Factors.lean) · [Lang.Matrices](Matrices.lean) · [Lang.Limit](Limit.lean)
 
 ## Files here
 
@@ -70,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Lang/Main](Main.lean) → [Twisted/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

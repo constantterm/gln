@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [PiecesTheorem/Li
 
 [Global/Main](Main.lean) → [LimitSubmodules/MatrixRanks](../../LimitSubmodules/MatrixRanks.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L210) at line 210
+## Statement of `up_comp`
 
-~~~lean
-theorem grows (above : ∀ j, T.Above o (b j) ∧ T.Ample L (b j)) (ample : ∀ r, T.Ample L (c r) ∧ IsConvex (c r - o).1) :
-~~~
+In this directory, [Global.BigradedPresentation](BigradedPresentation.lean#L59) gives the following theorem. Section variables and instances remain in scope.
 
-From [PoleSpans.lean](PoleSpans.lean#L203) at line 203
+The conclusion is
 
-~~~lean
-theorem mul_eq_zero (G : (inner R).Folding deg) (count : U.Countable) (on : Lies (B.rows ∪ N.site '' U) w) (all : ∀ x s, G.IsPolar (T.deg 1) x s → Lies (N.site '' U)ᶜ x → e * x * w = 0)
-~~~
+$$
+\forall z , \mathsf{up} \thinspace W . \psi \thinspace ( \mathsf{up} \thinspace W . j \thinspace z ) = \mathsf{up} \thinspace \varphi \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem up_comp :
+    ∀ z, up W.ψ (up W.j z) = up φ z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RealLengths"]
+    m1["BigradedPresentation"]
+    m2["SolutionSpans"]
+    m3["GenericRanks"]
+    m4["MatchingSubspaces"]
+    m5["SaturatedImageLattice"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SubspaceLattice.RealLengths](../../../Products/SubspaceLattice/RealLengths.lean) · [Global.BigradedPresentation](BigradedPresentation.lean) · [Matrices.SolutionSpans](../SolutionSpans.lean) · [Matrices.GenericRanks](../GenericRanks.lean) · [Global.MatchingSubspaces](MatchingSubspaces.lean) · [Boxes.SaturatedImageLattice](../../Comparison/Boxes/SaturatedImageLattice.lean)
 
 ## Files here
 
@@ -77,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Fibres | 4 | [Global/Main](Main.lean) → [Subquotient/SectionJets](../../../Fibres/Refinement/Subquotient/SectionJets.lean) |
 | Terms | 3 | [Global/PoleSpans](PoleSpans.lean) → [Terms/QuotientPoles](../../Terms/QuotientPoles.lean) |
 | LimitSubmodules | 2 | [Global/Main](Main.lean) → [LimitSubmodules/MatrixRanks](../../LimitSubmodules/MatrixRanks.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

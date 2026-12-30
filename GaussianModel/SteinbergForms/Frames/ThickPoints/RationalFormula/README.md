@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [Frames/ThickPoin
 
 [RationalFormula/Main](Main.lean) → [ThickPoints/ProportionalOrders](../ProportionalOrders.lean) → … 15 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L33) at line 33
+## Statement of `exists_holds`
 
-~~~lean
-theorem hasImitations (pads : R.HasPads) (pt : t.Pos) (iso : R.HasIsolation t) : R.HasApproximations t := fun A ε p => by
-~~~
+In this directory, [RationalFormula.Main](Main.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RationalJets.lean](RationalJets.lean#L133) at line 133
+- $( e : R . \mathsf{Cells} \thinspace \alpha )$
 
-~~~lean
-theorem exists_reads [IsRich E] (pads : R.HasPads) (pt : t.Pos) (iso : R.HasIsolation t) (p : 0 < ε) :
-~~~
+- $( W : R . I \to \mathsf{Width} )$
+
+- $( p : 0 \lt \delta )$
+
+The conclusion is
+
+$$
+\exists B , 0 \lt \mathsf{exc} \thinspace \top \thinspace B \land \forall i \thinspace g , \mathsf{Holds} \thinspace ( R . v \thinspace i ) \thinspace \delta \thinspace ( W \thinspace i ) \thinspace ( ( R . \tau \thinspace i ) . \mathsf{app} \thinspace \alpha ) \thinspace ( R . \mathsf{emb} \thinspace i \thinspace ( \mathsf{perm} \thinspace g \thinspace B ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_holds
+    (e : R.Cells α)
+    (W : R.I → Width)
+    (p : 0 < δ) :
+    ∃ B, 0 < exc ⊤ B ∧ ∀ i g, Holds (R.v i) δ (W i) ((R.τ i).app α) (R.emb i (perm g B))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RationalJets"]
+    m1["RationalFormula.Main"]
+    m2["ProportionalOrders"]
+    m3["ThickPoints.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[RationalFormula.RationalJets](RationalJets.lean) · [RationalFormula.Main](Main.lean) · [ThickPoints.ProportionalOrders](../ProportionalOrders.lean) · [ThickPoints.Main](../Main.lean)
 
 ## Files here
 
@@ -57,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ProportionalOrders.lean | 1 | [RationalFormula/Main](Main.lean) → [ThickPoints/ProportionalOrders](../ProportionalOrders.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

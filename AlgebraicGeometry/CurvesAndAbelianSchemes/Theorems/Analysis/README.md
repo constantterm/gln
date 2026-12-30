@@ -16,17 +16,45 @@ One exit from this directory is [BesselFunctions/LanglandsKernelIntegrable](Bess
 
 [BesselFunctions/LanglandsKernelIntegrable](BesselFunctions/LanglandsKernelIntegrable.lean) → [RankinSelberg/EqualRankStatements](../../../../Functoriality/SmallRank/LFunctions/RankinSelberg/EqualRankStatements.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BesselFunctions/LanglandsKernelIntegrable.lean](BesselFunctions/LanglandsKernelIntegrable.lean#L77) at line 77
+## Statement of `solution`
 
-~~~lean
-theorem LanglandsTunnell.ArchBessel.integrableOn_exp_neg_mul_add_inv_mul_cpow (ν : ℂ) (x : ℝ) (hx : 0 < x) :
-~~~
+In this subtree, [BesselFunctions.LanglandsKernelNonzero](BesselFunctions/LanglandsKernelNonzero.lean#L442) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SeveralComplexVariables/HolomorphicIsContinuouslyDifferentiable.lean](SeveralComplexVariables/HolomorphicIsContinuouslyDifferentiable.lean#L137) at line 137
+- $( \nu : \mathbb{C} )$
 
-~~~lean
-theorem Complex.contDiffOn_one_of_differentiableOn_pi {n : ℕ} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
-~~~
+The conclusion is
+
+$$
+\exists x : \mathbb{R} , 0 \lt x \land \mathsf{besselKernel} \thinspace \nu \thinspace x \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem solution
+    (ν : ℂ) :
+    ∃ x : ℝ, 0 < x ∧ besselKernel ν x ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["LanglandsKernelNonzero"]
+    m2["BesselKernel"]
+    m3["EqualRankStatements"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Proofs.OpenCommand](../../Proofs/OpenCommand.lean) · [BesselFunctions.LanglandsKernelNonzero](BesselFunctions/LanglandsKernelNonzero.lean) · [AutomorphicForm.BesselKernel](../../Definitions/AutomorphicForm/BesselKernel.lean) · [RankinSelberg.EqualRankStatements](../../../../Functoriality/SmallRank/LFunctions/RankinSelberg/EqualRankStatements.lean)
 
 ## Subdirectories
 
@@ -55,5 +83,3 @@ theorem Complex.contDiffOn_one_of_differentiableOn_pi {n : ℕ} {E : Type*} [Nor
 | AbelianVarieties | 2 | [LocalHomomorphisms/LocalHomomorphismExtension](LocalHomomorphisms/LocalHomomorphismExtension.lean) → [ComplexUniformization/JacobianLatticeQuotient](../AbelianVarieties/ComplexUniformization/JacobianLatticeQuotient.lean) |
 | Curves | 1 | [SeveralComplexVariables/HolomorphicIsContinuouslyDifferentiable](SeveralComplexVariables/HolomorphicIsContinuouslyDifferentiable.lean) → [CurveModel/HolomorphicLift](../Curves/CurveModel/HolomorphicLift.lean) |
 | LieTheory | 1 | [SeveralComplexVariables/HolomorphicIsSmooth](SeveralComplexVariables/HolomorphicIsSmooth.lean) → [LocalGroupLaws/LocalExponential](../LieTheory/LocalGroupLaws/LocalExponential.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,64 @@ One exit from this directory is [CappingQuotient](CappingQuotient.lean), importe
 
 [Freeness/CappingQuotient](CappingQuotient.lean) → [ProPCurveGroup/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CappingQuotient.lean](CappingQuotient.lean#L26) at line 26
+## Statement of `fr_vlt`
 
-~~~lean
-theorem fr_cap (hP : Pow_Cut p) (_hG : CurveGroupExists p) : Cap_Cut p := by
-~~~
+In this directory, [Freeness.SemilinearInertiaGenerator](SemilinearInertiaGenerator.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SemilinearInertiaGenerator.lean](SemilinearInertiaGenerator.lean#L34) at line 34
+- $\lbrace M : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem fr_mk (hP : Pow_Cut p) : Mk_Cut p := by
-~~~
+- $[ \mathsf{Field} \thinspace M ]$
+
+- $( A : \mathbf{N1} \thinspace M )$
+
+- $( b : \mathsf{RingAut} \thinspace M )$
+
+- $( \mathsf{hb} : \forall z : M , z \in A \leftrightarrow b \thinspace z \in A )$
+
+- $( x : M )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+A . \mathsf{valuation} \thinspace ( b \thinspace x ) \lt 1 \leftrightarrow A . \mathsf{valuation} \thinspace x \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fr_vlt
+    {M : Type}
+    [Field M]
+    (A : ValuationSubring M)
+    (b : RingAut M)
+    (hb : ∀ z : M, z ∈ A ↔ b z ∈ A)
+    (x : M) :
+    A.valuation (b x) < 1 ↔ A.valuation x < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["Semilinear<br/>InertiaGenerator"]
+    m2["PlacesAboveFinite"]
+    m3["Main"]
+    m4["HypothesesFromConverse"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[ProPCurveGroup.IntermediateStatements](../IntermediateStatements.lean) · [Freeness.SemilinearInertiaGenerator](SemilinearInertiaGenerator.lean) · [RiemannInequality.PlacesAboveFinite](../../ClassGroupTorsion/RiemannInequality/PlacesAboveFinite.lean) · [ProPCurveGroup.Main](../Main.lean) · [ProPIsomorphisms.HypothesesFromConverse](../../ProPIsomorphisms/HypothesesFromConverse.lean)
 
 ## Files here
 
@@ -68,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LevelComparison | 1 | [Freeness/EmbeddingProblems](EmbeddingProblems.lean) → [StabiliserFields/OvergroupCharacters](../../LevelComparison/StabiliserFields/OvergroupCharacters.lean) |
 | NodalDataConverse | 1 | [Freeness/DualBasis](DualBasis.lean) → [FundamentalGroupType/CharacterCount](../../NodalDataConverse/FundamentalGroupType/CharacterCount.lean) |
 | ProPIsomorphisms | 1 | [Freeness/SemilinearInertiaGenerator](SemilinearInertiaGenerator.lean) → [ProPIsomorphisms/HypothesesFromConverse](../../ProPIsomorphisms/HypothesesFromConverse.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

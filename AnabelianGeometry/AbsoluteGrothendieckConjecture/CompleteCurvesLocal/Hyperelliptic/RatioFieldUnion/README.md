@@ -16,17 +16,49 @@ One exit from this directory is [Part02](Part02.lean), imported by [AbsoluteGrot
 
 [RatioFieldUnion/Part02](Part02.lean) → [CompleteCurvesLocal/NoNodeTheorems](../../NoNodeTheorems.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part02.lean](Part02.lean#L40) at line 40
+## Statement of `hy_ne`
 
-~~~lean
-theorem towerProperty_of_riemannHurwitz (hG : GaloisTheoryStatement p) (hO : DifferentialOfCharacter p) (hI : DifferentialInjective p) (hD : DimensionStatement p) (hR : RiemannHurwitzFormula p) :
-~~~
+In this directory, [RatioFieldUnion.Part01](Part01.lean#L63) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L63) at line 63
+- $( X : \mathsf{Base} \thinspace p )$
 
-~~~lean
-theorem hy_ne (X : Base p) : ∃ d : X.F, d ≠ 1 := by
-~~~
+The conclusion is
+
+$$
+\exists d : X . F , d \ne 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hy_ne
+    (X : Base p) :
+    ∃ d : X.F, d ≠ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Level"]
+    m1["Part01"]
+    m2["OddOrderFixedPlace"]
+    m3["PlaceImages"]
+    m4["Part02"]
+    m5["UnionOfRatioFields"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TowerLevels.Level](../../TowerLevels/Level.lean) · [RatioFieldUnion.Part01](Part01.lean) · [Hyperelliptic.OddOrderFixedPlace](../OddOrderFixedPlace.lean) · [RatioField.PlaceImages](../../RatioField/PlaceImages.lean) · [RatioFieldUnion.Part02](Part02.lean) · [RatioFieldUnion.UnionOfRatioFields](../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/CompleteCurvesLocal/Hyperelliptic/RatioFieldUnion/UnionOfRatioFields.lean)
 
 ## Files here
 
@@ -55,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 2 | [RatioFieldUnion/Part02](Part02.lean) → [RatioFieldUnion/Part02](../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/CompleteCurvesLocal/Hyperelliptic/RatioFieldUnion/Part02.lean) |
 | NoNodeTheorems.lean | 1 | [RatioFieldUnion/Part02](Part02.lean) → [CompleteCurvesLocal/NoNodeTheorems](../../NoNodeTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

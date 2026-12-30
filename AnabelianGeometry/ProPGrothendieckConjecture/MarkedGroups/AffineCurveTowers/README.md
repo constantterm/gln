@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [InfiniteGeometri
 
 [AffineCurveTowers/Main](Main.lean) → [LevelQuotients/Levels](../../InfiniteGeometricImage/LevelQuotients/Levels.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L18) at line 18
+## Statement of `fg_fld`
 
-~~~lean
-theorem mem_head : CompleteCurvesExistEachGenus ∧ ExistsCurveWithMarks ∧ ExistsMarkedCurveFamily := ⟨dom_of OpenSubgroupCriterionThirdCase.pointLifting_head.2 OpenSubgroupCriterionThirdCase.pointLifting…
-~~~
+In this directory, [AffineCurveTowers.PlaceOverGeneralPoint](PlaceOverGeneralPoint.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MarkedGroup.lean](MarkedGroup.lean#L88) at line 88
+- $( S : \mathsf{Set} \thinspace \Omega )$
 
-~~~lean
-theorem multiplyPuncturedCurveTower_of_doubleExists (db : DoubleExists) : MultiplyPuncturedCurveTower := by
-~~~
+The conclusion is
+
+$$
+\exists k : \mathsf{Subfield} \thinspace \Omega , k = ( \mathsf{matroid} \thinspace \mathbb{Q} \thinspace \Omega ) . \mathsf{closure} \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fg_fld
+    (S : Set Ω) :
+    ∃ k : Subfield Ω, k = (matroid ℚ Ω).closure S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Evaluation"]
+    m1["PlaceOverGeneralPoint"]
+    m2["RamifiedTowerDefs"]
+    m3["DiscreteValuationCase"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Basic.Evaluation](../../SurfaceGroupActions/SenTheory/Basic/Evaluation.lean) · [AffineCurveTowers.PlaceOverGeneralPoint](PlaceOverGeneralPoint.lean) · [MarkedGroups.RamifiedTowerDefs](../RamifiedTowerDefs.lean) · [ProSigmaSurfaceGroups.DiscreteValuationCase](../../ProSigmaSurfaceGroups/DiscreteValuationCase.lean) · [AffineCurveTowers.Main](Main.lean)
 
 ## Files here
 
@@ -76,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CommonInertia | 1 | [AffineCurveTowers/MarkedGroup](MarkedGroup.lean) → [CommonInertia/ConjugatePlaces](../CommonInertia/ConjugatePlaces.lean) |
 | Curves | 1 | [AffineCurveTowers/PuncturedCurveTower](PuncturedCurveTower.lean) → [Part01/Part13](../../Curves/Part01/Part01/Part13.lean) |
 | IrreducibleLayers | 1 | [AffineCurveTowers/FibreProduct](FibreProduct.lean) → [Levels/FiberProduct](../../IrreducibleLayers/Levels/FiberProduct.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

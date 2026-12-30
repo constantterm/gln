@@ -16,17 +16,56 @@ One exit from this directory is [CubicForm](CubicForm.lean), imported by [Absolu
 
 [Semisimplicity/CubicForm](CubicForm.lean) → [AllJets/AuxiliaryTheorems](../AuxiliaryTheorems.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CubicForm.lean](CubicForm.lean#L68) at line 68
+## Statement of `pp_mem_of_invariant`
 
-~~~lean
-theorem degreeThreeFormVanishes_of_senOperatorWeightFacts (hT : SenOperatorWeightFacts p) (hU : AuxiliaryLinearStatement p) : DegreeThreeFormVanishes p := by
-~~~
+In this directory, [Semisimplicity.NilpotentPerturbations](NilpotentPerturbations.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KernelSemisimplicity.lean](KernelSemisimplicity.lean#L83) at line 83
+- $( A : \mathsf{Module} . \mathsf{End} \thinspace K \thinspace N )$
 
-~~~lean
-theorem squarefreeAnnihilatorOnKernel_of_senOperatorWeightFacts (hS : SemisimplePartExists) (hT : SenOperatorWeightFacts p) : SquarefreeAnnihilatorOnKernel p := by
-~~~
+- $( E : \mathsf{Submodule} \thinspace K \thinspace N )$
+
+- $( \mathsf{hE} : \forall g \in E , A \thinspace g \in E )$
+
+- $( n : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\forall g \in E , \mathsf{PP} \thinspace A \thinspace n \thinspace g \in E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pp_mem_of_invariant
+    (A : Module.End K N)
+    (E : Submodule K N)
+    (hE : ∀ g ∈ E, A g ∈ E)
+    (n : ℕ) :
+    ∀ g ∈ E, PP A n g ∈ E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DerivativeOnFunctions"]
+    m1["NilpotentPerturbations"]
+    m2["KernelSemisimplicity"]
+    m3["LinearAlgebra"]
+    m4["NilpotentPartQuotient"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[SenOperatorOnFunctions.DerivativeOnFunctions](../../SenOperatorOnFunctions/DerivativeOnFunctions.lean) · [Semisimplicity.NilpotentPerturbations](NilpotentPerturbations.lean) · [Semisimplicity.KernelSemisimplicity](KernelSemisimplicity.lean) · [TorsionPointJets.LinearAlgebra](../TorsionPointJets/LinearAlgebra.lean) · [DirectionExistence.NilpotentPartQuotient](../DirectionExistence/NilpotentPartQuotient.lean)
 
 ## Files here
 
@@ -60,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AuxiliaryTheorems.lean | 1 | [Semisimplicity/CubicForm](CubicForm.lean) → [AllJets/AuxiliaryTheorems](../AuxiliaryTheorems.lean) |
 | DirectionExistence | 1 | [Semisimplicity/NilpotentPerturbations](NilpotentPerturbations.lean) → [DirectionExistence/NilpotentPartQuotient](../DirectionExistence/NilpotentPartQuotient.lean) |
 | FiltrationInduction | 1 | [Semisimplicity/KernelSemisimplicity](KernelSemisimplicity.lean) → [FiltrationInduction/WeightZeroProjection](../FiltrationInduction/WeightZeroProjection.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

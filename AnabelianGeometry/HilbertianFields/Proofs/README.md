@@ -16,17 +16,50 @@ One exit from this directory is [AbelianSimpleLengthElementaryBounds](AbelianSim
 
 [Proofs/AbelianSimpleLengthElementaryBounds](AbelianSimpleLengthElementaryBounds.lean) → [HilbertianFields/Assembly](../Assembly.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [AbelianSimpleLengthElementaryBounds.lean](AbelianSimpleLengthElementaryBounds.lean#L9) at line 9
+## Statement of `exists_denominator_mem_subring`
 
-~~~lean
-theorem abelianSimpleLengthElementaryBounds_of_comap (abelian_simple_quotient_comap : HilbertianFields.AbelianSimpleQuotientComap) (dnm : HilbertianFields.GeneralizedDerivedSubgroupNormal) : HilbertianF…
-~~~
+In this directory, [Proofs.RootSpanCommonDenominator](RootSpanCommonDenominator.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AbelianSimpleLengthExtension.lean](AbelianSimpleLengthExtension.lean#L5) at line 5
+- $( \mathsf{hR} : \forall z : K , \exists a \in R , \exists b \in R , z = a / b )$
 
-~~~lean
-theorem abelianSimpleLengthExtension_of_comap_of_map (h1 : HilbertianFields.AbelianSimpleQuotientComap) (h2 : HilbertianFields.GeneralizedDerivedSubgroupMap) (h3 : HilbertianFields.GeneralizedDerivedSub…
-~~~
+- $( z : K )$
+
+The conclusion is
+
+$$
+\exists d \in R , d \ne 0 \land d \cdot z \in R
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_denominator_mem_subring
+    (hR : ∀ z : K, ∃ a ∈ R, ∃ b ∈ R, z = a / b)
+    (z : K) :
+    ∃ d ∈ R, d ≠ 0 ∧ d * z ∈ R
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AbsoluteValueStatements"]
+    m1["RootSpanCommon<br/>Denominator"]
+    m2["Assembly"]
+    m3["RootlessEquivalence<br/>Statement"]
+    m4["MainTheorems"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[HilbertianFields.AbsoluteValueStatements](../AbsoluteValueStatements.lean) · [Proofs.RootSpanCommonDenominator](RootSpanCommonDenominator.lean) · [HilbertianFields.Assembly](../Assembly.lean) · [HilbertianFields.RootlessEquivalenceStatement](../RootlessEquivalenceStatement.lean) · [HilbertianFields.MainTheorems](../MainTheorems.lean)
 
 ## Files here
 
@@ -168,5 +201,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly.lean | 92 | [Proofs/AbelianSimpleLengthElementaryBounds](AbelianSimpleLengthElementaryBounds.lean) → [HilbertianFields/Assembly](../Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

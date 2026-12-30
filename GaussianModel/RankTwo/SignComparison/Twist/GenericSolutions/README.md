@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [SignComparison/T
 
 [GenericSolutions/Main](Main.lean) → [Twist/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L39) at line 39
+## Statement of `hull_mem`
 
-~~~lean
-theorem hasSolutions (F : ℋ.Fits 𝓢) : HasSolutions ℋ.Q.toSample 𝓢 fun a b => after F.frames (seeded ℋ a b) := fun s a b z E e ν k s0 za zb => by
-~~~
+In this directory, [GenericSolutions.GeneralSection](GeneralSection.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L11) at line 11
+- $( m : M . \mathsf{Over} \thinspace k \thinspace F )$
 
-~~~lean
-def IsBoth (s : Leg) (Z : Sys (Fun K)) (M : Samp K Q.P) : Prop :=
-~~~
+- $( l : 0 \le \Lambda )$
+
+The conclusion is
+
+$$
+M . \mathsf{hull} \thinspace k \thinspace \Lambda \in \mathsf{Set} . \mathsf{Icc} \thinspace 0 \thinspace \Lambda
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hull_mem
+    (m : M.Over k F)
+    (l : 0 ≤ Λ) :
+    M.hull k Λ ∈ Set.Icc 0 Λ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RoofEmbedding"]
+    m1["GeneralSection"]
+    m2["LatticeTransport"]
+    m3["OperatorSums"]
+    m4["LatticeSolutions"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Frames.RoofEmbedding](../../../Descent/Frames/RoofEmbedding.lean) · [GenericSolutions.GeneralSection](GeneralSection.lean) · [Newton.LatticeTransport](../../../Descent/Pairing/Newton/LatticeTransport.lean) · [AnchoredMultipliers.OperatorSums](../../../../MaassForms/AnchoredMultipliers/OperatorSums.lean) · [GenericSolutions.LatticeSolutions](LatticeSolutions.lean)
 
 ## Files here
 
@@ -63,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 1 | [GenericSolutions/Main](Main.lean) → [Twist/Main](../Main.lean) |
 | RatioCount.lean | 1 | [GenericSolutions/Defs](Defs.lean) → [Twist/RatioCount](../RatioCount.lean) |
 | Scaling | 1 | [GenericSolutions/Defs](Defs.lean) → [Scaling/ProductFrames](../Scaling/ProductFrames.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

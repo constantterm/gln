@@ -16,11 +16,45 @@ One exit from this directory is [HardSubspaces/Main](HardSubspaces/Main.lean), i
 
 [HardSubspaces/Main](HardSubspaces/Main.lean) → [HardConstants/Main](../../../RationalPoints/HardConstants/Main.lean) → [RationalPoints/Main](../../../RationalPoints/Main.lean) → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HardSubspaces/Main.lean](HardSubspaces/Main.lean#L17) at line 17
+## Statement of `smooth_shift`
 
-~~~lean
-theorem hardExampleExists : HardExampleExists :=
-~~~
+In this subtree, [HardSubspaces.ChainSmoothing](HardSubspaces/ChainSmoothing.lean#L86) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( o : \forall t , F \thinspace ( t + d ) \le F^{\prime} \thinspace t )$
+
+The conclusion is
+
+$$
+\forall t , \mathsf{smooth} \thinspace g \thinspace T \thinspace l \thinspace F \thinspace ( t + d ) \le \mathsf{smooth} \thinspace g \thinspace T \thinspace l \thinspace F^{\prime} \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem smooth_shift
+    (o : ∀ t, F (t + d) ≤ F' t) :
+    ∀ t, smooth g T l F (t + d) ≤ smooth g T l F' t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProjectorControl"]
+    m1["ChainSmoothing"]
+    m2["ShuffleRules"]
+    m3["Stairs"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Permutations.ProjectorControl](../../../MaassForms/HardSubspace/Permutations/ProjectorControl.lean) · [HardSubspaces.ChainSmoothing](HardSubspaces/ChainSmoothing.lean) · [HardSubspaces.ShuffleRules](HardSubspaces/ShuffleRules.lean) · [HardSubspaces.Stairs](HardSubspaces/Stairs.lean)
 
 ## Subdirectories
 
@@ -46,5 +80,3 @@ theorem hardExampleExists : HardExampleExists :=
 | --- | ---: | --- |
 | BothHardnesses.lean | 1 | [HardSubspaces/Main](HardSubspaces/Main.lean) → [Spectrum/BothHardnesses](../BothHardnesses.lean) |
 | RationalPoints | 1 | [HardSubspaces/Main](HardSubspaces/Main.lean) → [HardConstants/Main](../../../RationalPoints/HardConstants/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

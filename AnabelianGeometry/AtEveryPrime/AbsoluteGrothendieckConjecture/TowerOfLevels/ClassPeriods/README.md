@@ -16,17 +16,59 @@ One exit from this directory is [Lemmas](Lemmas.lean), imported by [WeakMarkings
 
 [ClassPeriods/Lemmas](Lemmas.lean) → [CrossedProducts/Notation](../../WeakMarkings/CrossedProducts/Notation.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Lemmas.lean](Lemmas.lean#L55) at line 55
+## Statement of `exists_anc_succ_of_lt_atEveryPrime`
 
-~~~lean
-theorem apply_eq_zero_of_mem_span_weight_zero₂_atEveryPrime {X : CtxAtEveryPrime p} {V : Subgroup X.F} {Ω : Type} [Field Ω] [Algebra ℂ_[p] Ω]
-~~~
+In this directory, [ClassPeriods.AncestorsOrbits](AncestorsOrbits.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ActionOnPoints.lean](ActionOnPoints.lean#L30) at line 30
+- $\lbrace m \thinspace l : \mathbb{N} \rbrace$
 
-~~~lean
-theorem exists_eventually_coset_and_congr_atEveryPrime (W : Subgroup X.F) (hW : IsOpen (W : Set X.F)) {h : ℕ} (k : ℕ) (v : ℕ → X.F)
-~~~
+- $\lbrace x : \Phi . I \thinspace m \rbrace$
+
+- $\lbrace x^{\prime} : \Phi . I \thinspace l \rbrace$
+
+$$
+( h : \Phi . \mathsf{IsAncestor}_{6} \thinspace x \thinspace l \thinspace x^{\prime} )
+$$
+
+- $( \mathsf{hl} : l \lt m )$
+
+The conclusion is
+
+$$
+\exists x^{\prime \prime} , \Phi . \mathsf{IsAncestor}_{6} \thinspace x \thinspace ( l + 1 ) \thinspace x^{\prime \prime} \land \Phi . \mathsf{par} \thinspace l \thinspace x^{\prime \prime} = x^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_anc_succ_of_lt_atEveryPrime
+    {m l : ℕ}
+    {x : Φ.I m}
+    {x' : Φ.I l}
+    (h : Φ.IsAncestor₆ x l x')
+    (hl : l < m) :
+    ∃ x'', Φ.IsAncestor₆ x (l + 1) x'' ∧ Φ.par l x'' = x'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompositeSteps"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>TowerOfLevels.ClassPeriods.AncestorsOrbits"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>TowerOfLevels.ClassPeriods.AncestorsOrbits"]
+    m3["Congruence"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ClassPeriods.CompositeSteps](CompositeSteps.lean) · [ClassPeriods.AncestorsOrbits](AncestorsOrbits.lean) · [ClassPeriods.AncestorsOrbits](../../../../AbsoluteGrothendieckConjecture/TowerOfLevels/ClassPeriods/AncestorsOrbits.lean) · [ClassPeriods.Congruence](Congruence.lean)
 
 ## Files here
 
@@ -71,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | WeakMarkings | 3 | [ClassPeriods/ActionOnPoints](ActionOnPoints.lean) → [CrossedProducts/Notation](../../WeakMarkings/CrossedProducts/Notation.lean) |
 | Equivariance | 1 | [ClassPeriods/Statements](Statements.lean) → [Equivariance/Main](../Equivariance/Main.lean) |
 | Results.lean | 1 | [ClassPeriods/Main](Main.lean) → [TowerOfLevels/Results](../Results.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [BranchPointCharacter/Main](BranchPointCharacter
 
 [BranchPointCharacter/Main](BranchPointCharacter/Main.lean) → [WeakMarkings/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BranchPointCharacter/Main.lean](BranchPointCharacter/Main.lean#L13) at line 13
+## Statement of `inl_inj`
 
-~~~lean
-theorem branchPointGivesCyclotomic_holds_atEveryPrime (p : ℕ) [Fact p.Prime] : BranchPointGivesCyclotomicAtEveryPrime p := by
-~~~
+In this directory, [CrossedProducts.Basic](Basic.lean#L154) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BranchedTower/Existence.lean](BranchedTower/Existence.lean#L50) at line 50
+- $\lbrace v \thinspace w : X . F \rbrace$
 
-~~~lean
-theorem towerHasBranchPoint_holds₄_atEveryPrime : L1.TowerHasBranchPointAtEveryPrime p := W82.picardReductionImplication_holds₅_atEveryPrime p (branchPoint_in_holds_atEveryPrime p) (visibleClassFromTowe…
-~~~
+Here $\mathbf{N1}$ denotes `CrossedProductGroupAtEveryPrime`.
+
+The conclusion is
+
+$$
+( \mathsf{inl} \thinspace v : \mathbf{N1} \thinspace A ) = \mathsf{inl} \thinspace w \leftrightarrow v = w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inl_inj
+    {v w : X.F} :
+    (inl v : CrossedProductGroupAtEveryPrime A) = inl w ↔ v = w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.WeakMarkings.CrossedProducts.Basic"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>WeakMarkings.CrossedProducts.Basic"]
+    m2["GaussPointClasses"]
+    m3["CharacterStatements"]
+    m4["ActionRestriction"]
+    m5["InvariantOpenSubgroup"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[CrossedProducts.Basic](../../../../AbsoluteGrothendieckConjecture/WeakMarkings/CrossedProducts/Basic.lean) · [CrossedProducts.Basic](Basic.lean) · [GenusZero.GaussPointClasses](../../GenusZero/GaussPointClasses.lean) · [CrossedProducts.CharacterStatements](CharacterStatements.lean) · [CuspReduction.ActionRestriction](CuspReduction/ActionRestriction.lean) · [CuspReduction.InvariantOpenSubgroup](CuspReduction/InvariantOpenSubgroup.lean)
 
 ## Subdirectories
 
@@ -68,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 3 | [BranchPointCharacter/Main](BranchPointCharacter/Main.lean) → [WeakMarkings/Main](../Main.lean) |
 | CrossedProductReduction | 2 | [CrossedProducts/CharacterStatements](CharacterStatements.lean) → [CrossedProductReduction/Main](../CrossedProductReduction/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

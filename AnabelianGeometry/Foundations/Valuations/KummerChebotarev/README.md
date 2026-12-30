@@ -16,17 +16,61 @@ One exit from this directory is [ValuationExtension](ValuationExtension.lean), i
 
 [KummerChebotarev/ValuationExtension](ValuationExtension.lean) → [FunctionFieldPlaces/ExtensionToClosure](../FunctionFieldPlaces/ExtensionToClosure.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ValuationExtension.lean](ValuationExtension.lean#L10) at line 10
+## Statement of `valuation_eq_one_iff_mem_inv_mem₆`
 
-~~~lean
-theorem valuation_ring_extends_algebraic : ValuationRingExtendsAlgebraic := by
-~~~
+In this directory, [KummerChebotarev.Statements](Statements.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statements.lean](Statements.lean#L66) at line 66
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem unpairedPointSubsingleton_of_kummerChebotarev (hVal : UnitValuesAtInertialPairs) (h2 : RatFuncUnpairedPointSubsingleton) (hP : PicardTwoPointDivisorFunction) (hK : KummerChebotarevInfinitePoints)
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $( A : \mathbf{N1} \thinspace K )$
+
+- $\lbrace x : K \rbrace$
+
+- $( \mathsf{hx} : x \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+A . \mathsf{valuation} \thinspace x = 1 \leftrightarrow x \in A \land x^{-1} \in A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_eq_one_iff_mem_inv_mem₆
+    {K : Type}
+    [Field K]
+    (A : ValuationSubring K)
+    {x : K}
+    (hx : x ≠ 0) :
+    A.valuation x = 1 ↔ x ∈ A ∧ x⁻¹ ∈ A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PointCounts"]
+    m1["Statements"]
+    m2["CountReduction"]
+    m3["ResidueConstant"]
+    m4["TwoPointDivisor<br/>Statements"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ProjectiveLineHomomorphism.PointCounts](../../FundamentalGroups/ProjectiveLineHomomorphism/PointCounts.lean) · [KummerChebotarev.Statements](Statements.lean) · [KummerChebotarev.CountReduction](CountReduction.lean) · [KummerChebotarev.ResidueConstant](ResidueConstant.lean) · [KummerChebotarev.TwoPointDivisorStatements](TwoPointDivisorStatements.lean)
 
 ## Files here
 
@@ -76,5 +120,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FundamentalGroups | 2 | [KummerChebotarev/ResidueConstant](ResidueConstant.lean) → [AdditiveRelation/Residue](../../FundamentalGroups/AdditiveRelation/Residue.lean) |
 | ProjectiveLinePoints | 2 | [KummerChebotarev/FrobeniusFiniteOrbits](FrobeniusFiniteOrbits.lean) → [ProjectiveLinePoints/Coordinate](../ProjectiveLinePoints/Coordinate.lean) |
 | Curves | 1 | [KummerChebotarev/ConstantExtensions](ConstantExtensions.lean) → [ChebotarevOnLine/MovingAutomorphism](../../Curves/ChebotarevOnLine/MovingAutomorphism.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

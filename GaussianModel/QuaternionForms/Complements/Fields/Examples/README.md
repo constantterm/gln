@@ -16,17 +16,43 @@ One exit from this directory is [SmithForm](SmithForm.lean), imported by [Resona
 
 [Examples/SmithForm](SmithForm.lean) → [HarishChandra/Main](../../../../FormsAsCovers/FormsAtInfinity/CuspFormClass/Resonant/HarishChandra/Main.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SmithForm.lean](SmithForm.lean#L126) at line 126
+## Statement of `exists_diagonal`
 
-~~~lean
-theorem isSmith_singular (a : Matrix n n ℂ) : IsSmith a fun j => singular a j :=
-~~~
+In this directory, [Examples.Matrices](Matrices.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Matrices.lean](Matrices.lean#L144) at line 144
+- $( a : \mathsf{Matrix} \thinspace n \thinspace n \thinspace K )$
 
-~~~lean
-theorem isUnit_one_sub (h : MatNorm.Le s a) (p : 0 < s) : IsUnit (1 - a) := by
-~~~
+The conclusion is
+
+$$
+\exists g \thinspace h \thinspace d , \mathsf{IsUnit} \thinspace g \land \mathsf{IsUnit} \thinspace h \land a = g \cdot \mathsf{diagonal} \thinspace d \cdot h
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_diagonal
+    (a : Matrix n n K) :
+    ∃ g h d, IsUnit g ∧ IsUnit h ∧ a = g * diagonal d * h
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Matrices"]
+    m1["SmithForm"]
+    m2["Main"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[Examples.Matrices](Matrices.lean) · [Examples.SmithForm](SmithForm.lean) · [HarishChandra.Main](../../../../FormsAsCovers/FormsAtInfinity/CuspFormClass/Resonant/HarishChandra/Main.lean)
 
 ## Files here
 
@@ -44,5 +70,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FormsAsCovers | 2 | [Examples/SmithForm](SmithForm.lean) → [HarishChandra/Main](../../../../FormsAsCovers/FormsAtInfinity/CuspFormClass/Resonant/HarishChandra/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [GaloisRepresenta
 
 [WeilDifferentials/Main](Main.lean) → [Purity/MainTheorems](../../GaloisRepresentations/Purity/MainTheorems.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `exists_mem_repartitionSpace`
 
-~~~lean
-theorem weilDifferentialExists_holds (hB : Base) : WeilDifferentialExists := by
-~~~
+In this directory, [WeilDifferentials.Dimension](Dimension.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ValueMultiplicative.lean](ValueMultiplicative.lean#L45) at line 45
+- $( \mathsf{hdiv} : \forall f : F , f \ne 0 \to \exists D : \mathsf{HDiv} \thinspace k \thinspace F , \mathsf{IsDivOf} \thinspace k \thinspace F \thinspace f \thinspace D )$
 
-~~~lean
-theorem vl_pow₂ (hF : B.IsFunField k L) (x : B.HPlace k L) (f : L) (hf : f ∈ x.1) (n : ℕ) :
-~~~
+Here $\mathbf{N1}$ denotes `RepartitionSpace`.
+
+The conclusion is
+
+$$
+\forall a \in \mathbf{N1} \thinspace k \thinspace F , \exists D : \mathsf{HDiv} \thinspace k \thinspace F , a \in \mathsf{RrA} \thinspace D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_repartitionSpace
+    (hdiv : ∀ f : F, f ≠ 0 → ∃ D : HDiv k F, IsDivOf k F f D) :
+    ∀ a ∈ RepartitionSpace k F, ∃ D : HDiv k F, a ∈ RrA D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DimensionIncrease"]
+    m1["Foundations.Curves.Weil<br/>Differentials.Dimension"]
+    m2["OnePlaceStep"]
+    m3["Curves.Curves.Weil<br/>Differentials.Dimension"]
+    m4["DimensionInduction"]
+    m5["UnipotentCovering"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[WeilDifferentials.DimensionIncrease](DimensionIncrease.lean) · [WeilDifferentials.Dimension](Dimension.lean) · [WeilDifferentials.OnePlaceStep](OnePlaceStep.lean) · [WeilDifferentials.Dimension](../Curves/WeilDifferentials/Dimension.lean) · [WeilDifferentials.DimensionInduction](DimensionInduction.lean) · [ReductionTheory.UnipotentCovering](../../Adeles/ReductionTheory/UnipotentCovering.lean)
 
 ## Files here
 
@@ -80,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConstantExtension | 3 | [WeilDifferentials/Main](Main.lean) → [ConstantExtension/PolarDivisor](../ConstantExtension/PolarDivisor.lean) |
 | ConstantReduction | 3 | [WeilDifferentials/ValueMultiplicative](ValueMultiplicative.lean) → [ConstantReduction/SeparatingTwoPlaces](../ConstantReduction/SeparatingTwoPlaces.lean) |
 | DivisorClassLevel | 3 | [WeilDifferentials/FibreSum](FibreSum.lean) → [DivisorClassLevel/Lemmas](../DivisorClassLevel/Lemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

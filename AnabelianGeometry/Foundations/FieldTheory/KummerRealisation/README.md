@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Reconst
 
 [KummerRealisation/Main](Main.lean) → [ReconstructionThirdStep/Main](../../Assembly/ReconstructionThirdStep/Main.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `constantsEmbedding_apply₂`
 
-~~~lean
-theorem inducedCharactersAsKummerSums_holds : InducedCharactersAsKummerSums := inducedCharactersAsKummerSums_of inducedCharactersKummerRealization_holds exponentActsAsOne_holds inducedCharacterMulEquivI…
-~~~
+In this directory, [KummerRealisation.Constants](Constants.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [General.lean](General.lean#L18) at line 18
+$$
+( c : \mathbf{N1}_{2} \thinspace l \thinspace D \thinspace m \thinspace b \thinspace \mathsf{hp0} )
+$$
 
-~~~lean
-theorem inducedCharactersKummerRealization_holds : PadicSections.G.InducedCharactersKummerRealization := by
-~~~
+Here $\mathbf{N1}$ denotes `levelConstantsSubfield`.
+
+The conclusion is
+
+$$
+\mathsf{ek} \thinspace \mathsf{e1} \thinspace \mathsf{he1} \thinspace m \thinspace b \thinspace \mathsf{hp0} \thinspace c = \mathsf{e1} \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem constantsEmbedding_apply₂
+    (c : levelConstantsSubfield₂ l D m b hp0) :
+    ek e1 he1 m b hp0 c = e1 c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RationalFunctionField"]
+    m1["Constants"]
+    m2["ConstantFieldFinite"]
+    m3["RootCounts"]
+    m4["RootRatios"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[KummerRealisation.RationalFunctionField](RationalFunctionField.lean) · [KummerRealisation.Constants](Constants.lean) · [FrobeniusCorrespondenceLevels.ConstantFieldFinite](../../FundamentalGroups/FrobeniusCorrespondenceLevels/ConstantFieldFinite.lean) · [CorrespondenceProL.RootCounts](../../Curves/CorrespondenceProL/RootCounts.lean) · [KummerRealisation.RootRatios](RootRatios.lean)
 
 ## Files here
 
@@ -67,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [KummerRealisation/Main](Main.lean) → [ReconstructionThirdStep/Main](../../Assembly/ReconstructionThirdStep/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

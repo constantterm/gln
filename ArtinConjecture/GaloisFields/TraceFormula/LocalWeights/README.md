@@ -16,17 +16,47 @@ One exit from this directory is [Inert](Inert.lean), imported by [LinearMethod/A
 
 [LocalWeights/Inert](Inert.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Inert.lean](Inert.lean#L10) at line 10
+## Statement of `below`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.InertWeightAsaiFactor.inertWeight_asaiFactor_holds : ArtinGalois.AutomorphicHeckeAnalysis.InertWeightAsaiFactor.InertWeightOfPieces := by
-~~~
+In this directory, [LocalWeights.WhittakerVectorsLemmas](WhittakerVectorsLemmas.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InertBesselValue.lean](InertBesselValue.lean#L10) at line 10
+- $( w : \mathbf{N1} . \mathsf{Pl} \thinspace k )$
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.SphericalLineInertInputs.inertBesselValue_holds : ArtinGalois.AutomorphicHeckeAnalysis.SphericalLineInertInputs.I1b := by
-~~~
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+\exists v : ( \mathsf{places} \thinspace k ) . V , w = v . 1 \lor w = \mathsf{conjOf} \thinspace v . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem below
+    (w : RamanujanSelberg.Pl k) :
+    ∃ v : (places k).V, w = v.1 ∨ w = conjOf v.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConjugatePlaces"]
+    m1["WhittakerVectorsLemmas"]
+    m2["KirillovWitnesses"]
+    m3["WhittakerVectors"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SatakePowerSums.ConjugatePlaces](../../LFunctions/SatakePowerSums/ConjugatePlaces.lean) · [LocalWeights.WhittakerVectorsLemmas](WhittakerVectorsLemmas.lean) · [UnramifiedComputations.KirillovWitnesses](../../Statements/UnramifiedComputations/KirillovWitnesses.lean) · [LocalWeights.WhittakerVectors](WhittakerVectors.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 6 | [LocalWeights/Split](Split.lean) → [Unramified/SplitWeightsCM](../../../SolubleLayers/AutomorphicForms/RankinSelberg/Unramified/SplitWeightsCM.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

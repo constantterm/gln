@@ -16,17 +16,61 @@ One exit from this directory is [FinitelyManyZeros](FinitelyManyZeros.lean), imp
 
 [FrobeniusLimit/FinitelyManyZeros](FinitelyManyZeros.lean) → [ValuationSubrings/Integrality](../../Valuations/ValuationSubrings/Integrality.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FinitelyManyZeros.lean](FinitelyManyZeros.lean#L48) at line 48
+## Statement of `aeval_mem`
 
-~~~lean
-theorem bad_finite (hK : B.IsFunField ka K) {a : HE.Cl K} (ha : a ≠ 0) : (Bad a).Finite := by
-~~~
+In this directory, [FrobeniusLimit.FinitelyManyZeros](FinitelyManyZeros.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OnePlace.lean](OnePlace.lean#L40) at line 40
+- $( u : \mathbf{N1} \thinspace ( \mathsf{HE} . \mathsf{Cl} \thinspace K ) )$
 
-~~~lean
-theorem existsReductionPlace_holds : ExistsReductionPlace := by
-~~~
+- $\lbrace a : \mathsf{HE} . \mathsf{Cl} \thinspace K \rbrace$
+
+- $( \mathsf{ha} : a \in u )$
+
+- $( Q : \mathsf{Polynomial} \thinspace K )$
+
+- $( \mathsf{hQ} : \forall i , \mathsf{algebraMap} \thinspace K \thinspace ( \mathsf{HE} . \mathsf{Cl} \thinspace K ) \thinspace ( Q . \mathsf{coeff} \thinspace i ) \in u )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+\mathsf{Polynomial} . \mathsf{aeval} \thinspace a \thinspace Q \in u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem aeval_mem
+    (u : ValuationSubring (HE.Cl K))
+    {a : HE.Cl K}
+    (ha : a ∈ u)
+    (Q : Polynomial K)
+    (hQ : ∀ i, algebraMap K (HE.Cl K) (Q.coeff i) ∈ u) :
+    Polynomial.aeval a Q ∈ u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["FinitelyManyZeros"]
+    m2["PlacesBoundedDegree"]
+    m3["Integrality"]
+    m4["GL1Converse"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[FrobeniusExistence.Main](../../Valuations/FrobeniusExistence/Main.lean) · [FrobeniusLimit.FinitelyManyZeros](FinitelyManyZeros.lean) · [SClassGroup.PlacesBoundedDegree](../../Curves/SClassGroup/PlacesBoundedDegree.lean) · [ValuationSubrings.Integrality](../../Valuations/ValuationSubrings/Integrality.lean) · [ConverseTheorem.GL1Converse](../../Curves/ConverseTheorem/GL1Converse.lean)
 
 ## Files here
 
@@ -63,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 2 | [FrobeniusLimit/FinitelyManyZeros](FinitelyManyZeros.lean) → [ConverseTheorem/GL1Converse](../../Curves/ConverseTheorem/GL1Converse.lean) |
 | Statements | 1 | [FrobeniusLimit/Statement](Statement.lean) → [PuncturedLine/Points](../../Statements/PuncturedLine/Points.lean) |
 | Valuations | 1 | [FrobeniusLimit/FinitelyManyZeros](FinitelyManyZeros.lean) → [ValuationSubrings/Integrality](../../Valuations/ValuationSubrings/Integrality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [MainTheorem/Exac
 
 [Graphs/Main](Main.lean) → [ExactTests/AnalysisAtInfinity](../../../MainTheorem/ExactTests/AnalysisAtInfinity.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L71) at line 71
+## Statement of `isFactor_iff`
 
-~~~lean
-theorem LiesOver.exists_hasGraphs [NeZero (frank n)] (h : LiesOver pr S φ c) (hY : IsWhole Y) {i : 𝓞 (Fld n)} (hi : i * i = -1) (two : fdeg n = 2) (rank : 2 ≤ frank n) {K t l ι}
-~~~
+In this directory, [Graphs.BaseCoordinates](BaseCoordinates.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GreenSeries.lean](GreenSeries.lean#L107) at line 107
+- $\lbrace F : \mathsf{Norm} . \mathsf{Fibre} \thinspace Y \rbrace$
 
-~~~lean
-theorem Charted.exists_series [Fintype ι] {π} {f : ι → _} (h : Charted Z τ V W y₀ η A) (py : 0 < y₀) (below : V₀ + F.z ≤ V) (pt : Pointwise m F Z τ V W π (Follows A ω))
-~~~
+- $\lbrace g \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{IsFactor} \thinspace Y \thinspace F . z \thinspace F . H \thinspace g \leftrightarrow g \in F . \mathsf{coords}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isFactor_iff
+    {F : Norm.Fibre Y}
+    {g} :
+    IsFactor Y F.z F.H g ↔ g ∈ F.coords
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IsolatingDivisor"]
+    m1["BaseCoordinates"]
+    m2["Statement"]
+    m3["TubeBounds"]
+    m4["PointwiseSum"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Graphs.IsolatingDivisor](IsolatingDivisor.lean) · [Graphs.BaseCoordinates](BaseCoordinates.lean) · [Graphs.Statement](Statement.lean) · [CuspFormClass.TubeBounds](../TubeBounds.lean) · [Graphs.PointwiseSum](PointwiseSum.lean)
 
 ## Files here
 
@@ -82,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MainTheorem | 7 | [Graphs/Main](Main.lean) → [ExactTests/AnalysisAtInfinity](../../../MainTheorem/ExactTests/AnalysisAtInfinity.lean) |
 | Resonant | 2 | [Graphs/VanishingSeriesShort](VanishingSeriesShort.lean) → [Resonant/TailLengths](../Resonant/TailLengths.lean) |
 | PointsToComplexes.lean | 1 | [Graphs/Defs](Defs.lean) → [CuspFormClass/PointsToComplexes](../PointsToComplexes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

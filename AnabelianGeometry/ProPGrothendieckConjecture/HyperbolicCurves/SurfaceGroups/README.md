@@ -16,11 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [HyperbolicCurves
 
 [SurfaceGroups/Main](Main.lean) → [HomTheorem/Statement](../HomTheorem/Statement.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L72) at line 72
+## Statement of `em_holds`
 
-~~~lean
-theorem em_holds : RetractOfSurfaceGroup := by
-~~~
+In this directory, [SurfaceGroups.Main](Main.lean#L72) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `RetractOfSurfaceGroup`.
+
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem em_holds :
+    RetractOfSurfaceGroup
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["Main"]
+    m2["Part01"]
+    m3["HyperellipticGenus"]
+    m4["Statement"]
+    m5["CocyclesWithGivenValues"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [SurfaceGroups.Main](Main.lean) · [Lemmas.Part01](../../CurveGroupHomomorphisms/Lemmas/Part01.lean) · [WeightCriterion.HyperellipticGenus](../../SurfaceGroupActions/WeightCriterion/HyperellipticGenus.lean) · [HomTheorem.Statement](../HomTheorem/Statement.lean) · [Cohomology.CocyclesWithGivenValues](../../IrreducibleLayers/SurfaceGroupCase/Cohomology/CocyclesWithGivenValues.lean)
 
 ## Files here
 
@@ -53,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HomTheorem | 1 | [SurfaceGroups/Main](Main.lean) → [HomTheorem/Statement](../HomTheorem/Statement.lean) |
 | InertiaGroups | 1 | [SurfaceGroups/Main](Main.lean) → [InertiaGroups/ProcyclicSubgroups](../InertiaGroups/ProcyclicSubgroups.lean) |
 | IrreducibleLayers | 1 | [SurfaceGroups/Main](Main.lean) → [Cohomology/CocyclesWithGivenValues](../../IrreducibleLayers/SurfaceGroupCase/Cohomology/CocyclesWithGivenValues.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

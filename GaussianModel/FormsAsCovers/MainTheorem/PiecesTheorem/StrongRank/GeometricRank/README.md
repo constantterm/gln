@@ -16,17 +16,53 @@ One exit from this directory is [Existence](Existence.lean), imported by [MainTh
 
 [GeometricRank/Existence](Existence.lean) → [MainTheorem/TermEstimates](../../../MainTheorem/TermEstimates.lean) → … 7 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L145) at line 145
+## Statement of `Stretches.vars`
 
-~~~lean
-theorem Internal.exists_decides (tailored : C.IsTailored) (S : C.Shared 𝔸) (s : ℚ) : ∃ Ψ : ℕ → C.T.P → ℝ, (∀ k, Summit.Exact.IsBase C.o (C.pr · |>.det) 0 (Ψ k)) ∧ ∀ᶠ δ in dials, ∀ a, ∀ᶠ H in polars C.Top,
-~~~
+In this directory, [GeometricRank.TestNorms](TestNorms.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BaseDivisorRoot.lean](BaseDivisorRoot.lean#L200) at line 200
+- $\lbrace \xi^{\prime} \thinspace A^{\prime} \rbrace$
 
-~~~lean
-theorem ConcaveBand.eventually_suits (b : ConcaveBand C s) (major : IsMajor C m) (lift : Fibres.Lifting C.total X π) (fading : Generic.HasNarrowDenominators X (C.fast ∘ π) (Fibres.sharp fun p => C.pr (π…
-~~~
+- $( k : \mathsf{Stretches} \thinspace \xi \thinspace A \thinspace \xi^{\prime} \thinspace A^{\prime} )$
+
+- $( \mathsf{vars} : \forall u \in \xi . \mathsf{vars} , u \in \mathsf{Deg} \thinspace A )$
+
+The conclusion is
+
+$$
+\forall u \in \xi^{\prime} . \mathsf{vars} , u \in \mathsf{Deg} \thinspace A^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Stretches.vars
+    {ξ' A'}
+    (k : Stretches ξ A ξ' A')
+    (vars : ∀ u ∈ ξ.vars, u ∈ Deg A) :
+    ∀ u ∈ ξ'.vars, u ∈ Deg A'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DirectImage"]
+    m1["TestNorms"]
+    m2["Defs"]
+    m3["BoundTransfer"]
+    m4["NaturalTests"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FarTests.DirectImage](../../../Fibres/FarTests/DirectImage.lean) · [GeometricRank.TestNorms](TestNorms.lean) · [NearlyRegular.Defs](../../../Products/NearlyRegular/Defs.lean) · [TorsionSheavesShort.BoundTransfer](../../../FarBound/TorsionSheavesShort/BoundTransfer.lean) · [GeometricRank.NaturalTests](NaturalTests.lean)
 
 ## Subdirectories
 
@@ -96,5 +132,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RayComparison | 5 | [GeometricRank/Main](Main.lean) → [RayComparison/UniformLine](../RayComparison/UniformLine.lean) |
 | Comparison | 3 | [GeometricRank/Factor](Factor.lean) → [Rays/BandOfSlope](../../Comparison/Rays/BandOfSlope.lean) |
 | MainTheorem | 3 | [GeometricRank/Existence](Existence.lean) → [MainTheorem/TermEstimates](../../../MainTheorem/TermEstimates.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

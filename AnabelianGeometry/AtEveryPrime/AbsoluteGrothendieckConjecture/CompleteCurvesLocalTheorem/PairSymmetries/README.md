@@ -16,17 +16,51 @@ One exit from this directory is [TransportClusters](TransportClusters.lean), imp
 
 [PairSymmetries/TransportClusters](TransportClusters.lean) → [CompleteCurvesLocalTheorem/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TransportClusters.lean](TransportClusters.lean#L88) at line 88
+## Statement of `two_le_prime_pairSymmetries_atEveryPrime`
 
-~~~lean
-theorem pairSymmetries_holds_atEveryPrime : Pair_Of_atEveryPrime p := fun hEx hEm hCL hSt hH1 hTR =>
-~~~
+In this directory, [PairSymmetries.ArithmeticSymmetries](ArithmeticSymmetries.lean#L124) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StepExistence.lean](StepExistence.lean#L11) at line 11
+- $( X : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem stepsExist_of_transportsAndPairsExist₂_atEveryPrime (hE : ClosedGroupDataExist₂AtEveryPrime p) (hM : EmbeddingStatement p) (hP : TransportsAndPairsExistAtEveryPrime p) : StepsExistAtEveryPrime p :=
-~~~
+Here $\mathbf{N1}$ denotes `CtxAtEveryPrime`.
+
+The conclusion is
+
+$$
+2 \le p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem two_le_prime_pairSymmetries_atEveryPrime
+    (X : CtxAtEveryPrime p) :
+    2 ≤ p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NormaliserSymmetry"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Complete<br/>CurvesLocalTheorem.PairSymmetries.ArithmeticSymmetries"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.Complete<br/>CurvesLocalTheorem.PairSymmetries.ArithmeticSymmetries"]
+    m3["TwistedCocycleStatements"]
+    m4["LatticeTransport"]
+    m5["Transports.<br/>ArithmeticSymmetries"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PairSymmetries.NormaliserSymmetry](NormaliserSymmetry.lean) · [PairSymmetries.ArithmeticSymmetries](ArithmeticSymmetries.lean) · [PairSymmetries.ArithmeticSymmetries](../../../../AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/PairSymmetries/ArithmeticSymmetries.lean) · [GaussFieldsAbelConverse.TwistedCocycleStatements](../../GaussFieldsAbelConverse/TwistedCocycleStatements.lean) · [PairSymmetries.LatticeTransport](LatticeTransport.lean) · [Transports.ArithmeticSymmetries](../../HomologyCharacter/ClosedSurfaceGroups/Transports/ArithmeticSymmetries.lean)
 
 ## Files here
 
@@ -67,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HomologyCharacter | 6 | [PairSymmetries/TransportClusters](TransportClusters.lean) → [Transports/Clusters](../../HomologyCharacter/ClosedSurfaceGroups/Transports/Clusters.lean) |
 | CrossedProducts | 2 | [PairSymmetries/GaloisConjugationTwist](GaloisConjugationTwist.lean) → [Notation/Part01](../CrossedProducts/Notation/Part01.lean) |
 | Main.lean | 2 | [PairSymmetries/StepExistence](StepExistence.lean) → [CompleteCurvesLocalTheorem/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

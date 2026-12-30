@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [AllRanks/Generat
 
 [Twist/Main](Main.lean) → [GeneratingSeries/CocycleExtension](../CocycleExtension.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L124) at line 124
+## Statement of `exists_gl`
 
-~~~lean
-theorem obeys_twist [NeZero n] [NeZero M] (h : 3 ≤ (Window.sym M).size) (d : fieldLevel n ∣ M) {Ψ : Test (Fin n × Fin (k + 1)) ℂ} (adm : Admissible ℓ Ψ)
-~~~
+In this directory, [Twist.SharpBalls](SharpBalls.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TotalTwistedFlux.lean](TotalTwistedFlux.lean#L195) at line 195
+- $( p : x . \mathsf{Proper} )$
 
-~~~lean
-theorem hasSum_restricted {D X : Class P} (e : ∀ᶠ R in atTop, D * whole σ R j Ψ = X) : HasSum (fun x => (if x.1 < j then D else 0) * f x) X := by
-~~~
+- $( s : ( d . \mathsf{ball} \thinspace x ) . \mathsf{IsSharp} )$
+
+The conclusion is
+
+$$
+\exists g : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace \mathbb{R} , x = . \mathsf{mk} \thinspace g . 1 \thinspace 0 \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_gl
+    (p : x.Proper)
+    (s : (d.ball x).IsSharp) :
+    ∃ g : GL (Fin n) ℝ, x = .mk g.1 0 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BallImage"]
+    m1["SharpBalls"]
+    m2["Sheets"]
+    m3["ChartLattices"]
+    m4["TwistedBall"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Twist.BallImage](BallImage.lean) · [Twist.SharpBalls](SharpBalls.lean) · [Chart.Sheets](../../Chart/Sheets.lean) · [LabelsAndSlopes.ChartLattices](../../LabelsAndSlopes/ChartLattices.lean) · [Twist.TwistedBall](TwistedBall.lean)
 
 ## Files here
 
@@ -65,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | CocycleExtension.lean | 1 | [Twist/Main](Main.lean) → [GeneratingSeries/CocycleExtension](../CocycleExtension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

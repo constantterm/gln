@@ -16,17 +16,59 @@ One exit from this directory is [Triangularity](Triangularity.lean), imported by
 
 [TriangularImage/Triangularity](Triangularity.lean) → [Correspondence/Psi](../../../../NumberFields/Effective/Correspondence/Psi.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Triangularity.lean](Triangularity.lean#L94) at line 94
+## Statement of `reg_zero`
 
-~~~lean
-theorem count_le_image (ht : ∀ β, t β / (S.p : ℝ) ^ β.1.2 < 3 * S.P.Δ) :
-~~~
+In this directory, [TriangularImage.ExponentCounts](ExponentCounts.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExponentCounts.lean](ExponentCounts.lean#L73) at line 73
+- $\lbrace B : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem count_low (dep : ι → ℕ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ S : BlockActionData dep, ∃ V' : ℝ,
-~~~
+- $[ \mathsf{Fintype} \thinspace B ]$
+
+- $\lbrace c : \mathbb{R} \rbrace$
+
+- $( \mathsf{hc} : 0 \le c )$
+
+- $( N : \mathbb{R} )$
+
+The conclusion is
+
+$$
+\mathsf{Reg} \thinspace ( 0 : B \to \mathbb{R} ) \thinspace c \thinspace N = \mathsf{Spx} \thinspace B \thinspace N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem reg_zero
+    {B : Type}
+    [Fintype B]
+    {c : ℝ}
+    (hc : 0 ≤ c)
+    (N : ℝ) :
+    Reg (0 : B → ℝ) c N = Spx B N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CellOperators"]
+    m1["ExponentCounts"]
+    m2["Triangularity"]
+    m3["Kernel"]
+    m4["Psi"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[LengthDimension.CellOperators](../CellOperators.lean) · [TriangularImage.ExponentCounts](ExponentCounts.lean) · [TriangularImage.Triangularity](Triangularity.lean) · [LengthDimension.Kernel](../Kernel.lean) · [Correspondence.Psi](../../../../NumberFields/Effective/Correspondence/Psi.lean)
 
 ## Files here
 
@@ -53,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | NumberFields | 1 | [TriangularImage/Triangularity](Triangularity.lean) → [Correspondence/Psi](../../../../NumberFields/Effective/Correspondence/Psi.lean) |
 | PsiMap.lean | 1 | [TriangularImage/Triangularity](Triangularity.lean) → [LengthDimension/PsiMap](../PsiMap.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

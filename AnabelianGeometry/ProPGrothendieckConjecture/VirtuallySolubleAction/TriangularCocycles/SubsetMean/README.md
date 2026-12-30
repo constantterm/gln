@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [VirtuallySoluble
 
 [SubsetMean/Main](Main.lean) → [TriangularCocycles/Main](../Main.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L61) at line 61
+## Statement of `subsetSeriesOn_apply`
 
-~~~lean
-theorem subset_mean_of_lemmas (_ : SectionsFoxVectorsFibres ∧ PrimitivesFromValuesAndPairing ∧ SaturatedFamilies₂ ∧ DeepGroupProperties ∧ BoundedFunctionRingProperties ∧ SpansStabiliseUniformly ∧ Common…
-~~~
+In this directory, [SubsetMean.Identity](Identity.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Identity.lean](Identity.lean#L80) at line 80
+- $( D : \mathsf{Finset} \thinspace ( \mathsf{Finset} \thinspace I ) )$
 
-~~~lean
-theorem subsetSeriesOn_Ioc (v : Finset I → K) : subsetSeriesOn (Ioc ∅ univ) (fun T => v T.1) = subsetSeries K I v := by
-~~~
+- $( a : D \to K )$
+
+The conclusion is
+
+$$
+\mathsf{subsetSeriesOn} \thinspace D \thinspace a = \mathsf{subsetSeries} \thinspace K \thinspace I \thinspace ( \mathsf{Function} . \mathsf{extend} \thinspace \mathsf{Subtype} . \mathsf{val} \thinspace a \thinspace 0 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem subsetSeriesOn_apply
+    (D : Finset (Finset I))
+    (a : D → K) :
+    subsetSeriesOn D a = subsetSeries K I (Function.extend Subtype.val a 0)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DeckGroupFaithful"]
+    m1["Identity"]
+    m2["FunctionRing"]
+    m3["Cocycles"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[UniversalCharacter.DeckGroupFaithful](../../UniversalCharacter/DeckGroupFaithful.lean) · [SubsetMean.Identity](Identity.lean) · [UniversalCharacter.FunctionRing](../../UniversalCharacter/FunctionRing.lean) · [Statements.Cocycles](../../Statements/Cocycles.lean) · [SubsetMean.Main](Main.lean)
 
 ## Files here
 
@@ -53,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [SubsetMean/Main](Main.lean) → [TriangularCocycles/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

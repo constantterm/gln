@@ -16,17 +16,46 @@ One exit from this directory is [OrdinaryLine](OrdinaryLine.lean), imported by [
 
 [OrdinaryPart/OrdinaryLine](OrdinaryLine.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OrdinaryLine.lean](OrdinaryLine.lean#L75) at line 75
+## Statement of `Psi_one`
 
-~~~lean
-theorem ArtinGalois.Fam.ordinaryLocalLineOrZero_holds : ArtinGalois.Fam.OrdinaryLocalLineOrZero := by
-~~~
+In this directory, [OrdinaryPart.LocalNebentypus](LocalNebentypus.lean#L84) gives the following theorem. Section variables and instances remain in scope.
 
-From [InvolutionTwist.lean](InvolutionTwist.lean#L112) at line 112
+The conclusion is
 
-~~~lean
-theorem thIrr_tw {x : LocalCorrespondence.LF} {n : ℕ} (σ : LocalCorrespondence.Irr x n) : ArtinGalois.Fam.IsThTw σ (thIrr σ) :=
-~~~
+$$
+\mathsf{Psi} \thinspace \chi \thinspace h \thinspace 1 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Psi_one :
+    Psi χ h 1 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProductLevelIsLevel"]
+    m1["LocalNebentypus"]
+    m2["WeightPart"]
+    m3["RestrictToPlaces"]
+    m4["TwistedLevel"]
+    m5["OrdinaryParameter"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CuspidalPoints.ProductLevelIsLevel](../CuspidalPoints/ProductLevelIsLevel.lean) · [OrdinaryPart.LocalNebentypus](LocalNebentypus.lean) · [Nebentypus.WeightPart](../Nebentypus/WeightPart.lean) · [OperatorExistence.RestrictToPlaces](../../HeckeAlgebras/OperatorExistence/RestrictToPlaces.lean) · [OrdinaryPart.TwistedLevel](TwistedLevel.lean) · [OrdinaryPart.OrdinaryParameter](OrdinaryParameter.lean)
 
 ## Files here
 
@@ -63,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SolubleLayers | 6 | [OrdinaryPart/OrdinaryLine](OrdinaryLine.lean) → [Assembly/AuxiliaryHeckeAlgebra](../../../SolubleLayers/LinearMethod/Assembly/AuxiliaryHeckeAlgebra.lean) |
 | LocalComponents | 1 | [OrdinaryPart/InvolutionTwist](InvolutionTwist.lean) → [LocalComponents/Dual](../LocalComponents/Dual.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

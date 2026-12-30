@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [AuxiliaryPrimes/Main](Main.lean) → [AutomorphicFamilies/Gluing](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/Gluing.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `fin_le_eventually`
 
-~~~lean
-theorem ArtinGalois.AutomorphyLiftingGlobalData.limitPrimeGoodness_holds : ArtinGalois.AutomorphyLiftingGlobalData.LimitPrimeGoodness := by
-~~~
+In this directory, [AuxiliaryPrimes.ConjugationSign](ConjugationSign.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteExtension.lean](FiniteExtension.lean#L88) at line 88
+- $( \mathsf{d11} : \mathbf{N1} \thinspace \mathsf{d10} )$
 
-~~~lean
-theorem exists_finite_field_gal_subset {p : ℕ} [Fact p.Prime] {m n : ℕ} {A : Type} [CommRing A] {δ s : CharactersWithLocalConditions.Qb} {F : CharactersWithLocalConditions.Fld}
-~~~
+- $( \mathsf{L1} : \mathsf{Fld} )$
+
+- $[ \mathbf{N2} \thinspace \mathbb{Q} \thinspace \mathsf{L1} ]$
+
+Here $\mathbf{N1}$ denotes `ReflectionTowerDatum`, $\mathbf{N2}$ denotes `FiniteDimensional`.
+
+The conclusion is
+
+$$
+\exists \mathsf{n0} , \forall n \ge \mathsf{n0} , \mathsf{L1} \le \mathsf{d11} . \mathsf{Fn} \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fin_le_eventually
+    (d11 : ReflectionTowerDatum d10)
+    (L1 : Fld)
+    [FiniteDimensional ℚ L1] :
+    ∃ n0, ∀ n ≥ n0, L1 ≤ d11.Fn n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ResidueDegreeOne"]
+    m1["ConjugationSign"]
+    m2["InvolutionRestriction"]
+    m3["GoodFrobenius"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[AuxiliaryPrimes.ResidueDegreeOne](ResidueDegreeOne.lean) · [AuxiliaryPrimes.ConjugationSign](ConjugationSign.lean) · [PadicHomomorphism.InvolutionRestriction](../../ClassFieldTheory/PadicHomomorphism/InvolutionRestriction.lean) · [AuxiliaryPrimes.GoodFrobenius](GoodFrobenius.lean)
 
 ## Files here
 
@@ -70,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 1 | [AuxiliaryPrimes/Main](Main.lean) → [DatumExistence/Main](../../Families/DatumExistence/Main.lean) |
 | GaloisCohomology | 1 | [AuxiliaryPrimes/FiniteExtension](FiniteExtension.lean) → [DualSelmerBound/Coboundary](../../GaloisCohomology/DualSelmerBound/Coboundary.lean) |
 | SolubleLayers | 1 | [AuxiliaryPrimes/Main](Main.lean) → [AutomorphicFamilies/Gluing](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/Gluing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

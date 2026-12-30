@@ -16,17 +16,45 @@ One exit from this directory is [Moving](Moving.lean), imported by [Bound/Cut/Ma
 
 [TruncatedSeries/Moving](Moving.lean) → [Cut/Main](../../../../../AnabelianGeometry/ProPReciprocityLaw/Bound/Cut/Main.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Moving.lean](Moving.lean#L9) at line 9
+## Statement of `log_two_mul_le_add_succ`
 
-~~~lean
-theorem truncatedSeriesMoving_holds : S.GeneratorAndPrimePowerElement := by
-~~~
+In this directory, [TruncatedSeries.Truncation](Truncation.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Polynomial.lean](Polynomial.lean#L85) at line 85
+- $( a \thinspace b : \mathbb{N} )$
 
-~~~lean
-theorem truncatedSeriesPolynomial_of_moving_presentation (h : S.GeneratorAndPrimePowerElement) (h' : S.PolynomialPresentation) : S.TruncatedSeriesPolynomial := by
-~~~
+The conclusion is
+
+$$
+\mathsf{Nat} . \mathsf{log} \thinspace 2 \thinspace ( a \cdot b ) \le \mathsf{Nat} . \mathsf{log} \thinspace 2 \thinspace a + \mathsf{Nat} . \mathsf{log} \thinspace 2 \thinspace b + 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem log_two_mul_le_add_succ
+    (a b : ℕ) :
+    Nat.log 2 (a * b) ≤ Nat.log 2 a + Nat.log 2 b + 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Truncation"]
+    m2["SizeInTower"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[TruncatedSeries.Defs](Defs.lean) · [TruncatedSeries.Truncation](Truncation.lean) · [AnalyticFunctions.SizeInTower](../../Families/AnalyticFunctions/SizeInTower.lean) · [TruncatedSeries.Main](Main.lean)
 
 ## Files here
 
@@ -76,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PadicPeriodBound | 5 | [TruncatedSeries/Main](Main.lean) → [SmallJets/Reduction](../../../../PadicPeriodBound/TranscendenceDegreeOne/Families/SmallJets/Reduction.lean) |
 | TruncatedSections | 2 | [TruncatedSeries/Defs](Defs.lean) → [TruncatedSections/LowExponents](../TruncatedSections/LowExponents.lean) |
 | Curves | 1 | [TruncatedSeries/Splitting](Splitting.lean) → [Sheets/Finiteness](../../Curves/Sheets/Finiteness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

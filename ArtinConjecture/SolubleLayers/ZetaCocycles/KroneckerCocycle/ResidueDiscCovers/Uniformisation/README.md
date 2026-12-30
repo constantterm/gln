@@ -16,17 +16,48 @@ One exit from this directory is [Germ](Germ.lean), imported by [KroneckerCocycle
 
 [Uniformisation/Germ](Germ.lean) → [ResidueDiscCovers/Uniformisation](../Uniformisation.lean) → … 14 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Germ.lean](Germ.lean#L148) at line 148
+## Statement of `zero_tube`
 
-~~~lean
-theorem ev_taylor (t : tors L = X.M n) (c : Chart X.ι L) (c0 : 0 ∈ c.tube) (h : IsReg L c.gen G) (r : ℕ) (P : MvPolynomial (n × X.Φ) ℂ)
-~~~
+In this directory, [Uniformisation.Germ](Germ.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExpansionProperties.lean](ExpansionProperties.lean#L133) at line 133
+- $( t : \mathsf{tors} \thinspace L = X . M \thinspace n )$
 
-~~~lean
-theorem Tay.isBigO (h : Tay Y G v) {r : ℕ} (o : G =O[𝓝 0] (‖·‖ ^ r)) : v =O[𝔾.nhd n] fun x => ‖(logs X Y · x)‖ ^ r := by
-~~~
+- $\lbrace c : \mathsf{Chart} \thinspace X . \iota \thinspace L \rbrace$
+
+The conclusion is
+
+$$
+0 \in X . \mathsf{tube} \thinspace c \leftrightarrow 0 \in c . \mathsf{tube}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem zero_tube
+    (t : tors L = X.M n)
+    {c : Chart X.ι L} :
+    0 ∈ X.tube c ↔ 0 ∈ c.tube
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExpansionProperties"]
+    m1["Germ"]
+    m2["Uniformisation"]
+    m3["MixedPlaces"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Uniformisation.ExpansionProperties](ExpansionProperties.lean) · [Uniformisation.Germ](Germ.lean) · [ResidueDiscCovers.Uniformisation](../Uniformisation.lean) · [KroneckerCocycle.MixedPlaces](../../MixedPlaces.lean)
 
 ## Files here
 
@@ -59,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Uniformisation.lean | 1 | [Uniformisation/Germ](Germ.lean) → [ResidueDiscCovers/Uniformisation](../Uniformisation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [SupercuspidalGammaFactor/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `det_E1`
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.epsilonConductorOfNormalisedFactors_holds : ArtinGalois.EllipticWhittakerLocal.EpsilonConductorOfNormalisedFactors := by
-~~~
+In this directory, [SupercuspidalGammaFactor.WhittakerSupport](WhittakerSupport.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TrivialLFactor.lean](TrivialLFactor.lean#L24) at line 24
+- $( m : \mathbb{N} )$
 
-~~~lean
-theorem P_one {m : ℕ} (D : LocalCorrespondence.Ms x) (σ : LocalCorrespondence.Irr x (m + 2)) (τ : LocalCorrespondence.Irr x 1) (hSC : σ.SC) (hτ : τ.IsCentralCharacter 1)
-~~~
+- $( h : x . G \thinspace 1 )$
+
+The conclusion is
+
+$$
+( \mathsf{E1} \thinspace m \thinspace h ) . \mathsf{val} . \mathsf{det} = h . \mathsf{val} . \mathsf{det}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem det_E1
+    (m : ℕ)
+    (h : x.G 1) :
+    (E1 m h).val.det = h.val.det
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GL1Integral"]
+    m1["WhittakerSupport"]
+    m2["TrivialLFactor"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SupercuspidalGammaFactor.GL1Integral](GL1Integral.lean) · [SupercuspidalGammaFactor.WhittakerSupport](WhittakerSupport.lean) · [SupercuspidalGammaFactor.TrivialLFactor](TrivialLFactor.lean) · [SupercuspidalGammaFactor.Main](Main.lean)
 
 ## Files here
 
@@ -57,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [SupercuspidalGammaFactor/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

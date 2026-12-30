@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [PCurvature/Frobe
 
 [RemovablePoles/Main](Main.lean) → [Frobenius/UnitRoots](../UnitRoots.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L66) at line 66
+## Statement of `natDegree_expand_le`
 
-~~~lean
-theorem exists_approx (D : ℕ) : ∃ E > 0, ∃ D', ∀ p > E, ∀ (O : Type) [CommRing O], Adic O p → ∀ T T' : Framed O ι κ m b,
-~~~
+In this directory, [RemovablePoles.CovariantDerivative](CovariantDerivative.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PoleOrder.lean](PoleOrder.lean#L73) at line 73
+- $\lbrace a : O [ X ] \rbrace$
 
-~~~lean
-theorem of_degree : Degree p q i n f → Size p q i n f := fun ⟨k, G, l, a, x⟩ => by
-~~~
+- $( h : a . \mathsf{natDegree} \le b )$
+
+The conclusion is
+
+$$
+( \mathsf{expand} \thinspace O \thinspace p \thinspace a ) . \mathsf{natDegree} \le p \cdot b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem natDegree_expand_le
+    {a : O[X]}
+    (h : a.natDegree ≤ b) :
+    (expand O p a).natDegree ≤ p * b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PoleOrder"]
+    m1["CovariantDerivative"]
+    m2["DividedCovariant<br/>Derivatives"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RemovablePoles.PoleOrder](PoleOrder.lean) · [RemovablePoles.CovariantDerivative](CovariantDerivative.lean) · [RemovablePoles.DividedCovariantDerivatives](DividedCovariantDerivatives.lean) · [RemovablePoles.Main](Main.lean)
 
 ## Files here
 
@@ -57,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | PoleBounds | 2 | [RemovablePoles/PoleOrder](PoleOrder.lean) → [PoleBounds/Main](../PoleBounds/Main.lean) |
 | UnitRoots.lean | 1 | [RemovablePoles/Main](Main.lean) → [Frobenius/UnitRoots](../UnitRoots.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

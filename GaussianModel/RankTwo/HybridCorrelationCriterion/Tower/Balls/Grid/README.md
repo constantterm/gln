@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Tower/Balls/Copr
 
 [Grid/Main](Main.lean) → [Balls/Coprime](../Coprime.lean) → … 15 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L105) at line 105
+## Statement of `mul_full_le`
 
-~~~lean
-theorem coprime (x : IsIdeal (A.scaled u n) X) {ξ} (e : (NS.cls (A.scaled u n) fun i => (X i).whole) = ξ) (o : ∀ j ∉ s, ∀ i, NS.degree (j, i) ξ = 0)
-~~~
+In this directory, [Grid.IdealContainment](IdealContainment.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Product.lean](Product.lean#L94) at line 94
+- $( X \thinspace Y : \mathsf{SubsystemClass} \thinspace \Omega )$
 
-~~~lean
-theorem exists_nodes (h : O.Small B) (ne : s.Nonempty) (pos : ∀ i, 0 < u i) (top : Tendsto u 𝒩 atTop) : ∃ C : ℕ, ∀ q > 0,
-~~~
+The conclusion is
+
+$$
+X \cdot \mathsf{full} \thinspace Y . \mathsf{whole} \le X + Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mul_full_le
+    (X Y : SubsystemClass Ω) :
+    X * full Y.whole ≤ X + Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GenerationCriterion"]
+    m1["IdealContainment"]
+    m2["DiskantInequality"]
+    m3["Surface"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Ideals.GenerationCriterion](../../Ideals/GenerationCriterion.lean) · [Grid.IdealContainment](IdealContainment.lean) · [NumericalClasses.DiskantInequality](../../NumericalClasses/DiskantInequality.lean) · [Grid.Surface](Surface.lean)
 
 ## Files here
 
@@ -60,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SteinbergRankThree | 4 | [Grid/Main](Main.lean) → [ProductBalls/CoprimeIdeal](../../../../../SteinbergRankThree/Descent/Tower/Construction/Existence/ProductBalls/CoprimeIdeal.lean) |
 | Coprime.lean | 1 | [Grid/Main](Main.lean) → [Balls/Coprime](../Coprime.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

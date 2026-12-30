@@ -16,17 +16,50 @@ One exit from this directory is [Jacobian](Jacobian.lean), imported by [AllField
 
 [JacobianCriterion/Jacobian](Jacobian.lean) → [GaloisPoints/JacobianCriterion](../../../AllFields/GaloisPoints/JacobianCriterion.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Jacobian.lean](Jacobian.lean#L463) at line 463
+## Statement of `red_eq_zero`
 
-~~~lean
-theorem regular {σ : Fin n → Fin a} (hσ : π (jac s σ).det ∉ z.ker) : IsRegularLocalRing
-~~~
+In this directory, [JacobianCriterion.CotangentDerivation](CotangentDerivation.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CotangentDerivation.lean](CotangentDerivation.lean#L406) at line 406
+- $\lbrace f : \mathsf{PS} \thinspace p \thinspace a \rbrace$
 
-~~~lean
-theorem exists_derivation {C : Type} [CommRing C] [IsLocalRing C] (hp : (p : C) = 0)
-~~~
+- $( h : \mathsf{red} \thinspace f = 0 )$
+
+The conclusion is
+
+$$
+\exists g , f = ( p : \mathsf{PS} \thinspace p \thinspace a ) \cdot g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem red_eq_zero
+    {f : PS p a}
+    (h : red f = 0) :
+    ∃ g, f = (p : PS p a) * g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CohenCoefficientRings"]
+    m1["CotangentDerivation"]
+    m2["Jacobian"]
+    m3["JacobianCriterion"]
+    m4["CohenRing"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[CompleteLocalRings.CohenCoefficientRings](../../../SolubleLayers/Algebra/CompleteLocalRings/CohenCoefficientRings.lean) · [JacobianCriterion.CotangentDerivation](CotangentDerivation.lean) · [JacobianCriterion.Jacobian](Jacobian.lean) · [GaloisPoints.JacobianCriterion](../../../AllFields/GaloisPoints/JacobianCriterion.lean) · [Stalk.CohenRing](../../../AllFields/RigidSpaces/Stalk/CohenRing.lean)
 
 ## Files here
 
@@ -53,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [JacobianCriterion/Jacobian](Jacobian.lean) → [GaloisPoints/JacobianCriterion](../../../AllFields/GaloisPoints/JacobianCriterion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

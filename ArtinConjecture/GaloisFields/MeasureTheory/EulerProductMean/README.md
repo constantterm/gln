@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [EulerProductMean/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `place_conj₂`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.L6.j_holds : ArtinGalois.AutomorphicHeckeAnalysis.L6.J :=
-~~~
+In this directory, [EulerProductMean.PlaceSummability](PlaceSummability.lean#L64) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Factorization.lean](Factorization.lean#L54) at line 54
+- $( p : B . P )$
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.L6.xFact_holds : ArtinGalois.AutomorphicHeckeAnalysis.L6.MeanFactorizationInput := by
-~~~
+The conclusion is
+
+$$
+\mathsf{pl} \thinspace ( \mathsf{bar} \thinspace p ) = \mathsf{pl} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma place_conj₂
+    (p : B.P) :
+    pl (bar p) = pl p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["PlaceSummability"]
+    m2["Monomials"]
+    m3["BoundedMeasurableNorms"]
+    m4["LargePlacesProduct"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [EulerProductMean.PlaceSummability](PlaceSummability.lean) · [ExponentialSeries.Monomials](../../LFunctions/ExponentialSeries/Monomials.lean) · [ExponentialSeries.BoundedMeasurableNorms](../../LFunctions/ExponentialSeries/BoundedMeasurableNorms.lean) · [EulerProductMean.LargePlacesProduct](LargePlacesProduct.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | RepresentationTheory | 1 | [EulerProductMean/Factorization](Factorization.lean) → [WeylIntegralMean/ReductionToLocal](../../RepresentationTheory/WeylIntegralMean/ReductionToLocal.lean) |
 | SolubleLayers | 1 | [EulerProductMean/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

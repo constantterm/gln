@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Proofs/SolubleTo
 
 [InducedSystems/Main](Main.lean) → [SolubleTowerLemmas/Part05](../Proofs/SolubleTowerLemmas/Part05.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L196) at line 196
+## Statement of `part2`
 
-~~~lean
-theorem s_DegreeOneExtensions_St_iso : GeneralLinearForms.DegreeOneExtensions.St_iso := GeneralLinearForms.Proofs₂.DegreeOneTransport.main numberFieldPlaces_residueCard_holds numberFieldPlaces_aux_holds…
-~~~
+In this directory, [InducedSystems.TowerLemmas](TowerLemmas.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RootsOfUnityInertia.lean](RootsOfUnityInertia.lean#L42) at line 42
+- $( a : \mathsf{Sys} \thinspace k )$
 
-~~~lean
-theorem int_root {n : ℕ} (hn : 0 < n) {ζ : L} (hζ : IsPrimitiveRoot ζ n) :
-~~~
+The conclusion is
+
+$$
+\mathsf{res} \thinspace K \thinspace ( \mathsf{res} \thinspace M \thinspace a ) = \mathsf{res} \thinspace K \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem part2
+    (a : Sys k) :
+    res K (res M a) = res K a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TowerStatements"]
+    m1["TowerLemmas"]
+    m2["Towers"]
+    m3["PrimeDegreeBaseChange"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[InducedSystems.TowerStatements](TowerStatements.lean) · [InducedSystems.TowerLemmas](TowerLemmas.lean) · [InducedSystems.Towers](Towers.lean) · [Cuspidality.PrimeDegreeBaseChange](../NumberFields/AutomorphicForms/Cuspidality/PrimeDegreeBaseChange.lean)
 
 ## Files here
 
@@ -67,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFields | 1 | [InducedSystems/RootsOfUnityInertia](RootsOfUnityInertia.lean) → [AllFields/DegreeOneField](../AllFields/DegreeOneField.lean) |
 | NumberFields | 1 | [InducedSystems/TowerLemmas](TowerLemmas.lean) → [Cuspidality/PrimeDegreeBaseChange](../NumberFields/AutomorphicForms/Cuspidality/PrimeDegreeBaseChange.lean) |
 | WeakTransferTowers | 1 | [InducedSystems/TowerStatements](TowerStatements.lean) → [WeakTransferTowers/PrimeDegreeStep](../WeakTransferTowers/PrimeDegreeStep.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

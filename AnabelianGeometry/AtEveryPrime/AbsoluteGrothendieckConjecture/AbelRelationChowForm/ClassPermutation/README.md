@@ -16,11 +16,56 @@ One exit from this directory is [GaloisPermutation](GaloisPermutation.lean), imp
 
 [ClassPermutation/GaloisPermutation](GaloisPermutation.lean) → [AbelConverseData/Reductions](../AbelConverseData/Reductions.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [GaloisPermutation.lean](GaloisPermutation.lean#L121) at line 121
+## Statement of `eq_of_pt_beta_eq_atEveryPrime`
 
-~~~lean
-theorem exists_perm_multiplicity_eq_apply_E_atEveryPrime (hC : InCAtEveryPrime p) (z : PtAtEveryPrime M) (U : Subgroup (padicInertiaSubgroup p)) (hU : z.Grp U)
-~~~
+In this directory, [ClassPermutation.GaloisPermutation](GaloisPermutation.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{hC} : \mathbf{N1} \thinspace p )$
+
+- $( z : \mathsf{PtAtEveryPrime} \thinspace M )$
+
+- $\lbrace a \thinspace b : M . B \rbrace$
+
+- $( \mathsf{hab} : z . \beta \thinspace a = z . \beta \thinspace b )$
+
+Here $\mathbf{N1}$ denotes `InCAtEveryPrime`.
+
+The conclusion is
+
+$$
+a = b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_of_pt_beta_eq_atEveryPrime
+    (hC : InCAtEveryPrime p)
+    (z : PtAtEveryPrime M)
+    {a b : M.B}
+    (hab : z.β a = z.β b) :
+    a = b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Abel<br/>RelationChowForm.ClassPermutation.GaloisPermutation"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.Abel<br/>RelationChowForm.ClassPermutation.GaloisPermutation"]
+    m3["Reductions"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[DeterminantReduction.Main](../DeterminantReduction/Main.lean) · [ClassPermutation.GaloisPermutation](GaloisPermutation.lean) · [ClassPermutation.GaloisPermutation](../../../../AbsoluteGrothendieckConjecture/AbelRelationChowForm/ClassPermutation/GaloisPermutation.lean) · [AbelConverseData.Reductions](../AbelConverseData/Reductions.lean)
 
 ## Files here
 
@@ -46,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AbelConverseData | 1 | [ClassPermutation/GaloisPermutation](GaloisPermutation.lean) → [AbelConverseData/Reductions](../AbelConverseData/Reductions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

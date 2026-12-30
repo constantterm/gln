@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CurveMo
 
 [EndomorphismBaseChange/Main](Main.lean) → [CurveModels/Part02](../../Assembly/CurveModels/Part02.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L27) at line 27
+## Statement of `lt_one_iff'`
 
-~~~lean
-theorem _root_.PadicSections.G.LocalCurveModels.T1_of (hTR : SupersingularPointTraceStatement) (hKE : GenericPointStatement₄) (hIz : PointMapFibreStatement) (hX1 : X1) (hT0 : T0) (hE2 : E2) (hE3 : E3) :
-~~~
+In this directory, [EndomorphismBaseChange.PointDescent](PointDescent.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Transfer.lean](Transfer.lean#L54) at line 54
+- $( A : \mathbf{N1} \thinspace F )$
 
-~~~lean
-theorem transfer (hKE : GenericPointStatement₄) (hT0 : T0) [IsAlgClosed κ] [IsAlgClosed K] {a : κ} (ha : IsLegendreParameter a)
-~~~
+- $( z : F )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+A . \mathsf{valuation} \thinspace z \lt 1 \leftrightarrow z = 0 \lor z^{-1} \notin A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lt_one_iff'
+    (A : ValuationSubring F)
+    (z : F) :
+    A.valuation z < 1 ↔ z = 0 ∨ z⁻¹ ∉ A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlaceBelow"]
+    m1["PointDescent"]
+    m2["PlaceAbove"]
+    m3["Transfer"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[EndomorphismBaseChange.PlaceBelow](PlaceBelow.lean) · [EndomorphismBaseChange.PointDescent](PointDescent.lean) · [EndomorphismBaseChange.PlaceAbove](PlaceAbove.lean) · [EndomorphismBaseChange.Transfer](Transfer.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [EndomorphismBaseChange/Main](Main.lean) → [CurveModels/Part02](../../Assembly/CurveModels/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

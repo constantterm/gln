@@ -16,17 +16,47 @@ One exit from this directory is [KummerCharacters](KummerCharacters.lean), impor
 
 [KummerCovering/KummerCharacters](KummerCharacters.lean) → [Part23/Part19](../../LemmasTwo/Part23/Part19.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [KummerCharacters.lean](KummerCharacters.lean#L99) at line 99
+## Statement of `nr_cc`
 
-~~~lean
-theorem kgH.exists_root_and_kummer_character (m i) : ∃ (y : F) (κ : Q →* kˣ), y ^ p ^ m = cu u (algebraMap k F x) i ∧ y ≠ 0 ∧ IsLocallyConstant κ ∧ (∀ q, κ q ^ p ^ m = 1) ∧ ∀ s, s.1 y = algebraMap k F (…
-~~~
+In this directory, [KummerCovering.EigenspaceRank](EigenspaceRank.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DihedralLift.lean](DihedralLift.lean#L80) at line 80
+- $( q \thinspace y : X . Q )$
 
-~~~lean
-theorem nr_of (p0 : P0) : LiftsCommutingWithInvolution := by
-~~~
+The conclusion is
+
+$$
+q \cdot y \cdot q^{-1} \in \mathsf{cuspConjugates} \thinspace X \leftrightarrow y \in \mathsf{cuspConjugates} \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nr_cc
+    (q y : X.Q) :
+    q * y * q⁻¹ ∈ cuspConjugates X ↔ y ∈ cuspConjugates X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GroupElementAction"]
+    m1["EigenspaceRank"]
+    m2["CoveringStatements"]
+    m3["CommutatorInKernel"]
+    m4["DihedralLift"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CoveringCorrespondences.GroupElementAction](../../AbsoluteGenusZero/CoveringCorrespondences/GroupElementAction.lean) · [KummerCovering.EigenspaceRank](EigenspaceRank.lean) · [FourPuncturedLine.CoveringStatements](../CoveringStatements.lean) · [FourPuncturedLine.CommutatorInKernel](../CommutatorInKernel.lean) · [KummerCovering.DihedralLift](DihedralLift.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConditionalAssembly.lean | 2 | [KummerCovering/CoveringLemma](CoveringLemma.lean) → [FourPuncturedLine/ConditionalAssembly](../ConditionalAssembly.lean) |
 | LemmasTwo | 1 | [KummerCovering/KummerCharacters](KummerCharacters.lean) → [Part23/Part19](../../LemmasTwo/Part23/Part19.lean) |
 | Main.lean | 1 | [KummerCovering/DihedralLift](DihedralLift.lean) → [FourPuncturedLine/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

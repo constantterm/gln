@@ -16,17 +16,55 @@ One exit from this directory is [StokesHomotopyInvariance](StokesHomotopyInvaria
 
 [DifferentialForms/StokesHomotopyInvariance](StokesHomotopyInvariance.lean) → [ZetaCocycle/Conclusion](../../Assembly/ZetaCocycle/Conclusion.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [StokesHomotopyInvariance.lean](StokesHomotopyInvariance.lean#L11) at line 11
+## Statement of `face_succ`
 
-~~~lean
-theorem homInv_holds : ArtinGalois.Z.HomInv := by
-~~~
+In this directory, [DifferentialForms.SimplexFaces](SimplexFaces.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WedgeMatrixVector.lean](WedgeMatrixVector.lean#L25) at line 25
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem ArtinGalois.ThetaKernelLeibniz.wedgeCl_holds : ArtinGalois.ThetaKernelLeibniz.WedgeCl := by
-~~~
+- $( k : \mathsf{Fin} \thinspace ( n + 1 ) )$
+
+- $( t : \mathsf{Fin} \thinspace n \to \mathbb{R} )$
+
+The conclusion is
+
+$$
+\mathsf{face} \thinspace k . \mathsf{succ} \thinspace t = k . \mathsf{insertNth} \thinspace 0 \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem face_succ
+    {n : ℕ}
+    (k : Fin (n + 1))
+    (t : Fin n → ℝ) :
+    face k.succ t = k.insertNth 0 t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DifferentialForms"]
+    m1["SimplexFaces"]
+    m2["AffineSimplexTopFace"]
+    m3["StandardSimplex"]
+    m4["StokesSimplex"]
+    m5["PrismHomotopy"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ZetaCocycle.DifferentialForms](../../Statements/ZetaCocycle/DifferentialForms.lean) · [DifferentialForms.SimplexFaces](SimplexFaces.lean) · [StokesOnSimplices.AffineSimplexTopFace](../StokesOnSimplices/AffineSimplexTopFace.lean) · [StokesOnSimplices.StandardSimplex](../StokesOnSimplices/StandardSimplex.lean) · [DifferentialForms.StokesSimplex](StokesSimplex.lean) · [DifferentialForms.PrismHomotopy](PrismHomotopy.lean)
 
 ## Files here
 
@@ -61,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 2 | [DifferentialForms/StokesHomotopyInvariance](StokesHomotopyInvariance.lean) → [ZetaCocycle/Conclusion](../../Assembly/ZetaCocycle/Conclusion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

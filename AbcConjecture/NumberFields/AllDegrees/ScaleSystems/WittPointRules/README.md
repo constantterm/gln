@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [AllDegrees/TwoPa
 
 [WittPointRules/Main](Main.lean) → [TwoParameters/WittPointRules](../../TwoParameters/WittPointRules.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `frobenius_iterate_frobInv_pow`
 
-~~~lean
-theorem machineOf : MachineOf := by
-~~~
+In this directory, [WittPointRules.FrobeniusTwist](FrobeniusTwist.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TemplateRules.lean](TemplateRules.lean#L21) at line 21
+- $( k : \mathbb{N} )$
 
-~~~lean
-theorem rulesFor_wordValue (L : WordSlopeLaws T s m dp (35 * m ^ 3) (1 / (1200 * (m : ℝ) ^ 6)))
-~~~
+- $( z : \mathsf{Witt} \thinspace p )$
+
+The conclusion is
+
+$$
+\mathsf{WittVector} . \mathsf{frobenius}^{[} k ] \thinspace ( ( \mathsf{frobInv} \thinspace p^{k} ) \thinspace z ) = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem frobenius_iterate_frobInv_pow
+    (k : ℕ)
+    (z : Witt p) :
+    WittVector.frobenius^[k] ((frobInv p ^ k) z) = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SlopeLawStatements"]
+    m1["FrobeniusTwist"]
+    m2["Main"]
+    m3["WittPointRules"]
+    m4["Defs"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[AllDegrees.SlopeLawStatements](../../SlopeLawStatements.lean) · [WittPointRules.FrobeniusTwist](FrobeniusTwist.lean) · [WittPointRules.Main](Main.lean) · [TwoParameters.WittPointRules](../../TwoParameters/WittPointRules.lean) · [TwoParameters.Defs](../../TwoParameters/Defs.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TwoParameters | 1 | [WittPointRules/Main](Main.lean) → [TwoParameters/WittPointRules](../../TwoParameters/WittPointRules.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

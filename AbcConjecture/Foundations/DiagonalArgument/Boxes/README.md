@@ -16,17 +16,52 @@ One exit from this directory is [ThinConsistency](ThinConsistency.lean), importe
 
 [Boxes/ThinConsistency](ThinConsistency.lean) → [Parameters/Defs](../Diagonalization/Parameters/Defs.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ThinConsistency.lean](ThinConsistency.lean#L26) at line 26
+## Statement of `pairCheck_iff_of_involution`
 
-~~~lean
-theorem thin {e x c c₂ C C' : ℕ} (h0 : 1 ≤ e) (h1 : 2 ≤ c) (h2 : c ^ e ≤ x) (h3 : c₂ ^ 2 ≤ 2 ^ C) (h4 : x ≤ C)
-~~~
+In this directory, [Boxes.Cycles](Cycles.lean#L156) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L205) at line 205
+- $( \sigma : J \to J )$
 
-~~~lean
-lemma Box.pad (H : Box Fr h i p f) (S : Type) [Fintype S] (hS : p.S ≤ card S) :
-~~~
+$$
+( h : \forall i , \mathsf{ac} \thinspace i \to \mathsf{ac} \thinspace ( \sigma \thinspace i ) \land \mathsf{ro} \thinspace i \ne \mathsf{ro} \thinspace ( \sigma \thinspace i ) \land \forall k , \mathsf{ac} \thinspace k \to ( \mathsf{tg} \thinspace i = \mathsf{tg} \thinspace k \leftrightarrow k = i \lor k = \sigma \thinspace i ) )
+$$
+
+The conclusion is
+
+$$
+\mathsf{PrP} \thinspace \mathsf{ac} \thinspace \mathsf{ro} \thinspace \mathsf{tg} \thinspace \mathsf{vl} \leftrightarrow \forall i , \mathsf{ac} \thinspace i \to \mathsf{vl} \thinspace i = \mathsf{vl} \thinspace ( \sigma \thinspace i )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma pairCheck_iff_of_involution
+    (σ : J → J)
+    (h : ∀ i, ac i → ac (σ i) ∧ ro i ≠ ro (σ i) ∧ ∀ k, ac k → (tg i = tg k ↔ k = i ∨ k = σ i)) :
+    PrP ac ro tg vl ↔ ∀ i, ac i → vl i = vl (σ i)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PairConditions"]
+    m1["Cycles"]
+    m2["Transfer"]
+    m3["Node"]
+    m4["ClosStages"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Boxes.PairConditions](PairConditions.lean) · [Boxes.Cycles](Cycles.lean) · [Boxes.Transfer](Transfer.lean) · [Transfer.Node](Transfer/Node.lean) · [Rearrangement.ClosStages](../Rearrangement/ClosStages.lean)
 
 ## Subdirectories
 
@@ -80,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Rearrangement | 14 | [Boxes/Cycles](Cycles.lean) → [Rearrangement/ClosStages](../Rearrangement/ClosStages.lean) |
 | Diagonalization | 4 | [Boxes/ThinConsistency](ThinConsistency.lean) → [Parameters/Defs](../Diagonalization/Parameters/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

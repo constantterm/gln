@@ -16,17 +16,47 @@ One exit from this directory is [DiscTree](DiscTree.lean), imported by [ProPGrot
 
 [Reduction/DiscTree](DiscTree.lean) → [SurfaceGroupActions/Main](../../Main.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [DiscTree.lean](DiscTree.lean#L52) at line 52
+## Statement of `valuation_map_lt_one_iff₃`
 
-~~~lean
-theorem tre_holds : DiscTreeStatement := by
-~~~
+In this directory, [Reduction.ActionOnEdges](ActionOnEdges.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Action.lean](Action.lean#L7) at line 7
+- $( f : E )$
 
-~~~lean
-theorem reductionActionStatement_of_nrm_ga1_reg_chr_cnt : FunctionAndNormValues₂ → GaussValueGroupApproximation → RegionValuesAndResidues → CharacterMultisetStatement → ReductionCountFormula → Reduction…
-~~~
+The conclusion is
+
+$$
+S . \mathsf{valuation} \thinspace ( \theta \thinspace f ) \lt 1 \leftrightarrow R . \mathsf{valuation} \thinspace f \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_map_lt_one_iff₃
+    (f : E) :
+    S.valuation (θ f) < 1 ↔ R.valuation f < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ActionFromComponents"]
+    m1["ActionOnEdges"]
+    m2["LogarithmicResidue"]
+    m3["ResidueMap"]
+    m4["Action"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Reduction.ActionFromComponents](ActionFromComponents.lean) · [Reduction.ActionOnEdges](ActionOnEdges.lean) · [FunctionFields.LogarithmicResidue](../FunctionFields/LogarithmicResidue.lean) · [GaussValuation.ResidueMap](../GaussValuation/ResidueMap.lean) · [Reduction.Action](Action.lean)
 
 ## Files here
 
@@ -73,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HyperbolicCurves | 6 | [Reduction/ActionFromComponents](ActionFromComponents.lean) → [PuncturedCurves/TraceDecomposition](../../../HyperbolicCurves/PuncturedCurves/TraceDecomposition.lean) |
 | OpenImageFamilies | 4 | [Reduction/Transport](Transport.lean) → [OpenImageFamilies/ValuationExtension](../../OpenImageFamilies/ValuationExtension.lean) |
 | GoodReduction | 3 | [Reduction/ActionFromComponents](ActionFromComponents.lean) → [GoodReduction/InertiaElements](../../GoodReduction/InertiaElements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

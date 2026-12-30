@@ -16,17 +16,55 @@ One exit from this directory is [TwistedCohomology/TwistedOperator](TwistedCohom
 
 [TwistedCohomology/TwistedOperator](TwistedCohomology/TwistedOperator.lean) → [TateSen/FiniteExtension](../../ProPGrothendieckConjecture/SurfaceGroupActions/SenTheory/TateSen/FiniteExtension.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [TwistedCohomology/TwistedOperator.lean](TwistedCohomology/TwistedOperator.lean#L87) at line 87
+## Statement of `ho_lift`
 
-~~~lean
-theorem tate_bound_twisted_operator (hp3 : 3 ≤ p) (V : Subgroup (padicInertiaSubgroup p)) (hV : IsOpen (V : Set (padicInertiaSubgroup p)))
-~~~
+In this subtree, [ArithmeticForms.GeneratorChange](ArithmeticForms/GeneratorChange.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwistedCohomology/TwistedInvariants.lean](TwistedCohomology/TwistedInvariants.lean#L57) at line 57
+- $( K : \mathsf{Subfield} \thinspace \mathsf{CC} )$
 
-~~~lean
-theorem axFixedFieldsTwistedInvariants_of_restriction (hR : RestrictionStatement) (hT : CompletedExtensionIsCZero) : AxFixedFieldsTwistedInvariants := by
-~~~
+- $( q : \mathsf{Polynomial} \thinspace \mathsf{CC} )$
+
+- $( \mathsf{hq} : \forall n , q . \mathsf{coeff} \thinspace n \in K )$
+
+The conclusion is
+
+$$
+\exists q^{\prime} : \mathsf{Polynomial} \thinspace K , q^{\prime} . \mathsf{map} \thinspace K . \mathsf{subtype} = q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ho_lift
+    (K : Subfield CC)
+    (q : Polynomial CC)
+    (hq : ∀ n, q.coeff n ∈ K) :
+    ∃ q' : Polynomial K, q'.map K.subtype = q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["GeneratorChange"]
+    m2["Isometry"]
+    m3["EmbeddingData"]
+    m4["GaussFieldExtensions"]
+    m5["Closure<br/>AlgebraicallyClosed"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[HyodoTheorem.Statement](../GaussFields/HyodoTheorem/Statement.lean) · [ArithmeticForms.GeneratorChange](ArithmeticForms/GeneratorChange.lean) · [Embeddings.Isometry](../LeafBundles/TraceDecomposition/Embeddings/Isometry.lean) · [ArithmeticForms.EmbeddingData](ArithmeticForms/EmbeddingData.lean) · [GaloisTheoryOfTower.GaussFieldExtensions](../TowersAndLogarithmicForms/GaloisTheoryOfTower/GaussFieldExtensions.lean) · [GaussFamilies.ClosureAlgebraicallyClosed](../SenDataSplitting/GaussFamilies/ClosureAlgebraicallyClosed.lean)
 
 ## Subdirectories
 
@@ -77,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TransportRankOne | 17 | [GaussFieldsAbelConverse/StabilityStatements](StabilityStatements.lean) → [TransportRankOne/PartStatements](../TransportRankOne/PartStatements.lean) |
 | TowerOfLevels | 13 | [GaloisRestriction/ArithmeticFormsBasic](GaloisRestriction/ArithmeticFormsBasic.lean) → [Classes/WeightOneBound](../TowerOfLevels/Classes/WeightOneBound.lean) |
 | VisiblePoints | 11 | [GaussFieldsAbelConverse/Main](Main.lean) → [VisiblePoints/StepsAndIndependence](../VisiblePoints/StepsAndIndependence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

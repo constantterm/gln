@@ -16,17 +16,47 @@ One exit from this directory is [Defs](Defs.lean), imported by [Elliptic/Sites/S
 
 [GroupLaw/Defs](Defs.lean) → [Sites/Sums](../Sites/Sums.lean) → … 2 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L88) at line 88
+## Statement of `mk_inj`
 
-~~~lean
-theorem cube : ∃ (f : Matrix (Fin 4) (Fin 3 → Fin 2) k) (g : Matrix (Fin 4) (Fin 4 → Fin 2) k), ∀ p q r : M k,
-~~~
+In this directory, [GroupLaw.GaussianMultiplication](GaussianMultiplication.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AdditionLaws.lean](AdditionLaws.lean#L96) at line 96
+- $\lbrace h \thinspace h^{\prime} \rbrace$
 
-~~~lean
-theorem cube_sq (r : M k) : (∃ α, branchAt (p + q) α * graphAt (p + r) (q + r) α ≠ 0) ∧
-~~~
+The conclusion is
+
+$$
+\mathsf{mk} \thinspace x \thinspace y \thinspace h = \mathsf{mk} \thinspace x^{\prime} \thinspace y^{\prime} \thinspace h^{\prime} \leftrightarrow x = x^{\prime} \land y = y^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mk_inj
+    {h h'} :
+    mk x y h = mk x' y' h' ↔ x = x' ∧ y = y'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["GaussianMultiplication"]
+    m2["AdditionLaws"]
+    m3["Forms"]
+    m4["LineOfPoint"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Elliptic.Defs](../Defs.lean) · [GroupLaw.GaussianMultiplication](GaussianMultiplication.lean) · [GroupLaw.AdditionLaws](AdditionLaws.lean) · [Algebra.Forms](../Algebra/Forms.lean) · [ScalarFields.LineOfPoint](../ScalarFields/LineOfPoint.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Algebra | 1 | [GroupLaw/GaussianMultiplication](GaussianMultiplication.lean) → [Algebra/Forms](../Algebra/Forms.lean) |
 | Height | 1 | [GroupLaw/AdditionLaws](AdditionLaws.lean) → [Height/Multiples](../../Height/Multiples.lean) |
 | LineBundles | 1 | [GroupLaw/Defs](Defs.lean) → [LineBundles/Units](../LineBundles/Units.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

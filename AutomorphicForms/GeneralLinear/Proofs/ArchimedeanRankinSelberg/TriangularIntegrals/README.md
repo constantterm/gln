@@ -16,17 +16,51 @@ One exit from this directory is [BasicBound](BasicBound.lean), imported by [Gene
 
 [TriangularIntegrals/BasicBound](BasicBound.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BasicBound.lean](BasicBound.lean#L10) at line 10
+## Statement of `gap`
 
-~~~lean
-theorem main : ArchimedeanWhittakerIntegrals.ModulusCharacterKernelRules → ArchimedeanRankinSelberg.St_hg → ArchimedeanRankinSelberg.St_inf → ArchimedeanRankinSelberg.LowerIwasawaMeasureFormula → Archim…
-~~~
+In this directory, [TriangularIntegrals.UnitaryDeterminant](UnitaryDeterminant.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Left.lean](Left.lean#L13) at line 13
+- $( r : \mathbb{N} )$
 
-~~~lean
-theorem main : JacquetFunctionals.St_flat → JacquetFunctionals.St_k1 → JacquetFunctionals.St_k2 → ArchimedeanWhittakerIntegrals.ModulusCharacterKernelRules → PrincipalSeriesLowerTriangularValues → Princ…
-~~~
+- $( x : \mathsf{Fin} \thinspace r \to \mathbb{R} )$
+
+- $( h : \forall i \thinspace j , i \lt j \to x \thinspace j \lt x \thinspace i )$
+
+The conclusion is
+
+$$
+\exists \varepsilon : \mathbb{R} , 0 \lt \varepsilon \land \forall i \thinspace j , i \lt j \to \varepsilon \le x \thinspace i - x \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gap
+    (r : ℕ)
+    (x : Fin r → ℝ)
+    (h : ∀ i j, i < j → x j < x i) :
+    ∃ ε : ℝ, 0 < ε ∧ ∀ i j, i < j → ε ≤ x i - x j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeakIdentity"]
+    m1["UnitaryDeterminant"]
+    m2["PolynomialIntegrability"]
+    m3["RightMeasurability"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ArchimedeanRankinSelberg.WeakIdentity](../../../ArchimedeanRankinSelberg/WeakIdentity.lean) · [TriangularIntegrals.UnitaryDeterminant](UnitaryDeterminant.lean) · [Majorants.PolynomialIntegrability](../Majorants/PolynomialIntegrability.lean) · [TriangularIntegrals.RightMeasurability](RightMeasurability.lean)
 
 ## Files here
 
@@ -71,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Majorants | 2 | [TriangularIntegrals/LeftWhittakerBound](LeftWhittakerBound.lean) → [Majorants/RightWhittakerBound](../Majorants/RightWhittakerBound.lean) |
 | Unfolding | 2 | [TriangularIntegrals/RightMeasurability](RightMeasurability.lean) → [Unfolding/LowerTriangular](../Unfolding/LowerTriangular.lean) |
 | ZetaIntegrals | 2 | [TriangularIntegrals/RightMeasurability](RightMeasurability.lean) → [ZetaIntegrals/UnipotentIntegral](../ZetaIntegrals/UnipotentIntegral.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

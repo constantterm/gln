@@ -16,17 +16,58 @@ One exit from this directory is [MinimalDivisorIsPoleDivisor](MinimalDivisorIsPo
 
 [ReductionOfPlaces/MinimalDivisorIsPoleDivisor](MinimalDivisorIsPoleDivisor.lean) → [Shafarevich/NoDefect](../../Shafarevich/NoDefect.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [MinimalDivisorIsPoleDivisor.lean](MinimalDivisorIsPoleDivisor.lean#L69) at line 69
+## Statement of `exists_red_eq_of_mem_reductionSpan₂`
 
-~~~lean
-theorem minimal_divisor_eq_pole_divisor_reduction : RPlaceK_Gen := by
-~~~
+In this directory, [ReductionOfPlaces.MinimalDivisorIsPoleDivisor](MinimalDivisorIsPoleDivisor.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L13) at line 13
+- $( G : \mathsf{GoodRed} \thinspace E \thinspace O \thinspace F \thinspace \mathsf{Fb} )$
 
-~~~lean
-theorem RPlace_main (hDim : RCore0_DimRed.{0}) (hDD : RCore0_DegDrop.{0})
-~~~
+- $( L : \mathsf{Submodule} \thinspace E \thinspace F )$
+
+- $\lbrace g : \mathsf{Fb} \rbrace$
+
+- $( \mathsf{hg} : g \in \mathsf{ReductionSpan} \thinspace G \thinspace L )$
+
+The conclusion is
+
+$$
+\exists f \in L , f \in G . A \land G . \mathsf{red} \thinspace f = g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_red_eq_of_mem_reductionSpan₂
+    (G : GoodRed E O F Fb)
+    (L : Submodule E F)
+    {g : Fb}
+    (hg : g ∈ ReductionSpan G L) :
+    ∃ f ∈ L, f ∈ G.A ∧ G.red f = g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MinimalDivisor"]
+    m1["MinimalDivisor<br/>IsPoleDivisor"]
+    m2["PlacesOfFiniteExtension"]
+    m3["RiemannRochSpaces"]
+    m4["Main"]
+    m5["NoDefect"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ReductionOfPlaces.MinimalDivisor](MinimalDivisor.lean) · [ReductionOfPlaces.MinimalDivisorIsPoleDivisor](MinimalDivisorIsPoleDivisor.lean) · [Curves.PlacesOfFiniteExtension](../../../CurvesGoodReduction/Curves/PlacesOfFiniteExtension.lean) · [KernelOfReduction.RiemannRochSpaces](../../../CurvesGoodReduction/KernelOfReduction/RiemannRochSpaces.lean) · [ReductionOfPlaces.Main](Main.lean) · [Shafarevich.NoDefect](../../Shafarevich/NoDefect.lean)
 
 ## Files here
 
@@ -70,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GoodReduction | 2 | [ReductionOfPlaces/Main](Main.lean) → [GoodReduction/RankOneFromRiemannRoch](../GoodReduction/RankOneFromRiemannRoch.lean) |
 | GoodTriples | 2 | [ReductionOfPlaces/CommonPoleBound](CommonPoleBound.lean) → [GoodTriples/VaryingFirstEntry](../../GoodTriples/VaryingFirstEntry.lean) |
 | NetOfFunctions | 2 | [ReductionOfPlaces/MinimalDivisorIsPoleDivisor](MinimalDivisorIsPoleDivisor.lean) → [NetOfFunctions/LinearCombination](../../NetOfFunctions/LinearCombination.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

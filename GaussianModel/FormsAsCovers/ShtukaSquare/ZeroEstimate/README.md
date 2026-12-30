@@ -16,17 +16,48 @@ One exit from this directory is [DegreeExchange](DegreeExchange.lean), imported 
 
 [ZeroEstimate/DegreeExchange](DegreeExchange.lean) → [ThickDiagonal/Equations](../ThickDiagonal/Equations.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DegreeExchange.lean](DegreeExchange.lean#L121) at line 121
+## Statement of `gauss_anti`
 
-~~~lean
-theorem trade_of_poles {P h : ℝ} (P0 : 0 ≤ P) (h0 : 0 < h) (poles : ∑ i, (Mx.pole (N i * X i) + Mx.pole (N i * Y i)) ≤ .ofReal P) (n r : ℝ) :
-~~~
+In this directory, [ZeroEstimate.GaussPointDivisors](GaussPointDivisors.lean#L139) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Schwarz.lean](Schwarz.lean#L115) at line 115
+- $( f : ( \sigma \to k ) \to E )$
 
-~~~lean
-theorem IsPoly.schwarz (h : IsPoly (fun _ => D) f) (simple : IsSimple M a) (M0 : 0 < M) (int : ∀ x, φ x ∈ integralScalars k E)
-~~~
+- $( l : s \le r )$
+
+The conclusion is
+
+$$
+\mathsf{gauss} \thinspace r \thinspace f \le \mathsf{gauss} \thinspace s \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gauss_anti
+    (f : (σ → k) → E)
+    (l : s ≤ r) :
+    gauss r f ≤ gauss s f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GridInterpolation"]
+    m1["GaussPointDivisors"]
+    m2["Theorems"]
+    m3["Schwarz"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ZeroEstimate.GridInterpolation](GridInterpolation.lean) · [ZeroEstimate.GaussPointDivisors](GaussPointDivisors.lean) · [Matrix.Theorems](../../../QuaternionForms/Length/Matrix/Theorems.lean) · [ZeroEstimate.Schwarz](Schwarz.lean)
 
 ## Files here
 
@@ -59,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaussPoints | 2 | [ZeroEstimate/Schwarz](Schwarz.lean) → [GaussPoints/LinesToGrids](../GaussPoints/LinesToGrids.lean) |
 | ThickDiagonal | 1 | [ZeroEstimate/DegreeExchange](DegreeExchange.lean) → [ThickDiagonal/Equations](../ThickDiagonal/Equations.lean) |
 | ThickPoint | 1 | [ZeroEstimate/DegreeExchange](DegreeExchange.lean) → [SharpLaw/Main](../ThickPoint/SharpLaw/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

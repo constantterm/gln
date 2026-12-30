@@ -16,17 +16,47 @@ One exit from this directory is [DenseOfNoShortDualVector](DenseOfNoShortDualVec
 
 [Lattice/DenseOfNoShortDualVector](DenseOfNoShortDualVector.lean) → [Vojta/AlgebraicLemmas](../../Vojta/AlgebraicLemmas.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DenseOfNoShortDualVector.lean](DenseOfNoShortDualVector.lean#L347) at line 347
+## Statement of `mem_boxPoints`
 
-~~~lean
-theorem AbcNumberFields.SharpDiscriminant.Lattice.denseOfNoShortDual : AbcNumberFields.SharpDiscriminant.Core.DenseOfNoShortDual := by
-~~~
+In this directory, [Lattice.DenseOfNoShortDualVector](DenseOfNoShortDualVector.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ShortIndependentVectors.lean](ShortIndependentVectors.lean#L11) at line 11
+- $\lbrace v : \iota \to \mathbb{Z} \rbrace$
 
-~~~lean
-theorem independentOfDense : IndependentOfDense := by
-~~~
+The conclusion is
+
+$$
+v \in \mathsf{boxPoints} \thinspace \Lambda \thinspace U \leftrightarrow ( \forall i , 0 \le v \thinspace i \land v \thinspace i \lt U ) \land v \in \Lambda
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_boxPoints
+    {v : ι → ℤ} :
+    v ∈ boxPoints Λ U ↔ (∀ i, 0 ≤ v i ∧ v i < U) ∧ v ∈ Λ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LatticeTransference"]
+    m1["DenseOfNoShortDualVector"]
+    m2["AlgebraicLemmas"]
+    m3["RationalSystems"]
+    m4["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Statements.LatticeTransference](../Statements/LatticeTransference.lean) · [Lattice.DenseOfNoShortDualVector](DenseOfNoShortDualVector.lean) · [Vojta.AlgebraicLemmas](../../Vojta/AlgebraicLemmas.lean) · [Statements.RationalSystems](../Statements/RationalSystems.lean) · [RelativeDiscriminant.Assembly](../../RelativeDiscriminant/Assembly.lean)
 
 ## Files here
 
@@ -52,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Vojta | 2 | [Lattice/DenseOfNoShortDualVector](DenseOfNoShortDualVector.lean) → [Vojta/AlgebraicLemmas](../../Vojta/AlgebraicLemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Cardinality](Cardinality.lean), imported by [Ev
 
 [SatakeParameters/Cardinality](Cardinality.lean) → [Automorphy/AutomorphicPoints](../../../../AllFields/EveryField/Automorphy/AutomorphicPoints.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Cardinality.lean](Cardinality.lean#L130) at line 130
+## Statement of `borel_eq`
 
-~~~lean
-theorem s5Card_holds : S5Card := by
-~~~
+In this directory, [SatakeParameters.Cardinality](Cardinality.lean#L101) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CuspForm.lean](CuspForm.lean#L12) at line 12
+- $( h : \forall i , \mathsf{Subsingleton} \thinspace ( \beta . B \thinspace i ) )$
 
-~~~lean
-theorem s5Form_holds : S5Form := by
-~~~
+Here $\mathbf{N1}$ denotes `AutomorphicRepresentationsGL`.
+
+The conclusion is
+
+$$
+\beta = \mathbf{N1} . \mathsf{borel} \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem borel_eq
+    (h : ∀ i, Subsingleton (β.B i)) :
+    β = AutomorphicRepresentationsGL.borel n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CardinalityStatement"]
+    m1["Cardinality"]
+    m2["AutomorphicPoints"]
+    m3["Supports"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SatakeParameters.CardinalityStatement](CardinalityStatement.lean) · [SatakeParameters.Cardinality](Cardinality.lean) · [Automorphy.AutomorphicPoints](../../../../AllFields/EveryField/Automorphy/AutomorphicPoints.lean) · [Automorphy.Supports](../../../../AllFields/EveryField/Automorphy/Supports.lean)
 
 ## Files here
 
@@ -67,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllFields | 7 | [SatakeParameters/Cardinality](Cardinality.lean) → [Automorphy/AutomorphicPoints](../../../../AllFields/EveryField/Automorphy/AutomorphicPoints.lean) |
 | Assembly | 1 | [SatakeParameters/IsobaricSumStatement](IsobaricSumStatement.lean) → [Automorphy/Main](../../../Assembly/Automorphy/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [Statements](Statements.lean), imported by [Asse
 
 [DualTwist/Statements](Statements.lean) → [Automorphy/Main](../../../Assembly/Automorphy/Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L18) at line 18
+## Statement of `tau_idem`
 
-~~~lean
-theorem dualTwistOfDensityAndReduction_holds : DualTwistOfDensityAndReduction := fun f r => r f
-~~~
+In this directory, [DualTwist.AlgebraicCoefficients](AlgebraicCoefficients.lean#L217) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L212) at line 212
+- $( i : \mathsf{Fin} \thinspace m )$
 
-~~~lean
-theorem dualTwist_holds : CohomologyComparison.DualTwist := by
-~~~
+- $( S : \mathsf{Set} \thinspace ( \mathsf{Pl} \thinspace E ) )$
+
+The conclusion is
+
+$$
+\tau \thinspace i \thinspace ( \mathsf{idem} \thinspace S ) = 0 \lor \tau \thinspace i \thinspace ( \mathsf{idem} \thinspace S ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tau_idem
+    (i : Fin m)
+    (S : Set (Pl E)) :
+    τ i (idem S) = 0 ∨ τ i (idem S) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RepresentationExtension"]
+    m1["AlgebraicCoefficients"]
+    m2["EquivariantFunctions"]
+    m3["HeckeOperators"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[DualTwist.RepresentationExtension](RepresentationExtension.lean) · [DualTwist.AlgebraicCoefficients](AlgebraicCoefficients.lean) · [DualTwist.EquivariantFunctions](EquivariantFunctions.lean) · [DualTwist.HeckeOperators](HeckeOperators.lean)
 
 ## Files here
 
@@ -59,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 3 | [DualTwist/Main](Main.lean) → [Automorphy/Main](../../../Assembly/Automorphy/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

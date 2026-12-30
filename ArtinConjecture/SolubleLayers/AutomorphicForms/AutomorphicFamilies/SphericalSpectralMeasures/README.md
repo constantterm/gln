@@ -16,17 +16,50 @@ One exit from this directory is [HeckeCalculus](HeckeCalculus.lean), imported by
 
 [SphericalSpectralMeasures/HeckeCalculus](HeckeCalculus.lean) → [AutomorphicFamilies/HeckeSpectralMeasures](../HeckeSpectralMeasures.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [HeckeCalculus.lean](HeckeCalculus.lean#L9) at line 9
+## Statement of `exists_elementarySymm_eq`
 
-~~~lean
-theorem Model.calculus (M : Model Z Sg H) (hS : SpecThm) (hr : 0 < r) : ∃ C : Calc (Dat k) H,
-~~~
+In this directory, [SphericalSpectralMeasures.SatakeBounds](SatakeBounds.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HeckeOperators.lean](HeckeOperators.lean#L8) at line 8
+- $( e : \mathbb{N} \to \mathbb{C} )$
 
-~~~lean
-theorem exists_model (Z : Fix k r) (Sg : Finset (RamanujanSelberg.Pl k)) : ∃ (H : Type) (_ : NormedAddCommGroup H)
-~~~
+- $( h : e \thinspace 0 = 1 )$
+
+The conclusion is
+
+$$
+\exists t : \mathsf{Fin} \thinspace n \to \mathbb{C} , \forall j \le n , \mathsf{es} \thinspace t \thinspace j = e \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_elementarySymm_eq
+    (e : ℕ → ℂ)
+    (h : e 0 = 1) :
+    ∃ t : Fin n → ℂ, ∀ j ≤ n, es t j = e j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["SatakeBounds"]
+    m2["MemLp"]
+    m3["InverseRootsEigenvalue"]
+    m4["SeparatingWords"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SphericalSpectralMeasures.Defs](Defs.lean) · [SphericalSpectralMeasures.SatakeBounds](SatakeBounds.lean) · [Compatibility.MemLp](../../../../../ForMathlib/Compatibility/MemLp.lean) · [SphericalVectors.InverseRootsEigenvalue](../../../../GaloisFields/HeckeAlgebras/SphericalVectors/InverseRootsEigenvalue.lean) · [SphericalSpectralMeasures.SeparatingWords](SeparatingWords.lean)
 
 ## Files here
 
@@ -60,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | HeckeSpectralMeasures.lean | 2 | [SphericalSpectralMeasures/HeckeCalculus](HeckeCalculus.lean) → [AutomorphicFamilies/HeckeSpectralMeasures](../HeckeSpectralMeasures.lean) |
 | SphericalL2Model.lean | 1 | [SphericalSpectralMeasures/Defs](Defs.lean) → [AutomorphicFamilies/SphericalL2Model](../SphericalL2Model.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

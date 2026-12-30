@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [Walls/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L147) at line 147
+## Statement of `W_lt`
 
-~~~lean
-theorem main : St_wall := by
-~~~
+In this directory, [Walls.Lemmas](Lemmas.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Lemmas.lean](Lemmas.lean#L113) at line 113
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem card_or {n : ℕ} (d : Bool) (j : Fin n) :
-~~~
+- $( a \thinspace b : \mathsf{Fin} \thinspace n )$
+
+The conclusion is
+
+$$
+W \thinspace n \thinspace a \lt W \thinspace n \thinspace b \leftrightarrow b \lt a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem W_lt
+    {n : ℕ}
+    (a b : Fin n) :
+    W n a < W n b ↔ b < a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Lemmas"]
+    m2["Main"]
+    m3["Assembly"]
+    m4["CliffordRelations"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[SpinorGroup.Statement](../../../SpinorGroup/Statement.lean) · [Walls.Lemmas](Lemmas.lean) · [Walls.Main](Main.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean) · [SpinorGroup.CliffordRelations](../CliffordRelations.lean)
 
 ## Files here
 
@@ -52,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 1 | [Walls/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

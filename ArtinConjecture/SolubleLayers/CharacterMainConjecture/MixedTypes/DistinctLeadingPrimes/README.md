@@ -16,17 +16,58 @@ One exit from this directory is [Main](Main.lean), imported by [CharacterMainCon
 
 [DistinctLeadingPrimes/Main](Main.lean) → [MixedTypes/Levels](../Levels.lean) → … 19 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L195) at line 195
+## Statement of `exists_dual`
 
-~~~lean
-theorem main (hp : p ≠ 2) (ht : t.Good) (hK : t.Over K) (hT : IsLevel K T) (fin : 𝒳.Finite) (lev : ∀ χ ∈ 𝒳, Mix.Lev t T χ)
-~~~
+In this directory, [DistinctLeadingPrimes.Independence](Independence.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Independence.lean](Independence.lean#L101) at line 101
+- $( h : \mathsf{IsCh} \thinspace T \thinspace \chi )$
 
-~~~lean
-theorem indep (ht : t.Good) (hK : t.Over K) (h : IsCh T χ) {c} (hc : fr.IsSen χ c) (le : above p t.conn ⊆ S) : Gal.Indep W (ofChar χ) S c := by
-~~~
+- $\lbrace c \rbrace$
+
+- $( \mathsf{hc} : \mathsf{fr} . \mathsf{IsSen} \thinspace \chi \thinspace c )$
+
+- $( i )$
+
+Here $\mathbf{N1}$ denotes `localOneCocycles`, $\mathbf{N2}$ denotes `evalChainOnCocycle`.
+
+The conclusion is
+
+$$
+\exists k \in ( \mathsf{ofChar} \thinspace \chi ) . \mathbf{N1} \thinspace W \thinspace ( \mathsf{fr} . \mathsf{place} \thinspace i ) , \forall j , \mathsf{fr} . \mathsf{base} \thinspace j = \mathsf{fr} . \mathsf{base} \thinspace i \to ( \mathsf{Gal} . \mathbf{N2} \thinspace ( c \thinspace j ) \thinspace k = 0 \leftrightarrow j \ne i )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_dual
+    (h : IsCh T χ)
+    {c}
+    (hc : fr.IsSen χ c)
+    (i) :
+    ∃ k ∈ (ofChar χ).localOneCocycles W (fr.place i), ∀ j, fr.base j = fr.base i → (Gal.evalChainOnCocycle (c j) k = 0 ↔ j ≠ i)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisForms"]
+    m1["Independence"]
+    m2["WeightZeroHomomorphisms"]
+    m3["Places"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CharacterMainConjecture.GaloisForms](../../GaloisForms.lean) · [DistinctLeadingPrimes.Independence](Independence.lean) · [Levels.WeightZeroHomomorphisms](../../Levels/WeightZeroHomomorphisms.lean) · [MixedTypes.Places](../Places.lean) · [DistinctLeadingPrimes.Main](Main.lean)
 
 ## Files here
 
@@ -58,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Levels.lean | 1 | [DistinctLeadingPrimes/Main](Main.lean) → [MixedTypes/Levels](../Levels.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

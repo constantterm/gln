@@ -16,17 +16,50 @@ One exit from this directory is [Phase](Phase.lean), imported by [TraceFormula/S
 
 [SplitSectionChange/Phase](Phase.lean) → [SplitSectionStep/Main](../SplitSectionStep/Main.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Phase.lean](Phase.lean#L14) at line 14
+## Statement of `deltaCoordEntry_zero`
 
-~~~lean
-theorem phase :
-~~~
+In this directory, [SplitSectionChange.SectionEntries](SectionEntries.lean#L69) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CharacterDifference.lean](CharacterDifference.lean#L111) at line 111
+- $\lbrace m : \mathbb{N} \rbrace$
 
-~~~lean
-theorem sum_extend_mul_extend (hrn : r ≤ n) (u v : Fin r → Q.x.K) :
-~~~
+- $( i \thinspace c : \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `deltaCoordEntry`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace ( 0 : \mathsf{QL} . \mathsf{TYd} \thinspace n \thinspace r \thinspace m \to Q . x . K ) \thinspace i \thinspace c = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deltaCoordEntry_zero
+    {m : ℕ}
+    (i c : ℕ) :
+    deltaCoordEntry (0 : QL.TYd n r m → Q.x.K) i c = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SecondEntrywiseIdentity"]
+    m1["SectionEntries"]
+    m2["MatrixCoordinates"]
+    m3["MatrixIdentities"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SplitSectionChange.SecondEntrywiseIdentity](SecondEntrywiseIdentity.lean) · [SplitSectionChange.SectionEntries](SectionEntries.lean) · [SplitSectionStep.MatrixCoordinates](../SplitSectionStep/MatrixCoordinates.lean) · [SplitSectionChange.MatrixIdentities](MatrixIdentities.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SplitSectionStep | 1 | [SplitSectionChange/Phase](Phase.lean) → [SplitSectionStep/Main](../SplitSectionStep/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

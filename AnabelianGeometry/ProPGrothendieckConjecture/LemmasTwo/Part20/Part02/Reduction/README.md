@@ -16,17 +16,60 @@ One exit from this directory is [Part02](Part02.lean), imported by [Part02/Lemma
 
 [Reduction/Part02](Part02.lean) → [Lemmas/Part06](../Lemmas/Part06.lean) → … 5 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Part02.lean](Part02.lean#L9) at line 9
+## Statement of `exists_sk_le_of_finite`
 
-~~~lean
-def AutomorphismAuxCondition (g : X.Au) : Prop := A.NormalisesGroupAndCusps g ∧ X.res g ∈ padicInertiaSubgroup p ∧ CurvesOverTowers.InertiaElementCondition A g
-~~~
+In a related module on the import path, [Lemmas.Part36](../Lemmas/Part36.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L11) at line 11
+- $\lbrace I : \mathsf{Type} \rbrace$
 
-~~~lean
-def FirstGraphReductionCondition : Prop := Continuous l ∧ ∀ i g (y : O), g * y.1 * g⁻¹ ∈ Cyc (G.c i) → l y = 1 → y = 1
-~~~
+- $[ \mathsf{Finite} \thinspace I ]$
+
+- $\lbrace K : I \to \mathsf{Subgroup} \thinspace ( \mathbf{N1} \thinspace p ) \rbrace$
+
+- $( h : \forall i , \mathsf{Sk} \thinspace ( K \thinspace i ) )$
+
+Here $\mathbf{N1}$ denotes `padicAbsGaloisGroup`.
+
+The conclusion is
+
+$$
+\exists L , \mathsf{Sk} \thinspace L \land \forall i , L \le K \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_sk_le_of_finite
+    {I : Type}
+    [Finite I]
+    {K : I → Subgroup (padicAbsGaloisGroup p)}
+    (h : ∀ i, Sk (K i)) :
+    ∃ L, Sk L ∧ ∀ i, L ≤ K i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part02.Reduction.Part01"]
+    m1["Part36"]
+    m2["Part02"]
+    m3["Part08"]
+    m4["Part07"]
+    m5["Part23.Reduction.Part01"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[Reduction.Part01](Part01.lean) · [Lemmas.Part36](../Lemmas/Part36.lean) · [Reduction.Part02](Part02.lean) · [Reduction.Part08](../../Reduction/Part08.lean) · [Lemmas.Part07](../Lemmas/Part07.lean) · [Reduction.Part01](../../../Part23/Reduction/Part01.lean)
 
 ## Files here
 
@@ -55,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Lemmas | 25 | [Reduction/Part01](Part01.lean) → [Lemmas/Part07](../Lemmas/Part07.lean) |
 | Part23 | 3 | [Reduction/Part01](Part01.lean) → [Reduction/Part01](../../../Part23/Reduction/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

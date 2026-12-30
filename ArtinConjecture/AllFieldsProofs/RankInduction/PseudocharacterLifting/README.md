@@ -16,17 +16,47 @@ One exit from this directory is [NyssenRouquier](NyssenRouquier.lean), imported 
 
 [PseudocharacterLifting/NyssenRouquier](NyssenRouquier.lean) → [RankInduction/Pseudocharacters](../../../AllFields/EveryField/RankInduction/Pseudocharacters.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NyssenRouquier.lean](NyssenRouquier.lean#L240) at line 240
+## Statement of `con_apply`
 
-~~~lean
-theorem main {ι : Type} [Fintype ι] [DecidableEq ι] (ρ : G →* Matrix ι ι k)
-~~~
+In this directory, [PseudocharacterLifting.TraceFormQuotient](TraceFormQuotient.lean#L120) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TraceFormQuotient.lean](TraceFormQuotient.lean#L190) at line 190
+- $( a \thinspace b : A )$
 
-~~~lean
-theorem ρq_mk {M : Type} [Ring M] (ρ : A →+* M) (hρ : ∀ a, (∀ x, D (x * a) = 0) → ρ a = 0) (a : A) :
-~~~
+The conclusion is
+
+$$
+\mathsf{con} \thinspace D \thinspace \mathsf{hD} \thinspace a \thinspace b \leftrightarrow \forall x , D \thinspace ( x \cdot a ) = D \thinspace ( x \cdot b )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem con_apply
+    (a b : A) :
+    con D hD a b ↔ ∀ x, D (x * a) = D (x * b)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PartialFrobeniusSum"]
+    m1["TraceFormQuotient"]
+    m2["NyssenRouquier"]
+    m3["Pseudocharacters"]
+    m4["MatrixUnits"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[PseudocharacterLifting.PartialFrobeniusSum](PartialFrobeniusSum.lean) · [PseudocharacterLifting.TraceFormQuotient](TraceFormQuotient.lean) · [PseudocharacterLifting.NyssenRouquier](NyssenRouquier.lean) · [RankInduction.Pseudocharacters](../../../AllFields/EveryField/RankInduction/Pseudocharacters.lean) · [PseudocharacterLifting.MatrixUnits](MatrixUnits.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [PseudocharacterLifting/NyssenRouquier](NyssenRouquier.lean) → [RankInduction/Pseudocharacters](../../../AllFields/EveryField/RankInduction/Pseudocharacters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

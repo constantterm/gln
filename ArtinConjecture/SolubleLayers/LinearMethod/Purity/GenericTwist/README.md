@@ -16,17 +16,47 @@ One exit from this directory is [CharacterLists](CharacterLists.lean), imported 
 
 [GenericTwist/CharacterLists](CharacterLists.lean) → [Model/Transport](../Model/Transport.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CharacterLists.lean](CharacterLists.lean#L87) at line 87
+## Statement of `surj`
 
-~~~lean
-theorem split (a : N ≤ M) (b : M ≤ L) : ∃ (Q A : Type) (_ : Fintype Q) (_ : Fintype A) (u : Q → ι) (v : A → ι) (e : Q × A ≃ ι),
-~~~
+In this directory, [GenericTwist.CharacterLists](CharacterLists.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Twists.lean](Twists.lean#L140) at line 140
+- $( c : \mathsf{CharOf} \thinspace N \thinspace L \thinspace \eta )$
 
-~~~lean
-theorem artin (ne : ∀ M η, N ≤ M → Reach L M → CharOf N M η → ∃ x, Inv M x ∧ Z.z M S (χ * η) x ≠ 0) {M'} (le : N ≤ M') (r : Reach L M)
-~~~
+The conclusion is
+
+$$
+\exists i , \forall g \in L , \theta \thinspace i \thinspace g = \eta \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem surj
+    (c : CharOf N L η) :
+    ∃ i, ∀ g ∈ L, θ i g = η g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["CharacterLists"]
+    m2["Twists"]
+    m3["Transport"]
+    m4["DensePoints"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Purity.Defs](../Defs.lean) · [GenericTwist.CharacterLists](CharacterLists.lean) · [GenericTwist.Twists](Twists.lean) · [Model.Transport](../Model/Transport.lean) · [Model.DensePoints](../Model/DensePoints.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenericTwist.lean | 1 | [GenericTwist/Twists](Twists.lean) → [Purity/GenericTwist](../GenericTwist.lean) |
 | PurityInBlocks.lean | 1 | [GenericTwist/Cone](Cone.lean) → [Purity/PurityInBlocks](../PurityInBlocks.lean) |
 | SliceTransfer | 1 | [GenericTwist/CharacterLists](CharacterLists.lean) → [SliceTransfer/FieldsAndLines](../SliceTransfer/FieldsAndLines.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [Packings/Nagata/
 
 [VanishingSubsystemsCost/Main](Main.lean) → [Nagata/VolumeIncrement](../Nagata/VolumeIncrement.lean) → … 13 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [SubsystemSum.lean](SubsystemSum.lean#L28) at line 28
+## Statement of `low_sys`
 
-~~~lean
-theorem cost_exists_self_inter_add_area_le [v.Pointed] (o : v.Fresh z) (l : θ < 1) : ∃ δ > 0, ∀ (E : Profile G) (X Y Y' Z : Sys Ω), tsupport E ⊆ interior S.nhd →
-~~~
+In this directory, [VanishingSubsystemsCost.VanishingModuloSubspace](VanishingModuloSubspace.lean#L65) gives the following theorem. Section variables and instances remain in scope.
 
-From [VolumeDecrease.lean](VolumeDecrease.lean#L74) at line 74
+Here $\mathbf{N1}$ denotes `VanishesOnCellModulo`.
 
-~~~lean
-theorem exists_volume_le [v.Pointed] (o : v.Fresh z) (p : 0 ≤ θ) (l : θ < 1) : ∃ δ > 0, ∀ {E : Profile G} {X D Y Z : Sys Ω}, tsupport E ⊆ S.nhd → o.IsOverBaseField X →
-~~~
+The conclusion is
+
+$$
+o . \mathsf{Low} \thinspace E \thinspace e \thinspace ( \mathsf{sys} \thinspace C \thinspace A ) \leftrightarrow \exists B , \mathsf{exc} \thinspace B \thinspace A \le e \land o . \mathbf{N1} \thinspace E \thinspace C \thinspace B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem low_sys :
+    o.Low E e (sys C A) ↔ ∃ B, exc B A ≤ e ∧ o.VanishesOnCellModulo E C B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConstantApproximation"]
+    m1["VanishingModuloSubspace"]
+    m2["Defs"]
+    m3["VanishingCalculus"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[FunctionField.ConstantApproximation](../../../../Surface/FunctionField/ConstantApproximation.lean) · [VanishingSubsystemsCost.VanishingModuloSubspace](VanishingModuloSubspace.lean) · [Nagata.Defs](../Nagata/Defs.lean) · [VanishingSubsystemsCost.VanishingCalculus](VanishingCalculus.lean)
 
 ## Files here
 
@@ -57,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Nagata | 1 | [VanishingSubsystemsCost/Main](Main.lean) → [Nagata/VolumeIncrement](../Nagata/VolumeIncrement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

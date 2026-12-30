@@ -16,17 +16,49 @@ One exit from this directory is [IsobaricReciprocity/Main](IsobaricReciprocity/M
 
 [IsobaricReciprocity/Main](IsobaricReciprocity/Main.lean) → [Results/Main](../../Main.lean) → [Results/All](../../All.lean)
 
-From [IsobaricReciprocity/Main.lean](IsobaricReciprocity/Main.lean#L19) at line 19
+## Statement of `mem_gal`
 
-~~~lean
-theorem isobaricIndependence : IsobaricIndependence := IsobaricReciprocityDirectSums.independence isobaricReciprocity
-~~~
+In this subtree, [Transfer.GaloisExtensions](Transfer/GaloisExtensions.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CuspFormCorrespondence/GaloisMain.lean](CuspFormCorrespondence/GaloisMain.lean#L10) at line 10
+- $\lbrace g : \mathsf{GQ} \rbrace$
 
-~~~lean
-theorem MainClauses.ArithmeticGeometry.galois_rep_definitions_comparison_holds : MainClauses.ArithmeticGeometry.GaloisRepDefinitionsComparison := fun k _ =>
-~~~
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace k \leftrightarrow \forall x \in k , g \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_gal
+    {g : GQ} :
+    g ∈ Gal k ↔ ∀ x ∈ k, g x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Existence"]
+    m1["GaloisExtensions"]
+    m2["FinitePlaces"]
+    m3["PrincipalSeries<br/>QuadraticStep"]
+    m4["Main"]
+    m5["AsaiLifts"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Transfer.Existence](Transfer/Existence.lean) · [Transfer.GaloisExtensions](Transfer/GaloisExtensions.lean) · [Transfer.FinitePlaces](Transfer/FinitePlaces.lean) · [TowerBaseChange.PrincipalSeriesQuadraticStep](../../../Functoriality/SmallRank/AutomorphicForms/TowerBaseChange/PrincipalSeriesQuadraticStep.lean) · [Transfer.Main](Transfer/Main.lean) · [LGroup.AsaiLifts](../GaloisRepresentations/LGroup/AsaiLifts.lean)
 
 ## Subdirectories
 
@@ -68,5 +100,3 @@ theorem MainClauses.ArithmeticGeometry.galois_rep_definitions_comparison_holds :
 | LFunctions | 11 | [IsobaricReciprocity/AlmostEverywhereMatching](IsobaricReciprocity/AlmostEverywhereMatching.lean) → [SerreFactors/Poles](../LFunctions/SerreFactors/Poles.lean) |
 | NumberFields | 10 | [AbstractNumberField/BaseChangeInduction](AbstractNumberField/BaseChangeInduction.lean) → [ReciprocityModels/AdicReciprocity](../NumberFields/ReciprocityModels/AdicReciprocity.lean) |
 | Main.lean | 9 | [CuspFormCorrespondence/GaloisMain](CuspFormCorrespondence/GaloisMain.lean) → [Results/Main](../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

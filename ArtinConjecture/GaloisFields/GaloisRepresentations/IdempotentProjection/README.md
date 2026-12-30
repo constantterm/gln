@@ -16,17 +16,45 @@ One exit from this directory is [Assembly](Assembly.lean), imported by [Assembly
 
 [IdempotentProjection/Assembly](Assembly.lean) → [Germs/ContinuousJetModels](../../Assembly/Germs/ContinuousJetModels.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Assembly.lean](Assembly.lean#L8) at line 8
+## Statement of `exists_res`
 
-~~~lean
-theorem projAsm_holds : ArtinGalois.FrobeniusProjector.ProjAsm := by
-~~~
+In this directory, [IdempotentProjection.CommutingIdempotents](CommutingIdempotents.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BasisProjection.lean](BasisProjection.lean#L5) at line 5
+- $( x : A_{0} . R )$
 
-~~~lean
-theorem ArtinGalois.FrobeniusProjector.frobeniusPolynomialProjector_holds : ArtinGalois.FrobeniusProjector.ProjectorPolynomialInFrobenius := by
-~~~
+The conclusion is
+
+$$
+\exists o : \mathsf{OE} \thinspace E , f \thinspace x - \mathsf{io} \thinspace A \thinspace o \in \mathsf{maximalIdeal} \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_res
+    (x : A₀.R) :
+    ∃ o : OE E, f x - io A o ∈ maximalIdeal A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegralScalars"]
+    m1["CommutingIdempotents"]
+    m2["ProjectionFromBasis"]
+    m3["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[IdempotentProjection.IntegralScalars](IntegralScalars.lean) · [IdempotentProjection.CommutingIdempotents](CommutingIdempotents.lean) · [IdempotentProjection.ProjectionFromBasis](ProjectionFromBasis.lean) · [IdempotentProjection.Assembly](Assembly.lean)
 
 ## Files here
 
@@ -64,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 2 | [IdempotentProjection/Assembly](Assembly.lean) → [Germs/ContinuousJetModels](../../Assembly/Germs/ContinuousJetModels.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

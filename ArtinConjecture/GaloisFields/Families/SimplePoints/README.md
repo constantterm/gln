@@ -16,17 +16,47 @@ One exit from this directory is [ChartLemma](ChartLemma.lean), imported by [Line
 
 [SimplePoints/ChartLemma](ChartLemma.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ChartLemma.lean](ChartLemma.lean#L6) at line 6
+## Statement of `ind_zero_or_one`
 
-~~~lean
-theorem ArtinGalois.Fam.coprimeFactorizationEtaleLift_holds : ArtinGalois.Fam.CoprimeFactorizationEtaleLift := by
-~~~
+In this directory, [SimplePoints.RankPattern](RankPattern.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaloisActionOnHeckeAlgebra.lean](GaloisActionOnHeckeAlgebra.lean#L142) at line 142
+- $( A : \mathsf{Set} \thinspace \mathbb{N} )$
 
-~~~lean
-theorem ArtinGalois.Fam.galoisActsOnHeckeAlgebra_holds : ArtinGalois.Fam.GaloisActsOnHeckeAlgebra := by
-~~~
+The conclusion is
+
+$$
+y \thinspace ( \mathsf{ind} \thinspace A ) = 0 \lor y \thinspace ( \mathsf{ind} \thinspace A ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ind_zero_or_one
+    (A : Set ℕ) :
+    y (ind A) = 0 ∨ y (ind A) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MinimalComplex"]
+    m1["RankPattern"]
+    m2["Part02"]
+    m3["Families"]
+    m4["FixedPrimesPreliminaries"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[EtaleLocalStructure.MinimalComplex](../../Statements/EtaleLocalStructure/MinimalComplex.lean) · [SimplePoints.RankPattern](RankPattern.lean) · [Assembly.Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) · [Assembly.Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) · [Assembly.FixedPrimesPreliminaries](../../../SolubleLayers/LinearMethod/Assembly/FixedPrimesPreliminaries.lean)
 
 ## Files here
 
@@ -69,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AuxiliaryFamilies | 1 | [SimplePoints/UniquePointOfForm](UniquePointOfForm.lean) → [AuxiliaryFamilies/QuotientIsomorphism](../AuxiliaryFamilies/QuotientIsomorphism.lean) |
 | ChangeOfDatum | 1 | [SimplePoints/UniquePointOfForm](UniquePointOfForm.lean) → [ChangeOfDatum/SameSatakeParameters](../ChangeOfDatum/SameSatakeParameters.lean) |
 | DescentComponent | 1 | [SimplePoints/FiniteOverBase](FiniteOverBase.lean) → [DescentComponent/NoetherianQuotient](../DescentComponent/NoetherianQuotient.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

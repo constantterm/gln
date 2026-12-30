@@ -16,17 +16,48 @@ One exit from this directory is [TotallyRealFields](TotallyRealFields.lean), imp
 
 [Ramanujan/TotallyRealFields](TotallyRealFields.lean) → [Layers/Assembly](../../../SolubleLayers/Main/Layers/Assembly.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TotallyRealFields.lean](TotallyRealFields.lean#L125) at line 125
+## Statement of `temperedness_reduction_holds`
 
-~~~lean
-theorem ArtinGalois.ComparisonReductions.ramanujan_totally_real_reduction : ArtinGalois.ComparisonReductions.RamanujanRationalOfLocalGlobal := by
-~~~
+In this directory, [Ramanujan.TemperedCMFields](TemperedCMFields.lean#L26) gives the following theorem. Section variables and instances remain in scope.
 
-From [TemperedCMFields.lean](TemperedCMFields.lean#L26) at line 26
+Here $\mathbf{N1}$ denotes `ComparisonReductions`, $\mathbf{N2}$ denotes `TemperednessOfLocalGlobal`.
 
-~~~lean
-theorem temperedness_reduction_holds : ArtinGalois.ComparisonReductions.TemperednessOfLocalGlobal := by
-~~~
+The conclusion is
+
+$$
+\mathsf{ArtinGalois} . \mathbf{N1} . \mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem temperedness_reduction_holds :
+    ArtinGalois.ComparisonReductions.TemperednessOfLocalGlobal
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Ramanujan.Main"]
+    m1["TemperedCMFields"]
+    m2["BrauerOrthogonality"]
+    m3["InductionBaseChange.Main"]
+    m4["Purity.Main"]
+    m5["AbsoluteWeights"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Ramanujan.Main](../../../../Functoriality/SmallRank/AutomorphicForms/Ramanujan/Main.lean) · [Ramanujan.TemperedCMFields](TemperedCMFields.lean) · [LocalConstants.BrauerOrthogonality](../../Statements/LocalConstants/BrauerOrthogonality.lean) · [InductionBaseChange.Main](../../Assembly/InductionBaseChange/Main.lean) · [Purity.Main](../../../AllFieldsProofs/AdelicLevels/Purity/Main.lean) · [ArchimedeanParameters.AbsoluteWeights](../../LFunctions/ArchimedeanParameters/AbsoluteWeights.lean)
 
 ## Files here
 
@@ -56,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 2 | [Ramanujan/TotallyRealFields](TotallyRealFields.lean) → [Layers/Assembly](../../../SolubleLayers/Main/Layers/Assembly.lean) |
 | AllFieldsProofs | 1 | [Ramanujan/TemperedCMFields](TemperedCMFields.lean) → [Purity/Main](../../../AllFieldsProofs/AdelicLevels/Purity/Main.lean) |
 | LFunctions | 1 | [Ramanujan/TemperedCMFields](TemperedCMFields.lean) → [ArchimedeanParameters/AbsoluteWeights](../../LFunctions/ArchimedeanParameters/AbsoluteWeights.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

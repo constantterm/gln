@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [SpectralLimit/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `th_pos`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.xSpec_holds : ArtinGalois.AutomorphicHeckeAnalysis.SpectralLimitOfLengthBound := by
-~~~
+In this directory, [SpectralLimit.Limit](Limit.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExponentialSeries.lean](ExponentialSeries.lean#L158) at line 158
+- $( R : \mathbb{N} )$
 
-~~~lean
-theorem hasSum_quadraticExpSeries_exp (B : Places) (hB : B.HasBoundedNormMultiplicity) (M s : ℝ) (hs : 2 ≤ s) (l a : B.P → ℂ) (hl : ∀ p, ‖l p‖ ≤ M)
-~~~
+The conclusion is
+
+$$
+0 \lt \mathsf{th} \thinspace R
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem th_pos
+    (R : ℕ) :
+    0 < th R
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExponentInequality"]
+    m1["Limit"]
+    m2["SpectralCoefficients"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SpectralLimit.ExponentInequality](ExponentInequality.lean) · [SpectralLimit.Limit](Limit.lean) · [ConverseTheorem.SpectralCoefficients](../../Statements/ConverseTheorem/SpectralCoefficients.lean) · [SpectralLimit.Main](Main.lean)
 
 ## Files here
 
@@ -70,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LFunctions | 1 | [SpectralLimit/ExponentialSeries](ExponentialSeries.lean) → [UnramifiedFactors/Summability](../../LFunctions/UnramifiedFactors/Summability.lean) |
 | SolubleLayers | 1 | [SpectralLimit/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

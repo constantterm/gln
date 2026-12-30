@@ -16,17 +16,53 @@ One exit from this directory is [FiniteModule](FiniteModule.lean), imported by [
 
 [InductiveLift/FiniteModule](FiniteModule.lean) → [SelmerVanishing/Main](../SelmerVanishing/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteModule.lean](FiniteModule.lean#L34) at line 34
+## Statement of `mem_gal_adjoinField_iff`
 
-~~~lean
-theorem finM (hfin : Module.Finite (OE S.E) (S.B.R ⧸ 𝔟)) : Finite (GradedQuotientModule S 𝔟) := by
-~~~
+In this directory, [InductiveLift.MovingElement](MovingElement.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L29) at line 29
+- $\lbrace \delta : \mathsf{Qb} \rbrace$
 
-~~~lean
-theorem iterationStepImplication_holds : IterationStepImplication := by
-~~~
+- $\lbrace F : \mathsf{Fld} \rbrace$
+
+- $\lbrace g : G \rbrace$
+
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace ( \mathsf{kF} \thinspace \delta \thinspace F ) \leftrightarrow g \in \mathsf{Gal} \thinspace F \land g \thinspace \delta = \delta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_gal_adjoinField_iff
+    {δ : Qb}
+    {F : Fld}
+    {g : G} :
+    g ∈ Gal (kF δ F) ↔ g ∈ Gal F ∧ g δ = δ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TwistedGroupLifts"]
+    m1["MovingElement"]
+    m2["TwistedHomomorphism"]
+    m3["CongruenceKernel"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[GaloisDeformations.TwistedGroupLifts](../../Statements/GaloisDeformations/TwistedGroupLifts.lean) · [InductiveLift.MovingElement](MovingElement.lean) · [InductiveLift.TwistedHomomorphism](TwistedHomomorphism.lean) · [InductiveLift.CongruenceKernel](CongruenceKernel.lean) · [Projectors.Main](../../GaloisRepresentations/Projectors/Main.lean)
 
 ## Files here
 
@@ -80,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [InductiveLift/Main](Main.lean) → [AutomorphyLifting/Part02](../../Assembly/AutomorphyLifting/Part02.lean) |
 | LevelCocycles | 1 | [InductiveLift/FiniteModule](FiniteModule.lean) → [LevelCocycles/SignTwist](../LevelCocycles/SignTwist.lean) |
 | PadicHodgeTheory | 1 | [InductiveLift/LocalLiftsAboveP](LocalLiftsAboveP.lean) → [CrystallineDuality/InverseTranspose](../../PadicHodgeTheory/CrystallineDuality/InverseTranspose.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

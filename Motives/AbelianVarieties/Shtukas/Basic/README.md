@@ -16,17 +16,47 @@ One exit from this directory is [AlmostAllPlaces](AlmostAllPlaces.lean), importe
 
 [Basic/AlmostAllPlaces](AlmostAllPlaces.lean) → [Positivity/BoundedSpan](../Positivity/BoundedSpan.lean) → … 4 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AlmostAllPlaces.lean](AlmostAllPlaces.lean#L141) at line 141
+## Statement of `isUnit_iff`
 
-~~~lean
-theorem nearly_weighted_of_above_pos {q : ℝ → I → W.Place → Prop} {S : I → Finset ℕ} {c : I → ℕ → ℝ} {C : ℝ}
-~~~
+In this directory, [Basic.Adic](Adic.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Size.lean](Size.lean#L435) at line 435
+- $\lbrace x : R \rbrace$
 
-~~~lean
-theorem Moderate.hasSize (h : I.Moderate m) (le : ∀ᶠ i in I.𝒰, 1 ≤ m i) : I.HasSize m (I.sz m) :=
-~~~
+The conclusion is
+
+$$
+\mathsf{IsUnit} \thinspace x \leftrightarrow \mathsf{IsUnit} \thinspace ( \mathsf{toZMod} \thinspace 1 \thinspace x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isUnit_iff
+    {x : R} :
+    IsUnit x ↔ IsUnit (toZMod 1 x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Index"]
+    m1["Adic"]
+    m2["AdicSize"]
+    m3["AdicFactors"]
+    m4["Nakayama"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Fibre.Index](../Fibre/Index.lean) · [Basic.Adic](Adic.lean) · [Basic.AdicSize](AdicSize.lean) · [Basic.AdicFactors](AdicFactors.lean) · [Chart.Nakayama](../Chart/Nakayama.lean)
 
 ## Files here
 
@@ -67,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Theta | 14 | [Basic/Size](Size.lean) → [Homomorphisms/ModerateRightInverse](../Theta/Homomorphisms/ModerateRightInverse.lean) |
 | Positivity | 12 | [Basic/AlmostAllPlaces](AlmostAllPlaces.lean) → [Positivity/BoundedSpan](../Positivity/BoundedSpan.lean) |
 | Gluing | 6 | [Basic/AlmostAllPlaces](AlmostAllPlaces.lean) → [Gluing/Entries](../Gluing/Entries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

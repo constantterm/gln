@@ -16,17 +16,50 @@ One exit from this directory is [InitialModel](InitialModel.lean), imported by [
 
 [Construction/InitialModel](InitialModel.lean) → [LinearMethod/RepresentationExistence](../RepresentationExistence.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InitialModel.lean](InitialModel.lean#L273) at line 273
+## Statement of `exists_inert`
 
-~~~lean
-theorem exists_model (h : PartB2 Δ) (hL : Linear Δ.d8) (hB : Bl.IsOf Δ) (M : G.Model Bl.toZ) (hM : R.Hecke M.Y) :
-~~~
+In this directory, [Construction.Weights](Weights.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BaseField.lean](BaseField.lean#L113) at line 113
+- $( \mathsf{d3} : \mathsf{I3} \thinspace p \thinspace \mathsf{d1} \thinspace \mathsf{d2} )$
 
-~~~lean
-theorem ell_ne (h : PartB2 Δ) (hx : (h.inOmega G).ground.General (toAbsoluteGalois _ x)) : Bl.ell x ≠ 0 := by
-~~~
+- $( \mathsf{hv} : v . \mathsf{char} = p )$
+
+The conclusion is
+
+$$
+\exists d \in v . D , \mathsf{chR} \thinspace \mathsf{d2} \thinspace d = - 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_inert
+    (d3 : I3 p d1 d2)
+    (hv : v.char = p) :
+    ∃ d ∈ v.D, chR d2 d = -1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LinearMethod.Weights"]
+    m1["Construction.Weights"]
+    m2["PlacesAbovePrime"]
+    m3["LinearConditions"]
+    m4["BaseField"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LinearMethod.Weights](../Weights.lean) · [Construction.Weights](Weights.lean) · [BoundaryData.PlacesAbovePrime](../../Main/BoundaryData/PlacesAbovePrime.lean) · [LinearMethod.LinearConditions](../LinearConditions.lean) · [Construction.BaseField](BaseField.lean)
 
 ## Files here
 
@@ -61,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Crystalline | 2 | [Construction/BaseField](BaseField.lean) → [Jets/SatakeVertices](../Crystalline/Jets/SatakeVertices.lean) |
 | PatchedFamilies | 1 | [Construction/InitialModel](InitialModel.lean) → [PatchedFamilies/EulerAxis](../PatchedFamilies/EulerAxis.lean) |
 | RepresentationExistence.lean | 1 | [Construction/InitialModel](InitialModel.lean) → [LinearMethod/RepresentationExistence](../RepresentationExistence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [ClassField/FiniteDimension](ClassField/FiniteDi
 
 [ClassField/FiniteDimension](ClassField/FiniteDimension.lean) → [CoverTower/ClassField](../MainTheorem/Model/CoverTower/ClassField.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ClassField/FiniteDimension.lean](ClassField/FiniteDimension.lean#L78) at line 78
+## Statement of `exists_mem_symmetries`
 
-~~~lean
-theorem finiteDim_sup (M : Integers.Cover (Grand.thetaCode L) Z) (N : Integers.Cover (Grand.thetaCode L) Y) (lie : Y.Lie)
-~~~
+In this subtree, [Model.RankInvariance](Model/RankInvariance.lean#L90) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Base/BandProperties.lean](Base/BandProperties.lean#L208) at line 208
+- $( g )$
 
-~~~lean
-theorem _root_.FormsAsCovers.Cover.Link.Anchored.rules (h : Anchored R o c le l 𝔼) (r : Ready R (trueEquationBands R n 𝔼) 𝓕 Θ) {A} (has : ∀ J ∈ A, HasFibre 𝔼 J) {𝒯} (supply : IsDenseProfileMonoid 𝒯)
-~~~
+The conclusion is
+
+$$
+\exists \gamma , ( g , \gamma ) \in \mathsf{symmetries} \thinspace E \thinspace x \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_symmetries
+    (g) :
+    ∃ γ, (g, γ) ∈ symmetries E x y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NoCompactQuotient"]
+    m1["RankInvariance"]
+    m2["Pair"]
+    m3["AdelicAction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Model.NoCompactQuotient](Model/NoCompactQuotient.lean) · [Model.RankInvariance](Model/RankInvariance.lean) · [JointVariety.Pair](../FibrePowers/JointVariety/Pair.lean) · [Model.AdelicAction](Model/AdelicAction.lean)
 
 ## Subdirectories
 
@@ -69,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | MainTheorem | 33 | [ClassField/FiniteDimension](ClassField/FiniteDimension.lean) → [CoverTower/ClassField](../MainTheorem/Model/CoverTower/ClassField.lean) |
 | ShtukaSquare | 1 | [Model/HeightBoundCost](Model/HeightBoundCost.lean) → [Lines/SmallHeight](../ShtukaSquare/ThickPoint/Lines/SmallHeight.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

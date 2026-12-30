@@ -16,17 +16,45 @@ One exit from this directory is [Norms/Expressions](Norms/Expressions.lean), imp
 
 [Norms/Expressions](Norms/Expressions.lean) → [NormalRay/TruncationLimits](../NormalRay/TruncationLimits.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Norms/Expressions.lean](Norms/Expressions.lean#L133) at line 133
+## Statement of `emb_le_iff`
 
-~~~lean
-theorem PreLen.rel_fromRows (M : PreLen.{u} R) {μ : Type} [Fintype μ] {k : Matrix μ ι R} {p : Matrix κ ι R}
-~~~
+In this subtree, [Tower.ConstantTowers](Tower/ConstantTowers.lean#L71) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Norms.lean](Norms.lean#L29) at line 29
+- $( \mathsf{hB} : \mathsf{Tail} \thinspace B )$
 
-~~~lean
-theorem exists_preReal : Nonempty τ.PreReal := τ.exists_lenReal.elim LenReal.exists_preReal
-~~~
+The conclusion is
+
+$$
+\mathsf{emb} \thinspace r \thinspace A \le \mathsf{emb} \thinspace r \thinspace B \leftrightarrow A \le B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem emb_le_iff
+    (hB : Tail B) :
+    emb r A ≤ emb r B ↔ A ≤ B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SpanCalculus"]
+    m1["ConstantTowers"]
+    m2["Length"]
+    m3["ClosedSubobjects"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Tower.SpanCalculus](Tower/SpanCalculus.lean) · [Tower.ConstantTowers](Tower/ConstantTowers.lean) · [Tower.Length](Tower/Length.lean) · [Tower.ClosedSubobjects](Tower/ClosedSubobjects.lean)
 
 ## Subdirectories
 
@@ -67,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Tags.lean | 2 | [Tags/Norms](Norms.lean) → [Places/Tags](../Tags.lean) |
 | ClosedAction | 1 | [Norms/Graph](Norms/Graph.lean) → [ClosedAction/ChangeOfAtoms](../ClosedAction/ChangeOfAtoms.lean) |
 | NormalRay | 1 | [Norms/Expressions](Norms/Expressions.lean) → [NormalRay/TruncationLimits](../NormalRay/TruncationLimits.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

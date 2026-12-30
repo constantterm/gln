@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Lift/BoundedDegr
 
 [ExactFrames/Main](Main.lean) → [BoundedDegreeSystems/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L41) at line 41
+## Statement of `colen_eq`
 
-~~~lean
-theorem Heights.Legs.HasExactFrames.hasExact {𝓛 : Legs S j} {𝓢 : Surface 𝓛.K 𝓛.Q.P} (h : 𝓛.HasExactFrames 𝓢) (F : 𝓛.Fits 𝓢)
-~~~
+In this directory, [ExactFrames.Basic](Basic.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L147) at line 147
+- $( \kappa \thinspace X )$
 
-~~~lean
-theorem Matches.near (h : X.Matches Y γ κ a b A M ε) (u : 0 ≤ κ) (e : 0 ≤ ε) (p : Lift.Close H s a a') (q : Lift.Close H s b b') (c : Lift.Close H s A A')
-~~~
+The conclusion is
+
+$$
+N^{\prime} . \mathsf{colen} \thinspace \kappa \thinspace ( \mathsf{move} \thinspace g \thinspace X ) = N . \mathsf{colen} \thinspace \kappa \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem colen_eq
+    (κ X) :
+    N'.colen κ (move g X) = N.colen κ X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Basic"]
+    m2["LipschitzBounds"]
+    m3["BalancedLatticeSections"]
+    m4["TermDimensions"]
+    m5["ValueIndependence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ExactFrames.Defs](Defs.lean) · [ExactFrames.Basic](Basic.lean) · [ExactFrames.LipschitzBounds](LipschitzBounds.lean) · [Frames.BalancedLatticeSections](../../../Heights/Frames/BalancedLatticeSections.lean) · [ExactFrames.TermDimensions](TermDimensions.lean) · [Transfer.ValueIndependence](../Transfer/ValueIndependence.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Transfer | 4 | [ExactFrames/Basic](Basic.lean) → [Transfer/ValueIndependence](../Transfer/ValueIndependence.lean) |
 | Main.lean | 1 | [ExactFrames/Main](Main.lean) → [BoundedDegreeSystems/Main](../Main.lean) |
 | Products | 1 | [ExactFrames/Basic](Basic.lean) → [Products/SystemProducts](../Products/SystemProducts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

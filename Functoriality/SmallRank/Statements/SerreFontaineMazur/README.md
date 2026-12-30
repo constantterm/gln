@@ -16,17 +16,52 @@ One exit from this directory is [OrdinaryWeightTwo](OrdinaryWeightTwo.lean), imp
 
 [SerreFontaineMazur/OrdinaryWeightTwo](OrdinaryWeightTwo.lean) → [EllipticCurves/ConductorFunctionalEquation](../EllipticCurves/ConductorFunctionalEquation.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OrdinaryWeightTwo.lean](OrdinaryWeightTwo.lean#L9) at line 9
+## Statement of `mem_conjSub`
 
-~~~lean
-def IsForm (φ : GT.G F → ℂ) : Prop := GT.IsCusp φ ∧ (∀ z g, φ (GT.diag z z * g) = φ g) ∧ (∀ w hw, IsLowestWeightTwoAt φ w hw) ∧
-~~~
+In a related module on the import path, [ResiduallyIrreducible.Dickson](../../GaloisRepresentations/ResiduallyIrreducible/Dickson.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OddDeterminant.lean](OddDeterminant.lean#L8) at line 8
+- $\lbrace H : \mathsf{Subgroup} \thinspace ( \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace 2 ) \thinspace k ) \rbrace$
 
-~~~lean
-def IsWeightTwoCuspFormWithCharacter (φ : GT.G F → ℂ) : Prop := GT.IsCusp φ ∧
-~~~
+- $\lbrace Y \thinspace s : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace 2 ) \thinspace k \rbrace$
+
+The conclusion is
+
+$$
+s \in \mathsf{conjSub} \thinspace H \thinspace Y \leftrightarrow Y \cdot s \cdot Y^{-1} \in H
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_conjSub
+    {H : Subgroup (GL (Fin 2) k)}
+    {Y s : GL (Fin 2) k} :
+    s ∈ conjSub H Y ↔ Y * s * Y⁻¹ ∈ H
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SerreWeakForm"]
+    m1["Dickson"]
+    m2["ResiduallyIrreducible"]
+    m3["AlgebraicClosureTame"]
+    m4["DicksonUnipotent"]
+    m5["TeichmullerLift"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m1
+    m5 --> m1
+```
+
+[SerreFontaineMazur.SerreWeakForm](SerreWeakForm.lean) · [ResiduallyIrreducible.Dickson](../../GaloisRepresentations/ResiduallyIrreducible/Dickson.lean) · [SerreFontaineMazur.ResiduallyIrreducible](ResiduallyIrreducible.lean) · [SerreConjecture.AlgebraicClosureTame](../SerreConjecture/AlgebraicClosureTame.lean) · [PotentialAutomorphy.DicksonUnipotent](../../GaloisRepresentations/PotentialAutomorphy/DicksonUnipotent.lean) · [SerreConjecture.TeichmullerLift](../../GaloisRepresentations/SerreConjecture/TeichmullerLift.lean)
 
 ## Files here
 
@@ -65,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CMFields | 3 | [SerreFontaineMazur/OrdinaryWeightTwo](OrdinaryWeightTwo.lean) → [CMFields/OrdinaryModularityLifting](../CMFields/OrdinaryModularityLifting.lean) |
 | SerreConjecture | 3 | [SerreFontaineMazur/OddDeterminant](OddDeterminant.lean) → [SerreConjecture/PrimeFieldTame](../SerreConjecture/PrimeFieldTame.lean) |
 | EllipticCurves | 1 | [SerreFontaineMazur/OrdinaryWeightTwo](OrdinaryWeightTwo.lean) → [EllipticCurves/ConductorFunctionalEquation](../EllipticCurves/ConductorFunctionalEquation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

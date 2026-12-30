@@ -16,17 +16,45 @@ One exit from this directory is [ColumnInvariance](ColumnInvariance.lean), impor
 
 [LocalLevelBound/ColumnInvariance](ColumnInvariance.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ColumnInvariance.lean](ColumnInvariance.lean#L56) at line 56
+## Statement of `pr_E1_eq_last_last`
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.St_base → SymmetricFunctions.LocalIwasawaDecomposition₃ → EisensteinSums.MirabolicCoefficientProperties → RecurrencesAndSeparation.CoefficientTranslationLinea…
-~~~
+In this directory, [LocalLevelBound.PhaseFourierTransform](PhaseFourierTransform.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CommonLevel.lean](CommonLevel.lean#L50) at line 50
+- $( x : \mathsf{Mx} \thinspace ( m + 1 ) \thinspace ( v . \mathsf{adicCompletion} \thinspace k ) )$
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.St_base → WhittakerRays.LevelAnnihilatorDependsOnClass → LocalZetaFunction.St_cau → LocalZetaFunction.St_pi → LocalZetaFunction.LevelIffLocalLevel → LocalZeta…
-~~~
+The conclusion is
+
+$$
+\mathsf{pr} \thinspace x \thinspace \mathsf{E1} = x \thinspace ( \mathsf{Fin} . \mathsf{last} \thinspace m ) \thinspace ( \mathsf{Fin} . \mathsf{last} \thinspace m )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pr_E1_eq_last_last
+    (x : Mx (m + 1) (v.adicCompletion k)) :
+    pr x E1 = x (Fin.last m) (Fin.last m)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CharactersOnBoxes"]
+    m1["PhaseFourierTransform"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[LocalLevelBound.CharactersOnBoxes](CharactersOnBoxes.lean) · [LocalLevelBound.PhaseFourierTransform](PhaseFourierTransform.lean) · [EveryPlace.Assembly](../../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean)
 
 ## Subdirectories
 
@@ -79,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 13 | [LocalLevelBound/ColumnInvariance](ColumnInvariance.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) |
 | LevelFunctionalEquation | 1 | [LocalLevelBound/UnipotentDecomposition](UnipotentDecomposition.lean) → [LevelFunctionalEquation/LevelBoundAtPlace](../LevelFunctionalEquation/LevelBoundAtPlace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

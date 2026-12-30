@@ -16,17 +16,54 @@ One exit from this directory is [EigenvectorDescent](EigenvectorDescent.lean), i
 
 [SkewSaturation/EigenvectorDescent](EigenvectorDescent.lean) → [PlaneSplitting/SplittingTheorem](../PlaneSplitting/SplittingTheorem.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EigenvectorDescent.lean](EigenvectorDescent.lean#L73) at line 73
+## Statement of `sa_mem`
 
-~~~lean
-theorem sa_Diag (p : ℕ) [Fact p.Prime] : PlaneSplitting.Diag_Cut p := by
-~~~
+In this directory, [SkewSaturation.CoordinateMembership](CoordinateMembership.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L10) at line 10
+- $( S : \mathbf{N1} \thinspace \mathsf{io} \thinspace \beta \thinspace r \thinspace \Xi )$
 
-~~~lean
-theorem skew_saturation_holds (p : ℕ) [Fact p.Prime] : SkewMatrixWedgeFactorization p := by
-~~~
+- $\lbrace f : \mathsf{PS} \thinspace m \thinspace \mathsf{CC} \rbrace$
+
+Here $\mathbf{N1}$ denotes `thickLeafComponentSetting`, $\mathbf{N2}$ denotes `sa_O`, $\mathbf{N3}$ denotes `CharacterSumFunctions`.
+
+The conclusion is
+
+$$
+f \in \mathbf{N2} \thinspace S \leftrightarrow f \in \mathbf{N3} \thinspace \beta \thinspace \mathsf{Set} . \mathsf{univ} \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sa_mem
+    (S : thickLeafComponentSetting io β r Ξ)
+    {f : PS m CC} :
+    f ∈ sa_O S ↔ f ∈ CharacterSumFunctions β Set.univ r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LogarithmLimit"]
+    m1["CoordinateMembership"]
+    m2["ExponentialSumRing"]
+    m3["CoordinateIdeal"]
+    m4["AugmentationIdeals"]
+    m5["NormalForms"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GridBound.LogarithmLimit](../../LeafConnection/GridBound/LogarithmLimit.lean) · [SkewSaturation.CoordinateMembership](CoordinateMembership.lean) · [LevelZeroModule.ExponentialSumRing](../../LeafConnection/LevelZeroModule/ExponentialSumRing.lean) · [ThickLeafFunctions.CoordinateIdeal](../../SenOperatorWeights/ThickLeafFunctions/CoordinateIdeal.lean) · [SkewSaturation.AugmentationIdeals](AugmentationIdeals.lean) · [SkewSaturation.NormalForms](NormalForms.lean)
 
 ## Files here
 
@@ -61,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PlaneSplitting | 2 | [SkewSaturation/EigenvectorDescent](EigenvectorDescent.lean) → [PlaneSplitting/SplittingTheorem](../PlaneSplitting/SplittingTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

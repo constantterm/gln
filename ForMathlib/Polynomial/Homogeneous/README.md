@@ -16,17 +16,45 @@ One exit from this directory is [Direction](Direction.lean), imported by [ForMat
 
 [Homogeneous/Direction](Direction.lean) → [Height/Roots](../../Height/Roots.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Direction.lean](Direction.lean#L134) at line 134
+## Statement of `part_mono`
 
-~~~lean
-theorem IsHomogeneous.isIntegral_of_eval_ne_zero [Nontrivial A] {P : MvPolynomial (Option ι) K} {d}
-~~~
+In this directory, [Homogeneous.FormRing](FormRing.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Homogenize.lean](Homogenize.lean#L122) at line 122
+- $( \mathsf{le} : I \le J )$
 
-~~~lean
-theorem IsHomogeneous.dehomogenize_ne_zero {H : MvPolynomial (Option τ) R} {d : ℕ}
-~~~
+The conclusion is
+
+$$
+\mathsf{part} \thinspace I \thinspace i \le \mathsf{part} \thinspace J \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem part_mono
+    (le : I ≤ J) :
+    part I i ≤ part J i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LemmasPart03"]
+    m1["FormRing"]
+    m2["Isobaric"]
+    m3["ClearingDenominators"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Compatibility02.LemmasPart03](../../Compatibility02/LemmasPart03.lean) · [Homogeneous.FormRing](FormRing.lean) · [WittJet.Isobaric](../../WittJet/Isobaric.lean) · [OneDenominator.ClearingDenominators](../../../GaussianModel/AbcAndZeta/WittVanishing/OneDenominator/ClearingDenominators.lean)
 
 ## Files here
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Height | 1 | [Homogeneous/Direction](Direction.lean) → [Height/Roots](../../Height/Roots.lean) |
 | LinearAlgebra | 1 | [Homogeneous/Direction](Direction.lean) → [Spectrum/MinimalDegree](../../LinearAlgebra/Spectrum/MinimalDegree.lean) |
 | ProjectiveLine | 1 | [Homogeneous/Direction](Direction.lean) → [ProjectiveLine/Expansion](../ProjectiveLine/Expansion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [Generation](Generation.lean), imported by [Abel
 
 [WeightOne/Generation](Generation.lean) → [Assembly/GaloisHalf](../Assembly/GaloisHalf.lean) → … 4 modules … → [Results/Main](../../../Main.lean) → [Results/All](../../../All.lean)
 
-From [Generation.lean](Generation.lean#L52) at line 52
+## Statement of `exists_compositum`
 
-~~~lean
-theorem generation (h₁ : St_pure) (h₂ : St_block_sum) (h₃ : St_embeds) (h₄ : St_model) (h₅ : St_occurs) (h₆ : St_decompose) (h₇ : St_simple_factor)
-~~~
+In this directory, [WeightOne.Purity](Purity.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Purity.lean](Purity.lean#L127) at line 127
+- $\lbrace r : \mathbb{N} \rbrace$
 
-~~~lean
-theorem sums (h₁ : St_block_sum) : St_sums := by
-~~~
+- $( E : \mathsf{Fin} \thinspace r \to \mathsf{Subfield} \thinspace \mathbb{C} )$
+
+- $( h : \forall i , \mathsf{NumberField} \thinspace ( E \thinspace i ) )$
+
+The conclusion is
+
+$$
+\exists F : \mathsf{Subfield} \thinspace \mathbb{C} , \mathsf{NumberField} \thinspace F \land \forall i , E \thinspace i \le F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_compositum
+    {r : ℕ}
+    (E : Fin r → Subfield ℂ)
+    (h : ∀ i, NumberField (E i)) :
+    ∃ F : Subfield ℂ, NumberField F ∧ ∀ i, E i ≤ F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisSteps"]
+    m1["Purity"]
+    m2["GaloisHalf"]
+    m3["InfinitePlaces"]
+    m4["Steps"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Statements.GaloisSteps](../Statements/GaloisSteps.lean) · [WeightOne.Purity](Purity.lean) · [Assembly.GaloisHalf](../Assembly/GaloisHalf.lean) · [Assembly.InfinitePlaces](../Assembly/InfinitePlaces.lean) · [Modularity.Steps](../Modularity/Steps.lean)
 
 ## Files here
 
@@ -54,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 4 | [WeightOne/Generation](Generation.lean) → [Assembly/GaloisHalf](../Assembly/GaloisHalf.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

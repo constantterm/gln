@@ -16,17 +16,54 @@ One exit from this directory is [PlaceValues](PlaceValues.lean), imported by [He
 
 [ExponentCalculus/PlaceValues](PlaceValues.lean) → [FunctionFieldHeight/ResidueMap](../../Heights/FunctionFieldHeight/ResidueMap.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PlaceValues.lean](PlaceValues.lean#L101) at line 101
+## Statement of `mem_supportedSubring_iff`
 
-~~~lean
-theorem extendedValue_mem (hB : ExponentCalculusHypotheses X) (hHi : ∀ i, H i ∈ LXf X.C X.PL X.ze X.m X.b X.r₀) (i : ι) {N : ℕ}
-~~~
+In this directory, [ExponentCalculus.SupportedElements](SupportedElements.lean#L72) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeightZeta.lean](WeightZeta.lean#L101) at line 101
+- $\lbrace \mathsf{PP} : \mathbf{N1} \thinspace \mathsf{Qb} \rbrace$
 
-~~~lean
-theorem zw (hB : ExponentCalculusHypotheses X) (hZA : WeightZetaRules) (is : List ι) (i : ι) {N : ℕ} (be : (s : {s // s ∈ X.PL}) → (Fin (X.r₀ + N) → HPlace (kF (K := K) p) (X.C.L s.1)) → kF (K := K) p)
-~~~
+$$
+\lbrace e : \mathsf{UnitsGroupRing}_{2} \rbrace
+$$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+e \in \mathsf{ppS} \thinspace \mathsf{PP} \leftrightarrow \forall y \in e . \mathsf{coeff} . \mathsf{support} , ( y : \mathsf{Qb} ) \in \mathsf{PP}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_supportedSubring_iff
+    {PP : ValuationSubring Qb}
+    {e : UnitsGroupRing₂} :
+    e ∈ ppS PP ↔ ∀ y ∈ e.coeff.support, (y : Qb) ∈ PP
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["SupportedElements"]
+    m2["BasicProperties"]
+    m3["BasisOrders"]
+    m4["FixedPointBrackets"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ExponentCalculus.Statements](Statements.lean) · [ExponentCalculus.SupportedElements](SupportedElements.lean) · [Curves.BasicProperties](../../CurvesGoodReduction/Curves/BasicProperties.lean) · [DefinableFunctions.BasisOrders](../DefinableFunctions/BasisOrders.lean) · [ExponentCalculus.FixedPointBrackets](FixedPointBrackets.lean)
 
 ## Files here
 
@@ -63,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Heights | 1 | [ExponentCalculus/PlaceValues](PlaceValues.lean) → [FunctionFieldHeight/ResidueMap](../../Heights/FunctionFieldHeight/ResidueMap.lean) |
 | LFunctions | 1 | [ExponentCalculus/WeightZeta](WeightZeta.lean) → [UnitRootZeta/RootMultisets](../../LFunctions/UnitRootZeta/RootMultisets.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

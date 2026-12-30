@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [LocalLattice/Main](Main.lean) → [BlocksAndHolonomy/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `exists_eq_mul_of_red_eq_zero`
 
-~~~lean
-theorem blockLatticeExists_holds₂ (p : ℕ) [Fact p.Prime] : BlockLatticeExists p := by
-~~~
+In this directory, [LocalLattice.Reduction](Reduction.lean#L85) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SimpleFactors.lean](SimpleFactors.lean#L48) at line 48
+- $\lbrace x : K \rbrace$
 
-~~~lean
-theorem occurs_reduced_of_occurs_localLattice (hP : SubquotientTransport) {io : ℂ_[p] →+* CC} (E : la_Env L r Q O O' red) (hN : Nice io L r)
-~~~
+- $( \mathsf{hx} : x \in O )$
+
+- $( \mathsf{h0} : \mathsf{red} \thinspace x = 0 )$
+
+The conclusion is
+
+$$
+\exists y \in O , x = s \cdot y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eq_mul_of_red_eq_zero
+    {x : K}
+    (hx : x ∈ O)
+    (h0 : red x = 0) :
+    ∃ y ∈ O, x = s * y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Reduction"]
+    m1["DependentRows"]
+    m2["Env"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[LocalLattice.Reduction](Reduction.lean) · [LocalLattice.DependentRows](DependentRows.lean) · [LocalLattice.Env](Env.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [LocalLattice/Main](Main.lean) → [BlocksAndHolonomy/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

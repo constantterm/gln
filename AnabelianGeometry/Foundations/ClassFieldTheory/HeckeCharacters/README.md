@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Functio
 
 [HeckeCharacters/Main](Main.lean) → [FunctionalEquation/Part04](../../Assembly/FunctionalEquation/Part04.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L31) at line 31
+## Statement of `valuation_eq_one_of_sub_one_lt_one₂`
 
-~~~lean
-theorem bId_of (hBa : Base) : BId := by
-~~~
+In this directory, [HeckeCharacters.WellDefined](WellDefined.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Conductor.lean](Conductor.lean#L26) at line 26
+- $\lbrace v : B . \mathsf{HPlace} \thinspace \mathsf{ka} \thinspace K \rbrace$
 
-~~~lean
-theorem bCond_holds : HeckeCharacterModConductor := by
-~~~
+- $\lbrace y : K \rbrace$
+
+- $( h : v . 1 . \mathsf{valuation} \thinspace ( y - 1 ) \lt 1 )$
+
+The conclusion is
+
+$$
+v . 1 . \mathsf{valuation} \thinspace y = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_eq_one_of_sub_one_lt_one₂
+    {v : B.HPlace ka K}
+    {y : K}
+    (h : v.1.valuation (y - 1) < 1) :
+    v.1.valuation y = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DivisorsAndWeil<br/>Differentials"]
+    m1["WellDefined"]
+    m2["Approximation"]
+    m3["SameDivisor"]
+    m4["IdeleCharacter"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[FunctionFieldIdeles.DivisorsAndWeilDifferentials](../../Adeles/FunctionFieldIdeles/DivisorsAndWeilDifferentials.lean) · [HeckeCharacters.WellDefined](WellDefined.lean) · [HeckeCharacters.Approximation](Approximation.lean) · [PlacesAndDivisors.SameDivisor](../../Curves/PlacesAndDivisors/SameDivisor.lean) · [HeckeCharacters.IdeleCharacter](IdeleCharacter.lean)
 
 ## Files here
 
@@ -59,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [HeckeCharacters/Main](Main.lean) → [FunctionalEquation/Part04](../../Assembly/FunctionalEquation/Part04.lean) |
 | ArtinSchreierCharacter | 1 | [HeckeCharacters/Main](Main.lean) → [ArtinSchreierCharacter/Approximation](../ArtinSchreierCharacter/Approximation.lean) |
 | FunctionFieldCharacters | 1 | [HeckeCharacters/Main](Main.lean) → [FunctionFieldCharacters/Lemmas](../FunctionFieldCharacters/Lemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

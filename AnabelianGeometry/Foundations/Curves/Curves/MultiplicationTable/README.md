@@ -16,17 +16,46 @@ One exit from this directory is [MonomialIndependence](MonomialIndependence.lean
 
 [MultiplicationTable/MonomialIndependence](MonomialIndependence.lean) → [Shafarevich/Part02](../../Shafarevich/Part02.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [MonomialIndependence.lean](MonomialIndependence.lean#L240) at line 240
+## Statement of `tableRingImageOmega_zero`
 
-~~~lean
-theorem table_monomials_linearIndependent : PadicSections.V.MulTableMonomialsIndependent.{u} := by
-~~~
+In this directory, [MultiplicationTable.Domain](Domain.lean#L26) gives the following theorem. Section variables and instances remain in scope.
 
-From [Statements.lean](Statements.lean#L22) at line 22
+Here $\mathbf{N1}$ denotes `TableRingImageOmega`.
 
-~~~lean
-structure NormalityCertificate (R : Type*) [CommRing R] (m : ℕ) where
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace K \thinspace m \thinspace c \thinspace 0 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tableRingImageOmega_zero :
+    TableRingImageOmega K m c 0 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["Domain"]
+    m2["SeparableData"]
+    m3["IsomorphicReductions"]
+    m4["SinglePoleFunctions"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[MultiplicationTable.Statements](Statements.lean) · [MultiplicationTable.Domain](Domain.lean) · [GoodReductionSpreading.SeparableData](../../GoodReductionSpreading/SeparableData.lean) · [Shafarevich.IsomorphicReductions](../../Shafarevich/IsomorphicReductions.lean) · [GoodReductionSpreading.SinglePoleFunctions](../../GoodReductionSpreading/SinglePoleFunctions.lean)
 
 ## Files here
 
@@ -69,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GoodReductionSpreading | 9 | [MultiplicationTable/Domain](Domain.lean) → [GoodReductionSpreading/SeparableData](../../GoodReductionSpreading/SeparableData.lean) |
 | Shafarevich | 2 | [MultiplicationTable/MonomialIndependence](MonomialIndependence.lean) → [Shafarevich/Part02](../../Shafarevich/Part02.lean) |
 | PoleOrders | 1 | [MultiplicationTable/Statements](Statements.lean) → [PoleOrders/Statements](../PoleOrders/Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

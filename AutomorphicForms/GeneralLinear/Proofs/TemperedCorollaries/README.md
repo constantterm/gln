@@ -16,17 +16,61 @@ One exit from this directory is [ClassicalForms](ClassicalForms.lean), imported 
 
 [TemperedCorollaries/ClassicalForms](ClassicalForms.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ClassicalForms.lean](ClassicalForms.lean#L15) at line 15
+## Statement of `par`
 
-~~~lean
-theorem main : AdelicAnalysis.AdelesLocallyCompact → SphericalVectors.St_sph → ClassicalMaassForms.SphericalImpliesMaassJacquetShalika → ClassicalMaassForms.St_Cl → ClassicalHecke.MaassFormHasAdelicCusp…
-~~~
+In a related module on the import path, [TemperedEverywhere.Conclusions](../TemperedEverywhere/Conclusions.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EveryPlace.lean](EveryPlace.lean#L11) at line 11
+- $\lbrace k : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem main : WhittakerExponentBound.St_t10 → SaturatedPlaceSets.St_sat → TemperedEverywhere.St_ev → BoundedCoefficients.St_bd → ExactTransfers.ExactTransferImplications → ExactTransfers.AdditivityOfAd…
-~~~
+- $[ \mathsf{Field} \thinspace k ]$
+
+- $[ \mathsf{NumberField} \thinspace k ]$
+
+- $( f : \mathsf{Form} \thinspace k )$
+
+- $( h : \mathsf{Eigen} \thinspace f )$
+
+The conclusion is
+
+$$
+\exists S \thinspace a , \mathsf{Par} \thinspace f \thinspace S \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem par
+    {k : Type}
+    [Field k]
+    [NumberField k]
+    (f : Form k)
+    (h : Eigen f) :
+    ∃ S a, Par f S a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Conclusions"]
+    m1["ClassicalForms"]
+    m2["MaassParameter"]
+    m3["CasimirOperator"]
+    m4["Assembly"]
+    m5["ProductsOverExtensions"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[TemperedEverywhere.Conclusions](../TemperedEverywhere/Conclusions.lean) · [TemperedCorollaries.ClassicalForms](ClassicalForms.lean) · [ClassicalMaassForms.MaassParameter](../../ClassicalMaassForms/MaassParameter.lean) · [LaplaceEigenvalues.CasimirOperator](../../LaplaceEigenvalues/CasimirOperator.lean) · [EveryPlace.Assembly](../../EveryPlace/Assembly.lean) · [ProductsFromTransfers.ProductsOverExtensions](../../ProductsFromTransfers/ProductsOverExtensions.lean)
 
 ## Files here
 
@@ -59,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 5 | [TemperedCorollaries/ClassicalForms](ClassicalForms.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

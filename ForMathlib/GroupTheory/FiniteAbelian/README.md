@@ -16,17 +16,50 @@ One exit from this directory is [Duality](Duality.lean), imported by [ClassField
 
 [FiniteAbelian/Duality](Duality.lean) → [Kummer/Existence](../../NumberTheory/ClassFieldTheory/Kummer/Existence.lean) → … 12 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Duality.lean](Duality.lean#L39) at line 39
+## Statement of `card_mul_relIndex`
 
-~~~lean
-theorem exists_pairing_eq_of_index_mul_le (P E D₁ D₂ : Subgroup G) (B : G →* (G →* ℂˣ)) (hP₁ : P ≤ D₁) (hP₂ : P ≤ D₂)
-~~~
+In a related module on the import path, [GroupTheory.RelIndex](../RelIndex.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Characters.lean](Characters.lean#L27) at line 27
+- $\lbrace H \thinspace K : \mathsf{Subgroup} \thinspace M \rbrace$
 
-~~~lean
-theorem norm_character_apply {G : Type} [Group G] [Finite G] (ψ : G →* ℂˣ) (g : G) : ‖((ψ g : ℂˣ) : ℂ)‖ = 1 :=
-~~~
+- $( h : H \le K )$
+
+The conclusion is
+
+$$
+\mathsf{Nat} . \mathsf{card} \thinspace H \cdot H . \mathsf{relIndex} \thinspace K = \mathsf{Nat} . \mathsf{card} \thinspace K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem card_mul_relIndex
+    {H K : Subgroup M}
+    (h : H ≤ K) :
+    Nat.card H * H.relIndex K = Nat.card K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RelIndex"]
+    m1["Duality"]
+    m2["Existence"]
+    m3["SplitPrimes"]
+    m4["SUnits"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m0 --> m4
+```
+
+[GroupTheory.RelIndex](../RelIndex.lean) · [FiniteAbelian.Duality](Duality.lean) · [Kummer.Existence](../../NumberTheory/ClassFieldTheory/Kummer/Existence.lean) · [Density.SplitPrimes](../../NumberTheory/ClassFieldTheory/Density/SplitPrimes.lean) · [ClassFieldTheory.SUnits](../../NumberTheory/ClassFieldTheory/SUnits.lean)
 
 ## Files here
 
@@ -52,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | NumberTheory | 2 | [FiniteAbelian/Duality](Duality.lean) → [Kummer/Existence](../../NumberTheory/ClassFieldTheory/Kummer/Existence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

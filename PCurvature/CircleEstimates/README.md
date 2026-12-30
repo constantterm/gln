@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [PCurvature/Conju
 
 [CircleEstimates/Main](Main.lean) → [ConjugateConnections/ConjugateMonodromy](../ConjugateConnections/ConjugateMonodromy.lean) → … 5 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [Main.lean](Main.lean#L81) at line 81
+## Statement of `sol_iff`
 
-~~~lean
-theorem Sys.Tame.three_circles [DecidableEq ι] (hS : S.Tame) (hI : S.Irred) : ∃ w C : ℕ, ∀ N ≥ 1, ∀ (h : Matrix ι ι ℂ[X]) (ε : ℝ), (∀ i j, (h i j).natDegree ≤ N) →
-~~~
+In a related module on the import path, [DifferentialEquations.Main](../DifferentialEquations/Main.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SuperexponentialDecay.lean](SuperexponentialDecay.lean#L82) at line 82
+- $\lbrace Y : \mathbb{C} \to \mathsf{Matrix} \thinspace \iota \thinspace \kappa \thinspace \mathbb{C} \rbrace$
 
-~~~lean
-theorem TinyJet.spread (h : TinyJet N f a) (hU : IsOpen U) (hc : IsPreconnected U) (d : ∀ k, DifferentiableOn ℂ (f k) U) {B : ℂ → ℝ}
-~~~
+The conclusion is
+
+$$
+\mathsf{Sol} \thinspace S \thinspace Y \thinspace z \leftrightarrow S . \mathsf{SolvesAt} \thinspace Y \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sol_iff
+    {Y : ℂ → Matrix ι κ ℂ} :
+    Sol S Y z ↔ S.SolvesAt Y z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Differential<br/>Equations.Main"]
+    m1["CircleEstimates.Main"]
+    m2["SuperexponentialDecay"]
+    m3["FundamentalMatrix"]
+    m4["ConjugateMonodromy"]
+    m5["Charts"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[DifferentialEquations.Main](../DifferentialEquations/Main.lean) · [CircleEstimates.Main](Main.lean) · [CircleEstimates.SuperexponentialDecay](SuperexponentialDecay.lean) · [Basic.FundamentalMatrix](../Basic/FundamentalMatrix.lean) · [ConjugateConnections.ConjugateMonodromy](../ConjugateConnections/ConjugateMonodromy.lean) · [DifferentialEquations.Charts](../DifferentialEquations/Charts.lean)
 
 ## Files here
 
@@ -55,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ConjugateConnections | 1 | [CircleEstimates/Main](Main.lean) → [ConjugateConnections/ConjugateMonodromy](../ConjugateConnections/ConjugateMonodromy.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

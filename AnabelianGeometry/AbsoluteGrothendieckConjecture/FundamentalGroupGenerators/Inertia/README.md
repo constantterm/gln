@@ -16,17 +16,44 @@ One exit from this directory is [MonodromyFixedPoint](MonodromyFixedPoint.lean),
 
 [Inertia/MonodromyFixedPoint](MonodromyFixedPoint.lean) → [FundamentalGroupGenerators/Main](../Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MonodromyFixedPoint.lean](MonodromyFixedPoint.lean#L60) at line 60
+## Statement of `monodromy_fixes_point_over`
 
-~~~lean
-theorem monodromy_fixes_point_over : Ine_Cut := by
-~~~
+In this directory, [Inertia.MonodromyFixedPoint](MonodromyFixedPoint.lean#L60) gives the following theorem. Section variables and instances remain in scope.
 
-From [RootContinuity.lean](RootContinuity.lean#L53) at line 53
+Here $\mathbf{N1}$ denotes `Ine_Cut`.
 
-~~~lean
-theorem in_lim (q : ℂ[X][X]) (hq : q.Monic) (d : ℂ) (B : Set ℂ) (hB : Convex ℝ B) (φ : ℂ → ℂ)
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem monodromy_fixes_point_over :
+    Ine_Cut
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RootContinuity"]
+    m1["MonodromyFixedPoint"]
+    m2["Main"]
+    m3["AvoidedCircles"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Inertia.RootContinuity](RootContinuity.lean) · [Inertia.MonodromyFixedPoint](MonodromyFixedPoint.lean) · [FundamentalGroupGenerators.Main](../Main.lean) · [Inertia.AvoidedCircles](../../PuncturedLine/Inertia/AvoidedCircles.lean)
 
 ## Files here
 
@@ -53,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 1 | [Inertia/MonodromyFixedPoint](MonodromyFixedPoint.lean) → [FundamentalGroupGenerators/Main](../Main.lean) |
 | PuncturedLine | 1 | [Inertia/MonodromyFixedPoint](MonodromyFixedPoint.lean) → [Inertia/AvoidedCircles](../../PuncturedLine/Inertia/AvoidedCircles.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

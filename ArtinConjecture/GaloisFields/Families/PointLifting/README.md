@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [Families/LargeCo
 
 [PointLifting/Main](Main.lean) → [LargeCoefficients/Main](../LargeCoefficients/Main.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L5) at line 5
+## Statement of `h2O`
 
-~~~lean
-theorem ArtinGaloisProofs.LargeCoefficientRing.n_Lift_holds : ArtinGaloisProofs.LargeCoefficientRing.N_Lift := by
-~~~
+In this directory, [PointLifting.GaloisCorrection](GaloisCorrection.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClassicalPointLift.lean](ClassicalPointLift.lean#L40) at line 40
+- $( c : \mathsf{ArtinGalois} . \mathsf{Fam} . \mathsf{Coef} \thinspace B )$
 
-~~~lean
-theorem exists_anchor_lift (fi : ArtinGalois.ReciprocityTheoremAssembly.FIn) (i : 𝓦.I) {k₀ k : 𝓦.Kf} (hk : (𝓦.cf k₀).O ≤ (𝓦.cf k).O)
-~~~
+- $( o : c . O )$
+
+- $( \mathsf{ho} : o \ne 0 )$
+
+The conclusion is
+
+$$
+\exists ( o^{\prime} : c . O ) \thinspace ( m : \mathbb{N} ) , o \cdot o^{\prime} = ( B . p : c . O )^{m}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem h2O
+    (c : ArtinGalois.Fam.Coef B)
+    (o : c.O)
+    (ho : o ≠ 0) :
+    ∃ (o' : c.O) (m : ℕ), o * o' = (B.p : c.O) ^ m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PadicAutomorphism"]
+    m1["GaloisCorrection"]
+    m2["PowerSeriesEvaluation"]
+    m3["HeckePolynomials"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[PointLifting.PadicAutomorphism](PadicAutomorphism.lean) · [PointLifting.GaloisCorrection](GaloisCorrection.lean) · [PointLifting.PowerSeriesEvaluation](PowerSeriesEvaluation.lean) · [PointLifting.HeckePolynomials](HeckePolynomials.lean)
 
 ## Files here
 
@@ -66,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LargeCoefficients | 1 | [PointLifting/Main](Main.lean) → [LargeCoefficients/Main](../LargeCoefficients/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

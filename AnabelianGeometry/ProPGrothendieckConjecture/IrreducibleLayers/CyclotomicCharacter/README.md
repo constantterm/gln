@@ -16,17 +16,63 @@ One exit from this directory is [SubPadicFields](SubPadicFields.lean), imported 
 
 [CyclotomicCharacter/SubPadicFields](SubPadicFields.lean) → [UnramifiedExtensions/Main](../../InfiniteGeometricImage/UnramifiedExtensions/Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SubPadicFields.lean](SubPadicFields.lean#L20) at line 20
+## Statement of `exists_inertia_not_isOfFinOrder_cyclotomicChar`
 
-~~~lean
-theorem hyperbolicCriterionOneLayer_of (og : ProPGrothendieck.IR.OneLayerGivesAllLayers) (ik : ProPGrothendieck.IR.IK) : ProPGrothendieck.IR.HyperbolicCriterionOneLayer := by
-~~~
+In this directory, [CyclotomicCharacter.InfiniteOrderOnInertia](InfiniteOrderOnInertia.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InfiniteOrderOnInertia.lean](InfiniteOrderOnInertia.lean#L20) at line 20
+- $\lbrace p : \mathbb{N} \rbrace$
 
-~~~lean
-theorem inertiaCharacterOneLayer_of (og : ProPGrothendieck.IR.OneLayerGivesAllLayers) (jf : ProPGrothendieck.IR.InertiaCharacterCriterion) : ProPGrothendieck.IR.InertiaCharacterOneLayer := by
-~~~
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+- $( \mathsf{hp} : p \ne 2 )$
+
+- $\lbrace t : \mathsf{Set} \thinspace ( \mathbf{N1} \thinspace p ) \rbrace$
+
+- $( h : t \in \mathsf{nhds} \thinspace 1 )$
+
+Here $\mathbf{N1}$ denotes `padicAbsGaloisGroup`, $\mathbf{N2}$ denotes `padicInertiaSubgroup`, $\mathbf{N3}$ denotes `padicCyclotomicChar`.
+
+The conclusion is
+
+$$
+\exists \sigma \in t , \sigma \in \mathbf{N2} \thinspace p \land \neg \mathsf{IsOfFinOrder} \thinspace ( \mathbf{N3} \thinspace \sigma )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_inertia_not_isOfFinOrder_cyclotomicChar
+    {p : ℕ}
+    [Fact p.Prime]
+    (hp : p ≠ 2)
+    {t : Set (padicAbsGaloisGroup p)}
+    (h : t ∈ nhds 1) :
+    ∃ σ ∈ t, σ ∈ padicInertiaSubgroup p ∧ ¬ IsOfFinOrder (padicCyclotomicChar σ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["InfiniteOrderOnInertia"]
+    m2["HigherDimensional<br/>Base.Main"]
+    m3["Characteristic<br/>LayerStatements"]
+    m4["FrattiniDescent.Main"]
+    m5["Members"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Part07.Part01](../../Part07/Part01.lean) · [CyclotomicCharacter.InfiniteOrderOnInertia](InfiniteOrderOnInertia.lean) · [HigherDimensionalBase.Main](../../SurfaceGroupActions/HigherDimensionalBase/Main.lean) · [IrreducibleLayers.CharacteristicLayerStatements](../CharacteristicLayerStatements.lean) · [FrattiniDescent.Main](../FrattiniDescent/Main.lean) · [InfiniteGeometricImage.Members](../../InfiniteGeometricImage/Members.lean)
 
 ## Files here
 
@@ -61,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FrattiniDescent | 4 | [CyclotomicCharacter/InfiniteOrderOnInertia](InfiniteOrderOnInertia.lean) → [FrattiniDescent/Main](../FrattiniDescent/Main.lean) |
 | IrreducibleLayer | 1 | [CyclotomicCharacter/Part01](Part01.lean) → [Normalizer/Part02](../IrreducibleLayer/Normalizer/Part02.lean) |
 | Towers | 1 | [CyclotomicCharacter/SubPadicFields](SubPadicFields.lean) → [Towers/Level](../Towers/Level.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

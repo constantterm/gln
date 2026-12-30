@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Thet
 
 [Marks/Main](Main.lean) → [Theta/Main](../Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L69) at line 69
+## Statement of `continuous_char`
 
-~~~lean
-theorem marksSeparate (𝓜 : LargeMatrices K L) [Lines 𝓜] [PrimeFacts K] (bub : Bubbles 𝓜 C) (H : HasCharges L C') : MarksSeparate 𝓜 := by
-~~~
+In this directory, [Marks.AdditiveCharactersLattices](AdditiveCharactersLattices.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Bits.lean](Bits.lean#L69) at line 69
+- $( \psi )$
 
-~~~lean
-theorem exists_bits (H : HasCharges L C) (s : Site) :
-~~~
+The conclusion is
+
+$$
+\psi \in \mathsf{chars} \thinspace K \to \mathsf{Continuous} \thinspace \psi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem continuous_char
+    (ψ) :
+    ψ ∈ chars K → Continuous ψ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Weyl"]
+    m1["Additive<br/>CharactersLattices"]
+    m2["Boxes"]
+    m3["Marks.Main"]
+    m4["Patterns.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Marks.Weyl](Weyl.lean) · [Marks.AdditiveCharactersLattices](AdditiveCharactersLattices.lean) · [Ideles.Boxes](../../Ideles/Boxes.lean) · [Marks.Main](Main.lean) · [Patterns.Main](../../../MaassForms/TwoLegs/Patterns/Main.lean)
 
 ## Files here
 
@@ -67,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PCurvature | 2 | [Marks/Main](Main.lean) → [Code/Marks](../../../../PCurvature/Hull/Unit/Code/Marks.lean) |
 | Main.lean | 1 | [Marks/Main](Main.lean) → [Theta/Main](../Main.lean) |
 | Motives | 1 | [Marks/Bits](Bits.lean) → [Embedding/ChargedBits](../../Motives/NumberFields/Embedding/ChargedBits.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

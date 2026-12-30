@@ -16,17 +16,47 @@ One exit from this directory is [Support](Support.lean), imported by [Automorphi
 
 [NonsplitZetaIntegrand/Support](Support.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Support.lean](Support.lean#L254) at line 254
+## Statement of `th_mul`
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.orbitalFamilySupportAllFields_holds : ArtinGalois.EllipticWhittakerLocal.OrbitalFamilySupportAllFields := by
-~~~
+In this directory, [NonsplitZetaIntegrand.DualSide](DualSide.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DualSide.lean](DualSide.lean#L195) at line 195
+- $( g \thinspace h : x . G \thinspace m )$
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.yDual_holds : ArtinGalois.EllipticWhittakerLocal.InertDualStepAllFields := by
-~~~
+The conclusion is
+
+$$
+\mathsf{th} \thinspace ( g \cdot h ) = \mathsf{th} \thinspace g \cdot \mathsf{th} \thinspace h
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem th_mul
+    (g h : x.G m) :
+    th (g * h) = th g * th h
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeilDeligneTwists"]
+    m1["DualSide"]
+    m2["WhittakerTransport"]
+    m3["InertLocalField"]
+    m4["LocalIdentity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LocalGlobal.WeilDeligneTwists](../../../../Reciprocity/RegularWeight/GaloisRepresentations/LocalGlobal/WeilDeligneTwists.lean) · [NonsplitZetaIntegrand.DualSide](DualSide.lean) · [FlickerIntegrals.WhittakerTransport](../FlickerIntegrals/WhittakerTransport.lean) · [UnramifiedTestFunctions.InertLocalField](../../PadicGroups/UnramifiedTestFunctions/InertLocalField.lean) · [AutomorphicFamilies.LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 4 | [NonsplitZetaIntegrand/DualSide](DualSide.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) |
 | PadicGroups | 2 | [NonsplitZetaIntegrand/LeftInverse](LeftInverse.lean) → [OrbitalIntegralFubini/OrbitIntegralBound](../../PadicGroups/OrbitalIntegralFubini/OrbitIntegralBound.lean) |
 | TraceFormula | 2 | [NonsplitZetaIntegrand/Support](Support.lean) → [NonsplitSectionIntegrability/Continuity](../../TraceFormula/NonsplitSectionIntegrability/Continuity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

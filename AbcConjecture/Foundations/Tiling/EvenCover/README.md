@@ -16,11 +16,58 @@ One exit from this directory is [Translates](Translates.lean), imported by [Foun
 
 [EvenCover/Translates](Translates.lean) → [Tiling/EvenCover](../EvenCover.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Translates.lean](Translates.lean#L107) at line 107
+## Statement of `enough`
 
-~~~lean
-theorem enough {k D c : ℕ} (hk : 2 ≤ k) {N p : ℝ} (hN : 0 < N) (hND : N ≤ (D : ℝ) ^ k) (hp : 1 ≤ (k : ℝ) ^ c * p) :
-~~~
+In this directory, [EvenCover.Translates](Translates.lean#L107) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace k \thinspace D \thinspace c : \mathbb{N} \rbrace$
+
+- $( \mathsf{hk} : 2 \le k )$
+
+- $\lbrace N \thinspace p : \mathbb{R} \rbrace$
+
+- $( \mathsf{hN} : 0 \lt N )$
+
+- $( \mathsf{hND} : N \le ( D : \mathbb{R} )^{k} )$
+
+- $( \mathsf{hp} : 1 \le ( k : \mathbb{R} )^{c} \cdot p )$
+
+The conclusion is
+
+$$
+4 \cdot \mathsf{Real} . \mathsf{log} \thinspace ( 2 \cdot N ) \le ( k^{( c + D + 5 )} : \mathbb{N} ) \cdot p \cdot ( 1 / k )^{2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem enough
+    {k D c : ℕ}
+    (hk : 2 ≤ k)
+    {N p : ℝ}
+    (hN : 0 < N)
+    (hND : N ≤ (D : ℝ) ^ k)
+    (hp : 1 ≤ (k : ℝ) ^ c * p) :
+    4 * Real.log (2 * N) ≤ (k ^ (c + D + 5) : ℕ) * p * (1 / k) ^ 2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Translates"]
+    m1["EvenCover"]
+    m2["TileLimitContext"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[EvenCover.Translates](Translates.lean) · [Tiling.EvenCover](../EvenCover.lean) · [Tiling.TileLimitContext](../TileLimitContext.lean)
 
 ## Files here
 
@@ -37,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EvenCover.lean | 1 | [EvenCover/Translates](Translates.lean) → [Tiling/EvenCover](../EvenCover.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

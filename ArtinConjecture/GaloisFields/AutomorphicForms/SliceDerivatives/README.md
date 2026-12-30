@@ -16,17 +16,52 @@ One exit from this directory is [Smoothness](Smoothness.lean), imported by [Line
 
 [SliceDerivatives/Smoothness](Smoothness.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Smoothness.lean](Smoothness.lean#L75) at line 75
+## Statement of `oneParameterSubgroup_add`
 
-~~~lean
-theorem xDer3_of_K (hPt : IntegrandPointwiseDifferentiable) (hC : ArtinGalois.AutomorphicHeckeAnalysis.SD.IntegrandPointwiseContinuous) (hN : ArtinGalois.AutomorphicHeckeAnalysis.SD.NeighbourhoodMajoran…
-~~~
+In this directory, [SliceDerivatives.OneParameterSubgroup](OneParameterSubgroup.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NeighbourhoodMajorant.lean](NeighbourhoodMajorant.lean#L309) at line 309
+- $( a : \mathbf{N1} \thinspace k \thinspace r )$
 
-~~~lean
-theorem xSlDom_of (hSup : SliceSupportBound) (hDec : SliceDecayBound) (hU : ArtinGalois.AdelicMeasuresSpectralDensities.Unimod) (hT : SliceThetaMajorantBound) :
-~~~
+- $( s \thinspace t : \mathbb{R} )$
+
+Here $\mathbf{N1}$ denotes `LieAlgebraBasisIndex`.
+
+The conclusion is
+
+$$
+\mathsf{ec} \thinspace a \thinspace ( s + t ) = \mathsf{ec} \thinspace a \thinspace s \cdot \mathsf{ec} \thinspace a \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem oneParameterSubgroup_add
+    (a : LieAlgebraBasisIndex k r)
+    (s t : ℝ) :
+    ec a (s + t) = ec a s * ec a t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalSlicePieces"]
+    m1["OneParameterSubgroup"]
+    m2["DominatedSums"]
+    m3["Clopen"]
+    m4["DerivativeOfSlice"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Slices.LocalSlicePieces](../../Statements/Slices/LocalSlicePieces.lean) · [SliceDerivatives.OneParameterSubgroup](OneParameterSubgroup.lean) · [SliceDerivatives.DominatedSums](DominatedSums.lean) · [SliceDerivatives.Clopen](Clopen.lean) · [SliceDerivatives.DerivativeOfSlice](DerivativeOfSlice.lean)
 
 ## Files here
 
@@ -62,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Adeles | 1 | [SliceDerivatives/NeighbourhoodMajorant](NeighbourhoodMajorant.lean) → [IntegrandMajorant/ArchimedeanNeighbourhood](../../Adeles/IntegrandMajorant/ArchimedeanNeighbourhood.lean) |
 | SliceSquareIntegrability | 1 | [SliceDerivatives/Smoothness](Smoothness.lean) → [SliceSquareIntegrability/Statement](../SliceSquareIntegrability/Statement.lean) |
 | TraceFormula | 1 | [SliceDerivatives/Clopen](Clopen.lean) → [LocalCancellation/AdelicAbsoluteValues](../../TraceFormula/LocalCancellation/AdelicAbsoluteValues.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

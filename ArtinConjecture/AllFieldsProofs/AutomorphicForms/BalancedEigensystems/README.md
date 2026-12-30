@@ -16,17 +16,51 @@ One exit from this directory is [WeightedDefs](WeightedDefs.lean), imported by [
 
 [BalancedEigensystems/WeightedDefs](WeightedDefs.lean) → [CuspForms/HeckeRoots](../../../AllFields/EveryField/PatchedComplexes/CuspForms/HeckeRoots.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WeightedDefs.lean](WeightedDefs.lean#L8) at line 8
+## Statement of `dpart_self`
 
-~~~lean
-def IsBalancedOfWeight {E : CharactersWithLocalConditions.Fld} [NumberField E] (w : ℝ) (N : ℕ) (c : AdelicSymplecticBasics.Pl E → ℕ → ℂ) : Prop :=
-~~~
+In this directory, [BalancedEigensystems.CoclosedProjection](CoclosedProjection.lean#L93) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L7) at line 7
+- $\lbrace k : \mathbb{N} \rbrace$
 
-~~~lean
-def Bal {E : CharactersWithLocalConditions.Fld} [NumberField E] (N : ℕ) (c : AdelicSymplecticBasics.Pl E → ℕ → ℂ) : Prop :=
-~~~
+- $\lbrace c : \mathsf{Frm} \thinspace G \thinspace \mathsf{Gf} \thinspace \iota \thinspace \delta \rbrace$
+
+- $( \mathsf{hd} : \mathsf{HasFormDegree} \thinspace k \thinspace c )$
+
+The conclusion is
+
+$$
+\mathsf{degreePart}_{2} \thinspace k \thinspace c = c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dpart_self
+    {k : ℕ}
+    {c : Frm G Gf ι δ}
+    (hd : HasFormDegree k c) :
+    degreePart₂ k c = c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InteriorClasses<br/>Statements"]
+    m1["CoclosedProjection"]
+    m2["BalancedEigensystem"]
+    m3["PrincipalLevel"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[BalancedEigensystems.InteriorClassesStatements](InteriorClassesStatements.lean) · [BalancedEigensystems.CoclosedProjection](CoclosedProjection.lean) · [Classicality.BalancedEigensystem](../../../AllFields/Lifts/Classicality/BalancedEigensystem.lean) · [PrincipalSeriesHomology.PrincipalLevel](../../../AllFields/EveryField/PatchedComplexes/CuspForms/PrincipalSeriesHomology/PrincipalLevel.lean)
 
 ## Files here
 
@@ -78,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 2 | [BalancedEigensystems/Defs](Defs.lean) → [BalancedRepresentations/Statement](../../GaloisRepresentations/BalancedRepresentations/Statement.lean) |
 | MatchingEigensystems | 1 | [BalancedEigensystems/Main](Main.lean) → [MatchingEigensystems/Defs](../../MatchingEigensystems/Defs.lean) |
 | PadicGroups | 1 | [BalancedEigensystems/WeightedDefs](WeightedDefs.lean) → [SchwartzFunctions/SchwartzModule](../../PadicGroups/SchwartzFunctions/SchwartzModule.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

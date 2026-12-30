@@ -16,17 +16,44 @@ One exit from this directory is [Torsion/WeierstrassTorsionCardinality](Torsion/
 
 [Torsion/WeierstrassTorsionCardinality](Torsion/WeierstrassTorsionCardinality.lean) → [Conclusions/EllipticCurves](../../../../Reciprocity/FontaineMazur/Conclusions/EllipticCurves.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Torsion/WeierstrassTorsionCardinality.lean](Torsion/WeierstrassTorsionCardinality.lean#L9) at line 9
+## Statement of `TateCurve.lineCoeff_eq_zero`
 
-~~~lean
-theorem WeierstrassCurve.card_torsion_of_isAlgClosed {F : Type*} {K : Type*} [Field F] [Field K] [Algebra F K] [IsAlgClosed K] [DecidableEq K] (W : WeierstrassCurve F) [W.IsElliptic] {n : ℕ} (hn : (n : …
-~~~
+In this subtree, [TateCurve.LineCoefficientsVanish](TateCurve/LineCoefficientsVanish.lean#L7) gives the following theorem. Section variables and instances remain in scope.
 
-From [TateCurve/WeierstrassGaloisPointsEquivSignTwist.lean](TateCurve/WeierstrassGaloisPointsEquivSignTwist.lean#L11) at line 11
+The conclusion is
 
-~~~lean
-theorem WeierstrassCurve.exists_addEquiv_point_tateCurve_signTwist_of_variableChange_galois_signBehavior
-~~~
+$$
+\forall N \thinspace k : \mathbb{N} , 1 \le k \to k \le N \to \mathsf{lineCoeff} \thinspace N \thinspace k = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem TateCurve.lineCoeff_eq_zero :
+    ∀ N k : ℕ, 1 ≤ k → k ≤ N → lineCoeff N k = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["TateCurve.Line<br/>CoefficientsVanish"]
+    m2["WeierstrassDefect<br/>Coefficients"]
+    m3["TateCurveEquation.<br/>LineCoefficientsVanish"]
+    m4["DefectCoefficientsVanish"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Proofs.OpenCommand](../../Proofs/OpenCommand.lean) · [TateCurve.LineCoefficientsVanish](TateCurve/LineCoefficientsVanish.lean) · [TateCurve.WeierstrassDefectCoefficients](../../Definitions/TateCurve/WeierstrassDefectCoefficients.lean) · [TateCurveEquation.LineCoefficientsVanish](../../Proofs/TateCurveEquation/LineCoefficientsVanish.lean) · [TateCurveEquation.DefectCoefficientsVanish](../../Proofs/TateCurveEquation/DefectCoefficientsVanish.lean)
 
 ## Subdirectories
 
@@ -63,5 +90,3 @@ theorem WeierstrassCurve.exists_addEquiv_point_tateCurve_signTwist_of_variableCh
 | Definitions | 12 | [TateCurveAddition/DifferenceIdentity](TateCurveAddition/DifferenceIdentity.lean) → [TateCurve/TorsionParametrization](../../Definitions/TateCurve/TorsionParametrization.lean) |
 | Reciprocity | 12 | [TateCurve/WeierstrassGaloisPointsEquivSignTwist](TateCurve/WeierstrassGaloisPointsEquivSignTwist.lean) → [Conclusions/EllipticCurves](../../../../Reciprocity/FontaineMazur/Conclusions/EllipticCurves.lean) |
 | Functoriality | 1 | [DivisionPolynomials/WeierstrassOddTorsionCriterion](DivisionPolynomials/WeierstrassOddTorsionCriterion.lean) → [TwistedModularCurve/DivisionPolynomialRoots](../../../../Functoriality/SmallRank/EllipticCurves/TwistedModularCurve/DivisionPolynomialRoots.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,49 @@ One exit from this directory is [ExactFormsDefs](ExactFormsDefs.lean), imported 
 
 [OddCharacteristic/ExactFormsDefs](ExactFormsDefs.lean) → [KummerTower/Ramification](../KummerTower/Ramification.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ExactFormsDefs.lean](ExactFormsDefs.lean#L46) at line 46
+## Statement of `hOut_of_leaves`
 
-~~~lean
-theorem mem_divisorRootPairs_iff (n : ℕ) (E D : HDiv k F) :
-~~~
+In a related module on the import path, [ThetaSetProper.Statements](../ThetaSetProper/Statements.lean#L87) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( h : \mathsf{HLeaves} )$
+
+The conclusion is
+
+$$
+\mathsf{ThetaSetProper}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hOut_of_leaves
+    (h : HLeaves) :
+    ThetaSetProper
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExactFormsDefs"]
+    m1["Statements"]
+    m2["FormsCartierOperator"]
+    m3["Ramification"]
+    m4["Statement"]
+    m5["LaurentExpansion"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m1 --> m5
+```
+
+[OddCharacteristic.ExactFormsDefs](ExactFormsDefs.lean) · [ThetaSetProper.Statements](../ThetaSetProper/Statements.lean) · [OrdinaryCover.FormsCartierOperator](../../Ordinarity/OrdinaryCover/FormsCartierOperator.lean) · [KummerTower.Ramification](../KummerTower/Ramification.lean) · [ExactForms.Statement](../ExactForms/Statement.lean) · [ExactForms.LaurentExpansion](../ExactForms/LaurentExpansion.lean)
 
 ## Files here
 
@@ -49,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DivisorModification | 1 | [OddCharacteristic/ExactFormsDefs](ExactFormsDefs.lean) → [DivisorModification/Statements](../DivisorModification/Statements.lean) |
 | ExactForms | 1 | [OddCharacteristic/ExactFormsDefs](ExactFormsDefs.lean) → [ExactForms/Statement](../ExactForms/Statement.lean) |
 | ExactFormsMovingPoints | 1 | [OddCharacteristic/ExactFormsDefs](ExactFormsDefs.lean) → [ExactFormsMovingPoints/JetStatement](../ExactFormsMovingPoints/JetStatement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

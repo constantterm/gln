@@ -16,17 +16,53 @@ One exit from this directory is [BasedRingDuality](BasedRingDuality.lean), impor
 
 [LaurentPolynomials/BasedRingDuality](BasedRingDuality.lean) → [SatoTate/Main](../../AutomorphicForms/SatoTate/Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BasedRingDuality.lean](BasedRingDuality.lean#L1513) at line 1513
+## Statement of `stepPos`
 
-~~~lean
-theorem cl : SchurBlockClassification := cl_of finZ differenceOperatorStatement_holds rootDvdOfSquareIntegrable_holds pol qId rootFactorsOfCofactor_holds fac blockVandermondeEqAlternant_holds alternantP…
-~~~
+In this directory, [LaurentPolynomials.BasedRingDuality](BasedRingDuality.lean#L1050) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MassAndWeights.lean](MassAndWeights.lean#L1031) at line 1031
+- $( \mathsf{hd} : \mathsf{Dom} \thinspace \mathsf{blk} \thinspace l )$
 
-~~~lean
-theorem chn : ChainQuotientBased := by
-~~~
+- $\lbrace \mathsf{i0} : \mathsf{Fin} \thinspace n \rbrace$
+
+- $( \mathsf{h0} : 0 \lt l \thinspace \mathsf{i0} )$
+
+The conclusion is
+
+$$
+\exists r , 0 \lt l \thinspace r \land \mathsf{Dom} \thinspace \mathsf{blk} \thinspace ( l - \mathsf{er} \thinspace r )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem stepPos
+    (hd : Dom blk l)
+    {i0 : Fin n}
+    (h0 : 0 < l i0) :
+    ∃ r, 0 < l r ∧ Dom blk (l - er r)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DeepSets"]
+    m1["BasedRingDuality"]
+    m2["DifferenceOperators"]
+    m3["LeadingTermUnits"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LaurentPolynomials.DeepSets](DeepSets.lean) · [LaurentPolynomials.BasedRingDuality](BasedRingDuality.lean) · [LaurentPolynomials.DifferenceOperators](DifferenceOperators.lean) · [LaurentPolynomials.LeadingTermUnits](LeadingTermUnits.lean) · [SatoTate.Main](../../AutomorphicForms/SatoTate/Main.lean)
 
 ## Files here
 
@@ -65,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Lattices | 4 | [LaurentPolynomials/LeadingTermUnits](LeadingTermUnits.lean) → [LatticeTheorem/LevelInduction](../../Lattices/LatticeTheorem/LevelInduction.lean) |
 | Assembly | 3 | [LaurentPolynomials/DeepSets](DeepSets.lean) → [SatoTate/OnePlace](../../Assembly/SatoTate/OnePlace.lean) |
 | AutomorphicForms | 1 | [LaurentPolynomials/BasedRingDuality](BasedRingDuality.lean) → [SatoTate/Main](../../AutomorphicForms/SatoTate/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

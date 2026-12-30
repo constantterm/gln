@@ -16,17 +16,46 @@ One exit from this directory is [RescaledMark](RescaledMark.lean), imported by [
 
 [CuspMatching/RescaledMark](RescaledMark.lean) → [Part24/Part03](../../LemmasTwo/Part24/Part03.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RescaledMark.lean](RescaledMark.lean#L114) at line 114
+## Statement of `orbifoldSectionLemma_of_orbifoldQuotientLemma2`
 
-~~~lean
-theorem rescaledMark_key {m : Fin n → Multiplicative ℤ_[p] →ₜ* D} {m₁ : Fin n → Multiplicative ℤ_[p] →ₜ* E} {a a' : Fin n → ℤ_[p]} (h : XdS m a) (h₁ : XdS m₁ a')
-~~~
+In this directory, [CuspMatching.Sections](Sections.lean#L52) gives the following theorem. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L9) at line 9
+Here $\mathbf{N1}$ denotes `OrbifoldQuotientLemma2`, $\mathbf{N2}$ denotes `OrbifoldSectionLemma`.
 
-~~~lean
-def CuspGroupElements {χ : B →* ℤ_[p]ˣ} (N : Mx χ g n P E) : Set E := {x | ∃ b q t, x = N.j (q * N.S.c b t * q⁻¹)}
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \to \mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem orbifoldSectionLemma_of_orbifoldQuotientLemma2 :
+    OrbifoldQuotientLemma2 → OrbifoldSectionLemma
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Sections"]
+    m2["MemLp"]
+    m3["Part03"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[CuspMatching.Statement](Statement.lean) · [CuspMatching.Sections](Sections.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [CuspMatching.Part03](Part03.lean) · [OrbifoldSurfaceGroups.Main](../Main.lean)
 
 ## Files here
 
@@ -70,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | IrreducibleLayers | 2 | [CuspMatching/RescaledMark](RescaledMark.lean) → [IrreducibleLayer/BaseWeights](../../IrreducibleLayers/IrreducibleLayer/BaseWeights.lean) |
 | LemmasTwo | 2 | [CuspMatching/RescaledMark](RescaledMark.lean) → [Part24/Part03](../../LemmasTwo/Part24/Part03.lean) |
 | AtEveryPrime | 1 | [CuspMatching/RescaledMark](RescaledMark.lean) → [CuspMatching/RescaledMark](../../../AtEveryPrime/ProPGrothendieckConjecture/OrbifoldSurfaceGroups/CuspMatching/RescaledMark.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

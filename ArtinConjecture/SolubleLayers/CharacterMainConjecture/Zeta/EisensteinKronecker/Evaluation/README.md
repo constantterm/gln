@@ -16,17 +16,47 @@ One exit from this directory is [Stalk](Stalk.lean), imported by [Zeta/Eisenstei
 
 [Evaluation/Stalk](Stalk.lean) → [EisensteinKronecker/Evaluation](../Evaluation.lean) → … 12 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Stalk.lean](Stalk.lean#L169) at line 169
+## Statement of `stalk_nil`
 
-~~~lean
-theorem Small.exists_charts (s : Small X N v) {S : ChartCandidate (n × X.Φ) → Prop} (h : ∀ᶠ U in chartsAvoidingLatticeFilter X n N, S U) : ∃ (U : Fin d → _) (f : Fin d → _),
-~~~
+In this directory, [Evaluation.Stalk](Stalk.lean#L98) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Connection.lean](Connection.lean#L66) at line 66
+- $( \mathsf{hF} : F \in \mathsf{stalk} \thinspace X \thinspace N \thinspace y \thinspace [ ] )$
 
-~~~lean
-theorem conn : ∃ c : ℕ, ∀ N (y : n → k) (w : n × X.Φ → ℂ) (x : ℂ), (∀ a, ‖X.ι (w a)‖ * p ^ c ≤ p ^ N) →
-~~~
+The conclusion is
+
+$$
+\exists G , \mathsf{AnalyticAt} \thinspace \mathbb{C} \thinspace G \thinspace 0 \land F = . \mathsf{ofFun} \thinspace G
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem stalk_nil
+    (hF : F ∈ stalk X N y []) :
+    ∃ G, AnalyticAt ℂ G 0 ∧ F = .ofFun G
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Connection"]
+    m1["Stalk"]
+    m2["MeromorphicGerms"]
+    m3["Logarithm"]
+    m4["Evaluation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Evaluation.Connection](Connection.lean) · [Evaluation.Stalk](Stalk.lean) · [Evaluation.MeromorphicGerms](MeromorphicGerms.lean) · [PadicPeriods.Logarithm](../../../../PadicPeriods/Logarithm.lean) · [EisensteinKronecker.Evaluation](../Evaluation.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Evaluation.lean | 1 | [Evaluation/Stalk](Stalk.lean) → [EisensteinKronecker/Evaluation](../Evaluation.lean) |
 | ZetaCocycles | 1 | [Evaluation/Connection](Connection.lean) → [Uniformisation/Eigenfunctions](../../../../ZetaCocycles/KroneckerCocycle/ResidueDiscCovers/Uniformisation/Eigenfunctions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

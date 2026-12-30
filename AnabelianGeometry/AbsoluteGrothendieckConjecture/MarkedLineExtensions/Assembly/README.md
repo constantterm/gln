@@ -16,17 +16,58 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [Assembly/Main](Main.lean) → [MarkedLineExtensions/LocalStep](../LocalStep.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L79) at line 79
+## Statement of `as_glob`
 
-~~~lean
-theorem as_glob (hT : MarkedExtensionProperties) (hE : MarkedClassesExistUnique) (hD : LinesAtDensityOne) (hL : ∀ (p : ℕ) [Fact p.Prime], CoverToLineLocal p) :
-~~~
+In this directory, [Assembly.Main](Main.lean#L79) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FormNaturality.lean](FormNaturality.lean#L8) at line 8
+- $( \mathsf{hT} : \mathbf{N1} )$
 
-~~~lean
-theorem as_nat {X : Ctx p} {A : Arith X} (T : Pre0 A) (κ : X.F ≃* X.F) (hκ : Continuous κ.symm)
-~~~
+- $( \mathsf{hE} : \mathbf{N2} )$
+
+- $( \mathsf{hD} : \mathbf{N3} )$
+
+- $( \mathsf{hL} : \forall ( p : \mathbb{N} ) \thinspace [ \mathsf{Fact} \thinspace p . \mathsf{Prime} ] , \mathbf{N4} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `MarkedExtensionProperties`, $\mathbf{N2}$ denotes `MarkedClassesExistUnique`, $\mathbf{N3}$ denotes `LinesAtDensityOne`, $\mathbf{N4}$ denotes `CoverToLineLocal`, $\mathbf{N5}$ denotes `CoverToLineGlobal`.
+
+The conclusion is
+
+$$
+\mathbf{N5}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem as_glob
+    (hT : MarkedExtensionProperties)
+    (hE : MarkedClassesExistUnique)
+    (hD : LinesAtDensityOne)
+    (hL : ∀ (p : ℕ) [Fact p.Prime], CoverToLineLocal p) :
+    CoverToLineGlobal
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CoverStatement"]
+    m1["Main"]
+    m2["LocalStep"]
+    m3["Defs"]
+    m4["Theorems"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[MarkedLineExtensions.CoverStatement](../CoverStatement.lean) · [Assembly.Main](Main.lean) · [MarkedLineExtensions.LocalStep](../LocalStep.lean) · [DensityOnePlaces.Defs](../../DensityOnePlaces/Defs.lean) · [DensityOnePlaces.Theorems](../../DensityOnePlaces/Theorems.lean)
 
 ## Files here
 
@@ -56,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | CoverTower | 2 | [Assembly/FormNaturality](FormNaturality.lean) → [CoverTower/EigenvectorForm](../CoverTower/EigenvectorForm.lean) |
 | LocalStep.lean | 1 | [Assembly/Main](Main.lean) → [MarkedLineExtensions/LocalStep](../LocalStep.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

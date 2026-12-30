@@ -16,17 +16,44 @@ One exit from this directory is [AlgebraicValues](AlgebraicValues.lean), importe
 
 [IdeleCharacters/AlgebraicValues](AlgebraicValues.lean) → [AlgebraicHeckeCharacters/Algebraicity](../../ClassFieldTheory/AlgebraicHeckeCharacters/Algebraicity.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AlgebraicValues.lean](AlgebraicValues.lean#L184) at line 184
+## Statement of `smoothPart_one`
 
-~~~lean
-theorem ArtinAllFieldsProofs.Z.KatzMeasureLocalInputs.headAlgValues_holds : ArtinAllFieldsProofs.Z.KatzMeasureLocalInputs.HeadAlgValues := by
-~~~
+In this directory, [IdeleCharacters.AlgebraicValues](AlgebraicValues.lean#L26) gives the following theorem. Section variables and instances remain in scope.
 
-From [LocalNorm.lean](LocalNorm.lean#L178) at line 178
+The conclusion is
 
-~~~lean
-theorem ArtinAllFieldsProofs.Z.KatzMeasureLocalInputs.headLocNorm_holds : ArtinAllFieldsProofs.Z.KatzMeasureLocalInputs.HeadLocNorm := by
-~~~
+$$
+\mathsf{sm} \thinspace \iota \thinspace \chi \thinspace k \thinspace 1 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem smoothPart_one :
+    sm ι χ k 1 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PrincipalPower"]
+    m1["AlgebraicValues"]
+    m2["Algebraicity"]
+    m3["SmoothPartOpenKernel"]
+    m4["SmoothPartProduct"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[IdeleCharacters.PrincipalPower](PrincipalPower.lean) · [IdeleCharacters.AlgebraicValues](AlgebraicValues.lean) · [AlgebraicHeckeCharacters.Algebraicity](../../ClassFieldTheory/AlgebraicHeckeCharacters/Algebraicity.lean) · [AlgebraicHeckeCharacters.SmoothPartOpenKernel](../../ClassFieldTheory/AlgebraicHeckeCharacters/SmoothPartOpenKernel.lean) · [GammaFactorProduct.SmoothPartProduct](../../LFunctions/GammaFactorProduct/SmoothPartProduct.lean)
 
 ## Files here
 
@@ -58,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunctions | 7 | [IdeleCharacters/LocalNorm](LocalNorm.lean) → [GammaFactorProduct/SmoothPartNorm](../../LFunctions/GammaFactorProduct/SmoothPartNorm.lean) |
 | ClassFieldTheory | 3 | [IdeleCharacters/AlgebraicValues](AlgebraicValues.lean) → [AlgebraicHeckeCharacters/Algebraicity](../../ClassFieldTheory/AlgebraicHeckeCharacters/Algebraicity.lean) |
 | AllFields | 1 | [IdeleCharacters/LocalNorm](LocalNorm.lean) → [RankOne/IdeleTransport](../../../AllFields/RankOne/IdeleTransport.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

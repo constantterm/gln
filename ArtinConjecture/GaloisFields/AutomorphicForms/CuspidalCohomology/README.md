@@ -16,17 +16,50 @@ One exit from this directory is [Inflation](Inflation.lean), imported by [Linear
 
 [CuspidalCohomology/Inflation](Inflation.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Inflation.lean](Inflation.lean#L12) at line 12
+## Statement of `a'_op`
 
-~~~lean
-theorem ArtinGalois.HarmonicCochainModel.inflationComparison_holds : ArtinGalois.HarmonicCochainModel.C4z := by
-~~~
+In this directory, [CuspidalCohomology.InflationPair](InflationPair.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Model.lean](Model.lean#L21) at line 21
+- $( h : M . l . \mathsf{ex} = 0 )$
 
-~~~lean
-theorem modelExistsIntegralLevel_of_wtZero2 (hWZ : WtZero2) : ModelExistsIntegralLevel := by
-~~~
+- $( t : M . T )$
+
+The conclusion is
+
+$$
+M . a^{\prime} . \mathsf{op} \thinspace t = \mathsf{phi} \thinspace ( \mathsf{ee} \thinspace M ) \thinspace ( M . a . \mathsf{op} \thinspace t )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem a'_op
+    (h : M.l.ex = 0)
+    (t : M.T) :
+    M.a'.op t = phi (ee M) (M.a.op t)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InflationEigenspaces"]
+    m1["InflationPair"]
+    m2["Main"]
+    m3["ZeroExponent"]
+    m4["Inflation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CuspidalCohomology.InflationEigenspaces](InflationEigenspaces.lean) · [CuspidalCohomology.InflationPair](InflationPair.lean) · [ParabolicCohomology.Main](../ParabolicCohomology/Main.lean) · [CohomologyModel.ZeroExponent](../../Statements/CohomologyModel/ZeroExponent.lean) · [CuspidalCohomology.Inflation](Inflation.lean)
 
 ## Files here
 
@@ -68,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HarmonicForms | 3 | [CuspidalCohomology/Model](Model.lean) → [HarmonicForms/ModelMaximalCompactLevel](../HarmonicForms/ModelMaximalCompactLevel.lean) |
 | FormTransport | 1 | [CuspidalCohomology/Model](Model.lean) → [FormTransport/HeckeOperatorForms](../FormTransport/HeckeOperatorForms.lean) |
 | RealGroups | 1 | [CuspidalCohomology/Model](Model.lean) → [CohomologicalWeights/CohomologicalForm](../../RealGroups/CohomologicalWeights/CohomologicalForm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

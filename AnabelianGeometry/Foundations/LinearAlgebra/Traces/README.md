@@ -16,17 +16,52 @@ One exit from this directory is [PowerSumsOfRoots](PowerSumsOfRoots.lean), impor
 
 [Traces/PowerSumsOfRoots](PowerSumsOfRoots.lean) → [Weights/Part04](../../GaloisRepresentations/Weights/Part04.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PowerSumsOfRoots.lean](PowerSumsOfRoots.lean#L19) at line 19
+## Statement of `memSet`
 
-~~~lean
-theorem sum_getD {R : Type} [CommRing R] (j : ℕ) (hj : 1 ≤ j) :
-~~~
+In this directory, [Traces.CharpolyRootsAnnihilate](CharpolyRootsAnnihilate.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CharpolyRootsAnnihilate.lean](CharpolyRootsAnnihilate.lean#L104) at line 104
+- $( f : \mathsf{End} \thinspace K \thinspace V )$
 
-~~~lean
-theorem aeval_pow_eq_zero {e : ℕ} (C : Matrix (Fin e) (Fin e) K) (F : K[X]) (hF : F ≠ 0)
-~~~
+- $( \mu : K )$
+
+Here $\mathbf{N1}$ denotes `maxGenEigenspace`.
+
+The conclusion is
+
+$$
+f . \mathbf{N1} \thinspace \mu \ne \bot \leftrightarrow \mu \in f . \mathsf{charpoly} . \mathsf{roots}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem memSet
+    (f : End K V)
+    (μ : K) :
+    f.maxGenEigenspace μ ≠ ⊥ ↔ μ ∈ f.charpoly.roots
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CharpolyRootsAnnihilate"]
+    m1["DirectSum"]
+    m2["Twists"]
+    m3["CompositionFactors"]
+    m4["FrobeniusPoints"]
+    m0 --> m1
+    m0 --> m2
+    m1 --> m3
+    m2 --> m4
+```
+
+[Traces.CharpolyRootsAnnihilate](CharpolyRootsAnnihilate.lean) · [WeightGap.DirectSum](../../EtaleCohomology/WeightGap/DirectSum.lean) · [TraceDivisibility.Twists](../../RepresentationTheory/TraceDivisibility/Twists.lean) · [WeightGap.CompositionFactors](../../EtaleCohomology/WeightGap/CompositionFactors.lean) · [SlopeDecomposition.FrobeniusPoints](../../GaloisRepresentations/SlopeDecomposition/FrobeniusPoints.lean)
 
 ## Files here
 
@@ -56,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 2 | [Traces/PowerSumsOfRoots](PowerSumsOfRoots.lean) → [Weights/Part04](../../GaloisRepresentations/Weights/Part04.lean) |
 | EtaleCohomology | 1 | [Traces/CharpolyRootsAnnihilate](CharpolyRootsAnnihilate.lean) → [WeightGap/DirectSum](../../EtaleCohomology/WeightGap/DirectSum.lean) |
 | LFunctions | 1 | [Traces/PowerSumsOfRoots](PowerSumsOfRoots.lean) → [GroupRingDeterminant/LogarithmicDerivative](../../LFunctions/GroupRingDeterminant/LogarithmicDerivative.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

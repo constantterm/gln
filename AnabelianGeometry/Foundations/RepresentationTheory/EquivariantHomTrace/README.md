@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [TraceFormula/Cur
 
 [EquivariantHomTrace/Main](Main.lean) → [CurveTraceFormula/FiniteLevelAlgebra](../../TraceFormula/CurveTraceFormula/FiniteLevelAlgebra.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L15) at line 15
+## Statement of `grp_iff`
 
-~~~lean
-theorem conjugationTraceFormula_holds : PadicSections.G.ConjugationTraceFormula.Stmt := by
-~~~
+In this directory, [EquivariantHomTrace.CentralizerCount](CentralizerCount.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L11) at line 11
+- $\lbrace G : \mathsf{Type} \rbrace$
 
-~~~lean
-def homSub (Γ : Subgroup G) (ρP : Representation A G P) (ρM : Representation k G M) :
-~~~
+- $[ \mathsf{Group} \thinspace G ]$
+
+- $( \psi \thinspace x \thinspace d \thinspace \mathsf{d1} : G )$
+
+- $( \mathsf{hx} : x = \mathsf{d1}^{-1} \cdot \psi \cdot \mathsf{d1} )$
+
+The conclusion is
+
+$$
+d^{-1} \cdot \psi \cdot d = x \leftrightarrow d \cdot \mathsf{d1}^{-1} \cdot \psi = \psi \cdot ( d \cdot \mathsf{d1}^{-1} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem grp_iff
+    {G : Type}
+    [Group G]
+    (ψ x d d1 : G)
+    (hx : x = d1⁻¹ * ψ * d1) :
+    d⁻¹ * ψ * d = x ↔ d * d1⁻¹ * ψ = ψ * (d * d1⁻¹)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FreeModuleTrace"]
+    m1["CentralizerCount"]
+    m2["Main"]
+    m3["FiniteLevelAlgebra"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[EquivariantHomTrace.FreeModuleTrace](FreeModuleTrace.lean) · [EquivariantHomTrace.CentralizerCount](CentralizerCount.lean) · [EquivariantHomTrace.Main](Main.lean) · [CurveTraceFormula.FiniteLevelAlgebra](../../TraceFormula/CurveTraceFormula/FiniteLevelAlgebra.lean)
 
 ## Files here
 
@@ -47,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TraceFormula | 3 | [EquivariantHomTrace/Main](Main.lean) → [CurveTraceFormula/FiniteLevelAlgebra](../../TraceFormula/CurveTraceFormula/FiniteLevelAlgebra.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

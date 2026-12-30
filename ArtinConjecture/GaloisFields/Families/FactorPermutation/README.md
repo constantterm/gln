@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Families/FiniteM
 
 [FactorPermutation/Main](Main.lean) → [FiniteModel/LeviOperators](../FiniteModel/LeviOperators.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `tprod_cv0`
 
-~~~lean
-theorem ArtinGalois.Fam.permUniqEx_holds : ArtinGalois.Fam.PermUniqEx := by
-~~~
+In this directory, [FactorPermutation.FactorPreimage](FactorPreimage.lean#L24) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LatticeStability.lean](LatticeStability.lean#L56) at line 56
+- $( \mathsf{W0} : \mathbf{N1} \thinspace D )$
 
-~~~lean
-lemma PP_mem_descendedBasicLattice (c : Coef B) (W0 : BasicWeightData D) (γ : AbsGaloisRat) (hγ : GalK D γ) :
-~~~
+Here $\mathbf{N1}$ denotes `BasicWeightData`, $\mathbf{N2}$ denotes `PiTensorProduct`.
+
+The conclusion is
+
+$$
+\mathbf{N2} . \mathsf{tprod} \thinspace ( \mathsf{Ql} \thinspace B . p ) \thinspace ( \mathsf{cv} \thinspace \mathsf{W0} \thinspace 0 ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma tprod_cv0
+    (W0 : BasicWeightData D) :
+    PiTensorProduct.tprod (Ql B.p) (cv W0 0) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Uniqueness"]
+    m1["FactorPreimage"]
+    m2["LatticeStability"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[FactorPermutation.Uniqueness](Uniqueness.lean) · [FactorPermutation.FactorPreimage](FactorPreimage.lean) · [FactorPermutation.LatticeStability](LatticeStability.lean) · [FactorPermutation.Main](Main.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisEquivariantComparison | 1 | [FactorPermutation/LatticeStability](LatticeStability.lean) → [GaloisEquivariantComparison/ActionOnCoefficients](../GaloisEquivariantComparison/ActionOnCoefficients.lean) |
 | HeckeOperators | 1 | [FactorPermutation/Main](Main.lean) → [HeckeOperators/Uniqueness](../HeckeOperators/Uniqueness.lean) |
 | ModelReduction | 1 | [FactorPermutation/Main](Main.lean) → [ModelReduction/LeviOperators](../ModelReduction/LeviOperators.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

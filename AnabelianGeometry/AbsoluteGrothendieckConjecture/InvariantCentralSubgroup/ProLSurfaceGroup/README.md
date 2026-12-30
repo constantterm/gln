@@ -16,17 +16,51 @@ One exit from this directory is [Presentation](Presentation.lean), imported by [
 
 [ProLSurfaceGroup/Presentation](Presentation.lean) → [InvariantCentralSubgroup/Reductions](../Reductions.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Presentation.lean](Presentation.lean#L109) at line 109
+## Statement of `commute_of_mem_cyc_of_commute`
 
-~~~lean
-theorem surfaceGroupHnnPresentation_holds : SurfaceGroupHnnPresentation l := by
-~~~
+In this directory, [ProLSurfaceGroup.ProcyclicIntersection](ProcyclicIntersection.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CommutatorNotProcyclic.lean](CommutatorNotProcyclic.lean#L62) at line 62
+- $\lbrace x \thinspace y \thinspace b : G \rbrace$
 
-~~~lean
-theorem existsCompleteCurveInstance_holds₇ : ExistsCompleteCurveInstance l := by
-~~~
+- $( \mathsf{hxy} : x \cdot y = y \cdot x )$
+
+- $( \mathsf{hb} : b \in \mathsf{Cyc} \thinspace x )$
+
+The conclusion is
+
+$$
+b \cdot y = y \cdot b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem commute_of_mem_cyc_of_commute
+    {x y b : G}
+    (hxy : x * y = y * x)
+    (hb : b ∈ Cyc x) :
+    b * y = y * b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MaximalExistence"]
+    m1["ProcyclicIntersection"]
+    m2["IntermediateStatements"]
+    m3["Reductions"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ProcyclicSubgroups.MaximalExistence](../../ClosedSurfaceWeights/OrthogonalProcyclicFiniteness/ProcyclicSubgroups/MaximalExistence.lean) · [ProLSurfaceGroup.ProcyclicIntersection](ProcyclicIntersection.lean) · [InvariantCentralSubgroup.IntermediateStatements](../IntermediateStatements.lean) · [InvariantCentralSubgroup.Reductions](../Reductions.lean)
 
 ## Files here
 
@@ -55,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Reductions.lean | 4 | [ProLSurfaceGroup/CommutatorNotProcyclic](CommutatorNotProcyclic.lean) → [InvariantCentralSubgroup/Reductions](../Reductions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

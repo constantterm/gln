@@ -16,17 +16,52 @@ One exit from this directory is [Positivity](Positivity.lean), imported by [Shtu
 
 [VarietyProperties/Positivity](Positivity.lean) → [Measure/JointPlaces](../../FormsAsCovers/ShtukaGraph/Measure/JointPlaces.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Positivity.lean](Positivity.lean#L81) at line 81
+## Statement of `Dwells.exists_linear`
 
-~~~lean
-theorem exists_tendsto (p : IsPolytope P) {D E} (a : Approximates s D E) (pos : 0 ≤ E) :
-~~~
+In this directory, [VarietyProperties.Lattices](Lattices.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Lattices.lean](Lattices.lean#L135) at line 135
+- $( d : c . \mathsf{Dwells} \thinspace g )$
 
-~~~lean
-theorem _root_.Grand.Setting.lattices_count : ∀ᶠ s in atTop, ∀ g ∈ linearGL n, ∀ D E, Export.Approximates s D E → 0 ≤ E →
-~~~
+- $( f : c . \mathsf{IsFixed} )$
+
+The conclusion is
+
+$$
+\exists h \in \mathsf{linearGL} \thinspace n , c . \mathsf{Dwells} \thinspace h
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Dwells.exists_linear
+    (d : c.Dwells g)
+    (f : c.IsFixed) :
+    ∃ h ∈ linearGL n, c.Dwells h
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Positivity"]
+    m1["Lattices"]
+    m2["FarPlaceLattice"]
+    m3["ModeratePlaces.Main"]
+    m4["Volume.Main"]
+    m5["NumberFieldShtukas"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[VarietyProperties.Positivity](Positivity.lean) · [VarietyProperties.Lattices](Lattices.lean) · [VarietyProperties.FarPlaceLattice](FarPlaceLattice.lean) · [ModeratePlaces.Main](../ModeratePlaces/Main.lean) · [Volume.Main](../../FormsAsCovers/ShtukaSquare/Volume/Main.lean) · [ModeratePlaces.NumberFieldShtukas](../ModeratePlaces/NumberFieldShtukas.lean)
 
 ## Files here
 
@@ -61,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FormsAsCovers | 11 | [VarietyProperties/Lattices](Lattices.lean) → [Volume/Main](../../FormsAsCovers/ShtukaSquare/Volume/Main.lean) |
 | ModeratePlaces | 4 | [VarietyProperties/Lattices](Lattices.lean) → [ModeratePlaces/NumberFieldShtukas](../ModeratePlaces/NumberFieldShtukas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

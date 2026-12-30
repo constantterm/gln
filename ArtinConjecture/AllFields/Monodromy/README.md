@@ -16,17 +16,49 @@ One exit from this directory is [Lemmas](Lemmas.lean), imported by [AllFields/Ev
 
 [Monodromy/Lemmas](Lemmas.lean) → [EveryField/BaseField](../EveryField/BaseField.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Lemmas.lean](Lemmas.lean#L357) at line 357
+## Statement of `character_eq_one_iff_sub_one_mem`
 
-~~~lean
-theorem map_art_mapH_eq_art (h : S ≤ T) (a : S.H) : Cl.map le_rfl h (T.art (S.mapH T le_rfl a)) = S.art a := by
-~~~
+In this directory, [Monodromy.InitialPointLemmas](InitialPointLemmas.lean#L117) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CharacterPoints.lean](CharacterPoints.lean#L24) at line 24
+- $\lbrace a : \Gamma \rbrace$
 
-~~~lean
-theorem nonempty_padicIntHom [Fact p.Prime] [h : PComplete p O] : Nonempty (ℤ_[p] →+* O) := by
-~~~
+The conclusion is
+
+$$
+\mathsf{ch} \thinspace I \thinspace a = 1 \leftrightarrow \mathsf{of} \thinspace O \thinspace a - 1 \in I
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem character_eq_one_iff_sub_one_mem
+    {a : Γ} :
+    ch I a = 1 ↔ of O a - 1 ∈ I
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["InitialPointLemmas"]
+    m2["Monodromy.InitialPoint"]
+    m3["PointsAndMoments"]
+    m4["Conjugation"]
+    m5["ClearPoints.InitialPoint"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Monodromy.Lemmas](Lemmas.lean) · [Monodromy.InitialPointLemmas](InitialPointLemmas.lean) · [Monodromy.InitialPoint](InitialPoint.lean) · [Monodromy.PointsAndMoments](PointsAndMoments.lean) · [Monodromy.Conjugation](Conjugation.lean) · [ClearPoints.InitialPoint](../EveryField/RankInduction/Purity/ClearPoints/InitialPoint.lean)
 
 ## Files here
 
@@ -69,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EisensteinDivisor | 32 | [Monodromy/InitialPointLemmas](InitialPointLemmas.lean) → [Filling/LinkContinuity](../EisensteinDivisor/Ladder/Filling/LinkContinuity.lean) |
 | PatchedComplexes | 24 | [Monodromy/AmpleLevels](AmpleLevels.lean) → [Patching/Hypotheses](../PatchedComplexes/Patching/Hypotheses.lean) |
 | BaseChange | 17 | [Monodromy/CharacterPoints](CharacterPoints.lean) → [IntersectionLength/Rank](../BaseChange/IntersectionLength/Rank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

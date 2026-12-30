@@ -16,17 +16,47 @@ One exit from this directory is [Closure/ClosedFields](Closure/ClosedFields.lean
 
 [Closure/ClosedFields](Closure/ClosedFields.lean) → [Pascal/Germs](../../Varieties/Pascal/Germs.lean) → … 6 modules … → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [Closure/ClosedFields.lean](Closure/ClosedFields.lean#L66) at line 66
+## Statement of `step_subset`
 
-~~~lean
-theorem exists_emb_of_point (x : Maass.PPoint N Ω') (σ : PartialFieldEmb E Ω') (h : ∀ ⦃ι : Type⦄ [Finite ι] ⦃X : Ω.Sub ι⦄, E X → x X = σ X) :
-~~~
+In this subtree, [Sampling.GenericPositions](Sampling/GenericPositions.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GeometricHypotheses.lean](GeometricHypotheses.lean#L9) at line 9
+- $( j : \mathsf{Fin} \thinspace M )$
 
-~~~lean
-structure Tight (b : RayPrime → ℝ) : Prop where
-~~~
+The conclusion is
+
+$$
+t \le t + j / M \land t + j / M + ( M : \mathbb{R} )^{-1} \le t + 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem step_subset
+    (j : Fin M) :
+    t ≤ t + j / M ∧ t + j / M + (M : ℝ)⁻¹ ≤ t + 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PositionBoxes"]
+    m1["GenericPositions"]
+    m2["Basic"]
+    m3["TraceMeanSquare"]
+    m4["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Arithmetic.PositionBoxes](PositionBoxes.lean) · [Sampling.GenericPositions](Sampling/GenericPositions.lean) · [Sampling.Basic](Sampling/Basic.lean) · [Sampling.TraceMeanSquare](Sampling/TraceMeanSquare.lean) · [SignComparison.Defs](../SignComparison/Defs.lean)
 
 ## Subdirectories
 
@@ -71,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Lift | 4 | [Assembly/ReducedMeans](Assembly/ReducedMeans.lean) → [Series/GluedTranslates](../Lift/NearModule/Series/GluedTranslates.lean) |
 | FormsAsCovers | 3 | [Closure/ClosedFields](Closure/ClosedFields.lean) → [AlgebraicClosure/Descent](../../FormsAsCovers/MainTheorem/PiecesTheorem/AlgebraicClosure/Descent.lean) |
 | Congruence | 2 | [Assembly/Points](Assembly/Points.lean) → [FibreToQuadrics/AlongPath](../Congruence/FibreToQuadrics/AlongPath.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

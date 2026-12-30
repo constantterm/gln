@@ -16,17 +16,42 @@ One exit from this directory is [FreeGroup](FreeGroup.lean), imported by [GammaS
 
 [FibrantReplacement/FreeGroup](FreeGroup.lean) → [Equivariant/Trace](../Equivariant/Trace.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FreeGroup.lean](FreeGroup.lean#L174) at line 174
+## Statement of `eqv_iff`
 
-~~~lean
-theorem FibrantReplacement.exists_fibrant' : ∃ (Q : GSp ⥤ SimplicialGammaGroup) (η : 𝟭 GSp ⟶ Q ⋙ ofGrp), ∀ X, Special (ofGrp.obj (Q.obj X)) ∧ IsEqv ℤ (η.app X) := by
-~~~
+In this directory, [FibrantReplacement.AdjoiningGenerators](AdjoiningGenerators.lean#L231) gives the following lemma. Section variables and instances remain in scope.
 
-From [SpecialGroups.lean](SpecialGroups.lean#L32) at line 32
+The conclusion is
 
-~~~lean
-theorem exists_loop : ∃ (Q Ω : GSp ⥤ GSp) (q : 𝟭 GSp ⟶ Q) (ε : Ω ⋙ susp 1 ⟶ Q) (η : 𝟭 GSp ⟶ susp 1 ⋙ Ω),
-~~~
+$$
+\mathsf{IsEqv} \thinspace R \thinspace f \leftrightarrow \forall i , \mathsf{IsIso} \thinspace ( ( H \thinspace R \thinspace i ) . \mathsf{map} \thinspace f )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma eqv_iff :
+    IsEqv R f ↔ ∀ i, IsIso ((H R i).map f)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Operations"]
+    m1["AdjoiningGenerators"]
+    m2["CechNerve"]
+    m3["ReducedGroups"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Foundations.Operations](../Foundations/Operations.lean) · [FibrantReplacement.AdjoiningGenerators](AdjoiningGenerators.lean) · [FibrantReplacement.CechNerve](CechNerve.lean) · [FibrantReplacement.ReducedGroups](ReducedGroups.lean)
 
 ## Files here
 
@@ -62,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HomotopyCategory | 1 | [FibrantReplacement/SpecialGroups](SpecialGroups.lean) → [HomotopyCategory/Suspension](../HomotopyCategory/Suspension.lean) |
 | LadderLimits | 1 | [FibrantReplacement/SpecialGroups](SpecialGroups.lean) → [LadderLimits/HomotopyUltraproduct](../LadderLimits/HomotopyUltraproduct.lean) |
 | MooreTheory | 1 | [FibrantReplacement/FreeGroup](FreeGroup.lean) → [MooreTheory/SuspensionCounit](../MooreTheory/SuspensionCounit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

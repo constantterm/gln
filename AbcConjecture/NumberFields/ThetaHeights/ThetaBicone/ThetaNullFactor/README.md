@@ -16,17 +16,52 @@ One exit from this directory is [ThetaSquare](ThetaSquare.lean), imported by [Fa
 
 [ThetaNullFactor/ThetaSquare](ThetaSquare.lean) → [Presentations/Main](../../FaltingsThetaComparison/Presentations/Main.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ThetaSquare.lean](ThetaSquare.lean#L89) at line 89
+## Statement of `mem_siegelDomain_of_siegel`
 
-~~~lean
-theorem thetaNullFactorSquareOf_holds : ThetaNullFactorSquareOf := by
-~~~
+In this directory, [ThetaNullFactor.SquareConstant](SquareConstant.lean#L173) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SquareConstant.lean](SquareConstant.lean#L215) at line 215
+- $\lbrace \tau : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace g ) \thinspace ( \mathsf{Fin} \thinspace g ) \thinspace \mathbb{C} \rbrace$
 
-~~~lean
-theorem thetaNullFactorConstant_holds : ThetaNullFactorConstant := by
-~~~
+- $( h \tau : \mathsf{Siegel} \thinspace \tau )$
+
+The conclusion is
+
+$$
+\tau \in \mathsf{siegelDomain} \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mem_siegelDomain_of_siegel
+    {τ : Matrix (Fin g) (Fin g) ℂ}
+    (hτ : Siegel τ) :
+    τ ∈ siegelDomain g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ThetaSquare"]
+    m1["SquareConstant"]
+    m2["Statements.Main"]
+    m3["NoCommonZero"]
+    m4["LevelFourValue"]
+    m5["Presentations.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ThetaNullFactor.ThetaSquare](ThetaSquare.lean) · [ThetaNullFactor.SquareConstant](SquareConstant.lean) · [Statements.Main](../../SiegelRelations/Statements/Main.lean) · [ThetaSeries.NoCommonZero](../../SiegelRelations/ThetaSeries/NoCommonZero.lean) · [ThetaNullFactor.LevelFourValue](LevelFourValue.lean) · [Presentations.Main](../../FaltingsThetaComparison/Presentations/Main.lean)
 
 ## Files here
 
@@ -62,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FaltingsThetaComparison | 3 | [ThetaNullFactor/LevelFourValue](LevelFourValue.lean) → [Presentations/Main](../../FaltingsThetaComparison/Presentations/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,48 @@ One exit from this directory is [Defs](Defs.lean), imported by [NumberTheory/Hec
 
 [Proof/Defs](Defs.lean) → [HeckeCharacters/InfinityChar](../InfinityChar.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L13) at line 13
+## Statement of `phase_add`
 
-~~~lean
-noncomputable def phase (τ : InfinityType K) (x : K) : ℝ :=
-~~~
+In a related module on the import path, [HeckeCharacters.InfinityChar](../InfinityChar.lean#L91) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \sigma \thinspace \tau : \mathsf{InfinityType} \thinspace K )$
+
+- $( x : K )$
+
+The conclusion is
+
+$$
+\mathsf{phase} \thinspace ( \sigma + \tau ) \thinspace x = \mathsf{phase} \thinspace \sigma \thinspace x + \mathsf{phase} \thinspace \tau \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem phase_add
+    (σ τ : InfinityType K)
+    (x : K) :
+    phase (σ + τ) x = phase σ x + phase τ x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Proof.Defs"]
+    m1["InfinityChar"]
+    m2["HeckeCharacters.Defs"]
+    m3["Generators"]
+    m0 --> m1
+    m2 --> m0
+    m1 --> m3
+```
+
+[Proof.Defs](Defs.lean) · [HeckeCharacters.InfinityChar](../InfinityChar.lean) · [HeckeCharacters.Defs](../Defs.lean) · [HeckeCharacters.Generators](../Generators.lean)
 
 ## Files here
 
@@ -45,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | InfinityChar.lean | 1 | [Proof/Defs](Defs.lean) → [HeckeCharacters/InfinityChar](../InfinityChar.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

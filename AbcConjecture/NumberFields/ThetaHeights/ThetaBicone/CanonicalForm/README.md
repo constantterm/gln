@@ -16,17 +16,58 @@ One exit from this directory is [BracketIntegral](BracketIntegral.lean), importe
 
 [CanonicalForm/BracketIntegral](BracketIntegral.lean) → [Presentations/Main](../../FaltingsThetaComparison/Presentations/Main.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BracketIntegral.lean](BracketIntegral.lean#L72) at line 72
+## Statement of `exists_thetaConstant_ne_zero`
 
-~~~lean
-theorem bracketIntegralAtOf_holds : BracketIntegralAtOf := by
-~~~
+In this directory, [CanonicalForm.NormalizedForm](NormalizedForm.lean#L123) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CyclotomicIdentity.lean](CyclotomicIdentity.lean#L8) at line 8
+- $\lbrace T : \mathsf{Finset} \thinspace ( \mathsf{Characteristic} \thinspace g \thinspace M ) \rbrace$
 
-~~~lean
-theorem canonicalIdentityExistsOf_holds : CanonicalIdentityExistsOf := by
-~~~
+- $( \tau : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace g ) \thinspace ( \mathsf{Fin} \thinspace g ) \thinspace \mathbb{C} )$
+
+- $( \mathsf{hT} : \mathbf{N1} \thinspace M \thinspace T )$
+
+- $( h : \mathsf{eval} \thinspace ( \mathsf{thetaVector} \thinspace M \thinspace \tau ) \thinspace ( \mathsf{chiProduct} \thinspace T ) \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `IsQuarterTransversal`.
+
+The conclusion is
+
+$$
+\exists c , \mathsf{thetaConstant} \thinspace M \thinspace \tau \thinspace c \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_thetaConstant_ne_zero
+    {T : Finset (Characteristic g M)}
+    (τ : Matrix (Fin g) (Fin g) ℂ)
+    (hT : IsQuarterTransversal M T)
+    (h : eval (thetaVector M τ) (chiProduct T) ≠ 0) :
+    ∃ c, thetaConstant M τ c ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Presentations.<br/>NormalizedForm"]
+    m1["CanonicalForm.<br/>NormalizedForm"]
+    m2["Main"]
+    m3["ThetaPresentations"]
+    m4["RatiosTranscendenceBasis"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Presentations.NormalizedForm](../../FaltingsThetaComparison/Presentations/NormalizedForm.lean) · [CanonicalForm.NormalizedForm](NormalizedForm.lean) · [Presentations.Main](../../FaltingsThetaComparison/Presentations/Main.lean) · [Torus.ThetaPresentations](../../Torus/ThetaPresentations.lean) · [Presentations.RatiosTranscendenceBasis](../../FaltingsThetaComparison/Presentations/RatiosTranscendenceBasis.lean)
 
 ## Files here
 
@@ -60,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FaltingsThetaComparison | 10 | [CanonicalForm/BracketIntegral](BracketIntegral.lean) → [Presentations/Main](../../FaltingsThetaComparison/Presentations/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

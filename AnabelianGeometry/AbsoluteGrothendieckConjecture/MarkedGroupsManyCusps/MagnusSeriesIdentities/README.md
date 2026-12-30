@@ -16,17 +16,51 @@ One exit from this directory is [FreeBasis/Part01](FreeBasis/Part01.lean), impor
 
 [FreeBasis/Part01](FreeBasis/Part01.lean) → [MagnusBasis/Main](../../HomologyCharacter/MagnusBasis/Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FreeBasis/Part01.lean](FreeBasis/Part01.lean#L8) at line 8
+## Statement of `magnus_one_eq_wordSeriesOne₂`
 
-~~~lean
-theorem magnusIdentityOne_freeBasis_holds (p : ℕ) [Fact p.Prime] : ExistsMagnusSeriesAnyBasis p := by
-~~~
+In this directory, [MagnusSeriesIdentities.ActionCoefficients](ActionCoefficients.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ActionDerivative.lean](ActionDerivative.lean#L88) at line 88
+$$
+( \mathsf{hM} : \mathsf{IsMagnusSeries}_{2} \thinspace p \thinspace b \thinspace \mu )
+$$
 
-~~~lean
-theorem derivTensorSumAnyBasis_holds : DerivTensorSumAnyBasis p := by
-~~~
+The conclusion is
+
+$$
+\mu \thinspace 1 = \mathsf{wordSeriesOne}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem magnus_one_eq_wordSeriesOne₂
+    (hM : IsMagnusSeries₂ p b μ) :
+    μ 1 = wordSeriesOne
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FreeBasisStatements"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.Marked<br/>GroupsManyCusps.MagnusSeriesIdentities.ActionCoefficients"]
+    m2["ActionOnCoordinates"]
+    m3["AtEveryPrime.AbsoluteGrothendieckConjecture.MarkedGroups<br/>ManyCusps.MagnusSeriesIdentities.ActionCoefficients"]
+    m4["LengthTwoTensors"]
+    m5["Conclusion"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Assembly.FreeBasisStatements](../Assembly/FreeBasisStatements.lean) · [MagnusSeriesIdentities.ActionCoefficients](ActionCoefficients.lean) · [MagnusExpansion.ActionOnCoordinates](../../DepthTwo/MagnusExpansion/ActionOnCoordinates.lean) · [MagnusSeriesIdentities.ActionCoefficients](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/MarkedGroupsManyCusps/MagnusSeriesIdentities/ActionCoefficients.lean) · [Assembly.LengthTwoTensors](../../CuspSections/Assembly/LengthTwoTensors.lean) · [Assembly.Conclusion](../Assembly/Conclusion.lean)
 
 ## Subdirectories
 
@@ -67,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CuspSections | 5 | [FreeBasis/Part01](FreeBasis/Part01.lean) → [Assembly/LinearPartMap](../../CuspSections/Assembly/LinearPartMap.lean) |
 | InnerNilpotentPart | 4 | [FreeBasis/Part01](FreeBasis/Part01.lean) → [SurfaceGroups/FreeGroup](../../InnerNilpotentPart/SurfaceGroups/FreeGroup.lean) |
 | SenOperatorOnFunctions | 3 | [FreeBasis/Part01](FreeBasis/Part01.lean) → [Assembly/Setting](../../SenOperatorOnFunctions/Assembly/Setting.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

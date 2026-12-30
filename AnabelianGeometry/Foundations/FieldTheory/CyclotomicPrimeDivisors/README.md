@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/PlacesA
 
 [CyclotomicPrimeDivisors/Main](Main.lean) → [PlacesAndCharacters/Part01](../../Assembly/PlacesAndCharacters/Part01.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `two_le_towerPow`
 
-~~~lean
-theorem infinitelyManyPrimesDvdCardSubOne_holds : InfinitelyManyPrimesDvdCardSubOne := by
-~~~
+In this directory, [CyclotomicPrimeDivisors.CommonDivisors](CommonDivisors.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RootsFieldCard.lean](RootsFieldCard.lean#L27) at line 27
+- $( q \thinspace l \thinspace k : \mathbb{N} )$
 
-~~~lean
-theorem card_rootsField_eq_ringChar_pow (F : Type) [Field F] (l b : ℕ) (hfin : Finite (rootsField F l b)) :
-~~~
+- $( \mathsf{hq} : 2 \le q )$
+
+- $( \mathsf{hl} : 1 \le l )$
+
+The conclusion is
+
+$$
+2 \le \mathsf{towerPow} \thinspace q \thinspace l \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem two_le_towerPow
+    (q l k : ℕ)
+    (hq : 2 ≤ q)
+    (hl : 1 ≤ l) :
+    2 ≤ towerPow q l k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CommonDivisors"]
+    m1["InfinitePrimeDivisors"]
+    m2["RootsFieldCard"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[CyclotomicPrimeDivisors.CommonDivisors](CommonDivisors.lean) · [CyclotomicPrimeDivisors.InfinitePrimeDivisors](InfinitePrimeDivisors.lean) · [CyclotomicPrimeDivisors.RootsFieldCard](RootsFieldCard.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [CyclotomicPrimeDivisors/Main](Main.lean) → [PlacesAndCharacters/Part01](../../Assembly/PlacesAndCharacters/Part01.lean) |
 | ConstantAutomorphismLimits | 1 | [CyclotomicPrimeDivisors/RootsFieldCard](RootsFieldCard.lean) → [ConstantAutomorphismLimits/FrobeniusFixedPoints](../ConstantAutomorphismLimits/FrobeniusFixedPoints.lean) |
 | GaloisCohomology | 1 | [CyclotomicPrimeDivisors/Main](Main.lean) → [KummerReadings/Main](../../GaloisCohomology/KummerReadings/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

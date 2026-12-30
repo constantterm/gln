@@ -16,17 +16,59 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [GaugeEstimates/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L68) at line 68
+## Statement of `sh_lev`
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.St_base → ConverseTheoremPreliminaries.St_fam → ConverseTheoremPreliminaries.RankinSelbergUniformGauge → ConverseTheoremPreliminaries.ArchimedeanIwasawaBounds…
-~~~
+In this directory, [GaugeEstimates.Main](Main.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TranslationClosedClass.lean](TranslationClosedClass.lean#L67) at line 67
+- $( \mathsf{C1} : \mathbf{N1} \thinspace k \thinspace n )$
 
-~~~lean
-theorem uwG (hb : St_base) (hfam : St_fam) (hgw : RankinSelbergUniformGauge) (hiw : ArchimedeanIwasawaBounds) (hmaj : UnipotentCosetSumMajorant) {T : Finset (Pl k)} {P : (G k (m + 1) → ℂ) → Prop}
-~~~
+- $\lbrace T : \mathsf{Finset} \thinspace ( \mathsf{Pl} \thinspace k ) \rbrace$
+
+- $\lbrace a : \mathsf{Sys} \thinspace k \rbrace$
+
+- $\lbrace \mathsf{sh} : G \thinspace k \thinspace n \to \mathbb{C} \rbrace$
+
+- $( \mathsf{hs} : \mathbf{N2} \thinspace 1 \thinspace T \thinspace a \thinspace \mathsf{sh} )$
+
+Here $\mathbf{N1}$ denotes `AdelicGLComponentProperties`, $\mathbf{N2}$ denotes `IsSphericalWhittakerOff`.
+
+The conclusion is
+
+$$
+\mathsf{Lev} \thinspace \mathsf{Set} . \mathsf{univ} \thinspace 1 \thinspace \mathsf{sh}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sh_lev
+    (C1 : AdelicGLComponentProperties k n)
+    {T : Finset (Pl k)}
+    {a : Sys k}
+    {sh : G k n → ℂ}
+    (hs : IsSphericalWhittakerOff 1 T a sh) :
+    Lev Set.univ 1 sh
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TranslationClosedClass"]
+    m1["Main"]
+    m2["IwasawaFlatSections"]
+    m3["Assembly"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[GaugeEstimates.TranslationClosedClass](TranslationClosedClass.lean) · [GaugeEstimates.Main](Main.lean) · [JacquetFunctionals.IwasawaFlatSections](../../../JacquetFunctionals/IwasawaFlatSections.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -54,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 1 | [GaugeEstimates/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Places](Places.lean), imported by [EveryField/A
 
 [LayerFamilies/Places](Places.lean) → [Automorphy/Fields](../../../AllFields/EveryField/Automorphy/Fields.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Places.lean](Places.lean#L125) at line 125
+## Statement of `natCast_mem_place_iff`
 
-~~~lean
-theorem off_iff (l : DatumLiesOver G.D G'.D) (v : ℕ → QPlace) : (Off G'.D fun n => pl _ (v n)) ↔ Off G.D fun n => pl _ (v n) := by
-~~~
+In this directory, [LayerFamilies.Places](Places.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L14) at line 14
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-structure Link {D : D.Fields B.p} (Y : ArtinSoluble.D.Fam D) where
-~~~
+The conclusion is
+
+$$
+\uparrow n \in ( \mathsf{pl} \thinspace k \thinspace v ) . \mathsf{asIdeal} \leftrightarrow \uparrow n \in v . \mathsf{ideal}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem natCast_mem_place_iff
+    {n : ℕ} :
+    ↑n ∈ (pl k v).asIdeal ↔ ↑n ∈ v.ideal
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Places"]
+    m2["BaseChange"]
+    m3["Transfer"]
+    m4["InducedEulerFactor"]
+    m5["InitialFormBaseChange"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Main.Defs](../Defs.lean) · [LayerFamilies.Places](Places.lean) · [ZetaCocycles.BaseChange](../../ZetaCocycles/BaseChange.lean) · [ZetaCocycles.Transfer](../../ZetaCocycles/Transfer.lean) · [LayerFamilies.InducedEulerFactor](InducedEulerFactor.lean) · [LayerFamilies.InitialFormBaseChange](InitialFormBaseChange.lean)
 
 ## Files here
 
@@ -73,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 5 | [LayerFamilies/Axis](Axis.lean) → [InducedAxis/InducedCharacter](../../AutomorphicForms/InducedAxis/InducedCharacter.lean) |
 | LayerFamilies.lean | 4 | [LayerFamilies/BaseChangeTransitive](BaseChangeTransitive.lean) → [Main/LayerFamilies](../LayerFamilies.lean) |
 | AllFields | 1 | [LayerFamilies/Places](Places.lean) → [Automorphy/Fields](../../../AllFields/EveryField/Automorphy/Fields.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

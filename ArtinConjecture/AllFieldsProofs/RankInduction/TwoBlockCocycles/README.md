@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [RankInduction/Li
 
 [TwoBlockCocycles/Main](Main.lean) → [Linking/BaseModule](../Linking/BaseModule.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L18) at line 18
+## Statement of `inCutBlock_iff`
 
-~~~lean
-theorem main {k E Γ : Type} [Field k] [AddCommGroup E] [Module k E] [Group Γ] (X : Γ →* MatrixVectorAlgebra n k) (hX : ∀ g, IsUnit (X g))
-~~~
+In this directory, [TwoBlockCocycles.ModuleCoordinates](ModuleCoordinates.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CornerFormula.lean](CornerFormula.lean#L55) at line 55
+- $( C : \mathsf{Cut} \thinspace n )$
 
-~~~lean
-theorem Φ_formula {p : Mat n k} (hp : IsUpperOffBlock C.edge p) (q : LowerOffBlockSubmodule C k) :
-~~~
+- $( i : \mathsf{Fin} \thinspace ( n + 1 ) )$
+
+The conclusion is
+
+$$
+\mathsf{MemCutInterval} \thinspace C \thinspace i \leftrightarrow ( i . 1 \le C . \mathsf{edge} \leftrightarrow C . \mathsf{first} = \mathsf{true} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inCutBlock_iff
+    (C : Cut n)
+    (i : Fin (n + 1)) :
+    MemCutInterval C i ↔ (i.1 ≤ C.edge ↔ C.first = true)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BlockConjugation"]
+    m1["ModuleCoordinates"]
+    m2["InductionDefs"]
+    m3["UnitConjugation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[TwoBlockCocycles.BlockConjugation](BlockConjugation.lean) · [TwoBlockCocycles.ModuleCoordinates](ModuleCoordinates.lean) · [RankInduction.InductionDefs](../../../AllFields/EveryField/RankInduction/InductionDefs.lean) · [TwoBlockCocycles.UnitConjugation](UnitConjugation.lean)
 
 ## Files here
 
@@ -77,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Linking | 1 | [TwoBlockCocycles/Main](Main.lean) → [Linking/BaseModule](../Linking/BaseModule.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

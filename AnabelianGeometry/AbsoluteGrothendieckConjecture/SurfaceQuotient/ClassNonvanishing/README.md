@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [ClassNonvanishing/Main](Main.lean) → [SurfaceQuotient/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L37) at line 37
+## Statement of `continuousHomOn_apply_one`
 
-~~~lean
-theorem cl_cl : Cl_Cut p := by
-~~~
+In this directory, [ClassNonvanishing.TrivialAction](TrivialAction.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IndexPrimeStep.lean](IndexPrimeStep.lean#L12) at line 12
+- $\lbrace U : \mathsf{Subgroup} \thinspace G \rbrace$
 
-~~~lean
-theorem cl_step (hH2 : H2_Cut) (hOne : One_Cut p) {Φ : Type} [Group Φ] [TopologicalSpace Φ]
-~~~
+- $\lbrace \eta : G \to M \rbrace$
+
+- $( h : \mathbf{N1} \thinspace U \thinspace \eta )$
+
+Here $\mathbf{N1}$ denotes `IsContinuousHomOn`.
+
+The conclusion is
+
+$$
+\eta \thinspace 1 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem continuousHomOn_apply_one
+    {U : Subgroup G}
+    {η : G → M}
+    (h : IsContinuousHomOn U η) :
+    η 1 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Congruence"]
+    m1["TrivialAction"]
+    m2["IndexPrimeStep"]
+    m3["Corestriction"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ClassNonvanishing.Congruence](Congruence.lean) · [ClassNonvanishing.TrivialAction](TrivialAction.lean) · [ClassNonvanishing.IndexPrimeStep](IndexPrimeStep.lean) · [ClassNonvanishing.Corestriction](Corestriction.lean) · [ClassNonvanishing.Main](Main.lean)
 
 ## Files here
 
@@ -60,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [ClassNonvanishing/Main](Main.lean) → [SurfaceQuotient/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

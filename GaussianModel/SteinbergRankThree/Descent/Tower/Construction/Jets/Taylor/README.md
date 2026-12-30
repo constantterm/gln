@@ -16,17 +16,47 @@ One exit from this directory is [TriangleInequality](TriangleInequality.lean), i
 
 [Taylor/TriangleInequality](TriangleInequality.lean) → [Jets/LineBundleJets](../LineBundleJets.lean) → … 17 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [TriangleInequality.lean](TriangleInequality.lean#L27) at line 27
+## Statement of `Taylor.exists_kernel₃`
 
-~~~lean
-theorem error_ker₃ (h : O.Small B) (z : Centre K L) (m : s ≤ B.members) (p : 0 ≤ β') (l : β' + B.radius ≤ β) (o : K.S.V.family.Over fun n => sys (J.source n) (A n))
-~~~
+In this directory, [Taylor.Basic](Basic.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConstantQuotient.lean](ConstantQuotient.lean#L34) at line 34
+- $( s )$
 
-~~~lean
-theorem Sections₃.eventually_excess_value_fatPoint (h : J.Sections₃ F β δ M D R) (x : T.Line (F ^ u ·)) (m : s ≤ B.members) (r : B.radius ≤ δ) (e : 0 < ε) :
-~~~
+The conclusion is
+
+$$
+\exists Y , \mathsf{sys} \thinspace \top \thinspace Y = O . \mathsf{prod} \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Taylor.exists_kernel₃
+    (s) :
+    ∃ Y, sys ⊤ Y = O.prod s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Multipliers.<br/>Jets.Taylor.Basic"]
+    m1["Construction.<br/>Jets.Taylor.Basic"]
+    m2["Defs"]
+    m3["VanishingAtCentre"]
+    m4["HammingFactors"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Taylor.Basic](../../../../../../RankTwo/Multipliers/Jets/Taylor/Basic.lean) · [Taylor.Basic](Basic.lean) · [Jets.Defs](../Defs.lean) · [Balls.VanishingAtCentre](../../Balls/VanishingAtCentre.lean) · [Taylor.HammingFactors](HammingFactors.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LineBundleJets.lean | 1 | [Taylor/TriangleInequality](TriangleInequality.lean) → [Jets/LineBundleJets](../LineBundleJets.lean) |
 | Tails | 1 | [Taylor/ConstantQuotient](ConstantQuotient.lean) → [Tails/Rigidity](../../../Tails/Rigidity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

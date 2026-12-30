@@ -16,17 +16,62 @@ One exit from this directory is [Statement](Statement.lean), imported by [AllFie
 
 [CohomologyOfPairs/Statement](Statement.lean) → [Constituents/Defs](../Constituents/Defs.lean) → … 2 modules … → [Results/Main](../../Main.lean) → [Results/All](../../All.lean)
 
-From [Statement.lean](Statement.lean#L19) at line 19
+## Statement of `transfer`
 
-~~~lean
-structure St_Space (k : CharactersWithLocalConditions.Fld) (ℓ : ℕ) [Fact ℓ.Prime] : Prop where
-~~~
+In this directory, [CohomologyOfPairs.Unramified](Unramified.lean#L142) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Continuity.lean](Continuity.lean#L177) at line 177
+- $\lbrace G \thinspace K : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem cont (S : OpenClosedFunctorLaws) (H : RelativeCohomologyLawsAllRings) (T : TowerLimitLaws) (L : St_Lift) (R : St_Rels) : St_Cont := by
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $\lbrace A \thinspace B : \mathsf{OperatorSpace} \thinspace G \thinspace K \rbrace$
+
+- $( h : A . \mathsf{Iso} \thinspace B )$
+
+- $\lbrace g : G \rbrace$
+
+- $( \mathsf{hg} : A . \mathsf{act} \thinspace g = 1 )$
+
+The conclusion is
+
+$$
+B . \mathsf{act} \thinspace g = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem transfer
+    {G K : Type}
+    [Field K]
+    {A B : OperatorSpace G K}
+    (h : A.Iso B)
+    {g : G}
+    (hg : A.act g = 1) :
+    B.act g = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Unramified"]
+    m2["TraceExtension"]
+    m3["FiniteLevel"]
+    m4["Assembly"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CohomologyOfPairs.Statement](Statement.lean) · [CohomologyOfPairs.Unramified](Unramified.lean) · [Lefschetz.TraceExtension](../../../Functoriality/SmallRank/EtaleCohomology/Lefschetz/TraceExtension.lean) · [WeilCohomology.FiniteLevel](../../../Functoriality/SmallRank/EtaleCohomology/WeilCohomology/FiniteLevel.lean) · [WeightFiltration.Assembly](../WeightFiltration/Assembly.lean)
 
 ## Files here
 
@@ -67,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Constituents | 1 | [CohomologyOfPairs/Statement](Statement.lean) → [Constituents/Defs](../Constituents/Defs.lean) |
 | MultiplicativeGroup | 1 | [CohomologyOfPairs/Continuity](Continuity.lean) → [MultiplicativeGroup/Main](../MultiplicativeGroup/Main.lean) |
 | NormalCone | 1 | [CohomologyOfPairs/Statement](Statement.lean) → [NormalCone/Statement](../NormalCone/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

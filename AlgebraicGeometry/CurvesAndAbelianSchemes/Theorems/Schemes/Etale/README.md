@@ -16,17 +16,59 @@ One exit from this directory is [EtaleOfLocalizations](EtaleOfLocalizations.lean
 
 [Etale/EtaleOfLocalizations](EtaleOfLocalizations.lean) → [Torsion/JacobianTorsionFiniteEtaleSubscheme](../../AbelianVarieties/Torsion/JacobianTorsionFiniteEtaleSubscheme.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [EtaleOfLocalizations.lean](EtaleOfLocalizations.lean#L140) at line 140
+## Statement of `continuous_of_subsingleton_dom`
 
-~~~lean
-theorem AlgebraicGeometry.Etale.of_forall_pullback_snd_localization_atPrime
-~~~
+In this directory, [Etale.FiniteEtalePointsOpen](FiniteEtalePointsOpen.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnramifiedOfLocalizations.lean](UnramifiedOfLocalizations.lean#L103) at line 103
+- $\lbrace \alpha \thinspace \beta : \mathsf{Type} \thinspace u \rbrace$
 
-~~~lean
-theorem AlgebraicGeometry.FormallyUnramified.of_forall_pullback_snd_localization_atPrime
-~~~
+- $[ \mathbf{N1} \thinspace \alpha ]$
+
+- $[ \mathbf{N1} \thinspace \beta ]$
+
+- $[ \mathsf{Subsingleton} \thinspace \alpha ]$
+
+- $( m : \alpha \to \beta )$
+
+Here $\mathbf{N1}$ denotes `TopologicalSpace`.
+
+The conclusion is
+
+$$
+\mathsf{Continuous} \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem continuous_of_subsingleton_dom
+    {α β : Type u}
+    [TopologicalSpace α]
+    [TopologicalSpace β]
+    [Subsingleton α]
+    (m : α → β) :
+    Continuous m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["FiniteEtalePointsOpen"]
+    m2["JacobianLiftsDiffer<br/>ByTorsionPoint"]
+    m3["JacobianLiftsDiffer<br/>ByTorsionTranslate"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [Etale.FiniteEtalePointsOpen](FiniteEtalePointsOpen.lean) · [MultiplicationMap.JacobianLiftsDifferByTorsionPoint](../../AbelianVarieties/MultiplicationMap/JacobianLiftsDifferByTorsionPoint.lean) · [MultiplicationMap.JacobianLiftsDifferByTorsionTranslate](../../AbelianVarieties/MultiplicationMap/JacobianLiftsDifferByTorsionTranslate.lean)
 
 ## Files here
 
@@ -58,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Functoriality | 1 | [Etale/HenselianSectionLifting](HenselianSectionLifting.lean) → [StrictHenselization/PointsOfSites](../../../../../Functoriality/SmallRank/EtaleCohomology/StrictHenselization/PointsOfSites.lean) |
 | Motives | 1 | [Etale/EtaleOfLocalizations](EtaleOfLocalizations.lean) → [ProjectiveModels/MultiplicationEtale](../../../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/ProjectiveModels/MultiplicationEtale.lean) |
 | Reciprocity | 1 | [Etale/HenselianSectionLifting](HenselianSectionLifting.lean) → [IwahoriModel/FiniteBirationalExtension](../../../../../Reciprocity/RegularWeight/ModuliSpaces/IwahoriModel/FiniteBirationalExtension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

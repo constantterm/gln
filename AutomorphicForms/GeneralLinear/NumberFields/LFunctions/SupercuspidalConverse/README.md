@@ -16,17 +16,47 @@ One exit from this directory is [AdelicDeltaMultiples](AdelicDeltaMultiples.lean
 
 [SupercuspidalConverse/AdelicDeltaMultiples](AdelicDeltaMultiples.lean) → [TestVectors/TestKernels](../../../../UnramifiedPlaces/Rigidity/TestVectors/TestKernels.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AdelicDeltaMultiples.lean](AdelicDeltaMultiples.lean#L18) at line 18
+## Statement of `permSign_mul`
 
-~~~lean
-theorem deltaMultipleProperties_of_delta {w : Pl k} {h : ℕ} {ν₀ : AdicGeneralLinear w m →₀ ℂ} (H : Delta w h ν₀) (c : ℂ) : DeltaMultipleProperties w h ((c • ν₀).mapDomain (finitePlaceEmbedding w)) := by
-~~~
+In this directory, [SupercuspidalConverse.ConstantTermPositive](ConstantTermPositive.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DeltaOperator.lean](DeltaOperator.lean#L13) at line 13
+- $( \sigma \thinspace \tau : \mathsf{Perm} \thinspace ( \mathsf{Fin} \thinspace m ) )$
 
-~~~lean
-theorem s_delta (k : Type) [Field k] [NumberField k] (hk : St_hecke k) : St_delta k := fun v m h un => by
-~~~
+The conclusion is
+
+$$
+\mathsf{sg} \thinspace ( \sigma \cdot \tau ) = \mathsf{sg} \thinspace \sigma \cdot \mathsf{sg} \thinspace \tau
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem permSign_mul
+    (σ τ : Perm (Fin m)) :
+    sg (σ * τ) = sg σ * sg τ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Steps"]
+    m1["ConstantTermPositive"]
+    m2["DeltaOperator"]
+    m3["TestKernels"]
+    m4["AdelicDeltaMultiples"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[SupercuspidalConverse.Steps](Steps.lean) · [SupercuspidalConverse.ConstantTermPositive](ConstantTermPositive.lean) · [SupercuspidalConverse.DeltaOperator](DeltaOperator.lean) · [TestVectors.TestKernels](../../../../UnramifiedPlaces/Rigidity/TestVectors/TestKernels.lean) · [SupercuspidalConverse.AdelicDeltaMultiples](AdelicDeltaMultiples.lean)
 
 ## Files here
 
@@ -73,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | UnramifiedPlaces | 4 | [SupercuspidalConverse/AdelicDeltaMultiples](AdelicDeltaMultiples.lean) → [TestVectors/TestKernels](../../../../UnramifiedPlaces/Rigidity/TestVectors/TestKernels.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

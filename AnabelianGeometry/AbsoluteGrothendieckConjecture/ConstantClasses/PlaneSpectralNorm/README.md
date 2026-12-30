@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [ConstantClasses/
 
 [PlaneSpectralNorm/Main](Main.lean) → [Nonpersistence/NoPersistentClass](../Nonpersistence/NoPersistentClass.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `mem_FrK`
 
-~~~lean
-theorem planeSpectralNorm_holds (p : ℕ) [Fact p.Prime] : Norm_Cut p := by
-~~~
+In this directory, [PlaneSpectralNorm.Fractions](Fractions.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DenseSubringMultiplicativity.lean](DenseSubringMultiplicativity.lean#L9) at line 9
+- $\lbrace S : \mathsf{Subring} \thinspace ( \mathbf{N1} \thinspace K ) \rbrace$
 
-~~~lean
-theorem levelSpectralNorm_mul_of_dense {n : ℕ} {S : Subring (IteratedPowerSeries D.K)} {P : IteratedPowerSeries D.K → Prop}
-~~~
+- $\lbrace c : K \rbrace$
+
+Here $\mathbf{N1}$ denotes `IteratedPowerSeries`, $\mathbf{N2}$ denotes `constantFractionSubfield`, $\mathbf{N3}$ denotes `planeFractionSubring`.
+
+The conclusion is
+
+$$
+c \in \mathbf{N2} \thinspace S \leftrightarrow \mathsf{kC} \thinspace c \in \mathbf{N3} \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_FrK
+    {S : Subring (IteratedPowerSeries K)}
+    {c : K} :
+    c ∈ constantFractionSubfield S ↔ kC c ∈ planeFractionSubring S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussNormUpperBound"]
+    m1["Fractions"]
+    m2["FractionDensity"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[PlaneSpectralNorm.GaussNormUpperBound](GaussNormUpperBound.lean) · [PlaneSpectralNorm.Fractions](Fractions.lean) · [PlaneSpectralNorm.FractionDensity](FractionDensity.lean) · [PlaneSpectralNorm.Main](Main.lean)
 
 ## Files here
 
@@ -72,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 14 | [PlaneSpectralNorm/Main](Main.lean) → [PlaneSpectralNorm/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ConstantClasses/PlaneSpectralNorm/Main.lean) |
 | Nonpersistence | 1 | [PlaneSpectralNorm/Main](Main.lean) → [Nonpersistence/NoPersistentClass](../Nonpersistence/NoPersistentClass.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

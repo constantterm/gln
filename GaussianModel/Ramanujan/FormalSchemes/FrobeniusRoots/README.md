@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [FormalSchemes/Co
 
 [FrobeniusRoots/Main](Main.lean) → [Coverings/Main](../Coverings/Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L190) at line 190
+## Statement of `degree_digits`
 
-~~~lean
-theorem Full.exists_factors (full : 𝔛.Full) (hp : (p : R) = 0) (f : R →+* Λ) (𝒱 : 𝔛.LocalSystem R) (x : 𝔛.Z) (hK : 0 < K) :
-~~~
+In this directory, [FrobeniusRoots.Frobenius](Frobenius.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrobeniusSpan.lean](FrobeniusSpan.lean#L24) at line 24
+- $( \beta : \mathsf{Fin} \thinspace d \to \mathsf{Fin} \thinspace p )$
 
-~~~lean
-theorem exists_root (σ : Twist k R p) (𝒱 : 𝔛.LocalSystem R) (fixed : ∀ x y, σ.symm (𝒱.move x y)⁻¹.val = (𝒱.move x y)⁻¹.val)
-~~~
+The conclusion is
+
+$$
+( \mathsf{digits} \thinspace \beta ) . \mathsf{degree} \le d \cdot p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem degree_digits
+    (β : Fin d → Fin p) :
+    (digits β).degree ≤ d * p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Frobenius"]
+    m2["FrameExpansion"]
+    m3["ChangeOfCoefficients"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[RankRings.Defs](../RankRings/Defs.lean) · [FrobeniusRoots.Frobenius](Frobenius.lean) · [FrobeniusRoots.FrameExpansion](FrameExpansion.lean) · [FrobeniusRoots.ChangeOfCoefficients](ChangeOfCoefficients.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Coverings | 1 | [FrobeniusRoots/Main](Main.lean) → [Coverings/Main](../Coverings/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

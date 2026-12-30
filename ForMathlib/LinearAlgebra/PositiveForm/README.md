@@ -16,17 +16,47 @@ One exit from this directory is [Determinant](Determinant.lean), imported by [An
 
 [PositiveForm/Determinant](Determinant.lean) → [Fourier/GaussianSum](../../Analysis/Fourier/GaussianSum.lean) → … 11 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Determinant.lean](Determinant.lean#L83) at line 83
+## Statement of `trace_mul_adjoint_pos`
 
-~~~lean
-theorem PosSemidef.norm_det_le (hN : N.PosSemidef) (le : N ≤ E) : ‖N.det‖ ≤ ‖E.det‖ := by
-~~~
+In this directory, [PositiveForm.Adjoint](Adjoint.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Adjoint.lean](Adjoint.lean#L32) at line 32
+- $( \mathsf{ne} : a \ne 0 )$
 
-~~~lean
-theorem trace_one_sub_mem_Ioc_of_isometry {T} (isometry : Tᵀ * Q * T = Q) (ne : T ≠ 1) :
-~~~
+The conclusion is
+
+$$
+0 \lt ( a \cdot b ) . \mathsf{trace}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem trace_mul_adjoint_pos
+    (ne : a ≠ 0) :
+    0 < (a * b).trace
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TranscendenceBasis"]
+    m1["Adjoint"]
+    m2["Projector"]
+    m3["Span"]
+    m4["GaussianSum"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Specialization.TranscendenceBasis](../../Elimination/Specialization/TranscendenceBasis.lean) · [PositiveForm.Adjoint](Adjoint.lean) · [Denominator.Projector](../Denominator/Projector.lean) · [SmallEntries.Span](../SmallEntries/Span.lean) · [Fourier.GaussianSum](../../Analysis/Fourier/GaussianSum.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Congruence | 1 | [PositiveForm/IntegralVectors](IntegralVectors.lean) → [Congruence/AlmostIsometry](../Congruence/AlmostIsometry.lean) |
 | Denominator | 1 | [PositiveForm/WeaklyReduced](WeaklyReduced.lean) → [Denominator/Projector](../Denominator/Projector.lean) |
 | Determinant | 1 | [PositiveForm/Determinant](Determinant.lean) → [Determinant/MaximalMinors](../Determinant/MaximalMinors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

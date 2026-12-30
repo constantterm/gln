@@ -16,17 +16,45 @@ One exit from this directory is [Supports](Supports.lean), imported by [AllField
 
 [Automorphy/Supports](Supports.lean) → [EveryField/Main](../Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Supports.lean](Supports.lean#L10) at line 10
+## Statement of `exists_inertia_ch_ne_one`
 
-~~~lean
-theorem supports {𝔫 : ∀ D : Setting p, Sh.Num D.K} (V : ∀ D, An.Block D (𝔫 D)) : Supports fun D S => (V D).Φ S := by
-~~~
+In this directory, [Automorphy.GroundFieldCharacters](GroundFieldCharacters.lean#L65) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CriticalPoints/Determinant.lean](CriticalPoints/Determinant.lean#L16) at line 16
+- $( h : 0 \lt d )$
 
-~~~lean
-theorem hasDet [Algebra (OO W) C] {𝔱 : ComplexChoices W D} (ov : Over C 𝔱) {𝔜 : Chain (OO W) A} {V 𝔩} (hV : RankInduction₂.IsLocal V 𝔩)
-~~~
+The conclusion is
+
+$$
+\exists v : \mathsf{QPlace} , \exists g \in v . I , \mathsf{ch} \thinspace d \thinspace g \ne 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_inertia_ch_ne_one
+    (h : 0 < d) :
+    ∃ v : QPlace, ∃ g ∈ v.I, ch d g ≠ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CyclotomicFields"]
+    m1["GroundFieldCharacters"]
+    m2["KummerCocycles"]
+    m3["GroundFieldConstruction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Chebotarev.CyclotomicFields](../../../SolubleLayers/SelmerGroups/Chebotarev/CyclotomicFields.lean) · [Automorphy.GroundFieldCharacters](GroundFieldCharacters.lean) · [LimitFields.KummerCocycles](../../../SolubleLayers/SelmerGroups/LimitFields/KummerCocycles.lean) · [Automorphy.GroundFieldConstruction](GroundFieldConstruction.lean)
 
 ## Subdirectories
 
@@ -101,5 +129,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ParallelLoci | 5 | [CriticalPoints/Determinant](CriticalPoints/Determinant.lean) → [ParallelLoci/Critical](../ParallelLoci/Critical.lean) |
 | MainConjecture | 3 | [Descent/Basic](Descent/Basic.lean) → [Finiteness/Main](../MainConjecture/Finiteness/Main.lean) |
 | Analysis | 2 | [Automorphy/DomainFamilies](DomainFamilies.lean) → [Slope/Eigenvalues](../Analysis/Slope/Eigenvalues.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

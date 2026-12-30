@@ -16,17 +16,45 @@ One exit from this directory is [GammaFactor](GammaFactor.lean), imported by [LF
 
 [Hecke/GammaFactor](GammaFactor.lean) → [Dedekind/Zeros](../Dedekind/Zeros.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [GammaFactor.lean](GammaFactor.lean#L37) at line 37
+## Statement of `exists_logNorm_mk_eq`
 
-~~~lean
-theorem norm_dedekindGammaFactor_add_two_le {s : ℂ} (hs : 0 < s.re) (le : ‖s‖ ≤ 5) :
-~~~
+In this directory, [Hecke.ArakelovClassGroup](ArakelovClassGroup.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Series.lean](Series.lean#L154) at line 154
+- $( t : \mathbb{R} )$
 
-~~~lean
-theorem dedekindZeta_eq_ofLogDeriv_vonMangoldt {s : ℂ} (hs : 1 < s.re) :
-~~~
+The conclusion is
+
+$$
+\exists u , \mathsf{logNorm} \thinspace ( \mathsf{mk} \thinspace a \thinspace u ) = t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_logNorm_mk_eq
+    (t : ℝ) :
+    ∃ u, logNorm (mk a u) = t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Gaussian"]
+    m1["ArakelovClassGroup"]
+    m2["RayClassGroup"]
+    m3["Theta"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Hecke.Gaussian](Gaussian.lean) · [Hecke.ArakelovClassGroup](ArakelovClassGroup.lean) · [ClassField.RayClassGroup](../../ClassField/RayClassGroup.lean) · [Hecke.Theta](Theta.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Dedekind | 4 | [Hecke/GammaFactor](GammaFactor.lean) → [Dedekind/Zeros](../Dedekind/Zeros.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

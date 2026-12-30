@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [ThickPoints/Rota
 
 [DeepJetRank/Main](Main.lean) → [Rotations/Lamination](../Lamination.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `exists_sub_eq`
 
-~~~lean
-theorem exists_turns : ∃ C : ℕ, ∃ w : ℝ, ∀ᶠ V in (𝓝 (1 : 𝔾)).smallSets, ∀ (T : DisjointFramings K (Fin 4)) k g p {τ s t : ℝ}, (∀ a, w * τ ≤ (T a).w) →
-~~~
+In this directory, [DeepJetRank.SubspacesAndSections](SubspacesAndSections.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TileRanks.lean](TileRanks.lean#L59) at line 59
+- $( m : M \le T . \mathsf{source} . \mathsf{space} )$
 
-~~~lean
-theorem eventually_excess_node (t : 0 < τ) (a : ∀ h, 0 < ψ 1 h ∨ 0 < ψ 2 h → 2 * η ≤ α h) : ∀ᶠ V in (𝓝 (1 : 𝔾)).smallSets,
-~~~
+The conclusion is
+
+$$
+\exists A , T . \mathsf{source} . \mathsf{sub} \thinspace A = M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_sub_eq
+    (m : M ≤ T.source.space) :
+    ∃ A, T.source.sub A = M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["VanishingFunctions"]
+    m1["SubspacesAndSections"]
+    m2["Factors.Basic"]
+    m3["PassiveFactor.Basic"]
+    m4["MonomialBound"]
+    m5["TileRanks"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[DeepJetRank.VanishingFunctions](VanishingFunctions.lean) · [DeepJetRank.SubspacesAndSections](SubspacesAndSections.lean) · [Factors.Basic](../../../../Picard/Nets/Stars/Factors/Basic.lean) · [PassiveFactor.Basic](../PassiveFactor/Basic.lean) · [DeepJetRank.MonomialBound](MonomialBound.lean) · [DeepJetRank.TileRanks](TileRanks.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Lamination.lean | 1 | [DeepJetRank/Main](Main.lean) → [Rotations/Lamination](../Lamination.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

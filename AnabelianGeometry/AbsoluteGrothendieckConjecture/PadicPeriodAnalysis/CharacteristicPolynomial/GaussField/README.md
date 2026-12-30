@@ -16,17 +16,42 @@ One exit from this directory is [Completion](Completion.lean), imported by [Cons
 
 [GaussField/Completion](Completion.lean) → [GaussPoint/Main](../../../ConstantClasses/GaussPoint/Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Completion.lean](Completion.lean#L36) at line 36
+## Statement of `compl_isometry`
 
-~~~lean
-theorem valuedFieldCompletionHom_norm (x : K) : ‖valuedFieldCompletionHom K x‖ = ‖x‖ := norm_coe x
-~~~
+In this directory, [GaussField.Completion](Completion.lean#L28) gives the following theorem. Section variables and instances remain in scope.
 
-From [CompletedGaussField.lean](CompletedGaussField.lean#L167) at line 167
+The conclusion is
 
-~~~lean
-theorem sliceFieldsExist_thm : sliceFieldsExist := by
-~~~
+$$
+\mathsf{Isometry} \thinspace ( ( \uparrow ) : K \to \mathsf{Completion} \thinspace K )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem compl_isometry :
+    Isometry ((↑) : K → Completion K)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Completion"]
+    m1["Slices"]
+    m2["Main"]
+    m3["Existence"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[GaussField.Completion](Completion.lean) · [GaussField.Slices](Slices.lean) · [GaussPoint.Main](../../../ConstantClasses/GaussPoint/Main.lean) · [GaussField.Existence](../../../GaussPointSenTheory/GaussPointBase/GaussField/Existence.lean)
 
 ## Files here
 
@@ -63,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Derivation | 2 | [GaussField/Slices](Slices.lean) → [Derivation/Main](../Derivation/Main.lean) |
 | GaussPointSenTheory | 2 | [GaussField/Basic](Basic.lean) → [GaussField/Existence](../../../GaussPointSenTheory/GaussPointBase/GaussField/Existence.lean) |
 | LatticeDescent | 2 | [GaussField/CompletedGaussField](CompletedGaussField.lean) → [LatticeDescent/Assembly](../LatticeDescent/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

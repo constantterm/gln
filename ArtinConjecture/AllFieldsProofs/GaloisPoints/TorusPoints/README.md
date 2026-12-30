@@ -16,17 +16,48 @@ One exit from this directory is [GlobalCharacter](GlobalCharacter.lean), importe
 
 [TorusPoints/GlobalCharacter](GlobalCharacter.lean) → [GaloisPoints/TorusMap](../../../AllFields/GaloisPoints/TorusMap.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GlobalCharacter.lean](GlobalCharacter.lean#L411) at line 411
+## Statement of `wt_zero`
 
-~~~lean
-theorem torus_det (h : IsLocPt b S P) (hS : S.IsDeep) (hx : P.ToTorus b S ι f x) :
-~~~
+In this directory, [TorusPoints.UniversalPoint](UniversalPoint.lean#L133) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UniversalPoint.lean](UniversalPoint.lean#L311) at line 311
+- $\lbrace i \thinspace k : \mathsf{Fin} \thinspace ( n + 1 ) \rbrace$
 
-~~~lean
-theorem exists_univ [IsCNL A] {P : GPt F n A} (h : IsLocPt b S P) (hS : S.IsDeep) :
-~~~
+- $( h : k \lt i )$
+
+The conclusion is
+
+$$
+\mathsf{wt} \thinspace ( 0 : \mathsf{Fin} \thinspace n \to A ) \thinspace i \thinspace k = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wt_zero
+    {i k : Fin (n + 1)}
+    (h : k < i) :
+    wt (0 : Fin n → A) i k = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DeepCharacters"]
+    m1["UniversalPoint"]
+    m2["MemLp"]
+    m3["GlobalCharacter"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[TorusPoints.DeepCharacters](DeepCharacters.lean) · [TorusPoints.UniversalPoint](UniversalPoint.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [TorusPoints.GlobalCharacter](GlobalCharacter.lean)
 
 ## Files here
 
@@ -54,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [TorusPoints/GlobalCharacter](GlobalCharacter.lean) → [GaloisPoints/TorusMap](../../../AllFields/GaloisPoints/TorusMap.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

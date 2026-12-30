@@ -16,17 +16,44 @@ One exit from this directory is [Statement](Statement.lean), imported by [Statem
 
 [ConjugateCyclicSubgroups/Statement](Statement.lean) → [FrobeniusCorrespondence/Conclusions](../../Statements/FrobeniusCorrespondence/Conclusions.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L9) at line 9
+## Statement of `conjugateOfProRBoundedDegree_holds`
 
-~~~lean
-def inducedCharacterFromCyclic {Ga : Type} [Group Ga] (x : Ga) (ψ : Subgroup.zpowers x →* ℂˣ) (z : Ga) : ℂ :=
-~~~
+In this directory, [ConjugateCyclicSubgroups.Degree](Degree.lean#L23) gives the following theorem. Section variables and instances remain in scope.
 
-From [OneClass.lean](OneClass.lean#L51) at line 51
+Here $\mathbf{N1}$ denotes `ConjugateOfProRBoundedDegree`.
 
-~~~lean
-theorem unitaryCharDatum_h2 (d : ConjugacyRelationDatum G₁ G₂) {S : Set ℕ} (hd : d.ConjugacyDatumHypotheses S) {l r : ℕ} (hl : l ∈ S)
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conjugateOfProRBoundedDegree_holds :
+    ConjugateOfProRBoundedDegree
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Degree"]
+    m2["DegreeStatement"]
+    m3["ProRAndPositiveDegree"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ConjugateCyclicSubgroups.Statement](Statement.lean) · [ConjugateCyclicSubgroups.Degree](Degree.lean) · [ConjugateCyclicSubgroups.DegreeStatement](DegreeStatement.lean) · [FrobeniusCorrespondenceOneClass.ProRAndPositiveDegree](../../FundamentalGroups/FrobeniusCorrespondenceOneClass/ProRAndPositiveDegree.lean)
 
 ## Files here
 
@@ -53,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FundamentalGroups | 6 | [ConjugateCyclicSubgroups/Marks](Marks.lean) → [FrobeniusCorrespondenceOneClass/FixedRootCount](../../FundamentalGroups/FrobeniusCorrespondenceOneClass/FixedRootCount.lean) |
 | Valuations | 2 | [ConjugateCyclicSubgroups/OneClass](OneClass.lean) → [FrobeniusStabilizer/OfParts](../../Valuations/FrobeniusStabilizer/OfParts.lean) |
 | Statements | 1 | [ConjugateCyclicSubgroups/Statement](Statement.lean) → [FrobeniusCorrespondence/Conclusions](../../Statements/FrobeniusCorrespondence/Conclusions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

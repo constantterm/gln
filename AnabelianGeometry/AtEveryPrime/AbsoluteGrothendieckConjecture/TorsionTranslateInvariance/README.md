@@ -16,17 +16,49 @@ One exit from this directory is [EtaBound/StabiliserIndex](EtaBound/StabiliserIn
 
 [EtaBound/StabiliserIndex](EtaBound/StabiliserIndex.lean) → [Pairs/ActionOnEigenvalues](../VisiblePoints/Pairs/ActionOnEigenvalues.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EtaBound/StabiliserIndex.lean](EtaBound/StabiliserIndex.lean#L72) at line 72
+## Statement of `et_add_atEveryPrime`
 
-~~~lean
-theorem et_orbit_atEveryPrime (hC : ClassesOfPointAtEveryPrime p) {x : z.G.CC} (hx : z.Cl x) :
-~~~
+In this subtree, [EtaBound.StabiliserIndex](EtaBound/StabiliserIndex.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NearPointComparison.lean](NearPointComparison.lean#L10) at line 10
+- $( a \thinspace b : M . B )$
 
-~~~lean
-theorem stepProperties_of_inputs_atEveryPrime (hE : GenusZeroDataExistAtEveryPrime p) (hF : FunAuxiliaryStatement p) (hI : IndependenceStatement p) (hO : RestrictionToSigmaRingHom p) (hS : SplittingProp…
-~~~
+The conclusion is
+
+$$
+z . \beta \thinspace ( a + b ) = z . \beta \thinspace a + z . \beta \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem et_add_atEveryPrime
+    (a b : M.B) :
+    z.β (a + b) = z.β a + z.β b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>TorsionTranslateInvariance.EtaBound.StabiliserIndex"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>TorsionTranslateInvariance.EtaBound.StabiliserIndex"]
+    m3["Convergence"]
+    m4["Main"]
+    m5["ActionOnEigenvalues"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[GenusZero.Statements](../GenusZero/Statements.lean) · [EtaBound.StabiliserIndex](EtaBound/StabiliserIndex.lean) · [EtaBound.StabiliserIndex](../../../AbsoluteGrothendieckConjecture/TorsionTranslateInvariance/EtaBound/StabiliserIndex.lean) · [NearPoints.Convergence](NearPoints/Convergence.lean) · [EtaBound.Main](EtaBound/Main.lean) · [Pairs.ActionOnEigenvalues](../VisiblePoints/Pairs/ActionOnEigenvalues.lean)
 
 ## Subdirectories
 
@@ -73,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenusZero | 3 | [TorsionTranslateInvariance/Main](Main.lean) → [GenusZero/Main](../GenusZero/Main.lean) |
 | TransportRankOne | 2 | [TorsionTranslateInvariance/Main](Main.lean) → [TransportRankOne/Unconditional](../TransportRankOne/Unconditional.lean) |
 | ClosedSurfaceGroups | 1 | [TorsionTranslateClasses/EigenvalueCounts](TorsionTranslateClasses/EigenvalueCounts.lean) → [FreeModules/Notation](../ClosedSurfaceGroups/FreeModules/Notation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [CoefficientAnnihilator](CoefficientAnnihilator.
 
 [Linkage/CoefficientAnnihilator](CoefficientAnnihilator.lean) → [ThinPolynomials/MatrixCoefficientDefs](../../ThinPolynomials/MatrixCoefficientDefs.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [CoefficientAnnihilator.lean](CoefficientAnnihilator.lean#L127) at line 127
+## Statement of `hAlg_zero`
 
-~~~lean
-theorem scalar_mem {l : L} {t : R} (cm : ∀ l', ρ (o l' * o l) - ρ (o l * o l') ∈ ann v) (ei : ∀ T, val (T * o l) = t * val T) :
-~~~
+In this directory, [Linkage.AbstractComplexes](AbstractComplexes.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L7) at line 7
+- $\lbrace f : \mathsf{End} \thinspace Y \rbrace$
 
-~~~lean
-def LinkedAt (𝔞 : LevelAlphabet 𝔱 S) (𝔶 : Ideal (𝒰 (OO W) D.K n)) (b : ℕ) (M : GeometricPointModule (𝒰 (OO W) D.K n) 𝔞.L) : Prop := IsModuleOnLocus 𝔞 b M ((blk D b).locus 𝔶 S) ∧
-~~~
+Here $\mathbf{N1}$ denotes `ModuleAnnihilators`.
+
+The conclusion is
+
+$$
+\mathsf{hAlg} \thinspace j \thinspace Y \thinspace f = 0 \leftrightarrow \mathbf{N1} . \mathsf{Kills} \thinspace j \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hAlg_zero
+    {f : End Y} :
+    hAlg j Y f = 0 ↔ ModuleAnnihilators.Kills j f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CoefficientAnnihilator"]
+    m1["AbstractComplexes"]
+    m2["MatrixCoefficients"]
+    m3["Semicontinuity"]
+    m4["FrameComplexes"]
+    m5["Linkage"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Linkage.CoefficientAnnihilator](CoefficientAnnihilator.lean) · [Linkage.AbstractComplexes](AbstractComplexes.lean) · [ThetaCoefficients.MatrixCoefficients](../../../RankInduction/ThetaCoefficients/MatrixCoefficients.lean) · [Multiplicities.Semicontinuity](../../../PatchedComplexes/Multiplicities/Semicontinuity.lean) · [Linkage.FrameComplexes](FrameComplexes.lean) · [Rigidity.Linkage](../../Rigidity/Linkage.lean)
 
 ## Files here
 
@@ -58,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ThinPolynomial.lean | 2 | [Linkage/Defs](Defs.lean) → [LinkedModules/ThinPolynomial](../ThinPolynomial.lean) |
 | Rigidity | 1 | [Linkage/AbstractComplexes](AbstractComplexes.lean) → [Rigidity/Linkage](../../Rigidity/Linkage.lean) |
 | ThinPolynomials | 1 | [Linkage/CoefficientAnnihilator](CoefficientAnnihilator.lean) → [ThinPolynomials/MatrixCoefficientDefs](../../ThinPolynomials/MatrixCoefficientDefs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

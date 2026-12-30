@@ -16,17 +16,46 @@ One exit from this directory is [ClassSeparation](ClassSeparation.lean), importe
 
 [DirectImage/ClassSeparation](ClassSeparation.lean) → [LeafLattices/Main](../../ClosedGroupsModuloCusps/LeafLattices/Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ClassSeparation.lean](ClassSeparation.lean#L60) at line 60
+## Statement of `m1_add_atEveryPrime`
 
-~~~lean
-theorem m1_uniq_atEveryPrime (n : ℕ) (a : Fin m → ℕ∞) {ι : Type} (T : Fin Z.Nx → Finset ι)
-~~~
+In this directory, [DirectImage.ClassSeparation](ClassSeparation.lean#L13) gives the following theorem. Section variables and instances remain in scope.
 
-From [Components.lean](Components.lean#L76) at line 76
+The conclusion is
 
-~~~lean
-theorem m1_cmp_atEveryPrime' : ComparisonStatementAtEveryPrime p := fun m Z n a _ => by
-~~~
+$$
+\forall i \thinspace a \thinspace b , Z . \beta \thinspace i \thinspace ( a + b ) = Z . \beta \thinspace i \thinspace a + Z . \beta \thinspace i \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem m1_add_atEveryPrime :
+    ∀ i a b, Z.β i (a + b) = Z.β i a + Z.β i b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TorsionLeafModule"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>LeafConnection.DirectImage.ClassSeparation"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>LeafConnection.DirectImage.ClassSeparation"]
+    m3["LeafModuleStatements"]
+    m4["Components"]
+    m5["RegularRepresentation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[EulerOperator.TorsionLeafModule](../../SenOperatorWeights/EulerOperator/TorsionLeafModule.lean) · [DirectImage.ClassSeparation](ClassSeparation.lean) · [DirectImage.ClassSeparation](../../../../AbsoluteGrothendieckConjecture/LeafConnection/DirectImage/ClassSeparation.lean) · [LeafConnection.LeafModuleStatements](../LeafModuleStatements.lean) · [DirectImage.Components](Components.lean) · [DirectImage.RegularRepresentation](RegularRepresentation.lean)
 
 ## Files here
 
@@ -61,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CoordinatesAndNorms.lean | 1 | [DirectImage/Components](Components.lean) → [LeafConnection/CoordinatesAndNorms](../CoordinatesAndNorms.lean) |
 | DiscBasis | 1 | [DirectImage/ClassSeparation](ClassSeparation.lean) → [DiscBasis/AlmostInvariantQuotients](../DiscBasis/AlmostInvariantQuotients.lean) |
 | LevelDescent | 1 | [DirectImage/ClassSeparation](ClassSeparation.lean) → [LevelDescent/LevelRings](../LevelDescent/LevelRings.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

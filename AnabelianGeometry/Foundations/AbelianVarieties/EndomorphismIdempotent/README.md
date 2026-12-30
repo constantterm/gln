@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Implica
 
 [EndomorphismIdempotent/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `i1`
 
-~~~lean
-theorem endomorphismIdempotentProperty_of_baseChange (hZKa : PadicSections.G.ZarhinThetaJacobians.ZKa) (hSm : PadicSections.G.ZarhinThetaJacobians.AdjointMatrixSpanSemisimple) (hBc : JacobianBaseChange₂…
-~~~
+In this directory, [EndomorphismIdempotent.SemisimpleIdempotent](SemisimpleIdempotent.lean#L12) gives the following theorem. Section variables and instances remain in scope.
 
-From [RangeEndomorphism.lean](RangeEndomorphism.lean#L12) at line 12
+The conclusion is
 
-~~~lean
-theorem i2 (hZKa : ZarhinThetaJacobians.ZKa) (hBc : JacobianBaseChange₂) (hAlgebraicBaseChangeProperty : AlgebraicBaseChangeProperty) : PadicSections.G.Statements₃.I2 := by
-~~~
+$$
+\mathsf{PadicSections} . G . \mathsf{Statements}_{3} . \mathsf{I1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem i1 :
+    PadicSections.G.Statements₃.I1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["SemisimpleIdempotent"]
+    m2["Lemmas"]
+    m3["DualBasis"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[EndomorphismIdempotent.Statements](Statements.lean) · [EndomorphismIdempotent.SemisimpleIdempotent](SemisimpleIdempotent.lean) · [SemisimpleMatrixAlgebras.Lemmas](../../Algebra/SemisimpleMatrixAlgebras/Lemmas.lean) · [TraceForm.DualBasis](../../LinearAlgebra/TraceForm/DualBasis.lean) · [EndomorphismIdempotent.Main](Main.lean)
 
 ## Files here
 
@@ -58,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [EndomorphismIdempotent/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

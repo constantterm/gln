@@ -16,17 +16,56 @@ One exit from this directory is [HeightIntegrability](HeightIntegrability.lean),
 
 [RankinSelbergGeneric/HeightIntegrability](HeightIntegrability.lean) → [ArchimedeanZetaIntegrals/Convergence](../../RealGroups/ArchimedeanZetaIntegrals/Convergence.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HeightIntegrability.lean](HeightIntegrability.lean#L328) at line 328
+## Statement of `exists_greatest_Rt`
 
-~~~lean
-theorem exists_gauge_of_simpleRoot_decay (hm : 0 < m) {ν : Measure (ArchimedeanGL₃ K m)} (hν : IsSec ν) {A : ArchimedeanGL₃ K m → ℂ} (mA : Measurable A)
-~~~
+In this directory, [RankinSelbergGeneric.HeightIntegrability](HeightIntegrability.lean#L309) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FinitePlaces.lean](FinitePlaces.lean#L440) at line 440
+- $( \mathsf{hm} : 0 \lt m )$
 
-~~~lean
-theorem asmG_of_kernelUnfolding (c : KernelUnfolding) : ArchimedeanWhittakerTheory.CommonIntegralsOfBorelEisenstein := asmG_of_unfolding_of_gauge UnfoldingMajorant.unfoldingModerateGrowth_holds HeightIn…
-~~~
+$$
+( a : \mathsf{ArchimedeanGL}_{3} \thinspace K \thinspace m )
+$$
+
+Here $\mathbf{N1}$ denotes `IsSimpleRootValue`.
+
+The conclusion is
+
+$$
+\exists s , \mathbf{N1} \thinspace \mathsf{hm} \thinspace a \thinspace s \land \forall t , \mathbf{N1} \thinspace \mathsf{hm} \thinspace a \thinspace t \to t \le s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_greatest_Rt
+    (hm : 0 < m)
+    (a : ArchimedeanGL₃ K m) :
+    ∃ s, IsSimpleRootValue hm a s ∧ ∀ t, IsSimpleRootValue hm a t → t ≤ s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["RankinSelbergGeneric.<br/>HeightIntegrability"]
+    m2["JacquetIntegrals.<br/>HeightIntegrability"]
+    m3["MirabolicSubgroup"]
+    m4["GaugeEstimates"]
+    m5["Convergence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [RankinSelbergGeneric.HeightIntegrability](HeightIntegrability.lean) · [JacquetIntegrals.HeightIntegrability](../../RealGroups/JacquetIntegrals/HeightIntegrability.lean) · [MirabolicIntegrals.MirabolicSubgroup](../MirabolicIntegrals/MirabolicSubgroup.lean) · [RankinSelbergGeneric.GaugeEstimates](GaugeEstimates.lean) · [ArchimedeanZetaIntegrals.Convergence](../../RealGroups/ArchimedeanZetaIntegrals/Convergence.lean)
 
 ## Files here
 
@@ -62,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RealGroups | 2 | [RankinSelbergGeneric/HeightIntegrability](HeightIntegrability.lean) → [ArchimedeanZetaIntegrals/Convergence](../../RealGroups/ArchimedeanZetaIntegrals/Convergence.lean) |
 | DedekindConjecture | 1 | [RankinSelbergGeneric/DualIntegral](DualIntegral.lean) → [DedekindConjecture/ContinuationBounds](../DedekindConjecture/ContinuationBounds.lean) |
 | RankinSelberg | 1 | [RankinSelbergGeneric/FinitePlaces](FinitePlaces.lean) → [RankinSelberg/ArchimedeanTheorems](../RankinSelberg/ArchimedeanTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [Crossings/CrossingPoint](Crossings/CrossingPoin
 
 [Crossings/CrossingPoint](Crossings/CrossingPoint.lean) → [Points/Sheet](../Points/Sheet.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Crossings/CrossingPoint.lean](Crossings/CrossingPoint.lean#L10) at line 10
+## Statement of `dε_torsion'`
 
-~~~lean
-theorem exists_at_crossing (H : IsReal Pa Th) (hc : ∀ g, S.art (c g) = g) (sp : σ.IsReflectionTransition v i ρ) (deep : v.1.place.IsDeep F.G)
-~~~
+In this directory, [SpecialPoints.DerivativeCondition](DerivativeCondition.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DerivativeCondition.lean](DerivativeCondition.lean#L123) at line 123
+- $\lbrace g : F . G \rbrace$
 
-~~~lean
-theorem isFibreTaylorCondition_mapCoeff_of_congr (hp : (p : K) = 0) {A : Type} [CommRing A] [PComplete p A] (φ : A →+* K) {I : Ideal A} (hI : I ≤ RingHom.ker φ)
-~~~
+- $( \mathsf{fin} : \mathsf{IsOfFinOrder} \thinspace ( S . \mathsf{toCl} \thinspace g ) )$
+
+The conclusion is
+
+$$
+F . d \varepsilon \thinspace g = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dε_torsion'
+    {g : F.G}
+    (fin : IsOfFinOrder (S.toCl g)) :
+    F.dε g = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SpecialPointDefs"]
+    m1["DerivativeCondition"]
+    m2["InitialPointLemmas"]
+    m3["ZetaFunction"]
+    m4["RankStep"]
+    m5["MeasurePair"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Points.SpecialPointDefs](../Points/SpecialPointDefs.lean) · [SpecialPoints.DerivativeCondition](DerivativeCondition.lean) · [Monodromy.InitialPointLemmas](../../Monodromy/InitialPointLemmas.lean) · [SpecialPoints.ZetaFunction](ZetaFunction.lean) · [CurveWithParameters.RankStep](../CurveWithParameters/RankStep.lean) · [SuccessiveStalks.MeasurePair](../SuccessiveStalks/MeasurePair.lean)
 
 ## Subdirectories
 
@@ -76,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CurveWithParameters | 1 | [SpecialPoints/DerivativeCondition](DerivativeCondition.lean) → [CurveWithParameters/RankStep](../CurveWithParameters/RankStep.lean) |
 | MeasureSequences | 1 | [SpecialPoints/MovedStalk](MovedStalk.lean) → [MeasureSequences/LowRank](../MeasureSequences/LowRank.lean) |
 | SuccessiveStalks | 1 | [SpecialPoints/DerivativeCondition](DerivativeCondition.lean) → [SuccessiveStalks/MeasurePair](../SuccessiveStalks/MeasurePair.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [Substitution](Substitution.lean), imported by [
 
 [GridVanishing/Substitution](Substitution.lean) → [Elimination/Span](../../../../NumberFields/Elimination/Span.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Substitution.lean](Substitution.lean#L151) at line 151
+## Statement of `frob_sub`
 
-~~~lean
-theorem subst_indGt (hn : ∀ l, dep l ≤ n) (ω : Fin d → ℤ) {θ : ℝ} {R : O K dep}
-~~~
+In this directory, [GridVanishing.Substitution](Substitution.lean#L73) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntegerGrid.lean](IntegerGrid.lean#L105) at line 105
+- $\lbrace \iota : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem grid (d n M : ℕ) : ∃ B : ℕ, ∀ (p : ℕ) [Fact p.Prime], B < p →
-~~~
+- $( k : \iota \to \mathbb{N} )$
+
+- $( x \thinspace y : \mathsf{Pt} \thinspace p \thinspace \iota \thinspace S )$
+
+The conclusion is
+
+$$
+\mathsf{Pt} . \mathsf{frob} \thinspace k \thinspace ( x - y ) = \mathsf{Pt} . \mathsf{frob} \thinspace k \thinspace x - \mathsf{Pt} . \mathsf{frob} \thinspace k \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem frob_sub
+    {ι : Type}
+    (k : ι → ℕ)
+    (x y : Pt p ι S) :
+    Pt.frob k (x - y) = Pt.frob k x - Pt.frob k y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegerGrid"]
+    m1["Substitution"]
+    m2["Span"]
+    m3["PlaceFormDegrees"]
+    m4["Degree"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[GridVanishing.IntegerGrid](IntegerGrid.lean) · [GridVanishing.Substitution](Substitution.lean) · [Elimination.Span](../../../../NumberFields/Elimination/Span.lean) · [Calculus.PlaceFormDegrees](../../../../NumberFields/Calculus/PlaceFormDegrees.lean) · [Substitution.Degree](../../../../NumberFields/AllDegrees/WittCalculus/Substitution/Degree.lean)
 
 ## Files here
 
@@ -53,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | NumberFields | 7 | [GridVanishing/Substitution](Substitution.lean) → [Elimination/Span](../../../../NumberFields/Elimination/Span.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

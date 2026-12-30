@@ -16,17 +16,56 @@ One exit from this directory is [NeighbourhoodMeasure](NeighbourhoodMeasure.lean
 
 [TestIntegral/NeighbourhoodMeasure](NeighbourhoodMeasure.lean) → [ClassPreservation/EmbeddingContinuity](../../ArchimedeanModels/RealGroups/ClassPreservation/EmbeddingContinuity.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [NeighbourhoodMeasure.lean](NeighbourhoodMeasure.lean#L39) at line 39
+## Statement of `absorb`
 
-~~~lean
-theorem nu_pos [MeasurableSpace 𝕜] [BorelSpace 𝕜] {ν : Measure (GL (Fin r) 𝕜)} (hν : NuK ν)
-~~~
+In this directory, [TestIntegral.FactorEstimates](FactorEstimates.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DiagonalUnitaryInverse.lean](DiagonalUnitaryInverse.lean#L91) at line 91
+- $\lbrace S \thinspace e : \mathbb{R} \rbrace$
 
-~~~lean
-theorem diagonal_mul_unitary_eq_norm_sq_mul_star_inv {o : GL (Fin r) 𝕜} (ho : IsUnitaryGL o) (t : Fin r → 𝕜ˣ) (a b : Fin r) :
-~~~
+- $( \mathsf{hS} : 0 \le S )$
+
+- $( \mathsf{he} : e \le 1 / 2 )$
+
+- $( h : S \le e + e \cdot S )$
+
+The conclusion is
+
+$$
+S \le 2 \cdot e
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem absorb
+    {S e : ℝ}
+    (hS : 0 ≤ S)
+    (he : e ≤ 1 / 2)
+    (h : S ≤ e + e * S) :
+    S ≤ 2 * e
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CutoffKernel"]
+    m1["FactorEstimates"]
+    m2["NearIdentity"]
+    m3["Reindexing"]
+    m4["LowerBlockContinuity"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ArchimedeanParameters.CutoffKernel](../../../ArchimedeanParameters/CutoffKernel.lean) · [TestIntegral.FactorEstimates](FactorEstimates.lean) · [TestIntegral.NearIdentity](NearIdentity.lean) · [OrderOfZero.Reindexing](../OrderOfZero/Reindexing.lean) · [TestIntegral.LowerBlockContinuity](LowerBlockContinuity.lean)
 
 ## Files here
 
@@ -65,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanConverse | 1 | [TestIntegral/Main](Main.lean) → [Cutoff/SupportNearIdentity](../../ArchimedeanConverse/Cutoff/SupportNearIdentity.lean) |
 | Heights | 1 | [TestIntegral/NeighbourhoodMeasure](NeighbourhoodMeasure.lean) → [Heights/BoxIntegral](../Heights/BoxIntegral.lean) |
 | InvariantMeasure | 1 | [TestIntegral/DiagonalUnitaryInverse](DiagonalUnitaryInverse.lean) → [InvariantMeasure/UnipotentCoordinates](../InvariantMeasure/UnipotentCoordinates.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

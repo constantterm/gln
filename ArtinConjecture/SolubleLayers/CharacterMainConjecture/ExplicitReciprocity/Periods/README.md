@@ -16,17 +16,54 @@ One exit from this directory is [Defs](Defs.lean), imported by [ExplicitReciproc
 
 [Periods/Defs](Defs.lean) → [Galois/Defs](../Galois/Defs.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L18) at line 18
+## Statement of `hasTheta_iff`
 
-~~~lean
-structure Disc.IsLift (D : Disc p ι X) (R : Subring ℂ_[p]) (x : X) (ev : D.holIn R →+* BdRPlus p) : Prop where
-~~~
+In this directory, [Periods.TeichmullerLift](TeichmullerLift.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L138) at line 138
+- $\lbrace b : \mathsf{BdRPlus} \thinspace p \rbrace$
 
-~~~lean
-theorem Cover.IsMult.per {G : Cover p K ι} {w c} (h : G.IsMult w c) {v : G.X} (hv : ∀ a : K, w (a • v) = psi z a)
-~~~
+- $\lbrace c : \mathbb{C} \mathbf{N1} [ p ] \rbrace$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\mathsf{HasTheta} \thinspace b \thinspace c \leftrightarrow \mathsf{thD} \thinspace p \thinspace b = c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hasTheta_iff
+    {b : BdRPlus p}
+    {c : ℂ_[p]} :
+    HasTheta b c ↔ thD p b = c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["TeichmullerLift"]
+    m2["CanonicalTopology"]
+    m3["LocalFields.Main"]
+    m4["Periods.Main"]
+    m5["Evaluation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Periods.Defs](Defs.lean) · [Periods.TeichmullerLift](TeichmullerLift.lean) · [Periods.CanonicalTopology](CanonicalTopology.lean) · [LocalFields.Main](../LocalFields/Main.lean) · [Periods.Main](Main.lean) · [LubinTate.Evaluation](../LubinTate/Evaluation.lean)
 
 ## Files here
 
@@ -63,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FourierTransform | 2 | [Periods/Main](Main.lean) → [FourierTransform/NormalisedPairing](../FourierTransform/NormalisedPairing.lean) |
 | Families | 1 | [Periods/Main](Main.lean) → [Families/Operators](../Families/Operators.lean) |
 | Galois | 1 | [Periods/Defs](Defs.lean) → [Galois/Defs](../Galois/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

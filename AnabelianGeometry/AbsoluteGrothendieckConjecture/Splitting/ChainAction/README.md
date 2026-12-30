@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [ChainAction/Main](Main.lean) → [Splitting/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L26) at line 26
+## Statement of `re_J_d`
 
-~~~lean
-theorem re_Real : UniformWeightSurfaceGroups.SubAuxiliaryStatement p → Real_Cut p := by
-~~~
+In this directory, [ChainAction.DualityAxioms](DualityAxioms.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DualityAxioms.lean](DualityAxioms.lean#L88) at line 88
+- $( \mathsf{hC} : \mathsf{Chr} \thinspace p \thinspace W \thinspace \mathsf{ab} \thinspace \psi )$
 
-~~~lean
-theorem floorSatisfiesDuality_holds₂ : FloorSatisfiesDuality p := by
-~~~
+- $\lbrace N : \mathsf{Subgroup} \thinspace F \rbrace$
+
+- $( \mathsf{hN} : \forall y \in W , y \in N \to \mathsf{ab} \thinspace y = 0 )$
+
+The conclusion is
+
+$$
+\forall z \in ( \mathsf{al} \thinspace p \thinspace s \thinspace \mathsf{ab} \thinspace \psi \thinspace N ) . J , ( \mathsf{al} \thinspace p \thinspace s \thinspace \mathsf{ab} \thinspace \psi \thinspace N ) . d \thinspace z = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem re_J_d
+    (hC : Chr p W ab ψ)
+    {N : Subgroup F}
+    (hN : ∀ y ∈ W, y ∈ N → ab y = 0) :
+    ∀ z ∈ (al p s ab ψ N).J, (al p s ab ψ N).d z = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FormIdentities"]
+    m1["DualityAxioms"]
+    m2["FoxCrossedHomValues"]
+    m3["TransferStatements"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ChainAction.FormIdentities](FormIdentities.lean) · [ChainAction.DualityAxioms](DualityAxioms.lean) · [ChainAction.FoxCrossedHomValues](FoxCrossedHomValues.lean) · [Splitting.TransferStatements](../TransferStatements.lean)
 
 ## Files here
 
@@ -65,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 1 | [ChainAction/Main](Main.lean) → [Splitting/Main](../Main.lean) |
 | TransferStatements.lean | 1 | [ChainAction/DualityAxioms](DualityAxioms.lean) → [Splitting/TransferStatements](../TransferStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

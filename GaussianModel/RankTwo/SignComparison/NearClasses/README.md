@@ -16,17 +16,47 @@ One exit from this directory is [Defs](Defs.lean), imported by [SignComparison/L
 
 [NearClasses/Defs](Defs.lean) → [Legs/Main](../Legs/Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L11) at line 11
+## Statement of `value_dual_dual`
 
-~~~lean
-structure HasNear : Prop where
-~~~
+In this directory, [NearClasses.ReflectionInvariance](ReflectionInvariance.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L39) at line 39
+- $( g \thinspace m )$
 
-~~~lean
-theorem reciprocal : ∀ᶠ F in typicalFar X.W, ∀ f (good : F.IsGood X.R f), ∃ η, Reciprocal X.Q φ good η ∧
-~~~
+The conclusion is
+
+$$
+S . \mathsf{value} \thinspace ( \mathsf{dual} \thinspace ( \mathsf{dual} \thinspace g ) ) \thinspace m = S . \mathsf{value} \thinspace g \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem value_dual_dual
+    (g m) :
+    S.value (dual (dual g)) m = S.value g m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LawAgreement"]
+    m1["ReflectionInvariance"]
+    m2["FixedPointLaw"]
+    m3["Defs"]
+    m4["DualNet"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[NearClasses.LawAgreement](LawAgreement.lean) · [NearClasses.ReflectionInvariance](ReflectionInvariance.lean) · [Limit.FixedPointLaw](../../Lift/NearModule/Limit/FixedPointLaw.lean) · [MirrorSymmetry.Defs](../../Points/RandomPoints/MirrorSymmetry/Defs.lean) · [NearClasses.DualNet](DualNet.lean)
 
 ## Files here
 
@@ -67,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Cuts | 1 | [NearClasses/Main](Main.lean) → [Cuts/NearClassProjection](../Cuts/NearClassProjection.lean) |
 | Legs | 1 | [NearClasses/Defs](Defs.lean) → [Legs/Main](../Legs/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [Ultrapower](Ultrapower.lean), imported by [Selm
 
 [Analysis/Ultrapower](Ultrapower.lean) → [Ultrapowers/FaithfulFlatness](../../SelmerGroups/Ultrapowers/FaithfulFlatness.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Ultrapower.lean](Ultrapower.lean#L222) at line 222
+## Statement of `HasLim.unique`
 
-~~~lean
-theorem HasLim.inv (h : HasLim a z) (hz : z ≠ 0) : HasLim (fun m => (a m)⁻¹) z⁻¹ := by
-~~~
+In this directory, [Analysis.Ultrapower](Ultrapower.lean#L72) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Estermann.lean](Estermann.lean#L118) at line 118
+- $( h : \mathsf{HasLim} \thinspace a \thinspace z )$
 
-~~~lean
-theorem far : ∃ C ≥ (1 : ℝ), ∀ {M U ε : ℝ}, 1 ≤ M → 1 ≤ U → 0 ≤ ε →
-~~~
+- $( k : \mathsf{HasLim} \thinspace a \thinspace w )$
+
+The conclusion is
+
+$$
+z = w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem HasLim.unique
+    (h : HasLim a z)
+    (k : HasLim a w) :
+    z = w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Ultrapower"]
+    m1["FaithfulFlatness"]
+    m2["Family"]
+    m3["UnitBall"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[Analysis.Ultrapower](Ultrapower.lean) · [Ultrapowers.FaithfulFlatness](../../SelmerGroups/Ultrapowers/FaithfulFlatness.lean) · [ZetaCocycles.Family](../../ZetaCocycles/Family.lean) · [Lagrangians.UnitBall](../../Lagrangians/UnitBall.lean)
 
 ## Files here
 
@@ -56,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisFields | 1 | [Analysis/Ultrapower](Ultrapower.lean) → [CochainOperators/CompletedGroupRings](../../../GaloisFields/Statements/CochainOperators/CompletedGroupRings.lean) |
 | Lagrangians | 1 | [Analysis/Ultrapower](Ultrapower.lean) → [Lagrangians/UnitBall](../../Lagrangians/UnitBall.lean) |
 | SelmerGroups | 1 | [Analysis/Ultrapower](Ultrapower.lean) → [Ultrapowers/FaithfulFlatness](../../SelmerGroups/Ultrapowers/FaithfulFlatness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

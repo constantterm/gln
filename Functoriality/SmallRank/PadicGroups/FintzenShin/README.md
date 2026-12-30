@@ -16,17 +16,55 @@ One exit from this directory is [DegreeOneReduction](DegreeOneReduction.lean), i
 
 [FintzenShin/DegreeOneReduction](DegreeOneReduction.lean) → [UnitaryU22/HeckeSystem](../../AutomorphicForms/UnitaryU22/HeckeSystem.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DegreeOneReduction.lean](DegreeOneReduction.lean#L190) at line 190
+## Statement of `upperTriangular_mul_apply_eq_zero₂`
 
-~~~lean
-theorem psi_ne {n : ℕ} [NeZero n] (ψ : Multiplicative (ZMod n) →* ℂˣ) (h : ψ ≠ 1) {x : ZMod n} (hx : IsUnit x) :
-~~~
+In this directory, [FintzenShin.ParahoricBruhatDecomposition](ParahoricBruhatDecomposition.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ParahoricBruhatDecomposition.lean](ParahoricBruhatDecomposition.lean#L736) at line 736
+- $\lbrace x \thinspace y : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace a ) \thinspace ( \mathsf{Fin} \thinspace a ) \thinspace F \rbrace$
 
-~~~lean
-theorem fsEx : FintzenShinPairExists₂ := by
-~~~
+- $( \mathsf{hx} : \forall i \thinspace j , j \lt i \to x \thinspace i \thinspace j = 0 )$
+
+- $( \mathsf{hy} : \forall i \thinspace j , j \lt i \to y \thinspace i \thinspace j = 0 )$
+
+The conclusion is
+
+$$
+\forall i \thinspace j , j \lt i \to ( x \cdot y ) \thinspace i \thinspace j = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem upperTriangular_mul_apply_eq_zero₂
+    {x y : Matrix (Fin a) (Fin a) F}
+    (hx : ∀ i j, j < i → x i j = 0)
+    (hy : ∀ i j, j < i → y i j = 0) :
+    ∀ i j, j < i → (x * y) i j = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalFieldParahorics"]
+    m1["ParahoricBruhat<br/>Decomposition"]
+    m2["AbstractDatum"]
+    m3["ParahoricOrders"]
+    m4["SphericalOperators"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ParahoricTypes.LocalFieldParahorics](../ParahoricTypes/LocalFieldParahorics.lean) · [FintzenShin.ParahoricBruhatDecomposition](ParahoricBruhatDecomposition.lean) · [DefiniteUnitaryGroups.AbstractDatum](../../AutomorphicForms/DefiniteUnitaryGroups/AbstractDatum.lean) · [ParahoricTypes.ParahoricOrders](../ParahoricTypes/ParahoricOrders.lean) · [QuasiSplitUnitary.SphericalOperators](../../../../Reciprocity/RegularWeight/AutomorphicForms/QuasiSplitUnitary/SphericalOperators.lean) · [DegreeShiftingUnramified.Main](../../HeckeAlgebras/DegreeShiftingUnramified/Main.lean)
 
 ## Files here
 
@@ -57,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 1 | [FintzenShin/DegreeOneReduction](DegreeOneReduction.lean) → [UnitaryU22/HeckeSystem](../../AutomorphicForms/UnitaryU22/HeckeSystem.lean) |
 | ClassFieldTheory | 1 | [FintzenShin/ParahoricBruhatDecomposition](ParahoricBruhatDecomposition.lean) → [ChevalleyCongruence/DegreeOneModuli](../../ClassFieldTheory/ChevalleyCongruence/DegreeOneModuli.lean) |
 | Reciprocity | 1 | [FintzenShin/ParahoricBruhatDecomposition](ParahoricBruhatDecomposition.lean) → [QuasiSplitUnitary/SphericalOperators](../../../../Reciprocity/RegularWeight/AutomorphicForms/QuasiSplitUnitary/SphericalOperators.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

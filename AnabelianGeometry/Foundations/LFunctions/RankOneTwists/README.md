@@ -16,17 +16,51 @@ One exit from this directory is [CoverConductors](CoverConductors.lean), importe
 
 [RankOneTwists/CoverConductors](CoverConductors.lean) → [FrobeniusCounts/Part03](../FrobeniusCounts/Part03.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CoverConductors.lean](CoverConductors.lean#L118) at line 118
+## Statement of `up1`
 
-~~~lean
-theorem cd_of_le (hf : IsHeckeCharacterModDivisor f ch) (h : MatchesFrobeniusOffPlaces p b pi f.support ch (up _ χ)) (hZ : Z.Finite) (hχ : IsOpenKernelRepresentation H (InertiaOff₂ Z) (o1 χ)) (hM : ∀ x …
-~~~
+In this directory, [RankOneTwists.Main](Main.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConductorBound.lean](ConductorBound.lean#L27) at line 27
+- $( V : \mathbf{N1} \thinspace K )$
 
-~~~lean
-theorem fb (hR : Rec) (hK : HeckeReciprocalRoots) (hE : E1) (hI : FieldOfCoverExists) (hD : DD) (hF : DifferentInCovers) (hA : A0) (hG : G5) (hB : IsFunctionFieldCharPrimeToEll l p ka K) (hs : s ≠ ⊤) (h…
-~~~
+Here $\mathbf{N1}$ denotes `ValuationSubring`, $\mathbf{N2}$ denotes `ClosureValuationSubring`.
+
+The conclusion is
+
+$$
+\exists s : \mathbf{N2} \thinspace K , \mathsf{below} \thinspace s = V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem up1
+    (V : ValuationSubring K) :
+    ∃ s : ClosureValuationSubring K, below s = V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConductorBound"]
+    m1["Main"]
+    m2["Reciprocity"]
+    m3["GaloisCharacter"]
+    m4["KroneckerEigenvalues"]
+    m5["ExistenceUniqueness"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RankOneTwists.ConductorBound](ConductorBound.lean) · [RankOneTwists.Main](Main.lean) · [ArtinSchreierCharacter.Reciprocity](../../ClassFieldTheory/ArtinSchreierCharacter/Reciprocity.lean) · [ArtinSchreierCharacter.GaloisCharacter](../../ClassFieldTheory/ArtinSchreierCharacter/GaloisCharacter.lean) · [ProductFormula.KroneckerEigenvalues](../ProductFormula/KroneckerEigenvalues.lean) · [FunctionFieldReciprocity.ExistenceUniqueness](../../ClassFieldTheory/FunctionFieldReciprocity/ExistenceUniqueness.lean)
 
 ## Files here
 
@@ -64,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FrobeniusCounts | 2 | [RankOneTwists/ConductorBound](ConductorBound.lean) → [FrobeniusCounts/LinearTerms](../FrobeniusCounts/LinearTerms.lean) |
 | FrobeniusSums | 2 | [RankOneTwists/CoverConductors](CoverConductors.lean) → [FrobeniusSums/RemovingEulerFactors](../FrobeniusSums/RemovingEulerFactors.lean) |
 | GaloisRepresentations | 2 | [RankOneTwists/Main](Main.lean) → [FunctionFieldBaseChange/ClosureIdentification](../../GaloisRepresentations/FunctionFieldBaseChange/ClosureIdentification.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

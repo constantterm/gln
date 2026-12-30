@@ -16,17 +16,49 @@ One exit from this directory is [ScalarAgreement](ScalarAgreement.lean), importe
 
 [MultipleCovers/ScalarAgreement](ScalarAgreement.lean) → [IteratedAveraging/FiltrationSteps](../IteratedAveraging/FiltrationSteps.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [ScalarAgreement.lean](ScalarAgreement.lean#L74) at line 74
+## Statement of `mem_along`
 
-~~~lean
-theorem over_small (T : R.Thin U) (p : 0 < t) {A : Native X} (L : A.Limit) {s} (m : s ∈ smallRing R.ready.B.toFibration) :
-~~~
+In this directory, [MultipleCovers.MultipleCoverTest](MultipleCoverTest.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SecondAveragingBlocks.lean](SecondAveragingBlocks.lean#L179) at line 179
+- $\lbrace v \rbrace$
 
-~~~lean
-theorem fades_unlifted (s : Subquotient₃.Script list δ n g H) {f' : ScaledKernel κ' t'} (based : Subquotient₃.IsWide δ f') (t0 : 0 < t') (a0 : 0 ≤ s.a) {Y' V : ∀ i, (L i).host.Sub}
-~~~
+The conclusion is
+
+$$
+v \in \mathsf{along} \thinspace J \thinspace U \leftrightarrow ( \forall i , v \thinspace i \in U ) \land \forall i \notin J , v \thinspace i = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_along
+    {v} :
+    v ∈ along J U ↔ (∀ i, v i ∈ U) ∧ ∀ i ∉ J, v i = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["MultipleCoverTest"]
+    m2["FreeLattice"]
+    m3["SubspaceFiltration"]
+    m4["MultipleCovers"]
+    m5["FreeDoubledCover"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[MultipleCovers.Defs](Defs.lean) · [MultipleCovers.MultipleCoverTest](MultipleCoverTest.lean) · [Boxes.FreeLattice](../../Local/Subquotient/Boxes/FreeLattice.lean) · [Cone.SubspaceFiltration](../Cone/SubspaceFiltration.lean) · [SheafSequences.MultipleCovers](../SheafSequences/MultipleCovers.lean) · [RegularityAlongPolarisation.FreeDoubledCover](../RegularityAlongPolarisation/FreeDoubledCover.lean)
 
 ## Files here
 
@@ -73,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RegularityAlongPolarisation | 3 | [MultipleCovers/LatticeIntersections](LatticeIntersections.lean) → [RegularityAlongPolarisation/SecondEstimates](../RegularityAlongPolarisation/SecondEstimates.lean) |
 | CornerBounds | 2 | [MultipleCovers/FrameScalars](FrameScalars.lean) → [CornerBounds/OneSidedFamilyBound](../CornerBounds/OneSidedFamilyBound.lean) |
 | SheafSequences | 2 | [MultipleCovers/MultipleCoverTest](MultipleCoverTest.lean) → [SheafSequences/MultipleCovers](../SheafSequences/MultipleCovers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

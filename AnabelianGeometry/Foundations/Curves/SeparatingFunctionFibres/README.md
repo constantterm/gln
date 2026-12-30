@@ -16,17 +16,53 @@ One exit from this directory is [FibreProductLemmas](FibreProductLemmas.lean), i
 
 [SeparatingFunctionFibres/FibreProductLemmas](FibreProductLemmas.lean) → [DivisorPushforward/Main](../../EllipticCurves/DivisorPushforward/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FibreProductLemmas.lean](FibreProductLemmas.lean#L73) at line 73
+## Statement of `sub_algebraMap_ne_zero_of_transcendental₂`
 
-~~~lean
-theorem valuation_ne_zero_of_isUnif₃ {K F : Type} [Field K] [Field F] [Algebra K F] (V : B.HPlace K F) (t : F)
-~~~
+In this directory, [SeparatingFunctionFibres.ValuationLemmas](ValuationLemmas.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statements.lean](Statements.lean#L9) at line 9
+- $\lbrace f : L \rbrace$
 
-~~~lean
-def IsRankJumpData {k L : Type} [Field k] [Field L] [Algebra k L] (p al : ℕ) (c : HPlace k L) (f : L) (d : ℕ)
-~~~
+- $( \mathsf{hf} : \mathsf{Transcendental} \thinspace k \thinspace f )$
+
+- $( w : k )$
+
+The conclusion is
+
+$$
+f - \mathsf{algebraMap} \thinspace k \thinspace L \thinspace w \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sub_algebraMap_ne_zero_of_transcendental₂
+    {f : L}
+    (hf : Transcendental k f)
+    (w : k) :
+    f - algebraMap k L w ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExponentStatement"]
+    m1["ValuationLemmas"]
+    m2["SinglePoleOrder"]
+    m3["BasicProperties"]
+    m4["GenericFibreCount"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SeparatingFunctionFibres.ExponentStatement](ExponentStatement.lean) · [SeparatingFunctionFibres.ValuationLemmas](ValuationLemmas.lean) · [SeparatingFunctionFibres.SinglePoleOrder](SinglePoleOrder.lean) · [Curves.BasicProperties](../../CurvesGoodReduction/Curves/BasicProperties.lean) · [SeparatingFunctionFibres.GenericFibreCount](GenericFibreCount.lean)
 
 ## Files here
 
@@ -66,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EllipticCurves | 1 | [SeparatingFunctionFibres/FibreProductLemmas](FibreProductLemmas.lean) → [DivisorPushforward/Main](../../EllipticCurves/DivisorPushforward/Main.lean) |
 | Heights | 1 | [SeparatingFunctionFibres/FibreProductLemmas](FibreProductLemmas.lean) → [FunctionFields/BezoutCount](../../Heights/FunctionFields/BezoutCount.lean) |
 | PoleOrders | 1 | [SeparatingFunctionFibres/ValueAtPlaceStatement](ValueAtPlaceStatement.lean) → [PoleOrders/Statements](../PoleOrders/Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

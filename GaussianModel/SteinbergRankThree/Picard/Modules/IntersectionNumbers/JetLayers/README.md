@@ -16,17 +16,48 @@ One exit from this directory is [DiagonalLayer](DiagonalLayer.lean), imported by
 
 [JetLayers/DiagonalLayer](DiagonalLayer.lean) → [IntersectionNumbers/JetLayers](../JetLayers.lean) → … 15 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [DiagonalLayer.lean](DiagonalLayer.lean#L68) at line 68
+## Statement of `area_lt_add`
 
-~~~lean
-theorem area_mul_le_raw_diagonal_layer (m : T ∈ v.frames) (m' : q ∈ v.frames) (f : S.Fits T E) (f' : S.Fits q E) (d : Disjoint q.sites T.sites) (cn : v.const N)
-~~~
+In this directory, [JetLayers.DiagonalLayer](DiagonalLayer.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ThinLayer.lean](ThinLayer.lean#L61) at line 61
+- $( B : \mathsf{Profile} \thinspace G )$
 
-~~~lean
-theorem eventually_thin_excess_jets_le (a : v.dom T A) (p : 0 < ε) : ∀ᶠ α : Profile G in thin G, ∀ (u : G) (B C), S.Fits T C → B ≤ C → C ≤ B + α.about u →
-~~~
+- $( z : C \ne 0 )$
+
+The conclusion is
+
+$$
+B . \mathsf{area} \lt ( B + C ) . \mathsf{area}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem area_lt_add
+    (B : Profile G)
+    (z : C ≠ 0) :
+    B.area < (B + C).area
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ThinLayer"]
+    m1["DiagonalLayer"]
+    m2["Basic"]
+    m3["JetLayers"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[JetLayers.ThinLayer](ThinLayer.lean) · [JetLayers.DiagonalLayer](DiagonalLayer.lean) · [Hull.Basic](../../../../../MaassForms/Variety/Hull/Basic.lean) · [IntersectionNumbers.JetLayers](../JetLayers.lean)
 
 ## Files here
 
@@ -53,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | JetLayers.lean | 1 | [JetLayers/DiagonalLayer](DiagonalLayer.lean) → [IntersectionNumbers/JetLayers](../JetLayers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

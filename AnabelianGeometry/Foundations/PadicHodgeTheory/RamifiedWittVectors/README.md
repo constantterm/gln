@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [PadicHodgeTheory
 
 [RamifiedWittVectors/Main](Main.lean) → [FrobeniusFixedField/Reduction](../FrobeniusFixedField/Reduction.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `mem_iff`
 
-~~~lean
-theorem M1_of : M1 := PadicSections.G.RamifiedWittAssembly.glue PadicSections.G.RamifiedWittLocalization.loc_of PadicSections.G.RamifiedWittIntegralRing.int_of
-~~~
+In this directory, [RamifiedWittVectors.AveragingIdempotent](AveragingIdempotent.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PowerMinusOneUnit.lean](PowerMinusOneUnit.lean#L49) at line 49
+- $( x : T )$
 
-~~~lean
-theorem exists_inverse_pow_sub_one (f : ℕ) (hf : 0 < f) : ∃ nu : ℤ_[l], nu * ((l ^ f - 1 : ℕ) : ℤ_[l]) = 1 := by
-~~~
+The conclusion is
+
+$$
+x \in \mathsf{Ideal} . \mathsf{span} \thinspace \lbrace 1 - \mathsf{ei} \thinspace w \thinspace n \thinspace u \rbrace \leftrightarrow \mathsf{ei} \thinspace w \thinspace n \thinspace u \cdot x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_iff
+    (x : T) :
+    x ∈ Ideal.span {1 - ei w n u} ↔ ei w n u * x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AveragingIdempotent"]
+    m1["UniformizerComplete"]
+    m2["TensorQuotient"]
+    m3["QuotientDecomposition"]
+    m4["TensorConstruction"]
+    m0 --> m1
+    m0 --> m2
+    m2 --> m3
+    m1 --> m4
+```
+
+[RamifiedWittVectors.AveragingIdempotent](AveragingIdempotent.lean) · [RamifiedWittVectors.UniformizerComplete](UniformizerComplete.lean) · [RamifiedWittVectors.TensorQuotient](TensorQuotient.lean) · [RamifiedWittVectors.QuotientDecomposition](QuotientDecomposition.lean) · [RamifiedWittVectors.TensorConstruction](TensorConstruction.lean)
 
 ## Files here
 
@@ -85,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FrobeniusFixedField | 1 | [RamifiedWittVectors/Main](Main.lean) → [FrobeniusFixedField/Reduction](../FrobeniusFixedField/Reduction.lean) |
 | RigidGeometry | 1 | [RamifiedWittVectors/PowerMinusOneUnit](PowerMinusOneUnit.lean) → [AffinoidAlgebra/LeadingTerm](../../RigidGeometry/AffinoidAlgebra/LeadingTerm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

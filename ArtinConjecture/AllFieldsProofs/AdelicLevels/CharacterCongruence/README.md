@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [AdelicLevels/Hig
 
 [CharacterCongruence/Main](Main.lean) → [HighestWeightCharacter/Congruence](../HighestWeightCharacter/Congruence.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L69) at line 69
+## Statement of `cyc_conj`
 
-~~~lean
-theorem c1 (k : CharactersWithLocalConditions.Fld) [NumberField k] [IsCMField k] (n : ℕ) (unr : UnitaryLift.Unr k) (so : SimpleTraceFormula.Soft k (2 * n + 1)) (p : ℕ)
-~~~
+In this directory, [CharacterCongruence.RootsOfUnity](RootsOfUnity.lean#L271) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnitNorm.lean](UnitNorm.lean#L15) at line 15
+- $\lbrace \zeta \thinspace \eta : \mathbf{N1} . \mathsf{Ql} \thinspace p \rbrace$
 
-~~~lean
-theorem nr_Nw_of_valued_eq_one {w : Pl k} (hz : ∃ ζ : Fv k w, IsPrimitiveRoot ζ p) {d : Fv k w} (hd : Valued.v d = 1) :
-~~~
+- $( h \zeta : \mathbf{N2} \thinspace \zeta \thinspace p )$
+
+- $( h \eta : \mathbf{N2} \thinspace \eta \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `AutomorphyLiftingStatement`, $\mathbf{N2}$ denotes `IsPrimitiveRoot`.
+
+The conclusion is
+
+$$
+\exists g : G \thinspace p , g \thinspace \zeta = \eta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cyc_conj
+    {ζ η : AutomorphyLiftingStatement.Ql p}
+    (hζ : IsPrimitiveRoot ζ p)
+    (hη : IsPrimitiveRoot η p) :
+    ∃ g : G p, g ζ = η
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Embeddings"]
+    m1["RootsOfUnity"]
+    m2["UnitNorm"]
+    m3["FermatLittleTheorem"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[CharacterCongruence.Embeddings](Embeddings.lean) · [CharacterCongruence.RootsOfUnity](RootsOfUnity.lean) · [CharacterCongruence.UnitNorm](UnitNorm.lean) · [CharacterCongruence.FermatLittleTheorem](FermatLittleTheorem.lean) · [CharacterCongruence.Main](Main.lean)
 
 ## Files here
 
@@ -56,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | HighestWeightCharacter | 1 | [CharacterCongruence/Main](Main.lean) → [HighestWeightCharacter/Congruence](../HighestWeightCharacter/Congruence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

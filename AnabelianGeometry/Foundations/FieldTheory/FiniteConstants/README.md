@@ -16,17 +16,63 @@ One exit from this directory is [Main](Main.lean), imported by [FieldTheory/Fibr
 
 [FiniteConstants/Main](Main.lean) → [Fibration/AlgebraicClosureGenerators](../Fibration/AlgebraicClosureGenerators.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L27) at line 27
+## Statement of `finiteDimensional_algebraicClosure_of_essFiniteType`
 
-~~~lean
-theorem ConjugationAuxiliaryProofs.algebraicConstantsFinite_holds : PadicSections.G.LevelZeroConjugationFacts.AlgebraicConstantsFinite := by
-~~~
+In this directory, [FiniteConstants.Main](Main.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LinearIndependence.lean](LinearIndependence.lean#L43) at line 43
+- $\lbrace K \thinspace F : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem cFinCoreA_linIndepE {K F ι κ : Type} [Field K] [Field F] [Algebra K F]
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $[ \mathsf{Algebra} \thinspace K \thinspace F ]$
+
+- $[ \mathsf{Algebra} . \mathsf{EssFiniteType} \thinspace K \thinspace F ]$
+
+Here $\mathbf{N1}$ denotes `FiniteDimensional`, $\mathbf{N2}$ denotes `algebraicClosure`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace K \thinspace ( \mathbf{N2} \thinspace K \thinspace F )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem finiteDimensional_algebraicClosure_of_essFiniteType
+    {K F : Type}
+    [Field K]
+    [Field F]
+    [Algebra K F]
+    [Algebra.EssFiniteType K F] :
+    FiniteDimensional K (algebraicClosure K F)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LinearIndependence"]
+    m1["Main"]
+    m2["FrobeniusConjugacy"]
+    m3["AlgebraicClosure<br/>Generators"]
+    m4["ConstantsFinite"]
+    m5["ConditionalMain"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[FiniteConstants.LinearIndependence](LinearIndependence.lean) · [FiniteConstants.Main](Main.lean) · [Foundations.FrobeniusConjugacy](../../FrobeniusConjugacy.lean) · [Fibration.AlgebraicClosureGenerators](../Fibration/AlgebraicClosureGenerators.lean) · [ConstantFieldDegree.ConstantsFinite](../ConstantFieldDegree/ConstantsFinite.lean) · [ReconstructionThirdStep.ConditionalMain](../../Assembly/ReconstructionThirdStep/ConditionalMain.lean)
 
 ## Files here
 
@@ -57,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConstantAutomorphismLimits | 1 | [FiniteConstants/Main](Main.lean) → [ConstantAutomorphismLimits/Part01](../ConstantAutomorphismLimits/Part01.lean) |
 | ConstantFieldDegree | 1 | [FiniteConstants/Main](Main.lean) → [ConstantFieldDegree/ConstantsFinite](../ConstantFieldDegree/ConstantsFinite.lean) |
 | Curves | 1 | [FiniteConstants/Main](Main.lean) → [CorrespondenceSurjective/FiniteSubfield](../../Curves/CorrespondenceSurjective/FiniteSubfield.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

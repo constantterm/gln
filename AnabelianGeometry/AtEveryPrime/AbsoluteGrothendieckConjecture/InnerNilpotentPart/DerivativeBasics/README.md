@@ -16,17 +16,54 @@ One exit from this directory is [Basic](Basic.lean), imported by [AllJets/DepthF
 
 [DerivativeBasics/Basic](Basic.lean) → [DepthFour/Main](../../AllJets/DepthFour/Main.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L104) at line 104
+## Statement of `xt_one_mem_fn_of_isHom_atEveryPrime`
 
-~~~lean
-theorem basicProperties_derivative_of_prime_atEveryPrime (p : ℕ) [Fact p.Prime] : BasicProperties₂AtEveryPrime p := fun B c _ hT _ hV =>
-~~~
+In this directory, [DerivativeBasics.HomomorphismWeights](HomomorphismWeights.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HomomorphismWeights.lean](HomomorphismWeights.lean#L81) at line 81
+- $\lbrace \varphi : V \to \mathbb{C} \mathbf{N1} [ p ] \rbrace$
 
-~~~lean
-theorem mem_weightHomSpan_of_derivative_eq_atEveryPrime {k : ℤ} {φ : V → ℂ_[p]} (hφ : φ ∈ HomsKillingCusps p V) {f : F → ℂ_[p]} (hf : f ∈ Fn p (ac p ρ))
-~~~
+- $( h \varphi : \mathbf{N2} \thinspace p \thinspace V \thinspace \varphi )$
+
+Here $\mathbf{N1}$ denotes `_`, $\mathbf{N2}$ denotes `isContinuousHomToCp`.
+
+The conclusion is
+
+$$
+\mathsf{xt} \thinspace p \thinspace V \thinspace 1 \thinspace \varphi \in \mathsf{Fn} \thinspace p \thinspace ( \mathsf{ac} \thinspace p \thinspace \rho )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem xt_one_mem_fn_of_isHom_atEveryPrime
+    {φ : V → ℂ_[p]}
+    (hφ : isContinuousHomToCp p V φ) :
+    xt p V 1 φ ∈ Fn p (ac p ρ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalityProductRule"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Inner<br/>NilpotentPart.DerivativeBasics.HomomorphismWeights"]
+    m2["Main"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.Inner<br/>NilpotentPart.DerivativeBasics.HomomorphismWeights"]
+    m4["Basic"]
+    m5["Conjugation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[DerivativeBasics.LocalityProductRule](LocalityProductRule.lean) · [DerivativeBasics.HomomorphismWeights](HomomorphismWeights.lean) · [PolynomialDifferences.Main](../../FirstOrderJets/PolynomialDifferences/Main.lean) · [DerivativeBasics.HomomorphismWeights](../../../../AbsoluteGrothendieckConjecture/InnerNilpotentPart/DerivativeBasics/HomomorphismWeights.lean) · [DerivativeBasics.Basic](Basic.lean) · [DerivativeBasics.Conjugation](Conjugation.lean)
 
 ## Files here
 
@@ -61,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllJets | 13 | [DerivativeBasics/Basic](Basic.lean) → [DepthFour/Main](../../AllJets/DepthFour/Main.lean) |
 | AuxiliaryTheorems.lean | 2 | [DerivativeBasics/ConjugationInnerDerivation](ConjugationInnerDerivation.lean) → [InnerNilpotentPart/AuxiliaryTheorems](../AuxiliaryTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

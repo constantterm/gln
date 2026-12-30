@@ -16,17 +16,50 @@ One exit from this directory is [QuotientCardinality](QuotientCardinality.lean),
 
 [PadicPoints/QuotientCardinality](QuotientCardinality.lean) → [LocalValues/NearModulesEnv](../../../../PadicPeriodBound/TranscendenceDegreeOne/Families/LocalValues/NearModulesEnv.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [QuotientCardinality.lean](QuotientCardinality.lean#L99) at line 99
+## Statement of `PadicLagrangeInterpolation.e1`
 
-~~~lean
-theorem exists_ideal_residue_quotient [FiniteDimensional ℚ_[p] k] {r : ℕ} (h : 0 < r) {V : Subring ℂ_[p]} (hV : ∀ x, x ∈ V ↔ x ∈ k ∧ ‖x‖ ≤ 1) :
-~~~
+In this directory, [PadicPoints.LagrangeInterpolation](LagrangeInterpolation.lean#L141) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L9) at line 9
+- $( M \thinspace a : \mathbb{N} )$
 
-~~~lean
-def PadicSubfieldElementCondition (k : IntermediateField ℚ_[p] ℂ_[p]) (x : ℂ_[p]) : Prop := x ∈ k ∧ ‖x‖ ≤ 1
-~~~
+- $( h : 1 \le a )$
+
+The conclusion is
+
+$$
+M + 1 + M \cdot ( a - 1 ) + ( a - 1 ) = ( M + 1 ) \cdot a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem PadicLagrangeInterpolation.e1
+    (M a : ℕ)
+    (h : 1 ≤ a) :
+    M + 1 + M * (a - 1) + (a - 1) = (M + 1) * a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["LagrangeInterpolation"]
+    m2["FrameLeftInverseEnv"]
+    m3["QuotientCardinality"]
+    m4["NearlyInvertibleEnv"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[PadicPoints.Defs](Defs.lean) · [PadicPoints.LagrangeInterpolation](LagrangeInterpolation.lean) · [LocalValues.FrameLeftInverseEnv](../../../../PadicPeriodBound/TranscendenceDegreeOne/Families/LocalValues/FrameLeftInverseEnv.lean) · [PadicPoints.QuotientCardinality](QuotientCardinality.lean) · [LocalValues.NearlyInvertibleEnv](../../../../PadicPeriodBound/TranscendenceDegreeOne/Families/LocalValues/NearlyInvertibleEnv.lean)
 
 ## Files here
 
@@ -64,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PadicPeriodBound | 9 | [PadicPoints/QuotientCardinality](QuotientCardinality.lean) → [LocalValues/NearModulesEnv](../../../../PadicPeriodBound/TranscendenceDegreeOne/Families/LocalValues/NearModulesEnv.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

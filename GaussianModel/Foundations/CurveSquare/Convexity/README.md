@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Curv
 
 [Convexity/Main](Main.lean) → [CurveSquare/Main](../Main.lean) → … 3 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L88) at line 88
+## Statement of `fin_of_below`
 
-~~~lean
-theorem Fin.conv_open (f : C.Fin ψ) (r : IsOpenProfile ρ) : C.Fin (conv ψ ρ) := by
-~~~
+In this directory, [Convexity.Main](Main.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Convolution.lean](Convolution.lean#L46) at line 46
+- $( h : \forall a \gt 0 , C . \mathsf{Below} \thinspace \psi \thinspace a \thinspace c )$
 
-~~~lean
-theorem conv_near (p : IsProfile ψ) (hε : 0 < ε) :
-~~~
+The conclusion is
+
+$$
+C . \mathsf{Fin} \thinspace \psi \land C . E \thinspace \psi \le c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fin_of_below
+    (h : ∀ a > 0, C.Below ψ a c) :
+    C.Fin ψ ∧ C.E ψ ≤ c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Convolution"]
+    m1["Convexity.Main"]
+    m2["Sum"]
+    m3["Energy"]
+    m4["CurveSquare.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Convexity.Convolution](Convolution.lean) · [Convexity.Main](Main.lean) · [Convexity.Sum](Sum.lean) · [CurveSquare.Energy](../Energy.lean) · [CurveSquare.Main](../Main.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 1 | [Convexity/Main](Main.lean) → [CurveSquare/Main](../Main.lean) |
 | Motives | 1 | [Convexity/Convolution](Convolution.lean) → [Reductions/Curve](../../Motives/Reductions/Curve.lean) |
 | RankTwo | 1 | [Convexity/RiemannSumBoundsCost](RiemannSumBoundsCost.lean) → [Division/Multiplication](../../../RankTwo/Square/Division/Multiplication.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

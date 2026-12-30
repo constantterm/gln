@@ -16,17 +16,53 @@ One exit from this directory is [MarkedSystems](MarkedSystems.lean), imported by
 
 [VertexCurves/MarkedSystems](MarkedSystems.lean) → [Curves/Part03](../../../ProPGrothendieckConjecture/SurfaceGroupActions/OnePuncture/Curves/Part03.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MarkedSystems.lean](MarkedSystems.lean#L64) at line 64
+## Statement of `vertexStabilizerProj_ker`
 
-~~~lean
-theorem marked_extension_of_cyclotomic_powers [T2Space E] (π : E →* Γ) {n : ℕ} (x : Fin n → π.ker)
-~~~
+In this directory, [VertexCurves.StabiliserExtension](StabiliserExtension.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Curves.lean](Curves.lean#L11) at line 11
+$$
+( a : \mathbf{N1}_{2} \thinspace G \thinspace v )
+$$
 
-~~~lean
-theorem vertexCurves_holds : Crv_Cut p := by
-~~~
+Here $\mathbf{N1}$ denotes `VertexStabiliser`, $\mathbf{N2}$ denotes `vertexStabilizerProj`.
+
+The conclusion is
+
+$$
+a \in ( \mathbf{N2} \thinspace G \thinspace v ) . \mathsf{ker} \leftrightarrow \pi \thinspace a = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem vertexStabilizerProj_ker
+    (a : VertexStabiliser₂ G v) :
+    a ∈ (vertexStabilizerProj G v).ker ↔ π a = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["VertexCurve"]
+    m1["StabiliserExtension"]
+    m2["CuspsAndCapping"]
+    m3["VertexCurveTransport"]
+    m4["MarkedCusps"]
+    m5["StabiliserNodeCondition"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[InducedIsomorphisms.VertexCurve](../InducedIsomorphisms/VertexCurve.lean) · [VertexCurves.StabiliserExtension](StabiliserExtension.lean) · [Assembly.CuspsAndCapping](../../ProPCurveGroup/Assembly/CuspsAndCapping.lean) · [VertexCurves.VertexCurveTransport](VertexCurveTransport.lean) · [VertexCurves.MarkedCusps](MarkedCusps.lean) · [VertexCurves.StabiliserNodeCondition](StabiliserNodeCondition.lean)
 
 ## Files here
 
@@ -76,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 3 | [VertexCurves/VertexCurveTransport](VertexCurveTransport.lean) → [VertexCurves/VertexCurveTransport](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/NodalCurves/VertexCurves/VertexCurveTransport.lean) |
 | LevelComparison | 2 | [VertexCurves/MarkedSystems](MarkedSystems.lean) → [Levels/Functoriality](../../LevelComparison/Levels/Functoriality.lean) |
 | TreeAndVertexCurves.lean | 2 | [VertexCurves/Curves](Curves.lean) → [NodalCurves/TreeAndVertexCurves](../TreeAndVertexCurves.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

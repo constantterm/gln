@@ -16,17 +16,50 @@ One exit from this directory is [Growth](Growth.lean), imported by [Elimination/
 
 [Birational/Growth](Growth.lean) → [Root/PrimitiveElement](../Elimination/Root/PrimitiveElement.lean) → … 6 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [Growth.lean](Growth.lean#L228) at line 228
+## Statement of `mul_mem`
 
-~~~lean
-theorem exists_algebraicIndependent_div {n : ℕ} {b : τ → K} {e : Fin n → τ}
-~~~
+In this directory, [Birational.Filtration](Filtration.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Filtration.lean](Filtration.lean#L57) at line 57
+- $( \mathsf{ha} : a \in \Psi \thinspace c )$
 
-~~~lean
-theorem exists_isUnit_mul_mem_adjoin {F S : Type} [Field F] [Field S] [Algebra F S] {s : Set S}
-~~~
+- $( \mathsf{ha}^{\prime} : a^{\prime} \in \Psi \thinspace c^{\prime} )$
+
+The conclusion is
+
+$$
+a \cdot a^{\prime} \in \Psi \thinspace ( c + c^{\prime} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mul_mem
+    (ha : a ∈ Ψ c)
+    (ha' : a' ∈ Ψ c') :
+    a * a' ∈ Ψ (c + c')
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdjoinInverse"]
+    m1["Filtration"]
+    m2["Powers"]
+    m3["Ball"]
+    m4["Growth"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Localization.AdjoinInverse](../CommutativeAlgebra/Localization/AdjoinInverse.lean) · [Birational.Filtration](Filtration.lean) · [Submodule.Powers](../CommutativeAlgebra/Submodule/Powers.lean) · [Valuation.Ball](../Valuation/Ball.lean) · [Birational.Growth](Growth.lean)
 
 ## Files here
 
@@ -55,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Elimination | 1 | [Birational/Growth](Growth.lean) → [Root/PrimitiveElement](../Elimination/Root/PrimitiveElement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

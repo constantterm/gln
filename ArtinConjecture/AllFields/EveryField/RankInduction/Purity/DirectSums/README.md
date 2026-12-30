@@ -16,17 +16,47 @@ One exit from this directory is [Quotient](Quotient.lean), imported by [RankIndu
 
 [DirectSums/Quotient](Quotient.lean) → [Purity/Fair](../Fair.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Quotient.lean](Quotient.lean#L72) at line 72
+## Statement of `across`
 
-~~~lean
-theorem quotRep_isRep [IsLocalRing R] [IsLocalHom f] : (quotRep C f 1).IsRep R S.set := by
-~~~
+In this directory, [DirectSums.BlockDiagonal](BlockDiagonal.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Points.lean](Points.lean#L167) at line 167
+- $\lbrace j \thinspace i \thinspace l : \mathbb{N} \rbrace$
 
-~~~lean
-theorem sums_le : sums O C b S ≤ sum C ((zer D b {C.edge}).all O n S) := fun _ m => Ideal.mem_comap.2 (mem_of_pts fun _ _ _ _ _ f l =>
-~~~
+The conclusion is
+
+$$
+\mathsf{Across} \thinspace \lbrace j \rbrace \thinspace i \thinspace l \leftrightarrow ( i \le j \leftrightarrow j \lt l )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem across
+    {j i l : ℕ} :
+    Across {j} i l ↔ (i ≤ j ↔ j < l)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Summand"]
+    m1["BlockDiagonal"]
+    m2["Quotient"]
+    m3["Points"]
+    m4["CharacterQuotient"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Summands.Summand](../../Summands/Summand.lean) · [DirectSums.BlockDiagonal](BlockDiagonal.lean) · [DirectSums.Quotient](Quotient.lean) · [DirectSums.Points](Points.lean) · [VersalLevel.CharacterQuotient](../VersalLevel/CharacterQuotient.lean)
 
 ## Files here
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Fair.lean | 2 | [DirectSums/Points](Points.lean) → [Purity/Fair](../Fair.lean) |
 | VersalLevel | 2 | [DirectSums/Quotient](Quotient.lean) → [VersalLevel/VersalPoints](../VersalLevel/VersalPoints.lean) |
 | BlockStep | 1 | [DirectSums/Quotient](Quotient.lean) → [SimpleZeros/DeterminantPair](../../../BlockStep/SimpleZeros/DeterminantPair.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

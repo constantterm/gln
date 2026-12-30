@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Flat/Jets/Growth
 
 [Growth/Main](Main.lean) → [Jets/Growth](../Growth.lean) → … 15 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L115) at line 115
+## Statement of `mul_le_of_pos`
 
-~~~lean
-theorem le_of_mix {s : ℕ → Set (Sys Ω)} (z : 𝓕.Rational Z)
-~~~
+In this directory, [Growth.Minkowski](Minkowski.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Degrees.lean](Degrees.lean#L97) at line 97
+- $( z : 0 \le a )$
 
-~~~lean
-theorem hull_le_degree (p : 𝓕.Rational P) (x : 𝓕.Rational X) (w0 : 0 < w) (R0 : 0 ≤ R) (d : 0 ≤ δ) (full : w ^ 2 - 2 * w * δ ≤ 𝓕.hull P (w ^ 2))
-~~~
+- $( h : 0 \lt a \to b \le c )$
+
+The conclusion is
+
+$$
+a \cdot b \le a \cdot c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mul_le_of_pos
+    (z : 0 ≤ a)
+    (h : 0 < a → b ≤ c) :
+    a * b ≤ a * c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BrunnMinkowski.Main"]
+    m1["Minkowski"]
+    m2["StableHulls"]
+    m3["Growth.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[BrunnMinkowski.Main](../../../../HodgeIndex/BrunnMinkowski/Main.lean) · [Growth.Minkowski](Minkowski.lean) · [SingleScale.StableHulls](../../../../HodgeIndex/SingleScale/StableHulls.lean) · [Growth.Main](Main.lean)
 
 ## Files here
 
@@ -59,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Growth.lean | 1 | [Growth/Main](Main.lean) → [Jets/Growth](../Growth.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

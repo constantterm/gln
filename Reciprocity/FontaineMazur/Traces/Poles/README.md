@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [FontaineMazur/Tr
 
 [Poles/Main](Main.lean) → [Traces/Main](../Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L130) at line 130
+## Statement of `isMark`
 
-~~~lean
-theorem BoundedConductor.smallTraces (bounded : R.BoundedConductor) : R.SmallTraces := by
-~~~
+In this directory, [Poles.ShiftModuloPrime](ShiftModuloPrime.lean#L26) gives the following theorem. Section variables and instances remain in scope.
 
-From [ShiftRemoval.lean](ShiftRemoval.lean#L130) at line 130
+The conclusion is
 
-~~~lean
-theorem le_inner_noise_kept [NeZero ℓ] {J : Type} [Finite J] (f : J → V →ₗ[ZMod (ℓ ^ n)] ZMod (ℓ ^ n))
-~~~
+$$
+M . \mathsf{IsMark} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isMark :
+    M.IsMark x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ShiftRemoval"]
+    m1["ShiftModuloPrime"]
+    m2["PrimesInIntervals"]
+    m3["Sample"]
+    m4["HiddenShifts"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Poles.ShiftRemoval](ShiftRemoval.lean) · [Poles.ShiftModuloPrime](ShiftModuloPrime.lean) · [Traces.PrimesInIntervals](../PrimesInIntervals.lean) · [Readings.Sample](../Readings/Sample.lean) · [Poles.HiddenShifts](HiddenShifts.lean)
 
 ## Files here
 
@@ -62,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Character | 1 | [Poles/ShiftRemoval](ShiftRemoval.lean) → [Constituents/Count](../../Character/Constituents/Count.lean) |
 | Main.lean | 1 | [Poles/Main](Main.lean) → [Traces/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

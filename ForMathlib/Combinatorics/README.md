@@ -16,17 +16,47 @@ One exit from this directory is [Setoid](Setoid.lean), imported by [ForMathlib/P
 
 [Combinatorics/Setoid](Setoid.lean) → [Probability/Uniform](../Probability/Uniform.lean) → … 6 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [Setoid.lean](Setoid.lean#L13) at line 13
+## Statement of `cardLE_natCast_iff`
 
-~~~lean
-theorem comap_iInf (f : α → β) (Y : ι → Setoid β) : (⨅ i, Y i).comap f = ⨅ i, (Y i).comap f :=
-~~~
+In this directory, [Combinatorics.CardBound](CardBound.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SymmDiffClosed.lean](SymmDiffClosed.lean#L26) at line 26
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem Finset.card_filter_card_divisors_le {ι : Type*} {s : Finset ι} {d : ι → ℕ}
-~~~
+The conclusion is
+
+$$
+s . \mathsf{CardLE} \thinspace n \leftrightarrow s . \mathsf{encard} \le n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cardLE_natCast_iff
+    {n : ℕ} :
+    s.CardLE n ↔ s.encard ≤ n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["CardBound"]
+    m2["SitePartition"]
+    m3["TypicalCurves"]
+    m4["Basic"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Compatibility02.Lemmas](../Compatibility02/Lemmas.lean) · [Combinatorics.CardBound](CardBound.lean) · [Probability.SitePartition](../Probability/SitePartition.lean) · [ExactContact.TypicalCurves](../../Reciprocity/FontaineMazur/JetTransfer/ExactContact/TypicalCurves.lean) · [Profile.Basic](../../GaussianModel/AbcAndZeta/Model/Gaussian/Profile/Basic.lean)
 
 ## Subdirectories
 
@@ -70,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Algebra | 1 | [Combinatorics/Relabelling](Relabelling.lean) → [StarAlgebras/Matrices](../Algebra/StarAlgebras/Matrices.lean) |
 | Analysis | 1 | [LabelPair/Defs](LabelPair/Defs.lean) → [WeylIntegration/Defs](../Analysis/WeylIntegration/Defs.lean) |
 | AsymptoticSpectrum | 1 | [Combinatorics/Setoid](Setoid.lean) → [Tensor/Image](../AsymptoticSpectrum/Tensor/Image.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

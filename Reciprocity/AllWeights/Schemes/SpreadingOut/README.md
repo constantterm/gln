@@ -16,17 +16,55 @@ One exit from this directory is [RelativeDimension](RelativeDimension.lean), imp
 
 [SpreadingOut/RelativeDimension](RelativeDimension.lean) → [Bertini/GoodModels](../Bertini/GoodModels.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RelativeDimension.lean](RelativeDimension.lean#L66) at line 66
+## Statement of `exists_comap_map_eq`
 
-~~~lean
-theorem smoothOfRelativeDimension_of_generic (inj : Function.Injective a) [Smooth f₀]
-~~~
+In this directory, [SpreadingOut.ClosedSubscheme](ClosedSubscheme.lean#L131) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Smoothness.lean](Smoothness.lean#L55) at line 55
+- $[ \mathbf{N1} \thinspace \pi ]$
 
-~~~lean
-theorem exists_smooth_away [IsNoetherianRing A] (inj : Function.Injective a) [IsProper f₀]
-~~~
+- $[ \mathsf{QuasiCompact} \thinspace \pi ]$
+
+$$
+( I : ( \mathsf{pullback} \thinspace \pi \thinspace ( \mathsf{Spec} . \mathsf{map} \thinspace ( \mathsf{CommRingCat} . \mathsf{ofHom} \thinspace ( \mathsf{algebraMap} \thinspace \mathbb{Q} \thinspace F ) ) ) ) . \mathsf{IdealSheafData} )
+$$
+
+Here $\mathbf{N1}$ denotes `LocallyOfFiniteType`.
+
+The conclusion is
+
+$$
+\exists A : \mathsf{Subalgebra} \thinspace \mathbb{Q} \thinspace F , A . \mathsf{FG} \land ( I . \mathsf{map} \thinspace ( \mathsf{proj} \thinspace \pi \thinspace A ) ) . \mathsf{comap} \thinspace ( \mathsf{proj} \thinspace \pi \thinspace A ) = I
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_comap_map_eq
+    [LocallyOfFiniteType π]
+    [QuasiCompact π]
+    (I : (pullback π (Spec.map (CommRingCat.ofHom (algebraMap ℚ F)))).IdealSheafData) :
+    ∃ A : Subalgebra ℚ F, A.FG ∧ (I.map (proj π A)).comap (proj π A) = I
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClosedSubscheme"]
+    m1["Main"]
+    m2["Projective"]
+    m3["Correspondence"]
+    m0 --> m1
+    m0 --> m2
+    m1 --> m3
+```
+
+[SpreadingOut.ClosedSubscheme](ClosedSubscheme.lean) · [SpreadingOut.Main](Main.lean) · [SpreadingOut.Projective](Projective.lean) · [KisinLocalConstancy.Correspondence](../../EtaleCohomology/KisinLocalConstancy/Correspondence.lean)
 
 ## Files here
 
@@ -57,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Bertini | 2 | [SpreadingOut/RelativeDimension](RelativeDimension.lean) → [Bertini/GoodModels](../Bertini/GoodModels.lean) |
 | EtaleCohomology | 1 | [SpreadingOut/Main](Main.lean) → [KisinLocalConstancy/Correspondence](../../EtaleCohomology/KisinLocalConstancy/Correspondence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

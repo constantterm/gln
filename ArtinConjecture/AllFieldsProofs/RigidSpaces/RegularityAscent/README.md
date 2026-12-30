@@ -16,11 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [AllFields/RigidS
 
 [RegularityAscent/Main](Main.lean) → [RigidSpaces/RegularLocalRings](../../../AllFields/RigidSpaces/RegularLocalRings.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L290) at line 290
+## Statement of `exists_dim`
 
-~~~lean
-theorem iwasawa (A : Type) [CommRing A] [IsRegularLocalRing A] {p : ℕ} (Γ : Type) [CommGroup Γ]
-~~~
+In this directory, [RegularityAscent.Main](Main.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( A : \mathsf{Type} )$
+
+- $[ \mathsf{CommRing} \thinspace A ]$
+
+- $[ \mathsf{IsLocalRing} \thinspace A ]$
+
+- $[ \mathbf{N1} \thinspace A ]$
+
+Here $\mathbf{N1}$ denotes `IsNoetherianRing`.
+
+The conclusion is
+
+$$
+\exists n : \mathbb{N} , \mathsf{ringKrullDim} \thinspace A = n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_dim
+    (A : Type)
+    [CommRing A]
+    [IsLocalRing A]
+    [IsNoetherianRing A] :
+    ∃ n : ℕ, ringKrullDim A = n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CohenMacaulay"]
+    m1["Main"]
+    m2["CompleteNoetherian"]
+    m3["RegularLocalRings"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RigidSpaces.CohenMacaulay](../../../AllFields/RigidSpaces/CohenMacaulay.lean) · [RegularityAscent.Main](Main.lean) · [CompleteLocalRings.CompleteNoetherian](../../../SolubleLayers/Algebra/CompleteLocalRings/CompleteNoetherian.lean) · [RigidSpaces.RegularLocalRings](../../../AllFields/RigidSpaces/RegularLocalRings.lean)
 
 ## Files here
 
@@ -46,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [RegularityAscent/Main](Main.lean) → [RigidSpaces/RegularLocalRings](../../../AllFields/RigidSpaces/RegularLocalRings.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

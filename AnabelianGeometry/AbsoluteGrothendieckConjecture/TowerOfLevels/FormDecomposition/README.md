@@ -16,17 +16,55 @@ One exit from this directory is [GaloisAction](GaloisAction.lean), imported by [
 
 [FormDecomposition/GaloisAction](GaloisAction.lean) → [LimitChowForm/ChowSplitting](../LimitChowForm/ChowSplitting.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GaloisAction.lean](GaloisAction.lean#L22) at line 22
+## Statement of `ab_surjOn₂`
 
-~~~lean
-theorem galois_smul_inv_smul₂ (σ : padicAbsGaloisGroup p) (x : ℂ_[p]) : σ • σ⁻¹ • x = x := smul_inv_smul σ x
-~~~
+In this directory, [FormDecomposition.Main](Main.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeightSplitting.lean](WeightSplitting.lean#L44) at line 44
+- $\lbrace X : \mathsf{Ctx} \thinspace p \rbrace$
 
-~~~lean
-theorem weight_zero_one_splitting (X : Ctx p) (M : L0.Mod X) :
-~~~
+- $( M : \mathsf{L0} . \mathsf{Mod} \thinspace X )$
+
+- $( a : M . B )$
+
+The conclusion is
+
+$$
+\exists v \in M . V , M . \mathsf{ab} \thinspace v = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ab_surjOn₂
+    {X : Ctx p}
+    (M : L0.Mod X)
+    (a : M.B) :
+    ∃ v ∈ M.V, M.ab v = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeightSplitting"]
+    m1["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.TowerOfLevels.FormDecomposition.Main"]
+    m2["AxSenTate"]
+    m3["Results"]
+    m4["BlockMatrices"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>TowerOfLevels.FormDecomposition.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[FormDecomposition.WeightSplitting](WeightSplitting.lean) · [FormDecomposition.Main](Main.lean) · [FormDecomposition.AxSenTate](AxSenTate.lean) · [TowerOfLevels.Results](../Results.lean) · [NormBoundLevels.BlockMatrices](../NormBoundLevels/BlockMatrices.lean) · [FormDecomposition.Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TowerOfLevels/FormDecomposition/Main.lean)
 
 ## Files here
 
@@ -61,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FiniteCentres | 1 | [FormDecomposition/Main](Main.lean) → [FiniteCentres/DivisibilitySubgroup](../FiniteCentres/DivisibilitySubgroup.lean) |
 | LimitChowForm | 1 | [FormDecomposition/GaloisAction](GaloisAction.lean) → [LimitChowForm/ChowSplitting](../LimitChowForm/ChowSplitting.lean) |
 | Results.lean | 1 | [FormDecomposition/Main](Main.lean) → [TowerOfLevels/Results](../Results.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,56 @@ One exit from this directory is [NearbyPoints](NearbyPoints.lean), imported by [
 
 [ReadingComparison/NearbyPoints](NearbyPoints.lean) → [SemilinearSubstitution/TransportedMaps](../../RigidGeometry/SemilinearSubstitution/TransportedMaps.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NearbyPoints.lean](NearbyPoints.lean#L14) at line 14
+## Statement of `valuation_lt_one_iff_eq_zero_or_inv_notMem₄`
 
-~~~lean
-theorem exists_points_near_values_of_lifts (hL1 : L1) (X : ModelInDiscsAtInfinity N τ S.C) {c₀ : b.O} (hla : E.la.1 = b.j c₀) (hc₀ : b.r c₀ = a) {i₀ : Fin N.n}
-~~~
+In this directory, [ReadingComparison.DiscPairDivisor](DiscPairDivisor.lean#L67) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L6) at line 6
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem tracesToReadingsSummed_of_comparisonLevelExists (hCH : ChartEnlargementStatement) (hG3 : G3) (hY0 : Y0) (hU0 : U0) (hM2 : M2) (hL1 : L1) (hG0 : G0) (hL0 : L0) (hL2 : L2)
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $( A : \mathbf{N1} \thinspace K )$
+
+- $( x : K )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+A . \mathsf{valuation} \thinspace x \lt 1 \leftrightarrow x = 0 \lor x^{-1} \notin A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_lt_one_iff_eq_zero_or_inv_notMem₄
+    {K : Type}
+    [Field K]
+    (A : ValuationSubring K)
+    (x : K) :
+    A.valuation x < 1 ↔ x = 0 ∨ x⁻¹ ∉ A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PushforwardSum"]
+    m1["DiscPairDivisor"]
+    m2["NearbySums"]
+    m3["PushforwardSupport"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ReadingComparison.PushforwardSum](PushforwardSum.lean) · [ReadingComparison.DiscPairDivisor](DiscPairDivisor.lean) · [TraceAlongCover.NearbySums](../../EllipticCurves/TraceAlongCover/NearbySums.lean) · [ReadingComparison.PushforwardSupport](PushforwardSupport.lean)
 
 ## Files here
 
@@ -76,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RigidGeometry | 3 | [ReadingComparison/NearbyPoints](NearbyPoints.lean) → [SemilinearSubstitution/TransportedMaps](../../RigidGeometry/SemilinearSubstitution/TransportedMaps.lean) |
 | ModelCharts | 2 | [ReadingComparison/Main](Main.lean) → [ModelCharts/Main](../ModelCharts/Main.lean) |
 | PicardFrobenius | 1 | [ReadingComparison/PointTransport](PointTransport.lean) → [PicardFrobenius/ActionOnPoints](../PicardFrobenius/ActionOnPoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

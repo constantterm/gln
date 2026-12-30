@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [Families/LargeCo
 
 [BoundedDegreeExtensions/Main](Main.lean) → [LargeCoefficients/SatakeBound](../../Families/LargeCoefficients/SatakeBound.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L5) at line 5
+## Statement of `root_iff`
 
-~~~lean
-theorem ArtinGalois.ReciprocityTheoremAssembly.locFin_holds : ArtinGalois.ReciprocityTheoremAssembly.LocFin := by
-~~~
+In this directory, [BoundedDegreeExtensions.RootPermutations](RootPermutations.lean#L10) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RootPermutations.lean](RootPermutations.lean#L30) at line 30
+- $( g : \mathbb{Q} [ X ] )$
 
-~~~lean
-theorem main (d : ℕ) : ∃ E : IntermediateField ℚ_[p] (Qp p), FiniteDimensional ℚ_[p] E ∧
-~~~
+- $( \sigma : G )$
+
+- $( x : \mathsf{Qb} )$
+
+The conclusion is
+
+$$
+x \in g . \mathsf{rootSet} \thinspace \mathsf{Qb} \leftrightarrow \sigma \thinspace x \in g . \mathsf{rootSet} \thinspace \mathsf{Qb}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma root_iff
+    (g : ℚ[X])
+    (σ : G)
+    (x : Qb) :
+    x ∈ g.rootSet Qb ↔ σ x ∈ g.rootSet Qb
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Krasner"]
+    m1["RootPermutations"]
+    m2["Main"]
+    m3["SatakeBound"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[BoundedDegreeExtensions.Krasner](Krasner.lean) · [BoundedDegreeExtensions.RootPermutations](RootPermutations.lean) · [BoundedDegreeExtensions.Main](Main.lean) · [LargeCoefficients.SatakeBound](../../Families/LargeCoefficients/SatakeBound.lean)
 
 ## Files here
 
@@ -55,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Families | 1 | [BoundedDegreeExtensions/Main](Main.lean) → [LargeCoefficients/SatakeBound](../../Families/LargeCoefficients/SatakeBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

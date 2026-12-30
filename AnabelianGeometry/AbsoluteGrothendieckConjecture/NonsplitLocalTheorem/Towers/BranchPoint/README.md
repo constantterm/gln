@@ -16,17 +16,48 @@ One exit from this directory is [ChainStatements](ChainStatements.lean), importe
 
 [BranchPoint/ChainStatements](ChainStatements.lean) → [CrossedProductTower/BranchPoint](../../CrossedProductTower/BranchPoint.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ChainStatements.lean](ChainStatements.lean#L157) at line 157
+## Statement of `le_curveStabilizer`
 
-~~~lean
-theorem cuspClassesMultiplicityOne_of_in₂ (h : TowerFormsPoints.In p) : CuspClassesMultiplicityOne p := by
-~~~
+In this directory, [BranchPoint.EnlargementRamification](EnlargementRamification.lean#L160) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L47) at line 47
+Here $\mathbf{N1}$ denotes `curveStabilizer`.
 
-~~~lean
-theorem picardReductionImplication_holds₆ : NonsplitBranchPointMainStatement p := fun h hc =>
-~~~
+The conclusion is
+
+$$
+T . E \le \mathbf{N1}_{2} \thinspace H \thinspace T \thinspace \mathsf{hT}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_curveStabilizer :
+    T.E ≤ curveStabilizer₂ H T hT
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussPointClasses"]
+    m1["EnlargementRamification"]
+    m2["Notation"]
+    m3["ActionCompatibility"]
+    m4["Enlargement"]
+    m5["RelationStabiliserAction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GaussFields.GaussPointClasses](../GaussFields/GaussPointClasses.lean) · [BranchPoint.EnlargementRamification](EnlargementRamification.lean) · [NonsplitLocalTheorem.Notation](../../Notation.lean) · [TowerForms.ActionCompatibility](../TowerForms/ActionCompatibility.lean) · [BranchPoint.Enlargement](Enlargement.lean) · [BranchPoint.RelationStabiliserAction](RelationStabiliserAction.lean)
 
 ## Files here
 
@@ -82,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 27 | [BranchPoint/ChainStatements](ChainStatements.lean) → [BranchPoint/ChainStatements](../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/NonsplitLocalTheorem/Towers/BranchPoint/ChainStatements.lean) |
 | CrossedProductTower | 2 | [BranchPoint/ChainStatements](ChainStatements.lean) → [CrossedProductTower/BranchPoint](../../CrossedProductTower/BranchPoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

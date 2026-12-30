@@ -16,11 +16,55 @@ One exit from this directory is [Basic](Basic.lean), imported by [DeformationCom
 
 [PointResidueFieldsTbfactor/Basic](Basic.lean) → [Families/Factor](../../DeformationComponents/Families/Factor.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L187) at line 187
+## Statement of `exists_field_of_pt`
 
-~~~lean
-theorem main : ArtinAllFieldsProofs.CrystallinePath.ST.finiteLocalPointFactorization (p := p) := by
-~~~
+In this directory, [PointResidueFieldsTbfactor.Basic](Basic.lean#L73) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace E : \mathsf{PField} \thinspace p \rbrace$
+
+- $\lbrace B : \mathsf{Dom} \thinspace E \rbrace$
+
+- $( b_{0} : B . \mathsf{Pt} )$
+
+Here $\mathbf{N1}$ denotes `PadicCoeffField`, $\mathbf{N2}$ denotes `FiniteDimensional`, $\mathbf{N3}$ denotes `_`.
+
+The conclusion is
+
+$$
+\exists E^{\prime} : \mathsf{PadicHodge} . \mathbf{N1} \thinspace p , \mathbf{N2} \thinspace \mathbb{Q} \mathbf{N3} [ p ] \thinspace E^{\prime} \land \forall a , b_{0} . f \thinspace a \in E^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_field_of_pt
+    {E : PField p}
+    {B : Dom E}
+    (b₀ : B.Pt) :
+    ∃ E' : PadicHodge.PadicCoeffField p, FiniteDimensional ℚ_[p] E' ∧ ∀ a, b₀.f a ∈ E'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Families"]
+    m1["Basic"]
+    m2["Factor"]
+    m3["PeriodEquality"]
+    m4["Field"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Statements.Families](../../DeformationComponents/Statements/Families.lean) · [PointResidueFieldsTbfactor.Basic](Basic.lean) · [Families.Factor](../../DeformationComponents/Families/Factor.lean) · [Families.PeriodEquality](../../DeformationComponents/Families/PeriodEquality.lean) · [AuxiliaryField.Field](../../DeformationComponents/AuxiliaryField/Field.lean)
 
 ## Files here
 
@@ -45,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 1 | [PointResidueFieldsTbfactor/Basic](Basic.lean) → [Families/Factor](../../DeformationComponents/Families/Factor.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [ExponentDerivative](ExponentDerivative.lean), i
 
 [ActionDerivative/ExponentDerivative](ExponentDerivative.lean) → [TwistedRankOneModule/BinomialSeries](../../HodgeTateRankTwoLattice/TwistedRankOneModule/BinomialSeries.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ExponentDerivative.lean](ExponentDerivative.lean#L118) at line 118
+## Statement of `binomialSeriesFinOne_const`
 
-~~~lean
-theorem sum_pderiv (f : MvPowerSeries (Fin 1) K) (n : ℕ) :
-~~~
+In this directory, [ActionDerivative.ExponentDerivative](ExponentDerivative.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CocycleCompatibility.lean](CocycleCompatibility.lean#L164) at line 164
+- $( x : K )$
 
-~~~lean
-theorem cocycle_deriv_commutes_with_action : cocycleDerivCommutes := by
-~~~
+Here $\mathbf{N1}$ denotes `binomialSeriesFinOne`.
+
+The conclusion is
+
+$$
+\mathsf{constantCoeff} \thinspace ( \mathbf{N1} \thinspace x ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem binomialSeriesFinOne_const
+    (x : K) :
+    constantCoeff (binomialSeriesFinOne x) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Composition"]
+    m1["ExponentDerivative"]
+    m2["Basic"]
+    m3["Properties"]
+    m4["CoefficientwiseLimits"]
+    m5["LogarithmicVectorField"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[BinomialComposition.Composition](../../MultiplicativeFormalGroupLeaf/BinomialComposition/Composition.lean) · [ActionDerivative.ExponentDerivative](ExponentDerivative.lean) · [MultiplicativeFormalGroup.Basic](../../MultiplicativeFormalGroupLeaf/MultiplicativeFormalGroup/Basic.lean) · [BinomialSeries.Properties](../../MultiplicativeFormalGroupLeaf/BinomialSeries/Properties.lean) · [ActionDerivative.CoefficientwiseLimits](CoefficientwiseLimits.lean) · [ActionDerivative.LogarithmicVectorField](LogarithmicVectorField.lean)
 
 ## Files here
 
@@ -59,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SenDataFromTilt | 3 | [ActionDerivative/ExponentDerivative](ExponentDerivative.lean) → [Cocycle/Identity](../../SenDataFromTilt/FormalGroupOperator/Cocycle/Identity.lean) |
 | GammaModules | 1 | [ActionDerivative/CocycleCompatibility](CocycleCompatibility.lean) → [GammaModules/CocycleDerivative](../GammaModules/CocycleDerivative.lean) |
 | HodgeTateRankTwoLattice | 1 | [ActionDerivative/ExponentDerivative](ExponentDerivative.lean) → [TwistedRankOneModule/BinomialSeries](../../HodgeTateRankTwoLattice/TwistedRankOneModule/BinomialSeries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

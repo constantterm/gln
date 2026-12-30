@@ -16,17 +16,48 @@ One exit from this directory is [Part01](Part01.lean), imported by [Part11/Reduc
 
 [Assembly/Part01](Part01.lean) → [Reduction/Part01](../Reduction/Part01.lean) → … 4 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L8) at line 8
+## Statement of `cuspedCurveExamples_holds`
 
-~~~lean
-def ActsOnSecondHomologyCyclotomic : Prop := ∀ (e : E) (c : P → P), (∀ x, j (c x) = e * j x * e⁻¹) → ∀ l m : P →* Multiplicative ℤ_[p], Continuous l → Continuous m →
-~~~
+In a related module on the import path, [Lemmas.Part09](../Lemmas/Part09.lean#L12) gives the following theorem. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L6) at line 6
+Here $\mathbf{N1}$ denotes `CuspedCurveExamples`.
 
-~~~lean
-def IsHyperbolicCurveGroup₂ (l : ℕ) [Fact l.Prime] {P : Type} [Group P] [TopologicalSpace P] (𝓘 : Set (Set P)) : Prop := ∃ (k κ : Type) (_ : Field k) (_ : Field κ) (_ : Algebra k κ), IsAlgClosure k κ ∧ …
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cuspedCurveExamples_holds :
+    CuspedCurveExamples
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Assembly.Part02"]
+    m1["Part09"]
+    m2["Part01"]
+    m3["Reduction.Part02"]
+    m4["MainPart05"]
+    m5["LargestQuotientMain"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m5 --> m1
+```
+
+[Assembly.Part02](Part02.lean) · [Lemmas.Part09](../Lemmas/Part09.lean) · [Assembly.Part01](Part01.lean) · [Reduction.Part02](../Reduction/Part02.lean) · [Monodromy.MainPart05](../../../../Monodromy/MainPart05.lean) · [ProSigmaHomConjecture.LargestQuotientMain](../../../../ProSigmaHomConjecture/LargestQuotientMain.lean)
 
 ## Files here
 
@@ -59,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Lemmas | 2 | [Assembly/Part02](Part02.lean) → [Lemmas/Part09](../Lemmas/Part09.lean) |
 | AtEveryPrime | 1 | [Assembly/Part03](Part03.lean) → [Assembly/Part03](../../../../../AtEveryPrime/ProPGrothendieckConjecture/LemmasTwo/Part26/Part11/Assembly/Part03.lean) |
 | ThirdPart | 1 | [Assembly/Part01](Part01.lean) → [Part03/Defs](../../../ThirdPart/Part03/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

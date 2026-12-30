@@ -16,17 +16,47 @@ One exit from this directory is [PolynomialNormalization](PolynomialNormalizatio
 
 [ResidueFieldLifts/PolynomialNormalization](PolynomialNormalization.lean) → [GapCount/OrdersOnDiscs](../../Curves/GapCount/OrdersOnDiscs.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PolynomialNormalization.lean](PolynomialNormalization.lean#L96) at line 96
+## Statement of `algebraMap_mem_valuationRing_iff`
 
-~~~lean
-theorem exists_eq_C_mul_map_reduction_ne_zero₂ {l : ℕ} [Fact l.Prime] {Ω κ : Type} [Field Ω] [Field κ] (b : ConstantFieldWithResidueMap l Ω κ)
-~~~
+In this directory, [ResidueFieldLifts.PolynomialNormalization](PolynomialNormalization.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L73) at line 73
+- $\lbrace c : \Omega \rbrace$
 
-~~~lean
-theorem valuation_le_of_mem_span_prime {c : b.O} (h : c ∈ Ideal.span {(l : b.O)}) :
-~~~
+The conclusion is
+
+$$
+\mathsf{algebraMap} \thinspace \Omega \thinspace F \thinspace c \in M . V \thinspace i \leftrightarrow c \in b . O
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem algebraMap_mem_valuationRing_iff
+    {c : Ω} :
+    algebraMap Ω F c ∈ M.V i ↔ c ∈ b.O
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrobeniusFixedElements"]
+    m1["PolynomialNormalization"]
+    m2["Part02"]
+    m3["OrdersOnDiscs"]
+    m4["IntegralRoots"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ResidueFieldLifts.FrobeniusFixedElements](FrobeniusFixedElements.lean) · [ResidueFieldLifts.PolynomialNormalization](PolynomialNormalization.lean) · [ResidueFieldLifts.Part02](Part02.lean) · [GapCount.OrdersOnDiscs](../../Curves/GapCount/OrdersOnDiscs.lean) · [IntegralModelBasis.IntegralRoots](../../Curves/IntegralModelBasis/IntegralRoots.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 4 | [ResidueFieldLifts/PolynomialNormalization](PolynomialNormalization.lean) → [GapCount/OrdersOnDiscs](../../Curves/GapCount/OrdersOnDiscs.lean) |
 | Defectless | 1 | [ResidueFieldLifts/Part02](Part02.lean) → [Defectless/Incomparability](../Defectless/Incomparability.lean) |
 | SupremumNorm | 1 | [ResidueFieldLifts/Part02](Part02.lean) → [SupremumNorm/IntegralRoots](../SupremumNorm/IntegralRoots.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

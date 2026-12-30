@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [CohomologyComparison/Main](Main.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `pPart_mul`
 
-~~~lean
-theorem lowDegreeCohomologyOfComparison_holds : ArtinGalois.Fam.LowDegreeCohomologyOfComparison := by
-~~~
+In this directory, [CohomologyComparison.LatticeCohomologyEigenspace](LatticeCohomologyEigenspace.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Comparison.lean](Comparison.lean#L17) at line 17
+$$
+( a \thinspace b : \mathsf{FiniteAdelicGL}_{11} \thinspace D )
+$$
 
-~~~lean
-theorem _root_.ArtinGalois.Fam.h9CmpN3_holds : ArtinGalois.Fam.H9CmpN3 := by
-~~~
+The conclusion is
+
+$$
+\mathsf{pPart} \thinspace D \thinspace ( a \cdot b ) = \mathsf{pPart} \thinspace D \thinspace a \cdot \mathsf{pPart} \thinspace D \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pPart_mul
+    (a b : FiniteAdelicGL₁₁ D) :
+    pPart D (a * b) = pPart D a * pPart D b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TranslationAveraging"]
+    m1["LatticeCohomology<br/>Eigenspace"]
+    m2["FinitelyGenerated"]
+    m3["CoefficientStability"]
+    m4["Main"]
+    m5["HidaTower"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CohomologyComparison.TranslationAveraging](TranslationAveraging.lean) · [CohomologyComparison.LatticeCohomologyEigenspace](LatticeCohomologyEigenspace.lean) · [CoefficientLattice.FinitelyGenerated](../CoefficientLattice/FinitelyGenerated.lean) · [LevelComparison.CoefficientStability](../LevelComparison/CoefficientStability.lean) · [GaloisEquivariantComparison.Main](../GaloisEquivariantComparison/Main.lean) · [Assembly.HidaTower](../../../SolubleLayers/LinearMethod/Assembly/HidaTower.lean)
 
 ## Files here
 
@@ -80,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeckeOperators | 3 | [CohomologyComparison/AdelicExtension](AdelicExtension.lean) → [HeckeOperators/Uniqueness](../HeckeOperators/Uniqueness.lean) |
 | HomotopyActions | 3 | [CohomologyComparison/AdelicExtension](AdelicExtension.lean) → [HomotopyActions/ExactCommutationGenerators](../HomotopyActions/ExactCommutationGenerators.lean) |
 | SignComparison | 3 | [CohomologyComparison/BracketOperators](BracketOperators.lean) → [SignComparison/GaloisOperators](../SignComparison/GaloisOperators.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,52 @@ One exit from this directory is [LaplaceTransform](LaplaceTransform.lean), impor
 
 [GaussJointNormality/LaplaceTransform](LaplaceTransform.lean) → [ExactJets/GaussJointNormality](../GaussJointNormality.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LaplaceTransform.lean](LaplaceTransform.lean#L126) at line 126
+## Statement of `Normal.mass`
 
-~~~lean
-theorem gauss_of_cone (c : ι → ℝ) : μ.map (fun ω => ∑ i, c i * X i ω) =
-~~~
+In a related module on the import path, [ExactJets.GaussJointNormality](../GaussJointNormality.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace y : \mathsf{Fil} \thinspace L \rbrace$
+
+- $( h : \mathsf{Normal} \thinspace y )$
+
+The conclusion is
+
+$$
+\mathsf{mass} \thinspace L = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Normal.mass
+    {y : Fil L}
+    (h : Normal y) :
+    mass L = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LaplaceTransform"]
+    m1["GaussJointNormality"]
+    m2["ExponentialMoments"]
+    m3["NormalMoments"]
+    m4["Flat"]
+    m5["FiniteSums"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m1
+    m5 --> m1
+```
+
+[GaussJointNormality.LaplaceTransform](LaplaceTransform.lean) · [ExactJets.GaussJointNormality](../GaussJointNormality.lean) · [Probability.ExponentialMoments](../../../Preliminaries/Probability/ExponentialMoments.lean) · [Probability.NormalMoments](../../../Preliminaries/Probability/NormalMoments.lean) · [Filtrations.Flat](../../../Preliminaries/Filtrations/Flat.lean) · [ConeSums.FiniteSums](../../../Preliminaries/ConeSums/FiniteSums.lean)
 
 ## Files here
 
@@ -45,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GaussJointNormality.lean | 1 | [GaussJointNormality/LaplaceTransform](LaplaceTransform.lean) → [ExactJets/GaussJointNormality](../GaussJointNormality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

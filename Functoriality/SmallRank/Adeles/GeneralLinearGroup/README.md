@@ -16,17 +16,51 @@ One exit from this directory is [Basic](Basic.lean), imported by [AutomorphicFor
 
 [GeneralLinearGroup/Basic](Basic.lean) → [AdelicDefinitionsGL2/EigenvectorExistence](../../AutomorphicForms/AdelicDefinitionsGL2/EigenvectorExistence.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L5) at line 5
+## Statement of `mem_glAwayFromS_iff_component`
 
-~~~lean
-theorem soft : AdelicGroupProperties := fun _ _ _ _ =>
-~~~
+In this directory, [GeneralLinearGroup.RestrictedProduct](RestrictedProduct.lean#L120) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RestrictedProduct.lean](RestrictedProduct.lean#L988) at line 988
+- $\lbrace g : \mathsf{GF} \thinspace K \thinspace n \rbrace$
 
-~~~lean
-theorem smooth_arch_continuous_conj_translate (a : ArchimedeanGL₄ K n → ℂ) (h : SmI a) :
-~~~
+Here $\mathbf{N1}$ denotes `FiniteAdelicGLAwayFrom`.
+
+The conclusion is
+
+$$
+g \in \mathbf{N1}_{2} \thinspace n \thinspace S \leftrightarrow \forall v \in S , \mathsf{cp} \thinspace v \thinspace g = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_glAwayFromS_iff_component
+    {g : GF K n} :
+    g ∈ FiniteAdelicGLAwayFrom₂ n S ↔ ∀ v ∈ S, cp v g = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdelicGroup"]
+    m1["RestrictedProduct"]
+    m2["FieldIsomorphism<br/>Transport"]
+    m3["AdeleRing"]
+    m4["Basic"]
+    m5["GeometricSideVanishing"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CuspidalBasics.AdelicGroup](../../AutomorphicForms/CuspidalBasics/AdelicGroup.lean) · [GeneralLinearGroup.RestrictedProduct](RestrictedProduct.lean) · [CuspidalBasics.FieldIsomorphismTransport](../../AutomorphicForms/CuspidalBasics/FieldIsomorphismTransport.lean) · [FlathNumberField.AdeleRing](../../AutomorphicForms/FlathNumberField/AdeleRing.lean) · [GeneralLinearGroup.Basic](Basic.lean) · [NonSolubleDescent.GeometricSideVanishing](../../AutomorphicForms/NonSolubleDescent/GeometricSideVanishing.lean)
 
 ## Files here
 
@@ -62,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunctions | 10 | [GeneralLinearGroup/Basic](Basic.lean) → [DedekindConjecture/AdjointOperators](../../LFunctions/DedekindConjecture/AdjointOperators.lean) |
 | HarmonicAnalysis | 6 | [GeneralLinearGroup/Basic](Basic.lean) → [DivisionAlgebraPoisson/Main](../../HarmonicAnalysis/DivisionAlgebraPoisson/Main.lean) |
 | ArtinConjecture | 4 | [GeneralLinearGroup/Basic](Basic.lean) → [CountingPlaces/Main](../../../../ArtinConjecture/AllFieldsProofs/AdelicLevels/CountingPlaces/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

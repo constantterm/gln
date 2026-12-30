@@ -16,17 +16,52 @@ One exit from this directory is [ArchimedeanGlobal](ArchimedeanGlobal.lean), imp
 
 [SphericalVectors/ArchimedeanGlobal](ArchimedeanGlobal.lean) → [SphericalVectors/Level](../Proofs/SphericalVectors/Level.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ArchimedeanGlobal.lean](ArchimedeanGlobal.lean#L17) at line 17
+## Statement of `fourierCoefficient_zero₃`
 
-~~~lean
-def ArchimedeanWeightedMeanProperties : Prop := ∀ (k : Type) [Field k] [NumberField k] [AdeleTopologyProperties k] (𝕜 : Type) [RCLike 𝕜] (ι : Type) [Fintype ι] (A : UniformInfinitePlaces k 𝕜 ι) (n : ℕ) …
-~~~
+In a related module on the import path, [Archimedean.WhittakerTranslation](../Proofs/SphericalVectors/Archimedean/WhittakerTranslation.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnramifiedPrincipalSeries.lean](UnramifiedPrincipalSeries.lean#L14) at line 14
+- $( c : k )$
 
-~~~lean
-def Sph (β : Fin n → ℂ) : GL (Fin n) (v.adicCompletion k) → ℂ := Classical.epsilon fun F => IsInducedOfLevel v (List.ofFn β) 1 F ∧ F 1 = 1
-~~~
+- $( j : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\mathsf{coF} \thinspace c \thinspace ( 0 : G \thinspace k \thinspace n \to \mathbb{C} ) \thinspace j = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fourierCoefficient_zero₃
+    (c : k)
+    (j : ℕ) :
+    coF c (0 : G k n → ℂ) j = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ArchimedeanGlobal"]
+    m1["WhittakerTranslation"]
+    m2["ArchimedeanLocal"]
+    m3["SelfDualMeasures"]
+    m4["VectorWithLevel"]
+    m5["ComplexPlaces"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[SphericalVectors.ArchimedeanGlobal](ArchimedeanGlobal.lean) · [Archimedean.WhittakerTranslation](../Proofs/SphericalVectors/Archimedean/WhittakerTranslation.lean) · [SphericalVectors.ArchimedeanLocal](ArchimedeanLocal.lean) · [ArchimedeanParameters.SelfDualMeasures](../ArchimedeanParameters/SelfDualMeasures.lean) · [ArchimedeanParameters.VectorWithLevel](../ArchimedeanParameters/VectorWithLevel.lean) · [SphericalVectors.ComplexPlaces](ComplexPlaces.lean)
 
 ## Files here
 
@@ -66,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NumberFields | 1 | [SphericalVectors/ArchimedeanGlobal](ArchimedeanGlobal.lean) → [MaassNewformsLeastEigenvalue/Steps](../NumberFields/AutomorphicForms/MaassNewformsLeastEigenvalue/Steps.lean) |
 | SolubleTowers | 1 | [SphericalVectors/DegreeOneInductions](DegreeOneInductions.lean) → [SolubleTowers/IsobaricSums](../SolubleTowers/IsobaricSums.lean) |
 | TemperedSphericalParameters | 1 | [SphericalVectors/ArchimedeanLocal](ArchimedeanLocal.lean) → [TemperedSphericalParameters/Statement](../TemperedSphericalParameters/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

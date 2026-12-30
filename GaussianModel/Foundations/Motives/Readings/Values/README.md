@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Motives/Readings
 
 [Values/Main](Main.lean) → [Readings/Main](../Main.lean) → … 4 modules … → [Results/Definitions](../../../../../Results/Definitions.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Entropy.lean](Entropy.lean#L44) at line 44
+## Statement of `exists_moves`
 
-~~~lean
-theorem condEntropy_eq [Fintype Ω] [Nonempty Ω] {π : (I → Fin ℓ) → Ω} (s : Samples π) {k : _ → α} {k' : _ → β} (h : Reads k' b) {γ : Type} {f : Ω → γ}
-~~~
+In this directory, [Values.ValueCharge](ValueCharge.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Approximation.lean](Approximation.lean#L10) at line 10
+- $( g : \mathsf{Perm} \thinspace \mathsf{Site} )$
 
-~~~lean
-def Bits.lists (B : Bits L) (pos : 0 < κ) (rate : Tendsto (fun n => B.var n / n) atTop (𝓝 κ)) : Lists L Site Bool where
-~~~
+- $( T : \mathsf{Finset} \thinspace \mathsf{Site} )$
+
+The conclusion is
+
+$$
+\exists \gamma \thinspace \sigma , \mathsf{Moves} \thinspace \gamma \thinspace \sigma \land \forall s \in T , \sigma \thinspace s = g \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_moves
+    (g : Perm Site)
+    (T : Finset Site) :
+    ∃ γ σ, Moves γ σ ∧ ∀ s ∈ T, σ s = g s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ChargedBits"]
+    m1["ValueCharge"]
+    m2["Probabilities"]
+    m3["CentralLimit"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Values.ChargedBits](ChargedBits.lean) · [Values.ValueCharge](ValueCharge.lean) · [Readings.Probabilities](../Probabilities.lean) · [Values.CentralLimit](CentralLimit.lean)
 
 ## Files here
 
@@ -69,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FiniteCovers | 2 | [Values/Entropy](Entropy.lean) → [ModelConstruction/SampleReadings](../../../../FiniteCovers/Entropy/ModelConstruction/SampleReadings.lean) |
 | Main.lean | 1 | [Values/Main](Main.lean) → [Readings/Main](../Main.lean) |
 | RankTwo | 1 | [Values/DigitLists](DigitLists.lean) → [Markings/RandomAffineFunction](../../../../RankTwo/Planes/Markings/RandomAffineFunction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

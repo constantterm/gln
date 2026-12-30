@@ -16,17 +16,46 @@ One exit from this directory is [Specialisation](Specialisation.lean), imported 
 
 [Constants/Specialisation](Specialisation.lean) → [DeFinetti/Decomposition](../DeFinetti/Decomposition.lean) → … 7 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Specialisation.lean](Specialisation.lean#L137) at line 137
+## Statement of `baseConstantPart_iff`
 
-~~~lean
-theorem exists_exact (rich : Rich K) {j : SitedFieldEmbedding K L} (f : FlatExt j) {P : Spins} {Θ} (h : ∀ X : K.Sub Unit, turn Θ X = P.copy 1 X) :
-~~~
+In this directory, [Constants.BaseConstants](BaseConstants.lean#L40) gives the following theorem. Section variables and instances remain in scope.
 
-From [BaseConstants.lean](BaseConstants.lean#L138) at line 138
+The conclusion is
 
-~~~lean
-theorem FlatExt.turn_eq (f : FlatExt j) {g : Perm Site} {Θ} (c : S.Countable) (off : ∀ s ∉ S, g s = s) (h : ∀ A : K.Sub Unit, turn Θ A = perm g A) (Z : L.Sub Unit) :
-~~~
+$$
+\mathsf{old} \thinspace k \thinspace X \leftrightarrow \forall S : \mathsf{Set} \thinspace \mathsf{Site} , S . \mathsf{Countable} \to \mathsf{Follows} \thinspace k \thinspace S \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem baseConstantPart_iff :
+    old k X ↔ ∀ S : Set Site, S.Countable → Follows k S X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Complements"]
+    m1["BaseConstants"]
+    m2["Constants"]
+    m3["Specialisation"]
+    m4["RichSubfields"]
+    m5["Basic"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[CocycleCorrection.Complements](../CocycleCorrection/Complements.lean) · [Constants.BaseConstants](BaseConstants.lean) · [Nullstellensatz.Constants](../../Statement/Nullstellensatz/Constants.lean) · [Constants.Specialisation](Specialisation.lean) · [RichFields.RichSubfields](../../../MaassForms/RichFields/RichSubfields.lean) · [Conjugates.Basic](../../../MaassForms/RemoteFields/Conjugates/Basic.lean)
 
 ## Files here
 
@@ -59,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Gates | 1 | [Constants/BaseConstants](BaseConstants.lean) → [Gates/NonflatSpecialisation](../Gates/NonflatSpecialisation.lean) |
 | MeanField | 1 | [Constants/Specialisation](Specialisation.lean) → [MeanField/GibbsState](../MeanField/GibbsState.lean) |
 | SteinbergForms | 1 | [Constants/BaseConstants](BaseConstants.lean) → [Descent/GeneralSection](../../../SteinbergForms/Canonical/Descent/GeneralSection.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

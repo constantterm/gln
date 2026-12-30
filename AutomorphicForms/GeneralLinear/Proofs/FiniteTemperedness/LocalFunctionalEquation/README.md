@@ -16,17 +16,69 @@ One exit from this directory is [Main](Main.lean), imported by [Proofs/BoundedCo
 
 [LocalFunctionalEquation/Main](Main.lean) → [BoundedCoefficients/CoefficientRelation](../../BoundedCoefficients/CoefficientRelation.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L20) at line 20
+## Statement of `fourierCoeff_ne_zero_of_isCuspForm`
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → AdelicAnalysis.St_dif → GammaMultiplicativity.ExistsHeckeSumOfTranslates → GammaMultiplicativity.WhittakerFactori…
-~~~
+In this directory, [LocalFunctionalEquation.Lemmas](Lemmas.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Lemmas.lean](Lemmas.lean#L83) at line 83
+- $[ \mathbf{N1} \thinspace k ]$
 
-~~~lean
-theorem t3 {v : Pl k} (t t' : v.adicCompletion k) (h : t ≠ 0) (h' : t' ≠ 0) : ∃ s : v.adicCompletion k, s ≠ 0 ∧ ‖s‖ ≤ 1 ∧ ‖s‖ ≤ ‖t‖ ∧ ‖s‖ ≤ ‖t'‖ := by
-~~~
+- $( \mathsf{h4} : \mathbf{N2} . \mathbf{N3} )$
+
+- $( \mathsf{hcusp} : \mathsf{AdelicAnalysis} . \mathbf{N4} )$
+
+- $\lbrace c : k \rbrace$
+
+- $( \mathsf{hc} : c \ne 0 )$
+
+- $\lbrace \varphi : G \thinspace k \thinspace n \to \mathbb{C} \rbrace$
+
+- $( \mathsf{hcf} : \mathsf{IsCuspForm} \thinspace \varphi )$
+
+Here $\mathbf{N1}$ denotes `AdeleTopologyProperties`, $\mathbf{N2}$ denotes `MirabolicExpansion`, $\mathbf{N3}$ denotes `CoefficientFourierRelation`, $\mathbf{N4}$ denotes `St_cusp`.
+
+The conclusion is
+
+$$
+\mathsf{co} \thinspace c \thinspace 0 \thinspace \varphi \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fourierCoeff_ne_zero_of_isCuspForm
+    [AdeleTopologyProperties k]
+    (h4 : MirabolicExpansion.CoefficientFourierRelation)
+    (hcusp : AdelicAnalysis.St_cusp)
+    {c : k}
+    (hc : c ≠ 0)
+    {φ : G k n → ℂ}
+    (hcf : IsCuspForm φ) :
+    co c 0 φ ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CommonLevel"]
+    m1["Lemmas"]
+    m2["LaurentCoefficients"]
+    m3["Nonzero"]
+    m4["CoefficientVanishing"]
+    m5["SlicePairings"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalFunctionalEquation.CommonLevel](CommonLevel.lean) · [LocalFunctionalEquation.Lemmas](Lemmas.lean) · [LocalFunctionalEquation.LaurentCoefficients](LaurentCoefficients.lean) · [SatakeParameters.Nonzero](../../EigenvectorFromZeros/SatakeParameters/Nonzero.lean) · [LocalFunctionalEquation.CoefficientVanishing](CoefficientVanishing.lean) · [AdaptedVector.SlicePairings](../AdaptedVector/SlicePairings.lean)
 
 ## Files here
 
@@ -60,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AdaptedVector | 1 | [LocalFunctionalEquation/Lemmas](Lemmas.lean) → [AdaptedVector/SlicePairings](../AdaptedVector/SlicePairings.lean) |
 | BoundedCoefficients | 1 | [LocalFunctionalEquation/Main](Main.lean) → [BoundedCoefficients/CoefficientRelation](../../BoundedCoefficients/CoefficientRelation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

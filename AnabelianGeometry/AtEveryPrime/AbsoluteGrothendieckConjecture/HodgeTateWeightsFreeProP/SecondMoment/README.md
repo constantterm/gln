@@ -16,11 +16,48 @@ One exit from this directory is [WeightRowsDerivative](WeightRowsDerivative.lean
 
 [SecondMoment/WeightRowsDerivative](WeightRowsDerivative.lean) → [SenMatrix/Main](../../SenOperatorFreeGroup/SenMatrix/Main.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [WeightRowsDerivative.lean](WeightRowsDerivative.lean#L11) at line 11
+## Statement of `finite_rank_sen_holds_atEveryPrime`
 
-~~~lean
-theorem vecMul_derivative_of_weight_row_atEveryPrime (hp3 : 2 ≤ p) {R : ℕ} {H : Subgroup (padicInertiaSubgroup p)}
-~~~
+In a related module on the import path, [SenMatrix.Main](../SenMatrix/Main.lean#L13) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `finiteRankSenDerivativeAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem finite_rank_sen_holds_atEveryPrime :
+    finiteRankSenDerivativeAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HodgeTateWeightsFree<br/>ProP.SenMatrix.Main"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Hodge<br/>TateWeightsFreeProP.SecondMoment.WeightRowsDerivative"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.Hodge<br/>TateWeightsFreeProP.SecondMoment.WeightRowsDerivative"]
+    m3["SenOperatorFree<br/>Group.SenMatrix.Main"]
+    m4["TorsionFibres"]
+    m5["KernelDimension"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[SenMatrix.Main](../SenMatrix/Main.lean) · [SecondMoment.WeightRowsDerivative](WeightRowsDerivative.lean) · [SecondMoment.WeightRowsDerivative](../../../../AbsoluteGrothendieckConjecture/HodgeTateWeightsFreeProP/SecondMoment/WeightRowsDerivative.lean) · [SenMatrix.Main](../../SenOperatorFreeGroup/SenMatrix/Main.lean) · [TwistedClasses.TorsionFibres](../../InnerNilpotentPart/TwistedClasses/TorsionFibres.lean) · [ProjectorKernelDimension.KernelDimension](../../MarkedGroupsManyCusps/ProjectorKernelDimension/KernelDimension.lean)
 
 ## Files here
 
@@ -49,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MarkedGroupsManyCusps | 1 | [SecondMoment/WeightRowsDerivative](WeightRowsDerivative.lean) → [ProjectorKernelDimension/KernelDimension](../../MarkedGroupsManyCusps/ProjectorKernelDimension/KernelDimension.lean) |
 | SenOperatorFreeGroup | 1 | [SecondMoment/WeightRowsDerivative](WeightRowsDerivative.lean) → [SenMatrix/Main](../../SenOperatorFreeGroup/SenMatrix/Main.lean) |
 | SenOperatorSurfaceGroup | 1 | [SecondMoment/WeightRowsDerivative](WeightRowsDerivative.lean) → [FreeCover/SenMatrixRows](../../SenOperatorSurfaceGroup/FreeCover/SenMatrixRows.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [HodgeTheorem/ExteriorInnerProduct](HodgeTheorem
 
 [HodgeTheorem/ExteriorInnerProduct](HodgeTheorem/ExteriorInnerProduct.lean) → [BettiHodgeNumbers/Main](../Motives/BettiHodgeNumbers/Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HodgeTheorem/ExteriorInnerProduct.lean](HodgeTheorem/ExteriorInnerProduct.lean#L189) at line 189
+## Statement of `exteriorInner_self_nonneg`
 
-~~~lean
-theorem GeneralLinearForms.KahlerHodge.exteriorInnerProductProperties_holds (n : ℕ) : GeneralLinearForms.KahlerHodge.ExteriorInnerProductProperties n where
-~~~
+In this subtree, [HodgeTheorem.HodgeStar](HodgeTheorem/HodgeStar.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HodgeTheorem/AlgebraicOperators.lean](HodgeTheorem/AlgebraicOperators.lean#L208) at line 208
+- $( a : \mathsf{Ext} \thinspace ( E \thinspace n ) )$
 
-~~~lean
-theorem s_ops : St_ops := fun n X _ _ _ _ _ M J T L => ⟨
-~~~
+The conclusion is
+
+$$
+\exists t : \mathbb{R} , 0 \le t \land \mathsf{ip} \thinspace a \thinspace a = t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exteriorInner_self_nonneg
+    (a : Ext (E n)) :
+    ∃ t : ℝ, 0 ≤ t ∧ ip a a = t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KahlerSteps"]
+    m1["HodgeStar"]
+    m2["HodgeDecomposition"]
+    m3["Main"]
+    m4["ExteriorInnerProduct"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[HodgeTheorem.KahlerSteps](HodgeTheorem/KahlerSteps.lean) · [HodgeTheorem.HodgeStar](HodgeTheorem/HodgeStar.lean) · [HodgeTheorem.HodgeDecomposition](HodgeTheorem/HodgeDecomposition.lean) · [BettiHodgeNumbers.Main](../Motives/BettiHodgeNumbers/Main.lean) · [HodgeTheorem.ExteriorInnerProduct](HodgeTheorem/ExteriorInnerProduct.lean)
 
 ## Subdirectories
 
@@ -49,5 +79,3 @@ theorem s_ops : St_ops := fun n X _ _ _ _ _ M J T L => ⟨
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Motives | 17 | [HodgeTheorem/AdjointOfDifferential](HodgeTheorem/AdjointOfDifferential.lean) → [BettiHodgeNumbers/Main](../Motives/BettiHodgeNumbers/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

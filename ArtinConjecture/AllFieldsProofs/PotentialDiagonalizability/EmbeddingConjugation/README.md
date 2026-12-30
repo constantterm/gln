@@ -16,11 +16,57 @@ One exit from this directory is [HodgeTateNumbers](HodgeTateNumbers.lean), impor
 
 [EmbeddingConjugation/HodgeTateNumbers](HodgeTateNumbers.lean) → [KisinComponent/CrystallineConverse](../../RankInduction/PotentialDiagonalizability/KisinComponent/CrystallineConverse.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HodgeTateNumbers.lean](HodgeTateNumbers.lean#L46) at line 46
+## Statement of `hodgeTateSpace_congr₅`
 
-~~~lean
-theorem ht_at {k : CharactersWithLocalConditions.Fld} {P : Ideal CharactersWithLocalConditions.Zb} {j : CharactersWithLocalConditions.Qb →+* AutomorphyLiftingStatement.Ql p} (hj : PadicHodge.Ind j P)
-~~~
+In this directory, [EmbeddingConjugation.HodgeTateNumbers](HodgeTateNumbers.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace H : \mathsf{Subgroup} \thinspace ( \mathsf{PadicHodge} . \Gamma \thinspace p ) \rbrace$
+
+- $\lbrace \rho \thinspace \rho^{\prime} : \mathsf{PadicHodge} . \mathsf{LRep} \thinspace p \thinspace n \rbrace$
+
+- $( e : \forall g \in H , \rho \thinspace g = \rho^{\prime} \thinspace g )$
+
+- $( \gamma : \mathsf{PadicHodge} . \Gamma \thinspace p )$
+
+- $( i : \mathbb{Z} )$
+
+The conclusion is
+
+$$
+\mathsf{PadicHodge} . \mathsf{HodgeTateSpace} \thinspace H \thinspace \rho \thinspace \gamma \thinspace i = \mathsf{PadicHodge} . \mathsf{HodgeTateSpace} \thinspace H \thinspace \rho^{\prime} \thinspace \gamma \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hodgeTateSpace_congr₅
+    {H : Subgroup (PadicHodge.Γ p)}
+    {ρ ρ' : PadicHodge.LRep p n}
+    (e : ∀ g ∈ H, ρ g = ρ' g)
+    (γ : PadicHodge.Γ p)
+    (i : ℤ) :
+    PadicHodge.HodgeTateSpace H ρ γ i = PadicHodge.HodgeTateSpace H ρ' γ i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnramifiedCrystalline"]
+    m1["HodgeTateNumbers"]
+    m2["BreuilKisin<br/>CrystallineLattices"]
+    m3["CrystallineConverse"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[AdmissibleRepresentations.UnramifiedCrystalline](../../../../Functoriality/SmallRank/PadicHodgeTheory/AdmissibleRepresentations/UnramifiedCrystalline.lean) · [EmbeddingConjugation.HodgeTateNumbers](HodgeTateNumbers.lean) · [PotentialDiagonalisability.BreuilKisinCrystallineLattices](../../../../Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean) · [KisinComponent.CrystallineConverse](../../RankInduction/PotentialDiagonalizability/KisinComponent/CrystallineConverse.lean)
 
 ## Files here
 
@@ -45,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 1 | [EmbeddingConjugation/HodgeTateNumbers](HodgeTateNumbers.lean) → [KisinComponent/CrystallineConverse](../../RankInduction/PotentialDiagonalizability/KisinComponent/CrystallineConverse.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

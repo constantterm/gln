@@ -16,17 +16,54 @@ One exit from this directory is [Commutators](Commutators.lean), imported by [Pr
 
 [LowerCentralSeries/Commutators](Commutators.lean) → [LowerCentralSeries/GradedAction](../../ProfiniteGroups/LowerCentralSeries/GradedAction.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Commutators.lean](Commutators.lean#L61) at line 61
+## Statement of `generatorConjugate_mem`
 
-~~~lean
-theorem mem_relativeCentralizer_iff {G : Type} [Group G] (A M : Subgroup G) [A.Normal] [M.Normal]
-~~~
+In this directory, [LowerCentralSeries.Levels](Levels.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LevelRelations.lean](LevelRelations.lean#L14) at line 14
+- $( D : \mathsf{SdDatum} \thinspace l )$
 
-~~~lean
-def gradedLevelRelations (D : SdDatum l) (k : ℕ) (N : Subgroup (DatumQuotientGroup D)) (n : ℕ) : AddSubgroup (LfM D.de k) :=
-~~~
+- $( w : D . E )$
+
+Here $\mathbf{N1}$ denotes `generatorConjugate`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace D \thinspace w \in \mathsf{LfJ} \thinspace D . \mathsf{de}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem generatorConjugate_mem
+    (D : SdDatum l)
+    (w : D.E) :
+    generatorConjugate D w ∈ LfJ D.de
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Pushforward"]
+    m1["Levels"]
+    m2["Filtration"]
+    m3["QuotientAction"]
+    m4["LevelRelations"]
+    m5["ConjugateBrackets"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SectionDatum.Pushforward](../../FundamentalGroups/SectionDatum/Pushforward.lean) · [LowerCentralSeries.Levels](Levels.lean) · [CentralLifting.Filtration](../../ProfiniteGroups/CentralLifting/Filtration.lean) · [CentralLifting.QuotientAction](../../ProfiniteGroups/CentralLifting/QuotientAction.lean) · [LowerCentralSeries.LevelRelations](LevelRelations.lean) · [LowerCentralSeries.ConjugateBrackets](ConjugateBrackets.lean)
 
 ## Files here
 
@@ -59,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProfiniteGroups | 3 | [LowerCentralSeries/Commutators](Commutators.lean) → [LowerCentralSeries/GradedAction](../../ProfiniteGroups/LowerCentralSeries/GradedAction.lean) |
 | GaloisCohomology | 1 | [LowerCentralSeries/LevelRelations](LevelRelations.lean) → [CrossedHomomorphisms/GradedPieceStatements](../../GaloisCohomology/CrossedHomomorphisms/GradedPieceStatements.lean) |
 | GradedLieRing | 1 | [LowerCentralSeries/Commutators](Commutators.lean) → [GradedLieRing/LowerCentralQuotients](../GradedLieRing/LowerCentralQuotients.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [WeightsOfProducts](WeightsOfProducts.lean), imp
 
 [CyclotomicCharacter/WeightsOfProducts](WeightsOfProducts.lean) → [TateSen/CyclotomicLogarithm](../TateSen/CyclotomicLogarithm.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WeightsOfProducts.lean](WeightsOfProducts.lean#L122) at line 122
+## Statement of `io_plog_eq_lg`
 
-~~~lean
-theorem wt_shift (hT2 : @ArtinGalois.TateSenFontaineInputs.TateWeightUnique p _) (s : Γ p) (e k : ℤ) (μ : Γ p → (Qp p)ˣ)
-~~~
+In this directory, [CyclotomicCharacter.WeightsOfProducts](WeightsOfProducts.lean#L64) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L3) at line 3
+- $\lbrace x : \mathsf{Qp} \thinspace p \rbrace$
 
-~~~lean
-theorem ArtinGalois.PadicHodgeTateDualityStatements.eps178C_holds : ArtinGalois.PadicHodgeTateDualityStatements.Eps178C := by
-~~~
+- $( h : \mathsf{Nr} \thinspace ( \mathsf{io} \thinspace x ) )$
+
+The conclusion is
+
+$$
+\mathsf{io} \thinspace ( \mathsf{padicLogarithm} \thinspace x ) = \mathsf{lg} \thinspace ( \mathsf{io} \thinspace x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem io_plog_eq_lg
+    {x : Qp p}
+    (h : Nr (io x)) :
+    io (padicLogarithm x) = lg (io x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CharacterPeriods"]
+    m1["WeightsOfProducts"]
+    m2["PadicLogarithm"]
+    m3["BreuilKisin<br/>CrystallineLattices"]
+    m4["CyclotomicLogarithm"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LocallyAlgebraic.CharacterPeriods](../../../../Functoriality/SmallRank/ClassFieldTheory/LocallyAlgebraic/CharacterPeriods.lean) · [CyclotomicCharacter.WeightsOfProducts](WeightsOfProducts.lean) · [LocallyAlgebraic.PadicLogarithm](../../../../Functoriality/SmallRank/ClassFieldTheory/LocallyAlgebraic/PadicLogarithm.lean) · [PotentialDiagonalisability.BreuilKisinCrystallineLattices](../../../../Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean) · [TateSen.CyclotomicLogarithm](../TateSen/CyclotomicLogarithm.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SolubleLayers | 1 | [CyclotomicCharacter/Main](Main.lean) → [TwistFamilies/BoundaryValueHypotheses](../../../SolubleLayers/AutomorphicForms/TwistFamilies/BoundaryValueHypotheses.lean) |
 | TateSen | 1 | [CyclotomicCharacter/WeightsOfProducts](WeightsOfProducts.lean) → [TateSen/CyclotomicLogarithm](../TateSen/CyclotomicLogarithm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

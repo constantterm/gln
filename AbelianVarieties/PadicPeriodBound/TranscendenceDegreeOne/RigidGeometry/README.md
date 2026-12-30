@@ -16,17 +16,50 @@ One exit from this directory is [JetsToValues/GridJets](JetsToValues/GridJets.le
 
 [JetsToValues/GridJets](JetsToValues/GridJets.lean) → [LegendreFamily/LevelThree](../Assembly/LegendreFamily/LevelThree.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [JetsToValues/GridJets.lean](JetsToValues/GridJets.lean#L53) at line 53
+## Statement of `ev_sh`
 
-~~~lean
-theorem grid_jets_of_truncated_series (hJ : JetProperty) (hH : TruncatedSeriesHeightBound) (hP : TruncatedSeriesPolynomial) : JetGridPresentationStatement := fun n B => ⟨card (BoundedExponents₃ n (2 * B…
-~~~
+In this subtree, [JetsToValues.SeriesTranslation](JetsToValues/SeriesTranslation.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JetsToValues/Main.lean](JetsToValues/Main.lean#L65) at line 65
+- $( t \thinspace y : \mathsf{Fin} \thinspace n \to R )$
 
-~~~lean
-theorem jets_at_node_to_interval_values_of (hP : NodeToDiscPassage) (hW : WholeJetsIsometricOnLow) (hS : BranchesFirstProperty) : JetsAtNodeToIntervalValues := fun k A dg 𝒮 𝒮₁ =>
-~~~
+- $( P )$
+
+The conclusion is
+
+$$
+\mathsf{ev} \thinspace t \thinspace ( \mathsf{sh} \thinspace y \thinspace P ) = \mathsf{ev} \thinspace ( y + t ) \thinspace P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ev_sh
+    (t y : Fin n → R)
+    (P) :
+    ev t (sh y P) = ev (y + t) P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["SeriesTranslation"]
+    m2["SubstitutionNorm"]
+    m3["PresentationAtPoint"]
+    m4["SeriesInverses"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[SeriesSummation.Basic](../../../MumfordTate/TateForms/FormalGeometry/SeriesSummation/Basic.lean) · [JetsToValues.SeriesTranslation](JetsToValues/SeriesTranslation.lean) · [WittGrids.SubstitutionNorm](../../JetModuleSystems/WittGrids/SubstitutionNorm.lean) · [JetsToValues.PresentationAtPoint](JetsToValues/PresentationAtPoint.lean) · [Square.SeriesInverses](../Heights/Square/SeriesInverses.lean)
 
 ## Subdirectories
 
@@ -55,5 +88,3 @@ theorem jets_at_node_to_interval_values_of (hP : NodeToDiscPassage) (hW : WholeJ
 | --- | ---: | --- |
 | Assembly | 5 | [JetsToValues/GridJets](JetsToValues/GridJets.lean) → [LegendreFamily/LevelThree](../Assembly/LegendreFamily/LevelThree.lean) |
 | Heights | 2 | [JetsToValues/PresentationAtPoint](JetsToValues/PresentationAtPoint.lean) → [Square/CommonCentre](../Heights/Square/CommonCentre.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

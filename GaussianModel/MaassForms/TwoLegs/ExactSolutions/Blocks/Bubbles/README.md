@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [TwoLegs/Patterns
 
 [Bubbles/Main](Main.lean) → [Patterns/SolutionCount](../../../Patterns/SolutionCount.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L105) at line 105
+## Statement of `index_inj`
 
-~~~lean
-theorem bubbles [Lines 𝓜] [Reductions L] : Bubbles 𝓜 (2 * Module.finrank ℚ K + 10) := by
-~~~
+In this directory, [Bubbles.CauchyMatrix](CauchyMatrix.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SizeRules.lean](SizeRules.lean#L122) at line 122
+- $\lbrace i \thinspace j : \mathsf{Fin} \thinspace m \times \mathsf{Fin} \thinspace N \rbrace$
 
-~~~lean
-theorem reduces_zero (ha : Admissible a) {e : ℕ} (h : ∀ n k i, p.valuation K (a n k i) ≤ .exp (-(e * n !))) (hΔ : 0 < Δ)
-~~~
+The conclusion is
+
+$$
+\mathsf{index} \thinspace i = \mathsf{index} \thinspace j \leftrightarrow i = j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem index_inj
+    {i j : Fin m × Fin N} :
+    index i = index j ↔ i = j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SizeRules"]
+    m1["CauchyMatrix"]
+    m2["Multipole"]
+    m3["Layers"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Bubbles.SizeRules](SizeRules.lean) · [Bubbles.CauchyMatrix](CauchyMatrix.lean) · [Bubbles.Multipole](Multipole.lean) · [Bubbles.Layers](Layers.lean)
 
 ## Files here
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Flow | 1 | [Bubbles/SizeRules](SizeRules.lean) → [Flow/PolynomialDecomposition](../../../Flow/PolynomialDecomposition.lean) |
 | Main.lean | 1 | [Bubbles/Main](Main.lean) → [ExactSolutions/Main](../../Main.lean) |
 | Patterns | 1 | [Bubbles/Main](Main.lean) → [Patterns/SolutionCount](../../../Patterns/SolutionCount.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

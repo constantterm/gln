@@ -16,17 +16,49 @@ One exit from this directory is [UniversalCharacter/DeckGroupFaithful](Universal
 
 [UniversalCharacter/DeckGroupFaithful](UniversalCharacter/DeckGroupFaithful.lean) → [OuterAutomorphisms/GradedPairs](../InfiniteGeometricImage/OuterAutomorphisms/GradedPairs.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [UniversalCharacter/DeckGroupFaithful.lean](UniversalCharacter/DeckGroupFaithful.lean#L81) at line 81
+## Statement of `cosetMean_eq_coboundary`
 
-~~~lean
-theorem deepGroupProperties_holds : DeepGroupProperties := by
-~~~
+In this subtree, [TriangularCocycles.CosetMean](TriangularCocycles/CosetMean.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Logarithms/MatrixLogarithm/LieAlgebra.lean](Logarithms/MatrixLogarithm/LieAlgebra.lean#L89) at line 89
+- $( h : \forall u \in H , \forall x , \beta \thinspace ( u \cdot x ) = \rho \thinspace u \thinspace ( \beta \thinspace x ) )$
 
-~~~lean
-theorem nodalCurveReduction_holds₇ : LogarithmsOnPolynomialFunctions := by
-~~~
+The conclusion is
+
+$$
+\exists a , \forall x , \mathsf{crT} \thinspace H \thinspace \rho \thinspace \beta \thinspace x = \rho \thinspace x \thinspace a - a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cosetMean_eq_coboundary
+    (h : ∀ u ∈ H, ∀ x, β (u * x) = ρ u (β x)) :
+    ∃ a, ∀ x, crT H ρ β x = ρ x a - a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cocycles"]
+    m1["CosetMean"]
+    m2["CocyclesWithGivenValues"]
+    m3["ConnectingClass"]
+    m4["SeriesAction"]
+    m5["ConjugatedCommutators"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Statements.Cocycles](Statements/Cocycles.lean) · [TriangularCocycles.CosetMean](TriangularCocycles/CosetMean.lean) · [Cohomology.CocyclesWithGivenValues](../IrreducibleLayers/SurfaceGroupCase/Cohomology/CocyclesWithGivenValues.lean) · [TriangularCocycles.ConnectingClass](TriangularCocycles/ConnectingClass.lean) · [CommutatorCocycles.SeriesAction](../InfiniteGeometricImage/CommutatorCocycles/SeriesAction.lean) · [CommutatorCocycles.ConjugatedCommutators](../InfiniteGeometricImage/CommutatorCocycles/ConjugatedCommutators.lean)
 
 ## Subdirectories
 
@@ -77,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LemmasTwo | 36 | [MatrixLogarithm/SubfieldBasis](Logarithms/MatrixLogarithm/SubfieldBasis.lean) → [SectionOne/Part39](../LemmasTwo/SectionOne/Part39.lean) |
 | Monodromy | 8 | [MatrixLogarithm/SubfieldBasis](Logarithms/MatrixLogarithm/SubfieldBasis.lean) → [LemmasPart03/Part03](../Monodromy/LemmasPart03/Part03.lean) |
 | AtEveryPrime | 1 | [UniversalCharacter/Basic](UniversalCharacter/Basic.lean) → [UniversalCharacter/Basic](../../AtEveryPrime/ProPGrothendieckConjecture/VirtuallySolubleAction/UniversalCharacter/Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

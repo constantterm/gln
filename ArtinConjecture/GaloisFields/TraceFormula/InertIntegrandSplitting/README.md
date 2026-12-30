@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [InertIntegrandSplitting/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `cornerEmbed_mul`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.GlobalOrbitalAtOnePlace.hIntSplitI_holds : ArtinGalois.AutomorphicHeckeAnalysis.GlobalOrbitalAtOnePlace.HIntSplitI := by
-~~~
+In this directory, [InertIntegrandSplitting.CornerEmbedding](CornerEmbedding.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Factorization.lean](Factorization.lean#L28) at line 28
+- $( h : r \le N )$
 
-~~~lean
-theorem main_eq (S : Sys T Tw n gc g κ O) {r : ℕ} (hr : 2 * r < 2 * n + 1) (v : (places k).V)
-~~~
+- $( a \thinspace b : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace r ) \thinspace ( \mathsf{Fin} \thinspace r ) \thinspace R )$
+
+The conclusion is
+
+$$
+\mathsf{ulR} \thinspace N \thinspace a \cdot \mathsf{ulR} \thinspace N \thinspace b = \mathsf{ulR} \thinspace N \thinspace ( a \cdot b )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cornerEmbed_mul
+    (h : r ≤ N)
+    (a b : Matrix (Fin r) (Fin r) R) :
+    ulR N a * ulR N b = ulR N (a * b)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalConjugation"]
+    m1["CornerEmbedding"]
+    m2["ArchimedeanDecay"]
+    m3["SobolevBound"]
+    m4["AgreementOffPlace"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[InertIntegrandSplitting.LocalConjugation](LocalConjugation.lean) · [InertIntegrandSplitting.CornerEmbedding](CornerEmbedding.lean) · [ThetaConvergence.ArchimedeanDecay](../../AutomorphicForms/ThetaConvergence/ArchimedeanDecay.lean) · [HybridData.SobolevBound](../HybridData/SobolevBound.lean) · [InertIntegrandSplitting.AgreementOffPlace](AgreementOffPlace.lean)
 
 ## Files here
 
@@ -62,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [InertIntegrandSplitting/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

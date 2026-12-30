@@ -16,17 +16,70 @@ One exit from this directory is [PointCountStatements](PointCountStatements.lean
 
 [ProjectiveLineHomomorphism/PointCountStatements](PointCountStatements.lean) → [OrdinaryPlaces/Statements](../../GaloisRepresentations/OrdinaryPlaces/Statements.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PointCountStatements.lean](PointCountStatements.lean#L12) at line 12
+## Statement of `eq_one_of_mem_open_normal_subgroups`
 
-~~~lean
-def InertialPairFiberFiniteAtPrime : Prop :=
-~~~
+In this directory, [ProjectiveLineHomomorphism.GraphMembership](GraphMembership.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PointCounts.lean](PointCounts.lean#L12) at line 12
+- $\lbrace G : \mathsf{Type} \rbrace$
 
-~~~lean
-def ConstantFieldCompositum₂ : IntermediateField K' (HE.Cl K') :=
-~~~
+- $[ \mathsf{Group} \thinspace G ]$
+
+- $[ \mathbf{N1} \thinspace G ]$
+
+- $[ \mathbf{N2} \thinspace G ]$
+
+- $[ \mathsf{CompactSpace} \thinspace G ]$
+
+- $[ \mathbf{N3} \thinspace G ]$
+
+- $( z : G )$
+
+- $( \mathsf{hz} : \forall N : \mathsf{Subgroup} \thinspace G , \mathbf{N4} \thinspace N \to 0 \lt N . \mathsf{index} \to z \in N )$
+
+Here $\mathbf{N1}$ denotes `TopologicalSpace`, $\mathbf{N2}$ denotes `IsTopologicalGroup`, $\mathbf{N3}$ denotes `TotallyDisconnectedSpace`, $\mathbf{N4}$ denotes `IsOpenNormalSubgroup`.
+
+The conclusion is
+
+$$
+z = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_one_of_mem_open_normal_subgroups
+    {G : Type}
+    [Group G]
+    [TopologicalSpace G]
+    [IsTopologicalGroup G]
+    [CompactSpace G]
+    [TotallyDisconnectedSpace G]
+    (z : G)
+    (hz : ∀ N : Subgroup G, IsOpenNormalSubgroup N → 0 < N.index → z ∈ N) :
+    z = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AbstractFunctionField"]
+    m1["GraphMembership"]
+    m2["Main"]
+    m3["InertiaCorrespondence"]
+    m4["Reduction"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ProjectiveLineHomomorphism.AbstractFunctionField](AbstractFunctionField.lean) · [ProjectiveLineHomomorphism.GraphMembership](GraphMembership.lean) · [ProjectiveLineHomomorphism.Main](Main.lean) · [ProjectiveLineHomomorphism.InertiaCorrespondence](InertiaCorrespondence.lean) · [LevelTransport.Reduction](../LevelTransport/Reduction.lean)
 
 ## Files here
 
@@ -64,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ExponentOne | 3 | [ProjectiveLineHomomorphism/PointCounts](PointCounts.lean) → [ExponentOne/KummerExtensionAction](../ExponentOne/KummerExtensionAction.lean) |
 | AdditiveRelation | 1 | [ProjectiveLineHomomorphism/PointCounts](PointCounts.lean) → [AdditiveRelation/InfinitelyManyPlacesStatement](../AdditiveRelation/InfinitelyManyPlacesStatement.lean) |
 | ConstantMapUniqueness | 1 | [ProjectiveLineHomomorphism/PointCounts](PointCounts.lean) → [ConstantMapUniqueness/PowerRelationReduction](../ConstantMapUniqueness/PowerRelationReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

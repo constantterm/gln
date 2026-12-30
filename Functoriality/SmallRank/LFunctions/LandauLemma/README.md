@@ -16,17 +16,45 @@ One exit from this directory is [ConjugateParameter](ConjugateParameter.lean), i
 
 [LandauLemma/ConjugateParameter](ConjugateParameter.lean) → [IwahoriSegments/IrreducibleProducts](../../PadicGroups/IwahoriSegments/IrreducibleProducts.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConjugateParameter.lean](ConjugateParameter.lean#L124) at line 124
+## Statement of `eq2`
 
-~~~lean
-theorem langlandsParam_complexConjugate {ρ ρ' : Rp (GLv (Fin n) x.v)} (g : ρ.Good) (h : IsComplexConjugateRep ρ ρ') :
-~~~
+In this directory, [LandauLemma.Nonvanishing](Nonvanishing.lean#L103) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AbsoluteConvergence.lean](AbsoluteConvergence.lean#L216) at line 216
+- $( t : \mathbb{R} )$
 
-~~~lean
-theorem rankinSelbergAbsConvergence_of_flath_of_generic (W : WeilGroupTheorems) (B : Bas) (L : LocalGLRepresentationTheorems) (fl : FlathTheorem) (smo : StrongMultiplicityOne₃) (sha : ShalikaCuspidalCom…
-~~~
+The conclusion is
+
+$$
+A \thinspace ( 1 + t \cdot I ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq2
+    (t : ℝ) :
+    A (1 + t * I) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExponentBound"]
+    m1["LandauLemma.Nonvanishing"]
+    m2["HeckeCharacters.<br/>Nonvanishing"]
+    m3["FunctionalEquation"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[LandauLemma.ExponentBound](ExponentBound.lean) · [LandauLemma.Nonvanishing](Nonvanishing.lean) · [HeckeCharacters.Nonvanishing](../HeckeCharacters/Nonvanishing.lean) · [HeckeCharacters.FunctionalEquation](../HeckeCharacters/FunctionalEquation.lean)
 
 ## Files here
 
@@ -62,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Algebra | 1 | [LandauLemma/AbsoluteConvergence](AbsoluteConvergence.lean) → [Replicas/ChevalleyReplicas](../../Algebra/Replicas/ChevalleyReplicas.lean) |
 | ArtinConjecture | 1 | [LandauLemma/AbsoluteConvergence](AbsoluteConvergence.lean) → [SmallExponents/ComplexPlaces](../../../../ArtinConjecture/GaloisFields/AutomorphicForms/SmallExponents/ComplexPlaces.lean) |
 | AutomorphicForms | 1 | [LandauLemma/ConjugateParameter](ConjugateParameter.lean) → [LocalBaseChange/UnitaryInduction](../../AutomorphicForms/LocalBaseChange/UnitaryInduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

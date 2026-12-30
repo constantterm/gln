@@ -16,17 +16,49 @@ One exit from this directory is [FormalSections](FormalSections.lean), imported 
 
 [HasseInvariants/FormalSections](FormalSections.lean) → [LinearShtukas/Main](../../AmbientVariety/LinearShtukas/Main.lean) → … 3 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FormalSections.lean](FormalSections.lean#L119) at line 119
+## Statement of `weight_single`
 
-~~~lean
-theorem exists_hasFlag {τ : Type} [Fintype τ] {s : τ → Value 𝔖} {t} (h : IsHasse s t) {H : E.τ → ℕ} (pos : ∀ s, 0 < H s) {g : E.τ → ℤ}
-~~~
+In a related module on the import path, [ShtukaModuli.Defs](../Defs.lean#L76) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L35) at line 35
+- $( s )$
 
-~~~lean
-theorem exists_hasFlag (G : Chevalley C n) (w) {a : C.Node → ℕ} (pos : ∀ s, 0 < a s) : ∃ Q, ∀ (𝔊 : Ground) (𝔖 : Setup G 𝔊 w), Q ≤ 𝔊.q →
-~~~
+The conclusion is
+
+$$
+E . \mathsf{weight} \thinspace ( \mathsf{Pi} . \mathsf{single} \thinspace s \thinspace 1 : E . \tau \to \mathbb{Z} ) = ( E . \mathsf{sys} \thinspace s ) . \mathsf{weight}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem weight_single
+    (s) :
+    E.weight (Pi.single s 1 : E.τ → ℤ) = (E.sys s).weight
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ShtukaModuli.Defs"]
+    m1["AmpleClass"]
+    m2["Main"]
+    m3["Constructions"]
+    m4["SmallCoverings"]
+    m5["Algebraization.Defs"]
+    m0 --> m1
+    m1 --> m2
+    m3 --> m0
+    m4 --> m0
+    m5 --> m0
+```
+
+[ShtukaModuli.Defs](../Defs.lean) · [HasseInvariants.AmpleClass](AmpleClass.lean) · [HasseInvariants.Main](Main.lean) · [Variety.Constructions](../../../Ramanujan/Variety/Constructions.lean) · [Laminations.SmallCoverings](../../../Ramanujan/Laminations/SmallCoverings.lean) · [Algebraization.Defs](../Algebraization/Defs.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AmbientVariety | 1 | [HasseInvariants/FormalSections](FormalSections.lean) → [LinearShtukas/Main](../../AmbientVariety/LinearShtukas/Main.lean) |
 | Lamination.lean | 1 | [HasseInvariants/Main](Main.lean) → [ShtukaModuli/Lamination](../Lamination.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

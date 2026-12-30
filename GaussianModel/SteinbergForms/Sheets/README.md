@@ -16,17 +16,52 @@ One exit from this directory is [ZeroEstimates/Main](ZeroEstimates/Main.lean), i
 
 [ZeroEstimates/Main](ZeroEstimates/Main.lean) → [BaseFunctions/Main](../FilledFibre/AnnulusChow/BaseFunctions/Main.lean) → … 15 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ZeroEstimates/Main.lean](ZeroEstimates/Main.lean#L161) at line 161
+## Statement of `exists_slack`
 
-~~~lean
-theorem exists_order {X Y : P.V.K.Sub ι} (x : F.field X) (y : F.field Y) (p : 0 < ε) : ∃ C > 0, ∀ᶠ M in atTop, ∀ (P' : Power K 𝒦) (G : Fibre P'),
-~~~
+In this subtree, [ZeroEstimates.ThickSets](ZeroEstimates/ThickSets.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ZeroEstimates/MatrixLimits.lean](ZeroEstimates/MatrixLimits.lean#L66) at line 66
+- $\lbrace \rho \thinspace s : \mathbb{R} \rbrace$
 
-~~~lean
-theorem tendsto_matLen_limOp (p : 0 < θ) : Tendsto (fun i => matLen (A.map (·.1 i)) θ / θ) 𝒰 (𝓝 (matLen (A.map (limOp V)) θ / θ)) := by
-~~~
+- $( h : \rho \lt s )$
+
+The conclusion is
+
+$$
+\exists \varepsilon \gt 0 , \varepsilon \le 1 \land ( 1 + \varepsilon ) \cdot \rho \le s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_slack
+    {ρ s : ℝ}
+    (h : ρ < s) :
+    ∃ ε > 0, ε ≤ 1 ∧ (1 + ε) * ρ ≤ s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Sheets.Defs"]
+    m1["ThickSets"]
+    m2["ZeroEstimates.Defs"]
+    m3["GeneralPoints"]
+    m4["Main"]
+    m5["ThreeCircles"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Sheets.Defs](Defs.lean) · [ZeroEstimates.ThickSets](ZeroEstimates/ThickSets.lean) · [ZeroEstimates.Defs](ZeroEstimates/Defs.lean) · [Building.GeneralPoints](../../SteinbergRankThree/PadicHalfSpace/Building/GeneralPoints.lean) · [ZeroEstimates.Main](ZeroEstimates/Main.lean) · [GaussPointTypes.ThreeCircles](../Canonical/GaussPointTypes/ThreeCircles.lean)
 
 ## Subdirectories
 
@@ -75,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Local | 11 | [GaloisClosure/SpecialBranches](GaloisClosure/SpecialBranches.lean) → [SpecialPoints/FunctionFieldEmbedding](../Local/SpecialPoints/FunctionFieldEmbedding.lean) |
 | Crossing | 8 | [GaloisClosure/FrobeniusClassWeil](GaloisClosure/FrobeniusClassWeil.lean) → [Fibres/ArtinFrobeniusLifts](../Crossing/Fibres/ArtinFrobeniusLifts.lean) |
 | FilledFibre | 6 | [Sheets/GenericPointOffGraphs](GenericPointOffGraphs.lean) → [AnnulusComparison/Circles](../FilledFibre/AnnulusComparison/Circles.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

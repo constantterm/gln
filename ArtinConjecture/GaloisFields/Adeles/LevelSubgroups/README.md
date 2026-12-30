@@ -16,17 +16,56 @@ One exit from this directory is [ConjugateNeat](ConjugateNeat.lean), imported by
 
 [LevelSubgroups/ConjugateNeat](ConjugateNeat.lean) → [Assembly/Automorphic](../../../SolubleLayers/LinearMethod/Assembly/Automorphic.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConjugateNeat.lean](ConjugateNeat.lean#L44) at line 44
+## Statement of `conj`
 
-~~~lean
-theorem ArtinGalois.FundamentalChainRealization.neatLevelConjugateImplication_holds : ArtinGalois.FundamentalChainRealization.NeatLevelConjugateImplication := ArtinGaloisProofs.ConjugateNeatLevel.neatLe…
-~~~
+In this directory, [LevelSubgroups.ConjugateStandard](ConjugateStandard.lean#L166) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConjugateStandard.lean](ConjugateStandard.lean#L210) at line 210
+$$
+( U : \mathsf{Subgroup} \thinspace ( \mathbf{N1}_{2} \thinspace K \thinspace N ) )
+$$
 
-~~~lean
-theorem ArtinGalois.FundamentalChainEigenclass.conjStd_holds : ArtinGalois.FundamentalChainEigenclass.ConjStd := by
-~~~
+$$
+( \mathsf{hU} : \mathsf{IsCompact} \thinspace ( U : \mathsf{Set} \thinspace ( \mathbf{N1}_{2} \thinspace K \thinspace N ) ) )
+$$
+
+Here $\mathbf{N1}$ denotes `FiniteAdelicGeneralLinear`, $\mathbf{N2}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+\exists a : \mathbf{N1}_{2} \thinspace K \thinspace N , \forall u \in U , \forall w : \mathbf{N2} . \mathsf{Pl} \thinspace K , \mathsf{cpt} \thinspace w \thinspace ( a^{-1} \cdot u \cdot a ) \in \mathbf{N2} . \mathsf{KO} \thinspace w \thinspace N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj
+    (U : Subgroup (FiniteAdelicGeneralLinear₂ K N))
+    (hU : IsCompact (U : Set (FiniteAdelicGeneralLinear₂ K N))) :
+    ∃ a : FiniteAdelicGeneralLinear₂ K N, ∀ u ∈ U, ∀ w : RamanujanSelberg.Pl K, cpt w (a⁻¹ * u * a) ∈ RamanujanSelberg.KO w N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EigenclassDecomposition"]
+    m1["ConjugateStandard"]
+    m2["TriangularForm"]
+    m3["BalancedPoint"]
+    m4["Comparison"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[FundamentalChain.EigenclassDecomposition](../../Statements/FundamentalChain/EigenclassDecomposition.lean) · [LevelSubgroups.ConjugateStandard](ConjugateStandard.lean) · [BumpFunction.TriangularForm](../../Lattices/BumpFunction/TriangularForm.lean) · [BumpFunction.BalancedPoint](../../Lattices/BumpFunction/BalancedPoint.lean) · [LocallySymmetricSpaces.Comparison](../../Assembly/LocallySymmetricSpaces/Comparison.lean)
 
 ## Files here
 
@@ -53,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Lattices | 1 | [LevelSubgroups/ConjugateStandard](ConjugateStandard.lean) → [BumpFunction/TriangularForm](../../Lattices/BumpFunction/TriangularForm.lean) |
 | SolubleLayers | 1 | [LevelSubgroups/ConjugateNeat](ConjugateNeat.lean) → [Assembly/Automorphic](../../../SolubleLayers/LinearMethod/Assembly/Automorphic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

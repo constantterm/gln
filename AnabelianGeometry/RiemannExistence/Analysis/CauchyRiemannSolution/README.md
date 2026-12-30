@@ -16,17 +16,45 @@ One exit from this directory is [RieszRepresentation](RieszRepresentation.lean),
 
 [CauchyRiemannSolution/RieszRepresentation](RieszRepresentation.lean) → [OneVariable/IntegrationByParts](../../Assembly/OneVariable/IntegrationByParts.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RieszRepresentation.lean](RieszRepresentation.lean#L12) at line 12
+## Statement of `fin_Q`
 
-~~~lean
-theorem solve_dbar {S : Set ℂ} {Y : Type} [TopologicalSpace Y] {p : Y → Base S} (hc : Cov S Y p)
-~~~
+In this directory, [CauchyRiemannSolution.Traces](Traces.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SolutionFromInequality.lean](SolutionFromInequality.lean#L63) at line 63
+- $( z : \mathbb{C} )$
 
-~~~lean
-theorem solve_dbar_of_ineq (hc : Cov S Y p)
-~~~
+The conclusion is
+
+$$
+\exists F : \mathsf{Finset} \thinspace ( \mathbb{N} \times \mathbb{N} ) , \forall k \notin F , z \notin \mathsf{sh} . Q \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fin_Q
+    (z : ℂ) :
+    ∃ F : Finset (ℕ × ℕ), ∀ k ∉ F, z ∉ sh.Q k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Sheets"]
+    m1["Traces"]
+    m2["SolutionFromInequality"]
+    m3["RieszRepresentation"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[CauchyRiemannSolution.Sheets](Sheets.lean) · [CauchyRiemannSolution.Traces](Traces.lean) · [CauchyRiemannSolution.SolutionFromInequality](SolutionFromInequality.lean) · [CauchyRiemannSolution.RieszRepresentation](RieszRepresentation.lean)
 
 ## Files here
 
@@ -55,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [CauchyRiemannSolution/RieszRepresentation](RieszRepresentation.lean) → [OneVariable/IntegrationByParts](../../Assembly/OneVariable/IntegrationByParts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [CompletionResidueField](CompletionResidueField.
 
 [DedekindDomain/CompletionResidueField](CompletionResidueField.lean) → [AlgebraicCurves/ResidueTheorem](../../Proofs/AlgebraicCurves/ResidueTheorem.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CompletionResidueField.lean](CompletionResidueField.lean#L560) at line 560
+## Statement of `ValuationSubring.subtype_inj`
 
-~~~lean
-lemma completionIdeal_ne_bot : completionIdeal K v ≠ ⊥ := IsDiscreteValuationRing.not_a_field _
-~~~
+In this directory, [DedekindDomain.CompletionResidueField](CompletionResidueField.lean#L57) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CompletionBaseChange.lean](CompletionBaseChange.lean#L1145) at line 1145
+- $\lbrace R : \mathbf{N1} \thinspace F \rbrace$
 
-~~~lean
-theorem integerBaseChangeLinearEquiv_bijOn (v : HeightOneSpectrum A) :
-~~~
+- $\lbrace x \thinspace y : R \rbrace$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+R . \mathsf{subtype} \thinspace x = R . \mathsf{subtype} \thinspace y \leftrightarrow x = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma ValuationSubring.subtype_inj
+    {R : ValuationSubring F}
+    {x y : R} :
+    R.subtype x = R.subtype y ↔ x = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompletionResidueField"]
+    m1["CompletionBaseChange"]
+    m2["ResidueTheorem"]
+    m3["PlaceCompletion"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[DedekindDomain.CompletionResidueField](CompletionResidueField.lean) · [DedekindDomain.CompletionBaseChange](CompletionBaseChange.lean) · [AlgebraicCurves.ResidueTheorem](../../Proofs/AlgebraicCurves/ResidueTheorem.lean) · [AlgebraicCurve.PlaceCompletion](../AlgebraicCurve/PlaceCompletion.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AlgebraicCurve | 2 | [DedekindDomain/CompletionResidueField](CompletionResidueField.lean) → [AlgebraicCurve/PlaceCompletion](../AlgebraicCurve/PlaceCompletion.lean) |
 | AutomorphicForm | 1 | [DedekindDomain/CompletionBaseChange](CompletionBaseChange.lean) → [AutomorphicForm/TwistedOrbitalIntegral](../AutomorphicForm/TwistedOrbitalIntegral.lean) |
 | Proofs | 1 | [DedekindDomain/CompletionResidueField](CompletionResidueField.lean) → [AlgebraicCurves/ResidueTheorem](../../Proofs/AlgebraicCurves/ResidueTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

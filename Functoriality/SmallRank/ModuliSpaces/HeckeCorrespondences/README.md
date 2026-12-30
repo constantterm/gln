@@ -16,17 +16,47 @@ One exit from this directory is [Defs](Defs.lean), imported by [ModuliSpaces/Uni
 
 [HeckeCorrespondences/Defs](Defs.lean) → [UnitaryCorrespondences/FrobeniusLattice](../UnitaryCorrespondences/FrobeniusLattice.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L621) at line 621
+## Statement of `inc_k`
 
-~~~lean
-theorem PolarizationRootDatum.isLevelImageBy_toInfiniteLevelPoint {u : NaiveModuliObject₃ i Ω} {μ : Mark D u.X u.ι u.u.pol i.t} (r : PolarizationRootDatum u μ) (hk : KottwitzCondition₃ D s u.X u.ι)
-~~~
+In this directory, [HeckeCorrespondences.FibresAsCosets](FibresAsCosets.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PositiveMultiplierIsogeny.lean](PositiveMultiplierIsogeny.lean#L1370) at line 1370
+- $( a : \mathsf{LocalGL4} \thinspace v )$
 
-~~~lean
-theorem heckeClosureQuasiFinite_holds₂ (bcE : AbelianSchemeBaseChangeExists) (bcH : HomBaseChange) (isog : IsogOf) (fac : Factor) (ob : ObjectBaseChangeCompatibility) (rc : RelCalc) (act : Act)
-~~~
+The conclusion is
+
+$$
+\mathsf{lw} . \mathsf{inc} \thinspace a \in c . i . K \leftrightarrow a \in \mathsf{KLf} \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inc_k
+    (a : LocalGL4 v) :
+    lw.inc a ∈ c.i.K ↔ a ∈ KLf v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SubspaceProjections"]
+    m1["FibresAsCosets"]
+    m2["KottwitzConditionDescent"]
+    m3["InfiniteLevelPoints"]
+    m4["LegsFiniteEtale"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[UnitarySimilitude.SubspaceProjections](../../HeckeAlgebras/UnitarySimilitude/SubspaceProjections.lean) · [HeckeCorrespondences.FibresAsCosets](FibresAsCosets.lean) · [PELModuli.KottwitzConditionDescent](../PELModuli/KottwitzConditionDescent.lean) · [UnitaryCorrespondences.InfiniteLevelPoints](../UnitaryCorrespondences/InfiniteLevelPoints.lean) · [HeckeCorrespondences.LegsFiniteEtale](LegsFiniteEtale.lean)
 
 ## Files here
 
@@ -77,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ComplexUniformisation | 3 | [HeckeCorrespondences/Defs](Defs.lean) → [ComplexUniformisation/CMPointFrame](../ComplexUniformisation/CMPointFrame.lean) |
 | Reciprocity | 3 | [HeckeCorrespondences/FlatClosure](FlatClosure.lean) → [IwahoriModels/FlatClosure](../../../../Reciprocity/RegularWeight/ModuliSpaces/IwahoriModels/FlatClosure.lean) |
 | Assembly | 1 | [HeckeCorrespondences/Main](Main.lean) → [VanishingBelowMiddleDegree/FromWeakLefschetz](../../Assembly/VanishingBelowMiddleDegree/FromWeakLefschetz.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

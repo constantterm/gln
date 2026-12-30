@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Automorphy/Compl
 
 [Twists/Main](Main.lean) → [Completion/Bound](../../Completion/Bound.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L72) at line 72
+## Statement of `conjugatePlace_eq`
 
-~~~lean
-theorem isGaloisSystem_of_isTwist [Borrowed] [Algebra E Ω] (σ : PadicAlgCl ℓ ≃+* ℂ) (bad : AreBadPrimes E M p) (hr : 0 < r)
-~~~
+In this directory, [Twists.HeckeEigenvalues](HeckeEigenvalues.lean#L72) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Purity.lean](Purity.lean#L70) at line 70
+- $( w : \mathbf{N1} . \mathsf{Pl} \thinspace E )$
 
-~~~lean
-theorem isGaloisSystem_of_integral {S Q} {m k : ℕ} (hn : 0 < n) (cont : Continuous ρ) (poly : HasPolynomials S ρ Q)
-~~~
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`, $\mathbf{N2}$ denotes `AutomorphicTensorProduct`.
+
+The conclusion is
+
+$$
+\mathbf{N2} . \mathsf{cv} \thinspace w = \mathsf{conjPlace} \thinspace E \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conjugatePlace_eq
+    (w : RamanujanSelberg.Pl E) :
+    AutomorphicTensorProduct.cv w = conjPlace E w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BoundedDenominators"]
+    m1["HeckeEigenvalues"]
+    m2["PolynomialRoots"]
+    m3["SatakeParameters"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Twists.BoundedDenominators](BoundedDenominators.lean) · [Twists.HeckeEigenvalues](HeckeEigenvalues.lean) · [JacquetExponents.PolynomialRoots](../../../../../Functoriality/SmallRank/PadicGroups/JacquetExponents/PolynomialRoots.lean) · [MaassRamanujan.SatakeParameters](../../../../../Functoriality/SmallRank/AutomorphicForms/MaassRamanujan/SatakeParameters.lean) · [Twists.Main](Main.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Completion | 1 | [Twists/Main](Main.lean) → [Completion/Bound](../../Completion/Bound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

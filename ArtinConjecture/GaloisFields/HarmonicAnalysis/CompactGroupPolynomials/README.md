@@ -16,17 +16,47 @@ One exit from this directory is [HaarProbability](HaarProbability.lean), importe
 
 [CompactGroupPolynomials/HaarProbability](HaarProbability.lean) → [AutomorphicFamilies/CoefficientBounds](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/CoefficientBounds.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HaarProbability.lean](HaarProbability.lean#L14) at line 14
+## Statement of `one_mem_polynomialSpace`
 
-~~~lean
-theorem haar_exists (n : ℕ) (sp : Prop) : ∃ μ : Measure (grp n sp), IsProbabilityMeasure μ ∧ μ.IsMulLeftInvariant := by
-~~~
+In this directory, [CompactGroupPolynomials.CoordinateMonomials](CoordinateMonomials.lean#L26) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SupNormBound.lean](SupNormBound.lean#L27) at line 27
+- $( j : \mathbb{N} )$
 
-~~~lean
-theorem sup_gen (hAx : B.toPlaces.HasBoundedNormMultiplicity) (hp : ∀ v, IsProbabilityMeasure (W.hμ v))
-~~~
+The conclusion is
+
+$$
+( 1 : \mathsf{grp} \thinspace n \thinspace \mathsf{sp} \to \mathbb{C} ) \in \mathsf{PS} \thinspace n \thinspace \mathsf{sp} \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma one_mem_polynomialSpace
+    (j : ℕ) :
+    (1 : grp n sp → ℂ) ∈ PS n sp j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Balance"]
+    m1["CoordinateMonomials"]
+    m2["Continuity"]
+    m3["Grading"]
+    m4["TensorProjector"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[MeanValueTheory.Balance](../../Statements/MeanValueTheory/Balance.lean) · [CompactGroupPolynomials.CoordinateMonomials](CoordinateMonomials.lean) · [CompactGroupPolynomials.Continuity](Continuity.lean) · [CompactGroupPolynomials.Grading](Grading.lean) · [BoundedLengthProjection.TensorProjector](../../RepresentationTheory/BoundedLengthProjection/TensorProjector.lean)
 
 ## Files here
 
@@ -72,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TraceFormula | 2 | [CompactGroupPolynomials/Main](Main.lean) → [SpectralCutoff/Mass](../../TraceFormula/SpectralCutoff/Mass.lean) |
 | LieTheory | 1 | [CompactGroupPolynomials/LocalCoordinate](LocalCoordinate.lean) → [WeylIntegrationSymplectic/WeightFiltration](../../LieTheory/WeylIntegrationSymplectic/WeightFiltration.lean) |
 | LocalMoments | 1 | [CompactGroupPolynomials/Main](Main.lean) → [LocalMoments/ProbabilityMeasure](../LocalMoments/ProbabilityMeasure.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

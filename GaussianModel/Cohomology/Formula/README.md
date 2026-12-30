@@ -16,17 +16,47 @@ One exit from this directory is [EquationSystems](EquationSystems.lean), importe
 
 [Formula/EquationSystems](EquationSystems.lean) → [GenericBundles/HeartRanksSieve](../GenericBundles/HeartRanksSieve.lean) → … 14 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [EquationSystems.lean](EquationSystems.lean#L142) at line 142
+## Statement of `along_le`
 
-~~~lean
-theorem tendsto {ι : Type*} {l : Filter ι} {f : ι → N} (h : Definable B U) (c : ∀ b ∈ B, Tendsto (fun i => ‖b * f i - f i * b‖) l (𝓝 0)) :
-~~~
+In this directory, [Formula.Basic](Basic.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L8) at line 8
+- $\lbrace W \rbrace$
 
-~~~lean
-structure System (B : Type) where
-~~~
+The conclusion is
+
+$$
+\mathsf{along} \thinspace j \thinspace U \le W \leftrightarrow \forall u \in U , j \thinspace u \in W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem along_le
+    {W} :
+    along j U ≤ W ↔ ∀ u ∈ U, j u ∈ W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ApproximateHomomorphisms"]
+    m1["Basic"]
+    m2["Main"]
+    m3["Transfer"]
+    m4["SlopeBounds"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Formula.ApproximateHomomorphisms](ApproximateHomomorphisms.lean) · [Formula.Basic](Basic.lean) · [Marriage.Main](Marriage/Main.lean) · [Formula.Transfer](Transfer.lean) · [Slices.SlopeBounds](Slices/SlopeBounds.lean)
 
 ## Subdirectories
 
@@ -72,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | State | 6 | [Formula/ApproximateHomomorphisms](ApproximateHomomorphisms.lean) → [Restriction/Defs](../State/Restriction/Defs.lean) |
 | Varieties | 6 | [Formula/Minimax](Minimax.lean) → [MarkedSpace/HallGenericOperator](../../Varieties/MarkedSpace/HallGenericOperator.lean) |
 | GenericBundles | 2 | [Formula/Defs](Defs.lean) → [GenericBundles/Defs](../GenericBundles/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

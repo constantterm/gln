@@ -16,17 +16,55 @@ One exit from this directory is [LFunctionRationality](LFunctionRationality.lean
 
 [EigenvalueRatio/LFunctionRationality](LFunctionRationality.lean) → [GeometricTower/PlaceDegree](../../LFunctions/GeometricTower/PlaceDegree.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LFunctionRationality.lean](LFunctionRationality.lean#L15) at line 15
+## Statement of `of_leaves`
 
-~~~lean
-def placeDegreeLog (q : ℕ) (s : ValuationSubring K) : ℕ := Nat.log q (Nat.card (IsLocalRing.ResidueField s))
-~~~
+In this directory, [EigenvalueRatio.Main](Main.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TraceFormulaReduction.lean](TraceFormulaReduction.lean#L52) at line 52
+- $( \mathsf{UR} \thinspace \mathsf{TF} : \mathsf{Prop} )$
 
-~~~lean
-theorem coefficientReconstruction_of_unitRoot_traceFormula (h1 : AuxiliaryStatementThirteen) (h2 : TensorDualLatticeExists) (hb : BadPlacesFiniteOfGoodInfinite) (hc : EigenvalueRatioAlgebraic) (h3b : LF…
-~~~
+- $( \mathsf{hU} : \mathbf{N1} \thinspace \mathsf{UR} )$
+
+- $( \mathsf{hT} : \mathbf{N2} \thinspace \mathsf{UR} \thinspace \mathsf{TF} )$
+
+Here $\mathbf{N1}$ denotes `BadPlacesFiniteOf`, $\mathbf{N2}$ denotes `BadPlacesEmptyOf`, $\mathbf{N3}$ denotes `LocalFieldExtensionStatement`.
+
+The conclusion is
+
+$$
+\mathsf{UR} \to \mathsf{TF} \to \mathbf{N3}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem of_leaves
+    (UR TF : Prop)
+    (hU : BadPlacesFiniteOf UR)
+    (hT : BadPlacesEmptyOf UR TF) :
+    UR → TF → LocalFieldExtensionStatement
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AbsoluteGaloisGroup"]
+    m1["Main"]
+    m2["FiniteExtension"]
+    m3["TraceFormulaReduction"]
+    m4["Statements"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[ProLReconstruction.AbsoluteGaloisGroup](../../Statements/ProLReconstruction/AbsoluteGaloisGroup.lean) · [EigenvalueRatio.Main](Main.lean) · [EigenvalueRatio.FiniteExtension](FiniteExtension.lean) · [EigenvalueRatio.TraceFormulaReduction](TraceFormulaReduction.lean) · [KummerReduction.Statements](../../Assembly/KummerReduction/Statements.lean)
 
 ## Files here
 
@@ -58,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LFunctions | 2 | [EigenvalueRatio/LFunctionRationality](LFunctionRationality.lean) → [GeometricTower/PlaceDegree](../../LFunctions/GeometricTower/PlaceDegree.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

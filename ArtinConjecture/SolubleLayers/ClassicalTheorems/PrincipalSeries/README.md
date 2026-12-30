@@ -16,17 +16,47 @@ One exit from this directory is [Bruhat](Bruhat.lean), imported by [OrdinaryChai
 
 [PrincipalSeries/Bruhat](Bruhat.lean) → [Positions/Ends](../../../AllFields/Complexes/OrdinaryChains/Positions/Ends.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Bruhat.lean](Bruhat.lean#L112) at line 112
+## Statement of `iwasawa`
 
-~~~lean
-theorem exists_filtration [ProperSpace K] {π : K} (ne : π ≠ 0) (lt : ‖π‖ < 1) : ∃ U : ℤ → Subgroup (GL (Fin N) K), Monotone U ∧
-~~~
+In this directory, [PrincipalSeries.Bruhat](Bruhat.lean#L99) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GeometricLemmaBits.lean](GeometricLemmaBits.lean#L186) at line 186
+- $( g : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace K )$
 
-~~~lean
-theorem eq_top {J₀ : Subgroup G} (oJ : IsOpen (J₀ : Set G)) (cJ : IsCompact (J₀ : Set G)) (small : ∀ S ∈ 𝓝 (1 : G), ∃ m, ↑(U m) ⊆ S)
-~~~
+The conclusion is
+
+$$
+\exists b \in \mathsf{BorelSubgroup} \thinspace N \thinspace K , b \cdot g \in \mathsf{Cpt} \thinspace N \thinspace K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem iwasawa
+    (g : GL (Fin N) K) :
+    ∃ b ∈ BorelSubgroup N K, b * g ∈ Cpt N K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["Bruhat"]
+    m2["Ends"]
+    m3["PrincipalSeries"]
+    m4["Annihilation"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[JacquetLemma.Main](../../Algebra/JacquetLemma/Main.lean) · [PrincipalSeries.Bruhat](Bruhat.lean) · [Positions.Ends](../../../AllFields/Complexes/OrdinaryChains/Positions/Ends.lean) · [ClassicalTheorems.PrincipalSeries](../PrincipalSeries.lean) · [BruhatDecomposition.Annihilation](../../LinearMethod/PerfectoidPolydiscs/BruhatDecomposition/Annihilation.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PrincipalSeries.lean | 3 | [PrincipalSeries/Bruhat](Bruhat.lean) → [ClassicalTheorems/PrincipalSeries](../PrincipalSeries.lean) |
 | AllFields | 1 | [PrincipalSeries/Bruhat](Bruhat.lean) → [Positions/Ends](../../../AllFields/Complexes/OrdinaryChains/Positions/Ends.lean) |
 | LinearMethod | 1 | [PrincipalSeries/Bruhat](Bruhat.lean) → [BruhatDecomposition/Annihilation](../../LinearMethod/PerfectoidPolydiscs/BruhatDecomposition/Annihilation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

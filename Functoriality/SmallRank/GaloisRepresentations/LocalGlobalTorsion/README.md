@@ -16,17 +16,55 @@ One exit from this directory is [Statements](Statements.lean), imported by [Auto
 
 [LocalGlobalTorsion/Statements](Statements.lean) → [UnitaryU22/HeckeSystem](../../AutomorphicForms/UnitaryU22/HeckeSystem.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L1315) at line 1315
+## Statement of `exists_residue_eq_of_coeffField_le`
 
-~~~lean
-theorem psiL_of_cyc (hcyc : Cyc) : LocalTwistIsCrystalline := by
-~~~
+In this directory, [LocalGlobalTorsion.UnipotentFixedVector](UnipotentFixedVector.lean#L565) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DegreeShiftingStatements.lean](DegreeShiftingStatements.lean#L13) at line 13
+- $\lbrace E^{\prime} : \mathsf{Cf} \thinspace l \rbrace$
 
-~~~lean
-def heckeDataOfPGL2System (S : Type) [CommRing S] [Algebra (OE E) S] (e : S →ₐ[OE E] OE E) (Y Yu B : Finset (Pl F))
-~~~
+- $( h : E \le E^{\prime} )$
+
+- $( o : \mathsf{OE} \thinspace E )$
+
+The conclusion is
+
+$$
+\exists o^{\prime} : \mathsf{OE} \thinspace E^{\prime} , \mathsf{rs} \thinspace E^{\prime} \thinspace o^{\prime} = \mathsf{rs} \thinspace E \thinspace o
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_residue_eq_of_coeffField_le
+    {E' : Cf l}
+    (h : E ≤ E')
+    (o : OE E) :
+    ∃ o' : OE E', rs E' o' = rs E o
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["UnipotentFixedVector"]
+    m2["FrobeniusDensity"]
+    m3["InertiaLifting"]
+    m4["RankTwoFactor"]
+    m5["IharaPlaces"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalGlobalTorsion.Statements](Statements.lean) · [LocalGlobalTorsion.UnipotentFixedVector](UnipotentFixedVector.lean) · [LocalGlobalTorsion.FrobeniusDensity](FrobeniusDensity.lean) · [CharactersWithLocalConditions.InertiaLifting](../../NumberFields/CharactersWithLocalConditions/InertiaLifting.lean) · [LocalGlobalTorsion.RankTwoFactor](RankTwoFactor.lean) · [LocalGlobalTorsion.IharaPlaces](IharaPlaces.lean)
 
 ## Files here
 
@@ -76,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LocalGlobalCM | 9 | [LocalGlobalTorsion/DegreeShiftingStatements](DegreeShiftingStatements.lean) → [LocalGlobalCM/FrobeniusStatements](../LocalGlobalCM/FrobeniusStatements.lean) |
 | TraceComparisonCM | 9 | [LocalGlobalTorsion/AugmentationLemmas](AugmentationLemmas.lean) → [TraceComparisonCM/CongruencePolynomials](../TraceComparisonCM/CongruencePolynomials.lean) |
 | IwahoriInertia | 4 | [LocalGlobalTorsion/Statements](Statements.lean) → [IwahoriInertia/CyclotomicCharacter](../IwahoriInertia/CyclotomicCharacter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

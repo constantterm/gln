@@ -16,17 +16,51 @@ One exit from this directory is [CompactMirabolicSubgroup](CompactMirabolicSubgr
 
 [KirillovModel/CompactMirabolicSubgroup](CompactMirabolicSubgroup.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CompactMirabolicSubgroup.lean](CompactMirabolicSubgroup.lean#L7) at line 7
+## Statement of `v0_mul`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.CompactMirabolicSubgroup.compactMirabolicDatumExists_holds : ArtinGalois.AutomorphicHeckeAnalysis.CompactMirabolicSubgroup.CompactMirabolicDatumExists := by
-~~~
+In this directory, [KirillovModel.BallAnnihilator](BallAnnihilator.lean#L143) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalAdjoint.lean](LocalAdjoint.lean#L6) at line 6
+- $\lbrace N : \mathbb{Z} \rbrace$
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.CompactMirabolicSubgroup.locAdjP_holds : ArtinGalois.AutomorphicHeckeAnalysis.CompactMirabolicSubgroup.LocAdjP := by
-~~~
+- $( \mathsf{hN} : 1 \le N )$
+
+- $( K : \mathbb{Z} )$
+
+The conclusion is
+
+$$
+\forall p \in \mathsf{V0} \thinspace x \thinspace d \thinspace N \thinspace K , \forall q \in \mathsf{V0} \thinspace x \thinspace d \thinspace N \thinspace K , p \cdot q \in \mathsf{V0} \thinspace x \thinspace d \thinspace N \thinspace K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem v0_mul
+    {N : ℤ}
+    (hN : 1 ≤ N)
+    (K : ℤ) :
+    ∀ p ∈ V0 x d N K, ∀ q ∈ V0 x d N K, p * q ∈ V0 x d N K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EntrywiseBounds"]
+    m1["BallAnnihilator"]
+    m2["IwasawaDecomposition"]
+    m3["RowReduction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[KirillovModel.EntrywiseBounds](EntrywiseBounds.lean) · [KirillovModel.BallAnnihilator](BallAnnihilator.lean) · [AdelicGroups.IwasawaDecomposition](../../../../Functoriality/SmallRank/Adeles/AdelicGroups/IwasawaDecomposition.lean) · [KirillovModel.RowReduction](RowReduction.lean)
 
 ## Files here
 
@@ -80,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SchurOrthogonality | 2 | [KirillovModel/Injectivity](Injectivity.lean) → [SchurOrthogonality/KirillovFunctions](../SchurOrthogonality/KirillovFunctions.lean) |
 | WhittakerAverage | 2 | [KirillovModel/Injectivity](Injectivity.lean) → [WhittakerAverage/ClosureUnderIntegrals](../WhittakerAverage/ClosureUnderIntegrals.lean) |
 | AutomorphicForms | 1 | [KirillovModel/CellSupport](CellSupport.lean) → [SupercuspidalWeights/KirillovProducts](../../AutomorphicForms/SupercuspidalWeights/KirillovProducts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

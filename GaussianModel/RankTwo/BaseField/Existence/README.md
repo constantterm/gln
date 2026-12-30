@@ -16,17 +16,48 @@ One exit from this directory is [NumberFieldCodesDefs](NumberFieldCodesDefs.lean
 
 [Existence/NumberFieldCodesDefs](NumberFieldCodesDefs.lean) → [AutomorphicForms/GL1](../../../LanglandsGroup/AutomorphicForms/GL1.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NumberFieldCodesDefs.lean](NumberFieldCodesDefs.lean#L45) at line 45
+## Statement of `eq_iff`
 
-~~~lean
-theorem hasNumberFields [Sheaves L] [Places L] [HasCopies L] : HasNumberFields G.Θ := exists_cover _ W.splitting (fun p => (G.same p).symm) G.fieldCode
-~~~
+In this directory, [Existence.Torus](Torus.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Datum.lean](Datum.lean#L78) at line 78
+- $( E : \mathsf{AddChar} \thinspace V \thinspace Y )$
 
-~~~lean
-theorem induction {P : ∀ (F : Type) [Field F] [NumberField F], (F →+* Qbar) → Ideal (𝓞 F) → Prop} (h : ∀ D : Datum, D.HasBase → P D.F D.emb D.N)
-~~~
+- $\lbrace x \thinspace y \rbrace$
+
+The conclusion is
+
+$$
+E \thinspace x = E \thinspace y \leftrightarrow E \thinspace ( x - y ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_iff
+    (E : AddChar V Y)
+    {x y} :
+    E x = E y ↔ E (x - y) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HaarVolume"]
+    m1["Torus"]
+    m2["Defs"]
+    m3["Exponential"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Flow.HaarVolume](../../../Foundations/Flow/HaarVolume.lean) · [Existence.Torus](Torus.lean) · [Existence.Defs](Defs.lean) · [Existence.Exponential](Exponential.lean)
 
 ## Subdirectories
 
@@ -75,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Automorphic | 4 | [Existence/Datum](Datum.lean) → [Automorphic/Main](../../Automorphic/Main.lean) |
 | OverClassField.lean | 3 | [Existence/Characters](Characters.lean) → [BaseField/OverClassField](../OverClassField.lean) |
 | AutomorphicForms | 2 | [Takagi/Frobenius](Takagi/Frobenius.lean) → [AllNumberFields/ArtinCuspidality](../../../../AutomorphicForms/GeneralLinear/NumberFields/Statements/AllNumberFields/ArtinCuspidality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,49 @@ One exit from this directory is [Defs](Defs.lean), imported by [JetTheory/Bands/
 
 [FiniteLevelFibers/Defs](Defs.lean) → [Bands/FiniteLevelFibers](../FiniteLevelFibers.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L17) at line 17
+## Statement of `exists_three`
 
-~~~lean
-def lineAt (v : Vec p) : OnePoint (ZMod p) → Vec p
-~~~
+In a related module on the import path, [GradedFibers.Frame](../GradedFibers/Frame.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( s : \mathsf{OnePoint} \thinspace ( \mathsf{ZMod} \thinspace p ) )$
+
+The conclusion is
+
+$$
+\exists t \thinspace u , s \ne t \land s \ne u \land t \ne u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_three
+    (s : OnePoint (ZMod p)) :
+    ∃ t u, s ≠ t ∧ s ≠ u ∧ t ≠ u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Frame"]
+    m2["GradedFiberProperties"]
+    m3["MixedCells"]
+    m4["FiniteLevelFibers"]
+    m5["Curve"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[FiniteLevelFibers.Defs](Defs.lean) · [GradedFibers.Frame](../GradedFibers/Frame.lean) · [Bands.GradedFiberProperties](../GradedFiberProperties.lean) · [Bands.MixedCells](../MixedCells.lean) · [Bands.FiniteLevelFibers](../FiniteLevelFibers.lean) · [GradedFibers.Curve](../GradedFibers/Curve.lean)
 
 ## Files here
 
@@ -47,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GradedFibers | 2 | [FiniteLevelFibers/Defs](Defs.lean) → [GradedFibers/Curve](../GradedFibers/Curve.lean) |
 | FiniteLevelFibers.lean | 1 | [FiniteLevelFibers/Defs](Defs.lean) → [Bands/FiniteLevelFibers](../FiniteLevelFibers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

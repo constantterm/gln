@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [SobolevWhittaker/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `upper_and_diag_eq_one_of_adelicUnipotent`
 
-~~~lean
-theorem ArtinGalois.BaseChangeLemmaOfInputs.whittakerSobolevClaim_holds : ArtinGalois.BaseChangeLemmaOfInputs.WhittakerSobolevClaim := by
-~~~
+In this directory, [SobolevWhittaker.CoefficientSupBound](CoefficientSupBound.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Reduction.lean](Reduction.lean#L12) at line 12
+- $( u : \mathbf{N1} \thinspace k \thinspace r )$
 
-~~~lean
-theorem whittakerSobolevClaim_of (h1 : CubeJacobianBound) (h2 : LevelVolumeBound) : ArtinGalois.BaseChangeLemmaOfInputs.WhittakerSobolevClaim := by
-~~~
+Here $\mathbf{N1}$ denotes `AdelicUpperUnipotent`.
+
+The conclusion is
+
+$$
+\mathsf{Up} \thinspace u . 1 . \mathsf{val} \land \forall i , u . 1 . \mathsf{val} \thinspace i \thinspace i = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem upper_and_diag_eq_one_of_adelicUnipotent
+    (u : AdelicUpperUnipotent k r) :
+    Up u.1.val ∧ ∀ i, u.1.val i i = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["CoefficientSupBound"]
+    m2["FundamentalDomain"]
+    m3["Reduction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SobolevWhittaker.Statement](Statement.lean) · [SobolevWhittaker.CoefficientSupBound](CoefficientSupBound.lean) · [AdelicDefinitionsGL2.FundamentalDomain](../../../../Functoriality/SmallRank/AutomorphicForms/AdelicDefinitionsGL2/FundamentalDomain.lean) · [SobolevWhittaker.Reduction](Reduction.lean)
 
 ## Files here
 
@@ -70,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [SobolevWhittaker/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,59 @@ One exit from this directory is [FibreSmoothBaseChange](FibreSmoothBaseChange.le
 
 [KrullDimension/FibreSmoothBaseChange](FibreSmoothBaseChange.lean) → [RelativeGroupLaw/JacobianKrullTorsionPointsCardinality](../../AbelianVarieties/RelativeGroupLaw/JacobianKrullTorsionPointsCardinality.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FibreSmoothBaseChange.lean](FibreSmoothBaseChange.lean#L100) at line 100
+## Statement of `topologicalKrullDim_le_of_surjective`
 
-~~~lean
-theorem AlgebraicGeometry.topologicalKrullDim_preimage_pullback_snd_eq_of_smooth_of_isConnected
-~~~
+In this directory, [KrullDimension.FibreFiniteSurjective](FibreFiniteSurjective.lean#L101) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ResidueFieldTranscendenceDegree.lean](ResidueFieldTranscendenceDegree.lean#L250) at line 250
+- $[ \mathsf{QuasiSober} \thinspace Y ]$
 
-~~~lean
-theorem AlgebraicGeometry.toENat_trdeg_residueField_eq_topologicalKrullDim_closure
-~~~
+- $( f : X \to Y )$
+
+- $( \mathsf{hf} : \mathsf{Continuous} \thinspace f )$
+
+- $( \mathsf{hc} : \mathsf{IsClosedMap} \thinspace f )$
+
+- $( \mathsf{hs} : \mathsf{Function} . \mathsf{Surjective} \thinspace f )$
+
+Here $\mathbf{N1}$ denotes `topologicalKrullDim`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace Y \le \mathbf{N1} \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem topologicalKrullDim_le_of_surjective
+    [QuasiSober Y]
+    (f : X → Y)
+    (hf : Continuous f)
+    (hc : IsClosedMap f)
+    (hs : Function.Surjective f) :
+    topologicalKrullDim Y ≤ topologicalKrullDim X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["FibreFiniteSurjective"]
+    m2["IsogenyCriterion"]
+    m3["ProductPairings<br/>IsogenyAdjoint"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [KrullDimension.FibreFiniteSurjective](FibreFiniteSurjective.lean) · [AbelianSchemes.IsogenyCriterion](../../../../../Functoriality/SmallRank/AbelianVarieties/AbelianSchemes/IsogenyCriterion.lean) · [AbelianSchemes.ProductPairingsIsogenyAdjoint](../../../../../Functoriality/SmallRank/AbelianVarieties/AbelianSchemes/ProductPairingsIsogenyAdjoint.lean)
 
 ## Files here
 
@@ -62,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PartialActions | 3 | [KrullDimension/AffineOpenIntegral](AffineOpenIntegral.lean) → [PartialActions/JacobianStableSubsetOfNonProper](../PartialActions/JacobianStableSubsetOfNonProper.lean) |
 | Birational | 1 | [KrullDimension/AffineOpenIntegral](AffineOpenIntegral.lean) → [Birational/KrullProperModelOfValuation](../Birational/KrullProperModelOfValuation.lean) |
 | Dimension | 1 | [KrullDimension/AffineOpenIntegral](AffineOpenIntegral.lean) → [Dimension/KrullStalkClosureDimensionFormula](../Dimension/KrullStalkClosureDimensionFormula.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [WeightExistence](WeightExistence.lean), importe
 
 [CharactersAndWeights/WeightExistence](WeightExistence.lean) → [UnrestrictedRamification/HeckeCharacter](../../../ReciprocityLaw/UnrestrictedRamification/HeckeCharacter.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WeightExistence.lean](WeightExistence.lean#L68) at line 68
+## Statement of `card_Ls`
 
-~~~lean
-theorem weightsExistUnique_of_weightDataExists (_ck : ProPGrothendieck.NumberFieldCase₂.CharacterClosedLeCyclotomicKer) (_fr : ProPGrothendieck.NumberFieldCase₂.WeightDataExists) : ProPGrothendieck.Numb…
-~~~
+In this directory, [CharactersAndWeights.Lemmas](Lemmas.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrobeniusData.lean](FrobeniusData.lean#L99) at line 99
+- $\lbrace r : \mathbb{N} \rbrace$
 
-~~~lean
-theorem frobeniusData_unique_of_coprime {A : Type} [CommGroup A] {m : ℕ} {ψ : (Ω ≃ₐ[K] Ω) →* A} {d d'} (h : Fd m ψ d) (h' : Fd m ψ d') {I} (c : IsNonzeroCoprimeIdeal m I) : om d I = om d' I := idealExte…
-~~~
+- $( h : r \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `UnitsReductionKernel`.
+
+The conclusion is
+
+$$
+\mathsf{Nat} . \mathsf{card} \thinspace ( \mathbf{N1} \thinspace p \thinspace r ) = p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem card_Ls
+    {r : ℕ}
+    (h : r ≠ 0) :
+    Nat.card (UnitsReductionKernel p r) = p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LogarithmSums"]
+    m1["Lemmas"]
+    m2["Part02"]
+    m3["FrobeniusData"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CharactersAndWeights.LogarithmSums](LogarithmSums.lean) · [CharactersAndWeights.Lemmas](Lemmas.lean) · [Places.Part02](../../MeasureValuedCocycles/Places/Part02.lean) · [CharactersAndWeights.FrobeniusData](FrobeniusData.lean)
 
 ## Files here
 
@@ -66,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 1 | [CharactersAndWeights/SeriesZerosFinite](SeriesZerosFinite.lean) → [Part06/Part07](../../Curves/Part01/Part06/Part07.lean) |
 | IrreducibleLayers | 1 | [CharactersAndWeights/WeightExistence](WeightExistence.lean) → [IrreducibleLayer/EmbeddingExtension](../../IrreducibleLayers/IrreducibleLayer/EmbeddingExtension.lean) |
 | ReciprocityLaw | 1 | [CharactersAndWeights/WeightExistence](WeightExistence.lean) → [UnrestrictedRamification/HeckeCharacter](../../../ReciprocityLaw/UnrestrictedRamification/HeckeCharacter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,55 @@ One exit from this directory is [Statement](Statement.lean), imported by [HeckeA
 
 [SchwartzLifting/Statement](Statement.lean) → [SchwartzHomology/FinitenessStatement](../SchwartzHomology/FinitenessStatement.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L10) at line 10
+## Statement of `uniform`
 
-~~~lean
-def L1Lift : Prop :=
-~~~
+In this directory, [SchwartzLifting.SchwartzImageLemmas](SchwartzImageLemmas.lean#L65) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L24) at line 24
+- $\lbrace F : G \to W \rbrace$
 
-~~~lean
-theorem SchwartzLifting.stable [IsTopologicalGroup G] (J : Subgroup G) (σ : Representation O J V) {Γ : Type} [Group Γ] (ι : Γ →* G)
-~~~
+- $( \mathsf{hc} : \mathbf{N1} \thinspace F )$
+
+- $( \mathsf{hl} : \mathbf{N2} \thinspace F )$
+
+Here $\mathbf{N1}$ denotes `HasCompactSupport`, $\mathbf{N2}$ denotes `IsLocallyConstant`.
+
+The conclusion is
+
+$$
+\exists U : \mathsf{Set} \thinspace G , \mathsf{IsOpen} \thinspace U \land ( 1 : G ) \in U \land \forall u \in U , \forall x , F \thinspace ( u \cdot x ) = F \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem uniform
+    {F : G → W}
+    (hc : HasCompactSupport F)
+    (hl : IsLocallyConstant F) :
+    ∃ U : Set G, IsOpen U ∧ (1 : G) ∈ U ∧ ∀ u ∈ U, ∀ x, F (u * x) = F x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SchwartzImageStatement"]
+    m1["SchwartzImageLemmas"]
+    m2["SchwartzImage"]
+    m3["HeckeConvolution"]
+    m4["AnnihilationTransfer"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[SchwartzLifting.SchwartzImageStatement](SchwartzImageStatement.lean) · [SchwartzLifting.SchwartzImageLemmas](SchwartzImageLemmas.lean) · [SchwartzLifting.SchwartzImage](SchwartzImage.lean) · [SchwartzHomology.HeckeConvolution](../SchwartzHomology/HeckeConvolution.lean) · [SchwartzHomology.AnnihilationTransfer](../SchwartzHomology/AnnihilationTransfer.lean)
 
 ## Files here
 
@@ -67,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFields | 7 | [SchwartzLifting/CycleLifting](CycleLifting.lean) → [Control/Main](../../../AllFields/Lifts/Classicality/Control/Main.lean) |
 | PadicGroups | 3 | [SchwartzLifting/Defs](Defs.lean) → [TriangularLevelData/Defs](../../PadicGroups/TriangularLevelData/Defs.lean) |
 | SchwartzHomology | 3 | [SchwartzLifting/Statement](Statement.lean) → [SchwartzHomology/FinitenessStatement](../SchwartzHomology/FinitenessStatement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

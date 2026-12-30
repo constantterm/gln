@@ -16,17 +16,49 @@ One exit from this directory is [GibbsState](GibbsState.lean), imported by [Null
 
 [MeanField/GibbsState](GibbsState.lean) → [CavityMethod/RootExistence](../CavityMethod/RootExistence.lean) → … 7 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GibbsState.lean](GibbsState.lean#L79) at line 79
+## Statement of `Φs_of_symmetric`
 
-~~~lean
-theorem theorem62_of (H : DeFinettiForSubspaces) : FlatVariationalPrinciple := by
-~~~
+In this directory, [MeanField.GibbsState](GibbsState.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L19) at line 19
+- $( h : \forall \pi : \mathsf{Perm} \thinspace ( \mathsf{Fin} \thinspace m ) , \mathsf{img} \thinspace ( P . \mathsf{shuffle} \thinspace \pi ) \thinspace \sigma = \sigma )$
 
-~~~lean
-theorem corollary643 : SubspacesOfConstantSums := corollary643_of theorem63
-~~~
+The conclusion is
+
+$$
+P . \Phi s \thinspace m \thinspace C \thinspace \sigma = \mathsf{entropy} \thinspace \sigma + m \cdot \mathsf{pair} \thinspace \sigma \thinspace C
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Φs_of_symmetric
+    (h : ∀ π : Perm (Fin m), img (P.shuffle π) σ = σ) :
+    P.Φs m C σ = entropy σ + m * pair σ C
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Specialisation"]
+    m1["GibbsState"]
+    m2["DeFinetti"]
+    m3["ClosedSystems"]
+    m4["LargeNumbers"]
+    m5["Hilbert"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Constants.Specialisation](../Constants/Specialisation.lean) · [MeanField.GibbsState](GibbsState.lean) · [Nullstellensatz.DeFinetti](../../Statement/Nullstellensatz/DeFinetti.lean) · [MeanField.ClosedSystems](ClosedSystems.lean) · [MeanField.LargeNumbers](LargeNumbers.lean) · [MeanField.Hilbert](Hilbert.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FormsAsCovers | 1 | [MeanField/Main](Main.lean) → [FlatSubspaces/FlatFlags](../../../FormsAsCovers/SheavesAsTuples/FlatSubspaces/FlatFlags.lean) |
 | QuaternionForms | 1 | [MeanField/Main](Main.lean) → [ValuationExtension/ReducedPolynomialRoots](../../../QuaternionForms/Cover/ValuationExtension/ReducedPolynomialRoots.lean) |
 | RankTwo | 1 | [MeanField/Main](Main.lean) → [Eigenvalues/MinimalPolynomialRoot](../../../RankTwo/SecondReduction/Eigenvalues/MinimalPolynomialRoot.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

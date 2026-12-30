@@ -16,17 +16,51 @@ One exit from this directory is [Closure](Closure.lean), imported by [Foundation
 
 [Words/Closure](Closure.lean) → [Places/Words](../Words.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Closure.lean](Closure.lean#L22) at line 22
+## Statement of `sharp_graph`
 
-~~~lean
-theorem word_sInf {s : Set (M.Sub ι)} (hs : s.Finite) (h : ∀ A ∈ s, PP.Word 𝒰 ι A) : PP.Word 𝒰 ι (sInf s) := by
-~~~
+In this directory, [Words.Induction](Induction.lean#L71) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Induction.lean](Induction.lean#L151) at line 151
+- $[ \mathsf{DecidableEq} \thinspace \iota ]$
 
-~~~lean
-theorem of_word {𝒰 : Set (A.M.Sub Unit)} (h𝒰 : ∀ U ∈ 𝒰, Q Unit U) {S : A.M.Sub ι} (h : PP.Word 𝒰 ι S) :
-~~~
+- $( t : \mathsf{Matrix} \thinspace \kappa \thinspace \iota \thinspace \mathbb{Z} )$
+
+- $( S : A . M . \mathsf{Sub} \thinspace \iota )$
+
+The conclusion is
+
+$$
+\mathsf{sharp} \thinspace ( \mathsf{img} \thinspace ( \mathsf{graphM} \thinspace t ) \thinspace S ) = \mathsf{img} \thinspace t \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sharp_graph
+    [DecidableEq ι]
+    (t : Matrix κ ι ℤ)
+    (S : A.M.Sub ι) :
+    sharp (img (graphM t) S) = img t S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Degree"]
+    m1["Induction"]
+    m2["Elements"]
+    m3["Words"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Places.Degree](../Degree.lean) · [Words.Induction](Induction.lean) · [DefinableSubmodules.Elements](../../Preliminaries/DefinableSubmodules/Elements.lean) · [Places.Words](../Words.lean)
 
 ## Files here
 
@@ -54,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Words.lean | 2 | [Words/Closure](Closure.lean) → [Places/Words](../Words.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

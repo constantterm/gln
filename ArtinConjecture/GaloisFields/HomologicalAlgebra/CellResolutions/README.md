@@ -16,17 +16,51 @@ One exit from this directory is [ArithmeticGroups](ArithmeticGroups.lean), impor
 
 [CellResolutions/ArithmeticGroups](ArithmeticGroups.lean) → [FiniteDimensionality/LowDegreeCohomology](../../Topology/FiniteDimensionality/LowDegreeCohomology.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ArithmeticGroups.lean](ArithmeticGroups.lean#L25) at line 25
+## Statement of `Ψ_zero`
 
-~~~lean
-theorem ArtinGalois.ArithmeticCellResolution.arithCells_holds : ArtinGalois.ArithmeticCellResolution.ArithCells := by
-~~~
+In this directory, [CellResolutions.FreeResolution](FreeResolution.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FreeResolution.lean](FreeResolution.lean#L60) at line 60
+- $\lbrace \Gamma : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem cellRes_of_freeResolution (F : IntegralDuality.FiniteFreeGroupRingResolution Γ PUnit) (q : ℕ) : ArtinGalois.ArithmeticCellResolution.CellRes Γ q := by
-~~~
+- $[ \mathsf{Group} \thinspace \Gamma ]$
+
+- $\lbrace a : \mathbb{N} \rbrace$
+
+The conclusion is
+
+$$
+\Psi \thinspace ( 0 : \mathsf{Fin} \thinspace a \to \mathsf{MonoidAlgebra} \thinspace \mathbb{Z} \thinspace \Gamma ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Ψ_zero
+    {Γ : Type}
+    [Group Γ]
+    {a : ℕ} :
+    Ψ (0 : Fin a → MonoidAlgebra ℤ Γ) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GroupRingChains"]
+    m1["FreeResolution"]
+    m2["ArithmeticGroups"]
+    m3["LowDegreeCohomology"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[CellResolutions.GroupRingChains](GroupRingChains.lean) · [CellResolutions.FreeResolution](FreeResolution.lean) · [CellResolutions.ArithmeticGroups](ArithmeticGroups.lean) · [FiniteDimensionality.LowDegreeCohomology](../../Topology/FiniteDimensionality/LowDegreeCohomology.lean)
 
 ## Files here
 
@@ -61,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Topology | 2 | [CellResolutions/ArithmeticGroups](ArithmeticGroups.lean) → [FiniteDimensionality/DeRhamCohomology](../../Topology/FiniteDimensionality/DeRhamCohomology.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

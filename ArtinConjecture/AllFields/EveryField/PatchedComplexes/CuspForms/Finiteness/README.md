@@ -16,17 +16,51 @@ One exit from this directory is [HidaControl](HidaControl.lean), imported by [Pa
 
 [Finiteness/HidaControl](HidaControl.lean) → [CuspForms/Finiteness](../Finiteness.lean) → … 13 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [HidaControl.lean](HidaControl.lean#L82) at line 82
+## Statement of `heckeT_mem`
 
-~~~lean
-theorem finite (lev : IsLev p T) (n) : HasFiniteHomology O (X.sys D.ps 𝔞).Ch n := by
-~~~
+In this directory, [Finiteness.LatticeReduction](LatticeReduction.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LatticeReduction.lean](LatticeReduction.lean#L48) at line 48
+- $( \mathsf{hv} : v \notin T )$
 
-~~~lean
-theorem isRed : IsRed (change (Ideal.Quotient.mk I).toSemilinearMap (X.sys D.ps 𝔞) (X.ord T (characterModIdeal δ I) 𝔞 (O ⧸ I))) := by
-~~~
+- $( i )$
+
+- $( m : f \in D . \mathsf{ps} )$
+
+The conclusion is
+
+$$
+\mathsf{heckeT} \thinspace v \thinspace i \thinspace f \in D . \mathsf{ps}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem heckeT_mem
+    (hv : v ∉ T)
+    (i)
+    (m : f ∈ D.ps) :
+    heckeT v i f ∈ D.ps
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteHomology"]
+    m1["LatticeReduction"]
+    m2["OrdinaryReduction"]
+    m3["Finiteness"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Finiteness.FiniteHomology](FiniteHomology.lean) · [Finiteness.LatticeReduction](LatticeReduction.lean) · [HidaTheory.OrdinaryReduction](../../../Operators/EulerCycles/HidaTheory/OrdinaryReduction.lean) · [CuspForms.Finiteness](../Finiteness.lean)
 
 ## Files here
 
@@ -53,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Finiteness.lean | 2 | [Finiteness/HidaControl](HidaControl.lean) → [CuspForms/Finiteness](../Finiteness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

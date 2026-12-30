@@ -16,17 +16,47 @@ One exit from this directory is [WeierstrassMultiplicationBaseChange](Weierstras
 
 [DivisionPolynomials/WeierstrassMultiplicationBaseChange](WeierstrassMultiplicationBaseChange.lean) → [DivisionPolynomials/WeierstrassMultipleFormulaBaseChange](../../Theorems/EllipticCurves/DivisionPolynomials/WeierstrassMultipleFormulaBaseChange.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WeierstrassMultiplicationBaseChange.lean](WeierstrassMultiplicationBaseChange.lean#L100) at line 100
+## Statement of `twoω_eq_two_mul_ωe`
 
-~~~lean
-theorem solution {R : Type u} [CommRing R] (W : WeierstrassCurve R) (n : ℤ) : ∃ ω : Polynomial (Polynomial R), ∀ {F : Type v} [Field F] [DecidableEq F] [Algebra R F] {x y : F} (h : (W.baseChange F).toAf…
-~~~
+In this directory, [DivisionPolynomials.WeierstrassMultiplicationY](WeierstrassMultiplicationY.lean#L115) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeierstrassMultiplicationFormula.lean](WeierstrassMultiplicationFormula.lean#L99) at line 99
+- $( n : \mathbb{Z} )$
 
-~~~lean
-theorem solution {F : Type*} [Field F] [DecidableEq F] (W : WeierstrassCurve F) {x y : F} (h : W.toAffine.Nonsingular x y) {n : ℤ} (hψ : (W.ψ n).evalEval x y ≠ 0) : ∃ (y' : F) (h' : W.toAffine.Nonsingul…
-~~~
+The conclusion is
+
+$$
+W . \mathsf{two} \omega \thinspace n = 2 \cdot W . \omega e \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma twoω_eq_two_mul_ωe
+    (n : ℤ) :
+    W.twoω n = 2 * W.ωe n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["Weierstrass<br/>MultiplicationY"]
+    m2["Elliptic<br/>DivisibilitySequence"]
+    m3["Weierstrass<br/>TorsionCriterion"]
+    m4["Weierstrass<br/>MultipleOrdinate"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Proofs.OpenCommand](../OpenCommand.lean) · [DivisionPolynomials.WeierstrassMultiplicationY](WeierstrassMultiplicationY.lean) · [WeierstrassCurve.EllipticDivisibilitySequence](../../Definitions/WeierstrassCurve/EllipticDivisibilitySequence.lean) · [DivisionPolynomials.WeierstrassTorsionCriterion](../../Theorems/EllipticCurves/DivisionPolynomials/WeierstrassTorsionCriterion.lean) · [DivisionPolynomials.WeierstrassMultipleOrdinate](../../Theorems/EllipticCurves/DivisionPolynomials/WeierstrassMultipleOrdinate.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Theorems | 10 | [DivisionPolynomials/WeierstrassMultiplicationBaseChange](WeierstrassMultiplicationBaseChange.lean) → [DivisionPolynomials/WeierstrassMultipleFormulaBaseChange](../../Theorems/EllipticCurves/DivisionPolynomials/WeierstrassMultipleFormulaBaseChange.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

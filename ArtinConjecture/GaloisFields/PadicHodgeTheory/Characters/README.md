@@ -16,17 +16,45 @@ One exit from this directory is [CrystallineAdmissible](CrystallineAdmissible.le
 
 [Characters/CrystallineAdmissible](CrystallineAdmissible.lean) → [TriangularCrystalline/SeparatedWeights](../../../AllFieldsProofs/CrystallineLifting/TriangularCrystalline/SeparatedWeights.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CrystallineAdmissible.lean](CrystallineAdmissible.lean#L183) at line 183
+## Statement of `common_ball`
 
-~~~lean
-theorem ArtinGalois.PadicHodgeTateDualityStatements.fontaineRegularityCharactersAllPrimes_holds : ArtinGalois.PadicHodgeTateDualityStatements.FontaineRegularityCharactersAllPrimes := by
-~~~
+In this directory, [Characters.CharacterBalls](CharacterBalls.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CharacterBalls.lean](CharacterBalls.lean#L56) at line 56
+- $( \chi \thinspace \chi_{1} : \mathsf{Chars} \thinspace p \thinspace \sigma )$
 
-~~~lean
-theorem ArtinGalois.PadicLogIdentityTheorem.identityTheoremOfConnectedness_holds : ArtinGalois.PadicLogIdentityTheorem.IdentityTheoremOfConnectedness := by
-~~~
+The conclusion is
+
+$$
+\exists r : \mathbb{R} , 0 \lt r \land r \lt 1 \land \chi \in \mathsf{ball} \thinspace r \land \chi_{1} \in \mathsf{ball} \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem common_ball
+    (χ χ₁ : Chars p σ) :
+    ∃ r : ℝ, 0 < r ∧ r < 1 ∧ χ ∈ ball r ∧ χ₁ ∈ ball r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PolydiscCharacters"]
+    m1["CharacterBalls"]
+    m2["Connectedness"]
+    m3["IdentityTheorem"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[PadicPeriods.PolydiscCharacters](../../../SolubleLayers/PadicPeriods/PolydiscCharacters.lean) · [Characters.CharacterBalls](CharacterBalls.lean) · [WeightSpace.Connectedness](../WeightSpace/Connectedness.lean) · [TwistFamilies.IdentityTheorem](../../../SolubleLayers/AutomorphicForms/TwistFamilies/IdentityTheorem.lean)
 
 ## Files here
 
@@ -56,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllFieldsProofs | 1 | [Characters/CrystallineAdmissible](CrystallineAdmissible.lean) → [TriangularCrystalline/SeparatedWeights](../../../AllFieldsProofs/CrystallineLifting/TriangularCrystalline/SeparatedWeights.lean) |
 | SolubleLayers | 1 | [Characters/CharacterBalls](CharacterBalls.lean) → [TwistFamilies/IdentityTheorem](../../../SolubleLayers/AutomorphicForms/TwistFamilies/IdentityTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

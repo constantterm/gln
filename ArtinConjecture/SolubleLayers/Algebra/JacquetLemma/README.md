@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [ClassicalTheorem
 
 [JacquetLemma/Main](Main.lean) → [PrincipalSeries/Bruhat](../../ClassicalTheorems/PrincipalSeries/Bruhat.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L233) at line 233
+## Statement of `exists_mul`
 
-~~~lean
-theorem exists_isType {π : K} (ne : π ≠ 0) (lt : ‖π‖ < 1) (mx : ∀ a : K, ‖a‖ < 1 → ‖a‖ ≤ ‖π‖) (hϑ : ∀ k, IsLocallyConstant (ϑ k)) :
-~~~
+In this directory, [JacquetLemma.WallCrossing](WallCrossing.lean#L85) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ElementaryMatrices.lean](ElementaryMatrices.lean#L126) at line 126
+- $( \mathsf{h0} : \beta \ne 0 )$
 
-~~~lean
-theorem mem_of_fixed (fin : ∀ m, (Set.range (σ · m)).Finite) {P : Submodule C M} (hP : ∀ g, ∀ m ∈ P, σ g m ∈ P) {v : M}
-~~~
+- $( b : K )$
+
+The conclusion is
+
+$$
+\exists a , b = \beta \cdot a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mul
+    (h0 : β ≠ 0)
+    (b : K) :
+    ∃ a, b = β * a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ElementaryMatrices"]
+    m1["WallCrossing"]
+    m2["Main"]
+    m3["Principal<br/>CongruenceSubgroups"]
+    m4["Bruhat"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[JacquetLemma.ElementaryMatrices](ElementaryMatrices.lean) · [JacquetLemma.WallCrossing](WallCrossing.lean) · [JacquetLemma.Main](Main.lean) · [LocalComponents.PrincipalCongruenceSubgroups](../../AutomorphicForms/LocalComponents/PrincipalCongruenceSubgroups.lean) · [PrincipalSeries.Bruhat](../../ClassicalTheorems/PrincipalSeries/Bruhat.lean)
 
 ## Files here
 
@@ -49,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 1 | [JacquetLemma/ElementaryMatrices](ElementaryMatrices.lean) → [LocalComponents/PrincipalCongruenceSubgroups](../../AutomorphicForms/LocalComponents/PrincipalCongruenceSubgroups.lean) |
 | JacquetLemma.lean | 1 | [JacquetLemma/Main](Main.lean) → [Algebra/JacquetLemma](../JacquetLemma.lean) |
 | LinearMethod | 1 | [JacquetLemma/ElementaryMatrices](ElementaryMatrices.lean) → [BruhatDecomposition/UnipotentAction](../../LinearMethod/PerfectoidPolydiscs/BruhatDecomposition/UnipotentAction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

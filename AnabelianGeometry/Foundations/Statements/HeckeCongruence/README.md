@@ -16,17 +16,51 @@ One exit from this directory is [Part02](Part02.lean), imported by [GaloisRepres
 
 [HeckeCongruence/Part02](Part02.lean) → [CompatibleSystems/NarrowClasses](../../GaloisRepresentations/CompatibleSystems/NarrowClasses.lean) → … 21 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part02.lean](Part02.lean#L21) at line 21
+## Type of `an`
 
-~~~lean
-def hp (V : HilbertQuasimodularForms.T F → ℤ) (n : ℝ) (ν : F) : ℂ := ∏ τ : HilbertQuasimodularForms.T F, (((τ ν : ℝ) ^ ((((V τ : ℤ) : ℝ) - n) / 2) : ℝ) : ℂ)
-~~~
+In a related module on the import path, [Automorphic.GroupData](../Automorphic/GroupData.lean#L16) gives the following def. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HeckeRecursion.lean](HeckeRecursion.lean#L22) at line 22
+$$
+( y : \mathsf{FiniteAdeles}_{10} \thinspace F )
+$$
 
-~~~lean
-def kk (w : ℕ) (ι : HilbertQuasimodularForms.T F → ℕ) : HilbertQuasimodularForms.T F → ℤ := fun τ => (w : ℤ) + 1 - 2 * (ι τ : ℤ)
-~~~
+The result has type
+
+$$
+\mathsf{AdelicGLTwo}_{3} \thinspace F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+def an
+    (y : FiniteAdeles₁₀ F) :
+    AdelicGLTwo₃ F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NarrowClasses"]
+    m1["GroupData"]
+    m2["Part02"]
+    m3["HeckeRecursion"]
+    m4["MainStatement"]
+    m5["EmbeddingHasseTheta"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m2
+    m4 --> m1
+    m5 --> m1
+```
+
+[CompatibleSystems.NarrowClasses](../../GaloisRepresentations/CompatibleSystems/NarrowClasses.lean) · [Automorphic.GroupData](../Automorphic/GroupData.lean) · [HeckeCongruence.Part02](Part02.lean) · [HeckeCongruence.HeckeRecursion](HeckeRecursion.lean) · [HodgeTate.MainStatement](../../PadicHodgeTheory/HodgeTate/MainStatement.lean) · [Automorphic.EmbeddingHasseTheta](../Automorphic/EmbeddingHasseTheta.lean)
 
 ## Files here
 
@@ -53,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GaloisRepresentations | 1 | [HeckeCongruence/Part02](Part02.lean) → [CompatibleSystems/NarrowClasses](../../GaloisRepresentations/CompatibleSystems/NarrowClasses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

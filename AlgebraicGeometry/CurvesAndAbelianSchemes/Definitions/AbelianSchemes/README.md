@@ -16,17 +16,49 @@ One exit from this directory is [RelativeGroupLaw](RelativeGroupLaw.lean), impor
 
 [AbelianSchemes/RelativeGroupLaw](RelativeGroupLaw.lean) → [LineBundles/JacobianExistenceOfFiniteBySections](../../Theorems/AbelianVarieties/LineBundles/JacobianExistenceOfFiniteBySections.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RelativeGroupLaw.lean](RelativeGroupLaw.lean#L184) at line 184
+## Statement of `ofUnitPt_toUnitPt`
 
-~~~lean
-theorem relativeGroupLaw_pointwise_eq_of_isIso {R : Type u} [CommRing R] {A : Scheme.{u}}
-~~~
+In this directory, [AbelianSchemes.RiemannForm](RiemannForm.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GroupObject.lean](GroupObject.lean#L314) at line 314
+- $( x : \mathsf{Pt} \thinspace f )$
 
-~~~lean
-theorem RelativeGroupLaw.mul_comm_of_isProper_of_geometricallyIntegral {K : Type u} [Field K]
-~~~
+The conclusion is
+
+$$
+\mathsf{ofUnitPt} \thinspace f \thinspace ( \mathsf{toUnitPt} \thinspace f \thinspace x ) = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ofUnitPt_toUnitPt
+    (x : Pt f) :
+    ofUnitPt f (toUnitPt f x) = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TateModule"]
+    m1["RiemannForm"]
+    m2["RelativeGroupLawPoints"]
+    m3["GeometricSteps"]
+    m4["TorsionNontrivial<br/>OnSubvariety"]
+    m5["ConstantScalarPullback"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[EllipticCurve.TateModule](../EllipticCurve/TateModule.lean) · [AbelianSchemes.RiemannForm](RiemannForm.lean) · [GoodReductionJacobian.RelativeGroupLawPoints](../GoodReductionJacobian/RelativeGroupLawPoints.lean) · [Statements.GeometricSteps](../../../../Results/Clauses/AbelianVarieties/Statements/GeometricSteps.lean) · [PicZero.TorsionNontrivialOnSubvariety](../../Theorems/AbelianVarieties/PicZero/TorsionNontrivialOnSubvariety.lean) · [RiemannForm.ConstantScalarPullback](../../Theorems/AbelianVarieties/RiemannForm/ConstantScalarPullback.lean)
 
 ## Files here
 
@@ -68,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Functoriality | 7 | [AbelianSchemes/EndomorphismDegree](EndomorphismDegree.lean) → [PELModuli/Defs](../../../../Functoriality/SmallRank/ModuliSpaces/PELModuli/Defs.lean) |
 | Proofs | 7 | [AbelianSchemes/RiemannForm](RiemannForm.lean) → [Schemes/RiemannFormScalarPullback](../../Proofs/Schemes/RiemannFormScalarPullback.lean) |
 | Motives | 5 | [AbelianSchemes/GroupObject](GroupObject.lean) → [WeilRestriction/AffineNeighbourhood](../../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/WeilRestriction/AffineNeighbourhood.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

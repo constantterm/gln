@@ -16,17 +16,49 @@ One exit from this directory is [IwasawaDecomposition](IwasawaDecomposition.lean
 
 [ParabolicSubgroups/IwasawaDecomposition](IwasawaDecomposition.lean) → [ConstantTerm/Admissibility](../../AutomorphicForms/ConstantTerm/Admissibility.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IwasawaDecomposition.lean](IwasawaDecomposition.lean#L95) at line 95
+## Statement of `awayFromRealPlace_apply`
 
-~~~lean
-theorem grp : Grp := fun K _ _ r m =>
-~~~
+In this directory, [ParabolicSubgroups.PlaceRestriction](PlaceRestriction.lean#L100) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PlaceRestriction.lean](PlaceRestriction.lean#L306) at line 306
+- $( g : \mathsf{GK} \thinspace K \thinspace n )$
 
-~~~lean
-theorem placeStructure_holds : PlaceStructureHolds := fun K _ _ => ⟨⟨fun w => Grp.placeInclusionData_real w, fun w => Grp.placeInclusionData_complex w⟩, fun v => Grp.placeInclusionData_finite v⟩
-~~~
+The conclusion is
+
+$$
+\mathsf{cR} \thinspace w \thinspace g = g \cdot ( \mathsf{jR} \thinspace w \thinspace ( \mathsf{pRe} \thinspace w \thinspace g ) )^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem awayFromRealPlace_apply
+    (g : GK K n) :
+    cR w g = g * (jR w (pRe w g))⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LeviSubgroup"]
+    m1["PlaceRestriction"]
+    m2["Seminorms"]
+    m3["SphericalLine"]
+    m4["FrobeniusReciprocity"]
+    m5["LeviCentreFinite"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[ParabolicSubgroups.LeviSubgroup](LeviSubgroup.lean) · [ParabolicSubgroups.PlaceRestriction](PlaceRestriction.lean) · [RankinSelberg.Seminorms](../../../SmallRank/LFunctions/RankinSelberg/Seminorms.lean) · [ParabolicInduction.SphericalLine](../../PadicGroups/ParabolicInduction/SphericalLine.lean) · [ConstantTerm.FrobeniusReciprocity](../../AutomorphicForms/ConstantTerm/FrobeniusReciprocity.lean) · [ConstantTerm.LeviCentreFinite](../../AutomorphicForms/ConstantTerm/LeviCentreFinite.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RepresentationTheory | 4 | [ParabolicSubgroups/IwasawaDecomposition](IwasawaDecomposition.lean) → [SimpleModules/Isotypic](../../RepresentationTheory/SimpleModules/Isotypic.lean) |
 | RealGroups | 2 | [ParabolicSubgroups/PlaceRestriction](PlaceRestriction.lean) → [LanglandsQuotients/ParameterUnique](../../RealGroups/LanglandsQuotients/ParameterUnique.lean) |
 | PadicGroups | 1 | [ParabolicSubgroups/PlaceRestriction](PlaceRestriction.lean) → [ParabolicInduction/SphericalLine](../../PadicGroups/ParabolicInduction/SphericalLine.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

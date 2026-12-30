@@ -16,17 +16,49 @@ One exit from this directory is [SmoothVectors](SmoothVectors.lean), imported by
 
 [GL2BaseChangeMonomial/SmoothVectors](SmoothVectors.lean) → [SchurOrthogonality/MirabolicPeriod](../../../../ArtinConjecture/SolubleLayers/AutomorphicForms/AutomorphicFamilies/SchurOrthogonality/MirabolicPeriod.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SmoothVectors.lean](SmoothVectors.lean#L715) at line 715
+## Statement of `S_all`
 
-~~~lean
-theorem IwasawaSumMonomialIntegral.smoothVectors_aux_statement : JrE := by
-~~~
+In this directory, [GL2BaseChangeMonomial.DescentPointStabiliser](DescentPointStabiliser.lean#L765) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FreeActionOrbitIntegrals.lean](FreeActionOrbitIntegrals.lean#L1027) at line 1027
+- $( x : \mathsf{GLv} \thinspace ( \mathsf{Fin} \thinspace ( j + 1 ) ) \thinspace v )$
 
-~~~lean
-theorem mem_of_invariantIndicator_ne_zero {B : Set ((Fv K v)ˣ × (Fv K v)ˣ)} {e} {q : X (Fv K v) j} (h : cB B (yd e.1 e.2 q) ≠ 0) : e ∈ B := by
-~~~
+The conclusion is
+
+$$
+\exists h , \exists s \in S \thinspace v \thinspace j , x = \mathsf{em} \thinspace h \cdot s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem S_all
+    (x : GLv (Fin (j + 1)) v) :
+    ∃ h, ∃ s ∈ S v j, x = em h * s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["DescentPointStabiliser"]
+    m2["FreeActionOrbitIntegrals"]
+    m3["HaarMeasures"]
+    m4["GeneralisedLifts"]
+    m5["DescendedForm"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GL2BaseChangeMonomial.Statement](Statement.lean) · [GL2BaseChangeMonomial.DescentPointStabiliser](DescentPointStabiliser.lean) · [GL2BaseChangeMonomial.FreeActionOrbitIntegrals](FreeActionOrbitIntegrals.lean) · [AdelicGroups.HaarMeasures](../../Adeles/AdelicGroups/HaarMeasures.lean) · [GL2BaseChangeMonomial.GeneralisedLifts](GeneralisedLifts.lean) · [GL2BaseChangeMonomial.DescendedForm](DescendedForm.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ArtinConjecture | 2 | [GL2BaseChangeMonomial/SmoothVectors](SmoothVectors.lean) → [SchurOrthogonality/MirabolicPeriod](../../../../ArtinConjecture/SolubleLayers/AutomorphicForms/AutomorphicFamilies/SchurOrthogonality/MirabolicPeriod.lean) |
 | GL2BaseChangeGeometric | 1 | [GL2BaseChangeMonomial/GeneralisedLifts](GeneralisedLifts.lean) → [GL2BaseChangeGeometric/DifferentiationUnderIntegral](../GL2BaseChangeGeometric/DifferentiationUnderIntegral.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,55 @@ One exit from this directory is [KummerDescent](KummerDescent.lean), imported by
 
 [SupportProblem/KummerDescent](KummerDescent.lean) → [LocalGlobalCompatibility/Statements](../../EllipticCurves/LocalGlobalCompatibility/Statements.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [KummerDescent.lean](KummerDescent.lean#L462) at line 462
+## Statement of `mem_of_fix`
 
-~~~lean
-theorem kHOf_holds : KummerTwoElementsImplication := by
-~~~
+In this directory, [SupportProblem.KummerDescent](KummerDescent.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IndependentPowerResidues.lean](IndependentPowerResidues.lean#L6) at line 6
+- $( L : \mathsf{Fld} )$
 
-~~~lean
-theorem ki : IndependentNotPrimePower := by
-~~~
+- $( z : \mathsf{Qb} )$
+
+- $( h : \forall \sigma \in \mathsf{Gal} \thinspace L , \sigma \thinspace z = z )$
+
+The conclusion is
+
+$$
+z \in L
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_of_fix
+    (L : Fld)
+    (z : Qb)
+    (h : ∀ σ ∈ Gal L, σ z = z) :
+    z ∈ L
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["KummerDescent"]
+    m2["Statements"]
+    m3["Defs"]
+    m4["IndependentPowerResidues"]
+    m5["FrobeniusCongruences"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CharactersWithLocalConditions.Statement](../CharactersWithLocalConditions/Statement.lean) · [SupportProblem.KummerDescent](KummerDescent.lean) · [Compatibility.Statements](../../../../ForMathlib/Compatibility/Statements.lean) · [TateModule.Defs](../../EllipticCurves/TateModule/Defs.lean) · [SupportProblem.IndependentPowerResidues](IndependentPowerResidues.lean) · [SupportProblem.FrobeniusCongruences](FrobeniusCongruences.lean)
 
 ## Files here
 
@@ -62,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EllipticCurves | 7 | [SupportProblem/KummerDescent](KummerDescent.lean) → [LocalGlobalCompatibility/Statements](../../EllipticCurves/LocalGlobalCompatibility/Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

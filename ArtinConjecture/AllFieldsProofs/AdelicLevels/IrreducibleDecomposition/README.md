@@ -16,11 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicCount
 
 [IrreducibleDecomposition/Main](Main.lean) → [Count/CompleteReducibility](../../RankInduction/AutomorphicCount/Count/CompleteReducibility.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L92) at line 92
+## Statement of `mem_inertMaximalCompact_iff`
 
-~~~lean
-theorem span_levelCharacterVectors (k : CharactersWithLocalConditions.Fld) [NumberField k] [IsCMField k] (n : ℕ) (unr : UnitaryLift.Unr k) (so : SimpleTraceFormula.Soft k (2 * n + 1))
-~~~
+In this directory, [IrreducibleDecomposition.Main](Main.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace v : \mathsf{UnitaryLift} . V \thinspace k \rbrace$
+
+- $( \mathsf{hv} : \neg \mathsf{UnitaryLift} . \mathsf{Split} \thinspace v )$
+
+- $( s : \mathsf{UnitaryLift} . \mathbf{N1} \thinspace n \thinspace v )$
+
+Here $\mathbf{N1}$ denotes `LocalOddUnitary`, $\mathbf{N2}$ denotes `OddUnitaryIntegralPoints`, $\mathbf{N3}$ denotes `IntegralLevelSubgroup`.
+
+The conclusion is
+
+$$
+s \in \mathsf{UnitaryLift} . \mathbf{N2} \thinspace n \thinspace v \leftrightarrow \mathsf{inG} \thinspace s \in \mathbf{N3} \thinspace n \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_inertMaximalCompact_iff
+    {v : UnitaryLift.V k}
+    (hv : ¬ UnitaryLift.Split v)
+    (s : UnitaryLift.LocalOddUnitary n v) :
+    s ∈ UnitaryLift.OddUnitaryIntegralPoints n v ↔ inG s ∈ IntegralLevelSubgroup n v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnitaryStatements"]
+    m1["Main"]
+    m2["CompleteReducibility"]
+    m3["DimensionCount"]
+    m4["CoefficientLattice"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Count.UnitaryStatements](../../RankInduction/AutomorphicCount/Count/UnitaryStatements.lean) · [IrreducibleDecomposition.Main](Main.lean) · [Count.CompleteReducibility](../../RankInduction/AutomorphicCount/Count/CompleteReducibility.lean) · [Count.DimensionCount](../../RankInduction/AutomorphicCount/Count/DimensionCount.lean) · [Count.CoefficientLattice](../../RankInduction/AutomorphicCount/Count/CoefficientLattice.lean)
 
 ## Files here
 
@@ -45,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 1 | [IrreducibleDecomposition/Main](Main.lean) → [Count/CompleteReducibility](../../RankInduction/AutomorphicCount/Count/CompleteReducibility.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

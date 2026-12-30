@@ -16,17 +16,47 @@ One exit from this directory is [Places](Places.lean), imported by [TeichmullerF
 
 [Height/Places](Places.lean) → [Transfer/Places](../../Transfer/Places.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Places.lean](Places.lean#L138) at line 138
+## Statement of `exists_height_le`
 
-~~~lean
-theorem integral_log_abs (a : Qbar) : ∫ w : Place, Real.log (w.abs a) = 0 := by
-~~~
+In this directory, [Height.Basic](Basic.lean#L112) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L33) at line 33
+- $( h : \mathbf{N1} \thinspace a )$
 
-~~~lean
-@[simp] theorem abs_place (σ : Embedding) (a : Qbar) : σ.place.abs a = ‖σ a‖ := rfl
-~~~
+Here $\mathbf{N1}$ denotes `FiniteJointHeight`.
+
+The conclusion is
+
+$$
+\exists H , \forall x , \mathsf{height} \thinspace ( a \thinspace x ) \le H
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_height_le
+    (h : FiniteJointHeight a) :
+    ∃ H, ∀ x, height (a x) ≤ H
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Places"]
+    m1["Basic"]
+    m2["Moments"]
+    m3["Height"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Height.Places](Places.lean) · [Height.Basic](Basic.lean) · [HankelRank.Moments](../HankelRank/Moments.lean) · [ZhangInequality.Height](../ZhangInequality/Height.lean)
 
 ## Files here
 
@@ -55,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HankelRank | 2 | [Height/Defs](Defs.lean) → [HankelRank/Defs](../HankelRank/Defs.lean) |
 | Transfer | 1 | [Height/Places](Places.lean) → [Transfer/Places](../../Transfer/Places.lean) |
 | ZhangInequality | 1 | [Height/Basic](Basic.lean) → [ZhangInequality/Height](../ZhangInequality/Height.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

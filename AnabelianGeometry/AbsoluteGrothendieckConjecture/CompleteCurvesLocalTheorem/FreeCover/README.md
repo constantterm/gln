@@ -16,17 +16,52 @@ One exit from this directory is [ConstantClasses/ActionCommutesWithDifferential]
 
 [ConstantClasses/ActionCommutesWithDifferential](ConstantClasses/ActionCommutesWithDifferential.lean) → [SenMatrixAtOrigin/Main](../SenMatrixAtOrigin/Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConstantClasses/ActionCommutesWithDifferential.lean](ConstantClasses/ActionCommutesWithDifferential.lean#L40) at line 40
+## Statement of `mem_base_constants_iff`
 
-~~~lean
-theorem action_commutes_deriv (p : ℕ) [Fact p.Prime] (hD : ClosedSurfaceClasses.UnconditionalSenOperator.EquivariantMapCommutesSenOperator p) : Dth_Cut p := by
-~~~
+In this subtree, [ConstantClasses.TateBoundApproximation](ConstantClasses/TateBoundApproximation.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DualityAndTransport/CycleFormTheta.lean](DualityAndTransport/CycleFormTheta.lean#L29) at line 29
+- $( s : \mathsf{Src} \thinspace z )$
 
-~~~lean
-theorem dualityThetaCompatibility_of_sen (hF : ProPSurfaceGroupDuality.FormStatement) (hB : ProPSurfaceGroupDuality.BaseStatement) (hL : ProPSurfaceGroupDuality.LinkStatement p) (hNat : ProPSurfaceGroup…
-~~~
+- $( x : s . G . \mathsf{CC} )$
+
+The conclusion is
+
+$$
+x \in s . S . C \leftrightarrow x \in s . G . C^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_base_constants_iff
+    (s : Src z)
+    (x : s.G.CC) :
+    x ∈ s.S.C ↔ x ∈ s.G.C'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Notation"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurves<br/>LocalTheorem.FreeCover.ConstantClasses.TateBoundApproximation"]
+    m2["Statement"]
+    m3["TateBoundOverBase"]
+    m4["TateBoundGaussField"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.CompleteCurves<br/>LocalTheorem.FreeCover.ConstantClasses.TateBoundApproximation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ConstantClasses.Notation](ConstantClasses/Notation.lean) · [ConstantClasses.TateBoundApproximation](ConstantClasses/TateBoundApproximation.lean) · [ConstantClasses.Statement](ConstantClasses/Statement.lean) · [ConstantClasses.TateBoundOverBase](ConstantClasses/TateBoundOverBase.lean) · [ConstantClasses.TateBoundGaussField](ConstantClasses/TateBoundGaussField.lean) · [ConstantClasses.TateBoundApproximation](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/FreeCover/ConstantClasses/TateBoundApproximation.lean)
 
 ## Subdirectories
 
@@ -66,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConstantClasses | 3 | [ConstantClasses/Main](ConstantClasses/Main.lean) → [ConstantClasses/PlaneCycles](../ConstantClasses/PlaneCycles.lean) |
 | SenMatrixAtOrigin | 3 | [ConstantClasses/ActionCommutesWithDifferential](ConstantClasses/ActionCommutesWithDifferential.lean) → [SenMatrixAtOrigin/Main](../SenMatrixAtOrigin/Main.lean) |
 | FormLeibnizRule | 1 | [DualityAndTransport/CycleFormTheta](DualityAndTransport/CycleFormTheta.lean) → [FormLeibnizRule/Main](../FormLeibnizRule/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

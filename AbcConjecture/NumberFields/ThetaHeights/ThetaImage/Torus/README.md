@@ -16,17 +16,58 @@ One exit from this directory is [ImageClosed](ImageClosed.lean), imported by [Th
 
 [Torus/ImageClosed](ImageClosed.lean) → [Statements/Main](../Statements/Main.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ImageClosed.lean](ImageClosed.lean#L28) at line 28
+## Statement of `mem_thetaRelations_of_eval_thetaVector`
 
-~~~lean
-theorem thetaImageClosedOf_holds : ThetaImageClosedOf := by
-~~~
+In this directory, [Torus.ImageClosed](ImageClosed.lean#L12) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Immersion.lean](Immersion.lean#L46) at line 46
+- $\lbrace g \thinspace M : \mathbb{N} \rbrace$
 
-~~~lean
-public theorem thetaImmersionOf_holds : ThetaImmersionOf := by
-~~~
+- $\lbrace \tau : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace g ) \thinspace ( \mathsf{Fin} \thinspace g ) \thinspace \mathbb{C} \rbrace$
+
+- $\lbrace G : \mathsf{MvPolynomial} \thinspace ( \mathsf{Characteristic} \thinspace g \thinspace M ) \thinspace \mathbb{C} \rbrace$
+
+- $( \mathsf{hG} : \forall z , \mathsf{eval} \thinspace ( \mathbf{N1} \thinspace M \thinspace \tau \thinspace z ) \thinspace G = 0 )$
+
+Here $\mathbf{N1}$ denotes `thetaFunctionVector`.
+
+The conclusion is
+
+$$
+G \in \mathsf{thetaRelations} \thinspace \mathbb{C} \thinspace ( \mathsf{RingHom} . \mathsf{id} \thinspace \mathbb{C} ) \thinspace \tau \thinspace M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mem_thetaRelations_of_eval_thetaVector
+    {g M : ℕ}
+    {τ : Matrix (Fin g) (Fin g) ℂ}
+    {G : MvPolynomial (Characteristic g M) ℂ}
+    (hG : ∀ z, eval (thetaFunctionVector M τ z) G = 0) :
+    G ∈ thetaRelations ℂ (RingHom.id ℂ) τ M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["ImageClosed"]
+    m2["Main"]
+    m3["JacobiReduction"]
+    m4["Immersion"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Torus.Statement](Statement.lean) · [Torus.ImageClosed](ImageClosed.lean) · [Statements.Main](../Statements/Main.lean) · [ThetaHeightExplicit.JacobiReduction](../../../../../ZilberPink/Siegel/ThetaHeightExplicit/JacobiReduction.lean) · [Torus.Immersion](Immersion.lean)
 
 ## Files here
 
@@ -57,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Statements | 4 | [Torus/ImageClosed](ImageClosed.lean) → [Statements/Main](../Statements/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

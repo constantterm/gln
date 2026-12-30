@@ -16,17 +16,54 @@ One exit from this directory is [Inertia](Inertia.lean), imported by [Local/Tran
 
 [Galois/Inertia](Inertia.lean) → [Transport/Invariants](../../Local/Transport/Invariants.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Inertia.lean](Inertia.lean#L126) at line 126
+## Statement of `IsGoodFrobenius.exists_eq`
 
-~~~lean
-theorem IsGoodFrobenius.exists_eq (h : IsGoodFrobenius bad p φ) (h' : IsGoodFrobenius bad p φ') :
-~~~
+In this directory, [Galois.Inertia](Inertia.lean#L126) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Eigenvalues.lean](Eigenvalues.lean#L163) at line 163
+- $( h : \mathbf{N1} \thinspace \mathsf{bad} \thinspace p \thinspace \varphi )$
 
-~~~lean
-theorem isNeat_of_norm_sub_one_lt {Z : Multiset (PadicAlgCl ℓ)} (h : ∀ α ∈ Z, ‖α - 1‖ < ‖(ℓ : PadicAlgCl ℓ)‖) :
-~~~
+- $( h^{\prime} : \mathbf{N1} \thinspace \mathsf{bad} \thinspace p \thinspace \varphi^{\prime} )$
+
+Here $\mathbf{N1}$ denotes `IsGoodFrobenius`.
+
+The conclusion is
+
+$$
+\exists \gamma , \exists \sigma \in \mathsf{inertiaOutside} \thinspace \Omega \thinspace \mathsf{bad} , \varphi^{\prime} = \gamma^{-1} \cdot \varphi \cdot \gamma \cdot \sigma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsGoodFrobenius.exists_eq
+    (h : IsGoodFrobenius bad p φ)
+    (h' : IsGoodFrobenius bad p φ') :
+    ∃ γ, ∃ σ ∈ inertiaOutside Ω bad, φ' = γ⁻¹ * φ * γ * σ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["Character.Galois.Inertia"]
+    m2["Traces.Galois.Inertia"]
+    m3["Defs"]
+    m4["Invariants"]
+    m5["Separable"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [Galois.Inertia](Inertia.lean) · [Galois.Inertia](../../Traces/Galois/Inertia.lean) · [Character.Defs](../Defs.lean) · [Transport.Invariants](../../Local/Transport/Invariants.lean) · [WeilGroups.Separable](../../Local/WeilGroups/Separable.lean)
 
 ## Files here
 
@@ -59,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Automorphy | 2 | [Galois/Inertia](Inertia.lean) → [AuxiliaryFields/Quadratic](../../Automorphy/AuxiliaryFields/Quadratic.lean) |
 | Galois.lean | 2 | [Galois/Eigenvalues](Eigenvalues.lean) → [Character/Galois](../Galois.lean) |
 | Boxes | 1 | [Galois/Inertia](Inertia.lean) → [Ground/GaloisLevels](../../Boxes/Ground/GaloisLevels.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

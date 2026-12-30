@@ -16,17 +16,45 @@ One exit from this directory is [Classes](Classes.lean), imported by [LocalAtP/A
 
 [GrowthAtP/Classes](Classes.lean) → [AnticyclotomicBase/Growth](../../../AllFields/EveryField/LocalAtP/AnticyclotomicBase/Growth.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Classes.lean](Classes.lean#L11) at line 11
+## Statement of `ne_γ₁`
 
-~~~lean
-theorem exists_cls (s : Seeds D) : ∃ A : D.Cls, D.IsLevel A.set s.S ∧
-~~~
+In this directory, [GrowthAtP.ClassesAnti](ClassesAnti.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RootWitness.lean](RootWitness.lean#L11) at line 11
+- $( s : \mathsf{Seeds} \thinspace D )$
 
-~~~lean
-theorem hasWitness_of_root (B : Bases O A) (a n : ℕ)
-~~~
+The conclusion is
+
+$$
+\exists g \in D . \Gamma , s . \gamma_{1} \thinspace g \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ne_γ₁
+    (s : Seeds D) :
+    ∃ g ∈ D.Γ, s.γ₁ g ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClassesHomomorphism"]
+    m1["ClassesAnti"]
+    m2["InitialPoints"]
+    m3["ClassesDense"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[GrowthAtP.ClassesHomomorphism](ClassesHomomorphism.lean) · [GrowthAtP.ClassesAnti](ClassesAnti.lean) · [AnticyclotomicBase.InitialPoints](../../../AllFields/EveryField/LocalAtP/AnticyclotomicBase/InitialPoints.lean) · [GrowthAtP.ClassesDense](ClassesDense.lean)
 
 ## Files here
 
@@ -55,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 3 | [GrowthAtP/Classes](Classes.lean) → [AnticyclotomicBase/Growth](../../../AllFields/EveryField/LocalAtP/AnticyclotomicBase/Growth.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

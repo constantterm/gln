@@ -16,17 +16,49 @@ One exit from this directory is [Height](Height.lean), imported by [Foundations/
 
 [Slopes/Height](Height.lean) → [Statement/Codes](../Statement/Codes.lean) → [Statement/FieldOfIntegers](../Statement/FieldOfIntegers.lean) → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [Height.lean](Height.lean#L192) at line 192
+## Statement of `slopesLe_iff`
 
-~~~lean
-@[simp] theorem neutral_perm : Neutral (perm g X) ↔ Neutral X := by
-~~~
+In this directory, [Slopes.SubquotientSlopes](SubquotientSlopes.lean#L83) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Degree.lean](Degree.lean#L205) at line 205
+- $( h : \mathbf{N1} \thinspace Y^{\prime} \thinspace Y )$
 
-~~~lean
-theorem deg_perm {L : Lin} [Sited L] [Degrees L] [Invariant L] {X : L.Sub ι} (g) (D : ι → L.Div) (h : Bdl X) : deg D (perm g X) = deg D X := by
-~~~
+Here $\mathbf{N1}$ denotes `IsSubbundlePair`.
+
+The conclusion is
+
+$$
+\mathsf{SlopesLe} \thinspace 0 \thinspace Y^{\prime} \thinspace Y \thinspace a \leftrightarrow \mathsf{h0} \thinspace Y^{\prime} \thinspace Y \thinspace ( - a ) \le 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem slopesLe_iff
+    (h : IsSubbundlePair Y' Y) :
+    SlopesLe 0 Y' Y a ↔ h0 Y' Y (-a) ≤ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TwistedSlopes"]
+    m1["SubquotientSlopes"]
+    m2["TensorSlopes02"]
+    m3["MorphismSlopes"]
+    m4["Extensions"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Slopes.TwistedSlopes](TwistedSlopes.lean) · [Slopes.SubquotientSlopes](SubquotientSlopes.lean) · [Slopes.TensorSlopes02](TensorSlopes02.lean) · [Slopes.MorphismSlopes](MorphismSlopes.lean) · [Limit.Extensions](../Limit/Extensions.lean)
 
 ## Files here
 
@@ -72,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MaassForms | 17 | [Slopes/Main](Main.lean) → [RichFields/AmbientField](../../MaassForms/RichFields/AmbientField.lean) |
 | Motives | 13 | [Slopes/Height](Height.lean) → [Motives/FlagAutomorphisms](../Motives/FlagAutomorphisms.lean) |
 | Sheaves | 9 | [Slopes/Degree](Degree.lean) → [Reduction/Length](../Sheaves/Reduction/Length.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

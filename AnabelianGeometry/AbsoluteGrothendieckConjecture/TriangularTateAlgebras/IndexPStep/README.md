@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [IndexPStep/Main](Main.lean) → [TriangularTateAlgebras/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L14) at line 14
+## Statement of `isInUnitTateAlgebra_inL_and_gaussNorm_le`
 
-~~~lean
-theorem st_Step : PrincipalUnitNormalForm p → AdditivePolynomialReduction p → ScaledPthPowerStep p → CharPPolynomialMapStep p → TriangularSubstitutionAutomorphism → PolynomialSpanOverAdditiveSubring p →
-~~~
+In this directory, [IndexPStep.PrincipalUnitNorms](PrincipalUnitNorms.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CharacterInCoordinates.lean](CharacterInCoordinates.lean#L41) at line 41
+- $\lbrace f : \mathsf{MvPowerSeries} \thinspace ( \mathsf{Fin} \thinspace g ) \thinspace K \rbrace$
 
-~~~lean
-theorem st_e {Z Z' A : Fin g → MvPowerSeries (Fin g) K} (hZ : Coord Z)
-~~~
+- $( \mathsf{hf} : \mathbf{N1} \thinspace f )$
+
+Here $\mathbf{N1}$ denotes `IsInUnitTateAlgebra`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace ( \mathsf{inL} \thinspace f ) \land \mathsf{gn} \thinspace ( \mathsf{inL} \thinspace f ) \le \mathsf{gn} \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isInUnitTateAlgebra_inL_and_gaussNorm_le
+    {f : MvPowerSeries (Fin g) K}
+    (hf : IsInUnitTateAlgebra f) :
+    IsInUnitTateAlgebra (inL f) ∧ gn (inL f) ≤ gn f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Substitution"]
+    m1["PrincipalUnitNorms"]
+    m2["NoPthRoot"]
+    m3["CoordinateInversion"]
+    m4["PowerLaw"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[IndexPStep.Substitution](Substitution.lean) · [IndexPStep.PrincipalUnitNorms](PrincipalUnitNorms.lean) · [IndexPStep.NoPthRoot](NoPthRoot.lean) · [IndexPStep.CoordinateInversion](CoordinateInversion.lean) · [IndexPStep.PowerLaw](PowerLaw.lean)
 
 ## Files here
 
@@ -64,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [IndexPStep/Main](Main.lean) → [TriangularTateAlgebras/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

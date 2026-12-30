@@ -16,17 +16,45 @@ One exit from this directory is [Slices](Slices.lean), imported by [Foundations/
 
 [ChainRule/Slices](Slices.lean) → [Spectral/ChainRule](../ChainRule.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Slices.lean](Slices.lean#L142) at line 142
+## Statement of `gOn_univ`
 
-~~~lean
-theorem val_slices [Nonempty M] (T : M → (∀ v, X v) → ℚ) (y : V → P) {S : Finset V} (hS : S.Nonempty) {s : ℝ}
-~~~
+In this directory, [ChainRule.Slices](Slices.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StrassenDegeneration.lean](StrassenDegeneration.lean#L100) at line 100
+- $( y : V \to P )$
 
-~~~lean
-theorem g_mul_log_le (y : Fin 3 → P) (k : ℕ) : F.g y * (2 * Real.log (k + 1)) ≤
-~~~
+The conclusion is
+
+$$
+\mathsf{gOn} \thinspace F \thinspace y \thinspace \mathsf{univ} = F . g \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gOn_univ
+    (y : V → P) :
+    gOn F y univ = F.g y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Degeneration"]
+    m1["Slices"]
+    m2["ChainRule"]
+    m3["Flats"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Spectral.Degeneration](../Degeneration.lean) · [ChainRule.Slices](Slices.lean) · [Spectral.ChainRule](../ChainRule.lean) · [Spectral.Flats](../Flats.lean)
 
 ## Files here
 
@@ -52,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ChainRule.lean | 2 | [ChainRule/Slices](Slices.lean) → [Spectral/ChainRule](../ChainRule.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

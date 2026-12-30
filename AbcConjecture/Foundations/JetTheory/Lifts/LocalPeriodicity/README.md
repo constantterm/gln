@@ -16,17 +16,44 @@ One exit from this directory is [CombinedBounds](CombinedBounds.lean), imported 
 
 [LocalPeriodicity/CombinedBounds](CombinedBounds.lean) → [Lifts/LocalPeriodicity](../LocalPeriodicity.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CombinedBounds.lean](CombinedBounds.lean#L44) at line 44
+## Statement of `eta_mem`
 
-~~~lean
-theorem three {q q' : ℕ} [NeZero q] [NeZero q'] (hq : Real.log (Fintype.card (ZMod q)) ≤ s.J)
-~~~
+In this directory, [LocalPeriodicity.Sizes](Sizes.lean#L83) gives the following theorem. Section variables and instances remain in scope.
 
-From [MeetProjection.lean](MeetProjection.lean#L112) at line 112
+The conclusion is
 
-~~~lean
-theorem dbl {x x' : (NameSampleSpace → ZMod (p ^ n)) → W.M.F} {X Y : NameSampleSpace → ℤ} {Q : ℤ} {E' L₀ : NameSampleSpace → ZMod (p ^ n)} (hx : IsNormalPoint x)
-~~~
+$$
+0 \le s . \mathsf{eta} \land s . \mathsf{eta} \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eta_mem :
+    0 ≤ s.eta ∧ s.eta ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cone"]
+    m1["Sizes"]
+    m2["Periodicity"]
+    m3["MeetProjection"]
+    m4["ProjectedShadow"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[LocalPeriodicity.Cone](Cone.lean) · [LocalPeriodicity.Sizes](Sizes.lean) · [LocalPeriodicity.Periodicity](Periodicity.lean) · [LocalPeriodicity.MeetProjection](MeetProjection.lean) · [LocalPeriodicity.ProjectedShadow](ProjectedShadow.lean)
 
 ## Files here
 
@@ -62,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LocalPeriodicity.lean | 3 | [LocalPeriodicity/CombinedBounds](CombinedBounds.lean) → [Lifts/LocalPeriodicity](../LocalPeriodicity.lean) |
 | Averaging.lean | 1 | [LocalPeriodicity/UniformShifts](UniformShifts.lean) → [Lifts/Averaging](../Averaging.lean) |
 | CutAtOnePrime | 1 | [LocalPeriodicity/UniformShifts](UniformShifts.lean) → [CutAtOnePrime/Approximation](../CutAtOnePrime/Approximation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

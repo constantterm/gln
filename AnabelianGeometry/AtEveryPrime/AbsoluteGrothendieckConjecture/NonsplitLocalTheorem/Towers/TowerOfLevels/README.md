@@ -16,17 +16,52 @@ One exit from this directory is [AnyGenus](AnyGenus.lean), imported by [Nonsplit
 
 [TowerOfLevels/AnyGenus](AnyGenus.lean) → [CrossedProductTower/BranchPoint](../../CrossedProductTower/BranchPoint.lean) → … 6 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [AnyGenus.lean](AnyGenus.lean#L9) at line 9
+## Statement of `x_ne_const₂_atEveryPrime`
 
-~~~lean
-theorem visibleClassFromTower_holds₁₃_atEveryPrime (hI : InAtEveryPrime p) : W82.VisibleClassFromTowerAtEveryPrime p := ClassFromTower₇.visibleClassFromTower_of_In_atEveryPrime hI
-~~~
+In this directory, [TowerOfLevels.RamifiedPlacesFinite](RamifiedPlacesFinite.lean#L251) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L64) at line 64
+- $( T : \mathbf{N1} \thinspace A )$
 
-~~~lean
-theorem towerFieldIsUnionOfCurveFields_holds₉_atEveryPrime (hI : InAtEveryPrime p) : TowerFieldIsUnionOfCurveFieldsAtEveryPrime p :=
-~~~
+- $( c : \mathsf{Qb} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `Pre0AtEveryPrime`.
+
+The conclusion is
+
+$$
+T . x \ne \mathsf{algebraMap} \thinspace ( \mathsf{Qb} \thinspace p ) \thinspace T . \mathsf{KK} \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem x_ne_const₂_atEveryPrime
+    (T : Pre0AtEveryPrime A)
+    (c : Qb p) :
+    T.x ≠ algebraMap (Qb p) T.KK c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussPointClasses"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Nonsplit<br/>LocalTheorem.Towers.TowerOfLevels.RamifiedPlacesFinite"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.Nonsplit<br/>LocalTheorem.Towers.TowerOfLevels.RamifiedPlacesFinite"]
+    m3["DiagonalLowerBound"]
+    m4["FixedCentre"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[GaussFields.GaussPointClasses](../GaussFields/GaussPointClasses.lean) · [TowerOfLevels.RamifiedPlacesFinite](RamifiedPlacesFinite.lean) · [TowerOfLevels.RamifiedPlacesFinite](../../../../../AbsoluteGrothendieckConjecture/NonsplitLocalTheorem/Towers/TowerOfLevels/RamifiedPlacesFinite.lean) · [ClassChains.DiagonalLowerBound](../ClassChains/DiagonalLowerBound.lean) · [ClassChains.FixedCentre](../ClassChains/FixedCentre.lean)
 
 ## Files here
 
@@ -73,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ClassChains | 4 | [TowerOfLevels/Main](Main.lean) → [ClassChains/ClassFromTower](../ClassChains/ClassFromTower.lean) |
 | CrossedProductTower | 1 | [TowerOfLevels/AnyGenus](AnyGenus.lean) → [CrossedProductTower/BranchPoint](../../CrossedProductTower/BranchPoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

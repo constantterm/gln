@@ -16,17 +16,49 @@ One exit from this directory is [Defs](Defs.lean), imported by [Motives/Averages
 
 [FlagGeometry/Defs](Defs.lean) → [Averages/Definition](../Averages/Definition.lean) → … 3 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L39) at line 39
+## Statement of `momentDist_eq_zero`
 
-~~~lean
-@[simp] theorem Sq.dist_eq (y z : Sq α) : dist y z = d2 y.1 z.1 := rfl
-~~~
+In this directory, [FlagGeometry.Moments](Moments.lean#L151) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Symmetry.lean](Symmetry.lean#L65) at line 65
+- $( h : 1 \le k )$
 
-~~~lean
-theorem In.on_image (h : y.In fun X => On S X) (g : Equiv.Perm Site) : (y.map (.ofEmb (perm g))).In fun X => On (g '' S) X := fun t => On.image (h t) g
-~~~
+The conclusion is
+
+$$
+\mathsf{dk} \thinspace k \thinspace y \thinspace z = 0 \leftrightarrow y = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem momentDist_eq_zero
+    (h : 1 ≤ k) :
+    dk k y z = 0 ↔ y = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FlagGeometry.Basic"]
+    m1["Moments"]
+    m2["YoungConvexFunctions"]
+    m3["Completeness"]
+    m4["Averages.Basic"]
+    m5["Means"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[FlagGeometry.Basic](Basic.lean) · [FlagGeometry.Moments](Moments.lean) · [FlagGeometry.YoungConvexFunctions](YoungConvexFunctions.lean) · [FlagGeometry.Completeness](Completeness.lean) · [Averages.Basic](../Averages/Basic.lean) · [Ramps.Means](../Ramps/Means.lean)
 
 ## Files here
 
@@ -75,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FlagCodes | 5 | [FlagGeometry/FiniteFlagDensity](FiniteFlagDensity.lean) → [FlagCodes/CodeOrbits](../FlagCodes/CodeOrbits.lean) |
 | Ramps | 4 | [FlagGeometry/Symmetry](Symmetry.lean) → [Ramps/Sheaf](../Ramps/Sheaf.lean) |
 | Averages | 3 | [FlagGeometry/Defs](Defs.lean) → [Averages/Definition](../Averages/Definition.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

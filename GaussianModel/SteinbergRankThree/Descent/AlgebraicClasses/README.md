@@ -16,17 +16,45 @@ One exit from this directory is [LiftToCover](LiftToCover.lean), imported by [St
 
 [AlgebraicClasses/LiftToCover](LiftToCover.lean) → [Congruence/AlgebraicClasses](../../Congruence/AlgebraicClasses.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LiftToCover.lean](LiftToCover.lean#L45) at line 45
+## Statement of `exists_floor`
 
-~~~lean
-theorem descended_of_flat (𝓜 : Model W σ) {f : SteinbergForm} {v : 𝔾 → Lp ℝ 2 Γ.prob} (o : Representation.Occurs f v) {τ : Galois.Action Z K}
-~~~
+In this subtree, [Ultrapower.FiniteLevels](Ultrapower/FiniteLevels.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WildToFlat.lean](WildToFlat.lean#L41) at line 41
+- $( N \thinspace n )$
 
-~~~lean
-theorem Flow.Pointed.exists_flat {Φ : A.Flow} (pointed : Φ.Pointed) (hard : Strong A.k) (F : A.Over) (copies : ∀ n, Nonempty (OrderedCopies F.base n))
-~~~
+The conclusion is
+
+$$
+\exists s : \mathsf{Floor} \thinspace A , s . \mathsf{stage} . \mathsf{level} \le G . \mathsf{toLevel} \thinspace N \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_floor
+    (N n) :
+    ∃ s : Floor A, s.stage.level ≤ G.toLevel N n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Model"]
+    m1["FiniteLevels"]
+    m2["NefAdjoint"]
+    m3["TrueClasses"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[BaseChange.Model](../BaseChange/Model.lean) · [Ultrapower.FiniteLevels](Ultrapower/FiniteLevels.lean) · [BaseChange.NefAdjoint](../BaseChange/NefAdjoint.lean) · [Ultrapower.TrueClasses](Ultrapower/TrueClasses.lean)
 
 ## Subdirectories
 
@@ -72,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 2 | [AlgebraicClasses/LiftToCover](LiftToCover.lean) → [Descent/Main](../Main.lean) |
 | Congruence | 1 | [AlgebraicClasses/LiftToCover](LiftToCover.lean) → [Congruence/AlgebraicClasses](../../Congruence/AlgebraicClasses.lean) |
 | Flat | 1 | [Ultrapower/ConstantExtension](Ultrapower/ConstantExtension.lean) → [Rigidity/Main](../Flat/Copies/Rigidity/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

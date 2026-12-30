@@ -16,17 +16,54 @@ One exit from this directory is [Statements/Tower](Statements/Tower.lean), impor
 
 [Statements/Tower](Statements/Tower.lean) → [UniversalNorms/CofinalityAndRank](../UniversalNorms/CofinalityAndRank.lean) → … 7 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Statements/Tower.lean](Statements/Tower.lean#L13) at line 13
+## Statement of `ab_surjective_on_subgroup_atEveryPrime`
 
-~~~lean
-def SmallSubgroupCleanQuotientRankGeThreeAtEveryPrime : Prop := ∀ X : CtxAtEveryPrime p, ∃ N : Subgroup X.F, IsOpen (N : Set X.F) ∧
-~~~
+In this subtree, [Visibility.VisiblePoints](Visibility/VisiblePoints.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AbelConverse/ChowForm.lean](AbelConverse/ChowForm.lean#L220) at line 220
+- $( M : \mathbf{N1} \thinspace X )$
 
-~~~lean
-theorem chowFormAnyGenus_of_abelRelation₃_atEveryPrime (hC : InCAtEveryPrime p) (hG : GaussFieldCocycleHypothesesAtEveryPrime p) (hR : LevelEtaRankOneAtEveryPrime p) (h0 : AbelRelationAtEveryPrime p) : …
-~~~
+- $( a : M . B )$
+
+Here $\mathbf{N1}$ denotes `ModAtEveryPrime`.
+
+The conclusion is
+
+$$
+\exists v \in M . V , M . \mathsf{ab} \thinspace v = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ab_surjective_on_subgroup_atEveryPrime
+    (M : ModAtEveryPrime X)
+    (a : M.B) :
+    ∃ v ∈ M.V, M.ab v = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussPointClasses"]
+    m1["VisiblePoints"]
+    m2["PairsTwistedInvariants"]
+    m3["Commutators"]
+    m4["Main"]
+    m5["VisiblePointsLemmas"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Statements.GaussPointClasses](Statements/GaussPointClasses.lean) · [Visibility.VisiblePoints](Visibility/VisiblePoints.lean) · [Visibility.PairsTwistedInvariants](Visibility/PairsTwistedInvariants.lean) · [Visibility.Commutators](Visibility/Commutators.lean) · [Visibility.Main](Visibility/Main.lean) · [AbelConverse.VisiblePointsLemmas](../../../HomologyCharacter/ClosedSurfaceGroups/AbelConverse/VisiblePointsLemmas.lean)
 
 ## Subdirectories
 
@@ -67,5 +104,3 @@ theorem chowFormAnyGenus_of_abelRelation₃_atEveryPrime (hC : InCAtEveryPrime p
 | SectionBlock | 4 | [Classes/BasisMultiplicityAction](Classes/BasisMultiplicityAction.lean) → [SectionBlock/SolutionAndEigensection](../SectionBlock/SolutionAndEigensection.lean) |
 | TowerAssembly.lean | 4 | [AbelConverse/ChowForm](AbelConverse/ChowForm.lean) → [ClosedSurfaceGroups/TowerAssembly](../TowerAssembly.lean) |
 | UniversalNorms | 4 | [Classes/CofinalLevels](Classes/CofinalLevels.lean) → [UniversalNorms/CofinalityAndRank](../UniversalNorms/CofinalityAndRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

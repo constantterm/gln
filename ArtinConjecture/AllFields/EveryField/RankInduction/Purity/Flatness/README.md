@@ -16,17 +16,48 @@ One exit from this directory is [CriticalComplex](CriticalComplex.lean), importe
 
 [Flatness/CriticalComplex](CriticalComplex.lean) → [Purity/FlatPurity](../FlatPurity.lean) → … 8 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [CriticalComplex.lean](CriticalComplex.lean#L158) at line 158
+## Statement of `At.zero`
 
-~~~lean
-theorem main (F : FamilyHypotheses₂ b 𝔞 (hecke ((blk D b).locus 𝔶 S))) : Flat (𝔱.family n b S (hecke ((blk D b).locus 𝔶 S))) 𝔭 ∧
-~~~
+In this directory, [Flatness.FiniteOperatorAlgebra](FiniteOperatorAlgebra.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RankOneProjector.lean](RankOneProjector.lean#L177) at line 177
+- $( h : \mathsf{At} \thinspace J \thinspace x_{0} )$
 
-~~~lean
-theorem exists_line {z : End Y} (h : ArtinAllFields.OperatorCalculus.Cuts x z j) : ∃ (c : T) (n : ℕ) (Z : End Y) (μ : End Y →ₗ[T] T), IsUnit (x c) ∧ Z = c • z ^ n ∧
-~~~
+- $\lbrace r \rbrace$
+
+The conclusion is
+
+$$
+x_{0} \thinspace r = 0 \leftrightarrow r \in J
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem At.zero
+    (h : At J x₀)
+    {r} :
+    x₀ r = 0 ↔ r ∈ J
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KrullAkizukiHironaka"]
+    m1["FiniteOperatorAlgebra"]
+    m2["PerfectComplex"]
+    m3["Ribbon"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Flatness.KrullAkizukiHironaka](KrullAkizukiHironaka.lean) · [Flatness.FiniteOperatorAlgebra](FiniteOperatorAlgebra.lean) · [Flatness.PerfectComplex](PerfectComplex.lean) · [Flatness.Ribbon](Ribbon.lean)
 
 ## Files here
 
@@ -61,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Compressions | 1 | [Flatness/RankOneProjector](RankOneProjector.lean) → [RankOpenness/ZariskiSpreading](../../../Compressions/ThinPolynomials/RankOpenness/ZariskiSpreading.lean) |
 | FlatPurity.lean | 1 | [Flatness/CriticalComplex](CriticalComplex.lean) → [Purity/FlatPurity](../FlatPurity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

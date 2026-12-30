@@ -16,17 +16,51 @@ One exit from this directory is [TwistedOperator](TwistedOperator.lean), importe
 
 [TwistedCohomology/TwistedOperator](TwistedOperator.lean) → [TateSen/FiniteExtension](../../../ProPGrothendieckConjecture/SurfaceGroupActions/SenTheory/TateSen/FiniteExtension.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TwistedOperator.lean](TwistedOperator.lean#L87) at line 87
+## Statement of `H00_le0`
 
-~~~lean
-theorem tate_bound_twisted_operator (hp3 : 3 ≤ p) (V : Subgroup (padicInertiaSubgroup p)) (hV : IsOpen (V : Set (padicInertiaSubgroup p)))
-~~~
+In this directory, [TwistedCohomology.OrthonormalBasis](OrthonormalBasis.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwistedInvariants.lean](TwistedInvariants.lean#L57) at line 57
+- $( A : \mathbf{N1} \thinspace S )$
 
-~~~lean
-theorem axFixedFieldsTwistedInvariants_of_restriction (hR : RestrictionStatement) (hT : CompletedExtensionIsCZero) : AxFixedFieldsTwistedInvariants := by
-~~~
+Here $\mathbf{N1}$ denotes `GaussFieldArithmeticForm`, $\mathbf{N2}$ denotes `unramifiedGaussField`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace A \le S . \mathsf{FF0}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem H00_le0
+    (A : GaussFieldArithmeticForm S) :
+    unramifiedGaussField A ≤ S.FF0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OrthonormalFamilies"]
+    m1["OrthonormalBasis"]
+    m2["MemLp"]
+    m3["Statement"]
+    m4["DerivationKernel"]
+    m5["ClosedSpan"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TwistedCohomology.OrthonormalFamilies](OrthonormalFamilies.lean) · [TwistedCohomology.OrthonormalBasis](OrthonormalBasis.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [GaussFieldsAbelConverse.Statement](../Statement.lean) · [TwistedCohomology.DerivationKernel](DerivationKernel.lean) · [TwistedCohomology.ClosedSpan](ClosedSpan.lean)
 
 ## Files here
 
@@ -80,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TheoremsRestated.lean | 7 | [TwistedCohomology/AbelRelation](AbelRelation.lean) → [GaussFieldsAbelConverse/TheoremsRestated](../TheoremsRestated.lean) |
 | SenDataSplitting | 6 | [TwistedCohomology/Setting](Setting.lean) → [GaussFields/Existence](../../SenDataSplitting/GaussFields/Existence.lean) |
 | AtEveryPrime | 4 | [TwistedCohomology/CohomologyVanishing](CohomologyVanishing.lean) → [TwistedCohomology/CohomologyVanishing](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/GaussFieldsAbelConverse/TwistedCohomology/CohomologyVanishing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [GaussianModel/Fi
 
 [Algebraicity/Main](Main.lean) → [FiniteCovers/MainTheoremPart03](../MainTheoremPart03.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `IsEmb.exists_emb`
 
-~~~lean
-theorem Stage.existence {L : Lin} [World L] [Sheaves L] [Places L] {Z : Flow} (S : Stage L Z) : S.Existence := by
-~~~
+In this subtree, [NeutralBundle.EmbeddingsProducts](NeutralBundle/EmbeddingsProducts.lean#L154) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L9) at line 9
+- $( h : \mathsf{IsEmb} \thinspace \varphi )$
 
-~~~lean
-class FiniteCovers : Prop where
-~~~
+The conclusion is
+
+$$
+\exists e : \mathsf{Emb} \thinspace W \thinspace W , \forall X , \varphi \thinspace X = e \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsEmb.exists_emb
+    (h : IsEmb φ) :
+    ∃ e : Emb W W, ∀ X, φ X = e X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Automorphisms"]
+    m1["EmbeddingsProducts"]
+    m2["Covariances"]
+    m3["Reductions"]
+    m4["Covariance"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Reductions.Automorphisms](../../Foundations/Motives/Reductions/Automorphisms.lean) · [NeutralBundle.EmbeddingsProducts](NeutralBundle/EmbeddingsProducts.lean) · [ChargedBits.Covariances](../../Foundations/ChargedBits/Covariances.lean) · [NeutralBundle.Reductions](NeutralBundle/Reductions.lean) · [Layers.Covariance](../../../Motives/AbelianVarieties/Model/Layers/Covariance.lean)
 
 ## Subdirectories
 
@@ -84,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Companions | 1 | [Algebraicity/Defs](Defs.lean) → [Companions/Defs](../Companions/Defs.lean) |
 | Converse | 1 | [Fan/RootsOfUnity](Fan/RootsOfUnity.lean) → [Boxes/TwistedReading](../Converse/Boxes/TwistedReading.lean) |
 | MainStatements.lean | 1 | [Algebraicity/Defs](Defs.lean) → [FiniteCovers/MainStatements](../MainStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

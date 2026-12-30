@@ -16,17 +16,47 @@ One exit from this directory is [Archimedean](Archimedean.lean), imported by [Al
 
 [ModelComparison/Archimedean](Archimedean.lean) → [RestrictedTensorProducts/LocalOperators](../../../../Results/AllFields/RestrictedTensorProducts/LocalOperators.lean) → [RestrictedTensorProducts/Main](../../../../Results/AllFields/RestrictedTensorProducts/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Archimedean.lean](Archimedean.lean#L659) at line 659
+## Statement of `pl_le_pl_iff`
 
-~~~lean
-theorem langlands (h : A2I) : AutomorphicRepresentation.Langlands := langlandsFromModuleComparison_holds e0 e1 e2 e3 dnR ofR h
-~~~
+In this directory, [ModelComparison.Transport](Transport.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CuspForms.lean](CuspForms.lean#L77) at line 77
+- $\lbrace A \thinspace B : \mathsf{Submodule} \thinspace \mathbb{C} \thinspace ( \mathsf{Fa} \thinspace K \thinspace n ) \rbrace$
 
-~~~lean
-theorem tLc : TLc := fun H a ε rec hL k _ K _ _ σ n => by
-~~~
+The conclusion is
+
+$$
+\mathsf{pl} \thinspace e \thinspace A \le \mathsf{pl} \thinspace e \thinspace B \leftrightarrow A \le B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pl_le_pl_iff
+    {A B : Submodule ℂ (Fa K n)} :
+    pl e A ≤ pl e B ↔ A ≤ B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FunctionsAnd<br/>Representations"]
+    m1["Transport"]
+    m2["BorelJacquetModules"]
+    m3["Archimedean"]
+    m4["StandardModules"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[CuspForms.FunctionsAndRepresentations](../../../SmallRank/Assembly/CuspForms/FunctionsAndRepresentations.lean) · [ModelComparison.Transport](Transport.lean) · [AutomorphicRepresentations.BorelJacquetModules](../../Statements/AutomorphicRepresentations/BorelJacquetModules.lean) · [ModelComparison.Archimedean](Archimedean.lean) · [RestrictedTensorProducts.StandardModules](../../../../Results/AllFields/RestrictedTensorProducts/StandardModules.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanParameters | 7 | [ModelComparison/Archimedean](Archimedean.lean) → [ArchimedeanParameters/ContinuousCharacters](../../ArchimedeanParameters/ContinuousCharacters.lean) |
 | TensorProducts | 7 | [ModelComparison/FormalSumsMain](FormalSumsMain.lean) → [Assembly/SphericalInducingData](../../../TensorProducts/Assembly/SphericalInducingData.lean) |
 | Parameters | 6 | [ModelComparison/CuspForms](CuspForms.lean) → [Parameters/TemperedInfinitePlace](../Parameters/TemperedInfinitePlace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

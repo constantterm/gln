@@ -16,17 +16,48 @@ One exit from this directory is [ConstantClasses/NoTwistedInvariants](ConstantCl
 
 [ConstantClasses/NoTwistedInvariants](ConstantClasses/NoTwistedInvariants.lean) → [CrossedProducts/Transfer](../../HomologyCharacter/ClosedSurfaceGroups/CrossedProducts/Transfer.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ConstantClasses/NoTwistedInvariants.lean](ConstantClasses/NoTwistedInvariants.lean#L90) at line 90
+## Statement of `op_neg_atEveryPrime`
 
-~~~lean
-theorem tate_bound_and_no_twisted_invariants_atEveryPrime (p : ℕ) [Fact p.Prime] : TateBoundNoTwistedInvariantsAtEveryPrime p := by
-~~~
+In this subtree, [ConstantClasses.PlaneRestrictionAction](ConstantClasses/PlaneRestrictionAction.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PointsAndTransports/EtaBound.lean](PointsAndTransports/EtaBound.lean#L144) at line 144
+- $( b : s . \mathsf{BaseProperties} \thinspace H )$
 
-~~~lean
-theorem etaComponentsExtensionBound_of_derivations_atEveryPrime (hC : InCAtEveryPrime p) (hG : GaussFieldCocycleHypothesesAtEveryPrime p) (hDU : DerivationAgreementNormBound p) : OldEtaComponentsExtensi…
-~~~
+- $( a : M . B )$
+
+The conclusion is
+
+$$
+s . \beta \thinspace ( - a ) = - s . \beta \thinspace a \land s . \gamma \thinspace ( - a ) = - s . \gamma \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem op_neg_atEveryPrime
+    (b : s.BaseProperties H)
+    (a : M.B) :
+    s.β (-a) = -s.β a ∧ s.γ (-a) = -s.γ a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.ClosedSurface<br/>Groups.FreeModules.ConstantClasses.PlaneRestrictionAction"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurface<br/>Groups.FreeModules.ConstantClasses.PlaneRestrictionAction"]
+    m3["OneCuspData"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ConstantClasses.Statement](ConstantClasses/Statement.lean) · [ConstantClasses.PlaneRestrictionAction](ConstantClasses/PlaneRestrictionAction.lean) · [ConstantClasses.PlaneRestrictionAction](../../../../AbsoluteGrothendieckConjecture/ClosedSurfaceGroups/FreeModules/ConstantClasses/PlaneRestrictionAction.lean) · [ConstantClasses.OneCuspData](../ConstantClasses/OneCuspData.lean)
 
 ## Subdirectories
 
@@ -69,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HomologyCharacter | 6 | [ConstantClasses/NoTwistedInvariants](ConstantClasses/NoTwistedInvariants.lean) → [CrossedProducts/Transfer](../../HomologyCharacter/ClosedSurfaceGroups/CrossedProducts/Transfer.lean) |
 | CuspSections | 4 | [FreeModules/Main](Main.lean) → [CuspSections/SectionsAtPoint](../CuspSections/SectionsAtPoint.lean) |
 | ClosedGroupSteps | 3 | [FreeModules/MarkedGroupStatements](MarkedGroupStatements.lean) → [ClosedGroupSteps/EtaGrowth](../ClosedGroupSteps/EtaGrowth.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

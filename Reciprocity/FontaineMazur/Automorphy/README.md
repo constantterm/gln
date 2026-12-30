@@ -16,17 +16,50 @@ One exit from this directory is [Conditional/Main](Conditional/Main.lean), impor
 
 [Conditional/Main](Conditional/Main.lean) → [Conclusions/Automorphy](../Conclusions/Automorphy.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Conditional/Main.lean](Conditional/Main.lean#L195) at line 195
+## Statement of `hasRoots_add_zeros`
 
-~~~lean
-theorem automorphic_of_inductionCriterion [Automorphy.Borrowed] (F : Type) [Field F] [NumberField F]
-~~~
+In this subtree, [GoodPrimes.Factors](GoodPrimes/Factors.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NumberFields/Main.lean](NumberFields/Main.lean#L13) at line 13
+- $\lbrace Y^{\prime} : \mathsf{Multiset} \thinspace \mathbb{C} \rbrace$
 
-~~~lean
-theorem everyPlaceFromTransfers [Borrowed] [Inputs.EllipticCurves] [Correspondence] [Modularity] : EveryPlaceFromTransfers := by
-~~~
+- $( \mathsf{zero} : \forall y \in Y^{\prime} , y = 0 )$
+
+The conclusion is
+
+$$
+\mathsf{HasRoots} \thinspace P \thinspace ( Y + Y^{\prime} ) \leftrightarrow \mathsf{HasRoots} \thinspace P \thinspace Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hasRoots_add_zeros
+    {Y' : Multiset ℂ}
+    (zero : ∀ y ∈ Y', y = 0) :
+    HasRoots P (Y + Y') ↔ HasRoots P Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnramifiedPrime"]
+    m1["Factors"]
+    m2["Unramified"]
+    m3["Descent.Main"]
+    m4["GoodPrimes.Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[FunctionalEquations.UnramifiedPrime](FunctionalEquations/UnramifiedPrime.lean) · [GoodPrimes.Factors](GoodPrimes/Factors.lean) · [GoodPrimes.Unramified](GoodPrimes/Unramified.lean) · [Descent.Main](Descent/Main.lean) · [GoodPrimes.Main](GoodPrimes/Main.lean)
 
 ## Subdirectories
 
@@ -97,5 +130,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Conclusions | 7 | [Conditional/Main](Conditional/Main.lean) → [Conclusions/Automorphy](../Conclusions/Automorphy.lean) |
 | Local | 2 | [Completion/ExplicitFormula](Completion/ExplicitFormula.lean) → [Parameters/ExplicitFormula](../Local/Parameters/ExplicitFormula.lean) |
 | Comparison | 1 | [HodgeTate/Defs](HasseWeil/SerreGammaFactor/HodgeTate/Defs.lean) → [HasseWeil/Weights](../Comparison/HasseWeil/Weights.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

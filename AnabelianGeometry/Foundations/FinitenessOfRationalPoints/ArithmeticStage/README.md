@@ -16,17 +16,51 @@ One exit from this directory is [PrimitiveModuleWeilPairing](PrimitiveModuleWeil
 
 [ArithmeticStage/PrimitiveModuleWeilPairing](PrimitiveModuleWeilPairing.lean) → [WeilPairing/GaloisEquivariance02](../../CurvesGoodReduction/WeilPairing/GaloisEquivariance02.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PrimitiveModuleWeilPairing.lean](PrimitiveModuleWeilPairing.lean#L92) at line 92
+## Statement of `arithShape_of_three`
 
-~~~lean
-theorem arithStage_of_kummerModuleRankGeThree (h84 : InnerModuleRankThreePencil) (h93 : InnerRankGeThreeNonscalar) (h : ArithShape K9B) :
-~~~
+In this directory, [ArithmeticStage.WildPlaceGaloisData](WildPlaceGaloisData.lean#L148) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LimitHypotheses.lean](LimitHypotheses.lean#L139) at line 139
+- $( h : \mathsf{ArithShape3} )$
 
-~~~lean
-theorem unrStage_specStage_finitelyManyPoints (k : Type) [Field k] (S : Finset ℕ) (F : Type) [Group F] [TopologicalSpace F]
-~~~
+Here $\mathbf{N1}$ denotes `InnerModuleDataWeakOdd`.
+
+The conclusion is
+
+$$
+\mathsf{ArithShape} \thinspace \mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem arithShape_of_three
+    (h : ArithShape3) :
+    ArithShape InnerModuleDataWeakOdd
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ReductionPart02"]
+    m1["WildPlaceGaloisData"]
+    m2["CyclotomicFrobenius"]
+    m3["MatrixLogarithm"]
+    m4["WildPlace<br/>PrimitiveSubspaces"]
+    m5["LinesAssembly"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ArithmeticStage.ReductionPart02](ReductionPart02.lean) · [ArithmeticStage.WildPlaceGaloisData](WildPlaceGaloisData.lean) · [GaloisModule.CyclotomicFrobenius](../GaloisModule/CyclotomicFrobenius.lean) · [GaloisModule.MatrixLogarithm](../GaloisModule/MatrixLogarithm.lean) · [ArithmeticStage.WildPlacePrimitiveSubspaces](WildPlacePrimitiveSubspaces.lean) · [WildGroup.LinesAssembly](../../WildCovers/WildGroup/LinesAssembly.lean)
 
 ## Files here
 
@@ -68,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisModule | 4 | [ArithmeticStage/WildPlacePrimitiveSubspaces](WildPlacePrimitiveSubspaces.lean) → [GaloisModule/PrimitivePartAssembly](../GaloisModule/PrimitivePartAssembly.lean) |
 | FunctionFields | 3 | [ArithmeticStage/CoverAndWildPlace](CoverAndWildPlace.lean) → [QuotientCurve/Statement](../../FunctionFields/QuotientCurve/Statement.lean) |
 | DivisorClasses | 2 | [ArithmeticStage/CoverAndWildPlace](CoverAndWildPlace.lean) → [DivisorClasses/AutomorphismAction](../DivisorClasses/AutomorphismAction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

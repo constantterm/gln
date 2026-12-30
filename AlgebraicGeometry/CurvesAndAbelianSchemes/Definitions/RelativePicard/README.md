@@ -16,17 +16,48 @@ One exit from this directory is [Functor](Functor.lean), imported by [AbelianVar
 
 [RelativePicard/Functor](Functor.lean) → [LineBundles/JacobianExistenceOfFiniteBySections](../../Theorems/AbelianVarieties/LineBundles/JacobianExistenceOfFiniteBySections.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Functor.lean](Functor.lean#L131) at line 131
+## Statement of `restrict_algEquivZeroCut`
 
-~~~lean
-theorem pullbackAlong_congr {T T' : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)}
-~~~
+In this directory, [RelativePicard.SubfunctorBaseChange](SubfunctorBaseChange.lean#L217) gives the following theorem. Section variables and instances remain in scope.
 
-From [AlgebraicallyTrivial.lean](AlgebraicallyTrivial.lean#L94) at line 94
+Here $\mathbf{N1}$ denotes `algEquivZeroCut`, $\mathbf{N2}$ denotes `sectionBaseChange`.
 
-~~~lean
-theorem FibrewiseAlgEquivZero.pullback {T T' : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)}
-~~~
+The conclusion is
+
+$$
+\mathsf{restrict} \thinspace c \thinspace \varepsilon \thinspace R^{\prime} \thinspace ( \mathbf{N1} \thinspace c \thinspace \varepsilon ) = \mathbf{N1} \thinspace ( \mathsf{baseChange} \thinspace R \thinspace c \thinspace R^{\prime} ) \thinspace ( \mathbf{N2} \thinspace R^{\prime} \thinspace \varepsilon )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem restrict_algEquivZeroCut :
+    restrict c ε R' (algEquivZeroCut c ε) = algEquivZeroCut (baseChange R c R') (sectionBaseChange R' ε)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Functor"]
+    m1["SubfunctorBaseChange"]
+    m2["AlgebraicallyTrivial"]
+    m3["Subfunctor<br/>Representability"]
+    m4["BaseChangePullbackSquare"]
+    m5["CounitNonzeroOnFibres"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RelativePicard.Functor](Functor.lean) · [RelativePicard.SubfunctorBaseChange](SubfunctorBaseChange.lean) · [RelativePicard.AlgebraicallyTrivial](AlgebraicallyTrivial.lean) · [RelativePicard.SubfunctorRepresentability](SubfunctorRepresentability.lean) · [RelativePicard.BaseChangePullbackSquare](../../Theorems/Curves/RelativePicard/BaseChangePullbackSquare.lean) · [RelativePicard.CounitNonzeroOnFibres](../../Theorems/Curves/RelativePicard/CounitNonzeroOnFibres.lean)
 
 ## Files here
 
@@ -71,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Proofs | 2 | [RelativePicard/Functor](Functor.lean) → [Schemes/TwoAffineCoverBaseChange](../../Proofs/Schemes/TwoAffineCoverBaseChange.lean) |
 | SheavesOfModules | 2 | [RelativePicard/Functor](Functor.lean) → [SheavesOfModules/SectionZeroScheme](../SheavesOfModules/SectionZeroScheme.lean) |
 | AbelianSchemes | 1 | [RelativePicard/Functor](Functor.lean) → [AbelianSchemes/PolarisedAbelianScheme](../AbelianSchemes/PolarisedAbelianScheme.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

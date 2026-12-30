@@ -16,17 +16,58 @@ One exit from this directory is [Semisimplification](Semisimplification.lean), i
 
 [TraceDivisibility/Semisimplification](Semisimplification.lean) → [DrinfeldLemma/SimpleSubrepresentation](../../FundamentalGroups/DrinfeldLemma/SimpleSubrepresentation.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Semisimplification.lean](Semisimplification.lean#L137) at line 137
+## Statement of `sep`
 
-~~~lean
-theorem ss [IsAlgClosed K] (S : Subalgebra K (G → K)) (ρ : MatrixRepresentation₂ K G) (h : ρ.HasCoefficientsInSubalgebra S) :
-~~~
+In this directory, [TraceDivisibility.Part02](Part02.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StatementKey.lean](StatementKey.lean#L9) at line 9
+$$
+\lbrace \sigma \thinspace \tau : \mathbf{N1}_{2} \thinspace K \thinspace G \rbrace
+$$
 
-~~~lean
-theorem key_holds : Key :=
-~~~
+- $( h \sigma : \sigma . \mathsf{Irr} )$
+
+- $( h \tau : \tau . \mathsf{Irr} )$
+
+- $( h : \sigma . \mathsf{tr} \ne \tau . \mathsf{tr} )$
+
+Here $\mathbf{N1}$ denotes `MatrixRepresentation`.
+
+The conclusion is
+
+$$
+\exists x , \mathsf{pi} \thinspace \sigma \thinspace x = 0 \land \mathsf{pi} \thinspace \tau \thinspace x = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sep
+    {σ τ : MatrixRepresentation₂ K G}
+    (hσ : σ.Irr)
+    (hτ : τ.Irr)
+    (h : σ.tr ≠ τ.tr) :
+    ∃ x, pi σ x = 0 ∧ pi τ x = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Twists"]
+    m1["Part02"]
+    m2["DegreeCharacters"]
+    m3["StatementKey"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[TraceDivisibility.Twists](Twists.lean) · [TraceDivisibility.Part02](Part02.lean) · [FunctionFieldLanglands.DegreeCharacters](../../Statements/FunctionFieldLanglands/DegreeCharacters.lean) · [TraceDivisibility.StatementKey](StatementKey.lean)
 
 ## Files here
 
@@ -73,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [TraceDivisibility/StatementKey](StatementKey.lean) → [UnramifiedCorrespondence/Conjunctions](../../Assembly/UnramifiedCorrespondence/Conjunctions.lean) |
 | CliffordTheory | 1 | [TraceDivisibility/Semisimplification](Semisimplification.lean) → [CliffordTheory/IrreducibleSubrepresentation](../CliffordTheory/IrreducibleSubrepresentation.lean) |
 | EtaleCohomology | 1 | [TraceDivisibility/Semisimplification](Semisimplification.lean) → [WeightGap/SchurLemma](../../EtaleCohomology/WeightGap/SchurLemma.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

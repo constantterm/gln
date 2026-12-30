@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [SteinbergRankThr
 
 [Balls/Main](Main.lean) → [Frames/ApproximateRationality](../../ApproximateRationality.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L22) at line 22
+## Statement of `IsRealPart.hasBalls`
 
-~~~lean
-theorem hasBalls : HasBalls 𝔾 := by
-~~~
+In this directory, [Balls.RealRepresentation](RealRepresentation.lean#L84) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RealRepresentation.lean](RealRepresentation.lean#L84) at line 84
+- $( h : \mathsf{IsRealPart} \thinspace \rho )$
 
-~~~lean
-theorem IsRealPart.hasBalls (h : IsRealPart ρ) (c : Continuous ρ) : HasBalls G := by
-~~~
+- $( c : \mathsf{Continuous} \thinspace \rho )$
+
+The conclusion is
+
+$$
+\mathsf{HasBalls} \thinspace G
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsRealPart.hasBalls
+    (h : IsRealPart ρ)
+    (c : Continuous ρ) :
+    HasBalls G
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["RealRepresentation"]
+    m2["Main"]
+    m3["SmoothMeasure"]
+    m4["NearlyConstant<br/>Coordinates"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Balls.Defs](Defs.lean) · [Balls.RealRepresentation](RealRepresentation.lean) · [Balls.Main](Main.lean) · [Smoothing.SmoothMeasure](../../PolynomialGrowth/Smoothing/SmoothMeasure.lean) · [RationalFrames.NearlyConstantCoordinates](../../../../SteinbergForms/Model/RationalFrames/NearlyConstantCoordinates.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PolynomialGrowth | 2 | [Balls/Main](Main.lean) → [PolynomialGrowth/Main](../../PolynomialGrowth/Main.lean) |
 | ApproximateRationality.lean | 1 | [Balls/Main](Main.lean) → [Frames/ApproximateRationality](../../ApproximateRationality.lean) |
 | Powers.lean | 1 | [Balls/Defs](Defs.lean) → [TightSystems/Powers](../Powers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

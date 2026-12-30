@@ -16,17 +16,50 @@ One exit from this directory is [Conclusion](Conclusion.lean), imported by [Abso
 
 [PadicFourierExpansion/Conclusion](Conclusion.lean) → [SecondMomentCircles/LevelSeparationConsequences](../LevelSeparationConsequences.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FourierExpansion.lean](FourierExpansion.lean#L182) at line 182
+## Statement of `invPrimePow_anti`
 
-~~~lean
-theorem fourierBoundCellRestriction_holds : FourierBoundCellRestriction p := by
-~~~
+In this directory, [PadicFourierExpansion.LevelsAndCells](LevelsAndCells.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AdditiveCharacter.lean](AdditiveCharacter.lean#L177) at line 177
+- $\lbrace m \thinspace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem addCharIntegerKernelFacts_holds : AddCharIntegerKernelFacts p := by
-~~~
+- $( h : n \le m )$
+
+The conclusion is
+
+$$
+\mathsf{InvPrimePow}_{2} \thinspace p \thinspace m \le \mathsf{InvPrimePow}_{2} \thinspace p \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem invPrimePow_anti
+    {m n : ℕ}
+    (h : n ≤ m) :
+    InvPrimePow₂ p m ≤ InvPrimePow₂ p n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LatticeDistributions"]
+    m1["LevelsAndCells"]
+    m2["FourierExpansion"]
+    m3["Unconditional"]
+    m4["Basic"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Statements.LatticeDistributions](../Statements/LatticeDistributions.lean) · [PadicFourierExpansion.LevelsAndCells](LevelsAndCells.lean) · [PadicFourierExpansion.FourierExpansion](FourierExpansion.lean) · [BoxBound.Unconditional](../BoxBound/Unconditional.lean) · [LatticeSliceGrowth.Basic](../../ProcyclicMoments/LatticeSliceGrowth/Basic.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BoxBound | 2 | [PadicFourierExpansion/AdditiveCharacter](AdditiveCharacter.lean) → [BoxBound/Unconditional](../BoxBound/Unconditional.lean) |
 | LatticeCellBound | 1 | [PadicFourierExpansion/FourierExpansion](FourierExpansion.lean) → [LatticeCellBound/FourierBound](../LatticeCellBound/FourierBound.lean) |
 | LevelSeparationConsequences.lean | 1 | [PadicFourierExpansion/Conclusion](Conclusion.lean) → [SecondMomentCircles/LevelSeparationConsequences](../LevelSeparationConsequences.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

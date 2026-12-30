@@ -16,17 +16,55 @@ One exit from this directory is [ExistenceTheorems](ExistenceTheorems.lean), imp
 
 [ClosedGroupsModuloCusps/ExistenceTheorems](ExistenceTheorems.lean) → [CompleteCurves/LocalTheoremFromWeights](../HomologyCharacter/ClosedSurfaceGroups/CompleteCurves/LocalTheoremFromWeights.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ExistenceTheorems.lean](ExistenceTheorems.lean#L10) at line 10
+## Statement of `exists_mem_preimage_subgroup_proj_eq_atEveryPrime`
 
-~~~lean
-theorem closedModCusps_one_atEveryPrime : L0.OneCaseStatementAtEveryPrime p := oneCuspOpenSubgroup_of_oneCuspSectionProperties_atEveryPrime p (AbsoluteGrothendieck.DepthThreeToAllJets.oneCuspSectionProp…
-~~~
+In this subtree, [SenOperator.OpenSubgroupPreimage](SenOperator/OpenSubgroupPreimage.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PlaneTheorems.lean](PlaneTheorems.lean#L26) at line 26
+- $( \mathsf{hW} : \forall y , y \in W \leftrightarrow X . \mathsf{pr} \thinspace y \in V )$
 
-~~~lean
-theorem moduloCusps_planeSplitting_holds_atEveryPrime : Up.ConstantClassPlane.PlaneSplittingModCuspVectorAtEveryPrime p := PlaneSplitting.planeSplittingImplication_holds_atEveryPrime p (data_statement_h…
-~~~
+- $\lbrace v : X . F \rbrace$
+
+- $( \mathsf{hv} : v \in V )$
+
+The conclusion is
+
+$$
+\exists y \in W , X . \mathsf{pr} \thinspace y = v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_preimage_subgroup_proj_eq_atEveryPrime
+    (hW : ∀ y, y ∈ W ↔ X.pr y ∈ V)
+    {v : X.F}
+    (hv : v ∈ V) :
+    ∃ y ∈ W, X.pr y = v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClosedGroups"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Closed<br/>GroupsModuloCusps.SenOperator.OpenSubgroupPreimage"]
+    m2["Classes"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.Closed<br/>GroupsModuloCusps.SenOperator.OpenSubgroupPreimage"]
+    m4["FullModule"]
+    m5["OpenSubgroupForms"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SurfaceGroupClasses.ClosedGroups](SurfaceGroupClasses/ClosedGroups.lean) · [SenOperator.OpenSubgroupPreimage](SenOperator/OpenSubgroupPreimage.lean) · [ClosedSurfaceGroups.Classes](../ClosedSurfaceGroups/Classes.lean) · [SenOperator.OpenSubgroupPreimage](../../../AbsoluteGrothendieckConjecture/ClosedGroupsModuloCusps/SenOperator/OpenSubgroupPreimage.lean) · [SenOperator.FullModule](SenOperator/FullModule.lean) · [SenOperator.OpenSubgroupForms](SenOperator/OpenSubgroupForms.lean)
 
 ## Subdirectories
 
@@ -82,5 +120,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HomologyCharacter | 9 | [ClosedGroupsModuloCusps/ExistenceTheorems](ExistenceTheorems.lean) → [CompleteCurves/LocalTheoremFromWeights](../HomologyCharacter/ClosedSurfaceGroups/CompleteCurves/LocalTheoremFromWeights.lean) |
 | AllJets | 2 | [SenOperator/SenMatrix](SenOperator/SenMatrix.lean) → [JetCoordinates/Main](../AllJets/JetCoordinates/Main.lean) |
 | LocalTheoremFromWeights.lean | 2 | [ClosedGroupsModuloCusps/ExistenceTheorems](ExistenceTheorems.lean) → [AbsoluteGrothendieckConjecture/LocalTheoremFromWeights](../LocalTheoremFromWeights.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [DirectSums](DirectSums.lean), imported by [Limi
 
 [Mixture/DirectSums](DirectSums.lean) → [BellInequality/Mixture](../Mixture.lean) → … 12 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [DirectSums.lean](DirectSums.lean#L56) at line 56
+## Statement of `exists_rows`
 
-~~~lean
-theorem realDim_mix (n : ∀ a x, θ a x ≠ 0) (h : dim (⊤ : Submodule R H) = 1) : realDim (mix R H θ E) = ∑ a, (finrank ℂ (E a) : ℝ) := by
-~~~
+In this directory, [Mixture.TensorProduct](TensorProduct.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GridLineBundle.lean](GridLineBundle.lean#L33) at line 33
+- $( h : \mathsf{Bijective} \thinspace ( \mathsf{uncurry} \thinspace j ) )$
 
-~~~lean
-theorem det_le_planar (ap : Apart τ y) (s : M false true = M true false) (p : 0 < M true true) (l : ∀ i, M i i < Fintype.card α) (i k) :
-~~~
+- $( v : \alpha \to \beta \to \mathbb{C} )$
+
+The conclusion is
+
+$$
+\exists w : Z \to \mathbb{C} , \forall a \thinspace b , w \thinspace ( j \thinspace a \thinspace b ) = v \thinspace a \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_rows
+    (h : Bijective (uncurry j))
+    (v : α → β → ℂ) :
+    ∃ w : Z → ℂ, ∀ a b, w (j a b) = v a b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TensorProduct"]
+    m1["GridLineBundle"]
+    m2["Mixture"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[Mixture.TensorProduct](TensorProduct.lean) · [Mixture.GridLineBundle](GridLineBundle.lean) · [BellInequality.Mixture](../Mixture.lean)
 
 ## Files here
 
@@ -54,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Mixture.lean | 2 | [Mixture/DirectSums](DirectSums.lean) → [BellInequality/Mixture](../Mixture.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

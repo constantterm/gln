@@ -16,17 +16,58 @@ One exit from this directory is [SmoothProjectiveBaseChange](SmoothProjectiveBas
 
 [ShimuraTower/SmoothProjectiveBaseChange](SmoothProjectiveBaseChange.lean) → [Projectors/SpreadingFiniteness](../../../../Results/Clauses/Motives/Projectors/SpreadingFiniteness.lean) → [Projectors/Main](../../../../Results/Clauses/Motives/Projectors/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SmoothProjectiveBaseChange.lean](SmoothProjectiveBaseChange.lean#L1587) at line 1587
+## Statement of `exists_eq_ofLevel₂`
 
-~~~lean
-theorem stA : StA := by
-~~~
+In this directory, [ShimuraTower.SmoothProjectiveBaseChange](SmoothProjectiveBaseChange.lean#L383) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProEtaleField.lean](ProEtaleField.lean#L55) at line 55
+$$
+( K_{0} : \mathsf{SmallLevel}_{2} \thinspace T )
+$$
 
-~~~lean
-theorem proEtFieldSt : ProEtFieldSt := by
-~~~
+$$
+( x : \mathbf{N1}_{2} \thinspace T \thinspace W \thinspace i )
+$$
+
+Here $\mathbf{N1}$ denotes `TowerCohomology`.
+
+The conclusion is
+
+$$
+\exists K \thinspace v , x = \mathsf{ofK} \thinspace T \thinspace W \thinspace i \thinspace K \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eq_ofLevel₂
+    (K₀ : SmallLevel₂ T)
+    (x : TowerCohomology₂ T W i) :
+    ∃ K v, x = ofK T W i K v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClosedSubscheme<br/>BaseChange"]
+    m1["SmoothProjective<br/>BaseChange"]
+    m2["TowerCohomology"]
+    m3["SpreadingFiniteness"]
+    m4["EquivariantImage"]
+    m5["SpreadingCorrespondence"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[ProjectiveSpace.ClosedSubschemeBaseChange](../../../../AlgebraicGeometry/CurvesAndAbelianSchemes/Theorems/Schemes/ProjectiveSpace/ClosedSubschemeBaseChange.lean) · [ShimuraTower.SmoothProjectiveBaseChange](SmoothProjectiveBaseChange.lean) · [UnitaryShimura.TowerCohomology](../../Statements/UnitaryShimura/TowerCohomology.lean) · [Projectors.SpreadingFiniteness](../../../../Results/Clauses/Motives/Projectors/SpreadingFiniteness.lean) · [Projectors.EquivariantImage](../../../../Results/Clauses/Motives/Projectors/EquivariantImage.lean) · [Projectors.SpreadingCorrespondence](../../../../Results/Clauses/Motives/Projectors/SpreadingCorrespondence.lean)
 
 ## Files here
 
@@ -63,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Lefschetz | 5 | [ShimuraTower/FibreTranscendenceDegree](FibreTranscendenceDegree.lean) → [Lefschetz/TraceFormula](../Lefschetz/TraceFormula.lean) |
 | Duality | 2 | [ShimuraTower/ProEtaleField](ProEtaleField.lean) → [Duality/AffineSpaceOverLine](../Duality/AffineSpaceOverLine.lean) |
 | DworkFamily | 2 | [ShimuraTower/SmoothProjectiveBaseChange](SmoothProjectiveBaseChange.lean) → [DworkFamily/JacobiCount](../DworkFamily/JacobiCount.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,57 @@ One exit from this directory is [AlgebraMain](AlgebraMain.lean), imported by [Li
 
 [CoefficientExtension/AlgebraMain](AlgebraMain.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AlgebraMain.lean](AlgebraMain.lean#L52) at line 52
+## Statement of `p_mem`
 
-~~~lean
-theorem ArtinGalois.Fam.UnramifiedIwasawaPoints.tensorIntegrallyClosed_holds : ArtinGalois.Fam.UnramifiedIwasawaPoints.TensorIntegrallyClosedForall := by
-~~~
+In this directory, [CoefficientExtension.IwasawaLimit](IwasawaLimit.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClassicalDensity.lean](ClassicalDensity.lean#L18) at line 18
+- $\lbrace A : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem ArtinGalois.Fam.UnramifiedIwasawaPoints.pDenseW_holds : ArtinGalois.Fam.UnramifiedIwasawaPoints.PDenseW := by
-~~~
+- $[ \mathsf{CommRing} \thinspace A ]$
+
+- $[ \mathsf{IsLocalRing} \thinspace A ]$
+
+- $\lbrace x : A \rbrace$
+
+- $( h : \neg \mathsf{IsUnit} \thinspace x )$
+
+The conclusion is
+
+$$
+x \in \mathsf{IsLocalRing} . \mathsf{maximalIdeal} \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem p_mem
+    {A : Type}
+    [CommRing A]
+    [IsLocalRing A]
+    {x : A}
+    (h : ¬ IsUnit x) :
+    x ∈ IsLocalRing.maximalIdeal A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteOrderCharacters"]
+    m1["IwasawaLimit"]
+    m2["IwasawaMain"]
+    m3["Families"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[CoefficientExtension.FiniteOrderCharacters](FiniteOrderCharacters.lean) · [CoefficientExtension.IwasawaLimit](IwasawaLimit.lean) · [CoefficientExtension.IwasawaMain](IwasawaMain.lean) · [Assembly.Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean)
 
 ## Files here
 
@@ -70,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 3 | [CoefficientExtension/AlgebraMain](AlgebraMain.lean) → [HidaFamilies/SecondConclusion](../../Assembly/HidaFamilies/SecondConclusion.lean) |
 | ExtendedLimit | 1 | [CoefficientExtension/Statements](Statements.lean) → [ExtendedLimit/Lemmas](../ExtendedLimit/Lemmas.lean) |
 | Statements | 1 | [CoefficientExtension/Statements](Statements.lean) → [FamilyAssembly/SecondHypotheses](../../Statements/FamilyAssembly/SecondHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

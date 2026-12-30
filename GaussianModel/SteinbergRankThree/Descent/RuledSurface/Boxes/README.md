@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Descent/RuledSur
 
 [Boxes/Main](Main.lean) → [RuledSurface/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L17) at line 17
+## Statement of `finePads_le`
 
-~~~lean
-theorem Base.Packings.nonempty_ruling {G : HaarGroup} {B : Base G} (R : B.Packings) : Nonempty B.Ruling := by
-~~~
+In this directory, [Boxes.FineLineBundles](FineLineBundles.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FineLineBundles.lean](FineLineBundles.lean#L154) at line 154
+- $( \mathsf{t0} : 0 \lt t )$
 
-~~~lean
-theorem exists_absorb (ξ : B.SurfaceClass) (l : 0 ≤ Λ) (e : 0 < ε) : ∃ δ > 0, ∀ᶠ Z in B.near ξ, ∀ᶠ m in atTop, ∀ t > 0, ∀ Y, B.V.Width Y (δ * t) →
-~~~
+- $( \mathsf{m0} : 0 \lt m )$
+
+The conclusion is
+
+$$
+\Phi . \mathsf{finePads} \thinspace t \thinspace m \thinspace \eta \le B . V . \mathsf{pads} \thinspace ( \eta \cdot t )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem finePads_le
+    (t0 : 0 < t)
+    (m0 : 0 < m) :
+    Φ.finePads t m η ≤ B.V.pads (η * t)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Absorption"]
+    m1["FineLineBundles"]
+    m2["Flow"]
+    m3["Evenness"]
+    m4["Rescaling"]
+    m5["LargeScale"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Boxes.Absorption](Absorption.lean) · [Boxes.FineLineBundles](FineLineBundles.lean) · [RuledSurface.Flow](../Flow.lean) · [Boxes.Evenness](Evenness.lean) · [Ideal.Rescaling](../../Tower/Boxes/Ideal/Rescaling.lean) · [SubsheafSections.LargeScale](../Heights/SubsheafSections/LargeScale.lean)
 
 ## Files here
 
@@ -62,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Heights | 2 | [Boxes/FineLineBundles](FineLineBundles.lean) → [SubsheafSections/LargeScale](../Heights/SubsheafSections/LargeScale.lean) |
 | Main.lean | 1 | [Boxes/Main](Main.lean) → [RuledSurface/Main](../Main.lean) |
 | Tower | 1 | [Boxes/FineLineBundles](FineLineBundles.lean) → [Ideal/Rescaling](../../Tower/Boxes/Ideal/Rescaling.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

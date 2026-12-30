@@ -16,17 +16,49 @@ One exit from this directory is [Loci](Loci.lean), imported by [SolubleLayers/Ze
 
 [HidaFamilies/Loci](Loci.lean) → [ZetaCocycles/AuxiliaryFamilyStatement](../../../SolubleLayers/ZetaCocycles/AuxiliaryFamilyStatement.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Loci.lean](Loci.lean#L13) at line 13
+## Statement of `pres_inv`
 
-~~~lean
-structure Loci (D : Datum B) (c : Coef B) where
-~~~
+In a related module on the import path, [Polarisation.GaloisActionOnPlaces](../../Families/Polarisation/GaloisActionOnPlaces.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EisensteinLocus.lean](EisensteinLocus.lean#L15) at line 15
+- $( \mathsf{hg} : \forall x \in L , g \thinspace x \in L )$
 
-~~~lean
-def IsEisensteinPolynomial (n : ℕ) (Q : MvPolynomial ℕ ℤ) : Prop := ∀ (R : Type) [CommRing R] (α : Fin n → R),
-~~~
+The conclusion is
+
+$$
+\forall x \in L , g^{-1} \thinspace x \in L
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pres_inv
+    (hg : ∀ x ∈ L, g x ∈ L) :
+    ∀ x ∈ L, g⁻¹ x ∈ L
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Loci"]
+    m1["GaloisActionOnPlaces"]
+    m2["DatumProperties"]
+    m3["AuxiliaryFamilyStatement"]
+    m4["Basic"]
+    m5["SimplePoints"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[HidaFamilies.Loci](Loci.lean) · [Polarisation.GaloisActionOnPlaces](../../Families/Polarisation/GaloisActionOnPlaces.lean) · [Statements.DatumProperties](../../Families/Statements/DatumProperties.lean) · [ZetaCocycles.AuxiliaryFamilyStatement](../../../SolubleLayers/ZetaCocycles/AuxiliaryFamilyStatement.lean) · [AutomorphicHypotheses.Basic](../AutomorphicHypotheses/Basic.lean) · [Families.SimplePoints](../Families/SimplePoints.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 2 | [HidaFamilies/Loci](Loci.lean) → [AlgebraicCentralCharacter/PadicAvatar](../../AutomorphicForms/AlgebraicCentralCharacter/PadicAvatar.lean) |
 | Assembly | 1 | [HidaFamilies/AdmissibleLoci](AdmissibleLoci.lean) → [HidaFamilies/AutomorphicHypotheses02](../../Assembly/HidaFamilies/AutomorphicHypotheses02.lean) |
 | AutomorphicHypotheses | 1 | [HidaFamilies/Loci](Loci.lean) → [AutomorphicHypotheses/Basic](../AutomorphicHypotheses/Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

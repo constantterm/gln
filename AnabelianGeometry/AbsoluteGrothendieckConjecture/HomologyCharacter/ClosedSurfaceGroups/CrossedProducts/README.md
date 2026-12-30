@@ -16,17 +16,51 @@ One exit from this directory is [Existence](Existence.lean), imported by [Homolo
 
 [CrossedProducts/Existence](Existence.lean) → [InertiaLocalTheorem/SectionOverOpenSubgroup](../../InertiaLocalTheorem/SectionOverOpenSubgroup.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L42) at line 42
+## Statement of `inl_inj`
 
-~~~lean
-theorem lc_cross (π : E →* Γ) (hΓ : IsOpen (Γ : Set (padicAbsGaloisGroup p))) (hπ : Continuous π)
-~~~
+In this directory, [CrossedProducts.Basic](Basic.lean#L118) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L57) at line 57
+- $\lbrace v \thinspace w : X . F \rbrace$
 
-~~~lean
-theorem surfaceGroupCrossedProduct_Trf : Trf_Cut p := Tf.towers_points_transfer_semidirect
-~~~
+Here $\mathbf{N1}$ denotes `GaloisCrossedProduct`.
+
+The conclusion is
+
+$$
+( \mathsf{inl} \thinspace v : \mathbf{N1} \thinspace A ) = \mathsf{inl} \thinspace w \leftrightarrow v = w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inl_inj
+    {v w : X.F} :
+    (inl v : GaloisCrossedProduct A) = inl w ↔ v = w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisAction"]
+    m1["Basic"]
+    m2["CrossedProducts"]
+    m3["Main"]
+    m4["SetSection"]
+    m5["Conjugation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[SplitTowers.GaloisAction](../SplitTowers/GaloisAction.lean) · [CrossedProducts.Basic](Basic.lean) · [NonsplitCompleteCurves.CrossedProducts](../../../NonsplitCompleteCurves/CrossedProducts.lean) · [CrossedProducts.Main](Main.lean) · [CrossedProducts.SetSection](SetSection.lean) · [CrossedTowers.Conjugation](../CrossedTowers/Conjugation.lean)
 
 ## Files here
 
@@ -69,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TowerPoints | 12 | [CrossedProducts/Basic](Basic.lean) → [TowerPoints/Assembly](../TowerPoints/Assembly.lean) |
 | NonsplitClasses | 11 | [CrossedProducts/Basic](Basic.lean) → [NonsplitClasses/AlgebraicPointsKey](../NonsplitClasses/AlgebraicPointsKey.lean) |
 | ChainStabilisers | 7 | [CrossedProducts/Basic](Basic.lean) → [ChainStabilisers/Freeness](../ChainStabilisers/Freeness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

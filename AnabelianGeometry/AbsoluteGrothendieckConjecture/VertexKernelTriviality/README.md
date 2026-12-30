@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [VertexKernelTriviality/Main](Main.lean) → [NodalTheorem/Theorems](../NodalTheorem/Theorems.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L20) at line 20
+## Statement of `mem_procyclic_conj_iff₂`
 
-~~~lean
-theorem vertexKernelsTrivial_of_levelComparison (h1 : LevelTreeComparison.LevelTrees p) (h2 : LevelTreeComparison.OneCaseStatement p) (h3 : LevelTreeComparison.LevelKernelGroupsProperty p) (h4 : LevelTr…
-~~~
+In this directory, [VertexKernelTriviality.LevelGraphProperties](LevelGraphProperties.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main02.lean](Main02.lean#L12) at line 12
+- $( h \thinspace z \thinspace y : F )$
 
-~~~lean
-theorem closedGroup_withNodes_graphSystem_holds : ClosedGroupLevels.AuxiliaryLevelStatement p := closedNodal_of_openSubgroupFormulation p (openSubgroupFormulation_holds p)
-~~~
+The conclusion is
+
+$$
+y \in \mathsf{Cyc} \thinspace ( h \cdot z \cdot h^{-1} ) \leftrightarrow h^{-1} \cdot y \cdot h \in \mathsf{Cyc} \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_procyclic_conj_iff₂
+    (h z y : F) :
+    y ∈ Cyc (h * z * h⁻¹) ↔ h⁻¹ * y * h ∈ Cyc z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LevelGraphLemmas"]
+    m1["LevelGraphProperties"]
+    m2["Main"]
+    m3["FixedVertices"]
+    m4["SubgroupGraphs"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[VertexKernelTriviality.LevelGraphLemmas](LevelGraphLemmas.lean) · [VertexKernelTriviality.LevelGraphProperties](LevelGraphProperties.lean) · [VertexKernelTriviality.Main](Main.lean) · [Chains.FixedVertices](Chains/FixedVertices.lean) · [VertexKernelTriviality.SubgroupGraphs](SubgroupGraphs.lean)
 
 ## Subdirectories
 
@@ -93,5 +123,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedProfiniteNodal | 1 | [VertexKernelTriviality/Main02](Main02.lean) → [ClosedProfiniteNodal/Main](../ClosedProfiniteNodal/Main.lean) |
 | InvariantCentralSubgroup | 1 | [VertexKernelTriviality/IntermediateStatements](IntermediateStatements.lean) → [InvariantCentralSubgroup/FiniteLevelStatement](../InvariantCentralSubgroup/FiniteLevelStatement.lean) |
 | NodalTheorem | 1 | [VertexKernelTriviality/Main](Main.lean) → [NodalTheorem/Theorems](../NodalTheorem/Theorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

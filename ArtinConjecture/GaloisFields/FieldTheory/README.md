@@ -16,17 +16,50 @@ One exit from this directory is [Embeddings/Conjugacy](Embeddings/Conjugacy.lean
 
 [Embeddings/Conjugacy](Embeddings/Conjugacy.lean) → [LayerMultiplicity/Main](../AutomorphicForms/LayerMultiplicity/Main.lean) → … 12 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Embeddings/Conjugacy.lean](Embeddings/Conjugacy.lean#L4) at line 4
+## Statement of `mem_img`
 
-~~~lean
-theorem ArtinGalois.CharacterRestrictionTraces.embConj_holds : ArtinGalois.CharacterRestrictionTraces.EmbConj := by
-~~~
+In this subtree, [CyclicTowers.TotallyComplexChain](CyclicTowers/TotallyComplexChain.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AbelianTower/Main.lean](AbelianTower/Main.lean#L6) at line 6
+- $\lbrace G : \mathbf{N1} \thinspace A \thinspace B \rbrace$
 
-~~~lean
-theorem ArtinGalois.GaloisTowerLayers.chainAb_holds : ArtinGalois.GaloisTowerLayers.ChainAb := by
-~~~
+- $\lbrace x : K^{\prime} \rbrace$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`.
+
+The conclusion is
+
+$$
+x \in \mathsf{img} \thinspace \mathsf{hKK} \thinspace \mathsf{hAB} \thinspace \mathsf{hKA} \thinspace G \leftrightarrow \exists y \in G , ( ( y : B ) : \mathsf{Qb} ) = ( x : \mathsf{Qb} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_img
+    {G : IntermediateField A B}
+    {x : K'} :
+    x ∈ img hKK hAB hKA G ↔ ∃ y ∈ G, ((y : B) : Qb) = (x : Qb)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PrimeDegreeSteps"]
+    m1["TotallyComplexChain"]
+    m2["ChainBaseChange"]
+    m3["BaseChangeForm"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[CyclicTowers.PrimeDegreeSteps](CyclicTowers/PrimeDegreeSteps.lean) · [CyclicTowers.TotallyComplexChain](CyclicTowers/TotallyComplexChain.lean) · [CyclicBaseChange.ChainBaseChange](../AutomorphicForms/CyclicBaseChange/ChainBaseChange.lean) · [CyclicBaseChange.BaseChangeForm](../AutomorphicForms/CyclicBaseChange/BaseChangeForm.lean)
 
 ## Subdirectories
 
@@ -59,5 +92,3 @@ theorem ArtinGalois.GaloisTowerLayers.chainAb_holds : ArtinGalois.GaloisTowerLay
 | LFunctions | 2 | [AbelianTower/Main](AbelianTower/Main.lean) → [VerticalStripBounds/RamifiedPlacesSupport](../LFunctions/VerticalStripBounds/RamifiedPlacesSupport.lean) |
 | GaloisRepresentations | 1 | [GaloisLayers/IntermediateChains](GaloisLayers/IntermediateChains.lean) → [LayerMultiplicities/RestrictedCharacters](../GaloisRepresentations/LayerMultiplicities/RestrictedCharacters.lean) |
 | SolubleLayers | 1 | [LimitFields/ConstantSequence](LimitFields/ConstantSequence.lean) → [Assembly/Tower](../../SolubleLayers/LinearMethod/Assembly/Tower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

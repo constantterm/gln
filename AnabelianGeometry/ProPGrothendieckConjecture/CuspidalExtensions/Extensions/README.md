@@ -16,17 +16,47 @@ One exit from this directory is [Part01](Part01.lean), imported by [CuspidalExte
 
 [Extensions/Part01](Part01.lean) → [Assembly/FiniteOrderExponent](../Assembly/FiniteOrderExponent.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L100) at line 100
+## Statement of `mem_filtration_one_iff`
 
-~~~lean
-theorem thD4 : D4 := by
-~~~
+In this directory, [Extensions.FixedSectionBoundary](FixedSectionBoundary.lean#L77) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FixedField.lean](FixedField.lean#L114) at line 114
+- $\lbrace a : Q \rbrace$
 
-~~~lean
-theorem exists_cuspidal_data_restrictScalars (p : ℕ) [Fact p.Prime] {Γ : Subgroup (padicAbsGaloisGroup p)} {X F : Type} [Group X] [TopologicalSpace X] [IsTopologicalGroup X] [CompactSpace X]
-~~~
+The conclusion is
+
+$$
+a \in \Gamma . H \thinspace 1 \leftrightarrow \mathsf{la} \thinspace a = 1 \land \mathsf{ac} \thinspace a = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_filtration_one_iff
+    {a : Q} :
+    a ∈ Γ.H 1 ↔ la a = 1 ∧ ac a = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Shuffles"]
+    m1["FixedSectionBoundary"]
+    m2["ClosedSubgroupOfPairs"]
+    m3["NormalisedIsomorphisms"]
+    m4["FunctionFields"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Statements.Shuffles](../Statements/Shuffles.lean) · [Extensions.FixedSectionBoundary](FixedSectionBoundary.lean) · [Extensions.ClosedSubgroupOfPairs](ClosedSubgroupOfPairs.lean) · [Extensions.NormalisedIsomorphisms](NormalisedIsomorphisms.lean) · [Statements.FunctionFields](../Statements/FunctionFields.lean)
 
 ## Files here
 
@@ -75,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 2 | [Extensions/Descent](Descent.lean) → [Curves/PullbackAlongSection](../Curves/PullbackAlongSection.lean) |
 | CuspConjugacy | 1 | [Extensions/Part01](Part01.lean) → [CuspConjugacy/LimitOfConjugates](../CuspConjugacy/LimitOfConjugates.lean) |
 | LemmasTwo | 1 | [Extensions/FixedField](FixedField.lean) → [Part23/Part16](../../LemmasTwo/Part23/Part16.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

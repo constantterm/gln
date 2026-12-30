@@ -16,17 +16,51 @@ One exit from this directory is [DefiniteUnitaryGroups](DefiniteUnitaryGroups.le
 
 [UnitaryBaseChange/DefiniteUnitaryGroups](DefiniteUnitaryGroups.lean) → [UnitaryBaseChange/Main](../../TraceFormula/UnitaryBaseChange/Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DefiniteUnitaryGroups.lean](DefiniteUnitaryGroups.lean#L10) at line 10
+## Statement of `final_of`
 
-~~~lean
-theorem ulift_of (h : UnitaryLatticeDatum₂) : ULiftK := uliftK_of smo gl ms h2 (SimpleTraceFormula.globalJacquetLanglandsTransfer_of smo gl) (gu' h)
-~~~
+In this directory, [UnitaryBaseChange.ConditionalLift](ConditionalLift.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ZetaIntegralTheorems.lean](ZetaIntegralTheorems.lean#L11) at line 11
+- $( d : \mathbf{N1} )$
 
-~~~lean
-theorem zeta_integral_main_theorem_of_parts (l : Loc) (js : RankinSelbergTheory.JacquetShalikaBound₂) (a : WhittakerVectorBoundAll) (b : UnfoldingIdentityOfBound) (c : ZetaIntegralConclusionOfUnfolding)…
-~~~
+Here $\mathbf{N1}$ denotes `AbstractDescentMultiplicity`, $\mathbf{N2}$ denotes `UnitaryBaseChangeAscent`, $\mathbf{N3}$ denotes `UnitaryBaseChangeDescent`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \land \mathbf{N3} \land \mathsf{Mult1U}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem final_of
+    (d : AbstractDescentMultiplicity) :
+    UnitaryBaseChangeAscent ∧ UnitaryBaseChangeDescent ∧ Mult1U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalJacquetLanglands"]
+    m1["ConditionalLift"]
+    m2["LefschetzNumber"]
+    m3["CompactInvariance"]
+    m4["GlobalUnitaryTrace"]
+    m5["BaseChangeTransfer"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SimpleTraceFormula.LocalJacquetLanglands](../SimpleTraceFormula/LocalJacquetLanglands.lean) · [UnitaryBaseChange.ConditionalLift](ConditionalLift.lean) · [EulerPoincareKernels.LefschetzNumber](../../RealGroups/EulerPoincareKernels/LefschetzNumber.lean) · [UnitaryCohomology.CompactInvariance](../../RealGroups/UnitaryCohomology/CompactInvariance.lean) · [UnitaryBaseChange.GlobalUnitaryTrace](GlobalUnitaryTrace.lean) · [Count.BaseChangeTransfer](../../../../ArtinConjecture/AllFieldsProofs/RankInduction/AutomorphicCount/Count/BaseChangeTransfer.lean)
 
 ## Files here
 
@@ -62,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reciprocity | 3 | [UnitaryBaseChange/DefiniteUnitaryGroups](DefiniteUnitaryGroups.lean) → [Twists/HeckeEigenvalues](../../../../Reciprocity/FontaineMazur/Automorphy/Galois/Twists/HeckeEigenvalues.lean) |
 | TraceFormula | 1 | [UnitaryBaseChange/DefiniteUnitaryGroups](DefiniteUnitaryGroups.lean) → [UnitaryBaseChange/Main](../../TraceFormula/UnitaryBaseChange/Main.lean) |
 | UnitaryGroups | 1 | [UnitaryBaseChange/ZetaIntegralTheorems](ZetaIntegralTheorems.lean) → [UnitaryGroups/ConvergenceNonvanishing](../UnitaryGroups/ConvergenceNonvanishing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

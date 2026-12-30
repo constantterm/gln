@@ -16,17 +16,47 @@ One exit from this directory is [KernelFormula](KernelFormula.lean), imported by
 
 [Theta/KernelFormula](KernelFormula.lean) → [Model/FaithfulPatterns](../Model/FaithfulPatterns.lean) → … 12 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [KernelFormula.lean](KernelFormula.lean#L162) at line 162
+## Statement of `fills_move`
 
-~~~lean
-theorem Precise.exists_low {L : Lin} [World L] {p : Pattern L A} {x : Family L A} {H : ℝ} (w : p.Precise d n m c ν ε) (h : p.Regular x d c) (N : p.In Neutral)
-~~~
+In this directory, [Theta.SolutionJets](SolutionJets.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Torus/PolarisationClasses.lean](Torus/PolarisationClasses.lean#L186) at line 186
+- $( g )$
 
-~~~lean
-theorem Polarised.nonempty_basis (y : Polarised A) {w : ℝ} (τ) (h : 0 < w) : Nonempty (y.Basis τ w) :=
-~~~
+The conclusion is
+
+$$
+( c . \mathsf{move} \thinspace g ) . \mathsf{Fills} \thinspace Y \thinspace Z \leftrightarrow c . \mathsf{Fills} \thinspace Y \thinspace Z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fills_move
+    (g) :
+    (c.move g).Fills Y Z ↔ c.Fills Y Z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SolutionCounts"]
+    m1["SolutionJets"]
+    m2["Value"]
+    m3["TensorProduct"]
+    m4["CorankIdentity"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Theta.SolutionCounts](SolutionCounts.lean) · [Theta.SolutionJets](SolutionJets.lean) · [Theta.Value](Value.lean) · [Theta.TensorProduct](TensorProduct.lean) · [Generic.CorankIdentity](../Deformation/Generic/CorankIdentity.lean)
 
 ## Subdirectories
 
@@ -76,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Local | 10 | [Theta/Limit](Limit.lean) → [SpecialPoints/CountableConditions](../Local/SpecialPoints/CountableConditions.lean) |
 | Deformation | 5 | [Adic/Family](Adic/Family.lean) → [Sections/FibreConfiguration](../Deformation/Sections/FibreConfiguration.lean) |
 | Sheets | 5 | [Theta/Types](Types.lean) → [GaloisClosure/Defs](../Sheets/GaloisClosure/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

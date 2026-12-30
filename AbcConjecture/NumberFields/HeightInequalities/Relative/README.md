@@ -16,17 +16,50 @@ One exit from this directory is [ArcRoots](ArcRoots.lean), imported by [NumberFi
 
 [Relative/ArcRoots](ArcRoots.lean) → [RelativeDiscriminant/Main](../../RelativeDiscriminant/Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ArcRoots.lean](ArcRoots.lean#L67) at line 67
+## Statement of `comap_eq_iff_liesOver`
 
-~~~lean
-theorem arcRootsOf : ArcRootsOf := by
-~~~
+In this directory, [Relative.PlacesOver](PlacesOver.lean#L87) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CuspSum.lean](CuspSum.lean#L53) at line 53
+- $( w : \mathsf{InfinitePlace} \thinspace L )$
 
-~~~lean
-theorem cuspSum : CuspSum := by
-~~~
+- $( v : \mathsf{InfinitePlace} \thinspace K )$
+
+The conclusion is
+
+$$
+w . \mathsf{comap} \thinspace ( \mathsf{algebraMap} \thinspace K \thinspace L ) = v \leftrightarrow w . \mathsf{LiesOver} \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem comap_eq_iff_liesOver
+    (w : InfinitePlace L)
+    (v : InfinitePlace K) :
+    w.comap (algebraMap K L) = v ↔ w.LiesOver v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Symbols"]
+    m1["PlacesOver"]
+    m2["Main"]
+    m3["Assembly"]
+    m4["RootCongruence"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[RelativeDiscriminant.Symbols](../../RelativeDiscriminant/Symbols.lean) · [Relative.PlacesOver](PlacesOver.lean) · [RelativeDiscriminant.Main](../../RelativeDiscriminant/Main.lean) · [AlgebraicPoints.Assembly](../../AlgebraicPoints/Assembly.lean) · [Relative.RootCongruence](RootCongruence.lean)
 
 ## Subdirectories
 
@@ -68,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | RelativeDiscriminant | 25 | [Relative/ArcRoots](ArcRoots.lean) → [RelativeDiscriminant/Main](../../RelativeDiscriminant/Main.lean) |
 | Points | 1 | [Relative/ArcRoots](ArcRoots.lean) → [WitnessTraces/CharpolyHeight](../Points/WitnessTraces/CharpolyHeight.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

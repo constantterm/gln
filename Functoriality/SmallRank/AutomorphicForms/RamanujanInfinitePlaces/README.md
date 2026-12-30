@@ -16,17 +16,49 @@ One exit from this directory is [CyclicSubspaces](CyclicSubspaces.lean), importe
 
 [RamanujanInfinitePlaces/CyclicSubspaces](CyclicSubspaces.lean) → [ArchimedeanComponents/Steps](../../../../Results/AllFields/ArchimedeanComponents/Steps.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CyclicSubspaces.lean](CyclicSubspaces.lean#L1673) at line 1673
+## Statement of `ex_n`
 
-~~~lean
-theorem hilEx : HilbertModelExists := fun K _ _ n π hn hu => by
-~~~
+In this directory, [RamanujanInfinitePlaces.SumOfExponents](SumOfExponents.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwistParameters.lean](TwistParameters.lean#L1141) at line 1141
+- $( R : \mathbb{N} )$
 
-~~~lean
-theorem zeroX2 (C : AutomorphicTensorProduct.Core) (it : ArchimedeanWhittakerTheory.WeakTensorInfinitesimalCharacter) (pg : RankinSelbergTheory.PoleAnalysis.PoleG2) (M : TensorProductLocalParameters.Str…
-~~~
+The conclusion is
+
+$$
+\exists n , R \le n \land 1 \le n \land \mathsf{Even} \thinspace n \land ( 2 \cdot n + 1 ) . \mathsf{Prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex_n
+    (R : ℕ) :
+    ∃ n, R ≤ n ∧ 1 ≤ n ∧ Even n ∧ (2 * n + 1).Prime
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MaassForms"]
+    m1["SumOfExponents"]
+    m2["UnitaryIsobaricSums"]
+    m3["ArchimedeanFactor"]
+    m4["ParameterPairs"]
+    m5["Prescribed<br/>UnitaryCharacter"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TensorProduct.MaassForms](../TensorProduct/MaassForms.lean) · [RamanujanInfinitePlaces.SumOfExponents](SumOfExponents.lean) · [TensorProduct.UnitaryIsobaricSums](../TensorProduct/UnitaryIsobaricSums.lean) · [TensorProduct.ArchimedeanFactor](../../LFunctions/TensorProduct/ArchimedeanFactor.lean) · [RamanujanInfinitePlaces.ParameterPairs](ParameterPairs.lean) · [RamanujanInfinitePlaces.PrescribedUnitaryCharacter](PrescribedUnitaryCharacter.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinConjecture | 1 | [RamanujanInfinitePlaces/TwistParameters](TwistParameters.lean) → [GammaFactors/Coprime](../../../../ArtinConjecture/SolubleLayers/AutomorphicForms/GammaFactors/Coprime.lean) |
 | Icosahedral | 1 | [RamanujanInfinitePlaces/TwistParameters](TwistParameters.lean) → [Icosahedral/ExponentAdditivity](../../../Icosahedral/ExponentAdditivity.lean) |
 | IsobaricTwists | 1 | [RamanujanInfinitePlaces/ParameterPairs](ParameterPairs.lean) → [IsobaricTwists/Ramanujan](../IsobaricTwists/Ramanujan.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

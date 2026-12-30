@@ -16,17 +16,47 @@ One exit from this directory is [VertexGroup](VertexGroup.lean), imported by [Cl
 
 [MayerVietoris/VertexGroup](VertexGroup.lean) → [Assembly/MayerVietoris](../../ClosedSurfaceGroups/Assembly/MayerVietoris.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [VertexGroup.lean](VertexGroup.lean#L13) at line 13
+## Statement of `mv_cyc_conj`
 
-~~~lean
-theorem mv_vert (D : Subgroup F) (H1 : Subgroup (padicInertiaSubgroup p)) (h : H1 ≤ H0) (f : H1 → F)
-~~~
+In this directory, [MayerVietoris.ConjugateOpenSubgroup](ConjugateOpenSubgroup.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConjugateOpenSubgroup.lean](ConjugateOpenSubgroup.lean#L69) at line 69
+- $( a \thinspace x \thinspace z : F )$
 
-~~~lean
-theorem isOpen_conjComapSubgroup (V : Subgroup F) (hV : IsOpen (V : Set F)) (g : F) :
-~~~
+The conclusion is
+
+$$
+x \in \mathsf{Cyc} \thinspace ( a^{-1} \cdot z \cdot a ) \leftrightarrow a \cdot x \cdot a^{-1} \in \mathsf{Cyc} \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mv_cyc_conj
+    (a x z : F) :
+    x ∈ Cyc (a⁻¹ * z * a) ↔ a * x * a⁻¹ ∈ Cyc z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CuspConjugators"]
+    m1["ConjugateOpenSubgroup"]
+    m2["IntermediateStatements"]
+    m3["EdgeGroup"]
+    m4["GraphOfGroups"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[CuspGroups.CuspConjugators](../../PuncturedSurfaceWeights/CuspGroups/CuspConjugators.lean) · [MayerVietoris.ConjugateOpenSubgroup](ConjugateOpenSubgroup.lean) · [WeightMultiplicities.IntermediateStatements](../IntermediateStatements.lean) · [MayerVietoris.EdgeGroup](EdgeGroup.lean) · [Assembly.GraphOfGroups](../../ClosedSurfaceGroups/Assembly/GraphOfGroups.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ClosedSurfaceGroups | 2 | [MayerVietoris/VertexGroup](VertexGroup.lean) → [Assembly/MayerVietoris](../../ClosedSurfaceGroups/Assembly/MayerVietoris.lean) |
 | MayerVietorisTheorem.lean | 1 | [MayerVietoris/Main](Main.lean) → [WeightMultiplicities/MayerVietorisTheorem](../MayerVietorisTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

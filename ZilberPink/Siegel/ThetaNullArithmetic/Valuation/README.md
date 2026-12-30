@@ -16,17 +16,49 @@ One exit from this directory is [LargestNull](LargestNull.lean), imported by [Si
 
 [Valuation/LargestNull](LargestNull.lean) → [GenusDoubling/DistinctEmbeddings](../../GenusDoubling/DistinctEmbeddings.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LargestNull.lean](LargestNull.lean#L182) at line 182
+## Statement of `res_zero`
 
-~~~lean
-lemma arch {h : ℤ} {ζ : ℤ → ℂ} {u : SymplecticIntVec g → ℂ} (S : Sys h ζ u) (h0 : h ≠ 0) {B : ℝ}
-~~~
+In this directory, [Valuation.LargestNull](LargestNull.lean#L140) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L250) at line 250
+- $( x : v . \mathbf{N1} )$
 
-~~~lean
-lemma Trop.good (T : Trop (2 * l) φ ψ) (hl : l ≠ 0) (h0 : ∀ a, ψ a ≠ 0) (hc : ∀ c, ψ (l • c) = 1)
-~~~
+Here $\mathbf{N1}$ denotes `valuationSubring`.
+
+The conclusion is
+
+$$
+\mathsf{IsLocalRing} . \mathsf{residue} \thinspace v . \mathbf{N1} \thinspace x = 0 \leftrightarrow v \thinspace ( x : F ) \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma res_zero
+    (x : v.valuationSubring) :
+    IsLocalRing.residue v.valuationSubring x = 0 ↔ v (x : F) < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Valuation.Part02"]
+    m1["LargestNull"]
+    m2["DistinctEmbeddings"]
+    m3["Basic"]
+    m4["GaloisAction.Part02"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Valuation.Part02](Part02.lean) · [Valuation.LargestNull](LargestNull.lean) · [GenusDoubling.DistinctEmbeddings](../../GenusDoubling/DistinctEmbeddings.lean) · [Branches.Basic](../../HeightBound/Branches/Basic.lean) · [GaloisAction.Part02](../../GaloisAction/Part02.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenusDoubling | 1 | [Valuation/LargestNull](LargestNull.lean) → [GenusDoubling/DistinctEmbeddings](../../GenusDoubling/DistinctEmbeddings.lean) |
 | Main.lean | 1 | [Valuation/FixedModuloMaximalIdeal](FixedModuloMaximalIdeal.lean) → [ThetaNullArithmetic/Main](../Main.lean) |
 | NumberField | 1 | [Valuation/LargestNull](LargestNull.lean) → [NumberField/ComplexAutomorphisms](../NumberField/ComplexAutomorphisms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

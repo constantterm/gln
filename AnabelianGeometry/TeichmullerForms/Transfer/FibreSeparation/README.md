@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [TeichmullerForms
 
 [FibreSeparation/Main](Main.lean) → [Transfer/Main](../Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L78) at line 78
+## Statement of `maximalIdeal_congr`
 
-~~~lean
-theorem inequivalentSeparation_tower (hF : T.FibreSeparation) (hR : T.RootSeparation)
-~~~
+In this directory, [FibreSeparation.Jets](Jets.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Fibre.lean](Fibre.lean#L55) at line 55
+- $( \mathsf{ht} : \mathsf{IsLinearSystem} \thinspace \top \thinspace t )$
 
-~~~lean
-theorem exists_finset_exceptions (ht : IsLinearSystem X t) (hX : X.FG) (hK : X ≤ K) (hv : IsNonarchimedean v)
-~~~
+- $( h : \mathsf{Point} . \mathsf{SameCentre} \thinspace \top \thinspace t \thinspace z \thinspace z^{\prime} )$
+
+The conclusion is
+
+$$
+\mathsf{maximalIdeal} \thinspace t \thinspace z = \mathsf{maximalIdeal} \thinspace t \thinspace z^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem maximalIdeal_congr
+    (ht : IsLinearSystem ⊤ t)
+    (h : Point.SameCentre ⊤ t z z') :
+    maximalIdeal t z = maximalIdeal t z'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TopForms"]
+    m1["Jets"]
+    m2["Fibre"]
+    m3["Main"]
+    m4["Wronskians"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Transfer.TopForms](../TopForms.lean) · [FibreSeparation.Jets](Jets.lean) · [FibreSeparation.Fibre](Fibre.lean) · [FibreSeparation.Main](Main.lean) · [Ample.Wronskians](../../Moduli/Ample/Wronskians.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [FibreSeparation/Main](Main.lean) → [Transfer/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

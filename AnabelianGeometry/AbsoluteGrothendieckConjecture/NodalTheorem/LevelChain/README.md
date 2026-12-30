@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [LevelChain/Main](Main.lean) → [NodalTheorem/Theorems](../Theorems.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L97) at line 97
+## Statement of `mem_conjugate_iff`
 
-~~~lean
-theorem chainOfLevels_of_malnormality_of_freeness {p : ℕ} [Fact p.Prime] (hI : In p) (hM : ProfiniteSurfaceGroupLocal.Mal_Cut p) (hF : ProfiniteSurfaceGroupLocal.Fr_Cut) : ChainStatement p := by
-~~~
+In this directory, [LevelChain.ConjugatesNormalisers](ConjugatesNormalisers.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConjugatesNormalisers.lean](ConjugatesNormalisers.lean#L98) at line 98
+- $( f \thinspace d : F )$
 
-~~~lean
-theorem levelImage_conj {N : Subgroup π.ker} (h : IsOpenNormalInExtension p π N) (f : π.ker) (X : Subgroup π.ker) :
-~~~
+- $( X : \mathsf{Subgroup} \thinspace F )$
+
+The conclusion is
+
+$$
+d \in \mathsf{cj} \thinspace f \thinspace X \leftrightarrow f^{-1} \cdot d \cdot f \in X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_conjugate_iff
+    (f d : F)
+    (X : Subgroup F) :
+    d ∈ cj f X ↔ f⁻¹ * d * f ∈ X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Chain"]
+    m1["ConjugatesNormalisers"]
+    m2["ChainStatements"]
+    m3["VerticesOverVertices"]
+    m4["TheoremFromChain"]
+    m5["VerticesAndFlags"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[TowerChain.Chain](../../ProfiniteSurfaceGroup/TowerChain/Chain.lean) · [LevelChain.ConjugatesNormalisers](ConjugatesNormalisers.lean) · [NodalTheorem.ChainStatements](../ChainStatements.lean) · [LevelChain.VerticesOverVertices](VerticesOverVertices.lean) · [GraphOfGroupsAssembly.TheoremFromChain](../GraphOfGroupsAssembly/TheoremFromChain.lean) · [LevelChain.VerticesAndFlags](../../ClosedProfiniteNodal/LevelChain/VerticesAndFlags.lean)
 
 ## Files here
 
@@ -63,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GraphOfGroupsAssembly | 2 | [LevelChain/ConjugatesNormalisers](ConjugatesNormalisers.lean) → [GraphOfGroupsAssembly/TheoremFromChain](../GraphOfGroupsAssembly/TheoremFromChain.lean) |
 | LevelGroups | 1 | [LevelChain/VerticesOverVertices](VerticesOverVertices.lean) → [LevelGroups/TreeConnected](../LevelGroups/TreeConnected.lean) |
 | Theorems.lean | 1 | [LevelChain/Main](Main.lean) → [NodalTheorem/Theorems](../Theorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

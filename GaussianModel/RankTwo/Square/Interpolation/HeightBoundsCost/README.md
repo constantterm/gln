@@ -16,17 +16,49 @@ One exit from this directory is [TiltedHeights](TiltedHeights.lean), imported by
 
 [HeightBoundsCost/TiltedHeights](TiltedHeights.lean) → [ModerateSize/Defs](../../ModerateSize/Defs.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TiltedHeights.lean](TiltedHeights.lean#L203) at line 203
+## Statement of `tilt_anti`
 
-~~~lean
-theorem tilt_tr (x : Θ.field X) (t : Posn) (a b) : tilt ⊤ (exp t.1 * a) (exp t.1 * b) (Θ.tr t X) = exp t.1 * tilt ⊤ a b X := by
-~~~
+In this directory, [HeightBoundsCost.TiltedHeights](TiltedHeights.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LegExchange.lean](LegExchange.lean#L11) at line 11
+- $( l : P^{\prime} \le P )$
 
-~~~lean
-theorem exists_germ_mirror : ∃ μ : SitedFieldEmbedding (FnField Θ Θ.field) (FnField Θ Θ.field),
-~~~
+The conclusion is
+
+$$
+\mathsf{tilt} \thinspace P \thinspace a \thinspace b \thinspace X \le \mathsf{tilt} \thinspace P^{\prime} \thinspace a \thinspace b \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tilt_anti
+    (l : P' ≤ P) :
+    tilt P a b X ≤ tilt P' a b X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExactCovers"]
+    m1["TiltedHeights"]
+    m2["RichSubfields"]
+    m3["Flow"]
+    m4["Basic"]
+    m5["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GaloisExtensions.ExactCovers](../../../../Foundations/Integers/GaloisExtensions/ExactCovers.lean) · [HeightBoundsCost.TiltedHeights](TiltedHeights.lean) · [RichFields.RichSubfields](../../../../MaassForms/RichFields/RichSubfields.lean) · [Kernels.Flow](../../Kernels/Flow.lean) · [HeightBoundsCost.Basic](Basic.lean) · [ModerateSize.Defs](../../ModerateSize/Defs.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FarImages | 1 | [HeightBoundsCost/Basic](Basic.lean) → [FarImages/PrimePowerScalar](../../FarImages/PrimePowerScalar.lean) |
 | Points | 1 | [HeightBoundsCost/Basic](Basic.lean) → [MirrorSymmetry/Members](../../../Points/RandomPoints/MirrorSymmetry/Members.lean) |
 | SecondReduction | 1 | [HeightBoundsCost/Basic](Basic.lean) → [Taylor/SeriesOfFunction](../../../SecondReduction/Series/Taylor/SeriesOfFunction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

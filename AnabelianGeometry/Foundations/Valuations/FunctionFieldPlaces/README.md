@@ -16,17 +16,48 @@ One exit from this directory is [InfinitelyManyPlaces](InfinitelyManyPlaces.lean
 
 [FunctionFieldPlaces/InfinitelyManyPlaces](InfinitelyManyPlaces.lean) → [Weights/Part07](../../GaloisRepresentations/Weights/Part07.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InfinitelyManyPlaces.lean](InfinitelyManyPlaces.lean#L10) at line 10
+## Statement of `infPl_holds`
 
-~~~lean
-theorem infPl_holds : InfinitelyManyPlacesOfFunField := by
-~~~
+In this directory, [FunctionFieldPlaces.InfinitelyManyPlaces](InfinitelyManyPlaces.lean#L10) gives the following theorem. Section variables and instances remain in scope.
 
-From [ConstantsInValuationRing.lean](ConstantsInValuationRing.lean#L8) at line 8
+Here $\mathbf{N1}$ denotes `InfinitelyManyPlacesOfFunField`.
 
-~~~lean
-theorem constantsMemValuationRing_holds : ConstantsMemValuationRing := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem infPl_holds :
+    InfinitelyManyPlacesOfFunField
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConstantsInValuationRing"]
+    m1["FunctionFieldPlaces.<br/>InfinitelyManyPlaces"]
+    m2["RelationStatements"]
+    m3["GeometricTower.<br/>InfinitelyManyPlaces"]
+    m4["Part07"]
+    m5["Part01"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FunctionFieldPlaces.ConstantsInValuationRing](ConstantsInValuationRing.lean) · [FunctionFieldPlaces.InfinitelyManyPlaces](InfinitelyManyPlaces.lean) · [WhittakerSums.RelationStatements](../../AutomorphicForms/WhittakerSums/RelationStatements.lean) · [GeometricTower.InfinitelyManyPlaces](../../LFunctions/GeometricTower/InfinitelyManyPlaces.lean) · [Weights.Part07](../../GaloisRepresentations/Weights/Part07.lean) · [Irreducibility.Part01](../../AutomorphicForms/Irreducibility/Part01.lean)
 
 ## Files here
 
@@ -63,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 4 | [FunctionFieldPlaces/ConstantsInValuationRing](ConstantsInValuationRing.lean) → [ConstantFieldExtension/Main02](../../Curves/ConstantFieldExtension/Main02.lean) |
 | AutomorphicForms | 2 | [FunctionFieldPlaces/InfinitelyManyPlaces](InfinitelyManyPlaces.lean) → [Irreducibility/Part01](../../AutomorphicForms/Irreducibility/Part01.lean) |
 | Assembly | 1 | [FunctionFieldPlaces/ComapNeTop](ComapNeTop.lean) → [BaseChange/Reciprocity](../../Assembly/BaseChange/Reciprocity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

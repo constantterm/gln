@@ -16,17 +16,59 @@ One exit from this directory is [Closed](Closed.lean), imported by [Curves/Picar
 
 [Ultralimit/Closed](Closed.lean) → [PicardTorsion/ReductionToSpecialization](../../Curves/PicardTorsion/ReductionToSpecialization.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Closed.lean](Closed.lean#L28) at line 28
+## Statement of `exists_mem_ne_of_le_encard`
 
-~~~lean
-theorem ultraproductAlgClosed_U1 : U1 U := by
-~~~
+In this directory, [Ultralimit.Count](Count.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Count.lean](Count.lean#L30) at line 30
+- $\lbrace \alpha : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem infiniteSetAvoidance_U8 (U : Ultrafilter ℕ) : U8 U := by
-~~~
+- $( Z : \mathsf{Set} \thinspace \alpha )$
+
+- $( c : \mathbb{N} \to \alpha )$
+
+- $( n : \mathbb{N} )$
+
+- $( h : ( ( n + 2 : \mathbb{N} ) : \mathbb{N} \infty ) \le Z . \mathsf{encard} )$
+
+The conclusion is
+
+$$
+\exists x \in Z , \forall m \lt n + 1 , x \ne c \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_ne_of_le_encard
+    {α : Type}
+    (Z : Set α)
+    (c : ℕ → α)
+    (n : ℕ)
+    (h : ((n + 2 : ℕ) : ℕ∞) ≤ Z.encard) :
+    ∃ x ∈ Z, ∀ m < n + 1, x ≠ c m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Count"]
+    m2["ReductionTo<br/>Specialization"]
+    m3["LimitCores"]
+    m4["UncountablePlaces"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Ultraproduct.Statement](../Ultraproduct/Statement.lean) · [Ultralimit.Count](Count.lean) · [PicardTorsion.ReductionToSpecialization](../../Curves/PicardTorsion/ReductionToSpecialization.lean) · [CountableModels.LimitCores](../CountableModels/LimitCores.lean) · [UltraproductLimits.UncountablePlaces](../../Families/UltraproductLimits/UncountablePlaces.lean)
 
 ## Files here
 
@@ -71,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 3 | [Ultralimit/Closed](Closed.lean) → [BackAndForthGluing/LimitSide](../../Families/BackAndForthGluing/LimitSide.lean) |
 | Assembly | 2 | [Ultralimit/Closed](Closed.lean) → [Ultraproduct/LimitFunctionField](../../Assembly/Ultraproduct/LimitFunctionField.lean) |
 | CountableModels | 2 | [Ultralimit/Closed](Closed.lean) → [CountableModels/Lifting](../CountableModels/Lifting.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

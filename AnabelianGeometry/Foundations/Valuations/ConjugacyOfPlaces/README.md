@@ -16,17 +16,52 @@ One exit from this directory is [IntegralValuePower](IntegralValuePower.lean), i
 
 [ConjugacyOfPlaces/IntegralValuePower](IntegralValuePower.lean) → [TameInertia/InertiaGroup](../../GaloisRepresentations/TameInertia/InertiaGroup.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IntegralValuePower.lean](IntegralValuePower.lean#L24) at line 24
+## Statement of `exists_closureAut_extending_lift`
 
-~~~lean
-theorem exists_valuation_pow_eq_algebraMap_of_isIntegral (W : ValuationSubring A) {a : A} (ha : a ≠ 0) (hint : IsIntegral E a) :
-~~~
+In this directory, [ConjugacyOfPlaces.MaximalEmbedding](MaximalEmbedding.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RankOne.lean](RankOne.lean#L6) at line 6
+- $( \mathsf{hS} : \mathbf{N1} \thinspace p \thinspace \mathsf{ka} \thinspace E \thinspace A )$
 
-~~~lean
-theorem closurePlacesRankOne_holds (p : ℕ) (ka E A : Type) [Field ka] [Field E] [Field A] [Algebra E A]
-~~~
+- $( \varphi : \mathsf{Lifts} \thinspace E \thinspace A \thinspace A )$
+
+Here $\mathbf{N1}$ denotes `IsFiniteFunctionFieldSetting`, $\mathbf{N2}$ denotes `GaloisClosureAutGroup`.
+
+The conclusion is
+
+$$
+\exists T : \mathbf{N2} \thinspace E \thinspace A , \forall x : \varphi . \mathsf{carrier} , T \thinspace x = \varphi . \mathsf{emb} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_closureAut_extending_lift
+    (hS : IsFiniteFunctionFieldSetting p ka E A)
+    (φ : Lifts E A A) :
+    ∃ T : GaloisClosureAutGroup E A, ∀ x : φ.carrier, T x = φ.emb x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["MaximalEmbedding"]
+    m2["ConjugacyOfPlaces.Main"]
+    m3["TameInertia.Main"]
+    m4["Approximation"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[ConjugacyOfPlaces.Statements](Statements.lean) · [ConjugacyOfPlaces.MaximalEmbedding](MaximalEmbedding.lean) · [ConjugacyOfPlaces.Main](Main.lean) · [TameInertia.Main](../TameInertia/Main.lean) · [ConjugacyOfPlaces.Approximation](Approximation.lean)
 
 ## Files here
 
@@ -73,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 1 | [ConjugacyOfPlaces/RankOne](RankOne.lean) → [GoodReduction/RankOneValuations](../../Curves/GoodReduction/RankOneValuations.lean) |
 | GaloisRepresentations | 1 | [ConjugacyOfPlaces/IntegralValuePower](IntegralValuePower.lean) → [TameInertia/InertiaGroup](../../GaloisRepresentations/TameInertia/InertiaGroup.lean) |
 | TameGenerator | 1 | [ConjugacyOfPlaces/Main](Main.lean) → [TameGenerator/Main](../TameGenerator/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

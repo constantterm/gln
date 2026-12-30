@@ -16,17 +16,59 @@ One exit from this directory is [CharacterFromWeights](CharacterFromWeights.lean
 
 [SecondHomologyWeight/CharacterFromWeights](CharacterFromWeights.lean) → [HomologyCharacter/Main](../Main.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CharacterFromWeights.lean](CharacterFromWeights.lean#L25) at line 25
+## Statement of `secondHomology_weight_unique_atEveryPrime`
 
-~~~lean
-theorem wt_H2_atEveryPrime (hA : InertiaStableLineFixedAtEveryPrime p) (hT : VertexKernelSecondStepAtEveryPrime p) : H2ConditionOpenSubgroupAtEveryPrime p := by
-~~~
+In this directory, [SecondHomologyWeight.Main](Main.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L84) at line 84
+- $( \mathsf{hp} : 2 \le p )$
 
-~~~lean
-theorem wt_main_atEveryPrime : AbsoluteGrothendieck.CharacterOnH2FromWeights.Wt_Cut_atEveryPrime p := by
-~~~
+- $( \mathsf{hS} : \mathsf{SurfSys} \thinspace p \thinspace \top \thinspace g \thinspace A \thinspace B )$
+
+- $\lbrace w \thinspace w^{\prime} : \mathbb{Z} \rbrace$
+
+- $( h : \mathsf{H2O} \thinspace p \thinspace \rho \thinspace A \thinspace B \thinspace w )$
+
+- $( h^{\prime} : \mathsf{H2O} \thinspace p \thinspace \rho \thinspace A \thinspace B \thinspace w^{\prime} )$
+
+The conclusion is
+
+$$
+w^{\prime} = w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem secondHomology_weight_unique_atEveryPrime
+    (hp : 2 ≤ p)
+    (hS : SurfSys p ⊤ g A B)
+    {w w' : ℤ}
+    (h : H2O p ρ A B w)
+    (h' : H2O p ρ A B w') :
+    w' = w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>HomologyCharacter.SecondHomologyWeight.Main"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>HomologyCharacter.SecondHomologyWeight.Main"]
+    m2["WeightsWellDefined"]
+    m3["SplitCase"]
+    m4["CharacterFromWeights"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SecondHomologyWeight.Main](../../../../AbsoluteGrothendieckConjecture/HomologyCharacter/SecondHomologyWeight/Main.lean) · [SecondHomologyWeight.Main](Main.lean) · [Weights.WeightsWellDefined](../../HodgeTateWeightsFreeProP/Weights/WeightsWellDefined.lean) · [HomologyCharacter.SplitCase](../SplitCase.lean) · [SecondHomologyWeight.CharacterFromWeights](CharacterFromWeights.lean)
 
 ## Files here
 
@@ -54,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [SecondHomologyWeight/CharacterFromWeights](CharacterFromWeights.lean) → [HomologyCharacter/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

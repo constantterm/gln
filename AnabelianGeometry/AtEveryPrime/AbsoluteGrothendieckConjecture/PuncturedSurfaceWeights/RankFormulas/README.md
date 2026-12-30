@@ -16,11 +16,59 @@ One exit from this directory is [OpenGroupMultiplicities](OpenGroupMultiplicitie
 
 [RankFormulas/OpenGroupMultiplicities](OpenGroupMultiplicities.lean) → [PuncturedSurfaceWeights/Main](../Main.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [OpenGroupMultiplicities.lean](OpenGroupMultiplicities.lean#L54) at line 54
+## Statement of `uniformWeightsOpenGroups_of_riemannHurwitzFree_atEveryPrime`
 
-~~~lean
-theorem uniformWeightsOpenGroups_of_riemannHurwitzFree_atEveryPrime (hRHF : RiemannHurwitzFree p) (hyp : FreeProPGaloisHypothesesAtEveryPrime p H0 F ρ) {n : ℕ} (x : Fin n → F)
-~~~
+In this directory, [RankFormulas.OpenGroupMultiplicities](OpenGroupMultiplicities.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{hRHF} : \mathbf{N1} \thinspace p )$
+
+- $( \mathsf{hyp} : \mathbf{N2} \thinspace p \thinspace \mathsf{H0} \thinspace F \thinspace \rho )$
+
+- $\lbrace n : \mathbb{N} \rbrace$
+
+- $( x : \mathsf{Fin} \thinspace n \to F )$
+
+- $( \mathsf{hZ} : \mathbf{N3} \thinspace p \thinspace \rho \subseteq \mathsf{Cusp} \thinspace x )$
+
+Here $\mathbf{N1}$ denotes `RiemannHurwitzFree`, $\mathbf{N2}$ denotes `FreeProPGaloisHypothesesAtEveryPrime`, $\mathbf{N3}$ denotes `GaloisEigenclassElements`, $\mathbf{N4}$ denotes `UniformWeightsOpenGroups`.
+
+The conclusion is
+
+$$
+\mathbf{N4} \thinspace p \thinspace \mathsf{H0} \thinspace F \thinspace \rho \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem uniformWeightsOpenGroups_of_riemannHurwitzFree_atEveryPrime
+    (hRHF : RiemannHurwitzFree p)
+    (hyp : FreeProPGaloisHypothesesAtEveryPrime p H0 F ρ)
+    {n : ℕ}
+    (x : Fin n → F)
+    (hZ : GaloisEigenclassElements p ρ ⊆ Cusp x) :
+    UniformWeightsOpenGroups p H0 F ρ x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.Punctured<br/>SurfaceWeights.RankFormulas.OpenGroupMultiplicities"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Punctured<br/>SurfaceWeights.RankFormulas.OpenGroupMultiplicities"]
+    m2["Basic"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RankFormulas.OpenGroupMultiplicities](../../../../AbsoluteGrothendieckConjecture/PuncturedSurfaceWeights/RankFormulas/OpenGroupMultiplicities.lean) · [RankFormulas.OpenGroupMultiplicities](OpenGroupMultiplicities.lean) · [NonzeroUniformWeights.Basic](../../ClosedSurfaceWeights/NonzeroUniformWeights/Basic.lean) · [PuncturedSurfaceWeights.Main](../Main.lean)
 
 ## Files here
 
@@ -46,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [RankFormulas/OpenGroupMultiplicities](OpenGroupMultiplicities.lean) → [PuncturedSurfaceWeights/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

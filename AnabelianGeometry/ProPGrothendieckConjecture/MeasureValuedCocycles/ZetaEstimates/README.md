@@ -16,17 +16,46 @@ One exit from this directory is [Part03](Part03.lean), imported by [MeasureValue
 
 [ZetaEstimates/Part03](Part03.lean) → [Assembly/Reciprocity](../Assembly/Reciprocity.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part03.lean](Part03.lean#L53) at line 53
+## Statement of `euler_product_estimate_of_dedekind_zeta_pole`
 
-~~~lean
-theorem conclusion_of_zetaEstimate : EulerProductEstimate → DedekindZetaPoleEstimate → IdealSetExtensionLemma := by
-~~~
+In this directory, [ZetaEstimates.Part01](Part01.lean#L101) gives the following theorem. Section variables and instances remain in scope.
 
-From [CharacterOnIdeals.lean](CharacterOnIdeals.lean#L230) at line 230
+Here $\mathbf{N1}$ denotes `DedekindZetaPoleEstimate`, $\mathbf{N2}$ denotes `EulerProductEstimate`.
 
-~~~lean
-theorem character_on_ideals_of_lemmas : ExistsNonnegWeightOnIntegers → DedekindZetaPoleEstimate → NontrivialRayCharacterEstimate := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \to \mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem euler_product_estimate_of_dedekind_zeta_pole :
+    DedekindZetaPoleEstimate → EulerProductEstimate
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RestrictionOfScalars"]
+    m1["Part01"]
+    m2["Reciprocity"]
+    m3["Part02"]
+    m4["CyclotomicFrobenius"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Reciprocity.RestrictionOfScalars](../Reciprocity/RestrictionOfScalars.lean) · [ZetaEstimates.Part01](Part01.lean) · [Assembly.Reciprocity](../Assembly/Reciprocity.lean) · [LemmasPart03.Part02](../../Monodromy/LemmasPart03/Part02.lean) · [Reciprocity.CyclotomicFrobenius](../Reciprocity/CyclotomicFrobenius.lean)
 
 ## Files here
 
@@ -64,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 8 | [ZetaEstimates/CharacterOnIdeals](CharacterOnIdeals.lean) → [Assembly/Reciprocity](../Assembly/Reciprocity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

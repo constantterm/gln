@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Series/Countable
 
 [Layers/Main](Main.lean) → [CountableCopies/Composition](../CountableCopies/Composition.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L37) at line 37
+## Statement of `mem_expr`
 
-~~~lean
-theorem exists_valuations (names : ∀ a, σ.IsLimitRepresentation (Λ.name a)) (c : S.Countable) (c' : T.Countable) (d : Disjoint P.frame.sites S)
-~~~
+In this directory, [Layers.LayerSubspaces](LayerSubspaces.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CommutingClasses.lean](CommutingClasses.lean#L12) at line 12
+- $\lbrace y \rbrace$
 
-~~~lean
-theorem Commuting.closure {K : Lin} [Tensor K] [ValuedField K] {S} {P : Class K} (h : Commuting S P) : Commuting S P.closure :=
-~~~
+The conclusion is
+
+$$
+y \in \mathsf{expr} \thinspace N \thinspace Z \thinspace f \thinspace k \leftrightarrow \exists x \in Z , k . \mathsf{app} \thinspace x \in N . \mathsf{pow} \thinspace \mu \land y - f . \mathsf{app} \thinspace x \in N . \mathsf{pow} \thinspace \iota
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_expr
+    {y} :
+    y ∈ expr N Z f k ↔ ∃ x ∈ Z, k.app x ∈ N.pow μ ∧ y - f.app x ∈ N.pow ι
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Reading"]
+    m1["LayerSubspaces"]
+    m2["Heights"]
+    m3["ShrinkingTiles"]
+    m4["FieldOfFamily"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Layers.Reading](Reading.lean) · [Layers.LayerSubspaces](LayerSubspaces.lean) · [Layers.Heights](Heights.lean) · [Layers.ShrinkingTiles](ShrinkingTiles.lean) · [Layers.FieldOfFamily](FieldOfFamily.lean)
 
 ## Files here
 
@@ -72,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CountableCopies | 2 | [Layers/Main](Main.lean) → [CountableCopies/Composition](../CountableCopies/Composition.lean) |
 | Eigenvalues | 2 | [Layers/Reading](Reading.lean) → [Eigenvalues/HeightsLiouville](../../Eigenvalues/HeightsLiouville.lean) |
 | Gauss | 1 | [Layers/CommutingClasses](CommutingClasses.lean) → [Gauss/CommutingKernels](../Gauss/CommutingKernels.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

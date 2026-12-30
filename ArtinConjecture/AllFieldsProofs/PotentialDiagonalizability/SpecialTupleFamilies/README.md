@@ -16,17 +16,54 @@ One exit from this directory is [EndFibres](EndFibres.lean), imported by [Potent
 
 [SpecialTupleFamilies/EndFibres](EndFibres.lean) → [Connection/FamilyDomain](../../RankInduction/PotentialDiagonalizability/Connection/FamilyDomain.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EndFibres.lean](EndFibres.lean#L12) at line 12
+## Statement of `exists_inv`
 
-~~~lean
-theorem fib (B : Base p) {E : PadicCoeffField p} [FiniteDimensional ℚ_[p] E] (ϖ : OE E) {lam : Sg E → Fin n → ℕ}
-~~~
+In a related module on the import path, [CrystallineDatumExistence.Basic](../CrystallineDatumExistence/Basic.lean#L91) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PolynomialLift.lean](PolynomialLift.lean#L89) at line 89
+- $\lbrace E : \mathbf{N1} \thinspace p \rbrace$
 
-~~~lean
-theorem lift_fam (Xk : DistinguishedElementData 𝒦 E)
-~~~
+- $( \sigma : \mathsf{Sg} \thinspace E )$
+
+Here $\mathbf{N1}$ denotes `PadicCoeffField`.
+
+The conclusion is
+
+$$
+\exists \gamma : \Gamma \thinspace p , \forall a : E , \gamma \thinspace ( \sigma \thinspace a ) = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_inv
+    {E : PadicCoeffField p}
+    (σ : Sg E) :
+    ∃ γ : Γ p, ∀ a : E, γ (σ a) = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Frame"]
+    m1["Basic"]
+    m2["EndFibres"]
+    m3["Functoriality"]
+    m4["DatumOfFamily"]
+    m5["FamilyDomain"]
+    m0 --> m1
+    m0 --> m2
+    m3 --> m2
+    m4 --> m2
+    m2 --> m5
+```
+
+[AuxiliaryFields.Frame](../../RankInduction/PotentialDiagonalizability/AuxiliaryFields/Frame.lean) · [CrystallineDatumExistence.Basic](../CrystallineDatumExistence/Basic.lean) · [SpecialTupleFamilies.EndFibres](EndFibres.lean) · [RationalData.Functoriality](../../RankInduction/PotentialDiagonalizability/RationalData/Functoriality.lean) · [PointData.DatumOfFamily](../../RankInduction/PotentialDiagonalizability/PointData/DatumOfFamily.lean) · [Connection.FamilyDomain](../../RankInduction/PotentialDiagonalizability/Connection/FamilyDomain.lean)
 
 ## Files here
 
@@ -52,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 2 | [SpecialTupleFamilies/EndFibres](EndFibres.lean) → [Connection/FamilyDomain](../../RankInduction/PotentialDiagonalizability/Connection/FamilyDomain.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Defs](Defs.lean), imported by [AllRanks/Restric
 
 [TestFunctions/Defs](Defs.lean) → [RestrictionOfScalars/Defs](../RestrictionOfScalars/Defs.lean) → [RuledForms/PairingOfGraphs](../../../Results/Clauses/RuledForms/PairingOfGraphs.lean) → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L59) at line 59
+## Statement of `mem_multiples_inv`
 
-~~~lean
-@[simp] theorem val_mirror (φ : Exponent n) : (mirror φ).val = Test.mirror φ.val := rfl
-~~~
+In this directory, [TestFunctions.Adeles](Adeles.lean#L130) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Poisson.lean](Poisson.lean#L102) at line 102
+- $( n : N \ne 0 )$
 
-~~~lean
-theorem _root_.Grand.Schwartz.poisson [CompleteSpace E] (f : 𝓢(Euc ι, E)) :
-~~~
+The conclusion is
+
+$$
+y \in \mathsf{multiples} \thinspace ( N : \mathbb{Q} )^{-1} \leftrightarrow N \cdot y \in \mathsf{Zhat}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_multiples_inv
+    (n : N ≠ 0) :
+    y ∈ multiples (N : ℚ)⁻¹ ↔ N * y ∈ Zhat
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Volume"]
+    m1["Adeles"]
+    m2["AdelicVectors"]
+    m3["LocalComponents"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Ideles.Volume](../../Foundations/Ideles/Volume.lean) · [TestFunctions.Adeles](Adeles.lean) · [TestFunctions.AdelicVectors](AdelicVectors.lean) · [TestFunctions.LocalComponents](LocalComponents.lean)
 
 ## Files here
 
@@ -76,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Values | 6 | [TestFunctions/ExponentExpansion](ExponentExpansion.lean) → [Values/FixedChain](../Values/FixedChain.lean) |
 | Chart | 5 | [TestFunctions/Defs](Defs.lean) → [Chart/Admissible](../Chart/Admissible.lean) |
 | Ball | 4 | [TestFunctions/AdelicVectors](AdelicVectors.lean) → [Ball/Laplacian](../Ball/Laplacian.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

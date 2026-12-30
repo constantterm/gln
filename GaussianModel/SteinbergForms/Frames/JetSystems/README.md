@@ -16,17 +16,47 @@ One exit from this directory is [NearlyFrame](NearlyFrame.lean), imported by [St
 
 [JetSystems/NearlyFrame](NearlyFrame.lean) → [Frames/Main](../Main.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NearlyFrame.lean](NearlyFrame.lean#L50) at line 50
+## Statement of `exists_shades`
 
-~~~lean
-theorem exists_nearIso {ψ : J → Cell G} (low : ∀ i j, (𝒜.ρ i).S.bound • (ψ j).peak ≤ 1) (e : 0 < ε) :
-~~~
+In this directory, [JetSystems.RationalJets](RationalJets.lean#L80) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Entropy/HullIntegralCost.lean](Entropy/HullIntegralCost.lean#L156) at line 156
+- $( c )$
 
-~~~lean
-theorem jetEnt_le_of_into (y : Y.Over v.const v.field) (h : Into v.const 0 X Y) : v.jetEnt E X ≤ v.jetEnt E Y := by
-~~~
+The conclusion is
+
+$$
+\exists Y , \forall i , ( \sigma \thinspace i ) . \mathsf{emb} \thinspace Y = ( \sigma \thinspace i ) . v . \mathsf{shade} \thinspace ( ( \tau \thinspace i ) . \mathsf{app} \thinspace \psi ) \thinspace c \thinspace ( ( \sigma \thinspace i ) . \mathsf{emb} \thinspace A )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_shades
+    (c) :
+    ∃ Y, ∀ i, (σ i).emb Y = (σ i).v.shade ((τ i).app ψ) c ((σ i).emb A)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Entropy"]
+    m1["RationalJets"]
+    m2["PolynomialWidth"]
+    m3["ApproximateIsomorphisms"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[JetSystems.Entropy](Entropy.lean) · [JetSystems.RationalJets](RationalJets.lean) · [RationalTowers.PolynomialWidth](../RationalTowers/PolynomialWidth.lean) · [JetSystems.ApproximateIsomorphisms](ApproximateIsomorphisms.lean) · [NarrowSystems.Main](../NarrowSystems/Main.lean)
 
 ## Subdirectories
 
@@ -73,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 1 | [JetSystems/NearlyFrame](NearlyFrame.lean) → [Frames/Main](../Main.lean) |
 | PolynomialRates | 1 | [JetSystems/Entropy](Entropy.lean) → [PolynomialRates/Main](../PolynomialRates/Main.lean) |
 | Width | 1 | [JetSystems/JetBundle](JetBundle.lean) → [Width/JetWidth](../Width/JetWidth.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

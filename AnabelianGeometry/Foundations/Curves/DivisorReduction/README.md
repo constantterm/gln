@@ -16,17 +16,54 @@ One exit from this directory is [DegreeZero](DegreeZero.lean), imported by [Curv
 
 [DivisorReduction/DegreeZero](DegreeZero.lean) → [DivisorSpecialization/ReductionAtInfinity](../DivisorSpecialization/ReductionAtInfinity.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DegreeZero.lean](DegreeZero.lean#L26) at line 26
+## Statement of `algebraMap_mem_iff_of_reductionSetting`
 
-~~~lean
-theorem divisor_eq_zero_of_nonneg_of_deg_eq_zero₄ {Ω F : Type} [Field Ω] [IsAlgClosed Ω] [Field F] [Algebra Ω F]
-~~~
+In this directory, [DivisorReduction.ReductionData](ReductionData.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L7) at line 7
+- $( H : \mathbf{N1} \thinspace k \thinspace p \thinspace C \thinspace s \thinspace u \thinspace \mathsf{rd} \thinspace \mathsf{rp} )$
 
-~~~lean
-theorem reductionOfClasses_of_noDefect (hND : NoDefect₂) (h2 : M2) (h3 : M3) (h4 : M4) (h6 : M6) (hCn : ModelConstantsStatement) : ReductionOfClasses :=
-~~~
+- $( a : \Omega )$
+
+Here $\mathbf{N1}$ denotes `IsReductionSetting`.
+
+The conclusion is
+
+$$
+\mathsf{algebraMap} \thinspace \Omega \thinspace C . F \thinspace a \in u \leftrightarrow a \in s . w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem algebraMap_mem_iff_of_reductionSetting
+    (H : IsReductionSetting k p C s u rd rp)
+    (a : Ω) :
+    algebraMap Ω C.F a ∈ u ↔ a ∈ s.w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["ReductionData"]
+    m2["NonconstantElement"]
+    m3["ValueOfUnit"]
+    m4["IntegralCoefficients"]
+    m5["Vanishing"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PlaceReduction.Defs](../PlaceReduction/Defs.lean) · [DivisorReduction.ReductionData](ReductionData.lean) · [PlaceReduction.NonconstantElement](../PlaceReduction/NonconstantElement.lean) · [PlaceReduction.ValueOfUnit](../PlaceReduction/ValueOfUnit.lean) · [DivisorReduction.IntegralCoefficients](IntegralCoefficients.lean) · [DivisorReduction.Vanishing](Vanishing.lean)
 
 ## Files here
 
@@ -101,5 +138,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConstantReduction | 2 | [DivisorReduction/Main02](Main02.lean) → [ConstantReduction/Main04](../ConstantReduction/Main04.lean) |
 | DivisorSpecialization | 2 | [DivisorReduction/DegreeZero](DegreeZero.lean) → [DivisorSpecialization/ReductionAtInfinity](../DivisorSpecialization/ReductionAtInfinity.lean) |
 | LogarithmicDerivative | 2 | [DivisorReduction/DivisorValuation](DivisorValuation.lean) → [LogarithmicDerivative/DivisorOfPower](../LogarithmicDerivative/DivisorOfPower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

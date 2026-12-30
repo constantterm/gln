@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Results/Main](..
 
 [AbstractNumberField/Main](Main.lean) → [Results/Main](../../../Main.lean) → [Results/All](../../../All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `Along.exists_symm`
 
-~~~lean
-theorem abelianVarieties : AbelianVarieties ∧ (Faltings → CitedAbelianVarietyFacts ∧ (TheoremB 2 → WeightsZeroOneIffAbelianVarieties)) :=
-~~~
+In this directory, [AbstractNumberField.TateModuleTransport](TateModuleTransport.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L18) at line 18
+- $( a : \mathsf{Along} \thinspace \sigma . \mathsf{symm} \thinspace X \thinspace X^{\prime} )$
 
-~~~lean
-structure IsWeightOne {E : Type} [Field E] (τ : E →+* ℂ) (ψ : Fam F n) (D : Factors F) : Prop where
-~~~
+The conclusion is
+
+$$
+\exists b : \mathsf{Along} \thinspace \sigma \thinspace X^{\prime} \thinspace X , a = b . \mathsf{symm}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Along.exists_symm
+    (a : Along σ.symm X X') :
+    ∃ b : Along σ X' X, a = b.symm
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["TateModuleTransport"]
+    m2["AdicTransport"]
+    m3["GaloisFormTransport"]
+    m4["GaloisInertia<br/>InExtensions"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Statements.Defs](../Statements/Defs.lean) · [AbstractNumberField.TateModuleTransport](TateModuleTransport.lean) · [ReciprocityModels.AdicTransport](../../NumberFields/ReciprocityModels/AdicTransport.lean) · [AbstractNumberField.GaloisFormTransport](GaloisFormTransport.lean) · [AbelianVarieties.GaloisInertiaInExtensions](../../../AllFields/AbelianVarieties/GaloisInertiaInExtensions.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFields | 5 | [AbstractNumberField/Main](Main.lean) → [AbelianVarieties/Assembly](../../../AllFields/AbelianVarieties/Assembly.lean) |
 | AnabelianGeometry | 4 | [AbstractNumberField/Statement](Statement.lean) → [Forms/DeRhamStatement](../../../../AnabelianGeometry/CoveringTowers/Forms/DeRhamStatement.lean) |
 | Main.lean | 1 | [AbstractNumberField/Main](Main.lean) → [Results/Main](../../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

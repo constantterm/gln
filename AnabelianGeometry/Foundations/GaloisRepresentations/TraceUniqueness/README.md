@@ -16,17 +16,54 @@ One exit from this directory is [Chebotarev](Chebotarev.lean), imported by [Galo
 
 [TraceUniqueness/Chebotarev](Chebotarev.lean) → [Purity/MainTheorems](../Purity/MainTheorems.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Chebotarev.lean](Chebotarev.lean#L70) at line 70
+## Statement of `algebraMap_const_mem_valuationSubring₂`
 
-~~~lean
-theorem galois_rep_unique_of_chebotarev : WeakChebotarevFunctionField → U0 := by
-~~~
+In this directory, [TraceUniqueness.Chebotarev](Chebotarev.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L42) at line 42
+- $( s : \mathbf{N1} \thinspace K )$
 
-~~~lean
-theorem rank_one_correspondence_of_lang : HCh → HAv → LanglandsCorrespondenceForAll → U0 → U1 := by
-~~~
+- $( c : \mathsf{ka} )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+\mathsf{algebraMap} \thinspace \mathsf{ka} \thinspace K \thinspace c \in s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem algebraMap_const_mem_valuationSubring₂
+    (s : ValuationSubring K)
+    (c : ka) :
+    algebraMap ka K c ∈ s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConjugateOfEqualTraces"]
+    m1["Chebotarev"]
+    m2["GaloisSide"]
+    m3["InfiniteConstants"]
+    m4["MainTheorems"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TraceUniqueness.ConjugateOfEqualTraces](ConjugateOfEqualTraces.lean) · [TraceUniqueness.Chebotarev](Chebotarev.lean) · [PurityGLn.GaloisSide](../../Statements/PurityGLn/GaloisSide.lean) · [AdditiveRelation.InfiniteConstants](../../FundamentalGroups/AdditiveRelation/InfiniteConstants.lean) · [Purity.MainTheorems](../Purity/MainTheorems.lean) · [FunctionFieldBaseChange.Main](../FunctionFieldBaseChange/Main.lean)
 
 ## Files here
 
@@ -62,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FiniteDeterminantTwist | 1 | [TraceUniqueness/Part01](Part01.lean) → [FiniteDeterminantTwist/Normalization](../FiniteDeterminantTwist/Normalization.lean) |
 | FunctionFieldBaseChange | 1 | [TraceUniqueness/Chebotarev](Chebotarev.lean) → [FunctionFieldBaseChange/Main](../FunctionFieldBaseChange/Main.lean) |
 | LFunctions | 1 | [TraceUniqueness/Part02](Part02.lean) → [LocalGammaFactor/Main](../../LFunctions/LocalGammaFactor/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [FiniteGroups](FiniteGroups.lean), imported by [
 
 [GroupHomology/FiniteGroups](FiniteGroups.lean) → [Parabolic/Finiteness](../Parabolic/Finiteness.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FiniteGroups.lean](FiniteGroups.lean#L13) at line 13
+## Statement of `mul_rep_inv_mem`
 
-~~~lean
-theorem finHom_of_finite {R G : Type} [CommRing R] [IsNoetherianRing R] [Group G] [Finite G] : FinHom R G := by
-~~~
+In this directory, [GroupHomology.InhomogeneousChainMap](InhomogeneousChainMap.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InfiniteCyclic.lean](InfiniteCyclic.lean#L14) at line 14
+- $( g : G )$
 
-~~~lean
-theorem finHom_int {R : Type} [CommRing R] [IsNoetherianRing R] : FinHom R (Multiplicative ℤ) :=
-~~~
+The conclusion is
+
+$$
+g \cdot ( \mathsf{rep} \thinspace \Gamma \thinspace g )^{-1} \in \Gamma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mul_rep_inv_mem
+    (g : G) :
+    g * (rep Γ g)⁻¹ ∈ Γ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Coboundary"]
+    m1["InhomogeneousChainMap"]
+    m2["TotallyComplex<br/>ArithmeticGroups"]
+    m3["NeatArithmeticGroups"]
+    m4["Tits"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[KroneckerCocycle.Coboundary](../../../../SolubleLayers/ZetaCocycles/KroneckerCocycle/Coboundary.lean) · [GroupHomology.InhomogeneousChainMap](InhomogeneousChainMap.lean) · [GroupHomology.TotallyComplexArithmeticGroups](TotallyComplexArithmeticGroups.lean) · [GroupHomology.NeatArithmeticGroups](NeatArithmeticGroups.lean) · [CompactSupportClasses.Tits](../../../../SolubleLayers/AutomorphicForms/CompactSupportClasses/Tits.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Parabolic | 5 | [GroupHomology/FiniteGroups](FiniteGroups.lean) → [Parabolic/Finiteness](../Parabolic/Finiteness.lean) |
 | Levi | 2 | [GroupHomology/FiniteGroups](FiniteGroups.lean) → [Levi/ArithmeticProducts](../Levi/ArithmeticProducts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

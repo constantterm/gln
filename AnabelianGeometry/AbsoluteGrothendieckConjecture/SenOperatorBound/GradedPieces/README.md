@@ -16,17 +16,47 @@ One exit from this directory is [CubicPart](CubicPart.lean), imported by [Absolu
 
 [GradedPieces/CubicPart](CubicPart.lean) → [SenOperatorBound/DepthFour](../DepthFour.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CubicPart.lean](CubicPart.lean#L85) at line 85
+## Statement of `low_of_mem_eigenvectorProducts`
 
-~~~lean
-theorem fallingFactorialRaisesLength_holds : FallingFactorialRaisesLength p := fun _ _ Θ hS =>
-~~~
+In this directory, [GradedPieces.EigenvectorSpan](EigenvectorSpan.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LengthFiltration.lean](LengthFiltration.lean#L43) at line 43
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem fallingFactorialFive_eq_zero_of_low_three (hS : Str p Θ) (y : W0 R 4 → ℂ_[p]) (hy : Low p 3 y) :
-~~~
+Here $\mathbf{N1}$ denotes `eigenvectorProducts`.
+
+The conclusion is
+
+$$
+\forall x \in \mathbf{N1} \thinspace p \thinspace \Theta \thinspace n , \mathsf{Low} \thinspace p \thinspace n \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem low_of_mem_eigenvectorProducts
+    (n : ℕ) :
+    ∀ x ∈ eigenvectorProducts p Θ n, Low p n x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HomogeneousParts"]
+    m1["EigenvectorSpan"]
+    m2["Defs"]
+    m3["EigenvectorProducts"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[GradedPieces.HomogeneousParts](HomogeneousParts.lean) · [GradedPieces.EigenvectorSpan](EigenvectorSpan.lean) · [SenOperatorBound.Defs](../Defs.lean) · [GradedPieces.EigenvectorProducts](EigenvectorProducts.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DepthFour.lean | 1 | [GradedPieces/CubicPart](CubicPart.lean) → [SenOperatorBound/DepthFour](../DepthFour.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

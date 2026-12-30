@@ -16,17 +16,55 @@ One exit from this directory is [Filtration](Filtration.lean), imported by [Cove
 
 [Cover/Filtration](Filtration.lean) → [Sheets/Main](../../Character/Cover/Sheets/Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Filtration.lean](Filtration.lean#L182) at line 182
+## Statement of `IsCoverFun.exists_modulus`
 
-~~~lean
-theorem Separates.iUnion {ι : Type*} [Countable ι] {N : ι → Set K} (hp : p.Prime) (h : ∀ i, V.Separates G p (N i)) :
-~~~
+In this directory, [Cover.FunctionLattice](FunctionLattice.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Quotient.lean](Quotient.lean#L152) at line 152
+- $( \mathsf{hy} : V . \mathsf{IsCoverFun} \thinspace y )$
 
-~~~lean
-theorem Frobenius.IsExactCover.hasMarks (base : G.HasBaseCurve P) (h : V.IsExactCover G 𝓠) {bad : Finset ℕ}
-~~~
+- $\lbrace \varepsilon : \mathbb{R} \rbrace$
+
+- $( \mathsf{pos} : 0 \lt \varepsilon )$
+
+The conclusion is
+
+$$
+\exists \rho \gt 0 , \forall \kappa \thinspace \kappa^{\prime} : K , \mathsf{dist} \thinspace \kappa \thinspace \kappa^{\prime} \lt \rho \to \forall u , \mathsf{dist} \thinspace ( y \thinspace \kappa \thinspace u ) \thinspace ( y \thinspace \kappa^{\prime} \thinspace u ) \lt \varepsilon
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsCoverFun.exists_modulus
+    (hy : V.IsCoverFun y)
+    {ε : ℝ}
+    (pos : 0 < ε) :
+    ∃ ρ > 0, ∀ κ κ' : K, dist κ κ' < ρ → ∀ u, dist (y κ u) (y κ' u) < ε
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MarksNearFrobenius"]
+    m1["FunctionLattice"]
+    m2["Lattice"]
+    m3["Filtration"]
+    m4["Limits"]
+    m5["Semistable"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Marks.MarksNearFrobenius](../Marks/MarksNearFrobenius.lean) · [Cover.FunctionLattice](FunctionLattice.lean) · [Family.Lattice](../Family/Lattice.lean) · [Cover.Filtration](Filtration.lean) · [Filtration.Limits](../Filtration/Limits.lean) · [Equidistribution.Semistable](../Equidistribution/Semistable.lean)
 
 ## Files here
 
@@ -61,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Separation | 2 | [Cover/FunctionLattice](FunctionLattice.lean) → [Separation/SeparatingFunction](../Separation/SeparatingFunction.lean) |
 | Equidistribution | 1 | [Cover/FunctionLattice](FunctionLattice.lean) → [Equidistribution/Semistable](../Equidistribution/Semistable.lean) |
 | Filtration | 1 | [Cover/FunctionLattice](FunctionLattice.lean) → [Filtration/Limits](../Filtration/Limits.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

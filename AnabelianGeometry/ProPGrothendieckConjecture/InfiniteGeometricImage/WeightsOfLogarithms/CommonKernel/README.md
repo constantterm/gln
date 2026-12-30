@@ -16,17 +16,52 @@ One exit from this directory is [ClassStabilizer](ClassStabilizer.lean), importe
 
 [CommonKernel/ClassStabilizer](ClassStabilizer.lean) → [AffineAction/Existence](../../AffineAction/Existence.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ClassStabilizer.lean](ClassStabilizer.lean#L51) at line 51
+## Statement of `eigenvalue_iff_charpoly_eval_eq_zero`
 
-~~~lean
-theorem lc_of (gs : ExistsInertiaFamily) (fx : NormalSubgroupNodeGivesNode) (fu : NearIdentityNodeStatement) (c6 : C6) (cn : GeometricInertiaCommonNode) : LC := by
-~~~
+In this directory, [CommonKernel.SmallElements](SmallElements.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Normalizer.lean](Normalizer.lean#L58) at line 58
+- $\lbrace N : \mathsf{End} \thinspace C \thinspace V \rbrace$
 
-~~~lean
-theorem proTwoSectionsEllipticCurve_of_logKernelRoots (vu : InertiaLongWordsVanish) (c6 : C6) (xp : InertiaLogKernelRoots) (f1 : F1) (uf : UF') : GeometricInertiaCommonNode := fun p _ Y Z 𝓦 Θ h2 sw so m…
-~~~
+- $\lbrace z : C \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{wcE} \thinspace N \thinspace z \leftrightarrow N . \mathsf{charpoly} . \mathsf{eval} \thinspace z = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eigenvalue_iff_charpoly_eval_eq_zero
+    {N : End C V}
+    {z : C} :
+    wcE N z ↔ N.charpoly.eval z = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LayerHomology"]
+    m1["SmallElements"]
+    m2["ConstantsProjection"]
+    m3["TangentMaps"]
+    m4["Main"]
+    m5["NodeAlongLine"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CommonKernel.LayerHomology](LayerHomology.lean) · [CommonKernel.SmallElements](SmallElements.lean) · [WeightCriterion.ConstantsProjection](../../../SurfaceGroupActions/WeightCriterion/ConstantsProjection.lean) · [LieAlgebra.TangentMaps](../../../MarkedExtensions/UnipotentPart/LieAlgebra/TangentMaps.lean) · [CommonKernel.Main](Main.lean) · [CyclotomicWeights.NodeAlongLine](../../CyclotomicWeights/NodeAlongLine.lean)
 
 ## Files here
 
@@ -69,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 6 | [CommonKernel/ClassStabilizer](ClassStabilizer.lean) → [InfiniteGeometricImage/Main](../../Main.lean) |
 | Weights | 5 | [CommonKernel/LayerHomology](LayerHomology.lean) → [Weights/Part01](../Weights/Part01.lean) |
 | Triangularization | 3 | [CommonKernel/LayerHomology](LayerHomology.lean) → [Triangularization/Part02](../Triangularization/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [Basic](Basic.lean), imported by [HeightLimitLat
 
 [Heights/Basic](Basic.lean) → [ComplexReduction/Main](../ComplexReduction/Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L74) at line 74
+## Statement of `far_invert`
 
-~~~lean
-theorem htLaws₀ (dg : Degree A) (F : FormLaws) (T : TauLaws dg) : ∃ C, HtLaws₀ dg C := by
-~~~
+In this directory, [Heights.AbelianReduction](AbelianReduction.lean#L172) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RationalMatrixIndex.lean](RationalMatrixIndex.lean#L157) at line 157
+- $( h : \mathsf{Sieg} \thinspace \Omega )$
 
-~~~lean
-theorem tauLaws : TauLaws dg where
-~~~
+- $( i )$
+
+Here $\mathbf{N1}$ denotes `IsSymplecticMatrix`.
+
+The conclusion is
+
+$$
+\exists \beta \thinspace u \thinspace A , \mathsf{Act} \thinspace \beta \thinspace \Omega \thinspace u \thinspace A \land \mathbf{N1} \thinspace \beta \land A . \mathsf{det} = \Omega \thinspace i \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem far_invert
+    (h : Sieg Ω)
+    (i) :
+    ∃ β u A, Act β Ω u A ∧ IsSymplecticMatrix β ∧ A.det = Ω i i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SiegelHodgeLocus.Defs"]
+    m1["AbelianReduction"]
+    m2["Existence"]
+    m3["SiegelSet.Defs"]
+    m4["Classical<br/>PropertiesProofs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SiegelHodgeLocus.Defs](../../../MumfordTate/TateForms/ModuliSpaces/SiegelHodgeLocus/Defs.lean) · [Heights.AbelianReduction](AbelianReduction.lean) · [SymplecticFrames.Existence](../../../MumfordTate/TateForms/RealGroups/SymplecticFrames/Existence.lean) · [SiegelSet.Defs](../../../MumfordTate/ThetaModels/AbelianVarieties/SiegelSet/Defs.lean) · [ThetaSeries.ClassicalPropertiesProofs](../../SiegelFamilies/ThetaSeries/ClassicalPropertiesProofs.lean)
 
 ## Files here
 
@@ -64,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Cones | 1 | [Heights/Laws](Laws.lean) → [Cones/ReductionKeepsMeets](../Cones/ReductionKeepsMeets.lean) |
 | Lengths | 1 | [Heights/Comparison](Comparison.lean) → [Lengths/MonotoneModular](../Lengths/MonotoneModular.lean) |
 | NumberFieldCharts | 1 | [Heights/Laws](Laws.lean) → [NumberFieldCharts/EmbeddingCoordinates](../NumberFieldCharts/EmbeddingCoordinates.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

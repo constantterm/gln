@@ -16,17 +16,47 @@ One exit from this directory is [Approximants](Approximants.lean), imported by [
 
 [StrongCurve/Approximants](Approximants.lean) → [HarderNarasimhan/StrongCurve](../StrongCurve.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Approximants.lean](Approximants.lean#L99) at line 99
+## Statement of `Q_succ`
 
-~~~lean
-theorem contact_bound_of_tendsto {h : CurveFiltration Λ M} (hh : Tendsto (app Λ N z) atTop (𝓝 h)) (h2 : 2 ≤ N.card) {s : OnePoint K}
-~~~
+In this directory, [StrongCurve.FrobeniusDescent](FrobeniusDescent.lean#L86) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrobeniusDescent.lean](FrobeniusDescent.lean#L122) at line 122
+- $( f : \mathbb{N} )$
 
-~~~lean
-theorem isHarderNarasimhan_of_frobenius_iterate (f : ℕ) {g : CurveFiltration Λ M}
-~~~
+The conclusion is
+
+$$
+\Lambda . Q \thinspace ( f + 1 ) = \Lambda . q \cdot \Lambda . Q \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Q_succ
+    (f : ℕ) :
+    Λ.Q (f + 1) = Λ.q * Λ.Q f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HarderNarasimhanCurves"]
+    m1["FrobeniusDescent"]
+    m2["Approximants"]
+    m3["LevelZeroCurves"]
+    m4["StrongCurve"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[HarderNarasimhan.HarderNarasimhanCurves](../HarderNarasimhanCurves.lean) · [StrongCurve.FrobeniusDescent](FrobeniusDescent.lean) · [StrongCurve.Approximants](Approximants.lean) · [Lifts.LevelZeroCurves](../../JetTheory/Lifts/LevelZeroCurves.lean) · [HarderNarasimhan.StrongCurve](../StrongCurve.lean)
 
 ## Files here
 
@@ -54,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | StrongCurve.lean | 1 | [StrongCurve/Approximants](Approximants.lean) → [HarderNarasimhan/StrongCurve](../StrongCurve.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

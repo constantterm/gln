@@ -16,17 +16,52 @@ One exit from this directory is [TriangularModMaximalIdeal](TriangularModMaximal
 
 [Matrices/TriangularModMaximalIdeal](TriangularModMaximalIdeal.lean) → [TaylorWilesLevel/TameSums](../../HeckeAlgebras/TaylorWilesLevel/TameSums.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TriangularModMaximalIdeal.lean](TriangularModMaximalIdeal.lean#L1259) at line 1259
+## Statement of `memGal`
 
-~~~lean
-lemma mk_card (v : V) : (Finset.univ.filter fun e => (mkLoc E hc hE pa hpa ϖ hϖ).pl e = v).card =
-~~~
+In this directory, [Matrices.JordanTypes](JordanTypes.lean#L294) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JordanTypes.lean](JordanTypes.lean#L1401) at line 1401
+- $\lbrace K : \mathsf{Fld} \rbrace$
 
-~~~lean
-theorem symmetricPowerProduct_one : symmetricPowerProduct₂ k e (1 : Fin s → Matrix (Fin 2) (Fin 2) A) = 1 := by
-~~~
+- $\lbrace g : G \rbrace$
+
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace K \leftrightarrow \forall x \in K , g \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem memGal
+    {K : Fld}
+    {g : G} :
+    g ∈ Gal K ↔ ∀ x ∈ K, g x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RankTwoIdentities"]
+    m1["JordanTypes"]
+    m2["UnramifiedCrystalline"]
+    m3["HodgeTateWeights"]
+    m4["UnramifiedParameter"]
+    m5["Existence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Matrices.RankTwoIdentities](RankTwoIdentities.lean) · [Matrices.JordanTypes](JordanTypes.lean) · [AdmissibleRepresentations.UnramifiedCrystalline](../../../../Functoriality/SmallRank/PadicHodgeTheory/AdmissibleRepresentations/UnramifiedCrystalline.lean) · [AdmissibleRepresentations.HodgeTateWeights](../../../../Functoriality/SmallRank/PadicHodgeTheory/AdmissibleRepresentations/HodgeTateWeights.lean) · [DihedralAutomorphy.UnramifiedParameter](../../../../ArtinConjecture/GaloisFields/AutomorphicForms/DihedralAutomorphy/UnramifiedParameter.lean) · [RankTwoBlocks.Existence](../../GaloisRepresentations/RankTwoBlocks/Existence.lean)
 
 ## Files here
 
@@ -69,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EllipticCurves | 5 | [Matrices/UltrametricPerturbation](UltrametricPerturbation.lean) → [MonodromyOverP/Statements](../../EllipticCurves/MonodromyOverP/Statements.lean) |
 | Families | 4 | [Matrices/TriangularModMaximalIdeal](TriangularModMaximalIdeal.lean) → [WeightFlag/ChangeOfFrame](../../Families/WeightFlag/ChangeOfFrame.lean) |
 | ArtinConjecture | 3 | [Matrices/JordanTypes](JordanTypes.lean) → [DihedralAutomorphy/UnramifiedParameter](../../../../ArtinConjecture/GaloisFields/AutomorphicForms/DihedralAutomorphy/UnramifiedParameter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

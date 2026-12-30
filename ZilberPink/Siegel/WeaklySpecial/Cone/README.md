@@ -16,11 +16,53 @@ One exit from this directory is [ZariskiClosure](ZariskiClosure.lean), imported 
 
 [Cone/ZariskiClosure](ZariskiClosure.lean) → [Assembly/Main](../../Assembly/Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ZariskiClosure.lean](ZariskiClosure.lean#L188) at line 188
+## Statement of `act_inv_act`
 
-~~~lean
-theorem cone_of_fill (hF : ImmersedSubsetFillsVariety) : ConeFillsClosure := by
-~~~
+In this directory, [Cone.ZariskiClosure](ZariskiClosure.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \gamma : \mathsf{Sp} \thinspace g )$
+
+- $\lbrace \tau : \mathsf{Pt} \thinspace g \rbrace$
+
+- $( h \tau : \tau \in \mathsf{siegel} \thinspace g )$
+
+The conclusion is
+
+$$
+\mathsf{act} \thinspace ( \gamma^{-1} ) . 1 \thinspace ( \mathsf{act} \thinspace \gamma . 1 \thinspace \tau ) = \tau
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem act_inv_act
+    (γ : Sp g)
+    {τ : Pt g}
+    (hτ : τ ∈ siegel g) :
+    act (γ⁻¹).1 (act γ.1 τ) = τ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SiegelMethodStatements"]
+    m1["ZariskiClosure"]
+    m2["LocalFiniteness"]
+    m3["SymplecticAction"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Siegel.SiegelMethodStatements](../../SiegelMethodStatements.lean) · [Cone.ZariskiClosure](ZariskiClosure.lean) · [WeaklySpecial.LocalFiniteness](../LocalFiniteness.lean) · [WeaklySpecial.SymplecticAction](../SymplecticAction.lean) · [Assembly.Main](../../Assembly/Main.lean)
 
 ## Files here
 
@@ -49,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [Cone/ZariskiClosure](ZariskiClosure.lean) → [Assembly/Main](../../Assembly/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

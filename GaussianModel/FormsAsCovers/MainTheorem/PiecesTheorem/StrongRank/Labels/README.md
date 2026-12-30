@@ -16,17 +16,53 @@ One exit from this directory is [ToleranceMonotone](ToleranceMonotone.lean), imp
 
 [Labels/ToleranceMonotone](ToleranceMonotone.lean) → [MainTheorem/FlowFixedPoints](../../../MainTheorem/FlowFixedPoints.lean) → … 7 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [ToleranceMonotone.lean](ToleranceMonotone.lean#L46) at line 46
+## Statement of `Strong.exists_share`
 
-~~~lean
-theorem TestedTerm.ties_and_tops_mono_gap {x : Query.Task place} {r} (t : 𝒮.TestedTerm w count apart x r) {fixed pos j V A B} (le : A ≤ B)
-~~~
+In this directory, [Labels.SolutionBounds](SolutionBounds.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PowerCellComparison.lean](PowerCellComparison.lean#L18) at line 18
+- $\lbrace \varepsilon : \mathbb{R} \rbrace$
 
-~~~lean
-theorem eventually_isRead {G : Given} (C : Choices G) [C.HasGrids] (a : Fin 2 → signs) [Closed.IsCover C.surface.F] (A : C.FilterPositions) (K : ℕ) (wide : Generic.reach C.dim ≤ K + 2 * C.dim + 2) {c : ℝ}
-~~~
+- $( \mathsf{pos} : 0 \lt \varepsilon )$
+
+- $( x : \mathbb{R} )$
+
+The conclusion is
+
+$$
+\exists m : \mathbb{N} , 0 \lt m \land ( m : \mathbb{R} )^{-1} \cdot x \le \varepsilon
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Strong.exists_share
+    {ε : ℝ}
+    (pos : 0 < ε)
+    (x : ℝ) :
+    ∃ m : ℕ, 0 < m ∧ (m : ℝ)⁻¹ * x ≤ ε
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SolutionBound"]
+    m1["SolutionBounds"]
+    m2["StrongNorm"]
+    m3["BoundaryEquation"]
+    m4["EventualDensityMeans"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Terms.SolutionBound](../../Terms/SolutionBound.lean) · [Labels.SolutionBounds](SolutionBounds.lean) · [Uniform.StrongNorm](../../../Fibres/Refinement/Uniform/StrongNorm.lean) · [Norm.BoundaryEquation](../../Norm/BoundaryEquation.lean) · [Labels.EventualDensityMeans](EventualDensityMeans.lean)
 
 ## Files here
 
@@ -90,5 +126,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Faces | 5 | [Labels/TestEquality](TestEquality.lean) → [Faces/TermView](../Faces/TermView.lean) |
 | GeometricRank | 5 | [Labels/CellComparison](CellComparison.lean) → [GeometricRank/Existence](../GeometricRank/Existence.lean) |
 | Lift | 1 | [Labels/Constants](Constants.lean) → [Conclusion/MeanValue](../../Lift/Conclusion/MeanValue.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

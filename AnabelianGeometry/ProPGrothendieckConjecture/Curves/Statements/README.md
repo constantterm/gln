@@ -16,17 +16,49 @@ One exit from this directory is [Part03](Part03.lean), imported by [Curves/Part0
 
 [Statements/Part03](Part03.lean) → [Part03/Part01](../Part03/Part01.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part03.lean](Part03.lean#L13) at line 13
+## Statement of `mem_dsB_iff_mem_Ch`
 
-~~~lean
-def ActAlikeAlong (k k' : Q → Q) : Prop := ∀ c ∈ ContinuousTwistedCocycles ψ, ∀ y z z' : O, z = k y → z' = k' y → ψ z = 1 → c z = c z'
-~~~
+In a related module on the import path, [Part05.Part21](../Part05/Part21.lean#L76) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part07.lean](Part07.lean#L10) at line 10
+- $\lbrace a : F \rbrace$
 
-~~~lean
-def IsNormalFormOfCurve : Prop := (∃ B : Finset T.KK, N = Subfield.closure (B ∪ Set.range fun c : ℚ_[p] => algebraMap (Qb p) _ (algebraMap _ _ c))) ∧ adjoin (Qb p) (N : Set T.KK) = fx _ T.af ⊤ ∧ Normal …
-~~~
+The conclusion is
+
+$$
+a \in \mathsf{dsB} \thinspace L \thinspace y \leftrightarrow a \in \mathsf{ModelChart} \thinspace L \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_dsB_iff_mem_Ch
+    {a : F} :
+    a ∈ dsB L y ↔ a ∈ ModelChart L y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part05"]
+    m1["Part21"]
+    m2["Part04"]
+    m3["Part11"]
+    m4["Part28"]
+    m5["Part03"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[Statements.Part05](Part05.lean) · [Part05.Part21](../Part05/Part21.lean) · [Statements.Part04](Part04.lean) · [Statements.Part11](Part11.lean) · [Reduction.Part28](../../LemmasTwo/Part26/Reduction/Part28.lean) · [Part05.Part03](../Part05/Part03.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LemmasNineteen | 12 | [Statements/Part11](Part11.lean) → [LemmasNineteen/Part10](../LemmasNineteen/Part10.lean) |
 | Part02 | 12 | [Statements/Part02](Part02.lean) → [Part02/Part02](../Part02/Part02.lean) |
 | Part05 | 11 | [Statements/Part05](Part05.lean) → [Part05/Part03](../Part05/Part03.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

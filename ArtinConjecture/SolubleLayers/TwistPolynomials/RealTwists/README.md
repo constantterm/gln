@@ -16,17 +16,47 @@ One exit from this directory is [SuitableCharacters](SuitableCharacters.lean), i
 
 [RealTwists/SuitableCharacters](SuitableCharacters.lean) → [TwistPolynomials/RealTwists](../RealTwists.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SuitableCharacters.lean](SuitableCharacters.lean#L136) at line 136
+## Statement of `pminor_empty`
 
-~~~lean
-theorem of_suitable [Nonempty ι] (h : C.Passes L χ w) (u : ∀ z ∈ Z, C.Unr L χ z) : aeval (C.A L χ w).uncurry f = 0 := by
-~~~
+In this directory, [RealTwists.Algebra](Algebra.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Blocks.lean](Blocks.lean#L57) at line 57
+- $( G : \mathsf{Matrix} \thinspace \iota \thinspace \iota \thinspace K )$
 
-~~~lean
-theorem exists_blocks (h : C.Passes L χ w) (ha : C.Anti L χ) (hL : IsFld D L) (hw : Lines D L w id) (s : C.SeesAll L Z w) (hψ : C.Suitable L Z w k ψ)
-~~~
+The conclusion is
+
+$$
+\mathsf{pminor} \thinspace G \thinspace \varnothing = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pminor_empty
+    (G : Matrix ι ι K) :
+    pminor G ∅ = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Minors"]
+    m1["Algebra"]
+    m2["Blocks"]
+    m3["Integrality"]
+    m4["SuitableCharacters"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[TwistPolynomials.Minors](../Minors.lean) · [RealTwists.Algebra](Algebra.lean) · [RealTwists.Blocks](Blocks.lean) · [Specialisation.Integrality](../CanonicalMatrices/Specialisation/Integrality.lean) · [RealTwists.SuitableCharacters](SuitableCharacters.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RealTwists.lean | 1 | [RealTwists/SuitableCharacters](SuitableCharacters.lean) → [TwistPolynomials/RealTwists](../RealTwists.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

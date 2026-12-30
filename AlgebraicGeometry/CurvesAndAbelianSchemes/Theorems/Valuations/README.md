@@ -16,17 +16,51 @@ One exit from this directory is [ValuationExtensions/ResidueFieldAlgebraicallyCl
 
 [ValuationExtensions/ResidueFieldAlgebraicallyClosed](ValuationExtensions/ResidueFieldAlgebraicallyClosed.lean) → [Lefschetz/TraceExtension](../../../../Functoriality/SmallRank/EtaleCohomology/Lefschetz/TraceExtension.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ValuationExtensions/ResidueFieldAlgebraicallyClosed.lean](ValuationExtensions/ResidueFieldAlgebraicallyClosed.lean#L67) at line 67
+## Statement of `_root_.ValuationSubring.mem_center_iff`
 
-~~~lean
-theorem ValuationSubring.isAlgClosed_residueField {K : Type*} [Field K] [IsAlgClosed K]
-~~~
+In this subtree, [DecompositionInertia.InertiaFieldDiscreteValuation](DecompositionInertia/InertiaFieldDiscreteValuation.lean#L341) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Henselian/AlgebraicallyClosedField.lean](Henselian/AlgebraicallyClosedField.lean#L131) at line 131
+- $\lbrace b : \mathbf{N1} \thinspace \mathbb{Z} \thinspace ( \mathbf{N2} \thinspace \mathbb{Q} ) \rbrace$
 
-~~~lean
-theorem ValuationSubring.henselianLocalRing_of_isAlgClosed {L : Type*} [Field L] [IsAlgClosed L] (A : ValuationSubring L) : HenselianLocalRing A := by p2m_exact_reverting @_root_.FermatProofs.S_Valuatio…
-~~~
+Here $\mathbf{N1}$ denotes `integralClosure`, $\mathbf{N2}$ denotes `AlgebraicClosure`.
+
+The conclusion is
+
+$$
+b \in A . \mathsf{center} \leftrightarrow A . \mathsf{valuation} \thinspace b \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem _root_.ValuationSubring.mem_center_iff
+    {b : integralClosure ℤ (AlgebraicClosure ℚ)} :
+    b ∈ A.center ↔ A.valuation b < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["InertiaField<br/>DiscreteValuation"]
+    m2["Statements"]
+    m3["Ramification"]
+    m4["InertiaField"]
+    m5["ValuationRing<br/>Homomorphisms"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Proofs.OpenCommand](../../Proofs/OpenCommand.lean) · [DecompositionInertia.InertiaFieldDiscreteValuation](DecompositionInertia/InertiaFieldDiscreteValuation.lean) · [Compatibility.Statements](../../../../ForMathlib/Compatibility/Statements.lean) · [FreyCurve.Ramification](../../Definitions/FreyCurve/Ramification.lean) · [CanonicalLifts.InertiaField](../../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/CanonicalLifts/InertiaField.lean) · [AbelianSchemes.ValuationRingHomomorphisms](../../../../Functoriality/SmallRank/AbelianVarieties/AbelianSchemes/ValuationRingHomomorphisms.lean)
 
 ## Subdirectories
 
@@ -60,5 +94,3 @@ theorem ValuationSubring.henselianLocalRing_of_isAlgClosed {L : Type*} [Field L]
 | Motives | 9 | [DiscreteValuationRings/AdicCompletion](DiscreteValuationRings/AdicCompletion.lean) → [NeronOggShafarevich/CompletionIntegralClosure](../../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/NeronOggShafarevich/CompletionIntegralClosure.lean) |
 | Proofs | 4 | [DecompositionInertia/FrobeniusOnRootsOfUnity](DecompositionInertia/FrobeniusOnRootsOfUnity.lean) → [WeierstrassTateModule/DeterminantFrobenius](../../Proofs/WeierstrassTateModule/DeterminantFrobenius.lean) |
 | Schemes | 3 | [DiscreteValuationRings/DominatingLocalRing](DiscreteValuationRings/DominatingLocalRing.lean) → [NoetherianApproximation/GeometricallyConnectedModel](../Schemes/NoetherianApproximation/GeometricallyConnectedModel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

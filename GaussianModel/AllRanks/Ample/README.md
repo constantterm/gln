@@ -16,17 +16,47 @@ One exit from this directory is [Balls](Balls.lean), imported by [AllRanks/Chart
 
 [Ample/Balls](Balls.lean) → [Chart/Cover](../Chart/Cover.lean) → … 9 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Balls.lean](Balls.lean#L178) at line 178
+## Statement of `out`
 
-~~~lean
-theorem central_of_height {R : ℝ} (h : B.HeightLE R) (l : (n + N.den) * R ≤ r) : Central r B := by
-~~~
+In this directory, [Ample.Order](Order.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L73) at line 73
+- $( h : \mathbf{N1} \thinspace R \thinspace P )$
 
-~~~lean
-theorem ample_total (h : Basic R N χ) (ψ0 : ∀ u, 0 ≤ ψ u) (ψ1 : 0 < ψ 0) (hr : Bounded R r) :
-~~~
+Here $\mathbf{N1}$ denotes `AuxOrderCondition`.
+
+The conclusion is
+
+$$
+\exists b , \mathsf{Bounded} \thinspace R \thinspace b \land ( \forall i , 1 \le b \thinspace i ) \land \forall i , P \thinspace i \thinspace ( b \thinspace i )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem out
+    (h : AuxOrderCondition R P) :
+    ∃ b, Bounded R b ∧ (∀ i, 1 ≤ b i) ∧ ∀ i, P i (b i)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BoundedFamilies"]
+    m1["Order"]
+    m2["Cone"]
+    m3["Quadratically<br/>Differentiable"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Limit.BoundedFamilies](../Limit/BoundedFamilies.lean) · [Ample.Order](Order.lean) · [Ample.Cone](Cone.lean) · [Ample.QuadraticallyDifferentiable](QuadraticallyDifferentiable.lean)
 
 ## Files here
 
@@ -86,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Chart | 2 | [Ample/Balls](Balls.lean) → [Chart/Cover](../Chart/Cover.lean) |
 | EntryTimes | 2 | [Ample/Balls](Balls.lean) → [HodgeClassCombinations/ShortAtomCount](../EntryTimes/HodgeClassCombinations/ShortAtomCount.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

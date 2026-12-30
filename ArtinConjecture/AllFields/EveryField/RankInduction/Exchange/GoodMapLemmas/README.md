@@ -16,17 +16,49 @@ One exit from this directory is [CyclicResolutions](CyclicResolutions.lean), imp
 
 [GoodMapLemmas/CyclicResolutions](CyclicResolutions.lean) → [Join/PrimitiveIdempotents](../Join/PrimitiveIdempotents.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [CyclicResolutions.lean](CyclicResolutions.lean#L113) at line 113
+## Statement of `IsAug.bot`
 
-~~~lean
-theorem isRes_tens {ψ : B →+* B'} (fl : ψ.Flat) : IsRes ((ArtinAllFields.OperatorCalculus.tens ψ).cx.obj P) j (I.map ψ) := by
-~~~
+In this directory, [GoodMapLemmas.CyclicResolutions](CyclicResolutions.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Independence.lean](Independence.lean#L131) at line 131
+- $\lbrace z \rbrace$
 
-~~~lean
-theorem GoodMapLemmas.derivations {K : Type} [Field K] [Algebra B K] [IsLocalHom (algebraMap B K)] (ne : I ≠ ⊤) (D : Fin c → Derivation ℤ B K)
-~~~
+The conclusion is
+
+$$
+z \in \mathsf{boundary}_{2} \thinspace P \thinspace \bot \thinspace j \leftrightarrow \varepsilon \thinspace z \in I
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsAug.bot
+    {z} :
+    z ∈ boundary₂ P ⊥ j ↔ ε z ∈ I
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["CyclicResolutions"]
+    m2["OperatorDefs"]
+    m3["GradedMapCalculus"]
+    m4["Independent<br/>SequenceInduction"]
+    m5["PrimitiveIdempotents"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../../../ForMathlib/Compatibility/MemLp.lean) · [GoodMapLemmas.CyclicResolutions](CyclicResolutions.lean) · [RigidSpaces.OperatorDefs](../../../../RigidSpaces/OperatorDefs.lean) · [Frames.GradedMapCalculus](../../../../PatchedComplexes/Frames/GradedMapCalculus.lean) · [GoodMapLemmas.IndependentSequenceInduction](IndependentSequenceInduction.lean) · [Join.PrimitiveIdempotents](../Join/PrimitiveIdempotents.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Purity | 2 | [GoodMapLemmas/CyclicResolutions](CyclicResolutions.lean) → [SiteLemmas/RegularSequences](../../Purity/ArcLemmas/SiteLemmas/RegularSequences.lean) |
 | AllFieldsProofs | 1 | [GoodMapLemmas/Independence](Independence.lean) → [ResolutionQuotient/RegularSequence](../../../../../AllFieldsProofs/EveryField/ResolutionQuotient/RegularSequence.lean) |
 | GoodMaps.lean | 1 | [GoodMapLemmas/IndependentSequenceInduction](IndependentSequenceInduction.lean) → [Exchange/GoodMaps](../GoodMaps.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

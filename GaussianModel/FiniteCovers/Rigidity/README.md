@@ -16,17 +16,53 @@ One exit from this directory is [Statement](Statement.lean), imported by [Gaussi
 
 [Rigidity/Statement](Statement.lean) → [FiniteCovers/MainTheoremPart01](../MainTheoremPart01.lean) → [FiniteCovers/MainTheoremPart03](../MainTheoremPart03.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L37) at line 37
+## Statement of `exists_gauge`
 
-~~~lean
-theorem Stage.superrigidity {L : Lin} [World L] [Sheaves L] [Places L] {Z : Flow} (S : Stage L Z) (R : Rep Z) (all : ∀ z, z ∈ R.H)
-~~~
+In this directory, [Rigidity.LipschitzFunctions](LipschitzFunctions.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L45) at line 45
+- $[ \mathsf{Finite} \thinspace \iota ]$
 
-~~~lean
-theorem HasClasses.finite_range (h : S.HasClasses q Λ) (w : R.IsWeil Λ) (a : R.a = 0) : (Set.range R.ρ).Finite := by
-~~~
+- $\lbrace d : \iota \to Z \to \mathbb{R} \rbrace$
+
+- $( h : \forall i , \mathsf{IsGauge} \thinspace ( d \thinspace i ) )$
+
+The conclusion is
+
+$$
+\exists e , \mathsf{IsGauge} \thinspace e \land \forall i , d \thinspace i \le e
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_gauge
+    [Finite ι]
+    {d : ι → Z → ℝ}
+    (h : ∀ i, IsGauge (d i)) :
+    ∃ e, IsGauge e ∧ ∀ i, d i ≤ e
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LinearFlows"]
+    m1["LipschitzFunctions"]
+    m2["Regions"]
+    m3["PossibleValues"]
+    m4["LevelFits"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Cells.LinearFlows](../Cells/LinearFlows.lean) · [Rigidity.LipschitzFunctions](LipschitzFunctions.lean) · [YoungMeasures.Regions](YoungMeasures/Regions.lean) · [Superrigidity.PossibleValues](Superrigidity/PossibleValues.lean) · [LevelInduction.LevelFits](LevelInduction/LevelFits.lean)
 
 ## Subdirectories
 
@@ -82,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | IsolatedValues | 1 | [Rigidity/IsolationHypotheses](IsolationHypotheses.lean) → [Poles/Growth](../IsolatedValues/Poles/Growth.lean) |
 | MainTheoremPart01.lean | 1 | [Rigidity/Statement](Statement.lean) → [FiniteCovers/MainTheoremPart01](../MainTheoremPart01.lean) |
 | Statement | 1 | [Rigidity/IsolationHypotheses](IsolationHypotheses.lean) → [Statement/Purity](../Statement/Purity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

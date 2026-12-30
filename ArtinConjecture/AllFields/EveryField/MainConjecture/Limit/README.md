@@ -16,17 +16,47 @@ One exit from this directory is [XiElement](XiElement.lean), imported by [EveryF
 
 [Limit/XiElement](XiElement.lean) → [MainConjecture/Limit](../Limit.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [XiElement.lean](XiElement.lean#L191) at line 191
+## Statement of `mem_openKernel`
 
-~~~lean
-theorem star_nil {a' : ∀ m, 𝔸 R (S' m).LevelClassGroup} {a} (h : IsLim a' a) (hX : ∀ w ∈ X, w.IsFixed) (tt : Stages T T') {e : ℕ} (nil : maximalIdeal R' ^ e = ⊥)
-~~~
+In this directory, [Limit.Fibre](Fibre.lean#L108) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Euler.lean](Euler.lean#L48) at line 48
+- $( x )$
 
-~~~lean
-theorem eul_lim (tt : Stages T T') {ι Λ A : Type} {Λ' : ℕ → Type} [Fintype ι] [DecidableEq ι] [CommRing Λ] [CommRing A] [∀ m, CommRing (Λ' m)]
-~~~
+The conclusion is
+
+$$
+x \in \mathsf{openKernel} \thinspace f \leftrightarrow f \thinspace x = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_openKernel
+    (x) :
+    x ∈ openKernel f ↔ f x = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["Fibre"]
+    m2["Ring"]
+    m3["Measures"]
+    m4["Test"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Compatibility.MemLp](../../../../../ForMathlib/Compatibility/MemLp.lean) · [Limit.Fibre](Fibre.lean) · [MainConjecture.Ring](../Ring.lean) · [LimitFields.Measures](../../../../SolubleLayers/SelmerGroups/LimitFields/Measures.lean) · [Limit.Test](Test.lean)
 
 ## Files here
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Operators | 2 | [Limit/Euler](Euler.lean) → [Period/EulerProduct](../../Operators/RankOneMainConjecture/Period/EulerProduct.lean) |
 | AllFieldsProofs | 1 | [Limit/Euler](Euler.lean) → [CuspidalWeights/Chebotarev](../../../../AllFieldsProofs/EveryField/CuspidalWeights/Chebotarev.lean) |
 | Core | 1 | [Limit/Defs](Defs.lean) → [Core/Tuples](../Core/Tuples.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

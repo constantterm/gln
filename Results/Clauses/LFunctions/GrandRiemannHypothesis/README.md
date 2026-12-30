@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [Results/Main](..
 
 [GrandRiemannHypothesis/Main](Main.lean) → [Results/Main](../../../Main.lean) → [Results/All](../../../All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `dim`
 
-~~~lean
-theorem MainClauses.ArithmeticGeometry.grand_riemann_hypothesis_holds : MainClauses.ArithmeticGeometry.Grand :=
-~~~
+In this directory, [GrandRiemannHypothesis.Assembly](Assembly.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Assembly.lean](Assembly.lean#L242) at line 242
+- $( A : \mathsf{Isob} \thinspace k )$
 
-~~~lean
-theorem glue (E : St_euler) (O : St_order) (art : TotallyRealModularity.EllipticConductor.EpsilonExponentArtinConductor) (G : LanglandsGroup) (H : GrandRiemannWithPoles) (P : Pairs) (L : Lift.GrandRiemann)
-~~~
+- $( v )$
+
+Here $\mathbf{N1}$ denotes `finiteParameter`, $\mathbf{N2}$ denotes `AutomorphicTensorProduct`.
+
+The conclusion is
+
+$$
+\mathsf{parameterDim} \thinspace ( \mathbf{N1} \thinspace ( \mathsf{ptV} \thinspace k \thinspace v ) \thinspace A ) = \mathbf{N2} . \mathsf{rank} \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dim
+    (A : Isob k)
+    (v) :
+    parameterDim (finiteParameter (ptV k v) A) = AutomorphicTensorProduct.rank A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Assembly"]
+    m2["RiemannHypothesis"]
+    m3["ParameterAlgebra"]
+    m4["Main"]
+    m5["RealExponents"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GrandRiemannHypothesis.Statement](Statement.lean) · [GrandRiemannHypothesis.Assembly](Assembly.lean) · [RankinSelberg.RiemannHypothesis](../RankinSelberg/RiemannHypothesis.lean) · [SymmetricPowerDeduction.ParameterAlgebra](../../../../Functoriality/SmallRank/AutomorphicForms/SymmetricPowerDeduction/ParameterAlgebra.lean) · [GrandRiemannHypothesis.Main](Main.lean) · [CuspFormCorrespondence.RealExponents](../../AutomorphicForms/CuspFormCorrespondence/RealExponents.lean)
 
 ## Files here
 
@@ -64,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFields | 2 | [GrandRiemannHypothesis/Main](Main.lean) → [WeilForm/Main](../../../AllFields/WeilForm/Main.lean) |
 | Main.lean | 1 | [GrandRiemannHypothesis/Main](Main.lean) → [Results/Main](../../../Main.lean) |
 | NumberFields | 1 | [GrandRiemannHypothesis/Assembly](Assembly.lean) → [ReciprocityModels/LocalFactors](../../NumberFields/ReciprocityModels/LocalFactors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [HeckePolynomial](HeckePolynomial.lean), importe
 
 [InertPlaces/HeckePolynomial](HeckePolynomial.lean) → [HidaFamilies/FirstConclusion](../../Assembly/HidaFamilies/FirstConclusion.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HeckePolynomial.lean](HeckePolynomial.lean#L136) at line 136
+## Statement of `ψ_ne`
 
-~~~lean
-theorem familyAlmostEverywhereImplication_holds : ArtinGalois.Fam.FamilyAlmostEverywhereImplication := by
-~~~
+In this directory, [InertPlaces.EvenValuation](EvenValuation.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteOrderCharacters.lean](FiniteOrderCharacters.lean#L186) at line 186
+- $( g : \mathsf{AbsGaloisRat} )$
 
-~~~lean
-theorem mid (D0 : F0 D) : D0.Mid D.K := by
-~~~
+The conclusion is
+
+$$
+( A . \psi \thinspace g ) . \mathsf{val} \thinspace 0 \thinspace 0 \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ψ_ne
+    (g : AbsGaloisRat) :
+    (A.ψ g).val 0 0 ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BlockCoordinates"]
+    m1["EvenValuation"]
+    m2["DistinctBlocks"]
+    m3["FirstConclusion"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[InertPlaces.BlockCoordinates](BlockCoordinates.lean) · [InertPlaces.EvenValuation](EvenValuation.lean) · [AxisValues.DistinctBlocks](../AxisValues/DistinctBlocks.lean) · [HidaFamilies.FirstConclusion](../../Assembly/HidaFamilies/FirstConclusion.lean)
 
 ## Files here
 
@@ -62,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AxisMap | 3 | [InertPlaces/FiniteOrderCharacters](FiniteOrderCharacters.lean) → [AxisMap/Evaluation](../AxisMap/Evaluation.lean) |
 | BasePointForm | 2 | [InertPlaces/FiniteOrderCharacters](FiniteOrderCharacters.lean) → [BasePointForm/Character](../BasePointForm/Character.lean) |
 | Assembly | 1 | [InertPlaces/HeckePolynomial](HeckePolynomial.lean) → [HidaFamilies/FirstConclusion](../../Assembly/HidaFamilies/FirstConclusion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

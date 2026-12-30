@@ -16,17 +16,50 @@ One exit from this directory is [FrobeniusOnTower](FrobeniusOnTower.lean), impor
 
 [FrobeniusTrace/FrobeniusOnTower](FrobeniusOnTower.lean) → [Purity/MainTheorems](../../GaloisRepresentations/Purity/MainTheorems.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FrobeniusOnTower.lean](FrobeniusOnTower.lean#L28) at line 28
+## Statement of `mk_eq_mk_iff_exists_act`
 
-~~~lean
-theorem frobeniusOnTower_holds : T0 := by
-~~~
+In this directory, [FrobeniusTrace.Part02](Part02.lean#L68) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConditionalFormula.lean](ConditionalFormula.lean#L5) at line 5
+- $\lbrace A : \mathsf{Subgroup} \thinspace ( \mathsf{GK} \thinspace K ) \rbrace$
 
-~~~lean
-theorem traceFormula_of_fundamentalIdentity_of_cuspInertia (h : E1) (c : CuspInertiaGeneratorsBasis) : LFunctionRationality := traceFormulaImplication_holds h compactMatrixGroup_lemma_holds (cocycleTrac…
-~~~
+- $\lbrace t : \mathbf{N1} \thinspace K \rbrace$
+
+Here $\mathbf{N1}$ denotes `ClosureValuationSubring`.
+
+The conclusion is
+
+$$
+\mathsf{mk} \thinspace A \thinspace s = \mathsf{mk} \thinspace A \thinspace t \leftrightarrow \exists g \in A , \mathsf{act} \thinspace g \thinspace s = t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mk_eq_mk_iff_exists_act
+    {A : Subgroup (GK K)}
+    {t : ClosureValuationSubring K} :
+    mk A s = mk A t ↔ ∃ g ∈ A, act g s = t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrobeniusOrbits"]
+    m1["FrobeniusTrace.Part02"]
+    m2["FrobeniusClasses"]
+    m3["FrobeniusCounts.Part02"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[FrobeniusTrace.FrobeniusOrbits](FrobeniusOrbits.lean) · [FrobeniusTrace.Part02](Part02.lean) · [FrobeniusCounts.FrobeniusClasses](../../LFunctions/FrobeniusCounts/FrobeniusClasses.lean) · [FrobeniusCounts.Part02](../../LFunctions/FrobeniusCounts/Part02.lean)
 
 ## Files here
 
@@ -76,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 3 | [FrobeniusTrace/ConditionalFormula](ConditionalFormula.lean) → [Purity/MainTheorems](../../GaloisRepresentations/Purity/MainTheorems.lean) |
 | GaloisCohomology | 2 | [FrobeniusTrace/CocycleSurjectivity](CocycleSurjectivity.lean) → [FrobeniusOnCocycles/Part04](../../GaloisCohomology/FrobeniusOnCocycles/Part04.lean) |
 | Valuations | 2 | [FrobeniusTrace/Part03](Part03.lean) → [FundamentalIdentity/Consequences](../../Valuations/FundamentalIdentity/Consequences.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

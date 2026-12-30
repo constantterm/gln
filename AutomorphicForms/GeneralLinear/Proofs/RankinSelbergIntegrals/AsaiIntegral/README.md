@@ -16,17 +16,54 @@ One exit from this directory is [CharacterNearOne](CharacterNearOne.lean), impor
 
 [AsaiIntegral/CharacterNearOne](CharacterNearOne.lean) → [Twists/OperatorScalars](../../GammaMultiplicativity/Twists/OperatorScalars.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CharacterNearOne.lean](CharacterNearOne.lean#L60) at line 60
+## Statement of `one_le_lg₂`
 
-~~~lean
-theorem close (hb : AdeleComponentProperties k) (h1 : AdelicGLComponentProperties k 1) (hc : AdelicGLComponentProperties k n) {χ : (Ad k)ˣ →* ℂ} (hχ : Continuous χ) (S₁ : Finset (Pl k))
-~~~
+In this directory, [AsaiIntegral.Units](Units.lean#L70) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Units.lean](Units.lean#L70) at line 70
+- $( \mathsf{hq} : \mathbf{N1} . \mathbf{N2} )$
 
-~~~lean
-theorem one_le_lg₂ (hq : NumberFieldPlaces.St_q1) (S : Finset (Pl k)) : 1 ≤ lg S := by
-~~~
+- $( S : \mathsf{Finset} \thinspace ( \mathsf{Pl} \thinspace k ) )$
+
+Here $\mathbf{N1}$ denotes `NumberFieldPlaces`, $\mathbf{N2}$ denotes `St_q1`.
+
+The conclusion is
+
+$$
+1 \le \mathsf{lg} \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_le_lg₂
+    (hq : NumberFieldPlaces.St_q1)
+    (S : Finset (Pl k)) :
+    1 ≤ lg S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CentralHeckeOperators"]
+    m1["Units"]
+    m2["Integrals"]
+    m3["CharacterNearOne"]
+    m4["CongruenceCorrection"]
+    m5["SchwartzBruhatVanishing"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[TwistsAndConjugates.CentralHeckeOperators](../../TwistsAndConjugates/CentralHeckeOperators.lean) · [AsaiIntegral.Units](Units.lean) · [RankinSelbergIntegrals.Integrals](../../../RankinSelbergIntegrals/Integrals.lean) · [AsaiIntegral.CharacterNearOne](CharacterNearOne.lean) · [CuspidalSubspaces.CongruenceCorrection](../../ArchimedeanConverse/CuspidalSubspaces/CongruenceCorrection.lean) · [FunctionalEquationLevel.SchwartzBruhatVanishing](../../FunctionalEquationLevel/SchwartzBruhatVanishing.lean)
 
 ## Files here
 
@@ -62,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FunctionalEquationLevel | 1 | [AsaiIntegral/Units](Units.lean) → [FunctionalEquationLevel/SchwartzBruhatVanishing](../../FunctionalEquationLevel/SchwartzBruhatVanishing.lean) |
 | GammaMultiplicativity | 1 | [AsaiIntegral/CharacterNearOne](CharacterNearOne.lean) → [Twists/OperatorScalars](../../GammaMultiplicativity/Twists/OperatorScalars.lean) |
 | GodementJacquet | 1 | [AsaiIntegral/Units](Units.lean) → [Heights/LocalEstimate](../../GodementJacquet/Heights/LocalEstimate.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

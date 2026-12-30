@@ -16,17 +16,45 @@ One exit from this directory is [PrincipalSeriesQuadraticStep](PrincipalSeriesQu
 
 [TowerBaseChange/PrincipalSeriesQuadraticStep](PrincipalSeriesQuadraticStep.lean) → [Transfer/GaloisExtensions](../../../../Results/Clauses/AutomorphicForms/Transfer/GaloisExtensions.lean) → [Transfer/Main](../../../../Results/Clauses/AutomorphicForms/Transfer/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PrincipalSeriesQuadraticStep.lean](PrincipalSeriesQuadraticStep.lean#L939) at line 939
+## Statement of `noSelfTwist_iff`
 
-~~~lean
-theorem towerInductionHypotheses_gq (F : Fl) (C : ℕ) : TowerInductionHypotheses (gq C) where
-~~~
+In this directory, [TowerBaseChange.OneStepRelation](OneStepRelation.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NonunitaryBaseChange.lean](NonunitaryBaseChange.lean#L69) at line 69
+- $( S : \mathsf{Multiset} \thinspace ( \mathsf{Cl} \thinspace x ) )$
 
-~~~lean
-theorem exists_weakBaseChange_nonunitary (I : In) (h : k ≤ k') (hb : ∀ A : Isob k, Unit A → ∃ A', Unit A' ∧ WBC h A A') (A : Isob k) (w₀ : Pl k') :
-~~~
+The conclusion is
+
+$$
+\mathsf{NoSelfTwist} \thinspace S \leftrightarrow \forall a \in S , \mathsf{NoSelfTwist} \thinspace \lbrace a \rbrace
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem noSelfTwist_iff
+    (S : Multiset (Cl x)) :
+    NoSelfTwist S ↔ ∀ a ∈ S, NoSelfTwist {a}
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalFactorsOnClasses"]
+    m1["OneStepRelation"]
+    m2["SplitStep"]
+    m3["ConjugateSelfTwists"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[TensorProduct.LocalFactorsOnClasses](../TensorProduct/LocalFactorsOnClasses.lean) · [TowerBaseChange.OneStepRelation](OneStepRelation.lean) · [TowerBaseChange.SplitStep](SplitStep.lean) · [TensorProduct.ConjugateSelfTwists](../TensorProduct/ConjugateSelfTwists.lean)
 
 ## Files here
 
@@ -72,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Statements | 6 | [TowerBaseChange/PrincipalSeriesQuadraticStep](PrincipalSeriesQuadraticStep.lean) → [AdmissibleFields/SatakeBounds](../../../Statements/AutomorphicForms/AdmissibleFields/SatakeBounds.lean) |
 | GaloisRepresentations | 5 | [TowerBaseChange/ExactnessDescent](ExactnessDescent.lean) → [Patching/RamifiedCharacter](../../GaloisRepresentations/Patching/RamifiedCharacter.lean) |
 | Results | 4 | [TowerBaseChange/PrincipalSeriesQuadraticStep](PrincipalSeriesQuadraticStep.lean) → [Transfer/GaloisExtensions](../../../../Results/Clauses/AutomorphicForms/Transfer/GaloisExtensions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

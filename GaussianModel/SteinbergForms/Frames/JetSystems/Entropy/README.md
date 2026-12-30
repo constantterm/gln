@@ -16,17 +16,51 @@ One exit from this directory is [HullIntegralCost](HullIntegralCost.lean), impor
 
 [Entropy/HullIntegralCost](HullIntegralCost.lean) → [NarrowSystems/LayerFiltration](../../NarrowSystems/LayerFiltration.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [HullIntegralCost.lean](HullIntegralCost.lean#L156) at line 156
+## Statement of `jetCostShareBelow_nonneg`
 
-~~~lean
-theorem jetEnt_le_of_into (y : Y.Over v.const v.field) (h : Into v.const 0 X Y) : v.jetEnt E X ≤ v.jetEnt E Y := by
-~~~
+In this directory, [Entropy.HullIntegralCost](HullIntegralCost.lean#L106) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InducedInclusions.lean](InducedInclusions.lean#L162) at line 162
+- $( t : 0 \le \tau )$
 
-~~~lean
-theorem exists_exact (x : X.Over v.const v.field) (y : Y.Over v.const v.field) (z : Z.Over v.const v.field) (h : Into v.const ε X Y) (l : 2 * ε < δ) :
-~~~
+Here $\mathbf{N1}$ denotes `jetCostShareBelow`.
+
+The conclusion is
+
+$$
+0 \le v . \mathbf{N1} \thinspace E \thinspace \tau \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem jetCostShareBelow_nonneg
+    (t : 0 ≤ τ) :
+    0 ≤ v.jetCostShareBelow E τ X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConstantMaps"]
+    m1["HullIntegralCost"]
+    m2["Defs"]
+    m3["FrameHulls"]
+    m4["InducedInclusions"]
+    m5["LayerFiltration"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Inclusions.ConstantMaps](../../../../SteinbergRankThree/Frames/Inclusions/ConstantMaps.lean) · [Entropy.HullIntegralCost](HullIntegralCost.lean) · [JetSystems.Defs](../Defs.lean) · [Entropy.FrameHulls](FrameHulls.lean) · [Entropy.InducedInclusions](InducedInclusions.lean) · [NarrowSystems.LayerFiltration](../../NarrowSystems/LayerFiltration.lean)
 
 ## Files here
 
@@ -57,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Entropy.lean | 2 | [Entropy/FrameHulls](FrameHulls.lean) → [JetSystems/Entropy](../Entropy.lean) |
 | NarrowSystems | 1 | [Entropy/HullIntegralCost](HullIntegralCost.lean) → [NarrowSystems/LayerFiltration](../../NarrowSystems/LayerFiltration.lean) |
 | ThickPoints | 1 | [Entropy/InducedInclusions](InducedInclusions.lean) → [RationalFormula/FreeModule](../../ThickPoints/RationalFormula/FreeModule.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

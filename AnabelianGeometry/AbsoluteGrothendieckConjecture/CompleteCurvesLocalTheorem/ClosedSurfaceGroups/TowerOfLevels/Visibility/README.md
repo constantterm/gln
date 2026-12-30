@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [CompleteCurvesLo
 
 [Visibility/Main](Main.lean) → [ClosedSurfaceGroups/TowerAssembly](../../TowerAssembly.lean) → … 8 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `ab_surjective_on_subgroup`
 
-~~~lean
-theorem gaussPointVisibilityProperty_holds (p : ℕ) [Fact p.Prime] : GaussPointVisibilityProperty p := by
-~~~
+In this directory, [Visibility.VisiblePoints](VisiblePoints.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EtaClosed.lean](EtaClosed.lean#L295) at line 295
+- $( M : \mathsf{Mod} \thinspace X )$
 
-~~~lean
-theorem gaussPointAuxiliaryProperty_holds₂ (p : ℕ) [Fact p.Prime] : GaussPointAuxiliaryProperty₂ p := by
-~~~
+- $( a : M . B )$
+
+The conclusion is
+
+$$
+\exists v \in M . V , M . \mathsf{ab} \thinspace v = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ab_surjective_on_subgroup
+    (M : Mod X)
+    (a : M.B) :
+    ∃ v ∈ M.V, M.ab v = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PairsTwistedInvariants"]
+    m1["VisiblePoints"]
+    m2["Commutators"]
+    m3["StepClusters"]
+    m4["Main"]
+    m5["VisiblePointsLemmas"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Visibility.PairsTwistedInvariants](PairsTwistedInvariants.lean) · [Visibility.VisiblePoints](VisiblePoints.lean) · [Visibility.Commutators](Commutators.lean) · [Classes.StepClusters](../Classes/StepClusters.lean) · [Visibility.Main](Main.lean) · [AbelConverse.VisiblePointsLemmas](../../../../HomologyCharacter/ClosedSurfaceGroups/AbelConverse/VisiblePointsLemmas.lean)
 
 ## Files here
 
@@ -60,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HomologyCharacter | 5 | [Visibility/Main](Main.lean) → [AbelConverse/VisiblePoints](../../../../HomologyCharacter/ClosedSurfaceGroups/AbelConverse/VisiblePoints.lean) |
 | TowerAssembly.lean | 3 | [Visibility/EtaClosed](EtaClosed.lean) → [ClosedSurfaceGroups/TowerAssembly](../../TowerAssembly.lean) |
 | CrossedProducts | 1 | [Visibility/Main](Main.lean) → [Notation/Part02](../../../CrossedProducts/Notation/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

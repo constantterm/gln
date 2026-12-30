@@ -16,17 +16,45 @@ One exit from this directory is [PlaceDegree](PlaceDegree.lean), imported by [Cu
 
 [ArtinSchreierCurve/PlaceDegree](PlaceDegree.lean) → [ArtinSchreier/FunctionFieldMap](../../Curves/ArtinSchreier/FunctionFieldMap.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PlaceDegree.lean](PlaceDegree.lean#L14) at line 14
+## Statement of `degreeOnePlaces_deg_add`
 
-~~~lean
-theorem L4_Inf : ArtinSchreierUniquePole := by
-~~~
+In this directory, [ArtinSchreierCurve.DimensionShift](DimensionShift.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FunctionField.lean](FunctionField.lean#L9) at line 9
+- $( D \thinspace D^{\prime} : \mathsf{HDiv} \thinspace E \thinspace \mathsf{FE} )$
 
-~~~lean
-theorem artinSchreierFunctionField_isFunField : ArtinSchreierIsFunctionField := by
-~~~
+The conclusion is
+
+$$
+\mathsf{HDiv} . \mathsf{deg} \thinspace ( D + D^{\prime} ) = \mathsf{HDiv} . \mathsf{deg} \thinspace D + \mathsf{HDiv} . \mathsf{deg} \thinspace D^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem degreeOnePlaces_deg_add
+    (D D' : HDiv E FE) :
+    HDiv.deg (D + D') = HDiv.deg D + HDiv.deg D'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GenusUpperBound"]
+    m1["DimensionShift"]
+    m2["NonSpecialPlaces"]
+    m3["RiemannInequality"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ArtinSchreierCurve.GenusUpperBound](GenusUpperBound.lean) · [ArtinSchreierCurve.DimensionShift](DimensionShift.lean) · [KernelOfReduction.NonSpecialPlaces](../../CurvesGoodReduction/KernelOfReduction/NonSpecialPlaces.lean) · [ArtinSchreierCurve.RiemannInequality](RiemannInequality.lean)
 
 ## Files here
 
@@ -72,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 7 | [ArtinSchreierCurve/PlaceDegree](PlaceDegree.lean) → [ArtinSchreier/FunctionFieldMap](../../Curves/ArtinSchreier/FunctionFieldMap.lean) |
 | LocalDisc | 1 | [ArtinSchreierCurve/Defs](Defs.lean) → [LocalDisc/Local](../LocalDisc/Local.lean) |
 | WildCovers | 1 | [ArtinSchreierCurve/FrobeniusOnDivisors](FrobeniusOnDivisors.lean) → [Chart/PicardFrobeniusFixedClasses](../../WildCovers/Chart/PicardFrobeniusFixedClasses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

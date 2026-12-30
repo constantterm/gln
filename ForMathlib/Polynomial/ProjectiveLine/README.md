@@ -16,17 +16,50 @@ One exit from this directory is [StandardNodes](StandardNodes.lean), imported by
 
 [ProjectiveLine/StandardNodes](StandardNodes.lean) → [HeightUpperBound/HarmonicFibre](../../../GaussianModel/AbcAndZeta/Zeta/HeightUpperBound/HarmonicFibre.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [StandardNodes.lean](StandardNodes.lean#L80) at line 80
+## Statement of `valueAt_localParameter_eq_zero`
 
-~~~lean
-theorem map_natMarkedPoints {B : Type} [CommRing B] [CharZero B] (f : A →+* B) {N : ℕ} :
-~~~
+In this directory, [ProjectiveLine.Expansion](Expansion.lean#L136) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HermiteTrace.lean](HermiteTrace.lean#L83) at line 83
+- $[ \mathsf{Nontrivial} \thinspace A ]$
 
-~~~lean
-theorem exists_bounded_hermite_interpolation {H : ℝ} (one_le : 1 ≤ H) (θ_le : house (θ : F) ≤ H) :
-~~~
+- $\lbrace s \thinspace t : \mathsf{OnePoint} \thinspace A \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{valueAt} \thinspace s \thinspace ( \mathsf{localParameter} \thinspace t ) = 0 \leftrightarrow s = t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valueAt_localParameter_eq_zero
+    [Nontrivial A]
+    {s t : OnePoint A} :
+    valueAt s (localParameter t) = 0 ↔ s = t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Direction"]
+    m1["Expansion"]
+    m2["JetMatrix"]
+    m3["Roots"]
+    m4["HermiteTrace"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Homogeneous.Direction](../Homogeneous/Direction.lean) · [ProjectiveLine.Expansion](Expansion.lean) · [ProjectiveLine.JetMatrix](JetMatrix.lean) · [Height.Roots](../../Height/Roots.lean) · [ProjectiveLine.HermiteTrace](HermiteTrace.lean)
 
 ## Files here
 
@@ -62,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GaussianModel | 10 | [ProjectiveLine/StandardNodes](StandardNodes.lean) → [HeightUpperBound/HarmonicFibre](../../../GaussianModel/AbcAndZeta/Zeta/HeightUpperBound/HarmonicFibre.lean) |
 | Reciprocity | 3 | [ProjectiveLine/JetMatrix](JetMatrix.lean) → [FourPoints/BombieriNormRotation](../../../Reciprocity/FontaineMazur/Heights/FourPoints/BombieriNormRotation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

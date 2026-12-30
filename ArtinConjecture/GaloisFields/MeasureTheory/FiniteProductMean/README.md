@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [TraceFormula/Loc
 
 [FiniteProductMean/Main](Main.lean) → [LocalMeans/DatumInBall](../../TraceFormula/LocalMeans/DatumInBall.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L4) at line 4
+## Statement of `residueCard_place_le_norm`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.Lf.j2_holds : ArtinGalois.AutomorphicHeckeAnalysis.Lf.J2 := by
-~~~
+In this directory, [FiniteProductMean.LocalMonomial](LocalMonomial.lean#L98) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Conclusion.lean](Conclusion.lean#L10) at line 10
+- $\lbrace B : \mathsf{Base} \rbrace$
 
-~~~lean
-theorem pFin_of_localMean_of_powerSum (hC : LocalMeanWithTestPolynomial) (hR : DatumIsPowerSumOfRoots) : SmallPlacesMeanContinuation := by
-~~~
+- $( p : B . P )$
+
+The conclusion is
+
+$$
+B . q \thinspace ( \mathsf{pl} \thinspace p ) \le \mathsf{nm} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem residueCard_place_le_norm
+    {B : Base}
+    (p : B.P) :
+    B.q (pl p) ≤ nm p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProductInequalities"]
+    m1["LocalMonomial"]
+    m2["LocalPolynomialMean"]
+    m3["MonomialIntegral"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[FiniteProductMean.ProductInequalities](ProductInequalities.lean) · [FiniteProductMean.LocalMonomial](LocalMonomial.lean) · [ThetaSystems.LocalPolynomialMean](../../Statements/ThetaSystems/LocalPolynomialMean.lean) · [FiniteProductMean.MonomialIntegral](MonomialIntegral.lean)
 
 ## Files here
 
@@ -59,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TraceFormula | 1 | [FiniteProductMean/Main](Main.lean) → [LocalMeans/DatumInBall](../../TraceFormula/LocalMeans/DatumInBall.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

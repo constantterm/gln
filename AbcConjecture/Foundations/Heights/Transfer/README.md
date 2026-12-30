@@ -16,17 +16,49 @@ One exit from this directory is [ZetaCone](ZetaCone.lean), imported by [WittJets
 
 [Transfer/ZetaCone](ZetaCone.lean) → [Definitions/Word](../../WittJets/Definitions/Word.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ZetaCone.lean](ZetaCone.lean#L37) at line 37
+## Statement of `exists_least`
 
-~~~lean
-structure IsZeta {W : JetTheory.ResData p} {n : ℕ} (ζ : Comb W n) (κ κ₁ : ℝ) (l : ℝ≥0) : Prop where
-~~~
+In this directory, [Transfer.Height](Height.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LimitCone02.lean](LimitCone02.lean#L18) at line 18
+- $( x : S . X )$
 
-~~~lean
-structure Adm (y : ℕ → A.M.F) : Prop where
-~~~
+The conclusion is
+
+$$
+\exists y , S . \mathsf{Rep} \thinspace y \thinspace x . 1 \land S . \mathsf{ht} \thinspace y = S . D \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_least
+    (x : S.X) :
+    ∃ y, S.Rep y x.1 ∧ S.ht y = S.D x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LimitCone"]
+    m1["Height"]
+    m2["RoundingAndShifts"]
+    m3["Scale"]
+    m4["Reduction"]
+    m5["FinitePlace"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Transfer.LimitCone](LimitCone.lean) · [Transfer.Height](Height.lean) · [TameOperations.RoundingAndShifts](../TameOperations/RoundingAndShifts.lean) · [TameOperations.Scale](../TameOperations/Scale.lean) · [Transfer.Reduction](Reduction.lean) · [Transfer.FinitePlace](FinitePlace.lean)
 
 ## Files here
 
@@ -81,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NumberFields | 4 | [Transfer/HarderNarasimhanInequalities](HarderNarasimhanInequalities.lean) → [LinearLifts/TestCurve](../../../NumberFields/Effective/LinearLifts/TestCurve.lean) |
 | FanoPlane | 3 | [Transfer/HarderNarasimhanProperties](HarderNarasimhanProperties.lean) → [FanoPlane/Nodes](../FanoPlane/Nodes.lean) |
 | FiberClasses | 3 | [Transfer/HarderNarasimhanProperties](HarderNarasimhanProperties.lean) → [FiberClasses/Reduction](../FiberClasses/Reduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

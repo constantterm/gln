@@ -16,17 +16,50 @@ One exit from this directory is [SemilinearOperator](SemilinearOperator.lean), i
 
 [Exponent/SemilinearOperator](SemilinearOperator.lean) → [FittingIdeals/Exponent](../Exponent.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SemilinearOperator.lean](SemilinearOperator.lean#L142) at line 142
+## Statement of `inclusion_conjAction_galoisGroupK`
 
-~~~lean
-theorem exists_value (v : V) :
-~~~
+In this directory, [Exponent.EquivariantFunctions](EquivariantFunctions.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EquivariantFunctions.lean](EquivariantFunctions.lean#L83) at line 83
+- $( d : \mathsf{GaloisGroupKc} \thinspace D )$
 
-~~~lean
-theorem exists_free (hV : ∀ v : V, p • v = 0) (hB : T.Bot B) (tr : TrivialOn ρ (B ⊓ D.layerK1).U)
-~~~
+- $( x : D . \mathsf{GK} )$
+
+The conclusion is
+
+$$
+\mathsf{inc} \thinspace ( \mathsf{cj} \thinspace d \thinspace x ) = d \cdot \mathsf{inc} \thinspace x \cdot d^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inclusion_conjAction_galoisGroupK
+    (d : GaloisGroupKc D)
+    (x : D.GK) :
+    inc (cj d x) = d * inc x * d⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Corestriction"]
+    m1["EquivariantFunctions"]
+    m2["LocalOperator"]
+    m3["RamifiedCharacter"]
+    m4["SemilinearOperator"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Exponent.Corestriction](Corestriction.lean) · [Exponent.EquivariantFunctions](EquivariantFunctions.lean) · [Exponent.LocalOperator](LocalOperator.lean) · [Exponent.RamifiedCharacter](RamifiedCharacter.lean) · [Exponent.SemilinearOperator](SemilinearOperator.lean)
 
 ## Files here
 
@@ -60,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Exponent.lean | 1 | [Exponent/SemilinearOperator](SemilinearOperator.lean) → [FittingIdeals/Exponent](../Exponent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

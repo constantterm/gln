@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [PatchedComplexes
 
 [TameLevel/Main](Main.lean) → [PatchedChains/Level](../PatchedChains/Level.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L215) at line 215
+## Statement of `IsAt.curry`
 
-~~~lean
-theorem stageLevel : Pat.StageLevel p N (2 * expo N + 3) := fun _ _ _ _ _ _ _ _ _ hv _ _ _ lev ch hA ker => by
-~~~
+In this directory, [TameLevel.DirectSum](DirectSum.lean#L85) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SphericalMap.lean](SphericalMap.lean#L47) at line 47
+- $( h : \mathsf{IsAt} \thinspace X \thinspace S \thinspace \delta \thinspace j )$
 
-~~~lean
-theorem almost_chains (su : Surjective (algebraMap R Λ)) (hp : (p : Λ) = 0) :
-~~~
+- $( m : f \in X . \mathsf{ps} \thinspace W \thinspace S \thinspace \delta )$
+
+The conclusion is
+
+$$
+\exists F , \mathsf{Off} \thinspace X \thinspace S \thinspace v \thinspace \delta \thinspace F \land \mathsf{flat} \thinspace j \thinspace F = f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsAt.curry
+    (h : IsAt X S δ j)
+    (m : f ∈ X.ps W S δ) :
+    ∃ F, Off X S v δ F ∧ flat j F = f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SimpleRoot"]
+    m1["DirectSum"]
+    m2["LocalModules"]
+    m3["Main"]
+    m4["SphericalMap"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[BruhatCochains.SimpleRoot](../BruhatCochains/SimpleRoot.lean) · [TameLevel.DirectSum](DirectSum.lean) · [TameLevel.LocalModules](LocalModules.lean) · [Intertwining.Main](../Intertwining/Main.lean) · [TameLevel.SphericalMap](SphericalMap.lean)
 
 ## Files here
 
@@ -65,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | PatchedChains | 1 | [TameLevel/Main](Main.lean) → [PatchedChains/Level](../PatchedChains/Level.lean) |
 | Stages | 1 | [TameLevel/Main](Main.lean) → [Stages/TamePrime](../Stages/TamePrime.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

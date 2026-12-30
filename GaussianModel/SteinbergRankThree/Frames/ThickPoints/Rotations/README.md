@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [SteinbergRankThr
 
 [Rotations/Main](Main.lean) → [Frames/Main](../../Main.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `rest_pt_le`
 
-~~~lean
-theorem addsOrders (h : S₀.frames = Lam.frames K) : X.v.AddsOrders := (X.rotates h).turns.addsOrders
-~~~
+In this directory, [Rotations.NodeRank](NodeRank.lean#L80) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProductErrors.lean](ProductErrors.lean#L155) at line 155
+- $( e : S . \mathsf{Fits} \thinspace ( T \thinspace 0 ) \thinspace E )$
 
-~~~lean
-theorem sizeOn_of_inf_le {B C K : Ω.Sub Unit} (e : S.IsCell E) (b : v.field B) (k : v.field K) (a : v.field A) (c : v.const C) (l : K ≤ A) (i : C ⊓ A ≤ K)
-~~~
+- $( x )$
+
+The conclusion is
+
+$$
+\mathsf{rest} \thinspace T \thinspace \beta \thinspace Z \thinspace v . \mathsf{pt} \thinspace E \le \mathsf{rest} \thinspace T \thinspace \beta \thinspace Z \thinspace x \thinspace E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rest_pt_le
+    (e : S.Fits (T 0) E)
+    (x) :
+    rest T β Z v.pt E ≤ rest T β Z x E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Ranks"]
+    m1["NodeRank"]
+    m2["Coranks"]
+    m3["GenericPoint"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Rotations.Ranks](Ranks.lean) · [Rotations.NodeRank](NodeRank.lean) · [NodeRank.Coranks](NodeRank/Coranks.lean) · [Rotations.GenericPoint](GenericPoint.lean)
 
 ## Subdirectories
 
@@ -80,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SteinbergForms | 2 | [Rotations/ProductErrors](ProductErrors.lean) → [Rotations/JetRanks](../../../../SteinbergForms/Model/RationalFrames/TowerProperties/Rotations/JetRanks.lean) |
 | Main.lean | 1 | [Rotations/Main](Main.lean) → [Frames/Main](../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

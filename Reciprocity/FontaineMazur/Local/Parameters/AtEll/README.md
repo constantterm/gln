@@ -16,17 +16,42 @@ One exit from this directory is [Decomposition](Decomposition.lean), imported by
 
 [AtEll/Decomposition](Decomposition.lean) → [SenTheory/Main](../../../../../Results/AllFields/SenTheory/Main.lean) → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Decomposition.lean](Decomposition.lean#L114) at line 114
+## Statement of `fixes_iff`
 
-~~~lean
-theorem isWeil {φ : 𝔓.group} (h : HasDegree j φ) : IsWeil j (E.lift φ) := fun f pos ζ root => by
-~~~
+In this directory, [AtEll.InertiaAverage](InertiaAverage.lean#L73) gives the following theorem. Section variables and instances remain in scope.
 
-From [Constants.lean](Constants.lean#L190) at line 190
+The conclusion is
 
-~~~lean
-theorem exists_splitting (pos : 0 < f) : ∃ η ∈ constants ℓ, value ℓ η = 1 ∧ ∀ j g, IsWeil j g →
-~~~
+$$
+\mathsf{Fixes} \thinspace \rho \thinspace g \thinspace Z \leftrightarrow \mathsf{move} \thinspace \rho \thinspace 0 \thinspace g \thinspace Z = Z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fixes_iff :
+    Fixes ρ g Z ↔ move ρ 0 g Z = Z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basis"]
+    m1["InertiaAverage"]
+    m2["WeilCharacters"]
+    m3["Transport"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[AtEll.Basis](Basis.lean) · [AtEll.InertiaAverage](InertiaAverage.lean) · [WeightCount.WeilCharacters](../WeightCount/WeilCharacters.lean) · [AtEll.Transport](Transport.lean)
 
 ## Files here
 
@@ -75,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Automorphy | 12 | [AtEll/Frame](Frame.lean) → [PlacesOverEll/Points](../../../Automorphy/CMFields/PlacesOverEll/Points.lean) |
 | Results | 3 | [AtEll/Decomposition](Decomposition.lean) → [SenTheory/Main](../../../../../Results/AllFields/SenTheory/Main.lean) |
 | WeilDeligne | 1 | [AtEll/Decomposition](Decomposition.lean) → [WeilDeligne/GaloisAwayFromEll](../WeilDeligne/GaloisAwayFromEll.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [InvariantShapes](InvariantShapes.lean), importe
 
 [FinerCovers/InvariantShapes](InvariantShapes.lean) → [GeometricRank/PositiveUnits](../../StrongRank/GeometricRank/PositiveUnits.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [InvariantShapes.lean](InvariantShapes.lean#L112) at line 112
+## Statement of `Weight.restriction_inv`
 
-~~~lean
-theorem Weight.exists_tiles [Grand.Volume.Exact k] {F : CoverField L} {𝓣 : F.Two} {S} {B : FormsAsCovers.Near.Diagonal.Base 𝓣 S} {s c} (ties : H.BandEquationsMatch p.zone B D.labels s c) (c0 : 0 < c) {V…
-~~~
+In this directory, [FinerCovers.InvariantShapes](InvariantShapes.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JointAtlas.lean](JointAtlas.lean#L124) at line 124
+- $( \sigma : p . \mathsf{zone} . \mathsf{Space} )$
 
-~~~lean
-theorem reduces {rows shared : Set Site} {count : (rows ∪ shared).Countable} {apart : Disjoint rows shared} {𝓐 : (M.ground z count apart).Tame tripleUltrafilter} (host : Host 𝓐 Λ.exchange.toTwin)
-~~~
+The conclusion is
+
+$$
+( \mathsf{restriction} \thinspace D . \mathsf{cover} \thinspace \sigma . 1 )^{-1} = \mathsf{incl} \thinspace D . \mathsf{labels} \thinspace ( D . q \thinspace ( p . \mathsf{graph} \thinspace \sigma ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Weight.restriction_inv
+    (σ : p.zone.Space) :
+    (restriction D.cover σ.1)⁻¹ = incl D.labels (D.q (p.graph σ))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["InvariantShapes"]
+    m2["InvariantBoxes"]
+    m3["Exhaustion"]
+    m4["Depth"]
+    m5["PositiveUnits"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Boxes.Defs](../Boxes/Defs.lean) · [FinerCovers.InvariantShapes](InvariantShapes.lean) · [AllCovers.InvariantBoxes](../AllCovers/InvariantBoxes.lean) · [PiecesTheorem.Exhaustion](../../Exhaustion.lean) · [FinerCovers.Depth](Depth.lean) · [GeometricRank.PositiveUnits](../../StrongRank/GeometricRank/PositiveUnits.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Tilings | 2 | [FinerCovers/InvariantShapes](InvariantShapes.lean) → [Tilings/Defs](../Tilings/Defs.lean) |
 | Cells | 1 | [FinerCovers/Germs](Germs.lean) → [Cells/BoundedField](../Cells/BoundedField.lean) |
 | StrongRank | 1 | [FinerCovers/InvariantShapes](InvariantShapes.lean) → [GeometricRank/PositiveUnits](../../StrongRank/GeometricRank/PositiveUnits.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

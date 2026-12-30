@@ -16,17 +16,45 @@ One exit from this directory is [ReesSiuInequality](ReesSiuInequality.lean), imp
 
 [Phase/ReesSiuInequality](ReesSiuInequality.lean) → [Phase/SiuInequality](../CuspFormClass/Phase/SiuInequality.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ReesSiuInequality.lean](ReesSiuInequality.lean#L27) at line 27
+## Statement of `dot_comm`
 
-~~~lean
-theorem Hodge.reverse (h : Hodge P) (n : Nef x) (q : IsConvex Q) (a : IsConvex H) (b : IsConvex K) (pH : 0 < dot x Q H) (pK : 0 < dot x Q K) :
-~~~
+In this directory, [Phase.VerticalDivisors](VerticalDivisors.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DeterminantPhase.lean](DeterminantPhase.lean#L85) at line 85
+- $( u \thinspace v : P \to \mathbb{R} )$
 
-~~~lean
-theorem phase_joined {L : Lin} [World L] [Arith L] [NeZero n] (J : Joined L n) {m} (uses : ∀ s ∈ J.𝓖.sights, s.UsesOnly m) :
-~~~
+The conclusion is
+
+$$
+\mathsf{dot} \thinspace x \thinspace u \thinspace v = \mathsf{dot} \thinspace x \thinspace v \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dot_comm
+    (u v : P → ℝ) :
+    dot x u v = dot x v u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HodgeIndexJoint"]
+    m1["VerticalDivisors"]
+    m2["ReesSiuInequality"]
+    m3["FibreComparison"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Phase.HodgeIndexJoint](HodgeIndexJoint.lean) · [Phase.VerticalDivisors](VerticalDivisors.lean) · [Phase.ReesSiuInequality](ReesSiuInequality.lean) · [Phase.FibreComparison](FibreComparison.lean)
 
 ## Files here
 
@@ -66,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | CuspFormClass | 8 | [Phase/ReesSiuInequality](ReesSiuInequality.lean) → [Phase/SiuInequality](../CuspFormClass/Phase/SiuInequality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

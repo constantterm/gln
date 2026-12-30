@@ -16,17 +16,45 @@ One exit from this directory is [ComputableFieldConstants](ComputableFieldConsta
 
 [Lemmas/ComputableFieldConstants](ComputableFieldConstants.lean) → [CurveHeightBound/Main](../Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ComputableFieldConstants.lean](ComputableFieldConstants.lean#L71) at line 71
+## Statement of `ruppertEq_iff`
 
-~~~lean
-theorem computable_fieldConst : CompFieldConst := by
-~~~
+In this directory, [Lemmas.BoxPolynomials](BoxPolynomials.lean#L294) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DataInhabited.lean](DataInhabited.lean#L64) at line 64
+- $( G \thinspace u \thinspace w : K [ X ] [ X ] )$
 
-~~~lean
-theorem dataInhabited : DataInhabited := by
-~~~
+The conclusion is
+
+$$
+\mathsf{RuppertEq} \thinspace G \thinspace u \thinspace w \leftrightarrow \mathsf{ruppertMap} \thinspace G \thinspace u = G \cdot w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma ruppertEq_iff
+    (G u w : K[X][X]) :
+    RuppertEq G u w ↔ ruppertMap G u = G * w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IrreducibilityStatements"]
+    m1["BoxPolynomials"]
+    m2["FromIntegralPoint"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Lemmas.IrreducibilityStatements](IrreducibilityStatements.lean) · [Lemmas.BoxPolynomials](BoxPolynomials.lean) · [CurveHeightBound.FromIntegralPoint](../FromIntegralPoint.lean) · [CurveHeightBound.Main](../Main.lean)
 
 ## Files here
 
@@ -108,5 +136,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FieldReduction.lean | 9 | [Lemmas/DataReduction](DataReduction.lean) → [CurveHeightBound/FieldReduction](../FieldReduction.lean) |
 | FromIntegralPoint.lean | 9 | [Lemmas/BoxPolynomials](BoxPolynomials.lean) → [CurveHeightBound/FromIntegralPoint](../FromIntegralPoint.lean) |
 | Main.lean | 3 | [Lemmas/ComputableFieldConstants](ComputableFieldConstants.lean) → [CurveHeightBound/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

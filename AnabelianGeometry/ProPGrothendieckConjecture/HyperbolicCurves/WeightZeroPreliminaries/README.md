@@ -16,11 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [HyperbolicCurves
 
 [WeightZeroPreliminaries/Main](Main.lean) → [HomTheorem/Statement](../HomTheorem/Statement.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `f1_holds`
 
-~~~lean
-theorem f1_holds : ProPGrothendieck.HyperbolicCurves.F1 := by
-~~~
+In this directory, [WeightZeroPreliminaries.Main](Main.lean#L9) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `ProPGrothendieck`, $\mathbf{N2}$ denotes `HyperbolicCurves`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathbf{N2} . \mathsf{F1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem f1_holds :
+    ProPGrothendieck.HyperbolicCurves.F1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TateVanishing"]
+    m1["WeightZero<br/>Preliminaries.Main"]
+    m2["Assembly.Main"]
+    m3["UnramifiedMap"]
+    m4["Statement"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[KodairaSpencer.TateVanishing](../../SurfaceGroupActions/KodairaSpencer/TateVanishing.lean) · [WeightZeroPreliminaries.Main](Main.lean) · [Assembly.Main](../../SurfaceGroupActions/PadicSimpson/Assembly/Main.lean) · [Reductions.UnramifiedMap](../Reductions/UnramifiedMap.lean) · [HomTheorem.Statement](../HomTheorem/Statement.lean)
 
 ## Files here
 
@@ -46,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | HomTheorem | 1 | [WeightZeroPreliminaries/Main](Main.lean) → [HomTheorem/Statement](../HomTheorem/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

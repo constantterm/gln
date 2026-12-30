@@ -16,17 +16,47 @@ One exit from this directory is [WildIdeles](WildIdeles.lean), imported by [Triv
 
 [BoundedChains/WildIdeles](WildIdeles.lean) → [FaceUnit/Retraction](../../../Automorphy/TrivialZeros/FaceUnit/Retraction.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [WildIdeles.lean](WildIdeles.lean#L100) at line 100
+## Statement of `tri_stab`
 
-~~~lean
-theorem exists_class : ∃ ϖ : StageIndex₂ → (Af 𝔫.K)ˣ → 𝒯.G, (∀ i, IsClassFn (𝔫.lev T i.2) (ϖ i)) ∧
-~~~
+In this directory, [BoundedChains.Retraction](Retraction.lean#L103) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CentralEigenvalue.lean](CentralEigenvalue.lean#L84) at line 84
+- $( h : B . \mathsf{IsTri} \thinspace X \thinspace ( \mathsf{part} \thinspace ( \mathsf{wild} \thinspace p \thinspace K ) \thinspace b ) \thinspace m \thinspace t )$
 
-~~~lean
-theorem eigenvalue_central_translation (sub : P.IsSub ρ) {Z : (𝒯.G → ArtinSoluble.C.Rec.Pole p (F.Idx N) → B) →ₗ[(NormalClosureIntegers K)[X]] 𝕆 A} {z : Kˣ} (le : ‖z.val‖ ≤ 1) {Q : (NormalClosureInteger…
-~~~
+The conclusion is
+
+$$
+b \in \mathsf{stab} \thinspace p \thinspace B \leftrightarrow m \in \mathsf{cong} \thinspace 1 \thinspace K \thinspace M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tri_stab
+    (h : B.IsTri X (part (wild p K) b) m t) :
+    b ∈ stab p B ↔ m ∈ cong 1 K M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Retraction"]
+    m2["Basic"]
+    m3["Main"]
+    m4["Places"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[BoundedChains.Defs](Defs.lean) · [BoundedChains.Retraction](Retraction.lean) · [FixedField.Basic](../../../PatchedComplexes/FixedField/Basic.lean) · [BoundedChains.Main](../../../Operators/BoundedChains/Main.lean) · [BoundedChains.Places](Places.lean)
 
 ## Files here
 
@@ -75,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Automorphy | 2 | [BoundedChains/WildIdeles](WildIdeles.lean) → [FaceUnit/Retraction](../../../Automorphy/TrivialZeros/FaceUnit/Retraction.lean) |
 | AllFieldsProofs | 1 | [BoundedChains/Koszul](Koszul.lean) → [RieszTower/InductionTower](../../../../../AllFieldsProofs/Analysis/RieszTower/InductionTower.lean) |
 | Operators | 1 | [BoundedChains/TruncatedKernel](TruncatedKernel.lean) → [InducedModule/BoundedChains](../../../Operators/TestVectors/InducedModule/BoundedChains.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

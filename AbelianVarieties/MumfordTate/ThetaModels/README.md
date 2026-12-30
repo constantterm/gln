@@ -16,17 +16,45 @@ One exit from this directory is [MumfordTateFromCore](MumfordTateFromCore.lean),
 
 [ThetaModels/MumfordTateFromCore](MumfordTateFromCore.lean) → [Prime/MumfordTate](../../../AnabelianGeometry/ProPReciprocityLaw/Count/Prime/MumfordTate.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [MumfordTateFromCore.lean](MumfordTateFromCore.lean#L22) at line 22
+## Statement of `split_mem_realLattice_iff`
 
-~~~lean
-theorem mumfordTate (core : CoreGen) : MumfordTate := by
-~~~
+In this directory, [ThetaModels.ThetaAlgebraicDependence](ThetaAlgebraicDependence.lean#L67) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Foundations/Holomorphic/Osgood.lean](Foundations/Holomorphic/Osgood.lean#L185) at line 185
+- $\lbrace x : \mathsf{Fin} \thinspace ( g + g ) \to \mathbb{R} \rbrace$
 
-~~~lean
-theorem exists_compact_maximum_off_zeros {V : Set E} (hV : IsOpen V) {x : E} (hx : x ∈ V) {b : E →
-~~~
+The conclusion is
+
+$$
+\mathsf{sp} \thinspace x \in \mathsf{realLattice} \thinspace g \leftrightarrow \forall a , \exists m : \mathbb{Z} , x \thinspace a = m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem split_mem_realLattice_iff
+    {x : Fin (g + g) → ℝ} :
+    sp x ∈ realLattice g ↔ ∀ a, ∃ m : ℤ, x a = m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ThetaGaloisLaw"]
+    m1["ThetaAlgebraicDependence"]
+    m2["ThetaSectionProperties"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ThetaModels.ThetaGaloisLaw](ThetaGaloisLaw.lean) · [ThetaModels.ThetaAlgebraicDependence](ThetaAlgebraicDependence.lean) · [ThetaModels.ThetaSectionProperties](ThetaSectionProperties.lean) · [ThetaModels.Main](Main.lean)
 
 ## Subdirectories
 
@@ -86,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PadicPeriodBound | 3 | [SiegelSet/Defs](AbelianVarieties/SiegelSet/Defs.lean) → [Heights/AbelianReduction](../../PadicPeriodBound/HeightLimitLattices/Heights/AbelianReduction.lean) |
 | AnabelianGeometry | 2 | [ThetaModels/MumfordTateFromCore](MumfordTateFromCore.lean) → [Prime/MumfordTate](../../../AnabelianGeometry/ProPReciprocityLaw/Count/Prime/MumfordTate.lean) |
 | TateForms | 1 | [Holomorphic/Osgood](Foundations/Holomorphic/Osgood.lean) → [ThetaFrames/MeromorphicSums](../TateForms/AbelianVarieties/ThetaFrames/MeromorphicSums.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

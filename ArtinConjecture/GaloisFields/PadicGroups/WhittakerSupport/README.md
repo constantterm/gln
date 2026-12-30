@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [WhittakerSupport/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L74) at line 74
+## Statement of `mem_centreCompactSubgroup`
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.daM_holds : ArtinGalois.EllipticWhittakerLocal.DaM := ArtinGaloisProofs.TorusConjugationUnipotent.main
-~~~
+In this directory, [WhittakerSupport.IntegralMatrices](IntegralMatrices.lean#L59) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntegralMatrices.lean](IntegralMatrices.lean#L116) at line 116
+- $\lbrace g : x . G \thinspace n \rbrace$
 
-~~~lean
-theorem mem_integralLinearSubgroup_of_unitriangular (g : x.G n) (h1 : g.val.BlockTriangular id) (h2 : ∀ i, g.val i i = 1)
-~~~
+Here $\mathbf{N1}$ denotes `CenterMulIntegralPoints`.
+
+The conclusion is
+
+$$
+g \in \mathsf{ZKs} \thinspace x \thinspace n \leftrightarrow g \in \mathbf{N1} \thinspace x \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_centreCompactSubgroup
+    {g : x.G n} :
+    g ∈ ZKs x n ↔ g ∈ CenterMulIntegralPoints x n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IwasawaDecomposition"]
+    m1["IntegralMatrices"]
+    m2["MackeyDiagonal"]
+    m3["InducedVectors"]
+    m4["DiagonalVanishing"]
+    m5["Uniformizer"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[AdelicGroups.IwasawaDecomposition](../../../../Functoriality/SmallRank/Adeles/AdelicGroups/IwasawaDecomposition.lean) · [WhittakerSupport.IntegralMatrices](IntegralMatrices.lean) · [CompactInduction.MackeyDiagonal](../CompactInduction/MackeyDiagonal.lean) · [WhittakerSupport.InducedVectors](InducedVectors.lean) · [WhittakerPeriods.DiagonalVanishing](../WhittakerPeriods/DiagonalVanishing.lean) · [CentralCharacterLaws.Uniformizer](../../AutomorphicForms/CentralCharacterLaws/Uniformizer.lean)
 
 ## Files here
 
@@ -74,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [WhittakerSupport/Main02](Main02.lean) → [ZetaCocycle/GodementJacquetGeneric](../../Assembly/ZetaCocycle/GodementJacquetGeneric.lean) |
 | AutomorphicForms | 1 | [WhittakerSupport/IntegralMatrices](IntegralMatrices.lean) → [CentralCharacterLaws/Uniformizer](../../AutomorphicForms/CentralCharacterLaws/Uniformizer.lean) |
 | KirillovModel | 1 | [WhittakerSupport/InducedVectors](InducedVectors.lean) → [KirillovModel/CongruenceSubgroup](../KirillovModel/CongruenceSubgroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

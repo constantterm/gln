@@ -16,11 +16,54 @@ One exit from this directory is [Statement](Statement.lean), imported by [Proofs
 
 [SmoothVectors/Statement](Statement.lean) → [Round/Part09](../Proofs/Round/Part09.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L11) at line 11
+## Statement of `den`
 
-~~~lean
-structure RightTranslationProperties (k : Type) [Field k] [NumberField k] (n : ℕ) : Prop where
-~~~
+In a related module on the import path, [Round.Part08](../Proofs/Round/Part08.lean#L78) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( B : \mathbf{N1} \thinspace k )$
+
+- $( s : \mathsf{Fin} \thinspace n \to \mathsf{Ad} \thinspace k )$
+
+Here $\mathbf{N1}$ denotes `AdeleComponentProperties`, $\mathbf{N2}$ denotes `IsIntegralAdele`.
+
+The conclusion is
+
+$$
+\exists N : \mathbb{N} , N \ne 0 \land \forall j , \mathbf{N2}_{2} \thinspace ( ( N : \mathsf{Ad} \thinspace k ) \cdot s \thinspace j )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem den
+    (B : AdeleComponentProperties k)
+    (s : Fin n → Ad k) :
+    ∃ N : ℕ, N ≠ 0 ∧ ∀ j, IsIntegralAdele₂ ((N : Ad k) * s j)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmoothVectors.Statement"]
+    m1["Part08"]
+    m2["Mirabolic<br/>Expansion.Statement"]
+    m3["Part09"]
+    m4["CuspFormCompleteness"]
+    m5["Assembly"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m1 --> m5
+```
+
+[SmoothVectors.Statement](Statement.lean) · [Round.Part08](../Proofs/Round/Part08.lean) · [MirabolicExpansion.Statement](../MirabolicExpansion/Statement.lean) · [Round.Part09](../Proofs/Round/Part09.lean) · [ConverseTheoremPreliminaries.CuspFormCompleteness](../ConverseTheoremPreliminaries/CuspFormCompleteness.lean) · [EveryPlace.Assembly](../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -48,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConverseTheoremPreliminaries | 1 | [SmoothVectors/Statement](Statement.lean) → [ConverseTheoremPreliminaries/CuspFormCompleteness](../ConverseTheoremPreliminaries/CuspFormCompleteness.lean) |
 | RankinSelbergIntegrals | 1 | [SmoothVectors/Statement](Statement.lean) → [RankinSelbergIntegrals/Integrals](../RankinSelbergIntegrals/Integrals.lean) |
 | SpinorDefinitions | 1 | [SmoothVectors/Statement](Statement.lean) → [SpinorDefinitions/Defs](../SpinorDefinitions/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

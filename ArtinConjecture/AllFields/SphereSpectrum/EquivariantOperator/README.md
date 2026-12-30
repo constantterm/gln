@@ -16,17 +16,49 @@ One exit from this directory is [KroneckerKernel](KroneckerKernel.lean), importe
 
 [EquivariantOperator/KroneckerKernel](KroneckerKernel.lean) → [SmithTheory/Main](../SmithTheory/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [KroneckerKernel.lean](KroneckerKernel.lean#L153) at line 153
+## Statement of `matHom_apply`
 
-~~~lean
-theorem stdKer_one {c : Ker N N K R}
-~~~
+In this directory, [EquivariantOperator.KroneckerKernel](KroneckerKernel.lean#L73) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaloisAction.lean](GaloisAction.lean#L127) at line 127
+- $( y : \mathsf{Mat} \thinspace K \thinspace N \thinspace N )$
 
-~~~lean
-theorem push_gal (he : (eqSite N R G X S).IsCochain e) (m : W →ₗ[R] W') {𝒮 : Submodule R (GA K N → W)} {x x'} (hx : x ∈ testFunctionsOnInvertibles S 𝒮)
-~~~
+The conclusion is
+
+$$
+\mathsf{matHom} \thinspace P \thinspace b \thinspace y = \mathsf{hom} \thinspace b \thinspace P \thinspace ( \mathsf{uncurry} \thinspace y )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem matHom_apply
+    (y : Mat K N N) :
+    matHom P b y = hom b P (uncurry y)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RankOneMeasure.<br/>KroneckerKernel"]
+    m1["EquivariantOperator.<br/>KroneckerKernel"]
+    m2["Pullback"]
+    m3["Defs"]
+    m4["EquivariantOperator.Main"]
+    m5["SmithTheory.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RankOneMeasure.KroneckerKernel](../../Complexes/ZetaOperator/RankOneMeasure/KroneckerKernel.lean) · [EquivariantOperator.KroneckerKernel](KroneckerKernel.lean) · [RestrictionOfScalars.Pullback](../../Complexes/KroneckerClass/RestrictionOfScalars/Pullback.lean) · [AbsoluteClass.Defs](../../Complexes/OrdinaryChains/AbsoluteClass/Defs.lean) · [EquivariantOperator.Main](Main.lean) · [SmithTheory.Main](../SmithTheory/Main.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ZetaOperator | 2 | [EquivariantOperator/Main](Main.lean) → [ZetaOperator/Main](../ZetaOperator/Main.lean) |
 | BrauerQuotient | 1 | [EquivariantOperator/GaloisAction](GaloisAction.lean) → [Operator/Cellwise](../BrauerQuotient/Operator/Cellwise.lean) |
 | Complexes | 1 | [EquivariantOperator/GaloisAction](GaloisAction.lean) → [Conjugation/Coefficients](../../Complexes/OrdinaryChains/Conjugation/Coefficients.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

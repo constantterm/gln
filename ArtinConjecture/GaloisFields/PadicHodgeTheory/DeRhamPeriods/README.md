@@ -16,17 +16,48 @@ One exit from this directory is [LevelMapsAndLimit](LevelMapsAndLimit.lean), imp
 
 [DeRhamPeriods/LevelMapsAndLimit](LevelMapsAndLimit.lean) → [TwistFamilies/BoundaryValueHypotheses](../../../SolubleLayers/AutomorphicForms/TwistFamilies/BoundaryValueHypotheses.lean) → … 23 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LevelMapsAndLimit.lean](LevelMapsAndLimit.lean#L131) at line 131
+## Statement of `σD_ιB`
 
-~~~lean
-theorem ArtinGalois.PadicHodgeTateDualityStatements.annulusLayerToBdRPlusOfLevelsLimit_holds : ArtinGalois.PadicHodgeTateDualityStatements.AnnulusLayerToBdRPlusOfLevelsLimit := by
-~~~
+In this directory, [DeRhamPeriods.LevelMapsAndLimit](LevelMapsAndLimit.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Approximation.lean](Approximation.lean#L130) at line 130
+- $( g : \Gamma \thinspace p )$
 
-~~~lean
-theorem approx (k : ℕ) (b : BdRPlus p) : ∃ (m : ℕ) (a : Ainf p), (p : BdRPlus p) ^ m * b - ainfToBdRPlus p a ∈ ThetaKernelPower p k := by
-~~~
+- $( b : \mathsf{BdRPlus} \thinspace p )$
+
+The conclusion is
+
+$$
+\sigma D \thinspace g \thinspace ( \iota B \thinspace b ) = \iota B \thinspace ( \sigma p \thinspace g \thinspace b )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem σD_ιB
+    (g : Γ p)
+    (b : BdRPlus p) :
+    σD g (ιB b) = ιB (σp g b)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LevelMaps"]
+    m1["LevelMapsAndLimit"]
+    m2["BoundaryValueHypotheses"]
+    m3["FrobeniusTwist"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[FrobeniusAnnulus.LevelMaps](../FrobeniusAnnulus/LevelMaps.lean) · [DeRhamPeriods.LevelMapsAndLimit](LevelMapsAndLimit.lean) · [TwistFamilies.BoundaryValueHypotheses](../../../SolubleLayers/AutomorphicForms/TwistFamilies/BoundaryValueHypotheses.lean) · [AnnulusLevelMaps.FrobeniusTwist](../AnnulusLevelMaps/FrobeniusTwist.lean)
 
 ## Files here
 
@@ -54,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AnnulusLevelMaps | 2 | [DeRhamPeriods/Approximation](Approximation.lean) → [AnnulusLevelMaps/FrobeniusTwist](../AnnulusLevelMaps/FrobeniusTwist.lean) |
 | SolubleLayers | 1 | [DeRhamPeriods/LevelMapsAndLimit](LevelMapsAndLimit.lean) → [TwistFamilies/BoundaryValueHypotheses](../../../SolubleLayers/AutomorphicForms/TwistFamilies/BoundaryValueHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

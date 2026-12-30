@@ -16,17 +16,47 @@ One exit from this directory is [Part01](Part01.lean), imported by [ProPGrothend
 
 [Splitting/Part01](Part01.lean) → [VirtuallySolubleAction/Main](../../Main.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L176) at line 176
+## Statement of `mem_blockCoboundaries_iff`
 
-~~~lean
-theorem g8_of (h : BoundedFunctionRingProperties ∧ SpansStabiliseUniformly ∧ CommonConstituentsAreRare ∧ RisingFamiliesPersist ∧ SplittingSymmetries ∧ YK' ∧ StableFamilyInclusion) : X8 → J8 → G8 := g8_h…
-~~~
+In this directory, [Splitting.Blocks](Blocks.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Dichotomy.lean](Dichotomy.lean#L8) at line 8
+- $\lbrace z \rbrace$
 
-~~~lean
-theorem g8_core (x8 : X8) {jO : O →* U} {jP : P →* U} (cO : Continuous jO) (cP : Continuous jP) (nO : jO.range.Normal) [jO.range.FiniteIndex] [jP.range.FiniteIndex] (M : Subgroup K) [M.Normal]
-~~~
+Here $\mathbf{N1}$ denotes `blockCoboundaries`, $\mathbf{N2}$ denotes `TwistedCoboundaries`.
+
+The conclusion is
+
+$$
+z \in \mathbf{N1} \thinspace \theta \leftrightarrow \forall \eta , z \thinspace \eta \in \mathbf{N2} \thinspace ( \theta \thinspace \eta )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_blockCoboundaries_iff
+    {z} :
+    z ∈ blockCoboundaries θ ↔ ∀ η, z η ∈ TwistedCoboundaries (θ η)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NoTrivialConstituent"]
+    m1["Blocks"]
+    m2["Dichotomy"]
+    m3["Part01"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Splitting.NoTrivialConstituent](NoTrivialConstituent.lean) · [Splitting.Blocks](Blocks.lean) · [Splitting.Dichotomy](Dichotomy.lean) · [Splitting.Part01](Part01.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LemmasTwo | 3 | [Splitting/Part01](Part01.lean) → [Lemmas/Part09](../../../LemmasTwo/Part23/Lemmas/Part09.lean) |
 | Main.lean | 1 | [Splitting/Part01](Part01.lean) → [VirtuallySolubleAction/Main](../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

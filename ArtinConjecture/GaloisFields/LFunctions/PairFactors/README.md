@@ -16,17 +16,45 @@ One exit from this directory is [AbsoluteBounds](AbsoluteBounds.lean), imported 
 
 [PairFactors/AbsoluteBounds](AbsoluteBounds.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AbsoluteBounds.lean](AbsoluteBounds.lean#L6) at line 6
+## Statement of `big_ev`
 
-~~~lean
-theorem ArtinGalois.FactorConvergenceClaims.fLeg_holds : ArtinGalois.FactorConvergenceClaims.LegSizeBounds := ArtinGaloisProofs.FactorAbsoluteConvergence.fLeg_proof
-~~~
+In this directory, [PairFactors.DerivativeLowerBound](DerivativeLowerBound.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RegularityAndShear.lean](RegularityAndShear.lean#L8) at line 8
+- $( \mathsf{hW} : W . \mathsf{Ax} \thinspace c )$
 
-~~~lean
-theorem shear_holds : ArtinGalois.FactorConvergenceClaims.Shear := ArtinGaloisProofs.FactorRegularityProof.shear
-~~~
+The conclusion is
+
+$$
+\exists T_{0} : \mathbb{R} , \forall i , T_{0} \le W . T \thinspace i \to \mathsf{Big} \thinspace W \thinspace c \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem big_ev
+    (hW : W.Ax c) :
+    ∃ T₀ : ℝ, ∀ i, T₀ ≤ W.T i → Big W c i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegrandFactors"]
+    m1["DerivativeLowerBound"]
+    m2["Measurability"]
+    m3["ShiftedNumerators"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[MeanValueTheory.IntegrandFactors](../../Statements/MeanValueTheory/IntegrandFactors.lean) · [PairFactors.DerivativeLowerBound](DerivativeLowerBound.lean) · [PairFactors.Measurability](Measurability.lean) · [PairFactors.ShiftedNumerators](ShiftedNumerators.lean)
 
 ## Files here
 
@@ -67,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | IntegrandExpansion | 3 | [PairFactors/AbsoluteBounds](AbsoluteBounds.lean) → [IntegrandExpansion/Main](../IntegrandExpansion/Main.lean) |
 | MeanValueAssembly | 3 | [PairFactors/AbsoluteBounds](AbsoluteBounds.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) |
 | ConfigurationMeasure | 1 | [PairFactors/RegularityAndShear](RegularityAndShear.lean) → [ConfigurationMeasure/ContourMove](../ConfigurationMeasure/ContourMove.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

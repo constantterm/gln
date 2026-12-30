@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AllFields/Galois
 
 [TriangularWordDensity/Main](Main.lean) → [GaloisPoints/ThinPoints](../../../AllFields/GaloisPoints/ThinPoints.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L270) at line 270
+## Statement of `seriesSubst_mul`
 
-~~~lean
-theorem words_dense {p : ℕ} [Fact p.Prime] {n : ℕ} {R : Type} [CommRing R]
-~~~
+In this directory, [TriangularWordDensity.SeriesSubstitution](SeriesSubstitution.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CohenParameters.lean](CohenParameters.lean#L24) at line 24
+- $\lbrace g : \sigma \to \mathsf{Ser} \thinspace \sigma \thinspace V \rbrace$
 
-~~~lean
-theorem exists_cohen_param {ι : Type} [Fintype ι] (x : ι → R) (hx : ∀ i, x i ∈ maximalIdeal R)
-~~~
+- $( h : \mathsf{Good} \thinspace g )$
+
+- $( a \thinspace b : \mathsf{Ser} \thinspace \sigma \thinspace V )$
+
+The conclusion is
+
+$$
+\mathsf{sb} \thinspace g \thinspace ( a \cdot b ) = \mathsf{sb} \thinspace g \thinspace a \cdot \mathsf{sb} \thinspace g \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem seriesSubst_mul
+    {g : σ → Ser σ V}
+    (h : Good g)
+    (a b : Ser σ V) :
+    sb g (a * b) = sb g a * sb g b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SeriesSubstitution"]
+    m1["Main"]
+    m2["ThinPoints"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[TriangularWordDensity.SeriesSubstitution](SeriesSubstitution.lean) · [TriangularWordDensity.Main](Main.lean) · [GaloisPoints.ThinPoints](../../../AllFields/GaloisPoints/ThinPoints.lean)
 
 ## Files here
 
@@ -55,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [TriangularWordDensity/Main](Main.lean) → [GaloisPoints/ThinPoints](../../../AllFields/GaloisPoints/ThinPoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

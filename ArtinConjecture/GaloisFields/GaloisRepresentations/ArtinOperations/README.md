@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [ArtinOperations/Main](Main.lean) → [ConductorBounds/StepBound](../../../SolubleLayers/AutomorphicForms/ConductorBounds/StepBound.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `mem_gal`
 
-~~~lean
-theorem ArtinGalois.ConditionalReductions.artinOperationsReduction_holds : ArtinGalois.ConditionalReductions.ArtinOperationsReduction := ArtinGalois.EN.artinOperationsReduction_of_artInd
-~~~
+In this directory, [ArtinOperations.ComplexConjugation](ComplexConjugation.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalSmoothness.lean](LocalSmoothness.lean#L110) at line 110
+- $\lbrace F : \mathsf{Fld} \rbrace$
 
-~~~lean
-theorem mk_smooth (hρ : ArtinGalois.Aut.ArtinRep F ρ) (A : ArtinGalois.Par.Fam F) (hA : ArtinGalois.Par.OfArtin F ρ A)
-~~~
+- $( g : \mathsf{AbsGaloisRat} )$
+
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace F \leftrightarrow \forall a : F , g \thinspace a = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_gal
+    {F : Fld}
+    (g : AbsGaloisRat) :
+    g ∈ Gal F ↔ ∀ a : F, g a = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteOrderMatrices"]
+    m1["ComplexConjugation"]
+    m2["Restriction"]
+    m3["KroneckerProducts"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ArtinOperations.FiniteOrderMatrices](FiniteOrderMatrices.lean) · [ArtinOperations.ComplexConjugation](ComplexConjugation.lean) · [ArtinOperations.Restriction](Restriction.lean) · [ArtinOperations.KroneckerProducts](KroneckerProducts.lean)
 
 ## Files here
 
@@ -68,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 1 | [ArtinOperations/LocalSmoothness](LocalSmoothness.lean) → [TwistedEulerProduct/CharacterUniqueness](../../Families/TwistedEulerProduct/CharacterUniqueness.lean) |
 | LFunctions | 1 | [ArtinOperations/Main](Main.lean) → [ArchimedeanParameters/Hypotheses](../../LFunctions/ArchimedeanParameters/Hypotheses.lean) |
 | SolubleLayers | 1 | [ArtinOperations/Main](Main.lean) → [ConductorBounds/StepBound](../../../SolubleLayers/AutomorphicForms/ConductorBounds/StepBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

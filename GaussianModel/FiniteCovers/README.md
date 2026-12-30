@@ -16,17 +16,47 @@ One exit from this directory is [MainTheoremPart03](MainTheoremPart03.lean), imp
 
 [FiniteCovers/MainTheoremPart03](MainTheoremPart03.lean) → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [MainTheoremPart03.lean](MainTheoremPart03.lean#L21) at line 21
+## Statement of `exists_roots`
 
-~~~lean
-theorem maass_forms : MaassForms := Rational.maassForms artin_at_every_prime
-~~~
+In this subtree, [AllPrimes.ProjectiveLineFixedPoints](CuspForms/AllPrimes/ProjectiveLineFixedPoints.lean#L91) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MainTheoremPart01.lean](MainTheoremPart01.lean#L35) at line 35
+- $( t \thinspace d : \mathbb{C} )$
 
-~~~lean
-theorem finite_groups : FiniteGroups := Join.finiteGroups no_legs
-~~~
+The conclusion is
+
+$$
+\exists \alpha \thinspace \beta , t = \alpha + \beta \land d = \alpha \cdot \beta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_roots
+    (t d : ℂ) :
+    ∃ α β, t = α + β ∧ d = α * β
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnramifiedPrimes"]
+    m1["ProjectiveLine<br/>FixedPoints"]
+    m2["Compare"]
+    m3["Main"]
+    m4["ComparisonStatement"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Statement.UnramifiedPrimes](Statement/UnramifiedPrimes.lean) · [AllPrimes.ProjectiveLineFixedPoints](CuspForms/AllPrimes/ProjectiveLineFixedPoints.lean) · [AllPrimes.Compare](CuspForms/AllPrimes/Compare.lean) · [AllPrimes.Main](CuspForms/AllPrimes/Main.lean) · [Eigenforms.ComparisonStatement](../../Results/Clauses/AutomorphicForms/Eigenforms/ComparisonStatement.lean)
 
 ## Subdirectories
 
@@ -91,5 +121,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Motives | 16 | [Assembly/GroundField](Assembly/GroundField.lean) → [BaseExistence/Main](../../Motives/AbelianVarieties/BaseExistence/Main.lean) |
 | SteinbergForms | 15 | [FiniteCovers/MainTheoremPart01](MainTheoremPart01.lean) → [Patching/Main](../SteinbergForms/TrueCovers/Patching/Main.lean) |
 | Reciprocity | 2 | [Assembly/Reciprocity](Assembly/Reciprocity.lean) → [AutomorphicToGalois/Existence](../../Reciprocity/AllWeights/GaloisRepresentations/AutomorphicToGalois/Existence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

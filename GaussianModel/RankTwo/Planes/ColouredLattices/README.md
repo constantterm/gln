@@ -16,17 +16,49 @@ One exit from this directory is [Colouring](Colouring.lean), imported by [Planes
 
 [ColouredLattices/Colouring](Colouring.lean) → [Markings/RandomAffineFunction](../Markings/RandomAffineFunction.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Colouring.lean](Colouring.lean#L30) at line 30
+## Statement of `residue_eq_zero`
 
-~~~lean
-@[fun_prop] theorem continuous_arch : Continuous arch := continuous_matrix fun i j => (continuous_entry i j).fst
-~~~
+In this directory, [ColouredLattices.Colouring](Colouring.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaussianMarkings.lean](GaussianMarkings.lean#L11) at line 11
+- $\lbrace a \rbrace$
 
-~~~lean
-def Sparse (κ δ : ℝ) : Prop := ∀ (u : Place n) (X : Finset (Fin 2 → FldInt)) (ι : Type) [Finite ι] (F : (Fin 2 → FldInt) → L.Map ι Unit),
-~~~
+The conclusion is
+
+$$
+( \mathsf{residue} \thinspace a : \mathsf{Residue} \thinspace n ) = 0 \leftrightarrow a \in n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem residue_eq_zero
+    {a} :
+    (residue a : Residue n) = 0 ↔ a ∈ n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Adele"]
+    m1["Colouring"]
+    m2["IdentityComponent"]
+    m3["GaussianMarkings"]
+    m4["ScaledLattice"]
+    m5["RandomAffineFunction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Lattices.Adele](../../Lattices/Adele.lean) · [ColouredLattices.Colouring](Colouring.lean) · [Lattices.IdentityComponent](../../Lattices/IdentityComponent.lean) · [ColouredLattices.GaussianMarkings](GaussianMarkings.lean) · [ColouredLattices.ScaledLattice](ScaledLattice.lean) · [Markings.RandomAffineFunction](../Markings/RandomAffineFunction.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BoundedLines | 2 | [ColouredLattices/Colouring](Colouring.lean) → [BoundedLines/BoundedLegPrimes](../BoundedLines/BoundedLegPrimes.lean) |
 | Markings | 2 | [ColouredLattices/Colouring](Colouring.lean) → [Markings/RandomAffineFunction](../Markings/RandomAffineFunction.lean) |
 | PascalLattice | 1 | [ColouredLattices/ScaledLattice](ScaledLattice.lean) → [PascalLattice/Defs](../PascalLattice/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

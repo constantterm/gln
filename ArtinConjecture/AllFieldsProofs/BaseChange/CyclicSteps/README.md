@@ -16,17 +16,47 @@ One exit from this directory is [LocalClasses](LocalClasses.lean), imported by [
 
 [CyclicSteps/LocalClasses](LocalClasses.lean) → [Ladder/AuxiliarySteps](../../../AllFields/EisensteinDivisor/Ladder/AuxiliarySteps.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalClasses.lean](LocalClasses.lean#L104) at line 104
+## Statement of `σ_conj`
 
-~~~lean
-theorem wild_class (hw : w ∈ pPlaces p) {g : F.G} (hg : ↑g ∈ w.D) (hσ : F.σ g ≠ 0) : ∃ η : 𝔾 p → ZMod p,
-~~~
+In this directory, [CyclicSteps.Basic](Basic.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L68) at line 68
+- $( m \thinspace g : F . G )$
 
-~~~lean
-theorem lift_of_ram {S : F.Lev} {ψ : F.G → ZMod p} (h : F.IsStep F' ψ) {w : Place p} (hw : w ∉ S)
-~~~
+The conclusion is
+
+$$
+F . \sigma \thinspace ( m \cdot g \cdot m^{-1} ) = F . \sigma \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem σ_conj
+    (m g : F.G) :
+    F.σ (m * g * m⁻¹) = F.σ g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["Basic"]
+    m2["TowerDefs"]
+    m3["Extension"]
+    m4["AuxiliarySteps"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Monodromy.Lemmas](../../../AllFields/Monodromy/Lemmas.lean) · [CyclicSteps.Basic](Basic.lean) · [Ladder.TowerDefs](../../../AllFields/EisensteinDivisor/Ladder/TowerDefs.lean) · [CyclicSteps.Extension](Extension.lean) · [Ladder.AuxiliarySteps](../../../AllFields/EisensteinDivisor/Ladder/AuxiliarySteps.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 5 | [CyclicSteps/Basic](Basic.lean) → [Ladder/AuxiliarySteps](../../../AllFields/EisensteinDivisor/Ladder/AuxiliarySteps.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

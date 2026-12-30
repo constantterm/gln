@@ -16,17 +16,48 @@ One exit from this directory is [GaloisAction](GaloisAction.lean), imported by [
 
 [HomologyCovers/GaloisAction](GaloisAction.lean) → [DualGraphs/StableReduction](../DualGraphs/StableReduction.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GaloisAction.lean](GaloisAction.lean#L219) at line 219
+## Statement of `mem_conjugate`
 
-~~~lean
-theorem skeletonAction : SkeletonAction := by
-~~~
+In this directory, [HomologyCovers.SubgroupCusps](SubgroupCusps.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PrimitiveCover.lean](PrimitiveCover.lean#L59) at line 59
+- $\lbrace x \thinspace y : G \rbrace$
 
-~~~lean
-theorem exists_unit_on_powers {K : Type} [Field K] {X : Extension K} (hX : X.IsClosedSurface)
-~~~
+- $\lbrace H : \mathsf{Subgroup} \thinspace G \rbrace$
+
+The conclusion is
+
+$$
+y \in \mathsf{conjugate} \thinspace x \thinspace H \leftrightarrow x^{-1} \cdot y \cdot x \in H
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_conjugate
+    {x y : G}
+    {H : Subgroup G} :
+    y ∈ conjugate x H ↔ x⁻¹ * y * x ∈ H
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SubgroupCusps"]
+    m1["CharacterSumsPairings"]
+    m2["Defs"]
+    m3["NodalFlags"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[HomologyCovers.SubgroupCusps](SubgroupCusps.lean) · [HomologyCovers.CharacterSumsPairings](CharacterSumsPairings.lean) · [DualGraphs.Defs](../DualGraphs/Defs.lean) · [Skeleta.NodalFlags](../Skeleta/NodalFlags.lean)
 
 ## Files here
 
@@ -67,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DualGraphs | 7 | [HomologyCovers/GaloisAction](GaloisAction.lean) → [DualGraphs/StableReduction](../DualGraphs/StableReduction.lean) |
 | Skeleta | 2 | [HomologyCovers/SubgroupCusps](SubgroupCusps.lean) → [Skeleta/NodalFlags](../Skeleta/NodalFlags.lean) |
 | VanishingCycles | 2 | [HomologyCovers/Layers](Layers.lean) → [VanishingCycles/FiniteRamification](../VanishingCycles/FiniteRamification.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

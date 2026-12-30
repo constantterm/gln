@@ -16,17 +16,45 @@ One exit from this directory is [GoodTower](GoodTower.lean), imported by [LFunct
 
 [AsaiSeriesBounds/GoodTower](GoodTower.lean) → [ConvexityBound/Main](../ConvexityBound/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GoodTower.lean](GoodTower.lean#L13) at line 13
+## Statement of `odd_prime_big`
 
-~~~lean
-theorem goodTower : ArtinGaloisProofs.a12_s3a.GoodTower := by
-~~~
+In this directory, [AsaiSeriesBounds.GoodTower](GoodTower.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PolynomialBound.lean](PolynomialBound.lean#L180) at line 180
+- $( m : \mathbb{N} )$
 
-~~~lean
-theorem poly : ArtinGaloisProofs.a12_s3a.Poly := by
-~~~
+The conclusion is
+
+$$
+\exists n : \mathbb{N} , m \le n \land ( 2 \cdot n + 1 ) . \mathsf{Prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem odd_prime_big
+    (m : ℕ) :
+    ∃ n : ℕ, m ≤ n ∧ (2 * n + 1).Prime
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["GoodTower"]
+    m2["Main"]
+    m3["Part01"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[AsaiSeriesBounds.Statement](Statement.lean) · [AsaiSeriesBounds.GoodTower](GoodTower.lean) · [ConvexityBound.Main](../ConvexityBound/Main.lean) · [Assembly.Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean)
 
 ## Files here
 
@@ -62,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ConvexityBound | 3 | [AsaiSeriesBounds/GoodTower](GoodTower.lean) → [ConvexityBound/Main](../ConvexityBound/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

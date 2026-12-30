@@ -16,17 +16,45 @@ One exit from this directory is [Basic](Basic.lean), imported by [Nagell/Tent/De
 
 [SmoothTent/Basic](Basic.lean) → [Tent/Defs](../../NumberTheory/Nagell/Tent/Defs.lean) → … 16 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L19) at line 19
+## Statement of `contDiff_tent`
 
-~~~lean
-theorem exists_iteratedDeriv_tent_le (m : ℕ) : ∃ c > (0 : ℝ), ∀ j ≤ m, ∀ t, ‖iteratedDeriv j tent t‖ ≤ c := by
-~~~
+In this directory, [SmoothTent.Basic](Basic.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L6) at line 6
+- $( j : \mathbb{N} )$
 
-~~~lean
-def tent (u : ℝ) : ℝ := Real.smoothTransition (u + 1) - Real.smoothTransition u
-~~~
+The conclusion is
+
+$$
+\mathsf{ContDiff} \thinspace \mathbb{R} \thinspace j \thinspace \mathsf{tent}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem contDiff_tent
+    (j : ℕ) :
+    ContDiff ℝ j tent
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmoothTent.Defs"]
+    m1["Basic"]
+    m2["Tent.Defs"]
+    m3["Cone"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SmoothTent.Defs](Defs.lean) · [SmoothTent.Basic](Basic.lean) · [Tent.Defs](../../NumberTheory/Nagell/Tent/Defs.lean) · [Nagell.Cone](../../NumberTheory/Nagell/Cone.lean)
 
 ## Files here
 
@@ -44,5 +72,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | NumberTheory | 1 | [SmoothTent/Basic](Basic.lean) → [Tent/Defs](../../NumberTheory/Nagell/Tent/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

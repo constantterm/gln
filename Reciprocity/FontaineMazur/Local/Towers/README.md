@@ -16,17 +16,47 @@ One exit from this directory is [CompactGroups](CompactGroups.lean), imported by
 
 [Towers/CompactGroups](CompactGroups.lean) → [Parameters/HaarMean](../Parameters/HaarMean.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CompactGroups.lean](CompactGroups.lean#L82) at line 82
+## Statement of `exists_bound`
 
-~~~lean
-theorem eq_one_of_forall_mem {g : Gal(Ω/ℚ)} (h : ∀ N : Level Ω, g ∈ N) : g = 1 := by
-~~~
+In this directory, [Towers.Lifting](Lifting.lean#L76) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L32) at line 32
+- $( d : \mathbb{N} \to \Lambda )$
 
-~~~lean
-theorem exists_galoisTower :
-~~~
+The conclusion is
+
+$$
+\exists e , 0 \le e \land \forall n , d \thinspace n \in \mathsf{bounded} \thinspace e
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_bound
+    (d : ℕ → Λ) :
+    ∃ e, 0 ≤ e ∧ ∀ n, d n ∈ bounded e
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Kakutani"]
+    m1["Lifting"]
+    m2["Frobenius"]
+    m3["Measures"]
+    m4["Points"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Lattice.Kakutani](../../Ground/Lattice/Kakutani.lean) · [Towers.Lifting](Lifting.lean) · [Towers.Frobenius](Frobenius.lean) · [Towers.Measures](Measures.lean) · [Towers.Points](Points.lean)
 
 ## Files here
 
@@ -76,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Conductor | 1 | [Towers/Quotient](Quotient.lean) → [Conductor/PlacesDeterminePairing](../Conductor/PlacesDeterminePairing.lean) |
 | Infinity | 1 | [Towers/Measures](Measures.lean) → [NoPoles/Effective](../Infinity/NoPoles/Effective.lean) |
 | Lattice | 1 | [Towers/Frobenius](Frobenius.lean) → [Shape/RationalRepresentation](../Lattice/Shape/RationalRepresentation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

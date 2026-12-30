@@ -16,17 +16,50 @@ One exit from this directory is [FrobeniusClasses](FrobeniusClasses.lean), impor
 
 [FrobeniusSums/FrobeniusClasses](FrobeniusClasses.lean) → [FunctionFieldPoleBound/LocalTerm](../FunctionFieldPoleBound/LocalTerm.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FrobeniusClasses.lean](FrobeniusClasses.lean#L106) at line 106
+## Statement of `sz_cg`
 
-~~~lean
-theorem fn : {o : PlaceOrbitQuotient N | o.out ≠ ⊤ ∧ dg p H o.out ∣ n}.Finite :=
-~~~
+In this directory, [FrobeniusSums.Induction](Induction.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L8) at line 8
+- $( \mathsf{hf} : \forall s \ne \top , \mathsf{fr} \thinspace p \thinspace H \thinspace s \in H )$
 
-~~~lean
-theorem frobeniusSum_one_implication_holds : HeckeRootsImplication := by
-~~~
+- $( h : \forall x \in H , y \thinspace x = y^{\prime} \thinspace x )$
+
+The conclusion is
+
+$$
+\mathsf{sz} \thinspace p \thinspace H \thinspace N \thinspace n \thinspace y \thinspace Z = \mathsf{sz} \thinspace p \thinspace H \thinspace N \thinspace n \thinspace y^{\prime} \thinspace Z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sz_cg
+    (hf : ∀ s ≠ ⊤, fr p H s ∈ H)
+    (h : ∀ x ∈ H, y x = y' x) :
+    sz p H N n y Z = sz p H N n y' Z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrobeniusClasses"]
+    m1["Induction"]
+    m2["Part03"]
+    m3["LocalTerm"]
+    m4["FromReciprocity"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[FrobeniusSums.FrobeniusClasses](FrobeniusClasses.lean) · [FrobeniusSums.Induction](Induction.lean) · [FrobeniusSums.Part03](Part03.lean) · [FunctionFieldPoleBound.LocalTerm](../FunctionFieldPoleBound/LocalTerm.lean) · [FunctionFieldEulerCharacteristic.FromReciprocity](../../GaloisRepresentations/FunctionFieldEulerCharacteristic/FromReciprocity.lean)
 
 ## Files here
 
@@ -62,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GaloisRepresentations | 3 | [FrobeniusSums/Part02](Part02.lean) → [FunctionFieldEulerCharacteristic/FromReciprocity](../../GaloisRepresentations/FunctionFieldEulerCharacteristic/FromReciprocity.lean) |
 | FunctionFieldPoleBound | 1 | [FrobeniusSums/FrobeniusClasses](FrobeniusClasses.lean) → [FunctionFieldPoleBound/LocalTerm](../FunctionFieldPoleBound/LocalTerm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

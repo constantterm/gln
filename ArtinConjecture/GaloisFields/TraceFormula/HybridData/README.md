@@ -16,17 +16,52 @@ One exit from this directory is [SobolevBound](SobolevBound.lean), imported by [
 
 [HybridData/SobolevBound](SobolevBound.lean) → [TranslationKernel/Components](../TranslationKernel/Components.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SobolevBound.lean](SobolevBound.lean#L176) at line 176
+## Statement of `der_zero`
 
-~~~lean
-theorem sobolev_max_zero {k : DworkFamily.St.Fld} [NumberField k] [IsCMField k] {r : ℕ} (Z : ArtinGalois.AdelicMeasuresSpectralDensities.Fix k r) {j : ℕ} {B : ℝ} {w : RamanujanSelberg.G k r → ℂ}
-~~~
+In this directory, [HybridData.SobolevBound](SobolevBound.lean#L131) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SliceTail.lean](SliceTail.lean#L30) at line 30
+- $[ \mathsf{IsCMField} \thinspace k ]$
 
-~~~lean
-theorem tail_abs {ι : Type} (a : ι → ℂ) (f : ι → ℝ) (C : ℝ) (hC : 0 ≤ C) (hf0 : ∀ t, 0 ≤ f t) (hfs : Summable f)
-~~~
+- $( l : \mathsf{List} \thinspace ( \mathbf{N1} \thinspace k \thinspace r ) )$
+
+Here $\mathbf{N1}$ denotes `LieAlgebraBasisIndex`, $\mathbf{N2}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+\mathsf{der} \thinspace l \thinspace ( 0 : \mathbf{N2} . G \thinspace k \thinspace r \to \mathbb{C} ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem der_zero
+    [IsCMField k]
+    (l : List (LieAlgebraBasisIndex k r)) :
+    der l (0 : RamanujanSelberg.G k r → ℂ) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StandardLocalDatum"]
+    m1["SobolevBound"]
+    m2["SliceMeasureExistence"]
+    m3["Components"]
+    m4["TestFunction<br/>Factorization"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[TestFunctions.StandardLocalDatum](../../Statements/TestFunctions/StandardLocalDatum.lean) · [HybridData.SobolevBound](SobolevBound.lean) · [HybridData.SliceMeasureExistence](SliceMeasureExistence.lean) · [TranslationKernel.Components](../TranslationKernel/Components.lean) · [HaarFactorization.TestFunctionFactorization](../../Adeles/HaarFactorization/TestFunctionFactorization.lean)
 
 ## Files here
 
@@ -61,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InertIntegrandSplitting | 1 | [HybridData/SobolevBound](SobolevBound.lean) → [InertIntegrandSplitting/CornerEmbedding](../InertIntegrandSplitting/CornerEmbedding.lean) |
 | SolubleLayers | 1 | [HybridData/Conjunction](Conjunction.lean) → [EpsilonFactors/SizeAssembly](../../../SolubleLayers/AutomorphicForms/EpsilonFactors/SizeAssembly.lean) |
 | TranslationKernel | 1 | [HybridData/SobolevBound](SobolevBound.lean) → [TranslationKernel/Components](../TranslationKernel/Components.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

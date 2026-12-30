@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicFamil
 
 [UnramifiedGamma/Main](Main.lean) → [InertTestFunctions/GammaMeasurable](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/InertTestFunctions/GammaMeasurable.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `whittaker_eq_zero_of_not_generic`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.GammaFactorMeasurability.uGamSt2_holds : ArtinGalois.AutomorphicHeckeAnalysis.GammaFactorMeasurability.UGamSt2 := by
-~~~
+In this directory, [UnramifiedGamma.NonGeneric](NonGeneric.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NonGeneric.lean](NonGeneric.lean#L61) at line 61
+- $( D : \mathbf{N1} . \mathsf{Ms} \thinspace x )$
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.GammaFactorMeasurability.gammaIndependentOfNotGeneric_holds : ArtinGalois.AutomorphicHeckeAnalysis.GammaFactorMeasurability.GammaIndependentOfNotGeneric := by
-~~~
+- $( \sigma : \mathbf{N1} . \mathsf{Irr} \thinspace x \thinspace m )$
+
+- $( \mathsf{hg} : \neg \sigma . \mathsf{Generic} )$
+
+Here $\mathbf{N1}$ denotes `LocalCorrespondence`.
+
+The conclusion is
+
+$$
+\forall W \in \sigma . \mathsf{Wh} \thinspace D . \psi^{-1} , W = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem whittaker_eq_zero_of_not_generic
+    (D : LocalCorrespondence.Ms x)
+    (σ : LocalCorrespondence.Irr x m)
+    (hg : ¬ σ.Generic) :
+    ∀ W ∈ σ.Wh D.ψ⁻¹, W = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part02"]
+    m1["NonGeneric"]
+    m2["UnramifiedFamilies.<br/>GammaMeasurable"]
+    m3["InertTestFunctions.<br/>GammaMeasurable"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LocalLanglands.Part02](../../../../Functoriality/Statements/PadicGroups/LocalLanglands/Part02.lean) · [UnramifiedGamma.NonGeneric](NonGeneric.lean) · [UnramifiedFamilies.GammaMeasurable](../../Statements/UnramifiedFamilies/GammaMeasurable.lean) · [InertTestFunctions.GammaMeasurable](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/InertTestFunctions/GammaMeasurable.lean)
 
 ## Files here
 
@@ -57,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 2 | [UnramifiedGamma/Main](Main.lean) → [InertTestFunctions/GammaMeasurable](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/InertTestFunctions/GammaMeasurable.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

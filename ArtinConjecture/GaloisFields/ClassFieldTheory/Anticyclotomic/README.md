@@ -16,17 +16,63 @@ One exit from this directory is [ConjugateDifference](ConjugateDifference.lean),
 
 [Anticyclotomic/ConjugateDifference](ConjugateDifference.lean) → [AutomorphicFamilies/Gluing](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/Gluing.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConjugateDifference.lean](ConjugateDifference.lean#L60) at line 60
+## Statement of `conj_mem`
 
-~~~lean
-theorem ArtinGalois.BNodes21.anticyclotomicOfNonInvariant_holds : ArtinGalois.BNodes21.AnticyclotomicOfNonInvariant := by
-~~~
+In this directory, [Anticyclotomic.ConjugateDifference](ConjugateDifference.lean#L14) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RankOne.lean](RankOne.lean#L10) at line 10
+- $\lbrace c \thinspace x : \mathsf{AbsGaloisRat} \rbrace$
 
-~~~lean
-theorem ArtinGalois.BNodes21.anticyclotomicRankOneOfRankTwo_holds : ArtinGalois.BNodes21.AnticyclotomicRankOneOfRankTwo := by
-~~~
+- $\lbrace a : \mathbb{Q} \rbrace$
+
+- $( \mathsf{ha} : a \lt 0 )$
+
+- $( \mathsf{hc} : \mathbf{N1} . \mathsf{St} . \mathbf{N2} \thinspace c )$
+
+- $( \mathsf{hx} : x \in \mathsf{Gal} \thinspace ( \mathsf{sqrtF} \thinspace a ) )$
+
+Here $\mathbf{N1}$ denotes `RegularReciprocity`, $\mathbf{N2}$ denotes `IsComplexConjugationElement`.
+
+The conclusion is
+
+$$
+c \cdot x \cdot c^{-1} \in \mathsf{Gal} \thinspace ( \mathsf{sqrtF} \thinspace a )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma conj_mem
+    {c x : AbsGaloisRat}
+    {a : ℚ}
+    (ha : a < 0)
+    (hc : RegularReciprocity.St.IsComplexConjugationElement c)
+    (hx : x ∈ Gal (sqrtF a)) :
+    c * x * c⁻¹ ∈ Gal (sqrtF a)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IndexTwoExtension"]
+    m1["ConjugateDifference"]
+    m2["PadicRank"]
+    m3["Gluing"]
+    m4["Properties"]
+    m5["ImaginaryQuadratic"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[PadicHomomorphisms.IndexTwoExtension](../PadicHomomorphisms/IndexTwoExtension.lean) · [Anticyclotomic.ConjugateDifference](ConjugateDifference.lean) · [ResidualImage.PadicRank](../../Statements/ResidualImage/PadicRank.lean) · [AutomorphicFamilies.Gluing](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/Gluing.lean) · [PartnerRepresentation.Properties](../../Assembly/PartnerRepresentation/Properties.lean) · [AuxiliaryPrimes.ImaginaryQuadratic](../../GaloisRepresentations/AuxiliaryPrimes/ImaginaryQuadratic.lean)
 
 ## Files here
 
@@ -56,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [Anticyclotomic/ConjugateDifference](ConjugateDifference.lean) → [PartnerRepresentation/Properties](../../Assembly/PartnerRepresentation/Properties.lean) |
 | SolubleLayers | 2 | [Anticyclotomic/ConjugateDifference](ConjugateDifference.lean) → [AutomorphicFamilies/Gluing](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/Gluing.lean) |
 | GaloisRepresentations | 1 | [Anticyclotomic/ConjugateDifference](ConjugateDifference.lean) → [AuxiliaryPrimes/ImaginaryQuadratic](../../GaloisRepresentations/AuxiliaryPrimes/ImaginaryQuadratic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

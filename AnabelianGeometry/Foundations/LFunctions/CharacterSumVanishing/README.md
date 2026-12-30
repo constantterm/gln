@@ -16,17 +16,52 @@ One exit from this directory is [RiemannRoch](RiemannRoch.lean), imported by [Cu
 
 [CharacterSumVanishing/RiemannRoch](RiemannRoch.lean) → [FrobeniusTwist/TwistedModel02](../../Curves/FrobeniusTwist/TwistedModel02.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RiemannRoch.lean](RiemannRoch.lean#L99) at line 99
+## Statement of `isVal_zero_iff_valuation_lt_one`
 
-~~~lean
-theorem h_exists (hF : IsFunField kb F) {g : ℕ} (hg : IsGenus kb F g) (T : Finset (HPlace kb F))
-~~~
+In this directory, [CharacterSumVanishing.ConstantFunctions](ConstantFunctions.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConstantFunctions.lean](ConstantFunctions.lean#L132) at line 132
+- $\lbrace W : \mathsf{HPlace} \thinspace \mathsf{kb} \thinspace F \rbrace$
 
-~~~lean
-theorem const_of_div_zero (hL0 : Module.finrank kb (LSp (0 : HDiv kb F)) = 1)
-~~~
+- $\lbrace f : F \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{IsValueAtPlace} \thinspace W \thinspace f \thinspace 0 \leftrightarrow W . 1 . \mathsf{valuation} \thinspace f \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isVal_zero_iff_valuation_lt_one
+    {W : HPlace kb F}
+    {f : F} :
+    IsValueAtPlace W f 0 ↔ W.1.valuation f < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RiemannRochSpaces"]
+    m1["ConstantFunctions"]
+    m2["GaloisEquivariance"]
+    m3["PlaceOrbits"]
+    m4["RiemannRoch"]
+    m5["FrobeniusInterpolation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[KernelOfReduction.RiemannRochSpaces](../../CurvesGoodReduction/KernelOfReduction/RiemannRochSpaces.lean) · [CharacterSumVanishing.ConstantFunctions](ConstantFunctions.lean) · [WeilPairing.GaloisEquivariance](../../CurvesGoodReduction/WeilPairing/GaloisEquivariance.lean) · [LPolynomialDegree.PlaceOrbits](../LPolynomialDegree/PlaceOrbits.lean) · [CharacterSumVanishing.RiemannRoch](RiemannRoch.lean) · [CharacterSumVanishing.FrobeniusInterpolation](FrobeniusInterpolation.lean)
 
 ## Files here
 
@@ -72,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FundamentalGroups | 1 | [CharacterSumVanishing/SeparatingFunction](SeparatingFunction.lean) → [KummerCharacters/GenusZero](../../FundamentalGroups/KummerCharacters/GenusZero.lean) |
 | ModEllCongruence | 1 | [CharacterSumVanishing/Main](Main.lean) → [ModEllCongruence/FromModEll](../ModEllCongruence/FromModEll.lean) |
 | TraceFormula | 1 | [CharacterSumVanishing/RiemannRoch](RiemannRoch.lean) → [TrivialDeterminant/PlaceSeparation](../../TraceFormula/TrivialDeterminant/PlaceSeparation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

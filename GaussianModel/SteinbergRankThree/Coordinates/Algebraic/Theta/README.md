@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Algebraic/ThetaF
 
 [Theta/Main](Main.lean) → [ThetaForms/ThetaSection](../ThetaForms/ThetaSection.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [IsolatingFunctions.lean](IsolatingFunctions.lean#L128) at line 128
+## Statement of `mem_exponents`
 
-~~~lean
-theorem exists_isolating (ρ : ℕ) : ∃ V ∈ 𝓝 (1 : G), ∃ n > 0, ∃ c > (0 : ℝ), ∃ r > (0 : ℝ≥0), ∀ g : G, ∀ z ∈ region Hs ρ, ∃ 𝕜 : Coef, ∀ κ > (0 : ℝ≥0),
-~~~
+In this directory, [Theta.TaylorPolynomial](TaylorPolynomial.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CellRank.lean](CellRank.lean#L154) at line 154
+- $\lbrace e \rbrace$
 
-~~~lean
-theorem conditions_le_add [Fintype J] (m : MeasurableSet Z) (m' : MeasurableSet Z') (f : volume Z' ≠ ⊤) (a : ∀ j, Measurable (A j))
-~~~
+The conclusion is
+
+$$
+e \in \mathsf{exponents} \thinspace r \leftrightarrow e . \mathsf{degree} \lt r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_exponents
+    {e} :
+    e ∈ exponents r ↔ e.degree < r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["TaylorPolynomial"]
+    m2["FibrePolynomial"]
+    m3["TaylorPolynomials"]
+    m4["Cell"]
+    m5["Coefficients"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Theta.Defs](Defs.lean) · [Theta.TaylorPolynomial](TaylorPolynomial.lean) · [Theta.FibrePolynomial](FibrePolynomial.lean) · [Ordinary.TaylorPolynomials](../../../Lamination/Ordinary/TaylorPolynomials.lean) · [Theta.Cell](Cell.lean) · [UpperBound.Coefficients](../UpperBound/Coefficients.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LowerBound | 5 | [Theta/Main](Main.lean) → [LowerBound/Main](../LowerBound/Main.lean) |
 | ThetaForms | 5 | [Theta/Main](Main.lean) → [ThetaForms/ThetaSection](../ThetaForms/ThetaSection.lean) |
 | LinearError.lean | 1 | [Theta/Defs](Defs.lean) → [Algebraic/LinearError](../LinearError.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

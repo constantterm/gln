@@ -16,17 +16,58 @@ One exit from this directory is [KrullHeightDimensionFormula](KrullHeightDimensi
 
 [DimensionTheory/KrullHeightDimensionFormula](KrullHeightDimensionFormula.lean) → [SmoothRelativeDimension/KrullDimensionLowerBound](../../Schemes/SmoothRelativeDimension/KrullDimensionLowerBound.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [KrullHeightDimensionFormula.lean](KrullHeightDimensionFormula.lean#L378) at line 378
+## Statement of `exists_ringKrullDim_eq_natCast`
 
-~~~lean
-theorem Ideal.height_add_ringKrullDim_quotient_eq_ringKrullDim_of_finiteType
-~~~
+In this directory, [DimensionTheory.HeightQuotientPrincipal](HeightQuotientPrincipal.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AlgebraicHartogs.lean](AlgebraicHartogs.lean#L351) at line 351
+- $( R : \mathsf{Type} \thinspace u )$
 
-~~~lean
-theorem IsIntegrallyClosed.exists_algebraMap_eq_of_forall_height_eq_one
-~~~
+- $[ \mathsf{CommRing} \thinspace R ]$
+
+- $[ \mathbf{N1} \thinspace R ]$
+
+- $[ \mathsf{IsLocalRing} \thinspace R ]$
+
+Here $\mathbf{N1}$ denotes `IsNoetherianRing`.
+
+The conclusion is
+
+$$
+\exists d : \mathbb{N} , \mathsf{ringKrullDim} \thinspace R = ( d : \mathsf{WithBot} \thinspace \mathbb{N} \infty )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ringKrullDim_eq_natCast
+    (R : Type u)
+    [CommRing R]
+    [IsNoetherianRing R]
+    [IsLocalRing R] :
+    ∃ d : ℕ, ringKrullDim R = (d : WithBot ℕ∞)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["HeightQuotientPrincipal"]
+    m2["KrullCohenMacaulay<br/>DimensionFormula"]
+    m3["CurveOf<br/>AlgebraicallyClosed"]
+    m4["RationalMapExtension"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [DimensionTheory.HeightQuotientPrincipal](HeightQuotientPrincipal.lean) · [Depth.KrullCohenMacaulayDimensionFormula](../Depth/KrullCohenMacaulayDimensionFormula.lean) · [FunctionFields.CurveOfAlgebraicallyClosed](../../Curves/FunctionFields/CurveOfAlgebraicallyClosed.lean) · [AbelianSchemes.RationalMapExtension](../../AbelianVarieties/AbelianSchemes/RationalMapExtension.lean)
 
 ## Files here
 
@@ -63,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 2 | [DimensionTheory/KrullCurveThroughTwoPoints](KrullCurveThroughTwoPoints.lean) → [SmoothProper/ConnectingPointsProper](../../Curves/SmoothProper/ConnectingPointsProper.lean) |
 | Valuations | 2 | [DimensionTheory/KrullAkizuki](KrullAkizuki.lean) → [DiscreteValuationRings/DominatingLocalRing](../../Valuations/DiscreteValuationRings/DominatingLocalRing.lean) |
 | Depth | 1 | [DimensionTheory/HeightQuotientPrincipal](HeightQuotientPrincipal.lean) → [Depth/KrullCohenMacaulayDimensionFormula](../Depth/KrullCohenMacaulayDimensionFormula.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

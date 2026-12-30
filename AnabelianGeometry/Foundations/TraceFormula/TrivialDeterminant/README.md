@@ -16,17 +16,62 @@ One exit from this directory is [LevelsAntitone](LevelsAntitone.lean), imported 
 
 [TrivialDeterminant/LevelsAntitone](LevelsAntitone.lean) → [UnitRootZeta/Lemmas](../../LFunctions/UnitRootZeta/Lemmas.lean) → … 24 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LevelsAntitone.lean](LevelsAntitone.lean#L16) at line 16
+## Statement of `deg_nonneg_of_zero_or_one`
 
-~~~lean
-theorem levelsAntitone_holds : LevelsAntitone := by
-~~~
+In this directory, [TrivialDeterminant.OfUnitIdeal](OfUnitIdeal.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LevelRaising.lean](LevelRaising.lean#L35) at line 35
+- $\lbrace k \thinspace F : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem frobenius_twist_maps_level : FrobeniusRaisesLevel := by
-~~~
+- $[ \mathsf{Field} \thinspace k ]$
+
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $[ \mathsf{Algebra} \thinspace k \thinspace F ]$
+
+- $( S : \mathsf{HDiv} \thinspace k \thinspace F )$
+
+- $( \mathsf{hS} : \forall V , S \thinspace V = 0 \lor S \thinspace V = 1 )$
+
+The conclusion is
+
+$$
+0 \le S . \mathsf{deg}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deg_nonneg_of_zero_or_one
+    {k F : Type}
+    [Field k]
+    [Field F]
+    [Algebra k F]
+    (S : HDiv k F)
+    (hS : ∀ V, S V = 0 ∨ S V = 1) :
+    0 ≤ S.deg
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LevelRaising"]
+    m1["OfUnitIdeal"]
+    m2["LevelsAntitone"]
+    m3["LevelReduction"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TrivialDeterminant.LevelRaising](LevelRaising.lean) · [TrivialDeterminant.OfUnitIdeal](OfUnitIdeal.lean) · [TrivialDeterminant.LevelsAntitone](LevelsAntitone.lean) · [TrivialDeterminant.LevelReduction](LevelReduction.lean) · [TrivialDeterminant.Main](Main.lean)
 
 ## Files here
 
@@ -74,5 +119,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunctions | 2 | [TrivialDeterminant/LevelRaising](LevelRaising.lean) → [UnitRootZeta/Lemmas](../../LFunctions/UnitRootZeta/Lemmas.lean) |
 | DualTraceFormula | 1 | [TrivialDeterminant/Main](Main.lean) → [DualTraceFormula/Main](../DualTraceFormula/Main.lean) |
 | TruncatedDeterminant | 1 | [TrivialDeterminant/LevelStatements](LevelStatements.lean) → [TruncatedDeterminant/Defs](../TruncatedDeterminant/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

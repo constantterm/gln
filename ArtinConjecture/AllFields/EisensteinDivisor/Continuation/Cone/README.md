@@ -16,17 +16,52 @@ One exit from this directory is [LocalCoordinates](LocalCoordinates.lean), impor
 
 [Cone/LocalCoordinates](LocalCoordinates.lean) → [TangentVariation/Main](../../../PatchedComplexes/TangentVariation/Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LocalCoordinates.lean](LocalCoordinates.lean#L226) at line 226
+## Statement of `ideal_le`
 
-~~~lean
-theorem loc_pair (sm : CoordAt 𝔶 ![p]) {x' y' : Λ} {e : ℕ} (h : loc 𝔶 (Ideal.span {x}) = loc 𝔶 (Ideal.span {y}))
-~~~
+In this directory, [Cone.LocalCoordinates](LocalCoordinates.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MinimalPresentations.lean](MinimalPresentations.lean#L232) at line 232
+- $\lbrace \iota : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem two_sing : loc 𝔶 S.sing = loc 𝔶 (ideal ![(S.p : Λ), C 0 0, C 0 1, C 1 0, C 1 1]) := by
-~~~
+- $\lbrace \tau : \iota \to \Lambda \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{ideal} \thinspace \tau \le I \leftrightarrow \forall i , \tau \thinspace i \in I
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ideal_le
+    {ι : Type}
+    {τ : ι → Λ} :
+    ideal τ ≤ I ↔ ∀ i, τ i ∈ I
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RegularLocalRings"]
+    m1["LocalCoordinates"]
+    m2["RegularityDefs"]
+    m3["MinimalPresentations"]
+    m4["Main"]
+    m5["Coordinates"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[RigidSpaces.RegularLocalRings](../../../RigidSpaces/RegularLocalRings.lean) · [Cone.LocalCoordinates](LocalCoordinates.lean) · [Germ.RegularityDefs](../Germ/RegularityDefs.lean) · [Cone.MinimalPresentations](MinimalPresentations.lean) · [TangentVariation.Main](../../../PatchedComplexes/TangentVariation/Main.lean) · [SmoothCrossing.Coordinates](../../../PatchedComplexes/SmoothCrossing/Coordinates.lean)
 
 ## Files here
 
@@ -64,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryField | 2 | [Cone/Main](Main.lean) → [FaceLemmas/GermDerivations](../../../EveryField/RankInduction/Purity/FaceLemmas/GermDerivations.lean) |
 | Conormal | 1 | [Cone/Main](Main.lean) → [Conormal/FieldMain](../Conormal/FieldMain.lean) |
 | Crossing | 1 | [Cone/LocalCoordinates](LocalCoordinates.lean) → [Crossing/Units](../Crossing/Units.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

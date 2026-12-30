@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [MainTheorem/Temp
 
 [Means/Main](Main.lean) → [Tempered/Main](../Main.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L61) at line 61
+## Statement of `unip_zero`
 
-~~~lean
-theorem separates (o : 0 ≤ σ) (lt : σ < 4⁻¹) (μ : Bool → Fin (k + 2) → ℂ) : Separates σ μ := by
-~~~
+In this directory, [Means.FirstBound](FirstBound.lean#L17) gives the following theorem. Section variables and instances remain in scope.
 
-From [LinearODEBounds.lean](LinearODEBounds.lean#L60) at line 60
+The conclusion is
 
-~~~lean
-theorem zero_of_cancel {A : Type*} [CommRing A] [Algebra ℂ A] {I : Ideal A} {χ : A →ₐ[ℂ] ℂ} (zero : ∀ D ∈ I, χ D = 0) {a b : A}
-~~~
+$$
+\mathsf{unip} \thinspace ( 0 : \mathsf{Fin} \thinspace ( k + 1 ) \to \mathbb{C} ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unip_zero :
+    unip (0 : Fin (k + 1) → ℂ) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Tempered.Defs"]
+    m1["FirstBound"]
+    m2["RescaledMeans"]
+    m3["ExponentBound.Defs"]
+    m4["SmallOperators"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Tempered.Defs](../Defs.lean) · [Means.FirstBound](FirstBound.lean) · [Means.RescaledMeans](RescaledMeans.lean) · [ExponentBound.Defs](../ExponentBound/Defs.lean) · [Means.SmallOperators](SmallOperators.lean)
 
 ## Files here
 
@@ -63,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | MatrixCoefficients | 2 | [Means/SmallOperators](SmallOperators.lean) → [MatrixCoefficients/Defs](../MatrixCoefficients/Defs.lean) |
 | Main.lean | 1 | [Means/Main](Main.lean) → [Tempered/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

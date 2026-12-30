@@ -16,17 +16,43 @@ One exit from this directory is [Main](Main.lean), imported by [Ramanujan/HardFi
 
 [FarMatrices/Main](Main.lean) → [HardFields/Main](../Main.lean) → … 3 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L86) at line 86
+## Statement of `ind_and`
 
-~~~lean
-theorem shortWords (p : ℕ) [Fact p.Prime] (h : ¬ CrossingBuilt p) : ShortWords (AlgebraicClosure (ZMod p)) := by
-~~~
+In this directory, [FarMatrices.Tensor](Tensor.lean#L15) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L10) at line 10
+- $( p \thinspace q : \mathsf{Prop} )$
 
-~~~lean
-def exchange (d : Type) [DecidableEq d] : Matrix (ι × ι × d) (ι × ι × d) K :=
-~~~
+The conclusion is
+
+$$
+( \mathsf{ind} \thinspace ( p \land q ) : K ) = \mathsf{ind} \thinspace p \cdot \mathsf{ind} \thinspace q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma ind_and
+    (p q : Prop) :
+    (ind (p ∧ q) : K) = ind p * ind q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Tensor"]
+    m1["Wires"]
+    m2["NetworkComplexity"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[FarMatrices.Tensor](Tensor.lean) · [FarMatrices.Wires](Wires.lean) · [FarMatrices.NetworkComplexity](NetworkComplexity.lean)
 
 ## Files here
 
@@ -60,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 1 | [FarMatrices/Main](Main.lean) → [HardFields/Main](../Main.lean) |
 | Witness | 1 | [FarMatrices/Defs](Defs.lean) → [Witness/Defs](../Witness/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

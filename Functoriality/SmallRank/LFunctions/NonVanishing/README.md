@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [NonVanishing/Main](Main.lean) → [Ramanujan/Main](../../AutomorphicForms/Ramanujan/Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L107) at line 107
+## Statement of `mem_iff`
 
-~~~lean
-theorem nVX (I : AutomorphicTensorProduct.In) (F : AutomorphicTensorProduct.Fl) (h : NonvanishingUnramifiedCM) (c : QuadraticRestrictionCharacterExists) : NonvanishingEvenCM := by
-~~~
+In this directory, [NonVanishing.AsaiProduct](AsaiProduct.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AsaiFactor.lean](AsaiFactor.lean#L473) at line 473
+- $( w : \mathbf{N1} . \mathsf{Pl} \thinspace k )$
 
-~~~lean
-theorem PE_rankinSelberg_euler_factors (I : In) (π : Cusp k (Fin n)) (π' : Cusp k (Fin m)) (hn : 0 < n) (hm : 0 < m) (u : π.Unitary) (u' : π'.Unitary)
-~~~
+- $( v : V \thinspace k )$
+
+Here $\mathbf{N1}$ denotes `AutomorphicTensorProduct`.
+
+The conclusion is
+
+$$
+w \in v . 1 \leftrightarrow \mathsf{UnitaryLift} . \mathsf{orb} \thinspace w = v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_iff
+    (w : AutomorphicTensorProduct.Pl k)
+    (v : V k) :
+    w ∈ v.1 ↔ UnitaryLift.orb w = v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AsaiFactor"]
+    m1["AsaiProduct"]
+    m2["SortedCharacters"]
+    m3["GaloisActionOnPlaces"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[NonVanishing.AsaiFactor](AsaiFactor.lean) · [NonVanishing.AsaiProduct](AsaiProduct.lean) · [NonVanishing.SortedCharacters](SortedCharacters.lean) · [UnitarityOfLifts.GaloisActionOnPlaces](../../AutomorphicForms/UnitarityOfLifts/GaloisActionOnPlaces.lean) · [NonVanishing.Main](Main.lean)
 
 ## Files here
 
@@ -63,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 3 | [NonVanishing/Main](Main.lean) → [Ramanujan/Main](../../AutomorphicForms/Ramanujan/Main.lean) |
 | StrongMultiplicityOne | 1 | [NonVanishing/AsaiFactor](AsaiFactor.lean) → [StrongMultiplicityOne/EulerProductPoles](../StrongMultiplicityOne/EulerProductPoles.lean) |
 | UnitaryConverse | 1 | [NonVanishing/NonVanishingReduction](NonVanishingReduction.lean) → [UnitaryConverse/IrreducibleWhittakerModels](../UnitaryConverse/IrreducibleWhittakerModels.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

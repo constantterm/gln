@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Heights/Subsheaf
 
 [Semicontinuous/Main](Main.lean) → [SubsheafSections/LargeScale](../SubsheafSections/LargeScale.lean) → … 13 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L114) at line 114
+## Statement of `Ruzsa.radius_eq`
 
-~~~lean
-theorem Flow.IsNull.exists_dot_le (h : Φ.IsNull N) {X : Sys B.Ω} (x : B.V.Finite X) (e : 0 < ε) :
-~~~
+In this directory, [Semicontinuous.RuzsaInequality](RuzsaInequality.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RuzsaInequality.lean](RuzsaInequality.lean#L97) at line 97
+- $( f \thinspace d \thinspace \varepsilon \thinspace n )$
 
-~~~lean
-theorem IsSharp.exists_ruzsa_vol (r0 : 0 < r) (r1 : r < 1) : ∃ δ > 0, ∀ {𝓕 : Family V} {X Y F : ℕ → Sys Ω}, 𝓕.Rational X → (∀ᶠ n in 𝓕.𝒰, V.Finite (Y n)) →
-~~~
+The conclusion is
+
+$$
+\mathsf{radius} \thinspace f \thinspace d \thinspace \varepsilon \thinspace n = \mathsf{radius} \thinspace f \thinspace d \thinspace 0 \thinspace n + \varepsilon \cdot ( \mathsf{radius} \thinspace 0 \thinspace d \thinspace 1 \thinspace n - d )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Ruzsa.radius_eq
+    (f d ε n) :
+    radius f d ε n = radius f d 0 n + ε * (radius 0 d 1 n - d)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["VarietyTheory"]
+    m1["RuzsaInequality"]
+    m2["SingleScale.Main"]
+    m3["Semicontinuous.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[HodgeIndex.VarietyTheory](../../../../HodgeIndex/VarietyTheory.lean) · [Semicontinuous.RuzsaInequality](RuzsaInequality.lean) · [SingleScale.Main](../../../../HodgeIndex/SingleScale/Main.lean) · [Semicontinuous.Main](Main.lean)
 
 ## Files here
 
@@ -54,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Semicontinuous.lean | 1 | [Semicontinuous/Main](Main.lean) → [Heights/Semicontinuous](../Semicontinuous.lean) |
 | SubsheafSections | 1 | [Semicontinuous/Main](Main.lean) → [SubsheafSections/LargeScale](../SubsheafSections/LargeScale.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

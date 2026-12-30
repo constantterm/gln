@@ -16,17 +16,51 @@ One exit from this directory is [Part01](Part01.lean), imported by [GaloisRepres
 
 [FunctionField/Part01](Part01.lean) → [Purity/MainTheorems](../Purity/MainTheorems.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L51) at line 51
+## Statement of `reps`
 
-~~~lean
-theorem functionFieldGaloisRep_lemma_holds : NonemptyPlaceSetProperty := by
-~~~
+In this directory, [FunctionField.TwistOrder](TwistOrder.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L7) at line 7
+- $\lbrace I \thinspace Y : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem functionalEquation_of_langlands_of_weights : FunctionFieldLFunctionRoots.WeilDifferentialExists → CuspFormHypothesesConjunction → LC → K0 → W2 → BB → BoundedSeparatedVectorsPacking → FiniteClass…
-~~~
+- $( f : I \to Y )$
+
+- $( h : ( \mathsf{Set} . \mathsf{range} \thinspace f ) . \mathsf{Finite} )$
+
+The conclusion is
+
+$$
+\exists ( n : \mathbb{N} ) \thinspace ( \tau : \mathsf{Fin} \thinspace n \to I ) , \forall i , \exists j , f \thinspace i = f \thinspace ( \tau \thinspace j )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem reps
+    {I Y : Type}
+    (f : I → Y)
+    (h : (Set.range f).Finite) :
+    ∃ (n : ℕ) (τ : Fin n → I), ∀ i, ∃ j, f i = f (τ j)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PadicComplexIsomorphism"]
+    m1["TwistOrder"]
+    m2["Poles"]
+    m3["Part02"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Embeddings.PadicComplexIsomorphism](../../FieldTheory/Embeddings/PadicComplexIsomorphism.lean) · [FunctionField.TwistOrder](TwistOrder.lean) · [FunctionFieldPoleBound.Poles](../../LFunctions/FunctionFieldPoleBound/Poles.lean) · [FunctionField.Part02](Part02.lean)
 
 ## Files here
 
@@ -58,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Purity | 3 | [FunctionField/Part01](Part01.lean) → [Purity/MainTheorems](../Purity/MainTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

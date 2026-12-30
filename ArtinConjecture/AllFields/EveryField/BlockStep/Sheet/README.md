@@ -16,17 +16,45 @@ One exit from this directory is [Branch](Branch.lean), imported by [EveryField/B
 
 [Sheet/Branch](Branch.lean) → [BlockStep/OnSheet](../OnSheet.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Branch.lean](Branch.lean#L267) at line 267
+## Statement of `mat_dual`
 
-~~~lean
-theorem exists_val (hp : (p : R) ≠ 0) (rep : ρ.IsRep R S.set) (hρ : ∀ g, ρ g = P.mat g) : ∃ (C L : Type) (_ : CommRing C) (_ : Field L) (f : R →+* C) (u : C →+* L),
-~~~
+In this directory, [Sheet.Dual](Dual.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ValueRing.lean](ValueRing.lean#L108) at line 108
+- $( g )$
 
-~~~lean
-theorem op_katz (s) (U : OpenSubgroup T.LevelClassGroup) (g : T.LevelClassGroup) :
-~~~
+The conclusion is
+
+$$
+( \mathsf{dual} \thinspace P ) . \mathsf{mat} \thinspace g = \mathsf{rf} \thinspace ( P . \mathsf{mat} \thinspace g^{-1} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mat_dual
+    (g) :
+    (dual P).mat g = rf (P.mat g⁻¹)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RegularPoint"]
+    m1["Dual"]
+    m2["Representation"]
+    m3["Branch"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Charts.RegularPoint](../../PatchedComplexes/Charts/RegularPoint.lean) · [Sheet.Dual](Dual.lean) · [Duality.Representation](../../MainConjecture/Duality/Representation.lean) · [Sheet.Branch](Branch.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | OnSheet.lean | 2 | [Sheet/Branch](Branch.lean) → [BlockStep/OnSheet](../OnSheet.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

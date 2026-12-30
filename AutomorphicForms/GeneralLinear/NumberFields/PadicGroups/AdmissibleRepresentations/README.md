@@ -16,17 +16,47 @@ One exit from this directory is [TwistsAndTensorProducts](TwistsAndTensorProduct
 
 [AdmissibleRepresentations/TwistsAndTensorProducts](TwistsAndTensorProducts.lean) → [LocalLanglandsComparison/ArtinMap](../LocalLanglandsComparison/ArtinMap.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TwistsAndTensorProducts.lean](TwistsAndTensorProducts.lean#L185) at line 185
+## Statement of `mem_fixedBy`
 
-~~~lean
-theorem Adm.IsJacquet.surjective {h : m + m' = n} {π : Adm v n} {ℓ} (a : π.IsJacquet h τ τ' ℓ) (b : ℓ ≠ 0) : Function.Surjective ℓ :=
-~~~
+In this directory, [AdmissibleRepresentations.FixedVectors](FixedVectors.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Subquotients.lean](Subquotients.lean#L123) at line 123
+- $\lbrace C : \mathsf{Set} \thinspace H \rbrace$
 
-~~~lean
-theorem whittakerModel (ψ : AddChar (kv v) ℂ) : Pairs.whittakerModel π.ρ ψ = Pairs.whittakerModel π'.ρ ψ := (h.symm.whittakerModel_subset ψ).antisymm (h.whittakerModel_subset ψ)
-~~~
+The conclusion is
+
+$$
+x \in \mathsf{fixedBy} \thinspace \rho \thinspace C \leftrightarrow \mathsf{Fixed} \thinspace \rho \thinspace C \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_fixedBy
+    {C : Set H} :
+    x ∈ fixedBy ρ C ↔ Fixed ρ C x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompactGroupMeans"]
+    m1["FixedVectors"]
+    m2["Density"]
+    m3["SmoothRepresentations"]
+    m4["GelfandGraevDual"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[AdmissibleRepresentations.CompactGroupMeans](CompactGroupMeans.lean) · [AdmissibleRepresentations.FixedVectors](FixedVectors.lean) · [AdmissibleRepresentations.Density](Density.lean) · [AdmissibleRepresentations.SmoothRepresentations](SmoothRepresentations.lean) · [CuspidalSupport.GelfandGraevDual](../CuspidalSupport/GelfandGraevDual.lean)
 
 ## Files here
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CuspidalSupport | 3 | [AdmissibleRepresentations/IrreducibleSubquotients](IrreducibleSubquotients.lean) → [CuspidalSupport/LocalComponents](../CuspidalSupport/LocalComponents.lean) |
 | LocalLanglandsCorrespondence | 3 | [AdmissibleRepresentations/Basic](Basic.lean) → [LocalLanglandsCorrespondence/Uniqueness](../LocalLanglandsCorrespondence/Uniqueness.lean) |
 | LocalLanglandsBijection | 2 | [AdmissibleRepresentations/Basic](Basic.lean) → [LocalLanglandsBijection/TemperedLimitModels](../LocalLanglandsBijection/TemperedLimitModels.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

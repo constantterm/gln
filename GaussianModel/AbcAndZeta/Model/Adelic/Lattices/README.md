@@ -16,17 +16,45 @@ One exit from this directory is [SubspaceHeightInequalities](SubspaceHeightInequ
 
 [Lattices/SubspaceHeightInequalities](SubspaceHeightInequalities.lean) → [Degree/SubspaceHeight](../Degree/SubspaceHeight.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SubspaceHeightInequalities.lean](SubspaceHeightInequalities.lean#L94) at line 94
+## Statement of `index_empty`
 
-~~~lean
-theorem app (h : L.IsBuiltFrom 𝒰 B A x) {g : G} (keeps : Set.MapsTo (action g).app 𝒰 𝒰) :
-~~~
+In this directory, [Lattices.Defs](Defs.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Hadamard.lean](Hadamard.lean#L125) at line 125
+- $( n )$
 
-~~~lean
-theorem hadamardBound : HadamardBound h.localLattices (Set.range h.model.step) := by
-~~~
+The conclusion is
+
+$$
+L . \mathsf{index} \thinspace \varnothing \thinspace n \thinspace t \thinspace S = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem index_empty
+    (n) :
+    L.index ∅ n t S = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Weight"]
+    m1["Defs"]
+    m2["Pairing"]
+    m3["SubspaceHeight<br/>Inequalities"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Prime.Weight](../../../../../ForMathlib/NumberField/Prime/Weight.lean) · [Lattices.Defs](Defs.lean) · [Place.Pairing](../../../Foundations/Place/Pairing.lean) · [Lattices.SubspaceHeightInequalities](SubspaceHeightInequalities.lean)
 
 ## Files here
 
@@ -57,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Degree | 1 | [Lattices/SubspaceHeightInequalities](SubspaceHeightInequalities.lean) → [Degree/SubspaceHeight](../Degree/SubspaceHeight.lean) |
 | Main.lean | 1 | [Lattices/Hadamard](Hadamard.lean) → [Adelic/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

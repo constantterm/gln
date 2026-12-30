@@ -16,17 +16,51 @@ One exit from this directory is [HomAfterMorphism](HomAfterMorphism.lean), impor
 
 [AdjointMaps/HomAfterMorphism](HomAfterMorphism.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HomAfterMorphism.lean](HomAfterMorphism.lean#L27) at line 27
+## Statement of `eq_of_mul_eq_one_of_mul_eq_one₃`
 
-~~~lean
-theorem homMor1_of (hMkE : MapWithGenericValue) (hXt : ThetaVarieties.PlaceDivisorEleventhStatement) (hJR : ThetaVarieties.CurveWithFormFifthStatement) : HomMor1 := by
-~~~
+In this directory, [AdjointMaps.WeilPairingAlternating](WeilPairingAlternating.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DoubleAdjoint.lean](DoubleAdjoint.lean#L9) at line 9
+- $\lbrace x \thinspace y \thinspace z : \Omega \rbrace$
 
-~~~lean
-theorem returnMapEqPowerMultiple_of (hAdE : AdE) (hS2 : ThetaVarieties.S2) (hTlE : ZarhinThetaJacobians.ExistsTorsionBasisWithWeilPairing) (hRk : ZarhinThetaJacobians.HomFinitelyGeneratedIntegral) (hJG …
-~~~
+- $( \mathsf{h1} : x \cdot y = 1 )$
+
+- $( \mathsf{h2} : z \cdot y = 1 )$
+
+The conclusion is
+
+$$
+x = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_of_mul_eq_one_of_mul_eq_one₃
+    {x y z : Ω}
+    (h1 : x * y = 1)
+    (h2 : z * y = 1) :
+    x = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["WeilPairingAlternating"]
+    m2["GaloisActionOnJacobian"]
+    m3["OnTorsion"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Homomorphisms.Basic](../Homomorphisms/Basic.lean) · [AdjointMaps.WeilPairingAlternating](WeilPairingAlternating.lean) · [CurvesAndJacobians.GaloisActionOnJacobian](../../Statements/CurvesAndJacobians/GaloisActionOnJacobian.lean) · [AdjointMaps.OnTorsion](OnTorsion.lean)
 
 ## Files here
 
@@ -61,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 4 | [AdjointMaps/DoubleAdjoint](DoubleAdjoint.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

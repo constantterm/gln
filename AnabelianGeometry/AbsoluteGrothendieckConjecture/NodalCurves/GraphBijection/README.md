@@ -16,17 +16,50 @@ One exit from this directory is [CorrespondingFlag](CorrespondingFlag.lean), imp
 
 [GraphBijection/CorrespondingFlag](CorrespondingFlag.lean) → [Curves/Part03](../../../ProPGrothendieckConjecture/SurfaceGroupActions/OnePuncture/Curves/Part03.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CorrespondingFlag.lean](CorrespondingFlag.lean#L68) at line 68
+## Statement of `cyc_inv_conj_eq_of_cyc_eq_conj`
 
-~~~lean
-theorem cc_edge [CompactSpace F] [T2Space F] [TotallyDisconnectedSpace F] {G : CuspidalGraphOfGroups F k n} {x : Fin n → F}
-~~~
+In this directory, [GraphBijection.CorrespondingFlag](CorrespondingFlag.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L8) at line 8
+- $\lbrace y \thinspace z \thinspace t : F^{\prime} \rbrace$
 
-~~~lean
-theorem inducedGraphBijection_proof : InducedGraphBijection p := by
-~~~
+- $( h : \mathsf{Cyc} \thinspace z = \mathsf{Cyc} \thinspace ( t \cdot y \cdot t^{-1} ) )$
+
+The conclusion is
+
+$$
+\mathsf{Cyc} \thinspace ( t^{-1} \cdot z \cdot t ) = \mathsf{Cyc} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cyc_inv_conj_eq_of_cyc_eq_conj
+    {y z t : F'}
+    (h : Cyc z = Cyc (t * y * t⁻¹)) :
+    Cyc (t⁻¹ * z * t) = Cyc y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CorrespondingVertices"]
+    m1["CorrespondingFlag"]
+    m2["Main"]
+    m3["Part03"]
+    m4["GraphBijection"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[GraphBijection.CorrespondingVertices](CorrespondingVertices.lean) · [GraphBijection.CorrespondingFlag](CorrespondingFlag.lean) · [GraphBijection.Main](Main.lean) · [Curves.Part03](../../../ProPGrothendieckConjecture/SurfaceGroupActions/OnePuncture/Curves/Part03.lean) · [Functoriality.GraphBijection](../../NodalSurfaceGroups/Functoriality/GraphBijection.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NodalDataProfiniteIntegers | 1 | [GraphBijection/CorrespondingFlag](CorrespondingFlag.lean) → [GraphFunctoriality/RigidGraphFlags](../../NodalDataProfiniteIntegers/GraphFunctoriality/RigidGraphFlags.lean) |
 | NodalSurfaceGroups | 1 | [GraphBijection/CorrespondingFlag](CorrespondingFlag.lean) → [Functoriality/GraphBijection](../../NodalSurfaceGroups/Functoriality/GraphBijection.lean) |
 | TreeAndVertexCurves.lean | 1 | [GraphBijection/Main](Main.lean) → [NodalCurves/TreeAndVertexCurves](../TreeAndVertexCurves.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

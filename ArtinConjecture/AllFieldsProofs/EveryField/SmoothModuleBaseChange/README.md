@@ -16,11 +16,59 @@ One exit from this directory is [BaseChange](BaseChange.lean), imported by [Ever
 
 [SmoothModuleBaseChange/BaseChange](BaseChange.lean) → [BlockStep/Resolution](../../../AllFields/EveryField/BlockStep/Resolution.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BaseChange.lean](BaseChange.lean#L80) at line 80
+## Statement of `bcRep_rho_congr`
 
-~~~lean
-theorem fwd_bijective : Function.Bijective (fwd R R' A ι) := by
-~~~
+In this directory, [SmoothModuleBaseChange.BaseChange](BaseChange.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace H : \mathsf{Type} \rbrace$
+
+- $[ \mathsf{Group} \thinspace H ]$
+
+- $( V : \mathsf{Rep} . \lbrace 0 \rbrace \thinspace R \thinspace H )$
+
+- $\lbrace g \thinspace g^{\prime} : H \rbrace$
+
+- $( e : V . \rho \thinspace g = V . \rho \thinspace g^{\prime} )$
+
+The conclusion is
+
+$$
+( ( \mathsf{baseChangeRep} \thinspace R^{\prime} ) . \mathsf{obj} \thinspace V ) . \rho \thinspace g = ( ( \mathsf{baseChangeRep} \thinspace R^{\prime} ) . \mathsf{obj} \thinspace V ) . \rho \thinspace g^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bcRep_rho_congr
+    {H : Type}
+    [Group H]
+    (V : Rep.{0} R H)
+    {g g' : H}
+    (e : V.ρ g = V.ρ g') :
+    ((baseChangeRep R').obj V).ρ g = ((baseChangeRep R').obj V).ρ g'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BasicTestDefs"]
+    m1["BaseChange"]
+    m2["Resolution"]
+    m3["PatchedFunctorDefs"]
+    m4["StageFunctors"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[BlockStep.BasicTestDefs](../../../AllFields/EveryField/BlockStep/BasicTestDefs.lean) · [SmoothModuleBaseChange.BaseChange](BaseChange.lean) · [BlockStep.Resolution](../../../AllFields/EveryField/BlockStep/Resolution.lean) · [BlockStep.PatchedFunctorDefs](../../../AllFields/EveryField/BlockStep/PatchedFunctorDefs.lean) · [PatchedFunctors.StageFunctors](../../../AllFields/EveryField/BlockStep/PatchedFunctors/StageFunctors.lean)
 
 ## Files here
 
@@ -45,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [SmoothModuleBaseChange/BaseChange](BaseChange.lean) → [BlockStep/Resolution](../../../AllFields/EveryField/BlockStep/Resolution.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

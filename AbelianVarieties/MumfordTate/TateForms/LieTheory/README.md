@@ -16,17 +16,45 @@ One exit from this directory is [MatrixExponential/StabiliserLogarithm](MatrixEx
 
 [MatrixExponential/StabiliserLogarithm](MatrixExponential/StabiliserLogarithm.lean) → [SpecialPoints/Density](../ModuliSpaces/SpecialPoints/Density.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MatrixExponential/StabiliserLogarithm.lean](MatrixExponential/StabiliserLogarithm.lean#L120) at line 120
+## Statement of `exists_curve`
 
-~~~lean
-theorem exists_log_stab (F : Type) [RCLike F] (g : ℕ) (J : Type) [Fintype J] [DecidableEq J] :
-~~~
+In this subtree, [StabiliserChart.RationalCurve](StabiliserChart/RationalCurve.lean#L296) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MatrixSubalgebras/CentralPart.lean](MatrixSubalgebras/CentralPart.lean#L245) at line 245
+- $( X : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace \mathbb{Q} )$
 
-~~~lean
-theorem exists_central_part {L : Submodule ℝ (Mat ℝ n)} (hl : ∀ X ∈ L, ∀ Y ∈ L, X * Y - Y * X ∈ L)
-~~~
+The conclusion is
+
+$$
+\exists P \thinspace q \thinspace c , c \ne 0 \land \mathsf{IsCurve} \thinspace X \thinspace P \thinspace q \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_curve
+    (X : Matrix (Fin n) (Fin n) ℚ) :
+    ∃ P q c, c ≠ 0 ∧ IsCurve X P q c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TorusSemisimple"]
+    m1["RationalCurve"]
+    m2["Existence"]
+    m3["CurveInStabiliser"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[RationalCurves.TorusSemisimple](RationalCurves/TorusSemisimple.lean) · [StabiliserChart.RationalCurve](StabiliserChart/RationalCurve.lean) · [StabiliserChart.Existence](StabiliserChart/Existence.lean) · [StabiliserChart.CurveInStabiliser](StabiliserChart/CurveInStabiliser.lean)
 
 ## Subdirectories
 
@@ -57,5 +85,3 @@ theorem exists_central_part {L : Submodule ℝ (Mat ℝ n)} (hl : ∀ X ∈ L, �
 | Analysis | 2 | [StabiliserChart/Existence](StabiliserChart/Existence.lean) → [ComplexEstimates/SmallFromZeros](../Analysis/ComplexEstimates/SmallFromZeros.lean) |
 | GaloisRepresentations | 1 | [MatrixSubalgebras/CentralPart](MatrixSubalgebras/CentralPart.lean) → [TateTensors/ComplexStructureInStabiliser](../GaloisRepresentations/TateTensors/ComplexStructureInStabiliser.lean) |
 | ModuliSpaces | 1 | [MatrixExponential/StabiliserLogarithm](MatrixExponential/StabiliserLogarithm.lean) → [SpecialPoints/Density](../ModuliSpaces/SpecialPoints/Density.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

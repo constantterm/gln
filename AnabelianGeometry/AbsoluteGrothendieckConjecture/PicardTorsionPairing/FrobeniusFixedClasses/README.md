@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [PadicSection/Exc
 
 [FrobeniusFixedClasses/Main](Main.lean) → [Excision/KummerCoversPositiveCharacteristic](../../../PadicSection/Excision/KummerCoversPositiveCharacteristic.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L73) at line 73
+## Statement of `mem_Pr_iff_exists_eq_dv`
 
-~~~lean
-theorem frobeniusFixedClassNumber_holds : FrobeniusFixedClassCount := by
-~~~
+In this directory, [FrobeniusFixedClasses.ClassAction](ClassAction.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClassAction.lean](ClassAction.lean#L55) at line 55
+- $( E : \mathsf{Dv} \thinspace k \thinspace X . F )$
 
-~~~lean
-theorem fixed_classes_finite_and_ncard_eq {τ : Equiv.Perm (Place k X.F)} {ψ : J X → J X}
-~~~
+Here $\mathbf{N1}$ denotes `PrincipalDivisors`.
+
+The conclusion is
+
+$$
+E \in \mathbf{N1}_{2} \thinspace X \leftrightarrow \exists y : X . F , y \ne 0 \land E = C . \mathsf{dv} \thinspace k \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_Pr_iff_exists_eq_dv
+    (E : Dv k X.F) :
+    E ∈ PrincipalDivisors₂ X ↔ ∃ y : X.F, y ≠ 0 ∧ E = C.dv k y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Invariant"]
+    m1["ClassAction"]
+    m2["PrincipalDivisors"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[FrobeniusFixedClasses.Invariant](Invariant.lean) · [FrobeniusFixedClasses.ClassAction](ClassAction.lean) · [Conorm.PrincipalDivisors](../../DivisorClasses/Conorm/PrincipalDivisors.lean) · [FrobeniusFixedClasses.Main](Main.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PadicSection | 1 | [FrobeniusFixedClasses/Main](Main.lean) → [Excision/KummerCoversPositiveCharacteristic](../../../PadicSection/Excision/KummerCoversPositiveCharacteristic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

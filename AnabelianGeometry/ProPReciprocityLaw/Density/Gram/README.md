@@ -16,11 +16,45 @@ One exit from this directory is [Adjoint](Adjoint.lean), imported by [ProPRecipr
 
 [Gram/Adjoint](Adjoint.lean) → [Density/Gram](../Gram.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Adjoint.lean](Adjoint.lean#L80) at line 80
+## Statement of `mem_traceless`
 
-~~~lean
-theorem hasGram_adjoint {N : Set G} {S : Set (Matrix (Fin r) (Fin r) k)}
-~~~
+In this directory, [Gram.Adjoint](Adjoint.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace a : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace r ) \thinspace ( \mathsf{Fin} \thinspace r ) \thinspace k \rbrace$
+
+The conclusion is
+
+$$
+a \in \mathsf{traceless} \thinspace k \thinspace r \leftrightarrow a . \mathsf{trace} = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_traceless
+    {a : Matrix (Fin r) (Fin r) k} :
+    a ∈ traceless k r ↔ a.trace = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Adjoint"]
+    m2["Gram"]
+    m3["AdjointSpan"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Density.Defs](../Defs.lean) · [Gram.Adjoint](Adjoint.lean) · [Density.Gram](../Gram.lean) · [MatrixLieAlgebras.AdjointSpan](../../PrimeTwo/LocalBigMonodromy/MatrixLieAlgebras/AdjointSpan.lean)
 
 ## Files here
 
@@ -46,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Gram.lean | 1 | [Gram/Adjoint](Adjoint.lean) → [Density/Gram](../Gram.lean) |
 | PrimeTwo | 1 | [Gram/Adjoint](Adjoint.lean) → [MatrixLieAlgebras/AdjointSpan](../../PrimeTwo/LocalBigMonodromy/MatrixLieAlgebras/AdjointSpan.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

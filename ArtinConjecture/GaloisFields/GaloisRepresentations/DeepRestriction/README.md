@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/Verti
 
 [DeepRestriction/Main](Main.lean) → [VerticalStripBounds/RamifiedPlacesSupport](../../LFunctions/VerticalStripBounds/RamifiedPlacesSupport.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L4) at line 4
+## Statement of `exists_eig`
 
-~~~lean
-theorem ArtinGalois.DeepRestrictionCharacters.deepResC2_holds : ArtinGalois.DeepRestrictionCharacters.DeepResC2 := by
-~~~
+In this directory, [DeepRestriction.CommonEigenvectors](CommonEigenvectors.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SummandConductor.lean](SummandConductor.lean#L7) at line 7
+- $( T : \mathsf{Submodule} \thinspace \mathbb{C} \thinspace ( \mathsf{Fin} \thinspace n \to \mathbb{C} ) )$
 
-~~~lean
-theorem key {a : LocalCorrespondence.ArtinMapFamily} {ε : LocalCorrespondence.EpsilonFactorFunction} {r : LocalCorrespondence.Rec} (hL : LocalCorrespondence.IsLocalLanglandsData a ε r) (hC : ArtinGalois…
-~~~
+- $( \mathsf{hT} : \mathsf{Inv} \thinspace D \thinspace T )$
+
+- $( \mathsf{hne} : T \ne \bot )$
+
+The conclusion is
+
+$$
+\exists u \in T , \mathsf{Eig} \thinspace D \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eig
+    (T : Submodule ℂ (Fin n → ℂ))
+    (hT : Inv D T)
+    (hne : T ≠ ⊥) :
+    ∃ u ∈ T, Eig D u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CommonEigenvectors"]
+    m1["WeilDeligneCharacter"]
+    m2["SummandConductor"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[DeepRestriction.CommonEigenvectors](CommonEigenvectors.lean) · [DeepRestriction.WeilDeligneCharacter](WeilDeligneCharacter.lean) · [DeepRestriction.SummandConductor](SummandConductor.lean)
 
 ## Files here
 
@@ -54,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LFunctions | 1 | [DeepRestriction/Main](Main.lean) → [VerticalStripBounds/RamifiedPlacesSupport](../../LFunctions/VerticalStripBounds/RamifiedPlacesSupport.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

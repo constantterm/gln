@@ -16,17 +16,47 @@ One exit from this directory is [LeastSlopes](LeastSlopes.lean), imported by [Ba
 
 [Slopes/LeastSlopes](LeastSlopes.lean) → [Slopes/SlopeAdditivity](../../../RankTwo/BaseChange/Slopes/SlopeAdditivity.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LeastSlopes.lean](LeastSlopes.lean#L110) at line 110
+## Statement of `on_twist`
 
-~~~lean
-theorem product (h : Pair A ⊥ ⊤) (h' : Pair B ⊥ ⊤) (e : d ⊥ = 0) (e' : d' ⊥ = 0) (e'' : d'' ⊥ = 0)
-~~~
+In this directory, [Slopes.Twist](Twist.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Constants.lean](Constants.lean#L141) at line 141
+- $\lbrace S : \mathsf{Set} \thinspace \mathsf{Site} \rbrace$
 
-~~~lean
-theorem tilt_le [Fintype κ] {R : κ → Ω.Sub ι} {a : κ → ℝ} {w b : ℝ} (r : ∀ k, v.field (R k)) (p : 0 ≤ a)
-~~~
+The conclusion is
+
+$$
+\forall m \in ( \mathsf{twist} \thinspace E : \mathsf{Marking} \thinspace \Omega \thinspace G \thinspace P \thinspace \iota ) , \mathsf{On} \thinspace S \thinspace m . 2
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem on_twist
+    {S : Set Site} :
+    ∀ m ∈ (twist E : Marking Ω G P ι), On S m.2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FinePointSets"]
+    m1["Twist"]
+    m2["Degrees"]
+    m3["Slopes"]
+    m4["Additivity"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Slopes.FinePointSets](FinePointSets.lean) · [Slopes.Twist](Twist.lean) · [Slopes.Degrees](Degrees.lean) · [Curve.Slopes](../Slopes.lean) · [Slopes.Additivity](Additivity.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Slopes.lean | 3 | [Slopes/Constants](Constants.lean) → [Curve/Slopes](../Slopes.lean) |
 | RankTwo | 1 | [Slopes/LeastSlopes](LeastSlopes.lean) → [Slopes/SlopeAdditivity](../../../RankTwo/BaseChange/Slopes/SlopeAdditivity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

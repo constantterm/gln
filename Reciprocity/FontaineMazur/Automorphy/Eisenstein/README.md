@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Automorphy/Poles
 
 [Eisenstein/Main](Main.lean) → [Poles/Main](../Poles/Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L263) at line 263
+## Statement of `exists_of_sec_ne_zero`
 
-~~~lean
-theorem SmallPairing.smallDoubleSums (h : SmallPairing a (k + k') θ) (ha : IsUnitary a) (hk : 0 < k)
-~~~
+In this directory, [Eisenstein.SphericalSection](SphericalSection.lean#L195) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TrivialBound.lean](TrivialBound.lean#L92) at line 92
+- $( h : \mathsf{sec} \thinspace N \thinspace F \thinspace g \ne 0 )$
 
-~~~lean
-theorem norm_total_le {ε δ Q R : ℝ} {p : ℝ × ℝ} (hε : 0 ≤ ε) (hQ : 0 ≤ Q) (δ0 : 0 ≤ δ) (δ1 : δ ≤ 1)
-~~~
+The conclusion is
+
+$$
+\exists m , \mathsf{Lies} \thinspace N \thinspace g \thinspace m \land F \thinspace m \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_of_sec_ne_zero
+    (h : sec N F g ≠ 0) :
+    ∃ m, Lies N g m ∧ F m ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Grade"]
+    m1["SphericalSection"]
+    m2["Levi"]
+    m3["ConstantTerms"]
+    m4["SectionSupport"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Eisenstein.Grade](Grade.lean) · [Eisenstein.SphericalSection](SphericalSection.lean) · [Hecke.Levi](../Hecke/Levi.lean) · [ShalikaSeries.ConstantTerms](../ShalikaSeries/ConstantTerms.lean) · [Eisenstein.SectionSupport](SectionSupport.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Poles | 1 | [Eisenstein/Main](Main.lean) → [Poles/Main](../Poles/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

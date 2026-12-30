@@ -16,17 +16,47 @@ One exit from this directory is [ToricResolution](ToricResolution.lean), importe
 
 [Relation/ToricResolution](ToricResolution.lean) → [Product/IsomorphicProblems](../Product/IsomorphicProblems.lean) → … 13 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ToricResolution.lean](ToricResolution.lean#L153) at line 153
+## Statement of `mem_sum_cond`
 
-~~~lean
-theorem exists_toricBundleValue_euler : ∃ τ : ℤ → ℝ, (∀ a N W', 2 * S.room ≤ a → γ.IsOmega W (a, δ) N W' → γ.RegularFrom S.room W' → τ a = N * μ W') ∧
-~~~
+In this directory, [Relation.Transport](Transport.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L103) at line 103
+- $\lbrace j \thinspace v \rbrace$
 
-~~~lean
-theorem Negligible.killed [AlgClosed R] (h : γ.Negligible c W) (cycle : ∀ k, γ.RegularFrom a₀ (W k)) (dims : ∀ᶠ a : ℕ in atTop, ∑ k, c k * γ.dim (W k) (fun _ => a) = 0) :
-~~~
+The conclusion is
+
+$$
+v \in ( \mathsf{sum} \thinspace y ) . \mathsf{cond} \thinspace j \leftrightarrow \forall k , v \thinspace k \in ( y \thinspace k ) . \mathsf{cond} \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_sum_cond
+    {j v} :
+    v ∈ (sum y).cond j ↔ ∀ k, v k ∈ (y k).cond j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LipschitzBound"]
+    m1["Transport"]
+    m2["GenericJetBasis"]
+    m3["GenericBundleProduct"]
+    m4["GenericKernel"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Relation.LipschitzBound](LipschitzBound.lean) · [Relation.Transport](Transport.lean) · [Relation.GenericJetBasis](GenericJetBasis.lean) · [Relation.GenericBundleProduct](GenericBundleProduct.lean) · [Ultrapower.GenericKernel](../Descent/Ultrapower/GenericKernel.lean)
 
 ## Files here
 
@@ -88,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Descent | 5 | [Relation/ToricResolution](ToricResolution.lean) → [Descent/EulerCharacteristic](../Descent/EulerCharacteristic.lean) |
 | Product | 5 | [Relation/Main](Main.lean) → [Product/IsomorphicProblems](../Product/IsomorphicProblems.lean) |
 | Contraction | 1 | [Relation/Test](Test.lean) → [Contraction/Limit](../Contraction/Limit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

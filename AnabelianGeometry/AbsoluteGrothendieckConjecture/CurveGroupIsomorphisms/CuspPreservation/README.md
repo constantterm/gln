@@ -16,17 +16,52 @@ One exit from this directory is [CuspsAndType](CuspsAndType.lean), imported by [
 
 [CuspPreservation/CuspsAndType](CuspsAndType.lean) → [CurveGroupIsomorphisms/Main](../Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CuspsAndType.lean](CuspsAndType.lean#L59) at line 59
+## Statement of `mem_procyclic_iff_map_equiv`
 
-~~~lean
-theorem isoPreservesCuspClasses_holds : IsoPreservesCuspClasses p := by
-~~~
+In this directory, [CuspPreservation.CuspGroupClasses](CuspGroupClasses.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MarkingPreservation.lean](MarkingPreservation.lean#L28) at line 28
+- $( h \varphi : \mathsf{Continuous} \thinspace \varphi )$
 
-~~~lean
-theorem markingForAllRootSystems_of_preservesCuspClasses (hK : IsoPreservesCuspClasses p) : MarkingProperty p := by
-~~~
+- $( a \thinspace d : F )$
+
+The conclusion is
+
+$$
+d \in \mathsf{Cyc} \thinspace a \leftrightarrow \varphi \thinspace d \in \mathsf{Cyc} \thinspace ( \varphi \thinspace a )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_procyclic_iff_map_equiv
+    (hφ : Continuous φ)
+    (a d : F) :
+    d ∈ Cyc a ↔ φ d ∈ Cyc (φ a)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PadicPowers"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.Curve<br/>GroupIsomorphisms.CuspPreservation.CuspGroupClasses"]
+    m2["MarkingAndOrbits"]
+    m3["Statement"]
+    m4["CuspsAndType"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.Curve<br/>GroupIsomorphisms.CuspPreservation.CuspGroupClasses"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[NodalCurves.PadicPowers](../../NodalCurves/PadicPowers.lean) · [CuspPreservation.CuspGroupClasses](CuspGroupClasses.lean) · [CuspsOfOpenSubgroups.MarkingAndOrbits](../../TowersAndLogarithmicForms/CuspsOfOpenSubgroups/MarkingAndOrbits.lean) · [ProPIsomorphisms.Statement](../../ProPIsomorphisms/Statement.lean) · [CuspPreservation.CuspsAndType](CuspsAndType.lean) · [CuspPreservation.CuspGroupClasses](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/CurveGroupIsomorphisms/CuspPreservation/CuspGroupClasses.lean)
 
 ## Files here
 
@@ -59,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 2 | [CuspPreservation/CuspsAndType](CuspsAndType.lean) → [CuspPreservation/CuspsAndType](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/CurveGroupIsomorphisms/CuspPreservation/CuspsAndType.lean) |
 | Main.lean | 2 | [CuspPreservation/CuspsAndType](CuspsAndType.lean) → [CurveGroupIsomorphisms/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,54 @@ One exit from this directory is [EquivariantForms](EquivariantForms.lean), impor
 
 [Persistence/EquivariantForms](EquivariantForms.lean) → [Towers/Main](../Towers/Main.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [EquivariantForms.lean](EquivariantForms.lean#L242) at line 242
+## Statement of `cj_cj_inv₃`
 
-~~~lean
-theorem weightZeroFormsKillEta_of_limitPointProperties (hI : In p) (hyy : LimitPointProperties p) (hcnt : OrbitCountBound p) (hqw : TowerStabiliserGroup p) : Pp.WeightZeroFormsKillEta p := by
-~~~
+In this directory, [Persistence.EquivariantForms](EquivariantForms.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L15) at line 15
+- $( e : \mathbf{N1} \thinspace A )$
 
-~~~lean
-theorem persistenceProperty_of_limitPointProperties (hI : In p) (hdec : WeightZeroOneDecomposition p) (hnl : LevelMatricesCocycle p) (hpr : PairsPermuteClasses p) (hb0 : AncestorLimitsBaseLevel p)
-~~~
+- $( v : X . F )$
+
+Here $\mathbf{N1}$ denotes `ArithSemidirectProduct`.
+
+The conclusion is
+
+$$
+\mathsf{cj} \thinspace e \thinspace ( \mathsf{cj} \thinspace e^{-1} \thinspace v ) = v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cj_cj_inv₃
+    (e : ArithSemidirectProduct A)
+    (v : X.F) :
+    cj e (cj e⁻¹ v) = v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["EquivariantForms"]
+    m2["Notation"]
+    m3["FormDetection"]
+    m4["Persistence.Main"]
+    m5["Towers.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Persistence.Statement](Statement.lean) · [Persistence.EquivariantForms](EquivariantForms.lean) · [Definitions.Notation](../Definitions/Notation.lean) · [Chains.FormDetection](../Chains/FormDetection.lean) · [Persistence.Main](Main.lean) · [Towers.Main](../Towers/Main.lean)
 
 ## Files here
 
@@ -61,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Towers | 2 | [Persistence/EquivariantForms](EquivariantForms.lean) → [Towers/Main](../Towers/Main.lean) |
 | Chains | 1 | [Persistence/EquivariantForms](EquivariantForms.lean) → [Chains/DiagonalLowerBound](../Chains/DiagonalLowerBound.lean) |
 | Stabilisers | 1 | [Persistence/EquivariantForms](EquivariantForms.lean) → [Stabilisers/ConjugationWeight](../Stabilisers/ConjugationWeight.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

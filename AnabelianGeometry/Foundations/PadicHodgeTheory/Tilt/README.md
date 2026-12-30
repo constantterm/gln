@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CurveMo
 
 [Tilt/Main](Main.lean) → [CurveModels/Part02](../../Assembly/CurveModels/Part02.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L87) at line 87
+## Statement of `untilt_eq_zero_iff`
 
-~~~lean
-theorem G2_holds : G2 := G2_of PadicSections.G.SectionDatumSenTheory.tilt_Tx_holds PadicSections.G.SectionDatumSenTheory.tilt_Tc_holds
-~~~
+In this directory, [Tilt.Divisibility](Divisibility.lean#L70) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main02.lean](Main02.lean#L7) at line 7
+- $\lbrace x : \mathsf{PreTilt} \thinspace ( \mathsf{ball} \thinspace C ) \thinspace l \rbrace$
 
-~~~lean
-theorem PadicSections.G.SectionDatumSenTheory.tilt_Tx_holds : PadicSections.G.SectionDatumSenTheory.ExistsTilt₂ := by
-~~~
+The conclusion is
+
+$$
+\mathsf{PreTilt} . \mathsf{untilt} \thinspace x = 0 \leftrightarrow x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem untilt_eq_zero_iff
+    {x : PreTilt (ball C) l} :
+    PreTilt.untilt x = 0 ↔ x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnitBall"]
+    m1["Divisibility"]
+    m2["PerfectField"]
+    m3["CompatibleSystems"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Tilt.UnitBall](UnitBall.lean) · [Tilt.Divisibility](Divisibility.lean) · [Tilt.PerfectField](PerfectField.lean) · [Tilt.CompatibleSystems](CompatibleSystems.lean)
 
 ## Files here
 
@@ -71,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EllipticCurves | 2 | [Tilt/PowerMapFixedElements](PowerMapFixedElements.lean) → [ChangeOfModel/PointComparison](../../EllipticCurves/ChangeOfModel/PointComparison.lean) |
 | Assembly | 1 | [Tilt/Main](Main.lean) → [CurveModels/Part02](../../Assembly/CurveModels/Part02.lean) |
 | FrobeniusFixedField | 1 | [Tilt/Main02](Main02.lean) → [FrobeniusFixedField/Reduction](../FrobeniusFixedField/Reduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

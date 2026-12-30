@@ -16,17 +16,47 @@ One exit from this directory is [DiagonalLoci](DiagonalLoci.lean), imported by [
 
 [LociLemmas/DiagonalLoci](DiagonalLoci.lean) → [ThinPolynomials/HeckeRingRegularity](../../../Compressions/ThinPolynomials/HeckeRingRegularity.lean) → … 8 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [DiagonalLoci.lean](DiagonalLoci.lean#L231) at line 231
+## Statement of `across_edge`
 
-~~~lean
-theorem tan_split [IsDomain B] [IsCNL B] {f : 𝒰 O D.K (k + k + 1) →ₐ[O] B} [IsLocalHom f] (kf : RingHom.ker f = (cnd W' fun v => {i | v ∈ DistinguishedWildPrimes D ∧ i = k}).locus 𝔶 S) {d}
-~~~
+In this directory, [LociLemmas.CollisionRetract](CollisionRetract.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrameChanges.lean](FrameChanges.lean#L166) at line 166
+- $\lbrace z \rbrace$
 
-~~~lean
-theorem exists_redo (π : WildPrime D.K → Fin (n + 1) → Fin (n + 1)) (y : ∀ v : WildPrime D.K, Dec v.1 →* Mat n B) (tr : ∀ v g, y v g ∈ tri n B (up v.1))
-~~~
+The conclusion is
+
+$$
+\mathsf{Across} \thinspace z \thinspace ( \mathsf{ea} \thinspace v \thinspace j ) \thinspace ( \mathsf{ec} \thinspace v \thinspace j ) \leftrightarrow j . 1 \in z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem across_edge
+    {z} :
+    Across z (ea v j) (ec v j) ↔ j.1 ∈ z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrameChanges"]
+    m1["CollisionRetract"]
+    m2["LocalCocycles"]
+    m3["Loci"]
+    m4["GenericPoints"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LociLemmas.FrameChanges](FrameChanges.lean) · [LociLemmas.CollisionRetract](CollisionRetract.lean) · [LociLemmas.LocalCocycles](LocalCocycles.lean) · [RankInduction.Loci](../../Loci.lean) · [LociLemmas.GenericPoints](GenericPoints.lean)
 
 ## Files here
 
@@ -67,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisLoci.lean | 1 | [LociLemmas/DiagonalLoci](DiagonalLoci.lean) → [Exchange/GaloisLoci](../GaloisLoci.lean) |
 | Join | 1 | [LociLemmas/FrameChanges](FrameChanges.lean) → [Join/OrderingAction](../Join/OrderingAction.lean) |
 | Purity | 1 | [LociLemmas/LinearPencil](LinearPencil.lean) → [Families/LowerLevelCharts](../../Purity/Families/LowerLevelCharts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

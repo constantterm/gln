@@ -16,17 +16,47 @@ One exit from this directory is [Statement](Statement.lean), imported by [FieldT
 
 [LayerInduction/Statement](Statement.lean) → [CountableModels/LimitCores](../../FieldTheory/CountableModels/LimitCores.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L21) at line 21
+## Statement of `natCast_ne_zero_ringUltraproduct`
 
-~~~lean
-def LimitFieldIsFunctionField : Prop :=
-~~~
+In this directory, [LayerInduction.Main](Main.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L42) at line 42
+- $( \mathsf{hlk} : \forall i , ( l : k \thinspace i ) \ne 0 )$
 
-~~~lean
-theorem layerInduction_step_general (hPA : UltralimitFunFieldAE (k := k) (L := L) U g)
-~~~
+The conclusion is
+
+$$
+( l : \mathsf{UP} \thinspace U \thinspace k ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem natCast_ne_zero_ringUltraproduct
+    (hlk : ∀ i, (l : k i) ≠ 0) :
+    (l : UP U k) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Germs"]
+    m1["Main"]
+    m2["Roots"]
+    m3["GeneralStatement"]
+    m4["LimitLayers"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LayerInduction.Germs](Germs.lean) · [LayerInduction.Main](Main.lean) · [LayerInduction.Roots](Roots.lean) · [KummerCriterion.GeneralStatement](../KummerCriterion/GeneralStatement.lean) · [Ultraproduct.LimitLayers](../../Assembly/Ultraproduct/LimitLayers.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LayerGerms | 2 | [LayerInduction/Statement](Statement.lean) → [LayerGerms/MarkedPlaces](../LayerGerms/MarkedPlaces.lean) |
 | FieldTheory | 1 | [LayerInduction/Statement](Statement.lean) → [CountableModels/LimitCores](../../FieldTheory/CountableModels/LimitCores.lean) |
 | LayerDegree | 1 | [LayerInduction/Statement](Statement.lean) → [LayerDegree/RootDegree](../LayerDegree/RootDegree.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

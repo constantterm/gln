@@ -16,17 +16,45 @@ One exit from this directory is [Defs](Defs.lean), imported by [Crossing/Diagona
 
 [Lengths/Defs](Defs.lean) → [Diagonal/Defs](../../Crossing/Diagonal/Defs.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L17) at line 17
+## Statement of `right_le_iff`
 
-~~~lean
-structure Framed where
-~~~
+In this directory, [Lengths.GeneralColumns](GeneralColumns.lean#L114) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L100) at line 100
+- $\lbrace M \thinspace N : K . \mathsf{Mod} \thinspace \iota \rbrace$
 
-~~~lean
-theorem Mapped.nonempty_framed [V.Smooth] : Nonempty (Framed Y V φ.pt) :=
-~~~
+The conclusion is
+
+$$
+M . \mathsf{right} \thinspace \mathsf{Unit} \le N . \mathsf{right} \thinspace \mathsf{Unit} \leftrightarrow M \le N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem right_le_iff
+    {M N : K.Mod ι} :
+    M.right Unit ≤ N.right Unit ↔ M ≤ N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lattices"]
+    m1["GeneralColumns"]
+    m2["Spans"]
+    m3["Fraction"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Lengths.Lattices](Lattices.lean) · [Lengths.GeneralColumns](GeneralColumns.lean) · [RationalFunctions.Spans](../../Canonical/RationalModel/RationalFunctions/Spans.lean) · [Descent.Fraction](../../Canonical/Descent/Fraction.lean)
 
 ## Files here
 
@@ -81,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaussUnits | 4 | [Lengths/TameFibres](TameFibres.lean) → [GaussUnits/Main](../GaussUnits/Main.lean) |
 | RationalSections | 2 | [Lengths/GenericImage](GenericImage.lean) → [RationalSections/SiegelAnnihilation](../RationalSections/SiegelAnnihilation.lean) |
 | Main.lean | 1 | [Lengths/Main](Main.lean) → [HodgeMetric/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

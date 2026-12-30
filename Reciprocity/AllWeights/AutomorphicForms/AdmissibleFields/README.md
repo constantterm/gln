@@ -16,17 +16,50 @@ One exit from this directory is [ExistenceTheorem](ExistenceTheorem.lean), impor
 
 [AdmissibleFields/ExistenceTheorem](ExistenceTheorem.lean) → [RankTwo/SupplementaryTheorems](../../../../GaussianModel/RankTwo/SupplementaryTheorems.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ExistenceTheorem.lean](ExistenceTheorem.lean#L4) at line 4
+## Statement of `exists_degreeOne_rat`
 
-~~~lean
-theorem ReciprocityAllWeights.AdmissibleFields₃.claim : ReciprocityAllWeights.AdmissibleFields₃.Claim := ReciprocityAllWeights.AdmissibleFields₃.claim_of_existence GeneralLinearForms.Reciprocity.existen…
-~~~
+In this directory, [AdmissibleFields.ProjectionFormula](ProjectionFormula.lean#L96) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TheoremComparison.lean](TheoremComparison.lean#L5) at line 5
+- $\lbrace p : \mathbb{N} \rbrace$
 
-~~~lean
-theorem ReciprocityAllWeights.AdmissibleFields₃.one_of_two (h : ReciprocityAllWeights.AdmissibleFields₃.LanglandsReciprocityAdmissibleFields) : ReciprocityAllWeights.AdmissibleFields₃.LanglandsReciproci…
-~~~
+- $( \mathsf{hp} : p . \mathsf{Prime} )$
+
+The conclusion is
+
+$$
+\exists u : \mathsf{Place} \thinspace \mathbb{Q} , S . \mathsf{char} \thinspace u = p \land S . \mathsf{degreeOne} \thinspace \mathbb{Q} \thinspace p = \lbrace u \rbrace
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_degreeOne_rat
+    {p : ℕ}
+    (hp : p.Prime) :
+    ∃ u : Place ℚ, S.char u = p ∧ S.degreeOne ℚ p = {u}
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AutomorphicSystems"]
+    m1["ProjectionFormula"]
+    m2["IntegralInnerProduct"]
+    m3["QuadraticCharacters"]
+    m4["QuadraticTowers"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[AdmissibleFields.AutomorphicSystems](AutomorphicSystems.lean) · [AdmissibleFields.ProjectionFormula](ProjectionFormula.lean) · [AdmissibleFields.IntegralInnerProduct](IntegralInnerProduct.lean) · [AdmissibleFields.QuadraticCharacters](QuadraticCharacters.lean) · [AdmissibleFields.QuadraticTowers](QuadraticTowers.lean)
 
 ## Files here
 
@@ -87,5 +120,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [AdmissibleFields/TheoremComparison](TheoremComparison.lean) → [MainTheorems/AllTheoremsAndComplements](../../Assembly/MainTheorems/AllTheoremsAndComplements.lean) |
 | GaussianModel | 1 | [AdmissibleFields/ExistenceTheorem](ExistenceTheorem.lean) → [RankTwo/SupplementaryTheorems](../../../../GaussianModel/RankTwo/SupplementaryTheorems.lean) |
 | Results | 1 | [AdmissibleFields/HypothesisClasses](HypothesisClasses.lean) → [Modularity/WeilPolynomialFamily](../../../../Results/Clauses/AbelianVarieties/Modularity/WeilPolynomialFamily.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

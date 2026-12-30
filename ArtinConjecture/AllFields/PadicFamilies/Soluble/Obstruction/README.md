@@ -16,17 +16,63 @@ One exit from this directory is [AuxiliaryPrimes](AuxiliaryPrimes.lean), importe
 
 [Obstruction/AuxiliaryPrimes](AuxiliaryPrimes.lean) → [CoefficientSubring/Existence](../../../../AllFieldsProofs/RankInduction/CoefficientSubring/Existence.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AuxiliaryPrimes.lean](AuxiliaryPrimes.lean#L167) at line 167
+## Statement of `LocHom.exists_root`
 
-~~~lean
-theorem eventually_aux : ∀ᶠ V in big F, Detects ι S V.set := by
-~~~
+In this directory, [Obstruction.LocalHomomorphisms](LocalHomomorphisms.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalHomomorphisms.lean](LocalHomomorphisms.lean#L78) at line 78
+- $[ \mathsf{Finite} \thinspace Z ]$
 
-~~~lean
-theorem exists_deep (d : Deep v) {a b : H} (c : Commute a b) {k l : ℕ} (ha : a ^ p ^ k = 1) (hb : b ^ p ^ l = 1) :
-~~~
+- $( \mathsf{hZ} : \mathsf{IsPGroup} \thinspace p \thinspace Z )$
+
+- $\lbrace r : F . G \to Z \rbrace$
+
+- $( h : \mathsf{LocHom} \thinspace v \thinspace r )$
+
+- $( t : \forall g \in \mathsf{Tors} \thinspace v , r \thinspace g = 1 )$
+
+- $\lbrace q : \mathbb{N} \rbrace$
+
+- $( d : \forall g , \exists z , z^{q} = r \thinspace g )$
+
+The conclusion is
+
+$$
+\exists s , \mathsf{LocHom} \thinspace v \thinspace s \land \forall g \in \mathsf{Dec} \thinspace v , s \thinspace g^{q} = r \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem LocHom.exists_root
+    [Finite Z]
+    (hZ : IsPGroup p Z)
+    {r : F.G → Z}
+    (h : LocHom v r)
+    (t : ∀ g ∈ Tors v, r g = 1)
+    {q : ℕ}
+    (d : ∀ g, ∃ z, z ^ q = r g) :
+    ∃ s, LocHom v s ∧ ∀ g ∈ Dec v, s g ^ q = r g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AuxiliaryPrimes"]
+    m1["LocalHomomorphisms"]
+    m2["FiniteGeneration"]
+    m3["Units"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Obstruction.AuxiliaryPrimes](AuxiliaryPrimes.lean) · [Obstruction.LocalHomomorphisms](LocalHomomorphisms.lean) · [Monodromy.FiniteGeneration](../../../Monodromy/FiniteGeneration.lean) · [Marking.Units](../../../EveryField/MainConjecture/Density/Marking/Units.lean)
 
 ## Files here
 
@@ -55,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllFieldsProofs | 1 | [Obstruction/AuxiliaryPrimes](AuxiliaryPrimes.lean) → [CoefficientSubring/Existence](../../../../AllFieldsProofs/RankInduction/CoefficientSubring/Existence.lean) |
 | EveryField | 1 | [Obstruction/LocalHomomorphisms](LocalHomomorphisms.lean) → [Marking/Units](../../../EveryField/MainConjecture/Density/Marking/Units.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

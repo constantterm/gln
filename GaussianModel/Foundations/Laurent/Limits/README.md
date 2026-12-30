@@ -16,17 +16,47 @@ One exit from this directory is [Descent](Descent.lean), imported by [AllRanks/V
 
 [Limits/Descent](Descent.lean) → [Volume/FiniteOperatorSets](../../../AllRanks/Volume/FiniteOperatorSets.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Descent.lean](Descent.lean#L68) at line 68
+## Statement of `exists_image_descends`
 
-~~~lean
-theorem mem_range_map : X ∈ range (map φ) ↔ ∀ j, map (σ j) X = map (τ j) X := by
-~~~
+In this directory, [Limits.Descent](Descent.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UltrapowerDescent.lean](UltrapowerDescent.lean#L86) at line 86
+- $( h : \forall j , \mathsf{map} \thinspace ( \sigma \thinspace j ) \thinspace X = \mathsf{map} \thinspace ( \tau \thinspace j ) \thinspace X )$
 
-~~~lean
-@[simp] theorem iso_one_ultra : Y.image (Ser.map (diag U)) ≋ 1 ↔ Y ≋ 1 := (regular U).iso_one_iff
-~~~
+The conclusion is
+
+$$
+\exists Q \thinspace Y , \mathsf{map} \thinspace \varphi \thinspace Q \cdot X = X \land \mathsf{map} \thinspace \varphi \thinspace Q = X \cdot Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_image_descends
+    (h : ∀ j, map (σ j) X = map (τ j) X) :
+    ∃ Q Y, map φ Q * X = X ∧ map φ Q = X * Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OperatorGaloisTheory"]
+    m1["Descent"]
+    m2["Substitution"]
+    m3["UltrapowerDescent"]
+    m4["FiniteOperatorSets"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[GaloisGroup.OperatorGaloisTheory](../GaloisGroup/OperatorGaloisTheory.lean) · [Limits.Descent](Descent.lean) · [Series.Substitution](../Series/Substitution.lean) · [Limits.UltrapowerDescent](UltrapowerDescent.lean) · [Volume.FiniteOperatorSets](../../../AllRanks/Volume/FiniteOperatorSets.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllRanks | 1 | [Limits/Descent](Descent.lean) → [Volume/FiniteOperatorSets](../../../AllRanks/Volume/FiniteOperatorSets.lean) |
 | Examples | 1 | [Limits/UltrapowerScalars](UltrapowerScalars.lean) → [Examples/Matrices](../Examples/Matrices.lean) |
 | GaussLemma | 1 | [Limits/UltrapowerDescent](UltrapowerDescent.lean) → [GaussLemma/ValuationBound](../GaussLemma/ValuationBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

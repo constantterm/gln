@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [IsotypicMultiplicity/Main](Main.lean) → [RankinSelberg/NonemptyTowersLemmas](../../../SolubleLayers/AutomorphicForms/RankinSelberg/NonemptyTowersLemmas.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `mem_orbitFinset₂`
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.e1e_holds : ArtinGalois.EllipticWhittakerLocal.E1e := by
-~~~
+In this directory, [IsotypicMultiplicity.WeightSpaces](WeightSpaces.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Extension.lean](Extension.lean#L49) at line 49
+$$
+\lbrace \delta \thinspace \gamma : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{ArtinGalois} . \mathbf{N1} . \mathbf{N2}_{2} \thinspace x ) \rbrace
+$$
 
-~~~lean
-theorem mult_eq (hA : OnlyCenterCompactIntertwines) {e : ℕ} (he : 2 ≤ e) {ϖ : x.Kˣ} (hϖ : RamanujanSelberg.Unif x.v ϖ)
-~~~
+Here $\mathbf{N1}$ denotes `EllipticPrimeRank`, $\mathbf{N2}$ denotes `LocalResidueField`.
+
+The conclusion is
+
+$$
+\gamma \in \mathsf{OrbitFinset}_{2} \thinspace \delta \leftrightarrow \gamma \in \mathsf{Orb} \thinspace \delta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_orbitFinset₂
+    {δ γ : Matrix (Fin n) (Fin n) (ArtinGalois.EllipticPrimeRank.LocalResidueField₂ x)} :
+    γ ∈ OrbitFinset₂ δ ↔ γ ∈ Orb δ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CharacterConjugation"]
+    m1["WeightSpaces"]
+    m2["IndependentEigenvectors"]
+    m3["Support"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[IsotypicMultiplicity.CharacterConjugation](CharacterConjugation.lean) · [IsotypicMultiplicity.WeightSpaces](WeightSpaces.lean) · [IsotypicMultiplicity.IndependentEigenvectors](IndependentEigenvectors.lean) · [IsotypicMultiplicity.Support](Support.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [IsotypicMultiplicity/Main](Main.lean) → [RankinSelberg/NonemptyTowersLemmas](../../../SolubleLayers/AutomorphicForms/RankinSelberg/NonemptyTowersLemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

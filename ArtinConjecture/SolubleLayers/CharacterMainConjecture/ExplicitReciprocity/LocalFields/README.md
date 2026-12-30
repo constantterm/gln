@@ -16,17 +16,47 @@ One exit from this directory is [Defs](Defs.lean), imported by [LinearMethod/Loc
 
 [LocalFields/Defs](Defs.lean) → [LocalModel/SupersingularCover](../../../LinearMethod/LocalModel/SupersingularCover.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L18) at line 18
+## Statement of `psi_add`
 
-~~~lean
-structure Unif where
-~~~
+In this directory, [LocalFields.SelfDuality](SelfDuality.lean#L86) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L50) at line 50
+- $( a \thinspace b : K )$
 
-~~~lean
-theorem exists_invGamma_unr (U : Unif p K) : ∃ m : ℕ, rootDisc p K ^ 2 * (p ^ U.f) ^ m = 1 ∧
-~~~
+The conclusion is
+
+$$
+\mathsf{psi} \thinspace z \thinspace ( a + b ) = \mathsf{psi} \thinspace z \thinspace a \cdot \mathsf{psi} \thinspace z \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem psi_add
+    (a b : K) :
+    psi z (a + b) = psi z a * psi z b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UniformisersDigits"]
+    m1["SelfDuality"]
+    m2["Schwartz"]
+    m3["Different"]
+    m4["WittSquareRoot"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[LocalFields.UniformisersDigits](UniformisersDigits.lean) · [LocalFields.SelfDuality](SelfDuality.lean) · [LocalFields.Schwartz](Schwartz.lean) · [ClassNumber.Different](../../Zeta/ClassNumber/Different.lean) · [SelfDualVolume.WittSquareRoot](../../../../AllFieldsProofs/Lattices/SelfDualVolume/WittSquareRoot.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LubinTate | 5 | [LocalFields/Main](Main.lean) → [LubinTate/Coordinate](../LubinTate/Coordinate.lean) |
 | ZetaCocycles | 5 | [LocalFields/Main](Main.lean) → [ResidueDiscCovers/Inertia](../../../ZetaCocycles/KroneckerCocycle/ResidueDiscCovers/Inertia.lean) |
 | Covers | 4 | [LocalFields/Main](Main.lean) → [Covers/Statement](../Covers/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

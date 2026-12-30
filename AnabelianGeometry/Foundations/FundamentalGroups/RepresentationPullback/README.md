@@ -16,17 +16,56 @@ One exit from this directory is [Reduction](Reduction.lean), imported by [ClassF
 
 [RepresentationPullback/Reduction](Reduction.lean) → [TameConductor/NoRationalPlace](../../ClassFieldTheory/TameConductor/NoRationalPlace.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Reduction.lean](Reduction.lean#L97) at line 97
+## Statement of `valuation_lt_one_iff_eq_zero_or_inv_notMem₁₇`
 
-~~~lean
-theorem representationPullback_of_unramified_of_frobenius (hFld : OpenSubgroupFixedFunctionField) (hUnr : PullbackUnramified)
-~~~
+In this directory, [RepresentationPullback.FixedFieldReduction](FixedFieldReduction.lean#L69) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L55) at line 55
+- $\lbrace L : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem frobAt_conj_of_frobAt_act {K : Type} [Field K] (σ g : HE.GK K) (u : ValuationSubring (HE.Cl K))
-~~~
+- $[ \mathsf{Field} \thinspace L ]$
+
+- $( A : \mathbf{N1} \thinspace L )$
+
+- $( x : L )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+A . \mathsf{valuation} \thinspace x \lt 1 \leftrightarrow x = 0 \lor x^{-1} \notin A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_lt_one_iff_eq_zero_or_inv_notMem₁₇
+    {L : Type}
+    [Field L]
+    (A : ValuationSubring L)
+    (x : L) :
+    A.valuation x < 1 ↔ x = 0 ∨ x⁻¹ ∉ A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["FixedFieldReduction"]
+    m2["Reduction"]
+    m3["Frobenius"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[FiniteFibres.Statements](../../Valuations/FiniteFibres/Statements.lean) · [RepresentationPullback.FixedFieldReduction](FixedFieldReduction.lean) · [LevelTransport.Reduction](../LevelTransport/Reduction.lean) · [FunctionFieldDescent.Frobenius](../../GaloisRepresentations/FunctionFieldDescent/Frobenius.lean)
 
 ## Files here
 
@@ -76,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 3 | [RepresentationPullback/Reduction](Reduction.lean) → [ConstantFieldExtension/Descent](../../Curves/ConstantFieldExtension/Descent.lean) |
 | LFunctions | 2 | [RepresentationPullback/Part01](Part01.lean) → [GeometricTower/PlaceDegree](../../LFunctions/GeometricTower/PlaceDegree.lean) |
 | Assembly | 1 | [RepresentationPullback/Main](Main.lean) → [FunctionFieldHomomorphisms/Local](../../Assembly/FunctionFieldHomomorphisms/Local.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

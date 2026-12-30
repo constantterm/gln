@@ -16,17 +16,49 @@ One exit from this directory is [Centre](Centre.lean), imported by [GaloisRepres
 
 [LanglandsGroupIsogeny/Centre](Centre.lean) → [SatoTateConjugacy/IdentityComponentCharacters](../../../../../Results/Clauses/GaloisRepresentations/SatoTateConjugacy/IdentityComponentCharacters.lean) → [SatoTateConjugacy/Main](../../../../../Results/Clauses/GaloisRepresentations/SatoTateConjugacy/Main.lean) → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Centre.lean](Centre.lean#L135) at line 135
+## Statement of `exists_inv_mul_mem_centralizer`
 
-~~~lean
-theorem s_centre (h1 : St_char) (h11 : St_small) : St_centre := by
-~~~
+In this directory, [LanglandsGroupIsogeny.Centre](Centre.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L60) at line 60
+- $( x : K )$
 
-~~~lean
-theorem joinIsogeny : JoinIsogeny := isogeny_of joinUnique t_kummer t_generic modelComparisonOverRationals_holds t_lifts t_isog t_feed
-~~~
+The conclusion is
+
+$$
+\exists n \in N , n^{-1} \cdot x \in \mathsf{centralizer} \thinspace ( N : \mathsf{Set} \thinspace K )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_inv_mul_mem_centralizer
+    (x : K) :
+    ∃ n ∈ N, n⁻¹ * x ∈ centralizer (N : Set K)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Steps"]
+    m1["Centre"]
+    m2["Rigidity"]
+    m3["Main"]
+    m4["InvariantCentral<br/>Characters"]
+    m5["TateCharacter"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[LanglandsGroupIsogeny.Steps](Steps.lean) · [LanglandsGroupIsogeny.Centre](Centre.lean) · [LanglandsGroupUniqueness.Rigidity](../LanglandsGroupUniqueness/Rigidity.lean) · [LanglandsGroupIsogeny.Main](Main.lean) · [LanglandsGroupIsogeny.InvariantCentralCharacters](InvariantCentralCharacters.lean) · [LanglandsGroupIsogeny.TateCharacter](TateCharacter.lean)
 
 ## Files here
 
@@ -88,5 +120,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SatoTateUniqueness | 8 | [LanglandsGroupIsogeny/Main](Main.lean) → [SatoTateUniqueness/Main](../SatoTateUniqueness/Main.lean) |
 | LieTheory | 4 | [LanglandsGroupIsogeny/Steps](Steps.lean) → [CompactLieGroups/ActionOnSimpleRoots](../../LieTheory/CompactLieGroups/ActionOnSimpleRoots.lean) |
 | Statements | 2 | [LanglandsGroupIsogeny/ArtinHeckeCharacters](ArtinHeckeCharacters.lean) → [LanglandsGroup/CharacterComparison](../../Statements/LanglandsGroup/CharacterComparison.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

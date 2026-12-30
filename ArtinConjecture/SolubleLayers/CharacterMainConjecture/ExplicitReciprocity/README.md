@@ -16,17 +16,49 @@ One exit from this directory is [Galois/LocalClassFieldTheory](Galois/LocalClass
 
 [Galois/LocalClassFieldTheory](Galois/LocalClassFieldTheory.lean) → [GlobalRankOne/ReciprocityComparison](../../LinearMethod/Characters/GlobalRankOne/ReciprocityComparison.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Galois/LocalClassFieldTheory.lean](Galois/LocalClassFieldTheory.lean#L67) at line 67
+## Statement of `exists_rho`
 
-~~~lean
-theorem hasWts_iff {χ : Char p 𝒢} {μ : Γ p → (Qp p)ˣ} (h : ∀ g : K.fixingSubgroup, μ g = χ (A.gal g)) {k : Emb p K → ℤ} :
-~~~
+In this subtree, [Polydiscs.Polynomials](Polydiscs/Polynomials.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalFields/Defs.lean](LocalFields/Defs.lean#L18) at line 18
+- $( h : \rho \lt 1 )$
 
-~~~lean
-structure Unif where
-~~~
+The conclusion is
+
+$$
+\exists r , 0 \lt r \land r \lt 1 \land \rho \le r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_rho
+    (h : ρ < 1) :
+    ∃ r, 0 < r ∧ r < 1 ∧ ρ ≤ r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Polydiscs.Defs"]
+    m1["Polynomials"]
+    m2["Lemmas"]
+    m3["Coefficients"]
+    m4["TraceLagrangeFormula"]
+    m5["PuncturedDisc.Defs"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Polydiscs.Defs](Polydiscs/Defs.lean) · [Polydiscs.Polynomials](Polydiscs/Polynomials.lean) · [Compatibility.Lemmas](../../../../ForMathlib/Compatibility/Lemmas.lean) · [Polydiscs.Coefficients](Polydiscs/Coefficients.lean) · [EllipticFunctions.TraceLagrangeFormula](../../LinearMethod/ZetaOperator/EllipticFunctions/TraceLagrangeFormula.lean) · [PuncturedDisc.Defs](../../LinearMethod/PerfectoidPolydiscs/PuncturedDisc/Defs.lean)
 
 ## Subdirectories
 
@@ -76,5 +108,3 @@ structure Unif where
 | ZetaCocycles | 27 | [Covers/Defs](Covers/Defs.lean) → [ResidueDiscCovers/Defs](../../ZetaCocycles/KroneckerCocycle/ResidueDiscCovers/Defs.lean) |
 | AllFields | 5 | [ClassFieldTheory/ProPCompletion](ClassFieldTheory/ProPCompletion.lean) → [LineChoice/Primitivity](../../../AllFields/EveryField/Automorphy/TrivialZeros/LineChoice/Primitivity.lean) |
 | ExponentialDuality | 4 | [Reciprocity/ExtensionToAllCharacters](Reciprocity/ExtensionToAllCharacters.lean) → [ExponentialDuality/GammaFunctionalEquation](../ExponentialDuality/GammaFunctionalEquation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

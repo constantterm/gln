@@ -16,17 +16,51 @@ One exit from this directory is [Theorems](Theorems.lean), imported by [Quaterni
 
 [PeriodicPoints/Theorems](Theorems.lean) → [Completion/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Lemmas.lean](Lemmas.lean#L158) at line 158
+## Statement of `exists_isEquation`
 
-~~~lean
-theorem seriesRank_eq_zero_of_rankGauge_eq_zero {J : RIdeal E⟦X⟧} {f} (m : f ∈ J) (fin : SRk ⊤ (img f) ≠ ∞) (h : Rk ⊤ (RIdeal.push (cc E) J) = 0) : SRk ⊤ J = 0 :=
-~~~
+In this directory, [PeriodicPoints.Modules](Modules.lean#L173) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConstantValues.lean](ConstantValues.lean#L181) at line 181
+- $( T : \mathsf{Chart} \thinspace \Gamma \thinspace \kappa \thinspace \Omega )$
 
-~~~lean
-theorem finite_orbits {C : Set Z} (h : IsClasses C) : ∃ s : Finset α.Place, ∀ o : α.Place, (∃ θ ∈ C, θ ∈ o.D) → ∃ σ : Z, σ • o ∈ s := by
-~~~
+- $\lbrace r \rbrace$
+
+- $( l : P . \mathsf{mass} \lt r )$
+
+The conclusion is
+
+$$
+\exists f \in \Gamma . I \thinspace P , \mathsf{IsEquation} \thinspace T \thinspace r \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_isEquation
+    (T : Chart Γ κ Ω)
+    {r}
+    (l : P.mass < r) :
+    ∃ f ∈ Γ.I P, IsEquation T r f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["Modules"]
+    m2["Finiteness"]
+    m3["Nilpotent"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[PeriodicPoints.Lemmas](Lemmas.lean) · [PeriodicPoints.Modules](Modules.lean) · [PeriodicPoints.Finiteness](Finiteness.lean) · [PeriodicPoints.Nilpotent](Nilpotent.lean)
 
 ## Files here
 
@@ -62,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Cone | 1 | [PeriodicPoints/Lemmas](Lemmas.lean) → [StandardRepresentation/Lattice](../../Cone/StandardRepresentation/Lattice.lean) |
 | Main.lean | 1 | [PeriodicPoints/Theorems](Theorems.lean) → [Completion/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

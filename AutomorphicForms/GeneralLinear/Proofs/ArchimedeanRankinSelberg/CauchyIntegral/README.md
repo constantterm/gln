@@ -16,17 +16,48 @@ One exit from this directory is [GaussianKernel](GaussianKernel.lean), imported 
 
 [CauchyIntegral/GaussianKernel](GaussianKernel.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [GaussianKernel.lean](GaussianKernel.lean#L54) at line 54
+## Statement of `Gne`
 
-~~~lean
-theorem main : ArchimedeanWhittakerIntegrals.ModulusCharacterKernelRules → ArchimedeanWhittakerIntegrals.St_pol → ArchimedeanWhittakerIntegrals.UnitsConvolutionRules → ExistsGaussianMellinKernel := by
-~~~
+In this directory, [CauchyIntegral.DifferenceQuotient](DifferenceQuotient.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L41) at line 41
+- $( w : \mathbb{C} )$
 
-~~~lean
-theorem main : St_cau := by
-~~~
+- $( \mathsf{hw} : w \ne s )$
+
+The conclusion is
+
+$$
+\mathsf{GG}^{\prime} \thinspace F \thinspace s \thinspace w = ( F \thinspace w - F \thinspace s ) \cdot \mathsf{Complex} . \mathsf{exp} \thinspace ( ( w - s )^{2} ) / ( w - s )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Gne
+    (w : ℂ)
+    (hw : w ≠ s) :
+    GG' F s w = (F w - F s) * Complex.exp ((w - s) ^ 2) / (w - s)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussianLineIntegral"]
+    m1["DifferenceQuotient"]
+    m2["CauchyKernelBounds"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CauchyIntegral.GaussianLineIntegral](GaussianLineIntegral.lean) · [CauchyIntegral.DifferenceQuotient](DifferenceQuotient.lean) · [Kernels.CauchyKernelBounds](../Kernels/CauchyKernelBounds.lean) · [CauchyIntegral.Main](Main.lean)
 
 ## Files here
 
@@ -55,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 2 | [CauchyIntegral/GaussianKernel](GaussianKernel.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

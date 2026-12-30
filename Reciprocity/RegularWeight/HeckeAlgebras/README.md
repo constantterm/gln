@@ -16,17 +16,45 @@ One exit from this directory is [Satake/Integrality](Satake/Integrality.lean), i
 
 [Satake/Integrality](Satake/Integrality.lean) → [TotallyComplexCohomology/PrincipalLevel](../../../ArtinConjecture/GaloisFields/AutomorphicForms/TotallyComplexCohomology/PrincipalLevel.lean) → … 9 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Satake/Integrality.lean](Satake/Integrality.lean#L219) at line 219
+## Statement of `blockUnipotent_zero`
 
-~~~lean
-theorem satakeIntegralityIsobaric_holds : SatakeIntegralityIsobaric₂ := fun E _ _ S a b φ h _ _ => ⟨SatakeIntegralityIsobaric.sat_integral φ h, fun θ' h1 h2 => SatakeIntegralityIsobaric.sat_iso φ h θ' h…
-~~~
+In this subtree, [IwahoriHecke.RelationsAndIntertwiners](IwahoriHecke/RelationsAndIntertwiners.lean#L848) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TaylorWilesLevel/TameSums.lean](TaylorWilesLevel/TameSums.lean#L734) at line 734
+- $( j : \mathbb{N} )$
 
-~~~lean
-theorem polyOp_commutator_single_mem_ideal {Ks Kb : Subgroup 𝒢} {I : Type} (o : I → MonoidAlgebra S 𝒢) (h : ∀ i, o i ∈ commutingOperatorAlgebra Ks Kb)
-~~~
+The conclusion is
+
+$$
+\mathsf{upG} \thinspace j \thinspace ( 0 : \mathsf{Fin} \thinspace m \to \mathsf{Fin} \thinspace m \to K ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem blockUnipotent_zero
+    (j : ℕ) :
+    upG j (0 : Fin m → Fin m → K) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RelationsAndIntertwiners"]
+    m1["BlockIdempotentChain"]
+    m2["RelationsFrom<br/>Invertibility"]
+    m3["KernelConvolution"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[IwahoriHecke.RelationsAndIntertwiners](IwahoriHecke/RelationsAndIntertwiners.lean) · [ParahoricLevel.BlockIdempotentChain](ParahoricLevel/BlockIdempotentChain.lean) · [IwahoriHecke.RelationsFromInvertibility](IwahoriHecke/RelationsFromInvertibility.lean) · [DoubleCosets.KernelConvolution](DoubleCosets/KernelConvolution.lean)
 
 ## Subdirectories
 
@@ -79,5 +107,3 @@ theorem polyOp_commutator_single_mem_ideal {Ks Kb : Subgroup 𝒢} {I : Type} (o
 | GaloisRepresentations | 66 | [SatakeValues/PointAtConstants](SatakeValues/PointAtConstants.lean) → [PreliminaryField/CharacterKernelField](../GaloisRepresentations/PreliminaryField/CharacterKernelField.lean) |
 | Families | 63 | [IwahoriHecke/RelationsAndIntertwiners](IwahoriHecke/RelationsAndIntertwiners.lean) → [LimitPoints/LocalIwahoriData](../Families/LimitPoints/LocalIwahoriData.lean) |
 | HomologicalAlgebra | 43 | [IwahoriHecke/DiagonalPermutation](IwahoriHecke/DiagonalPermutation.lean) → [LevelCochains/InvariantsModuloIdeals](../HomologicalAlgebra/LevelCochains/InvariantsModuloIdeals.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

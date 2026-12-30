@@ -16,17 +16,57 @@ One exit from this directory is [ProPGroup](ProPGroup.lean), imported by [Curves
 
 [Forms/ProPGroup](ProPGroup.lean) → [OpenMaps/FunctionFieldOfCurve](../../OpenMaps/FunctionFieldOfCurve.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ProPGroup.lean](ProPGroup.lean#L116) at line 116
+## Statement of `formRoots_fil`
 
-~~~lean
-theorem auxiliary_property_of_function {I : Type} (F : Finset I) {c : I → Q → ℂ_[p]} (z : ∀ i, NodalCurveWithGroup.IsCharacterCocyclePair ⊤ 1 (c i)) (w : I → ℂ_[p]) : NodalCurveWithGroup.IsCharacterCocy…
-~~~
+In this directory, [Forms.ProPGroup](ProPGroup.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L148) at line 148
+- $\lbrace V \rbrace$
 
-~~~lean
-theorem goodClassesGenericAtCusp_holds₂ : GoodClassesGenericAtCusp := goodClassesGenericAtCusp_of_eulerRankExistsUnique (eulerRankExistsUnique_of_levelsRanksParameters CurvesOverTowers.levelsRanksParame…
-~~~
+- $( v : V \in D . C )$
+
+- $\lbrace e : X . \mathsf{Au} \to \mathbb{Z} \mathbf{N1} [ p ] \rbrace$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+( \mathsf{chF} \thinspace D \thinspace V ) . \mathsf{IsPadicClass} \thinspace p \thinspace e \leftrightarrow D . \mathsf{IsPadicClass} \thinspace p \thinspace e \land D . \mathsf{Z0} \thinspace V \thinspace e
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem formRoots_fil
+    {V}
+    (v : V ∈ D.C)
+    {e : X.Au → ℤ_[p]} :
+    (chF D V).IsPadicClass p e ↔ D.IsPadicClass p e ∧ D.Z0 V e
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["ProPGroup"]
+    m2["Image"]
+    m3["ModuleOfClasses"]
+    m4["Main"]
+    m5["FunctionFieldOfCurve"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Forms.Lemmas](Lemmas.lean) · [Forms.ProPGroup](ProPGroup.lean) · [CuspMatching.Image](../../CuspMatching/Image.lean) · [KummerClasses.ModuleOfClasses](../ModuleOfClasses.lean) · [Forms.Main](Main.lean) · [OpenMaps.FunctionFieldOfCurve](../../OpenMaps/FunctionFieldOfCurve.lean)
 
 ## Files here
 
@@ -61,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PadicSeriesOnSheets | 2 | [Forms/Main](Main.lean) → [SheetValues/Part02](../../PadicSeriesOnSheets/SheetValues/Part02.lean) |
 | MainTheorems | 1 | [Forms/Main](Main.lean) → [MainTheorems/Main](../../MainTheorems/Main.lean) |
 | OpenMaps | 1 | [Forms/ProPGroup](ProPGroup.lean) → [OpenMaps/FunctionFieldOfCurve](../../OpenMaps/FunctionFieldOfCurve.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Part02](Part02.lean), imported by [AbelianVarie
 
 [Fields/Part02](Part02.lean) → [PeriodTheorem/Main](../../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/PeriodTheorem/Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part02.lean](Part02.lean#L9) at line 9
+## Statement of `f2`
 
-~~~lean
-theorem F3_holds : F3 := by
-~~~
+In this directory, [Fields.Embeddings](Embeddings.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Embeddings.lean](Embeddings.lean#L51) at line 51
+- $( \mathsf{c1} : \mathsf{C1} )$
 
-~~~lean
-theorem f1 (c1 : C1) : F1 := by
-~~~
+The conclusion is
+
+$$
+\mathsf{F2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem f2
+    (c1 : C1) :
+    F2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EstimateStatements"]
+    m1["Embeddings"]
+    m2["Assembly"]
+    m3["Part02"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[MumfordTateComplexity.EstimateStatements](../../EstimateStatements.lean) · [Fields.Embeddings](Embeddings.lean) · [PeriodTheorem.Assembly](../Assembly.lean) · [Fields.Part02](Part02.lean) · [PeriodTheorem.Main](../../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/PeriodTheorem/Main.lean)
 
 ## Files here
 
@@ -54,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly.lean | 1 | [Fields/Embeddings](Embeddings.lean) → [PeriodTheorem/Assembly](../Assembly.lean) |
 | Motives | 1 | [Fields/Part02](Part02.lean) → [PeriodTheorem/Main](../../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/PeriodTheorem/Main.lean) |
 | Siegel | 1 | [Fields/Part02](Part02.lean) → [Assembly/Main](../../../Siegel/Assembly/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

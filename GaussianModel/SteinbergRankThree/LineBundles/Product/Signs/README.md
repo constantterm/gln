@@ -16,17 +16,49 @@ One exit from this directory is [PencilDegree](PencilDegree.lean), imported by [
 
 [Signs/PencilDegree](PencilDegree.lean) → [Invariants/Main](../../../Picard/WildClass/Trees/Invariants/Main.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PencilDegree.lean](PencilDegree.lean#L112) at line 112
+## Statement of `offset_nonneg`
 
-~~~lean
-theorem _root_.SteinbergRankThree.Isogeny.TwistData₂.hasDegree (D : TwistData₂ K (Fin 2) Unit) : D.toTwist.HasDegree := let ⟨_, p, r⟩ := exists_plain D.toTwist
-~~~
+In this directory, [Signs.Main](Main.lean#L72) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L98) at line 98
+- $( S )$
 
-~~~lean
-theorem Twist.Stage.Row.Drops.sum_number {R : Z.Row A} {R₁ : Z₁.Row A} {u} (h : R.Drops R₁ u) (f : RealForm) (ε : I → ℤˣ) (g : r.Wide w)
-~~~
+The conclusion is
+
+$$
+0 \le f . \mathsf{offset} \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem offset_nonneg
+    (S) :
+    0 ≤ f.offset S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ToriFactor"]
+    m1["Main"]
+    m2["Linearity"]
+    m3["WideSheaves"]
+    m4["Positivity"]
+    m5["RankDifferences"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Signs.ToriFactor](ToriFactor.lean) · [Signs.Main](Main.lean) · [FlatModuleNumbers.Linearity](../../Curves/FlatModuleNumbers/Linearity.lean) · [TestIdeals.WideSheaves](../TestIdeals/WideSheaves.lean) · [Signs.Positivity](Positivity.lean) · [Invariants.RankDifferences](../../../Picard/WildClass/Trees/Invariants/RankDifferences.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Picard | 2 | [Signs/PencilDegree](PencilDegree.lean) → [Invariants/Main](../../../Picard/WildClass/Trees/Invariants/Main.lean) |
 | IntersectionForm | 1 | [Signs/ToriFactor](ToriFactor.lean) → [Quotient/RayDimensionBound](../../IntersectionForm/Quotient/RayDimensionBound.lean) |
 | TestIdeals | 1 | [Signs/Positivity](Positivity.lean) → [Numbers/Positivity](../TestIdeals/Numbers/Positivity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

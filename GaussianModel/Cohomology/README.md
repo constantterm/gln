@@ -16,17 +16,49 @@ One exit from this directory is [Statement](Statement.lean), imported by [Result
 
 [Cohomology/Statement](Statement.lean) → [Results/Definitions](../../Results/Definitions.lean) → [Results/All](../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L16) at line 16
+## Statement of `col_le`
 
-~~~lean
-class RealField (R : Type) extends Ring R, Norm R, MulSemiringAction Sym R where
-~~~
+In this subtree, [Hardness.Flags](Field/Hardness/Flags.lean#L88) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenericBundles/CorankLimits/OppositeHardField.lean](GenericBundles/CorankLimits/OppositeHardField.lean#L116) at line 116
+- $( i : E \cdot E = E )$
 
-~~~lean
-protected theorem wid (d : Dual y y') (f) : wid y' f = wid y f := by
-~~~
+The conclusion is
+
+$$
+\mathsf{col} \thinspace A \le \mathsf{col} \thinspace E \leftrightarrow E \cdot A = A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem col_le
+    (i : E * E = E) :
+    col A ≤ col E ↔ E * A = A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Rank.Main"]
+    m1["Flags"]
+    m2["Steps"]
+    m3["Converse.Main"]
+    m4["OppositeHardField"]
+    m5["EqualDimensions"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Rank.Main](Rank/Main.lean) · [Hardness.Flags](Field/Hardness/Flags.lean) · [Flag.Steps](../Foundations/Flag/Steps.lean) · [Converse.Main](../Foundations/Laurent/OperatorCorrespondence/Converse/Main.lean) · [CorankLimits.OppositeHardField](GenericBundles/CorankLimits/OppositeHardField.lean) · [Hardness.EqualDimensions](Field/Hardness/EqualDimensions.lean)
 
 ## Subdirectories
 
@@ -81,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Arakelov | 15 | [CorankLimits/OppositeHardField](GenericBundles/CorankLimits/OppositeHardField.lean) → [ThetaMultipliers/HereditaryMultipliers](../Arakelov/ThetaMultipliers/HereditaryMultipliers.lean) |
 | AutomorphicForms | 5 | [Weil/Examples](Weil/Examples.lean) → [Examples/WeierstrassCubic](../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/Examples/WeierstrassCubic.lean) |
 | Results | 1 | [Cohomology/Statement](Statement.lean) → [Results/Definitions](../../Results/Definitions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [CorrespondingSubgroup](CorrespondingSubgroup.le
 
 [PRankTower/CorrespondingSubgroup](CorrespondingSubgroup.lean) → [KummerRelation/TorsionCountStatements](../KummerRelation/TorsionCountStatements.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CorrespondingSubgroup.lean](CorrespondingSubgroup.lean#L21) at line 21
+## Statement of `mem_delta_iff_actsAs_zero`
 
-~~~lean
-theorem map_mem_partner_inf_delta (al : Gal ka₂ K₂ l ≃ₜ* Gal ka₁ K₁ l) (hS : ProLReconstructionHypotheses l ka₁ ka₂ K₁ K₂ al)
-~~~
+In this directory, [PRankTower.GeometricSubgroup](GeometricSubgroup.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KummerStep.lean](KummerStep.lean#L9) at line 9
+- $( g : \mathsf{Gal} \thinspace \mathsf{ka} \thinspace K \thinspace l )$
 
-~~~lean
-theorem kummer_extension_of_not_pow (A B : IntermediateField K L) (hAB : A ≤ B) (y : L)
-~~~
+- $[ \mathsf{Field} \thinspace \mathsf{ka} ]$
+
+- $[ \mathsf{Algebra} \thinspace \mathsf{ka} \thinspace K ]$
+
+The conclusion is
+
+$$
+g \in \mathsf{Delta} \thinspace \mathsf{ka} \thinspace K \thinspace l \leftrightarrow \mathsf{ActsAs} \thinspace \mathsf{ka} \thinspace K \thinspace l \thinspace g \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_delta_iff_actsAs_zero
+    (g : Gal ka K l)
+    [Field ka]
+    [Algebra ka K] :
+    g ∈ Delta ka K l ↔ ActsAs ka K l g 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part04"]
+    m1["GeometricSubgroup"]
+    m2["ConstantField"]
+    m3["Statements"]
+    m4["PlacesAbove"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[FunctionFieldReconstruction.Part04](../../Assembly/FunctionFieldReconstruction/Part04.lean) · [PRankTower.GeometricSubgroup](GeometricSubgroup.lean) · [PRankTower.ConstantField](ConstantField.lean) · [KummerRelation.Statements](../KummerRelation/Statements.lean) · [KummerCovers.PlacesAbove](../../FundamentalGroups/KummerCovers/PlacesAbove.lean)
 
 ## Files here
 
@@ -63,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FundamentalGroups | 8 | [PRankTower/KummerCoverTransfer](KummerCoverTransfer.lean) → [CharacteristicTwo/Ordinarity](../../FundamentalGroups/CharacteristicTwo/Ordinarity.lean) |
 | KummerRelation | 2 | [PRankTower/CorrespondingSubgroup](CorrespondingSubgroup.lean) → [KummerRelation/TorsionCountStatements](../KummerRelation/TorsionCountStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

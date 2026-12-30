@@ -16,17 +16,51 @@ One exit from this directory is [Part01](Part01.lean), imported by [NumberFields
 
 [Chain/Part01](Part01.lean) → [Effective/Lifts](../../Lifts.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L77) at line 77
+## Statement of `_root_.AbcNumberFields.Lifts.smallLifts_base`
 
-~~~lean
-theorem _root_.AbcNumberFields.Lifts.one (a' : ℕ)
-~~~
+In this directory, [Chain.Part01](Part01.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L106) at line 106
+- $( a : \mathbb{N} )$
 
-~~~lean
-theorem _root_.AbcNumberFields.Lifts.two {j : ℕ} (hj : j < n) (a' : ℕ)
-~~~
+Here $\mathbf{N1}$ denotes `AbcNumberFields`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathsf{Lifts} . \mathsf{SmallLifts} \thinspace d \thinspace n \thinspace C_{0} \thinspace 0 \thinspace a \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem _root_.AbcNumberFields.Lifts.smallLifts_base
+    (a : ℕ) :
+    AbcNumberFields.Lifts.SmallLifts d n C₀ 0 a 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Part01"]
+    m2["NumericalBounds"]
+    m3["Words"]
+    m4["Part02"]
+    m5["Part03"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Chain.Basic](Basic.lean) · [Chain.Part01](Part01.lean) · [Chain.NumericalBounds](NumericalBounds.lean) · [Places.Words](../../../../Foundations/Places/Words.lean) · [Chain.Part02](Part02.lean) · [Chain.Part03](Part03.lean)
 
 ## Files here
 
@@ -59,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Lifts.lean | 3 | [Chain/Part01](Part01.lean) → [Effective/Lifts](../../Lifts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

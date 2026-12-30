@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [RepresentativeIndependence/Main](Main.lean) → [HarmonicForms/Main](../HarmonicForms/Main.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L99) at line 99
+## Statement of `tw_exp`
 
-~~~lean
-theorem ArtinGalois.HarmonicFormComparison.classTransportWellDefined_holds : ArtinGalois.HarmonicFormComparison.ClassTransportWellDefined := by
-~~~
+In this directory, [RepresentativeIndependence.CompactEquivariance](CompactEquivariance.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RetractionInvariance.lean](RetractionInvariance.lean#L165) at line 165
+- $( \mathsf{hW} : \mathbf{N1} \thinspace M \thinspace \mathsf{tw} )$
 
-~~~lean
-theorem transportedForm_retraction_invariant (hI : IsStandardIdentification j M ι) (hW : IsRealPowerOfAbsDet M tw) {k : ℕ} {ω : Om D j ρi U k} (hinv : ∀ γ, DifferentialFormsRep D j ρi U k γ ω = ω)
-~~~
+Here $\mathbf{N1}$ denotes `IsRealPowerOfAbsDet`, $\mathbf{N2}$ denotes `logIdeleNormDet`.
+
+The conclusion is
+
+$$
+\exists s : \mathbb{R} , \forall x , \mathsf{tw} \thinspace x = ( ( \mathsf{Real} . \mathsf{exp} \thinspace ( s \cdot \mathbf{N2} \thinspace x ) : \mathbb{R} ) : \mathbb{C} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tw_exp
+    (hW : IsRealPowerOfAbsDet M tw) :
+    ∃ s : ℝ, ∀ x, tw x = ((Real.exp (s * logIdeleNormDet x) : ℝ) : ℂ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompactCoordinates"]
+    m1["CompactEquivariance"]
+    m2["FinitePart"]
+    m3["LogDeterminantNorm"]
+    m4["RetractionInvariance"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[RepresentativeIndependence.CompactCoordinates](CompactCoordinates.lean) · [RepresentativeIndependence.CompactEquivariance](CompactEquivariance.lean) · [RepresentativeIndependence.FinitePart](FinitePart.lean) · [RepresentativeIndependence.LogDeterminantNorm](LogDeterminantNorm.lean) · [RepresentativeIndependence.RetractionInvariance](RetractionInvariance.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | HarmonicForms | 1 | [RepresentativeIndependence/Main](Main.lean) → [HarmonicForms/Main](../HarmonicForms/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

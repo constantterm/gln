@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [LowerBound/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L25) at line 25
+## Statement of `gap`
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.St_base → PoincareParseval.AllPlaceFactorProperties → PoincareParseval.St_cof → PoincareParseval.UnipotentQuotientFiniteMeasure → PoincareParseval.ExistsDataO…
-~~~
+In this directory, [LowerBound.Main](Main.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DeterminantSplitting.lean](DeterminantSplitting.lean#L86) at line 86
+- $\lbrace a^{\prime} \thinspace a : \mathbb{R} \rbrace$
 
-~~~lean
-theorem lnd_eq_ld_add_lnd_off (B : St_base) (A : PlaceFactorProperties P m) (hP : P.Inf) (h : G k m) : lnd h = ld (P.π h) + lnd (P.off h) := by
-~~~
+- $\lbrace w \thinspace z : \mathbb{C} \rbrace$
+
+- $( \mathsf{hw} : \mathbf{N1} \thinspace w )$
+
+- $( \mathsf{hz} : \mathbf{N1} \thinspace z )$
+
+Here $\mathbf{N1}$ denotes `HasHalfIntegerRealPart`.
+
+The conclusion is
+
+$$
+( w - z ) . \mathsf{re} \le a^{\prime} - \mathsf{min} \thinspace ( a^{\prime} + 1 / 2 ) \thinspace ( - a ) \lor a + \mathsf{min} \thinspace ( a^{\prime} + 1 / 2 ) \thinspace ( - a ) \le ( w - z ) . \mathsf{re}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gap
+    {a' a : ℝ}
+    {w z : ℂ}
+    (hw : HasHalfIntegerRealPart w)
+    (hz : HasHalfIntegerRealPart z) :
+    (w - z).re ≤ a' - min (a' + 1 / 2) (-a) ∨ a + min (a' + 1 / 2) (-a) ≤ (w - z).re
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DeterminantSplitting"]
+    m1["Main"]
+    m2["Statement"]
+    m3["Assembly"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LowerBound.DeterminantSplitting](DeterminantSplitting.lean) · [LowerBound.Main](Main.lean) · [ArchimedeanBounds.Statement](../../../ArchimedeanBounds/Statement.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -54,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 1 | [LowerBound/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [ConjugatePlaces](ConjugatePlaces.lean), importe
 
 [CMFields/ConjugatePlaces](ConjugatePlaces.lean) → [Eigensystems/DoubleCosetPushforward](../../AutomorphicForms/Eigensystems/DoubleCosetPushforward.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConjugatePlaces.lean](ConjugatePlaces.lean#L412) at line 412
+## Statement of `ex_delta`
 
-~~~lean
-theorem orb_fin (w : Pl E) (δ : GL (Fin (2 * Rank.r)) (Fv E w)) :
-~~~
+In this directory, [CMFields.ChineseRemainderElement](ChineseRemainderElement.lean#L758) gives the following theorem. Section variables and instances remain in scope.
 
-From [BiquadraticExtension.lean](BiquadraticExtension.lean#L155) at line 155
+The conclusion is
 
-~~~lean
-theorem inducedUnramifiedAlmostEverywhere_holds : InducedUnramifiedAlmostEverywhere := by
-~~~
+$$
+\exists \delta : F , \mathsf{star} \thinspace \delta = - \delta \land \delta \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex_delta :
+    ∃ δ : F, star δ = -δ ∧ δ ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlacesUnderEmbeddings"]
+    m1["ChineseRemainderElement"]
+    m2["MemLp"]
+    m3["LocalField"]
+    m4["CMFields"]
+    m5["IntegralEntries"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CMFields.PlacesUnderEmbeddings](PlacesUnderEmbeddings.lean) · [CMFields.ChineseRemainderElement](ChineseRemainderElement.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [AdelicGroups.LocalField](../../../../Functoriality/SmallRank/Adeles/AdelicGroups/LocalField.lean) · [RegularAlgebraic.CMFields](../../Assembly/RegularAlgebraic/CMFields.lean) · [WeightedShifting.IntegralEntries](../../HomologicalAlgebra/WeightedShifting/IntegralEntries.lean)
 
 ## Files here
 
@@ -73,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HomologicalAlgebra | 7 | [CMFields/ConjugatePlaces](ConjugatePlaces.lean) → [WeightedShifting/Statement](../../HomologicalAlgebra/WeightedShifting/Statement.lean) |
 | HeckeAlgebras | 6 | [CMFields/ConjugatePlaces](ConjugatePlaces.lean) → [UnitaryOperators/GenericElement](../../HeckeAlgebras/UnitaryOperators/GenericElement.lean) |
 | Assembly | 4 | [CMFields/ConjugatePrimes](ConjugatePrimes.lean) → [Reciprocity/WeightStatements](../../Assembly/Reciprocity/WeightStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

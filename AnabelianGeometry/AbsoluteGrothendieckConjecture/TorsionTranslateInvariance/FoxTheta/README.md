@@ -16,17 +16,51 @@ One exit from this directory is [SplittingReduction](SplittingReduction.lean), i
 
 [FoxTheta/SplittingReduction](SplittingReduction.lean) → [DepthZeroSteps/DividedLattices](../../VisiblePoints/DepthZeroSteps/DividedLattices.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SplittingReduction.lean](SplittingReduction.lean#L64) at line 64
+## Statement of `th_jac`
 
-~~~lean
-theorem split_of (hEx : GenusZeroDataExist p) (hC : ClassesOfPoint p) (hΨ : th_Psi p) : FoxSplittingSublattice p := by
-~~~
+In this directory, [FoxTheta.DifferencesGenerate](DifferencesGenerate.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FoxExpansion.lean](FoxExpansion.lean#L46) at line 46
+- $( h : \mathbb{N} )$
 
-~~~lean
-theorem th_exp (hB : Bas p V W b q) (hab' : ∀ i, IsHom p V fun y => ab' y i) (M : Fin h' → Fin h → ℤ_[p])
-~~~
+Here $\mathbf{N1}$ denotes `padicSeriesMaximalIdeal`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p \thinspace h \le \mathsf{Ideal} . \mathsf{jacobson} \thinspace \bot
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem th_jac
+    (h : ℕ) :
+    padicSeriesMaximalIdeal p h ≤ Ideal.jacobson ⊥
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Density"]
+    m1["DifferencesGenerate"]
+    m2["LocallyConstant"]
+    m3["CrossedMapNaturality"]
+    m4["FoxExpansion"]
+    m5["DifferenceBasis"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[MagnusExpansion.Density](../../SenOperatorOnFunctions/MagnusExpansion/Density.lean) · [FoxTheta.DifferencesGenerate](DifferencesGenerate.lean) · [FoxCalculus.LocallyConstant](../../OpenGroupSplitting/FoxCalculus/LocallyConstant.lean) · [FoxCalculus.CrossedMapNaturality](../FoxCalculus/CrossedMapNaturality.lean) · [FoxTheta.FoxExpansion](FoxExpansion.lean) · [Relations.DifferenceBasis](../../MetabelianJets/SenOperatorWeights/Relations/DifferenceBasis.lean)
 
 ## Files here
 
@@ -64,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClassesOnSublattice.lean | 2 | [FoxTheta/SplittingTheorem](SplittingTheorem.lean) → [TorsionTranslateInvariance/ClassesOnSublattice](../ClassesOnSublattice.lean) |
 | MetabelianJets | 2 | [FoxTheta/DifferencesGenerate](DifferencesGenerate.lean) → [Relations/DifferenceBasis](../../MetabelianJets/SenOperatorWeights/Relations/DifferenceBasis.lean) |
 | SenOperatorWeights | 2 | [FoxTheta/DifferencesGenerate](DifferencesGenerate.lean) → [RelationModule/DifferenceBasis](../../SenOperatorWeights/RelationModule/DifferenceBasis.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

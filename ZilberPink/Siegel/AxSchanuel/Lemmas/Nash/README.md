@@ -16,17 +16,47 @@ One exit from this directory is [AlgebraicRoots](AlgebraicRoots.lean), imported 
 
 [Nash/AlgebraicRoots](AlgebraicRoots.lean) → [Assembly/Main](../../../Assembly/Main.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AlgebraicRoots.lean](AlgebraicRoots.lean#L55) at line 55
+## Statement of `exists_map_eq_C_mul`
 
-~~~lean
-theorem algebraicRootImplication_holds : AlgebraicRootImplication := by
-~~~
+In this directory, [Nash.SeparableEquations](SeparableEquations.lean#L16) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ChartData.lean](ChartData.lean#L239) at line 239
+- $( p : K [ X ] )$
 
-~~~lean
-theorem chart_data_along_arc_implication : N6c_of := by
-~~~
+The conclusion is
+
+$$
+\exists b : A , b \ne 0 \land \exists q : A [ X ] , q . \mathsf{map} \thinspace ( \mathsf{algebraMap} \thinspace A \thinspace K ) = C \thinspace ( \mathsf{algebraMap} \thinspace A \thinspace K \thinspace b ) \cdot p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma exists_map_eq_C_mul
+    (p : K[X]) :
+    ∃ b : A, b ≠ 0 ∧ ∃ q : A[X], q.map (algebraMap A K) = C (algebraMap A K b) * p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part03"]
+    m1["SeparableEquations"]
+    m2["Assembly.Main"]
+    m3["OptimalSubvarieties.Main"]
+    m4["Part04"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Statements.Part03](../../Statements/Part03.lean) · [Nash.SeparableEquations](SeparableEquations.lean) · [Assembly.Main](../../../Assembly/Main.lean) · [OptimalSubvarieties.Main](../../../../SiegelEffective/OptimalSubvarieties/Main.lean) · [Statements.Part04](../../Statements/Part04.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 11 | [Nash/AlgebraicRoots](AlgebraicRoots.lean) → [Assembly/Main](../../../Assembly/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

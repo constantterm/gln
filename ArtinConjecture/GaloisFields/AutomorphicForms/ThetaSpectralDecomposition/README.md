@@ -16,17 +16,47 @@ One exit from this directory is [LocalEigenvector](LocalEigenvector.lean), impor
 
 [ThetaSpectralDecomposition/LocalEigenvector](LocalEigenvector.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalEigenvector.lean](LocalEigenvector.lean#L4) at line 4
+## Statement of `fin1_iff`
 
-~~~lean
-theorem ArtinGalois.BaseChangeLemmaOfInputs.jSpanLoc_holds : ArtinGalois.BaseChangeLemmaOfInputs.JSpanLoc := by
-~~~
+In this directory, [ThetaSpectralDecomposition.TermwiseHeckeAction](TermwiseHeckeAction.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L11) at line 11
+- $( u : \mathbf{N1} . G \thinspace k \thinspace N )$
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.Sp.xCc_holds : ArtinGalois.AutomorphicHeckeAnalysis.Sp.XCc :=
-~~~
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+\mathsf{Fin1} \thinspace u \leftrightarrow \mathsf{rho} \thinspace u = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fin1_iff
+    (u : RamanujanSelberg.G k N) :
+    Fin1 u ↔ rho u = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Invariance"]
+    m1["TermwiseHeckeAction"]
+    m2["Regularity"]
+    m3["SatakeSums"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ThetaSpectralDecomposition.Invariance](Invariance.lean) · [ThetaSpectralDecomposition.TermwiseHeckeAction](TermwiseHeckeAction.lean) · [ThetaSpectralDecomposition.Regularity](Regularity.lean) · [ThetaSpectralDecomposition.SatakeSums](SatakeSums.lean)
 
 ## Files here
 
@@ -75,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 4 | [ThetaSpectralDecomposition/Continuity](Continuity.lean) → [ModerateGrowth/Main](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/ModerateGrowth/Main.lean) |
 | LocalComponents | 1 | [ThetaSpectralDecomposition/Cuspidality](Cuspidality.lean) → [LocalComponents/EigenPartStabilisers](../LocalComponents/EigenPartStabilisers.lean) |
 | SliceApproximation | 1 | [ThetaSpectralDecomposition/ConstantTerms](ConstantTerms.lean) → [SliceApproximation/LeftInvariance](../SliceApproximation/LeftInvariance.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

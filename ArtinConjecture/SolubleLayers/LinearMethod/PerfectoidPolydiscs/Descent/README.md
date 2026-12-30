@@ -16,17 +16,47 @@ One exit from this directory is [Basic](Basic.lean), imported by [PerfectoidPoly
 
 [Descent/Basic](Basic.lean) → [ProfiniteCovers/EquivariantPartition](../ProfiniteCovers/EquivariantPartition.lean) → … 26 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L81) at line 81
+## Statement of `polySubst_dX`
 
-~~~lean
-theorem IsCover.baseChange (h : IsCover ρ f Z' Z) (e : R →ₐ[ℂ_[p]] A) {W : Set (Pt p A)} (hW : IsSpace W) (maps : Set.MapsTo (Pt.comap e) W Z)
-~~~
+In this directory, [Descent.PolynomialMaps](PolynomialMaps.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CompactCovers.lean](CompactCovers.lean#L50) at line 50
+- $( i )$
 
-~~~lean
-theorem compare (h : IsCover ρ f Z' Z) (c : deRhamComplex.Closed Z k φ) (ch : deRhamComplex.Chain Z' (k - 1) ψ) (n : deRhamComplex.NullOn Z' (AlexanderSpanierDeRhamCochain.map f φ - deRhamComplex.d ψ)) :
-~~~
+The conclusion is
+
+$$
+\mathsf{ps} \thinspace q \thinspace ( \mathsf{dX} \thinspace i ) = \mathsf{dFn} \thinspace ( \mathsf{pc} \thinspace ( q \thinspace i ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem polySubst_dX
+    (i) :
+    ps q (dX i) = dFn (pc (q i))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PoincareLemma"]
+    m1["PolynomialMaps"]
+    m2["Vieta"]
+    m3["DenseSubfield"]
+    m4["PrimitiveElement"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[AnalyticGerms.PoincareLemma](../AnalyticGerms/PoincareLemma.lean) · [Descent.PolynomialMaps](PolynomialMaps.lean) · [Descent.Vieta](Vieta.lean) · [AnalyticGerms.DenseSubfield](../AnalyticGerms/DenseSubfield.lean) · [Descent.PrimitiveElement](PrimitiveElement.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Descent.lean | 1 | [Descent/CompactCovers](CompactCovers.lean) → [PerfectoidPolydiscs/Descent](../Descent.lean) |
 | ProfiniteCovers | 1 | [Descent/Basic](Basic.lean) → [ProfiniteCovers/EquivariantPartition](../ProfiniteCovers/EquivariantPartition.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

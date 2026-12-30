@@ -16,17 +16,47 @@ One exit from this directory is [ConstantTerm](ConstantTerm.lean), imported by [
 
 [Theta/ConstantTerm](ConstantTerm.lean) → [HeckeLFunction/FunctionalEquation](../FunctionalEquation.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConstantTerm.lean](ConstantTerm.lean#L70) at line 70
+## Statement of `pi_mul_mult_pos`
 
-~~~lean
-theorem thetaConstantTerm_eq_zero (m : Ideal (𝓞 K)) (T : InfinityType K) (ψ : Ideal (𝓞 K) →*₀ ℂ) (hm : m ≠ ⊥) (hψ : IsHeckeCharacter m T.eval ψ) (hT : T.IsNormalized) (rep : ClassGroup (𝓞 K) → Ideal (𝓞 …
-~~~
+In this directory, [Theta.Unfolding](Unfolding.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FunctionalEquation.lean](FunctionalEquation.lean#L292) at line 292
+- $( w : \mathsf{InfinitePlace} \thinspace K )$
 
-~~~lean
-theorem thetaSum_one_div (m : Ideal (𝓞 K)) (T : InfinityType K) (ψ : Ideal (𝓞 K) →*₀ ℂ) (hm : m ≠ ⊥)
-~~~
+The conclusion is
+
+$$
+0 \lt \pi \cdot w . \mathsf{mult}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pi_mul_mult_pos
+    (w : InfinitePlace K) :
+    0 < π * w.mult
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Transformation"]
+    m1["Unfolding"]
+    m2["EulerProduct"]
+    m3["MellinExp"]
+    m4["FunctionalEquation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Theta.Transformation](Transformation.lean) · [Theta.Unfolding](Unfolding.lean) · [HeckeLFunction.EulerProduct](../EulerProduct.lean) · [Fourier.MellinExp](../../../Analysis/Fourier/MellinExp.lean) · [HeckeLFunction.FunctionalEquation](../FunctionalEquation.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FunctionalEquation.lean | 3 | [Theta/ConstantTerm](ConstantTerm.lean) → [HeckeLFunction/FunctionalEquation](../FunctionalEquation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

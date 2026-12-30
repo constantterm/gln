@@ -16,17 +16,51 @@ One exit from this directory is [Statements/SurfaceGroup](Statements/SurfaceGrou
 
 [Statements/SurfaceGroup](Statements/SurfaceGroup.lean) → [OuterAutomorphisms/Main](../InfiniteGeometricImage/OuterAutomorphisms/Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statements/SurfaceGroup.lean](Statements/SurfaceGroup.lean#L13) at line 13
+## Statement of `exists_mem_openSubgroup_iff_apply_eq`
 
-~~~lean
-structure ClosedProPSurfaceGroupAtEveryPrime (p : ℕ) [Fact p.Prime] where
-~~~
+In this subtree, [TateSen.FiniteExtension](SenTheory/TateSen/FiniteExtension.lean#L116) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeightCriterion/AffineCocycle.lean](WeightCriterion/AffineCocycle.lean#L19) at line 19
+- $( U : \mathsf{OpenSubgroup} \thinspace ( \mathbf{N1} \thinspace p ) )$
 
-~~~lean
-theorem systemsCocyclesSecondHomology_holds_atEveryPrime : SystemsCocyclesSecondHomologyAtEveryPrime := by
-~~~
+Here $\mathbf{N1}$ denotes `padicAbsGaloisGroup`.
+
+The conclusion is
+
+$$
+\exists a : \mathsf{PadicAlgCl} \thinspace p , \forall s , s \in U . 1 \leftrightarrow s \thinspace a = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_openSubgroup_iff_apply_eq
+    (U : OpenSubgroup (padicAbsGaloisGroup p)) :
+    ∃ a : PadicAlgCl p, ∀ s, s ∈ U.1 ↔ s a = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TraceOneStatements"]
+    m1["AtEveryPrime.ProPGrothendieckConjecture.Surface<br/>GroupActions.SenTheory.TateSen.FiniteExtension"]
+    m2["AnabelianGeometry.ProPGrothendieckConjecture.Surface<br/>GroupActions.SenTheory.TateSen.FiniteExtension"]
+    m3["NormalizedTraces.Main"]
+    m4["Products"]
+    m5["Assembly.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SurfaceGroupActions.TraceOneStatements](TraceOneStatements.lean) · [TateSen.FiniteExtension](SenTheory/TateSen/FiniteExtension.lean) · [TateSen.FiniteExtension](../../../ProPGrothendieckConjecture/SurfaceGroupActions/SenTheory/TateSen/FiniteExtension.lean) · [NormalizedTraces.Main](../../AbsoluteGrothendieckConjecture/SenDataFromTilt/NormalizedTraces/Main.lean) · [SenOperator.Products](SenTheory/SenOperator/Products.lean) · [Assembly.Main](SenTheory/Assembly/Main.lean)
 
 ## Subdirectories
 
@@ -73,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | IrreducibleLayers | 8 | [Assembly/OpenImagePart01](RepresentationDeformations/Assembly/OpenImagePart01.lean) → [Jets/DualBasis](../IrreducibleLayers/SurfaceGroupCase/Jets/DualBasis.lean) |
 | InfiniteGeometricImage | 4 | [Statements/SurfaceGroup](Statements/SurfaceGroup.lean) → [OuterAutomorphisms/Main](../InfiniteGeometricImage/OuterAutomorphisms/Main.lean) |
 | AbsoluteGenusZero | 2 | [CurveTowers/CurveTower](CurveTowers/CurveTower.lean) → [ConstantExtensionStabilizers/MainPart02](../AbsoluteGenusZero/ConstantExtensionStabilizers/MainPart02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

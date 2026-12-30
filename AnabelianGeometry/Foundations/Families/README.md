@@ -16,17 +16,43 @@ One exit from this directory is [FrobeniusCounts/FixedPointPushforward](Frobeniu
 
 [FrobeniusCounts/FixedPointPushforward](FrobeniusCounts/FixedPointPushforward.lean) → [ArtinSchreierTwist/Part01](../EtaleCohomology/ArtinSchreierTwist/Part01.lean) → … 10 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [FrobeniusCounts/FixedPointPushforward.lean](FrobeniusCounts/FixedPointPushforward.lean#L36) at line 36
+## Statement of `lt_one_iff`
 
-~~~lean
-theorem blk (hR : RPush) (hb : Base ka kb l) [Finite σ] [Finite τ] {Λ} (h : ℕ → (σ ⊕ τ → kb) → PadicAlgCl l)
-~~~
+In this subtree, [CurveModels.ValuationOrder](CurveModels/ValuationOrder.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ArtinSchreier/OddPrimes.lean](ArtinSchreier/OddPrimes.lean#L94) at line 94
+- $( a : K )$
 
-~~~lean
-theorem artinSchreierFamilyOddPrime_of_isotypicRep_of_descent (hF : QuadraticFamilyIsotypicRep) (hS : TwistedQuadraticSumValuation) (hI : FiniteInertiaAtInftyCriterion)
-~~~
+The conclusion is
+
+$$
+V . \mathsf{valuation} \thinspace a \lt 1 \leftrightarrow a = 0 \lor a^{-1} \notin V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lt_one_iff
+    (a : K) :
+    V.valuation a < 1 ↔ a = 0 ∨ a⁻¹ ∉ V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ValuationOrder"]
+    m1["LimitOrder"]
+    m2["LimitGenus"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[CurveModels.ValuationOrder](CurveModels/ValuationOrder.lean) · [CurveModels.LimitOrder](CurveModels/LimitOrder.lean) · [LimitsOfCurves.LimitGenus](../ModuliSpaces/LimitsOfCurves/LimitGenus.lean)
 
 ## Subdirectories
 
@@ -73,5 +99,3 @@ theorem artinSchreierFamilyOddPrime_of_isotypicRep_of_descent (hF : QuadraticFam
 | Assembly | 13 | [UltraproductLimits/GeneralIsomorphism](UltraproductLimits/GeneralIsomorphism.lean) → [FiniteClasses/Family](../Assembly/FiniteClasses/Family.lean) |
 | ModuliSpaces | 12 | [UltraproductLimits/GeneralIsomorphism](UltraproductLimits/GeneralIsomorphism.lean) → [FrobeniusMatching/QuotientMatch](../ModuliSpaces/FrobeniusMatching/QuotientMatch.lean) |
 | GaloisRepresentations | 11 | [ArtinSchreier/OddPrimes](ArtinSchreier/OddPrimes.lean) → [WildInertia/Defs](../GaloisRepresentations/WildInertia/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

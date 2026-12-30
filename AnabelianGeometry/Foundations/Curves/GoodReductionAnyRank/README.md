@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/GoodRed
 
 [GoodReductionAnyRank/Main](Main.lean) → [GoodReductionRankOne/Part06](../../Assembly/GoodReductionRankOne/Part06.lean) → … 20 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `valuation_lt_one_iff_eq_zero_or_inv_not_mem₉`
 
-~~~lean
-theorem towerGoodReductionOfRankOne_holds : TowerGoodReductionOfRankOne :=
-~~~
+In this directory, [GoodReductionAnyRank.CompositeValuation](CompositeValuation.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Composition.lean](Composition.lean#L11) at line 11
+- $\lbrace F : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem goodReductionCompositionWithCounts_holds : GoodReductionCompositionWithCounts :=
-~~~
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $( A : \mathbf{N1} \thinspace F )$
+
+- $( x : F )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+A . \mathsf{valuation} \thinspace x \lt 1 \leftrightarrow ( x = 0 \lor x^{-1} \notin A )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_lt_one_iff_eq_zero_or_inv_not_mem₉
+    {F : Type}
+    [Field F]
+    (A : ValuationSubring F)
+    (x : F) :
+    A.valuation x < 1 ↔ (x = 0 ∨ x⁻¹ ∉ A)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompositeValuation"]
+    m1["CompositeStable"]
+    m2["CompositionDefs"]
+    m3["QuotientValuationRing"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[GoodReductionAnyRank.CompositeValuation](CompositeValuation.lean) · [GoodReductionAnyRank.CompositeStable](CompositeStable.lean) · [GoodReductionAnyRank.CompositionDefs](CompositionDefs.lean) · [GoodReductionAnyRank.QuotientValuationRing](QuotientValuationRing.lean)
 
 ## Files here
 
@@ -71,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [GoodReductionAnyRank/Main](Main.lean) → [GoodReductionRankOne/Part06](../../Assembly/GoodReductionRankOne/Part06.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

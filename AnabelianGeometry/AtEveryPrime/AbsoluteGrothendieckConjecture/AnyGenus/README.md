@@ -16,17 +16,51 @@ One exit from this directory is [Statements](Statements.lean), imported by [Abso
 
 [AnyGenus/Statements](Statements.lean) → [GenusBound/Statement](../GenusBound/Statement.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L11) at line 11
+## Statement of `cuspClassesMultiplicityOne_of_hypotheses_atEveryPrime`
 
-~~~lean
-def N3AtEveryPrime (X : CtxAtEveryPrime p) (V : Subgroup X.F) : Prop := ∃ (g n : ℕ) (α β : Fin g → V) (y : Fin n → V),
-~~~
+In a related module on the import path, [Preliminaries.Part02](../GenusBound/MultiplicityOne/Preliminaries/Part02.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L10) at line 10
+- $( h : \mathbf{N1} . \mathsf{InAtEveryPrime} \thinspace p )$
 
-~~~lean
-def L1cAtEveryPrime : Prop := ∀ (X : CtxAtEveryPrime p) (A : ArithAtEveryPrime X) (c0 : Fin X.n), AbsoluteGrothendieck.MagnusFoxCusps.AtCusp p X.ρ (X.x c0) → 2 ≤ X.n →
-~~~
+Here $\mathbf{N1}$ denotes `TowerFormsPoints`, $\mathbf{N2}$ denotes `CuspClassesMultiplicityOneAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cuspClassesMultiplicityOne_of_hypotheses_atEveryPrime
+    (h : TowerFormsPoints.InAtEveryPrime p) :
+    CuspClassesMultiplicityOneAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AtEveryPrime.AbsoluteGrothendieck<br/>Conjecture.AnyGenus.CuspClassStatements"]
+    m1["Part02"]
+    m2["Statements"]
+    m3["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.AnyGenus.CuspClassStatements"]
+    m4["Statement"]
+    m5["Part01"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[AnyGenus.CuspClassStatements](CuspClassStatements.lean) · [Preliminaries.Part02](../GenusBound/MultiplicityOne/Preliminaries/Part02.lean) · [AnyGenus.Statements](Statements.lean) · [AnyGenus.CuspClassStatements](../../../AbsoluteGrothendieckConjecture/AnyGenus/CuspClassStatements.lean) · [TowersToLine.Statement](../TowersToLine/Statement.lean) · [Preliminaries.Part01](../GenusBound/MultiplicityOne/Preliminaries/Part01.lean)
 
 ## Files here
 
@@ -57,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenusBound | 4 | [AnyGenus/Defs](Defs.lean) → [GenusBound/Statement](../GenusBound/Statement.lean) |
 | TowerOfLevels | 2 | [AnyGenus/Statements](Statements.lean) → [TowerOfLevels/Defs02](../TowerOfLevels/Defs02.lean) |
 | TowerBranchPoint | 1 | [AnyGenus/CuspClassStatements](CuspClassStatements.lean) → [TowerBranchPoint/Defs](../TowerBranchPoint/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [GenericOrderedFan](GenericOrderedFan.lean), imp
 
 [OrderedSubdivision/GenericOrderedFan](GenericOrderedFan.lean) → [RelativeHomology/TriangulationMonotone](../../Topology/RelativeHomology/TriangulationMonotone.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GenericOrderedFan.lean](GenericOrderedFan.lean#L27) at line 27
+## Statement of `tl_dt_eq_self`
 
-~~~lean
-theorem oFanGenJ_holds : ArtinGalois.OrderedFanSubdivision.OFanGenJ := by
-~~~
+In this directory, [OrderedSubdivision.PartialSums](PartialSums.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LastFacet.lean](LastFacet.lean#L31) at line 31
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem facet_last [FiniteDimensional ℝ E] {Ω : Set E} {𝒜 : Set (Finset E)} (hF : SetFan Ω 𝒜)
-~~~
+- $( c : \mathsf{Fin} \thinspace n \to \mathbb{R} )$
+
+The conclusion is
+
+$$
+\forall j , \mathsf{tl} \thinspace ( \mathsf{dt} \thinspace c ) \thinspace j = c \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tl_dt_eq_self
+    {n : ℕ}
+    (c : Fin n → ℝ) :
+    ∀ j, tl (dt c) j = c j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OrderedSubdivision"]
+    m1["PartialSums"]
+    m2["GeneratorSets"]
+    m3["Enumerations"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Triangulation.OrderedSubdivision](../../Statements/Triangulation/OrderedSubdivision.lean) · [OrderedSubdivision.PartialSums](PartialSums.lean) · [FanSubdivision.GeneratorSets](../../Topology/FanSubdivision/GeneratorSets.lean) · [OrderedSubdivision.Enumerations](Enumerations.lean)
 
 ## Files here
 
@@ -59,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Topology | 7 | [OrderedSubdivision/GenericOrderedFan](GenericOrderedFan.lean) → [PoincareDuality/Main](../../Topology/PoincareDuality/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

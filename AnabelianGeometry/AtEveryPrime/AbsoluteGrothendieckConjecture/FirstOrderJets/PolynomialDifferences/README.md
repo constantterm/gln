@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [AllJets/Commutat
 
 [PolynomialDifferences/Main](Main.lean) → [CommutatorFunctionals/AnalyticBounds](../../AllJets/CommutatorFunctionals/AnalyticBounds.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L32) at line 32
+## Statement of `galois_stableUnderOpenSubgroup_holds_atEveryPrime`
 
-~~~lean
-theorem killsQuotientFunctions_holds_atEveryPrime : InvarianceStepAtEveryPrime p := tgt_inv_of_atEveryPrime p (poly_difference_finite_dim_atEveryPrime p) (Top.weightVectorIsEigenvector_holds_atEveryPrim…
-~~~
+In this directory, [PolynomialDifferences.Main](Main.lean#L27) gives the following theorem. Section variables and instances remain in scope.
 
-From [Norm/LatticeExpansion.lean](Norm/LatticeExpansion.lean#L13) at line 13
+Here $\mathbf{N1}$ denotes `GaloisActionStepAtEveryPrime`.
 
-~~~lean
-theorem nrm_small_of_atEveryPrime (hMAG : SenOperatorOnFunctions.MagnusExpansion p) : HomSmallOnLevelAtEveryPrime p := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem galois_stableUnderOpenSubgroup_holds_atEveryPrime :
+    GaloisActionStepAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Existence"]
+    m1["Main"]
+    m2["GaloisStability"]
+    m3["Invariance"]
+    m4["AnalyticBounds"]
+    m5["Descent"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Frame.Existence](Frame/Existence.lean) · [PolynomialDifferences.Main](Main.lean) · [Frame.GaloisStability](Frame/GaloisStability.lean) · [PolynomialDifferences.Invariance](Invariance.lean) · [CommutatorFunctionals.AnalyticBounds](../../AllJets/CommutatorFunctionals/AnalyticBounds.lean) · [Semisimplicity.Descent](../../AllJets/Semisimplicity/Descent.lean)
 
 ## Subdirectories
 
@@ -68,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CrossedHomomorphisms | 1 | [PolynomialDifferences/Main](Main.lean) → [CrossedHomomorphisms/Main](../CrossedHomomorphisms/Main.lean) |
 | CuspsJetsWeights | 1 | [PolynomialDifferences/Main](Main.lean) → [CuspsJetsWeights/CuspDifference](../CuspsJetsWeights/CuspDifference.lean) |
 | InductionSteps | 1 | [Norm/LatticeExpansion](Norm/LatticeExpansion.lean) → [InductionSteps/Main](../InductionSteps/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

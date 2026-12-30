@@ -16,17 +16,52 @@ One exit from this directory is [FiniteOrderElements](FiniteOrderElements.lean),
 
 [LiftingInduction/FiniteOrderElements](FiniteOrderElements.lean) → [AutomorphyLifting/Part02](../../Assembly/AutomorphyLifting/Part02.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteOrderElements.lean](FiniteOrderElements.lean#L323) at line 323
+## Statement of `exists_mem_prime`
 
-~~~lean
-theorem ArtinGalois.DeformationLinkStatements.n_b71_holds : ArtinGalois.DeformationLinkStatements.N_b71 := ArtinGaloisProofs.FiniteOrderAnnihilation.main
-~~~
+In this directory, [LiftingInduction.LevelField](LevelField.lean#L45) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LimitLift.lean](LimitLift.lean#L247) at line 247
+- $\lbrace P : \mathsf{Ideal} \thinspace \mathsf{Zb} \rbrace$
 
-~~~lean
-theorem n_b74_holds : N_b74 := fun _ h73 p _ S x₀ x₁ r₀ r₁ ι _ Q hP hQ =>
-~~~
+- $( \mathsf{hP} : P . \mathsf{IsMaximal} )$
+
+The conclusion is
+
+$$
+\exists l : \mathbb{N} , l . \mathsf{Prime} \land ( l : \mathsf{Zb} ) \in P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma exists_mem_prime
+    {P : Ideal Zb}
+    (hP : P.IsMaximal) :
+    ∃ l : ℕ, l.Prime ∧ (l : Zb) ∈ P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdjointAction"]
+    m1["LevelField"]
+    m2["UnramifiedQuotient"]
+    m3["IntermediateStatements"]
+    m4["AdjointCohomology"]
+    m5["FrobeniusAtTamePrimes"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LiftingInduction.AdjointAction](AdjointAction.lean) · [LiftingInduction.LevelField](LevelField.lean) · [LocalLiftingRings.UnramifiedQuotient](../../../../Functoriality/SmallRank/GaloisRepresentations/LocalLiftingRings/UnramifiedQuotient.lean) · [Automorphy.IntermediateStatements](../../Statements/Automorphy/IntermediateStatements.lean) · [LiftingInduction.AdjointCohomology](AdjointCohomology.lean) · [LinkSpecialisation.FrobeniusAtTamePrimes](../../Families/LinkSpecialisation/FrobeniusAtTamePrimes.lean)
 
 ## Files here
 
@@ -63,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DeformationData | 2 | [LiftingInduction/PushForward](PushForward.lean) → [DeformationData/Construction](../DeformationData/Construction.lean) |
 | PolarisedLifts | 2 | [LiftingInduction/LimitLift](LimitLift.lean) → [PolarisedLifts/CharpolyPowers](../PolarisedLifts/CharpolyPowers.lean) |
 | CoefficientExtension | 1 | [LiftingInduction/PushForward](PushForward.lean) → [CoefficientExtension/JacobsonRadical](../CoefficientExtension/JacobsonRadical.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

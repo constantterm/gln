@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [WeightBound/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L4) at line 4
+## Statement of `pr_st_st_eq_conj`
 
-~~~lean
-theorem ArtinGalois.BaseChangeLemmaOfInputs.mWt_holds : ArtinGalois.BaseChangeLemmaOfInputs.MWt :=
-~~~
+In this directory, [WeightBound.ConjugateSymmetry](ConjugateSymmetry.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FixedVector.lean](FixedVector.lean#L82) at line 82
+- $( b : B . P \to \mathbb{C} )$
 
-~~~lean
-theorem fixBd : ArtinGaloisProofs.a12_wt.FixBd := by
-~~~
+The conclusion is
+
+$$
+\mathsf{pr} \thinspace ( \mathsf{st} \thinspace b ) \thinspace ( \mathsf{st} \thinspace b ) = \mathsf{conj} \thinspace ( \mathsf{pr} \thinspace b \thinspace b )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pr_st_st_eq_conj
+    (b : B.P → ℂ) :
+    pr (st b) (st b) = conj (pr b b)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ResidueSymmetry"]
+    m1["ConjugateSymmetry"]
+    m2["RealTrace"]
+    m3["PowerSums"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[WeightBound.ResidueSymmetry](ResidueSymmetry.lean) · [WeightBound.ConjugateSymmetry](ConjugateSymmetry.lean) · [WeightBound.RealTrace](RealTrace.lean) · [ExponentialIdentity.PowerSums](../ExponentialIdentity/PowerSums.lean)
 
 ## Files here
 
@@ -74,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ExponentialIdentity | 1 | [WeightBound/RealTrace](RealTrace.lean) → [ExponentialIdentity/PowerSums](../ExponentialIdentity/PowerSums.lean) |
 | PadicGroups | 1 | [WeightBound/FixedVector](FixedVector.lean) → [SupercuspidalFiniteness/Main](../../PadicGroups/SupercuspidalFiniteness/Main.lean) |
 | SolubleLayers | 1 | [WeightBound/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

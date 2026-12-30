@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [ProPGrothendieck
 
 [FreeGroupTowers/Main](Main.lean) → [ProSigmaFreeGroups/Statements](../ProSigmaFreeGroups/Statements.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L58) at line 58
+## Statement of `largestTower_iff_of_constantExtension`
 
-~~~lean
-theorem padicSubfield_and_subPadic_freeCriterion : ProPGrothendieck.PadicSubfieldFreeCriterion ∧ ProPGrothendieck.SubPadicFreeCriterion := ⟨fl_holds₂, subPadicFreeCriterion_holds⟩
-~~~
+In this directory, [FreeGroupTowers.BranchPointsConstantExtension](BranchPointsConstantExtension.lean#L67) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BranchPointsConstantExtension.lean](BranchPointsConstantExtension.lean#L81) at line 81
+- $( r : \mathbb{N} )$
 
-~~~lean
-theorem unramified_iff_of_constantExtension : Unr T ↔ Unr U := by
-~~~
+The conclusion is
+
+$$
+\mathsf{Max} \thinspace T \thinspace r \leftrightarrow \mathsf{Max} \thinspace U \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem largestTower_iff_of_constantExtension
+    (r : ℕ) :
+    Max T r ↔ Max U r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["BranchPoints<br/>ConstantExtension"]
+    m2["CurveOpenSubgroups"]
+    m3["SolutionsUnder<br/>ConstantExtension"]
+    m4["SmoothAction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[FreeGroupTowers.Statements](Statements.lean) · [FreeGroupTowers.BranchPointsConstantExtension](BranchPointsConstantExtension.lean) · [HomConjecture.CurveOpenSubgroups](../HomConjecture/CurveOpenSubgroups.lean) · [FreeGroupTowers.SolutionsUnderConstantExtension](SolutionsUnderConstantExtension.lean) · [Descent.SmoothAction](../AbsoluteGenusZero/Descent/SmoothAction.lean)
 
 ## Files here
 
@@ -101,5 +131,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LemmasTwo | 2 | [FreeGroupTowers/DeepLevelWeights](DeepLevelWeights.lean) → [Lemmas/Part09](../LemmasTwo/Part20/Part02/Lemmas/Part09.lean) |
 | ProSigmaFreeGroups | 2 | [FreeGroupTowers/Main](Main.lean) → [ProSigmaFreeGroups/Statements](../ProSigmaFreeGroups/Statements.lean) |
 | VirtuallySolubleAction | 2 | [FreeGroupTowers/FreeProPSchreier](FreeProPSchreier.lean) → [Congruence/InvariantLine](../VirtuallySolubleAction/GroupAlgebraFiltration/Congruence/InvariantLine.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

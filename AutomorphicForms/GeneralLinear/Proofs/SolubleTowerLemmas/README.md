@@ -16,17 +16,44 @@ One exit from this directory is [Part02](Part02.lean), imported by [GeneralLinea
 
 [SolubleTowerLemmas/Part02](Part02.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part02.lean](Part02.lean#L5) at line 5
+## Statement of `main`
 
-~~~lean
-theorem main : GeneralLinearForms.SolubleTowerLemmas.St_q2 := by
-~~~
+In this directory, [SolubleTowerLemmas.Part05](Part05.lean#L11) gives the following theorem. Section variables and instances remain in scope.
 
-From [Part04.lean](Part04.lean#L11) at line 11
+Here $\mathbf{N1}$ denotes `NumberFieldPlaces`, $\mathbf{N2}$ denotes `St_up`, $\mathbf{N3}$ denotes `WeakLiftsDegreeOne`.
 
-~~~lean
-theorem main : ShiftedIsobaricSumsCombine := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} . \mathbf{N2} \to \mathbf{N3}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem main :
+    NumberFieldPlaces.St_up → WeakLiftsDegreeOne
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["Part05"]
+    m2["DegreeOneLifts"]
+    m3["Assembly"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[InducedSystems.Main](../../InducedSystems/Main.lean) · [SolubleTowerLemmas.Part05](Part05.lean) · [SolubleTowers.DegreeOneLifts](../../SolubleTowers/DegreeOneLifts.lean) · [EveryPlace.Assembly](../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -66,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ExactTransfers | 2 | [SolubleTowerLemmas/FiniteSupport](FiniteSupport.lean) → [Transfers/Part02](../ExactTransfers/Transfers/Part02.lean) |
 | FieldClassBasics | 1 | [SolubleTowerLemmas/Part03](Part03.lean) → [FieldClassBasics/CommonLevelPlaces](../../FieldClassBasics/CommonLevelPlaces.lean) |
 | LiftsWithoutProducts | 1 | [SolubleTowerLemmas/Part01](Part01.lean) → [LiftsWithoutProducts/TensorParameters](../LiftsWithoutProducts/TensorParameters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

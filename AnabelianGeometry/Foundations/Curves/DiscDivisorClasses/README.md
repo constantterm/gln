@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [RigidGeometry/Tw
 
 [DiscDivisorClasses/Main](Main.lean) → [TwoVariableSeries/Main](../../RigidGeometry/TwoVariableSeries/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `finiteExtension_directed`
 
-~~~lean
-theorem twoVariableSeriesStatementTwo_holds (hN1 : N1) (hX : DeX) (hV : DivisionOffDiscs) : TwoVariableSeriesStatementTwo :=
-~~~
+In this directory, [DiscDivisorClasses.Comparison](Comparison.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClassOfProduct.lean](ClassOfProduct.lean#L45) at line 45
+- $\lbrace l : \mathbb{N} \rbrace$
 
-~~~lean
-theorem class_prod_zpow {K ι : Type} [NormedCommRing K] (C : Ce K) (T : Finset ι) (v : ι → Kˣ) (n : ι → ℤ) :
-~~~
+- $[ \mathsf{Fact} \thinspace l . \mathsf{Prime} ]$
+
+- $( k_{1} \thinspace k_{2} : \mathbf{N1} \thinspace l )$
+
+Here $\mathbf{N1}$ denotes `FinitePadicSubfield`.
+
+The conclusion is
+
+$$
+\exists k_{3} : \mathbf{N1} \thinspace l , k_{1} . 1 \le k_{3} . 1 \land k_{2} . 1 \le k_{3} . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem finiteExtension_directed
+    {l : ℕ}
+    [Fact l.Prime]
+    (k₁ k₂ : FinitePadicSubfield l) :
+    ∃ k₃ : FinitePadicSubfield l, k₁.1 ≤ k₃.1 ∧ k₂.1 ≤ k₃.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ComparisonDivisor"]
+    m1["Comparison"]
+    m2["DivisorFormula"]
+    m3["Part01"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[DiscDivisorClasses.ComparisonDivisor](ComparisonDivisor.lean) · [DiscDivisorClasses.Comparison](Comparison.lean) · [DiscDivisorClasses.DivisorFormula](DivisorFormula.lean) · [RiemannRoch.Part01](../RiemannRoch/Part01.lean) · [DiscDivisorClasses.Main](Main.lean)
 
 ## Files here
 
@@ -71,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | RigidGeometry | 2 | [DiscDivisorClasses/Main](Main.lean) → [TwoVariableSeries/Main](../../RigidGeometry/TwoVariableSeries/Main.lean) |
 | CorrespondencePeriods | 1 | [DiscDivisorClasses/ClassOfProduct](ClassOfProduct.lean) → [CorrespondencePeriods/LogarithmOfPowers](../CorrespondencePeriods/LogarithmOfPowers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

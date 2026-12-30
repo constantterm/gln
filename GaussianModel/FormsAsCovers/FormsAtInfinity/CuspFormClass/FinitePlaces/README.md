@@ -16,17 +16,48 @@ One exit from this directory is [ConcaveDivisors](ConcaveDivisors.lean), importe
 
 [FinitePlaces/ConcaveDivisors](ConcaveDivisors.lean) → [Finite/FinitePlaces](../../../MainTheorem/Fibres/Finite/FinitePlaces.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ConcaveDivisors.lean](ConcaveDivisors.lean#L76) at line 76
+## Statement of `liesOn`
 
-~~~lean
-theorem isSharp_nil (Z : Tests.Space X) {Ω : Set X} (p : 0 ≤ g.1) (h : ∀ x, 0 < g.1 x → x ∈ Ω) :
-~~~
+In this directory, [FinitePlaces.Subtheory](Subtheory.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EffectiveSpans.lean](EffectiveSpans.lean#L92) at line 92
+- $( m : D \in V )$
 
-~~~lean
-theorem exists_inside {P : Sheaves Ω → Prop} (h : ∀ᶠ T in (space Ω).rich, P T) {s : Set (X → ℝ)} (count : s.Countable) (d : s ⊆ (whole X).Div) {H}
-~~~
+- $( p : 0 \le D )$
+
+The conclusion is
+
+$$
+T . \mathsf{LiesOn} \thinspace ( \mathsf{on} \thinspace \Omega \thinspace D ) \thinspace M \leftrightarrow S . \mathsf{LiesOn} \thinspace D \thinspace ( \iota \thinspace M )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem liesOn
+    (m : D ∈ V)
+    (p : 0 ≤ D) :
+    T.LiesOn (on Ω D) M ↔ S.LiesOn D (ι M)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SheafTheory"]
+    m1["Subtheory"]
+    m2["SheafSlices"]
+    m3["EffectiveSpans"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[FinitePlaces.SheafTheory](SheafTheory.lean) · [FinitePlaces.Subtheory](Subtheory.lean) · [HeckeRecurrence.SheafSlices](../../../SheafTests/HeckeRecurrence/SheafSlices.lean) · [FinitePlaces.EffectiveSpans](EffectiveSpans.lean)
 
 ## Files here
 
@@ -63,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MainTheorem | 4 | [FinitePlaces/ConcaveDivisors](ConcaveDivisors.lean) → [Finite/FinitePlaces](../../../MainTheorem/Fibres/Finite/FinitePlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

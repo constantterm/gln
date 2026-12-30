@@ -16,17 +16,54 @@ One exit from this directory is [CuspChains](CuspChains.lean), imported by [Comp
 
 [Duality/CuspChains](CuspChains.lean) → [PlaneDuality/SymplecticBasisForm](../../CompleteCurvesLocalTheorem/PlaneDuality/SymplecticBasisForm.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CuspChains.lean](CuspChains.lean#L94) at line 94
+## Statement of `lineRestriction_apply_eq_onZ`
 
-~~~lean
-theorem coeff_one_bf_cusp_chains_eq_zero (hC : ProPSurfaceGroupDuality.CompactSupportCohomologyCone) (u : ProPSurfaceGroupDuality.Gen g n → (PowerSeries CC)ˣ) (hrel : ProPSurfaceGroupDuality.surfaceRela…
-~~~
+In this directory, [Duality.LineForm](LineForm.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L8) at line 8
+- $( z : \mathsf{Pt} \thinspace M )$
 
-~~~lean
-theorem classDuality_of_cuspStatement (hCu : L0.CuspStatement p) : L0.ClassDuality p :=
-~~~
+- $( f : \mathbf{N1} \thinspace p \thinspace M . h )$
+
+Here $\mathbf{N1}$ denotes `padicIntMvPowerSeries`, $\mathbf{N2}$ denotes `closedRestrictToSigma`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace z \thinspace f = \mathsf{onZ} \thinspace z . G . \mathsf{io} \thinspace z . \beta \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lineRestriction_apply_eq_onZ
+    (z : Pt M)
+    (f : padicIntMvPowerSeries p M.h) :
+    closedRestrictToSigma z f = onZ z.G.io z.β f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ChainLifts"]
+    m1["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.ClosedSurfaceGroups.Duality.LineForm"]
+    m2["MarkedChains"]
+    m3["Statement"]
+    m4["PlaneForm"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>ClosedSurfaceGroups.Duality.LineForm"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Duality.ChainLifts](ChainLifts.lean) · [Duality.LineForm](LineForm.lean) · [Duality.MarkedChains](MarkedChains.lean) · [ClosedSurfaceGroups.Statement](../Statement.lean) · [Duality.PlaneForm](PlaneForm.lean) · [Duality.LineForm](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ClosedSurfaceGroups/Duality/LineForm.lean)
 
 ## Files here
 
@@ -66,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CompleteCurvesLocalTheorem | 1 | [Duality/CuspChains](CuspChains.lean) → [PlaneDuality/SymplecticBasisForm](../../CompleteCurvesLocalTheorem/PlaneDuality/SymplecticBasisForm.lean) |
 | ConstantClasses | 1 | [Duality/PlaneForm](PlaneForm.lean) → [ConstantClasses/Main](../ConstantClasses/Main.lean) |
 | FromExistence.lean | 1 | [Duality/Main](Main.lean) → [ClosedSurfaceGroups/FromExistence](../FromExistence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

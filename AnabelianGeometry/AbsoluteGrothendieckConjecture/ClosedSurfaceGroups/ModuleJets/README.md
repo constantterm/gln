@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [ModuleJets/Main](Main.lean) → [ClosedSurfaceGroups/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L17) at line 17
+## Statement of `moduleJet_W`
 
-~~~lean
-theorem moduleJetsOfCycleJets_holds : ModuleJetsOfCycleJets p := by
-~~~
+In this directory, [ModuleJets.NilpotentPart](NilpotentPart.lean#L70) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaloisStability.lean](GaloisStability.lean#L62) at line 62
+- $( j : \mathbb{N} )$
 
-~~~lean
-theorem mem_iSup_eigenspace_of_rad_invariant (hH : AbsoluteGrothendieck.UniformWeights.HasHodgeTateMetabelianJets p B.ρ) {V : Subgroup c.F} (hVn : V.Normal) (hVo : IsOpen (V : Set c.F))
-~~~
+Here $\mathbf{N1}$ denotes `maxGenEigenspace`.
+
+The conclusion is
+
+$$
+\forall f \in E \thinspace j , \forall \mu , f \in T . \mathbf{N1} \thinspace \mu \to ( \forall k : \mathbb{N} , k \le j \to \mu \ne k ) \to f = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem moduleJet_W
+    (j : ℕ) :
+    ∀ f ∈ E j, ∀ μ, f ∈ T.maxGenEigenspace μ → (∀ k : ℕ, k ≤ j → μ ≠ k) → f = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GeneralisedEigenvectors"]
+    m1["NilpotentPart"]
+    m2["Semisimplicity"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ModuleJets.GeneralisedEigenvectors](GeneralisedEigenvectors.lean) · [ModuleJets.NilpotentPart](NilpotentPart.lean) · [ModuleJets.Semisimplicity](Semisimplicity.lean) · [ModuleJets.Main](Main.lean)
 
 ## Files here
 
@@ -76,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InnerNilpotentPart | 2 | [ModuleJets/GaloisStability](GaloisStability.lean) → [RankBound/ClosedGroupPassage](../../InnerNilpotentPart/RankBound/ClosedGroupPassage.lean) |
 | AllJets | 1 | [ModuleJets/GaloisStability](GaloisStability.lean) → [LeadingFormRealization/Main](../../AllJets/LeadingFormRealization/Main.lean) |
 | Main.lean | 1 | [ModuleJets/Main](Main.lean) → [ClosedSurfaceGroups/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

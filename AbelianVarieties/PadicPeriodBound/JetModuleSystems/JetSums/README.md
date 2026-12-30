@@ -16,17 +16,46 @@ One exit from this directory is [JetSystems](JetSystems.lean), imported by [Heig
 
 [JetSums/JetSystems](JetSystems.lean) → [EqualityCaseToChain/BoundFromEqualityCase](../../TranscendenceDegreeOne/Heights/EqualityCaseToChain/BoundFromEqualityCase.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [JetSystems.lean](JetSystems.lean#L70) at line 70
+## Statement of `log_r`
 
-~~~lean
-theorem jetSystems_holds : SyStmt := fun A w => ⟨fun p h => Classical.indefiniteDescription _ (by
-~~~
+In this directory, [JetSums.Norms](Norms.lean#L88) gives the following theorem. Section variables and instances remain in scope.
 
-From [Norms.lean](Norms.lean#L137) at line 137
+The conclusion is
 
-~~~lean
-theorem dist_clip_le_of_subGaussian {L : Type} [RkLat L] {x : Fil L} (h : HasSubGaussianMoments x) {r : ℝ≥0} (r0 : 0 < r) : dist x (x.clip r) ≤ 4 * nrm x ^ 2 / r := by
-~~~
+$$
+0 \lt \mathsf{Real} . \mathsf{log} \thinspace ( 34 / 31 ) \land \mathsf{Real} . \mathsf{log} \thinspace ( 34 / 31 ) \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem log_r :
+    0 < Real.log (34 / 31) ∧ Real.log (34 / 31) ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["JetSystems"]
+    m1["Norms"]
+    m2["LatticeMaps"]
+    m3["CentralLevels"]
+    m4["ShearsTaylor"]
+    m5["ShiftsAndExchanges"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[JetSums.JetSystems](JetSystems.lean) · [JetSums.Norms](Norms.lean) · [RationalFiltrations.LatticeMaps](../../../../AbcConjecture/Foundations/JetTheory/Lifts/RationalFiltrations/LatticeMaps.lean) · [HadamardSpaces.CentralLevels](../../../../AbcConjecture/Foundations/Preliminaries/HadamardSpaces/CentralLevels.lean) · [JetSums.ShearsTaylor](ShearsTaylor.lean) · [HullPoints.ShiftsAndExchanges](../../TranscendenceDegreeOne/MeasureTheory/HullPoints/ShiftsAndExchanges.lean)
 
 ## Files here
 
@@ -64,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SubstitutionMatrices | 2 | [JetSums/Laws](Laws.lean) → [SubstitutionMatrices/CellsResidues](../SubstitutionMatrices/CellsResidues.lean) |
 | JetHull | 1 | [JetSums/Laws](Laws.lean) → [JetHull/Main](../JetHull/Main.lean) |
 | Levels | 1 | [JetSums/JetSystems](JetSystems.lean) → [Levels/Existence](../Levels/Existence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

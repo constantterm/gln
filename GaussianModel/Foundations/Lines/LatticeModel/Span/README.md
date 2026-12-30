@@ -16,17 +16,48 @@ One exit from this directory is [MainResults](MainResults.lean), imported by [La
 
 [Span/MainResults](MainResults.lean) → [Free/Legs](../Free/Legs.lean) → … 18 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L65) at line 65
+## Statement of `err_perm`
 
-~~~lean
-theorem exists_span (j : SitedFieldEmbedding Ω Ω') {R S : Set Site} (d : Disjoint R S) (u : S.Countable → S = ∅) {X : Ind Ω (I × J)} {K : Ind Ω J}
-~~~
+In this directory, [Span.FiniteSum](FiniteSum.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteSum.lean](FiniteSum.lean#L92) at line 92
+- $\lbrace g : \mathsf{Perm} \thinspace \mathsf{Site} \rbrace$
 
-~~~lean
-theorem exists_span [Complete Ω] (j : SitedFieldEmbedding Ω Ω') (d : Disjoint R S) (u : S.Countable → S = ∅) {X : Ω.Sub (ι × κ)} {K : Ω.Sub κ}
-~~~
+- $( f : \forall s \notin S , g \thinspace s = s )$
+
+The conclusion is
+
+$$
+t . \mathsf{err} \thinspace ( \mathsf{perm} \thinspace g \thinspace Y ) \thinspace ( \mathsf{perm} \thinspace g \thinspace K ) = t . \mathsf{err} \thinspace Y \thinspace K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem err_perm
+    {g : Perm Site}
+    (f : ∀ s ∉ S, g s = s) :
+    t.err (perm g Y) (perm g K) = t.err Y K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["QuotientFactorRemoval"]
+    m1["FiniteSum"]
+    m2["Main"]
+    m3["MainResults"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Span.QuotientFactorRemoval](QuotientFactorRemoval.lean) · [Span.FiniteSum](FiniteSum.lean) · [Span.Main](Main.lean) · [Span.MainResults](MainResults.lean)
 
 ## Files here
 
@@ -56,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Free | 1 | [Span/MainResults](MainResults.lean) → [Free/Legs](../Free/Legs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

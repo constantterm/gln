@@ -16,17 +16,49 @@ One exit from this directory is [SpectralStatements](SpectralStatements.lean), i
 
 [QuadraticBaseChange/SpectralStatements](SpectralStatements.lean) → [CyclicBaseChange/Statement02](../../AutomorphicForms/CyclicBaseChange/Statement02.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SpectralStatements.lean](SpectralStatements.lean#L14) at line 14
+## Statement of `not_forall_conj_coE_eq`
 
-~~~lean
-def Two (P : ∀ (F L : Type) [Field F] [NumberField F] [Field L] [NumberField L] [Algebra F L] (σ : L ≃ₐ[F] L) (m n : ℕ)
-~~~
+In this directory, [QuadraticBaseChange.ArchimedeanStatements](ArchimedeanStatements.lean#L469) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L9) at line 9
+- $( q : \mathsf{CP} \thinspace F )$
 
-~~~lean
-theorem quadratic_baseChange_totallyComplex (smo : BaseChangeAndInduction.UnitaryIsobaricStrongMultiplicityOne) (px : BaseChangeAndInduction.PoleOrderAtOneComparison) (gl : BaseChangeAndInduction.Glob) …
-~~~
+The conclusion is
+
+$$
+\neg \forall a , \mathsf{conj} \thinspace ( \mathsf{coE} \thinspace q \thinspace a ) = \mathsf{coE} \thinspace q \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem not_forall_conj_coE_eq
+    (q : CP F) :
+    ¬ ∀ a, conj (coE q a) = coE q a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Halving"]
+    m1["ArchimedeanStatements"]
+    m2["Statement"]
+    m3["SpectralStatements"]
+    m4["ArchimedeanDescent"]
+    m5["AdelicEmbedding"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[CMFields.Halving](../../Statements/CMFields/Halving.lean) · [QuadraticBaseChange.ArchimedeanStatements](ArchimedeanStatements.lean) · [SpectralComparison.Statement](../SpectralComparison/Statement.lean) · [QuadraticBaseChange.SpectralStatements](SpectralStatements.lean) · [QuadraticBaseChange.ArchimedeanDescent](ArchimedeanDescent.lean) · [QuadraticBaseChange.AdelicEmbedding](AdelicEmbedding.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AutomorphicForms | 2 | [QuadraticBaseChange/Main](Main.lean) → [CyclicBaseChange/Main02](../../AutomorphicForms/CyclicBaseChange/Main02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

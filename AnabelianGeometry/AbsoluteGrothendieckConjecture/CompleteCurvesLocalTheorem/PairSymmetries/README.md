@@ -16,17 +16,49 @@ One exit from this directory is [StepExistence](StepExistence.lean), imported by
 
 [PairSymmetries/StepExistence](StepExistence.lean) → [CompleteCurvesLocalTheorem/Main](../Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [StepExistence.lean](StepExistence.lean#L9) at line 9
+## Statement of `three_le_prime₃`
 
-~~~lean
-theorem stepsExist_of_transportsAndPairsExist₂ (hE : ClosedGroupDataExist₂ p) (hM : EmbeddingStatement p) (hP : TransportsAndPairsExist p) : StepsExist p :=
-~~~
+In this directory, [PairSymmetries.ArithmeticSymmetries](ArithmeticSymmetries.lean#L119) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TransportClusters.lean](TransportClusters.lean#L87) at line 87
+- $( X : \mathsf{Ctx} \thinspace p )$
 
-~~~lean
-theorem pairSymmetries_holds : Pair_Of p := fun hEx hEm hCL hSt hH1 hTR =>
-~~~
+The conclusion is
+
+$$
+3 \le p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem three_le_prime₃
+    (X : Ctx p) :
+    3 ≤ p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisConjugationTwist"]
+    m1["ArithmeticSymmetries"]
+    m2["NormaliserOpenGroup"]
+    m3["NormaliserSymmetry"]
+    m4["TransportClusters"]
+    m5["LatticeTransport"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PairSymmetries.GaloisConjugationTwist](GaloisConjugationTwist.lean) · [PairSymmetries.ArithmeticSymmetries](ArithmeticSymmetries.lean) · [PairSymmetries.NormaliserOpenGroup](NormaliserOpenGroup.lean) · [PairSymmetries.NormaliserSymmetry](NormaliserSymmetry.lean) · [PairSymmetries.TransportClusters](TransportClusters.lean) · [PairSymmetries.LatticeTransport](LatticeTransport.lean)
 
 ## Files here
 
@@ -68,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HomologyCharacter | 8 | [PairSymmetries/StepExistence](StepExistence.lean) → [Transports/StepExistence](../../HomologyCharacter/ClosedSurfaceGroups/Transports/StepExistence.lean) |
 | CrossedProducts | 2 | [PairSymmetries/StepExistence](StepExistence.lean) → [Notation/Part01](../CrossedProducts/Notation/Part01.lean) |
 | Main.lean | 2 | [PairSymmetries/StepExistence](StepExistence.lean) → [CompleteCurvesLocalTheorem/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

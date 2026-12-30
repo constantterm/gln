@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [PotentialDiagona
 
 [KisinComponent/Main](Main.lean) → [Connection/Main](../Connection/Main.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `iP_mem_M0_of_mem_Acris0`
 
-~~~lean
-theorem bridge (𝒦 : PField p) (π : PadicAlgCl p) (x : PadicHodge.Fl p) (M : PField p) (hK : Plain 𝒦)
-~~~
+In a related module on the import path, [PotentialDiagonalisability.BreuilKisinCrystallineLattices](../../../../../Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean#L232) gives the following theorem. Section variables and instances remain in scope.
 
-From [LocalSteps.lean](LocalSteps.lean#L28) at line 28
+The conclusion is
 
-~~~lean
-structure Realises (𝒦' : PField p) (k : CharactersWithLocalConditions.Fld) (P : Ideal CharactersWithLocalConditions.Zb) (j : CharactersWithLocalConditions.Qb →+* PadicAlgCl p) : Prop where
-~~~
+$$
+\forall y \in \mathsf{Acris0} \thinspace p , \mathsf{iP} \thinspace p \thinspace A \thinspace y \in \mathsf{M0} \thinspace p \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem iP_mem_M0_of_mem_Acris0 :
+    ∀ y ∈ Acris0 p, iP p A y ∈ M0 p A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BreuilKisin<br/>CrystallineLattices"]
+    m1["LocalSteps"]
+    m2["Defs"]
+    m3["Weights"]
+    m4["FieldTower"]
+    m5["NumberFieldRealization"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PotentialDiagonalisability.BreuilKisinCrystallineLattices](../../../../../Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean) · [KisinComponent.LocalSteps](LocalSteps.lean) · [AdmissibleRepresentations.Defs](../../../../../Functoriality/SmallRank/PadicHodgeTheory/AdmissibleRepresentations/Defs.lean) · [LinearMethod.Weights](../../../../SolubleLayers/LinearMethod/Weights.lean) · [KisinComponent.FieldTower](FieldTower.lean) · [KisinComponent.NumberFieldRealization](NumberFieldRealization.lean)
 
 ## Files here
 
@@ -69,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Connection | 2 | [KisinComponent/Main](Main.lean) → [Connection/Main](../Connection/Main.lean) |
 | PotentialDiagonalizability | 2 | [KisinComponent/LocalSteps](LocalSteps.lean) → [ChainFields/Basic](../../../PotentialDiagonalizability/ChainFields/Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

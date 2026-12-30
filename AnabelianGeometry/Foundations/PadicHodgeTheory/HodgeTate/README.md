@@ -16,17 +16,47 @@ One exit from this directory is [MainStatement](MainStatement.lean), imported by
 
 [HodgeTate/MainStatement](MainStatement.lean) → [PeriodRing/Statements](../PeriodRing/Statements.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MainStatement.lean](MainStatement.lean#L41) at line 41
+## Statement of `chi_ne`
 
-~~~lean
-structure B0 (V : HilbertQuasimodularForms.T F → ℤ) (M : ℕ) (A a : 𝓞 F → Qc) : Prop where
-~~~
+In this directory, [HodgeTate.GaloisFixedVectors](GaloisFixedVectors.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RepresentationFromTrace.lean](RepresentationFromTrace.lean#L9) at line 9
+- $( \sigma : \mathsf{Au} \thinspace l )$
 
-~~~lean
-def wa {G A : Type} [Group G] [Ring A] (t : G → A) (g₀ : G) (x' s : A) (g : G) : A := s * (t (g₀ * g) - x' * t g)
-~~~
+The conclusion is
+
+$$
+\mathsf{chi} \thinspace \sigma \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem chi_ne
+    (σ : Au l) :
+    chi σ ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["GaloisFixedVectors"]
+    m2["FiniteExtension"]
+    m3["FiniteNet"]
+    m4["HeightTwoPeriods"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[PeriodRing.Statements](../PeriodRing/Statements.lean) · [HodgeTate.GaloisFixedVectors](GaloisFixedVectors.lean) · [BoundedOrbits.FiniteExtension](../../LocalFields/BoundedOrbits/FiniteExtension.lean) · [BoundedOrbits.FiniteNet](../../LocalFields/BoundedOrbits/FiniteNet.lean) · [CurveModels.HeightTwoPeriods](../../Statements/CurveModels/HeightTwoPeriods.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Statements | 2 | [HodgeTate/MainStatement](MainStatement.lean) → [Automorphic/GroupData](../../Statements/Automorphic/GroupData.lean) |
 | FundamentalGroups | 1 | [HodgeTate/MainStatement](MainStatement.lean) → [UnramifiedSections/PointMinusOne](../../FundamentalGroups/UnramifiedSections/PointMinusOne.lean) |
 | PeriodRing | 1 | [HodgeTate/MainStatement](MainStatement.lean) → [PeriodRing/Statements](../PeriodRing/Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,55 @@ One exit from this directory is [BorelCharacters](BorelCharacters.lean), importe
 
 [LatticeModel/BorelCharacters](BorelCharacters.lean) → [CuspForms/LatticeModel](../LatticeModel.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [BorelCharacters.lean](BorelCharacters.lean#L64) at line 64
+## Statement of `xi_mem`
 
-~~~lean
-theorem chi_mul_xi {ι : ℚ_[p] →+* ℂ} (eι : ∀ a : ℤ_[p], e (algebraMap _ _ a) = ι a) (b : standardFlagStabilizer p N (S : Set (Pl K))) :
-~~~
+In this directory, [LatticeModel.BorelCharacters](BorelCharacters.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocallyAlgebraicSpan.lean](LocallyAlgebraicSpan.lean#L136) at line 136
+- $( L : \mathsf{Subfield} \thinspace \mathbb{C} )$
 
-~~~lean
-theorem mul_mem_span (hξ : ∀ b, ξ b ∈ (algebraMap L C).fieldRange) {α F} (al : α ∈ D.𝔄) (sm : Sm ξ F) : α * F ∈ Submodule.span C ((D.e ∘ ·) '' D.ps) := by
-~~~
+- $( h : \forall o , e \thinspace o \in L )$
+
+- $( b : \mathbf{N1} \thinspace p \thinspace N \thinspace ( S : \mathsf{Set} \thinspace ( \mathsf{Pl} \thinspace K ) ) )$
+
+Here $\mathbf{N1}$ denotes `standardFlagStabilizer`.
+
+The conclusion is
+
+$$
+\mathsf{xi} \thinspace X \thinspace ( \mathsf{smooth} \thinspace X \thinspace \delta \thinspace m \thinspace e ) \thinspace b \in L
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem xi_mem
+    (L : Subfield ℂ)
+    (h : ∀ o, e o ∈ L)
+    (b : standardFlagStabilizer p N (S : Set (Pl K))) :
+    xi X (smooth X δ m e) b ∈ L
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LatticeRankDefs"]
+    m1["BorelCharacters"]
+    m2["LatticeModel"]
+    m3["CuspidalityCriterion"]
+    m4["ClassicalWeight"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[CuspForms.LatticeRankDefs](../LatticeRankDefs.lean) · [LatticeModel.BorelCharacters](BorelCharacters.lean) · [CuspForms.LatticeModel](../LatticeModel.lean) · [CuspForms.CuspidalityCriterion](../CuspidalityCriterion.lean) · [CuspForms.ClassicalWeight](../ClassicalWeight.lean)
 
 ## Files here
 
@@ -53,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LatticeModel.lean | 2 | [LatticeModel/BorelCharacters](BorelCharacters.lean) → [CuspForms/LatticeModel](../LatticeModel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

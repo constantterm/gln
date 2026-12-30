@@ -16,17 +16,49 @@ One exit from this directory is [InducedRepresentations](InducedRepresentations.
 
 [Curve/InducedRepresentations](InducedRepresentations.lean) → [RepresentationOperations/Induction](../../../../LanglandsGroup/AutomorphicForms/RepresentationOperations/Induction.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [InducedRepresentations.lean](InducedRepresentations.lean#L144) at line 144
+## Statement of `real_mem`
 
-~~~lean
-theorem exists_untwisted [Nonempty ι] (irr : Schur ρ) : ∃ (σ : URep Z) (τ : ℝ), σ.dim = H.index * Fintype.card ι ∧
-~~~
+In this directory, [Curve.InducedRepresentations](InducedRepresentations.lean#L76) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SymmetricPowers.lean](SymmetricPowers.lean#L141) at line 141
+- $( t )$
 
-~~~lean
-theorem Weil.powers (h : IsChar 2 f) {α β : Place F → ℂ} (unit : ∀ v, ‖α v‖ = 1 ∧ ‖β v‖ = 1)
-~~~
+The conclusion is
+
+$$
+Z . \mathsf{real} \thinspace t \in H
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem real_mem
+    (t) :
+    Z.real t ∈ H
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Hecke.Characters"]
+    m1["InducedRepresentations"]
+    m2["Covers.Characters"]
+    m3["Disintegration"]
+    m4["Induction"]
+    m5["RealRepresentations"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Hecke.Characters](../../../../Foundations/Hecke/Characters.lean) · [Curve.InducedRepresentations](InducedRepresentations.lean) · [Covers.Characters](../Characters.lean) · [Curve.Disintegration](Disintegration.lean) · [RepresentationOperations.Induction](../../../../LanglandsGroup/AutomorphicForms/RepresentationOperations/Induction.lean) · [Assembly.RealRepresentations](../../../../FiniteCovers/Assembly/RealRepresentations.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FiniteCovers | 2 | [Curve/InducedRepresentations](InducedRepresentations.lean) → [Assembly/RealRepresentations](../../../../FiniteCovers/Assembly/RealRepresentations.lean) |
 | SteinbergForms | 2 | [Curve/SymmetricPowers](SymmetricPowers.lean) → [StandardLFunction/Poles](../../../../SteinbergForms/TrueCovers/StandardLFunction/Poles.lean) |
 | LanglandsGroup | 1 | [Curve/InducedRepresentations](InducedRepresentations.lean) → [RepresentationOperations/Induction](../../../../LanglandsGroup/AutomorphicForms/RepresentationOperations/Induction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

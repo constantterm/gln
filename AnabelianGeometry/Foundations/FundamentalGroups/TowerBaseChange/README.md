@@ -16,17 +16,50 @@ One exit from this directory is [ConstantExtensionField](ConstantExtensionField.
 
 [TowerBaseChange/ConstantExtensionField](ConstantExtensionField.lean) → [AutomorphismAction/BaseExtension](../../Curves/AutomorphismAction/BaseExtension.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConstantExtensionField.lean](ConstantExtensionField.lean#L42) at line 42
+## Statement of `towerBaseChange_of_steps`
 
-~~~lean
-theorem consField (ka Lb A' : Type) [Field ka] [Field Lb] [Algebra ka Lb] [Field A'] [Algebra ka A']
-~~~
+In this directory, [TowerBaseChange.Reduction](Reduction.lean#L133) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CompositumAutomorphism.lean](CompositumAutomorphism.lean#L27) at line 27
+- $( h : \mathsf{Steps} )$
 
-~~~lean
-theorem exists_hom {ka A' Lb L' : Type} [Field ka] [Field A'] [Field Lb] [Field L'] [Algebra ka Lb]
-~~~
+- $( \mathsf{hM} : \mathbf{N1} )$
+
+Here $\mathbf{N1}$ denotes `ProEllSurjectionBijectiveOfRanks`, $\mathbf{N2}$ denotes `TowerBaseChangeClosedFields`.
+
+The conclusion is
+
+$$
+\mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem towerBaseChange_of_steps
+    (h : Steps)
+    (hM : ProEllSurjectionBijectiveOfRanks) :
+    TowerBaseChangeClosedFields
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Reduction"]
+    m2["RankBijectivityStatement"]
+    m3["RestrictionReduction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[TowerBaseChange.Statement](Statement.lean) · [TowerBaseChange.Reduction](Reduction.lean) · [ProLGroups.RankBijectivityStatement](../../ProfiniteGroups/ProLGroups/RankBijectivityStatement.lean) · [TowerBaseChange.RestrictionReduction](RestrictionReduction.lean)
 
 ## Files here
 
@@ -74,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FrobeniusUniqueness | 1 | [TowerBaseChange/CompositumAutomorphism](CompositumAutomorphism.lean) → [FrobeniusUniqueness/LinearDisjointness](../FrobeniusUniqueness/LinearDisjointness.lean) |
 | Specialization | 1 | [TowerBaseChange/Statement](Statement.lean) → [Specialization/GoodReductionData](../Specialization/GoodReductionData.lean) |
 | SpecializationInjective | 1 | [TowerBaseChange/CharacterCountBound](CharacterCountBound.lean) → [SpecializationInjective/CharacterBound](../SpecializationInjective/CharacterBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [OpenDualCone](OpenDualCone.lean), imported by [
 
 [KoszulVinberg/OpenDualCone](OpenDualCone.lean) → [InvariantFans/PolyhedralFanOnRays](../../Topology/InvariantFans/PolyhedralFanOnRays.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OpenDualCone.lean](OpenDualCone.lean#L5) at line 5
+## Statement of `koszulVinberg_eq_toReal`
 
-~~~lean
-theorem ArtinGalois.TFanR.dualOpen_holds : ArtinGalois.TFanR.DualOpen := by
-~~~
+In this directory, [KoszulVinberg.ClosedLevelSet](ClosedLevelSet.lean#L19) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Antitone.lean](Antitone.lean#L74) at line 74
+- $( \Omega : \mathsf{Set} \thinspace E )$
 
-~~~lean
-theorem kVAnti_holds : ArtinGalois.TFanR.KoszulVinbergAntitone := by
-~~~
+- $( x : E )$
+
+The conclusion is
+
+$$
+\mathsf{kv} \thinspace \Omega \thinspace x = ( G \thinspace \Omega \thinspace x ) . \mathsf{toReal}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma koszulVinberg_eq_toReal
+    (Ω : Set E)
+    (x : E) :
+    kv Ω x = (G Ω x).toReal
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InfiniteTube"]
+    m1["ClosedLevelSet"]
+    m2["PolyhedralFanOnRays"]
+    m3["Nondegeneracy"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[KoszulVinberg.InfiniteTube](InfiniteTube.lean) · [KoszulVinberg.ClosedLevelSet](ClosedLevelSet.lean) · [InvariantFans.PolyhedralFanOnRays](../../Topology/InvariantFans/PolyhedralFanOnRays.lean) · [PoincareDuality.Nondegeneracy](../../Topology/PoincareDuality/Nondegeneracy.lean)
 
 ## Files here
 
@@ -65,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Topology | 12 | [KoszulVinberg/Antitone](Antitone.lean) → [InvariantFans/PolyhedralFanOnRays](../../Topology/InvariantFans/PolyhedralFanOnRays.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

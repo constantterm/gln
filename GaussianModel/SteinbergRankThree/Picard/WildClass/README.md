@@ -16,17 +16,48 @@ One exit from this directory is [Trees/FullFrames](Trees/FullFrames.lean), impor
 
 [Trees/FullFrames](Trees/FullFrames.lean) → [Descent/Main](../../Descent/Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Trees/FullFrames.lean](Trees/FullFrames.lean#L201) at line 201
+## Statement of `exists_shift_ne`
 
-~~~lean
-theorem Label.eventually_full (L : Label K Hs Γ G) : ∀ᶠ w in atTop, ∃ F : Framing K, F.w = w ∧ F.source.space = ⊤ := by
-~~~
+In this subtree, [Eigenvector.Eigencochain](Eigenvector/Eigencochain.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L43) at line 43
+- $( m : F \in \mathsf{span} \thinspace f )$
 
-~~~lean
-theorem exists_wild {D : Isogeny.TwistData₂ K (Fin 2) Unit} (h : D.IsStandard) (L : Lam.Label K Half.Hs Γ G) : ∃ v, IsType f v ∧
-~~~
+- $( n : F \ne 0 )$
+
+The conclusion is
+
+$$
+\exists g , \mathsf{shift} \thinspace g \thinspace F \ne F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_shift_ne
+    (m : F ∈ span f)
+    (n : F ≠ 0) :
+    ∃ g, shift g F ≠ F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompactOperator"]
+    m1["Eigencochain"]
+    m2["StrongApproximation"]
+    m3["Eigenvector"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Eigenvector.CompactOperator](Eigenvector/CompactOperator.lean) · [Eigenvector.Eigencochain](Eigenvector/Eigencochain.lean) · [ArithmeticGroup.StrongApproximation](../../ArithmeticGroup/StrongApproximation.lean) · [WildClass.Eigenvector](Eigenvector.lean)
 
 ## Subdirectories
 
@@ -71,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LineBundles | 1 | [Ranks/Main](Trees/Ranks/Main.lean) → [Quotient/TreeTopForm](../../LineBundles/IntersectionForm/Quotient/TreeTopForm.lean) |
 | Minors | 1 | [Eigenvector/SymmetricWeights](Eigenvector/SymmetricWeights.lean) → [Spectral/CompactConvolution](../Minors/Spectral/CompactConvolution.lean) |
 | Modules | 1 | [Ranks/UpperBound](Trees/Ranks/UpperBound.lean) → [Tree/LaminationFrames](../Modules/IntersectionNumbers/Tree/LaminationFrames.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

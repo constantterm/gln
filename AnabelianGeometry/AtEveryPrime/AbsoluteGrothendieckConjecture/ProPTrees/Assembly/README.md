@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [NodalSurfaceGrou
 
 [Assembly/Main](Main.lean) → [GraphOfGroups/NodeGraph](../../NodalSurfaceGroups/GraphOfGroups/NodeGraph.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L19) at line 19
+## Statement of `actsOnReducedProPTree_of_vertexGroupsMarkedByEdges_atEveryPrime`
 
-~~~lean
-theorem graphOfGroupsVertexTheorem_holds_atEveryPrime : GraphOfGroupsVertexTheoremAtEveryPrime p := z1v_of_atEveryPrime p (graphOfGroupsPairedFlags_holds_atEveryPrime p)
-~~~
+In this directory, [Assembly.Reduction](Reduction.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Reduction.lean](Reduction.lean#L28) at line 28
+- $( \mathsf{hV} : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem graphOfGroupsPairedFlags_of_vertexGroupsMarkedByEdges_atEveryPrime (hV : VertexGroupsMarkedByEdgesAtEveryPrime p) : GraphOfGroupsPairedFlagsAtEveryPrime p :=
-~~~
+Here $\mathbf{N1}$ denotes `VertexGroupsMarkedByEdgesAtEveryPrime`, $\mathbf{N2}$ denotes `ActsOnReducedProPTreeAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem actsOnReducedProPTree_of_vertexGroupsMarkedByEdges_atEveryPrime
+    (hV : VertexGroupsMarkedByEdgesAtEveryPrime p) :
+    ActsOnReducedProPTreeAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NodeFamilyGraph"]
+    m1["AtEveryPrime.AbsoluteGrothendieck<br/>Conjecture.ProPTrees.Assembly.Reduction"]
+    m2["PairedFlags"]
+    m3["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.ProPTrees.Assembly.Reduction"]
+    m4["Main"]
+    m5["VertexReduction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Assembly.NodeFamilyGraph](NodeFamilyGraph.lean) · [Assembly.Reduction](Reduction.lean) · [Assembly.PairedFlags](PairedFlags.lean) · [Assembly.Reduction](../../../../AbsoluteGrothendieckConjecture/ProPTrees/Assembly/Reduction.lean) · [Assembly.Main](Main.lean) · [ClosedSurfaceGroups.VertexReduction](../../ClosedSurfaceGroups/VertexReduction.lean)
 
 ## Files here
 
@@ -61,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NodalCurves | 2 | [Assembly/Main](Main.lean) → [VertexCurves/Nodes](../../NodalCurves/VertexCurves/Nodes.lean) |
 | CuspSections | 1 | [Assembly/Main](Main.lean) → [Assembly/Main](../../CuspSections/Assembly/Main.lean) |
 | NodalSurfaceGroups | 1 | [Assembly/Main](Main.lean) → [GraphOfGroups/NodeGraph](../../NodalSurfaceGroups/GraphOfGroups/NodeGraph.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Basic](Basic.lean), imported by [DeRham/RobbaRi
 
 [Tilt/Basic](Basic.lean) → [RobbaRings/GaussIrrationalRadiusField](../RobbaRings/GaussIrrationalRadiusField.lean) → … 2 modules … → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L417) at line 417
+## Statement of `isVal_zero_iff`
 
-~~~lean
-theorem exists_fixes_nrm_le (x : Flat p) {η : ℝ} (pos : 0 < η) :
-~~~
+In this directory, [Tilt.ThetaLimit](ThetaLimit.lean#L155) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Theta.lean](Theta.lean#L163) at line 163
+- $\lbrace w : \mathsf{Ainf} \thinspace p \rbrace$
 
-~~~lean
-theorem frobenius_padicIntToAinf (c : ℤ_[p]) : frobenius (zW p c) = zW p c := by
-~~~
+The conclusion is
+
+$$
+\mathsf{IsVal} \thinspace w \thinspace 0 \leftrightarrow w \in \mathsf{kerTheta} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isVal_zero_iff
+    {w : Ainf p} :
+    IsVal w 0 ↔ w ∈ kerTheta p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Character"]
+    m1["ThetaLimit"]
+    m2["Theta"]
+    m3["TiltOfIntegers"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Cyclotomic.Character](../Cyclotomic/Character.lean) · [Tilt.ThetaLimit](ThetaLimit.lean) · [Tilt.Theta](Theta.lean) · [PrimitiveComparison.TiltOfIntegers](../../../Reciprocity/AllWeights/PadicHodgeTheory/PrimitiveComparison/TiltOfIntegers.lean)
 
 ## Files here
 
@@ -62,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reciprocity | 2 | [Tilt/Theta](Theta.lean) → [PrimitiveComparison/TiltOfIntegers](../../../Reciprocity/AllWeights/PadicHodgeTheory/PrimitiveComparison/TiltOfIntegers.lean) |
 | RobbaRings | 2 | [Tilt/Basic](Basic.lean) → [RobbaRings/GaussIrrationalRadiusField](../RobbaRings/GaussIrrationalRadiusField.lean) |
 | LocalIdentity | 1 | [Tilt/Theta](Theta.lean) → [LocalIdentity/Statement](../LocalIdentity/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,61 @@ One exit from this directory is [Part02](Part02.lean), imported by [ProPGrothend
 
 [Comparison/Part02](Part02.lean) → [SurfaceGroupActions/Main](../../Main.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part02.lean](Part02.lean#L27) at line 27
+## Statement of `symplectic_single_inl`
 
-~~~lean
-theorem dc2_of_dc1_sd2 : FunctionAndNormValues₂ → EmbeddedFunctionFieldPlaces → VertexFunctionFields → RamificationIndexEqStabilizerIndex → NodalLayerPointsFunctions → CoverComponentDegrees → NodalLayer…
-~~~
+In this directory, [Comparison.Part07](Part07.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part00.lean](Part00.lean#L7) at line 7
+- $\lbrace D : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem dc0_of_vertexFunctionFields_sd0_sd1 (ine : InertiaAtMarkedPoint) (kb : VertexFunctionFields) (d0 : ExistsUnnodedCoverLayer) (d1 : CoverLayerPointsFromPlaces) : NodalLayerExists := by
-~~~
+- $[ \mathsf{Field} \thinspace D ]$
+
+- $\lbrace h : \mathbb{N} \rbrace$
+
+- $( l : \mathsf{Fin} \thinspace h )$
+
+- $( \alpha : \mathsf{Ix} \thinspace h \to D )$
+
+The conclusion is
+
+$$
+\mathsf{sy} \thinspace ( \mathsf{Pi} . \mathsf{single} \thinspace ( \mathsf{Sum} . \mathsf{inl} \thinspace l ) \thinspace 1 : \mathsf{Ix} \thinspace h \to D ) \thinspace \alpha = \alpha \thinspace ( . \mathsf{inr} \thinspace l )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem symplectic_single_inl
+    {D : Type}
+    [Field D]
+    {h : ℕ}
+    (l : Fin h)
+    (α : Ix h → D) :
+    sy (Pi.single (Sum.inl l) 1 : Ix h → D) α = α (.inr l)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Pullback"]
+    m1["Part07"]
+    m2["BihomogeneousMap"]
+    m3["VertexUnit"]
+    m4["SurfaceGroupActions.Main"]
+    m5["CoverCurves.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ChowForm.Pullback](../../NodalCurves/ChowForm/Pullback.lean) · [Comparison.Part07](Part07.lean) · [CoverCurves.BihomogeneousMap](../BihomogeneousMap.lean) · [CoverCurves.VertexUnit](../VertexUnit.lean) · [SurfaceGroupActions.Main](../../Main.lean) · [CoverCurves.Main](../Main.lean)
 
 ## Files here
 
@@ -63,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 8 | [Comparison/Part00](Part00.lean) → [SurfaceGroupActions/Main](../../Main.lean) |
 | MainChowForm.lean | 6 | [Comparison/Part00](Part00.lean) → [CoverCurves/MainChowForm](../MainChowForm.lean) |
 | HyperbolicCurves | 1 | [Comparison/Part02](Part02.lean) → [Jets/SmallRepresentationGauge](../../../HyperbolicCurves/MetabelianUnipotent/Jets/SmallRepresentationGauge.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

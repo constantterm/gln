@@ -16,17 +16,52 @@ One exit from this directory is [Covers](Covers.lean), imported by [AbelianVarie
 
 [Curves/Covers](Covers.lean) → [Model/BaseHypothesis](../../../../Motives/AbelianVarieties/Model/BaseHypothesis.lean) → … 3 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Covers.lean](Covers.lean#L81) at line 81
+## Statement of `exists_extension`
 
-~~~lean
-theorem exists_tower (E : Extension Θ F Z) : ∃ T : Tower Θ.primes Z, T.toFrobenius = E.toFrobenius ∧ T.HasLFunctions ∧ ∃ M : Motives.Tower F E.act, T.Curves M ∧
-~~~
+In this directory, [Curves.Defs](Defs.lean#L148) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L148) at line 148
+- $( Z : \mathbb{N} \to \mathsf{Flow} )$
 
-~~~lean
-theorem exists_extension (Z : ℕ → Flow) (N : ∀ i, Cover Θ (Z i)) : ∃ (Z' : Flow) (E : Extension Θ F Z'), ∀ i, (N i).field ≤ E.field := by
-~~~
+- $( N : \forall i , \mathsf{Cover} \thinspace \Theta \thinspace ( Z \thinspace i ) )$
+
+The conclusion is
+
+$$
+\exists ( Z^{\prime} : \mathsf{Flow} ) \thinspace ( E : \mathsf{Extension} \thinspace \Theta \thinspace F \thinspace Z^{\prime} ) , \forall i , ( N \thinspace i ) . \mathsf{field} \le E . \mathsf{field}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_extension
+    (Z : ℕ → Flow)
+    (N : ∀ i, Cover Θ (Z i)) :
+    ∃ (Z' : Flow) (E : Extension Θ F Z'), ∀ i, (N i).field ≤ E.field
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SlidingFunctions"]
+    m1["Defs"]
+    m2["Excess"]
+    m3["Trace.Energy"]
+    m4["LawInCovers"]
+    m5["Curves.Energy"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Statement.SlidingFunctions](../../Statement/SlidingFunctions.lean) · [Curves.Defs](Defs.lean) · [Graphs.Excess](../../Graphs/Excess.lean) · [Trace.Energy](../../Motives/Trace/Energy.lean) · [Curves.LawInCovers](LawInCovers.lean) · [Curves.Energy](Energy.lean)
 
 ## Files here
 
@@ -72,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LanglandsGroup | 2 | [Curves/Main](Main.lean) → [Motives/BaseOverCover](../../../LanglandsGroup/AutomorphicForms/Motives/BaseOverCover.lean) |
 | Motives | 2 | [Curves/Covers](Covers.lean) → [Model/BaseHypothesis](../../../../Motives/AbelianVarieties/Model/BaseHypothesis.lean) |
 | AutomorphicForms | 1 | [Curves/Defs](Defs.lean) → [CompactGroupLifts/ExistenceOfPlaces](../../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/CompactGroupLifts/ExistenceOfPlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

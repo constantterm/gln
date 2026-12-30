@@ -16,17 +16,48 @@ One exit from this directory is [Examples](Examples.lean), imported by [Hyperbol
 
 [GenusZeroBijective/Examples](Examples.lean) → [Assembly/Part03](../../Assembly/Part03.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Examples.lean](Examples.lean#L37) at line 37
+## Statement of `exists_const_mul_eq_on_units`
 
-~~~lean
-theorem genusZeroBijectiveExamples_holds : GenusZeroBijectiveExamples := by
-~~~
+In this directory, [GenusZeroBijective.Uniqueness](Uniqueness.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Uniqueness.lean](Uniqueness.lean#L99) at line 99
+- $\lbrace u : X . \Omega \rbrace$
 
-~~~lean
-theorem punctured_line_maps_eq_of_agree_on_homs {p : ℕ} [Fact p.Prime] {X : ClosedCurveField p} {Q : Type} [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [T2Space Q] {M M' : IntermediateField (Qb…
-~~~
+- $( h : A . \mathsf{IsUnitFunction} \thinspace \top \thinspace u )$
+
+The conclusion is
+
+$$
+\exists c , \theta \thinspace u = X . c \thinspace c \cdot \theta^{\prime} \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_const_mul_eq_on_units
+    {u : X.Ω}
+    (h : A.IsUnitFunction ⊤ u) :
+    ∃ c, θ u = X.c c * θ' u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DeterminedBy<br/>Homomorphisms"]
+    m1["Uniqueness"]
+    m2["ConstantDescent"]
+    m3["Action"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[InvariantSurjection.DeterminedByHomomorphisms](../InvariantSurjection/DeterminedByHomomorphisms.lean) · [GenusZeroBijective.Uniqueness](Uniqueness.lean) · [CompleteCurvesBijective.ConstantDescent](../CompleteCurvesBijective/ConstantDescent.lean) · [Linear.Action](../../Assembly/Linear/Action.lean)
 
 ## Files here
 
@@ -55,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 2 | [GenusZeroBijective/Examples](Examples.lean) → [Assembly/Part03](../../Assembly/Part03.lean) |
 | OpenCurves | 1 | [GenusZeroBijective/Examples](Examples.lean) → [OpenCurves/EightPointsExample](../OpenCurves/EightPointsExample.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

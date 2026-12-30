@@ -16,17 +16,52 @@ One exit from this directory is [FiniteElements](FiniteElements.lean), imported 
 
 [Ultraproducts/FiniteElements](FiniteElements.lean) → [SurfaceGroupActions/Main](../../Main.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FiniteElements.lean](FiniteElements.lean#L87) at line 87
+## Statement of `exists_uniformizer_poleDegree_le`
 
-~~~lean
-theorem uk_holds₂ : FiniteElementsStatement := by
-~~~
+In this directory, [Ultraproducts.PoleCount](PoleCount.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OneComponent.lean](OneComponent.lean#L8) at line 8
+- $( P \thinspace R : M . \mathbf{N1} )$
 
-~~~lean
-theorem ul1_of_nrm : FunctionAndNormValues₂ → UltraproductFirstStatement := fun h => ultraproductFirstStatement_of_parts (ula_of_nrm_ulr h (ulr_of_nrm h)) (ulb_of_nrm h) (ulc_of_nrm h) (uld_of_nrm h)
-~~~
+- $( h : P \ne R )$
+
+Here $\mathbf{N1}$ denotes `FunctionFieldPlace`.
+
+The conclusion is
+
+$$
+\exists t : M . F , \mathsf{ord} \thinspace P \thinspace t = 1 \land \mathsf{ord} \thinspace R \thinspace t \lt 0 \land M . \mathsf{pd} \thinspace t \le 2 \cdot \mathsf{gen} \thinspace k \thinspace M . F + 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_uniformizer_poleDegree_le
+    (P R : M.FunctionFieldPlace)
+    (h : P ≠ R) :
+    ∃ t : M.F, ord P t = 1 ∧ ord R t < 0 ∧ M.pd t ≤ 2 * gen k M.F + 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["PoleCount"]
+    m2["RiemannRoch"]
+    m3["LogarithmicResidue"]
+    m4["OneComponent"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Ultraproducts.Statement](Statement.lean) · [Ultraproducts.PoleCount](PoleCount.lean) · [FunctionFields.RiemannRoch](../../../../AbsoluteGrothendieckConjecture/FunctionFields/RiemannRoch.lean) · [FunctionFields.LogarithmicResidue](../FunctionFields/LogarithmicResidue.lean) · [Ultraproducts.OneComponent](OneComponent.lean)
 
 ## Files here
 
@@ -71,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 1 | [Ultraproducts/Orders](Orders.lean) → [Part05/Part14](../../../Curves/Part05/Part14.lean) |
 | FunctionFields | 1 | [Ultraproducts/Statement](Statement.lean) → [FunctionFields/PoleDivisor](../FunctionFields/PoleDivisor.lean) |
 | LemmasTwo | 1 | [Ultraproducts/Orders](Orders.lean) → [FirstLemmas/Part11](../../../LemmasTwo/Part26/CurvesPositiveCharacteristic/FirstLemmas/Part11.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

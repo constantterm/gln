@@ -16,17 +16,46 @@ One exit from this directory is [Part03](Part03.lean), imported by [ReciprocityL
 
 [Part08/Part03](Part03.lean) → [Prym/LiftingScalars](../../../ReciprocityLaw/Prym/LiftingScalars.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part03.lean](Part03.lean#L135) at line 135
+## Statement of `weilElementsDense_of`
 
-~~~lean
-theorem j1_of (j0 : J0) : J1 := by
-~~~
+In this directory, [Part08.Part10](Part10.lean#L69) gives the following theorem. Section variables and instances remain in scope.
 
-From [Part05.lean](Part05.lean#L14) at line 14
+Here $\mathbf{N1}$ denotes `WeilElementsDense`.
 
-~~~lean
-theorem lc_of (v0 : V0) (wa : WeilElementsDense) (j0 : J0) (j1 : J1) (lg : RepresentationAuxiliaryStatement) : M.LC := by
-~~~
+The conclusion is
+
+$$
+\mathsf{V0} \to \mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem weilElementsDense_of :
+    V0 → WeilElementsDense
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlacesOfLine"]
+    m1["Part10"]
+    m2["ValueGroup"]
+    m3["Part08"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LineCharacters.PlacesOfLine](../../LineCharacters/PlacesOfLine.lean) · [Part08.Part10](Part10.lean) · [LocalFields.ValueGroup](../../AbsoluteProP/LocalFields/ValueGroup.lean) · [Statements.Part08](../Statements/Part08.lean) · [Part08.Main](Main.lean)
 
 ## Files here
 
@@ -66,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ReciprocityLaw | 4 | [Part08/Part03](Part03.lean) → [Prym/LiftingScalars](../../../ReciprocityLaw/Prym/LiftingScalars.lean) |
 | Part06 | 3 | [Part08/Main](Main.lean) → [Part06/Assembly](../Part06/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

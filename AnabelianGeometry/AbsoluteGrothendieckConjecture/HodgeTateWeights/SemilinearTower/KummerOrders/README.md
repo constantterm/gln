@@ -16,11 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [SemilinearTower/
 
 [KummerOrders/Main](Main.lean) → [LogarithmicForms/Main](../LogarithmicForms/Main.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L64) at line 64
+## Statement of `kummerFunctionsExist_holds₈`
 
-~~~lean
-theorem kummerFunctionOrder_holds₈ : kummerFunctionOrder p := by
-~~~
+In this directory, [KummerOrders.Main](Main.lean#L18) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `kummerFunctionsExist`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem kummerFunctionsExist_holds₈ :
+    kummerFunctionsExist p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LagrangeResolvent"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>HodgeTateWeights.SemilinearTower.KummerOrders.Main"]
+    m2["GeneratorPower"]
+    m3["KummerStatement"]
+    m4["LogarithmicForms.Main"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.Hodge<br/>TateWeights.SemilinearTower.KummerOrders.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[KummerExtensions.LagrangeResolvent](../../../FunctionFields/KummerExtensions/LagrangeResolvent.lean) · [KummerOrders.Main](Main.lean) · [DoubleCosets.GeneratorPower](../DoubleCosets/GeneratorPower.lean) · [LogarithmicForms.KummerStatement](../LogarithmicForms/KummerStatement.lean) · [LogarithmicForms.Main](../LogarithmicForms/Main.lean) · [KummerOrders.Main](../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/HodgeTateWeights/SemilinearTower/KummerOrders/Main.lean)
 
 ## Files here
 
@@ -48,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 1 | [KummerOrders/Main](Main.lean) → [KummerOrders/Main](../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/HodgeTateWeights/SemilinearTower/KummerOrders/Main.lean) |
 | LogarithmicForms | 1 | [KummerOrders/Main](Main.lean) → [LogarithmicForms/Main](../LogarithmicForms/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

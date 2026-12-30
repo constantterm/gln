@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [Automorphy/Numbe
 
 [EllipticTwists/Main](Main.lean) → [NumberFields/Existence](../NumberFields/Existence.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L27) at line 27
+## Statement of `reduction_Δ_eq_zero`
 
-~~~lean
-theorem automorphyFromEllipticCurves [Automorphy.Borrowed] : AutomorphyFromEllipticCurves :=
-~~~
+In this directory, [EllipticTwists.Curves](Curves.lean#L17) gives the following theorem. Section variables and instances remain in scope.
 
-From [Criterion.lean](Criterion.lean#L110) at line 110
+The conclusion is
 
-~~~lean
-theorem exists_form (twists : HasInducedTwists bad Z) (induced : IsAutomorphic bad (inducedAt Z)) (ramified : ramifiedPrimes F ⊆ bad)
-~~~
+$$
+( \mathsf{reduction} \thinspace W \thinspace v ) . \Delta = 0 \leftrightarrow W . \Delta \in v . \mathsf{asIdeal}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem reduction_Δ_eq_zero :
+    (reduction W v).Δ = 0 ↔ W.Δ ∈ v.asIdeal
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteField"]
+    m1["Curves"]
+    m2["Forms"]
+    m3["Purity"]
+    m4["Galois"]
+    m5["Moment"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[EllipticTwists.FiniteField](FiniteField.lean) · [EllipticTwists.Curves](Curves.lean) · [EllipticTwists.Forms](Forms.lean) · [EllipticCurves.Purity](../../EllipticCurves/Purity.lean) · [EllipticTwists.Galois](Galois.lean) · [EllipticTwists.Moment](Moment.lean)
 
 ## Files here
 
@@ -68,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllWeights | 2 | [EllipticTwists/Galois](Galois.lean) → [Descent/GaloisCuspFormOfTrace](../../../AllWeights/AutomorphicForms/Descent/GaloisCuspFormOfTrace.lean) |
 | NumberFields | 2 | [EllipticTwists/Main](Main.lean) → [NumberFields/Existence](../NumberFields/Existence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

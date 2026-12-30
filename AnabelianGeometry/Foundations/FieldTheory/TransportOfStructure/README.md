@@ -16,17 +16,47 @@ One exit from this directory is [ChangeOfClosure](ChangeOfClosure.lean), importe
 
 [TransportOfStructure/ChangeOfClosure](ChangeOfClosure.lean) → [GoodReduction/ResidueFieldIsomorphism](../../Curves/GoodReduction/ResidueFieldIsomorphism.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ChangeOfClosure.lean](ChangeOfClosure.lean#L54) at line 54
+## Statement of `conjByFieldIso_ne_one_iff`
 
-~~~lean
-theorem autGroup_krull_homeomorph_of_algEquiv : AutGroupKrullHomeomorphOfAlgEquiv := by
-~~~
+In this directory, [TransportOfStructure.UnramifiedCharacters](UnramifiedCharacters.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Lifting.lean](Lifting.lean#L58) at line 58
+- $( g : \mathbf{N1} \thinspace E \thinspace A )$
 
-~~~lean
-theorem charBoundClosureTransport_holds : CharBoundClosureTransport := by
-~~~
+Here $\mathbf{N1}$ denotes `GaloisClosureAutGroup`.
+
+The conclusion is
+
+$$
+\mathsf{ConjByFieldIso} \thinspace \varphi \thinspace g \ne 1 \leftrightarrow g \ne 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conjByFieldIso_ne_one_iff
+    (g : GaloisClosureAutGroup E A) :
+    ConjByFieldIso φ g ≠ 1 ↔ g ≠ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Subgroups"]
+    m1["UnramifiedCharacters"]
+    m2["Statements"]
+    m3["Lifting"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[TransportOfStructure.Subgroups](Subgroups.lean) · [TransportOfStructure.UnramifiedCharacters](UnramifiedCharacters.lean) · [UnramifiedCharacterBound.Statements](../../ClassFieldTheory/UnramifiedCharacterBound/Statements.lean) · [TransportOfStructure.Lifting](Lifting.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ClassFieldTheory | 2 | [TransportOfStructure/Lifting](Lifting.lean) → [UnramifiedCharacterBound/Reduction](../../ClassFieldTheory/UnramifiedCharacterBound/Reduction.lean) |
 | Curves | 1 | [TransportOfStructure/ChangeOfClosure](ChangeOfClosure.lean) → [GoodReduction/ResidueFieldIsomorphism](../../Curves/GoodReduction/ResidueFieldIsomorphism.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

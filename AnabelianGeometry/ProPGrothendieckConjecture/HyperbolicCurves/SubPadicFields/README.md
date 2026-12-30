@@ -16,17 +16,47 @@ One exit from this directory is [CommutingLinearMap](CommutingLinearMap.lean), i
 
 [SubPadicFields/CommutingLinearMap](CommutingLinearMap.lean) → [PadicCurves/ClosedConstants](../../Birational/PadicCurves/ClosedConstants.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CommutingLinearMap.lean](CommutingLinearMap.lean#L77) at line 77
+## Statement of `by_num`
 
-~~~lean
-theorem commuting_linear_map_of_lemmas (gs : SubPadicGaloisFieldClass) (sm : TrivialCentraliserInfiniteImageUp) (fg : FiniteImageActsLinearly) : IL' := by
-~~~
+In this directory, [SubPadicFields.BelyiPolynomial](BelyiPolynomial.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OpenSubgroupRigidity/Tower.lean](OpenSubgroupRigidity/Tower.lean#L47) at line 47
+- $( d : \mathbb{N} )$
 
-~~~lean
-theorem fixes_tower_of_trivial_on_open_subgroup (ub : UB') (p2 : p ≠ 2) (ι : Nonempty (AlgebraicClosure K →+* PadicAlgCl p)) (f : L.FG) (d : Algebra.trdeg K L = 1) (c : C.Finite)
-~~~
+Here $\mathbf{N1}$ denotes `by_R`.
+
+The conclusion is
+
+$$
+\forall B : \mathsf{Finset} \thinspace \mathbb{Q} , B . \mathsf{card} \le d \to \mathbf{N1} \thinspace ( ( \uparrow ) \thinspace^{\prime \prime} \thinspace ( B : \mathsf{Set} \thinspace \mathbb{Q} ) : \mathsf{Set} \thinspace \Omega ) \thinspace \lbrace 0 , 1 \rbrace
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem by_num
+    (d : ℕ) :
+    ∀ B : Finset ℚ, B.card ≤ d → by_R ((↑) '' (B : Set ℚ) : Set Ω) {0, 1}
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FieldClass"]
+    m1["BelyiPolynomial"]
+    m2["CoveringsAndCusps"]
+    m3["Unit"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Reductions.FieldClass](../Reductions/FieldClass.lean) · [SubPadicFields.BelyiPolynomial](BelyiPolynomial.lean) · [GaloisTowers.CoveringsAndCusps](../BigImage/GaloisTowers/CoveringsAndCusps.lean) · [Assembly.Unit](../Assembly/Unit.lean)
 
 ## Subdirectories
 
@@ -75,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PuncturedCurves | 13 | [OpenSubgroupRigidity/Tower](OpenSubgroupRigidity/Tower.lean) → [TripodFreeFactor/PlaceBelow](../PuncturedCurves/TripodFreeFactor/PlaceBelow.lean) |
 | Birational | 11 | [SubPadicFields/CommutingLinearMap](CommutingLinearMap.lean) → [PadicCurves/ClosedConstants](../../Birational/PadicCurves/ClosedConstants.lean) |
 | FieldMaps | 6 | [OpenSubgroupRigidity/Tower](OpenSubgroupRigidity/Tower.lean) → [FieldMaps/SubPadicClosure](../FieldMaps/SubPadicClosure.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

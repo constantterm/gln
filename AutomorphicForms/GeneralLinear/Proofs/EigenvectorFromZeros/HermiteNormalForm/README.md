@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [HermiteNormalForm/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L46) at line 46
+## Statement of `Ar_mul_self_eq_zero`
 
-~~~lean
-theorem main : AdelicBasicFactsHold → St_herm := by
-~~~
+In this directory, [HermiteNormalForm.FirstRow](FirstRow.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CosetCount.lean](CosetCount.lean#L12) at line 12
+- $( r : \mathsf{Fin} \thinspace n \to F )$
 
-~~~lean
-theorem hermite_decomposition_cosets (π : Fˣ) (hπ : ‖π.val‖ < 1) {δ : ℝ} (d0 : 0 < δ) (hδ : δ < 1) (j m : ℕ) {Q : ℝ} {T1 : Finset F}
-~~~
+The conclusion is
+
+$$
+\mathsf{FirstRowMatrix}_{7} \thinspace r \cdot \mathsf{FirstRowMatrix}_{7} \thinspace r = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Ar_mul_self_eq_zero
+    (r : Fin n → F) :
+    FirstRowMatrix₇ r * FirstRowMatrix₇ r = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LastColumn"]
+    m1["FirstRow"]
+    m2["FirstRowReduction"]
+    m3["CosetCount"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[HermiteNormalForm.LastColumn](LastColumn.lean) · [HermiteNormalForm.FirstRow](FirstRow.lean) · [HermiteNormalForm.FirstRowReduction](FirstRowReduction.lean) · [HermiteNormalForm.CosetCount](CosetCount.lean)
 
 ## Files here
 
@@ -61,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 1 | [HermiteNormalForm/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [EveryField/Paral
 
 [Companions/Main](Main.lean) → [ParallelLoci/Critical](../ParallelLoci/Critical.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L72) at line 72
+## Statement of `surj`
 
-~~~lean
-theorem m2 (𝔬 : FieldChoices 𝔨 𝔫) (dual a) : ∀ᶠ S in RankInduction₂.high A, ∀ (𝔣 : RankInduction₂.Frame W _ S) (u : D.B.PrimesAboveP D.K.K), D.B.place u.emb ∈ D.V →
-~~~
+In this subtree, [Exponentials.PolarParts](Exponentials/PolarParts.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Retractions.lean](Retractions.lean#L123) at line 123
+- $( x )$
 
-~~~lean
-theorem eventually_mem_radical_span_xi [IsLocalRing A] [IsNoetherianRing A] {y : A} (irr : ∀ a, y • a ∈ Submodule.span A (Set.range (x.map (f.comp (algebraMap R _))))) :
-~~~
+The conclusion is
+
+$$
+\exists z \in \mathsf{cocycles} \thinspace r , \mathsf{ofGal} \thinspace \rho \thinspace z = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem surj
+    (x) :
+    ∃ z ∈ cocycles r, ofGal ρ z = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Galois"]
+    m1["PolarParts"]
+    m2["Basic"]
+    m3["SingleTwist"]
+    m4["DualNumbers"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Blocks.Galois](../../../SolubleLayers/LinearMethod/Blocks/Galois.lean) · [Exponentials.PolarParts](Exponentials/PolarParts.lean) · [PositionSections.Basic](../LocalAtP/GoodPosition/PositionSections/Basic.lean) · [Exponentials.SingleTwist](Exponentials/SingleTwist.lean) · [Exponentials.DualNumbers](Exponentials/DualNumbers.lean)
 
 ## Subdirectories
 
@@ -95,5 +125,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Operators | 3 | [Companions/Retractions](Retractions.lean) → [ExplicitUnit/TwistRetraction](../Operators/RankOneMainConjecture/ExplicitUnit/TwistRetraction.lean) |
 | Analysis | 2 | [Companions/ContinuationOrder](ContinuationOrder.lean) → [Taylor/OrderBound](../Analysis/Taylor/OrderBound.lean) |
 | Compressions | 1 | [ParallelLocusPoints/InnerPoint](ParallelLocusPoints/InnerPoint.lean) → [ThinPolynomials/HeckeRingRegularity](../Compressions/ThinPolynomials/HeckeRingRegularity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

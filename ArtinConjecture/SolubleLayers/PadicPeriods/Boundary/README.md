@@ -16,17 +16,47 @@ One exit from this directory is [IsometryExtension](IsometryExtension.lean), imp
 
 [Boundary/IsometryExtension](IsometryExtension.lean) → [ParallelLoci/CompleteExtension](../../../AllFields/EveryField/ParallelLoci/CompleteExtension.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IsometryExtension.lean](IsometryExtension.lean#L74) at line 74
+## Statement of `sz_le`
 
-~~~lean
-theorem exists_closure (K : Type) [NormedField K] [IsUltrametricDist K] [CharZero K] (n : ∃ x : K, x ≠ 0 ∧ ‖x‖ ≠ 1) :
-~~~
+In this directory, [Boundary.Banach](Banach.lean#L94) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Existence.lean](Existence.lean#L170) at line 170
+- $\lbrace x : \mathbf{N1} \thinspace B \thinspace m \rbrace$
 
-~~~lean
-theorem nonempty_boundary (z : Roots p) :
-~~~
+Here $\mathbf{N1}$ denotes `BoundaryBanachRing`.
+
+The conclusion is
+
+$$
+\mathsf{sz} \thinspace x \le M \leftrightarrow \mathsf{Bd} \thinspace m \thinspace M \thinspace ( \mathsf{inc} \thinspace x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sz_le
+    {x : BoundaryBanachRing B m} :
+    sz x ≤ M ↔ Bd m M (inc x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConvergentRing"]
+    m1["Banach"]
+    m2["BanachRing"]
+    m3["WittLinearity"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Boundary.ConvergentRing](ConvergentRing.lean) · [Boundary.Banach](Banach.lean) · [StationaryPhase.BanachRing](../StationaryPhase/BanachRing.lean) · [Boundary.WittLinearity](WittLinearity.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFields | 1 | [Boundary/IsometryExtension](IsometryExtension.lean) → [ParallelLoci/CompleteExtension](../../../AllFields/EveryField/ParallelLoci/CompleteExtension.lean) |
 | AutomorphicForms | 1 | [Boundary/TwistMap](TwistMap.lean) → [TwistFamilies/TwoSidedSeries](../../AutomorphicForms/TwistFamilies/TwoSidedSeries.lean) |
 | BoundarySum.lean | 1 | [Boundary/TwistMap](TwistMap.lean) → [PadicPeriods/BoundarySum](../BoundarySum.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

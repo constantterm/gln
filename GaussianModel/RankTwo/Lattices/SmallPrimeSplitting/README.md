@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [RankTwo/Lattices
 
 [SmallPrimeSplitting/Main](Main.lean) → [Lattices/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L20) at line 20
+## Statement of `partialFractionNumerator_congr`
 
-~~~lean
-theorem exists_smallNumber : ∃ C > 0, ∀ᶠ P in atTop, ∃ (n : ℕ) (κ : Type) (_ : Fintype κ) (f : κ → FldInt[X]), SmallNumber C P n f := by
-~~~
+In this directory, [SmallPrimeSplitting.PerturbedFractions](PerturbedFractions.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PolynomialFamily.lean](PolynomialFamily.lean#L45) at line 45
+- $\lbrace l \thinspace l^{\prime} \thinspace c \thinspace c^{\prime} : \iota \to R \rbrace$
 
-~~~lean
-theorem exists_uniform {p n m : ℕ} [Fact p.Prime] (l : n ≤ p) (k : p.Coprime m) (S : ℕ) {F : ℕ → ℤ_[p][X]} {h : ℤ_[p][X]} {a} (u : IsUnit a)
-~~~
+- $( a : \forall i \in s , l \thinspace i = l^{\prime} \thinspace i )$
+
+- $( b : \forall i \in s , c \thinspace i = c^{\prime} \thinspace i )$
+
+The conclusion is
+
+$$
+\mathsf{pf} \thinspace s \thinspace l \thinspace c = \mathsf{pf} \thinspace s \thinspace l^{\prime} \thinspace c^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem partialFractionNumerator_congr
+    {l l' c c' : ι → R}
+    (a : ∀ i ∈ s, l i = l' i)
+    (b : ∀ i ∈ s, c i = c' i) :
+    pf s l c = pf s l' c'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PerturbedFractions"]
+    m1["SmallHeightFractions"]
+    m2["PolynomialFamily"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[SmallPrimeSplitting.PerturbedFractions](PerturbedFractions.lean) · [SmallPrimeSplitting.SmallHeightFractions](SmallHeightFractions.lean) · [SmallPrimeSplitting.PolynomialFamily](PolynomialFamily.lean)
 
 ## Files here
 
@@ -55,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 1 | [SmallPrimeSplitting/Main](Main.lean) → [Lattices/Main](../Main.lean) |
 | Points | 1 | [SmallPrimeSplitting/Main](Main.lean) → [SmallNumbers/Size](../../Points/RandomPoints/SmallNumbers/Size.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

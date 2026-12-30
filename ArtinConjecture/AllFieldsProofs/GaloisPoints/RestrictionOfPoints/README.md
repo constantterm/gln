@@ -16,17 +16,45 @@ One exit from this directory is [ModuloPolynomial](ModuloPolynomial.lean), impor
 
 [RestrictionOfPoints/ModuloPolynomial](ModuloPolynomial.lean) → [GaloisPoints/Restriction](../../../AllFields/GaloisPoints/Restriction.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ModuloPolynomial.lean](ModuloPolynomial.lean#L67) at line 67
+## Statement of `wild_prime`
 
-~~~lean
-theorem cancel_X (h0 : IsUnit (c.coeff 0)) (h : c ∣ X * a) : c ∣ a := by
-~~~
+In this directory, [RestrictionOfPoints.Flag](Flag.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EigenvalueInertia.lean](EigenvalueInertia.lean#L34) at line 34
+- $( w : \mathsf{Place} \thinspace p )$
 
-~~~lean
-theorem eig_inertia [IsNoetherianRing R] (hmul : ∀ g ∈ Dec v, ∀ h ∈ Dec v, c ∣ u (g * h) - u g * u h)
-~~~
+The conclusion is
+
+$$
+\mathsf{Wild} \thinspace ( F . \mathsf{prime} \thinspace w ) \leftrightarrow w \in \mathsf{pPlaces} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wild_prime
+    (w : Place p) :
+    Wild (F.prime w) ↔ w ∈ pPlaces p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GroupIdentities"]
+    m1["Flag"]
+    m2["Representability"]
+    m3["Restriction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[GaloisPoints.GroupIdentities](../../../AllFields/GaloisPoints/GroupIdentities.lean) · [RestrictionOfPoints.Flag](Flag.lean) · [GaloisPoints.Representability](../../../AllFields/GaloisPoints/Representability.lean) · [GaloisPoints.Restriction](../../../AllFields/GaloisPoints/Restriction.lean)
 
 ## Files here
 
@@ -58,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 8 | [RestrictionOfPoints/Basic](Basic.lean) → [GaloisPoints/Restriction](../../../AllFields/GaloisPoints/Restriction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

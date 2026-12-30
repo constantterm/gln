@@ -16,17 +16,49 @@ One exit from this directory is [TorsionPointValues](TorsionPointValues.lean), i
 
 [FlatConnection/TorsionPointValues](TorsionPointValues.lean) → [FoxKernel/TorsionEvaluation](../Cofinality/FoxKernel/TorsionEvaluation.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TorsionPointValues.lean](TorsionPointValues.lean#L86) at line 86
+## Statement of `evZ_log`
 
-~~~lean
-theorem exists_isOpen_evZ_inertiaAction_eq_smul (hS : TorsionTranslationRingHom p) {R : ℕ} {H0 : Subgroup (padicInertiaSubgroup p)}
-~~~
+In this directory, [FlatConnection.TorsionPointValues](TorsionPointValues.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L21) at line 21
+- $( i : \mathsf{Fin} \thinspace h )$
 
-~~~lean
-theorem transportFlatnessReduction_holds : TransportFlatnessReduction p := by
-~~~
+The conclusion is
+
+$$
+\mathsf{evZ} \thinspace p \thinspace \zeta \thinspace ( \mathsf{logOneAddX}_{2} \thinspace p \thinspace i ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem evZ_log
+    (i : Fin h) :
+    evZ p ζ (logOneAddX₂ p i) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PolydiscAction"]
+    m1["TorsionPointValues"]
+    m2["Intertwining"]
+    m3["MaximalIndependentFamily"]
+    m4["TorsionEvaluation"]
+    m5["Eigensection<br/>AtTorsionPoint"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[FlatConnection.PolydiscAction](PolydiscAction.lean) · [FlatConnection.TorsionPointValues](TorsionPointValues.lean) · [Jets.Intertwining](../../SingleWeightOne/Jets/Intertwining.lean) · [FlatConnection.MaximalIndependentFamily](MaximalIndependentFamily.lean) · [FoxKernel.TorsionEvaluation](../Cofinality/FoxKernel/TorsionEvaluation.lean) · [AbelRelation.EigensectionAtTorsionPoint](../../CompleteCurvesLocalTheorem/ClosedSurfaceGroups/AbelRelation/EigensectionAtTorsionPoint.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedSurfaceGroups | 2 | [FlatConnection/WeightZeroVectors](WeightZeroVectors.lean) → [ConstantTrace/LogarithmicDerivative](../../ClosedSurfaceGroups/ConstantTrace/LogarithmicDerivative.lean) |
 | Cofinality | 2 | [FlatConnection/TorsionPointValues](TorsionPointValues.lean) → [FoxKernel/TorsionEvaluation](../Cofinality/FoxKernel/TorsionEvaluation.lean) |
 | HeisenbergCoverOperators | 1 | [FlatConnection/TorsionPointValues](TorsionPointValues.lean) → [HeisenbergCoverOperators/TranslationLogarithms](../HeisenbergCoverOperators/TranslationLogarithms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

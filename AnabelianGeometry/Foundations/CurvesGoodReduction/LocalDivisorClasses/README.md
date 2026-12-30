@@ -16,17 +16,53 @@ One exit from this directory is [ResidueNorm](ResidueNorm.lean), imported by [Cu
 
 [LocalDivisorClasses/ResidueNorm](ResidueNorm.lean) → [FunctionFields/UniformizerExistence](../FunctionFields/UniformizerExistence.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ResidueNorm.lean](ResidueNorm.lean#L22) at line 22
+## Statement of `Sec4RDefs_mulR_le`
 
-~~~lean
-theorem Sec4RDefs_mulR_le (P : HPlace K F) (f : F) (hf : f ∈ P.1) :
-~~~
+In this directory, [LocalDivisorClasses.ResidueNorm](ResidueNorm.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statements.lean](Statements.lean#L13) at line 13
+- $( P : \mathsf{HPlace} \thinspace K \thinspace F )$
 
-~~~lean
-def IsFunctionValueAtPlace {K F : Type u} [Field K] [Field F] [Algebra K F] (P : HPlace K F) (f : F)
-~~~
+- $( f : F )$
+
+- $( \mathsf{hf} : f \in P . 1 )$
+
+Here $\mathbf{N1}$ denotes `Sec4RDefs_mulR`.
+
+The conclusion is
+
+$$
+( P . \mathsf{max} ) . \mathsf{comap} \thinspace P . \mathsf{ring} . \mathsf{subtype} \le ( ( P . \mathsf{max} ) . \mathsf{comap} \thinspace P . \mathsf{ring} . \mathsf{subtype} ) . \mathsf{comap} \thinspace ( \mathbf{N1} \thinspace P \thinspace f \thinspace \mathsf{hf} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Sec4RDefs_mulR_le
+    (P : HPlace K F)
+    (f : F)
+    (hf : f ∈ P.1) :
+    (P.max).comap P.ring.subtype ≤ ((P.max).comap P.ring.subtype).comap (Sec4RDefs_mulR P f hf)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DegreeZeroClasses"]
+    m1["ResidueNorm"]
+    m2["ValuesFromUniformizers"]
+    m3["UniformizerExistence"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[DivisorClasses.DegreeZeroClasses](../../FinitenessOfRationalPoints/DivisorClasses/DegreeZeroClasses.lean) · [LocalDivisorClasses.ResidueNorm](ResidueNorm.lean) · [LocalDivisorClasses.ValuesFromUniformizers](ValuesFromUniformizers.lean) · [FunctionFields.UniformizerExistence](../FunctionFields/UniformizerExistence.lean)
 
 ## Files here
 
@@ -63,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FunctionFields | 2 | [LocalDivisorClasses/ResidueNorm](ResidueNorm.lean) → [FunctionFields/UniformizerExistence](../FunctionFields/UniformizerExistence.lean) |
 | Curves | 1 | [LocalDivisorClasses/Statements](Statements.lean) → [LevelVectors/Defs](../../Curves/Curves/LevelVectors/Defs.lean) |
 | KernelOfReduction | 1 | [LocalDivisorClasses/Statements](Statements.lean) → [KernelOfReduction/LocalStatements](../KernelOfReduction/LocalStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

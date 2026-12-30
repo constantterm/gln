@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [Isogeny/LimitShe
 
 [PieceSelection/Main](Main.lean) → [LimitSheaf/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `gainAtMeanSlope_nonneg`
 
-~~~lean
-theorem hasNearlyFlatSheaves_of_ensemble {E : ∀ n, Ensemble (Sheaf.chains K (V n)) ι} {β : ℝ} (F : Forget E β) (β0 : 0 < β) (e : Bool ↪ ι)
-~~~
+In this directory, [PieceSelection.SubtorusInvariants](SubtorusInvariants.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SubtorusInvariants.lean](SubtorusInvariants.lean#L89) at line 89
+- $( z : Z . \mathsf{Nonneg} )$
 
-~~~lean
-theorem gain_le_numbers (f) (s : ι → ℤ) (d a : ℝ) :
-~~~
+Here $\mathbf{N1}$ denotes `gainAtMeanSlope`.
+
+The conclusion is
+
+$$
+0 \le \mathbf{N1} \thinspace C \thinspace i \thinspace Z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gainAtMeanSlope_nonneg
+    (z : Z.Nonneg) :
+    0 ≤ gainAtMeanSlope C i Z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConvexCone"]
+    m1["SubtorusInvariants"]
+    m2["MixtureChain"]
+    m3["Chain"]
+    m4["EnsembleInvariants"]
+    m5["SubtorusRestriction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AbstractChains.ConvexCone](../../AbstractChains/ConvexCone.lean) · [PieceSelection.SubtorusInvariants](SubtorusInvariants.lean) · [LimitSheaf.MixtureChain](../MixtureChain.lean) · [Sheaves.Chain](../../Sheaves/Chain.lean) · [PieceSelection.EnsembleInvariants](EnsembleInvariants.lean) · [LimitSheaf.SubtorusRestriction](../SubtorusRestriction.lean)
 
 ## Files here
 
@@ -61,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 1 | [PieceSelection/Main](Main.lean) → [LimitSheaf/Main](../Main.lean) |
 | SubtorusRestriction.lean | 1 | [PieceSelection/SubtorusInvariants](SubtorusInvariants.lean) → [LimitSheaf/SubtorusRestriction](../SubtorusRestriction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

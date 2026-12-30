@@ -16,17 +16,49 @@ One exit from this directory is [SharpPlaces](SharpPlaces.lean), imported by [Li
 
 [EntryTimes/SharpPlaces](SharpPlaces.lean) → [ToricClasses/TubeGreenFunction](../Limit/ToricClasses/TubeGreenFunction.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [SharpPlaces.lean](SharpPlaces.lean#L42) at line 42
+## Statement of `le_cap`
 
-~~~lean
-theorem entry_le_of_sharp (s : c.z = 0) (hw : 0 < w) (h : ∀ t < τ, t ∈ c.times N.mod → ∀ y ∈ c.atoms N t, Within w y 0 → y = 0)
-~~~
+In this directory, [EntryTimes.Atoms](Atoms.lean#L84) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HodgeClass.lean](HodgeClass.lean#L73) at line 73
+- $( \mathsf{hw} : 0 \lt w )$
 
-~~~lean
-theorem exists_exactHodge (support : ∀ {u}, β u ≠ 0 → ‖u‖ ≤ 1) (transform : ∀ ξ, ψ ξ = (𝓕 (fun u => (β u : ℂ)) ξ).re) (nonneg : ∀ u, 0 ≤ ψ u)
-~~~
+The conclusion is
+
+$$
+t \le \mathsf{cap} \thinspace c \thinspace w \thinspace \tau \leftrightarrow t \le \tau \land \mathsf{spread} \thinspace c \thinspace t \le w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_cap
+    (hw : 0 < w) :
+    t ≤ cap c w τ ↔ t ≤ τ ∧ spread c t ≤ w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussianLaws"]
+    m1["Atoms"]
+    m2["LatticePackingSums"]
+    m3["Defs"]
+    m4["AdelicBumps"]
+    m5["StoppingTime"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Analysis.GaussianLaws](Analysis/GaussianLaws.lean) · [EntryTimes.Atoms](Atoms.lean) · [Analysis.LatticePackingSums](Analysis/LatticePackingSums.lean) · [EntryTimes.Defs](Defs.lean) · [EntryTimes.AdelicBumps](AdelicBumps.lean) · [EntryTimes.StoppingTime](StoppingTime.lean)
 
 ## Subdirectories
 
@@ -76,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HodgeSign | 5 | [EntryTimes/HodgeClass](HodgeClass.lean) → [HodgeSign/ExactClass](../HodgeSign/ExactClass.lean) |
 | TensorProducts | 4 | [Analysis/LatticePackingSums](Analysis/LatticePackingSums.lean) → [Hodge/GaussianHalves](../../TensorProducts/Hodge/GaussianHalves.lean) |
 | Chain | 3 | [EntryTimes/Main](Main.lean) → [Valuation/SmoothedChainUnits](../Chain/Valuation/SmoothedChainUnits.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Lemmas/Part01](Lemmas/Part01.lean), imported by
 
 [Lemmas/Part01](Lemmas/Part01.lean) → [Main/Part02](../Main/Part02.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Lemmas/Part01.lean](Lemmas/Part01.lean#L9) at line 9
+## Statement of `lo_tot`
 
-~~~lean
-theorem d1_of (d0 : CurvesPositiveChar.D0) (km : Z.TowerLayersStatement) : D1 := by
-~~~
+In this subtree, [Lemmas.Part06](Lemmas/Part06.lean#L96) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L18) at line 18
+- $( a \thinspace b : W . A )$
 
-~~~lean
-theorem th_all : TameGeneratorStatement := Z.th_of Z.df_holds Z.towerLayersStatement_holds
-~~~
+The conclusion is
+
+$$
+\exists c : W . A , v \thinspace ( a \cdot c - b ) \lt 1 \lor v \thinspace ( b \cdot c - a ) \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lo_tot
+    (a b : W.A) :
+    ∃ c : W.A, v (a * c - b) < 1 ∨ v (b * c - a) < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Section02.Part15"]
+    m1["Part06"]
+    m2["Section11.Part15"]
+    m3["Part24"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Section02.Part15](../../../Curves/LemmasTwenty/Section02/Part15.lean) · [Lemmas.Part06](Lemmas/Part06.lean) · [Section11.Part15](../../../Curves/LemmasTwenty/Section11/Part15.lean) · [Section12.Part24](../../../Curves/LemmasTwenty/Section12/Part24.lean) · [Part04.Main](Main.lean)
 
 ## Subdirectories
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main | 2 | [Lemmas/Part01](Lemmas/Part01.lean) → [Main/Part02](../Main/Part02.lean) |
 | Part08 | 1 | [Lemmas/Part12](Lemmas/Part12.lean) → [ThirdLemmas/Part10](../Part08/ThirdLemmas/Part10.lean) |
 | Part13 | 1 | [Lemmas/Part14](Lemmas/Part14.lean) → [Part13/Basic](../Part13/Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

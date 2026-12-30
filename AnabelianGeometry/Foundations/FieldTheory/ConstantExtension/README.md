@@ -16,17 +16,58 @@ One exit from this directory is [Models](Models.lean), imported by [Curves/Const
 
 [ConstantExtension/Models](Models.lean) → [ConstantExtension/PlaceExtension](../../Curves/ConstantExtension/PlaceExtension.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Models.lean](Models.lean#L45) at line 45
+## Statement of `le_constantExtension`
 
-~~~lean
-theorem exists_symm_algebraMap_eq_of_mem_gg {σ : F ≃ₐ[F1] F} (hσ : σ ∈ GG KK F1 F) (c : KK) :
-~~~
+In this directory, [ConstantExtension.Defs](Defs.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CountableModel.lean](CountableModel.lean#L12) at line 12
+- $\lbrace K^{\prime} : \mathsf{Type} \rbrace$
 
-~~~lean
-def C0 : Prop :=
-~~~
+- $[ \mathsf{Field} \thinspace K^{\prime} ]$
+
+- $( \mathsf{K2} : \mathbf{N1} \thinspace K^{\prime} \thinspace ( \mathsf{Cl} \thinspace K^{\prime} ) )$
+
+- $( p \thinspace n : \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`, $\mathbf{N2}$ denotes `constantExtensionInClosure`.
+
+The conclusion is
+
+$$
+\mathsf{K2} \le \mathbf{N2} \thinspace \mathsf{K2} \thinspace p \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_constantExtension
+    {K' : Type}
+    [Field K']
+    (K2 : IntermediateField K' (Cl K'))
+    (p n : ℕ) :
+    K2 ≤ constantExtensionInClosure K2 p n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Defs"]
+    m2["FrobeniusFixedFinite"]
+    m3["RootsOfUnityValuation"]
+    m4["SeparatingRoot"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ConstantBaseChange.Statement](../ConstantBaseChange/Statement.lean) · [ConstantExtension.Defs](Defs.lean) · [ConstantExtension.FrobeniusFixedFinite](FrobeniusFixedFinite.lean) · [ConstantBaseChange.RootsOfUnityValuation](../ConstantBaseChange/RootsOfUnityValuation.lean) · [FunctionFieldBasics.SeparatingRoot](../FunctionFieldBasics/SeparatingRoot.lean)
 
 ## Files here
 
@@ -64,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisClosureCompositum | 2 | [ConstantExtension/Defs](Defs.lean) → [GaloisClosureCompositum/DegreeZero](../GaloisClosureCompositum/DegreeZero.lean) |
 | CompositumFunctionField | 1 | [ConstantExtension/Constants](Constants.lean) → [CompositumFunctionField/Constants](../CompositumFunctionField/Constants.lean) |
 | ConstantBaseChange | 1 | [ConstantExtension/Defs](Defs.lean) → [ConstantBaseChange/RootsOfUnityValuation](../ConstantBaseChange/RootsOfUnityValuation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

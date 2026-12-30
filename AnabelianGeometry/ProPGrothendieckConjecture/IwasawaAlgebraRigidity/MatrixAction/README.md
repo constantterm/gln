@@ -16,17 +16,57 @@ One exit from this directory is [Conjugation](Conjugation.lean), imported by [Iw
 
 [MatrixAction/Conjugation](Conjugation.lean) → [TwistedRanks/RankFromCount](../TwistedRanks/RankFromCount.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Conjugation.lean](Conjugation.lean#L27) at line 27
+## Statement of `nz_res`
 
-~~~lean
-theorem nz_ev (hp : p ≠ 2) {n j} {M : Matrix (Fin n) (Fin n) ℚ_[p]} (a : M ^ p ^ (j + 1) = 1) (b : ∑ i ∈ Finset.range p, (M ^ p ^ j) ^ i = 0) (u k) (e : ℚ_[p]) (k0 : 0 < k) (kq : k < p ^ (j + 1)) (h : (…
-~~~
+In this directory, [MatrixAction.Level](Level.lean#L72) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Level.lean](Level.lean#L82) at line 82
+- $\lbrace D : \mathsf{Subgroup} \thinspace G \rbrace$
 
-~~~lean
-theorem constantCoeff_linear_substitution {n} (γ : Matrix (Fin n) (Fin n) ℚ_[p]) (f : MvPowerSeriesOverPadicSeries p n) : MvPowerSeries.constantCoeff (ls γ f) = MvPowerSeries.constantCoeff f := by
-~~~
+- $\lbrace j \thinspace \theta \rbrace$
+
+- $( h : \theta \in \mathsf{nzL} \thinspace \kappa \thinspace j )$
+
+Here $\mathbf{N1}$ denotes `restrictPadicHom`.
+
+The conclusion is
+
+$$
+\theta . \mathsf{comp} \thinspace D . \mathsf{subtype} \in \mathsf{nzL} \thinspace ( \mathbf{N1} \thinspace \kappa \thinspace D ) \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nz_res
+    {D : Subgroup G}
+    {j θ}
+    (h : θ ∈ nzL κ j) :
+    θ.comp D.subtype ∈ nzL (restrictPadicHom κ D) j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeightExistence"]
+    m1["Level"]
+    m2["GroupAlgebra<br/>SeriesStatements"]
+    m3["CharacterExistence"]
+    m4["Conjugation"]
+    m5["GroupElementsOneVariable"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CharactersAndWeights.WeightExistence](../../NumberFieldCase/CharactersAndWeights/WeightExistence.lean) · [MatrixAction.Level](Level.lean) · [IwasawaAlgebraRigidity.GroupAlgebraSeriesStatements](../GroupAlgebraSeriesStatements.lean) · [CharactersAndWeights.CharacterExistence](../../NumberFieldCase/CharactersAndWeights/CharacterExistence.lean) · [MatrixAction.Conjugation](Conjugation.lean) · [TwistedRanks.GroupElementsOneVariable](../TwistedRanks/GroupElementsOneVariable.lean)
 
 ## Files here
 
@@ -53,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TwistedRanks | 2 | [MatrixAction/Conjugation](Conjugation.lean) → [TwistedRanks/RankFromCount](../TwistedRanks/RankFromCount.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

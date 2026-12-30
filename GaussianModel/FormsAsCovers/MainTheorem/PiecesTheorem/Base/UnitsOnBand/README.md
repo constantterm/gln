@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [MainTheorem/Piec
 
 [UnitsOnBand/Main](Main.lean) → [PiecesTheorem/BandCoverGroups](../../BandCoverGroups.lean) → … 7 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L105) at line 105
+## Statement of `exists_near`
 
-~~~lean
-theorem Doubled.exists_terms {Ω : Lin} [Tensor Ω] [Complete Ω] [Products Ω] {c : GaussianFoundations.Curve L₁ Z} (D : Doubled Ω c) [Exact D.k] {G : Type} [Group G] [TopologicalSpace G]
-~~~
+In this directory, [UnitsOnBand.VanishingOrder](VanishingOrder.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntersectionValue.lean](IntersectionValue.lean#L101) at line 101
+- $( p : 0 \lt \varepsilon )$
 
-~~~lean
-theorem bddAbove : BddAbove g.scales := by
-~~~
+The conclusion is
+
+$$
+\exists \psi , \mathsf{Nice} \thinspace \psi \land \mathsf{Within} \thinspace \varphi \thinspace \psi \land \forall \sigma , \psi \thinspace \sigma \le \varphi \thinspace \sigma + \varepsilon
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_near
+    (p : 0 < ε) :
+    ∃ ψ, Nice ψ ∧ Within φ ψ ∧ ∀ σ, ψ σ ≤ φ σ + ε
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CountableFactors"]
+    m1["VanishingOrder"]
+    m2["RelativeRank"]
+    m3["RatioDivisor"]
+    m4["GenericCommutation"]
+    m5["DiagonalTranslates"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[UnitsOnBand.CountableFactors](CountableFactors.lean) · [UnitsOnBand.VanishingOrder](VanishingOrder.lean) · [UnitsOnBand.RelativeRank](RelativeRank.lean) · [UnitsOnBand.RatioDivisor](RatioDivisor.lean) · [UnitsOnBand.GenericCommutation](GenericCommutation.lean) · [UnitsOnBand.DiagonalTranslates](DiagonalTranslates.lean)
 
 ## Files here
 
@@ -70,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Comparison | 4 | [UnitsOnBand/BoxQuotient](BoxQuotient.lean) → [Boxes/Defs](../../Comparison/Boxes/Defs.lean) |
 | BandCoverGroups.lean | 1 | [UnitsOnBand/Main](Main.lean) → [PiecesTheorem/BandCoverGroups](../../BandCoverGroups.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

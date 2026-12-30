@@ -16,17 +16,45 @@ One exit from this directory is [DeRhamCohomology](DeRhamCohomology.lean), impor
 
 [FiniteDimensionality/DeRhamCohomology](DeRhamCohomology.lean) → [Assembly/Automorphic](../../../SolubleLayers/LinearMethod/Assembly/Automorphic.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DeRhamCohomology.lean](DeRhamCohomology.lean#L11) at line 11
+## Statement of `inv_mul_self`
 
-~~~lean
-theorem ArtinGalois.CyclePoincareDualitySplit.finDimQ_holds : ArtinGalois.CyclePoincareDualitySplit.FinDimQ :=
-~~~
+In this directory, [FiniteDimensionality.FiniteTypeOnLists](FiniteTypeOnLists.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LowDegreeCohomology.lean](LowDegreeCohomology.lean#L8) at line 8
+- $( g : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace K )$
 
-~~~lean
-theorem ArtinGalois.PoincareDualCycles.finDimH_holds : ArtinGalois.PoincareDualCycles.FinDimH :=
-~~~
+The conclusion is
+
+$$
+X . \rho \thinspace \mathsf{false} \thinspace g^{-1} \cdot X . \rho \thinspace \mathsf{false} \thinspace g = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inv_mul_self
+    (g : GL (Fin N) K) :
+    X.ρ false g⁻¹ * X.ρ false g = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnyRepresentation"]
+    m1["FiniteDimensionality.<br/>FiniteTypeOnLists"]
+    m2["DeRhamDuality.<br/>FiniteTypeOnLists"]
+    m3["DeRhamCohomology"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[FiniteDimensionality.AnyRepresentation](AnyRepresentation.lean) · [FiniteDimensionality.FiniteTypeOnLists](FiniteTypeOnLists.lean) · [DeRhamDuality.FiniteTypeOnLists](../../Statements/DeRhamDuality/FiniteTypeOnLists.lean) · [FiniteDimensionality.DeRhamCohomology](DeRhamCohomology.lean)
 
 ## Files here
 
@@ -61,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SolubleLayers | 2 | [FiniteDimensionality/DeRhamCohomology](DeRhamCohomology.lean) → [Assembly/Automorphic](../../../SolubleLayers/LinearMethod/Assembly/Automorphic.lean) |
 | DeRhamTheorem | 1 | [FiniteDimensionality/LinearityOfClosedForms](LinearityOfClosedForms.lean) → [DeRhamTheorem/InvariantSystemsOfForms](../DeRhamTheorem/InvariantSystemsOfForms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

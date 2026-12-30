@@ -16,17 +16,47 @@ One exit from this directory is [Iteration](Iteration.lean), imported by [PCurva
 
 [CauchyRiemannEquation/Iteration](Iteration.lean) → [VectorBundles/HolomorphicApproximation](../HolomorphicApproximation.lean) → … 9 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Iteration.lean](Iteration.lean#L50) at line 50
+## Statement of `den_ne`
 
-~~~lean
-theorem solve (he : 0 < e) (hK : IsCompact K) (hP : Disjoint K P) : ∃ C : ℕ, ∀ (B : Local P e) (k : ℕ) (w : Chart P → ℂ → B.V) (δ : ℝ),
-~~~
+In this directory, [CauchyRiemannEquation.WeightedCauchyTransform](WeightedCauchyTransform.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalSolution.lean](LocalSolution.lean#L56) at line 56
+- $( t : \mathbb{C} )$
 
-~~~lean
-theorem Patch.solve (p : Patch P e) (hK : IsCompact K) (hP : Disjoint K P) (sub : tsupport (dbar p.χ) ⊆ K) {ε : ℝ} (hε : 0 < ε) :
-~~~
+The conclusion is
+
+$$
+t \cdot \mathsf{conj} \thinspace t + 1 \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem den_ne
+    (t : ℂ) :
+    t * conj t + 1 ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CauchyTransform"]
+    m1["WeightedCauchyTransform"]
+    m2["LocalSolution"]
+    m3["Iteration"]
+    m4["CousinProblem"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[VectorBundles.CauchyTransform](../CauchyTransform.lean) · [CauchyRiemannEquation.WeightedCauchyTransform](WeightedCauchyTransform.lean) · [CauchyRiemannEquation.LocalSolution](LocalSolution.lean) · [CauchyRiemannEquation.Iteration](Iteration.lean) · [Periods.CousinProblem](../../Monodromy/Periods/CousinProblem.lean)
 
 ## Files here
 
@@ -55,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | HolomorphicApproximation.lean | 1 | [CauchyRiemannEquation/Iteration](Iteration.lean) → [VectorBundles/HolomorphicApproximation](../HolomorphicApproximation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Part03](Part03.lean), imported by [ProPGrothend
 
 [Reduction/Part03](Part03.lean) → [VirtuallySolubleAction/Main](../../Main.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part03.lean](Part03.lean#L7) at line 7
+## Statement of `DO_of_TV`
 
-~~~lean
-theorem complete_curve_orbits_holds : NoCommonConstituentGeneralPairs := DO_of_TV trivialStepCharacterConstant_holds
-~~~
+In this directory, [Reduction.Part02](Part02.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L6) at line 6
+- $( \mathsf{tv} : \mathbf{N1} )$
 
-~~~lean
-theorem noCommonConstituentGeneralPairs_of_properties (tv : TrivialStepCharacterConstant) (_ : BoundedFunctionRingProperties ∧ SpansStabiliseUniformly ∧ CommonConstituentsAreRare ∧ RisingFamiliesPersist…
-~~~
+Here $\mathbf{N1}$ denotes `TrivialStepCharacterConstant`, $\mathbf{N2}$ denotes `NoCommonConstituentGeneralPairs`.
+
+The conclusion is
+
+$$
+\mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem DO_of_TV
+    (tv : TrivialStepCharacterConstant) :
+    NoCommonConstituentGeneralPairs
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cocycles.Part02"]
+    m1["Reduction.Part02"]
+    m2["GradedSimple"]
+    m3["TrivialStepCharacter"]
+    m4["Part01"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Cocycles.Part02](../../BoundedFunctions/Cocycles/Part02.lean) · [Reduction.Part02](Part02.lean) · [Statements.GradedSimple](../../Statements/GradedSimple.lean) · [SplittingUniqueness.TrivialStepCharacter](../../BoundedFunctions/SplittingUniqueness/TrivialStepCharacter.lean) · [Reduction.Part01](Part01.lean)
 
 ## Files here
 
@@ -54,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Reduction/Part03](Part03.lean) → [VirtuallySolubleAction/Main](../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

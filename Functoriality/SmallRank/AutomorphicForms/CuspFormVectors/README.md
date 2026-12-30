@@ -16,17 +16,52 @@ One exit from this directory is [LocalHeckeOperators](LocalHeckeOperators.lean),
 
 [CuspFormVectors/LocalHeckeOperators](LocalHeckeOperators.lean) → [RestrictedTensorProducts/LocalGroups](../../../../Results/AllFields/RestrictedTensorProducts/LocalGroups.lean) → [RestrictedTensorProducts/Main](../../../../Results/AllFields/RestrictedTensorProducts/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalHeckeOperators.lean](LocalHeckeOperators.lean#L144) at line 144
+## Statement of `eQ_eq`
 
-~~~lean
-theorem linkedFormLocalComparison_holds : LinkedFormLocalComparison := HeckeCosetSatake.locD0
-~~~
+In this directory, [CuspFormVectors.LatticeQuotientMeasure](LatticeQuotientMeasure.lean#L212) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteVectors.lean](FiniteVectors.lean#L173) at line 173
+- $\lbrace x \thinspace y : \mathsf{Blk} \thinspace n \thinspace i \to \mathsf{Ad} \thinspace K \rbrace$
 
-~~~lean
-theorem rks : Rks := by
-~~~
+- $( h : \mathsf{eQ} \thinspace x = \mathsf{eQ} \thinspace y )$
+
+The conclusion is
+
+$$
+\exists p \in \mathsf{PS} \thinspace K \thinspace n \thinspace i , x = p + y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eQ_eq
+    {x y : Blk n i → Ad K}
+    (h : eQ x = eQ y) :
+    ∃ p ∈ PS K n i, x = p + y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalHeckeOperators"]
+    m1["LatticeQuotientMeasure"]
+    m2["HeckeSums"]
+    m3["FunctionForm"]
+    m4["DefinitionComparison"]
+    m5["Principal<br/>CongruenceSubgroups"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CuspFormVectors.LocalHeckeOperators](LocalHeckeOperators.lean) · [CuspFormVectors.LatticeQuotientMeasure](LatticeQuotientMeasure.lean) · [CuspFormVectors.HeckeSums](HeckeSums.lean) · [CuspForms.FunctionForm](../../Statements/CuspForms/FunctionForm.lean) · [CuspForms.DefinitionComparison](../../Assembly/CuspForms/DefinitionComparison.lean) · [RankTwo.PrincipalCongruenceSubgroups](../../../../Results/AllFields/RankTwo/PrincipalCongruenceSubgroups.lean)
 
 ## Files here
 
@@ -68,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reciprocity | 9 | [CuspFormVectors/LocalHeckeOperators](LocalHeckeOperators.lean) → [Conjugates/FixedLinearForms](../../../../Reciprocity/LocalLanglands/Conjugates/FixedLinearForms.lean) |
 | EllipticCurves | 8 | [CuspFormVectors/CompactAveraging](CompactAveraging.lean) → [Conductor/SatakeTransport](../../EllipticCurves/Conductor/SatakeTransport.lean) |
 | Assembly | 7 | [CuspFormVectors/FiniteAndInfinitePlaces](FiniteAndInfinitePlaces.lean) → [CuspForms/DefinitionComparison](../../Assembly/CuspForms/DefinitionComparison.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Coordinates](Coordinates.lean), imported by [Gr
 
 [Generic/Coordinates](Coordinates.lean) → [Cover/Generic](../Generic.lean) → [Independence/Varieties](../../Independence/Varieties.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Coordinates.lean](Coordinates.lean#L125) at line 125
+## Statement of `coord_add`
 
-~~~lean
-theorem isUnit_det_coord {e' : Basis (Fin n) Γ(X, U) Γ(E, U)} (he' : IsFrame e') :
-~~~
+In this directory, [Generic.Coordinates](Coordinates.lean#L101) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Fundamental.lean](Fundamental.lean#L96) at line 96
+- $( m \thinspace m^{\prime} : \Gamma ( E , U ) )$
 
-~~~lean
-theorem exists_entriesGenerate [CharZero k] [IsScalarTower k L M] [Algebra.IsAlgebraic L M]
-~~~
+- $( i : \mathsf{Fin} \thinspace n )$
+
+The conclusion is
+
+$$
+\mathsf{coord} \thinspace \mathsf{he} \thinspace ( m + m^{\prime} ) \thinspace i = \mathsf{coord} \thinspace \mathsf{he} \thinspace m \thinspace i + \mathsf{coord} \thinspace \mathsf{he} \thinspace m^{\prime} \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coord_add
+    (m m' : Γ(E, U))
+    (i : Fin n) :
+    coord he (m + m') i = coord he m i + coord he m' i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Coordinates"]
+    m2["Generic"]
+    m3["Frames"]
+    m4["Varieties"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Cover.Defs](../Defs.lean) · [Generic.Coordinates](Coordinates.lean) · [Cover.Generic](../Generic.lean) · [Cover.Frames](../Frames.lean) · [Independence.Varieties](../../Independence/Varieties.lean)
 
 ## Files here
 
@@ -53,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Generic.lean | 2 | [Generic/Coordinates](Coordinates.lean) → [Cover/Generic](../Generic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

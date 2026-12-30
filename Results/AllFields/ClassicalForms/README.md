@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Results/Main](..
 
 [ClassicalForms/Main](Main.lean) → [Results/Main](../../Main.lean) → [Results/All](../../All.lean)
 
-From [Main.lean](Main.lean#L25) at line 25
+## Statement of `capelli_mem`
 
-~~~lean
-theorem result : SelbergBoundClassicalForms ∧ EigenvalueOneQuarterClassicalForms ∧ Conductor :=
-~~~
+In this directory, [ClassicalForms.CuspidalRepresentations](CuspidalRepresentations.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CuspidalVectors.lean](CuspidalVectors.lean#L73) at line 73
+- $( u : \mathbb{C} )$
 
-~~~lean
-theorem s_vectors (b : St_basic) (s : St_spectral) : St_vectors := fun F _ _ n pos => by
-~~~
+The conclusion is
+
+$$
+\forall \varphi \in V , \mathsf{capelli} \thinspace j \thinspace u \thinspace \varphi \in V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem capelli_mem
+    (u : ℂ) :
+    ∀ φ ∈ V, capelli j u φ ∈ V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BorelJacquetCuspForms"]
+    m1["CuspidalRepresentations"]
+    m2["Steps"]
+    m3["StrongMultiplicityOne"]
+    m4["Spectrum"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ClassicalForms.BorelJacquetCuspForms](BorelJacquetCuspForms.lean) · [ClassicalForms.CuspidalRepresentations](CuspidalRepresentations.lean) · [ClassicalForms.Steps](Steps.lean) · [Parameters.StrongMultiplicityOne](../../../Functoriality/Statements/AutomorphicForms/Parameters/StrongMultiplicityOne.lean) · [ClassicalForms.Spectrum](Spectrum.lean)
 
 ## Files here
 
@@ -80,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EigenvalueQuarter | 6 | [ClassicalForms/Steps](Steps.lean) → [EigenvalueQuarter/Dihedral](../EigenvalueQuarter/Dihedral.lean) |
 | AdelicFamilies | 4 | [ClassicalForms/SelbergBounds](SelbergBounds.lean) → [AdelicFamilies/HeckeDictionary](../AdelicFamilies/HeckeDictionary.lean) |
 | Main.lean | 1 | [ClassicalForms/Main](Main.lean) → [Results/Main](../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

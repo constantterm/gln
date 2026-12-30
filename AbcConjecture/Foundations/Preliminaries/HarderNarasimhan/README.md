@@ -16,17 +16,53 @@ One exit from this directory is [LinearFormLeftInverse](LinearFormLeftInverse.le
 
 [HarderNarasimhan/LinearFormLeftInverse](LinearFormLeftInverse.lean) → [Places/Volume](../../Places/Volume.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LinearFormLeftInverse.lean](LinearFormLeftInverse.lean#L54) at line 54
+## Statement of `lt_idx_iff`
 
-~~~lean
-theorem exists_mul_mulLin_eq_one {α β : A} (h : IsCoprime α β) (e : ℕ) :
-~~~
+In this directory, [HarderNarasimhan.FrobeniusPullback](FrobeniusPullback.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OperatorMatrices.lean](OperatorMatrices.lean#L180) at line 180
+- $\lbrace r : \mathbb{N} \rbrace$
 
-~~~lean
-theorem map_mulBy {a : Fam M} (h : a.Mul) {u : K[X]} {e e' : ℕ} (he : e + u.natDegree ≤ e') :
-~~~
+- $( \mathsf{hr} : r \lt q )$
+
+- $( e \thinspace j : \mathbb{N} )$
+
+The conclusion is
+
+$$
+j \lt ( e + q - 1 - r ) / q \leftrightarrow q \cdot j + r \lt e
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lt_idx_iff
+    {r : ℕ}
+    (hr : r < q)
+    (e j : ℕ) :
+    j < (e + q - 1 - r) / q ↔ q * j + r < e
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OperatorMatrices"]
+    m1["HarderNarasimhan.<br/>FrobeniusPullback"]
+    m2["FrobeniusContact.<br/>FrobeniusPullback"]
+    m3["ContactBound"]
+    m4["HasseDerivatives"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[HarderNarasimhan.OperatorMatrices](OperatorMatrices.lean) · [HarderNarasimhan.FrobeniusPullback](FrobeniusPullback.lean) · [FrobeniusContact.FrobeniusPullback](../../HarderNarasimhan/FrobeniusContact/FrobeniusPullback.lean) · [HarderNarasimhan.ContactBound](../../HarderNarasimhan/ContactBound.lean) · [FrobeniusContact.HasseDerivatives](../../HarderNarasimhan/FrobeniusContact/HasseDerivatives.lean)
 
 ## Files here
 
@@ -58,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NumberFields | 2 | [HarderNarasimhan/LinearFormLeftInverse](LinearFormLeftInverse.lean) → [Fibre/MoveToZero](../../../NumberFields/AllDegrees/Additive/Fibre/MoveToZero.lean) |
 | AbelianVarieties | 1 | [HarderNarasimhan/OperatorMatrices](OperatorMatrices.lean) → [Gap/CurvesWithNodes](../../../../AbelianVarieties/PadicPeriodBound/JetGap/Gap/CurvesWithNodes.lean) |
 | Places | 1 | [HarderNarasimhan/LinearFormLeftInverse](LinearFormLeftInverse.lean) → [Places/Volume](../../Places/Volume.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

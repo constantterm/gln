@@ -16,17 +16,49 @@ One exit from this directory is [Twist](Twist.lean), imported by [PadicHodgeTheo
 
 [WeilDeligne/Twist](Twist.lean) → [TateSen/BoundedBasis](../../PadicHodgeTheory/TateSen/BoundedBasis.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Twist.lean](Twist.lean#L301) at line 301
+## Statement of `chr_bdd`
 
-~~~lean
-theorem wdTw (p : ℕ) [Fact p.Prime] : SemistableCompatibility.T.WdTw p := fun n H ρ τ c r N e h =>
-~~~
+In this directory, [WeilDeligne.AlignedDiagonalPoints](AlignedDiagonalPoints.lean#L151) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AlignedDiagonalPoints.lean](AlignedDiagonalPoints.lean#L278) at line 278
+- $( h : \mathsf{Chr} \thinspace H \thinspace \chi \thinspace a )$
 
-~~~lean
-theorem ex_frob : ∃ Fr : Γ p, ∀ z, IsFrobeniusPeriodic z → σF Fr z = z ^ p := by
-~~~
+The conclusion is
+
+$$
+\exists c : \mathbb{Z} , \forall \gamma \thinspace l , 0 \le a \thinspace \gamma \thinspace l + c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem chr_bdd
+    (h : Chr H χ a) :
+    ∃ c : ℤ, ∀ γ l, 0 ≤ a γ l + c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main02"]
+    m1["AlignedDiagonalPoints"]
+    m2["Statement"]
+    m3["FrobeniusDegreeKernel"]
+    m4["SymmetricPowerMatrix"]
+    m5["UnitMoves"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PotentialDiagonalisability.Main02](../../../../Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/Main02.lean) · [WeilDeligne.AlignedDiagonalPoints](AlignedDiagonalPoints.lean) · [Polytope.Statement](../../PadicHodgeTheory/Polytope/Statement.lean) · [FontaineLaffailleRankTwo.FrobeniusDegreeKernel](../../../../Functoriality/SmallRank/PadicHodgeTheory/FontaineLaffailleRankTwo/FrobeniusDegreeKernel.lean) · [WeilDeligne.SymmetricPowerMatrix](SymmetricPowerMatrix.lean) · [Polytope.UnitMoves](../../PadicHodgeTheory/Polytope/UnitMoves.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TensorInduction | 6 | [WeilDeligne/SymmetricPowerMatrix](SymmetricPowerMatrix.lean) → [TensorInduction/ChangeOfEmbedding](../TensorInduction/ChangeOfEmbedding.lean) |
 | EllipticCurves | 5 | [WeilDeligne/Twist](Twist.lean) → [MonodromyOverP/Statements](../../EllipticCurves/MonodromyOverP/Statements.lean) |
 | SteinbergBlocks | 4 | [WeilDeligne/CyclotomicTwist](CyclotomicTwist.lean) → [SteinbergBlocks/SteinbergPlace](../SteinbergBlocks/SteinbergPlace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

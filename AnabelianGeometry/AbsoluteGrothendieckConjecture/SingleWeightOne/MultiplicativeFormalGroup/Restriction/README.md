@@ -16,17 +16,49 @@ One exit from this directory is [Basic](Basic.lean), imported by [AbsoluteGrothe
 
 [Restriction/Basic](Basic.lean) → [LeafFromCurves/Reductions](../../../LeafFromCurves/Reductions.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L129) at line 129
+## Statement of `constantCoeff_logOnePlusVar`
 
-~~~lean
-theorem ainfExpMapScaled_succ (n : ℕ) (x : S.Ainf) :
-~~~
+In this directory, [Restriction.Basic](Basic.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Substitution.lean](Substitution.lean#L55) at line 55
+- $( i : \mathsf{Fin} \thinspace S . g )$
 
-~~~lean
-theorem subst_gauss (ρ : Fin g1 → ℝ) (hρ : ∀ j, 0 < ρ j) (r : Fin g2 → ℝ)
-~~~
+The conclusion is
+
+$$
+\mathsf{constantCoeff} \thinspace ( \mathsf{logOnePlusVar} \thinspace S \thinspace i ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem constantCoeff_logOnePlusVar
+    (i : Fin S.g) :
+    constantCoeff (logOnePlusVar S i) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ChainRule"]
+    m1["Basic"]
+    m2["Frobenius"]
+    m3["IntermediateStatements"]
+    m4["InvariantDerivations"]
+    m5["Injectivity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Restriction.ChainRule](ChainRule.lean) · [Restriction.Basic](Basic.lean) · [RestrictionMaps.Frobenius](../../../MultiplicativeFormalGroupLeaf/RestrictionMaps/Frobenius.lean) · [MultiplicativeFormalGroup.IntermediateStatements](../IntermediateStatements.lean) · [Restriction.InvariantDerivations](InvariantDerivations.lean) · [Restriction.Injectivity](Injectivity.lean)
 
 ## Files here
 
@@ -72,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TaylorSeries | 3 | [Restriction/Substitution](Substitution.lean) → [TaylorSeries/TorsionSubstitution](../../../TaylorSeries/TorsionSubstitution.lean) |
 | GaussPointSenTheory | 2 | [Restriction/Basic](Basic.lean) → [SenOperator/LogarithmAction](../../../GaussPointSenTheory/SenOperator/LogarithmAction.lean) |
 | DepthTwo | 1 | [Restriction/ChainRule](ChainRule.lean) → [CuspRelations/LogarithmOfProduct](../../../DepthTwo/CuspRelations/LogarithmOfProduct.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

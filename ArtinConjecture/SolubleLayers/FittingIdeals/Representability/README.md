@@ -16,17 +16,48 @@ One exit from this directory is [DirectedSets](DirectedSets.lean), imported by [
 
 [Representability/DirectedSets](DirectedSets.lean) → [FittingIdeals/Representability](../Representability.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DirectedSets.lean](DirectedSets.lean#L57) at line 57
+## Statement of `matAct_mul`
 
-~~~lean
-theorem exists_layer (R : X.Represents T 𝔫 V) (n : ℕ) :
-~~~
+In this directory, [Representability.FreeFunctor](FreeFunctor.lean#L117) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FreeFunctor.lean](FreeFunctor.lean#L168) at line 168
+- $( M \thinspace N : \mathsf{Matrix} \thinspace \iota \thinspace \iota \thinspace C )$
 
-~~~lean
-theorem exists_rep [IsAdicComplete 𝔫 C] {G : Type} [Group G] (α : G → F.Hom F)
-~~~
+- $( x : \iota \to E )$
+
+The conclusion is
+
+$$
+\mathsf{matAct} \thinspace ( M \cdot N ) \thinspace x = \mathsf{matAct} \thinspace M \thinspace ( \mathsf{matAct} \thinspace N \thinspace x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem matAct_mul
+    (M N : Matrix ι ι C)
+    (x : ι → E) :
+    matAct (M * N) x = matAct M (matAct N x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Devissage"]
+    m1["FreeFunctor"]
+    m2["FlatComplexes"]
+    m3["Injectivity"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Representability.Devissage](Devissage.lean) · [Representability.FreeFunctor](FreeFunctor.lean) · [Representability.FlatComplexes](FlatComplexes.lean) · [ConditionAtP.Injectivity](../ConditionAtP/Injectivity.lean)
 
 ## Files here
 
@@ -58,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConditionAtP | 2 | [Representability/FreeFunctor](FreeFunctor.lean) → [ConditionAtP/Injectivity](../ConditionAtP/Injectivity.lean) |
 | Inflation | 1 | [Representability/FlatComplexes](FlatComplexes.lean) → [Inflation/InvariantsFunctor](../Inflation/InvariantsFunctor.lean) |
 | Representability.lean | 1 | [Representability/DirectedSets](DirectedSets.lean) → [FittingIdeals/Representability](../Representability.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

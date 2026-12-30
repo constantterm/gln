@@ -16,17 +16,55 @@ One exit from this directory is [Statement](Statement.lean), imported by [Curves
 
 [CoefficientDeterminant/Statement](Statement.lean) → [TruncatedTaylorMap/Main](../TruncatedTaylorMap/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L60) at line 60
+## Statement of `poleIndex_add_single_two_cases`
 
-~~~lean
-theorem j0_of_parts (hCf : CurveWithFormSecondClause) (h1 : DeterminantDataExist) (h2 : DeterminantVanishingCriterion) (h3 : DeterminantRatioIndependent) : J0 := by
-~~~
+In this directory, [CoefficientDeterminant.DoublePointIndex](DoublePointIndex.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DegreeOne.lean](DegreeOne.lean#L52) at line 52
+- $( B_{1} : C . \mathsf{Dv} )$
 
-~~~lean
-theorem place_deg_eq_one_of_hasLaurentCoefficients (hc : C.HasLaurentCoefficients) (Φ : C.Frm) (V : C.CurvePlace₂) : V.deg = 1 := by
-~~~
+$$
+( V : C . \mathsf{CurvePlace}_{2} )
+$$
+
+- $( x : C . I \thinspace B_{1} \thinspace ( B_{1} + \mathsf{Finsupp} . \mathsf{single} \thinspace V \thinspace 2 ) )$
+
+The conclusion is
+
+$$
+x . 1 = ( V , B_{1} \thinspace V + 1 ) \lor x . 1 = ( V , B_{1} \thinspace V + 2 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem poleIndex_add_single_two_cases
+    (B₁ : C.Dv)
+    (V : C.CurvePlace₂)
+    (x : C.I B₁ (B₁ + Finsupp.single V 2)) :
+    x.1 = (V, B₁ V + 1) ∨ x.1 = (V, B₁ V + 2)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdjacentPairs"]
+    m1["DoublePointIndex"]
+    m2["AdaptedBasis"]
+    m3["InductionStep"]
+    m4["LevelComparison"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[CoefficientDeterminant.AdjacentPairs](AdjacentPairs.lean) · [CoefficientDeterminant.DoublePointIndex](DoublePointIndex.lean) · [CoefficientDeterminant.AdaptedBasis](AdaptedBasis.lean) · [CoefficientDeterminant.InductionStep](InductionStep.lean) · [CoefficientDeterminant.LevelComparison](LevelComparison.lean)
 
 ## Files here
 
@@ -74,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 4 | [CoefficientDeterminant/Main](Main.lean) → [Implications/Part01](../../Assembly/Implications/Part01.lean) |
 | DerivationReduction | 2 | [CoefficientDeterminant/DegreeOne](DegreeOne.lean) → [DerivationReduction/SecondHalf](../DerivationReduction/SecondHalf.lean) |
 | ThetaQuasiPeriodicity | 2 | [CoefficientDeterminant/Statement](Statement.lean) → [ThetaQuasiPeriodicity/Part01](../ThetaQuasiPeriodicity/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

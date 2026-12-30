@@ -16,11 +16,54 @@ One exit from this directory is [Pullback](Pullback.lean), imported by [Automorp
 
 [ComponentPullback/Pullback](Pullback.lean) → [LocalPath/Concatenation](../../../AllFields/EveryField/Automorphy/LocalPath/Concatenation.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Pullback.lean](Pullback.lean#L40) at line 40
+## Statement of `Dom.Pt.finite`
 
-~~~lean
-theorem good {C : Const p} {𝒦 : PField p} [FiniteDimensional ℚ_[p] 𝒦] {w₁ : ℕ} {I : Type} {E₀ E : PField p}
-~~~
+In a related module on the import path, [Automorphy.DomainFamilies](../../../AllFields/EveryField/Automorphy/DomainFamilies.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace B : \mathsf{Dom} \thinspace E \rbrace$
+
+- $( b : B . \mathsf{Pt} )$
+
+Here $\mathbf{N1}$ denotes `FiniteDimensional`, $\mathbf{N2}$ denotes `_`.
+
+The conclusion is
+
+$$
+\exists E^{\prime} \ge E , \mathbf{N1} \thinspace \mathbb{Q} \mathbf{N2} [ p ] \thinspace E^{\prime} \land \forall a , b . f \thinspace a \in E^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Dom.Pt.finite
+    {B : Dom E}
+    (b : B.Pt) :
+    ∃ E' ≥ E, FiniteDimensional ℚ_[p] E' ∧ ∀ a, b.f a ∈ E'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DomainFamilies"]
+    m1["Pullback"]
+    m2["CorollaryReduction"]
+    m3["Concatenation"]
+    m4["GoodPoints"]
+    m5["MemLp"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m5 --> m0
+```
+
+[Automorphy.DomainFamilies](../../../AllFields/EveryField/Automorphy/DomainFamilies.lean) · [ComponentPullback.Pullback](Pullback.lean) · [Statements.CorollaryReduction](../../DeformationComponents/Statements/CorollaryReduction.lean) · [LocalPath.Concatenation](../../../AllFields/EveryField/Automorphy/LocalPath/Concatenation.lean) · [Corollary.GoodPoints](../../DeformationComponents/Corollary/GoodPoints.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean)
 
 ## Files here
 
@@ -47,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllFields | 1 | [ComponentPullback/Pullback](Pullback.lean) → [LocalPath/Concatenation](../../../AllFields/EveryField/Automorphy/LocalPath/Concatenation.lean) |
 | DeformationComponents | 1 | [ComponentPullback/Pullback](Pullback.lean) → [Corollary/GoodPoints](../../DeformationComponents/Corollary/GoodPoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Continuation/Part01](Continuation/Part01.lean),
 
 [Continuation/Part01](Continuation/Part01.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Continuation/Part01.lean](Continuation/Part01.lean#L11) at line 11
+## Statement of `tensor_singleton_one₄`
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_dif → AdelicAnalysis.St_char → AdelicAnalysis.TrivialExtensionDatumExists → ReductionTheory.St_mat → MirabolicExpansion.St_co1 → RankinSelbergInt…
-~~~
+In this directory, [StandardEntire.Entire](Entire.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Continuation/Part02.lean](Continuation/Part02.lean#L62) at line 62
+- $( a : \mathsf{Multiset} \thinspace \mathbb{C} )$
 
-~~~lean
-theorem main : TwistsAndConjugates.UniformiserAndDetCompatibility → AdelicAnalysis.St_dif → AdelicAnalysis.TrivialExtensionDatumExists → ReductionTheory.St_mat → MirabolicExpansion.St_co1 → MirabolicExp…
-~~~
+The conclusion is
+
+$$
+\mathsf{ten} \thinspace a \thinspace \lbrace 1 \rbrace = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tensor_singleton_one₄
+    (a : Multiset ℂ) :
+    ten a {1} = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Continuation"]
+    m1["Entire"]
+    m2["EulerFactors"]
+    m3["Main"]
+    m4["Part01"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[StandardLFunctions.Continuation](../../StandardLFunctions/Continuation.lean) · [StandardEntire.Entire](Entire.lean) · [CuspForm.EulerFactors](../SelbergMembership/CuspForm/EulerFactors.lean) · [CuspForm.Main](../SelbergMembership/CuspForm/Main.lean) · [Continuation.Part01](Continuation/Part01.lean)
 
 ## Subdirectories
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 6 | [Continuation/Part01](Continuation/Part01.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) |
 | SelbergMembership | 1 | [StandardEntire/Entire](Entire.lean) → [CuspForm/EulerFactors](../SelbergMembership/CuspForm/EulerFactors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

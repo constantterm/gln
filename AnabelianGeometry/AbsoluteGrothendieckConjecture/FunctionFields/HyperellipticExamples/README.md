@@ -16,17 +16,55 @@ One exit from this directory is [RationalFunctionFieldGenus](RationalFunctionFie
 
 [HyperellipticExamples/RationalFunctionFieldGenus](RationalFunctionFieldGenus.lean) → [PuncturedLine/CurveOverClosedSubgroup](../../../ProPGrothendieckConjecture/CuspidalExtensions/PuncturedLine/CurveOverClosedSubgroup.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RationalFunctionFieldGenus.lean](RationalFunctionFieldGenus.lean#L33) at line 33
+## Statement of `in_one_le_iff`
 
-~~~lean
-theorem in_count {g : ℕ} {q : Polynomial k} (hsep : q.Separable) (hd : q.natDegree = 2 * g + 1) :
-~~~
+In this directory, [HyperellipticExamples.QuadraticConjugation](QuadraticConjugation.lean#L77) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [QuadraticConjugation.lean](QuadraticConjugation.lean#L91) at line 91
+- $( V : \mathsf{Place} \thinspace k \thinspace F )$
 
-~~~lean
-theorem in_fund_two {V' W : Place k F} {V : Place k (RatFunc k)}
-~~~
+- $\lbrace z : F \rbrace$
+
+- $( \mathsf{hz} : z \ne 0 )$
+
+The conclusion is
+
+$$
+1 \le \mathsf{ord} \thinspace V \thinspace z \leftrightarrow z \in V . 1 \land z^{-1} \notin V . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem in_one_le_iff
+    (V : Place k F)
+    {z : F}
+    (hz : z ≠ 0) :
+    1 ≤ ord V z ↔ z ∈ V.1 ∧ z⁻¹ ∉ V.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RationalPlaces"]
+    m1["QuadraticConjugation"]
+    m2["FundamentalEquality"]
+    m3["Quadratic<br/>RamificationIndices"]
+    m4["UnbranchedInertia"]
+    m5["Places"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[HyperellipticExamples.RationalPlaces](RationalPlaces.lean) · [HyperellipticExamples.QuadraticConjugation](QuadraticConjugation.lean) · [FunctionFields.FundamentalEquality](../FundamentalEquality.lean) · [HyperellipticExamples.QuadraticRamificationIndices](QuadraticRamificationIndices.lean) · [CoversOfLine.UnbranchedInertia](../../CurveGroupPresentation/CoversOfLine/UnbranchedInertia.lean) · [LineInertia.Places](../../MarkedLineExtensions/LineInertia/Places.lean)
 
 ## Files here
 
@@ -64,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HyperellipticExamples.lean | 1 | [HyperellipticExamples/EveryGenusOccurs](EveryGenusOccurs.lean) → [FunctionFields/HyperellipticExamples](../HyperellipticExamples.lean) |
 | MarkedLineExtensions | 1 | [HyperellipticExamples/QuadraticConjugation](QuadraticConjugation.lean) → [LineInertia/Places](../../MarkedLineExtensions/LineInertia/Places.lean) |
 | NodalDataConverse | 1 | [HyperellipticExamples/RationalFunctionFieldGenus](RationalFunctionFieldGenus.lean) → [NodalInstances/LineFinitePlaces](../../NodalDataConverse/NodalInstances/LineFinitePlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

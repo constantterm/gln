@@ -16,17 +16,52 @@ One exit from this directory is [Multiplicity](Multiplicity.lean), imported by [
 
 [Means/Multiplicity](Multiplicity.lean) → [Character/Means](../Means.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Multiplicity.lean](Multiplicity.lean#L134) at line 134
+## Statement of `unique`
 
-~~~lean
-theorem IsArithmetic.hasMean_mul_conj_self (h : IsArithmetic bad ⊤ w τ) (irr : IsIrreducibleTrace ⊤ τ)
-~~~
+In this directory, [Means.Average](Average.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Average.lean](Average.lean#L245) at line 245
+- $( h : \mathsf{HasAverage} \thinspace f \thinspace m )$
 
-~~~lean
-theorem IsIrreducibleTrace.hasAverage_ind [H.FiniteIndex] (h : IsIrreducibleTrace H τ) :
-~~~
+- $( h^{\prime} : \mathsf{HasAverage} \thinspace f \thinspace m^{\prime} )$
+
+The conclusion is
+
+$$
+m = m^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unique
+    (h : HasAverage f m)
+    (h' : HasAverage f m') :
+    m = m'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Constituents"]
+    m1["Average"]
+    m2["Basic"]
+    m3["Theorems"]
+    m4["Multiplicity"]
+    m5["CompositionSeries"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Means.Constituents](Constituents.lean) · [Means.Average](Average.lean) · [Nilpotent.Basic](../../../../ForMathlib/LinearAlgebra/Nilpotent/Basic.lean) · [Reductivity.Theorems](../../../../ForMathlib/RepresentationTheory/Reductivity/Theorems.lean) · [Means.Multiplicity](Multiplicity.lean) · [Pole.CompositionSeries](../Pole/CompositionSeries.lean)
 
 ## Files here
 
@@ -63,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Boxes | 1 | [Means/Primes](Primes.lean) → [Mean/TestFunctions](../../Boxes/Mean/TestFunctions.lean) |
 | Means.lean | 1 | [Means/Multiplicity](Multiplicity.lean) → [Character/Means](../Means.lean) |
 | Pole | 1 | [Means/Average](Average.lean) → [Pole/CompositionSeries](../Pole/CompositionSeries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

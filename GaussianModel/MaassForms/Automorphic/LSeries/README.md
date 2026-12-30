@@ -16,17 +16,47 @@ One exit from this directory is [CuspDecay](CuspDecay.lean), imported by [CuspFo
 
 [LSeries/CuspDecay](CuspDecay.lean) → [Classical/UpperHalfPlane](../../../FiniteCovers/CuspForms/Classical/UpperHalfPlane.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CuspDecay.lean](CuspDecay.lean#L82) at line 82
+## Statement of `ex_eq_one`
 
-~~~lean
-theorem _root_.Maass.Statement.IsCuspForm.rapid (h : IsCuspForm N f) (z : N ≠ 0) (γ : SL(2, ℤ)) (n : ℕ) :
-~~~
+In this directory, [LSeries.Fourier](Fourier.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L11) at line 11
+- $\lbrace x : \mathbb{R} \rbrace$
 
-~~~lean
-theorem obeysRiemann (z : N ≠ 0) (h : IsEigenform N f a) (l : Lists N a b) : PartialRH b → ObeysRiemann a := by
-~~~
+The conclusion is
+
+$$
+\mathsf{ex} \thinspace x = 1 \leftrightarrow \exists n : \mathbb{Z} , x = n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex_eq_one
+    {x : ℝ} :
+    ex x = 1 ↔ ∃ n : ℤ, x = n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Fourier"]
+    m2["PartialDerivatives"]
+    m3["Horocycle"]
+    m4["HeckeOperators"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[MaassForms.Statement](../../Statement.lean) · [LSeries.Fourier](Fourier.lean) · [LSeries.PartialDerivatives](PartialDerivatives.lean) · [LSeries.Horocycle](Horocycle.lean) · [AdelicLift.HeckeOperators](../AdelicLift/HeckeOperators.lean)
 
 ## Files here
 
@@ -71,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FiniteCovers | 2 | [LSeries/CuspDecay](CuspDecay.lean) → [Classical/UpperHalfPlane](../../../FiniteCovers/CuspForms/Classical/UpperHalfPlane.lean) |
 | Places | 1 | [LSeries/PrimeSums](PrimeSums.lean) → [Places/Weight](../Places/Weight.lean) |
 | RankTwo | 1 | [LSeries/Main](Main.lean) → [LevelOneMaassForms/Main](../../../RankTwo/Automorphic/LevelOneMaassForms/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

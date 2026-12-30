@@ -16,17 +16,44 @@ One exit from this directory is [EigenvaluesFromCharacters](EigenvaluesFromChara
 
 [ClassRanks/EigenvaluesFromCharacters](EigenvaluesFromCharacters.lean) → [Lemmas/Part16](../../../LemmasTwo/Part23/Lemmas/Part16.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [EigenvaluesFromCharacters.lean](EigenvaluesFromCharacters.lean#L126) at line 126
+## Statement of `exists_eval_map_X_ne_zero`
 
-~~~lean
-theorem isRoot_charpoly_of_character_eq_sum {R : Type} [CommRing R] {σ : MatrixRepresentation Γ C} {ρ : ι → MatrixRepresentation Γ C} (h : σ.ch = ∑ j, (ρ j).ch) (f : R →+* C) (b) {μ} (m : (σ.ev f b).cha…
-~~~
+In this directory, [ClassRanks.ClassOfStep](ClassOfStep.lean#L74) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L44) at line 44
+The conclusion is
 
-~~~lean
-theorem t0_of (_ : BoundedFunctionRingProperties) (_ : SpansStabiliseUniformly) (c0 : C0) (ie : RanksWithAlgebraicConstants) : T0 := t0_fn (pureChains_of_ranksWithAlgebraicConstants c0 ie) t0_j
-~~~
+$$
+\exists i , e \thinspace ( \varphi \thinspace ( X \thinspace i ) ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eval_map_X_ne_zero :
+    ∃ i, e (φ (X i)) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PureChains"]
+    m1["ClassOfStep"]
+    m2["CharacterDerivatives"]
+    m3["CohomologyTrace"]
+    m4["ClassesOffThinSet"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ClassRanks.PureChains](PureChains.lean) · [ClassRanks.ClassOfStep](ClassOfStep.lean) · [ClassRanks.CharacterDerivatives](CharacterDerivatives.lean) · [Constituents.CohomologyTrace](../Constituents/CohomologyTrace.lean) · [ClassRanks.ClassesOffThinSet](ClassesOffThinSet.lean)
 
 ## Files here
 
@@ -71,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CompositionFactors | 1 | [ClassRanks/PureChains](PureChains.lean) → [Restriction/CommonFactor](../../CompositionFactors/Restriction/CommonFactor.lean) |
 | Main.lean | 1 | [ClassRanks/Main](Main.lean) → [VirtuallySolubleAction/Main](../../Main.lean) |
 | TriangularCocycles | 1 | [ClassRanks/PureChains](PureChains.lean) → [KernelHomology/Reduction](../../TriangularCocycles/KernelHomology/Reduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

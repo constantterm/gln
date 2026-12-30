@@ -16,17 +16,47 @@ One exit from this directory is [PuncturedLine](PuncturedLine.lean), imported by
 
 [SectionsOfLine/PuncturedLine](PuncturedLine.lean) → [SectionsOfLine/EqualClasses](../../Statements/SectionsOfLine/EqualClasses.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PuncturedLine.lean](PuncturedLine.lean#L15) at line 15
+## Statement of `conclusion_of_algebraicSectionHypotheses`
 
-~~~lean
-theorem graphDichotomy_and_sectionKeepingSubfield (L : PuncturedLineSectionHypotheses) (hD : GraphDichotomy) (hBr : Br) (hKc : AffineCurveCorrespondences.KummerCharacterDataExists₂) (hTm : Tm) (hEa4 : D…
-~~~
+In this directory, [SectionsOfLine.AlgebraicOverFunctionField](AlgebraicOverFunctionField.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AlgebraicOverFunctionField.lean](AlgebraicOverFunctionField.lean#L19) at line 19
+- $( L : \mathbf{N1} )$
 
-~~~lean
-theorem conclusion_of_algebraicSectionHypotheses (L : AlgebraicSectionHypotheses) : AuxiliaryStatementFive :=
-~~~
+Here $\mathbf{N1}$ denotes `AlgebraicSectionHypotheses`, $\mathbf{N2}$ denotes `AuxiliaryStatementFive`.
+
+The conclusion is
+
+$$
+\mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conclusion_of_algebraicSectionHypotheses
+    (L : AlgebraicSectionHypotheses) :
+    AuxiliaryStatementFive
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements.SectionsOfLine.<br/>AlgebraicOverFunctionField"]
+    m1["Assembly.SectionsOfLine.<br/>AlgebraicOverFunctionField"]
+    m2["Statements.Sections<br/>OfLine.PuncturedLine"]
+    m3["Assembly.SectionsOf<br/>Line.PuncturedLine"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SectionsOfLine.AlgebraicOverFunctionField](../../Statements/SectionsOfLine/AlgebraicOverFunctionField.lean) · [SectionsOfLine.AlgebraicOverFunctionField](AlgebraicOverFunctionField.lean) · [SectionsOfLine.PuncturedLine](../../Statements/SectionsOfLine/PuncturedLine.lean) · [SectionsOfLine.PuncturedLine](PuncturedLine.lean)
 
 ## Files here
 
@@ -55,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Statements | 6 | [SectionsOfLine/PuncturedLine](PuncturedLine.lean) → [SectionsOfLine/EqualClasses](../../Statements/SectionsOfLine/EqualClasses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,55 @@ One exit from this directory is [FieldExtension](FieldExtension.lean), imported 
 
 [AdaptedLiftMap/FieldExtension](FieldExtension.lean) → [Crystalline/AdaptedLiftMap](../AdaptedLiftMap.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FieldExtension.lean](FieldExtension.lean#L27) at line 27
+## Statement of `exists_bd`
 
-~~~lean
-theorem up (h : L.Adapted S) (k : S.Below S') : L.Adapted S' := by
-~~~
+In this directory, [AdaptedLiftMap.Basic](Basic.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OverconvergentEquations.lean](OverconvergentEquations.lean#L167) at line 167
+- $( a : z \in \mathsf{cocycles} \thinspace r )$
 
-~~~lean
-theorem bounded (n : L.IsMap N) (s i) : ∃ (d : ℕ) (α : Fin d → S.X → S.V A →ₗ[A] A) (α₀ : Fin d → S.X → (S.H S.v → C) →ₗ[C] C),
-~~~
+- $( a^{\prime} : z^{\prime} \in \mathsf{cocycles} \thinspace r )$
+
+- $( e : \mathsf{ofGal} \thinspace \rho \thinspace z = \mathsf{ofGal} \thinspace \rho \thinspace z^{\prime} )$
+
+The conclusion is
+
+$$
+\exists v , z = z^{\prime} + \mathsf{bd} \thinspace r \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_bd
+    (a : z ∈ cocycles r)
+    (a' : z' ∈ cocycles r)
+    (e : ofGal ρ z = ofGal ρ z') :
+    ∃ v, z = z' + bd r v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Galois"]
+    m1["AdaptedLiftMap.Basic"]
+    m2["Blocks.Basic"]
+    m3["CocycleMatrix"]
+    m4["OverconvergentCocycles"]
+    m5["Cohomology"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Blocks.Galois](../../Blocks/Galois.lean) · [AdaptedLiftMap.Basic](Basic.lean) · [Blocks.Basic](../../Blocks/Basic.lean) · [AdaptedLiftMap.CocycleMatrix](CocycleMatrix.lean) · [AdaptedLiftMap.OverconvergentCocycles](OverconvergentCocycles.lean) · [AdaptedLiftMap.Cohomology](Cohomology.lean)
 
 ## Files here
 
@@ -67,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AdaptedLiftMap.lean | 3 | [AdaptedLiftMap/FieldExtension](FieldExtension.lean) → [Crystalline/AdaptedLiftMap](../AdaptedLiftMap.lean) |
 | AllFieldsProofs | 1 | [AdaptedLiftMap/Basic](Basic.lean) → [ContinuationAlongCurve/RigidBlock](../../../../AllFieldsProofs/RankOne/ContinuationAlongCurve/RigidBlock.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

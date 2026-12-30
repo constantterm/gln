@@ -16,17 +16,45 @@ One exit from this directory is [Part41](Part41.lean), imported by [Curves/Part0
 
 [Part19/Part41](Part41.lean) → [Part06/Part02](../../Part06/Part02.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part41.lean](Part41.lean#L51) at line 51
+## Statement of `pi_single_one_nonneg`
 
-~~~lean
-theorem canonicalEmbedding_of (p1 : S.P1) (p2 : S.P2) (x1 : X.X1) : X.X9 := fun p Y V hp ok p3 nt nV => wronskian_unit_and_fixed_mem_adjoin_form_ratios p1 p2 x1 p Y V hp ok (constantOfAtMostTwoPoles_of_…
-~~~
+In this directory, [Part19.Part43](Part43.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part49.lean](Part49.lean#L77) at line 77
+- $( y : Q )$
 
-~~~lean
-theorem part19_lemma1 (lu : K.SmoothLayersFormModPower) : ForAllRetractedTowers fun p _ Y T v D _ ζ _ _ S _ t => ∀ W s (τ : (⊤ : Subgroup Y.Q) →* _) m, L.IsDiscParameter₂ v D (fx _ T.af ⊤) W s → ClassKi…
-~~~
+The conclusion is
+
+$$
+( 0 : Q \to \mathbb{Z} ) \le \mathsf{Pi} . \mathsf{single} \thinspace y \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pi_single_one_nonneg
+    (y : Q) :
+    (0 : Q → ℤ) ≤ Pi.single y 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part42"]
+    m1["Part43"]
+    m2["Part44"]
+    m3["Part45"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Part19.Part42](Part42.lean) · [Part19.Part43](Part43.lean) · [Part19.Part44](Part44.lean) · [Part19.Part45](Part45.lean)
 
 ## Files here
 
@@ -109,5 +137,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LemmasTwo | 3 | [Part19/Part01](Part01.lean) → [Lemmas/Part14](../../../LemmasTwo/Part26/Part13/Lemmas/Part14.lean) |
 | Part06 | 3 | [Part19/Part41](Part41.lean) → [Part06/Part02](../../Part06/Part02.lean) |
 | Part24 | 3 | [Part19/Part49](Part49.lean) → [Part01/Part05](../../Part24/Part01/Part05.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

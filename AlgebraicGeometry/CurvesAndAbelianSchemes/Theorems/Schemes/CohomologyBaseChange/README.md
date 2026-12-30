@@ -16,17 +16,49 @@ One exit from this directory is [VanishingDescendsFieldExtension](VanishingDesce
 
 [CohomologyBaseChange/VanishingDescendsFieldExtension](VanishingDescendsFieldExtension.lean) → [NeronOggShafarevich/GlobalGeneration](../../../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/NeronOggShafarevich/GlobalGeneration.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [VanishingDescendsFieldExtension.lean](VanishingDescendsFieldExtension.lean#L47) at line 47
+## Statement of `δ_apply`
 
-~~~lean
-theorem AlgebraicGeometry.OModulePresheaf.subsingleton_HSucc_of_forall_subsingleton_HSucc_baseChange_of_field
-~~~
+In this directory, [CohomologyBaseChange.TwoTermComplex](TwoTermComplex.lean#L153) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CechBaseChangeEquiv.lean](CechBaseChangeEquiv.lean#L249) at line 249
+- $( k : \mathsf{Kx} \thinspace e \thinspace g )$
 
-~~~lean
-theorem AlgebraicGeometry.OModulePresheaf.nonempty_cech_baseChange_equiv_of_locallyTrivial
-~~~
+The conclusion is
+
+$$
+\delta \thinspace e \thinspace g \thinspace k = ( k : M \times ( \mathsf{Fin} \thinspace m \to R ) ) . 2
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem δ_apply
+    (k : Kx e g) :
+    δ e g k = (k : M × (Fin m → R)).2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FlatCochains"]
+    m1["TwoTermComplex"]
+    m2["OpenCommand"]
+    m3["OrderedAffineCover"]
+    m4["PicardTrivialFromPoints"]
+    m5["ResidueUpper<br/>Semicontinuity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CohomologyBaseChange.FlatCochains](FlatCochains.lean) · [CohomologyBaseChange.TwoTermComplex](TwoTermComplex.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [CechCohomology.OrderedAffineCover](../../../Definitions/CechCohomology/OrderedAffineCover.lean) · [RigidifiedLineBundles.PicardTrivialFromPoints](../RigidifiedLineBundles/PicardTrivialFromPoints.lean) · [FibreSections.ResidueUpperSemicontinuity](../FibreSections/ResidueUpperSemicontinuity.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FibreSections | 2 | [CohomologyBaseChange/CechBaseChangeEquiv](CechBaseChangeEquiv.lean) → [FibreSections/ResidueUpperSemicontinuity](../FibreSections/ResidueUpperSemicontinuity.lean) |
 | Motives | 2 | [CohomologyBaseChange/VanishingDescendsFieldExtension](VanishingDescendsFieldExtension.lean) → [NeronOggShafarevich/GlobalGeneration](../../../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/NeronOggShafarevich/GlobalGeneration.lean) |
 | RigidifiedLineBundles | 2 | [CohomologyBaseChange/CechBaseChangeEquiv](CechBaseChangeEquiv.lean) → [RigidifiedLineBundles/PicardTrivialFromPoints](../RigidifiedLineBundles/PicardTrivialFromPoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

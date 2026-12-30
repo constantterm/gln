@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [CoefficientDerivations/Main](Main.lean) → [TransportRankOne/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `mem_subfieldCoeffSeries`
 
-~~~lean
-theorem transportDerivationReduction_holds : TransportDerivationReduction p := by
-~~~
+In this directory, [CoefficientDerivations.Basic](Basic.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LargeDiscRepresentations.lean](LargeDiscRepresentations.lean#L35) at line 35
+- $\lbrace K : \mathsf{Subfield} \thinspace \mathsf{CC} \rbrace$
 
-~~~lean
-theorem isometricAut_val_eq_mul_val (hFun : FunAuxiliaryStatement p) {g h : ℕ} (G : GaussField₂ p g) {β : (Fin h → ℤ_[p]) → G.CC}
-~~~
+- $\lbrace f : \mathsf{PowerSeries} \thinspace \mathsf{CC} \rbrace$
+
+Here $\mathbf{N1}$ denotes `subfieldCoeffSeries`.
+
+The conclusion is
+
+$$
+f \in \mathbf{N1} \thinspace K \leftrightarrow \forall n , \mathsf{PowerSeries} . \mathsf{coeff} \thinspace n \thinspace f \in K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_subfieldCoeffSeries
+    {K : Subfield CC}
+    {f : PowerSeries CC} :
+    f ∈ subfieldCoeffSeries K ↔ ∀ n, PowerSeries.coeff n f ∈ K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.TransportRankOne.PartStatements"]
+    m1["Basic"]
+    m2["Exponential"]
+    m3["Substitution"]
+    m4["AtEveryPrime.AbsoluteGrothendieck<br/>Conjecture.TransportRankOne.PartStatements"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[TransportRankOne.PartStatements](../PartStatements.lean) · [CoefficientDerivations.Basic](Basic.lean) · [CoefficientDerivations.Exponential](Exponential.lean) · [CoefficientDerivations.Substitution](Substitution.lean) · [TransportRankOne.PartStatements](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TransportRankOne/PartStatements.lean)
 
 ## Files here
 
@@ -68,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [CoefficientDerivations/Main](Main.lean) → [TransportRankOne/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [FlippedTypes/Loc
 
 [Unit/Main](Main.lean) → [LocalDuality/Family](../../Zeta/FlippedTypes/LocalDuality/Family.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L375) at line 375
+## Statement of `exists_ne_one`
 
-~~~lean
-theorem exists_famCocycles : ∃ (N : ℕ) (e : Fin N → Char p 𝒢 → Γ p → ℂ_[p]), (∀ i, A.IsFamCocycle (e i)) ∧
-~~~
+In this directory, [Unit.Main](Main.lean#L197) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Determinants.lean](Determinants.lean#L40) at line 40
+- $( w : \mathbf{N1} \thinspace ( \chi . \mathsf{on} \thinspace A . \mathsf{art} ) \thinspace k )$
 
-~~~lean
-theorem exists_sum (h0 : c ≠ 0) {w} (hw : r ⬝ᵥ w = 0) : ∃ a : Fin n → F, w = ∑ i, a i • m i := by
-~~~
+- $( \mathsf{hk} : \forall \tau , 1 \le k \thinspace \tau )$
+
+Here $\mathbf{N1}$ denotes `HasIntegerWeights`.
+
+The conclusion is
+
+$$
+\exists a , \chi . \mathsf{toC} \thinspace a \ne 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ne_one
+    (w : HasIntegerWeights (χ.on A.art) k)
+    (hk : ∀ τ, 1 ≤ k τ) :
+    ∃ a, χ.toC a ≠ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Determinants"]
+    m1["Main"]
+    m2["LocalClassFieldTheory"]
+    m3["Hartogs"]
+    m4["Family"]
+    m5["TowerClasses"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Unit.Determinants](Determinants.lean) · [Unit.Main](Main.lean) · [Galois.LocalClassFieldTheory](../Galois/LocalClassFieldTheory.lean) · [Families.Hartogs](../Families/Hartogs.lean) · [LocalDuality.Family](../../Zeta/FlippedTypes/LocalDuality/Family.lean) · [Reciprocity.TowerClasses](../Reciprocity/TowerClasses.lean)
 
 ## Files here
 
@@ -57,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ExponentialDuality | 2 | [Unit/Main](Main.lean) → [ExponentialDuality/DualExponential](../../ExponentialDuality/DualExponential.lean) |
 | Reciprocity | 1 | [Unit/Main](Main.lean) → [Reciprocity/TowerClasses](../Reciprocity/TowerClasses.lean) |
 | Zeta | 1 | [Unit/Main](Main.lean) → [LocalDuality/Family](../../Zeta/FlippedTypes/LocalDuality/Family.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

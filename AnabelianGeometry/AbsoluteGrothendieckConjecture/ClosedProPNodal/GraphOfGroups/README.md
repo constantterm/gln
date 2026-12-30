@@ -16,17 +16,49 @@ One exit from this directory is [ClosedSurfaceGroup](ClosedSurfaceGroup.lean), i
 
 [GraphOfGroups/ClosedSurfaceGroup](ClosedSurfaceGroup.lean) → [ClosedProPNodal/ConverseFixedGraph](../ConverseFixedGraph.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ClosedSurfaceGroup.lean](ClosedSurfaceGroup.lean#L14) at line 14
+## Statement of `graphWithLegs_ok`
 
-~~~lean
-theorem fundamentalGroup_closedSurface_holds : Typ_Cut p := by
-~~~
+In this directory, [GraphOfGroups.GraphWithLegs](GraphWithLegs.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GraphOfImages.lean](GraphOfImages.lean#L40) at line 40
+- $( h : \mathbf{N1} \thinspace S )$
 
-~~~lean
-theorem leglessGraphFundamentalGroup_of_injective (hT : Typ_Cut p) (hI : Inj_Cut p) : LeglessGraphFundamentalGroup p := by
-~~~
+Here $\mathbf{N1}$ denotes `IsStableConnectedLegless`, $\mathbf{N2}$ denotes `IsStableConnectedWithLeg`.
+
+The conclusion is
+
+$$
+( \mathsf{graphWithLegs} \thinspace S ) . \mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem graphWithLegs_ok
+    (h : IsStableConnectedLegless S) :
+    (graphWithLegs S).IsStableConnectedWithLeg
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["GraphWithLegs"]
+    m2["ClosedSurfaceGroup"]
+    m3["Injectivity"]
+    m4["Systems"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ClosedProPNodal.IntermediateStatements](../IntermediateStatements.lean) · [GraphOfGroups.GraphWithLegs](GraphWithLegs.lean) · [GraphOfGroups.ClosedSurfaceGroup](ClosedSurfaceGroup.lean) · [FundamentalGroup.Injectivity](../../ClosedProfiniteNodal/FundamentalGroup/Injectivity.lean) · [FundamentalGroup.Systems](../../ClosedProfiniteNodal/FundamentalGroup/Systems.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ClosedProfiniteNodal | 2 | [GraphOfGroups/GraphWithLegs](GraphWithLegs.lean) → [FundamentalGroup/Injectivity](../../ClosedProfiniteNodal/FundamentalGroup/Injectivity.lean) |
 | ConverseFixedGraph.lean | 2 | [GraphOfGroups/ClosedSurfaceGroup](ClosedSurfaceGroup.lean) → [ClosedProPNodal/ConverseFixedGraph](../ConverseFixedGraph.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

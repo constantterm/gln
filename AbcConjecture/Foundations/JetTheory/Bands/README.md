@@ -16,17 +16,49 @@ One exit from this directory is [Descent](Descent.lean), imported by [JetTheory/
 
 [Bands/Descent](Descent.lean) → [StarCones/Cone](../StarCones/Cone.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Descent.lean](Descent.lean#L95) at line 95
+## Statement of `formAt_vecAt`
 
-~~~lean
-theorem BandSystem.descend [IsAlgClosed K] (hM : M.mass = 1) (i : EquivariantHom a b) (X : Member a)
-~~~
+In this directory, [Bands.FinitaryGroup](FinitaryGroup.lean#L141) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Kinks.lean](Kinks.lean#L28) at line 28
+- $\lbrace s \thinspace t : \mathsf{OnePoint} \thinspace ( \mathsf{ZMod} \thinspace p ) \rbrace$
 
-~~~lean
-theorem profile_induction₂ (m : Measure ℝ) [IsFiniteMeasure m] (h : m (Set.Ico 1 (p : ℝ))ᶜ = 0)
-~~~
+The conclusion is
+
+$$
+\mathsf{formAt} \thinspace s \thinspace ( \mathsf{vecAt} \thinspace t ) = 0 \leftrightarrow s = t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem formAt_vecAt
+    {s t : OnePoint (ZMod p)} :
+    formAt s (vecAt t) = 0 ↔ s = t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LinearAlgebra"]
+    m1["FinitaryGroup"]
+    m2["ProjectiveLine"]
+    m3["HadamardValuedLattices"]
+    m4["Member"]
+    m5["Ultraproducts"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FrameAlgebra.LinearAlgebra](FrameAlgebra/LinearAlgebra.lean) · [Bands.FinitaryGroup](FinitaryGroup.lean) · [FrameAlgebra.ProjectiveLine](FrameAlgebra/ProjectiveLine.lean) · [Foundations.HadamardValuedLattices](../../HadamardValuedLattices.lean) · [Bands.Member](Member.lean) · [Bands.Ultraproducts](Ultraproducts.lean)
 
 ## Subdirectories
 
@@ -117,5 +149,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Bands.lean | 2 | [Bands/Enlargement](Enlargement.lean) → [JetTheory/Bands](../Bands.lean) |
 | PowerMap | 2 | [Bands/Profile](Profile.lean) → [PowerMap/Blocks](../PowerMap/Blocks.lean) |
 | StarCones | 2 | [Bands/Descent](Descent.lean) → [StarCones/Cone](../StarCones/Cone.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

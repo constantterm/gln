@@ -16,17 +16,47 @@ One exit from this directory is [ArtinRestriction](ArtinRestriction.lean), impor
 
 [LocalConstants/ArtinRestriction](ArtinRestriction.lean) → [BrauerInduction/InducedHeckeCharacters](../../RepresentationTheory/BrauerInduction/InducedHeckeCharacters.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ArtinRestriction.lean](ArtinRestriction.lean#L178) at line 178
+## Statement of `exists_triv`
 
-~~~lean
-theorem artBdd (hW : ArtinGalois.EL.WDa) : ArtinGalois.WeilDeligneLocalFacts.ArtinFamilyBounded := by
-~~~
+In this directory, [LocalConstants.ArtinRestriction](ArtinRestriction.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DeligneLocalConstants.lean](DeligneLocalConstants.lean#L5) at line 5
+- $( h \rho : \mathsf{ArtinGalois} . \mathsf{Aut} . \mathsf{ArtinRep} \thinspace F \thinspace \rho )$
 
-~~~lean
-theorem ArtinGalois.ComparisonReductions.nLoc_holds : ArtinGalois.ComparisonReductions.LocalConstantsOfLocalGlobal := by
-~~~
+The conclusion is
+
+$$
+\exists ( d : \mathbb{N} ) \thinspace ( b : \mathsf{Fin} \thinspace d \to \mathsf{Qb} ) , \forall g \in \mathsf{Gal} \thinspace F , ( \forall k , g \thinspace ( b \thinspace k ) = b \thinspace k ) \to \rho \thinspace g = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_triv
+    (hρ : ArtinGalois.Aut.ArtinRep F ρ) :
+    ∃ (d : ℕ) (b : Fin d → Qb), ∀ g ∈ Gal F, (∀ k, g (b k) = b k) → ρ g = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalLemmas"]
+    m1["ArtinRestriction"]
+    m2["ArtinLocalFactors"]
+    m3["InducedHeckeCharacters"]
+    m4["IdentityOfFamilies"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[BaseChange.LocalLemmas](../../Statements/BaseChange/LocalLemmas.lean) · [LocalConstants.ArtinRestriction](ArtinRestriction.lean) · [LocalConstants.ArtinLocalFactors](ArtinLocalFactors.lean) · [BrauerInduction.InducedHeckeCharacters](../../RepresentationTheory/BrauerInduction/InducedHeckeCharacters.lean) · [BrauerInduction.IdentityOfFamilies](../../RepresentationTheory/BrauerInduction/IdentityOfFamilies.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 4 | [LocalConstants/DeligneLocalConstants](DeligneLocalConstants.lean) → [Layers/Assembly](../../../SolubleLayers/Main/Layers/Assembly.lean) |
 | Families | 3 | [LocalConstants/ArtinRestriction](ArtinRestriction.lean) → [DescentLevel/CharactersAwayFromP](../../Families/DescentLevel/CharactersAwayFromP.lean) |
 | LocalFields | 3 | [LocalConstants/ArtinRestriction](ArtinRestriction.lean) → [WeilGroupEmbeddings/GaloisImage](../../LocalFields/WeilGroupEmbeddings/GaloisImage.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

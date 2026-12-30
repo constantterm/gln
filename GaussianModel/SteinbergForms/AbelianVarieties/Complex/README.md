@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Legs/Points/Near
 
 [Complex/Main](Main.lean) → [Points/NearbyPolarisations](../../Legs/Points/NearbyPolarisations.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AlgebraicSections.lean](AlgebraicSections.lean#L274) at line 274
+## Statement of `cis_two_mul_eq_one_iff`
 
-~~~lean
-theorem Ample.exists_immersion [DecidableEq ι] (a : A.Ample Λ H) : ∃ k : ℕ, 0 < k ∧ ∃ F : ι → V → MvPowerSeries ι Qbar,
-~~~
+In this directory, [Complex.HermitianForms](HermitianForms.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Product.lean](Product.lean#L93) at line 93
+- $\lbrace x \rbrace$
 
-~~~lean
-theorem pull_apply (φ : A.Hom B) (F a) : φ.pull F a = (Germ.ofMatrix φ.mat).pull (F (φ.map a)) := ((Germ.ofMatrix φ.mat).pull_eq _).symm
-~~~
+The conclusion is
+
+$$
+\mathsf{cis} \thinspace ( 2 \cdot x ) = 1 \leftrightarrow \exists k : \mathbb{Z} , x = k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cis_two_mul_eq_one_iff
+    {x} :
+    cis (2 * x) = 1 ↔ ∃ k : ℤ, x = k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["HermitianForms"]
+    m2["Lattice"]
+    m3["FockPoincareSeries"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[AbelianVarieties.Defs](../Defs.lean) · [Complex.HermitianForms](HermitianForms.lean) · [Complex.Lattice](Lattice.lean) · [Complex.FockPoincareSeries](FockPoincareSeries.lean)
 
 ## Files here
 
@@ -65,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FormalGroups | 1 | [Complex/Main](Main.lean) → [FormalGroups/Main](../FormalGroups/Main.lean) |
 | Legs | 1 | [Complex/Main](Main.lean) → [Points/NearbyPolarisations](../../Legs/Points/NearbyPolarisations.lean) |
 | Reduction | 1 | [Complex/AlgebraicSections](AlgebraicSections.lean) → [Reduction/Translates](../Reduction/Translates.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

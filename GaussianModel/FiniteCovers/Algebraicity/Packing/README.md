@@ -16,17 +16,49 @@ One exit from this directory is [FixedIndex](FixedIndex.lean), imported by [Shtu
 
 [Packing/FixedIndex](FixedIndex.lean) → [Count/Fixed](../../../../Motives/AbelianVarieties/Shtukas/Count/Fixed.lean) → … 7 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FixedIndex.lean](FixedIndex.lean#L82) at line 82
+## Statement of `exists_dist_le`
 
-~~~lean
-theorem fixed_index (n : ℕ) {ε : ℝ} (ε0 : 0 < ε) {C : ℕ} (hC : 421 ≤ C) :
-~~~
+In this directory, [Packing.Main](Main.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L249) at line 249
+- $( C \thinspace C^{\prime} : \alpha \to N . \mathsf{Flag} \thinspace \Omega )$
 
-~~~lean
-theorem exists_vectors {Λ : ∀ i, ℝ → Rule (ψ.S i) (φ.S i) (α i)} (flow : ∀ i, IsFlow (μ i) (Λ i))
-~~~
+The conclusion is
+
+$$
+\exists a , \mathsf{dist} \thinspace ( \Psi \thinspace \Omega \thinspace C ) \thinspace ( \Psi \thinspace \Omega \thinspace C^{\prime} ) \le \mathsf{dist} \thinspace ( C \thinspace a ) \thinspace ( C^{\prime} \thinspace a )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_dist_le
+    (C C' : α → N.Flag Ω) :
+    ∃ a, dist (Ψ Ω C) (Ψ Ω C') ≤ dist (C a) (C' a)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PowerErrorCount"]
+    m1["Packing.Main"]
+    m2["TameNumbers.Main"]
+    m3["BoxesClassicalNoises"]
+    m4["VectorCount"]
+    m5["ClassicalMarks"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Packing.PowerErrorCount](PowerErrorCount.lean) · [Packing.Main](Main.lean) · [TameNumbers.Main](../TameNumbers/Main.lean) · [Noise.BoxesClassicalNoises](../Noise/BoxesClassicalNoises.lean) · [LangTheorem.VectorCount](../LangTheorem/VectorCount.lean) · [Noise.ClassicalMarks](../Noise/ClassicalMarks.lean)
 
 ## Subdirectories
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LangTheorem | 3 | [Packing/Main](Main.lean) → [LangTheorem/VectorCount](../LangTheorem/VectorCount.lean) |
 | Motives | 1 | [Packing/FixedIndex](FixedIndex.lean) → [Count/Fixed](../../../../Motives/AbelianVarieties/Shtukas/Count/Fixed.lean) |
 | Noise | 1 | [Packing/Main](Main.lean) → [Noise/ClassicalMarks](../Noise/ClassicalMarks.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

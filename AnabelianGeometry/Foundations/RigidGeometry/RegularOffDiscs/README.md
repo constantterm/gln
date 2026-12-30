@@ -16,17 +16,54 @@ One exit from this directory is [Decomposition](Decomposition.lean), imported by
 
 [RegularOffDiscs/Decomposition](Decomposition.lean) → [DiscExpansion/Main](../DiscExpansion/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Decomposition.lean](Decomposition.lean#L154) at line 154
+## Statement of `maximumPrincipleOffDiscs_comp`
 
-~~~lean
-theorem regularOffDiscsEchelonExpansion_isAwayFromConstantTerms (h0 : L0) (hMx : MaximumPrincipleOffDiscs) : RegularOffDiscsEchelonExpansion := by
-~~~
+In this directory, [RegularOffDiscs.MaximumPrinciple](MaximumPrinciple.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MaximumPrinciple.lean](MaximumPrinciple.lean#L80) at line 80
+- $( X : \mathbf{N1} \thinspace M \thinspace k \thinspace \tau \thinspace r )$
 
-~~~lean
-theorem maximumPrincipleOffDiscs_isAwayFromConstantTerms (h0 : L0) (hM1 : M1) (h2 : M2) (h4 : M4) : MaximumPrincipleOffDiscs := by
-~~~
+- $( i : \mathsf{Fin} \thinspace M . n )$
+
+Here $\mathbf{N1}$ denotes `DiscExpansionDatum`.
+
+The conclusion is
+
+$$
+\exists j , ( X . w \thinspace j ) . 1 = i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem maximumPrincipleOffDiscs_comp
+    (X : DiscExpansionDatum M k τ r)
+    (i : Fin M.n) :
+    ∃ j, (X.w j).1 = i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Decomposition"]
+    m1["MaximumPrinciple"]
+    m2["BasicProperties"]
+    m3["PullbackPlace"]
+    m4["Part01"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RegularOffDiscs.Decomposition](Decomposition.lean) · [RegularOffDiscs.MaximumPrinciple](MaximumPrinciple.lean) · [Curves.BasicProperties](../../CurvesGoodReduction/Curves/BasicProperties.lean) · [FunctionsOfBoundedDegree.PullbackPlace](../../Curves/FunctionsOfBoundedDegree/PullbackPlace.lean) · [RegularOffDiscs.Part01](Part01.lean) · [DiscExpansion.Main](../DiscExpansion/Main.lean)
 
 ## Files here
 
@@ -67,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 10 | [RegularOffDiscs/Decomposition](Decomposition.lean) → [PolarGaps/FinitelyManyGaps](../../Curves/PolarGaps/FinitelyManyGaps.lean) |
 | DiscExpansion | 6 | [RegularOffDiscs/Decomposition](Decomposition.lean) → [DiscExpansion/Main](../DiscExpansion/Main.lean) |
 | PolarFunctions | 1 | [RegularOffDiscs/MaximumPrinciple](MaximumPrinciple.lean) → [PolarFunctions/RegularOffCentres](../PolarFunctions/RegularOffCentres.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

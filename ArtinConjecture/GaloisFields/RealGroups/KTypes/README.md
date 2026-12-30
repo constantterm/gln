@@ -16,17 +16,52 @@ One exit from this directory is [Injectivity](Injectivity.lean), imported by [Au
 
 [KTypes/Injectivity](Injectivity.lean) → [SignLemma/Main](../../AutomorphicForms/SignLemma/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Injectivity.lean](Injectivity.lean#L17) at line 17
+## Statement of `exists_weightVector_eq_diagonal`
 
-~~~lean
-theorem ArtinGalois.HarmonicFormComparison.kTypeInjectiveStatement_holds : ArtinGalois.HarmonicFormComparison.KTypeInjectiveStatement := by
-~~~
+In this directory, [KTypes.InjectivityReduction](InjectivityReduction.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AveragedPairingSemisimplicity.lean](AveragedPairingSemisimplicity.lean#L140) at line 140
+$$
+( p : \mathbf{N1}_{2} \thinspace D \thinspace j )
+$$
 
-~~~lean
-theorem ArtinGalois.HarmonicFormComparison.kSemi_holds : ArtinGalois.HarmonicFormComparison.UnitaryGroupMaschke := by
-~~~
+- $( \mathsf{hd} : p . 2 . 1 = p . 2 . 2 )$
+
+Here $\mathbf{N1}$ denotes `WeightBasisIndex`.
+
+The conclusion is
+
+$$
+\exists t : \mathsf{T0} \thinspace D , \mathsf{pv} \thinspace D \thinspace j \thinspace p = \mathsf{dg} \thinspace D \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_weightVector_eq_diagonal
+    (p : WeightBasisIndex₂ D j)
+    (hd : p.2.1 = p.2.2) :
+    ∃ t : T0 D, pv D j p = dg D t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PositiveRootCount"]
+    m1["InjectivityReduction"]
+    m2["Basic"]
+    m3["Injectivity"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[KTypes.PositiveRootCount](PositiveRootCount.lean) · [KTypes.InjectivityReduction](InjectivityReduction.lean) · [KTypes.Basic](../../Statements/KTypes/Basic.lean) · [KTypes.Injectivity](Injectivity.lean)
 
 ## Files here
 
@@ -69,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 5 | [KTypes/Injectivity](Injectivity.lean) → [SignLemma/Main](../../AutomorphicForms/SignLemma/Main.lean) |
 | SolubleLayers | 2 | [KTypes/Injectivity](Injectivity.lean) → [Assembly/FixedPrimesPreliminaries](../../../SolubleLayers/LinearMethod/Assembly/FixedPrimesPreliminaries.lean) |
 | HomologicalAlgebra | 1 | [KTypes/PositiveRootCount](PositiveRootCount.lean) → [CoefficientSystems/EmbeddingPermutation](../../HomologicalAlgebra/CoefficientSystems/EmbeddingPermutation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

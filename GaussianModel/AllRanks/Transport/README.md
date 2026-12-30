@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [AllRanks/Lefsche
 
 [Transport/Main](Main.lean) → [LefschetzLift/Main](../LefschetzLift/Main.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L223) at line 223
+## Statement of `mem_gr`
 
-~~~lean
-theorem Thick.chi_eq_zero [RamanujanBound.IsHard (lin K)] [Algebra ℚ K] (T : Thick X.toPads V τ χ) {ζ} (null : (∏ i, Chow.fibre (τ i)) * ζ ∈ (V.alg X.alg).null) : χ ζ = 0 := by
-~~~
+In this directory, [Transport.Roof](Roof.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L11) at line 11
+- $\lbrace q : \mathsf{Op} \thinspace L \rbrace$
 
-~~~lean
-structure Thick (X : Pads K E) (V : Blocks) {s : ℕ} (τ : Fin s → E × V.Lat) (χ : Chow (E × V.Lat) →ₗ[ℝ] ℝ) where
-~~~
+- $\lbrace x \rbrace$
+
+The conclusion is
+
+$$
+x \in \mathsf{gr} \thinspace q \leftrightarrow q \thinspace ( x \thinspace \mathsf{true} ) = x \thinspace \mathsf{false}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_gr
+    {q : Op L}
+    {x} :
+    x ∈ gr q ↔ q (x true) = x false
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Matching"]
+    m1["Roof"]
+    m2["RoofCube"]
+    m3["GenericPoints"]
+    m4["CubeFaces"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Transport.Matching](Matching.lean) · [Transport.Roof](Roof.lean) · [Transport.RoofCube](RoofCube.lean) · [Transport.GenericPoints](GenericPoints.lean) · [Transport.CubeFaces](CubeFaces.lean)
 
 ## Files here
 
@@ -75,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FormsAsCovers | 12 | [Transport/LengthCategory](LengthCategory.lean) → [SequenceRing/LimitModule](../../FormsAsCovers/Sheaf/SequenceRing/LimitModule.lean) |
 | LefschetzLift | 2 | [Transport/Main](Main.lean) → [LefschetzLift/Main](../LefschetzLift/Main.lean) |
 | Code | 1 | [Transport/IntegralGrid](IntegralGrid.lean) → [Code/Main](../Code/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

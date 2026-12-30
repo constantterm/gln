@@ -16,17 +16,54 @@ One exit from this directory is [NodeGraph](NodeGraph.lean), imported by [Absolu
 
 [GraphOfGroups/NodeGraph](NodeGraph.lean) → [NodalSurfaceGroups/TreeAndCurves](../TreeAndCurves.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [NodeGraph.lean](NodeGraph.lean#L11) at line 11
+## Statement of `ZG_comp_inclusion_of_isOpen`
 
-~~~lean
-theorem pre_main_atEveryPrime : AbsoluteGrothendieck.NodalSurfaceGroup.ExistsGraphOfNodeFamilyAtEveryPrime p := by
-~~~
+In a related module on the import path, [GraphOfGroups.ClosedGroupHypotheses](../../../../AbsoluteGrothendieckConjecture/NodalSurfaceGroups/GraphOfGroups/ClosedGroupHypotheses.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Nodes.lean](Nodes.lean#L12) at line 12
+- $( h : \mathsf{H1} \le \mathsf{H0} )$
 
-~~~lean
-theorem nodes_main_atEveryPrime : AbsoluteGrothendieck.NodalSurfaceGroup.ExistsNodeFamilyClosedSurfaceGroupAtEveryPrime p := by
-~~~
+- $( \mathsf{h1} : \mathsf{IsOpen} \thinspace ( \mathsf{H1} : \mathsf{Set} \thinspace ( \mathbf{N1} \thinspace p ) ) )$
+
+Here $\mathbf{N1}$ denotes `padicInertiaSubgroup`, $\mathbf{N2}$ denotes `GaloisEigenclassElements`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace p \thinspace ( \rho . \mathsf{comp} \thinspace ( \mathsf{Subgroup} . \mathsf{inclusion} \thinspace h ) ) = \mathbf{N2} \thinspace p \thinspace \rho
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ZG_comp_inclusion_of_isOpen
+    (h : H1 ≤ H0)
+    (h1 : IsOpen (H1 : Set (padicInertiaSubgroup p))) :
+    GaloisEigenclassElements p (ρ.comp (Subgroup.inclusion h)) = GaloisEigenclassElements p ρ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>NodalSurfaceGroups.GraphOfGroups.ClosedGroupHypotheses"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Nodal<br/>SurfaceGroups.GraphOfGroups.ClosedGroupHypotheses"]
+    m2["IntermediateStatements"]
+    m3["WeightsWellDefined"]
+    m4["Nodes"]
+    m5["InertiaHypotheses"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GraphOfGroups.ClosedGroupHypotheses](../../../../AbsoluteGrothendieckConjecture/NodalSurfaceGroups/GraphOfGroups/ClosedGroupHypotheses.lean) · [GraphOfGroups.ClosedGroupHypotheses](ClosedGroupHypotheses.lean) · [ClosedSurfaceGroups.IntermediateStatements](../../ClosedSurfaceGroups/IntermediateStatements.lean) · [Weights.WeightsWellDefined](../../HodgeTateWeightsFreeProP/Weights/WeightsWellDefined.lean) · [GraphOfGroups.Nodes](Nodes.lean) · [InertiaLocalTheorem.InertiaHypotheses](../../HomologyCharacter/InertiaLocalTheorem/InertiaHypotheses.lean)
 
 ## Files here
 
@@ -58,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | TreeAndCurves.lean | 2 | [GraphOfGroups/NodeGraph](NodeGraph.lean) → [NodalSurfaceGroups/TreeAndCurves](../TreeAndCurves.lean) |
 | HomologyCharacter | 1 | [GraphOfGroups/ClosedGroupHypotheses](ClosedGroupHypotheses.lean) → [InertiaLocalTheorem/InertiaHypotheses](../../HomologyCharacter/InertiaLocalTheorem/InertiaHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

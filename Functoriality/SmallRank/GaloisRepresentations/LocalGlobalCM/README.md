@@ -16,17 +16,52 @@ One exit from this directory is [PowerSeriesFramings](PowerSeriesFramings.lean),
 
 [LocalGlobalCM/PowerSeriesFramings](PowerSeriesFramings.lean) → [LiftingOverCMFields/LevelCommutativeAlgebra](../LiftingOverCMFields/LevelCommutativeAlgebra.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PowerSeriesFramings.lean](PowerSeriesFramings.lean#L662) at line 662
+## Statement of `ex_cover`
 
-~~~lean
-theorem DerivedPatching.cohomologicalCondition_implication (h : DerivedPatching.A1h) : DerivedPatching.A1b := by
-~~~
+In this directory, [LocalGlobalCM.GenericElement](GenericElement.lean#L744) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TameCharacterRoots.lean](TameCharacterRoots.lean#L339) at line 339
+- $\lbrace H : \mathsf{Subgroup} \thinspace G \rbrace$
 
-~~~lean
-theorem exists_tame_ramified_character_zmod_53 {F : Fld} [NumberField F] (q : Pl F) (h : LocalGlobalTorsion.qw q ≡ 1 [MOD 53]) :
-~~~
+- $( \mathsf{hH} : \mathsf{IsOpen} \thinspace ( H : \mathsf{Set} \thinspace G ) )$
+
+The conclusion is
+
+$$
+\exists A : \mathsf{Finset} \thinspace G , \forall x , \exists a \in A , x \cdot a^{-1} \in H
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex_cover
+    {H : Subgroup G}
+    (hH : IsOpen (H : Set G)) :
+    ∃ A : Finset G, ∀ x, ∃ a ∈ A, x * a⁻¹ ∈ H
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DeRhamCharacters"]
+    m1["GenericElement"]
+    m2["Statement"]
+    m3["CMFields"]
+    m4["Existence"]
+    m5["UnramifiedGeneric"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AttachedRepresentations.DeRhamCharacters](../AttachedRepresentations/DeRhamCharacters.lean) · [LocalGlobalCM.GenericElement](GenericElement.lean) · [PolarisedDeformations.Statement](../PolarisedDeformations/Statement.lean) · [Towers.CMFields](../../NumberFields/Towers/CMFields.lean) · [AdmissibleCharacters.Existence](../../ClassFieldTheory/AdmissibleCharacters/Existence.lean) · [AdmissibleCharacters.UnramifiedGeneric](../../ClassFieldTheory/AdmissibleCharacters/UnramifiedGeneric.lean)
 
 ## Files here
 
@@ -67,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LiftingOverCMFields | 4 | [LocalGlobalCM/InertiaCharacters](InertiaCharacters.lean) → [LiftingOverCMFields/LevelCommutativeAlgebra](../LiftingOverCMFields/LevelCommutativeAlgebra.lean) |
 | TraceComparisonCM | 3 | [LocalGlobalCM/FrobeniusApproximation](FrobeniusApproximation.lean) → [TraceComparisonCM/AdmissibleCharacters](../TraceComparisonCM/AdmissibleCharacters.lean) |
 | AutomorphicForms | 2 | [LocalGlobalCM/PowerSeriesFramings](PowerSeriesFramings.lean) → [PGL2Cohomology/IwahoriInclusionTrace](../../AutomorphicForms/PGL2Cohomology/IwahoriInclusionTrace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

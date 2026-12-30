@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AnabelianGeometr
 
 [Specialisation/Main](Main.lean) → [AbsoluteGrothendieckConjecture/ClassGroupPTorsion](../../ClassGroupPTorsion.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L48) at line 48
+## Statement of `exists_bound_coeff_coeff_eq_zero`
 
-~~~lean
-theorem sp : DegreePreservingSpecialization := by
-~~~
+In this directory, [Specialisation.GenericMonicPolynomials](GenericMonicPolynomials.lean#L84) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClosedPoint.lean](ClosedPoint.lean#L62) at line 62
+- $\lbrace R : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem exists_ringHom_closure_algClosure_primeField {k : Type} [Field k] (C : Finset k) :
-~~~
+- $[ \mathsf{CommRing} \thinspace R ]$
+
+- $( P : R [ X ] [ X ] )$
+
+The conclusion is
+
+$$
+\exists D : \mathbb{N} , \forall i \thinspace j , D \le j \to ( P . \mathsf{coeff} \thinspace i ) . \mathsf{coeff} \thinspace j = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_bound_coeff_coeff_eq_zero
+    {R : Type}
+    [CommRing R]
+    (P : R[X][X]) :
+    ∃ D : ℕ, ∀ i j, D ≤ j → (P.coeff i).coeff j = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GenericMonicPolynomials"]
+    m1["Irreducibility"]
+    m2["Main"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[Specialisation.GenericMonicPolynomials](GenericMonicPolynomials.lean) · [Specialisation.Irreducibility](Irreducibility.lean) · [Specialisation.Main](Main.lean)
 
 ## Files here
 
@@ -57,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ProPGrothendieckConjecture | 2 | [Specialisation/Main](Main.lean) → [Affinoids/CountableDescent](../../../ProPGrothendieckConjecture/Affinoids/CountableDescent.lean) |
 | ClassGroupPTorsion.lean | 1 | [Specialisation/Main](Main.lean) → [AbsoluteGrothendieckConjecture/ClassGroupPTorsion](../../ClassGroupPTorsion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

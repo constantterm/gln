@@ -16,17 +16,47 @@ One exit from this directory is [Marks](Marks.lean), imported by [Local/Towers/J
 
 [JointGroup/Marks](Marks.lean) → [Towers/JointMarks](../../Local/Towers/JointMarks.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Marks.lean](Marks.lean#L146) at line 146
+## Statement of `exists_improves`
 
-~~~lean
-theorem moves {V : Frobenius P K} {V' : Frobenius P J} (moving : IsMoving P 𝓜 volume) (moves : V.Moves q 𝓜)
-~~~
+In this directory, [JointGroup.Marks](Marks.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Retraction.lean](Retraction.lean#L54) at line 54
+- $( \mathsf{marks} : G . \mathsf{HasMarks} \thinspace W \thinspace \mathsf{univ} )$
 
-~~~lean
-theorem generates_push {V : Frobenius P J} {𝓠 : Filter ℕ} (h : V.Generates 𝓠) (cf : Continuous f) (sf : Function.Surjective f) :
-~~~
+The conclusion is
+
+$$
+\exists M : \mathbb{N} \to \Gamma \to \mathbb{R} \to G . \mathsf{Sub} , \mathsf{Improves} \thinspace W \thinspace M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_improves
+    (marks : G.HasMarks W univ) :
+    ∃ M : ℕ → Γ → ℝ → G.Sub, Improves W M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Retraction"]
+    m1["Marks"]
+    m2["UntwistingFamilies"]
+    m3["MarksNearFrobenius"]
+    m4["JointMarks"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[JointGroup.Retraction](Retraction.lean) · [JointGroup.Marks](Marks.lean) · [Galois.UntwistingFamilies](../Galois/UntwistingFamilies.lean) · [Marks.MarksNearFrobenius](../Marks/MarksNearFrobenius.lean) · [Towers.JointMarks](../../Local/Towers/JointMarks.lean)
 
 ## Files here
 
@@ -54,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Local | 1 | [JointGroup/Marks](Marks.lean) → [Towers/JointMarks](../../Local/Towers/JointMarks.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

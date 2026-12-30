@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [CrossedProducts/
 
 [Persistence/Main](Main.lean) → [Tower/Main](../Tower/Main.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L14) at line 14
+## Statement of `conj_conj_inv_apply_atEveryPrime`
 
-~~~lean
-theorem crossedTowerPersistence_of_hypotheses_atEveryPrime (hI : InAtEveryPrime p) (hdec : WeightZeroOneDecompositionAtEveryPrime p) (hnl : LevelMatricesCocycleAtEveryPrime p) (hpr : PairsPermuteClasses…
-~~~
+In this directory, [Persistence.WeightZeroForms](WeightZeroForms.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EtaBound.lean](EtaBound.lean#L137) at line 137
+- $( e : \mathbf{N1} \thinspace A )$
 
-~~~lean
-theorem crossedAncestorEtaNearNegEta_of_hypotheses_atEveryPrime (hI : InAtEveryPrime p) (hnl : LevelMatricesCocycleAtEveryPrime p) (hpr : PairsPermuteClassesAtEveryPrime p) (hb0 : AncestorLimitsBaseLeve…
-~~~
+- $( v : X . F )$
+
+Here $\mathbf{N1}$ denotes `CrossedProductAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathsf{cjAtEveryPrime} \thinspace e \thinspace ( \mathsf{cjAtEveryPrime} \thinspace e^{-1} \thinspace v ) = v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_conj_inv_apply_atEveryPrime
+    (e : CrossedProductAtEveryPrime A)
+    (v : X.F) :
+    cjAtEveryPrime e (cjAtEveryPrime e⁻¹ v) = v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.CompleteCurves<br/>LocalTheorem.CrossedProducts.Persistence.WeightZeroForms"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.Complete<br/>CurvesLocalTheorem.CrossedProducts.Persistence.WeightZeroForms"]
+    m3["DetectingSubgroup"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Persistence.Statements](Statements.lean) · [Persistence.WeightZeroForms](WeightZeroForms.lean) · [Persistence.WeightZeroForms](../../../../../AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/CrossedProducts/Persistence/WeightZeroForms.lean) · [Steps.DetectingSubgroup](../Steps/DetectingSubgroup.lean) · [Persistence.Main](Main.lean)
 
 ## Files here
 
@@ -58,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Tower | 1 | [Persistence/Main](Main.lean) → [Tower/Main](../Tower/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

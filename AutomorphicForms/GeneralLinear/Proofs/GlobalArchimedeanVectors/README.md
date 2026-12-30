@@ -16,17 +16,49 @@ One exit from this directory is [Conclusion](Conclusion.lean), imported by [Gene
 
 [GlobalArchimedeanVectors/Conclusion](Conclusion.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Conclusion.lean](Conclusion.lean#L11) at line 11
+## Statement of `innerProduct_conj_symm`
 
-~~~lean
-theorem main : ReductionTheory.St_mat → AdelicAnalysis.St_cusp → AdelicAnalysis.St_cmp → MirabolicExpansion.St_co1 → EisensteinSums.MirabolicCoefficientProperties → ClassAdmissibility.ClassRightTranslat…
-~~~
+In this directory, [GlobalArchimedeanVectors.ClassData](ClassData.lean#L97) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConvolutionFunctional.lean](ConvolutionFunctional.lean#L64) at line 64
+- $( F \thinspace F^{\prime} : G \thinspace k \thinspace n \to \mathbb{C} )$
 
-~~~lean
-theorem main : ArchimedeanBounds.WeakInfinitesimalCharacterTranslates → GlobalArchimedeanVectors.ArchimedeanConvolutionPreservesLevel → PoincareParseval.AllPlaceFactorProperties → ClassAdmissibility.St_…
-~~~
+The conclusion is
+
+$$
+\mathsf{ip} \thinspace F \thinspace F^{\prime} = \mathsf{conj} \thinspace ( \mathsf{ip} \thinspace F^{\prime} \thinspace F )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem innerProduct_conj_symm
+    (F F' : G k n → ℂ) :
+    ip F F' = conj (ip F' F)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["ClassData"]
+    m2["Help"]
+    m3["CongruenceNeighbourhoods"]
+    m4["ConjugateClass"]
+    m5["LevelClass"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PoincareParseval.Statement](../../PoincareParseval/Statement.lean) · [GlobalArchimedeanVectors.ClassData](ClassData.lean) · [Round.Help](../Round/Help.lean) · [SmoothVectors.CongruenceNeighbourhoods](../SmoothVectors/CongruenceNeighbourhoods.lean) · [GlobalArchimedeanVectors.ConjugateClass](ConjugateClass.lean) · [GlobalArchimedeanVectors.LevelClass](LevelClass.lean)
 
 ## Files here
 
@@ -81,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TemperedSphericalParameters | 3 | [GlobalArchimedeanVectors/ClassData](ClassData.lean) → [TemperedSphericalParameters/SphericalTemperedness](../TemperedSphericalParameters/SphericalTemperedness.lean) |
 | NumberFields | 1 | [GlobalArchimedeanVectors/WhittakerCoefficientBound](WhittakerCoefficientBound.lean) → [InfinitePlaces/BoundedMatrixCoefficient](../../NumberFields/RealGroups/InfinitePlaces/BoundedMatrixCoefficient.lean) |
 | PoincareParseval | 1 | [GlobalArchimedeanVectors/SelfAdjointConvolution](SelfAdjointConvolution.lean) → [Parseval/EigenspaceSpan](../PoincareParseval/Parseval/EigenspaceSpan.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

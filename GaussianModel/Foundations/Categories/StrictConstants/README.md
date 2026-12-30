@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Cate
 
 [StrictConstants/Main](Main.lean) → [Categories/Main](../Main.lean) → [Foundations/RiemannHypothesisAndCodes](../../RiemannHypothesisAndCodes.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L98) at line 98
+## Statement of `le_of_cylinder_le`
 
-~~~lean
-theorem Good.independent {X} (h : Good σ V w (Cat.tensorSubobject ι F Q) X) (s : Spectator (ι.obj Q)) :
-~~~
+In this directory, [StrictConstants.Main](Main.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Realisation.lean](Realisation.lean#L151) at line 151
+- $( l : \mathbf{N1} \thinspace \iota \thinspace F \thinspace Q \le \mathbf{N1} \thinspace \iota \thinspace G \thinspace Q )$
 
-~~~lean
-theorem exists_graph (ρ : Realisation ι U V) (ρ' : Realisation ι U' V) : IsStrictMap ι f → ∃ (G : S) (g : _ → (G ⟶ V)),
-~~~
+Here $\mathbf{N1}$ denotes `tensorSubobject`.
+
+The conclusion is
+
+$$
+F \le G
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_of_cylinder_le
+    (l : tensorSubobject ι F Q ≤ tensorSubobject ι G Q) :
+    F ≤ G
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SingleFactorSections"]
+    m1["StrictConstants.Main"]
+    m2["Categories.Main"]
+    m3["RiemannHypothesis<br/>AndCodes"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[StrictConstants.SingleFactorSections](SingleFactorSections.lean) · [StrictConstants.Main](Main.lean) · [Categories.Main](../Main.lean) · [Foundations.RiemannHypothesisAndCodes](../../RiemannHypothesisAndCodes.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Frames | 3 | [StrictConstants/LimitRealisations](LimitRealisations.lean) → [Frames/WordSequences](../Frames/WordSequences.lean) |
 | Main.lean | 1 | [StrictConstants/Main](Main.lean) → [Categories/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

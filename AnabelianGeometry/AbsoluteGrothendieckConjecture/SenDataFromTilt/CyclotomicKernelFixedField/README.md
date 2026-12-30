@@ -16,17 +16,42 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [CyclotomicKernelFixedField/Main](Main.lean) → [SenDataFromTilt/Theorems](../Theorems.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L200) at line 200
+## Statement of `preTilt_sharp_zero`
 
-~~~lean
-theorem kerChi_fixed_mem_closure_eps_field (_hp3 : 3 ≤ p) {Cb : Type} [NontriviallyNormedField Cb] [IsUltrametricDist Cb]
-~~~
+In this directory, [CyclotomicKernelFixedField.SharpMap](SharpMap.lean#L21) gives the following theorem. Section variables and instances remain in scope.
 
-From [FixedElements.lean](FixedElements.lean#L239) at line 239
+The conclusion is
 
-~~~lean
-theorem exists_teichmuller_cyclotomic_approx_mod_prime (ζ : ℕ → ℂ_[p]) (hζ : ∀ m, 1 ≤ m → IsPrimitiveRoot (ζ m) (p ^ m))
-~~~
+$$
+\mathsf{TP} . \mathsf{sharp} \thinspace 0 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem preTilt_sharp_zero :
+    TP.sharp 0 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TeichmullerLifting"]
+    m1["SharpMap"]
+    m2["Statement"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ResidueField.TeichmullerLifting](../../MultiplicativeFormalGroupLeaf/ResidueField/TeichmullerLifting.lean) · [CyclotomicKernelFixedField.SharpMap](SharpMap.lean) · [Tilt.Statement](../Tilt/Statement.lean) · [CyclotomicKernelFixedField.Main](Main.lean)
 
 ## Files here
 
@@ -60,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | KummerCocycle | 2 | [CyclotomicKernelFixedField/FixedElements](FixedElements.lean) → [KummerCocycle/DenseSolutions](../KummerCocycle/DenseSolutions.lean) |
 | NormalizedTraces | 1 | [CyclotomicKernelFixedField/FixedElements](FixedElements.lean) → [NormalizedTraces/Basic](../NormalizedTraces/Basic.lean) |
 | Theorems.lean | 1 | [CyclotomicKernelFixedField/Main](Main.lean) → [SenDataFromTilt/Theorems](../Theorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

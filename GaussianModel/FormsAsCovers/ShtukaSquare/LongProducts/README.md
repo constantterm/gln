@@ -16,17 +16,47 @@ One exit from this directory is [Tower/Main](Tower/Main.lean), imported by [Shtu
 
 [Tower/Main](Tower/Main.lean) → [Flows/Square](../Flows/Square.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Tower/Main.lean](Tower/Main.lean#L192) at line 192
+## Statement of `hull_singleton_le_iff`
 
-~~~lean
-theorem HasCube.hasVolumes [NeZero d] [Nonempty σ] [Serves K F] {E : Type} [AddCommGroup E] [Module ℚ E] {x : AddChar E F} {ψ v} (h : HasCube X x ψ v) : HasVolumes X := by
-~~~
+In this directory, [LongProducts.MarkedSection](MarkedSection.lean#L79) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteRows.lean](FiniteRows.lean#L10) at line 10
+- $\lbrace Y \rbrace$
 
-~~~lean
-inductive IsProduct [DecidableEq α] (N : α → Set F) : (α → ℕ) → Set F → Prop
-~~~
+The conclusion is
+
+$$
+\mathsf{sp} \thinspace K \thinspace \lbrace x \rbrace \le Y \leftrightarrow x \in Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hull_singleton_le_iff
+    {Y} :
+    sp K {x} ≤ Y ↔ x ∈ Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OperatorHulls"]
+    m1["MarkedSection"]
+    m2["CommonDenominators"]
+    m3["Petridis"]
+    m4["GeneralSection"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LongProducts.OperatorHulls](OperatorHulls.lean) · [LongProducts.MarkedSection](MarkedSection.lean) · [Variety.CommonDenominators](../../../AllRanks/Variety/CommonDenominators.lean) · [Divisor.Petridis](../../../MaassForms/Variety/Divisor/Petridis.lean) · [LongProducts.GeneralSection](GeneralSection.lean)
 
 ## Subdirectories
 
@@ -86,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Flows | 2 | [Tower/Main](Tower/Main.lean) → [Flows/Square](../Flows/Square.lean) |
 | Towers | 2 | [LongProducts/FiniteRows](FiniteRows.lean) → [Towers/ToricCube](../Towers/ToricCube.lean) |
 | MainTheorem | 1 | [LongProducts/GeneralSection](GeneralSection.lean) → [AlgebraicClosure/SmallHeightOperators](../../MainTheorem/PiecesTheorem/AlgebraicClosure/SmallHeightOperators.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

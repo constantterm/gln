@@ -16,17 +16,48 @@ One exit from this directory is [PolynomialSize](PolynomialSize.lean), imported 
 
 [StateDescent/PolynomialSize](PolynomialSize.lean) → [VojtaInequality/GaussMapBound](../../HeightInequalities/Effective/VojtaInequality/GaussMapBound.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PolynomialSize.lean](PolynomialSize.lean#L130) at line 130
+## Statement of `pderiv_eq_zero_iff`
 
-~~~lean
-theorem smallCalculus : SmallCalculus := by
-~~~
+In this directory, [StateDescent.ExchangeRelations](ExchangeRelations.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ChainRule.lean](ChainRule.lean#L9) at line 9
+- $( o : \sigma )$
 
-~~~lean
-theorem chainRule : ChainRule := by
-~~~
+- $( p : \mathsf{MvPolynomial} \thinspace \sigma \thinspace \mathbb{Z} )$
+
+The conclusion is
+
+$$
+\mathsf{pderiv} \thinspace o \thinspace p = 0 \leftrightarrow \forall m \in p . \mathsf{support} , m \thinspace o = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pderiv_eq_zero_iff
+    (o : σ)
+    (p : MvPolynomial σ ℤ) :
+    pderiv o p = 0 ↔ ∀ m ∈ p.support, m o = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisClosureModel"]
+    m1["ExchangeRelations"]
+    m2["CramerTangentVector"]
+    m3["TangentQuotients"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[StateDescent.GaloisClosureModel](GaloisClosureModel.lean) · [StateDescent.ExchangeRelations](ExchangeRelations.lean) · [PolynomialBounds.CramerTangentVector](../../HeightInequalities/Effective/PolynomialBounds/CramerTangentVector.lean) · [Descent.TangentQuotients](../../HeightInequalities/Towers/Descent/TangentQuotients.lean)
 
 ## Files here
 
@@ -68,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ExplicitBounds | 2 | [StateDescent/GaloisClosureModel](GaloisClosureModel.lean) → [ExplicitBounds/StateStatements](../ExplicitBounds/StateStatements.lean) |
 | Vojta | 2 | [StateDescent/PolynomialSize](PolynomialSize.lean) → [RationalPoints/CoverQuotientBounds](../../Vojta/TripleExponential/RationalPoints/CoverQuotientBounds.lean) |
 | BoundedFrames | 1 | [StateDescent/Defs](Defs.lean) → [BoundedFrames/SharpInequality](../BoundedFrames/SharpInequality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

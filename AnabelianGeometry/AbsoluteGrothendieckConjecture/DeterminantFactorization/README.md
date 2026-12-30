@@ -16,17 +16,45 @@ One exit from this directory is [AssociativityTheorem](AssociativityTheorem.lean
 
 [DeterminantFactorization/AssociativityTheorem](AssociativityTheorem.lean) → [ProfiniteSurfaceGroup/Main](../ProfiniteSurfaceGroup/Main.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [AssociativityTheorem.lean](AssociativityTheorem.lean#L39) at line 39
+## Statement of `sub_cyc`
 
-~~~lean
-theorem associativityEquationRigidity_holds : AssociativityEquationRigidity := AssociativityEquation.as_main
-~~~
+In this subtree, [CuspidalDouble.SubgroupTransport](CuspidalDouble/SubgroupTransport.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntegralLogarithm/EvaluationRules.lean](IntegralLogarithm/EvaluationRules.lean#L13) at line 13
+- $( z \thinspace w : \mathsf{F1} )$
 
-~~~lean
-theorem groupRingEvaluationRules_holds : GroupRingEvaluationRules p := by
-~~~
+The conclusion is
+
+$$
+w \in \mathsf{Cyc} \thinspace z \leftrightarrow ( w : F ) \in \mathsf{Cyc} \thinspace ( z : F )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sub_cyc
+    (z w : F1) :
+    w ∈ Cyc z ↔ (w : F) ∈ Cyc (z : F)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClosedCyclicSubgroups"]
+    m1["SubgroupTransport"]
+    m2["TwoRamifiedCusps"]
+    m3["SubgroupCappedPairing"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CuspidalDouble.ClosedCyclicSubgroups](CuspidalDouble/ClosedCyclicSubgroups.lean) · [CuspidalDouble.SubgroupTransport](CuspidalDouble/SubgroupTransport.lean) · [CuspWeights.TwoRamifiedCusps](../PuncturedSurfaceWeights/CuspWeights/TwoRamifiedCusps.lean) · [CuspidalDouble.SubgroupCappedPairing](CuspidalDouble/SubgroupCappedPairing.lean)
 
 ## Subdirectories
 
@@ -84,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SurfaceQuotient | 9 | [IntegralLogarithm/JointContinuity](IntegralLogarithm/JointContinuity.lean) → [LevelRaising/Pushforward](../SurfaceQuotient/LevelRaising/Pushforward.lean) |
 | TowerOfLevels | 9 | [DeterminantFactorization/SurfaceGroupStatements](SurfaceGroupStatements.lean) → [TowerOfLevels/Defs](../TowerOfLevels/Defs.lean) |
 | AbelRelationChowForm | 5 | [DeterminantFactorization/DeterminantTheorem](DeterminantTheorem.lean) → [AbelRelationChowForm/Main](../AbelRelationChowForm/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

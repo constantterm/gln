@@ -16,17 +16,46 @@ One exit from this directory is [Equivariance](Equivariance.lean), imported by [
 
 [JacquetIntegral/Equivariance](Equivariance.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Equivariance.lean](Equivariance.lean#L26) at line 26
+## Statement of `main`
 
-~~~lean
-theorem main : LieDerivativeRules → InducedSpaceStability → WhittakerTypeLieAction → RestrictionOfDerivative → St_res → FirstRowIntegralConvergence → FirstRowIntegrationByParts → FirstRowIntegralWhittak…
-~~~
+In this directory, [JacquetIntegral.ParameterContinuity](ParameterContinuity.lean#L34) gives the following theorem. Section variables and instances remain in scope.
 
-From [Holomorphy.lean](Holomorphy.lean#L13) at line 13
+Here $\mathbf{N1}$ denotes `JapaneseBracketWeightIntegrable`, $\mathbf{N2}$ denotes `FirstRowIntegralExplicitBound`.
 
-~~~lean
-theorem main : St_res → ExponentListShiftRules → St_k2 → JapaneseBracketWeightIntegrable → St_hint → RestrictionFunctionalDerivative → FirstRowIntegralHolomorphic := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \to \mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem main :
+    JapaneseBracketWeightIntegrable → FirstRowIntegralExplicitBound
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InductiveStep"]
+    m1["ParameterContinuity"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m4["SmoothExtension"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[JacquetFunctionals.InductiveStep](../../../JacquetFunctionals/InductiveStep.lean) · [JacquetIntegral.ParameterContinuity](ParameterContinuity.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean) · [Preliminaries.SmoothExtension](../Preliminaries/SmoothExtension.lean)
 
 ## Files here
 
@@ -65,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanRankinSelberg | 2 | [JacquetIntegral/IntegrationByParts](IntegrationByParts.lean) → [IwasawaBounds/GramDeterminants](../../ArchimedeanRankinSelberg/IwasawaBounds/GramDeterminants.lean) |
 | Restriction | 2 | [JacquetIntegral/Bound](Bound.lean) → [Restriction/OpenCellBound](../Restriction/OpenCellBound.lean) |
 | Preliminaries | 1 | [JacquetIntegral/WeightedDerivativeBound](WeightedDerivativeBound.lean) → [Preliminaries/BumpFunctions](../Preliminaries/BumpFunctions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

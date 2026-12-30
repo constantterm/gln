@@ -16,17 +16,70 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [RelatorObstruction/Main](Main.lean) → [SurfaceQuotient/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L28) at line 28
+## Statement of `d2_van`
 
-~~~lean
-theorem relator_obstruction : CorestrictedCupProductUnitMulForm p := by
-~~~
+In this directory, [RelatorObstruction.RelatorValue](RelatorValue.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExtensionCriterion.lean](ExtensionCriterion.lean#L57) at line 57
+- $[ \mathbf{N1} \thinspace \Phi ]$
 
-~~~lean
-theorem d2_ker (hP : ProP p Φ) {g d : ℕ} (x : ProPSurfaceGroupDuality.Gen g 0 → Φ) (e : Fin d ≃ ProPSurfaceGroupDuality.Gen g 0)
-~~~
+- $[ \mathsf{T2Space} \thinspace M ]$
+
+- $( R : \mathsf{Subgroup} \thinspace \Phi )$
+
+- $( r : \Phi )$
+
+- $( \mathsf{hR} : ( \mathsf{Subgroup} . \mathsf{normalClosure} \thinspace \lbrace r \rbrace ) . \mathbf{N2} = R )$
+
+- $( \beta : \Phi \to M )$
+
+- $( h \beta : \mathsf{Inv} \thinspace R \thinspace \top \thinspace \beta )$
+
+- $( \mathsf{h0} : \beta \thinspace r = 0 )$
+
+Here $\mathbf{N1}$ denotes `IsTopologicalGroup`, $\mathbf{N2}$ denotes `topologicalClosure`.
+
+The conclusion is
+
+$$
+\forall y \in R , \beta \thinspace y = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem d2_van
+    [IsTopologicalGroup Φ]
+    [T2Space M]
+    (R : Subgroup Φ)
+    (r : Φ)
+    (hR : (Subgroup.normalClosure {r}).topologicalClosure = R)
+    (β : Φ → M)
+    (hβ : Inv R ⊤ β)
+    (h0 : β r = 0) :
+    ∀ y ∈ R, β y = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GroupStatement"]
+    m1["RelatorValue"]
+    m2["ExtensionCriterion"]
+    m3["SurfaceQuotient.Main"]
+    m4["RelatorObstruction.Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Assembly.GroupStatement](../Assembly/GroupStatement.lean) · [RelatorObstruction.RelatorValue](RelatorValue.lean) · [RelatorObstruction.ExtensionCriterion](ExtensionCriterion.lean) · [SurfaceQuotient.Main](../Main.lean) · [RelatorObstruction.Main](Main.lean)
 
 ## Files here
 
@@ -60,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Conclusion | 1 | [RelatorObstruction/ExtensionCriterion](ExtensionCriterion.lean) → [Conclusion/Main](../Conclusion/Main.lean) |
 | IntegralClasses | 1 | [RelatorObstruction/ExtensionCriterion](ExtensionCriterion.lean) → [IntegralClasses/CosetFunctions](../IntegralClasses/CosetFunctions.lean) |
 | Main.lean | 1 | [RelatorObstruction/Main](Main.lean) → [SurfaceQuotient/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

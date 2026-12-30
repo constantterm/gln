@@ -16,17 +16,53 @@ One exit from this directory is [SenOperator/Finiteness](SenOperator/Finiteness.
 
 [SenOperator/Finiteness](SenOperator/Finiteness.lean) → [LemmasPart01/Part05](../../Monodromy/LemmasPart01/Part05.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SenOperator/Finiteness.lean](SenOperator/Finiteness.lean#L84) at line 84
+## Statement of `z_fr`
 
-~~~lean
-theorem sen_fin {p : ℕ} [Fact p.Prime] (hp : p ≠ 2) {H : Subgroup (AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal.padicInertiaSubgroup p)} (o : IsOpen (H : Set (padicInertiaSubgroup p))) {ι : T…
-~~~
+In this subtree, [Lemmas.Part21](Lemmas/Part21.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SenOperator/AxSenTate.lean](SenOperator/AxSenTate.lean#L38) at line 38
+- $\lbrace a \rbrace$
 
-~~~lean
-theorem sen_ax (hp : p.Prime) (p3 : 3 ≤ p) (np : ‖(p : K)‖ = (p : ℝ)⁻¹) (iso : ∀ (g : Γ) (y : K), ‖g • y‖ = ‖y‖) (n : ℕ) : ∀ (x : K) (O : Finset K), #O = n → (∀ v, v ∈ O ↔ ∃ g : Γ, g • x = v) → ∀ ε : ℝ,…
-~~~
+- $( m : a \in L )$
+
+- $( l : w \thinspace a \le 1 )$
+
+The conclusion is
+
+$$
+\exists b \in W . A , w \thinspace b = 1 \land a \cdot b \in W . A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem z_fr
+    {a}
+    (m : a ∈ L)
+    (l : w a ≤ 1) :
+    ∃ b ∈ W.A, w b = 1 ∧ a * b ∈ W.A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part20"]
+    m1["Part21"]
+    m2["Part23"]
+    m3["Part18"]
+    m4["Part07"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Lemmas.Part20](Lemmas/Part20.lean) · [Lemmas.Part21](Lemmas/Part21.lean) · [Section02.Part23](../../Curves/LemmasTwenty/Section02/Part23.lean) · [Section02.Part18](../../Curves/LemmasTwenty/Section02/Part18.lean) · [Lemmas.Part07](Lemmas/Part07.lean)
 
 ## Subdirectories
 
@@ -67,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 2 | [Lemmas/Part01](Lemmas/Part01.lean) → [InfiniteGeometricImage/Main](../Main.lean) |
 | WeightsOfLogarithms | 2 | [SenOperator/Finiteness](SenOperator/Finiteness.lean) → [Triangularization/Part01](../WeightsOfLogarithms/Triangularization/Part01.lean) |
 | CurvesOverTowers | 1 | [Lemmas/Part15](Lemmas/Part15.lean) → [ClassesWithoutForms/Lemmas](../../CurvesOverTowers/GraphsAndZeros/ClassesWithoutForms/Lemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

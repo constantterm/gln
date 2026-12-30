@@ -16,11 +16,47 @@ One exit from this directory is [DrinfeldTangentSpaceDimensionOfSmooth](Drinfeld
 
 [TangentSpaces/DrinfeldTangentSpaceDimensionOfSmooth](DrinfeldTangentSpaceDimensionOfSmooth.lean) → [Torsion/JacobianDualNumberTorsionPoint](../../AbelianVarieties/Torsion/JacobianDualNumberTorsionPoint.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [DrinfeldTangentSpaceDimensionOfSmooth.lean](DrinfeldTangentSpaceDimensionOfSmooth.lean#L637) at line 637
+## Statement of `mul_one`
 
-~~~lean
-theorem CerednikDrinfeld.QM.finrank_eq_of_range_iff_isTangentVector_of_smoothOfRelativeDimension
-~~~
+In this directory, [TangentSpaces.DrinfeldTangentSpaceDimensionOfSmooth](DrinfeldTangentSpaceDimensionOfSmooth.lean#L116) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( t : \mathsf{TJ} \thinspace L \thinspace k \thinspace \mathsf{sk} \thinspace M )$
+
+The conclusion is
+
+$$
+\mathsf{mul} \thinspace t \thinspace \mathsf{one} = t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mul_one
+    (t : TJ L k sk M) :
+    mul t one = t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["DrinfeldTangentSpace<br/>DimensionOfSmooth"]
+    m2["FakeEllipticModuli"]
+    m3["LinearMapOf<br/>SquareZeroLift"]
+    m4["JacobianDual<br/>NumberTorsionPoint"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [TangentSpaces.DrinfeldTangentSpaceDimensionOfSmooth](DrinfeldTangentSpaceDimensionOfSmooth.lean) · [CerednikDrinfeld.FakeEllipticModuli](../../../Definitions/CerednikDrinfeld/FakeEllipticModuli.lean) · [Cotangent.LinearMapOfSquareZeroLift](../../Algebra/Cotangent/LinearMapOfSquareZeroLift.lean) · [Torsion.JacobianDualNumberTorsionPoint](../../AbelianVarieties/Torsion/JacobianDualNumberTorsionPoint.lean)
 
 ## Files here
 
@@ -47,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AbelianVarieties | 1 | [TangentSpaces/DrinfeldTangentSpaceDimensionOfSmooth](DrinfeldTangentSpaceDimensionOfSmooth.lean) → [Torsion/JacobianDualNumberTorsionPoint](../../AbelianVarieties/Torsion/JacobianDualNumberTorsionPoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

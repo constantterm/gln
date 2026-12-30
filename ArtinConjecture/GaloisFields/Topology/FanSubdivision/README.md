@@ -16,17 +16,53 @@ One exit from this directory is [BarycentricSubdivision](BarycentricSubdivision.
 
 [FanSubdivision/BarycentricSubdivision](BarycentricSubdivision.lean) → [InvariantFans/PolyhedralFanOnRays](../InvariantFans/PolyhedralFanOnRays.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BarycentricSubdivision.lean](BarycentricSubdivision.lean#L89) at line 89
+## Statement of `exists_mem_positiveCone`
 
-~~~lean
-theorem barySub_holds : ArtinGalois.TFan.BarySub := by
-~~~
+In this directory, [FanSubdivision.Chains](Chains.lean#L84) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FanExistence.lean](FanExistence.lean#L19) at line 19
+- $( \mathsf{hP} : \mathbf{N1} \thinspace \Omega \thinspace P )$
 
-~~~lean
-theorem fanJoinP_holds : ArtinGalois.TFan.FanJoinP := by
-~~~
+- $\lbrace x : E \rbrace$
+
+- $( \mathsf{hx} : x \in \Omega )$
+
+Here $\mathbf{N1}$ denotes `IsPolyhedralFan`.
+
+The conclusion is
+
+$$
+\exists F \in P , x \in \mathsf{PositiveCone}_{2} \thinspace F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_positiveCone
+    (hP : IsPolyhedralFan Ω P)
+    {x : E}
+    (hx : x ∈ Ω) :
+    ∃ F ∈ P, x ∈ PositiveCone₂ F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Barycentres"]
+    m1["Chains"]
+    m2["BarycentricSubdivision"]
+    m3["PolyhedralFanOnRays"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[FanSubdivision.Barycentres](Barycentres.lean) · [FanSubdivision.Chains](Chains.lean) · [FanSubdivision.BarycentricSubdivision](BarycentricSubdivision.lean) · [InvariantFans.PolyhedralFanOnRays](../InvariantFans/PolyhedralFanOnRays.lean)
 
 ## Files here
 
@@ -69,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 4 | [FanSubdivision/BarycentricSubdivision](BarycentricSubdivision.lean) → [SimplicialFans/Main](../../../SolubleLayers/AutomorphicForms/SimplicialFans/Main.lean) |
 | SimplicialFans | 3 | [FanSubdivision/BarycentricSubdivision](BarycentricSubdivision.lean) → [SimplicialFans/OrderedFanFaceToFace](../SimplicialFans/OrderedFanFaceToFace.lean) |
 | InvariantFans | 1 | [FanSubdivision/BarycentricSubdivision](BarycentricSubdivision.lean) → [InvariantFans/PolyhedralFanOnRays](../InvariantFans/PolyhedralFanOnRays.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

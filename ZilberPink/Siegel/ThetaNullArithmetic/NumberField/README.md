@@ -16,17 +16,49 @@ One exit from this directory is [LevelFourNulls](LevelFourNulls.lean), imported 
 
 [NumberField/LevelFourNulls](LevelFourNulls.lean) → [GaloisAction/Part03](../../GaloisAction/Part03.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LevelFourNulls.lean](LevelFourNulls.lean#L173) at line 173
+## Statement of `ex_add`
 
-~~~lean
-lemma isAlgebraic_un₂ (H : SiegelNullsSystem) {M l : ℕ} (hM : 4 ∣ M) (M0 : 0 < M) (l0 : l ≠ 0) {τ : Pt g} (hτ : τ ∈ siegel g) {c₀ : LevelCharacteristic g M}
-~~~
+In this directory, [NumberField.LevelFourNulls](LevelFourNulls.lean#L14) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ComplexAutomorphisms.lean](ComplexAutomorphisms.lean#L252) at line 252
+- $( a \thinspace b : \mathbb{C} )$
 
-~~~lean
-lemma tr (A : Aut) (O O' : ValuationSubring ℂ) {p : ℕ} (p0 : p ≠ 0) (hp : O.valuation (p : ℂ) < 1)
-~~~
+The conclusion is
+
+$$
+\mathsf{ex} \thinspace ( a + b ) = \mathsf{ex} \thinspace a \cdot \mathsf{ex} \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma ex_add
+    (a b : ℂ) :
+    ex (a + b) = ex a * ex b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ComplexAutomorphisms"]
+    m1["LevelFourNulls"]
+    m2["ArithmeticStatements"]
+    m3["NumberField.Part03"]
+    m4["GaloisAction.Part03"]
+    m5["FixedModuloMaximalIdeal"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[NumberField.ComplexAutomorphisms](ComplexAutomorphisms.lean) · [NumberField.LevelFourNulls](LevelFourNulls.lean) · [HeightBound.ArithmeticStatements](../../HeightBound/ArithmeticStatements.lean) · [NumberField.Part03](Part03.lean) · [GaloisAction.Part03](../../GaloisAction/Part03.lean) · [Valuation.FixedModuloMaximalIdeal](../Valuation/FixedModuloMaximalIdeal.lean)
 
 ## Files here
 
@@ -56,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Local | 2 | [NumberField/Part03](Part03.lean) → [Local/IntegralFunctions](../Local/IntegralFunctions.lean) |
 | GaloisAction | 1 | [NumberField/LevelFourNulls](LevelFourNulls.lean) → [GaloisAction/Part03](../../GaloisAction/Part03.lean) |
 | Valuation | 1 | [NumberField/LevelFourNulls](LevelFourNulls.lean) → [Valuation/FixedModuloMaximalIdeal](../Valuation/FixedModuloMaximalIdeal.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

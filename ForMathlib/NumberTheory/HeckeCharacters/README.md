@@ -16,17 +16,48 @@ One exit from this directory is [Defs](Defs.lean), imported by [NumberTheory/Hec
 
 [HeckeCharacters/Defs](Defs.lean) → [HeckeL/Defs](../HeckeL/Defs.lean) → … 11 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L103) at line 103
+## Statement of `phase_add`
 
-~~~lean
-theorem mem_idealsUpTo {X : ℝ} (hX : 0 ≤ X) {a : Ideal (𝓞 K)} :
-~~~
+In this directory, [HeckeCharacters.InfinityChar](InfinityChar.lean#L91) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TotallyPositive/Residues.lean](TotallyPositive/Residues.lean#L18) at line 18
+- $( \sigma \thinspace \tau : \mathsf{InfinityType} \thinspace K )$
 
-~~~lean
-theorem exists_isTotallyPositive_mul {q : Ideal (𝓞 K)} (hq : q ≠ ⊥) (r : 𝓞 K) {x : 𝓞 K}
-~~~
+- $( x : K )$
+
+The conclusion is
+
+$$
+\mathsf{phase} \thinspace ( \sigma + \tau ) \thinspace x = \mathsf{phase} \thinspace \sigma \thinspace x + \mathsf{phase} \thinspace \tau \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem phase_add
+    (σ τ : InfinityType K)
+    (x : K) :
+    phase (σ + τ) x = phase σ x + phase τ x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["InfinityChar"]
+    m2["Generators"]
+    m3["RayClass"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Proof.Defs](Proof/Defs.lean) · [HeckeCharacters.InfinityChar](InfinityChar.lean) · [HeckeCharacters.Generators](Generators.lean) · [HeckeCharacters.RayClass](RayClass.lean)
 
 ## Subdirectories
 
@@ -58,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FrobeniusPrimes | 1 | [TotallyPositive/Defs](TotallyPositive/Defs.lean) → [FrobeniusPrimes/NormCongruence](../FrobeniusPrimes/NormCongruence.lean) |
 | Nagell | 1 | [HeckeCharacters/Defs](Defs.lean) → [Nagell/IdealSums](../Nagell/IdealSums.lean) |
 | RayClassFields | 1 | [TotallyPositive/Residues](TotallyPositive/Residues.lean) → [RayClassFields/Ideals](../RayClassFields/Ideals.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

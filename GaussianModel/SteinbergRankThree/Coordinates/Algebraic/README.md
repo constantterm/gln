@@ -16,17 +16,49 @@ One exit from this directory is [GroundField](GroundField.lean), imported by [St
 
 [Algebraic/GroundField](GroundField.lean) → [Frames/Main](../../Frames/Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GroundField.lean](GroundField.lean#L25) at line 25
+## Statement of `mem_exponents`
 
-~~~lean
-theorem presents (S : Surface 𝔊.K 𝔾 Lam.Point) (f : Lam.frames 𝔊.K ⊆ S.frames) : Presents S :=
-~~~
+In this subtree, [Theta.TaylorPolynomial](Theta/TaylorPolynomial.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FaithfulAction.lean](FaithfulAction.lean#L36) at line 36
+- $\lbrace e \rbrace$
 
-~~~lean
-theorem Presents.exists_act_ne {g : G} (n : g ≠ 1) :
-~~~
+The conclusion is
+
+$$
+e \in \mathsf{exponents} \thinspace r \leftrightarrow e . \mathsf{degree} \lt r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_exponents
+    {e} :
+    e ∈ exponents r ↔ e.degree < r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["TaylorPolynomial"]
+    m2["FibrePolynomial"]
+    m3["TaylorPolynomials"]
+    m4["Coefficients"]
+    m5["JetDepth"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Theta.Defs](Theta/Defs.lean) · [Theta.TaylorPolynomial](Theta/TaylorPolynomial.lean) · [Theta.FibrePolynomial](Theta/FibrePolynomial.lean) · [Ordinary.TaylorPolynomials](../../Lamination/Ordinary/TaylorPolynomials.lean) · [UpperBound.Coefficients](UpperBound/Coefficients.lean) · [LowerBound.JetDepth](LowerBound/JetDepth.lean)
 
 ## Subdirectories
 
@@ -82,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Separation | 4 | [CoordinateFunctions/Generation](CoordinateFunctions/Generation.lean) → [SeparatingCoordinate/GenericDistances](../../Separation/SpecialFibre/Polynomials/SeparatingCoordinate/GenericDistances.lean) |
 | Generation | 3 | [Algebraic/FaithfulAction](FaithfulAction.lean) → [Generation/Main](../../Generation/Main.lean) |
 | Shimura | 2 | [CoordinateFunctions/Main](CoordinateFunctions/Main.lean) → [Shimura/ShimuraReciprocity](../../Shimura/ShimuraReciprocity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,62 @@ One exit from this directory is [Avoidance](Avoidance.lean), imported by [Assemb
 
 [GeneralPoints/Avoidance](Avoidance.lean) → [Implications/Part02](../../Assembly/Implications/Part02.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Avoidance.lean](Avoidance.lean#L15) at line 15
+## Statement of `mem_principal_of_inL_of_deg_eq_zero`
 
-~~~lean
-theorem placeDivisorSixthStatement_of_genericValues (hGv : GenericValuesStatement) (hPv : PlaceDivisorSecondStatement) : PlaceDivisorSixthStatement := by
-~~~
+In this directory, [GeneralPoints.PrincipalDivisor](PrincipalDivisor.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Connectedness.lean](Connectedness.lean#L14) at line 14
+- $( \mathsf{hF} : \mathsf{IsFunField} \thinspace \mathsf{kb} \thinspace F )$
 
-~~~lean
-theorem cnn_of (hAv : PlaceDivisorSixthStatement) : Cnn := by
-~~~
+- $\lbrace A : \mathsf{HDiv} \thinspace \mathsf{kb} \thinspace F \rbrace$
+
+- $( \mathsf{hA} : \mathsf{HDiv} . \mathsf{deg} \thinspace A = 0 )$
+
+- $\lbrace f : F \rbrace$
+
+- $( \mathsf{hf0} : f \ne 0 )$
+
+- $( \mathsf{hf} : \mathsf{InL} \thinspace A \thinspace f )$
+
+The conclusion is
+
+$$
+A \in \mathsf{Prin} \thinspace \mathsf{kb} \thinspace F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_principal_of_inL_of_deg_eq_zero
+    (hF : IsFunField kb F)
+    {A : HDiv kb F}
+    (hA : HDiv.deg A = 0)
+    {f : F}
+    (hf0 : f ≠ 0)
+    (hf : InL A f) :
+    A ∈ Prin kb F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RiemannRoch"]
+    m1["PrincipalDivisor"]
+    m2["CanonicalDivisor"]
+    m3["DimensionDrop"]
+    m4["CanonicalPlusPoint"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[CharacterSumVanishing.RiemannRoch](../../LFunctions/CharacterSumVanishing/RiemannRoch.lean) · [GeneralPoints.PrincipalDivisor](PrincipalDivisor.lean) · [GenericPoints.CanonicalDivisor](../GenericPoints/CanonicalDivisor.lean) · [GeneralPoints.DimensionDrop](DimensionDrop.lean) · [ThetaSymmetry.CanonicalPlusPoint](../ThetaSymmetry/CanonicalPlusPoint.lean)
 
 ## Files here
 
@@ -65,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DeterminantSymmetry | 1 | [GeneralPoints/AvoidanceLemmas](AvoidanceLemmas.lean) → [DeterminantSymmetry/ClosedSubfields](../DeterminantSymmetry/ClosedSubfields.lean) |
 | DiagonalVanishingOrder | 1 | [GeneralPoints/AvoidanceLemmas](AvoidanceLemmas.lean) → [DiagonalVanishingOrder/GenericPoint](../DiagonalVanishingOrder/GenericPoint.lean) |
 | ThetaSymmetry | 1 | [GeneralPoints/PrincipalDivisor](PrincipalDivisor.lean) → [ThetaSymmetry/CanonicalPlusPoint](../ThetaSymmetry/CanonicalPlusPoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

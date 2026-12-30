@@ -16,17 +16,49 @@ One exit from this directory is [PadicRank](PadicRank.lean), imported by [ClassF
 
 [ResidualImage/PadicRank](PadicRank.lean) → [PadicHomomorphisms/RationalRankOne](../../ClassFieldTheory/PadicHomomorphisms/RationalRankOne.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PadicRank.lean](PadicRank.lean#L11) at line 11
+## Statement of `omega_eq_one_or_neg_one₃`
 
-~~~lean
-def CycOne : Prop := ∀ (p : ℕ) [Fact p.Prime] (m1 m2 : AbsGaloisRat → ℚ_[p]), (∀ x y, m1 (x * y) = m1 x + m1 y) →
-~~~
+In a related module on the import path, [Reflections.FixedIndex](../../GaloisRepresentations/Reflections/FixedIndex.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AbsoluteIrreducibility.lean](AbsoluteIrreducibility.lean#L12) at line 12
+- $( g : \mathsf{AbsGaloisRat} )$
 
-~~~lean
-def ForAllAuxiliaryFieldData (X : ∀ (p : ℕ) [Fact p.Prime] (d1 : I1) (d2 : I2 d1) (d3 : I3 p d1 d2) (d4 : I4 d3) (d5 : I5 d4) (d6 : I6 d5)
-~~~
+The conclusion is
+
+$$
+\mathsf{d2} . \omega \thinspace g = 1 \lor \mathsf{d2} . \omega \thinspace g = - 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem omega_eq_one_or_neg_one₃
+    (g : AbsGaloisRat) :
+    d2.ω g = 1 ∨ d2.ω g = -1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ComplexConjugation"]
+    m1["FixedIndex"]
+    m2["EigenvalueRestricted"]
+    m3["EigenvalueComplex<br/>Conjugation"]
+    m4["AbsolutelyIrreducible"]
+    m5["ConjugateValues"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m4 --> m1
+    m5 --> m1
+```
+
+[ResidualImage.ComplexConjugation](ComplexConjugation.lean) · [Reflections.FixedIndex](../../GaloisRepresentations/Reflections/FixedIndex.lean) · [ResidualImage.EigenvalueRestricted](EigenvalueRestricted.lean) · [ResidualImage.EigenvalueComplexConjugation](EigenvalueComplexConjugation.lean) · [InducedIrreducibility.AbsolutelyIrreducible](../../GaloisRepresentations/InducedIrreducibility/AbsolutelyIrreducible.lean) · [DistinctConjugates.ConjugateValues](../../GaloisRepresentations/DistinctConjugates/ConjugateValues.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GlobalData | 2 | [ResidualImage/AbsoluteIrreducibility](AbsoluteIrreducibility.lean) → [GlobalData/AxisData](../GlobalData/AxisData.lean) |
 | Automorphy | 1 | [ResidualImage/AnticyclotomicExtension](AnticyclotomicExtension.lean) → [Automorphy/QuadraticExtensionCase](../Automorphy/QuadraticExtensionCase.lean) |
 | NumberFields | 1 | [ResidualImage/Omega](Omega.lean) → [ProsolubleField/DiagonalEnumeration](../../NumberFields/ProsolubleField/DiagonalEnumeration.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [FibreColumn](FibreColumn.lean), imported by [Li
 
 [EndColumn/FibreColumn](FibreColumn.lean) → [RigidFaces/GenericFibrePoint](../RigidFaces/GenericFibrePoint.lean) → … 13 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [FibreColumn.lean](FibreColumn.lean#L136) at line 136
+## Statement of `exists_eta`
 
-~~~lean
-theorem far_corank (h : IsBase A 𝔶) (en : IsEnd C.c C.k l) {𝔠} {𝔭 : D.K.Lev → Ideal (𝒰 O D.K n)} (eq : ∀ S, 𝔭 S = sat (fibre S 𝔶 𝔠 C) 𝔶)
-~~~
+In this directory, [EndColumn.NilpotentIdeal](NilpotentIdeal.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Simple.lean](Simple.lean#L45) at line 45
+- $[ \mathsf{Nontrivial} \thinspace R ]$
 
-~~~lean
-theorem sums_column (e : C.k' = 0) (q : 𝔰.IsPrime) (l : (zer D b {C.edge}).all O n S ≤ 𝔰) (ch : (p : 𝒰 O D.K n) ∈ 𝔰) (t : ∀ j, (uS O D.K n).t j ∈ 𝔰) {Y : Type} [CommRing Y]
-~~~
+- $( f : R [ X ] )$
+
+The conclusion is
+
+$$
+\exists \eta , ( \mathsf{aeval} \thinspace a \thinspace f ) . y = \mathsf{orderPolyShift} \thinspace 0 \thinspace \eta \thinspace a . y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eta
+    [Nontrivial R]
+    (f : R[X]) :
+    ∃ η, (aeval a f).y = orderPolyShift 0 η a.y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Summand"]
+    m1["NilpotentIdeal"]
+    m2["AlgebraRepresentations"]
+    m3["FlowFixesSummand"]
+    m4["GroupRingLemmaKey"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Summands.Summand](../../../RankInduction/Summands/Summand.lean) · [EndColumn.NilpotentIdeal](NilpotentIdeal.lean) · [DualCocycles.AlgebraRepresentations](../../../../GaloisPoints/DualCocycles/AlgebraRepresentations.lean) · [EndColumn.FlowFixesSummand](FlowFixesSummand.lean) · [EndColumn.GroupRingLemmaKey](GroupRingLemmaKey.lean)
 
 ## Files here
 
@@ -60,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RigidFaces | 2 | [EndColumn/FibreColumn](FibreColumn.lean) → [RigidFaces/GenericFibrePoint](../RigidFaces/GenericFibrePoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

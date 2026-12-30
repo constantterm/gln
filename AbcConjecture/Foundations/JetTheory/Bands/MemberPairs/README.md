@@ -16,17 +16,50 @@ One exit from this directory is [CompatibleMembers](CompatibleMembers.lean), imp
 
 [MemberPairs/CompatibleMembers](CompatibleMembers.lean) → [Bands/MemberOperations](../MemberOperations.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CompatibleMembers.lean](CompatibleMembers.lean#L137) at line 137
+## Statement of `exists_eStar_ne`
 
-~~~lean
-theorem tendsto_box [Hadamard E] (hx : Tendsto x atTop (𝓝 x')) (hy : Tendsto y atTop (𝓝 y')) :
-~~~
+In this directory, [MemberPairs.LinearAlgebra](LinearAlgebra.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LinearAlgebra.lean](LinearAlgebra.lean#L52) at line 52
+- $\lbrace v : \mathsf{Vec} \thinspace p \rbrace$
 
-~~~lean
-theorem dual_node (s : OnePoint (ZMod p)) :
-~~~
+- $( \mathsf{hv} : v \ne 0 )$
+
+The conclusion is
+
+$$
+\exists i , \mathsf{eStar} \thinspace p \thinspace i \thinspace v \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eStar_ne
+    {v : Vec p}
+    (hv : v ≠ 0) :
+    ∃ i, eStar p i v ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FinitaryGroup"]
+    m1["LinearAlgebra"]
+    m2["CompatibleMembers"]
+    m3["DiagonalAction"]
+    m4["MemberOperations"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Bands.FinitaryGroup](../FinitaryGroup.lean) · [MemberPairs.LinearAlgebra](LinearAlgebra.lean) · [MemberPairs.CompatibleMembers](CompatibleMembers.lean) · [PowerMap.DiagonalAction](../../PowerMap/DiagonalAction.lean) · [Bands.MemberOperations](../MemberOperations.lean)
 
 ## Files here
 
@@ -54,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MemberOperations.lean | 1 | [MemberPairs/CompatibleMembers](CompatibleMembers.lean) → [Bands/MemberOperations](../MemberOperations.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

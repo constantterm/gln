@@ -16,17 +16,45 @@ One exit from this directory is [Ultraproducts](Ultraproducts.lean), imported by
 
 [Copies/Ultraproducts](Ultraproducts.lean) → [TowerProperties/FaithfulGenericPoint](../../Model/RationalFrames/TowerProperties/FaithfulGenericPoint.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Ultraproducts.lean](Ultraproducts.lean#L66) at line 66
+## Statement of `Copying.stableBy_iff`
 
-~~~lean
-theorem exact_ultrapower [Countable I] {T U : Frame Ω G P} (h : T.IsCopy U) {𝒰 : Ultrafilter ℕ} (l : (𝒰 : Filter ℕ) ≤ atTop) (E : I → Key G P) :
-~~~
+In this directory, [Copies.SameExpression](SameExpression.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Ranks.lean](Ranks.lean#L135) at line 135
+- $\lbrace e : \Omega . \mathsf{Map} \thinspace \mathsf{Unit} \thinspace \mathsf{Unit} \rbrace$
 
-~~~lean
-theorem le (s : Same T U R X Y) (s' : Same T U R X' Y') (y : Y ≤ (joint U).pow ι) (l : X ≤ X') : Y ≤ Y' := by
-~~~
+The conclusion is
+
+$$
+\mathsf{stableBy} \thinspace e \thinspace X \leftrightarrow \mathsf{carry} \thinspace e . \mathsf{graph} \thinspace X \le X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Copying.stableBy_iff
+    {e : Ω.Map Unit Unit} :
+    stableBy e X ↔ carry e.graph X ≤ X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["SameExpression"]
+    m2["Coordinatewise<br/>Isomorphism"]
+    m3["Ranks"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Copies.Basic](Basic.lean) · [Copies.SameExpression](SameExpression.lean) · [Copies.CoordinatewiseIsomorphism](../../../SteinbergRankThree/Surface/Copies/CoordinatewiseIsomorphism.lean) · [Copies.Ranks](Ranks.lean)
 
 ## Files here
 
@@ -60,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Model | 1 | [Copies/Ultraproducts](Ultraproducts.lean) → [TowerProperties/FaithfulGenericPoint](../../Model/RationalFrames/TowerProperties/FaithfulGenericPoint.lean) |
 | RationalFrames | 1 | [Copies/Ultraproducts](Ultraproducts.lean) → [RationalFrames/Ultrapower](../RationalFrames/Ultrapower.lean) |
 | Similarity | 1 | [Copies/Isomorphisms](Isomorphisms.lean) → [Similarity/RankLimits](../Similarity/RankLimits.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

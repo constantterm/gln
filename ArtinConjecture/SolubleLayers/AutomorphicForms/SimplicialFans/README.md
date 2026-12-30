@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Rel
 
 [SimplicialFans/Main](Main.lean) → [RelativeCycles/SimplicialFan](../../LinearMethod/RelativeCycles/SimplicialFan.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L16) at line 16
+## Statement of `act_mul`
 
-~~~lean
-theorem PFanRaysU_holds : ArtinGalois.TFanR.PFanRaysU := fun _ _ _ _ _ _ _ _ o pr det =>
-~~~
+In this directory, [SimplicialFans.InvariantNet](InvariantNet.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConvexHull.lean](ConvexHull.lean#L158) at line 158
+- $( \gamma \thinspace \delta : G )$
 
-~~~lean
-theorem faces_invariant (h : ∀ γ, ∀ s ∈ S, act γ s ∈ S) : IsInvariantPolyhedralFan act {F | F.Nonempty ∧ ∃ ℓ, Face S ℓ F} := fun γ F ⟨n, ℓ, f⟩ => by
-~~~
+The conclusion is
+
+$$
+\mathsf{act} \thinspace ( \gamma \cdot \delta ) \thinspace x = \mathsf{act} \thinspace \gamma \thinspace ( \mathsf{act} \thinspace \delta \thinspace x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem act_mul
+    (γ δ : G) :
+    act (γ * δ) x = act γ (act δ x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProperOnRays"]
+    m1["InvariantNet"]
+    m2["ConvexHull"]
+    m3["PolyhedralFanStatements"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[InvariantFans.ProperOnRays](../../../GaloisFields/Topology/InvariantFans/ProperOnRays.lean) · [SimplicialFans.InvariantNet](InvariantNet.lean) · [SimplicialFans.ConvexHull](ConvexHull.lean) · [InvariantFans.PolyhedralFanStatements](../../../GaloisFields/Topology/InvariantFans/PolyhedralFanStatements.lean) · [SimplicialFans.Main](Main.lean)
 
 ## Files here
 
@@ -54,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LinearMethod | 1 | [SimplicialFans/Main](Main.lean) → [RelativeCycles/SimplicialFan](../../LinearMethod/RelativeCycles/SimplicialFan.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

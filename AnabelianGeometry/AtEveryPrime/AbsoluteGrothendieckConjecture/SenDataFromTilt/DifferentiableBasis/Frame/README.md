@@ -16,17 +16,49 @@ One exit from this directory is [DerivativeExtension](DerivativeExtension.lean),
 
 [Frame/DerivativeExtension](DerivativeExtension.lean) → [DifferentiableBasis/Theorem](../Theorem.lean) → … 8 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [DerivativeExtension.lean](DerivativeExtension.lean#L12) at line 12
+## Statement of `frameUniformDerivative_of_two_le_atEveryPrime`
 
-~~~lean
-theorem frameUniformDerivative_of_two_le_atEveryPrime (hp3 : 2 ≤ p) : frameUniformDerivative p := by
-~~~
+In this directory, [Frame.DerivativeExtension](DerivativeExtension.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L12) at line 12
+- $( \mathsf{hp3} : 2 \le p )$
 
-~~~lean
-theorem existsDifferentiableBasis_of_frame_atEveryPrime (hF0 : existsIntegralFixedBasis p) (hLin : decompletionProductFamilyAtEveryPrime p) (hFr : frameColumnsInvertible p)
-~~~
+Here $\mathbf{N1}$ denotes `frameUniformDerivative`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem frameUniformDerivative_of_two_le_atEveryPrime
+    (hp3 : 2 ≤ p) :
+    frameUniformDerivative p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.SenData<br/>FromTilt.DifferentiableBasis.Frame.DerivativeExtension"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.SenData<br/>FromTilt.DifferentiableBasis.Frame.DerivativeExtension"]
+    m2["ScalarDerivative"]
+    m3["Continuity"]
+    m4["Theorem"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Frame.DerivativeExtension](../../../../../AbsoluteGrothendieckConjecture/SenDataFromTilt/DifferentiableBasis/Frame/DerivativeExtension.lean) · [Frame.DerivativeExtension](DerivativeExtension.lean) · [MatrixPower.ScalarDerivative](../MatrixPower/ScalarDerivative.lean) · [Transfer.Continuity](../Transfer/Continuity.lean) · [DifferentiableBasis.Theorem](../Theorem.lean)
 
 ## Files here
 
@@ -56,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Theorem.lean | 2 | [Frame/DerivativeExtension](DerivativeExtension.lean) → [DifferentiableBasis/Theorem](../Theorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

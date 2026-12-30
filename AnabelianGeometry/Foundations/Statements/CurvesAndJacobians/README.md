@@ -16,17 +16,49 @@ One exit from this directory is [TowerPairs](TowerPairs.lean), imported by [Curv
 
 [CurvesAndJacobians/TowerPairs](TowerPairs.lean) → [DivisorPullbackPushforward/Statement](../../Curves/DivisorPullbackPushforward/Statement.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TowerPairs.lean](TowerPairs.lean#L14) at line 14
+## Statement of `divisorMap_surjective₂`
 
-~~~lean
-structure T2 (K k : Type) [Field K] [Field k] [Algebra K k] where
-~~~
+In a related module on the import path, [TwistedTowers.GenusInvariance](../../Curves/TwistedTowers/GenusInvariance.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaloisActionOnJacobian.lean](GaloisActionOnJacobian.lean#L18) at line 18
+- $( D^{\prime} : \mathsf{HDiv} \thinspace k \thinspace F^{\prime} )$
 
-~~~lean
-def act (T : ThetaVarietyData K Ω) (σ : Ω ≃ₐ[K] Ω) (x : ZarhinThetaJacobians.ThetaQuotientGroup T) : ZarhinThetaJacobians.ThetaQuotientGroup T := ZarhinThetaJacobians.cl T (σ • Quotient.out x)
-~~~
+The conclusion is
+
+$$
+\exists D : \mathsf{HDiv} \thinspace k \thinspace F , \mathsf{dm} \thinspace e \thinspace \sigma \thinspace \mathsf{he} \thinspace D = D^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem divisorMap_surjective₂
+    (D' : HDiv k F') :
+    ∃ D : HDiv k F, dm e σ he D = D'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TowerPairs"]
+    m1["GenusInvariance"]
+    m2["GaloisActionOnJacobian"]
+    m3["MemLp"]
+    m4["Defs"]
+    m5["Models"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[CurvesAndJacobians.TowerPairs](TowerPairs.lean) · [TwistedTowers.GenusInvariance](../../Curves/TwistedTowers/GenusInvariance.lean) · [CurvesAndJacobians.GaloisActionOnJacobian](GaloisActionOnJacobian.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [NonIsotrivialCurves.Defs](../NonIsotrivialCurves/Defs.lean) · [CurvesAndJacobians.Models](Models.lean)
 
 ## Files here
 
@@ -81,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 17 | [CurvesAndJacobians/AlgebraicBaseChange](AlgebraicBaseChange.lean) → [Hypotheses/Bundle](../../Assembly/Hypotheses/Bundle.lean) |
 | FieldTheory | 7 | [CurvesAndJacobians/Models](Models.lean) → [PurelyInseparable/SeparablePowerMembership](../../FieldTheory/PurelyInseparable/SeparablePowerMembership.lean) |
 | NonIsotrivialCurves | 3 | [CurvesAndJacobians/GaloisActionOnJacobian](GaloisActionOnJacobian.lean) → [NonIsotrivialCurves/EigenfunctionDivisors](../NonIsotrivialCurves/EigenfunctionDivisors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

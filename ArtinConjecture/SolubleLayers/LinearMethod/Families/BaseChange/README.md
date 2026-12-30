@@ -16,17 +16,51 @@ One exit from this directory is [LimitForm](LimitForm.lean), imported by [Linear
 
 [BaseChange/LimitForm](LimitForm.lean) → [PatchedFamilies/Tower](../../PatchedFamilies/Tower.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LimitForm.lean](LimitForm.lean#L87) at line 87
+## Statement of `mem_unrs_iff_diag_eq_one`
 
-~~~lean
-theorem deg_dvd : w.resDeg L / w.resDeg K ∣ f := by
-~~~
+In this directory, [BaseChange.DiagonalParameters](DiagonalParameters.lean#L93) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DiagonalParameters.lean](DiagonalParameters.lean#L191) at line 191
+- $\lbrace i \rbrace$
 
-~~~lean
-theorem rootsPow {k : Type} [Field k] (ι : ℂ →+* k) (f0 : f ≠ 0) {a b : Multiset ℂ} (h : a.map (· ^ f) = b) :
-~~~
+Here $\mathbf{N1}$ denotes `unramifiedIndices`.
+
+The conclusion is
+
+$$
+i \in \mathbf{N1} \thinspace V \leftrightarrow \forall u , \mathsf{deg} \thinspace u = 0 \to V . \rho \thinspace u \thinspace i \thinspace i = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_unrs_iff_diag_eq_one
+    {i} :
+    i ∈ unramifiedIndices V ↔ ∀ u, deg u = 0 → V.ρ u i i = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BaseChange"]
+    m1["DiagonalParameters"]
+    m2["Statement"]
+    m3["Twists"]
+    m4["FormComparison"]
+    m5["CyclicBaseChange"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ZetaCocycles.BaseChange](../../../ZetaCocycles/BaseChange.lean) · [BaseChange.DiagonalParameters](DiagonalParameters.lean) · [ZetaCocycles.Statement](../../../ZetaCocycles/Statement.lean) · [ZetaCocycles.Twists](../../../ZetaCocycles/Twists.lean) · [BaseChange.FormComparison](FormComparison.lean) · [Descent.CyclicBaseChange](../../../../AllFieldsProofs/AutomorphicForms/Descent/CyclicBaseChange.lean)
 
 ## Files here
 
@@ -62,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Purity | 2 | [BaseChange/LimitForm](LimitForm.lean) → [Model/CuspidalFields](../../Purity/Model/CuspidalFields.lean) |
 | AllFieldsProofs | 1 | [BaseChange/DiagonalParameters](DiagonalParameters.lean) → [Descent/CyclicBaseChange](../../../../AllFieldsProofs/AutomorphicForms/Descent/CyclicBaseChange.lean) |
 | PatchedFamilies | 1 | [BaseChange/LimitForm](LimitForm.lean) → [PatchedFamilies/Tower](../../PatchedFamilies/Tower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

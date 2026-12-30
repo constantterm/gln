@@ -16,17 +16,49 @@ One exit from this directory is [ProLAction](ProLAction.lean), imported by [Fund
 
 [FrobeniusPower/ProLAction](ProLAction.lean) → [GenericTower/Main](../GenericTower/Main.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ProLAction.lean](ProLAction.lean#L42) at line 42
+## Statement of `frobenius_pow_acts_pro_l`
 
-~~~lean
-theorem frobenius_pow_acts_pro_l (hK : TowerKummerTheory) : frobeniusPowActsProL := by
-~~~
+In this directory, [FrobeniusPower.ProLAction](ProLAction.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PowerFixesPlace.lean](PowerFixesPlace.lean#L71) at line 71
+- $( \mathsf{hK} : \mathbf{N1} )$
 
-~~~lean
-theorem frobenius_pow_fixes_place : frobeniusPowFixesPlace := by
-~~~
+Here $\mathbf{N1}$ denotes `TowerKummerTheory`, $\mathbf{N2}$ denotes `frobeniusPowActsProL`.
+
+The conclusion is
+
+$$
+\mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem frobenius_pow_acts_pro_l
+    (hK : TowerKummerTheory) :
+    frobeniusPowActsProL
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteCharacters"]
+    m1["ProLAction"]
+    m2["PowerFixesCharacters"]
+    m3["TowerGaloisGroup.Main"]
+    m4["GenericTower.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FrobeniusPower.FiniteCharacters](FiniteCharacters.lean) · [FrobeniusPower.ProLAction](ProLAction.lean) · [FrobeniusPower.PowerFixesCharacters](PowerFixesCharacters.lean) · [TowerGaloisGroup.Main](../TowerGaloisGroup/Main.lean) · [GenericTower.Main](../GenericTower/Main.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GenericTower | 2 | [FrobeniusPower/ProLAction](ProLAction.lean) → [GenericTower/Main](../GenericTower/Main.lean) |
 | CuspidalInertia | 1 | [FrobeniusPower/PowerFixesPlace](PowerFixesPlace.lean) → [CuspidalInertia/CuspLemmaReduction](../CuspidalInertia/CuspLemmaReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

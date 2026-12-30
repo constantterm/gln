@@ -16,17 +16,53 @@ One exit from this directory is [Homogenisation](Homogenisation.lean), imported 
 
 [VojtaInequality/Homogenisation](Homogenisation.lean) → [ThetaHeight/GaussMapHeight](../../../../../AbelianVarieties/ThetaHeight/GaussMapHeight.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Homogenisation.lean](Homogenisation.lean#L82) at line 82
+## Statement of `add_le_of_good`
 
-~~~lean
-theorem homogeniseOf : HomogeniseOf := by
-~~~
+In this directory, [VojtaInequality.GaussMapBound](GaussMapBound.lean#L247) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PlacesBound.lean](PlacesBound.lean#L144) at line 144
+- $\lbrace G : \mathbb{N} \to \mathbb{N} \rbrace$
 
-~~~lean
-theorem placesBoundWithOf : PlacesBoundWithOf := by
-~~~
+- $( \mathsf{hG} : \mathsf{Good} \thinspace G )$
+
+- $( b : \mathbb{N} )$
+
+The conclusion is
+
+$$
+b + b \le G \thinspace b \land b \cdot b \le G \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem add_le_of_good
+    {G : ℕ → ℕ}
+    (hG : Good G)
+    (b : ℕ) :
+    b + b ≤ G b ∧ b * b ≤ G b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["GaussMapBound"]
+    m2["ChainRule"]
+    m3["PolynomialSize"]
+    m4["NormalisedBound"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FrameInequality.Statement](../../../Vojta/Effective/FrameInequality/Statement.lean) · [VojtaInequality.GaussMapBound](GaussMapBound.lean) · [StateDescent.ChainRule](../../../SharpDiscriminant/StateDescent/ChainRule.lean) · [StateDescent.PolynomialSize](../../../SharpDiscriminant/StateDescent/PolynomialSize.lean) · [ProductFormula.NormalisedBound](../../AlgebraicPoints/ProductFormula/NormalisedBound.lean)
 
 ## Files here
 
@@ -59,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AlgebraicPoints | 4 | [VojtaInequality/GaussMapBound](GaussMapBound.lean) → [ProductFormula/NormalisedBound](../../AlgebraicPoints/ProductFormula/NormalisedBound.lean) |
 | AbelianVarieties | 2 | [VojtaInequality/Homogenisation](Homogenisation.lean) → [ThetaHeight/GaussMapHeight](../../../../../AbelianVarieties/ThetaHeight/GaussMapHeight.lean) |
 | ProductFormula | 1 | [VojtaInequality/Hypersurface](Hypersurface.lean) → [ProductFormula/StageCounts](../ProductFormula/StageCounts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

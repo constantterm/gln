@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [FontaineMazur/Ba
 
 [Construction/Main](Main.lean) → [BaseCurve/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `lowered_le`
 
-~~~lean
-theorem Stairs.exists_firstCurve {Λ : DepthSpace} {G : Ground Λ} {P : PrimeDepths Λ} (T : Stairs G.toBundle P) :
-~~~
+In this directory, [Construction.GridDivisors](GridDivisors.lean#L118) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Density.lean](Density.lean#L127) at line 127
+- $\lbrace r : \mathbb{R} \to \mathbb{R} \rbrace$
 
-~~~lean
-theorem exists_rochBelow {C : (ℝ → ℝ) → Prop} (div : ∀ {D}, C D → IsDivisor D)
-~~~
+The conclusion is
+
+$$
+\mathsf{lowered} \thinspace a \thinspace \delta \thinspace r \thinspace D \thinspace D^{\prime} \le D^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lowered_le
+    {r : ℝ → ℝ} :
+    lowered a δ r D D' ≤ D'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Density"]
+    m1["GridDivisors"]
+    m2["CompactSupportReduction"]
+    m3["Approximation"]
+    m4["Limit"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Construction.Density](Density.lean) · [Construction.GridDivisors](GridDivisors.lean) · [Construction.CompactSupportReduction](CompactSupportReduction.lean) · [Construction.Approximation](Approximation.lean) · [BaseCurve.Limit](../Limit.lean)
 
 ## Files here
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | JetTransfer | 1 | [Construction/Density](Density.lean) → [ExactContact/LowFrequencyConditions](../../JetTransfer/ExactContact/LowFrequencyConditions.lean) |
 | LimitConstruction.lean | 1 | [Construction/Approximation](Approximation.lean) → [BaseCurve/LimitConstruction](../LimitConstruction.lean) |
 | Main.lean | 1 | [Construction/Main](Main.lean) → [BaseCurve/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

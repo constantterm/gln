@@ -16,17 +16,49 @@ One exit from this directory is [Completions](Completions.lean), imported by [Al
 
 [Transport/Completions](Completions.lean) → [WeilDeligne/Readings](../../../../Results/AllFields/WeilDeligne/Readings.lean) → [WeilDeligne/Main](../../../../Results/AllFields/WeilDeligne/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Completions.lean](Completions.lean#L99) at line 99
+## Statement of `artin_iff₂`
 
-~~~lean
-theorem fields (h : All) (h1 : TPe) : Fields := ⟨fun K _ _ _ _ _ => CompletionIsLocalField.first h K, fun x =>
-~~~
+In this directory, [Transport.Defs](Defs.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L141) at line 141
+- $( a : \mathsf{ArtinMapFamily} )$
 
-~~~lean
-theorem continuous_mg : Continuous (T.mg n) := Continuous.units_map _ (continuous_id.matrix_map T.c2)
-~~~
+The conclusion is
+
+$$
+\mathsf{IsArt} \thinspace a \leftrightarrow \forall x , \mathsf{IsArtinMapAt}_{3} \thinspace a \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem artin_iff₂
+    (a : ArtinMapFamily) :
+    IsArt a ↔ ∀ x, IsArtinMapAt₃ a x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Consistency"]
+    m1["Defs"]
+    m2["LocalFields"]
+    m3["ArtinMap"]
+    m4["EpsilonInduction"]
+    m5["HenniartUniqueness"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalLanglands.Consistency](../../Statements/LocalLanglands/Consistency.lean) · [Transport.Defs](Defs.lean) · [LocalLanglands.LocalFields](../../Statements/LocalLanglands/LocalFields.lean) · [Transport.ArtinMap](ArtinMap.lean) · [Transport.EpsilonInduction](EpsilonInduction.lean) · [Transport.HenniartUniqueness](HenniartUniqueness.lean)
 
 ## Files here
 
@@ -70,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TensorProducts | 2 | [Transport/HarrisTaylor](HarrisTaylor.lean) → [Assembly/TensorRigidity](../../../TensorProducts/Assembly/TensorRigidity.lean) |
 | AdmissibleClasses | 1 | [Transport/HarrisTaylor](HarrisTaylor.lean) → [MainClauses/Clauses](../../../AdmissibleClasses/MainClauses/Clauses.lean) |
 | Results | 1 | [Transport/Completions](Completions.lean) → [WeilDeligne/Readings](../../../../Results/AllFields/WeilDeligne/Readings.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

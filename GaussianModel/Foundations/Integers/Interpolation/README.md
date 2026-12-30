@@ -16,17 +16,50 @@ One exit from this directory is [Curves](Curves.lean), imported by [Foundations/
 
 [Interpolation/Curves](Curves.lean) → [Integers/Main](../Main.lean) → … 2 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Curves.lean](Curves.lean#L9) at line 9
+## Statement of `defect_sheaf`
 
-~~~lean
-instance curveGraphs : CurveGraphs := ⟨fun c => ⟨c.reg_le_alg, inferInstance, inferInstance, inferInstance⟩⟩
-~~~
+In this directory, [Interpolation.CongruenceSheaf](CongruenceSheaf.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InterpolationLemma.lean](InterpolationLemma.lean#L72) at line 72
+- $( h : 0 \le B )$
 
-~~~lean
-theorem interpolate (h : ∃ᶠ y in c.generic, Takes y X s ε π) (e : 0 ≤ ε) {τ r ρ : ℝ} (t : 0 < τ) (t' : τ < π) (hr : s < τ * r)
-~~~
+- $( b : \mathsf{Bdl} \thinspace X )$
+
+The conclusion is
+
+$$
+\mathsf{defect} \thinspace B \thinspace ( \mathsf{sheaf} \thinspace X ) = \mathsf{ht} \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem defect_sheaf
+    (h : 0 ≤ B)
+    (b : Bdl X) :
+    defect B (sheaf X) = ht X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Values"]
+    m1["CongruenceSheaf"]
+    m2["Defs"]
+    m3["Regular"]
+    m4["InterpolationLemma"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Places.Values](../../Places/Values.lean) · [Interpolation.CongruenceSheaf](CongruenceSheaf.lean) · [MovingDivisors.Defs](../../MovingDivisors/Defs.lean) · [RiemannRoch.Regular](../../RiemannRoch/Regular.lean) · [Interpolation.InterpolationLemma](InterpolationLemma.lean)
 
 ## Files here
 
@@ -63,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MaassForms | 1 | [Interpolation/CrossingRuleLimit](CrossingRuleLimit.lean) → [DivisorConstruction/Defs](../../../MaassForms/RemoteFields/DivisorConstruction/Defs.lean) |
 | Main.lean | 1 | [Interpolation/Curves](Curves.lean) → [Integers/Main](../Main.lean) |
 | Motives | 1 | [Interpolation/InterpolationLemma](InterpolationLemma.lean) → [Recurrence/MeanInterpolation](../../Motives/Recurrence/MeanInterpolation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

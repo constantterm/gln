@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [RankInduction/Au
 
 [TwistedRepresentation/Main](Main.lean) → [AutomorphicCount/TwistInvariance](../../RankInduction/AutomorphicCount/TwistInvariance.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L62) at line 62
+## Statement of `IsFiniteOrderTwistOn.eq_ker`
 
-~~~lean
-theorem v1 {w : ℕ} {ι : PadicAlgCl p ≃+* ℂ} {f : RamanujanSelberg.Form k} (hL : Linked C k w ι f r)
-~~~
+In this directory, [TwistedRepresentation.LocalTwist](LocalTwist.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalTwist.lean](LocalTwist.lean#L135) at line 135
+- $( h : \mathbf{N1} \thinspace H \thinspace V \thinspace V^{\prime} \thinspace u )$
 
-~~~lean
-theorem IsFiniteOrderTwistOn.wi (h : IsFiniteOrderTwistOn H V V' u) (κ i : ℕ) : IsFiniteOrderTwistOn H (ArtinGalois.Data.TwistedExteriorPower κ i V) (ArtinGalois.Data.TwistedExteriorPower κ i V') (fun g…
-~~~
+Here $\mathbf{N1}$ denotes `IsFiniteOrderTwistOn`.
+
+The conclusion is
+
+$$
+\forall g \in h . \mathsf{ker} , V^{\prime} \thinspace g = V \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsFiniteOrderTwistOn.eq_ker
+    (h : IsFiniteOrderTwistOn H V V' u) :
+    ∀ g ∈ h.ker, V' g = V g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["LocalTwist"]
+    m2["ExteriorPower"]
+    m3["Admissible<br/>Representations.Main"]
+    m4["Twisted<br/>Representation.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TwistedRepresentation.Basic](Basic.lean) · [TwistedRepresentation.LocalTwist](LocalTwist.lean) · [TwistedRepresentation.ExteriorPower](ExteriorPower.lean) · [AdmissibleRepresentations.Main](../../../../Functoriality/SmallRank/PadicHodgeTheory/AdmissibleRepresentations/Main.lean) · [TwistedRepresentation.Main](Main.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 1 | [TwistedRepresentation/Main](Main.lean) → [AutomorphicCount/TwistInvariance](../../RankInduction/AutomorphicCount/TwistInvariance.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

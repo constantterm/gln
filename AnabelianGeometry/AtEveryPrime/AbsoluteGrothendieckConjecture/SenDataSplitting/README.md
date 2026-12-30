@@ -16,17 +16,49 @@ One exit from this directory is [GaussFieldsAndJets](GaussFieldsAndJets.lean), i
 
 [SenDataSplitting/GaussFieldsAndJets](GaussFieldsAndJets.lean) → [CrossedProductReduction/SetSectionData](../WeakMarkings/CrossedProductReduction/SetSectionData.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GaussFieldsAndJets.lean](GaussFieldsAndJets.lean#L22) at line 22
+## Statement of `inertiaPartOfInf₂_le_atEveryPrime`
 
-~~~lean
-theorem pureWeightJetsOnSigma_holds_atEveryPrime : ThetaEigenvaluePureWeightOnSigmaAtEveryPrime p := Js.pure_weight_jets_on_sigma_of_axFixedFields_atEveryPrime GaussFieldAbelConverse.axFixedFieldsTwiste…
-~~~
+In this subtree, [PointExistence.RestrictionToInertia](PointExistence/RestrictionToInertia.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SenOperatorJets/EquivariantMapCommutes.lean](SenOperatorJets/EquivariantMapCommutes.lean#L12) at line 12
+- $( H : \mathsf{Subgroup} \thinspace ( \mathbf{N1} \thinspace p ) )$
 
-~~~lean
-theorem equivariant_map_commutes_with_theta_atEveryPrime : AbsoluteGrothendieck.W71.EquivariantMapCommutesThetaAtEveryPrime p := by
-~~~
+Here $\mathbf{N1}$ denotes `padicAbsGaloisGroup`, $\mathbf{N2}$ denotes `inertiaPartOfInf`.
+
+The conclusion is
+
+$$
+\mathbf{N2}_{2} \mathsf{AtEveryPrime} \thinspace A \thinspace H \le X . \mathsf{H0}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inertiaPartOfInf₂_le_atEveryPrime
+    (H : Subgroup (padicAbsGaloisGroup p)) :
+    inertiaPartOfInf₂AtEveryPrime A H ≤ X.H0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussPointClasses"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Sen<br/>DataSplitting.PointExistence.RestrictionToInertia"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>SenDataSplitting.PointExistence.RestrictionToInertia"]
+    m3["OpenSubgroupForms"]
+    m4["ModuleAlgebraicPoint"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[GenusZero.GaussPointClasses](../GenusZero/GaussPointClasses.lean) · [PointExistence.RestrictionToInertia](PointExistence/RestrictionToInertia.lean) · [PointExistence.RestrictionToInertia](../../../AbsoluteGrothendieckConjecture/SenDataSplitting/PointExistence/RestrictionToInertia.lean) · [PointExistence.OpenSubgroupForms](PointExistence/OpenSubgroupForms.lean) · [FormLattice.ModuleAlgebraicPoint](../UnramifiedTowers/FormLattice/ModuleAlgebraicPoint.lean)
 
 ## Subdirectories
 
@@ -82,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | UnramifiedTowers | 6 | [SenDataSplitting/ClassesAndPoints](ClassesAndPoints.lean) → [FixedVectorRelations/Main](../UnramifiedTowers/FixedVectorRelations/Main.lean) |
 | ConstantClasses | 5 | [DualityForm/FoxMatrixSurjective](DualityForm/FoxMatrixSurjective.lean) → [PlaneDuality/MarkedSystem](../ConstantClasses/PlaneDuality/MarkedSystem.lean) |
 | VisiblePoints | 5 | [SenDataSplitting/ClassesAndPoints](ClassesAndPoints.lean) → [VisiblePoints/StepsAndIndependence](../VisiblePoints/StepsAndIndependence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

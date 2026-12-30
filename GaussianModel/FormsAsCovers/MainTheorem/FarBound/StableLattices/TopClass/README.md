@@ -16,17 +16,44 @@ One exit from this directory is [PathExistence](PathExistence.lean), imported by
 
 [TopClass/PathExistence](PathExistence.lean) → [SheafSequences/ComparisonHypotheses](../../LongSheaves/SheafSequences/ComparisonHypotheses.lean) → … 8 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [PathExistence.lean](PathExistence.lean#L63) at line 63
+## Statement of `exists_theta`
 
-~~~lean
-theorem eventually_stock : ∀ᶠ C : Choices G in Main.choices G, ∃ A, (∀ φ ∈ exponents C, C.exponent φ ∈ reached A) ∧ ∀ F ⊆ exponents C, F.Finite →
-~~~
+In this directory, [TopClass.BranchExistence](BranchExistence.lean#L26) gives the following theorem. Section variables and instances remain in scope.
 
-From [FamilyHypotheses.lean](FamilyHypotheses.lean#L55) at line 55
+The conclusion is
 
-~~~lean
-theorem exists_sets {pick : Pick w} {V a} (a0 : 0 ≤ a) (cheap : ρ.HasLocalTestBound (goodPrime C.classes) pick V ∅ a ((16 : ℝ) • ·)) :
-~~~
+$$
+\exists a : \mathbb{N} , ( 1 : \mathbb{R} ) \le a \land \exists k \ge ( 0 : \mathbb{R} ) , \forall p , \mathsf{letI} \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_theta :
+    ∃ a : ℕ, (1 : ℝ) ≤ a ∧ ∃ k ≥ (0 : ℝ), ∀ p, letI c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Polytope"]
+    m1["BranchExistence"]
+    m2["BandOnBase"]
+    m3["GlobalUnit"]
+    m4["StripPath"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Prime.Polytope](../../Local/Subquotient/Boxes/Prime/Polytope.lean) · [TopClass.BranchExistence](BranchExistence.lean) · [LocalComparison.BandOnBase](../../TorsionSheavesShort/LocalComparison/BandOnBase.lean) · [Boxes.GlobalUnit](../../Local/Subquotient/Boxes/GlobalUnit.lean) · [TopClass.StripPath](StripPath.lean)
 
 ## Files here
 
@@ -67,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LongSheaves | 12 | [TopClass/PathExistence](PathExistence.lean) → [SheafSequences/ComparisonHypotheses](../../LongSheaves/SheafSequences/ComparisonHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

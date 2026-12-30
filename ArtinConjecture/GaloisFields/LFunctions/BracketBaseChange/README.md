@@ -16,17 +16,57 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [BracketBaseChange/Main](Main.lean) → [Assembly/LocalPreliminaries](../../../SolubleLayers/LinearMethod/Assembly/LocalPreliminaries.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L59) at line 59
+## Statement of `down_iff`
 
-~~~lean
-theorem ArtinGalois.ZZ.bracketInductionBaseChange_holds : ArtinGalois.ZZ.BracketInductionBaseChange := ArtinGaloisProofs.BracketBaseChangeFromLocalFactors.bracketInductionBaseChange_proof
-~~~
+In this directory, [BracketBaseChange.PlaceFibres](PlaceFibres.lean#L78) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Regrouping.lean](Regrouping.lean#L14) at line 14
+- $( h : \pi_{1} . G \le \pi . G )$
 
-~~~lean
-theorem regroup (LW : LocWell) {π π₁ : Form} (hle : π₁.G ≤ π.G) (htc : IsOverTotallyComplexField π) (htc₁ : IsOverTotallyComplexField π₁) {ι : Type} [Fintype ι]
-~~~
+- $\lbrace v : \mathsf{QPlace} \rbrace$
+
+- $\lbrace x : \mathbf{N1} . \mathsf{Pl} \thinspace \pi_{1} . K \rbrace$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+\mathsf{down} \thinspace \pi \thinspace \pi_{1} \thinspace x = \pi . \mathsf{pl} \thinspace v \leftrightarrow x \in \mathsf{fib} \thinspace \pi \thinspace \pi_{1} \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem down_iff
+    (h : π₁.G ≤ π.G)
+    {v : QPlace}
+    {x : RamanujanSelberg.Pl π₁.K} :
+    down π π₁ x = π.pl v ↔ x ∈ fib π π₁ v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RightHalfPlane"]
+    m1["PlaceFibres"]
+    m2["Places"]
+    m3["TypesAndPlaces"]
+    m4["Regrouping"]
+    m5["RamifiedTwist"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[BracketBaseChange.RightHalfPlane](RightHalfPlane.lean) · [BracketBaseChange.PlaceFibres](PlaceFibres.lean) · [LayerFamilies.Places](../../../SolubleLayers/Main/LayerFamilies/Places.lean) · [Zeta.TypesAndPlaces](../../../SolubleLayers/CharacterMainConjecture/Zeta/TypesAndPlaces.lean) · [BracketBaseChange.Regrouping](Regrouping.lean) · [BracketBaseChange.RamifiedTwist](RamifiedTwist.lean)
 
 ## Files here
 
@@ -60,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [BracketBaseChange/Main](Main.lean) → [Assembly/LocalPreliminaries](../../../SolubleLayers/LinearMethod/Assembly/LocalPreliminaries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

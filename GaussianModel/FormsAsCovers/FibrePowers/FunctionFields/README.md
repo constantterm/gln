@@ -16,17 +16,45 @@ One exit from this directory is [Group](Group.lean), imported by [Model/CoverTow
 
 [FunctionFields/Group](Group.lean) → [CoverTower/FiniteDimension](../../MainTheorem/Model/CoverTower/FiniteDimension.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Group.lean](Group.lean#L147) at line 147
+## Statement of `exists_far_le`
 
-~~~lean
-theorem exists_separating (Z : GaussianFoundations.Flow) : ∃ τ : ℕ → URep Z, (∀ z, (τ 0).hom z = 1) ∧ ∀ g, Z.pos g = 0 → (∀ j, (τ j).hom g = 1) → g = 1 := by
-~~~
+In this directory, [FunctionFields.Group](Group.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Countable.lean](Countable.lean#L110) at line 110
+- $( \sigma : \mathsf{URep} \thinspace Z )$
 
-~~~lean
-theorem hasGenerators_sq : HasGenerators F.consts → HasGenerators F.sqConsts
-~~~
+The conclusion is
+
+$$
+\exists B \ge 1 , \forall z , \mathsf{far} \thinspace \sigma \thinspace z \le B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_far_le
+    (σ : URep Z) :
+    ∃ B ≥ 1, ∀ z, far σ z ≤ B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["Group"]
+    m2["RepresentationProfiles"]
+    m3["FiniteDimension"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Profiles.Main](../../../LanglandsGroup/Profiles/Main.lean) · [FunctionFields.Group](Group.lean) · [FunctionFields.RepresentationProfiles](RepresentationProfiles.lean) · [CoverTower.FiniteDimension](../../MainTheorem/Model/CoverTower/FiniteDimension.lean)
 
 ## Files here
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Points | 3 | [FunctionFields/Bounded](Bounded.lean) → [Points/Fibration](../Points/Fibration.lean) |
 | ShtukaSquare | 3 | [FunctionFields/Countable](Countable.lean) → [Towers/SquareProperties](../../ShtukaSquare/Towers/SquareProperties.lean) |
 | Cover | 1 | [FunctionFields/RepresentationProfiles](RepresentationProfiles.lean) → [Cover/Kernels](../Cover/Kernels.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

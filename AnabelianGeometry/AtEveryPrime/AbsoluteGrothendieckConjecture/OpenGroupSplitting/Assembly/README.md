@@ -16,17 +16,48 @@ One exit from this directory is [DeterminantOperator](DeterminantOperator.lean),
 
 [Assembly/DeterminantOperator](DeterminantOperator.lean) → [PointExistence/Main](../../SenDataSplitting/PointExistence/Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [DeterminantOperator.lean](DeterminantOperator.lean#L9) at line 9
+## Statement of `hodgeTate_jets_at_torsion_points_atEveryPrime`
 
-~~~lean
-theorem senCommutesTwistedEquivariantMap_holds_atEveryPrime : SenCommutesTwistedEquivariantMapAtEveryPrime p := SenEquivariantTransport.senCommutes_of_derivationBaseChangeCompat_atEveryPrime p (SenConju…
-~~~
+In this directory, [Assembly.Splitting](Splitting.lean#L21) gives the following theorem. Section variables and instances remain in scope.
 
-From [Splitting.lean](Splitting.lean#L21) at line 21
+Here $\mathbf{N1}$ denotes `LinkStatementAtEveryPrime`.
 
-~~~lean
-theorem hodgeTate_jets_at_torsion_points_atEveryPrime : LinkStatementAtEveryPrime p :=
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hodgeTate_jets_at_torsion_points_atEveryPrime :
+    LinkStatementAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LinkingStatement"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>OpenGroupSplitting.Assembly.Splitting"]
+    m2["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.OpenGroupSplitting.Assembly.Splitting"]
+    m3["GaussPointBase.Main"]
+    m4["PointExistence.Main"]
+    m5["TransportRankOne.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Assembly.LinkingStatement](LinkingStatement.lean) · [Assembly.Splitting](Splitting.lean) · [Assembly.Splitting](../../../../AbsoluteGrothendieckConjecture/OpenGroupSplitting/Assembly/Splitting.lean) · [GaussPointBase.Main](../GaussPointBase/Main.lean) · [PointExistence.Main](../../SenDataSplitting/PointExistence/Main.lean) · [TransportRankOne.Main](../../TransportRankOne/Main.lean)
 
 ## Files here
 
@@ -61,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CompleteCurvesLocalTheorem | 2 | [Assembly/DeterminantOperator](DeterminantOperator.lean) → [DualityAndTransport/PolydiscTransport](../../CompleteCurvesLocalTheorem/FreeCover/DualityAndTransport/PolydiscTransport.lean) |
 | TransportRankOne | 2 | [Assembly/DeterminantOperator](DeterminantOperator.lean) → [TransportRankOne/Main](../../TransportRankOne/Main.lean) |
 | ClosedSurfaceGroups | 1 | [Assembly/DeterminantOperator](DeterminantOperator.lean) → [PointsAndTransports/StepTheorems](../../ClosedSurfaceGroups/FreeModules/PointsAndTransports/StepTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

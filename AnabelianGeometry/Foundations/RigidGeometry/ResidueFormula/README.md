@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CurveMo
 
 [ResidueFormula/Main](Main.lean) → [CurveModels/Part05](../../Assembly/CurveModels/Part05.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `exists_principalUnit_eq_unitClass`
 
-~~~lean
-theorem residue_formula (hN1 : N1) (hN3 : N3) (hW1 : W1) (hL1 : L1) (hL3 : L3) (hR1 : R1) (hO2 : O2) : O4 := by
-~~~
+In this directory, [ResidueFormula.LogarithmBound](LogarithmBound.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LogarithmBound.lean](LogarithmBound.lean#L59) at line 59
+- $( \mathsf{hN1} : \mathsf{N1} )$
 
-~~~lean
-theorem exists_norm_classLog_le (hN1 : N1) (hN3 : N3) (hQl : C.IsScaledPrimeInvertible l) (L : C.Q → K) (hL : C.Lo l L) (δ : ℝ) (hδ : δ < 1) :
-~~~
+- $( g : C . Q )$
+
+- $( \mathsf{hg} : g \in C . G \thinspace 1 )$
+
+The conclusion is
+
+$$
+\exists u , \mathsf{U1} \thinspace u \land g = C . \mathsf{cl} \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_principalUnit_eq_unitClass
+    (hN1 : N1)
+    (g : C.Q)
+    (hg : g ∈ C.G 1) :
+    ∃ u, U1 u ∧ g = C.cl u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OrthogonalDecomposition"]
+    m1["LogarithmBound"]
+    m2["AgreementModulo<br/>Filtration"]
+    m3["SinglePoint"]
+    m4["NormBounds"]
+    m5["UnitLogarithm"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CurveModels.OrthogonalDecomposition](../../Statements/CurveModels/OrthogonalDecomposition.lean) · [ResidueFormula.LogarithmBound](LogarithmBound.lean) · [FrobeniusCommutation.AgreementModuloFiltration](../../EllipticCurves/FrobeniusCommutation/AgreementModuloFiltration.lean) · [FrobeniusCommutation.SinglePoint](../../EllipticCurves/FrobeniusCommutation/SinglePoint.lean) · [ResidueFormula.NormBounds](NormBounds.lean) · [PeriodCoordinates.UnitLogarithm](../../PadicHodgeTheory/PeriodCoordinates/UnitLogarithm.lean)
 
 ## Files here
 
@@ -63,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [ResidueFormula/Main](Main.lean) → [CurveModels/Part05](../../Assembly/CurveModels/Part05.lean) |
 | PadicHodgeTheory | 1 | [ResidueFormula/LogarithmBound](LogarithmBound.lean) → [PeriodCoordinates/UnitLogarithm](../../PadicHodgeTheory/PeriodCoordinates/UnitLogarithm.lean) |
 | ProPGrothendieckConjecture | 1 | [ResidueFormula/LogarithmBound](LogarithmBound.lean) → [SectionThree/Part03](../../../ProPGrothendieckConjecture/LemmasOne/SectionThree/Part03.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

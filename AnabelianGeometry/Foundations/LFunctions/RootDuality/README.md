@@ -16,17 +16,63 @@ One exit from this directory is [CommonExponent](CommonExponent.lean), imported 
 
 [RootDuality/CommonExponent](CommonExponent.lean) → [Duality/PowerSums](../Duality/PowerSums.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CommonExponent.lean](CommonExponent.lean#L53) at line 53
+## Statement of `multiset_eq_of_forall_powerSum_eq`
 
-~~~lean
-theorem exists_gt_forall_norm_pow_sub_one_le (hPw : UnitHasPowerNearOne) (l : ℕ) [Fact l.Prime] (U : Multiset (PadicAlgCl l))
-~~~
+In this directory, [RootDuality.PowerSumInjectivity](PowerSumInjectivity.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnitPower.lean](UnitPower.lean#L37) at line 37
+- $\lbrace F : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem unitHasPowerNearOne_holds : UnitHasPowerNearOne := fun l _ b hb => exists_pow_near_one_of_norm_eq_one l b hb
-~~~
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $[ \mathsf{CharZero} \thinspace F ]$
+
+- $( A \thinspace B : \mathsf{Multiset} \thinspace F )$
+
+- $( \mathsf{hA} : \forall a \in A , a \ne 0 )$
+
+- $( \mathsf{hB} : \forall b \in B , b \ne 0 )$
+
+- $( h : \forall m : \mathbb{N} , 1 \le m \to \mathsf{ps} \thinspace A \thinspace m = \mathsf{ps} \thinspace B \thinspace m )$
+
+The conclusion is
+
+$$
+A = B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem multiset_eq_of_forall_powerSum_eq
+    {F : Type}
+    [Field F]
+    [CharZero F]
+    (A B : Multiset F)
+    (hA : ∀ a ∈ A, a ≠ 0)
+    (hB : ∀ b ∈ B, b ≠ 0)
+    (h : ∀ m : ℕ, 1 ≤ m → ps A m = ps B m) :
+    A = B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["PowerSumInjectivity"]
+    m2["InverseCharacterRoots"]
+    m3["PowerSums"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[FunctionalEquation.Defs](../FunctionalEquation/Defs.lean) · [RootDuality.PowerSumInjectivity](PowerSumInjectivity.lean) · [RootDuality.InverseCharacterRoots](InverseCharacterRoots.lean) · [Duality.PowerSums](../Duality/PowerSums.lean)
 
 ## Files here
 
@@ -67,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RootExponent | 4 | [RootDuality/CommonExponent](CommonExponent.lean) → [RootExponent/PrincipalUnits](../RootExponent/PrincipalUnits.lean) |
 | Duality | 3 | [RootDuality/CommonExponent](CommonExponent.lean) → [Duality/PowerSums](../Duality/PowerSums.lean) |
 | GaloisRepresentations | 2 | [RootDuality/Statement](Statement.lean) → [TraceApproximation/Main](../../GaloisRepresentations/TraceApproximation/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

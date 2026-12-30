@@ -16,17 +16,52 @@ One exit from this directory is [Existence](Existence.lean), imported by [Twiste
 
 [LeadingTerm/Existence](Existence.lean) → [GenericOrder/LeadingCoefficient](../GenericOrder/LeadingCoefficient.lean) → … 17 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L46) at line 46
+## Statement of `padicInt_char_ext_ofAdd_one`
 
-~~~lean
-theorem lead_exists_of_triv (anti : StrictAnti w) (pt : IsPt p ι) {b : ℤ} (low : ∀ i, 1 ≤ w i + b) (hb : ∀ σ ∈ cmType u.K t, b ≤ m σ)
-~~~
+In this directory, [LeadingTerm.IntegralPoints](IntegralPoints.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwistExtension.lean](TwistExtension.lean#L21) at line 21
+- $\lbrace \chi \thinspace \psi : \mathsf{Chars} \thinspace ( \mathsf{Multiplicative} \thinspace \mathbb{Z} \mathbf{N1} [ p ] ) \thinspace C \rbrace$
 
-~~~lean
-theorem lead_extend (anti : StrictAnti w) (pt : IsPt p ι) {b : ℤ} (low : ∀ i, 1 ≤ w i + b) (hb : ∀ σ ∈ cmType u.K t, b ≤ m σ)
-~~~
+- $( h : ( \chi \thinspace ( . \mathsf{ofAdd} \thinspace 1 ) : C ) = \psi \thinspace ( . \mathsf{ofAdd} \thinspace 1 ) )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\chi = \psi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem padicInt_char_ext_ofAdd_one
+    {χ ψ : Chars (Multiplicative ℤ_[p]) C}
+    (h : (χ (.ofAdd 1) : C) = ψ (.ofAdd 1)) :
+    χ = ψ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IdentityPrinciple"]
+    m1["IntegralPoints"]
+    m2["Characters"]
+    m3["PolydiscCharacters"]
+    m4["TwistExtension"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LeadingTerm.IdentityPrinciple](IdentityPrinciple.lean) · [LeadingTerm.IntegralPoints](IntegralPoints.lean) · [BoundaryRing.Characters](../../../../SolubleLayers/LinearMethod/BoundaryRing/Characters.lean) · [PadicPeriods.PolydiscCharacters](../../../../SolubleLayers/PadicPeriods/PolydiscCharacters.lean) · [LeadingTerm.TwistExtension](TwistExtension.lean)
 
 ## Files here
 
@@ -60,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GenericOrder | 1 | [LeadingTerm/Existence](Existence.lean) → [GenericOrder/LeadingCoefficient](../GenericOrder/LeadingCoefficient.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

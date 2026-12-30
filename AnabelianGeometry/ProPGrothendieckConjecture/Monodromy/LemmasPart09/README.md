@@ -16,17 +16,51 @@ One exit from this directory is [Part04](Part04.lean), imported by [ProPGrothend
 
 [LemmasPart09/Part04](Part04.lean) → [Monodromy/Part03](../Part03.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part04.lean](Part04.lean#L21) at line 21
+## Statement of `trace_mul_eq_zero_of_mem_span`
 
-~~~lean
-theorem in_holds : CoefficientExtensionByZero := by
-~~~
+In this directory, [LemmasPart09.Part01](Part01.lean#L79) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part12.lean](Part12.lean#L11) at line 11
+- $\lbrace s : \mathsf{Set} \thinspace ( \mathsf{End} \thinspace C \thinspace V ) \rbrace$
 
-~~~lean
-theorem unionsOfCurves_holds : UnionsOfCurves := by
-~~~
+- $\lbrace x : \mathsf{End} \thinspace C \thinspace V \rbrace$
+
+- $( h : \forall b \in s , ( x \cdot b ) . \mathsf{trace} \thinspace C \thinspace V = 0 )$
+
+The conclusion is
+
+$$
+\forall b \in \mathsf{Submodule} . \mathsf{span} \thinspace C \thinspace s , ( x \cdot b ) . \mathsf{trace} \thinspace C \thinspace V = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem trace_mul_eq_zero_of_mem_span
+    {s : Set (End C V)}
+    {x : End C V}
+    (h : ∀ b ∈ s, (x * b).trace C V = 0) :
+    ∀ b ∈ Submodule.span C s, (x * b).trace C V = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Part01"]
+    m2["Reductions"]
+    m3["Part05"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LemmasPart09.Statement](Statement.lean) · [LemmasPart09.Part01](Part01.lean) · [AbsoluteGenusZero.Reductions](../../AbsoluteGenusZero/Reductions.lean) · [LemmasPart09.Part05](Part05.lean)
 
 ## Files here
 
@@ -69,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ReciprocityLaw | 6 | [LemmasPart09/Part02](Part02.lean) → [Prym/MotiveCorrespondence](../../../ReciprocityLaw/Prym/MotiveCorrespondence.lean) |
 | Part01.lean | 4 | [LemmasPart09/Part02](Part02.lean) → [Monodromy/Part01](../Part01.lean) |
 | Part03.lean | 2 | [LemmasPart09/Part04](Part04.lean) → [Monodromy/Part03](../Part03.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

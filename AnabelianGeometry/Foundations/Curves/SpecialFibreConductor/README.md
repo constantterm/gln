@@ -16,17 +16,50 @@ One exit from this directory is [OrderBound](OrderBound.lean), imported by [Elli
 
 [SpecialFibreConductor/OrderBound](OrderBound.lean) → [LegendreCurve/SpecializationFunctorial](../../EllipticCurves/LegendreCurve/SpecializationFunctorial.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OrderBound.lean](OrderBound.lean#L31) at line 31
+## Statement of `pole_ex`
 
-~~~lean
-theorem ord_bd (W : HPlace κ L) {f : L} (hf : f ≠ 0) : ∃ m : ℕ, ∀ s, IsUnif W s → W.1.valuation s ^ m ≤ W.1.valuation f := by
-~~~
+In this directory, [SpecialFibreConductor.RiemannRochUniformizer](RiemannRochUniformizer.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L7) at line 7
+- $\lbrace x : L \rbrace$
 
-~~~lean
-theorem specialFibreConductor_of_noDefect (hND : NoDefect₂) (hM1 : M1) : M3 :=
-~~~
+- $( \mathsf{hx} : \forall c : \kappa , x \ne \mathsf{algebraMap} \thinspace \kappa \thinspace L \thinspace c )$
+
+The conclusion is
+
+$$
+\exists P : \mathsf{HPlace} \thinspace \kappa \thinspace L , x \notin P . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pole_ex
+    {x : L}
+    (hx : ∀ c : κ, x ≠ algebraMap κ L c) :
+    ∃ P : HPlace κ L, x ∉ P.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["RiemannRochUniformizer"]
+    m2["FiniteOverLine"]
+    m3["Part02"]
+    m4["DegreeBound"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[SpecialFibreConductor.Part01](Part01.lean) · [SpecialFibreConductor.RiemannRochUniformizer](RiemannRochUniformizer.lean) · [SpecialFibreConductor.FiniteOverLine](FiniteOverLine.lean) · [SpecialFibreConductor.Part02](Part02.lean) · [DivisorReduction.DegreeBound](../DivisorReduction/DegreeBound.lean)
 
 ## Files here
 
@@ -74,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ChartChange | 2 | [SpecialFibreConductor/Main](Main.lean) → [ChartChange/TransferMain](../ChartChange/TransferMain.lean) |
 | Assembly | 1 | [SpecialFibreConductor/Main](Main.lean) → [CurveModels/Part01](../../Assembly/CurveModels/Part01.lean) |
 | ChartApproximation | 1 | [SpecialFibreConductor/Main](Main.lean) → [ChartApproximation/LocalFractions](../ChartApproximation/LocalFractions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

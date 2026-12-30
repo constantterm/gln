@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [GenusOneRelation/Main](Main.lean) → [FiniteLevelDuality/Main](../Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L145) at line 145
+## Statement of `quotientGroupAlgebra_bar_mul_bar_inv`
 
-~~~lean
-theorem commutatorClosureDualityInstance_holds : CommutatorPoincareDualityInstance p := by
-~~~
+In this directory, [GenusOneRelation.Basic](Basic.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CrossedMapLift.lean](CrossedMapLift.lean#L122) at line 122
+- $( W : \mathsf{Subgroup} \thinspace \Phi )$
 
-~~~lean
-theorem quotientAlgebraTransition_eq_of_liftsCrossedPair (hP : ProP p Φ) (hx : FreeSys p ⊤ 2 x) (V U : Subgroup Φ) [V.Normal]
-~~~
+- $[ W . \mathsf{Normal} ]$
+
+- $( g : \Phi )$
+
+The conclusion is
+
+$$
+\mathsf{bar} \thinspace p \thinspace W \thinspace g \cdot \mathsf{bar} \thinspace p \thinspace W \thinspace g^{-1} = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem quotientGroupAlgebra_bar_mul_bar_inv
+    (W : Subgroup Φ)
+    [W.Normal]
+    (g : Φ) :
+    bar p W g * bar p W g⁻¹ = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["Basic"]
+    m2["UnitriangularCharacters"]
+    m3["FiniteLevel"]
+    m4["CrossedMapLift"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PoincareDuality.Main](../PoincareDuality/Main.lean) · [GenusOneRelation.Basic](Basic.lean) · [PoincareDuality.UnitriangularCharacters](../PoincareDuality/UnitriangularCharacters.lean) · [PoincareDuality.FiniteLevel](../PoincareDuality/FiniteLevel.lean) · [GenusOneRelation.CrossedMapLift](CrossedMapLift.lean)
 
 ## Files here
 
@@ -53,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [GenusOneRelation/Main](Main.lean) → [FiniteLevelDuality/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

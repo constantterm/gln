@@ -16,17 +16,49 @@ One exit from this directory is [Extension](Extension.lean), imported by [Assemb
 
 [PlaceSpecialization/Extension](Extension.lean) → [Implications/Part02](../../Assembly/Implications/Part02.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Extension.lean](Extension.lean#L9) at line 9
+## Statement of `placeValue_one₂`
 
-~~~lean
-theorem placeDivisorEleventhStatement_of (hJR : CurveWithFormFifthStatement) : PlaceDivisorEleventhStatement := by
-~~~
+In this directory, [PlaceSpecialization.ValueCriterion](ValueCriterion.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L14) at line 14
+$$
+( V : C . \mathsf{CurvePlace}_{2} )
+$$
 
-~~~lean
-theorem placeSpecialization_of (hGn : PlaceDivisorTowerClause) (hPv : PlaceDivisorSecondStatement) : J8 := by
-~~~
+The conclusion is
+
+$$
+C . \mathsf{vl} \thinspace V \thinspace 1 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem placeValue_one₂
+    (V : C.CurvePlace₂) :
+    C.vl V 1 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CoefficientLinearity"]
+    m1["ValueCriterion"]
+    m2["Main"]
+    m3["RelativeValues"]
+    m4["ChartData"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[CoordinateReduction.CoefficientLinearity](../CoordinateReduction/CoefficientLinearity.lean) · [PlaceSpecialization.ValueCriterion](ValueCriterion.lean) · [PlaceSpecialization.Main](Main.lean) · [PlaceSpecialization.RelativeValues](RelativeValues.lean) · [MorphismConstruction.ChartData](../../AbelianVarieties/MorphismConstruction/ChartData.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Correspondences | 3 | [PlaceSpecialization/Extension](Extension.lean) → [Correspondences/PointDifference](../Correspondences/PointDifference.lean) |
 | DiagonalVanishingOrder | 2 | [PlaceSpecialization/ValueCriterion](ValueCriterion.lean) → [DiagonalVanishingOrder/GenericRegularity](../DiagonalVanishingOrder/GenericRegularity.lean) |
 | DifferentialsAlongCorrespondence | 2 | [PlaceSpecialization/Extension](Extension.lean) → [DifferentialsAlongCorrespondence/UniformizerExistence](../DifferentialsAlongCorrespondence/UniformizerExistence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

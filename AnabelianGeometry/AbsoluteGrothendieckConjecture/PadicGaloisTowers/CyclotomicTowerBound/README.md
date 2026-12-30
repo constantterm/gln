@@ -16,17 +16,49 @@ One exit from this directory is [Statement](Statement.lean), imported by [PadicG
 
 [CyclotomicTowerBound/Statement](Statement.lean) → [CyclotomicTower/Statement](../CyclotomicTower/Statement.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L11) at line 11
+## Statement of `three_le_of_prime_ne_two`
 
-~~~lean
-def completedMaxUnramifiedAdjoin (z : ℂ_[p]) : IntermediateField (completedMaxUnramified p) ℂ_[p] :=
-~~~
+In this directory, [CyclotomicTowerBound.PadicNormLemmas](PadicNormLemmas.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PadicNormLemmas.lean](PadicNormLemmas.lean#L101) at line 101
+- $( \mathsf{hp2} : p \ne 2 )$
 
-~~~lean
-theorem prim_norm (hp2 : p ≠ 2) {ξ : ℂ_[p]} (hξ : IsPrimitiveRoot ξ p) :
-~~~
+The conclusion is
+
+$$
+3 \le p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem three_le_of_prime_ne_two
+    (hp2 : p ≠ 2) :
+    3 ≤ p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CyclotomicTower<br/>Bound.Basic"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>PadicGaloisTowers.CyclotomicTowerBound.PadicNormLemmas"]
+    m2["MemLp"]
+    m3["Projection"]
+    m4["AtEveryPrime.AbsoluteGrothendieckConjecture.Padic<br/>GaloisTowers.CyclotomicTowerBound.PadicNormLemmas"]
+    m5["NormalizedTraces.Basic"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[CyclotomicTowerBound.Basic](Basic.lean) · [CyclotomicTowerBound.PadicNormLemmas](PadicNormLemmas.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [CyclotomicTowerBound.Projection](Projection.lean) · [CyclotomicTowerBound.PadicNormLemmas](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/PadicGaloisTowers/CyclotomicTowerBound/PadicNormLemmas.lean) · [NormalizedTraces.Basic](../../SenDataFromTilt/NormalizedTraces/Basic.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SenDataFromTilt | 2 | [CyclotomicTowerBound/Basic](Basic.lean) → [NormalizedTraces/Basic](../../SenDataFromTilt/NormalizedTraces/Basic.lean) |
 | AlmostOrthogonalBases | 1 | [CyclotomicTowerBound/Projection](Projection.lean) → [TwistedTateBound/CyclotomicTower](../../AlmostOrthogonalBases/TwistedTateBound/CyclotomicTower.lean) |
 | CyclotomicTower | 1 | [CyclotomicTowerBound/Statement](Statement.lean) → [CyclotomicTower/Statement](../CyclotomicTower/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [ReadingFlags](ReadingFlags.lean), imported by [
 
 [Chart/ReadingFlags](ReadingFlags.lean) → [Model/CategoryWithReadings](../Model/CategoryWithReadings.lean) → … 4 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ReadingFlags.lean](ReadingFlags.lean#L222) at line 222
+## Statement of `joint_apply`
 
-~~~lean
-theorem exists_along {X X' : Type} [AddCommGroup X] [Finite X] [AddCommGroup X'] [Finite X'] (j : X →+ X') (r : X' →+ X)
-~~~
+In this directory, [Chart.ReadingPartitions](ReadingPartitions.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Nakayama.lean](Nakayama.lean#L134) at line 134
+- $\lbrace q : \iota \to \mathsf{Setoid} \thinspace \Omega \rbrace$
 
-~~~lean
-theorem exists_capped {Z : ∀ i, W.Flag (Ω i)} {H : I → ℝ} (tame : I.Tame Z) (light : W.Light Z H) {ε : ℝ} (hε : 0 < ε)
-~~~
+- $\lbrace s : \mathsf{Set} \thinspace \iota \rbrace$
+
+- $\lbrace x \thinspace y : \Omega \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{joint} \thinspace q \thinspace s \thinspace x \thinspace y \leftrightarrow \forall k \in s , q \thinspace k \thinspace x \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem joint_apply
+    {q : ι → Setoid Ω}
+    {s : Set ι}
+    {x y : Ω} :
+    joint q s x y ↔ ∀ k ∈ s, q k x y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SpacesOfReadings"]
+    m1["ReadingPartitions"]
+    m2["ReadingFlags"]
+    m3["ShortChart"]
+    m4["Pushforward"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[PrimesAndReadings.SpacesOfReadings](../PrimesAndReadings/SpacesOfReadings.lean) · [Chart.ReadingPartitions](ReadingPartitions.lean) · [Chart.ReadingFlags](ReadingFlags.lean) · [Chart.ShortChart](ShortChart.lean) · [Model.Pushforward](../../Model/Pushforward.lean)
 
 ## Files here
 
@@ -75,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Count | 4 | [Chart/BetaFlags](BetaFlags.lean) → [Count/Cells](../Count/Cells.lean) |
 | State | 4 | [Chart/Product](Product.lean) → [State/Basic](../State/Basic.lean) |
 | Average | 3 | [Chart/Grading](Grading.lean) → [Average/Marking](../Average/Marking.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

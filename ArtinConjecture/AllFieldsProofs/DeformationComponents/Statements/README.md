@@ -16,17 +16,46 @@ One exit from this directory is [Corollary](Corollary.lean), imported by [Deform
 
 [Statements/Corollary](Corollary.lean) → [WeightChoice/Statements](../WeightChoice/Statements.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Corollary.lean](Corollary.lean#L11) at line 11
+## Statement of `exists_s1`
 
-~~~lean
-def ST.cor : Prop := ∀ (C : Const p) (𝒦 : PField p) [FiniteDimensional ℚ_[p] 𝒦] (h𝒦 : Big C 𝒦) (w₁ : ℕ)
-~~~
+In this directory, [Statements.LeavingOrdinaryComponent](LeavingOrdinaryComponent.lean#L1263) gives the following theorem. Section variables and instances remain in scope.
 
-From [Component.lean](Component.lean#L10) at line 10
+The conclusion is
 
-~~~lean
-def ST.comp_exists : Prop := ∀ (C : Const p) (w : ℕ) (𝒦 : PField p) [FiniteDimensional ℚ_[p] 𝒦] (V : PadicHodge.LRep p C.N)
-~~~
+$$
+\exists s : \Gamma \thinspace p , s \notin \mathsf{H0} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_s1 :
+    ∃ s : Γ p, s ∉ H0 p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SpecialFibre"]
+    m1["LeavingOrdinaryComponent"]
+    m2["Weights"]
+    m3["Statement"]
+    m4["Statements"]
+    m5["PeriodAtEmbedding"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PotentialDiagonalisability.SpecialFibre](../../../../Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/SpecialFibre.lean) · [Statements.LeavingOrdinaryComponent](LeavingOrdinaryComponent.lean) · [LinearMethod.Weights](../../../SolubleLayers/LinearMethod/Weights.lean) · [CrystallineFrobenius.Statement](../../../../Reciprocity/RegularWeight/PadicHodgeTheory/CrystallineFrobenius/Statement.lean) · [Families.Statements](../Families/Statements.lean) · [ExactPoleOrder.PeriodAtEmbedding](../../CrystallineLifting/ExactPoleOrder/PeriodAtEmbedding.lean)
 
 ## Files here
 
@@ -70,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 14 | [Statements/Defs](Defs.lean) → [Families/Statements](../Families/Statements.lean) |
 | ComponentExistence | 9 | [Statements/ComponentExistence](ComponentExistence.lean) → [ComponentExistence/ArtinianLift](../ComponentExistence/ArtinianLift.lean) |
 | CrystallineLift | 8 | [Statements/LargeCoefficients](LargeCoefficients.lean) → [CrystallineLift/Characters](../CrystallineLift/Characters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

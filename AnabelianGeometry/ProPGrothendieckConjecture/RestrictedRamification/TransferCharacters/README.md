@@ -16,17 +16,51 @@ One exit from this directory is [Statement](Statement.lean), imported by [Restri
 
 [TransferCharacters/Statement](Statement.lean) → [ClosedProPSubgroups/Statement](../ClosedProPSubgroups/Statement.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L12) at line 12
+## Statement of `exists_additive_character_eq_zero_iff`
 
-~~~lean
-def IsSmoothCharacterOn (φ : G → B.PadicQuotientModule p) : Prop := IsAdditiveOn₂ T φ ∧ ∃ V : OpenSubgroup G, VanishesOnSubgroup (T ⊓ V.toSubgroup) φ
-~~~
+In this directory, [TransferCharacters.ProductOfConjugates](ProductOfConjugates.lean#L95) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProductOfConjugates.lean](ProductOfConjugates.lean#L154) at line 154
+- $\lbrace T \thinspace T^{\prime} : \mathsf{Subgroup} \thinspace G \rbrace$
 
-~~~lean
-theorem exists_prod_conj_pow_eq_transfer (T T' N : Subgroup G) [nN : N.Normal] (le : T' ≤ T) (n : (T'.subgroupOf T).Normal) (idx : T'.relIndex T = p)
-~~~
+- $( n : ( T^{\prime} . \mathsf{subgroupOf} \thinspace T ) . \mathsf{Normal} )$
+
+- $( \mathsf{idx} : T^{\prime} . \mathsf{relIndex} \thinspace T = p )$
+
+The conclusion is
+
+$$
+\exists \chi : G \to \mathsf{ZMod} \thinspace p , \mathsf{IsAdditiveOn}_{2} \thinspace T \thinspace \chi \land \forall z \in T , ( \chi \thinspace z = 0 \leftrightarrow z \in T^{\prime} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_additive_character_eq_zero_iff
+    {T T' : Subgroup G}
+    (n : (T'.subgroupOf T).Normal)
+    (idx : T'.relIndex T = p) :
+    ∃ χ : G → ZMod p, IsAdditiveOn₂ T χ ∧ ∀ z ∈ T, (χ z = 0 ↔ z ∈ T')
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["ProductOfConjugates"]
+    m2["Lemmas"]
+    m3["Part06"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[TransferCharacters.Statement](Statement.lean) · [TransferCharacters.ProductOfConjugates](ProductOfConjugates.lean) · [SubnormalSubgroups.Lemmas](../SubnormalSubgroups/Lemmas.lean) · [SecondLemmas.Part06](../../LemmasTwo/Part26/Part08/SecondLemmas/Part06.lean)
 
 ## Files here
 
@@ -58,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ClosedProPSubgroups | 1 | [TransferCharacters/Statement](Statement.lean) → [ClosedProPSubgroups/Statement](../ClosedProPSubgroups/Statement.lean) |
 | LemmasTwo | 1 | [TransferCharacters/ProductOfConjugates](ProductOfConjugates.lean) → [SecondLemmas/Part06](../../LemmasTwo/Part26/Part08/SecondLemmas/Part06.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

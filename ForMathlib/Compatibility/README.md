@@ -16,17 +16,48 @@ One exit from this directory is [MemLp](MemLp.lean), imported by [Automorphy/Con
 
 [Compatibility/MemLp](MemLp.lean) → [Conditional/Main](../../Reciprocity/FontaineMazur/Automorphy/Conditional/Main.lean) → [Conclusions/Automorphy](../../Reciprocity/FontaineMazur/Conclusions/Automorphy.lean) → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [MemLp.lean](MemLp.lean#L30) at line 30
+## Statement of `Ideal.IsIntegral.eq_bot_of_comap_eq_bot`
 
-~~~lean
-theorem MemLp.and (h : MemLp f p μ) : AEStronglyMeasurable f μ ∧ eLpNorm f p μ < ⊤ :=
-~~~
+In this directory, [Compatibility.Declarations](Declarations.lean#L451) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Lemmas.lean](Lemmas.lean#L329) at line 329
+- $[ \mathsf{Nontrivial} \thinspace R ]$
 
-~~~lean
-theorem CompatibilityTheory.AddSubsemigroup.isAddCommutative_closure.{u_1} (M : Type u_1) [AddSemigroup M] {s : Set M} (hcomm : ∀ a ∈ s, ∀ b ∈ s, a + b = b + a) : IsAddCommutative ↥(AddSubsemigroup.clos…
-~~~
+- $\lbrace I : \mathsf{Ideal} \thinspace A \rbrace$
+
+The conclusion is
+
+$$
+I . \mathsf{comap} \thinspace ( \mathsf{algebraMap} \thinspace R \thinspace A ) = \bot \to I = \bot
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Ideal.IsIntegral.eq_bot_of_comap_eq_bot
+    [Nontrivial R]
+    {I : Ideal A} :
+    I.comap (algebraMap R A) = ⊥ → I = ⊥
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Declarations"]
+    m1["Statements"]
+    m2["DivisorClassGroup"]
+    m3["KrullDimensionLowerBound"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[Compatibility.Declarations](Declarations.lean) · [Compatibility.Statements](Statements.lean) · [AlgebraicCurve.DivisorClassGroup](../../AlgebraicGeometry/CurvesAndAbelianSchemes/Definitions/AlgebraicCurve/DivisorClassGroup.lean) · [SmoothRelativeDimension.KrullDimensionLowerBound](../../AlgebraicGeometry/CurvesAndAbelianSchemes/Theorems/Schemes/SmoothRelativeDimension/KrullDimensionLowerBound.lean)
 
 ## Files here
 
@@ -53,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Functoriality | 418 | [Compatibility/MemLp](MemLp.lean) → [CuspForms/Main](../../Functoriality/SmallRank/Assembly/CuspForms/Main.lean) |
 | Reciprocity | 261 | [Compatibility/MemLp](MemLp.lean) → [Conditional/Main](../../Reciprocity/FontaineMazur/Automorphy/Conditional/Main.lean) |
 | AlgebraicGeometry | 98 | [Compatibility/Declarations](Declarations.lean) → [AlgebraicCurve/DivisorClassGroup](../../AlgebraicGeometry/CurvesAndAbelianSchemes/Definitions/AlgebraicCurve/DivisorClassGroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

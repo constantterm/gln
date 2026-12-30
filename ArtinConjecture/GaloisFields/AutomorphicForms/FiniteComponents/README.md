@@ -16,17 +16,61 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [FiniteComponents/Main](Main.lean) → [ConductorBounds/StepBound](../../../SolubleLayers/AutomorphicForms/ConductorBounds/StepBound.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `multiset_eq_of_esymm_eq₉`
 
-~~~lean
-theorem ArtinGalois.ComparisonReductions.finitePlaceComparisonOfLocalGlobal_holds : ArtinGalois.ComparisonReductions.FinitePlaceComparisonOfLocalGlobal := by
-~~~
+In this directory, [FiniteComponents.RepresentationOfForm](RepresentationOfForm.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Uniqueness.lean](Uniqueness.lean#L76) at line 76
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem localComponentUnique_holds : LocalComponentUnique := fun _ _ _ f _ _ _ h h' => loc_uniq f.pos h h'
-~~~
+- $\lbrace a \thinspace b : \mathsf{Multiset} \thinspace \mathbb{C} \rbrace$
+
+- $( \mathsf{ha} : \mathsf{Multiset} . \mathsf{card} \thinspace a = n )$
+
+- $( \mathsf{hb} : \mathsf{Multiset} . \mathsf{card} \thinspace b = n )$
+
+- $( h : \forall i \le n , a . \mathsf{esymm} \thinspace i = b . \mathsf{esymm} \thinspace i )$
+
+The conclusion is
+
+$$
+a = b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem multiset_eq_of_esymm_eq₉
+    {n : ℕ}
+    {a b : Multiset ℂ}
+    (ha : Multiset.card a = n)
+    (hb : Multiset.card b = n)
+    (h : ∀ i ≤ n, a.esymm i = b.esymm i) :
+    a = b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalHeckeOperators"]
+    m1["RepresentationOfForm"]
+    m2["ParameterComparison"]
+    m3["Uniqueness"]
+    m4["SatakeParameters<br/>OfVectors"]
+    m5["MemberSpace"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[CuspFormVectors.LocalHeckeOperators](../../../../Functoriality/SmallRank/AutomorphicForms/CuspFormVectors/LocalHeckeOperators.lean) · [FiniteComponents.RepresentationOfForm](RepresentationOfForm.lean) · [BaseChange.ParameterComparison](../../Statements/BaseChange/ParameterComparison.lean) · [FiniteComponents.Uniqueness](Uniqueness.lean) · [FiniteComponents.SatakeParametersOfVectors](SatakeParametersOfVectors.lean) · [SpectralProjection.MemberSpace](../SpectralProjection/MemberSpace.lean)
 
 ## Files here
 
@@ -60,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 2 | [FiniteComponents/Main](Main.lean) → [BoundedParameters/EllipticSupercuspidal](../../GaloisRepresentations/BoundedParameters/EllipticSupercuspidal.lean) |
 | LFunctions | 2 | [FiniteComponents/Uniqueness](Uniqueness.lean) → [SupercuspidalPlaces/FamilyMember](../../LFunctions/SupercuspidalPlaces/FamilyMember.lean) |
 | LocalComponents | 2 | [FiniteComponents/Uniqueness](Uniqueness.lean) → [LocalComponents/HeckeEigenfunction](../LocalComponents/HeckeEigenfunction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

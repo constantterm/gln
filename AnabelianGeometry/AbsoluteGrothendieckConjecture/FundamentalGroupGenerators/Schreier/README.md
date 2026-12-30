@@ -16,17 +16,45 @@ One exit from this directory is [SpanningTree](SpanningTree.lean), imported by [
 
 [Schreier/SpanningTree](SpanningTree.lean) → [Schreier/SpanningTrees](../../CurveGroupPresentation/Schreier/SpanningTrees.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SpanningTree.lean](SpanningTree.lean#L83) at line 83
+## Statement of `exists_place_comap_eq₄`
 
-~~~lean
-theorem good_all [Fintype X] (g : ι → G) (E0 : Finset (ι × X)) (b : X)
-~~~
+In this directory, [Schreier.PlacesAbove](PlacesAbove.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteLevelCount.lean](FiniteLevelCount.lean#L10) at line 10
+- $( W : \mathsf{Place} \thinspace k \thinspace M )$
 
-~~~lean
-theorem sc_fin (hS : Sch_Cut) : Fin_Cut := by
-~~~
+The conclusion is
+
+$$
+\exists \mathsf{Wt} : \mathsf{Place} \thinspace k \thinspace L , \mathsf{Wt} . 1 . \mathsf{comap} \thinspace ( \mathsf{algebraMap} \thinspace M \thinspace L ) = W . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_place_comap_eq₄
+    (W : Place k M) :
+    ∃ Wt : Place k L, Wt.1.comap (algebraMap M L) = W.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ValuationRings"]
+    m1["PlacesAbove"]
+    m2["Places"]
+    m3["FiniteLevelCount"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[UnramifiedProPExtension.ValuationRings](../../ClassGroupTorsion/UnramifiedProPExtension/ValuationRings.lean) · [Schreier.PlacesAbove](PlacesAbove.lean) · [Residues.Places](../../ResiduesAndForms/Foundations/Residues/Places.lean) · [Schreier.FiniteLevelCount](FiniteLevelCount.lean)
 
 ## Files here
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 2 | [Schreier/FiniteLevelCount](FiniteLevelCount.lean) → [FundamentalGroupGenerators/Main](../Main.lean) |
 | CurveGroupPresentation | 1 | [Schreier/SpanningTree](SpanningTree.lean) → [Schreier/SpanningTrees](../../CurveGroupPresentation/Schreier/SpanningTrees.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

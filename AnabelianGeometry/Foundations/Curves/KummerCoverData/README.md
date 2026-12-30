@@ -16,17 +16,53 @@ One exit from this directory is [OneSide](OneSide.lean), imported by [Fundamenta
 
 [KummerCoverData/OneSide](OneSide.lean) → [OddCharacteristic/KummerCovers](../../FundamentalGroups/OddCharacteristic/KummerCovers.lean) → … 22 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OneSide.lean](OneSide.lean#L22) at line 22
+## Statement of `exists_algebraMap_eq_of_isDivOf_zero`
 
-~~~lean
-theorem exists_kummerCover_data_one_side (hY : KummerRootDivisor₂) (hZ : MobiusDivisorImageDegree) {k F k' F' : Type} [Field k] [Field F]
-~~~
+In this directory, [KummerCoverData.MobiusGenerator](MobiusGenerator.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L35) at line 35
+- $( \mathsf{hL} : \mathsf{Module} . \mathsf{finrank} \thinspace k \thinspace ( \mathsf{LSp} \thinspace ( 0 : \mathsf{HDiv} \thinspace k \thinspace E ) ) = 1 )$
 
-~~~lean
-theorem mem_fixedField_stabIn {ka K : Type} [Finite ka] [Field K] {l : ℕ} (H : Subgroup (Gal ka K l))
-~~~
+- $\lbrace w : E \rbrace$
+
+- $( \mathsf{hw} : \mathsf{IsDivOf} \thinspace k \thinspace E \thinspace w \thinspace 0 )$
+
+The conclusion is
+
+$$
+\exists a : k , \mathsf{algebraMap} \thinspace k \thinspace E \thinspace a = w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_algebraMap_eq_of_isDivOf_zero
+    (hL : Module.finrank k (LSp (0 : HDiv k E)) = 1)
+    {w : E}
+    (hw : IsDivOf k E w 0) :
+    ∃ a : k, algebraMap k E a = w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DivisorLemmas"]
+    m1["MobiusGenerator"]
+    m2["DegreeOfPoleDivisor"]
+    m3["PrincipalDivisors"]
+    m4["PrincipalImageDegree"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[KummerCoverData.DivisorLemmas](DivisorLemmas.lean) · [KummerCoverData.MobiusGenerator](MobiusGenerator.lean) · [CyclicCovers.DegreeOfPoleDivisor](../CyclicCovers/DegreeOfPoleDivisor.lean) · [DivisorsModPrime.PrincipalDivisors](../DivisorsModPrime/PrincipalDivisors.lean) · [KummerCoverData.PrincipalImageDegree](PrincipalImageDegree.lean)
 
 ## Files here
 
@@ -64,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FundamentalGroups | 5 | [KummerCoverData/Main](Main.lean) → [OddCharacteristic/KummerCovers](../../FundamentalGroups/OddCharacteristic/KummerCovers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

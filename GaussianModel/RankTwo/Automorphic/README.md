@@ -16,17 +16,52 @@ One exit from this directory is [Measure/Poisson/FourierSeries](Measure/Poisson/
 
 [Poisson/FourierSeries](Measure/Poisson/FourierSeries.lean) → [Automorphic/AdelicGroups](../../Ramanujan/Automorphic/AdelicGroups.lean) → … 2 modules … → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [Measure/Poisson/FourierSeries.lean](Measure/Poisson/FourierSeries.lean#L168) at line 168
+## Statement of `mem_primes`
 
-~~~lean
-theorem Periodic.eq_zero (p : Periodic f) (c : Continuous f) (h : ∀ a, mode f a = 0) (x) : f x = 0 :=
-~~~
+In this directory, [Automorphic.Defs](Defs.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Vectors/Existence.lean](Vectors/Existence.lean#L44) at line 44
+- $\lbrace X : \mathbb{R} \rbrace$
 
-~~~lean
-theorem exists_space : ∃ (R : Space f) (φ : Fn F), R.Has ∅ φ ∧ Eigen f f.level φ ∧ ∃ y, W φ (diagonalGL y 1) ≠ 0 := by
-~~~
+- $\lbrace v \rbrace$
+
+The conclusion is
+
+$$
+v \in \mathsf{primes} \thinspace F \thinspace X \leftrightarrow ( \mathsf{pnorm} \thinspace v : \mathbb{R} ) \le X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_primes
+    {X : ℝ}
+    {v} :
+    v ∈ primes F X ↔ (pnorm v : ℝ) ≤ X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RankinSelbergStatement"]
+    m1["Automorphic.Defs"]
+    m2["Ideles.Defs"]
+    m3["AnalyticStatements.Defs"]
+    m4["Covers.Defs"]
+    m5["Basic"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Automorphic.RankinSelbergStatement](RankinSelbergStatement.lean) · [Automorphic.Defs](Defs.lean) · [Ideles.Defs](../../Foundations/Ideles/Defs.lean) · [AnalyticStatements.Defs](AnalyticStatements/Defs.lean) · [Covers.Defs](Covers/Defs.lean) · [Ideals.Basic](Ideals/Basic.lean)
 
 ## Subdirectories
 
@@ -89,5 +124,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FiniteCovers | 19 | [EigenformExistence/Main](EigenformExistence/Main.lean) → [CuspForms/InfinitesimalCharacter](../../FiniteCovers/CuspForms/InfinitesimalCharacter.lean) |
 | SteinbergForms | 15 | [Covers/CharacterExtension](Covers/CharacterExtension.lean) → [Patching/OpenSubgroups](../../SteinbergForms/TrueCovers/Patching/OpenSubgroups.lean) |
 | FormsAsCovers | 8 | [Covers/Defs](Covers/Defs.lean) → [Correspondence/Defs](../../FormsAsCovers/Correspondence/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

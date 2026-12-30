@@ -16,17 +16,49 @@ One exit from this directory is [CoordinateDivision](CoordinateDivision.lean), i
 
 [ThickLeafFunctions/CoordinateDivision](CoordinateDivision.lean) → [NoPole/TranslateDivisibility](../../ClosedGroupsModuloCusps/NoPole/TranslateDivisibility.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CoordinateDivision.lean](CoordinateDivision.lean#L105) at line 105
+## Statement of `Set_add`
 
-~~~lean
-theorem classNormLe_zero_iff_mem_coboundaries {R f : ℕ} (L : LeafModule₂ p CC m h R f) (hr : ∀ i, 0 < r i) (hd : L.dK ≠ 0)
-~~~
+In this directory, [ThickLeafFunctions.Components](Components.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Stability.lean](Stability.lean#L98) at line 98
+- $( S : \mathbf{N1} \thinspace \mathsf{io} \thinspace \beta \thinspace r \thinspace \Xi )$
 
-~~~lean
-theorem coordinateAddChar_apply (j : Fin (m + 1)) (ψ : AddChar (Fin h → ℤ_[p]) CC) (a : Fin (m + 1) → Fin h → ℤ_[p]) :
-~~~
+Here $\mathbf{N1}$ denotes `thickLeafComponentSetting`.
+
+The conclusion is
+
+$$
+\forall i \thinspace a \thinspace b , \beta \thinspace i \thinspace ( a + b ) = \beta \thinspace i \thinspace a + \beta \thinspace i \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Set_add
+    (S : thickLeafComponentSetting io β r Ξ) :
+    ∀ i a b, β i (a + b) = β i a + β i b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExponentialIndependence"]
+    m1["Components"]
+    m2["Completeness"]
+    m3["CoordinateDivision"]
+    m4["CosetComponents"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ThickLeafFunctions.ExponentialIndependence](ExponentialIndependence.lean) · [ThickLeafFunctions.Components](Components.lean) · [ThickLeafFunctions.Completeness](Completeness.lean) · [ThickLeafFunctions.CoordinateDivision](CoordinateDivision.lean) · [ThickLeafFunctions.CosetComponents](CosetComponents.lean)
 
 ## Files here
 
@@ -81,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedGroupsModuloCusps | 13 | [ThickLeafFunctions/CoordinateDivision](CoordinateDivision.lean) → [NoPole/TranslateDivisibility](../../ClosedGroupsModuloCusps/NoPole/TranslateDivisibility.lean) |
 | BlocksAndHolonomy | 8 | [ThickLeafFunctions/CoordinateIdeal](CoordinateIdeal.lean) → [AdmissiblePlane/Main](../../BlocksAndHolonomy/AdmissiblePlane/Main.lean) |
 | MetabelianJets | 6 | [ThickLeafFunctions/LeafRestriction](LeafRestriction.lean) → [LeafAutomorphism/Main](../../MetabelianJets/SenOperatorWeights/LeafAutomorphism/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

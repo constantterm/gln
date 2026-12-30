@@ -16,17 +16,46 @@ One exit from this directory is [ActionOnForm](ActionOnForm.lean), imported by [
 
 [Converse/ActionOnForm](ActionOnForm.lean) → [CompleteCurvesLocal/Theorems](../Theorems.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ActionOnForm.lean](ActionOnForm.lean#L88) at line 88
+## Statement of `unramifiedQuotientGenusBound_holds_atEveryPrime`
 
-~~~lean
-theorem localTheoremConverse_holds₅_atEveryPrime : LocalTheoremConverseAtEveryPrime p := localTheoremConverse_of_H2_atEveryPrime p (unramifiedSurfaceGroup_h2_atEveryPrime p)
-~~~
+In this directory, [Converse.UnramifiedSurfaceGroups](UnramifiedSurfaceGroups.lean#L16) gives the following theorem. Section variables and instances remain in scope.
 
-From [UnramifiedSurfaceGroups.lean](UnramifiedSurfaceGroups.lean#L16) at line 16
+Here $\mathbf{N1}$ denotes `QuotientBoundByGenusAtEveryPrime`.
 
-~~~lean
-theorem unramifiedQuotientGenusBound_holds_atEveryPrime : QuotientBoundByGenusAtEveryPrime p := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unramifiedQuotientGenusBound_holds_atEveryPrime :
+    QuotientBoundByGenusAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>CompleteCurvesLocal.Converse.UnramifiedSurfaceGroups"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>CompleteCurvesLocal.Converse.UnramifiedSurfaceGroups"]
+    m2["LocalEquivalence"]
+    m3["Statement"]
+    m4["Theorems"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Converse.UnramifiedSurfaceGroups](../../../../AbsoluteGrothendieckConjecture/CompleteCurvesLocal/Converse/UnramifiedSurfaceGroups.lean) · [Converse.UnramifiedSurfaceGroups](UnramifiedSurfaceGroups.lean) · [ProPCurveGroup.LocalEquivalence](../../ProPCurveGroup/LocalEquivalence.lean) · [CompleteCurvesLocal.Statement](../Statement.lean) · [CompleteCurvesLocal.Theorems](../Theorems.lean)
 
 ## Files here
 
@@ -60,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CurveTower | 1 | [Converse/ActionOnForm](ActionOnForm.lean) → [CurveTower/Main](../CurveTower/Main.lean) |
 | NonsplitCompleteCurves | 1 | [Converse/ActionOnForm](ActionOnForm.lean) → [Converse/Main](../../NonsplitCompleteCurves/Converse/Main.lean) |
 | ProfiniteSurfaceGroupLocalTheorem | 1 | [Converse/SectionAtPoint](SectionAtPoint.lean) → [ExtensionsWithSection/HodgeTateSection](../../ProfiniteSurfaceGroupLocalTheorem/ExtensionsWithSection/HodgeTateSection.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

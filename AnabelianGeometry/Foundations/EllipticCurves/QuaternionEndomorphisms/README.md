@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CurveMo
 
 [QuaternionEndomorphisms/Main](Main.lean) → [CurveModels/Part02](../../Assembly/CurveModels/Part02.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L99) at line 99
+## Statement of `exists_vector_eq_of_two_primaryComponent`
 
-~~~lean
-theorem T2_of (hQA : H.QuadraticDegreeAlgebra) (hPG : H.DegreeParallelogramLaw) (hT0 : T0) (hT1 : T1) (hKE : H.GenericPointStatement₄) (hIz : H.PointMapFibreStatement) (hE1 : E1) (hE2 : E2)
-~~~
+In this directory, [QuaternionEndomorphisms.MatrixUnit](MatrixUnit.lean#L255) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FunctionFieldGenerators.lean](FunctionFieldGenerators.lean#L42) at line 42
+- $( x : \mathsf{AddCommGroup} . \mathbf{N1} \thinspace ( \mathsf{Pic} \thinspace \kappa \thinspace F ) \thinspace 2 )$
 
-~~~lean
-theorem gen_top (hXt : IsConstantFieldExtension₄ l κ F K L) {x y : F} (hxy : IntermediateField.adjoin κ {x, y} = ⊤) :
-~~~
+Here $\mathbf{N1}$ denotes `primaryComponent`.
+
+The conclusion is
+
+$$
+\exists v , T . b \thinspace v = x . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_vector_eq_of_two_primaryComponent
+    (x : AddCommGroup.primaryComponent (Pic κ F) 2) :
+    ∃ v, T.b v = x.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NoncommutingPair"]
+    m1["MatrixUnit"]
+    m2["FrobeniusFixedField"]
+    m3["MatrixUnitPoints"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[QuaternionEndomorphisms.NoncommutingPair](NoncommutingPair.lean) · [QuaternionEndomorphisms.MatrixUnit](MatrixUnit.lean) · [JacobianHomomorphisms.FrobeniusFixedField](../JacobianHomomorphisms/FrobeniusFixedField.lean) · [QuaternionEndomorphisms.MatrixUnitPoints](MatrixUnitPoints.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [QuaternionEndomorphisms/Main](Main.lean) → [CurveModels/Part02](../../Assembly/CurveModels/Part02.lean) |
 | PadicHodgeTheory | 1 | [QuaternionEndomorphisms/FunctionFieldGenerators](FunctionFieldGenerators.lean) → [TiltLegendreCurve/PointAction](../../PadicHodgeTheory/TiltLegendreCurve/PointAction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

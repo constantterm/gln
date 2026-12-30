@@ -16,17 +16,48 @@ One exit from this directory is [Pieri](Pieri.lean), imported by [Assembly/Unram
 
 [Spherical/Pieri](Pieri.lean) → [UnramifiedCorrespondence/Part04](../../Assembly/UnramifiedCorrespondence/Part04.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Pieri.lean](Pieri.lean#L59) at line 59
+## Statement of `integral_uniformizerDiagonal_iff_nonneg`
 
-~~~lean
-theorem pieri_holds : Pieri := by
-~~~
+In this directory, [Spherical.PieriCosets](PieriCosets.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ZetaMoebius.lean](ZetaMoebius.lean#L107) at line 107
+- $( F : \mathsf{Fr} \thinspace O \thinspace \pi \thinspace \psi )$
 
-~~~lean
-theorem zMu_holds : ZMu := by
-~~~
+- $\lbrace a : \mathsf{Fin} \thinspace k \to \mathbb{Z} \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{Int} \thinspace O \thinspace ( \mathsf{pw} \thinspace \pi \thinspace a ) \leftrightarrow 0 \le a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem integral_uniformizerDiagonal_iff_nonneg
+    (F : Fr O π ψ)
+    {a : Fin k → ℤ} :
+    Int O (pw π a) ↔ 0 ≤ a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Iwasawa"]
+    m1["PieriCosets"]
+    m2["Pieri"]
+    m3["IntegralMatrixReduction"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[GeneralLinear.Iwasawa](../../PadicGroups/GeneralLinear/Iwasawa.lean) · [Spherical.PieriCosets](PieriCosets.lean) · [Spherical.Pieri](Pieri.lean) · [GeneralLinear.IntegralMatrixReduction](../../PadicGroups/GeneralLinear/IntegralMatrixReduction.lean)
 
 ## Files here
 
@@ -58,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PadicGroups | 2 | [Spherical/Pieri](Pieri.lean) → [GeneralLinear/PieriRecursion](../../PadicGroups/GeneralLinear/PieriRecursion.lean) |
 | Eigenforms | 1 | [Spherical/BiinvariantFunctions](BiinvariantFunctions.lean) → [Eigenforms/Part01](../Eigenforms/Part01.lean) |
 | TraceFormula | 1 | [Spherical/ZetaMoebius](ZetaMoebius.lean) → [HeckeRelations/RotationDoubleCosets](../../TraceFormula/HeckeRelations/RotationDoubleCosets.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [InducedAutomorphy/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `stepW_card`
 
-~~~lean
-theorem ArtinGalois.AutomorphyLiftingGlobalData.inducedAutomorphyOfReciprocity_holds : ArtinGalois.AutomorphyLiftingGlobalData.InducedAutomorphyOfReciprocity := by
-~~~
+In this directory, [InducedAutomorphy.RegularWeights](RegularWeights.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SatakeNormalisation.lean](SatakeNormalisation.lean#L97) at line 97
+- $( b \thinspace \kappa : \mathbb{N} )$
 
-~~~lean
-theorem key_num {n : ℕ} (a a' : Multiset ℂ) (ha : a.card = n) (ha' : a'.card = n) (hn : 0 < n)
-~~~
+The conclusion is
+
+$$
+( \mathsf{stepWeights} \thinspace b \thinspace \kappa ) . \mathsf{card} = 2 \cdot b + 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem stepW_card
+    (b κ : ℕ) :
+    (stepWeights b κ).card = 2 * b + 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["RegularWeights"]
+    m2["InducedRepresentation"]
+    m3["InducedIrreducible"]
+    m4["ConditionalHypotheses"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Deformations.IntermediateStatements](../../Statements/Deformations/IntermediateStatements.lean) · [InducedAutomorphy.RegularWeights](RegularWeights.lean) · [InducedAutomorphy.InducedRepresentation](InducedRepresentation.lean) · [InducedAutomorphy.InducedIrreducible](InducedIrreducible.lean) · [Rigidity.ConditionalHypotheses](../../Statements/Rigidity/ConditionalHypotheses.lean)
 
 ## Files here
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 1 | [InducedAutomorphy/SatakeNormalisation](SatakeNormalisation.lean) → [FrobeniusRoots/CentralHeckeEigenvalue](../../Families/FrobeniusRoots/CentralHeckeEigenvalue.lean) |
 | SolubleLayers | 1 | [InducedAutomorphy/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) |
 | Weights | 1 | [InducedAutomorphy/SatakeNormalisation](SatakeNormalisation.lean) → [Weights/TotalWeightZeroGL](../Weights/TotalWeightZeroGL.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

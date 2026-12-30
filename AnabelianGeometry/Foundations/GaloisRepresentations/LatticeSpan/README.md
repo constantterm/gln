@@ -16,17 +16,66 @@ One exit from this directory is [TorsionBasis](TorsionBasis.lean), imported by [
 
 [LatticeSpan/TorsionBasis](TorsionBasis.lean) → [CyclotomicCharacter/Nonvanishing](../../../ProPGrothendieckConjecture/AbsoluteGenusZero/CyclotomicCharacter/Nonvanishing.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TorsionBasis.lean](TorsionBasis.lean#L11) at line 11
+## Statement of `latticeSpanRankBound_of_parts`
 
-~~~lean
-theorem exists_torsionBasis_of_level_zero (hD2 : D2) {l f r' : ℕ} [Fact l.Prime] {k : FinitePadicSubfield l} {ρ : ℝ} {R Ω κ F' : Type} [NormedCommRing R] [Field Ω]
-~~~
+In this directory, [LatticeSpan.RankBound](RankBound.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [VanishingAtLevelZero.lean](VanishingAtLevelZero.lean#L11) at line 11
+- $( \mathsf{hC3} : \mathsf{C3} )$
 
-~~~lean
-theorem eq_zero_of_mem_span_of_level_zero (hU4 : U4) (hK1 : K1) (hY0 : Y0) (hU0 : U0) {l f r' : ℕ} [Fact l.Prime] {k : FinitePadicSubfield l} {ρ : ℝ} {R Ω κ F' B : Type}
-~~~
+- $( \mathsf{hBd} : \mathsf{Bd} )$
+
+- $( \mathsf{hG4} : \mathsf{G4} )$
+
+- $( \mathsf{hU4} : \mathsf{U4} )$
+
+- $( \mathsf{hK1} : \mathsf{K1} )$
+
+- $( \mathsf{hTM} : \mathbf{N1} . \mathsf{TM} )$
+
+Here $\mathbf{N1}$ denotes `ArtinSchreierPicard`, $\mathbf{N2}$ denotes `EquivariantMapCountDataBound`.
+
+The conclusion is
+
+$$
+\mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem latticeSpanRankBound_of_parts
+    (hC3 : C3)
+    (hBd : Bd)
+    (hG4 : G4)
+    (hU4 : U4)
+    (hK1 : K1)
+    (hTM : ArtinSchreierPicard.TM) :
+    EquivariantMapCountDataBound
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["RankBound"]
+    m2["DataStatements"]
+    m3["TateModuleLift.Main"]
+    m4["PeriodVanishing.Main"]
+    m5["WeilGroupCommutator.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [LatticeSpan.RankBound](RankBound.lean) · [EquivariantMapCount.DataStatements](../EquivariantMapCount/DataStatements.lean) · [TateModuleLift.Main](../TateModuleLift/Main.lean) · [PeriodVanishing.Main](../../PadicHodgeTheory/PeriodVanishing/Main.lean) · [WeilGroupCommutator.Main](../WeilGroupCommutator/Main.lean)
 
 ## Files here
 
@@ -64,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EquivariantCorrespondence | 1 | [LatticeSpan/TorsionBasis](TorsionBasis.lean) → [EquivariantCorrespondence/DivisionSequences](../EquivariantCorrespondence/DivisionSequences.lean) |
 | UnipotentTwist | 1 | [LatticeSpan/TorsionBasis](TorsionBasis.lean) → [UnipotentTwist/UnipotenceIdentity](../UnipotentTwist/UnipotenceIdentity.lean) |
 | WeilGroupCommutator | 1 | [LatticeSpan/RankBound](RankBound.lean) → [WeilGroupCommutator/Main](../WeilGroupCommutator/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

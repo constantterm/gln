@@ -16,11 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [SenOperatorRankO
 
 [MultiplicativeGroupExample/Main](Main.lean) → [Statements/HodgeTateGammaModules](../Statements/HodgeTateGammaModules.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L26) at line 26
+## Statement of `nonneg_and_lt_one_of_mem_admissibleNormRadii`
 
-~~~lean
-theorem multiplicativeFormalGroupLeaf_example (hp3 : 3 ≤ p) (k : ℕ) (hk : 1 ≤ k) :
-~~~
+In a related module on the import path, [AnalyticConditions.TwoClasses](../../MultiplicativeFormalGroupLeaf/AnalyticConditions/TwoClasses.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( r : \mathbb{R} )$
+
+- $( \mathsf{hr} : r \in \mathbf{N1} \thinspace \mathsf{Cp} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `admissibleNormRadii`.
+
+The conclusion is
+
+$$
+0 \le r \land r \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nonneg_and_lt_one_of_mem_admissibleNormRadii
+    (r : ℝ)
+    (hr : r ∈ admissibleNormRadii Cp p) :
+    0 ≤ r ∧ r < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TwoClasses"]
+    m1["Multiplicative<br/>GroupExample.Main"]
+    m2["RankOneLeafTheorem.Main"]
+    m3["HodgeTateGammaModules"]
+    m4["TorsionPointEvaluation"]
+    m5["ActionContinuity"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m5 --> m0
+```
+
+[AnalyticConditions.TwoClasses](../../MultiplicativeFormalGroupLeaf/AnalyticConditions/TwoClasses.lean) · [MultiplicativeGroupExample.Main](Main.lean) · [RankOneLeafTheorem.Main](../../PadicGaloisTowers/RankOneLeafTheorem/Main.lean) · [Statements.HodgeTateGammaModules](../Statements/HodgeTateGammaModules.lean) · [SenMatrix.TorsionPointEvaluation](../../HodgeTateWeightsFreeProP/SenMatrix/TorsionPointEvaluation.lean) · [ClosedDiscs.ActionContinuity](../../MultiplicativeFormalGroupLeaf/ClosedDiscs/ActionContinuity.lean)
 
 ## Files here
 
@@ -47,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | HodgeTateWeightsFreeProP | 1 | [MultiplicativeGroupExample/Main](Main.lean) → [SenMatrix/TorsionPointEvaluation](../../HodgeTateWeightsFreeProP/SenMatrix/TorsionPointEvaluation.lean) |
 | Statements | 1 | [MultiplicativeGroupExample/Main](Main.lean) → [Statements/HodgeTateGammaModules](../Statements/HodgeTateGammaModules.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

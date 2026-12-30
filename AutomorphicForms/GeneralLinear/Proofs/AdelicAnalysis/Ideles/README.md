@@ -16,17 +16,45 @@ One exit from this directory is [CircleHomomorphisms](CircleHomomorphisms.lean),
 
 [Ideles/CircleHomomorphisms](CircleHomomorphisms.lean) → [SpectralTheory/RealScalarSlab](../../ConverseTheoremPreliminaries/SpectralTheory/RealScalarSlab.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CircleHomomorphisms.lean](CircleHomomorphisms.lean#L23) at line 23
+## Statement of `positiveRealIdele_add`
 
-~~~lean
-theorem circ_hom (f : ℝ → ℂ) (hc : Continuous f) (hm : ∀ x y, f (x + y) = f x * f y)
-~~~
+In this directory, [Ideles.LogNormPositiveReals](LogNormPositiveReals.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LogNorm.lean](LogNorm.lean#L7) at line 7
+- $( x \thinspace y : \mathbb{R} )$
 
-~~~lean
-theorem main : GeneralLinearForms.NumberFieldPlaces.St_q1 → GeneralLinearForms.AdelicAnalysis.St_bas → GeneralLinearForms.AdelicAnalysis.AllIdeleLogNormProperties := by
-~~~
+The conclusion is
+
+$$
+\mathsf{zr} \thinspace k \thinspace ( x + y ) = \mathsf{zr} \thinspace k \thinspace x \cdot \mathsf{zr} \thinspace k \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem positiveRealIdele_add
+    (x y : ℝ) :
+    zr k (x + y) = zr k x * zr k y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LogNormFinite"]
+    m1["LogNormPositiveReals"]
+    m2["EmbeddingDeterminant"]
+    m3["LogNorm"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Ideles.LogNormFinite](LogNormFinite.lean) · [Ideles.LogNormPositiveReals](LogNormPositiveReals.lean) · [TwistsAndConjugates.EmbeddingDeterminant](../../TwistsAndConjugates/EmbeddingDeterminant.lean) · [Ideles.LogNorm](LogNorm.lean)
 
 ## Files here
 
@@ -66,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConverseTheoremPreliminaries | 2 | [Ideles/CircleHomomorphisms](CircleHomomorphisms.lean) → [SpectralTheory/RealScalarSlab](../../ConverseTheoremPreliminaries/SpectralTheory/RealScalarSlab.lean) |
 | IwahoriForms | 2 | [Ideles/LogNorm](LogNorm.lean) → [InnerProducts/RamifiedRepresentatives](../../IwahoriForms/InnerProducts/RamifiedRepresentatives.lean) |
 | LocalZetaFunction | 2 | [Ideles/LogNorm](LogNorm.lean) → [SchwartzBruhat/EulerProduct](../../LocalZetaFunction/SchwartzBruhat/EulerProduct.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

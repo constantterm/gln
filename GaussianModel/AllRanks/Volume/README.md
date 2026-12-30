@@ -16,17 +16,49 @@ One exit from this directory is [StableMultiplicities](StableMultiplicities.lean
 
 [Volume/StableMultiplicities](StableMultiplicities.lean) → [Variety/DensePoints](../Variety/DensePoints.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [StableMultiplicities.lean](StableMultiplicities.lean#L209) at line 209
+## Statement of `const_iff`
 
-~~~lean
-theorem tendsto_small {J : Type*} {l : Filter J} {Y : J → I → Sys Ω} {Z : J → I → Finset (Op Ω)} (r : ∀ j n, Rep k (Y j n) (Z j n)) (o : ∀ j, 1 ≤ Z j)
-~~~
+In this directory, [Volume.FiniteOperatorSets](FiniteOperatorSets.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [VolumeGrowth.lean](VolumeGrowth.lean#L138) at line 138
+- $\lbrace x : \mathsf{Op} \thinspace \Omega \rbrace$
 
-~~~lean
-theorem exists_gains (p : IsPolytope P) (pos : 0 < vol (U.numbers 𝓢) P) (late : ∀ ψ, ∀ ε > 0, ∃ x, ∀ h ∈ H, ∀ᶠ n in 𝒰, h.matrixSizes (x / u ψ n) ε ε) :
-~~~
+The conclusion is
+
+$$
+k \thinspace x . \mathsf{graph} \leftrightarrow \exists a , \iota \thinspace a = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem const_iff
+    {x : Op Ω} :
+    k x.graph ↔ ∃ a, ι a = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StableHulls"]
+    m1["FiniteOperatorSets"]
+    m2["ActionComparison"]
+    m3["Statement"]
+    m4["StableMultiplicities"]
+    m5["CountableFamily"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Volume.StableHulls](StableHulls.lean) · [Volume.FiniteOperatorSets](FiniteOperatorSets.lean) · [GaloisGroup.ActionComparison](../../Foundations/Laurent/GaloisGroup/ActionComparison.lean) · [CountingFunctions.Statement](../CountingFunctions/Statement.lean) · [Volume.StableMultiplicities](StableMultiplicities.lean) · [AlgebraicClosure.CountableFamily](../../FormsAsCovers/MainTheorem/PiecesTheorem/AlgebraicClosure/CountableFamily.lean)
 
 ## Files here
 
@@ -69,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ModeratePlaces | 3 | [Volume/ExponentSpace](ExponentSpace.lean) → [ModeratePlaces/StableMultiplicities](../ModeratePlaces/StableMultiplicities.lean) |
 | ShtukaLowerBound | 3 | [Volume/Defs](Defs.lean) → [ShtukaLowerBound/CubeVolume](../ShtukaLowerBound/CubeVolume.lean) |
 | Variety | 3 | [Volume/StableMultiplicities](StableMultiplicities.lean) → [Variety/DensePoints](../Variety/DensePoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

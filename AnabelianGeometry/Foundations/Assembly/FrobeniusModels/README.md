@@ -16,17 +16,54 @@ One exit from this directory is [FromDigitWordLemma](FromDigitWordLemma.lean), i
 
 [FrobeniusModels/FromDigitWordLemma](FromDigitWordLemma.lean) → [KummerReduction/Main](../KummerReduction/Main.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FromDigitWordLemma.lean](FromDigitWordLemma.lean#L11) at line 11
+## Statement of `wittQuotientArtinian_of`
 
-~~~lean
-theorem modelsAfterBaseChange'_of_lemK (hK : Hzk.DigitWordLemmaGaloisCover) : KummerReductionSourceData.ModelsWithoutBaseChange :=
-~~~
+In this directory, [FrobeniusModels.WittArtinianReduction](WittArtinianReduction.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Inclusion.lean](Inclusion.lean#L45) at line 45
+- $( \mathsf{h1} : \mathsf{R1} )$
 
-~~~lean
-theorem QTwo_holds : TwoLeBaseFieldCard := by
-~~~
+- $( \mathsf{hc} : \mathsf{R1c} )$
+
+Here $\mathbf{N1}$ denotes `WittQuotientArtinian`.
+
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wittQuotientArtinian_of
+    (h1 : R1)
+    (hc : R1c) :
+    WittQuotientArtinian
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Decomposition"]
+    m1["WittArtinianReduction"]
+    m2["CompletenessStatement"]
+    m3["CornerMonoid.Main"]
+    m4["FiniteLevel.Main"]
+    m5["Bound"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[DigitWordLemma.Decomposition](../../Statements/DigitWordLemma/Decomposition.lean) · [FrobeniusModels.WittArtinianReduction](WittArtinianReduction.lean) · [WittRing.CompletenessStatement](../../LocalFields/WittRing/CompletenessStatement.lean) · [CornerMonoid.Main](../../RepresentationTheory/CornerMonoid/Main.lean) · [FiniteLevel.Main](../../RepresentationTheory/FiniteLevel/Main.lean) · [MinimalRank.Bound](../../Lattices/MinimalRank/Bound.lean)
 
 ## Files here
 
@@ -69,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Algebra | 3 | [FrobeniusModels/ModelExistence](ModelExistence.lean) → [FrobeniusModels/IntegralClosure](../../Algebra/FrobeniusModels/IntegralClosure.lean) |
 | Curves | 2 | [FrobeniusModels/ModelExistence](ModelExistence.lean) → [IntegralModel/PrimitiveElement](../../Curves/IntegralModel/PrimitiveElement.lean) |
 | Lattices | 2 | [FrobeniusModels/WittArtinianReduction](WittArtinianReduction.lean) → [MinimalRank/Bound](../../Lattices/MinimalRank/Bound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

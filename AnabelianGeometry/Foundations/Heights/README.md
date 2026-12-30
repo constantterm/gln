@@ -16,17 +16,48 @@ One exit from this directory is [FunctionFieldHeight/HeightOnProducts](FunctionF
 
 [FunctionFieldHeight/HeightOnProducts](FunctionFieldHeight/HeightOnProducts.lean) → [Implications/Part07](../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [FunctionFieldHeight/HeightOnProducts.lean](FunctionFieldHeight/HeightOnProducts.lean#L21) at line 21
+## Statement of `place_valuation_lt_one_iff_inv_notMem`
 
-~~~lean
-theorem heightAdditiveOnProducts_of (hC0 : C0) (hS0a : S0a) (hS0b : S0b) (hS0c : S0c) (hSp0 : RingHomExtendsToSpecialization) (hDv : Dv)
-~~~
+In this subtree, [FunctionFields.RationalResidues](FunctionFields/RationalResidues.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HeightPairing/Main.lean](HeightPairing/Main.lean#L9) at line 9
+- $( V : \mathsf{HPlace} \thinspace k \thinspace F )$
 
-~~~lean
-theorem heightPairing_of_height_properties (hXs : PlaceDivisorTenthStatement) (hHt : HeightStatement) (hHtp : HeightAdditiveOnProducts) : AdjointClosedUnderOperations :=
-~~~
+- $( y : F )$
+
+The conclusion is
+
+$$
+V . 1 . \mathsf{valuation} \thinspace y \lt 1 \leftrightarrow y = 0 \lor y^{-1} \notin V . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem place_valuation_lt_one_iff_inv_notMem
+    (V : HPlace k F)
+    (y : F) :
+    V.1.valuation y < 1 ↔ y = 0 ∨ y⁻¹ ∉ V.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HeightZero"]
+    m1["RationalResidues"]
+    m2["Ultrametric"]
+    m3["ExistenceOfZeros"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[FunctionFields.HeightZero](FunctionFields/HeightZero.lean) · [FunctionFields.RationalResidues](FunctionFields/RationalResidues.lean) · [FunctionFields.Ultrametric](FunctionFields/Ultrametric.lean) · [FunctionFields.ExistenceOfZeros](FunctionFields/ExistenceOfZeros.lean)
 
 ## Subdirectories
 
@@ -59,5 +90,3 @@ theorem heightPairing_of_height_properties (hXs : PlaceDivisorTenthStatement) (h
 | Curves | 3 | [FunctionFields/ExistenceOfZeros](FunctionFields/ExistenceOfZeros.lean) → [ModelCharts/PolynomialExistence](../Curves/ModelCharts/PolynomialExistence.lean) |
 | Statements | 2 | [FunctionFields/Defs](FunctionFields/Defs.lean) → [MarkedLines/PlaceReduction](../Statements/MarkedLines/PlaceReduction.lean) |
 | EllipticCurves | 1 | [FunctionFields/BezoutCount](FunctionFields/BezoutCount.lean) → [DivisorPushforward/Main](../EllipticCurves/DivisorPushforward/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

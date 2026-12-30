@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [MultiplicativeFo
 
 [DecompositionTower/Main](Main.lean) → [LeafTheorem/ClassDecompositionTower](../../../MultiplicativeFormalGroupLeaf/LeafTheorem/ClassDecompositionTower.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L55) at line 55
+## Statement of `levelDiscRadius_nonneg`
 
-~~~lean
-theorem hasWeakLevelTower_of_levelClassSumsLinear (N : leafBundle S L Y) (hS : classSplittingTheorem) (hI : almostInvariantTheoremMonomial)
-~~~
+In this directory, [DecompositionTower.Statement](Statement.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FromSplittingInvariance.lean](FromSplittingInvariance.lean#L18) at line 18
+- $( Y : \mathbf{N1} \thinspace S \thinspace L )$
 
-~~~lean
-theorem tower_full (N : leafBundle S L Y) (hS : classSplittingTheorem) (hI : almostInvariantTheoremMonomial)
-~~~
+- $( j : \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `leafFunctionData`, $\mathbf{N2}$ denotes `levelDiscRadius`.
+
+The conclusion is
+
+$$
+0 \le \mathbf{N2} \thinspace Y \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem levelDiscRadius_nonneg
+    (Y : leafFunctionData S L)
+    (j : ℕ) :
+    0 ≤ levelDiscRadius Y j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DirectImageSplitting"]
+    m1["Statement"]
+    m2["LargerDisc"]
+    m3["PartitionOfIdempotent"]
+    m4["Main"]
+    m5["LevelDecomposition"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ClassProjectors.DirectImageSplitting](../ClassProjectors/DirectImageSplitting.lean) · [DecompositionTower.Statement](Statement.lean) · [ClassProjectors.LargerDisc](../ClassProjectors/LargerDisc.lean) · [ClassProjectors.PartitionOfIdempotent](../ClassProjectors/PartitionOfIdempotent.lean) · [DecompositionTower.Main](Main.lean) · [DecompositionTower.LevelDecomposition](LevelDecomposition.lean)
 
 ## Files here
 
@@ -60,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LimitClasses | 1 | [DecompositionTower/FromSplittingInvariance](FromSplittingInvariance.lean) → [LimitClasses/FromSplittingInvariance](../LimitClasses/FromSplittingInvariance.lean) |
 | MainTheorems | 1 | [DecompositionTower/FromSplittingInvariance](FromSplittingInvariance.lean) → [MainTheorems/DecompositionFromSplitting](../../MainTheorems/DecompositionFromSplitting.lean) |
 | MultiplicativeFormalGroupLeaf | 1 | [DecompositionTower/Main](Main.lean) → [LeafTheorem/ClassDecompositionTower](../../../MultiplicativeFormalGroupLeaf/LeafTheorem/ClassDecompositionTower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

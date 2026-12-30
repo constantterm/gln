@@ -16,17 +16,54 @@ One exit from this directory is [Admissibility](Admissibility.lean), imported by
 
 [UnitarySections/Admissibility](Admissibility.lean) → [UnitaryZetaIntegrals/ExtensionByZero](../UnitaryZetaIntegrals/ExtensionByZero.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Admissibility.lean](Admissibility.lean#L446) at line 446
+## Statement of `stab_inv`
 
-~~~lean
-theorem f_adm (hI : IwasawaProperties n v) (hF : FlatWhittakerFamilyProperties ψ 𝔉 Λ du) (J0 : Subgroup (LocalEvenUnitary n v)) (hJ0 : IsOpen (J0 : Set (LocalEvenUnitary n v))) :
-~~~
+In this directory, [UnitarySections.Admissibility](Admissibility.lean#L305) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OpenCellSections.lean](OpenCellSections.lean#L237) at line 237
+- $\lbrace G : \mathsf{FnL} \thinspace n \thinspace v \rbrace$
 
-~~~lean
-theorem tSec (hI : IwasawaPropertiesAll) : SectionPropertiesAll := by
-~~~
+- $( h : \mathbf{N1} \thinspace r \thinspace J \thinspace G )$
+
+Here $\mathbf{N1}$ denotes `IsStabilizerInvariant`.
+
+The conclusion is
+
+$$
+\forall c \in \mathsf{Stab} \thinspace r \thinspace J , \mathsf{rt} \thinspace c \thinspace G = G
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem stab_inv
+    {G : FnL n v}
+    (h : IsStabilizerInvariant r J G) :
+    ∀ c ∈ Stab r J, rt c G = G
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements02"]
+    m1["Admissibility"]
+    m2["CompactSubgroups<br/>HaarMeasures"]
+    m3["OpenCellSections"]
+    m4["ExtensionByZero"]
+    m5["AdelicComponents"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[UnitaryZetaIntegrals.Statements02](../UnitaryZetaIntegrals/Statements02.lean) · [UnitarySections.Admissibility](Admissibility.lean) · [QuasiSplitUnitaryGroups.CompactSubgroupsHaarMeasures](../../PadicGroups/QuasiSplitUnitaryGroups/CompactSubgroupsHaarMeasures.lean) · [UnitarySections.OpenCellSections](OpenCellSections.lean) · [UnitaryZetaIntegrals.ExtensionByZero](../UnitaryZetaIntegrals/ExtensionByZero.lean) · [UnitaryLift.AdelicComponents](../../AutomorphicForms/UnitaryLift/AdelicComponents.lean)
 
 ## Files here
 
@@ -62,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | UnitaryLocalFactors | 2 | [UnitarySections/Admissibility](Admissibility.lean) → [UnitaryLocalFactors/MonomialShift](../UnitaryLocalFactors/MonomialShift.lean) |
 | PadicGroups | 1 | [UnitarySections/Admissibility](Admissibility.lean) → [GindikinKarpelevich/CasselmanShalikaAverage](../../PadicGroups/GindikinKarpelevich/CasselmanShalikaAverage.lean) |
 | UnitaryZetaIntegrals | 1 | [UnitarySections/Admissibility](Admissibility.lean) → [UnitaryZetaIntegrals/ExtensionByZero](../UnitaryZetaIntegrals/ExtensionByZero.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

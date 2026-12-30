@@ -16,17 +16,45 @@ One exit from this directory is [DualNumberMaps](DualNumberMaps.lean), imported 
 
 [DualNumberPoints/DualNumberMaps](DualNumberMaps.lean) → [LinkingOverField/DerivationCocycles](../LinkingOverField/DerivationCocycles.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DualNumberMaps.lean](DualNumberMaps.lean#L56) at line 56
+## Statement of `algOf_inv_mul`
 
-~~~lean
-theorem isSol_of_map {S : F.Lev} {Q : Sol F m B} {ι : B →+* B'} (hι : Function.Injective ι)
-~~~
+In this directory, [DualNumberPoints.AlgebraPoints](AlgebraPoints.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AlgebraPoints.lean](AlgebraPoints.lean#L139) at line 139
+- $( g : G )$
 
-~~~lean
-theorem isCont_inl_add_inr {T : Type} [TopologicalSpace T] {f g : T → R} (hf : IsCont A f) (hg : IsCont A g) :
-~~~
+The conclusion is
+
+$$
+\mathsf{algOf} \thinspace x \thinspace g^{-1} \cdot \mathsf{algOf} \thinspace x \thinspace g = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem algOf_inv_mul
+    (g : G) :
+    algOf x g⁻¹ * algOf x g = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AlgebraRepresentations"]
+    m1["AlgebraPoints"]
+    m2["CommutingMatrices"]
+    m3["BlockAlgebra"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[DualCocycles.AlgebraRepresentations](../../../AllFields/GaloisPoints/DualCocycles/AlgebraRepresentations.lean) · [DualNumberPoints.AlgebraPoints](AlgebraPoints.lean) · [TangentFromCocycle.CommutingMatrices](../TangentFromCocycle/CommutingMatrices.lean) · [SelmerToDerivation.BlockAlgebra](../../../AllFields/EveryField/RankInduction/SelmerToDerivation/BlockAlgebra.lean)
 
 ## Files here
 
@@ -55,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFields | 1 | [DualNumberPoints/AlgebraPoints](AlgebraPoints.lean) → [SelmerToDerivation/BlockAlgebra](../../../AllFields/EveryField/RankInduction/SelmerToDerivation/BlockAlgebra.lean) |
 | LinkingOverField | 1 | [DualNumberPoints/DualNumberMaps](DualNumberMaps.lean) → [LinkingOverField/DerivationCocycles](../LinkingOverField/DerivationCocycles.lean) |
 | TangentFromCocycle | 1 | [DualNumberPoints/AlgebraPoints](AlgebraPoints.lean) → [TangentFromCocycle/CommutingMatrices](../TangentFromCocycle/CommutingMatrices.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

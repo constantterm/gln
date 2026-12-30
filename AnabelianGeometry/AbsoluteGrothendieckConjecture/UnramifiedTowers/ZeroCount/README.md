@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [ZeroCount/Main](Main.lean) → [UnramifiedTowers/Openness](../Openness.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L47) at line 47
+## Statement of `transcendental_tower_x`
 
-~~~lean
-theorem all_classes_are_zeros (p : ℕ) [Fact p.Prime] (hS : AbsoluteGrothendieck.UnramifiedTowerOpen.Sep_Cut p) : AbsoluteGrothendieck.UnramifiedTowerOpen.All_Cut p := by
-~~~
+In this directory, [ZeroCount.ZerosOfPoint](ZerosOfPoint.lean#L65) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LogarithmicForms.lean](LogarithmicForms.lean#L37) at line 37
+- $( T : \mathsf{Pre0} \thinspace A )$
 
-~~~lean
-theorem inv_sub_const_mem_frm {X : Ctx p} {A : Arith X} (T : CrossedProductTowers.Pre0 A) (hE : T.E = ⊤) (a : Qb p) (r : ℕ → T.KK)
-~~~
+The conclusion is
+
+$$
+\mathsf{Transcendental} \thinspace ( \mathsf{Qb} \thinspace p ) \thinspace T . x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem transcendental_tower_x
+    (T : Pre0 A) :
+    Transcendental (Qb p) T.x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>UnramifiedTowers.ZeroCount.ZerosOfPoint"]
+    m2["Hypotheses"]
+    m3["TowersToLine.Main"]
+    m4["ZeroCount.Main"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>UnramifiedTowers.ZeroCount.ZerosOfPoint"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [ZeroCount.ZerosOfPoint](ZerosOfPoint.lean) · [TowerBranchPoint.Hypotheses](../../TowerBranchPoint/Hypotheses.lean) · [TowersToLine.Main](../../TowersToLine/Main.lean) · [ZeroCount.Main](Main.lean) · [ZeroCount.ZerosOfPoint](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/UnramifiedTowers/ZeroCount/ZerosOfPoint.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 3 | [ZeroCount/Main](Main.lean) → [ZeroCount/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/UnramifiedTowers/ZeroCount/Main.lean) |
 | Openness.lean | 1 | [ZeroCount/Main](Main.lean) → [UnramifiedTowers/Openness](../Openness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

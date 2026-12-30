@@ -16,11 +16,50 @@ One exit from this directory is [Defs](Defs.lean), imported by [NumberTheory/Sph
 
 [SolomonTits/Defs](Defs.lean) → [SphericalFunctions/Unitriangular](../../NumberTheory/SphericalFunctions/Unitriangular.lean) → … 13 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L24) at line 24
+## Statement of `mem_flag_iff`
 
-~~~lean
-lemma ι_augmentation (X : SSet.{w}) (R : C) (x : X _⦋0⦌) :
-~~~
+In a related module on the import path, [SphericalFunctions.Unitriangular](../../NumberTheory/SphericalFunctions/Unitriangular.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace k : \mathsf{Fin} \thinspace ( n + 1 ) \rbrace$
+
+- $\lbrace x : \mathsf{Fin} \thinspace n \to K \rbrace$
+
+The conclusion is
+
+$$
+x \in ( \mathsf{Pi} . \mathsf{basisFun} \thinspace K \thinspace ( \mathsf{Fin} \thinspace n ) ) . \mathsf{flag} \thinspace k \leftrightarrow \forall j : \mathsf{Fin} \thinspace n , k . \mathsf{val} \le j . \mathsf{val} \to x \thinspace j = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_flag_iff
+    {k : Fin (n + 1)}
+    {x : Fin n → K} :
+    x ∈ (Pi.basisFun K (Fin n)).flag k ↔ ∀ j : Fin n, k.val ≤ j.val → x j = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SolomonTits.Defs"]
+    m1["Unitriangular"]
+    m2["Complements"]
+    m3["SphericalFunctions.Defs"]
+    m4["Theorems"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m1
+    m1 --> m4
+```
+
+[SolomonTits.Defs](Defs.lean) · [SphericalFunctions.Unitriangular](../../NumberTheory/SphericalFunctions/Unitriangular.lean) · [ForMathlib.Complements](../../Complements.lean) · [SphericalFunctions.Defs](../../NumberTheory/SphericalFunctions/Defs.lean) · [SphericalFunctions.Theorems](../../NumberTheory/SphericalFunctions/Theorems.lean)
 
 ## Files here
 
@@ -45,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | NumberTheory | 1 | [SolomonTits/Defs](Defs.lean) → [SphericalFunctions/Unitriangular](../../NumberTheory/SphericalFunctions/Unitriangular.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

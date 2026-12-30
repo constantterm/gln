@@ -16,17 +16,49 @@ One exit from this directory is [Defs](Defs.lean), imported by [HomologicalAlgeb
 
 [EquivariantCochains/Defs](Defs.lean) → [DegreeShifting/HeckeActionStatements](../DegreeShifting/HeckeActionStatements.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L695) at line 695
+## Statement of `cls_spec`
 
-~~~lean
-theorem cm_cm {C : Type} [AddCommGroup C] (φ : A →+ B) (ψ : B →+ C) {q : ℕ} (f : AlexanderSpanierCochain₂ Unit D A q) :
-~~~
+In this directory, [EquivariantCochains.PrismHomotopy](PrismHomotopy.lean#L712) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GeometricDatumPullback.lean](GeometricDatumPullback.lean#L219) at line 219
+- $( \gamma : \Gamma )$
 
-~~~lean
-theorem pullS_of (h : GeometricDatumPullback₂) : GeometricDatumSLevel := PullbackFinitenessTransfer.pullS_main h
-~~~
+The conclusion is
+
+$$
+\exists \delta , \mathsf{cosRep} \thinspace \varphi \thinspace \gamma = \varphi \thinspace \delta \cdot \gamma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cls_spec
+    (γ : Γ) :
+    ∃ δ, cosRep φ γ = φ δ * γ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["PrismHomotopy"]
+    m2["FormalProperties"]
+    m3["LevelChangeMap"]
+    m4["ValuationKernelBounds"]
+    m5["ProExactSequences"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[EquivariantCochains.Defs](Defs.lean) · [EquivariantCochains.PrismHomotopy](PrismHomotopy.lean) · [ArithmeticCohomology.FormalProperties](../../Statements/ArithmeticCohomology/FormalProperties.lean) · [IntegralDuality.LevelChangeMap](../IntegralDuality/LevelChangeMap.lean) · [UnitaryLevels.ValuationKernelBounds](../../AutomorphicForms/UnitaryLevels/ValuationKernelBounds.lean) · [Classicality.ProExactSequences](../../Families/Classicality/ProExactSequences.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CompactSupports | 4 | [EquivariantCochains/Defs](Defs.lean) → [CompactSupports/FiniteKernels](../CompactSupports/FiniteKernels.lean) |
 | ArtinConjecture | 2 | [EquivariantCochains/GeometricDatumPullback](GeometricDatumPullback.lean) → [CohomologyFiniteness/ResolutionFromGeometry](../../../../ArtinConjecture/GaloisFields/Families/CohomologyFiniteness/ResolutionFromGeometry.lean) |
 | Families | 2 | [EquivariantCochains/PrismHomotopy](PrismHomotopy.lean) → [Classicality/ProExactSequences](../../Families/Classicality/ProExactSequences.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

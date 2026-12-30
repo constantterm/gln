@@ -16,17 +16,47 @@ One exit from this directory is [Existence](Existence.lean), imported by [Absolu
 
 [LineGroup/Existence](Existence.lean) → [PuncturedLine/TsenAndLineGroup](../TsenAndLineGroup.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L10) at line 10
+## Statement of `restrictToConstants_eq_one_iff`
 
-~~~lean
-theorem puncturedLineGroupExists_of_puncturedLineGroupType : Nu_Cut p → Mk_Cut p → ProPPadicPowers p → PuncturedLineGroupType p → PuncturedLineGroupExists p := by
-~~~
+In this directory, [LineGroup.RationalFunctionGaloisGroup](RationalFunctionGaloisGroup.lean#L86) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Quotient.lean](Quotient.lean#L9) at line 9
+- $( T : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem lineGroup_puncturedLineGroupQuotient : PuncturedLineGroupQuotient p := by
-~~~
+Here $\mathbf{N1}$ denotes `padicRationalFunctionGaloisGroup`, $\mathbf{N2}$ denotes `restrictToConstants`, $\mathbf{N3}$ denotes `geometricGaloisInclusion`.
+
+The conclusion is
+
+$$
+\mathbf{N2}_{2} \thinspace T = 1 \leftrightarrow \exists \gamma , \mathbf{N3} \thinspace \gamma = T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem restrictToConstants_eq_one_iff
+    (T : padicRationalFunctionGaloisGroup p) :
+    restrictToConstants₂ T = 1 ↔ ∃ γ, geometricGaloisInclusion γ = T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MaximalProPExtension"]
+    m1["RationalFunction<br/>GaloisGroup"]
+    m2["Existence"]
+    m3["ClosureLifts"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[LineGroup.MaximalProPExtension](MaximalProPExtension.lean) · [LineGroup.RationalFunctionGaloisGroup](RationalFunctionGaloisGroup.lean) · [LineGroup.Existence](Existence.lean) · [EigensectionCount.ClosureLifts](../../HodgeTateWeights/EigensectionCount/ClosureLifts.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HodgeTateWeights | 1 | [LineGroup/RationalFunctionGaloisGroup](RationalFunctionGaloisGroup.lean) → [EigensectionCount/ClosureLifts](../../HodgeTateWeights/EigensectionCount/ClosureLifts.lean) |
 | NodalDataConverse | 1 | [LineGroup/GaloisClosureAutomorphisms](GaloisClosureAutomorphisms.lean) → [NodalInstances/LineCoefficientAction](../../NodalDataConverse/NodalInstances/LineCoefficientAction.lean) |
 | SurfaceQuotient | 1 | [LineGroup/ProfiniteGroups](ProfiniteGroups.lean) → [Conclusion/Main](../../SurfaceQuotient/Conclusion/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

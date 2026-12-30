@@ -16,17 +16,52 @@ One exit from this directory is [Gram](Gram.lean), imported by [AbsoluteGrothend
 
 [Assembly/Gram](Gram.lean) → [Splitting/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Gram.lean](Gram.lean#L14) at line 14
+## Statement of `as_form_zero`
 
-~~~lean
-theorem as_gram : R.PointGramRankLeGenericRank p := by
-~~~
+In this directory, [Assembly.SplittingConclusion](SplittingConclusion.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RankBound.lean](RankBound.lean#L107) at line 107
+- $\lbrace h : \mathbb{N} \rbrace$
 
-~~~lean
-theorem groupRankBound_of_floorSatisfiesDuality (hSym : UniformWeightSurfaceGroups.SymAuxiliaryStatement p) (hTow : UniformWeightSurfaceGroups.TowerProperty p) (hQuo : Quo_Cut p) (hOk : FloorSatisfiesDu…
-~~~
+- $( c : \mathsf{Fin} \thinspace h \to \mathbb{C} \mathbf{N1} [ p ] )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\mathsf{form} \thinspace c \thinspace ( 0 : \mathsf{Fin} \thinspace h \to \mathbb{Z} \mathbf{N1} [ p ] ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem as_form_zero
+    {h : ℕ}
+    (c : Fin h → ℂ_[p]) :
+    form c (0 : Fin h → ℤ_[p]) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Transfer"]
+    m1["SplittingConclusion"]
+    m2["TwistRestriction"]
+    m3["Forms"]
+    m4["RadicalRationality"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Assembly.Transfer](Transfer.lean) · [Assembly.SplittingConclusion](SplittingConclusion.lean) · [VertexGaloisAction.TwistRestriction](../../ClosedSurfaceGroups/VertexGaloisAction/TwistRestriction.lean) · [Abelianisation.Forms](../../SenOperatorWeights/Abelianisation/Forms.lean) · [Assembly.RadicalRationality](RadicalRationality.lean)
 
 ## Files here
 
@@ -66,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TransferStatements.lean | 2 | [Assembly/RankBound](RankBound.lean) → [Splitting/TransferStatements](../TransferStatements.lean) |
 | LocalisedRelation | 1 | [Assembly/LevelCardinality](LevelCardinality.lean) → [LocalisedRelation/TrivialCharacterWeights](../LocalisedRelation/TrivialCharacterWeights.lean) |
 | Main.lean | 1 | [Assembly/Gram](Gram.lean) → [Splitting/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

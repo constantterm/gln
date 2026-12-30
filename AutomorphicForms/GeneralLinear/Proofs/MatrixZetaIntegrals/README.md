@@ -16,17 +16,58 @@ One exit from this directory is [Archimedean/FiniteInfiniteSplitting](Archimedea
 
 [Archimedean/FiniteInfiniteSplitting](Archimedean/FiniteInfiniteSplitting.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Archimedean/FiniteInfiniteSplitting.lean](Archimedean/FiniteInfiniteSplitting.lean#L11) at line 11
+## Statement of `fourierCoefficient_zero`
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → ReductionTheory.ReductionTheoryDef3 → ReductionTheory.ReductionTheoryDef5 → St_arch := by
-~~~
+In this directory, [MatrixZetaIntegrals.ZeroCoefficients](ZeroCoefficients.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Convergence/Main.lean](Convergence/Main.lean#L30) at line 30
+- $[ \mathbf{N1} \thinspace k ]$
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_box → AdelicAnalysis.St_mu → AdelicAnalysis.AllIdeleLogNormProperties → AdelicAnalysis.St_scal → AdelicAnalysis.St_z1 → ReductionTheory.St_mat → …
-~~~
+- $\lbrace n : \mathbb{N} \rbrace$
+
+- $( c : k )$
+
+- $( j : \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `AdeleTopologyProperties`.
+
+The conclusion is
+
+$$
+\mathsf{coF} \thinspace c \thinspace ( 0 : G \thinspace k \thinspace n \to \mathbb{C} ) \thinspace j = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fourierCoefficient_zero
+    [AdeleTopologyProperties k]
+    {n : ℕ}
+    (c : k)
+    (j : ℕ) :
+    coF c (0 : G k n → ℂ) j = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["ZeroCoefficients"]
+    m2["ContinuousOrbitVectors"]
+    m3["EulerProduct"]
+    m4["DiagonalElements"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[MatrixZetaIntegrals.Statement](../../MatrixZetaIntegrals/Statement.lean) · [MatrixZetaIntegrals.ZeroCoefficients](ZeroCoefficients.lean) · [FormOperations.ContinuousOrbitVectors](../ArchimedeanParameters/FormOperations/ContinuousOrbitVectors.lean) · [MatrixZetaIntegrals.EulerProduct](EulerProduct.lean) · [CuspFormConvolution.DiagonalElements](../ArchimedeanModels/AutomorphicForms/CuspFormConvolution/DiagonalElements.lean)
 
 ## Subdirectories
 
@@ -77,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SphericalZetaIntegral | 2 | [HermiteNormalForm/Main](HermiteNormalForm/Main.lean) → [Tamagawa/CosetSums](../SphericalZetaIntegral/Tamagawa/CosetSums.lean) |
 | ArchimedeanParameters | 1 | [MatrixZetaIntegrals/ZeroCoefficients](ZeroCoefficients.lean) → [FormOperations/ContinuousOrbitVectors](../ArchimedeanParameters/FormOperations/ContinuousOrbitVectors.lean) |
 | EisensteinSums | 1 | [Poisson/MatrixSummation](Poisson/MatrixSummation.lean) → [ZetaIntegrals/MatrixPoissonSummation](../EisensteinSums/ZetaIntegrals/MatrixPoissonSummation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

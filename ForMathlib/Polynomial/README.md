@@ -16,17 +16,50 @@ One exit from this directory is [Homogeneous/Direction](Homogeneous/Direction.le
 
 [Homogeneous/Direction](Homogeneous/Direction.lean) → [Height/Roots](../Height/Roots.lean) → … 5 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [Homogeneous/Direction.lean](Homogeneous/Direction.lean#L134) at line 134
+## Statement of `valueAt_localParameter_eq_zero`
 
-~~~lean
-theorem IsHomogeneous.isIntegral_of_eval_ne_zero [Nontrivial A] {P : MvPolynomial (Option ι) K} {d}
-~~~
+In this subtree, [ProjectiveLine.Expansion](ProjectiveLine/Expansion.lean#L136) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Norm/Growth.lean](Norm/Growth.lean#L59) at line 59
+- $[ \mathsf{Nontrivial} \thinspace A ]$
 
-~~~lean
-theorem totalDegree_le_of_norm_eval_le {P : MvPolynomial σ ℂ} {B : ℝ} {d : ℕ}
-~~~
+- $\lbrace s \thinspace t : \mathsf{OnePoint} \thinspace A \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{valueAt} \thinspace s \thinspace ( \mathsf{localParameter} \thinspace t ) = 0 \leftrightarrow s = t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valueAt_localParameter_eq_zero
+    [Nontrivial A]
+    {s t : OnePoint A} :
+    valueAt s (localParameter t) = 0 ↔ s = t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Direction"]
+    m1["Expansion"]
+    m2["JetMatrix"]
+    m3["Roots"]
+    m4["HermiteTrace"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Homogeneous.Direction](Homogeneous/Direction.lean) · [ProjectiveLine.Expansion](ProjectiveLine/Expansion.lean) · [ProjectiveLine.JetMatrix](ProjectiveLine/JetMatrix.lean) · [Height.Roots](../Height/Roots.lean) · [ProjectiveLine.HermiteTrace](ProjectiveLine/HermiteTrace.lean)
 
 ## Subdirectories
 
@@ -70,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NumberField | 4 | [Divisibility/Resultant](Divisibility/Resultant.lean) → [Prime/Large](../NumberField/Prime/Large.lean) |
 | CommutativeAlgebra | 3 | [Multivariate/Descent](Multivariate/Descent.lean) → [Localization/Specialization](../CommutativeAlgebra/Localization/Specialization.lean) |
 | Height | 3 | [Homogeneous/Direction](Homogeneous/Direction.lean) → [Height/Roots](../Height/Roots.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

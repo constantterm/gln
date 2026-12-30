@@ -16,17 +16,53 @@ One exit from this directory is [FieldIsomorphism](FieldIsomorphism.lean), impor
 
 [Transfer/FieldIsomorphism](FieldIsomorphism.lean) → [Layers/Assembly](../../../SolubleLayers/Main/Layers/Assembly.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FieldIsomorphism.lean](FieldIsomorphism.lean#L121) at line 121
+## Statement of `orient_orient`
 
-~~~lean
-theorem ArtinGalois.GaloisBaseChangeReductions.mainTheoremOfGaloisCase_holds : ArtinGalois.GaloisBaseChangeReductions.MainTheoremOfGaloisCase := by
-~~~
+In this directory, [Transfer.IsomorphicCompletions](IsomorphicCompletions.lean#L119) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExactOfEqualFamilies.lean](ExactOfEqualFamilies.lean#L53) at line 53
+- $( v : \mathsf{InfinitePlace} \thinspace A )$
 
-~~~lean
-theorem ArtinGalois.EN.nExactOf_holds : ArtinGalois.EN.NExactOf := by
-~~~
+- $( w : \mathsf{InfinitePlace} \thinspace B )$
+
+- $( P : \mathsf{Multiset} \thinspace ( \mathbb{Z} \times \mathbb{C} ) )$
+
+The conclusion is
+
+$$
+\mathsf{orient} \thinspace v \thinspace w \thinspace ( \mathsf{orient} \thinspace v \thinspace w \thinspace P ) = P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem orient_orient
+    (v : InfinitePlace A)
+    (w : InfinitePlace B)
+    (P : Multiset (ℤ × ℂ)) :
+    orient v w (orient v w P) = P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TwistComparison"]
+    m1["IsomorphicCompletions"]
+    m2["IdentityRestriction"]
+    m3["Blocks"]
+    m4["CharacterSumTransport"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[BaseChange.TwistComparison](../../Statements/BaseChange/TwistComparison.lean) · [Transfer.IsomorphicCompletions](IsomorphicCompletions.lean) · [Transfer.IdentityRestriction](IdentityRestriction.lean) · [DescendedForm.Blocks](../../Families/DescendedForm/Blocks.lean) · [FormBaseChange.CharacterSumTransport](../../Families/FormBaseChange/CharacterSumTransport.lean)
 
 ## Files here
 
@@ -61,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 3 | [Transfer/IsomorphicCompletions](IsomorphicCompletions.lean) → [DescendedForm/Blocks](../../Families/DescendedForm/Blocks.lean) |
 | ConjugateMultiplicity | 1 | [Transfer/IdentityRestriction](IdentityRestriction.lean) → [ConjugateMultiplicity/ConjugateSum](../ConjugateMultiplicity/ConjugateSum.lean) |
 | GaloisRepresentations | 1 | [Transfer/IdentityRestriction](IdentityRestriction.lean) → [Determinants/TrivialFamily](../../GaloisRepresentations/Determinants/TrivialFamily.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

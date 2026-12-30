@@ -16,11 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [MarkedGroups/Fra
 
 [Part03/Main](Main.lean) → [FramesAndDerivations/Main](../FramesAndDerivations/Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L14) at line 14
+## Statement of `grp_main`
 
-~~~lean
-theorem existsCurveFibreOfWeights_of_weightsOfDouble (cn : ProPGrothendieck.MarkedSurfaceGroups.DoubleOfMapProperties) (wd : ProPGrothendieck.MarkedSurfaceGroups.WeightsOfDouble) (sb : ProPGrothendieck.…
-~~~
+In a related module on the import path, [CuspGroups.SectionRetraction](../../../AbsoluteGrothendieckConjecture/PuncturedSurfaceWeights/CuspGroups/SectionRetraction.lean#L116) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `MaximalityPassesToDouble`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem grp_main :
+    MaximalityPassesToDouble p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SectionRetraction"]
+    m1["Part03.Main"]
+    m2["DoubleDefs"]
+    m3["HigherDimensional<br/>Base.Main"]
+    m4["FramesAnd<br/>Derivations.Main"]
+    m5["FiniteOrbitsDouble"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CuspGroups.SectionRetraction](../../../AbsoluteGrothendieckConjecture/PuncturedSurfaceWeights/CuspGroups/SectionRetraction.lean) · [Part03.Main](Main.lean) · [MarkedGroups.DoubleDefs](../DoubleDefs.lean) · [HigherDimensionalBase.Main](../../SurfaceGroupActions/HigherDimensionalBase/Main.lean) · [FramesAndDerivations.Main](../FramesAndDerivations/Main.lean) · [InertiaAndFiniteOrbits.FiniteOrbitsDouble](../InertiaAndFiniteOrbits/FiniteOrbitsDouble.lean)
 
 ## Files here
 
@@ -48,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FramesAndDerivations | 1 | [Part03/Main](Main.lean) → [FramesAndDerivations/Main](../FramesAndDerivations/Main.lean) |
 | InertiaAndFiniteOrbits | 1 | [Part03/Main](Main.lean) → [InertiaAndFiniteOrbits/FiniteOrbitsDouble](../InertiaAndFiniteOrbits/FiniteOrbitsDouble.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

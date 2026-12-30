@@ -16,17 +16,47 @@ One exit from this directory is [ConvolutionSupport](ConvolutionSupport.lean), i
 
 [SupportCutting/ConvolutionSupport](ConvolutionSupport.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ConvolutionSupport.lean](ConvolutionSupport.lean#L27) at line 27
+## Statement of `row_ne`
 
-~~~lean
-theorem main : ReductionTheory.St_mat → St_cs1 → AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → NumberFieldPlaces.St_q1 → GodementJacquet.AdicCompletionProperMeasure → GodementJacquet.St_lcF2 → Godemen…
-~~~
+In this directory, [SupportCutting.CharacterMean](CharacterMean.lean#L64) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Global.lean](Global.lean#L34) at line 34
+- $( g : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace ( n + 1 ) ) \thinspace ( v . \mathsf{adicCompletion} \thinspace k ) )$
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → ReductionTheory.St_mat → ScaledCharacterConductor → St_cs → AdelicAnalysis.St_cmp → NumberFieldPlaces.St_q1 → GodementJacquet.AdicCompletionProperMeasure → Godemen…
-~~~
+The conclusion is
+
+$$
+\exists b , \mathsf{lr} \thinspace g \thinspace b \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem row_ne
+    (g : GL (Fin (n + 1)) (v.adicCompletion k)) :
+    ∃ b, lr g b ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConjugationBound"]
+    m1["CharacterMean"]
+    m2["LevelOfMean"]
+    m3["Truncation"]
+    m4["CongruenceFactorization"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[SupportCutting.ConjugationBound](ConjugationBound.lean) · [SupportCutting.CharacterMean](CharacterMean.lean) · [SupportCutting.LevelOfMean](LevelOfMean.lean) · [InductiveStep.Truncation](../../GammaMultiplicativity/InductiveStep/Truncation.lean) · [BigCell.CongruenceFactorization](../BigCell/CongruenceFactorization.lean)
 
 ## Files here
 
@@ -67,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryPlace | 3 | [SupportCutting/ConvolutionSupport](ConvolutionSupport.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | GammaMultiplicativity | 2 | [SupportCutting/CharacterMean](CharacterMean.lean) → [InductiveStep/Truncation](../../GammaMultiplicativity/InductiveStep/Truncation.lean) |
 | ConstantTerms | 1 | [SupportCutting/Columns](Columns.lean) → [ConstantTerms/MirabolicDecomposition](../ConstantTerms/MirabolicDecomposition.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

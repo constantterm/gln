@@ -16,17 +16,48 @@ One exit from this directory is [Axioms](Axioms.lean), imported by [AbsoluteGrot
 
 [StationaryPhase/Axioms](Axioms.lean) → [SecondMomentCircles/LevelSeparationConsequences](../LevelSeparationConsequences.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L19) at line 19
+## Statement of `Pn_antitone_of_le`
 
-~~~lean
-theorem stationaryPhase_holds : StationaryPhaseFourierBound p := by
-~~~
+In this directory, [StationaryPhase.Basic](Basic.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OneVariableSum.lean](OneVariableSum.lean#L123) at line 123
+- $\lbrace k \thinspace m : \mathbb{N} \rbrace$
 
-~~~lean
-theorem sum_phaseFourierSummand_eq_zero (he : IsAddCharWithIntegerKernel p e) (hmul : ∀ u ∈ U2 p, ∀ v ∈ U2 p, lg (u * v) = lg u + lg v)
-~~~
+- $( h : k \le m )$
+
+The conclusion is
+
+$$
+\mathsf{InvPrimePow}_{2} \thinspace p \thinspace m \le \mathsf{InvPrimePow}_{2} \thinspace p \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Pn_antitone_of_le
+    {k m : ℕ}
+    (h : k ≤ m) :
+    InvPrimePow₂ p m ≤ InvPrimePow₂ p k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StationaryPhase"]
+    m1["Basic"]
+    m2["OneVariable"]
+    m3["OneVariableSum"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Statements.StationaryPhase](../Statements/StationaryPhase.lean) · [StationaryPhase.Basic](Basic.lean) · [StationaryPhase.OneVariable](OneVariable.lean) · [StationaryPhase.OneVariableSum](OneVariableSum.lean)
 
 ## Files here
 
@@ -56,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LevelSeparationConsequences.lean | 1 | [StationaryPhase/Axioms](Axioms.lean) → [SecondMomentCircles/LevelSeparationConsequences](../LevelSeparationConsequences.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

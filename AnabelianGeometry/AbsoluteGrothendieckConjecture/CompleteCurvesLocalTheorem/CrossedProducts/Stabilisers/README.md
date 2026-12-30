@@ -16,17 +16,46 @@ One exit from this directory is [StabiliserNeighbourhood](StabiliserNeighbourhoo
 
 [Stabilisers/StabiliserNeighbourhood](StabiliserNeighbourhood.lean) → [Tower/Main](../Tower/Main.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [StabiliserNeighbourhood.lean](StabiliserNeighbourhood.lean#L359) at line 359
+## Statement of `levelSubgroup_add_le₂`
 
-~~~lean
-theorem exists_levelStabiliser_subset_nhds (hNL : LevelMatricesCocycle p) (a : Φ.J 0) (y : ∀ m, Φ.J m → Φ.C 0) (hy : Φ.Chain a y) (W : Set X.F)
-~~~
+In this directory, [Stabilisers.CongruentCosets](CongruentCosets.lean#L53) gives the following theorem. Section variables and instances remain in scope.
 
-From [FreeChains.lean](FreeChains.lean#L122) at line 122
+The conclusion is
 
-~~~lean
-theorem freeness_of_limitSubgroupInProcyclic₄ (hI : In p) (hNL : LevelMatricesCocycle p) (hPR : PairsPermuteClasses p) (hB0 : AncestorLimitsBaseLevel p) (hYY : LimitPointProperties p)
-~~~
+$$
+\forall ( e \thinspace j : \mathbb{N} ) , \Phi . V \thinspace ( j + e ) \le \Phi . V \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem levelSubgroup_add_le₂ :
+    ∀ (e j : ℕ), Φ.V (j + e) ≤ Φ.V j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["CongruentCosets"]
+    m2["Statements"]
+    m3["Part02"]
+    m4["FreeChainStabiliser"]
+    m5["CongruentImages"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CompleteCurveTowers.Defs](../../../NonsplitCompleteCurves/CrossedProductTowers/CompleteCurveTowers/Defs.lean) · [Stabilisers.CongruentCosets](CongruentCosets.lean) · [Classes.Statements](../Classes/Statements.lean) · [Notation.Part02](../Notation/Part02.lean) · [Stabilisers.FreeChainStabiliser](FreeChainStabiliser.lean) · [ChainStabilisers.CongruentImages](../../../HomologyCharacter/ClosedSurfaceGroups/ChainStabilisers/CongruentImages.lean)
 
 ## Files here
 
@@ -63,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 7 | [Stabilisers/FreeChains](FreeChains.lean) → [Stabilisers/FreeChains](../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/CrossedProducts/Stabilisers/FreeChains.lean) |
 | HomologyCharacter | 7 | [Stabilisers/FreeChains](FreeChains.lean) → [ChainStabilisers/Freeness](../../../HomologyCharacter/ClosedSurfaceGroups/ChainStabilisers/Freeness.lean) |
 | Tower | 3 | [Stabilisers/FreeChains](FreeChains.lean) → [Tower/Main](../Tower/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

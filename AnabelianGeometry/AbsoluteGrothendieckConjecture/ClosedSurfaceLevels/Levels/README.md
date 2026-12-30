@@ -16,17 +16,52 @@ One exit from this directory is [Nodes](Nodes.lean), imported by [ClosedProfinit
 
 [Levels/Nodes](Nodes.lean) → [Assembly/Alternative](../../ClosedProfiniteNodal/Assembly/Alternative.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Nodes.lean](Nodes.lean#L72) at line 72
+## Statement of `vertexGroup_isClosed_ne_bot_normalizer_eq`
 
-~~~lean
-theorem nd_of_lIs {L : Lv x N} (h : LIs π L) : HasFiniteProcyclicOrbit π N := by
-~~~
+In this directory, [Levels.Uniqueness](Uniqueness.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OneLevel.lean](OneLevel.lean#L24) at line 24
+- $\lbrace V : \mathsf{Subgroup} \thinspace F \rbrace$
 
-~~~lean
-theorem oneCuspOpenSubgroup_of_levelTrees₂ (h0 : QuotientGenusAndHomologyAction p) (hL : LevelTrees p) : OneCaseStatement p := by
-~~~
+- $( h : V \in \mathbf{N1} \thinspace G )$
+
+Here $\mathbf{N1}$ denotes `conjVertexGroups`.
+
+The conclusion is
+
+$$
+\mathsf{IsClosed} \thinspace ( V : \mathsf{Set} \thinspace F ) \land V \ne \bot \land \mathsf{nz} \thinspace V = V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem vertexGroup_isClosed_ne_bot_normalizer_eq
+    {V : Subgroup F}
+    (h : V ∈ conjVertexGroups G) :
+    IsClosed (V : Set F) ∧ V ≠ ⊥ ∧ nz V = V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Existence"]
+    m1["Uniqueness"]
+    m2["IntermediateStatements"]
+    m3["ConjugateVertexGroups"]
+    m4["EulerCharacteristic"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Levels.Existence](Existence.lean) · [Levels.Uniqueness](Uniqueness.lean) · [ClosedSurfaceLevels.IntermediateStatements](../IntermediateStatements.lean) · [Levels.ConjugateVertexGroups](../../LevelComparison/Levels/ConjugateVertexGroups.lean) · [Levels.EulerCharacteristic](EulerCharacteristic.lean)
 
 ## Files here
 
@@ -64,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedProfiniteNodal | 1 | [Levels/Nodes](Nodes.lean) → [Assembly/Alternative](../../ClosedProfiniteNodal/Assembly/Alternative.lean) |
 | Main.lean | 1 | [Levels/Main](Main.lean) → [ClosedSurfaceLevels/Main](../Main.lean) |
 | Towers | 1 | [Levels/Nodes](Nodes.lean) → [Towers/Existence](../Towers/Existence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

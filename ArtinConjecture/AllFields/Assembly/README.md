@@ -16,17 +16,52 @@ One exit from this directory is [PatchedChains](PatchedChains.lean), imported by
 
 [Assembly/PatchedChains](PatchedChains.lean) → [ParallelLoci/Ordinary](../EveryField/ParallelLoci/Ordinary.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [PatchedChains.lean](PatchedChains.lean#L24) at line 24
+## Statement of `exists_level`
 
-~~~lean
-theorem supported : Supported := supported_of fun p _ E odd => by
-~~~
+In this directory, [Assembly.GenericInitialPoint](GenericInitialPoint.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Support/Main.lean](Support/Main.lean#L90) at line 90
+- $( \mathsf{hF} : F . \mathsf{IsBase} \thinspace ( n + 1 ) \thinspace b . A )$
 
-~~~lean
-theorem sees {Th : Theory E O} (H : Pa.Imports) (h1 : Th.ComplexesTheorems) (gv : Pa.toEnds.Gives Th) : Sees Pa Th := by
-~~~
+- $( d : S . \mathsf{IsDeep} )$
+
+The conclusion is
+
+$$
+\exists T , S \le T \land \mathsf{Seeded} \thinspace n \thinspace b \thinspace T \land T . \mathsf{Large}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_level
+    (hF : F.IsBase (n + 1) b.A)
+    (d : S.IsDeep) :
+    ∃ T, S ≤ T ∧ Seeded n b T ∧ T.Large
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GenericStalks"]
+    m1["GenericInitialPoint"]
+    m2["Statement"]
+    m3["Main"]
+    m4["Generic"]
+    m5["Flag"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Assembly.GenericStalks](GenericStalks.lean) · [Assembly.GenericInitialPoint](GenericInitialPoint.lean) · [EisensteinDivisor.Statement](../EisensteinDivisor/Statement.lean) · [VanishingOrder.Main](../BaseChange/VanishingOrder/Main.lean) · [Assembly.Generic](Generic.lean) · [Charts.Flag](../EveryField/PatchedComplexes/Charts/Flag.lean)
 
 ## Subdirectories
 
@@ -88,5 +123,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Lifts | 10 | [Induction/Descent](Induction/Descent.lean) → [Control/Levels](../Lifts/Classicality/Control/Levels.lean) |
 | Chains | 1 | [NullHomotopy/GroupChains](NullHomotopy/GroupChains.lean) → [Chains/BarComparison](../Chains/BarComparison.lean) |
 | GaloisPoints | 1 | [Assembly/GenericStalks](GenericStalks.lean) → [SingleCollision/TripleProductPoles](../GaloisPoints/SingleCollision/TripleProductPoles.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

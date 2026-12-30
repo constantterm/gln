@@ -16,17 +16,46 @@ One exit from this directory is [Abelian](Abelian.lean), imported by [Assembly/G
 
 [ResiduePlaceStabilizer/Abelian](Abelian.lean) → [GoodReductionRankOne/Part09](../../Assembly/GoodReductionRankOne/Part09.lean) → … 21 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Abelian.lean](Abelian.lean#L42) at line 42
+## Statement of `leKey`
 
-~~~lean
-theorem residuePlaceStabilizer_comm : ResiduePlaceStabilizerCommutative := by
-~~~
+In this directory, [ResiduePlaceStabilizer.ValuedAction](ValuedAction.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Assembly.lean](Assembly.lean#L105) at line 105
+- $( a \thinspace b \thinspace b^{\prime} : K )$
 
-~~~lean
-theorem reducedCusps_injective_of_conj_of_comm (hCj : ResidueTowerPlacesConjugate) (hAb : ResiduePlaceStabilizerCommutative) :
-~~~
+- $( \mathsf{hb} : b^{\prime} \cdot b = 1 )$
+
+The conclusion is
+
+$$
+y . \mathsf{valuation} \thinspace a \le y . \mathsf{valuation} \thinspace b \leftrightarrow a \cdot b^{\prime} \in y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem leKey
+    (a b b' : K)
+    (hb : b' * b = 1) :
+    y.valuation a ≤ y.valuation b ↔ a * b' ∈ y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ValuedAction"]
+    m1["ResidueCharacter"]
+    m2["TrivialCharacter"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[ResiduePlaceStabilizer.ValuedAction](ValuedAction.lean) · [ResiduePlaceStabilizer.ResidueCharacter](ResidueCharacter.lean) · [ResiduePlaceStabilizer.TrivialCharacter](TrivialCharacter.lean)
 
 ## Files here
 
@@ -68,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 3 | [ResiduePlaceStabilizer/Abelian](Abelian.lean) → [GoodReductionRankOne/Part09](../../Assembly/GoodReductionRankOne/Part09.lean) |
 | Curves | 2 | [ResiduePlaceStabilizer/Abelian](Abelian.lean) → [ResidueUnramified/StabilizerBackward](../../Curves/ResidueUnramified/StabilizerBackward.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

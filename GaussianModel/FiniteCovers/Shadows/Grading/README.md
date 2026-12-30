@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [FiniteCovers/Sha
 
 [Grading/Main](Main.lean) → [Shadows/Main](../Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `isDiv_deepen`
 
-~~~lean
-theorem Closure.specialise (h : Closure Ω) (Z : Flow) (C : ℝ) {ε : ℝ} (pos : 0 < ε) : ∃ δ > 0,
-~~~
+In this directory, [Grading.Reductions](Reductions.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LatticeMarks.lean](LatticeMarks.lean#L62) at line 62
+- $( p : 0 \lt c )$
 
-~~~lean
-theorem specialise [Integers.Large L] (h : Closure Ω) (Z : Flow) (C : ℝ) (pos : 0 < ε) : ∃ δ > 0,
-~~~
+The conclusion is
+
+$$
+( \mathsf{deepen} \thinspace P \thinspace p ) . \mathsf{IsDiv} \thinspace V \leftrightarrow P . \mathsf{IsDiv} \thinspace V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isDiv_deepen
+    (p : 0 < c) :
+    (deepen P p).IsDiv V ↔ P.IsDiv V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Reductions.Reductions"]
+    m1["Grading.Reductions"]
+    m2["Basic"]
+    m3["Main"]
+    m4["Lattice"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Reductions.Reductions](../../../Foundations/Motives/Reductions/Reductions.lean) · [Grading.Reductions](Reductions.lean) · [Shadows.Basic](../Basic.lean) · [SmallSubspaces.Main](../SmallSubspaces/Main.lean) · [Grading.Lattice](Lattice.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Grading/Main](Main.lean) → [Shadows/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

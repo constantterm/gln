@@ -16,17 +16,47 @@ One exit from this directory is [LocalGlobalCompatibility/UnramifiedAwayFromEll]
 
 [LocalGlobalCompatibility/UnramifiedAwayFromEll](LocalGlobalCompatibility/UnramifiedAwayFromEll.lean) → [IsobaricReciprocity/WeilDeligneDirectSum](../../../Results/Clauses/AutomorphicForms/IsobaricReciprocity/WeilDeligneDirectSum.lean) → [IsobaricReciprocity/Main](../../../Results/Clauses/AutomorphicForms/IsobaricReciprocity/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [LocalGlobalCompatibility/UnramifiedAwayFromEll.lean](LocalGlobalCompatibility/UnramifiedAwayFromEll.lean#L60) at line 60
+## Statement of `mem_killed`
 
-~~~lean
-theorem exists_charpoly_eq (hV : WeilDeligneTheory.IsAttachedWeilDeligne F (WeilDeligneTheory.ptV F v).P (matrixOf R) V) (u : IsUnramifiedWeilDeligne V) {𝔓 : Ideal (𝓞 CharactersWithLocalConditions.Qb)}
-~~~
+In this subtree, [WeightMonodromy.PeriodFlag](WeightMonodromy/PeriodFlag.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalGlobalCompatibility/FormParameters.lean](LocalGlobalCompatibility/FormParameters.lean#L85) at line 85
+- $\lbrace z : B \rbrace$
 
-~~~lean
-theorem exists_heckeM (h : (P.loc v).Sph) : ∃ α, AutomorphicRepresentationsGL.HeckeM (P.loc v) α := RankinSelbergTheory.hecke_ex (LocalCoefficients.locF_holds _ _ P v).1.1 h
-~~~
+The conclusion is
+
+$$
+z \in \mathsf{killed} \thinspace S \leftrightarrow \exists \eta \in S , \eta \cdot z = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_killed
+    {z : B} :
+    z ∈ killed S ↔ ∃ η ∈ S, η * z = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PeriodMatrixBasisChange"]
+    m1["PeriodFlag"]
+    m2["BlockTriangularMatrices"]
+    m3["RepresentationPurity"]
+    m4["Fontaine<br/>Semisimplification"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[WeightMonodromy.PeriodMatrixBasisChange](WeightMonodromy/PeriodMatrixBasisChange.lean) · [WeightMonodromy.PeriodFlag](WeightMonodromy/PeriodFlag.lean) · [WeightMonodromy.BlockTriangularMatrices](WeightMonodromy/BlockTriangularMatrices.lean) · [WeightMonodromy.RepresentationPurity](WeightMonodromy/RepresentationPurity.lean) · [PureRepresentations.FontaineSemisimplification](../../../Results/Clauses/GaloisRepresentations/PureRepresentations/FontaineSemisimplification.lean)
 
 ## Subdirectories
 
@@ -68,5 +98,3 @@ theorem exists_heckeM (h : (P.loc v).Sph) : ∃ α, AutomorphicRepresentationsGL
 | GaloisRepresentations | 10 | [LocalGlobalCompatibility/Main](LocalGlobalCompatibility/Main.lean) → [IwahoriSemistable/Main](../GaloisRepresentations/IwahoriSemistable/Main.lean) |
 | HomologicalAlgebra | 8 | [HodgeTateWeights/SpectralSequence](HodgeTateWeights/SpectralSequence.lean) → [CohomologyWithOperators/Decalage](../HomologicalAlgebra/CohomologyWithOperators/Decalage.lean) |
 | RigidGeometry | 8 | [PeriodSheaf/SiteCoefficients](PeriodSheaf/SiteCoefficients.lean) → [EtaleCharts/RationalCover](../RigidGeometry/EtaleCharts/RationalCover.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

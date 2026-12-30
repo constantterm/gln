@@ -16,17 +16,47 @@ One exit from this directory is [ExtendedMarkingPrice](ExtendedMarkingPrice.lean
 
 [GaloisMarkings/ExtendedMarkingPrice](ExtendedMarkingPrice.lean) → [Shadows/Main](../Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ExtendedMarkingPrice.lean](ExtendedMarkingPrice.lean#L71) at line 71
+## Statement of `nonneg_iff`
 
-~~~lean
-theorem net_add_le (F : Follows Γ T z (C + 1) P) (small : (1 + C ^ 2) * δ ≤ 1) (f : A.height ≠ ∞) :
-~~~
+In this directory, [GaloisMarkings.Limit](Limit.lean#L77) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WindowCentres.lean](WindowCentres.lean#L32) at line 32
+- $\lbrace V \rbrace$
 
-~~~lean
-theorem exists_follows (X : Remote L₁ L₂ S) {z : ℕ → Z} (far : Tendsto (fun j => Z.pos (z j)) atTop atTop) (B : ℝ) :
-~~~
+The conclusion is
+
+$$
+0 \le V \leftrightarrow \forall n , 0 \le \Gamma . \Lambda . \mathsf{term} \thinspace n \thinspace V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nonneg_iff
+    {V} :
+    0 ≤ V ↔ ∀ n, 0 ≤ Γ.Λ.term n V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MarkAverage"]
+    m1["Limit"]
+    m2["Main"]
+    m3["TameSequences"]
+    m4["WindowConvergence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[GaloisMarkings.MarkAverage](MarkAverage.lean) · [GaloisMarkings.Limit](Limit.lean) · [Sheaves.Main](../../../Foundations/Sheaves/Main.lean) · [Limits.TameSequences](../../../Foundations/Motives/Limits/TameSequences.lean) · [GaloisMarkings.WindowConvergence](WindowConvergence.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 2 | [GaloisMarkings/ExtendedMarkingPrice](ExtendedMarkingPrice.lean) → [Shadows/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

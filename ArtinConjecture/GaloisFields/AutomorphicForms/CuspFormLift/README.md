@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [CuspFormLift/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L5) at line 5
+## Statement of `eq_zero_of_small`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.CuspFormLiftPremises.cuspFormLiftOfPremises_holds : ArtinGalois.AutomorphicHeckeAnalysis.CuspFormLiftPremises.CuspFormLiftOfPremises :=
-~~~
+In this directory, [CuspFormLift.ElementarySymmetric](ElementarySymmetric.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Assembly.lean](Assembly.lean#L11) at line 11
+- $( v : \mathbf{N1} . \mathsf{Pl} \thinspace k )$
 
-~~~lean
-theorem cuspFormLiftOfPremises_of (hCo : ArtinGalois.AutomorphicHeckeAnalysis.CuspFormCharacterConductor.TwistConductorExponentBound) : ArtinGalois.AutomorphicHeckeAnalysis.CuspFormLiftPremises.CuspForm…
-~~~
+- $( x : v . \mathsf{adicCompletion} \thinspace k )$
+
+- $( h : \forall m : \mathbb{N} , \mathsf{Valued} . v \thinspace x \le \mathsf{WithZero} . \mathsf{exp} \thinspace ( - ( ( m + 1 : \mathbb{N} ) : \mathbb{Z} ) ) )$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_zero_of_small
+    (v : RamanujanSelberg.Pl k)
+    (x : v.adicCompletion k)
+    (h : ∀ m : ℕ, Valued.v x ≤ WithZero.exp (-((m + 1 : ℕ) : ℤ))) :
+    x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["ElementarySymmetric"]
+    m2["LocalHeckeOperators"]
+    m3["CongruenceSubgroups"]
+    m4["SphericalVector"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [CuspFormLift.ElementarySymmetric](ElementarySymmetric.lean) · [CuspFormVectors.LocalHeckeOperators](../../../../Functoriality/SmallRank/AutomorphicForms/CuspFormVectors/LocalHeckeOperators.lean) · [ConductorOnSupport.CongruenceSubgroups](../ConductorOnSupport/CongruenceSubgroups.lean) · [CuspFormLift.SphericalVector](SphericalVector.lean)
 
 ## Files here
 
@@ -65,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [CuspFormLift/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

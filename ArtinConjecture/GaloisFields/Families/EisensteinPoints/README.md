@@ -16,17 +16,54 @@ One exit from this directory is [EisensteinPolynomial](EisensteinPolynomial.lean
 
 [EisensteinPoints/EisensteinPolynomial](EisensteinPolynomial.lean) → [HidaFamilies/HypothesisFreePart](../../Assembly/HidaFamilies/HypothesisFreePart.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EisensteinPolynomial.lean](EisensteinPolynomial.lean#L146) at line 146
+## Statement of `exists_fun`
 
-~~~lean
-theorem l7b_holds : L7b := by
-~~~
+In this directory, [EisensteinPoints.EisensteinVanishing](EisensteinVanishing.lean#L82) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NonAbelianNotEisenstein.lean](NonAbelianNotEisenstein.lean#L214) at line 214
+- $\lbrace \beta : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem ArtinGalois.Fam.not_eisenstein_of_nonAbelian_occurring : ArtinGalois.Fam.EisensteinLocusFirstImplication :=
-~~~
+- $\lbrace N : \mathbb{N} \rbrace$
+
+- $( A : \mathsf{Multiset} \thinspace \beta )$
+
+- $( h : A . \mathsf{card} = N )$
+
+The conclusion is
+
+$$
+\exists \alpha : \mathsf{Fin} \thinspace N \to \beta , \mathsf{Finset} . \mathsf{univ} . \mathsf{val} . \mathsf{map} \thinspace \alpha = A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma exists_fun
+    {β : Type}
+    {N : ℕ}
+    (A : Multiset β)
+    (h : A.card = N) :
+    ∃ α : Fin N → β, Finset.univ.val.map α = A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NonAbelianNotEisenstein"]
+    m1["EisensteinVanishing"]
+    m2["Statements"]
+    m3["HypothesisFreePart"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[EisensteinPoints.NonAbelianNotEisenstein](NonAbelianNotEisenstein.lean) · [EisensteinPoints.EisensteinVanishing](EisensteinVanishing.lean) · [EisensteinPoints.Statements](Statements.lean) · [HidaFamilies.HypothesisFreePart](../../Assembly/HidaFamilies/HypothesisFreePart.lean)
 
 ## Files here
 
@@ -68,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HidaSeparation | 2 | [EisensteinPoints/LimitAndFiniteness](LimitAndFiniteness.lean) → [HidaSeparation/CharacterContinuity](../HidaSeparation/CharacterContinuity.lean) |
 | InvariantFamily | 2 | [EisensteinPoints/EisensteinPolynomial](EisensteinPolynomial.lean) → [InvariantFamily/HeckePolynomial](../InvariantFamily/HeckePolynomial.lean) |
 | Parts | 2 | [EisensteinPoints/NonAbelianNotEisenstein](NonAbelianNotEisenstein.lean) → [Parts/AuxiliaryFamily](../../Parts/AuxiliaryFamily.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

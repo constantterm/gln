@@ -16,17 +16,52 @@ One exit from this directory is [Flat](Flat.lean), imported by [EveryField/RankI
 
 [Smoothness/Flat](Flat.lean) → [RankInduction/SmoothMaps](../SmoothMaps.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Flat.lean](Flat.lean#L171) at line 171
+## Statement of `Der.extend`
 
-~~~lean
-theorem noeth_inf (I J : Ideal R) [IsNoetherianRing (R ⧸ I)] [IsNoetherianRing (R ⧸ J)] : IsNoetherianRing (R ⧸ I ⊓ J) := by
-~~~
+In this directory, [Smoothness.JacobianCriterion](JacobianCriterion.lean#L110) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JacobianCriterion.lean](JacobianCriterion.lean#L178) at line 178
+- $\lbrace \delta \rbrace$
 
-~~~lean
-theorem of_weak [IsCNL D] [IsDomain D] {φ : U →+* D} (sφ : Surjective φ) (hk : RingHom.ker φ = 𝔭) (π : PS n A →+* U) (s : Surjective π) (hc : ∀ a, π (C a) = f a)
-~~~
+- $( h : \mathsf{Der} \thinspace ( \varphi . \mathsf{comp} \thinspace C ) \thinspace \delta )$
+
+The conclusion is
+
+$$
+\exists d , \mathsf{Der} \thinspace \varphi \thinspace d \land \forall a , d \thinspace ( C \thinspace a ) = \delta \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Der.extend
+    {δ}
+    (h : Der (φ.comp C) δ) :
+    ∃ d, Der φ d ∧ ∀ a, d (C a) = δ a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["JacobianCriterion"]
+    m2["Completeness"]
+    m3["AnalyticRingDefs"]
+    m4["Flat"]
+    m5["Retract"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.Lemmas](../../../../../ForMathlib/Compatibility/Lemmas.lean) · [Smoothness.JacobianCriterion](JacobianCriterion.lean) · [CompleteLocalRings.Completeness](../../../../SolubleLayers/Algebra/CompleteLocalRings/Completeness.lean) · [RankInduction.AnalyticRingDefs](../AnalyticRingDefs.lean) · [Smoothness.Flat](Flat.lean) · [ParallelLoci.Retract](../../LocalAtP/ParallelLoci/Retract.lean)
 
 ## Files here
 
@@ -59,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Automorphy | 1 | [Smoothness/Flat](Flat.lean) → [Versal/JacobianPoint](../../Automorphy/Versal/JacobianPoint.lean) |
 | SmoothMaps.lean | 1 | [Smoothness/Flat](Flat.lean) → [RankInduction/SmoothMaps](../SmoothMaps.lean) |
 | VerticalConstants | 1 | [Smoothness/Flat](Flat.lean) → [VerticalConstants/Derivations](../VerticalConstants/Derivations.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

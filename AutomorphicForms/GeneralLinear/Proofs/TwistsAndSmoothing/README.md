@@ -16,17 +16,47 @@ One exit from this directory is [BoxMeans](BoxMeans.lean), imported by [GeneralL
 
 [TwistsAndSmoothing/BoxMeans](BoxMeans.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BoxMeans.lean](BoxMeans.lean#L47) at line 47
+## Statement of `ht0_lb`
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → AdelicAnalysis.St_sa → AdelicAnalysis.St_mu → AdelicAnalysis.St_avg → RealBoxMeanFormula := by
-~~~
+In this directory, [TwistsAndSmoothing.HeightLowerBound](HeightLowerBound.lean#L83) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Continuity.lean](Continuity.lean#L40) at line 40
+- $( \mathsf{hn} : 0 \lt n )$
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → St_cont :=
-~~~
+The conclusion is
+
+$$
+\exists c : \mathbb{R} , 0 \lt c \land \forall y : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{EE} \thinspace k ) , c \le \mathsf{ht0} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ht0_lb
+    (hn : 0 < n) :
+    ∃ c : ℝ, 0 < c ∧ ∀ y : GL (Fin n) (EE k), c ≤ ht0 y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NormCharacter"]
+    m1["HeightLowerBound"]
+    m2["Convergence"]
+    m3["LogNormFinite"]
+    m4["DeterminantTwists"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TwistsAndSmoothing.NormCharacter](NormCharacter.lean) · [TwistsAndSmoothing.HeightLowerBound](HeightLowerBound.lean) · [AdelicGroup.Convergence](../AdelicAnalysis/AdelicGroup/Convergence.lean) · [Ideles.LogNormFinite](../AdelicAnalysis/Ideles/LogNormFinite.lean) · [TwistsAndSmoothing.DeterminantTwists](DeterminantTwists.lean)
 
 ## Files here
 
@@ -73,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GodementJacquet | 2 | [TwistsAndSmoothing/BlockUnipotents](BlockUnipotents.lean) → [ConstantTerms/LongWeylConjugation](../GodementJacquet/ConstantTerms/LongWeylConjugation.lean) |
 | ClassAdmissibility | 1 | [TwistsAndSmoothing/NormCharacter](NormCharacter.lean) → [ClassAdmissibility/LevelSplitting](../ClassAdmissibility/LevelSplitting.lean) |
 | EisensteinSums | 1 | [TwistsAndSmoothing/LogNormDeterminant](LogNormDeterminant.lean) → [EisensteinSeries/TwistedSatakeParameters](../EisensteinSums/EisensteinSeries/TwistedSatakeParameters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

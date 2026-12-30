@@ -16,17 +16,54 @@ One exit from this directory is [CellPoints](CellPoints.lean), imported by [Fact
 
 [Cells/CellPoints](CellPoints.lean) → [Tube/EmbeddedTube](../../FactorTheorem/Tube/EmbeddedTube.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CellPoints.lean](CellPoints.lean#L134) at line 134
+## Statement of `exists_frame`
 
-~~~lean
-theorem volume_onLeaf (u : Gd) (Z : Set LeafGroup) : volume.real Z = haarRatio * volume.real (onLeaf u '' Z) := by
-~~~
+In this directory, [Cells.Frames](Frames.lean#L96) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Connectedness.lean](Connectedness.lean#L70) at line 70
+$$
+( L : \mathsf{Label} \thinspace K \thinspace \mathsf{Hs}_{2} \thinspace \Gamma \thinspace \mathsf{LeafGroup} )
+$$
 
-~~~lean
-theorem excess_K_eq_unit_mul_area_of_modular (h : T ∈ frames K) (l : (rate * peakDeg m * 4) • ψ.peak ≤ T.width) {x}
-~~~
+- $( p : w . \mathsf{Pos} )$
+
+The conclusion is
+
+$$
+\exists T \in \mathsf{frames} \thinspace K , T . \mathsf{width} = w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_frame
+    (L : Label K Hs₂ Γ LeafGroup)
+    (p : w.Pos) :
+    ∃ T ∈ frames K, T.width = w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CellPieces"]
+    m1["Frames"]
+    m2["SmallParts"]
+    m3["Kernels"]
+    m4["Connectedness"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Cells.CellPieces](CellPieces.lean) · [Cells.Frames](Frames.lean) · [Sources.SmallParts](../../../SteinbergRankThree/Lamination/Dimension/Sources/SmallParts.lean) · [Frames.Kernels](../../Variety/Frames/Kernels.lean) · [Cells.Connectedness](Connectedness.lean) · [Length.Main](../../FactorTheorem/Length/Main.lean)
 
 ## Files here
 
@@ -67,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Deformation | 2 | [Cells/Connectedness](Connectedness.lean) → [Kernel/Main](../../Deformation/Kernel/Main.lean) |
 | Diagonals | 2 | [Cells/CellPoints](CellPoints.lean) → [Diagonals/JetsOnNets](../Diagonals/JetsOnNets.lean) |
 | Forests | 2 | [Cells/CellKernels](CellKernels.lean) → [Forests/Defs](../Forests/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

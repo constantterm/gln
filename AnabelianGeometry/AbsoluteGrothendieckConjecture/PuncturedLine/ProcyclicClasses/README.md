@@ -16,11 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [ProcyclicClasses/Main](Main.lean) → [PuncturedLine/GenusZeroConverse](../GenusZeroConverse.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L104) at line 104
+## Statement of `conj_mem_cyc_conj₇`
 
-~~~lean
-theorem procyclicClass_main : ProPPadicPowers p → StableProcyclicClassMem p := fun _ => procyclicClasses_holds p
-~~~
+In this directory, [ProcyclicClasses.Main](Main.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace a \thinspace b : F \rbrace$
+
+- $( s : F )$
+
+- $( h : a \in \mathsf{Cyc} \thinspace b )$
+
+The conclusion is
+
+$$
+s^{-1} \cdot a \cdot s \in \mathsf{Cyc} \thinspace ( s^{-1} \cdot b \cdot s )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_mem_cyc_conj₇
+    {a b : F}
+    (s : F)
+    (h : a ∈ Cyc b) :
+    s⁻¹ * a * s ∈ Cyc (s⁻¹ * b * s)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConjugatorsNearOne"]
+    m1["Main"]
+    m2["InertiaKummerStatement"]
+    m3["GenusZeroConverse"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[VertexGroupAction.ConjugatorsNearOne](../../ProPTrees/VertexGroupAction/ConjugatorsNearOne.lean) · [ProcyclicClasses.Main](Main.lean) · [PuncturedLine.InertiaKummerStatement](../InertiaKummerStatement.lean) · [PuncturedLine.GenusZeroConverse](../GenusZeroConverse.lean)
 
 ## Files here
 
@@ -46,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GenusZeroConverse.lean | 1 | [ProcyclicClasses/Main](Main.lean) → [PuncturedLine/GenusZeroConverse](../GenusZeroConverse.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

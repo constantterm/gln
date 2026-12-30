@@ -16,17 +16,52 @@ One exit from this directory is [UniformModulus](UniformModulus.lean), imported 
 
 [Cells/UniformModulus](UniformModulus.lean) → [Terms/DeepBoxModulus](../../Terms/DeepBoxModulus.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [UniformModulus.lean](UniformModulus.lean#L121) at line 121
+## Statement of `proj_spec`
 
-~~~lean
-theorem uniform_deep (d : ℕ) [NeZero d] (V : ℝ) {C : ℝ} {ω : ℝ → ℝ} (C0 : 0 ≤ C) (lim : Tendsto ω (𝓝[>] 0) (𝓝 0)) (pos : 0 < ε) : ∀ᶠ θ : ℝ in 𝓝[>] 0,
-~~~
+In this directory, [Cells.SubquotientBrackets](SubquotientBrackets.lean#L82) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeakAndSocle.lean](WeakAndSocle.lean#L59) at line 59
+- $( Z : c . \mathsf{Sub} )$
 
-~~~lean
-theorem isWeak [Algebra ℚ (Op A.L)] (m) [Algebra ℚ (Op (c.Λ m).L)] (thick : R.IsThick) (p : R.Poles h) {κ : Robustness.Ranks.Kind (Y.all.deg H)} (cv : Limit.IsConvex u.1)
-~~~
+- $( m )$
+
+The conclusion is
+
+$$
+\mathsf{proj} \thinspace Z \thinspace m \cdot \mathsf{proj} \thinspace Z \thinspace m = \mathsf{proj} \thinspace Z \thinspace m \land ( \mathsf{proj} \thinspace Z \thinspace m ) . \mathsf{range} = Z \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem proj_spec
+    (Z : c.Sub)
+    (m) :
+    proj Z m * proj Z m = proj Z m ∧ (proj Z m).range = Z m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConeTwist"]
+    m1["SubquotientBrackets"]
+    m2["KoszulHomologyBound"]
+    m3["Ranks"]
+    m4["Main"]
+    m5["StrongLifts"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Cells.ConeTwist](ConeTwist.lean) · [Cells.SubquotientBrackets](SubquotientBrackets.lean) · [Cells.KoszulHomologyBound](KoszulHomologyBound.lean) · [Cells.Ranks](Ranks.lean) · [Cells.Main](Main.lean) · [Functor.StrongLifts](../../Lift/Functor/StrongLifts.lean)
 
 ## Files here
 
@@ -66,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Robustness | 3 | [Cells/WeakAndSocle](WeakAndSocle.lean) → [Base/Poles](../../../Robustness/QuotientComparison/TestFunctional/Base/Poles.lean) |
 | Fibres | 2 | [Cells/Charts](Charts.lean) → [Interior/SubmoduleLimit](../../../Fibres/Refinement/Interior/SubmoduleLimit.lean) |
 | Matrices | 2 | [Cells/WeakAndSocle](WeakAndSocle.lean) → [ConcreteModel/GenericRegularity](../../Matrices/ConcreteModel/GenericRegularity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

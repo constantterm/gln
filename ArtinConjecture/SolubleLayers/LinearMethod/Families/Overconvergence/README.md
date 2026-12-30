@@ -16,17 +16,49 @@ One exit from this directory is [ClassicalPoints](ClassicalPoints.lean), importe
 
 [Overconvergence/ClassicalPoints](ClassicalPoints.lean) → [LimitFields/LimitForms](../LimitFields/LimitForms.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ClassicalPoints.lean](ClassicalPoints.lean#L9) at line 9
+## Statement of `Pt.overAt_iff`
 
-~~~lean
-theorem Dense.mono {P Q : (A →+* Ultra ℂ_[p]) → Prop} (h : Dense P) (k : ∀ x, P x → Q x) : Dense Q :=
-~~~
+In this directory, [Overconvergence.Values](Values.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Values.lean](Values.lean#L104) at line 104
+- $( y : \mathsf{Pt} \thinspace p \thinspace A )$
 
-~~~lean
-theorem eq_of_dense (h : Dense fun x => EqAt E x Θ F) : Θ = F :=
-~~~
+The conclusion is
+
+$$
+\mathsf{OverAt} \thinspace E \thinspace y . x \thinspace \Theta \leftrightarrow ( E . \mathsf{spec} \thinspace y . f \thinspace \Theta ) . \mathsf{IsOver}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Pt.overAt_iff
+    (y : Pt p A) :
+    OverAt E y.x Θ ↔ (E.spec y.f Θ).IsOver
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClassicalPoints"]
+    m1["Values"]
+    m2["Descent"]
+    m3["Characters"]
+    m4["FamilyDivisibility"]
+    m5["Divisibility"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Overconvergence.ClassicalPoints](ClassicalPoints.lean) · [Overconvergence.Values](Values.lean) · [Overconvergence.Descent](Descent.lean) · [BoundaryRing.Characters](../../BoundaryRing/Characters.lean) · [Overconvergence.FamilyDivisibility](FamilyDivisibility.lean) · [NormRelations.Divisibility](../NormRelations/Divisibility.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NormRelations | 3 | [Overconvergence/FamilyDivisibility](FamilyDivisibility.lean) → [NormRelations/Divisibility](../NormRelations/Divisibility.lean) |
 | Bundles | 2 | [Overconvergence/Descent](Descent.lean) → [Bundles/AnalyticTower](../../Bundles/AnalyticTower.lean) |
 | Scalars | 2 | [Overconvergence/Values](Values.lean) → [Scalars/GlobalTwists](../Scalars/GlobalTwists.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

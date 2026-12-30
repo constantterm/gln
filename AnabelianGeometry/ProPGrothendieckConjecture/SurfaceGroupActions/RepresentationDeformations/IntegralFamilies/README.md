@@ -16,17 +16,49 @@ One exit from this directory is [SeriesLinearity](SeriesLinearity.lean), importe
 
 [IntegralFamilies/SeriesLinearity](SeriesLinearity.lean) → [LemmasPart04/Part02](../../../Monodromy/LemmasPart04/Part02.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SeriesLinearity.lean](SeriesLinearity.lean#L139) at line 139
+## Statement of `s3_X`
 
-~~~lean
-theorem s1 : S1 := by
-~~~
+In this directory, [IntegralFamilies.IntegralSeries](IntegralSeries.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnipotentMatrices.lean](UnipotentMatrices.lean#L47) at line 47
+- $( i : \sigma )$
 
-~~~lean
-theorem unipotent_matrix_property_of_filtration (rv : FamiliesFromGenerators) : UniversalKoszulDataExists := by
-~~~
+The conclusion is
+
+$$
+X \thinspace i \in \mathsf{s3O} \thinspace p \thinspace \sigma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem s3_X
+    (i : σ) :
+    X i ∈ s3O p σ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SeriesLinearity"]
+    m1["IntegralSeries"]
+    m2["MemLp"]
+    m3["OpenSubgroups<br/>SurfaceGroups"]
+    m4["UnipotentMatrices"]
+    m5["StableLattice"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[IntegralFamilies.SeriesLinearity](SeriesLinearity.lean) · [IntegralFamilies.IntegralSeries](IntegralSeries.lean) · [Compatibility.MemLp](../../../../../ForMathlib/Compatibility/MemLp.lean) · [IntegralFamilies.OpenSubgroupsSurfaceGroups](OpenSubgroupsSurfaceGroups.lean) · [IntegralFamilies.UnipotentMatrices](UnipotentMatrices.lean) · [IntegralFamilies.StableLattice](StableLattice.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Deformations | 3 | [IntegralFamilies/StableLattice](StableLattice.lean) → [Deformations/BorderedRegularity](../Deformations/BorderedRegularity.lean) |
 | LeadingTerms | 3 | [IntegralFamilies/LinearUniqueness](LinearUniqueness.lean) → [LeadingTerms/GradingCommutator](../LeadingTerms/GradingCommutator.lean) |
 | ScalarCommutant | 3 | [IntegralFamilies/IntegralSeries](IntegralSeries.lean) → [ScalarCommutant/Main](../../ScalarCommutant/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

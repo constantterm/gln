@@ -16,11 +16,53 @@ One exit from this directory is [Lift](Lift.lean), imported by [Foundations/Plac
 
 [Residue/Lift](Lift.lean) → [Places/Residue](../Residue.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Lift.lean](Lift.lean#L189) at line 189
+## Statement of `exists_cover`
 
-~~~lean
-theorem exists_lift_zmod (P : ℕ) [hP : Fact P.Prime] (h : T.AtPrime P) : Nonempty (Lift T (ZMod P)) := by
-~~~
+In this directory, [Residue.Lift](Lift.lean#L132) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace S : T . \mathsf{Sub} \thinspace \iota \rbrace$
+
+- $( h : \mathsf{low} \thinspace T \thinspace \iota \le S )$
+
+- $( \mathsf{ho} : S \le T . o . \mathsf{pow} \thinspace \iota )$
+
+The conclusion is
+
+$$
+\exists X : ( \mathsf{full} \thinspace T ) . \mathsf{Sub} \thinspace \iota , \mathsf{cover} \thinspace X = S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_cover
+    {S : T.Sub ι}
+    (h : low T ι ≤ S)
+    (ho : S ≤ T.o.pow ι) :
+    ∃ X : (full T).Sub ι, cover X = S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KroneckerProduct"]
+    m1["Lift"]
+    m2["ClosedClasses"]
+    m3["ClosedSubobjects"]
+    m4["Residue"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Subquotients.KroneckerProduct](../../HadamardValuedLattices/Subquotients/KroneckerProduct.lean) · [Residue.Lift](Lift.lean) · [Subsystems.ClosedClasses](../../HadamardValuedLattices/Subsystems/ClosedClasses.lean) · [Places.ClosedSubobjects](../ClosedSubobjects.lean) · [Places.Residue](../Residue.lean)
 
 ## Files here
 
@@ -47,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Residue.lean | 1 | [Residue/Lift](Lift.lean) → [Places/Residue](../Residue.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

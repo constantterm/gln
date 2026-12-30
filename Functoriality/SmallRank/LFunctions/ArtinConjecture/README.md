@@ -16,17 +16,52 @@ One exit from this directory is [OpenKernel](OpenKernel.lean), imported by [Galo
 
 [ArtinConjecture/OpenKernel](OpenKernel.lean) → [ArtinFormalism/FiniteImage](../../../../Results/Clauses/GaloisRepresentations/ArtinFormalism/FiniteImage.lean) → [ArtinFormalism/Main](../../../../Results/Clauses/GaloisRepresentations/ArtinFormalism/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OpenKernel.lean](OpenKernel.lean#L101) at line 101
+## Statement of `inert_iff`
 
-~~~lean
-theorem roots : Roots := by
-~~~
+In this directory, [ArtinConjecture.IntermediateStatements](IntermediateStatements.lean#L812) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ArtinDedekind.lean](ArtinDedekind.lean#L96) at line 96
+- $( P : \mathsf{Ideal} \thinspace R )$
 
-~~~lean
-theorem artin_dedekind_both_forms : (ArtinStatement.Artin ∧ ArtinStatement.Dedekind) ∧ ArtinStatementVariant.Artin ∧ ArtinStatementVariant.Dedekind :=
-~~~
+- $( g : G )$
+
+The conclusion is
+
+$$
+c \thinspace g \in ( P . \mathsf{comap} \thinspace f . \mathsf{symm} ) . \mathsf{inertia} \thinspace G^{\prime} \leftrightarrow g \in P . \mathsf{inertia} \thinspace G
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inert_iff
+    (P : Ideal R)
+    (g : G) :
+    c g ∈ (P.comap f.symm).inertia G' ↔ g ∈ P.inertia G
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["IntermediateStatements"]
+    m2["Statements"]
+    m3["ArtinDedekind"]
+    m4["OpenKernel"]
+    m5["EmbeddingsAndPrimes"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[ArtinConjecture.Statement](../../Statements/ArtinConjecture/Statement.lean) · [ArtinConjecture.IntermediateStatements](IntermediateStatements.lean) · [Compatibility.Statements](../../../../ForMathlib/Compatibility/Statements.lean) · [ArtinConjecture.ArtinDedekind](ArtinDedekind.lean) · [ArtinConjecture.OpenKernel](OpenKernel.lean) · [ArtinConjecture.EmbeddingsAndPrimes](EmbeddingsAndPrimes.lean)
 
 ## Files here
 
@@ -72,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinConjecture | 9 | [ArtinConjecture/ArtinDedekind](ArtinDedekind.lean) → [ArtinDedekind/GaloisExtensions](../../../../ArtinConjecture/GaloisFields/LFunctions/ArtinDedekind/GaloisExtensions.lean) |
 | Assembly | 8 | [ArtinConjecture/ArtinDedekind](ArtinDedekind.lean) → [SolubleTransfers/SolubleRadical](../../Assembly/SolubleTransfers/SolubleRadical.lean) |
 | AdmissibleClasses | 6 | [ArtinConjecture/EmbeddingsAndPrimes](EmbeddingsAndPrimes.lean) → [StrongArtin/Dedekind](../../../AdmissibleClasses/StrongArtin/Dedekind.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

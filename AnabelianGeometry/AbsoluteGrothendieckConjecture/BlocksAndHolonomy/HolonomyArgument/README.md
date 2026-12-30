@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [HolonomyArgument/Main](Main.lean) → [BlocksAndHolonomy/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L47) at line 47
+## Statement of `chi_galois_mul`
 
-~~~lean
-theorem holonomyArgumentAssembly_of_oneLevel (hC : HolonomyAtOneLevel p) : HolonomyArgumentAssembly p := by
-~~~
+In this directory, [HolonomyArgument.Basic](Basic.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L140) at line 140
+- $( \sigma \thinspace \tau : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem norm_natCast_padicComplex_le_one₄ (t : ℕ) : ‖(t : ℂ_[p])‖ ≤ 1 := IsUltrametricDist.norm_natCast_le_one _ t
-~~~
+Here $\mathbf{N1}$ denotes `padicAbsGaloisGroup`.
+
+The conclusion is
+
+$$
+\mathsf{chi} \thinspace p \thinspace ( \sigma \cdot \tau ) = \mathsf{chi} \thinspace p \thinspace \sigma \cdot \mathsf{chi} \thinspace p \thinspace \tau
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem chi_galois_mul
+    (σ τ : padicAbsGaloisGroup p) :
+    chi p (σ * τ) = chi p σ * chi p τ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Existence"]
+    m1["Basic"]
+    m2["LeafForms"]
+    m3["TowerDefs"]
+    m4["TowerIndices"]
+    m5["Level"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GaussFields.Existence](../../SenDataSplitting/GaussFields/Existence.lean) · [HolonomyArgument.Basic](Basic.lean) · [EulerOperator.LeafForms](../../SenOperatorWeights/EulerOperator/LeafForms.lean) · [BlocksAndHolonomy.TowerDefs](../TowerDefs.lean) · [HolonomyArgument.TowerIndices](TowerIndices.lean) · [HolonomyAtLevel.Level](../HolonomyAtLevel/Level.lean)
 
 ## Files here
 
@@ -57,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | HolonomyAtLevel | 1 | [HolonomyArgument/Basic](Basic.lean) → [HolonomyAtLevel/Level](../HolonomyAtLevel/Level.lean) |
 | Main.lean | 1 | [HolonomyArgument/Main](Main.lean) → [BlocksAndHolonomy/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

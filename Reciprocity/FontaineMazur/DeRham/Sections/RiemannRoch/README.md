@@ -16,17 +16,48 @@ One exit from this directory is [ConvergenceRate](ConvergenceRate.lean), importe
 
 [RiemannRoch/ConvergenceRate](ConvergenceRate.lean) → [Sections/RiemannRoch](../RiemannRoch.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ConvergenceRate.lean](ConvergenceRate.lean#L165) at line 165
+## Statement of `filtrationInLimit_nonpos`
 
-~~~lean
-theorem expect_meanAbove_sub_le (sized : HasSize b M z) (hb : 0 < b) (one : 1 ≤ M) (hΓ : 1 ≤ Γ) (pos : 0 < ρ) (hρ : ρ ≤ 1)
-~~~
+In this directory, [RiemannRoch.Dimension](Dimension.lean#L87) gives the following theorem. Section variables and instances remain in scope.
 
-From [Limit.lean](Limit.lean#L162) at line 162
+Here $\mathbf{N1}$ denotes `filtrationInLimit`.
 
-~~~lean
-theorem IsStep.tendsto_meanAbove (step : IsStep b z s u r y) (h : IsWeakCurve V.toPlaces d S) (t : Tensor E W B)
-~~~
+The conclusion is
+
+$$
+\forall i \in s , ( X . \mathsf{farLimit} \thinspace W ) . \mathbf{N1} \thinspace ( y \thinspace i ) \le 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem filtrationInLimit_nonpos :
+    ∀ i ∈ s, (X.farLimit W).filtrationInLimit (y i) ≤ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["RiemannRoch.Dimension"]
+    m2["LatticeHarderNarasimhan"]
+    m3["DisjointDepthLattice"]
+    m4["Limit"]
+    m5["Curve.Dimension"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RiemannRoch.Defs](Defs.lean) · [RiemannRoch.Dimension](Dimension.lean) · [Slope.LatticeHarderNarasimhan](../../../Ground/Slope/LatticeHarderNarasimhan.lean) · [Pairing.DisjointDepthLattice](../../../Ground/Pairing/DisjointDepthLattice.lean) · [RiemannRoch.Limit](Limit.lean) · [Curve.Dimension](../../../JetTransfer/Curve/Dimension.lean)
 
 ## Files here
 
@@ -63,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RiemannRoch.lean | 2 | [RiemannRoch/ConvergenceRate](ConvergenceRate.lean) → [Sections/RiemannRoch](../RiemannRoch.lean) |
 | JetTransfer | 1 | [RiemannRoch/Dimension](Dimension.lean) → [Curve/Dimension](../../../JetTransfer/Curve/Dimension.lean) |
 | SmallLoss | 1 | [RiemannRoch/IntegrableDivisors](IntegrableDivisors.lean) → [SmallLoss/SectionLemmas](../../SmallLoss/SectionLemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [AdmissiblePlane/Main](Main.lean) → [BlocksAndHolonomy/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L39) at line 39
+## Statement of `pointsAreTangentData_holds₂`
 
-~~~lean
-theorem pointsAreTangentData_holds₂ : PointsAreTangentData p := by
-~~~
+In this directory, [AdmissiblePlane.Main](Main.lean#L39) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `PointsAreTangentData`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pointsAreTangentData_holds₂ :
+    PointsAreTangentData p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CoordinateIdeal"]
+    m1["AdmissiblePlane.Main"]
+    m2["LeafRestriction"]
+    m3["GaussPointLeaf"]
+    m4["BlocksAndHolonomy.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ThickLeafFunctions.CoordinateIdeal](../../SenOperatorWeights/ThickLeafFunctions/CoordinateIdeal.lean) · [AdmissiblePlane.Main](Main.lean) · [ThickLeafFunctions.LeafRestriction](../../SenOperatorWeights/ThickLeafFunctions/LeafRestriction.lean) · [EulerOperator.GaussPointLeaf](../../SenOperatorWeights/EulerOperator/GaussPointLeaf.lean) · [BlocksAndHolonomy.Main](../Main.lean)
 
 ## Files here
 
@@ -46,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [AdmissiblePlane/Main](Main.lean) → [BlocksAndHolonomy/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

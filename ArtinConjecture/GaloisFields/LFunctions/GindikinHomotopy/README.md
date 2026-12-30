@@ -16,17 +16,64 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/ZetaCoc
 
 [GindikinHomotopy/Main](Main.lean) → [ZetaCocycle/Conclusion](../../Assembly/ZetaCocycle/Conclusion.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L4) at line 4
+## Statement of `const0`
 
-~~~lean
-theorem ArtinGalois.ConeSegmentHomotopy.homotopyFormulaOfSegmentHomotopy_holds : ArtinGalois.ConeSegmentHomotopy.HomotopyFormulaOfSegmentHomotopy := by
-~~~
+In this directory, [GindikinHomotopy.DegreeZero](DegreeZero.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Reduction.lean](Reduction.lean#L129) at line 129
+- $( \eta : X . \mathbf{N1} \thinspace 0 )$
 
-~~~lean
-theorem homotopyFormulaOfDerivativeGrowth_split (hGI : GindikinIntegrableOfGamma) (hH : SegmentHomotopyFormula) (hS : SegmentHomotopyEquivariant) (hG : SegmentHomotopyGrowth) (hKB : KerBdS) (hFA : Fibre…
-~~~
+- $( h \eta : X . \mathsf{Closed} \thinspace \mathsf{false} \thinspace \eta )$
+
+$$
+( a : \mathbf{N2}_{2} \thinspace K \thinspace N )
+$$
+
+- $\lbrace x \thinspace x^{\prime} : X . H \rbrace$
+
+- $( \mathsf{hx} : x \in X . \mathsf{cone} )$
+
+- $( \mathsf{hx}^{\prime} : x^{\prime} \in X . \mathsf{cone} )$
+
+Here $\mathbf{N1}$ denotes `ValuedDifferentialForm`, $\mathbf{N2}$ denotes `FiniteAdelicGeneralLinear`.
+
+The conclusion is
+
+$$
+\eta \thinspace x^{\prime} \thinspace a = \eta \thinspace x \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem const0
+    (η : X.ValuedDifferentialForm 0)
+    (hη : X.Closed false η)
+    (a : FiniteAdelicGeneralLinear₂ K N)
+    {x x' : X.H}
+    (hx : x ∈ X.cone)
+    (hx' : x' ∈ X.cone) :
+    η x' a = η x a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KernelIntegral"]
+    m1["DegreeZero"]
+    m2["ConeGeometry"]
+    m3["Primitive"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[GindikinHomotopy.KernelIntegral](KernelIntegral.lean) · [GindikinHomotopy.DegreeZero](DegreeZero.lean) · [ConeQuotientIntegration.ConeGeometry](../../AutomorphicForms/ConeQuotientIntegration/ConeGeometry.lean) · [GindikinHomotopy.Primitive](Primitive.lean)
 
 ## Files here
 
@@ -56,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [GindikinHomotopy/Main](Main.lean) → [ZetaCocycle/Conclusion](../../Assembly/ZetaCocycle/Conclusion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

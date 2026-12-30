@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Implica
 
 [RiemannHurwitz/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `ne_top`
 
-~~~lean
-theorem functionFieldRiemannHurwitz_holds : FunctionFieldRiemannHurwitz := by
-~~~
+In this directory, [RiemannHurwitz.PlaceBelow](PlaceBelow.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TameFiniteRamification.lean](TameFiniteRamification.lean#L12) at line 12
+- $[ \mathsf{Algebra} . \mathsf{IsAlgebraic} \thinspace F \thinspace E ]$
 
-~~~lean
-def TameRiemannHurwitzFiniteRamified : Prop :=
-~~~
+- $( W : \mathsf{HPlace} \thinspace k \thinspace E )$
+
+The conclusion is
+
+$$
+W . 1 . \mathsf{comap} \thinspace ( \mathsf{algebraMap} \thinspace F \thinspace E ) \ne \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ne_top
+    [Algebra.IsAlgebraic F E]
+    (W : HPlace k E) :
+    W.1.comap (algebraMap F E) ≠ ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["PlaceBelow"]
+    m2["DivisorPullback"]
+    m3["Part01"]
+    m4["ResidueOrders"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[FundamentalIdentity.Main](../../Valuations/FundamentalIdentity/Main.lean) · [RiemannHurwitz.PlaceBelow](PlaceBelow.lean) · [RiemannHurwitz.DivisorPullback](DivisorPullback.lean) · [RiemannHurwitz.Part01](Part01.lean) · [CoversOfLine.ResidueOrders](../../../ReciprocityLaw/Degeneration/CoversOfLine/ResidueOrders.lean)
 
 ## Files here
 
@@ -67,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FundamentalGroups | 2 | [RiemannHurwitz/TameFiniteRamification](TameFiniteRamification.lean) → [ProSigmaRigidity/FixedFieldDescent](../../FundamentalGroups/ProSigmaRigidity/FixedFieldDescent.lean) |
 | Assembly | 1 | [RiemannHurwitz/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

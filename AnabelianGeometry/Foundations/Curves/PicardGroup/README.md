@@ -16,17 +16,69 @@ One exit from this directory is [Main](Main.lean), imported by [Curves/SClassGro
 
 [PicardGroup/Main](Main.lean) → [SClassGroup/Exponent](../SClassGroup/Exponent.lean) → … 21 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L45) at line 45
+## Statement of `zpow_inj_of_ne_zero_of_lt_one`
 
-~~~lean
-theorem sUnitPowerIsConstantMulPower_holds : PicardSUnitPowerIsConstantMulPower := by
-~~~
+In this directory, [PicardGroup.Main](Main.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SaturationIndex.lean](SaturationIndex.lean#L7) at line 7
+- $\lbrace \Gamma : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem exists_exponent_smul_mem_of_saturation {ι : Type} [Finite ι] (L : AddSubgroup (ι → ℤ)) :
-~~~
+- $[ \mathbf{N1} \thinspace \Gamma ]$
+
+- $\lbrace \gamma : \Gamma \rbrace$
+
+- $( \mathsf{h0} : \gamma \ne 0 )$
+
+- $( \mathsf{h1} : \gamma \lt 1 )$
+
+- $\lbrace n \thinspace m : \mathbb{Z} \rbrace$
+
+- $( h : \gamma^{n} = \gamma^{m} )$
+
+Here $\mathbf{N1}$ denotes `LinearOrderedCommGroupWithZero`.
+
+The conclusion is
+
+$$
+n = m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem zpow_inj_of_ne_zero_of_lt_one
+    {Γ : Type}
+    [LinearOrderedCommGroupWithZero Γ]
+    {γ : Γ}
+    (h0 : γ ≠ 0)
+    (h1 : γ < 1)
+    {n m : ℤ}
+    (h : γ ^ n = γ ^ m) :
+    n = m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SaturationIndex"]
+    m1["Main"]
+    m2["DegreeZeroClasses"]
+    m3["Discrete"]
+    m4["Exponent"]
+    m5["ReductionToRoots"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PicardGroup.SaturationIndex](SaturationIndex.lean) · [PicardGroup.Main](Main.lean) · [DivisorClasses.DegreeZeroClasses](../../FinitenessOfRationalPoints/DivisorClasses/DegreeZeroClasses.lean) · [Places.Discrete](../../FunctionFields/Places/Discrete.lean) · [SClassGroup.Exponent](../SClassGroup/Exponent.lean) · [KummerIndependence.ReductionToRoots](../../FieldTheory/KummerIndependence/ReductionToRoots.lean)
 
 ## Files here
 
@@ -56,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FieldTheory | 1 | [PicardGroup/Main](Main.lean) → [KummerIndependence/ReductionToRoots](../../FieldTheory/KummerIndependence/ReductionToRoots.lean) |
 | SClassGroup | 1 | [PicardGroup/Main](Main.lean) → [SClassGroup/Exponent](../SClassGroup/Exponent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

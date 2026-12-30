@@ -16,17 +16,44 @@ One exit from this directory is [HeckeCharacterStatements](HeckeCharacterStateme
 
 [ArtinReciprocityRankOne/HeckeCharacterStatements](HeckeCharacterStatements.lean) → [IdeleCharacters/IdeleNorm](../../../SolubleLayers/AutomorphicForms/IdeleCharacters/IdeleNorm.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HeckeCharacterStatements.lean](HeckeCharacterStatements.lean#L11) at line 11
+## Statement of `toUnits_cont`
 
-~~~lean
-def uF (v : RamanujanSelberg.Pl K) (x : (v.adicCompletion K)ˣ) : (RamanujanSelberg.Ad K)ˣ :=
-~~~
+In this directory, [ArtinReciprocityRankOne.IdelicHeckeCharacter](IdelicHeckeCharacter.lean#L25) gives the following theorem. Section variables and instances remain in scope.
 
-From [HeckeCharacterTriviality.lean](HeckeCharacterTriviality.lean#L41) at line 41
+The conclusion is
 
-~~~lean
-theorem ArtinGalois.Fam.F8B_hk2.heckeCharTrivialOfAlmostAll_holds : ArtinGalois.Fam.F8B_hk2.HeckeCharTrivialOfAlmostAll := by
-~~~
+$$
+\mathsf{Continuous} \thinspace ( \mathsf{Circle} . \mathsf{toUnits} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem toUnits_cont :
+    Continuous (Circle.toUnits)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ComplexPlaceIdeles"]
+    m1["IdelicHeckeCharacter"]
+    m2["Main"]
+    m3["FirstInequality"]
+    m4["FormToCharacter"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ArtinReciprocityRankOne.ComplexPlaceIdeles](ComplexPlaceIdeles.lean) · [ArtinReciprocityRankOne.IdelicHeckeCharacter](IdelicHeckeCharacter.lean) · [WeilDeligne.Main](../../../../Functoriality/SmallRank/GaloisRepresentations/WeilDeligne/Main.lean) · [Reciprocity.FirstInequality](../../../../Functoriality/SmallRank/ClassFieldTheory/Reciprocity/FirstInequality.lean) · [ArtinReciprocityRankOne.FormToCharacter](FormToCharacter.lean)
 
 ## Files here
 
@@ -74,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Statements | 3 | [ArtinReciprocityRankOne/HeckeCharacterStatements](HeckeCharacterStatements.lean) → [FamilyAssembly/Conclusions](../../Statements/FamilyAssembly/Conclusions.lean) |
 | SolubleLayers | 2 | [ArtinReciprocityRankOne/HeckeCharacterStatements](HeckeCharacterStatements.lean) → [IdeleCharacters/IdeleNorm](../../../SolubleLayers/AutomorphicForms/IdeleCharacters/IdeleNorm.lean) |
 | AlgebraicHeckeCharacters | 1 | [ArtinReciprocityRankOne/HeckeCharacterStatements](HeckeCharacterStatements.lean) → [AlgebraicHeckeCharacters/ValueStatement](../AlgebraicHeckeCharacters/ValueStatement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

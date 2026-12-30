@@ -16,17 +16,52 @@ One exit from this directory is [FiniteRingHilbert90](FiniteRingHilbert90.lean),
 
 [Landherr/FiniteRingHilbert90](FiniteRingHilbert90.lean) → [ConjugateSelfDual/NonSplitPlaces](../../GaloisRepresentations/ConjugateSelfDual/NonSplitPlaces.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteRingHilbert90.lean](FiniteRingHilbert90.lean#L318) at line 318
+## Statement of `bas`
 
-~~~lean
-theorem loc_herm (hψ : Std ψ) (hv : ∀ x : k, Valued.v (star x) = Valued.v x) {β : k} (hβ : β + star β = 1)
-~~~
+In this directory, [Landherr.UnimodularBinaryForms](UnimodularBinaryForms.lean#L190) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnimodularBinaryForms.lean](UnimodularBinaryForms.lean#L232) at line 232
+- $\lbrace \theta : M \rbrace$
 
-~~~lean
-theorem hasse2 [Algebra E M] [StarModule E M] (C : AdConj E) (unr : ∀ w : Pl E, conjPlace E w = w → IsUnramifiedOverRat w)
-~~~
+- $( h : \mathsf{star} \thinspace \theta - \theta \ne 0 )$
+
+The conclusion is
+
+$$
+\exists e : \mathsf{Module} . \mathsf{Basis} \thinspace ( \mathsf{Fin} \thinspace 2 ) \thinspace ( \mathsf{fx} \thinspace M ) \thinspace M , e \thinspace 0 = 1 \land e \thinspace 1 = \theta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bas
+    {θ : M}
+    (h : star θ - θ ≠ 0) :
+    ∃ e : Module.Basis (Fin 2) (fx M) M, e 0 = 1 ∧ e 1 = θ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HasseNorm"]
+    m1["UnimodularBinaryForms"]
+    m2["Hyperspecial<br/>Subgroups.Main"]
+    m3["Landherr.Main"]
+    m4["HermitianSigns"]
+    m5["UnramifiedInvolution"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Reciprocity.HasseNorm](../../ClassFieldTheory/Reciprocity/HasseNorm.lean) · [Landherr.UnimodularBinaryForms](UnimodularBinaryForms.lean) · [HyperspecialSubgroups.Main](../../PadicGroups/HyperspecialSubgroups/Main.lean) · [Landherr.Main](Main.lean) · [TwistedClasses.HermitianSigns](../../TraceFormula/TwistedClasses/HermitianSigns.lean) · [HasseNorm.UnramifiedInvolution](../../ClassFieldTheory/HasseNorm/UnramifiedInvolution.lean)
 
 ## Files here
 
@@ -63,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 1 | [Landherr/FiniteRingHilbert90](FiniteRingHilbert90.lean) → [ConjugateSelfDual/NonSplitPlaces](../../GaloisRepresentations/ConjugateSelfDual/NonSplitPlaces.lean) |
 | PadicGroups | 1 | [Landherr/FiniteRingHilbert90](FiniteRingHilbert90.lean) → [LocalMatching/HermitianNorms](../../PadicGroups/LocalMatching/HermitianNorms.lean) |
 | TraceFormula | 1 | [Landherr/UnimodularBinaryForms](UnimodularBinaryForms.lean) → [TwistedClasses/HermitianSigns](../../TraceFormula/TwistedClasses/HermitianSigns.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

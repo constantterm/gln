@@ -16,17 +16,48 @@ One exit from this directory is [DedekindIndependence](DedekindIndependence.lean
 
 [AxisChebotarev/DedekindIndependence](DedekindIndependence.lean) → [HidaFamilies/FirstConclusion](../../Assembly/HidaFamilies/FirstConclusion.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DedekindIndependence.lean](DedekindIndependence.lean#L31) at line 31
+## Statement of `mem_gal`
 
-~~~lean
-theorem ArtinGalois.Fam.AugmentationLimit.dedekindIndependencePowers_holds : ArtinGalois.Fam.AugmentationLimit.DedekindIndependencePowers := by
-~~~
+In this directory, [AxisChebotarev.PowersInLimitField](PowersInLimitField.lean#L11) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ElementChoice.lean](ElementChoice.lean#L9) at line 9
+- $\lbrace k : \mathsf{Fld} \rbrace$
 
-~~~lean
-theorem ArtinGalois.Fam.AugmentationLimit.n_join_holds : ArtinGalois.Fam.AugmentationLimit.N_join := by
-~~~
+- $\lbrace g : \mathsf{AbsGaloisRat} \rbrace$
+
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace k \leftrightarrow \forall y \in k , g \thinspace y = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mem_gal
+    {k : Fld}
+    {g : AbsGaloisRat} :
+    g ∈ Gal k ↔ ∀ y ∈ k, g y = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Conjugates"]
+    m1["PowersInLimitField"]
+    m2["SeparatedConjugates"]
+    m3["RotationCase"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[AxisChebotarev.Conjugates](Conjugates.lean) · [AxisChebotarev.PowersInLimitField](PowersInLimitField.lean) · [AxisChebotarev.SeparatedConjugates](SeparatedConjugates.lean) · [AxisChebotarev.RotationCase](RotationCase.lean)
 
 ## Files here
 
@@ -68,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 5 | [AxisChebotarev/DedekindIndependence](DedekindIndependence.lean) → [HidaFamilies/FirstConclusion](../../Assembly/HidaFamilies/FirstConclusion.lean) |
 | SolubleLayers | 5 | [AxisChebotarev/DedekindIndependence](DedekindIndependence.lean) → [Assembly/FixedPrimesPreliminaries](../../../SolubleLayers/LinearMethod/Assembly/FixedPrimesPreliminaries.lean) |
 | Statements | 1 | [AxisChebotarev/Statements](Statements.lean) → [FamilyAssembly/FirstHypotheses](../../Statements/FamilyAssembly/FirstHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

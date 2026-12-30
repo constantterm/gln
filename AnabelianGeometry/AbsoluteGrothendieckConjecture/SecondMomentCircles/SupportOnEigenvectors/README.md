@@ -16,17 +16,49 @@ One exit from this directory is [PresentationsHeisenberg](PresentationsHeisenber
 
 [SupportOnEigenvectors/PresentationsHeisenberg](PresentationsHeisenberg.lean) → [UniformWeights/WeightOrthogonality](../../ClosedSurfaceWeights/UniformWeights/WeightOrthogonality.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PresentationsHeisenberg.lean](PresentationsHeisenberg.lean#L94) at line 94
+## Statement of `e_NS0`
 
-~~~lean
-theorem false_of_heisenberg_hom [IsTopologicalGroup F] {ι : Type} [Fintype ι] [DecidableEq ι]
-~~~
+In this directory, [SupportOnEigenvectors.TwoEigenforms](TwoEigenforms.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HomomorphismsFromGenerators.lean](HomomorphismsFromGenerators.lean#L215) at line 215
+- $( V : \mathsf{Subgroup} \thinspace F )$
 
-~~~lean
-theorem hasAbelianisationCoordinates_of_isAbelianPPowerBasis [IsTopologicalGroup F] [CompactSpace F] {ι : Type} [Fintype ι]
-~~~
+Here $\mathbf{N1}$ denotes `LevelKernelClosure`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p \thinspace 0 \thinspace V = V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem e_NS0
+    (V : Subgroup F) :
+    LevelKernelClosure p 0 V = V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["TwoEigenforms"]
+    m2["Assembly"]
+    m3["VanishingOffEigenvectors"]
+    m4["Charts"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[SecondMomentCircles.Defs](../Defs.lean) · [SupportOnEigenvectors.TwoEigenforms](TwoEigenforms.lean) · [SupportOnEigenvectors.Assembly](Assembly.lean) · [GrowthDescent.VanishingOffEigenvectors](../../ProcyclicMoments/GrowthDescent/VanishingOffEigenvectors.lean) · [ProPAutomorphisms.Charts](../../SenOperatorFreeGroup/ProPAutomorphisms/Charts.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TransportRankOne | 5 | [SupportOnEigenvectors/HomomorphismsFromGenerators](HomomorphismsFromGenerators.lean) → [Cofinality/Heis](../../TransportRankOne/Cofinality/Heis.lean) |
 | DeterminantFactorization | 4 | [SupportOnEigenvectors/HomomorphismsFromGenerators](HomomorphismsFromGenerators.lean) → [CuspidalDouble/ClosedCyclicSubgroups](../../DeterminantFactorization/CuspidalDouble/ClosedCyclicSubgroups.lean) |
 | ClosedSurfaceGroups | 3 | [SupportOnEigenvectors/PresentationsHeisenberg](PresentationsHeisenberg.lean) → [VertexGaloisAction/ExtensionByZero](../../ClosedSurfaceGroups/VertexGaloisAction/ExtensionByZero.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

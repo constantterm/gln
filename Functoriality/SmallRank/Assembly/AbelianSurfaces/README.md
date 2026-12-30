@@ -16,17 +16,54 @@ One exit from this directory is [Modularity](Modularity.lean), imported by [Asse
 
 [AbelianSurfaces/Modularity](Modularity.lean) → [EndTheorems/Part02](../EndTheorems/Part02.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Modularity.lean](Modularity.lean#L11) at line 11
+## Statement of `conjAction_add`
 
-~~~lean
-theorem finalB : AbelianSurfaceEndomorphismCase.Statement := endomorphismCase_statement_of_final final
-~~~
+In this directory, [AbelianSurfaces.RealEndomorphisms](RealEndomorphisms.lean#L636) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GoodPrimes.lean](GoodPrimes.lean#L20) at line 20
+- $( g : \Gamma )$
 
-~~~lean
-theorem final_of (h : ∀ p, T.OrdinaryFontaineMazurAtPrime p) : Final := ef i3c (fun p => i4c p (h p)) glue ent good finb
-~~~
+$$
+( x \thinspace y : \mathsf{SquareMatrix}_{4} \thinspace 2 \thinspace K )
+$$
+
+The conclusion is
+
+$$
+\mathsf{cj} \thinspace r \thinspace g \thinspace ( x + y ) = \mathsf{cj} \thinspace r \thinspace g \thinspace x + \mathsf{cj} \thinspace r \thinspace g \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conjAction_add
+    (g : Γ)
+    (x y : SquareMatrix₄ 2 K) :
+    cj r g (x + y) = cj r g x + cj r g y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PotentiallyAbelian"]
+    m1["RealEndomorphisms"]
+    m2["Defs"]
+    m3["RankTwoSystems"]
+    m4["GoodPrimes"]
+    m5["HomomorphismOrigin"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AbelianSurfaces.PotentiallyAbelian](PotentiallyAbelian.lean) · [AbelianSurfaces.RealEndomorphisms](RealEndomorphisms.lean) · [GaloisImage.Defs](../../EllipticCurves/GaloisImage/Defs.lean) · [AbelianSurfaces.RankTwoSystems](../../GaloisRepresentations/AbelianSurfaces/RankTwoSystems.lean) · [AbelianSurfaces.GoodPrimes](GoodPrimes.lean) · [PotentialRealMultiplication.HomomorphismOrigin](../../AbelianVarieties/PotentialRealMultiplication/HomomorphismOrigin.lean)
 
 ## Files here
 
@@ -60,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelianVarieties | 3 | [AbelianSurfaces/GoodPrimes](GoodPrimes.lean) → [PotentialRealMultiplication/HomomorphismOrigin](../../AbelianVarieties/PotentialRealMultiplication/HomomorphismOrigin.lean) |
 | AutomorphicForms | 1 | [AbelianSurfaces/PotentiallyAbelian](PotentiallyAbelian.lean) → [AbelianSurfaceModularity/Lemmas](../../AutomorphicForms/AbelianSurfaceModularity/Lemmas.lean) |
 | EndTheorems | 1 | [AbelianSurfaces/Modularity](Modularity.lean) → [EndTheorems/Part02](../EndTheorems/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

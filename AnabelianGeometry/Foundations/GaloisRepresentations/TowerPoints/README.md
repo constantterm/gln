@@ -16,17 +16,60 @@ One exit from this directory is [FrobeniusFixedPoints](FrobeniusFixedPoints.lean
 
 [TowerPoints/FrobeniusFixedPoints](FrobeniusFixedPoints.lean) → [ModTwoSections/Part02](../../Statements/ModTwoSections/Part02.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FrobeniusFixedPoints.lean](FrobeniusFixedPoints.lean#L12) at line 12
+## Statement of `reducedTowerLeResidueRange_of`
 
-~~~lean
-def FrobeniusKeepsTowerPoint (R : ValuationSubring (HE.Cl ℚ) → ValuationSubring (TM ℚ 2) → HE.Cl ℚ → Prop)
-~~~
+In a related module on the import path, [ChainLifting.MoebiusCoordinate](../../FundamentalGroups/ChainLifting/MoebiusCoordinate.lean#L79) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnramifiedTwists.lean](UnramifiedTwists.lean#L15) at line 15
+- $( \mathsf{hA} : \mathbf{N1} )$
 
-~~~lean
-def TwQ : Prop := HoldsOverGaussianField fun _ W => ∀ s : W →* TripodPairGroup ℚ 2, IsSectionInertiaCommuting 2 W S₂ s → FrobeniusKeepsTowerPoint (LiesOverResiduePoint 2) s →
-~~~
+- $( \mathsf{hC} : \mathbf{N2} )$
+
+- $( \mathsf{hS} : \mathbf{N3} )$
+
+- $( \mathsf{hL} : \mathbf{N4} )$
+
+Here $\mathbf{N1}$ denotes `TowerLeChainField`, $\mathbf{N2}$ denotes `ClosureResidueFieldIsAlgClosed`, $\mathbf{N3}$ denotes `RatFuncMemResidueRange`, $\mathbf{N4}$ denotes `ReducedChainMemResidueRange`, $\mathbf{N5}$ denotes `ReducedTowerLeResidueRange`.
+
+The conclusion is
+
+$$
+\mathbf{N5}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem reducedTowerLeResidueRange_of
+    (hA : TowerLeChainField)
+    (hC : ClosureResidueFieldIsAlgClosed)
+    (hS : RatFuncMemResidueRange)
+    (hL : ReducedChainMemResidueRange) :
+    ReducedTowerLeResidueRange
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MoebiusCoordinate"]
+    m1["Chains"]
+    m2["UnramifiedTwists"]
+    m3["FrobeniusFixedPoints"]
+    m4["RootOfUnityValues"]
+    m5["LocallyCuspidal"]
+    m0 --> m1
+    m1 --> m2
+    m3 --> m2
+    m4 --> m2
+    m5 --> m2
+```
+
+[ChainLifting.MoebiusCoordinate](../../FundamentalGroups/ChainLifting/MoebiusCoordinate.lean) · [TowerPoints.Chains](../../Curves/TowerPoints/Chains.lean) · [TowerPoints.UnramifiedTwists](UnramifiedTwists.lean) · [TowerPoints.FrobeniusFixedPoints](FrobeniusFixedPoints.lean) · [TowerPoints.RootOfUnityValues](RootOfUnityValues.lean) · [GenusZeroFiniteness.LocallyCuspidal](../../FundamentalGroups/GenusZeroFiniteness/LocallyCuspidal.lean)
 
 ## Files here
 
@@ -55,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Statements | 2 | [TowerPoints/FrobeniusFixedPoints](FrobeniusFixedPoints.lean) → [ModTwoSections/Part02](../../Statements/ModTwoSections/Part02.lean) |
 | FundamentalGroups | 1 | [TowerPoints/UnramifiedTwists](UnramifiedTwists.lean) → [UnramifiedTowers/UnramifiedTwists](../../FundamentalGroups/UnramifiedTowers/UnramifiedTwists.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [ConstantTerms](ConstantTerms.lean), imported by
 
 [SenOperatorForm/ConstantTerms](ConstantTerms.lean) → [WholeGroup/WeightOne](../../../HodgeTateWeightsFreeProP/WholeGroup/WeightOne.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ConstantTerms.lean](ConstantTerms.lean#L135) at line 135
+## Statement of `constantCoeff_log_one_add_X`
 
-~~~lean
-theorem d0_scalar (hD0 : AbsoluteGrothendieck.SenDataFromTilt.J.diffQuotientLimitZero p) (Hc : Subgroup (padicInertiaSubgroup p))
-~~~
+In this directory, [SenOperatorForm.LinearTerm](LinearTerm.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IteratedDerivatives.lean](IteratedDerivatives.lean#L79) at line 79
+- $\lbrace h : \mathbb{N} \rbrace$
 
-~~~lean
-theorem iteratedLogCoordDeriv_E (hHT : isHodgeTateDatum p d e act c up) (hlog : isLogHodgeTateDecomposition p d e c up th uu)
-~~~
+- $( i : \mathsf{Fin} \thinspace h )$
+
+The conclusion is
+
+$$
+\mathsf{constantCoeff} \thinspace ( \mathsf{logOneAddX}_{2} \thinspace p \thinspace i ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem constantCoeff_log_one_add_X
+    {h : ℕ}
+    (i : Fin h) :
+    constantCoeff (logOneAddX₂ p i) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AlgebraicStep"]
+    m1["LinearTerm"]
+    m2["LogBoundedDerivation"]
+    m3["DualBasis"]
+    m4["ChainRule"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SenOperatorForm.AlgebraicStep](AlgebraicStep.lean) · [SenOperatorForm.LinearTerm](LinearTerm.lean) · [SenOperator.LogBoundedDerivation](../../../GaussPointSenTheory/SenOperator/LogBoundedDerivation.lean) · [FreeRankOneModule.DualBasis](../../../HodgeTateRankTwoLattice/FreeRankOneModule/DualBasis.lean) · [SenOperatorForm.ChainRule](ChainRule.lean)
 
 ## Files here
 
@@ -67,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | HodgeTateWeightsFreeProP | 1 | [SenOperatorForm/ConstantTerms](ConstantTerms.lean) → [WholeGroup/WeightOne](../../../HodgeTateWeightsFreeProP/WholeGroup/WeightOne.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

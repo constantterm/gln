@@ -16,17 +16,48 @@ One exit from this directory is [Generation](Generation.lean), imported by [Asse
 
 [GaloisGerms/Generation](Generation.lean) → [Ultraproduct/LimitStatements](../../Assembly/Ultraproduct/LimitStatements.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Generation.lean](Generation.lean#L13) at line 13
+## Statement of `ultraproduct_mk_zero`
 
-~~~lean
-theorem germExtensionGeneratorsOfLe_holds : GermExtensionGeneratorsOfLe (U := U) (Nb := Nb) (Om := Om) := by
-~~~
+In this directory, [GaloisGerms.GroupAction](GroupAction.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ActionStatement.lean](ActionStatement.lean#L13) at line 13
+- $\lbrace R : \mathbb{N} \to \mathsf{Type} \rbrace$
 
-~~~lean
-def GermExtensionGeneratorsOfLe : Prop :=
-~~~
+- $[ \forall i , \mathsf{CommRing} \thinspace ( R \thinspace i ) ]$
+
+The conclusion is
+
+$$
+\mathsf{mk} \thinspace U \thinspace ( 0 : \forall i , R \thinspace i ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ultraproduct_mk_zero
+    {R : ℕ → Type}
+    [∀ i, CommRing (R i)] :
+    mk U (0 : ∀ i, R i) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PointwiseAction"]
+    m1["GroupAction"]
+    m2["Faithfulness"]
+    m3["FixedField"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[GaloisGerms.PointwiseAction](PointwiseAction.lean) · [GaloisGerms.GroupAction](GroupAction.lean) · [GaloisGerms.Faithfulness](Faithfulness.lean) · [GaloisGerms.FixedField](FixedField.lean)
 
 ## Files here
 
@@ -61,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FundamentalGroups | 2 | [GaloisGerms/ActionStatement](ActionStatement.lean) → [LayerGerms/Main](../../FundamentalGroups/LayerGerms/Main.lean) |
 | Assembly | 1 | [GaloisGerms/Generation](Generation.lean) → [Ultraproduct/LimitStatements](../../Assembly/Ultraproduct/LimitStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [CommonEigenvector](CommonEigenvector.lean), imp
 
 [OrdinaryLine/CommonEigenvector](CommonEigenvector.lean) → [BettiBound/Main](../../AutomorphicForms/BettiBound/Main.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CommonEigenvector.lean](CommonEigenvector.lean#L70) at line 70
+## Statement of `ind_ne`
 
-~~~lean
-theorem ThetaMeasures.lineEig_holds : ThetaMeasures.LineEig := by
-~~~
+In this directory, [OrdinaryLine.AntiInvolutionCommutation](AntiInvolutionCommutation.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Contraction.lean](Contraction.lean#L244) at line 244
+- $\lbrace t \thinspace g : \Gamma \rbrace$
 
-~~~lean
-theorem ThetaMeasures.lineContract_holds : ThetaMeasures.LineContract := ArtinAllFieldsLemmas.JO3_d11_LineContract.main
-~~~
+The conclusion is
+
+$$
+\mathsf{ind} \thinspace J \thinspace t \thinspace g \ne 0 \leftrightarrow \exists a \in J , \exists b \in J , g = a \cdot t \cdot b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ind_ne
+    {t g : Γ} :
+    ind J t g ≠ 0 ↔ ∃ a ∈ J, ∃ b ∈ J, g = a * t * b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["AntiInvolution<br/>Commutation"]
+    m2["ShimuraVariety"]
+    m3["DominantDiagonal<br/>Operators"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[OrdinaryLine.Lemmas](Lemmas.lean) · [OrdinaryLine.AntiInvolutionCommutation](AntiInvolutionCommutation.lean) · [UnitaryShimura.ShimuraVariety](../../../../Functoriality/SmallRank/Statements/UnitaryShimura/ShimuraVariety.lean) · [OrdinaryLine.DominantDiagonalOperators](DominantDiagonalOperators.lean)
 
 ## Files here
 
@@ -64,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AutomorphicForms | 8 | [OrdinaryLine/CommonEigenvector](CommonEigenvector.lean) → [BettiBound/Main](../../AutomorphicForms/BettiBound/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

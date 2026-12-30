@@ -16,17 +16,65 @@ One exit from this directory is [Commutativity](Commutativity.lean), imported by
 
 [DecompositionGroups/Commutativity](Commutativity.lean) → [LayerMultiplicity/Main](../../AutomorphicForms/LayerMultiplicity/Main.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Commutativity.lean](Commutativity.lean#L7) at line 7
+## Statement of `mem_range_of_pow`
 
-~~~lean
-theorem ArtinGalois.CharacterRestrictionTraces.decComm_holds : ArtinGalois.CharacterRestrictionTraces.DecComm := by
-~~~
+In this directory, [DecompositionGroups.AlgebraicClosurePlace](AlgebraicClosurePlace.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Layer.lean](Layer.lean#L7) at line 7
+- $\lbrace K \thinspace L : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem ArtinGalois.CharacterRestrictionTraces.decLayer_holds : ArtinGalois.CharacterRestrictionTraces.DecLayer := by
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $[ \mathsf{Fintype} \thinspace K ]$
+
+- $[ \mathsf{Field} \thinspace L ]$
+
+- $[ \mathsf{Algebra} \thinspace K \thinspace L ]$
+
+- $( y : L )$
+
+- $( \mathsf{hy} : y^{\mathsf{Fintype} . \mathsf{card}} \thinspace K = y )$
+
+The conclusion is
+
+$$
+\exists a : K , \mathsf{algebraMap} \thinspace K \thinspace L \thinspace a = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_range_of_pow
+    {K L : Type}
+    [Field K]
+    [Fintype K]
+    [Field L]
+    [Algebra K L]
+    (y : L)
+    (hy : y ^ Fintype.card K = y) :
+    ∃ a : K, algebraMap K L a = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Commutativity"]
+    m1["AlgebraicClosurePlace"]
+    m2["MemLp"]
+    m3["InertiaLifting"]
+    m4["FrobeniusWeilElement"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[DecompositionGroups.Commutativity](Commutativity.lean) · [DecompositionGroups.AlgebraicClosurePlace](AlgebraicClosurePlace.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [CharactersWithLocalConditions.InertiaLifting](../../../../Functoriality/SmallRank/NumberFields/CharactersWithLocalConditions/InertiaLifting.lean) · [DecompositionGroups.FrobeniusWeilElement](FrobeniusWeilElement.lean)
 
 ## Files here
 
@@ -63,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 2 | [DecompositionGroups/Commutativity](Commutativity.lean) → [LayerMultiplicity/Main](../../AutomorphicForms/LayerMultiplicity/Main.lean) |
 | MarkedLimitPrimes | 2 | [DecompositionGroups/FrobeniusWeilElement](FrobeniusWeilElement.lean) → [MarkedLimitPrimes/LocalData](../MarkedLimitPrimes/LocalData.lean) |
 | Families | 1 | [DecompositionGroups/FrobeniusWeilElement](FrobeniusWeilElement.lean) → [OrdinaryDescent/SplitPlaces](../../Families/OrdinaryDescent/SplitPlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

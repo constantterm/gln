@@ -16,17 +16,50 @@ One exit from this directory is [Descent](Descent.lean), imported by [FormsAsCov
 
 [Galois/Descent](Descent.lean) → [RankModules/Main](../Main.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Descent.lean](Descent.lean#L154) at line 154
+## Statement of `le_mean`
 
-~~~lean
-theorem Kron.Twin.exists_mean {M : Kron k ι} {c ζ} (h : (M.extend j).Twin c ζ Y) (zp : 0 ≤ ζ) (fixed : ρ.fixed = j.range) (dense : Dense Δ) (cS : S.Countable) :
-~~~
+In this directory, [Galois.Mean](Mean.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Mean.lean](Mean.lean#L68) at line 68
+- $( o : \forall i , \mathsf{On} \thinspace S \thinspace ( X \thinspace i ) )$
 
-~~~lean
-theorem dist_mean (x : ∀ i, On S (X i)) (y : ∀ i, On S (Y i)) {A B : L.Sub Unit} (a : ∀ i, rk (X i) = rk A) (b : ∀ i, rk (Y i) = rk B)
-~~~
+- $\lbrace Z \rbrace$
+
+The conclusion is
+
+$$
+Z \le \mathsf{mean} \thinspace s \thinspace e \thinspace X \leftrightarrow \forall i \in s , \mathsf{img} \thinspace ( e \thinspace i ) \thinspace Z \le X \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_mean
+    (o : ∀ i, On S (X i))
+    {Z} :
+    Z ≤ mean s e X ↔ ∀ i ∈ s, img (e i) Z ≤ X i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RiemannSums"]
+    m1["Mean"]
+    m2["ApproximateIsomorphisms"]
+    m3["Basic"]
+    m4["Descent"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Galois.RiemannSums](RiemannSums.lean) · [Galois.Mean](Mean.lean) · [SheavesAsTuples.ApproximateIsomorphisms](../../SheavesAsTuples/ApproximateIsomorphisms.lean) · [DefinableSubspaces.Basic](../DefinableSubspaces/Basic.lean) · [Galois.Descent](Descent.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | MainTheorem | 2 | [Galois/Descent](Descent.lean) → [BoundedSubmodules/ConjugateMean](../../MainTheorem/PiecesTheorem/AlgebraicClosure/BoundedSubmodules/ConjugateMean.lean) |
 | Main.lean | 1 | [Galois/Descent](Descent.lean) → [RankModules/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [RealGroups/Langl
 
 [StandardModuleMaps/Main](Main.lean) → [LanglandsQuotients/InfinitePlaces](../LanglandsQuotients/InfinitePlaces.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `mk_eq`
 
-~~~lean
-theorem realStandardMapExists_holds : RealQuotientExponentReduction := by
-~~~
+In this directory, [StandardModuleMaps.Quotient](Quotient.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Quotient.lean](Quotient.lean#L29) at line 29
+- $\lbrace x \thinspace y : P \rbrace$
 
-~~~lean
-theorem mk_eq {x y : P} (h : (N.comap P.subtype).mkQ x = (N.comap P.subtype).mkQ y) : x.1 - y.1 ∈ N :=
-~~~
+- $( h : ( N . \mathsf{comap} \thinspace P . \mathsf{subtype} ) . \mathsf{mkQ} \thinspace x = ( N . \mathsf{comap} \thinspace P . \mathsf{subtype} ) . \mathsf{mkQ} \thinspace y )$
+
+The conclusion is
+
+$$
+x . 1 - y . 1 \in N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mk_eq
+    {x y : P}
+    (h : (N.comap P.subtype).mkQ x = (N.comap P.subtype).mkQ y) :
+    x.1 - y.1 ∈ N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Invariants"]
+    m1["Quotient"]
+    m2["Main"]
+    m3["InfinitePlaces"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[StandardModuleMaps.Invariants](Invariants.lean) · [StandardModuleMaps.Quotient](Quotient.lean) · [StandardModuleMaps.Main](Main.lean) · [LanglandsQuotients.InfinitePlaces](../LanglandsQuotients/InfinitePlaces.lean)
 
 ## Files here
 
@@ -57,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LanglandsQuotients | 2 | [StandardModuleMaps/Main](Main.lean) → [LanglandsQuotients/DualCoefficients](../LanglandsQuotients/DualCoefficients.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

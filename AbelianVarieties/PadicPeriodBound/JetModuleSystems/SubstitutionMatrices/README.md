@@ -16,17 +16,49 @@ One exit from this directory is [TaylorCoefficients](TaylorCoefficients.lean), i
 
 [SubstitutionMatrices/TaylorCoefficients](TaylorCoefficients.lean) → [HullPoints/Statement](../../TranscendenceDegreeOne/MeasureTheory/HullPoints/Statement.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TaylorCoefficients.lean](TaylorCoefficients.lean#L51) at line 51
+## Statement of `Pm.weightedExponent_inj`
 
-~~~lean
-theorem admissible_taylorCoefficients [Nonempty V] (dR : ∀ ω p u, (R ω p).degreeOf u ≤ K) (bR : ∀ ω p α, |(R ω p).coeff α| ≤ Q ^ K) (hK : 1 + card V + 2 + 5 ≤ K) (y : Bk σ V K)
-~~~
+In this directory, [SubstitutionMatrices.WeightPreserving](WeightPreserving.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GridValues.lean](GridValues.lean#L56) at line 56
+- $\lbrace d \thinspace e : \mathsf{Pm} \thinspace \sigma \thinspace q \thinspace w \thinspace \nu \rbrace$
 
-~~~lean
-theorem twI_ev (h : ∀ᶠ j in (b.U : Filter ℕ), i j ≠ 0) {s : ℕ → V → ℕ} {ν : ℕ → Type} [∀ j, Fintype (ν j)] (e : ∀ j, ι.ι j ≃ ν j × ExponentBox₅ (s j)) {w : ∀ j, ι.ι j → V → ℤ} {w' : ∀ j, κ.ι j → V → ℤ}
-~~~
+The conclusion is
+
+$$
+d . \mathsf{mo} = e . \mathsf{mo} \leftrightarrow d = e
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Pm.weightedExponent_inj
+    {d e : Pm σ q w ν} :
+    d.mo = e.mo ↔ d = e
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part04"]
+    m1["WeightPreserving"]
+    m2["Main"]
+    m3["JetsToModules"]
+    m4["MonomialMatrices"]
+    m5["Units"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Parts.Part04](../Parts/Part04.lean) · [SubstitutionMatrices.WeightPreserving](WeightPreserving.lean) · [WittGrids.Main](../WittGrids/Main.lean) · [SubstitutionMatrices.JetsToModules](JetsToModules.lean) · [SubstitutionMatrices.MonomialMatrices](MonomialMatrices.lean) · [SubstitutionMatrices.Units](Units.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TranscendenceDegreeOne | 17 | [SubstitutionMatrices/TaylorCoefficients](TaylorCoefficients.lean) → [HullPoints/Statement](../../TranscendenceDegreeOne/MeasureTheory/HullPoints/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

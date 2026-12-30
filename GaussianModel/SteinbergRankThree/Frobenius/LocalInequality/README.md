@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [SteinbergRankThr
 
 [LocalInequality/Main](Main.lean) → [Frobenius/LimitOverPrimes](../LimitOverPrimes.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L82) at line 82
+## Statement of `Diff.of_mul`
 
-~~~lean
-theorem sum_le (ℓ : C →L[ℝ] ℝ) (upper : ∀ X, Stable ϖ.K X → 𝒦.τ X ≤ ℓ (𝒦.cls X)) {T : Fin 4 → Multiset ϖ.group}
-~~~
+In this directory, [LocalInequality.Sequences](Sequences.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Sequences.lean](Sequences.lean#L184) at line 184
+- $( X \thinspace Y : M )$
 
-~~~lean
-theorem exists_hasClass (fixed : ∀ k ∈ ϖ.K, 𝒦.act k ξ = ξ) (h : ξ ∈ closure {ξ | ∃ X, ∃ t ≥ (0 : ℝ), ∃ c : ℝ, t • 𝒦.cls X - c • H = ξ}) :
-~~~
+The conclusion is
+
+$$
+\mathsf{of} \thinspace ( X \cdot Y ) = \mathsf{of} \thinspace X + \mathsf{of} \thinspace Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Diff.of_mul
+    (X Y : M) :
+    of (X * Y) = of X + of Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InequalityTransport"]
+    m1["Sequences"]
+    m2["UnramifiedLimit"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LocalInequality.InequalityTransport](InequalityTransport.lean) · [LocalInequality.Sequences](Sequences.lean) · [LocalInequality.UnramifiedLimit](UnramifiedLimit.lean) · [LocalInequality.Main](Main.lean)
 
 ## Files here
 
@@ -58,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LimitOverPrimes.lean | 1 | [LocalInequality/Main](Main.lean) → [Frobenius/LimitOverPrimes](../LimitOverPrimes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

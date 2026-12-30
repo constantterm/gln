@@ -16,17 +16,51 @@ One exit from this directory is [Part02](Part02.lean), imported by [InfiniteGeom
 
 [Steps/Part02](Part02.lean) → [PairingFamilies/TranslationInvariantMass](../TranslationInvariantMass.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part02.lean](Part02.lean#L82) at line 82
+## Statement of `vertex_map_mulAut`
 
-~~~lean
-theorem fix_of (pa : IntersectionNumbers) (kf : OrthogonalFamiliesFinite) (v1 : V1) (v4 : V4) (x0 : X0) (e1 : E1) (e4 : E4) (e5 : E5) (ni : VirtuallySolubleAction.NoIdempotentAtTrivialCharacter) (oc : T…
-~~~
+In this directory, [Steps.Part02](Part02.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L39) at line 39
+- $( v : \mathbf{N1} \thinspace G \thinspace F )$
 
-~~~lean
-theorem df_of (pa : IntersectionNumbers) (v3 : V3) : ExistsDualClass := fun p _ Y _ a1 a2 a3 a4 => (exists_isIntersectionPairingFamily pa Y).imp fun _ k => ⟨k, fun _ _ h y v o m =>
-~~~
+Here $\mathbf{N1}$ denotes `IsVertexSubgroup`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace G \thinspace ( F . \mathsf{map} \thinspace k . \mathsf{toMonoidHom} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem vertex_map_mulAut
+    (v : IsVertexSubgroup G F) :
+    IsVertexSubgroup G (F.map k.toMonoidHom)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PairingCommuting"]
+    m1["Part02"]
+    m2["Walls"]
+    m3["InverseCharacter"]
+    m4["Part01"]
+    m5["TranslationInvariantMass"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[UniversalNorms.PairingCommuting](../../UniversalNorms/PairingCommuting.lean) · [Steps.Part02](Part02.lean) · [JumpDivisors.Walls](../../../VirtuallySolubleAction/JumpDivisors/Walls.lean) · [Pairs.InverseCharacter](../../../VirtuallySolubleAction/BoundedFunctions/Pairs/InverseCharacter.lean) · [Steps.Part01](Part01.lean) · [PairingFamilies.TranslationInvariantMass](../TranslationInvariantMass.lean)
 
 ## Files here
 
@@ -61,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LevelQuotients | 1 | [Steps/Part02](Part02.lean) → [LevelQuotients/NodeOrthogonalClass](../../LevelQuotients/NodeOrthogonalClass.lean) |
 | PointDuality.lean | 1 | [Steps/Part02](Part02.lean) → [PairingFamilies/PointDuality](../PointDuality.lean) |
 | TorsionPoint.lean | 1 | [Steps/Part02](Part02.lean) → [PairingFamilies/TorsionPoint](../TorsionPoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

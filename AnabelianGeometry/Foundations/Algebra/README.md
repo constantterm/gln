@@ -16,17 +16,45 @@ One exit from this directory is [QuadraticFunctions/Vanishing](QuadraticFunction
 
 [QuadraticFunctions/Vanishing](QuadraticFunctions/Vanishing.lean) → [Implications/Part01](../Assembly/Implications/Part01.lean) → … 9 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [QuadraticFunctions/Vanishing.lean](QuadraticFunctions/Vanishing.lean#L9) at line 9
+## Statement of `exists_phi`
 
-~~~lean
-theorem quadraticProductRelation_holds : QuadraticProductRelation := by
-~~~
+In this subtree, [WittLift.FiltrationComplement](WittLift/FiltrationComplement.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SmoothFactoriality/Main.lean](SmoothFactoriality/Main.lean#L17) at line 17
+- $( z : \mathsf{A0} \thinspace R \thinspace Y )$
 
-~~~lean
-theorem smooth_factoriality_holds : HeightOnePrimesLocallyPrincipal := by
-~~~
+The conclusion is
+
+$$
+\exists ( n : \mathbb{N} ) \thinspace ( V : R [ X ] ) , z = \mathsf{Phi} \thinspace Y \thinspace n \thinspace V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_phi
+    (z : A0 R Y) :
+    ∃ (n : ℕ) (V : R[X]), z = Phi Y n V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiltrationStability"]
+    m1["FiltrationComplement"]
+    m2["FiltrationProperties"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[PsiOperatorTrace.FiltrationStability](../TraceFormula/PsiOperatorTrace/FiltrationStability.lean) · [WittLift.FiltrationComplement](WittLift/FiltrationComplement.lean) · [WittLift.FiltrationProperties](WittLift/FiltrationProperties.lean) · [WittLiftAxioms.Main](../FormalGeometry/WittLiftAxioms/Main.lean)
 
 ## Subdirectories
 
@@ -104,5 +132,3 @@ theorem smooth_factoriality_holds : HeightOnePrimesLocallyPrincipal := by
 | FormalGeometry | 26 | [TruncatedWittLifts/Reduction](TruncatedWittLifts/Reduction.lean) → [WittLiftFunctoriality/Inclusion](../FormalGeometry/WittLiftFunctoriality/Inclusion.lean) |
 | RigidGeometry | 18 | [DerivativeUnit/Main](DerivativeUnit/Main.lean) → [DworkTrace/Main](../RigidGeometry/DworkTrace/Main.lean) |
 | Statements | 14 | [RamifiedWittVectors/Digits](RamifiedWittVectors/Digits.lean) → [Tripod/Main](../Statements/Tripod/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

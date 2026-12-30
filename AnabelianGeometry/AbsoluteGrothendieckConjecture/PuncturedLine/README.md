@@ -16,17 +16,52 @@ One exit from this directory is [FreenessMarkingDescent](FreenessMarkingDescent.
 
 [PuncturedLine/FreenessMarkingDescent](FreenessMarkingDescent.lean) → [CurveGroupPresentation/Theorems](../CurveGroupPresentation/Theorems.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [FreenessMarkingDescent.lean](FreenessMarkingDescent.lean#L35) at line 35
+## Statement of `in_cst`
 
-~~~lean
-theorem puncturedLineGlobalHypotheses_holds : PuncturedLineGlobalHypotheses := LineFundamentalGroup.as_instD line_restriction_holds
-~~~
+In this subtree, [Inertia.Places](Inertia/Places.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Curves/Main.lean](Curves/Main.lean#L12) at line 12
+- $\lbrace z : \Omega \rbrace$
 
-~~~lean
-theorem localTheoremConverse_of_prime (p : ℕ) [Fact p.Prime] : LocalTheoremConverse p := by
-~~~
+- $( \mathsf{hz} : \mathsf{IsAlgebraic} \thinspace \mathbb{C} \thinspace z )$
+
+The conclusion is
+
+$$
+\exists c : \mathbb{C} , \mathsf{algebraMap} \thinspace \mathbb{C} \thinspace \Omega \thinspace c = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem in_cst
+    {z : Ω}
+    (hz : IsAlgebraic ℂ z) :
+    ∃ c : ℂ, algebraMap ℂ Ω c = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Places"]
+    m2["AutomorphismLifting"]
+    m3["Main"]
+    m4["ComplexQuotients"]
+    m5["InertiaClosed"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PuncturedLine.Statement](Statement.lean) · [Inertia.Places](Inertia/Places.lean) · [Descent.AutomorphismLifting](../FundamentalGroupGenerators/Descent/AutomorphismLifting.lean) · [LineInertia.Main](../MarkedLineExtensions/LineInertia/Main.lean) · [Inertia.ComplexQuotients](Inertia/ComplexQuotients.lean) · [Inertia.InertiaClosed](Inertia/InertiaClosed.lean)
 
 ## Subdirectories
 
@@ -95,5 +130,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NodalDataConverse | 6 | [HodgeTateDescent/CyclotomicCharacter](HodgeTateDescent/CyclotomicCharacter.lean) → [GluedExtensionWeights/VertexGroupWeights](../NodalDataConverse/GluedExtensionWeights/VertexGroupWeights.lean) |
 | HodgeTateWeights | 5 | [PuncturedLine/GenusZeroConverse](GenusZeroConverse.lean) → [HodgeTateWeights/LineHodgeTate](../HodgeTateWeights/LineHodgeTate.lean) |
 | LevelComparison | 5 | [LineGroup/ProfiniteGroups](LineGroup/ProfiniteGroups.lean) → [MaximalProPQuotient/PlaceStabiliserProcyclic](../LevelComparison/MaximalProPQuotient/PlaceStabiliserProcyclic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

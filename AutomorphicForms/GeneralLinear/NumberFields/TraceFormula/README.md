@@ -16,17 +16,47 @@ One exit from this directory is [TwistedTraceFormula/Main](TwistedTraceFormula/M
 
 [TwistedTraceFormula/Main](TwistedTraceFormula/Main.lean) → [GaussianField/Unconditional](../Assembly/GaussianField/Unconditional.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TwistedTraceFormula/Main.lean](TwistedTraceFormula/Main.lean#L30) at line 30
+## Statement of `IsCyclicCompletion.tr`
 
-~~~lean
-theorem twisted : NoTransfers.St_twisted := twisted_of all
-~~~
+In this subtree, [TwistedNorms.CyclicActionOnCompletion](TwistedNorms/CyclicActionOnCompletion.lean#L84) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwistedTraceFormula/Steps.lean](TwistedTraceFormula/Steps.lean#L30) at line 30
+- $( x )$
 
-~~~lean
-structure Fn (c : G k m → ℂ) : Prop where
-~~~
+The conclusion is
+
+$$
+\exists c , l \thinspace c = \mathsf{Tr} \thinspace s \thinspace ( \mathsf{finrank} \thinspace k \thinspace K ) \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsCyclicCompletion.tr
+    (x) :
+    ∃ c, l c = Tr s (finrank k K) x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdeleComponents"]
+    m1["CyclicActionOnCompletion"]
+    m2["AdeleEmbedding"]
+    m3["AdelicMatching"]
+    m4["GaloisActionOnAdeles"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[TwistedNorms.AdeleComponents](TwistedNorms/AdeleComponents.lean) · [TwistedNorms.CyclicActionOnCompletion](TwistedNorms/CyclicActionOnCompletion.lean) · [TwistedNorms.AdeleEmbedding](TwistedNorms/AdeleEmbedding.lean) · [TwistedMatching.AdelicMatching](TwistedMatching/AdelicMatching.lean) · [TwistedNorms.GaloisActionOnAdeles](TwistedNorms/GaloisActionOnAdeles.lean)
 
 ## Subdirectories
 
@@ -57,5 +87,3 @@ structure Fn (c : G k m → ℂ) : Prop where
 | --- | ---: | --- |
 | AutomorphicForms | 11 | [TwistedTraceFormula/Main](TwistedTraceFormula/Main.lean) → [RankTwo/Main](../AutomorphicForms/RankTwo/Main.lean) |
 | Assembly | 1 | [TwistedTraceFormula/Main](TwistedTraceFormula/Main.lean) → [GaussianField/Unconditional](../Assembly/GaussianField/Unconditional.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

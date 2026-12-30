@@ -16,17 +16,53 @@ One exit from this directory is [Stokes](Stokes.lean), imported by [LinearMethod
 
 [ThetaCocycle/Stokes](Stokes.lean) → [ZetaOperator/ThetaCocycle](../ThetaCocycle.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Stokes.lean](Stokes.lean#L175) at line 175
+## Statement of `Sym.shift`
 
-~~~lean
-theorem tsum_pi (f : J → V → ℂ) : ∑' l : J → V, ∏ i, f i (l i) = ∏ i, ∑' l, f i l := by
-~~~
+In this directory, [ThetaCocycle.SummationByParts](SummationByParts.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Decay.lean](Decay.lean#L101) at line 101
+- $( h : \mathsf{Sym} \thinspace A \thinspace s \thinspace f )$
 
-~~~lean
-theorem theta {U : I → Submodule k (J → k)} {H : I → Matrix J J ℂ} (hH : ∀ i, IsForm σ (U i) (H i)) (h : iInf U = ⊥)
-~~~
+- $\lbrace v \rbrace$
+
+- $( \mathsf{hv} : \mathsf{Short} \thinspace A \thinspace s \thinspace v )$
+
+The conclusion is
+
+$$
+\exists g , \mathsf{Sym} \thinspace A \thinspace s \thinspace g \land \forall t \thinspace l , f \thinspace t \thinspace ( l + v ) = f \thinspace t \thinspace l + s \thinspace t \cdot g \thinspace t \thinspace l
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Sym.shift
+    (h : Sym A s f)
+    {v}
+    (hv : Short A s v) :
+    ∃ g, Sym A s g ∧ ∀ t l, f t (l + v) = f t l + s t * g t l
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SummationByParts"]
+    m1["Decay"]
+    m2["LatticeThetaDecay"]
+    m3["SingleIntegralEntire"]
+    m4["ThetaCocycle"]
+    m0 --> m1
+    m0 --> m2
+    m2 --> m3
+    m1 --> m4
+```
+
+[ThetaCocycle.SummationByParts](SummationByParts.lean) · [ThetaCocycle.Decay](Decay.lean) · [ThetaIntegral.LatticeThetaDecay](../../../../AllFieldsProofs/LFunctions/ThetaIntegral/LatticeThetaDecay.lean) · [ThetaIntegral.SingleIntegralEntire](../../../../AllFieldsProofs/LFunctions/ThetaIntegral/SingleIntegralEntire.lean) · [ZetaOperator.ThetaCocycle](../ThetaCocycle.lean)
 
 ## Files here
 
@@ -58,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFields | 1 | [ThetaCocycle/Stokes](Stokes.lean) → [StraightCycle/WeylChambers](../../../../AllFields/EveryField/Operators/StraightCycle/WeylChambers.lean) |
 | AllFieldsProofs | 1 | [ThetaCocycle/SummationByParts](SummationByParts.lean) → [ThetaIntegral/LatticeThetaDecay](../../../../AllFieldsProofs/LFunctions/ThetaIntegral/LatticeThetaDecay.lean) |
 | GaloisFields | 1 | [ThetaCocycle/Stokes](Stokes.lean) → [GaussianCocycle/Integrability](../../../../GaloisFields/Analysis/GaussianCocycle/Integrability.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

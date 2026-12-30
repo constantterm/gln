@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [ThickPoints/Rati
 
 [Minimisers/Main](Main.lean) → [RationalFormula/RationalJets](../RationalFormula/RationalJets.lean) → … 17 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `layer_le_shade`
 
-~~~lean
-theorem exists_matches {F : SubField Ω} (sub : F ≤ v.field) (floor : ∀ {A}, F A → ∀ τ, F (v.floor τ A)) {ρ L K q η δ : ℝ} (p : 0 < c) (e : 0 < ε)
-~~~
+In this directory, [Minimisers.ProductRelations](ProductRelations.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RationalQuotients.lean](RationalQuotients.lean#L65) at line 65
+- $( \tau )$
 
-~~~lean
-theorem exists_count (k : 1 ≤ K) (p : 0 < η) (one : η ≤ 1) (le : (5 + 10 * K) * η ≤ ε) (z : 0 < δ) (sq : δ ≤ η ^ 2 / 4) : ∃ θ > 0,
-~~~
+The conclusion is
+
+$$
+\mathsf{lay} \thinspace \top \thinspace R \thinspace J \thinspace ( \tau \cdot \kappa ) \le v . \mathsf{shade} \thinspace \psi \thinspace \tau \thinspace M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem layer_le_shade
+    (τ) :
+    lay ⊤ R J (τ * κ) ≤ v.shade ψ τ M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ThickPoints.<br/>GlobalMinimisers"]
+    m1["ProductRelations"]
+    m2["Minimisers.<br/>GlobalMinimisers"]
+    m3["GlobalLocalBound"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ThickPoints.GlobalMinimisers](../GlobalMinimisers.lean) · [Minimisers.ProductRelations](ProductRelations.lean) · [Minimisers.GlobalMinimisers](../../../../SteinbergRankThree/Frames/ThickPoints/Minimisers/GlobalMinimisers.lean) · [Minimisers.GlobalLocalBound](GlobalLocalBound.lean)
 
 ## Files here
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RationalFormula | 1 | [Minimisers/Main](Main.lean) → [RationalFormula/RationalJets](../RationalFormula/RationalJets.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

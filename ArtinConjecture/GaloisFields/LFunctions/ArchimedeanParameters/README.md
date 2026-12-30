@@ -16,17 +16,47 @@ One exit from this directory is [AbsoluteWeights](AbsoluteWeights.lean), importe
 
 [ArchimedeanParameters/AbsoluteWeights](AbsoluteWeights.lean) → [VerticalStripBounds/FinitePlaces](../VerticalStripBounds/FinitePlaces.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AbsoluteWeights.lean](AbsoluteWeights.lean#L52) at line 52
+## Statement of `G_add`
 
-~~~lean
-theorem ArtinGalois.FamilyConductorBounds.infGamS_holds : ArtinGalois.FamilyConductorBounds.InfGamS := by
-~~~
+In this directory, [ArchimedeanParameters.BrauerRelation](BrauerRelation.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BaseChange.lean](BaseChange.lean#L5) at line 5
+- $( P \thinspace Q : \mathsf{Multiset} \thinspace ( \mathbb{Z} \times \mathbb{C} ) )$
 
-~~~lean
-theorem ArtinGalois.FamilyConductorBounds.archimedeanBoundOfGammaFactor_holds : ArtinGalois.FamilyConductorBounds.ArchimedeanBoundOfGammaFactor := by
-~~~
+The conclusion is
+
+$$
+G \thinspace ( P + Q ) = G \thinspace P + G \thinspace Q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem G_add
+    (P Q : Multiset (ℤ × ℂ)) :
+    G (P + Q) = G P + G Q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteOrderCharacters"]
+    m1["BrauerRelation"]
+    m2["InfinitePlaces"]
+    m3["TwistedMultiplicities"]
+    m4["MultisetOccurrence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ArchimedeanParameters.FiniteOrderCharacters](FiniteOrderCharacters.lean) · [ArchimedeanParameters.BrauerRelation](BrauerRelation.lean) · [OperationsPreservation.InfinitePlaces](../../GaloisRepresentations/OperationsPreservation/InfinitePlaces.lean) · [BrauerInduction.TwistedMultiplicities](../BrauerInduction/TwistedMultiplicities.lean) · [ArchimedeanParameters.MultisetOccurrence](MultisetOccurrence.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | VerticalStripBounds | 2 | [ArchimedeanParameters/AbsoluteWeights](AbsoluteWeights.lean) → [VerticalStripBounds/FinitePlaces](../VerticalStripBounds/FinitePlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

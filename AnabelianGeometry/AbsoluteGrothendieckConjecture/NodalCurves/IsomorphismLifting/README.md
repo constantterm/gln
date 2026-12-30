@@ -16,17 +16,54 @@ One exit from this directory is [AlgebraicClosureIsomorphisms](AlgebraicClosureI
 
 [IsomorphismLifting/AlgebraicClosureIsomorphisms](AlgebraicClosureIsomorphisms.lean) → [CurveIsomorphisms/CanonicalGenerators](../../NodalDataProfiniteIntegers/CurveIsomorphisms/CanonicalGenerators.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AlgebraicClosureIsomorphisms.lean](AlgebraicClosureIsomorphisms.lean#L75) at line 75
+## Statement of `mem_fixedField_iff_of_induced`
 
-~~~lean
-theorem exists_tower_ringEquiv_of_induced (h : ProPCurveIsomorphisms.Ind π π' ψ Ψ φ) :
-~~~
+In this directory, [IsomorphismLifting.AlgebraicClosureIsomorphisms](AlgebraicClosureIsomorphisms.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InducedExtensionIsomorphism.lean](InducedExtensionIsomorphism.lean#L84) at line 84
+- $( h : \mathbf{N1} . \mathsf{Ind} \thinspace \pi \thinspace \pi^{\prime} \thinspace \psi \thinspace \Psi \thinspace \varphi )$
 
-~~~lean
-theorem projection_eq_of_tower_conj (hC : C.IsCurveGaloisGroup ε ι pr y h g) (hC' : C'.IsCurveGaloisGroup ε ι' pr' y' h' g') (hT : C.OverT C' ψ T)
-~~~
+- $( z : \mathbf{N2} \thinspace M )$
+
+Here $\mathbf{N1}$ denotes `ProPCurveIsomorphisms`, $\mathbf{N2}$ denotes `AlgebraicClosure`.
+
+The conclusion is
+
+$$
+z \in \mathsf{Fx} \thinspace \pi \leftrightarrow \Psi \thinspace z \in \mathsf{Fx} \thinspace \pi^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_fixedField_iff_of_induced
+    (h : ProPCurveIsomorphisms.Ind π π' ψ Ψ φ)
+    (z : AlgebraicClosure M) :
+    z ∈ Fx π ↔ Ψ z ∈ Fx π'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DecompositionImage"]
+    m1["AlgebraicClosure<br/>Isomorphisms"]
+    m2["KummerTransport"]
+    m3["CanonicalGeneratorImage"]
+    m4["InducedExtension<br/>Isomorphism"]
+    m5["CanonicalGenerators"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PlaceStabilisers.DecompositionImage](../../ProPIsomorphisms/PlaceStabilisers/DecompositionImage.lean) · [IsomorphismLifting.AlgebraicClosureIsomorphisms](AlgebraicClosureIsomorphisms.lean) · [InducedIsomorphisms.KummerTransport](../InducedIsomorphisms/KummerTransport.lean) · [KummerCocycle.CanonicalGeneratorImage](../KummerCocycle/CanonicalGeneratorImage.lean) · [IsomorphismLifting.InducedExtensionIsomorphism](InducedExtensionIsomorphism.lean) · [CurveIsomorphisms.CanonicalGenerators](../../NodalDataProfiniteIntegers/CurveIsomorphisms/CanonicalGenerators.lean)
 
 ## Files here
 
@@ -59,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GluingAndThickness.lean | 1 | [IsomorphismLifting/Main](Main.lean) → [NodalCurves/GluingAndThickness](../GluingAndThickness.lean) |
 | NodalDataConverse | 1 | [IsomorphismLifting/AlgebraicClosureIsomorphisms](AlgebraicClosureIsomorphisms.lean) → [LocalGroups/TowerGaloisGroup](../../NodalDataConverse/LocalGroups/TowerGaloisGroup.lean) |
 | NodalDataProfiniteIntegers | 1 | [IsomorphismLifting/AlgebraicClosureIsomorphisms](AlgebraicClosureIsomorphisms.lean) → [CurveIsomorphisms/CanonicalGenerators](../../NodalDataProfiniteIntegers/CurveIsomorphisms/CanonicalGenerators.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,45 @@ One exit from this directory is [CommutingMatrices](CommutingMatrices.lean), imp
 
 [TangentFromCocycle/CommutingMatrices](CommutingMatrices.lean) → [LinkingOverField/DerivationCocycles](../LinkingOverField/DerivationCocycles.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CommutingMatrices.lean](CommutingMatrices.lean#L157) at line 157
+## Statement of `lift_mul`
 
-~~~lean
-theorem isCont_snd_lift {G : Type} [TopologicalSpace G] {a c : G → MatrixVectorAlgebra n R} (ha : IsCont A a) (hc : IsCont A c) :
-~~~
+In this directory, [TangentFromCocycle.CommutingMatrices](CommutingMatrices.lean#L119) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( g \thinspace h : G )$
+
+The conclusion is
+
+$$
+\mathsf{lift} \thinspace a \thinspace c \thinspace ( g \cdot h ) = \mathsf{lift} \thinspace a \thinspace c \thinspace g \cdot \mathsf{lift} \thinspace a \thinspace c \thinspace h
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lift_mul
+    (g h : G) :
+    lift a c (g * h) = lift a c g * lift a c h
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AlgebraRepresentations"]
+    m1["CommutingMatrices"]
+    m2["AlgebraPoints"]
+    m3["DerivationCocycles"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[DualCocycles.AlgebraRepresentations](../../../AllFields/GaloisPoints/DualCocycles/AlgebraRepresentations.lean) · [TangentFromCocycle.CommutingMatrices](CommutingMatrices.lean) · [DualNumberPoints.AlgebraPoints](../DualNumberPoints/AlgebraPoints.lean) · [LinkingOverField.DerivationCocycles](../LinkingOverField/DerivationCocycles.lean)
 
 ## Files here
 
@@ -46,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LinkingOverField | 1 | [TangentFromCocycle/CommutingMatrices](CommutingMatrices.lean) → [LinkingOverField/DerivationCocycles](../LinkingOverField/DerivationCocycles.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

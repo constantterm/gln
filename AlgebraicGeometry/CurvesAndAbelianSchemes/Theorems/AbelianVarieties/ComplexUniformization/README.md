@@ -16,17 +16,47 @@ One exit from this directory is [JacobianLatticeQuotient](JacobianLatticeQuotien
 
 [ComplexUniformization/JacobianLatticeQuotient](JacobianLatticeQuotient.lean) → [GroupSchemes/Uniformisation](../../../../../Results/Clauses/AbelianVarieties/GroupSchemes/Uniformisation.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [JacobianLatticeQuotient.lean](JacobianLatticeQuotient.lean#L2342) at line 2342
+## Statement of `exists_ord_eq_one`
 
-~~~lean
-theorem GoodReductionJacobian.AbelianSchemePropertyBundle.exists_submodule_pointEquiv_quotient_differentiableOn_appLE
-~~~
+In this directory, [ComplexUniformization.JacobianSequentialCompactness](JacobianSequentialCompactness.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PointNeighbourhoodBall.lean](PointNeighbourhoodBall.lean#L450) at line 450
+- $( v : \mathsf{Place} \thinspace K \thinspace F )$
 
-~~~lean
-theorem AlgebraicGeometry.exists_finset_forall_pointEquiv_eq_coe_mem_ball_of_differentiableOn_appLE_of_isSeparated
-~~~
+The conclusion is
+
+$$
+\exists t : F , v . \mathsf{ord} \thinspace t = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ord_eq_one
+    (v : Place K F) :
+    ∃ t : F, v.ord t = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DivisorClassGroup"]
+    m1["JacobianSequential<br/>Compactness"]
+    m2["IsCurveOver"]
+    m3["CanonicalDivisor"]
+    m4["JacobianLatticeQuotient"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AlgebraicCurve.DivisorClassGroup](../../../Definitions/AlgebraicCurve/DivisorClassGroup.lean) · [ComplexUniformization.JacobianSequentialCompactness](JacobianSequentialCompactness.lean) · [AlgebraicCurve.IsCurveOver](../../../Definitions/AlgebraicCurve/IsCurveOver.lean) · [ModularCurve.CanonicalDivisor](../../../Definitions/ModularCurve/CanonicalDivisor.lean) · [ComplexUniformization.JacobianLatticeQuotient](JacobianLatticeQuotient.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Motives | 2 | [ComplexUniformization/JacobianHomomorphismOfLatticeMap](JacobianHomomorphismOfLatticeMap.lean) → [VersalFamily/Chow](../../../../../Motives/AbelianVarieties/ClassicalResults/Families/VersalFamily/Chow.lean) |
 | Results | 2 | [ComplexUniformization/JacobianLatticeQuotient](JacobianLatticeQuotient.lean) → [GroupSchemes/Uniformisation](../../../../../Results/Clauses/AbelianVarieties/GroupSchemes/Uniformisation.lean) |
 | Curves | 1 | [ComplexUniformization/PointNeighbourhoodBall](PointNeighbourhoodBall.lean) → [CurveModel/HolomorphicLift](../../Curves/CurveModel/HolomorphicLift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

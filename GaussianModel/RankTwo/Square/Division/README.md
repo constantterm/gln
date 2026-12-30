@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Arithmetic/Stepa
 
 [Division/Main](Main.lean) → [Stepanov/Main](../../Arithmetic/Stepanov/Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L21) at line 21
+## Statement of `count_of_nonpos`
 
-~~~lean
-theorem divide (F G : Q.Factor) (p : Profile ψ) (l : w ≤ F.width) (k : w - mass ψ ≤ G.width)
-~~~
+In this directory, [Division.Basic](Basic.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L109) at line 109
+- $( l : w \le 0 )$
 
-~~~lean
-theorem layer_marked_le (l : w ≤ F.width) (m : w - mass χ ≤ u) (k : u ≤ v) (n : v ≤ F.width) :
-~~~
+The conclusion is
+
+$$
+F . \mathsf{count} \thinspace s \thinspace \varphi \thinspace A \thinspace w = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem count_of_nonpos
+    (l : w ≤ 0) :
+    F.count s φ A w = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Profile"]
+    m1["Basic"]
+    m2["Main"]
+    m3["MarkedJets"]
+    m4["ThinDiagonal"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Kernels.Profile](../Kernels/Profile.lean) · [Division.Basic](Basic.lean) · [Division.Main](Main.lean) · [Interpolation.MarkedJets](../Interpolation/MarkedJets.lean) · [TaylorLayers.ThinDiagonal](../../Heights/TaylorLayers/ThinDiagonal.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Interpolation | 1 | [Division/Basic](Basic.lean) → [Interpolation/MarkedJets](../Interpolation/MarkedJets.lean) |
 | Main.lean | 1 | [Division/Main](Main.lean) → [Square/Main](../Main.lean) |
 | SecondReduction | 1 | [Division/Main](Main.lean) → [Sheaves/Main](../../SecondReduction/Series/Sheaves/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

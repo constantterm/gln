@@ -16,17 +16,47 @@ One exit from this directory is [WeightOneLines](WeightOneLines.lean), imported 
 
 [LineEigenbases/WeightOneLines](WeightOneLines.lean) → [ClosedGroupsModuloCusps/ClassTheorems](../ClassTheorems.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WeightOneLines.lean](WeightOneLines.lean#L12) at line 12
+## Statement of `correctedConnection_zero`
 
-~~~lean
-theorem weight_one_line_eigenbasis_holds (p : ℕ) [Fact p.Prime] : L1_Cut p := by
-~~~
+In this directory, [LineEigenbases.ColumnsModuloRelations](ColumnsModuloRelations.lean#L59) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CyclePolynomialOperators.lean](CyclePolynomialOperators.lean#L174) at line 174
+- $( \mathsf{ha} : \forall a \thinspace b , E \thinspace ( a + b ) = E \thinspace a + E \thinspace b )$
 
-~~~lean
-theorem cycle_stability_holds (p : ℕ) [Fact p.Prime] : Stab_Cut p := cycle_stability_of_generation p (torsion_point_generation_holds p)
-~~~
+Here $\mathbf{N1}$ denotes `correctedConnection`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace E \thinspace T \thinspace \mathsf{la} \thinspace d \thinspace y \thinspace 0 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem correctedConnection_zero
+    (ha : ∀ a b, E (a + b) = E a + E b) :
+    correctedConnection E T la d y 0 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegralRootPolynomial"]
+    m1["ColumnsModuloRelations"]
+    m2["TorsionPointData"]
+    m3["CyclePolynomialOperators"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[KoszulLine.IntegralRootPolynomial](../../SenOperatorWeights/KoszulLine/IntegralRootPolynomial.lean) · [LineEigenbases.ColumnsModuloRelations](ColumnsModuloRelations.lean) · [LineEigenbases.TorsionPointData](TorsionPointData.lean) · [LineEigenbases.CyclePolynomialOperators](CyclePolynomialOperators.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 3 | [LineEigenbases/CyclePolynomialOperators](CyclePolynomialOperators.lean) → [LineEigenbases/CyclePolynomialOperators](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ClosedGroupsModuloCusps/LineEigenbases/CyclePolynomialOperators.lean) |
 | ClassTheorems.lean | 1 | [LineEigenbases/WeightOneLines](WeightOneLines.lean) → [ClosedGroupsModuloCusps/ClassTheorems](../ClassTheorems.lean) |
 | NoPole | 1 | [LineEigenbases/CyclePolynomialOperators](CyclePolynomialOperators.lean) → [NoPole/WeightFiltration](../NoPole/WeightFiltration.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

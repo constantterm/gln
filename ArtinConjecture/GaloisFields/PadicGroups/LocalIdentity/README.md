@@ -16,17 +16,49 @@ One exit from this directory is [ClosedStatements](ClosedStatements.lean), impor
 
 [LocalIdentity/ClosedStatements](ClosedStatements.lean) → [WhittakerInversion/Main](../WhittakerInversion/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ClosedStatements.lean](ClosedStatements.lean#L4) at line 4
+## Statement of `exists_eq_borderedMatrix`
 
-~~~lean
-def SplitWhittakerProductAllFields : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k], SplitWhittakerProductOfUnique (F := F) (k := k)
-~~~
+In a related module on the import path, [WhittakerInversion.BorderedMatrices](../WhittakerInversion/BorderedMatrices.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L6) at line 6
+- $( M : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace ( n + 1 ) ) \thinspace ( \mathsf{Fin} \thinspace ( n + 1 ) ) \thinspace K )$
 
-~~~lean
-def LocClose : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k], LocalCorrespondence.LocalDataNonempty →
-~~~
+The conclusion is
+
+$$
+\exists A \thinspace c \thinspace r \thinspace d , M = \mathsf{B4} \thinspace A \thinspace c \thinspace r \thinspace d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eq_borderedMatrix
+    (M : Matrix (Fin (n + 1)) (Fin (n + 1)) K) :
+    ∃ A c r d, M = B4 A c r d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Hypotheses"]
+    m1["BorderedMatrices"]
+    m2["SplitObjects"]
+    m3["SplitSlices"]
+    m4["InertLocalField"]
+    m5["InertFunctionalEquation"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[LocalIdentity.Hypotheses](Hypotheses.lean) · [WhittakerInversion.BorderedMatrices](../WhittakerInversion/BorderedMatrices.lean) · [LocalIdentity.SplitObjects](SplitObjects.lean) · [LocalIdentity.SplitSlices](SplitSlices.lean) · [UnramifiedTestFunctions.InertLocalField](../UnramifiedTestFunctions/InertLocalField.lean) · [FlickerIntegrals.InertFunctionalEquation](../../LFunctions/FlickerIntegrals/InertFunctionalEquation.lean)
 
 ## Files here
 
@@ -74,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | UnramifiedTestFunctions | 7 | [LocalIdentity/ClosedStatements](ClosedStatements.lean) → [UnramifiedTestFunctions/InertPlace](../UnramifiedTestFunctions/InertPlace.lean) |
 | WhittakerInversion | 7 | [LocalIdentity/ClosedStatements](ClosedStatements.lean) → [WhittakerInversion/Main](../WhittakerInversion/Main.lean) |
 | Statements | 4 | [LocalIdentity/SplitMean](SplitMean.lean) → [TestFunctions/UniformPureSystems](../../Statements/TestFunctions/UniformPureSystems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

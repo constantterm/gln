@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [EisensteinDiviso
 
 [Effacement/Main](Main.lean) → [Ladder/Effacement](../../../AllFields/EisensteinDivisor/Ladder/Effacement.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L284) at line 284
+## Statement of `dual_isArtinianRing`
 
-~~~lean
-theorem efface (H : Hyp Th n) (σ : Site Th n A S) (hc : Mode Th n c)
-~~~
+In this directory, [Effacement.Main](Main.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Hecke.lean](Hecke.lean#L64) at line 64
+- $[ \mathsf{IsArtinianRing} \thinspace R ]$
 
-~~~lean
-theorem heckeFam_isPull (H : Hyp Th n) {h : MvPolynomial (HVar p (n + 2)) ℤ} {S : F.Lev} {S' : F'.Lev}
-~~~
+The conclusion is
+
+$$
+\mathsf{IsArtinianRing} \thinspace ( \mathsf{DualNumber} \thinspace R )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dual_isArtinianRing
+    [IsArtinianRing R] :
+    IsArtinianRing (DualNumber R)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Hecke"]
+    m1["Main"]
+    m2["Site"]
+    m3["Defs"]
+    m4["Effacement"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Effacement.Hecke](Hecke.lean) · [Effacement.Main](Main.lean) · [Ladder.Site](../../../AllFields/EisensteinDivisor/Ladder/Site.lean) · [Main.Defs](../../../AllFields/BaseChange/Main/Defs.lean) · [Ladder.Effacement](../../../AllFields/EisensteinDivisor/Ladder/Effacement.lean)
 
 ## Files here
 
@@ -52,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [Effacement/Main](Main.lean) → [Ladder/Effacement](../../../AllFields/EisensteinDivisor/Ladder/Effacement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

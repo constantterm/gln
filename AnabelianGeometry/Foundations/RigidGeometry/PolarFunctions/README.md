@@ -16,17 +16,52 @@ One exit from this directory is [DivisorOfFunction](DivisorOfFunction.lean), imp
 
 [PolarFunctions/DivisorOfFunction](DivisorOfFunction.lean) → [DiscPoints/Main](../DiscPoints/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DivisorOfFunction.lean](DivisorOfFunction.lean#L13) at line 13
+## Statement of `exists_disc_on_component`
 
-~~~lean
-theorem series_order_bound_regular_of (hN : N1) (hC : DiscParameterDivision) (hD : DiscPointsDistinct) (hQ0 : UniquePlaceOverCentre) : SeriesOrderBoundRegular := by
-~~~
+In this directory, [PolarFunctions.RegularOffCentres](RegularOffCentres.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FinitePolarPart.lean](FinitePolarPart.lean#L11) at line 11
+- $( X : \mathbf{N1} \thinspace M \thinspace \tau \thinspace C )$
 
-~~~lean
-theorem finite_polar_part_regular_of (hN : N1) (hR : PolarFunctionsRegular) : FinitePolarPartRegular := by
-~~~
+- $( i : \mathsf{Fin} \thinspace M . n )$
+
+Here $\mathbf{N1}$ denotes `ModelInDiscsAtInfinity`.
+
+The conclusion is
+
+$$
+\exists j , ( X . w \thinspace j ) . 1 = i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_disc_on_component
+    (X : ModelInDiscsAtInfinity M τ C)
+    (i : Fin M.n) :
+    ∃ j, (X.w j).1 = i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OffCentresStatement"]
+    m1["RegularOffCentres"]
+    m2["MaximumPrinciple"]
+    m3["ExpansionMembership"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PolarFunctions.OffCentresStatement](OffCentresStatement.lean) · [PolarFunctions.RegularOffCentres](RegularOffCentres.lean) · [RegularOffDiscs.MaximumPrinciple](../RegularOffDiscs/MaximumPrinciple.lean) · [DivisionOffDiscs.ExpansionMembership](../DivisionOffDiscs/ExpansionMembership.lean) · [DiscPoints.Main](../DiscPoints/Main.lean)
 
 ## Files here
 
@@ -69,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | DiscPoints | 6 | [PolarFunctions/DivisorOfFunction](DivisorOfFunction.lean) → [DiscPoints/Main](../DiscPoints/Main.lean) |
 | AbelTheorem | 1 | [PolarFunctions/PointDivisor](PointDivisor.lean) → [AbelTheorem/PolarFunction](../AbelTheorem/PolarFunction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

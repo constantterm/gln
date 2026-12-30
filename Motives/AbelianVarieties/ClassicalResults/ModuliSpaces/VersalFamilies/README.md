@@ -16,11 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Curves/InAbelian
 
 [VersalFamilies/Main](Main.lean) → [InAbelianSchemes/Main](../../Curves/InAbelianSchemes/Main.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L71) at line 71
+## Statement of `chow_holds`
 
-~~~lean
-theorem moduli'_of_left {d : ℕ} (hd : ¬ ℓ ∣ d) (hAH : AppellHumbertWeilPairing d) (h : ∀ W : Witness ℓ d, Left W) : ∃ M : Moduli' ℓ, M.HasCurves := by
-~~~
+In this directory, [VersalFamilies.Main](Main.lean#L52) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `ChowLatticeMapIsHomomorphism`.
+
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem chow_holds :
+    ChowLatticeMapIsHomomorphism
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AbelianSchemeFibres"]
+    m1["VersalFamilies.Main"]
+    m2["TorsionSpecialisation"]
+    m3["WeilFiniteField"]
+    m4["InAbelianSchemes.Main"]
+    m5["VersalFamily.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[VersalFamily.AbelianSchemeFibres](../../Families/VersalFamily/AbelianSchemeFibres.lean) · [VersalFamilies.Main](Main.lean) · [VersalFamily.TorsionSpecialisation](../../Families/VersalFamily/TorsionSpecialisation.lean) · [VersalFamily.WeilFiniteField](../../Families/VersalFamily/WeilFiniteField.lean) · [InAbelianSchemes.Main](../../Curves/InAbelianSchemes/Main.lean) · [VersalFamily.Main](../../Families/VersalFamily/Main.lean)
 
 ## Files here
 
@@ -48,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 1 | [VersalFamilies/Main](Main.lean) → [InAbelianSchemes/Main](../../Curves/InAbelianSchemes/Main.lean) |
 | Families | 1 | [VersalFamilies/Main](Main.lean) → [VersalFamily/Main](../../Families/VersalFamily/Main.lean) |
 | SiegelFamily | 1 | [VersalFamilies/Main](Main.lean) → [SiegelFamily/SmoothIrreducible](../SiegelFamily/SmoothIrreducible.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

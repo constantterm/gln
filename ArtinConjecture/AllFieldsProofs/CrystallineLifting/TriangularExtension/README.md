@@ -16,17 +16,47 @@ One exit from this directory is [DiagonalInduction](DiagonalInduction.lean), imp
 
 [TriangularExtension/DiagonalInduction](DiagonalInduction.lean) → [CrystallineLift/Filling](../../DeformationComponents/CrystallineLift/Filling.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DiagonalInduction.lean](DiagonalInduction.lean#L182) at line 182
+## Statement of `powerSeriesConst_mul`
 
-~~~lean
-theorem fill {ϖ : IntegerSubring₂ E} (hϖ : ‖(ϖ : PadicAlgCl p)‖ < 1) {e0 e1 : IntegralPowerSeries₄ E →+* IntegerSubring₂ E}
-~~~
+In this directory, [TriangularExtension.DiagonalInduction](DiagonalInduction.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Evaluation.lean](Evaluation.lean#L189) at line 189
+$$
+( a \thinspace b : \mathsf{IntegerSubring}_{2} \thinspace E )
+$$
 
-~~~lean
-theorem dvd_pow_of_norm_lt {ϖ c : IntegerSubring₂ E} (hϖ : ‖(ϖ : PadicAlgCl p)‖ < 1) (hc : c ≠ 0) :
-~~~
+The conclusion is
+
+$$
+\mathsf{cX} \thinspace ( a \cdot b ) = \mathsf{cX} \thinspace a \cdot \mathsf{cX} \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem powerSeriesConst_mul
+    (a b : IntegerSubring₂ E) :
+    cX (a * b) = cX a * cX b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Evaluation"]
+    m1["DiagonalInduction"]
+    m2["Filling"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[TriangularExtension.Evaluation](Evaluation.lean) · [TriangularExtension.DiagonalInduction](DiagonalInduction.lean) · [CrystallineLift.Filling](../../DeformationComponents/CrystallineLift/Filling.lean) · [CrystallineLift.Main](../../DeformationComponents/CrystallineLift/Main.lean)
 
 ## Files here
 
@@ -52,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 1 | [TriangularExtension/DiagonalInduction](DiagonalInduction.lean) → [CrystallineLift/Filling](../../DeformationComponents/CrystallineLift/Filling.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

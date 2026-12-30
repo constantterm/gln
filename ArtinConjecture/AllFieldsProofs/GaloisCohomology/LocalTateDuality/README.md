@@ -16,17 +16,53 @@ One exit from this directory is [Part01](Part01.lean), imported by [CrystallineL
 
 [LocalTateDuality/Part01](Part01.lean) → [TriangularCrystalline/SeparatedWeights](../../CrystallineLifting/TriangularCrystalline/SeparatedWeights.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L5) at line 5
+## Statement of `mem_B1`
 
-~~~lean
-theorem ArtinGalois.PadicHodgeTateDualityStatements.tateWeightUniqueAllPrimes_holds : ArtinGalois.PadicHodgeTateDualityStatements.TateWeightUniqueAllPrimes := by
-~~~
+In this directory, [LocalTateDuality.DoubleDualInvariants](DoubleDualInvariants.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Nondegeneracy.lean](Nondegeneracy.lean#L5) at line 5
+- $\lbrace H : \mathsf{Subgroup} \thinspace ( \Gamma \thinspace p ) \rbrace$
 
-~~~lean
-theorem ArtinGalois.TateLocalDuality.tateNondegenerateOfEuler_holds : ArtinGalois.TateLocalDuality.TateNondegenerateOfEuler := by
-~~~
+- $\lbrace \rho : \Gamma \thinspace p \to \mathsf{Module} . \mathsf{End} \thinspace ( \mathsf{Qp} \thinspace p ) \thinspace U \rbrace$
+
+- $\lbrace c : \Gamma \thinspace p \to U \rbrace$
+
+The conclusion is
+
+$$
+c \in \mathsf{B1} \thinspace H \thinspace \rho \leftrightarrow \exists u , \forall g \in H , c \thinspace g = \rho \thinspace g \thinspace u - u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_B1
+    {H : Subgroup (Γ p)}
+    {ρ : Γ p → Module.End (Qp p) U}
+    {c : Γ p → U} :
+    c ∈ B1 H ρ ↔ ∃ u, ∀ g ∈ H, c g = ρ g u - u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalTateDuality"]
+    m1["DoubleDualInvariants"]
+    m2["CocycleExtension"]
+    m3["CocycleLifting"]
+    m4["Tate"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[TateDuality.LocalTateDuality](../../../GaloisFields/GaloisCohomology/TateDuality/LocalTateDuality.lean) · [LocalTateDuality.DoubleDualInvariants](DoubleDualInvariants.lean) · [LocalTateDuality.CocycleExtension](CocycleExtension.lean) · [LocalTateDuality.CocycleLifting](CocycleLifting.lean) · [TriangularCrystalline.Tate](../../CrystallineLifting/TriangularCrystalline/Tate.lean)
 
 ## Files here
 
@@ -58,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | CrystallineLifting | 2 | [LocalTateDuality/Part01](Part01.lean) → [TriangularCrystalline/SeparatedWeights](../../CrystallineLifting/TriangularCrystalline/SeparatedWeights.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

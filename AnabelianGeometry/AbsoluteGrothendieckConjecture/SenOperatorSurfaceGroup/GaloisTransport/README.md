@@ -16,17 +16,49 @@ One exit from this directory is [Integrality](Integrality.lean), imported by [Ab
 
 [GaloisTransport/Integrality](Integrality.lean) → [SenOperatorSurfaceGroup/ConditionalTheorem](../ConditionalTheorem.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Integrality.lean](Integrality.lean#L233) at line 233
+## Statement of `mem_preimageSubgroup_iff₃`
 
-~~~lean
-theorem link_main (hTH : SurfaceSenOperatorExists p) : SurfaceCharacterTransformIntegral p := by
-~~~
+In this directory, [GaloisTransport.HomTransport](HomTransport.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Equivariance.lean](Equivariance.lean#L8) at line 8
+- $( x : F )$
 
-~~~lean
-theorem e_main (hTH : SurfaceSenOperatorExists p) (hcharTransformInt : SurfaceCharacterTransformIntegral p) : SurfaceCyclotomicEquivariance p :=
-~~~
+Here $\mathbf{N1}$ denotes `preimageSubgroup`.
+
+The conclusion is
+
+$$
+x \in \mathbf{N1} \thinspace \rho \thinspace \tau \thinspace N \leftrightarrow \rho \thinspace \tau \thinspace x \in N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_preimageSubgroup_iff₃
+    (x : F) :
+    x ∈ preimageSubgroup ρ τ N ↔ ρ τ x ∈ N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Integrality"]
+    m1["HomTransport"]
+    m2["SemilinearTrace"]
+    m3["RankThreeLemmas"]
+    m4["MomentTransport"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[GaloisTransport.Integrality](Integrality.lean) · [GaloisTransport.HomTransport](HomTransport.lean) · [GaloisTransport.SemilinearTrace](SemilinearTrace.lean) · [RankOne.RankThreeLemmas](../../HodgeTateWeightsFreeProP/RankOne/RankThreeLemmas.lean) · [GaloisTransport.MomentTransport](MomentTransport.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 3 | [GaloisTransport/Equivariance](Equivariance.lean) → [GaloisTransport/Equivariance](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/SenOperatorSurfaceGroup/GaloisTransport/Equivariance.lean) |
 | ConditionalTheorem.lean | 2 | [GaloisTransport/Equivariance](Equivariance.lean) → [SenOperatorSurfaceGroup/ConditionalTheorem](../ConditionalTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [Weights](Weights.lean), imported by [WeakMarkin
 
 [InertiaSection/Weights](Weights.lean) → [CrossedProductReduction/SetSectionData](../../WeakMarkings/CrossedProductReduction/SetSectionData.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Weights.lean](Weights.lean#L41) at line 41
+## Statement of `nodes_main_atEveryPrime`
 
-~~~lean
-theorem markedGaloisHypotheses_and_weights_zero_one_over_inertia_atEveryPrime (hp : 2 ≤ p) (π : E →* Γ) (hΓ : IsOpen (Γ : Set (padicAbsGaloisGroup p))) (hπ : Continuous π)
-~~~
+In a related module on the import path, [VertexCurves.Nodes](../../NodalCurves/VertexCurves/Nodes.lean#L12) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L13) at line 13
+Here $\mathbf{N1}$ denotes `MarkedExtensionNodesExistAtEveryPrime`.
 
-~~~lean
-theorem inertia_section_at_cusp_atEveryPrime : InertiaSectionAtCuspExistsAtEveryPrime p := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nodes_main_atEveryPrime :
+    MarkedExtensionNodesExistAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>NonsplitLocalTheorem.InertiaSection.Weights"]
+    m1["Nodes"]
+    m2["WeightsWellDefined"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>NonsplitLocalTheorem.InertiaSection.Weights"]
+    m4["Statement"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[InertiaSection.Weights](Weights.lean) · [VertexCurves.Nodes](../../NodalCurves/VertexCurves/Nodes.lean) · [Weights.WeightsWellDefined](../../HodgeTateWeightsFreeProP/Weights/WeightsWellDefined.lean) · [InertiaSection.Weights](../../../../AbsoluteGrothendieckConjecture/NonsplitLocalTheorem/InertiaSection/Weights.lean) · [PuncturedSurfaceWeights.Statement](../../PuncturedSurfaceWeights/Statement.lean) · [InertiaSection.Main](Main.lean)
 
 ## Files here
 
@@ -58,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CuspidalSection | 1 | [InertiaSection/Main](Main.lean) → [CuspidalSection/CrossedProductReduction](../CuspidalSection/CrossedProductReduction.lean) |
 | NodalCurves | 1 | [InertiaSection/Weights](Weights.lean) → [VertexCurves/Nodes](../../NodalCurves/VertexCurves/Nodes.lean) |
 | WeakMarkings | 1 | [InertiaSection/Weights](Weights.lean) → [CrossedProductReduction/SetSectionData](../../WeakMarkings/CrossedProductReduction/SetSectionData.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

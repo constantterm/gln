@@ -16,17 +16,47 @@ One exit from this directory is [PairExistence](PairExistence.lean), imported by
 
 [StrictSystems/PairExistence](PairExistence.lean) → [SelmerLift/StrictCondition](../../LinearMethod/GaloisRepresentations/SelmerLift/StrictCondition.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PairExistence.lean](PairExistence.lean#L8) at line 8
+## Statement of `flat_prod_iff`
 
-~~~lean
-noncomputable def Tri.pair [TopologicalSpace G] [IsAddTorsionFree A] (hF : F.Ok p) (anti : Antitone F.grp) {𝔫 : Ideal A} (hp : (p : A) ∈ 𝔫)
-~~~
+In this directory, [StrictSystems.DerivedTensor](DerivedTensor.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Frame.lean](Frame.lean#L89) at line 89
+- $[ \mathsf{Module} . \mathsf{Flat} \thinspace A \thinspace Q ]$
 
-~~~lean
-theorem Layer.isLam_σ : B.IsLam lam D.σK D.σK := by
-~~~
+The conclusion is
+
+$$
+\mathsf{Module} . \mathsf{Flat} \thinspace A \thinspace K \leftrightarrow \mathsf{Module} . \mathsf{Flat} \thinspace A \thinspace ( Q \times K )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem flat_prod_iff
+    [Module.Flat A Q] :
+    Module.Flat A K ↔ Module.Flat A (Q × K)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Stages"]
+    m1["DerivedTensor"]
+    m2["MemLp"]
+    m3["BarResolution"]
+    m4["ProjectiveModels"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[StrictSystems.Stages](Stages.lean) · [StrictSystems.DerivedTensor](DerivedTensor.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [StrictSystems.BarResolution](BarResolution.lean) · [StrictSystems.ProjectiveModels](ProjectiveModels.lean)
 
 ## Files here
 
@@ -73,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LinearMethod | 3 | [StrictSystems/PairExistence](PairExistence.lean) → [SelmerLift/StrictCondition](../../LinearMethod/GaloisRepresentations/SelmerLift/StrictCondition.lean) |
 | SufficientSets | 2 | [StrictSystems/Frame](Frame.lean) → [SufficientSets/DirectedSystem](../SufficientSets/DirectedSystem.lean) |
 | AllFields | 1 | [StrictSystems/HigmanLemmas](HigmanLemmas.lean) → [FarrellTheorem/Higman](../../../AllFields/SphereSpectrum/SmithTheory/FarrellTheorem/Higman.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

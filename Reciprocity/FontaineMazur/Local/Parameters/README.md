@@ -16,17 +16,49 @@ One exit from this directory is [AtEll/Decomposition](AtEll/Decomposition.lean),
 
 [AtEll/Decomposition](AtEll/Decomposition.lean) → [SenTheory/Main](../../../../Results/AllFields/SenTheory/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AtEll/Decomposition.lean](AtEll/Decomposition.lean#L114) at line 114
+## Statement of `rep_eq_one_of_trace`
 
-~~~lean
-theorem isWeil {φ : 𝔓.group} (h : HasDegree j φ) : IsWeil j (E.lift φ) := fun f pos ζ root => by
-~~~
+In this directory, [Parameters.EulerFactors](EulerFactors.lean#L138) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AtEll/Constants.lean](AtEll/Constants.lean#L190) at line 190
+- $( h : P . \mathsf{trace} \thinspace p \thinspace 0 \thinspace \varphi = P . \mathsf{trace} \thinspace p \thinspace 0 \thinspace 1 )$
 
-~~~lean
-theorem exists_splitting (pos : 0 < f) : ∃ η ∈ constants ℓ, value ℓ η = 1 ∧ ∀ j g, IsWeil j g →
-~~~
+The conclusion is
+
+$$
+\forall a \in P . \mathsf{finite} \thinspace p , a . \mathsf{rep} \thinspace \varphi = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rep_eq_one_of_trace
+    (h : P.trace p 0 φ = P.trace p 0 1) :
+    ∀ a ∈ P.finite p, a.rep φ = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["EulerFactors"]
+    m2["BlockEulerFactor"]
+    m3["FunctionalEquations"]
+    m4["Main"]
+    m5["LocalTerms"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Parameters.Basic](Basic.lean) · [Parameters.EulerFactors](EulerFactors.lean) · [Parameters.BlockEulerFactor](BlockEulerFactor.lean) · [Parameters.FunctionalEquations](FunctionalEquations.lean) · [WeightCount.Main](WeightCount/Main.lean) · [Parameters.LocalTerms](LocalTerms.lean)
 
 ## Subdirectories
 
@@ -87,5 +119,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllWeights | 13 | [AtEll/Basis](AtEll/Basis.lean) → [LocalGlobalCompatibility/UnramifiedDescent](../../../AllWeights/PadicHodgeTheory/LocalGlobalCompatibility/UnramifiedDescent.lean) |
 | HodgeTate | 5 | [Archimedean/Main](Archimedean/Main.lean) → [HodgeTate/Main](../HodgeTate/Main.lean) |
 | Results | 3 | [AtEll/Decomposition](AtEll/Decomposition.lean) → [SenTheory/Main](../../../../Results/AllFields/SenTheory/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

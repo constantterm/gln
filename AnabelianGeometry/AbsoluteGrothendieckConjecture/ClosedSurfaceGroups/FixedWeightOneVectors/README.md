@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [FixedWeightOneVectors/Main](Main.lean) → [ClosedSurfaceGroups/TowerAssembly](../TowerAssembly.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `hc_m2`
 
-~~~lean
-theorem hc_main : SurfaceWeightOneVector p := by
-~~~
+In this directory, [FixedWeightOneVectors.SemidirectProduct](SemidirectProduct.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AbelianisationCoordinates.lean](AbelianisationCoordinates.lean#L43) at line 43
+- $( u \thinspace v : \mathbf{N1} \thinspace p \thinspace Q )$
 
-~~~lean
-theorem hc_sat (hP : ProP p F) (hS : Surf p (⊤ : Subgroup F)) {V : Subgroup F} (hV : IsOpen (V : Set F))
-~~~
+Here $\mathbf{N1}$ denotes `hc_P`.
+
+The conclusion is
+
+$$
+( u \cdot v ) . 2 = u . 2 \cdot v . 2
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hc_m2
+    (u v : hc_P p Q) :
+    (u * v).2 = u.2 * v.2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TraceZeroFunctions"]
+    m1["SemidirectProduct"]
+    m2["OneRelator<br/>UniversalProperty"]
+    m3["ProPCriterion"]
+    m4["CrossedHomomorphismTrace"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FixedWeightOneVectors.TraceZeroFunctions](TraceZeroFunctions.lean) · [FixedWeightOneVectors.SemidirectProduct](SemidirectProduct.lean) · [Double.OneRelatorUniversalProperty](../../PuncturedSurfaceWeights/Double/OneRelatorUniversalProperty.lean) · [FreeProPGroups.ProPCriterion](../../HodgeTateWeightsFreeProP/FreeProPGroups/ProPCriterion.lean) · [FixedWeightOneVectors.CrossedHomomorphismTrace](CrossedHomomorphismTrace.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | TowerAssembly.lean | 1 | [FixedWeightOneVectors/Main](Main.lean) → [ClosedSurfaceGroups/TowerAssembly](../TowerAssembly.lean) |
 | WeightBases.lean | 1 | [FixedWeightOneVectors/AbelianisationCoordinates](AbelianisationCoordinates.lean) → [ClosedSurfaceGroups/WeightBases](../WeightBases.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

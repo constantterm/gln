@@ -16,17 +16,54 @@ One exit from this directory is [EdgeGroupGenerators](EdgeGroupGenerators.lean),
 
 [SubgroupGraphs/EdgeGroupGenerators](EdgeGroupGenerators.lean) → [VertexKernelTriviality/GroupsAndGraphSystems](../GroupsAndGraphSystems.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EdgeGroupGenerators.lean](EdgeGroupGenerators.lean#L118) at line 118
+## Statement of `preserves_iff_autImage_eq`
 
-~~~lean
-theorem operatorActionAndEdges_holds : OperatorActionAndEdges p := by
-~~~
+In this directory, [SubgroupGraphs.AutomorphismImages](AutomorphismImages.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ReturnPaths.lean](ReturnPaths.lean#L42) at line 42
+- $\lbrace \varphi : \mathsf{MulAut} \thinspace F \rbrace$
 
-~~~lean
-theorem returnPathsExist_holds : ReturnPathsExist p := by
-~~~
+- $\lbrace N : \mathsf{Subgroup} \thinspace F \rbrace$
+
+Here $\mathbf{N1}$ denotes `PreservesSubgroup`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace \varphi \thinspace N \leftrightarrow \mathsf{cA} \thinspace \varphi \thinspace N = N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem preserves_iff_autImage_eq
+    {φ : MulAut F}
+    {N : Subgroup F} :
+    PreservesSubgroup φ N ↔ cA φ N = N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["AutomorphismImages"]
+    m2["SubgroupGraphs"]
+    m3["OperatorAction"]
+    m4["Operators"]
+    m5["OperatorsNearOne"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[ThreeLevels.Main](../ThreeLevels/Main.lean) · [SubgroupGraphs.AutomorphismImages](AutomorphismImages.lean) · [VertexKernelTriviality.SubgroupGraphs](../SubgroupGraphs.lean) · [SubgroupGraphs.OperatorAction](OperatorAction.lean) · [OpenSubgroupRestriction.Operators](../OpenSubgroupRestriction/Operators.lean) · [DistinguishedOperator.OperatorsNearOne](../DistinguishedOperator/OperatorsNearOne.lean)
 
 ## Files here
 
@@ -61,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DistinguishedOperator | 1 | [SubgroupGraphs/AutomorphismImages](AutomorphismImages.lean) → [DistinguishedOperator/OperatorsNearOne](../DistinguishedOperator/OperatorsNearOne.lean) |
 | OpenSubgroupRestriction | 1 | [SubgroupGraphs/AutomorphismImages](AutomorphismImages.lean) → [OpenSubgroupRestriction/Operators](../OpenSubgroupRestriction/Operators.lean) |
 | PrimeOrderCount | 1 | [SubgroupGraphs/AutomorphismImages](AutomorphismImages.lean) → [PrimeOrderCount/Orbits](../PrimeOrderCount/Orbits.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

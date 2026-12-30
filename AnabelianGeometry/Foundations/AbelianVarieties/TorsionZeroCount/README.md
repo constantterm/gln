@@ -16,17 +16,52 @@ One exit from this directory is [AbelJacobi](AbelJacobi.lean), imported by [Asse
 
 [TorsionZeroCount/AbelJacobi](AbelJacobi.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AbelJacobi.lean](AbelJacobi.lean#L16) at line 16
+## Statement of `trdeg_k`
 
-~~~lean
-theorem abelJacobi_is_morphism : FixedAdjoinField.AbelJacobiIsMorphism := by
-~~~
+In this directory, [TorsionZeroCount.TranscendenceDegree](TranscendenceDegree.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaloisOrbit.lean](GaloisOrbit.lean#L14) at line 14
+- $( E_{1} : \mathbf{N1} \thinspace k \thinspace \Omega )$
 
-~~~lean
-theorem galoisOrbit_of (hZm : FixedAdjoinField.AbelJacobiIsMorphism) (hKm : CurvePairFourthProperty) (hKtj : Ktj) (hS2 : S2) (hDv : Dv) :
-~~~
+$$
+( \mathsf{hE}_{1} : B . \mathsf{IsFunField} \thinspace k \thinspace E_{1} )
+$$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`.
+
+The conclusion is
+
+$$
+\mathsf{Algebra} . \mathsf{trdeg} \thinspace k \thinspace E_{1} \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem trdeg_k
+    (E₁ : IntermediateField k Ω)
+    (hE₁ : B.IsFunField k E₁) :
+    Algebra.trdeg k E₁ ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DegreeByEmbeddings"]
+    m1["TranscendenceDegree"]
+    m2["FunctionFieldFinite"]
+    m3["FunctionFieldExtension"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[TorsionZeroCount.DegreeByEmbeddings](DegreeByEmbeddings.lean) · [TorsionZeroCount.TranscendenceDegree](TranscendenceDegree.lean) · [Specialization.FunctionFieldFinite](../../FundamentalGroups/Specialization/FunctionFieldFinite.lean) · [TorsionZeroCount.FunctionFieldExtension](FunctionFieldExtension.lean)
 
 ## Files here
 
@@ -79,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 2 | [TorsionZeroCount/AbelJacobi](AbelJacobi.lean) → [OrdinaryCharacters/Main](../../Curves/OrdinaryCharacters/Main.lean) |
 | MorphismMultiples | 2 | [TorsionZeroCount/AbelJacobi](AbelJacobi.lean) → [MorphismMultiples/Main](../MorphismMultiples/Main.lean) |
 | AdjointMaps | 1 | [TorsionZeroCount/AbelJacobiStatement](AbelJacobiStatement.lean) → [AdjointMaps/Main](../AdjointMaps/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

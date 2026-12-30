@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [SpectralNormBound/Main](Main.lean) → [ClosedGroupsModuloCusps/ClassTheorems](../ClassTheorems.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `bd_of`
 
-~~~lean
-theorem bd_of (p : ℕ) [Fact p.Prime] : Bd_Of p := by
-~~~
+In this directory, [SpectralNormBound.Main](Main.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DerivativeNorm.lean](DerivativeNorm.lean#L97) at line 97
+- $( p : \mathbb{N} )$
 
-~~~lean
-theorem euler_one_zero_eq_X_mul_pderiv (f : PS 1 CC) : WeightedEulerOperator ![1, 0] f = X 0 * pderiv (R := CC) 0 f := by
-~~~
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+Here $\mathbf{N1}$ denotes `Bd_Of`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bd_of
+    (p : ℕ)
+    [Fact p.Prime] :
+    Bd_Of p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LatticeConstants"]
+    m1["Main"]
+    m2["RingToFractions"]
+    m3["PlaneStatements"]
+    m4["ClassTheorems"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SpectralNormBound.LatticeConstants](LatticeConstants.lean) · [SpectralNormBound.Main](Main.lean) · [SpectralNormBound.RingToFractions](RingToFractions.lean) · [ClosedGroupsModuloCusps.PlaneStatements](../PlaneStatements.lean) · [ClosedGroupsModuloCusps.ClassTheorems](../ClassTheorems.lean)
 
 ## Files here
 
@@ -63,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ClassTheorems.lean | 1 | [SpectralNormBound/Main](Main.lean) → [ClosedGroupsModuloCusps/ClassTheorems](../ClassTheorems.lean) |
 | DegeneratePlaneSplitting | 1 | [SpectralNormBound/DerivativeNorm](DerivativeNorm.lean) → [DegeneratePlaneSplitting/RadiiNorms](../DegeneratePlaneSplitting/RadiiNorms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

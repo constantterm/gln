@@ -16,17 +16,57 @@ One exit from this directory is [DegreeOneResidues](DegreeOneResidues.lean), imp
 
 [HeckeCharacterBound/DegreeOneResidues](DegreeOneResidues.lean) → [FunctionsOfBoundedDegree/DegreeZeroDivisors](../../Curves/FunctionsOfBoundedDegree/DegreeZeroDivisors.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DegreeOneResidues.lean](DegreeOneResidues.lean#L15) at line 15
+## Statement of `inc_onto`
 
-~~~lean
-theorem cst_of_deg1 (V : B.HPlace ka K) (hV : V.deg = 1) (x : K) (hx : V.1.valuation x ≤ 1) :
-~~~
+In this directory, [HeckeCharacterBound.EmptyModulus](EmptyModulus.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EmptyModulus.lean](EmptyModulus.lean#L58) at line 58
+- $( \mathsf{hB} : \mathbf{N1} \thinspace \mathsf{ka} \thinspace K )$
 
-~~~lean
-theorem count0 (hB : FunctionFieldBasicProperties ka K) (hF : DivisorPlaceFiniteness ka K) (l : ℕ) [Fact l.Prime] (n : ℕ) (hn : 0 < n) :
-~~~
+- $( g : B . \mathsf{Pic} \thinspace \mathsf{ka} \thinspace K )$
+
+- $( \mathsf{hg} : \mathsf{picDegree} \thinspace \mathsf{hB} \thinspace g = 0 )$
+
+Here $\mathbf{N1}$ denotes `FunctionFieldBasicProperties`.
+
+The conclusion is
+
+$$
+\exists a , \mathsf{inc} \thinspace a = g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inc_onto
+    (hB : FunctionFieldBasicProperties ka K)
+    (g : B.Pic ka K)
+    (hg : picDegree hB g = 0) :
+    ∃ a, inc a = g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TameCount"]
+    m1["EmptyModulus"]
+    m2["CharacterCount"]
+    m3["Unramified<br/>HeckeCharacters"]
+    m4["DegreeOneResidues"]
+    m5["RestrictionToUnits"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[KummerSelmerCount.TameCount](../KummerSelmerCount/TameCount.lean) · [HeckeCharacterBound.EmptyModulus](EmptyModulus.lean) · [PicardTorsionBound.CharacterCount](../PicardTorsionBound/CharacterCount.lean) · [PicardTorsionBound.UnramifiedHeckeCharacters](../PicardTorsionBound/UnramifiedHeckeCharacters.lean) · [HeckeCharacterBound.DegreeOneResidues](DegreeOneResidues.lean) · [HeckeCharacterBound.RestrictionToUnits](RestrictionToUnits.lean)
 
 ## Files here
 
@@ -59,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [HeckeCharacterBound/UpperBound](UpperBound.lean) → [FunctionalEquation/Part07](../../Assembly/FunctionalEquation/Part07.lean) |
 | Curves | 1 | [HeckeCharacterBound/DegreeOneResidues](DegreeOneResidues.lean) → [FunctionsOfBoundedDegree/DegreeZeroDivisors](../../Curves/FunctionsOfBoundedDegree/DegreeZeroDivisors.lean) |
 | PicardTorsionBound | 1 | [HeckeCharacterBound/EmptyModulus](EmptyModulus.lean) → [PicardTorsionBound/FromInjectivity](../PicardTorsionBound/FromInjectivity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

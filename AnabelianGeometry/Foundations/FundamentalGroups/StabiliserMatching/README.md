@@ -16,17 +16,55 @@ One exit from this directory is [Ranks](Ranks.lean), imported by [Assembly/Finit
 
 [StabiliserMatching/Ranks](Ranks.lean) → [FiniteClasses/BackAndForth](../../Assembly/FiniteClasses/BackAndForth.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Ranks.lean](Ranks.lean#L75) at line 75
+## Statement of `sequenceLabelPlace_isSome`
 
-~~~lean
-theorem k2_of (hK1 : FirstAuxiliaryGroupStatement (p := p) (l := l) (m := m) (b := b) (n := n) (s := s) (Q := Q))
-~~~
+In this directory, [StabiliserMatching.Inertia](Inertia.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Stabilisers.lean](Stabilisers.lean#L14) at line 14
+- $( c : \mathsf{Curve} \thinspace p \thinspace l \thinspace m \thinspace b \thinspace n \thinspace s \thinspace Q )$
 
-~~~lean
-theorem k1_of (hU : @CurveSequenceStatements.TowerExhaustedByLevels p l m b n s Q _) (hOp : FrattiniOpenness.FrattiniSeriesIsOpen) :
-~~~
+- $( z : \mathbb{N} \to \mathsf{HPlace} \thinspace c . k \thinspace c . L )$
+
+- $( N \thinspace i : \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `sequenceLabelPlace`.
+
+The conclusion is
+
+$$
+( \mathbf{N1} \thinspace c \thinspace z \thinspace N \thinspace i ) . \mathsf{isSome} \leftrightarrow i \lt n + ( s + N )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sequenceLabelPlace_isSome
+    (c : Curve p l m b n s Q)
+    (z : ℕ → HPlace c.k c.L)
+    (N i : ℕ) :
+    (sequenceLabelPlace c z N i).isSome ↔ i < n + (s + N)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisStatements"]
+    m1["Inertia"]
+    m2["Defs"]
+    m3["InertiaOnUnits"]
+    m4["Ranks"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[GenericTower.GaloisStatements](../GenericTower/GaloisStatements.lean) · [StabiliserMatching.Inertia](Inertia.lean) · [BackAndForthGluing.Defs](../../Families/BackAndForthGluing/Defs.lean) · [Restriction.InertiaOnUnits](../Restriction/InertiaOnUnits.lean) · [StabiliserMatching.Ranks](Ranks.lean)
 
 ## Files here
 
@@ -69,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [StabiliserMatching/Ranks](Ranks.lean) → [FiniteClasses/BackAndForth](../../Assembly/FiniteClasses/BackAndForth.lean) |
 | FrattiniOpenness | 1 | [StabiliserMatching/LayerStatements](LayerStatements.lean) → [FrattiniOpenness/LayerFunctionField](../FrattiniOpenness/LayerFunctionField.lean) |
 | InertiaGenerators | 1 | [StabiliserMatching/CanonicalGenerator](CanonicalGenerator.lean) → [InertiaGenerators/CanonicalGenerators](../InertiaGenerators/CanonicalGenerators.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

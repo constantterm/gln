@@ -16,17 +16,50 @@ One exit from this directory is [WeightOrthogonality](WeightOrthogonality.lean),
 
 [TorsionPointOrthogonality/WeightOrthogonality](WeightOrthogonality.lean) → [DeterminantWeight/Main](../DeterminantWeight/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WeightOrthogonality.lean](WeightOrthogonality.lean#L38) at line 38
+## Statement of `pt_d_single`
 
-~~~lean
-theorem pt_c1 (hA : A.Ok) (hA0 : A.Act0 act U N T) :
-~~~
+In this directory, [TorsionPointOrthogonality.RelationFixed](RelationFixed.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L6) at line 6
+- $( A : \mathsf{ChainFormData} \thinspace p )$
 
-~~~lean
-theorem pt_Pt : Pt_Cut p := fun A act U N T hA hA0 =>
-~~~
+- $( r : \mathsf{Fin} \thinspace A . R )$
+
+The conclusion is
+
+$$
+A . d \thinspace ( \mathsf{Pi} . \mathsf{single} \thinspace r \thinspace 1 ) = \mathsf{th} \thinspace p \thinspace ( A . \delta \thinspace r ) - 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pt_d_single
+    (A : ChainFormData p)
+    (r : Fin A.R) :
+    A.d (Pi.single r 1) = th p (A.δ r) - 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Evaluation"]
+    m1["RelationFixed"]
+    m2["RankAdditivity"]
+    m3["TorsionTranslations"]
+    m4["OrthogonalSpan"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TorsionPointOrthogonality.Evaluation](Evaluation.lean) · [TorsionPointOrthogonality.RelationFixed](RelationFixed.lean) · [EigensectionClasses.RankAdditivity](../../SenDataSplitting/EigensectionClasses/RankAdditivity.lean) · [EulerOperator.TorsionTranslations](../../SenOperatorWeights/EulerOperator/TorsionTranslations.lean) · [TorsionPointOrthogonality.OrthogonalSpan](OrthogonalSpan.lean)
 
 ## Files here
 
@@ -65,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaussNorms | 1 | [TorsionPointOrthogonality/OperatorOnRows](OperatorOnRows.lean) → [GaussNorms/TorsionValues](../GaussNorms/TorsionValues.lean) |
 | TraceFormWeight | 1 | [TorsionPointOrthogonality/WeightOrthogonality](WeightOrthogonality.lean) → [TraceFormWeight/SemiInvariance](../TraceFormWeight/SemiInvariance.lean) |
 | TransferStatements.lean | 1 | [TorsionPointOrthogonality/Main](Main.lean) → [Splitting/TransferStatements](../TransferStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

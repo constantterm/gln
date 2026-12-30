@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AllDegrees/TwoPa
 
 [Homogeneous/Main](Main.lean) → [TwoParameters/Homogenisation](../../TwoParameters/Homogenisation.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L29) at line 29
+## Statement of `eta_pos_and_le_one_div_forty`
 
-~~~lean
-theorem calcBalancedOf (hT : ThresholdLaws) (hR : SmallRemainder) : CalcBalancedOf :=
-~~~
+In this subtree, [Field.Weights](Field/Weights.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Assembly.lean](Assembly.lean#L16) at line 16
+- $( k : \mathbb{N} )$
 
-~~~lean
-theorem calcBalancedOf_of (hT : ThresholdLaws) (hR : SmallRemainder) (hP : HomogenisedHypotheses) (hV : HomogenisedPointBounds) (hRl : HomogenisedRelationsVanish₂)
-~~~
+- $( \mathsf{hk} : 1 \le k )$
+
+Here $\mathbf{N1}$ denotes `homogenisationEta`.
+
+The conclusion is
+
+$$
+0 \lt \mathbf{N1} \thinspace k \land \mathbf{N1} \thinspace k \le 1 / 40
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eta_pos_and_le_one_div_forty
+    (k : ℕ)
+    (hk : 1 ≤ k) :
+    0 < homogenisationEta k ∧ homogenisationEta k ≤ 1 / 40
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Weights"]
+    m2["Field.Main"]
+    m3["Homogeneous.Main"]
+    m4["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Field.Statement](Field/Statement.lean) · [Field.Weights](Field/Weights.lean) · [Field.Main](Field/Main.lean) · [Homogeneous.Main](Main.lean) · [Field.Assembly](Field/Assembly.lean)
 
 ## Subdirectories
 
@@ -65,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TwoParameters | 1 | [Homogeneous/Main](Main.lean) → [TwoParameters/Homogenisation](../../TwoParameters/Homogenisation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

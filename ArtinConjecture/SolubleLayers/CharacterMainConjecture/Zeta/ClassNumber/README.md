@@ -16,17 +16,47 @@ One exit from this directory is [Local](Local.lean), imported by [FlippedTypes/M
 
 [ClassNumber/Local](Local.lean) → [MixedPlaces/Completions](../FlippedTypes/MixedPlaces/Completions.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Local.lean](Local.lean#L137) at line 137
+## Statement of `mem_locGrp`
 
-~~~lean
-theorem exists_coords (B : Base p) {H : Subgroup (Γ p)} (ho : IsOpen (H : Set (Γ p))) [Fintype (Γ p ⧸ H)] [DecidableEq (Γ p ⧸ H)] :
-~~~
+In this directory, [ClassNumber.Dense](Dense.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Different.lean](Different.lean#L75) at line 75
+- $\lbrace s : \Gamma \thinspace p \rbrace$
 
-~~~lean
-theorem different : rootDisc p K ^ 2 * v.asIdeal.absNorm ^ multiplicity v.asIdeal (differentIdeal ℤ (𝓞 F)) = 1 := by
-~~~
+The conclusion is
+
+$$
+s \in \mathsf{locGrp} \thinspace B \thinspace F \thinspace g \leftrightarrow \forall x , s \thinspace ( \mathsf{em} \thinspace B \thinspace F \thinspace g \thinspace x ) = \mathsf{em} \thinspace B \thinspace F \thinspace g \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_locGrp
+    {s : Γ p} :
+    s ∈ locGrp B F g ↔ ∀ x, s (em B F g x) = em B F g x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalUnits"]
+    m1["Dense"]
+    m2["StrongApproximation"]
+    m3["Embeddings"]
+    m4["Completions"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[ClassNumber.LocalUnits](LocalUnits.lean) · [ClassNumber.Dense](Dense.lean) · [HeckeSeries.StrongApproximation](../HeckeSeries/StrongApproximation.lean) · [ClassNumber.Embeddings](Embeddings.lean) · [MixedPlaces.Completions](../FlippedTypes/MixedPlaces/Completions.lean)
 
 ## Files here
 
@@ -69,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFields | 1 | [ClassNumber/Lattice](Lattice.lean) → [TameConstantTerm/HaarJacobian](../../../../AllFields/EveryField/Operators/TameConstantTerm/HaarJacobian.lean) |
 | AllFieldsProofs | 1 | [ClassNumber/Different](Different.lean) → [SelfDualVolume/CompletionEmbeddings](../../../../AllFieldsProofs/Lattices/SelfDualVolume/CompletionEmbeddings.lean) |
 | ClassNumberFormula.lean | 1 | [ClassNumber/Places](Places.lean) → [Zeta/ClassNumberFormula](../ClassNumberFormula.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [EventualTorsion](EventualTorsion.lean), importe
 
 [Summands/EventualTorsion](EventualTorsion.lean) → [ExactSubmodules/TermQuotient](../BaseTransport/ExactSubmodules/TermQuotient.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [EventualTorsion.lean](EventualTorsion.lean#L103) at line 103
+## Statement of `toMod_zero`
 
-~~~lean
-theorem exists_isTorsionReduced (n : ℕ) : ∀ᶠ t : ℕ in atTop, ∃ L C : ℕ, 1 ≤ t ∧ t + n ≤ L ∧
-~~~
+In this directory, [Summands.ModuloTorsion](ModuloTorsion.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TorsionFree.lean](TorsionFree.lean#L69) at line 69
+- $\lbrace v \rbrace$
 
-~~~lean
-theorem single_le (h : Relates side x y w R η) (𝒯 : ι → Set (Deg H)) {t : ι → Deg H} (r : ∀ l, (T l).Row (x l) (y l) a) (r' : ∀ l, (T l).Row (x l) (y l) (t l)) {M : Type} [AddCommGroup M]
-~~~
+The conclusion is
+
+$$
+\mathsf{toMod} \thinspace Y \thinspace X \thinspace v = 0 \leftrightarrow v . 1 \in X . \mathsf{row} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem toMod_zero
+    {v} :
+    toMod Y X v = 0 ↔ v.1 ∈ X.row a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TorsionFree"]
+    m1["ModuloTorsion"]
+    m2["RoundingApproximation"]
+    m3["EventualTorsion"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Summands.TorsionFree](TorsionFree.lean) · [Summands.ModuloTorsion](ModuloTorsion.lean) · [Modules.RoundingApproximation](../Modules/RoundingApproximation.lean) · [Summands.EventualTorsion](EventualTorsion.lean)
 
 ## Files here
 
@@ -67,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Fractions | 2 | [Summands/EventualTorsion](EventualTorsion.lean) → [Fractions/TupleGenerators](../Fractions/TupleGenerators.lean) |
 | Decision | 1 | [Summands/Repetition](Repetition.lean) → [Decision/SumsAgree](../Decision/SumsAgree.lean) |
 | Moduli | 1 | [Summands/Defs](Defs.lean) → [Moduli/UniformOverSums](../Moduli/UniformOverSums.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

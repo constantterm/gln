@@ -16,17 +16,45 @@ One exit from this directory is [Defs](Defs.lean), imported by [FarBound/LongShe
 
 [EnlargedPolarisation/Defs](Defs.lean) → [LongSheaves/Rescaling](../Rescaling.lean) → … 14 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L9) at line 9
+## Statement of `exists_widensFrom`
 
-~~~lean
-structure IsWider {P : Type} [Divisors P] {d : ℕ} {X : Summit.Model P d} {Y Y' : X.Over} {H : (convex P).Convex} (h g : Deg H) (c ε m : ℝ) (F : Y'.Cx H) (E : Y.Cx H) : Prop where
-~~~
+In this directory, [EnlargedPolarisation.Main](Main.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LayerThickening.lean](LayerThickening.lean#L94) at line 94
+- $( \mathsf{K0} : 0 \le K )$
 
-~~~lean
-theorem Caps.spread (d l : ℕ) [NeZero d] [NeZero l] : ∃ c ≥ (1 : ℝ), ∀ ⦃ω⦄, Tendsto ω (𝓝[>] 0) (𝓝 0) → ∀ R ≥ (1 : ℝ), ∃ ϖ, Tendsto ϖ (𝓝[>] 0) (𝓝 0) ∧
-~~~
+The conclusion is
+
+$$
+\exists L , \exists c \ge 1 , \mathsf{WidensFrom} \thinspace d \thinspace K \thinspace L \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_widensFrom
+    (K0 : 0 ≤ K) :
+    ∃ L, ∃ c ≥ 1, WidensFrom d K L c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["QuotientModule"]
+    m1["Main"]
+    m2["TestValue"]
+    m3["Induction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[EnlargedPolarisation.QuotientModule](QuotientModule.lean) · [EnlargedPolarisation.Main](Main.lean) · [Value.TestValue](../../Local/Line/Value/TestValue.lean) · [LongSheaves.Induction](../Induction.lean)
 
 ## Files here
 
@@ -64,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Induction.lean | 2 | [EnlargedPolarisation/LayerThickening](LayerThickening.lean) → [LongSheaves/Induction](../Induction.lean) |
 | Rescaling.lean | 1 | [EnlargedPolarisation/Defs](Defs.lean) → [LongSheaves/Rescaling](../Rescaling.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

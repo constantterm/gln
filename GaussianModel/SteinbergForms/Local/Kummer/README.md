@@ -16,17 +16,50 @@ One exit from this directory is [PolydiscCover](PolydiscCover.lean), imported by
 
 [Kummer/PolydiscCover](PolydiscCover.lean) → [Theta/GeneralGroundField](../../FilledFibre/AnnulusChow/Theta/GeneralGroundField.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PolydiscCover.lean](PolydiscCover.lean#L152) at line 152
+## Statement of `Over.eq_shift`
 
-~~~lean
-theorem eventually_core (z : Shtuka Cl n) : ∀ᶠ a in atTop, z ∈ core n a :=
-~~~
+In this directory, [Kummer.PolydiscCover](PolydiscCover.lean#L103) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L43) at line 43
+- $( h : \mathsf{Over} \thinspace a \thinspace w \thinspace z )$
 
-~~~lean
-inductive IsChart (a : ℕ) : (U : Set (Shtuka Cl n)) → (G : Set (Shtuka Cl n → Cl)) → (ω : Shtuka Cl n → ℝ) → Prop
-~~~
+- $( k : \mathsf{Over} \thinspace a \thinspace w \thinspace y )$
+
+The conclusion is
+
+$$
+\exists b , \mathsf{Kummer} . \mathsf{shift} \thinspace a \thinspace z \thinspace b = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Over.eq_shift
+    (h : Over a w z)
+    (k : Over a w y) :
+    ∃ b, Kummer.shift a z b = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["PolydiscCover"]
+    m2["AnalyticTrace"]
+    m3["ExtensionByZero"]
+    m4["GeneralGroundField"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Kummer.Defs](Defs.lean) · [Kummer.PolydiscCover](PolydiscCover.lean) · [Kummer.AnalyticTrace](AnalyticTrace.lean) · [Kummer.ExtensionByZero](ExtensionByZero.lean) · [Theta.GeneralGroundField](../../FilledFibre/AnnulusChow/Theta/GeneralGroundField.lean)
 
 ## Files here
 
@@ -65,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FilledFibre | 1 | [Kummer/PolydiscCover](PolydiscCover.lean) → [Theta/GeneralGroundField](../../FilledFibre/AnnulusChow/Theta/GeneralGroundField.lean) |
 | GenericDirectionRank.lean | 1 | [Kummer/Defs](Defs.lean) → [Local/GenericDirectionRank](../GenericDirectionRank.lean) |
 | RationalLines | 1 | [Kummer/Defs](Defs.lean) → [RationalLines/Defs](../RationalLines/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

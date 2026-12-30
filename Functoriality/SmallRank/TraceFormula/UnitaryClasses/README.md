@@ -16,17 +16,57 @@ One exit from this directory is [SignPatterns](SignPatterns.lean), imported by [
 
 [UnitaryClasses/SignPatterns](SignPatterns.lean) → [UnitaryGroups/GaloisRepresentations](../../Assembly/UnitaryGroups/GaloisRepresentations.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SignPatterns.lean](SignPatterns.lean#L509) at line 509
+## Statement of `exG`
 
-~~~lean
-theorem rationalClassesInAdelicClass_holds : RationalClassesInAdelicClass := by
-~~~
+In this directory, [UnitaryClasses.GramDeterminants](GramDeterminants.lean#L176) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GramDeterminants.lean](GramDeterminants.lean#L283) at line 283
+- $( \mathsf{hN} : 0 \lt N )$
 
-~~~lean
-theorem adelicKappa_eq_neg_one_pow (hU : UnitaryLift.Unr E) (hL : InertPlaceStructure) (Ap : E[X]) (ha : Ap.natDegree = a)
-~~~
+- $\lbrace P : E [ X ] \rbrace$
+
+- $( h : \mathbf{N1} \thinspace N \thinspace P )$
+
+Here $\mathbf{N1}$ denotes `IsUnitCircleSeparable`.
+
+The conclusion is
+
+$$
+\exists \gamma : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace E , \gamma . \mathsf{val} . \mathsf{charpoly} = P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exG
+    (hN : 0 < N)
+    {P : E[X]}
+    (h : IsUnitCircleSeparable N P) :
+    ∃ γ : GL (Fin N) E, γ.val.charpoly = P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EllipticCentraliser<br/>Cocompact"]
+    m1["GramDeterminants"]
+    m2["TwistedConjugationNorms"]
+    m3["Resultant"]
+    m4["SignPatterns"]
+    m5["DefiniteKappaSums"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GeneralLinearGroup.EllipticCentraliserCocompact](../../Adeles/GeneralLinearGroup/EllipticCentraliserCocompact.lean) · [UnitaryClasses.GramDeterminants](GramDeterminants.lean) · [LocalBaseChangeMatching.TwistedConjugationNorms](../LocalBaseChangeMatching/TwistedConjugationNorms.lean) · [ParabolicDescent.Resultant](../ParabolicDescent/Resultant.lean) · [UnitaryClasses.SignPatterns](SignPatterns.lean) · [UnitaryEndoscopy.DefiniteKappaSums](../../AutomorphicForms/UnitaryEndoscopy/DefiniteKappaSums.lean)
 
 ## Files here
 
@@ -59,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 2 | [UnitaryClasses/GramDeterminants](GramDeterminants.lean) → [UnitaryEndoscopy/DefiniteKappaSums](../../AutomorphicForms/UnitaryEndoscopy/DefiniteKappaSums.lean) |
 | TwistedClasses | 2 | [UnitaryClasses/GramDeterminants](GramDeterminants.lean) → [TwistedClasses/AdelicUnitNorms](../TwistedClasses/AdelicUnitNorms.lean) |
 | Assembly | 1 | [UnitaryClasses/SignPatterns](SignPatterns.lean) → [UnitaryGroups/GaloisRepresentations](../../Assembly/UnitaryGroups/GaloisRepresentations.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

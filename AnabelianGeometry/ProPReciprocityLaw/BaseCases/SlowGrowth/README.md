@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [ProPReciprocityL
 
 [SlowGrowth/Main](Main.lean) → [Comparison/Main](../../Comparison/Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `action_neg_mul`
 
-~~~lean
-theorem logarithmicGrowth_of {p : ℕ} [Fact p.Prime] (hM : ModelExists p) (hT : TaylorClasses p) :
-~~~
+In this directory, [SlowGrowth.Schur](Schur.lean#L108) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Steps.lean](Steps.lean#L27) at line 27
+- $( m : \mathsf{Fin} \thinspace ( g + g ) \to \mathbb{Z} )$
 
-~~~lean
-structure IsGenericFilter (𝓖 : Filter (Fin g → ℂ)) : Prop where
-~~~
+The conclusion is
+
+$$
+\mathsf{action} \thinspace h \Phi \thinspace \mathsf{hy} \thinspace \mathsf{hd} \thinspace ( - m ) \cdot \mathsf{action} \thinspace h \Phi \thinspace \mathsf{hy} \thinspace \mathsf{hd} \thinspace m = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem action_neg_mul
+    (m : Fin (g + g) → ℤ) :
+    action hΦ hy hd (-m) * action hΦ hy hd m = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Steps"]
+    m1["Schur"]
+    m2["RingsAndSystems"]
+    m3["Independent"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SlowGrowth.Steps](Steps.lean) · [SlowGrowth.Schur](Schur.lean) · [Assembly.RingsAndSystems](../../../../AbelianVarieties/PadicPeriodBound/SiegelFamilies/Assembly/RingsAndSystems.lean) · [SlowGrowth.Independent](Independent.lean)
 
 ## Files here
 
@@ -65,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Comparison | 1 | [SlowGrowth/Main](Main.lean) → [Comparison/Main](../../Comparison/Main.lean) |
 | Count | 1 | [SlowGrowth/Steps](Steps.lean) → [Periods/Steps](../../Count/Periods/Steps.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [ZerosPoles](ZerosPoles.lean), imported by [Curv
 
 [BoxPrinciple/ZerosPoles](ZerosPoles.lean) → [PlacesAndDivisors/ZeroCount](../PlacesAndDivisors/ZeroCount.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ZerosPoles.lean](ZerosPoles.lean#L129) at line 129
+## Statement of `valuation_inv_sub_one_lt_one`
 
-~~~lean
-theorem valuation_prod_sub_one_lt_one₂ (V : HPlace k F) {ι : Type*} (s : Finset ι) (a : ι → F)
-~~~
+In this directory, [BoxPrinciple.ZerosPoles](ZerosPoles.lean#L107) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L9) at line 9
+- $( V : \mathsf{HPlace} \thinspace k \thinspace F )$
 
-~~~lean
-def DirichletBoxPowerProductBound : Prop :=
-~~~
+- $\lbrace a : F \rbrace$
+
+- $( \mathsf{ha} : V . 1 . \mathsf{valuation} \thinspace ( a - 1 ) \lt 1 )$
+
+The conclusion is
+
+$$
+V . 1 . \mathsf{valuation} \thinspace ( a^{-1} - 1 ) \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_inv_sub_one_lt_one
+    (V : HPlace k F)
+    {a : F}
+    (ha : V.1.valuation (a - 1) < 1) :
+    V.1.valuation (a⁻¹ - 1) < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AlgebraicallyClosed"]
+    m1["ZerosPoles"]
+    m2["BasicProperties"]
+    m3["PrincipalDegreeZero"]
+    m4["ZeroCount"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[RiemannRoch.AlgebraicallyClosed](../Curves/RiemannRoch/AlgebraicallyClosed.lean) · [BoxPrinciple.ZerosPoles](ZerosPoles.lean) · [Curves.BasicProperties](../../CurvesGoodReduction/Curves/BasicProperties.lean) · [Curves.PrincipalDegreeZero](../../CurvesGoodReduction/Curves/PrincipalDegreeZero.lean) · [PlacesAndDivisors.ZeroCount](../PlacesAndDivisors/ZeroCount.lean)
 
 ## Files here
 
@@ -55,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FundamentalGroups | 2 | [BoxPrinciple/Statement](Statement.lean) → [PointsFromCrossedMaps/PointsStatement](../../FundamentalGroups/PointsFromCrossedMaps/PointsStatement.lean) |
 | PlacesAndDivisors | 1 | [BoxPrinciple/ZerosPoles](ZerosPoles.lean) → [PlacesAndDivisors/ZeroCount](../PlacesAndDivisors/ZeroCount.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

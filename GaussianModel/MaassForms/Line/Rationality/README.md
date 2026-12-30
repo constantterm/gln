@@ -16,11 +16,66 @@ One exit from this directory is [PeriodsSeparatePoints](PeriodsSeparatePoints.le
 
 [Rationality/PeriodsSeparatePoints](PeriodsSeparatePoints.lean) → [Rationality/PointSeparation](../../../SteinbergRankThree/Line/Rationality/PointSeparation.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PeriodsSeparatePoints.lean](PeriodsSeparatePoints.lean#L68) at line 68
+## Statement of `interpolates_of_sections`
 
-~~~lean
-theorem Coordinates.separates {y : Plane ℓ} (z : y ≠ 0) :
-~~~
+In this directory, [Rationality.PeriodsSeparatePoints](PeriodsSeparatePoints.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace G : \mathsf{HaarGroup} \rbrace$
+
+- $\lbrace P : \mathsf{Type} \rbrace$
+
+- $[ \mathsf{MulAction} \thinspace G \thinspace P ]$
+
+- $[ \mathsf{LocallyFree} \thinspace G \thinspace P ]$
+
+- $\lbrace C : \mathsf{Curve} \thinspace k \thinspace G \thinspace P \rbrace$
+
+- $\lbrace O \thinspace A \thinspace m \rbrace$
+
+- $( s : \mathsf{HasSections} \thinspace C \thinspace O \thinspace A \thinspace r \thinspace h \thinspace m )$
+
+- $( p : 0 \lt \delta )$
+
+The conclusion is
+
+$$
+\exists T \in C . \mathsf{frames} , \exists \alpha \thinspace S , T . \mathsf{Interpolates} \thinspace \alpha \thinspace ( \mathsf{farIn} \thinspace G \thinspace O ) \thinspace A \thinspace r \thinspace \delta \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem interpolates_of_sections
+    {G : HaarGroup}
+    {P : Type}
+    [MulAction G P]
+    [LocallyFree G P]
+    {C : Curve k G P}
+    {O A m}
+    (s : HasSections C O A r h m)
+    (p : 0 < δ) :
+    ∃ T ∈ C.frames, ∃ α S, T.Interpolates α (farIn G O) A r δ S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["PeriodsSeparatePoints"]
+    m2["Existence"]
+    m3["PointSeparation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Line.Defs](../Defs.lean) · [Rationality.PeriodsSeparatePoints](PeriodsSeparatePoints.lean) · [Interpolation.Existence](../Interpolation/Existence.lean) · [Rationality.PointSeparation](../../../SteinbergRankThree/Line/Rationality/PointSeparation.lean)
 
 ## Files here
 
@@ -46,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SteinbergRankThree | 1 | [Rationality/PeriodsSeparatePoints](PeriodsSeparatePoints.lean) → [Rationality/PointSeparation](../../../SteinbergRankThree/Line/Rationality/PointSeparation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

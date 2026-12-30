@@ -16,17 +16,47 @@ One exit from this directory is [KernelProductsGenerate](KernelProductsGenerate.
 
 [Forests/KernelProductsGenerate](KernelProductsGenerate.lean) → [FiniteDegreeVote/Lamination](../../HodgeMetric/FiniteDegreeVote/Lamination.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [KernelProductsGenerate.lean](KernelProductsGenerate.lean#L204) at line 204
+## Statement of `localSum_mono`
 
-~~~lean
-theorem eventually_generates : ∀ᶠ V in (𝓝 (1 : 𝔾)).smallSets, ∀ᶠ b : ℝ in atTop, (Frames.mk (frames K) b V).Generates := by
-~~~
+In this directory, [Forests.Defs](Defs.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LayerInequalities.lean](LayerInequalities.lean#L144) at line 144
+- $( h : \forall x , \exists y , c^{\prime} \thinspace y \le c \thinspace x )$
 
-~~~lean
-theorem eventually_le_D_sup : ∀ᶠ V in (𝓝 (1 : 𝔾)).smallSets, ∀ᶠ b : ℝ in atTop, ∀ {T T' ψ} {A B C : Cell 𝔾},
-~~~
+The conclusion is
+
+$$
+\mathsf{localSum} \thinspace L \thinspace e \thinspace c \le \mathsf{localSum} \thinspace L \thinspace e \thinspace c^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem localSum_mono
+    (h : ∀ x, ∃ y, c' y ≤ c x) :
+    localSum L e c ≤ localSum L e c'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EdgeWeights"]
+    m1["Defs"]
+    m2["CellKernels"]
+    m3["Main"]
+    m4["RootOperators"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Forests.EdgeWeights](EdgeWeights.lean) · [Forests.Defs](Defs.lean) · [Cells.CellKernels](../Cells/CellKernels.lean) · [Forests.Main](Main.lean) · [Nets.RootOperators](../../Minors/Nets/RootOperators.lean)
 
 ## Files here
 
@@ -70,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Frames | 2 | [Forests/InvariantFamilies](InvariantFamilies.lean) → [Wronskians/ProductJets](../../Frames/Wronskians/ProductJets.lean) |
 | Cells | 1 | [Forests/EdgeWeights](EdgeWeights.lean) → [Cells/NefWeight](../Cells/NefWeight.lean) |
 | HodgeMetric | 1 | [Forests/KernelProductsGenerate](KernelProductsGenerate.lean) → [FiniteDegreeVote/Lamination](../../HodgeMetric/FiniteDegreeVote/Lamination.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,59 @@ One exit from this directory is [Main](Main.lean), imported by [Covers/SmoothMod
 
 [Integrality/Main](Main.lean) → [SmoothModels/Charts](../../../PadicSection/Covers/SmoothModels/Charts.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L74) at line 74
+## Statement of `exists_eq_aeval_and_reduction_mem_place`
 
-~~~lean
-theorem integrality_of_coordinates_of_bases (hC : Crd_Cut R) (hB : ExistsBasisWithReducedBasis R) : Int_Cut R := integrality_of_monic R (monic_integrality R hC hB)
-~~~
+In this directory, [Integrality.Main](Main.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Monic.lean](Monic.lean#L26) at line 26
+- $( s : R . O )$
 
-~~~lean
-theorem monic_integrality (hC : Crd_Cut R) (hB : ExistsBasisWithReducedBasis R) : Mon_Cut R := by
-~~~
+- $( P : \mathsf{Place} \thinspace \kappa \thinspace Y . F )$
+
+- $( \mathsf{hP} : R . r \thinspace s \in P . 1 )$
+
+- $\lbrace q : k [ X ] \rbrace$
+
+- $( h : \forall j : \mathbb{N} , \mathsf{algebraMap} \thinspace k \thinspace X . F \thinspace ( q . \mathsf{coeff} \thinspace j ) \in R . O )$
+
+The conclusion is
+
+$$
+\exists o : R . O , ( o : X . F ) = \mathsf{aeval} \thinspace ( s : X . F ) \thinspace q \land R . r \thinspace o \in P . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eq_aeval_and_reduction_mem_place
+    (s : R.O)
+    (P : Place κ Y.F)
+    (hP : R.r s ∈ P.1)
+    {q : k[X]}
+    (h : ∀ j : ℕ, algebraMap k X.F (q.coeff j) ∈ R.O) :
+    ∃ o : R.O, (o : X.F) = aeval (s : X.F) q ∧ R.r o ∈ P.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Monic"]
+    m1["Main"]
+    m2["Valuation"]
+    m3["Charts"]
+    m4["Regular"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Integrality.Monic](Monic.lean) · [Integrality.Main](Main.lean) · [ResidueDiscs.Valuation](../ResidueDiscs/Valuation.lean) · [SmoothModels.Charts](../../../PadicSection/Covers/SmoothModels/Charts.lean) · [SmoothModels.Regular](../../../PadicSection/Covers/SmoothModels/Regular.lean)
 
 ## Files here
 
@@ -55,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PadicSection | 2 | [Integrality/Main](Main.lean) → [SmoothModels/Charts](../../../PadicSection/Covers/SmoothModels/Charts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

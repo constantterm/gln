@@ -16,17 +16,55 @@ One exit from this directory is [KrullStalkDimensionFiniteEndomorphism](KrullSta
 
 [Dimension/KrullStalkDimensionFiniteEndomorphism](KrullStalkDimensionFiniteEndomorphism.lean) → [Homomorphisms/JacobianFiniteEndomorphismFlat](../../AbelianVarieties/Homomorphisms/JacobianFiniteEndomorphismFlat.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [KrullStalkDimensionFiniteEndomorphism.lean](KrullStalkDimensionFiniteEndomorphism.lean#L201) at line 201
+## Statement of `eq_sub_of_natCast_add_eq`
 
-~~~lean
-theorem AlgebraicGeometry.ringKrullDim_stalk_eq_of_isFinite_endomorphism
-~~~
+In this directory, [Dimension.KrullStalkClosureDimensionFormula](KrullStalkClosureDimensionFormula.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KrullFlatPullbackStalkDimension.lean](KrullFlatPullbackStalkDimension.lean#L258) at line 258
+- $( h \thinspace n : \mathbb{N} )$
 
-~~~lean
-theorem AlgebraicGeometry.exists_closure_eq_preimage_closure_and_ringKrullDim_stalk_eq_of_flat
-~~~
+- $( d : \mathsf{WithBot} \thinspace \mathbb{N} \infty )$
+
+- $( \mathsf{hd} : ( h : \mathsf{WithBot} \thinspace \mathbb{N} \infty ) + d = n )$
+
+The conclusion is
+
+$$
+d = ( ( n - h : \mathbb{N} ) : \mathsf{WithBot} \thinspace \mathbb{N} \infty ) \land h \le n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_sub_of_natCast_add_eq
+    (h n : ℕ)
+    (d : WithBot ℕ∞)
+    (hd : (h : WithBot ℕ∞) + d = n) :
+    d = ((n - h : ℕ) : WithBot ℕ∞) ∧ h ≤ n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["KrullStalkClosure<br/>DimensionFormula"]
+    m2["KrullHeight<br/>DimensionFormula"]
+    m3["AffineOpenIntegral"]
+    m4["JacobianStable<br/>SubsetOfNonProper"]
+    m5["JacobianKrullCodimension<br/>OneImageClosure"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [Dimension.KrullStalkClosureDimensionFormula](KrullStalkClosureDimensionFormula.lean) · [DimensionTheory.KrullHeightDimensionFormula](../../Algebra/DimensionTheory/KrullHeightDimensionFormula.lean) · [KrullDimension.AffineOpenIntegral](../KrullDimension/AffineOpenIntegral.lean) · [PartialActions.JacobianStableSubsetOfNonProper](../PartialActions/JacobianStableSubsetOfNonProper.lean) · [PartialActions.JacobianKrullCodimensionOneImageClosure](../PartialActions/JacobianKrullCodimensionOneImageClosure.lean)
 
 ## Files here
 
@@ -56,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | PartialActions | 4 | [Dimension/KrullFlatPullbackStalkDimension](KrullFlatPullbackStalkDimension.lean) → [PartialActions/JacobianStableSubsetOfNonProper](../PartialActions/JacobianStableSubsetOfNonProper.lean) |
 | AbelianVarieties | 2 | [Dimension/KrullStalkDimensionFiniteEndomorphism](KrullStalkDimensionFiniteEndomorphism.lean) → [Homomorphisms/JacobianFiniteEndomorphismFlat](../../AbelianVarieties/Homomorphisms/JacobianFiniteEndomorphismFlat.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

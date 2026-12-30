@@ -16,17 +16,47 @@ One exit from this directory is [PolarisationTypeSpecialisation](PolarisationTyp
 
 [CanonicalLifts/PolarisationTypeSpecialisation](PolarisationTypeSpecialisation.lean) → [NeronOggShafarevich/AmplenessSpecialisation](../NeronOggShafarevich/AmplenessSpecialisation.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PolarisationTypeSpecialisation.lean](PolarisationTypeSpecialisation.lean#L111) at line 111
+## Statement of `cls_surj`
 
-~~~lean
-theorem sExtend (root : LineBundleRoots) : SExtend := by
-~~~
+In this directory, [CanonicalLifts.TorsionPoints](TorsionPoints.lean#L79) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L209) at line 209
+- $( t : \mathsf{Tor} \thinspace g )$
 
-~~~lean
-theorem hLift_of (a : OrdinaryCMTypeExistence) (fr : SiegelFamily.SFrames) (ant : SiegelFamily.PrincipalTorusInLevelThreeFamily) (li : CanonicalThetaHeight.SiegelFamilyLinearity) (sl : CanonicalThetaHei…
-~~~
+The conclusion is
+
+$$
+\exists a , \mathsf{cls} \thinspace a = t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cls_surj
+    (t : Tor g) :
+    ∃ a, cls a = t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["TorsionPoints"]
+    m2["Main"]
+    m3["AlgebraicModel"]
+    m4["DescentDatumMatrix"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[CanonicalLifts.Defs](Defs.lean) · [CanonicalLifts.TorsionPoints](TorsionPoints.lean) · [CanonicalLifts.Main](Main.lean) · [CanonicalLifts.AlgebraicModel](AlgebraicModel.lean) · [CanonicalLifts.DescentDatumMatrix](DescentDatumMatrix.lean)
 
 ## Files here
 
@@ -85,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Heights | 3 | [CanonicalLifts/Main](Main.lean) → [CanonicalLifts/OfThetaConstants](../../Heights/CanonicalLifts/OfThetaConstants.lean) |
 | NeronOggShafarevich | 3 | [CanonicalLifts/PolarisationTypeSpecialisation](PolarisationTypeSpecialisation.lean) → [NeronOggShafarevich/AmplenessSpecialisation](../NeronOggShafarevich/AmplenessSpecialisation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

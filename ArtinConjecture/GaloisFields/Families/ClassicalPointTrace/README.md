@@ -16,17 +16,48 @@ One exit from this directory is [LevelCharacters](LevelCharacters.lean), importe
 
 [ClassicalPointTrace/LevelCharacters](LevelCharacters.lean) → [HidaFamilies/FirstConclusion](../../Assembly/HidaFamilies/FirstConclusion.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LevelCharacters.lean](LevelCharacters.lean#L98) at line 98
+## Statement of `mul_ind_single`
 
-~~~lean
-theorem pChar_holds : ArtinGalois.Fam.F8t_cl.BreveLevelCharacterProperties := by
-~~~
+In this directory, [ClassicalPointTrace.ConvergentSequences](ConvergentSequences.lean#L72) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SphericalForms.lean](SphericalForms.lean#L73) at line 73
+- $( t : \mathsf{bT} \thinspace D \thinspace c )$
 
-~~~lean
-theorem sph_of_form {n : ℕ} {χ : Arith D} {φ : RamanujanSelberg.G D.K D.N → ℂ} (h : IsForm n χ φ) : ArtinGalois.Aut.Sph φ := by
-~~~
+- $( n : \mathbb{N} )$
+
+The conclusion is
+
+$$
+t \cdot \mathsf{ind} \thinspace \lbrace n \rbrace = \mathsf{sg} \thinspace n \thinspace ( t \thinspace n )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mul_ind_single
+    (t : bT D c)
+    (n : ℕ) :
+    t * ind {n} = sg n (t n)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MatricesAtLevelPoints"]
+    m1["ConvergentSequences"]
+    m2["EtaleNeighbourhood"]
+    m3["ScalarAtLevel"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ClassicalPointTrace.MatricesAtLevelPoints](MatricesAtLevelPoints.lean) · [ClassicalPointTrace.ConvergentSequences](ConvergentSequences.lean) · [ClassicalPointTrace.EtaleNeighbourhood](EtaleNeighbourhood.lean) · [ClassicalPointTrace.ScalarAtLevel](ScalarAtLevel.lean)
 
 ## Files here
 
@@ -78,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TraceApproximation | 4 | [ClassicalPointTrace/SphericalForms](SphericalForms.lean) → [TraceApproximation/FrobeniusBounds](../TraceApproximation/FrobeniusBounds.lean) |
 | Statements | 2 | [ClassicalPointTrace/AssemblyStatement](AssemblyStatement.lean) → [FamilyAssembly/FirstHypotheses](../../Statements/FamilyAssembly/FirstHypotheses.lean) |
 | Approximants | 1 | [ClassicalPointTrace/SphericalForms](SphericalForms.lean) → [Approximants/LevelForms](../Approximants/LevelForms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

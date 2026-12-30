@@ -16,17 +16,49 @@ One exit from this directory is [AxLemma](AxLemma.lean), imported by [PadicHodge
 
 [AxSenTate/AxLemma](AxLemma.lean) → [HodgeTate/TateCharacterInertia](../HodgeTate/TateCharacterInertia.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AxLemma.lean](AxLemma.lean#L122) at line 122
+## Statement of `axConstantExponent_nonneg`
 
-~~~lean
-theorem ax_lemma (Γ : Subgroup (Gp p)) (x : PadicAlgCl p) {D : ℝ} (h : ∀ s ∈ Γ, ‖s x - x‖ ≤ D) :
-~~~
+In this directory, [AxSenTate.AxConstant](AxConstant.lean#L276) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AxConstant.lean](AxConstant.lean#L295) at line 295
+- $( m : \mathbb{N} )$
 
-~~~lean
-lemma axConstantExponent_add_inv_le (r : ℕ) :
-~~~
+Here $\mathbf{N1}$ denotes `axConstantExponent`.
+
+The conclusion is
+
+$$
+0 \le \mathbf{N1} \thinspace p \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma axConstantExponent_nonneg
+    (m : ℕ) :
+    0 ≤ axConstantExponent p m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["AxConstant"]
+    m2["AxLemma"]
+    m3["TateCharacterInertia"]
+    m4["FiniteIndexFixer"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[HodgeTate.Defs](../HodgeTate/Defs.lean) · [AxSenTate.AxConstant](AxConstant.lean) · [AxSenTate.AxLemma](AxLemma.lean) · [HodgeTate.TateCharacterInertia](../HodgeTate/TateCharacterInertia.lean) · [HodgeTate.FiniteIndexFixer](../HodgeTate/FiniteIndexFixer.lean)
 
 ## Files here
 
@@ -52,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | HodgeTate | 2 | [AxSenTate/AxLemma](AxLemma.lean) → [HodgeTate/TateCharacterInertia](../HodgeTate/TateCharacterInertia.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

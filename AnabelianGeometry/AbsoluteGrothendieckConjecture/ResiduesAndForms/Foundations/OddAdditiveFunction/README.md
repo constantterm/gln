@@ -16,17 +16,42 @@ One exit from this directory is [Statement](Statement.lean), imported by [Residu
 
 [OddAdditiveFunction/Statement](Statement.lean) → [Foundations/Statements](../Statements.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L24) at line 24
+## Statement of `odd_additive_hyp_fails_five`
 
-~~~lean
+In this directory, [OddAdditiveFunction.Statement](Statement.lean#L24) gives the following theorem. Section variables and instances remain in scope.
+
+The conclusion is
+
+$$
+\mathsf{phi} \thinspace \mathsf{twoFive} \thinspace 1 + \mathsf{phi} \thinspace \mathsf{twoFive} \thinspace 2 + \mathsf{phi} \thinspace \mathsf{twoFive} \thinspace ( - 1 - 2 ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
 theorem odd_additive_hyp_fails_five :
-~~~
+    phi twoFive 1 + phi twoFive 2 + phi twoFive (-1 - 2) ≠ 0
+```
 
-From [Main.lean](Main.lean#L72) at line 72
+</details>
 
-~~~lean
-theorem odd_additive_hyp_fails_five_thm :
-~~~
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Main"]
+    m2["Statements"]
+    m3["RootCongruence"]
+    m0 --> m1
+    m0 --> m2
+    m2 --> m3
+```
+
+[OddAdditiveFunction.Statement](Statement.lean) · [OddAdditiveFunction.Main](Main.lean) · [Foundations.Statements](../Statements.lean) · [FixedFieldTower.RootCongruence](../../../HodgeTateWeights/FixedFieldTower/RootCongruence.lean)
 
 ## Files here
 
@@ -44,5 +69,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Statements.lean | 2 | [OddAdditiveFunction/Main](Main.lean) → [Foundations/Statements](../Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

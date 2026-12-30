@@ -16,17 +16,58 @@ One exit from this directory is [ConductorBound](ConductorBound.lean), imported 
 
 [Entireness/ConductorBound](ConductorBound.lean) → [VerticalStripBounds/FinitePlaces](../VerticalStripBounds/FinitePlaces.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConductorBound.lean](ConductorBound.lean#L47) at line 47
+## Statement of `exists_Linv_ne_zero`
 
-~~~lean
-theorem ArtinGalois.InducedOftenGood.conductorBound₃_holds : ArtinGalois.InducedOftenGood.EntireOfFixedDualMatch := by
-~~~
+In this directory, [Entireness.LocalFactorNonvanishing](LocalFactorNonvanishing.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RankAndConductor.lean](RankAndConductor.lean#L9) at line 9
+- $\lbrace x : \mathbf{N1} . \mathsf{LF} \rbrace$
 
-~~~lean
-theorem ArtinGalois.EntirenessBoundedConductor.entireRankOfTwistConductor_holds : ArtinGalois.EntirenessBoundedConductor.EntireRankOfTwistConductor := by
-~~~
+- $\lbrace n : \mathbb{N} \rbrace$
+
+- $( V : \mathsf{WD} \thinspace x \thinspace n )$
+
+- $( \Phi : x . W )$
+
+Here $\mathbf{N1}$ denotes `LocalCorrespondence`, $\mathbf{N2}$ denotes `WeilDeligneLFactorInv`.
+
+The conclusion is
+
+$$
+\exists s : \mathbb{C} , V . \mathbf{N2} \thinspace \Phi \thinspace s \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_Linv_ne_zero
+    {x : LocalCorrespondence.LF}
+    {n : ℕ}
+    (V : WD x n)
+    (Φ : x.W) :
+    ∃ s : ℂ, V.WeilDeligneLFactorInv Φ s ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GammaQuotient"]
+    m1["LocalFactorNonvanishing"]
+    m2["InverseLFactorPolynomial"]
+    m3["DistinctConstituents"]
+    m4["FinitePlacesConclusion"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FunctionalFamilies.GammaQuotient](../FunctionalFamilies/GammaQuotient.lean) · [Entireness.LocalFactorNonvanishing](LocalFactorNonvanishing.lean) · [LocalConstants.InverseLFactorPolynomial](../LocalConstants/InverseLFactorPolynomial.lean) · [RankinSelberg.DistinctConstituents](../../Statements/RankinSelberg/DistinctConstituents.lean) · [VerticalStripBounds.FinitePlacesConclusion](../VerticalStripBounds/FinitePlacesConclusion.lean)
 
 ## Files here
 
@@ -68,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | VerticalStripBounds | 7 | [Entireness/ConductorBound](ConductorBound.lean) → [VerticalStripBounds/FinitePlaces](../VerticalStripBounds/FinitePlaces.lean) |
 | ArchimedeanParameters | 1 | [Entireness/ShiftMultisets](ShiftMultisets.lean) → [ArchimedeanParameters/MultisetOccurrence](../ArchimedeanParameters/MultisetOccurrence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

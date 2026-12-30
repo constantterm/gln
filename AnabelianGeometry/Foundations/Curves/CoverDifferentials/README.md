@@ -16,17 +16,62 @@ One exit from this directory is [CoverDerivation](CoverDerivation.lean), importe
 
 [CoverDifferentials/CoverDerivation](CoverDerivation.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CoverDerivation.lean](CoverDerivation.lean#L28) at line 28
+## Statement of `functionsOver_baseField_eq_baseFunctions`
 
-~~~lean
-theorem coverDifferentialsFirstProperty_of_derivation (hDe : DerivationStatement) (hDe2 : DerivationStatementTwo) (hMp0 : FunctionFieldMapProperties) : CoverDifferentialsFirstProperty := by
-~~~
+In this directory, [CoverDifferentials.CoverDerivation](CoverDerivation.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L116) at line 116
+- $\lbrace k \thinspace \Omega : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem coverDifferentialsSecondProperty_of_cartier (hDe2 : DerivationStatementTwo) (hCa0 : CartierOperatorStatement) (hMp0 : FunctionFieldMapProperties) : CoverDifferentialsSecondProperty :=
-~~~
+- $[ \mathsf{Field} \thinspace k ]$
+
+- $[ \mathsf{Field} \thinspace \Omega ]$
+
+- $[ \mathsf{Algebra} \thinspace k \thinspace \Omega ]$
+
+- $( C : \mathsf{Cv} \thinspace k \thinspace \Omega )$
+
+- $( \mathsf{hC} : C . \mathsf{IsCurveModel} )$
+
+Here $\mathbf{N1}$ denotes `FunctionSubfieldOver`.
+
+The conclusion is
+
+$$
+C . \mathbf{N1} \thinspace ( \mathsf{k0} \thinspace k \thinspace k \thinspace \Omega ) = C . F_{0}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem functionsOver_baseField_eq_baseFunctions
+    {k Ω : Type}
+    [Field k]
+    [Field Ω]
+    [Algebra k Ω]
+    (C : Cv k Ω)
+    (hC : C.IsCurveModel) :
+    C.FunctionSubfieldOver (k0 k k Ω) = C.F₀
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BasicProperties"]
+    m1["CoverDerivation"]
+    m2["Part18"]
+    m3["Part07"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Curves.BasicProperties](../../CurvesGoodReduction/Curves/BasicProperties.lean) · [CoverDifferentials.CoverDerivation](CoverDerivation.lean) · [CurvesAndJacobians.Part18](../../Statements/CurvesAndJacobians/Part18.lean) · [Implications.Part07](../../Assembly/Implications/Part07.lean)
 
 ## Files here
 
@@ -60,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 2 | [CoverDifferentials/CoverDerivation](CoverDerivation.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

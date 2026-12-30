@@ -16,17 +16,49 @@ One exit from this directory is [Part01](Part01.lean), imported by [MeasureValue
 
 [MeasureProducts/Part01](Part01.lean) → [Assembly/Measures](../Assembly/Measures.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L8) at line 8
+## Statement of `differenceKernel_le_succ`
 
-~~~lean
-theorem free_pair_kernel_generation : FreePairKernelGeneration := by
-~~~
+In this directory, [MeasureProducts.Part02](Part02.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L44) at line 44
+- $( i : \mathbb{N} )$
 
-~~~lean
-theorem free_pair_filtration_exists_of_lemmas : ProPGroupAuxiliaryProperty → FreePairDifferenceLemma → PS → TestFunctionRealization → FreePairDegreeLemma → DegreeFiltrationProperties → FreePairFiltratio…
-~~~
+Here $\mathbf{N1}$ denotes `differenceKernel`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace D \thinspace R \thinspace i \le \mathbf{N1} \thinspace D \thinspace R \thinspace ( i + 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem differenceKernel_le_succ
+    (i : ℕ) :
+    differenceKernel D R i ≤ differenceKernel D R (i + 1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PadicContinuity"]
+    m1["Part02"]
+    m2["TestFunctions"]
+    m3["Measures"]
+    m4["DegreeFiltration"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Measures.PadicContinuity](../Measures/PadicContinuity.lean) · [MeasureProducts.Part02](Part02.lean) · [Statements.TestFunctions](../Statements/TestFunctions.lean) · [Assembly.Measures](../Assembly/Measures.lean) · [Filtration.DegreeFiltration](../../CuspidalExtensions/Filtration/DegreeFiltration.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 9 | [MeasureProducts/Main](Main.lean) → [Assembly/Measures](../Assembly/Measures.lean) |
 | CuspidalExtensions | 5 | [MeasureProducts/Main](Main.lean) → [Filtration/DegreeFiltration](../../CuspidalExtensions/Filtration/DegreeFiltration.lean) |
 | FourPuncturedLine | 3 | [MeasureProducts/Part01](Part01.lean) → [FourPuncturedLine/KummerRoots](../../FourPuncturedLine/KummerRoots.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

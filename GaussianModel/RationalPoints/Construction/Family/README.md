@@ -16,17 +16,49 @@ One exit from this directory is [Defs](Defs.lean), imported by [FlatPieces/Links
 
 [Family/Defs](Defs.lean) → [Links/Defs](../FlatPieces/Links/Defs.lean) → … 4 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L306) at line 306
+## Statement of `_root_.GaussianFoundations.Class.fam_const`
 
-~~~lean
-theorem Fam.fam_const {N : L.Sub ι} (h : P N) : φ.fam X (const X N) = const X (φ N) := eq_iff.2 <| by
-~~~
+In this directory, [Family.Defs](Defs.lean#L277) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Curve/IntegerVectorSections.lean](Curve/IntegerVectorSections.lean#L176) at line 176
+- $\lbrace N : L . \mathsf{Sub} \thinspace \iota \rbrace$
 
-~~~lean
-theorem tendsto_height : Tendsto (fun a : ℕ => .ofReal (a * rk Y - count t Y a)) atTop (𝓝 (height t Y)) := by
-~~~
+The conclusion is
+
+$$
+P . \mathsf{fam} \thinspace X \thinspace ( \mathsf{const} \thinspace X \thinspace N ) \leftrightarrow P \thinspace N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem _root_.GaussianFoundations.Class.fam_const
+    {N : L.Sub ι} :
+    P.fam X (const X N) ↔ P N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Defs"]
+    m2["InheritedScalars"]
+    m3["IntegerVectorSections"]
+    m4["Degree"]
+    m5["Ordinary"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Family.Basic](Basic.lean) · [Family.Defs](Defs.lean) · [Scalars.InheritedScalars](../../Scalars/InheritedScalars.lean) · [Curve.IntegerVectorSections](Curve/IntegerVectorSections.lean) · [Probe.Degree](Probe/Degree.lean) · [Curve.Ordinary](Curve/Ordinary.lean)
 
 ## Subdirectories
 
@@ -82,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Fourier | 2 | [LinearSystem/Basic](LinearSystem/Basic.lean) → [Fourier/PicardGroup](../Fourier/PicardGroup.lean) |
 | Peeling | 2 | [Family/Main](Main.lean) → [Peeling/FamilyFibres](../Peeling/FamilyFibres.lean) |
 | FlatPieces | 1 | [Family/Defs](Defs.lean) → [Links/Defs](../FlatPieces/Links/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

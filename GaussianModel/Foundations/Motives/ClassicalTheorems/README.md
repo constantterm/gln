@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Algebraicity/Fan
 
 [ClassicalTheorems/Main](Main.lean) → [Fan/Main](../../../FiniteCovers/Algebraicity/Fan/Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `encard_spectrum`
 
-~~~lean
-instance primeWeights : PrimeWeights := Classic.primeWeights (Main.hecke ℚ 1)
-~~~
+In this directory, [ClassicalTheorems.Exactness](Exactness.lean#L93) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SixExponentials.lean](SixExponentials.lean#L177) at line 177
+- $( U : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace \mathbb{C} )$
 
-~~~lean
-theorem eq_zero_of_three_primes {p : Fin 3 → ℕ} (inj : p.Injective) (prime : ∀ a, (p a).Prime) {τ : ℝ}
-~~~
+The conclusion is
+
+$$
+( \mathsf{spectrum} \thinspace \mathbb{C} \thinspace U ) . \mathsf{encard} \le n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem encard_spectrum
+    (U : Matrix (Fin n) (Fin n) ℂ) :
+    (spectrum ℂ U).encard ≤ n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Exactness"]
+    m2["PrimeIntervals"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ClassicalTheorems.Defs](Defs.lean) · [ClassicalTheorems.Exactness](Exactness.lean) · [Integers.PrimeIntervals](../../Integers/PrimeIntervals.lean) · [ClassicalTheorems.Main](Main.lean)
 
 ## Files here
 
@@ -67,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PolynomialValues | 2 | [ClassicalTheorems/Defs](Defs.lean) → [PolynomialValues/Jets](../PolynomialValues/Jets.lean) |
 | Recurrence | 2 | [ClassicalTheorems/IntervalWeights](IntervalWeights.lean) → [Recurrence/Translation](../Recurrence/Translation.lean) |
 | AutomorphicForms | 1 | [ClassicalTheorems/SixExponentials](SixExponentials.lean) → [SatoTateVarieties/TrivialCentralFactor](../../../../AutomorphicForms/GeneralLinear/NumberFields/Motives/SatoTateVarieties/TrivialCentralFactor.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [LogarithmOperator/Main](Main.lean) → [DepthsAndLogarithms/SubgroupsAndLogarithm](../SubgroupsAndLogarithm.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L48) at line 48
+## Statement of `lo_inv`
 
-~~~lean
-theorem frobeniusLogBijective_of_integrality (hM : LM_Cut p) (hI : FormalLogarithmIntegrality p) : FrobeniusLogBijective p := by
-~~~
+In this directory, [LogarithmOperator.Uniqueness](Uniqueness.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Uniqueness.lean](Uniqueness.lean#L76) at line 76
+- $( f : \mathsf{MvPowerSeries} \thinspace ( \mathsf{Fin} \thinspace h ) \thinspace \mathbb{Z} \mathbf{N1} [ p ] )$
 
-~~~lean
-theorem lo_unique (hM : LM_Cut p) (f f' : MvPowerSeries (Fin h) ℤ_[p]) (hf : constantCoeff f = 1)
-~~~
+- $( \mathsf{hf} : \mathsf{constantCoeff} \thinspace f = 1 )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\exists g : \mathsf{MvPowerSeries} \thinspace ( \mathsf{Fin} \thinspace h ) \thinspace \mathbb{Z} \mathbf{N1} [ p ] , f \cdot g = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lo_inv
+    (f : MvPowerSeries (Fin h) ℤ_[p])
+    (hf : constantCoeff f = 1) :
+    ∃ g : MvPowerSeries (Fin h) ℤ_[p], f * g = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Uniqueness"]
+    m2["SuccessiveApproximation"]
+    m3["ExistenceUniqueness"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[LogarithmOperator.Defs](Defs.lean) · [LogarithmOperator.Uniqueness](Uniqueness.lean) · [LogarithmOperator.SuccessiveApproximation](SuccessiveApproximation.lean) · [IntegralLogarithm.ExistenceUniqueness](../../DeterminantFactorization/IntegralLogarithm/ExistenceUniqueness.lean)
 
 ## Files here
 
@@ -56,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | DeterminantFactorization | 1 | [LogarithmOperator/Uniqueness](Uniqueness.lean) → [IntegralLogarithm/ExistenceUniqueness](../../DeterminantFactorization/IntegralLogarithm/ExistenceUniqueness.lean) |
 | SubgroupsAndLogarithm.lean | 1 | [LogarithmOperator/Main](Main.lean) → [DepthsAndLogarithms/SubgroupsAndLogarithm](../SubgroupsAndLogarithm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

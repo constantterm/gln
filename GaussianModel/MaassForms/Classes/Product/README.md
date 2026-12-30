@@ -16,17 +16,48 @@ One exit from this directory is [Hom](Hom.lean), imported by [Classes/Invariance
 
 [Product/Hom](Hom.lean) → [Invariance/Defs](../Invariance/Defs.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Hom.lean](Hom.lean#L139) at line 139
+## Statement of `const_iff`
 
-~~~lean
-@[simp] theorem IsSubproduct.hom_sys {W : Product Ω ι'} (h : V.IsSubproduct W e) (l) : (h.hom l).sys X = X := X.sys_source
-~~~
+In this directory, [Product.Hom](Hom.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Heights.lean](Heights.lean#L264) at line 264
+- $[ \mathsf{Finite} \thinspace \iota ]$
 
-~~~lean
-theorem degree_of_ne {l} (x : S.Fixed X) (a : l ≠ i) (b : l ≠ j) : (V.var l).degree X = 0 :=
-~~~
+- $( a : V . \mathsf{field} \thinspace A )$
+
+The conclusion is
+
+$$
+V^{\prime} . \mathsf{const} \thinspace ( f . \mathsf{emb} \thinspace A ) \leftrightarrow V . \mathsf{const} \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem const_iff
+    [Finite ι]
+    (a : V.field A) :
+    V'.const (f.emb A) ↔ V.const A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Heights"]
+    m1["Hom"]
+    m2["Defs"]
+    m3["CellImages"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Product.Heights](Heights.lean) · [Product.Hom](Hom.lean) · [Invariance.Defs](../Invariance/Defs.lean) · [Invariance.CellImages](../Invariance/CellImages.lean)
 
 ## Files here
 
@@ -60,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FormsAsCovers | 1 | [Product/Basic](Basic.lean) → [GaussPoints/Constants](../../../FormsAsCovers/ShtukaSquare/GaussPoints/Constants.lean) |
 | Height.lean | 1 | [Product/Basic](Basic.lean) → [Classes/Height](../Height.lean) |
 | Hull | 1 | [Product/Sections](Sections.lean) → [Hull/SectionCount](../Hull/SectionCount.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

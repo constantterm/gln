@@ -18,17 +18,59 @@ One exit from this directory is [Siegel/WeaklySpecial/ComplexStructure](Siegel/W
 
 [WeaklySpecial/ComplexStructure](Siegel/WeaklySpecial/ComplexStructure.lean) → [CanonicalLifts/GaloisOfVojtaInequality](../Motives/AbelianVarieties/ClassicalResults/Heights/CanonicalLifts/GaloisOfVojtaInequality.lean) → … 2 modules … → [Results/Main](../Results/Main.lean) → [Results/All](../Results/All.lean)
 
-From [Siegel/WeaklySpecial/ComplexStructure.lean](Siegel/WeaklySpecial/ComplexStructure.lean#L193) at line 193
+### Which places contribute to the radical?
 
-~~~lean
-theorem L1_holds : L1 := fun _ =>
-~~~
+For a coordinate tuple $x$ over a number field $K$, let $S(x)$ consist of the finite places where some two coordinates have different valuations. The [projective radical definitions](Tori/Statement.lean#L16) use the following normalization when that set is finite.
 
-From [Siegel/SiegelMethodStatements.lean](Siegel/SiegelMethodStatements.lean#L12) at line 12
+$$
+R_K(x)=\prod_{v\in S(x)}N(v),
+\qquad
+r_K(x)=\frac{\log R_K(x)}{[K:\mathbb Q]}.
+$$
 
-~~~lean
-structure IsThetaLikeForm (M b : ℕ) (u : Pt g → ℂ) : Prop where
-~~~
+Scaling by a common nonzero factor preserves each valuation comparison. The source uses a finite-support product, so check the support condition before applying ordinary product identities.
+
+## Statement of `ex_half`
+
+In this subtree, [Theta.Series](MumfordTateComplexity/PeriodTheorem/Theta/Series.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( n : \mathbb{Z} )$
+
+The conclusion is
+
+$$
+\mathsf{ex} \thinspace ( n / 2 ) = 1 \lor \mathsf{ex} \thinspace ( n / 2 ) = - 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex_half
+    (n : ℤ) :
+    ex (n / 2) = 1 ∨ ex (n / 2) = -1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ThetaSeries"]
+    m1["Series"]
+    m2["DescentStatements"]
+    m3["Assembly"]
+    m4["QuarticRelation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[GaloisAction.ThetaSeries](Siegel/GaloisAction/ThetaSeries.lean) · [Theta.Series](MumfordTateComplexity/PeriodTheorem/Theta/Series.lean) · [MumfordTateComplexity.DescentStatements](MumfordTateComplexity/DescentStatements.lean) · [PeriodTheorem.Assembly](MumfordTateComplexity/PeriodTheorem/Assembly.lean) · [ThetaDerivatives.QuarticRelation](SiegelEffective/ThetaDerivatives/QuarticRelation.lean)
 
 ## Subdirectories
 
@@ -69,5 +111,3 @@ structure IsThetaLikeForm (M b : ℕ) (u : Pt g → ℂ) : Prop where
 | AbelianVarieties | 75 | [PeriodTheorem/LinearFormsAsTraces](MumfordTateComplexity/PeriodTheorem/LinearFormsAsTraces.lean) → [LatticeBounds/Projection](../AbelianVarieties/UniformBounds/LatticeBounds/Projection.lean) |
 | AnabelianGeometry | 13 | [Siegel/SiegelMethodStatements](Siegel/SiegelMethodStatements.lean) → [Hecke/Orbits](../AnabelianGeometry/TeichmullerForms/Hecke/Orbits.lean) |
 | Motives | 9 | [PeriodTheorem/Assembly](MumfordTateComplexity/PeriodTheorem/Assembly.lean) → [PeriodTheorem/Main](../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/PeriodTheorem/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

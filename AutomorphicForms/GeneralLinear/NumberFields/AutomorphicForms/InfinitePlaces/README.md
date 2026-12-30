@@ -16,17 +16,54 @@ One exit from this directory is [FromEveryForm](FromEveryForm.lean), imported by
 
 [InfinitePlaces/FromEveryForm](FromEveryForm.lean) → [AsaiLifts/Functoriality](../AsaiLifts/Functoriality.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FromEveryForm.lean](FromEveryForm.lean#L91) at line 91
+## Statement of `polynomial_eq`
 
-~~~lean
-theorem joinInf_of (H : FormsAsCovers.Summit.Tempered.KnownAtInfinity → FormsAsCovers.Statement.Gaussian ∧ FormsAsCovers.Statement.Rational) : JoinInf := by
-~~~
+In this directory, [InfinitePlaces.GaloisArtinRepresentationParameters](GaloisArtinRepresentationParameters.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaloisArtinRepresentationParameters.lean](GaloisArtinRepresentationParameters.lean#L18) at line 18
+- $( \alpha : \mathsf{Pl} \thinspace K \to \mathsf{Multiset} \thinspace \mathbb{C} )$
 
-~~~lean
-theorem galois {L : GaussianFoundations.Lin} [GaussianFoundations.World L] [GaussianFoundations.Integers.Large L] {Θ : GaussianFoundations.Integers.Theta L} {Z : GaussianFoundations.Flow} {N : GaussianF…
-~~~
+- $( v : \mathsf{Pl} \thinspace K )$
+
+Here $\mathbf{N1}$ denotes `FiniteCoverTheory`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathsf{Statement} . \mathsf{polynomial} \thinspace \alpha \thinspace 0 \thinspace v = \mathsf{pol} \thinspace ( \alpha \thinspace v )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem polynomial_eq
+    (α : Pl K → Multiset ℂ)
+    (v : Pl K) :
+    FiniteCoverTheory.Statement.polynomial α 0 v = pol (α v)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ArtinStatement"]
+    m1["GaloisArtin<br/>RepresentationParameters"]
+    m2["CoverTheorems"]
+    m3["Assembly.Artin<br/>Representations"]
+    m4["FromEveryForm"]
+    m5["RankTwo.Artin<br/>Representations"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[InfinitePlaces.ArtinStatement](ArtinStatement.lean) · [InfinitePlaces.GaloisArtinRepresentationParameters](GaloisArtinRepresentationParameters.lean) · [Assembly.CoverTheorems](../../../../../GaussianModel/FiniteCovers/Assembly/CoverTheorems.lean) · [Assembly.ArtinRepresentations](../../../../../GaussianModel/FiniteCovers/Assembly/ArtinRepresentations.lean) · [InfinitePlaces.FromEveryForm](FromEveryForm.lean) · [RankTwo.ArtinRepresentations](../RankTwo/ArtinRepresentations.lean)
 
 ## Files here
 
@@ -59,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AsaiLifts | 1 | [InfinitePlaces/FromEveryForm](FromEveryForm.lean) → [AsaiLifts/Functoriality](../AsaiLifts/Functoriality.lean) |
 | RankTwo | 1 | [InfinitePlaces/GaloisArtinRepresentationParameters](GaloisArtinRepresentationParameters.lean) → [RankTwo/ArtinRepresentations](../RankTwo/ArtinRepresentations.lean) |
 | SatoTate | 1 | [InfinitePlaces/ArtinStatement](ArtinStatement.lean) → [SatoTate/Defs](../SatoTate/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

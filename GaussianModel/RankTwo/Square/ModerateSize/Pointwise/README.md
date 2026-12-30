@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [RankTwo/Points/T
 
 [Pointwise/Main](Main.lean) → [Points/TypicalPrime](../../../Points/TypicalPrime.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L90) at line 90
+## Statement of `nonempty_pointwise`
 
-~~~lean
-theorem nonempty_pointwise : Nonempty Q.Pointwise := by
-~~~
+In this directory, [Pointwise.Main](Main.lean#L90) gives the following theorem. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L8) at line 8
+The conclusion is
 
-~~~lean
-class Pointwise where
-~~~
+$$
+\mathsf{Nonempty} \thinspace Q . \mathsf{Pointwise}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nonempty_pointwise :
+    Nonempty Q.Pointwise
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Pointwise.Main"]
+    m2["SpanningSections"]
+    m3["Heights"]
+    m4["TypicalPrime"]
+    m5["ModerateSize.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Pointwise.Defs](Defs.lean) · [Pointwise.Main](Main.lean) · [Pointwise.SpanningSections](SpanningSections.lean) · [Covers.Heights](../../../BaseField/Covers/Heights.lean) · [Points.TypicalPrime](../../../Points/TypicalPrime.lean) · [ModerateSize.Main](../Main.lean)
 
 ## Files here
 
@@ -59,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Points | 2 | [Pointwise/Main](Main.lean) → [Points/TypicalPrime](../../../Points/TypicalPrime.lean) |
 | Main.lean | 1 | [Pointwise/Main](Main.lean) → [ModerateSize/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

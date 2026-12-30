@@ -16,17 +16,55 @@ One exit from this directory is [GridConditions](GridConditions.lean), imported 
 
 [Chow/GridConditions](GridConditions.lean) → [Model/Chow](../../Definite/WangSpecialCase/Model/Chow.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GridConditions.lean](GridConditions.lean#L47) at line 47
+## Statement of `viewInv_view`
 
-~~~lean
-theorem exists_bounded (fix : ∀ g u : G, u.1 ∈ unseen → X.fibre (g * u) = X.fibre g) (off : ∀ b, On A.source.sitesᶜ (Y b)) (p : r.Pos) {W ε b κ : ℝ} (W0 : 0 < W)
-~~~
+In this directory, [Chow.VertexRestriction](VertexRestriction.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ThickCell.lean](ThickCell.lean#L118) at line 118
+- $( x \thinspace k )$
 
-~~~lean
-theorem Bounded.excess_cell_le₂ (bd : Bounded X A Y a x S V β κ ν) (tg : Target A Y a M κ' ν μ t q P) (hS : S ≤ A.source.space) (b : β ∈ Ioo 0 1) (e : 0 < ε) (κ0 : κ ≤ κ')
-~~~
+- $( i : \sigma )$
+
+- $( f )$
+
+The conclusion is
+
+$$
+\mathsf{viewInv} \thinspace x \thinspace k \thinspace i \thinspace ( \mathsf{view} \thinspace x \thinspace k \thinspace i \thinspace f ) = f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem viewInv_view
+    (x k)
+    (i : σ)
+    (f) :
+    viewInv x k i (view x k i f) = f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LowJets"]
+    m1["VertexRestriction"]
+    m2["VertexCover"]
+    m3["HermiteInterpolation"]
+    m4["SchwarzLemma"]
+    m5["BoxJetAxioms"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Chow.LowJets](LowJets.lean) · [Chow.VertexRestriction](VertexRestriction.lean) · [Grid.VertexCover](../Grid/VertexCover.lean) · [Chow.HermiteInterpolation](HermiteInterpolation.lean) · [Chow.SchwarzLemma](SchwarzLemma.lean) · [Kernel.BoxJetAxioms](../Kernel/BoxJetAxioms.lean)
 
 ## Files here
 
@@ -64,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Kernel | 4 | [Chow/GridSections](GridSections.lean) → [Kernel/KernelColengthCost](../Kernel/KernelColengthCost.lean) |
 | Definite | 2 | [Chow/GridConditions](GridConditions.lean) → [Model/Chow](../../Definite/WangSpecialCase/Model/Chow.lean) |
 | Main.lean | 2 | [Chow/GridConditions](GridConditions.lean) → [Deformation/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

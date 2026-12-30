@@ -16,17 +16,50 @@ One exit from this directory is [BernoulliBound](BernoulliBound.lean), imported 
 
 [ScaleFree/BernoulliBound](BernoulliBound.lean) → [Tiling/Purity](../Purity.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BernoulliBound.lean](BernoulliBound.lean#L121) at line 121
+## Statement of `le_span`
 
-~~~lean
-theorem exists_sq : ∃ r₂ : HeightedRankFunction (C × C) Unit,
-~~~
+In this directory, [ScaleFree.PencilImages](PencilImages.lean#L78) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PencilImages.lean](PencilImages.lean#L167) at line 167
+- $( a : \iota \to C )$
 
-~~~lean
-theorem N_fromCols_add_le {C R : Type} (r : HeightedRankFunction C R) (k : Tag R) {c₀ : C} (hc : ∀ c, r.BelowC c c₀) {ι σ : Type}
-~~~
+- $( v : \mathsf{Matrix} \thinspace \sigma \thinspace \iota \thinspace \mathbb{Q} )$
+
+The conclusion is
+
+$$
+\mathsf{pow} \thinspace \sigma \thinspace ( \rho . K \thinspace k ) \le \mathsf{span} \thinspace \rho \thinspace k \thinspace a \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_span
+    (a : ι → C)
+    (v : Matrix σ ι ℚ) :
+    pow σ (ρ.K k) ≤ span ρ k a v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Realization"]
+    m1["PencilImages"]
+    m2["RelativeLengthPower"]
+    m3["ColumnSums"]
+    m4["Purity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Tiling.Realization](../Realization.lean) · [ScaleFree.PencilImages](PencilImages.lean) · [DefinableSubmodules.RelativeLengthPower](../../Preliminaries/DefinableSubmodules/RelativeLengthPower.lean) · [RankRealization.ColumnSums](../RankRealization/ColumnSums.lean) · [Tiling.Purity](../Purity.lean)
 
 ## Files here
 
@@ -56,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Purity.lean | 2 | [ScaleFree/BernoulliBound](BernoulliBound.lean) → [Tiling/Purity](../Purity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [EveryField/RankI
 
 [GaloisDerivation/Main](Main.lean) → [RankInduction/GaloisDerivations](../../../AllFields/EveryField/RankInduction/GaloisDerivations.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L221) at line 221
+## Statement of `dual_isUnit_iff`
 
-~~~lean
-theorem exists_galois_of {A : D.Cls} {S : D.K.Lev} {𝔶 𝔭 : Ideal (𝒰 O D.K n)} (h : IsBase A 𝔶) (hS : D.IsLevel A.set S)
-~~~
+In this directory, [GaloisDerivation.DualNumbers](DualNumbers.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PseudocharacterDeformation.lean](PseudocharacterDeformation.lean#L48) at line 48
+- $\lbrace x : \mathsf{DualNumber} \thinspace K \rbrace$
 
-~~~lean
-theorem exists_deform {G : Type} [Group G] {K : Type} [CommRing K] [IsDomain K] [CharZero K] {n : ℕ}
-~~~
+The conclusion is
+
+$$
+\mathsf{IsUnit} \thinspace x \leftrightarrow \mathsf{IsUnit} \thinspace x . \mathsf{fst}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dual_isUnit_iff
+    {x : DualNumber K} :
+    IsUnit x ↔ IsUnit x.fst
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Completeness"]
+    m1["DualNumbers"]
+    m2["Representability"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CompleteLocalRings.Completeness](../../../SolubleLayers/Algebra/CompleteLocalRings/Completeness.lean) · [GaloisDerivation.DualNumbers](DualNumbers.lean) · [RankInduction.Representability](../../../AllFields/EveryField/RankInduction/Representability.lean) · [GaloisDerivation.Main](Main.lean)
 
 ## Files here
 
@@ -66,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [GaloisDerivation/Main](Main.lean) → [RankInduction/GaloisDerivations](../../../AllFields/EveryField/RankInduction/GaloisDerivations.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

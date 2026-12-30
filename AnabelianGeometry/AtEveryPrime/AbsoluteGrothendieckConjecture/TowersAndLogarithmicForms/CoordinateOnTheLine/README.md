@@ -16,17 +16,51 @@ One exit from this directory is [PlacesOverCusps](PlacesOverCusps.lean), importe
 
 [CoordinateOnTheLine/PlacesOverCusps](PlacesOverCusps.lean) → [TowerRestriction/Main](../../ProPIsomorphisms/TowerRestriction/Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PlacesOverCusps.lean](PlacesOverCusps.lean#L78) at line 78
+## Statement of `exists_fixedFieldPlace_top_eq_atEveryPrime`
 
-~~~lean
-theorem cuspBasePlace_injective_atEveryPrime (hF : T.Full) (hx : ∀ c, X.x c ≠ 1)
-~~~
+In this directory, [CoordinateOnTheLine.PlacesOverCusps](PlacesOverCusps.lean#L65) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CanonicalGeneratorsUnit.lean](CanonicalGeneratorsUnit.lean#L64) at line 64
+- $( b : \mathsf{Place} \thinspace ( \mathsf{Qb} \thinspace p ) \thinspace ( T . M \thinspace \top ) )$
 
-~~~lean
-theorem exists_unit_pw_canonicalCuspGenerator_atEveryPrime (hG : GaloisTheoryStatementAtEveryPrime p) (hL : GaussPointLambdaExistsAtEveryPrime p) (hC : Cus_Cut_atEveryPrime p) (T : PreAtEveryPrime A) (h…
-~~~
+Here $\mathbf{N1}$ denotes `fixedFieldPlaceAtEveryPrime`.
+
+The conclusion is
+
+$$
+\exists O : \mathsf{Place} \thinspace ( \mathsf{Qb} \thinspace p ) \thinspace T . \mathsf{KK} , \mathbf{N1} \thinspace T \thinspace \top \thinspace O = b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_fixedFieldPlace_top_eq_atEveryPrime
+    (b : Place (Qb p) (T.M ⊤)) :
+    ∃ O : Place (Qb p) T.KK, fixedFieldPlaceAtEveryPrime T ⊤ O = b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.Towers<br/>AndLogarithmicForms.CoordinateOnTheLine.PlacesOverCusps"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.TowersAnd<br/>LogarithmicForms.CoordinateOnTheLine.PlacesOverCusps"]
+    m2["Places"]
+    m3["Embedding"]
+    m4["ActionOnFunctionField"]
+    m5["CanonicalGeneratorsUnit"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CoordinateOnTheLine.PlacesOverCusps](../../../../AbsoluteGrothendieckConjecture/TowersAndLogarithmicForms/CoordinateOnTheLine/PlacesOverCusps.lean) · [CoordinateOnTheLine.PlacesOverCusps](PlacesOverCusps.lean) · [GaloisTheoryOfTower.Places](../GaloisTheoryOfTower/Places.lean) · [ProjectiveLine.Embedding](../ProjectiveLine/Embedding.lean) · [CoordinateOnTheLine.ActionOnFunctionField](ActionOnFunctionField.lean) · [CoordinateOnTheLine.CanonicalGeneratorsUnit](CanonicalGeneratorsUnit.lean)
 
 ## Files here
 
@@ -66,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenusBound | 6 | [CoordinateOnTheLine/ActionOnFunctionField](ActionOnFunctionField.lean) → [Conclusion/Main](../../GenusBound/Conclusion/Main.lean) |
 | ProPIsomorphisms | 6 | [CoordinateOnTheLine/ActionOnFunctionField](ActionOnFunctionField.lean) → [OneCusp/Main](../../ProPIsomorphisms/OneCusp/Main.lean) |
 | Main.lean | 1 | [CoordinateOnTheLine/Main](Main.lean) → [TowersAndLogarithmicForms/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

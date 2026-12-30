@@ -16,17 +16,49 @@ One exit from this directory is [ClassicalModularForms](ClassicalModularForms.le
 
 [Statement/ClassicalModularForms](ClassicalModularForms.lean) → [Classical/ParityComplexConjugationDeterminant](../CuspForms/Classical/ParityComplexConjugationDeterminant.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ClassicalModularForms.lean](ClassicalModularForms.lean#L12) at line 12
+## Statement of `exists_roots`
 
-~~~lean
-structure IsMaassForm (μ : ℂ) (f : ℍ → ℂ) : Prop where
-~~~
+In a related module on the import path, [AllPrimes.ProjectiveLineFixedPoints](../CuspForms/AllPrimes/ProjectiveLineFixedPoints.lean#L91) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnramifiedPrimes.lean](UnramifiedPrimes.lean#L10) at line 10
+- $( t \thinspace d : \mathbb{C} )$
 
-~~~lean
-def IsIrreducible {G : Type} {d : ℕ} (r : G → GL (Fin d) ℂ) : Prop :=
-~~~
+The conclusion is
+
+$$
+\exists \alpha \thinspace \beta , t = \alpha + \beta \land d = \alpha \cdot \beta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_roots
+    (t d : ℂ) :
+    ∃ α β, t = α + β ∧ d = α * β
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnramifiedPrimes"]
+    m1["ProjectiveLine<br/>FixedPoints"]
+    m2["AlgebraicCuspForms"]
+    m3["ClassicalModularForms"]
+    m4["ComparisonStatement"]
+    m5["Irreducible"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[Statement.UnramifiedPrimes](UnramifiedPrimes.lean) · [AllPrimes.ProjectiveLineFixedPoints](../CuspForms/AllPrimes/ProjectiveLineFixedPoints.lean) · [Statement.AlgebraicCuspForms](AlgebraicCuspForms.lean) · [Statement.ClassicalModularForms](ClassicalModularForms.lean) · [Eigenforms.ComparisonStatement](../../../Results/Clauses/AutomorphicForms/Eigenforms/ComparisonStatement.lean) · [AllPrimes.Irreducible](../CuspForms/AllPrimes/Irreducible.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 6 | [Statement/AlgebraicCovers](AlgebraicCovers.lean) → [LanglandsGroupUniqueness/Statement](../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/LanglandsGroupUniqueness/Statement.lean) |
 | Assembly | 3 | [Statement/Purity](Purity.lean) → [Purity/PurityTheorem](../Assembly/Purity/PurityTheorem.lean) |
 | SteinbergForms | 3 | [Statement/AlgebraicCovers](AlgebraicCovers.lean) → [TrueCovers/Defs](../../SteinbergForms/TrueCovers/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

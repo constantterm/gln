@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [Automorphic/Shim
 
 [Local/Main](Main.lean) → [Shimura/CuspBound](../CuspBound.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L202) at line 202
+## Statement of `Moves.exists`
 
-~~~lean
-theorem Fit.gram_wave_equation (n m) : X.gram v (n + 2) (m + 1) + X.gram v n (m + 1) = X.gram v (n + 1) (m + 2) + X.gram v (n + 1) m := by
-~~~
+In this directory, [Local.Lattice](Lattice.lean#L78) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaussWigner.lean](GaussWigner.lean#L111) at line 111
+- $\lbrace h : \mathsf{GAt} \thinspace v \rbrace$
 
-~~~lean
-theorem exists_away : ∃ 𝔫 : Ideal (𝓞 F), 𝔫 ≠ ⊥ ∧ ∀ (x x' : v.adicCompletion F) t t' y k, (∀ i, ev v (y i) = 0) → Away v 𝔫 k →
-~~~
+- $( m : \mathsf{Moves} \thinspace h \thinspace x \thinspace t \thinspace x^{\prime} \thinspace t^{\prime} )$
+
+- $( d : h . \mathsf{det} = 1 )$
+
+The conclusion is
+
+$$
+\exists k \in \mathsf{localLevel} \thinspace v \thinspace \top , h \cdot \mathsf{borelGL} \thinspace x \thinspace t = \mathsf{borelGL} \thinspace x^{\prime} \thinspace t^{\prime} \cdot k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Moves.exists
+    {h : GAt v}
+    (m : Moves h x t x' t')
+    (d : h.det = 1) :
+    ∃ k ∈ localLevel v ⊤, h * borelGL x t = borelGL x' t' * k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Digits"]
+    m1["Lattice"]
+    m2["Defs"]
+    m3["GaussWigner"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Local.Digits](Digits.lean) · [Local.Lattice](Lattice.lean) · [Shimura.Defs](../Defs.lean) · [Local.GaussWigner](GaussWigner.lean)
 
 ## Files here
 
@@ -56,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | CuspBound.lean | 1 | [Local/Main](Main.lean) → [Shimura/CuspBound](../CuspBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

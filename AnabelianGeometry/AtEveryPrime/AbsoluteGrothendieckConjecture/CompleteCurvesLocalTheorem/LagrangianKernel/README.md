@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [LagrangianKernel/Main](Main.lean) → [CompleteCurvesLocalTheorem/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `exists_cu_ne_zero₂_atEveryPrime`
 
-~~~lean
-theorem lagrangianKernel_holds_atEveryPrime (p : ℕ) [Fact p.Prime] : kernelIsLagrangianAtEveryPrime p :=
-~~~
+In this directory, [LagrangianKernel.WedgeVanishing](WedgeVanishing.lean#L51) gives the following theorem. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L10) at line 10
+The conclusion is
 
-~~~lean
-structure ConstantClassModuloVectorDataAtEveryPrime (p : ℕ) [Fact p.Prime] (h R : ℕ) extends PBAtEveryPrime p h where
-~~~
+$$
+\exists j , D . \mathsf{cu} \thinspace j \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_cu_ne_zero₂_atEveryPrime :
+    ∃ j, D.cu j ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Complete<br/>CurvesLocalTheorem.LagrangianKernel.WedgeVanishing"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.Complete<br/>CurvesLocalTheorem.LagrangianKernel.WedgeVanishing"]
+    m3["Representatives"]
+    m4["FormalSolutions"]
+    m5["TwistedAction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LagrangianKernel.Defs](Defs.lean) · [LagrangianKernel.WedgeVanishing](WedgeVanishing.lean) · [LagrangianKernel.WedgeVanishing](../../../../AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/LagrangianKernel/WedgeVanishing.lean) · [LevelRings.Representatives](../../ConstantClasses/LevelRings/Representatives.lean) · [LagrangianKernel.FormalSolutions](FormalSolutions.lean) · [InvariantFrame.TwistedAction](InvariantFrame/TwistedAction.lean)
 
 ## Subdirectories
 
@@ -73,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConstantClasses | 3 | [LagrangianKernel/Statement](Statement.lean) → [ConstantClasses/OneCusp](../ConstantClasses/OneCusp.lean) |
 | HomologyCharacter | 2 | [LagrangianKernel/Defs](Defs.lean) → [ConstantClasses/ModuleTransfer](../../HomologyCharacter/ClosedSurfaceGroups/ConstantClasses/ModuleTransfer.lean) |
 | Main.lean | 1 | [LagrangianKernel/Main](Main.lean) → [CompleteCurvesLocalTheorem/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

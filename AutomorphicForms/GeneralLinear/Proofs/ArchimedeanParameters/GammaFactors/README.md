@@ -16,17 +16,45 @@ One exit from this directory is [ComplexDivisor](ComplexDivisor.lean), imported 
 
 [GammaFactors/ComplexDivisor](ComplexDivisor.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ComplexDivisor.lean](ComplexDivisor.lean#L143) at line 143
+## Statement of `hRz`
 
-~~~lean
-theorem main : ComplexGammaQuotientDeterminesShifts → ComplexRealGammaQuotientComparison := by
-~~~
+In this directory, [GammaFactors.RealDivisor](RealDivisor.lean#L102) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Counting.lean](Counting.lean#L62) at line 62
+- $( w : \mathbb{C} )$
 
-~~~lean
-theorem main : ArchimedeanParameters.St_cnt := by
-~~~
+The conclusion is
+
+$$
+\mathsf{hR} \thinspace w = 0 \leftrightarrow \exists m : \mathbb{N} , w = - ( 2 \cdot m )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hRz
+    (w : ℂ) :
+    hR w = 0 ↔ ∃ m : ℕ, w = -(2 * m)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RealGammaFactors"]
+    m1["RealDivisor"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ArchimedeanParameters.RealGammaFactors](../../../ArchimedeanParameters/RealGammaFactors.lean) · [GammaFactors.RealDivisor](RealDivisor.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean)
 
 ## Files here
 
@@ -54,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 4 | [GammaFactors/ComplexDivisor](ComplexDivisor.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [Conclusion/Main](Main.lean) → [GenusBound/Hypotheses](../Hypotheses.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `curveOfGenusBound_of_hypotheses`
 
-~~~lean
-theorem curveOfGenusBound_of_hypotheses (h : In p) : CurveOfGenusBound p := by
-~~~
+In this directory, [Conclusion.Main](Main.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FreeSystem.lean](FreeSystem.lean#L56) at line 56
+- $( h : \mathsf{In} \thinspace p )$
 
-~~~lean
-theorem exists_freeSys_top (X : Ctx p) : ∃ (m : ℕ) (_ : m + 1 = 2 * X.g + X.n) (b : Fin m → (⊤ : Subgroup X.F)),
-~~~
+Here $\mathbf{N1}$ denotes `CurveOfGenusBound`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem curveOfGenusBound_of_hypotheses
+    (h : In p) :
+    CurveOfGenusBound p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FreeSystem"]
+    m1["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.GenusBound.Conclusion.Main"]
+    m2["TowersToLine.Main"]
+    m3["ActionOnFunctionField"]
+    m4["Hypotheses"]
+    m5["AtEveryPrime.AbsoluteGrothendieck<br/>Conjecture.GenusBound.Conclusion.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Conclusion.FreeSystem](FreeSystem.lean) · [Conclusion.Main](Main.lean) · [TowersToLine.Main](../../TowersToLine/Main.lean) · [CoordinateOnTheLine.ActionOnFunctionField](../../TowersAndLogarithmicForms/CoordinateOnTheLine/ActionOnFunctionField.lean) · [GenusBound.Hypotheses](../Hypotheses.lean) · [Conclusion.Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/GenusBound/Conclusion/Main.lean)
 
 ## Files here
 
@@ -59,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CompleteCurvesLocal | 1 | [Conclusion/PowerRootsAtPlace](PowerRootsAtPlace.lean) → [SurfaceGroupTowers/Notation](../../CompleteCurvesLocal/SurfaceGroupTowers/Notation.lean) |
 | Hypotheses.lean | 1 | [Conclusion/Main](Main.lean) → [GenusBound/Hypotheses](../Hypotheses.lean) |
 | UnramifiedTowers | 1 | [Conclusion/PowerRootsAtPlace](PowerRootsAtPlace.lean) → [OpenCurveQuotient/GaloisRestriction](../../UnramifiedTowers/OpenCurveQuotient/GaloisRestriction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

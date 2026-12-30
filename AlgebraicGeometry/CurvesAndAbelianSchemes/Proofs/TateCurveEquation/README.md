@@ -16,17 +16,44 @@ One exit from this directory is [Equation](Equation.lean), imported by [Elliptic
 
 [TateCurveEquation/Equation](Equation.lean) → [TateCurve/WeierstrassEquation](../../Theorems/EllipticCurves/TateCurve/WeierstrassEquation.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Equation.lean](Equation.lean#L11) at line 11
+## Statement of `solution`
 
-~~~lean
-theorem solution {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
-~~~
+In this directory, [TateCurveEquation.LineCoefficientsVanish](LineCoefficientsVanish.lean#L139) gives the following theorem. Section variables and instances remain in scope.
 
-From [DefectCoefficientsVanish.lean](DefectCoefficientsVanish.lean#L10) at line 10
+The conclusion is
 
-~~~lean
-theorem solution {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
-~~~
+$$
+\forall N \thinspace k : \mathbb{N} , 1 \le k \to k \le N \to \mathsf{lineCoeff} \thinspace N \thinspace k = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem solution :
+    ∀ N k : ℕ, 1 ≤ k → k ≤ N → lineCoeff N k = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["TateCurveEquation.<br/>LineCoefficientsVanish"]
+    m2["XCoordinatePeriodic"]
+    m3["YCoordinatePeriodic"]
+    m4["TateCurve.Line<br/>CoefficientsVanish"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Proofs.OpenCommand](../OpenCommand.lean) · [TateCurveEquation.LineCoefficientsVanish](LineCoefficientsVanish.lean) · [TateCurve.XCoordinatePeriodic](../../Theorems/EllipticCurves/TateCurve/XCoordinatePeriodic.lean) · [TateCurve.YCoordinatePeriodic](../../Theorems/EllipticCurves/TateCurve/YCoordinatePeriodic.lean) · [TateCurve.LineCoefficientsVanish](../../Theorems/EllipticCurves/TateCurve/LineCoefficientsVanish.lean)
 
 ## Files here
 
@@ -61,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Theorems | 9 | [TateCurveEquation/Equation](Equation.lean) → [TateCurve/WeierstrassEquation](../../Theorems/EllipticCurves/TateCurve/WeierstrassEquation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

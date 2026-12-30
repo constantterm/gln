@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/In
 
 [SeparatingCharacters/Main](Main.lean) → [InducedSystems/Main](../../../InducedSystems/Main.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L40) at line 40
+## Statement of `U_comm`
 
-~~~lean
-theorem main : St_gr := by
-~~~
+In this directory, [SeparatingCharacters.RightTranslation](RightTranslation.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OperatorPowers.lean](OperatorPowers.lean#L89) at line 89
+- $( h \thinspace h^{\prime} : G )$
 
-~~~lean
-theorem pow_bound {a : C(G, ℂ) →L[ℂ] C(G, ℂ)} (ha : Sym μ a) (f : C(G, ℂ)) (hf : a f ≠ 0) :
-~~~
+The conclusion is
+
+$$
+U \thinspace h \cdot U \thinspace h^{\prime} = U \thinspace h^{\prime} \cdot U \thinspace h
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem U_comm
+    (h h' : G) :
+    U h * U h' = U h' * U h
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DoubleCommutant"]
+    m1["RightTranslation"]
+    m2["OperatorPowers"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SeparatingCharacters.DoubleCommutant](DoubleCommutant.lean) · [SeparatingCharacters.RightTranslation](RightTranslation.lean) · [SeparatingCharacters.OperatorPowers](OperatorPowers.lean) · [SeparatingCharacters.Main](Main.lean)
 
 ## Files here
 
@@ -54,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | InducedSystems | 1 | [SeparatingCharacters/Main](Main.lean) → [InducedSystems/Main](../../../InducedSystems/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

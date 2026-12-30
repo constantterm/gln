@@ -16,17 +16,48 @@ One exit from this directory is [Rules](Rules.lean), imported by [EveryField/Ove
 
 [Measure/Rules](Rules.lean) → [OverconvergentScalars/ScalarUnit](../../../../AllFieldsProofs/EveryField/OverconvergentScalars/ScalarUnit.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Rules.lean](Rules.lean#L96) at line 96
+## Statement of `exists_classicalFunction_of_mem_doms`
 
-~~~lean
-theorem IsScal.map (h : IsScal C F S s b ι l c φ) (hf : IsCont (IsLocalRing.maximalIdeal Λ) φ) (le : φ.support ⊆ Vec.cpt K N)
-~~~
+In this directory, [Measure.Transposition](Transposition.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ScalarsOfSum.lean](ScalarsOfSum.lean#L148) at line 148
+- $\lbrace g \rbrace$
 
-~~~lean
-theorem IsScal.twist (h : IsScal C F S s b ι l c (ref Λ w)) (hι : IsPt p ι) (anti : StrictAnti w) (hb : ∀ i, 1 ≤ w i + b)
-~~~
+- $( m : g \in \mathsf{doms} \thinspace N \thinspace K \thinspace s \thinspace h )$
+
+The conclusion is
+
+$$
+\exists \Psi \thinspace P \thinspace Q , \mathsf{IsCc} \thinspace \Psi \land g = \mathsf{cfn} \thinspace F \thinspace s \thinspace \Psi \thinspace P \thinspace Q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_classicalFunction_of_mem_doms
+    {g}
+    (m : g ∈ doms N K s h) :
+    ∃ Ψ P Q, IsCc Ψ ∧ g = cfn F s Ψ P Q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DistributionRules"]
+    m1["Transposition"]
+    m2["Rules"]
+    m3["ScalarUnit"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Dirac.DistributionRules](../Dirac/DistributionRules.lean) · [Measure.Transposition](Transposition.lean) · [Measure.Rules](Rules.lean) · [OverconvergentScalars.ScalarUnit](../../../../AllFieldsProofs/EveryField/OverconvergentScalars/ScalarUnit.lean)
 
 ## Files here
 
@@ -65,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Classical | 2 | [Measure/PairOnMonomials](PairOnMonomials.lean) → [Classical/Proportionality](../Classical/Proportionality.lean) |
 | CriticalModule | 2 | [Measure/PairOnMonomials](PairOnMonomials.lean) → [CriticalModule/Overconvergence](../CriticalModule/Overconvergence.lean) |
 | Analyticity | 1 | [Measure/BoundedSets](BoundedSets.lean) → [Analyticity/Gluing](../Analyticity/Gluing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [RayAndDigitCone](RayAndDigitCone.lean), importe
 
 [DigitChart/RayAndDigitCone](RayAndDigitCone.lean) → [ExactJets/Level](../../WittJets/ExactJets/Level.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RayAndDigitCone.lean](RayAndDigitCone.lean#L119) at line 119
+## Statement of `windowIndicator_eq_zero_or_one`
 
-~~~lean
-theorem exists_residueRay_opposite_highDigits (hE : Unif fun ω α => E α ω) {B : Blk} (hB : B.GeneratesBlock fun ω α => E α ω) :
-~~~
+In this directory, [DigitChart.DigitModel](DigitModel.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L15) at line 15
+- $( \eta \thinspace l \thinspace \mu : \mathbb{R} )$
 
-~~~lean
-def XiV (W : ResData p) (n : ℕ) {σ : Type} [Fintype σ] (E : σ → NameSampleSpace → ZMod (p ^ n)) : W.M.F :=
-~~~
+Here $\mathbf{N1}$ denotes `windowIndicator`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace \eta \thinspace l \thinspace \mu = 0 \lor \mathbf{N1} \thinspace \eta \thinspace l \thinspace \mu = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem windowIndicator_eq_zero_or_one
+    (η l μ : ℝ) :
+    windowIndicator η l μ = 0 ∨ windowIndicator η l μ = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NearCurves"]
+    m1["DigitModel"]
+    m2["Plane"]
+    m3["DigitBandCharts"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[DigitChart.NearCurves](NearCurves.lean) · [DigitChart.DigitModel](DigitModel.lean) · [DigitChart.Plane](Plane.lean) · [JetTheory.DigitBandCharts](../DigitBandCharts.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | DigitBandCharts.lean | 3 | [DigitChart/Defs](Defs.lean) → [JetTheory/DigitBandCharts](../DigitBandCharts.lean) |
 | WittJets | 3 | [DigitChart/RayAndDigitCone](RayAndDigitCone.lean) → [FrameLaws/GradingEnds](../../WittJets/ExactJets/FrameLaws/GradingEnds.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

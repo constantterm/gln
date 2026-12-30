@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [PCurvature/Frobe
 
 [Semistability/Main](Main.lean) → [Frobenius/UnitRoots](../UnitRoots.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `tensor_mul`
 
-~~~lean
-theorem eventually_det_ne_zero (T' : Framed R ι κ m b)
-~~~
+In this directory, [Semistability.Minors](Minors.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ShortRows.lean](ShortRows.lean#L12) at line 12
+- $( M : \mathsf{Matrix} \thinspace \alpha \thinspace \beta \thinspace R )$
 
-~~~lean
-theorem exists_row (hp : p ≠ 0) (h : Cartier p T T' G) (hG : G.det = 0) (ss : ∀ n ≤ Fintype.card ι, Semistable T' n (n * ((b + 1) * (2 * b + 1)))) :
-~~~
+- $( N : \mathsf{Matrix} \thinspace \beta \thinspace \gamma \thinspace R )$
+
+The conclusion is
+
+$$
+\mathsf{tensor} \thinspace n \thinspace ( M \cdot N ) = \mathsf{tensor} \thinspace n \thinspace M \cdot \mathsf{tensor} \thinspace n \thinspace N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tensor_mul
+    (M : Matrix α β R)
+    (N : Matrix β γ R) :
+    tensor n (M * N) = tensor n M * tensor n N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Minors"]
+    m2["RowTensors"]
+    m3["BoundedDegreeRelation"]
+    m4["ShortRows"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Frobenius.Basic](../Basic.lean) · [Semistability.Minors](Minors.lean) · [Semistability.RowTensors](RowTensors.lean) · [CrystalLimit.BoundedDegreeRelation](../CrystalLimit/BoundedDegreeRelation.lean) · [Semistability.ShortRows](ShortRows.lean)
 
 ## Files here
 
@@ -56,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | UnitRoots.lean | 1 | [Semistability/Main](Main.lean) → [Frobenius/UnitRoots](../UnitRoots.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

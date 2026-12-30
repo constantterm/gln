@@ -16,17 +16,49 @@ One exit from this directory is [VeluMap](VeluMap.lean), imported by [ModularCur
 
 [Assembly/VeluMap](VeluMap.lean) → [GaloisOrbits/InvariantsTransport](../../../ZilberPink/ModularCurves/GaloisOrbits/InvariantsTransport.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [VeluMap.lean](VeluMap.lean#L134) at line 134
+## Statement of `e10`
 
-~~~lean
-theorem twoTorsionFieldDegreeLe_holds₂ : TwoTorsionFieldDegreeLe := TaylorEvaluationLemmas.twoTorsionFieldDegreeLe_holds
-~~~
+In this directory, [Assembly.CyclicSubgroupBoundReduction](CyclicSubgroupBoundReduction.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CyclicSubgroupBoundExplicit.lean](CyclicSubgroupBoundExplicit.lean#L96) at line 96
+- $( \mathsf{fr} : \mathsf{Frame} \thinspace W )$
 
-~~~lean
-theorem explicit_cyclicSubgroupBound_of_cyclicSubgroupBound : IsogenyEstimate.F.F4 := by
-~~~
+The conclusion is
+
+$$
+\mathsf{fr} . e \thinspace 1 - \mathsf{fr} . e \thinspace 0 \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem e10
+    (fr : Frame W) :
+    fr.e 1 - fr.e 0 ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CyclicSubgroup<br/>BoundExplicit"]
+    m1["CyclicSubgroup<br/>BoundReduction"]
+    m2["AuxiliaryStatements"]
+    m3["Statements"]
+    m4["SmallSumBound"]
+    m5["CyclicSubgroupBound"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Assembly.CyclicSubgroupBoundExplicit](CyclicSubgroupBoundExplicit.lean) · [Assembly.CyclicSubgroupBoundReduction](CyclicSubgroupBoundReduction.lean) · [Assembly.AuxiliaryStatements](AuxiliaryStatements.lean) · [Assembly.Statements](Statements.lean) · [Assembly.SmallSumBound](SmallSumBound.lean) · [Assembly.CyclicSubgroupBound](CyclicSubgroupBound.lean)
 
 ## Files here
 
@@ -78,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ZilberPink | 5 | [Assembly/CyclicSubgroupBoundExplicit](CyclicSubgroupBoundExplicit.lean) → [GaloisOrbits/Statements](../../../ZilberPink/ModularCurves/GaloisOrbits/Statements.lean) |
 | IsogenyEstimate | 2 | [Assembly/TorsionGaloisInvarianceOfAdditivity](TorsionGaloisInvarianceOfAdditivity.lean) → [IsogenyEstimate/LatticeOfCyclicSubgroup](../IsogenyEstimate/LatticeOfCyclicSubgroup.lean) |
 | LegendreCurve | 2 | [Assembly/Statements](Statements.lean) → [LegendreCurve/Frame](../LegendreCurve/Frame.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

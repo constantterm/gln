@@ -16,11 +16,55 @@ One exit from this directory is [Statement](Statement.lean), imported by [Effect
 
 [Size/Statement](Statement.lean) → [Polynomials/MinimalPolynomialDegree](../Polynomials/MinimalPolynomialDegree.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L10) at line 10
+## Statement of `le_apply`
 
-~~~lean
-structure Based : Type 1 where
-~~~
+In a related module on the import path, [Size.Cramer](../../../HeightInequalities/Effective/Size/Cramer.lean#L72) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace G : \mathbb{N} \to \mathbb{N} \rbrace$
+
+- $( \mathsf{hG} : \mathsf{Good} \thinspace G )$
+
+- $( b : \mathbb{N} )$
+
+The conclusion is
+
+$$
+b \le G \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_apply
+    {G : ℕ → ℕ}
+    (hG : Good G)
+    (b : ℕ) :
+    b ≤ G b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Cramer"]
+    m2["Bound"]
+    m3["MinimalPolynomialDegree"]
+    m4["Defs"]
+    m5["KernelMinor"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m1 --> m5
+```
+
+[Size.Statement](Statement.lean) · [Size.Cramer](../../../HeightInequalities/Effective/Size/Cramer.lean) · [Effective.Bound](../Bound.lean) · [Polynomials.MinimalPolynomialDegree](../Polynomials/MinimalPolynomialDegree.lean) · [Effective.Defs](../Defs.lean) · [Fibre.KernelMinor](../../../HeightInequalities/Towers/Fibre/KernelMinor.lean)
 
 ## Files here
 
@@ -48,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Defs.lean | 1 | [Size/Statement](Statement.lean) → [Effective/Defs](../Defs.lean) |
 | Polynomials | 1 | [Size/Statement](Statement.lean) → [Polynomials/MinimalPolynomialDegree](../Polynomials/MinimalPolynomialDegree.lean) |
 | Syzygy | 1 | [Size/Statement](Statement.lean) → [Syzygy/LinearSystems](../../../Syzygy/LinearSystems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

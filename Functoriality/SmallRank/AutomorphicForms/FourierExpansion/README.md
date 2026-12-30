@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [PadicGroups/Gene
 
 [FourierExpansion/Main](Main.lean) → [GenericRepresentations/ShalikaGenericity](../../PadicGroups/GenericRepresentations/ShalikaGenericity.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `sq_inj`
 
-~~~lean
-theorem inFlathL' (hn : 1 ≤ n) (ψ : GlobalAddCharacter F S0) (l : LeviMeasureData F S0 n) : FlathUniquenessGL ψ l :=
-~~~
+In this directory, [FourierExpansion.SatakeBound](SatakeBound.lean#L68) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PartialWhittaker.lean](PartialWhittaker.lean#L1229) at line 1229
+- $\lbrace x \thinspace y : \mathsf{Fin} \thinspace n \to F \rbrace$
 
-~~~lean
-theorem exists_summable_bound_fA_on_compact {K : Set (X F S0 n)} (hK : IsCompact K) : ∃ u : (Fin n → F) → ℝ, Summable u ∧
-~~~
+- $( h : \mathsf{sq} \thinspace x = \mathsf{sq} \thinspace y )$
+
+The conclusion is
+
+$$
+x = y \lor x = - y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sq_inj
+    {x y : Fin n → F}
+    (h : sq x = sq y) :
+    x = y ∨ x = -y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PartialWhittaker"]
+    m1["SatakeBound"]
+    m2["UnramifiedHeckeOperators"]
+    m3["PureTensors"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FourierExpansion.PartialWhittaker](PartialWhittaker.lean) · [FourierExpansion.SatakeBound](SatakeBound.lean) · [FourierExpansion.UnramifiedHeckeOperators](UnramifiedHeckeOperators.lean) · [ConstantTerms.PureTensors](../ConstantTerms/PureTensors.lean) · [FourierExpansion.Main](Main.lean)
 
 ## Files here
 
@@ -61,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PadicGroups | 2 | [FourierExpansion/Main](Main.lean) → [GenericRepresentations/ShalikaGenericity](../../PadicGroups/GenericRepresentations/ShalikaGenericity.lean) |
 | Assembly | 1 | [FourierExpansion/Main](Main.lean) → [AnalyticHypotheses/FourierJacobiUniqueness](../../Assembly/AnalyticHypotheses/FourierJacobiUniqueness.lean) |
 | HarmonicAnalysis | 1 | [FourierExpansion/PartialWhittaker](PartialWhittaker.lean) → [WeilRepresentation/PoissonSummation](../../HarmonicAnalysis/WeilRepresentation/PoissonSummation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

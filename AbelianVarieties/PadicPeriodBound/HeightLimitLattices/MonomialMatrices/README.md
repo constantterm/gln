@@ -16,17 +16,44 @@ One exit from this directory is [Statement](Statement.lean), imported by [Height
 
 [MonomialMatrices/Statement](Statement.lean) → [Atoms/Statement](../Atoms/Statement.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L41) at line 41
+## Statement of `sub_X`
 
-~~~lean
-@[simp] theorem one_b : (1 : Aff R C S).b = 0 := rfl
-~~~
+In this directory, [MonomialMatrices.Substitution](Substitution.lean#L52) gives the following theorem. Section variables and instances remain in scope.
 
-From [Laws.lean](Laws.lean#L202) at line 202
+The conclusion is
 
-~~~lean
-theorem tauStatement_holds : MonomialMatrixTauStatement := ⟨Ta.tauP, Ta.shiftP⟩
-~~~
+$$
+\mathsf{sub} \thinspace T \thinspace ( X : V \to \mathsf{MvPolynomial} \thinspace V \thinspace S ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sub_X :
+    sub T (X : V → MvPolynomial V S) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Substitution"]
+    m2["Laws"]
+    m3["GridConditions"]
+    m4["MonomialCounts"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[MonomialMatrices.Statement](Statement.lean) · [MonomialMatrices.Substitution](Substitution.lean) · [MonomialMatrices.Laws](Laws.lean) · [MonomialMatrices.GridConditions](GridConditions.lean) · [MonomialMatrices.MonomialCounts](MonomialCounts.lean)
 
 ## Files here
 
@@ -62,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GradedLattices | 2 | [MonomialMatrices/Laws](Laws.lean) → [GradedLattices/ShearInterpolation](../../GradedLattices/ShearInterpolation.lean) |
 | JetGap | 2 | [MonomialMatrices/GridInvariance](GridInvariance.lean) → [Gap/LevelEstimates](../../JetGap/Gap/LevelEstimates.lean) |
 | UniformVariables | 1 | [MonomialMatrices/Statement](Statement.lean) → [UniformVariables/FlatsAndTails](../UniformVariables/FlatsAndTails.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

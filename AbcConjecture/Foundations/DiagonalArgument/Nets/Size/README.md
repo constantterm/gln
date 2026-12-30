@@ -16,17 +16,45 @@ One exit from this directory is [ButterflySum](ButterflySum.lean), imported by [
 
 [Size/ButterflySum](ButterflySum.lean) → [Nets/Size](../Size.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ButterflySum.lean](ButterflySum.lean#L97) at line 97
+## Statement of `unit_add_self`
 
-~~~lean
-lemma budget_coverNet_indicator_sum_weight_le {a : (ι → F) → J → F} (ha : ∀ j, Lit (a · j)) (σ : ℕ) (hJ : card J ≤ 2 ^ T) :
-~~~
+In this directory, [Size.ButterflySum](ButterflySum.lean#L19) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AdderTreeThermometerCode.lean](AdderTreeThermometerCode.lean#L135) at line 135
+- $( i : \mathbb{N} )$
 
-~~~lean
-lemma thermometerCode_net {n w : ℕ} {a : (ι → F) → Fin w → F} {o : (ι → F) → Fin n → F} (ha : ∀ i, Lit (a · i))
-~~~
+The conclusion is
+
+$$
+\mathsf{unit} \thinspace T \thinspace i + \mathsf{unit} \thinspace T \thinspace i = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma unit_add_self
+    (i : ℕ) :
+    unit T i + unit T i = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdderTreeThermometerCode"]
+    m1["ButterflySum"]
+    m2["Size"]
+    m3["CellRewriting"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Size.AdderTreeThermometerCode](AdderTreeThermometerCode.lean) · [Size.ButterflySum](ButterflySum.lean) · [Nets.Size](../Size.lean) · [Diagonalization.CellRewriting](../../Diagonalization/CellRewriting.lean)
 
 ## Files here
 
@@ -52,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Size.lean | 1 | [Size/ButterflySum](ButterflySum.lean) → [Nets/Size](../Size.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

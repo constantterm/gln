@@ -16,17 +16,52 @@ One exit from this directory is [NormalSubgroup](NormalSubgroup.lean), imported 
 
 [HochschildSerre/NormalSubgroup](NormalSubgroup.lean) → [Unipotent/Main](../Unipotent/Main.lean) → … 16 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [NormalSubgroup.lean](NormalSubgroup.lean#L17) at line 17
+## Statement of `deg0`
 
-~~~lean
-theorem kills_of_normal {R Γ I A : Type} [CommRing R] [Group Γ] [AddCommGroup A] [Module R A] {Φ : Sys R Γ I A}
-~~~
+In this directory, [HochschildSerre.GhostLemma](GhostLemma.lean#L276) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InducedChains.lean](InducedChains.lean#L12) at line 12
+- $\lbrace u : ( \mathsf{bar} \thinspace \tau ) . \mathsf{Ch} \rbrace$
 
-~~~lean
-theorem exists_cover {R Γ I A : Type} [CommRing R] [Group Γ] [AddCommGroup A] [Module R A] {Φ : ArtinAllFields.Ch.Sys R Γ I A}
-~~~
+- $( \mathsf{hu} : u \in \mathbf{N1} . X \thinspace 0 )$
+
+Here $\mathbf{N1}$ denotes `DifferentialGrading`.
+
+The conclusion is
+
+$$
+\exists x , u = ( \mathsf{bar} \thinspace \tau ) . \mathsf{of} \thinspace [ 1 ] \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deg0
+    {u : (bar τ).Ch}
+    (hu : u ∈ DifferentialGrading.X 0) :
+    ∃ x, u = (bar τ).of [1] x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Syzygy"]
+    m1["GhostLemma"]
+    m2["NormalSubgroup"]
+    m3["BoundFromFiniteSubgroups"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Chains.Syzygy](../../../../AllFields/Chains/Syzygy.lean) · [HochschildSerre.GhostLemma](GhostLemma.lean) · [HochschildSerre.NormalSubgroup](NormalSubgroup.lean) · [OrdinaryChains.BoundFromFiniteSubgroups](../../../../AllFields/Complexes/OrdinaryChains/BoundFromFiniteSubgroups.lean) · [Unipotent.Main](../Unipotent/Main.lean)
 
 ## Files here
 
@@ -54,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Unipotent | 1 | [HochschildSerre/NormalSubgroup](NormalSubgroup.lean) → [Unipotent/Main](../Unipotent/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

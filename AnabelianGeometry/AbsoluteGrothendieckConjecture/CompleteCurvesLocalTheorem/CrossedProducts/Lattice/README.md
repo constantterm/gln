@@ -16,17 +16,62 @@ One exit from this directory is [OpenStabiliserGenerators](OpenStabiliserGenerat
 
 [Lattice/OpenStabiliserGenerators](OpenStabiliserGenerators.lean) → [Towers/TowerFromParts](../Towers/TowerFromParts.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [OpenStabiliserGenerators.lean](OpenStabiliserGenerators.lean#L12) at line 12
+## Statement of `algebraic_functions_congr`
 
-~~~lean
-theorem pt_Gens (p : ℕ) [Fact p.Prime] (h : In p) : GeneratorsOpenStabiliser p := by
-~~~
+In this directory, [Lattice.FormPullback](FormPullback.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LatticeSpan.lean](LatticeSpan.lean#L64) at line 64
+- $\lbrace V : \mathsf{Subgroup} \thinspace X . F \rbrace$
 
-~~~lean
-theorem algebraicFormsSpan_holds₆ (p : ℕ) [Fact p.Prime] (h : In p) : AlgebraicFormsSpan p := by
-~~~
+- $\lbrace w \thinspace w^{\prime} : X . F \to \mathbb{C} \mathbf{N1} [ p ] \rbrace$
+
+$$
+( \mathsf{hw} : w \in \mathsf{WeightOneHoms}_{2} \thinspace A \thinspace V )
+$$
+
+- $( h : \forall v \in V , w \thinspace v = w^{\prime} \thinspace v )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+w^{\prime} \in \mathsf{WeightOneHoms}_{2} \thinspace A \thinspace V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem algebraic_functions_congr
+    {V : Subgroup X.F}
+    {w w' : X.F → ℂ_[p]}
+    (hw : w ∈ WeightOneHoms₂ A V)
+    (h : ∀ v ∈ V, w v = w' v) :
+    w' ∈ WeightOneHoms₂ A V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["FormPullback"]
+    m2["Statements"]
+    m3["Part02"]
+    m4["Main"]
+    m5["HyperplanePoint"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CompleteCurveTowers.Defs](../../../NonsplitCompleteCurves/CrossedProductTowers/CompleteCurveTowers/Defs.lean) · [Lattice.FormPullback](FormPullback.lean) · [Classes.Statements](../Classes/Statements.lean) · [Notation.Part02](../Notation/Part02.lean) · [Lattice.Main](Main.lean) · [Lattice.HyperplanePoint](HyperplanePoint.lean)
 
 ## Files here
 
@@ -62,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HomologyCharacter | 5 | [Lattice/LatticeSpan](LatticeSpan.lean) → [TowerPoints/Lattice](../../../HomologyCharacter/ClosedSurfaceGroups/TowerPoints/Lattice.lean) |
 | Towers | 3 | [Lattice/LatticeSpan](LatticeSpan.lean) → [Towers/TowerFromParts](../Towers/TowerFromParts.lean) |
 | TowerClasses | 1 | [Lattice/FormPullback](FormPullback.lean) → [TowerClasses/ClassFromTower](../TowerClasses/ClassFromTower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

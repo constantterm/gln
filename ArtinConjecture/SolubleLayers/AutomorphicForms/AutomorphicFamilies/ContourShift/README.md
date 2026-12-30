@@ -16,17 +16,44 @@ One exit from this directory is [MeasureShift](MeasureShift.lean), imported by [
 
 [ContourShift/MeasureShift](MeasureShift.lean) → [AutomorphicFamilies/CommonShift](../CommonShift.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [MeasureShift.lean](MeasureShift.lean#L72) at line 72
+## Statement of `y_le`
 
-~~~lean
-theorem nu_le (E : ℝ) : ∃ K, ∀ i, 2 ≤ W.T i → ∀ Φ r, 0 ≤ r → Test W c i Φ (W.T i ^ E * r) → ∀ σ, W.ι i ≤ σ → σ ≤ c.y →
-~~~
+In this directory, [ContourShift.PolynomialBounds](PolynomialBounds.lean#L52) gives the following theorem. Section variables and instances remain in scope.
 
-From [PolynomialBounds.lean](PolynomialBounds.lean#L156) at line 156
+The conclusion is
 
-~~~lean
-theorem polyBounded_pairFactor (D : IsHolomorphicPolyBounded W c) (a b) : Good fun (q : Q W c m) s => W.pf 0 (q.π a, s a) (q.π b, s b) := by
-~~~
+$$
+0 \lt c . y \land c . y \le 1 / 20
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem y_le :
+    0 < c.y ∧ c.y ≤ 1 / 20
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AbstractAxioms"]
+    m1["PolynomialBounds"]
+    m2["MeasureShift"]
+    m3["ClassicalGroups"]
+    m4["CommonShift"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[MeanValueTheory.AbstractAxioms](../../../../GaloisFields/Statements/MeanValueTheory/AbstractAxioms.lean) · [ContourShift.PolynomialBounds](PolynomialBounds.lean) · [ContourShift.MeasureShift](MeasureShift.lean) · [LoopEquations.ClassicalGroups](../../GaussianMoments/LoopEquations/ClassicalGroups.lean) · [AutomorphicFamilies.CommonShift](../CommonShift.lean)
 
 ## Files here
 
@@ -53,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | CommonShift.lean | 1 | [ContourShift/MeasureShift](MeasureShift.lean) → [AutomorphicFamilies/CommonShift](../CommonShift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

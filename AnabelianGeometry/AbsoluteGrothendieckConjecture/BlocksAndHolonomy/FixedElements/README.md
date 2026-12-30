@@ -16,11 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [FixedElements/Main](Main.lean) → [BlocksAndHolonomy/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L68) at line 68
+## Statement of `isometryFixedField_holds₂`
 
-~~~lean
-theorem isometryFixedField_holds₂ : IsometryFixedField p := by
-~~~
+In this directory, [FixedElements.Main](Main.lean#L68) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `IsometryFixedField`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isometryFixedField_holds₂ :
+    IsometryFixedField p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TwistedInvariants"]
+    m1["FixedElements.Main"]
+    m2["GaussFieldsAndJets"]
+    m3["BlockDefs"]
+    m4["BlocksAndHolonomy.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TwistedCohomology.TwistedInvariants](../../GaussFieldsAbelConverse/TwistedCohomology/TwistedInvariants.lean) · [FixedElements.Main](Main.lean) · [SenDataSplitting.GaussFieldsAndJets](../../SenDataSplitting/GaussFieldsAndJets.lean) · [BlocksAndHolonomy.BlockDefs](../BlockDefs.lean) · [BlocksAndHolonomy.Main](../Main.lean)
 
 ## Files here
 
@@ -48,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [FixedElements/Main](Main.lean) → [BlocksAndHolonomy/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

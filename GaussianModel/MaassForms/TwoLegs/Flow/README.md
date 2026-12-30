@@ -16,17 +16,45 @@ One exit from this directory is [Congruence](Congruence.lean), imported by [Line
 
 [Flow/Congruence](Congruence.lean) → [Box/FlowCode](../../../SteinbergRankThree/Line/Box/FlowCode.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Congruence.lean](Congruence.lean#L136) at line 136
+## Statement of `conj_conj`
 
-~~~lean
-theorem exists_bdl_near_value_ht_le (e : 0 < ε) : ∃ C, ∀ s > 0, ∃ Y, Bdl Y ∧ dist Y (value 𝓦.toMatrices u X s 0) ≤ ε ∧ ht Y ≤ C * s := by
-~~~
+In this directory, [Flow.Congruence](Congruence.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CountInvariance.lean](CountInvariance.lean#L142) at line 142
+- $( g^{\prime} )$
 
-~~~lean
-theorem count_mul (X : Marked F L) (D) (p : 0 < s) : count 𝓦.toMatrices X s (s * D) = s * count 𝓦.toMatrices X 1 D := by
-~~~
+The conclusion is
+
+$$
+\mathsf{conj} \thinspace g \thinspace ( \mathsf{conj} \thinspace g^{\prime} \thinspace X ) = \mathsf{conj} \thinspace ( g \cdot g^{\prime} ) \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_conj
+    (g') :
+    conj g (conj g' X) = conj (g * g') X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CountInvariance"]
+    m1["Congruence"]
+    m2["Main"]
+    m3["FlowCode"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Flow.CountInvariance](CountInvariance.lean) · [Flow.Congruence](Congruence.lean) · [Flow.Main](Main.lean) · [Box.FlowCode](../../../SteinbergRankThree/Line/Box/FlowCode.lean)
 
 ## Files here
 
@@ -60,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SteinbergRankThree | 2 | [Flow/Congruence](Congruence.lean) → [Box/FlowCode](../../../SteinbergRankThree/Line/Box/FlowCode.lean) |
 | Main.lean | 1 | [Flow/Main](Main.lean) → [TwoLegs/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

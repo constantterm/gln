@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [RankTwo/Lift/Mai
 
 [BoundedHeight/Main](Main.lean) → [Lift/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `mono`
 
-~~~lean
-theorem TwistedBlocks.hasTwisted (h : TwistedBlocks) (kits : HasBoundedDegreeFamilies 𝓛) (frames : 𝓛.HasFrames) (pages : 𝓛.HasSeparatingSections) {C} (sections : 𝓛.Sections C) :
-~~~
+In this directory, [BoundedHeight.NearlyFixingExchange](NearlyFixingExchange.lean#L72) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SystemCopies.lean](SystemCopies.lean#L95) at line 95
+- $( l : X \le Y )$
 
-~~~lean
-theorem exists_factor {X : Sys (Fun E)} (x : X.Over (𝓛.neutral.image (Fun.const E)) (surface S j).field) (deg g) (v : V.Countable) (l : 0 ≤ deg) :
-~~~
+The conclusion is
+
+$$
+\tau \thinspace X \le \tau \thinspace Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mono
+    (l : X ≤ Y) :
+    τ X ≤ τ Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ScalarCancellation"]
+    m1["NearlyFixingExchange"]
+    m2["Basic"]
+    m3["LengthsAndDimensions"]
+    m4["HallSubspace"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[BoundedHeight.ScalarCancellation](ScalarCancellation.lean) · [BoundedHeight.NearlyFixingExchange](NearlyFixingExchange.lean) · [Heights.Basic](../../Heights/Basic.lean) · [Basic.LengthsAndDimensions](../Basic/LengthsAndDimensions.lean) · [BoundedHeight.HallSubspace](HallSubspace.lean)
 
 ## Subdirectories
 
@@ -74,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FixedFrame | 9 | [Parameters/BalancedFrames](Parameters/BalancedFrames.lean) → [FixedFrame/BasisChoice](../FixedFrame/BasisChoice.lean) |
 | NearModule | 2 | [BoundedHeight/SystemCopies](SystemCopies.lean) → [Ruzsa/LiftedFixed](../NearModule/Ruzsa/LiftedFixed.lean) |
 | Main.lean | 1 | [BoundedHeight/Main](Main.lean) → [Lift/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

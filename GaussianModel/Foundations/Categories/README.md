@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [GaussianModel/Fo
 
 [Categories/Main](Main.lean) → [Foundations/RiemannHypothesisAndCodes](../RiemannHypothesisAndCodes.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L23) at line 23
+## Statement of `mem_bot`
 
-~~~lean
-theorem theoremB : TheoremB := fun Z _ π F τ lie ind c lip f => by
-~~~
+In this directory, [Categories.Subobjects](Subobjects.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TameProducts.lean](TameProducts.lean#L43) at line 43
+- $\lbrace a \rbrace$
 
-~~~lean
-theorem bounded_tensor {E F : ∀ n, C n} (b : ∀ n, IsBundle (E n)) : (∃ r, ∀ᶠ n in hyperfilter ℕ, rank (E n) ≤ r) →
-~~~
+The conclusion is
+
+$$
+a \in \mathsf{elems} \thinspace ( \bot : \mathsf{Subobject} \thinspace E ) \leftrightarrow a = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_bot
+    {a} :
+    a ∈ elems (⊥ : Subobject E) ↔ a = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Constants"]
+    m1["Subobjects"]
+    m2["Sections"]
+    m3["Distance"]
+    m4["TermInequalities"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[CategoriesAndStructures.Constants](../CategoriesAndStructures/Constants.lean) · [Categories.Subobjects](Subobjects.lean) · [Statement.Sections](../Statement/Sections.lean) · [FirstLimit.Distance](FirstLimit/Distance.lean) · [LimitCategory.TermInequalities](LimitCategory/TermInequalities.lean)
 
 ## Subdirectories
 
@@ -70,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | RiemannHypothesisAndCodes.lean | 1 | [Categories/Main](Main.lean) → [Foundations/RiemannHypothesisAndCodes](../RiemannHypothesisAndCodes.lean) |
 | Statement | 1 | [Categories/TameProducts](TameProducts.lean) → [Statement/LimitCategory](../Statement/LimitCategory.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [SenOperator/Main](Main.lean) → [HodgeTateWeights/EigensectionCount](../EigensectionCount.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L22) at line 22
+## Statement of `abelianizationCoord_gen_atEveryPrime`
 
-~~~lean
-theorem senOperator_end_atEveryPrime : End_Cut_atEveryPrime p := by
-~~~
+In this directory, [SenOperator.EigenHomomorphisms](EigenHomomorphisms.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PowerSeriesOperator.lean](PowerSeriesOperator.lean#L134) at line 134
+- $( r \thinspace s : \mathsf{Fin} \thinspace M . R )$
 
-~~~lean
-theorem senMatrixExists_proof_atEveryPrime : SenMatrixExistsAtEveryPrime p := by
-~~~
+Here $\mathbf{N1}$ denotes `abelianizationCoordAtEveryPrime`, $\mathbf{N2}$ denotes `_`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace M \thinspace ( M . b \thinspace r ) \thinspace s = ( \mathsf{Pi} . \mathsf{single} \thinspace r \thinspace ( 1 : \mathbb{Z} \mathbf{N2} [ p ] ) : \mathsf{Fin} \thinspace M . R \to \mathbb{Z} \mathbf{N2} [ p ] ) \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem abelianizationCoord_gen_atEveryPrime
+    (r s : Fin M.R) :
+    abelianizationCoordAtEveryPrime M (M.b r) s = (Pi.single r (1 : ℤ_[p]) : Fin M.R → ℤ_[p]) s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["EigenHomomorphisms"]
+    m2["ConstantTerm<br/>Representation"]
+    m3["FunctionSpace"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[HodgeTateWeights.Statement](../Statement.lean) · [SenOperator.EigenHomomorphisms](EigenHomomorphisms.lean) · [SenOperator.ConstantTermRepresentation](../../../../AbsoluteGrothendieckConjecture/HodgeTateWeights/SenOperator/ConstantTermRepresentation.lean) · [HodgeTate.FunctionSpace](../../../../AbsoluteGrothendieckConjecture/OpenGroupSplitting/HodgeTate/FunctionSpace.lean) · [SenOperator.Main](Main.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EigensectionCount.lean | 2 | [SenOperator/Main](Main.lean) → [HodgeTateWeights/EigensectionCount](../EigensectionCount.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

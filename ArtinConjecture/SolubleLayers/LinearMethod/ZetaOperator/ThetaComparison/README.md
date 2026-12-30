@@ -16,17 +16,48 @@ One exit from this directory is [Global](Global.lean), imported by [LinearMethod
 
 [ThetaComparison/Global](Global.lean) → [ZetaOperator/ThetaComparison](../ThetaComparison.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Global.lean](Global.lean#L127) at line 127
+## Statement of `push_push`
 
-~~~lean
-theorem IsEntry.symbol_eq {d d' n a b} {x : Data p (Idx F N) d d'} (h : IsEntry Z s 𝒱 w Φ a b x) (φ : AdelicMatrix K N → ℂ)
-~~~
+In this directory, [ThetaComparison.AbsoluteCoboundary](AbsoluteCoboundary.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Centre.lean](Centre.lean#L118) at line 118
+- $( a \thinspace b : \mathsf{GL} \thinspace J \thinspace \mathbb{C} )$
 
-~~~lean
-theorem ker_move (hw : ∀ σ i, 1 ≤ 𝒱.wt i + w σ ↔ side σ.2 = s) {Φ : ∀ v, GL (Fin N) (𝒦 v) → ℂ} (hΦ : ∀ v, IsCc (Φ v)) (τ) (a a' : FiniteAdelicGeneralLinear₂ K N) (b) :
-~~~
+- $( \alpha )$
+
+The conclusion is
+
+$$
+\mathsf{push} \thinspace a \thinspace ( \mathsf{push} \thinspace b \thinspace \alpha ) = \mathsf{push} \thinspace ( a \cdot b ) \thinspace \alpha
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem push_push
+    (a b : GL J ℂ)
+    (α) :
+    push a (push b α) = push (a * b) α
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Kernel"]
+    m1["AbsoluteCoboundary"]
+    m2["Global"]
+    m3["Coordinates"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ZetaOperator.Kernel](../Kernel.lean) · [ThetaComparison.AbsoluteCoboundary](AbsoluteCoboundary.lean) · [ThetaComparison.Global](Global.lean) · [TameConstantTerm.Coordinates](../../../../AllFields/EveryField/Operators/TameConstantTerm/Coordinates.lean)
 
 ## Files here
 
@@ -62,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFields | 3 | [ThetaComparison/AbsoluteCoboundary](AbsoluteCoboundary.lean) → [TameConstantTerm/Coordinates](../../../../AllFields/EveryField/Operators/TameConstantTerm/Coordinates.lean) |
 | ThetaComparison.lean | 2 | [ThetaComparison/Centre](Centre.lean) → [ZetaOperator/ThetaComparison](../ThetaComparison.lean) |
 | AllFieldsProofs | 1 | [ThetaComparison/Equivariance](Equivariance.lean) → [KatzCocycleTransfer/HermitianMetric](../../../../AllFieldsProofs/LFunctions/KatzCocycleTransfer/HermitianMetric.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [KollarPrincipalization](KollarPrincipalization.
 
 [Resolution/KollarPrincipalization](KollarPrincipalization.lean) → [ProperCorrespondences/HironakaChowLemma](../../../Results/AllFields/ProperCorrespondences/HironakaChowLemma.lean) → [ProperCorrespondences/Main](../../../Results/AllFields/ProperCorrespondences/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [KollarPrincipalization.lean](KollarPrincipalization.lean#L86) at line 86
+## Statement of `toChartSetup_isExtractionBlowup`
 
-~~~lean
-theorem isPrincAlg_kollarPrincipalization : IsPrincAlg kollarPrincipalization.{u} :=
-~~~
+In this directory, [Resolution.ChartExtract](ChartExtract.lean#L364) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Extract.lean](Extract.lean#L278) at line 278
+- $( S : \mathsf{ExtractSetup} \thinspace k \thinspace Y \thinspace \mathsf{pY} )$
 
-~~~lean
-@[simp] theorem rawSeq_center (h : S.IsExtractionBlowup) (i : ℕ) :
-~~~
+Here $\mathbf{N1}$ denotes `IsExtractionBlowup`.
+
+The conclusion is
+
+$$
+S . \mathsf{toChartSetup} . \mathbf{N1} \leftrightarrow S . \mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem toChartSetup_isExtractionBlowup
+    (S : ExtractSetup k Y pY) :
+    S.toChartSetup.IsExtractionBlowup ↔ S.IsExtractionBlowup
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Extract"]
+    m1["ChartExtract"]
+    m2["BlowupBasic"]
+    m3["Transforms"]
+    m4["KollarPrincipalization"]
+    m5["ChartBlowup"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Resolution.Extract](Extract.lean) · [Resolution.ChartExtract](ChartExtract.lean) · [Blowup.BlowupBasic](../Blowup/BlowupBasic.lean) · [Blowup.Transforms](../Blowup/Transforms.lean) · [Resolution.KollarPrincipalization](KollarPrincipalization.lean) · [Resolution.ChartBlowup](ChartBlowup.lean)
 
 ## Files here
 
@@ -86,5 +120,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MainTheorem.lean | 14 | [Resolution/AffineCase](AffineCase.lean) → [Resolution/MainTheorem](../MainTheorem.lean) |
 | Principalization | 10 | [Resolution/SeqEquiv](SeqEquiv.lean) → [ClosedEmbedding/ClosedEmbeddingCodim](../Principalization/ClosedEmbedding/ClosedEmbeddingCodim.lean) |
 | Blowup | 2 | [Resolution/Extract](Extract.lean) → [Blowup/NoetherianBlowup](../Blowup/NoetherianBlowup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [BlockEulerRelation](BlockEulerRelation.lean), i
 
 [GaussMap/BlockEulerRelation](BlockEulerRelation.lean) → [ThetaHeight/GaussMapHeight](../../../../AbelianVarieties/ThetaHeight/GaussMapHeight.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BlockEulerRelation.lean](BlockEulerRelation.lean#L26) at line 26
+## Statement of `freeField_le_quotField`
 
-~~~lean
-theorem blocksWithoutFree : BlocksWithoutFree := by
-~~~
+In this directory, [GaussMap.ComponentDerivations](ComponentDerivations.lean#L111) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L147) at line 147
+- $( M : S . \mathsf{Model} \thinspace \mathsf{lead} )$
 
-~~~lean
-theorem gauss_of (calculus : CalcOExists) (dual : DualExists) (contraction : Contraction) (gate : UniversalFrameBoundOf)
-~~~
+The conclusion is
+
+$$
+\mathsf{freeField} \thinspace M \le \mathsf{quotField} \thinspace M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem freeField_le_quotField
+    (M : S.Model lead) :
+    freeField M ≤ quotField M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["ComponentDerivations"]
+    m2["Homogenisation"]
+    m3["GaussMapHeight"]
+    m4["BlockEulerRelation"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[GaussMap.Statement](Statement.lean) · [GaussMap.ComponentDerivations](ComponentDerivations.lean) · [VojtaInequality.Homogenisation](../../HeightInequalities/Effective/VojtaInequality/Homogenisation.lean) · [ThetaHeight.GaussMapHeight](../../../../AbelianVarieties/ThetaHeight/GaussMapHeight.lean) · [GaussMap.BlockEulerRelation](BlockEulerRelation.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Effective | 2 | [GaussMap/Main](Main.lean) → [Effective/Statement](../Effective/Statement.lean) |
 | UniformHeightBounds | 2 | [GaussMap/Statement](Statement.lean) → [UniformHeightBounds/Frames](../../UniformHeightBounds/Frames.lean) |
 | Motives | 1 | [GaussMap/Main](Main.lean) → [CanonicalLifts/VojtaGaussMapStatement](../../../../Motives/AbelianVarieties/ClassicalResults/Heights/CanonicalLifts/VojtaGaussMapStatement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

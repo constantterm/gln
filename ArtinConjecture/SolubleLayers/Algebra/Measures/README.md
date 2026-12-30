@@ -16,17 +16,47 @@ One exit from this directory is [ExpansionLemmas](ExpansionLemmas.lean), importe
 
 [Measures/ExpansionLemmas](ExpansionLemmas.lean) → [CharacterMainConjecture/TaylorCoefficients](../../CharacterMainConjecture/TaylorCoefficients.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ExpansionLemmas.lean](ExpansionLemmas.lean#L165) at line 165
+## Statement of `form_eq_zero`
 
-~~~lean
-theorem exists_form (θ : R) (X Y : ι → R) (e : ι → R →+* R)
-~~~
+In this directory, [Measures.Remainder](Remainder.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExpansionFree.lean](ExpansionFree.lean#L57) at line 57
+- $\lbrace x : \mathsf{Iwasawa} \thinspace B \thinspace G \rbrace$
 
-~~~lean
-theorem exists_form_of_free [Fintype ι] [DecidableEq ι] {τ φ : ι → G} (hg : IsFreeFamily p (Sum.elim τ φ))
-~~~
+The conclusion is
+
+$$
+\mathsf{form} \thinspace A \thinspace x = 0 \leftrightarrow x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem form_eq_zero
+    {x : Iwasawa B G} :
+    form A x = 0 ↔ x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Integral"]
+    m1["Remainder"]
+    m2["RemainderComplexes"]
+    m3["HeightTwo"]
+    m4["Kernel"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Measures.Integral](Integral.lean) · [Measures.Remainder](Remainder.lean) · [LinearAlgebra.RemainderComplexes](../LinearAlgebra/RemainderComplexes.lean) · [Measures.HeightTwo](HeightTwo.lean) · [IwasawaAlgebra.Kernel](../IwasawaAlgebra/Kernel.lean)
 
 ## Files here
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SelmerGroups | 4 | [Measures/ExpansionFree](ExpansionFree.lean) → [Kurihara/FreeLevels](../../SelmerGroups/Kurihara/FreeLevels.lean) |
 | AllFields | 2 | [Measures/ExpansionLemmas](ExpansionLemmas.lean) → [VanishingOrder/Arc](../../../AllFields/BaseChange/VanishingOrder/Arc.lean) |
 | CharacterMainConjecture | 2 | [Measures/ExpansionLemmas](ExpansionLemmas.lean) → [CharacterMainConjecture/TaylorCoefficients](../../CharacterMainConjecture/TaylorCoefficients.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

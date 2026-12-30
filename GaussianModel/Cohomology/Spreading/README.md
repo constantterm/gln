@@ -16,17 +16,53 @@ One exit from this directory is [Equations](Equations.lean), imported by [Variet
 
 [Spreading/Equations](Equations.lean) → [WeilCohomology/MapsDefinedByForms](../../Varieties/WeilCohomology/MapsDefinedByForms.lean) → … 10 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Equations.lean](Equations.lean#L103) at line 103
+## Statement of `exists_out`
 
-~~~lean
-theorem exists_presents : ∃ m : Map ((X.extend K).ruled h) ((X.ruled h).extend K), m.Linear ∧
-~~~
+In this directory, [Spreading.FibredSubschemes](FibredSubschemes.lean#L101) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L149) at line 149
+- $( e : F . \nu \thinspace d = j )$
 
-~~~lean
-theorem isCov_primitive (hd : X.PureDim (2 * m)) (hg : X.Ample g) (z : mult (logLine g) ⊚ φ = 0) : IsCov ((-1 : ℝ) ^ m • φᵀ ⊚ φ) := by
-~~~
+- $\lbrace z : Z \rbrace$
+
+- $( h : z \in Z . \mathsf{deg} \thinspace d )$
+
+The conclusion is
+
+$$
+\exists y : F . \mathsf{row} \thinspace Z \thinspace j , F . \mathsf{out} \thinspace y = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_out
+    (e : F.ν d = j)
+    {z : Z}
+    (h : z ∈ Z.deg d) :
+    ∃ y : F.row Z j, F.out y = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Koszul"]
+    m1["FibredSubschemes"]
+    m2["VectorBundleAction"]
+    m3["Pullback"]
+    m4["ResolutionByPullbacks"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Spreading.Koszul](Koszul.lean) · [Spreading.FibredSubschemes](FibredSubschemes.lean) · [LineBundles.VectorBundleAction](../Classes/LineBundles/VectorBundleAction.lean) · [Classes.Pullback](../Classes/Pullback.lean) · [Spreading.ResolutionByPullbacks](ResolutionByPullbacks.lean)
 
 ## Files here
 
@@ -69,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Weil | 3 | [Spreading/GenericClasses](GenericClasses.lean) → [Weil/HyperplaneSection](../Weil/HyperplaneSection.lean) |
 | Motive | 1 | [Spreading/Main](Main.lean) → [Motive/PrimitiveProjectors](../Motive/PrimitiveProjectors.lean) |
 | Varieties | 1 | [Spreading/Equations](Equations.lean) → [WeilCohomology/MapsDefinedByForms](../../Varieties/WeilCohomology/MapsDefinedByForms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [FreeModules](FreeModules.lean), imported by [Ar
 
 [Sheaves/FreeModules](FreeModules.lean) → [RootRings/ToricVarieties](../../RootRings/ToricVarieties.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FreeModules.lean](FreeModules.lean#L215) at line 215
+## Statement of `lies_site`
 
-~~~lean
-theorem mat_box {u v x y} (p : 𝓧.C.deg u x) (q : 𝓨.C.deg v y) (i j) :
-~~~
+In this directory, [Sheaves.FiniteHeightSubspaces](FiniteHeightSubspaces.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteHeightSubspaces.lean](FiniteHeightSubspaces.lean#L136) at line 136
+- $\lbrace S : \mathsf{Set} \thinspace \mathsf{Site} \rbrace$
 
-~~~lean
-theorem total_apply (φ : ∀ u w, Matrix (I u) (I w) Tame) (v w) : total φ v w = ∑ u, v u ᵥ* φ u w := by simp [total]
-~~~
+- $\lbrace s : \mathsf{Site} \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{Lies} \thinspace S \thinspace s \leftrightarrow s \in S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lies_site
+    {S : Set Site}
+    {s : Site} :
+    Lies S s ↔ s ∈ S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaugeHomology"]
+    m1["FiniteHeightSubspaces"]
+    m2["RanksAndHeights"]
+    m3["FreeModules"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[GradedModules.GaugeHomology](../../GradedModules/GaugeHomology.lean) · [Sheaves.FiniteHeightSubspaces](FiniteHeightSubspaces.lean) · [Lattices.RanksAndHeights](../../Lattices/RanksAndHeights.lean) · [Sheaves.FreeModules](FreeModules.lean)
 
 ## Files here
 
@@ -56,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RootRings | 1 | [Sheaves/FreeModules](FreeModules.lean) → [RootRings/ToricVarieties](../../RootRings/ToricVarieties.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

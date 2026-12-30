@@ -16,11 +16,49 @@ One exit from this directory is [Statement](Statement.lean), imported by [Statem
 
 [VanishingBelowMiddleDegree/Statement](Statement.lean) → [LocalGlobalCompatibility/HeckeRingsGaloisPoints](../../../../Reciprocity/RegularWeight/Statements/LocalGlobalCompatibility/HeckeRingsGaloisPoints.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L8) at line 8
+## Statement of `mkQ_sub_eq_zero`
 
-~~~lean
-def HasImagQuadraticSplitAtTwo (F : Type) [Field F] : Prop := ∃ (d : ℕ) (δ : F), d % 8 = 7 ∧ δ ^ 2 = -(d : F)
-~~~
+In a related module on the import path, [UnitaryU22.SiegelParabolic](../../AutomorphicForms/UnitaryU22/SiegelParabolic.lean#L1100) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace y \thinspace z : \mathsf{MonoidAlgebra} \thinspace S \thinspace G \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{mkQ} \thinspace L \thinspace y = \mathsf{mkQ} \thinspace L \thinspace z \leftrightarrow y - z \in L . \mathsf{ideal}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mkQ_sub_eq_zero
+    {y z : MonoidAlgebra S G} :
+    mkQ L y = mkQ L z ↔ y - z ∈ L.ideal
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["SiegelParabolic"]
+    m2["DoubleCosetFunctions"]
+    m3["ProjectiveLineGluing"]
+    m4["HeckeRingsGaloisPoints"]
+    m5["Vanishing"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[VanishingBelowMiddleDegree.Statement](Statement.lean) · [UnitaryU22.SiegelParabolic](../../AutomorphicForms/UnitaryU22/SiegelParabolic.lean) · [VanishingBelowMiddleDegree.DoubleCosetFunctions](../../Assembly/VanishingBelowMiddleDegree/DoubleCosetFunctions.lean) · [ProjectiveSpace.ProjectiveLineGluing](../../Schemes/ProjectiveSpace/ProjectiveLineGluing.lean) · [LocalGlobalCompatibility.HeckeRingsGaloisPoints](../../../../Reciprocity/RegularWeight/Statements/LocalGlobalCompatibility/HeckeRingsGaloisPoints.lean) · [MiddleDegreeVanishing.Vanishing](../../../../Reciprocity/RegularWeight/Statements/MiddleDegreeVanishing/Vanishing.lean)
 
 ## Files here
 
@@ -50,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 1 | [VanishingBelowMiddleDegree/Statement](Statement.lean) → [UnitaryU22/SiegelParabolic](../../AutomorphicForms/UnitaryU22/SiegelParabolic.lean) |
 | ModuliSpaces | 1 | [VanishingBelowMiddleDegree/Statement](Statement.lean) → [ComplexUniformisation/DomainDimension](../../ModuliSpaces/ComplexUniformisation/DomainDimension.lean) |
 | Schemes | 1 | [VanishingBelowMiddleDegree/Statement](Statement.lean) → [Correspondences/Compactification](../../Schemes/Correspondences/Compactification.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

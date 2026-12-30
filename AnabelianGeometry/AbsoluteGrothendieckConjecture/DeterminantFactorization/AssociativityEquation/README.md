@@ -16,17 +16,48 @@ One exit from this directory is [Embedding](Embedding.lean), imported by [Absolu
 
 [AssociativityEquation/Embedding](Embedding.lean) → [DeterminantFactorization/AssociativityTheorem](../AssociativityTheorem.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Embedding.lean](Embedding.lean#L42) at line 42
+## Statement of `derivation_theta_eq_kappa_entry`
 
-~~~lean
-theorem as_Emb : EmbeddingStatement := by
-~~~
+In this directory, [AssociativityEquation.PartialDerivatives](PartialDerivatives.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L35) at line 35
+- $( M : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace K )$
 
-~~~lean
-theorem as_main : AssociativityEquationRigidity := by
-~~~
+- $( j \thinspace l : \mathsf{Fin} \thinspace n )$
+
+Here $\mathbf{N1}$ denotes `as_`.
+
+The conclusion is
+
+$$
+S . D \thinspace l \thinspace ( \mathbf{N1} \theta \thinspace S \thinspace M \thinspace j ) = S . \kappa \thinspace ( M \thinspace j \thinspace l )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem derivation_theta_eq_kappa_entry
+    (M : Matrix (Fin n) (Fin n) K)
+    (j l : Fin n) :
+    S.D l (as_θ S M j) = S.κ (M j l)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PartialDerivatives"]
+    m1["Main"]
+    m2["AssociativityTheorem"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[AssociativityEquation.PartialDerivatives](PartialDerivatives.lean) · [AssociativityEquation.Main](Main.lean) · [DeterminantFactorization.AssociativityTheorem](../AssociativityTheorem.lean)
 
 ## Files here
 
@@ -55,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AssociativityTheorem.lean | 2 | [AssociativityEquation/Embedding](Embedding.lean) → [DeterminantFactorization/AssociativityTheorem](../AssociativityTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

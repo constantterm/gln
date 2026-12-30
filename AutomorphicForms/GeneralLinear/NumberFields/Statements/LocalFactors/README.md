@@ -16,17 +16,47 @@ One exit from this directory is [Newforms](Newforms.lean), imported by [Statemen
 
 [LocalFactors/Newforms](Newforms.lean) → [Complements/Theorem](../Complements/Theorem.lean) → [Newforms/Main](../../../../../Results/Clauses/AutomorphicForms/Newforms/Main.lean) → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Newforms.lean](Newforms.lean#L230) at line 230
+## Statement of `fst_eq_one_iff_archPart_eq_one`
 
-~~~lean
-theorem free : Free where
-~~~
+In this directory, [LocalFactors.NewformsComparison](NewformsComparison.lean#L82) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RankinSelberg.lean](RankinSelberg.lean#L163) at line 163
+- $( x : \mathsf{Ad} \thinspace K )$
 
-~~~lean
-theorem group [Footing] (W : CommonWitness) (K : Type) [Field K] [NumberField K] (g : Good K) : Group Good W.L K := by
-~~~
+The conclusion is
+
+$$
+x . 1 = 1 \leftrightarrow \mathsf{pinf} \thinspace x = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fst_eq_one_iff_archPart_eq_one
+    (x : Ad K) :
+    x.1 = 1 ↔ pinf x = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NewformsStatement"]
+    m1["NewformsComparison"]
+    m2["GodementJacquetConstants"]
+    m3["CharacterCombinations"]
+    m4["Newforms"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LocalFactors.NewformsStatement](NewformsStatement.lean) · [LocalFactors.NewformsComparison](NewformsComparison.lean) · [LocalFactors.GodementJacquetConstants](GodementJacquetConstants.lean) · [ClassicalConverseTheorem.CharacterCombinations](../../LFunctions/ClassicalConverseTheorem/CharacterCombinations.lean) · [LocalFactors.Newforms](Newforms.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Complements | 4 | [LocalFactors/Newforms](Newforms.lean) → [Complements/Theorem](../Complements/Theorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

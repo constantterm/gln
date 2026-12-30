@@ -16,11 +16,49 @@ One exit from this directory is [Measure](Measure.lean), imported by [LinearMeth
 
 [Global/Measure](Measure.lean) → [Characters/GlobalVectors](../GlobalVectors.lean) → … 13 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Measure.lean](Measure.lean#L18) at line 18
+## Statement of `IsBasic.coeff_zero`
 
-~~~lean
-theorem exists_meas (F : ∀ v, Loc.Model 𝔰.𝔈 (𝒦 v)) (hX : X.Along g) {G : Subgroup GQ} (hG : K.fixingSubgroup = G) (le : G ≤ biquadraticSubgroup B)
-~~~
+In a related module on the import path, [Families.AutomorphicTwists](../../Families/AutomorphicTwists.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( v : \mathsf{QPlace} )$
+
+The conclusion is
+
+$$
+( \pi . H \thinspace B . \iota \thinspace v ) . \mathsf{coeff} \thinspace 0 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsBasic.coeff_zero
+    (v : QPlace) :
+    (π.H B.ι v).coeff 0 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AutomorphicTwists"]
+    m1["Measure"]
+    m2["Existence"]
+    m3["GaloisCriticalValue"]
+    m4["GlobalVectors"]
+    m5["AlgebraicCharacters"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[Families.AutomorphicTwists](../../Families/AutomorphicTwists.lean) · [Global.Measure](Measure.lean) · [ZetaOperator.Existence](../../ZetaOperator/Existence.lean) · [ZetaOperator.GaloisCriticalValue](../../ZetaOperator/GaloisCriticalValue.lean) · [Characters.GlobalVectors](../GlobalVectors.lean) · [LimitFields.AlgebraicCharacters](../../../../LinearMethod/Families/LimitFields/AlgebraicCharacters.lean)
 
 ## Files here
 
@@ -47,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GlobalVectors.lean | 1 | [Global/Measure](Measure.lean) → [Characters/GlobalVectors](../GlobalVectors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

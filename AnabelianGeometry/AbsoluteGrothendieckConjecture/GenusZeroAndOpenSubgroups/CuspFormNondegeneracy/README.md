@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [ProPCurveGroup/W
 
 [CuspFormNondegeneracy/Main](Main.lean) → [Weights/ZeroOrOne](../../ProPCurveGroup/Weights/ZeroOrOne.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `cuspForm_l_conj`
 
-~~~lean
-theorem cuspidalFormNondegenerate_holds : CuspidalFormNondegenerate p := cuspidalFormNondegenerate_of_comapHoms p fun _ => comapHomsGivenByValues_holds p
-~~~
+In this directory, [CuspFormNondegeneracy.Nondegenerate](Nondegenerate.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HeisenbergMaps.lean](HeisenbergMaps.lean#L93) at line 93
+- $( l : X \to \mathsf{ZMod} \thinspace p )$
 
-~~~lean
-theorem free_heis (V : Subgroup D) {R : ℕ} (a : Fin R → V) (hS : FreeSys p V R a)
-~~~
+- $( \mathsf{hl} : l \in \mathbf{N1} \thinspace p \thinspace X )$
+
+- $( a \thinspace b : X )$
+
+Here $\mathbf{N1}$ denotes `locallyConstantHomsZMod`.
+
+The conclusion is
+
+$$
+l \thinspace ( a \cdot b \cdot a^{-1} ) = l \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cuspForm_l_conj
+    (l : X → ZMod p)
+    (hl : l ∈ locallyConstantHomsZMod p X)
+    (a b : X) :
+    l (a * b * a⁻¹) = l b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HeisenbergMaps"]
+    m1["Nondegenerate"]
+    m2["OpenSubgroupRank"]
+    m3["MarkedSystems"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CuspFormNondegeneracy.HeisenbergMaps](HeisenbergMaps.lean) · [CuspFormNondegeneracy.Nondegenerate](Nondegenerate.lean) · [UniformWeights.OpenSubgroupRank](../../ClosedSurfaceWeights/UniformWeights/OpenSubgroupRank.lean) · [EquivariantQuotient.MarkedSystems](../EquivariantQuotient/MarkedSystems.lean) · [CuspFormNondegeneracy.Main](Main.lean)
 
 ## Files here
 
@@ -62,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CompleteCurvesLocalTheorem | 1 | [CuspFormNondegeneracy/HeisenbergMaps](HeisenbergMaps.lean) → [FixedWeightOneVectors/AbelianisationCoordinates](../../CompleteCurvesLocalTheorem/ClosedSurfaceGroups/FixedWeightOneVectors/AbelianisationCoordinates.lean) |
 | DeterminantFactorization | 1 | [CuspFormNondegeneracy/Main](Main.lean) → [CuspidalDouble/OpenSubgroupType](../../DeterminantFactorization/CuspidalDouble/OpenSubgroupType.lean) |
 | ProPCurveGroup | 1 | [CuspFormNondegeneracy/Main](Main.lean) → [Weights/ZeroOrOne](../../ProPCurveGroup/Weights/ZeroOrOne.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

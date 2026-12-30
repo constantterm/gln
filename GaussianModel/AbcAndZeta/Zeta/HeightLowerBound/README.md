@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [AbcAndZeta/Zeta/
 
 [HeightLowerBound/Main](Main.lean) → [Zeta/CastelnuovoSeveri](../CastelnuovoSeveri.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L292) at line 292
+## Statement of `IsLargePrime.four_le`
 
-~~~lean
-theorem primeSide_le_of_nearHeightLEOn [Nonempty γ] {E : Fin K → ℝ}
-~~~
+In this directory, [HeightLowerBound.Main](Main.lean#L195) gives the following theorem. Section variables and instances remain in scope.
 
-From [RandomVector.lean](RandomVector.lean#L38) at line 38
+The conclusion is
 
-~~~lean
-theorem exists_digitPoint_coneAdd_info_eq {ω : Basis Gal(L/ℚ) ℤ (𝓞 L)} {Q : ℝ}
-~~~
+$$
+2 \cdot 2 \le Q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsLargePrime.four_le :
+    2 * 2 ≤ Q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RandomVector"]
+    m1["Main"]
+    m2["PrimeSums"]
+    m3["ApproximateHeightBound"]
+    m4["CastelnuovoSeveri"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[HeightLowerBound.RandomVector](RandomVector.lean) · [HeightLowerBound.Main](Main.lean) · [Artin.PrimeSums](../../../../ForMathlib/LFunction/Artin/PrimeSums.lean) · [Zeta.ApproximateHeightBound](../ApproximateHeightBound.lean) · [Zeta.CastelnuovoSeveri](../CastelnuovoSeveri.lean)
 
 ## Files here
 
@@ -55,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | CastelnuovoSeveri.lean | 1 | [HeightLowerBound/Main](Main.lean) → [Zeta/CastelnuovoSeveri](../CastelnuovoSeveri.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Contains](Contains.lean), imported by [Grothend
 
 [Galois/Contains](Contains.lean) → [Independence/Fields](../Independence/Fields.lean) → [Independence/Varieties](../Independence/Varieties.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Contains.lean](Contains.lean#L216) at line 216
+## Statement of `mem_multiples`
 
-~~~lean
-theorem pCurvatureMem_galoisLie {n : ℕ} {A : Derivation k L L → Matrix (Fin n) (Fin n) L}
-~~~
+In this directory, [Galois.Contains](Contains.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Chevalley.lean](Chevalley.lean#L199) at line 199
+- $\lbrace z : L \rbrace$
 
-~~~lean
-theorem AlgebraicGroup.exists_subspace {L : Type} [Field L] {n : ℕ} (H : AlgebraicGroup L n) :
-~~~
+The conclusion is
+
+$$
+z \in \mathsf{multiples} \thinspace B \thinspace p \leftrightarrow \exists b \in B , p \cdot b = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_multiples
+    {z : L} :
+    z ∈ multiples B p ↔ ∃ b ∈ B, p * b = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Frobenius"]
+    m1["Contains"]
+    m2["Fields"]
+    m3["Converse"]
+    m4["PLinear"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Basic.Frobenius](../Basic/Frobenius.lean) · [Galois.Contains](Contains.lean) · [Independence.Fields](../Independence/Fields.lean) · [Model.Converse](../Model/Converse.lean) · [Independence.PLinear](../Independence/PLinear.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Independence | 3 | [Galois/Chevalley](Chevalley.lean) → [Independence/Fields](../Independence/Fields.lean) |
 | Main.lean | 2 | [Galois/Group](Group.lean) → [GrothendieckKatz/Main](../Main.lean) |
 | Model | 2 | [Galois/Contains](Contains.lean) → [Model/Converse](../Model/Converse.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

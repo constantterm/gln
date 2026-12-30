@@ -16,17 +16,50 @@ One exit from this directory is [Specialize](Specialize.lean), imported by [ProP
 
 [Nearby/Specialize](Specialize.lean) → [Bound/Main](../Main.lean) → [ProPReciprocityLaw/Main](../../Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Specialize.lean](Specialize.lean#L12) at line 12
+## Statement of `map_aeval_of_mem_fixing`
 
-~~~lean
-theorem approximationSpecializes : ApproximationSpecializes := by
-~~~
+In this directory, [Nearby.Conjugates](Conjugates.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L14) at line 14
+- $( h \tau : \tau \in \mathsf{fixing} \thinspace \mathsf{io} \thinspace t )$
 
-~~~lean
-theorem nearbyConjugatesAgree (hP : ExistsPresentation) (hW : SameImagesOfPresentation) :
-~~~
+- $( P : \mathsf{MvPolynomial} \thinspace \sigma \thinspace \mathbb{Z} )$
+
+The conclusion is
+
+$$
+\tau \thinspace ( \mathsf{aeval} \thinspace t \thinspace P ) = \mathsf{aeval} \thinspace t \thinspace P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem map_aeval_of_mem_fixing
+    (hτ : τ ∈ fixing io t)
+    (P : MvPolynomial σ ℤ) :
+    τ (aeval t P) = aeval t P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Presentation"]
+    m1["Conjugates"]
+    m2["Point"]
+    m3["Base"]
+    m4["Steps"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Bound.Presentation](../Presentation.lean) · [Nearby.Conjugates](Conjugates.lean) · [Nearby.Point](Point.lean) · [Nearby.Base](Base.lean) · [Window.Steps](../Window/Steps.lean)
 
 ## Files here
 
@@ -63,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Index | 2 | [Nearby/Base](Base.lean) → [Taylor/Sequence](../../Index/Taylor/Sequence.lean) |
 | Main.lean | 2 | [Nearby/Main](Main.lean) → [Bound/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

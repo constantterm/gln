@@ -16,17 +16,44 @@ One exit from this directory is [Jets](Jets.lean), imported by [AllRanks/Descent
 
 [Hom/Jets](Jets.lean) → [Descent/PeriodicStepCost](../../../AllRanks/Descent/PeriodicStepCost.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Jets.lean](Jets.lean#L155) at line 155
+## Statement of `exists_pos`
 
-~~~lean
-theorem point_eq (m : T ∈ v.frames) (w : 0 < T.width) (h : ∀ ψ : Profile G, p (T.K (ψ.about v.pt)) = σ (T.K (ψ.about y))) (a : v.field A) :
-~~~
+In this directory, [Hom.Haar](Haar.lean#L60) gives the following theorem. Section variables and instances remain in scope.
 
-From [Haar.lean](Haar.lean#L60) at line 60
+The conclusion is
 
-~~~lean
-theorem exists_pos : ∃ ψ : Profile G, 0 < ψ 1 :=
-~~~
+$$
+\exists \psi : \mathsf{Profile} \thinspace G , 0 \lt \psi \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_pos :
+    ∃ ψ : Profile G, 0 < ψ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Divisor"]
+    m1["Haar"]
+    m2["Jets"]
+    m3["CompactFamilies"]
+    m4["PeriodicStepCost"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Curve.Divisor](../Divisor.lean) · [Hom.Haar](Haar.lean) · [Hom.Jets](Jets.lean) · [Lang.CompactFamilies](../../../AllRanks/Twisted/Lang/CompactFamilies.lean) · [Descent.PeriodicStepCost](../../../AllRanks/Descent/PeriodicStepCost.lean)
 
 ## Files here
 
@@ -55,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllRanks | 1 | [Hom/Jets](Jets.lean) → [Descent/PeriodicStepCost](../../../AllRanks/Descent/PeriodicStepCost.lean) |
 | Hom.lean | 1 | [Hom/Jets](Jets.lean) → [Curve/Hom](../Hom.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

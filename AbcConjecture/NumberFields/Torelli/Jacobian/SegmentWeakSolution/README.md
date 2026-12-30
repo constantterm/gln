@@ -16,17 +16,53 @@ One exit from this directory is [LogQuotient](LogQuotient.lean), imported by [To
 
 [SegmentWeakSolution/LogQuotient](LogQuotient.lean) → [Jacobian/SegmentWeakSolution](../SegmentWeakSolution.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LogQuotient.lean](LogQuotient.lean#L77) at line 77
+## Statement of `integrable_dz_and_dzBar`
 
-~~~lean
-theorem exists_unit_exp_mul_log {c z w : ℂ} {s ρ : ℝ} {χ : ℂ → ℝ} (hχ : ContDiff ℝ ∞ χ)
-~~~
+In this directory, [SegmentWeakSolution.LogQuotientPairing](LogQuotientPairing.lean#L125) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LogQuotientPairing.lean](LogQuotientPairing.lean#L158) at line 158
+- $\lbrace f : \mathbb{C} \to \mathbb{C} \rbrace$
 
-~~~lean
-theorem integral_dzBar_mul_log_sub {c z w : ℂ} {s ρ₁ ρ₂ r : ℝ} {χ : ℂ → ℝ} {F : ℂ → ℂ}
-~~~
+- $( \mathsf{hf} : \mathsf{ContDiff} \thinspace \mathbb{R} \thinspace 1 \thinspace f )$
+
+- $( \mathsf{hc} : \mathbf{N1} \thinspace f )$
+
+Here $\mathbf{N1}$ denotes `HasCompactSupport`.
+
+The conclusion is
+
+$$
+\mathsf{Integrable} \thinspace ( \mathsf{dz} \thinspace f ) \land \mathsf{Integrable} \thinspace ( \mathsf{dzBar} \thinspace f )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem integrable_dz_and_dzBar
+    {f : ℂ → ℂ}
+    (hf : ContDiff ℝ 1 f)
+    (hc : HasCompactSupport f) :
+    Integrable (dz f) ∧ Integrable (dzBar f)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Corollaries"]
+    m1["LogQuotientPairing"]
+    m2["Statements"]
+    m3["SegmentWeakSolution"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Curve.Corollaries](../../Curve/Corollaries.lean) · [SegmentWeakSolution.LogQuotientPairing](LogQuotientPairing.lean) · [Jacobian.Statements](../Statements.lean) · [Jacobian.SegmentWeakSolution](../SegmentWeakSolution.lean)
 
 ## Files here
 
@@ -53,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SegmentWeakSolution.lean | 2 | [SegmentWeakSolution/LogQuotient](LogQuotient.lean) → [Jacobian/SegmentWeakSolution](../SegmentWeakSolution.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

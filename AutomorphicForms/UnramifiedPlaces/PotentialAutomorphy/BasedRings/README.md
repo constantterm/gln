@@ -16,17 +16,52 @@ One exit from this directory is [WeylFormulas](WeylFormulas.lean), imported by [
 
 [BasedRings/WeylFormulas](WeylFormulas.lean) → [Assembly/WithLatticeTheorem](../Assembly/WithLatticeTheorem.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WeylFormulas.lean](WeylFormulas.lean#L138) at line 138
+## Statement of `exists_multisetSum_eq_of_coeff_nonneg`
 
-~~~lean
-theorem lattice : Lattice := fun n _ D 𝒬 h ⟨Ψ₀, g₀⟩ => by
-~~~
+In this directory, [BasedRings.LatticeTheoremGroupRings](LatticeTheoremGroupRings.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenericMap.lean](GenericMap.lean#L244) at line 244
+- $\lbrace f : \mathbf{N1} \thinspace \mathbb{Z} \thinspace T \rbrace$
 
-~~~lean
-theorem s_generic : St_generic := by
-~~~
+- $( h : \forall t , 0 \le f . \mathsf{coeff} \thinspace t )$
+
+Here $\mathbf{N1}$ denotes `AddMonoidAlgebra`.
+
+The conclusion is
+
+$$
+\exists s , \mathsf{sm} \thinspace s = f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_multisetSum_eq_of_coeff_nonneg
+    {f : AddMonoidAlgebra ℤ T}
+    (h : ∀ t, 0 ≤ f.coeff t) :
+    ∃ s, sm s = f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LatticeTheoremDefs"]
+    m1["LatticeTheoremGroupRings"]
+    m2["WeylFormulas"]
+    m3["NewtonPolytopeWidths"]
+    m4["WithLatticeTheorem"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[BasedRings.LatticeTheoremDefs](LatticeTheoremDefs.lean) · [BasedRings.LatticeTheoremGroupRings](LatticeTheoremGroupRings.lean) · [BasedRings.WeylFormulas](WeylFormulas.lean) · [BasedRings.NewtonPolytopeWidths](NewtonPolytopeWidths.lean) · [Assembly.WithLatticeTheorem](../Assembly/WithLatticeTheorem.lean)
 
 ## Files here
 
@@ -62,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CompactGroups | 2 | [BasedRings/LatticeTheoremDefs](LatticeTheoremDefs.lean) → [CompactGroups/SimpleEigenvalues](../CompactGroups/SimpleEigenvalues.lean) |
 | BaseChange | 1 | [BasedRings/LatticeTheoremDefs](LatticeTheoremDefs.lean) → [BaseChange/LocalInequalities](../BaseChange/LocalInequalities.lean) |
 | Chebotarev | 1 | [BasedRings/LatticeTheoremDefs](LatticeTheoremDefs.lean) → [Chebotarev/CompactGroupLemmas](../Chebotarev/CompactGroupLemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

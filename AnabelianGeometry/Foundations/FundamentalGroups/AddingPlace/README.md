@@ -16,17 +16,62 @@ One exit from this directory is [PlaceBelow](PlaceBelow.lean), imported by [Trac
 
 [AddingPlace/PlaceBelow](PlaceBelow.lean) → [FiniteLevels/FreeProLGroup](../../TraceFormula/FiniteLevels/FreeProLGroup.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PlaceBelow.lean](PlaceBelow.lean#L49) at line 49
+## Statement of `towerPlaceTranslate_mem`
 
-~~~lean
-theorem mem_valuationSubring_of_isAlgebraic₂ {L E : Type} [Field L] [Field E] [Algebra L E] [Algebra.IsAlgebraic L E]
-~~~
+In this directory, [AddingPlace.PlaceTranslate](PlaceTranslate.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PlaceTranslate.lean](PlaceTranslate.lean#L148) at line 148
+- $\lbrace S : \mathsf{Set} \thinspace ( \mathsf{HPlace} \thinspace k \thinspace L ) \rbrace$
 
-~~~lean
-theorem match_conj {S : Set (HPlace k L)} {S' : Set (HPlace k' L')} {Q : ℕ}
-~~~
+$$
+( g : \mathbf{N1}_{2} \thinspace k \thinspace L \thinspace A \thinspace l \thinspace S )
+$$
+
+- $( W : \mathsf{towerPlace} \thinspace k \thinspace L \thinspace A \thinspace l \thinspace S )$
+
+- $( a )$
+
+Here $\mathbf{N1}$ denotes `towerGaloisGroup`, $\mathbf{N2}$ denotes `towerPlaceTranslate`.
+
+The conclusion is
+
+$$
+a \in ( \mathbf{N2} \thinspace g \thinspace W ) . 1 \leftrightarrow g . \mathsf{symm} \thinspace a \in W . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem towerPlaceTranslate_mem
+    {S : Set (HPlace k L)}
+    (g : towerGaloisGroup₂ k L A l S)
+    (W : towerPlace k L A l S)
+    (a) :
+    a ∈ (towerPlaceTranslate g W).1 ↔ g.symm a ∈ W.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlaceBelow"]
+    m1["PlaceTranslate"]
+    m2["UnramifiedTransitive"]
+    m3["GaloisStatements"]
+    m4["FrobeniusPullback"]
+    m5["CuspMap"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AddingPlace.PlaceBelow](PlaceBelow.lean) · [AddingPlace.PlaceTranslate](PlaceTranslate.lean) · [ReductionLifting.UnramifiedTransitive](../../Curves/ReductionLifting/UnramifiedTransitive.lean) · [GenericTower.GaloisStatements](../GenericTower/GaloisStatements.lean) · [AddingPlace.FrobeniusPullback](FrobeniusPullback.lean) · [AddingPlace.CuspMap](CuspMap.lean)
 
 ## Files here
 
@@ -71,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FrobeniusPower | 2 | [AddingPlace/Statement](Statement.lean) → [FrobeniusPower/ProLAction](../FrobeniusPower/ProLAction.lean) |
 | ProperCurveRank | 2 | [AddingPlace/PlaceBelow](PlaceBelow.lean) → [ProperCurveRank/CharacterLifting](../ProperCurveRank/CharacterLifting.lean) |
 | CuspGroups | 1 | [AddingPlace/PlaceBelow](PlaceBelow.lean) → [CuspGroups/Cyclic](../CuspGroups/Cyclic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

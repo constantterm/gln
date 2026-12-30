@@ -16,11 +16,52 @@ One exit from this directory is [Defs](Defs.lean), imported by [Modular/Function
 
 [Surface/Defs](Defs.lean) → [Function/Defs](../Function/Defs.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L14) at line 14
+## Statement of `pos_apply`
 
-~~~lean
-theorem isClopen_integral : IsClopen (Line.integral ℓ : Set (Plane ℓ)) :=
-~~~
+In a related module on the import path, [Line.Plane](../../Line/Plane.lean#L109) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $[ \mathsf{CharZero} \thinspace E ]$
+
+- $( a )$
+
+The conclusion is
+
+$$
+F . \mathsf{pos} \thinspace a = a \thinspace 0 - F . z \cdot a \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pos_apply
+    [CharZero E]
+    (a) :
+    F.pos a = a 0 - F.z * a 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Plane"]
+    m1["Surface.Defs"]
+    m2["Curve.Defs"]
+    m3["Divisors"]
+    m4["Function.Defs"]
+    m5["AdeleRing"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[Line.Plane](../../Line/Plane.lean) · [Surface.Defs](Defs.lean) · [Curve.Defs](../../Curve/Defs.lean) · [Tree.Divisors](../../Lamination/Tree/Divisors.lean) · [Function.Defs](../Function/Defs.lean) · [Adelic.AdeleRing](../../Adelic/AdeleRing.lean)
 
 ## Files here
 
@@ -47,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Function | 1 | [Surface/Defs](Defs.lean) → [Function/Defs](../Function/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

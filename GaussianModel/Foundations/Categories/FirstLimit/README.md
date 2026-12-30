@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Cate
 
 [FirstLimit/Main](Main.lean) → [Categories/Main](../Main.lean) → [Foundations/RiemannHypothesisAndCodes](../../RiemannHypothesisAndCodes.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L52) at line 52
+## Statement of `constant_iff_h₀`
 
-~~~lean
-theorem rescaledLimitExists_of_limitsExist (ex : LimitsExist) : RescaledLimitExists := fun Z π F τ code => by
-~~~
+In this directory, [FirstLimit.VaryingDiagonalArgument](VaryingDiagonalArgument.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L158) at line 158
+- $( b : \mathsf{IsBundle} \thinspace Q )$
 
-~~~lean
-theorem isStrict_back (u : κ → (U ⟶ V)) {Y} (h : Λ.constants V Y) : IsStrict Λ.strict (back (fun i => Λ.strict.map (u i)) Y) :=
-~~~
+The conclusion is
+
+$$
+\mathsf{IsConstant} \thinspace Q \leftrightarrow h_{0} \thinspace Q \thinspace 0 + h_{1} \thinspace Q \thinspace 0 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem constant_iff_h₀
+    (b : IsBundle Q) :
+    IsConstant Q ↔ h₀ Q 0 + h₁ Q 0 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FirstLimit.Basic"]
+    m1["VaryingDiagonalArgument"]
+    m2["Completion.Basic"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[FirstLimit.Basic](Basic.lean) · [FirstLimit.VaryingDiagonalArgument](VaryingDiagonalArgument.lean) · [Completion.Basic](../Completion/Basic.lean) · [FirstLimit.Main](Main.lean)
 
 ## Files here
 
@@ -61,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RescaledCodes | 3 | [FirstLimit/Basic](Basic.lean) → [RescaledCodes/Twists](../RescaledCodes/Twists.lean) |
 | StrictConstants | 2 | [FirstLimit/Distance](Distance.lean) → [StrictConstants/Realisation](../StrictConstants/Realisation.lean) |
 | Main.lean | 1 | [FirstLimit/Main](Main.lean) → [Categories/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Annihilation](Annihilation.lean), imported by [
 
 [HeckeOperators/Annihilation](Annihilation.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Annihilation.lean](Annihilation.lean#L43) at line 43
+## Statement of `lt1`
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.St_base → SymmetricFunctions.St_cos → ReductionTheory.St_right → ReductionTheory.St_trans → GodementJacquet.BandVolumeFinite → ConverseTheoremPreliminaries.Sp…
-~~~
+In this directory, [HeckeOperators.RowsUnderCompact](RowsUnderCompact.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Components.lean](Components.lean#L16) at line 16
+- $( c : \mathsf{Fin} \thinspace ( m + 1 ) )$
 
-~~~lean
-theorem main : AdelicAnalysis.St_cmp → GluingEqualityOnSubset := by
-~~~
+The conclusion is
+
+$$
+c . \mathsf{val} \lt 1 \leftrightarrow c = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lt1
+    (c : Fin (m + 1)) :
+    c.val < 1 ↔ c = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GluingIndependence"]
+    m1["RowsUnderCompact"]
+    m2["ProductBounds"]
+    m3["ConeInvariance"]
+    m4["LargestEntry"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ArchimedeanConverse.GluingIndependence](../../../ArchimedeanConverse/GluingIndependence.lean) · [HeckeOperators.RowsUnderCompact](RowsUnderCompact.lean) · [WhittakerGrowth.ProductBounds](../../EigenvectorFromZeros/WhittakerGrowth/ProductBounds.lean) · [LaurentExpansion.ConeInvariance](../../GammaMultiplicativity/LaurentExpansion/ConeInvariance.lean) · [HeckeOperators.LargestEntry](LargestEntry.lean)
 
 ## Files here
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 4 | [HeckeOperators/Annihilation](Annihilation.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | TestMeasure | 1 | [HeckeOperators/SumOfTranslates](SumOfTranslates.lean) → [TestMeasure/Averaging](../TestMeasure/Averaging.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

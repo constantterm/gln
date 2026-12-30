@@ -16,17 +16,52 @@ One exit from this directory is [LocalFieldParahorics](LocalFieldParahorics.lean
 
 [ParahoricTypes/LocalFieldParahorics](LocalFieldParahorics.lean) → [CuspFormVectors/LocalHeckeOperators](../../AutomorphicForms/CuspFormVectors/LocalHeckeOperators.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalFieldParahorics.lean](LocalFieldParahorics.lean#L1077) at line 1077
+## Statement of `b2_one`
 
-~~~lean
-theorem tW : T.TaylorWilesLevelResidual := ParahoricHeckeTheory.tw
-~~~
+In this directory, [ParahoricTypes.LocalFieldParahorics](LocalFieldParahorics.lean#L517) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PowerSumsTriangularMatrices.lean](PowerSumsTriangularMatrices.lean#L1937) at line 1937
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem principalSeriesOfTraces_holds : T.PrincipalSeriesOfTraces := by
-~~~
+- $( i : \mathsf{Fin} \thinspace a )$
+
+The conclusion is
+
+$$
+\mathsf{b2} \thinspace a \thinspace n \thinspace i = 1 \leftrightarrow i \in \mathsf{lastIndices} \thinspace a \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem b2_one
+    {n : ℕ}
+    (i : Fin a) :
+    b2 a n i = 1 ↔ i ∈ lastIndices a n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ParahoricOrders"]
+    m1["LocalFieldParahorics"]
+    m2["DoubleCosetCount"]
+    m3["JointEigenvalues<br/>ModuloPrimes"]
+    m4["CuspidalSupport"]
+    m5["IwahoriRestriction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ParahoricTypes.ParahoricOrders](ParahoricOrders.lean) · [ParahoricTypes.LocalFieldParahorics](LocalFieldParahorics.lean) · [AutomorphyLifting.DoubleCosetCount](../../GaloisRepresentations/AutomorphyLifting/DoubleCosetCount.lean) · [TaylorWilesSystems.JointEigenvaluesModuloPrimes](../../HeckeAlgebras/TaylorWilesSystems/JointEigenvaluesModuloPrimes.lean) · [ParahoricTypes.CuspidalSupport](CuspidalSupport.lean) · [ParahoricTypes.IwahoriRestriction](IwahoriRestriction.lean)
 
 ## Files here
 
@@ -68,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeckeAlgebras | 23 | [ParahoricTypes/LocalFieldParahorics](LocalFieldParahorics.lean) → [CongruenceInterpolation/Main](../../HeckeAlgebras/CongruenceInterpolation/Main.lean) |
 | AutomorphicForms | 19 | [ParahoricTypes/LocalFieldParahorics](LocalFieldParahorics.lean) → [CuspFormVectors/LocalHeckeOperators](../../AutomorphicForms/CuspFormVectors/LocalHeckeOperators.lean) |
 | ArtinConjecture | 4 | [ParahoricTypes/CuspidalSupport](CuspidalSupport.lean) → [Descent/Upward](../../../../ArtinConjecture/AllFields/EveryField/MainConjecture/Descent/Upward.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

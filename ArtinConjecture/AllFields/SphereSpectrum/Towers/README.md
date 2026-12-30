@@ -16,17 +16,62 @@ One exit from this directory is [FirstTermTower](FirstTermTower.lean), imported 
 
 [Towers/FirstTermTower](FirstTermTower.lean) → [SphereSpectrum/Towers](../Towers.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FirstTermTower.lean](FirstTermTower.lean#L50) at line 50
+## Statement of `Retr.le`
 
-~~~lean
-theorem exists_tower (odd : p ≠ 2) (X : Ladders α p κ n) (j : ℕ) : ∃ T : Tr.Tower p κ n (Lat.rot α (p ^ n) (.ofAdd 1)), ∀ k ≤ n,
-~~~
+In this directory, [Towers.CompletedLocalRings](CompletedLocalRings.lean#L38) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L106) at line 106
+- $( h : \mathsf{Retr} \thinspace x \thinspace z \thinspace z^{\prime} )$
 
-~~~lean
-theorem h1 (H : Pa.Imports) {L : ℕ → Fld E} {le : ∀ k, L k ≤ L 0} {S : (L 0).Lev} {n} (W : Letters le S (N + 1) n) (x : Pt O (S.Tor (N + 1)) R)
-~~~
+- $\lbrace m : \mathsf{Summand} \thinspace x \thinspace z \rbrace$
+
+- $\lbrace m^{\prime} : \mathsf{Summand} \thinspace x \thinspace z^{\prime} \rbrace$
+
+- $\lbrace I \thinspace I^{\prime} \thinspace v \thinspace v^{\prime} \thinspace \varepsilon \thinspace \varepsilon^{\prime} \rbrace$
+
+- $( t : m . \mathsf{Top} \thinspace j \thinspace I \thinspace v \thinspace \varepsilon )$
+
+- $( t^{\prime} : m^{\prime} . \mathsf{Top} \thinspace j \thinspace I^{\prime} \thinspace v^{\prime} \thinspace \varepsilon^{\prime} )$
+
+The conclusion is
+
+$$
+I^{\prime} \le I
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma Retr.le
+    (h : Retr x z z')
+    {m : Summand x z}
+    {m' : Summand x z'}
+    {I I' v v' ε ε'}
+    (t : m.Top j I v ε)
+    (t' : m'.Top j I' v' ε') :
+    I' ≤ I
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["CompletedLocalRings"]
+    m2["RieszPowers"]
+    m3["Stalk"]
+    m4["Part01"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [Towers.CompletedLocalRings](CompletedLocalRings.lean) · [RigidSpaces.RieszPowers](../../RigidSpaces/RieszPowers.lean) · [RigidSpaces.Stalk](../../RigidSpaces/Stalk.lean) · [Towers.Part01](Part01.lean)
 
 ## Files here
 
@@ -57,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Towers.lean | 2 | [Towers/FirstTermTower](FirstTermTower.lean) → [SphereSpectrum/Towers](../Towers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

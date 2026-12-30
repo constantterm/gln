@@ -16,17 +16,46 @@ One exit from this directory is [SmallInertiaSubgroup](SmallInertiaSubgroup.lean
 
 [GluedExtensionWeights/SmallInertiaSubgroup](SmallInertiaSubgroup.lean) → [Weights/GluedExtension](../../ClosedProPNodal/Weights/GluedExtension.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SmallInertiaSubgroup.lean](SmallInertiaSubgroup.lean#L65) at line 65
+## Statement of `gluedExtensionWeightCondition_holds₂`
 
-~~~lean
-theorem cusp_lift_eq_conj_vertex_element {D F : Type} [Group D] [TopologicalSpace D] [CompactSpace D] [Group F] [TopologicalSpace F]
-~~~
+In this directory, [GluedExtensionWeights.Main](Main.lean#L13) gives the following theorem. Section variables and instances remain in scope.
 
-From [VertexGroupWeights.lean](VertexGroupWeights.lean#L11) at line 11
+Here $\mathbf{N1}$ denotes `GluedExtensionWeightCondition`.
 
-~~~lean
-theorem mem_span_weight_zero_or_one_homs_on_vertexGroup {B : Type} [Group B] [TopologicalSpace B] [IsTopologicalGroup B] [CompactSpace B] [T2Space B]
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gluedExtensionWeightCondition_holds₂ :
+    GluedExtensionWeightCondition p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmallInertiaSubgroup"]
+    m1["Main"]
+    m2["VertexGroupWeights"]
+    m3["HodgeTateApplication"]
+    m4["GraphFundamentalGroup"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[GluedExtensionWeights.SmallInertiaSubgroup](SmallInertiaSubgroup.lean) · [GluedExtensionWeights.Main](Main.lean) · [GluedExtensionWeights.VertexGroupWeights](VertexGroupWeights.lean) · [GluedExtensionWeights.HodgeTateApplication](HodgeTateApplication.lean) · [NodalDataConverse.GraphFundamentalGroup](../GraphFundamentalGroup.lean)
 
 ## Files here
 
@@ -64,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NodalDataProfiniteIntegers | 4 | [GluedExtensionWeights/HodgeTateApplication](HodgeTateApplication.lean) → [WeightCondition/GluedExtensionWeights](../../NodalDataProfiniteIntegers/WeightCondition/GluedExtensionWeights.lean) |
 | ClosedProPNodal | 2 | [GluedExtensionWeights/SmallInertiaSubgroup](SmallInertiaSubgroup.lean) → [Weights/GluedExtension](../../ClosedProPNodal/Weights/GluedExtension.lean) |
 | GraphFundamentalGroup.lean | 1 | [GluedExtensionWeights/Main](Main.lean) → [NodalDataConverse/GraphFundamentalGroup](../GraphFundamentalGroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

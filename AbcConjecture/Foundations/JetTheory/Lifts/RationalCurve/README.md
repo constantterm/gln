@@ -16,17 +16,56 @@ One exit from this directory is [Construction](Construction.lean), imported by [
 
 [RationalCurve/Construction](Construction.lean) → [Lifts/RationalCurve](../RationalCurve.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Construction.lean](Construction.lean#L128) at line 128
+## Statement of `good_of_worse_lt`
 
-~~~lean
-theorem move_at (P : Nat.Primes) {m k : ℕ} (hk : 8 * k ≤ (P : ℕ)) (hm : 4 * (P : ℕ) ≤ m + 1) {g : ℕ → Ren}
-~~~
+In this directory, [RationalCurve.NodeCounting](NodeCounting.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Projections.lean](Projections.lean#L67) at line 67
+- $[ \mathsf{Zero} \thinspace K ]$
 
-~~~lean
-theorem norm_projInvariant_le_abs_mean {A : Arith} (u : A.M.F) : nrm (pr0 u) ≤ |u.mean| := by
-~~~
+- $\lbrace k : \mathbb{N} \rbrace$
+
+- $\lbrace \sigma : \mathsf{Fin} \thinspace k \to \iota \rbrace$
+
+- $( h : \mathsf{worse} \thinspace \nu \thinspace \sigma \lt 1 )$
+
+The conclusion is
+
+$$
+\mathsf{Function} . \mathsf{Injective} \thinspace ( \nu \thinspace \circ \sigma ) \land \forall v , \nu \thinspace ( \sigma \thinspace v ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem good_of_worse_lt
+    [Zero K]
+    {k : ℕ}
+    {σ : Fin k → ι}
+    (h : worse ν σ < 1) :
+    Function.Injective (ν ∘ σ) ∧ ∀ v, ν (σ v) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Collisions"]
+    m1["NodeCounting"]
+    m2["RationalCurve.<br/>Construction"]
+    m3["LiftsAtScale.<br/>Step.Construction"]
+    m4["Lifts.Step.Construction"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[LeaveOneOut.Collisions](../LeaveOneOut/Collisions.lean) · [RationalCurve.NodeCounting](NodeCounting.lean) · [RationalCurve.Construction](Construction.lean) · [Step.Construction](../../../../NumberFields/Effective/LiftsAtScale/Step/Construction.lean) · [Step.Construction](../../../../NumberFields/Effective/Lifts/Step/Construction.lean)
 
 ## Files here
 
@@ -60,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | NumberFields | 14 | [RationalCurve/Construction](Construction.lean) → [LiftsAtScale/Step](../../../../NumberFields/Effective/LiftsAtScale/Step.lean) |
 | RationalCurve.lean | 2 | [RationalCurve/Construction](Construction.lean) → [Lifts/RationalCurve](../RationalCurve.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

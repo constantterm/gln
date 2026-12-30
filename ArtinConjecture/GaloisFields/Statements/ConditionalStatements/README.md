@@ -16,17 +16,54 @@ One exit from this directory is [LocalTheory](LocalTheory.lean), imported by [Au
 
 [ConditionalStatements/LocalTheory](LocalTheory.lean) → [AbelianTwists/Main](../../AutomorphicForms/AbelianTwists/Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalTheory.lean](LocalTheory.lean#L5) at line 5
+## Statement of `mp_dual`
 
-~~~lean
-def ParameterMatchOfCharacters : Prop := ArtinGalois.AbelianExtensionCharacters.StepChars → ArtinGalois.LocalConstantInductionReductions.ParameterMatchOfLocalConstants
-~~~
+In a related module on the import path, [MonomialFamilies.TensorClosure](../../GaloisRepresentations/MonomialFamilies/TensorClosure.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ArtinMonomial.lean](ArtinMonomial.lean#L5) at line 5
+- $\lbrace p : \mathsf{Val} \thinspace F \rbrace$
 
-~~~lean
-def ArtinMonomialReduction : Prop := ArtinGalois.ArtinFamilyInduction.ArtinInductionCompatibility → ArtinGalois.EN.ArtinMonomialReduction
-~~~
+- $( \mathsf{hp} : p \in \mathbf{N1} \thinspace r \thinspace F )$
+
+Here $\mathbf{N1}$ denotes `MonomialValueSubmonoid`.
+
+The conclusion is
+
+$$
+\mathsf{valueDual} \thinspace p \in \mathbf{N1} \thinspace r \thinspace F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mp_dual
+    {p : Val F}
+    (hp : p ∈ MonomialValueSubmonoid r F) :
+    valueDual p ∈ MonomialValueSubmonoid r F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MonomialTensor"]
+    m1["TensorClosure"]
+    m2["Propositions"]
+    m3["WeilRepresentations"]
+    m4["Main"]
+    m5["HomSpaces"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m1
+    m5 --> m1
+```
+
+[ConditionalStatements.MonomialTensor](MonomialTensor.lean) · [MonomialFamilies.TensorClosure](../../GaloisRepresentations/MonomialFamilies/TensorClosure.lean) · [LocalConstants.Propositions](../LocalConstants/Propositions.lean) · [BaseChange.WeilRepresentations](../BaseChange/WeilRepresentations.lean) · [RanksAndTraces.Main](../../GaloisRepresentations/RanksAndTraces/Main.lean) · [WeilDeligne.HomSpaces](../../GaloisRepresentations/WeilDeligne/HomSpaces.lean)
 
 ## Files here
 
@@ -74,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunctions | 6 | [ConditionalStatements/ConverseTheoremNiceness](ConverseTheoremNiceness.lean) → [ConverseNiceness/Main](../../LFunctions/ConverseNiceness/Main.lean) |
 | AutomorphicForms | 2 | [ConditionalStatements/LocalTheory](LocalTheory.lean) → [AbelianTwists/Main](../../AutomorphicForms/AbelianTwists/Main.lean) |
 | RepresentationTheory | 1 | [ConditionalStatements/BrauerInduction](BrauerInduction.lean) → [BrauerInduction/IdentityOfFamilies](../../RepresentationTheory/BrauerInduction/IdentityOfFamilies.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

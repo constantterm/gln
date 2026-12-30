@@ -16,17 +16,45 @@ One exit from this directory is [ApproximateCombination](ApproximateCombination.
 
 [SharpLaw/ApproximateCombination](ApproximateCombination.lean) → [Layers/TotalSpaceHeights](../../../MainTheorem/Diagonal/Layers/TotalSpaceHeights.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ApproximateCombination.lean](ApproximateCombination.lean#L79) at line 79
+## Statement of `mem_polys`
 
-~~~lean
-theorem exists_near {ι : Type} [Fintype ι] (m : ι → 𝔽) {S : Set Site} (count : S.Countable) (p : 0 < ε) :
-~~~
+In this directory, [SharpLaw.StrongEquation](StrongEquation.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenericFibre.lean](GenericFibre.lean#L102) at line 102
+- $( a \thinspace b : F )$
 
-~~~lean
-theorem exists_strong (p : 0 < η) (q : 0 < c) : ∃ δ > 0, ∀ (ι : Type) [Fintype ι] (a b : ι → 𝔽), (𝓣).TinySet δ (.range a) → 1 - η ≤ ‖∑ i, Y₁ (a i) * X₁ (b i)‖ →
-~~~
+The conclusion is
+
+$$
+( y \thinspace a \cdot x \thinspace b , y^{\prime} \thinspace a \cdot x^{\prime} \thinspace b ) \in \mathsf{polys} \thinspace y \thinspace x \thinspace y^{\prime} \thinspace x^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_polys
+    (a b : F) :
+    (y a * x b, y' a * x' b) ∈ polys y x y' x'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Siegel"]
+    m1["StrongEquation"]
+    m2["GenericFibre"]
+    m3["AlmostInvariantSets"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SharpLaw.Siegel](Siegel.lean) · [SharpLaw.StrongEquation](StrongEquation.lean) · [SharpLaw.GenericFibre](GenericFibre.lean) · [ShtukaModels.AlmostInvariantSets](../../../MainTheorem/Diagonal/ShtukaModels/AlmostInvariantSets.lean)
 
 ## Files here
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MainTheorem | 3 | [SharpLaw/ApproximateCombination](ApproximateCombination.lean) → [Layers/TotalSpaceHeights](../../../MainTheorem/Diagonal/Layers/TotalSpaceHeights.lean) |
 | Main.lean | 1 | [SharpLaw/Main](Main.lean) → [ThickPoint/Main](../Main.lean) |
 | ReductionRules | 1 | [SharpLaw/ApproximateCombination](ApproximateCombination.lean) → [ReductionRules/Main](../ReductionRules/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

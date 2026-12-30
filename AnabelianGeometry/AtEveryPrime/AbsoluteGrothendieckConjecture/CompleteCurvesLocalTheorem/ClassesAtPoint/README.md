@@ -16,11 +16,49 @@ One exit from this directory is [ClassCocycle](ClassCocycle.lean), imported by [
 
 [ClassesAtPoint/ClassCocycle](ClassCocycle.lean) → [CompleteCurvesLocalTheorem/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ClassCocycle.lean](ClassCocycle.lean#L211) at line 211
+## Statement of `point_beta_add₅_atEveryPrime`
 
-~~~lean
-theorem etaComponentsGrowthBound_of_extensionBound₂_atEveryPrime (hC : InCAtEveryPrime p) (hS : StepPropertiesAtEveryPrime p) (hX : OldEtaComponentsExtensionBound p) : OldEtaComponentsGrowthBoundAtEvery…
-~~~
+In this directory, [ClassesAtPoint.ClassCocycle](ClassCocycle.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( a \thinspace b : M . B )$
+
+The conclusion is
+
+$$
+z . \beta \thinspace ( a + b ) = z . \beta \thinspace a + z . \beta \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem point_beta_add₅_atEveryPrime
+    (a b : M.B) :
+    z.β (a + b) = z.β a + z.β b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>CompleteCurvesLocalTheorem.ClassesAtPoint.ClassCocycle"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Complete<br/>CurvesLocalTheorem.ClassesAtPoint.ClassCocycle"]
+    m2["PairOfClosedGroup"]
+    m3["GaussPointClasses"]
+    m4["Main"]
+    m5["Classes.ClassCocycle"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ClassesAtPoint.ClassCocycle](../../../../AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/ClassesAtPoint/ClassCocycle.lean) · [ClassesAtPoint.ClassCocycle](ClassCocycle.lean) · [ClosedSurfaceGroups.PairOfClosedGroup](../ClosedSurfaceGroups/PairOfClosedGroup.lean) · [Statements.GaussPointClasses](../ClosedSurfaceGroups/TowerOfLevels/Statements/GaussPointClasses.lean) · [CompleteCurvesLocalTheorem.Main](../Main.lean) · [Classes.ClassCocycle](../../HomologyCharacter/ClosedSurfaceGroups/Classes/ClassCocycle.lean)
 
 ## Files here
 
@@ -47,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | HomologyCharacter | 1 | [ClassesAtPoint/ClassCocycle](ClassCocycle.lean) → [Classes/ClassCocycle](../../HomologyCharacter/ClosedSurfaceGroups/Classes/ClassCocycle.lean) |
 | Main.lean | 1 | [ClassesAtPoint/ClassCocycle](ClassCocycle.lean) → [CompleteCurvesLocalTheorem/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

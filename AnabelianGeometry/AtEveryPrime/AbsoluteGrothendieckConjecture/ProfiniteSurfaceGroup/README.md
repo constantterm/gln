@@ -16,17 +16,44 @@ One exit from this directory is [IntermediateTheorems](IntermediateTheorems.lean
 
 [ProfiniteSurfaceGroup/IntermediateTheorems](IntermediateTheorems.lean) → [Curves/Main](../PuncturedLine/Curves/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IntermediateTheorems.lean](IntermediateTheorems.lean#L7) at line 7
+## Statement of `malnormality_holds_atEveryPrime`
 
-~~~lean
-theorem malnormality_holds_atEveryPrime : CuspGroupsModuloProPKernelAtEveryPrime p := Malnormality.malnormality_of_proL_quotient_atEveryPrime p largest_proL_quotient_holds
-~~~
+In this directory, [ProfiniteSurfaceGroup.IntermediateTheorems](IntermediateTheorems.lean#L7) gives the following theorem. Section variables and instances remain in scope.
 
-From [Transport/SurfaceGroupCusps.lean](Transport/SurfaceGroupCusps.lean#L15) at line 15
+Here $\mathbf{N1}$ denotes `CuspGroupsModuloProPKernelAtEveryPrime`.
 
-~~~lean
-theorem mal_bot_of_markSys_atEveryPrime (hp : 2 ≤ p) {g n : ℕ} {α β : Fin g → F} {x : Fin n → F} (hP : ProP p F) (hM : MarkSys p α β x) :
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem malnormality_holds_atEveryPrime :
+    CuspGroupsModuloProPKernelAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Malnormality.Main"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>ProfiniteSurfaceGroup.IntermediateTheorems"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>ProfiniteSurfaceGroup.IntermediateTheorems"]
+    m3["Curves.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Malnormality.Main](Malnormality/Main.lean) · [ProfiniteSurfaceGroup.IntermediateTheorems](IntermediateTheorems.lean) · [ProfiniteSurfaceGroup.IntermediateTheorems](../../../AbsoluteGrothendieckConjecture/ProfiniteSurfaceGroup/IntermediateTheorems.lean) · [Curves.Main](../PuncturedLine/Curves/Main.lean)
 
 ## Subdirectories
 
@@ -60,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PuncturedLine | 2 | [ProfiniteSurfaceGroup/IntermediateTheorems](IntermediateTheorems.lean) → [Curves/Main](../PuncturedLine/Curves/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

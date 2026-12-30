@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [ClosedGroupsModu
 
 [SmallPolynomials/Main](Main.lean) → [PlaneSplitting/SplittingTheorem](../PlaneSplitting/SplittingTheorem.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L105) at line 105
+## Statement of `pa2_main_atEveryPrime`
 
-~~~lean
-theorem pa2_main_atEveryPrime : PlaneSmallPolynomialImplicationAtEveryPrime p := fun h1 _ h3 => pa2_act_atEveryPrime p h1 h3
-~~~
+In this directory, [SmallPolynomials.Main](Main.lean#L105) gives the following theorem. Section variables and instances remain in scope.
 
-From [LeafSplitting.lean](LeafSplitting.lean#L26) at line 26
+Here $\mathbf{N1}$ denotes `PlaneSmallPolynomialImplicationAtEveryPrime`.
 
-~~~lean
-theorem exists_radii_leafModule_acts_atEveryPrime (M : DatAtEveryPrime p) (lam ζ : Fin M.h → ℂ_[p]) (g m : ℕ) (G : GaussField₂ p g) (c : Fin g → Fin M.h → ℂ_[p])
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pa2_main_atEveryPrime :
+    PlaneSmallPolynomialImplicationAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LeafSplitting"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>ClosedGroupsModuloCusps.SmallPolynomials.Main"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>ClosedGroupsModuloCusps.SmallPolynomials.Main"]
+    m3["DominationStatements"]
+    m4["SplittingTheorem"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SmallPolynomials.LeafSplitting](LeafSplitting.lean) · [SmallPolynomials.Main](Main.lean) · [SmallPolynomials.Main](../../../../AbsoluteGrothendieckConjecture/ClosedGroupsModuloCusps/SmallPolynomials/Main.lean) · [ClosedGroupsModuloCusps.DominationStatements](../DominationStatements.lean) · [PlaneSplitting.SplittingTheorem](../PlaneSplitting/SplittingTheorem.lean)
 
 ## Files here
 
@@ -56,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PlaneSplitting | 1 | [SmallPolynomials/Main](Main.lean) → [PlaneSplitting/SplittingTheorem](../PlaneSplitting/SplittingTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

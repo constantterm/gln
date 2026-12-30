@@ -16,17 +16,52 @@ One exit from this directory is [CurveOfAlgebraicallyClosed](CurveOfAlgebraicall
 
 [FunctionFields/CurveOfAlgebraicallyClosed](CurveOfAlgebraicallyClosed.lean) → [RiemannRoch/Main](../../../../../AnabelianGeometry/SectionConjecture/RiemannRoch/Main.lean) → [Statement/Main](../../../../../AnabelianGeometry/SectionConjecture/Statement/Main.lean) → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CurveOfAlgebraicallyClosed.lean](CurveOfAlgebraicallyClosed.lean#L34) at line 34
+## Statement of `trdeg_pos`
 
-~~~lean
-theorem AlgebraicCurve.isCurveOver_of_isAlgClosed_of_transcendental
-~~~
+In this directory, [FunctionFields.SeparatingTranscendental](SeparatingTranscendental.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteOverTranscendental.lean](FiniteOverTranscendental.lean#L101) at line 101
+- $[ \mathsf{PerfectField} \thinspace K ]$
 
-~~~lean
-theorem AlgebraicCurve.finiteDimensional_adjoin_of_transcendental {K F : Type*} [Field K] [Field F] [Algebra K F] (x : F)
-~~~
+- $[ \mathsf{IsCurveOver} \thinspace K \thinspace F ]$
+
+The conclusion is
+
+$$
+0 \lt \mathsf{Algebra} . \mathsf{trdeg} \thinspace K \thinspace F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem trdeg_pos
+    [PerfectField K]
+    [IsCurveOver K F] :
+    0 < Algebra.trdeg K F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IsCurveOver"]
+    m1["SeparatingTranscendental"]
+    m2["CanonicalDivisor"]
+    m3["OpenCommand"]
+    m4["SmoothProperModels"]
+    m5["CanonicalDivisorGenus"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AlgebraicCurve.IsCurveOver](../../../Definitions/AlgebraicCurve/IsCurveOver.lean) · [FunctionFields.SeparatingTranscendental](SeparatingTranscendental.lean) · [ModularCurve.CanonicalDivisor](../../../Definitions/ModularCurve/CanonicalDivisor.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [Jacobians.SmoothProperModels](../../../../../AnabelianGeometry/SectionConjecture/Jacobians/SmoothProperModels.lean) · [RiemannRoch.CanonicalDivisorGenus](../RiemannRoch/CanonicalDivisorGenus.lean)
 
 ## Files here
 
@@ -67,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelianVarieties | 3 | [FunctionFields/CurveOfSeparableTranscendental](CurveOfSeparableTranscendental.lean) → [ComplexUniformization/JacobianSequentialCompactness](../../AbelianVarieties/ComplexUniformization/JacobianSequentialCompactness.lean) |
 | Functoriality | 3 | [FunctionFields/ConstantsOfRationalPlace](ConstantsOfRationalPlace.lean) → [MoretBailly/Defs](../../../../../Functoriality/SmallRank/Curves/MoretBailly/Defs.lean) |
 | RiemannRoch | 3 | [FunctionFields/SeparatingTranscendental](SeparatingTranscendental.lean) → [RiemannRoch/CanonicalDivisorGenus](../RiemannRoch/CanonicalDivisorGenus.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

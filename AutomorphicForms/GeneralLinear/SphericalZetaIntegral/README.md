@@ -16,17 +16,49 @@ One exit from this directory is [ZetaIntegral](ZetaIntegral.lean), imported by [
 
 [SphericalZetaIntegral/ZetaIntegral](ZetaIntegral.lean) → [ExactTransfers/SatakeParameterBound](../Proofs/ExactTransfers/SatakeParameterBound.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ZetaIntegral.lean](ZetaIntegral.lean#L14) at line 14
+## Statement of `hZ_zero_eq_one`
 
-~~~lean
-def SphericalGodementJacquetIntegral : Prop := ∀ (k : Type) [Field k] [NumberField k] (N : ℕ) (v : Pl k) ϖ (μ : Measure (v.adicCompletion k)) [μ.IsAddHaarMeasure] (r : ℕ) (φ : G k N → ℂ) (β : Multiset ℂ…
-~~~
+In a related module on the import path, [SphericalZetaIntegral.CompleteHomogeneousRecursion](../Proofs/SphericalZetaIntegral/CompleteHomogeneousRecursion.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TamagawaSum.lean](TamagawaSum.lean#L11) at line 11
+- $( b : \mathsf{Multiset} \thinspace \mathbb{C} )$
 
-~~~lean
-def hZ (b : Multiset ℂ) (t : ℤ) : ℂ := if 0 ≤ t then hs (fun i => b.esymm i) b.card t.toNat else 0
-~~~
+The conclusion is
+
+$$
+\mathsf{hZ} \thinspace b \thinspace 0 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hZ_zero_eq_one
+    (b : Multiset ℂ) :
+    hZ b 0 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TamagawaSum"]
+    m1["CompleteHomogeneous<br/>Recursion"]
+    m2["CompleteSymmetric<br/>Functions"]
+    m3["Statement"]
+    m4["ZetaIntegral"]
+    m5["HermiteNormalForms"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[SphericalZetaIntegral.TamagawaSum](TamagawaSum.lean) · [SphericalZetaIntegral.CompleteHomogeneousRecursion](../Proofs/SphericalZetaIntegral/CompleteHomogeneousRecursion.lean) · [SphericalZetaIntegral.CompleteSymmetricFunctions](CompleteSymmetricFunctions.lean) · [MatrixZetaIntegrals.Statement](../MatrixZetaIntegrals/Statement.lean) · [SphericalZetaIntegral.ZetaIntegral](ZetaIntegral.lean) · [ClassicalHecke.HermiteNormalForms](../ClassicalHecke/HermiteNormalForms.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ComplexPlaces | 1 | [SphericalZetaIntegral/ZetaIntegral](ZetaIntegral.lean) → [ComplexPlaces/SeparatingRootCounts](../ComplexPlaces/SeparatingRootCounts.lean) |
 | NumberFields | 1 | [SphericalZetaIntegral/TamagawaSum](TamagawaSum.lean) → [Newforms/Statement](../NumberFields/AutomorphicForms/Newforms/Statement.lean) |
 | SphericalVectors | 1 | [SphericalZetaIntegral/ZetaIntegral](ZetaIntegral.lean) → [SphericalVectors/InducedVectors](../SphericalVectors/InducedVectors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

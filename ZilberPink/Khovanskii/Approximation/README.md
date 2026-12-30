@@ -16,17 +16,46 @@ One exit from this directory is [Approximation](Approximation.lean), imported by
 
 [Approximation/Approximation](Approximation.lean) → [Khovanskii/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Approximation.lean](Approximation.lean#L11) at line 11
+## Statement of `lowDimApproximation_of_parameterReduction`
 
-~~~lean
-theorem lowDimApproximation_of_parameterReduction : PfaffianCalculusFacts → ParameterReductionStep → LowDimApproximation := by
-~~~
+In this directory, [Approximation.Approximation](Approximation.lean#L11) gives the following theorem. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L60) at line 60
+Here $\mathbf{N1}$ denotes `PfaffianCalculusFacts`, $\mathbf{N2}$ denotes `ParameterReductionStep`, $\mathbf{N3}$ denotes `LowDimApproximation`.
 
-~~~lean
-theorem lan_holds : LandauDerivativeBound := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \to \mathbf{N2} \to \mathbf{N3}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lowDimApproximation_of_parameterReduction :
+    PfaffianCalculusFacts → ParameterReductionStep → LowDimApproximation
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IndexedPointStatements"]
+    m1["Approximation"]
+    m2["Main"]
+    m3["ModularChains"]
+    m4["Chains"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Khovanskii.IndexedPointStatements](../IndexedPointStatements.lean) · [Approximation.Approximation](Approximation.lean) · [Khovanskii.Main](../Main.lean) · [Khovanskii.ModularChains](../../ModularCurvesEffective/Khovanskii/ModularChains.lean) · [RegularZeros.Chains](../../SiegelEffective/RegularZeros/Chains.lean)
 
 ## Files here
 
@@ -52,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 2 | [Approximation/Approximation](Approximation.lean) → [Khovanskii/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [FiberSymmetry](FiberSymmetry.lean), imported by
 
 [PlaneCurves/FiberSymmetry](FiberSymmetry.lean) → [Curve/OneOrderFibres](../../../../NumberFields/AllDegrees/JetContinuation/Curve/OneOrderFibres.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FiberSymmetry.lean](FiberSymmetry.lean#L84) at line 84
+## Statement of `forall_nodes3`
 
-~~~lean
-theorem fp_Phi (D : ℕ) : (X.nl a).IsFinePeriodic p D 1 (Phi X a b 1) :=
-~~~
+In this directory, [PlaneCurves.Curve](Curve.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Modules.lean](Modules.lean#L63) at line 63
+- $\lbrace P : \mathsf{OnePoint} \thinspace ( \mathsf{Kb} \thinspace p ) \to \mathsf{Prop} \rbrace$
 
-~~~lean
-theorem grMap_gOne (h : a ≠ b) : GrMap (gOne p m a b) (kv a b) (kv a b) := by
-~~~
+The conclusion is
+
+$$
+( \forall v \in \mathsf{nodes3} \thinspace p , P \thinspace v ) \leftrightarrow P \thinspace ( 0 : \mathsf{Kb} \thinspace p ) \land P \thinspace ( 1 : \mathsf{Kb} \thinspace p ) \land P \thinspace \infty
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem forall_nodes3
+    {P : OnePoint (Kb p) → Prop} :
+    (∀ v ∈ nodes3 p, P v) ↔ P (0 : Kb p) ∧ P (1 : Kb p) ∧ P ∞
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeightedLevels"]
+    m1["Curve"]
+    m2["FiberSymmetry"]
+    m3["OneOrderFibres"]
+    m4["Cancellation"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[LevelOperators.WeightedLevels](../WeightedLevels.lean) · [PlaneCurves.Curve](Curve.lean) · [PlaneCurves.FiberSymmetry](FiberSymmetry.lean) · [Curve.OneOrderFibres](../../../../NumberFields/AllDegrees/JetContinuation/Curve/OneOrderFibres.lean) · [LevelOperators.Cancellation](../Cancellation.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | NumberFields | 3 | [PlaneCurves/FiberSymmetry](FiberSymmetry.lean) → [Curve/OneOrderCurve](../../../../NumberFields/AllDegrees/JetContinuation/Curve/OneOrderCurve.lean) |
 | BaseRelationDepthZero.lean | 1 | [PlaneCurves/FiberSymmetry](FiberSymmetry.lean) → [LevelOperators/BaseRelationDepthZero](../BaseRelationDepthZero.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

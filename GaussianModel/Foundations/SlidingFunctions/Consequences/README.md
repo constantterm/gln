@@ -16,17 +16,42 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Slid
 
 [Consequences/Main](Main.lean) → [SlidingFunctions/AllResults](../AllResults.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L16) at line 16
+## Statement of `dual_mem_entries`
 
-~~~lean
-theorem hasLFunctions : LFunctions := lFunctions (lift (G.tower E))
-~~~
+In this directory, [Consequences.Independence](Independence.lean#L62) gives the following theorem. Section variables and instances remain in scope.
 
-From [FieldOfMotives.lean](FieldOfMotives.lean#L126) at line 126
+The conclusion is
 
-~~~lean
-theorem HasFieldsOfMotives.oneGroup (h : HasFieldsOfMotives Θ F) : OneGroup := fun ℓ _ ι =>
-~~~
+$$
+f \in \mathsf{entries} \thinspace \iota \to \mathsf{dual} \thinspace f \in \mathsf{entries} \thinspace \iota
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dual_mem_entries :
+    f ∈ entries ι → dual f ∈ entries ι
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cancellation"]
+    m1["Independence"]
+    m2["MatrixCoefficients"]
+    m3["Functoriality"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Consequences.Cancellation](Cancellation.lean) · [Consequences.Independence](Independence.lean) · [Consequences.MatrixCoefficients](MatrixCoefficients.lean) · [Consequences.Functoriality](Functoriality.lean)
 
 ## Files here
 
@@ -78,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | QuaternionForms | 2 | [Consequences/ExplicitFormulas](ExplicitFormulas.lean) → [NumberFields/WeilGroupExistence](../../../QuaternionForms/WeilGroup/NumberFields/WeilGroupExistence.lean) |
 | RankTwo | 2 | [Consequences/MaximumPrinciple](MaximumPrinciple.lean) → [Curve/MaximumPrinciple](../../../RankTwo/Automorphic/Covers/Curve/MaximumPrinciple.lean) |
 | AllResults.lean | 1 | [Consequences/Main](Main.lean) → [SlidingFunctions/AllResults](../AllResults.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

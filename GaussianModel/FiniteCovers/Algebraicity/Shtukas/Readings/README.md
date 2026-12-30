@@ -16,11 +16,49 @@ One exit from this directory is [ReadingSpaces](ReadingSpaces.lean), imported by
 
 [Readings/ReadingSpaces](ReadingSpaces.lean) → [Average/FlagsTransports](../Average/FlagsTransports.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ReadingSpaces.lean](ReadingSpaces.lean#L132) at line 132
+## Statement of `flag_eq_map`
 
-~~~lean
-theorem flag_eq_map (y : S.Flag Ω) : f.flag y = GaussianFoundations.Flag.map y f.subFlagMap := FiniteCoverTheory.Flags.flagImage_eq_map y f.subFlagMap
-~~~
+In this directory, [Readings.ReadingSpaces](ReadingSpaces.lean#L132) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( y : S . \mathsf{Flag} \thinspace \Omega )$
+
+Here $\mathbf{N1}$ denotes `GaussianFoundations`.
+
+The conclusion is
+
+$$
+f . \mathsf{flag} \thinspace y = \mathbf{N1} . \mathsf{Flag} . \mathsf{map} \thinspace y \thinspace f . \mathsf{subFlagMap}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem flag_eq_map
+    (y : S.Flag Ω) :
+    f.flag y = GaussianFoundations.Flag.map y f.subFlagMap
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["ReadingSpaces"]
+    m2["FlagsTransports"]
+    m3["Defs"]
+    m4["Entropy"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Flags.Main](../../Flags/Main.lean) · [Readings.ReadingSpaces](ReadingSpaces.lean) · [Average.FlagsTransports](../Average/FlagsTransports.lean) · [Averages.Defs](../../Averages/Defs.lean) · [Chart.Entropy](../Chart/Entropy.lean)
 
 ## Files here
 
@@ -48,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Average | 1 | [Readings/ReadingSpaces](ReadingSpaces.lean) → [Average/FlagsTransports](../Average/FlagsTransports.lean) |
 | Averages | 1 | [Readings/ReadingSpaces](ReadingSpaces.lean) → [Averages/Defs](../../Averages/Defs.lean) |
 | Counting | 1 | [Readings/ReadingSpaces](ReadingSpaces.lean) → [Counting/Defs](../Counting/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

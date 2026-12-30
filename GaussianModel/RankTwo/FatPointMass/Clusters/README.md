@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [RankTwo/FatPoint
 
 [Clusters/Main](Main.lean) → [FatPointMass/ClusterExistence](../ClusterExistence.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L26) at line 26
+## Statement of `torsionFree_emb`
 
-~~~lean
-theorem hasClusters [HasCopies L] {R : S.Realises Y} (s : SameMeans Y.toRules) (h : Symmetries R)
-~~~
+In this directory, [Clusters.Torsion](Torsion.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RandomCentre.lean](RandomCentre.lean#L16) at line 16
+- $( \sigma : \mathbf{N1} \thinspace K \thinspace k )$
 
-~~~lean
-theorem hull_centre_le (h : Q.IsGeneric w) {N : Ω.Sub Unit} {N'} (v : Q.Values w (fnOver S f N) N') (z : SitedFieldEmbedding Ω k) {Λ ε : ℝ} (l : 1 ≤ Λ) (e : 0 < ε) :
-~~~
+Here $\mathbf{N1}$ denotes `SitedFieldEmbedding`, $\mathbf{N2}$ denotes `IsAddTorsionFree`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace k . M \leftrightarrow \mathbf{N2} \thinspace K . M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem torsionFree_emb
+    (σ : SitedFieldEmbedding K k) :
+    IsAddTorsionFree k.M ↔ IsAddTorsionFree K.M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Torsion"]
+    m2["RandomCentre"]
+    m3["Construction"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[RichFields.Basic](../../../MaassForms/RichFields/Basic.lean) · [Clusters.Torsion](Torsion.lean) · [Clusters.RandomCentre](RandomCentre.lean) · [Clusters.Construction](Construction.lean)
 
 ## Files here
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ClusterExistence.lean | 1 | [Clusters/Main](Main.lean) → [FatPointMass/ClusterExistence](../ClusterExistence.lean) |
 | SectionDrop.lean | 1 | [Clusters/RandomCentre](RandomCentre.lean) → [FatPointMass/SectionDrop](../SectionDrop.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

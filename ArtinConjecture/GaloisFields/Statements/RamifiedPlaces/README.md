@@ -16,17 +16,54 @@ One exit from this directory is [StepLemmas](StepLemmas.lean), imported by [Auto
 
 [RamifiedPlaces/StepLemmas](StepLemmas.lean) → [ConductorBounds/StepBoundAbelian](../../../SolubleLayers/AutomorphicForms/ConductorBounds/StepBoundAbelian.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [StepLemmas.lean](StepLemmas.lean#L9) at line 9
+## Statement of `mem_phi`
 
-~~~lean
-def HasBoundedWeilImage {x : LocalCorrespondence.LF} {n : ℕ} (V : LocalCorrespondence.WD x n) : Prop := ∃ C : ℝ, ∀ w i j, ‖V.ρ w i j‖ ≤ C
-~~~
+In a related module on the import path, [BoundedParameters.IntermediateTower](../../GaloisRepresentations/BoundedParameters/IntermediateTower.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalProperties.lean](LocalProperties.lean#L8) at line 8
+- $( E : \mathbf{N1} \thinspace K \thinspace K^{\prime \prime} )$
 
-~~~lean
-def DeepRes : Prop := ∀ (a : LocalCorrespondence.ArtinMapFamily) (ε : LocalCorrespondence.EpsilonFactorFunction) (r : LocalCorrespondence.Rec), LocalCorrespondence.IsLocalLanglandsData a ε r → ∀ (x z : …
-~~~
+- $( x : \mathsf{Qb} )$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`.
+
+The conclusion is
+
+$$
+x \in \mathsf{phi} \thinspace E \leftrightarrow \exists y : K^{\prime \prime} , y \in E \land ( y : \mathsf{Qb} ) = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_phi
+    (E : IntermediateField K K'')
+    (x : Qb) :
+    x ∈ phi E ↔ ∃ y : K'', y ∈ E ∧ (y : Qb) = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StepLemmas"]
+    m1["IntermediateTower"]
+    m2["Basic"]
+    m3["BoundedParameters"]
+    m4["SumOfCharacters"]
+    m5["UnitaryBaseChange"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[RamifiedPlaces.StepLemmas](StepLemmas.lean) · [BoundedParameters.IntermediateTower](../../GaloisRepresentations/BoundedParameters/IntermediateTower.lean) · [RamifiedPlaces.Basic](Basic.lean) · [RamifiedPlaces.BoundedParameters](BoundedParameters.lean) · [RamifiedPlaces.SumOfCharacters](SumOfCharacters.lean) · [RamifiedPlaces.UnitaryBaseChange](UnitaryBaseChange.lean)
 
 ## Files here
 
@@ -94,5 +131,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LocalFields | 13 | [RamifiedPlaces/LocalClassFieldTheory](LocalClassFieldTheory.lean) → [CharacterExtension/Conductor](../../LocalFields/CharacterExtension/Conductor.lean) |
 | LFunctions | 9 | [RamifiedPlaces/Main](Main.lean) → [VerticalStripBounds/RamifiedPlacesConclusion](../../LFunctions/VerticalStripBounds/RamifiedPlacesConclusion.lean) |
 | NumberFields | 3 | [RamifiedPlaces/FieldConstruction](FieldConstruction.lean) → [Globalization/Main](../../NumberFields/Globalization/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

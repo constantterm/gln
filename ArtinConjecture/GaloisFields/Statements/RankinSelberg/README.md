@@ -16,17 +16,52 @@ One exit from this directory is [LocalIntegrand](LocalIntegrand.lean), imported 
 
 [RankinSelberg/LocalIntegrand](LocalIntegrand.lean) → [SmoothDual/DualExistence](../../RepresentationTheory/SmoothDual/DualExistence.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalIntegrand.lean](LocalIntegrand.lean#L13) at line 13
+## Statement of `not_negNat`
 
-~~~lean
-def zInt {x : LocalCorrespondence.LF} (D : LocalCorrespondence.Ms x) {m : ℕ} (L : ℕ) (s : ℝ) (W W₁ : x.G (m + 1) → ℂ) (g : x.G (m + 1)) : ℂ :=
-~~~
+In a related module on the import path, [FunctionalEquation.Differentiability](../../LFunctions/FunctionalEquation/Differentiability.lean#L14) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L6) at line 6
+- $( s : \mathbb{C} )$
 
-~~~lean
-def OftenGoodOfStandardInputs : Prop := ArtinGalois.AutomorphicAnalyticInputs.Tree → ArtinGalois.LocalGlobalCompatibilityInputs.Main → ArtinGalois.AutomorphicAnalyticInputs.MuellerSpehFixedFormBound → A…
-~~~
+- $( h : 0 \lt s . \mathsf{re} )$
+
+The conclusion is
+
+$$
+\forall m : \mathbb{N} , s \ne - m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma not_negNat
+    (s : ℂ)
+    (h : 0 < s.re) :
+    ∀ m : ℕ, s ≠ -m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Differentiability"]
+    m2["OddPrimeRank"]
+    m3["EulerProduct"]
+    m4["Boundedness"]
+    m5["AnalyticExtension"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m1 --> m5
+```
+
+[RankinSelberg.Basic](Basic.lean) · [FunctionalEquation.Differentiability](../../LFunctions/FunctionalEquation/Differentiability.lean) · [TwistedNonvanishing.OddPrimeRank](../../LFunctions/TwistedNonvanishing/OddPrimeRank.lean) · [RankinSelberg.EulerProduct](EulerProduct.lean) · [RankinSelberg.Boundedness](Boundedness.lean) · [FunctionalEquation.AnalyticExtension](../../LFunctions/FunctionalEquation/AnalyticExtension.lean)
 
 ## Files here
 
@@ -95,5 +130,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RamifiedPlaces | 6 | [RankinSelberg/LocalRankBound](LocalRankBound.lean) → [RamifiedPlaces/Basic](../RamifiedPlaces/Basic.lean) |
 | RepresentationTheory | 2 | [RankinSelberg/LocalIntegrand](LocalIntegrand.lean) → [SmoothDual/DualExistence](../../RepresentationTheory/SmoothDual/DualExistence.lean) |
 | Assembly | 1 | [RankinSelberg/Main](Main.lean) → [PrimeRankTowers/TowerSide](../../Assembly/PrimeRankTowers/TowerSide.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

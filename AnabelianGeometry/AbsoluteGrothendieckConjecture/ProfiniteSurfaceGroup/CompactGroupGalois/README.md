@@ -16,17 +16,52 @@ One exit from this directory is [ValuationSubringExtension](ValuationSubringExte
 
 [CompactGroupGalois/ValuationSubringExtension](ValuationSubringExtension.lean) → [PlacesDoubleCosets/Main](../../CurveGroupPresentation/PlacesDoubleCosets/Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ValuationSubringExtension.lean](ValuationSubringExtension.lean#L31) at line 31
+## Statement of `equivariantClosureEmbedding_map_eq_one_iff`
 
-~~~lean
-theorem valuationSubring_comap_ne_top_of_isAlgebraic₂ [Algebra.IsAlgebraic M KK] {O : ValuationSubring KK} (hO : O ≠ ⊤) :
-~~~
+In this directory, [CompactGroupGalois.FixedFieldInClosure](FixedFieldInClosure.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PlaceOrbits.lean](PlaceOrbits.lean#L9) at line 9
+- $( h : \mathbf{N1} \thinspace \mathsf{af} \thinspace \iota \thinspace \rho )$
 
-~~~lean
-theorem compact_group_place_orbits : Orb_Cut := by
-~~~
+- $( \gamma : \mathsf{GaM} \thinspace M )$
+
+Here $\mathbf{N1}$ denotes `isEquivariantClosureEmbedding`.
+
+The conclusion is
+
+$$
+\rho \thinspace \gamma = 1 \leftrightarrow \forall z : \mathsf{KK} , \gamma \thinspace ( \iota \thinspace z ) = \iota \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem equivariantClosureEmbedding_map_eq_one_iff
+    (h : isEquivariantClosureEmbedding af ι ρ)
+    (γ : GaM M) :
+    ρ γ = 1 ↔ ∀ z : KK, γ (ι z) = ι z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Valuation<br/>SubringExtension"]
+    m1["FixedFieldInClosure"]
+    m2["IntermediateStatements"]
+    m3["DecompositionGroups"]
+    m4["OvergroupCharacters"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[CompactGroupGalois.ValuationSubringExtension](ValuationSubringExtension.lean) · [CompactGroupGalois.FixedFieldInClosure](FixedFieldInClosure.lean) · [ProfiniteSurfaceGroup.IntermediateStatements](../IntermediateStatements.lean) · [CompactGroupGalois.DecompositionGroups](DecompositionGroups.lean) · [StabiliserFields.OvergroupCharacters](../../LevelComparison/StabiliserFields/OvergroupCharacters.lean)
 
 ## Files here
 
@@ -70,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | IntermediateTheorems.lean | 4 | [CompactGroupGalois/AbsoluteGaloisSurjection](AbsoluteGaloisSurjection.lean) → [ProfiniteSurfaceGroup/IntermediateTheorems](../IntermediateTheorems.lean) |
 | CurveGroupPresentation | 3 | [CompactGroupGalois/ValuationSubringExtension](ValuationSubringExtension.lean) → [PlacesDoubleCosets/Main](../../CurveGroupPresentation/PlacesDoubleCosets/Main.lean) |
 | CurveGroupIsomorphisms | 2 | [CompactGroupGalois/AbsoluteGaloisSurjection](AbsoluteGaloisSurjection.lean) → [OpenSubgroupCurve/Main](../../CurveGroupIsomorphisms/OpenSubgroupCurve/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

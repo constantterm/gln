@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [NonsplitOrbitalRegularity/Main](Main.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `columnVector_zero`
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.yReg_holds : ArtinGalois.EllipticWhittakerLocal.YReg := by
-~~~
+In this directory, [NonsplitOrbitalRegularity.Nonvanishing](Nonvanishing.lean#L46) gives the following theorem. Section variables and instances remain in scope.
 
-From [CompactSupport.lean](CompactSupport.lean#L15) at line 15
+The conclusion is
 
-~~~lean
-theorem reg_core {n r j L : ℕ} (hl : j + r = n + L) (hL : 0 < L) (h2r : 2 * r < n) (hjn : j < n) (hrj : r < j)
-~~~
+$$
+Q . \mathsf{zc} \thinspace r \thinspace L \thinspace ( 0 : \mathsf{Fin} \thinspace L \to Q . y . K ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem columnVector_zero :
+    Q.zc r L (0 : Fin L → Q.y.K) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProperOrbitMap"]
+    m1["Nonvanishing"]
+    m2["CoordinateBounds"]
+    m3["UnipotentCommutation"]
+    m4["LocalConstancy"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[NonsplitOrbitalRegularity.ProperOrbitMap](ProperOrbitMap.lean) · [NonsplitOrbitalRegularity.Nonvanishing](Nonvanishing.lean) · [NonsplitOrbitalConvergence.CoordinateBounds](../NonsplitOrbitalConvergence/CoordinateBounds.lean) · [NonsplitBaseStep.UnipotentCommutation](../NonsplitBaseStep/UnipotentCommutation.lean) · [NonsplitOrbitalRegularity.LocalConstancy](LocalConstancy.lean)
 
 ## Files here
 
@@ -60,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [NonsplitOrbitalRegularity/Main](Main.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

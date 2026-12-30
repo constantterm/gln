@@ -16,17 +16,52 @@ One exit from this directory is [Level](Level.lean), imported by [Tiling/ChainPa
 
 [GaussianLevels/Level](Level.lean) → [ChainPartyFiltrations/Steps](../ChainPartyFiltrations/Steps.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Level.lean](Level.lean#L221) at line 221
+## Statement of `one_le_tail_add`
 
-~~~lean
-theorem law_level_Ici (e : E) (b : ℝ) : (level h W e).law.real (Ici b) = tail ρ e b := by
-~~~
+In this directory, [GaussianLevels.Level](Level.lean#L129) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JointLaw.lean](JointLaw.lean#L116) at line 116
+- $( e : E )$
 
-~~~lean
-theorem law2_level_eq_normalPair (ξ η : E) {p q s : ℝ} (hp : p ^ 2 = ‖ξ‖ ^ 2) (hq : p * q = inner ℝ ξ η)
-~~~
+- $( b : \mathbb{R} )$
+
+The conclusion is
+
+$$
+1 \le \mathsf{tail} \thinspace \rho \thinspace e \thinspace b + \mathsf{tail} \thinspace \rho \thinspace ( - e ) \thinspace ( - b )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_le_tail_add
+    (e : E)
+    (b : ℝ) :
+    1 ≤ tail ρ e b + tail ρ (-e) (-b)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Domination"]
+    m1["Level"]
+    m2["RelativeLength"]
+    m3["Inequalities"]
+    m4["Telescoping"]
+    m5["Steps"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Filtrations.Domination](../../Preliminaries/Filtrations/Domination.lean) · [GaussianLevels.Level](Level.lean) · [DefinableSubmodules.RelativeLength](../../Preliminaries/DefinableSubmodules/RelativeLength.lean) · [ValuedLattices.Inequalities](../../Preliminaries/ValuedLattices/Inequalities.lean) · [GaussianLevels.Telescoping](Telescoping.lean) · [ChainPartyFiltrations.Steps](../ChainPartyFiltrations/Steps.lean)
 
 ## Files here
 
@@ -56,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ChainPartyFiltrations | 1 | [GaussianLevels/Level](Level.lean) → [ChainPartyFiltrations/Steps](../ChainPartyFiltrations/Steps.lean) |
 | GaussianLevels.lean | 1 | [GaussianLevels/JointLaw](JointLaw.lean) → [Tiling/GaussianLevels](../GaussianLevels.lean) |
 | RayCharts | 1 | [GaussianLevels/Level](Level.lean) → [RayCharts/Chart](../RayCharts/Chart.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

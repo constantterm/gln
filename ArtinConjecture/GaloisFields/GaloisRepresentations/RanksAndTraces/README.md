@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [RanksAndTraces/Main](Main.lean) → [AutomorphicFamilies/WeilTraceSum](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/WeilTraceSum.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L63) at line 63
+## Statement of `tr_dual`
 
-~~~lean
-theorem ArtinGalois.FamilyRanksAndTraces.nRanks_holds : ArtinGalois.FamilyRanksAndTraces.NRanks := by
-~~~
+In this directory, [RanksAndTraces.Traces](Traces.lean#L84) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Traces.lean](Traces.lean#L84) at line 84
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem tr_dual {n : ℕ} {U V : WD x n} (h : U.IsDual V) (w : x.W) : V.tr w = U.tr w⁻¹ := by
-~~~
+- $\lbrace U \thinspace V : \mathsf{WD} \thinspace x \thinspace n \rbrace$
+
+- $( h : U . \mathsf{IsDual} \thinspace V )$
+
+- $( w : x . W )$
+
+The conclusion is
+
+$$
+V . \mathsf{tr} \thinspace w = U . \mathsf{tr} \thinspace w^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tr_dual
+    {n : ℕ}
+    {U V : WD x n}
+    (h : U.IsDual V)
+    (w : x.W) :
+    V.tr w = U.tr w⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Traces"]
+    m2["Main"]
+    m3["Determinants"]
+    m4["SmallExponents"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[LocalLanglands.Statement](../../../../Reciprocity/RegularWeight/PadicGroups/LocalLanglands/Statement.lean) · [RanksAndTraces.Traces](Traces.lean) · [RanksAndTraces.Main](Main.lean) · [OperationsPreservation.Determinants](../OperationsPreservation/Determinants.lean) · [MonomialFamilies.SmallExponents](../MonomialFamilies/SmallExponents.lean)
 
 ## Files here
 
@@ -60,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunctions | 4 | [RanksAndTraces/Main](Main.lean) → [ArtinDedekind/Main](../../LFunctions/ArtinDedekind/Main.lean) |
 | Assembly | 2 | [RanksAndTraces/Main](Main.lean) → [StrongArtinGalois/Main](../../Assembly/StrongArtinGalois/Main.lean) |
 | Determinants | 2 | [RanksAndTraces/Traces](Traces.lean) → [Determinants/CharacterGroup](../Determinants/CharacterGroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,58 @@ One exit from this directory is [OpennessWithWeights](OpennessWithWeights.lean),
 
 [UnramifiedTowers/OpennessWithWeights](OpennessWithWeights.lean) → [SplitTowers/Openness](../HomologyCharacter/ClosedSurfaceGroups/SplitTowers/Openness.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [OpennessWithWeights.lean](OpennessWithWeights.lean#L7) at line 7
+## Statement of `towerAlgEquiv_a`
 
-~~~lean
-theorem unramifiedTowerOpen_Op : AbsoluteGrothendieck.ClosedSurfaceTowers.TowerGroupOpen p := by
-~~~
+In this subtree, [FormStabilizer.TowerAction](FormStabilizer/TowerAction.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FreeQuotientStatements.lean](FreeQuotientStatements.lean#L13) at line 13
+- $( T : \mathsf{Pre0} \thinspace A )$
 
-~~~lean
-def FormsKillingKernel (T : CrossedProductTowers.Pre0 A) (f : X.F →* Q) (V : Subgroup X.F) : Set T.KK :=
-~~~
+- $( \mathsf{hE} : T . E = \top )$
+
+- $( d : X . F )$
+
+- $( z : T . \mathsf{KK} )$
+
+The conclusion is
+
+$$
+\mathsf{towerAlgEquiv} \thinspace T \thinspace \mathsf{hE} \thinspace d \thinspace z = T . a \thinspace d \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem towerAlgEquiv_a
+    (T : Pre0 A)
+    (hE : T.E = ⊤)
+    (d : X.F)
+    (z : T.KK) :
+    towerAlgEquiv T hE d z = T.a d z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FreeQuotientStatements"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>UnramifiedTowers.FormStabilizer.TowerAction"]
+    m2["RatioStabiliserSubgroup"]
+    m3["Main"]
+    m4["InvariantForms"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>UnramifiedTowers.FormStabilizer.TowerAction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[UnramifiedTowers.FreeQuotientStatements](FreeQuotientStatements.lean) · [FormStabilizer.TowerAction](FormStabilizer/TowerAction.lean) · [CuspsOfOpenSubgroups.RatioStabiliserSubgroup](../GenusBound/CuspsOfOpenSubgroups/RatioStabiliserSubgroup.lean) · [ZeroDeterminedByForm.Main](ZeroDeterminedByForm/Main.lean) · [FormStabilizer.InvariantForms](FormStabilizer/InvariantForms.lean) · [FormStabilizer.TowerAction](../../AtEveryPrime/AbsoluteGrothendieckConjecture/UnramifiedTowers/FormStabilizer/TowerAction.lean)
 
 ## Subdirectories
 
@@ -79,5 +120,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CompleteCurvesLocalTheorem | 1 | [UnramifiedTowers/OpennessWithWeights](OpennessWithWeights.lean) → [CompleteCurvesLocalTheorem/TowersAndPoints](../CompleteCurvesLocalTheorem/TowersAndPoints.lean) |
 | HomologyCharacter | 1 | [UnramifiedTowers/OpennessWithWeights](OpennessWithWeights.lean) → [SplitTowers/Openness](../HomologyCharacter/ClosedSurfaceGroups/SplitTowers/Openness.lean) |
 | NonsplitCompleteCurves | 1 | [UnramifiedTowers/OpennessWithWeights](OpennessWithWeights.lean) → [LocalSection/Main](../NonsplitCompleteCurves/LocalSection/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

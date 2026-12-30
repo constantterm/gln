@@ -16,17 +16,52 @@ One exit from this directory is [SeparablyClosed](SeparablyClosed.lean), importe
 
 [Imaginaries/SeparablyClosed](SeparablyClosed.lean) → [ClosedConstants/Ultrapower](../../../RationalPoints/Curves/ClosedConstants/Ultrapower.lean) → … 3 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SeparablyClosed.lean](SeparablyClosed.lean#L124) at line 124
+## Statement of `out_map`
 
-~~~lean
-theorem eq_zero [FlatTheory] (sep : UltraproductSeparablyClosed) [Complete K] (rich : Rich K) (cl : SeparablyClosed K) {B : Family V L} (f : Flat j B)
-~~~
+In this directory, [Imaginaries.TwoImitations](TwoImitations.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CompactInvariants.lean](CompactInvariants.lean#L88) at line 88
+- $( \sigma : \mathbf{N1} \thinspace \Omega \thinspace \Omega^{\prime} )$
 
-~~~lean
-theorem exists_dense (h : IsCompactInvariant τ D) {π} (m : π ∈ pairTypes τ) :
-~~~
+- $( X : ( \mathsf{Hide} \thinspace u \thinspace \Omega ) . \mathsf{Sub} \thinspace \iota )$
+
+Here $\mathbf{N1}$ denotes `SitedFieldEmbedding`.
+
+The conclusion is
+
+$$
+\mathsf{out} \thinspace ( \mathsf{map} \thinspace \sigma \thinspace X ) = \sigma \thinspace ( \mathsf{out} \thinspace X )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem out_map
+    (σ : SitedFieldEmbedding Ω Ω')
+    (X : (Hide u Ω).Sub ι) :
+    out (map σ X) = σ (out X)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Flat.Defs"]
+    m1["TwoImitations"]
+    m2["Spectral.Defs"]
+    m3["SeparablyClosed"]
+    m4["SubmoduleSpace"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Flat.Defs](../Flat/Defs.lean) · [Imaginaries.TwoImitations](TwoImitations.lean) · [Spectral.Defs](../Spectral/Defs.lean) · [Imaginaries.SeparablyClosed](SeparablyClosed.lean) · [ApproximateModules.SubmoduleSpace](../../../FiniteCovers/ApproximateModules/SubmoduleSpace.lean)
 
 ## Files here
 
@@ -68,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FormsAsCovers | 2 | [Imaginaries/Classes](Classes.lean) → [SheavesAsTuples/ClosedExtension](../../../FormsAsCovers/SheavesAsTuples/ClosedExtension.lean) |
 | MaassForms | 1 | [Imaginaries/SeparablyClosed](SeparablyClosed.lean) → [FixedLeg/ConstantOnOrbits](../../../MaassForms/TwoLegs/FixedLeg/ConstantOnOrbits.lean) |
 | QuaternionForms | 1 | [Imaginaries/SeparablyClosed](SeparablyClosed.lean) → [PeriodicPoints/Roots](../../../QuaternionForms/Completion/PeriodicPoints/Roots.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

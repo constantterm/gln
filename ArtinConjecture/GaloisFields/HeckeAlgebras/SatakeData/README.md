@@ -16,17 +16,51 @@ One exit from this directory is [WeakTransfers](WeakTransfers.lean), imported by
 
 [SatakeData/WeakTransfers](WeakTransfers.lean) → [BaseChange/SolvableCase](../../Assembly/BaseChange/SolvableCase.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WeakTransfers.lean](WeakTransfers.lean#L150) at line 150
+## Statement of `q_pos`
 
-~~~lean
-theorem weakTransferIffDataEq_holds : WeakTransferIffDataEq := fun _ _ _ _ _ _ _ =>
-~~~
+In this directory, [SatakeData.NewtonUniqueness](NewtonUniqueness.lean#L109) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NewtonUniqueness.lean](NewtonUniqueness.lean#L162) at line 162
+- $( v : \mathbf{N1} . \mathsf{Pl} \thinspace F )$
 
-~~~lean
-theorem sat_spec {n : ℕ} {φ : RamanujanSelberg.G F n → ℂ} {v : RamanujanSelberg.Pl F} (hx : ∃ a, RamanujanSelberg.Sat v φ a) : RamanujanSelberg.Sat v φ (sat φ v) := by
-~~~
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+0 \lt \mathbf{N1} . q \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem q_pos
+    (v : RamanujanSelberg.Pl F) :
+    0 < RamanujanSelberg.q v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NumberTheoreticLemmas"]
+    m1["NewtonUniqueness"]
+    m2["PowerSums"]
+    m3["WeakTransfers"]
+    m4["Congruences"]
+    m5["RankOneForms"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[CuspFormVectors.NumberTheoreticLemmas](../../../../Functoriality/SmallRank/AutomorphicForms/CuspFormVectors/NumberTheoreticLemmas.lean) · [SatakeData.NewtonUniqueness](NewtonUniqueness.lean) · [RankinSelbergPairing.PowerSums](../../LFunctions/RankinSelbergPairing/PowerSums.lean) · [SatakeData.WeakTransfers](WeakTransfers.lean) · [Count.Congruences](../../../AllFieldsProofs/RankInduction/AutomorphicCount/Count/Congruences.lean) · [CharacterInduction.RankOneForms](../../AutomorphicForms/CharacterInduction/RankOneForms.lean)
 
 ## Files here
 
@@ -57,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 9 | [SatakeData/NewtonUniqueness](NewtonUniqueness.lean) → [CyclicExtension/BasePointBaseChange](../../Families/CyclicExtension/BasePointBaseChange.lean) |
 | Assembly | 6 | [SatakeData/WeakTransfers](WeakTransfers.lean) → [BaseChange/DegreeOneTowers](../../Assembly/BaseChange/DegreeOneTowers.lean) |
 | GaloisRepresentations | 5 | [SatakeData/WeakTransfers](WeakTransfers.lean) → [MonomialFamilies/Unitarity](../../GaloisRepresentations/MonomialFamilies/Unitarity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

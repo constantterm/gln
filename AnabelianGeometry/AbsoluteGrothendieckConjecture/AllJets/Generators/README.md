@@ -16,17 +16,53 @@ One exit from this directory is [LevelBound](LevelBound.lean), imported by [Abso
 
 [Generators/LevelBound](LevelBound.lean) → [AllJets/AuxiliaryTheorems](../AuxiliaryTheorems.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LevelBound.lean](LevelBound.lean#L12) at line 12
+## Statement of `relatorPrefix_mul_cusp_eq_one`
 
-~~~lean
-theorem functionNormBound_allJets_holds : DepthThreeToAllJets.FunctionNormBound p := by
-~~~
+In this directory, [Generators.PrescribedDifferences](PrescribedDifferences.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L78) at line 78
+- $\lbrace c : \mathsf{Cap} \thinspace p \thinspace B \rbrace$
 
-~~~lean
-theorem generatorsExist_holds : GenericOrGeneratorStatement p := by
-~~~
+- $( \mathsf{hc} : c . n = 1 )$
+
+- $( i : \mathsf{Fin} \thinspace c . n )$
+
+The conclusion is
+
+$$
+\mathsf{pf} \thinspace ( \mathsf{ta} \thinspace c ) \thinspace ( \mathsf{tb} \thinspace c ) \thinspace c . g \cdot c . x \thinspace i = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem relatorPrefix_mul_cusp_eq_one
+    {c : Cap p B}
+    (hc : c.n = 1)
+    (i : Fin c.n) :
+    pf (ta c) (tb c) c.g * c.x i = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CommutatorGeneration"]
+    m1["PrescribedDifferences"]
+    m2["Generators.Main"]
+    m3["Curl.Main"]
+    m4["GeneratorDifferences"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Generators.CommutatorGeneration](CommutatorGeneration.lean) · [Generators.PrescribedDifferences](PrescribedDifferences.lean) · [Generators.Main](Main.lean) · [Curl.Main](../Curl/Main.lean) · [KoszulHomology.GeneratorDifferences](../KoszulHomology/GeneratorDifferences.lean)
 
 ## Files here
 
@@ -63,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curl | 1 | [Generators/PrescribedDifferences](PrescribedDifferences.lean) → [Curl/Main](../Curl/Main.lean) |
 | DepthFour | 1 | [Generators/PrescribedDifferences](PrescribedDifferences.lean) → [DepthFour/BoundedDegreeFunctions](../DepthFour/BoundedDegreeFunctions.lean) |
 | FiniteOrderOperators | 1 | [Generators/Main](Main.lean) → [FiniteOrderOperators/Main](../FiniteOrderOperators/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

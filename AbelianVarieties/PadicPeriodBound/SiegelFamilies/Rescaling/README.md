@@ -16,17 +16,50 @@ One exit from this directory is [GaussSmallDiscPolynomials](GaussSmallDiscPolyno
 
 [Rescaling/GaussSmallDiscPolynomials](GaussSmallDiscPolynomials.lean) → [Rescaling/AlgebraicOrigin](../../../../AnabelianGeometry/ProPReciprocityLaw/PrimeTwo/PeriodBound/Rescaling/AlgebraicOrigin.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GaussSmallDiscPolynomials.lean](GaussSmallDiscPolynomials.lean#L85) at line 85
+## Statement of `mem_coeffSubring_iff`
 
-~~~lean
-theorem coords [Finite σ] (hD : Dense (io '' Qb)) (K : IntermediateField ℚ ℂ) [FiniteDimensional ℚ K] (x : σ → ℂ) {S : Set (MP σ ℂ)}
-~~~
+In this directory, [Rescaling.GaussSmallDiscPolynomials](GaussSmallDiscPolynomials.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LinearParameters.lean](LinearParameters.lean#L103) at line 103
+- $\lbrace S : \mathsf{Subring} \thinspace \mathbb{C} \rbrace$
 
-~~~lean
-theorem finRow_of : FinRow := by
-~~~
+- $\lbrace Q : \mathsf{MP} \thinspace \sigma \thinspace \mathbb{C} \rbrace$
+
+The conclusion is
+
+$$
+Q \in \mathsf{PW} \thinspace \sigma \thinspace S \leftrightarrow \forall d , Q . \mathsf{coeff} \thinspace d \in S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_coeffSubring_iff
+    {S : Subring ℂ}
+    {Q : MP σ ℂ} :
+    Q ∈ PW σ S ↔ ∀ d, Q.coeff d ∈ S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalIntegrality"]
+    m1["GaussSmallDisc<br/>Polynomials"]
+    m2["IntegralModel"]
+    m3["AlgebraicOrigin"]
+    m4["IntegralityAtTwo"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Rescaling.LocalIntegrality](LocalIntegrality.lean) · [Rescaling.GaussSmallDiscPolynomials](GaussSmallDiscPolynomials.lean) · [Rescaling.IntegralModel](IntegralModel.lean) · [Rescaling.AlgebraicOrigin](../../../../AnabelianGeometry/ProPReciprocityLaw/PrimeTwo/PeriodBound/Rescaling/AlgebraicOrigin.lean) · [Rescaling.IntegralityAtTwo](../../../../AnabelianGeometry/ProPReciprocityLaw/PrimeTwo/PeriodBound/Rescaling/IntegralityAtTwo.lean)
 
 ## Files here
 
@@ -65,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LScale.lean | 2 | [Rescaling/Family](Family.lean) → [SiegelFamilies/LScale](../LScale.lean) |
 | One.lean | 2 | [Rescaling/Bertini](Bertini.lean) → [SiegelFamilies/One](../One.lean) |
 | PowerOfFamily | 1 | [Rescaling/LocalIntegrality](LocalIntegrality.lean) → [PowerOfFamily/PrimitiveElement](../PowerOfFamily/PrimitiveElement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

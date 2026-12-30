@@ -16,17 +16,49 @@ One exit from this directory is [TruncationTriangulation](TruncationTriangulatio
 
 [Triangulation/TruncationTriangulation](TruncationTriangulation.lean) → [TruncationTriangulation/OrientationInvariance](../../Topology/TruncationTriangulation/OrientationInvariance.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TruncationTriangulation.lean](TruncationTriangulation.lean#L9) at line 9
+## Statement of `hermitianMatrix_zero`
 
-~~~lean
-def Small (X : Setup K N) {d : ℕ} (σ : Fin d → X.Z) : Prop :=
-~~~
+In a related module on the import path, [ConeFan.StabilizerAction](../../Topology/ConeFan/StabilizerAction.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HadamardMahler.lean](HadamardMahler.lean#L8) at line 8
+- $\lbrace N : \mathbb{N} \rbrace$
 
-~~~lean
-def PosDefHermitianPoints : Set (InfinitePlace K → Matrix (Fin N) (Fin N) ℂ) := {h | ∀ w, (h w).PosDef}
-~~~
+The conclusion is
+
+$$
+\mathsf{hm} \thinspace ( 0 : \mathsf{Fin} \thinspace N \to \mathsf{Fin} \thinspace N \to \mathbb{R} ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hermitianMatrix_zero
+    {N : ℕ} :
+    hm (0 : Fin N → Fin N → ℝ) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConeFan"]
+    m1["StabilizerAction"]
+    m2["ComponentFan"]
+    m3["OrderedSubdivision"]
+    m4["ProperActionOnRays"]
+    m5["SimplicialFanComponent"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[Triangulation.ConeFan](ConeFan.lean) · [ConeFan.StabilizerAction](../../Topology/ConeFan/StabilizerAction.lean) · [LocallySymmetricSpaces.ComponentFan](../LocallySymmetricSpaces/ComponentFan.lean) · [Triangulation.OrderedSubdivision](OrderedSubdivision.lean) · [ConeFan.ProperActionOnRays](../../Topology/ConeFan/ProperActionOnRays.lean) · [RelativeCycles.SimplicialFanComponent](../../../SolubleLayers/LinearMethod/RelativeCycles/SimplicialFanComponent.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Combinatorics | 3 | [Triangulation/OrderedSubdivision](OrderedSubdivision.lean) → [OrderedSubdivision/Main](../../Combinatorics/OrderedSubdivision/Main.lean) |
 | RelativeHomology | 2 | [Triangulation/OrderedSubdivision](OrderedSubdivision.lean) → [RelativeHomology/WithoutConnectedness](../RelativeHomology/WithoutConnectedness.lean) |
 | SolubleLayers | 2 | [Triangulation/OrderedFan](OrderedFan.lean) → [RelativeCycles/Defs](../../../SolubleLayers/LinearMethod/RelativeCycles/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

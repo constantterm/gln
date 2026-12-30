@@ -16,17 +16,49 @@ One exit from this directory is [GaloisFrobenius](GaloisFrobenius.lean), importe
 
 [Arithmetic/GaloisFrobenius](GaloisFrobenius.lean) → [LanglandsGroupIsogeny/Composition](../../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/LanglandsGroupIsogeny/Composition.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GaloisFrobenius.lean](GaloisFrobenius.lean#L162) at line 162
+## Statement of `cls_eq_zero`
 
-~~~lean
-theorem IsFrobMod.isConj {H : Type*} [Monoid H] (f : GalQ →* H) (u : inertia p ≤ f.ker) (hp : p.Prime) (h : IsFrobMod p σ) (k : IsFrobMod p τ) :
-~~~
+In this directory, [Arithmetic.Defs](Defs.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Angles.lean](Angles.lean#L126) at line 126
+- $\lbrace x \rbrace$
 
-~~~lean
-theorem beta_nonneg (l : 0 < r) : 0 ≤ S.β := not_lt.1 fun b => by
-~~~
+The conclusion is
+
+$$
+S . \mathsf{cls} \thinspace N \thinspace x = 0 \leftrightarrow x \in S . M \thinspace N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cls_eq_zero
+    {x} :
+    S.cls N x = 0 ↔ x ∈ S.M N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Angles"]
+    m1["Defs"]
+    m2["Basis"]
+    m3["KernelFields"]
+    m4["ChiPolynomials"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Arithmetic.Angles](Angles.lean) · [Arithmetic.Defs](Defs.lean) · [Arithmetic.Basis](Basis.lean) · [Arithmetic.KernelFields](KernelFields.lean) · [Arithmetic.ChiPolynomials](ChiPolynomials.lean) · [Residues.Main](../../../FiniteCovers/Companions/Residues/Main.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Motives | 5 | [Arithmetic/FrobeniusInertia](FrobeniusInertia.lean) → [CanonicalLifts/DedekindDiscriminant](../../../../Motives/AbelianVarieties/ClassicalResults/Heights/CanonicalLifts/DedekindDiscriminant.lean) |
 | AutomorphicForms | 4 | [Arithmetic/GaloisFrobenius](GaloisFrobenius.lean) → [LanglandsGroupIsogeny/Composition](../../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/LanglandsGroupIsogeny/Composition.lean) |
 | Boxes | 3 | [Arithmetic/Main](Main.lean) → [Boxes/ThinMarks](../Boxes/ThinMarks.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

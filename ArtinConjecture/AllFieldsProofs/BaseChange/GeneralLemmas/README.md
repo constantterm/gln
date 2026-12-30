@@ -16,17 +16,49 @@ One exit from this directory is [Basic](Basic.lean), imported by [BaseChange/Mai
 
 [GeneralLemmas/Basic](Basic.lean) → [Main/InitialPoints](../../../AllFields/BaseChange/Main/InitialPoints.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L167) at line 167
+## Statement of `exists_tame`
 
-~~~lean
-theorem exists_general (h : S.IsSeedPt 𝔰) : ∃ 𝔱 ≤ 𝔰, Minimal S.IsSeedPt 𝔱 := by
-~~~
+In this directory, [GeneralLemmas.Basic](Basic.lean#L84) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Faithful.lean](Faithful.lean#L100) at line 100
+- $( \mathsf{hS} : S . \mathsf{Full} )$
 
-~~~lean
-theorem general_faithful (hS : S.HasSplitArtinAndInjectiveUnits) (h : Minimal S.IsSeedPt 𝔰) {g : Fin N → S.LevelClassGroup} (hg : of O (∏ i, S.glob i (g i)) - 1 ∈ 𝔰) (i) :
-~~~
+The conclusion is
+
+$$
+\exists v \in S , v \notin \mathsf{pPlaces} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_tame
+    (hS : S.Full) :
+    ∃ v ∈ S, v ∉ pPlaces p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnitsKummerClasses"]
+    m1["Basic"]
+    m2["InitialPointLemmas"]
+    m3["InitialPointDefs"]
+    m4["Faithful"]
+    m5["Link"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Towers.UnitsKummerClasses](../../../AllFields/BaseChange/Towers/UnitsKummerClasses.lean) · [GeneralLemmas.Basic](Basic.lean) · [Monodromy.InitialPointLemmas](../../../AllFields/Monodromy/InitialPointLemmas.lean) · [Main.InitialPointDefs](../../../AllFields/BaseChange/Main/InitialPointDefs.lean) · [GeneralLemmas.Faithful](Faithful.lean) · [GeneralLemmas.Link](Link.lean)
 
 ## Files here
 
@@ -57,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 3 | [GeneralLemmas/Basic](Basic.lean) → [Main/InitialPoints](../../../AllFields/BaseChange/Main/InitialPoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

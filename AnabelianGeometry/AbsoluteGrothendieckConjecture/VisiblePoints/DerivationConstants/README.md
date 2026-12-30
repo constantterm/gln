@@ -16,17 +16,54 @@ One exit from this directory is [ChangeOfVariables](ChangeOfVariables.lean), imp
 
 [DerivationConstants/ChangeOfVariables](ChangeOfVariables.lean) → [DerivationConstants/ChangeOfVariables](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/VisiblePoints/DerivationConstants/ChangeOfVariables.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ChangeOfVariables.lean](ChangeOfVariables.lean#L30) at line 30
+## Statement of `ker_main`
 
-~~~lean
-theorem ker_main (p : ℕ) [Fact p.Prime] : DerivationKernelAlgebraic p := by
-~~~
+In this directory, [DerivationConstants.ChangeOfVariables](ChangeOfVariables.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IsometryFixesConstants.lean](IsometryFixesConstants.lean#L8) at line 8
+- $( p : \mathbb{N} )$
 
-~~~lean
-theorem derivationKernelReduction_holds (p : ℕ) [Fact p.Prime] : DerivationKernelReduction p := by
-~~~
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+Here $\mathbf{N1}$ denotes `DerivationKernelAlgebraic`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ker_main
+    (p : ℕ)
+    [Fact p.Prime] :
+    DerivationKernelAlgebraic p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MinimalPolynomial<br/>Coefficients"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>VisiblePoints.DerivationConstants.ChangeOfVariables"]
+    m2["Statement"]
+    m3["StabiliserIndex"]
+    m4["MovedVariable"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>VisiblePoints.DerivationConstants.ChangeOfVariables"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[DerivationConstants.MinimalPolynomialCoefficients](MinimalPolynomialCoefficients.lean) · [DerivationConstants.ChangeOfVariables](ChangeOfVariables.lean) · [VisiblePoints.Statement](../Statement.lean) · [EtaBound.StabiliserIndex](../../TorsionTranslateInvariance/EtaBound/StabiliserIndex.lean) · [DerivationConstants.MovedVariable](MovedVariable.lean) · [DerivationConstants.ChangeOfVariables](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/VisiblePoints/DerivationConstants/ChangeOfVariables.lean)
 
 ## Files here
 
@@ -63,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 2 | [DerivationConstants/ChangeOfVariables](ChangeOfVariables.lean) → [DerivationConstants/ChangeOfVariables](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/VisiblePoints/DerivationConstants/ChangeOfVariables.lean) |
 | Main.lean | 1 | [DerivationConstants/IsometryFixesConstants](IsometryFixesConstants.lean) → [VisiblePoints/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

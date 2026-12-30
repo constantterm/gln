@@ -18,17 +18,60 @@ One exit from this directory is [DeRham/Global/Main](DeRham/Global/Main.lean), i
 
 [Global/Main](DeRham/Global/Main.lean) → [Varieties/Main](../Results/Clauses/LFunctions/Varieties/Main.lean) → [JointSatoTate/Main](../Results/Clauses/AutomorphicForms/JointSatoTate/Main.lean) → [Results/Main](../Results/Main.lean) → [Results/All](../Results/All.lean)
 
-From [DeRham/Global/Main.lean](DeRham/Global/Main.lean#L6) at line 6
+### Which local data enter the global test?
 
-~~~lean
-theorem arithmeticRepresentationsAreDeRham : ArithmeticRepresentationsAreDeRham :=
-~~~
+In [ArithmeticRepresentationsAreDeRham](DeRham/Global/Statement.lean#L9), fix the exceptional set $S$, coefficient embedding $j$ and weight $w$. Away from $S$, for a Frobenius lift $\sigma$ as specified there, the characteristic polynomial condition and the size of every complex root are
 
-From [DeRham/RobbaRings/GaussIrrationalRadiusField.lean](DeRham/RobbaRings/GaussIrrationalRadiusField.lean#L32) at line 32
+$$
+\mathrm{charpoly}\bigl(\rho(\sigma^{-1})\bigr)=j(P_{\mathfrak p}),
+\qquad
+|\alpha|=(N\mathfrak p)^{w/2}.
+$$
 
-~~~lean
-theorem nonempty_robbaField : Nonempty (RobbaField p) := by
-~~~
+The inverse fixes the convention in the first equation. The second ranges over every complex embedding of the coefficient field. The premise also requires continuity, trivial inertia at the indicated places, integral coefficients there and invariant complements.
+
+## Statement of `gaussNorm_le_iff_term_le`
+
+In this subtree, [RobbaRings.GaussNorm](DeRham/RobbaRings/GaussNorm.lean#L187) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace a : \mathsf{Ainf} \thinspace p \rbrace$
+
+- $\lbrace c : \mathbb{R} \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{gn} \thinspace r \thinspace a \le c \leftrightarrow \forall n , \mathsf{term} \thinspace r \thinspace a \thinspace n \le c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gaussNorm_le_iff_term_le
+    {a : Ainf p}
+    {c : ℝ} :
+    gn r a ≤ c ↔ ∀ n, term r a n ≤ c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["GaussNorm"]
+    m2["GaussIrrational<br/>RadiusField"]
+    m3["Unramified<br/>AlgebraicElements"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Tilt.Basic](DeRham/Tilt/Basic.lean) · [RobbaRings.GaussNorm](DeRham/RobbaRings/GaussNorm.lean) · [RobbaRings.GaussIrrationalRadiusField](DeRham/RobbaRings/GaussIrrationalRadiusField.lean) · [PeriodRings.UnramifiedAlgebraicElements](../Results/Clauses/PadicHodgeTheory/PeriodRings/UnramifiedAlgebraicElements.lean)
 
 ## Subdirectories
 
@@ -54,5 +97,3 @@ theorem nonempty_robbaField : Nonempty (RobbaField p) := by
 | --- | ---: | --- |
 | Reciprocity | 35 | [Tilt/Theta](DeRham/Tilt/Theta.lean) → [PrimitiveComparison/TiltOfIntegers](../Reciprocity/AllWeights/PadicHodgeTheory/PrimitiveComparison/TiltOfIntegers.lean) |
 | Results | 6 | [Global/Main](DeRham/Global/Main.lean) → [WeightMonodromy/ArithmeticRepresentations](../Results/Clauses/GaloisRepresentations/WeightMonodromy/ArithmeticRepresentations.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

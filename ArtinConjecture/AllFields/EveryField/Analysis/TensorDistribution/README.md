@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [AnalyticPairing/
 
 [TensorDistribution/Main](Main.lean) → [Frame/MonomialProductFormula](../../../../AllFieldsProofs/Analysis/AnalyticPairing/Frame/MonomialProductFormula.lean) → … 19 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L30) at line 30
+## Statement of `coef_zero`
 
-~~~lean
-theorem tensorDistribution_stdFn_eq [NeZero N] (F : Model 𝔈 K) (𝔉 : Vec.Frame N F) : ∃ B : Vec.Pt K → ℤ → ℂ_[p], (∀ x d, B x d ≠ 0) ∧
-~~~
+In a related module on the import path, [BoundaryVector.Fubini](../BoundaryVector/Fubini.lean#L117) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Polynomial.lean](Polynomial.lean#L127) at line 127
+- $( f \thinspace \omega )$
 
-~~~lean
-theorem fac_triv : ∀ᶠ x in Vec.far 𝔈 K, Vec.fac F (EF.Op.triv N) x =
-~~~
+- $\lbrace x \rbrace$
+
+- $( n : x \notin \mathsf{Vec} . \mathsf{cpt} \thinspace K \thinspace N )$
+
+The conclusion is
+
+$$
+P . \mathsf{coef} \thinspace f \thinspace \omega \thinspace x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coef_zero
+    (f ω)
+    {x}
+    (n : x ∉ Vec.cpt K N) :
+    P.coef f ω x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Fubini"]
+    m1["Polynomial"]
+    m2["ValueFormula"]
+    m3["Main"]
+    m4["Rules"]
+    m5["DominantCoefficients"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m4 --> m0
+    m5 --> m0
+```
+
+[BoundaryVector.Fubini](../BoundaryVector/Fubini.lean) · [TensorDistribution.Polynomial](Polynomial.lean) · [BoundaryVectors.ValueFormula](../../../../SolubleLayers/LinearMethod/BoundaryVectors/ValueFormula.lean) · [TensorDistribution.Main](Main.lean) · [Measure.Rules](../Measure/Rules.lean) · [CriticalModule.DominantCoefficients](../CriticalModule/DominantCoefficients.lean)
 
 ## Files here
 
@@ -54,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFieldsProofs | 1 | [TensorDistribution/Main](Main.lean) → [Frame/MonomialProductFormula](../../../../AllFieldsProofs/Analysis/AnalyticPairing/Frame/MonomialProductFormula.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

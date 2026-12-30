@@ -16,17 +16,52 @@ One exit from this directory is [Dense](Dense.lean), imported by [EveryField/Mai
 
 [Words/Dense](Dense.lean) → [MainConjecture/Words](../Words.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Dense.lean](Dense.lean#L24) at line 24
+## Statement of `uni_pow`
 
-~~~lean
-theorem dense (p : ℕ) [Fact p.Prime] [CharP R p] [IsLocalRing R] [IsNoetherianRing R] [IsAdicComplete (maximalIdeal R) R] [IsDomain R]
-~~~
+In this directory, [Words.Group](Group.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Vanishing.lean](Vanishing.lean#L62) at line 62
+- $( p : \mathbb{N} )$
 
-~~~lean
-theorem kronecker {p : ℕ} (hp : 1 < p) (f : MvPowerSeries ι (MvPowerSeries ι k)) (h : ∀ j : ℕ, Van f fun i => X i ^ p ^ j) : f = 0 := by
-~~~
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+- $[ \mathsf{CharP} \thinspace R \thinspace p ]$
+
+- $[ \mathsf{Nonempty} \thinspace ( \mathsf{Fin} \thinspace N ) ]$
+
+The conclusion is
+
+$$
+\mathsf{uni} \thinspace \pi \thinspace N^{( p^{N} )} = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem uni_pow
+    (p : ℕ)
+    [Fact p.Prime]
+    [CharP R p]
+    [Nonempty (Fin N)] :
+    uni π N ^ p ^ N = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Group"]
+    m1["Dense"]
+    m2["Words"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[Words.Group](Group.lean) · [Words.Dense](Dense.lean) · [MainConjecture.Words](../Words.lean)
 
 ## Files here
 
@@ -53,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Words.lean | 1 | [Words/Dense](Dense.lean) → [MainConjecture/Words](../Words.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

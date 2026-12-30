@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Galo
 
 [Cocycle/Main](Main.lean) → [Galois/Main](../Main.lean) → … 2 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L178) at line 178
+## Statement of `solves_iff`
 
-~~~lean
-theorem isClosure_self (r : K.Rich) : IsClosure K K ↔
-~~~
+In this directory, [Cocycle.Solution](Solution.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Solution.lean](Solution.lean#L97) at line 97
+- $( d : \mathsf{Disjoint} \thinspace S \thinspace ( g \thinspace^{\prime \prime} \thinspace S ) )$
 
-~~~lean
-theorem IsCocycle.exists_solution (h : c.IsCocycle S g) (p : (⊤ : SubField L).HasPackings) :
-~~~
+The conclusion is
+
+$$
+u . \mathsf{Solves} \thinspace c \thinspace S \thinspace g \leftrightarrow u . \mathsf{In} \thinspace ( \mathsf{On} \thinspace S ) \land u \cdot ( u . \mathsf{image} \thinspace ( \mathsf{perm} \thinspace g ) )^{-1} = c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem solves_iff
+    (d : Disjoint S (g '' S)) :
+    u.Solves c S g ↔ u.In (On S) ∧ u * (u.image (perm g))⁻¹ = c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Specialisation"]
+    m1["Solution"]
+    m2["Haar"]
+    m3["Main"]
+    m4["Copies"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Cocycle.Specialisation](Specialisation.lean) · [Cocycle.Solution](Solution.lean) · [Label.Haar](../Label/Haar.lean) · [Cocycle.Main](Main.lean) · [ExchangeableArrays.Copies](../../../FiniteCovers/ApproximateModules/ExchangeableArrays/Copies.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Laurent | 1 | [Cocycle/Main](Main.lean) → [OperatorCorrespondence/Cover](../../Laurent/OperatorCorrespondence/Cover.lean) |
 | Main.lean | 1 | [Cocycle/Main](Main.lean) → [Galois/Main](../Main.lean) |
 | Statement | 1 | [Cocycle/Main](Main.lean) → [Statement/Inertia](../../Statement/Inertia.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

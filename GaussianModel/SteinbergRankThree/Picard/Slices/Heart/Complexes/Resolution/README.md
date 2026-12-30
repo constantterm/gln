@@ -16,17 +16,45 @@ One exit from this directory is [AttachFreeModules](AttachFreeModules.lean), imp
 
 [Resolution/AttachFreeModules](AttachFreeModules.lean) → [Complexes/Resolution](../Resolution.lean) → … 21 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [AttachFreeModules.lean](AttachFreeModules.lean#L103) at line 103
+## Statement of `isZero_level`
 
-~~~lean
-theorem resolve_corners (Y : ModuleCochainComplex₂ ι 𝒜) (U : Set (ι → ℕ)) (l : ∀ c ∈ U, c ≤ 1) : ∃ (P : ModuleCochainComplex₂ ι 𝒜) (g : P ⟶ Y), (∀ W n, Reg W (P.X n)) ∧
-~~~
+In this directory, [Resolution.AttachFreeModules](AttachFreeModules.lean#L64) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FreeModules.lean](FreeModules.lean#L91) at line 91
+- $( a )$
 
-~~~lean
-theorem reg_free [DecidableEq ι] {d : Deg ι} (h : d.val ≤ 1) (W) (M : 𝒜) : Reg W ((free d).obj M) := by
-~~~
+The conclusion is
+
+$$
+\mathsf{IsZero} \thinspace ( ( \mathsf{level} \thinspace a ) . \mathsf{obj} \thinspace ( \mathsf{hot} . \mathsf{obj} \thinspace P ) ) \leftrightarrow ( ( \mathsf{piece} \thinspace a ) . \mathsf{obj} \thinspace P ) . \mathsf{Acyclic}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isZero_level
+    (a) :
+    IsZero ((level a).obj (hot.obj P)) ↔ ((piece a).obj P).Acyclic
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FreeModules"]
+    m1["AttachFreeModules"]
+    m2["Resolution"]
+    m3["RegularComplexes"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Resolution.FreeModules](FreeModules.lean) · [Resolution.AttachFreeModules](AttachFreeModules.lean) · [Complexes.Resolution](../Resolution.lean) · [Complexes.RegularComplexes](../RegularComplexes.lean)
 
 ## Files here
 
@@ -52,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Resolution.lean | 1 | [Resolution/AttachFreeModules](AttachFreeModules.lean) → [Complexes/Resolution](../Resolution.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

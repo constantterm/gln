@@ -16,17 +16,44 @@ One exit from this directory is [Basic](Basic.lean), imported by [BaseChange/Mai
 
 [ArcLemmas/Basic](Basic.lean) → [Main/InitialPoints](../../../AllFields/BaseChange/Main/InitialPoints.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L69) at line 69
+## Statement of `zetaMul_bin_zero`
 
-~~~lean
-theorem isSeed_above {ℓ : Fin N → Fin N → Ideal S.Λ} (hp : ∀ i j, i < j → (ℓ i j).IsPrime ∧ (p : S.Λ) ∈ ℓ i j)
-~~~
+In this directory, [ArcLemmas.TestPoints](TestPoints.lean#L16) gives the following theorem. Section variables and instances remain in scope.
 
-From [Regular.lean](Regular.lean#L31) at line 31
+The conclusion is
 
-~~~lean
-theorem regular_up (hS : S.HasSplitArtinAndInjectiveUnits) (hT : T.HasSplitArtinAndInjectiveUnits) (h : S ≤ T) (he : S.eis O N ≤ 𝔰) (hr : S.IsRegularPt 𝔰)
-~~~
+$$
+T . \mathsf{zetaMul} \thinspace ( \mathsf{bin} \thinspace \varphi \thinspace 0 ) = T . \mathsf{zeta}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem zetaMul_bin_zero :
+    T.zetaMul (bin φ 0) = T.zeta
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Arcs"]
+    m1["TestPoints"]
+    m2["UnitsKummerClasses"]
+    m3["Main"]
+    m4["InitialPoints"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ArcLemmas.Arcs](Arcs.lean) · [ArcLemmas.TestPoints](TestPoints.lean) · [Towers.UnitsKummerClasses](../../../AllFields/BaseChange/Towers/UnitsKummerClasses.lean) · [VanishingOrder.Main](../../../AllFields/BaseChange/VanishingOrder/Main.lean) · [Main.InitialPoints](../../../AllFields/BaseChange/Main/InitialPoints.lean)
 
 ## Files here
 
@@ -55,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 3 | [ArcLemmas/Basic](Basic.lean) → [Main/InitialPoints](../../../AllFields/BaseChange/Main/InitialPoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

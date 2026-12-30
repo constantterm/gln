@@ -16,11 +16,46 @@ One exit from this directory is [Defs](Defs.lean), imported by [GaussPoints/Para
 
 [WeilNumbers/Defs](Defs.lean) → [ParabolicStabiliser/Levi](../../GaussPoints/ParabolicStabiliser/Levi.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L8) at line 8
+## Statement of `mem_levi_iff_commute`
 
-~~~lean
-def slope (p : ℕ) [Fact p.Prime] : SL(3, ℚ_[p]) := ⟨Matrix.diagonal ![(p : ℚ_[p]) ^ 2, (p : ℚ_[p])⁻¹, (p : ℚ_[p])⁻¹], by
-~~~
+In a related module on the import path, [ParabolicStabiliser.Levi](../../GaussPoints/ParabolicStabiliser/Levi.lean#L53) gives the following theorem. Section variables and instances remain in scope.
+
+The conclusion is
+
+$$
+g \in \mathsf{levi} \thinspace s \leftrightarrow \mathsf{Commute} \thinspace g \thinspace ( \mathsf{slopeAt} \thinspace s )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_levi_iff_commute :
+    g ∈ levi s ↔ Commute g (slopeAt s)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeilNumbers.Defs"]
+    m1["Levi"]
+    m2["Shimura.Defs"]
+    m3["PeriodicPoints.Defs"]
+    m4["LocalPlaces"]
+    m5["Frobenius<br/>NormalisedSubgroups"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m4 --> m1
+    m1 --> m5
+```
+
+[WeilNumbers.Defs](Defs.lean) · [ParabolicStabiliser.Levi](../../GaussPoints/ParabolicStabiliser/Levi.lean) · [Shimura.Defs](../../Shimura/Defs.lean) · [PeriodicPoints.Defs](../../GaussPoints/PeriodicPointCount/PeriodicPoints/Defs.lean) · [ArithmeticGroup.LocalPlaces](../../ArithmeticGroup/LocalPlaces.lean) · [ParabolicStabiliser.FrobeniusNormalisedSubgroups](../../GaussPoints/ParabolicStabiliser/FrobeniusNormalisedSubgroups.lean)
 
 ## Files here
 
@@ -45,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GaussPoints | 2 | [WeilNumbers/Defs](Defs.lean) → [ParabolicStabiliser/Levi](../../GaussPoints/ParabolicStabiliser/Levi.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

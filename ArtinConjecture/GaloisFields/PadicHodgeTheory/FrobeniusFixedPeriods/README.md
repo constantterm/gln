@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [FrobeniusFixedPeriods/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L105) at line 105
+## Statement of `e_φ`
 
-~~~lean
-theorem ArtinGalois.AutomorphyLiftingGlobalData.fixFS_holds : ArtinGalois.AutomorphyLiftingGlobalData.FrobeniusPeriodicElements₂ := by
-~~~
+In this directory, [FrobeniusFixedPeriods.AinfToBmax](AinfToBmax.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TeichmullerVandermonde.lean](TeichmullerVandermonde.lean#L48) at line 48
+- $( a : \mathsf{Ainf} \thinspace p )$
 
-~~~lean
-theorem ex_z (f : ℕ) (hf : 0 < f) : ∃ z : Fl p, z ^ p ^ f = z ∧
-~~~
+Here $\mathbf{N1}$ denotes `algClosureTensorMap`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace \varphi T \thinspace ( e \thinspace a ) = e \thinspace ( \varphi A \thinspace a )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem e_φ
+    (a : Ainf p) :
+    algClosureTensorMap φT (e a) = e (φA a)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WittIdempotents"]
+    m1["AinfToBmax"]
+    m2["ArtinSchreierWitt"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[AdmissibleRepresentations.WittIdempotents](../../../../Functoriality/SmallRank/PadicHodgeTheory/AdmissibleRepresentations/WittIdempotents.lean) · [FrobeniusFixedPeriods.AinfToBmax](AinfToBmax.lean) · [TangentBound.ArtinSchreierWitt](../../../../Reciprocity/RegularWeight/PadicHodgeTheory/TangentBound/ArtinSchreierWitt.lean) · [FrobeniusFixedPeriods.Main](Main.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllFieldsProofs | 2 | [FrobeniusFixedPeriods/Main](Main.lean) → [OrdinaryCrystalline/Triangularity](../../../AllFieldsProofs/AdelicLevels/OrdinaryCrystalline/Triangularity.lean) |
 | SolubleLayers | 1 | [FrobeniusFixedPeriods/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

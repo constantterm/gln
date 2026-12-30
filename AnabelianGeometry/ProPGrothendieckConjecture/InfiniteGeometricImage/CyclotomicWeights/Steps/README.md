@@ -16,17 +16,55 @@ One exit from this directory is [Part01](Part01.lean), imported by [InfiniteGeom
 
 [Steps/Part01](Part01.lean) → [CyclotomicWeights/Main](../Main.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L95) at line 95
+## Statement of `nn_min`
 
-~~~lean
-theorem g1_of (au : S.CompactAutomorphismMultiplier) (lg : ∀ (p : ℕ) [Fact p.Prime], ∃ f : ℤ_[p]ˣ →* Multiplicative ℤ_[p], Continuous f ∧ ∀ u, f u = 1 ↔ IsOfFinOrder u) (ff : InvariantFormsVanish) (nn :…
-~~~
+In this directory, [Steps.Part06](Part06.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L64) at line 64
+- $( Q : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace F \to \mathsf{Prop} )$
 
-~~~lean
-theorem weightSubgroupAnyDimension_of (g1 : S.G1) : WeightSubgroupAnyDimension := by
-~~~
+- $( z : \neg Q \thinspace 0 )$
+
+- $( o : Q \thinspace 1 )$
+
+The conclusion is
+
+$$
+\exists y , Q \thinspace y \land \forall b \in I , \neg Q \thinspace ( y \cdot b )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nn_min
+    (Q : Matrix (Fin n) (Fin n) F → Prop)
+    (z : ¬ Q 0)
+    (o : Q 1) :
+    ∃ y, Q y ∧ ∀ b ∈ I, ¬ Q (y * b)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Inertia"]
+    m1["Part06"]
+    m2["FixedFieldFinite"]
+    m3["Triangularization.Part02"]
+    m4["Main"]
+    m5["Weights.Part02"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Statements.Inertia](../Statements/Inertia.lean) · [Steps.Part06](Part06.lean) · [CyclotomicWeights.FixedFieldFinite](../FixedFieldFinite.lean) · [Triangularization.Part02](../../WeightsOfLogarithms/Triangularization/Part02.lean) · [CyclotomicWeights.Main](../Main.lean) · [Weights.Part02](../../AffineAction/Unipotent/Weights/Part02.lean)
 
 ## Files here
 
@@ -62,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 5 | [Steps/Part01](Part01.lean) → [CyclotomicWeights/Main](../Main.lean) |
 | AffineAction | 4 | [Steps/Part03](Part03.lean) → [Assembly/Main](../../AffineAction/Unipotent/Assembly/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

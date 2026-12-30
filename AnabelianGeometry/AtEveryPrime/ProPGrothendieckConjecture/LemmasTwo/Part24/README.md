@@ -16,17 +16,49 @@ One exit from this directory is [Part03](Part03.lean), imported by [ReciprocityA
 
 [Part24/Part03](Part03.lean) → [Weights/WeightsAndLocalLaw](../../../../ProPReciprocityLaw/ReciprocityAtEveryPrime/Weights/WeightsAndLocalLaw.lean) → [ReciprocityAtEveryPrime/ProPReciprocityAtEveryPrime](../../../../ProPReciprocityLaw/ReciprocityAtEveryPrime/ProPReciprocityAtEveryPrime.lean) → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part03.lean](Part03.lean#L106) at line 106
+## Statement of `xa_of_atEveryPrime`
 
-~~~lean
-theorem xa_of_atEveryPrime (ar : MeasureValuedCocycles.CyclotomicArithmeticCondition) : EtaNormClaimAtEveryPrime := by
-~~~
+In this directory, [Part24.Part03](Part03.lean#L106) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part05.lean](Part05.lean#L30) at line 30
+- $( \mathsf{ar} : \mathbf{N1} . \mathbf{N2} )$
 
-~~~lean
-theorem eventually_eq_cyclotomicChar_pow_of_closed_atEveryPrime {E : Type} [Group E] [TopologicalSpace E] [Pf E] {j : Y.Q →* E} {κ : E →* MulAut Y.Q} {r : E →* padicAbsGaloisGroup p} (ax : IsFiniteIndex…
-~~~
+Here $\mathbf{N1}$ denotes `MeasureValuedCocycles`, $\mathbf{N2}$ denotes `CyclotomicArithmeticCondition`, $\mathbf{N3}$ denotes `EtaNormClaimAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N3}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem xa_of_atEveryPrime
+    (ar : MeasureValuedCocycles.CyclotomicArithmeticCondition) :
+    EtaNormClaimAtEveryPrime
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BaseWeights"]
+    m1["Part03"]
+    m2["Part10"]
+    m3["RescaledMark"]
+    m4["WeightsAndLocalLaw"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[IrreducibleLayer.BaseWeights](../../IrreducibleLayers/IrreducibleLayer/BaseWeights.lean) · [Part24.Part03](Part03.lean) · [Statements.Part10](../Statements/Part10.lean) · [CuspMatching.RescaledMark](../../OrbifoldSurfaceGroups/CuspMatching/RescaledMark.lean) · [Weights.WeightsAndLocalLaw](../../../../ProPReciprocityLaw/ReciprocityAtEveryPrime/Weights/WeightsAndLocalLaw.lean)
 
 ## Files here
 
@@ -56,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ProPReciprocityLaw | 2 | [Part24/Part03](Part03.lean) → [Weights/WeightsAndLocalLaw](../../../../ProPReciprocityLaw/ReciprocityAtEveryPrime/Weights/WeightsAndLocalLaw.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

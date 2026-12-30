@@ -16,17 +16,47 @@ One exit from this directory is [Defs](Defs.lean), imported by [Moduli/Tripod/De
 
 [Lines/Defs](Defs.lean) → [Tripod/Defs](../Moduli/Tripod/Defs.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L10) at line 10
+## Statement of `le_iff`
 
-~~~lean
-structure TheoryIn : Prop where
-~~~
+In this directory, [Lines.InfiniteDirectSums](InfiniteDirectSums.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Closure/Chain.lean](Closure/Chain.lean#L107) at line 107
+- $\lbrace X \thinspace Y : \mathsf{Ind} \thinspace \Omega \thinspace I \rbrace$
 
-~~~lean
-theorem exists_closed {ι : T → ℕ → Type} [∀ p n, Finite (ι p n)] (Φ : ∀ p (E : Ext Ω), (∀ n, E.N.Sub (ι p n)) → Prop)
-~~~
+The conclusion is
+
+$$
+X \le Y \leftrightarrow \forall F , X . \mathsf{on} \thinspace F \le Y . \mathsf{on} \thinspace F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_iff
+    {X Y : Ind Ω I} :
+    X ≤ Y ↔ ∀ F, X.on F ≤ Y.on F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompleteLattice"]
+    m1["InfiniteDirectSums"]
+    m2["AbsorbingFactor"]
+    m3["Limits"]
+    m4["Spaces"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Flag.CompleteLattice](../Flag/CompleteLattice.lean) · [Lines.InfiniteDirectSums](InfiniteDirectSums.lean) · [Roots.AbsorbingFactor](../Galois/Roots/AbsorbingFactor.lean) · [Space.Limits](Space/Limits.lean) · [Statement.Spaces](../Statement/Spaces.lean)
 
 ## Subdirectories
 
@@ -82,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RankTwo | 2 | [Lines/Main](Main.lean) → [Matching/TripodCloseness](../../RankTwo/SecondReduction/PascalLine/Matching/TripodCloseness.lean) |
 | AllRanks | 1 | [Closure/Chain](Closure/Chain.lean) → [Points/ValuedFieldChains](../../AllRanks/Weight/Points/ValuedFieldChains.lean) |
 | Laurent | 1 | [PolynomialModel/TensorPower](PolynomialModel/TensorPower.lean) → [Examples/Matrices](../Laurent/Examples/Matrices.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

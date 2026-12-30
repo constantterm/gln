@@ -16,17 +16,46 @@ One exit from this directory is [AxLemma](AxLemma.lean), imported by [SenDataFro
 
 [SpectralNorms/AxLemma](AxLemma.lean) → [CyclotomicKernelFixedField/FixedElements](../../SenDataFromTilt/CyclotomicKernelFixedField/FixedElements.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AxLemma.lean](AxLemma.lean#L12) at line 12
+## Statement of `isClosed_finite_intermediateField`
 
-~~~lean
-theorem axLemmaMinpolyRoots_holds : axLemmaMinpolyRoots p := by
-~~~
+In this directory, [SpectralNorms.ClosedFiniteExtensions](ClosedFiniteExtensions.lean#L52) gives the following theorem. Section variables and instances remain in scope.
 
-From [ClosedFiniteExtensions.lean](ClosedFiniteExtensions.lean#L52) at line 52
+Here $\mathbf{N1}$ denotes `finiteIntermediateFieldClosed`.
 
-~~~lean
-theorem isClosed_finite_intermediateField : finiteIntermediateFieldClosed p := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isClosed_finite_intermediateField :
+    finiteIntermediateFieldClosed p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["ClosedFiniteExtensions"]
+    m2["AxLemma"]
+    m3["FixedField"]
+    m4["TorsionPointRadius"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[SpectralNorms.Statement](Statement.lean) · [SpectralNorms.ClosedFiniteExtensions](ClosedFiniteExtensions.lean) · [SpectralNorms.AxLemma](AxLemma.lean) · [GaloisRestriction.FixedField](../../GaussFieldsAbelConverse/GaloisRestriction/FixedField.lean) · [SenMatrix.TorsionPointRadius](../../HodgeTateWeightsFreeProP/SenMatrix/TorsionPointRadius.lean)
 
 ## Files here
 
@@ -57,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HodgeTateWeightsFreeProP | 1 | [SpectralNorms/ClosedFiniteExtensions](ClosedFiniteExtensions.lean) → [SenMatrix/TorsionPointRadius](../../HodgeTateWeightsFreeProP/SenMatrix/TorsionPointRadius.lean) |
 | RankOneLeafTheorem | 1 | [SpectralNorms/AxLemma](AxLemma.lean) → [RankOneLeafTheorem/Main](../RankOneLeafTheorem/Main.lean) |
 | RankOneSenTheory | 1 | [SpectralNorms/AxLemma](AxLemma.lean) → [CoboundaryVanishing/LevelSubgroups](../../RankOneSenTheory/AbelRelation/CoboundaryVanishing/LevelSubgroups.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

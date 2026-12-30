@@ -16,17 +16,52 @@ One exit from this directory is [DeltaDecomposition](DeltaDecomposition.lean), i
 
 [SplitWeightSpace/DeltaDecomposition](DeltaDecomposition.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DeltaDecomposition.lean](DeltaDecomposition.lean#L111) at line 111
+## Statement of `inv_mul_mem`
 
-~~~lean
-theorem pD_holds : ArtinGalois.Fam.WeightGaloisAction.SplitDiamondGroupPower := by
-~~~
+In this directory, [SplitWeightSpace.PlaceTorsor](PlaceTorsor.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L14) at line 14
+- $\lbrace E : \mathsf{Fld} \rbrace$
 
-~~~lean
-theorem n_coord_holds : ArtinGalois.Fam.WeightGaloisAction.N_coord := by
-~~~
+- $\lbrace a \thinspace b : \mathsf{AbsGaloisRat} \rbrace$
+
+The conclusion is
+
+$$
+a^{-1} \cdot b \in \mathsf{Gal} \thinspace E \leftrightarrow \forall x \in E , b \thinspace x = a \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inv_mul_mem
+    {E : Fld}
+    {a b : AbsGaloisRat} :
+    a⁻¹ * b ∈ Gal E ↔ ∀ x ∈ E, b x = a x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NormInvariance"]
+    m1["PlaceTorsor"]
+    m2["DegreeOnePlaces"]
+    m3["ConjugatePrimes"]
+    m4["SecondConclusion"]
+    m5["PlacesOverP"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SplitWeightSpace.NormInvariance](NormInvariance.lean) · [SplitWeightSpace.PlaceTorsor](PlaceTorsor.lean) · [SolubleDescent.DegreeOnePlaces](../SolubleDescent/DegreeOnePlaces.lean) · [ProsolubleField.ConjugatePrimes](../../NumberFields/ProsolubleField/ConjugatePrimes.lean) · [HidaFamilies.SecondConclusion](../../Assembly/HidaFamilies/SecondConclusion.lean) · [OrdinaryDescent.PlacesOverP](../OrdinaryDescent/PlacesOverP.lean)
 
 ## Files here
 
@@ -76,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConjugateForm | 2 | [SplitWeightSpace/GaloisActionStatement](GaloisActionStatement.lean) → [ConjugateForm/Statement](../ConjugateForm/Statement.lean) |
 | OrdinaryDescent | 2 | [SplitWeightSpace/GlobalUnitsDense](GlobalUnitsDense.lean) → [OrdinaryDescent/PlacesOverP](../OrdinaryDescent/PlacesOverP.lean) |
 | Statements | 2 | [SplitWeightSpace/GaloisActionStatement](GaloisActionStatement.lean) → [FamilyAssembly/SecondHypotheses](../../Statements/FamilyAssembly/SecondHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

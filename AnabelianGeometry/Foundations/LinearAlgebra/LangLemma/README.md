@@ -16,17 +16,47 @@ One exit from this directory is [Induction](Induction.lean), imported by [ClassF
 
 [LangLemma/Induction](Induction.lean) → [UnramifiedArtinSchreier/AbstractCase](../../ClassFieldTheory/UnramifiedArtinSchreier/AbstractCase.lean) → … 20 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Induction.lean](Induction.lean#L54) at line 54
+## Statement of `mem_ker_fixedPointsToQuotient_iff`
 
-~~~lean
-theorem semilinearLangTheorem_holds : SemilinearLangTheorem₂ := by
-~~~
+In this directory, [LangLemma.FixedPointCount](FixedPointCount.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L8) at line 8
+- $( x : \mathbf{N1} \thinspace T )$
 
-~~~lean
-def SemilinearFixedOrKilled : Prop :=
-~~~
+Here $\mathbf{N1}$ denotes `fixedAddSubgroup`, $\mathbf{N2}$ denotes `fixedPointsToQuotient`.
+
+The conclusion is
+
+$$
+x \in ( \mathbf{N2} \thinspace \sigma \thinspace T \thinspace \mathsf{hT} \sigma \thinspace w \thinspace \mathsf{hL} ) . \mathsf{ker} \leftrightarrow ( x : V ) \in \mathsf{Submodule} . \mathsf{span} \thinspace k \thinspace \lbrace w \rbrace
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_ker_fixedPointsToQuotient_iff
+    (x : fixedAddSubgroup T) :
+    x ∈ (fixedPointsToQuotient σ T hTσ w hL).ker ↔ (x : V) ∈ Submodule.span k {w}
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FixedPointLifting"]
+    m1["FixedPointCount"]
+    m2["Induction"]
+    m3["AbstractCase"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[LangLemma.FixedPointLifting](FixedPointLifting.lean) · [LangLemma.FixedPointCount](FixedPointCount.lean) · [LangLemma.Induction](Induction.lean) · [UnramifiedArtinSchreier.AbstractCase](../../ClassFieldTheory/UnramifiedArtinSchreier/AbstractCase.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ClassFieldTheory | 2 | [LangLemma/Induction](Induction.lean) → [UnramifiedArtinSchreier/AbstractCase](../../ClassFieldTheory/UnramifiedArtinSchreier/AbstractCase.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

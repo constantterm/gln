@@ -16,17 +16,49 @@ One exit from this directory is [Kernels](Kernels.lean), imported by [LFunctions
 
 [UnitaryConverseKernels/Kernels](Kernels.lean) → [ArchimedeanRankinSelberg/ThreeCircles](../ArchimedeanRankinSelberg/ThreeCircles.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Kernels.lean](Kernels.lean#L1015) at line 1015
+## Statement of `conjPlace_mem_placeSet`
 
-~~~lean
-theorem kernel_eq_ite_on_cell (hI : UnitaryLift.IwasawaPropertiesAll) (hL : LocalSectionProperties) (hO : UnitaryLift.UnramifiedAdditiveDatumAll) (hU : UnitaryLift.Unr E) (hn : 1 ≤ n) {pk : LocalPack m …
-~~~
+In this directory, [UnitaryConverseKernels.Kernels](Kernels.lean#L82) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalSections.lean](LocalSections.lean#L742) at line 742
+- $( \sigma 0 : \mathsf{Sigma0} \thinspace \psi \thinspace n \thinspace \kappa )$
 
-~~~lean
-theorem continuous_whittakerIntegral_param (hE : UnitaryLift.ExtensionByZeroAll) (hn : 1 ≤ n) (σ : ℝ → ℂ) (f : ℝ → LocalEvenUnitary n v → UnitaryLift.FnL n v) (N : ℕ)
-~~~
+The conclusion is
+
+$$
+\forall w \in \sigma 0 . S , \mathsf{cP} \thinspace w \in \sigma 0 . S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conjPlace_mem_placeSet
+    (σ0 : Sigma0 ψ n κ) :
+    ∀ w ∈ σ0.S, cP w ∈ σ0.S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdditiveConductor"]
+    m1["Kernels"]
+    m2["IdempotentCut"]
+    m3["IwasawaBounds"]
+    m4["SmallLevels"]
+    m5["ThreeCircles"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[UnitaryConverseKernels.AdditiveConductor](AdditiveConductor.lean) · [UnitaryConverseKernels.Kernels](Kernels.lean) · [UnitaryConverseKernels.IdempotentCut](IdempotentCut.lean) · [UnitaryConverseKernels.IwasawaBounds](IwasawaBounds.lean) · [UnitaryConverseKernels.SmallLevels](SmallLevels.lean) · [ArchimedeanRankinSelberg.ThreeCircles](../ArchimedeanRankinSelberg/ThreeCircles.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | UnitaryConverse | 2 | [UnitaryConverseKernels/LocalSections](LocalSections.lean) → [UnitaryConverse/AveragedIdentity](../UnitaryConverse/AveragedIdentity.lean) |
 | ArchimedeanRankinSelberg | 1 | [UnitaryConverseKernels/Kernels](Kernels.lean) → [ArchimedeanRankinSelberg/ThreeCircles](../ArchimedeanRankinSelberg/ThreeCircles.lean) |
 | Reciprocity | 1 | [UnitaryConverseKernels/IdempotentCut](IdempotentCut.lean) → [Twists/InnerOuterParts](../../../../Reciprocity/FontaineMazur/Automorphy/Twists/InnerOuterParts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

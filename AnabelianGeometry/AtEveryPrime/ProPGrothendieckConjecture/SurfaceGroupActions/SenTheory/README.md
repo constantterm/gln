@@ -16,17 +16,51 @@ One exit from this directory is [Basic/GaloisGroups](Basic/GaloisGroups.lean), i
 
 [Basic/GaloisGroups](Basic/GaloisGroups.lean) → [NodalFibres/VertexFieldOfDefinition](../NodalFibres/VertexFieldOfDefinition.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Basic/GaloisGroups.lean](Basic/GaloisGroups.lean#L54) at line 54
+## Statement of `exists_mem_openSubgroup_iff_apply_eq`
 
-~~~lean
-theorem finiteIndex_Fx_subgroupOf_atEveryPrime {J : Subgroup X.Au} (hJ : J ≤ X.PointwiseFixingSubgroup {t}) {S : Set X.Ω} (hS : S.Finite) : ((X.PointwiseFixingSubgroup S).subgroupOf J).FiniteIndex := by
-~~~
+In this subtree, [TateSen.FiniteExtension](TateSen/FiniteExtension.lean#L116) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SenOperator/Uniqueness.lean](SenOperator/Uniqueness.lean#L132) at line 132
+- $( U : \mathsf{OpenSubgroup} \thinspace ( \mathbf{N1} \thinspace p ) )$
 
-~~~lean
-theorem senOperator_at_valuation_unique_atEveryPrime (ex : PadicExponentialAtEveryPrime) (dc : Decompletion₂) (ev : PlaceValuesAndConjugacyAtEveryPrime) (tb : TateBound₃AtEveryPrime) (hp : 2 ≤ p) {S} (r…
-~~~
+Here $\mathbf{N1}$ denotes `padicAbsGaloisGroup`.
+
+The conclusion is
+
+$$
+\exists a : \mathsf{PadicAlgCl} \thinspace p , \forall s , s \in U . 1 \leftrightarrow s \thinspace a = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_openSubgroup_iff_apply_eq
+    (U : OpenSubgroup (padicAbsGaloisGroup p)) :
+    ∃ a : PadicAlgCl p, ∀ s, s ∈ U.1 ↔ s a = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TraceOneStatements"]
+    m1["AtEveryPrime.ProPGrothendieckConjecture.Surface<br/>GroupActions.SenTheory.TateSen.FiniteExtension"]
+    m2["AnabelianGeometry.ProPGrothendieckConjecture.Surface<br/>GroupActions.SenTheory.TateSen.FiniteExtension"]
+    m3["NormalizedTraces.Main"]
+    m4["Products"]
+    m5["Assembly.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SurfaceGroupActions.TraceOneStatements](../TraceOneStatements.lean) · [TateSen.FiniteExtension](TateSen/FiniteExtension.lean) · [TateSen.FiniteExtension](../../../../ProPGrothendieckConjecture/SurfaceGroupActions/SenTheory/TateSen/FiniteExtension.lean) · [NormalizedTraces.Main](../../../AbsoluteGrothendieckConjecture/SenDataFromTilt/NormalizedTraces/Main.lean) · [SenOperator.Products](SenOperator/Products.lean) · [Assembly.Main](Assembly/Main.lean)
 
 ## Subdirectories
 
@@ -64,5 +98,3 @@ theorem senOperator_at_valuation_unique_atEveryPrime (ex : PadicExponentialAtEve
 | NodalFibres | 2 | [Basic/Evaluation](Basic/Evaluation.lean) → [NodalFibres/VertexFieldOfDefinition](../NodalFibres/VertexFieldOfDefinition.lean) |
 | InfiniteGeometricImage | 1 | [SenOperator/Uniqueness](SenOperator/Uniqueness.lean) → [SenOperator/LeadingTerm](../../InfiniteGeometricImage/SenTheory/SenOperator/LeadingTerm.lean) |
 | WeightCriterion | 1 | [Basic/Evaluation](Basic/Evaluation.lean) → [WeightCriterion/Main](../WeightCriterion/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

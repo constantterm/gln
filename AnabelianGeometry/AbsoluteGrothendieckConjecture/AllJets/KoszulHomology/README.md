@@ -16,17 +16,49 @@ One exit from this directory is [KernelToModule](KernelToModule.lean), imported 
 
 [KoszulHomology/KernelToModule](KernelToModule.lean) → [AllJets/AuxiliaryTheorems](../AuxiliaryTheorems.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [KernelToModule.lean](KernelToModule.lean#L87) at line 87
+## Statement of `exists_prefix_ab_eq_one`
 
-~~~lean
-theorem kernel_to_module_of_closedFamiliesAreBoundaries (p : ℕ) [Fact p.Prime] (hG : GenericOrGeneratorStatement p) (hT : SenOperatorWeightFacts p) (hK : KoszulClosedFamiliesAreBoundaries p) : HP_Cut p …
-~~~
+In this directory, [KoszulHomology.GeneratorDifferences](GeneratorDifferences.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L40) at line 40
+- $( i : \mathbb{N} )$
 
-~~~lean
-theorem closedFamiliesAreBoundaries_holds₂ (p : ℕ) [Fact p.Prime] : KoszulClosedFamiliesAreBoundaries p := by
-~~~
+The conclusion is
+
+$$
+\exists P : V , ( P : F ) = \mathsf{pf} \thinspace \alpha \thinspace \beta \thinspace i \land \mathsf{ab} \thinspace P = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_prefix_ab_eq_one
+    (i : ℕ) :
+    ∃ P : V, (P : F) = pf α β i ∧ ab P = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PrescribedDifferences"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>AllJets.KoszulHomology.GeneratorDifferences"]
+    m2["DegreeBound"]
+    m3["AbelianPolynomials"]
+    m4["Main"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>AllJets.KoszulHomology.GeneratorDifferences"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Generators.PrescribedDifferences](../Generators/PrescribedDifferences.lean) · [KoszulHomology.GeneratorDifferences](GeneratorDifferences.lean) · [PolynomialFunctions.DegreeBound](../../SenOperatorOnFunctions/PolynomialFunctions/DegreeBound.lean) · [Curl.AbelianPolynomials](../Curl/AbelianPolynomials.lean) · [KoszulHomology.Main](Main.lean) · [KoszulHomology.GeneratorDifferences](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/AllJets/KoszulHomology/GeneratorDifferences.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 3 | [KoszulHomology/KernelToModule](KernelToModule.lean) → [KoszulHomology/KernelToModule](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/AllJets/KoszulHomology/KernelToModule.lean) |
 | AuxiliaryTheorems.lean | 2 | [KoszulHomology/KernelToModule](KernelToModule.lean) → [AllJets/AuxiliaryTheorems](../AuxiliaryTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

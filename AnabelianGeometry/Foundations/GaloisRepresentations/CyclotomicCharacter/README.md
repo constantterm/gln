@@ -16,17 +16,52 @@ One exit from this directory is [Defs](Defs.lean), imported by [FundamentalGroup
 
 [CyclotomicCharacter/Defs](Defs.lean) → [FrobeniusCocycles/UnramifiedSection](../../FundamentalGroups/FrobeniusCocycles/UnramifiedSection.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L12) at line 12
+## Statement of `genusGeTwo_iff`
 
-~~~lean
-def DenseFrobeniusPowers.IsLimitLogarithm (l : ℕ) {K : Type} [NormedField K] (x a : K) : Prop :=
-~~~
+In a related module on the import path, [MainTheorem.FunctionFieldStatement](../../FinitenessOfRationalPoints/MainTheorem/FunctionFieldStatement.lean#L67) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statements.lean](Statements.lean#L12) at line 12
+- $\lbrace g : \mathbb{Z} \rbrace$
 
-~~~lean
-def OddPrimeWeightDetermination : Prop :=
-~~~
+- $( \mathsf{hg} : \mathsf{IsGenus} \thinspace K \thinspace F \thinspace g )$
+
+The conclusion is
+
+$$
+\mathsf{GenusGeTwo} \thinspace K \thinspace F \leftrightarrow 2 \le g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem genusGeTwo_iff
+    {g : ℤ}
+    (hg : IsGenus K F g) :
+    GenusGeTwo K F ↔ 2 ≤ g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FunctionFieldStatement"]
+    m1["AbsoluteGaloisGroup"]
+    m2["Defs"]
+    m3["HermiteFrobenius<br/>Statement"]
+    m4["Statements"]
+    m5["UnramifiedSection"]
+    m0 --> m1
+    m1 --> m2
+    m3 --> m2
+    m2 --> m4
+    m2 --> m5
+```
+
+[MainTheorem.FunctionFieldStatement](../../FinitenessOfRationalPoints/MainTheorem/FunctionFieldStatement.lean) · [ProLReconstruction.AbsoluteGaloisGroup](../../Statements/ProLReconstruction/AbsoluteGaloisGroup.lean) · [CyclotomicCharacter.Defs](Defs.lean) · [FrobeniusPlaces.HermiteFrobeniusStatement](../../NumberFields/FrobeniusPlaces/HermiteFrobeniusStatement.lean) · [CyclotomicCharacter.Statements](Statements.lean) · [FrobeniusCocycles.UnramifiedSection](../../FundamentalGroups/FrobeniusCocycles/UnramifiedSection.lean)
 
 ## Files here
 
@@ -56,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FundamentalGroups | 5 | [CyclotomicCharacter/Defs](Defs.lean) → [FrobeniusCocycles/UnramifiedSection](../../FundamentalGroups/FrobeniusCocycles/UnramifiedSection.lean) |
 | ProfiniteGroups | 1 | [CyclotomicCharacter/ComplexConjugation](ComplexConjugation.lean) → [FilteredModuleCocycle/StepStatements](../../ProfiniteGroups/FilteredModuleCocycle/StepStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,55 @@ One exit from this directory is [Defs](Defs.lean), imported by [LocalLanglands/C
 
 [ArchimedeanWhittaker/Defs](Defs.lean) → [Compatibility/Propositions](../../../../Reciprocity/LocalLanglands/Compatibility/Propositions.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L751) at line 751
+## Statement of `exT`
 
-~~~lean
-theorem whittaker_kernelSmoothing_eq_integral {χ : AddChar (AdeleRingProduct K) ℂ} (h : LocalHarmonicAnalysis.StrongMultiplicityOne₂.IsNondegenerateAdeleCharacter χ) (hκ : Integrable κ ν) (hc : Continuo…
-~~~
+In this directory, [ArchimedeanWhittaker.Defs](Defs.lean#L180) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L11) at line 11
+- $\lbrace \iota : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem tempered_at_infinity_of_unitary_lift (C : AutomorphicTensorProduct.Core) (h : UnitaryBaseChange.ULiftK) (F : AutomorphicTensorProduct.Fl) : TensorProductLocalParameters.T4i := t4i C (UnitaryWhit…
-~~~
+- $[ \mathsf{Fintype} \thinspace \iota ]$
+
+- $( c : \iota \to \mathbb{C} )$
+
+The conclusion is
+
+$$
+\exists T : \mathbb{R} , 0 \lt T \land \forall i , 0 \lt T + ( c \thinspace i ) . \mathsf{re}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exT
+    {ι : Type}
+    [Fintype ι]
+    (c : ι → ℂ) :
+    ∃ T : ℝ, 0 < T ∧ ∀ i, 0 < T + (c i).re
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Defs"]
+    m2["JordanChains"]
+    m3["AdditiveCharacter"]
+    m4["WhittakerInjectivity"]
+    m5["PureVectors"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LanglandsClassification.Statement](../LanglandsClassification/Statement.lean) · [ArchimedeanWhittaker.Defs](Defs.lean) · [TensorProducts.JordanChains](../../AutomorphicForms/TensorProducts/JordanChains.lean) · [WeilRepresentation.AdditiveCharacter](../../HarmonicAnalysis/WeilRepresentation/AdditiveCharacter.lean) · [ArchimedeanWhittaker.WhittakerInjectivity](WhittakerInjectivity.lean) · [ArchimedeanWhittaker.PureVectors](PureVectors.lean)
 
 ## Files here
 
@@ -67,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunctions | 9 | [ArchimedeanWhittaker/Defs](Defs.lean) → [ArchimedeanRankinSelberg/ThreeCircles](../../LFunctions/ArchimedeanRankinSelberg/ThreeCircles.lean) |
 | JacquetIntegrals | 6 | [ArchimedeanWhittaker/Defs](Defs.lean) → [JacquetIntegrals/WeightedSeminorms](../JacquetIntegrals/WeightedSeminorms.lean) |
 | Statements | 5 | [ArchimedeanWhittaker/Defs](Defs.lean) → [AutomorphicRepresentations/BorelJacquetModules](../../../Statements/Statements/AutomorphicRepresentations/BorelJacquetModules.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

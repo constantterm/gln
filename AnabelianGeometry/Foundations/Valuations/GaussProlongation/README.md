@@ -16,17 +16,47 @@ One exit from this directory is [UnitBall](UnitBall.lean), imported by [Absolute
 
 [GaussProlongation/UnitBall](UnitBall.lean) → [CyclotomicCharacter/CoverBase](../../../ProPGrothendieckConjecture/AbsoluteGenusZero/CyclotomicCharacter/CoverBase.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UnitBall.lean](UnitBall.lean#L86) at line 86
+## Statement of `algebraMap_integer_mem_prolongation`
 
-~~~lean
-theorem constantsResidueDatumExists_of_ax (hAx : AxLemma₄) : ConstantsResidueDatumExists := by
-~~~
+In this directory, [GaussProlongation.ResidueConstants](ResidueConstants.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L12) at line 12
+- $( c : b . O )$
 
-~~~lean
-theorem gaussProlongation_of_ax (hAx : AxLemma₄) : M0 :=
-~~~
+The conclusion is
+
+$$
+\mathsf{algebraMap} \thinspace \Omega \thinspace F \thinspace c \in U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem algebraMap_integer_mem_prolongation
+    (c : b.O) :
+    algebraMap Ω F c ∈ U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ModelStatement"]
+    m1["ResidueConstants"]
+    m2["ResidueDegreeBound"]
+    m3["Existence"]
+    m4["ResidueField"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[GaussProlongation.ModelStatement](ModelStatement.lean) · [GaussProlongation.ResidueConstants](ResidueConstants.lean) · [GaussProlongation.ResidueDegreeBound](ResidueDegreeBound.lean) · [GaussProlongation.Existence](Existence.lean) · [GaussProlongation.ResidueField](ResidueField.lean)
 
 ## Files here
 
@@ -67,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [GaussProlongation/Main](Main.lean) → [CurveModels/Part01](../../Assembly/CurveModels/Part01.lean) |
 | PadicHodgeTheory | 1 | [GaussProlongation/ResidueCharacteristic](ResidueCharacteristic.lean) → [Tilt/TeichmullerApproximation](../../PadicHodgeTheory/Tilt/TeichmullerApproximation.lean) |
 | ProPGrothendieckConjecture | 1 | [GaussProlongation/UnitBall](UnitBall.lean) → [CyclotomicCharacter/CoverBase](../../../ProPGrothendieckConjecture/AbsoluteGenusZero/CyclotomicCharacter/CoverBase.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [LeadingFormTower](LeadingFormTower.lean), impor
 
 [Residual/LeadingFormTower](LeadingFormTower.lean) → [Bundles/PrincipalExtension](../PrincipalExtension.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LeadingFormTower.lean](LeadingFormTower.lean#L8) at line 8
+## Statement of `num_ne`
 
-~~~lean
-theorem imports (hM : M.Layers) (G : ∀ b, Gal M b)
-~~~
+In this directory, [Residual.AnticyclotomicVectors](AnticyclotomicVectors.lean#L89) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L305) at line 305
+- $( b \thinspace t )$
 
-~~~lean
-theorem residual [Infinite κ] (G : ∀ b, Gal M b) : Residual X.toSliceRing X.n ((hM.tower.F ⊥).map ψ) := by
-~~~
+The conclusion is
+
+$$
+\exists J : \mathsf{Finset} \thinspace Q , \mathsf{num} \thinspace F \thinspace ( \mathsf{br} \thinspace \kappa \thinspace B \thinspace b ) \thinspace t \thinspace J \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem num_ne
+    (b t) :
+    ∃ J : Finset Q, num F (br κ B b) t J ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GroupRing"]
+    m1["AnticyclotomicVectors"]
+    m2["Gluing"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Residual.GroupRing](GroupRing.lean) · [Residual.AnticyclotomicVectors](AnticyclotomicVectors.lean) · [Signs.Gluing](../Signs/Gluing.lean) · [Residual.Main](Main.lean)
 
 ## Subdirectories
 
@@ -82,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PrincipalExtension.lean | 1 | [Residual/LeadingFormTower](LeadingFormTower.lean) → [Bundles/PrincipalExtension](../PrincipalExtension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

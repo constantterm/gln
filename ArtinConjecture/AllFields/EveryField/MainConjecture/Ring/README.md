@@ -16,17 +16,44 @@ One exit from this directory is [Positive](Positive.lean), imported by [EveryFie
 
 [Ring/Positive](Positive.lean) → [MainConjecture/Ring](../Ring.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Positive.lean](Positive.lean#L225) at line 225
+## Statement of `fil_iff`
 
-~~~lean
-theorem sim [IsDomain R] [CharZero R] {N : Subgroup G} (γ : G →ₜ* Multiplicative ℤ_[p]) (hγ : ∀ g ∈ N, γ g = 1) (hθ : IsPrimitive (push _ γ θ)) (hΞ : IsPrimitive (push _ γ Ξ))
-~~~
+In this directory, [Ring.Positive](Positive.lean#L47) gives the following theorem. Section variables and instances remain in scope.
 
-From [Laurent.lean](Laurent.lean#L176) at line 176
+The conclusion is
 
-~~~lean
-theorem flat : Module.Flat R (𝕆 R) := by
-~~~
+$$
+\mathsf{Fil} \thinspace 1 \thinspace ( x - 1 ) \leftrightarrow \mathsf{pos} \thinspace x = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fil_iff :
+    Fil 1 (x - 1) ↔ pos x = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Weierstrass"]
+    m1["Positive"]
+    m2["Hull"]
+    m3["Ring"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Ring.Weierstrass](Weierstrass.lean) · [Ring.Positive](Positive.lean) · [Ring.Hull](Hull.lean) · [MainConjecture.Ring](../Ring.lean) · [RankOneMainConjecture.Main](../../Operators/RankOneMainConjecture/Main.lean)
 
 ## Files here
 
@@ -62,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Gauss.lean | 1 | [Ring/Hull](Hull.lean) → [MainConjecture/Gauss](../Gauss.lean) |
 | Propagation | 1 | [Ring/Laurent](Laurent.lean) → [Theta/Defs](../Propagation/Theta/Defs.lean) |
 | Ring.lean | 1 | [Ring/Positive](Positive.lean) → [MainConjecture/Ring](../Ring.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

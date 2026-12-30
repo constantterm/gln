@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [EveryField/Twist
 
 [GenericOrder/Main](Main.lean) → [TwistedOrder/Main](../Main.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L22) at line 22
+## Statement of `spreadA_t2`
 
-~~~lean
-theorem spread_core (anti : StrictAnti w) (pt : IsPt p ι) {b : ℤ} (low : ∀ i, 1 ≤ w i + b) (hb : ∀ σ ∈ cmType u.K t, b ≤ m σ)
-~~~
+In this directory, [GenericOrder.TameCoordinates](TameCoordinates.lean#L108) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JetCoefficients.lean](JetCoefficients.lean#L141) at line 141
+- $( H : \mathsf{Type} )$
 
-~~~lean
-theorem spreadA_jet_coeff {K : PField p} [FiniteDimensional ℚ_[p] K] {𝒯' : Torus K} {m₁ : Emb p K → ℤ} {A : Type}
-~~~
+- $[ \mathsf{CommGroup} \thinspace H ]$
+
+- $[ \mathbf{N1} \thinspace H ]$
+
+- $[ \mathbf{N2} \thinspace p \thinspace H ]$
+
+Here $\mathbf{N1}$ denotes `TopologicalSpace`, $\mathbf{N2}$ denotes `IsFiniteZpModule`.
+
+The conclusion is
+
+$$
+\mathsf{T2Space} \thinspace H
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem spreadA_t2
+    (H : Type)
+    [CommGroup H]
+    [TopologicalSpace H]
+    [IsFiniteZpModule p H] :
+    T2Space H
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Taylor"]
+    m1["TameCoordinates"]
+    m2["Existence"]
+    m3["InfiniteOrder"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[BoundaryRing.Taylor](../../../../SolubleLayers/LinearMethod/BoundaryRing/Taylor.lean) · [GenericOrder.TameCoordinates](TameCoordinates.lean) · [ProductTorus.Existence](../ProductTorus/Existence.lean) · [GenericOrder.InfiniteOrder](InfiniteOrder.lean)
 
 ## Files here
 
@@ -71,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LeadingTerm | 3 | [GenericOrder/JetTransfer](JetTransfer.lean) → [LeadingTerm/Diagonal](../LeadingTerm/Diagonal.lean) |
 | Main.lean | 1 | [GenericOrder/Main](Main.lean) → [TwistedOrder/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

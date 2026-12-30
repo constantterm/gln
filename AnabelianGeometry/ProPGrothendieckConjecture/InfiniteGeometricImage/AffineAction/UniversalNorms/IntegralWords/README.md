@@ -16,17 +16,54 @@ One exit from this directory is [LogarithmWords](LogarithmWords.lean), imported 
 
 [IntegralWords/LogarithmWords](LogarithmWords.lean) → [BoundedCoefficients/Words](../../Unipotent/BoundedCoefficients/Words.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [LogarithmWords.lean](LogarithmWords.lean#L101) at line 101
+## Statement of `pairing_mul₂`
 
-~~~lean
-theorem isNormPair_foldr_lg {D : Subgroup (MulAut Y.Q)} (hD : ∀ t ∈ D, HyperbolicCurves.ActsTriviallyOnFrattiniQuotient p ⊤ t ∧ HasMultiplier₂ t 1) (hI : IsIntersectionPairingFamily I) (cU : IsOpenChara…
-~~~
+In this directory, [IntegralWords.Main](Main.lean#L59) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L137) at line 137
+- $( o : \mathsf{IsOpen} \thinspace ( O : \mathsf{Set} \thinspace Y . Q ) )$
 
-~~~lean
-theorem gw_of_RT_RO (rt : SO.U.UnipotentRoots) (ro : RootsMapOntoRoots) : WordImageGrowth := by
-~~~
+- $\lbrace x \thinspace y \rbrace$
+
+- $( \mathsf{mx} : x \in O )$
+
+- $( \mathsf{my} : y \in O )$
+
+The conclusion is
+
+$$
+I \thinspace O \thinspace ( x \cdot y ) = I \thinspace O \thinspace x + I \thinspace O \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pairing_mul₂
+    (o : IsOpen (O : Set Y.Q))
+    {x y}
+    (mx : x ∈ O)
+    (my : y ∈ O) :
+    I O (x * y) = I O x + I O y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Nonvanishing"]
+    m1["Main"]
+    m2["Basic"]
+    m3["Nondegeneracy"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[IntegralWords.Nonvanishing](Nonvanishing.lean) · [IntegralWords.Main](Main.lean) · [RootsOnCover.Basic](../RootsOnCover/Basic.lean) · [UniversalNorms.Nondegeneracy](../Nondegeneracy.lean)
 
 ## Files here
 
@@ -59,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Nondegeneracy.lean | 1 | [IntegralWords/Main](Main.lean) → [UniversalNorms/Nondegeneracy](../Nondegeneracy.lean) |
 | Unipotent | 1 | [IntegralWords/LogarithmWords](LogarithmWords.lean) → [BoundedCoefficients/Words](../../Unipotent/BoundedCoefficients/Words.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

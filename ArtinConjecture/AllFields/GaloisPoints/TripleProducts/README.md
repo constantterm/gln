@@ -16,17 +16,47 @@ One exit from this directory is [Triple](Triple.lean), imported by [AllFields/Ga
 
 [TripleProducts/Triple](Triple.lean) → [GaloisPoints/TurnPairs](../TurnPairs.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Triple.lean](Triple.lean#L180) at line 180
+## Statement of `not_collides`
 
-~~~lean
-theorem play_pair (z : Point (Y n b S)) (m : h ∈ comm₂ S) : ∀ᶠ T in z.play, ∃ q q' η, IsPair S h q q' η ∧ q.w ∈ T ∧ q'.w ∈ T := by
-~~~
+In this directory, [TripleProducts.Triple](Triple.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Wronskian.lean](Wronskian.lean#L99) at line 99
+- $( A : z . \mathsf{pt} . \mathsf{Apart} \thinspace v )$
 
-~~~lean
-theorem exists_wronskian (hU : S.HasSplitArtinAndInjectiveUnits) {𝔭 : Ideal S.Λ} (L : S.IsLink 𝔭) (𝔮 : Ideal S.Λ) [𝔮.IsPrime] {w} (ne : ¬ S.Collides 𝔮 w)
-~~~
+The conclusion is
+
+$$
+\neg \forall g \in \mathsf{Dec} \thinspace v , z . \mathsf{pt} . \chi \thinspace j . \mathsf{castSucc} \thinspace g = z . \mathsf{pt} . \chi \thinspace j . \mathsf{succ} \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem not_collides
+    (A : z.pt.Apart v) :
+    ¬ ∀ g ∈ Dec v, z.pt.χ j.castSucc g = z.pt.χ j.succ g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Heisenberg"]
+    m1["Triple"]
+    m2["Wronskian"]
+    m3["Links"]
+    m4["TurnPairs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TripleProducts.Heisenberg](Heisenberg.lean) · [TripleProducts.Triple](Triple.lean) · [TripleProducts.Wronskian](Wronskian.lean) · [SelmerClasses.Links](../../BaseChange/SelmerClasses/Links.lean) · [GaloisPoints.TurnPairs](../TurnPairs.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TurnPairs.lean | 1 | [TripleProducts/Triple](Triple.lean) → [GaloisPoints/TurnPairs](../TurnPairs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

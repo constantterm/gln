@@ -16,17 +16,52 @@ One exit from this directory is [SurfaceGroup](SurfaceGroup.lean), imported by [
 
 [Statements/SurfaceGroup](SurfaceGroup.lean) → [WeightCriterion/AffineCocycle](../WeightCriterion/AffineCocycle.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SurfaceGroup.lean](SurfaceGroup.lean#L12) at line 12
+## Statement of `map_mem_fx_iff`
 
-~~~lean
-structure ClosedProPSurfaceGroup (p : ℕ) [Fact p.Prime] where
-~~~
+In a related module on the import path, [CurveTowers.ConstantsTransport](../CurveTowers/ConstantsTransport.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Levels.lean](Levels.lean#L14) at line 14
+- $( V : \mathsf{Subgroup} \thinspace Q )$
 
-~~~lean
-structure ProPLevel (J : Set Q) where
-~~~
+- $( z : L )$
+
+The conclusion is
+
+$$
+J \thinspace z \in \mathsf{fx} \thinspace k^{\prime} \thinspace \mathsf{af}^{\prime} \thinspace V \leftrightarrow z \in \mathsf{fx} \thinspace k \thinspace \mathsf{af} \thinspace V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem map_mem_fx_iff
+    (V : Subgroup Q)
+    (z : L) :
+    J z ∈ fx k' af' V ↔ z ∈ fx k af V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Levels"]
+    m1["ConstantsTransport"]
+    m2["SurfaceGroup"]
+    m3["LargestQuotientMain"]
+    m4["HyperbolicCurveGroup"]
+    m5["DeepLevelGenus"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[Statements.Levels](Levels.lean) · [CurveTowers.ConstantsTransport](../CurveTowers/ConstantsTransport.lean) · [Statements.SurfaceGroup](SurfaceGroup.lean) · [ProSigmaHomConjecture.LargestQuotientMain](../../ProSigmaHomConjecture/LargestQuotientMain.lean) · [SurfaceGroupActions.HyperbolicCurveGroup](../HyperbolicCurveGroup.lean) · [CurveTowers.DeepLevelGenus](../CurveTowers/DeepLevelGenus.lean)
 
 ## Files here
 
@@ -70,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | OpenImageFamilies | 21 | [Statements/GaussPoint](GaussPoint.lean) → [OpenImageFamilies/CoverExtension](../OpenImageFamilies/CoverExtension.lean) |
 | NonarchimedeanAnalysis | 20 | [Statements/Lines](Lines.lean) → [NonarchimedeanAnalysis/AffinoidCovering](../NonarchimedeanAnalysis/AffinoidCovering.lean) |
 | CurveTowers | 18 | [Statements/Levels](Levels.lean) → [CurveTowers/CurveFibreBaseExtension](../CurveTowers/CurveFibreBaseExtension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

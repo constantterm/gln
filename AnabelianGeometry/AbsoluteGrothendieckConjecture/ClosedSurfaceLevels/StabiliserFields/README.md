@@ -16,17 +16,56 @@ One exit from this directory is [Conclusion](Conclusion.lean), imported by [Abso
 
 [StabiliserFields/Conclusion](Conclusion.lean) → [ClosedSurfaceLevels/Main](../Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Conclusion.lean](Conclusion.lean#L19) at line 19
+## Statement of `conj_mem_levelEdges_of_mem_level`
 
-~~~lean
-theorem fd_top (h1 : TowerQuotientByStabiliser p) (hA : Alv_Cut p) : Fld_Cut p := by
-~~~
+In this directory, [StabiliserFields.VertexGroups](VertexGroups.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L22) at line 22
+- $\lbrace C : \mathsf{Subgroup} \thinspace \pi . \mathsf{ker} \rbrace$
 
-~~~lean
-theorem fd_main (hI : fd_In p) (hD : fd_D p) (h1 : OneCaseStatement p) (hKs : LevelKernelGroupsStatement p) (hTw : TwistedConjugationAction p)
-~~~
+$$
+( h : C \in \mathsf{LevelEdges}_{2} \thinspace \pi \thinspace x \thinspace N )
+$$
+
+- $\lbrace u : \pi . \mathsf{ker} \rbrace$
+
+- $( \mathsf{hu} : u \in N )$
+
+The conclusion is
+
+$$
+\mathsf{cj} \thinspace u \thinspace C \in \mathsf{LevelEdges}_{2} \thinspace \pi \thinspace x \thinspace N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_mem_levelEdges_of_mem_level
+    {C : Subgroup π.ker}
+    (h : C ∈ LevelEdges₂ π x N)
+    {u : π.ker}
+    (hu : u ∈ N) :
+    cj u C ∈ LevelEdges₂ π x N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["ClosedSurfaceLevels.<br/>StabiliserFields.VertexGroups"]
+    m2["LevelComparison.Stabiliser<br/>Fields.VertexGroups"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ClosedSurfaceLevels.IntermediateStatements](../IntermediateStatements.lean) · [StabiliserFields.VertexGroups](VertexGroups.lean) · [StabiliserFields.VertexGroups](../../LevelComparison/StabiliserFields/VertexGroups.lean) · [StabiliserFields.Main](Main.lean)
 
 ## Files here
 
@@ -56,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [StabiliserFields/Conclusion](Conclusion.lean) → [ClosedSurfaceLevels/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [SenDataSplitting
 
 [PowerSeries/Main](Main.lean) → [PointExistence/AdaptedData](../../../SenDataSplitting/PointExistence/AdaptedData.lean) → … 8 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L17) at line 17
+## Statement of `galoisDataGivesSenOperator_powerSeries_atEveryPrime`
 
-~~~lean
-theorem galoisDataGivesSenOperator_powerSeries_atEveryPrime : galoisDataGivesSenOperatorAtEveryPrime := by
-~~~
+In this directory, [PowerSeries.Main](Main.lean#L17) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `galoisDataGivesSenOperatorAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem galoisDataGivesSenOperator_powerSeries_atEveryPrime :
+    galoisDataGivesSenOperatorAtEveryPrime
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NormalizedTraces.Main"]
+    m1["PowerSeries.Main"]
+    m2["Theorems"]
+    m3["Defs"]
+    m4["AdaptedData"]
+    m5["Assembly"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[NormalizedTraces.Main](../../../SenDataFromTilt/NormalizedTraces/Main.lean) · [PowerSeries.Main](Main.lean) · [SenDataFromTilt.Theorems](../../../SenDataFromTilt/Theorems.lean) · [OpenGroupSplitting.Defs](../../Defs.lean) · [PointExistence.AdaptedData](../../../SenDataSplitting/PointExistence/AdaptedData.lean) · [SenOperator.Assembly](../Assembly.lean)
 
 ## Files here
 
@@ -48,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SenDataSplitting | 2 | [PowerSeries/Main](Main.lean) → [PointExistence/AdaptedData](../../../SenDataSplitting/PointExistence/AdaptedData.lean) |
 | Assembly.lean | 1 | [PowerSeries/Main](Main.lean) → [SenOperator/Assembly](../Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

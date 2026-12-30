@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [ProPReciprocityL
 
 [Transport/Main](Main.lean) → [BaseCases/Main](../Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L195) at line 195
+## Statement of `realCharacteristic_at_zero`
 
-~~~lean
-theorem transportStep (hF : FormsStep) : TransportStep := by
-~~~
+In this directory, [Transport.Point](Point.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Point.lean](Point.lean#L178) at line 178
+- $( M : \mathbb{N} )$
 
-~~~lean
-theorem eventually_hasParameter [Fact l.Prime] (hχ : IsIntegralAway l χ)
-~~~
+The conclusion is
+
+$$
+\mathsf{rr} \thinspace M \thinspace ( 0 : \mathsf{Fin} \thinspace ( g + g ) \to \mathbb{Z} ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem realCharacteristic_at_zero
+    (M : ℕ) :
+    rr M (0 : Fin (g + g) → ℤ) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Blocks"]
+    m1["Point"]
+    m2["Germ"]
+    m3["AlgebraicPoints"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Transport.Blocks](Blocks.lean) · [Transport.Point](Point.lean) · [Transport.Germ](Germ.lean) · [Isogenies.AlgebraicPoints](../../../../AbelianVarieties/PadicPeriodBound/SiegelFamilies/Isogenies/AlgebraicPoints.lean) · [Transport.Main](Main.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Transport/Main](Main.lean) → [BaseCases/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

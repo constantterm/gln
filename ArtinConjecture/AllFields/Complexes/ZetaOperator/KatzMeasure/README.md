@@ -16,17 +16,49 @@ One exit from this directory is [SelmerDeterminant](SelmerDeterminant.lean), imp
 
 [KatzMeasure/SelmerDeterminant](SelmerDeterminant.lean) → [ParallelLoci/Ordinary](../../../EveryField/ParallelLoci/Ordinary.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SelmerDeterminant.lean](SelmerDeterminant.lean#L169) at line 169
+## Statement of `induces_iff`
 
-~~~lean
-theorem katz_zeta (I : ∀ B : Base p, B.IsStd → Inputs B) [Algebra ℤ_[p] W] {κ : KroneckerClassFamily E W} (s : κ.Std) :
-~~~
+In this directory, [KatzMeasure.BaseField](BaseField.lean#L74) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BaseField.lean](BaseField.lean#L133) at line 133
+- $\lbrace g \thinspace w \rbrace$
 
-~~~lean
-theorem fits (h : ∀ u, Place.ofQ p u ∈ E.P → u ∈ B.P star) : C.Fits B star E := by
-~~~
+The conclusion is
+
+$$
+\mathsf{Induces} \thinspace B . \iota \thinspace ( \mathsf{emb} \thinspace k \thinspace g ) \thinspace w \leftrightarrow \mathsf{pl} \thinspace k \thinspace ( B . \mathsf{inducedPlace} \thinspace g ) = w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem induces_iff
+    {g w} :
+    Induces B.ι (emb k g) w ↔ pl k (B.inducedPlace g) = w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WittVectors"]
+    m1["BaseField"]
+    m2["Places"]
+    m3["CharacterPoints"]
+    m4["GaloisKatzComparison"]
+    m5["OrdinaryHypotheses"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[KatzMeasure.WittVectors](WittVectors.lean) · [KatzMeasure.BaseField](BaseField.lean) · [Stages.Places](../../OrdinaryChains/Stages/Places.lean) · [Monodromy.CharacterPoints](../../../Monodromy/CharacterPoints.lean) · [KatzMeasure.GaloisKatzComparison](GaloisKatzComparison.lean) · [EveryField.OrdinaryHypotheses](../../../EveryField/OrdinaryHypotheses.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryField | 6 | [KatzMeasure/SelmerDeterminant](SelmerDeterminant.lean) → [ParallelLoci/Ordinary](../../../EveryField/ParallelLoci/Ordinary.lean) |
 | PatchedComplexes | 3 | [KatzMeasure/Hypotheses](Hypotheses.lean) → [PatchedChains/StandardKernels](../../../PatchedComplexes/PatchedChains/StandardKernels.lean) |
 | AllFieldsProofs | 1 | [KatzMeasure/BaseField](BaseField.lean) → [CuspidalWeights/BalancedWeights](../../../../AllFieldsProofs/EveryField/CuspidalWeights/BalancedWeights.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

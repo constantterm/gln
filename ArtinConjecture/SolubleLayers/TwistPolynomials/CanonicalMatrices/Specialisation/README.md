@@ -16,11 +16,54 @@ One exit from this directory is [Integrality](Integrality.lean), imported by [Li
 
 [Specialisation/Integrality](Integrality.lean) → [Bundles/SpecialisationCompactness](../../../LinearMethod/Bundles/SpecialisationCompactness.lean) → … 16 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Integrality.lean](Integrality.lean#L74) at line 74
+## Statement of `pminor_pair`
 
-~~~lean
-theorem exists_closure [IsDomain R] [IsIntegrallyClosed R] [Algebra R K] [FaithfulSMul R K] [IsAlgClosed K] [IsAlgClosed K']
-~~~
+In this directory, [Specialisation.Integrality](Integrality.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $[ \mathsf{CharZero} \thinspace K ]$
+
+- $\lbrace g : \mathsf{Matrix} \thinspace \iota \thinspace \iota \thinspace K \rbrace$
+
+- $( h : \forall a \thinspace b , g \thinspace b \thinspace a = - g \thinspace a \thinspace b )$
+
+- $( a \thinspace b )$
+
+The conclusion is
+
+$$
+\mathsf{pminor} \thinspace g \thinspace \lbrace a , b \rbrace = g \thinspace a \thinspace b^{2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pminor_pair
+    [CharZero K]
+    {g : Matrix ι ι K}
+    (h : ∀ a b, g b a = -g a b)
+    (a b) :
+    pminor g {a, b} = g a b ^ 2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["Integrality"]
+    m2["Minors"]
+    m3["Specialisation<br/>Compactness"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Compatibility.MemLp](../../../../../ForMathlib/Compatibility/MemLp.lean) · [Specialisation.Integrality](Integrality.lean) · [TwistPolynomials.Minors](../../Minors.lean) · [Bundles.SpecialisationCompactness](../../../LinearMethod/Bundles/SpecialisationCompactness.lean)
 
 ## Files here
 
@@ -46,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LinearMethod | 1 | [Specialisation/Integrality](Integrality.lean) → [Bundles/SpecialisationCompactness](../../../LinearMethod/Bundles/SpecialisationCompactness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

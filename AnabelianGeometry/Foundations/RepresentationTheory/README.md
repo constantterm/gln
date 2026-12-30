@@ -16,17 +16,47 @@ One exit from this directory is [Induction/InducedMatrices](Induction/InducedMat
 
 [Induction/InducedMatrices](Induction/InducedMatrices.lean) → [Purity/MainTheorems](../GaloisRepresentations/Purity/MainTheorems.lean) → … 9 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Induction/InducedMatrices.lean](Induction/InducedMatrices.lean#L179) at line 179
+## Statement of `fractionVector_zero`
 
-~~~lean
-theorem PadicSections.G.FunctionFieldLanglands.inducedMatrices_holds : PadicSections.G.FunctionFieldLanglands.InducedMatrixStatement := by
-~~~
+In this subtree, [CommutatorSubmodule.RankOneCase](CommutatorSubmodule/RankOneCase.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CharacterInduction/Main.lean](CharacterInduction/Main.lean#L8) at line 8
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem characterInduction_holds : B1 := characterInduction_implication_holds (GreenBrauerCharacters.BrauerInductionSpan.inductionRestrictionComparison_of GreenBrauerCharacters.inductionPreservesVirtual…
-~~~
+The conclusion is
+
+$$
+\mathsf{FractionVector} \thinspace ( 0 : \mathsf{Fin} \thinspace n \to W ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fractionVector_zero
+    {n : ℕ} :
+    FractionVector (0 : Fin n → W) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FractionFieldKernel"]
+    m1["RankOneCase"]
+    m2["GroupAlgebraMatrices"]
+    m3["RestrictedRepresentation"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CommutatorSubmodule.FractionFieldKernel](CommutatorSubmodule/FractionFieldKernel.lean) · [CommutatorSubmodule.RankOneCase](CommutatorSubmodule/RankOneCase.lean) · [CommutatorSubmodule.GroupAlgebraMatrices](CommutatorSubmodule/GroupAlgebraMatrices.lean) · [CommutatorSubmodule.RestrictedRepresentation](CommutatorSubmodule/RestrictedRepresentation.lean) · [CommutatorSubmodule.Main](CommutatorSubmodule/Main.lean)
 
 ## Subdirectories
 
@@ -79,5 +109,3 @@ theorem characterInduction_holds : B1 := characterInduction_implication_holds (G
 | Assembly | 11 | [CliffordTheory/LisseSystems](CliffordTheory/LisseSystems.lean) → [UnramifiedCorrespondence/HigherDimensional](../Assembly/UnramifiedCorrespondence/HigherDimensional.lean) |
 | EtaleCohomology | 7 | [Induction/InducedMatrices](Induction/InducedMatrices.lean) → [LocalSystems/Induction](../EtaleCohomology/LocalSystems/Induction.lean) |
 | Statements | 7 | [GreenLifting/Statements](GreenLifting/Statements.lean) → [ProductFormula/CoefficientRings](../Statements/ProductFormula/CoefficientRings.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

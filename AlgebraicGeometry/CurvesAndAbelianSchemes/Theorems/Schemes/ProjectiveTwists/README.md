@@ -16,17 +16,49 @@ One exit from this directory is [FrameCompatibleExtension](FrameCompatibleExtens
 
 [ProjectiveTwists/FrameCompatibleExtension](FrameCompatibleExtension.lean) → [CoherentCohomology/SerreVanishing](../CoherentCohomology/SerreVanishing.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FrameCompatibleExtension.lean](FrameCompatibleExtension.lean#L355) at line 355
+## Statement of `toNat_degInt`
 
-~~~lean
-theorem AlgebraicGeometry.OModulePresheaf.exists_framesCompatible_extension_of_isQuasicoherent
-~~~
+In this directory, [ProjectiveTwists.VanishingFromGradedModule](VanishingFromGradedModule.lean#L249) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [VanishingFromGradedModule.lean](VanishingFromGradedModule.lean#L826) at line 826
+- $( a : \mathsf{Fin} \thinspace ( r + 1 ) \to \mathbb{N} )$
 
-~~~lean
-theorem solution
-~~~
+The conclusion is
+
+$$
+( \mathsf{degInt} \thinspace d \thinspace a ) . \mathsf{toNat} = \mathsf{degN} \thinspace d \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem toNat_degInt
+    (a : Fin (r + 1) → ℕ) :
+    (degInt d a).toNat = degN d a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrameCompatibleExtension"]
+    m1["VanishingFrom<br/>GradedModule"]
+    m2["OpenCommand"]
+    m3["Tensor"]
+    m4["SerreVanishing"]
+    m5["Grothendieck<br/>ExistenceProjective"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ProjectiveTwists.FrameCompatibleExtension](FrameCompatibleExtension.lean) · [ProjectiveTwists.VanishingFromGradedModule](VanishingFromGradedModule.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [ModulePresheaf.Tensor](../../../Definitions/ModulePresheaf/Tensor.lean) · [CoherentCohomology.SerreVanishing](../CoherentCohomology/SerreVanishing.lean) · [FormalFunctions.GrothendieckExistenceProjective](../FormalFunctions/GrothendieckExistenceProjective.lean)
 
 ## Files here
 
@@ -56,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | CoherentCohomology | 2 | [ProjectiveTwists/FrameCompatibleExtension](FrameCompatibleExtension.lean) → [CoherentCohomology/SerreVanishing](../CoherentCohomology/SerreVanishing.lean) |
 | FormalFunctions | 2 | [ProjectiveTwists/TwistedSpanningSections](TwistedSpanningSections.lean) → [FormalFunctions/GrothendieckExistenceProjective](../FormalFunctions/GrothendieckExistenceProjective.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

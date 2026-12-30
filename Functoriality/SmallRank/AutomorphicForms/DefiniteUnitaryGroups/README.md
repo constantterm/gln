@@ -16,17 +16,49 @@ One exit from this directory is [FixedVectorsLocalComponents](FixedVectorsLocalC
 
 [DefiniteUnitaryGroups/FixedVectorsLocalComponents](FixedVectorsLocalComponents.lean) → [Conjugates/FinitePart](../../../../Reciprocity/LocalLanglands/Conjugates/FinitePart.lean) → [RankTwo/ClozelConjugation](../../../../GaussianModel/RankTwo/ClozelConjugation.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FixedVectorsLocalComponents.lean](FixedVectorsLocalComponents.lean#L227) at line 227
+## Statement of `Frame.mem_hat`
 
-~~~lean
-theorem Const.irr {π} (h : Const Δ τ π) : Irr (act τ) π := h.2
-~~~
+In this directory, [DefiniteUnitaryGroups.UnitaryGroupDefs](UnitaryGroupDefs.lean#L1098) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PlaceRepresentatives.lean](PlaceRepresentatives.lean#L155) at line 155
+- $\lbrace x \rbrace$
 
-~~~lean
-theorem exists_placeRepresentatives (hfd : PolarisedDeformation.Fd K) (hFl : PolarisedDeformation.K.Fl) {D W : Set (Ideal Zb)} {T : Finset (Ideal Zb)}
-~~~
+The conclusion is
+
+$$
+x \in F . \mathsf{hat} \leftrightarrow \forall w , \mathsf{pr} \thinspace B \thinspace w \thinspace x \in F . O \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Frame.mem_hat
+    {x} :
+    x ∈ F.hat ↔ ∀ w, pr B w x ∈ F.O w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DoubleCosetCount"]
+    m1["UnitaryGroupDefs"]
+    m2["AdelicHecke"]
+    m3["AlgebraicFormsDefs"]
+    m4["DatumConstruction"]
+    m5["EmbeddingsAndPlaces"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[AutomorphyLifting.DoubleCosetCount](../../GaloisRepresentations/AutomorphyLifting/DoubleCosetCount.lean) · [DefiniteUnitaryGroups.UnitaryGroupDefs](UnitaryGroupDefs.lean) · [AutomorphyLifting.AdelicHecke](../../Statements/AutomorphyLifting/AdelicHecke.lean) · [DefiniteUnitaryGroups.AlgebraicFormsDefs](AlgebraicFormsDefs.lean) · [DefiniteUnitaryGroups.DatumConstruction](DatumConstruction.lean) · [DefiniteUnitaryGroups.EmbeddingsAndPlaces](EmbeddingsAndPlaces.lean)
 
 ## Files here
 
@@ -93,5 +125,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 25 | [DefiniteUnitaryGroups/CoefficientTransport](CoefficientTransport.lean) → [TensorProduct/FromCohomology](../../Assembly/TensorProduct/FromCohomology.lean) |
 | ArtinConjecture | 22 | [DefiniteUnitaryGroups/SystemOfLevels](SystemOfLevels.lean) → [UnitaryGroupCount/DecompositionAndSpan](../../../../ArtinConjecture/GaloisFields/AutomorphicForms/UnitaryGroupCount/DecompositionAndSpan.lean) |
 | PadicGroups | 21 | [DefiniteUnitaryGroups/EmbeddingsAndPlaces](EmbeddingsAndPlaces.lean) → [SupercuspidalCongruences/PadicWeight](../../PadicGroups/SupercuspidalCongruences/PadicWeight.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

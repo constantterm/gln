@@ -16,17 +16,42 @@ One exit from this directory is [IwasawaHaarMeasure](IwasawaHaarMeasure.lean), i
 
 [UnipotentUnfolding/IwasawaHaarMeasure](IwasawaHaarMeasure.lean) → [NonsplitFolding/DoubleCosets](../../LFunctions/NonsplitFolding/DoubleCosets.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IwasawaHaarMeasure.lean](IwasawaHaarMeasure.lean#L35) at line 35
+## Statement of `cRm_00`
 
-~~~lean
-theorem ArtinGalois.LocalZetaUnfolding.uni_holds : ArtinGalois.LocalZetaUnfolding.Uni := by
-~~~
+In this directory, [UnipotentUnfolding.ChartEntries](ChartEntries.lean#L44) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L5) at line 5
+The conclusion is
 
-~~~lean
-theorem ArtinGalois.LocalZetaUnfolding.swap_holds : ArtinGalois.LocalZetaUnfolding.Swap := by
-~~~
+$$
+( \mathsf{uM} \thinspace ( \mathsf{cR} \thinspace m \thinspace ( b , v ) ) ) . \mathsf{val} \thinspace 0 \thinspace 0 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cRm_00 :
+    (uM (cR m (b, v))).val 0 0 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ChartProducts"]
+    m1["ChartEntries"]
+    m2["BlockConjugation"]
+    m3["BlockIntegrals"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[UnipotentUnfolding.ChartProducts](ChartProducts.lean) · [UnipotentUnfolding.ChartEntries](ChartEntries.lean) · [UnipotentUnfolding.BlockConjugation](BlockConjugation.lean) · [UnipotentUnfolding.BlockIntegrals](BlockIntegrals.lean)
 
 ## Files here
 
@@ -68,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ShellUnfolding | 2 | [UnipotentUnfolding/RowColumnUnfolding](RowColumnUnfolding.lean) → [ShellUnfolding/ShellIdentity](../ShellUnfolding/ShellIdentity.lean) |
 | SolubleLayers | 2 | [UnipotentUnfolding/IwasawaHaarMeasure](IwasawaHaarMeasure.lean) → [Assembly/GodementJacquet](../../../SolubleLayers/LinearMethod/Assembly/GodementJacquet.lean) |
 | IwasawaShells | 1 | [UnipotentUnfolding/BlockConjugation](BlockConjugation.lean) → [IwasawaShells/ExistenceUniqueness](../IwasawaShells/ExistenceUniqueness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

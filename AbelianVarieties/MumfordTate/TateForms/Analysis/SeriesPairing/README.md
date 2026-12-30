@@ -16,17 +16,49 @@ One exit from this directory is [LegendreRelation](LegendreRelation.lean), impor
 
 [SeriesPairing/LegendreRelation](LegendreRelation.lean) → [LongMap/ContractionCarriers](../../../../PadicPeriodBound/TranscendenceDegreeOne/Heights/LongMap/ContractionCarriers.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LegendreRelation.lean](LegendreRelation.lean#L250) at line 250
+## Statement of `fin_castAdd_ne_natAdd₂`
 
-~~~lean
-theorem leg (J : Mx g ℤ) (hJ : ∀ a a', J a a' = if (a' : ℕ) = a + g then 1 else if (a : ℕ) = a' + g then -1 else 0) (P : Mx g (MvPowerSeries (Fin n) ℂ))
-~~~
+In this directory, [SeriesPairing.LegendreRelation](LegendreRelation.lean#L80) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RationalPointNorm.lean](RationalPointNorm.lean#L104) at line 104
+- $( r \thinspace s : \mathsf{Fin} \thinspace g )$
 
-~~~lean
-theorem norm_pt {s N : ℕ} [NeZero N] (x : Fin s → ZMod N) : ‖rc (pt N x)‖ ≤ 1 ∧ ∀ m : Fin s → ℤ, (fun i => (m i : ZMod N)) = x → ∃ l, rq N m = rc (pt N x) + zc l := by
-~~~
+The conclusion is
+
+$$
+\mathsf{Fin} . \mathsf{castAdd} \thinspace g \thinspace r \ne \mathsf{Fin} . \mathsf{natAdd} \thinspace g \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fin_castAdd_ne_natAdd₂
+    (r s : Fin g) :
+    Fin.castAdd g r ≠ Fin.natAdd g s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["LegendreRelation"]
+    m2["HomogeneousPowerSeries"]
+    m3["ThetaGrowth"]
+    m4["ContractionCarriers"]
+    m5["AnalyticBounds"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SeriesPairing.Defs](Defs.lean) · [SeriesPairing.LegendreRelation](LegendreRelation.lean) · [Polynomials.HomogeneousPowerSeries](../../Algebra/Polynomials/HomogeneousPowerSeries.lean) · [AbelianFamily.ThetaGrowth](../../Assembly/AbelianFamily/ThetaGrowth.lean) · [LongMap.ContractionCarriers](../../../../PadicPeriodBound/TranscendenceDegreeOne/Heights/LongMap/ContractionCarriers.lean) · [FlatFrames.AnalyticBounds](../../../../PadicPeriodBound/TranscendenceDegreeOne/Analysis/FlatFrames/AnalyticBounds.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PadicPeriodBound | 7 | [SeriesPairing/FourierTail](FourierTail.lean) → [FlatFrames/LowerBound](../../../../PadicPeriodBound/TranscendenceDegreeOne/Analysis/FlatFrames/LowerBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

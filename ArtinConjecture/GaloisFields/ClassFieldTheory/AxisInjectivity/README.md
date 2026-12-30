@@ -16,17 +16,48 @@ One exit from this directory is [GaloisCharacter](GaloisCharacter.lean), importe
 
 [AxisInjectivity/GaloisCharacter](GaloisCharacter.lean) → [HidaFamilies/HypothesisFreePart](../../Assembly/HidaFamilies/HypothesisFreePart.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GaloisCharacter.lean](GaloisCharacter.lean#L29) at line 29
+## Statement of `mem_gal`
 
-~~~lean
-theorem ArtinGalois.Fam.GaloisReciprocityTransfer.n_join_holds : ArtinGalois.Fam.GaloisReciprocityTransfer.N_join := by
-~~~
+In this directory, [AxisInjectivity.GaloisMembership](GaloisMembership.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalLogarithm.lean](LocalLogarithm.lean#L125) at line 125
+- $\lbrace k : \mathsf{Fld} \rbrace$
 
-~~~lean
-theorem ArtinGalois.Fam.LocalUnitInjectivity.locLog_holds : ArtinGalois.Fam.LocalUnitInjectivity.LocLog := by
-~~~
+- $\lbrace g : \mathsf{AbsGaloisRat} \rbrace$
+
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace k \leftrightarrow \forall x \in k , g \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_gal
+    {k : Fld}
+    {g : AbsGaloisRat} :
+    g ∈ Gal k ↔ ∀ x ∈ k, g x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["GaloisMembership"]
+    m2["Definitions"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[AxisInjectivity.Statements](Statements.lean) · [AxisInjectivity.GaloisMembership](GaloisMembership.lean) · [Comparison.Definitions](../../../../Reciprocity/RegularWeight/PadicHodgeTheory/Comparison/Definitions.lean) · [AxisInjectivity.Main](Main.lean)
 
 ## Files here
 
@@ -63,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 3 | [AxisInjectivity/GaloisCharacter](GaloisCharacter.lean) → [HidaFamilies/HypothesisFreePart](../../Assembly/HidaFamilies/HypothesisFreePart.lean) |
 | CharacterFromUnits | 1 | [AxisInjectivity/Statements](Statements.lean) → [CharacterFromUnits/Statements](../CharacterFromUnits/Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

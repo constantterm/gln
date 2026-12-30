@@ -16,17 +16,53 @@ One exit from this directory is [BracketWeight](BracketWeight.lean), imported by
 
 [Symmetries/BracketWeight](BracketWeight.lean) → [Ladder/Symbol](../Symbol.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BracketWeight.lean](BracketWeight.lean#L106) at line 106
+## Statement of `wild_mem_primes`
 
-~~~lean
-theorem exists_derivation_extension_bracket_eq_mul (H : Hyp Th n) (σ : Site Th n A S) {ξ : Derivation ℤ σ.𝒜.A σ.𝒜.A} {β : σ.𝒜.A} (hξ : IsSymmetry σ.𝒜.P ξ β) :
-~~~
+In this directory, [Symmetries.Blind](Blind.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Blind.lean](Blind.lean#L48) at line 48
+- $\lbrace S : F . \mathsf{Lev} \rbrace$
 
-~~~lean
-theorem blind_of (flag : ∀ α d, σ.𝒜.IsFlagDer α d → (c : σ.𝒜.A ⧸ σ.𝒜.root α) ∣ d s)
-~~~
+- $\lbrace v : F . \mathsf{Prime} \rbrace$
+
+- $( \mathsf{hv} : \mathsf{Wild} \thinspace v )$
+
+The conclusion is
+
+$$
+v \in S . \mathsf{primes}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wild_mem_primes
+    {S : F.Lev}
+    {v : F.Prime}
+    (hv : Wild v) :
+    v ∈ S.primes
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DualNumbers"]
+    m1["Blind"]
+    m2["FlagBrackets"]
+    m3["PadicHomomorphisms"]
+    m4["Symbol"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Symmetries.DualNumbers](DualNumbers.lean) · [Symmetries.Blind](Blind.lean) · [Symmetries.FlagBrackets](FlagBrackets.lean) · [Symmetries.PadicHomomorphisms](PadicHomomorphisms.lean) · [Ladder.Symbol](../Symbol.lean)
 
 ## Files here
 
@@ -60,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Symbol.lean | 2 | [Symmetries/Blind](Blind.lean) → [Ladder/Symbol](../Symbol.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

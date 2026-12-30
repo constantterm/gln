@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Plan
 
 [Division/Main](Main.lean) → [PlanarCrossing/Main](../Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L135) at line 135
+## Statement of `Solves.unique`
 
-~~~lean
-theorem divisionClaim : DivisionClaim := by
-~~~
+In this directory, [Division.Ranks](Ranks.lean#L110) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L28) at line 28
+- $( h : \Gamma . \mathsf{Solves} \thinspace p \thinspace r )$
 
-~~~lean
-structure Par where
-~~~
+- $( h^{\prime} : \Gamma . \mathsf{Solves} \thinspace p \thinspace r^{\prime} )$
+
+The conclusion is
+
+$$
+\forall v \in \Gamma . G , \forall t \le p . s , r \thinspace v \thinspace t = r^{\prime} \thinspace v \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Solves.unique
+    (h : Γ.Solves p r)
+    (h' : Γ.Solves p r') :
+    ∀ v ∈ Γ.G, ∀ t ≤ p.s, r v t = r' v t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Stage"]
+    m1["Ranks"]
+    m2["Pieces"]
+    m3["Main"]
+    m4["Euler"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Division.Stage](Stage.lean) · [Division.Ranks](Ranks.lean) · [Division.Pieces](Pieces.lean) · [Division.Main](Main.lean) · [Division.Euler](Euler.lean)
 
 ## Files here
 
@@ -60,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RibbonCutting | 2 | [Division/Defs](Defs.lean) → [RibbonCutting/Codes](../RibbonCutting/Codes.lean) |
 | Main.lean | 1 | [Division/Main](Main.lean) → [PlanarCrossing/Main](../Main.lean) |
 | Ramanujan | 1 | [Division/Main](Main.lean) → [WireCrossingDiagonalArgument/UniversalSystem](../../../Ramanujan/HardFields/WireCrossingDiagonalArgument/UniversalSystem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

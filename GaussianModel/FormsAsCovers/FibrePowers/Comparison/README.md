@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Model/FibreSquar
 
 [Comparison/Main](Main.lean) → [FibreSquare/FibrePowerClasses](../../MainTheorem/Model/FibreSquare/FibrePowerClasses.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L128) at line 128
+## Statement of `famMap_apply`
 
-~~~lean
-theorem exists_lengths (const : ∀ {ι : Type} [Finite ι] {A : F.Sub ι}, k₀ A → k (σ A)) (same : ∀ j (A : (𝓕 j).F.Sub Unit), σ (𝓚₀.emb j A) = 𝓚.emb j A)
-~~~
+In this directory, [Comparison.Negligible](Negligible.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Negligible.lean](Negligible.lean#L66) at line 66
+- $( N \thinspace n )$
 
-~~~lean
-theorem negligible_map {P} (neg : 𝓚₀.smallness.Negligible late P) : 𝓚.smallness.Negligible late (famMap σ P) := fun δ d => by
-~~~
+The conclusion is
+
+$$
+\mathsf{famMap} \thinspace \sigma \thinspace N \thinspace n = \mathsf{sysMap} \thinspace \sigma \thinspace ( N \thinspace n )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem famMap_apply
+    (N n) :
+    famMap σ N n = sysMap σ (N n)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Units"]
+    m1["Comparison.Negligible"]
+    m2["CommonDenominators"]
+    m3["Defs"]
+    m4["Lengths"]
+    m5["TotalSpace.Negligible"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Cover.Units](../../../AllRanks/Variety/Cover/Units.lean) · [Comparison.Negligible](Negligible.lean) · [Variety.CommonDenominators](../../../AllRanks/Variety/CommonDenominators.lean) · [Fraction.Defs](../Fraction/Defs.lean) · [Comparison.Lengths](Lengths.lean) · [TotalSpace.Negligible](../TotalSpace/Negligible.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FunctionFields | 1 | [Comparison/Negligible](Negligible.lean) → [FunctionFields/Bounded](../FunctionFields/Bounded.lean) |
 | JointVariety | 1 | [Comparison/Negligible](Negligible.lean) → [JointVariety/Numbers](../JointVariety/Numbers.lean) |
 | MainTheorem | 1 | [Comparison/Main](Main.lean) → [FibreSquare/FibrePowerClasses](../../MainTheorem/Model/FibreSquare/FibrePowerClasses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

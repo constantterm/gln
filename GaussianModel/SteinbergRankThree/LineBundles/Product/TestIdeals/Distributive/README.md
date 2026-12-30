@@ -16,17 +16,50 @@ One exit from this directory is [ForestLattices](ForestLattices.lean), imported 
 
 [Distributive/ForestLattices](ForestLattices.lean) → [TestIdeals/Distributive](../Distributive.lean) → … 15 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [ForestLattices.lean](ForestLattices.lean#L59) at line 59
+## Statement of `Line.weight_mem`
 
-~~~lean
-theorem saturated (𝔉 : Finset (Finset κ)) (t) : deep t (𝔉.sup (Branch.lat L j ρ e)) ⊓ Branch.lat L j ρ e ∅ ≤ 𝔉.sup (Branch.lat L j ρ e) := fun x m =>
-~~~
+In this directory, [Distributive.LevelMetrics](LevelMetrics.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SaturatedLattice.lean](SaturatedLattice.lean#L31) at line 31
+- $( \mu : \mathsf{Line} \thinspace P \thinspace \Delta \thinspace H )$
 
-~~~lean
-theorem IsLat.full [Nonsingular K M] (a : IsLat A) (n : IsLat N) (l : N ≤ A) (f : Full (.span (Bop K)ᵐᵒᵖ (A : Set M)))
-~~~
+- $( t )$
+
+The conclusion is
+
+$$
+\mu . \mathsf{weight} \thinspace t \in \mathsf{levelMetrics} \thinspace \sigma \thinspace P \thinspace \Delta \thinspace H
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Line.weight_mem
+    (μ : Line P Δ H)
+    (t) :
+    μ.weight t ∈ levelMetrics σ P Δ H
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TropicalDegreeLattices"]
+    m1["LevelMetrics"]
+    m2["Characters"]
+    m3["LevelFunctionsFactors"]
+    m4["ForestLattices"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TestIdeals.TropicalDegreeLattices](../TropicalDegreeLattices.lean) · [Distributive.LevelMetrics](LevelMetrics.lean) · [ThetaKoszul.Characters](../../ThetaKoszul/Characters.lean) · [Forests.LevelFunctionsFactors](../../../IntersectionForm/Forests/LevelFunctionsFactors.lean) · [Distributive.ForestLattices](ForestLattices.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Distributive.lean | 2 | [Distributive/ForestLattices](ForestLattices.lean) → [TestIdeals/Distributive](../Distributive.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

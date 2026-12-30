@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Shtukas/Gluing/M
 
 [Points/Main](Main.lean) → [Gluing/Main](../Main.lean) → … 4 modules … → [Results/Definitions](../../../../../Results/Definitions.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L60) at line 60
+## Statement of `clear`
 
-~~~lean
-theorem works_univ (e : ℕ) : ∀ (P : I → _) y, ManyPrimes I P → Works (m := e) (fun _ => .univ) P y := by
-~~~
+In this directory, [Points.Variety](Variety.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BoundedHeightCongruence.lean](BoundedHeightCongruence.lean#L94) at line 94
+- $( f : \mathsf{MvPolynomial} \thinspace ( \mathsf{Fin} \thinspace m ) \thinspace \mathbb{Q} )$
 
-~~~lean
-theorem _root_.ShtukaTheory.Gluing.exists_near (J : Ideal (MvPolynomial (Fin m) ℚ)) : ∃ C ≥ (1 : ℝ), ∀ x ∈ zeros J, ∃ p₀ : ℕ,
-~~~
+The conclusion is
+
+$$
+\exists c : \mathbb{Z} , c \ne 0 \land \exists g , \mathsf{rat} \thinspace g = ( c : \mathsf{MvPolynomial} \thinspace ( \mathsf{Fin} \thinspace m ) \thinspace \mathbb{Q} ) \cdot f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem clear
+    (f : MvPolynomial (Fin m) ℚ) :
+    ∃ c : ℤ, c ≠ 0 ∧ ∃ g, rat g = (c : MvPolynomial (Fin m) ℚ) * f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Local"]
+    m1["Variety"]
+    m2["BoundedHeightCongruence"]
+    m3["Main"]
+    m4["Hypersurface"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Points.Local](Local.lean) · [Points.Variety](Variety.lean) · [Points.BoundedHeightCongruence](BoundedHeightCongruence.lean) · [Curves.Main](../../Abelian/Curves/Main.lean) · [Points.Hypersurface](Hypersurface.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Abelian | 1 | [Points/BoundedHeightCongruence](BoundedHeightCongruence.lean) → [Curves/Main](../../Abelian/Curves/Main.lean) |
 | Main.lean | 1 | [Points/Main](Main.lean) → [Gluing/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

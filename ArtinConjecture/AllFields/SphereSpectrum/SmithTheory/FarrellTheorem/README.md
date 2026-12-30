@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [SphereSpectrum/S
 
 [FarrellTheorem/Main](Main.lean) → [SmithTheory/Farrell](../Farrell.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L112) at line 112
+## Statement of `Van.exists_invariant`
 
-~~~lean
-theorem ex_iff : EquivariantCochainsExactAt H S N n ↔ InvEx (cochainRep (.ofDistribMulAction ℤ Γ L) I) cobHom (co S) (co N) H n := by
-~~~
+In this directory, [FarrellTheorem.EquivariantMean](EquivariantMean.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HomologyToCohomology.lean](HomologyToCohomology.lean#L133) at line 133
+- $( h : \mathsf{Van} \thinspace \rho \thinspace S \thinspace 0 )$
 
-~~~lean
-theorem exact_of_hDim [Countable Γ] {b} (dim : Ch.HasHomologicalDimensionLE Γ b) {ρ : Representation ℤ Γ Z}
-~~~
+- $\lbrace c : B \rbrace$
+
+- $( \mathsf{hc} : \forall \gamma , \rho \thinspace \gamma \thinspace c - c \in S )$
+
+The conclusion is
+
+$$
+\exists z \in S , \forall \gamma , \rho \thinspace \gamma \thinspace ( c - z ) = c - z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Van.exists_invariant
+    (h : Van ρ S 0)
+    {c : B}
+    (hc : ∀ γ, ρ γ c - c ∈ S) :
+    ∃ z ∈ S, ∀ γ, ρ γ (c - z) = c - z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Equivariant"]
+    m1["EquivariantMean"]
+    m2["Main"]
+    m3["Farrell"]
+    m4["Coboundary"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[KroneckerCocycle.Equivariant](../../../../SolubleLayers/ZetaCocycles/KroneckerCocycle/Equivariant.lean) · [FarrellTheorem.EquivariantMean](EquivariantMean.lean) · [FarrellTheorem.Main](Main.lean) · [SmithTheory.Farrell](../Farrell.lean) · [Kernel.Coboundary](../../../../SolubleLayers/LinearMethod/ZetaOperator/Kernel/Coboundary.lean)
 
 ## Files here
 
@@ -56,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Farrell.lean | 1 | [FarrellTheorem/Main](Main.lean) → [SmithTheory/Farrell](../Farrell.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

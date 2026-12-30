@@ -16,17 +16,52 @@ One exit from this directory is [CohomologyStatements](CohomologyStatements.lean
 
 [WeightMonodromy/CohomologyStatements](CohomologyStatements.lean) → [DelignePurity/GoodReduction](../DelignePurity/GoodReduction.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CohomologyStatements.lean](CohomologyStatements.lean#L10) at line 10
+## Statement of `exists_restriction`
 
-~~~lean
-def IsCohomology {ℓ r : ℕ} [Fact ℓ.Prime] {K Ω : Type} [Field K] [Field Ω] [Algebra K Ω] {X : Scheme.{0}} (f : X ⟶ Spec (.of K)) (i : ℕ)
-~~~
+In this directory, [WeightMonodromy.LocalRestriction](LocalRestriction.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L10) at line 10
+- $( \mathsf{mem} : \forall x : k , \varepsilon \thinspace ( \mathsf{algebraMap} \thinspace k \thinspace Q \thinspace x ) \in F )$
 
-~~~lean
-def IsVariety (d : ℕ) {R : Type} [CommRing R] {X : Scheme.{0}} (f : X ⟶ Spec (.of R)) : Prop :=
-~~~
+- $( g : \mathsf{Gal} ( \mathsf{PadicAlgCl} \thinspace p / F ) )$
+
+The conclusion is
+
+$$
+\exists \sigma : \mathsf{Gal} ( Q / k ) , \forall x , \varepsilon \thinspace ( \sigma \thinspace x ) = g \thinspace ( \varepsilon \thinspace x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_restriction
+    (mem : ∀ x : k, ε (algebraMap k Q x) ∈ F)
+    (g : Gal(PadicAlgCl p/F)) :
+    ∃ σ : Gal(Q/k), ∀ x, ε (σ x) = g (ε x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ArithmeticOfWeight"]
+    m1["LocalRestriction"]
+    m2["Degree"]
+    m3["LocalPurity"]
+    m4["PadicFields"]
+    m5["ArithmeticFrobenius"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[WeightMonodromy.ArithmeticOfWeight](ArithmeticOfWeight.lean) · [WeightMonodromy.LocalRestriction](LocalRestriction.lean) · [WeightMonodromy.Degree](Degree.lean) · [WeightMonodromy.LocalPurity](LocalPurity.lean) · [WeightMonodromy.PadicFields](PadicFields.lean) · [PeriodRings.ArithmeticFrobenius](../../../../Results/Clauses/PadicHodgeTheory/PeriodRings/ArithmeticFrobenius.lean)
 
 ## Files here
 
@@ -75,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DelignePurity | 3 | [WeightMonodromy/CohomologyStatements](CohomologyStatements.lean) → [DelignePurity/GoodReduction](../DelignePurity/GoodReduction.lean) |
 | Schemes | 3 | [WeightMonodromy/Defs](Defs.lean) → [Bertini/HomogeneousCoordinates](../../Schemes/Bertini/HomogeneousCoordinates.lean) |
 | Assembly | 2 | [WeightMonodromy/Main](Main.lean) → [WeightMonodromy/SmoothProjectiveVarieties](../../Assembly/WeightMonodromy/SmoothProjectiveVarieties.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

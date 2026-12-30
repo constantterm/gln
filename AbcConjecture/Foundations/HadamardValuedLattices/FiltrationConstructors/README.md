@@ -16,17 +16,50 @@ One exit from this directory is [Basic](Basic.lean), imported by [Foundations/Ha
 
 [FiltrationConstructors/Basic](Basic.lean) → [HadamardValuedLattices/FiltrationConstructors](../FiltrationConstructors.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L164) at line 164
+## Statement of `exists_step_eq_top`
 
-~~~lean
-theorem isFil_lev {φ : ℝ → ℝ} (mono : Monotone φ) {C : ℝ} (growth : ∀ a, |φ a| ≤ C * (1 + |a|)) (x : Fil L) :
-~~~
+In this directory, [FiltrationConstructors.FiniteFiltrations](FiniteFiltrations.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteFiltrations.lean](FiniteFiltrations.lean#L53) at line 53
+- $\lbrace x : \mathsf{Fil} \thinspace L \rbrace$
 
-~~~lean
-theorem exists_chain_of_finite {x : Fil L} (hx : (range x.step).Finite) : ∃ (n : ℕ) (β : Fin (n + 1) → ℝ),
-~~~
+- $( \mathsf{hx} : ( \mathsf{range} \thinspace x . \mathsf{step} ) . \mathsf{Finite} )$
+
+The conclusion is
+
+$$
+\exists a , x . \mathsf{step} \thinspace a = \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_step_eq_top
+    {x : Fil L}
+    (hx : (range x.step).Finite) :
+    ∃ a, x.step a = ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TailCriterion"]
+    m1["FiniteFiltrations"]
+    m2["FiltrationConstructors"]
+    m3["HadamardValuedLattices"]
+    m4["Basic"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[FiltrationConstructors.TailCriterion](TailCriterion.lean) · [FiltrationConstructors.FiniteFiltrations](FiniteFiltrations.lean) · [HadamardValuedLattices.FiltrationConstructors](../FiltrationConstructors.lean) · [Foundations.HadamardValuedLattices](../../HadamardValuedLattices.lean) · [FiltrationConstructors.Basic](Basic.lean)
 
 ## Files here
 
@@ -53,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FiltrationConstructors.lean | 2 | [FiltrationConstructors/Basic](Basic.lean) → [HadamardValuedLattices/FiltrationConstructors](../FiltrationConstructors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

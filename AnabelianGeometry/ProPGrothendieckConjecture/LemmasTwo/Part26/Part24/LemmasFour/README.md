@@ -16,17 +16,47 @@ One exit from this directory is [Part02](Part02.lean), imported by [ReciprocityL
 
 [LemmasFour/Part02](Part02.lean) → [Prym/OrbitTameCharts](../../../../../ReciprocityLaw/Prym/OrbitTameCharts.lean) → … 5 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Part02.lean](Part02.lean#L60) at line 60
+## Statement of `coe_mem_levelKernel_iff_mem_levelCommonKernel`
 
-~~~lean
-theorem layersOverTameLayer_of_layerLevelsStatement (km : Z.TowerLayersStatement) (ly : LayerLevelsStatement) (_ : CurvesPositiveChar.U0) (ug : CurvesPositiveChar.UnramifiedCoveringsAreGood) : LayersOve…
-~~~
+In this directory, [LemmasFour.Part11](Part11.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part11.lean](Part11.lean#L46) at line 46
+- $\lbrace d : V \rbrace$
 
-~~~lean
-theorem levelReducesToLevel_of (km : Z.TowerLayersStatement) (ly : LayerLevelsStatement) (tl : LayersOverTameLayer) (rc : CurvesPositiveChar.ReductionBasicStatement) (hs : CurvesPositiveChar.HS) (rd : C…
-~~~
+Here $\mathbf{N1}$ denotes `levelCommonKernel`.
+
+The conclusion is
+
+$$
+( d : P ) \in \mathsf{Lw} \thinspace V \thinspace n \leftrightarrow d \in \mathbf{N1} \thinspace V \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coe_mem_levelKernel_iff_mem_levelCommonKernel
+    {d : V} :
+    (d : P) ∈ Lw V n ↔ d ∈ levelCommonKernel V n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part14"]
+    m1["Part11"]
+    m2["Part02"]
+    m3["OrbitTame"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[LemmasFour.Part14](Part14.lean) · [LemmasFour.Part11](Part11.lean) · [Main.Part02](../../Main/Part02.lean) · [Prym.OrbitTame](../../../../../ReciprocityLaw/Prym/OrbitTame.lean)
 
 ## Files here
 
@@ -72,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main | 2 | [LemmasFour/Part11](Part11.lean) → [Main/Part02](../../Main/Part02.lean) |
 | Part13 | 2 | [LemmasFour/Part02](Part02.lean) → [AuxiliaryLemmas/Part02](../../Part13/AuxiliaryLemmas/Part02.lean) |
 | Part26 | 1 | [LemmasFour/Part01](Part01.lean) → [Part26/PreliminariesPart02](../../Part26/PreliminariesPart02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

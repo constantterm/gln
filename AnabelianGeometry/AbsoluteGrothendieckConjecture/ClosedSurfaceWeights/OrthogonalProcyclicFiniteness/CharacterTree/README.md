@@ -16,17 +16,54 @@ One exit from this directory is [Construction](Construction.lean), imported by [
 
 [CharacterTree/Construction](Construction.lean) → [Reduction/FinitenessFromLemmas](../Reduction/FinitenessFromLemmas.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Construction.lean](Construction.lean#L171) at line 171
+## Statement of `treeCharacter_one`
 
-~~~lean
-theorem characterTree_of_charactersFormTree_of_reduced (htc : charactersFormTree p) (hred : characterTreeReduced p) : charactersFormReducedTree p := by
-~~~
+In this directory, [CharacterTree.Reduced](Reduced.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Reduced.lean](Reduced.lean#L299) at line 299
+- $( y : \mathsf{Fin} \thinspace k \to \mathsf{ZMod} \thinspace p )$
 
-~~~lean
-theorem characterTree_reduced_of_sw (hsw : locallyConstantStoneWeierstrass p) : characterTreeReduced p := by
-~~~
+- $( e : \mathbf{N1} \thinspace c )$
+
+Here $\mathbf{N1}$ denotes `procyclicCosetSpace`.
+
+The conclusion is
+
+$$
+\mathsf{edgeCharacter} \thinspace p \thinspace \mathsf{hd} \thinspace h \mu \thinspace y \thinspace e \thinspace ( 1 , 0 ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem treeCharacter_one
+    (y : Fin k → ZMod p)
+    (e : procyclicCosetSpace c) :
+    edgeCharacter p hd hμ y e (1, 0) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Construction"]
+    m1["Reduced"]
+    m2["MaximalExistence"]
+    m3["EdgeCount"]
+    m4["FinitenessFromLemmas"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CharacterTree.Construction](Construction.lean) · [CharacterTree.Reduced](Reduced.lean) · [ProcyclicSubgroups.MaximalExistence](../ProcyclicSubgroups/MaximalExistence.lean) · [Reduction.EdgeCount](../Reduction/EdgeCount.lean) · [Reduction.FinitenessFromLemmas](../Reduction/FinitenessFromLemmas.lean) · [ClosedSurfaceWeights.Main](../../Main.lean)
 
 ## Files here
 
@@ -56,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Reduction | 3 | [CharacterTree/Construction](Construction.lean) → [Reduction/FinitenessFromLemmas](../Reduction/FinitenessFromLemmas.lean) |
 | Main.lean | 1 | [CharacterTree/Reduced](Reduced.lean) → [ClosedSurfaceWeights/Main](../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [LieCoverPlane](LieCoverPlane.lean), imported by
 
 [Construction/LieCoverPlane](LieCoverPlane.lean) → [Square/PlaneExistence](../PlaneExistence.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LieCoverPlane.lean](LieCoverPlane.lean#L74) at line 74
+## Statement of `same_apply`
 
-~~~lean
-theorem exists_copy (lie : Z'.Lie) : ∃ C : FullCurve S.Θ.primes Z', (∀ x, C.frob x = q (S.T.θ x)) ∧
-~~~
+In this directory, [Construction.CurveRestriction](CurveRestriction.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CurveRestriction.lean](CurveRestriction.lean#L45) at line 45
+- $( z : Z )$
 
-~~~lean
-theorem exists_full (c : GaussianFoundations.Curve L Z) [Crossings.Arith c] (e : ∀ p, D.ord p =ᵐ[volume] c.ord p) (lie : Z.Lie) :
-~~~
+The conclusion is
+
+$$
+\mathsf{same} \thinspace Z \thinspace z = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem same_apply
+    (z : Z) :
+    same Z z = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Covers"]
+    m1["CurveRestriction"]
+    m2["LieCoverPlane"]
+    m3["FrobeniusChoice"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Curves.Covers](../../../Foundations/SlidingFunctions/Curves/Covers.lean) · [Construction.CurveRestriction](CurveRestriction.lean) · [Construction.LieCoverPlane](LieCoverPlane.lean) · [TowerConstruction.FrobeniusChoice](../../Converse/TowerConstruction/FrobeniusChoice.lean)
 
 ## Files here
 
@@ -60,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Quotient.lean | 2 | [Construction/PackingUniqueness](PackingUniqueness.lean) → [Square/Quotient](../Quotient.lean) |
 | Motives | 1 | [Construction/PrimeParts](PrimeParts.lean) → [Covers/Periods](../../../../Motives/AbelianVarieties/Covers/Periods.lean) |
 | PlaneExistence.lean | 1 | [Construction/LieCoverPlane](LieCoverPlane.lean) → [Square/PlaneExistence](../PlaneExistence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

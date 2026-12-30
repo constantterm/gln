@@ -16,17 +16,55 @@ One exit from this directory is [GaloisTowers/Basic](GaloisTowers/Basic.lean), i
 
 [GaloisTowers/Basic](GaloisTowers/Basic.lean) → [Assembly/Tower](../Assembly/Tower.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GaloisTowers/Basic.lean](GaloisTowers/Basic.lean#L31) at line 31
+## Statement of `exists_index_ne_and_ne_swap`
 
-~~~lean
-theorem galois_tower_basic_holds : GT' := fun _ n _ K K' _ _ _ h => ⟨⟨K, _, _, inferInstance, h⟩, gt_of_fg_extension n K K' h, exists_algebraic_base_sp_of_gt n K h⟩
-~~~
+In this directory, [BigImage.TrivialOnHomomorphisms](TrivialOnHomomorphisms.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TowerDefs.lean](TowerDefs.lean#L5) at line 5
+- $\lbrace h : \mathbb{N} \rbrace$
 
-~~~lean
-def IsGaloisTowerOverSubPadic (p : ℕ) [Fact p.Prime] : ℕ → ∀ (K : Type) [Field K], Prop
-~~~
+- $( l : 2 \le h )$
+
+- $( a : \mathsf{Ix} \thinspace h )$
+
+The conclusion is
+
+$$
+\exists k , k \ne a \land k \ne a . \mathsf{swap}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_index_ne_and_ne_swap
+    {h : ℕ}
+    (l : 2 ≤ h)
+    (a : Ix h) :
+    ∃ k, k ≠ a ∧ k ≠ a.swap
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InnerElements"]
+    m1["TrivialOnHomomorphisms"]
+    m2["SubnormalChain"]
+    m3["CocycleFamily"]
+    m4["MatchedRows"]
+    m5["Tower"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Assembly.InnerElements](../Assembly/InnerElements.lean) · [BigImage.TrivialOnHomomorphisms](TrivialOnHomomorphisms.lean) · [Reductions.SubnormalChain](../Reductions/SubnormalChain.lean) · [ProperCurves.CocycleFamily](../ProperCurves/CocycleFamily.lean) · [CharacterDisc.MatchedRows](../MetabelianUnipotent/CharacterDisc/MatchedRows.lean) · [Assembly.Tower](../Assembly/Tower.lean)
 
 ## Subdirectories
 
@@ -84,5 +122,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Birational | 7 | [BigImage/TowerDefs](TowerDefs.lean) → [Birational/CoveringOfThricePuncturedLine](../../Birational/CoveringOfThricePuncturedLine.lean) |
 | LemmasTwo | 2 | [GaloisTowers/GaloisActionOnCurveGroup](GaloisTowers/GaloisActionOnCurveGroup.lean) → [Lemmas/Part19](../../LemmasTwo/Part20/Part01/Lemmas/Part19.lean) |
 | LinearRepresentations | 1 | [GaloisTowers/ChangeOfConstants](GaloisTowers/ChangeOfConstants.lean) → [LinearRepresentations/ConstantsFixedByKernel](../LinearRepresentations/ConstantsFixedByKernel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

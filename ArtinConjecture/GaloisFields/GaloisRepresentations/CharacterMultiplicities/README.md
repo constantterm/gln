@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/BaseCha
 
 [CharacterMultiplicities/Main](Main.lean) → [BaseChange/TowerStep](../../Assembly/BaseChange/TowerStep.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L4) at line 4
+## Statement of `chr_apply`
 
-~~~lean
-theorem ArtinGalois.CharacterMultiplicity.parameterLemmaOfMultiplicities_holds₂ : ArtinGalois.CharacterMultiplicity.ParameterLemmaOfMultiplicities := ArtinGaloisProofs.LocalParameterComposite.parameterL…
-~~~
+In this directory, [CharacterMultiplicities.RankArgument](RankArgument.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CompositeExtensions.lean](CompositeExtensions.lean#L139) at line 139
+- $( c : \mathsf{WD} \thinspace x \thinspace 1 )$
 
-~~~lean
-theorem isRes_comp (hIS : ArtinGalois.BrauerLocalParameter.ImSurj) {x y z : LocalCorrespondence.LF} {n : ℕ} (j : LocalCorrespondence.Ext x y) (e : LocalCorrespondence.Ext y z) {V : WD x n}
-~~~
+- $( w : x . W )$
+
+The conclusion is
+
+$$
+( \mathsf{chr} \thinspace c \thinspace w : \mathbb{C} ) = c . \rho \thinspace w \thinspace 0 \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem chr_apply
+    (c : WD x 1)
+    (w : x.W) :
+    (chr c w : ℂ) = c.ρ w 0 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GammaFactors"]
+    m1["RankArgument"]
+    m2["Uniqueness"]
+    m3["Descent"]
+    m4["CharacterSumsLocal"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[LocalParameters.GammaFactors](../../Families/LocalParameters/GammaFactors.lean) · [CharacterMultiplicities.RankArgument](RankArgument.lean) · [OperationsExistence.Uniqueness](../OperationsExistence/Uniqueness.lean) · [CharacterMultiplicities.Descent](Descent.lean) · [CyclicStep.CharacterSumsLocal](../../AutomorphicForms/CyclicStep/CharacterSumsLocal.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [CharacterMultiplicities/Main](Main.lean) → [BaseChange/TowerStep](../../Assembly/BaseChange/TowerStep.lean) |
 | AutomorphicForms | 1 | [CharacterMultiplicities/RankArgument](RankArgument.lean) → [CyclicStep/CharacterSumsLocal](../../AutomorphicForms/CyclicStep/CharacterSumsLocal.lean) |
 | LayerMultiplicities | 1 | [CharacterMultiplicities/CompositeExtensions](CompositeExtensions.lean) → [LayerMultiplicities/RestrictedCharacters](../LayerMultiplicities/RestrictedCharacters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

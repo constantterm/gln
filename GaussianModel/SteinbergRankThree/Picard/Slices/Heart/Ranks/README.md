@@ -16,17 +16,47 @@ One exit from this directory is [Basic](Basic.lean), imported by [Complexes/Boun
 
 [Ranks/Basic](Basic.lean) → [Bounded/BoundedComplexes](../Complexes/Bounded/BoundedComplexes.lean) → … 16 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L104) at line 104
+## Statement of `cone_eq`
 
-~~~lean
-theorem cone_desc (m : t ∈ distTriang T) (g : B ⟶ t.obj₂) : cone (biprod.desc t.mor₁ g) = cone (g ≫ t.mor₂) := by
-~~~
+In this directory, [Ranks.Basic](Basic.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L25) at line 25
+- $( m : t \in \mathsf{distTriang} \thinspace T )$
 
-~~~lean
-theorem exists_triangle {t : Triangle T} {X Y Z : T} (m : t ∈ distTriang T) (a : cls t.obj₁ = cls X) (b : cls t.obj₂ = cls Y) (c : cls t.obj₃ = cls Z) :
-~~~
+The conclusion is
+
+$$
+\mathsf{cone} \thinspace t . \mathsf{mor}_{1} = \mathsf{cls} \thinspace t . \mathsf{obj}_{3}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cone_eq
+    (m : t ∈ distTriang T) :
+    cone t.mor₁ = cls t.obj₃
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Basic"]
+    m2["LinearAlgebraOfRank"]
+    m3["RankConcavity"]
+    m4["BoundedComplexes"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Ranks.Defs](Defs.lean) · [Ranks.Basic](Basic.lean) · [Ranks.LinearAlgebraOfRank](LinearAlgebraOfRank.lean) · [Ranks.RankConcavity](RankConcavity.lean) · [Bounded.BoundedComplexes](../Complexes/Bounded/BoundedComplexes.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Complexes | 4 | [Ranks/Basic](Basic.lean) → [Bounded/BoundedComplexes](../Complexes/Bounded/BoundedComplexes.lean) |
 | SubspaceHeight.lean | 1 | [Ranks/Main](Main.lean) → [Heart/SubspaceHeight](../SubspaceHeight.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

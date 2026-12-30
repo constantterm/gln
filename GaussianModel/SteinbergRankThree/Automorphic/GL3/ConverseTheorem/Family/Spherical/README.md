@@ -16,17 +16,40 @@ One exit from this directory is [Pieri](Pieri.lean), imported by [ConverseTheore
 
 [Spherical/Pieri](Pieri.lean) → [Family/Spherical](../Spherical.lean) → … 17 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [Pieri.lean](Pieri.lean#L142) at line 142
+## Statement of `mem_parts`
 
-~~~lean
-theorem continuous (h : IsWhittakerAt v ψ W) (loc : IsLocal (some v) W) : Continuous W := by
-~~~
+In this directory, [Spherical.HorizontalStrips](HorizontalStrips.lean#L48) gives the following theorem. Section variables and instances remain in scope.
 
-From [Schur.lean](Schur.lean#L201) at line 201
+The conclusion is
 
-~~~lean
-theorem hasSum_of_geo_mul {f : ℂ⟦X⟧} {x z : ℂ} (h : HasSum (fun m => (geo α * f).coeff m * x ^ m) z) :
-~~~
+$$
+l \in \mathsf{parts} \thinspace N \thinspace m \leftrightarrow \mathsf{Short} \thinspace N \thinspace l \land \mathsf{wt} \thinspace N \thinspace l = m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_parts :
+    l ∈ parts N m ↔ Short N l ∧ wt N l = m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HorizontalStrips"]
+    m1["Schur"]
+    m2["Pieri"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[Spherical.HorizontalStrips](HorizontalStrips.lean) · [Spherical.Schur](Schur.lean) · [Spherical.Pieri](Pieri.lean)
 
 ## Files here
 
@@ -54,5 +77,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Spherical.lean | 1 | [Spherical/Pieri](Pieri.lean) → [Family/Spherical](../Spherical.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

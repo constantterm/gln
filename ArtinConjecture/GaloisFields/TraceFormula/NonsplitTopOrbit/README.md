@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [NonsplitTopOrbit/Main](Main.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L94) at line 94
+## Statement of `low_zero`
 
-~~~lean
-theorem inertLastOrbitUnfoldingAllFields_holds : ArtinGalois.EllipticWhittakerLocal.InertLastOrbitUnfoldingAllFields := by
-~~~
+In this directory, [NonsplitTopOrbit.LowerLeftBlock](LowerLeftBlock.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LowerLeftBlock.lean](LowerLeftBlock.lean#L159) at line 159
+- $( n \thinspace r : \mathbb{N} )$
 
-~~~lean
-theorem matrixCharacter_section_eq_superdiagonal (hj : j + 1 = n) (hr : r ≤ j) (X : Fin (j - r) × Fin r → Q.y.K) (yd : TYd n r j → Q.y.K)
-~~~
+The conclusion is
+
+$$
+\mathsf{low} \thinspace Q \thinspace n \thinspace r \thinspace 0 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem low_zero
+    (n r : ℕ) :
+    low Q n r 0 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Iteration"]
+    m1["LowerLeftBlock"]
+    m2["Main"]
+    m3["LocalIdentity"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[InertOrbitalIntegrals.Iteration](../InertOrbitalIntegrals/Iteration.lean) · [NonsplitTopOrbit.LowerLeftBlock](LowerLeftBlock.lean) · [NonsplitTopOrbit.Main](Main.lean) · [AutomorphicFamilies.LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean)
 
 ## Files here
 
@@ -52,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [NonsplitTopOrbit/Main](Main.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

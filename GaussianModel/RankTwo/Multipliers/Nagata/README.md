@@ -16,17 +16,52 @@ One exit from this directory is [NefProperty](NefProperty.lean), imported by [Hy
 
 [Nagata/NefProperty](NefProperty.lean) → [Tower/Curves](../../HybridCorrelationCriterion/Tower/Curves.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NefProperty.lean](NefProperty.lean#L121) at line 121
+## Statement of `exists_changes`
 
-~~~lean
-theorem nef_add_sub_sum (n : Nef ξ) (t0 : 0 ≤ t) (w0 : ∀ i, 0 ≤ w i) (thin : ∀ i, 4 * O.degree B * w i ≤ t) (big : 2 * O.weight B * ∑ i, w i ^ 2 ≤ dot ξ ξ) :
-~~~
+In this directory, [Nagata.TermClasses](TermClasses.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L118) at line 118
+- $( f : K . \mathsf{Hom} \thinspace L )$
 
-~~~lean
-theorem Origin.exists_generates : ∃ C : ℕ, ∀ {K : Ground} {O : Origin K} {B : Ball} {u : ℕ → ℕ} {F G : ℕ → Sys (Fun K.k)} {s t ε τ : ℝ} {q m : ℕ} {l : Fin q → ℕ},
-~~~
+- $( u )$
+
+The conclusion is
+
+$$
+\exists e : \mathsf{Changes} \thinspace ( \mathsf{fam} \thinspace K \thinspace u ) \thinspace ( \mathsf{fam} \thinspace L \thinspace u ) , e . \mathsf{sys} = \mathsf{up} \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_changes
+    (f : K.Hom L)
+    (u) :
+    ∃ e : Changes (fam K u) (fam L u), e.sys = up f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GroundField"]
+    m1["TermClasses"]
+    m2["UniformlyTameTerms"]
+    m3["Family"]
+    m4["SubsystemInclusion"]
+    m5["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[BaseChange.GroundField](../../BaseChange/GroundField.lean) · [Nagata.TermClasses](TermClasses.lean) · [Limit.UniformlyTameTerms](../../TameSystems/Limit/UniformlyTameTerms.lean) · [ClassCalculus.Family](../../BaseChange/ClassCalculus/Family.lean) · [Nagata.SubsystemInclusion](SubsystemInclusion.lean) · [Smoothing.Defs](../../HybridCorrelationCriterion/Tower/Smoothing/Defs.lean)
 
 ## Files here
 
@@ -73,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | IdealMultipliers | 3 | [Nagata/Main](Main.lean) → [IdealMultipliers/Descent](../IdealMultipliers/Descent.lean) |
 | Jets | 2 | [Nagata/HammingIdeal](HammingIdeal.lean) → [Jets/IdealSections](../Jets/IdealSections.lean) |
 | Balls | 1 | [Nagata/TermClasses](TermClasses.lean) → [SmallBall/CommonDivisors](../Balls/SmallBall/CommonDivisors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [BreakCriterion/FrobeniusCoefficients](BreakCrit
 
 [BreakCriterion/FrobeniusCoefficients](BreakCriterion/FrobeniusCoefficients.lean) → [Assembly/Part02](../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [BreakCriterion/FrobeniusCoefficients.lean](BreakCriterion/FrobeniusCoefficients.lean#L11) at line 11
+## Statement of `co_mem`
 
-~~~lean
-theorem breakUnitOfSlopesUnique_holds : BreakUnitOfSlopesUnique := by
-~~~
+In this subtree, [CrystallineExtensions.ExponentialSurjective](CrystallineExtensions/ExponentialSurjective.lean#L104) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Breaks/CharacterSum.lean](Breaks/CharacterSum.lean#L5) at line 5
+- $( u : \mathsf{Fin} \thinspace n \to \mathsf{Qp} \thinspace p )$
 
-~~~lean
-theorem ArtinGalois.Data.b1_1_holds : ArtinGalois.Data.B1_1 := ArtinGaloisProofs.b1_b11.main
-~~~
+- $( i : \mathsf{Fin} \thinspace n )$
+
+The conclusion is
+
+$$
+\mathsf{co} \thinspace u \thinspace i \in \mathsf{EBe} \thinspace p \land \mathsf{co} \thinspace u \thinspace i \in \mathsf{EBp} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem co_mem
+    (u : Fin n → Qp p)
+    (i : Fin n) :
+    co u i ∈ EBe p ∧ co u i ∈ EBp p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CocycleClass"]
+    m1["ExponentialSurjective"]
+    m2["ExtensionCriterion"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[CrystallineExtensions.CocycleClass](CrystallineExtensions/CocycleClass.lean) · [CrystallineExtensions.ExponentialSurjective](CrystallineExtensions/ExponentialSurjective.lean) · [CrystallineExtensions.ExtensionCriterion](CrystallineExtensions/ExtensionCriterion.lean) · [CrystallineExtensions.Main](CrystallineExtensions/Main.lean)
 
 ## Subdirectories
 
@@ -106,5 +137,3 @@ theorem ArtinGalois.Data.b1_1_holds : ArtinGalois.Data.B1_1 := ArtinGaloisProofs
 | Assembly | 16 | [BreakCriterion/Main](BreakCriterion/Main.lean) → [AutomorphyLifting/Part01](../Assembly/AutomorphyLifting/Part01.lean) |
 | GaloisRepresentations | 14 | [CharacterWeights/DualAndTensor](CharacterWeights/DualAndTensor.lean) → [LocalGlobalCompatibility/AboveP](../GaloisRepresentations/LocalGlobalCompatibility/AboveP.lean) |
 | Algebra | 7 | [CyclotomicTilt/CharacterNorm](CyclotomicTilt/CharacterNorm.lean) → [AdicCompletion/CoefficientRing](../Algebra/AdicCompletion/CoefficientRing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

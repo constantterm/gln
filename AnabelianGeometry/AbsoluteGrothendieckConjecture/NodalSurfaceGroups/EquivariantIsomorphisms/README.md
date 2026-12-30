@@ -16,17 +16,65 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [EquivariantIsomorphisms/Main](Main.lean) → [NodalSurfaceGroups/GluingAndThickness](../GluingAndThickness.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `mem_vertexGroup_iff_mem_vertexStabiliser`
 
-~~~lean
-theorem nodalIsomorphismsClosed_of_components (hI : In p) (hIs : ExtensionIsoFromTowers₂ p) (hLf : CurveIsoLiftsToExtensions₂ p) (hF : TreeFunctorialityCommonUnit p) (hK : KummerCocycleProperties p) (hT…
-~~~
+In this directory, [EquivariantIsomorphisms.Equivariance](Equivariance.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Fullness.lean](Fullness.lean#L20) at line 20
+- $( \mathsf{hS} : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem exists_isoOver_inducing_unique_mod_inner (hI : In p) (hIs : ExtensionIsoFromTowers₂ p) (hLf : CurveIsoLiftsToExtensions₂ p) (hK : KummerCocycleProperties p) (hT : EdgeThicknessClass p) (hX : Sta…
-~~~
+- $( \mathsf{hp} : p \ne 2 )$
+
+- $( \mathsf{hH} : \mathbf{N2} \thinspace p \thinspace \pi \thinspace \alpha \thinspace \beta )$
+
+- $( \mathsf{hG} : G . \mathsf{Good} \thinspace p \thinspace ( \mathsf{nl} \thinspace \pi . \mathsf{ker} ) \thinspace g )$
+
+- $( \mathsf{hN} : \mathsf{Nodes} \thinspace \pi \thinspace ( \mathsf{nl} \thinspace \pi . \mathsf{ker} ) \thinspace G . c )$
+
+- $( v : \mathsf{Fin} \thinspace ( G . r + 1 ) )$
+
+- $( a : \pi . \mathsf{ker} )$
+
+Here $\mathbf{N1}$ denotes `Stab_Cut`, $\mathbf{N2}$ denotes `IsCyclotomicSurfaceExtension`, $\mathbf{N3}$ denotes `VertexStabiliser`.
+
+The conclusion is
+
+$$
+a \in G . D \thinspace v \leftrightarrow ( a : E ) \in \mathbf{N3}_{2} \thinspace G \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_vertexGroup_iff_mem_vertexStabiliser
+    (hS : Stab_Cut p)
+    (hp : p ≠ 2)
+    (hH : IsCyclotomicSurfaceExtension p π α β)
+    (hG : G.Good p (nl π.ker) g)
+    (hN : Nodes π (nl π.ker) G.c)
+    (v : Fin (G.r + 1))
+    (a : π.ker) :
+    a ∈ G.D v ↔ (a : E) ∈ VertexStabiliser₂ G v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ActionOnCurves"]
+    m1["NodalSurfaceGroups.Equivariant<br/>Isomorphisms.Equivariance"]
+    m2["NodalCurves.Equivariant<br/>Isomorphisms.Equivariance"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[EquivariantIsomorphisms.ActionOnCurves](ActionOnCurves.lean) · [EquivariantIsomorphisms.Equivariance](Equivariance.lean) · [EquivariantIsomorphisms.Equivariance](../../NodalCurves/EquivariantIsomorphisms/Equivariance.lean) · [EquivariantIsomorphisms.Main](Main.lean)
 
 ## Files here
 
@@ -65,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ClosedProPNodal | 1 | [EquivariantIsomorphisms/Main](Main.lean) → [ClosedProPNodal/Notation](../../ClosedProPNodal/Notation.lean) |
 | GluingAndThickness.lean | 1 | [EquivariantIsomorphisms/Main](Main.lean) → [NodalSurfaceGroups/GluingAndThickness](../GluingAndThickness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

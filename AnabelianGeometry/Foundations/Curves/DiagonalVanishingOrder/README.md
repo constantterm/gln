@@ -16,17 +16,55 @@ One exit from this directory is [DivisionByDifference](DivisionByDifference.lean
 
 [DiagonalVanishingOrder/DivisionByDifference](DivisionByDifference.lean) → [RegularDifferentials/DivisorReduction](../RegularDifferentials/DivisorReduction.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DivisionByDifference.lean](DivisionByDifference.lean#L48) at line 48
+## Statement of `value_algebraMap₂`
 
-~~~lean
-theorem div_difference_mem_valuationRing (hLD : PlaceDivisorFirstStatement) (hRc2 : CurvePairSecondProperty) {p : ℕ} {K k Ω : Type} [Field K] [Field k] [Field Ω]
-~~~
+In this directory, [DiagonalVanishingOrder.GenericValuesInjective](GenericValuesInjective.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenericValuesInjective.lean](GenericValuesInjective.lean#L74) at line 74
+- $( C : \mathsf{Cv} \thinspace K \thinspace \Omega )$
 
-~~~lean
-theorem genericPointSpecializes_holds : GenericPointSpecializes := by
-~~~
+$$
+( V : C . \mathsf{CurvePlace}_{2} )
+$$
+
+- $( c : \Omega )$
+
+The conclusion is
+
+$$
+C . \mathsf{vl} \thinspace V \thinspace ( \mathsf{algebraMap} \thinspace \Omega \thinspace C . F \thinspace c ) = c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem value_algebraMap₂
+    (C : Cv K Ω)
+    (V : C.CurvePlace₂)
+    (c : Ω) :
+    C.vl V (algebraMap Ω C.F c) = c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GenericRegularity"]
+    m1["GenericValuesInjective"]
+    m2["Main"]
+    m3["CompositePlace"]
+    m4["GenericParameter"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[DiagonalVanishingOrder.GenericRegularity](GenericRegularity.lean) · [DiagonalVanishingOrder.GenericValuesInjective](GenericValuesInjective.lean) · [PlaceExtension.Main](../../Valuations/PlaceExtension/Main.lean) · [DiagonalVanishingOrder.CompositePlace](CompositePlace.lean) · [DiagonalDescent.GenericParameter](../DiagonalDescent/GenericParameter.lean)
 
 ## Files here
 
@@ -87,5 +125,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DiagonalCentre | 2 | [DiagonalVanishingOrder/CentreBaseChange](CentreBaseChange.lean) → [DiagonalCentre/LeadingTermsBaseField](../DiagonalCentre/LeadingTermsBaseField.lean) |
 | DiagonalDescent | 1 | [DiagonalVanishingOrder/GenericValuesInjective](GenericValuesInjective.lean) → [DiagonalDescent/GenericParameter](../DiagonalDescent/GenericParameter.lean) |
 | RegularDifferentials | 1 | [DiagonalVanishingOrder/DivisionByDifference](DivisionByDifference.lean) → [RegularDifferentials/DivisorReduction](../RegularDifferentials/DivisorReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

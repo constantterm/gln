@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [GenericPrime/Twi
 
 [Words/Main](Main.lean) → [TwistedFlags/MarksAndTests](../TwistedFlags/MarksAndTests.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L75) at line 75
+## Statement of `extra_le`
 
-~~~lean
-theorem eventually_families (κ A : ℕ) {k j : ℕ} (l : j < k) (r : ℝ) {ε : ℝ} (e : 0 < ε) : ∀ᶠ p : ℕ in atTop, ∀ d : ℕ, log p ≤ A * log d →
-~~~
+In this directory, [Words.Sizes](Sizes.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FamilyBounds.lean](FamilyBounds.lean#L107) at line 107
+- $( a \thinspace \kappa \thinspace n )$
 
-~~~lean
-theorem families [NeZero N] (h : Moderate F n N d k H K s S U (A ∪ B)) (M : Model G (Box F.D n × Fin N)) (l : j < k) (e : 0 < ε) (K0 : 0 ≤ K)
-~~~
+The conclusion is
+
+$$
+\mathsf{extra} \thinspace a \thinspace \kappa \thinspace n \le a \cdot \kappa \cdot \mathsf{logb} \thinspace 2 \thinspace n + 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem extra_le
+    (a κ n) :
+    extra a κ n ≤ a * κ * logb 2 n + 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Sizes"]
+    m2["CrossingWords"]
+    m3["FamilyBounds"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Words.Defs](Defs.lean) · [Words.Sizes](Sizes.lean) · [IsolatedValues.CrossingWords](../../IsolatedValues/CrossingWords.lean) · [Words.FamilyBounds](FamilyBounds.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TwistedFlags | 1 | [Words/Main](Main.lean) → [TwistedFlags/MarksAndTests](../TwistedFlags/MarksAndTests.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

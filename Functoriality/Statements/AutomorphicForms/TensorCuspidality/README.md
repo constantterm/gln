@@ -16,17 +16,50 @@ One exit from this directory is [RamakrishnanTwists](RamakrishnanTwists.lean), i
 
 [TensorCuspidality/RamakrishnanTwists](RamakrishnanTwists.lean) → [ArtinFamilies/InductionMatching](../../GaloisRepresentations/ArtinFamilies/InductionMatching.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RamakrishnanTwists.lean](RamakrishnanTwists.lean#L240) at line 240
+## Statement of `aut_sum`
 
-~~~lean
-theorem adTwist : CuspidalityInputs → AdmissibleTransfers → MOD → BasedRingDictionaryHolds → BasedRingBasicLemmas → TensorGL2GL2EqualAdjoint → AdTwist := by
-~~~
+In this directory, [TensorCuspidality.TensorCriteria](TensorCriteria.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GL2Products.lean](GL2Products.lean#L167) at line 167
+- $( D : \mathbf{N1} \thinspace F )$
 
-~~~lean
-theorem rankTwoTensorCuspCriterion_of_basedRing : CuspidalityInputs → AdmissibleTransfers → MOD → BasedRingDictionaryHolds → BasedRingBasicLemmas → TensorGL2GL2Criterion → TensorGL2GL3Criterion → Ramakr…
-~~~
+- $( m : \mathsf{List} \thinspace ( \mathsf{Fam} \thinspace F ) )$
+
+Here $\mathbf{N1}$ denotes `DecompositionFacts`, $\mathbf{N2}$ denotes `IsCuspidalFamily`.
+
+The conclusion is
+
+$$
+( \forall d \in m , \mathbf{N2} \thinspace d ) \to \mathsf{Aut} \thinspace m . \mathsf{sum}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem aut_sum
+    (D : DecompositionFacts F)
+    (m : List (Fam F)) :
+    (∀ d ∈ m, IsCuspidalFamily d) → Aut m.sum
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalIdentities"]
+    m1["TensorCriteria"]
+    m2["GaloisConjugate"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Cuspidality.LocalIdentities](../Cuspidality/LocalIdentities.lean) · [TensorCuspidality.TensorCriteria](TensorCriteria.lean) · [BaseChangeCuspidality.GaloisConjugate](../BaseChangeCuspidality/GaloisConjugate.lean) · [Cuspidality.Main](../Cuspidality/Main.lean)
 
 ## Files here
 
@@ -61,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BaseChangeCuspidality | 7 | [TensorCuspidality/DihedralTensor](DihedralTensor.lean) → [BaseChangeCuspidality/GaloisConjugate](../BaseChangeCuspidality/GaloisConjugate.lean) |
 | GaloisRepresentations | 2 | [TensorCuspidality/RamakrishnanTwists](RamakrishnanTwists.lean) → [ArtinFamilies/InductionMatching](../../GaloisRepresentations/ArtinFamilies/InductionMatching.lean) |
 | Algebra | 1 | [TensorCuspidality/SymmetricPowerDecomposition](SymmetricPowerDecomposition.lean) → [BasedRings/IcosahedralPair](../../Algebra/BasedRings/IcosahedralPair.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

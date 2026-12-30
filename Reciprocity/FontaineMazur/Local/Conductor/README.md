@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Local/Parameters
 
 [Conductor/Main](Main.lean) → [Parameters/Conductor](../Parameters/Conductor.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L130) at line 130
+## Statement of `exists_eq_sub`
 
-~~~lean
-theorem _root_.FontaineMazurTheory.Local.Tower.logConductor_of_powers {V₂ : Cover.Places T.primes law₂} (c : T.IsCover G π₂ V₂ Q₂) (N₀ : Level Ω)
-~~~
+In this directory, [Conductor.PlacesDeterminePairing](PlacesDeterminePairing.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LipschitzDivisorsCost.lean](LipschitzDivisorsCost.lean#L105) at line 105
+- $( \mathsf{hD} : \mathsf{IsTest} \thinspace D )$
 
-~~~lean
-theorem LogCostLinearBound.le_pairing {g : Gauge K} (h : LogCostLinearBound π₁ Q₁ r g.len a b) (c : T.IsCover G π₁ V₁ Q₁) (hβ : IsPlateau r β) (r0 : 0 < r)
-~~~
+The conclusion is
+
+$$
+\exists A \thinspace B , \mathsf{IsTestDivisor} \thinspace A \land \mathsf{IsTestDivisor} \thinspace B \land D = A - B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eq_sub
+    (hD : IsTest D) :
+    ∃ A B, IsTestDivisor A ∧ IsTestDivisor B ∧ D = A - B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["JetSlopes"]
+    m1["PlacesDeterminePairing"]
+    m2["Towers.Quotient"]
+    m3["Kernel.Quotient"]
+    m4["LipschitzDivisorsCost"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Quadratic.JetSlopes](../../Cover/Quadratic/JetSlopes.lean) · [Conductor.PlacesDeterminePairing](PlacesDeterminePairing.lean) · [Towers.Quotient](../Towers/Quotient.lean) · [Kernel.Quotient](../Kernel/Quotient.lean) · [Conductor.LipschitzDivisorsCost](LipschitzDivisorsCost.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Parameters | 1 | [Conductor/Main](Main.lean) → [Parameters/Conductor](../Parameters/Conductor.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

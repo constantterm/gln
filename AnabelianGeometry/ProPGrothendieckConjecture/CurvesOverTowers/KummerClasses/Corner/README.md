@@ -16,17 +16,51 @@ One exit from this directory is [Approximation](Approximation.lean), imported by
 
 [Corner/Approximation](Approximation.lean) → [MainTheorems/Reduction](../../MainTheorems/Reduction.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Approximation.lean](Approximation.lean#L168) at line 168
+## Statement of `sub_const_mem_iff_and_ev_sub_const`
 
-~~~lean
-theorem localExpansionComparison_of_sheetSeries (_ : LevelsRanksParameters ∧ EulerRankExistsUnique ∧ SheetFunctionsSeriesZerosUnits ∧ SheetWeierstrassFactorization ∧ KummerExponentsExist ∧ KummerClosedF…
-~~~
+In this directory, [Corner.KummerClass](KummerClass.lean#L82) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KummerClass.lean](KummerClass.lean#L114) at line 114
+- $( v : \mathbf{N1} \thinspace \mathbb{Q} \mathbf{N2} [ p ] \thinspace V )$
 
-~~~lean
-theorem corner_of_kummerClass {n} {σ} (h : IsUnramifiedContinuousRep X t B J (n := n) σ) (Jt : J ≤ X.PointwiseFixingSubgroup {t}) (βB : β ∈ B) : IsUnramifiedContinuousRep X t B J (fun s => !![1, zC p (c…
-~~~
+Here $\mathbf{N1}$ denotes `IsPlaceTrivialOnConstants`, $\mathbf{N2}$ denotes `_`.
+
+The conclusion is
+
+$$
+( t - X . c \thinspace a \in V \leftrightarrow t \in V ) \land ( t \in V \to X . \mathsf{ev} \thinspace V \thinspace ( t - X . c \thinspace a ) = X . \mathsf{ev} \thinspace V \thinspace t - a )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sub_const_mem_iff_and_ev_sub_const
+    (v : IsPlaceTrivialOnConstants ℚ_[p] V) :
+    (t - X.c a ∈ V ↔ t ∈ V) ∧ (t ∈ V → X.ev V (t - X.c a) = X.ev V t - a)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CommonZeros"]
+    m1["KummerClass"]
+    m2["Main"]
+    m3["SplitCovering"]
+    m4["Approximation"]
+    m5["ChangeOfCentre"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[KodairaSpencer.CommonZeros](../../../SurfaceGroupActions/KodairaSpencer/CommonZeros.lean) · [Corner.KummerClass](KummerClass.lean) · [Assembly.Main](../../../SurfaceGroupActions/PadicSimpson/Assembly/Main.lean) · [SheetsAndReduction.SplitCovering](../../SheetsAndReduction/SplitCovering.lean) · [Corner.Approximation](Approximation.lean) · [PadicSeriesOnSheets.ChangeOfCentre](../../PadicSeriesOnSheets/ChangeOfCentre.lean)
 
 ## Files here
 
@@ -57,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GraphsAndZeros | 1 | [Corner/Approximation](Approximation.lean) → [ClassesWithoutForms/WeightZeroSpan](../../GraphsAndZeros/ClassesWithoutForms/WeightZeroSpan.lean) |
 | MainTheorems | 1 | [Corner/Approximation](Approximation.lean) → [MainTheorems/Reduction](../../MainTheorems/Reduction.lean) |
 | PadicSeriesOnSheets | 1 | [Corner/KummerClass](KummerClass.lean) → [PadicSeriesOnSheets/ChangeOfCentre](../../PadicSeriesOnSheets/ChangeOfCentre.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

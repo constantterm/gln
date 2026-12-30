@@ -16,17 +16,49 @@ One exit from this directory is [PlacesAbovePrime](PlacesAbovePrime.lean), impor
 
 [InductionLocalGlobal/PlacesAbovePrime](PlacesAbovePrime.lean) → [AutomorphicFamilies/WeilTraceSum](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/WeilTraceSum.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PlacesAbovePrime.lean](PlacesAbovePrime.lean#L43) at line 43
+## Statement of `realTensor_one`
 
-~~~lean
-theorem mult_eq_at_places_above_of_induced_iso (hM : Main) (hB : Base) (hO : Ops) (hFG : FunGam) (hFS : FunSum) (h22 : ParameterEqOfGammaFactorEq) (hIC : IndChar)
-~~~
+In this directory, [InductionLocalGlobal.TrivialTwist](TrivialTwist.lean#L53) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InfinitelyManyPlaces.lean](InfinitelyManyPlaces.lean#L110) at line 110
+$$
+( P : \mathsf{RealParameter}_{4} )
+$$
 
-~~~lean
-theorem infinite_places₄ (K : Type) [Field K] [NumberField K] : Infinite (RamanujanSelberg.Pl K) := by
-~~~
+The conclusion is
+
+$$
+\mathsf{tensorReal} \thinspace P \thinspace \lbrace ( . \mathsf{inl} \thinspace ( \mathsf{false} , 0 ) , 0 ) \rbrace = P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma realTensor_one
+    (P : RealParameter₄) :
+    tensorReal P {(.inl (false, 0), 0)} = P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["TrivialTwist"]
+    m2["PlacesAbovePrime"]
+    m3["WeilTraceSum"]
+    m4["MainTheoremsReduction"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[BaseChange.IntermediateStatements](../../Statements/BaseChange/IntermediateStatements.lean) · [InductionLocalGlobal.TrivialTwist](TrivialTwist.lean) · [InductionLocalGlobal.PlacesAbovePrime](PlacesAbovePrime.lean) · [AutomorphicFamilies.WeilTraceSum](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/WeilTraceSum.lean) · [ConverseTheorem.MainTheoremsReduction](../../Statements/ConverseTheorem/MainTheoremsReduction.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 5 | [InductionLocalGlobal/InfinitelyManyPlaces](InfinitelyManyPlaces.lean) → [CuspidalPoints/CuspidalPoint](../../Families/CuspidalPoints/CuspidalPoint.lean) |
 | SolubleLayers | 2 | [InductionLocalGlobal/PlacesAbovePrime](PlacesAbovePrime.lean) → [AutomorphicFamilies/WeilTraceSum](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/WeilTraceSum.lean) |
 | AllFields | 1 | [InductionLocalGlobal/PlacesAbovePrime](PlacesAbovePrime.lean) → [Assembly/BoundedInduction](../../../AllFields/EveryField/Assembly/BoundedInduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

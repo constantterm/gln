@@ -16,17 +16,50 @@ One exit from this directory is [LocalFields/Inertia](LocalFields/Inertia.lean),
 
 [LocalFields/Inertia](LocalFields/Inertia.lean) → [CompactGroupLifts/SlicesOverRationals](../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/CompactGroupLifts/SlicesOverRationals.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [LocalFields/Inertia.lean](LocalFields/Inertia.lean#L193) at line 193
+## Statement of `exists_last`
 
-~~~lean
-theorem exists_inertia_eq [FiniteDimensional ℚ_[p] M] {σ : PadicAbsoluteGaloisGroup p} (h : ∀ x ∈ M, ‖x‖ ≤ 1 → ‖σ x - x‖ < 1) : ∃ w ∈ 𝕀, ∀ x ∈ M, gal w x = σ x := by
-~~~
+In this directory, [Ramification.Herbrand](Herbrand.lean#L189) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Herbrand.lean](Herbrand.lean#L233) at line 233
+- $( o : \mathsf{IsOpen} \thinspace ( K : \mathsf{Set} \thinspace D ) )$
 
-~~~lean
-theorem IsFiltration.map_up (h : IsFiltration R) (o : IsOpen (J.comap q : Set D)) (le : J ≤ R' 0) (t) : (up R (J.comap q) t).map q = up R' J t := by
-~~~
+- $( n : \neg R \thinspace 0 \le K )$
+
+The conclusion is
+
+$$
+\exists b \ge 1 , \neg R \thinspace b \le K \land \mathsf{Below} \thinspace R \thinspace K \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_last
+    (o : IsOpen (K : Set D))
+    (n : ¬R 0 ≤ K) :
+    ∃ b ≥ 1, ¬R b ≤ K ∧ Below R K b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Ramification.Herbrand"]
+    m2["Uniformiser"]
+    m3["Different"]
+    m4["Tree.Herbrand"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Ramification.Defs](Defs.lean) · [Ramification.Herbrand](Herbrand.lean) · [LocalFields.Uniformiser](LocalFields/Uniformiser.lean) · [NumberFields.Different](../WeilGroup/NumberFields/Different.lean) · [Tree.Herbrand](../Tree/Herbrand.lean)
 
 ## Subdirectories
 
@@ -62,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 5 | [LocalFields/Inertia](LocalFields/Inertia.lean) → [CompactGroupLifts/SlicesOverRationals](../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/CompactGroupLifts/SlicesOverRationals.lean) |
 | TheoremOfTheSquare | 1 | [Ramification/Defs](Defs.lean) → [TheoremOfTheSquare/Defs](../TheoremOfTheSquare/Defs.lean) |
 | Tree | 1 | [Ramification/Herbrand](Herbrand.lean) → [Tree/Herbrand](../Tree/Herbrand.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [ShtukaGraph/Rank
 
 [Codes/Main](Main.lean) → [RankOneUnits/FlowRescalesDivisor](../../../FormsAsCovers/ShtukaGraph/RankOneUnits/FlowRescalesDivisor.lean) → … 7 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L213) at line 213
+## Statement of `mem_ofNorm`
 
-~~~lean
-theorem mem_intField (h : Precode (matrices L) .univ A) (u : UniformContinuous A) (ξ) : intField L (A ξ) :=
-~~~
+In this directory, [Codes.SplitPrimes](SplitPrimes.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SplitPrimes.lean](SplitPrimes.lean#L94) at line 94
+- $\lbrace v \rbrace$
 
-~~~lean
-theorem hasPositivePrimeWeight_splitPrimes {τ : Scale} {L : Lin} [World L] (W : AllFields τ L) {Z : Set Qbar} (h : Z.Finite) : HasPositivePrimeWeight (splitPrimes W Z) := by
-~~~
+The conclusion is
+
+$$
+v \in \mathsf{ofNorm} \thinspace M \thinspace p \leftrightarrow \mathsf{pnorm} \thinspace v = p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_ofNorm
+    {v} :
+    v ∈ ofNorm M p ↔ pnorm v = p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Codes.Defs"]
+    m1["SplitPrimes"]
+    m2["Hecke.Defs"]
+    m3["PrimeSums"]
+    m4["Main"]
+    m5["Mertens"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Codes.Defs](Defs.lean) · [Codes.SplitPrimes](SplitPrimes.lean) · [Hecke.Defs](../../../Foundations/Hecke/Defs.lean) · [Lattices.PrimeSums](../../../RankTwo/Lattices/PrimeSums.lean) · [Codes.Main](Main.lean) · [DegreeOnePrimes.Mertens](../../DegreeOnePrimes/Mertens.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FormsAsCovers | 4 | [Codes/Main](Main.lean) → [RankOneUnits/FlowRescalesDivisor](../../../FormsAsCovers/ShtukaGraph/RankOneUnits/FlowRescalesDivisor.lean) |
 | DegreeOnePrimes | 1 | [Codes/SplitPrimes](SplitPrimes.lean) → [DegreeOnePrimes/Mertens](../../DegreeOnePrimes/Mertens.lean) |
 | ShtukaField | 1 | [Codes/Main](Main.lean) → [ShtukaField/FlowAtFarPoint](../../ShtukaField/FlowAtFarPoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

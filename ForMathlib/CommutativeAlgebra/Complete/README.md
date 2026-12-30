@@ -16,11 +16,49 @@ One exit from this directory is [Lifting](Lifting.lean), imported by [Commutativ
 
 [Complete/Lifting](Lifting.lean) → [Smooth/Local](../Smooth/Local.lean) → … 9 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Lifting.lean](Lifting.lean#L34) at line 34
+## Statement of `FormallyEtale.formallyUnramified`
 
-~~~lean
-theorem FormallySmooth.exists_taylor_expansion {σ ι : Type*} [Fintype ι] [Algebra R A] [Algebra R B]
-~~~
+In this directory, [Complete.Lifting](Lifting.lean#L7) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{hf} : f . \mathsf{FormallyEtale} )$
+
+Here $\mathbf{N1}$ denotes `FormallyUnramified`.
+
+The conclusion is
+
+$$
+f . \mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem FormallyEtale.formallyUnramified
+    (hf : f.FormallyEtale) :
+    f.FormallyUnramified
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Adic"]
+    m1["Lifting"]
+    m2["Local"]
+    m3["Field"]
+    m4["Convergent"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[PowerSeries.Adic](../../PowerSeries/Adic.lean) · [Complete.Lifting](Lifting.lean) · [Smooth.Local](../Smooth/Local.lean) · [Inertia.Field](../../Valuation/Inertia/Field.lean) · [LaurentSeries.Convergent](../../LaurentSeries/Convergent.lean)
 
 ## Files here
 
@@ -45,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Smooth | 1 | [Complete/Lifting](Lifting.lean) → [Smooth/Local](../Smooth/Local.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

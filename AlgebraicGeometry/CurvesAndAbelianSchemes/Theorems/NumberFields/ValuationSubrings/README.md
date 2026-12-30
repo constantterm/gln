@@ -16,11 +16,48 @@ One exit from this directory is [LocalizationAtPrime](LocalizationAtPrime.lean),
 
 [ValuationSubrings/LocalizationAtPrime](LocalizationAtPrime.lean) → [Conclusions/EllipticCurves](../../../../../Reciprocity/FontaineMazur/Conclusions/EllipticCurves.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LocalizationAtPrime.lean](LocalizationAtPrime.lean#L8) at line 8
+## Statement of `goodReduction_closure`
 
-~~~lean
-theorem NumberField.exists_valuationSubring_eq_localization
-~~~
+In a related module on the import path, [Conclusions.EllipticCurves](../../../../../Reciprocity/FontaineMazur/Conclusions/EllipticCurves.lean#L30) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `AlgebraicClosure`.
+
+The conclusion is
+
+$$
+\mathsf{GoodReduction} \thinspace ( \mathbf{N1} \thinspace \mathbb{Q} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem goodReduction_closure :
+    GoodReduction (AlgebraicClosure ℚ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalizationAtPrime"]
+    m1["EllipticCurves"]
+    m2["OpenCommand"]
+    m3["ValuationSubring<br/>Localization"]
+    m4["WeierstrassGalois<br/>PointsEquivSignTwist"]
+    m5["WeierstrassTate<br/>ParameterExists"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m1
+    m5 --> m1
+```
+
+[ValuationSubrings.LocalizationAtPrime](LocalizationAtPrime.lean) · [Conclusions.EllipticCurves](../../../../../Reciprocity/FontaineMazur/Conclusions/EllipticCurves.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [Valuations.ValuationSubringLocalization](../../../Proofs/Valuations/ValuationSubringLocalization.lean) · [TateCurve.WeierstrassGaloisPointsEquivSignTwist](../../EllipticCurves/TateCurve/WeierstrassGaloisPointsEquivSignTwist.lean) · [TateCurve.WeierstrassTateParameterExists](../../EllipticCurves/TateCurve/WeierstrassTateParameterExists.lean)
 
 ## Files here
 
@@ -45,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Reciprocity | 1 | [ValuationSubrings/LocalizationAtPrime](LocalizationAtPrime.lean) → [Conclusions/EllipticCurves](../../../../../Reciprocity/FontaineMazur/Conclusions/EllipticCurves.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

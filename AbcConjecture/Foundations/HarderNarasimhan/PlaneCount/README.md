@@ -16,17 +16,52 @@ One exit from this directory is [Means](Means.lean), imported by [Heights/Transf
 
 [PlaneCount/Means](Means.lean) → [Transfer/HarderNarasimhanInequalities](../../Heights/Transfer/HarderNarasimhanInequalities.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Means.lean](Means.lean#L71) at line 71
+## Statement of `onRat_rat`
 
-~~~lean
-theorem mean_points : ∑ j, (P.hStar j).mean + ∑ a, ∑ b, (P.hOff a b).mean =
-~~~
+In this directory, [PlaneCount.Means](Means.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FanoPlane.lean](FanoPlane.lean#L90) at line 90
+- $( y : \mathsf{OnePoint} \thinspace ( \mathsf{ZMod} \thinspace p ) \to M . F )$
 
-~~~lean
-theorem plane_two (T : M.F → M.F → M.F → M.F)
-~~~
+- $( t : \mathsf{OnePoint} \thinspace ( \mathsf{ZMod} \thinspace p ) )$
+
+The conclusion is
+
+$$
+\mathsf{onRat} \thinspace p \thinspace y \thinspace ( \mathsf{rat} \thinspace p \thinspace t ) = y \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem onRat_rat
+    (y : OnePoint (ZMod p) → M.F)
+    (t : OnePoint (ZMod p)) :
+    onRat p y (rat p t) = y t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GradingInvariants"]
+    m1["Means"]
+    m2["PlaneCountDefs"]
+    m3["FanoPlane"]
+    m4["Limit"]
+    m5["HarderNarasimhan<br/>Inequalities"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Filtrations.GradingInvariants](../../Preliminaries/Filtrations/GradingInvariants.lean) · [PlaneCount.Means](Means.lean) · [HarderNarasimhan.PlaneCountDefs](../PlaneCountDefs.lean) · [PlaneCount.FanoPlane](FanoPlane.lean) · [PlaneCount.Limit](Limit.lean) · [Transfer.HarderNarasimhanInequalities](../../Heights/Transfer/HarderNarasimhanInequalities.lean)
 
 ## Files here
 
@@ -58,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Heights | 2 | [PlaneCount/FanoPlane](FanoPlane.lean) → [Transfer/HarderNarasimhanInequalities](../../Heights/Transfer/HarderNarasimhanInequalities.lean) |
 | PlaneCount.lean | 2 | [PlaneCount/Limit](Limit.lean) → [HarderNarasimhan/PlaneCount](../PlaneCount.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,47 @@ One exit from this directory is [Defs](Defs.lean), imported by [NumberTheory/Bui
 
 [Affine/Defs](Defs.lean) → [Buildings/AffineWeyl](../AffineWeyl.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L42) at line 42
+## Statement of `refl_sub_one`
 
-~~~lean
-theorem refl_add_period (i : ZMod (n + 1)) (k : ℤ) : refl i (k + (n + 1)) = refl i k + (n + 1) := by
-~~~
+In this directory, [Affine.Defs](Defs.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( h : ( k : \mathsf{ZMod} \thinspace ( n + 1 ) ) = i + 1 )$
+
+The conclusion is
+
+$$
+\mathsf{refl} \thinspace i \thinspace ( k - 1 ) = k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem refl_sub_one
+    (h : (k : ZMod (n + 1)) = i + 1) :
+    refl i (k - 1) = k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Buildings.Defs"]
+    m1["Affine.Defs"]
+    m2["AffineWeyl"]
+    m3["Apartment"]
+    m4["SplitGroups.Defs"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Buildings.Defs](../Defs.lean) · [Affine.Defs](Defs.lean) · [Buildings.AffineWeyl](../AffineWeyl.lean) · [Buildings.Apartment](../Apartment.lean) · [SplitGroups.Defs](../../SplitGroups/Defs.lean)
 
 ## Files here
 
@@ -45,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AffineWeyl.lean | 1 | [Affine/Defs](Defs.lean) → [Buildings/AffineWeyl](../AffineWeyl.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

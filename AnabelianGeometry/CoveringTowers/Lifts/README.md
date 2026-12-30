@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AnabelianGeometr
 
 [Lifts/Main](Main.lean) → [CoveringTowers/LiftingMain](../LiftingMain.lean) → [CoveringTowers/Main](../Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L16) at line 16
+## Statement of `marking_ab_eq_one`
 
-~~~lean
-theorem groupStep (h : Standing ρ X) : GroupStep X := by
-~~~
+In this directory, [Lifts.Stage](Stage.lean#L189) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Descent.lean](Descent.lean#L131) at line 131
+- $\lbrace x : \mathsf{above} \thinspace s . \mathsf{proj} \thinspace N . \mathsf{subgroup} \rbrace$
 
-~~~lean
-theorem System.SimilarAt.of_le (h : Standing ρ X) {S S' : System X} {N U : Cover X}
-~~~
+The conclusion is
+
+$$
+s . \mathsf{marking} . \mathsf{ab} \thinspace x = 1 \leftrightarrow s . \mathsf{proj} \thinspace x = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem marking_ab_eq_one
+    {x : above s.proj N.subgroup} :
+    s.marking.ab x = 1 ↔ s.proj x = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Magnus"]
+    m1["Stage"]
+    m2["Automorphisms"]
+    m3["Cover"]
+    m4["Relator"]
+    m5["Universal"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Lifts.Magnus](Magnus.lean) · [Lifts.Stage](Stage.lean) · [Surface.Automorphisms](../Surface/Automorphisms.lean) · [Profinite.Cover](../Profinite/Cover.lean) · [Lifts.Relator](Relator.lean) · [Lifts.Universal](Universal.lean)
 
 ## Files here
 
@@ -69,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LiftingMain.lean | 1 | [Lifts/Main](Main.lean) → [CoveringTowers/LiftingMain](../LiftingMain.lean) |
 | Metabelian | 1 | [Lifts/Main](Main.lean) → [Metabelian/Existence](../Metabelian/Existence.lean) |
 | Unique | 1 | [Lifts/Descent](Descent.lean) → [Unique/Main](../Unique/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

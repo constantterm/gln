@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [CrystallineCharacter/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L4) at line 4
+## Statement of `gal_mono`
 
-~~~lean
-theorem ArtinGalois.AutomorphyLiftingGlobalData.crystallineCharacterUniqueOfExists_holds : ArtinGalois.AutomorphyLiftingGlobalData.CrystallineCharacterUniqueOfExists := by
-~~~
+In this directory, [CrystallineCharacter.GlobalDescent](GlobalDescent.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GlobalDescent.lean](GlobalDescent.lean#L128) at line 128
+- $\lbrace k \thinspace k^{\prime} : \mathsf{Fld} \rbrace$
 
-~~~lean
-theorem main (h : ArtinGalois.BNodes12.CrystallineCharacterExistsGeSeven) : ArtinGalois.BNodes12.CrystallineCharacterUniqueGeSeven := by
-~~~
+- $( h : k \le k^{\prime} )$
+
+- $\lbrace g : \mathsf{AbsGaloisRat} \rbrace$
+
+- $( \mathsf{hg} : g \in \mathsf{Gal} \thinspace k^{\prime} )$
+
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gal_mono
+    {k k' : Fld}
+    (h : k ≤ k')
+    {g : AbsGaloisRat}
+    (hg : g ∈ Gal k') :
+    g ∈ Gal k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LubinTateCharacter"]
+    m1["GlobalDescent"]
+    m2["CharacterLocalData"]
+    m3["AxisData"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CrystallineCharacter.LubinTateCharacter](LubinTateCharacter.lean) · [CrystallineCharacter.GlobalDescent](GlobalDescent.lean) · [DihedralCocycle.CharacterLocalData](../../ClassFieldTheory/DihedralCocycle/CharacterLocalData.lean) · [GlobalData.AxisData](../../Statements/GlobalData/AxisData.lean) · [CrystallineCharacter.Main](Main.lean)
 
 ## Files here
 
@@ -58,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [CrystallineCharacter/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

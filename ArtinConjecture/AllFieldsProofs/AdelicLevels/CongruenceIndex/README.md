@@ -16,11 +16,67 @@ One exit from this directory is [PrimePowerIndex](PrimePowerIndex.lean), importe
 
 [CongruenceIndex/PrimePowerIndex](PrimePowerIndex.lean) → [Count/TransportIndex](../../RankInduction/AutomorphicCount/Count/TransportIndex.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PrimePowerIndex.lean](PrimePowerIndex.lean#L19) at line 19
+## Statement of `congruenceSubgroup_antitone₄`
 
-~~~lean
-theorem congruenceSubgroup_relIndex_eq_prime_pow {E : Type} [Field E] [NumberField E] {w : AdelicSymplecticBasics.Pl E} {N p : ℕ} [Fact p.Prime]
-~~~
+In this directory, [CongruenceIndex.PrimePowerIndex](PrimePowerIndex.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace E : \mathsf{Type} \rbrace$
+
+- $[ \mathsf{Field} \thinspace E ]$
+
+- $[ \mathsf{NumberField} \thinspace E ]$
+
+- $( w : \mathbf{N1} . \mathsf{Pl} \thinspace E )$
+
+- $( N : \mathbb{N} )$
+
+- $\lbrace a \thinspace b : \mathbb{N} \rbrace$
+
+- $( h : a \le b )$
+
+Here $\mathbf{N1}$ denotes `AdelicSymplecticBasics`, $\mathbf{N2}$ denotes `UnitaryTraceFormula`, $\mathbf{N3}$ denotes `PrincipalCongruenceSubgroup`.
+
+The conclusion is
+
+$$
+\mathbf{N2} . \mathbf{N3}_{6} \thinspace w \thinspace N \thinspace b \le \mathbf{N2} . \mathbf{N3}_{6} \thinspace w \thinspace N \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem congruenceSubgroup_antitone₄
+    {E : Type}
+    [Field E]
+    [NumberField E]
+    (w : AdelicSymplecticBasics.Pl E)
+    (N : ℕ)
+    {a b : ℕ}
+    (h : a ≤ b) :
+    UnitaryTraceFormula.PrincipalCongruenceSubgroup₆ w N b ≤ UnitaryTraceFormula.PrincipalCongruenceSubgroup₆ w N a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["PrimePowerIndex"]
+    m2["TransportIndex"]
+    m3["IndexBoundAssembly"]
+    m4["Part02"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[UnitaryGroupCount.Main](../../../GaloisFields/AutomorphicForms/UnitaryGroupCount/Main.lean) · [CongruenceIndex.PrimePowerIndex](PrimePowerIndex.lean) · [Count.TransportIndex](../../RankInduction/AutomorphicCount/Count/TransportIndex.lean) · [Count.IndexBoundAssembly](../../RankInduction/AutomorphicCount/Count/IndexBoundAssembly.lean) · [Assembly.Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean)
 
 ## Files here
 
@@ -45,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 1 | [CongruenceIndex/PrimePowerIndex](PrimePowerIndex.lean) → [Count/TransportIndex](../../RankInduction/AutomorphicCount/Count/TransportIndex.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

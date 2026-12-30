@@ -16,17 +16,47 @@ One exit from this directory is [WithoutLegs](WithoutLegs.lean), imported by [Ab
 
 [Assembly/WithoutLegs](WithoutLegs.lean) → [ClosedProfiniteNodal/NodalData](../NodalData.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WithoutLegs.lean](WithoutLegs.lean#L49) at line 49
+## Statement of `as_glue`
 
-~~~lean
-theorem as_iff (h : ClosedNodalTheorem p) (hB : ClosedNodalConverse p) : ClosedTheoremAsEquivalence p := fun hp Γ E _ _ _ _ _ _ π g α β a =>
-~~~
+In this directory, [Assembly.WithoutLegs](WithoutLegs.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Alternative.lean](Alternative.lean#L12) at line 12
+- $( h : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem as_either (hI : CompleteCurveLocalTheorem₂.LocalTheoremClosedSurfaceGroup p) (hN : ClosedNodalTheoremCofinalNodes p) (hB : ClosedNodalConverse p) (hQ : ClosedGroupLevels.Quo_Cut p)
-~~~
+Here $\mathbf{N1}$ denotes `ActionOnUnionOfTowers`, $\mathbf{N2}$ denotes `ClosedActionOnUnionOfTowers`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem as_glue
+    (h : ActionOnUnionOfTowers p) :
+    ClosedActionOnUnionOfTowers p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EquivalenceStatement"]
+    m1["WithoutLegs"]
+    m2["NodalData"]
+    m3["DatumExistence"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ClosedProfiniteNodal.EquivalenceStatement](../EquivalenceStatement.lean) · [Assembly.WithoutLegs](WithoutLegs.lean) · [ClosedProfiniteNodal.NodalData](../NodalData.lean) · [Classification.DatumExistence](../Classification/DatumExistence.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Classification | 1 | [Assembly/WithoutLegs](WithoutLegs.lean) → [Classification/DatumExistence](../Classification/DatumExistence.lean) |
 | ConverseAndClassification.lean | 1 | [Assembly/Alternative](Alternative.lean) → [ClosedProfiniteNodal/ConverseAndClassification](../ConverseAndClassification.lean) |
 | NodalData.lean | 1 | [Assembly/WithoutLegs](WithoutLegs.lean) → [ClosedProfiniteNodal/NodalData](../NodalData.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

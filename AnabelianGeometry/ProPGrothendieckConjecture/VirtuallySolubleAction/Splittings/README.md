@@ -16,17 +16,49 @@ One exit from this directory is [SaturatedIdeal](SaturatedIdeal.lean), imported 
 
 [Splittings/SaturatedIdeal](SaturatedIdeal.lean) → [VirtuallySolubleAction/Main](../Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SaturatedIdeal.lean](SaturatedIdeal.lean#L34) at line 34
+## Statement of `i2_a`
 
-~~~lean
-theorem i1_of (bf : BoundedFunctionRingProperties) (kf : LayersAndProductsFreeHomology) (ks : SaturatedFamilies₂) (yi : StableFamilyInclusion) (il : SplittingsLinearSymmetric) : I1 := by
-~~~
+In this directory, [Splittings.SpanSemicontinuity](SpanSemicontinuity.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CosetAverage.lean](CosetAverage.lean#L178) at line 178
+- $\lbrace \psi \thinspace c \rbrace$
 
-~~~lean
-theorem sa_of (_ : BoundedFunctionRingProperties ∧ SpansStabiliseUniformly ∧ CommonConstituentsAreRare ∧ RisingFamiliesPersist ∧ SplittingSymmetries ∧ YK' ∧ StableFamilyInclusion) : SplittingFromCoverin…
-~~~
+Here $\mathbf{N1}$ denotes `commonKernelOfForms`.
+
+The conclusion is
+
+$$
+c \in \mathbf{N1}_{2} \thinspace L \thinspace \psi \leftrightarrow \forall f \in L , f \thinspace \psi \thinspace c = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem i2_a
+    {ψ c} :
+    c ∈ commonKernelOfForms₂ L ψ ↔ ∀ f ∈ L, f ψ c = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FunctionRing"]
+    m1["SpanSemicontinuity"]
+    m2["OpenSubgroupChain"]
+    m3["Splittings"]
+    m4["HullBrackets"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[UniversalCharacter.FunctionRing](../UniversalCharacter/FunctionRing.lean) · [Splittings.SpanSemicontinuity](SpanSemicontinuity.lean) · [Pairs.OpenSubgroupChain](../BoundedFunctions/Pairs/OpenSubgroupChain.lean) · [Statements.Splittings](../Statements/Splittings.lean) · [Splittings.HullBrackets](HullBrackets.lean)
 
 ## Files here
 
@@ -68,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BoundedFunctions | 4 | [Splittings/PersistentFamily](PersistentFamily.lean) → [Pairs/GoodPair](../BoundedFunctions/Pairs/GoodPair.lean) |
 | CocyclePaths | 4 | [Splittings/CosetAverage](CosetAverage.lean) → [Transitivity/Main](../CocyclePaths/Transitivity/Main.lean) |
 | InfiniteGeometricImage | 2 | [Splittings/SaturatedIdeal](SaturatedIdeal.lean) → [Roots/OrthogonalWeightZero](../../InfiniteGeometricImage/WeightsOfLogarithms/Roots/OrthogonalWeightZero.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

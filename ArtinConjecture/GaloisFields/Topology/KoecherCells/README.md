@@ -16,17 +16,50 @@ One exit from this directory is [ArgminExistence](ArgminExistence.lean), importe
 
 [KoecherCells/ArgminExistence](ArgminExistence.lean) → [InvariantFans/PolyhedralFanOnRays](../InvariantFans/PolyhedralFanOnRays.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ArgminExistence.lean](ArgminExistence.lean#L48) at line 48
+## Statement of `sub_body`
 
-~~~lean
-theorem ArtinGalois.TFanR.koecherMinimumAttained_holds : ArtinGalois.TFanR.KoecherMinimumAttained := by
-~~~
+In this directory, [KoecherCells.KoecherBody](KoecherBody.lean#L44) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Faces.lean](Faces.lean#L63) at line 63
+- $\lbrace \Omega \thinspace S : \mathsf{Set} \thinspace E \rbrace$
 
-~~~lean
-theorem koecherFacesAreCells_holds : ArtinGalois.TFanR.KoecherFacesAreCells := by
-~~~
+- $( h \Omega : \mathsf{OpenCone} \thinspace \Omega )$
+
+The conclusion is
+
+$$
+S \subseteq \mathsf{body} \thinspace \Omega \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma sub_body
+    {Ω S : Set E}
+    (hΩ : OpenCone Ω) :
+    S ⊆ body Ω S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["KoecherBody"]
+    m2["CellsCoverCone"]
+    m3["Support"]
+    m4["LevelSetNet"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[KoecherCells.Statements](Statements.lean) · [KoecherCells.KoecherBody](KoecherBody.lean) · [KoecherCells.CellsCoverCone](CellsCoverCone.lean) · [KoecherCells.Support](Support.lean) · [InvariantNets.LevelSetNet](../InvariantNets/LevelSetNet.lean)
 
 ## Files here
 
@@ -65,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | InvariantFans | 8 | [KoecherCells/ArgminExistence](ArgminExistence.lean) → [InvariantFans/PolyhedralFanOnRays](../InvariantFans/PolyhedralFanOnRays.lean) |
 | InvariantNets | 5 | [KoecherCells/Statements](Statements.lean) → [InvariantNets/LevelSetNet](../InvariantNets/LevelSetNet.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

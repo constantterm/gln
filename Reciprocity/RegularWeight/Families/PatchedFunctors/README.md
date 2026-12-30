@@ -16,17 +16,47 @@ One exit from this directory is [OperatorActionUniqueness](OperatorActionUniquen
 
 [PatchedFunctors/OperatorActionUniqueness](OperatorActionUniqueness.lean) → [Reciprocity/LocalGlobalAwayFromP](../../Assembly/Reciprocity/LocalGlobalAwayFromP.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OperatorActionUniqueness.lean](OperatorActionUniqueness.lean#L855) at line 855
+## Statement of `ev_mem`
 
-~~~lean
-theorem iwahoriEichlerShimuraPackage_holds : IwahoriEichlerShimuraPackage := iwahoriEichlerShimuraPackage_of_lift (fun Λ _ l k _ => coreT_holds Λ l k) (fun Λ _ l k _ => (NearbyCycles.nearbyCycleOperator…
-~~~
+In this directory, [PatchedFunctors.TorusFamilyTransport](TorusFamilyTransport.lean#L336) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IwahoriAnnihilator.lean](IwahoriAnnihilator.lean#L55) at line 55
+- $( p : \mathsf{Fin} \thinspace 4 \times \iota )$
 
-~~~lean
-theorem cohomologyAnnihilator_holds : ChangeOfWeight.CharpolyCoefficientIndex.KillingIwahoriToIwahori := by
-~~~
+The conclusion is
+
+$$
+\mathsf{ev} \thinspace \iota \thinspace M \thinspace p \in \mathsf{grp} \thinspace T \thinspace \iota \thinspace M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ev_mem
+    (p : Fin 4 × ι) :
+    ev ι M p ∈ grp T ι M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NilpotentTwist"]
+    m1["TorusFamilyTransport"]
+    m2["PointIdeals"]
+    m3["FiniteGenerationOfLimit"]
+    m4["LevelsAndOperators"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Patching.NilpotentTwist](../../Algebra/Patching/NilpotentTwist.lean) · [PatchedFunctors.TorusFamilyTransport](TorusFamilyTransport.lean) · [GaloisPoints.PointIdeals](../../GaloisRepresentations/GaloisPoints/PointIdeals.lean) · [Patching.FiniteGenerationOfLimit](../Patching/FiniteGenerationOfLimit.lean) · [PatchingBase.LevelsAndOperators](../../GaloisRepresentations/PatchingBase/LevelsAndOperators.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 2 | [PatchedFunctors/IwahoriAnnihilator](IwahoriAnnihilator.lean) → [PatchingBase/LevelsAndOperators](../../GaloisRepresentations/PatchingBase/LevelsAndOperators.lean) |
 | AutomorphicForms | 1 | [PatchedFunctors/AnnihilatorVanishing](AnnihilatorVanishing.lean) → [IwahoriCompatibility/SupportPointValues](../../AutomorphicForms/IwahoriCompatibility/SupportPointValues.lean) |
 | InitialPoint | 1 | [PatchedFunctors/AnnihilatorVanishing](AnnihilatorVanishing.lean) → [InitialPoint/Main](../InitialPoint/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

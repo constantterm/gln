@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Wild/Square/Main
 
 [RankReadings/Main](Main.lean) → [Square/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L35) at line 35
+## Statement of `label_exact`
 
-~~~lean
-theorem Data.hasReads (rich : D.IsInscribed) (lone : D.other ≠ 0 ∨ D.rest = 0) (slack : ℝ) : D.HasReads slack := by
-~~~
+In this directory, [RankReadings.ExactSections](ExactSections.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L21) at line 21
+- $( g )$
 
-~~~lean
-def Data.HasReads (slack : ℝ) : Prop := ∀ R : ℕ, ∃ (N K : ℕ) (C : ℝ), 2 * (R + 1) + d + 1 ≤ N ∧ N + 3 ≤ K ∧ ∀ m a : ℝ, ∃ B > (0 : ℝ), ∀ ε > 0, ∃ δ ∈ Ioc (0 : ℝ) 8⁻¹, ∃ u > 0, ∀ᶠ ε₀ in 𝓝[>] 0,
-~~~
+- $\lbrace E \rbrace$
+
+The conclusion is
+
+$$
+\forall s \in D . \mathsf{exact} \thinspace E , \mathsf{twice} \thinspace ( D . \mathsf{label} \thinspace g ) \thinspace s = s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem label_exact
+    (g)
+    {E} :
+    ∀ s ∈ D.exact E, twice (D.label g) s = s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TotalSpace.ExactSections"]
+    m1["RankReadings.<br/>ExactSections"]
+    m2["ThetaUnits"]
+    m3["Scalars"]
+    m4["HodgeBound"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[TotalSpace.ExactSections](../../../../Robustness/Assembly/TotalSpace/ExactSections.lean) · [RankReadings.ExactSections](ExactSections.lean) · [InductiveStep.ThetaUnits](../InductiveStep/ThetaUnits.lean) · [RankReadings.Scalars](Scalars.lean) · [RankReadings.HodgeBound](HodgeBound.lean)
 
 ## Subdirectories
 
@@ -79,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GeometricData | 1 | [SheetRelations/InscribedOutlines](SheetRelations/InscribedOutlines.lean) → [GeometricData/Main](../GeometricData/Main.lean) |
 | InductiveStep | 1 | [RankReadings/Defs](Defs.lean) → [InductiveStep/RankStep](../InductiveStep/RankStep.lean) |
 | Main.lean | 1 | [RankReadings/Main](Main.lean) → [Square/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

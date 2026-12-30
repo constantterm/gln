@@ -16,11 +16,46 @@ One exit from this directory is [Points](Points.lean), imported by [SteinbergFor
 
 [Entropy/Points](Points.lean) → [Variety/Entropy](../Entropy.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Points.lean](Points.lean#L39) at line 39
+## Statement of `hits_image`
 
-~~~lean
-theorem rawHull_le_exc_div_add (oL : On U L) (oK : On U K) (oR : On U R) (oA : On Uᶜ A) (oC : On Uᶜ C) (l : v.const L) (r : v.const R)
-~~~
+In a related module on the import path, [RichFields.SiteRelations](../../../MaassForms/RichFields/SiteRelations.lean#L70) gives the following theorem. Section variables and instances remain in scope.
+
+The conclusion is
+
+$$
+\mathsf{Hits} \thinspace u \thinspace ( g \thinspace^{\prime \prime} \thinspace S ) \leftrightarrow \mathsf{Hits} \thinspace ( \mathsf{back} \thinspace g \thinspace u ) \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hits_image :
+    Hits u (g '' S) ↔ Hits (back g u) S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SiteRelations"]
+    m1["Points"]
+    m2["RationalMinimisers"]
+    m3["FunctionField"]
+    m4["Entropy"]
+    m5["Cancellation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[RichFields.SiteRelations](../../../MaassForms/RichFields/SiteRelations.lean) · [Entropy.Points](Points.lean) · [Entropy.RationalMinimisers](../../../SteinbergRankThree/Frames/LeftFractions/Entropy/RationalMinimisers.lean) · [Variety.FunctionField](../FunctionField.lean) · [Variety.Entropy](../Entropy.lean) · [RichFields.Cancellation](../../../MaassForms/RichFields/Cancellation.lean)
 
 ## Files here
 
@@ -47,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Entropy.lean | 1 | [Entropy/Points](Points.lean) → [Variety/Entropy](../Entropy.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

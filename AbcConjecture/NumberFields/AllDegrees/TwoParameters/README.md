@@ -16,17 +16,52 @@ One exit from this directory is [TowerBound](TowerBound.lean), imported by [Numb
 
 [TwoParameters/TowerBound](TowerBound.lean) → [RelativeDiscriminant/CalculusAtEmbedding](../../RelativeDiscriminant/CalculusAtEmbedding.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TowerBound.lean](TowerBound.lean#L134) at line 134
+## Statement of `one_le_slopeExp`
 
-~~~lean
-theorem allDegreesWith_tower (slope : SlopeLaws) :
-~~~
+In this directory, [TwoParameters.Main](Main.lean#L112) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L42) at line 42
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem levelLaws (E : ℕ) (F : Type) [Field F] [NumberField F] : 0 ≤ logRootDisc F ∧
-~~~
+- $( \mathsf{hn} : 0 \lt n )$
+
+The conclusion is
+
+$$
+1 \le \mathsf{slopeExp} \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_le_slopeExp
+    {n : ℕ}
+    (hn : 0 < n) :
+    1 ≤ slopeExp n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdicCalculus"]
+    m1["Main"]
+    m2["BalancedPlaces"]
+    m3["BinaryForms"]
+    m4["TowerBound"]
+    m5["Calculus"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TwoParameters.AdicCalculus](AdicCalculus.lean) · [TwoParameters.Main](Main.lean) · [TwoParameters.BalancedPlaces](BalancedPlaces.lean) · [TwoParameters.BinaryForms](BinaryForms.lean) · [TwoParameters.TowerBound](TowerBound.lean) · [RelativeDiscriminant.Calculus](../../RelativeDiscriminant/Calculus.lean)
 
 ## Subdirectories
 
@@ -70,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RelativeDiscriminant | 3 | [TwoParameters/TowerBound](TowerBound.lean) → [RelativeDiscriminant/CalculusAtEmbedding](../../RelativeDiscriminant/CalculusAtEmbedding.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [UnitScale](UnitScale.lean), imported by [Founda
 
 [StepTarget/UnitScale](UnitScale.lean) → [Tiling/StepSymbol](../StepSymbol.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UnitScale.lean](UnitScale.lean#L132) at line 132
+## Statement of `plain_ne`
 
-~~~lean
-theorem unit_kill : ∃ C : ℝ, ∀ᶠ Ξ : ℕ in atTop, ∀ᶠ j in (hy : Filter ℕ),
-~~~
+In this directory, [StepTarget.PairValues](PairValues.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RayValues.lean](RayValues.lean#L46) at line 46
+- $[ \mathsf{Nonempty} \thinspace A ]$
 
-~~~lean
-theorem tendsto_ex_two (hF : F.Homog) (hx : x.Plus) (hv : RayVals F I x) {s a : ℝ} (hs : 0 < s) (ha : 0 ≤ a)
-~~~
+The conclusion is
+
+$$
+\exists \omega , ( \mathsf{End} . \mathsf{plain} \thinspace A ) . T \thinspace \omega \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem plain_ne
+    [Nonempty A] :
+    ∃ ω, (End.plain A).T ω ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cuts"]
+    m1["PairValues"]
+    m2["Expansion"]
+    m3["LevelZeroRankParty"]
+    m4["RayValues"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Tiling.Cuts](../Cuts.lean) · [StepTarget.PairValues](PairValues.lean) · [StepTarget.Expansion](Expansion.lean) · [Tiling.LevelZeroRankParty](../LevelZeroRankParty.lean) · [StepTarget.RayValues](RayValues.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | StepSymbol.lean | 1 | [StepTarget/UnitScale](UnitScale.lean) → [Tiling/StepSymbol](../StepSymbol.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

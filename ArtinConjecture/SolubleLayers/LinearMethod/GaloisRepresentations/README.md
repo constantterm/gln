@@ -16,17 +16,52 @@ One exit from this directory is [Systems/ShearAlgebra](Systems/ShearAlgebra.lean
 
 [Systems/ShearAlgebra](Systems/ShearAlgebra.lean) → [Companions/TwistedExactFormula](../../../AllFields/EveryField/Companions/TwistedExactFormula.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Systems/ShearAlgebra.lean](Systems/ShearAlgebra.lean#L113) at line 113
+## Statement of `exists_gen`
 
-~~~lean
-theorem twist_cancel {η' : G →* Λˣ} (hη') (e : ∀ g, (η g).1 * η' g = 1) (x) : E.twist η' hη' (E.twist η hη x) = x :=
-~~~
+In this subtree, [Nonvanishing.GeneralPrimes](Nonvanishing/GeneralPrimes.lean#L124) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Assembly/Main.lean](Assembly/Main.lean#L21) at line 21
+- $\lbrace \gamma \rbrace$
 
-~~~lean
-theorem Slices.heckeLaws (s : M.Slices) (h2 : Main.PartB2 Δ) : Rep.HeckeLaws s.X :=
-~~~
+- $( h : \alpha \thinspace \gamma \ne 1 )$
+
+The conclusion is
+
+$$
+\exists z : D . \mathsf{GK} , \mathsf{eps} \thinspace p \thinspace z = 1 \land \mathsf{Gen} \thinspace \alpha \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_gen
+    {γ}
+    (h : α γ ≠ 1) :
+    ∃ z : D.GK, eps p z = 1 ∧ Gen α z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LimitFieldLemmas"]
+    m1["GeneralPrimes"]
+    m2["Existence"]
+    m3["Setting"]
+    m4["Irreducibility"]
+    m5["KatzDeterminant"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LinearMethod.LimitFieldLemmas](../LimitFieldLemmas.lean) · [Nonvanishing.GeneralPrimes](Nonvanishing/GeneralPrimes.lean) · [LargeModuli.Existence](../../FittingIdeals/LargeModuli/Existence.lean) · [LinearMethod.Setting](../Setting.lean) · [GaloisForms.Irreducibility](GaloisForms/Irreducibility.lean) · [Nonvanishing.KatzDeterminant](Nonvanishing/KatzDeterminant.lean)
 
 ## Subdirectories
 
@@ -100,5 +135,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Complements | 6 | [Assembly/Main](Assembly/Main.lean) → [GaloisRepresentations/Main](../../Complements/LinearMethod/GaloisRepresentations/Main.lean) |
 | Crystalline | 6 | [GaloisForms/Defs](GaloisForms/Defs.lean) → [Crystalline/GlobalDefs](../Crystalline/GlobalDefs.lean) |
 | FamilySlices | 6 | [Assembly/HypothesisDefs](Assembly/HypothesisDefs.lean) → [FamilySlices/HeckeLaws](../FamilySlices/HeckeLaws.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

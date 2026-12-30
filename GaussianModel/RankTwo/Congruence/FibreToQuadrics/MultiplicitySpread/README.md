@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Types/Limit/Main
 
 [MultiplicitySpread/Main](Main.lean) → [Limit/Main](../Types/Limit/Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L138) at line 138
+## Statement of `entropy_le`
 
-~~~lean
-theorem hasSpread {C : ℝ} (C0 : 0 < C) : ∀ᶠ c : ℝ in 𝓝[>] 0, ∀ {Ω k : Lin} [Tensor Ω] [Complete Ω] [Tensor k] [Complete k] [IsRich k] {S : GenericSurface Ω}
-~~~
+In this directory, [MultiplicitySpread.EntropySums](EntropySums.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L8) at line 8
+- $( l : b \le c )$
 
-~~~lean
-structure Cuts (N : K.Mod Unit) (A I : P → K.Sub Unit) (r D α Λ e : ℝ) where
-~~~
+The conclusion is
+
+$$
+\mathsf{entropy} \thinspace k \thinspace c \thinspace N \thinspace h \le N \cdot ( h \thinspace b / b )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem entropy_le
+    (l : b ≤ c) :
+    entropy k c N h ≤ N * (h b / b)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Sums"]
+    m1["EntropySums"]
+    m2["Entropy"]
+    m3["YomdinNewton"]
+    m4["HallQuadraticError"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Counting.Sums](../../Counting/Sums.lean) · [MultiplicitySpread.EntropySums](EntropySums.lean) · [MultiplicitySpread.Entropy](Entropy.lean) · [Roots.YomdinNewton](../../Fibre/GaussFibre/Roots/YomdinNewton.lean) · [MultiplicitySpread.HallQuadraticError](HallQuadraticError.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Types | 3 | [MultiplicitySpread/Main](Main.lean) → [Limit/Main](../Types/Limit/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

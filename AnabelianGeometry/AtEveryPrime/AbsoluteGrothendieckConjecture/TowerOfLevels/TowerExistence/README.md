@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [TowerExistence/Main](Main.lean) → [TowerOfLevels/Results](../Results.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L14) at line 14
+## Statement of `to_anti_atEveryPrime`
 
-~~~lean
-theorem to_Tow_atEveryPrime (hI : InAtEveryPrime p) (hfam : ApproximantFamilyExistsAtEveryPrime p) (hyy : LimitPointPropertiesAtEveryPrime p) (hcnt : OrbitCountBoundAtEveryPrime p) : TowerPropertyAtEver…
-~~~
+In this directory, [TowerExistence.OpenImage](OpenImage.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FixedFieldFinite.lean](FixedFieldFinite.lean#L50) at line 50
+- $\lbrace l \thinspace m : \mathbb{N} \rbrace$
 
-~~~lean
-theorem to_fin_atEveryPrime (hyy : LimitPointPropertiesAtEveryPrime p) (hcnt : OrbitCountBoundAtEveryPrime p) (hG : G0AtEveryPrime X) {a : Φ.J 0} (τ : K →+* Φ.C 0)
-~~~
+- $( h : l \le m )$
+
+The conclusion is
+
+$$
+\Phi . V \thinspace m \le \Phi . V \thinspace l
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem to_anti_atEveryPrime
+    {l m : ℕ}
+    (h : l ≤ m) :
+    Φ.V m ≤ Φ.V l
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AlgebraicAction"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>TowerOfLevels.TowerExistence.OpenImage"]
+    m2["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.TowerOfLevels.TowerExistence.OpenImage"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[TowerExistence.AlgebraicAction](AlgebraicAction.lean) · [TowerExistence.OpenImage](OpenImage.lean) · [TowerExistence.OpenImage](../../../../AbsoluteGrothendieckConjecture/TowerOfLevels/TowerExistence/OpenImage.lean) · [TowerExistence.Main](Main.lean)
 
 ## Files here
 
@@ -55,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Results.lean | 1 | [TowerExistence/Main](Main.lean) → [TowerOfLevels/Results](../Results.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

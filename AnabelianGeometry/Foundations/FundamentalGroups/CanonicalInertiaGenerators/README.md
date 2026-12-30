@@ -16,17 +16,60 @@ One exit from this directory is [RootsOfUnityStatements](RootsOfUnityStatements.
 
 [CanonicalInertiaGenerators/RootsOfUnityStatements](RootsOfUnityStatements.lean) → [GenusZeroFrobeniusCriterion/OnlyIfReduction](../GenusZeroFrobeniusCriterion/OnlyIfReduction.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RootsOfUnityStatements.lean](RootsOfUnityStatements.lean#L12) at line 12
+## Statement of `valuation_eq_one_iff_mem_and_inv_mem₁₂`
 
-~~~lean
-def ResiduesCompatibleRoots : Prop :=
-~~~
+In this directory, [CanonicalInertiaGenerators.Conjugacy](Conjugacy.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statements.lean](Statements.lean#L13) at line 13
+- $\lbrace T : \mathsf{Type} \rbrace$
 
-~~~lean
-def Fr0InL : Prop :=
-~~~
+- $[ \mathsf{Field} \thinspace T ]$
+
+- $( A : \mathbf{N1} \thinspace T )$
+
+- $( x : T )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+A . \mathsf{valuation} \thinspace x = 1 \leftrightarrow x \ne 0 \land x \in A \land x^{-1} \in A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_eq_one_iff_mem_and_inv_mem₁₂
+    {T : Type}
+    [Field T]
+    (A : ValuationSubring T)
+    (x : T) :
+    A.valuation x = 1 ↔ x ≠ 0 ∧ x ∈ A ∧ x⁻¹ ∈ A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["Conjugacy"]
+    m2["Uniqueness"]
+    m3["PlaceConjugacy"]
+    m4["FrobeniusOnCusps"]
+    m5["HypothesisTransfer"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CanonicalInertiaGenerators.Statements](Statements.lean) · [CanonicalInertiaGenerators.Conjugacy](Conjugacy.lean) · [SmallPoints.Uniqueness](../../Curves/SmallPoints/Uniqueness.lean) · [TowerInstance.PlaceConjugacy](../TowerInstance/PlaceConjugacy.lean) · [TripodGroup.FrobeniusOnCusps](../TripodGroup/FrobeniusOnCusps.lean) · [GenusZeroFrobeniusCriterion.HypothesisTransfer](../GenusZeroFrobeniusCriterion/HypothesisTransfer.lean)
 
 ## Files here
 
@@ -71,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GenusZeroFrobeniusCriterion | 13 | [CanonicalInertiaGenerators/RootsOfUnityStatements](RootsOfUnityStatements.lean) → [GenusZeroFrobeniusCriterion/OnlyIfReduction](../GenusZeroFrobeniusCriterion/OnlyIfReduction.lean) |
 | TripodGroup | 3 | [CanonicalInertiaGenerators/Conjugacy](Conjugacy.lean) → [TripodGroup/FrobeniusOnCusps](../TripodGroup/FrobeniusOnCusps.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

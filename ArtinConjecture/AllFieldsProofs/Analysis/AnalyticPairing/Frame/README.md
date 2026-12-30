@@ -16,17 +16,55 @@ One exit from this directory is [LatticeMembership](LatticeMembership.lean), imp
 
 [Frame/LatticeMembership](LatticeMembership.lean) → [AnalyticPairing/MahlerDivisibilityLatticeFunction](../MahlerDivisibilityLatticeFunction.lean) → … 17 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LatticeMembership.lean](LatticeMembership.lean#L22) at line 22
+## Statement of `add`
 
-~~~lean
-theorem eventually_latPt_inv_mem (𝔉 : Vec.Frame N F) : ∀ᶠ j in atTop, ∀ (k : Vec.Two N F →₀ ℕ) (g : GL (Fin N) K),
-~~~
+In this directory, [Frame.SeparatedProducts](SeparatedProducts.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LatticeDeterminant.lean](LatticeDeterminant.lean#L9) at line 9
+$$
+\lbrace \varphi \thinspace \psi : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace R \to \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace R \to R \rbrace
+$$
 
-~~~lean
-theorem eventually_norm_det_latPt (𝔉 : Vec.Frame N F) : ∀ᶠ j in atTop, ∀ k : Vec.Two N F →₀ ℕ,
-~~~
+- $( h_{1} : \mathsf{Sep} \thinspace \varphi )$
+
+- $( h_{2} : \mathsf{Sep} \thinspace \psi )$
+
+The conclusion is
+
+$$
+\mathsf{Sep} \thinspace ( \varphi + \psi )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem add
+    {φ ψ : Matrix (Fin N) (Fin N) R → Matrix (Fin N) (Fin N) R → R}
+    (h₁ : Sep φ)
+    (h₂ : Sep ψ) :
+    Sep (φ + ψ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["SeparatedProducts"]
+    m2["PolynomialSplitting"]
+    m3["MixedValue"]
+    m4["LocalValueHomogeneity"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Frame.Defs](Defs.lean) · [Frame.SeparatedProducts](SeparatedProducts.lean) · [Frame.PolynomialSplitting](PolynomialSplitting.lean) · [Frame.MixedValue](MixedValue.lean) · [AnalyticPairing.LocalValueHomogeneity](../LocalValueHomogeneity.lean)
 
 ## Files here
 
@@ -68,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LocalValueHomogeneity.lean | 4 | [Frame/FarPointData](FarPointData.lean) → [AnalyticPairing/LocalValueHomogeneity](../LocalValueHomogeneity.lean) |
 | MahlerDivisibilityLatticeFunction.lean | 1 | [Frame/LatticeMembership](LatticeMembership.lean) → [AnalyticPairing/MahlerDivisibilityLatticeFunction](../MahlerDivisibilityLatticeFunction.lean) |
 | MahlerDivisibilityNormBound.lean | 1 | [Frame/LatticeDeterminant](LatticeDeterminant.lean) → [AnalyticPairing/MahlerDivisibilityNormBound](../MahlerDivisibilityNormBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

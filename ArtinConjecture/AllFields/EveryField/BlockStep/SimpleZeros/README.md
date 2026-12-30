@@ -16,17 +16,50 @@ One exit from this directory is [DeterminantPair](DeterminantPair.lean), importe
 
 [SimpleZeros/DeterminantPair](DeterminantPair.lean) → [BlockStep/OpenConditions](../OpenConditions.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [DeterminantPair.lean](DeterminantPair.lean#L122) at line 122
+## Statement of `isRep`
 
-~~~lean
-theorem pair [IsLocalRing B] [CharP B p] [CharP O p] (e : C.k' = 0) (z : C.edge ∈ 𝔠.zero) {s : 𝒰 W D.K n →+* B} (le : ker g ≤ ker s) (t : ∀ j, s ((uS W D.K n).t j) = 0)
-~~~
+In this directory, [SimpleZeros.DeterminantPair](DeterminantPair.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NormVanishing.lean](NormVanishing.lean#L59) at line 59
+- $\lbrace \rho : \mathsf{MatRep} \thinspace D . K . G \thinspace ( \mathsf{Fin} \thinspace ( n + 1 ) ) \thinspace O \rbrace$
 
-~~~lean
-theorem mem_ends (e : C.k' = 0) (dp : S.IsDeep) {a t} (u : a ∈ S.U) (h : VanishesWhereTrivial (univ 𝔣) (sh C.c' (0 : Fin 1)) a t) :
-~~~
+- $( h : \forall a , \rho \thinspace a = g . \mathsf{mapMatrix} \thinspace ( ( \mathsf{uS} \thinspace W \thinspace D . K \thinspace n ) . \mathsf{mat} \thinspace a ) )$
+
+The conclusion is
+
+$$
+\rho . \mathsf{IsRep} \thinspace O \thinspace S . \mathsf{set} \land \forall a , ( \mathsf{residue} \thinspace O ) . \mathsf{mapMatrix} \thinspace ( \rho \thinspace a ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isRep
+    {ρ : MatRep D.K.G (Fin (n + 1)) O}
+    (h : ∀ a, ρ a = g.mapMatrix ((uS W D.K n).mat a)) :
+    ρ.IsRep O S.set ∧ ∀ a, (residue O).mapMatrix (ρ a) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RootNumberings"]
+    m1["DeterminantPair"]
+    m2["DualDefs"]
+    m3["Quotient"]
+    m4["OpenConditions"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SimpleZeros.RootNumberings](RootNumberings.lean) · [SimpleZeros.DeterminantPair](DeterminantPair.lean) · [MainConjecture.DualDefs](../../MainConjecture/DualDefs.lean) · [DirectSums.Quotient](../../RankInduction/Purity/DirectSums/Quotient.lean) · [BlockStep.OpenConditions](../OpenConditions.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | OpenConditions.lean | 3 | [SimpleZeros/DeterminantPair](DeterminantPair.lean) → [BlockStep/OpenConditions](../OpenConditions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

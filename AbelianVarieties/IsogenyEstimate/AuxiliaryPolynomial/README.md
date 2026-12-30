@@ -16,17 +16,53 @@ One exit from this directory is [Statements](Statements.lean), imported by [Isog
 
 [AuxiliaryPolynomial/Statements](Statements.lean) → [MainTheorems/CyclicSubgroupBoundOfDiscriminant](../MainTheorems/CyclicSubgroupBoundOfDiscriminant.lean) → … 10 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L226) at line 226
+## Statement of `intVal_eq_one_of_valuation_eq_one`
 
-~~~lean
-theorem core_of_E2_X5 (h2 : E2) (h5 : X5) : Core.Core := by
-~~~
+In this directory, [AuxiliaryPolynomial.Count](Count.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Construction.lean](Construction.lean#L321) at line 321
+- $( v : \mathsf{AddValuation} \thinspace K \thinspace ( \mathsf{WithTop} \thinspace \mathbb{Z} ) )$
 
-~~~lean
-theorem auxiliaryPolynomial_construction_holds : IsogenyEstimate.X.X4c := IsogenyEstimate.X.RelationPolyNorms.auxiliaryPolynomial_construction
-~~~
+- $\lbrace \pi : K \rbrace$
+
+- $( h : v \thinspace \pi = 1 )$
+
+The conclusion is
+
+$$
+\pi \ne 0 \land \mathsf{ival} \thinspace v \thinspace \pi = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem intVal_eq_one_of_valuation_eq_one
+    (v : AddValuation K (WithTop ℤ))
+    {π : K}
+    (h : v π = 1) :
+    π ≠ 0 ∧ ival v π = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["Count"]
+    m2["Generic"]
+    m3["Core"]
+    m4["CyclicSubgroup<br/>BoundOfDiscriminant"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[AuxiliaryPolynomial.Statements](Statements.lean) · [AuxiliaryPolynomial.Count](Count.lean) · [AuxiliaryPolynomial.Generic](Generic.lean) · [AuxiliaryPolynomial.Core](Core.lean) · [MainTheorems.CyclicSubgroupBoundOfDiscriminant](../MainTheorems/CyclicSubgroupBoundOfDiscriminant.lean)
 
 ## Files here
 
@@ -80,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MainTheorems | 4 | [AuxiliaryPolynomial/Construction](Construction.lean) → [MainTheorems/CyclicSubgroupBoundOfDiscriminant](../MainTheorems/CyclicSubgroupBoundOfDiscriminant.lean) |
 | Elimination | 1 | [AuxiliaryPolynomial/RelationBound](RelationBound.lean) → [Elimination/AlgebraicRelation](../Elimination/AlgebraicRelation.lean) |
 | Multiplicity | 1 | [AuxiliaryPolynomial/ShearTransformation](ShearTransformation.lean) → [Multiplicity/VectorDenominator](../Multiplicity/VectorDenominator.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

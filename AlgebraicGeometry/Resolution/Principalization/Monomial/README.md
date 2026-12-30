@@ -16,17 +16,52 @@ One exit from this directory is [MonomialOrderOffExceptional](MonomialOrderOffEx
 
 [Monomial/MonomialOrderOffExceptional](MonomialOrderOffExceptional.lean) → [DivisorReduction/DivisorRedCorrect](../DivisorReduction/DivisorRedCorrect.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MonomialOrderOffExceptional.lean](MonomialOrderOffExceptional.lean#L21) at line 21
+## Statement of `revPos_lt_revPos_iff`
 
-~~~lean
-theorem monomial_orderAt_comap_of_notMem_exceptional
-~~~
+In this directory, [Monomial.MonomialLex](MonomialLex.lean#L107) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MonomialKey.lean](MonomialKey.lean#L76) at line 76
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-@[simp] theorem key_sortedPositions {Y : Scheme.{u}} (I : Y.IdealSheafData) (m : ℕ)
-~~~
+- $( j \thinspace j^{\prime} : \mathsf{Fin} \thinspace n )$
+
+The conclusion is
+
+$$
+\mathsf{revPos} \thinspace n \thinspace j \lt \mathsf{revPos} \thinspace n \thinspace j^{\prime} \leftrightarrow j^{\prime} \lt j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem revPos_lt_revPos_iff
+    {n : ℕ}
+    (j j' : Fin n) :
+    revPos n j < revPos n j' ↔ j' < j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Monomial"]
+    m1["MonomialLex"]
+    m2["MonomialKey"]
+    m3["AlgorithmSpec"]
+    m4["MonomialRelabel"]
+    m5["MonomialCenter"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Monomial.Monomial](Monomial.lean) · [Monomial.MonomialLex](MonomialLex.lean) · [Monomial.MonomialKey](MonomialKey.lean) · [Principalization.AlgorithmSpec](../AlgorithmSpec.lean) · [Monomial.MonomialRelabel](MonomialRelabel.lean) · [Monomial.MonomialCenter](MonomialCenter.lean)
 
 ## Files here
 
@@ -88,5 +123,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DivisorReduction | 6 | [Monomial/MonomialOrderOffExceptional](MonomialOrderOffExceptional.lean) → [DivisorReduction/DivisorRedCorrect](../DivisorReduction/DivisorRedCorrect.lean) |
 | Descent | 3 | [Monomial/MonomialKey](MonomialKey.lean) → [Descent/GraphChartPresentation](../../Descent/GraphChartPresentation.lean) |
 | Resolution | 3 | [Monomial/MonomialKey](MonomialKey.lean) → [Resolution/AffineCentersSing](../../Resolution/AffineCentersSing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

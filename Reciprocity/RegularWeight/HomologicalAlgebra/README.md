@@ -16,17 +16,49 @@ One exit from this directory is [DegreeShifting/HeckeActionStatements](DegreeShi
 
 [DegreeShifting/HeckeActionStatements](DegreeShifting/HeckeActionStatements.lean) → [LocalGlobalCompatibility/HeckeRingsGaloisPoints](../Statements/LocalGlobalCompatibility/HeckeRingsGaloisPoints.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [DegreeShifting/HeckeActionStatements.lean](DegreeShifting/HeckeActionStatements.lean#L660) at line 660
+## Statement of `tupleCoboundary_zero`
 
-~~~lean
-theorem sum_sub {b : ℕ} {M : Type} [AddCommGroup M] (g : (Fin b → Fin R) → M) :
-~~~
+In this subtree, [CompactSupports.ClosureProperties](CompactSupports/ClosureProperties.lean#L360) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DegreeShifting/TwistLemmas.lean](DegreeShifting/TwistLemmas.lean#L141) at line 141
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem pull_inj (hs : Function.Surjective pr)
-~~~
+The conclusion is
+
+$$
+\mathsf{dd} \thinspace \Lambda \thinspace n \thinspace ( 0 : ( \mathsf{Fin} \thinspace n \to D ) \to N ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tupleCoboundary_zero
+    (n : ℕ) :
+    dd Λ n (0 : (Fin n → D) → N) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EquivariantCochains.Defs"]
+    m1["ClosureProperties"]
+    m2["StarShapedExhaustion"]
+    m3["AlexanderSpanier.Defs"]
+    m4["SquareZeroRing"]
+    m5["MayerVietorisStep"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[EquivariantCochains.Defs](EquivariantCochains/Defs.lean) · [CompactSupports.ClosureProperties](CompactSupports/ClosureProperties.lean) · [AlexanderSpanier.StarShapedExhaustion](../../../Functoriality/SmallRank/Topology/AlexanderSpanier/StarShapedExhaustion.lean) · [AlexanderSpanier.Defs](../../../Functoriality/SmallRank/Topology/AlexanderSpanier/Defs.lean) · [IntegralDuality.SquareZeroRing](IntegralDuality/SquareZeroRing.lean) · [CompactSupports.MayerVietorisStep](CompactSupports/MayerVietorisStep.lean)
 
 ## Subdirectories
 
@@ -72,5 +104,3 @@ theorem pull_inj (hs : Function.Surjective pr)
 | HeckeAlgebras | 62 | [LevelCochains/InvariantsModuloIdeals](LevelCochains/InvariantsModuloIdeals.lean) → [TaylorWilesLevel/TameSums](../HeckeAlgebras/TaylorWilesLevel/TameSums.lean) |
 | Assembly | 35 | [Annihilators/LevelAnnihilation](Annihilators/LevelAnnihilation.lean) → [Reciprocity/ParahoricLifting](../Assembly/Reciprocity/ParahoricLifting.lean) |
 | GaloisRepresentations | 22 | [CochainTowers/Statements](CochainTowers/Statements.lean) → [TorsionLimits/ResiduesSeparateBlocks](../GaloisRepresentations/TorsionLimits/ResiduesSeparateBlocks.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

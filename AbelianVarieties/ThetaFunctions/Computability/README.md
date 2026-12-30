@@ -16,17 +16,47 @@ One exit from this directory is [Primes](Primes.lean), imported by [ThetaFunctio
 
 [Computability/Primes](Primes.lean) → [Polarisation/Defs](../Polarisation/Defs.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Primes.lean](Primes.lean#L291) at line 291
+## Statement of `encode_negSucc`
 
-~~~lean
-theorem pprime {f : α → ℕ} (hf : Computable f) : ComputablePred fun a => (f a).Prime :=
-~~~
+In this directory, [Computability.PrimitiveRecursive](PrimitiveRecursive.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PrimitiveRecursive.lean](PrimitiveRecursive.lean#L121) at line 121
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem cons {β : Type*} [Primcodable β] {n : ℕ} {f : α → β} {g : α → Fin n → β}
-~~~
+The conclusion is
+
+$$
+\mathsf{encode} \thinspace ( \mathsf{Int} . \mathsf{negSucc} \thinspace n ) = 2 \cdot n + 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem encode_negSucc
+    (n : ℕ) :
+    encode (Int.negSucc n) = 2 * n + 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PrimitiveRecursive"]
+    m1["Primes"]
+    m2["All"]
+    m3["TorsionField"]
+    m4["Defs"]
+    m0 --> m1
+    m0 --> m2
+    m2 --> m3
+    m1 --> m4
+```
+
+[Computability.PrimitiveRecursive](PrimitiveRecursive.lean) · [Computability.Primes](Primes.lean) · [Assembly.All](../Assembly/All.lean) · [PrincipalTorus.TorsionField](../PrincipalTorus/TorsionField.lean) · [Polarisation.Defs](../Polarisation/Defs.lean)
 
 ## Files here
 
@@ -49,5 +79,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 3 | [Computability/Power](Power.lean) → [Assembly/All](../Assembly/All.lean) |
 | Galois | 3 | [Computability/Primes](Primes.lean) → [Galois/Baire](../Galois/Baire.lean) |
 | Uniformization | 3 | [Computability/Primes](Primes.lean) → [Uniformization/OpenStabilizer](../Uniformization/OpenStabilizer.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

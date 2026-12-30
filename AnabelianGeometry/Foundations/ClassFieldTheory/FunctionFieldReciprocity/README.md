@@ -16,17 +16,53 @@ One exit from this directory is [Conditional](Conditional.lean), imported by [Ga
 
 [FunctionFieldReciprocity/Conditional](Conditional.lean) → [Purity/MainTheorems](../../GaloisRepresentations/Purity/MainTheorems.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Conditional.lean](Conditional.lean#L16) at line 16
+## Statement of `bd`
 
-~~~lean
-theorem reciprocity_of_fieldOfCoverExists (h : FieldOfCoverExists) : Rec := reciprocity_implication_holds FunctionFieldLFunctionRoots.reciprocity_holds₂ FunctionFieldLFunctionRoots₂.rayClassCharLiftsToI…
-~~~
+In this directory, [FunctionFieldReciprocity.CharactersOfPrimeOrder](CharactersOfPrimeOrder.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L5) at line 5
+- $\lbrace \iota : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem reciprocity_holds : Rec := reciprocity_of_fieldOfCoverExists fieldOfCoverExists_holds
-~~~
+- $( S : \mathsf{Finset} \thinspace \iota )$
+
+- $( N : \iota \to \mathbb{Z} )$
+
+The conclusion is
+
+$$
+\exists n : \mathbb{N} , \forall v \in S , N \thinspace v \le n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bd
+    {ι : Type}
+    (S : Finset ι)
+    (N : ι → ℤ) :
+    ∃ n : ℕ, ∀ v ∈ S, N v ≤ n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DerivationPoleOrder"]
+    m1["CharactersOfPrimeOrder"]
+    m2["Derivations"]
+    m3["DegreeCharacter"]
+    m4["WildInertiaStep"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FunctionFieldReciprocity.DerivationPoleOrder](DerivationPoleOrder.lean) · [FunctionFieldReciprocity.CharactersOfPrimeOrder](CharactersOfPrimeOrder.lean) · [ProductFormula.Derivations](../../Statements/ProductFormula/Derivations.lean) · [FunctionFieldCharacters.DegreeCharacter](../FunctionFieldCharacters/DegreeCharacter.lean) · [FunctionFieldReciprocity.WildInertiaStep](WildInertiaStep.lean)
 
 ## Files here
 
@@ -63,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 2 | [FunctionFieldReciprocity/Conditional](Conditional.lean) → [Purity/MainTheorems](../../GaloisRepresentations/Purity/MainTheorems.lean) |
 | LFunctions | 2 | [FunctionFieldReciprocity/Conditional](Conditional.lean) → [LocalGammaFactor/Main](../../LFunctions/LocalGammaFactor/Main.lean) |
 | FieldTheory | 1 | [FunctionFieldReciprocity/DerivationPoleOrder](DerivationPoleOrder.lean) → [Derivations/ArtinSchreierExistence](../../FieldTheory/Derivations/ArtinSchreierExistence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

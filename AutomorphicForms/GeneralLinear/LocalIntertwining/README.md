@@ -16,17 +16,52 @@ One exit from this directory is [WhittakerFunctions](WhittakerFunctions.lean), i
 
 [LocalIntertwining/WhittakerFunctions](WhittakerFunctions.lean) → [LocalIntertwining/MeasureNormalisation](../Proofs/LocalIntertwining/MeasureNormalisation.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [WhittakerFunctions.lean](WhittakerFunctions.lean#L10) at line 10
+## Statement of `g0`
 
-~~~lean
-def St_m1 : Prop := ∀ (k : Type) [Field k] [NumberField k] (v : Pl k), ∃ μ : Measure (v.adicCompletion k), μ.IsAddHaarMeasure ∧ M1 v μ
-~~~
+In a related module on the import path, [LocalIntertwining.TorusPointOfList](../Proofs/LocalIntertwining/TorusPointOfList.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalPairSeries.lean](LocalPairSeries.lean#L11) at line 11
+- $( A \thinspace C : \mathsf{List} \thinspace \mathbb{C} )$
 
-~~~lean
-def PreparedPairIntegralEvaluation : Prop := ∀ (k : Type) [Field k] [NumberField k] [AdeleTopologyProperties k] (v : Pl k) (m : ℕ) (c : k) (S : Finset (Pl k)) (a b : Sys k) r ϖ (Φ₁ : G k (m + 1) → ℂ) (Ξ…
-~~~
+- $( a : \mathbb{C} )$
+
+The conclusion is
+
+$$
+( A + + a : : C ) . \mathsf{getD} \thinspace A . \mathsf{length} \thinspace 1 = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem g0
+    (A C : List ℂ)
+    (a : ℂ) :
+    (A ++ a :: C).getD A.length 1 = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WhittakerFunctions"]
+    m1["TorusPointOfList"]
+    m2["LocalPairSeries"]
+    m3["IntertwiningOperator"]
+    m4["MeasureNormalisation"]
+    m5["Commutation"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[LocalIntertwining.WhittakerFunctions](WhittakerFunctions.lean) · [LocalIntertwining.TorusPointOfList](../Proofs/LocalIntertwining/TorusPointOfList.lean) · [LocalIntertwining.LocalPairSeries](LocalPairSeries.lean) · [LocalIntertwining.IntertwiningOperator](IntertwiningOperator.lean) · [LocalIntertwining.MeasureNormalisation](../Proofs/LocalIntertwining/MeasureNormalisation.lean) · [Operator.Commutation](../Proofs/LocalIntertwining/Operator/Commutation.lean)
 
 ## Files here
 
@@ -60,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Proofs | 21 | [LocalIntertwining/LocalPairSeries](LocalPairSeries.lean) → [Pairs/Evaluation](../Proofs/LocalIntertwining/Pairs/Evaluation.lean) |
 | SphericalVectors | 2 | [LocalIntertwining/IntertwiningOperator](IntertwiningOperator.lean) → [SphericalVectors/CommonVector](../SphericalVectors/CommonVector.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

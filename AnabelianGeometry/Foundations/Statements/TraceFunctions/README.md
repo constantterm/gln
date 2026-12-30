@@ -16,17 +16,52 @@ One exit from this directory is [Part02](Part02.lean), imported by [Statements/A
 
 [TraceFunctions/Part02](Part02.lean) → [Automorphic/Basic](../Automorphic/Basic.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part02.lean](Part02.lean#L10) at line 10
+## Statement of `eq_of_laurent_co_eq`
 
-~~~lean
-def IsCyclotomicLevelSubgroup (l : ℕ) [Fact l.Prime] (m : ℕ) (H : Subgroup AbsoluteGaloisGroupRat₄) : Prop := l ≠ 2 ∧ ∀ g, g ∈ H ↔ (l : ℤ_[l]) ^ (m + 2) ∣ PrimeExponentGaloisCohomology.cyc l g - 1
-~~~
+In a related module on the import path, [FiniteOverTateAlgebra.SeriesEvaluation](../../RigidGeometry/FiniteOverTateAlgebra/SeriesEvaluation.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrobeniusSquares.lean](FrobeniusSquares.lean#L12) at line 12
+- $\lbrace x \thinspace y : K \rbrace$
 
-~~~lean
-def Xq (ι : HE.Cl ℚ →+* ℂ_[l]) (W : Subgroup AbsoluteGaloisGroupRat₄) [NumberField (Fx W)] (t : AbsoluteGaloisGroupRat₄ → ℂ_[l]) : Prop :=
-~~~
+- $( h : L . \mathsf{co} \thinspace x = L . \mathsf{co} \thinspace y )$
+
+The conclusion is
+
+$$
+x = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_of_laurent_co_eq
+    {x y : K}
+    (h : L.co x = L.co y) :
+    x = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["SeriesEvaluation"]
+    m2["Part01"]
+    m3["FrobeniusSquares"]
+    m4["OrthogonalDecomposition"]
+    m5["PolynomialInverse"]
+    m0 --> m1
+    m0 --> m2
+    m2 --> m3
+    m4 --> m1
+    m1 --> m5
+```
+
+[SenTheory.Defs](../SenTheory/Defs.lean) · [FiniteOverTateAlgebra.SeriesEvaluation](../../RigidGeometry/FiniteOverTateAlgebra/SeriesEvaluation.lean) · [TraceFunctions.Part01](Part01.lean) · [TraceFunctions.FrobeniusSquares](FrobeniusSquares.lean) · [CurveModels.OrthogonalDecomposition](../CurveModels/OrthogonalDecomposition.lean) · [FiniteOverTateAlgebra.PolynomialInverse](../../RigidGeometry/FiniteOverTateAlgebra/PolynomialInverse.lean)
 
 ## Files here
 
@@ -55,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Automorphic | 1 | [TraceFunctions/Part02](Part02.lean) → [Automorphic/Basic](../Automorphic/Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

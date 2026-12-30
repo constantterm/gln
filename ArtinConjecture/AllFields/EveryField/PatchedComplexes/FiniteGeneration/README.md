@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [HomologicalAlgeb
 
 [FiniteGeneration/Main](Main.lean) → [CharacteristicZeroChains/FiniteArithmeticHomology](../../../../AllFieldsProofs/HomologicalAlgebra/CharacteristicZeroChains/FiniteArithmeticHomology.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L65) at line 65
+## Statement of `mem_null`
 
-~~~lean
-theorem finite_arith (supp : ∀ f ∈ 𝒮, HasCompactSupport f) (n : ℤ) : ∃ L : Submodule R (X.sys 𝒮 ∅).Ch, L.FG ∧ ∀ z ∈ DifferentialGrading.X n, d z = 0 → ∃ y, z - d y ∈ L :=
-~~~
+In this directory, [FiniteGeneration.DegreeShift](DegreeShift.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CompactInduction.lean](CompactInduction.lean#L67) at line 67
+- $\lbrace s \thinspace a \rbrace$
 
-~~~lean
-theorem finite_homology_chains_compactInduction₂ {A} (hA : A = ∅ ∨ A = Set.univ) {S} {J : Subgroup (GA K N)} (h : IsCompactOpenSubgroupAt S J) (W : Rep.{0} R J) [Module.Finite R W] (i) :
-~~~
+The conclusion is
+
+$$
+a \in ( \mathsf{sys} \thinspace \rho \thinspace S ) . \mathsf{null} \thinspace s \leftrightarrow \mathsf{boundary}_{2} \thinspace s \lor a = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_null
+    {s a} :
+    a ∈ (sys ρ S).null s ↔ boundary₂ s ∨ a = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Orbits"]
+    m1["DegreeShift"]
+    m2["Homotopy"]
+    m3["SuccessiveMinima"]
+    m4["NeatGroups"]
+    m5["OrbitHomotopy"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Chains.Orbits](../../../Chains/Orbits.lean) · [FiniteGeneration.DegreeShift](DegreeShift.lean) · [Chains.Homotopy](../../../Chains/Homotopy.lean) · [PoincareDuality.SuccessiveMinima](../../../Chains/PoincareDuality/SuccessiveMinima.lean) · [FiniteGeneration.NeatGroups](NeatGroups.lean) · [FiniteGeneration.OrbitHomotopy](OrbitHomotopy.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllFieldsProofs | 2 | [FiniteGeneration/CompactInduction](CompactInduction.lean) → [CharacteristicZeroChains/FiniteArithmeticHomology](../../../../AllFieldsProofs/HomologicalAlgebra/CharacteristicZeroChains/FiniteArithmeticHomology.lean) |
 | Operators | 1 | [FiniteGeneration/Main](Main.lean) → [HidaTheory/CongruenceGroupHomology](../../Operators/EulerCycles/HidaTheory/CongruenceGroupHomology.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

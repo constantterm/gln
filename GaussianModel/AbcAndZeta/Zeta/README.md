@@ -16,17 +16,55 @@ One exit from this directory is [RiemannHypothesis/Main](RiemannHypothesis/Main.
 
 [RiemannHypothesis/Main](RiemannHypothesis/Main.lean) → [Primes/Chebotarev](../../../Reciprocity/FontaineMazur/Primes/Chebotarev.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [RiemannHypothesis/Main.lean](RiemannHypothesis/Main.lean#L7) at line 7
+## Statement of `HeightLE.mem_closure`
 
-~~~lean
-theorem NumberField.riemannHypothesis (K : Type) [Field K] [NumberField K] :
-~~~
+In this directory, [Zeta.ApproximateHeightBound](ApproximateHeightBound.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ApproximateHeightBound.lean](ApproximateHeightBound.lean#L154) at line 154
+- $\lbrace x : X \rbrace$
 
-~~~lean
-theorem NearHeightLEOn.of_comp {ι' : Type} [Fintype ι'] {B B' b} (h : NearHeightLEOn X r B' b D)
-~~~
+- $\lbrace D : \mathbb{R} \rbrace$
+
+- $( h : \mathsf{HeightLE} \thinspace x \thinspace D )$
+
+Here $\mathbf{N1}$ denotes `limitHeightBounds`.
+
+The conclusion is
+
+$$
+( x , D ) \in \mathsf{closure} \thinspace ( \mathbf{N1} \thinspace X )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem HeightLE.mem_closure
+    {x : X}
+    {D : ℝ}
+    (h : HeightLE x D) :
+    (x, D) ∈ closure (limitHeightBounds X)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lipschitz"]
+    m1["ApproximateHeightBound"]
+    m2["Main"]
+    m3["FamilyOrder"]
+    m4["HarmonicFibre"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Height.Lipschitz](../Lift/Height/Lipschitz.lean) · [Zeta.ApproximateHeightBound](ApproximateHeightBound.lean) · [HeightLowerBound.Main](HeightLowerBound/Main.lean) · [HeightUpperBound.FamilyOrder](HeightUpperBound/FamilyOrder.lean) · [HeightUpperBound.HarmonicFibre](HeightUpperBound/HarmonicFibre.lean)
 
 ## Subdirectories
 
@@ -64,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Reciprocity | 18 | [RiemannHypothesis/Main](RiemannHypothesis/Main.lean) → [Primes/Chebotarev](../../../Reciprocity/FontaineMazur/Primes/Chebotarev.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

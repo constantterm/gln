@@ -16,17 +16,48 @@ One exit from this directory is [ComplexFunctions](ComplexFunctions.lean), impor
 
 [SelfDualConverse/ComplexFunctions](ComplexFunctions.lean) → [BridgeLanglandsGroup/Basic](../../../BridgeLanglandsGroup/Basic.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ComplexFunctions.lean](ComplexFunctions.lean#L115) at line 115
+## Statement of `pos`
 
-~~~lean
-theorem s_fn : St_fn := by
-~~~
+In this directory, [SelfDualConverse.ComplexFunctions](ComplexFunctions.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EulerProducts.lean](EulerProducts.lean#L58) at line 58
+- $( k : \mathsf{Iso} \thinspace \Psi )$
 
-~~~lean
-theorem eulerProduct_functionalEquation_holds : EulerProductFunctionalEquation := by
-~~~
+- $( x : C )$
+
+The conclusion is
+
+$$
+\mathsf{Pos} \thinspace x \leftrightarrow \exists r : \mathbb{R} , 0 \lt r \land \Psi \thinspace x = r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pos
+    (k : Iso Ψ)
+    (x : C) :
+    Pos x ↔ ∃ r : ℝ, 0 < r ∧ Ψ x = r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Steps"]
+    m1["ComplexFunctions"]
+    m2["Basic"]
+    m3["CompletedLFunctions"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SelfDualConverse.Steps](Steps.lean) · [SelfDualConverse.ComplexFunctions](ComplexFunctions.lean) · [BridgeLanglandsGroup.Basic](../../../BridgeLanglandsGroup/Basic.lean) · [BridgeLanglandsGroup.CompletedLFunctions](../../../BridgeLanglandsGroup/CompletedLFunctions.lean)
 
 ## Files here
 
@@ -57,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | BridgeLanglandsGroup | 3 | [SelfDualConverse/ComplexFunctions](ComplexFunctions.lean) → [BridgeLanglandsGroup/Basic](../../../BridgeLanglandsGroup/Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

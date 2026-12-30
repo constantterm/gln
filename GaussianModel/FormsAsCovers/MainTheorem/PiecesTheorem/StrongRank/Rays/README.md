@@ -16,17 +16,55 @@ One exit from this directory is [RankFunctionExistence](RankFunctionExistence.le
 
 [Rays/RankFunctionExistence](RankFunctionExistence.lean) → [GeometricRank/Main](../GeometricRank/Main.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [RankFunctionExistence.lean](RankFunctionExistence.lean#L27) at line 27
+## Statement of `zero_spaces`
 
-~~~lean
-theorem exists_meters (d K : ℕ) [NeZero d] : ∃ J C : ℕ, K ≤ J ∧ ∀ᶠ N : ℕ in atTop, ∀ ⦃P ι : Type⦄ [Divisors P] ⦃X : Summit.Model P d⦄ ⦃Y : X.Over⦄ (𝒰 : Ultrafilter ι) ⦃H H' : ι → _⦄ (𝕋 : ι → EvenSiteBas…
-~~~
+In this directory, [Rays.SubquotientRules](SubquotientRules.lean#L70) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L43) at line 43
+- $( \mathsf{fin} : \mathsf{HasRows} \thinspace M )$
 
-~~~lean
-theorem exists_rays (d n J : ℕ) [NeZero d] : ∀ᶠ N : ℕ in atTop, ∀ ⦃P ι : Type⦄ [Divisors P] ⦃X : Summit.Model P d⦄ ⦃Y : X.Over⦄ ⦃𝒰 : Ultrafilter ι⦄ ⦃H H' : ι → _⦄ ⦃𝕋 : ι → EvenSiteBaseChange Y⦄
-~~~
+- $\lbrace a \thinspace b \thinspace x \rbrace$
+
+- $( z : M . \mathsf{act} \thinspace a \thinspace b \thinspace x = 0 )$
+
+The conclusion is
+
+$$
+( \mathsf{spaces} \thinspace \mathsf{fin} ) . \mathsf{act} \thinspace a \thinspace b \thinspace x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem zero_spaces
+    (fin : HasRows M)
+    {a b x}
+    (z : M.act a b x = 0) :
+    (spaces fin).act a b x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Quotient"]
+    m1["SubquotientRules"]
+    m2["FiniteModule"]
+    m3["RankStability"]
+    m4["RankFunctionsAgree"]
+    m5["PolesAndSocle"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Rays.Quotient](Quotient.lean) · [Rays.SubquotientRules](SubquotientRules.lean) · [Rays.FiniteModule](FiniteModule.lean) · [RankFunctions.RankStability](../../../Robustness/RankFunctions/RankStability.lean) · [Rays.RankFunctionsAgree](RankFunctionsAgree.lean) · [Lifts.PolesAndSocle](../Lifts/PolesAndSocle.lean)
 
 ## Files here
 
@@ -69,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Edge | 1 | [Rays/RankFunctionsAgree](RankFunctionsAgree.lean) → [Edge/LineRanks](../Edge/LineRanks.lean) |
 | GeometricRank | 1 | [Rays/RankFunctionExistence](RankFunctionExistence.lean) → [GeometricRank/Main](../GeometricRank/Main.lean) |
 | Lifts | 1 | [Rays/SubquotientRules](SubquotientRules.lean) → [Lifts/PolesAndSocle](../Lifts/PolesAndSocle.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

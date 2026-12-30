@@ -16,17 +16,51 @@ One exit from this directory is [AllPlaces](AllPlaces.lean), imported by [Genera
 
 [Convolution/AllPlaces](AllPlaces.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AllPlaces.lean](AllPlaces.lean#L37) at line 37
+## Statement of `gj`
 
-~~~lean
-theorem main : ArchimedeanRankinSelberg.WeakEquationPermTranslateInvariance → StabilityUnderRealConvolution → FactorisableVectorConvolution := by
-~~~
+In this directory, [Convolution.LebesgueMeasure](LebesgueMeasure.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OnePlace.lean](OnePlace.lean#L81) at line 81
+- $( h : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace \mathbb{R} )$
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.St_base → EigenvectorFromZeros.AdelicBasicFactsHold → GodementJacquet.St_ht → MirabolicExpansion.St_co1 → RecurrencesAndSeparation.CoefficientTranslationLinea…
-~~~
+Here $\mathbf{N1}$ denotes `infinitePlaceEmbedding`.
+
+The conclusion is
+
+$$
+A . \mathsf{gI} \thinspace \tau \thinspace ( A . \mathbf{N1}_{3} \thinspace \tau \thinspace h ) = h
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gj
+    (h : GL (Fin n) ℝ) :
+    A.gI τ (A.infinitePlaceEmbedding₃ τ h) = h
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Estimates"]
+    m1["LebesgueMeasure"]
+    m2["TranslationStability"]
+    m3["PlaceSplitting"]
+    m4["FiniteActionCommutes"]
+    m5["CoefficientTranslates"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[JacquetShalikaBound.Estimates](../../../JacquetShalikaBound/Estimates.lean) · [Convolution.LebesgueMeasure](LebesgueMeasure.lean) · [EisensteinSeries.TranslationStability](../EisensteinSeries/TranslationStability.lean) · [Factorization.PlaceSplitting](../Factorization/PlaceSplitting.lean) · [Convolution.FiniteActionCommutes](FiniteActionCommutes.lean) · [Convolution.CoefficientTranslates](CoefficientTranslates.lean)
 
 ## Files here
 
@@ -60,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 2 | [Convolution/AllPlaces](AllPlaces.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | LevelFunctionalEquation | 1 | [Convolution/CoefficientTranslates](CoefficientTranslates.lean) → [LevelFunctionalEquation/TwistLevel](../../LevelFunctionalEquation/TwistLevel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

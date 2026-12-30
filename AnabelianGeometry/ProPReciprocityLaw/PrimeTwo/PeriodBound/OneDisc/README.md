@@ -16,17 +16,53 @@ One exit from this directory is [BoundNearOneVariety](BoundNearOneVariety.lean),
 
 [OneDisc/BoundNearOneVariety](BoundNearOneVariety.lean) → [PeriodBound/SmallDiscFromDyadicFamilies](../SmallDiscFromDyadicFamilies.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BoundNearOneVariety.lean](BoundNearOneVariety.lean#L23) at line 23
+## Statement of `algebraicOver_coordinates`
 
-~~~lean
-theorem oneDiscBound_of (ι : ℂ ≃+* ℂ_[2]) (bound : DyadicPeriodBound) (specialise : DyadicSpecialisations)
-~~~
+In this directory, [OneDisc.Specialisations](Specialisations.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Specialisations.lean](Specialisations.lean#L50) at line 50
+- $( \mathsf{hS} : \mathsf{LevelRing} . \mathsf{Std} \thinspace \Phi \thinspace Z \thinspace 0 )$
 
-~~~lean
-theorem exists_specialisations (specialise : DyadicSpecialisations) (hS : LevelRing.Std (invertTwo Φ) Z 0)
-~~~
+- $( \mathsf{hF} : \Phi . \mathsf{Fam} \thinspace l )$
+
+- $( \mathsf{hv} : v \in \Phi . T )$
+
+The conclusion is
+
+$$
+\mathsf{algebraicOver} \thinspace ( \mathsf{Set} . \mathsf{range} \thinspace ( \Phi . y \thinspace v ) ) = \mathsf{algebraicOver} \thinspace ( \mathsf{moduli} \thinspace ( Z \thinspace v ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem algebraicOver_coordinates
+    (hS : LevelRing.Std Φ Z 0)
+    (hF : Φ.Fam l)
+    (hv : v ∈ Φ.T) :
+    algebraicOver (Set.range (Φ.y v)) = algebraicOver (moduli (Z v))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisGroupsConjugate"]
+    m1["Specialisations"]
+    m2["LefschetzClasses"]
+    m3["Disc"]
+    m4["BoundNearOneVariety"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[OneDisc.GaloisGroupsConjugate](GaloisGroupsConjugate.lean) · [OneDisc.Specialisations](Specialisations.lean) · [OneDisc.LefschetzClasses](LefschetzClasses.lean) · [Varieties.Disc](../../../Family/Varieties/Disc.lean) · [OneDisc.BoundNearOneVariety](BoundNearOneVariety.lean)
 
 ## Files here
 
@@ -58,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SmallDiscFromDyadicFamilies.lean | 1 | [OneDisc/BoundNearOneVariety](BoundNearOneVariety.lean) → [PeriodBound/SmallDiscFromDyadicFamilies](../SmallDiscFromDyadicFamilies.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

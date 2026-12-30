@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [PeriodMapRank/Main](Main.lean) → [ClosedSurfaceGroups/Results](../Results.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L49) at line 49
+## Statement of `r1_c_surj`
 
-~~~lean
-theorem r1_R1 : R1_Of p := by
-~~~
+In this directory, [PeriodMapRank.WeightOneKernel](WeightOneKernel.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RankOneMatrix.lean](RankOneMatrix.lean#L15) at line 15
+- $\lbrace X : \mathsf{Ctx} \thinspace p \rbrace$
 
-~~~lean
-theorem r1_E_form {X : Ctx p} {M : Mod X} (z : Pt M) (x : z.G.CC) (hx : z.RepresentsMarkedClass x) (hl : z.eta x ≠ 0)
-~~~
+- $( M : \mathsf{Mod} \thinspace X )$
+
+- $( a : M . B )$
+
+The conclusion is
+
+$$
+\exists v \in M . V , M . \mathsf{ab} \thinspace v = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem r1_c_surj
+    {X : Ctx p}
+    (M : Mod X)
+    (a : M.B) :
+    ∃ v ∈ M.V, M.ab v = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CentralExtension"]
+    m1["WeightOneKernel"]
+    m2["SurfaceGroupStatements"]
+    m3["Isotropy"]
+    m4["LevelKillsCharacter"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[PeriodMapRank.CentralExtension](CentralExtension.lean) · [PeriodMapRank.WeightOneKernel](WeightOneKernel.lean) · [ClosedSurfaceGroups.SurfaceGroupStatements](../SurfaceGroupStatements.lean) · [PeriodMapRank.Isotropy](Isotropy.lean) · [PeriodMapRank.LevelKillsCharacter](LevelKillsCharacter.lean)
 
 ## Files here
 
@@ -76,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Results.lean | 1 | [PeriodMapRank/Main](Main.lean) → [ClosedSurfaceGroups/Results](../Results.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

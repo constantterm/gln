@@ -16,17 +16,46 @@ One exit from this directory is [Part03](Part03.lean), imported by [Part26/Reduc
 
 [Lemmas/Part03](Part03.lean) → [Reduction/Part05](../../../LemmasTwo/Part26/Reduction/Part05.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part03.lean](Part03.lean#L8) at line 8
+## Statement of `curve_towers_aux_condition`
 
-~~~lean
-def LevelSubgroupAt (k : ℕ) : Subgroup Q := (Ideal.span {(p : ℤ_[p]) ^ k}).toAddSubgroup.toSubgroup.comap τ
-~~~
+In this directory, [Lemmas.Part06](Part06.lean#L13) gives the following theorem. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L13) at line 13
+Here $\mathbf{N1}$ denotes `CompleteCoreLemma`.
 
-~~~lean
-def ForAllGroupsWithCharacter (R : ∀ (p : ℕ) [Fact p.Prime] (Y : A.P.Su p), Lw Y → Subgroup Y.Q → (Y.Q →* Multiplicative ℤ_[p]) → Prop) : Prop := ∀ (p : ℕ) [Fact p.Prime] (Y : A.P.Su p) (a b : Fin Y.g →…
-~~~
+The conclusion is
+
+$$
+\mathsf{CurveTowers} . X . L . \mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem curve_towers_aux_condition :
+    CurveTowers.X.L.CompleteCoreLemma
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part12"]
+    m1["Part06"]
+    m2["Part01"]
+    m3["Part03"]
+    m4["Part05"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LemmasTwenty.Part12](../../LemmasTwenty/Part12.lean) · [Lemmas.Part06](Part06.lean) · [Part03.Part01](../Part03/Part01.lean) · [Part03.Part03](../Part03/Part03.lean) · [Part06.Part05](../../Part06/Part05.lean)
 
 ## Files here
 
@@ -64,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Part03 | 5 | [Lemmas/Part04](Part04.lean) → [Part03/Part03](../Part03/Part03.lean) |
 | LemmasTwo | 3 | [Lemmas/Part03](Part03.lean) → [Reduction/Part05](../../../LemmasTwo/Part26/Reduction/Part05.lean) |
 | Part05 | 2 | [Lemmas/Part05](Part05.lean) → [Part05/Part01](../Part05/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

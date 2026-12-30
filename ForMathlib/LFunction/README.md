@@ -16,17 +16,47 @@ One exit from this directory is [Artin/PrimeSums](Artin/PrimeSums.lean), importe
 
 [Artin/PrimeSums](Artin/PrimeSums.lean) → [Primes/Frobenius](../../Reciprocity/FontaineMazur/Primes/Frobenius.lean) → … 4 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [Artin/PrimeSums.lean](Artin/PrimeSums.lean#L46) at line 46
+## Statement of `artinLSeries_zero`
 
-~~~lean
-theorem sum_frobeniusVonMangoldt_mul_le {c : HeightOneSpectrum (𝓞 L) → Gal(L/ℚ)}
-~~~
+In this subtree, [Artin.Basic](Artin/Basic.lean#L82) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Artin/Frobenius.lean](Artin/Frobenius.lean#L198) at line 198
+- $( s : \mathbb{C} )$
 
-~~~lean
-theorem ActsAsPow.restrictHom {σ : G} {n : ℕ} {Q : HeightOneSpectrum (𝓞 L)} (hσ : ActsAsPow σ n Q) :
-~~~
+The conclusion is
+
+$$
+\mathsf{artinLSeries} \thinspace L \thinspace ( 0 : G \to \mathbb{C} ) \thinspace s = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem artinLSeries_zero
+    (s : ℂ) :
+    artinLSeries L (0 : G → ℂ) s = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Frobenius"]
+    m1["Basic"]
+    m2["Character"]
+    m3["Chebotarev"]
+    m4["Holomorphy"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Artin.Frobenius](Artin/Frobenius.lean) · [Artin.Basic](Artin/Basic.lean) · [Representation.Character](../Representation/Character.lean) · [Artin.Chebotarev](Artin/Chebotarev.lean) · [Artin.Holomorphy](Artin/Holomorphy.lean)
 
 ## Subdirectories
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Reciprocity | 8 | [Artin/PrimeSums](Artin/PrimeSums.lean) → [Primes/Frobenius](../../Reciprocity/FontaineMazur/Primes/Frobenius.lean) |
 | GaussianModel | 7 | [Artin/OneSidedBound](Artin/OneSidedBound.lean) → [RiemannHypothesis/Main](../../GaussianModel/AbcAndZeta/Zeta/RiemannHypothesis/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

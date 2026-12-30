@@ -16,17 +16,52 @@ One exit from this directory is [Frobenius](Frobenius.lean), imported by [Fundam
 
 [UnramifiedSubtower/Frobenius](Frobenius.lean) → [GenericTower/Main](../GenericTower/Main.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Frobenius.lean](Frobenius.lean#L15) at line 15
+## Statement of `frobenius_restricts_to_unramified_tower`
 
-~~~lean
-theorem frobenius_restricts_to_unramified_tower (hRes : RestrictionToUnramifiedTower) (hGal : GaloisTowerGroupIsProL) : FrobeniusRestrictsToUnramifiedTower := by
-~~~
+In this directory, [UnramifiedSubtower.Frobenius](Frobenius.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Membership.lean](Membership.lean#L18) at line 18
+- $( \mathsf{hRes} : \mathbf{N1} )$
 
-~~~lean
-theorem mem_unramifiedTower_iff_inertia_fixes (hRes : RestrictionToUnramifiedTower) (hb : twBase k L A l)
-~~~
+- $( \mathsf{hGal} : \mathbf{N2} )$
+
+Here $\mathbf{N1}$ denotes `RestrictionToUnramifiedTower`, $\mathbf{N2}$ denotes `GaloisTowerGroupIsProL`, $\mathbf{N3}$ denotes `FrobeniusRestrictsToUnramifiedTower`.
+
+The conclusion is
+
+$$
+\mathbf{N3}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem frobenius_restricts_to_unramified_tower
+    (hRes : RestrictionToUnramifiedTower)
+    (hGal : GaloisTowerGroupIsProL) :
+    FrobeniusRestrictsToUnramifiedTower
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Membership"]
+    m1["Frobenius"]
+    m2["Restriction"]
+    m3["Stability"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[UnramifiedSubtower.Membership](Membership.lean) · [UnramifiedSubtower.Frobenius](Frobenius.lean) · [UnramifiedSubtower.Restriction](Restriction.lean) · [UnramifiedSubtower.Stability](Stability.lean) · [GenericTower.Main](../GenericTower/Main.lean)
 
 ## Files here
 
@@ -57,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GenericTower | 1 | [UnramifiedSubtower/Frobenius](Frobenius.lean) → [GenericTower/Main](../GenericTower/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

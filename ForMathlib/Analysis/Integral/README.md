@@ -16,17 +16,45 @@ One exit from this directory is [StepApproximation](StepApproximation.lean), imp
 
 [Integral/StepApproximation](StepApproximation.lean) → [FullNorm/Main](../../../GaussianModel/AbcAndZeta/Lift/FullNorm/Main.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [StepApproximation.lean](StepApproximation.lean#L41) at line 41
+## Statement of `exists_upper_bound`
 
-~~~lean
-theorem induction_on_Ioc {P : Profile → Prop} (add : ∀ γ δ, P γ → P δ → P (γ + δ))
-~~~
+In this directory, [Integral.LayerCake](LayerCake.lean#L85) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LayerCake.lean](LayerCake.lean#L186) at line 186
+- $( \gamma : \mathsf{Profile} )$
 
-~~~lean
-theorem integral_integral_sum_superlevelSet {ι : Type} (s : Finset ι) (γ δ : ι → Profile) :
-~~~
+The conclusion is
+
+$$
+\exists C : \mathbb{R}_{\ge 0} , \forall \mu , \gamma \thinspace \mu \le C
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_upper_bound
+    (γ : Profile) :
+    ∃ C : ℝ≥0, ∀ μ, γ μ ≤ C
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Zeta"]
+    m1["LayerCake"]
+    m2["StepApproximation"]
+    m3["Basic"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Compatibility02.Zeta](../../Compatibility02/Zeta.lean) · [Integral.LayerCake](LayerCake.lean) · [Integral.StepApproximation](StepApproximation.lean) · [DigitProfile.Basic](../../../GaussianModel/AbcAndZeta/ModuloPrime/DigitProfile/Basic.lean)
 
 ## Files here
 
@@ -56,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GaussianModel | 4 | [Integral/StepApproximation](StepApproximation.lean) → [FullNorm/Main](../../../GaussianModel/AbcAndZeta/Lift/FullNorm/Main.lean) |
 | Complex | 1 | [Integral/Semicontinuous](Semicontinuous.lean) → [Plurisubharmonic/Basic](../../Complex/Plurisubharmonic/Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,54 @@ One exit from this directory is [Norm](Norm.lean), imported by [ProPGrothendieck
 
 [FunctionFields/Norm](Norm.lean) → [SurfaceGroupActions/Main](../../Main.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Norm.lean](Norm.lean#L208) at line 208
+## Statement of `mem_place_iff_ord_nonneg₂`
 
-~~~lean
-theorem functionAndNormValues : FunctionAndNormValues₂ := by
-~~~
+In this directory, [FunctionFields.LogarithmicResidue](LogarithmicResidue.lean#L136) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AffinePoints.lean](AffinePoints.lean#L77) at line 77
+- $( P : M . \mathbf{N1} )$
 
-~~~lean
-theorem affineModelExists_of_functionAndNormValues : FunctionAndNormValues₂ → AffineModelExists := by
-~~~
+- $( f : M . F )$
+
+Here $\mathbf{N1}$ denotes `FunctionFieldPlace`.
+
+The conclusion is
+
+$$
+f \in P . 1 \leftrightarrow f = 0 \lor 0 \le \mathsf{ord} \thinspace P \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_place_iff_ord_nonneg₂
+    (P : M.FunctionFieldPlace)
+    (f : M.F) :
+    f ∈ P.1 ↔ f = 0 ∨ 0 ≤ ord P f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FundamentalEquality"]
+    m1["LogarithmicResidue"]
+    m2["Reduction<br/>StatementsPart02"]
+    m3["Divisors"]
+    m4["Norm"]
+    m5["AffineModel"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FunctionFields.FundamentalEquality](../../../../AbsoluteGrothendieckConjecture/FunctionFields/FundamentalEquality.lean) · [FunctionFields.LogarithmicResidue](LogarithmicResidue.lean) · [SurfaceGroupActions.ReductionStatementsPart02](../../ReductionStatementsPart02.lean) · [FunctionFields.Divisors](../../../../AbsoluteGrothendieckConjecture/FunctionFields/Divisors.lean) · [FunctionFields.Norm](Norm.lean) · [FunctionFields.AffineModel](AffineModel.lean)
 
 ## Files here
 
@@ -65,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CoverCurves | 6 | [FunctionFields/LogarithmicResidue](LogarithmicResidue.lean) → [Comparison/Part03](../../CoverCurves/Comparison/Part03.lean) |
 | Genericity | 4 | [FunctionFields/LogarithmicResidue](LogarithmicResidue.lean) → [Genericity/Determinant](../Genericity/Determinant.lean) |
 | Assembly | 3 | [FunctionFields/AffinePoints](AffinePoints.lean) → [Assembly/Part01](../Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

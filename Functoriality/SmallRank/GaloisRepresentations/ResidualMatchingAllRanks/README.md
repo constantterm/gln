@@ -16,17 +16,57 @@ One exit from this directory is [SymmetricForms](SymmetricForms.lean), imported 
 
 [ResidualMatchingAllRanks/SymmetricForms](SymmetricForms.lean) → [FontaineMazurSmallPrimes/Main](../FontaineMazurSmallPrimes/Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SymmetricForms.lean](SymmetricForms.lean#L619) at line 619
+## Statement of `memPowersMod_exists_inv`
 
-~~~lean
-theorem res2cX (hi1 : HilbertIrreducibilityGaloisForm₂) (cheb : TotallyRealModularity.ChebotarevDegreeOne₂) (N n u p f f' l : ℕ) [Fact p.Prime] [Fact l.Prime] (jp : Qb →+* Ql p)
-~~~
+In this directory, [ResidualMatchingAllRanks.Polarisation](Polarisation.lean#L155) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PolarisationOverFiniteField.lean](PolarisationOverFiniteField.lean#L89) at line 89
+- $( P : \mathbf{N1} \thinspace N \thinspace n \thinspace u )$
 
-~~~lean
-lemma PFix_prime_pow_inv {M : GL (Fin n) K} (h : IsProjRational (p ^ f) M) : IsProjRational (p ^ f) M⁻¹ := by
-~~~
+- $\lbrace a : \mathsf{ZMod} \thinspace N \rbrace$
+
+- $( \mathsf{ha} : \mathsf{MemPowersMod} \thinspace N \thinspace n \thinspace u \thinspace a )$
+
+Here $\mathbf{N1}$ denotes `IsDworkParameterAnyRank`.
+
+The conclusion is
+
+$$
+\exists b , \mathsf{MemPowersMod} \thinspace N \thinspace n \thinspace u \thinspace b \land a \cdot b = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma memPowersMod_exists_inv
+    (P : IsDworkParameterAnyRank N n u)
+    {a : ZMod N}
+    (ha : MemPowersMod N n u a) :
+    ∃ b, MemPowersMod N n u b ∧ a * b = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ResidueField<br/>AlgebraicallyClosed"]
+    m1["Polarisation"]
+    m2["NodalReduction"]
+    m3["WildCharacters"]
+    m4["Polarisation<br/>OverFiniteField"]
+    m5["ReferencePointClass"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ValuationExtensions.ResidueFieldAlgebraicallyClosed](../../../../AlgebraicGeometry/CurvesAndAbelianSchemes/Theorems/Valuations/ValuationExtensions/ResidueFieldAlgebraicallyClosed.lean) · [ResidualMatchingAllRanks.Polarisation](Polarisation.lean) · [TwistedModularCurve.NodalReduction](../../EllipticCurves/TwistedModularCurve/NodalReduction.lean) · [HarrisTrick.WildCharacters](../HarrisTrick/WildCharacters.lean) · [ResidualMatchingAllRanks.PolarisationOverFiniteField](PolarisationOverFiniteField.lean) · [ResidualMatchingAllRanks.ReferencePointClass](ReferencePointClass.lean)
 
 ## Files here
 
@@ -65,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FontaineMazurSmallPrimes | 4 | [ResidualMatchingAllRanks/Main](Main.lean) → [FontaineMazurSmallPrimes/Main](../FontaineMazurSmallPrimes/Main.lean) |
 | ClassFieldTheory | 1 | [ResidualMatchingAllRanks/ComplexConjugation](ComplexConjugation.lean) → [AdmissibleCharacters/Places](../../ClassFieldTheory/AdmissibleCharacters/Places.lean) |
 | DeterminantClassesAllRanks | 1 | [ResidualMatchingAllRanks/Hypotheses](Hypotheses.lean) → [DeterminantClassesAllRanks/RationalStructure](../DeterminantClassesAllRanks/RationalStructure.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

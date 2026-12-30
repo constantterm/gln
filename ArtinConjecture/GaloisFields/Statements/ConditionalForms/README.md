@@ -16,17 +16,57 @@ One exit from this directory is [Part22](Part22.lean), imported by [AutomorphicF
 
 [ConditionalForms/Part22](Part22.lean) → [ThetaComponents/PeterssonUnfolding](../../AutomorphicForms/ThetaComponents/PeterssonUnfolding.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part22.lean](Part22.lean#L5) at line 5
+## Statement of `G_ext`
 
-~~~lean
-def PeriodClaimOfPeterssonPositivity : Prop := ArtinGalois.AutomorphicHeckeAnalysis.PiB.PhiIntB → ArtinGalois.AutomorphicHeckeAnalysis.PiB.FinVolB → ArtinGalois.AutomorphicHeckeAnalysis.PiB.PeterssonNor…
-~~~
+In a related module on the import path, [ThetaSpectralDecomposition.ConstantTerms](../../AutomorphicForms/ThetaSpectralDecomposition/ConstantTerms.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part30.lean](Part30.lean#L5) at line 5
+- $( u \thinspace u^{\prime} : \mathbf{N1} . G \thinspace k \thinspace N )$
 
-~~~lean
-def MassUniqueness : Prop := ArtinGalois.AutomorphicHeckeAnalysis.MassIdentityPieces.MassUniq
-~~~
+- $( \mathsf{h1} : \mathsf{rho} \thinspace u = \mathsf{rho} \thinspace u^{\prime} )$
+
+- $( \mathsf{h2} : \forall v , \mathsf{cpt} \thinspace v \thinspace u = \mathsf{cpt} \thinspace v \thinspace u^{\prime} )$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+u = u^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem G_ext
+    (u u' : RamanujanSelberg.G k N)
+    (h1 : rho u = rho u')
+    (h2 : ∀ v, cpt v u = cpt v u') :
+    u = u'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part03"]
+    m1["ConstantTerms"]
+    m2["SpectralMass"]
+    m3["EllipticParameterShape"]
+    m4["UniformThetaBounds"]
+    m5["Continuity"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m5 --> m1
+```
+
+[ConditionalForms.Part03](Part03.lean) · [ThetaSpectralDecomposition.ConstantTerms](../../AutomorphicForms/ThetaSpectralDecomposition/ConstantTerms.lean) · [MassFormula.SpectralMass](../MassFormula/SpectralMass.lean) · [ThetaSystems.EllipticParameterShape](../ThetaSystems/EllipticParameterShape.lean) · [ThetaSystems.UniformThetaBounds](../ThetaSystems/UniformThetaBounds.lean) · [ThetaSpectralDecomposition.Continuity](../../AutomorphicForms/ThetaSpectralDecomposition/Continuity.lean)
 
 ## Files here
 
@@ -88,5 +128,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HarmonicAnalysis | 2 | [ConditionalForms/Part05](Part05.lean) → [SpectralDisintegration/MainKey](../../HarmonicAnalysis/SpectralDisintegration/MainKey.lean) |
 | LFunctions | 2 | [ConditionalForms/Part16](Part16.lean) → [UnramifiedFactors/RankinSelbergFactor](../../LFunctions/UnramifiedFactors/RankinSelbergFactor.lean) |
 | CuspForms | 1 | [ConditionalForms/Part12](Part12.lean) → [CuspForms/ModerateGrowthBounded](../CuspForms/ModerateGrowthBounded.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

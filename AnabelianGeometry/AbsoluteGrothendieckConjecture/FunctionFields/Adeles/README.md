@@ -16,17 +16,50 @@ One exit from this directory is [AdeleQuotientDimension](AdeleQuotientDimension.
 
 [Adeles/AdeleQuotientDimension](AdeleQuotientDimension.lean) → [FunctionFields/Adeles](../Adeles.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AdeleQuotientDimension.lean](AdeleQuotientDimension.lean#L74) at line 74
+## Statement of `ad_i_mem`
 
-~~~lean
-theorem ad_main {γ : ℤ} (hγ : IsRiemannGenus k F γ) (D : Dv k F) : FiniteDimensional k (AA k F ⧸ ad_W D) ∧
-~~~
+In this directory, [Adeles.DiagonalEmbedding](DiagonalEmbedding.lean#L70) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DiagonalEmbedding.lean](DiagonalEmbedding.lean#L88) at line 88
+- $( f : F )$
 
-~~~lean
-theorem ad_split (D : Dv k F) (P : Place k F) {α γ : AA k F} (hα : α ∈ ad_A (D + Finsupp.single P 1))
-~~~
+- $( E : \mathsf{Dv} \thinspace k \thinspace F )$
+
+Here $\mathbf{N1}$ denotes `ad_i`, $\mathbf{N2}$ denotes `ad_A`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace k \thinspace f \in \mathbf{N2} \thinspace E \leftrightarrow f \in \mathsf{LL} \thinspace E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ad_i_mem
+    (f : F)
+    (E : Dv k F) :
+    ad_i k f ∈ ad_A E ↔ f ∈ LL E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdeleDefs"]
+    m1["DiagonalEmbedding"]
+    m2["CodimensionStep"]
+    m3["AdelicDimensionFormula"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[FunctionFields.AdeleDefs](../AdeleDefs.lean) · [Adeles.DiagonalEmbedding](DiagonalEmbedding.lean) · [Adeles.CodimensionStep](CodimensionStep.lean) · [Divisors.AdelicDimensionFormula](../../../ProPGrothendieckConjecture/LemmasTwo/Part26/CurvesPositiveCharacteristic/Divisors/AdelicDimensionFormula.lean)
 
 ## Files here
 
@@ -54,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Adeles.lean | 1 | [Adeles/AdeleQuotientDimension](AdeleQuotientDimension.lean) → [FunctionFields/Adeles](../Adeles.lean) |
 | ProPGrothendieckConjecture | 1 | [Adeles/DiagonalEmbedding](DiagonalEmbedding.lean) → [Divisors/AdelicDimensionFormula](../../../ProPGrothendieckConjecture/LemmasTwo/Part26/CurvesPositiveCharacteristic/Divisors/AdelicDimensionFormula.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

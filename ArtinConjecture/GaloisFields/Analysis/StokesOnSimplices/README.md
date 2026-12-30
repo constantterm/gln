@@ -16,17 +16,50 @@ One exit from this directory is [ClosedForms](ClosedForms.lean), imported by [As
 
 [StokesOnSimplices/ClosedForms](ClosedForms.lean) → [LocallySymmetricSpaces/CapCycle](../../Assembly/LocallySymmetricSpaces/CapCycle.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ClosedForms.lean](ClosedForms.lean#L85) at line 85
+## Statement of `mem_iff_top`
 
-~~~lean
-theorem deRhamCochainIsCocycle_holds : ArtinGalois.Z.DeRhamCochainIsCocycle := by
-~~~
+In this directory, [StokesOnSimplices.StandardSimplex](StandardSimplex.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OnLists.lean](OnLists.lean#L130) at line 130
+- $( k : \mathsf{Fin} \thinspace ( n + 1 ) )$
 
-~~~lean
-theorem stokesList_holds : ArtinGalois.StraightSimplexDeRham.StokesList := by
-~~~
+- $( s : \mathsf{Fin} \thinspace n \to \mathbb{R} )$
+
+The conclusion is
+
+$$
+s \in \mathsf{Setup} . \mathsf{simp} \thinspace n \leftrightarrow \forall i , 0 \le \mathsf{top} \thinspace k \thinspace s \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_iff_top
+    (k : Fin (n + 1))
+    (s : Fin n → ℝ) :
+    s ∈ Setup.simp n ↔ ∀ i, 0 ≤ top k s i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StraightSimplexDeRhamMap"]
+    m1["StandardSimplex"]
+    m2["ClosedForms"]
+    m3["GeneralForms"]
+    m4["SimplexFaces"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[DeRhamDuality.StraightSimplexDeRhamMap](../../Statements/DeRhamDuality/StraightSimplexDeRhamMap.lean) · [StokesOnSimplices.StandardSimplex](StandardSimplex.lean) · [StokesOnSimplices.ClosedForms](ClosedForms.lean) · [StokesOnSimplices.GeneralForms](GeneralForms.lean) · [DifferentialForms.SimplexFaces](../DifferentialForms/SimplexFaces.lean)
 
 ## Files here
 
@@ -62,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DifferentialForms | 2 | [StokesOnSimplices/AffineSimplexTopFace](AffineSimplexTopFace.lean) → [DifferentialForms/SimplexFaces](../DifferentialForms/SimplexFaces.lean) |
 | HomologicalAlgebra | 2 | [StokesOnSimplices/ClosedForms](ClosedForms.lean) → [AlexanderWhitney/Cone](../../HomologicalAlgebra/AlexanderWhitney/Cone.lean) |
 | HeckeAlgebras | 1 | [StokesOnSimplices/ClosedForms](ClosedForms.lean) → [CohomologicalEigenvalue/HeckeTerms](../../HeckeAlgebras/CohomologicalEigenvalue/HeckeTerms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

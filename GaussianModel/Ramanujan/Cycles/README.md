@@ -16,17 +16,47 @@ One exit from this directory is [Degree/Points](Degree/Points.lean), imported by
 
 [Degree/Points](Degree/Points.lean) → [HyperplaneSection/Degree](../../ArthurParameters/Degeneration/HyperplaneSection/Degree.lean) → … 3 modules … → [Results/Beyond](../../../Results/Beyond.lean) → [Results/All](../../../Results/All.lean)
 
-From [Degree/Points.lean](Degree/Points.lean#L119) at line 119
+## Statement of `chern_eq_zero_iff`
 
-~~~lean
-theorem number_space {σ : Type} [Finite σ] {x : (space k σ).Point} (h : IsBot x) : x.number (.replicate (Nat.card σ - 1) (1 : ℤ)) = 1 := by
-~~~
+In this directory, [Cycles.ChernClass](ChernClass.lean#L99) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Hypersurface/Defs.lean](Hypersurface/Defs.lean#L46) at line 46
+- $\lbrace g : X . G \rbrace$
 
-~~~lean
-theorem pull_theta [D.Smooth] (f : E.Hom D) (t : D.Test ρ) : f.pull (B.theta t) = (B.comap f.toMap).theta (f.pull t) :=
-~~~
+The conclusion is
+
+$$
+\mathsf{chern} \thinspace g \thinspace t = 0 \leftrightarrow \mathsf{twist} \thinspace g \thinspace t = t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem chern_eq_zero_iff
+    {g : X.G} :
+    chern g t = 0 ↔ twist g t = t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DimensionFiltration"]
+    m1["ChernClass"]
+    m2["ChangeOfCovering"]
+    m3["Basic"]
+    m4["Pullback"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Cycles.DimensionFiltration](DimensionFiltration.lean) · [Cycles.ChernClass](ChernClass.lean) · [Cycles.ChangeOfCovering](ChangeOfCovering.lean) · [Degree.Basic](Degree/Basic.lean) · [Tor.Pullback](Tor/Pullback.lean)
 
 ## Subdirectories
 
@@ -77,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Cohomology | 12 | [Tor/AcyclicResolutionKey](Tor/AcyclicResolutionKey.lean) → [LineBundles/Ordinary](../../Cohomology/Classes/LineBundles/Ordinary.lean) |
 | Lifting | 11 | [Degree/Basic](Degree/Basic.lean) → [Lifting/FrobeniusRootWeight](../Lifting/FrobeniusRootWeight.lean) |
 | GramIntersectionMatrix | 9 | [Degree/Basic](Degree/Basic.lean) → [Excess/Zeros](../GramIntersectionMatrix/Excess/Zeros.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [CrystallinePair/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `eta_mul`
 
-~~~lean
-theorem ArtinGaloisProofs.PairRingCrystallinity.pairCrys_holds : ArtinGaloisProofs.PairRingCrystallinity.PairCrys := by
-~~~
+In this directory, [CrystallinePair.FibreProduct](FibreProduct.lean#L76) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FibreProduct.lean](FibreProduct.lean#L143) at line 143
+- $( a : A )$
 
-~~~lean
-theorem fibreProduct_matrix_ext {n : ℕ} {M N : Matrix (Fin n) (Fin n) (congruentPairs₂ (E := E) η)} (h₁ : M.map (fibreProductFstRingHom (η := η)) = N.map fibreProductFstRingHom)
-~~~
+The conclusion is
+
+$$
+\eta \cdot a = \eta \cdot \mathsf{algebraMap} \thinspace E \thinspace A \thinspace ( \mathsf{residueAlgHom} \thinspace \mathsf{hres} \thinspace a )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eta_mul
+    (a : A) :
+    η * a = η * algebraMap E A (residueAlgHom hres a)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SubrepresentationOfSum"]
+    m1["FibreProduct"]
+    m2["Main"]
+    m3["Part02"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[CrystallinePair.SubrepresentationOfSum](SubrepresentationOfSum.lean) · [CrystallinePair.FibreProduct](FibreProduct.lean) · [CrystallinePair.Main](Main.lean) · [Assembly.Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean)
 
 ## Files here
 
@@ -54,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [CrystallinePair/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

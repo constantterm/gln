@@ -16,17 +16,54 @@ One exit from this directory is [RationalRepresentation](RationalRepresentation.
 
 [Shape/RationalRepresentation](RationalRepresentation.lean) → [Transport/FarBoxes](../../Transport/FarBoxes.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [RationalRepresentation.lean](RationalRepresentation.lean#L90) at line 90
+## Statement of `le_narrow_iff`
 
-~~~lean
-theorem nonempty_far_real (conductor : T.LogConductor) {τ} (emb : B.embedding τ = σ.comp B.j) : Nonempty (Far (h.realRep hU) τ True) := by
-~~~
+In this directory, [Shape.DigitSet](DigitSet.lean#L119) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TowerRepresentation.lean](TowerRepresentation.lean#L185) at line 185
+- $\lbrace r : \mathsf{InfinitePlace} \thinspace B . E \to \mathbb{R} \rbrace$
 
-~~~lean
-theorem HasTraces.tracesMap {σ bad b real} (h : V.HasTraces σ bad b real) {I : Type} {S : Scale I} {Q : Classes K ι} {n M : I → ℕ}
-~~~
+- $\lbrace M : \mathbb{N} \rbrace$
+
+- $[ \mathsf{NeZero} \thinspace M ]$
+
+- $\lbrace x \thinspace c : \mathbb{R} \rbrace$
+
+The conclusion is
+
+$$
+x \le c \cdot \mathsf{exp} \thinspace ( \mathsf{narrow} \thinspace \sigma \thinspace r \thinspace M \thinspace \sigma ) \leftrightarrow M \cdot ( x / \mathsf{exp} \thinspace ( r \thinspace \sigma ) ) \le c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_narrow_iff
+    {r : InfinitePlace B.E → ℝ}
+    {M : ℕ}
+    [NeZero M]
+    {x c : ℝ} :
+    x ≤ c * exp (narrow σ r M σ) ↔ M * (x / exp (r σ)) ≤ c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AlgebraicIntegerBalls"]
+    m1["DigitSet"]
+    m2["TowerRepresentation"]
+    m3["RepresentationBoxes"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Shape.AlgebraicIntegerBalls](AlgebraicIntegerBalls.lean) · [Shape.DigitSet](DigitSet.lean) · [Shape.TowerRepresentation](TowerRepresentation.lean) · [Lattice.RepresentationBoxes](../RepresentationBoxes.lean)
 
 ## Files here
 
@@ -60,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Infinity | 3 | [Shape/RationalRepresentation](RationalRepresentation.lean) → [Sign/Main](../../Infinity/Sign/Main.lean) |
 | RepresentationBoxes.lean | 1 | [Shape/TowerRepresentation](TowerRepresentation.lean) → [Lattice/RepresentationBoxes](../RepresentationBoxes.lean) |
 | Transport | 1 | [Shape/RationalRepresentation](RationalRepresentation.lean) → [Transport/FarBoxes](../../Transport/FarBoxes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,44 @@ One exit from this directory is [Separation](Separation.lean), imported by [Galo
 
 [GaloisNumbers/Separation](Separation.lean) → [GaloisForms/Separation](../GaloisForms/Separation.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Separation.lean](Separation.lean#L116) at line 116
+## Statement of `mem_closed`
 
-~~~lean
-theorem exists_num_ne_zero (he : Indep A W e) (f : Fit (S ∪ Z) H γ J₀) {a : (Fin (half K ν) ↪o Fin (2 * half K ν)) → k} (ha : a ≠ 0) :
-~~~
+In this directory, [GaloisNumbers.Defs](Defs.lean#L21) gives the following theorem. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L63) at line 63
+The conclusion is
 
-~~~lean
-theorem TotReg.tate [IsLocalRing A] (h : TotReg A W S) : TotReg A (W.tate A) S :=
-~~~
+$$
+c \in \mathsf{closed} \thinspace W \leftrightarrow \forall x , \mathsf{ev} \thinspace c \thinspace ( \mathsf{cobd} \thinspace W . \mathsf{lin} \thinspace x ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_closed :
+    c ∈ closed W ↔ ∀ x, ev c (cobd W.lin x) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisForms.Defs"]
+    m1["GaloisNumbers.Defs"]
+    m2["SahLemma"]
+    m3["Determinant"]
+    m4["TatePairingBases"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[GaloisForms.Defs](../GaloisForms/Defs.lean) · [GaloisNumbers.Defs](Defs.lean) · [GaloisNumbers.SahLemma](SahLemma.lean) · [GaloisNumbers.Determinant](Determinant.lean) · [GaloisNumbers.TatePairingBases](TatePairingBases.lean)
 
 ## Files here
 
@@ -64,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisForms | 1 | [GaloisNumbers/Separation](Separation.lean) → [GaloisForms/Separation](../GaloisForms/Separation.lean) |
 | Patching | 1 | [GaloisNumbers/Defs](Defs.lean) → [Patching/VectorPredicate](../Patching/VectorPredicate.lean) |
 | Plucker | 1 | [GaloisNumbers/Defs](Defs.lean) → [Plucker/VolumeDefs](../Plucker/VolumeDefs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

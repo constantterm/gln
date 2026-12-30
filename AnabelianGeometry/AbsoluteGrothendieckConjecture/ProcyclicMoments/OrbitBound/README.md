@@ -16,17 +16,50 @@ One exit from this directory is [Freeness](Freeness.lean), imported by [Absolute
 
 [OrbitBound/Freeness](Freeness.lean) → [ProcyclicMoments/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Freeness.lean](Freeness.lean#L32) at line 32
+## Statement of `mem_cell_one_iff`
 
-~~~lean
-theorem p1_free : AbsoluteGrothendieck.ScaledProcyclicMoments.GrowthDescent.FreenessStep p := by
-~~~
+In this directory, [OrbitBound.Orbit](Orbit.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L9) at line 9
+- $\lbrace h^{\prime} : \mathbb{N} \rbrace$
 
-~~~lean
-theorem orbit_main : AbsoluteGrothendieck.ScaledProcyclicMoments.GrowthDescent.FreeCellOrbitBound p := by
-~~~
+- $( v \thinspace w : \mathsf{Lat} \thinspace p \thinspace ( \mathsf{Fin} \thinspace h^{\prime} ) )$
+
+The conclusion is
+
+$$
+v \in \mathsf{cell} \thinspace p \thinspace 1 \thinspace w \leftrightarrow \mathsf{reduceModP} \thinspace p \thinspace v = \mathsf{reduceModP} \thinspace p \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_cell_one_iff
+    {h' : ℕ}
+    (v w : Lat p (Fin h')) :
+    v ∈ cell p 1 w ↔ reduceModP p v = reduceModP p w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LatticeOrbitBound"]
+    m1["Orbit"]
+    m2["DistributionReduction"]
+    m3["AdaptedBasis"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[OrbitSums.LatticeOrbitBound](../../SecondMomentCircles/OrbitSums/LatticeOrbitBound.lean) · [OrbitBound.Orbit](Orbit.lean) · [ReductionModP.DistributionReduction](../../SecondMomentCircles/ReductionModP/DistributionReduction.lean) · [GrowthDescent.AdaptedBasis](../GrowthDescent/AdaptedBasis.lean) · [OrbitBound.Main](Main.lean)
 
 ## Files here
 
@@ -56,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 2 | [OrbitBound/Freeness](Freeness.lean) → [ProcyclicMoments/Main](../Main.lean) |
 | GrowthDescent | 1 | [OrbitBound/Main](Main.lean) → [GrowthDescent/OrderOneBound](../GrowthDescent/OrderOneBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

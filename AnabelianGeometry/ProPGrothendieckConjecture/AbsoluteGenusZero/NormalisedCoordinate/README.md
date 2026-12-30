@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [ProPGrothendieck
 
 [NormalisedCoordinate/Main](Main.lean) → [AbsoluteGenusZero/Assembly](../Assembly.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L19) at line 19
+## Statement of `mp_inv_mul_eq_self`
 
-~~~lean
-theorem normalisedCoordinate_of_rigidity (ly : LayersGenusZero) (hm : ScalarTrivialFirstOrder) (wd : SimpleZeroOrbit) (ex : SubfieldMapExtension) (xa : FieldMapsMoveCrossRatios) (xd : FixedCoordinateCri…
-~~~
+In this directory, [NormalisedCoordinate.DivisorCharacter](DivisorCharacter.lean#L65) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DivisorCharacter.lean](DivisorCharacter.lean#L87) at line 87
+- $( h : \mathsf{CuspidalAut} . \mathsf{mp} \thinspace \alpha \thinspace O = O )$
 
-~~~lean
-theorem exists_character_with_divisor (H : AllLayersGenusZero S) (l : IsLayer₂ S O) (A : At u ζ) (s : ThreeDistinctCuspClasses O a b c) (D : Finset k) (e : k → ℤ_[p]) (h : ∀ v ∈ D, ∃ d, ¬ SameCuspClass …
-~~~
+- $( i : \mathsf{CuspidalAut} . \mathsf{mp} \thinspace \kappa \thinspace O = O )$
+
+The conclusion is
+
+$$
+\mathsf{CuspidalAut} . \mathsf{mp} \thinspace ( \alpha^{-1} \cdot \kappa ) \thinspace O = O
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mp_inv_mul_eq_self
+    (h : CuspidalAut.mp α O = O)
+    (i : CuspidalAut.mp κ O = O) :
+    CuspidalAut.mp (α⁻¹ * κ) O = O
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DescentSteps"]
+    m1["DivisorCharacter"]
+    m2["CrossRatioCovering"]
+    m3["Normalised<br/>Coordinate.Main"]
+    m4["TopLayerCoordinates.Main"]
+    m5["InnerCorrection.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[AbsoluteGenusZero.DescentSteps](../DescentSteps.lean) · [NormalisedCoordinate.DivisorCharacter](DivisorCharacter.lean) · [AbsoluteGenusZero.CrossRatioCovering](../CrossRatioCovering.lean) · [NormalisedCoordinate.Main](Main.lean) · [TopLayerCoordinates.Main](../TopLayerCoordinates/Main.lean) · [InnerCorrection.Main](../InnerCorrection/Main.lean)
 
 ## Files here
 
@@ -57,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FourPuncturedLine | 1 | [NormalisedCoordinate/DivisorCharacter](DivisorCharacter.lean) → [Tower/InertiaAtCusps](../../FourPuncturedLine/Tower/InertiaAtCusps.lean) |
 | InnerCorrection | 1 | [NormalisedCoordinate/DivisorCharacter](DivisorCharacter.lean) → [InnerCorrection/Main](../InnerCorrection/Main.lean) |
 | TopLayerCoordinates | 1 | [NormalisedCoordinate/DivisorCharacter](DivisorCharacter.lean) → [TopLayerCoordinates/Main](../TopLayerCoordinates/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

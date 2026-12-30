@@ -16,17 +16,51 @@ One exit from this directory is [Nullstellensatz](Nullstellensatz.lean), importe
 
 [Affine/Nullstellensatz](Nullstellensatz.lean) → [Place/Chevalley](../../Valuation/Place/Chevalley.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Nullstellensatz.lean](Nullstellensatz.lean#L30) at line 30
+## Statement of `aeval_pderiv_eq_zero_of_det_ne_zero`
 
-~~~lean
-theorem exists_ringHom_finite.{u} {A : Type u} [CommRing A] [IsDomain A] [Algebra.FiniteType ℤ A]
-~~~
+In this directory, [Affine.DifferentialIdeal](DifferentialIdeal.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Domain.lean](Domain.lean#L66) at line 66
+- $( i )$
 
-~~~lean
-theorem LTSeries.exists_isIteratedSection [IsNoetherianRing A] {f : ι → A}
-~~~
+- $( P : \mathsf{MvPolynomial} \thinspace \iota \thinspace R )$
+
+- $( \mathsf{root} : \mathsf{aeval} \thinspace x \thinspace P = 0 )$
+
+The conclusion is
+
+$$
+\mathsf{aeval} \thinspace x \thinspace ( \mathsf{pderiv} \thinspace i \thinspace P ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem aeval_pderiv_eq_zero_of_det_ne_zero
+    (i)
+    (P : MvPolynomial ι R)
+    (root : aeval x P = 0) :
+    aeval x (pderiv i P) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["DifferentialIdeal"]
+    m2["Relations"]
+    m3["Hasse"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Derivation.Basic](../../Derivation/Basic.lean) · [Affine.DifferentialIdeal](DifferentialIdeal.lean) · [Divisibility.Relations](../../Polynomial/Divisibility/Relations.lean) · [WittJet.Hasse](../../WittJet/Hasse.lean)
 
 ## Files here
 
@@ -59,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Group | 1 | [Affine/Nullstellensatz](Nullstellensatz.lean) → [Group/Malcev](../../Group/Malcev.lean) |
 | Valuation | 1 | [Affine/Nullstellensatz](Nullstellensatz.lean) → [Place/Chevalley](../../Valuation/Place/Chevalley.lean) |
 | WittJet | 1 | [Affine/DifferentialIdeal](DifferentialIdeal.lean) → [WittJet/Hasse](../../WittJet/Hasse.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

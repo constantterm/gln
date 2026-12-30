@@ -16,17 +16,44 @@ One exit from this directory is [JacobianCriterion](JacobianCriterion.lean), imp
 
 [Smoothness/JacobianCriterion](JacobianCriterion.lean) → [SmoothnessAtP/LiftingProperty](../../../../../AllFieldsProofs/EveryField/SmoothnessAtP/LiftingProperty.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [JacobianCriterion.lean](JacobianCriterion.lean#L80) at line 80
+## Statement of `of_near`
 
-~~~lean
-theorem jacobian_of_lift [IsCNL L] [IsCNL U] [IsCNL B] [IsDomain B] [IsFractionRing B κ] {g : L →+* U} (rs : ∀ u, ∃ a, u - g a ∈ maximalIdeal U)
-~~~
+In this directory, [Smoothness.OffDiagonalEntries](OffDiagonalEntries.lean#L88) gives the following theorem. Section variables and instances remain in scope.
 
-From [PoitouTateDuality.lean](PoitouTateDuality.lean#L167) at line 167
+The conclusion is
 
-~~~lean
-theorem IsLocallyTrivialisedCocycle.solve {c t x y} (h : IsLocallyTrivialisedCocycle S v Z (ρ.tensor M) c t x y) : ∃ u m, Solves S v Z (ρ.tensor M) k c t u m := by
-~~~
+$$
+\mathsf{Near} \thinspace d \thinspace ( \mathsf{offBlockShape} \thinspace I ) \thinspace t \thinspace l \thinspace x \thinspace y \to \exists a , \mathsf{prt} \thinspace I \thinspace 1 \thinspace x = \mathsf{prt} \thinspace I \thinspace a \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem of_near :
+    Near d (offBlockShape I) t l x y → ∃ a, prt I 1 x = prt I a y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmallExtensionLifting"]
+    m1["OffDiagonalEntries"]
+    m2["Main"]
+    m3["TriangularDeformation"]
+    m4["ComplementaryJets"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Smoothness.SmallExtensionLifting](SmallExtensionLifting.lean) · [Smoothness.OffDiagonalEntries](OffDiagonalEntries.lean) · [Smoothness.Main](Main.lean) · [RealPair.TriangularDeformation](../../RealPair/TriangularDeformation.lean) · [SummandTwists.ComplementaryJets](../../Tripod/SummandTwists/ComplementaryJets.lean)
 
 ## Files here
 
@@ -74,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MainConjecture | 2 | [Smoothness/AbstractGroupSolutions](AbstractGroupSolutions.lean) → [Density/BasicCase](../../../MainConjecture/Density/BasicCase.lean) |
 | RealPair | 2 | [Smoothness/LocalSecondCohomology](LocalSecondCohomology.lean) → [RealPair/TriangularDeformation](../../RealPair/TriangularDeformation.lean) |
 | FreePointsSmooth.lean | 1 | [Smoothness/Main](Main.lean) → [ParallelSolutions/FreePointsSmooth](../FreePointsSmooth.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

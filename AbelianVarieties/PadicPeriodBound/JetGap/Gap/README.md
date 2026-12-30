@@ -16,17 +16,47 @@ One exit from this directory is [ModelSteps](ModelSteps.lean), imported by [JetM
 
 [Gap/ModelSteps](ModelSteps.lean) → [ModuleSystems/FoundationStatement](../../JetModuleSystems/ModuleSystems/FoundationStatement.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ModelSteps.lean](ModelSteps.lean#L18) at line 18
+## Statement of `sh_add`
 
-~~~lean
-structure Bnd (W : ResData p) (J a : ℕ) (ν : ℝ) where
-~~~
+In this directory, [Gap.ComparisonPoint](ComparisonPoint.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LevelEstimates.lean](LevelEstimates.lean#L112) at line 112
+- $( s \thinspace t : \mathbb{Q} )$
 
-~~~lean
-theorem nums {u : ℝ} {d a T : ℕ} (u10 : 10 ≤ u) (du : (d : ℝ) + 1 ≤ u) (ha : (u ^ (d + 1)) ^ 80 ≤ a)
-~~~
+The conclusion is
+
+$$
+\mathsf{sh} \thinspace T \thinspace v_{0} \thinspace s \cdot \mathsf{sh} \thinspace T \thinspace v_{0} \thinspace t = \mathsf{sh} \thinspace T \thinspace v_{0} \thinspace ( s + t )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sh_add
+    (s t : ℚ) :
+    sh T v₀ s * sh T v₀ t = sh T v₀ (s + t)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ShiftsTriangularCounts"]
+    m1["ComparisonPoint"]
+    m2["Finite"]
+    m3["IntegralCoordinates"]
+    m4["CurvesWithNodes"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Gap.ShiftsTriangularCounts](ShiftsTriangularCounts.lean) · [Gap.ComparisonPoint](ComparisonPoint.lean) · [Filtrations.Finite](../../../../AbcConjecture/Foundations/Preliminaries/Filtrations/Finite.lean) · [JetGap.IntegralCoordinates](../IntegralCoordinates.lean) · [Gap.CurvesWithNodes](CurvesWithNodes.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | JetModuleSystems | 4 | [Gap/ModelSteps](ModelSteps.lean) → [ModuleSystems/FoundationStatement](../../JetModuleSystems/ModuleSystems/FoundationStatement.lean) |
 | Part03.lean | 2 | [Gap/CurvesWithNodes](CurvesWithNodes.lean) → [JetGap/Part03](../Part03.lean) |
 | Part01.lean | 1 | [Gap/ModelSteps](ModelSteps.lean) → [JetGap/Part01](../Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

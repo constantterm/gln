@@ -16,17 +16,59 @@ One exit from this directory is [WeightZeroStatement](WeightZeroStatement.lean),
 
 [Crystallinity/WeightZeroStatement](WeightZeroStatement.lean) → [SupercuspidalCongruences/PadicWeight](../../PadicGroups/SupercuspidalCongruences/PadicWeight.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WeightZeroStatement.lean](WeightZeroStatement.lean#L17) at line 17
+## Statement of `gP1`
 
-~~~lean
-def WeightZeroCongruence : Prop := AllL fun k _ _ p _ ι => ∀ n (l : AlgebraicWeight₂ (A0 k n)) (D : DefiniteUnitaryForms₂ l) Y (S : Finset (Pl k)) lam w₀, l.a = 0 →
-~~~
+In this directory, [Crystallinity.HermitianForms](HermitianForms.lean#L188) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ArbitraryWeightStatement.lean](ArbitraryWeightStatement.lean#L13) at line 13
+$$
+( \mathsf{h0} : \mathsf{LocalInputs}_{3} )
+$$
 
-~~~lean
-def IsResiduallyMultiplicityFree {l N : ℕ} [Fact l.Prime] (H : Subgroup G) (r : Rep N (Ol l)) : Prop := ∃ y : G →₀ kl l,
-~~~
+- $( b : \mathbb{N} )$
+
+- $( \mathsf{hb} : \mathsf{Even} \thinspace b )$
+
+Here $\mathbf{N1}$ denotes `OnePlaceSignatureProperty`.
+
+The conclusion is
+
+$$
+\exists k_{0} , 1 \le k_{0} \land \mathbf{N1} \thinspace k_{0} \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gP1
+    (h0 : LocalInputs₃)
+    (b : ℕ)
+    (hb : Even b) :
+    ∃ k₀, 1 ≤ k₀ ∧ OnePlaceSignatureProperty k₀ b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnitaryGroupStatement"]
+    m1["HermitianForms"]
+    m2["ConjugatePlace"]
+    m3["UnitaryTraceIdentity"]
+    m4["Signs"]
+    m5["LocalTraces"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Crystallinity.UnitaryGroupStatement](UnitaryGroupStatement.lean) · [Crystallinity.HermitianForms](HermitianForms.lean) · [UnitaryDefinitions.ConjugatePlace](../../AutomorphicForms/UnitaryDefinitions/ConjugatePlace.lean) · [UnitarySpectralSide.UnitaryTraceIdentity](../../TraceFormula/UnitarySpectralSide/UnitaryTraceIdentity.lean) · [Crystallinity.Signs](Signs.lean) · [IwahoriPlace.LocalTraces](../../../../Reciprocity/RegularWeight/TraceFormula/IwahoriPlace/LocalTraces.lean)
 
 ## Files here
 
@@ -72,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LiftingEveryRank | 3 | [Crystallinity/WeightZeroStatement](WeightZeroStatement.lean) → [LiftingEveryRank/LiftingTheorems](../LiftingEveryRank/LiftingTheorems.lean) |
 | LocalGlobalTorsion | 3 | [Crystallinity/Main](Main.lean) → [LocalGlobalTorsion/Main](../LocalGlobalTorsion/Main.lean) |
 | PadicGroups | 2 | [Crystallinity/ArbitraryWeightStatement](ArbitraryWeightStatement.lean) → [SupercuspidalCongruences/PadicWeight](../../PadicGroups/SupercuspidalCongruences/PadicWeight.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

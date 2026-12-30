@@ -16,17 +16,48 @@ One exit from this directory is [LowerTriangular](LowerTriangular.lean), importe
 
 [Unfolding/LowerTriangular](LowerTriangular.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LowerTriangular.lean](LowerTriangular.lean#L15) at line 15
+## Statement of `everyPlace_mkch_holds`
 
-~~~lean
-theorem main : ArchimedeanWhittakerIntegrals.ModulusCharacterKernelRules → ArchimedeanRankinSelberg.IwasawaDecompositionBounds₂ → ArchimedeanRankinSelberg.St_hg → LowerIwasawaMeasureFormula → PrincipalS…
-~~~
+In a related module on the import path, [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean#L2222) gives the following theorem. Section variables and instances remain in scope.
 
-From [WhittakerFunction.lean](WhittakerFunction.lean#L27) at line 27
+Here $\mathbf{N1}$ denotes `GeneralLinearForms`.
 
-~~~lean
-theorem main : ArchimedeanWhittaker.St_lam → JacquetFunctionals.St_k1 → JacquetFunctionals.InducedSpaceStability → ArchimedeanWhittakerIntegrals.UnipotentCoordinatesHaarInvariant → IwasawaDecompositionB…
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} . \mathsf{Rq} . \mathsf{Group01Def1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem everyPlace_mkch_holds :
+    GeneralLinearForms.Rq.Group01Def1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LowerTriangular"]
+    m1["Assembly"]
+    m2["SectionIntegral"]
+    m3["RightMeasurability"]
+    m4["WhittakerFunction"]
+    m5["Additivity"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m1
+    m5 --> m1
+```
+
+[Unfolding.LowerTriangular](LowerTriangular.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean) · [Unfolding.SectionIntegral](SectionIntegral.lean) · [TriangularIntegrals.RightMeasurability](../TriangularIntegrals/RightMeasurability.lean) · [Unfolding.WhittakerFunction](WhittakerFunction.lean) · [AdditiveExponents.Additivity](../../AdditiveExponents/Additivity.lean)
 
 ## Files here
 
@@ -59,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanBounds | 1 | [Unfolding/SectionIntegral](SectionIntegral.lean) → [ArchimedeanBounds/ImprovedDecayLemmas](../../ArchimedeanBounds/ImprovedDecayLemmas.lean) |
 | WeakFunctionalEquation | 1 | [Unfolding/SectionIntegral](SectionIntegral.lean) → [WeakFunctionalEquation/RightIntegrand](../WeakFunctionalEquation/RightIntegrand.lean) |
 | ZetaIntegrals | 1 | [Unfolding/SectionIntegral](SectionIntegral.lean) → [ZetaIntegrals/HalfPlaneIntegrands](../ZetaIntegrals/HalfPlaneIntegrands.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

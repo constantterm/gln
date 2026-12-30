@@ -16,17 +16,50 @@ One exit from this directory is [SplittingLevels](SplittingLevels.lean), importe
 
 [SectionTransport/SplittingLevels](SplittingLevels.lean) → [GradedStructure/Bundle](../../JetTheory/GradedStructure/Bundle.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SplittingLevels.lean](SplittingLevels.lean#L65) at line 65
+## Statement of `mem_O`
 
-~~~lean
-theorem fib_eq_of_split {x y x' y' : K[X]} (hG : G ≤ ∑ v, n v)
-~~~
+In this directory, [SectionTransport.LocalRings](LocalRings.lean#L68) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PolynomialRepresentation.lean](PolynomialRepresentation.lean#L136) at line 136
+- $\lbrace s : \mathsf{OnePoint} \thinspace K \rbrace$
 
-~~~lean
-theorem mean_flag_eq_zero (s : OnePoint K) : (S.wh s).mean = 0 := by
-~~~
+- $\lbrace r : \mathsf{RatFunc} \thinspace K \rbrace$
+
+The conclusion is
+
+$$
+r \in O \thinspace s \leftrightarrow \mathsf{RegAt} \thinspace s \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_O
+    {s : OnePoint K}
+    {r : RatFunc K} :
+    r ∈ O s ↔ RegAt s r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Polynomial<br/>Representations"]
+    m1["LocalRings"]
+    m2["LocalLattices"]
+    m3["Equivariance"]
+    m4["Bundle"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[GradedStructure.PolynomialRepresentations](../../JetTheory/GradedStructure/PolynomialRepresentations.lean) · [SectionTransport.LocalRings](LocalRings.lean) · [SectionTransport.LocalLattices](LocalLattices.lean) · [SectionTransport.Equivariance](Equivariance.lean) · [GradedStructure.Bundle](../../JetTheory/GradedStructure/Bundle.lean)
 
 ## Files here
 
@@ -61,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | JetTheory | 1 | [SectionTransport/SplittingLevels](SplittingLevels.lean) → [GradedStructure/Bundle](../../JetTheory/GradedStructure/Bundle.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

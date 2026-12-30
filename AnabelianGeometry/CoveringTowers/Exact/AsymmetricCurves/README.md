@@ -16,17 +16,47 @@ One exit from this directory is [Statement](Statement.lean), imported by [Result
 
 [AsymmetricCurves/Statement](Statement.lean) → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L7) at line 7
+## Statement of `mem_tripleCover`
 
-~~~lean
-def AsymmetricCurveTheorem : Prop :=
-~~~
+In this directory, [AsymmetricCurves.TripleCover](TripleCover.lean#L97) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Existence.lean](Existence.lean#L20) at line 20
+- $\lbrace y \rbrace$
 
-~~~lean
-theorem asymmetricTowerTheorem : AsymmetricTowerTheorem :=
-~~~
+The conclusion is
+
+$$
+y \in \mathsf{tripleCover} \thinspace m \leftrightarrow \mathsf{sheets} \thinspace y \thinspace 1 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_tripleCover
+    {y} :
+    y ∈ tripleCover m ↔ sheets y 1 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TrigonalStatements"]
+    m1["TripleCover"]
+    m2["WreathProduct"]
+    m3["Burau"]
+    m4["TrigonalMonodromy"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AsymmetricCurves.TrigonalStatements](TrigonalStatements.lean) · [AsymmetricCurves.TripleCover](TripleCover.lean) · [AsymmetricCurves.WreathProduct](WreathProduct.lean) · [Example.Burau](../../Example/Burau.lean) · [AsymmetricCurves.TrigonalMonodromy](TrigonalMonodromy.lean)
 
 ## Files here
 
@@ -69,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Results | 2 | [AsymmetricCurves/Existence](Existence.lean) → [Results/Main](../../../../Results/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

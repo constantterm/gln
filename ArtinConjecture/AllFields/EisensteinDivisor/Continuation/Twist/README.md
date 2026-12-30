@@ -16,17 +16,57 @@ One exit from this directory is [LocalHartogs](LocalHartogs.lean), imported by [
 
 [Twist/LocalHartogs](LocalHartogs.lean) → [Conormal/Thick](../Conormal/Thick.lean) → … 16 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LocalHartogs.lean](LocalHartogs.lean#L156) at line 156
+## Statement of `mem1`
 
-~~~lean
-theorem hartogs {m x y : R} (hm : ∃ k : ℕ, m = S.p ^ (k + 1)) (hy : IsUnit y)
-~~~
+In this directory, [Twist.EqualUpToUnit](EqualUpToUnit.lean#L6) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L45) at line 45
+- $\lbrace I : \mathsf{Ideal} \thinspace R \rbrace$
 
-~~~lean
-theorem IsThick.iso (flat : χ.Flat) (site : S.Site 𝔶 (ρ.comp χ)) {π : Λ →+* 𝒟} (fixed : T.IsFixed π)
-~~~
+- $\lbrace x \thinspace z : R \rbrace$
+
+- $( h : x \in I )$
+
+- $( a : R )$
+
+- $( e : z = a \cdot x )$
+
+The conclusion is
+
+$$
+z \in I
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem1
+    {I : Ideal R}
+    {x z : R}
+    (h : x ∈ I)
+    (a : R)
+    (e : z = a * x) :
+    z ∈ I
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["EqualUpToUnit"]
+    m2["LocalHartogs"]
+    m3["TrivialisationLift"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Theorems.Defs](../Theorems/Defs.lean) · [Twist.EqualUpToUnit](EqualUpToUnit.lean) · [Twist.LocalHartogs](LocalHartogs.lean) · [Twist.TrivialisationLift](TrivialisationLift.lean)
 
 ## Files here
 
@@ -60,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Conormal | 2 | [Twist/LocalHartogs](LocalHartogs.lean) → [Conormal/Thick](../Conormal/Thick.lean) |
 | Node | 1 | [Twist/TrivialisationLift](TrivialisationLift.lean) → [Node/LawDegree](../Node/LawDegree.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

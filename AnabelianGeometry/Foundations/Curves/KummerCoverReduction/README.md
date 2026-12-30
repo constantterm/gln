@@ -16,17 +16,56 @@ One exit from this directory is [FieldMapAsAlgebra](FieldMapAsAlgebra.lean), imp
 
 [KummerCoverReduction/FieldMapAsAlgebra](FieldMapAsAlgebra.lean) → [Prym/SpecialiseKummer](../../../ReciprocityLaw/Prym/SpecialiseKummer.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FieldMapAsAlgebra.lean](FieldMapAsAlgebra.lean#L10) at line 10
+## Statement of `goodRed_red_add₂`
 
-~~~lean
-theorem fieldMapAsAlgebra_holds : Z.FieldMapAsAlgebra := by
-~~~
+In this directory, [KummerCoverReduction.Places](Places.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Genus.lean](Genus.lean#L15) at line 15
+- $( G : \mathsf{GoodRed} \thinspace E \thinspace O \thinspace F \thinspace \mathsf{Fb} )$
 
-~~~lean
-theorem unramifiedKummerCoverGenus_of_hurwitzCyclicCover (hK : PadicSections.V.HurwitzCyclicCover) : UnramifiedKummerCoverGenus.{0} := by
-~~~
+- $\lbrace a \thinspace b : F \rbrace$
+
+- $( \mathsf{ha} : a \in G . A )$
+
+- $( \mathsf{hb} : b \in G . A )$
+
+The conclusion is
+
+$$
+G . \mathsf{red} \thinspace ( a + b ) = G . \mathsf{red} \thinspace a + G . \mathsf{red} \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem goodRed_red_add₂
+    (G : GoodRed E O F Fb)
+    {a b : F}
+    (ha : a ∈ G.A)
+    (hb : b ∈ G.A) :
+    G.red (a + b) = G.red a + G.red b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["Places"]
+    m2["EqualCharacteristic<br/>Statements"]
+    m3["Unconditional"]
+    m4["TorsionKummerForms"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[KummerCoverReduction.Statements](Statements.lean) · [KummerCoverReduction.Places](Places.lean) · [GoodReduction.EqualCharacteristicStatements](../GoodReduction/EqualCharacteristicStatements.lean) · [GoodReduction.Unconditional](../GoodReduction/Unconditional.lean) · [GoodReduction.TorsionKummerForms](../GoodReduction/TorsionKummerForms.lean)
 
 ## Files here
 
@@ -66,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GoodReduction | 11 | [KummerCoverReduction/DegreeOverSubfield](DegreeOverSubfield.lean) → [GoodReduction/TorsionKummerForms](../GoodReduction/TorsionKummerForms.lean) |
 | ReciprocityLaw | 2 | [KummerCoverReduction/FieldMapAsAlgebra](FieldMapAsAlgebra.lean) → [Prym/SpecialiseKummer](../../../ReciprocityLaw/Prym/SpecialiseKummer.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

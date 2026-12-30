@@ -16,17 +16,47 @@ One exit from this directory is [GeometricSubgroup](GeometricSubgroup.lean), imp
 
 [Descent/GeometricSubgroup](GeometricSubgroup.lean) → [Chebotarev/GeometricTransitivity](../Chebotarev/GeometricTransitivity.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GeometricSubgroup.lean](GeometricSubgroup.lean#L69) at line 69
+## Statement of `geoEq_iff_character_eq`
 
-~~~lean
-theorem geoEq_iff_character_eq (R R' : Sys C l S) : R.GeoEq R' ↔ chi h R = chi h R' :=
-~~~
+In this directory, [Descent.GeometricSubgroup](GeometricSubgroup.lean#L69) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SimpleSystem.lean](SimpleSystem.lean#L50) at line 50
+- $( R \thinspace R^{\prime} : \mathsf{Sys} \thinspace C \thinspace l \thinspace S )$
 
-~~~lean
-theorem down (hl : l ≠ C.p) (R : Sys C l S) (hR : R.Simple) {Φ : GK K} {b k : ℕ} (hΦ : HasDegreeOnConstants C Φ b) (e : R.c = b * k) (st : ∀ w, chi h R (MulAut.conjNormal Φ w) = chi h R w) :
-~~~
+The conclusion is
+
+$$
+R . \mathsf{GeoEq} \thinspace R^{\prime} \leftrightarrow \mathsf{chi} \thinspace h \thinspace R = \mathsf{chi} \thinspace h \thinspace R^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem geoEq_iff_character_eq
+    (R R' : Sys C l S) :
+    R.GeoEq R' ↔ chi h R = chi h R'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ArtinSchreier"]
+    m1["GeometricSubgroup"]
+    m2["SimpleSystem"]
+    m3["GeometricTransitivity"]
+    m4["NonprimitivePoints"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[BigMonodromy.ArtinSchreier](../BigMonodromy/ArtinSchreier.lean) · [Descent.GeometricSubgroup](GeometricSubgroup.lean) · [Descent.SimpleSystem](SimpleSystem.lean) · [Chebotarev.GeometricTransitivity](../Chebotarev/GeometricTransitivity.lean) · [Chebotarev.NonprimitivePoints](../Chebotarev/NonprimitivePoints.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [Descent/Main](Main.lean) → [UnramifiedCorrespondence/BigImage](../../Assembly/UnramifiedCorrespondence/BigImage.lean) |
 | FundamentalGroups | 1 | [Descent/GeometricSubgroup](GeometricSubgroup.lean) → [CurvesAndFunctionFields/CoordinateFunction](../../FundamentalGroups/CurvesAndFunctionFields/CoordinateFunction.lean) |
 | RepresentationTheory | 1 | [Descent/ExtendRepresentation](ExtendRepresentation.lean) → [CliffordTheory/CyclicExtension](../../RepresentationTheory/CliffordTheory/CyclicExtension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

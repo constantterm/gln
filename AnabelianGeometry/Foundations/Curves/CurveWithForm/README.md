@@ -16,17 +16,44 @@ One exit from this directory is [PlaceDivisors](PlaceDivisors.lean), imported by
 
 [CurveWithForm/PlaceDivisors](PlaceDivisors.lean) → [Hypotheses/Conjunction](../../Assembly/Hypotheses/Conjunction.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PlaceDivisors.lean](PlaceDivisors.lean#L14) at line 14
+## Statement of `trdeg_bot`
 
-~~~lean
-def pnt (V : C.CurvePlace₂) : C.Dv := Finsupp.single V 1
-~~~
+In this directory, [CurveWithForm.ZeroGroup](ZeroGroup.lean#L29) gives the following theorem. Section variables and instances remain in scope.
 
-From [GaloisAction.lean](GaloisAction.lean#L14) at line 14
+Here $\mathbf{N1}$ denotes `IntermediateField`.
 
-~~~lean
-def gs (σ : Ω ≃ₐ[K] Ω) (X : C.Dv) : C.Dv := B.HDiv.push (C.lift σ) X
-~~~
+The conclusion is
+
+$$
+\mathsf{Algebra} . \mathsf{trdeg} \thinspace K \thinspace ( \bot : \mathbf{N1} \thinspace K \thinspace \Omega ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem trdeg_bot :
+    Algebra.trdeg K (⊥ : IntermediateField K Ω) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Specialization"]
+    m1["ZeroGroup"]
+    m2["Conjunction"]
+    m3["Lemmas"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[CurveWithForm.Specialization](Specialization.lean) · [CurveWithForm.ZeroGroup](ZeroGroup.lean) · [Hypotheses.Conjunction](../../Assembly/Hypotheses/Conjunction.lean) · [ThetaZeroFiniteness.Lemmas](../../AbelianVarieties/ThetaZeroFiniteness/Lemmas.lean)
 
 ## Files here
 
@@ -60,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FormChainPoints | 10 | [CurveWithForm/PlaceDivisors](PlaceDivisors.lean) → [FormChainPoints/JacobianFamily](../FormChainPoints/JacobianFamily.lean) |
 | Assembly | 8 | [CurveWithForm/Defs](Defs.lean) → [Hypotheses/Bundle](../../Assembly/Hypotheses/Bundle.lean) |
 | PlaceSpecialization | 4 | [CurveWithForm/PlaceDivisors](PlaceDivisors.lean) → [PlaceSpecialization/Main](../PlaceSpecialization/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

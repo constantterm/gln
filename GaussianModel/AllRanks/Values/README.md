@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [AllRanks/Moderat
 
 [Values/Main](Main.lean) → [ModeratePlaces/Main](../ModeratePlaces/Main.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L50) at line 50
+## Statement of `exists_splitting`
 
-~~~lean
-theorem hasChains (𝓖 : Setting L n) : Place.HasChains 𝓖 := fun S _ count => by
-~~~
+In this directory, [Values.ElementaryDivisors](ElementaryDivisors.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CommonBase.lean](CommonBase.lean#L31) at line 31
+- $( l : 0 \le t )$
 
-~~~lean
-theorem ae_chain (inv : ∀ i (σ : Exponent n), disc ((h i).ρ (Chain.shrink 2 σ.val)) ((h i).ρ σ) = 0) {s : Set (Exponent n)} (count : s.Countable) :
-~~~
+- $( n : \mathsf{excess} \thinspace t \thinspace X \thinspace Y \ne \infty )$
+
+The conclusion is
+
+$$
+\exists g , \mathsf{Splitting} \thinspace X \thinspace Y \thinspace g \land \mathsf{poleAt} \thinspace ( - t ) \thinspace g \le \mathsf{excess} \thinspace t \thinspace X \thinspace Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_splitting
+    (l : 0 ≤ t)
+    (n : excess t X Y ≠ ∞) :
+    ∃ g, Splitting X Y g ∧ poleAt (-t) g ≤ excess t X Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LatticeColength"]
+    m1["ElementaryDivisors"]
+    m2["Determinant"]
+    m3["LocalIntegrability"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Weight.LatticeColength](../Weight/LatticeColength.lean) · [Values.ElementaryDivisors](ElementaryDivisors.lean) · [Values.Determinant](Determinant.lean) · [Values.LocalIntegrability](LocalIntegrability.lean)
 
 ## Subdirectories
 
@@ -83,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FormsAsCovers | 12 | [Values/Main](Main.lean) → [JointVariety/JointPlaces](../../FormsAsCovers/ShtukaGraph/JointVariety/JointPlaces.lean) |
 | ModeratePlaces | 2 | [Values/Main](Main.lean) → [ModeratePlaces/Main](../ModeratePlaces/Main.lean) |
 | VarietyProperties | 1 | [Rank/Main](Rank/Main.lean) → [VarietyProperties/ModeratePlaces](../VarietyProperties/ModeratePlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

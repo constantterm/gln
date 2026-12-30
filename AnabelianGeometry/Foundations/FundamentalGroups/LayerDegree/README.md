@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Ultrapr
 
 [LayerDegree/Main](Main.lean) → [Ultraproduct/LimitStatements](../../Assembly/Ultraproduct/LimitStatements.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L165) at line 165
+## Statement of `ncard_range_fin_le`
 
-~~~lean
-theorem limitLayer_degree_holds : LimitLayerDegreeOfGermsGeneral (U := U) (g := g) (p := p) (m := m) (b := b) S nu ze Sf iota pl As :=
-~~~
+In this directory, [LayerDegree.DegreeComparison](DegreeComparison.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RootDegree.lean](RootDegree.lean#L94) at line 94
+- $\lbrace X : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem layer_root_degree_bound : UltralimitFunctionField.RootDegreeBoundInLayer := by
-~~~
+- $\lbrace r : \mathbb{N} \rbrace$
+
+- $( f : \mathsf{Fin} \thinspace r \to X )$
+
+The conclusion is
+
+$$
+( \mathsf{Set} . \mathsf{range} \thinspace f ) . \mathsf{ncard} \le r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ncard_range_fin_le
+    {X : Type}
+    {r : ℕ}
+    (f : Fin r → X) :
+    (Set.range f).ncard ≤ r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Generators"]
+    m1["DegreeComparison"]
+    m2["GeneralInduction"]
+    m3["Degree"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LayerDegree.Generators](Generators.lean) · [LayerDegree.DegreeComparison](DegreeComparison.lean) · [LimitLayers.GeneralInduction](../LimitLayers/GeneralInduction.lean) · [GaloisGerms.Degree](../../FieldTheory/GaloisGerms/Degree.lean) · [LayerDegree.Main](Main.lean)
 
 ## Files here
 
@@ -60,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 2 | [LayerDegree/Main](Main.lean) → [Ultraproduct/LimitStatements](../../Assembly/Ultraproduct/LimitStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

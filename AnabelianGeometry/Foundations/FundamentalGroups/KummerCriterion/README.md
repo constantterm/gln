@@ -16,17 +16,62 @@ One exit from this directory is [ValuationSubrings](ValuationSubrings.lean), imp
 
 [KummerCriterion/ValuationSubrings](ValuationSubrings.lean) → [FibreOfPlace/Multiplicity](../../Curves/FibreOfPlace/Multiplicity.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ValuationSubrings.lean](ValuationSubrings.lean#L15) at line 15
+## Statement of `valuation_eq_iff_mul_inv_mem`
 
-~~~lean
-theorem valuationSubring_comap_ne_top_of_isAlgebraic₅ {F E : Type} [Field F] [Field E] [Algebra F E] [Algebra.IsAlgebraic F E]
-~~~
+In this directory, [KummerCriterion.ValuationSubrings](ValuationSubrings.lean#L7) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PlaceTransfer.lean](PlaceTransfer.lean#L28) at line 28
+- $\lbrace E : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem placeTransfer_of_limitLayerGenusOfGermsGeneral (hGen : LimitLayerGenusOfGermsGeneral (U := U) (g := g) (p := p) (m := m) (b := b) S nu ze Sf iota pl As) :
-~~~
+- $[ \mathsf{Field} \thinspace E ]$
+
+- $( W : \mathbf{N1} \thinspace E )$
+
+- $\lbrace a \thinspace b : E \rbrace$
+
+- $( \mathsf{ha} : a \ne 0 )$
+
+- $( \mathsf{hb} : b \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+W . \mathsf{valuation} \thinspace a = W . \mathsf{valuation} \thinspace b \leftrightarrow a \cdot b^{-1} \in W \land b \cdot a^{-1} \in W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_eq_iff_mul_inv_mem
+    {E : Type}
+    [Field E]
+    (W : ValuationSubring E)
+    {a b : E}
+    (ha : a ≠ 0)
+    (hb : b ≠ 0) :
+    W.valuation a = W.valuation b ↔ a * b⁻¹ ∈ W ∧ b * a⁻¹ ∈ W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ValuationSubrings"]
+    m1["LimitPlaces"]
+    m2["Multiplicity"]
+    m3["FiniteSubfield"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[KummerCriterion.ValuationSubrings](ValuationSubrings.lean) · [KummerCriterion.LimitPlaces](LimitPlaces.lean) · [FibreOfPlace.Multiplicity](../../Curves/FibreOfPlace/Multiplicity.lean) · [PointsOverFiniteFields.FiniteSubfield](../../Curves/PointsOverFiniteFields/FiniteSubfield.lean)
 
 ## Files here
 
@@ -67,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [KummerCriterion/PlaceTransfer](PlaceTransfer.lean) → [Ultraproduct/LimitStatements](../../Assembly/Ultraproduct/LimitStatements.lean) |
 | LayerStabilizers | 2 | [KummerCriterion/LimitPlaces](LimitPlaces.lean) → [LayerStabilizers/Main](../LayerStabilizers/Main.lean) |
 | KummerBounds | 1 | [KummerCriterion/FiniteLayer](FiniteLayer.lean) → [KummerBounds/OrderDivisibility](../KummerBounds/OrderDivisibility.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

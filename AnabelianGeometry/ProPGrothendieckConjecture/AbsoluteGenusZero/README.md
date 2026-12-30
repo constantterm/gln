@@ -16,17 +16,47 @@ One exit from this directory is [ConstantExtension/FieldExtension](ConstantExten
 
 [ConstantExtension/FieldExtension](ConstantExtension/FieldExtension.lean) → [PadicCurves/ClosedConstants](../Birational/PadicCurves/ClosedConstants.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ConstantExtension/FieldExtension.lean](ConstantExtension/FieldExtension.lean#L68) at line 68
+## Statement of `SameCuspClass.iff`
 
-~~~lean
-theorem exists_constant_extension_trdeg_one {k k' K : Type} [Field k] [IsAlgClosed k] [Field k'] [IsAlgClosed k'] [Field K] [Algebra k K] (ι : k →+* k') :
-~~~
+In this directory, [AbsoluteGenusZero.CrossRatioCovering](CrossRatioCovering.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MarkedLine/IntegerPoints.lean](MarkedLine/IntegerPoints.lean#L55) at line 55
+- $( h : \mathsf{SameCuspClass} \thinspace O \thinspace a \thinspace b )$
 
-~~~lean
-theorem exists_marked_line_integer_points (p : ℕ) [Fact p.Prime] (F k : Type) [Field F] [Field k] [Algebra F k] [Normal F k] [CharZero k] [IsAlgClosed k] :
-~~~
+The conclusion is
+
+$$
+\mathsf{SameCuspClass} \thinspace O \thinspace c \thinspace a \leftrightarrow \mathsf{SameCuspClass} \thinspace O \thinspace c \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem SameCuspClass.iff
+    (h : SameCuspClass O a b) :
+    SameCuspClass O c a ↔ SameCuspClass O c b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CuspSteps"]
+    m1["CrossRatioCovering"]
+    m2["CuspidalDivisorRoots"]
+    m3["InvariantCharacter"]
+    m4["ClassPreservingMaps"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[AbsoluteGenusZero.CuspSteps](CuspSteps.lean) · [AbsoluteGenusZero.CrossRatioCovering](CrossRatioCovering.lean) · [CuspCoordinates.CuspidalDivisorRoots](CuspCoordinates/CuspidalDivisorRoots.lean) · [CharacterTransfer.InvariantCharacter](CharacterTransfer/InvariantCharacter.lean) · [AbsoluteGenusZero.ClassPreservingMaps](ClassPreservingMaps.lean)
 
 ## Subdirectories
 
@@ -129,5 +159,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LemmasOne | 27 | [CoveringCorrespondences/DualIdempotents](CoveringCorrespondences/DualIdempotents.lean) → [SectionTwo/Part08](../LemmasOne/SectionTwo/Part08.lean) |
 | FourPuncturedLine | 21 | [AbsoluteGenusZero/ConjugationByMap](ConjugationByMap.lean) → [ConstantFieldExtension/AutomorphismTransport](../FourPuncturedLine/ConstantFieldExtension/AutomorphismTransport.lean) |
 | HyperbolicCurves | 12 | [ConstantExtensionStabilizers/Main](ConstantExtensionStabilizers/Main.lean) → [Automorphisms/CountingHomomorphisms](../HyperbolicCurves/AffineCurves/Automorphisms/CountingHomomorphisms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

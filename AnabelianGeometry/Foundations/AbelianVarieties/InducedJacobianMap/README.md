@@ -16,17 +16,49 @@ One exit from this directory is [Part01](Part01.lean), imported by [AbelianVarie
 
 [InducedJacobianMap/Part01](Part01.lean) → [MorphismConstruction/BasePoint](../MorphismConstruction/BasePoint.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L63) at line 63
+## Statement of `jacobianMapOverBase_of`
 
-~~~lean
-theorem gs_divisor_push_comm {C : Cv K Ω} (h0 : C.IsCurveModel) (σ : Ω ≃ₐ[K] Ω) (hσ : ∀ c ∈ k0 K k Ω, σ c = c)
-~~~
+In this directory, [InducedJacobianMap.Rationality](Rationality.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part04.lean](Part04.lean#L42) at line 42
+- $( \mathsf{hJ8} : \mathsf{J8} )$
 
-~~~lean
-theorem cf_push_apply (γ : C.F ≃ₐ[Ω] C.F) (V : C.CurvePlace₂) (t : C.F) (j : ℤ) (f : C.F) :
-~~~
+Here $\mathbf{N1}$ denotes `JacobianMapOverBase`.
+
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem jacobianMapOverBase_of
+    (hJ8 : J8) :
+    JacobianMapOverBase
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["Rationality"]
+    m2["DegreeInvariance"]
+    m3["Part04"]
+    m4["BasePoint"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[InducedJacobianMap.Part01](Part01.lean) · [InducedJacobianMap.Rationality](Rationality.lean) · [InducedJacobianMap.DegreeInvariance](DegreeInvariance.lean) · [InducedJacobianMap.Part04](Part04.lean) · [MorphismConstruction.BasePoint](../MorphismConstruction/BasePoint.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Curves | 2 | [InducedJacobianMap/Part01](Part01.lean) → [GenericPointPairs/GaloisSwap](../../Curves/GenericPointPairs/GaloisSwap.lean) |
 | MorphismConstruction | 1 | [InducedJacobianMap/Part01](Part01.lean) → [MorphismConstruction/BasePoint](../MorphismConstruction/BasePoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

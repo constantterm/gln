@@ -16,17 +16,49 @@ One exit from this directory is [AutomorphicRepresentations/Functoriality](Autom
 
 [AutomorphicRepresentations/Functoriality](AutomorphicRepresentations/Functoriality.lean) → [ReciprocityModels/Hypotheses](../../../Results/Clauses/NumberFields/ReciprocityModels/Hypotheses.lean) → [ReciprocityModels/Main](../../../Results/Clauses/NumberFields/ReciprocityModels/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [AutomorphicRepresentations/Functoriality.lean](AutomorphicRepresentations/Functoriality.lean#L32) at line 32
+## Statement of `tensor_comm_locOf`
 
-~~~lean
-theorem allChecksOf (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : AllChecks :=
-~~~
+In this subtree, [LocalGlobal.RegularParameters](LocalGlobal/RegularParameters.lean#L320) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalGlobal/SymmetricPowerTwists.lean](LocalGlobal/SymmetricPowerTwists.lean#L169) at line 169
+- $( a \thinspace b : \mathsf{IrrF} \thinspace x )$
 
-~~~lean
-theorem gN0 : AutomorphicRepComparison.MonodromyZeroOnModel := fun k _ K _ _ σ v n V φ H h => by
-~~~
+The conclusion is
+
+$$
+( \mathsf{locOf} \thinspace x ) . \mathsf{ten} \thinspace a \thinspace b = ( \mathsf{locOf} \thinspace x ) . \mathsf{ten} \thinspace b \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tensor_comm_locOf
+    (a b : IrrF x) :
+    (locOf x).ten a b = (locOf x).ten b a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SymmetricPowerTwists"]
+    m1["RegularParameters"]
+    m2["WeilDeligneOperations"]
+    m3["Lemmas"]
+    m4["Hypotheses"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalGlobal.SymmetricPowerTwists](LocalGlobal/SymmetricPowerTwists.lean) · [LocalGlobal.RegularParameters](LocalGlobal/RegularParameters.lean) · [LocalGlobal.WeilDeligneOperations](LocalGlobal/WeilDeligneOperations.lean) · [RankOne.Lemmas](../../SmallRank/AutomorphicForms/RankOne/Lemmas.lean) · [AutomorphicRepresentations.Hypotheses](AutomorphicRepresentations/Hypotheses.lean) · [LocalGlobal.Main](LocalGlobal/Main.lean)
 
 ## Subdirectories
 
@@ -61,5 +93,3 @@ theorem gN0 : AutomorphicRepComparison.MonodromyZeroOnModel := fun k _ K _ _ σ 
 | AutomorphicForms | 13 | [LocalGlobal/InductionUniqueness](LocalGlobal/InductionUniqueness.lean) → [AdjointLift/FrobeniusEigenvalues](../AutomorphicForms/AdjointLift/FrobeniusEigenvalues.lean) |
 | LFunctions | 10 | [AutomorphicRepresentations/CuspidalityCriteria](AutomorphicRepresentations/CuspidalityCriteria.lean) → [CompletedLFunctions/Contragredient](../LFunctions/CompletedLFunctions/Contragredient.lean) |
 | AdmissibleClasses | 9 | [AdmissibleFields/Clauses](AdmissibleFields/Clauses.lean) → [MainClauses/Statement](../../AdmissibleClasses/MainClauses/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [TriangularLevelData/Main](TriangularLevelData/M
 
 [TriangularLevelData/Main](TriangularLevelData/Main.lean) → [Control/Levels](../../AllFields/Lifts/Classicality/Control/Levels.lean) → … 11 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [TriangularLevelData/Main.lean](TriangularLevelData/Main.lean#L102) at line 102
+## Statement of `offDiagScaling_zero`
 
-~~~lean
-theorem ArtinAllFieldsProofs.P3_11.p2DataH_holds : ArtinAllFieldsProofs.P3_11.P2DataH := by
-~~~
+In this subtree, [TriangularLevelData.Contraction](TriangularLevelData/Contraction.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TriangularLevelData/CompactOpen.lean](TriangularLevelData/CompactOpen.lean#L92) at line 92
+- $( c : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace A )$
 
-~~~lean
-theorem exists_small [Fact p.Prime] : ∃ x : AutomorphicRepresentationsGL.FiniteAdeles₄ E, Tendsto (fun l : ℕ => x ^ l) atTop (𝓝 0) ∧
-~~~
+The conclusion is
+
+$$
+\mathsf{scale}_{3} \thinspace 0 \thinspace c = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem offDiagScaling_zero
+    (c : Matrix (Fin N) (Fin N) A) :
+    scale₃ 0 c = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ReductionTheoryPGL2"]
+    m1["Contraction"]
+    m2["DiagonalConjugation"]
+    m3["Main"]
+    m4["OpenCompactLevel"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[ArithmeticGroups.ReductionTheoryPGL2](../../../Functoriality/SmallRank/GroupTheory/ArithmeticGroups/ReductionTheoryPGL2.lean) · [TriangularLevelData.Contraction](TriangularLevelData/Contraction.lean) · [TriangularLevelData.DiagonalConjugation](TriangularLevelData/DiagonalConjugation.lean) · [TriangularLevelData.Main](TriangularLevelData/Main.lean) · [CohomologyLattice.OpenCompactLevel](../../GaloisFields/Families/CohomologyLattice/OpenCompactLevel.lean)
 
 ## Subdirectories
 
@@ -55,5 +85,3 @@ theorem exists_small [Fact p.Prime] : ∃ x : AutomorphicRepresentationsGL.Finit
 | RepresentationTheory | 3 | [TriangularLevelData/Defs](TriangularLevelData/Defs.lean) → [IntegralHighestWeight/Statement](../RepresentationTheory/IntegralHighestWeight/Statement.lean) |
 | AllFields | 2 | [TriangularLevelData/Main](TriangularLevelData/Main.lean) → [Control/Levels](../../AllFields/Lifts/Classicality/Control/Levels.lean) |
 | EveryField | 1 | [TriangularLevelData/CompactOpen](TriangularLevelData/CompactOpen.lean) → [DualTwist/RepresentationExtension](../EveryField/Automorphy/DualTwist/RepresentationExtension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

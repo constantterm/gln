@@ -16,17 +16,45 @@ One exit from this directory is [WittUnit](WittUnit.lean), imported by [LFunctio
 
 [SelfDualVolume/WittUnit](WittUnit.lean) → [KatzMeasure/Cocycle](../../LFunctions/KatzMeasure/Cocycle.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WittUnit.lean](WittUnit.lean#L81) at line 81
+## Statement of `exists_small_le`
 
-~~~lean
-theorem ArtinAllFieldsProofs.Z.X.headUnit_holds : ArtinAllFieldsProofs.Z.X.HeadUnit := by
-~~~
+In this directory, [SelfDualVolume.DualLatticeVolume](DualLatticeVolume.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CompletionEmbeddings.lean](CompletionEmbeddings.lean#L77) at line 77
+- $( \mathsf{cG} : \mathsf{Continuous} \thinspace G )$
 
-~~~lean
-theorem induces_mem_phi {E : Type} [Field E] [NumberField E] {ιE : E →+* ℂ} (hs : ArtinAllFieldsProofs.Z.Std ι E ιE) [Algebra E k]
-~~~
+The conclusion is
+
+$$
+\exists m : \mathbb{N} , m \ne 0 \land \mathsf{small} \thinspace V \thinspace m \le \mathsf{lattice} \thinspace P \thinspace V \thinspace G
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_small_le
+    (cG : Continuous G) :
+    ∃ m : ℕ, m ≠ 0 ∧ small V m ≤ lattice P V G
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmallLatticeIndex"]
+    m1["DualLatticeVolume"]
+    m2["WittUnit"]
+    m3["Cocycle"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SelfDualVolume.SmallLatticeIndex](SmallLatticeIndex.lean) · [SelfDualVolume.DualLatticeVolume](DualLatticeVolume.lean) · [SelfDualVolume.WittUnit](WittUnit.lean) · [KatzMeasure.Cocycle](../../LFunctions/KatzMeasure/Cocycle.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LFunctions | 2 | [SelfDualVolume/WittUnit](WittUnit.lean) → [KatzMeasure/Cocycle](../../LFunctions/KatzMeasure/Cocycle.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,44 @@ One exit from this directory is [PolynomialRanks](PolynomialRanks.lean), importe
 
 [Koszul/PolynomialRanks](PolynomialRanks.lean) → [Local/HilbertPolynomial](../Local/HilbertPolynomial.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PolynomialRanks.lean](PolynomialRanks.lean#L77) at line 77
+## Statement of `exact_iff_short`
 
-~~~lean
-theorem Regular.exists_poly {E : Graded sec D} (r : E.Regular x) (h : ∀ j i, x j i ∈ sec (Pi.single j 1)) :
-~~~
+In this directory, [Koszul.Pencil](Pencil.lean#L82) gives the following theorem. Section variables and instances remain in scope.
 
-From [LongExactSequence.lean](LongExactSequence.lean#L132) at line 132
+The conclusion is
 
-~~~lean
-theorem Regular.quot (m : A.graded.Regular x ε) (b : B.graded.Regular x η) (h : ∀ j i, x j i ∈ sec (Pi.single j 1))
-~~~
+$$
+E . \mathsf{Exact} \thinspace d \thinspace s \leftrightarrow \forall a , a + d + d \le D \to E . \mathsf{Short} \thinspace s \thinspace a \thinspace ( a + d ) \thinspace ( a + d + d )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exact_iff_short :
+    E.Exact d s ↔ ∀ a, a + d + d ≤ D → E.Short s a (a + d) (a + d + d)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LongExactSequence"]
+    m1["Pencil"]
+    m2["SubquotientSlicing"]
+    m3["PencilHomology"]
+    m4["Twists"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Koszul.LongExactSequence](LongExactSequence.lean) · [Koszul.Pencil](Pencil.lean) · [Cuts.SubquotientSlicing](../Cuts/SubquotientSlicing.lean) · [Homology.PencilHomology](../Cover/Homology/PencilHomology.lean) · [Heart.Twists](../Heart/Twists.lean)
 
 ## Files here
 
@@ -57,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Heart | 4 | [Koszul/Basic](Basic.lean) → [Heights/Twists](../Heart/Heights/Twists.lean) |
 | Cuts | 2 | [Koszul/LongExactSequence](LongExactSequence.lean) → [Cuts/SubquotientSlicing](../Cuts/SubquotientSlicing.lean) |
 | Local | 2 | [Koszul/PolynomialRanks](PolynomialRanks.lean) → [Local/HilbertPolynomial](../Local/HilbertPolynomial.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

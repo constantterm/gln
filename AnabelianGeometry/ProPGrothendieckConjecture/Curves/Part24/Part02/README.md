@@ -16,17 +16,52 @@ One exit from this directory is [Part03](Part03.lean), imported by [Part05/Lemma
 
 [Part02/Part03](Part03.lean) → [Lemmas/Part04](../../../LemmasTwo/Part26/Part05/Lemmas/Part04.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part03.lean](Part03.lean#L7) at line 7
+## Statement of `inv_pow_mul_pow_mem_level_iff`
 
-~~~lean
-theorem enoughLayersLemma_holds : EnoughLayersLemma := enoughLayersLemma_of_freeClassesOnHighLevels freeClassesOnHighLevels_holds r2_holds
-~~~
+In this directory, [Part02.Part02](Part02.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part04.lean](Part04.lean#L117) at line 117
+- $( h : ( \tau \thinspace t ) . \mathsf{toAdd} = 1 )$
 
-~~~lean
-theorem l2_of : L2 := by
-~~~
+- $( i \thinspace j : \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `LevelSubgroupAt`.
+
+The conclusion is
+
+$$
+( t^{i} )^{-1} \cdot t^{j} \in \mathbf{N1} \thinspace \tau \thinspace k \leftrightarrow ( i : \mathsf{ZMod} \thinspace ( p^{k} ) ) = j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inv_pow_mul_pow_mem_level_iff
+    (h : (τ t).toAdd = 1)
+    (i j : ℕ) :
+    (t ^ i)⁻¹ * t ^ j ∈ LevelSubgroupAt τ k ↔ (i : ZMod (p ^ k)) = j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part06"]
+    m1["Part02"]
+    m2["Part03"]
+    m3["Part15"]
+    m4["Part12"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Part02.Part06](Part06.lean) · [Part02.Part02](Part02.lean) · [Part02.Part03](Part03.lean) · [Lemmas.Part15](../../../LemmasTwo/Part26/Part02/Lemmas/Part15.lean) · [Lemmas.Part12](../../../LemmasTwo/Part26/Part07/Lemmas/Part12.lean)
 
 ## Files here
 
@@ -61,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LemmasTwo | 5 | [Part02/Part03](Part03.lean) → [Lemmas/Part04](../../../LemmasTwo/Part26/Part05/Lemmas/Part04.lean) |
 | Part06 | 3 | [Part02/Part01](Part01.lean) → [Part06/Part06](../../Part06/Part06.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

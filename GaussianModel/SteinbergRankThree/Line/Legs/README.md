@@ -16,17 +16,50 @@ One exit from this directory is [TwoLegFunction](TwoLegFunction.lean), imported 
 
 [Legs/TwoLegFunction](TwoLegFunction.lean) → [SmallSubfields/Main](../SmallSubfields/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TwoLegFunction.lean](TwoLegFunction.lean#L65) at line 65
+## Statement of `exists_pow_mem`
 
-~~~lean
-theorem exists_legs {𝔭 : ℕ → Place F} (a : IsLimit div 𝒰 (fun m => primeClass (𝔭 m)) R N V A) (law : B.IsTrue N div) (prime : ∀ m, (pnorm (𝔭 m)).Prime)
-~~~
+In this directory, [Legs.Periods](Periods.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L9) at line 9
+- $( o : \mathsf{IsOpen} \thinspace ( G : \mathsf{Set} \thinspace Z ) )$
 
-~~~lean
-class Squares : Prop where
-~~~
+- $( u : Z )$
+
+The conclusion is
+
+$$
+\exists n : \mathbb{N} , n \ne 0 \land u^{n} \in G
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_pow_mem
+    (o : IsOpen (G : Set Z))
+    (u : Z) :
+    ∃ n : ℕ, n ≠ 0 ∧ u ^ n ∈ G
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Periods"]
+    m2["Interpolation"]
+    m3["ConstantLeg"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[WeilGroup.Defs](../../Shimura/WeilGroup/Defs.lean) · [Legs.Periods](Periods.lean) · [Square.Interpolation](../../../MaassForms/TwoLegs/Square/Interpolation.lean) · [Legs.ConstantLeg](ConstantLeg.lean) · [Dilation.Main](../Dilation/Main.lean)
 
 ## Files here
 
@@ -61,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SmallSubfields | 2 | [Legs/ConstantLeg](ConstantLeg.lean) → [SmallSubfields/FaithfulFields](../SmallSubfields/FaithfulFields.lean) |
 | Dilation | 1 | [Legs/Periods](Periods.lean) → [Dilation/Main](../Dilation/Main.lean) |
 | Theta | 1 | [Legs/Defs](Defs.lean) → [Theta/Rationality](../Theta/Rationality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

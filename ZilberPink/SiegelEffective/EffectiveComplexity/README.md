@@ -16,17 +16,44 @@ One exit from this directory is [RationalMatrixSpaces](RationalMatrixSpaces.lean
 
 [EffectiveComplexity/RationalMatrixSpaces](RationalMatrixSpaces.lean) → [MumfordTate/Algebra](../../../AbelianVarieties/UniformBounds/MumfordTate/Algebra.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [RationalMatrixSpaces.lean](RationalMatrixSpaces.lean#L117) at line 117
+## Statement of `effectivePeriodTheorem_of`
 
-~~~lean
-theorem z2n (r : R1) : Z2n := fun ι _ _ R₀ hR hκ => by
-~~~
+In this directory, [EffectiveComplexity.PeriodTheorem](PeriodTheorem.lean#L26) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L244) at line 244
+Here $\mathbf{N1}$ denotes `EffectivePeriodTheorem`.
 
-~~~lean
-theorem T6n_of (f : Frame) (rd : N.SiegelReductionExplicit) : T6n := fun g R₀ hR hκ => by
-~~~
+The conclusion is
+
+$$
+\mathsf{A1} \to \mathsf{C2} \to \mathsf{C4} \to \mathsf{C5} \to \mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem effectivePeriodTheorem_of :
+    A1 → C2 → C4 → C5 → EffectivePeriodTheorem
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AuxiliaryParameter"]
+    m1["PeriodTheorem"]
+    m2["Main"]
+    m3["Preliminaries"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[EffectiveComplexity.AuxiliaryParameter](AuxiliaryParameter.lean) · [EffectiveComplexity.PeriodTheorem](PeriodTheorem.lean) · [EffectiveComplexity.Main](Main.lean) · [Assembly.Preliminaries](../Assembly/Preliminaries.lean)
 
 ## Files here
 
@@ -61,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelianVarieties | 2 | [EffectiveComplexity/RationalMatrixSpaces](RationalMatrixSpaces.lean) → [LatticeBounds/Projection](../../../AbelianVarieties/UniformBounds/LatticeBounds/Projection.lean) |
 | Assembly | 1 | [EffectiveComplexity/Main](Main.lean) → [Assembly/Preliminaries](../Assembly/Preliminaries.lean) |
 | ShimuraEffective | 1 | [EffectiveComplexity/RationalMatrixSpaces](RationalMatrixSpaces.lean) → [GaloisOrbits/RationalSubspaceSize](../../ShimuraEffective/GaloisOrbits/RationalSubspaceSize.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

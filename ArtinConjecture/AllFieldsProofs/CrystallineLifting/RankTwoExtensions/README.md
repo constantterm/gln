@@ -16,17 +16,44 @@ One exit from this directory is [LatticeBasis](LatticeBasis.lean), imported by [
 
 [RankTwoExtensions/LatticeBasis](LatticeBasis.lean) → [Statements/LeavingOrdinaryComponent](../../DeformationComponents/Statements/LeavingOrdinaryComponent.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LatticeBasis.lean](LatticeBasis.lean#L88) at line 88
+## Statement of `exists_frobenius_degree_two`
 
-~~~lean
-theorem period_pow {ν : Γ p → (Qp p)ˣ} {τ τ' : ArtinSoluble.P.BdRScalarExtension p} (hτ' : τ' ∈ ArtinSoluble.P.DeRhamPeriods₂.ee p) (h1 : τ * τ' = 1)
-~~~
+In this directory, [RankTwoExtensions.CrystallineCharacters](CrystallineCharacters.lean#L62) gives the following theorem. Section variables and instances remain in scope.
 
-From [Crystallinity.lean](Crystallinity.lean#L188) at line 188
+The conclusion is
 
-~~~lean
-theorem coef {K : IntermediateField ℚ_[p] (PadicAlgCl p)} (hBB : B * B' = 1) (hI : IsExtensionInPeriodBasis H η c B R)
-~~~
+$$
+\exists g \in ( \mathsf{K2} \thinspace p ) . \mathsf{fixingSubgroup} , \mathsf{Deg} \thinspace g \thinspace 0 \thinspace 2
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_frobenius_degree_two :
+    ∃ g ∈ (K2 p).fixingSubgroup, Deg g 0 2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SpecialFibre"]
+    m1["CrystallineCharacters"]
+    m2["Statement"]
+    m3["FrobeniusInvariants"]
+    m4["Crystallinity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PotentialDiagonalisability.SpecialFibre](../../../../Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/SpecialFibre.lean) · [RankTwoExtensions.CrystallineCharacters](CrystallineCharacters.lean) · [CrystallineFrobenius.Statement](../../../../Reciprocity/RegularWeight/PadicHodgeTheory/CrystallineFrobenius/Statement.lean) · [PeriodRings.FrobeniusInvariants](../../../SolubleLayers/PadicPeriods/PeriodRings/FrobeniusInvariants.lean) · [RankTwoExtensions.Crystallinity](Crystallinity.lean)
 
 ## Files here
 
@@ -55,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 1 | [RankTwoExtensions/LatticeBasis](LatticeBasis.lean) → [Statements/LeavingOrdinaryComponent](../../DeformationComponents/Statements/LeavingOrdinaryComponent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

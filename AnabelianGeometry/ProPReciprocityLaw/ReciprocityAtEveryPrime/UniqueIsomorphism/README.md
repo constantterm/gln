@@ -16,17 +16,49 @@ One exit from this directory is [Statement](Statement.lean), imported by [Result
 
 [UniqueIsomorphism/Statement](Statement.lean) → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L16) at line 16
+## Statement of `galois_symm`
 
-~~~lean
-theorem comp_inv_left_eq_iff (u : C ≅ C') {T Y : Scheme} (y : T ⟶ Y) (π : Y ⟶ C'.left) (x : T ⟶ C.left) :
-~~~
+In this directory, [UniqueIsomorphism.FunctionFieldIsomorphisms](FunctionFieldIsomorphisms.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CurveIsUniqueUpToUniqueIso.lean](CurveIsUniqueUpToUniqueIso.lean#L8) at line 8
+- $( s : \mathsf{Gal} ( D^{\prime} . \Omega / D^{\prime} . F ) )$
 
-~~~lean
-theorem curveIsUniqueUpToUniqueIso : CurveIsUniqueUpToUniqueIso :=
-~~~
+The conclusion is
+
+$$
+\alpha . \mathsf{galois} \thinspace ( \alpha . \mathsf{symm} . \mathsf{galois} \thinspace s ) = s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem galois_symm
+    (s : Gal(D'.Ω/D'.F)) :
+    α.galois (α.symm.galois s) = s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Curves"]
+    m1["FunctionField<br/>Isomorphisms"]
+    m2["Places"]
+    m3["Comparison"]
+    m4["IsomorphismsOfModels"]
+    m5["GeometricPaths"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Complements.Curves](../../../ReciprocityLaw/Complements/Curves.lean) · [UniqueIsomorphism.FunctionFieldIsomorphisms](FunctionFieldIsomorphisms.lean) · [Layers.Places](../../../ReciprocityLaw/Layers/Places.lean) · [Schemes.Comparison](../../../ReciprocityLaw/Schemes/Comparison.lean) · [UniqueIsomorphism.IsomorphismsOfModels](IsomorphismsOfModels.lean) · [UniqueIsomorphism.GeometricPaths](GeometricPaths.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Results | 2 | [UniqueIsomorphism/CurveIsUniqueUpToUniqueIso](CurveIsUniqueUpToUniqueIso.lean) → [Results/Main](../../../../Results/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

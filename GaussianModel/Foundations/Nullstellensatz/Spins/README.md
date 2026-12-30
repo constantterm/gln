@@ -16,17 +16,47 @@ One exit from this directory is [Power](Power.lean), imported by [Existence/Flag
 
 [Spins/Power](Power.lean) → [Flags/Defs](../../Existence/Flags/Defs.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Power.lean](Power.lean#L144) at line 144
+## Statement of `exists_ofFin`
 
-~~~lean
-theorem statePower_add {e : ℕ} {π : Perm ℕ} (k : ∀ n < e, π n = d + n) :
-~~~
+In this directory, [Spins.Basic](Basic.lean#L91) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Limit.lean](Limit.lean#L170) at line 170
+- $( h : \forall n \ge m , \pi \thinspace n = n )$
 
-~~~lean
-theorem isState [Λ.Termwise] {y : ∀ i, RankOneConstantFlag (K i)} {v} (h : Λ.FlagLim y v) (k : ∀ i, IsState S (y i)) : IsState S v :=
-~~~
+The conclusion is
+
+$$
+\exists k : \mathsf{Perm} \thinspace ( \mathsf{Fin} \thinspace m ) , \mathsf{ofFin} \thinspace k = \pi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ofFin
+    (h : ∀ n ≥ m, π n = n) :
+    ∃ k : Perm (Fin m), ofFin k = π
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MeanField"]
+    m1["Basic"]
+    m2["Power"]
+    m3["ApproximateCocycle"]
+    m4["Marginal"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Nullstellensatz.MeanField](../../Statement/Nullstellensatz/MeanField.lean) · [Spins.Basic](Basic.lean) · [Spins.Power](Power.lean) · [CocycleCorrection.ApproximateCocycle](../CocycleCorrection/ApproximateCocycle.lean) · [DeFinetti.Marginal](../DeFinetti/Marginal.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MeanField | 3 | [Spins/Limit](Limit.lean) → [MeanField/ClosedSystems](../MeanField/ClosedSystems.lean) |
 | CavityMethod | 2 | [Spins/Limit](Limit.lean) → [CavityMethod/RootExistence](../CavityMethod/RootExistence.lean) |
 | FiniteCovers | 2 | [Spins/Pairings](Pairings.lean) → [SmallSubspaces/ApproximateModule](../../../FiniteCovers/Shadows/SmallSubspaces/ApproximateModule.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

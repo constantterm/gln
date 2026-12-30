@@ -16,17 +16,52 @@ One exit from this directory is [Places](Places.lean), imported by [AllRanks/Lim
 
 [ToricClasses/Places](Places.lean) → [Limit/Main](../Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Places.lean](Places.lean#L96) at line 96
+## Statement of `mono`
 
-~~~lean
-theorem val_mirror (p : o.Place) : p.mirror.chain.val = p.chain.val.comp Exponent.exponentFieldMirror.toAddMonoidHom := AddMonoidHom.ext fun _ => p.chain.fieldMirror_G _
-~~~
+In this directory, [ToricClasses.Majorant](Majorant.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HodgeSignLimit.lean](HodgeSignLimit.lean#L39) at line 39
+- $( h : \mathsf{HasOrder} \thinspace k \thinspace c )$
 
-~~~lean
-theorem limit_sign : ∃ c ≥ 0, ∀ {A B : Type} [Fintype A] [Fintype B] {H : P → ℝ} {α : A → ℝ} {D : A → P → ℝ} {u : A → Fin n → P → ℝ}
-~~~
+- $( \mathsf{le} : k \le l )$
+
+The conclusion is
+
+$$
+\mathsf{HasOrder} \thinspace l \thinspace c \land \mathsf{maj} \thinspace l \thinspace c \le \mathsf{maj} \thinspace k \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mono
+    (h : HasOrder k c)
+    (le : k ≤ l) :
+    HasOrder l c ∧ maj l c ≤ maj k c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Majorant"]
+    m2["Defs"]
+    m3["ExponentExpansion"]
+    m4["Places"]
+    m5["PairSymmetries"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Toric.Basic](../../Toric/Basic.lean) · [ToricClasses.Majorant](Majorant.lean) · [Chain.Defs](../../Chain/Defs.lean) · [TestFunctions.ExponentExpansion](../../TestFunctions/ExponentExpansion.lean) · [ToricClasses.Places](Places.lean) · [Measure.PairSymmetries](../../../FormsAsCovers/ShtukaGraph/Measure/PairSymmetries.lean)
 
 ## Files here
 
@@ -66,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FormsAsCovers | 2 | [ToricClasses/Majorant](Majorant.lean) → [Measure/PairSymmetries](../../../FormsAsCovers/ShtukaGraph/Measure/PairSymmetries.lean) |
 | VarietyProperties | 2 | [ToricClasses/Places](Places.lean) → [VarietyProperties/Positivity](../../VarietyProperties/Positivity.lean) |
 | TensorProducts | 1 | [ToricClasses/Majorant](Majorant.lean) → [FibreProduct/Lift](../../../TensorProducts/FibreProduct/Lift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

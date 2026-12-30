@@ -16,17 +16,59 @@ One exit from this directory is [TowerUniqueness](TowerUniqueness.lean), importe
 
 [VirtualCurves/TowerUniqueness](TowerUniqueness.lean) → [GroupOfPairs/Defs](../GroupOfPairs/Defs.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TowerUniqueness.lean](TowerUniqueness.lean#L36) at line 36
+## Statement of `vcAgree_all`
 
-~~~lean
-theorem virtualCurveTower_of_witnessUnique (h : virtualCurveTowerWitnessUnique) : vcTowGSt := by
-~~~
+In this directory, [VirtualCurves.GroupInduction](GroupInduction.lean#L100) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GroupInduction.lean](GroupInduction.lean#L110) at line 110
+- $\lbrace V : \mathbf{N1} \thinspace l \rbrace$
 
-~~~lean
-theorem virtualCurve_group_induction {V : VirtualCurveGroupData l} {e0 : V.DD} (L : VcLeaves V e0) (hl : l.Prime) (hn : 1 ≤ V.n) :
-~~~
+- $\lbrace \mathsf{e0} : V . \mathsf{DD} \rbrace$
+
+- $( L : \mathsf{VcLeaves} \thinspace V \thinspace \mathsf{e0} )$
+
+- $( \mathsf{hl} : l . \mathsf{Prime} )$
+
+- $( \mathsf{hn} : 1 \le V . n )$
+
+Here $\mathbf{N1}$ denotes `VirtualCurveGroupData`.
+
+The conclusion is
+
+$$
+\forall j , 1 \le j \to \mathsf{vcAgree} \thinspace V \thinspace \mathsf{e0} \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem vcAgree_all
+    {V : VirtualCurveGroupData l}
+    {e0 : V.DD}
+    (L : VcLeaves V e0)
+    (hl : l.Prime)
+    (hn : 1 ≤ V.n) :
+    ∀ j, 1 ≤ j → vcAgree V e0 j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Pushforward"]
+    m1["GroupInduction"]
+    m2["TowerGenusZero"]
+    m3["Statements"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[SectionDatum.Pushforward](../SectionDatum/Pushforward.lean) · [VirtualCurves.GroupInduction](GroupInduction.lean) · [VirtualCurves.TowerGenusZero](TowerGenusZero.lean) · [MultiplicityOneTower.Statements](../MultiplicityOneTower/Statements.lean)
 
 ## Files here
 
@@ -66,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Combinatorics | 1 | [VirtualCurves/TowerUniqueness](TowerUniqueness.lean) → [IntegralTraces/PointsFromChains](../../Combinatorics/IntegralTraces/PointsFromChains.lean) |
 | Curves | 1 | [VirtualCurves/TowerArbitraryGenus](TowerArbitraryGenus.lean) → [WeightPushforward/IteratedTransport](../../Curves/WeightPushforward/IteratedTransport.lean) |
 | GroupOfPairs | 1 | [VirtualCurves/TowerUniqueness](TowerUniqueness.lean) → [GroupOfPairs/Defs](../GroupOfPairs/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

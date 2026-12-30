@@ -16,17 +16,48 @@ One exit from this directory is [Annihilator](Annihilator.lean), imported by [Un
 
 [Characters/Annihilator](Annihilator.lean) → [BasedRings/VandermondeDivisibility](../VandermondeDivisibility.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Annihilator.lean](Annihilator.lean#L66) at line 66
+## Statement of `rel`
 
-~~~lean
-theorem basedRingOmegaBound_holds : BasedRingOmegaStatement := fun n D L ⟨δ, a, b⟩ => by
-~~~
+In this directory, [Characters.Annihilator](Annihilator.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteDetermination.lean](FiniteDetermination.lean#L57) at line 57
+- $\lbrace \kappa : \mathsf{WeightLattice} \thinspace n \rbrace$
 
-~~~lean
-theorem fg : ∃ (T : Finset B.A) (δ : B.A), L.Ψ δ ≠ 0 ∧ ∀ (χ : B.A →+* ℂ) (e : WeightLaurentPolynomials n →+* ℂ), χ δ ≠ 0 → (∀ r ∈ T, χ r = e (L.Ψ r)) → ∀ r, χ r = e (L.Ψ r) := by
-~~~
+- $( o : \kappa \ne 0 )$
+
+The conclusion is
+
+$$
+\exists \delta , L . \Psi \thinspace \delta \ne 0 \land \forall \varphi \thinspace \alpha , B . \mathsf{IsPt} \thinspace \varphi \thinspace \alpha \to \mathsf{mon} \thinspace \alpha \thinspace \kappa = 1 \to \varphi \thinspace \delta = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rel
+    {κ : WeightLattice n}
+    (o : κ ≠ 0) :
+    ∃ δ, L.Ψ δ ≠ 0 ∧ ∀ φ α, B.IsPt φ α → mon α κ = 1 → φ δ = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteDetermination"]
+    m1["Annihilator"]
+    m2["BasisCoefficients"]
+    m3["VandermondeDivisibility"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Characters.FiniteDetermination](FiniteDetermination.lean) · [Characters.Annihilator](Annihilator.lean) · [BasedRings.BasisCoefficients](../BasisCoefficients.lean) · [BasedRings.VandermondeDivisibility](../VandermondeDivisibility.lean)
 
 ## Files here
 
@@ -56,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | VandermondeDivisibility.lean | 1 | [Characters/Annihilator](Annihilator.lean) → [BasedRings/VandermondeDivisibility](../VandermondeDivisibility.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

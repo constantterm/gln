@@ -16,17 +16,47 @@ One exit from this directory is [ClosedExtension](ClosedExtension.lean), importe
 
 [BaseChange/ClosedExtension](ClosedExtension.lean) → [ThetaValues/CommonClosedField](../ThetaValues/CommonClosedField.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ClosedExtension.lean](ClosedExtension.lean#L53) at line 53
+## Statement of `le_res`
 
-~~~lean
-theorem cl_ext (hK : Algebra.trdeg K K' < Cardinal.aleph0) (hΩ : IsAlgClosed Ω)
-~~~
+In this directory, [BaseChange.UniversalDomain](UniversalDomain.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L12) at line 12
+- $( L : \mathbf{N1} \thinspace K^{\prime} \thinspace \Omega )$
 
-~~~lean
-theorem jacobianBaseChange_holds : JacobianBaseChange₂ := by
-~~~
+Here $\mathbf{N1}$ denotes `IntermediateField`, $\mathbf{N2}$ denotes `restrictScalars`.
+
+The conclusion is
+
+$$
+K^{\prime} \le L . \mathbf{N2} \thinspace K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_res
+    (L : IntermediateField K' Ω) :
+    K' ≤ L.restrictScalars K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BaseChange"]
+    m1["UniversalDomain"]
+    m2["ClosedExtension"]
+    m3["GenericPoints"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[CurvesAndJacobians.BaseChange](../../Statements/CurvesAndJacobians/BaseChange.lean) · [BaseChange.UniversalDomain](UniversalDomain.lean) · [BaseChange.ClosedExtension](ClosedExtension.lean) · [BaseChange.GenericPoints](GenericPoints.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [BaseChange/Main](Main.lean) → [CurvesAndJacobians/Main](../../Assembly/CurvesAndJacobians/Main.lean) |
 | ThetaValues | 1 | [BaseChange/ClosedExtension](ClosedExtension.lean) → [ThetaValues/CommonClosedField](../ThetaValues/CommonClosedField.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

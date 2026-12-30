@@ -16,17 +16,49 @@ One exit from this directory is [Conclusion](Conclusion.lean), imported by [Anab
 
 [Reduction/Conclusion](Conclusion.lean) → [ProPReciprocityLaw/Assembly](../Assembly.lean) → [ProPReciprocityLaw/Main](../Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Conclusion.lean](Conclusion.lean#L9) at line 9
+## Statement of `exists_theta_ne_zero`
 
-~~~lean
-theorem partsHaveGoodReduction : PartsHaveGoodReduction :=
-~~~
+In this directory, [Reduction.Theta](Theta.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Parts.lean](Parts.lean#L67) at line 67
+- $( h \Omega : \mathsf{IsPeriodMatrix} \thinspace \Omega )$
 
-~~~lean
-theorem partsHaveGoodReduction_of (criterion : GoodReductionCriterion) (torsion : TorsionIsAlgebraic) :
-~~~
+The conclusion is
+
+$$
+\exists x , \mathsf{theta} \thinspace \Omega \thinspace x \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_theta_ne_zero
+    (hΩ : IsPeriodMatrix Ω) :
+    ∃ x, theta Ω x ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Theta"]
+    m2["Analytic"]
+    m3["Transformation"]
+    m4["Fock"]
+    m5["Addition"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Family.Defs](../Family/Defs.lean) · [Reduction.Theta](Theta.lean) · [Theta.Analytic](../../TeichmullerForms/Siegel/Theta/Analytic.lean) · [Siegel.Transformation](../../TeichmullerForms/Siegel/Transformation.lean) · [Reduction.Fock](Fock.lean) · [Reduction.Addition](Addition.lean)
 
 ## Files here
 
@@ -76,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Count | 1 | [Reduction/Parts](Parts.lean) → [Members/Galois](../Count/Members/Galois.lean) |
 | Eigenforms | 1 | [Reduction/Conclusion](Conclusion.lean) → [AbelianSummands/GoodReduction](../Eigenforms/AbelianSummands/GoodReduction.lean) |
 | Family | 1 | [Reduction/PartSteps](PartSteps.lean) → [Varieties/Tate](../Family/Varieties/Tate.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/ZetaCoc
 
 [ShellUnfolding/Main](Main.lean) → [ZetaCocycle/GodementJacquetGeneric](../../Assembly/ZetaCocycle/GodementJacquetGeneric.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L4) at line 4
+## Statement of `unipotentGL_inv`
 
-~~~lean
-theorem ArtinGalois.ShellFunctionIntegrals.swapA_holds : ArtinGalois.ShellFunctionIntegrals.ShellFunctionSwap := by
-~~~
+In this directory, [ShellUnfolding.LeftEquivariance](LeftEquivariance.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ShellIntegral.lean](ShellIntegral.lean#L74) at line 74
+- $( v : \mathsf{UnipotentIndex} \thinspace n \to x . K )$
 
-~~~lean
-theorem lintegral_single_shell (D : Ms x) (G : Matrix (Fin (m + 1)) (Fin (m + 1)) x.K → ℝ≥0∞) (a : Fin (m + 1) → ℤ)
-~~~
+The conclusion is
+
+$$
+\exists u , ( \mathsf{unipotentGL}_{2} \thinspace v )^{-1} = \mathsf{unipotentGL}_{2} \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unipotentGL_inv
+    (v : UnipotentIndex n → x.K) :
+    ∃ u, (unipotentGL₂ v)⁻¹ = unipotentGL₂ u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AveragingOverUnits"]
+    m1["LeftEquivariance"]
+    m2["BlockIntegrals"]
+    m3["ShellFunction"]
+    m4["TorusShells"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ElementaryZetaIntegral.AveragingOverUnits](../../LFunctions/ElementaryZetaIntegral/AveragingOverUnits.lean) · [ShellUnfolding.LeftEquivariance](LeftEquivariance.lean) · [UnipotentUnfolding.BlockIntegrals](../UnipotentUnfolding/BlockIntegrals.lean) · [LocalZetaIntegrals.ShellFunction](../../Statements/LocalZetaIntegrals/ShellFunction.lean) · [ShellUnfolding.TorusShells](TorusShells.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunctions | 3 | [ShellUnfolding/ShellIntegral](ShellIntegral.lean) → [WhittakerShellIntegral/ReductionToTorus](../../LFunctions/WhittakerShellIntegral/ReductionToTorus.lean) |
 | Assembly | 1 | [ShellUnfolding/Main](Main.lean) → [ZetaCocycle/GodementJacquetGeneric](../../Assembly/ZetaCocycle/GodementJacquetGeneric.lean) |
 | SolubleLayers | 1 | [ShellUnfolding/Main](Main.lean) → [Assembly/GodementJacquet](../../../SolubleLayers/LinearMethod/Assembly/GodementJacquet.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Part03](Part03.lean), imported by [MeasureTheor
 
 [Parts/Part03](Part03.lean) → [HullPoints/SmallPolynomials](../MeasureTheory/HullPoints/SmallPolynomials.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part03.lean](Part03.lean#L138) at line 138
+## Statement of `IsCopyExchange.fix`
 
-~~~lean
-theorem cone_end : MeanIndependentOfCopySet.{u} ∧ OffStatement.{u} ∧ CommutatorBesideFreeSource.{u} ∧ ConstantsTimesColumns.{u} ∧ ShiftedPointFar.{u} ∧ DistanceToMeanNonexpanding.{u} ∧ ColumnShiftStatem…
-~~~
+In this directory, [Parts.Part03](Part03.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part11.lean](Part11.lean#L154) at line 154
+- $\lbrace A : \mathsf{Set} \thinspace \mathbb{N} \rbrace$
 
-~~~lean
-theorem parts_lemma125 (K : PartsDef31) (g : PartsDef26) (t : PartsDef29) (H : PartsDef30) (a : PartsDef25) (h : PartsDef28) (q : RQStmt) (x : PartsDef33) : PartsDef34 := fun k A dg 𝒮 𝒮₁ =>
-~~~
+- $\lbrace z \rbrace$
+
+The conclusion is
+
+$$
+z \in ( h . \mathsf{on} \thinspace A ) . \mathsf{Fix} \leftrightarrow \forall i \in A , \forall k \in A , s \thinspace i \thinspace k \thinspace z = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsCopyExchange.fix
+    {A : Set ℕ}
+    {z} :
+    z ∈ (h.on A).Fix ↔ ∀ i ∈ A, ∀ k ∈ A, s i k z = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EndInCone"]
+    m1["Part03"]
+    m2["Part05"]
+    m3["SmallPolynomials"]
+    m4["AllStatements"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[PeriodBound.EndInCone](../Statements/PeriodBound/EndInCone.lean) · [Parts.Part03](Part03.lean) · [Parts.Part05](Part05.lean) · [HullPoints.SmallPolynomials](../MeasureTheory/HullPoints/SmallPolynomials.lean) · [PeriodBound.AllStatements](../Assembly/PeriodBound/AllStatements.lean)
 
 ## Files here
 
@@ -71,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Analysis | 3 | [Parts/Part01](Part01.lean) → [Carriers/CellsAndAtoms](../Analysis/Carriers/CellsAndAtoms.lean) |
 | Families | 2 | [Parts/Part11](Part11.lean) → [CarriersInCharts/SplitPointsStatement](../Families/CarriersInCharts/SplitPointsStatement.lean) |
 | Statements | 2 | [Parts/Part13](Part13.lean) → [PeriodBound/EqualityCaseToChain](../Statements/PeriodBound/EqualityCaseToChain.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [TransportInvariants](TransportInvariants.lean),
 
 [Transport/TransportInvariants](TransportInvariants.lean) → [ClosedSurfaceGroups/FromExistence](../FromExistence.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TransportInvariants.lean](TransportInvariants.lean#L105) at line 105
+## Statement of `tr_del_ne_atEveryPrime`
 
-~~~lean
-theorem transportMatrixModCusps_holds₂_atEveryPrime : TransportMatrixModCuspsAtEveryPrime p := fun X X1 M M1 z z1 t => by
-~~~
+In this directory, [Transport.CuspSections](CuspSections.lean#L107) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EigensectionTransport.lean](EigensectionTransport.lean#L112) at line 112
+- $( \mathsf{hCL} : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem tr_val_atEveryPrime (hCL : ClassesOfPointAtEveryPrime p) (hCu : CuspStatementAtEveryPrime p) {Φ : Matrix (Fin M1.FreeModuleRank) (Fin M.FreeModuleRank) (padicIntMvPowerSeries p M1.h)} {Φ'}
-~~~
+- $( z : \mathsf{PtAtEveryPrime} \thinspace M )$
+
+Here $\mathbf{N1}$ denotes `ClassesOfPointAtEveryPrime`.
+
+The conclusion is
+
+$$
+\exists r , \mathsf{es} \thinspace ( z . \beta \thinspace ( M . \delta \thinspace r ) ) - 1 \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tr_del_ne_atEveryPrime
+    (hCL : ClassesOfPointAtEveryPrime p)
+    (z : PtAtEveryPrime M) :
+    ∃ r, es (z.β (M.δ r)) - 1 ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>ClosedSurfaceGroups.Transport.CuspSections"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>ClosedSurfaceGroups.Transport.CuspSections"]
+    m3["EtaTransport"]
+    m4["SenOperatorsOnCycles"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[ClosedSurfaceGroups.Statement](../Statement.lean) · [Transport.CuspSections](CuspSections.lean) · [Transport.CuspSections](../../../../AbsoluteGrothendieckConjecture/ClosedSurfaceGroups/Transport/CuspSections.lean) · [Transport.EtaTransport](EtaTransport.lean) · [Transport.SenOperatorsOnCycles](SenOperatorsOnCycles.lean)
 
 ## Files here
 
@@ -65,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FromExistence.lean | 1 | [Transport/TransportInvariants](TransportInvariants.lean) → [ClosedSurfaceGroups/FromExistence](../FromExistence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

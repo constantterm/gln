@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [EveryField/RankI
 
 [ExchangeRegularity/Main](Main.lean) → [RankInduction/TwoFlags](../../../AllFields/EveryField/RankInduction/TwoFlags.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L56) at line 56
+## Statement of `universalLocal_coord`
 
-~~~lean
-theorem regAt_twoFlags_of {𝔶 : Ideal (𝒰 O D.K (k + k + 1))} (U : IsUnobstructed₃ 𝔶 S) (h : b + 2 * D.b ≤ k) (e : ℕ)
-~~~
+In this directory, [ExchangeRegularity.Local](Local.lean#L93) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Local.lean](Local.lean#L151) at line 151
+- $( a )$
 
-~~~lean
-theorem toLoc_comp_localExchange (e : ℕ) : (toLoc O D.K (k + k + 1)).comp (localExchangeSubstitution O (k + k + 1) 0 k (DistinguishedWildPrimes D) ((p : O) ^ (e + 1))) =
-~~~
+The conclusion is
+
+$$
+( \mathsf{uL} \thinspace O \thinspace D . K \thinspace n ) . \mathsf{co} \thinspace a = \mathsf{Ser} . X \thinspace O \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem universalLocal_coord
+    (a) :
+    (uL O D.K n).co a = Ser.X O a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Loci"]
+    m1["Local"]
+    m2["GroupIdentities"]
+    m3["Ribbons"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[RankInduction.Loci](../../../AllFields/EveryField/RankInduction/Loci.lean) · [ExchangeRegularity.Local](Local.lean) · [GaloisPoints.GroupIdentities](../../../AllFields/GaloisPoints/GroupIdentities.lean) · [RankInduction.Ribbons](../../../AllFields/EveryField/RankInduction/Ribbons.lean) · [ExchangeRegularity.Main](Main.lean)
 
 ## Files here
 
@@ -53,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [ExchangeRegularity/Main](Main.lean) → [RankInduction/TwoFlags](../../../AllFields/EveryField/RankInduction/TwoFlags.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

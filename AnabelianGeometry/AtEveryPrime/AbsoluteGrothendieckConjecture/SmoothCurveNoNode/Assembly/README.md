@@ -16,17 +16,55 @@ One exit from this directory is [FullTowerNoNode](FullTowerNoNode.lean), importe
 
 [Assembly/FullTowerNoNode](FullTowerNoNode.lean) → [SmoothCurveNoNode/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FullTowerNoNode.lean](FullTowerNoNode.lean#L18) at line 18
+## Statement of `tower_field_trdeg_eq_one_atEveryPrime`
 
-~~~lean
-theorem no_node_of_contains_full_tower_atEveryPrime : Fin_Cut_atEveryPrime p := by
-~~~
+In this directory, [Assembly.FullTowerNoNode](FullTowerNoNode.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L58) at line 58
+- $\lbrace X : \mathbf{N1} \thinspace p \rbrace$
 
-~~~lean
-theorem curveGroupIsMarkedExtension_of_noNode_atEveryPrime (h : ProPCurveIsomorphisms.InAtEveryPrime p) (hC : SmoothCurveGroupNoNodeAtEveryPrime p) (hS : NoStableClassFormsEquivalent p) (hW : ExtensionH…
-~~~
+- $\lbrace A : \mathbf{N2} \thinspace X \rbrace$
+
+- $( T : \mathbf{N3} \thinspace A )$
+
+Here $\mathbf{N1}$ denotes `CtxAtEveryPrime`, $\mathbf{N2}$ denotes `ArithAtEveryPrime`, $\mathbf{N3}$ denotes `Pre0AtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathsf{Algebra} . \mathsf{trdeg} \thinspace ( \mathsf{Qb} \thinspace p ) \thinspace T . \mathsf{KK} = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tower_field_trdeg_eq_one_atEveryPrime
+    {X : CtxAtEveryPrime p}
+    {A : ArithAtEveryPrime X}
+    (T : Pre0AtEveryPrime A) :
+    Algebra.trdeg (Qb p) T.KK = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>SmoothCurveNoNode.Assembly.FullTowerNoNode"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>SmoothCurveNoNode.Assembly.FullTowerNoNode"]
+    m2["IntermediateStatements"]
+    m3["GaloisTheoryOfTower.Main"]
+    m4["SmoothCurveNoNode.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Assembly.FullTowerNoNode](../../../../AbsoluteGrothendieckConjecture/SmoothCurveNoNode/Assembly/FullTowerNoNode.lean) · [Assembly.FullTowerNoNode](FullTowerNoNode.lean) · [SmoothCurveNoNode.IntermediateStatements](../IntermediateStatements.lean) · [GaloisTheoryOfTower.Main](../../TowersAndLogarithmicForms/GaloisTheoryOfTower/Main.lean) · [SmoothCurveNoNode.Main](../Main.lean)
 
 ## Files here
 
@@ -57,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 3 | [Assembly/FullTowerNoNode](FullTowerNoNode.lean) → [SmoothCurveNoNode/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

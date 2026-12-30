@@ -16,17 +16,48 @@ One exit from this directory is [Functoriality](Functoriality.lean), imported by
 
 [CompletedLocalRings/Functoriality](Functoriality.lean) → [FixedPrimes/FamilyTheorems](../../../SolubleLayers/LinearMethod/FixedPrimes/FamilyTheorems.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Functoriality.lean](Functoriality.lean#L94) at line 94
+## Statement of `le_of_max`
 
-~~~lean
-theorem ArtinGalois.ReciprocityTheoremAssembly.hatBasic_holds : ArtinGalois.ReciprocityTheoremAssembly.HatBasic := fun T _ _ 𝔭 _ =>
-~~~
+In this directory, [CompletedLocalRings.LocalFactors](LocalFactors.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteMain.lean](FiniteMain.lean#L6) at line 6
+- $( M : \mathsf{Ideal} \thinspace A )$
 
-~~~lean
-theorem ArtinGalois.ReciprocityTheoremAssembly.hatFinite_holds : ArtinGalois.ReciprocityTheoremAssembly.HatFinite := by
-~~~
+- $[ M . \mathsf{IsMaximal} ]$
+
+The conclusion is
+
+$$
+( \mathsf{maximalIdeal} \thinspace R ) . \mathsf{map} \thinspace ( \mathsf{algebraMap} \thinspace R \thinspace A ) \le M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_of_max
+    (M : Ideal A)
+    [M.IsMaximal] :
+    (maximalIdeal R).map (algebraMap R A) ≤ M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompleteNakayama"]
+    m1["LocalFactors"]
+    m2["MemLp"]
+    m3["UniversalProperty"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CompletedLocalRings.CompleteNakayama](CompleteNakayama.lean) · [CompletedLocalRings.LocalFactors](LocalFactors.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [CompletedLocalRings.UniversalProperty](UniversalProperty.lean)
 
 ## Files here
 
@@ -74,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 3 | [CompletedLocalRings/FiniteMain](FiniteMain.lean) → [FixedPrimes/FamilyTheorems](../../../SolubleLayers/LinearMethod/FixedPrimes/FamilyTheorems.lean) |
 | Families | 2 | [CompletedLocalRings/FiniteMain](FiniteMain.lean) → [CyclicDescent/GammaCoordinates](../../Families/CyclicDescent/GammaCoordinates.lean) |
 | Derivations | 1 | [CompletedLocalRings/PowerSeriesSurjective](PowerSeriesSurjective.lean) → [Derivations/ExtensionToCompletion](../Derivations/ExtensionToCompletion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

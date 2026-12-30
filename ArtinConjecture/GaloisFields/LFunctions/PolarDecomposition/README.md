@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/MeanV
 
 [PolarDecomposition/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L22) at line 22
+## Statement of `fourfoldTransform_sub`
 
-~~~lean
-theorem ArtinGalois.MeanValueTheory.polarDecomposition_holds : ArtinGalois.MeanValueTheory.ContourDecompositionReduction := by
-~~~
+In this directory, [PolarDecomposition.Conjugation](Conjugation.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MemberShape.lean](MemberShape.lean#L11) at line 11
+- $( k : \mathsf{Fin} \thinspace 4 )$
 
-~~~lean
-theorem member_pair_zero_close (hW : W.Ax c) (hS : ArtinGalois.A6.Symm) (hst : ∀ π : B.Form, B.star (B.star π) = π)
-~~~
+- $( x \thinspace y : \mathbb{C} )$
+
+The conclusion is
+
+$$
+\mathsf{tf} \thinspace k \thinspace ( x - y ) = \mathsf{tf} \thinspace k \thinspace x - \mathsf{tf} \thinspace k \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fourfoldTransform_sub
+    (k : Fin 4)
+    (x y : ℂ) :
+    tf k (x - y) = tf k x - tf k y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AbstractDecomposition"]
+    m1["Conjugation"]
+    m2["BasicEstimates"]
+    m3["ContourMembers"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[PolarDecomposition.AbstractDecomposition](AbstractDecomposition.lean) · [PolarDecomposition.Conjugation](Conjugation.lean) · [MeanValueTheory.BasicEstimates](../../Statements/MeanValueTheory/BasicEstimates.lean) · [PolarDecomposition.ContourMembers](ContourMembers.lean)
 
 ## Files here
 
@@ -59,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MeanValueAssembly | 1 | [PolarDecomposition/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

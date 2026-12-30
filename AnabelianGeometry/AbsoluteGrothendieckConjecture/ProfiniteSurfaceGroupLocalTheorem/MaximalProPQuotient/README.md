@@ -16,17 +16,55 @@ One exit from this directory is [FaithfulAction](FaithfulAction.lean), imported 
 
 [MaximalProPQuotient/FaithfulAction](FaithfulAction.lean) → [ProfiniteSurfaceGroupLocalTheorem/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FaithfulAction.lean](FaithfulAction.lean#L13) at line 13
+## Statement of `two_le_index_mul_genus_sub_one_add_one`
 
-~~~lean
-theorem faithfulAction_of_openSubgroupIsSurfaceGroup (hT : OpenSubgroupIsSurfaceGroup) (hUp : Up_Cut) : FaithfulActionStatement p := by
-~~~
+In this directory, [MaximalProPQuotient.SurfaceGroupQuotient](SurfaceGroupQuotient.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SecondHomologyCondition.lean](SecondHomologyCondition.lean#L14) at line 14
+- $( \mathsf{hU} : \mathsf{IsOpen} \thinspace ( U : \mathsf{Set} \thinspace F ) )$
 
-~~~lean
-theorem secondHomologyConditionTransfer_of_surfaceGroup (hT : OpenSubgroupIsSurfaceGroup) (hUp : Up_Cut) : SecondHomologyConditionTransfer p := by
-~~~
+- $\lbrace g : \mathbb{N} \rbrace$
+
+- $( \mathsf{hg} : 2 \le g )$
+
+The conclusion is
+
+$$
+2 \le U . \mathsf{index} \cdot ( g - 1 ) + 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem two_le_index_mul_genus_sub_one_add_one
+    (hU : IsOpen (U : Set F))
+    {g : ℕ}
+    (hg : 2 ≤ g) :
+    2 ≤ U.index * (g - 1) + 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["SurfaceGroupQuotient"]
+    m2["Statement"]
+    m3["UnramifiedSurfaceGroups"]
+    m4["FaithfulAction"]
+    m5["FormUnderAutomorphism"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ProfiniteSurfaceGroup.IntermediateStatements](../../ProfiniteSurfaceGroup/IntermediateStatements.lean) · [MaximalProPQuotient.SurfaceGroupQuotient](SurfaceGroupQuotient.lean) · [ProfiniteSurfaceGroupLocalTheorem.Statement](../Statement.lean) · [Converse.UnramifiedSurfaceGroups](../../CompleteCurvesLocal/Converse/UnramifiedSurfaceGroups.lean) · [MaximalProPQuotient.FaithfulAction](FaithfulAction.lean) · [MaximalProPQuotient.FormUnderAutomorphism](FormUnderAutomorphism.lean)
 
 ## Files here
 
@@ -59,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 2 | [MaximalProPQuotient/FaithfulAction](FaithfulAction.lean) → [ProfiniteSurfaceGroupLocalTheorem/Main](../Main.lean) |
 | ClosedSurfaceLevels | 1 | [MaximalProPQuotient/FormUnderAutomorphism](FormUnderAutomorphism.lean) → [ProPQuotientInvariants/Genus](../../ClosedSurfaceLevels/ProPQuotientInvariants/Genus.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

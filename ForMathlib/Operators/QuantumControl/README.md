@@ -16,17 +16,47 @@ One exit from this directory is [ClosedGroup](ClosedGroup.lean), imported by [Ch
 
 [QuantumControl/ClosedGroup](ClosedGroup.lean) → [Compact/Neat](../../../Reciprocity/FontaineMazur/Character/Compact/Neat.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ClosedGroup.lean](ClosedGroup.lean#L71) at line 71
+## Statement of `reachable_le`
 
-~~~lean
-theorem exists_lieSubalgebra (closed : IsClosed (G : Set A)) (inv : ∀ g ∈ G, Ring.inverse g ∈ G) :
-~~~
+In this directory, [QuantumControl.RankCondition](RankCondition.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnitaryGroups.lean](UnitaryGroups.lean#L121) at line 121
+- $( \mathsf{hF} : F \subseteq \mathsf{lieAlgebraOf} \thinspace G )$
 
-~~~lean
-theorem isPreconnected_specialUnitaryGroup :
-~~~
+The conclusion is
+
+$$
+\mathsf{reachable} \thinspace F \le G
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem reachable_le
+    (hF : F ⊆ lieAlgebraOf G) :
+    reachable F ≤ G
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClosedGroup"]
+    m1["RankCondition"]
+    m2["Basic"]
+    m3["Closed"]
+    m4["Neat"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[QuantumControl.ClosedGroup](ClosedGroup.lean) · [QuantumControl.RankCondition](RankCondition.lean) · [Proof.Basic](../../Lie/CompactGroups/Proof/Basic.lean) · [Proof.Closed](../../Lie/CompactGroups/Proof/Closed.lean) · [Compact.Neat](../../../Reciprocity/FontaineMazur/Character/Compact/Neat.lean)
 
 ## Subdirectories
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Lie | 4 | [QuantumControl/VonNeumann](VonNeumann.lean) → [MatrixGroups/Theorems](../../Lie/MatrixGroups/Theorems.lean) |
 | Reciprocity | 2 | [QuantumControl/ClosedGroup](ClosedGroup.lean) → [Compact/Neat](../../../Reciprocity/FontaineMazur/Character/Compact/Neat.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

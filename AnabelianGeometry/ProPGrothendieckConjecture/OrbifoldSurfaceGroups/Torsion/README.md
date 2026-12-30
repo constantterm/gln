@@ -16,17 +16,61 @@ One exit from this directory is [OpenSurfaceSubgroup](OpenSurfaceSubgroup.lean),
 
 [Torsion/OpenSurfaceSubgroup](OpenSurfaceSubgroup.lean) → [Part01/Part19](../../Curves/Part01/Part01/Part19.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OpenSurfaceSubgroup.lean](OpenSurfaceSubgroup.lean#L112) at line 112
+## Statement of `to_sep`
 
-~~~lean
-theorem orbifoldQuotientLemma2_of_orbifoldQuotientLemma1 : OrbifoldQuotientLemma1 → ProPSurfaceSubgroupLemma → OrbifoldQuotientLemma2 := by
-~~~
+In this directory, [Torsion.CuspSeparation](CuspSeparation.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OpenSubgroupShape.lean](OpenSubgroupShape.lean#L34) at line 34
+- $( H : \mathsf{Subgroup} \thinspace D )$
 
-~~~lean
-theorem openSubgroup_same_shape (hS : ProPSurfaceSubgroupLemma) {S : CuspidalExtension.ProPSurfaceGroup p g n P} {φ : P →ₜ* D} {a : Fin n → ℤ_[p]} (h : IsCuspPowerQuotient S φ a) (hy : 2 < 2 * g + n) (h…
-~~~
+- $( K : \mathsf{Set} \thinspace D )$
+
+- $( \mathsf{hH} : \mathsf{IsCompact} \thinspace ( H : \mathsf{Set} \thinspace D ) )$
+
+- $( \mathsf{hK} : \mathsf{IsCompact} \thinspace K )$
+
+- $( h : \forall x \in H , x \notin K )$
+
+The conclusion is
+
+$$
+\exists V : \mathsf{OpenSubgroup} \thinspace D , ( \forall x \in H , x \in V ) \land \forall x \in V , x \notin K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem to_sep
+    (H : Subgroup D)
+    (K : Set D)
+    (hH : IsCompact (H : Set D))
+    (hK : IsCompact K)
+    (h : ∀ x ∈ H, x ∉ K) :
+    ∃ V : OpenSubgroup D, (∀ x ∈ H, x ∈ V) ∧ ∀ x ∈ V, x ∉ K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DenseGenerators"]
+    m1["CuspSeparation"]
+    m2["UnitriangularGroup"]
+    m3["StatementsCurveGroup"]
+    m4["OpenSubgroupShape"]
+    m5["FunctionFieldOverItself"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SurfaceGroups.DenseGenerators](../../CuspidalExtensions/SurfaceGroups/DenseGenerators.lean) · [Torsion.CuspSeparation](CuspSeparation.lean) · [SurfaceGroups.UnitriangularGroup](../../CuspidalExtensions/SurfaceGroups/UnitriangularGroup.lean) · [OrbifoldSurfaceGroups.StatementsCurveGroup](../StatementsCurveGroup.lean) · [Torsion.OpenSubgroupShape](OpenSubgroupShape.lean) · [AbsoluteProP.FunctionFieldOverItself](../../AbsoluteProP/FunctionFieldOverItself.lean)
 
 ## Files here
 
@@ -61,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CuspMatching | 1 | [Torsion/TorsionInMarks](TorsionInMarks.lean) → [CuspMatching/Part04](../CuspMatching/Part04.lean) |
 | IrreducibleLayers | 1 | [Torsion/OpenSubgroupShape](OpenSubgroupShape.lean) → [Lemmas/Part05](../../IrreducibleLayers/InertiaAction/Lemmas/Part05.lean) |
 | LemmasTwo | 1 | [Torsion/OpenSubgroupShape](OpenSubgroupShape.lean) → [Part23/Part27](../../LemmasTwo/Part23/Part27.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

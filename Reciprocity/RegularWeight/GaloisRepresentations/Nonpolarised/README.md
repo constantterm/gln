@@ -16,17 +16,49 @@ One exit from this directory is [SymmetricPowerTensor](SymmetricPowerTensor.lean
 
 [Nonpolarised/SymmetricPowerTensor](SymmetricPowerTensor.lean) → [WeightChangeAtP/CrystallineRankTwo](../../PadicHodgeTheory/WeightChangeAtP/CrystallineRankTwo.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SymmetricPowerTensor.lean](SymmetricPowerTensor.lean#L656) at line 656
+## Statement of `vecTensor_zero_left₂`
 
-~~~lean
-theorem goodAt_trace_and_residueCard_eq (hB : EllipticTateModule.T.MinimalModelComparison) (hG : EllipticTateModule.T.GoodReductionBasics) {M : Fld} [NumberField M] {W : WeierstrassCurve Qb} (hW : Ellip…
-~~~
+In this directory, [Nonpolarised.LatticeSplitting](LatticeSplitting.lean#L139) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L523) at line 523
+- $( u^{\prime} : \mathsf{Fin} \thinspace m^{\prime} \to F )$
 
-~~~lean
-theorem potential_automorphy_potCrystalline_of_inputs (gal : W0.GaloisRepOfForms False) (lift : LiftingChangeOfWeightPure) (l1 : L1W) (h0 : FramedDeformation.T.PolarisedLiftingPotCrystalline) (geo : Non…
-~~~
+The conclusion is
+
+$$
+\mathsf{tensorVector} \thinspace ( 0 : \mathsf{Fin} \thinspace m \to F ) \thinspace u^{\prime} = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem vecTensor_zero_left₂
+    (u' : Fin m' → F) :
+    tensorVector (0 : Fin m → F) u' = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SymmetricPowerTensor"]
+    m1["LatticeSplitting"]
+    m2["ClebschGordan"]
+    m3["FreePermutationCycles"]
+    m4["Genericity"]
+    m5["TensorPurity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Nonpolarised.SymmetricPowerTensor](SymmetricPowerTensor.lean) · [Nonpolarised.LatticeSplitting](LatticeSplitting.lean) · [Nonpolarised.ClebschGordan](ClebschGordan.lean) · [SymmetricPowerProducts.FreePermutationCycles](../SymmetricPowerProducts/FreePermutationCycles.lean) · [Nonpolarised.Genericity](Genericity.lean) · [CrystallinePotentialAutomorphy.TensorPurity](../CrystallinePotentialAutomorphy/TensorPurity.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DeRhamPotentialAutomorphy | 5 | [Nonpolarised/FieldTower](FieldTower.lean) → [DeRhamPotentialAutomorphy/Main](../DeRhamPotentialAutomorphy/Main.lean) |
 | LinearAlgebra | 4 | [Nonpolarised/ClebschGordan](ClebschGordan.lean) → [JordanTypes/GradedRanks](../../LinearAlgebra/JordanTypes/GradedRanks.lean) |
 | DeRhamCase | 3 | [Nonpolarised/SymmetricPowerTensor](SymmetricPowerTensor.lean) → [DeRhamCase/InductionLemmas](../DeRhamCase/InductionLemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

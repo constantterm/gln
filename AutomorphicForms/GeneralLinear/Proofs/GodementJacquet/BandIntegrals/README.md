@@ -16,17 +16,53 @@ One exit from this directory is [SelfAdjointConvolution](SelfAdjointConvolution.
 
 [BandIntegrals/SelfAdjointConvolution](SelfAdjointConvolution.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SelfAdjointConvolution.lean](SelfAdjointConvolution.lean#L10) at line 10
+## Statement of `logNormDet_transposeInv`
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.St_base → St_ht → St_ht2 → BandVolumeFinite → St_adj := by
-~~~
+In this directory, [BandIntegrals.Invariance](Invariance.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Invariance.lean](Invariance.lean#L88) at line 88
+- $( \mathsf{hO} : \mathsf{OmApi} \thinspace k \thinspace n )$
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.St_base → ConverseTheoremPreliminaries.InverseTransposeLongWeylRules → ConverseTheoremPreliminaries.SliceMeasureIntegration → BandVolumeFinite := by
-~~~
+- $( \mathsf{hW} : \mathbf{N1} . \mathbf{N2} )$
+
+- $( g : G \thinspace k \thinspace n )$
+
+Here $\mathbf{N1}$ denotes `ConverseTheoremPreliminaries`, $\mathbf{N2}$ denotes `InverseTransposeLongWeylRules`, $\mathbf{N3}$ denotes `transposeInverse`.
+
+The conclusion is
+
+$$
+\mathsf{lnd} \thinspace ( \mathbf{N3}_{3} \thinspace g ) = - \mathsf{lnd} \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem logNormDet_transposeInv
+    (hO : OmApi k n)
+    (hW : ConverseTheoremPreliminaries.InverseTransposeLongWeylRules)
+    (g : G k n) :
+    lnd (transposeInverse₃ g) = -lnd g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PeriodicMeasures"]
+    m1["Invariance"]
+    m2["BandIntegrals"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[BandIntegrals.PeriodicMeasures](PeriodicMeasures.lean) · [BandIntegrals.Invariance](Invariance.lean) · [InvariantPairing.BandIntegrals](../../LocalZetaFunction/InvariantPairing/BandIntegrals.lean) · [InvariantPairing.Main](../../LocalZetaFunction/InvariantPairing/Main.lean)
 
 ## Files here
 
@@ -58,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryPlace | 1 | [BandIntegrals/SelfAdjointConvolution](SelfAdjointConvolution.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | LocalZetaFunction | 1 | [BandIntegrals/Invariance](Invariance.lean) → [InvariantPairing/BandIntegrals](../../LocalZetaFunction/InvariantPairing/BandIntegrals.lean) |
 | NumberFields | 1 | [BandIntegrals/SelfAdjointConvolution](SelfAdjointConvolution.lean) → [LanglandsLemma/SelfAdjointConvolution](../../../NumberFields/AutomorphicForms/LanglandsLemma/SelfAdjointConvolution.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

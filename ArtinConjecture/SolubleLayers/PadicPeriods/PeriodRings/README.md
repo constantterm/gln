@@ -16,17 +16,47 @@ One exit from this directory is [PartialExponential](PartialExponential.lean), i
 
 [PeriodRings/PartialExponential](PartialExponential.lean) → [Statements/LeavingOrdinaryComponent](../../../AllFieldsProofs/DeformationComponents/Statements/LeavingOrdinaryComponent.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PartialExponential.lean](PartialExponential.lean#L166) at line 166
+## Statement of `fil_smul`
 
-~~~lean
-theorem eqOn_of_le (hχ' : IsChar H χ') (hw : ∀ s, ∃ k : ℕ, wt χ s = wt χ' s + k) (B : HasBePeriod H (ofChar χ)) (B' : HasBePeriod H (ofChar χ')) :
-~~~
+In this directory, [PeriodRings.DeRhamRing](DeRhamRing.lean#L80) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrobeniusInvariants.lean](FrobeniusInvariants.lean#L170) at line 170
+- $( a : \mathsf{Qp} \thinspace p )$
 
-~~~lean
-theorem exists_section (k : ℕ) : ∃ S : BdR p →ₗ[ℤ_[p]] BdR p, (∀ x, S x ∈ be p) ∧ (∀ x, S x - x ∈ Fil p 0) ∧ (∀ x ∈ Fil p 0, S x = 0) ∧
-~~~
+The conclusion is
+
+$$
+x \in \mathsf{Fil} \thinspace p \thinspace n \to \mathsf{al} \thinspace a \cdot x \in \mathsf{Fil} \thinspace p \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fil_smul
+    (a : Qp p) :
+    x ∈ Fil p n → al a * x ∈ Fil p n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TateTwists"]
+    m1["DeRhamRing"]
+    m2["TateDeRham"]
+    m3["FrobeniusInvariants"]
+    m4["SpreadingIdentities"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[PeriodRings.TateTwists](TateTwists.lean) · [PeriodRings.DeRhamRing](DeRhamRing.lean) · [PeriodRings.TateDeRham](TateDeRham.lean) · [PeriodRings.FrobeniusInvariants](FrobeniusInvariants.lean) · [MixedTypes.SpreadingIdentities](../../CharacterMainConjecture/MixedTypes/SpreadingIdentities.lean)
 
 ## Files here
 
@@ -71,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CharacterMainConjecture | 9 | [PeriodRings/TatePairingCycle](TatePairingCycle.lean) → [CharacterMainConjecture/Exponential](../../CharacterMainConjecture/Exponential.lean) |
 | AutomorphicForms | 4 | [PeriodRings/IwasawaFunctions](IwasawaFunctions.lean) → [TwistFamilies/FamilyRings](../../AutomorphicForms/TwistFamilies/FamilyRings.lean) |
 | LinearMethod | 2 | [PeriodRings/PartialExponential](PartialExponential.lean) → [PeriodRings/AnnulusMaps](../../LinearMethod/Characters/PeriodRings/AnnulusMaps.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

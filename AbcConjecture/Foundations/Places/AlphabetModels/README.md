@@ -16,17 +16,52 @@ One exit from this directory is [Model](Model.lean), imported by [Foundations/Pl
 
 [AlphabetModels/Model](Model.lean) → [Places/VariableFiltrationPartyModel](../VariableFiltrationPartyModel.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Model.lean](Model.lean#L112) at line 112
+## Statement of `mean_eq`
 
-~~~lean
-theorem Laws.exists_sum_le {Q : LeveledPartitionParty N → Prop} {f : SysFun N} (h : Laws Q f) {ρ κ : Type} [Fintype ρ]
-~~~
+In this directory, [AlphabetModels.Representation](Representation.lean#L97) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Representation.lean](Representation.lean#L167) at line 167
+- $\lbrace x : \mathbf{N1} \thinspace N \rbrace$
 
-~~~lean
-theorem exists_act (gen : ∀ (ι : Type) [Fintype ι], M.WordClosure (stepsOf Q F) ι = Set.univ) :
-~~~
+- $( \mathsf{hx} : Q \thinspace x )$
+
+Here $\mathbf{N1}$ denotes `LeveledPartitionParty`.
+
+The conclusion is
+
+$$
+( F \thinspace x ) . \mathsf{mean} = 0 \land \mathsf{nrm} \thinspace ( F \thinspace x ) = x . \mathsf{norm}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mean_eq
+    {x : LeveledPartitionParty N}
+    (hx : Q x) :
+    (F x).mean = 0 ∧ nrm (F x) = x.norm
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Model"]
+    m1["Representation"]
+    m2["MeanIntegral"]
+    m3["Basic"]
+    m4["AlphabetModels"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AlphabetModels.Model](Model.lean) · [AlphabetModels.Representation](Representation.lean) · [Filtrations.MeanIntegral](../../Preliminaries/Filtrations/MeanIntegral.lean) · [NormalLaw.Basic](../NormalLaw/Basic.lean) · [Places.AlphabetModels](../AlphabetModels.lean)
 
 ## Files here
 
@@ -58,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AlphabetModels.lean | 1 | [AlphabetModels/Representation](Representation.lean) → [Places/AlphabetModels](../AlphabetModels.lean) |
 | VariableFiltrationPartyModel.lean | 1 | [AlphabetModels/Model](Model.lean) → [Places/VariableFiltrationPartyModel](../VariableFiltrationPartyModel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

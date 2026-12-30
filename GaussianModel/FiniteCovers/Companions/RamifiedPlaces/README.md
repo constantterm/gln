@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [FiniteCovers/Com
 
 [RamifiedPlaces/Main](Main.lean) → [Companions/RealTraces](../RealTraces.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `val_conj`
 
-~~~lean
-theorem unramified {S : Stage L Z} (B : Box S.T ℓ) : ∀ᶠ p : Nat.Primes in cofinite, ∀ τ ∈ inertia p, B.act τ = 1 := B.unramified_of fun Z' _ q => by
-~~~
+In this directory, [RamifiedPlaces.ClassFunction](ClassFunction.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LiouvilleInequality.lean](LiouvilleInequality.lean#L44) at line 44
+- $( g \thinspace \sigma )$
 
-~~~lean
-theorem height_avg_le [Averaging L] {Z : Flow} (T : Frobenius D Z) {m : Z → L.SubspaceFlag} {ρ} (h : IsMarking B ρ m) (b : 2 ≤ B) (r : 0 ≤ ρ) (t z) :
-~~~
+The conclusion is
+
+$$
+B . \mathsf{val} \thinspace B . y \thinspace ( g \cdot \sigma \cdot g^{-1} ) = B . \mathsf{val} \thinspace B . y \thinspace \sigma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem val_conj
+    (g σ) :
+    B.val B.y (g * σ * g⁻¹) = B.val B.y σ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Frobenius"]
+    m1["ClassFunction"]
+    m2["Densities"]
+    m3["Basic"]
+    m4["Levels"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Packets.Frobenius](../../../Foundations/SlidingFunctions/Packets/Frobenius.lean) · [RamifiedPlaces.ClassFunction](ClassFunction.lean) · [Systems.Densities](../../../Foundations/SlidingFunctions/Systems/Densities.lean) · [Boxes.Basic](../Boxes/Basic.lean) · [RamifiedPlaces.Levels](Levels.lean)
 
 ## Files here
 
@@ -67,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AdicRelations.lean | 1 | [RamifiedPlaces/LiouvilleInequality](LiouvilleInequality.lean) → [Companions/AdicRelations](../AdicRelations.lean) |
 | RealTraces.lean | 1 | [RamifiedPlaces/Main](Main.lean) → [Companions/RealTraces](../RealTraces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,59 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [FlatConnection/Main](Main.lean) → [TransportRankOne/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L23) at line 23
+## Statement of `B_H_atEveryPrime`
 
-~~~lean
-theorem transportFlatnessReduction_holds_atEveryPrime : TransportFlatnessReductionAtEveryPrime p := by
-~~~
+In this directory, [FlatConnection.DivisionByCoordinates](DivisionByCoordinates.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DivisionByCoordinates.lean](DivisionByCoordinates.lean#L53) at line 53
+- $\lbrace h : \mathbb{N} \rbrace$
 
-~~~lean
-theorem eq_zero_of_sum_coordinates_mul_eq_zero_atEveryPrime (hHT : openActionHodgeTateData p d e act c up) (hL : isLogHodgeTateDecomposition p d e c up t u)
-~~~
+- $\lbrace f : \mathbf{N1} \thinspace p \thinspace h \rbrace$
+
+$$
+( \mathsf{hf} : f \in \mathbf{N2}_{2} \mathsf{AtEveryPrime} \thinspace \mathsf{hD} \thinspace \mathsf{hp} \thinspace h )
+$$
+
+Here $\mathbf{N1}$ denotes `padicComplexPowerSeries`, $\mathbf{N2}$ denotes `boundedFunctionSubring`, $\mathbf{N3}$ denotes `polydiscFunctionSubring`.
+
+The conclusion is
+
+$$
+f \in \mathbf{N3} \thinspace p \thinspace h
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem B_H_atEveryPrime
+    {h : ℕ}
+    {f : padicComplexPowerSeries p h}
+    (hf : f ∈ boundedFunctionSubring₂AtEveryPrime hD hp h) :
+    f ∈ polydiscFunctionSubring p h
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PartStatements"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>TransportRankOne.FlatConnection.DivisionByCoordinates"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>TransportRankOne.FlatConnection.DivisionByCoordinates"]
+    m3["WeightZeroVectors"]
+    m4["ClosedForm"]
+    m5["StableWeightZeroVectors"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[TransportRankOne.PartStatements](../PartStatements.lean) · [FlatConnection.DivisionByCoordinates](DivisionByCoordinates.lean) · [FlatConnection.DivisionByCoordinates](../../../../AbsoluteGrothendieckConjecture/TransportRankOne/FlatConnection/DivisionByCoordinates.lean) · [FlatConnection.WeightZeroVectors](WeightZeroVectors.lean) · [ConstantTrace.ClosedForm](../../CompleteCurvesLocalTheorem/ClosedSurfaceGroups/ConstantTrace/ClosedForm.lean) · [FlatConnection.StableWeightZeroVectors](../../CompleteCurvesLocalTheorem/ClosedSurfaceGroups/FlatConnection/StableWeightZeroVectors.lean)
 
 ## Files here
 
@@ -56,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | CompleteCurvesLocalTheorem | 4 | [FlatConnection/DivisionByCoordinates](DivisionByCoordinates.lean) → [ConstantTrace/ClosedForm](../../CompleteCurvesLocalTheorem/ClosedSurfaceGroups/ConstantTrace/ClosedForm.lean) |
 | Main.lean | 1 | [FlatConnection/Main](Main.lean) → [TransportRankOne/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

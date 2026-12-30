@@ -16,17 +16,57 @@ One exit from this directory is [Basic](Basic.lean), imported by [CompleteCurves
 
 [SenOperator/Basic](Basic.lean) → [FormLeibnizRule/HorizontalForm](../../CompleteCurvesLocalTheorem/FormLeibnizRule/HorizontalForm.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L59) at line 59
+## Statement of `sen_operator_matrix_unique`
 
-~~~lean
-theorem sen_res (hS : SenAtEveryPrime p act N U T) : SenAtEveryPrime p (restrictToOpenSubgroup act G hG hle) N U T := by
-~~~
+In this directory, [SenOperator.Basic](Basic.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Functoriality.lean](Functoriality.lean#L14) at line 14
+- $\lbrace T^{\prime} : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace R ) \thinspace ( \mathsf{Fin} \thinspace R ) \thinspace ( \mathbf{N1} \thinspace p \thinspace h ) \rbrace$
 
-~~~lean
-theorem sen_functoriality : Fun_Cut_atEveryPrime p := by
-~~~
+- $( \mathsf{hS} : \mathbf{N2} \thinspace p \thinspace \mathsf{act} \thinspace N \thinspace U \thinspace T )$
+
+- $( \mathsf{hS}^{\prime} : \mathbf{N2} \thinspace p \thinspace \mathsf{act} \thinspace N \thinspace U \thinspace T^{\prime} )$
+
+Here $\mathbf{N1}$ denotes `padicComplexPowerSeries`, $\mathbf{N2}$ denotes `SenAtEveryPrime`.
+
+The conclusion is
+
+$$
+T = T^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sen_operator_matrix_unique
+    {T' : Matrix (Fin R) (Fin R) (padicComplexPowerSeries p h)}
+    (hS : SenAtEveryPrime p act N U T)
+    (hS' : SenAtEveryPrime p act N U T') :
+    T = T'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SenMatrixExistence"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>SenOperatorWeights.SenOperator.Basic"]
+    m2["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.SenOperatorWeights.SenOperator.Basic"]
+    m3["HorizontalForm"]
+    m4["SenMatrix"]
+    m5["DifferentiableUnit"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[SenOperator.SenMatrixExistence](SenMatrixExistence.lean) · [SenOperator.Basic](Basic.lean) · [SenOperator.Basic](../../../../AbsoluteGrothendieckConjecture/SenOperatorWeights/SenOperator/Basic.lean) · [FormLeibnizRule.HorizontalForm](../../CompleteCurvesLocalTheorem/FormLeibnizRule/HorizontalForm.lean) · [SenOperator.SenMatrix](../../ClosedGroupsModuloCusps/SenOperator/SenMatrix.lean) · [CocycleTwist.DifferentiableUnit](../CocycleTwist/DifferentiableUnit.lean)
 
 ## Files here
 
@@ -69,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CocycleTwist | 2 | [SenOperator/JetLemma](JetLemma.lean) → [CocycleTwist/ActionDerivative](../CocycleTwist/ActionDerivative.lean) |
 | CompleteCurvesLocalTheorem | 1 | [SenOperator/Basic](Basic.lean) → [FormLeibnizRule/HorizontalForm](../../CompleteCurvesLocalTheorem/FormLeibnizRule/HorizontalForm.lean) |
 | Main.lean | 1 | [SenOperator/Functoriality](Functoriality.lean) → [SenOperatorWeights/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

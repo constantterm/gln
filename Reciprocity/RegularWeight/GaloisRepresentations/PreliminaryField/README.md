@@ -16,17 +16,49 @@ One exit from this directory is [CharacterKernelField](CharacterKernelField.lean
 
 [PreliminaryField/CharacterKernelField](CharacterKernelField.lean) → [Reciprocity/ParahoricLifting](../../Assembly/Reciprocity/ParahoricLifting.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CharacterKernelField.lean](CharacterKernelField.lean#L327) at line 327
+## Statement of `mem_kerTh`
 
-~~~lean
-theorem pTwoCM (hG : ChangeOfWeight.GaloisSetting.ChangeOfWeightGaloisSetting) (h1 : ChangeOfWeight.T.WeightChangeOverFinalField) (h2 : NormFunctor.C.LatExU) (h3 : NormFunctor.C.PsiEx) (h4 : WeightedShi…
-~~~
+In this directory, [PreliminaryField.CharacterKernelField](CharacterKernelField.lean#L71) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [QuadraticStep.lean](QuadraticStep.lean#L291) at line 291
+- $\lbrace g : G \rbrace$
 
-~~~lean
-theorem fldUpM : NormFunctor.C.FldUp := NormFunctor.PreliminaryFieldExtension.fldUp
-~~~
+The conclusion is
+
+$$
+g \in \mathsf{kerTh} \thinspace L \thinspace \theta \thinspace \mathsf{cx} \thinspace h \theta \thinspace \mathsf{hc} \leftrightarrow g \in \mathsf{Gal} \thinspace L \land \theta \thinspace g = 1 \land \theta \thinspace ( \mathsf{cx} \cdot g \cdot \mathsf{cx}^{-1} ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_kerTh
+    {g : G} :
+    g ∈ kerTh L θ cx hθ hc ↔ g ∈ Gal L ∧ θ g = 1 ∧ θ (cx * g * cx⁻¹) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ResidualExponent"]
+    m1["CharacterKernelField"]
+    m2["ReciprocityStatements"]
+    m3["WeilDelignePurity"]
+    m4["ParahoricLifting"]
+    m5["WeightStatements"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PreliminaryField.ResidualExponent](ResidualExponent.lean) · [PreliminaryField.CharacterKernelField](CharacterKernelField.lean) · [ArtinMap.ReciprocityStatements](../../../../Functoriality/SmallRank/ClassFieldTheory/ArtinMap/ReciprocityStatements.lean) · [Basics.WeilDelignePurity](../../../../Functoriality/SmallRank/GaloisRepresentations/Basics/WeilDelignePurity.lean) · [Reciprocity.ParahoricLifting](../../Assembly/Reciprocity/ParahoricLifting.lean) · [Reciprocity.WeightStatements](../../Assembly/Reciprocity/WeightStatements.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 3 | [PreliminaryField/QuadraticStep](QuadraticStep.lean) → [AutomorphyLifting/ComparisonPlaces](../../AutomorphicForms/AutomorphyLifting/ComparisonPlaces.lean) |
 | HeckeAlgebras | 3 | [PreliminaryField/TotallyRealSubfield](TotallyRealSubfield.lean) → [ParahoricLevel/ParahoricFixedVector](../../HeckeAlgebras/ParahoricLevel/ParahoricFixedVector.lean) |
 | PadicHodgeTheory | 1 | [PreliminaryField/QuadraticStep](QuadraticStep.lean) → [WeightChangeAtP/DeRhamLifting](../../PadicHodgeTheory/WeightChangeAtP/DeRhamLifting.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

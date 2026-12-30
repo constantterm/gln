@@ -16,17 +16,49 @@ One exit from this directory is [Part01](Part01.lean), imported by [LemmasOne/Se
 
 [SectionEight/Part01](Part01.lean) → [SectionFive/Part05](../SectionFive/Part05.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L30) at line 30
+## Statement of `one_mem_rationalAfterPrimePowEnd`
 
-~~~lean
-theorem auxiliaryReduction_holds : PullIsPullback := by
-~~~
+In this directory, [SectionEight.Part10](Part10.lean#L116) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part06.lean](Part06.lean#L38) at line 38
+- $( l : \mathbb{N} )$
 
-~~~lean
-theorem up_holds : PullbacksCommuteWithFrobenius := by
-~~~
+Here $\mathbf{N1}$ denotes `rationalAfterPrimePowEnd`.
+
+The conclusion is
+
+$$
+1 \in \mathbf{N1} \thinspace \mathsf{hK} \thinspace a \thinspace \mathsf{ha} \thinspace l
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_mem_rationalAfterPrimePowEnd
+    (l : ℕ) :
+    1 ∈ rationalAfterPrimePowEnd hK a ha l
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["Part10"]
+    m2["Lemmas"]
+    m3["Part08"]
+    m4["Part09"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [SectionEight.Part10](Part10.lean) · [CyclotomicCharacter.Lemmas](../../AbsoluteGenusZero/CyclotomicCharacter/Lemmas.lean) · [CurveModels.Part08](../../../Foundations/Statements/CurveModels/Part08.lean) · [SectionEight.Part09](Part09.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SectionFive | 4 | [SectionEight/Part01](Part01.lean) → [SectionFive/Part05](../SectionFive/Part05.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

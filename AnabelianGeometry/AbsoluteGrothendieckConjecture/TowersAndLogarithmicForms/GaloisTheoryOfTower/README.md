@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [SmoothCurveNoNod
 
 [GaloisTheoryOfTower/Main](Main.lean) → [Assembly/FullTowerNoNode](../../SmoothCurveNoNode/Assembly/FullTowerNoNode.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L50) at line 50
+## Statement of `exists_open_mem_fixedField₃`
 
-~~~lean
-theorem gal_main : GaloisTheoryStatement p := by
-~~~
+In this directory, [GaloisTheoryOfTower.FunctionFields](FunctionFields.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DecompositionGroup.lean](DecompositionGroup.lean#L29) at line 29
+- $( z : T . \mathsf{KK} )$
 
-~~~lean
-theorem exists_decomposition_action_gaussPoint_key (hV : IsOpen (V : Set X.F)) {n : ℕ} (G : GaussField₂ p n) (io : T.KK →+* G.CC) (σ : RingAut G.CC)
-~~~
+The conclusion is
+
+$$
+\exists V^{\prime} : \mathsf{Subgroup} \thinspace X . F , \mathsf{IsOpen} \thinspace ( V^{\prime} : \mathsf{Set} \thinspace X . F ) \land z \in T . M \thinspace V^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_open_mem_fixedField₃
+    (z : T.KK) :
+    ∃ V' : Subgroup X.F, IsOpen (V' : Set X.F) ∧ z ∈ T.M V'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateFields"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.Towers<br/>AndLogarithmicForms.GaloisTheoryOfTower.FunctionFields"]
+    m2["ProPGroup"]
+    m3["PlacesOverCusps"]
+    m4["AtEveryPrime.AbsoluteGrothendieckConjecture.TowersAnd<br/>LogarithmicForms.GaloisTheoryOfTower.FunctionFields"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[GaloisTheoryOfTower.IntermediateFields](IntermediateFields.lean) · [GaloisTheoryOfTower.FunctionFields](FunctionFields.lean) · [GaloisTheoryOfTower.ProPGroup](ProPGroup.lean) · [CoordinateOnTheLine.PlacesOverCusps](../CoordinateOnTheLine/PlacesOverCusps.lean) · [GaloisTheoryOfTower.FunctionFields](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TowersAndLogarithmicForms/GaloisTheoryOfTower/FunctionFields.lean)
 
 ## Files here
 
@@ -77,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SmoothCurveNoNode | 3 | [GaloisTheoryOfTower/Main](Main.lean) → [Assembly/FullTowerNoNode](../../SmoothCurveNoNode/Assembly/FullTowerNoNode.lean) |
 | CoordinateOnTheLine | 2 | [GaloisTheoryOfTower/FunctionFields](FunctionFields.lean) → [CoordinateOnTheLine/PlacesOverCusps](../CoordinateOnTheLine/PlacesOverCusps.lean) |
 | Main.lean | 2 | [GaloisTheoryOfTower/GaussPoints](GaussPoints.lean) → [TowersAndLogarithmicForms/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

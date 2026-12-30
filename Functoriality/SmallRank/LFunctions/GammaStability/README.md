@@ -16,17 +16,51 @@ One exit from this directory is [KirillovInjectivity](KirillovInjectivity.lean),
 
 [GammaStability/KirillovInjectivity](KirillovInjectivity.lean) → [Conductor/NewVectorStatements](../../EllipticCurves/Conductor/NewVectorStatements.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [KirillovInjectivity.lean](KirillovInjectivity.lean#L239) at line 239
+## Statement of `IsUnramifiedCharacterClass₂.eq`
 
-~~~lean
-theorem zetaIntegral_of_torus_indicator {f : GG m v → ℂ} {ν} (c : ℂ) (h : ∀ μ, ∀ κ ∈ IntegralGLSubgroup v (Fin m), f (tμ m v μ * κ) = if μ = ν then 1 else 0) (s) :
-~~~
+In this directory, [GammaStability.LargeConductor](LargeConductor.lean#L167) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L6) at line 6
+$$
+( h : \mathbf{N1}_{2} \thinspace a )
+$$
 
-~~~lean
-theorem stab : UniformPairGammaStability := uniformPairGammaStability_of_levelBounded st1 divLoc
-~~~
+Here $\mathbf{N1}$ denotes `IsUnramifiedCharacterClass`.
+
+The conclusion is
+
+$$
+\exists z , a = \mathsf{tw} \thinspace ( \mathsf{nu} \thinspace x \thinspace z ) \thinspace ( \mathsf{ch} \thinspace 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsUnramifiedCharacterClass₂.eq
+    (h : IsUnramifiedCharacterClass₂ a) :
+    ∃ z, a = tw (nu x z) (ch 1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Integrands"]
+    m1["LargeConductor"]
+    m2["RankinSelbergData"]
+    m3["Main"]
+    m4["CongruenceSubgroups"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[GammaStability.Integrands](Integrands.lean) · [GammaStability.LargeConductor](LargeConductor.lean) · [GammaFactors.RankinSelbergData](../GammaFactors/RankinSelbergData.lean) · [GammaStability.Main](Main.lean) · [LandauSiegelZeros.CongruenceSubgroups](../LandauSiegelZeros/CongruenceSubgroups.lean)
 
 ## Files here
 
@@ -65,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Statements | 3 | [GammaStability/UnramifiedPrincipalSeries](UnramifiedPrincipalSeries.lean) → [NewVector/Defs](../../../Statements/PadicGroups/NewVector/Defs.lean) |
 | ArtinConjecture | 2 | [GammaStability/KirillovInjectivity](KirillovInjectivity.lean) → [LargeSieve/ShintaniLocal](../../../../ArtinConjecture/SolubleLayers/AutomorphicForms/AutomorphicFamilies/LargeSieve/ShintaniLocal.lean) |
 | Asai | 2 | [GammaStability/HoweVectors](HoweVectors.lean) → [Asai/Statement](../Asai/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

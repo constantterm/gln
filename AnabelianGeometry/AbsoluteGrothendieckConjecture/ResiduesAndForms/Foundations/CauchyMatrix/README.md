@@ -16,17 +16,46 @@ One exit from this directory is [Statement](Statement.lean), imported by [Residu
 
 [CauchyMatrix/Statement](Statement.lean) → [Foundations/Statements](../Statements.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L7) at line 7
+## Statement of `AbsoluteGrothendieck.ResiduesAndForms.C.Count.witness_holds`
 
-~~~lean
-def cauchyMat {F : Type*} [Field F] {r : ℕ} (a c : Fin r → F) : Matrix (Fin r) (Fin r) F :=
-~~~
+In a related module on the import path, [Foundations.Statements](../Statements.lean#L96) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L122) at line 122
+Here $\mathbf{N1}$ denotes `AbsoluteGrothendieck`, $\mathbf{N2}$ denotes `ResiduesAndForms`.
 
-~~~lean
-theorem lemmaI_core_witness_thm :
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} . \mathbf{N2} . C . \mathsf{Count} . \mathsf{witness}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem AbsoluteGrothendieck.ResiduesAndForms.C.Count.witness_holds :
+    AbsoluteGrothendieck.ResiduesAndForms.C.Count.witness
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["Statements"]
+    m2["Statement"]
+    m3["ConstantExtension<br/>Invariance"]
+    m4["RootCongruence"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m1
+    m1 --> m4
+```
+
+[CauchyMatrix.Main](Main.lean) · [Foundations.Statements](../Statements.lean) · [CauchyMatrix.Statement](Statement.lean) · [Residues.ConstantExtensionInvariance](../Residues/ConstantExtensionInvariance.lean) · [FixedFieldTower.RootCongruence](../../../HodgeTateWeights/FixedFieldTower/RootCongruence.lean)
 
 ## Files here
 
@@ -44,5 +73,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Statements.lean | 2 | [CauchyMatrix/Main](Main.lean) → [Foundations/Statements](../Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

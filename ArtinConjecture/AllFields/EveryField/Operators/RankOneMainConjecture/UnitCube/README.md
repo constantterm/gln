@@ -16,17 +16,47 @@ One exit from this directory is [Value](Value.lean), imported by [Operators/Rank
 
 [UnitCube/Value](Value.lean) → [RankOneMainConjecture/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Value.lean](Value.lean#L35) at line 35
+## Statement of `mem_nz`
 
-~~~lean
-theorem one_cube (md : Mod 𝔬.X S) : ∃ (I : Type) (_ : Fintype I) (a : I → (Af 𝔫.fld)ˣ) (c : Wˣ), IsReps a ∧ (∀ i, ArtinAllFields.Cx.part (lv 𝔫 S) (a i) = 1) ∧
-~~~
+In this directory, [UnitCube.Unfolding](Unfolding.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Limit.lean](Limit.lean#L43) at line 43
+- $( h : \forall v \in S , \mathsf{val} \thinspace v \thinspace y = \mathsf{val} \thinspace v \thinspace x . \mathsf{val} )$
 
-~~~lean
-theorem of_approx {f : W →+* O} [IsLocalHom f] {θ la t} (ap : Approx S θ f la t)
-~~~
+The conclusion is
+
+$$
+y \in \mathsf{nz} \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_nz
+    (h : ∀ v ∈ S, val v y = val v x.val) :
+    y ∈ nz S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ZetaDefs"]
+    m1["Unfolding"]
+    m2["IdeleTopClass"]
+    m3["ZetaFormula"]
+    m4["RelativeCycle"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Operators.ZetaDefs](../../ZetaDefs.lean) · [UnitCube.Unfolding](Unfolding.lean) · [RankOneMeasure.IdeleTopClass](../../../../Complexes/ZetaOperator/RankOneMeasure/IdeleTopClass.lean) · [UnitCube.ZetaFormula](ZetaFormula.lean) · [UnitCube.RelativeCycle](RelativeCycle.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | HeckeSeries | 1 | [UnitCube/Value](Value.lean) → [HeckeSeries/TestFunction](../HeckeSeries/TestFunction.lean) |
 | Main.lean | 1 | [UnitCube/Value](Value.lean) → [RankOneMainConjecture/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

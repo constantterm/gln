@@ -16,17 +16,50 @@ One exit from this directory is [Basic](Basic.lean), imported by [EveryField/Ran
 
 [JacobianCriterion/Basic](Basic.lean) → [RankInduction/Unobstructedness](../../../AllFields/EveryField/RankInduction/Unobstructedness.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L12) at line 12
+## Statement of `der_eq_zero`
 
-~~~lean
-theorem smoothAt_of_der (e : σ → τ) (he : Function.Injective e) (f : Ser O σ →ₐ[O] Ser O τ) (hf : ∀ a, f (Ser.X O a) = Ser.X O (e a))
-~~~
+In this directory, [JacobianCriterion.Jacobian](Jacobian.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Jacobian.lean](Jacobian.lean#L260) at line 260
+- $( E : \mathsf{Derivation} \thinspace \Lambda \thinspace ( \mathsf{MvPowerSeries} \thinspace ( \mathsf{Fin} \thinspace a ) \thinspace \Lambda ) \thinspace M )$
 
-~~~lean
-theorem jacobian_of_der {Λ R : Type} [CommRing Λ] [CommRing R] [IsNoetherianRing Λ] {a : ℕ}
-~~~
+- $( \mathsf{hE} : \forall j , E \thinspace ( X \thinspace j ) = 0 )$
+
+The conclusion is
+
+$$
+E = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem der_eq_zero
+    (E : Derivation Λ (MvPowerSeries (Fin a) Λ) M)
+    (hE : ∀ j, E (X j) = 0) :
+    E = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["Jacobian"]
+    m2["Completeness"]
+    m3["AnalyticRingDefs"]
+    m4["Basic"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Compatibility.Lemmas](../../../../ForMathlib/Compatibility/Lemmas.lean) · [JacobianCriterion.Jacobian](Jacobian.lean) · [CompleteLocalRings.Completeness](../../../SolubleLayers/Algebra/CompleteLocalRings/Completeness.lean) · [RankInduction.AnalyticRingDefs](../../../AllFields/EveryField/RankInduction/AnalyticRingDefs.lean) · [JacobianCriterion.Basic](Basic.lean)
 
 ## Files here
 
@@ -55,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ObstructionVanishing | 2 | [JacobianCriterion/Basic](Basic.lean) → [ObstructionVanishing/DerivationOfLift](../ObstructionVanishing/DerivationOfLift.lean) |
 | AllFields | 1 | [JacobianCriterion/Basic](Basic.lean) → [RankInduction/Unobstructedness](../../../AllFields/EveryField/RankInduction/Unobstructedness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

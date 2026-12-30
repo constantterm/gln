@@ -16,17 +16,47 @@ One exit from this directory is [Minimal](Minimal.lean), imported by [Model/Geod
 
 [NormedPlane/Minimal](Minimal.lean) → [Geodesic/Liouville](../Liouville.lean) → … 18 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Minimal.lean](Minimal.lean#L63) at line 63
+## Statement of `HasNonTreeFunctional.exists_norm_pos`
 
-~~~lean
-theorem HasNonTreeFunctional.exists_isCurved_isMinimal (h : HasNonTreeFunctional O) :
-~~~
+In this directory, [NormedPlane.Existence](Existence.lean#L229) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Existence.lean](Existence.lean#L229) at line 229
+- $( h : \mathbf{N1} \thinspace O )$
 
-~~~lean
-theorem HasNonTreeFunctional.exists_norm_pos (h : HasNonTreeFunctional O) :
-~~~
+Here $\mathbf{N1}$ denotes `HasNonTreeFunctional`, $\mathbf{N2}$ denotes `GeodesicFunctional`.
+
+The conclusion is
+
+$$
+\exists F : \mathbf{N2} \thinspace O , \forall p \ne 0 , 0 \lt F . \mathsf{norm} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem HasNonTreeFunctional.exists_norm_pos
+    (h : HasNonTreeFunctional O) :
+    ∃ F : GeodesicFunctional O, ∀ p ≠ 0, 0 < F.norm p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Existence"]
+    m2["RandomPoint"]
+    m3["Minimal"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Geodesic.Basic](../Basic.lean) · [NormedPlane.Existence](Existence.lean) · [Geodesic.RandomPoint](../RandomPoint.lean) · [NormedPlane.Minimal](Minimal.lean)
 
 ## Files here
 
@@ -54,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Liouville.lean | 1 | [NormedPlane/Minimal](Minimal.lean) → [Geodesic/Liouville](../Liouville.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

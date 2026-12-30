@@ -16,17 +16,55 @@ One exit from this directory is [Sequences](Sequences.lean), imported by [Famili
 
 [LimitFields/Sequences](Sequences.lean) → [LimitFields/AlgebraicTwists](../../../LinearMethod/Families/LimitFields/AlgebraicTwists.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Sequences.lean](Sequences.lean#L169) at line 169
+## Statement of `exists_steps`
 
-~~~lean
-theorem char_steps (h : t.Good) {χ : K.toSubgroup →* ℂ_[p]} (c : IsFinChar T χ) (e : ∀ s (g : K.toSubgroup), ofSeq p s = g → ∀ᶠ m in NatHyperfilter, f' m (s m) = χ g) :
-~~~
+In this directory, [LimitFields.Sequences](Sequences.lean#L149) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Pole.lean](Pole.lean#L130) at line 130
+- $( h : t . \mathsf{Good} )$
 
-~~~lean
-theorem val₀_norm (H : HasCochains t) (h : t.Good) {G : Subgroup GQ} (hG : IsOpen (G : Set GQ)) (le : G ≤ t.k) {S} (hS : IsLev p G S) (et : ¬ S ⊆ t.conn)
-~~~
+- $( \mathsf{hf} : \mathsf{IsLimFn} \thinspace T \thinspace f )$
+
+- $( \mathsf{cd} : t . \mathsf{Cond} \thinspace N \thinspace f )$
+
+The conclusion is
+
+$$
+\exists f^{\prime} , \mathsf{Steps} \thinspace t \thinspace N \thinspace G \thinspace S \thinspace f \thinspace f^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_steps
+    (h : t.Good)
+    (hf : IsLimFn T f)
+    (cd : t.Cond N f) :
+    ∃ f', Steps t N G S f f'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Distribution"]
+    m1["Sequences"]
+    m2["PlacesAboveP"]
+    m3["TypesAndPlaces"]
+    m4["Pole"]
+    m5["AlgebraicTwists"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Zeta.Distribution](../Distribution.lean) · [LimitFields.Sequences](Sequences.lean) · [ZetaCocycles.PlacesAboveP](../../../ZetaCocycles/PlacesAboveP.lean) · [Zeta.TypesAndPlaces](../TypesAndPlaces.lean) · [LimitFields.Pole](Pole.lean) · [LimitFields.AlgebraicTwists](../../../LinearMethod/Families/LimitFields/AlgebraicTwists.lean)
 
 ## Files here
 
@@ -60,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FunctionalEquation | 1 | [LimitFields/Sequences](Sequences.lean) → [FunctionalEquation/Sequences](../FunctionalEquation/Sequences.lean) |
 | Limit.lean | 1 | [LimitFields/Pole](Pole.lean) → [Zeta/Limit](../Limit.lean) |
 | LinearMethod | 1 | [LimitFields/Sequences](Sequences.lean) → [LimitFields/AlgebraicTwists](../../../LinearMethod/Families/LimitFields/AlgebraicTwists.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

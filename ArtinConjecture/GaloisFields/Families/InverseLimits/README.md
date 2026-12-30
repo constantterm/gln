@@ -16,17 +16,49 @@ One exit from this directory is [ModelComplex](ModelComplex.lean), imported by [
 
 [InverseLimits/ModelComplex](ModelComplex.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ModelComplex.lean](ModelComplex.lean#L84) at line 84
+## Statement of `psi_ker`
 
-~~~lean
-theorem ArtinGalois.Fam.limM_holds : ArtinGalois.Fam.LimitModelAtLevel := ArtinGaloisProofs.InverseLimitModelComplex.limM_main
-~~~
+In this directory, [InverseLimits.GroupElementsCongruence](GroupElementsCongruence.lean#L272) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KrullIntersection.lean](KrullIntersection.lean#L68) at line 68
+- $( x : \mathbf{N1} \thinspace D \thinspace c \thinspace n )$
 
-~~~lean
-theorem ArtinGalois.Fam.limInter_holds : ArtinGalois.Fam.LimInter := by
-~~~
+Here $\mathbf{N1}$ denotes `LevelWeightDiamondAlgebra`.
+
+The conclusion is
+
+$$
+\mathsf{psi} \thinspace D \thinspace c \thinspace n \thinspace j \thinspace x = 0 \leftrightarrow x \in \mathsf{aFree} \thinspace D \thinspace c \thinspace n \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem psi_ker
+    (x : LevelWeightDiamondAlgebra D c n) :
+    psi D c n j x = 0 ↔ x ∈ aFree D c n j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["GroupElementsCongruence"]
+    m2["Main"]
+    m3["WeightGroup"]
+    m4["ReductionEquivariance"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LocalLiftingRings.Statement](../../../../Functoriality/SmallRank/GaloisRepresentations/LocalLiftingRings/Statement.lean) · [InverseLimits.GroupElementsCongruence](GroupElementsCongruence.lean) · [IwasawaAlgebra.Main](../../../SolubleLayers/Algebra/IwasawaAlgebra/Main.lean) · [Bases.WeightGroup](../Bases/WeightGroup.lean) · [InverseLimits.ReductionEquivariance](ReductionEquivariance.lean)
 
 ## Files here
 
@@ -72,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CoefficientRings | 1 | [InverseLimits/KrullIntersection](KrullIntersection.lean) → [CoefficientRings/Openness](../CoefficientRings/Openness.lean) |
 | FiniteModel | 1 | [InverseLimits/ValuesAsLimit](ValuesAsLimit.lean) → [FiniteModel/TwistLimit](../FiniteModel/TwistLimit.lean) |
 | HomologicalAlgebra | 1 | [InverseLimits/ReductionEquivariance](ReductionEquivariance.lean) → [RetractData/ReductionSurjective](../../HomologicalAlgebra/RetractData/ReductionSurjective.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

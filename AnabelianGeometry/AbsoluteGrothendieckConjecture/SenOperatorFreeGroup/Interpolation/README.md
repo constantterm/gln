@@ -16,17 +16,55 @@ One exit from this directory is [CharacterOrthogonality](CharacterOrthogonality.
 
 [Interpolation/CharacterOrthogonality](CharacterOrthogonality.lean) → [WeightOfLifts/Main](../../PuncturedSurfaceWeights/WeightOfLifts/Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CharacterOrthogonality.lean](CharacterOrthogonality.lean#L216) at line 216
+## Statement of `invC_invC`
 
-~~~lean
-theorem coset_indicator_eq_sum_charExtendZero {V : Subgroup F} {d : ℕ} {g : Fin d → V} (hV : IsOpen (V : Set F))
-~~~
+In this directory, [Interpolation.Main](Main.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L12) at line 12
+- $\lbrace V : \mathsf{Subgroup} \thinspace F \rbrace$
 
-~~~lean
-def Interp_Cut : Prop :=
-~~~
+- $\lbrace n : \mathbb{N} \rbrace$
+
+- $( \chi : \mathbf{N1} \thinspace p \thinspace V \thinspace n )$
+
+Here $\mathbf{N1}$ denotes `PPowerTorsionChars`.
+
+The conclusion is
+
+$$
+\mathsf{torsionCharInv} \thinspace p \thinspace ( \mathsf{torsionCharInv} \thinspace p \thinspace \chi ) = \chi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem invC_invC
+    {V : Subgroup F}
+    {n : ℕ}
+    (χ : PPowerTorsionChars p V n) :
+    torsionCharInv p (torsionCharInv p χ) = χ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CharacterOrthogonality"]
+    m1["Main"]
+    m2["ConditionalTheorem"]
+    m3["AnnihilatorAverages"]
+    m4["CharacterDescent"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Interpolation.CharacterOrthogonality](CharacterOrthogonality.lean) · [Interpolation.Main](Main.lean) · [SenOperatorFreeGroup.ConditionalTheorem](../ConditionalTheorem.lean) · [FreeCover.AnnihilatorAverages](../../SenOperatorSurfaceGroup/FreeCover/AnnihilatorAverages.lean) · [FreeCover.CharacterDescent](../../SenOperatorSurfaceGroup/FreeCover/CharacterDescent.lean)
 
 ## Files here
 
@@ -60,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SenMatrix | 2 | [Interpolation/GaussNormTrace](GaussNormTrace.lean) → [SenMatrix/Main](../SenMatrix/Main.lean) |
 | ConditionalTheorem.lean | 1 | [Interpolation/Main](Main.lean) → [SenOperatorFreeGroup/ConditionalTheorem](../ConditionalTheorem.lean) |
 | PuncturedSurfaceWeights | 1 | [Interpolation/CharacterOrthogonality](CharacterOrthogonality.lean) → [WeightOfLifts/Main](../../PuncturedSurfaceWeights/WeightOfLifts/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

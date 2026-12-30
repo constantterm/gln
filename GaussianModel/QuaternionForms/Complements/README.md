@@ -16,17 +16,45 @@ One exit from this directory is [Places/UnitQuaternionRepresentations/InertiaInv
 
 [UnitQuaternionRepresentations/InertiaInvariants](Places/UnitQuaternionRepresentations/InertiaInvariants.lean) → [ParameterConductorBound/InverseRoots](../../../AutomorphicForms/GeneralLinear/NumberFields/LFunctions/ParameterConductorBound/InverseRoots.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Places/UnitQuaternionRepresentations/InertiaInvariants.lean](Places/UnitQuaternionRepresentations/InertiaInvariants.lean#L95) at line 95
+## Statement of `map_eq_one`
 
-~~~lean
-theorem exists_waves_fixed (u : IsUnitaryRep π) : ∃ (b : Basis (Fin (finrank ℂ (Representation.invariants (π.comp (inertia G).subtype)))) ℂ _) (β : _ → ℝ),
-~~~
+In this subtree, [UnitQuaternionRepresentations.Complex](Places/UnitQuaternionRepresentations/Complex.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Completions/Constants/Flow.lean](Completions/Constants/Flow.lean#L113) at line 113
+- $\lbrace \sigma \rbrace$
 
-~~~lean
-theorem exists_flowing {φ : Ext Λ Λ'} (k : φ.Keeps) (s : (Neutral : Class Λ').HasSwaps) :
-~~~
+The conclusion is
+
+$$
+Q . \pi \thinspace \sigma = 1 \leftrightarrow \mathsf{pos} \thinspace \sigma = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem map_eq_one
+    {σ} :
+    Q.π σ = 1 ↔ pos σ = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Compositum"]
+    m1["Complex"]
+    m2["ComplexPlace"]
+    m3["LocalTheorems"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[UnitQuaternionRepresentations.Compositum](Places/UnitQuaternionRepresentations/Compositum.lean) · [UnitQuaternionRepresentations.Complex](Places/UnitQuaternionRepresentations/Complex.lean) · [Cone.ComplexPlace](../Cone/ComplexPlace.lean) · [Statements.LocalTheorems](../LocalFactors/Statements/LocalTheorems.lean)
 
 ## Subdirectories
 
@@ -59,5 +87,3 @@ theorem exists_flowing {φ : Ext Λ Λ'} (k : φ.Keeps) (s : (Neutral : Class Λ
 | Arakelov | 1 | [SpectralParts/LatticeOnFrame](Fields/SpectralParts/LatticeOnFrame.lean) → [CycleModels/LatticeTensorProducts](../../Arakelov/Currents/CycleModels/LatticeTensorProducts.lean) |
 | AutomorphicForms | 1 | [UnitQuaternionRepresentations/InertiaInvariants](Places/UnitQuaternionRepresentations/InertiaInvariants.lean) → [ParameterConductorBound/InverseRoots](../../../AutomorphicForms/GeneralLinear/NumberFields/LFunctions/ParameterConductorBound/InverseRoots.lean) |
 | PCurvature | 1 | [Constants/Flow](Completions/Constants/Flow.lean) → [Descent/Field](../../../PCurvature/Hull/Descent/Field.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

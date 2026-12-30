@@ -16,17 +16,49 @@ One exit from this directory is [Proportions](Proportions.lean), imported by [Mu
 
 [PointsWithModule/Proportions](Proportions.lean) → [IdealMultipliers/Ideals](../../IdealMultipliers/Ideals.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Proportions.lean](Proportions.lean#L183) at line 183
+## Statement of `share_full`
 
-~~~lean
-theorem share_add_le (x : X.Over k F) (y : Y.Over k F) : ψ.share (X + Y) + ψ.share (X * Y) ≤ ψ.share X + ψ.share Y := by
-~~~
+In this directory, [PointsWithModule.Proportions](Proportions.lean#L98) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L9) at line 9
+- $( p : P . \mathsf{Over} \thinspace k \thinspace F )$
 
-~~~lean
-structure Spot (k F : SubField Ω) (L : Lin) [Tensor L] where
-~~~
+The conclusion is
+
+$$
+\psi . \mathsf{share} \thinspace ( \mathsf{full} \thinspace P ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem share_full
+    (p : P.Over k F) :
+    ψ.share (full P) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Proportions"]
+    m2["Algebra"]
+    m3["KernelPerturbation"]
+    m4["Ideals"]
+    m5["ExactPoints"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[PointsWithModule.Defs](Defs.lean) · [PointsWithModule.Proportions](Proportions.lean) · [Balls.Algebra](../Algebra.lean) · [PointsWithModule.KernelPerturbation](KernelPerturbation.lean) · [IdealMultipliers.Ideals](../../IdealMultipliers/Ideals.lean) · [Divisor.ExactPoints](../Divisor/ExactPoints.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Jets | 2 | [PointsWithModule/Proportions](Proportions.lean) → [Taylor/BinomialAtPoint](../../Jets/Taylor/BinomialAtPoint.lean) |
 | Local | 2 | [PointsWithModule/Defs](Defs.lean) → [Local/Defs](../Local/Defs.lean) |
 | Matrix | 2 | [PointsWithModule/Defs](Defs.lean) → [Matrix/SubmoduleLattice](../Matrix/SubmoduleLattice.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

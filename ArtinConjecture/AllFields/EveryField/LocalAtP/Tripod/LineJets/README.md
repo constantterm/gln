@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [LocalAtP/Tripod/
 
 [LineJets/Main](Main.lean) → [Tripod/FlagIndependence](../FlagIndependence.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L189) at line 189
+## Statement of `Near.unit`
 
-~~~lean
-theorem Near.swap (h : IsFn S d 1 (RingHom.ker z) P s t a b) (h' : IsFn S d π (RingHom.ker z) P s t a' b') {Q} (eQ : x.sol = Q) (fl : Flagged 1 Q.toLoc) {N u}
-~~~
+In this directory, [LineJets.JetLifts](JetLifts.lean#L68) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JetLifts.lean](JetLifts.lean#L125) at line 125
+- $( h : \mathsf{Near} \thinspace S \thinspace d \thinspace z \thinspace x )$
 
-~~~lean
-theorem lift (sm : SmoothAt (plainLocalToUniversal O D J n) (plainLocalIdeal O D d D.K.G) (plainSolutionIdeal O d D.K.G S) (RingHom.ker z)) {f : R' →ₐ[E.κ] R} (onto : Surjective f) {L l}
-~~~
+- $\lbrace b \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{IsUnit} \thinspace ( x . f \thinspace b ) \leftrightarrow b \notin \mathsf{RingHom} . \mathsf{ker} \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Near.unit
+    (h : Near S d z x)
+    {b} :
+    IsUnit (x.f b) ↔ b ∉ RingHom.ker z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Jets"]
+    m1["JetLifts"]
+    m2["SubstitutionSolutions"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RealPair.Jets](../../RealPair/Jets.lean) · [LineJets.JetLifts](JetLifts.lean) · [Tripod.SubstitutionSolutions](../SubstitutionSolutions.lean) · [LineJets.Main](Main.lean)
 
 ## Files here
 
@@ -55,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FlagIndependence.lean | 1 | [LineJets/Main](Main.lean) → [Tripod/FlagIndependence](../FlagIndependence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

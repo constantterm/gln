@@ -16,11 +16,48 @@ One exit from this directory is [Basic](Basic.lean), imported by [WittJets/Level
 
 [SplitModules/Basic](Basic.lean) → [LevelOperators/Cancellation](../Cancellation.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L82) at line 82
+## Statement of `eq_line_of_le_span`
 
-~~~lean
-theorem livesOffFrameVector_of_ne {l : ℕ} (h : l ≠ a) : LivesOffFrameVector 1 a (sp (eA l) : Sm p m) ∧ LivesOffFrameVector 1 a (hyp 1 l : Sm p m) :=
-~~~
+In this directory, [SplitModules.Basic](Basic.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace v : \mathsf{AA} \thinspace p \thinspace m \rbrace$
+
+- $( h : N \le \mathsf{sp} \thinspace v )$
+
+The conclusion is
+
+$$
+\exists j \le m + 1 , N = \mathsf{ln} \thinspace v \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_line_of_le_span
+    {v : AA p m}
+    (h : N ≤ sp v) :
+    ∃ j ≤ m + 1, N = ln v j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Submodules"]
+    m1["Basic"]
+    m2["WeightedLevels"]
+    m3["Cancellation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ExactJets.Submodules](../../ExactJets/Submodules.lean) · [SplitModules.Basic](Basic.lean) · [LevelOperators.WeightedLevels](../WeightedLevels.lean) · [LevelOperators.Cancellation](../Cancellation.lean)
 
 ## Files here
 
@@ -46,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Cancellation.lean | 1 | [SplitModules/Basic](Basic.lean) → [LevelOperators/Cancellation](../Cancellation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

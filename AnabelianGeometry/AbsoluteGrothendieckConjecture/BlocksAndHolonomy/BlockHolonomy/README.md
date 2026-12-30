@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [BlockHolonomy/Main](Main.lean) → [BlocksAndHolonomy/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `edgeBlock_eq_of_mem`
 
-~~~lean
-theorem ho_main : InvariantBlockHolonomy := by
-~~~
+In this directory, [BlockHolonomy.EdgeRelation](EdgeRelation.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OrbitPrimeToP.lean](OrbitPrimeToP.lean#L11) at line 11
+- $\lbrace x \thinspace z : X \rbrace$
 
-~~~lean
-theorem ho_exists_block {G X Ω : Type} [Group G] [Finite X] [MulAction G X] [MulAction G Ω]
-~~~
+- $( h : z \in \mathsf{edgeBlock} \thinspace \mathsf{ed} \thinspace x )$
+
+The conclusion is
+
+$$
+\mathsf{edgeBlock} \thinspace \mathsf{ed} \thinspace z = \mathsf{edgeBlock} \thinspace \mathsf{ed} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem edgeBlock_eq_of_mem
+    {x z : X}
+    (h : z ∈ edgeBlock ed x) :
+    edgeBlock ed z = edgeBlock ed x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DifferentialModuleDefs"]
+    m1["EdgeRelation"]
+    m2["OrbitPrimeToP"]
+    m3["HolonomyConstant"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[BlocksAndHolonomy.DifferentialModuleDefs](../DifferentialModuleDefs.lean) · [BlockHolonomy.EdgeRelation](EdgeRelation.lean) · [BlockHolonomy.OrbitPrimeToP](OrbitPrimeToP.lean) · [BlockHolonomy.HolonomyConstant](HolonomyConstant.lean)
 
 ## Files here
 
@@ -56,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [BlockHolonomy/Main](Main.lean) → [BlocksAndHolonomy/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

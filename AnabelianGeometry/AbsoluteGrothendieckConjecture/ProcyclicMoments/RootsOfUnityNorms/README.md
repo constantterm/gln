@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [RootsOfUnityNorms/Main](Main.lean) → [ProcyclicMoments/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L61) at line 61
+## Statement of `rho_main`
 
-~~~lean
-theorem rho_main : RhoProperty p := by
-~~~
+In this directory, [RootsOfUnityNorms.Main](Main.lean#L61) gives the following theorem. Section variables and instances remain in scope.
 
-From [ProductLowerBound.lean](ProductLowerBound.lean#L8) at line 8
+The conclusion is
 
-~~~lean
-theorem rootOfUnityProductNormBound_holds : RootOfUnityProductNormBound p := by
-~~~
+$$
+\mathsf{RhoProperty} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rho_main :
+    RhoProperty p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["RootsOfUnityNorms.Main"]
+    m2["FourierExpansion"]
+    m3["ProductLowerBound"]
+    m4["ProcyclicMoments.Main"]
+    m5["CoefficientsModulo"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[RootsOfUnityNorms.Statement](Statement.lean) · [RootsOfUnityNorms.Main](Main.lean) · [PadicFourierExpansion.FourierExpansion](../../SecondMomentCircles/PadicFourierExpansion/FourierExpansion.lean) · [RootsOfUnityNorms.ProductLowerBound](ProductLowerBound.lean) · [ProcyclicMoments.Main](../Main.lean) · [GrowthOrderBound.CoefficientsModulo](../GrowthOrderBound/CoefficientsModulo.lean)
 
 ## Files here
 
@@ -58,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GrowthOrderBound | 2 | [RootsOfUnityNorms/Main](Main.lean) → [GrowthOrderBound/CoefficientsModulo](../GrowthOrderBound/CoefficientsModulo.lean) |
 | Main.lean | 2 | [RootsOfUnityNorms/Main](Main.lean) → [ProcyclicMoments/Main](../Main.lean) |
 | OrbitSums | 1 | [RootsOfUnityNorms/Main](Main.lean) → [OrbitSums/IntegralCoordinates](../OrbitSums/IntegralCoordinates.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

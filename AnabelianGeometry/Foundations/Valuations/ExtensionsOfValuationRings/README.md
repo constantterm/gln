@@ -16,17 +16,52 @@ One exit from this directory is [Centre](Centre.lean), imported by [Valuations/F
 
 [ExtensionsOfValuationRings/Centre](Centre.lean) → [FundamentalIdentity/PlaceBelow](../FundamentalIdentity/PlaceBelow.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Centre.lean](Centre.lean#L77) at line 77
+## Statement of `lt_one_iff`
 
-~~~lean
-theorem cen_max (W : ValuationSubring F') (hW : W.comap (algebraMap F F') = V) :
-~~~
+In this directory, [ExtensionsOfValuationRings.Centre](Centre.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntegralDenominator.lean](IntegralDenominator.lean#L100) at line 100
+- $( W : \mathbf{N1} \thinspace F^{\prime} )$
 
-~~~lean
-theorem frac (V : ValuationSubring F) (W : ValuationSubring F')
-~~~
+- $( y : F^{\prime} )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+W . \mathsf{valuation} \thinspace y \lt 1 \leftrightarrow y = 0 \lor y^{-1} \notin W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lt_one_iff
+    (W : ValuationSubring F')
+    (y : F') :
+    W.valuation y < 1 ↔ y = 0 ∨ y⁻¹ ∉ W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegralDenominator"]
+    m1["Centre"]
+    m2["MemLp"]
+    m3["ConjugacyAnd<br/>Approximation"]
+    m4["PlaceBelow"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[ExtensionsOfValuationRings.IntegralDenominator](IntegralDenominator.lean) · [ExtensionsOfValuationRings.Centre](Centre.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [ExtensionsOfValuationRings.ConjugacyAndApproximation](ConjugacyAndApproximation.lean) · [FundamentalIdentity.PlaceBelow](../FundamentalIdentity/PlaceBelow.lean)
 
 ## Files here
 
@@ -54,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Curves | 3 | [ExtensionsOfValuationRings/IntegralDenominator](IntegralDenominator.lean) → [ArtinSchreierGenus/RamificationIndex](../../Curves/ArtinSchreierGenus/RamificationIndex.lean) |
 | FundamentalIdentity | 1 | [ExtensionsOfValuationRings/Centre](Centre.lean) → [FundamentalIdentity/PlaceBelow](../FundamentalIdentity/PlaceBelow.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

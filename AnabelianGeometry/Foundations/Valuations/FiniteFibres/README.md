@@ -16,17 +16,58 @@ One exit from this directory is [Statements](Statements.lean), imported by [Galo
 
 [FiniteFibres/Statements](Statements.lean) → [OrdinaryPlaces/Statements](../../GaloisRepresentations/OrdinaryPlaces/Statements.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L90) at line 90
+## Statement of `one_lt_valuation_iff_inv_lt_one`
 
-~~~lean
-theorem inertialPairFiberFinite_of_parts (hPow : TraceSqDivDetIntegralIffOfPowEq) (hPP : ExistsValuationSubringOverPrime) (hNt : NoHitOverTrivialValuation)
-~~~
+In this directory, [FiniteFibres.CoordinateStatements](CoordinateStatements.lean#L59) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrobeniusExistenceStatement.lean](FrobeniusExistenceStatement.lean#L42) at line 42
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem valuation_pow_apply_sub_pow_lt_one {K : Type} [Field K] {u : ValuationSubring (HE.Cl K)}
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $( U : \mathbf{N1} \thinspace K )$
+
+- $( x : K )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+1 \lt U . \mathsf{valuation} \thinspace x \leftrightarrow x \ne 0 \land U . \mathsf{valuation} \thinspace x^{-1} \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_lt_valuation_iff_inv_lt_one
+    {K : Type}
+    [Field K]
+    (U : ValuationSubring K)
+    (x : K) :
+    1 < U.valuation x ↔ x ≠ 0 ∧ U.valuation x⁻¹ < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["CoordinateStatements"]
+    m2["Frobenius<br/>ExistenceStatement"]
+    m3["Embedding"]
+    m4["AlgebraicOverSubfield"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[FiniteFibres.Statements](Statements.lean) · [FiniteFibres.CoordinateStatements](CoordinateStatements.lean) · [FiniteFibres.FrobeniusExistenceStatement](FrobeniusExistenceStatement.lean) · [FiniteFibres.Embedding](Embedding.lean) · [FiniteFibres.AlgebraicOverSubfield](AlgebraicOverSubfield.lean)
 
 ## Files here
 
@@ -63,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 3 | [FiniteFibres/Statements](Statements.lean) → [OrdinaryPlaces/Statements](../../GaloisRepresentations/OrdinaryPlaces/Statements.lean) |
 | ClassFieldTheory | 2 | [FiniteFibres/FrobeniusExistenceStatement](FrobeniusExistenceStatement.lean) → [TameConductor/InertiaFrobenius](../../ClassFieldTheory/TameConductor/InertiaFrobenius.lean) |
 | Assembly | 1 | [FiniteFibres/Statements](Statements.lean) → [FunctionFieldHomomorphisms/LocalFromParts](../../Assembly/FunctionFieldHomomorphisms/LocalFromParts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

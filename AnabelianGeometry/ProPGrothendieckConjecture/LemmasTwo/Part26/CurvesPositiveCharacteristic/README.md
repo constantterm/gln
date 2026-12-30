@@ -16,17 +16,45 @@ One exit from this directory is [Divisors/AdeleMultiplication](Divisors/AdeleMul
 
 [Divisors/AdeleMultiplication](Divisors/AdeleMultiplication.lean) → [Covers/Canonical](../../../../PadicSection/Covers/Canonical.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Divisors/AdeleMultiplication.lean](Divisors/AdeleMultiplication.lean#L270) at line 270
+## Statement of `dm_and_deg_canonical`
 
-~~~lean
-theorem rk_of : HS → RiemannRochWithForms := fun _ => rk_holds
-~~~
+In this subtree, [CartierOperator.Coefficients](CartierOperator/Coefficients.lean#L118) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FirstLemmas/Part03.lean](FirstLemmas/Part03.lean#L253) at line 253
+- $( H : \mathsf{ijD} \thinspace d \thinspace K \thinspace D \thinspace P \thinspace u \thinspace \theta )$
 
-~~~lean
-theorem hs_holds : HS := by
-~~~
+The conclusion is
+
+$$
+\mathsf{dm} \thinspace k \thinspace ( \mathsf{LL} \thinspace K ) = g \land \mathsf{deg} \thinspace K = 2 \cdot g - 2
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dm_and_deg_canonical
+    (H : ijD d K D P u θ) :
+    dm k (LL K) = g ∧ deg K = 2 * g - 2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrobeniusCoefficients"]
+    m1["Coefficients"]
+    m2["CoefficientFunctionals"]
+    m3["MatrixIdentity"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[CartierOperator.FrobeniusCoefficients](CartierOperator/FrobeniusCoefficients.lean) · [CartierOperator.Coefficients](CartierOperator/Coefficients.lean) · [CartierOperator.CoefficientFunctionals](CartierOperator/CoefficientFunctionals.lean) · [CartierOperator.MatrixIdentity](CartierOperator/MatrixIdentity.lean)
 
 ## Subdirectories
 
@@ -66,5 +94,3 @@ theorem hs_holds : HS := by
 | PadicSection | 23 | [Divisors/AdeleMultiplication](Divisors/AdeleMultiplication.lean) → [Covers/Canonical](../../../../PadicSection/Covers/Canonical.lean) |
 | Part26 | 11 | [Assembly/Part02](Assembly/Part02.lean) → [Part26/PreliminariesPart02](../Part26/PreliminariesPart02.lean) |
 | Part13 | 10 | [Coverings/PullbackDegree](Coverings/PullbackDegree.lean) → [Lemmas/Part23](../Part13/Lemmas/Part23.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

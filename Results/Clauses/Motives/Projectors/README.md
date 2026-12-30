@@ -16,17 +16,42 @@ One exit from this directory is [Main](Main.lean), imported by [Results/Main](..
 
 [Projectors/Main](Main.lean) → [Results/Main](../../../Main.lean) → [Results/All](../../../All.lean)
 
-From [Main.lean](Main.lean#L14) at line 14
+## Statement of `card_roots`
 
-~~~lean
-theorem result : Result :=
-~~~
+In this directory, [Projectors.NewtonIdentities](NewtonIdentities.lean#L35) gives the following theorem. Section variables and instances remain in scope.
 
-From [EquivariantImage.lean](EquivariantImage.lean#L155) at line 155
+The conclusion is
 
-~~~lean
-theorem st_image : St_image :=
-~~~
+$$
+A . \mathsf{charpoly} . \mathsf{roots} . \mathsf{card} = n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem card_roots :
+    A.charpoly.roots.card = n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NewtonIdentities"]
+    m1["EquivariantImage"]
+    m2["PowerSums"]
+    m3["Exponents"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[Projectors.NewtonIdentities](NewtonIdentities.lean) · [Projectors.EquivariantImage](EquivariantImage.lean) · [TensorMotives.PowerSums](../../../AllFields/TensorMotives/PowerSums.lean) · [WeilFormLifts.Exponents](../../../AllFields/WeilFormLifts/Exponents.lean)
 
 ## Files here
 
@@ -70,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelianVarieties | 3 | [Projectors/PureFrobeniusSystem](PureFrobeniusSystem.lean) → [Modularity/CuspForms](../../AbelianVarieties/Modularity/CuspForms.lean) |
 | AutomorphicForms | 2 | [Projectors/NewtonIdentities](NewtonIdentities.lean) → [Functoriality/AlgebraicSemisimplicity](../../AutomorphicForms/Functoriality/AlgebraicSemisimplicity.lean) |
 | Chow | 2 | [Projectors/Assembly](Assembly.lean) → [Chow/Assembly](../Chow/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

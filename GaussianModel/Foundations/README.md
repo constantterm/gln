@@ -16,17 +16,58 @@ One exit from this directory is [Defs/Code](Defs/Code.lean), imported by [Result
 
 [Defs/Code](Defs/Code.lean) → [Results/Definitions](../../Results/Definitions.lean) → [Results/All](../../Results/All.lean)
 
-From [Defs/Code.lean](Defs/Code.lean#L9) at line 9
+### What must a code control?
 
-~~~lean
-structure Primes (Z : Flow) where
-~~~
+In [Code.congruent](Defs/Code.lean#L30), write $c_p$ for the prime class, $D_p$ for its divisor and $d_D$ for `distAt`. Given $\varepsilon\gt 0$, one must choose $h\gt 0$ so that for all but finitely many primes $p$ and **every** $z$, the following bound holds.
 
-From [Statement/FieldOfIntegers.lean](Statement/FieldOfIntegers.lean#L8) at line 8
+$$
+d_{h\thinspace \mathrm{exp}(z)\thinspace \mathrm{pos}(c_p)D_p}
+\bigl(A(zc_p),A(z)\bigr)\le\varepsilon.
+$$
 
-~~~lean
-structure LargeExtensions : Prop where
-~~~
+The exceptional set may depend on the tolerance and the chosen scale. Allowing a different exceptional set at every $z$ would weaken the requirement. The same family $A$ must be nonconstant, uniformly continuous and satisfy a height bound $\mathrm{ht}(A(z))\le C\mathrm{exp}(z)$ with one constant $C$.
+
+## Statement of `domain_apply`
+
+In this subtree, [AbsoluteGalois.Main](Integers/AbsoluteGalois/Main.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( c : \mathsf{Copy} \thinspace L^{\prime} \thinspace L )$
+
+The conclusion is
+
+$$
+\mathsf{domain} \thinspace c \thinspace A \leftrightarrow c . \mathsf{dom} \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem domain_apply
+    (c : Copy L' L) :
+    domain c A ↔ c.dom A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FieldOfIntegers"]
+    m1["AbsoluteGalois.Main"]
+    m2["Places.Main"]
+    m3["Sheaves.Main"]
+    m4["Integers.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Statement.FieldOfIntegers](Statement/FieldOfIntegers.lean) · [AbsoluteGalois.Main](Integers/AbsoluteGalois/Main.lean) · [Places.Main](Places/Main.lean) · [Sheaves.Main](Sheaves/Main.lean) · [Integers.Main](Integers/Main.lean)
 
 ## Subdirectories
 
@@ -98,5 +139,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MaassForms | 333 | [CodesAndCurves/PurePlaces](CodesAndCurves/PurePlaces.lean) → [Covers/PlacesOverPrimes](../MaassForms/TwoLegs/Covers/PlacesOverPrimes.lean) |
 | SteinbergRankThree | 205 | [Hecke/Characters](Hecke/Characters.lean) → [Automorphic/Twists](../SteinbergRankThree/Automorphic/Twists.lean) |
 | LanglandsGroup | 146 | [Integers/PrimeIntervals](Integers/PrimeIntervals.lean) → [LanglandsGroup/Statement](../LanglandsGroup/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

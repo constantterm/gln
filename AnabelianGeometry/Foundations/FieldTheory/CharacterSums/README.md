@@ -16,17 +16,47 @@ One exit from this directory is [RootOfUnityLiftUnique](RootOfUnityLiftUnique.le
 
 [CharacterSums/RootOfUnityLiftUnique](RootOfUnityLiftUnique.lean) → [UnitRootZeta/Comparison](../../LFunctions/UnitRootZeta/Comparison.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RootOfUnityLiftUnique.lean](RootOfUnityLiftUnique.lean#L43) at line 43
+## Statement of `HhpSumsKey_p`
 
-~~~lean
-theorem rootOfUnity_eq_of_residue_eq {n : ℕ} (hn : ((n : IsLocalRing.ResidueField PP)) ≠ 0) (a b : PP)
-~~~
+In this directory, [CharacterSums.CharacterSumVanishesKey](CharacterSumVanishesKey.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MinpolyPartition.lean](MinpolyPartition.lean#L31) at line 31
+- $( h \zeta : \mathbf{N1} \thinspace \zeta \thinspace p )$
 
-~~~lean
-theorem part : FrobeniusRootPartition := by
-~~~
+Here $\mathbf{N1}$ denotes `IsPrimitiveRoot`.
+
+The conclusion is
+
+$$
+\exists e : \mathsf{PP} , ( p : \mathsf{PP} ) = ( \zeta - 1 ) \cdot e
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem HhpSumsKey_p
+    (hζ : IsPrimitiveRoot ζ p) :
+    ∃ e : PP, (p : PP) = (ζ - 1) * e
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SecondOrderExpansion"]
+    m1["CharacterSumVanishesKey"]
+    m2["SumResidue"]
+    m3["GaussSum<br/>NondivisibilityKey"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CharacterSums.SecondOrderExpansion](SecondOrderExpansion.lean) · [CharacterSums.CharacterSumVanishesKey](CharacterSumVanishesKey.lean) · [CharacterSums.SumResidue](SumResidue.lean) · [CharacterSums.GaussSumNondivisibilityKey](GaussSumNondivisibilityKey.lean)
 
 ## Files here
 
@@ -80,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FrobeniusFixedPointCount | 5 | [CharacterSums/Defs](Defs.lean) → [FrobeniusFixedPointCount/WeightSum](../FrobeniusFixedPointCount/WeightSum.lean) |
 | KloostermanSumsCharTwo | 3 | [CharacterSums/RootOfUnityLiftUnique](RootOfUnityLiftUnique.lean) → [KloostermanSumsCharTwo/Main](../KloostermanSumsCharTwo/Main.lean) |
 | LFunctions | 1 | [CharacterSums/RootOfUnityLiftUnique](RootOfUnityLiftUnique.lean) → [UnitRootZeta/Comparison](../../LFunctions/UnitRootZeta/Comparison.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

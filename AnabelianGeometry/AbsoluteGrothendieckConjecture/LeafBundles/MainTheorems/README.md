@@ -16,17 +16,46 @@ One exit from this directory is [Invariance](Invariance.lean), imported by [Mult
 
 [MainTheorems/Invariance](Invariance.lean) → [SingleRepresentationInvariance/Main](../../MultiplicativeFormalGroupLeaf/SingleRepresentationInvariance/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Invariance.lean](Invariance.lean#L14) at line 14
+## Statement of `top_L`
 
-~~~lean
-theorem invariance_theorem : AbsoluteGrothendieck.PadicPeriodAnalysis.Stmt.almostInvariantTheoremMonomial :=
-~~~
+In this directory, [MainTheorems.Main](Main.lean#L33) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L36) at line 36
+Here $\mathbf{N1}$ denotes `leafBundleSplittingTheorem`.
 
-~~~lean
-theorem top_L' : leafBundleSplittingTheorem :=
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem top_L :
+    leafBundleSplittingTheorem
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Invariance"]
+    m1["MainTheorems.Main"]
+    m2["Decomposition<br/>FromSplitting"]
+    m3["Splitting"]
+    m4["LeafTheorem.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[MainTheorems.Invariance](Invariance.lean) · [MainTheorems.Main](Main.lean) · [MainTheorems.DecompositionFromSplitting](DecompositionFromSplitting.lean) · [MainTheorems.Splitting](Splitting.lean) · [LeafTheorem.Main](../../MultiplicativeFormalGroupLeaf/LeafTheorem/Main.lean)
 
 ## Files here
 
@@ -59,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | MultiplicativeFormalGroupLeaf | 2 | [MainTheorems/Invariance](Invariance.lean) → [SingleRepresentationInvariance/Main](../../MultiplicativeFormalGroupLeaf/SingleRepresentationInvariance/Main.lean) |
 | SenTheoryFullRank | 1 | [MainTheorems/Invariance](Invariance.lean) → [Decomposition/FullRankPoint](../../SenTheoryFullRank/GaussPoints/Decomposition/FullRankPoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Part23/Lemmas/Pa
 
 [PointsOverPoint/Main](Main.lean) → [Lemmas/Part27](../../../LemmasTwo/Part23/Lemmas/Part27.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `exists_isFormSeriesOnSheet`
 
-~~~lean
-theorem lm_of : SimpleZerosLiftsValues := by
-~~~
+In this directory, [PointsOverPoint.Conjugacy](Conjugacy.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Conjugacy.lean](Conjugacy.lean#L76) at line 76
+- $( h : \mathsf{IsPointOnSheet} \thinspace A \thinspace d )$
 
-~~~lean
-theorem exists_conj_formVanishesToOrder_of_liesOverPoint (h : IsPointOnSheet A d) (h₁ : IsPointOnSheet A₁ d₁) (y₁ : LiesOverPoint₃ A d d₁) (nm : ∀ s ∈ A.J, A₁.NormalisesGroupAndCusps s) (h₂ : IsPointOnS…
-~~~
+- $( k : A . \mathsf{IsPadicClass} \thinspace p \thinspace b )$
+
+Here $\mathbf{N1}$ denotes `IsFormSeriesOnSheet`.
+
+The conclusion is
+
+$$
+\exists \varphi , \mathbf{N1} \thinspace A \thinspace b \thinspace d \thinspace \varphi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_isFormSeriesOnSheet
+    (h : IsPointOnSheet A d)
+    (k : A.IsPadicClass p b) :
+    ∃ φ, IsFormSeriesOnSheet A b d φ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalExpansion.Main"]
+    m1["Conjugacy"]
+    m2["IsolatedZeros"]
+    m3["ChangeOfCentre"]
+    m4["PointsOverPoint.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LocalExpansion.Main](../../PadicSeriesOnSheets/LocalExpansion/Main.lean) · [PointsOverPoint.Conjugacy](Conjugacy.lean) · [PairsNearIdentity.IsolatedZeros](../PairsNearIdentity/IsolatedZeros.lean) · [PadicSeriesOnSheets.ChangeOfCentre](../../PadicSeriesOnSheets/ChangeOfCentre.lean) · [PointsOverPoint.Main](Main.lean)
 
 ## Files here
 
@@ -56,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LemmasTwo | 2 | [PointsOverPoint/Main](Main.lean) → [Lemmas/Part27](../../../LemmasTwo/Part23/Lemmas/Part27.lean) |
 | MainTheorems | 1 | [PointsOverPoint/Main](Main.lean) → [MainTheorems/GeometricRank](../../MainTheorems/GeometricRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

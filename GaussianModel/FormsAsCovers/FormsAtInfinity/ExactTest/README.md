@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [CuspFormClass/Tu
 
 [ExactTest/Main](Main.lean) → [Tubes/Weights](../CuspFormClass/Tubes/Weights.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L89) at line 89
+## Statement of `exists_le`
 
-~~~lean
-theorem exists_uniformPolarisationTests [HasField n] [IsPrincipalIdealRing (𝓞 (Fld n))] {i : 𝓞 (Fld n)} (hi : i * i = -1) (e : n = m + 2 + (m + 2)) :
-~~~
+In this directory, [ExactTest.LogLengthDivisor](LogLengthDivisor.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DivisorPowers.lean](DivisorPowers.lean#L142) at line 142
+- $( F : \mathsf{Frame} \thinspace n )$
 
-~~~lean
-theorem presents_volume (hY : ∀ u, u ∈ Y.Convex ↔ Grand.Limit.IsConvex u) (ez : F.z = L.z) {A : Atlas n F.toFibre} {N κ} (lab : A.At = L.Lies N κ)
-~~~
+Here $\mathbf{N1}$ denotes `EntriesBoundedBy`.
+
+The conclusion is
+
+$$
+\exists R \ge 2 , F . \mathbf{N1}_{4} \thinspace R
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_le
+    (F : Frame n) :
+    ∃ R ≥ 2, F.EntriesBoundedBy₄ R
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["LogLengthDivisor"]
+    m2["DivisorPowers"]
+    m3["NearlyConstantFunctions"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Polarisation.Main](../Polarisation/Main.lean) · [ExactTest.LogLengthDivisor](LogLengthDivisor.lean) · [ExactTest.DivisorPowers](DivisorPowers.lean) · [ExactTest.NearlyConstantFunctions](NearlyConstantFunctions.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | CuspFormClass | 5 | [ExactTest/Main](Main.lean) → [Tubes/Weights](../CuspFormClass/Tubes/Weights.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

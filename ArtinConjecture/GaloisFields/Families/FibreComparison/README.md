@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [FibreComparison/Main](Main.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L4) at line 4
+## Statement of `y_apply`
 
-~~~lean
-theorem ArtinGalois.Fam.cmpInN3_holds : ArtinGalois.Fam.CmpInN3 := fun hQ => ArtinGaloisProofs.cmpin.cmpIn_of_cmpQ hQ
-~~~
+In this directory, [FibreComparison.Reindexing](Reindexing.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RankEquality.lean](RankEquality.lean#L76) at line 76
+- $( t : \mathsf{bT} \thinspace D \thinspace c )$
 
-~~~lean
-theorem cmpIn_of_cmpQ : FibreComparisonAtFiniteOrderPoint → CmpIn := by
-~~~
+The conclusion is
+
+$$
+( f . \mathsf{comp} \thinspace ( \mathsf{evN} \thinspace n ) ) \thinspace t = f \thinspace ( t \thinspace n )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem y_apply
+    (t : bT D c) :
+    (f.comp (evN n)) t = f (t n)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GeneralisedCycles"]
+    m1["Reindexing"]
+    m2["Dimension"]
+    m3["RankEquality"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[FibreComparison.GeneralisedCycles](GeneralisedCycles.lean) · [FibreComparison.Reindexing](Reindexing.lean) · [FibreComparison.Dimension](Dimension.lean) · [FibreComparison.RankEquality](RankEquality.lean)
 
 ## Files here
 
@@ -70,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CohomologyComparison | 1 | [FibreComparison/RankEquality](RankEquality.lean) → [CohomologyComparison/HeckeComparison](../CohomologyComparison/HeckeComparison.lean) |
 | EigenspaceCount | 1 | [FibreComparison/Dimension](Dimension.lean) → [EigenspaceCount/StandardCoefficients](../EigenspaceCount/StandardCoefficients.lean) |
 | Occurrence | 1 | [FibreComparison/RankEquality](RankEquality.lean) → [Occurrence/SatakeTransport](../Occurrence/SatakeTransport.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

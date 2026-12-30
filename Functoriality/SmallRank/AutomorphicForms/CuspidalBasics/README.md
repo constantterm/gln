@@ -16,17 +16,49 @@ One exit from this directory is [AdelicGroup](AdelicGroup.lean), imported by [Al
 
 [CuspidalBasics/AdelicGroup](AdelicGroup.lean) → [Rationality/UniqueModels](../../../../Results/AllFields/Rationality/UniqueModels.lean) → [Rationality/UniqueModelsMain](../../../../Results/AllFields/Rationality/UniqueModelsMain.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AdelicGroup.lean](AdelicGroup.lean#L377) at line 377
+## Statement of `mem_normOneSubgroup`
 
-~~~lean
-theorem finiteIdelicNorm_finiteAdeleTransport (x : (FiniteAdeles₄ K)ˣ) : abF (Units.map (afH σ).toMonoidHom x) = abF x := by
-~~~
+In this directory, [CuspidalBasics.AdelicGroup](AdelicGroup.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FieldIsomorphismTransport.lean](FieldIsomorphismTransport.lean#L114) at line 114
+- $\lbrace g : \mathsf{GA} \thinspace K \thinspace \iota \rbrace$
 
-~~~lean
-theorem Cusp.isConj_cusp_conj (π : Cusp K ι) (σ : K ≃+* K) : IsConj σ (π.cj σ) π := by
-~~~
+The conclusion is
+
+$$
+g \in \mathsf{G1} \thinspace K \thinspace \iota \leftrightarrow \mathsf{abI} \thinspace ( \mathsf{adelicDet} \thinspace g ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_normOneSubgroup
+    {g : GA K ι} :
+    g ∈ G1 K ι ↔ abI (adelicDet g) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteAdeles"]
+    m1["AdelicGroup"]
+    m2["GroupIsomorphism<br/>Transport"]
+    m3["FiniteDifferences"]
+    m4["FieldIsomorphism<br/>Transport"]
+    m5["IdeleClassCompactness"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CuspidalBasics.FiniteAdeles](FiniteAdeles.lean) · [CuspidalBasics.AdelicGroup](AdelicGroup.lean) · [CuspidalBasics.GroupIsomorphismTransport](GroupIsomorphismTransport.lean) · [ConstantTerms.FiniteDifferences](../ConstantTerms/FiniteDifferences.lean) · [CuspidalBasics.FieldIsomorphismTransport](FieldIsomorphismTransport.lean) · [CuspidalBasics.IdeleClassCompactness](IdeleClassCompactness.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TraceFormula | 16 | [CuspidalBasics/FiniteAdeles](FiniteAdeles.lean) → [TwistedTruncation/Main](../../TraceFormula/TwistedTruncation/Main.lean) |
 | Reciprocity | 15 | [CuspidalBasics/AdelicGroup](AdelicGroup.lean) → [LocalLanglands/WeilDeligneComparison](../../../../Reciprocity/RegularWeight/PadicGroups/LocalLanglands/WeilDeligneComparison.lean) |
 | LFunctions | 10 | [CuspidalBasics/CentralCharacter](CentralCharacter.lean) → [RankinSelbergData/NonvanishingRightOfHalf](../../LFunctions/RankinSelbergData/NonvanishingRightOfHalf.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

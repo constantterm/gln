@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [ClosedGroupsModu
 
 [DirectImage/Main](Main.lean) → [LeafSplitting/DirectImageGrowth](../../ClosedGroupsModuloCusps/LeafSplitting/DirectImageGrowth.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L137) at line 137
+## Statement of `specialisation_zero_eq_self`
 
-~~~lean
-theorem m1_main (_ : IndependenceStatement p) : DirectImageExists p := m1_main'
-~~~
+In this directory, [DirectImage.ClassSeparation](ClassSeparation.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClassSeparation.lean](ClassSeparation.lean#L153) at line 153
+- $( g : \mathsf{PS} \thinspace m \thinspace \mathsf{CC} )$
 
-~~~lean
-theorem m1_uniq (n : ℕ) (a : Fin m → ℕ∞) {ι : Type} (T : Fin Z.Nx → Finset ι)
-~~~
+The conclusion is
+
+$$
+\mathsf{sp} \thinspace ( 0 : \mathsf{Fin} \thinspace m \to \mathbb{N} \infty ) \thinspace g = g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem specialisation_zero_eq_self
+    (g : PS m CC) :
+    sp (0 : Fin m → ℕ∞) g = g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Specialisation"]
+    m1["ClassSeparation"]
+    m2["Collected"]
+    m3["Components"]
+    m4["RegularRepresentation"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[LevelZeroModule.Specialisation](../LevelZeroModule/Specialisation.lean) · [DirectImage.ClassSeparation](ClassSeparation.lean) · [ThickLeafFunctions.Collected](../../SenOperatorWeights/ThickLeafFunctions/Collected.lean) · [DirectImage.Components](Components.lean) · [DirectImage.RegularRepresentation](RegularRepresentation.lean) · [Assembly.Main](../Assembly/Main.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [DirectImage/ClassSeparation](ClassSeparation.lean) → [Assembly/Main](../Assembly/Main.lean) |
 | ClosedGroupsModuloCusps | 1 | [DirectImage/Main](Main.lean) → [LeafSplitting/DirectImageGrowth](../../ClosedGroupsModuloCusps/LeafSplitting/DirectImageGrowth.lean) |
 | CoordinatesAndNorms.lean | 1 | [DirectImage/Main](Main.lean) → [LeafConnection/CoordinatesAndNorms](../CoordinatesAndNorms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

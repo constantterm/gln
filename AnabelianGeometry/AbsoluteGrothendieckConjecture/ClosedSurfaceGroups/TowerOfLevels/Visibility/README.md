@@ -16,17 +16,50 @@ One exit from this directory is [EtaClosed](EtaClosed.lean), imported by [Absolu
 
 [Visibility/EtaClosed](EtaClosed.lean) → [ClosedSurfaceGroups/TowerAssembly](../../TowerAssembly.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [EtaClosed.lean](EtaClosed.lean#L295) at line 295
+## Statement of `ab_surjective_on_V`
 
-~~~lean
-theorem gaussPointAuxiliaryProperty_holds (p : ℕ) [Fact p.Prime] : GaussPointAuxiliaryProperty p := by
-~~~
+In this directory, [Visibility.VisiblePoints](VisiblePoints.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L10) at line 10
+- $( M : \mathsf{Mod} \thinspace X )$
 
-~~~lean
-theorem visibilityProperty_holds (p : ℕ) [Fact p.Prime] : VisibilityProperty p := by
-~~~
+- $( a : M . B )$
+
+The conclusion is
+
+$$
+\exists v \in M . V , M . \mathsf{ab} \thinspace v = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ab_surjective_on_V
+    (M : Mod X)
+    (a : M.B) :
+    ∃ v ∈ M.V, M.ab v = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PairOrbits"]
+    m1["VisiblePoints"]
+    m2["Commutators"]
+    m3["Notation"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Visibility.PairOrbits](PairOrbits.lean) · [Visibility.VisiblePoints](VisiblePoints.lean) · [Visibility.Commutators](Commutators.lean) · [Definitions.Notation](../Definitions/Notation.lean) · [Visibility.Main](Main.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TowerAssembly.lean | 3 | [Visibility/EtaClosed](EtaClosed.lean) → [ClosedSurfaceGroups/TowerAssembly](../../TowerAssembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

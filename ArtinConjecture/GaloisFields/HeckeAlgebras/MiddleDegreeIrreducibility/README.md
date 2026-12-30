@@ -16,17 +16,46 @@ One exit from this directory is [LocalIrreducibility](LocalIrreducibility.lean),
 
 [MiddleDegreeIrreducibility/LocalIrreducibility](LocalIrreducibility.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalIrreducibility.lean](LocalIrreducibility.lean#L5) at line 5
+## Statement of `pO`
 
-~~~lean
-theorem ArtinGalois.Fam.locIrr_holds : ArtinGalois.Fam.LocIrr := by
-~~~
+In this directory, [MiddleDegreeIrreducibility.IntegralHeckeFunctions](IntegralHeckeFunctions.lean#L16) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L17) at line 17
+The conclusion is
 
-~~~lean
-theorem heckeIrreducibleOfLocalLines_holds : HeckeIrreducibleOfLocalLines := by
-~~~
+$$
+\exists a : c . O , ( a : \mathsf{Ql} \thinspace B . p ) = ( B . p : \mathsf{Ql} \thinspace B . p )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pO :
+    ∃ a : c.O, (a : Ql B.p) = (B.p : Ql B.p)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FinitelyGenerated"]
+    m1["IntegralHeckeFunctions"]
+    m2["OpenCompact"]
+    m3["IntegralStability"]
+    m4["DoubleCosetOperator"]
+    m5["LatticeBoundedness"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CoefficientLattice.FinitelyGenerated](../../Families/CoefficientLattice/FinitelyGenerated.lean) · [MiddleDegreeIrreducibility.IntegralHeckeFunctions](IntegralHeckeFunctions.lean) · [LevelSubgroups.OpenCompact](../../Families/LevelSubgroups/OpenCompact.lean) · [CoefficientLattice.IntegralStability](../../Families/CoefficientLattice/IntegralStability.lean) · [MiddleDegreeIrreducibility.DoubleCosetOperator](DoubleCosetOperator.lean) · [BernsteinIdempotent.LatticeBoundedness](../BernsteinIdempotent/LatticeBoundedness.lean)
 
 ## Files here
 
@@ -64,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 7 | [MiddleDegreeIrreducibility/LocalIrreducibility](LocalIrreducibility.lean) → [Assembly/AuxiliaryHeckeAlgebra](../../../SolubleLayers/LinearMethod/Assembly/AuxiliaryHeckeAlgebra.lean) |
 | BernsteinIdempotent | 1 | [MiddleDegreeIrreducibility/IntegralHeckeFunctions](IntegralHeckeFunctions.lean) → [BernsteinIdempotent/LatticeBoundedness](../BernsteinIdempotent/LatticeBoundedness.lean) |
 | Families | 1 | [MiddleDegreeIrreducibility/IntegralHeckeFunctions](IntegralHeckeFunctions.lean) → [CohomologyLattice/CoefficientLattice](../../Families/CohomologyLattice/CoefficientLattice.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

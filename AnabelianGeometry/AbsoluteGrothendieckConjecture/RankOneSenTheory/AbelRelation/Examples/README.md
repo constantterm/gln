@@ -16,17 +16,47 @@ One exit from this directory is [Coboundary](Coboundary.lean), imported by [Iwas
 
 [Examples/Coboundary](Coboundary.lean) → [GaloisAction/Continuity](../../../IwasawaAlgebraModules/GaloisAction/Continuity.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Coboundary.lean](Coboundary.lean#L202) at line 202
+## Statement of `tateTwistSubst_one_apply`
 
-~~~lean
-theorem isRankOneCocycle_unitCoboundaryCocycle (u : (padicIntMvPowerSeries p (1 + 1 + 0))ˣ) :
-~~~
+In this directory, [Examples.Coboundary](Coboundary.lean#L166) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Cocycles.lean](Cocycles.lean#L152) at line 152
+- $( f : \mathbf{N1} \thinspace p \thinspace ( 1 + 1 + 0 ) )$
 
-~~~lean
-theorem isRankOneCocycle_binomialCocycle (y : padicInertiaSubgroup p → Fin (1 + 1 + 0) → ℤ_[p]) (hy : Continuous y)
-~~~
+Here $\mathbf{N1}$ denotes `padicIntMvPowerSeries`, $\mathbf{N2}$ denotes `latticeActionSubst`, $\mathbf{N3}$ denotes `cyclotomicTwistAction`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace p \thinspace ( \mathbf{N3}_{2} \thinspace p ) \thinspace 1 \thinspace f = f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tateTwistSubst_one_apply
+    (f : padicIntMvPowerSeries p (1 + 1 + 0)) :
+    latticeActionSubst p (cyclotomicTwistAction₂ p) 1 f = f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cocycles"]
+    m1["Coboundary"]
+    m2["Defs"]
+    m3["Continuity"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Examples.Cocycles](Cocycles.lean) · [Examples.Coboundary](Coboundary.lean) · [Jets.Defs](../../../SingleWeightOne/Jets/Defs.lean) · [GaloisAction.Continuity](../../../IwasawaAlgebraModules/GaloisAction/Continuity.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | IwasawaAlgebraModules | 1 | [Examples/Coboundary](Coboundary.lean) → [GaloisAction/Continuity](../../../IwasawaAlgebraModules/GaloisAction/Continuity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

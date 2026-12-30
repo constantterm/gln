@@ -16,17 +16,48 @@ One exit from this directory is [Part10](Part10.lean), imported by [GaloisRepres
 
 [CuspFormsGLn/Part10](Part10.lean) → [Purity/MainTheorems](../../GaloisRepresentations/Purity/MainTheorems.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part10.lean](Part10.lean#L8) at line 8
+## Statement of `rankinSelbergZerosPolesLocation_holds`
 
-~~~lean
-theorem U2H_KF : PadicSections.G.FunctionFieldLanglands.CuspFormHypothesesConjunction := ⟨mass_properties_holds, mass_unfolding_holds, level_change_holds, hecke_adjoint_holds, adelic_group_properties_ho…
-~~~
+In this directory, [CuspFormsGLn.Part07](Part07.lean#L15) gives the following theorem. Section variables and instances remain in scope.
 
-From [Part04.lean](Part04.lean#L23) at line 23
+Here $\mathbf{N1}$ denotes `RankinSelbergZerosPolesLocation`.
 
-~~~lean
-theorem unipotentQuotientVolume_holds : UnipotentQuotientVolume := unipotent_volume_of_parts mass_properties_holds adelic_group_properties_holds cuspFormsGLn_auxiliary_holds unipotentGroupFacts_holds or…
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rankinSelbergZerosPolesLocation_holds :
+    RankinSelbergZerosPolesLocation
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part05"]
+    m1["Part07"]
+    m2["GeometricBound"]
+    m3["Part01"]
+    m4["Part10"]
+    m5["Part09"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CuspFormsGLn.Part05](Part05.lean) · [CuspFormsGLn.Part07](Part07.lean) · [SequenceLemmas.GeometricBound](../../Analysis/SequenceLemmas/GeometricBound.lean) · [SequenceLemmas.Part01](../../Analysis/SequenceLemmas/Part01.lean) · [CuspFormsGLn.Part10](Part10.lean) · [CuspFormsGLn.Part09](Part09.lean)
 
 ## Files here
 
@@ -68,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 2 | [CuspFormsGLn/Part04](Part04.lean) → [Purity/MainTheorems](../../GaloisRepresentations/Purity/MainTheorems.lean) |
 | UnramifiedCorrespondence | 2 | [CuspFormsGLn/Part09](Part09.lean) → [UnramifiedCorrespondence/Main](../UnramifiedCorrespondence/Main.lean) |
 | LFunctions | 1 | [CuspFormsGLn/Part10](Part10.lean) → [LocalGammaFactor/Main](../../LFunctions/LocalGammaFactor/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

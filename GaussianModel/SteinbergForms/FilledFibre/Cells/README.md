@@ -16,17 +16,45 @@ One exit from this directory is [EqualMass](EqualMass.lean), imported by [Filled
 
 [Cells/EqualMass](EqualMass.lean) → [Chow/AffinoidAtlas](../Chow/AffinoidAtlas.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EqualMass.lean](EqualMass.lean#L91) at line 91
+## Statement of `read_only`
 
-~~~lean
-theorem eventually_charts {G : Type} [Group G] [TopologicalSpace G] [MeasureTheory.MeasureSpace G] (P : CellParameters G) (o : P.radius < 1) (h : Bounded B) :
-~~~
+In this directory, [Cells.ReadersInOneOperator](ReadersInOneOperator.lean#L110) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ApproximateSurjectivity.lean](ApproximateSurjectivity.lean#L28) at line 28
+- $( \varphi )$
 
-~~~lean
-theorem exists_onto (two : 2 ≤ m) {l : Fin 2 → Fin (m + 1) → ℚ_[ℓ]} (ne : ∀ k, l k ≠ 0) {U Y₀ : Set (Pt (m + 1))} (s : Steady U) (b : Leaf.Bounded Y₀) {r : ℝ} (o : 0 < r)
-~~~
+The conclusion is
+
+$$
+\mathsf{read} \thinspace C \thinspace q \thinspace ( L . \mathsf{only} \thinspace Z \thinspace \varphi ) = \mathsf{read} \thinspace C \thinspace q \thinspace \varphi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem read_only
+    (φ) :
+    read C q (L.only Z φ) = read C q φ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OperatorProducts"]
+    m1["ReadersInOneOperator"]
+    m2["Defs"]
+    m3["ConstantBounds"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[FractionOperators.OperatorProducts](../FractionOperators/OperatorProducts.lean) · [Cells.ReadersInOneOperator](ReadersInOneOperator.lean) · [LabelledFunctions.Defs](../../Leaf/LabelledFunctions/Defs.lean) · [Cells.ConstantBounds](ConstantBounds.lean)
 
 ## Subdirectories
 
@@ -90,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AffinoidFractions | 4 | [DiagonalSchwarz/Main](DiagonalSchwarz/Main.lean) → [AffinoidFractions/LowerBound](../AffinoidFractions/LowerBound.lean) |
 | FractionOperators | 3 | [Cells/ApproximateSurjectivity](ApproximateSurjectivity.lean) → [FractionOperators/LeafFractionsExist](../FractionOperators/LeafFractionsExist.lean) |
 | DiscFractions | 2 | [Cells/BallAffinoid](BallAffinoid.lean) → [DiscFractions/Basic](../DiscFractions/Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

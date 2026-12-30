@@ -16,17 +16,52 @@ One exit from this directory is [MarkedSystem](MarkedSystem.lean), imported by [
 
 [PlaneDuality/MarkedSystem](MarkedSystem.lean) → [PlaneDuality/MarkedSystem](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ConstantClasses/PlaneDuality/MarkedSystem.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MarkedSystem.lean](MarkedSystem.lean#L75) at line 75
+## Statement of `beta_eq_map_beta`
 
-~~~lean
-theorem groupLike_sub_one_dvd_prime_pow_smul_sub_one {h : ℕ} (a : Fin h → ℤ_[p]) (k : ℕ) : th p a - 1 ∣ th p ((p : ℤ_[p]) ^ k • a) - 1 := by
-~~~
+In this directory, [PlaneDuality.FormOnAxis](FormOnAxis.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FormMatrix.lean](FormMatrix.lean#L71) at line 71
+- $( s : \mathsf{Src} \thinspace z )$
 
-~~~lean
-theorem exists_cycle_formMatrixInBasis_eq_mul_coord (θ : Λ →+* A) (iZ : Λ →+* Λ) (ι : A →+* A) (hι : ∀ f, θ (iZ f) = ι (θ f)) (hιι : ∀ a, ι (ι a) = a)
-~~~
+- $( a : M . B )$
+
+The conclusion is
+
+$$
+s . \beta \thinspace a = s . \varphi \thinspace ( z . \beta \thinspace a )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem beta_eq_map_beta
+    (s : Src z)
+    (a : M.B) :
+    s.β a = s.φ (z.β a)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MarkedSystem"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>ConstantClasses.PlaneDuality.FormOnAxis"]
+    m2["FieldExtension"]
+    m3["StepStatements"]
+    m4["Main"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>ConstantClasses.PlaneDuality.FormOnAxis"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PlaneDuality.MarkedSystem](MarkedSystem.lean) · [PlaneDuality.FormOnAxis](FormOnAxis.lean) · [PlaneDuality.FieldExtension](FieldExtension.lean) · [ConstantClasses.StepStatements](../StepStatements.lean) · [PlaneDuality.Main](Main.lean) · [PlaneDuality.FormOnAxis](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ConstantClasses/PlaneDuality/FormOnAxis.lean)
 
 ## Files here
 
@@ -67,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CompleteCurvesLocalTheorem | 2 | [PlaneDuality/LeibnizExtension](LeibnizExtension.lean) → [PlaneDuality/MarkedSystemChains](../../CompleteCurvesLocalTheorem/PlaneDuality/MarkedSystemChains.lean) |
 | Nonpersistence | 1 | [PlaneDuality/Main](Main.lean) → [Nonpersistence/NoPersistentClass](../Nonpersistence/NoPersistentClass.lean) |
 | TowerBranchPoint | 1 | [PlaneDuality/MarkedSystem](MarkedSystem.lean) → [CuspClasses/PointsOverBase](../../TowerBranchPoint/CuspClasses/PointsOverBase.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

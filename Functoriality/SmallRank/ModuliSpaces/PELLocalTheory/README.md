@@ -16,17 +16,47 @@ One exit from this directory is [Statements](Statements.lean), imported by [Abel
 
 [PELLocalTheory/Statements](Statements.lean) → [IsogenyChains/FiniteAlgebraLocalisation](../../../../Reciprocity/RegularWeight/AbelianVarieties/IsogenyChains/FiniteAlgebraLocalisation.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L752) at line 752
+## Statement of `e_idem`
 
-~~~lean
-theorem lower_alg [Fintype ι] [Module.Finite κ A] {p : ℕ} [CharP κ p] (ε : A →ₐ[κ] κ) (D : ι → Derivation κ A A)
-~~~
+In this directory, [PELLocalTheory.QuasiInverse](QuasiInverse.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L545) at line 545
+- $( w : W )$
 
-~~~lean
-theorem sect {P X : SmallScheme₄} (π : P ⟶ X) [LocallyOfFiniteType π] [QuasiCompact π] [IsSeparated π] [IsReduced X]
-~~~
+The conclusion is
+
+$$
+\exists b , L . e \thinspace w - L . e \thinspace w \cdot L . e \thinspace w = ( L . l : O ) \cdot b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem e_idem
+    (w : W) :
+    ∃ b, L.e w - L.e w * L.e w = (L.l : O) * b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlacesAsIdeals"]
+    m1["QuasiInverse"]
+    m2["ProductPairings<br/>IsogenyAdjoint"]
+    m3["Defs"]
+    m4["Assembly"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PELLocalTheory.PlacesAsIdeals](PlacesAsIdeals.lean) · [PELLocalTheory.QuasiInverse](QuasiInverse.lean) · [AbelianSchemes.ProductPairingsIsogenyAdjoint](../../AbelianVarieties/AbelianSchemes/ProductPairingsIsogenyAdjoint.lean) · [HeckeCorrespondences.Defs](../HeckeCorrespondences/Defs.lean) · [HeckeCorrespondences.Assembly](../HeckeCorrespondences/Assembly.lean)
 
 ## Files here
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelianVarieties | 5 | [PELLocalTheory/BaseChangeDivisibility](BaseChangeDivisibility.lean) → [AbelianSchemes/PreimageOrder](../../AbelianVarieties/AbelianSchemes/PreimageOrder.lean) |
 | UnitaryShimuraVarieties | 5 | [PELLocalTheory/PlacesAsIdeals](PlacesAsIdeals.lean) → [UnitaryShimuraVarieties/DegreesLevelPoints](../UnitaryShimuraVarieties/DegreesLevelPoints.lean) |
 | EllipticCurves | 3 | [PELLocalTheory/PlacesAsIdeals](PlacesAsIdeals.lean) → [OverCMFields/QuadraticOrderIsogeny](../../EllipticCurves/OverCMFields/QuadraticOrderIsogeny.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [Defs](Defs.lean), imported by [FactorTheorem/Tu
 
 [Koszul/Defs](Defs.lean) → [Tube/Defs](../Tube/Defs.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L16) at line 16
+## Statement of `Row.mem_target`
 
-~~~lean
-structure IsLocal (L : Cuts K P H) (μ : σ → H → P → ℝ≥0) (Φ : L.End) : Prop where
-~~~
+In this directory, [Koszul.ColourComplexExact](ColourComplexExact.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PatchingInverses.lean](PatchingInverses.lean#L52) at line 52
+- $\lbrace X : \mathsf{Row} \thinspace L \thinspace n \thinspace j \thinspace \mu \rbrace$
 
-~~~lean
-theorem Row.onto_of_compact (c : IsCompact Z) (h : ∀ g ∈ Z, ∃ U ∈ 𝓝 g, MeasurableSet U ∧ X.Onto U Y) (s : MeasurableSet S) (l : S ⊆ Z) (y : Y' ⊆ Y) :
-~~~
+- $\lbrace s \rbrace$
+
+The conclusion is
+
+$$
+s \in X . \mathsf{target} \leftrightarrow \forall a , X . e \thinspace a \thinspace s = s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Row.mem_target
+    {X : Row L n j μ}
+    {s} :
+    s ∈ X.target ↔ ∀ a, X.e a s = s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalCocycle"]
+    m1["ColourComplexExact"]
+    m2["Main"]
+    m3["PolynomialBounds"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Koszul.LocalCocycle](LocalCocycle.lean) · [Koszul.ColourComplexExact](ColourComplexExact.lean) · [Koszul.Main](Main.lean) · [Tube.PolynomialBounds](../Tube/PolynomialBounds.lean)
 
 ## Files here
 
@@ -60,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Tube | 6 | [Koszul/Defs](Defs.lean) → [Tube/Defs](../Tube/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

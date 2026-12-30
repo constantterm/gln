@@ -16,17 +16,45 @@ One exit from this directory is [RationalCoefficients](RationalCoefficients.lean
 
 [ThetaSections/RationalCoefficients](RationalCoefficients.lean) → [Sections/CoefficientField](../../Deformation/Sections/CoefficientField.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RationalCoefficients.lean](RationalCoefficients.lean#L73) at line 73
+## Statement of `bdd_iff`
 
-~~~lean
-theorem Curve.exists_decomp (E : Curve) : ∃ (J : Type) (_ : Fintype J) (_ : DecidableEq J) (e : J → Pt ι → ℂ_[ℓ]), (∀ j, e j ∈ characterClosureSubring (lev ι m)) ∧ HasDual m e ∧
-~~~
+In this directory, [ThetaSections.IntegralFunctions](IntegralFunctions.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L83) at line 83
+- $( k )$
 
-~~~lean
-theorem equiv_far (p : 0 < w) (ratio : 1 ≤ modulus G) {g b k} (hg : c.away G = g) (hb : contra (c.𝔭.full.glAt G) = b) (dir : c.IsAlgebraicDirection (B.1 0) (b.1.col o))
-~~~
+The conclusion is
+
+$$
+\mathsf{Bdd} \thinspace U \leftrightarrow \mathsf{Under} \thinspace U \thinspace ( \mathsf{coordAt} \thinspace k )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bdd_iff
+    (k) :
+    Bdd U ↔ Under U (coordAt k)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BoundedSeries"]
+    m1["IntegralFunctions"]
+    m2["TorsionPointMeans"]
+    m3["MultiplicativeGroupForm"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ThetaSections.BoundedSeries](BoundedSeries.lean) · [ThetaSections.IntegralFunctions](IntegralFunctions.lean) · [ThetaSections.TorsionPointMeans](TorsionPointMeans.lean) · [ThetaSections.MultiplicativeGroupForm](MultiplicativeGroupForm.lean)
 
 ## Files here
 
@@ -76,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Deformation | 1 | [ThetaSections/RationalCoefficients](RationalCoefficients.lean) → [Sections/CoefficientField](../../Deformation/Sections/CoefficientField.lean) |
 | Residue | 1 | [ThetaSections/TorsionPointMeans](TorsionPointMeans.lean) → [Residue/BallCoordinates](../Residue/BallCoordinates.lean) |
 | TestModels.lean | 1 | [ThetaSections/Defs](Defs.lean) → [Local/TestModels](../TestModels.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [GlobalCurve/Cove
 
 [Triangle/Main](Main.lean) → [Cover/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L93) at line 93
+## Statement of `exists_pad`
 
-~~~lean
-theorem rules_sylvester (P : Profile Z) (h : 0 < ε) : ∃ (β P' : Profile Z) (w n : ℕ) (u : Poly (Entire L)) (q : Const L),
-~~~
+In this directory, [Triangle.Columns](Columns.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TriangleRule.lean](TriangleRule.lean#L40) at line 40
+- $\lbrace u : \mathsf{Poly} \thinspace B \rbrace$
 
-~~~lean
-theorem D_le [Large Λ] (m : M.Mild P) (h : B.Fits C P) : M.D k w P ≤ (M.K k C.adj).left _ ⊔ (perm M.swap (M.K w B)).right _ :=
-~~~
+- $( h : u \in \mathsf{width} \thinspace B \thinspace k )$
+
+The conclusion is
+
+$$
+\exists x , \mathsf{pad} \thinspace k \thinspace x = u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_pad
+    {u : Poly B}
+    (h : u ∈ width B k) :
+    ∃ x, pad k x = u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RiemannRochTheorems"]
+    m1["Columns"]
+    m2["TriangleRule"]
+    m3["Length"]
+    m4["Binomial"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Cover.RiemannRochTheorems](../RiemannRochTheorems.lean) · [Triangle.Columns](Columns.lean) · [Triangle.TriangleRule](TriangleRule.lean) · [Crossing.Length](../Crossing/Length.lean) · [Triangle.Binomial](Binomial.lean)
 
 ## Files here
 
@@ -60,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Jets | 1 | [Triangle/TriangleRule](TriangleRule.lean) → [Jets/JetRank](../Jets/JetRank.lean) |
 | Main.lean | 1 | [Triangle/Main](Main.lean) → [Cover/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

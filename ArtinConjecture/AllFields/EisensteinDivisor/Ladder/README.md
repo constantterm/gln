@@ -16,17 +16,49 @@ One exit from this directory is [ProPGroup](ProPGroup.lean), imported by [EveryF
 
 [Ladder/ProPGroup](ProPGroup.lean) → [RankInduction/Levels](../../EveryField/RankInduction/Levels.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ProPGroup.lean](ProPGroup.lean#L115) at line 115
+## Statement of `FrobIs.iff`
 
-~~~lean
-theorem eq_one_of_pKer {A B C ι : Type} [CommRing A] [CA.IsCNL A] (hp : (p : A) ∈ maximalIdeal A) [Ring B] [Algebra A B]
-~~~
+In this directory, [Ladder.ProPGroup](ProPGroup.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Site.lean](Site.lean#L99) at line 99
+- $( H : \mathsf{FrobIs} \thinspace S \thinspace w \thinspace g )$
 
-~~~lean
-theorem map_hecke {w} (hw : w ∉ S) {φ : F.G} (hφ : w.IsFrob F.G φ) :
-~~~
+The conclusion is
+
+$$
+\mathsf{FrobIs} \thinspace S \thinspace w \thinspace h \leftrightarrow g^{-1} \cdot h \in \mathsf{pKer} \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem FrobIs.iff
+    (H : FrobIs S w g) :
+    FrobIs S w h ↔ g⁻¹ * h ∈ pKer S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TowerDefs"]
+    m1["ProPGroup"]
+    m2["KernelProduct"]
+    m3["Main"]
+    m4["DescentLevel"]
+    m5["TameFields"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Ladder.TowerDefs](TowerDefs.lean) · [Ladder.ProPGroup](ProPGroup.lean) · [NormalCore.KernelProduct](../../../AllFieldsProofs/BaseChange/NormalCore/KernelProduct.lean) · [ProPGroups.Main](../../../AllFieldsProofs/BaseChange/ProPGroups/Main.lean) · [Ladder.DescentLevel](DescentLevel.lean) · [GramDeterminants.TameFields](GramDeterminants/TameFields.lean)
 
 ## Subdirectories
 
@@ -137,5 +169,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Continuation | 11 | [Ladder/HeckeFunctions](HeckeFunctions.lean) → [Theorems/SheetDefs](../Continuation/Theorems/SheetDefs.lean) |
 | Main.lean | 11 | [Ladder/Arc](Arc.lean) → [EisensteinDivisor/Main](../Main.lean) |
 | AllTwists | 5 | [Ladder/RankOne](RankOne.lean) → [AllTwists/Main](../AllTwists/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Cauchy](Cauchy.lean), imported by [SteinbergRan
 
 [Analytic/Cauchy](Cauchy.lean) → [PadicHalfSpace/Taylor](../Taylor.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Cauchy.lean](Cauchy.lean#L148) at line 148
+## Statement of `exists_radius`
 
-~~~lean
-theorem nnnorm_sub_le (a : IsFn 𝕜 f) (h : r * height z < 1) (b : ∀ y ∈ disc z r, ‖f y‖₊ ≤ B) (l : s ≤ 1) (m : y ∈ disc z (r * s)) :
-~~~
+In this directory, [Analytic.Polydiscs](Polydiscs.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ChainRule.lean](ChainRule.lean#L83) at line 83
+- $( z : P )$
 
-~~~lean
-theorem coeff_taylor_pi {f : ∀ i, A i → Cl} (a : ∀ i, IsFn 𝕜 (f i)) (z : ∀ i, A i) (α : (Σ i, Var (A i)) →₀ ℕ) :
-~~~
+The conclusion is
+
+$$
+\exists r \gt 0 , r \cdot \mathsf{height} \thinspace z \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_radius
+    (z : P) :
+    ∃ r > 0, r * height z < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GridBounds"]
+    m1["Polydiscs"]
+    m2["Functions"]
+    m3["TaylorSeries"]
+    m4["PropagationOfSmallness"]
+    m5["PeakDecay"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Analytic.GridBounds](GridBounds.lean) · [Analytic.Polydiscs](Polydiscs.lean) · [PadicHalfSpace.Functions](../Functions.lean) · [Analytic.TaylorSeries](TaylorSeries.lean) · [Analytic.PropagationOfSmallness](PropagationOfSmallness.lean) · [Nakayama.PeakDecay](../../Generation/Nakayama/PeakDecay.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Lamination | 3 | [Analytic/TaylorSeries](TaylorSeries.lean) → [FrameRank/BoxInterpolation](../../Lamination/FrameRank/BoxInterpolation.lean) |
 | Generation | 2 | [Analytic/Polydiscs](Polydiscs.lean) → [Nakayama/PeakDecay](../../Generation/Nakayama/PeakDecay.lean) |
 | Taylor.lean | 2 | [Analytic/Cauchy](Cauchy.lean) → [PadicHalfSpace/Taylor](../Taylor.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

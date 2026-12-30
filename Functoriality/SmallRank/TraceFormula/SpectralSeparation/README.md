@@ -16,17 +16,55 @@ One exit from this directory is [TraceCalculus](TraceCalculus.lean), imported by
 
 [SpectralSeparation/TraceCalculus](TraceCalculus.lean) → [NonSolubleDescent/GeometricSideVanishing](../../AutomorphicForms/NonSolubleDescent/GeometricSideVanishing.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TraceCalculus.lean](TraceCalculus.lean#L271) at line 271
+## Statement of `pos`
 
-~~~lean
-theorem exists_common_trace_isotypicProj_mul (π π' : UnitaryContinuousRep G) (T : π.E →L[ℂ] π.E) (T' : π'.E →L[ℂ] π'.E) (t : G → ℂ)
-~~~
+In this directory, [SpectralSeparation.TraceCalculus](TraceCalculus.lean#L134) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalComponents.lean](LocalComponents.lean#L118) at line 118
+- $\lbrace T : E \to L [ \mathbb{C} ] \thinspace E \rbrace$
 
-~~~lean
-theorem separationAndCuspidalExpansion_of_places (dict : PlacesAndIwahoriCommutation) : SeparationAndCuspidalExpansion := by
-~~~
+- $\lbrace c \rbrace$
+
+- $( h : \mathsf{HasTr} \thinspace ( \mathsf{star} \thinspace T \cdot T ) \thinspace c )$
+
+The conclusion is
+
+$$
+0 \le c . \mathsf{re} \land c . \mathsf{im} = 0 \land ( c = 0 \to T = 0 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pos
+    {T : E →L[ℂ] E}
+    {c}
+    (h : HasTr (star T * T) c) :
+    0 ≤ c.re ∧ c.im = 0 ∧ (c = 0 → T = 0)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HilbertStatement"]
+    m1["TraceCalculus"]
+    m2["Traces"]
+    m3["IsotypicTrace"]
+    m4["TensorTrace"]
+    m5["GeometricSideVanishing"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[UnitaryRepresentations.HilbertStatement](../../RepresentationTheory/UnitaryRepresentations/HilbertStatement.lean) · [SpectralSeparation.TraceCalculus](TraceCalculus.lean) · [SimpleTraceFormula.Traces](../../Statements/SimpleTraceFormula/Traces.lean) · [SpectralSeparation.IsotypicTrace](IsotypicTrace.lean) · [SpectralSeparation.TensorTrace](TensorTrace.lean) · [NonSolubleDescent.GeometricSideVanishing](../../AutomorphicForms/NonSolubleDescent/GeometricSideVanishing.lean)
 
 ## Files here
 
@@ -64,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GlobalCochains | 3 | [SpectralSeparation/TraceCalculus](TraceCalculus.lean) → [GlobalCochains/DiagonalBlockSum](../GlobalCochains/DiagonalBlockSum.lean) |
 | SpectralComparison | 3 | [SpectralSeparation/Embeddings](Embeddings.lean) → [SpectralComparison/ArchimedeanFunctions](../SpectralComparison/ArchimedeanFunctions.lean) |
 | Assembly | 2 | [SpectralSeparation/LocalComponents](LocalComponents.lean) → [SimpleTraceFormula/BaseChangeIdentity](../../Assembly/SimpleTraceFormula/BaseChangeIdentity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

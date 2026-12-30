@@ -16,17 +16,49 @@ One exit from this directory is [FormalSections](FormalSections.lean), imported 
 
 [Sheaf/FormalSections](FormalSections.lean) → [GenericFibre/Defs](../Averaging/GenericFibre/Defs.lean) → … 3 modules … → [Results/Beyond](../../../Results/Beyond.lean) → [Results/All](../../../Results/All.lean)
 
-From [FormalSections.lean](FormalSections.lean#L232) at line 232
+## Statement of `of_inj`
 
-~~~lean
-theorem eventually_fractionsGlue (b : X.G) (n : ℕ) : ∀ᶠ n' in atTop, ∀ {C : Type} [SmallCategory C] [Abelian C] {E : X.Sheaf C}, E.IsCM β →
-~~~
+In this directory, [Sheaf.Elements](Elements.lean#L98) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Saturation.lean](Saturation.lean#L184) at line 184
+- $\lbrace m \thinspace n \rbrace$
 
-~~~lean
-@[reassoc] theorem satMap_satIso [HasSat Z E] (f : E ⟶ F) :
-~~~
+The conclusion is
+
+$$
+E . \mathsf{of} \thinspace U \thinspace a \thinspace m = E . \mathsf{of} \thinspace U \thinspace a \thinspace n \leftrightarrow m = n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem of_inj
+    {m n} :
+    E.of U a m = E.of U a n ↔ m = n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Abelian"]
+    m1["Elements"]
+    m2["GradedModules"]
+    m3["ModuleEmbedding"]
+    m4["LinearFormulas"]
+    m5["Bilinear"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Sheaf.Abelian](Abelian.lean) · [Sheaf.Elements](Elements.lean) · [Variety.GradedModules](../Variety/GradedModules.lean) · [LengthCategory.ModuleEmbedding](../LengthCategory/ModuleEmbedding.lean) · [Sheaf.LinearFormulas](LinearFormulas.lean) · [Sheaf.Bilinear](Bilinear.lean)
 
 ## Files here
 
@@ -81,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Lifting | 9 | [Sheaf/Class](Class.lean) → [Lifting/Defs](../Lifting/Defs.lean) |
 | ArthurParameters | 7 | [Sheaf/Class](Class.lean) → [Tower/Defs](../../ArthurParameters/Tower/Defs.lean) |
 | Pairing | 6 | [Sheaf/Regular](Regular.lean) → [FlatModules/FlatExtension](../Pairing/FlatModules/FlatExtension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

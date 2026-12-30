@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/Shift
 
 [SplitPlaceEntireness/Main](Main.lean) → [ShiftedNonvanishing/Main](../ShiftedNonvanishing/Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L93) at line 93
+## Statement of `mk_c`
 
-~~~lean
-theorem tEnt (hS : RankinSelbergTheory.Sha) (hF : UnitaryLift.UnitaryCuspFamilyBoundExists) : TEnt := by
-~~~
+In this directory, [SplitPlaceEntireness.BlockProduct](BlockProduct.lean#L243) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BlockProduct.lean](BlockProduct.lean#L349) at line 349
+- $( w : \mathsf{Ov} \thinspace v )$
 
-~~~lean
-theorem wt (hs : Split v) (w : Ov v) (ν ν' : Fin n → ℤ) (s : ℂ) {c} (hc : c = (((2 * n + 1 : ℕ) : ℂ) + n) / 2 - n) :
-~~~
+- $( \nu \thinspace \nu^{\prime} : \mathsf{Fin} \thinspace n \to \mathbb{Z} )$
+
+The conclusion is
+
+$$
+\mathsf{mk} \thinspace w \thinspace \nu \thinspace \nu^{\prime} \thinspace ( \mathsf{cO} \thinspace w ) = \nu
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mk_c
+    (w : Ov v)
+    (ν ν' : Fin n → ℤ) :
+    mk w ν ν' (cO w) = ν
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DoubleSeries"]
+    m1["BlockProduct"]
+    m2["LiftStatements"]
+    m3["Statements02"]
+    m4["Main"]
+    m5["JacquetIntegrals"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SplitPlaceEntireness.DoubleSeries](DoubleSeries.lean) · [SplitPlaceEntireness.BlockProduct](BlockProduct.lean) · [UnitaryLift.LiftStatements](../../AutomorphicForms/UnitaryLift/LiftStatements.lean) · [UnitaryZetaIntegrals.Statements02](../UnitaryZetaIntegrals/Statements02.lean) · [SplitPlaceEntireness.Main](Main.lean) · [Ramanujan.JacquetIntegrals](../../AutomorphicForms/Ramanujan/JacquetIntegrals.lean)
 
 ## Files here
 
@@ -58,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AutomorphicForms | 2 | [SplitPlaceEntireness/Main](Main.lean) → [Ramanujan/EntireOnLines](../../AutomorphicForms/Ramanujan/EntireOnLines.lean) |
 | ShiftedNonvanishing | 1 | [SplitPlaceEntireness/Main](Main.lean) → [ShiftedNonvanishing/Main](../ShiftedNonvanishing/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

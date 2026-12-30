@@ -16,17 +16,49 @@ One exit from this directory is [Gluing/Main](Gluing/Main.lean), imported by [Al
 
 [Gluing/Main](Gluing/Main.lean) → [EisensteinDivisor/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Gluing/Main.lean](Gluing/Main.lean#L11) at line 11
+## Statement of `ideal_le`
 
-~~~lean
-theorem GenericLocalData.exists_symbols (H : Imports F Th n) {𝒜 : Base O (n + 1) b S} (Γ : GenericLocalData Th 𝒜) {𝒬} (h𝒬 : 𝒬 ∈ BaseChange₃.fresh F) :
-~~~
+In this subtree, [Germ.Frames](Germ/Frames.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InitialPoints/Main.lean](InitialPoints/Main.lean#L204) at line 204
+- $\lbrace I : \mathsf{Ideal} \thinspace X \rbrace$
 
-~~~lean
-theorem law_mod_p {a : S.H} (ha : a ∈ S.U₀) : (p : Γ.C) ∣ Γ.lead 1 (Γ.u a) - Γ.diamondElement₂ a := by
-~~~
+The conclusion is
+
+$$
+\mathsf{ideal} \thinspace \tau \le I \leftrightarrow \forall i , \tau \thinspace i \in I
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ideal_le
+    {I : Ideal X} :
+    ideal τ ≤ I ↔ ∀ i, τ i ∈ I
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RegularityDefs"]
+    m1["Frames"]
+    m2["MemLp"]
+    m3["Reflection"]
+    m4["Algebra"]
+    m5["LeadingCoefficient"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Germ.RegularityDefs](Germ/RegularityDefs.lean) · [Germ.Frames](Germ/Frames.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [WildCollision.Reflection](WildCollision/Reflection.lean) · [Gluing.Algebra](Gluing/Algebra.lean) · [Germ.LeadingCoefficient](Germ/LeadingCoefficient.lean)
 
 ## Subdirectories
 
@@ -87,5 +119,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryField | 9 | [BasicPoints/Algebra](BasicPoints/Algebra.lean) → [VersalLevel/Codimension](../../EveryField/RankInduction/Purity/VersalLevel/Codimension.lean) |
 | AllFieldsProofs | 2 | [InitialPoints/Main](InitialPoints/Main.lean) → [CyclicInduction/BaseCase](../../../AllFieldsProofs/BaseChange/CyclicInduction/BaseCase.lean) |
 | Complexes | 2 | [Germ/Defs](Germ/Defs.lean) → [Complexes/Transitions](../../Complexes/Transitions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

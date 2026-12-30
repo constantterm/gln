@@ -16,17 +16,54 @@ One exit from this directory is [Straightening](Straightening.lean), imported by
 
 [TateEquivalence/Straightening](Straightening.lean) → [CyclicTower/FixedLoci](../CyclicTower/FixedLoci.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Straightening.lean](Straightening.lean#L13) at line 13
+## Statement of `IsMod.exactAt`
 
-~~~lean
-theorem Linked.straighten {S : Type} [Finite S] {k : ℕ} {X Y : KSp κ (SingleObj (Mid S (step p k)))}
-~~~
+In this directory, [TateEquivalence.TwistedChains](TwistedChains.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwistedChains.lean](TwistedChains.lean#L66) at line 66
+- $\lbrace X : \mathsf{KSp} \thinspace \kappa \thinspace I \rbrace$
 
-~~~lean
-theorem IsMod.exists_addEquiv {X : KSp κ I} (h : IsMod p X) (j : ℕ) (φ : WittVector p κ →+* R) (hφ : Function.Surjective φ)
-~~~
+- $( h : \mathsf{IsMod} \thinspace p \thinspace X )$
+
+Here $\mathbf{N1}$ denotes `diagramTwistedChains`.
+
+The conclusion is
+
+$$
+\exists d , \forall n , d \lt n \to \forall i , ( ( ( \mathbf{N1} \thinspace ( \mathsf{Units} . \mathsf{coeHom} \thinspace \kappa ) \thinspace I ) . \mathsf{obj} \thinspace X ) . \mathsf{obj} \thinspace i ) . \mathsf{ExactAt} \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsMod.exactAt
+    {X : KSp κ I}
+    (h : IsMod p X) :
+    ∃ d, ∀ n, d < n → ∀ i, (((diagramTwistedChains (Units.coeHom κ) I).obj X).obj i).ExactAt n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cones"]
+    m1["TwistedChains"]
+    m2["Criteria"]
+    m3["Projection"]
+    m4["ShiftsAndRoofs"]
+    m5["StableRange"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FiniteProjectiveDimension.Cones](../FiniteProjectiveDimension/Cones.lean) · [TateEquivalence.TwistedChains](TwistedChains.lean) · [FiniteProjectiveDimension.Criteria](../FiniteProjectiveDimension/Criteria.lean) · [TwistedChains.Projection](../TwistedChains/Projection.lean) · [CyclicTower.ShiftsAndRoofs](../CyclicTower/ShiftsAndRoofs.lean) · [CellAttachment.StableRange](../CellAttachment/StableRange.lean)
 
 ## Files here
 
@@ -63,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CellAttachment | 1 | [TateEquivalence/TwistedChains](TwistedChains.lean) → [CellAttachment/StableRange](../CellAttachment/StableRange.lean) |
 | FiniteProjectiveDimension | 1 | [TateEquivalence/Defs](Defs.lean) → [FiniteProjectiveDimension/Defs](../FiniteProjectiveDimension/Defs.lean) |
 | TwistedChains | 1 | [TateEquivalence/Defs](Defs.lean) → [TwistedChains/StableChains](../TwistedChains/StableChains.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [SmallLifts](SmallLifts.lean), imported by [Irre
 
 [CommonInertia/SmallLifts](SmallLifts.lean) → [Automorphisms/InertiaFixesConstants](../../IrreducibleLayers/Automorphisms/InertiaFixesConstants.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SmallLifts.lean](SmallLifts.lean#L108) at line 108
+## Statement of `normalSubgroupDescentSubPadic_holds`
 
-~~~lean
-theorem normalSubgroupDescentSubPadic_holds : NormalSubgroupDescentSubPadic := by
-~~~
+In this directory, [CommonInertia.SmallLifts](SmallLifts.lean#L108) gives the following theorem. Section variables and instances remain in scope.
 
-From [ConjugatePlaces.lean](ConjugatePlaces.lean#L24) at line 24
+Here $\mathbf{N1}$ denotes `NormalSubgroupDescentSubPadic`.
 
-~~~lean
-theorem exists_conj_places_of_common_inertia [CompactSpace Q] [TotallyDisconnectedSpace Q] (hι : Nonempty (k →+* Qb p)) (pp : ProP p Q) (T : BranchedGaloisCover k Q) (ty : TowerLevels₃.TowerHasGroupType…
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem normalSubgroupDescentSubPadic_holds :
+    NormalSubgroupDescentSubPadic
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FamilyAssembly"]
+    m1["SmallLifts"]
+    m2["FixedFieldAction"]
+    m3["TowerTheorems"]
+    m4["InertiaFixesConstants"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CurveTowers.FamilyAssembly](../../SurfaceGroupActions/CurveTowers/FamilyAssembly.lean) · [CommonInertia.SmallLifts](SmallLifts.lean) · [WeightCriterion.FixedFieldAction](../../SurfaceGroupActions/WeightCriterion/FixedFieldAction.lean) · [LimitTower.TowerTheorems](../../SurfaceGroupActions/LimitTower/TowerTheorems.lean) · [Automorphisms.InertiaFixesConstants](../../IrreducibleLayers/Automorphisms/InertiaFixesConstants.lean)
 
 ## Files here
 
@@ -57,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FourPuncturedLine | 1 | [CommonInertia/ConjugatePlaces](ConjugatePlaces.lean) → [Tower/KernelFieldStable](../../FourPuncturedLine/Tower/KernelFieldStable.lean) |
 | IrreducibleLayers | 1 | [CommonInertia/SmallLifts](SmallLifts.lean) → [Automorphisms/InertiaFixesConstants](../../IrreducibleLayers/Automorphisms/InertiaFixesConstants.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

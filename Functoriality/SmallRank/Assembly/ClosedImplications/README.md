@@ -16,17 +16,48 @@ One exit from this directory is [Part01](Part01.lean), imported by [Assembly/Aut
 
 [ClosedImplications/Part01](Part01.lean) → [AutomorphicRepresentations/Functoriality](../../../Statements/Assembly/AutomorphicRepresentations/Functoriality.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L1462) at line 1462
+## Statement of `_root_.FurtherClosedImplications.ModularityImplications.Newvector.mainLevel`
 
-~~~lean
-theorem _root_.ClosedImplications.ClosedMainImplication.main (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : DiagonalCurves.Main :=
-~~~
+In this directory, [ClosedImplications.Part34](Part34.lean#L143) gives the following theorem. Section variables and instances remain in scope.
 
-From [Part13.lean](Part13.lean#L127) at line 127
+Here $\mathbf{N1}$ denotes `ModularityLevelEqConductor`.
 
-~~~lean
-theorem _root_.FurtherClosedImplications.Crystallinity₂.CrystallineWeightTwist.coh_tw (smos : StrongMultiplicityOneSplit) {P : Cusp k (Fin N)} (hN : 0 < N) {P₁ : Cusp k (Fin 1)} {a : (k →+* ℂ) → Fin N → ℤ}
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem _root_.FurtherClosedImplications.ModularityImplications.Newvector.mainLevel :
+    ModularityLevelEqConductor
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part02"]
+    m1["Part34"]
+    m2["Part04"]
+    m3["Part05"]
+    m4["Part35"]
+    m5["ImplicationsPart02"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ClosedImplications.Part02](Part02.lean) · [ClosedImplications.Part34](Part34.lean) · [ClosedImplications.Part04](Part04.lean) · [ClosedImplications.Part05](Part05.lean) · [ClosedImplications.Part35](Part35.lean) · [EndTheorems.ImplicationsPart02](../EndTheorems/ImplicationsPart02.lean)
 
 ## Files here
 
@@ -91,5 +122,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EndTheorems | 38 | [ClosedImplications/Part02](Part02.lean) → [EndTheorems/ImplicationsPart02](../EndTheorems/ImplicationsPart02.lean) |
 | Statements | 4 | [ClosedImplications/Part01](Part01.lean) → [AutomorphicRepresentations/CuspidalTheorems](../../../Statements/Assembly/AutomorphicRepresentations/CuspidalTheorems.lean) |
 | ArtinConjecture | 1 | [ClosedImplications/Part02](Part02.lean) → [SplitPlaces/DegreeOne](../../../../ArtinConjecture/GaloisFields/AutomorphicForms/SplitPlaces/DegreeOne.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

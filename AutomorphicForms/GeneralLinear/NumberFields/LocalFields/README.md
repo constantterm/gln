@@ -16,17 +16,48 @@ One exit from this directory is [Completions/ExtensionGlobalisation](Completions
 
 [Completions/ExtensionGlobalisation](Completions/ExtensionGlobalisation.lean) → [LocalLanglandsCorollaries/Main](../PadicGroups/LocalLanglandsCorollaries/Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Completions/ExtensionGlobalisation.lean](Completions/ExtensionGlobalisation.lean#L51) at line 51
+## Statement of `down`
 
-~~~lean
-theorem c_extension [Footing] : EveryExtension := fun p F F' _ le => by
-~~~
+In this subtree, [Completions.SolubleGlobalisation](Completions/SolubleGlobalisation.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Completions/WeilGroupAdditiveCharacter.lean](Completions/WeilGroupAdditiveCharacter.lean#L106) at line 106
+- $\lbrace h \rbrace$
 
-~~~lean
-theorem s_additive {K : Type} [Field K] [NumberField K] [RankinSelbergDefinitions.AdeleTopologyProperties K] (v : Pl K) {p : Nat.Primes} (t : K →+* PadicAlgCl p) : St_additive v t := by
-~~~
+- $( m : h \in D . \mathsf{fixingSubgroup} )$
+
+The conclusion is
+
+$$
+\exists g : \mathsf{image} \thinspace D \thinspace N , \forall x : N , ( g . 1 \thinspace x : C ) = h \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem down
+    {h}
+    (m : h ∈ D.fixingSubgroup) :
+    ∃ g : image D N, ∀ x : N, (g.1 x : C) = h x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PadicEmbeddings"]
+    m1["SolubleGlobalisation"]
+    m2["SolubleGaloisGroup"]
+    m3["GoodFields"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Completions.PadicEmbeddings](Completions/PadicEmbeddings.lean) · [Completions.SolubleGlobalisation](Completions/SolubleGlobalisation.lean) · [Completions.SolubleGaloisGroup](Completions/SolubleGaloisGroup.lean) · [LocalLanglandsCorrespondence.GoodFields](../PadicGroups/LocalLanglandsCorrespondence/GoodFields.lean)
 
 ## Subdirectories
 
@@ -52,5 +83,3 @@ theorem s_additive {K : Type} [Field K] [NumberField K] [RankinSelbergDefinition
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PadicGroups | 4 | [Completions/ExtensionGlobalisation](Completions/ExtensionGlobalisation.lean) → [LocalLanglandsCorollaries/Main](../PadicGroups/LocalLanglandsCorollaries/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Defs](Defs.lean), imported by [ColumnBlocks/Fra
 
 [Decomposition/Defs](Defs.lean) → [Frames/Basic](../Frames/Basic.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L9) at line 9
+## Statement of `exists_act_eq_ball`
 
-~~~lean
-def InPiece (Q : Sample S f) (w : Weight Q.P) (ξ b : ℝ) (X : Samp K Q.P) : Prop := ∃ s t O, ∃ σ > 0, Q.IsPiece w.ae s O ∧
-~~~
+In this directory, [Decomposition.PowerFactors](PowerFactors.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L36) at line 36
+- $( c : \mathsf{core} \thinspace M = \bot )$
 
-~~~lean
-theorem counts_inProduct {n Θ} (h : ∀ ξ > 0, Counts w (InPiece Q w ξ) plane B U b Λ ζ c d n Θ δ) (e : Even w B) (t : ∀ θ ∈ Θ, θ ∈ Set.Ioc 0 1)
-~~~
+- $( m : \mathsf{span} \thinspace M = \top )$
+
+The conclusion is
+
+$$
+\exists a : K . \mathsf{Map} \thinspace \mathsf{Unit} \thinspace \mathsf{Unit} , \mathsf{GraphIso} \thinspace a . \mathsf{graph} \thinspace \bot \thinspace \top \thinspace \bot \thinspace \top \land a . \mathsf{act} \thinspace M = \mathsf{ball} \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_act_eq_ball
+    (c : core M = ⊥)
+    (m : span M = ⊤) :
+    ∃ a : K.Map Unit Unit, GraphIso a.graph ⊥ ⊤ ⊥ ⊤ ∧ a.act M = ball 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["PowerFactors"]
+    m2["KernelPerturbation"]
+    m3["SplittingLattice"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Decomposition.Defs](Defs.lean) · [Decomposition.PowerFactors](PowerFactors.lean) · [Decomposition.KernelPerturbation](KernelPerturbation.lean) · [Decomposition.SplittingLattice](SplittingLattice.lean) · [Decomposition.Main](Main.lean)
 
 ## Files here
 
@@ -61,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Frames | 2 | [Decomposition/Defs](Defs.lean) → [Frames/Basic](../Frames/Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

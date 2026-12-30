@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [CohomologyLattice/Main](Main.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `restrictScalars_coe_left_inverse`
 
-~~~lean
-theorem ArtinGalois.Fam.Intg.latFin_holds : ArtinGalois.Fam.Intg.LatFin := by
-~~~
+In this directory, [CohomologyLattice.RestrictedScalars](RestrictedScalars.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CoefficientLattice.lean](CoefficientLattice.lean#L81) at line 81
+- $( x : \mathbf{N1} \thinspace \mathsf{W0} )$
 
-~~~lean
-theorem exists_smul_mem_Vlam_of_mem_VS {y : AmbientWeightTensorSpace (WFb W0)} (hy : y ∈ WeylModuleTensorSpan (WFb W0)) :
-~~~
+Here $\mathbf{N1}$ denotes `BasicWeightComplexSpace`.
+
+The conclusion is
+
+$$
+\mathsf{mv} \thinspace \mathsf{W0} \thinspace ( \mathsf{vm} \thinspace \mathsf{W0} \thinspace x ) = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem restrictScalars_coe_left_inverse
+    (x : BasicWeightComplexSpace W0) :
+    mv W0 (vm W0 x) = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CoefficientLattice"]
+    m1["RestrictedScalars"]
+    m2["TorsionCoefficients"]
+    m3["TwistedAction"]
+    m4["FinitelyGenerated"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CohomologyLattice.CoefficientLattice](CoefficientLattice.lean) · [CohomologyLattice.RestrictedScalars](RestrictedScalars.lean) · [CohomologyLattice.TorsionCoefficients](TorsionCoefficients.lean) · [LevelComparison.TwistedAction](../LevelComparison/TwistedAction.lean) · [CohomologyLattice.FinitelyGenerated](FinitelyGenerated.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SolubleLayers | 5 | [CohomologyLattice/Main](Main.lean) → [Assembly/AuxiliaryHeckeAlgebra](../../../SolubleLayers/LinearMethod/Assembly/AuxiliaryHeckeAlgebra.lean) |
 | CohomologyFiniteness | 1 | [CohomologyLattice/CoefficientLattice](CoefficientLattice.lean) → [CohomologyFiniteness/TensorCoefficients](../CohomologyFiniteness/TensorCoefficients.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

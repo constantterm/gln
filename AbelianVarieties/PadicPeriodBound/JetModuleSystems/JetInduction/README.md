@@ -16,17 +16,47 @@ One exit from this directory is [BoxSums](BoxSums.lean), imported by [RigidGeome
 
 [JetInduction/BoxSums](BoxSums.lean) → [NodeToDisc/ClearingDenominators](../../TranscendenceDegreeOne/RigidGeometry/NodeToDisc/ClearingDenominators.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BoxSums.lean](BoxSums.lean#L137) at line 137
+## Statement of `vec_mem`
 
-~~~lean
-theorem boxSum_eq_boxJetSum (hj : j ≤ w) (jd : j ≤ d) (hb : 2 * b ≤ p) :
-~~~
+In this directory, [JetInduction.LinearFactor](LinearFactor.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L40) at line 40
+- $( \omega \thinspace \alpha )$
 
-~~~lean
-theorem jetInduction_of_shortJetLift (Tl : BasicLawsStatement) (hK : OneLevelLawsStatement) (Z : JetSumStatement) (hC : JetWindowStatement) (hS : ShortJetLiftStatement) : HZeroStatement := fun {A} dg w …
-~~~
+The conclusion is
+
+$$
+0 \le \mathsf{vec} \thinspace X \thinspace \omega \thinspace \alpha \land \mathsf{vec} \thinspace X \thinspace \omega \thinspace \alpha \lt n \thinspace \alpha
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem vec_mem
+    (ω α) :
+    0 ≤ vec X ω α ∧ vec X ω α < n α
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part07"]
+    m1["LinearFactor"]
+    m2["BoxSums"]
+    m3["ClearingDenominators"]
+    m4["EndpointAtPrime"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Parts.Part07](../Parts/Part07.lean) · [JetInduction.LinearFactor](LinearFactor.lean) · [JetInduction.BoxSums](BoxSums.lean) · [NodeToDisc.ClearingDenominators](../../TranscendenceDegreeOne/RigidGeometry/NodeToDisc/ClearingDenominators.lean) · [ShortVariables.EndpointAtPrime](../ShortVariables/EndpointAtPrime.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | JetHull | 1 | [JetInduction/Main](Main.lean) → [JetHull/Main](../JetHull/Main.lean) |
 | TranscendenceDegreeOne | 1 | [JetInduction/BoxSums](BoxSums.lean) → [NodeToDisc/ClearingDenominators](../../TranscendenceDegreeOne/RigidGeometry/NodeToDisc/ClearingDenominators.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

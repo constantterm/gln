@@ -16,17 +16,51 @@ One exit from this directory is [Cone](Cone.lean), imported by [GeneralLinear/Ev
 
 [WeakFunctionalEquation/Cone](Cone.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Cone.lean](Cone.lean#L24) at line 24
+## Statement of `tl_ne_nil`
 
-~~~lean
-theorem main : ArchimedeanWhittakerIntegrals.St_P4 → ArchimedeanWhittakerIntegrals.ModulusCharacterKernelRules → ArchimedeanWhittakerIntegrals.St_kl → ArchimedeanWhittakerIntegrals.ListKernelWeight → Te…
-~~~
+In this directory, [WeakFunctionalEquation.Cone](Cone.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LeftHolomorphy.lean](LeftHolomorphy.lean#L38) at line 38
+- $( \beta \thinspace X : \mathsf{List} \thinspace \mathsf{CharacterEntry} )$
 
-~~~lean
-theorem main : ArchimedeanWhittaker.St_lam → ArchimedeanWhittaker.St_wf → JacquetFunctionals.St_hs → JacquetFunctionals.St_hint → JacquetFunctionals.St_k2 → JacquetFunctionals.SmoothNormPolynomialGrowth…
-~~~
+- $( h \beta : \beta \ne [ ] )$
+
+- $( \mathsf{hX} : X \ne [ ] )$
+
+The conclusion is
+
+$$
+\mathsf{tl} \thinspace \beta \thinspace X \ne [ ]
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tl_ne_nil
+    (β X : List CharacterEntry)
+    (hβ : β ≠ [])
+    (hX : X ≠ []) :
+    tl β X ≠ []
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConeIntegrands"]
+    m1["Cone"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[WeakFunctionalEquation.ConeIntegrands](ConeIntegrands.lean) · [WeakFunctionalEquation.Cone](Cone.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean)
 
 ## Files here
 
@@ -66,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 5 | [WeakFunctionalEquation/Cone](Cone.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | ZetaIntegrals | 2 | [WeakFunctionalEquation/RightDifferentiability](RightDifferentiability.lean) → [ZetaIntegrals/HalfPlaneHolomorphy](../ZetaIntegrals/HalfPlaneHolomorphy.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

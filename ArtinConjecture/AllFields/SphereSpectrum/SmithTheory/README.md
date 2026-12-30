@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [SphereSpectrum/P
 
 [SmithTheory/Main](Main.lean) → [PatchedLimit/Stages](../PatchedLimit/Stages.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L24) at line 24
+## Statement of `Space.mk_surjective`
 
-~~~lean
-theorem Stage.rung (h : i < n) (U : Levels C g) (V : LatMap p B g n) (deep : IsNeatQuotient p n S τ (⨆ c, U.U c)) (sm₀ sm cl₀ cl) {e₀ : Ker N N (K i) k}
-~~~
+In this directory, [SmithTheory.LatticeSpaceDefs](LatticeSpaceDefs.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BrauerQuotients.lean](BrauerQuotients.lean#L108) at line 108
+- $( y : \mathsf{Space} \thinspace X \thinspace S \thinspace \theta )$
 
-~~~lean
-theorem Induces.htpy (a : Induces σ r r' f f₀) (b : Induces σ r r' g g₀) (h : IsPerm p σ r) (h' : IsPerm p σ' r') (H : M →ₗ[R] N)
-~~~
+The conclusion is
+
+$$
+\exists a \thinspace q , \mathsf{mk} \thinspace X \thinspace S \thinspace \theta \thinspace a \thinspace q = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Space.mk_surjective
+    (y : Space X S θ) :
+    ∃ a q, mk X S θ a q = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OperatorDefs"]
+    m1["LatticeSpaceDefs"]
+    m2["LatticeStabiliser<br/>Dimension"]
+    m3["LayerDefs"]
+    m4["Basic"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[SphereSpectrum.OperatorDefs](../OperatorDefs.lean) · [SmithTheory.LatticeSpaceDefs](LatticeSpaceDefs.lean) · [SmithTheory.LatticeStabiliserDimension](LatticeStabiliserDimension.lean) · [SmithTheory.LayerDefs](LayerDefs.lean) · [InducedSpace.Basic](InducedSpace/Basic.lean)
 
 ## Subdirectories
 
@@ -86,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BrauerQuotient | 1 | [SmithTheory/Farrell](Farrell.lean) → [FundamentalFamily/SmithSubgroup](../BrauerQuotient/FundamentalFamily/SmithSubgroup.lean) |
 | ChainDiagram.lean | 1 | [SmithTheory/LatticeSpaceDefs](LatticeSpaceDefs.lean) → [SphereSpectrum/ChainDiagram](../ChainDiagram.lean) |
 | Layer.lean | 1 | [SmithTheory/BrauerQuotientChains](BrauerQuotientChains.lean) → [SphereSpectrum/Layer](../Layer.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [Scale/Theta/Resc
 
 [MarkedLine/Main](Main.lean) → [Theta/Rescaling](../Rescaling.lean) → … 6 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L68) at line 68
+## Statement of `below_zero`
 
-~~~lean
-theorem le_layer (X : Line 𝓜) (h : l + k ≤ m) (hρ : ρ ≠ 0) (hD : D + k * #X.pts + l * #X.unmarkedPoints₃ < α * #X.pts) :
-~~~
+In this directory, [MarkedLine.Action](Action.lean#L68) gives the following theorem. Section variables and instances remain in scope.
 
-From [Value.lean](Value.lean#L183) at line 183
+The conclusion is
 
-~~~lean
-theorem sum_excess_step_le₄ (X : Line 𝓜) {Z : L.Sub Unit} (m D) (h : X.mark a = ⊤) (hZ : On (𝓜.sites : Set Site)ᶜ Z) :
-~~~
+$$
+f \in \mathsf{below} \thinspace 0 \leftrightarrow f = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem below_zero :
+    f ∈ below 0 ↔ f = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Tame"]
+    m1["Action"]
+    m2["PolynomialModule"]
+    m3["Defs"]
+    m4["Hermite"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[MarkedLine.Tame](Tame.lean) · [MarkedLine.Action](Action.lean) · [MarkedLine.PolynomialModule](../../../../../Foundations/Theta/MarkedLine/PolynomialModule.lean) · [Theta.Defs](../Defs.lean) · [MarkedLine.Hermite](Hermite.lean)
 
 ## Files here
 
@@ -60,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | NumberFields | 4 | [MarkedLine/Main](Main.lean) → [Model/Main](../NumberFields/Model/Main.lean) |
 | Rescaling.lean | 1 | [MarkedLine/Main](Main.lean) → [Theta/Rescaling](../Rescaling.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

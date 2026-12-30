@@ -16,11 +16,49 @@ One exit from this directory is [Basic](Basic.lean), imported by [RankOne/Contin
 
 [LocalCharacter/Basic](Basic.lean) → [ContinuationAlongCurve/LocalCharacterRepresentation](../ContinuationAlongCurve/LocalCharacterRepresentation.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L47) at line 47
+## Statement of `exists_weil_emb`
 
-~~~lean
-theorem cont_point {G : Type} [TopologicalSpace G] {e : R →+* C} (pt : IsPoint e) {z : G → R} (h : IsCont R z) :
-~~~
+In a related module on the import path, [Blocks.WeilReciprocity](../../../SolubleLayers/LinearMethod/Blocks/WeilReciprocity.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \sigma : \mathsf{Emb} \thinspace p \thinspace K )$
+
+The conclusion is
+
+$$
+\exists w : \mathsf{Weil} \thinspace p , \forall x : K , \mathsf{gal} \thinspace w \thinspace x = \sigma \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_weil_emb
+    (σ : Emb p K) :
+    ∃ w : Weil p, ∀ x : K, gal w x = σ x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeilReciprocity"]
+    m1["Basic"]
+    m2["Ring"]
+    m3["EulerCharacteristic<br/>TateDuality"]
+    m4["LocalCharacter<br/>Representation"]
+    m5["DegreesDigits<br/>ReciprocityWeil"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[Blocks.WeilReciprocity](../../../SolubleLayers/LinearMethod/Blocks/WeilReciprocity.lean) · [LocalCharacter.Basic](Basic.lean) · [MainConjecture.Ring](../../../AllFields/EveryField/MainConjecture/Ring.lean) · [Rank.EulerCharacteristicTateDuality](../../../SolubleLayers/LinearMethod/Blocks/Rank/EulerCharacteristicTateDuality.lean) · [ContinuationAlongCurve.LocalCharacterRepresentation](../ContinuationAlongCurve/LocalCharacterRepresentation.lean) · [Blocks.DegreesDigitsReciprocityWeil](../../../SolubleLayers/LinearMethod/Blocks/DegreesDigitsReciprocityWeil.lean)
 
 ## Files here
 
@@ -47,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ContinuationAlongCurve | 1 | [LocalCharacter/Basic](Basic.lean) → [ContinuationAlongCurve/LocalCharacterRepresentation](../ContinuationAlongCurve/LocalCharacterRepresentation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

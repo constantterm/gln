@@ -16,17 +16,49 @@ One exit from this directory is [DiagonalAction](DiagonalAction.lean), imported 
 
 [LeibnizRule/DiagonalAction](DiagonalAction.lean) → [WeightOneNotAlone/CommutatorDerivative](../../HomologyCharacter/WeightOneNotAlone/CommutatorDerivative.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DiagonalAction.lean](DiagonalAction.lean#L13) at line 13
+## Statement of `coeff_zero_eq_eval_zero₂`
 
-~~~lean
-theorem senOperator_difference_eq_sum (hEXT : AuxiliaryIntermediateStatement p) (hALG : AlgebraicStep p) (hsenEquivariant : SenOperatorEquivariance p) (p2 : p ≠ 2)
-~~~
+In this directory, [LeibnizRule.PolynomialTranslation](PolynomialTranslation.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MonomialWeights.lean](MonomialWeights.lean#L50) at line 50
+- $( \Phi : \mathsf{MvPolynomial} \thinspace ( \mathsf{Fin} \thinspace R ) \thinspace K )$
 
-~~~lean
-theorem monomialExtendByZero_wt (V : Subgroup F) (H : Subgroup (padicInertiaSubgroup p)) {R : ℕ} (x : Fin R → V → ℂ_[p]) (w : Fin R → ℕ)
-~~~
+The conclusion is
+
+$$
+\mathsf{coeff} \thinspace 0 \thinspace \Phi = \mathsf{eval} \thinspace 0 \thinspace \Phi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coeff_zero_eq_eval_zero₂
+    (Φ : MvPolynomial (Fin R) K) :
+    coeff 0 Φ = eval 0 Φ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["PolynomialTranslation"]
+    m2["DerivativeOnFunctions"]
+    m3["MonomialWeights"]
+    m4["CoefficientOperators"]
+    m5["DivergenceFree"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [LeibnizRule.PolynomialTranslation](PolynomialTranslation.lean) · [SenOperatorOnFunctions.DerivativeOnFunctions](../DerivativeOnFunctions.lean) · [LeibnizRule.MonomialWeights](MonomialWeights.lean) · [LeibnizRule.CoefficientOperators](CoefficientOperators.lean) · [Curl.DivergenceFree](../../AllJets/Curl/DivergenceFree.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 3 | [LeibnizRule/DiagonalAction](DiagonalAction.lean) → [LeibnizRule/DiagonalAction](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/SenOperatorOnFunctions/LeibnizRule/DiagonalAction.lean) |
 | ClosedSurfaceGroups | 3 | [LeibnizRule/DiagonalAction](DiagonalAction.lean) → [ModuleJets/LeibnizRule](../../ClosedSurfaceGroups/ModuleJets/LeibnizRule.lean) |
 | InnerNilpotentPart | 2 | [LeibnizRule/MonomialWeights](MonomialWeights.lean) → [AdjointOperator/Basic](../../InnerNilpotentPart/AdjointOperator/Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

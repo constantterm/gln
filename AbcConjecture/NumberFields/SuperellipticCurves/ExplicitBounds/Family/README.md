@@ -16,17 +16,48 @@ One exit from this directory is [SystemSize](SystemSize.lean), imported by [Norm
 
 [Family/SystemSize](SystemSize.lean) → [Systems/RootEquations](../../../HeightInequalities/Towers/NormalFields/Systems/RootEquations.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SystemSize.lean](SystemSize.lean#L99) at line 99
+## Statement of `card_coord_le`
 
-~~~lean
-theorem systemSize : SystemSize := by
-~~~
+In this directory, [Family.SystemSize](SystemSize.lean#L88) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L12) at line 12
+- $( k \thinspace n : \mathbb{N} )$
 
-~~~lean
-abbrev FreeCoord (k n : ℕ) (T : Finset (Fin (k + 1))) : Type := T ⊕ Fin n
-~~~
+- $( T : \mathsf{Finset} \thinspace ( \mathsf{Fin} \thinspace ( k + 1 ) ) )$
+
+The conclusion is
+
+$$
+\mathsf{Fintype} . \mathsf{card} \thinspace ( \mathsf{Coord} \thinspace k \thinspace n \thinspace T ) \le ( k + 3 ) \cdot ( n + 2 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem card_coord_le
+    (k n : ℕ)
+    (T : Finset (Fin (k + 1))) :
+    Fintype.card (Coord k n T) ≤ (k + 3) * (n + 2)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["System"]
+    m1["SystemSize"]
+    m2["RootEquations"]
+    m3["Systems"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Statements.System](Statements/System.lean) · [Family.SystemSize](SystemSize.lean) · [Systems.RootEquations](../../../HeightInequalities/Towers/NormalFields/Systems/RootEquations.lean) · [NormalFields.Systems](../../../HeightInequalities/Towers/NormalFields/Systems.lean)
 
 ## Subdirectories
 
@@ -58,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | HeightInequalities | 1 | [Family/SystemSize](SystemSize.lean) → [Systems/RootEquations](../../../HeightInequalities/Towers/NormalFields/Systems/RootEquations.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [ConverseFixedGraph](ConverseFixedGraph.lean), i
 
 [ClosedProPNodal/ConverseFixedGraph](ConverseFixedGraph.lean) → [ClosedProfiniteNodal/ConverseAndClassification](../ClosedProfiniteNodal/ConverseAndClassification.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ConverseFixedGraph.lean](ConverseFixedGraph.lean#L28) at line 28
+## Statement of `exists_flag_at_vertex₆`
 
-~~~lean
-theorem closedNodalExtensionsExist_holds : ClosedNodalExtensionsExist p := closedNodalExtensionsExist_of_datum p (nodalExtensionExistsOfDatum_holds p) (nodeGivesCircleWithSection_holds p)
-~~~
+In this directory, [ClosedProPNodal.CoreOfDatum](CoreOfDatum.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L26) at line 26
+- $( \mathsf{hS} : \mathbf{N1} \thinspace S )$
 
-~~~lean
-structure ClE (Γ : Subgroup (padicAbsGaloisGroup p)) where
-~~~
+- $( v : \mathsf{Fin} \thinspace ( S . r + 1 ) )$
+
+Here $\mathbf{N1}$ denotes `IsStableConnectedLegless`.
+
+The conclusion is
+
+$$
+\exists b : \mathsf{GraphFlag} \thinspace k \thinspace 0 , S . \mathsf{vx} \thinspace b = v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_flag_at_vertex₆
+    (hS : IsStableConnectedLegless S)
+    (v : Fin (S.r + 1)) :
+    ∃ b : GraphFlag k 0, S.vx b = v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["CoreOfDatum"]
+    m2["Core"]
+    m3["Converse"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ClosedProPNodal.Statement](Statement.lean) · [ClosedProPNodal.CoreOfDatum](CoreOfDatum.lean) · [FamilyMorphisms.Core](../NodalDataGaloisAction/FamilyMorphisms/Core.lean) · [GluedExtension.Converse](GluedExtension/Converse.lean)
 
 ## Subdirectories
 
@@ -72,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedProfiniteNodal | 9 | [ClosedProPNodal/ConverseFixedGraph](ConverseFixedGraph.lean) → [ClosedProfiniteNodal/ConverseAndClassification](../ClosedProfiniteNodal/ConverseAndClassification.lean) |
 | HomologyCharacter | 1 | [ClosedProPNodal/ConverseFixedGraph](ConverseFixedGraph.lean) → [InnerExtensions/Main](../HomologyCharacter/InnerExtensions/Main.lean) |
 | WeakMarkings | 1 | [ClosedProPNodal/ConverseFixedGraph](ConverseFixedGraph.lean) → [VertexStabilisers/Main](../WeakMarkings/VertexStabilisers/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

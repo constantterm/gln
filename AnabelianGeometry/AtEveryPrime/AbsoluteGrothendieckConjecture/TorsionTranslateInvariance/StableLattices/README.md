@@ -16,17 +16,54 @@ One exit from this directory is [LatticeConjugation](LatticeConjugation.lean), i
 
 [StableLattices/LatticeConjugation](LatticeConjugation.lean) → [Multiplicities/KernelIndex](../../TowerBranchPoint/Multiplicities/KernelIndex.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LatticeConjugation.lean](LatticeConjugation.lean#L80) at line 80
+## Statement of `conjLatticeMap_eq_id_of_mem₃_atEveryPrime`
 
-~~~lean
-theorem conjQuotientFormAction_mk_atEveryPrime (v : V) (c : Fin M'.h → ℂ_[p]) :
-~~~
+In this directory, [StableLattices.LatticeConjugation](LatticeConjugation.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PulledBackForms.lean](PulledBackForms.lean#L56) at line 56
+- $( v : V )$
 
-~~~lean
-theorem conjQuotientFormAction_formPullback₃_atEveryPrime {k : ℕ} (hVk : M.IsModPowerKernel k M'.V) (hπ : ∀ v ∈ M'.V, M.ab v = π (M'.ab v))
-~~~
+- $( \mathsf{hv} : ( v : X . F ) \in M^{\prime} . V )$
+
+Here $\mathbf{N1}$ denotes `conjLatticeMapAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace M^{\prime} \thinspace V \thinspace \mathsf{hsym} \thinspace v = \mathsf{LinearMap} . \mathsf{id}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conjLatticeMap_eq_id_of_mem₃_atEveryPrime
+    (v : V)
+    (hv : (v : X.F) ∈ M'.V) :
+    conjLatticeMapAtEveryPrime M' V hsym v = LinearMap.id
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussPointClasses"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Torsion<br/>TranslateInvariance.StableLattices.LatticeConjugation"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.Torsion<br/>TranslateInvariance.StableLattices.LatticeConjugation"]
+    m3["AlgebraicForms"]
+    m4["KernelIndex"]
+    m5["TwistedInvariants"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[GenusZero.GaussPointClasses](../../GenusZero/GaussPointClasses.lean) · [StableLattices.LatticeConjugation](LatticeConjugation.lean) · [StableLattices.LatticeConjugation](../../../../AbsoluteGrothendieckConjecture/TorsionTranslateInvariance/StableLattices/LatticeConjugation.lean) · [StableLattices.AlgebraicForms](AlgebraicForms.lean) · [Multiplicities.KernelIndex](../../TowerBranchPoint/Multiplicities/KernelIndex.lean) · [Pairs.TwistedInvariants](../../VisiblePoints/Pairs/TwistedInvariants.lean)
 
 ## Files here
 
@@ -61,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NearPointExistence.lean | 1 | [StableLattices/Main](Main.lean) → [TorsionTranslateInvariance/NearPointExistence](../NearPointExistence.lean) |
 | TowerBranchPoint | 1 | [StableLattices/LatticeConjugation](LatticeConjugation.lean) → [Multiplicities/KernelIndex](../../TowerBranchPoint/Multiplicities/KernelIndex.lean) |
 | UnramifiedTowers | 1 | [StableLattices/AlgebraicStableLattices](AlgebraicStableLattices.lean) → [FormLattice/ModuleAlgebraicPoint](../../UnramifiedTowers/FormLattice/ModuleAlgebraicPoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [ClassesKillDivisor](ClassesKillDivisor.lean), i
 
 [Langton/ClassesKillDivisor](ClassesKillDivisor.lean) → [Forms/ProportionalClasses](../Forms/ProportionalClasses.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ClassesKillDivisor.lean](ClassesKillDivisor.lean#L87) at line 87
+## Statement of `exists_step`
 
-~~~lean
-theorem IsIdeal.exists_poly [NeZero n] {ι : Type} [Fintype ι] [o : Nonempty ι] {Z} (I : IsIdeal K d Z) (cells : K.Cells) (dim : K.Dim (d + 2)) {r : ℝ}
-~~~
+In this directory, [Langton.BalancedDifference](BalancedDifference.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FibreAxioms.lean](FibreAxioms.lean#L127) at line 127
+- $( z : 0 \lt r )$
 
-~~~lean
-theorem acyclic {j w} (n : j ≠ 0) (p : ∀ s, 0 < w s) : (Y.L.twist j w).h Y.𝔉.unit ≤ 0 := Y.nef n (p · |>.le)
-~~~
+- $( k : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\exists ( p : \mathbb{N} ) \thinspace ( \rho : \mathbb{R} ) , p \cdot \rho = 1 \land 0 \lt \rho \land k \cdot \rho \le r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_step
+    (z : 0 < r)
+    (k : ℕ) :
+    ∃ (p : ℕ) (ρ : ℝ), p * ρ = 1 ∧ 0 < ρ ∧ k * ρ ≤ r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NullityGauge"]
+    m1["BalancedDifference"]
+    m2["TowersOnFactors"]
+    m3["RationalResolution"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Langton.NullityGauge](NullityGauge.lean) · [Langton.BalancedDifference](BalancedDifference.lean) · [Functionals.TowersOnFactors](../../Lifting/Functionals/TowersOnFactors.lean) · [Langton.RationalResolution](RationalResolution.lean)
 
 ## Files here
 
@@ -72,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Forms | 5 | [Langton/ClassesKillDivisor](ClassesKillDivisor.lean) → [Forms/ProportionalClasses](../Forms/ProportionalClasses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

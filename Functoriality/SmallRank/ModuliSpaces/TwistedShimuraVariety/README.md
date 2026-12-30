@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [GaloisRepresenta
 
 [TwistedShimuraVariety/Main](Main.lean) → [HilbertModularForms/Main](../../GaloisRepresentations/HilbertModularForms/Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L1458) at line 1458
+## Statement of `cls_eq`
 
-~~~lean
-theorem shVar : TwistedShimuraCohomology.ShVar := Done.shVar_of'' algebraDatumExists_holds pelDatumDictionary_holds Done.perEx
-~~~
+In this directory, [TwistedShimuraVariety.Tower](Tower.lean#L396) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwistedForm.lean](TwistedForm.lean#L1812) at line 1812
+- $\lbrace p \thinspace p^{\prime} : \mathbf{N1} \thinspace c \rbrace$
 
-~~~lean
-theorem correspondence_conjLevel (M : TwistedShimuraCohomology.Model T E₀ K ψ) (hK : T.sm K) (g) (K' : Subgroup (TwistedShimuraCohomology.TwistedUnitarySimilitudeGroup B C)) (s' : T.sm K')
-~~~
+Here $\mathbf{N1}$ denotes `GenericTowerPoint`.
+
+The conclusion is
+
+$$
+\mathsf{cls} \thinspace H \thinspace p = \mathsf{cls} \thinspace H \thinspace p^{\prime} \leftrightarrow \mathsf{Rel} \thinspace 1 \thinspace p \thinspace p^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cls_eq
+    {p p' : GenericTowerPoint c} :
+    cls H p = cls H p' ↔ Rel 1 p p'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TwistedForm"]
+    m1["Tower"]
+    m2["ShimuraDatum"]
+    m3["WeilPairingCalculus"]
+    m4["Main"]
+    m5["PeriodMap"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TwistedShimuraVariety.TwistedForm](TwistedForm.lean) · [TwistedShimuraVariety.Tower](Tower.lean) · [UnitaryShimuraVariety.ShimuraDatum](../../Statements/UnitaryShimuraVariety/ShimuraDatum.lean) · [AbelianSchemes.WeilPairingCalculus](../../AbelianVarieties/AbelianSchemes/WeilPairingCalculus.lean) · [TwistedShimuraVariety.Main](Main.lean) · [TwistedShimuraVariety.PeriodMap](PeriodMap.lean)
 
 ## Files here
 
@@ -67,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 5 | [TwistedShimuraVariety/ActionOnTriples](ActionOnTriples.lean) → [JacquetLanglands/Main](../../AutomorphicForms/JacquetLanglands/Main.lean) |
 | GaloisRepresentations | 5 | [TwistedShimuraVariety/Main](Main.lean) → [HilbertModularForms/Main](../../GaloisRepresentations/HilbertModularForms/Main.lean) |
 | TraceFormula | 1 | [TwistedShimuraVariety/TwistedForm](TwistedForm.lean) → [QuaternionComparison/SimilitudeGroups](../../TraceFormula/QuaternionComparison/SimilitudeGroups.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,42 @@ One exit from this directory is [Main](Main.lean), imported by [RealGroups/KType
 
 [KTypeHighestWeight/Main](Main.lean) → [KTypes/Surjectivity](../KTypes/Surjectivity.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `adjointAction_one₄`
 
-~~~lean
-theorem ArtinGalois.HarmonicFormComparison.wedgeRaisingOfWeight_holds : ArtinGalois.HarmonicFormComparison.WedgeRaisingOfWeight := by
-~~~
+In this directory, [KTypeHighestWeight.CompactSubmonoid](CompactSubmonoid.lean#L70) gives the following theorem. Section variables and instances remain in scope.
 
-From [TwoRhoFormula.lean](TwoRhoFormula.lean#L21) at line 21
+The conclusion is
 
-~~~lean
-theorem chi_eq {B : Base} (D : Datum B) (j : DworkFamily.St.Qb →+* ℂ) (k : (D.K →+* ℂ) → GL (Fin D.N) ℂ) (hk : InCompactTorus D k) :
-~~~
+$$
+\mathsf{adL} \thinspace D \thinspace 1 = \mathsf{LinearMap} . \mathsf{id}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem adjointAction_one₄ :
+    adL D 1 = LinearMap.id
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CartanProjection"]
+    m1["CompactSubmonoid"]
+    m2["ReductionToGraph"]
+    m3["ExteriorUnitaryModel"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[KTypeHighestWeight.CartanProjection](CartanProjection.lean) · [KTypeHighestWeight.CompactSubmonoid](CompactSubmonoid.lean) · [KTypeHighestWeight.ReductionToGraph](ReductionToGraph.lean) · [KTypeHighestWeight.ExteriorUnitaryModel](ExteriorUnitaryModel.lean)
 
 ## Files here
 
@@ -59,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | KTypes | 1 | [KTypeHighestWeight/Main](Main.lean) → [KTypes/Surjectivity](../KTypes/Surjectivity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

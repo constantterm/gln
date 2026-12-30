@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [PCurvature/Hull/
 
 [Lengths/Main](Main.lean) → [Hull/Main](../Main.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L67) at line 67
+## Statement of `Factors.count_le`
 
-~~~lean
-theorem wordsScales : WordsScales F m σ 𝒰 := by
-~~~
+In this directory, [Lengths.Smith](Smith.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Dictionary.lean](Dictionary.lean#L168) at line 168
+- $[ \mathsf{Finite} \thinspace R ]$
 
-~~~lean
-theorem congruent (h : Spans Φ e A Z X) (h' : Spans Φ e A Z' X') {ε t : ℝ} (near : exc (red V X) (red V X') < ε) {k : τ → ℕ}
-~~~
+The conclusion is
+
+$$
+\mathsf{Factors} \thinspace a \thinspace b \to \mathsf{count} \thinspace a \le \mathsf{count} \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Factors.count_le
+    [Finite R] :
+    Factors a b → count a ≤ count b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Smith"]
+    m2["Project"]
+    m3["Dictionary"]
+    m4["Near"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Hull.Statement](../Statement.lean) · [Lengths.Smith](Smith.lean) · [Lengths.Project](Project.lean) · [Lengths.Dictionary](Dictionary.lean) · [Infinity.Near](../Infinity/Near.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Lucas | 1 | [Lengths/Dictionary](Dictionary.lean) → [Lucas/Main](../Lucas/Main.lean) |
 | Main.lean | 1 | [Lengths/Main](Main.lean) → [Hull/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

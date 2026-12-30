@@ -16,17 +16,59 @@ One exit from this directory is [TraceBound](TraceBound.lean), imported by [Comb
 
 [WordOperators/TraceBound](TraceBound.lean) → [DigitSums/Main](../../Combinatorics/DigitSums/Main.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TraceBound.lean](TraceBound.lean#L11) at line 11
+## Statement of `q_gt_two`
 
-~~~lean
-theorem fixedWordsExistence_holds : FixedWordsExistence := WordOperatorStatements.fixedWordsExistence_of_mu (WordOperatorStatements.patternValuationBound_of_model Hzk.R1c_holds)
-~~~
+In this directory, [WordOperators.TraceBoundStatement](TraceBoundStatement.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MatrixRoots.lean](MatrixRoots.lean#L43) at line 43
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem hSrcMat_of (hR : HMatRoots) (hB : SourceMatrixBound) : HSrcMat := by
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $( p : \mathbb{N} )$
+
+- $( X : \mathsf{Src} \thinspace K )$
+
+- $( \mathsf{hX} : \mathsf{SrcAx} \thinspace p \thinspace X )$
+
+The conclusion is
+
+$$
+2 \lt \mathsf{qq} \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem q_gt_two
+    {K : Type}
+    [Field K]
+    (p : ℕ)
+    (X : Src K)
+    (hX : SrcAx p X) :
+    2 < qq X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["TraceBoundStatement"]
+    m2["Pattern"]
+    m3["TargetDigitWords"]
+    m4["FromDigitPatterns"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[ReciprocalRoots.Statement](../../LFunctions/ReciprocalRoots/Statement.lean) · [WordOperators.TraceBoundStatement](TraceBoundStatement.lean) · [Correspondences.Pattern](../../Statements/Correspondences/Pattern.lean) · [WordOperators.TargetDigitWords](TargetDigitWords.lean) · [DigitSums.FromDigitPatterns](../../Combinatorics/DigitSums/FromDigitPatterns.lean)
 
 ## Files here
 
@@ -71,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [WordOperators/MatrixRoots](MatrixRoots.lean) → [WordOperators/FixedFromSourceMatrices](../../Assembly/WordOperators/FixedFromSourceMatrices.lean) |
 | IdempotentConjugation | 2 | [WordOperators/SourceStatements](SourceStatements.lean) → [IdempotentConjugation/Main](../IdempotentConjugation/Main.lean) |
 | MinimalRank | 1 | [WordOperators/SourceStatements](SourceStatements.lean) → [MinimalRank/Statement](../MinimalRank/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

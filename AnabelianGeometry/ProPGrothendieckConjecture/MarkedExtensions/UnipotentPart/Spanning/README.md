@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [UnipotentPart/As
 
 [Spanning/Main](Main.lean) → [Assembly/Main](../Assembly/Main.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L16) at line 16
+## Statement of `complIndexEmbedding_ne`
 
-~~~lean
-theorem existsLargeSubgroupClass_of (r0 : R0) (_fe : UniversalCharacterExists) (zv : CocyclesFromValues) (_bu : BU) (ls : ClosedSubgroupChains) (sv : PowerSeriesCharacterStatement) (b1 : B1) : ExistsLar…
-~~~
+In this directory, [Spanning.Transvections](Transvections.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Powers.lean](Powers.lean#L15) at line 15
+- $( k )$
 
-~~~lean
-theorem closedSubgroupChains_holds : ClosedSubgroupChains := by
-~~~
+The conclusion is
+
+$$
+\mathsf{bsE} \thinspace s \thinspace k \ne . \mathsf{inl} \thinspace s \land \mathsf{bsE} \thinspace s \thinspace k \ne . \mathsf{inr} \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem complIndexEmbedding_ne
+    (k) :
+    bsE s k ≠ .inl s ∧ bsE s k ≠ .inr s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ScalarModuloPower"]
+    m1["Transvections"]
+    m2["DenseGenerators"]
+    m3["ExtensionByZero"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Spanning.ScalarModuloPower](ScalarModuloPower.lean) · [Spanning.Transvections](Transvections.lean) · [SurfaceGroups.DenseGenerators](../../../CuspidalExtensions/SurfaceGroups/DenseGenerators.lean) · [Eigenfunctions.ExtensionByZero](../../../SurfaceGroupActions/RepresentationDeformations/Eigenfunctions/ExtensionByZero.lean) · [Spanning.Main](Main.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 3 | [Spanning/Main](Main.lean) → [Assembly/Main](../Assembly/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

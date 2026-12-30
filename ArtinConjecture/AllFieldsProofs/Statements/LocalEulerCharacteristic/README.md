@@ -16,17 +16,52 @@ One exit from this directory is [LimitAndRestriction](LimitAndRestriction.lean),
 
 [LocalEulerCharacteristic/LimitAndRestriction](LimitAndRestriction.lean) → [LocalEulerCharacteristic/AlgebraicClosureCoefficients](../../GaloisCohomology/LocalEulerCharacteristic/AlgebraicClosureCoefficients.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LimitAndRestriction.lean](LimitAndRestriction.lean#L32) at line 32
+## Statement of `limLatE_of`
 
-~~~lean
-theorem limLatE_of (hZ : IntegralRepEulerFormula p) (hR : EulerFormulaRestrictScalars p) : LimLatE p := fun hF => hR (hZ hF)
-~~~
+In this directory, [LocalEulerCharacteristic.LimitAndRestriction](LimitAndRestriction.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CupProductNondegeneracy.lean](CupProductNondegeneracy.lean#L5) at line 5
+- $( \mathsf{hZ} : \mathbf{N1} \thinspace p )$
 
-~~~lean
-def TateNondegenerateOfEuler : Prop := ArtinGalois.PadicHodgeTateDualityStatements.TateEulerC → ArtinGalois.PadicHodgeTateDualityStatements.TateDualityNondegenerateAllPrimes
-~~~
+- $( \mathsf{hR} : \mathbf{N2} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `IntegralRepEulerFormula`, $\mathbf{N2}$ denotes `EulerFormulaRestrictScalars`.
+
+The conclusion is
+
+$$
+\mathsf{LimLatE} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem limLatE_of
+    (hZ : IntegralRepEulerFormula p)
+    (hR : EulerFormulaRestrictScalars p) :
+    LimLatE p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteExtension<br/>Coefficients"]
+    m1["LimitAndRestriction"]
+    m2["IntegralRepresentation"]
+    m3["AlgebraicClosure<br/>Coefficients"]
+    m4["RestrictionDimensions"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[LocalEulerCharacteristic.FiniteExtensionCoefficients](FiniteExtensionCoefficients.lean) · [LocalEulerCharacteristic.LimitAndRestriction](LimitAndRestriction.lean) · [LocalEulerCharacteristic.IntegralRepresentation](IntegralRepresentation.lean) · [LocalEulerCharacteristic.AlgebraicClosureCoefficients](../../GaloisCohomology/LocalEulerCharacteristic/AlgebraicClosureCoefficients.lean) · [LocalEulerCharacteristic.RestrictionDimensions](../../GaloisCohomology/LocalEulerCharacteristic/RestrictionDimensions.lean)
 
 ## Files here
 
@@ -56,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GaloisCohomology | 13 | [LocalEulerCharacteristic/CupProductNondegeneracy](CupProductNondegeneracy.lean) → [LocalTateDuality/Nondegeneracy](../../GaloisCohomology/LocalTateDuality/Nondegeneracy.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

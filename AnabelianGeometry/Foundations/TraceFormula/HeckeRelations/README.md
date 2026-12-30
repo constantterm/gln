@@ -16,17 +16,48 @@ One exit from this directory is [ConstantTermRelation](ConstantTermRelation.lean
 
 [HeckeRelations/ConstantTermRelation](ConstantTermRelation.lean) → [UnramifiedCorrespondence/CountingStatements](../../Assembly/UnramifiedCorrespondence/CountingStatements.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConstantTermRelation.lean](ConstantTermRelation.lean#L51) at line 51
+## Statement of `exists_eq_cst_of_mem_cG_top`
 
-~~~lean
-theorem heckeConstantTermRelation_of_premises : Lo.ZMu → OrbitSumCombinatorics.SubspaceSumOverFiniteField → B2.G1 → B2.B0 → B2.C0 → B2.F1 → B2.ConstantTermHeckeFormula → ConstantExtensionBaseChange.TwoP…
-~~~
+In this directory, [HeckeRelations.WeightedSumRelation](WeightedSumRelation.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Relation.lean](Relation.lean#L3) at line 3
+- $\lbrace x : \mathsf{Fam} \thinspace \mathsf{ka} \thinspace K \thinspace k \rbrace$
 
-~~~lean
-theorem heckeRelation_of_constantTerm_of_weightedSum : LegRelationFirstReduction → LegRelationSecondReduction → CuspidalLegRelation := by
-~~~
+- $( h : x \in \mathsf{cG} \thinspace \mathsf{ka} \thinspace ( \top : \mathsf{Subgroup} \thinspace ( \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace k ) \thinspace K ) ) )$
+
+The conclusion is
+
+$$
+\exists \gamma , x = \mathsf{cst} \thinspace \gamma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eq_cst_of_mem_cG_top
+    {x : Fam ka K k}
+    (h : x ∈ cG ka (⊤ : Subgroup (GL (Fin k) K))) :
+    ∃ γ, x = cst γ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeightOnFamilies"]
+    m1["WeightedSumRelation"]
+    m2["CountingStatements"]
+    m3["Part02"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[HeckeRelations.WeightOnFamilies](WeightOnFamilies.lean) · [HeckeRelations.WeightedSumRelation](WeightedSumRelation.lean) · [UnramifiedCorrespondence.CountingStatements](../../Assembly/UnramifiedCorrespondence/CountingStatements.lean) · [BaseChange.Part02](../../Assembly/BaseChange/Part02.lean)
 
 ## Files here
 
@@ -73,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 1 | [HeckeRelations/ConstantTermHecke](ConstantTermHecke.lean) → [CuspidalSupport/Relation](../../AutomorphicForms/CuspidalSupport/Relation.lean) |
 | GeometricSide | 1 | [HeckeRelations/Rotation](Rotation.lean) → [GeometricSide/NormClassComparison](../GeometricSide/NormClassComparison.lean) |
 | LiftedWeights | 1 | [HeckeRelations/WeightedSumLemmas](WeightedSumLemmas.lean) → [LiftedWeights/Irreducibility](../LiftedWeights/Irreducibility.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [HeckePolynomials](HeckePolynomials.lean), impor
 
 [BasePointBaseChange/HeckePolynomials](HeckePolynomials.lean) → [CyclicTwist/HeckeRootPowers](../CyclicTwist/HeckeRootPowers.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HeckePolynomials.lean](HeckePolynomials.lean#L62) at line 62
+## Statement of `psiEta_one`
 
-~~~lean
-theorem nonAbS_congr {n : ℕ} {H H' : RamanujanSelberg.Pl D.K → (Ql B.p)[X]} (h : NonAbS n H) (he : ∀ᶠ w in cofinite, H' w = H w) :
-~~~
+In this directory, [BasePointBaseChange.InducedCharacteristicPolynomials](InducedCharacteristicPolynomials.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ComposedPoint.lean](ComposedPoint.lean#L25) at line 25
+- $\lbrace D : \mathsf{Datum} \thinspace B \rbrace$
 
-~~~lean
-theorem main {D D' : Datum B} {c : Coef B} {φ : RamanujanSelberg.G D.K D.N → ℂ} {φ' : RamanujanSelberg.G D'.K D'.N → ℂ} {𝔊 : Loci D c}
-~~~
+- $( A : \mathsf{F0} \thinspace D )$
+
+The conclusion is
+
+$$
+A . \mathsf{psiEta} \thinspace 1 = A . \psi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem psiEta_one
+    {D : Datum B}
+    (A : F0 D) :
+    A.psiEta 1 = A.ψ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["InducedCharacteristic<br/>Polynomials"]
+    m2["BaseChangeData"]
+    m3["SatakePowers"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[DescentBaseChange.Main](../../AutomorphicForms/DescentBaseChange/Main.lean) · [BasePointBaseChange.InducedCharacteristicPolynomials](InducedCharacteristicPolynomials.lean) · [GroundFieldChange.BaseChangeData](../GroundFieldChange/BaseChangeData.lean) · [BasePointBaseChange.SatakePowers](SatakePowers.lean)
 
 ## Files here
 
@@ -64,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PointLifting | 1 | [BasePointBaseChange/PointCompatibility](PointCompatibility.lean) → [PointLifting/FiniteOrderPoint](../PointLifting/FiniteOrderPoint.lean) |
 | SystemOverGroundFields | 1 | [BasePointBaseChange/Main](Main.lean) → [SystemOverGroundFields/LowestField](../SystemOverGroundFields/LowestField.lean) |
 | TwistedEulerProduct | 1 | [BasePointBaseChange/ComposedPoint](ComposedPoint.lean) → [TwistedEulerProduct/ClassicalBasePoint](../TwistedEulerProduct/ClassicalBasePoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

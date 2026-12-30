@@ -16,17 +16,54 @@ One exit from this directory is [LevelRing](LevelRing.lean), imported by [Consta
 
 [LevelRings/LevelRing](LevelRing.lean) → [LineRestriction/Main](../LineRestriction/Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LevelRing.lean](LevelRing.lean#L78) at line 78
+## Statement of `componentNorm_nonneg_and_spectralNorm_nonneg`
 
-~~~lean
-theorem A_rep {n : ℕ} {F' : Subfield D.K} (hF : D.F ≤ F') {Ξ : Finset (Fin h → ℤ_[p])} (hΞ : D.IsLevelTransversal n Ξ) {f : IteratedPowerSeries D.K}
-~~~
+In this directory, [LevelRings.ComponentNorm](ComponentNorm.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L123) at line 123
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem Tn_zero_add_neg_act (n : ℕ) : D.InLevelSublattice n 0 ∧ (∀ a b, D.InLevelSublattice n a → D.InLevelSublattice n b → D.InLevelSublattice n (a + b)) ∧ (∀ a, D.InLevelSublattice n a → D.InLevelSubl…
-~~~
+- $( f : \mathbf{N1} \thinspace D . K )$
+
+Here $\mathbf{N1}$ denotes `IteratedPowerSeries`.
+
+The conclusion is
+
+$$
+0 \le D . \mathsf{gn} \thinspace n \thinspace f \land 0 \le D . \mathsf{sp} \thinspace n \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem componentNorm_nonneg_and_spectralNorm_nonneg
+    (n : ℕ)
+    (f : IteratedPowerSeries D.K) :
+    0 ≤ D.gn n f ∧ 0 ≤ D.sp n f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LevelRing"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>ConstantClasses.LevelRings.ComponentNorm"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>ConstantClasses.LevelRings.ComponentNorm"]
+    m3["ActionInvolution"]
+    m4["ComponentNormOperations"]
+    m5["SpectralNorm<br/>Characterisation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[LevelRings.LevelRing](LevelRing.lean) · [LevelRings.ComponentNorm](ComponentNorm.lean) · [LevelRings.ComponentNorm](../../../../AbsoluteGrothendieckConjecture/ConstantClasses/LevelRings/ComponentNorm.lean) · [LevelRings.ActionInvolution](ActionInvolution.lean) · [LevelRings.ComponentNormOperations](ComponentNormOperations.lean) · [PlaneSpectralNorm.SpectralNormCharacterisation](../PlaneSpectralNorm/SpectralNormCharacterisation.lean)
 
 ## Files here
 
@@ -66,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EigensectionFreeness | 7 | [LevelRings/SpectralNorm](SpectralNorm.lean) → [EigensectionFreeness/GramEntries](../EigensectionFreeness/GramEntries.lean) |
 | InvariantFrame | 5 | [LevelRings/ChangeOfLevel](ChangeOfLevel.lean) → [InvariantFrame/FrameChange](../InvariantFrame/FrameChange.lean) |
 | LineRestriction | 4 | [LevelRings/LevelRing](LevelRing.lean) → [LineRestriction/Main](../LineRestriction/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

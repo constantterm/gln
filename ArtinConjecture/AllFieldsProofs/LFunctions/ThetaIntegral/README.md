@@ -16,17 +16,51 @@ One exit from this directory is [DeformedSumEntire](DeformedSumEntire.lean), imp
 
 [ThetaIntegral/DeformedSumEntire](DeformedSumEntire.lean) → [KatzMeasure/ExistenceFromCocycle](../KatzMeasure/ExistenceFromCocycle.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DeformedSumEntire.lean](DeformedSumEntire.lean#L85) at line 85
+## Statement of `cone_wedge`
 
-~~~lean
-theorem ArtinAllFieldsProofs.Z.X.headSteps1_holds : ArtinAllFieldsProofs.Z.X.HeadSteps1 := by
-~~~
+In this directory, [ThetaIntegral.ConeChangeOfVariables](ConeChangeOfVariables.lean#L135) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DirichletSeries.lean](DirichletSeries.lean#L210) at line 210
+- $[ \mathsf{Nonempty} \thinspace J ]$
 
-~~~lean
-theorem ArtinAllFieldsProofs.Z.X.headSteps2_holds : ArtinAllFieldsProofs.Z.X.HeadSteps2 := by
-~~~
+- $\lbrace V : \mathsf{Matrix} \thinspace J \thinspace J \thinspace \mathbb{R} \rbrace$
+
+- $( \mathsf{hV} : \forall i \thinspace j , 0 \lt V \thinspace i \thinspace j )$
+
+The conclusion is
+
+$$
+\exists R \gt 0 , \mathsf{cone} \thinspace V \subseteq \mathsf{wedge} \thinspace R
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cone_wedge
+    [Nonempty J]
+    {V : Matrix J J ℝ}
+    (hV : ∀ i j, 0 < V i j) :
+    ∃ R > 0, cone V ⊆ wedge R
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConeChangeOfVariables"]
+    m1["GammaUnfolding"]
+    m2["MajorantSummable"]
+    m3["DirichletSeries"]
+    m0 --> m1
+    m0 --> m2
+    m1 --> m3
+```
+
+[ThetaIntegral.ConeChangeOfVariables](ConeChangeOfVariables.lean) · [ThetaIntegral.GammaUnfolding](GammaUnfolding.lean) · [ThetaIntegral.MajorantSummable](MajorantSummable.lean) · [ThetaIntegral.DirichletSeries](DirichletSeries.lean)
 
 ## Files here
 
@@ -70,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | KatzMeasure | 5 | [ThetaIntegral/DeformedSumEntire](DeformedSumEntire.lean) → [KatzMeasure/ExistenceFromCocycle](../KatzMeasure/ExistenceFromCocycle.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

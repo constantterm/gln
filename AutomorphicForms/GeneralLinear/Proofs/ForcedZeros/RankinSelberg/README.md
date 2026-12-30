@@ -16,17 +16,60 @@ One exit from this directory is [Part02](Part02.lean), imported by [GeneralLinea
 
 [RankinSelberg/Part02](Part02.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part02.lean](Part02.lean#L13) at line 13
+## Statement of `co_zero`
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → NumberFieldPlaces.St_up → AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → AdelicAnalysis.St_psi → AdelicAnalysis.St_char → AdelicAnalysis.AllIdeleLogNormProperti…
-~~~
+In a related module on the import path, [TestFunctions.EqualRankLemmas](../../RankinSelbergIntegrals/TestFunctions/EqualRankLemmas.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L29) at line 29
+- $[ \mathbf{N1} \thinspace k ]$
 
-~~~lean
-theorem main : ReductionTheory.St_sl → NumberFieldPlaces.St_q1 → NumberFieldPlaces.St_up → AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → AdelicAnalysis.St_psi → AdelicAnalysis.St_char → AdelicAnalysis…
-~~~
+- $\lbrace c : k \rbrace$
+
+- $( \mathsf{C1} : \mathbf{N2} \thinspace k \thinspace n \thinspace c )$
+
+- $( p : \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `AdeleTopologyProperties`, $\mathbf{N2}$ denotes `CoefficientOperatorProperties`, $\mathbf{N3}$ denotes `AdelicBoundedContinuous`.
+
+The conclusion is
+
+$$
+\mathsf{co} \thinspace c \thinspace p \thinspace ( ( 0 : \mathbf{N3} \thinspace k \thinspace n ) : G \thinspace k \thinspace n \to \mathbb{C} ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem co_zero
+    [AdeleTopologyProperties k]
+    {c : k}
+    (C1 : CoefficientOperatorProperties k n c)
+    (p : ℕ) :
+    co c p ((0 : AdelicBoundedContinuous k n) : G k n → ℂ) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EqualRankLemmas"]
+    m1["Part01"]
+    m2["VectorLevel"]
+    m3["WhittakerFunction"]
+    m4["Part02"]
+    m5["EqualRankLevel"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TestFunctions.EqualRankLemmas](../../RankinSelbergIntegrals/TestFunctions/EqualRankLemmas.lean) · [RankinSelberg.Part01](Part01.lean) · [GlobalIntegral.VectorLevel](../GlobalIntegral/VectorLevel.lean) · [GlobalIntegral.WhittakerFunction](../GlobalIntegral/WhittakerFunction.lean) · [RankinSelberg.Part02](Part02.lean) · [RankinSelberg.EqualRankLevel](../../ArchimedeanParameters/RankinSelberg/EqualRankLevel.lean)
 
 ## Files here
 
@@ -54,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ArchimedeanParameters | 1 | [RankinSelberg/Part01](Part01.lean) → [RankinSelberg/EqualRankLevel](../../ArchimedeanParameters/RankinSelberg/EqualRankLevel.lean) |
 | EveryPlace | 1 | [RankinSelberg/Part02](Part02.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

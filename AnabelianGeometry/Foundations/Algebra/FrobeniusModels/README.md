@@ -16,17 +16,57 @@ One exit from this directory is [LocalizedPolynomialRing](LocalizedPolynomialRin
 
 [FrobeniusModels/LocalizedPolynomialRing](LocalizedPolynomialRing.lean) → [Cusps/Coinvariants](../../Statements/Cusps/Coinvariants.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalizedPolynomialRing.lean](LocalizedPolynomialRing.lean#L12) at line 12
+## Statement of `wordOfDigits_nil`
 
-~~~lean
-abbrev A0 (R : Type) [CommRing R] (Y : Finset R) : Type :=
-~~~
+In a related module on the import path, [DworkTrace.PsiAdditive](../../RigidGeometry/DworkTrace/PsiAdditive.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PsiOperator.lean](PsiOperator.lean#L9) at line 9
+- $\lbrace I : \mathsf{Type} \rbrace$
 
-~~~lean
-structure Dat (A : Type) [CommRing A] (q : ℕ) where
-~~~
+- $\lbrace q : \mathbb{N} \rbrace$
+
+- $( i : I )$
+
+Here $\mathbf{N1}$ denotes `ModelConstruction`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathsf{xw} \thinspace ( [ ] : \mathsf{List} \thinspace ( I \to \mathsf{Fin} \thinspace q ) ) \thinspace i = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wordOfDigits_nil
+    {I : Type}
+    {q : ℕ}
+    (i : I) :
+    ModelConstruction.xw ([] : List (I → Fin q)) i = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExistenceStatement"]
+    m1["PsiAdditive"]
+    m2["GeometricModel"]
+    m3["Reduction"]
+    m4["GaloisExistenceStatement"]
+    m5["Construction"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[FrobeniusModels.ExistenceStatement](ExistenceStatement.lean) · [DworkTrace.PsiAdditive](../../RigidGeometry/DworkTrace/PsiAdditive.lean) · [FrobeniusModels.GeometricModel](GeometricModel.lean) · [KummerReduction.Reduction](../../Assembly/KummerReduction/Reduction.lean) · [FrobeniusModels.GaloisExistenceStatement](GaloisExistenceStatement.lean) · [FrobeniusModels.Construction](Construction.lean)
 
 ## Files here
 
@@ -75,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TraceFormula | 8 | [FrobeniusModels/LocalizedPolynomialRing](LocalizedPolynomialRing.lean) → [PsiOperatorTrace/Main](../../TraceFormula/PsiOperatorTrace/Main.lean) |
 | Assembly | 7 | [FrobeniusModels/Axioms](Axioms.lean) → [KummerReduction/Algebraicity](../../Assembly/KummerReduction/Algebraicity.lean) |
 | FormalGeometry | 7 | [FrobeniusModels/GeometricModel](GeometricModel.lean) → [FilteredWittModules/StablePart](../../FormalGeometry/FilteredWittModules/StablePart.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

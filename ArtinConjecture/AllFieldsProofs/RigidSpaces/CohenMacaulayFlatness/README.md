@@ -16,17 +16,47 @@ One exit from this directory is [PowerSeriesCompletions](PowerSeriesCompletions.
 
 [CohenMacaulayFlatness/PowerSeriesCompletions](PowerSeriesCompletions.lean) → [RigidSpaces/CohenMacaulay](../../../AllFields/RigidSpaces/CohenMacaulay.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PowerSeriesCompletions.lean](PowerSeriesCompletions.lean#L81) at line 81
+## Statement of `span_range_get`
 
-~~~lean
-theorem iwasawa_finite_fibre {A : Type} [CommRing A] [IsLocalRing A] {p : ℕ} (T : Type) [CommGroup T] [TopologicalSpace T]
-~~~
+In this directory, [CohenMacaulayFlatness.RegularSequenceFlat](RegularSequenceFlat.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RegularSequenceFlat.lean](RegularSequenceFlat.lean#L220) at line 220
+- $( l : \mathsf{List} \thinspace R )$
 
-~~~lean
-theorem eq_zero_of_colon (hB : (maximalIdeal A).map (algebraMap A B) ≤ Ideal.jacobson ⊥) {b : B}
-~~~
+The conclusion is
+
+$$
+\mathsf{Ideal} . \mathsf{span} \thinspace ( \mathsf{Set} . \mathsf{range} \thinspace l . \mathsf{get} ) = \mathsf{Ideal} . \mathsf{ofList} \thinspace l
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem span_range_get
+    (l : List R) :
+    Ideal.span (Set.range l.get) = Ideal.ofList l
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Completeness"]
+    m1["RegularSequenceFlat"]
+    m2["Defs"]
+    m3["Dimension"]
+    m4["PowerSeriesCompletions"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CompleteLocalRings.Completeness](../../../SolubleLayers/Algebra/CompleteLocalRings/Completeness.lean) · [CohenMacaulayFlatness.RegularSequenceFlat](RegularSequenceFlat.lean) · [RigidSpaces.Defs](../../../AllFields/RigidSpaces/Defs.lean) · [CohenMacaulay.Dimension](../../../SolubleLayers/Algebra/CohenMacaulay/Dimension.lean) · [CohenMacaulayFlatness.PowerSeriesCompletions](PowerSeriesCompletions.lean)
 
 ## Files here
 
@@ -53,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [CohenMacaulayFlatness/PowerSeriesCompletions](PowerSeriesCompletions.lean) → [RigidSpaces/CohenMacaulay](../../../AllFields/RigidSpaces/CohenMacaulay.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

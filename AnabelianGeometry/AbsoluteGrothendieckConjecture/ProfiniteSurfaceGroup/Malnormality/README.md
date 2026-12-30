@@ -16,17 +16,49 @@ One exit from this directory is [CuspGroupsModKernel](CuspGroupsModKernel.lean),
 
 [Malnormality/CuspGroupsModKernel](CuspGroupsModKernel.lean) → [SurfaceGroupStructure/CanonicalGeneratorsModels](../../CurveGroupPresentation/SurfaceGroupStructure/CanonicalGeneratorsModels.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CuspGroupsModKernel.lean](CuspGroupsModKernel.lean#L104) at line 104
+## Statement of `coe_mem_quotientKernel_iff`
 
-~~~lean
-theorem map_mem_procyclic_conj_image_iff [(QuotientKernel q).Normal] (hU : IsOpen (U : Set F)) (hq : Continuous q) (hI : Img x q cb tb y) (b : Fin n1) (u : U)
-~~~
+In this directory, [Malnormality.CuspGroupsModKernel](CuspGroupsModKernel.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L90) at line 90
+- $( u : U )$
 
-~~~lean
-theorem malnormality_statement_holds : MarkedExtensionKeepsCuspClasses p := by
-~~~
+The conclusion is
+
+$$
+( u : F ) \in \mathsf{QuotientKernel} \thinspace q \leftrightarrow q \thinspace u = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coe_mem_quotientKernel_iff
+    (u : U) :
+    (u : F) ∈ QuotientKernel q ↔ q u = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Chain"]
+    m1["CuspGroupsModKernel"]
+    m2["MarkingAndOrbits"]
+    m3["Main"]
+    m4["Canonical<br/>GeneratorsModels"]
+    m5["DoubleCosetOrbits"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[TowerChain.Chain](../TowerChain/Chain.lean) · [Malnormality.CuspGroupsModKernel](CuspGroupsModKernel.lean) · [CuspsOfOpenSubgroups.MarkingAndOrbits](../../TowersAndLogarithmicForms/CuspsOfOpenSubgroups/MarkingAndOrbits.lean) · [Malnormality.Main](Main.lean) · [SurfaceGroupStructure.CanonicalGeneratorsModels](../../CurveGroupPresentation/SurfaceGroupStructure/CanonicalGeneratorsModels.lean) · [PlacesDoubleCosets.DoubleCosetOrbits](../../CurveGroupPresentation/PlacesDoubleCosets/DoubleCosetOrbits.lean)
 
 ## Files here
 
@@ -57,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NodalDataProfiniteIntegers | 3 | [Malnormality/CuspGroupsModKernel](CuspGroupsModKernel.lean) → [GraphFunctoriality/LevelStabilisers](../../NodalDataProfiniteIntegers/GraphFunctoriality/LevelStabilisers.lean) |
 | PuncturedLine | 3 | [Malnormality/CuspGroupsModKernel](CuspGroupsModKernel.lean) → [Curves/OpenSubgroups](../../PuncturedLine/Curves/OpenSubgroups.lean) |
 | QuotientComparison | 2 | [Malnormality/CuspGroupsModKernel](CuspGroupsModKernel.lean) → [QuotientComparison/CyclicStabilisers](../QuotientComparison/CyclicStabilisers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

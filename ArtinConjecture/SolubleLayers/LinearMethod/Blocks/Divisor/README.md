@@ -16,17 +16,47 @@ One exit from this directory is [StandardFrames](StandardFrames.lean), imported 
 
 [Divisor/StandardFrames](StandardFrames.lean) → [SenTheory/Circle](../SenTheory/Circle.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [StandardFrames.lean](StandardFrames.lean#L176) at line 176
+## Statement of `per_eq_zero`
 
-~~~lean
-theorem isStd_of_dvd (F' : Frame K) (h : ∀ σ, F.l σ ∣ F'.l σ) : F'.IsStd := ⟨fun _ σ J => (hF.out hp σ J).imp fun S k => ⟨k.1, k.2.trans (by
-~~~
+In this directory, [Divisor.StandardFrames](StandardFrames.lean#L151) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InfiniteProduct.lean](InfiniteProduct.lean#L295) at line 295
+- $( \tau : \mathsf{Emb} \thinspace p \thinspace K )$
 
-~~~lean
-theorem smul_lim {l} (t : Tendsto (X.seq σ n) atTop (𝓝 l)) (w : weil K) : w.1 • l = cst (σ (recip w)) * l := by
-~~~
+The conclusion is
+
+$$
+F . \mathsf{per} \thinspace \sigma \thinspace \tau = 0 \leftrightarrow \tau = \sigma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem per_eq_zero
+    (τ : Emb p K) :
+    F.per σ τ = 0 ↔ τ = σ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InfiniteProduct"]
+    m1["StandardFrames"]
+    m2["Circle"]
+    m3["LocalConditions"]
+    m4["TeichmullerEvaluation"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Divisor.InfiniteProduct](InfiniteProduct.lean) · [Divisor.StandardFrames](StandardFrames.lean) · [SenTheory.Circle](../SenTheory/Circle.lean) · [RankOne.LocalConditions](../../Families/RankOne/LocalConditions.lean) · [PuncturedDisc.TeichmullerEvaluation](../../PerfectoidPolydiscs/PuncturedDisc/TeichmullerEvaluation.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 1 | [Divisor/StandardFrames](StandardFrames.lean) → [RankOne/LocalConditions](../../Families/RankOne/LocalConditions.lean) |
 | PerfectoidPolydiscs | 1 | [Divisor/StandardFrames](StandardFrames.lean) → [PuncturedDisc/TeichmullerEvaluation](../../PerfectoidPolydiscs/PuncturedDisc/TeichmullerEvaluation.lean) |
 | SenTheory | 1 | [Divisor/StandardFrames](StandardFrames.lean) → [SenTheory/Circle](../SenTheory/Circle.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

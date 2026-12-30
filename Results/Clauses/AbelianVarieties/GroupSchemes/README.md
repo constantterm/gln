@@ -16,17 +16,49 @@ One exit from this directory is [GroupLaws](GroupLaws.lean), imported by [AllFie
 
 [GroupSchemes/GroupLaws](GroupLaws.lean) → [AbelianVarieties/MultiplicationOnCohomology](../../../AllFields/AbelianVarieties/MultiplicationOnCohomology.lean) → [AbelianVarieties/Main](../../../AllFields/AbelianVarieties/Main.lean) → [Results/Main](../../../Main.lean) → [Results/All](../../../All.lean)
 
-From [GroupLaws.lean](GroupLaws.lean#L83) at line 83
+## Statement of `cast_sections`
 
-~~~lean
-theorem dimension : St_dimension := by
-~~~
+In this directory, [GroupSchemes.FrobeniusEndomorphism](FrobeniusEndomorphism.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NeronModel.lean](NeronModel.lean#L132) at line 132
+- $( T : \mathsf{Over} \thinspace ( \mathsf{Spec} \thinspace ( . \mathsf{of} \thinspace k ) ) )$
 
-~~~lean
-theorem good_model (h₁ : St_base_hom) : St_good_model := by
-~~~
+The conclusion is
+
+$$
+( p : \Gamma ( T . \mathsf{left} , \top ) ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cast_sections
+    (T : Over (Spec (.of k))) :
+    (p : Γ(T.left, ⊤)) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TorsionPointsShort"]
+    m1["FrobeniusEndomorphism"]
+    m2["Frobenius"]
+    m3["JacobianQuasiRetraction<br/>OntoProperSubgroup"]
+    m4["GeometricTheorems"]
+    m5["EndomorphismKernel"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GroupSchemes.TorsionPointsShort](TorsionPointsShort.lean) · [GroupSchemes.FrobeniusEndomorphism](FrobeniusEndomorphism.lean) · [Schemes.Frobenius](../../../../AlgebraicGeometry/CurvesAndAbelianSchemes/Definitions/Schemes/Frobenius.lean) · [AlgebraicGroupStructure.JacobianQuasiRetractionOntoProperSubgroup](../../../../AlgebraicGeometry/CurvesAndAbelianSchemes/Theorems/Schemes/AlgebraicGroupStructure/JacobianQuasiRetractionOntoProperSubgroup.lean) · [Assembly.GeometricTheorems](../Assembly/GeometricTheorems.lean) · [TateModule.EndomorphismKernel](../../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/TateModule/EndomorphismKernel.lean)
 
 ## Files here
 
@@ -69,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AnabelianGeometry | 10 | [GroupSchemes/BaseChange](BaseChange.lean) → [Jacobians/GeneratedSubvariety](../../../../AnabelianGeometry/SectionConjecture/Jacobians/GeneratedSubvariety.lean) |
 | Endomorphisms | 9 | [GroupSchemes/BaseChange](BaseChange.lean) → [Endomorphisms/GaloisDescent](../Endomorphisms/GaloisDescent.lean) |
 | AllFields | 6 | [GroupSchemes/GroupLaws](GroupLaws.lean) → [AbelianVarieties/Assembly](../../../AllFields/AbelianVarieties/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

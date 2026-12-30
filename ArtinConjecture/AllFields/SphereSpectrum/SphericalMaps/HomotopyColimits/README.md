@@ -16,17 +16,47 @@ One exit from this directory is [StrictKanExtension](StrictKanExtension.lean), i
 
 [HomotopyColimits/StrictKanExtension](StrictKanExtension.lean) → [SphericalMaps/KanExtension](../KanExtension.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [StrictKanExtension.lean](StrictKanExtension.lean#L164) at line 164
+## Statement of `aug_D`
 
-~~~lean
-theorem tensor (s : Strict u P Q g) {G} (m : IsMap u (P.tensor (Z.comap u)) (Q.tensor Z) 0 G) (e : ∀ i x z, G i (x ⊗ₜ z) = g i x ⊗ₜ z) :
-~~~
+In this directory, [HomotopyColimits.CechComplex](CechComplex.lean#L111) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CechComplex.lean](CechComplex.lean#L171) at line 171
+- $( h : \mathsf{IsCover} \thinspace X \thinspace \gamma )$
 
-~~~lean
-theorem Exact.ho (ex : Exact γ) (cv : IsCover X γ) : IsHocolim X γ := by
-~~~
+The conclusion is
+
+$$
+\forall x , \mathsf{aug} \thinspace \gamma \thinspace ( D \thinspace x ) = d \thinspace ( \mathsf{aug} \thinspace \gamma \thinspace x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem aug_D
+    (h : IsCover X γ) :
+    ∀ x, aug γ (D x) = d (aug γ x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StrictKanExtension"]
+    m1["CechComplex"]
+    m2["KanFamilyHomotopyColimit"]
+    m3["KanExtension"]
+    m4["CanonicalLift"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[HomotopyColimits.StrictKanExtension](StrictKanExtension.lean) · [HomotopyColimits.CechComplex](CechComplex.lean) · [SphericalMaps.KanFamilyHomotopyColimit](../KanFamilyHomotopyColimit.lean) · [SphericalMaps.KanExtension](../KanExtension.lean) · [IntegralLifts.CanonicalLift](../../../GammaSpaces/IntegralLifts/CanonicalLift.lean)
 
 ## Files here
 
@@ -55,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | KanExtension.lean | 1 | [HomotopyColimits/StrictKanExtension](StrictKanExtension.lean) → [SphericalMaps/KanExtension](../KanExtension.lean) |
 | KanFamilyHomotopyColimit.lean | 1 | [HomotopyColimits/CechComplex](CechComplex.lean) → [SphericalMaps/KanFamilyHomotopyColimit](../KanFamilyHomotopyColimit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

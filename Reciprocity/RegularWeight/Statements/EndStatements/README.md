@@ -16,17 +16,53 @@ One exit from this directory is [GaloisDefinitions](GaloisDefinitions.lean), imp
 
 [EndStatements/GaloisDefinitions](GaloisDefinitions.lean) → [Reciprocity/GaloisRepresentations](../../Assembly/Reciprocity/GaloisRepresentations.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GaloisDefinitions.lean](GaloisDefinitions.lean#L1332) at line 1332
+## Statement of `eq_singleton_of_multiplicityInner_eq_one`
 
-~~~lean
-theorem ps_iff (B : Basic) (a : W.RankFunctorialityLaw) (hk : Nice k) (ι : Ql p ≃+* ℂ) (A : W.I k) (w : ℤ) {ρ : Rep p n}
-~~~
+In this directory, [EndStatements.GaloisDefinitions](GaloisDefinitions.lean#L690) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalGlobalCompatibility.lean](LocalGlobalCompatibility.lean#L12) at line 12
+- $\lbrace A : W . I \thinspace k \rbrace$
 
-~~~lean
-def LocOf (v : RamanujanSelberg.Pl F) (φ : RamanujanSelberg.G F n → ℂ) (σ : LocalCorrespondence.Irr (lf v) n) : Prop :=
-~~~
+- $( \mathsf{h0} : A \ne 0 )$
+
+- $( h : \mathsf{ip} \thinspace A \thinspace A = 1 )$
+
+The conclusion is
+
+$$
+\exists \pi , A = \lbrace \pi \rbrace
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_singleton_of_multiplicityInner_eq_one
+    {A : W.I k}
+    (h0 : A ≠ 0)
+    (h : ip A A = 1) :
+    ∃ π, A = {π}
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GlobalReciprocity"]
+    m1["GaloisDefinitions"]
+    m2["GaloisRepresentations"]
+    m3["TotallyRealCharacters"]
+    m4["Defs"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[EndStatements.GlobalReciprocity](GlobalReciprocity.lean) · [EndStatements.GaloisDefinitions](GaloisDefinitions.lean) · [Reciprocity.GaloisRepresentations](../../Assembly/Reciprocity/GaloisRepresentations.lean) · [Reciprocity.TotallyRealCharacters](../../Assembly/Reciprocity/TotallyRealCharacters.lean) · [BaseChange.Defs](../../AutomorphicForms/BaseChange/Defs.lean)
 
 ## Files here
 
@@ -70,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 10 | [EndStatements/GaloisDefinitions](GaloisDefinitions.lean) → [BaseChange/Defs](../../AutomorphicForms/BaseChange/Defs.lean) |
 | Assembly | 8 | [EndStatements/GaloisDefinitions](GaloisDefinitions.lean) → [Reciprocity/GaloisRepresentations](../../Assembly/Reciprocity/GaloisRepresentations.lean) |
 | PadicHodgeTheory | 6 | [EndStatements/GaloisDefinitions](GaloisDefinitions.lean) → [Comparison/BergerTheorem](../../PadicHodgeTheory/Comparison/BergerTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

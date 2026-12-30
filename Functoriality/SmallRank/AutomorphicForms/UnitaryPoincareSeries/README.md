@@ -16,17 +16,49 @@ One exit from this directory is [UnipotentIntegral](UnipotentIntegral.lean), imp
 
 [UnitaryPoincareSeries/UnipotentIntegral](UnipotentIntegral.lean) → [UnitaryGroups/ConvergenceNonvanishing](../../Assembly/UnitaryGroups/ConvergenceNonvanishing.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UnipotentIntegral.lean](UnipotentIntegral.lean#L669) at line 669
+## Statement of `S_star`
 
-~~~lean
-theorem t34 : UnitaryWhittaker.WhittakerVectorBoundAll := by
-~~~
+In this directory, [UnitaryPoincareSeries.FamilyDefs](FamilyDefs.lean#L700) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Positivity.lean](Positivity.lean#L873) at line 873
+- $( \sigma 0 : \mathsf{Sigma0} \thinspace \psi \thinspace n \thinspace \kappa )$
 
-~~~lean
-theorem t35 : UnitaryWhittaker.UnfoldingIdentityOfBound := fun hB _ _ _ _ _ _ _ _ _ _ _ _ hU hn hG _ h34 => FundamentalDomainUnfolding.core hB hU hn hG h34
-~~~
+The conclusion is
+
+$$
+\forall w \in \sigma 0 . S , \mathsf{cP} \thinspace w \in \sigma 0 . S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem S_star
+    (σ0 : Sigma0 ψ n κ) :
+    ∀ w ∈ σ0.S, cP w ∈ σ0.S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["FamilyDefs"]
+    m2["Main"]
+    m3["GammaBounds"]
+    m4["TestFunctions"]
+    m5["Places"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [UnitaryPoincareSeries.FamilyDefs](FamilyDefs.lean) · [PoincareSeries.Main](../PoincareSeries/Main.lean) · [LocalFactors.GammaBounds](../../LFunctions/LocalFactors/GammaBounds.lean) · [UnitaryPoincareSeries.TestFunctions](TestFunctions.lean) · [Lift.Places](../../../../Reciprocity/FontaineMazur/Automorphy/Twists/Lift/Places.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 3 | [UnitaryPoincareSeries/Positivity](Positivity.lean) → [UnitaryGroups/ConvergenceNonvanishing](../../Assembly/UnitaryGroups/ConvergenceNonvanishing.lean) |
 | TensorProducts | 1 | [UnitaryPoincareSeries/FamilyDefs](FamilyDefs.lean) → [RelationToCuspForms/InvariantBumps](../../../TensorProducts/RelationToCuspForms/InvariantBumps.lean) |
 | TraceFormula | 1 | [UnitaryPoincareSeries/CosetIntegrals](CosetIntegrals.lean) → [UnitaryLatticeDatum/SmoothExtensions](../../TraceFormula/UnitaryLatticeDatum/SmoothExtensions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

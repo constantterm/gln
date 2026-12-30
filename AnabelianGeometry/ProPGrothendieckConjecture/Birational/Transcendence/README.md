@@ -16,17 +16,67 @@ One exit from this directory is [ClosedSubfieldMap](ClosedSubfieldMap.lean), imp
 
 [Transcendence/ClosedSubfieldMap](ClosedSubfieldMap.lean) → [PadicCurves/ImageOnConstants](../PadicCurves/ImageOnConstants.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ClosedSubfieldMap.lean](ClosedSubfieldMap.lean#L136) at line 136
+## Statement of `q4_mul`
 
-~~~lean
-theorem q4_of (z0 : Z0) (q3 : Q3) : Q4 := by
-~~~
+In this directory, [Transcendence.ClosedSubfieldMap](ClosedSubfieldMap.lean#L88) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TranscendentalSource.lean](TranscendentalSource.lean#L53) at line 53
+- $( \mathsf{fg} : L . \mathsf{FG} )$
 
-~~~lean
-theorem pt_of (ts : TowerGivesGroupChain) (ik : IK) (q4 : Q4) : TowerConstantFieldsCondition := fun p n _ X Y p2 ⟨a, b, c⟩ =>
-~~~
+- $\lbrace x \thinspace y \thinspace x^{\prime} \thinspace y^{\prime} \thinspace w \rbrace$
+
+- $( \mathsf{x0} : x \ne 0 )$
+
+- $( \mathsf{y0} : y \ne 0 )$
+
+- $( \mathsf{h1} : \mathbf{N1} \thinspace e \thinspace \alpha \thinspace x \thinspace x^{\prime} )$
+
+- $( \mathsf{h2} : \mathbf{N1} \thinspace e \thinspace \alpha \thinspace y \thinspace y^{\prime} )$
+
+- $( \mathsf{h3} : \mathbf{N1} \thinspace e \thinspace \alpha \thinspace ( x \cdot y ) \thinspace w )$
+
+Here $\mathbf{N1}$ denotes `closedSubfieldRelation`.
+
+The conclusion is
+
+$$
+\exists c \ne 0 , w = e \thinspace c \cdot ( x^{\prime} \cdot y^{\prime} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem q4_mul
+    (fg : L.FG)
+    {x y x' y' w}
+    (x0 : x ≠ 0)
+    (y0 : y ≠ 0)
+    (h1 : closedSubfieldRelation e α x x')
+    (h2 : closedSubfieldRelation e α y y')
+    (h3 : closedSubfieldRelation e α (x * y) w) :
+    ∃ c ≠ 0, w = e c * (x' * y')
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part03"]
+    m1["ClosedSubfieldMap"]
+    m2["RootOrder"]
+    m3["Main"]
+    m4["ImageOnConstants"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Lemmas.Part03](../../HyperbolicCurves/FieldMaps/Lemmas/Part03.lean) · [Transcendence.ClosedSubfieldMap](ClosedSubfieldMap.lean) · [FieldMaps.RootOrder](../../HyperbolicCurves/FieldMaps/RootOrder.lean) · [TowerMaps.Main](../../HyperbolicCurves/FieldMaps/TowerMaps/Main.lean) · [PadicCurves.ImageOnConstants](../PadicCurves/ImageOnConstants.lean)
 
 ## Files here
 
@@ -53,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PadicCurves | 2 | [Transcendence/ClosedSubfieldMap](ClosedSubfieldMap.lean) → [PadicCurves/ImageOnConstants](../PadicCurves/ImageOnConstants.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

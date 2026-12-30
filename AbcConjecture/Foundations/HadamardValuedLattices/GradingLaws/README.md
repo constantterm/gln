@@ -16,17 +16,48 @@ One exit from this directory is [Restriction](Restriction.lean), imported by [Fo
 
 [GradingLaws/Restriction](Restriction.lean) → [HadamardValuedLattices/FiltrationGradings](../FiltrationGradings.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Restriction.lean](Restriction.lean#L37) at line 37
+## Statement of `keeps_iff`
 
-~~~lean
-theorem mean_res (x : Fil L) : (res b a x).mean = ip (ind a) x - ip (ind b) x := by
-~~~
+In this directory, [GradingLaws.PreservedSubobjects](PreservedSubobjects.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LayerCake.lean](LayerCake.lean#L142) at line 142
+- $( h : \mathsf{Opp} \thinspace x \thinspace x^{\prime} )$
 
-~~~lean
-theorem inner_eq_choquet (z x : Fil L) : ip z x = choquet (fun S => ip (ind S) x) z := by
-~~~
+- $( z : \mathsf{Fil} \thinspace L )$
+
+The conclusion is
+
+$$
+\mathsf{Keeps} \thinspace x \thinspace x^{\prime} \thinspace z \leftrightarrow \mathsf{ip} \thinspace z \thinspace x + \mathsf{ip} \thinspace z \thinspace x^{\prime} = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem keeps_iff
+    (h : Opp x x')
+    (z : Fil L) :
+    Keeps x x' z ↔ ip z x + ip z x' = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OppositeFiltrations"]
+    m1["PreservedSubobjects"]
+    m2["Restriction"]
+    m3["FiltrationGradings"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[GradingLaws.OppositeFiltrations](OppositeFiltrations.lean) · [GradingLaws.PreservedSubobjects](PreservedSubobjects.lean) · [GradingLaws.Restriction](Restriction.lean) · [HadamardValuedLattices.FiltrationGradings](../FiltrationGradings.lean)
 
 ## Files here
 
@@ -59,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | NumberFields | 2 | [GradingLaws/LayerCake](LayerCake.lean) → [Words/ShapedLatticeWords](../../../NumberFields/RootDiscriminantBound/Words/ShapedLatticeWords.lean) |
 | FiltrationGradings.lean | 1 | [GradingLaws/Restriction](Restriction.lean) → [HadamardValuedLattices/FiltrationGradings](../FiltrationGradings.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

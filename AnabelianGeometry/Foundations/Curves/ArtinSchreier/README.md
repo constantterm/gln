@@ -16,17 +16,54 @@ One exit from this directory is [ClassRelation](ClassRelation.lean), imported by
 
 [ArtinSchreier/ClassRelation](ClassRelation.lean) → [CyclotomicCharacter/Lemmas](../../../ProPGrothendieckConjecture/AbsoluteGenusZero/CyclotomicCharacter/Lemmas.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ClassRelation.lean](ClassRelation.lean#L8) at line 8
+## Statement of `res`
 
-~~~lean
-theorem A3_of : A3 := by
-~~~
+In this directory, [ArtinSchreier.CoordinateIntegral](CoordinateIntegral.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DifferenceOfPlaces.lean](DifferenceOfPlaces.lean#L8) at line 8
+- $( U : \mathsf{HPlace} \thinspace k \thinspace F )$
 
-~~~lean
-theorem A2_of : A2 := by
-~~~
+- $( \mathsf{hd} : U . \mathsf{deg} = 1 )$
+
+- $( x : F )$
+
+- $( \mathsf{hx} : x \in U . 1 )$
+
+The conclusion is
+
+$$
+\exists c : k , U . 1 . \mathsf{valuation} \thinspace ( x - \mathsf{algebraMap} \thinspace k \thinspace F \thinspace c ) \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem res
+    (U : HPlace k F)
+    (hd : U.deg = 1)
+    (x : F)
+    (hx : x ∈ U.1) :
+    ∃ c : k, U.1.valuation (x - algebraMap k F c) < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Points"]
+    m1["CoordinateIntegral"]
+    m2["BasicProperties"]
+    m3["CoordinateValuation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ArtinSchreier.Points](Points.lean) · [ArtinSchreier.CoordinateIntegral](CoordinateIntegral.lean) · [Curves.BasicProperties](../../CurvesGoodReduction/Curves/BasicProperties.lean) · [ArtinSchreier.CoordinateValuation](CoordinateValuation.lean)
 
 ## Files here
 
@@ -72,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ProPGrothendieckConjecture | 3 | [ArtinSchreier/ClassRelation](ClassRelation.lean) → [CyclotomicCharacter/Lemmas](../../../ProPGrothendieckConjecture/AbsoluteGenusZero/CyclotomicCharacter/Lemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

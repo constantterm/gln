@@ -16,17 +16,59 @@ One exit from this directory is [FiniteZerosPoles](FiniteZerosPoles.lean), impor
 
 [FunctionFieldBasics/FiniteZerosPoles](FiniteZerosPoles.lean) → [ConstantExtensions/FinitelyManyPlacesOver](../ConstantExtensions/FinitelyManyPlacesOver.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteZerosPoles.lean](FiniteZerosPoles.lean#L27) at line 27
+## Statement of `trdeg_eq_one_of_isFunField₂`
 
-~~~lean
-theorem finiteZerosAndPoles_of_finite_above (hAb : FiniteValuationsAbove) : FiniteZerosAndPoles := by
-~~~
+In this directory, [FunctionFieldBasics.FiniteOverRational](FiniteOverRational.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteOverRational.lean](FiniteOverRational.lean#L32) at line 32
+- $\lbrace k \thinspace M : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem finiteDimensional_adjoin_of_transcendental₃ {k M : Type} [Field k] [Field M] [Algebra k M] (hF : B.IsFunField k M)
-~~~
+- $[ \mathsf{Field} \thinspace k ]$
+
+- $[ \mathsf{Field} \thinspace M ]$
+
+- $[ \mathsf{Algebra} \thinspace k \thinspace M ]$
+
+- $( \mathsf{hF} : B . \mathsf{IsFunField} \thinspace k \thinspace M )$
+
+The conclusion is
+
+$$
+\mathsf{Algebra} . \mathsf{trdeg} \thinspace k \thinspace M = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem trdeg_eq_one_of_isFunField₂
+    {k M : Type}
+    [Field k]
+    [Field M]
+    [Algebra k M]
+    (hF : B.IsFunField k M) :
+    Algebra.trdeg k M = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FunctionFieldStatement"]
+    m1["FiniteOverRational"]
+    m2["FiniteZerosPoles"]
+    m3["GeneratorOverPowers"]
+    m4["ResidueAlgebraic"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[MainTheorem.FunctionFieldStatement](../../FinitenessOfRationalPoints/MainTheorem/FunctionFieldStatement.lean) · [FunctionFieldBasics.FiniteOverRational](FiniteOverRational.lean) · [FunctionFieldBasics.FiniteZerosPoles](FiniteZerosPoles.lean) · [FunctionFieldBasics.GeneratorOverPowers](GeneratorOverPowers.lean) · [FunctionFieldBasics.ResidueAlgebraic](ResidueAlgebraic.lean)
 
 ## Files here
 
@@ -64,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Valuations | 3 | [FunctionFieldBasics/FiniteZerosPoles](FiniteZerosPoles.lean) → [FrobeniusPlaces/UniquenessAtGoodPlaces](../../Valuations/FrobeniusPlaces/UniquenessAtGoodPlaces.lean) |
 | ConstantExtensions | 1 | [FunctionFieldBasics/FiniteZerosPoles](FiniteZerosPoles.lean) → [ConstantExtensions/FinitelyManyPlacesOver](../ConstantExtensions/FinitelyManyPlacesOver.lean) |
 | FundamentalGroups | 1 | [FunctionFieldBasics/FiniteOverRational](FiniteOverRational.lean) → [AffineTower/QuotientsRegularOffPlace](../../FundamentalGroups/AffineTower/QuotientsRegularOffPlace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

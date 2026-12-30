@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [GaussianModel/Ra
 
 [Congruence/Main](Main.lean) → [RankTwo/Geometry](../Geometry.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `exists_fine`
 
-~~~lean
-theorem Stage.far (X : Stage) : X.Far := fun 𝒦 φ => by
-~~~
+In this subtree, [Counting.QuadricSections](Counting/QuadricSections.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FibreToQuadrics/FarSide.lean](FibreToQuadrics/FarSide.lean#L44) at line 44
+- $( p : 0 \lt \varepsilon )$
 
-~~~lean
-theorem Huge.hasFarSide [ValuedLimits] {ℋ : Huge L S} {φ : Lattices.Form} (modules : ℋ.HasModules R Θ) (types : ℋ.HasTypes R φ) (𝒞 : Classes S) :
-~~~
+The conclusion is
+
+$$
+\exists k : \mathbb{N} , 0 \lt k \land 11 / k \le \varepsilon
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_fine
+    (p : 0 < ε) :
+    ∃ k : ℕ, 0 < k ∧ 11 / k ≤ ε
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Yomdin"]
+    m1["QuadricSections"]
+    m2["SinglePrime"]
+    m3["Main"]
+    m4["Entropy"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Counting.Yomdin](Counting/Yomdin.lean) · [Counting.QuadricSections](Counting/QuadricSections.lean) · [Counting.SinglePrime](Counting/SinglePrime.lean) · [Counting.Main](Counting/Main.lean) · [MultiplicitySpread.Entropy](FibreToQuadrics/MultiplicitySpread/Entropy.lean)
 
 ## Subdirectories
 
@@ -70,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SignComparison | 3 | [Congruence/Main](Main.lean) → [FarClasses/Main](../SignComparison/FarClasses/Main.lean) |
 | Heights | 2 | [Congruence/Defs](Defs.lean) → [Modules/Defs](../Heights/CompleteSystems/Modules/Defs.lean) |
 | Geometry.lean | 1 | [Congruence/Main](Main.lean) → [RankTwo/Geometry](../Geometry.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

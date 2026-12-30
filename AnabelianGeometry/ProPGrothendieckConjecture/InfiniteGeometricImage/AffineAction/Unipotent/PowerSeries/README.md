@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [InfiniteGeometri
 
 [PowerSeries/Main](Main.lean) → [AffineAction/Lemmas](../../Lemmas.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L29) at line 29
+## Statement of `shift_commute_and_fix_X`
 
-~~~lean
-theorem double_weight_good_point_of (tr : LogTranscendentalOverBounded) (dg : BoundedDegreeOfFiniteRank) (mm : MM) (cs : ∀ (p : ℕ) [Fact p.Prime] (Y : SurfaceActionWeightCriterion.ClosedProPSurfaceGroup…
-~~~
+In this directory, [PowerSeries.Shift](Shift.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SubalgebraCoefficients.lean](SubalgebraCoefficients.lean#L32) at line 32
+- $( f )$
 
-~~~lean
-theorem exists_stable_submodules_topologically_nilpotent {p : ℕ} [Fact p.Prime] {Y : Type} {t : Y → Y} {s : ℂ_[p]} {σ} (h : IsVariableShift s σ) {r : ℕ} (l : (Fin r → PolynomialPowerSeries ℂ_[p]⟦X⟧) →ₗ[…
-~~~
+The conclusion is
+
+$$
+\sigma \thinspace ( \mathsf{aw} \thinspace f ) = \mathsf{aw} \thinspace ( \sigma \thinspace f ) \land \sigma \thinspace X = X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem shift_commute_and_fix_X
+    (f) :
+    σ (aw f) = aw (σ f) ∧ σ X = X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TopologicalNilpotence"]
+    m1["Shift"]
+    m2["Polynomial<br/>FunctionOperators"]
+    m3["SubalgebraCoefficients"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[PowerSeries.TopologicalNilpotence](TopologicalNilpotence.lean) · [PowerSeries.Shift](Shift.lean) · [LogarithmWeights.PolynomialFunctionOperators](../../../LogarithmWeights/PolynomialFunctionOperators.lean) · [PowerSeries.SubalgebraCoefficients](SubalgebraCoefficients.lean)
 
 ## Files here
 
@@ -60,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GaugeSystems | 1 | [PowerSeries/SubalgebraCoefficients](SubalgebraCoefficients.lean) → [GaugeSystems/TranscendentalSubalgebra](../GaugeSystems/TranscendentalSubalgebra.lean) |
 | Lemmas.lean | 1 | [PowerSeries/Main](Main.lean) → [AffineAction/Lemmas](../../Lemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [GaloisConjugate](GaloisConjugate.lean), importe
 
 [BaseChangeCuspidality/GaloisConjugate](GaloisConjugate.lean) → [Cuspidality/Main](../Cuspidality/Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GaloisConjugate.lean](GaloisConjugate.lean#L677) at line 677
+## Statement of `diffPos`
 
-~~~lean
-theorem mainOf (t : AdmissibleTransfers) (t2 : AdmissibleSecondCondition) (i : InfinityTypeOfTensor) (b : SolubleTowers.BaseChange) : Main :=
-~~~
+In this directory, [BaseChangeCuspidality.GaloisConjugate](GaloisConjugate.lean#L430) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MackeyPairing.lean](MackeyPairing.lean#L215) at line 215
+- $( z : R )$
 
-~~~lean
-theorem mackey : CuspidalityInputs → AdjunctionInExtensions → BaseChangeInductionTransitive → LocalMackeyFormula → Mackey := by
-~~~
+The conclusion is
+
+$$
+\exists p \in B . \mathsf{Pos} , \exists q \in B . \mathsf{Pos} , z = p - q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem diffPos
+    (z : R) :
+    ∃ p ∈ B.Pos, ∃ q ∈ B.Pos, z = p - q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Adjunction"]
+    m1["GaloisConjugate"]
+    m2["ArthurClozelMackey"]
+    m3["BaseChangeInduction"]
+    m4["Main"]
+    m5["InductionMatching"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[BaseChangeCuspidality.Adjunction](Adjunction.lean) · [BaseChangeCuspidality.GaloisConjugate](GaloisConjugate.lean) · [BaseChangeCuspidality.ArthurClozelMackey](ArthurClozelMackey.lean) · [BaseChangeCuspidality.BaseChangeInduction](BaseChangeInduction.lean) · [Cuspidality.Main](../Cuspidality/Main.lean) · [ArtinFamilies.InductionMatching](../../GaloisRepresentations/ArtinFamilies/InductionMatching.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TensorProducts | 3 | [BaseChangeCuspidality/GaloisConjugate](GaloisConjugate.lean) → [ArchimedeanData/RealBlocks](../../../TensorProducts/ArchimedeanData/RealBlocks.lean) |
 | Bridges | 1 | [BaseChangeCuspidality/GaloisConjugate](GaloisConjugate.lean) → [Bridges/Part03](../../../Bridges/Part03.lean) |
 | CuspidalRepresentations | 1 | [BaseChangeCuspidality/SelfTwistInduced](SelfTwistInduced.lean) → [CuspidalRepresentations/CyclicMackey](../CuspidalRepresentations/CyclicMackey.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

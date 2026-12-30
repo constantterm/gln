@@ -16,17 +16,51 @@ One exit from this directory is [PrimeP](PrimeP.lean), imported by [InfiniteGeom
 
 [PowerSeriesFactorial/PrimeP](PrimeP.lean) → [CharacterVarieties/PushforwardMatrix](../../../ProPGrothendieckConjecture/InfiniteGeometricImage/CharacterVarieties/PushforwardMatrix.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PrimeP.lean](PrimeP.lean#L63) at line 63
+## Statement of `shearNilpotentMatrix_mul_self`
 
-~~~lean
-theorem seriesFactorial_primePowerFactor {n : ℕ} {f : MvPowerSeries (Fin n) ℤ_[p]} (hf : f ≠ 0) :
-~~~
+In this directory, [PowerSeriesFactorial.ShearAutomorphisms](ShearAutomorphisms.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UniqueFactorisation.lean](UniqueFactorisation.lean#L71) at line 71
+- $( h \thinspace N : \mathbb{N} )$
 
-~~~lean
-theorem uniqueFactorizationMonoid_padicPowerSeries (h : ℕ) : UniqueFactorizationMonoid (padicIntMvPowerSeries p h) :=
-~~~
+Here $\mathbf{N1}$ denotes `shearNilpotentMatrix`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p \thinspace h \thinspace N \cdot \mathbf{N1} \thinspace p \thinspace h \thinspace N = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem shearNilpotentMatrix_mul_self
+    (h N : ℕ) :
+    shearNilpotentMatrix p h N * shearNilpotentMatrix p h N = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PrimeP"]
+    m1["ShearAutomorphisms"]
+    m2["SubstitutionLinearTerms"]
+    m3["GroupElements"]
+    m4["Regularity"]
+    m5["Evaluation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PowerSeriesFactorial.PrimeP](PrimeP.lean) · [PowerSeriesFactorial.ShearAutomorphisms](ShearAutomorphisms.lean) · [IntegralLogarithm.SubstitutionLinearTerms](../../DeterminantFactorization/IntegralLogarithm/SubstitutionLinearTerms.lean) · [IntegralLogarithm.GroupElements](../../DeterminantFactorization/IntegralLogarithm/GroupElements.lean) · [PowerSeriesFactorial.Regularity](Regularity.lean) · [PowerSeriesFactorial.Evaluation](Evaluation.lean)
 
 ## Files here
 
@@ -69,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProPGrothendieckConjecture | 2 | [PowerSeriesFactorial/PrimeP](PrimeP.lean) → [CharacterVarieties/PushforwardMatrix](../../../ProPGrothendieckConjecture/InfiniteGeometricImage/CharacterVarieties/PushforwardMatrix.lean) |
 | LocalisedRelation | 1 | [PowerSeriesFactorial/ShearAutomorphisms](ShearAutomorphisms.lean) → [LocalisedRelation/StableJets](../LocalisedRelation/StableJets.lean) |
 | TransferStatements.lean | 1 | [PowerSeriesFactorial/Main](Main.lean) → [Splitting/TransferStatements](../TransferStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

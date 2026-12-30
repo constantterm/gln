@@ -16,11 +16,55 @@ One exit from this directory is [Cosets](Cosets.lean), imported by [AutomorphicC
 
 [CongruenceCosets/Cosets](Cosets.lean) → [Count/TransportFiniteRank](../../RankInduction/AutomorphicCount/Count/TransportFiniteRank.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Cosets.lean](Cosets.lean#L7) at line 7
+## Statement of `fin_cosets`
 
-~~~lean
-theorem exists_finset_congruence_coset_reps {E : Type} [Field E] [NumberField E] (w : AdelicSymplecticBasics.Pl E) (N m : ℕ) :
-~~~
+In a related module on the import path, [UnitaryGroupCount.CongruenceSubgroupIndex](../../../GaloisFields/AutomorphicForms/UnitaryGroupCount/CongruenceSubgroupIndex.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace K \thinspace H : \mathsf{Subgroup} \thinspace G \rbrace$
+
+- $( \mathsf{hK} : \mathsf{IsCompact} \thinspace ( K : \mathsf{Set} \thinspace G ) )$
+
+- $( \mathsf{hH} : \mathsf{IsOpen} \thinspace ( H : \mathsf{Set} \thinspace G ) )$
+
+The conclusion is
+
+$$
+\exists Q : \mathsf{Finset} \thinspace G , ( \forall q \in Q , q \in K ) \land \forall x \in K , \exists q \in Q , q^{-1} \cdot x \in H
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fin_cosets
+    {K H : Subgroup G}
+    (hK : IsCompact (K : Set G))
+    (hH : IsOpen (H : Set G)) :
+    ∃ Q : Finset G, (∀ q ∈ Q, q ∈ K) ∧ ∀ x ∈ K, ∃ q ∈ Q, q⁻¹ * x ∈ H
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CongruenceSubgroupIndex"]
+    m1["Cosets"]
+    m2["TransportFiniteRank"]
+    m3["TransferInvariance"]
+    m4["CoreHypotheses"]
+    m5["IntegralForms"]
+    m0 --> m1
+    m1 --> m2
+    m3 --> m0
+    m4 --> m0
+    m5 --> m0
+```
+
+[UnitaryGroupCount.CongruenceSubgroupIndex](../../../GaloisFields/AutomorphicForms/UnitaryGroupCount/CongruenceSubgroupIndex.lean) · [CongruenceCosets.Cosets](Cosets.lean) · [Count.TransportFiniteRank](../../RankInduction/AutomorphicCount/Count/TransportFiniteRank.lean) · [OrbitalIntegrals.TransferInvariance](../../../../Functoriality/SmallRank/TraceFormula/OrbitalIntegrals/TransferInvariance.lean) · [TensorProduct.CoreHypotheses](../../../../Functoriality/SmallRank/Assembly/TensorProduct/CoreHypotheses.lean) · [UnitaryGroups.IntegralForms](../../../GaloisFields/AutomorphicForms/UnitaryGroups/IntegralForms.lean)
 
 ## Files here
 
@@ -45,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 1 | [CongruenceCosets/Cosets](Cosets.lean) → [Count/TransportFiniteRank](../../RankInduction/AutomorphicCount/Count/TransportFiniteRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

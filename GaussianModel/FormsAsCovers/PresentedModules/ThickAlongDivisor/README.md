@@ -16,17 +16,45 @@ One exit from this directory is [ThickPart](ThickPart.lean), imported by [NearSh
 
 [ThickAlongDivisor/ThickPart](ThickPart.lean) → [SecondLift/DeformedHeart](../../MainTheorem/NearSheaf/SecondLift/DeformedHeart.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ThickPart.lean](ThickPart.lean#L122) at line 122
+## Statement of `lag_lt_zero`
 
-~~~lean
-theorem along_iso {E : 𝔸.Mod R} (h : ThickOn K γ E) : Nonempty ((along R K pos).obj E ≅ E) := by
-~~~
+In this directory, [ThickAlongDivisor.TwistColimit](TwistColimit.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Socle.lean](Socle.lean#L57) at line 57
+- $( n )$
 
-~~~lean
-theorem exists_poly [FineAxes 𝔸] (E : 𝔸.Mod R) (x) :
-~~~
+The conclusion is
+
+$$
+\mathsf{lag} \thinspace n \lt 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lag_lt_zero
+    (n) :
+    lag n < 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["TwistColimit"]
+    m2["CurveCohomology"]
+    m3["ThickPart"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Complexes.Main](../../SheafTests/Complexes/Main.lean) · [ThickAlongDivisor.TwistColimit](TwistColimit.lean) · [Complexes.CurveCohomology](../../../AllRanks/Complexes/CurveCohomology.lean) · [ThickAlongDivisor.ThickPart](ThickPart.lean)
 
 ## Files here
 
@@ -56,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MainTheorem | 2 | [ThickAlongDivisor/ThickPart](ThickPart.lean) → [SecondLift/DeformedHeart](../../MainTheorem/NearSheaf/SecondLift/DeformedHeart.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Conjugation](Conjugation.lean), imported by [Cl
 
 [Subgroups/Conjugation](Conjugation.lean) → [ProPQuotientInvariants/ProcyclicSubgroups](../../ClosedSurfaceLevels/ProPQuotientInvariants/ProcyclicSubgroups.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Conjugation.lean](Conjugation.lean#L91) at line 91
+## Statement of `cE_le_cE_iff`
 
-~~~lean
-theorem isOpen_cE (e : E) {X : Subgroup π.ker} (h : IsOpen (X : Set π.ker)) : IsOpen (cE π e X : Set π.ker) := by
-~~~
+In this directory, [Subgroups.Conjugation](Conjugation.lean#L65) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProPResidual.lean](ProPResidual.lean#L93) at line 93
+- $\lbrace e : E \rbrace$
 
-~~~lean
-theorem Im_cj_eq_Op_iff {s : F} {N : Subgroup F} (h : s ∈ nz N) (X : Subgroup F) :
-~~~
+- $\lbrace X \thinspace Y : \mathsf{Subgroup} \thinspace \pi . \mathsf{ker} \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{cE} \thinspace \pi \thinspace e \thinspace X \le \mathsf{cE} \thinspace \pi \thinspace e \thinspace Y \leftrightarrow X \le Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cE_le_cE_iff
+    {e : E}
+    {X Y : Subgroup π.ker} :
+    cE π e X ≤ cE π e Y ↔ X ≤ Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Subgroups.ProPResidual"]
+    m1["Conjugation"]
+    m2["ProcyclicSubgroups"]
+    m3["OpenSubgroupPowers"]
+    m4["MaximalProPQuotient.<br/>ProPResidual"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Subgroups.ProPResidual](ProPResidual.lean) · [Subgroups.Conjugation](Conjugation.lean) · [ProPQuotientInvariants.ProcyclicSubgroups](../../ClosedSurfaceLevels/ProPQuotientInvariants/ProcyclicSubgroups.lean) · [CharacterCounting.OpenSubgroupPowers](../CharacterCounting/OpenSubgroupPowers.lean) · [MaximalProPQuotient.ProPResidual](../MaximalProPQuotient/ProPResidual.lean)
 
 ## Files here
 
@@ -56,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | StabiliserFields | 2 | [Subgroups/Conjugation](Conjugation.lean) → [StabiliserFields/VertexGroups](../StabiliserFields/VertexGroups.lean) |
 | CharacterCounting | 1 | [Subgroups/Conjugation](Conjugation.lean) → [CharacterCounting/OpenSubgroupPowers](../CharacterCounting/OpenSubgroupPowers.lean) |
 | ClosedSurfaceLevels | 1 | [Subgroups/Conjugation](Conjugation.lean) → [ProPQuotientInvariants/ProcyclicSubgroups](../../ClosedSurfaceLevels/ProPQuotientInvariants/ProcyclicSubgroups.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

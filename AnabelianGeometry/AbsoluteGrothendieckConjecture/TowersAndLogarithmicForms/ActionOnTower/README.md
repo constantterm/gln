@@ -16,17 +16,47 @@ One exit from this directory is [Compatibility](Compatibility.lean), imported by
 
 [ActionOnTower/Compatibility](Compatibility.lean) → [TowerUniqueness/Uniqueness](../../ProPIsomorphisms/TowerUniqueness/Uniqueness.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Compatibility.lean](Compatibility.lean#L18) at line 18
+## Statement of `e3_chi_mul`
 
-~~~lean
-theorem e3_nat (H : e3_Hyp X A) (T : Pre A) (hT : T.Tower) (hB : T.Br) (e : T.E) :
-~~~
+In this directory, [ActionOnTower.Transport](Transport.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CoordinateChange.lean](CoordinateChange.lean#L70) at line 70
+- $( \sigma \thinspace \tau : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem e3_tower (hGal : GaloisTheoryStatement p) (hOm : DifferentialOfCharacter p) (hPnt : Pnt_Cut p) (hGi : AbsoluteGrothendieck.DeterminantFactorization.SurfaceSubgroupFirstProperty p)
-~~~
+Here $\mathbf{N1}$ denotes `padicAbsGaloisGroup`.
+
+The conclusion is
+
+$$
+\mathsf{chi} \thinspace p \thinspace ( \sigma \cdot \tau ) = \mathsf{chi} \thinspace p \thinspace \sigma \cdot \mathsf{chi} \thinspace p \thinspace \tau
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem e3_chi_mul
+    (σ τ : padicAbsGaloisGroup p) :
+    chi p (σ * τ) = chi p σ * chi p τ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>TowersAndLogarithmicForms.ActionOnTower.Transport"]
+    m2["ActionOnFunctionFields"]
+    m3["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>TowersAndLogarithmicForms.ActionOnTower.Transport"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ActionOnTower.Defs](Defs.lean) · [ActionOnTower.Transport](Transport.lean) · [ActionOnTower.ActionOnFunctionFields](ActionOnFunctionFields.lean) · [ActionOnTower.Transport](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TowersAndLogarithmicForms/ActionOnTower/Transport.lean)
 
 ## Files here
 
@@ -73,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TowerBranchPoint | 2 | [ActionOnTower/OpenStabilizers](OpenStabilizers.lean) → [TowerBranchPoint/CuspGroupNormaliser](../../TowerBranchPoint/CuspGroupNormaliser.lean) |
 | CoordinateOnTheLine | 1 | [ActionOnTower/Forms](Forms.lean) → [CoordinateOnTheLine/WeightOneForms](../CoordinateOnTheLine/WeightOneForms.lean) |
 | Main.lean | 1 | [ActionOnTower/Main](Main.lean) → [TowersAndLogarithmicForms/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

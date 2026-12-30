@@ -16,17 +16,47 @@ One exit from this directory is [Part12](Part12.lean), imported by [CurvesPositi
 
 [LemmasNineteen/Part12](Part12.lean) → [FirstLemmas/Part03](../../LemmasTwo/Part26/CurvesPositiveCharacteristic/FirstLemmas/Part03.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part12.lean](Part12.lean#L156) at line 156
+## Statement of `p0_eq`
 
-~~~lean
-theorem p2_K (X : CharPTower p) (V : OpenSubgroup X.F) (h : X.IsUnramifiedOrdinary) : ∃ K : IntermediateField X.k X.E, (∀ a, a ∈ K ↔ X.IsFixedBySubgroup₆ V a) ∧ Algebra.EssFiniteType X.k K ∧ Algebra.trd…
-~~~
+In this directory, [LemmasNineteen.Part04](Part04.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part05.lean](Part05.lean#L138) at line 138
+- $\lbrace a \thinspace b : A \rbrace$
 
-~~~lean
-theorem p0_B2 (U : OpenSubgroup X.F) {b : X.E} (m : b ∈ X.B U X.x) : ∃ a : A, a.1 ∈ ModelChart (fx (Qb p) T.af (U.toSubgroup.comap ρ)) x ∧ r a = b := by
-~~~
+The conclusion is
+
+$$
+r \thinspace a = r \thinspace b \leftrightarrow v \thinspace ( a - b ) \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem p0_eq
+    {a b : A} :
+    r a = r b ↔ v (a - b) < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LemmasNineteen.Part03"]
+    m1["Part04"]
+    m2["Part05.Part03"]
+    m3["Part15"]
+    m4["Part05"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LemmasNineteen.Part03](Part03.lean) · [LemmasNineteen.Part04](Part04.lean) · [Part05.Part03](../Part05/Part03.lean) · [Part05.Part15](../Part05/Part15.lean) · [LemmasNineteen.Part05](Part05.lean)
 
 ## Files here
 
@@ -81,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LemmasTwo | 9 | [LemmasNineteen/Part12](Part12.lean) → [FirstLemmas/Part03](../../LemmasTwo/Part26/CurvesPositiveCharacteristic/FirstLemmas/Part03.lean) |
 | LemmasTwentyTwo | 3 | [LemmasNineteen/Part02](Part02.lean) → [Section15/Part03](../LemmasTwentyTwo/Section15/Part03.lean) |
 | LemmasTwentyOne | 1 | [LemmasNineteen/Part07](Part07.lean) → [Section23/Part17](../LemmasTwentyOne/Section23/Part17.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

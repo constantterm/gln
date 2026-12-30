@@ -16,17 +16,47 @@ One exit from this directory is [MeasureRelations](MeasureRelations.lean), impor
 
 [FaceLemmas/MeasureRelations](MeasureRelations.lean) → [ParallelLocusPoints/BoundaryPoint](../../../Companions/ParallelLocusPoints/BoundaryPoint.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [MeasureRelations.lean](MeasureRelations.lean#L81) at line 81
+## Statement of `wp_zero`
 
-~~~lean
-theorem rel_meas (φ : B →+* k) {x : Fin m → k} {μ : Fin m → 𝔸 B G} {U} (h : ∀ g j, ∑ i, x i * φ (co (μ i) U g j) = 0) (w g j) : ∑ i, x i * φ (co (w * μ i) U g j) = 0 := by
-~~~
+In this directory, [FaceLemmas.CentralUnits](CentralUnits.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FactorLetters.lean](FactorLetters.lean#L131) at line 131
+- $( z )$
 
-~~~lean
-theorem pair [CharZero k] (dp : S.IsDeep) {ν : NumberedSplittingAlgebra (𝔱.fr (a + 1 + a') S)} {f : OO ν.Λ →+* k} {ω : NumberedSubdatum ν c a w} {ω' : NumberedSubdatum ν c' a' w'} {t Y op 𝒵 t' Y' op' 𝒵'…
-~~~
+The conclusion is
+
+$$
+\mathsf{wp} \thinspace s \thinspace j \thinspace 0 \thinspace \mathsf{hp} \thinspace z = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wp_zero
+    (z) :
+    wp s j 0 hp z = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Block.Existence"]
+    m1["CentralUnits"]
+    m2["TestComplex.Existence"]
+    m3["BoundaryValueDefs"]
+    m4["CentralCharacters"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Block.Existence](../../../Analysis/Block/Existence.lean) · [FaceLemmas.CentralUnits](CentralUnits.lean) · [TestComplex.Existence](../../../Analysis/TestComplex/Existence.lean) · [PatchedComplexes.BoundaryValueDefs](../../../PatchedComplexes/BoundaryValueDefs.lean) · [FaceLemmas.CentralCharacters](CentralCharacters.lean)
 
 ## Files here
 
@@ -87,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArcLemmas | 1 | [FaceLemmas/FibreComplexes](FibreComplexes.lean) → [ArcLemmas/PerfectFace](../ArcLemmas/PerfectFace.lean) |
 | BlockStep | 1 | [FaceLemmas/FibreComplexes](FibreComplexes.lean) → [Constituents/FiniteCohomology](../../../BlockStep/Constituents/FiniteCohomology.lean) |
 | Companions | 1 | [FaceLemmas/MeasureRelations](MeasureRelations.lean) → [ParallelLocusPoints/BoundaryPoint](../../../Companions/ParallelLocusPoints/BoundaryPoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

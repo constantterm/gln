@@ -16,17 +16,48 @@ One exit from this directory is [DerivationKernel](DerivationKernel.lean), impor
 
 [Pullback/DerivationKernel](DerivationKernel.lean) → [SenOperator/Assembly](../Assembly.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [DerivationKernel.lean](DerivationKernel.lean#L21) at line 21
+## Statement of `tateBoundOpenGroup_holds_atEveryPrime`
 
-~~~lean
-theorem tateBoundOpenGroup_holds_atEveryPrime : tateBoundOpenGroupAtEveryPrime := by
-~~~
+In this directory, [Pullback.DerivationKernel](DerivationKernel.lean#L21) gives the following theorem. Section variables and instances remain in scope.
 
-From [CocycleContinuity.lean](CocycleContinuity.lean#L33) at line 33
+Here $\mathbf{N1}$ denotes `tateBoundOpenGroupAtEveryPrime`.
 
-~~~lean
-theorem pulledCocycleContinuous_holds₂_atEveryPrime : pulledCocycleContinuous₂AtEveryPrime := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tateBoundOpenGroup_holds_atEveryPrime :
+    tateBoundOpenGroupAtEveryPrime
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Open<br/>GroupSplitting.SenOperator.Pullback.DerivationKernel"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.Open<br/>GroupSplitting.SenOperator.Pullback.DerivationKernel"]
+    m3["IntegralMatrixIdentity"]
+    m4["Assembly"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Pullback.Statement](Statement.lean) · [Pullback.DerivationKernel](DerivationKernel.lean) · [Pullback.DerivationKernel](../../../../../AbsoluteGrothendieckConjecture/OpenGroupSplitting/SenOperator/Pullback/DerivationKernel.lean) · [TateBound.IntegralMatrixIdentity](../../../SingleWeightOne/TateBound/IntegralMatrixIdentity.lean) · [SenOperator.Assembly](../Assembly.lean) · [TorsionPullback.Main](../../../SenDataSplitting/TorsionTranslateSplitting/TorsionPullback/Main.lean)
 
 ## Files here
 
@@ -58,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly.lean | 3 | [Pullback/CocycleContinuity](CocycleContinuity.lean) → [SenOperator/Assembly](../Assembly.lean) |
 | PullbackJets | 1 | [Pullback/Statement](Statement.lean) → [PullbackJets/Main](../PullbackJets/Main.lean) |
 | SenDataSplitting | 1 | [Pullback/DerivationKernel](DerivationKernel.lean) → [TorsionPullback/Main](../../../SenDataSplitting/TorsionTranslateSplitting/TorsionPullback/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

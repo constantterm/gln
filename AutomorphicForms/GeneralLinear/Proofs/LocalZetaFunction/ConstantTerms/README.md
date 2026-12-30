@@ -16,17 +16,50 @@ One exit from this directory is [HeckeRecurrence](HeckeRecurrence.lean), importe
 
 [ConstantTerms/HeckeRecurrence](HeckeRecurrence.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [HeckeRecurrence.lean](HeckeRecurrence.lean#L15) at line 15
+## Statement of `vars_dual_le`
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.St_base → GodementJacquet.AllBlockMatrixIdentities → GammaMultiplicativity.DualSatakeParametersInverse → AdelicAnalysis.St_bas → AdelicAnalysis.St_avg → Reduc…
-~~~
+In this directory, [ConstantTerms.ElementarySymmetric](ElementarySymmetric.lean#L69) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TransposeInverse.lean](TransposeInverse.lean#L78) at line 78
+- $( m : \mathbb{N} )$
 
-~~~lean
-theorem hkH_comp_tinv (u : Pl k) {m : ℕ} (μ : GL (Fin m) (u.adicCompletion k) →₀ ℂ) (Φ : G k (m + 1) → ℂ) :
-~~~
+- $( F : \mathsf{MvPolynomial} \thinspace \mathbb{N} \thinspace \mathbb{C} )$
+
+The conclusion is
+
+$$
+\forall j \in ( \mathsf{dl} \thinspace m \thinspace F ) . \mathsf{vars} , j \le m + 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem vars_dual_le
+    (m : ℕ)
+    (F : MvPolynomial ℕ ℂ) :
+    ∀ j ∈ (dl m F).vars, j ≤ m + 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SphericalHeckeOperators"]
+    m1["ElementarySymmetric"]
+    m2["HeckeRecurrence"]
+    m3["FourierTransform"]
+    m4["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[LocalZetaFunction.SphericalHeckeOperators](../../../LocalZetaFunction/SphericalHeckeOperators.lean) · [ConstantTerms.ElementarySymmetric](ElementarySymmetric.lean) · [ConstantTerms.HeckeRecurrence](HeckeRecurrence.lean) · [TestFunctions.FourierTransform](../TestFunctions/FourierTransform.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 1 | [ConstantTerms/HeckeRecurrence](HeckeRecurrence.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

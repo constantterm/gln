@@ -16,17 +16,52 @@ One exit from this directory is [HodgeTateCharacters](HodgeTateCharacters.lean),
 
 [AlgebraicCharacters/HodgeTateCharacters](HodgeTateCharacters.lean) → [WeilDeligne/Main](../../GaloisRepresentations/WeilDeligne/Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HodgeTateCharacters.lean](HodgeTateCharacters.lean#L849) at line 849
+## Statement of `Tp.gal`
 
-~~~lean
-theorem chevalley' (hch : Cheb) : Chevalley := chevalley (chebotarev hch)
-~~~
+In this directory, [AlgebraicCharacters.LocalArtinTransport](LocalArtinTransport.lean#L32) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IdelicExistence.lean](IdelicExistence.lean#L385) at line 385
+- $( h : \mathsf{Tp} \thinspace x \thinspace x^{\prime} \thinspace s \thinspace \sigma \thinspace F )$
 
-~~~lean
-theorem cmCharacterExistence_of_cft (hc : CFT) : CMCharacterExistence := by
-~~~
+- $\lbrace g : G \rbrace$
+
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace x^{\prime} . k \leftrightarrow s^{-1} \cdot g \cdot s \in \mathsf{Gal} \thinspace x . k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma Tp.gal
+    (h : Tp x x' s σ F)
+    {g : G} :
+    g ∈ Gal x'.k ↔ s⁻¹ * g * s ∈ Gal x.k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StandardAdditive<br/>Character"]
+    m1["LocalArtinTransport"]
+    m2["LocalReciprocity"]
+    m3["IdeleInclusion"]
+    m4["Statement"]
+    m5["GaloisTransport"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[ArtinMap.StandardAdditiveCharacter](../ArtinMap/StandardAdditiveCharacter.lean) · [AlgebraicCharacters.LocalArtinTransport](LocalArtinTransport.lean) · [ArtinMap.LocalReciprocity](../ArtinMap/LocalReciprocity.lean) · [AlgebraicCharacters.IdeleInclusion](IdeleInclusion.lean) · [EpsilonFactors.Statement](../../LFunctions/EpsilonFactors/Statement.lean) · [LocalLanglands.GaloisTransport](../../PadicGroups/LocalLanglands/GaloisTransport.lean)
 
 ## Files here
 
@@ -65,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reciprocity | 11 | [AlgebraicCharacters/Conductors](Conductors.lean) → [Reciprocity/FirstInequality](../Reciprocity/FirstInequality.lean) |
 | EllipticCurves | 8 | [AlgebraicCharacters/HodgeTateCharacters](HodgeTateCharacters.lean) → [GaloisImage/Main](../../EllipticCurves/GaloisImage/Main.lean) |
 | LFunctions | 7 | [AlgebraicCharacters/Conductors](Conductors.lean) → [EpsilonFactors/MackeyDecomposition](../../LFunctions/EpsilonFactors/MackeyDecomposition.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

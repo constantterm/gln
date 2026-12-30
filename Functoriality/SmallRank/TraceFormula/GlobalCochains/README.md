@@ -16,17 +16,55 @@ One exit from this directory is [TraceIdentity](TraceIdentity.lean), imported by
 
 [GlobalCochains/TraceIdentity](TraceIdentity.lean) → [TwistedAssembly/Main](../TwistedAssembly/Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TraceIdentity.lean](TraceIdentity.lean#L865) at line 865
+## Statement of `inj_apply`
 
-~~~lean
-theorem trCusp (d : LatticeDatumChoices E n) (J : d.g.π.E →ₗᵢ[ℂ] (L2A d).E) (hJr : ∀ v, v ∈ cuspidalL2Submodule d ↔ ∃ u, J u = v)
-~~~
+In this directory, [GlobalCochains.Involution](Involution.lean#L562) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BoundedOperators.lean](BoundedOperators.lean#L123) at line 123
+- $( p : P )$
 
-~~~lean
-theorem exists_clm_eq_placeKernelOperator (E : CharactersWithLocalConditions.Fld) [NumberField E] [IsCMField E] (n : ℕ) (d : LatticeDatumChoices E n) (δ : (A0 E n).I → Type)
-~~~
+- $( x : E )$
+
+- $( q : P )$
+
+The conclusion is
+
+$$
+\mathsf{inj} \thinspace p \thinspace x \thinspace q = ( \mathsf{Pi} . \mathsf{single} \thinspace p \thinspace x : P \to E ) \thinspace q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inj_apply
+    (p : P)
+    (x : E)
+    (q : P) :
+    inj p x q = (Pi.single p x : P → E) q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["Involution"]
+    m2["CuspidalUnitary<br/>Representation"]
+    m3["CommutingNormalOperators"]
+    m4["TraceIdentity"]
+    m5["KernelEntries"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [GlobalCochains.Involution](Involution.lean) · [EisensteinContinuation.CuspidalUnitaryRepresentation](../../AutomorphicForms/EisensteinContinuation/CuspidalUnitaryRepresentation.lean) · [SpectralTheory.CommutingNormalOperators](../../Analysis/SpectralTheory/CommutingNormalOperators.lean) · [GlobalCochains.TraceIdentity](TraceIdentity.lean) · [GlobalCochains.KernelEntries](KernelEntries.lean)
 
 ## Files here
 
@@ -70,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 3 | [GlobalCochains/BoundedOperators](BoundedOperators.lean) → [CuspidalSpectrum/Periodisation](../../AutomorphicForms/CuspidalSpectrum/Periodisation.lean) |
 | TwistedAssembly | 3 | [GlobalCochains/TraceIdentity](TraceIdentity.lean) → [TwistedAssembly/Main](../TwistedAssembly/Main.lean) |
 | GeneralisedEigenfunctions | 2 | [GlobalCochains/BoundedOperators](BoundedOperators.lean) → [GeneralisedEigenfunctions/Reduction](../GeneralisedEigenfunctions/Reduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

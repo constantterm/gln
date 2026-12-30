@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Asse
 
 [PlanarCrossing/Main](Main.lean) → [Assembly/RiemannHypothesis](../Assembly/RiemannHypothesis.lean) → [Foundations/RiemannHypothesisAndCodes](../RiemannHypothesisAndCodes.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L17) at line 17
+## Statement of `mem_allPorts`
 
-~~~lean
-theorem claim : Claim :=
-~~~
+In this directory, [PlanarCrossing.PlaneGraphs](PlaneGraphs.lean#L30) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ApproximateSpans.lean](ApproximateSpans.lean#L207) at line 207
+- $\lbrace d \rbrace$
 
-~~~lean
-theorem nearSpan_tensor {𝓖 : Finset (κ → ℤ)} {𝓗 : Finset (ι × κ → ℤ)} {m m' : ℝ} (hε : 0 ≤ ε) (hε' : 0 ≤ ε')
-~~~
+- $\lbrace G : \mathsf{Net} \thinspace W \rbrace$
+
+The conclusion is
+
+$$
+d \in \mathsf{allPorts} \thinspace G \leftrightarrow \exists v \in G , d \in v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mem_allPorts
+    {d}
+    {G : Net W} :
+    d ∈ allPorts G ↔ ∃ v ∈ G, d ∈ v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlanarCrossing.Defs"]
+    m1["PlaneGraphs"]
+    m2["Machines"]
+    m3["CompressionStatements"]
+    m4["Division.Defs"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[PlanarCrossing.Defs](Defs.lean) · [PlanarCrossing.PlaneGraphs](PlaneGraphs.lean) · [PlanarCrossing.Machines](Machines.lean) · [PlanarCrossing.CompressionStatements](CompressionStatements.lean) · [Division.Defs](Division/Defs.lean)
 
 ## Subdirectories
 
@@ -69,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [PlanarCrossing/Main](Main.lean) → [Assembly/RiemannHypothesis](../Assembly/RiemannHypothesis.lean) |
 | CostComplexityMeasures | 1 | [PlanarCrossing/ApproximateSpans](ApproximateSpans.lean) → [ApproximateSpans/BohrTransference](../CostComplexityMeasures/ApproximateSpans/BohrTransference.lean) |
 | MaassForms | 1 | [PlanarCrossing/Main](Main.lean) → [Cost/Main](../../MaassForms/HardSubspace/Cost/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

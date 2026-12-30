@@ -16,17 +16,49 @@ One exit from this directory is [Basic](Basic.lean), imported by [Assembly/Impli
 
 [Homomorphisms/Basic](Basic.lean) → [Implications/Part04](../../Assembly/Implications/Part04.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L95) at line 95
+## Statement of `k0_le`
 
-~~~lean
-theorem homClosedUnderOperations_holds : HomClosedUnderOperations := by
-~~~
+In this directory, [Homomorphisms.ImagePointsFixed](ImagePointsFixed.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RationalSubgroup.lean](RationalSubgroup.lean#L55) at line 55
+- $( E : \mathbf{N1} \thinspace k \thinspace \Omega )$
 
-~~~lean
-theorem h0_of : H0 := by
-~~~
+Here $\mathbf{N1}$ denotes `IntermediateField`.
+
+The conclusion is
+
+$$
+\forall c \in \mathsf{k0} \thinspace K \thinspace k \thinspace \Omega , c \in E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem k0_le
+    (E : IntermediateField k Ω) :
+    ∀ c ∈ k0 K k Ω, c ∈ E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["ImagePointsFixed"]
+    m2["QuotientHomomorphisms"]
+    m3["ConstantImageZero"]
+    m4["AlgebraicValues"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Homomorphisms.Basic](Basic.lean) · [Homomorphisms.ImagePointsFixed](ImagePointsFixed.lean) · [ThetaStatements.QuotientHomomorphisms](../ThetaStatements/QuotientHomomorphisms.lean) · [Homomorphisms.ConstantImageZero](ConstantImageZero.lean) · [MinimalSubspace.AlgebraicValues](../MinimalSubspace/AlgebraicValues.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Heights | 2 | [Homomorphisms/Basic](Basic.lean) → [HeightPairing/Adjoint](../../Heights/HeightPairing/Adjoint.lean) |
 | JacobianHomomorphisms | 2 | [Homomorphisms/Basic](Basic.lean) → [JacobianHomomorphisms/Correspondence](../JacobianHomomorphisms/Correspondence.lean) |
 | MinimalSubspace | 2 | [Homomorphisms/ImagePointsFixed](ImagePointsFixed.lean) → [MinimalSubspace/AlgebraicValues](../MinimalSubspace/AlgebraicValues.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

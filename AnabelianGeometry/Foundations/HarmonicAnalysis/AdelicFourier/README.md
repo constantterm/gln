@@ -16,17 +16,54 @@ One exit from this directory is [Part05](Part05.lean), imported by [Assembly/Cus
 
 [AdelicFourier/Part05](Part05.lean) → [CuspFormsGLn/Part08](../../Assembly/CuspFormsGLn/Part08.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part05.lean](Part05.lean#L40) at line 40
+## Statement of `mem_riemannRochSpacePi_iff`
 
-~~~lean
-theorem adelicFourier_auxiliary_holds : AdelicVectorChangeOfVariables := by
-~~~
+In this directory, [AdelicFourier.PoissonSummation](PoissonSummation.lean#L63) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ElementaryDivisors.lean](ElementaryDivisors.lean#L89) at line 89
+- $\lbrace D : B . \mathsf{HDiv} \thinspace \mathsf{ka} \thinspace K \rbrace$
 
-~~~lean
-theorem exists_adelic_elementary_divisors [Finite ka] [CharZero Om] (hB : FunctionFieldLFunctionRoots.FunctionFieldBasicProperties ka K) {ψ : AddChar ka Om} (hψ : ψ ≠ 1) {g g' : P ka K → Matrix I I K} {…
-~~~
+- $\lbrace y : I \to K \rbrace$
+
+Here $\mathbf{N1}$ denotes `RiemannRochSpacePi`.
+
+The conclusion is
+
+$$
+y \in \mathbf{N1} \thinspace I \thinspace D \leftrightarrow \mathsf{InV} \thinspace D \thinspace ( \mathsf{cV} \thinspace y )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_riemannRochSpacePi_iff
+    {D : B.HDiv ka K}
+    {y : I → K} :
+    y ∈ RiemannRochSpacePi I D ↔ InV D (cV y)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdelicFourier.Part05"]
+    m1["PoissonSummation"]
+    m2["HoweMean"]
+    m3["CanonicalDegree"]
+    m4["Part08"]
+    m5["CuspFormsGLn.Part05"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AdelicFourier.Part05](Part05.lean) · [AdelicFourier.PoissonSummation](PoissonSummation.lean) · [CuspFormsGLn.HoweMean](../../Statements/CuspFormsGLn/HoweMean.lean) · [WeilDifferentials.CanonicalDegree](../../Curves/WeilDifferentials/CanonicalDegree.lean) · [CuspFormsGLn.Part08](../../Assembly/CuspFormsGLn/Part08.lean) · [CuspFormsGLn.Part05](../../Assembly/CuspFormsGLn/Part05.lean)
 
 ## Files here
 
@@ -65,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 6 | [AdelicFourier/ElementaryDivisors](ElementaryDivisors.lean) → [CuspFormsGLn/Part06](../../AutomorphicForms/CuspFormsGLn/Part06.lean) |
 | LFunctions | 3 | [AdelicFourier/Part01](Part01.lean) → [GodementJacquet/Part01](../../LFunctions/GodementJacquet/Part01.lean) |
 | Adeles | 1 | [AdelicFourier/Part01](Part01.lean) → [ReductionTheory/UnipotentCovering](../../Adeles/ReductionTheory/UnipotentCovering.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

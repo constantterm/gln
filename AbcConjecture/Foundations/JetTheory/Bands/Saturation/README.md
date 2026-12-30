@@ -16,17 +16,42 @@ One exit from this directory is [Limit](Limit.lean), imported by [JetTheory/Band
 
 [Saturation/Limit](Limit.lean) → [Bands/Saturation](../Saturation.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Limit.lean](Limit.lean#L39) at line 39
+## Statement of `exists_seq_frequently_eq`
 
-~~~lean
-theorem exists_done (O : Obj K (FinitaryGL p)) (X : Member O.a) (τ : ℕ → Task) :
-~~~
+In this directory, [Saturation.SuccessorStage](SuccessorStage.lean#L33) gives the following theorem. Section variables and instances remain in scope.
 
-From [SuccessorStage.lean](SuccessorStage.lean#L65) at line 65
+The conclusion is
 
-~~~lean
-theorem CommutingMemberStage.step {n : ℕ} (S : CommutingMemberStage K p n) (t : Task) :
-~~~
+$$
+\exists \tau : \mathbb{N} \to \mathsf{Task} , \forall t \thinspace m , \exists n \ge m , \tau \thinspace n = t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_seq_frequently_eq :
+    ∃ τ : ℕ → Task, ∀ t m, ∃ n ≥ m, τ n = t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Adjoin"]
+    m1["SuccessorStage"]
+    m2["Limit"]
+    m3["Saturation"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+```
+
+[Bands.Adjoin](../Adjoin.lean) · [Saturation.SuccessorStage](SuccessorStage.lean) · [Saturation.Limit](Limit.lean) · [Bands.Saturation](../Saturation.lean)
 
 ## Files here
 
@@ -52,5 +77,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Saturation.lean | 1 | [Saturation/Limit](Limit.lean) → [Bands/Saturation](../Saturation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

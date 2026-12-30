@@ -16,17 +16,44 @@ One exit from this directory is [RightInvariance](RightInvariance.lean), importe
 
 [HaarMeasure/RightInvariance](RightInvariance.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [RightInvariance.lean](RightInvariance.lean#L59) at line 59
+## Statement of `main`
 
-~~~lean
-theorem main : ModulusCharacterKernelRules → GeneralLinearForms.ArchimedeanRankinSelberg.St_lin → St_hg → GeneralLinearForms.ArchimedeanWhittakerIntegrals.St_r1 := by
-~~~
+In this directory, [HaarMeasure.UnipotentGroup](UnipotentGroup.lean#L48) gives the following theorem. Section variables and instances remain in scope.
 
-From [GroupIntegrability.lean](GroupIntegrability.lean#L64) at line 64
+Here $\mathbf{N1}$ denotes `TriangularShearPreservesHaar`, $\mathbf{N2}$ denotes `UnipotentCoordinatesHaarInvariant`.
 
-~~~lean
-theorem main : ModulusCharacterKernelRules → ModerateGrowthTranslateBound → St_gi := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \to \mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem main :
+    TriangularShearPreservesHaar → UnipotentCoordinatesHaarInvariant
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HaarMeasure.<br/>UnipotentCoordinates"]
+    m1["UnipotentGroup"]
+    m2["InvariantMeasure.<br/>UnipotentCoordinates"]
+    m3["DiagonalCoordinates"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[HaarMeasure.UnipotentCoordinates](UnipotentCoordinates.lean) · [HaarMeasure.UnipotentGroup](UnipotentGroup.lean) · [InvariantMeasure.UnipotentCoordinates](../../ArchimedeanParameters/InvariantMeasure/UnipotentCoordinates.lean) · [ZetaIntegrals.DiagonalCoordinates](../../ArchimedeanRankinSelberg/ZetaIntegrals/DiagonalCoordinates.lean)
 
 ## Files here
 
@@ -69,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanConverse | 5 | [HaarMeasure/GroupIntegrability](GroupIntegrability.lean) → [GaugeClass/DominatedIntegrals](../../ArchimedeanConverse/GaugeClass/DominatedIntegrals.lean) |
 | ArchimedeanParameters | 5 | [HaarMeasure/InverseNormBound](InverseNormBound.lean) → [WhittakerConvergence/Main](../../ArchimedeanParameters/WhittakerConvergence/Main.lean) |
 | EveryPlace | 1 | [HaarMeasure/RightInvariance](RightInvariance.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

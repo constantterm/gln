@@ -16,17 +16,58 @@ One exit from this directory is [Multiplicities](Multiplicities.lean), imported 
 
 [OrbitReduction/Multiplicities](Multiplicities.lean) → [Correspondences/Main02](../Correspondences/Main02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Multiplicities.lean](Multiplicities.lean#L11) at line 11
+## Statement of `val_lt_one_iff`
 
-~~~lean
-theorem orbitReductionPushPull_of (hCt : PullbackOrbitCount) : OrbitReductionPushPull :=
-~~~
+In this directory, [OrbitReduction.ReductionCriterion](ReductionCriterion.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SingleReductionStatement.lean](SingleReductionStatement.lean#L12) at line 12
+- $\lbrace F : \mathsf{Type} \rbrace$
 
-~~~lean
-def SingleReductionPullPush : Prop :=
-~~~
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $( A : \mathbf{N1} \thinspace F )$
+
+- $( x : F )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+A . \mathsf{valuation} \thinspace x \lt 1 \leftrightarrow ( x = 0 \lor x^{-1} \notin A )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem val_lt_one_iff
+    {F : Type}
+    [Field F]
+    (A : ValuationSubring F)
+    (x : F) :
+    A.valuation x < 1 ↔ (x = 0 ∨ x⁻¹ ∉ A)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["ReductionCriterion"]
+    m2["ActionOnPlaces"]
+    m3["Conjunction"]
+    m4["Finite<br/>TranscendenceDegree"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[CurveWithForm.Defs](../CurveWithForm/Defs.lean) · [OrbitReduction.ReductionCriterion](ReductionCriterion.lean) · [GaloisOrbits.ActionOnPlaces](../GaloisOrbits/ActionOnPlaces.lean) · [Hypotheses.Conjunction](../../Assembly/Hypotheses/Conjunction.lean) · [ResiduePairingSpecialization.FiniteTranscendenceDegree](../ResiduePairingSpecialization/FiniteTranscendenceDegree.lean)
 
 ## Files here
 
@@ -63,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EmbeddingCount | 2 | [OrbitReduction/Statements](Statements.lean) → [EmbeddingCount/Assembly](../EmbeddingCount/Assembly.lean) |
 | Correspondences | 1 | [OrbitReduction/Multiplicities](Multiplicities.lean) → [Correspondences/Main02](../Correspondences/Main02.lean) |
 | GaloisOrbits | 1 | [OrbitReduction/ReductionCriterion](ReductionCriterion.lean) → [GaloisOrbits/ActionOnPlaces](../GaloisOrbits/ActionOnPlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

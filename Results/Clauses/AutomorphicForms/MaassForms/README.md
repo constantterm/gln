@@ -16,17 +16,44 @@ One exit from this directory is [ComplementsMain](ComplementsMain.lean), importe
 
 [MaassForms/ComplementsMain](ComplementsMain.lean) → [Results/Main](../../../Main.lean) → [Results/All](../../../All.lean)
 
-From [ComplementsMain.lean](ComplementsMain.lean#L14) at line 14
+## Statement of `ram`
 
-~~~lean
-theorem more : MaassFormsComplements :=
-~~~
+In this directory, [MaassForms.DihedralNewform](DihedralNewform.lean#L96) gives the following theorem. Section variables and instances remain in scope.
 
-From [Inflation.lean](Inflation.lean#L76) at line 76
+The conclusion is
 
-~~~lean
-theorem s_inflation : St_inflation := by
-~~~
+$$
+a \thinspace 229 = 0 \lor a \thinspace 229 = 1 \land \beta \thinspace 229 = \lbrace 1 \rbrace
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ram :
+    a 229 = 0 ∨ a 229 = 1 ∧ β 229 = {1}
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ComplementsStatement"]
+    m1["DihedralNewform"]
+    m2["DihedralCubic"]
+    m3["Inflation"]
+    m4["ComplementsMain"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[MaassForms.ComplementsStatement](ComplementsStatement.lean) · [MaassForms.DihedralNewform](DihedralNewform.lean) · [MaassForms.DihedralCubic](DihedralCubic.lean) · [MaassForms.Inflation](Inflation.lean) · [MaassForms.ComplementsMain](ComplementsMain.lean)
 
 ## Files here
 
@@ -79,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllFields | 3 | [MaassForms/EigenvaluesAndCoefficients](EigenvaluesAndCoefficients.lean) → [EigenvalueQuarter/Main](../../../AllFields/EigenvalueQuarter/Main.lean) |
 | Main.lean | 1 | [MaassForms/ComplementsMain](ComplementsMain.lean) → [Results/Main](../../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

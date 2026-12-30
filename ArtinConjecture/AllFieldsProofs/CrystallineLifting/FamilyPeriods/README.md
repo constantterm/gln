@@ -16,17 +16,44 @@ One exit from this directory is [PeriodBaseChange](PeriodBaseChange.lean), impor
 
 [FamilyPeriods/PeriodBaseChange](PeriodBaseChange.lean) → [Families/PeriodEquality](../../DeformationComponents/Families/PeriodEquality.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PeriodBaseChange.lean](PeriodBaseChange.lean#L18) at line 18
+## Statement of `natCast_prime_mem_maximalIdeal_familyRing`
 
-~~~lean
-theorem per_zero {A : Type} [CommRing A] [Algebra ℤ_[p] A] {ι : Type} [Fintype ι] {E E' : PadicHodge.PadicCoeffField p}
-~~~
+In this directory, [FamilyPeriods.FamilyRing](FamilyRing.lean#L93) gives the following theorem. Section variables and instances remain in scope.
 
-From [TwistedFamily.lean](TwistedFamily.lean#L133) at line 133
+The conclusion is
 
-~~~lean
-theorem twistedDualFamily_padically_continuous (hϖ : IsUniformiserCubeDvd ϖ) {ρ : 𝒦.fixingSubgroup → Mat (2 * C.b) B.R} (hρ : IsLift ρ)
-~~~
+$$
+( p : B . R ) \in \mathsf{maximalIdeal} \thinspace B . R
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem natCast_prime_mem_maximalIdeal_familyRing :
+    (p : B.R) ∈ maximalIdeal B.R
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Families"]
+    m1["FamilyRing"]
+    m2["CoboundaryLattice"]
+    m3["KernelsAndMinors"]
+    m4["TwistedFamily"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Statements.Families](../../DeformationComponents/Statements/Families.lean) · [FamilyPeriods.FamilyRing](FamilyRing.lean) · [DiagonalPoints.CoboundaryLattice](../../../../Reciprocity/RegularWeight/PadicHodgeTheory/DiagonalPoints/CoboundaryLattice.lean) · [PeriodModules.KernelsAndMinors](../../../../Reciprocity/RegularWeight/PadicHodgeTheory/PeriodModules/KernelsAndMinors.lean) · [FamilyPeriods.TwistedFamily](TwistedFamily.lean)
 
 ## Files here
 
@@ -56,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 2 | [FamilyPeriods/PeriodBaseChange](PeriodBaseChange.lean) → [Families/PeriodEquality](../../DeformationComponents/Families/PeriodEquality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [RankTwo/MainComp
 
 [Diagonal/Main](Main.lean) → [MainComponent/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L99) at line 99
+## Statement of `exists_big`
 
-~~~lean
-theorem Pencil.negative (h : 𝓢.Pencil 𝒰 N V E d) (r : 𝓢.Rect 𝒰 (N.times E).familySample a b) (r' : 𝓢.Rect 𝒰 (N * V).familySample a' b) (o : N.IsSupportedOn S) (v : V.IsSupportedOn Sᶜ)
-~~~
+In this directory, [Diagonal.RowDivisibility](RowDivisibility.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RowDivisibility.lean](RowDivisibility.lean#L43) at line 43
+- $( m : \mathsf{AtMost} \thinspace R . l \thinspace s \thinspace y )$
 
-~~~lean
-theorem Grids.Negative.divides (h : G.Negative 𝒰 N W a a' b d) (diag : ∀ᶠ C in G.filter, ∀ ω, (C.cone ω).HasDiagonal) (alike : G.swap.Alike)
-~~~
+- $( m^{\prime} : \mathsf{AtMost} \thinspace R . l \thinspace t \thinspace z )$
+
+- $( p : 0 \le x )$
+
+The conclusion is
+
+$$
+\exists S \ge s , \exists T \ge t , R . \mathsf{Big} \thinspace S \thinspace T \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_big
+    (m : AtMost R.l s y)
+    (m' : AtMost R.l t z)
+    (p : 0 ≤ x) :
+    ∃ S ≥ s, ∃ T ≥ t, R.Big S T x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Vanishing"]
+    m1["RowDivisibility"]
+    m2["Diagonal.Main"]
+    m3["MainComponent.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Diagonal.Vanishing](Vanishing.lean) · [Diagonal.RowDivisibility](RowDivisibility.lean) · [Diagonal.Main](Main.lean) · [MainComponent.Main](../Main.lean)
 
 ## Files here
 
@@ -55,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Diagonal/Main](Main.lean) → [MainComponent/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

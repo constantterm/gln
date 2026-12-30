@@ -16,17 +16,47 @@ One exit from this directory is [ExactLawDepthZero](ExactLawDepthZero.lean), imp
 
 [Scaling/ExactLawDepthZero](ExactLawDepthZero.lean) → [Model/Main](../../Model/Main.lean) → … 3 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ExactLawDepthZero.lean](ExactLawDepthZero.lean#L28) at line 28
+## Statement of `mem_orbit`
 
-~~~lean
-theorem HasStages.theoremC [HeightAverageLaws] (h : HasStages W) : TheoremC W := by
-~~~
+In this directory, [Scaling.HorizontalMarks](HorizontalMarks.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaloisOrbit.lean](GaloisOrbit.lean#L227) at line 227
+- $\lbrace v \thinspace v^{\prime} : \mathsf{AlgebraicPrime} \rbrace$
 
-~~~lean
-theorem HasStages.hasScaling (h : HasStages W) : W.HasScaling := by
-~~~
+The conclusion is
+
+$$
+v^{\prime} \in \mathsf{orbit} \thinspace r \thinspace v \leftrightarrow \mathsf{orbit} \thinspace r \thinspace v^{\prime} = \mathsf{orbit} \thinspace r \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_orbit
+    {v v' : AlgebraicPrime} :
+    v' ∈ orbit r v ↔ orbit r v' = orbit r v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Averages"]
+    m1["HorizontalMarks"]
+    m2["ExactLawDepthZero"]
+    m3["GraphMarks"]
+    m4["NeutralValueFlag"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Scaling.Averages](Averages.lean) · [Scaling.HorizontalMarks](HorizontalMarks.lean) · [Scaling.ExactLawDepthZero](ExactLawDepthZero.lean) · [Scaling.GraphMarks](GraphMarks.lean) · [Scaling.NeutralValueFlag](NeutralValueFlag.lean)
 
 ## Files here
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Model | 4 | [Scaling/ExactLawDepthZero](ExactLawDepthZero.lean) → [Model/Main](../../Model/Main.lean) |
 | Positivity | 2 | [Scaling/Sections](Sections.lean) → [Cover/StageLattice](../Positivity/Cover/StageLattice.lean) |
 | Main.lean | 1 | [Scaling/Defs](Defs.lean) → [Shtukas/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

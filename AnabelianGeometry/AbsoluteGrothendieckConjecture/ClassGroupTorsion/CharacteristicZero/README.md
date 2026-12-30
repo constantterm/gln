@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AnabelianGeometr
 
 [CharacteristicZero/Main](Main.lean) → [AbsoluteGrothendieckConjecture/ClassGroupPTorsion](../../ClassGroupPTorsion.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L115) at line 115
+## Statement of `specialization_map_zero`
 
-~~~lean
-theorem pc (hS : DegreePreservingSpecialization) (hF : PicardPRankBoundFiniteFieldClosure) (hN : AdaptedBasisExists₂ k M) (hL : EigenbasisWeightCount p k M) : PicardGroupStatement p k M := by
-~~~
+In this directory, [CharacteristicZero.SpecialisationFilter](SpecialisationFilter.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SpecialisedField.lean](SpecialisedField.lean#L113) at line 113
+- $( s : \mathbf{N1} \thinspace \Omega )$
 
-~~~lean
-theorem eventually_dvd_ord_specializedMap (p : ℕ) {w f : M} (hf : f ≠ 0) {m : ℕ} (a c : Fin m → M)
-~~~
+Here $\mathbf{N1}$ denotes `subringSpecialization`.
+
+The conclusion is
+
+$$
+s . \varphi \thinspace 0 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem specialization_map_zero
+    (s : subringSpecialization Ω) :
+    s.φ 0 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["SpecialisationFilter"]
+    m2["GenericSpecialisation"]
+    m3["Genus"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[ClassGroupTorsion.IntermediateStatements](../IntermediateStatements.lean) · [CharacteristicZero.SpecialisationFilter](SpecialisationFilter.lean) · [CharacteristicZero.GenericSpecialisation](GenericSpecialisation.lean) · [CharacteristicZero.Genus](Genus.lean) · [FrobeniusAutomorphism.Main](../FrobeniusAutomorphism/Main.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClassGroupPTorsion.lean | 1 | [CharacteristicZero/Main](Main.lean) → [AbsoluteGrothendieckConjecture/ClassGroupPTorsion](../../ClassGroupPTorsion.lean) |
 | Foundations | 1 | [CharacteristicZero/SpecialisedField](SpecialisedField.lean) → [PicardTorsionCharZero/FunctionsWithDivisibleOrders](../../../Foundations/Curves/Curves/PicardTorsionCharZero/FunctionsWithDivisibleOrders.lean) |
 | GoodReduction | 1 | [CharacteristicZero/SpecialisedField](SpecialisedField.lean) → [GoodReduction/Statement02](../../GoodReduction/Statement02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

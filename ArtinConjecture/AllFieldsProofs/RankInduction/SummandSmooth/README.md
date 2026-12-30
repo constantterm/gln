@@ -16,17 +16,47 @@ One exit from this directory is [Locus](Locus.lean), imported by [EveryField/Ran
 
 [SummandSmooth/Locus](Locus.lean) → [RankInduction/GenericSummands](../../../AllFields/EveryField/RankInduction/GenericSummands.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Locus.lean](Locus.lean#L81) at line 81
+## Statement of `dual_unit`
 
-~~~lean
-theorem summand_locus {𝔶 : Ideal (𝒰 O D.K n)} (h : IsBase A 𝔶) (l : c + k ≤ n) : ∀ᶠ S in far A, ∀ 𝔠 : Cond D.K, 𝔠.At 𝔶 →
-~~~
+In this directory, [SummandSmooth.DualNumbers](DualNumbers.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Smooth.lean](Smooth.lean#L196) at line 196
+- $( x : \mathsf{Dual} \thinspace B )$
 
-~~~lean
-theorem eventually_smoothAt_summand {𝔶 : Ideal (𝒰 O D.K n)} (h : IsBase A 𝔶) (C : Cut n) : ∀ᶠ S in far A, ∀ (𝔠 : Cond D.K) 𝔭,
-~~~
+The conclusion is
+
+$$
+\mathsf{IsUnit} \thinspace x \leftrightarrow \mathsf{IsUnit} \thinspace x . \mathsf{fst}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dual_unit
+    (x : Dual B) :
+    IsUnit x ↔ IsUnit x.fst
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LinkedSums"]
+    m1["DualNumbers"]
+    m2["Smooth"]
+    m3["GenericSummands"]
+    m4["Locus"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[RankInduction.LinkedSums](../../../AllFields/EveryField/RankInduction/LinkedSums.lean) · [SummandSmooth.DualNumbers](DualNumbers.lean) · [SummandSmooth.Smooth](Smooth.lean) · [RankInduction.GenericSummands](../../../AllFields/EveryField/RankInduction/GenericSummands.lean) · [SummandSmooth.Locus](Locus.lean)
 
 ## Files here
 
@@ -55,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [SummandSmooth/Locus](Locus.lean) → [RankInduction/GenericSummands](../../../AllFields/EveryField/RankInduction/GenericSummands.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [GaloisAction](GaloisAction.lean), imported by [
 
 [CubicCover/GaloisAction](GaloisAction.lean) → [Sections/FourPuncturedLineExample](../../FundamentalGroups/Sections/FourPuncturedLineExample.lean) → … 24 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GaloisAction.lean](GaloisAction.lean#L89) at line 89
+## Statement of `cubicCoverAction_mul`
 
-~~~lean
-theorem isOpen_stabilizer_mA (x : Lc (HE.Cl K)) : IsOpen {g : HE.GK K | mA g x = x} := by
-~~~
+In this directory, [CubicCover.GaloisAction](GaloisAction.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AutomorphismExtension.lean](AutomorphismExtension.lean#L57) at line 57
+- $( g_{1} \thinspace g_{2} : \mathsf{HE} . \mathsf{GK} \thinspace K )$
 
-~~~lean
-theorem eT_of (τ : RatFunc k ≃+* RatFunc k) (hτ : τ (fx k) = fx k) (r : RatFunc k) :
-~~~
+- $( x : \mathsf{Lc} \thinspace ( \mathsf{HE} . \mathsf{Cl} \thinspace K ) )$
+
+The conclusion is
+
+$$
+\mathsf{mA} \thinspace ( g_{1} \cdot g_{2} ) \thinspace x = \mathsf{mA} \thinspace g_{1} \thinspace ( \mathsf{mA} \thinspace g_{2} \thinspace x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cubicCoverAction_mul
+    (g₁ g₂ : HE.GK K)
+    (x : Lc (HE.Cl K)) :
+    mA (g₁ * g₂) x = mA g₁ (mA g₂ x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AutomorphismExtension"]
+    m1["GaloisAction"]
+    m2["AbsoluteGaloisGroup"]
+    m3["CoefficientTransport"]
+    m4["FourPuncturedLineExample"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CubicCover.AutomorphismExtension](AutomorphismExtension.lean) · [CubicCover.GaloisAction](GaloisAction.lean) · [ProLReconstruction.AbsoluteGaloisGroup](../../Statements/ProLReconstruction/AbsoluteGaloisGroup.lean) · [ProjectiveLinePlaces.CoefficientTransport](../ProjectiveLinePlaces/CoefficientTransport.lean) · [Sections.FourPuncturedLineExample](../../FundamentalGroups/Sections/FourPuncturedLineExample.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FundamentalGroups | 1 | [CubicCover/GaloisAction](GaloisAction.lean) → [Sections/FourPuncturedLineExample](../../FundamentalGroups/Sections/FourPuncturedLineExample.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

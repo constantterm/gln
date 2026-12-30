@@ -16,17 +16,54 @@ One exit from this directory is [DegreeOneDiscrete](DegreeOneDiscrete.lean), imp
 
 [DiscretePlaces/DegreeOneDiscrete](DegreeOneDiscrete.lean) → [DegreeOnePlace/Uniformizer](../../DegreeOnePlace/Uniformizer.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [DegreeOneDiscrete.lean](DegreeOneDiscrete.lean#L58) at line 58
+## Statement of `degreeOnePlaceValue_res`
 
-~~~lean
-theorem degreeOnePlace_disc : DegreeOnePlaceDiscrete.{u} := by
-~~~
+In this directory, [DiscretePlaces.RationalFunctionValues](RationalFunctionValues.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ResidueFieldFinite.lean](ResidueFieldFinite.lean#L69) at line 69
+- $( P : \mathsf{HPlace} \thinspace L \thinspace \mathsf{FL} )$
 
-~~~lean
-theorem residueField_finiteDimensional_place : PlaceResidueFieldFiniteDim := by
-~~~
+- $( \mathsf{hP} : P . \mathsf{deg} = 1 )$
+
+- $\lbrace f : \mathsf{FL} \rbrace$
+
+- $( \mathsf{hf} : f \in P . 1 )$
+
+The conclusion is
+
+$$
+\exists a : L , P . 1 . \mathsf{valuation} \thinspace ( f - \mathsf{algebraMap} \thinspace L \thinspace \mathsf{FL} \thinspace a ) \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem degreeOnePlaceValue_res
+    (P : HPlace L FL)
+    (hP : P.deg = 1)
+    {f : FL}
+    (hf : f ∈ P.1) :
+    ∃ a : L, P.1.valuation (f - algebraMap L FL a) < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PolynomialValues"]
+    m1["RationalFunctionValues"]
+    m2["DegreeOneDiscrete"]
+    m3["Uniformizer"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[DiscretePlaces.PolynomialValues](PolynomialValues.lean) · [DiscretePlaces.RationalFunctionValues](RationalFunctionValues.lean) · [DiscretePlaces.DegreeOneDiscrete](DegreeOneDiscrete.lean) · [DegreeOnePlace.Uniformizer](../../DegreeOnePlace/Uniformizer.lean)
 
 ## Files here
 
@@ -57,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DegreeOnePlace | 2 | [DiscretePlaces/DegreeOneDiscrete](DegreeOneDiscrete.lean) → [DegreeOnePlace/Uniformizer](../../DegreeOnePlace/Uniformizer.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

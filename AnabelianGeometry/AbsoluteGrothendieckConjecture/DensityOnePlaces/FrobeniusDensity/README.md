@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [FrobeniusDensity/Main](Main.lean) → [DensityOnePlaces/Theorems](../Theorems.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L48) at line 48
+## Statement of `dn_pow`
 
-~~~lean
-theorem dn_main : DecompositionElementsDense l := by
-~~~
+In this directory, [FrobeniusDensity.PrincipalUnitClosure](PrincipalUnitClosure.lean#L7) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrobeniusLift.lean](FrobeniusLift.lean#L8) at line 8
+- $( x : \mathbb{Z} \mathbf{N1} [ l ] )$
 
-~~~lean
-theorem dn_lift (l : ℕ) [Fact l.Prime] {k : Type} [Field k] [NumberField k] {v : HeightOneSpectrum (𝓞 k)}
-~~~
+- $( i : \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\exists r : \mathbb{Z} \mathbf{N1} [ l ] , ( 1 + x )^{i} = 1 + i \cdot x + x^{2} \cdot r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dn_pow
+    (x : ℤ_[l])
+    (i : ℕ) :
+    ∃ r : ℤ_[l], (1 + x) ^ i = 1 + i * x + x ^ 2 * r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PrincipalUnitClosure"]
+    m1["Main"]
+    m2["Theorems"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[FrobeniusDensity.PrincipalUnitClosure](PrincipalUnitClosure.lean) · [FrobeniusDensity.Main](Main.lean) · [DensityOnePlaces.Theorems](../Theorems.lean)
 
 ## Files here
 
@@ -55,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Theorems.lean | 1 | [FrobeniusDensity/Main](Main.lean) → [DensityOnePlaces/Theorems](../Theorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

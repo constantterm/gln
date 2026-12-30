@@ -16,17 +16,52 @@ One exit from this directory is [LevelSubgroups](LevelSubgroups.lean), imported 
 
 [Whittaker/LevelSubgroups](LevelSubgroups.lean) → [CuspFormsGLn/Part12](../CuspFormsGLn/Part12.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LevelSubgroups.lean](LevelSubgroups.lean#L177) at line 177
+## Statement of `mem_constSubgroup_iff`
 
-~~~lean
-theorem mem_maximalCompact_of_mem_congruence {N : B.HDiv ka K} {h : Fam ka K n} (hh : IsInPrincipalCongruenceLevel N h) : IsInPrincipalCongruenceLevel 0 h := fun V => ⟨(hh V).1, fun t _ i j => by
-~~~
+In this directory, [Whittaker.Part04](Part04.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part04.lean](Part04.lean#L42) at line 42
+- $( \Delta : \mathsf{Subgroup} \thinspace ( \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace K ) )$
 
-~~~lean
-theorem whittaker_mass_of_parts : DoubleCosetMass.M0 → G0 → F1 → F2 → DoubleCosetMass.MassUnfolding → DoubleCosetMass.MassOrbitDecomposition → DoubleCosetMass.NontrivialCharacterMassVanishes → DoubleCos…
-~~~
+- $( x : \mathsf{Fam} \thinspace \mathsf{ka} \thinspace K \thinspace n )$
+
+The conclusion is
+
+$$
+x \in \mathsf{cG} \thinspace \mathsf{ka} \thinspace \Delta \leftrightarrow \exists \gamma \in \Delta , \mathsf{cst} \thinspace \gamma = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_constSubgroup_iff
+    (Δ : Subgroup (GL (Fin n) K))
+    (x : Fam ka K n) :
+    x ∈ cG ka Δ ↔ ∃ γ ∈ Δ, cst γ = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LevelSubgroups"]
+    m1["Part04"]
+    m2["Comparison"]
+    m3["Part06"]
+    m4["Part05"]
+    m5["Part01"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Whittaker.LevelSubgroups](LevelSubgroups.lean) · [Whittaker.Part04](Part04.lean) · [DoubleCosetMass.Comparison](../../GroupTheory/DoubleCosetMass/Comparison.lean) · [Whittaker.Part06](Part06.lean) · [CuspFormsGLn.Part05](../../Assembly/CuspFormsGLn/Part05.lean) · [CuspFormsGLn.Part01](../CuspFormsGLn/Part01.lean)
 
 ## Files here
 
@@ -68,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 7 | [Whittaker/FourierExpansion](FourierExpansion.lean) → [CuspFormsGLn/Part01](../../Assembly/CuspFormsGLn/Part01.lean) |
 | CuspFormsGLn | 3 | [Whittaker/LevelSubgroups](LevelSubgroups.lean) → [CuspFormsGLn/Part12](../CuspFormsGLn/Part12.lean) |
 | Unfolding | 1 | [Whittaker/Part04](Part04.lean) → [Unfolding/Main](../Unfolding/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Admissibility](Admissibility.lean), imported by
 
 [ConvolutionFixedVector/Admissibility](Admissibility.lean) → [LocalTheory/InfinitePlace](../../Assembly/LocalTheory/InfinitePlace.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Admissibility.lean](Admissibility.lean#L170) at line 170
+## Statement of `Z_add`
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.principalSeriesAdmissibleClaim_holds : ArtinGalois.EllipticWhittakerLocal.PrincipalSeriesAdmissibleClaim := by
-~~~
+In this directory, [ConvolutionFixedVector.Admissibility](Admissibility.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ApproximateIdentity.lean](ApproximateIdentity.lean#L164) at line 164
+- $( f \thinspace f^{\prime} : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace \mathbb{C} \to \mathbb{C} )$
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.centralApproximateIdentityClaim_holds : ArtinGalois.EllipticWhittakerLocal.CentralApproximateIdentityClaim := by
-~~~
+The conclusion is
+
+$$
+Z \thinspace ( f + f^{\prime} ) = Z \thinspace f + Z \thinspace f^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Z_add
+    (f f' : Matrix (Fin N) (Fin N) ℂ → ℂ) :
+    Z (f + f') = Z f + Z f'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnitaryConjugation"]
+    m1["Admissibility"]
+    m2["InfinitePlace"]
+    m3["Part01"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ConvolutionFixedVector.UnitaryConjugation](UnitaryConjugation.lean) · [ConvolutionFixedVector.Admissibility](Admissibility.lean) · [LocalTheory.InfinitePlace](../../Assembly/LocalTheory/InfinitePlace.lean) · [Assembly.Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 5 | [ConvolutionFixedVector/Admissibility](Admissibility.lean) → [LocalTheory/InfinitePlace](../../Assembly/LocalTheory/InfinitePlace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

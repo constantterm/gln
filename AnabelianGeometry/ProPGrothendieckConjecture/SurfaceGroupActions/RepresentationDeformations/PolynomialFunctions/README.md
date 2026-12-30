@@ -16,17 +16,56 @@ One exit from this directory is [OrbitBound](OrbitBound.lean), imported by [Mark
 
 [PolynomialFunctions/OrbitBound](OrbitBound.lean) → [GeometricInertiaDescent/Main](../../../MarkedGroups/GeometricInertiaDescent/Main.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [OrbitBound.lean](OrbitBound.lean#L15) at line 15
+## Statement of `mem_of_differencesGainSteps`
 
-~~~lean
-theorem C.largeOrbitsLoewyLength_of_orbit_bounds (a : C.O1) (b : C.O2) : LargeOrbitsLoewyLength := fun p _ X O j => by
-~~~
+In this directory, [PolynomialFunctions.CompositionDegree](CompositionDegree.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OrbitUpperBound.lean](OrbitUpperBound.lean#L90) at line 90
+- $\lbrace n \thinspace k \rbrace$
 
-~~~lean
-theorem o1_holds : O1 := fun p _ _ => ⟨eventually_subset_openNormalSubgroup (exists_iteratedDifference_eq_zero_of_isPGroup p), eventually_isDifferenceNilpotentLayer⟩
-~~~
+- $\lbrace u : Q \to R \rbrace$
+
+- $( h : \mathbf{N1} \thinspace G \thinspace n \thinspace k \thinspace u )$
+
+- $( y )$
+
+Here $\mathbf{N1}$ denotes `differencesGainSteps`.
+
+The conclusion is
+
+$$
+u \thinspace y \in G \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_of_differencesGainSteps
+    {n k}
+    {u : Q → R}
+    (h : differencesGainSteps G n k u)
+    (y) :
+    u y ∈ G k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProductDecomposition"]
+    m1["CompositionDegree"]
+    m2["TameDefs"]
+    m3["OrbitUpperBound"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CupProduct.ProductDecomposition](../CupProduct/ProductDecomposition.lean) · [PolynomialFunctions.CompositionDegree](CompositionDegree.lean) · [SenTheory.TameDefs](../SenTheory/TameDefs.lean) · [PolynomialFunctions.OrbitUpperBound](OrbitUpperBound.lean)
 
 ## Files here
 
@@ -66,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | UnipotentFunctions | 3 | [PolynomialFunctions/OrbitUpperBound](OrbitUpperBound.lean) → [Orbits/Part01](../../UnipotentFunctions/Orbits/Part01.lean) |
 | IrreducibleLayers | 2 | [PolynomialFunctions/OrbitUpperBound](OrbitUpperBound.lean) → [Jets/PolynomialDegree](../../../IrreducibleLayers/SurfaceGroupCase/Jets/PolynomialDegree.lean) |
 | AtEveryPrime | 1 | [PolynomialFunctions/OrbitBound](OrbitBound.lean) → [PolynomialFunctions/OrbitBound](../../../../AtEveryPrime/ProPGrothendieckConjecture/SurfaceGroupActions/RepresentationDeformations/PolynomialFunctions/OrbitBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

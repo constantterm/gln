@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [UnramifiedHilbert90/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L3) at line 3
+## Statement of `exists_embedding_eq_of_conjugation_fixed`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.InertUnfoldingInvariantMeasure.lang_unramifiedHilbert90_integralGL : ArtinGalois.AutomorphicHeckeAnalysis.InertUnfoldingInvariantMeasure.LangIntegralPoints :…
-~~~
+In this directory, [UnramifiedHilbert90.Conjugation](Conjugation.lean#L101) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Cocycles.lean](Cocycles.lean#L24) at line 24
+- $\lbrace z : Q . x . K \rbrace$
 
-~~~lean
-theorem hilb90 {n : ℕ} (s : Matrix (Fin n) (Fin n) Q.x.K) (hS : Q.InLocalSymmetricSpace s) (hs : ∀ i j, ‖s i j‖ ≤ 1) :
-~~~
+- $( h : Q . \sigma \thinspace z = z )$
+
+The conclusion is
+
+$$
+\exists b : Q . y . K , Q . e . f \thinspace b = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_embedding_eq_of_conjugation_fixed
+    {z : Q.x.K}
+    (h : Q.σ z = z) :
+    ∃ b : Q.y.K, Q.e.f b = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalField"]
+    m1["Conjugation"]
+    m2["InertUnfolding"]
+    m3["ResidueConjugation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[AdelicGroups.LocalField](../../../../Functoriality/SmallRank/Adeles/AdelicGroups/LocalField.lean) · [UnramifiedHilbert90.Conjugation](Conjugation.lean) · [UnramifiedComputations.InertUnfolding](../../Statements/UnramifiedComputations/InertUnfolding.lean) · [UnramifiedHilbert90.ResidueConjugation](ResidueConjugation.lean)
 
 ## Files here
 
@@ -55,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [UnramifiedHilbert90/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

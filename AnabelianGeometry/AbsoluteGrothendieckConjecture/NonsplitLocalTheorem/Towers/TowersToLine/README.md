@@ -16,17 +16,58 @@ One exit from this directory is [Main](Main.lean), imported by [NonsplitLocalThe
 
 [TowersToLine/Main](Main.lean) → [CrossedProductTower/BranchPoint](../../CrossedProductTower/BranchPoint.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L21) at line 21
+## Statement of `cap_cyc_mem_ker`
 
-~~~lean
-theorem hyperplanePointGivesClass_holds₅ (h : In p) : HyperplanePointGivesBlock p := KY.hyperplanePointGivesClass_of_span_of_generators h (algebraicFormsSpan_holds₁₀ p h) (generatorsOpenStabiliser_holds…
-~~~
+In this directory, [TowersToLine.ImageDerivation](ImageDerivation.lean#L321) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FormPullback.lean](FormPullback.lean#L393) at line 393
+- $( \mathsf{hc} : \mathsf{Cap} \thinspace A \thinspace A^{\prime} \thinspace U \thinspace \mathsf{y0} \thinspace \pi )$
 
-~~~lean
-theorem frm_hy_mul_theta_eq_mul_deriv (h : In p) (hsp : AlgebraicFormsSpan p) (T : Pre A) (z : Pt M) (hz : (L0.Pt.Alg z) A)
-~~~
+- $\lbrace f \thinspace d : X . F \rbrace$
+
+- $( \mathsf{hf} : f \in U )$
+
+- $( \mathsf{hd} : d \in \mathsf{Cyc} \thinspace ( f \cdot \mathsf{y0} \cdot f^{-1} ) )$
+
+The conclusion is
+
+$$
+d \in U \land \pi \thinspace d = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cap_cyc_mem_ker
+    (hc : Cap A A' U y0 π)
+    {f d : X.F}
+    (hf : f ∈ U)
+    (hd : d ∈ Cyc (f * y0 * f⁻¹)) :
+    d ∈ U ∧ π d = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CuspCentralisers"]
+    m1["ImageDerivation"]
+    m2["FormPullback"]
+    m3["GaussPointClasses"]
+    m4["Main"]
+    m5["CuspClass"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TowersToLine.CuspCentralisers](CuspCentralisers.lean) · [TowersToLine.ImageDerivation](ImageDerivation.lean) · [TowersToLine.FormPullback](FormPullback.lean) · [GaussFields.GaussPointClasses](../GaussFields/GaussPointClasses.lean) · [TowersToLine.Main](Main.lean) · [BranchPoint.CuspClass](../BranchPoint/CuspClass.lean)
 
 ## Files here
 
@@ -63,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 8 | [TowersToLine/ImageDerivation](ImageDerivation.lean) → [TowersToLine/ImageDerivation](../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/NonsplitLocalTheorem/Towers/TowersToLine/ImageDerivation.lean) |
 | ClassChains | 1 | [TowersToLine/FormPullback](FormPullback.lean) → [ClassChains/ClassFromTower](../ClassChains/ClassFromTower.lean) |
 | CrossedProductTower | 1 | [TowersToLine/Main](Main.lean) → [CrossedProductTower/BranchPoint](../../CrossedProductTower/BranchPoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [HeckePolynomials/DoubleCosets](HeckePolynomials
 
 [HeckePolynomials/DoubleCosets](HeckePolynomials/DoubleCosets.lean) → [ConjugateSelfDual/HeckePolynomialLimits](../GaloisRepresentations/ConjugateSelfDual/HeckePolynomialLimits.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [HeckePolynomials/DoubleCosets.lean](HeckePolynomials/DoubleCosets.lean#L272) at line 272
+## Statement of `Sp.split`
 
-~~~lean
-theorem hpoly_uniq (H : DefiniteUnitaryGroup.FrameFacts F) (hπ : DefiniteUnitaryGroup.Irr (DefiniteUnitaryGroup.act (1 : DefiniteUnitaryGroup.FiniteAdelicUnitaryGroup₄ B C →* Matrix κ κ ℂ)) π)
-~~~
+In this subtree, [UnitarySimilitude.HeckeOperators](UnitarySimilitude/HeckeOperators.lean#L393) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SphericalOperators/SphericalVectors.lean](SphericalOperators/SphericalVectors.lean#L178) at line 178
+- $( S : \mathsf{Sp} \thinspace p \thinspace a \thinspace K \thinspace K_{0} )$
 
-~~~lean
-theorem heckeOperator_inv_eq_smul_of_spherical {ρ : Rp (GLv (Fin N) w)} (hg : ρ.Good) (hs : ρ.Sph) {k : ℕ} (hk : k ≤ N) {y : ρ.Y}
-~~~
+- $( \delta : \Gamma )$
+
+The conclusion is
+
+$$
+\exists l , p \thinspace l = 1 \land \delta = a \thinspace ( p \thinspace \delta ) \cdot l
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Sp.split
+    (S : Sp p a K K₀)
+    (δ : Γ) :
+    ∃ l, p l = 1 ∧ δ = a (p δ) * l
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ShimuraVariety"]
+    m1["HeckeOperators"]
+    m2["PolynomialAction"]
+    m3["SubspaceProjections"]
+    m4["CentralOperators"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[UnitaryShimura.ShimuraVariety](../Statements/UnitaryShimura/ShimuraVariety.lean) · [UnitarySimilitude.HeckeOperators](UnitarySimilitude/HeckeOperators.lean) · [SphericalOperators.PolynomialAction](SphericalOperators/PolynomialAction.lean) · [UnitarySimilitude.SubspaceProjections](UnitarySimilitude/SubspaceProjections.lean) · [UnitarySimilitude.CentralOperators](UnitarySimilitude/CentralOperators.lean)
 
 ## Subdirectories
 
@@ -69,5 +102,3 @@ theorem heckeOperator_inv_eq_smul_of_spherical {ρ : Rp (GLv (Fin N) w)} (hg : �
 | AutomorphicForms | 62 | [HeckePolynomials/DoubleCosets](HeckePolynomials/DoubleCosets.lean) → [CuspFormVectors/LocalHeckeOperators](../AutomorphicForms/CuspFormVectors/LocalHeckeOperators.lean) |
 | ArtinConjecture | 29 | [SphericalOperators/SphericalUniqueness](SphericalOperators/SphericalUniqueness.lean) → [TotallyComplexCohomology/ParameterInduction](../../../ArtinConjecture/GaloisFields/AutomorphicForms/TotallyComplexCohomology/ParameterInduction.lean) |
 | PadicGroups | 24 | [Congruences/CommonPrime](Congruences/CommonPrime.lean) → [DivisionAlgebraRepresentations/SupercuspidalConjugation](../PadicGroups/DivisionAlgebraRepresentations/SupercuspidalConjugation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

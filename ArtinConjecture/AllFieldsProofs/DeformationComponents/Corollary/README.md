@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [CrystallineLifti
 
 [Corollary/Main](Main.lean) → [OrdinaryPath/Main](../../CrystallineLifting/OrdinaryPath/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `p_ne`
 
-~~~lean
-theorem cor : ST.cor (p := p) :=
-~~~
+In a related module on the import path, [RootSizes.Marks](../../CrystallineLifting/RootSizes/Marks.lean#L31) gives the following theorem. Section variables and instances remain in scope.
 
-From [GoodPoints.lean](GoodPoints.lean#L9) at line 9
+The conclusion is
 
-~~~lean
-theorem cor_good : ST.cor_good (p := p) :=
-~~~
+$$
+( p : \mathsf{PadicAlgCl} \thinspace p ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem p_ne :
+    (p : PadicAlgCl p) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Marks"]
+    m1["Control"]
+    m2["CorollaryReduction"]
+    m3["Main"]
+    m4["Statements"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m4 --> m0
+```
+
+[RootSizes.Marks](../../CrystallineLifting/RootSizes/Marks.lean) · [Corollary.Control](Control.lean) · [Statements.CorollaryReduction](../Statements/CorollaryReduction.lean) · [Corollary.Main](Main.lean) · [Families.Statements](../Families/Statements.lean)
 
 ## Files here
 
@@ -56,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | CrystallineLifting | 1 | [Corollary/Main](Main.lean) → [OrdinaryPath/Main](../../CrystallineLifting/OrdinaryPath/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Calculus](Calculus.lean), imported by [CuspForm
 
 [Systems/Calculus](Calculus.lean) → [Classical/ParityComplexConjugationDeterminant](../../../FiniteCovers/CuspForms/Classical/ParityComplexConjugationDeterminant.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L269) at line 269
+## Statement of `unit_mul_unit`
 
-~~~lean
-theorem isPower_iff : U.IsPower ↔ ∃ j, U.char = unit k.fixingSubgroup * ⇑(cycloPow ι j) := exists_congr fun j => by
-~~~
+In this directory, [Systems.CharacterOperations](CharacterOperations.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Ideals.lean](Ideals.lean#L244) at line 244
+- $( l : H \le H^{\prime} )$
 
-~~~lean
-theorem isFrobenius_normOf {𝔭} {σ : k.fixingSubgroup} : IsFrobAt 𝔭 σ → IsFrobenius (normOf 𝔭) σ := fun ⟨𝔓, i, _, h⟩ =>
-~~~
+The conclusion is
+
+$$
+( \mathsf{unit} \thinspace H \cdot \mathsf{unit} \thinspace H^{\prime} : G \to K ) = \mathsf{unit} \thinspace H
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unit_mul_unit
+    (l : H ≤ H') :
+    (unit H * unit H' : G → K) = unit H
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["CharacterOperations"]
+    m2["RegularRepresentation"]
+    m3["Constituents"]
+    m4["Semisimple"]
+    m5["Frobenius"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Systems.Defs](Defs.lean) · [Systems.CharacterOperations](CharacterOperations.lean) · [Arithmetic.RegularRepresentation](../../Motives/Arithmetic/RegularRepresentation.lean) · [Systems.Constituents](Constituents.lean) · [Systems.Semisimple](Semisimple.lean) · [Packets.Frobenius](../Packets/Frobenius.lean)
 
 ## Subdirectories
 
@@ -80,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Packets | 4 | [Systems/Characters](Characters.lean) → [Packets/Clifford](../Packets/Clifford.lean) |
 | Consequences | 3 | [Systems/Calculus](Calculus.lean) → [Consequences/ZetaExample](../Consequences/ZetaExample.lean) |
 | Assembly | 2 | [Systems/Calculus](Calculus.lean) → [Assembly/Ideals](../Assembly/Ideals.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

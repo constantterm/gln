@@ -16,17 +16,44 @@ One exit from this directory is [Defs](Defs.lean), imported by [Clauses/RuledFor
 
 [Ideles/Defs](Defs.lean) → [RuledForms/PairingOfGraphs](../../../Results/Clauses/RuledForms/PairingOfGraphs.lean) → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L155) at line 155
+## Statement of `exists_domain_subset`
 
-~~~lean
-theorem mem_level {N : ℕ} {x : Idele K} :
-~~~
+In this directory, [Ideles.Adeles](Adeles.lean#L142) gives the following theorem. Section variables and instances remain in scope.
 
-From [FiniteCompletions.lean](FiniteCompletions.lean#L143) at line 143
+The conclusion is
 
-~~~lean
-theorem Idele.induction {P : Idele K → Prop} (unit : ∀ x : Idele K, (∀ v, ‖ev v x.1‖ = 1) → P x)
-~~~
+$$
+\exists r \gt 0 , \mathsf{domain} \thinspace K \subseteq \mathsf{cube} \thinspace K \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_domain_subset :
+    ∃ r > 0, domain K ⊆ cube K r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteCompletions"]
+    m1["Adeles"]
+    m2["Volume"]
+    m3["Defs"]
+    m4["FractionalIdeals"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Ideles.FiniteCompletions](FiniteCompletions.lean) · [Ideles.Adeles](Adeles.lean) · [Ideles.Volume](Volume.lean) · [Eigenforms.Defs](../../RankTwo/Automorphic/Eigenforms/Defs.lean) · [AdelicFamilies.FractionalIdeals](../../../Results/AllFields/AdelicFamilies/FractionalIdeals.lean)
 
 ## Files here
 
@@ -67,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MaassForms | 9 | [Ideles/BoxRadius](BoxRadius.lean) → [Covers/PlacesOverPrimes](../../MaassForms/TwoLegs/Covers/PlacesOverPrimes.lean) |
 | AllRanks | 4 | [Ideles/Volume](Volume.lean) → [RestrictionOfScalars/AdelicExtension](../../AllRanks/RestrictionOfScalars/AdelicExtension.lean) |
 | ArthurParameters | 4 | [Ideles/FiniteCompletions](FiniteCompletions.lean) → [Arithmetic/Completion](../../ArthurParameters/Arithmetic/Completion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

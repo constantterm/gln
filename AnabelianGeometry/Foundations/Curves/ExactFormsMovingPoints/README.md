@@ -16,17 +16,48 @@ One exit from this directory is [MovingDivisor](MovingDivisor.lean), imported by
 
 [ExactFormsMovingPoints/MovingDivisor](MovingDivisor.lean) → [MovingPoints/LocalParameter](../MovingPoints/LocalParameter.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MovingDivisor.lean](MovingDivisor.lean#L85) at line 85
+## Statement of `valuation_algebraMap_lt_one_iff₃`
 
-~~~lean
-theorem valuation_sum_le_pow_iff_jets_eq_zero {V : HPlace k F} {u : F} (hu : IsUnif V u) {R n : ℕ}
-~~~
+In this directory, [ExactFormsMovingPoints.LocalLemmas](LocalLemmas.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L55) at line 55
+- $( P : \mathsf{HPlace} \thinspace k \thinspace K )$
 
-~~~lean
-theorem j_main (p : ℕ) (K₁ : Type) [Field K₁] [Algebra k K₁] (hF : IsFunField k F)
-~~~
+- $( c : k )$
+
+The conclusion is
+
+$$
+P . 1 . \mathsf{valuation} \thinspace ( \mathsf{algebraMap} \thinspace k \thinspace K \thinspace c ) \lt 1 \leftrightarrow c = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_algebraMap_lt_one_iff₃
+    (P : HPlace k K)
+    (c : k) :
+    P.1.valuation (algebraMap k K c) < 1 ↔ c = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DegreeZeroClasses"]
+    m1["LocalLemmas"]
+    m2["MovingDivisor"]
+    m3["ConditionsFromJets"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[DivisorClasses.DegreeZeroClasses](../../FinitenessOfRationalPoints/DivisorClasses/DegreeZeroClasses.lean) · [ExactFormsMovingPoints.LocalLemmas](LocalLemmas.lean) · [ExactFormsMovingPoints.MovingDivisor](MovingDivisor.lean) · [ExactFormsMovingPoints.ConditionsFromJets](ConditionsFromJets.lean)
 
 ## Files here
 
@@ -70,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MovingDivisor | 2 | [ExactFormsMovingPoints/Main](Main.lean) → [MovingDivisor/IndexPolynomials](../MovingDivisor/IndexPolynomials.lean) |
 | MovingDivisors | 2 | [ExactFormsMovingPoints/Statement](Statement.lean) → [MovingDivisors/Statement02](../MovingDivisors/Statement02.lean) |
 | FibreDifference | 1 | [ExactFormsMovingPoints/Main](Main.lean) → [FibreDifference/PolynomialProducts](../FibreDifference/PolynomialProducts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

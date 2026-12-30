@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [ClassDecompositi
 
 [UnitsNearOne/Main](Main.lean) → [HorizontalGeneration/Conclusion](../HorizontalGeneration/Conclusion.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L20) at line 20
+## Statement of `polyradius_nonneg`
 
-~~~lean
-theorem unitOfSmallWeights_holds (S : W4Base p Cp G) : unitOfSmallWeights S := by
-~~~
+In this directory, [UnitsNearOne.Main](Main.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GeometricSeriesInverse.lean](GeometricSeriesInverse.lean#L38) at line 38
+- $( S : \mathsf{W4Base} \thinspace p \thinspace \mathsf{Cp} \thinspace G )$
 
-~~~lean
-theorem isRestricted_inv_one_sub (c : σ → ℝ) (hc : ∀ i, 0 ≤ c i) {g : MvPowerSeries σ K}
-~~~
+- $( i : \mathsf{Fin} \thinspace S . g )$
+
+The conclusion is
+
+$$
+0 \le S . \mathsf{rad} \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem polyradius_nonneg
+    (S : W4Base p Cp G)
+    (i : Fin S.g) :
+    0 ≤ S.rad i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GeometricSeriesInverse"]
+    m1["Main"]
+    m2["UnitsNearOneStatement"]
+    m3["Conclusion"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[UnitsNearOne.GeometricSeriesInverse](GeometricSeriesInverse.lean) · [UnitsNearOne.Main](Main.lean) · [HorizontalGeneration.UnitsNearOneStatement](../HorizontalGeneration/UnitsNearOneStatement.lean) · [HorizontalGeneration.Conclusion](../HorizontalGeneration/Conclusion.lean)
 
 ## Files here
 
@@ -53,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | HorizontalGeneration | 1 | [UnitsNearOne/Main](Main.lean) → [HorizontalGeneration/Conclusion](../HorizontalGeneration/Conclusion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

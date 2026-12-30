@@ -16,17 +16,49 @@ One exit from this directory is [FactorExchange](FactorExchange.lean), imported 
 
 [NormalBasis/FactorExchange](FactorExchange.lean) → [Roots/Main](../../LargeExtensions/Roots/Main.lean) → … 3 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FactorExchange.lean](FactorExchange.lean#L105) at line 105
+## Statement of `near_fixed`
 
-~~~lean
-theorem rich {F : SubField L} (h : ρ.fixed.Rich) (l : ρ.fixed ≤ F) : F.Rich := ⟨h.1.mono l, (ρ.swaps le_rfl h.2).mono l le_top⟩
-~~~
+In this directory, [NormalBasis.TameElements](TameElements.lean#L148) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TameElements.lean](TameElements.lean#L178) at line 178
+- $( h : \forall g , \mathsf{dist} \thinspace X \thinspace ( \rho \thinspace g \thinspace X ) \le \varepsilon )$
 
-~~~lean
-theorem Faithful.exists_primitive (f : ρ.Faithful) (h : NoSmallSubgroups G) :
-~~~
+The conclusion is
+
+$$
+\exists Y , \rho . \mathsf{fixed} \thinspace Y \land \mathsf{dist} \thinspace X \thinspace Y \le 2 \cdot \varepsilon
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem near_fixed
+    (h : ∀ g, dist X (ρ g X) ≤ ε) :
+    ∃ Y, ρ.fixed Y ∧ dist X Y ≤ 2 * ε
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConjugateSums"]
+    m1["TameElements"]
+    m2["SupermodularMaxima"]
+    m3["FactorExchange"]
+    m4["SeparatingConjugates"]
+    m5["Conjugate"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[NormalBasis.ConjugateSums](ConjugateSums.lean) · [NormalBasis.TameElements](TameElements.lean) · [Smoothing.SupermodularMaxima](../../CurveSquare/Smoothing/SupermodularMaxima.lean) · [NormalBasis.FactorExchange](FactorExchange.lean) · [NormalBasis.SeparatingConjugates](SeparatingConjugates.lean) · [Galois.Conjugate](../Conjugate.lean)
 
 ## Files here
 
@@ -68,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Arakelov | 1 | [NormalBasis/TameElements](TameElements.lean) → [Places/NormDescent](../../../Arakelov/Places/NormDescent.lean) |
 | Compositum.lean | 1 | [NormalBasis/Main](Main.lean) → [Galois/Compositum](../Compositum.lean) |
 | Conjugate.lean | 1 | [NormalBasis/TameElements](TameElements.lean) → [Galois/Conjugate](../Conjugate.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

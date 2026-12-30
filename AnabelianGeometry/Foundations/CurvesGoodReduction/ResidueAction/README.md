@@ -16,17 +16,58 @@ One exit from this directory is [EmbeddingValuationRing](EmbeddingValuationRing.
 
 [ResidueAction/EmbeddingValuationRing](EmbeddingValuationRing.lean) → [Shafarevich/RankOneClosure](../../Curves/Shafarevich/RankOneClosure.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EmbeddingValuationRing.lean](EmbeddingValuationRing.lean#L78) at line 78
+## Statement of `TowResFinA_lt_iff`
 
-~~~lean
-theorem TowRedPtC_redPt (hRP : Api_RedPlace5.{0}) : DegreeOnePlaceReducesUniquely :=
-~~~
+In this directory, [ResidueAction.FiniteReductions](FiniteReductions.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ReductionOfPlaces.lean](ReductionOfPlaces.lean#L18) at line 18
+- $\lbrace F : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem TowRedPt_redPt (hRP : Api_RedPlace5.{0}) (hC : PadicEmbeddingResidueAlgClosed) :
-~~~
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $( A : \mathbf{N1} \thinspace F )$
+
+- $( a : F )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+A . \mathsf{valuation} \thinspace a \lt 1 \leftrightarrow a = 0 \lor a^{-1} \notin A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem TowResFinA_lt_iff
+    {F : Type}
+    [Field F]
+    (A : ValuationSubring F)
+    (a : F) :
+    A.valuation a < 1 ↔ a = 0 ∨ a⁻¹ ∉ A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ReductionOfPlaces"]
+    m1["FiniteReductions"]
+    m2["FiniteResidueField"]
+    m3["BasicProperties"]
+    m4["ParameterSpan"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ResidueAction.ReductionOfPlaces](ReductionOfPlaces.lean) · [ResidueAction.FiniteReductions](FiniteReductions.lean) · [ResidueAction.FiniteResidueField](FiniteResidueField.lean) · [CurveStatements.BasicProperties](../CurveStatements/BasicProperties.lean) · [ConstantPoints.ParameterSpan](../../Curves/ConstantPoints/ParameterSpan.lean)
 
 ## Files here
 
@@ -68,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaussRing | 3 | [ResidueAction/StatementsClosedConstants](StatementsClosedConstants.lean) → [GaussRing/ExtensionClosedConstants](../GaussRing/ExtensionClosedConstants.lean) |
 | Parts | 1 | [ResidueAction/EmbeddingValuationRing](EmbeddingValuationRing.lean) → [Parts/Part01](../Parts/Part01.lean) |
 | Tower | 1 | [ResidueAction/EmbeddingValuationRing](EmbeddingValuationRing.lean) → [Tower/OpenStabilisers](../Tower/OpenStabilisers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

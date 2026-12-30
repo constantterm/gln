@@ -16,17 +16,62 @@ One exit from this directory is [PrincipalDivisors](PrincipalDivisors.lean), imp
 
 [DivisorPair/PrincipalDivisors](PrincipalDivisors.lean) → [DivisorSpecialization/RationalDivisorDifference](../DivisorSpecialization/RationalDivisorDifference.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PrincipalDivisors.lean](PrincipalDivisors.lean#L54) at line 54
+## Statement of `push_div0`
 
-~~~lean
-theorem exists_correspondenceClass_representative (hRa : PlaceDivisorFifthStatement) : CorrespondenceClassRepresentative := by
-~~~
+In this directory, [DivisorPair.PrincipalDivisors](PrincipalDivisors.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Reduction.lean](Reduction.lean#L33) at line 33
+- $\lbrace C : \mathsf{Cv} \thinspace K \thinspace \Omega \rbrace$
 
-~~~lean
-theorem divisorPair_of_representative_of_descent (hSrA : SrA) (hSrB : SrB) (hr : CorrespondenceClassRepresentative) (hd : CorrespondenceHeightDescent) :
-~~~
+$$
+( s : B . \mathbf{N1}_{3} \thinspace \Omega \thinspace C . F )
+$$
+
+- $\lbrace D : C . \mathsf{Dv} \rbrace$
+
+- $( \mathsf{hD} : D \in B . \mathbf{N2} \thinspace \Omega \thinspace C . F )$
+
+Here $\mathbf{N1}$ denotes `ConstantPreservingAut`, $\mathbf{N2}$ denotes `DegreeZeroDivisors`.
+
+The conclusion is
+
+$$
+B . \mathsf{HDiv} . \mathsf{push} \thinspace s \thinspace D \in B . \mathbf{N2} \thinspace \Omega \thinspace C . F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem push_div0
+    {C : Cv K Ω}
+    (s : B.ConstantPreservingAut₃ Ω C.F)
+    {D : C.Dv}
+    (hD : D ∈ B.DegreeZeroDivisors Ω C.F) :
+    B.HDiv.push s D ∈ B.DegreeZeroDivisors Ω C.F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Reduction"]
+    m1["PrincipalDivisors"]
+    m2["Automorphisms<br/>PreserveDegree"]
+    m3["GaloisAction"]
+    m4["RationalDivisor<br/>Difference"]
+    m5["IntegerLinearCombination"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[DivisorPair.Reduction](Reduction.lean) · [DivisorPair.PrincipalDivisors](PrincipalDivisors.lean) · [DivisorClasses.AutomorphismsPreserveDegree](../../FinitenessOfRationalPoints/DivisorClasses/AutomorphismsPreserveDegree.lean) · [DivisorClasses.GaloisAction](../../FinitenessOfRationalPoints/DivisorClasses/GaloisAction.lean) · [DivisorSpecialization.RationalDivisorDifference](../DivisorSpecialization/RationalDivisorDifference.lean) · [DivisorSpecialization.IntegerLinearCombination](../DivisorSpecialization/IntegerLinearCombination.lean)
 
 ## Files here
 
@@ -55,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | DivisorSpecialization | 2 | [DivisorPair/PrincipalDivisors](PrincipalDivisors.lean) → [DivisorSpecialization/RationalDivisorDifference](../DivisorSpecialization/RationalDivisorDifference.lean) |
 | EffectiveDivisors | 1 | [DivisorPair/PrincipalDivisors](PrincipalDivisors.lean) → [EffectiveDivisors/Part05](../EffectiveDivisors/Part05.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

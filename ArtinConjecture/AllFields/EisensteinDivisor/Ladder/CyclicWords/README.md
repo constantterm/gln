@@ -16,17 +16,45 @@ One exit from this directory is [InvariantForm](InvariantForm.lean), imported by
 
 [CyclicWords/InvariantForm](InvariantForm.lean) → [Ladder/ConsecutiveSteps](../ConsecutiveSteps.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [InvariantForm.lean](InvariantForm.lean#L163) at line 163
+## Statement of `inv_iff`
 
-~~~lean
-theorem lowReady_of_ker {K : Type} [CommRing K] {φ : R →+* S} {ψ : R →+* K} (h : ∀ a, ψ a = 0 ↔ φ a = 0)
-~~~
+In this directory, [CyclicWords.RelationsAndForms](RelationsAndForms.lean#L144) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SymbolTracePairing.lean](SymbolTracePairing.lean#L69) at line 69
+- $\lbrace b : \Gamma \to \Gamma \to R \rbrace$
 
-~~~lean
-theorem main {Γ : Type} [Group Γ] [CharZero Ω] (hn : 0 < n) (ι : A →+* Ω) (hι : Function.Injective ι) (x : ConeRepresentation n Γ A)
-~~~
+The conclusion is
+
+$$
+\mathsf{IsInvForm} \thinspace x \thinspace b \leftrightarrow \mathsf{Inv} \thinspace x \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inv_iff
+    {b : Γ → Γ → R} :
+    IsInvForm x b ↔ Inv x b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IndependentLetters"]
+    m1["RelationsAndForms"]
+    m2["InvariantForms"]
+    m3["CyclicCutIndependence"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Ladder.IndependentLetters](../IndependentLetters.lean) · [CyclicWords.RelationsAndForms](RelationsAndForms.lean) · [Ladder.InvariantForms](../InvariantForms.lean) · [CyclicWords.CyclicCutIndependence](CyclicCutIndependence.lean)
 
 ## Files here
 
@@ -68,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Words.lean | 5 | [CyclicWords/FourthDerivatives](FourthDerivatives.lean) → [Ladder/Words](../Words.lean) |
 | ConsecutiveSteps.lean | 2 | [CyclicWords/InvariantForm](InvariantForm.lean) → [Ladder/ConsecutiveSteps](../ConsecutiveSteps.lean) |
 | IndependentLetters.lean | 1 | [CyclicWords/DeterminantDerivatives](DeterminantDerivatives.lean) → [Ladder/IndependentLetters](../IndependentLetters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

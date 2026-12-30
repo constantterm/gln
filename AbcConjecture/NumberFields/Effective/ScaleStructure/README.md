@@ -16,17 +16,49 @@ One exit from this directory is [Statement](Statement.lean), imported by [Effect
 
 [ScaleStructure/Statement](Statement.lean) → [PolynomialLifts/Statement](../PolynomialLifts/Statement.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L10) at line 10
+## Statement of `card_windowPrimes`
 
-~~~lean
-def BdMono : Prop := ∀ (Q x : ℝ) (w w' : ℤ), 1 ≤ Q → Bd Q x w → w ≤ w' → Bd Q x w'
-~~~
+In this directory, [ScaleStructure.IntervalPrimes](IntervalPrimes.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntervalPrimes.lean](IntervalPrimes.lean#L49) at line 49
+- $( J : \mathbb{R} )$
 
-~~~lean
-theorem levWinOf : GoodWindowPrimesReduction := by
-~~~
+The conclusion is
+
+$$
+( \mathsf{windowPrimes} \thinspace J ) . \mathsf{card} = \mathsf{primes} \thinspace J
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem card_windowPrimes
+    (J : ℝ) :
+    (windowPrimes J).card = primes J
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["IntervalPrimes"]
+    m2["PrimesInInterval"]
+    m3["CurveBound"]
+    m4["Main"]
+    m5["Lifts"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[ScaleStructure.Statement](Statement.lean) · [ScaleStructure.IntervalPrimes](IntervalPrimes.lean) · [PrimeCounting.PrimesInInterval](../../../Foundations/JetTheory/Lifts/PrimeCounting/PrimesInInterval.lean) · [ScaleStructure.CurveBound](CurveBound.lean) · [ScaleStructure.Main](Main.lean) · [ScaleStructure.Lifts](Lifts.lean)
 
 ## Files here
 
@@ -75,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Representatives | 3 | [ScaleStructure/Main](Main.lean) → [Representatives/Main](../Representatives/Main.lean) |
 | Fiber | 2 | [ScaleStructure/Statement](Statement.lean) → [Fiber/Reduction](../Fiber/Reduction.lean) |
 | PolynomialLifts | 1 | [ScaleStructure/Statement](Statement.lean) → [PolynomialLifts/Statement](../PolynomialLifts/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

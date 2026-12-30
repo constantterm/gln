@@ -16,17 +16,55 @@ One exit from this directory is [TensorSectionsMonoidal](TensorSectionsMonoidal.
 
 [Frames/TensorSectionsMonoidal](TensorSectionsMonoidal.lean) → [GroupSchemes/LineBundleSections](../../../../../Results/Clauses/AbelianVarieties/GroupSchemes/LineBundleSections.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TensorSectionsMonoidal.lean](TensorSectionsMonoidal.lean#L344) at line 344
+## Statement of `exists_ihomSection`
 
-~~~lean
-theorem AlgebraicGeometry.Scheme.Modules.IsFrameOn.tensorSections_monoidalV2
-~~~
+In this directory, [Frames.IsomorphismOfFramePairs](IsomorphismOfFramePairs.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Pullback.lean](Pullback.lean#L318) at line 318
+- $( p : \Gamma ( P , V ) )$
 
-~~~lean
-theorem AlgebraicGeometry.Scheme.Modules.IsFrameOn.pullbackLocalSection
-~~~
+- $( \mathsf{hp} : \mathsf{IsFrameOn} \thinspace p \thinspace V )$
+
+- $( q : \Gamma ( Q , V ) )$
+
+The conclusion is
+
+$$
+\exists \theta : \Gamma ( ( \mathsf{ihom} \thinspace P ) . \mathsf{obj} \thinspace Q , V ) , \mathsf{ihomEval} \thinspace P \thinspace Q \thinspace V \thinspace p \thinspace \theta = q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ihomSection
+    (p : Γ(P, V))
+    (hp : IsFrameOn p V)
+    (q : Γ(Q, V)) :
+    ∃ θ : Γ((ihom P).obj Q, V), ihomEval P Q V p θ = q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IsoOfFrames"]
+    m1["IsomorphismOfFramePairs"]
+    m2["SectionsTensor"]
+    m3["OpenCommand"]
+    m4["GluingOfCocycle"]
+    m5["IsomorphismOf<br/>CoveringFrames"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Frames.IsoOfFrames](IsoOfFrames.lean) · [Frames.IsomorphismOfFramePairs](IsomorphismOfFramePairs.lean) · [SheavesOfModules.SectionsTensor](../../../Definitions/SheavesOfModules/SectionsTensor.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [Frames.GluingOfCocycle](GluingOfCocycle.lean) · [Frames.IsomorphismOfCoveringFrames](IsomorphismOfCoveringFrames.lean)
 
 ## Files here
 
@@ -84,5 +122,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Functoriality | 9 | [Frames/ExistsFrameMonoidal](ExistsFrameMonoidal.lean) → [AbelianSchemes/IsogenyCriterion](../../../../../Functoriality/SmallRank/AbelianVarieties/AbelianSchemes/IsogenyCriterion.lean) |
 | ProjPresentation | 9 | [Frames/GeneratorPullback](GeneratorPullback.lean) → [ProjPresentation/BaseChange](../ProjPresentation/BaseChange.lean) |
 | Motives | 8 | [Frames/FrameOfLinearCombination](FrameOfLinearCombination.lean) → [NeronOggShafarevich/RationalSections](../../../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/NeronOggShafarevich/RationalSections.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

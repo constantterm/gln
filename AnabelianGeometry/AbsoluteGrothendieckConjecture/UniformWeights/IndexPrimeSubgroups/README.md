@@ -16,17 +16,59 @@ One exit from this directory is [TensorInduction](TensorInduction.lean), importe
 
 [IndexPrimeSubgroups/TensorInduction](TensorInduction.lean) → [UniformWeights/TensorInductionCapping](../TensorInductionCapping.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TensorInduction.lean](TensorInduction.lean#L10) at line 10
+## Statement of `co_idx_conj`
 
-~~~lean
-theorem familyAlmostInvariantElements_of_tensor_induction : Fox_Cut p → Ten_Cut p → Sig_Cut p → AuxiliaryStatement₂ p := by
-~~~
+In this directory, [IndexPrimeSubgroups.Hypotheses](Hypotheses.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L9) at line 9
+- $\lbrace V \thinspace W : \mathsf{Subgroup} \thinspace F \rbrace$
 
-~~~lean
-theorem co_main : Core_Cut p := by
-~~~
+- $( \mathsf{hI} : \mathbf{N1} . \mathsf{IsIndexPKernel} \thinspace p \thinspace V \thinspace W )$
+
+- $\lbrace v : F \rbrace$
+
+- $( \mathsf{hv} : v \in V )$
+
+- $( y : F )$
+
+Here $\mathbf{N1}$ denotes `OpenSubgroupsFreeSurfaceProP`.
+
+The conclusion is
+
+$$
+v \cdot y \cdot v^{-1} \in W \leftrightarrow y \in W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem co_idx_conj
+    {V W : Subgroup F}
+    (hI : OpenSubgroupsFreeSurfaceProP.IsIndexPKernel p V W)
+    {v : F}
+    (hv : v ∈ V)
+    (y : F) :
+    v * y * v⁻¹ ∈ W ↔ y ∈ W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenSubgroupRank"]
+    m1["Hypotheses"]
+    m2["SurfaceQuotientGroups"]
+    m3["FirstCase"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[UniformWeights.OpenSubgroupRank](../../ClosedSurfaceWeights/UniformWeights/OpenSubgroupRank.lean) · [IndexPrimeSubgroups.Hypotheses](Hypotheses.lean) · [UniformWeights.SurfaceQuotientGroups](../SurfaceQuotientGroups.lean) · [IndexPrimeSubgroups.FirstCase](FirstCase.lean)
 
 ## Files here
 
@@ -72,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TensorInductionCapping.lean | 2 | [IndexPrimeSubgroups/Main](Main.lean) → [UniformWeights/TensorInductionCapping](../TensorInductionCapping.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

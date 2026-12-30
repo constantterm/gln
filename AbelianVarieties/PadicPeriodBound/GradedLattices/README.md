@@ -16,17 +16,49 @@ One exit from this directory is [GradedDistanceUltraproducts](GradedDistanceUltr
 
 [GradedLattices/GradedDistanceUltraproducts](GradedDistanceUltraproducts.lean) → [PrimePowerLengths/MostPlaces](../JetModuleSystems/PrimePowerLengths/MostPlaces.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [GradedDistanceUltraproducts.lean](GradedDistanceUltraproducts.lean#L205) at line 205
+## Statement of `two_iff`
 
-~~~lean
-theorem blk_inv [Fintype G] [Fintype σ] [DecidableEq σ] (d : DecidableEq (G × σ × μ)) (k : μ → G) :
-~~~
+In this directory, [GradedLattices.ShearsWithMultiplicity](ShearsWithMultiplicity.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GradedDistance.lean](GradedDistance.lean#L205) at line 205
+- $( d : \mathsf{DecidableEq} \thinspace G )$
 
-~~~lean
-theorem grdLaws : GrdLaws := ⟨Gd.ex, Gd.isChain_filtrationChain, Gd.near, fun T x y n h _ => Gd.flat T x y n h⟩
-~~~
+Here $\mathbf{N1}$ denotes `IsTwoSidedBounded`.
+
+The conclusion is
+
+$$
+\mathsf{Two} \thinspace h \thinspace t \leftrightarrow \mathbf{N1} \thinspace h \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem two_iff
+    (d : DecidableEq G) :
+    Two h t ↔ IsTwoSidedBounded h t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CuspedLatticeOperators"]
+    m1["ShearsWithMultiplicity"]
+    m2["Operators"]
+    m3["Laws"]
+    m4["StabiliserUpperBound"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[GradedLattices.CuspedLatticeOperators](CuspedLatticeOperators.lean) · [GradedLattices.ShearsWithMultiplicity](ShearsWithMultiplicity.lean) · [LimitInequality.Operators](../HeightLimitLattices/LimitInequality/Operators.lean) · [MonomialMatrices.Laws](../HeightLimitLattices/MonomialMatrices/Laws.lean) · [GradedLattices.StabiliserUpperBound](StabiliserUpperBound.lean)
 
 ## Files here
 
@@ -78,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | JetGap | 7 | [GradedLattices/CuspedLatticeOperators](CuspedLatticeOperators.lean) → [JetGap/Ground](../JetGap/Ground.lean) |
 | JetModuleSystems | 1 | [GradedLattices/GradedDistanceUltraproducts](GradedDistanceUltraproducts.lean) → [PrimePowerLengths/MostPlaces](../JetModuleSystems/PrimePowerLengths/MostPlaces.lean) |
 | TranscendenceDegreeOne | 1 | [GradedLattices/GradedLattices](GradedLattices.lean) → [SmallIndexReductions/JointLaw](../TranscendenceDegreeOne/Heights/SmallIndexReductions/JointLaw.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

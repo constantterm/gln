@@ -16,17 +16,52 @@ One exit from this directory is [DividedDerivatives](DividedDerivatives.lean), i
 
 [Denominators/DividedDerivatives](DividedDerivatives.lean) → [Basic/ZeroCurvature](../ZeroCurvature.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [DividedDerivatives.lean](DividedDerivatives.lean#L94) at line 94
+## Statement of `exists_int`
 
-~~~lean
-theorem divided_mul (S : Sys K ι) (m : ℕ) : divided S m * S.fund = (S.q : K⟦X⟧) ^ m • S.fund.map (hasse m) := by
-~~~
+In this directory, [Denominators.IntegralityByValuations](IntegralityByValuations.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntegralityByValuations.lean](IntegralityByValuations.lean#L164) at line 164
+- $\lbrace x : K \rbrace$
 
-~~~lean
-theorem within (hS : S.Arithmetic) (hT : T.Arithmetic) (hw : T.Within S) (B : Subring K⟦X⟧)
-~~~
+- $( h : \mathsf{IsAlgebraic} \thinspace \mathbb{Z} \thinspace x )$
+
+The conclusion is
+
+$$
+\exists M : \mathbb{N} , 0 \lt M \land \mathsf{IsIntegral} \thinspace \mathbb{Z} \thinspace ( M \cdot x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_int
+    {x : K}
+    (h : IsAlgebraic ℤ x) :
+    ∃ M : ℕ, 0 < M ∧ IsIntegral ℤ (M * x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BaseChange"]
+    m1["IntegralityByValuations"]
+    m2["Operations"]
+    m3["SmallDenominators"]
+    m4["ZeroCurvature"]
+    m5["Tempered"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Basic.BaseChange](../BaseChange.lean) · [Denominators.IntegralityByValuations](IntegralityByValuations.lean) · [Basic.Operations](../Operations.lean) · [Denominators.SmallDenominators](SmallDenominators.lean) · [Basic.ZeroCurvature](../ZeroCurvature.lean) · [Liouville.Tempered](../../ZeroEstimate/Liouville/Tempered.lean)
 
 ## Files here
 
@@ -58,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ZeroCurvature.lean | 2 | [Denominators/DividedDerivatives](DividedDerivatives.lean) → [Basic/ZeroCurvature](../ZeroCurvature.lean) |
 | Frobenius | 1 | [Denominators/DividedDerivatives](DividedDerivatives.lean) → [Primes/GenericRadius](../../Frobenius/Primes/GenericRadius.lean) |
 | GalochkinCondition.lean | 1 | [Denominators/SmallDenominators](SmallDenominators.lean) → [Basic/GalochkinCondition](../GalochkinCondition.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [PatchedComplexes
 
 [KoszulRegularity/Main](Main.lean) → [ChartPrincipalSeries/DiscriminantAnnihilation](../../PatchedComplexes/ChartPrincipalSeries/DiscriminantAnnihilation.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L280) at line 280
+## Statement of `eq'_zero`
 
-~~~lean
-theorem main (v : ι → Fin N → R) (δ : Fin N → (Af K)ˣ →* Rˣ) (hv : ∀ j i, (δ i (g j).ϖ : R) = v j i)
-~~~
+In this directory, [KoszulRegularity.ElementarySymmetricRegular](ElementarySymmetricRegular.lean#L88) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DiamondQuotientRegular.lean](DiamondQuotientRegular.lean#L124) at line 124
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem exists_order_regular_chartLevelModule (v : ι × Fin N → R) : ∃ l : List (ι × Fin N), l.Nodup ∧ (∀ a, a ∈ l) ∧
-~~~
+The conclusion is
+
+$$
+\mathsf{eq}^{\prime} \thinspace A \thinspace n \thinspace ( X \thinspace 0 ) = C \thinspace \mathsf{Polynomial} . X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq'_zero
+    (n : ℕ) :
+    eq' A n (X 0) = C Polynomial.X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["Elementary<br/>SymmetricRegular"]
+    m2["LaurentRegular"]
+    m3["DiamondQuotientRegular"]
+    m4["MemLp"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Compatibility.Lemmas](../../../../ForMathlib/Compatibility/Lemmas.lean) · [KoszulRegularity.ElementarySymmetricRegular](ElementarySymmetricRegular.lean) · [KoszulRegularity.LaurentRegular](LaurentRegular.lean) · [KoszulRegularity.DiamondQuotientRegular](DiamondQuotientRegular.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PatchedComplexes | 1 | [KoszulRegularity/Main](Main.lean) → [ChartPrincipalSeries/DiscriminantAnnihilation](../../PatchedComplexes/ChartPrincipalSeries/DiscriminantAnnihilation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

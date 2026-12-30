@@ -16,17 +16,52 @@ One exit from this directory is [Factors](Factors.lean), imported by [Modules/In
 
 [Cancellation/Factors](Factors.lean) → [IntersectionNumbers/Cancellation](../Cancellation.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Factors.lean](Factors.lean#L70) at line 70
+## Statement of `term`
 
-~~~lean
-theorem Windows.HasExactLeafNets.frames (x : W.HasExactLeafNets 𝓛) : ∀ᶠ β in thin G, ∀ a ∈ W.good, ∀ᶠ D in atTop, ∀ {u : ℕ → ℝ}, (∀ n, 1 ≤ u n) → Tendsto u (hyperfilter ℕ) atTop → ∀ t,
-~~~
+In a related module on the import path, [Modules.FlatRoots](../../FlatRoots.lean#L138) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Quotients.lean](Quotients.lean#L81) at line 81
+- $\lbrace e \rbrace$
 
-~~~lean
-theorem D_ne_bot {T T' : Frame Ω G P} {s : ℝ} (m : T ∈ S.frames) (m' : T' ∈ S.frames) (d : Disjoint T.sites T'.sites) (p : 0 < s) (l : s ≤ T.width)
-~~~
+- $( l : e \le g )$
+
+The conclusion is
+
+$$
+\exists a \le h , d \thinspace e = X . d \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem term
+    {e}
+    (l : e ≤ g) :
+    ∃ a ≤ h, d e = X.d a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FlatRoots"]
+    m1["Factors"]
+    m2["Quotients"]
+    m3["LimitTerms"]
+    m4["Cancellation"]
+    m5["SingleFactor"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[Modules.FlatRoots](../../FlatRoots.lean) · [Cancellation.Factors](Factors.lean) · [Cancellation.Quotients](Quotients.lean) · [Modules.LimitTerms](../../LimitTerms.lean) · [IntersectionNumbers.Cancellation](../Cancellation.lean) · [Modules.SingleFactor](../../SingleFactor.lean)
 
 ## Files here
 
@@ -55,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Cancellation.lean | 1 | [Cancellation/Factors](Factors.lean) → [IntersectionNumbers/Cancellation](../Cancellation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

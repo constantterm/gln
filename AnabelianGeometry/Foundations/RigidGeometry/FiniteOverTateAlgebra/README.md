@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [RigidGeometry/Af
 
 [FiniteOverTateAlgebra/Main](Main.lean) → [AffinoidAlgebra/Main](../AffinoidAlgebra/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L5) at line 5
+## Statement of `self_mem_integralOverChart₂`
 
-~~~lean
-theorem finiteOverTateAlgebra_holds (hM1 : M1) (hM2 : M2) (hL1 : L1) : FiniteOverTateAlgebra :=
-~~~
+In this directory, [FiniteOverTateAlgebra.Reduction](Reduction.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L7) at line 7
+- $( u : F )$
 
-~~~lean
-def FiniteOverTateAlgebra : Prop := ∀ (l : ℕ) [Fact l.Prime] (Ω κ F : Type) [Field Ω] [Field κ] [Field F] [Algebra Ω F] (b : ConstantFieldWithResidueMap l Ω κ) (M : GaussModel b F) (k : FinitePadicSubfi…
-~~~
+Here $\mathbf{N1}$ denotes `IntegralOverChart`.
+
+The conclusion is
+
+$$
+u \in \mathbf{N1} \thinspace b \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem self_mem_integralOverChart₂
+    (u : F) :
+    u ∈ IntegralOverChart b u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CoordinateDescent"]
+    m1["Reduction"]
+    m2["Uniqueness"]
+    m3["PoleCancellation"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[FiniteOverTateAlgebra.CoordinateDescent](CoordinateDescent.lean) · [FiniteOverTateAlgebra.Reduction](Reduction.lean) · [FiniteOverTateAlgebra.Uniqueness](Uniqueness.lean) · [FiniteOverTateAlgebra.PoleCancellation](PoleCancellation.lean)
 
 ## Files here
 
@@ -69,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AffinoidAlgebra | 1 | [FiniteOverTateAlgebra/Main](Main.lean) → [AffinoidAlgebra/Main](../AffinoidAlgebra/Main.lean) |
 | Weierstrass | 1 | [FiniteOverTateAlgebra/Statement](Statement.lean) → [Weierstrass/EvaluationHom](../Weierstrass/EvaluationHom.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

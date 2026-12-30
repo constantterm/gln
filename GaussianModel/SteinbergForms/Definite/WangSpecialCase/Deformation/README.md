@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [WangSpecialCase/
 
 [Deformation/Main](Main.lean) → [Model/Main](../Model/Main.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L84) at line 84
+## Statement of `mix_inv_mul'`
 
-~~~lean
-theorem _root_.SteinbergForms.Definite.Wang.exists_hasTurns (num : Qbar →+* Cl) (h : ∀ a, num (baseFieldEmbedding₂ a) = algebraMap ℚ_[ℓ] _ (embL 0 a)) :
-~~~
+In this directory, [Deformation.TubeInvariance](TubeInvariance.lean#L78) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L18) at line 18
+- $( \gamma )$
 
-~~~lean
-theorem HasTurns.hasDeformations {z t} (H : HasTurns K num z t) : HasDeformations K num z t := fun α _ site l R o =>
-~~~
+The conclusion is
+
+$$
+S . \mathsf{mix}^{\prime} \thinspace \gamma^{-1} \cdot S . \mathsf{mix}^{\prime} \thinspace \gamma = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mix_inv_mul'
+    (γ) :
+    S.mix' γ⁻¹ * S.mix' γ = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NormUnits"]
+    m1["TubeInvariance"]
+    m2["FormalGroupTubes"]
+    m3["Sections"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Deformation.NormUnits](NormUnits.lean) · [Deformation.TubeInvariance](TubeInvariance.lean) · [Shells.FormalGroupTubes](../../../Deformation/Shells/FormalGroupTubes.lean) · [Deformation.Sections](Sections.lean)
 
 ## Files here
 
@@ -58,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Model | 2 | [Deformation/Main](Main.lean) → [Model/Main](../Model/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

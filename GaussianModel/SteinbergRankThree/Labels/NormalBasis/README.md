@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [SteinbergRankThr
 
 [NormalBasis/Main](Main.lean) → [Labels/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L83) at line 83
+## Statement of `exists_splits`
 
-~~~lean
-theorem move_mul (mul : ∀ γ δ, ρ (γ * δ) = (ρ δ).comp (ρ γ)) (γ δ : Γ) :
-~~~
+In this directory, [NormalBasis.Splitting](Splitting.lean#L156) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L13) at line 13
+- $\lbrace g \thinspace g^{\prime} : H \rbrace$
 
-~~~lean
-structure Separates (k : SubField Ω) (ρ : Γ → SitedFieldEmbedding Ω Ω) : Prop where
-~~~
+- $( n : g \ne g^{\prime} )$
+
+The conclusion is
+
+$$
+\exists ( A : \mathsf{Equivariant} \thinspace H \thinspace \rho ) \thinspace ( \eta : \mathbb{R} ) , \eta \lt 1 \land A . \mathsf{Splits} \thinspace \lbrace g \rbrace \thinspace \lbrace g^{\prime} \rbrace \thinspace \eta \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_splits
+    {g g' : H}
+    (n : g ≠ g') :
+    ∃ (A : Equivariant H ρ) (η : ℝ), η < 1 ∧ A.Splits {g} {g'} η 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Splitting"]
+    m2["ExactIsomorphism"]
+    m3["NegligibleFunctionsPrice"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[NormalBasis.Defs](Defs.lean) · [NormalBasis.Splitting](Splitting.lean) · [RichFields.ExactIsomorphism](../../../MaassForms/RichFields/ExactIsomorphism.lean) · [NormalBasis.NegligibleFunctionsPrice](NegligibleFunctionsPrice.lean)
 
 ## Files here
 
@@ -59,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Approximate | 1 | [NormalBasis/Defs](Defs.lean) → [Approximate/LeafField](../Approximate/LeafField.lean) |
 | Main.lean | 1 | [NormalBasis/Main](Main.lean) → [Labels/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

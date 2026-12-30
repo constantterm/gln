@@ -16,17 +16,45 @@ One exit from this directory is [Classes](Classes.lean), imported by [Flat/Jets/
 
 [Translates/Classes](Classes.lean) → [Jets/Translates](../Translates.lean) → … 12 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Classes.lean](Classes.lean#L60) at line 60
+## Statement of `shiftCl_H`
 
-~~~lean
-theorem eventually_dot_shiftCl_le (x : Nef ξ) (z : Nef (c • v.H - ξ)) (e : 0 < ε) : ∀ᶠ g in 𝓝 1, ξ ⬝ v.shiftCl g ξ ≤ ξ ⬝ ξ + ε :=
-~~~
+In this directory, [Translates.Classes](Classes.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Systems.lean](Systems.lean#L141) at line 141
+- $( g )$
 
-~~~lean
-theorem limsup_shifted (x : X.Over v.const v.field) (g : G) (η) (a b : ℝ → ℝ) :
-~~~
+The conclusion is
+
+$$
+v . \mathsf{shiftCl} \thinspace g \thinspace v . H = v . H
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem shiftCl_H
+    (g) :
+    v.shiftCl g v.H = v.H
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Systems"]
+    m1["Classes"]
+    m2["Jets.Translates"]
+    m3["Volumes.Translates"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Translates.Systems](Systems.lean) · [Translates.Classes](Classes.lean) · [Jets.Translates](../Translates.lean) · [Volumes.Translates](../../../../Picard/Modules/IntersectionNumbers/Volumes/Translates.lean)
 
 ## Files here
 
@@ -53,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Picard | 1 | [Translates/Classes](Classes.lean) → [Volumes/Translates](../../../../Picard/Modules/IntersectionNumbers/Volumes/Translates.lean) |
 | Translates.lean | 1 | [Translates/Classes](Classes.lean) → [Jets/Translates](../Translates.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

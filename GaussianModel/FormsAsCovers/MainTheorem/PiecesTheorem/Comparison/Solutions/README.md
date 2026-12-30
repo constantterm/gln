@@ -16,17 +16,47 @@ One exit from this directory is [GeometricTerms](GeometricTerms.lean), imported 
 
 [Solutions/GeometricTerms](GeometricTerms.lean) → [Terms/Exhaustion](../../Terms/Exhaustion.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [GeometricTerms.lean](GeometricTerms.lean#L44) at line 44
+## Statement of `limits_mono`
 
-~~~lean
-theorem eventually_isSolved (d K : ℕ) [NeZero d] (wide : Generic.reach d ≤ K + 2 * d + 2) {C : ℝ} (C0 : 0 ≤ C) : ∀ᶠ n : ℕ in atTop, ∀ᶠ W : ℕ in atTop, ∀ᶠ E : ℝ in atTop, ∀ [NeZero n]
-~~~
+In this directory, [Solutions.LosTheorem](LosTheorem.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MainTestSolved.lean](MainTestSolved.lean#L24) at line 24
+- $( l : N \le N^{\prime} )$
 
-~~~lean
-theorem eventually_isSolved₂ (d K : ℕ) [NeZero d] (wide : Generic.reach d ≤ K + 2 * d + 2) {c : ℝ} (c0 : 0 ≤ c) :
-~~~
+The conclusion is
+
+$$
+\mathsf{limits} \thinspace L \thinspace N \le \mathsf{limits} \thinspace L \thinspace N^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem limits_mono
+    (l : N ≤ N') :
+    limits L N ≤ limits L N'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["LosTheorem"]
+    m2["ConstantSequences"]
+    m3["ApproximateSections"]
+    m4["PolesAvoidCells"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[FixedFunctions.Main](../../Matrices/FixedFunctions/Main.lean) · [Solutions.LosTheorem](LosTheorem.lean) · [Solutions.ConstantSequences](ConstantSequences.lean) · [SingleCell.ApproximateSections](../SingleCell/ApproximateSections.lean) · [FixedFunctions.PolesAvoidCells](../../Matrices/FixedFunctions/PolesAvoidCells.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RoundTests | 1 | [Solutions/Exhaustion](Exhaustion.lean) → [RoundTests/AgreementOneLevel](../RoundTests/AgreementOneLevel.lean) |
 | SingleCell | 1 | [Solutions/ConstantSequences](ConstantSequences.lean) → [SingleCell/ApproximateSections](../SingleCell/ApproximateSections.lean) |
 | Terms | 1 | [Solutions/GeometricTerms](GeometricTerms.lean) → [Terms/Exhaustion](../../Terms/Exhaustion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

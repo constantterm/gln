@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [NumberFields/Alg
 
 [WitnessTraces/Main](Main.lean) → [AlgebraicPoints/Main](../../../AlgebraicPoints/Main.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L16) at line 16
+## Statement of `ht_mul_le'`
 
-~~~lean
-theorem traceWitnessOf : TraceWitnessOf := fun H =>
-~~~
+In this directory, [WitnessTraces.Assembly](Assembly.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TraceBoundAtPoint.lean](TraceBoundAtPoint.lean#L32) at line 32
+- $\lbrace E : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem pointBoundOf : PointBoundOf := by
-~~~
+- $[ \mathsf{Field} \thinspace E ]$
+
+- $[ \mathsf{NumberField} \thinspace E ]$
+
+- $( x \thinspace y : E )$
+
+The conclusion is
+
+$$
+\mathsf{ht} \thinspace ( x \cdot y ) \le \mathsf{ht} \thinspace x + \mathsf{ht} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ht_mul_le'
+    {E : Type}
+    [Field E]
+    [NumberField E]
+    (x y : E) :
+    ht (x * y) ≤ ht x + ht y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SheetStatements"]
+    m1["Assembly"]
+    m2["WitnessTraces.Main"]
+    m3["AlgebraicPoints.Main"]
+    m4["SlopesUnderFunctional"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[WitnessTraces.SheetStatements](SheetStatements.lean) · [WitnessTraces.Assembly](Assembly.lean) · [WitnessTraces.Main](Main.lean) · [AlgebraicPoints.Main](../../../AlgebraicPoints/Main.lean) · [WitnessTraces.SlopesUnderFunctional](SlopesUnderFunctional.lean)
 
 ## Files here
 
@@ -67,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AlgebraicPoints | 1 | [WitnessTraces/Main](Main.lean) → [AlgebraicPoints/Main](../../../AlgebraicPoints/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

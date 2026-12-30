@@ -16,17 +16,47 @@ One exit from this directory is [UltrapowerAction](UltrapowerAction.lean), impor
 
 [Realisation/UltrapowerAction](UltrapowerAction.lean) → [FieldMixtures/Realisation](../Realisation.lean) → … 23 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [UltrapowerAction.lean](UltrapowerAction.lean#L22) at line 22
+## Statement of `mem_orders`
 
-~~~lean
-theorem Orders.exists_field (O : Orders N M) {ρ : 𝔄 →+* Op N} (W : Words K 𝔄) (h : Multiplies (‖ρ ·‖)) :
-~~~
+In this directory, [Realisation.RegisterRankMultiplicativity](RegisterRankMultiplicativity.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PermutationConjugation.lean](PermutationConjugation.lean#L79) at line 79
+- $\lbrace I : \mathsf{Finset} \thinspace \mathsf{Site} \rbrace$
 
-~~~lean
-theorem multiplies (h : IsPure ρ) {r : 𝔄 → ℝ} (e : ∀ a, RamanujanBound.rank (act ρ a) = len X * r a) : Multiplies r := by
-~~~
+The conclusion is
+
+$$
+\pi \in \mathsf{orders} \thinspace I \leftrightarrow \mathsf{moved} \thinspace \pi \subseteq I
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_orders
+    {I : Finset Site} :
+    π ∈ orders I ↔ moved π ⊆ I
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PermutationSum"]
+    m1["RegisterRank<br/>Multiplicativity"]
+    m2["FormulaField"]
+    m3["Defs"]
+    m4["PermutationConjugation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Realisation.PermutationSum](PermutationSum.lean) · [Realisation.RegisterRankMultiplicativity](RegisterRankMultiplicativity.lean) · [StableRankField.FormulaField](../../../SheavesAsTuples/StableRankField/FormulaField.lean) · [FieldMixtures.Defs](../Defs.lean) · [Realisation.PermutationConjugation](PermutationConjugation.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Realisation.lean | 1 | [Realisation/UltrapowerAction](UltrapowerAction.lean) → [FieldMixtures/Realisation](../Realisation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

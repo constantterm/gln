@@ -16,17 +16,58 @@ One exit from this directory is [InvariantMeasuresVanish](InvariantMeasuresVanis
 
 [FreeActions/InvariantMeasuresVanish](InvariantMeasuresVanish.lean) → [QuadraticRoots/InvariantBilinearForms](../QuadraticRoots/InvariantBilinearForms.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [InvariantMeasuresVanish.lean](InvariantMeasuresVanish.lean#L163) at line 163
+## Statement of `fr_lc_fin`
 
-~~~lean
-theorem invariantMeasureEqZeroOfFree_holds : invariantMeasureEqZeroOfFree p := by
-~~~
+In this directory, [FreeActions.RegularCrossedMaps](RegularCrossedMaps.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CrossedMapsVanish.lean](CrossedMapsVanish.lean#L173) at line 173
+- $[ \mathsf{CompactSpace} \thinspace F ]$
 
-~~~lean
-theorem crossedMapsCoboundarySurfaceGroup_holds : crossedMapsCoboundarySurfaceGroup p := by
-~~~
+- $[ \mathbf{N1} \thinspace F ]$
+
+- $[ \mathsf{T2Space} \thinspace F ]$
+
+- $( f : \mathbf{N2} \thinspace F \thinspace ( \mathsf{ZMod} \thinspace p ) )$
+
+Here $\mathbf{N1}$ denotes `TotallyDisconnectedSpace`, $\mathbf{N2}$ denotes `LocallyConstant`.
+
+The conclusion is
+
+$$
+\exists U : \mathsf{Subgroup} \thinspace F , \mathsf{IsOpen} \thinspace ( U : \mathsf{Set} \thinspace F ) \land U . \mathsf{Normal} \land \forall x , \forall y \in U , f \thinspace ( x \cdot y ) = f \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fr_lc_fin
+    [CompactSpace F]
+    [TotallyDisconnectedSpace F]
+    [T2Space F]
+    (f : LocallyConstant F (ZMod p)) :
+    ∃ U : Subgroup F, IsOpen (U : Set F) ∧ U.Normal ∧ ∀ x, ∀ y ∈ U, f (x * y) = f x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InvariantMeasuresVanish"]
+    m1["RegularCrossedMaps"]
+    m2["Main"]
+    m3["PushforwardTransfer"]
+    m4["TransferVanishing"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FreeActions.InvariantMeasuresVanish](InvariantMeasuresVanish.lean) · [FreeActions.RegularCrossedMaps](RegularCrossedMaps.lean) · [Shapiro.Main](../Shapiro/Main.lean) · [Shapiro.PushforwardTransfer](../Shapiro/PushforwardTransfer.lean) · [FreeActions.TransferVanishing](TransferVanishing.lean)
 
 ## Files here
 
@@ -62,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SymmetricForm | 4 | [FreeActions/TransferVanishing](TransferVanishing.lean) → [SymmetricForm/Main](../SymmetricForm/Main.lean) |
 | QuadraticRoots | 1 | [FreeActions/InvariantMeasuresVanish](InvariantMeasuresVanish.lean) → [QuadraticRoots/InvariantBilinearForms](../QuadraticRoots/InvariantBilinearForms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

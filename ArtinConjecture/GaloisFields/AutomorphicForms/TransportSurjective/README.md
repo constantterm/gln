@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [TransportSurjective/Main](Main.lean) → [HarmonicForms/Main](../HarmonicForms/Main.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `symm_ex`
 
-~~~lean
-theorem ArtinGalois.HarmonicFormComparison.formTransportSurjective_holds : ArtinGalois.HarmonicFormComparison.FormTransportSurjective := by
-~~~
+In this directory, [TransportSurjective.SmoothnessTwist](SmoothnessTwist.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CochainFromFrame.lean](CochainFromFrame.lean#L137) at line 137
+- $( \mathsf{hi} : \mathbf{N1} \thinspace j \thinspace M \thinspace \iota )$
 
-~~~lean
-theorem twc_eq_one_of_fst_eq_one {h : RamanujanSelberg.G D.K D.N} (h1 : ∀ a b, (h.val a b).1 = if a = b then 1 else 0) (κ : D.K →+* ℂ) :
-~~~
+- $( Y : \mathbf{N2} \thinspace D \thinspace j )$
+
+Here $\mathbf{N1}$ denotes `IsStandardIdentification`, $\mathbf{N2}$ denotes `RealLieAlgebraCoordinates`.
+
+The conclusion is
+
+$$
+\iota . \mathsf{symm} \thinspace ( \mathsf{ex} \thinspace D \thinspace j \thinspace Y ) = ( \mathsf{Gex} \thinspace \iota \thinspace Y , 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem symm_ex
+    (hi : IsStandardIdentification j M ι)
+    (Y : RealLieAlgebraCoordinates D j) :
+    ι.symm (ex D j Y) = (Gex ι Y, 1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrameCoordinates"]
+    m1["SmoothnessTwist"]
+    m2["CoordinatePermutation"]
+    m3["IntertwiningDerivative"]
+    m4["CochainFromFrame"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TransportSurjective.FrameCoordinates](FrameCoordinates.lean) · [TransportSurjective.SmoothnessTwist](SmoothnessTwist.lean) · [GaloisChainMap.CoordinatePermutation](../GaloisChainMap/CoordinatePermutation.lean) · [DeterminantTwist.IntertwiningDerivative](../DeterminantTwist/IntertwiningDerivative.lean) · [TransportSurjective.CochainFromFrame](CochainFromFrame.lean)
 
 ## Files here
 
@@ -61,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | HarmonicForms | 1 | [TransportSurjective/Main](Main.lean) → [HarmonicForms/Main](../HarmonicForms/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

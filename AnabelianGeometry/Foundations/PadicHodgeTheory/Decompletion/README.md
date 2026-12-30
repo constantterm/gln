@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CurveMo
 
 [Decompletion/Main](Main.lean) → [CurveModels/Main](../../Assembly/CurveModels/Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `T2a_chi_mul`
 
-~~~lean
-theorem T7_Cl_t7_of (hG0 : G0) (hG1 : G1) (hT3 : T3) : T7 := by
-~~~
+In this directory, [Decompletion.CyclotomicKernel](CyclotomicKernel.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TateTheorem.lean](TateTheorem.lean#L21) at line 21
+- $( \sigma \thinspace \tau : \mathsf{Au} \thinspace l )$
 
-~~~lean
-theorem Tate_Close_tate_of (hT7 : T7) (hG1 : G1) : Tate := by
-~~~
+The conclusion is
+
+$$
+\mathsf{chi} \thinspace ( \sigma \cdot \tau ) = \mathsf{chi} \thinspace \sigma \cdot \mathsf{chi} \thinspace \tau
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem T2a_chi_mul
+    (σ τ : Au l) :
+    chi (σ * τ) = chi σ * chi τ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SenOperatorFamily"]
+    m1["CyclotomicKernel"]
+    m2["Trace"]
+    m3["Main"]
+    m4["Uniqueness"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[SenTheory.SenOperatorFamily](../../Statements/SenTheory/SenOperatorFamily.lean) · [Decompletion.CyclotomicKernel](CyclotomicKernel.lean) · [Decompletion.Trace](Trace.lean) · [AxSenTate.Main](../AxSenTate/Main.lean) · [FiniteOverTateAlgebra.Uniqueness](../../RigidGeometry/FiniteOverTateAlgebra/Uniqueness.lean)
 
 ## Files here
 
@@ -67,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AxSenTate | 1 | [Decompletion/CyclotomicKernel](CyclotomicKernel.lean) → [AxSenTate/Main](../AxSenTate/Main.lean) |
 | LocalFields | 1 | [Decompletion/TateUnitPowerBound](TateUnitPowerBound.lean) → [PadicEstimates/MatrixBinomial](../../LocalFields/PadicEstimates/MatrixBinomial.lean) |
 | RigidGeometry | 1 | [Decompletion/CyclotomicKernel](CyclotomicKernel.lean) → [FiniteOverTateAlgebra/Uniqueness](../../RigidGeometry/FiniteOverTateAlgebra/Uniqueness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

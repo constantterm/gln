@@ -16,17 +16,52 @@ One exit from this directory is [GaloisInvariantQuotient](GaloisInvariantQuotien
 
 [HeckeAction/GaloisInvariantQuotient](GaloisInvariantQuotient.lean) → [TwistedShimuraVariety/Main](../TwistedShimuraVariety/Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GaloisInvariantQuotient.lean](GaloisInvariantQuotient.lean#L299) at line 299
+## Statement of `Gam.ker`
 
-~~~lean
-theorem canRat_of_towerPointCalculus_of_igusaCalculus (tc : TowerPointCalculus) (ob : ModuliObjectBaseChange) (lv : LevelStructureCalculus) (rc : RelCalc) (ig : IgusaCalculus) (en : Entry) : CanRat := by
-~~~
+In this directory, [HeckeAction.LevelGroupConjugation](LevelGroupConjugation.lean#L429) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IsogenyLifting.lean](IsogenyLifting.lean#L758) at line 758
+- $( \mathsf{ok} : \mathsf{Ok} \thinspace E \thinspace \alpha )$
 
-~~~lean
-theorem count_lat [Finite (CompletionResidueField w)] {Q : Type} [AddCommGroup Q] (l : Loc D w) (G : D.V →+ Q) (hG : ∀ y, G y = 0 ↔ y ∈ D.Λ)
-~~~
+- $( z : D . V )$
+
+The conclusion is
+
+$$
+( 0 , z ) \in \mathsf{Gam} \thinspace E \thinspace \alpha \thinspace u \leftrightarrow z \in D . \Lambda
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Gam.ker
+    (ok : Ok E α)
+    (z : D.V) :
+    (0, z) ∈ Gam E α u ↔ z ∈ D.Λ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FieldExtension"]
+    m1["LevelGroupConjugation"]
+    m2["IffIsoOverField"]
+    m3["ClosedImmersion<br/>BaseChange"]
+    m4["GaloisInvariantQuotient"]
+    m5["PointsBaseChange"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FibreSections.FieldExtension](../../../../AlgebraicGeometry/CurvesAndAbelianSchemes/Theorems/Schemes/FibreSections/FieldExtension.lean) · [HeckeAction.LevelGroupConjugation](LevelGroupConjugation.lean) · [LocallyIsomorphicOnBase.IffIsoOverField](../../../../AlgebraicGeometry/CurvesAndAbelianSchemes/Theorems/Schemes/LocallyIsomorphicOnBase/IffIsoOverField.lean) · [ProjectiveEmbeddings.ClosedImmersionBaseChange](../../../../AlgebraicGeometry/CurvesAndAbelianSchemes/Theorems/Schemes/ProjectiveEmbeddings/ClosedImmersionBaseChange.lean) · [HeckeAction.GaloisInvariantQuotient](GaloisInvariantQuotient.lean) · [IntegralModels.PointsBaseChange](../IntegralModels/PointsBaseChange.lean)
 
 ## Files here
 
@@ -65,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelianVarieties | 5 | [HeckeAction/IsogenyPullback](IsogenyPullback.lean) → [AbelianSchemes/GoodReduction](../../AbelianVarieties/AbelianSchemes/GoodReduction.lean) |
 | IntegralModels | 4 | [HeckeAction/KernelInclusion](KernelInclusion.lean) → [IntegralModels/PointsBaseChange](../IntegralModels/PointsBaseChange.lean) |
 | UnitaryShimuraHecke | 4 | [HeckeAction/IsogenyLifting](IsogenyLifting.lean) → [UnitaryShimuraHecke/HasseInvariant](../UnitaryShimuraHecke/HasseInvariant.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

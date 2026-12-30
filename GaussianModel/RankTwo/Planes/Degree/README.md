@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [RankTwo/Planes/M
 
 [Degree/Main](Main.lean) → [Planes/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `exists_uniformiser`
 
-~~~lean
-theorem Coordinate.hasDegree (Y : Coordinate W) (M : Y.Moves) : Y.HasDegree := fun B => by
-~~~
+In this directory, [Degree.CongruentDirections](CongruentDirections.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LineValues.lean](LineValues.lean#L39) at line 39
+- $( p : \mathsf{RayPrime} )$
 
-~~~lean
-theorem exists_takes (B) {g} (l : (1 : ℝ) ≤ r) (k : 0 < h) (e : 0 ≤ ε) (small : 16 * (Y.C * h) ≤ ε ^ 2) (x : ∀ w, Y.ex ⟨g, r * w, w, 0⟩ ≤ Y.C * h) :
-~~~
+The conclusion is
+
+$$
+\exists c , p . \mathsf{residue} \thinspace c \ne 0 \land p . \mathsf{nu} \cdot p . 1 = p . \mathsf{gen} \cdot c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_uniformiser
+    (p : RayPrime) :
+    ∃ c, p.residue c ≠ 0 ∧ p.nu * p.1 = p.gen * c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Neighbour<br/>Equidistribution"]
+    m1["CongruentDirections"]
+    m2["LegScaling"]
+    m3["Directions"]
+    m4["LineValues"]
+    m5["LatticeEquidistribution"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Lattices.NeighbourEquidistribution](../../Lattices/NeighbourEquidistribution.lean) · [Degree.CongruentDirections](CongruentDirections.lean) · [Planes.LegScaling](../LegScaling.lean) · [Planes.Directions](../Directions.lean) · [Degree.LineValues](LineValues.lean) · [Degree.LatticeEquidistribution](../../GenericSurface/Degree/LatticeEquidistribution.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GenericSurface | 4 | [Degree/LineValues](LineValues.lean) → [Degree/MeanDegree](../../GenericSurface/Degree/MeanDegree.lean) |
 | Main.lean | 1 | [Degree/Main](Main.lean) → [Planes/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

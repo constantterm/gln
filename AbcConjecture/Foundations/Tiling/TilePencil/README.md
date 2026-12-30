@@ -16,17 +16,49 @@ One exit from this directory is [Comparison](Comparison.lean), imported by [Foun
 
 [TilePencil/Comparison](Comparison.lean) → [Tiling/TilePencil](../TilePencil.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Comparison.lean](Comparison.lean#L144) at line 144
+## Statement of `latWt_move`
 
-~~~lean
-theorem ex_sysPencil_eq (hF : F.Homog) (hx : ∀ i, (s.x i).Plus) :
-~~~
+In this directory, [TilePencil.RenamingAction](RenamingAction.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RenamingAction.lean](RenamingAction.lean#L39) at line 39
+- $( x : \mathbf{N1} \thinspace \mathsf{Bit} )$
 
-~~~lean
-theorem partyEnd_move (x : LeveledPartitionParty Bit) : ((partyEnd I j (x.move g)).comap e).Eqv (partyEnd I j x) := by
-~~~
+Here $\mathbf{N1}$ denotes `LeveledPartitionParty`.
+
+The conclusion is
+
+$$
+\mathsf{latWt} \thinspace ( x . \mathsf{move} \thinspace g ) \thinspace I \thinspace j = \mathsf{latWt} \thinspace x \thinspace I \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem latWt_move
+    (x : LeveledPartitionParty Bit) :
+    latWt (x.move g) I j = latWt x I j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Support"]
+    m1["RenamingAction"]
+    m2["LevelZeroRankParty"]
+    m3["BreakPoints"]
+    m4["TilePencil"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ProbabilityLemmas.Support](../../Preliminaries/ProbabilityLemmas/Support.lean) · [TilePencil.RenamingAction](RenamingAction.lean) · [Tiling.LevelZeroRankParty](../LevelZeroRankParty.lean) · [TileCover.BreakPoints](../TileCover/BreakPoints.lean) · [Tiling.TilePencil](../TilePencil.lean)
 
 ## Files here
 
@@ -57,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TilePencil.lean | 2 | [TilePencil/Comparison](Comparison.lean) → [Tiling/TilePencil](../TilePencil.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

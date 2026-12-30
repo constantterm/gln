@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CurveMo
 
 [FrobeniusFixedField/Main](Main.lean) → [CurveModels/Part07](../../Assembly/CurveModels/Part07.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L116) at line 116
+## Statement of `l_ne`
 
-~~~lean
-theorem P4_holds : P4 := P4_of fixedFieldOfFrobeniusSq_holds
-~~~
+In this directory, [FrobeniusFixedField.GeneratingSubring](GeneratingSubring.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IndependentRowsCount.lean](IndependentRowsCount.lean#L50) at line 50
+- $( k : \mathbf{N1} \thinspace l )$
 
-~~~lean
-theorem count {l : ℕ} [Fact l.Prime] {I n S K : Type} [Fintype I] [Field K] [Algebra ℚ_[l] K] [CommRing S]
-~~~
+Here $\mathbf{N1}$ denotes `FinitePadicSubfield`.
+
+The conclusion is
+
+$$
+( l : k . 1 ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem l_ne
+    (k : FinitePadicSubfield l) :
+    (l : k.1) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TeichmullerConstants"]
+    m1["GeneratingSubring"]
+    m2["MemLp"]
+    m3["WittApproximation"]
+    m4["Reduction"]
+    m5["FrobeniusOnSeries"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FrobeniusFixedField.TeichmullerConstants](TeichmullerConstants.lean) · [FrobeniusFixedField.GeneratingSubring](GeneratingSubring.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [FontaineTheta.WittApproximation](../FontaineTheta/WittApproximation.lean) · [FrobeniusFixedField.Reduction](Reduction.lean) · [FrobeniusFixedField.FrobeniusOnSeries](FrobeniusOnSeries.lean)
 
 ## Files here
 
@@ -67,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [FrobeniusFixedField/Main](Main.lean) → [CurveModels/Part07](../../Assembly/CurveModels/Part07.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

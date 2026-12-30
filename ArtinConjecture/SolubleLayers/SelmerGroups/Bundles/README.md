@@ -16,17 +16,52 @@ One exit from this directory is [Basic](Basic.lean), imported by [CharacterMainC
 
 [Bundles/Basic](Basic.lean) → [Levels/Homomorphisms](../../CharacterMainConjecture/Levels/Homomorphisms.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L178) at line 178
+## Statement of `τ_mem`
 
-~~~lean
-theorem pair_line [IsLocalRing A] (hL : ρ.Lined A E S Z Q ℓ) (he : ∀ i, ℓ i ⬝ᵥ e i = 1 ∧ ρ (inK K (Q i).φ) *ᵥ e i = e i)
-~~~
+In this directory, [Bundles.Basic](Basic.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwoPoints.lean](TwoPoints.lean#L107) at line 107
+- $( \mathsf{hq} : q . \mathsf{IsDeep} \thinspace K )$
 
-~~~lean
-theorem exists_not_proportional (hp : p ≠ 2) (hZ : IsBalanced E K S Z) (hH : IsDeepCoset S H g)
-~~~
+- $( \mathsf{hS} : q . w \notin S )$
+
+The conclusion is
+
+$$
+\mathsf{inK} \thinspace K \thinspace q . \tau \in \mathsf{inertiaOff} \thinspace K \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem τ_mem
+    (hq : q.IsDeep K)
+    (hS : q.w ∉ S) :
+    inK K q.τ ∈ inertiaOff K S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Bundles.Basic"]
+    m2["Representations.Basic"]
+    m3["DimensionCount"]
+    m4["Homomorphisms"]
+    m5["AuxiliaryPrime"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[SelmerBundles.Defs](../SelmerBundles/Defs.lean) · [Bundles.Basic](Basic.lean) · [Representations.Basic](../Representations/Basic.lean) · [Bundles.DimensionCount](DimensionCount.lean) · [Levels.Homomorphisms](../../CharacterMainConjecture/Levels/Homomorphisms.lean) · [Selmer.AuxiliaryPrime](../../../AllFields/Selmer/AuxiliaryPrime.lean)
 
 ## Files here
 
@@ -67,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFields | 1 | [Bundles/Basic](Basic.lean) → [Selmer/AuxiliaryPrime](../../../AllFields/Selmer/AuxiliaryPrime.lean) |
 | BoundaryPoints | 1 | [Bundles/Basic](Basic.lean) → [SelmerConditions/Basic](../../BoundaryPoints/SelmerConditions/Basic.lean) |
 | CharacterMainConjecture | 1 | [Bundles/Basic](Basic.lean) → [Levels/Homomorphisms](../../CharacterMainConjecture/Levels/Homomorphisms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

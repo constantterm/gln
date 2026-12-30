@@ -16,17 +16,49 @@ One exit from this directory is [Places](Places.lean), imported by [Adeles/Adeli
 
 [DirichletSeriesPositivity/Places](Places.lean) → [AdelicGroups/LocalField](../../Adeles/AdelicGroups/LocalField.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Places.lean](Places.lean#L774) at line 774
+## Statement of `pole_duplication`
 
-~~~lean
-theorem prop107a : ExponentVanishingRankLeFive := by
-~~~
+In this directory, [DirichletSeriesPositivity.Gamma](Gamma.lean#L111) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L6) at line 6
+- $( y : \mathbb{C} )$
 
-~~~lean
-def SymPower : Prop := ∀ (R : Type u) (ω : R ≃ R) (N : R → R →₀ ℕ) (d : R → ℕ) (o : R),
-~~~
+The conclusion is
+
+$$
+\mathsf{pole} \thinspace ( y / 2 ) + \mathsf{pole} \thinspace ( ( y + 1 ) / 2 ) = \mathsf{pole} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pole_duplication
+    (y : ℂ) :
+    pole (y / 2) + pole ((y + 1) / 2) = pole y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Places"]
+    m1["Gamma"]
+    m2["Statement"]
+    m3["SymmetricPowerInduction"]
+    m4["FamiliesAndTraces"]
+    m5["Padding"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[DirichletSeriesPositivity.Places](Places.lean) · [DirichletSeriesPositivity.Gamma](Gamma.lean) · [DirichletSeriesPositivity.Statement](Statement.lean) · [SolubleTransfers.SymmetricPowerInduction](../../AutomorphicForms/SolubleTransfers/SymmetricPowerInduction.lean) · [SymmetricPowerDeduction.FamiliesAndTraces](../../AutomorphicForms/SymmetricPowerDeduction/FamiliesAndTraces.lean) · [SymmetricPowerDeduction.Padding](../../AutomorphicForms/SymmetricPowerDeduction/Padding.lean)
 
 ## Files here
 
@@ -49,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LandauLemma | 2 | [DirichletSeriesPositivity/Places](Places.lean) → [LandauLemma/AbsoluteConvergence](../LandauLemma/AbsoluteConvergence.lean) |
 | Adeles | 1 | [DirichletSeriesPositivity/Places](Places.lean) → [AdelicGroups/LocalField](../../Adeles/AdelicGroups/LocalField.lean) |
 | Analysis | 1 | [DirichletSeriesPositivity/Places](Places.lean) → [PowerSums/VandermondeBound](../../Analysis/PowerSums/VandermondeBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,57 @@ One exit from this directory is [TwistLocalFactors](TwistLocalFactors.lean), imp
 
 [TwistBounds/TwistLocalFactors](TwistLocalFactors.lean) → [WeightedTestVectors/TrivialExtension](../../WeightedTestVectors/TrivialExtension.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TwistLocalFactors.lean](TwistLocalFactors.lean#L58) at line 58
+## Statement of `one_le_logSize_of_two_le_norm`
 
-~~~lean
-theorem one_le_logSize_of_two_le_norm {k : Type} [Field k] [NumberField k] (hq : ∀ v : Pl k, 2 ≤ q v) (S : Finset (Pl k)) : 1 ≤ lg S := by
-~~~
+In this directory, [TwistBounds.TwistLocalFactors](TwistLocalFactors.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AsaiTwists.lean](AsaiTwists.lean#L10) at line 10
+- $\lbrace k : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → EulerProductPoles.St_ps → EulerProductPoles.St_asai → St_patch → St_I2 → SatakeTheoryBasicProperties → St_chi → St_ext2 → TwistedAsaiEulerProductOfLift := by
-~~~
+- $[ \mathsf{Field} \thinspace k ]$
+
+- $[ \mathsf{NumberField} \thinspace k ]$
+
+- $( \mathsf{hq} : \forall v : \mathsf{Pl} \thinspace k , 2 \le q \thinspace v )$
+
+- $( S : \mathsf{Finset} \thinspace ( \mathsf{Pl} \thinspace k ) )$
+
+The conclusion is
+
+$$
+1 \le \mathsf{lg} \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_le_logSize_of_two_le_norm
+    {k : Type}
+    [Field k]
+    [NumberField k]
+    (hq : ∀ v : Pl k, 2 ≤ q v)
+    (S : Finset (Pl k)) :
+    1 ≤ lg S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PartialLFunctions"]
+    m1["TwistLocalFactors"]
+    m2["BoundedOrderTwists"]
+    m3["TrivialExtension"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[RankinSelbergIntegrals.PartialLFunctions](../../../RankinSelbergIntegrals/PartialLFunctions.lean) · [TwistBounds.TwistLocalFactors](TwistLocalFactors.lean) · [TwistBounds.BoundedOrderTwists](BoundedOrderTwists.lean) · [WeightedTestVectors.TrivialExtension](../../WeightedTestVectors/TrivialExtension.lean)
 
 ## Files here
 
@@ -58,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | InducedSystems | 5 | [TwistBounds/AsaiTwists](AsaiTwists.lean) → [InducedSystems/Main](../../../InducedSystems/Main.lean) |
 | WeightedTestVectors | 1 | [TwistBounds/TwistLocalFactors](TwistLocalFactors.lean) → [WeightedTestVectors/TrivialExtension](../../WeightedTestVectors/TrivialExtension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [InducedLengths](InducedLengths.lean), imported 
 
 [Subquotients/InducedLengths](InducedLengths.lean) → [HadamardValuedLattices/Subquotients](../Subquotients.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InducedLengths.lean](InducedLengths.lean#L121) at line 121
+## Statement of `above_le`
 
-~~~lean
-theorem isFLen_pi (M : J → FiniteLengthSystem.{u} R) (h) : IsFLen (PreLen.of (PP.pi fun j => (M j).toPP)
-~~~
+In this directory, [Subquotients.Powers](Powers.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KroneckerProduct.lean](KroneckerProduct.lean#L130) at line 130
+- $\lbrace S \thinspace T : ( M . \mathbf{N1} \thinspace b \thinspace a \thinspace h ) . \mathsf{Sub} \thinspace \iota \rbrace$
 
-~~~lean
-theorem sqLift_sqRes_up {a b : M.Sub Unit} (h : b ≤ a) (S : M.Sub ι) :
-~~~
+Here $\mathbf{N1}$ denotes `subquotientSystem`.
+
+The conclusion is
+
+$$
+\mathsf{above} \thinspace S \le \mathsf{above} \thinspace T \leftrightarrow S \le T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem above_le
+    {S T : (M.subquotientSystem b a h).Sub ι} :
+    above S ≤ above T ↔ S ≤ T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InducedLengths"]
+    m1["Powers"]
+    m2["FiltrationGradings"]
+    m3["Subquotients"]
+    m4["SubquotientLemmas"]
+    m5["LaxMaps"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Subquotients.InducedLengths](InducedLengths.lean) · [Subquotients.Powers](Powers.lean) · [HadamardValuedLattices.FiltrationGradings](../FiltrationGradings.lean) · [HadamardValuedLattices.Subquotients](../Subquotients.lean) · [HadamardValuedLattices.SubquotientLemmas](../SubquotientLemmas.lean) · [HarderNarasimhan.LaxMaps](../../HarderNarasimhan/LaxMaps.lean)
 
 ## Files here
 
@@ -60,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SubquotientLemmas.lean | 1 | [Subquotients/Powers](Powers.lean) → [HadamardValuedLattices/SubquotientLemmas](../SubquotientLemmas.lean) |
 | Subquotients.lean | 1 | [Subquotients/InducedLengths](InducedLengths.lean) → [HadamardValuedLattices/Subquotients](../Subquotients.lean) |
 | Tiling | 1 | [Subquotients/KroneckerProduct](KroneckerProduct.lean) → [IntrinsicWords/SubmoduleInterval](../../Tiling/IntrinsicWords/SubmoduleInterval.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

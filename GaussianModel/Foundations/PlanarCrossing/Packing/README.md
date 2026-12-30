@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Plan
 
 [Packing/Main](Main.lean) → [PlanarCrossing/Main](../Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L109) at line 109
+## Statement of `mem_bag`
 
-~~~lean
-theorem GaussianFoundations.Seed.packClaim : PackClaim := by
-~~~
+In this directory, [Packing.Words](Words.lean#L25) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Value.lean](Value.lean#L95) at line 95
+- $\lbrace n \thinspace z : \mathbb{N} \rbrace$
 
-~~~lean
-theorem agree_routingSystem (hx : P.S.Small P.h P.V x) :
-~~~
+- $\lbrace g : \mathbb{N} \to \mathbb{N} \rbrace$
+
+The conclusion is
+
+$$
+z \in \mathsf{bag} \thinspace n \thinspace g \leftrightarrow \exists j \lt n , z = g \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mem_bag
+    {n z : ℕ}
+    {g : ℕ → ℕ} :
+    z ∈ bag n g ↔ ∃ j < n, z = g j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Line"]
+    m1["Words"]
+    m2["RoutingMachine"]
+    m3["Value"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Packing.Line](Line.lean) · [Packing.Words](Words.lean) · [Packing.RoutingMachine](RoutingMachine.lean) · [Packing.Value](Value.lean)
 
 ## Files here
 
@@ -59,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 1 | [Packing/Main](Main.lean) → [PlanarCrossing/Main](../Main.lean) |
 | Ramanujan | 1 | [Packing/Main](Main.lean) → [WireCrossingDiagonalArgument/MachinesExponentZero](../../../Ramanujan/HardFields/WireCrossingDiagonalArgument/MachinesExponentZero.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

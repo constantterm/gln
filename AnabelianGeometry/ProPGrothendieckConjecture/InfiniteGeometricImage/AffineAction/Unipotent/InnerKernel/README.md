@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [InfiniteGeometri
 
 [InnerKernel/Main](Main.lean) → [AffineAction/Lemmas](../../Lemmas.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L94) at line 94
+## Statement of `mem_inner_range_of_eq_one`
 
-~~~lean
-theorem inner_layer_finite_order_of (au : S.CompactAutomorphismMultiplier) (bw : UnipotentSubgroupWeights) (fx : NormalSubgroupNodeGivesNode) (zp : PadicPowersOfAutomorphisms) (ae : A.CyclicClassFiniteO…
-~~~
+In this directory, [InnerKernel.Main](Main.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Eigenvalues.lean](Eigenvalues.lean#L10) at line 10
+- $\lbrace e \rbrace$
 
-~~~lean
-theorem node_free_subgroup_eigenvalue (bw : UnipotentSubgroupWeights) {p : ℕ} [Fact p.Prime] {Y : ClosedProPSurfaceGroup p} {Z : Ac Y} {D : Subgroup Z.E} (d : IsClosed (D : Set Z.E)) (σ : Z.E) {q : ℤ_[p…
-~~~
+- $( m : e \in D )$
+
+- $( h : \rho \thinspace e = 1 )$
+
+The conclusion is
+
+$$
+e \in Z . j . \mathsf{range}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_inner_range_of_eq_one
+    {e}
+    (m : e ∈ D)
+    (h : ρ e = 1) :
+    e ∈ Z.j.range
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Eigenvalues"]
+    m1["Main"]
+    m2["InnerKernel.Lemmas"]
+    m3["NormalLine"]
+    m4["AffineAction.Lemmas"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[InnerKernel.Eigenvalues](Eigenvalues.lean) · [InnerKernel.Main](Main.lean) · [InnerKernel.Lemmas](Lemmas.lean) · [InnerKernel.NormalLine](NormalLine.lean) · [AffineAction.Lemmas](../../Lemmas.lean)
 
 ## Files here
 
@@ -59,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Lemmas.lean | 1 | [InnerKernel/Main](Main.lean) → [AffineAction/Lemmas](../../Lemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

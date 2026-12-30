@@ -16,17 +16,49 @@ One exit from this directory is [Pushforward](Pushforward.lean), imported by [Fu
 
 [SectionDatum/Pushforward](Pushforward.lean) → [GenericTower/CharacterDatum](../GenericTower/CharacterDatum.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Pushforward.lean](Pushforward.lean#L51) at line 51
+## Statement of `A4_eval_half`
 
-~~~lean
-structure SdFull (l : ℕ) where
-~~~
+In a related module on the import path, [PadicEstimates.RootNearRootOfUnity](../../LocalFields/PadicEstimates/RootNearRootOfUnity.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Axioms.lean](Axioms.lean#L11) at line 11
+- $[ \mathsf{CharZero} \thinspace F ]$
 
-~~~lean
-def sdEval {G : Type} [Group G] (H : Subgroup G) {n : ℕ} (ch : H →* Multiplicative (ZMod n))
-~~~
+The conclusion is
+
+$$
+( \mathsf{A4} \thinspace F ) . \mathsf{eval} \thinspace ( 1 / 2 ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem A4_eval_half
+    [CharZero F] :
+    (A4 F).eval (1 / 2) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PeriodModule"]
+    m1["RootNearRootOfUnity"]
+    m2["Tripod"]
+    m3["Part05"]
+    m4["Derivation"]
+    m5["Existence"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m5 --> m1
+```
+
+[SectionDatum.PeriodModule](PeriodModule.lean) · [PadicEstimates.RootNearRootOfUnity](../../LocalFields/PadicEstimates/RootNearRootOfUnity.lean) · [SectionDatum.Tripod](Tripod.lean) · [SectionDatum.Part05](Part05.lean) · [GaussPoints.Derivation](../../Valuations/GaussPoints/Derivation.lean) · [GaussPoints.Existence](../../Valuations/GaussPoints/Existence.lean)
 
 ## Files here
 
@@ -70,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MarkedGroups | 3 | [SectionDatum/Axioms](Axioms.lean) → [MarkedGroups/NormProperty](../MarkedGroups/NormProperty.lean) |
 | Statements | 3 | [SectionDatum/PointAndCusp](PointAndCusp.lean) → [ArtinSchreierPicard/Part01](../../Statements/ArtinSchreierPicard/Part01.lean) |
 | Valuations | 3 | [SectionDatum/PeriodModule](PeriodModule.lean) → [GaussPoints/Derivation](../../Valuations/GaussPoints/Derivation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

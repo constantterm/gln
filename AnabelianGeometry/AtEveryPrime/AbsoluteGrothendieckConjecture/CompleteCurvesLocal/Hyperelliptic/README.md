@@ -16,17 +16,49 @@ One exit from this directory is [RatioFieldUnion/Part02](RatioFieldUnion/Part02.
 
 [RatioFieldUnion/Part02](RatioFieldUnion/Part02.lean) → [CompleteCurvesLocal/NoNodeTheorems](../NoNodeTheorems.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [RatioFieldUnion/Part02.lean](RatioFieldUnion/Part02.lean#L45) at line 45
+## Statement of `exists_sq_ne_one_atEveryPrime`
 
-~~~lean
-theorem towerProperty_of_riemannHurwitz_atEveryPrime (hG : GaloisTheoryStatementAtEveryPrime p) (hO : DifferentialOfCharacterAtEveryPrime p) (hI : DifferentialInjectiveAtEveryPrime p) (hD : DimensionSta…
-~~~
+In this subtree, [RatioFieldUnion.UnionOfRatioFields](RatioFieldUnion/UnionOfRatioFields.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AutomorphismFixedPlace.lean](AutomorphismFixedPlace.lean#L12) at line 12
+- $( X : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem hyperelliptic_exists_place_fixed_by_sq (σ : M ≃ₐ[k] M) {u : M} (h2 : Module.finrank k⟮u⟯ M = 2)
-~~~
+Here $\mathbf{N1}$ denotes `BaseAtEveryPrime`.
+
+The conclusion is
+
+$$
+\exists d : X . F , d^{2} \ne 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_sq_ne_one_atEveryPrime
+    (X : BaseAtEveryPrime p) :
+    ∃ d : X.F, d ^ 2 ≠ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["UnionOfRatioFields"]
+    m2["Classes"]
+    m3["RegularForms"]
+    m4["Part02"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[RatioFieldUnion.Part01](../../../../AbsoluteGrothendieckConjecture/CompleteCurvesLocal/Hyperelliptic/RatioFieldUnion/Part01.lean) · [RatioFieldUnion.UnionOfRatioFields](RatioFieldUnion/UnionOfRatioFields.lean) · [ClosedSurfaceGroups.Classes](../../ClosedSurfaceGroups/Classes.lean) · [TowerLevels.RegularForms](../TowerLevels/RegularForms.lean) · [RatioFieldUnion.Part02](RatioFieldUnion/Part02.lean)
 
 ## Subdirectories
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | NoNodeTheorems.lean | 1 | [RatioFieldUnion/Part02](RatioFieldUnion/Part02.lean) → [CompleteCurvesLocal/NoNodeTheorems](../NoNodeTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

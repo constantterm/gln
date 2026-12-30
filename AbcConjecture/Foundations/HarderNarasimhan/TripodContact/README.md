@@ -16,17 +16,50 @@ One exit from this directory is [IntegerLabels](IntegerLabels.lean), imported by
 
 [TripodContact/IntegerLabels](IntegerLabels.lean) → [GradedStructure/Contact](../../JetTheory/GradedStructure/Contact.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IntegerLabels.lean](IntegerLabels.lean#L35) at line 35
+## Statement of `mem_iff_apply_mem_elements`
 
-~~~lean
-theorem dist_fib_le (hL : Tripod p L) (e : ℕ) (T : TripodIntegerLabels M) : dist (T.data.hn.fib (1, 1)) ((p : ℝ≥0) ^ e • L (1 : K)) ≤
-~~~
+In this directory, [TripodContact.SectionCount](SectionCount.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LoweringEndomorphisms.lean](LoweringEndomorphisms.lean#L80) at line 80
+- $\lbrace A : M . \mathsf{Sub} \thinspace \mathsf{Unit} \rbrace$
 
-~~~lean
-theorem lowers_inv (h : ∀ n, Lowers P n (G.fn (binomFn K (-1) (-1) n))) (n : ℕ) :
-~~~
+- $\lbrace x : \mathsf{Unit} \to M . W \rbrace$
+
+The conclusion is
+
+$$
+x \in A . 1 \leftrightarrow x \thinspace ( ) \in \mathsf{el} \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_iff_apply_mem_elements
+    {A : M.Sub Unit}
+    {x : Unit → M.W} :
+    x ∈ A.1 ↔ x () ∈ el A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DirectSum"]
+    m1["SectionCount"]
+    m2["RelativeLength"]
+    m3["Defect"]
+    m4["ExceptionalLevels"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[HarderNarasimhan.DirectSum](../DirectSum.lean) · [TripodContact.SectionCount](SectionCount.lean) · [DefinableSubmodules.RelativeLength](../../Preliminaries/DefinableSubmodules/RelativeLength.lean) · [TripodContact.Defect](Defect.lean) · [TripodContact.ExceptionalLevels](ExceptionalLevels.lean)
 
 ## Files here
 
@@ -62,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | WittJets | 4 | [TripodContact/LucasTheorem](LucasTheorem.lean) → [FineMesh/Lucas](../../WittJets/LevelOperators/FineMesh/Lucas.lean) |
 | JetTheory | 2 | [TripodContact/IntegerLabels](IntegerLabels.lean) → [GradedStructure/Contact](../../JetTheory/GradedStructure/Contact.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

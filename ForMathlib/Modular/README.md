@@ -16,17 +16,47 @@ One exit from this directory is [Hecke/Isogeny](Hecke/Isogeny.lean), imported by
 
 [Hecke/Isogeny](Hecke/Isogeny.lean) → [SatoTate/IntegralJInvariant](../../Reciprocity/FontaineMazur/EllipticCurves/SatoTate/IntegralJInvariant.lean) → … 4 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [Hecke/Isogeny.lean](Hecke/Isogeny.lean#L299) at line 299
+## Statement of `exists_eq_jInvariant_and_le_im`
 
-~~~lean
-theorem GeneratesIsogenies.sum_heckeReps_le_sum_multiples (hX : GeneratesIsogenies X τ τ') (M : ℕ)
-~~~
+In this subtree, [Expansions.JInvariantExpansion](Expansions/JInvariantExpansion.lean#L122) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Galois/TorsionRepresentation.lean](Galois/TorsionRepresentation.lean#L145) at line 145
+- $( z : \mathbb{C} )$
 
-~~~lean
-theorem Modular.ker_det_le_range_of_isIsogeny (hτ : HasNoComplexMultiplication τ)
-~~~
+The conclusion is
+
+$$
+\exists \tau , z = \mathsf{jInvariant} \thinspace \tau \land 3 / 4 \le \tau . \mathsf{im}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eq_jInvariant_and_le_im
+    (z : ℂ) :
+    ∃ τ, z = jInvariant τ ∧ 3 / 4 ≤ τ.im
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LevelOne"]
+    m1["JInvariantExpansion"]
+    m2["LemmasPart03"]
+    m3["Isogeny"]
+    m4["Basic"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Expansions.LevelOne](Expansions/LevelOne.lean) · [Expansions.JInvariantExpansion](Expansions/JInvariantExpansion.lean) · [Compatibility02.LemmasPart03](../Compatibility02/LemmasPart03.lean) · [Hecke.Isogeny](Hecke/Isogeny.lean) · [Functions.Basic](Functions/Basic.lean)
 
 ## Subdirectories
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaussianModel | 15 | [Galois/Kronecker](Galois/Kronecker.lean) → [SerreUniformity/Frobenius](../../GaussianModel/AbcAndZeta/Corollaries/SerreUniformity/Frobenius.lean) |
 | Reciprocity | 1 | [Hecke/Isogeny](Hecke/Isogeny.lean) → [SatoTate/IntegralJInvariant](../../Reciprocity/FontaineMazur/EllipticCurves/SatoTate/IntegralJInvariant.lean) |
 | Results | 1 | [Galois/TorsionRepresentation](Galois/TorsionRepresentation.lean) → [ComplexMultiplication/SemisimplicitySteps](../../Results/Clauses/EllipticCurves/ComplexMultiplication/SemisimplicitySteps.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

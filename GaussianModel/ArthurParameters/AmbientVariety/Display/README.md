@@ -16,17 +16,50 @@ One exit from this directory is [CanonicalBundle](CanonicalBundle.lean), importe
 
 [Display/CanonicalBundle](CanonicalBundle.lean) → [HasseInvariants/ZipOfDisplay](../HasseInvariants/ZipOfDisplay.lean) → … 6 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CanonicalBundle.lean](CanonicalBundle.lean#L81) at line 81
+## Statement of `off_mem`
 
-~~~lean
-theorem unit_smul : (h • x).unit = (volume (lin₁ h) / volume (lin₀ h)) ^ (𝔖.F.q - 1) * x.unit := by
-~~~
+In this directory, [Display.GrothendieckMessing](GrothendieckMessing.lean#L79) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L161) at line 161
+- $( a : \mathsf{Tiny} \thinspace J \thinspace X )$
 
-~~~lean
-theorem exists_gauge {H : Matrix (Fin 𝔖.N) (Fin 𝔖.N) (𝔖.W₀ S)} (m : H ∈ ParahoricSubring _ 𝔖.Tᶜ) (e : ∀ s, x.g s = y.g s * H.map (𝔖.val s)) :
-~~~
+- $( b : \mathsf{Tiny} \thinspace J \thinspace Y )$
+
+The conclusion is
+
+$$
+\forall i , \mathsf{off} \thinspace X \thinspace Y \thinspace i \in J
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem off_mem
+    (a : Tiny J X)
+    (b : Tiny J Y) :
+    ∀ i, off X Y i ∈ J
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["GrothendieckMessing"]
+    m2["Main"]
+    m3["ExactQuasiIsogeny"]
+    m4["Sheet"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Display.Basic](Basic.lean) · [Display.GrothendieckMessing](GrothendieckMessing.lean) · [Display.Main](Main.lean) · [HasseInvariants.ExactQuasiIsogeny](../HasseInvariants/ExactQuasiIsogeny.lean) · [FormalScheme.Sheet](../FormalScheme/Sheet.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FormalScheme | 5 | [Display/Main](Main.lean) → [FormalScheme/Sheet](../FormalScheme/Sheet.lean) |
 | FormValues | 4 | [Display/Basic](Basic.lean) → [FormValues/FiniteTypeModel](../FormValues/FiniteTypeModel.lean) |
 | HasseInvariants | 4 | [Display/CanonicalBundle](CanonicalBundle.lean) → [HasseInvariants/ZipOfDisplay](../HasseInvariants/ZipOfDisplay.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

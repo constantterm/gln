@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Slices/Heart/Mai
 
 [Heights/Main](Main.lean) → [Heart/Main](../Main.lean) → … 14 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L55) at line 55
+## Statement of `exists_gentle`
 
-~~~lean
-theorem exists_heart (d : ι → ℕ) {δ : ℝ} (p : 0 < δ) : ∃ D₀, ∀ m ≥ D₀, ∀ D ≥ D₀, ∃ C ≥ 0, ∀ (E : Graded R.sec (m + D)) [Complete E.L] (h : Heights R E),
-~~~
+In this directory, [Heights.Slopes](Slopes.lean#L97) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L10) at line 10
+- $( n : \mathsf{Narrow} \thinspace f \thinspace W \thinspace A \thinspace ( 1 / 200 ) \thinspace \varepsilon )$
 
-~~~lean
-structure Narrow {L : Lin} [Ranked L] (ht : L.Sub Unit → ℝ) (W X : L.Sub Unit) (r : ℝ) (ε : ℝ := 0) : Prop where
-~~~
+The conclusion is
+
+$$
+\exists X \le A , \mathsf{Gentle} \thinspace f \thinspace W \thinspace 1 . 01 \thinspace X \thinspace \bot \land \mathsf{dist} \thinspace X \thinspace A \le 200 \cdot \varepsilon
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_gentle
+    (n : Narrow f W A (1 / 200) ε) :
+    ∃ X ≤ A, Gentle f W 1.01 X ⊥ ∧ dist X A ≤ 200 * ε
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Slopes"]
+    m2["CompleteLattice"]
+    m3["Twists"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Heights.Defs](Defs.lean) · [Heights.Slopes](Slopes.lean) · [RichFields.CompleteLattice](../../../../../MaassForms/RichFields/CompleteLattice.lean) · [Heights.Twists](Twists.lean)
 
 ## Files here
 
@@ -61,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 1 | [Heights/Main](Main.lean) → [Heart/Main](../Main.lean) |
 | SubspaceHeight.lean | 1 | [Heights/Defs](Defs.lean) → [Heart/SubspaceHeight](../SubspaceHeight.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

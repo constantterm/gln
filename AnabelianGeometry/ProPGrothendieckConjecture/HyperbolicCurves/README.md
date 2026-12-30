@@ -16,17 +16,47 @@ One exit from this directory is [MetabelianUnipotent/InvariantSurjection/Derived
 
 [InvariantSurjection/DerivedGroupClosure](MetabelianUnipotent/InvariantSurjection/DerivedGroupClosure.lean) → [Density/Background](../../ProPReciprocityLaw/Density/Background.lean) → [ProPReciprocityLaw/Main](../../ProPReciprocityLaw/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [MetabelianUnipotent/InvariantSurjection/DerivedGroupClosure.lean](MetabelianUnipotent/InvariantSurjection/DerivedGroupClosure.lean#L58) at line 58
+## Statement of `exists_twistedConj_eq_of_mapsTo`
 
-~~~lean
-theorem nonhyperellipticGaloisAction_of_bigGroupZariskiDense (zd : BigGroupZariskiDense) : NonhyperellipticGaloisAction := by
-~~~
+In this subtree, [AnalyticCharacters.TwistedConjugation](AnalyticCharacters/TwistedConjugation.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MetabelianUnipotent/Propositions/IsolatedRows.lean](MetabelianUnipotent/Propositions/IsolatedRows.lean#L11) at line 11
+- $( h : \forall a \in A , \mathsf{diC} \thinspace \sigma \thinspace m \thinspace a \in A )$
 
-~~~lean
-def Cu.HasIsolatedRows {h r : ℕ} (x : Ix h → Q) (i : Ix h) (e : Fin r → Ix h) (l : Q → ℂ_[p]) (V : Fin r → A.P) (T : Set (Fin r)) (R : Matrix (Fin r) (Fin r) ℂ_[p]⟦X⟧) (f : Fin r → ℂ_[p]⟦X⟧) : Prop := (…
-~~~
+The conclusion is
+
+$$
+\forall a \in A , \exists b \in A , \mathsf{diC} \thinspace \sigma \thinspace m \thinspace b = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_twistedConj_eq_of_mapsTo
+    (h : ∀ a ∈ A, diC σ m a ∈ A) :
+    ∀ a ∈ A, ∃ b ∈ A, diC σ m b = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Characters"]
+    m1["TwistedConjugation"]
+    m2["Part02"]
+    m3["EigenvectorsOnLine"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Reductions.Characters](Reductions/Characters.lean) · [AnalyticCharacters.TwistedConjugation](AnalyticCharacters/TwistedConjugation.lean) · [Assembly.Part02](Assembly/Part02.lean) · [AnalyticCharacters.EigenvectorsOnLine](AnalyticCharacters/EigenvectorsOnLine.lean) · [AbelianQuotient.Main](../IrreducibleLayers/FrattiniDescent/AbelianQuotient/Main.lean)
 
 ## Subdirectories
 
@@ -107,5 +137,3 @@ def Cu.HasIsolatedRows {h r : ℕ} (x : Ix h → Q) (i : Ix h) (e : Fin r → Ix
 | Curves | 20 | [Assembly/Descent](Assembly/Descent.lean) → [Part03/Main](../Curves/Part03/Main.lean) |
 | IrreducibleLayers | 9 | [AnalyticCharacters/ExponentialLogarithm](AnalyticCharacters/ExponentialLogarithm.lean) → [Cohomology/PowerSeriesEvaluation](../IrreducibleLayers/SurfaceGroupCase/Cohomology/PowerSeriesEvaluation.lean) |
 | ProPReciprocityLaw | 9 | [InvariantSurjection/DerivedGroupClosure](MetabelianUnipotent/InvariantSurjection/DerivedGroupClosure.lean) → [Density/Background](../../ProPReciprocityLaw/Density/Background.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

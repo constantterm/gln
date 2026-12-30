@@ -16,17 +16,59 @@ One exit from this directory is [Petridis](Petridis.lean), imported by [Intersec
 
 [Saturation/Petridis](Petridis.lean) → [RiemannRoch/HallGeneralSection](../../Picard/Modules/IntersectionNumbers/RiemannRoch/HallGeneralSection.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Petridis.lean](Petridis.lean#L126) at line 126
+## Statement of `Gap.hull_le`
 
-~~~lean
-theorem exists_integral_sub {L X Z : Sys Ω} (h : k.Rich) (sub : L.IsSub k X) (l : L.Over k ⊤) (x : X.Over k ⊤) (z : Z.Over k ⊤) (t0 : 0 ≤ t) (p : 0 < Λ)
-~~~
+In this directory, [Saturation.Petridis](Petridis.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NoGaps.lean](NoGaps.lean#L127) at line 127
+- $( g : \mathsf{Gap} \thinspace k \thinspace U \thinspace C \thinspace B \thinspace A \thinspace M \thinspace \Lambda \thinspace c )$
 
-~~~lean
-theorem vol_mul_sub_le (x : 𝓕.Rational X) (y : 𝓕.Rational Y) (z : 𝓕.Rational Z) :
-~~~
+- $( m : M . \mathsf{Over} \thinspace k \thinspace \top )$
+
+- $( l : 0 \le \Lambda )$
+
+- $( \mathsf{le} : C \le B )$
+
+- $( p : 0 \lt \mathsf{exc} \thinspace C \thinspace A )$
+
+The conclusion is
+
+$$
+( \mathsf{sys} \thinspace B \thinspace A \cdot M ) . \mathsf{hull} \thinspace k \thinspace \Lambda \le ( \mathsf{sys} \thinspace C \thinspace A \cdot M ) . \mathsf{hull} \thinspace k \thinspace \Lambda + c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Gap.hull_le
+    (g : Gap k U C B A M Λ c)
+    (m : M.Over k ⊤)
+    (l : 0 ≤ Λ)
+    (le : C ≤ B)
+    (p : 0 < exc C A) :
+    (sys B A * M).hull k Λ ≤ (sys C A * M).hull k Λ + c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SiteRelations"]
+    m1["Petridis"]
+    m2["CoveringsInclusions"]
+    m3["IntegralFunctions"]
+    m4["HallGeneralSection"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[RichFields.SiteRelations](../../../MaassForms/RichFields/SiteRelations.lean) · [Saturation.Petridis](Petridis.lean) · [Hull.CoveringsInclusions](../../../MaassForms/Variety/Hull/CoveringsInclusions.lean) · [Saturation.IntegralFunctions](IntegralFunctions.lean) · [RiemannRoch.HallGeneralSection](../../Picard/Modules/IntersectionNumbers/RiemannRoch/HallGeneralSection.lean)
 
 ## Files here
 
@@ -61,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | IntersectionForm | 2 | [Saturation/Main](Main.lean) → [IntersectionForm/PackingVolume](../IntersectionForm/PackingVolume.lean) |
 | Picard | 2 | [Saturation/Petridis](Petridis.lean) → [RiemannRoch/HallGeneralSection](../../Picard/Modules/IntersectionNumbers/RiemannRoch/HallGeneralSection.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

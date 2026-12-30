@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Plan
 
 [UniversalSystem/Main](Main.lean) → [PlanarCrossing/Main](../Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L73) at line 73
+## Statement of `paired_iff_sum_flux_eq_zero`
 
-~~~lean
-theorem universalClaim : UniversalClaim := by
-~~~
+In this directory, [UniversalSystem.LookupChain](LookupChain.lean#L22) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Description.lean](Description.lean#L171) at line 171
+- $\lbrace G : \mathsf{Net} \thinspace W \rbrace$
 
-~~~lean
-theorem exists_input {V} (hh : 25 ≤ h) (hb : numLegs h w ≤ 2 ^ h) (hP : P.Fits (numLegs h w) h h) (hV : P.Size h w V) :
-~~~
+The conclusion is
+
+$$
+\mathsf{Paired} \thinspace G \leftrightarrow \forall f , ( G . \mathsf{map} \thinspace ( \mathsf{flux} \thinspace f ) ) . \mathsf{sum} = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma paired_iff_sum_flux_eq_zero
+    {G : Net W} :
+    Paired G ↔ ∀ f, (G.map (flux f)).sum = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FillingIncidence"]
+    m1["LookupChain"]
+    m2["System"]
+    m3["Fillings"]
+    m4["Runs"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Surface.FillingIncidence](../Surface/FillingIncidence.lean) · [UniversalSystem.LookupChain](LookupChain.lean) · [UniversalSystem.System](System.lean) · [Surface.Fillings](../Surface/Fillings.lean) · [UniversalSystem.Runs](Runs.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 1 | [UniversalSystem/Main](Main.lean) → [PlanarCrossing/Main](../Main.lean) |
 | Ramanujan | 1 | [UniversalSystem/Main](Main.lean) → [WireCrossingDiagonalArgument/UniversalSystem](../../../Ramanujan/HardFields/WireCrossingDiagonalArgument/UniversalSystem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

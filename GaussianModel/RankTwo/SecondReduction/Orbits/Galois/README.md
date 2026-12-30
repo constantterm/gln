@@ -16,17 +16,52 @@ One exit from this directory is [CountableParts](CountableParts.lean), imported 
 
 [Galois/CountableParts](CountableParts.lean) → [Models/Copies](../../../../LanglandsGroup/Models/Copies.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CountableParts.lean](CountableParts.lean#L176) at line 176
+## Statement of `exists_swaps`
 
-~~~lean
-theorem exists_isPart_rich_le (p : IsPart F) (l : F ≤ old k) : ∃ N ≤ k, IsPart N ∧ N.Rich ∧ F ≤ old N := by
-~~~
+In this directory, [Galois.CountableParts](CountableParts.lean#L160) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MergingSites.lean](MergingSites.lean#L160) at line 160
+- $( p : \mathsf{IsPart} \thinspace F )$
 
-~~~lean
-theorem exists_merge {L : Lin} [World L] [HasCopies L] {I : Type*} [Countable I] {s : I → Type} [∀ i, Finite (s i)] (X : ∀ i, L.Sub (s i))
-~~~
+- $( l : F \le \mathsf{old} \thinspace k )$
+
+The conclusion is
+
+$$
+\exists N \le k , \mathsf{IsPart} \thinspace N \land N . \mathsf{Swaps} \thinspace F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_swaps
+    (p : IsPart F)
+    (l : F ≤ old k) :
+    ∃ N ≤ k, IsPart N ∧ N.Swaps F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MergingSites"]
+    m1["CountableParts"]
+    m2["Subfield"]
+    m3["Countable"]
+    m4["ExtensionOfValuations"]
+    m5["GenericOrbits"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Galois.MergingSites](MergingSites.lean) · [Galois.CountableParts](CountableParts.lean) · [RichFields.Subfield](../../../../MaassForms/RichFields/Subfield.lean) · [Classes.Countable](../../../../Foundations/Classes/Countable.lean) · [Galois.ExtensionOfValuations](ExtensionOfValuations.lean) · [Galois.GenericOrbits](GenericOrbits.lean)
 
 ## Subdirectories
 
@@ -78,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SteinbergRankThree | 4 | [Galois/MergingSites](MergingSites.lean) → [Labels/GroundFields](../../../../SteinbergRankThree/Labels/GroundFields.lean) |
 | LanglandsGroup | 3 | [Galois/CountableParts](CountableParts.lean) → [Models/Copies](../../../../LanglandsGroup/Models/Copies.lean) |
 | SteinbergForms | 3 | [Galois/CountableParts](CountableParts.lean) → [Model/Scopes](../../../../SteinbergForms/Model/Scopes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

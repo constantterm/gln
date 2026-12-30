@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [InducedZetaIntegral/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `one_le_sz`
 
-~~~lean
-theorem main : St_fin1 → St_lin → ZetaIntegrandIntegrable → PrincipalSeriesModerateGrowth₂ → St_cut → ZetaIntegralsFiniteDimensional := by
-~~~
+In this directory, [InducedZetaIntegral.TranslateSpan](TranslateSpan.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConvolutionOperator.lean](ConvolutionOperator.lean#L97) at line 97
+- $( g : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace K )$
 
-~~~lean
-theorem Zf_mem_EE (hlin : St_lin) (hL : Lc μ Kp Ts) (χ : ℕ → Kˣ → ℂ) (Ψ : Mx n K → ℂ) (f : GL (Fin n) K → ℂ) (hf : Ind χ f)
-~~~
+The conclusion is
+
+$$
+1 \le \mathsf{sz} \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_le_sz
+    (g : GL (Fin n) K) :
+    1 ≤ sz g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalMeasures"]
+    m1["TranslateSpan"]
+    m2["ConvolutionOperator"]
+    m3["FinitePlace"]
+    m4["MatrixGaussSum"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[GodementJacquet.LocalMeasures](../../../GodementJacquet/LocalMeasures.lean) · [InducedZetaIntegral.TranslateSpan](TranslateSpan.lean) · [InducedZetaIntegral.ConvolutionOperator](ConvolutionOperator.lean) · [LocalTestFunctions.FinitePlace](../LocalTestFunctions/FinitePlace.lean) · [GaussSums.MatrixGaussSum](../../LocalZetaFunction/GaussSums/MatrixGaussSum.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EntireFamilies | 1 | [InducedZetaIntegral/Integrability](Integrability.lean) → [EntireFamilies/Span](../EntireFamilies/Span.lean) |
 | EveryPlace | 1 | [InducedZetaIntegral/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | ZetaConvergence | 1 | [InducedZetaIntegral/Integrability](Integrability.lean) → [ZetaConvergence/TranslateBound](../ZetaConvergence/TranslateBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

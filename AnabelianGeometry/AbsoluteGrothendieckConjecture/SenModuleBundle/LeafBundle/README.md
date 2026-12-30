@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [SenOperatorRankO
 
 [LeafBundle/Main](Main.lean) → [GammaModules/Main](../../SenOperatorRankOne/GammaModules/Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L22) at line 22
+## Statement of `chiInv_one`
 
-~~~lean
-theorem senModuleLeafTheoremCp_holds : senModuleLeafTheoremCp := LCp_of senModuleBundleExists_holds
-~~~
+In this directory, [LeafBundle.BlockMatrices](BlockMatrices.lean#L75) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Hypotheses.lean](Hypotheses.lean#L14) at line 14
+- $( S : \mathsf{W4Base} \thinspace p \thinspace \mathsf{Cp} \thinspace G )$
 
-~~~lean
-def isGaussBoundedSeriesAction {S : W4Base p Cp G} {L : LeafData S} (Y : leafFunctionData S L) : Prop :=
-~~~
+The conclusion is
+
+$$
+\mathsf{chiInvScalar} \thinspace S \thinspace 1 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem chiInv_one
+    (S : W4Base p Cp G) :
+    chiInvScalar S 1 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Hypotheses"]
+    m1["BlockMatrices"]
+    m2["SectionSpace"]
+    m3["PowerSeriesDecomposition"]
+    m4["CocycleContinuity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LeafBundle.Hypotheses](Hypotheses.lean) · [LeafBundle.BlockMatrices](BlockMatrices.lean) · [Splitting.SectionSpace](../../PadicPeriodAnalysis/Splitting/SectionSpace.lean) · [LeafBundleTheorem.PowerSeriesDecomposition](../../PadicPeriodAnalysis/LeafBundleTheorem/PowerSeriesDecomposition.lean) · [LeafBundle.CocycleContinuity](CocycleContinuity.lean)
 
 ## Files here
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConnectionBound | 1 | [LeafBundle/Hypotheses](Hypotheses.lean) → [ConnectionBound/DerivationBound](../ConnectionBound/DerivationBound.lean) |
 | GaussPointSenTheory | 1 | [LeafBundle/Main](Main.lean) → [Assembly/Main](../../GaussPointSenTheory/Assembly/Main.lean) |
 | RankOneSenTheory | 1 | [LeafBundle/Main](Main.lean) → [Instances/DiagonalAction](../../RankOneSenTheory/TwoTateTwists/Instances/DiagonalAction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

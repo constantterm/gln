@@ -16,17 +16,49 @@ One exit from this directory is [KummerLattice](KummerLattice.lean), imported by
 
 [KummerCharacters/KummerLattice](KummerLattice.lean) → [HodgeTateWeights/EigensectionCount](../EigensectionCount.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ImageLattice.lean](ImageLattice.lean#L11) at line 11
+## Statement of `tower_x_sub_algebraMap_ne_zero`
 
-~~~lean
-theorem kummer_characters_image_lattice : Lat_Cut p := by
-~~~
+In this directory, [KummerCharacters.FieldAction](FieldAction.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LinearFactors.lean](LinearFactors.lean#L10) at line 10
+- $( a : \mathsf{Qb} \thinspace p )$
 
-~~~lean
-theorem kummerLinearFactors_holds : Kum_Cut p := by
-~~~
+The conclusion is
+
+$$
+T . x - \mathsf{algebraMap} \thinspace ( \mathsf{Qb} \thinspace p ) \thinspace T . \mathsf{KK} \thinspace a \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tower_x_sub_algebraMap_ne_zero
+    (a : Qb p) :
+    T.x - algebraMap (Qb p) T.KK a ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExponentCompatibility"]
+    m1["FieldAction"]
+    m2["Statement"]
+    m3["Main"]
+    m4["RootChainCharacters"]
+    m5["Logarithmic<br/>FormsIndependent"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[KummerCharacters.ExponentCompatibility](ExponentCompatibility.lean) · [KummerCharacters.FieldAction](FieldAction.lean) · [HodgeTateWeights.Statement](../Statement.lean) · [SemilinearTower.Main](../SemilinearTower/Main.lean) · [KummerCharacters.RootChainCharacters](RootChainCharacters.lean) · [KummerCharacters.LogarithmicFormsIndependent](LogarithmicFormsIndependent.lean)
 
 ## Files here
 
@@ -71,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 8 | [KummerCharacters/ImageLattice](ImageLattice.lean) → [KummerCharacters/ImageLattice](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/HodgeTateWeights/KummerCharacters/ImageLattice.lean) |
 | EigensectionCount.lean | 1 | [KummerCharacters/KummerLattice](KummerLattice.lean) → [HodgeTateWeights/EigensectionCount](../EigensectionCount.lean) |
 | UnramifiedTowers | 1 | [KummerCharacters/CharacterForms](CharacterForms.lean) → [ZeroCount/LogarithmicForms](../../UnramifiedTowers/ZeroCount/LogarithmicForms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

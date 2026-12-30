@@ -16,17 +16,50 @@ One exit from this directory is [PullbackExistence](PullbackExistence.lean), imp
 
 [PolarDivisors/PullbackExistence](PullbackExistence.lean) → [Correspondences/PullPushSum](../Correspondences/PullPushSum.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PullbackExistence.lean](PullbackExistence.lean#L14) at line 14
+## Statement of `deg_nonneg_of`
 
-~~~lean
-theorem exists_divisor_pullback : PuE := by
-~~~
+In this directory, [PolarDivisors.Defs](Defs.lean#L67) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PushforwardExistence.lean](PushforwardExistence.lean#L10) at line 10
+- $\lbrace E : \mathsf{HDiv} \thinspace k \thinspace F \rbrace$
 
-~~~lean
-theorem exists_divisor_pushforward : PhE := by
-~~~
+- $( h : \forall V , 0 \le E \thinspace V )$
+
+The conclusion is
+
+$$
+0 \le E . \mathsf{deg}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deg_nonneg_of
+    {E : HDiv k F}
+    (h : ∀ V, 0 ≤ E V) :
+    0 ≤ E.deg
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PrincipalDegreeZero"]
+    m1["Defs"]
+    m2["BasicProperties"]
+    m3["RiemannRochSpaces"]
+    m4["Existence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[RiemannRoch.PrincipalDegreeZero](../Curves/RiemannRoch/PrincipalDegreeZero.lean) · [PolarDivisors.Defs](Defs.lean) · [Curves.BasicProperties](../../CurvesGoodReduction/Curves/BasicProperties.lean) · [KernelOfReduction.RiemannRochSpaces](../../CurvesGoodReduction/KernelOfReduction/RiemannRochSpaces.lean) · [PolarDivisors.Existence](Existence.lean)
 
 ## Files here
 
@@ -68,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EmbeddingCount | 3 | [PolarDivisors/FundamentalEquality](FundamentalEquality.lean) → [EmbeddingCount/FunctionFieldMapFinite](../EmbeddingCount/FunctionFieldMapFinite.lean) |
 | PlacesInCover | 3 | [PolarDivisors/FundamentalEquality](FundamentalEquality.lean) → [PlacesInCover/NormalClosure](../PlacesInCover/NormalClosure.lean) |
 | DivisorPullbackPushforward | 2 | [PolarDivisors/PullbackExistence](PullbackExistence.lean) → [DivisorPullbackPushforward/PurelyInseparablePrincipal](../DivisorPullbackPushforward/PurelyInseparablePrincipal.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

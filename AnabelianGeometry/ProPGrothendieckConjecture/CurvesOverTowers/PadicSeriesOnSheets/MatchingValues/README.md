@@ -16,17 +16,46 @@ One exit from this directory is [Transport](Transport.lean), imported by [Curves
 
 [MatchingValues/Transport](Transport.lean) → [AllIsomorphisms/FixedSubgroup](../../AllIsomorphisms/FixedSubgroup.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Transport.lean](Transport.lean#L91) at line 91
+## Statement of `cj_one₂`
 
-~~~lean
-theorem exists_hasValueAtPoint_indicator_conj (z₀ : IsSimpleZeroOffCusps A e d) (l : A.IsCoveringWithSameCusps D) (z : IsSimpleZeroOffCusps D f c) (y : LiesOverPoint₃ A d c) (l₁ : D.IsCoveringWithSameCu…
-~~~
+In this directory, [MatchingValues.Transport](Transport.lean#L47) gives the following theorem. Section variables and instances remain in scope.
 
-From [ConjugatingElement.lean](ConjugatingElement.lean#L76) at line 76
+Here $\mathbf{N1}$ denotes `_`.
 
-~~~lean
-theorem exists_Nr_res_eq_conj (T : commonDeepLevel W) (sm : SmallGroupProperties) (bv : SmallTowerSecondLemma) (ev : CuspOrbitProperty) (ly : ValuesAtPointsOverPoint₂) (lf : LF) (gv : GoodClassesGeneric…
-~~~
+The conclusion is
+
+$$
+\mathsf{cj} \thinspace \mathbb{Z} \mathbf{N1} [ p ] \thinspace 1 \thinspace b = b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cj_one₂ :
+    cj ℤ_[p] 1 b = b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompatiblePairs"]
+    m1["Transport"]
+    m2["Frames"]
+    m3["FixedSubgroup"]
+    m4["IndexBound"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[PadicSeriesOnSheets.CompatiblePairs](../CompatiblePairs.lean) · [MatchingValues.Transport](Transport.lean) · [MatchingValues.Frames](Frames.lean) · [AllIsomorphisms.FixedSubgroup](../../AllIsomorphisms/FixedSubgroup.lean) · [LargeGroupOfPairs.IndexBound](../../LargeGroupOfPairs/IndexBound.lean)
 
 ## Files here
 
@@ -57,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LargeGroupOfPairs | 3 | [MatchingValues/ConjugatingElement](ConjugatingElement.lean) → [LargeGroupOfPairs/MatchingValues](../../LargeGroupOfPairs/MatchingValues.lean) |
 | AllIsomorphisms | 2 | [MatchingValues/Transport](Transport.lean) → [AllIsomorphisms/FixedSubgroup](../../AllIsomorphisms/FixedSubgroup.lean) |
 | MainTheorems | 1 | [MatchingValues/Main](Main.lean) → [MainTheorems/BoundedCharacters](../../MainTheorems/BoundedCharacters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

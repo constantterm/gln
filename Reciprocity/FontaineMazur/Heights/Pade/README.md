@@ -16,17 +16,47 @@ One exit from this directory is [Forms](Forms.lean), imported by [Heights/Fibre/
 
 [Pade/Forms](Forms.lean) → [Fibre/ModuloPrime](../Fibre/ModuloPrime.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Forms.lean](Forms.lean#L74) at line 74
+## Statement of `toZMod_eq_zero`
 
-~~~lean
-theorem exists_forms {I : ℤ_[P]} (sq : I ^ 2 = -1) {x : ℝ} (hx : 0 ≤ x) (large : 2 * x + 5 < P) {j c : ℕ}
-~~~
+In this directory, [Pade.Sections](Sections.lean#L133) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Sections.lean](Sections.lean#L258) at line 258
+- $\lbrace a : \mathbb{Z} \mathbf{N1} [ P ] \rbrace$
 
-~~~lean
-theorem exists_section : ∃ f : A[X],
-~~~
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\mathsf{toZMod} \thinspace a = 0 \leftrightarrow \neg \mathsf{IsUnit} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem toZMod_eq_zero
+    {a : ℤ_[P]} :
+    toZMod a = 0 ↔ ¬IsUnit a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Pairs"]
+    m1["Sections"]
+    m2["Forms"]
+    m3["ModuloPrime"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Pade.Pairs](Pairs.lean) · [Pade.Sections](Sections.lean) · [Pade.Forms](Forms.lean) · [Fibre.ModuloPrime](../Fibre/ModuloPrime.lean)
 
 ## Files here
 
@@ -55,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Fibre | 1 | [Pade/Forms](Forms.lean) → [Fibre/ModuloPrime](../Fibre/ModuloPrime.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

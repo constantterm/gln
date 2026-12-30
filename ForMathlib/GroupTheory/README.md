@@ -16,17 +16,48 @@ One exit from this directory is [CharacterExtension](CharacterExtension.lean), i
 
 [GroupTheory/CharacterExtension](CharacterExtension.lean) → [Existence/Matching](../NumberTheory/ClassFieldTheory/Existence/Matching.lean) → … 12 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [CharacterExtension.lean](CharacterExtension.lean#L52) at line 52
+## Statement of `card_mul_relIndex`
 
-~~~lean
-theorem exists_character_extend_of_commGroup {H G : Type} [CommGroup H] [CommGroup G] (i : H →* G)
-~~~
+In this directory, [GroupTheory.RelIndex](RelIndex.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteAbelian/Duality.lean](FiniteAbelian/Duality.lean#L39) at line 39
+- $\lbrace H \thinspace K : \mathsf{Subgroup} \thinspace M \rbrace$
 
-~~~lean
-theorem exists_pairing_eq_of_index_mul_le (P E D₁ D₂ : Subgroup G) (B : G →* (G →* ℂˣ)) (hP₁ : P ≤ D₁) (hP₂ : P ≤ D₂)
-~~~
+- $( h : H \le K )$
+
+The conclusion is
+
+$$
+\mathsf{Nat} . \mathsf{card} \thinspace H \cdot H . \mathsf{relIndex} \thinspace K = \mathsf{Nat} . \mathsf{card} \thinspace K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem card_mul_relIndex
+    {H K : Subgroup M}
+    (h : H ≤ K) :
+    Nat.card H * H.relIndex K = Nat.card K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RelIndex"]
+    m1["Duality"]
+    m2["Basic"]
+    m3["SplitPrimes"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[GroupTheory.RelIndex](RelIndex.lean) · [FiniteAbelian.Duality](FiniteAbelian/Duality.lean) · [HerbrandQuotient.Basic](HerbrandQuotient/Basic.lean) · [Density.SplitPrimes](../NumberTheory/ClassFieldTheory/Density/SplitPrimes.lean)
 
 ## Subdirectories
 
@@ -52,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | NumberTheory | 10 | [GroupTheory/CharacterExtension](CharacterExtension.lean) → [Existence/Matching](../NumberTheory/ClassFieldTheory/Existence/Matching.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

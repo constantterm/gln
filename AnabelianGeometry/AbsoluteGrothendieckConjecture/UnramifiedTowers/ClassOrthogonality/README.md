@@ -16,11 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [ClassOrthogonality/Main](Main.lean) → [UnramifiedTowers/Openness](../Openness.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `classOrthogonality_holds`
 
-~~~lean
-theorem classOrthogonality_holds (p : ℕ) [Fact p.Prime] : AbsoluteGrothendieck.UnramifiedTowerOpen.Orth_Cut p := by
-~~~
+In this directory, [ClassOrthogonality.Main](Main.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( p : \mathbb{N} )$
+
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+Here $\mathbf{N1}$ denotes `AbsoluteGrothendieck`, $\mathbf{N2}$ denotes `UnramifiedTowerOpen`, $\mathbf{N3}$ denotes `Orth_Cut`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathbf{N2} . \mathbf{N3} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem classOrthogonality_holds
+    (p : ℕ)
+    [Fact p.Prime] :
+    AbsoluteGrothendieck.UnramifiedTowerOpen.Orth_Cut p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Duality"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>UnramifiedTowers.ClassOrthogonality.Main"]
+    m2["FreeQuotientStatements"]
+    m3["Openness"]
+    m4["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>UnramifiedTowers.ClassOrthogonality.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[SenDataSplitting.Duality](../../SenDataSplitting/Duality.lean) · [ClassOrthogonality.Main](Main.lean) · [UnramifiedTowers.FreeQuotientStatements](../FreeQuotientStatements.lean) · [UnramifiedTowers.Openness](../Openness.lean) · [ClassOrthogonality.Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/UnramifiedTowers/ClassOrthogonality/Main.lean)
 
 ## Files here
 
@@ -47,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 1 | [ClassOrthogonality/Main](Main.lean) → [ClassOrthogonality/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/UnramifiedTowers/ClassOrthogonality/Main.lean) |
 | Openness.lean | 1 | [ClassOrthogonality/Main](Main.lean) → [UnramifiedTowers/Openness](../Openness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

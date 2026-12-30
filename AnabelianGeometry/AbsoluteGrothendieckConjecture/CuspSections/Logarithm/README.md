@@ -16,17 +16,53 @@ One exit from this directory is [WeightVectors](WeightVectors.lean), imported by
 
 [Logarithm/WeightVectors](WeightVectors.lean) → [NormBounds/IntegralEntries](../../SenOperatorBound/NormBounds/IntegralEntries.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WeightVectors.lean](WeightVectors.lean#L48) at line 48
+## Statement of `log_x4`
 
-~~~lean
-theorem log_fix_q (σ : padicInertiaSubgroup p) (a b : ℕ) : σ • ((a : ℂ_[p]) / (b : ℂ_[p])) = (a : ℂ_[p]) / (b : ℂ_[p]) := by
-~~~
+In this directory, [Logarithm.BinomialPowers](BinomialPowers.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L37) at line 37
+- $( \mathsf{hN} : N \le 3 )$
 
-~~~lean
-theorem log_log : LogarithmProperties p := by
-~~~
+- $( x : \mathsf{W0} \thinspace R \thinspace N \to \mathbb{C} \mathbf{N1} [ p ] )$
+
+- $( \mathsf{hx} : x \thinspace \mathsf{emptyWord} = 0 )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\mathsf{truncMul} \thinspace x \thinspace ( \mathsf{truncMul} \thinspace x \thinspace ( \mathsf{truncMul} \thinspace x \thinspace x ) ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem log_x4
+    (hN : N ≤ 3)
+    (x : W0 R N → ℂ_[p])
+    (hx : x emptyWord = 0) :
+    truncMul x (truncMul x (truncMul x x)) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MagnusTruncation"]
+    m1["BinomialPowers"]
+    m2["DegreeThreeEquations"]
+    m3["WeightVectors"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[TruncatedSeries.MagnusTruncation](../TruncatedSeries/MagnusTruncation.lean) · [Logarithm.BinomialPowers](BinomialPowers.lean) · [MagnusDegreeThree.DegreeThreeEquations](../../MarkedGroupsManyCusps/MagnusDegreeThree/DegreeThreeEquations.lean) · [Logarithm.WeightVectors](WeightVectors.lean)
 
 ## Files here
 
@@ -65,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [Logarithm/Main](Main.lean) → [Assembly/VertexStep](../Assembly/VertexStep.lean) |
 | UniformWeights | 2 | [Logarithm/WeightVectors](WeightVectors.lean) → [MagnusCoordinates/PolynomialFunctions](../../UniformWeights/MagnusCoordinates/PolynomialFunctions.lean) |
 | IwasawaAlgebraModules | 1 | [Logarithm/AffineRepresentation](AffineRepresentation.lean) → [GaloisAction/Continuity](../../IwasawaAlgebraModules/GaloisAction/Continuity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

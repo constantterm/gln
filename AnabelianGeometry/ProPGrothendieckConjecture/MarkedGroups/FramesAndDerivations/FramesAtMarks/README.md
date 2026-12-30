@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [MarkedGroups/Fra
 
 [FramesAtMarks/Main](Main.lean) → [FramesAndDerivations/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `mem_wordsOfOrderAtLeast_zero`
 
-~~~lean
-theorem symbolCalculus_of (l1 : ProPGrothendieck.SurfaceGroupOuterActions.K.Y.L1) (ca : ProPGrothendieck.SurfaceGroupOuterActions.K.Y.CappedFrameExists) (si : ProPGrothendieck.SurfaceGroupOuterActions.K…
-~~~
+In this directory, [FramesAtMarks.AnnihilatingPolynomial](AnnihilatingPolynomial.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EquivariantSurjection.lean](EquivariantSurjection.lean#L96) at line 96
+- $( w : \mathbf{N1} \thinspace X )$
 
-~~~lean
-theorem framesAtMarks_euA {g : ℕ} (e : HandleIndex g ≃ A.I) (ψ : X.E →* A.E) (t h) (u : X.E →₀ ℚ_[p]) (F : A.F) (b : IsKilledByIteratedDifferences ⊤ 2 F) : eu (X := syA e ψ t h) u F = eu (u.mapDomain ψ)…
-~~~
+Here $\mathbf{N1}$ denotes `WordCombination`, $\mathbf{N2}$ denotes `wordsOfOrderAtLeast`.
+
+The conclusion is
+
+$$
+w \in \mathbf{N2} \thinspace X \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_wordsOfOrderAtLeast_zero
+    (w : WordCombination X) :
+    w ∈ wordsOfOrderAtLeast X 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CoreDefs"]
+    m1["AnnihilatingPolynomial"]
+    m2["UnipotentFunctions.Main"]
+    m3["DualOperator"]
+    m4["FramesAtMarks.Main"]
+    m5["CommutatorForm"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[MarkedGroups.CoreDefs](../../CoreDefs.lean) · [FramesAtMarks.AnnihilatingPolynomial](AnnihilatingPolynomial.lean) · [UnipotentFunctions.Main](../../../SurfaceGroupActions/UnipotentFunctions/Main.lean) · [LieElements.DualOperator](../../../SurfaceGroupActions/OnePuncture/LieElements/DualOperator.lean) · [FramesAtMarks.Main](Main.lean) · [FramesAndDerivations.CommutatorForm](../CommutatorForm.lean)
 
 ## Files here
 
@@ -58,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | KernelConjugation.lean | 1 | [FramesAtMarks/EquivariantSurjection](EquivariantSurjection.lean) → [FramesAndDerivations/KernelConjugation](../KernelConjugation.lean) |
 | Main.lean | 1 | [FramesAtMarks/Main](Main.lean) → [FramesAndDerivations/Main](../Main.lean) |
 | SeparatingFrames.lean | 1 | [FramesAtMarks/FrameForEachMark](FrameForEachMark.lean) → [FramesAndDerivations/SeparatingFrames](../SeparatingFrames.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

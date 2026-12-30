@@ -16,17 +16,51 @@ One exit from this directory is [NormBound](NormBound.lean), imported by [TowerO
 
 [NormBoundLevels/NormBound](NormBound.lean) → [StabilizerIndex/WeightOneDivisibility](../StabilizerIndex/WeightOneDivisibility.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NormBound.lean](NormBound.lean#L97) at line 97
+## Statement of `inl_mem_E0_iff₂`
 
-~~~lean
-theorem levelMatricesCocycle_of_in₂ (hI : In p) : LevelMatricesCocycle p := by
-~~~
+In this directory, [NormBoundLevels.BlockMatrices](BlockMatrices.lean#L89) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BlockMatrices.lean](BlockMatrices.lean#L108) at line 108
+- $( v : X . F )$
 
-~~~lean
-theorem levelMatrix_succ_iota (l : ℕ) {e : ArithSemidirectProduct₂ A} (he : e ∈ S.E0) (i j : S.J l) :
-~~~
+Here $\mathbf{N1}$ denotes `SemidirectProduct`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathsf{inl} \thinspace v \in S . \mathsf{E0} \leftrightarrow v \in S . V \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inl_mem_E0_iff₂
+    (v : X.F) :
+    SemidirectProduct.inl v ∈ S.E0 ↔ v ∈ S.V 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisAction"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>TowerOfLevels.NormBoundLevels.BlockMatrices"]
+    m2["Main"]
+    m3["NormBound"]
+    m4["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>TowerOfLevels.NormBoundLevels.BlockMatrices"]
+    m5["TwistedForm"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[FormDecomposition.GaloisAction](../FormDecomposition/GaloisAction.lean) · [NormBoundLevels.BlockMatrices](BlockMatrices.lean) · [FormDecomposition.Main](../FormDecomposition/Main.lean) · [NormBoundLevels.NormBound](NormBound.lean) · [NormBoundLevels.BlockMatrices](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TowerOfLevels/NormBoundLevels/BlockMatrices.lean) · [StableChains.TwistedForm](../StableChains/TwistedForm.lean)
 
 ## Files here
 
@@ -56,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FiniteCentres | 2 | [NormBoundLevels/NormBound](NormBound.lean) → [FiniteCentres/FixedCentre](../FiniteCentres/FixedCentre.lean) |
 | TowerExistence | 2 | [NormBoundLevels/NormBound](NormBound.lean) → [TowerExistence/AlgebraicAction](../TowerExistence/AlgebraicAction.lean) |
 | DiagonalCoordinateBound | 1 | [NormBoundLevels/NormBound](NormBound.lean) → [DiagonalCoordinateBound/Main](../DiagonalCoordinateBound/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

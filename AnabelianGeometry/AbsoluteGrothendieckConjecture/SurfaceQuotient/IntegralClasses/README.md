@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [IntegralClasses/Main](Main.lean) → [SurfaceQuotient/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `invariantHom_conj_mul_right`
 
-~~~lean
-theorem lm_lam : Lam_Cut p := lm_lam_of p (lm_out p)
-~~~
+In this directory, [IntegralClasses.InvariantVector](InvariantVector.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FunctionalsToFamily.lean](FunctionalsToFamily.lean#L49) at line 49
+- $( \mathsf{hR} : R . \mathsf{Normal} )$
 
-~~~lean
-theorem lm_out : lm_Out p := by
-~~~
+- $( h \beta : \mathsf{Inv} \thinspace R \thinspace W \thinspace \beta )$
+
+- $\lbrace r : \Phi \rbrace$
+
+- $( \mathsf{hr} : r \in R )$
+
+The conclusion is
+
+$$
+\forall q : \Phi , \forall v \in W , \beta \thinspace ( ( q \cdot v )^{-1} \cdot r \cdot ( q \cdot v ) ) = \beta \thinspace ( q^{-1} \cdot r \cdot q )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem invariantHom_conj_mul_right
+    (hR : R.Normal)
+    (hβ : Inv R W β)
+    {r : Φ}
+    (hr : r ∈ R) :
+    ∀ q : Φ, ∀ v ∈ W, β ((q * v)⁻¹ * r * (q * v)) = β (q⁻¹ * r * q)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteFamily"]
+    m1["InvariantVector"]
+    m2["FiniteLevel"]
+    m3["LimitOverLevels"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[IntegralClasses.FiniteFamily](FiniteFamily.lean) · [IntegralClasses.InvariantVector](InvariantVector.lean) · [IntegralClasses.FiniteLevel](FiniteLevel.lean) · [IntegralClasses.LimitOverLevels](LimitOverLevels.lean)
 
 ## Files here
 
@@ -71,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [IntegralClasses/Main](Main.lean) → [SurfaceQuotient/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

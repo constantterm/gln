@@ -16,17 +16,52 @@ One exit from this directory is [FlatCycleProduct](FlatCycleProduct.lean), impor
 
 [Product/FlatCycleProduct](FlatCycleProduct.lean) → [CycleModels/FubiniForCurrents](../../Arakelov/Currents/CycleModels/FubiniForCurrents.lean) → … 11 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [FlatCycleProduct.lean](FlatCycleProduct.lean#L136) at line 136
+## Statement of `exists_cut`
 
-~~~lean
-theorem liesOn_copy (W : Problem S F α) {e : Site ↪ Site} {A} (h : ∀ s, e s ∈ A) : (W.map (copyAlong e)).LiesOn A :=
-~~~
+In this directory, [Product.KernelMatrices](KernelMatrices.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IsomorphicProblems.lean](IsomorphicProblems.lean#L115) at line 115
+- $\lbrace U : \mathsf{Submodule} \thinspace R \thinspace R \rbrace$
 
-~~~lean
-theorem exists_unit (r : γ.RegularFrom b W) : ∃ (V : Problem S F Unit) (c : ℝ), γ.RegularFrom b V ∧ γ.cl X W = c • γ.cl X V := by
-~~~
+- $( h : U . \mathsf{FG} )$
+
+The conclusion is
+
+$$
+\exists f , \forall r , r \cdot f = 0 \leftrightarrow r \in U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_cut
+    {U : Submodule R R}
+    (h : U.FG) :
+    ∃ f, ∀ r, r * f = 0 ↔ r ∈ U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Divisor"]
+    m1["KernelMatrices"]
+    m2["FinitelyManyPoints"]
+    m3["GradedSubspaces"]
+    m4["ExternalProduct"]
+    m5["Slices"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[MarkedSpace.Divisor](../MarkedSpace/Divisor.lean) · [Product.KernelMatrices](KernelMatrices.lean) · [Jets.FinitelyManyPoints](../Jets/FinitelyManyPoints.lean) · [CycleClasses.GradedSubspaces](../CycleClasses/GradedSubspaces.lean) · [Product.ExternalProduct](ExternalProduct.lean) · [Product.Slices](Slices.lean)
 
 ## Files here
 
@@ -86,5 +121,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CycleClasses | 2 | [Product/RegularCycleSpan](RegularCycleSpan.lean) → [CycleClasses/Duality](../CycleClasses/Duality.lean) |
 | Fibre | 1 | [Product/OmegaSheafSpan](OmegaSheafSpan.lean) → [Generic/UnipotentJetClass](../Fibre/Generic/UnipotentJetClass.lean) |
 | WeilCohomology | 1 | [Product/Tensor](Tensor.lean) → [WeilCohomology/CyclesAndBundles](../WeilCohomology/CyclesAndBundles.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

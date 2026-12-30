@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [Levels/Main](Main.lean) → [MetabelianJets/HolonomyTheorem](../../HolonomyTheorem.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L33) at line 33
+## Statement of `form_zero_left₃`
 
-~~~lean
-theorem classesNearLevelFields_holds₂ : ClassesNearLevelFields p := by
-~~~
+In this directory, [Levels.Basic](Basic.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L95) at line 95
+- $\lbrace h : \mathbb{N} \rbrace$
 
-~~~lean
-theorem exists_good_radius_ge (hS : T0.ThickLeafTheorem p) (hL : M.L1) (G : GaussField₂ p g) {c : Fin g → Fin M.h → ℂ_[p]}
-~~~
+- $( a : \mathsf{Fin} \thinspace h \to \mathbb{Z} \mathbf{N1} [ p ] )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\mathsf{form} \thinspace ( 0 : \mathsf{Fin} \thinspace h \to \mathbb{C} \mathbf{N1} [ p ] ) \thinspace a = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem form_zero_left₃
+    {h : ℕ}
+    (a : Fin h → ℤ_[p]) :
+    form (0 : Fin h → ℂ_[p]) a = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussPointLeaf"]
+    m1["Basic"]
+    m2["Statements"]
+    m3["LevelPoints"]
+    m4["LevelForms"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[EulerOperator.GaussPointLeaf](../../../SenOperatorWeights/EulerOperator/GaussPointLeaf.lean) · [Levels.Basic](Basic.lean) · [Holonomy.Statements](../Statements.lean) · [Levels.LevelPoints](LevelPoints.lean) · [SingleLevel.LevelForms](../SingleLevel/LevelForms.lean)
 
 ## Files here
 
@@ -62,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Automorphisms | 1 | [Levels/LevelPoints](LevelPoints.lean) → [Automorphisms/LastLevelPoint](../Automorphisms/LastLevelPoint.lean) |
 | HolonomyTheorem.lean | 1 | [Levels/Main](Main.lean) → [MetabelianJets/HolonomyTheorem](../../HolonomyTheorem.lean) |
 | SingleLevel | 1 | [Levels/Basic](Basic.lean) → [SingleLevel/LevelForms](../SingleLevel/LevelForms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

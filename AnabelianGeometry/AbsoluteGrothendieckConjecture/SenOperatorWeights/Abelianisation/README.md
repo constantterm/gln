@@ -16,17 +16,63 @@ One exit from this directory is [Forms](Forms.lean), imported by [CompleteCurves
 
 [Abelianisation/Forms](Forms.lean) → [MarkedCuspVector/PlanePairing](../../CompleteCurvesLocalTheorem/MarkedCuspVector/PlanePairing.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Forms.lean](Forms.lean#L84) at line 84
+## Statement of `abelianisation_equivariant`
 
-~~~lean
-theorem ab_fac (hG : GalHypS p H0 F ρ) (hV : IsOpen (V : Set F)) (hab : ∀ i, IsHom p V fun y => ab y i)
-~~~
+In this directory, [Abelianisation.Forms](Forms.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L136) at line 136
+- $( \mathsf{hP} : \mathsf{Pair} \thinspace p \thinspace \rho \thinspace V \thinspace \mathsf{act} \thinspace \mathsf{ab} )$
 
-~~~lean
-theorem ab_main : Ab_Cut p := by
-~~~
+- $( \sigma : \mathsf{H0} )$
+
+- $( h \sigma : ( \sigma : \mathbf{N1} \thinspace p ) \in \mathsf{act} . G )$
+
+- $\lbrace v : F \rbrace$
+
+- $( \mathsf{hv} : v \in V )$
+
+Here $\mathbf{N1}$ denotes `padicInertiaSubgroup`.
+
+The conclusion is
+
+$$
+\mathsf{ab} \thinspace ( \rho \thinspace \sigma \thinspace v ) = \mathsf{acZ} \thinspace p \thinspace \mathsf{act} \thinspace \sigma \thinspace ( \mathsf{ab} \thinspace v )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem abelianisation_equivariant
+    (hP : Pair p ρ V act ab)
+    (σ : H0)
+    (hσ : (σ : padicInertiaSubgroup p) ∈ act.G)
+    {v : F}
+    (hv : v ∈ V) :
+    ab (ρ σ v) = acZ p act σ (ab v)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PresentationsHeisenberg"]
+    m1["Forms"]
+    m2["FiniteDimension"]
+    m3["WeightsOnInertia"]
+    m4["Main"]
+    m5["ModuleCocycle"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SupportOnEigenvectors.PresentationsHeisenberg](../../SecondMomentCircles/SupportOnEigenvectors/PresentationsHeisenberg.lean) · [Abelianisation.Forms](Forms.lean) · [OperatorExistence.FiniteDimension](../../SenOperatorSurfaceGroup/OperatorExistence/FiniteDimension.lean) · [PointExistence.WeightsOnInertia](../../SenDataSplitting/PointExistence/WeightsOnInertia.lean) · [Abelianisation.Main](Main.lean) · [Abelianisation.ModuleCocycle](ModuleCocycle.lean)
 
 ## Files here
 
@@ -63,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllJets | 1 | [Abelianisation/Forms](Forms.lean) → [TorsionPointJets/DirectionCoordinates](../../AllJets/TorsionPointJets/DirectionCoordinates.lean) |
 | AtEveryPrime | 1 | [Abelianisation/ModuleCocycle](ModuleCocycle.lean) → [Abelianisation/ModuleCocycle](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/SenOperatorWeights/Abelianisation/ModuleCocycle.lean) |
 | ClosedGroupsModuloCusps | 1 | [Abelianisation/ModuleCocycle](ModuleCocycle.lean) → [CuspClasses/MultiplicityMonotone](../../ClosedGroupsModuloCusps/CuspClasses/MultiplicityMonotone.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

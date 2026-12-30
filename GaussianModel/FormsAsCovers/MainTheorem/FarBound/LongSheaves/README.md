@@ -16,17 +16,51 @@ One exit from this directory is [SheafSequences/StripBound](SheafSequences/Strip
 
 [SheafSequences/StripBound](SheafSequences/StripBound.lean) → [MainTheorem/TorsionBound](../../MainTheorem/TorsionBound.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SheafSequences/StripBound.lean](SheafSequences/StripBound.lean#L176) at line 176
+## Statement of `Plain.mem`
 
-~~~lean
-theorem strips : EventuallyOnAllWings G fun _ _ _ _ _ _ w => HasStrips w := (ready G).mono fun C h _ =>
-~~~
+In this directory, [LongSheaves.UnitStrip](UnitStrip.lean#L94) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalTests/UniformPolynomialNorms.lean](LocalTests/UniformPolynomialNorms.lean#L278) at line 278
+- $\lbrace u \rbrace$
 
-~~~lean
-theorem exact_eq {X : Summit.Model P d} (F : Layers.Family X) {z V B} {k : List (Layers.Factor d m z V B)} {l : List (P → ℝ)} {L : List (LinePolynomialData d b)}
-~~~
+- $( h : \mathsf{Plain} \thinspace w \thinspace s \thinspace u )$
+
+- $( \mathsf{sound} : \mathsf{IsSound} \thinspace w )$
+
+The conclusion is
+
+$$
+0 \le u \to u \in X . \mathsf{lows} \thinspace ( \mathsf{pencils} \thinspace w )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Plain.mem
+    {u}
+    (h : Plain w s u)
+    (sound : IsSound w) :
+    0 ≤ u → u ∈ X.lows (pencils w)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LayerScale"]
+    m1["UnitStrip"]
+    m2["StableDegrees"]
+    m3["LargeRings"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[LongSheaves.LayerScale](LayerScale.lean) · [LongSheaves.UnitStrip](UnitStrip.lean) · [FactorSteps.StableDegrees](../Wild/Square/FactorSteps/StableDegrees.lean) · [FactorSteps.LargeRings](../Wild/Square/FactorSteps/LargeRings.lean)
 
 ## Subdirectories
 
@@ -98,5 +132,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | StableLattices | 7 | [LongSheaves/BoundReduction](BoundReduction.lean) → [TopClass/LevelDataExistence](../StableLattices/TopClass/LevelDataExistence.lean) |
 | Lift | 5 | [LocalTests/CuttingAndGluing](LocalTests/CuttingAndGluing.lean) → [Lift/TestsWithoutThickness](../Lift/TestsWithoutThickness.lean) |
 | TorsionSheavesShort | 4 | [LocalTests/Main](LocalTests/Main.lean) → [TorsionSheavesShort/Defs](../TorsionSheavesShort/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

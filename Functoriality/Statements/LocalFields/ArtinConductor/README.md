@@ -16,17 +16,49 @@ One exit from this directory is [Defs](Defs.lean), imported by [LocalFields/Weil
 
 [ArtinConductor/Defs](Defs.lean) → [WeilDeligneConductor/Defs](../WeilDeligneConductor/Defs.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L20) at line 20
+## Statement of `mem_inField`
 
-~~~lean
-structure EpsilonExponentProperties₂ : Prop where
-~~~
+In this directory, [ArtinConductor.HilbertDifferentFormula](HilbertDifferentFormula.lean#L190) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L10) at line 10
+- $\lbrace a : \mathsf{Qb} \rbrace$
 
-~~~lean
-theorem epsilonExponentArtinConductor_holds₂ : EpsilonExponentArtinConductor := artEpsOf epsF (quotOf ramificationGroupProperties_holds) (aIndOf ramificationGroupProperties_holds hilb) (chrOf epsF ramif…
-~~~
+Here $\mathbf{N1}$ denotes `LocalInertiaGroup`.
+
+The conclusion is
+
+$$
+a \in \mathsf{inField} \thinspace K \thinspace L \thinspace P \leftrightarrow a \in L \land \forall g \in \mathbf{N1} \thinspace K \thinspace P , g \thinspace a = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_inField
+    {a : Qb} :
+    a ∈ inField K L P ↔ a ∈ L ∧ ∀ g ∈ LocalInertiaGroup K P, g a = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["HilbertDifferentFormula"]
+    m2["FirstInequality"]
+    m3["GlobalStatement"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ArtinConductor.Defs](Defs.lean) · [ArtinConductor.HilbertDifferentFormula](HilbertDifferentFormula.lean) · [Reciprocity.FirstInequality](../../../SmallRank/ClassFieldTheory/Reciprocity/FirstInequality.lean) · [LandauSiegelZeros.GlobalStatement](../../../SmallRank/LFunctions/LandauSiegelZeros/GlobalStatement.lean) · [ArtinConductor.Main](Main.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | WeilDeligneConductor | 2 | [ArtinConductor/Defs](Defs.lean) → [WeilDeligneConductor/Defs](../WeilDeligneConductor/Defs.lean) |
 | Assembly | 1 | [ArtinConductor/Main](Main.lean) → [LocalGlobal/Conductors](../../Assembly/LocalGlobal/Conductors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

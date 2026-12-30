@@ -16,17 +16,45 @@ One exit from this directory is [Bounds](Bounds.lean), imported by [Foundations/
 
 [Volume/Bounds](Bounds.lean) → [Places/Volume](../Volume.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Bounds.lean](Bounds.lean#L109) at line 109
+## Statement of `mul_log_two_le_margin`
 
-~~~lean
-theorem sup_le [DecidableEq ι] (hS : A.Word S) (hS' : A.Word S') :
-~~~
+In this directory, [Volume.Bounds](Bounds.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Elements.lean](Elements.lean#L229) at line 229
+- $( m : \mathbb{N} )$
 
-~~~lean
-theorem deg_top : d.deg (⊤ : A.M.Sub ι) = 0 := by
-~~~
+The conclusion is
+
+$$
+m \cdot \mathsf{Real} . \mathsf{log} \thinspace 2 \le \mathsf{mg} \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mul_log_two_le_margin
+    (m : ℕ) :
+    m * Real.log 2 ≤ mg m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegerMatrices"]
+    m1["Bounds"]
+    m2["Places.Volume"]
+    m3["SharpDegree.Volume"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Volume.IntegerMatrices](IntegerMatrices.lean) · [Volume.Bounds](Bounds.lean) · [Places.Volume](../Volume.lean) · [SharpDegree.Volume](../../../NumberFields/RootDiscriminantBound/Degree/SharpDegree/Volume.lean)
 
 ## Files here
 
@@ -57,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | NumberFields | 2 | [Volume/Bounds](Bounds.lean) → [SharpDegree/Volume](../../../NumberFields/RootDiscriminantBound/Degree/SharpDegree/Volume.lean) |
 | Volume.lean | 1 | [Volume/Bounds](Bounds.lean) → [Places/Volume](../Volume.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

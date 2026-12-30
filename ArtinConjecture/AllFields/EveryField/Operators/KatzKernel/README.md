@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [EveryField/Opera
 
 [KatzKernel/Main](Main.lean) → [Operators/FaceKatz](../FaceKatz.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L103) at line 103
+## Statement of `dir_mem`
 
-~~~lean
-theorem exists_sign : ∃ u : ℤˣ, ∀ (A : Type) [CommRing A] [Algebra ℤ_[p] A] (φ : R →ₐ[ℤ_[p]] A) S,
-~~~
+In this directory, [KatzKernel.RadicalPeriods](RadicalPeriods.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FaceCoordinates.lean](FaceCoordinates.lean#L142) at line 142
+- $( d )$
 
-~~~lean
-theorem fibre_stable (ne : s ≠ []) {lo : Set J} {y} (h : y ∈ fibre P lo) : y ∈ stable P (s.map fun _ => vanish K K loᶜ) := by
-~~~
+The conclusion is
+
+$$
+\mathsf{shift} \thinspace X \thinspace ( \mathsf{dir} \thinspace d ) \in \mathsf{intRad} \thinspace K \thinspace a \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dir_mem
+    (d) :
+    shift X (dir d) ∈ intRad K a b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BlockMatrices"]
+    m1["RadicalPeriods"]
+    m2["Main"]
+    m3["SchwartzFunctions"]
+    m4["LocalityPullback"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[KernelFaces.BlockMatrices](../KernelFaces/BlockMatrices.lean) · [KatzKernel.RadicalPeriods](RadicalPeriods.lean) · [Tori.Main](../../../Complexes/OrdinaryChains/Tori/Main.lean) · [Locality.SchwartzFunctions](../../../Complexes/Boundary/Locality/SchwartzFunctions.lean) · [KatzKernel.LocalityPullback](LocalityPullback.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Boundary | 1 | [KatzKernel/FaceCoordinates](FaceCoordinates.lean) → [Boundary/KernelFaceBaseChange](../Boundary/KernelFaceBaseChange.lean) |
 | FaceKatz.lean | 1 | [KatzKernel/Main](Main.lean) → [Operators/FaceKatz](../FaceKatz.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

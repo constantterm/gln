@@ -16,17 +16,53 @@ One exit from this directory is [SaturationTransfer](SaturationTransfer.lean), i
 
 [WeilGroupCommutator/SaturationTransfer](SaturationTransfer.lean) → [CyclotomicCharacter/InducedEndomorphism](../../../ProPGrothendieckConjecture/AbsoluteGenusZero/CyclotomicCharacter/InducedEndomorphism.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SaturationTransfer.lean](SaturationTransfer.lean#L71) at line 71
+## Statement of `saturation_of_mem`
 
-~~~lean
-theorem saturation_Lv_comp {M : GaussModel b F} {τ : Au l → ConstantPreservingAut₃ Ω F} {S : Sv P r} (X : ModelInDiscsAtInfinity M τ S.C) (E : El P b a ε) {V : Type}
-~~~
+In this directory, [WeilGroupCommutator.ActionOnCover](ActionOnCover.lean#L78) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ActionOnCover.lean](ActionOnCover.lean#L83) at line 83
+- $\lbrace H : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem coverActionData_of_parts (hU4 : U4) (hU5 : U5) (hN1 : N1) : LatticesStableUnderActions := by
-~~~
+- $[ \mathsf{AddCommGroup} \thinspace H ]$
+
+- $( L : \mathsf{AddSubgroup} \thinspace H )$
+
+The conclusion is
+
+$$
+\forall j \in L , \mathsf{IsInSaturation} \thinspace L \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem saturation_of_mem
+    {H : Type}
+    [AddCommGroup H]
+    (L : AddSubgroup H) :
+    ∀ j ∈ L, IsInSaturation L j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SaturationPolynomial"]
+    m1["ActionOnCover"]
+    m2["Reduction"]
+    m3["Main"]
+    m4["UnipotenceIdentity"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[WeilGroupCommutator.SaturationPolynomial](SaturationPolynomial.lean) · [WeilGroupCommutator.ActionOnCover](ActionOnCover.lean) · [WeilGroupCommutator.Reduction](Reduction.lean) · [PeriodVanishing.Main](../../PadicHodgeTheory/PeriodVanishing/Main.lean) · [UnipotentTwist.UnipotenceIdentity](../UnipotentTwist/UnipotenceIdentity.lean)
 
 ## Files here
 
@@ -73,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 2 | [WeilGroupCommutator/ActionOnCover](ActionOnCover.lean) → [PicardFrobeniusEigenpart/MapOfPoint](../../Curves/PicardFrobeniusEigenpart/MapOfPoint.lean) |
 | PadicHodgeTheory | 2 | [WeilGroupCommutator/ActionOnCover](ActionOnCover.lean) → [PeriodVanishing/Main](../../PadicHodgeTheory/PeriodVanishing/Main.lean) |
 | ProPGrothendieckConjecture | 2 | [WeilGroupCommutator/SaturationTransfer](SaturationTransfer.lean) → [CyclotomicCharacter/InducedEndomorphism](../../../ProPGrothendieckConjecture/AbsoluteGenusZero/CyclotomicCharacter/InducedEndomorphism.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

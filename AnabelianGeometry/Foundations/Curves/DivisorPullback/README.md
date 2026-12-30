@@ -16,17 +16,50 @@ One exit from this directory is [Existence02](Existence02.lean), imported by [Cu
 
 [DivisorPullback/Existence02](Existence02.lean) → [DivisorPullbackPushforward/Pullback](../DivisorPullbackPushforward/Pullback.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Existence02.lean](Existence02.lean#L110) at line 110
+## Statement of `mx`
 
-~~~lean
-theorem divisorPullbackPrincipal_holds : DivisorPullbackPrincipal₂ := by
-~~~
+In this directory, [DivisorPullback.Explicit](Explicit.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PlaceBelow02.lean](PlaceBelow02.lean#L105) at line 105
+- $( e \thinspace x : \mathbb{Z} )$
 
-~~~lean
-theorem vBelowMap : PlaceBelowMapExists₂ := by
-~~~
+- $( \mathsf{he} : 0 \lt e )$
+
+The conclusion is
+
+$$
+\mathsf{max} \thinspace ( - ( e \cdot x ) ) \thinspace 0 = e \cdot \mathsf{max} \thinspace ( - x ) \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mx
+    (e x : ℤ)
+    (he : 0 < e) :
+    max (-(e * x)) 0 = e * max (-x) 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Existence02"]
+    m1["Explicit"]
+    m2["Degree02"]
+    m3["Degree"]
+    m4["DivisorDegree"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[DivisorPullback.Existence02](Existence02.lean) · [DivisorPullback.Explicit](Explicit.lean) · [DivisorPullback.Degree02](Degree02.lean) · [DivisorPullback.Degree](Degree.lean) · [Correspondences.DivisorDegree](../Correspondences/DivisorDegree.lean)
 
 ## Files here
 
@@ -74,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Correspondences | 5 | [DivisorPullback/AdditiveUnique02](AdditiveUnique02.lean) → [Correspondences/DivisorDegree](../Correspondences/DivisorDegree.lean) |
 | JetDeterminant | 4 | [DivisorPullback/Existence02](Existence02.lean) → [JetDeterminant/Main](../JetDeterminant/Main.lean) |
 | Assembly | 3 | [DivisorPullback/PlaceBelow](PlaceBelow.lean) → [FibreDifference/Main](../../Assembly/FibreDifference/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

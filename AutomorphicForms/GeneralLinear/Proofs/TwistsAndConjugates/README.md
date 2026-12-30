@@ -16,17 +16,47 @@ One exit from this directory is [EmbeddingDeterminant](EmbeddingDeterminant.lean
 
 [TwistsAndConjugates/EmbeddingDeterminant](EmbeddingDeterminant.lean) → [DeterminantOperators/Part01](../DeterminantOperators/Part01.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EmbeddingDeterminant.lean](EmbeddingDeterminant.lean#L23) at line 23
+## Statement of `gl_one_mul_comm₇`
 
-~~~lean
-theorem det_emb {n : ℕ} (g : GL (Fin n) A) :
-~~~
+In this directory, [TwistsAndConjugates.DeterminantMap](DeterminantMap.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DeterminantMap.lean](DeterminantMap.lean#L65) at line 65
+- $( x \thinspace y : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace 1 ) \thinspace A )$
 
-~~~lean
-theorem continuous_dt₂ [TopologicalSpace A] [IsTopologicalRing A] :
-~~~
+The conclusion is
+
+$$
+x \cdot y = y \cdot x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gl_one_mul_comm₇
+    (x y : GL (Fin 1) A) :
+    x * y = y * x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["DeterminantMap"]
+    m2["CharacterOnCosets"]
+    m3["CosetRepresentatives"]
+    m4["TwistCharacter"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[TwistsAndConjugates.Statement](../../TwistsAndConjugates/Statement.lean) · [TwistsAndConjugates.DeterminantMap](DeterminantMap.lean) · [TwistsAndConjugates.CharacterOnCosets](CharacterOnCosets.lean) · [HeckeOperators.CosetRepresentatives](../EigenvectorFromZeros/HeckeOperators/CosetRepresentatives.lean) · [LocalParameter.TwistCharacter](../ArchimedeanParameters/LocalParameter/TwistCharacter.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InducedSystems | 4 | [TwistsAndConjugates/CentralCharacter](CentralCharacter.lean) → [InducedSystems/Main](../../InducedSystems/Main.lean) |
 | AdelicAnalysis | 3 | [TwistsAndConjugates/CentralRestriction](CentralRestriction.lean) → [Ideles/CircleHomomorphisms](../AdelicAnalysis/Ideles/CircleHomomorphisms.lean) |
 | ArchimedeanParameters | 3 | [TwistsAndConjugates/Conjugates](Conjugates.lean) → [LocalParameter/Conjugate](../ArchimedeanParameters/LocalParameter/Conjugate.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -14,6 +14,50 @@ One exit from this directory is [All](All.lean), imported by [ThetaFunctions/Pri
 
 [Assembly/All](All.lean) → [PrincipalTorus/TorsionField](../PrincipalTorus/TorsionField.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
+## Statement of `ex_two_mul_rat_eq_one_iff`
+
+In a related module on the import path, [ThetaModels.SelfDualLattice](../ThetaModels/SelfDualLattice.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( t : \mathbb{Q} )$
+
+The conclusion is
+
+$$
+\mathsf{ex} \thinspace ( 2 \cdot t : \mathbb{Q} ) = 1 \leftrightarrow \exists z : \mathbb{Z} , t = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex_two_mul_rat_eq_one_iff
+    (t : ℚ) :
+    ex (2 * t : ℚ) = 1 ↔ ∃ z : ℤ, t = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SelfDualLattice"]
+    m1["All"]
+    m2["Part02"]
+    m3["Law"]
+    m4["AdditionLaw"]
+    m5["Lemmas"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m4 --> m1
+    m1 --> m5
+```
+
+[ThetaModels.SelfDualLattice](../ThetaModels/SelfDualLattice.lean) · [Assembly.All](All.lean) · [EmbeddedTorus.Part02](../EmbeddedTorus/Part02.lean) · [Polarisation.Law](../Polarisation/Law.lean) · [AlgebraicTheta.AdditionLaw](../AlgebraicTheta/AdditionLaw.lean) · [Assembly.Lemmas](Lemmas.lean)
+
 ## Files here
 
 Imports precede their local users. The last column gives one local dependency when available, otherwise a project dependency or an external import.
@@ -49,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Meromorphic | 6 | [Assembly/Lemmas](Lemmas.lean) → [Meromorphic/CompactDomain](../Meromorphic/CompactDomain.lean) |
 | Exponential | 3 | [Assembly/Lemmas](Lemmas.lean) → [Exponential/Conjugate](../Exponential/Conjugate.lean) |
 | TorusEmbedding | 3 | [Assembly/Lemmas](Lemmas.lean) → [TorusEmbedding/ClosedSubgroupLines](../TorusEmbedding/ClosedSubgroupLines.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

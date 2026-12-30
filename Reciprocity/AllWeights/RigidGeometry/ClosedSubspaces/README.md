@@ -16,17 +16,49 @@ One exit from this directory is [LeftAdjoint](LeftAdjoint.lean), imported by [Al
 
 [ClosedSubspaces/LeftAdjoint](LeftAdjoint.lean) → [DeRham/PeriodSheafDefs](../../../../Results/AllFields/DeRham/PeriodSheafDefs.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LeftAdjoint.lean](LeftAdjoint.lean#L33) at line 33
+## Statement of `torsionFree`
 
-~~~lean
-theorem exists_adj [IsClosedImmersion e] (he : e ≫ π = f) : ∃ (L : TestObjectOverScheme (io p) π ⥤ TestObjectOverScheme (io p) f) (adj : L ⊣ ClosedSubschemeFunctor he), ∀ c,
-~~~
+In this directory, [ClosedSubspaces.IdempotentQuotient](IdempotentQuotient.lean#L88) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LeftAdjointGeneralBase.lean](LeftAdjointGeneralBase.lean#L33) at line 33
+- $( h : \forall x , w \cdot x = 0 \to x = 0 )$
 
-~~~lean
-theorem adj [IsClosedImmersion e] (he : e ≫ π = f) (h1 : ι.comp (RingHom.id R₀) = ι) (h2 : e ≫ π = f ≫ UnitarySimilitudeShimura.spectrumMap₂ (RingHom.id R₀)) :
-~~~
+- $( x : Q )$
+
+- $( \mathsf{hx} : \pi \thinspace w \cdot x = 0 )$
+
+The conclusion is
+
+$$
+x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem torsionFree
+    (h : ∀ x, w * x = 0 → x = 0)
+    (x : Q)
+    (hx : π w * x = 0) :
+    x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IdempotentQuotient"]
+    m1["StronglyZariskiClosed"]
+    m2["LeftAdjoint"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[ClosedSubspaces.IdempotentQuotient](IdempotentQuotient.lean) · [ClosedSubspaces.StronglyZariskiClosed](StronglyZariskiClosed.lean) · [ClosedSubspaces.LeftAdjoint](LeftAdjoint.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | PadicHodgeTheory | 1 | [ClosedSubspaces/LeftAdjoint](LeftAdjoint.lean) → [PeriodSheaf/TensorDefs](../../PadicHodgeTheory/PeriodSheaf/TensorDefs.lean) |
 | Results | 1 | [ClosedSubspaces/LeftAdjoint](LeftAdjoint.lean) → [DeRham/PeriodSheafDefs](../../../../Results/AllFields/DeRham/PeriodSheafDefs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

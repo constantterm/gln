@@ -16,17 +16,48 @@ One exit from this directory is [Statement](Statement.lean), imported by [EveryF
 
 [NormalisedFiltration/Statement](Statement.lean) → [RankInduction/GaugeSlice](../../../AllFields/EveryField/RankInduction/GaugeSlice.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L98) at line 98
+## Statement of `uniserial_ordinaryBlockComponent`
 
-~~~lean
-theorem ladder_gauge (H : LadderSegmentFamilies 𝔜 I) (r : Reached 𝔜 I 𝔩) (γ : ∀ v : DistinguishedWildPrimes D, Dec v.1.1)
-~~~
+In a related module on the import path, [RankInduction.BlockSpace](../../../AllFields/EveryField/RankInduction/BlockSpace.lean#L16) gives the following theorem. Section variables and instances remain in scope.
 
-From [NormalField.lean](NormalField.lean#L10) at line 10
+Here $\mathbf{N1}$ denotes `ordinaryBlockComponent`.
 
-~~~lean
-theorem exists_field_gauge (H : LadderSegmentFamilies 𝔜 I) (U : Uniserial 𝔩) (hV : IsLocal V 𝔩) (m0 : 0 < m)
-~~~
+The conclusion is
+
+$$
+\mathsf{Uniserial} \thinspace ( \mathbf{N1} \thinspace O \thinspace D )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem uniserial_ordinaryBlockComponent :
+    Uniserial (ordinaryBlockComponent O D)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BlockSpace"]
+    m1["RegularParameters"]
+    m2["Main"]
+    m3["Statement"]
+    m4["ConstantRibbon"]
+    m5["Loci"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m5 --> m0
+```
+
+[RankInduction.BlockSpace](../../../AllFields/EveryField/RankInduction/BlockSpace.lean) · [NormalisedFiltration.RegularParameters](RegularParameters.lean) · [GaugeRegularParameters.Main](../GaugeRegularParameters/Main.lean) · [NormalisedFiltration.Statement](Statement.lean) · [NormalisedFiltration.ConstantRibbon](ConstantRibbon.lean) · [RankInduction.Loci](../../../AllFields/EveryField/RankInduction/Loci.lean)
 
 ## Files here
 
@@ -59,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [NormalisedFiltration/Statement](Statement.lean) → [RankInduction/GaugeSlice](../../../AllFields/EveryField/RankInduction/GaugeSlice.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

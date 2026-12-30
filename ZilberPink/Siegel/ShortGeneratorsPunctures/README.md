@@ -16,17 +16,44 @@ One exit from this directory is [Part05](Part05.lean), imported by [HeightBound/
 
 [ShortGeneratorsPunctures/Part05](Part05.lean) → [GenericPoint/Geometry](../HeightBound/GenericPoint/Geometry.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Part05.lean](Part05.lean#L106) at line 106
+## Statement of `steps_zero`
 
-~~~lean
-theorem shortGenerators_holds : ShortGeneratorsOfParts := by
-~~~
+In this directory, [ShortGeneratorsPunctures.CoveringSections](CoveringSections.lean#L11) gives the following theorem. Section variables and instances remain in scope.
 
-From [HankelDiscriminant.lean](HankelDiscriminant.lean#L147) at line 147
+The conclusion is
 
-~~~lean
-theorem hankelDiscriminant_holds : DiscriminantOnLine := by
-~~~
+$$
+\mathsf{Steps} \thinspace r \thinspace 0 \thinspace a \thinspace b \leftrightarrow a = b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem steps_zero :
+    Steps r 0 a b ↔ a = b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ShortGeneratorStatements"]
+    m1["CoveringSections"]
+    m2["Part02"]
+    m3["HankelDiscriminant"]
+    m4["Part04"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[HeightBound.ShortGeneratorStatements](../HeightBound/ShortGeneratorStatements.lean) · [ShortGeneratorsPunctures.CoveringSections](CoveringSections.lean) · [ShortGeneratorsPunctures.Part02](Part02.lean) · [ShortGeneratorsPunctures.HankelDiscriminant](HankelDiscriminant.lean) · [ShortGeneratorsPunctures.Part04](Part04.lean)
 
 ## Files here
 
@@ -58,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | HeightBound | 5 | [ShortGeneratorsPunctures/HankelDiscriminant](HankelDiscriminant.lean) → [GenericPoint/Geometry](../HeightBound/GenericPoint/Geometry.lean) |
 | SiegelEffective | 2 | [ShortGeneratorsPunctures/Part03](Part03.lean) → [EffectiveHeightGeometry/Part01](../../SiegelEffective/EffectiveHeightGeometry/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

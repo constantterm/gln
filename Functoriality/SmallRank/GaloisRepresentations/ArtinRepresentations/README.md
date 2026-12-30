@@ -16,17 +16,60 @@ One exit from this directory is [LocalParameters](LocalParameters.lean), importe
 
 [ArtinRepresentations/LocalParameters](LocalParameters.lean) → [Functoriality/ArtinAutomorphy](../../Statements/Functoriality/ArtinAutomorphy.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalParameters.lean](LocalParameters.lean#L220) at line 220
+## Statement of `mem_galoisGroup_of_isConjAt`
 
-~~~lean
-theorem even (H : Hyp (WeilDeligneTheory.world R)) (A : ArtinMapCompatible R) (hc : Chebotarev) {L : TotallyRealSubfield} (hg : SymmetricPowerDeduction.Gal F L)
-~~~
+In this directory, [ArtinRepresentations.LocalParameters](LocalParameters.lean#L27) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [QuadraticTwist.lean](QuadraticTwist.lean#L109) at line 109
+- $\lbrace v : \mathbf{N1} \thinspace F \rbrace$
 
-~~~lean
-theorem exists_hecke_of_finite_order_character (C : CFT) (BF : T.LocalComponentsAdmissible) (BI : T.LocInf) (H : LocalLanglandsGL) {χ : GG K →* ℂˣ} {M : Fld}
-~~~
+- $\lbrace c : G \rbrace$
+
+- $( h : \mathsf{IsConjAt} \thinspace F . K \thinspace v \thinspace c )$
+
+- $( L : \mathbf{N2} )$
+
+Here $\mathbf{N1}$ denotes `TotallyRealFieldInfinitePlace`, $\mathbf{N2}$ denotes `TotallyRealSubfield`.
+
+The conclusion is
+
+$$
+c \in \mathsf{GG} \thinspace L
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mem_galoisGroup_of_isConjAt
+    {v : TotallyRealFieldInfinitePlace F}
+    {c : G}
+    (h : IsConjAt F.K v c)
+    (L : TotallyRealSubfield) :
+    c ∈ GG L
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ArtinCharacters"]
+    m1["LocalParameters"]
+    m2["Statement"]
+    m3["RamanujanSelberg"]
+    m4["QuadraticTwist"]
+    m5["ArtinAutomorphy"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[HeckeCharacters.ArtinCharacters](../../ClassFieldTheory/HeckeCharacters/ArtinCharacters.lean) · [ArtinRepresentations.LocalParameters](LocalParameters.lean) · [WeilDeligne.Statement](../WeilDeligne/Statement.lean) · [SymmetricPowerDeduction.RamanujanSelberg](../../AutomorphicForms/SymmetricPowerDeduction/RamanujanSelberg.lean) · [ArtinRepresentations.QuadraticTwist](QuadraticTwist.lean) · [Functoriality.ArtinAutomorphy](../../Statements/Functoriality/ArtinAutomorphy.lean)
 
 ## Files here
 
@@ -56,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 2 | [ArtinRepresentations/LocalParameters](LocalParameters.lean) → [TotallyRealFunctoriality/ArtinLocalParameters](../../AutomorphicForms/TotallyRealFunctoriality/ArtinLocalParameters.lean) |
 | Statements | 2 | [ArtinRepresentations/LocalParameters](LocalParameters.lean) → [Functoriality/ArtinAutomorphy](../../Statements/Functoriality/ArtinAutomorphy.lean) |
 | PadicGroups | 1 | [ArtinRepresentations/QuadraticTwist](QuadraticTwist.lean) → [LocalLanglands/VirtualAtSplitPlaces](../../PadicGroups/LocalLanglands/VirtualAtSplitPlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

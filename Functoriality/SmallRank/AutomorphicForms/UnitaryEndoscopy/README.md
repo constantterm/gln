@@ -16,17 +16,55 @@ One exit from this directory is [RankOneForms](RankOneForms.lean), imported by [
 
 [UnitaryEndoscopy/RankOneForms](RankOneForms.lean) → [Polarisable/Main](../../GaloisRepresentations/Polarisable/Main.lean) → [Conclusions/Automorphy](../../../../Reciprocity/FontaineMazur/Conclusions/Automorphy.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RankOneForms.lean](RankOneForms.lean#L590) at line 590
+## Statement of `rc_sph`
 
-~~~lean
-theorem pos_of {F : CharactersWithLocalConditions.Fld} [NumberField F] [IsTotallyReal F] (h : F ≤ L) (hN : 0 < N) {P : Cusp L (Fin N)} {ω : Hecke F}
-~~~
+In this directory, [UnitaryEndoscopy.ConjugatePlace](ConjugatePlace.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConjugatePlace.lean](ConjugatePlace.lean#L132) at line 132
+- $( h : \mathsf{cP} \thinspace u = w )$
 
-~~~lean
-theorem conjugatePlaceReduction_holds : ConjugatePlaceReduction := fun h0 hR G E _ _ N 𝔅 _ _ _ _ _ A q hN M Y w ρ hw hL => by
-~~~
+- $( h^{\prime} : \mathsf{cP} \thinspace w = u )$
+
+- $\lbrace \rho : \mathsf{Rp} \thinspace ( \mathsf{GLv} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace w ) \rbrace$
+
+The conclusion is
+
+$$
+( \mathsf{rc} \thinspace h \thinspace \rho ) . \mathsf{Sph} \leftrightarrow \rho . \mathsf{Sph}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rc_sph
+    (h : cP u = w)
+    (h' : cP w = u)
+    {ρ : Rp (GLv (Fin N) w)} :
+    (rc h ρ).Sph ↔ ρ.Sph
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnramifiedSupports"]
+    m1["UnitaryEndoscopy.<br/>ConjugatePlace"]
+    m2["SplitPlaceLevels"]
+    m3["UnitaryDefinitions.<br/>ConjugatePlace"]
+    m4["DefiniteGroup"]
+    m5["WeightZero"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CyclicBaseChange.UnramifiedSupports](../CyclicBaseChange/UnramifiedSupports.lean) · [UnitaryEndoscopy.ConjugatePlace](ConjugatePlace.lean) · [DefiniteUnitary.SplitPlaceLevels](../DefiniteUnitary/SplitPlaceLevels.lean) · [UnitaryDefinitions.ConjugatePlace](../UnitaryDefinitions/ConjugatePlace.lean) · [UnitaryGroups.DefiniteGroup](../../Assembly/UnitaryGroups/DefiniteGroup.lean) · [Crystallinity.WeightZero](../../GaloisRepresentations/Crystallinity/WeightZero.lean)
 
 ## Files here
 
@@ -64,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CohomologyU22 | 7 | [UnitaryEndoscopy/AscentDescent](AscentDescent.lean) → [CohomologyU22/ExpansionComparison](../CohomologyU22/ExpansionComparison.lean) |
 | GaloisRepresentations | 5 | [UnitaryEndoscopy/RankOneForms](RankOneForms.lean) → [Polarisable/Main](../../GaloisRepresentations/Polarisable/Main.lean) |
 | Assembly | 4 | [UnitaryEndoscopy/AscentDescent](AscentDescent.lean) → [UnitaryGroups/DefiniteGroup](../../Assembly/UnitaryGroups/DefiniteGroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

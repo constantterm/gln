@@ -16,17 +16,58 @@ One exit from this directory is [Part02](Part02.lean), imported by [AbsoluteGrot
 
 [Triviality/Part02](Part02.lean) → [VertexKernelTriviality/GroupsAndGraphSystems](../../GroupsAndGraphSystems.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part02.lean](Part02.lean#L78) at line 78
+## Statement of `ch0_two`
 
-~~~lean
-theorem ch0_two (p : ℕ) [Fact p.Prime] (hZ : LeglessGraphSystems.Z_Cut p) (hC : LeglessGraphSystems.CentraliserTheorem) : LeglessGraphSystems.VertexKernelSecondStep p := by
-~~~
+In this directory, [Triviality.Part02](Part02.lean#L78) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part04.lean](Part04.lean#L10) at line 10
+- $( p : \mathbb{N} )$
 
-~~~lean
-theorem ch0_four (p : ℕ) [Fact p.Prime] (hCo : Core_Cut p) (hU : Ult_Cut p) (hC : Cnt_Cut p) (hPE : PrimeToLPowerHasPPowerOrder p)
-~~~
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+- $( \mathsf{hZ} : \mathbf{N1} . \mathbf{N2} \thinspace p )$
+
+- $( \mathsf{hC} : \mathbf{N1} . \mathbf{N3} )$
+
+Here $\mathbf{N1}$ denotes `LeglessGraphSystems`, $\mathbf{N2}$ denotes `Z_Cut`, $\mathbf{N3}$ denotes `CentraliserTheorem`, $\mathbf{N4}$ denotes `VertexKernelSecondStep`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathbf{N4} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ch0_two
+    (p : ℕ)
+    [Fact p.Prime]
+    (hZ : LeglessGraphSystems.Z_Cut p)
+    (hC : LeglessGraphSystems.CentraliserTheorem) :
+    LeglessGraphSystems.VertexKernelSecondStep p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CommonKernel"]
+    m1["Part02"]
+    m2["FixedLifts"]
+    m3["LevelLemmas"]
+    m4["GroupsAndGraphSystems"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CommonVertexKernel.CommonKernel](../../CommonVertexKernel/CommonKernel.lean) · [Triviality.Part02](Part02.lean) · [FixedLifts.FixedLifts](../../FixedLifts/FixedLifts.lean) · [VertexKernelTriviality.LevelLemmas](../../LevelLemmas.lean) · [VertexKernelTriviality.GroupsAndGraphSystems](../../GroupsAndGraphSystems.lean)
 
 ## Files here
 
@@ -58,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GroupsAndGraphSystems.lean | 2 | [Triviality/Part02](Part02.lean) → [VertexKernelTriviality/GroupsAndGraphSystems](../../GroupsAndGraphSystems.lean) |
 | ExtensionToKernel.lean | 1 | [Triviality/Part05](Part05.lean) → [Chains/ExtensionToKernel](../ExtensionToKernel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

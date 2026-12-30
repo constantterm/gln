@@ -16,17 +16,50 @@ One exit from this directory is [Marks/Defs](Marks/Defs.lean), imported by [Loca
 
 [Marks/Defs](Marks/Defs.lean) → [Towers/Unitary](../Local/Towers/Unitary.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Marks/Defs.lean](Marks/Defs.lean#L126) at line 126
+## Statement of `relVal_le_of_dist_le`
 
-~~~lean
-theorem IsExactCover.isCover {𝓠} (h : V.IsExactCover G 𝓠) : V.IsCover G 𝓠 :=
-~~~
+In this subtree, [Marks.MarksNearFrobenius](Marks/MarksNearFrobenius.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Cover/Filtration.lean](Cover/Filtration.lean#L182) at line 182
+- $\lbrace S \thinspace T : G . \mathsf{Sub} \rbrace$
 
-~~~lean
-theorem Separates.iUnion {ι : Type*} [Countable ι] {N : ι → Set K} (hp : p.Prime) (h : ∀ i, V.Separates G p (N i)) :
-~~~
+- $( h : \mathsf{dist} \thinspace S \thinspace T \le \varepsilon )$
+
+The conclusion is
+
+$$
+\mathsf{relVal} \thinspace S \thinspace T \le \varepsilon \land \mathsf{relVal} \thinspace T \thinspace S \le \varepsilon
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem relVal_le_of_dist_le
+    {S T : G.Sub}
+    (h : dist S T ≤ ε) :
+    relVal S T ≤ ε ∧ relVal T S ≤ ε
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrobeniusFilter"]
+    m1["MarksNearFrobenius"]
+    m2["Marks"]
+    m3["FunctionLattice"]
+    m4["RationalIntegral"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Marks.FrobeniusFilter](Marks/FrobeniusFilter.lean) · [Marks.MarksNearFrobenius](Marks/MarksNearFrobenius.lean) · [JointGroup.Marks](JointGroup/Marks.lean) · [Cover.FunctionLattice](Cover/FunctionLattice.lean) · [Marks.RationalIntegral](Marks/RationalIntegral.lean)
 
 ## Subdirectories
 
@@ -82,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Character | 5 | [Cover/Filtration](Cover/Filtration.lean) → [Sheets/Main](../Character/Cover/Sheets/Main.lean) |
 | FineMarks | 5 | [MonodromyGroup/Main](Main.lean) → [Trace/SheetsExist](../FineMarks/Trace/SheetsExist.lean) |
 | Local | 5 | [Cover/Quotient](Cover/Quotient.lean) → [Towers/JointMarks](../Local/Towers/JointMarks.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

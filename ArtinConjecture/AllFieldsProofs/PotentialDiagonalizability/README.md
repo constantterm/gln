@@ -16,17 +16,52 @@ One exit from this directory is [DeRhamDensity/CoordinateDensity](DeRhamDensity/
 
 [DeRhamDensity/CoordinateDensity](DeRhamDensity/CoordinateDensity.lean) → [AuxiliaryFieldConstruction/Density](../RankInduction/AuxiliaryFieldConstruction/Density.lean) → … 9 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [DeRhamDensity/CoordinateDensity.lean](DeRhamDensity/CoordinateDensity.lean#L27) at line 27
+## Statement of `exists_inv`
 
-~~~lean
-theorem exists_smooth_fixed_approx {M : IntermediateField ℚ_[p] (Qp p)} (hE : ExInt M) {u U V : BdRPlus p} (hUV : U * V = 1) (hu : xiBdRPlus p = u * U)
-~~~
+In this subtree, [CrystallineDatumExistence.Basic](CrystallineDatumExistence/Basic.lean#L91) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DeRhamDensity/InvariantUniformiser.lean](DeRhamDensity/InvariantUniformiser.lean#L103) at line 103
+- $\lbrace E : \mathbf{N1} \thinspace p \rbrace$
 
-~~~lean
-theorem unif_assoc {𝒦 : IntermediateField ℚ_[p] (Qp p)} {π : Qp p} {x : Fl p} (h : CompatibleRootsHypotheses 𝒦 π x) :
-~~~
+- $( \sigma : \mathsf{Sg} \thinspace E )$
+
+Here $\mathbf{N1}$ denotes `PadicCoeffField`.
+
+The conclusion is
+
+$$
+\exists \gamma : \Gamma \thinspace p , \forall a : E , \gamma \thinspace ( \sigma \thinspace a ) = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_inv
+    {E : PadicCoeffField p}
+    (σ : Sg E) :
+    ∃ γ : Γ p, ∀ a : E, γ (σ a) = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Admissible<br/>Representations.Main"]
+    m1["Basic"]
+    m2["BreuilKisinModules.Main"]
+    m3["Frame"]
+    m4["CrystallineDatum<br/>Existence.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AdmissibleRepresentations.Main](../../../Functoriality/SmallRank/PadicHodgeTheory/AdmissibleRepresentations/Main.lean) · [CrystallineDatumExistence.Basic](CrystallineDatumExistence/Basic.lean) · [BreuilKisinModules.Main](../../../Functoriality/SmallRank/PadicHodgeTheory/BreuilKisinModules/Main.lean) · [AuxiliaryFields.Frame](../RankInduction/PotentialDiagonalizability/AuxiliaryFields/Frame.lean) · [CrystallineDatumExistence.Main](CrystallineDatumExistence/Main.lean)
 
 ## Subdirectories
 
@@ -125,5 +160,3 @@ theorem unif_assoc {𝒦 : IntermediateField ℚ_[p] (Qp p)} {π : Qp p} {x : Fl
 | --- | ---: | --- |
 | RankInduction | 96 | [DeRhamDensity/CoordinateDensity](DeRhamDensity/CoordinateDensity.lean) → [AuxiliaryFieldConstruction/Density](../RankInduction/AuxiliaryFieldConstruction/Density.lean) |
 | AllFields | 10 | [IdempotentPermutation/GaloisAction](IdempotentPermutation/GaloisAction.lean) → [LocalPath/SmithForm](../../AllFields/EveryField/Automorphy/LocalPath/SmithForm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

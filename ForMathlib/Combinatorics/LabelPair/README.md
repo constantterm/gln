@@ -16,11 +16,52 @@ One exit from this directory is [Defs](Defs.lean), imported by [Analysis/WeylInt
 
 [LabelPair/Defs](Defs.lean) → [WeylIntegration/Defs](../../Analysis/WeylIntegration/Defs.lean) → … 12 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L9) at line 9
+## Statement of `Herm.isHermitian`
 
-~~~lean
-abbrev LabelPair (q : ℕ) : Type := {e : Fin q × Fin q // e.1 < e.2}
-~~~
+In a related module on the import path, [WeylIntegration.Defs](../../Analysis/WeylIntegration/Defs.lean#L95) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace n : \mathbb{N} \rbrace$
+
+- $( H : \mathsf{Herm} \thinspace n )$
+
+The conclusion is
+
+$$
+( H : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace \mathbb{C} ) . \mathsf{IsHermitian}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Herm.isHermitian
+    {n : ℕ}
+    (H : Herm n) :
+    (H : Matrix (Fin n) (Fin n) ℂ).IsHermitian
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LabelPair.Defs"]
+    m1["WeylIntegration.Defs"]
+    m2["Complements"]
+    m3["DiagonalTorus"]
+    m4["Laurent"]
+    m5["Proof.Defs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LabelPair.Defs](Defs.lean) · [WeylIntegration.Defs](../../Analysis/WeylIntegration/Defs.lean) · [ForMathlib.Complements](../../Complements.lean) · [WeylIntegration.DiagonalTorus](../../Analysis/WeylIntegration/DiagonalTorus.lean) · [SphericalFunctions.Laurent](../../NumberTheory/SphericalFunctions/Laurent.lean) · [Proof.Defs](../../Analysis/WeylIntegration/Proof/Defs.lean)
 
 ## Files here
 
@@ -37,5 +78,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Analysis | 1 | [LabelPair/Defs](Defs.lean) → [WeylIntegration/Defs](../../Analysis/WeylIntegration/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

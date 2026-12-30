@@ -16,17 +16,45 @@ One exit from this directory is [SurfaceMultiplicities](SurfaceMultiplicities.le
 
 [Ideals/SurfaceMultiplicities](SurfaceMultiplicities.lean) → [Congruence/AlgebraicClasses](../../../Congruence/AlgebraicClasses.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SurfaceMultiplicities.lean](SurfaceMultiplicities.lean#L12) at line 12
+## Statement of `rk_le`
 
-~~~lean
-theorem nonempty_multiplicity (top : v.field = ⊤) : Nonempty (Multiplicity v.variety) := ⟨(v.whole top).multiplicity⟩
-~~~
+In this directory, [Ideals.Monomials](Monomials.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LetterColength.lean](LetterColength.lean#L78) at line 78
+- $( s : \mathsf{Special} \thinspace j \thinspace c \thinspace A \thinspace Y )$
 
-~~~lean
-theorem Separates.le_colength (x : Separates v ε X) (top : v.field = ⊤) (small : tsupport ψ ⊆ S.nhd) (thin : S.bound * ψ.peak ≤ 1)
-~~~
+The conclusion is
+
+$$
+\mathsf{Cut} \thinspace j \thinspace c \thinspace A \thinspace Y \thinspace U \thinspace V \to \mathsf{rk} \thinspace U \le \mathsf{rk} \thinspace V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rk_le
+    (s : Special j c A Y) :
+    Cut j c A Y U V → rk U ≤ rk V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Independence"]
+    m1["Monomials"]
+    m2["Point"]
+    m3["RankSpecialisation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Sites.Independence](../../../../Foundations/Sites/Independence.lean) · [Ideals.Monomials](Monomials.lean) · [RichFields.Point](../../../../MaassForms/RichFields/Point.lean) · [Ideals.RankSpecialisation](RankSpecialisation.lean)
 
 ## Files here
 
@@ -81,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Congruence | 1 | [Ideals/SurfaceMultiplicities](SurfaceMultiplicities.lean) → [Congruence/AlgebraicClasses](../../../Congruence/AlgebraicClasses.lean) |
 | Main.lean | 1 | [Ideals/TubeComparison](TubeComparison.lean) → [Multiplicity/Main](../Main.lean) |
 | MultiplicityLaws.lean | 1 | [Ideals/Defs](Defs.lean) → [GaussPoints/MultiplicityLaws](../../MultiplicityLaws.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

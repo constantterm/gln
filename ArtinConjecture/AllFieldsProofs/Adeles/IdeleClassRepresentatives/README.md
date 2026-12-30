@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/KatzM
 
 [IdeleClassRepresentatives/Main](Main.lean) → [KatzMeasure/ExistenceFromCocycle](../../LFunctions/KatzMeasure/ExistenceFromCocycle.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `mem_integralGLOne_iff_valued_eq_one`
 
-~~~lean
-theorem ArtinAllFieldsProofs.Z.X.headData_holds : ArtinAllFieldsProofs.Z.X.HeadData := by
-~~~
+In this directory, [IdeleClassRepresentatives.CongruenceSubgroup](CongruenceSubgroup.lean#L13) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CongruenceSubgroup.lean](CongruenceSubgroup.lean#L150) at line 150
+- $( w : \mathbf{N1} \thinspace K )$
 
-~~~lean
-lemma isOpenIn_congruenceSubgroup {m : K} (hm : m ≠ 0) (hγ : γ = w₀.valuation K m) : ArtinAllFieldsProofs.Z.X.IsOpenIn (uA w₀ γ) := by
-~~~
+- $( g : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace 1 ) \thinspace ( w . \mathsf{adicCompletion} \thinspace K ) )$
+
+Here $\mathbf{N1}$ denotes `FinitePlaceType`, $\mathbf{N2}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+g \in \mathbf{N2} . \mathsf{KO} \thinspace w \thinspace 1 \leftrightarrow \mathsf{Valued} . v \thinspace ( g . \mathsf{val} \thinspace 0 \thinspace 0 ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mem_integralGLOne_iff_valued_eq_one
+    (w : FinitePlaceType K)
+    (g : GL (Fin 1) (w.adicCompletion K)) :
+    g ∈ RamanujanSelberg.KO w 1 ↔ Valued.v (g.val 0 0) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Adele"]
+    m1["CongruenceSubgroup"]
+    m2["Profiniteness"]
+    m3["IdeleClass<br/>Representatives"]
+    m4["WeakApproximation"]
+    m5["LocalTestFunctions"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[KroneckerCocycle.Adele](../../../SolubleLayers/ZetaCocycles/KroneckerCocycle/Adele.lean) · [IdeleClassRepresentatives.CongruenceSubgroup](CongruenceSubgroup.lean) · [KatzUniqueness.Profiniteness](../../LFunctions/KatzUniqueness/Profiniteness.lean) · [KatzMeasureConstruction.IdeleClassRepresentatives](../../Statements/KatzMeasureConstruction/IdeleClassRepresentatives.lean) · [IdeleClassRepresentatives.WeakApproximation](WeakApproximation.lean) · [TateZetaIntegral.LocalTestFunctions](../../LFunctions/TateZetaIntegral/LocalTestFunctions.lean)
 
 ## Files here
 
@@ -56,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LFunctions | 2 | [IdeleClassRepresentatives/Main](Main.lean) → [KatzMeasure/ExistenceFromCocycle](../../LFunctions/KatzMeasure/ExistenceFromCocycle.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [GaussianModel/Ra
 
 [GramIntersectionMatrix/Main](Main.lean) → [Ramanujan/Main](../Main.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L159) at line 159
+## Statement of `generic_le_iff`
 
-~~~lean
-theorem Tube.Setup.genericTempered (𝔖 : Setup) [IsGround 𝔖.k] (two : 2 ≤ 𝔖.m) : GenericTempered 𝔖.F.O 𝔖.F.K (𝔖.m + 1) := by
-~~~
+In this directory, [GramIntersectionMatrix.SmoothComponents](SmoothComponents.lean#L128) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SmoothComponents.lean](SmoothComponents.lean#L236) at line 236
+- $( h : A . \mathsf{Window} \thinspace B )$
 
-~~~lean
-theorem meet_reduced (h : ((A ⊔ B).scale 1).Window (A ⊓ B)) (l : C.generic ((A ⊔ B).scale 1) (A ⊓ B) ≤ x) :
-~~~
+The conclusion is
+
+$$
+C . \mathsf{generic} \thinspace A \thinspace B \le x \leftrightarrow x \in C . \mathsf{unif} . \mathsf{image} \thinspace A \thinspace B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem generic_le_iff
+    (h : A.Window B) :
+    C.generic A B ≤ x ↔ x ∈ C.unif.image A B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ComponentIntersection"]
+    m1["SmoothComponents"]
+    m2["LatticeCount"]
+    m3["IntersectionNumber"]
+    m4["ProjectiveSpaceLoop"]
+    m5["SupersingularCycles"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[GramIntersectionMatrix.ComponentIntersection](ComponentIntersection.lean) · [GramIntersectionMatrix.SmoothComponents](SmoothComponents.lean) · [Primitive.LatticeCount](../Primitive/LatticeCount.lean) · [GramIntersectionMatrix.IntersectionNumber](IntersectionNumber.lean) · [HodgeSign.ProjectiveSpaceLoop](../HodgeSign/ProjectiveSpaceLoop.lean) · [Primitive.SupersingularCycles](../Primitive/SupersingularCycles.lean)
 
 ## Subdirectories
 
@@ -78,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HodgeSign | 1 | [GramIntersectionMatrix/SmoothComponents](SmoothComponents.lean) → [HodgeSign/ProjectiveSpaceLoop](../HodgeSign/ProjectiveSpaceLoop.lean) |
 | Main.lean | 1 | [GramIntersectionMatrix/Main](Main.lean) → [Ramanujan/Main](../Main.lean) |
 | Tube | 1 | [Frames/Basic](Frames/Basic.lean) → [FormalScheme/Main](../Tube/FormalScheme/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

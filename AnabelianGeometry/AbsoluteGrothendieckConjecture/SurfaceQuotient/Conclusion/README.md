@@ -16,11 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [Conclusion/Main](Main.lean) → [SurfaceQuotient/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L51) at line 51
+## Statement of `surface_quotient_conclusion`
 
-~~~lean
-theorem surface_quotient_conclusion : End_Cut p := by
-~~~
+In this directory, [Conclusion.Main](Main.lean#L51) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `End_Cut`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem surface_quotient_conclusion :
+    End_Cut p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PresentationsHeisenberg"]
+    m1["Conclusion.Main"]
+    m2["ProfiniteGroups"]
+    m3["Coboundary"]
+    m4["SurfaceQuotient.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SupportOnEigenvectors.PresentationsHeisenberg](../../SecondMomentCircles/SupportOnEigenvectors/PresentationsHeisenberg.lean) · [Conclusion.Main](Main.lean) · [LineGroup.ProfiniteGroups](../../PuncturedLine/LineGroup/ProfiniteGroups.lean) · [FreeCover.Coboundary](../FreeCover/Coboundary.lean) · [SurfaceQuotient.Main](../Main.lean)
 
 ## Files here
 
@@ -48,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Conclusion/Main](Main.lean) → [SurfaceQuotient/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

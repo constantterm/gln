@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [CrossedMapSemisimplicity/Main](Main.lean) → [OpenSubgroups/Main](../Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `aeval_mem_of_invariant_submodule`
 
-~~~lean
-theorem generatorPowerAutSemisimple_holds : AbsoluteGrothendieck.OpenSubgroupsFreeSurfaceProP.GeneratorPowerAutSemisimple p := by
-~~~
+In this directory, [CrossedMapSemisimplicity.CrossedMaps](CrossedMaps.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AnnihilatingPolynomial.lean](AnnihilatingPolynomial.lean#L102) at line 102
+- $( S : \mathsf{Submodule} \thinspace R \thinspace M )$
 
-~~~lean
-theorem exists_one_add_sq_pow_pow_eq_one_add_mul (m j n : ℕ) (h : n ≤ j + 1) : ∃ s : ℕ, ((1 + p ^ 2) ^ m) ^ (p ^ j) = 1 + p ^ n * s := by
-~~~
+- $( A : \mathsf{Module} . \mathsf{End} \thinspace R \thinspace M )$
+
+- $( \mathsf{hA} : \forall m \in S , A \thinspace m \in S )$
+
+- $( P : R [ X ] )$
+
+The conclusion is
+
+$$
+\forall m \in S , \mathsf{aeval} \thinspace A \thinspace P \thinspace m \in S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem aeval_mem_of_invariant_submodule
+    (S : Submodule R M)
+    (A : Module.End R M)
+    (hA : ∀ m ∈ S, A m ∈ S)
+    (P : R[X]) :
+    ∀ m ∈ S, aeval A P m ∈ S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["CrossedMaps"]
+    m2["AnnihilatingPolynomial"]
+    m3["CrossedMap<br/>Semisimplicity.Main"]
+    m4["IndexPInduction.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[OpenSubgroups.IntermediateStatements](../IntermediateStatements.lean) · [CrossedMapSemisimplicity.CrossedMaps](CrossedMaps.lean) · [CrossedMapSemisimplicity.AnnihilatingPolynomial](AnnihilatingPolynomial.lean) · [CrossedMapSemisimplicity.Main](Main.lean) · [IndexPInduction.Main](../IndexPInduction/Main.lean)
 
 ## Files here
 
@@ -54,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [CrossedMapSemisimplicity/Main](Main.lean) → [OpenSubgroups/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

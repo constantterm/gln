@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [LatticeModel/Sub
 
 [Calculus/Main](Main.lean) → [Subquotients/Basic](../LatticeModel/Subquotients/Basic.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Support.lean](Support.lean#L84) at line 84
+## Statement of `proj_eq_iff₂`
 
-~~~lean
-protected theorem total {u v : ℝ → L} (a : ∀ s, P (u s)) (b : ∀ s, P (v s)) (t) : P (total u v t) :=
-~~~
+In this directory, [Calculus.Elements](Elements.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Span.lean](Span.lean#L110) at line 110
+- $( h : \mathsf{IsCompl} \thinspace C \thinspace K )$
 
-~~~lean
-theorem sup_iInf {X : ι → L} (hX : ∀ n, Lies S (X n) := by legs) (hV : Lies Sᶜ V := by legs) :
-~~~
+The conclusion is
+
+$$
+\mathsf{pr} \thinspace h \thinspace x = y \leftrightarrow y \in C \land x - y \in K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem proj_eq_iff₂
+    (h : IsCompl C K) :
+    pr h x = y ↔ y ∈ C ∧ x - y ∈ K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Support"]
+    m1["Elements"]
+    m2["Excess"]
+    m3["FiniteRank"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Calculus.Support](Support.lean) · [Calculus.Elements](Elements.lean) · [Calculus.Excess](Excess.lean) · [Calculus.FiniteRank](FiniteRank.lean)
 
 ## Files here
 
@@ -61,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Correspondences | 2 | [Calculus/Main](Main.lean) → [Correspondences/Basic](../Correspondences/Basic.lean) |
 | Graph | 1 | [Calculus/Main](Main.lean) → [Graph/Summands](../Graph/Summands.lean) |
 | LatticeModel | 1 | [Calculus/Main](Main.lean) → [Subquotients/Basic](../LatticeModel/Subquotients/Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

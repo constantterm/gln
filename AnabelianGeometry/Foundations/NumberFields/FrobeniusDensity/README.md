@@ -16,17 +16,55 @@ One exit from this directory is [FrobeniusConjugation](FrobeniusConjugation.lean
 
 [FrobeniusDensity/FrobeniusConjugation](FrobeniusConjugation.lean) → [TraceUniqueness/Chebotarev](../../GaloisRepresentations/TraceUniqueness/Chebotarev.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FrobeniusConjugation.lean](FrobeniusConjugation.lean#L140) at line 140
+## Statement of `keep_inv`
 
-~~~lean
-theorem frobAt_of_rel (g : HE.GK K) (w : ValuationSubring (HE.Cl K))
-~~~
+In this directory, [FrobeniusDensity.FrobeniusConjugation](FrobeniusConjugation.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteResidueField.lean](FiniteResidueField.lean#L81) at line 81
+- $( w : \mathbf{N1} \thinspace ( \mathsf{HE} . \mathsf{Cl} \thinspace K ) )$
 
-~~~lean
-theorem nrm_holds₄ : Nf0Nrm := by
-~~~
+- $( g : \mathsf{HE} . \mathsf{GK} \thinspace K )$
+
+- $( \mathsf{hg} : \forall a , g \thinspace a \in w \leftrightarrow a \in w )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+\forall a , g^{-1} \thinspace a \in w \leftrightarrow a \in w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem keep_inv
+    (w : ValuationSubring (HE.Cl K))
+    (g : HE.GK K)
+    (hg : ∀ a, g a ∈ w ↔ a ∈ w) :
+    ∀ a, g⁻¹ a ∈ w ↔ a ∈ w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Splitting<br/>RamificationStatement"]
+    m1["FrobeniusConjugation"]
+    m2["Lemmas"]
+    m3["ResidueFields"]
+    m4["Chebotarev"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[FrobeniusDensity.SplittingRamificationStatement](SplittingRamificationStatement.lean) · [FrobeniusDensity.FrobeniusConjugation](FrobeniusConjugation.lean) · [FrobeniusDensity.Lemmas](Lemmas.lean) · [FrobeniusDensity.ResidueFields](ResidueFields.lean) · [TraceUniqueness.Chebotarev](../../GaloisRepresentations/TraceUniqueness/Chebotarev.lean)
 
 ## Files here
 
@@ -77,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GoodPlaces | 3 | [FrobeniusDensity/FiniteResidueField](FiniteResidueField.lean) → [GoodPlaces/FrobeniusExists](../GoodPlaces/FrobeniusExists.lean) |
 | GaloisRepresentations | 2 | [FrobeniusDensity/FrobeniusConjugation](FrobeniusConjugation.lean) → [TraceUniqueness/Chebotarev](../../GaloisRepresentations/TraceUniqueness/Chebotarev.lean) |
 | FrobeniusPlaces | 1 | [FrobeniusDensity/FiniteRamification](FiniteRamification.lean) → [FrobeniusPlaces/HermiteFrobenius](../FrobeniusPlaces/HermiteFrobenius.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [HeightMoments](HeightMoments.lean), imported by
 
 [WeightedCovolume/HeightMoments](HeightMoments.lean) → [TwistedSpectralSide/SpectralLocalisation](../../TraceFormula/TwistedSpectralSide/SpectralLocalisation.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HeightMoments.lean](HeightMoments.lean#L268) at line 268
+## Statement of `IsClosedEmbeddingOntoKernel.j_mk`
 
-~~~lean
-theorem S.regP : S.EigenfunctionPairing := S.ArchimedeanDiagonalIntegration.regP0
-~~~
+In this directory, [WeightedCovolume.GeneralGroup](GeneralGroup.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NormOneProjection.lean](NormOneProjection.lean#L16) at line 16
+- $( X : \mathbf{N1} \thinspace D \thinspace j )$
 
-~~~lean
-theorem integral_comp_normOne_projection : ∃ k : NNReal, k ≠ 0 ∧ ∀ Ψ : G1 K (Fin n) → ℂ, Continuous Ψ → (∀ γ ∈ Γ1 K (Fin n), ∀ g, Ψ (γ * g) = Ψ g) →
-~~~
+- $( g \thinspace h )$
+
+Here $\mathbf{N1}$ denotes `IsClosedEmbeddingOntoKernel`.
+
+The conclusion is
+
+$$
+j \thinspace ( X . \mathsf{mk1} \thinspace g \thinspace h ) = g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsClosedEmbeddingOntoKernel.j_mk
+    (X : IsClosedEmbeddingOntoKernel D j)
+    (g h) :
+    j (X.mk1 g h) = g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SiegelSet"]
+    m1["GeneralGroup"]
+    m2["GeneralLinear<br/>FiniteVolume"]
+    m3["HeightMoments"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[WeightedCovolume.SiegelSet](SiegelSet.lean) · [WeightedCovolume.GeneralGroup](GeneralGroup.lean) · [ReductionTheory.GeneralLinearFiniteVolume](../ReductionTheory/GeneralLinearFiniteVolume.lean) · [WeightedCovolume.HeightMoments](HeightMoments.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinConjecture | 1 | [WeightedCovolume/NormOneProjection](NormOneProjection.lean) → [ModerateGrowth/CuspidalOrthogonality](../../../../ArtinConjecture/GaloisFields/AutomorphicForms/ModerateGrowth/CuspidalOrthogonality.lean) |
 | Reciprocity | 1 | [WeightedCovolume/HeightMoments](HeightMoments.lean) → [GeneralLinearCohomology/Main](../../../../Reciprocity/RegularWeight/AutomorphicForms/GeneralLinearCohomology/Main.lean) |
 | TraceFormula | 1 | [WeightedCovolume/HeightMoments](HeightMoments.lean) → [TwistedSpectralSide/SpectralLocalisation](../../TraceFormula/TwistedSpectralSide/SpectralLocalisation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

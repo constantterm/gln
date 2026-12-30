@@ -16,17 +16,47 @@ One exit from this directory is [OddEvenCopies](OddEvenCopies.lean), imported by
 
 [FirstTest/OddEvenCopies](OddEvenCopies.lean) → [LiftData/Faces](../LiftData/Faces.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [OddEvenCopies.lean](OddEvenCopies.lean#L12) at line 12
+## Statement of `AreSteps.mem`
 
-~~~lean
-theorem exists_halves : ∃ T : Halves (X.self.all.deg H), T.IsTrue ∧ ∀ s ∈ Transport.injective X.self H, T.ev s ∈ Transport.injective X.self H := by
-~~~
+In this directory, [FirstTest.StepPolynomial](StepPolynomial.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DoubleTest.lean](DoubleTest.lean#L150) at line 150
+- $( s : \mathsf{AreSteps} \thinspace h \thinspace c \thinspace n \thinspace \mu \thinspace P \thinspace X \thinspace Z )$
 
-~~~lean
-theorem PullbackFormula.doubles_special (special : IsSpecial D N pr) : ∀ᶠ H in polars P, ∀ {X : Summit.Model P d} {Y : X.Over} {z : Deg H}, IsConvex z.1 → 0 ≤ z.1 → SeesOnly Y z (sharp pr) →
-~~~
+The conclusion is
+
+$$
+P \in \mathsf{polys} \thinspace c \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem AreSteps.mem
+    (s : AreSteps h c n μ P X Z) :
+    P ∈ polys c n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ApproximateAdditivity"]
+    m1["StepPolynomial"]
+    m2["ThickComplexes"]
+    m3["ComplexValues"]
+    m4["NarrowSmoothing"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FirstTest.ApproximateAdditivity](ApproximateAdditivity.lean) · [FirstTest.StepPolynomial](StepPolynomial.lean) · [Hodge.ThickComplexes](../../../Robustness/Hodge/ThickComplexes.lean) · [NearlyRegular.ComplexValues](../../../Products/NearlyRegular/ComplexValues.lean) · [FirstTest.NarrowSmoothing](NarrowSmoothing.lean)
 
 ## Files here
 
@@ -74,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Functor | 1 | [FirstTest/GradedModule](GradedModule.lean) → [Functor/ApproximateIsomorphism](../Functor/ApproximateIsomorphism.lean) |
 | LiftData | 1 | [FirstTest/OddEvenCopies](OddEvenCopies.lean) → [LiftData/Faces](../LiftData/Faces.lean) |
 | Tests | 1 | [FirstTest/Main](Main.lean) → [Tests/ScaleInvariance](../Tests/ScaleInvariance.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

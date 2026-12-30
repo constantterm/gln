@@ -16,17 +16,50 @@ One exit from this directory is [Statements](Statements.lean), imported by [Rank
 
 [Selmer/Statements](Statements.lean) → [ObstructionVanishing/TwistedRing](../../AllFieldsProofs/RankInduction/ObstructionVanishing/TwistedRing.lean) → … 9 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L40) at line 40
+## Statement of `deepUnit_mul_tame`
 
-~~~lean
-theorem unram_of_orth (hK : TotallyComplex K.toSubgroup) (hS : IsLevel K S) (hv : IsReps K S v) (hρ : ρ.IsRep A S) (hw : w ∉ S)
-~~~
+In this directory, [Selmer.RamifiedPrimes](RamifiedPrimes.lean#L106) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Obstruction/Main.lean](Obstruction/Main.lean#L41) at line 41
+- $( \mathsf{hq} : q . \mathsf{IsDeep} \thinspace K )$
 
-~~~lean
-theorem smul_obstruction (hK : TotallyComplex K.toSubgroup) (hS : IsLevel K S) (hv : IsReps K S v) (hB : IsDual ρ ρ' B)
-~~~
+- $( \mathsf{hu} : q . w . I \le K )$
+
+The conclusion is
+
+$$
+\mathsf{deepUnit} \thinspace K \thinspace q \cdot q . w . \mathsf{tame} \thinspace q . \tau = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deepUnit_mul_tame
+    (hq : q.IsDeep K)
+    (hu : q.w.I ≤ K) :
+    deepUnit K q * q.w.tame q.τ = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LimitFields"]
+    m1["RamifiedPrimes"]
+    m2["TatePairingLocalDuality"]
+    m3["LocalTatePairing"]
+    m4["Statements"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Duality.LimitFields](../../SolubleLayers/SelmerGroups/Duality/LimitFields.lean) · [Selmer.RamifiedPrimes](RamifiedPrimes.lean) · [Duality.TatePairingLocalDuality](../../SolubleLayers/SelmerGroups/Duality/TatePairingLocalDuality.lean) · [Duality.LocalTatePairing](../../SolubleLayers/SelmerGroups/Duality/LocalTatePairing.lean) · [Selmer.Statements](Statements.lean)
 
 ## Subdirectories
 
@@ -63,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BaseChange | 1 | [Selmer/AuxiliaryPrime](AuxiliaryPrime.lean) → [Units/GlobalCocycles](../BaseChange/Units/GlobalCocycles.lean) |
 | GaloisPoints | 1 | [Selmer/Statements](Statements.lean) → [FramedLifting/ObstructionAnnihilation](../GaloisPoints/FramedLifting/ObstructionAnnihilation.lean) |
 | Lifts | 1 | [Obstruction/Main](Obstruction/Main.lean) → [Duality/Obstruction](../Lifts/LiftingRing/Duality/Obstruction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

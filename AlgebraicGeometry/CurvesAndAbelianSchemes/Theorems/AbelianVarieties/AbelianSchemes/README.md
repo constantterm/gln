@@ -16,17 +16,55 @@ One exit from this directory is [JacobianPullback](JacobianPullback.lean), impor
 
 [AbelianSchemes/JacobianPullback](JacobianPullback.lean) → [NeronOggShafarevich/GlobalGeneration](../../../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/NeronOggShafarevich/GlobalGeneration.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [JacobianPullback.lean](JacobianPullback.lean#L139) at line 139
+## Statement of `exists_nat_of_add_natCast_eq`
 
-~~~lean
-theorem GoodReductionJacobian.AbelianSchemePropertyBundle.of_isPullback
-~~~
+In this directory, [AbelianSchemes.RationalMapExtension](RationalMapExtension.lean#L449) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JacobianGeometricallyIntegralOverField.lean](JacobianGeometricallyIntegralOverField.lean#L176) at line 176
+- $\lbrace x : \mathsf{WithBot} \thinspace \mathbb{N} \infty \rbrace$
 
-~~~lean
-theorem GoodReductionJacobian.AbelianSchemePropertyBundle.geometricallyIntegral
-~~~
+- $\lbrace k \thinspace n : \mathbb{N} \rbrace$
+
+- $( h : x + ( k : \mathsf{WithBot} \thinspace \mathbb{N} \infty ) = n )$
+
+The conclusion is
+
+$$
+\exists d : \mathbb{N} , x = d \land d + k = n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_nat_of_add_natCast_eq
+    {x : WithBot ℕ∞}
+    {k n : ℕ}
+    (h : x + (k : WithBot ℕ∞) = n) :
+    ∃ d : ℕ, x = d ∧ d + k = n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RelativeGroupLaw"]
+    m1["RationalMapExtension"]
+    m2["RelativePicardZero"]
+    m3["OpenCommand"]
+    m4["JacobianQuasiRetraction<br/>OntoProperSubgroup"]
+    m5["NoRationalCurves"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AbelianSchemes.RelativeGroupLaw](../../../Definitions/AbelianSchemes/RelativeGroupLaw.lean) · [AbelianSchemes.RationalMapExtension](RationalMapExtension.lean) · [GoodReductionJacobian.RelativePicardZero](../../../Definitions/GoodReductionJacobian/RelativePicardZero.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [AlgebraicGroupStructure.JacobianQuasiRetractionOntoProperSubgroup](../../Schemes/AlgebraicGroupStructure/JacobianQuasiRetractionOntoProperSubgroup.lean) · [Jacobians.NoRationalCurves](../../../../../AnabelianGeometry/SectionConjecture/Jacobians/NoRationalCurves.lean)
 
 ## Files here
 
@@ -70,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LineBundles | 9 | [AbelianSchemes/JacobianGeometricallyIntegralOverField](JacobianGeometricallyIntegralOverField.lean) → [LineBundles/JacobianExistenceOfFiniteBySections](../LineBundles/JacobianExistenceOfFiniteBySections.lean) |
 | Polarisation | 9 | [AbelianSchemes/JacobianGeometricallyIntegralOverField](JacobianGeometricallyIntegralOverField.lean) → [Polarisation/VeryAmpleVanishing](../Polarisation/VeryAmpleVanishing.lean) |
 | FramedPolarised | 7 | [AbelianSchemes/JacobianBaseChangeToField](JacobianBaseChangeToField.lean) → [FramedPolarised/IsoOfProjectiveEmbedding](../FramedPolarised/IsoOfProjectiveEmbedding.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

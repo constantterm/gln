@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/Epsil
 
 [LocalValues/Main](Main.lean) → [EpsilonProducts/LocalValues](../EpsilonProducts/LocalValues.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L19) at line 19
+## Statement of `th_pos`
 
-~~~lean
-theorem _root_.ArtinGalois.AutomorphicHeckeAnalysis.SupercuspidalFamilyLocalValue.xLocVal9N3_holds : XLocVal9N3 := by
-~~~
+In this directory, [LocalValues.ProbabilityMeasure](ProbabilityMeasure.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProbabilityMeasure.lean](ProbabilityMeasure.lean#L30) at line 30
+- $( R : \mathbb{N} )$
 
-~~~lean
-theorem th_pos (R : ℕ) : 0 < th R := by unfold th; positivity
-~~~
+The conclusion is
+
+$$
+0 \lt \mathsf{th} \thinspace R
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem th_pos
+    (R : ℕ) :
+    0 < th R
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConstantValue"]
+    m1["ProbabilityMeasure"]
+    m2["Main"]
+    m3["LocalValues"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[LocalValues.ConstantValue](ConstantValue.lean) · [LocalValues.ProbabilityMeasure](ProbabilityMeasure.lean) · [LocalValues.Main](Main.lean) · [EpsilonProducts.LocalValues](../EpsilonProducts/LocalValues.lean)
 
 ## Files here
 
@@ -56,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EpsilonProducts | 1 | [LocalValues/Main](Main.lean) → [EpsilonProducts/LocalValues](../EpsilonProducts/LocalValues.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

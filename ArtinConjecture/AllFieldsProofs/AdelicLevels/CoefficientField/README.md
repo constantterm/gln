@@ -16,11 +16,62 @@ One exit from this directory is [Field](Field.lean), imported by [AutomorphicCou
 
 [CoefficientField/Field](Field.lean) → [Count/TransportField](../../RankInduction/AutomorphicCount/Count/TransportField.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Field.lean](Field.lean#L44) at line 44
+## Statement of `mem_integers_mono₃`
 
-~~~lean
-theorem tau_int {p : ℕ} [Fact p.Prime] {G Γ₁ : Type} [Group G] [Group Γ₁] {κ : Type} [Fintype κ] [DecidableEq κ]
-~~~
+In this directory, [CoefficientField.Field](Field.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace p : \mathbb{N} \rbrace$
+
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+- $\lbrace E \thinspace E^{\prime} : \mathsf{Cf} \thinspace p \rbrace$
+
+- $( h : E \le E^{\prime} )$
+
+- $\lbrace x : \mathbf{N1} . \mathsf{Ql} \thinspace p \rbrace$
+
+- $( \mathsf{hx} : x \in \mathsf{OE} \thinspace E )$
+
+Here $\mathbf{N1}$ denotes `AutomorphyLiftingStatement`.
+
+The conclusion is
+
+$$
+x \in \mathsf{OE} \thinspace E^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_integers_mono₃
+    {p : ℕ}
+    [Fact p.Prime]
+    {E E' : Cf p}
+    (h : E ≤ E')
+    {x : AutomorphyLiftingStatement.Ql p}
+    (hx : x ∈ OE E) :
+    x ∈ OE E'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TransportDefs"]
+    m1["Field"]
+    m2["CongruenceSubgroupIndex"]
+    m3["TransportField"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Count.TransportDefs](../../RankInduction/AutomorphicCount/Count/TransportDefs.lean) · [CoefficientField.Field](Field.lean) · [UnitaryGroupCount.CongruenceSubgroupIndex](../../../GaloisFields/AutomorphicForms/UnitaryGroupCount/CongruenceSubgroupIndex.lean) · [Count.TransportField](../../RankInduction/AutomorphicCount/Count/TransportField.lean)
 
 ## Files here
 
@@ -46,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 1 | [CoefficientField/Field](Field.lean) → [Count/TransportField](../../RankInduction/AutomorphicCount/Count/TransportField.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

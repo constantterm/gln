@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [Curves/ExactForm
 
 [MonomialIdeals/Main](Main.lean) → [ExactForms/TruncatedDeterminant](../../Curves/ExactForms/TruncatedDeterminant.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `monomial_ideal_statement_holds`
 
-~~~lean
-theorem monomial_ideal_statement_holds : PadicSections.G.Mv.PolynomialMatrixProperty := by
-~~~
+In this directory, [MonomialIdeals.Main](Main.lean#L13) gives the following theorem. Section variables and instances remain in scope.
 
-From [PowerSeriesContraction.lean](PowerSeriesContraction.lean#L20) at line 20
+Here $\mathbf{N1}$ denotes `PolynomialMatrixProperty`.
 
-~~~lean
-theorem mem_span_X_pow_of_coe_mem {k : Type} [Field k] {g M : ℕ} (f : MvPolynomial (Fin g) k)
-~~~
+The conclusion is
+
+$$
+\mathsf{PadicSections} . G . \mathsf{Mv} . \mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem monomial_ideal_statement_holds :
+    PadicSections.G.Mv.PolynomialMatrixProperty
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PowerSeriesContraction"]
+    m1["Main"]
+    m2["Part06"]
+    m3["Determinant"]
+    m4["TruncatedDeterminant"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[MonomialIdeals.PowerSeriesContraction](PowerSeriesContraction.lean) · [MonomialIdeals.Main](Main.lean) · [CurvesAndJacobians.Part06](../../Statements/CurvesAndJacobians/Part06.lean) · [WiebeTheorem.Determinant](../WiebeTheorem/Determinant.lean) · [ExactForms.TruncatedDeterminant](../../Curves/ExactForms/TruncatedDeterminant.lean)
 
 ## Files here
 
@@ -53,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Curves | 1 | [MonomialIdeals/Main](Main.lean) → [ExactForms/TruncatedDeterminant](../../Curves/ExactForms/TruncatedDeterminant.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

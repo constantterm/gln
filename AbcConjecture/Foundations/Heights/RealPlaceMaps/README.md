@@ -16,17 +16,50 @@ One exit from this directory is [Copies](Copies.lean), imported by [Heights/Limi
 
 [RealPlaceMaps/Copies](Copies.lean) → [LimitSpace/RealShear](../LimitSpace/RealShear.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Copies.lean](Copies.lean#L52) at line 52
+## Statement of `K_ext`
 
-~~~lean
-theorem sizes_copy {u : ℕ → ℕ} {z : σ → ℕ → ℝ} {α γ : σ} (hne : α ≠ γ)
-~~~
+In this directory, [RealPlaceMaps.Copies](Copies.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ElementaryMaps.lean](ElementaryMaps.lean#L111) at line 111
+- $( h : \mathsf{LimData} . \mathsf{Fam} \thinspace R \thinspace V )$
 
-~~~lean
-theorem move_comm (hn : 0 < R.n) (hu : (LimitPlaceIndex.inf u).IsAdmissiblePlace R) (s : Sizes R u z α p q γ) (h : R.Config V z)
-~~~
+$$
+( a : \sigma \times \mathsf{Fin} \thinspace R . n \to \mathbb{R}_{\ge 0} )
+$$
+
+The conclusion is
+
+$$
+W . K \thinspace V \thinspace ( \mathsf{ext} \thinspace m \thinspace a ) = W . K \thinspace ( V \thinspace \circ \mathsf{Sum} . \mathsf{inl} ) \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem K_ext
+    (h : LimData.Fam R V)
+    (a : σ × Fin R.n → ℝ≥0) :
+    W.K V (ext m a) = W.K (V ∘ Sum.inl) a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ElementaryMaps"]
+    m1["Copies"]
+    m2["RealShear"]
+    m3["OrderClasses"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[RealPlaceMaps.ElementaryMaps](ElementaryMaps.lean) · [RealPlaceMaps.Copies](Copies.lean) · [LimitSpace.RealShear](../LimitSpace/RealShear.lean) · [LiouvillePoints.OrderClasses](../../WittJets/LiouvillePoints/OrderClasses.lean)
 
 ## Files here
 
@@ -52,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LimitSpace | 1 | [RealPlaceMaps/Copies](Copies.lean) → [LimitSpace/RealShear](../LimitSpace/RealShear.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/MeanV
 
 [BiasBounds/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L207) at line 207
+## Statement of `eta_zero`
 
-~~~lean
-theorem biasPropertiesReduction_holds : ArtinGalois.MeanValueTheory.BiasPropertiesReduction := ArtinGaloisProofs.BiasLengthSymmetrySize.e71
-~~~
+In this directory, [BiasBounds.TruncatedSeriesBound](TruncatedSeriesBound.lean#L111) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Involution.lean](Involution.lean#L158) at line 158
+- $\lbrace m \thinspace Y : \mathbb{R} \rbrace$
 
-~~~lean
-theorem nu_sum (ax : W.Ax c) (i : W.Fam) {σ : ℝ} (hσ : 0 < σ) (hσ' : σ ≤ 2 * c.y) {J : Type} (s : Finset J)
-~~~
+- $( \mathsf{hY} : 0 \lt Y )$
+
+- $( h : 3 \cdot Y \lt m )$
+
+The conclusion is
+
+$$
+\eta_{0} \thinspace ( \mathsf{Real} . \mathsf{log} \thinspace ( m / Y ) ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eta_zero
+    {m Y : ℝ}
+    (hY : 0 < Y)
+    (h : 3 * Y < m) :
+    η₀ (Real.log (m / Y)) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Involution"]
+    m1["TruncatedSeriesBound"]
+    m2["Coefficients"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[BiasBounds.Involution](Involution.lean) · [BiasBounds.TruncatedSeriesBound](TruncatedSeriesBound.lean) · [BiasBounds.Coefficients](Coefficients.lean) · [BiasBounds.Main](Main.lean)
 
 ## Files here
 
@@ -59,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | KernelProducts | 1 | [BiasBounds/Main](Main.lean) → [KernelProducts/SeriesBound](../KernelProducts/SeriesBound.lean) |
 | MeanValueAssembly | 1 | [BiasBounds/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) |
 | ShortSums | 1 | [BiasBounds/Main](Main.lean) → [ShortSums/BiasCoefficient](../ShortSums/BiasCoefficient.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

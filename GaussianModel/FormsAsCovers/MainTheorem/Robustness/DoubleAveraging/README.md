@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Robustness/Assem
 
 [DoubleAveraging/Main](Main.lean) → [Assembly/BlurComparison](../Assembly/BlurComparison.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `gain_pos`
 
-~~~lean
-theorem blursTwice {L : Lin} [World L] [Arith L] {n : ℕ} [HasField n] [NeZero n] [NeZero (2 * frank n - 2)] (c : Blur.ModuleRanks.Setup L n) : DoubleSmoothing c :=
-~~~
+In this directory, [DoubleAveraging.Lengths](Lengths.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L9) at line 9
+- $( \kappa : c . \mathsf{Cell} )$
 
-~~~lean
-def Joint.MixesInside {K Λ : Type} [OpField K] [Ring Λ] {d k : ℕ} {X : Polarised K Unit d} (J : Joint X.Lim Λ k) (G : Gauge Λ) (a : ℚ) (θ : X.Lim) (F : Set (Letter X.Lim))
-~~~
+- $( \mathsf{room} : \mathsf{Room} \thinspace n \thinspace \nu \thinspace \tau )$
+
+The conclusion is
+
+$$
+0 \lt \mathsf{gain} \thinspace \kappa \thinspace \nu
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gain_pos
+    (κ : c.Cell)
+    (room : Room n ν τ) :
+    0 < gain κ ν
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FormalModule"]
+    m1["Lengths"]
+    m2["FormalSheafThick"]
+    m3["Main"]
+    m4["InteriorRanks"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[DoubleAveraging.FormalModule](FormalModule.lean) · [DoubleAveraging.Lengths](Lengths.lean) · [DoubleAveraging.FormalSheafThick](FormalSheafThick.lean) · [FixedSections.Main](../../../ShtukaSquare/ModuleRanks/FixedSections/Main.lean) · [DoubleAveraging.InteriorRanks](InteriorRanks.lean)
 
 ## Subdirectories
 
@@ -76,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [DoubleAveraging/Main](Main.lean) → [Assembly/BlurComparison](../Assembly/BlurComparison.lean) |
 | DiagonalPresentation | 1 | [DoubleAveraging/Statement](Statement.lean) → [DiagonalPresentation/MixedRelation](../DiagonalPresentation/MixedRelation.lean) |
 | LatticeQuotients | 1 | [DoubleAveraging/Statement](Statement.lean) → [LatticeQuotients/MixedRelation](../LatticeQuotients/MixedRelation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

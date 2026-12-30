@@ -16,17 +16,51 @@ One exit from this directory is [Part09](Part09.lean), imported by [ProPGrothend
 
 [LemmasPart06/Part09](Part09.lean) → [BigImage/SecondDiscWithSplitMaps](../../BigImage/SecondDiscWithSplitMaps.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part09.lean](Part09.lean#L65) at line 65
+## Statement of `mem_fw_iff_we`
 
-~~~lean
-theorem monodromyLine_holds : IsotropicPlaneStatement := fun p _ h g b T g2 e sp H => by
-~~~
+In this directory, [LemmasPart06.Part06](Part06.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L18) at line 18
+- $\lbrace \delta : ( \mathsf{Fin} \thinspace r \to n ) \to R \rbrace$
 
-~~~lean
-theorem sp_of_ls (ls : M.SimpleAtGeneralPoints) : WeightsGiveSimpleParts := have ta := auxiliary_claim_of_inputs saturatedLatticeQuotients_holds; have fu := M.layerFrames_of D.framesExist_holds; have fl…
-~~~
+Here $\mathbf{N1}$ denotes `DecomposableVectorSpace`.
+
+The conclusion is
+
+$$
+w \in S . \mathbf{N1} \thinspace \delta \leftrightarrow \mathsf{We} \thinspace \delta \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_fw_iff_we
+    {δ : (Fin r → n) → R} :
+    w ∈ S.DecomposableVectorSpace δ ↔ We δ w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part14"]
+    m1["Part06"]
+    m2["DecomposableVector"]
+    m3["CoefficientNormalForm"]
+    m4["Part07"]
+    m5["Part01"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LemmasPart06.Part14](Part14.lean) · [LemmasPart06.Part06](Part06.lean) · [FiniteOrderPoints.DecomposableVector](../FiniteOrderPoints/DecomposableVector.lean) · [CharacterVarieties.CoefficientNormalForm](../../InfiniteGeometricImage/CharacterVarieties/CoefficientNormalForm.lean) · [LemmasPart06.Part07](Part07.lean) · [LemmasPart06.Part01](Part01.lean)
 
 ## Files here
 
@@ -73,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BigImage | 5 | [LemmasPart06/Part09](Part09.lean) → [BigImage/SecondDiscWithSplitMaps](../../BigImage/SecondDiscWithSplitMaps.lean) |
 | LemmasPart05 | 1 | [LemmasPart06/Main](Main.lean) → [LemmasPart05/Main](../LemmasPart05/Main.lean) |
 | ProPReciprocityLaw | 1 | [LemmasPart06/Part07](Part07.lean) → [BigMonodromy/BilinearFormsOnAlexanderModule](../../../ProPReciprocityLaw/ReciprocityAtEveryPrime/BigMonodromy/BilinearFormsOnAlexanderModule.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

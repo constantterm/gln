@@ -16,17 +16,48 @@ One exit from this directory is [Weights/WeightsWellDefined](Weights/WeightsWell
 
 [Weights/WeightsWellDefined](Weights/WeightsWellDefined.lean) → [GraphOfGroups/ClosedGroupHypotheses](../NodalSurfaceGroups/GraphOfGroups/ClosedGroupHypotheses.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Weights/WeightsWellDefined.lean](Weights/WeightsWellDefined.lean#L11) at line 11
+## Statement of `finite_rank_sen_holds_atEveryPrime`
 
-~~~lean
-theorem diffQuotientLimitZero_holds_atEveryPrime (hp : 2 ≤ p) : AbsoluteGrothendieck.SenDataFromTilt.J.diffQuotientLimitZero p := by
-~~~
+In this subtree, [SenMatrix.Main](SenMatrix/Main.lean#L13) gives the following theorem. Section variables and instances remain in scope.
 
-From [SenMatrix/PolydiscOperator.lean](SenMatrix/PolydiscOperator.lean#L15) at line 15
+Here $\mathbf{N1}$ denotes `finiteRankSenDerivativeAtEveryPrime`.
 
-~~~lean
-theorem existsBoundedActionDerivative_holds_atEveryPrime : existsBoundedActionDerivativeAtEveryPrime p := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem finite_rank_sen_holds_atEveryPrime :
+    finiteRankSenDerivativeAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EvaluationEquivariant"]
+    m1["Main"]
+    m2["FibreDerivative"]
+    m3["FiniteRankSen"]
+    m4["WeightRowsDerivative"]
+    m5["EigenvectorRelation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SenMatrix.EvaluationEquivariant](SenMatrix/EvaluationEquivariant.lean) · [SenMatrix.Main](SenMatrix/Main.lean) · [SenMatrix.FibreDerivative](SenMatrix/FibreDerivative.lean) · [SenMatrix.FiniteRankSen](SenMatrix/FiniteRankSen.lean) · [SecondMoment.WeightRowsDerivative](SecondMoment/WeightRowsDerivative.lean) · [CuspEigenvectors.EigenvectorRelation](../MarkedGroupsManyCusps/CuspEigenvectors/EigenvectorRelation.lean)
 
 ## Subdirectories
 
@@ -56,5 +87,3 @@ theorem existsBoundedActionDerivative_holds_atEveryPrime : existsBoundedActionDe
 | SenOperatorSurfaceGroup | 6 | [SenMatrix/GaussNormBound](SenMatrix/GaussNormBound.lean) → [FreeCover/InterpolatingSeries](../SenOperatorSurfaceGroup/FreeCover/InterpolatingSeries.lean) |
 | ClosedSurfaceWeights | 4 | [Weights/WeightsWellDefined](Weights/WeightsWellDefined.lean) → [UniformWeights/WeightOrthogonality](../ClosedSurfaceWeights/UniformWeights/WeightOrthogonality.lean) |
 | PuncturedSurfaceWeights | 4 | [Weights/WeightsWellDefined](Weights/WeightsWellDefined.lean) → [CuspWeights/EigenhomomorphismsKillCusps](../PuncturedSurfaceWeights/CuspWeights/EigenhomomorphismsKillCusps.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

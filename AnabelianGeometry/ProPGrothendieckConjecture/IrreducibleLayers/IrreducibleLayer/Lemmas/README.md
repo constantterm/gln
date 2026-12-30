@@ -16,17 +16,53 @@ One exit from this directory is [Part02](Part02.lean), imported by [LemmasTwo/Pa
 
 [Lemmas/Part02](Part02.lean) → [Part24/FrobeniusConjugationGalois](../../../LemmasTwo/Part24/FrobeniusConjugationGalois.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part02.lean](Part02.lean#L41) at line 41
+## Statement of `ab_fin`
 
-~~~lean
-theorem specializationOfConstantField_holds : SpecializationOfConstantField := by
-~~~
+In this directory, [Lemmas.Part01](Part01.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part11.lean](Part11.lean#L115) at line 115
+- $\lbrace U \thinspace C : \mathsf{Set} \thinspace \Omega \rbrace$
 
-~~~lean
-theorem sd_of (wk : WK) : GeometricMapExtendsByFrobenius := by
-~~~
+- $( \mathsf{al} : \forall z : \Omega , \mathsf{IsAlgebraic} \thinspace ( \mathsf{adjoin} \thinspace k \thinspace U ) \thinspace z )$
+
+- $( f : C . \mathsf{Finite} )$
+
+The conclusion is
+
+$$
+\exists I \subseteq U , I . \mathsf{Finite} \land \forall z \in C , \mathsf{IsAlgebraic} \thinspace ( \mathsf{adjoin} \thinspace k \thinspace I ) \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ab_fin
+    {U C : Set Ω}
+    (al : ∀ z : Ω, IsAlgebraic (adjoin k U) z)
+    (f : C.Finite) :
+    ∃ I ⊆ U, I.Finite ∧ ∀ z ∈ C, IsAlgebraic (adjoin k I) z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part09"]
+    m1["Part01"]
+    m2["ZeroFibre"]
+    m3["Part08"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Lemmas.Part09](Part09.lean) · [Lemmas.Part01](Part01.lean) · [RayCharacters.ZeroFibre](../../../KummerCharacters/RayCharacters/ZeroFibre.lean) · [Part07.Part08](../../../Part07/Part08.lean) · [IrreducibleLayer.Main](../Main.lean)
 
 ## Files here
 
@@ -69,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InfiniteGeometricImage | 5 | [Lemmas/Part06](Part06.lean) → [Steps/Part05](../../../InfiniteGeometricImage/UnramifiedExtensions/Steps/Part05.lean) |
 | LemmasTwo | 4 | [Lemmas/Part02](Part02.lean) → [Part24/FrobeniusConjugationGalois](../../../LemmasTwo/Part24/FrobeniusConjugationGalois.lean) |
 | Conclusion.lean | 1 | [Lemmas/Part06](Part06.lean) → [IrreducibleLayer/Conclusion](../Conclusion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

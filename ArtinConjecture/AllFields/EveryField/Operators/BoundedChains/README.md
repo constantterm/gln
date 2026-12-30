@@ -16,17 +16,53 @@ One exit from this directory is [ThetaCoefficient](ThetaCoefficient.lean), impor
 
 [BoundedChains/ThetaCoefficient](ThetaCoefficient.lean) → [Operators/Pole](../Pole.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ThetaCoefficient.lean](ThetaCoefficient.lean#L34) at line 34
+## Statement of `lin_supp`
 
-~~~lean
-theorem Stage.Twist.exists_kill (τ : 𝔰.Twist Λ A) (int : ∀ x, (τ.ψ x).val ∈ Set.range (algebraMap Λ A)) (X : Side p K) (N : ℕ) [NeZero N] (n : ℕ) {M : ℕ} (ne : M ≠ 0) :
-~~~
+In this directory, [BoundedChains.BarycentricSubdivision](BarycentricSubdivision.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L206) at line 206
+- $\lbrace \eta : \mathsf{List} \thinspace I \to \mathsf{ListChains} \thinspace J \rbrace$
 
-~~~lean
-theorem ret_nat {𝒮'} {e' : W' →ₗ[R'] W₀'} {𝒜'} (h : IsCut p (stab p B) M 𝒮 e) (h' : IsCut p (stab p B) M' 𝒮' e') (hA : 𝒜 = ∅ ∨ 𝒜 = .univ) (hA' : 𝒜' = ∅ ∨ 𝒜' = .univ)
-~~~
+- $\lbrace z \thinspace r \rbrace$
+
+- $( h : \mathsf{lin} \thinspace \eta \thinspace z \thinspace r \ne 0 )$
+
+The conclusion is
+
+$$
+\exists s , z \thinspace s \ne 0 \land \eta \thinspace s \thinspace r \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lin_supp
+    {η : List I → ListChains J}
+    {z r}
+    (h : lin η z r ≠ 0) :
+    ∃ s, z s ≠ 0 ∧ η s r ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["BarycentricSubdivision"]
+    m2["SimplexFlow"]
+    m3["Basic"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Chains.Defs](../../../Chains/Defs.lean) · [BoundedChains.BarycentricSubdivision](BarycentricSubdivision.lean) · [BoundedChains.SimplexFlow](SimplexFlow.lean) · [Chains.Basic](../../../Chains/Basic.lean) · [BoundedChains.Main](Main.lean)
 
 ## Files here
 
@@ -67,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Pole.lean | 2 | [BoundedChains/Main](Main.lean) → [Operators/Pole](../Pole.lean) |
 | RankInduction | 2 | [BoundedChains/FarCoefficients](FarCoefficients.lean) → [Measures/PolarCoefficients](../../RankInduction/Purity/Measures/PolarCoefficients.lean) |
 | CutTestVectorDefs.lean | 1 | [BoundedChains/Defs](Defs.lean) → [Operators/CutTestVectorDefs](../CutTestVectorDefs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

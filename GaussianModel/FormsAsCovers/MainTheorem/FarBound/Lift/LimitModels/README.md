@@ -16,17 +16,47 @@ One exit from this directory is [ComplexTransfer](ComplexTransfer.lean), importe
 
 [LimitModels/ComplexTransfer](ComplexTransfer.lean) → [TorsionSheavesShort/ChangeOfRing](../../TorsionSheavesShort/ChangeOfRing.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [ComplexTransfer.lean](ComplexTransfer.lean#L148) at line 148
+## Statement of `thin`
 
-~~~lean
-theorem isTest_limit (V) : D.IsTest (limitTest t V) where
-~~~
+In this directory, [LimitModels.ComplexTransfer](ComplexTransfer.lean#L107) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L101) at line 101
+- $( T \thinspace a \thinspace g )$
 
-~~~lean
-theorem tied {L : Layout Γ (Sym A) Λ} {X Y : Words.Ops Γ V''} {m T U} {s s' : ℝ} (link : ∀ k, (P k).Linked η η' 𝓐 (P' k) Z.spaces Z'.spaces)
-~~~
+The conclusion is
+
+$$
+\mathsf{thin} \thinspace T \thinspace a \thinspace g \thinspace F^{\prime} = s \cdot \mathsf{thin} \thinspace T \thinspace a \thinspace g \thinspace F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem thin
+    (T a g) :
+    thin T a g F' = s * thin T a g F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LimitLength"]
+    m1["ComplexTransfer"]
+    m2["Limit"]
+    m3["Main"]
+    m4["ChangeOfRing"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[LimitModels.LimitLength](LimitLength.lean) · [LimitModels.ComplexTransfer](ComplexTransfer.lean) · [TestFunctionals.Limit](../../../PiecesTheorem/TestFunctionals/Limit.lean) · [LimitModels.Main](Main.lean) · [TorsionSheavesShort.ChangeOfRing](../../TorsionSheavesShort/ChangeOfRing.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GlobalComparison | 1 | [LimitModels/Main](Main.lean) → [GlobalComparison/Main](../GlobalComparison/Main.lean) |
 | TorsionSheavesShort | 1 | [LimitModels/ComplexTransfer](ComplexTransfer.lean) → [TorsionSheavesShort/ChangeOfRing](../../TorsionSheavesShort/ChangeOfRing.lean) |
 | Words | 1 | [LimitModels/Main](Main.lean) → [Words/RuleProperties](../../Words/RuleProperties.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

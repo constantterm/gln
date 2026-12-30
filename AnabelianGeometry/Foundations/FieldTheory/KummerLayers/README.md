@@ -16,17 +16,45 @@ One exit from this directory is [LayerFunctionField](LayerFunctionField.lean), i
 
 [KummerLayers/LayerFunctionField](LayerFunctionField.lean) → [FrattiniOpenness/KummerInduction](../../FundamentalGroups/FrattiniOpenness/KummerInduction.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LayerFunctionField.lean](LayerFunctionField.lean#L38) at line 38
+## Statement of `adjoin_adjoinSimple_gen_eq_top₂`
 
-~~~lean
-theorem exists_isPrimitiveRoot_of_isAlgClosed (hk : IsAlgClosed k) {n : ℕ} (hn : (n : k) ≠ 0) :
-~~~
+In this directory, [KummerLayers.RadicalExtension](RadicalExtension.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FinitelyManyPlaces.lean](FinitelyManyPlaces.lean#L13) at line 13
+- $( \alpha : E )$
 
-~~~lean
-theorem layer_finite_places_over : LayerPlacesOverCuspsFinite := by
-~~~
+The conclusion is
+
+$$
+\mathsf{adjoin} \thinspace F \thinspace \lbrace \mathsf{AdjoinSimple} . \mathsf{gen} \thinspace F \thinspace \alpha \rbrace = \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem adjoin_adjoinSimple_gen_eq_top₂
+    (α : E) :
+    adjoin F {AdjoinSimple.gen F α} = ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RootsOfUnity"]
+    m1["RadicalExtension"]
+    m2["PowerFixesLayer"]
+    m3["RadicalExtensionDegree"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[KummerLayers.RootsOfUnity](RootsOfUnity.lean) · [KummerLayers.RadicalExtension](RadicalExtension.lean) · [TowerGaloisGroup.PowerFixesLayer](../../FundamentalGroups/TowerGaloisGroup/PowerFixesLayer.lean) · [KummerLayers.RadicalExtensionDegree](RadicalExtensionDegree.lean)
 
 ## Files here
 
@@ -72,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FundamentalGroups | 25 | [KummerLayers/FinitelyManyPlaces](FinitelyManyPlaces.lean) → [GenericTower/Eigenvalues](../../FundamentalGroups/GenericTower/Eigenvalues.lean) |
 | Curves | 9 | [KummerLayers/LayerFunctionField](LayerFunctionField.lean) → [FrobeniusFixedPlaces/Main](../../Curves/FrobeniusFixedPlaces/Main.lean) |
 | Valuations | 2 | [KummerLayers/Statements](Statements.lean) → [InertiaIndex/MainKummer](../../Valuations/InertiaIndex/MainKummer.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

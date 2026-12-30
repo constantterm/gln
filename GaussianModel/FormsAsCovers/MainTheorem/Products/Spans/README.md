@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [MainTheorem/Prod
 
 [Spans/Main](Main.lean) → [Products/Main](../Main.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L111) at line 111
+## Statement of `exists_start`
 
-~~~lean
-theorem exists_bounds (d : ℕ) [NeZero d] : ∃ c : Bounds d, ∀ {P ι : Type} [Divisors P] {X : Summit.Model P d} {H : (convex P).Convex} (F : Frame ι X H),
-~~~
+In this directory, [Spans.FamilySlopes](FamilySlopes.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L55) at line 55
+- $\lbrace l : \mathsf{Point} \rbrace$
 
-~~~lean
-theorem Family.IsGood.isReg {𝒟 : Family E} {c} (h : 𝒟.IsGood x c) : 𝒟.IsReg x c.C fun _ _ => 3 * 2 ^ (x.r + 1) := ⟨h.slopes, fun p l => h.reg p (l.trans one_le_two)⟩
-~~~
+- $( h : \forall i , ( l + e ) \thinspace i \lt g \thinspace i )$
+
+The conclusion is
+
+$$
+\exists g_{0} : \mathsf{Point} , ( \forall i , l \thinspace i \lt g_{0} \thinspace i ) \land g_{0} + e = g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_start
+    {l : Point}
+    (h : ∀ i, (l + e) i < g i) :
+    ∃ g₀ : Point, (∀ i, l i < g₀ i) ∧ g₀ + e = g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FamilyRegularity"]
+    m1["FamilySlopes"]
+    m2["MatrixSequence"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Spans.FamilyRegularity](FamilyRegularity.lean) · [Spans.FamilySlopes](FamilySlopes.lean) · [Spans.MatrixSequence](MatrixSequence.lean) · [Spans.Main](Main.lean)
 
 ## Files here
 
@@ -97,5 +128,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Robustness | 2 | [Spans/CoordinateForms](CoordinateForms.lean) → [Relations/PolytopeVertices](../../Robustness/QuotientComparison/Relations/PolytopeVertices.lean) |
 | Slices | 2 | [Spans/Defs](Defs.lean) → [Rounding/Defs](../Slices/Rounding/Defs.lean) |
 | Fibres | 1 | [Spans/CoordinateForms](CoordinateForms.lean) → [Interior/SubmoduleLimit](../../Fibres/Refinement/Interior/SubmoduleLimit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [CyclicExtension](CyclicExtension.lean), importe
 
 [LinearFactorRoots/CyclicExtension](CyclicExtension.lean) → [ChebotarevOnLine/Main](../../Curves/ChebotarevOnLine/Main.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CyclicExtension.lean](CyclicExtension.lean#L106) at line 106
+## Statement of `mem_range_F₀`
 
-~~~lean
-theorem Eq_props (c : HE.Cl (RatFunc (ZMod p))) (hc : c ∈ HE.kSet (K := RatFunc (ZMod p)) p) (q : ℕ)
-~~~
+In this directory, [LinearFactorRoots.NotPower](NotPower.lean#L84) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L16) at line 16
+- $( x : \mathsf{HE} . \mathsf{Cl} \thinspace ( \mathsf{RatFunc} \thinspace ( \mathsf{ZMod} \thinspace p ) ) )$
 
-~~~lean
-theorem kummer_match_nonconstant_holds : PadicSections.G.KummerMatchFunctionNonconstant := by
-~~~
+- $( \mathsf{hx} : x \in F_{0} )$
+
+The conclusion is
+
+$$
+x \in ( \mathsf{iota} \thinspace F_{0} ) . \mathsf{fieldRange}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_range_F₀
+    (x : HE.Cl (RatFunc (ZMod p)))
+    (hx : x ∈ F₀) :
+    x ∈ (iota F₀).fieldRange
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AutomorphismDegree"]
+    m1["NotPower"]
+    m2["CyclicExtension"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[MobiusKummerClass.AutomorphismDegree](../../FundamentalGroups/MobiusKummerClass/AutomorphismDegree.lean) · [LinearFactorRoots.NotPower](NotPower.lean) · [LinearFactorRoots.CyclicExtension](CyclicExtension.lean) · [ChebotarevOnLine.Main](../../Curves/ChebotarevOnLine/Main.lean)
 
 ## Files here
 
@@ -60,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [LinearFactorRoots/Main](Main.lean) → [FunctionFieldHomomorphisms/LocalFromPullback](../../Assembly/FunctionFieldHomomorphisms/LocalFromPullback.lean) |
 | Curves | 1 | [LinearFactorRoots/CyclicExtension](CyclicExtension.lean) → [ChebotarevOnLine/Main](../../Curves/ChebotarevOnLine/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [PadicGaloisTower
 
 [RankOneLatticeBound/Main](Main.lean) → [RankOneLeafTheorem/Main](../RankOneLeafTheorem/Main.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L72) at line 72
+## Statement of `tateBoundRankOneLattice_holds_atEveryPrime`
 
-~~~lean
-theorem latticeTateCondition_rankOneBase_atEveryPrime (T2 : unramifiedDiscreteProps p) (hp3 : 2 ≤ p) :
-~~~
+In this directory, [RankOneLatticeBound.Main](Main.lean#L68) gives the following theorem. Section variables and instances remain in scope.
 
-From [EpsilonBoundKey.lean](EpsilonBoundKey.lean#L11) at line 11
+Here $\mathbf{N1}$ denotes `tateBoundRankOneLatticeAtEveryPrime`.
 
-~~~lean
-theorem rankOne_epsilon_bound_key_atEveryPrime (hconj : AbsoluteGrothendieck.PadicGaloisTowers.Gal.conjugateInducedByInertia p) (hax : AbsoluteGrothendieck.PadicGaloisTowers.SpectralNorms.axLemmaMinpoly…
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tateBoundRankOneLattice_holds_atEveryPrime :
+    tateBoundRankOneLatticeAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EpsilonBoundKey"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>PadicGaloisTowers.RankOneLatticeBound.Main"]
+    m2["Statement"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>PadicGaloisTowers.RankOneLatticeBound.Main"]
+    m4["RankOneLeafTheorem.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[RankOneLatticeBound.EpsilonBoundKey](EpsilonBoundKey.lean) · [RankOneLatticeBound.Main](Main.lean) · [RankOneLatticeBound.Statement](Statement.lean) · [RankOneLatticeBound.Main](../../../../AbsoluteGrothendieckConjecture/PadicGaloisTowers/RankOneLatticeBound/Main.lean) · [RankOneLeafTheorem.Main](../RankOneLeafTheorem/Main.lean)
 
 ## Files here
 
@@ -54,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankOneLeafTheorem | 1 | [RankOneLatticeBound/Main](Main.lean) → [RankOneLeafTheorem/Main](../RankOneLeafTheorem/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

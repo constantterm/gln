@@ -16,11 +16,45 @@ One exit from this directory is [GaloisClosure](GaloisClosure.lean), imported by
 
 [GaloisExtension/GaloisClosure](GaloisClosure.lean) → [Closure/Basic](../../../RankTwo/Arithmetic/Closure/Basic.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GaloisClosure.lean](GaloisClosure.lean#L89) at line 89
+## Statement of `res_apply`
 
-~~~lean
-theorem IsFlow.commute (t) (z : Z) : Commute ((β t).res M) z := by
-~~~
+In this directory, [GaloisExtension.GaloisClosure](GaloisClosure.lean#L78) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( g )$
+
+The conclusion is
+
+$$
+\Omega . \mathsf{res} \thinspace M \thinspace g = ( \Omega . \mathsf{aut} \thinspace g ) . \mathsf{res} \thinspace M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem res_apply
+    (g) :
+    Ω.res M g = (Ω.aut g).res M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["GaloisClosure"]
+    m2["LargeCovers"]
+    m3["Basic"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Integers.Main](../../../Foundations/Integers/Main.lean) · [GaloisExtension.GaloisClosure](GaloisClosure.lean) · [Covers.LargeCovers](../../TwoLegs/Covers/LargeCovers.lean) · [Closure.Basic](../../../RankTwo/Arithmetic/Closure/Basic.lean)
 
 ## Files here
 
@@ -46,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankTwo | 1 | [GaloisExtension/GaloisClosure](GaloisClosure.lean) → [Closure/Basic](../../../RankTwo/Arithmetic/Closure/Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

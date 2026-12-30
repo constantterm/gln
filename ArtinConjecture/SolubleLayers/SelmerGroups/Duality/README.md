@@ -16,17 +16,52 @@ One exit from this directory is [LimitFields](LimitFields.lean), imported by [Al
 
 [Duality/LimitFields](LimitFields.lean) → [GaloisPoints/FramedLifting](../../../AllFields/GaloisPoints/FramedLifting.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LimitFields.lean](LimitFields.lean#L331) at line 331
+## Statement of `inv_eq_zero_iff`
 
-~~~lean
-theorem hasse_level (hK : TotallyComplex K.toSubgroup) (hS : IsLevel K S) (hB : IsDual ρ ρ' B)
-~~~
+In this directory, [Duality.LimitFields](LimitFields.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TatePairingLocalDuality.lean](TatePairingLocalDuality.lean#L167) at line 167
+- $( h \alpha : \mathsf{IsTwist} \thinspace \alpha )$
 
-~~~lean
-theorem mem_range_cobd {h} (hh : IsContCocycle A r.lin ∅ h) (h0 : ∀ h', IsContCocycle A r'.lin ∅ h' → pair A h h' = 0) :
-~~~
+- $( \mathsf{hc} : c \in \mathsf{Z2} \thinspace \alpha \thinspace w . D )$
+
+The conclusion is
+
+$$
+\mathsf{inv} \thinspace w \thinspace c = 0 \leftrightarrow c \in \mathsf{B2} \thinspace \alpha \thinspace w . D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inv_eq_zero_iff
+    (hα : IsTwist α)
+    (hc : c ∈ Z2 α w.D) :
+    inv w c = 0 ↔ c ∈ B2 α w.D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnramifiedComplex"]
+    m1["LimitFields"]
+    m2["CocycleComparison"]
+    m3["FramedLifting"]
+    m4["LocalFiniteGeneration"]
+    m5["Statements"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalCohomology.UnramifiedComplex](../LocalCohomology/UnramifiedComplex.lean) · [Duality.LimitFields](LimitFields.lean) · [PoitouTate.CocycleComparison](../PoitouTate/CocycleComparison.lean) · [GaloisPoints.FramedLifting](../../../AllFields/GaloisPoints/FramedLifting.lean) · [Monodromy.LocalFiniteGeneration](../../../AllFields/Monodromy/LocalFiniteGeneration.lean) · [Selmer.Statements](../../../AllFields/Selmer/Statements.lean)
 
 ## Files here
 
@@ -66,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CharacterMainConjecture | 4 | [Duality/TatePairingDefs](TatePairingDefs.lean) → [CharacterMainConjecture/GaloisFormsDefs](../../CharacterMainConjecture/GaloisFormsDefs.lean) |
 | FittingIdeals | 4 | [Duality/LimitFields](LimitFields.lean) → [Comparison/WilesFormula](../../FittingIdeals/Comparison/WilesFormula.lean) |
 | Selmer | 4 | [Duality/TatePairingDefs](TatePairingDefs.lean) → [Selmer/LocalInvariant](../Selmer/LocalInvariant.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

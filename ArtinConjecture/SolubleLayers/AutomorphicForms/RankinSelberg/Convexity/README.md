@@ -16,17 +16,61 @@ One exit from this directory is [FunctionalEquation](FunctionalEquation.lean), i
 
 [Convexity/FunctionalEquation](FunctionalEquation.lean) → [RankinSelberg/Convexity](../Convexity.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FunctionalEquation.lean](FunctionalEquation.lean#L111) at line 111
+## Statement of `exists_fin`
 
-~~~lean
-theorem eqn [IsCMField F] (hS : ArtinGalois.DeligneLocalConstants.StdEx) (hT : ArtinGalois.AutomorphicAnalyticInputs.Tree) (h : LocalCorrespondence.IsLocalLanglandsData a ε r) (hf : Sph f.φ) (hg : Sph g…
-~~~
+In this directory, [Convexity.FunctionalEquation](FunctionalEquation.lean#L83) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PhragmenLindelof.lean](PhragmenLindelof.lean#L5) at line 5
+- $( \mathsf{hT} : \mathsf{ArtinGalois} . \mathbf{N1} . \mathsf{Tree} )$
 
-~~~lean
-theorem strip {a b : ℝ} (ab : a < b) (k : ℕ) : ∃ c : ℝ, 0 ≤ c ∧ ∀ (E : ℂ → ℂ) (M : ℝ), 0 ≤ M → Differentiable ℂ E → ArtinGalois.AutomorphicAnalyticInputs.FinOrd E →
-~~~
+- $( h : \mathbf{N2} . \mathbf{N3} \thinspace a \thinspace \varepsilon \thinspace r )$
+
+- $( \mathsf{hf} : \mathsf{Sph} \thinspace f . \varphi )$
+
+- $( \mathsf{hg} : \mathsf{Sph} \thinspace g . \varphi )$
+
+- $( h \eta : \mathbf{N4} \thinspace r \thinspace f \thinspace g \thinspace \eta )$
+
+Here $\mathbf{N1}$ denotes `AutomorphicAnalyticInputs`, $\mathbf{N2}$ denotes `LocalCorrespondence`, $\mathbf{N3}$ denotes `IsLocalLanglandsData`, $\mathbf{N4}$ denotes `IsRankinSelbergFamily`.
+
+The conclusion is
+
+$$
+\exists p \thinspace E , \mathsf{Differentiable} \thinspace \mathbb{C} \thinspace p \land \mathsf{IsFin} \thinspace \eta \thinspace p \thinspace E \land \forall s : \mathbb{C} , 1 \le s . \mathsf{re} \to E \thinspace s \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_fin
+    (hT : ArtinGalois.AutomorphicAnalyticInputs.Tree)
+    (h : LocalCorrespondence.IsLocalLanglandsData a ε r)
+    (hf : Sph f.φ)
+    (hg : Sph g.φ)
+    (hη : IsRankinSelbergFamily r f g η) :
+    ∃ p E, Differentiable ℂ p ∧ IsFin η p E ∧ ∀ s : ℂ, 1 ≤ s.re → E s ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["FunctionalEquation"]
+    m2["Conductors"]
+    m3["FamilyFactors"]
+    m4["Convexity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Compatibility.MemLp](../../../../../ForMathlib/Compatibility/MemLp.lean) · [Convexity.FunctionalEquation](FunctionalEquation.lean) · [LocalGlobal.Conductors](../../../../../Functoriality/Statements/Assembly/LocalGlobal/Conductors.lean) · [FactorComparison.FamilyFactors](../../../../GaloisFields/LFunctions/FactorComparison/FamilyFactors.lean) · [RankinSelberg.Convexity](../Convexity.lean)
 
 ## Files here
 
@@ -54,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Convexity.lean | 2 | [Convexity/FunctionalEquation](FunctionalEquation.lean) → [RankinSelberg/Convexity](../Convexity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,46 @@ One exit from this directory is [DirectLimit](DirectLimit.lean), imported by [Sc
 
 [TensorProduct/DirectLimit](DirectLimit.lean) → [Limits/SectionDescentDirectLimit](../../Schemes/Limits/SectionDescentDirectLimit.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [DirectLimit.lean](DirectLimit.lean#L131) at line 131
+## Statement of `is_surjective`
 
-~~~lean
-theorem Algebra.TensorProduct.isDirectLimit_map_of_isDirectLimit
-~~~
+In a related module on the import path, [Algebra.DirectLimit](../../../Definitions/Algebra/DirectLimit.lean#L26) gives the following theorem. Section variables and instances remain in scope.
+
+The conclusion is
+
+$$
+\forall m : P , \exists i , \exists \mathsf{mi} : M \thinspace i , g \thinspace i \thinspace \mathsf{mi} = m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem is_surjective :
+    ∀ m : P, ∃ i, ∃ mi : M i, g i mi = m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Algebra.DirectLimit"]
+    m1["TensorProduct.<br/>DirectLimit"]
+    m2["OpenCommand"]
+    m3["SectionDescent<br/>DirectLimit"]
+    m4["OpenCoverDirectLimit"]
+    m5["SectionEquality<br/>DirectLimit"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Algebra.DirectLimit](../../../Definitions/Algebra/DirectLimit.lean) · [TensorProduct.DirectLimit](DirectLimit.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [Limits.SectionDescentDirectLimit](../../Schemes/Limits/SectionDescentDirectLimit.lean) · [Limits.OpenCoverDirectLimit](../../Schemes/Limits/OpenCoverDirectLimit.lean) · [Limits.SectionEqualityDirectLimit](../../Schemes/Limits/SectionEqualityDirectLimit.lean)
 
 ## Files here
 
@@ -46,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Schemes | 4 | [TensorProduct/DirectLimit](DirectLimit.lean) → [Limits/OpenCoverDirectLimit](../../Schemes/Limits/OpenCoverDirectLimit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

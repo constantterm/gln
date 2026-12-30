@@ -16,17 +16,45 @@ One exit from this directory is [Sections/Main](Sections/Main.lean), imported by
 
 [Sections/Main](Sections/Main.lean) → [Model/Main](../Model/Main.lean) → … 11 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Sections/Main.lean](Sections/Main.lean#L165) at line 165
+## Statement of `mem_img`
 
-~~~lean
-theorem exists_hasDeformations (num : Qbar →+* Cl) (h : ∀ a, num (baseFieldEmbedding₂ a) = algebraMap ℚ_[ℓ] _ (embL 0 a)) :
-~~~
+In this subtree, [Tubes.Configurations](Tubes/Configurations.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Sections/MixedCMPoints.lean](Sections/MixedCMPoints.lean#L195) at line 195
+- $\lbrace y \rbrace$
 
-~~~lean
-theorem exists_isTwist (S : Setup c) : ∃ t ∈ CM.units, (∀ m : M, Commute t.1 (Alg.of _ (ofM m))) ∧ IsTwist S t := by
-~~~
+The conclusion is
+
+$$
+y \in \mathsf{img} \thinspace \rho \thinspace X \leftrightarrow \exists x \in X , ( x , y ) \in \rho
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_img
+    {y} :
+    y ∈ img ρ X ↔ ∃ x ∈ X, (x, y) ∈ ρ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LengthBounds"]
+    m1["Configurations"]
+    m2["ConfigurationSequences"]
+    m3["Comparison"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Tubes.LengthBounds](Tubes/LengthBounds.lean) · [Tubes.Configurations](Tubes/Configurations.lean) · [Tubes.ConfigurationSequences](Tubes/ConfigurationSequences.lean) · [Tubes.Comparison](Tubes/Comparison.lean)
 
 ## Subdirectories
 
@@ -72,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Model | 4 | [Sections/Main](Sections/Main.lean) → [Model/Main](../Model/Main.lean) |
 | FactorTheorem | 2 | [Grid/EtaleCover](Grid/EtaleCover.lean) → [Length/SchwarzLemma](../FactorTheorem/Length/SchwarzLemma.lean) |
 | Canonical | 1 | [ColengthCost/OperatorLatticeLengths](ColengthCost/OperatorLatticeLengths.lean) → [FlatLines/Bases](../Canonical/Purity/FlatLines/Bases.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

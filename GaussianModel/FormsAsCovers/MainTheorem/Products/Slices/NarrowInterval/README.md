@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Slices/Rounding/
 
 [NarrowInterval/Main](Main.lean) → [Rounding/FirstToSecond](../Rounding/FirstToSecond.lean) → … 7 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L32) at line 32
+## Statement of `span_narrow`
 
-~~~lean
-theorem _root_.FormsAsCovers.Summit.Products.Second.narrows {b : Bounds d} (good : ∀ E, (K.both K' E).IsGood F.first b ∧ (K.both K' E).IsGood F.second b) {q : ℕ}
-~~~
+In this directory, [NarrowInterval.ShiftedFunctionals](ShiftedFunctionals.lean#L85) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClosedSubspaceRegularity.lean](ClosedSubspaceRegularity.lean#L94) at line 94
+- $( q )$
 
-~~~lean
-theorem exists_eventually_isEven_of_isShut (wide : 2 * F.centre (grid q 1 1 1) + F.span (grid q 1 1 1) < q) (p : 0 < n) : ∃ C : ℝ, ∀ {W : Stage F} {𝒟 : Family W} {g I N e}, IsNice 𝒟 c → 1 ≤ g .slow → 0 …
-~~~
+The conclusion is
+
+$$
+F . \mathsf{span} \thinspace ( \mathsf{grid} \thinspace q \thinspace 0 \thinspace 1 \thinspace 1 ) = F . \mathsf{span} \thinspace ( \mathsf{grid} \thinspace q \thinspace 1 \thinspace 1 \thinspace 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem span_narrow
+    (q) :
+    F.span (grid q 0 1 1) = F.span (grid q 1 1 1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteDifferences"]
+    m1["ShiftedFunctionals"]
+    m2["KoszulRecurrence"]
+    m3["ClosedSubspaceRegularity"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[NarrowInterval.FiniteDifferences](FiniteDifferences.lean) · [NarrowInterval.ShiftedFunctionals](ShiftedFunctionals.lean) · [NarrowInterval.KoszulRecurrence](KoszulRecurrence.lean) · [NarrowInterval.ClosedSubspaceRegularity](ClosedSubspaceRegularity.lean)
 
 ## Files here
 
@@ -60,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Rounding | 1 | [NarrowInterval/Main](Main.lean) → [Rounding/FirstToSecond](../Rounding/FirstToSecond.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

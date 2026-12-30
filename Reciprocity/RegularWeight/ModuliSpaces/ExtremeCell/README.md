@@ -16,17 +16,45 @@ One exit from this directory is [OrdinaryLocus](OrdinaryLocus.lean), imported by
 
 [ExtremeCell/OrdinaryLocus](OrdinaryLocus.lean) → [IwahoriModels/Main](../IwahoriModels/Main.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OrdinaryLocus.lean](OrdinaryLocus.lean#L865) at line 865
+## Statement of `extA_mem`
 
-~~~lean
-theorem levelChartExists_of (hK : ModuliProblemHypotheses) (hD : DK) : LevelChartExists := fun _ _ X p W hp => LevelSchemeChartExistence.chart hK hD X p W hp
-~~~
+In this directory, [ExtremeCell.OpenSetsByPoints](OpenSetsByPoints.lean#L75) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CentralHeckeElement.lean](CentralHeckeElement.lean#L828) at line 828
+- $( v : \iota )$
 
-~~~lean
-theorem step_types_preserved (hRK : UnitaryVanishing.ModuliProblemHypotheses) (hDK : UnitaryVanishing.DK) (hKer : UnitaryVanishing.KerPt) (hG : UnitaryVanishing.LocalGroupProperties) (hCh : UnitaryVanis…
-~~~
+The conclusion is
+
+$$
+\forall b \in ( \mathsf{extA} \thinspace \iota \thinspace v ) . 1 \cup ( \mathsf{extA} \thinspace \iota \thinspace v ) . 2 , b \in \mathsf{jA} \land b + 1 \in \mathsf{jA}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem extA_mem
+    (v : ι) :
+    ∀ b ∈ (extA ι v).1 ∪ (extA ι v).2, b ∈ jA ∧ b + 1 ∈ jA
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ResidueFields<br/>FiniteFibres"]
+    m1["OpenSetsByPoints"]
+    m2["ComplexFibre"]
+    m3["FamilyFibres"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Correspondences.ResidueFieldsFiniteFibres](../../../../Functoriality/SmallRank/Schemes/Correspondences/ResidueFieldsFiniteFibres.lean) · [ExtremeCell.OpenSetsByPoints](OpenSetsByPoints.lean) · [UnitaryVanishing.ComplexFibre](../../EtaleCohomology/UnitaryVanishing/ComplexFibre.lean) · [Uniformisation.FamilyFibres](../Uniformisation/FamilyFibres.lean)
 
 ## Files here
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Correspondences | 2 | [ExtremeCell/FiniteEtale](FiniteEtale.lean) → [Correspondences/LevelMapOnCharts](../Correspondences/LevelMapOnCharts.lean) |
 | IwahoriModels | 2 | [ExtremeCell/CentralHeckeElement](CentralHeckeElement.lean) → [IwahoriModels/Main](../IwahoriModels/Main.lean) |
 | AbelianVarieties | 1 | [ExtremeCell/OrdinaryLocus](OrdinaryLocus.lean) → [IsogenyChains/Transversality](../../AbelianVarieties/IsogenyChains/Transversality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

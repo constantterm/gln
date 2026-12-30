@@ -16,17 +16,49 @@ One exit from this directory is [Factor](Factor.lean), imported by [Algebraic/Po
 
 [Polynomial/Factor](Factor.lean) → [Poles/GelfondLemmaFactor](../../../Reciprocity/FontaineMazur/DeRham/Algebraic/Poles/GelfondLemmaFactor.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Factor.lean](Factor.lean#L162) at line 162
+## Statement of `mem_smallPolyValues_union_range`
 
-~~~lean
-theorem SameRelationsAt.irreducible_map_snd {S : Set (K × K')} {τ : Type*} [Fintype τ]
-~~~
+In this directory, [Polynomial.Ball](Ball.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Ball.lean](Ball.lean#L174) at line 174
+- $\lbrace x : \tau \to R \rbrace$
 
-~~~lean
-theorem polySizeLE_rename {P : MvPolynomial ι ℤ} (hP : PolySizeLE g P) (f : ι → τ) :
-~~~
+Here $\mathbf{N1}$ denotes `smallPolyValues`.
+
+The conclusion is
+
+$$
+a \in \mathbf{N1} \thinspace g \thinspace ( S \cup \mathsf{range} \thinspace x ) \leftrightarrow \exists P \in \mathsf{smallPolysOver} \thinspace g \thinspace S \thinspace \tau , \mathsf{eval} \thinspace x \thinspace P = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_smallPolyValues_union_range
+    {x : τ → R} :
+    a ∈ smallPolyValues g (S ∪ range x) ↔ ∃ P ∈ smallPolysOver g S τ, eval x P = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Elimination.Ball"]
+    m1["Polynomial.Ball"]
+    m2["Homogenize"]
+    m3["Size"]
+    m4["BallSize"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Elimination.Ball](../Ball.lean) · [Polynomial.Ball](Ball.lean) · [Polynomial.Homogenize](Homogenize.lean) · [Elimination.Size](../Size.lean) · [House.BallSize](../../NumberField/House/BallSize.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NumberField | 1 | [Polynomial/Ball](Ball.lean) → [House/BallSize](../../NumberField/House/BallSize.lean) |
 | Quotient.lean | 1 | [Polynomial/Support](Support.lean) → [Elimination/Quotient](../Quotient.lean) |
 | Reciprocity | 1 | [Polynomial/Factor](Factor.lean) → [Poles/GelfondLemmaFactor](../../../Reciprocity/FontaineMazur/DeRham/Algebraic/Poles/GelfondLemmaFactor.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

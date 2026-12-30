@@ -16,17 +16,58 @@ One exit from this directory is [FiniteDimension](FiniteDimension.lean), importe
 
 [OperatorExistence/FiniteDimension](FiniteDimension.lean) → [UniformWeights/WeightOrthogonality](../../ClosedSurfaceWeights/UniformWeights/WeightOrthogonality.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteDimension.lean](FiniteDimension.lean#L121) at line 121
+## Statement of `normalSubgroupConj_mul`
 
-~~~lean
-theorem th_fd {H0 : Subgroup (padicInertiaSubgroup p)} {F : Type} [Group F] [TopologicalSpace F]
-~~~
+In this directory, [OperatorExistence.ConjugationPullback](ConjugationPullback.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EigenBasis.lean](EigenBasis.lean#L132) at line 132
+- $( N : \mathsf{Subgroup} \thinspace F )$
 
-~~~lean
-theorem th_poly (ρ : H0 →* MulAut F) (N : Subgroup F) {ι : Type} [Fintype ι] [DecidableEq ι]
-~~~
+- $( \mathsf{hN} : N . \mathsf{Normal} )$
+
+- $( d : F )$
+
+- $( x \thinspace y : N )$
+
+Here $\mathbf{N1}$ denotes `normalSubgroupConj`.
+
+The conclusion is
+
+$$
+\mathbf{N1}_{2} \thinspace N \thinspace \mathsf{hN} \thinspace d \thinspace ( x \cdot y ) = \mathbf{N1}_{2} \thinspace N \thinspace \mathsf{hN} \thinspace d \thinspace x \cdot \mathbf{N1}_{2} \thinspace N \thinspace \mathsf{hN} \thinspace d \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem normalSubgroupConj_mul
+    (N : Subgroup F)
+    (hN : N.Normal)
+    (d : F)
+    (x y : N) :
+    normalSubgroupConj₂ N hN d (x * y) = normalSubgroupConj₂ N hN d x * normalSubgroupConj₂ N hN d y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EigenBasis"]
+    m1["ConjugationPullback"]
+    m2["Main"]
+    m3["WeightDuality"]
+    m4["WeightsOfNormalSubgroup"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[OperatorExistence.EigenBasis](EigenBasis.lean) · [OperatorExistence.ConjugationPullback](ConjugationPullback.lean) · [OperatorExistence.Main](Main.lean) · [UniformWeights.WeightDuality](../../ClosedSurfaceWeights/UniformWeights/WeightDuality.lean) · [UniformWeights.WeightsOfNormalSubgroup](../../ClosedSurfaceWeights/UniformWeights/WeightsOfNormalSubgroup.lean)
 
 ## Files here
 
@@ -62,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 2 | [OperatorExistence/FiniteDimension](FiniteDimension.lean) → [OperatorExistence/FiniteDimension](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/SenOperatorSurfaceGroup/OperatorExistence/FiniteDimension.lean) |
 | ClosedSurfaceGroups | 2 | [OperatorExistence/FiniteDimension](FiniteDimension.lean) → [Existence/WeightOneOccurs](../../ClosedSurfaceGroups/Existence/WeightOneOccurs.lean) |
 | MetabelianJets | 2 | [OperatorExistence/FiniteDimension](FiniteDimension.lean) → [Abelianisation/Forms](../../MetabelianJets/SenOperatorWeights/Abelianisation/Forms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Lines/LatticeMod
 
 [Subquotients/Main](Main.lean) → [LatticeModel/SubspaceLattice](../SubspaceLattice.lean) → … 15 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Legs.lean](Legs.lean#L196) at line 196
+## Statement of `exists_cut`
 
-~~~lean
-theorem exists_ext (P' : Layers Λ L') (f : Legs.Ext L L') (b : ∀ i, f (P.bot i) = P'.bot i) (t : ∀ i, f (P.top i) = P'.top i) :
-~~~
+In this directory, [Subquotients.Legs](Legs.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L174) at line 174
+- $( h : \mathsf{Lies} \thinspace S \thinspace Z )$
 
-~~~lean
-theorem exists_cut_inter (h : Lies S X) (k : Lies T Y) (e : P.cut X = P.cut Y) : ∃ W, Lies (S ∩ T) W ∧ P.cut W = P.cut Y := by
-~~~
+The conclusion is
+
+$$
+\exists X , \mathsf{Lies} \thinspace S \thinspace X \land P . \mathsf{cut} \thinspace X = Z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_cut
+    (h : Lies S Z) :
+    ∃ X, Lies S X ∧ P.cut X = Z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Legs"]
+    m2["Main"]
+    m3["SubspaceLattice"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Subquotients.Basic](Basic.lean) · [Subquotients.Legs](Legs.lean) · [Subquotients.Main](Main.lean) · [LatticeModel.SubspaceLattice](../SubspaceLattice.lean)
 
 ## Files here
 
@@ -54,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SubspaceLattice.lean | 1 | [Subquotients/Main](Main.lean) → [LatticeModel/SubspaceLattice](../SubspaceLattice.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

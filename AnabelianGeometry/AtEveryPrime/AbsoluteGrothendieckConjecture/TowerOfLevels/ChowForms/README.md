@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [ChowForms/Main](Main.lean) → [TowerOfLevels/Main02](../Main02.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `limitPointProperties_of_ancestorLimitsBaseLevel₆_atEveryPrime`
 
-~~~lean
-theorem limitPointProperties_of_ancestorLimitsBaseLevel₆_atEveryPrime (hI : InAtEveryPrime p) (hDec : WeightZeroOneDecompositionAtEveryPrime p) (hNL : LevelMatricesCocycleAtEveryPrime p) (hB0 : Ancestor…
-~~~
+In this directory, [ChowForms.Main](Main.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LimitForm.lean](LimitForm.lean#L15) at line 15
+- $( \mathsf{hI} : \mathsf{InAtEveryPrime} \thinspace p )$
 
-~~~lean
-theorem exists_limitChowForm_support_limitPoints_atEveryPrime (hI : InAtEveryPrime p) (hDec : WeightZeroOneDecompositionAtEveryPrime p) (hNL : LevelMatricesCocycleAtEveryPrime p) (hB0 : AncestorLimitsBa…
-~~~
+- $( \mathsf{hDec} : \mathbf{N1} \thinspace p )$
+
+- $( \mathsf{hNL} : \mathbf{N2} \thinspace p )$
+
+- $( \mathsf{hB0} : \mathbf{N3} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `WeightZeroOneDecompositionAtEveryPrime`, $\mathbf{N2}$ denotes `LevelMatricesCocycleAtEveryPrime`, $\mathbf{N3}$ denotes `AncestorLimitsBaseLevelAtEveryPrime`, $\mathbf{N4}$ denotes `LimitPointPropertiesAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N4} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem limitPointProperties_of_ancestorLimitsBaseLevel₆_atEveryPrime
+    (hI : InAtEveryPrime p)
+    (hDec : WeightZeroOneDecompositionAtEveryPrime p)
+    (hNL : LevelMatricesCocycleAtEveryPrime p)
+    (hB0 : AncestorLimitsBaseLevelAtEveryPrime p) :
+    LimitPointPropertiesAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LimitForm"]
+    m1["AtEveryPrime.AbsoluteGrothendieck<br/>Conjecture.TowerOfLevels.ChowForms.Main"]
+    m2["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.TowerOfLevels.ChowForms.Main"]
+    m3["Main02"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ChowForms.LimitForm](LimitForm.lean) · [ChowForms.Main](Main.lean) · [ChowForms.Main](../../../../AbsoluteGrothendieckConjecture/TowerOfLevels/ChowForms/Main.lean) · [TowerOfLevels.Main02](../Main02.lean)
 
 ## Files here
 
@@ -65,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main02.lean | 1 | [ChowForms/Main](Main.lean) → [TowerOfLevels/Main02](../Main02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

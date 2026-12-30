@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [EffectiveTheta/T
 
 [ModularAction/Main](Main.lean) → [Tangent/Main](../Tangent/Main.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L62) at line 62
+## Statement of `exists_inverse`
 
-~~~lean
-theorem nullInClass : NullInClass := by
-~~~
+In this directory, [ModularAction.Linear](Linear.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Composition.lean](Composition.lean#L44) at line 44
+- $\lbrace U : \mathsf{Matrix} \thinspace \nu \thinspace \nu \thinspace \mathbb{Z} \rbrace$
 
-~~~lean
-theorem Move.exists_trans (γ δ : Move ν) :
-~~~
+- $( \mathsf{hU} : \mathsf{IsUnit} \thinspace U . \mathsf{det} )$
+
+The conclusion is
+
+$$
+\exists U^{\prime} , U \cdot U^{\prime} = 1 \land U^{\prime} \cdot U = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_inverse
+    {U : Matrix ν ν ℤ}
+    (hU : IsUnit U.det) :
+    ∃ U', U * U' = 1 ∧ U' * U = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Linear"]
+    m2["Derivatives"]
+    m3["Generators"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ModularAction.Defs](Defs.lean) · [ModularAction.Linear](Linear.lean) · [Theta.Derivatives](../Theta/Derivatives.lean) · [ModularAction.Generators](Generators.lean)
 
 ## Files here
 
@@ -61,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Tangent | 2 | [ModularAction/Main](Main.lean) → [Tangent/Main](../Tangent/Main.lean) |
 | Siegel | 1 | [ModularAction/Generators](Generators.lean) → [Siegel/Reduction](../Siegel/Reduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

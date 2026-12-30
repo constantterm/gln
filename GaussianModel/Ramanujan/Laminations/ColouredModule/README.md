@@ -16,17 +16,44 @@ One exit from this directory is [Defs](Defs.lean), imported by [Ramanujan/Liftin
 
 [ColouredModule/Defs](Defs.lean) → [Lifting/Defs](../../Lifting/Defs.lean) → … 5 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L80) at line 80
+## Statement of `notMem_ideal_of_associatedPoint`
 
-~~~lean
-theorem e_map (f : W ⟶ W') (V : C.Compact) (B) :
-~~~
+In this directory, [ColouredModule.Growth](Growth.lean#L66) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L115) at line 115
+The conclusion is
 
-~~~lean
-theorem _root_.RamanujanBound.Variety.Covering.Lamination.exists_start [C.Small] (Λ : C.Lamination 𝒞 F) (w : X.WeakLefschetz₃ C.I) (sm : X.SmoothAlong C.I) :
-~~~
+$$
+\forall y \in X . \mathsf{ass} \thinspace X . A , t . \mathsf{val} \notin y . \mathsf{ideal}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem notMem_ideal_of_associatedPoint :
+    ∀ y ∈ X.ass X.A, t.val ∉ y.ideal
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegralVarieties"]
+    m1["Growth"]
+    m2["Ample"]
+    m3["AssociatedPoints"]
+    m4["StructureSheafProduct"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Dimension.IntegralVarieties](../../Variety/Dimension/IntegralVarieties.lean) · [ColouredModule.Growth](Growth.lean) · [Points.Ample](../../Variety/Points/Ample.lean) · [Points.AssociatedPoints](../../Variety/Points/AssociatedPoints.lean) · [ColouredModule.StructureSheafProduct](StructureSheafProduct.lean)
 
 ## Files here
 
@@ -71,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Lifting | 3 | [ColouredModule/Defs](Defs.lean) → [Lifting/Defs](../../Lifting/Defs.lean) |
 | ArthurParameters | 2 | [ColouredModule/Colours](Colours.lean) → [Nef/FrameConjugation](../../../ArthurParameters/SquareIntegrable/Lamination/Nef/FrameConjugation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

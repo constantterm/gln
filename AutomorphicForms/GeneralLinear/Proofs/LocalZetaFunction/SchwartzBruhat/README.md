@@ -16,17 +16,46 @@ One exit from this directory is [Continuity](Continuity.lean), imported by [Gene
 
 [SchwartzBruhat/Continuity](Continuity.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Continuity.lean](Continuity.lean#L10) at line 10
+## Statement of `main`
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → SchwartzBruhatProductContinuous := by
-~~~
+In this directory, [SchwartzBruhat.Continuity](Continuity.lean#L10) gives the following theorem. Section variables and instances remain in scope.
 
-From [EulerProduct.lean](EulerProduct.lean#L16) at line 16
+Here $\mathbf{N1}$ denotes `St_bas`, $\mathbf{N2}$ denotes `SchwartzBruhatProductContinuous`.
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → MatrixZetaIntegrals.St_eul → MatrixZetaIntegrals.TamagawaUnramifiedZeta → AdelicAnalysis.St_cmp → NumberFieldPlaces.St_q1 → GodementJacquet.AdicCompletionProperMea…
-~~~
+The conclusion is
+
+$$
+\mathsf{AdelicAnalysis} . \mathbf{N1} \to \mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem main :
+    AdelicAnalysis.St_bas → SchwartzBruhatProductContinuous
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TestFunctionTransforms"]
+    m1["Continuity"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m4["TwistedExponents"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[LocalZetaFunction.TestFunctionTransforms](../../../LocalZetaFunction/TestFunctionTransforms.lean) · [SchwartzBruhat.Continuity](Continuity.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean) · [Twists.TwistedExponents](../../GammaMultiplicativity/Twists/TwistedExponents.lean)
 
 ## Files here
 
@@ -62,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LocalIntertwining | 1 | [SchwartzBruhat/Majorant](Majorant.lean) → [ShellIntegral/Main](../../LocalIntertwining/ShellIntegral/Main.lean) |
 | SphericalVectors | 1 | [SchwartzBruhat/Majorant](Majorant.lean) → [Intertwining/ShellIntegrals](../../SphericalVectors/Intertwining/ShellIntegrals.lean) |
 | WhittakerFunctional | 1 | [SchwartzBruhat/Majorant](Majorant.lean) → [WhittakerFunctional/BallVolumeRatio](../WhittakerFunctional/BallVolumeRatio.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

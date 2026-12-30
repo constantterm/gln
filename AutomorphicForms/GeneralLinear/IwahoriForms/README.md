@@ -16,17 +16,52 @@ One exit from this directory is [ScalarTranslation](ScalarTranslation.lean), imp
 
 [IwahoriForms/ScalarTranslation](ScalarTranslation.lean) → [Twists/CentralDiagonal](../Proofs/IwahoriForms/Twists/CentralDiagonal.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ScalarTranslation.lean](ScalarTranslation.lean#L12) at line 12
+## Statement of `card_blk`
 
-~~~lean
-def ScalarTranslationCentralCharacter : Prop := ∀ (k : Type) [Field k] [NumberField k] (v : Pl k) (n : ℕ) (φ : G k n → ℂ) (η : (Ad k)ˣ →* ℂ), (∀ z g, φ (blockScalarDiagonal n z * g) = η z * φ g) → ∀ x y…
-~~~
+In a related module on the import path, [HeckeOperators.CosetCount](../Proofs/IwahoriForms/HeckeOperators/CosetCount.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TrivialCharacters.lean](TrivialCharacters.lean#L10) at line 10
+- $( n \thinspace i : \mathbb{N} )$
 
-~~~lean
-def PrincipalSeriesOfTrivialCharacters : Prop := ∀ (k : Type) [Field k] [NumberField k] [TrivialFieldCondition k] [AdeleTopologyProperties k] (v : Pl k) ϖ t (f : Form k) (α : List ℂ), IsUniformiserAndLe…
-~~~
+- $( \mathsf{hi} : i \le n )$
+
+The conclusion is
+
+$$
+\mathsf{Nat} . \mathsf{card} \thinspace ( \mathsf{Blk} \thinspace n \thinspace i ) = i \cdot ( n - i )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem card_blk
+    (n i : ℕ)
+    (hi : i ≤ n) :
+    Nat.card (Blk n i) = i * (n - i)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IwahoriHeckeOperators"]
+    m1["CosetCount"]
+    m2["TemperedWeakProducts"]
+    m3["LocalZetaIntegral"]
+    m4["EigenvectorApproximation"]
+    m5["Rays"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[IwahoriForms.IwahoriHeckeOperators](IwahoriHeckeOperators.lean) · [HeckeOperators.CosetCount](../Proofs/IwahoriForms/HeckeOperators/CosetCount.lean) · [IwahoriForms.TemperedWeakProducts](TemperedWeakProducts.lean) · [RecurrencesAndSeparation.LocalZetaIntegral](../RecurrencesAndSeparation/LocalZetaIntegral.lean) · [IwahoriForms.EigenvectorApproximation](EigenvectorApproximation.lean) · [Denominators.Rays](../Proofs/WhittakerExponentBound/Denominators/Rays.lean)
 
 ## Files here
 
@@ -76,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LocalZetaFunction | 2 | [IwahoriForms/TranslateSpanFunctional](TranslateSpanFunctional.lean) → [LocalZetaFunction/AutomorphicModels](../LocalZetaFunction/AutomorphicModels.lean) |
 | WeakTransferTowers | 2 | [IwahoriForms/TriangularCharacterEigenvectors](TriangularCharacterEigenvectors.lean) → [WeakTransferTowers/PrimeDegreeStep](../WeakTransferTowers/PrimeDegreeStep.lean) |
 | ClassicalMaassForms | 1 | [IwahoriForms/LocalCharactersTwists](LocalCharactersTwists.lean) → [ClassicalMaassForms/EigenformAdelic](../ClassicalMaassForms/EigenformAdelic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

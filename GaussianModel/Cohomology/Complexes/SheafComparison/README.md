@@ -16,17 +16,49 @@ One exit from this directory is [FreeResolution](FreeResolution.lean), imported 
 
 [SheafComparison/FreeResolution](FreeResolution.lean) → [Sheaf/Free](../../../Varieties/Heart/Sheaf/Free.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FreeResolution.lean](FreeResolution.lean#L166) at line 166
+## Statement of `cl_of`
 
-~~~lean
-theorem isSheaf_H (f : isFin _ E) (d : E.Degrees b {n}) (j : ℤ) : ((H X R j).obj E).IsSheaf := by
-~~~
+In this directory, [SheafComparison.Class](Class.lean#L86) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Strictification.lean](Strictification.lean#L123) at line 123
+- $( s : M . \mathsf{IsSheaf} )$
 
-~~~lean
-theorem exists_map (s : OfSheaves K) (f : (Q X R).obj K ⟶ E) (e : isFin _ E) (hh : X.Ample h) (g : X.G) :
-~~~
+The conclusion is
+
+$$
+( ( \mathsf{of} \thinspace X \thinspace R ) . \mathsf{obj} \thinspace M ) . \mathsf{cl} = M . \mathsf{cl}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cl_of
+    (s : M.IsSheaf) :
+    ((of X R).obj M).cl = M.cl
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FreeResolution"]
+    m1["Class"]
+    m2["AdditiveExtension"]
+    m3["Pushforward"]
+    m4["Bounded"]
+    m5["CohomologyBounds"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SheafComparison.FreeResolution](FreeResolution.lean) · [SheafComparison.Class](Class.lean) · [SheafComparison.AdditiveExtension](AdditiveExtension.lean) · [Classes.Pushforward](../../Classes/Pushforward.lean) · [SheafComparison.Bounded](Bounded.lean) · [Sheaf.CohomologyBounds](../../../Varieties/Heart/Sheaf/CohomologyBounds.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Support | 2 | [SheafComparison/Main](Main.lean) → [Support/DerivedRestriction](../Support/DerivedRestriction.lean) |
 | GenericFibre | 1 | [SheafComparison/Main](Main.lean) → [GenericFibre/FreeResolution](../../GenericFibre/FreeResolution.lean) |
 | Limit | 1 | [SheafComparison/Main](Main.lean) → [Limit/Cohomology](../Limit/Cohomology.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

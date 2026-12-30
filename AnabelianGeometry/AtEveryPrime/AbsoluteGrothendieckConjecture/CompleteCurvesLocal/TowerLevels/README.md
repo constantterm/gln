@@ -16,17 +16,57 @@ One exit from this directory is [Level](Level.lean), imported by [AbsoluteGrothe
 
 [TowerLevels/Level](Level.lean) → [CompleteCurvesLocal/Theorems](../Theorems.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Level.lean](Level.lean#L26) at line 26
+## Statement of `towerLevel_gV_atEveryPrime`
 
-~~~lean
-theorem levelGenusAndPoints_of_dim_atEveryPrime (hG : GaloisTheoryStatementAtEveryPrime p) (hO : DifferentialOfCharacterAtEveryPrime p) (hI : DifferentialInjectiveAtEveryPrime p) (hD : DimensionStatemen…
-~~~
+In this directory, [TowerLevels.Level](Level.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CurveComparison.lean](CurveComparison.lean#L13) at line 13
+- $\lbrace X : \mathbf{N1} \thinspace p \rbrace$
 
-~~~lean
-theorem curveUniqueness_of_ratioField_atEveryPrime (hG : GaloisTheoryStatementAtEveryPrime p) (hO : DifferentialOfCharacterAtEveryPrime p) (hF : FixedElementsStatementAtEveryPrime p) (hL : LevelStatemen…
-~~~
+- $\lbrace V : \mathsf{Subgroup} \thinspace X . F \rbrace$
+
+- $( \mathsf{hV} : \mathsf{IsOpen} \thinspace ( V : \mathsf{Set} \thinspace X . F ) )$
+
+Here $\mathbf{N1}$ denotes `BaseAtEveryPrime`.
+
+The conclusion is
+
+$$
+2 \le \mathsf{gVAtEveryPrime} \thinspace X \thinspace V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem towerLevel_gV_atEveryPrime
+    {X : BaseAtEveryPrime p}
+    {V : Subgroup X.F}
+    (hV : IsOpen (V : Set X.F)) :
+    2 ≤ gVAtEveryPrime X V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RegularForms"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>CompleteCurvesLocal.TowerLevels.Level"]
+    m2["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.CompleteCurvesLocal.TowerLevels.Level"]
+    m3["Statement"]
+    m4["Theorems"]
+    m5["Levels"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TowerLevels.RegularForms](RegularForms.lean) · [TowerLevels.Level](Level.lean) · [TowerLevels.Level](../../../../AbsoluteGrothendieckConjecture/CompleteCurvesLocal/TowerLevels/Level.lean) · [CompleteCurvesLocal.Statement](../Statement.lean) · [CompleteCurvesLocal.Theorems](../Theorems.lean) · [CompleteCurves.Levels](../../HomologyCharacter/ClosedSurfaceGroups/CompleteCurves/Levels.lean)
 
 ## Files here
 
@@ -58,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Theorems.lean | 2 | [TowerLevels/CurveComparison](CurveComparison.lean) → [CompleteCurvesLocal/Theorems](../Theorems.lean) |
 | HomologyCharacter | 1 | [TowerLevels/Level](Level.lean) → [CompleteCurves/Levels](../../HomologyCharacter/ClosedSurfaceGroups/CompleteCurves/Levels.lean) |
 | NoNode | 1 | [TowerLevels/RegularForms](RegularForms.lean) → [NoNode/UnramifiedTowerComparison](../NoNode/UnramifiedTowerComparison.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

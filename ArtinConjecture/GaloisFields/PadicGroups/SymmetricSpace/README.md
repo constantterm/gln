@@ -16,17 +16,45 @@ One exit from this directory is [InvariantMeasure](InvariantMeasure.lean), impor
 
 [SymmetricSpace/InvariantMeasure](InvariantMeasure.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InvariantMeasure.lean](InvariantMeasure.lean#L5) at line 5
+## Statement of `exists_good`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.InertUnfoldingInvariantMeasure.nMuEx_holds : ArtinGalois.AutomorphicHeckeAnalysis.InertUnfoldingInvariantMeasure.NormalizedInvariantMeasureExists := by
-~~~
+In this directory, [SymmetricSpace.LocalSections](LocalSections.lean#L181) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GlobalPointsDense.lean](GlobalPointsDense.lean#L56) at line 56
+- $( s : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace Q . x . K )$
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.SphericalLineInertInputs.inSDense_holds : ArtinGalois.AutomorphicHeckeAnalysis.SphericalLineInertInputs.InSDense := by
-~~~
+The conclusion is
+
+$$
+\exists j : \mathbb{N} , j \le N \land ( \mathsf{bj} \thinspace Q \thinspace j \thinspace s ) . \mathsf{det} \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_good
+    (s : Matrix (Fin N) (Fin N) Q.x.K) :
+    ∃ j : ℕ, j ≤ N ∧ (bj Q j s).det ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProductMeasures"]
+    m1["LocalSections"]
+    m2["InertObjects"]
+    m3["CompactLifting"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[AdelicGroups.ProductMeasures](../../../../Functoriality/SmallRank/Adeles/AdelicGroups/ProductMeasures.lean) · [SymmetricSpace.LocalSections](LocalSections.lean) · [LocalIdentity.InertObjects](../LocalIdentity/InertObjects.lean) · [SymmetricSpace.CompactLifting](CompactLifting.lean)
 
 ## Files here
 
@@ -62,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SolubleLayers | 2 | [SymmetricSpace/InvariantMeasure](InvariantMeasure.lean) → [Unramified/Riesz](../../../SolubleLayers/AutomorphicForms/RankinSelberg/Unramified/Riesz.lean) |
 | TraceFormula | 1 | [SymmetricSpace/GlobalPointsDense](GlobalPointsDense.lean) → [InertTestFunctions/UnitMultipleLemmas](../../TraceFormula/InertTestFunctions/UnitMultipleLemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

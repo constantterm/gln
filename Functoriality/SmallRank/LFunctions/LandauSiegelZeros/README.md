@@ -16,17 +16,53 @@ One exit from this directory is [GlobalStatement](GlobalStatement.lean), importe
 
 [LandauSiegelZeros/GlobalStatement](GlobalStatement.lean) → [Conductor/StatementComparison](../../EllipticCurves/Conductor/StatementComparison.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GlobalStatement.lean](GlobalStatement.lean#L645) at line 645
+## Statement of `exists_gap`
 
-~~~lean
-theorem pB (fe : PartialFunctionalEquation) (a : ArR) (f : FiR) : LeftRightLineBound := pB0 fe a f
-~~~
+In this directory, [LandauSiegelZeros.PhragmenLindelof](PhragmenLindelof.lean#L417) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GammaFactorShape.lean](GammaFactorShape.lean#L815) at line 815
+- $( X : \mathsf{Multiset} \thinspace \mathbb{R} )$
 
-~~~lean
-theorem L.gamF : L.GamF := fun x ψ S T Gp hS hT => by
-~~~
+- $( f : \mathbb{R} )$
+
+- $( h : \forall x \in X , x \le f )$
+
+The conclusion is
+
+$$
+\exists f^{\prime} \lt f , \forall x \in X , x = f \lor x \le f^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_gap
+    (X : Multiset ℝ)
+    (f : ℝ)
+    (h : ∀ x ∈ X, x ≤ f) :
+    ∃ f' < f, ∀ x ∈ X, x = f ∨ x ≤ f'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Analysis"]
+    m1["PhragmenLindelof"]
+    m2["AbstractStatement"]
+    m3["Main"]
+    m4["CentralCharacter"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[LandauSiegelZeros.Analysis](Analysis.lean) · [LandauSiegelZeros.PhragmenLindelof](PhragmenLindelof.lean) · [RamanujanGL6GL7.AbstractStatement](../../AutomorphicForms/RamanujanGL6GL7/AbstractStatement.lean) · [RamanujanGL6GL7.Main](../../AutomorphicForms/RamanujanGL6GL7/Main.lean) · [RamanujanExtensions.CentralCharacter](../../AutomorphicForms/RamanujanExtensions/CentralCharacter.lean)
 
 ## Files here
 
@@ -69,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinConjecture | 2 | [LandauSiegelZeros/GammaFactorShape](GammaFactorShape.lean) → [RankinSelberg/LevelConductor](../../../../ArtinConjecture/SolubleLayers/AutomorphicForms/RankinSelberg/LevelConductor.lean) |
 | Asai | 2 | [LandauSiegelZeros/GlobalStatement](GlobalStatement.lean) → [Asai/DualsAndTwists](../Asai/DualsAndTwists.lean) |
 | EllipticCurves | 1 | [LandauSiegelZeros/GlobalStatement](GlobalStatement.lean) → [Conductor/StatementComparison](../../EllipticCurves/Conductor/StatementComparison.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

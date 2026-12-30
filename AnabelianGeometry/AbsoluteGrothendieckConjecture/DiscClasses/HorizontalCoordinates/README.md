@@ -16,17 +16,50 @@ One exit from this directory is [LeafBounds](LeafBounds.lean), imported by [Clos
 
 [HorizontalCoordinates/LeafBounds](LeafBounds.lean) → [BoundedConnection/LaurentComponents](../../ClosedGroupsModuloCusps/BoundedConnection/LaurentComponents.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LeafBounds.lean](LeafBounds.lean#L83) at line 83
+## Statement of `exists_translate_ik_eq_of_holomorphic`
 
-~~~lean
-theorem leafBasicFactsOfNorm_holds (p : ℕ) [Fact p.Prime] : AbsoluteGrothendieck.DiscClassDeformation.LeafBasicFactsOfNorm p := by
-~~~
+In this directory, [HorizontalCoordinates.Translations](Translations.lean#L68) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteOrderPoints.lean](FiniteOrderPoints.lean#L62) at line 62
+- $\lbrace y : \mathsf{PS} \thinspace m \thinspace \mathsf{CC} \rbrace$
 
-~~~lean
-theorem horizontalChartOfParts_holds (p : ℕ) [Fact p.Prime] : AbsoluteGrothendieck.DiscClassDeformation.BChart p := by
-~~~
+- $( \mathsf{hy} : y \in \mathbf{N1} \thinspace \beta \thinspace r )$
+
+Here $\mathbf{N1}$ denotes `HolomorphicFunctions`.
+
+The conclusion is
+
+$$
+\exists g , \tau \thinspace t \thinspace ( \mathsf{ik} \thinspace y ) = \mathsf{ik} \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_translate_ik_eq_of_holomorphic
+    {y : PS m CC}
+    (hy : y ∈ HolomorphicFunctions β r) :
+    ∃ g, τ t (ik y) = ik g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Orders"]
+    m1["Translations"]
+    m2["ExponentialSmallDisc"]
+    m3["RowTranslation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[HorizontalCoordinates.Orders](Orders.lean) · [HorizontalCoordinates.Translations](Translations.lean) · [ThickLeafFunctions.ExponentialSmallDisc](../../SenOperatorWeights/ThickLeafFunctions/ExponentialSmallDisc.lean) · [HorizontalCoordinates.RowTranslation](RowTranslation.lean)
 
 ## Files here
 
@@ -62,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 2 | [HorizontalCoordinates/FiniteOrderPoints](FiniteOrderPoints.lean) → [DiscClasses/Main](../Main.lean) |
 | ClosedGroupsModuloCusps | 1 | [HorizontalCoordinates/LeafBounds](LeafBounds.lean) → [BoundedConnection/LaurentComponents](../../ClosedGroupsModuloCusps/BoundedConnection/LaurentComponents.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

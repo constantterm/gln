@@ -16,17 +16,47 @@ One exit from this directory is [Defs](Defs.lean), imported by [Nullstellensatz/
 
 [Flat/Defs](Defs.lean) → [Imaginaries/TwoImitations](../Imaginaries/TwoImitations.lean) → … 5 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L23) at line 23
+## Statement of `mem_range_vis_or_mem_range_hid`
 
-~~~lean
-theorem Imitation.on {j : SitedFieldEmbedding K L} {d : SitedFieldEmbedding K K'} {R S} (e : Imitation j d R) {ι : Type} [Finite ι] {X : L.Sub ι} (x : On Rᶜ X) (o : On S X) :
-~~~
+In this directory, [Flat.Matrices](Matrices.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenericMaps.lean](GenericMaps.lean#L129) at line 129
+- $( s )$
 
-~~~lean
-theorem SitedUltraproduct.range_of_diagonal {K K' Ω' : Lin} [Sited K] [Complete K] [Sited K'] [Sited Ω] [Sited Ω'] (Λ : SitedUltraproduct 𝒰 (fun _ => K) K') [Λ.Termwise]
-~~~
+The conclusion is
+
+$$
+( \exists t , \mathsf{vis} \thinspace t = s ) \lor \exists t , \mathsf{hid} \thinspace t = s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_range_vis_or_mem_range_hid
+    (s) :
+    (∃ t, vis t = s) ∨ ∃ t, hid t = s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Types"]
+    m1["Matrices"]
+    m2["Basic"]
+    m3["DeFinetti.Defs"]
+    m4["Blinding.Defs"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Flat.Types](Types.lean) · [Flat.Matrices](Matrices.lean) · [Flat.Basic](Basic.lean) · [DeFinetti.Defs](../../../RankTwo/Algebraicity/DeFinetti/Defs.lean) · [Blinding.Defs](../../../RankTwo/Algebraicity/Blinding/Defs.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MaassForms | 4 | [Flat/GenericMaps](GenericMaps.lean) → [RichFields/Ultraproduct](../../../MaassForms/RichFields/Ultraproduct.lean) |
 | MeanField | 4 | [Flat/Main](Main.lean) → [MeanField/Main](../MeanField/Main.lean) |
 | RankTwo | 4 | [Flat/Matrices](Matrices.lean) → [DeFinetti/Defs](../../../RankTwo/Algebraicity/DeFinetti/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [RightTranslation/Main](Main.lean) → [Assembly/Automorphic](../../../SolubleLayers/LinearMethod/Assembly/Automorphic.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L34) at line 34
+## Statement of `zS_zT_cancel`
 
-~~~lean
-theorem ArtinGalois.TwistedCoverLabel.translationLabelImplication_holds : ArtinGalois.TwistedCoverLabel.TranslationLabelImplication := by
-~~~
+In this directory, [RightTranslation.VerticesAndMeasure](VerticesAndMeasure.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LabelledIntegral.lean](LabelledIntegral.lean#L83) at line 83
+- $( z : ( \mathsf{lev} \thinspace X \thinspace Y ) . Z )$
 
-~~~lean
-theorem integ_S {A : Type} [AddCommGroup A] (ch : (Fin (Fintype.card X.ι) → X.Z) →₀ ℤ) (L : X.Z → GL (Fin N) K)
-~~~
+Here $\mathbf{N1}$ denotes `translatedVertex`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace X \thinspace Y \thinspace b \thinspace ( \mathsf{zT} \thinspace X \thinspace Y \thinspace b \thinspace z ) = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem zS_zT_cancel
+    (z : (lev X Y).Z) :
+    translatedVertex X Y b (zT X Y b z) = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConjugateLevel"]
+    m1["VerticesAndMeasure"]
+    m2["TransportedChain"]
+    m3["LabelledIntegral"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[RightTranslation.ConjugateLevel](ConjugateLevel.lean) · [RightTranslation.VerticesAndMeasure](VerticesAndMeasure.lean) · [RightTranslation.TransportedChain](TransportedChain.lean) · [RightTranslation.LabelledIntegral](LabelledIntegral.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | TwistedChains | 2 | [RightTranslation/LabelledIntegral](LabelledIntegral.lean) → [TwistedChains/ConjugateLevel](../TwistedChains/ConjugateLevel.lean) |
 | SolubleLayers | 1 | [RightTranslation/Main](Main.lean) → [Assembly/Automorphic](../../../SolubleLayers/LinearMethod/Assembly/Automorphic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

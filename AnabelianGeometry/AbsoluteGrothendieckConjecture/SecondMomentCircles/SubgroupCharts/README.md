@@ -16,17 +16,45 @@ One exit from this directory is [AutomorphismPowers](AutomorphismPowers.lean), i
 
 [SubgroupCharts/AutomorphismPowers](AutomorphismPowers.lean) → [CellBoundOnGroups/Main](../CellBoundOnGroups/Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AutomorphismPowers.lean](AutomorphismPowers.lean#L57) at line 57
+## Statement of `invPrimePow_succ_lt_one`
 
-~~~lean
-theorem chartPowersCongruentOne_of (hU : AuxiliaryLinearStatement p) : ChartPowersCongruentOne p := by
-~~~
+In this directory, [SubgroupCharts.Main](Main.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L99) at line 99
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem existsAbelianisationChart_holds : ExistsAbelianisationChart p := by
-~~~
+The conclusion is
+
+$$
+\mathsf{InvPrimePow}_{2} \thinspace p \thinspace ( n + 1 ) \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem invPrimePow_succ_lt_one
+    (n : ℕ) :
+    InvPrimePow₂ p (n + 1) < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Chart"]
+    m1["SubgroupCharts.Main"]
+    m2["CellBoundOnGroups.Main"]
+    m3["Conclusion"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SubgroupCharts.Chart](Chart.lean) · [SubgroupCharts.Main](Main.lean) · [CellBoundOnGroups.Main](../CellBoundOnGroups/Main.lean) · [CellBoundOnGroups.Conclusion](../CellBoundOnGroups/Conclusion.lean)
 
 ## Files here
 
@@ -54,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | CellBoundOnGroups | 2 | [SubgroupCharts/AutomorphismPowers](AutomorphismPowers.lean) → [CellBoundOnGroups/Main](../CellBoundOnGroups/Main.lean) |
 | ProcyclicMoments | 2 | [SubgroupCharts/Chart](Chart.lean) → [LatticeSliceGrowth/Cells](../../ProcyclicMoments/LatticeSliceGrowth/Cells.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [HomologyCharacte
 
 [OpenSubgroups/Main](Main.lean) → [MagnusBasis/Main](../HomologyCharacter/MagnusBasis/Main.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L36) at line 36
+## Statement of `aeval_mem_of_invariant_submodule`
 
-~~~lean
-theorem surfaceProPTraceVanishing_holds : SurfaceProPTraceVanishing p := surfaceProPTraceVanishing_of_surfaceStep p (surfaceIndexPStep_holds p)
-~~~
+In this subtree, [CrossedMapSemisimplicity.CrossedMaps](CrossedMapSemisimplicity/CrossedMaps.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IndexPInduction/Main.lean](IndexPInduction/Main.lean#L97) at line 97
+- $( S : \mathsf{Submodule} \thinspace R \thinspace M )$
 
-~~~lean
-theorem openSubgroupIndexPInduction_holds : AbsoluteGrothendieck.OpenSubgroupsFreeSurfaceProP.OpenSubgroupIndexPInduction p := by
-~~~
+- $( A : \mathsf{Module} . \mathsf{End} \thinspace R \thinspace M )$
+
+- $( \mathsf{hA} : \forall m \in S , A \thinspace m \in S )$
+
+- $( P : R [ X ] )$
+
+The conclusion is
+
+$$
+\forall m \in S , \mathsf{aeval} \thinspace A \thinspace P \thinspace m \in S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem aeval_mem_of_invariant_submodule
+    (S : Submodule R M)
+    (A : Module.End R M)
+    (hA : ∀ m ∈ S, A m ∈ S)
+    (P : R[X]) :
+    ∀ m ∈ S, aeval A P m ∈ S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["CrossedMaps"]
+    m2["AnnihilatingPolynomial"]
+    m3["CrossedMap<br/>Semisimplicity.Main"]
+    m4["IndexPInduction.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[OpenSubgroups.IntermediateStatements](IntermediateStatements.lean) · [CrossedMapSemisimplicity.CrossedMaps](CrossedMapSemisimplicity/CrossedMaps.lean) · [CrossedMapSemisimplicity.AnnihilatingPolynomial](CrossedMapSemisimplicity/AnnihilatingPolynomial.lean) · [CrossedMapSemisimplicity.Main](CrossedMapSemisimplicity/Main.lean) · [IndexPInduction.Main](IndexPInduction/Main.lean)
 
 ## Subdirectories
 
@@ -75,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PuncturedSurfaceWeights | 6 | [FreeIndexP/Main](FreeIndexP/Main.lean) → [RankFormulas/SchreierFormula](../PuncturedSurfaceWeights/RankFormulas/SchreierFormula.lean) |
 | ClosedSurfaceGroups | 5 | [OpenSubgroups/Main](Main.lean) → [Assembly/OpenSubgroups](../ClosedSurfaceGroups/Assembly/OpenSubgroups.lean) |
 | SenOperatorFreeGroup | 5 | [OpenSubgroups/Main](Main.lean) → [OperatorExistence/FiniteDimension](../SenOperatorFreeGroup/OperatorExistence/FiniteDimension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,54 @@ One exit from this directory is [Box](Box.lean), imported by [GeneralLinear/Ever
 
 [Analyticity/Box](Box.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Box.lean](Box.lean#L52) at line 52
+## Statement of `far`
 
-~~~lean
-theorem main : GeneralLinearForms.GammaMultiplicativity.ZerosUnderRotationsCoprime := by
-~~~
+In this directory, [Analyticity.RightHalfPlane](RightHalfPlane.lean#L49) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BoxSplitting.lean](BoxSplitting.lean#L60) at line 60
+- $\lbrace F : \mathbb{C} \to \mathbb{C} \rbrace$
 
-~~~lean
-theorem main : GeneralLinearForms.GammaMultiplicativity.ZerosUnderRotationsCoprime → GeneralLinearForms.GammaMultiplicativity.ZerosUnderRotationsNonzero := by
-~~~
+- $( \mathsf{dF} : \mathsf{Differentiable} \thinspace \mathbb{C} \thinspace F )$
+
+- $( \mathsf{nF} : F \ne 0 )$
+
+- $( M : \mathbb{R} )$
+
+The conclusion is
+
+$$
+\exists s : \mathbb{C} , M \lt s . \mathsf{re} \land F \thinspace s \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma far
+    {F : ℂ → ℂ}
+    (dF : Differentiable ℂ F)
+    (nF : F ≠ 0)
+    (M : ℝ) :
+    ∃ s : ℂ, M < s.re ∧ F s ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SeriesRationality"]
+    m1["RightHalfPlane"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[GammaMultiplicativity.SeriesRationality](../../../GammaMultiplicativity/SeriesRationality.lean) · [Analyticity.RightHalfPlane](RightHalfPlane.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean)
 
 ## Files here
 
@@ -57,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 7 | [Analyticity/Box](Box.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

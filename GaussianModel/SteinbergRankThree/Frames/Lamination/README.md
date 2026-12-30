@@ -16,17 +16,54 @@ One exit from this directory is [Descent](Descent.lean), imported by [SteinbergR
 
 [Lamination/Descent](Descent.lean) → [Frames/Lamination](../Lamination.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Descent.lean](Descent.lean#L96) at line 96
+## Statement of `exists_frame`
 
-~~~lean
-theorem exists_hom [IsRich K] {Ω' : Lin} [Tensor Ω'] [Complete Ω'] {P' : Type} [MulAction G P'] {S' : Surface Ω' G P'} {F : S'.Ground}
-~~~
+In this directory, [Lamination.Descent](Descent.lean#L89) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Ultrapower.lean](Ultrapower.lean#L8) at line 8
+- $( \mathsf{full} : S_{0} . \mathsf{IsFull} )$
 
-~~~lean
-theorem IsCopy.of_udiag (h : (T.map (udiag 𝒰 Ω)).IsCopy (U.map (udiag 𝒰 Ω))) : T.IsCopy U := by
-~~~
+- $( m : T \in S . \mathsf{full} . \mathsf{frames} )$
+
+- $( a : v . \mathsf{Defines} \thinspace T )$
+
+- $( c : v . \mathsf{const} \thinspace T . \mathsf{space} )$
+
+The conclusion is
+
+$$
+\exists U \in S_{0} . \mathsf{frames} , e . \mathsf{Restricts} \thinspace T \thinspace U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_frame
+    (full : S₀.IsFull)
+    (m : T ∈ S.full.frames)
+    (a : v.Defines T)
+    (c : v.const T.space) :
+    ∃ U ∈ S₀.frames, e.Restricts T U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GroundFieldEmbeddings"]
+    m1["Descent"]
+    m2["RationalityCriterion"]
+    m3["Lamination"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Extension.GroundFieldEmbeddings](../../Surface/Extension/GroundFieldEmbeddings.lean) · [Lamination.Descent](Descent.lean) · [RationalFrames.RationalityCriterion](../../Surface/RationalFrames/RationalityCriterion.lean) · [Frames.Lamination](../Lamination.lean)
 
 ## Files here
 
@@ -54,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Lamination.lean | 1 | [Lamination/Descent](Descent.lean) → [Frames/Lamination](../Lamination.lean) |
 | ReaderField | 1 | [Lamination/Ultrapower](Ultrapower.lean) → [ReaderField/Connected](../ReaderField/Connected.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

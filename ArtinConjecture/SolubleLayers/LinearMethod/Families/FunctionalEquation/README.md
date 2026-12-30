@@ -16,17 +16,44 @@ One exit from this directory is [TameInertiaGenerator](TameInertiaGenerator.lean
 
 [FunctionalEquation/TameInertiaGenerator](TameInertiaGenerator.lean) → [FixedField/ChoiceOfPrimes](../../../../AllFields/EveryField/PatchedComplexes/FixedField/ChoiceOfPrimes.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TameInertiaGenerator.lean](TameInertiaGenerator.lean#L66) at line 66
+## Statement of `exists_near`
 
-~~~lean
-theorem exists_tau : ∃ τ : ℕ → GQ, (∀ m, τ m ∈ (v m).I) ∧ (Place.ofSeq p v).IsTau L (ofSeq p τ) := by
-~~~
+In this directory, [FunctionalEquation.LimitValues](LimitValues.lean#L33) gives the following theorem. Section variables and instances remain in scope.
 
-From [LimitValues.lean](LimitValues.lean#L70) at line 70
+The conclusion is
 
-~~~lean
-theorem exists_stable {π S₀ C} (hπ : IsLim B W L π S₀ C) (le : S₀ ⊆ S) (li : IsLift B χ χ' k) (f : IsOfFinOrder χ) (u : Z.UnrOut S χ) :
-~~~
+$$
+\exists c^{\prime} , c^{-1} \cdot \mathsf{ofSeq} \thinspace p \thinspace c^{\prime} \in L
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_near :
+    ∃ c', c⁻¹ * ofSeq p c' ∈ L
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DeepGammaFactors"]
+    m1["LimitValues"]
+    m2["CrossRatios"]
+    m3["AnticyclotomicTwist"]
+    m4["Dual"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[FunctionalEquation.DeepGammaFactors](DeepGammaFactors.lean) · [FunctionalEquation.LimitValues](LimitValues.lean) · [FunctionalEquation.CrossRatios](CrossRatios.lean) · [RootNumber.AnticyclotomicTwist](../RootNumber/AnticyclotomicTwist.lean) · [FunctionalEquation.Dual](../../../Complements/LinearMethod/Families/FunctionalEquation/Dual.lean)
 
 ## Files here
 
@@ -67,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FamilySlices | 2 | [FunctionalEquation/DeepGammaFactors](DeepGammaFactors.lean) → [FamilySlices/RamifiedEulerPolynomial](../../FamilySlices/RamifiedEulerPolynomial.lean) |
 | PatchedFamilies | 2 | [FunctionalEquation/EpsilonFactorTwist](EpsilonFactorTwist.lean) → [PatchedFamilies/ToralForms](../../PatchedFamilies/ToralForms.lean) |
 | AllFields | 1 | [FunctionalEquation/TameInertiaGenerator](TameInertiaGenerator.lean) → [FixedField/ChoiceOfPrimes](../../../../AllFields/EveryField/PatchedComplexes/FixedField/ChoiceOfPrimes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

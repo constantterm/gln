@@ -16,17 +16,45 @@ One exit from this directory is [Faltings](Faltings.lean), imported by [Anabelia
 
 [Galois/Faltings](Faltings.lean) → [TeichmullerForms/Assembly](../../Assembly.lean) → [TeichmullerForms/Main](../../Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Faltings.lean](Faltings.lean#L89) at line 89
+## Statement of `isAlgebraic_iff_mem_range`
 
-~~~lean
-theorem faltings_of_lattices (lat : AbelianUniformBounds.LatticeUniformBounds) : Faltings p n n' := by
-~~~
+In this directory, [Galois.Automorphisms](Automorphisms.lean#L74) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Moduli.lean](Moduli.lean#L124) at line 124
+- $\lbrace z : \mathbb{C} \rbrace$
 
-~~~lean
-theorem map_character (H : HasPeriod ψ ϑ τ w) (σ : ℂ ≃+* ℂ) (t : ℚ_[p]) :
-~~~
+The conclusion is
+
+$$
+\mathsf{IsAlgebraic} \thinspace \mathbb{Q} \thinspace z \leftrightarrow z \in \mathsf{Set} . \mathsf{range} \thinspace \iota
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isAlgebraic_iff_mem_range
+    {z : ℂ} :
+    IsAlgebraic ℚ z ↔ z ∈ Set.range ι
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ComplexAutomorphisms"]
+    m1["Automorphisms"]
+    m2["Conjugates"]
+    m3["Moduli"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ProjectiveModels.ComplexAutomorphisms](../../../../ZilberPink/Siegel/ProjectiveModels/ComplexAutomorphisms.lean) · [Galois.Automorphisms](Automorphisms.lean) · [ProjectiveModels.Conjugates](../../../../ZilberPink/Siegel/ProjectiveModels/Conjugates.lean) · [Galois.Moduli](Moduli.lean)
 
 ## Files here
 
@@ -66,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly.lean | 1 | [Galois/Faltings](Faltings.lean) → [TeichmullerForms/Assembly](../../Assembly.lean) |
 | Conjugation.lean | 1 | [Galois/Existence](Existence.lean) → [Siegel/Conjugation](../Conjugation.lean) |
 | TateRepresentation.lean | 1 | [Galois/Moduli](Moduli.lean) → [Siegel/TateRepresentation](../TateRepresentation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

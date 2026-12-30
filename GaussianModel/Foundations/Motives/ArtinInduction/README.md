@@ -16,17 +16,45 @@ One exit from this directory is [Characters](Characters.lean), imported by [Auto
 
 [ArtinInduction/Characters](Characters.lean) → [LanglandsGroupUniqueness/SchurOrthogonality](../../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/LanglandsGroupUniqueness/SchurOrthogonality.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Characters.lean](Characters.lean#L16) at line 16
+## Statement of `mem_coset`
 
-~~~lean
-theorem exists_characters [IsTopologicalGroup G] [CompactSpace G] [TopologicalSpace.MetrizableSpace G] [BorelSpace G] [μ.IsHaarMeasure]
-~~~
+In this directory, [ArtinInduction.WeylMeasure](WeylMeasure.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GeometricProgressions.lean](GeometricProgressions.lean#L101) at line 101
+- $\lbrace c \rbrace$
 
-~~~lean
-theorem Cyclic.mem_span {φ : G → ℂ} {s : Set (G → ℂ)} (c : Cyclic φ) (h : ∀ χ ∈ s, Cyclic χ) (m : φ ∈ Submodule.span ℂ s) :
-~~~
+The conclusion is
+
+$$
+x \in \mathsf{coset} \thinspace c \leftrightarrow x = c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_coset
+    {c} :
+    x ∈ coset c ↔ x = c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Casimir"]
+    m1["WeylMeasure"]
+    m2["Artin"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ArtinInduction.Casimir](Casimir.lean) · [ArtinInduction.WeylMeasure](WeylMeasure.lean) · [ArtinInduction.Artin](Artin.lean) · [ArtinInduction.Main](Main.lean)
 
 ## Files here
 
@@ -68,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SlidingFunctions | 2 | [ArtinInduction/GeometricProgressions](GeometricProgressions.lean) → [Packets/Torus](../../SlidingFunctions/Packets/Torus.lean) |
 | SteinbergRankThree | 2 | [ArtinInduction/GeometricProgressions](GeometricProgressions.lean) → [CaseAnalysis/CubicInduction](../../../SteinbergRankThree/Automorphic/GL3/CaseAnalysis/CubicInduction.lean) |
 | AutomorphicForms | 1 | [ArtinInduction/Characters](Characters.lean) → [LanglandsGroupUniqueness/SchurOrthogonality](../../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/LanglandsGroupUniqueness/SchurOrthogonality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Implica
 
 [DeterminantSymmetry/Main](Main.lean) → [Implications/Part02](../../Assembly/Implications/Part02.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `supp_nInf`
 
-~~~lean
-theorem ev_of (hJ3c : J3c) (hJh : PlaceDivisorSeventhStatement) (hJL : CurveWithFormSecondStatement) (hAv : PlaceDivisorSixthStatement) (hPv : PlaceDivisorSecondStatement) (hPc : GaloisActionFirstClause…
-~~~
+In this directory, [DeterminantSymmetry.FixedDivisorSupport](FixedDivisorSupport.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Degrees.lean](Degrees.lean#L47) at line 47
+$$
+( P : C . \mathsf{CurvePlace}_{2} \to \mathsf{Prop} )
+$$
 
-~~~lean
-theorem degHom_sum_pnt (hdeg : ∀ V : C.CurvePlace₂, V.deg = 1) (Q : ℕ → C.CurvePlace₂) (j : ℕ) :
-~~~
+- $( \mathsf{hW} : P \thinspace C . \mathsf{inf} )$
+
+- $( N : \mathbb{Z} )$
+
+The conclusion is
+
+$$
+\forall V \in ( C . \mathsf{nInf} \thinspace N ) . \mathsf{support} , P \thinspace V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem supp_nInf
+    (P : C.CurvePlace₂ → Prop)
+    (hW : P C.inf)
+    (N : ℤ) :
+    ∀ V ∈ (C.nInf N).support, P V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlaceDivisors"]
+    m1["FixedDivisorSupport"]
+    m2["ProductRationality"]
+    m3["ThetaAsValueDegree"]
+    m4["ThetaAsValue"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[CurveWithForm.PlaceDivisors](../CurveWithForm/PlaceDivisors.lean) · [DeterminantSymmetry.FixedDivisorSupport](FixedDivisorSupport.lean) · [DeterminantSymmetry.ProductRationality](ProductRationality.lean) · [ThetaValues.ThetaAsValueDegree](../../AbelianVarieties/ThetaValues/ThetaAsValueDegree.lean) · [ThetaValues.ThetaAsValue](../../AbelianVarieties/ThetaValues/ThetaAsValue.lean)
 
 ## Files here
 
@@ -60,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AbelianVarieties | 4 | [DeterminantSymmetry/Degrees](Degrees.lean) → [ThetaValues/ThetaAsValueDegree](../../AbelianVarieties/ThetaValues/ThetaAsValueDegree.lean) |
 | Assembly | 1 | [DeterminantSymmetry/Main](Main.lean) → [Implications/Part02](../../Assembly/Implications/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

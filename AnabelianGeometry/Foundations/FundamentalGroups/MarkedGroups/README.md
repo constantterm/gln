@@ -16,17 +16,61 @@ One exit from this directory is [RankFormula](RankFormula.lean), imported by [Fu
 
 [MarkedGroups/RankFormula](RankFormula.lean) → [GenericTower/Eigenvalues](../GenericTower/Eigenvalues.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RankFormula.lean](RankFormula.lean#L43) at line 43
+## Statement of `val_eq_one_iff`
 
-~~~lean
-theorem towerGroup_character_lifting_of_nonempty (hK : TowerKummerTheory) {k L A : Type} [Field k] [Field L] [Algebra k L]
-~~~
+In this directory, [MarkedGroups.RestrictedValuation](RestrictedValuation.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L24) at line 24
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem datum_rankProperty : TowerDatumRankCondition := datum_rankProperty_of_empty (unramified_tower_lifting_and_rank_of_kummer (towerKummerTheory_of_layerTowerEqTower twLayer))
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $( B : \mathbf{N1} \thinspace K )$
+
+- $\lbrace u : K \rbrace$
+
+- $( \mathsf{hu} : u \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+B . \mathsf{valuation} \thinspace u = 1 \leftrightarrow u \in B \land u^{-1} \in B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem val_eq_one_iff
+    {K : Type}
+    [Field K]
+    (B : ValuationSubring K)
+    {u : K}
+    (hu : u ≠ 0) :
+    B.valuation u = 1 ↔ u ∈ B ∧ u⁻¹ ∈ B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CanonicalGenerator"]
+    m1["RestrictedValuation"]
+    m2["CanonicalGenerator<br/>Restriction"]
+    m3["InertiaGenerator.Main"]
+    m4["MarkedGroups.Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[InertiaGenerator.CanonicalGenerator](../InertiaGenerator/CanonicalGenerator.lean) · [MarkedGroups.RestrictedValuation](RestrictedValuation.lean) · [MarkedGroups.CanonicalGeneratorRestriction](CanonicalGeneratorRestriction.lean) · [InertiaGenerator.Main](../InertiaGenerator/Main.lean) · [MarkedGroups.Main](Main.lean)
 
 ## Files here
 
@@ -76,5 +120,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenericTower | 2 | [MarkedGroups/Main](Main.lean) → [GenericTower/Main](../GenericTower/Main.lean) |
 | UnramifiedTransfer | 2 | [MarkedGroups/NormPropertyRestriction](NormPropertyRestriction.lean) → [UnramifiedTransfer/Reduction](../UnramifiedTransfer/Reduction.lean) |
 | ProperCurveRank | 1 | [MarkedGroups/RankPropertyRestriction](RankPropertyRestriction.lean) → [ProperCurveRank/Main](../ProperCurveRank/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [AllDegrees/Binar
 
 [LocalAlgebra/Main](Main.lean) → [BinaryForms/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L14) at line 14
+## Statement of `clear_le_aExp`
 
-~~~lean
-theorem oneCopyAlg : OneCopyAlg :=
-~~~
+In this directory, [LocalAlgebra.BetaSide](BetaSide.lean#L80) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PsiSide.lean](PsiSide.lean#L203) at line 203
+- $\lbrace q \thinspace s \thinspace l \thinspace m : \mathbb{N} \rbrace$
 
-~~~lean
-theorem psiSide : PsiSide := by
-~~~
+- $( \mathsf{hl} : 5 \cdot s + 2 \le l )$
+
+The conclusion is
+
+$$
+q \cdot \mathsf{clearExp} \thinspace s \thinspace l \thinspace m \le \mathsf{aExp} \thinspace q \thinspace s \thinspace l \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem clear_le_aExp
+    {q s l m : ℕ}
+    (hl : 5 * s + 2 ≤ l) :
+    q * clearExp s l m ≤ aExp q s l m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BarDivisionDegree"]
+    m1["BetaSide"]
+    m2["BetaSideDegrees"]
+    m3["Main"]
+    m4["PsiSide"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[LocalAlgebra.BarDivisionDegree](BarDivisionDegree.lean) · [LocalAlgebra.BetaSide](BetaSide.lean) · [LocalAlgebra.BetaSideDegrees](BetaSideDegrees.lean) · [LocalAlgebra.Main](Main.lean) · [LocalAlgebra.PsiSide](PsiSide.lean)
 
 ## Files here
 
@@ -75,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [LocalAlgebra/Main](Main.lean) → [BinaryForms/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

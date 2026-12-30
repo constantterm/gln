@@ -16,17 +16,47 @@ One exit from this directory is [TorsionEvaluation](TorsionEvaluation.lean), imp
 
 [FoxKernel/TorsionEvaluation](TorsionEvaluation.lean) → [KoszulLine/TorsionTranslation](../../../SenOperatorWeights/KoszulLine/TorsionTranslation.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TorsionEvaluation.lean](TorsionEvaluation.lean#L35) at line 35
+## Statement of `mem_modPowerKernel_iff_quotientMap_eq_zero`
 
-~~~lean
-theorem evZ_iA_th_eq_one_of_toZModPow_eq_zero {h n : ℕ} {ζ : Fin h → ℂ_[p]} (hn : ∀ i, ζ i ^ p ^ n = 1) (a : Fin h → ℤ_[p])
-~~~
+In this directory, [FoxKernel.QuotientCharacters](QuotientCharacters.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CoefficientFiltration.lean](CoefficientFiltration.lean#L119) at line 119
+- $\lbrace v : X . F \rbrace$
 
-~~~lean
-theorem evZ_iA_eq_ev {h : ℕ} (ζ : Fin h → ℂ_[p]) (f : padicIntMvPowerSeries p h) : evZ p ζ (iA p f) = AbsoluteGrothendieck.DeterminantFactorization.ev p ζ f := by
-~~~
+The conclusion is
+
+$$
+v \in \mathsf{abModPowKernel}_{3} \thinspace M \thinspace k \leftrightarrow v \in M . V \land \mathsf{abClassModPow} \thinspace M \thinspace k \thinspace v = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_modPowerKernel_iff_quotientMap_eq_zero
+    {v : X.F} :
+    v ∈ abModPowKernel₃ M k ↔ v ∈ M.V ∧ abClassModPow M k v = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CoefficientFiltration"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>TransportRankOne.Cofinality.FoxKernel.QuotientCharacters"]
+    m2["CharacterOrthogonality"]
+    m3["Main"]
+    m4["AtEveryPrime.AbsoluteGrothendieckConjecture.Transport<br/>RankOne.Cofinality.FoxKernel.QuotientCharacters"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[FoxKernel.CoefficientFiltration](CoefficientFiltration.lean) · [FoxKernel.QuotientCharacters](QuotientCharacters.lean) · [FoxKernel.CharacterOrthogonality](CharacterOrthogonality.lean) · [FoxKernel.Main](Main.lean) · [FoxKernel.QuotientCharacters](../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TransportRankOne/Cofinality/FoxKernel/QuotientCharacters.lean)
 
 ## Files here
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedSurfaceGroups | 2 | [FoxKernel/CrossedHomomorphism](CrossedHomomorphism.lean) → [AbelRelation/TorsionPointFibre](../../../ClosedSurfaceGroups/AbelRelation/TorsionPointFibre.lean) |
 | Main.lean | 1 | [FoxKernel/Main](Main.lean) → [TransportRankOne/Main](../../Main.lean) |
 | SenOperatorWeights | 1 | [FoxKernel/TorsionEvaluation](TorsionEvaluation.lean) → [KoszulLine/TorsionTranslation](../../../SenOperatorWeights/KoszulLine/TorsionTranslation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

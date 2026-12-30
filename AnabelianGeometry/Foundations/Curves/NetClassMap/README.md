@@ -16,17 +16,52 @@ One exit from this directory is [KeyRelation](KeyRelation.lean), imported by [Cu
 
 [NetClassMap/KeyRelation](KeyRelation.lean) → [MovingDivisor/Defs](../MovingDivisor/Defs.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [KeyRelation.lean](KeyRelation.lean#L53) at line 53
+## Statement of `deg_single_one₂`
 
-~~~lean
-theorem netKeyRelation_of_combinatorial_step (hE2 : E2Claim) (h0 : NetMapDegreeZero) (hR : NetReducedOfDenominator) (hC : E3Comb) (hS : E3Setup) :
-~~~
+In this directory, [NetClassMap.ThetaClass](ThetaClass.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteValuesStatement.lean](FiniteValuesStatement.lean#L21) at line 21
+- $( \mathsf{h1} : \forall V : \mathsf{HPlace} \thinspace k \thinspace F , V . \mathsf{deg} = 1 )$
 
-~~~lean
-theorem e3Vals_of (hK : NetKeyRelation) (hO : E3ValsOf) : E3Vals := hO hK
-~~~
+- $( V : \mathsf{HPlace} \thinspace k \thinspace F )$
+
+The conclusion is
+
+$$
+\mathsf{HDiv} . \mathsf{deg} \thinspace ( \mathsf{Finsupp} . \mathsf{single} \thinspace V \thinspace ( 1 : \mathbb{Z} ) ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deg_single_one₂
+    (h1 : ∀ V : HPlace k F, V.deg = 1)
+    (V : HPlace k F) :
+    HDiv.deg (Finsupp.single V (1 : ℤ)) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OddCharacteristic<br/>Hypothesis"]
+    m1["ThetaClass"]
+    m2["Main"]
+    m3["NetClassMap.<br/>FiniteStabilizer"]
+    m4["FibreDifference.<br/>FiniteStabilizer"]
+    m5["PrincipalDegreeZero"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[FunctionFieldReconstruction.OddCharacteristicHypothesis](../../Statements/FunctionFieldReconstruction/OddCharacteristicHypothesis.lean) · [NetClassMap.ThetaClass](ThetaClass.lean) · [DivisorModification.Main](../DivisorModification/Main.lean) · [NetClassMap.FiniteStabilizer](FiniteStabilizer.lean) · [FibreDifference.FiniteStabilizer](../FibreDifference/FiniteStabilizer.lean) · [MovingDivisor.PrincipalDegreeZero](../MovingDivisor/PrincipalDegreeZero.lean)
 
 ## Files here
 
@@ -70,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FibreDifference | 16 | [NetClassMap/Defs](Defs.lean) → [FibreDifference/Bihomogeneous](../FibreDifference/Bihomogeneous.lean) |
 | Assembly | 12 | [NetClassMap/FromTwoHypotheses](FromTwoHypotheses.lean) → [FibreDifference/Main](../../Assembly/FibreDifference/Main.lean) |
 | MovingDivisor | 4 | [NetClassMap/KeyRelation](KeyRelation.lean) → [MovingDivisor/Defs](../MovingDivisor/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

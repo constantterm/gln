@@ -16,17 +16,52 @@ One exit from this directory is [ShintaniFormula](ShintaniFormula.lean), importe
 
 [SphericalRepresentations/ShintaniFormula](ShintaniFormula.lean) → [CuspFormVectors/LocalHeckeOperators](../../AutomorphicForms/CuspFormVectors/LocalHeckeOperators.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ShintaniFormula.lean](ShintaniFormula.lean#L1458) at line 1458
+## Statement of `exT`
 
-~~~lean
-theorem tt_blk (i : Fin β.r) {μ ν : Fin n → ℤ} (h1 : ∀ a, β.blk a ≠ i → μ a = 0) (h2 : ∀ a, β.blk a = i → ν a = 0) :
-~~~
+In this directory, [SphericalRepresentations.ShintaniFormula](ShintaniFormula.lean#L156) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CasselmanShalika.lean](CasselmanShalika.lean#L134) at line 134
+- $( r : \mathbb{N} )$
 
-~~~lean
-theorem e7Sph (F : Type) [Field F] [NumberField F] (n : ℕ) : SphericalWhittakerProperties F n := by
-~~~
+- $( h : r \le n )$
+
+The conclusion is
+
+$$
+\exists T : \mathsf{Finset} \thinspace ( \mathsf{Fin} \thinspace n ) , T . \mathsf{card} = r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exT
+    (r : ℕ)
+    (h : r ≤ n) :
+    ∃ T : Finset (Fin n), T.card = r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FlatSections"]
+    m1["ShintaniFormula"]
+    m2["SphericalWhittaker"]
+    m3["DualityAndBounds"]
+    m4["UnramifiedFamilies"]
+    m5["SatakeParameters"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalSections.FlatSections](../../PadicGroups/LocalSections/FlatSections.lean) · [SphericalRepresentations.ShintaniFormula](ShintaniFormula.lean) · [GelfandKazhdan.SphericalWhittaker](../../PadicGroups/GelfandKazhdan/SphericalWhittaker.lean) · [SchurFunctions.DualityAndBounds](../../RepresentationTheory/SchurFunctions/DualityAndBounds.lean) · [SphericalRepresentations.UnramifiedFamilies](UnramifiedFamilies.lean) · [SphericalRepresentations.SatakeParameters](SatakeParameters.lean)
 
 ## Files here
 
@@ -61,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunctions | 5 | [SphericalRepresentations/CasselmanShalika](CasselmanShalika.lean) → [ClassConverseTheorem/CommonSubquotient](../../LFunctions/ClassConverseTheorem/CommonSubquotient.lean) |
 | Statements | 4 | [SphericalRepresentations/SatakeParameters](SatakeParameters.lean) → [EisensteinSeries/HeckeRecursion](../../../Statements/AutomorphicForms/EisensteinSeries/HeckeRecursion.lean) |
 | Assembly | 1 | [SphericalRepresentations/Main](Main.lean) → [AnalyticHypotheses/FourierJacobiUniqueness](../../Assembly/AnalyticHypotheses/FourierJacobiUniqueness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

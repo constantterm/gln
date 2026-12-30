@@ -16,17 +16,54 @@ One exit from this directory is [Defs](Defs.lean), imported by [NumberTheory/Cla
 
 [Frobenius/Defs](Defs.lean) → [ClassFieldTheory/Statements](../Statements.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L11) at line 11
+## Statement of `artinMap_ofPrime`
 
-~~~lean
-def IsFrobeniusAbove (v : NonzeroPrime K) (σ : Gal(L/K)) : Prop :=
-~~~
+In this directory, [Frobenius.Basic](Basic.lean#L138) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L196) at line 196
+- $[ \mathbf{N1} \thinspace K \thinspace L ]$
 
-~~~lean
-theorem ofPrime_mem_normGroup_of_isFrobeniusAbove_one [IsGalois K L] (m : Ideal (𝓞 K)) (v : NonzeroPrime K) (hm : ¬ v.asIdeal ∣ m) (hu : Algebra.IsUnramifiedIn (𝓞 L) v.asIdeal)
-~~~
+- $( v : \mathsf{NonzeroPrime} \thinspace K )$
+
+Here $\mathbf{N1}$ denotes `IsAbelianGalois`, $\mathbf{N2}$ denotes `frobeniusElement`.
+
+The conclusion is
+
+$$
+\mathsf{artinMap} \thinspace L \thinspace ( \mathsf{ofPrime} \thinspace v ) = \mathbf{N2} \thinspace L \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem artinMap_ofPrime
+    [IsAbelianGalois K L]
+    (v : NonzeroPrime K) :
+    artinMap L (ofPrime v) = frobeniusElement L v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Basic"]
+    m2["IdealNorm"]
+    m3["GaloisExtensions"]
+    m4["Cyclotomic"]
+    m5["SplitPrimes"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Frobenius.Defs](Defs.lean) · [Frobenius.Basic](Basic.lean) · [ClassFieldTheory.IdealNorm](../IdealNorm.lean) · [NumberField.GaloisExtensions](../../NumberField/GaloisExtensions.lean) · [ClassFieldTheory.Cyclotomic](../Cyclotomic.lean) · [Density.SplitPrimes](../Density/SplitPrimes.lean)
 
 ## Files here
 
@@ -58,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Kummer | 1 | [Frobenius/Basic](Basic.lean) → [Kummer/Extensions](../Kummer/Extensions.lean) |
 | RayClassFields | 1 | [Frobenius/Defs](Defs.lean) → [RayClassFields/Defs](../../RayClassFields/Defs.lean) |
 | Statements.lean | 1 | [Frobenius/Defs](Defs.lean) → [ClassFieldTheory/Statements](../Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

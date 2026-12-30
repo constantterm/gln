@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [SteinbergRankThr
 
 [Twist/Main](Main.lean) → [Congruence/SteinbergForms](../../../Congruence/SteinbergForms.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L155) at line 155
+## Statement of `hasDeg_raising`
 
-~~~lean
-theorem exact : D.toTwist.Exact := fun _ _ _ I _ _ _ _ _ _ _ _ L X => by
-~~~
+In this directory, [Twist.Main](Main.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StandardIsogenyData.lean](StandardIsogenyData.lean#L26) at line 26
+- $\lbrace \Phi : L . \mathsf{End} \rbrace$
 
-~~~lean
-theorem Over.exists_standard_of {F : Class K} (W : Over F Tate.t) (h : ∀ g : K.Map Unit Unit, F g.graph → Divisible 0 g)
-~~~
+- $\lbrace e \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{HasDeg} \thinspace ( \mathsf{raising} \thinspace L ) \thinspace \Phi \thinspace e \leftrightarrow L . \mathsf{Raises} \thinspace \Phi \thinspace e . \mathsf{cocycle} \thinspace e . \mathsf{weight}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hasDeg_raising
+    {Φ : L.End}
+    {e} :
+    HasDeg (raising L) Φ e ↔ L.Raises Φ e.cocycle e.weight
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExactSequences"]
+    m1["Twist.Main"]
+    m2["StandardIsogenyData"]
+    m3["Dimension.Main"]
+    m4["Lemmas"]
+    m5["SteinbergForms"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Twist.ExactSequences](ExactSequences.lean) · [Twist.Main](Main.lean) · [Twist.StandardIsogenyData](StandardIsogenyData.lean) · [Dimension.Main](../../../Lamination/Dimension/Main.lean) · [Twist.Lemmas](Lemmas.lean) · [Congruence.SteinbergForms](../../../Congruence/SteinbergForms.lean)
 
 ## Files here
 
@@ -76,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Congruence | 1 | [Twist/Main](Main.lean) → [Congruence/SteinbergForms](../../../Congruence/SteinbergForms.lean) |
 | Main.lean | 1 | [Twist/Lemmas](Lemmas.lean) → [Isogeny/Main](../Main.lean) |
 | Picard | 1 | [Twist/Main](Main.lean) → [Invariants/Main](../../../Picard/WildClass/Trees/Invariants/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

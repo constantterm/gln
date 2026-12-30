@@ -16,17 +16,48 @@ One exit from this directory is [IdempotentSummand/Main](IdempotentSummand/Main.
 
 [IdempotentSummand/Main](IdempotentSummand/Main.lean) → [Assembly/Families](../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [IdempotentSummand/Main.lean](IdempotentSummand/Main.lean#L122) at line 122
+## Statement of `prism_zero`
 
-~~~lean
-theorem ArtinGalois.Fam.sumAlgL_holds : ArtinGalois.Fam.SumAlgL := ArtinGaloisProofs.CommutingIdempotentAlgebra.main
-~~~
+In this subtree, [ListCochains.PrismHomotopy](ListCochains/PrismHomotopy.lean#L81) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MinimalComplexes/Main.lean](MinimalComplexes/Main.lean#L38) at line 38
+- $( f : I \to I )$
 
-~~~lean
-theorem ArtinGalois.Fam.minRed_holds : ArtinGalois.Fam.MinRed := by
-~~~
+- $( s : \mathsf{List} \thinspace I )$
+
+The conclusion is
+
+$$
+\mathsf{prism} \thinspace f \thinspace ( 0 : \mathsf{List} \thinspace I \to A ) \thinspace s = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem prism_zero
+    (f : I → I)
+    (s : List I) :
+    prism f (0 : List I → A) s = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussThetaCocycle"]
+    m1["PrismHomotopy"]
+    m2["CochainPairing"]
+    m3["LabelPairing"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[KroneckerCocycle.GaussThetaCocycle](../../SolubleLayers/ZetaCocycles/KroneckerCocycle/GaussThetaCocycle.lean) · [ListCochains.PrismHomotopy](ListCochains/PrismHomotopy.lean) · [CyclesOfLists.CochainPairing](../Topology/CyclesOfLists/CochainPairing.lean) · [CyclesOfLists.LabelPairing](../Topology/CyclesOfLists/LabelPairing.lean)
 
 ## Subdirectories
 
@@ -77,5 +108,3 @@ theorem ArtinGalois.Fam.minRed_holds : ArtinGalois.Fam.MinRed := by
 | Topology | 16 | [ArithmeticFiniteness/Main](ArithmeticFiniteness/Main.lean) → [FiniteDimensionality/LowDegreeCohomology](../Topology/FiniteDimensionality/LowDegreeCohomology.lean) |
 | Assembly | 10 | [EigenclassSpecialization/GenericFibre](EigenclassSpecialization/GenericFibre.lean) → [ZetaTower/TowerLemma](../Assembly/ZetaTower/TowerLemma.lean) |
 | AutomorphicForms | 4 | [CoefficientSystems/AcyclicResolution](CoefficientSystems/AcyclicResolution.lean) → [SignLemma/FromHypotheses](../AutomorphicForms/SignLemma/FromHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

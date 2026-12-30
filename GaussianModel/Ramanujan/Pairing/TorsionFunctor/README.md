@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Tower/Lift/Fibre
 
 [TorsionFunctor/Main](Main.lean) → [Lift/FibreRegularity](../../../ArthurParameters/Tower/Lift/FibreRegularity.lean) → … 6 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L71) at line 71
+## Statement of `eqn_push`
 
-~~~lean
-theorem Coords.exists_sections (p : ℕ) [Fact p.Prime] [CharP k p] (reg : P.RegularSeq O.B (B.forms.map Form.val))
-~~~
+In this directory, [TorsionFunctor.InverseImage](InverseImage.lean#L128) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L144) at line 144
+- $( v \thinspace E )$
 
-~~~lean
-theorem Coords.cls_eq {D : LenCat k} {M : GrMod O.deg D} (h : LiesOn I M) :
-~~~
+The conclusion is
+
+$$
+\mathsf{eqn} \thinspace \beta \thinspace T \thinspace v \thinspace ( ( \varphi . \mathsf{push} \thinspace R ) . \mathsf{obj} \thinspace E ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eqn_push
+    (v E) :
+    eqn β T v ((φ.push R).obj E) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Chart"]
+    m1["InverseImage"]
+    m2["IteratedCone"]
+    m3["Functor"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[TorsionFunctor.Chart](Chart.lean) · [TorsionFunctor.InverseImage](InverseImage.lean) · [TorsionFunctor.IteratedCone](IteratedCone.lean) · [TorsionFunctor.Functor](Functor.lean)
 
 ## Files here
 
@@ -66,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Cohomology | 1 | [TorsionFunctor/Chart](Chart.lean) → [Sections/ComplexesOnFibre](../../../Cohomology/Lifting/Sections/ComplexesOnFibre.lean) |
 | FlatModules | 1 | [TorsionFunctor/Defs](Defs.lean) → [FlatModules/FlatExtension](../FlatModules/FlatExtension.lean) |
 | FormsAsCovers | 1 | [TorsionFunctor/Chart](Chart.lean) → [Thick/Functor](../../../FormsAsCovers/NearClass/Thick/Functor.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [CharacterKernels/Main](Main.lean) → [VertexKernelTriviality/GraphSystemTheorems](../GraphSystemTheorems.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L28) at line 28
+## Statement of `mem_kernel_allCharactersHom_iff`
 
-~~~lean
-theorem characterKernelSetup_holds (p : ℕ) [Fact p.Prime] : CharacterKernelSetup p := by
-~~~
+In this directory, [CharacterKernels.CommonKernel](CommonKernel.lean#L65) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CuspElements.lean](CuspElements.lean#L10) at line 10
+- $( f : F )$
 
-~~~lean
-theorem cuspElements_of_prime (p : ℕ) [Fact p.Prime] : Leg_Cut p := by
-~~~
+Here $\mathbf{N1}$ denotes `allCharactersHom`, $\mathbf{N2}$ denotes `gr_H`.
+
+The conclusion is
+
+$$
+f \in \mathsf{QuotientKernel} \thinspace ( \mathbf{N1} \thinspace N \thinspace C ) \leftrightarrow \forall \chi : \mathbf{N2} \thinspace N \thinspace C , f \in \mathsf{QuotientKernel} \thinspace \chi . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_kernel_allCharactersHom_iff
+    (f : F) :
+    f ∈ QuotientKernel (allCharactersHom N C) ↔ ∀ χ : gr_H N C, f ∈ QuotientKernel χ.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CyclicPrime<br/>PowerCharacters"]
+    m1["CommonKernel"]
+    m2["Main"]
+    m3["GraphSystemTheorems"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[CharacterKernels.CyclicPrimePowerCharacters](CyclicPrimePowerCharacters.lean) · [CharacterKernels.CommonKernel](CommonKernel.lean) · [CharacterKernels.Main](Main.lean) · [VertexKernelTriviality.GraphSystemTheorems](../GraphSystemTheorems.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GraphSystemTheorems.lean | 2 | [CharacterKernels/CuspElements](CuspElements.lean) → [VertexKernelTriviality/GraphSystemTheorems](../GraphSystemTheorems.lean) |
 | SurfaceGroupCharacters | 1 | [CharacterKernels/Main](Main.lean) → [SurfaceGroupCharacters/OpenSubgroups](../SurfaceGroupCharacters/OpenSubgroups.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

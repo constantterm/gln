@@ -16,17 +16,52 @@ One exit from this directory is [SupermodularFlags](SupermodularFlags.lean), imp
 
 [Shadows/SupermodularFlags](SupermodularFlags.lean) → [AmbientModel/SubspaceMixtureVote](../../../AllRanks/AmbientModel/SubspaceMixtureVote.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SupermodularFlags.lean](SupermodularFlags.lean#L91) at line 91
+## Statement of `comap_eq`
 
-~~~lean
-theorem exists_tendsto_shadow (c : S.Countable) (c' : R.Countable) (d : Disjoint S R) (I : L.Sub ι) : ∃ g : ℕ → Equiv.Perm Site,
-~~~
+In this directory, [Shadows.LiouvilleReductions](LiouvilleReductions.lean#L82) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HeightAndReductions.lean](HeightAndReductions.lean#L113) at line 113
+- $( f : \mathsf{Mat} \thinspace \kappa \thinspace \iota )$
 
-~~~lean
-theorem IsLiouvilleReduction.dist_integral_le (h : IsLiouvilleReduction φ) {u : Label L ℝ} (n : u.In Neutral) (o : u.In (On R)) {A A' : ℝ → L.Sub Unit} {X X'}
-~~~
+- $( x : \mathsf{Neutral} \thinspace X )$
+
+The conclusion is
+
+$$
+\varphi \thinspace ( X . \mathsf{comap} \thinspace f ) = ( \varphi \thinspace X ) . \mathsf{comap} \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem comap_eq
+    (f : Mat κ ι)
+    (x : Neutral X) :
+    φ (X.comap f) = (φ X).comap f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["LiouvilleReductions"]
+    m2["Extension"]
+    m3["Basic"]
+    m4["HeightAndReductions"]
+    m5["ColouredPlaneWords"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Shadows.Defs](Defs.lean) · [Shadows.LiouvilleReductions](LiouvilleReductions.lean) · [Classes.Extension](../../../Foundations/Classes/Extension.lean) · [Reduction.Basic](../../../Foundations/Sheaves/Reduction/Basic.lean) · [Shadows.HeightAndReductions](HeightAndReductions.lean) · [Codes.ColouredPlaneWords](../Codes/ColouredPlaneWords.lean)
 
 ## Files here
 
@@ -62,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BoundedLines | 2 | [Shadows/VectorSpaceShadow](VectorSpaceShadow.lean) → [BoundedLines/Barycentre](../BoundedLines/Barycentre.lean) |
 | AllRanks | 1 | [Shadows/SupermodularFlags](SupermodularFlags.lean) → [AmbientModel/SubspaceMixtureVote](../../../AllRanks/AmbientModel/SubspaceMixtureVote.lean) |
 | ColouredLattices | 1 | [Shadows/Defs](Defs.lean) → [ColouredLattices/Defs](../ColouredLattices/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

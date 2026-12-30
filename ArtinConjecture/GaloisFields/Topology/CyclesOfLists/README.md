@@ -16,17 +16,45 @@ One exit from this directory is [UniversalCoefficients](UniversalCoefficients.le
 
 [CyclesOfLists/UniversalCoefficients](UniversalCoefficients.lean) → [Assembly/Automorphic](../../../SolubleLayers/LinearMethod/Assembly/Automorphic.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UniversalCoefficients.lean](UniversalCoefficients.lean#L131) at line 131
+## Statement of `boundaryLinearMap_apply₂`
 
-~~~lean
-theorem ArtinGalois.PoincareDualCycles.poincareDualOfCycleDuality_holds : ArtinGalois.PoincareDualCycles.PoincareDualOfCycleDuality := by
-~~~
+In this directory, [CyclesOfLists.UniversalCoefficients](UniversalCoefficients.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ActionOnCone.lean](ActionOnCone.lean#L42) at line 42
+- $( w : \mathsf{VCh} \thinspace X )$
 
-~~~lean
-theorem x0_cone : x0 X ∈ X.cone := by
-~~~
+The conclusion is
+
+$$
+\mathsf{bdL} \thinspace X \thinspace w = \mathsf{bdV} \thinspace X \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem boundaryLinearMap_apply₂
+    (w : VCh X) :
+    bdL X w = bdV X w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CochainPairing"]
+    m1["UniversalCoefficients"]
+    m2["DualCycle"]
+    m3["Automorphic"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CyclesOfLists.CochainPairing](CochainPairing.lean) · [CyclesOfLists.UniversalCoefficients](UniversalCoefficients.lean) · [CyclesOfLists.DualCycle](DualCycle.lean) · [Assembly.Automorphic](../../../SolubleLayers/LinearMethod/Assembly/Automorphic.lean)
 
 ## Files here
 
@@ -58,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | RelativeChains | 1 | [CyclesOfLists/ActionOnCone](ActionOnCone.lean) → [RelativeChains/RelativeVanishing](../RelativeChains/RelativeVanishing.lean) |
 | SolubleLayers | 1 | [CyclesOfLists/UniversalCoefficients](UniversalCoefficients.lean) → [Assembly/Automorphic](../../../SolubleLayers/LinearMethod/Assembly/Automorphic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

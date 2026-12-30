@@ -16,17 +16,52 @@ One exit from this directory is [CalculusOfTemplates](CalculusOfTemplates.lean),
 
 [GridTemplates/CalculusOfTemplates](CalculusOfTemplates.lean) → [TwoParameters/AdicCalculus](../AllDegrees/TwoParameters/AdicCalculus.lean) → … 9 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [CalculusOfTemplates.lean](CalculusOfTemplates.lean#L22) at line 22
+## Statement of `templateWeight_eq_mainTowerWeight_or_eq_one`
 
-~~~lean
-theorem calcQ_of_large [Size] (span : C2) {ι κ φ : Type} [Fintype ι] [Fintype κ] [Fintype φ] {n s k Q : ℕ}
-~~~
+In this directory, [GridTemplates.WellFormed](WellFormed.lean#L194) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L14) at line 14
+- $( x : \mathsf{Idx} \thinspace \iota \thinspace \varphi \thinspace s \thinspace k )$
 
-~~~lean
-theorem localOf_of (h : LargeOf) : Three.LocalOf := by
-~~~
+- $( l : \mathsf{TemplateTower} \thinspace \iota \thinspace \kappa \thinspace \varphi \thinspace s )$
+
+Here $\mathbf{N1}$ denotes `mainTowerWeight`.
+
+The conclusion is
+
+$$
+( \exists l^{\prime} , \mathsf{templateWeight}_{2} \thinspace x \thinspace l = \mathbf{N1}_{2} \thinspace x \thinspace l^{\prime} ) \lor \mathsf{templateWeight}_{2} \thinspace x \thinspace l = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem templateWeight_eq_mainTowerWeight_or_eq_one
+    (x : Idx ι φ s k)
+    (l : TemplateTower ι κ φ s) :
+    (∃ l', templateWeight₂ x l = mainTowerWeight₂ x l') ∨ templateWeight₂ x l = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Stages"]
+    m1["WellFormed"]
+    m2["CalculusOfTemplates"]
+    m3["AdicCalculus"]
+    m4["GridTerms"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[GridTemplates.Stages](Stages.lean) · [GridTemplates.WellFormed](WellFormed.lean) · [GridTemplates.CalculusOfTemplates](CalculusOfTemplates.lean) · [TwoParameters.AdicCalculus](../AllDegrees/TwoParameters/AdicCalculus.lean) · [GridTemplates.GridTerms](GridTerms.lean)
 
 ## Files here
 
@@ -70,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllDegrees | 3 | [GridTemplates/CalculusOfTemplates](CalculusOfTemplates.lean) → [TwoParameters/AdicCalculus](../AllDegrees/TwoParameters/AdicCalculus.lean) |
 | SharpBound | 1 | [GridTemplates/Main](Main.lean) → [SharpBound/LocalizedCalculus](../SharpBound/LocalizedCalculus.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

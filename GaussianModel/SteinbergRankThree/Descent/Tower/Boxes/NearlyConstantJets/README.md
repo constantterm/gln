@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Tower/Boxes/Main
 
 [NearlyConstantJets/Main](Main.lean) → [Boxes/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L32) at line 32
+## Statement of `exists_inside`
 
-~~~lean
-theorem Ruling.exists_steady (h : B.v.Ample s) (mem : T ∈ B.v.frames) (fits : B.S.Fits T φ) (inside : α.Inside φ) (c : B.v.const C) (_ : C ≤ T.space)
-~~~
+In this directory, [NearlyConstantJets.ControllingMember](ControllingMember.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KernelInclusion.lean](KernelInclusion.lean#L44) at line 44
+- $( p : 0 \lt \zeta \thinspace 1 )$
 
-~~~lean
-theorem tendsto_stray {s} (ample : B.v.Ample s) (m : T ∈ B.v.frames) (fit : B.S.Fits T φ) (inside : α.Inside φ) :
-~~~
+The conclusion is
+
+$$
+\exists \gamma : \mathsf{Profile} \thinspace G , \gamma . \mathsf{Inside} \thinspace \zeta \land 0 \lt \gamma \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_inside
+    (p : 0 < ζ 1) :
+    ∃ γ : Profile G, γ.Inside ζ ∧ 0 < γ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CellIdeals"]
+    m1["ControllingMember"]
+    m2["Defs"]
+    m3["HammingFlagAtPoint"]
+    m4["KernelInclusion"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[NearlyConstantJets.CellIdeals](CellIdeals.lean) · [NearlyConstantJets.ControllingMember](ControllingMember.lean) · [Holder.Defs](../../Holder/Defs.lean) · [BallMass.HammingFlagAtPoint](../../BallMass/HammingFlagAtPoint.lean) · [NearlyConstantJets.KernelInclusion](KernelInclusion.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [NearlyConstantJets/Main](Main.lean) → [Boxes/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

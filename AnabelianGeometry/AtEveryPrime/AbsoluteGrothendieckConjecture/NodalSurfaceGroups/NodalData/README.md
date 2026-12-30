@@ -16,17 +16,49 @@ One exit from this directory is [Stabilisers](Stabilisers.lean), imported by [Ab
 
 [NodalData/Stabilisers](Stabilisers.lean) → [NodalSurfaceGroups/TreeAndCurves](../TreeAndCurves.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Stabilisers.lean](Stabilisers.lean#L11) at line 11
+## Statement of `as_fun_atEveryPrime`
 
-~~~lean
-theorem as_stab_atEveryPrime (hRig : NodeGraphRigidityAtEveryPrime p) (hF : TreeFunctorialityCommonUnitAtEveryPrime p) (hLk : FlagExponentActsOnSecondHomologyAtEveryPrime p) : VertexAndFlagStabilisersAt…
-~~~
+In this directory, [NodalData.Functoriality](Functoriality.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [VertexCurve.lean](VertexCurve.lean#L19) at line 19
+- $( \mathsf{h0} : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem curveHypotheses_vertexStabiliser_atEveryPrime (hS : VertexAndFlagStabilisersAtEveryPrime p) (hp : 2 ≤ p) (hH : IsCyclotomicSurfaceExtension p π α β) (hG : G.Good p (nl π.ker) g) (hN : Nodes π (n…
-~~~
+Here $\mathbf{N1}$ denotes `ClosedSurfaceGroupFunctorialityAtEveryPrime`, $\mathbf{N2}$ denotes `TreeFunctorialityCommonUnitAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem as_fun_atEveryPrime
+    (h0 : ClosedSurfaceGroupFunctorialityAtEveryPrime p) :
+    TreeFunctorialityCommonUnitAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>NodalSurfaceGroups.NodalData.Functoriality"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>NodalSurfaceGroups.NodalData.Functoriality"]
+    m3["Statement"]
+    m4["Stabilisers"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[NodalSurfaceGroups.IntermediateStatements](../IntermediateStatements.lean) · [NodalData.Functoriality](Functoriality.lean) · [NodalData.Functoriality](../../../../AbsoluteGrothendieckConjecture/NodalSurfaceGroups/NodalData/Functoriality.lean) · [NodalSurfaceGroups.Statement](../Statement.lean) · [NodalData.Stabilisers](Stabilisers.lean)
 
 ## Files here
 
@@ -57,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Functoriality | 1 | [NodalData/VertexCurve](VertexCurve.lean) → [Functoriality/VertexCurves](../Functoriality/VertexCurves.lean) |
 | TreeAndCurves.lean | 1 | [NodalData/Stabilisers](Stabilisers.lean) → [NodalSurfaceGroups/TreeAndCurves](../TreeAndCurves.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

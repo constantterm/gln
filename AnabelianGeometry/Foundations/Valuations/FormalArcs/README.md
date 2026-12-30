@@ -16,17 +16,48 @@ One exit from this directory is [ExistsArc](ExistsArc.lean), imported by [Algebr
 
 [FormalArcs/ExistsArc](ExistsArc.lean) → [SmoothFactoriality/Main](../../Algebra/SmoothFactoriality/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ExistsArc.lean](ExistsArc.lean#L16) at line 16
+## Statement of `val_lt_one_iff`
 
-~~~lean
-theorem exists_arc (ka : Type) [Field ka] (A : Type) [CommRing A] [IsDomain A] [Algebra ka A]
-~~~
+In this directory, [FormalArcs.RankOne](RankOne.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L15) at line 15
+- $( z : E )$
 
-~~~lean
-theorem arc_holds : Arc := by
-~~~
+- $( \mathsf{hz} : z \in A )$
+
+The conclusion is
+
+$$
+A . \mathsf{valuation} \thinspace z \lt 1 \leftrightarrow N \thinspace z \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem val_lt_one_iff
+    (z : E)
+    (hz : z ∈ A) :
+    A.valuation z < 1 ↔ N z < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RankOne"]
+    m1["ClosureEmbedding"]
+    m2["FrobeniusOnBase"]
+    m3["FrobeniusElement"]
+    m0 --> m1
+    m0 --> m2
+    m1 --> m3
+```
+
+[FormalArcs.RankOne](RankOne.lean) · [FormalArcs.ClosureEmbedding](ClosureEmbedding.lean) · [FormalArcs.FrobeniusOnBase](FrobeniusOnBase.lean) · [FormalArcs.FrobeniusElement](FrobeniusElement.lean)
 
 ## Files here
 
@@ -66,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Algebra | 1 | [FormalArcs/ExistsArc](ExistsArc.lean) → [SmoothFactoriality/Main](../../Algebra/SmoothFactoriality/Main.lean) |
 | Assembly | 1 | [FormalArcs/Main](Main.lean) → [UnramifiedCorrespondence/Pushforward](../../Assembly/UnramifiedCorrespondence/Pushforward.lean) |
 | ClassFieldTheory | 1 | [FormalArcs/FrobeniusFixedSubfield](FrobeniusFixedSubfield.lean) → [WittVectors/Part03](../../ClassFieldTheory/WittVectors/Part03.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

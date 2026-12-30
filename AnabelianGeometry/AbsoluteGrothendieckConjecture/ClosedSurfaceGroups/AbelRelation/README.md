@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [AbelRelation/Main](Main.lean) → [ClosedSurfaceGroups/Results](../Results.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L43) at line 43
+## Statement of `point_beta_mem_gaussField₂`
 
-~~~lean
-theorem abel_relation_closed_surface_group : AbelRelationOfClassHypotheses p := by
-~~~
+In this directory, [AbelRelation.DeterminantParts](DeterminantParts.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SenTrace.lean](SenTrace.lean#L11) at line 11
+- $( a : M . B )$
 
-~~~lean
-theorem evZ_trace_sen_matrix_of_torsion (hI : ClassHypotheses p) {X : Ctx p} {s : ℤ → ℕ} (hU : SenWeightsSurfaceGroups.Unif p X.ρ s) {M : Mod X} (z : Pt M)
-~~~
+The conclusion is
+
+$$
+z . \beta \thinspace a \in z . G . \mathsf{FF}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem point_beta_mem_gaussField₂
+    (a : M.B) :
+    z.β a ∈ z.G.FF
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["DeterminantParts"]
+    m2["Main"]
+    m3["FixedFieldOfClasses"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[PointsAndTransports.Statement](../FreeModules/PointsAndTransports/Statement.lean) · [AbelRelation.DeterminantParts](DeterminantParts.lean) · [EigensectionDeterminant.Main](../../AbelRelationChowForm/EigensectionDeterminant/Main.lean) · [AbelRelation.FixedFieldOfClasses](FixedFieldOfClasses.lean)
 
 ## Files here
 
@@ -65,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Results.lean | 1 | [AbelRelation/Main](Main.lean) → [ClosedSurfaceGroups/Results](../Results.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

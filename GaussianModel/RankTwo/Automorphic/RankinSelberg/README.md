@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [FiniteCovers/Cus
 
 [RankinSelberg/Main](Main.lean) → [CuspForms/Main](../../../FiniteCovers/CuspForms/Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L53) at line 53
+## Statement of `DvdAt.glue`
 
-~~~lean
-theorem nonempty_quartic : Nonempty (Quartic f S) := by
-~~~
+In this directory, [RankinSelberg.ContinuationByApproximation](ContinuationByApproximation.lean#L126) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Pole/Main.lean](Pole/Main.lean#L23) at line 23
+- $( d : \mathsf{Differentiable} \thinspace \mathbb{C} \thinspace f )$
 
-~~~lean
-theorem saving (h : ∀ v ∉ S, ¬v.asIdeal ∣ f.level) : ∃ θ < (1 / 2 : ℝ), ∀ v ∉ S, rootSize f v ≤ (pnorm v : ℝ) ^ θ := by
-~~~
+- $( n : f \ne 0 )$
+
+- $( h : \forall s \in U , \mathsf{DvdAt} \thinspace f \thinspace g \thinspace s )$
+
+Here $\mathbf{N1}$ denotes `DifferentiableOn`.
+
+The conclusion is
+
+$$
+\exists \gamma , \mathbf{N1} \thinspace \mathbb{C} \thinspace \gamma \thinspace U \land \forall s \in U , g \thinspace s = \gamma \thinspace s \cdot f \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem DvdAt.glue
+    (d : Differentiable ℂ f)
+    (n : f ≠ 0)
+    (h : ∀ s ∈ U, DvdAt f g s) :
+    ∃ γ, DifferentiableOn ℂ γ U ∧ ∀ s ∈ U, g s = γ s * f s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ContinuationBy<br/>Approximation"]
+    m1["LocalContinuation"]
+    m2["Main"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[RankinSelberg.ContinuationByApproximation](ContinuationByApproximation.lean) · [RankinSelberg.LocalContinuation](LocalContinuation.lean) · [RankinSelberg.Main](Main.lean)
 
 ## Subdirectories
 
@@ -76,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AdjointSquare | 1 | [RankinSelberg/Defs](Defs.lean) → [AdjointSquare/DirichletSeries](../AdjointSquare/DirichletSeries.lean) |
 | FiniteCovers | 1 | [RankinSelberg/Main](Main.lean) → [CuspForms/Main](../../../FiniteCovers/CuspForms/Main.lean) |
 | StandardLFunction | 1 | [RankinSelberg/IdelicCharacters](IdelicCharacters.lean) → [StandardLFunction/Main](../StandardLFunction/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

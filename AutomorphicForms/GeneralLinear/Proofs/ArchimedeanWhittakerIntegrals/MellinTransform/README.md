@@ -16,17 +16,51 @@ One exit from this directory is [ContourShiftIdentity](ContourShiftIdentity.lean
 
 [MellinTransform/ContourShiftIdentity](ContourShiftIdentity.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ContourShiftIdentity.lean](ContourShiftIdentity.lean#L67) at line 67
+## Statement of `two`
 
-~~~lean
-theorem main : ModulusCharacterKernelRules → St_sh → OneWeightMellinInversion → St_Mc → WeakEquationOfEntire := by
-~~~
+In this directory, [MellinTransform.Entirety](Entirety.lean#L15) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Domination.lean](Domination.lean#L82) at line 82
+- $( a \thinspace b \thinspace x \thinspace l : \mathbb{R} )$
 
-~~~lean
-theorem main : ModulusCharacterKernelRules → UnitsIntegralIsHaar → ConvolutionMellinTransform := by
-~~~
+- $( \mathsf{h1} : a \le x )$
+
+- $( \mathsf{h2} : x \le b )$
+
+The conclusion is
+
+$$
+\mathsf{Real} . \mathsf{exp} \thinspace ( - x \cdot l ) \le \mathsf{Real} . \mathsf{exp} \thinspace ( - a \cdot l ) + \mathsf{Real} . \mathsf{exp} \thinspace ( - b \cdot l )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma two
+    (a b x l : ℝ)
+    (h1 : a ≤ x)
+    (h2 : x ≤ b) :
+    Real.exp (-x * l) ≤ Real.exp (-a * l) + Real.exp (-b * l)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MellinTransforms"]
+    m1["Entirety"]
+    m2["Integrability"]
+    m3["Assembly"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ArchimedeanWhittakerIntegrals.MellinTransforms](../../../ArchimedeanWhittakerIntegrals/MellinTransforms.lean) · [MellinTransform.Entirety](Entirety.lean) · [Convolution.Integrability](../Convolution/Integrability.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -67,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanModels | 11 | [MellinTransform/KernelDecay](KernelDecay.lean) → [Kernels/Integrability](../../ArchimedeanModels/RealGroups/Kernels/Integrability.lean) |
 | EveryPlace | 5 | [MellinTransform/ContourShiftIdentity](ContourShiftIdentity.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | ArchimedeanRankinSelberg | 2 | [MellinTransform/KernelIntegrability](KernelIntegrability.lean) → [Kernels/ProductMeasurability](../../ArchimedeanRankinSelberg/Kernels/ProductMeasurability.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

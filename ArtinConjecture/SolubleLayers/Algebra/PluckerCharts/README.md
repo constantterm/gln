@@ -16,17 +16,47 @@ One exit from this directory is [Defs](Defs.lean), imported by [FittingIdeals/Di
 
 [PluckerCharts/Defs](Defs.lean) → [Divisibility/IdealsAndMinors](../../FittingIdeals/Divisibility/IdealsAndMinors.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L45) at line 45
+## Statement of `colSpan_le_iff`
 
-~~~lean
-structure IsPluckerVector [Fintype ι] [DecidableEq ι] (w : (ι → κ) → R) : Prop where
-~~~
+In this directory, [PluckerCharts.Basic](Basic.lean#L185) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L335) at line 335
+- $\lbrace M \thinspace N : \mathsf{Matrix} \thinspace \kappa \thinspace \iota \thinspace R \rbrace$
 
-~~~lean
-lemma chart_smul {r : R} (hr : IsUnit r) : chart (r • w) J = chart w J := by
-~~~
+The conclusion is
+
+$$
+\mathsf{colSpan} \thinspace N \le \mathsf{colSpan} \thinspace M \leftrightarrow \exists P : \mathsf{Matrix} \thinspace \iota \thinspace \iota \thinspace R , N = M \cdot P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma colSpan_le_iff
+    {M N : Matrix κ ι R} :
+    colSpan N ≤ colSpan M ↔ ∃ P : Matrix ι ι R, N = M * P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Basic"]
+    m2["Rank"]
+    m3["Lagrangian"]
+    m4["GaloisNumbers"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[PluckerCharts.Defs](Defs.lean) · [PluckerCharts.Basic](Basic.lean) · [PluckerCharts.Rank](Rank.lean) · [PluckerCharts.Lagrangian](Lagrangian.lean) · [Lines.GaloisNumbers](../../SelmerGroups/Lines/GaloisNumbers.lean)
 
 ## Files here
 
@@ -55,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SelmerGroups | 4 | [PluckerCharts/Basic](Basic.lean) → [Lines/GaloisNumbers](../../SelmerGroups/Lines/GaloisNumbers.lean) |
 | TwistPolynomials | 3 | [PluckerCharts/Basic](Basic.lean) → [TwistPolynomials/Basic](../../TwistPolynomials/Basic.lean) |
 | AllFields | 1 | [PluckerCharts/Rank](Rank.lean) → [Filling/Selmer](../../../AllFields/EisensteinDivisor/Ladder/Filling/Selmer.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

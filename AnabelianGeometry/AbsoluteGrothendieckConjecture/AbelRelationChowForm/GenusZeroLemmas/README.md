@@ -16,17 +16,58 @@ One exit from this directory is [Independence](Independence.lean), imported by [
 
 [GenusZeroLemmas/Independence](Independence.lean) → [GenusZeroLemmas/Independence](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/AbelRelationChowForm/GenusZeroLemmas/Independence.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Independence.lean](Independence.lean#L12) at line 12
+## Statement of `isHom_eq_zero_on_cyc`
 
-~~~lean
-theorem genusZero_indep_holds : AbsoluteGrothendieck.PointsSpecialisationsForms.GenusZeroDeterminant.CuspClassesOnlySumRelation p := by
-~~~
+In this directory, [GenusZeroLemmas.CyclicSubgroup](CyclicSubgroup.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ContinuousHomLinear.lean](ContinuousHomLinear.lean#L51) at line 51
+- $\lbrace l : F \to \mathbb{Z} \mathbf{N1} [ p ] \rbrace$
 
-~~~lean
-theorem continuous_hom_comp_ofAdd_eq_mul {l : G → ℤ_[p]} (hc : Continuous l) (hf : ∀ a b, l (a * b) = l a + l b)
-~~~
+- $( \mathsf{hl} : \mathsf{IsHom} \thinspace p \thinspace \top \thinspace l )$
+
+- $\lbrace \mathsf{z0} : F \rbrace$
+
+- $( \mathsf{h0} : l \thinspace \mathsf{z0} = 0 )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\forall z \in \mathsf{Cyc} \thinspace \mathsf{z0} , l \thinspace z = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isHom_eq_zero_on_cyc
+    {l : F → ℤ_[p]}
+    (hl : IsHom p ⊤ l)
+    {z0 : F}
+    (h0 : l z0 = 0) :
+    ∀ z ∈ Cyc z0, l z = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SeparationOnLines"]
+    m1["CyclicSubgroup"]
+    m2["GroupStatements"]
+    m3["CuspCoordinates"]
+    m4["Three"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[HolomorphicValues.SeparationOnLines](../HolomorphicValues/SeparationOnLines.lean) · [GenusZeroLemmas.CyclicSubgroup](CyclicSubgroup.lean) · [GenusZeroDeterminant.GroupStatements](../GenusZeroDeterminant/GroupStatements.lean) · [Determinant.CuspCoordinates](../../DeterminantFactorization/Determinant/CuspCoordinates.lean) · [GenusZeroLemmas.Three](Three.lean)
 
 ## Files here
 
@@ -67,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 1 | [GenusZeroLemmas/Independence](Independence.lean) → [GenusZeroLemmas/Independence](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/AbelRelationChowForm/GenusZeroLemmas/Independence.lean) |
 | GenusZeroDeterminant | 1 | [GenusZeroLemmas/Main](Main.lean) → [GenusZeroDeterminant/DeterminantData](../GenusZeroDeterminant/DeterminantData.lean) |
 | HodgeTateWeights | 1 | [GenusZeroLemmas/ContinuousHomLinear](ContinuousHomLinear.lean) → [KummerCharacters/CharactersIndependent](../../HodgeTateWeights/KummerCharacters/CharactersIndependent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

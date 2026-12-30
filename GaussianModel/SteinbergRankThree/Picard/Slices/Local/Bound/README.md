@@ -16,17 +16,45 @@ One exit from this directory is [Estimate](Estimate.lean), imported by [Picard/S
 
 [Bound/Estimate](Estimate.lean) → [Slices/Main](../../Main.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Estimate.lean](Estimate.lean#L141) at line 141
+## Statement of `jet_mul_X`
 
-~~~lean
-theorem bounded_of_mem (h : P ∈ Submodule.span ℝ {P | C.IsHilbert P}) : Bounded P T t G := by
-~~~
+In this directory, [Bound.ComplexDerivatives](ComplexDerivatives.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ComplexDerivatives.lean](ComplexDerivatives.lean#L116) at line 116
+- $( j )$
 
-~~~lean
-theorem exists_jet_eq [Fintype κ] (ψ : MvPolynomial κ ℝ →ₗ[ℝ] ℝ) (high : ∀ a : κ → ℕ, ∀ k ≥ N, ψ ((∑ j, (a j : ℝ) • X j) ^ k) = 0) :
-~~~
+The conclusion is
+
+$$
+\mathsf{jet} \thinspace 1 \thinspace p \thinspace ( g \cdot X \thinspace j ) = \mathsf{jet} \thinspace 1 \thinspace ( \mathsf{pderiv} \thinspace j \thinspace p ) \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem jet_mul_X
+    (j) :
+    jet 1 p (g * X j) = jet 1 (pderiv j p) g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GridDerivatives"]
+    m1["ComplexDerivatives"]
+    m2["Estimate"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Bound.GridDerivatives](GridDerivatives.lean) · [Bound.ComplexDerivatives](ComplexDerivatives.lean) · [Bound.Estimate](Estimate.lean) · [Slices.Main](../../Main.lean)
 
 ## Files here
 
@@ -55,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Bound/Estimate](Estimate.lean) → [Slices/Main](../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [IntegralShift/Main](Main.lean) → [CohomologyOccurrence/Reduction](../CohomologyOccurrence/Reduction.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L123) at line 123
+## Statement of `q_pos`
 
-~~~lean
-theorem ArtinGalois.ZCoh.integralShiftOfNormTwist_holds : ArtinGalois.ZCoh.IntegralShiftOfNormTwist := by
-~~~
+In this directory, [IntegralShift.DeterminantCharacter](DeterminantCharacter.lean#L64) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DeterminantCharacter.lean](DeterminantCharacter.lean#L66) at line 66
+- $( w : \mathbf{N1} . \mathsf{Pl} \thinspace L . K )$
 
-~~~lean
-theorem detCharacter_of_isLoc (e : ℤ) (w : RamanujanSelberg.Pl L.K) (j : ℕ) (hj : j ≤ L.N) {ϖ : (w.adicCompletion L.K)ˣ} (hϖ : RamanujanSelberg.Unif w ϖ) {t : FiniteAdelicGL₁₂ L}
-~~~
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+0 \lt \mathbf{N1} . q \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem q_pos
+    (w : RamanujanSelberg.Pl L.K) :
+    0 < RamanujanSelberg.q w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdelicGroup"]
+    m1["DeterminantCharacter"]
+    m2["FiniteAdeles"]
+    m3["IntegralShift"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CuspidalBasics.AdelicGroup](../../../../Functoriality/SmallRank/AutomorphicForms/CuspidalBasics/AdelicGroup.lean) · [IntegralShift.DeterminantCharacter](DeterminantCharacter.lean) · [CuspidalBasics.FiniteAdeles](../../../../Functoriality/SmallRank/AutomorphicForms/CuspidalBasics/FiniteAdeles.lean) · [GLnCohomology.IntegralShift](../../Statements/GLnCohomology/IntegralShift.lean) · [IntegralShift.Main](Main.lean)
 
 ## Files here
 
@@ -55,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | CohomologyOccurrence | 1 | [IntegralShift/Main](Main.lean) → [CohomologyOccurrence/Reduction](../CohomologyOccurrence/Reduction.lean) |
 | HalfIntegralShift | 1 | [IntegralShift/Main](Main.lean) → [HalfIntegralShift/TwistedWeight](../HalfIntegralShift/TwistedWeight.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

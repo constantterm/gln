@@ -16,17 +16,49 @@ One exit from this directory is [Masses](Masses.lean), imported by [EisensteinDi
 
 [Agreement/Masses](Masses.lean) → [Ladder/Katz](../Katz.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Masses.lean](Masses.lean#L232) at line 232
+## Statement of `exists_socle`
 
-~~~lean
-theorem main [IsNoetherianRing R] (P : Th.ComplexesTheorems) (hA : PartA Th n) {θ Ξ : S.BoundedMeasures x.centre} (hθ : Th.IsKatz θ) (hΞ : IsSelmer Th Ξ) (hx : Th.IsPointOfSheet x)
-~~~
+In this directory, [Agreement.Masses](Masses.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Eisenstein.lean](Eisenstein.lean#L107) at line 107
+- $( h : \mathsf{maximalIdeal} \thinspace R \ne \bot )$
 
-~~~lean
-theorem main (P : Th.ComplexesTheorems) (P₂ : Th.BaseChangeTheorems) (hA : PartA Th (n + 1)) (ih : Th.IsGalois S n) {x : Pt O (S.Tor (n + 2)) R} {θ Ξ : S.BoundedMeasures x.centre}
-~~~
+The conclusion is
+
+$$
+\exists d \in \mathsf{maximalIdeal} \thinspace R , d \ne 0 \land \forall a \in \mathsf{maximalIdeal} \thinspace R , a \cdot d = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_socle
+    (h : maximalIdeal R ≠ ⊥) :
+    ∃ d ∈ maximalIdeal R, d ≠ 0 ∧ ∀ a ∈ maximalIdeal R, a * d = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Unique"]
+    m1["Masses"]
+    m2["Local"]
+    m3["SelmerDeterminant"]
+    m4["Katz"]
+    m5["Agreement"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Artin.Unique](../../../BaseChange/Artin/Unique.lean) · [Agreement.Masses](Masses.lean) · [Ladder.Local](../Local.lean) · [Ladder.SelmerDeterminant](../SelmerDeterminant.lean) · [Ladder.Katz](../Katz.lean) · [Ladder.Agreement](../Agreement.lean)
 
 ## Files here
 
@@ -57,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Agreement.lean | 2 | [Agreement/Eisenstein](Eisenstein.lean) → [Ladder/Agreement](../Agreement.lean) |
 | Katz.lean | 1 | [Agreement/Masses](Masses.lean) → [Ladder/Katz](../Katz.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

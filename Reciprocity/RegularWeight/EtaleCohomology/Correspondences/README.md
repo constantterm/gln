@@ -16,17 +16,49 @@ One exit from this directory is [IntegralPoints](IntegralPoints.lean), imported 
 
 [Correspondences/IntegralPoints](IntegralPoints.lean) → [LocalData/Transport](../../GaloisRepresentations/LocalData/Transport.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IntegralPoints.lean](IntegralPoints.lean#L1316) at line 1316
+## Statement of `dCo_add`
 
-~~~lean
-theorem u_act_rPiece_act_of_isOp (b : ℤ) (y : HS Λ A' s' b) (z : HS Λ A s b) (hop : κ.IsOp b y z) (w : EtaleHypercohomology P b)
-~~~
+In this directory, [Correspondences.TangentVectors](TangentVectors.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeightsUnderBaseChange.lean](WeightsUnderBaseChange.lean#L1037) at line 1037
+- $( b \thinspace c : B )$
 
-~~~lean
-theorem weightBaseChange_holds (Λ : Type) [CommRing Λ] : WeightUniquenessBaseChange.WeightBaseChange Λ := by
-~~~
+The conclusion is
+
+$$
+\mathsf{dCo} \thinspace s \thinspace i \thinspace ( b + c ) = \mathsf{dCo} \thinspace s \thinspace i \thinspace b + \mathsf{dCo} \thinspace s \thinspace i \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dCo_add
+    (b c : B) :
+    dCo s i (b + c) = dCo s i b + dCo s i c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NearbyCyclesUnit"]
+    m1["TangentVectors"]
+    m2["OpenPoints"]
+    m3["StalkStatements"]
+    m4["PointwiseWeights"]
+    m5["FunctionalSymmetry"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Correspondences.NearbyCyclesUnit](NearbyCyclesUnit.lean) · [Correspondences.TangentVectors](TangentVectors.lean) · [Correspondences.OpenPoints](OpenPoints.lean) · [Correspondences.StalkStatements](StalkStatements.lean) · [Correspondences.PointwiseWeights](PointwiseWeights.lean) · [MiddleDegreeVanishing.FunctionalSymmetry](../MiddleDegreeVanishing/FunctionalSymmetry.lean)
 
 ## Files here
 
@@ -83,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NearbyCycles | 3 | [Correspondences/IntegralPoints](IntegralPoints.lean) → [NearbyCycles/NullstellensatzPoint](../NearbyCycles/NullstellensatzPoint.lean) |
 | GaloisRepresentations | 1 | [Correspondences/IntegralPoints](IntegralPoints.lean) → [LocalData/Transport](../../GaloisRepresentations/LocalData/Transport.lean) |
 | Modifications | 1 | [Correspondences/WeightsUnderBaseChange](WeightsUnderBaseChange.lean) → [Modifications/OpenSubmodels](../Modifications/OpenSubmodels.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

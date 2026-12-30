@@ -16,17 +16,46 @@ One exit from this directory is [Part08](Part08.lean), imported by [ProfiniteGro
 
 [LemmasBeta/Part08](Part08.lean) → [ProfiniteCompletion/AssemblyPart01](../../ProfiniteGroups/ProfiniteCompletion/AssemblyPart01.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part08.lean](Part08.lean#L62) at line 62
+## Statement of `assembly_LQ`
 
-~~~lean
-theorem xiClauseFour_holds : Z.xiClauseFour := fun L lq K _ ι d f h1 h2 h3 h4 h5 D x => by
-~~~
+In this directory, [LemmasBeta.Part08](Part08.lean#L7) gives the following theorem. Section variables and instances remain in scope.
 
-From [Part07.lean](Part07.lean#L52) at line 52
+Here $\mathbf{N1}$ denotes `PolynomialQuotientLimit`.
 
-~~~lean
-theorem lL1_holds : Z.lL1 := fun L b0 K _ ι d f h1 h2 h3 h4 h5 D y a ht z ε δ θ n u p gb lo bx wu => by
-~~~
+The conclusion is
+
+$$
+Z . \mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem assembly_LQ :
+    Z.PolynomialQuotientLimit
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part06"]
+    m1["LemmasBeta.Part08"]
+    m2["Part04"]
+    m3["AssemblyPart01"]
+    m4["LemmasPhi.Part08"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[LoopRelations.Part06](../../FundamentalGroups/LoopRelations/Part06.lean) · [LemmasBeta.Part08](Part08.lean) · [LoopRelations.Part04](../../FundamentalGroups/LoopRelations/Part04.lean) · [ProfiniteCompletion.AssemblyPart01](../../ProfiniteGroups/ProfiniteCompletion/AssemblyPart01.lean) · [LemmasPhi.Part08](../LemmasPhi/Part08.lean)
 
 ## Files here
 
@@ -54,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ProfiniteGroups | 3 | [LemmasBeta/Part07](Part07.lean) → [ProfiniteCompletion/AssemblyPart01](../../ProfiniteGroups/ProfiniteCompletion/AssemblyPart01.lean) |
 | LemmasPhi | 1 | [LemmasBeta/Part08](Part08.lean) → [LemmasPhi/Part08](../LemmasPhi/Part08.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

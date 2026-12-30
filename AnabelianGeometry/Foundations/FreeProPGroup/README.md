@@ -16,17 +16,51 @@ One exit from this directory is [IntegralExtensionHomomorphism](IntegralExtensio
 
 [FreeProPGroup/IntegralExtensionHomomorphism](IntegralExtensionHomomorphism.lean) → [PlacesAndPoints/CentredValuation](../GaloisRepresentations/PlacesAndPoints/CentredValuation.lean) → … 11 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [IntegralExtensionHomomorphism.lean](IntegralExtensionHomomorphism.lean#L7) at line 7
+## Statement of `FreeProPInduction.inD_zero`
 
-~~~lean
-theorem SpecExtA_extend {D B K : Type} [CommRing D] [CommRing B] [Algebra D B]
-~~~
+In this directory, [FreeProPGroup.MagnusDegreeInduction](MagnusDegreeInduction.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BurnsideBasis.lean](BurnsideBasis.lean#L8) at line 8
+- $( p : \mathbb{N} )$
 
-~~~lean
-theorem FreeGenBurnside.burnside : FreeGen.Burnside := by
-~~~
+- $( X : \mathsf{Type} )$
+
+- $( v : \mathsf{FreeGroup} \thinspace X )$
+
+The conclusion is
+
+$$
+\mathsf{LemD} . \mathsf{InD} \thinspace ( \mathsf{ZMod} \thinspace p ) \thinspace 0 \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem FreeProPInduction.inD_zero
+    (p : ℕ)
+    (X : Type)
+    (v : FreeGroup X) :
+    LemD.InD (ZMod p) 0 v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FreenessStatements"]
+    m1["MagnusDegreeInduction"]
+    m2["FreenessFromTree"]
+    m3["SubgroupTree"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[FreeProPGroup.FreenessStatements](FreenessStatements.lean) · [FreeProPGroup.MagnusDegreeInduction](MagnusDegreeInduction.lean) · [FreeProPGroup.FreenessFromTree](FreenessFromTree.lean) · [FreeProPGroup.SubgroupTree](SubgroupTree.lean)
 
 ## Files here
 
@@ -62,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FundamentalGroups | 2 | [FreeProPGroup/IntegralExtensionHomomorphism](IntegralExtensionHomomorphism.lean) → [DrinfeldLemma/TensorProductLift](../FundamentalGroups/DrinfeldLemma/TensorProductLift.lean) |
 | ProfiniteGroups | 2 | [FreeProPGroup/BurnsideBasis](BurnsideBasis.lean) → [FreeProL/Density](../ProfiniteGroups/FreeProL/Density.lean) |
 | GaloisRepresentations | 1 | [FreeProPGroup/IntegralExtensionHomomorphism](IntegralExtensionHomomorphism.lean) → [PlacesAndPoints/CentredValuation](../GaloisRepresentations/PlacesAndPoints/CentredValuation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

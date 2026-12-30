@@ -16,17 +16,45 @@ One exit from this directory is [ProportionalLengths](ProportionalLengths.lean),
 
 [IntrinsicWords/ProportionalLengths](ProportionalLengths.lean) → [Tiling/IntrinsicCalculus](../IntrinsicCalculus.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ProportionalLengths.lean](ProportionalLengths.lean#L58) at line 58
+## Statement of `low_le`
 
-~~~lean
-theorem rel_eq_mul_rel_of_corr {c : ℝ≥0} (hN : ∀ {ι κ : Type} [Fintype ι] [Fintype κ] (b : κ → R) (a : ι → C)
-~~~
+In this directory, [IntrinsicWords.NormalForm](NormalForm.lean#L93) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RankFunctions.lean](RankFunctions.lean#L91) at line 91
+- $( \mathsf{hA} : \mathsf{Normal} \thinspace \rho \thinspace \rho^{\prime} \thinspace b_{0} \thinspace A \thinspace A^{\prime} )$
 
-~~~lean
-theorem exists_twoSided_ultrafilter_limit : ∃ r' : TwoSided C R, ∀ {ι κ : Type} [Fintype ι] [Fintype κ] (b : κ → R) (a : ι → C)
-~~~
+The conclusion is
+
+$$
+( \rho . \mathsf{low} \thinspace b_{0} ) . \mathsf{pow} \thinspace \iota \le A \land ( \rho^{\prime} . \mathsf{low} \thinspace b_{0} ) . \mathsf{pow} \thinspace \iota \le A^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem low_le
+    (hA : Normal ρ ρ' b₀ A A') :
+    (ρ.low b₀).pow ι ≤ A ∧ (ρ'.low b₀).pow ι ≤ A'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ColumnSums"]
+    m1["NormalForm"]
+    m2["ProportionalLengths"]
+    m3["RayCuts"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[IntrinsicWords.ColumnSums](ColumnSums.lean) · [IntrinsicWords.NormalForm](NormalForm.lean) · [IntrinsicWords.ProportionalLengths](ProportionalLengths.lean) · [IntrinsicWords.RayCuts](RayCuts.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | IntrinsicCalculus.lean | 4 | [IntrinsicWords/ProportionalLengths](ProportionalLengths.lean) → [Tiling/IntrinsicCalculus](../IntrinsicCalculus.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

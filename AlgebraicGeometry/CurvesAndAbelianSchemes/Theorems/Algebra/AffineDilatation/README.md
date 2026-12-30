@@ -16,17 +16,52 @@ One exit from this directory is [UniversalProperty](UniversalProperty.lean), imp
 
 [AffineDilatation/UniversalProperty](UniversalProperty.lean) → [NeronModels/SmoothnessDefectDecrease](../../AbelianVarieties/NeronModels/SmoothnessDefectDecrease.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [UniversalProperty.lean](UniversalProperty.lean#L132) at line 132
+## Statement of `den_add`
 
-~~~lean
-theorem AffineDilatation.nonempty_algHom_and_subsingleton_of_isSMulRegular
-~~~
+In this directory, [AffineDilatation.Localization](Localization.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Localization.lean](Localization.lean#L313) at line 313
+- $( a : A )$
 
-~~~lean
-theorem AffineDilatation.exists_algHom_isLocalization_map
-~~~
+- $( m \thinspace n : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\mathsf{den} \thinspace a \thinspace ( m + n ) = \mathsf{den} \thinspace a \thinspace m \cdot \mathsf{den} \thinspace a \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem den_add
+    (a : A)
+    (m n : ℕ) :
+    den a (m + n) = den a m * den a n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UniversalProperty"]
+    m1["Localization"]
+    m2["RegularGenerator"]
+    m3["OpenCommand"]
+    m4["SmoothnessDefectDecrease"]
+    m5["Smoothness<br/>DefectDilatation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AffineDilatation.UniversalProperty](UniversalProperty.lean) · [AffineDilatation.Localization](Localization.lean) · [AffineDilatation.RegularGenerator](RegularGenerator.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [NeronModels.SmoothnessDefectDecrease](../../AbelianVarieties/NeronModels/SmoothnessDefectDecrease.lean) · [NeronModels.SmoothnessDefectDilatation](../../AbelianVarieties/NeronModels/SmoothnessDefectDilatation.lean)
 
 ## Files here
 
@@ -54,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AbelianVarieties | 5 | [AffineDilatation/Localization](Localization.lean) → [NeronModels/SmoothnessDefectDecrease](../../AbelianVarieties/NeronModels/SmoothnessDefectDecrease.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

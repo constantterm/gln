@@ -16,17 +16,42 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [InertOrbitalIdentity/Main](Main.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `exists_d`
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.x2_holds : ArtinGalois.EllipticWhittakerLocal.X2 := by
-~~~
+In this directory, [InertOrbitalIdentity.QuotientCoordinates](QuotientCoordinates.lean#L12) gives the following theorem. Section variables and instances remain in scope.
 
-From [Integrability.lean](Integrability.lean#L64) at line 64
+The conclusion is
 
-~~~lean
-theorem Fn_int {n : ℕ} (Φ : Matrix (Fin n) (Fin n) Q.x.K → ℂ)
-~~~
+$$
+\exists d : Q . y . K , Q . e . f \thinspace d = Q . \delta v \cdot Q . \delta v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_d :
+    ∃ d : Q.y.K, Q.e.f d = Q.δv * Q.δv
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnipotentCoordinates"]
+    m1["QuotientCoordinates"]
+    m2["RowMeasurePreserving"]
+    m3["BlockShear"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[InertOrbitalIdentity.UnipotentCoordinates](UnipotentCoordinates.lean) · [InertOrbitalIdentity.QuotientCoordinates](QuotientCoordinates.lean) · [InertOrbitalIdentity.RowMeasurePreserving](RowMeasurePreserving.lean) · [InertOrbitalIdentity.BlockShear](BlockShear.lean)
 
 ## Files here
 
@@ -61,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | PadicGroups | 2 | [InertOrbitalIdentity/Integrability](Integrability.lean) → [OrbitalIntegralFubini/OrbitIntegralBound](../../PadicGroups/OrbitalIntegralFubini/OrbitIntegralBound.lean) |
 | SolubleLayers | 1 | [InertOrbitalIdentity/Main](Main.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

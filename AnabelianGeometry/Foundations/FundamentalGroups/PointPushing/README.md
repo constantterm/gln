@@ -16,17 +16,51 @@ One exit from this directory is [AutomorphismExtension](AutomorphismExtension.le
 
 [PointPushing/AutomorphismExtension](AutomorphismExtension.lean) → [PlacesAboveCount/Conjugacy](../../Valuations/PlacesAboveCount/Conjugacy.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AutomorphismExtension.lean](AutomorphismExtension.lean#L9) at line 9
+## Statement of `innerConjContinuousMulEquiv_apply`
 
-~~~lean
-theorem ringAut_extends_to_algClosed_holds : AutExtendsToAlgClosure := by
-~~~
+In this directory, [PointPushing.GenericPointLemmas](GenericPointLemmas.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L11) at line 11
+- $( g \thinspace x : G )$
 
-~~~lean
-def GaloisConjHomeomorphism : Prop :=
-~~~
+Here $\mathbf{N1}$ denotes `InnerConjContinuousMulEquiv`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace g \thinspace x = g \cdot x \cdot g^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem innerConjContinuousMulEquiv_apply
+    (g x : G) :
+    InnerConjContinuousMulEquiv g x = g * x * g⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrobeniusConjugation"]
+    m1["GenericPointLemmas"]
+    m2["Statement"]
+    m3["GaloisOverBase"]
+    m4["TowerRestriction"]
+    m5["CuspReduction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PointPushing.FrobeniusConjugation](FrobeniusConjugation.lean) · [PointPushing.GenericPointLemmas](GenericPointLemmas.lean) · [GenericPointLifts.Statement](../GenericPointLifts/Statement.lean) · [TowerGaloisGroup.GaloisOverBase](../TowerGaloisGroup/GaloisOverBase.lean) · [PointPushing.TowerRestriction](TowerRestriction.lean) · [PointPushingCusps.CuspReduction](../PointPushingCusps/CuspReduction.lean)
 
 ## Files here
 
@@ -82,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PointPushingCusps | 3 | [PointPushing/FrobeniusOnInertia](FrobeniusOnInertia.lean) → [PointPushingCusps/GenericPlaceUnramified](../PointPushingCusps/GenericPlaceUnramified.lean) |
 | FrobeniusTowerStability | 1 | [PointPushing/Defs](Defs.lean) → [FrobeniusTowerStability/Main](../FrobeniusTowerStability/Main.lean) |
 | OuterActionFactoring | 1 | [PointPushing/GenericInertia](GenericInertia.lean) → [OuterActionFactoring/FrattiniInertiaGeneration](../OuterActionFactoring/FrattiniInertiaGeneration.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

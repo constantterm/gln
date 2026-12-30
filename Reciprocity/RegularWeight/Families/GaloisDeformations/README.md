@@ -16,17 +16,55 @@ One exit from this directory is [StepRingGenerators](StepRingGenerators.lean), i
 
 [GaloisDeformations/StepRingGenerators](StepRingGenerators.lean) → [DilationRing/UniversalProperty](../../../../ArtinConjecture/AllFieldsProofs/CrystallineLifting/DilationRing/UniversalProperty.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [StepRingGenerators.lean](StepRingGenerators.lean#L753) at line 753
+## Statement of `pre_adm`
 
-~~~lean
-theorem ringOf_holds : T.RingOf :=
-~~~
+In this directory, [GaloisDeformations.WeightStages](WeightStages.lean#L157) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RefinedLimitFlag.lean](RefinedLimitFlag.lean#L340) at line 340
+- $( s : \mathsf{Fin} \thinspace 2 )$
 
-~~~lean
-theorem vdOfHolds : PathEndCongruence := by
-~~~
+- $( t : \mathbb{N} )$
+
+- $( h : t \le r )$
+
+The conclusion is
+
+$$
+\forall i , \mathsf{pre} \thinspace ( \mathsf{ep} \thinspace W \thinspace s ) \thinspace t \thinspace h \thinspace i \in W . L . \mathsf{Adm}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pre_adm
+    (s : Fin 2)
+    (t : ℕ)
+    (h : t ≤ r) :
+    ∀ i, pre (ep W s) t h i ∈ W.L.Adm
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CoefficientFunctor"]
+    m1["WeightStages"]
+    m2["KonigLemma"]
+    m3["OneParameterDatum"]
+    m4["GenericFibrePrimes"]
+    m5["PrimeUniqueness"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ChangeOfWeight.CoefficientFunctor](../ChangeOfWeight/CoefficientFunctor.lean) · [GaloisDeformations.WeightStages](WeightStages.lean) · [Patching.KonigLemma](../Patching/KonigLemma.lean) · [WeightChange.OneParameterDatum](../../Statements/WeightChange/OneParameterDatum.lean) · [GaloisDeformations.GenericFibrePrimes](GenericFibrePrimes.lean) · [Patching.PrimeUniqueness](../Patching/PrimeUniqueness.lean)
 
 ## Files here
 
@@ -73,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 4 | [GaloisDeformations/UnramifiedTaylorWilesBlock](UnramifiedTaylorWilesBlock.lean) → [GaloisPoints/NonvanishingNearDiagonal](../../GaloisRepresentations/GaloisPoints/NonvanishingNearDiagonal.lean) |
 | ConeFunctor | 2 | [GaloisDeformations/BlockDiagonalConjugation](BlockDiagonalConjugation.lean) → [ConeFunctor/CutChain](../ConeFunctor/CutChain.lean) |
 | WeightSteps | 2 | [GaloisDeformations/EndpointWeights](EndpointWeights.lean) → [WeightSteps/UnitExponent](../WeightSteps/UnitExponent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

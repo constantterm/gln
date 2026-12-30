@@ -16,11 +16,47 @@ One exit from this directory is [Basic](Basic.lean), imported by [EveryField/Ran
 
 [ExchangeSubstitution/Basic](Basic.lean) → [RankInduction/TwoFlags](../../../AllFields/EveryField/RankInduction/TwoFlags.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L471) at line 471
+## Statement of `unipotentInv_unipotentInv`
 
-~~~lean
-theorem heckeSwap_mark_trace (μ : Mark D.K) : swapParameters O D n (μ.tr (uT O D.K n)) = μ.tr (uT O D.K n) := by
-~~~
+In this directory, [ExchangeSubstitution.Basic](Basic.lean#L79) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{hk} : \mathsf{IsUni} \thinspace \mathsf{up} \thinspace k )$
+
+The conclusion is
+
+$$
+\mathsf{uinv} \thinspace t \thinspace ( \mathsf{uinv} \thinspace t \thinspace k ) = k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unipotentInv_unipotentInv
+    (hk : IsUni up k) :
+    uinv t (uinv t k) = k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GroupIdentities"]
+    m1["Basic"]
+    m2["Representability"]
+    m3["TwoFlags"]
+    m4["ExchangedCondition"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[GaloisPoints.GroupIdentities](../../../AllFields/GaloisPoints/GroupIdentities.lean) · [ExchangeSubstitution.Basic](Basic.lean) · [RankInduction.Representability](../../../AllFields/EveryField/RankInduction/Representability.lean) · [RankInduction.TwoFlags](../../../AllFields/EveryField/RankInduction/TwoFlags.lean) · [TwoFlagSmoothness.ExchangedCondition](../TwoFlagSmoothness/ExchangedCondition.lean)
 
 ## Files here
 
@@ -46,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllFields | 1 | [ExchangeSubstitution/Basic](Basic.lean) → [RankInduction/TwoFlags](../../../AllFields/EveryField/RankInduction/TwoFlags.lean) |
 | TwoFlagSmoothness | 1 | [ExchangeSubstitution/Basic](Basic.lean) → [TwoFlagSmoothness/ExchangedCondition](../TwoFlagSmoothness/ExchangedCondition.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

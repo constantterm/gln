@@ -16,17 +16,52 @@ One exit from this directory is [Defs](Defs.lean), imported by [JetModuleSystems
 
 [DividedDerivatives/Defs](Defs.lean) → [SubstitutionMatrices/TaylorCoefficients](../../../../PadicPeriodBound/JetModuleSystems/SubstitutionMatrices/TaylorCoefficients.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L7) at line 7
+## Statement of `pol_coeff`
 
-~~~lean
-def hd {τ R : Type} [CommRing R] (α : τ →₀ ℕ) (g : MvPolynomial τ R) : MvPolynomial τ R :=
-~~~
+In a related module on the import path, [SubstitutionMatrices.TaylorCoefficients](../../../../PadicPeriodBound/JetModuleSystems/SubstitutionMatrices/TaylorCoefficients.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaussianCentres.lean](GaussianCentres.lean#L6) at line 6
+- $( X : \mathsf{Bk} \thinspace \sigma \thinspace V \thinspace K \to \mathbb{Z} )$
 
-~~~lean
-abbrev Aux (m B : ℕ) := Fin 4 ⊕ Option (Option (Fin m)) × Fin (B + 2)
-~~~
+- $( y : \mathsf{Bk} \thinspace \sigma \thinspace V \thinspace K )$
+
+The conclusion is
+
+$$
+( \mathsf{pol} \thinspace X \thinspace y . 1 ) . \mathsf{coeff} \thinspace ( \mathsf{mon} \thinspace y . 2 ) = X \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pol_coeff
+    (X : Bk σ V K → ℤ)
+    (y : Bk σ V K) :
+    (pol X y.1).coeff (mon y.2) = X y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["TaylorCoefficients"]
+    m2["GaussianCentres"]
+    m3["ExactJetsSmallHeight"]
+    m4["Part07"]
+    m5["TruncatedPolynomials"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+    m4 --> m1
+    m5 --> m1
+```
+
+[DividedDerivatives.Defs](Defs.lean) · [SubstitutionMatrices.TaylorCoefficients](../../../../PadicPeriodBound/JetModuleSystems/SubstitutionMatrices/TaylorCoefficients.lean) · [DividedDerivatives.GaussianCentres](GaussianCentres.lean) · [JetsToValues.ExactJetsSmallHeight](../../../../PadicPeriodBound/TranscendenceDegreeOne/RigidGeometry/JetsToValues/ExactJetsSmallHeight.lean) · [Parts.Part07](../../../../PadicPeriodBound/JetModuleSystems/Parts/Part07.lean) · [PolynomialValues.TruncatedPolynomials](../../../../PadicPeriodBound/JetModuleSystems/PolynomialValues/TruncatedPolynomials.lean)
 
 ## Files here
 
@@ -44,5 +79,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PadicPeriodBound | 4 | [DividedDerivatives/Defs](Defs.lean) → [SubstitutionMatrices/TaylorCoefficients](../../../../PadicPeriodBound/JetModuleSystems/SubstitutionMatrices/TaylorCoefficients.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

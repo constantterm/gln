@@ -16,17 +16,49 @@ One exit from this directory is [Bertini](Bertini.lean), imported by [Cohomology
 
 [Variety/Bertini](Bertini.lean) → [Weil/Zeta](../Weil/Zeta.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Bertini.lean](Bertini.lean#L109) at line 109
+## Statement of `exists_coord`
 
-~~~lean
-theorem Form.Transversal.isSmooth_cover {f : X.Form} (hf : f.Transversal) (hh : X.VeryAmple f.deg) (hs : Submodule.span k (.range s) = X.deg (f.deg + f.deg))
-~~~
+In this directory, [Variety.Cubic](Cubic.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Smooth.lean](Smooth.lean#L73) at line 73
+- $( x : ( \mathsf{cubic} \thinspace W ) . \mathsf{Point} )$
 
-~~~lean
-theorem PureDim.extend (h : X.PureDim d) (K : Type) [Field K] [Algebra k K] : (X.extend K).PureDim d := .of_exists fun z => by
-~~~
+The conclusion is
+
+$$
+\exists i , \mathsf{res} \thinspace W \thinspace ( X \thinspace i ) \notin x . \mathsf{ideal}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_coord
+    (x : (cubic W).Point) :
+    ∃ i, res W (X i) ∉ x.ideal
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmoothDivisors"]
+    m1["Cubic"]
+    m2["Components"]
+    m3["Points"]
+    m4["Conormal"]
+    m5["EllipticCurve"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Variety.SmoothDivisors](SmoothDivisors.lean) · [Variety.Cubic](Cubic.lean) · [Variety.Components](Components.lean) · [Variety.Points](Points.lean) · [Variety.Conormal](Conormal.lean) · [WeilCohomology.EllipticCurve](../../Varieties/WeilCohomology/EllipticCurve.lean)
 
 ## Files here
 
@@ -78,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Weil | 6 | [Variety/Bertini](Bertini.lean) → [Weil/Zeta](../Weil/Zeta.lean) |
 | Arakelov | 4 | [Variety/Components](Components.lean) → [FlagBundles/DiagonalWeight](../../Arakelov/FlagBundles/DiagonalWeight.lean) |
 | Motive | 4 | [Variety/Elliptic](Elliptic.lean) → [Motive/Main](../Motive/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

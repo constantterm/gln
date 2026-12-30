@@ -16,17 +16,49 @@ One exit from this directory is [Isotropy](Isotropy.lean), imported by [ThickPoi
 
 [Equations/Isotropy](Isotropy.lean) → [Rotations/Isotropy](../Rotations/Isotropy.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Isotropy.lean](Isotropy.lean#L8) at line 8
+## Statement of `amplify`
 
-~~~lean
-noncomputable def leaves (E : Profile G) (Y A : Ω.Sub Unit) : ℝ := exc ⊤ A - v.acts E Y A
-~~~
+In this directory, [Equations.Cutoff](Cutoff.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L133) at line 133
+- $( a : \mathsf{Parts} \thinspace F \thinspace s \thinspace t \thinspace ( 1 / 8 ) )$
 
-~~~lean
-theorem hasEquations : R.HasEquations := R.hasEquations_of_ideals (R.hasIdeals i o)
-~~~
+The conclusion is
+
+$$
+\forall \varepsilon \gt 0 , \mathsf{Parts} \thinspace F \thinspace s \thinspace t \thinspace \varepsilon
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem amplify
+    (a : Parts F s t (1 / 8)) :
+    ∀ ε > 0, Parts F s t ε
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlateauDecomposition"]
+    m1["Cutoff"]
+    m2["Sums"]
+    m3["Conjugates"]
+    m4["Cells"]
+    m5["CellEquations"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Equations.PlateauDecomposition](PlateauDecomposition.lean) · [Equations.Cutoff](Cutoff.lean) · [Equations.Sums](Sums.lean) · [Frames.Conjugates](../../Conjugates.lean) · [Equations.Cells](Cells.lean) · [Equations.CellEquations](../../../../SteinbergForms/Frames/ThickPoints/Equations/CellEquations.lean)
 
 ## Files here
 
@@ -68,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbsorbingSystems | 1 | [Equations/PlateauDecomposition](PlateauDecomposition.lean) → [Tower/NearlyConstant](../AbsorbingSystems/Tower/NearlyConstant.lean) |
 | Isolation | 1 | [Equations/Defs](Defs.lean) → [Isolation/Sum](../Isolation/Sum.lean) |
 | Main.lean | 1 | [Equations/Main](Main.lean) → [ThickPoints/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

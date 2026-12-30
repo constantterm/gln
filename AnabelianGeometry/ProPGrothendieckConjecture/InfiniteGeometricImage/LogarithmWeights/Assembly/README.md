@@ -16,17 +16,51 @@ One exit from this directory is [Part01](Part01.lean), imported by [AffineAction
 
 [Assembly/Part01](Part01.lean) → [RationalPlane/StepAtPoint](../../AffineAction/RationalPlane/StepAtPoint.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L25) at line 25
+## Statement of `ju_of_l2`
 
-~~~lean
-theorem bw_of_l2_gp_cg_fm_pl_nu_wl_r3_hh (l2 : L2) (gp : ExistsComplementedPoint) (cg : CompactAutomorphismGroups) (fm : LogarithmsOnLayer) (pl : PlanesFromVectors) (nu : UnipotentLogsNilpotent) (wl : S…
-~~~
+In this directory, [Assembly.Part01](Part01.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part03.lean](Part03.lean#L11) at line 11
+- $( \mathsf{l2} : \mathsf{L2} )$
 
-~~~lean
-theorem logarithmWeights_statements_hold : CompactAutomorphismGroups ∧ LogarithmsOnLayer ∧ PlanesFromVectors ∧ UnipotentLogsNilpotent ∧ SingleWeightLifts := ⟨cg_holds, logarithmsOnLayer_of_nodalCurveRed…
-~~~
+Here $\mathbf{N1}$ denotes `NoPlaneInnerError`.
+
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ju_of_l2
+    (l2 : L2) :
+    NoPlaneInnerError
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LieAlgebra"]
+    m1["Part01"]
+    m2["CocycleBasis"]
+    m3["EchelonForm"]
+    m4["Part02"]
+    m5["StepAtPoint"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[MatrixLogarithm.LieAlgebra](../../../VirtuallySolubleAction/Logarithms/MatrixLogarithm/LieAlgebra.lean) · [Assembly.Part01](Part01.lean) · [LogarithmWeights.CocycleBasis](../CocycleBasis.lean) · [LogarithmWeights.EchelonForm](../EchelonForm.lean) · [Assembly.Part02](Part02.lean) · [RationalPlane.StepAtPoint](../../AffineAction/RationalPlane/StepAtPoint.lean)
 
 ## Files here
 
@@ -59,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AffineAction | 6 | [Assembly/Part01](Part01.lean) → [RationalPlane/PlaneShift](../../AffineAction/RationalPlane/PlaneShift.lean) |
 | Centralizer.lean | 2 | [Assembly/Part02](Part02.lean) → [InfiniteGeometricImage/Centralizer](../../Centralizer.lean) |
 | Main.lean | 2 | [Assembly/Part02](Part02.lean) → [InfiniteGeometricImage/Main](../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [LagrangianKernel/Main](Main.lean) → [CompleteCurvesLocalTheorem/Main](../Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `wedge_sub_eq_zero_iff`
 
-~~~lean
-theorem lagrangianKernel_holds (p : ℕ) [Fact p.Prime] : kernelIsLagrangian p :=
-~~~
+In this directory, [LagrangianKernel.Wedge](Wedge.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L5) at line 5
+- $\lbrace c \thinspace u \thinspace v : \mathsf{Fin} \thinspace R \to S \rbrace$
 
-~~~lean
-def kernelIsLagrangian (p : ℕ) [Fact p.Prime] : Prop := ∀ (h R : ℕ) (D : ConstantClassModuloVectorData p h R), D.m = 2 * Module.finrank D.K D.WedgeVanishingKernel ∧
-~~~
+The conclusion is
+
+$$
+\mathsf{wg} \thinspace c \thinspace ( u - v ) = 0 \leftrightarrow \mathsf{wg} \thinspace c \thinspace u = \mathsf{wg} \thinspace c \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wedge_sub_eq_zero_iff
+    {c u v : Fin R → S} :
+    wg c (u - v) = 0 ↔ wg c u = wg c v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Frames"]
+    m1["Wedge"]
+    m2["SeriesCombinations"]
+    m3["WedgeVanishing"]
+    m4["KoszulLinearAlgebra"]
+    m5["QuadraticMoments"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[LagrangianKernel.Frames](Frames.lean) · [LagrangianKernel.Wedge](Wedge.lean) · [InvariantFrame.SeriesCombinations](../../ConstantClasses/InvariantFrame/SeriesCombinations.lean) · [LagrangianKernel.WedgeVanishing](WedgeVanishing.lean) · [OriginBounds.KoszulLinearAlgebra](OriginBounds/KoszulLinearAlgebra.lean) · [OriginBounds.QuadraticMoments](OriginBounds/QuadraticMoments.lean)
 
 ## Subdirectories
 
@@ -75,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConstantClasses | 7 | [LagrangianKernel/Statement](Statement.lean) → [ConstantClasses/OneCusp](../ConstantClasses/OneCusp.lean) |
 | Main.lean | 1 | [LagrangianKernel/Main](Main.lean) → [CompleteCurvesLocalTheorem/Main](../Main.lean) |
 | PlaneJets | 1 | [LagrangianKernel/Defs](Defs.lean) → [PlaneJets/JetsModuloVector](../PlaneJets/JetsModuloVector.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

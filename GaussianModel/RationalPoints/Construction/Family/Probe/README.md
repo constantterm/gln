@@ -16,17 +16,45 @@ One exit from this directory is [Forms](Forms.lean), imported by [RegularSheaves
 
 [Probe/Forms](Forms.lean) → [Family/Degrees](../../RegularSheaves/Family/Degrees.lean) → … 6 modules … → [Results/Definitions](../../../../../Results/Definitions.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Forms.lean](Forms.lean#L36) at line 36
+## Statement of `ZDense.exists_countable`
 
-~~~lean
-theorem famDeg_mem_forms (h : ∀ x, V.FamFin (π x) Y) : (fun x => V.famDeg (π x) Y) ∈ forms E :=
-~~~
+In this directory, [Probe.Dense](Dense.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Degree.lean](Degree.lean#L140) at line 140
+- $( h : \mathsf{ZDense} \thinspace S )$
 
-~~~lean
-theorem isClosed_famDeg (t : ℝ) : IsClosed {Y : (Fam X L).Sub ι | (V.Fin x).fam X Y ∧ t ≤ V.famDeg x Y} :=
-~~~
+The conclusion is
+
+$$
+\exists D \subseteq S , D . \mathsf{Countable} \land \mathsf{ZDense} \thinspace D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ZDense.exists_countable
+    (h : ZDense S) :
+    ∃ D ⊆ S, D.Countable ∧ ZDense D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Dense"]
+    m2["Rank.Sections"]
+    m3["Probe.Sections"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Family.Basic](../Basic.lean) · [Probe.Dense](Dense.lean) · [Rank.Sections](../Rank/Sections.lean) · [Probe.Sections](Sections.lean)
 
 ## Files here
 
@@ -60,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Probes.lean | 2 | [Probe/Degree](Degree.lean) → [Family/Probes](../Probes.lean) |
 | RegularSheaves | 1 | [Probe/Forms](Forms.lean) → [Family/Degrees](../../RegularSheaves/Family/Degrees.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

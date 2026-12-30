@@ -16,17 +16,52 @@ One exit from this directory is [Batches](Batches.lean), imported by [DiagonalAr
 
 [SurvivingTerms/Batches](Batches.lean) → [Boxes/SurvivingTerms](../SurvivingTerms.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Batches.lean](Batches.lean#L62) at line 62
+## Statement of `pairCheckIndicator_eq_one_of_inactive`
 
-~~~lean
-lemma batch : ∃ c, ∀ (T W a j k κ : ℕ) (Q J Kt Kv : Type) [Fintype Q] [Fintype J] [Fintype Kt] [Fintype Kv],
-~~~
+In this directory, [SurvivingTerms.PermutedElements](PermutedElements.lean#L32) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Bins.lean](Bins.lean#L44) at line 44
+- $\lbrace x : P \times \mathsf{Fld} \thinspace \mathsf{Kt} \thinspace \mathsf{Kv} \to F \rbrace$
 
-~~~lean
-lemma exists_rewiring_bins [Fintype Q] [Fintype J] {κ N : ℕ} (hκ : κ ≤ j) (hN : 2 ^ (j - κ) * card J ≤ N) :
-~~~
+- $( h : \forall i , x \thinspace ( i , \mathsf{act} ) \ne 1 )$
+
+Here $\mathbf{N1}$ denotes `PairCheckIndicator`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace x = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma pairCheckIndicator_eq_one_of_inactive
+    {x : P × Fld Kt Kv → F}
+    (h : ∀ i, x (i, act) ≠ 1) :
+    PairCheckIndicator x = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Classes"]
+    m1["PermutedElements"]
+    m2["Dealing"]
+    m3["Bins"]
+    m4["Batches"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[SurvivingTerms.Classes](Classes.lean) · [SurvivingTerms.PermutedElements](PermutedElements.lean) · [Rearrangement.Dealing](../../Rearrangement/Dealing.lean) · [SurvivingTerms.Bins](Bins.lean) · [SurvivingTerms.Batches](Batches.lean)
 
 ## Files here
 
@@ -56,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SurvivingTerms.lean | 2 | [SurvivingTerms/Batches](Batches.lean) → [Boxes/SurvivingTerms](../SurvivingTerms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

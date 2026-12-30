@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [AbelianVarieties
 
 [AlgebraicPoints/Main](Main.lean) → [ThetaHeight/GaussMapHeight](../../../AbelianVarieties/ThetaHeight/GaussMapHeight.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L27) at line 27
+## Statement of `mul_le_of_polyDominating`
 
-~~~lean
-theorem allPointsTower : AllPointsTower :=
-~~~
+In this directory, [AlgebraicPoints.IsolatedPointHeight](IsolatedPointHeight.lean#L96) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrameStatements.lean](FrameStatements.lean#L12) at line 12
+- $\lbrace a : \mathbb{N} \rbrace$
 
-~~~lean
-def FramesWith (E : ℕ → ℕ) : Prop :=
-~~~
+- $\lbrace G : \mathbb{N} \to \mathbb{N} \rbrace$
+
+- $( \mathsf{hG} : \mathbf{N1} \thinspace a \thinspace G )$
+
+- $( b : \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `IsMonotoneDominating`.
+
+The conclusion is
+
+$$
+a \cdot b \le G \thinspace b \land b \le G \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mul_le_of_polyDominating
+    {a : ℕ}
+    {G : ℕ → ℕ}
+    (hG : IsMonotoneDominating a G)
+    (b : ℕ) :
+    a * b ≤ G b ∧ b ≤ G b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrameStatements"]
+    m1["IsolatedPointHeight"]
+    m2["PolynomialSizes"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[AlgebraicPoints.FrameStatements](FrameStatements.lean) · [AlgebraicPoints.IsolatedPointHeight](IsolatedPointHeight.lean) · [PolynomialBounds.PolynomialSizes](../HeightInequalities/Effective/PolynomialBounds/PolynomialSizes.lean) · [AlgebraicPoints.Main](Main.lean)
 
 ## Subdirectories
 
@@ -83,5 +122,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | HeightInequalities | 5 | [AlgebraicPoints/FrameStatements](FrameStatements.lean) → [NormalFields/Statements](../HeightInequalities/Points/NormalFields/Statements.lean) |
 | AbelianVarieties | 1 | [AlgebraicPoints/Main](Main.lean) → [ThetaHeight/GaussMapHeight](../../../AbelianVarieties/ThetaHeight/GaussMapHeight.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

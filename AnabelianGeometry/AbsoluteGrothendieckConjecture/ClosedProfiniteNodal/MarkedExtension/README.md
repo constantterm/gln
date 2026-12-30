@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [MarkedExtension/Main](Main.lean) → [ClosedProfiniteNodal/ConverseAndClassification](../ConverseAndClassification.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L71) at line 71
+## Statement of `exists_le_nml_of_isOpen`
 
-~~~lean
-theorem closedNodalConverse_of_levelTrees (hCon : Con_Cut) (hCov : Cov_Cut) (hCpl : Cpl_Cut p) (hSt : Stab_Cut p) (hHT : ClosedProPSurfaceNodal.HT_Cut p)
-~~~
+In this directory, [MarkedExtension.Main](Main.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProPCovering.lean](ProPCovering.lean#L21) at line 21
+- $\lbrace N : \mathsf{Subgroup} \thinspace \pi . \mathsf{ker} \rbrace$
 
-~~~lean
-theorem exists_proP_extension_of_covering₂ (hSt : Stab_Cut p) (hHT : ClosedProPSurfaceNodal.HT_Cut p) (hLk : NodalSurfaceGroup.Link_Cut p) (hNd : ClosedProPSurfaceNodal.Nod_Cut p)
-~~~
+- $( \mathsf{hN} : \mathsf{IsOpen} \thinspace ( N : \mathsf{Set} \thinspace \pi . \mathsf{ker} ) )$
+
+Here $\mathbf{N1}$ denotes `IsOpenNormalInExtension`.
+
+The conclusion is
+
+$$
+\exists U \le N , \mathbf{N1} \thinspace p \thinspace \pi \thinspace U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_le_nml_of_isOpen
+    {N : Subgroup π.ker}
+    (hN : IsOpen (N : Set π.ker)) :
+    ∃ U ≤ N, IsOpenNormalInExtension p π U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProPCovering"]
+    m1["Main"]
+    m2["Statement"]
+    m3["ConverseStatement"]
+    m4["ConverseAnd<br/>Classification"]
+    m5["Alternative"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[MarkedExtension.ProPCovering](ProPCovering.lean) · [MarkedExtension.Main](Main.lean) · [ClosedProPNodal.Statement](../../ClosedProPNodal/Statement.lean) · [ClosedProfiniteNodal.ConverseStatement](../ConverseStatement.lean) · [ClosedProfiniteNodal.ConverseAndClassification](../ConverseAndClassification.lean) · [Assembly.Alternative](../Assembly/Alternative.lean)
 
 ## Files here
 
@@ -60,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [MarkedExtension/Main](Main.lean) → [Assembly/Alternative](../Assembly/Alternative.lean) |
 | ConverseAndClassification.lean | 1 | [MarkedExtension/Main](Main.lean) → [ClosedProfiniteNodal/ConverseAndClassification](../ConverseAndClassification.lean) |
 | HomologyCharacter | 1 | [MarkedExtension/Main](Main.lean) → [NodalTheorems/ProfiniteSurfaceGroupLevels](../../HomologyCharacter/NodalTheorems/ProfiniteSurfaceGroupLevels.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

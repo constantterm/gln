@@ -16,17 +16,49 @@ One exit from this directory is [Defs](Defs.lean), imported by [Statements/Marke
 
 [OrbifoldLevels/Defs](Defs.lean) → [MarkedLines/FiveMarkedPoints](../MarkedLines/FiveMarkedPoints.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L9) at line 9
+## Type of `Cv.G`
 
-~~~lean
-structure OrbifoldLevel (H : Type) [Group H] where
-~~~
+In a related module on the import path, [AffineCurves.Defs](../../Curves/AffineCurves/Defs.lean#L16) gives the following abbrev. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteLayer.lean](FiniteLayer.lean#L12) at line 12
+- $( X : \mathsf{Cv} \thinspace K )$
 
-~~~lean
-def OCv {K : Type} [Field K] (l : ℕ) {n : ℕ} (a : Fin n → Option (HE.Cl K)) (o : Fin n → ℕ) {L : Type} [Field L] [Algebra (HE.Cl K) L] (t : L) (j : L →+* MarkedLineTower l a)
-~~~
+The result has type
+
+$$
+\mathsf{Subgroup} \thinspace ( \mathsf{HE} . \mathsf{GK} \thinspace K )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+abbrev Cv.G
+    (X : Cv K) :
+    Subgroup (HE.GK K)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AffineCurves.Defs"]
+    m1["DivisionLevel"]
+    m2["InductiveStep"]
+    m3["OrbifoldLevels.Defs"]
+    m4["AbelianQuotient"]
+    m5["BirationalSections"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m2
+    m4 --> m2
+    m2 --> m5
+```
+
+[AffineCurves.Defs](../../Curves/AffineCurves/Defs.lean) · [MarkedLines.DivisionLevel](../MarkedLines/DivisionLevel.lean) · [OrbifoldLevels.InductiveStep](InductiveStep.lean) · [OrbifoldLevels.Defs](Defs.lean) · [FreeGroups.AbelianQuotient](../FreeGroups/AbelianQuotient.lean) · [OrbifoldLevels.BirationalSections](BirationalSections.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MarkedLines | 4 | [OrbifoldLevels/Defs](Defs.lean) → [MarkedLines/FiveMarkedPoints](../MarkedLines/FiveMarkedPoints.lean) |
 | FundamentalGroups | 2 | [OrbifoldLevels/DivisibleElements](DivisibleElements.lean) → [TowerActions/ContinuousActionStatements](../../FundamentalGroups/TowerActions/ContinuousActionStatements.lean) |
 | FermatCovers | 1 | [OrbifoldLevels/Defs](Defs.lean) → [FermatCovers/MarkedLineGroup](../FermatCovers/MarkedLineGroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

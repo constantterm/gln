@@ -16,17 +16,58 @@ One exit from this directory is [IteratedDerivatives](IteratedDerivatives.lean),
 
 [Kernels/IteratedDerivatives](IteratedDerivatives.lean) → [AdelicComparison/FiniteDifferences](../../ArchimedeanModels/RealGroups/AdelicComparison/FiniteDifferences.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [IteratedDerivatives.lean](IteratedDerivatives.lean#L77) at line 77
+## Statement of `lt_of_archimedeanBumpKernel_ne_zero`
 
-~~~lean
-theorem hasDerivAt_iteratedDeriv_exp_mul {f : A → ℝ} (hf : ContDiff ℝ ∞ f) (n : ℕ) (L Z : A) (t : ℝ) :
-~~~
+In this directory, [Kernels.ArchimedeanKernel](ArchimedeanKernel.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Existence.lean](Existence.lean#L78) at line 78
+- $\lbrace \mathsf{Sq} : A \to \mathbb{R} \rbrace$
 
-~~~lean
-theorem main : St_base → InverseTransposeLongWeylRules → St_ker := fun b _ k _ _ _ m U hU => by
-~~~
+- $\lbrace r : \mathbb{R} \rbrace$
+
+- $\lbrace Z : A \rbrace$
+
+- $( h : \mathbf{N1} \thinspace \mathsf{Sq} \thinspace r \thinspace Z \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `ArchimedeanBumpKernel`.
+
+The conclusion is
+
+$$
+\mathsf{Sq} \thinspace ( Z - 1 ) \lt r \land \mathsf{Sq} \thinspace ( \mathsf{Ring} . \mathsf{inverse} \thinspace Z - 1 ) \lt r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lt_of_archimedeanBumpKernel_ne_zero
+    {Sq : A → ℝ}
+    {r : ℝ}
+    {Z : A}
+    (h : ArchimedeanBumpKernel Sq r Z ≠ 0) :
+    Sq (Z - 1) < r ∧ Sq (Ring.inverse Z - 1) < r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IteratedDerivatives"]
+    m1["ArchimedeanKernel"]
+    m2["FinitePart"]
+    m3["KernelSumOfSquares"]
+    m4["FiniteDifferences"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Kernels.IteratedDerivatives](IteratedDerivatives.lean) · [Kernels.ArchimedeanKernel](ArchimedeanKernel.lean) · [Kernels.FinitePart](FinitePart.lean) · [KernelsHeckeCharacters.KernelSumOfSquares](../../KernelsHeckeCharacters/KernelSumOfSquares.lean) · [AdelicComparison.FiniteDifferences](../../ArchimedeanModels/RealGroups/AdelicComparison/FiniteDifferences.lean)
 
 ## Files here
 
@@ -58,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ArchimedeanModels | 2 | [Kernels/IteratedDerivatives](IteratedDerivatives.lean) → [AdelicComparison/FiniteDifferences](../../ArchimedeanModels/RealGroups/AdelicComparison/FiniteDifferences.lean) |
 | KernelsHeckeCharacters | 2 | [Kernels/Existence](Existence.lean) → [KernelsHeckeCharacters/Kernel](../../KernelsHeckeCharacters/Kernel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

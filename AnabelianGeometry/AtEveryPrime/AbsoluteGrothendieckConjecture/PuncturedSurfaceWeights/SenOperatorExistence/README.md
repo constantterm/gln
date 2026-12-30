@@ -16,11 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [GenusZeroAndOpen
 
 [SenOperatorExistence/Main](Main.lean) → [WeightOneMultiplicity/TwistedClasses](../../GenusZeroAndOpenSubgroups/WeightOneMultiplicity/TwistedClasses.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L18) at line 18
+## Statement of `th_exists_atEveryPrime`
 
-~~~lean
-theorem th_exists_atEveryPrime : existsSenOperatorAtEveryPrime p := by
-~~~
+In this directory, [SenOperatorExistence.Main](Main.lean#L18) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `existsSenOperatorAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem th_exists_atEveryPrime :
+    existsSenOperatorAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeightsWellDefined"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>PuncturedSurfaceWeights.SenOperatorExistence.Main"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>PuncturedSurfaceWeights.SenOperatorExistence.Main"]
+    m3["FiniteDimension"]
+    m4["TwistedClasses"]
+    m5["StableCharacters"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Weights.WeightsWellDefined](../../HodgeTateWeightsFreeProP/Weights/WeightsWellDefined.lean) · [SenOperatorExistence.Main](Main.lean) · [SenOperatorExistence.Main](../../../../AbsoluteGrothendieckConjecture/PuncturedSurfaceWeights/SenOperatorExistence/Main.lean) · [OperatorExistence.FiniteDimension](../../SenOperatorFreeGroup/OperatorExistence/FiniteDimension.lean) · [WeightOneMultiplicity.TwistedClasses](../../GenusZeroAndOpenSubgroups/WeightOneMultiplicity/TwistedClasses.lean) · [WeightsAtCusps.StableCharacters](../../TowersAndLogarithmicForms/WeightsAtCusps/StableCharacters.lean)
 
 ## Files here
 
@@ -49,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DeterminantFactorization | 1 | [SenOperatorExistence/Main](Main.lean) → [Determinant/WeightsAtCusps](../../DeterminantFactorization/Determinant/WeightsAtCusps.lean) |
 | GenusZeroAndOpenSubgroups | 1 | [SenOperatorExistence/Main](Main.lean) → [WeightOneMultiplicity/TwistedClasses](../../GenusZeroAndOpenSubgroups/WeightOneMultiplicity/TwistedClasses.lean) |
 | TowersAndLogarithmicForms | 1 | [SenOperatorExistence/Main](Main.lean) → [WeightsAtCusps/StableCharacters](../../TowersAndLogarithmicForms/WeightsAtCusps/StableCharacters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

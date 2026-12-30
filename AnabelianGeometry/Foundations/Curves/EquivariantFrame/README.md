@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Implica
 
 [EquivariantFrame/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L20) at line 20
+## Statement of `actionPairPreservesSpan_of2`
 
-~~~lean
-theorem levelFrameFirstProperty_of (hLv0 : TowerLevelProperty) (hAu0 : CurveAutomorphismProperties) (hInducedJacobianMapProperty : InducedJacobianMapProperty) (hDe : DerivationStatement) (hDe2 : Derivat…
-~~~
+In this directory, [EquivariantFrame.StabilityOfEquivariance](StabilityOfEquivariance.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L12) at line 12
+- $( \mathsf{hAu0} : \mathbf{N1} )$
 
-~~~lean
-theorem algEquiv_eq_of_eq_on_fieldRange {k Ω : Type} [Field k] [Field Ω] [Algebra k Ω] (C : Cv k Ω) {Fk : Type} [Field Fk]
-~~~
+- $( \mathsf{hKc} : \mathbf{N2} )$
+
+Here $\mathbf{N1}$ denotes `CurveAutomorphismProperties`, $\mathbf{N2}$ denotes `PullbackClassEquivariant`, $\mathbf{N3}$ denotes `ActionPairPreservesSpan`.
+
+The conclusion is
+
+$$
+\mathbf{N3}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem actionPairPreservesSpan_of2
+    (hAu0 : CurveAutomorphismProperties)
+    (hKc : PullbackClassEquivariant) :
+    ActionPairPreservesSpan
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StabilityStatement"]
+    m1["StabilityOfEquivariance"]
+    m2["AutomorphismAction"]
+    m3["ThetaDivisorTranslation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[EquivariantFrame.StabilityStatement](StabilityStatement.lean) · [EquivariantFrame.StabilityOfEquivariance](StabilityOfEquivariance.lean) · [KummerTrace.AutomorphismAction](../KummerTrace/AutomorphismAction.lean) · [EquivariantFrame.ThetaDivisorTranslation](ThetaDivisorTranslation.lean)
 
 ## Files here
 
@@ -82,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | IsotypicPicard | 4 | [EquivariantFrame/Part01](Part01.lean) → [IsotypicPicard/CartierInjectiveCover](../IsotypicPicard/CartierInjectiveCover.lean) |
 | Assembly | 1 | [EquivariantFrame/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) |
 | NoInvolution | 1 | [EquivariantFrame/ConstantMorphism](ConstantMorphism.lean) → [NoInvolution/GenericToAll](../NoInvolution/GenericToAll.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

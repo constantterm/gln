@@ -16,17 +16,48 @@ One exit from this directory is [FiniteLayers](FiniteLayers.lean), imported by [
 
 [DualSelmerCondition/FiniteLayers](FiniteLayers.lean) → [LiftingObstruction/DualSelmerLayers](../LiftingObstruction/DualSelmerLayers.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteLayers.lean](FiniteLayers.lean#L9) at line 9
+## Statement of `layer_ne_top`
 
-~~~lean
-theorem good_dualSelmerCondition {p : ℕ} [Fact p.Prime] {E₁ : ImagQuad p} {F : Fld E₁} {n : ℕ} {S₀ S : F.Lev} {y : Arc p n}
-~~~
+In this directory, [DualSelmerCondition.QuotientLayers](QuotientLayers.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [QuotientLayers.lean](QuotientLayers.lean#L64) at line 64
+- $( N : \mathbb{N} )$
 
-~~~lean
-theorem layer_isLocalHom (J : PowerSeries (ZMod p) →+* R ⧸ RingHom.ker f)
-~~~
+- $( \mathsf{hN} : 0 \lt N )$
+
+The conclusion is
+
+$$
+\mathsf{Ideal} . \mathsf{map} \thinspace ( \mathsf{Ideal} . \mathsf{Quotient} . \mathsf{mk} \thinspace ( \mathsf{RingHom} . \mathsf{ker} \thinspace f ) ) \thinspace ( \mathsf{maximalIdeal} \thinspace R )^{N} \ne \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem layer_ne_top
+    (N : ℕ)
+    (hN : 0 < N) :
+    Ideal.map (Ideal.Quotient.mk (RingHom.ker f)) (maximalIdeal R) ^ N ≠ ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PowerSeriesLimits"]
+    m1["QuotientLayers"]
+    m2["InductiveStep"]
+    m3["DualSelmerLayers"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[DualSelmerCondition.PowerSeriesLimits](PowerSeriesLimits.lean) · [DualSelmerCondition.QuotientLayers](QuotientLayers.lean) · [DualSelmerCondition.InductiveStep](InductiveStep.lean) · [LiftingObstruction.DualSelmerLayers](../LiftingObstruction/DualSelmerLayers.lean)
 
 ## Files here
 
@@ -56,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LiftingObstruction | 4 | [DualSelmerCondition/FiniteLayers](FiniteLayers.lean) → [LiftingObstruction/DualSelmerLayers](../LiftingObstruction/DualSelmerLayers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

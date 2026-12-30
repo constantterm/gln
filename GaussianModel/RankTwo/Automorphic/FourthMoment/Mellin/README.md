@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Automorphic/Four
 
 [Mellin/Main](Main.lean) → [FourthMoment/Main](../Main.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L185) at line 185
+## Statement of `IsPlateauFunction.step`
 
-~~~lean
-theorem _root_.Automorphic.Fourth.exists_weight (m : Moment a 1) : ∃ g, Weight a g := by
-~~~
+In this directory, [Mellin.ContourShift](ContourShift.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InfinityType.lean](InfinityType.lean#L85) at line 85
+- $( h : \mathbf{N1} \thinspace \varphi )$
 
-~~~lean
-theorem primitive_raise (h : ψ.Primitive) : (raise ψ τ).Primitive := by
-~~~
+- $( c : \mathbb{C} )$
+
+Here $\mathbf{N1}$ denotes `IsPlateauFunction`.
+
+The conclusion is
+
+$$
+\exists g , \mathbf{N1} \thinspace g \land \forall s , \mathsf{lap} \thinspace g \thinspace s = ( 1 - c \cdot s ) \cdot \mathsf{lap} \thinspace \varphi \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsPlateauFunction.step
+    (h : IsPlateauFunction φ)
+    (c : ℂ) :
+    ∃ g, IsPlateauFunction g ∧ ∀ s, lap g s = (1 - c * s) * lap φ s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MellinIntegrals"]
+    m1["ContourShift"]
+    m2["Mellin.Main"]
+    m3["FourthMoment.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Twists.MellinIntegrals](../../Twists/MellinIntegrals.lean) · [Mellin.ContourShift](ContourShift.lean) · [Mellin.Main](Main.lean) · [FourthMoment.Main](../Main.lean)
 
 ## Files here
 
@@ -55,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SteinbergRankThree | 2 | [Mellin/InfinityType](InfinityType.lean) → [SecondMoment/SingleTwistBound](../../../../SteinbergRankThree/Automorphic/SecondMoment/SingleTwistBound.lean) |
 | Main.lean | 1 | [Mellin/Main](Main.lean) → [FourthMoment/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

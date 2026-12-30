@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/WeakChe
 
 [ReconstructionThirdStep/Main](Main.lean) → [WeakChebotarevDischarged/FromThreeHypotheses](../WeakChebotarevDischarged/FromThreeHypotheses.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `blockC_holds`
 
-~~~lean
-theorem blockC_holds : BlockC :=
-~~~
+In this directory, [ReconstructionThirdStep.Main](Main.lean#L10) gives the following theorem. Section variables and instances remain in scope.
 
-From [ConditionalMain.lean](ConditionalMain.lean#L33) at line 33
+The conclusion is
 
-~~~lean
-theorem blockC_of_three (hO : PartnerExistsAtLevel) (hK : KummerInducedCharacterAtLevel) (hR : InducedCharactersAsKummerSums) : BlockC :=
-~~~
+$$
+\mathsf{BlockC}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem blockC_holds :
+    BlockC
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConditionalMain"]
+    m1["Reconstruction<br/>ThirdStep.Main"]
+    m2["Correspondence<br/>Surjective.Main"]
+    m3["KummerRealisation.Main"]
+    m4["FromThreeHypotheses"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ReconstructionThirdStep.ConditionalMain](ConditionalMain.lean) · [ReconstructionThirdStep.Main](Main.lean) · [CorrespondenceSurjective.Main](../../Curves/CorrespondenceSurjective/Main.lean) · [KummerRealisation.Main](../../FieldTheory/KummerRealisation/Main.lean) · [WeakChebotarevDischarged.FromThreeHypotheses](../WeakChebotarevDischarged/FromThreeHypotheses.lean)
 
 ## Files here
 
@@ -56,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | WeakChebotarevDischarged | 1 | [ReconstructionThirdStep/Main](Main.lean) → [WeakChebotarevDischarged/FromThreeHypotheses](../WeakChebotarevDischarged/FromThreeHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

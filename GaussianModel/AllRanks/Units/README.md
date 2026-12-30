@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AllRanks/Moderat
 
 [Units/Main](Main.lean) → [ModeratePlaces/Main](../ModeratePlaces/Main.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L121) at line 121
+## Statement of `exists_second`
 
-~~~lean
-theorem Stage.powers (S : Stage (matrices L) n) {h : Lens S.flow} (far : (S.sight h).IsFar) {σ : Test (Fin n) ℝ} {τ : Exponent n} {β β'}
-~~~
+In this directory, [Units.Main](Main.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FirstLegDensity.lean](FirstLegDensity.lean#L58) at line 58
+- $( H : \mathsf{FarHeight} \thinspace ( \mathsf{matrices} \thinspace L ) \thinspace n )$
 
-~~~lean
-theorem field_le_first : S.var.field ≤ Base.limits {S.first H m O emb pt} := by
-~~~
+The conclusion is
+
+$$
+\exists h , S . \mathsf{sight} \thinspace h = H . \mathsf{sight}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_second
+    (H : FarHeight (matrices L) n) :
+    ∃ h, S.sight h = H.sight
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CommonBase"]
+    m1["Units.Main"]
+    m2["FirstLegDensity"]
+    m3["Powers"]
+    m4["ModeratePlaces.Main"]
+    m5["Values.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Units.CommonBase](CommonBase.lean) · [Units.Main](Main.lean) · [Units.FirstLegDensity](FirstLegDensity.lean) · [Units.Powers](Powers.lean) · [ModeratePlaces.Main](../ModeratePlaces/Main.lean) · [Values.Main](../Values/Main.lean)
 
 ## Subdirectories
 
@@ -80,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Base | 2 | [Units/SmoothCells](SmoothCells.lean) → [Base/Kernels](../Base/Kernels.lean) |
 | ModeratePlaces | 1 | [Units/Main](Main.lean) → [ModeratePlaces/Main](../ModeratePlaces/Main.lean) |
 | ShtukaLowerBound | 1 | [Units/FarHeights](FarHeights.lean) → [ShtukaLowerBound/LegHeights](../ShtukaLowerBound/LegHeights.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

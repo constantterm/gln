@@ -16,17 +16,46 @@ One exit from this directory is [Defs](Defs.lean), imported by [GaussianModel/Fo
 
 [Models/Defs](Defs.lean) → [FormsAsCovers/Statement](../../FormsAsCovers/Statement.lean) → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L9) at line 9
+## Statement of `mono`
 
-~~~lean
-structure Equipped (L : Lin) [World L] : Prop where
-~~~
+In this directory, [Models.Copies](Copies.lean#L33) gives the following theorem. Section variables and instances remain in scope.
 
-From [GL2.lean](GL2.lean#L38) at line 38
+The conclusion is
 
-~~~lean
-theorem Equipped.reaches_traces [large : Integers.Large L] (h : Equipped L) (f : RankTwoForms.Statement.Eigenform F) : Reaches L fun _ _ Θ => HasTraces Θ f := by
-~~~
+$$
+\mathsf{HasCopy} \thinspace F \thinspace L \to k \le F \to \mathsf{HasCopy} \thinspace k \thinspace L
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mono :
+    HasCopy F L → k ≤ F → HasCopy k L
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Copies"]
+    m2["StrictConstants"]
+    m3["CountableParts"]
+    m4["MatrixModel"]
+    m5["Conditioning"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Integers.Basic](../../Foundations/Integers/Basic.lean) · [Models.Copies](Copies.lean) · [Limit.StrictConstants](../../Foundations/Limit/StrictConstants.lean) · [Galois.CountableParts](../../RankTwo/SecondReduction/Orbits/Galois/CountableParts.lean) · [Models.MatrixModel](MatrixModel.lean) · [Models.Conditioning](Conditioning.lean)
 
 ## Subdirectories
 
@@ -75,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FiniteCovers | 4 | [Models/GL2](GL2.lean) → [Assembly/CuspForms](../../FiniteCovers/Assembly/CuspForms.lean) |
 | FormsAsCovers | 3 | [Models/Defs](Defs.lean) → [FormsAsCovers/Statement](../../FormsAsCovers/Statement.lean) |
 | Corollaries | 2 | [Models/MatrixModel](MatrixModel.lean) → [Galois/Main](../../Corollaries/Galois/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

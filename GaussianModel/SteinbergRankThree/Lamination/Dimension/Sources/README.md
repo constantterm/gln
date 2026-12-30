@@ -16,17 +16,47 @@ One exit from this directory is [Existence](Existence.lean), imported by [Lamina
 
 [Sources/Existence](Existence.lean) → [Dimension/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L36) at line 36
+## Statement of `exists_shrink_source`
 
-~~~lean
-theorem exists_source (h : dim (L.sections j) ≤ 1) (c : S.Countable) : ∃ T : L.Source j, T.sites ∩ S ⊆ L.sites ∪ L.chart.sites := by
-~~~
+In this directory, [Sources.SmallParts](SmallParts.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SmallParts.lean](SmallParts.lean#L16) at line 16
+- $( c : S . \mathsf{Countable} )$
 
-~~~lean
-theorem exists_shrink_source (c : S.Countable) : ∃ (e : L.Part) (T : (L.shrink e).Source j), T.sites ∩ S ⊆ L.allSites := by
-~~~
+The conclusion is
+
+$$
+\exists ( e : L . \mathsf{Part} ) \thinspace ( T : ( L . \mathsf{shrink} \thinspace e ) . \mathsf{Source} \thinspace j ) , T . \mathsf{sites} \cap S \subseteq L . \mathsf{allSites}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_shrink_source
+    (c : S.Countable) :
+    ∃ (e : L.Part) (T : (L.shrink e).Source j), T.sites ∩ S ⊆ L.allSites
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Existence"]
+    m1["SmallParts"]
+    m2["Lemmas"]
+    m3["Frame"]
+    m4["Frames"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Sources.Existence](Existence.lean) · [Sources.SmallParts](SmallParts.lean) · [Products.Lemmas](../../Products/Lemmas.lean) · [Cells.Frame](../../Cells/Frame.lean) · [Cells.Frames](../../../../SteinbergForms/Lamination/Cells/Frames.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Cells | 1 | [Sources/SmallParts](SmallParts.lean) → [Cells/Frame](../../Cells/Frame.lean) |
 | Main.lean | 1 | [Sources/Existence](Existence.lean) → [Dimension/Main](../Main.lean) |
 | SteinbergForms | 1 | [Sources/SmallParts](SmallParts.lean) → [Cells/Frames](../../../../SteinbergForms/Lamination/Cells/Frames.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

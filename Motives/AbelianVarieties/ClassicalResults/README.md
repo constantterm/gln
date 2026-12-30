@@ -16,17 +16,45 @@ One exit from this directory is [Assembly/MainTheorems/Main](Assembly/MainTheore
 
 [MainTheorems/Main](Assembly/MainTheorems/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Assembly/MainTheorems/Main.lean](Assembly/MainTheorems/Main.lean#L13) at line 13
+## Statement of `mem_iff_q`
 
-~~~lean
-theorem theorem1_of_transfers (t : GeneralLinearForms.AdelicTransferComparison.Transfers) : MainClauses.AbelianCuspForms.CorrespondenceAllNumberFields := theorem1_of_transfers₂ t known₂
-~~~
+In this subtree, [HermitianDomain.HarishChandraRealisation](ModuliSpaces/HermitianDomain/HarishChandraRealisation.lean#L129) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaloisRepresentations/WeightOneSystems/Main.lean](GaloisRepresentations/WeightOneSystems/Main.lean#L16) at line 16
+- $\lbrace \tau : \mathsf{sym} \thinspace g \rbrace$
 
-~~~lean
-theorem result : MainClauses.ArithmeticGeometry.Words ∧ Result ∧ (Faltings → EveryPlace ∧ (TheoremB 2 → ∀ (k : CharactersWithLocalConditions.Fld) [NumberField k], FontaineMazurWeightsZeroOne k)) :=
-~~~
+The conclusion is
+
+$$
+\tau \in \mathsf{siegel} \thinspace g \leftrightarrow \forall w , w \ne 0 \to 0 \lt q \thinspace \tau \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_iff_q
+    {τ : sym g} :
+    τ ∈ siegel g ↔ ∀ w, w ≠ 0 → 0 < q τ w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ThetaSeriesConvergence"]
+    m1["HarishChandraRealisation"]
+    m2["Defs"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SiegelFamily.ThetaSeriesConvergence](ModuliSpaces/SiegelFamily/ThetaSeriesConvergence.lean) · [HermitianDomain.HarishChandraRealisation](ModuliSpaces/HermitianDomain/HarishChandraRealisation.lean) · [HalfTwist.Defs](Motives/HalfTwist/Defs.lean) · [HalfTwist.Main](Motives/HalfTwist/Main.lean)
 
 ## Subdirectories
 
@@ -62,5 +90,3 @@ theorem result : MainClauses.ArithmeticGeometry.Words ∧ Result ∧ (Faltings �
 | --- | ---: | --- |
 | AnabelianGeometry | 13 | [PeriodTheorem/Main](AbelianVarieties/PeriodTheorem/Main.lean) → [GaloisRepresentations/ModularityHypotheses](../../../AnabelianGeometry/ReciprocityLaw/GaloisRepresentations/ModularityHypotheses.lean) |
 | Results | 13 | [MainTheorems/Main](Assembly/MainTheorems/Main.lean) → [Results/Main](../../../Results/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

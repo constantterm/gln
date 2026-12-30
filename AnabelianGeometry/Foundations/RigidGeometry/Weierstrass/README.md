@@ -16,17 +16,47 @@ One exit from this directory is [Charpoly](Charpoly.lean), imported by [RigidGeo
 
 [Weierstrass/Charpoly](Charpoly.lean) → [AffinoidAlgebra/OfFiniteAndQuotient](../AffinoidAlgebra/OfFiniteAndQuotient.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Charpoly.lean](Charpoly.lean#L36) at line 36
+## Statement of `powerSeriesEvalAt_one`
 
-~~~lean
-theorem tateCharpolyWeierstrassRelation_of (hL1 : L1) (hFm : FiniteOverTateAlgebra) : TateCharpolyWeierstrassRelation := by
-~~~
+In this directory, [Weierstrass.EvaluationMul](EvaluationMul.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LeadingCoefficient.lean](LeadingCoefficient.lean#L36) at line 36
+- $( t : K )$
 
-~~~lean
-theorem exists_last_max_norm_of_tendsto_zero (f : ℕ → ℂ_[l]) (hf0 : Tendsto f atTop (nhds 0)) (hne : ∃ n, f n ≠ 0) :
-~~~
+Here $\mathbf{N1}$ denotes `PowerSeriesEvalAt`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace C \thinspace t \thinspace 1 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem powerSeriesEvalAt_one
+    (t : K) :
+    PowerSeriesEvalAt C t 1 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NullSequences"]
+    m1["EvaluationMul"]
+    m2["EvaluationHom"]
+    m3["Charpoly"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Weierstrass.NullSequences](NullSequences.lean) · [Weierstrass.EvaluationMul](EvaluationMul.lean) · [Weierstrass.EvaluationHom](EvaluationHom.lean) · [Weierstrass.Charpoly](Charpoly.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AffinoidAlgebra | 3 | [Weierstrass/Charpoly](Charpoly.lean) → [AffinoidAlgebra/OfFiniteAndQuotient](../AffinoidAlgebra/OfFiniteAndQuotient.lean) |
 | FiniteOverTateAlgebra | 2 | [Weierstrass/RingOfIntegers](RingOfIntegers.lean) → [FiniteOverTateAlgebra/CoordinateDescent](../FiniteOverTateAlgebra/CoordinateDescent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

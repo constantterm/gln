@@ -16,17 +16,48 @@ One exit from this directory is [Shallowness](Shallowness.lean), imported by [Te
 
 [Stumps/Shallowness](Shallowness.lean) → [Polarisation/Main](../Main.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Shallowness.lean](Shallowness.lean#L120) at line 120
+## Statement of `congr`
 
-~~~lean
-theorem piece (x : 𝒮.IsUpright ρ (α · a) (T a) X) (x' : 𝒮.IsUpright ρ (α · a) (T a) fun i => lab (fun p => tilt (c i) (α i a) p) * X i)
-~~~
+In this directory, [Stumps.Defs](Defs.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Sign.lean](Sign.lean#L11) at line 11
+- $( h : \mathsf{Combines} \thinspace R \thinspace S \thinspace x )$
 
-~~~lean
-theorem HasSign.stump (h : s.HasSign Q 𝒮 t Ω d) (apart : s.Apart 𝒮 t Ω) (pol : s.Polarises 𝒮 t Ω Y Y') (le : ∀ σ j i, ‖a σ j i‖ ^ 2 ≤ exp (half n * t σ i))
-~~~
+- $( e : \forall i , x \thinspace i = y \thinspace i )$
+
+The conclusion is
+
+$$
+\mathsf{Combines} \thinspace R \thinspace S \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem congr
+    (h : Combines R S x)
+    (e : ∀ i, x i = y i) :
+    Combines R S y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AbstractStatement"]
+    m1["Defs"]
+    m2["Shallowness"]
+    m3["DivisorAction"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Polarisation.AbstractStatement](../AbstractStatement.lean) · [Stumps.Defs](Defs.lean) · [Stumps.Shallowness](Shallowness.lean) · [Stumps.DivisorAction](DivisorAction.lean)
 
 ## Files here
 
@@ -59,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 2 | [Stumps/Shallowness](Shallowness.lean) → [Polarisation/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

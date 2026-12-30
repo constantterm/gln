@@ -16,17 +16,47 @@ One exit from this directory is [ChartDifferential](ChartDifferential.lean), imp
 
 [UnitaryShimuraVarieties/ChartDifferential](ChartDifferential.lean) → [OrdinaryLocusCover/Main](../../../../Reciprocity/RegularWeight/Schemes/OrdinaryLocusCover/Main.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ChartDifferential.lean](ChartDifferential.lean#L736) at line 736
+## Statement of `mem1`
 
-~~~lean
-theorem period_height_lower_bound : PeriodHeightLowerBound := by
-~~~
+In this directory, [UnitaryShimuraVarieties.LevelSubgroup](LevelSubgroup.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DegreesLevelPoints.lean](DegreesLevelPoints.lean#L263) at line 263
+- $( a : \mathsf{VLf} \thinspace v )$
 
-~~~lean
-theorem exists_attached_of_tyL (K : LocalIsogenyCalculus₂) (hL : HeckeTypeLattices) (hT : TypeIsogenyFromLattice) (hLC : LevelStructureCalculus) (lw : LocalDataAtPlace₂ D L w v) (i : Lev D) {j : ℕ}
-~~~
+Here $\mathbf{N1}$ denotes `IsIntegralVector`.
+
+The conclusion is
+
+$$
+\mathsf{lw} . \iota_{1} \thinspace a \in D . \Lambda \leftrightarrow \mathbf{N1}_{4} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem1
+    (a : VLf v) :
+    lw.ι₁ a ∈ D.Λ ↔ IsIntegralVector₄ a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ReductionOfSubspaces"]
+    m1["LevelSubgroup"]
+    m2["ReductionSystems"]
+    m3["AttachedIsogeny"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LatticeTypes.ReductionOfSubspaces](../../Lattices/LatticeTypes/ReductionOfSubspaces.lean) · [UnitaryShimuraVarieties.LevelSubgroup](LevelSubgroup.lean) · [PELLocalTheory.ReductionSystems](../PELLocalTheory/ReductionSystems.lean) · [UnitaryShimuraVarieties.AttachedIsogeny](AttachedIsogeny.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PELLocalTheory | 1 | [UnitaryShimuraVarieties/DegreesLevelPoints](DegreesLevelPoints.lean) → [PELLocalTheory/IsogenyAgreement](../PELLocalTheory/IsogenyAgreement.lean) |
 | Reciprocity | 1 | [UnitaryShimuraVarieties/ChartDifferential](ChartDifferential.lean) → [OrdinaryLocusCover/Main](../../../../Reciprocity/RegularWeight/Schemes/OrdinaryLocusCover/Main.lean) |
 | UnitaryUniformisation | 1 | [UnitaryShimuraVarieties/ChartDifferential](ChartDifferential.lean) → [UnitaryUniformisation/HodgeBound](../UnitaryUniformisation/HodgeBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

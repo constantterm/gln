@@ -16,17 +16,45 @@ One exit from this directory is [RiemannRoch](RiemannRoch.lean), imported by [Pi
 
 [IntersectionNumbers/RiemannRoch](RiemannRoch.lean) → [Modules/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [RiemannRoch.lean](RiemannRoch.lean#L105) at line 105
+## Statement of `frames_le`
 
-~~~lean
-theorem Dual.exists_grove [IsAddTorsionFree Ω.M] (D : Dual 𝓕 L L' q) (cell : IsCell S β) (few : 𝒯.Countable) {Z : ℕ → Set Site} (z : ∀ n, (Z n).Countable)
-~~~
+In this directory, [IntersectionNumbers.Branches](Branches.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Tree/LaminationFrames.lean](Tree/LaminationFrames.lean#L88) at line 88
+- $( o )$
 
-~~~lean
-theorem eventually_remainders : ∀ᶠ V in (𝓝 (1 : 𝔾)).smallSets, ∀ᶠ b : ℝ in atTop, (Frames.mk (frames K) b V).Remainders :=
-~~~
+The conclusion is
+
+$$
+( \mathsf{frames} \thinspace B \thinspace k \thinspace o ) . \mathsf{sites} \subseteq B . \mathsf{sites}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem frames_le
+    (o) :
+    (frames B k o).sites ⊆ B.sites
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Tree"]
+    m1["Branches"]
+    m2["TwoFactors"]
+    m3["CorankBounds"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[IntersectionNumbers.Tree](Tree.lean) · [IntersectionNumbers.Branches](Branches.lean) · [IntersectionNumbers.TwoFactors](TwoFactors.lean) · [IntersectionNumbers.CorankBounds](CorankBounds.lean)
 
 ## Subdirectories
 
@@ -88,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 2 | [IntersectionNumbers/RiemannRoch](RiemannRoch.lean) → [Modules/Main](../Main.lean) |
 | Axioms.lean | 1 | [IntersectionNumbers/Tree](Tree.lean) → [Modules/Axioms](../Axioms.lean) |
 | RescalingLimit.lean | 1 | [Tree/LaminationFrames](Tree/LaminationFrames.lean) → [Modules/RescalingLimit](../RescalingLimit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [HasseBound](HasseBound.lean), imported by [Font
 
 [FiniteField/HasseBound](HasseBound.lean) → [EllipticCurves/LocalFactors](../LocalFactors.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HasseBound.lean](HasseBound.lean#L93) at line 93
+## Statement of `abscissa_unique`
 
-~~~lean
-theorem trace_det_frobenius (hφ : ∀ x, φ x = x ^ Nat.card k) {ℓ : ℕ} [Fact ℓ.Prime] {b : ℕ → (Fin 2 → ℤ_[ℓ]) →+ Pt W κ} (hb : Inputs.IsTateBasis b)
-~~~
+In this directory, [FiniteField.DegreeQuadraticForm](DegreeQuadraticForm.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrobeniusDegree.lean](FrobeniusDegree.lean#L160) at line 160
+- $( h : \mathsf{Abscissa} \thinspace Q \thinspace a \thinspace b )$
 
-~~~lean
-theorem hasDegree_id_sub_frobenius (hφ : ∀ x, φ x = x ^ Nat.card k) : HasDegree (.id _ - ptMap W φ) (Nat.card W.toAffine.Point) := by
-~~~
+- $( h^{\prime} : \mathsf{Abscissa} \thinspace Q \thinspace a^{\prime} \thinspace b^{\prime} )$
+
+The conclusion is
+
+$$
+\exists c \ne 0 , a = c \cdot a^{\prime} \land b = c \cdot b^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem abscissa_unique
+    (h : Abscissa Q a b)
+    (h' : Abscissa Q a' b') :
+    ∃ c ≠ 0, a = c * a' ∧ b = c * b'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["DegreeQuadraticForm"]
+    m2["HasseBound"]
+    m3["DegreeMultiplicative"]
+    m4["LocalFactors"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[FiniteField.Defs](Defs.lean) · [FiniteField.DegreeQuadraticForm](DegreeQuadraticForm.lean) · [FiniteField.HasseBound](HasseBound.lean) · [FiniteField.DegreeMultiplicative](DegreeMultiplicative.lean) · [EllipticCurves.LocalFactors](../LocalFactors.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Local | 1 | [FiniteField/HasseBound](HasseBound.lean) → [TateCurve/HasseBound](../../Local/Periods/TateCurve/HasseBound.lean) |
 | LocalFactors.lean | 1 | [FiniteField/HasseBound](HasseBound.lean) → [EllipticCurves/LocalFactors](../LocalFactors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

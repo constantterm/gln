@@ -16,17 +16,47 @@ One exit from this directory is [Slots](Slots.lean), imported by [Places/DegreeE
 
 [Cycle/Slots](Slots.lean) → [DegreeExistence/Cycle](../Cycle.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Slots.lean](Slots.lean#L92) at line 92
+## Statement of `mem_bot`
 
-~~~lean
-theorem closable_middle {θ : Type} [Fintype θ] {I : A.M.Sub ι} {K : A.M.Sub κ} {U : μ → A.M.Sub Unit}
-~~~
+In this directory, [Cycle.Membership](Membership.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Copies.lean](Copies.lean#L138) at line 138
+- $( x : \iota \to A . M . W )$
 
-~~~lean
-theorem tau_cutCopies (n : ℕ) {S : A.M.Sub (ι ⊕ κ)} (h : A.Word S) :
-~~~
+The conclusion is
+
+$$
+x \in ( \bot : A . M . \mathsf{Sub} \thinspace \iota ) . 1 \leftrightarrow x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_bot
+    (x : ι → A.M.W) :
+    x ∈ (⊥ : A.M.Sub ι).1 ↔ x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Degree"]
+    m1["Membership"]
+    m2["Isomorphism"]
+    m3["InvariantDegree"]
+    m4["Copies"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Places.Degree](../../Degree.lean) · [Cycle.Membership](Membership.lean) · [Cycle.Isomorphism](Isomorphism.lean) · [DegreeExistence.InvariantDegree](../InvariantDegree.lean) · [Cycle.Copies](Copies.lean)
 
 ## Files here
 
@@ -55,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Cycle.lean | 1 | [Cycle/Slots](Slots.lean) → [DegreeExistence/Cycle](../Cycle.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

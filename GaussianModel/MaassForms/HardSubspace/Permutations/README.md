@@ -16,17 +16,46 @@ One exit from this directory is [PermutationCode](PermutationCode.lean), importe
 
 [Permutations/PermutationCode](PermutationCode.lean) → [HardSubspaces/TestsAndPermutations](../../../Arakelov/Spectrum/Points/HardSubspaces/TestsAndPermutations.lean) → … 4 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PermutationCode.lean](PermutationCode.lean#L40) at line 40
+## Statement of `span_le_iff`
 
-~~~lean
-theorem exists_code {r N : ℕ} (h : 8 ≤ Fintype.card κ) (a : Fintype.card α ≤ 2 ^ N) (l : 4 * N ≤ Fintype.card ((Fin r × (κ → Bool)) × κ)) :
-~~~
+In this directory, [Permutations.ProjectionsAndSigns](ProjectionsAndSigns.lean#L93) gives the following theorem. Section variables and instances remain in scope.
 
-From [PackedSubspace.lean](PackedSubspace.lean#L39) at line 39
+The conclusion is
 
-~~~lean
-theorem exists_wide_near (h : Separating (⊤ : Class K)) (two : Halves K) (packs : (⊤ : SubField K).HasPackings) :
-~~~
+$$
+\mathsf{span} \thinspace Q \thinspace A \le X \leftrightarrow \forall a \in A , Q \thinspace a \le X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem span_le_iff :
+    span Q A ≤ X ↔ ∀ a ∈ A, Q a ≤ X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["ProjectionsAndSigns"]
+    m2["Defs"]
+    m3["WalshTests"]
+    m4["SortedFlagStacks"]
+    m5["Shuffle"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[OperatorCorrespondence.Basic](../../../Foundations/Laurent/OperatorCorrespondence/Basic.lean) · [Permutations.ProjectionsAndSigns](ProjectionsAndSigns.lean) · [HardSubspace.Defs](../Defs.lean) · [Permutations.WalshTests](WalshTests.lean) · [Permutations.SortedFlagStacks](SortedFlagStacks.lean) · [HardSubspaces.Shuffle](../../../LanglandsGroup/HardSubspaces/Shuffle.lean)
 
 ## Files here
 
@@ -72,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SteinbergRankThree | 5 | [Permutations/PermutationCode](PermutationCode.lean) → [LovaszExtension/SignMatrixCode](../../../SteinbergRankThree/LineBundles/Isogeny/MixingChain/LovaszExtension/SignMatrixCode.lean) |
 | SeparatingFlags | 2 | [Permutations/PermutationCode](PermutationCode.lean) → [Mixing/PermutationCode](../SeparatingFlags/Mixing/PermutationCode.lean) |
 | Cohomology | 1 | [Permutations/SudakovFernique](SudakovFernique.lean) → [Hardness/GaussianToSigns](../../../Cohomology/Field/Hardness/GaussianToSigns.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

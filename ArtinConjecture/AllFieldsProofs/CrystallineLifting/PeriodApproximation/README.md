@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [DeformationCompo
 
 [PeriodApproximation/Main](Main.lean) → [Statements/AdmissibilityOpen](../../DeformationComponents/Statements/AdmissibilityOpen.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L29) at line 29
+## Statement of `coef_ringOfIntegers`
 
-~~~lean
-theorem lemma1 (N m : ℕ) (hm : 1 ≤ m) (b : ℕ) : ∃ C : ℕ, ∀ (E : PadicCoeffField p), FiniteDimensional ℚ_[p] E →
-~~~
+In this directory, [PeriodApproximation.UnitBound](UnitBound.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnitBound.lean](UnitBound.lean#L95) at line 95
+- $( E : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem nontrivial_D (E : PadicCoeffField p) (hE : FiniteDimensional ℚ_[p] E) : Nontrivial (BdRPlusWithCoefficients p (OE E)) := by
-~~~
+- $( \mathsf{hE} : \mathbf{N2} \thinspace \mathbb{Q} \mathbf{N3} [ p ] \thinspace E )$
+
+Here $\mathbf{N1}$ denotes `PadicCoeffField`, $\mathbf{N2}$ denotes `FiniteDimensional`, $\mathbf{N3}$ denotes `_`.
+
+The conclusion is
+
+$$
+\mathsf{Coef} \thinspace p \thinspace ( \mathsf{OE} \thinspace E )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coef_ringOfIntegers
+    (E : PadicCoeffField p)
+    (hE : FiniteDimensional ℚ_[p] E) :
+    Coef p (OE E)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Admissible<br/>Representations.Main"]
+    m1["UnitBound"]
+    m2["GaloisAction<br/>Specialisation"]
+    m3["Weights"]
+    m4["PeriodApproximation.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AdmissibleRepresentations.Main](../../../../Functoriality/SmallRank/PadicHodgeTheory/AdmissibleRepresentations/Main.lean) · [PeriodApproximation.UnitBound](UnitBound.lean) · [PotentialDiagonalisability.GaloisActionSpecialisation](../../../../Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/GaloisActionSpecialisation.lean) · [LinearMethod.Weights](../../../SolubleLayers/LinearMethod/Weights.lean) · [PeriodApproximation.Main](Main.lean)
 
 ## Files here
 
@@ -54,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 1 | [PeriodApproximation/Main](Main.lean) → [Statements/AdmissibilityOpen](../../DeformationComponents/Statements/AdmissibilityOpen.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

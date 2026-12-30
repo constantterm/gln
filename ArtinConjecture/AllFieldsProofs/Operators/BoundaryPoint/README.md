@@ -16,11 +16,71 @@ One exit from this directory is [ResiduallyTrivialCharacter](ResiduallyTrivialCh
 
 [BoundaryPoint/ResiduallyTrivialCharacter](ResiduallyTrivialCharacter.lean) → [Operators/SemilocalMeasure](../../../AllFields/EveryField/Operators/SemilocalMeasure.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ResiduallyTrivialCharacter.lean](ResiduallyTrivialCharacter.lean#L69) at line 69
+## Statement of `eq_one_of_pow`
 
-~~~lean
-theorem exists_bd (χ : Lˣ →* Λˣ) (one : ∀ u : Lˣ, ‖u.val‖ = 1 → (χ u).val - 1 ∈ maximalIdeal Λ) (nil : IsNilpotent (p : A))
-~~~
+In this directory, [BoundaryPoint.ResiduallyTrivialCharacter](ResiduallyTrivialCharacter.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace \Lambda : \mathsf{Type} \rbrace$
+
+- $[ \mathsf{CommRing} \thinspace \Lambda ]$
+
+- $[ \mathsf{IsLocalRing} \thinspace \Lambda ]$
+
+- $( \mathsf{hp} : ( p : \Lambda ) \in \mathsf{maximalIdeal} \thinspace \Lambda )$
+
+- $\lbrace x : \Lambda \rbrace$
+
+- $( \mathsf{hx} : x - 1 \in \mathsf{maximalIdeal} \thinspace \Lambda )$
+
+- $\lbrace m : \mathbb{N} \rbrace$
+
+- $( \mathsf{hm} : p . \mathsf{Coprime} \thinspace m )$
+
+- $( h : x^{m} = 1 )$
+
+The conclusion is
+
+$$
+x = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_one_of_pow
+    {Λ : Type}
+    [CommRing Λ]
+    [IsLocalRing Λ]
+    (hp : (p : Λ) ∈ maximalIdeal Λ)
+    {x : Λ}
+    (hx : x - 1 ∈ maximalIdeal Λ)
+    {m : ℕ}
+    (hm : p.Coprime m)
+    (h : x ^ m = 1) :
+    x = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MatrixCocycleDefs"]
+    m1["Residually<br/>TrivialCharacter"]
+    m2["WittRing"]
+    m3["Main"]
+    m4["SemilocalMeasure"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Operators.MatrixCocycleDefs](../../../AllFields/EveryField/Operators/MatrixCocycleDefs.lean) · [BoundaryPoint.ResiduallyTrivialCharacter](ResiduallyTrivialCharacter.lean) · [Operators.WittRing](../../../AllFields/EveryField/Operators/WittRing.lean) · [IwasawaAlgebra.Main](../../../SolubleLayers/Algebra/IwasawaAlgebra/Main.lean) · [Operators.SemilocalMeasure](../../../AllFields/EveryField/Operators/SemilocalMeasure.lean)
 
 ## Files here
 
@@ -46,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [BoundaryPoint/ResiduallyTrivialCharacter](ResiduallyTrivialCharacter.lean) → [Operators/SemilocalMeasure](../../../AllFields/EveryField/Operators/SemilocalMeasure.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

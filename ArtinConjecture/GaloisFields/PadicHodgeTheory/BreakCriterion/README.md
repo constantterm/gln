@@ -16,17 +16,48 @@ One exit from this directory is [FrobeniusCoefficients](FrobeniusCoefficients.le
 
 [BreakCriterion/FrobeniusCoefficients](FrobeniusCoefficients.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FrobeniusCoefficients.lean](FrobeniusCoefficients.lean#L11) at line 11
+## Statement of `gal_le`
 
-~~~lean
-theorem breakUnitOfSlopesUnique_holds : BreakUnitOfSlopesUnique := by
-~~~
+In this directory, [BreakCriterion.UnramifiedQuotient](UnramifiedQuotient.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L8) at line 8
+- $\lbrace k \thinspace k^{\prime} : \mathsf{Fld} \rbrace$
 
-~~~lean
-theorem componentBreakOfUnramifiedOnComponent_holds : ComponentBreakOfUnramifiedOnComponent := by
-~~~
+- $( \mathsf{le} : k \le k^{\prime} )$
+
+The conclusion is
+
+$$
+\mathsf{Gal} \thinspace k^{\prime} \le \mathsf{Gal} \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gal_le
+    {k k' : Fld}
+    (le : k ≤ k') :
+    Gal k' ≤ Gal k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HodgeTateUnique"]
+    m1["UnramifiedQuotient"]
+    m2["Main"]
+    m3["BreaksTransfer"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[BreakCriterion.HodgeTateUnique](HodgeTateUnique.lean) · [BreakCriterion.UnramifiedQuotient](UnramifiedQuotient.lean) · [BreakCriterion.Main](Main.lean) · [LiftsInTowers.BreaksTransfer](../../GaloisRepresentations/LiftsInTowers/BreaksTransfer.lean)
 
 ## Files here
 
@@ -64,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [BreakCriterion/Main](Main.lean) → [AutomorphyLifting/Part01](../../Assembly/AutomorphyLifting/Part01.lean) |
 | GaloisRepresentations | 1 | [BreakCriterion/UnramifiedQuotient](UnramifiedQuotient.lean) → [LiftsInTowers/BreaksTransfer](../../GaloisRepresentations/LiftsInTowers/BreaksTransfer.lean) |
 | SolubleLayers | 1 | [BreakCriterion/FrobeniusCoefficients](FrobeniusCoefficients.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

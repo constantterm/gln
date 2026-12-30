@@ -16,17 +16,52 @@ One exit from this directory is [MeanOfCopies](MeanOfCopies.lean), imported by [
 
 [Probability/MeanOfCopies](MeanOfCopies.lean) → [Marks/LevelRemoval](../Marks/LevelRemoval.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MeanOfCopies.lean](MeanOfCopies.lean#L121) at line 121
+## Statement of `IsSignedVariableFlag.mean`
 
-~~~lean
-theorem dilute_neg (M : Model G (Ω × ((Fin k → Bool) → S))) :
-~~~
+In this directory, [Probability.MeanOfCopies](MeanOfCopies.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Coupling.lean](Coupling.lean#L29) at line 29
+- $\lbrace M : \mathsf{Model} \thinspace G \thinspace \Omega \rbrace$
 
-~~~lean
-theorem exists_coupling_of_le {k k' : Ω → α} {ε : ℝ} (p : 0 ≤ ε) (h : ∀ a, pr (k' · = a) ≤ pr (k · = a) + ε) :
-~~~
+- $\lbrace y \rbrace$
+
+Here $\mathbf{N1}$ denotes `IsSignedVariableFlag`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace M \thinspace y \to y . \mathsf{mean} = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsSignedVariableFlag.mean
+    {M : Model G Ω}
+    {y} :
+    IsSignedVariableFlag M y → y.mean = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DisjointFactors"]
+    m1["MeanOfCopies"]
+    m2["Shannon"]
+    m3["LevelRemoval"]
+    m4["CommonPart"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Entropy.DisjointFactors](../../Entropy/DisjointFactors.lean) · [Probability.MeanOfCopies](MeanOfCopies.lean) · [Entropy.Shannon](../../Entropy/Shannon.lean) · [Marks.LevelRemoval](../Marks/LevelRemoval.lean) · [Marks.CommonPart](../Marks/CommonPart.lean)
 
 ## Files here
 
@@ -53,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Marks | 2 | [Probability/MeanOfCopies](MeanOfCopies.lean) → [Marks/LevelRemoval](../Marks/LevelRemoval.lean) |
 | Words | 1 | [Probability/Coupling](Coupling.lean) → [Words/LeadingDigits](../Words/LeadingDigits.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

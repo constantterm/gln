@@ -16,17 +16,52 @@ One exit from this directory is [Submodularity](Submodularity.lean), imported by
 
 [GeneralSubspaces/Submodularity](Submodularity.lean) → [Ideals/Basic](../../HybridCorrelationCriterion/Tower/Ideals/Basic.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Submodularity.lean](Submodularity.lean#L93) at line 93
+## Statement of `Fills.le_excess_of_fills`
 
-~~~lean
-theorem Rational.cls_sup_add_inf (k : 𝓕.IsSubsystem N A K 1) (r : 𝓕.IsSubsystem N A R 1) (i : 𝓕.IsSubsystem N A (K ⊓ R) 1) :
-~~~
+In this directory, [GeneralSubspaces.HallPetridis](HallPetridis.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrameIndependence.lean](FrameIndependence.lean#L90) at line 90
+- $( f : \mathsf{Fills} \thinspace k \thinspace \theta \thinspace X \thinspace N \thinspace A \thinspace G )$
 
-~~~lean
-theorem Absorbed.hullIn_sub_le_of_hull (k : ∀ᶠ n in 𝓕.𝒰, (K n).IsSub (𝓕.const n) (X n)) (share : Tendsto (fun n => (K n).rank / (X n).rank) 𝓕.𝒰 (𝓝 σ))
-~~~
+- $( x : 0 \lt X . \mathsf{rank} )$
+
+The conclusion is
+
+$$
+( 1 - \theta ) \cdot \mathsf{exc} \thinspace N \thinspace A \le \mathsf{exc} \thinspace G \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Fills.le_excess_of_fills
+    (f : Fills k θ X N A G)
+    (x : 0 < X.rank) :
+    (1 - θ) * exc N A ≤ exc G A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["HallPetridis"]
+    m2["SiteRelations"]
+    m3["Main"]
+    m4["PolynomialGrowth"]
+    m5["DoublyGeneralSection"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GeneralSubspaces.Defs](Defs.lean) · [GeneralSubspaces.HallPetridis](HallPetridis.lean) · [RichFields.SiteRelations](../../../MaassForms/RichFields/SiteRelations.lean) · [Hull.Main](../../../MaassForms/Variety/Hull/Main.lean) · [GeneralSubspaces.PolynomialGrowth](PolynomialGrowth.lean) · [GeneralSubspaces.DoublyGeneralSection](DoublyGeneralSection.lean)
 
 ## Files here
 
@@ -67,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HybridCorrelationCriterion | 2 | [GeneralSubspaces/Submodularity](Submodularity.lean) → [Ideals/Basic](../../HybridCorrelationCriterion/Tower/Ideals/Basic.lean) |
 | Norm | 2 | [GeneralSubspaces/GeneralSections](GeneralSections.lean) → [Norm/PartialFractions](../Norm/PartialFractions.lean) |
 | Quotient | 2 | [GeneralSubspaces/ClassMonotonicity](ClassMonotonicity.lean) → [Quotient/PowerQuotients](../Quotient/PowerQuotients.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

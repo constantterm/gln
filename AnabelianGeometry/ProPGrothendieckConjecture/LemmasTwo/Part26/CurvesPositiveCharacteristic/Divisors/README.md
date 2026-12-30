@@ -16,17 +16,52 @@ One exit from this directory is [AdeleMultiplication](AdeleMultiplication.lean),
 
 [Divisors/AdeleMultiplication](AdeleMultiplication.lean) → [Covers/Canonical](../../../../../PadicSection/Covers/Canonical.lean) → … 3 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [AdeleMultiplication.lean](AdeleMultiplication.lean#L270) at line 270
+## Statement of `adeleDiagonal_mem`
 
-~~~lean
-theorem rk_of : HS → RiemannRochWithForms := fun _ => rk_holds
-~~~
+In this directory, [Divisors.AdelicDimensionFormula](AdelicDimensionFormula.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AdelicDimensionFormula.lean](AdelicDimensionFormula.lean#L266) at line 266
+- $( f : F )$
 
-~~~lean
-theorem finrank_weilDifferentials_eq {γ : ℤ} (hγ : IsRiemannGenus k F γ) (D : Dv k F) : FiniteDimensional k (WeilFormsOfDivisor D) ∧
-~~~
+- $( E : \mathsf{Dv} \thinspace k \thinspace F )$
+
+Here $\mathbf{N1}$ denotes `adelesOfDivisor`.
+
+The conclusion is
+
+$$
+\mathsf{adeleDiagonal} \thinspace k \thinspace f \in \mathbf{N1} \thinspace E \leftrightarrow f \in \mathsf{LL} \thinspace E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem adeleDiagonal_mem
+    (f : F)
+    (E : Dv k F) :
+    adeleDiagonal k f ∈ adelesOfDivisor E ↔ f ∈ LL E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["AdelicDimensionFormula"]
+    m2["DiagonalEmbedding"]
+    m3["AdeleMultiplication"]
+    m4["Part18"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[RiemannInequality.Main](../../../../../AbsoluteGrothendieckConjecture/ClassGroupTorsion/RiemannInequality/Main.lean) · [Divisors.AdelicDimensionFormula](AdelicDimensionFormula.lean) · [Adeles.DiagonalEmbedding](../../../../../AbsoluteGrothendieckConjecture/FunctionFields/Adeles/DiagonalEmbedding.lean) · [Divisors.AdeleMultiplication](AdeleMultiplication.lean) · [FirstLemmas.Part18](../FirstLemmas/Part18.lean)
 
 ## Files here
 
@@ -64,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Part24 | 3 | [Divisors/AdeleMultiplication](AdeleMultiplication.lean) → [FirstLemmas/StatementsPart02](../../Part24/FirstLemmas/StatementsPart02.lean) |
 | FirstLemmas | 2 | [Divisors/AdeleMultiplication](AdeleMultiplication.lean) → [FirstLemmas/Part11](../FirstLemmas/Part11.lean) |
 | PadicSection | 2 | [Divisors/AdeleMultiplication](AdeleMultiplication.lean) → [Covers/Canonical](../../../../../PadicSection/Covers/Canonical.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

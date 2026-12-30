@@ -16,17 +16,47 @@ One exit from this directory is [BesselKernel](BesselKernel.lean), imported by [
 
 [AutomorphicForm/BesselKernel](BesselKernel.lean) → [BesselFunctions/LanglandsKernelDifferentialEquation](../../Theorems/Analysis/BesselFunctions/LanglandsKernelDifferentialEquation.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BesselKernel.lean](BesselKernel.lean#L14) at line 14
+## Statement of `mem_rowIsometrySubgroup_iff`
 
-~~~lean
-theorem besselKernel_def (ν : ℂ) (x : ℝ) :
-~~~
+In this directory, [AutomorphicForm.RowIsometryInvariance](RowIsometryInvariance.lean#L118) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwistedOrbitalIntegral.lean](TwistedOrbitalIntegral.lean#L566) at line 566
+- $\lbrace k : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace 2 ) \thinspace K \rbrace$
 
-~~~lean
-theorem areMatchingAt_zero (hS : S.Nonempty) : AreMatchingAt K L σ S (fun _ => 0) (fun _ => 0) :=
-~~~
+Here $\mathbf{N1}$ denotes `rowIsometrySubgroup`.
+
+The conclusion is
+
+$$
+k \in \mathbf{N1} \thinspace K \leftrightarrow \mathsf{IsRowIsometry} \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_rowIsometrySubgroup_iff
+    {k : GL (Fin 2) K} :
+    k ∈ rowIsometrySubgroup K ↔ IsRowIsometry k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WindowedSiegelSet"]
+    m1["RowIsometryInvariance"]
+    m2["ArchimedeanType"]
+    m3["Archimedean<br/>WeightCharacter"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[AutomorphicForm.WindowedSiegelSet](WindowedSiegelSet.lean) · [AutomorphicForm.RowIsometryInvariance](RowIsometryInvariance.lean) · [AutomorphicForm.ArchimedeanType](ArchimedeanType.lean) · [AutomorphicForm.ArchimedeanWeightCharacter](ArchimedeanWeightCharacter.lean)
 
 ## Files here
 
@@ -84,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Theorems | 5 | [AutomorphicForm/BesselKernel](BesselKernel.lean) → [BesselFunctions/LanglandsKernelDerivative](../../Theorems/Analysis/BesselFunctions/LanglandsKernelDerivative.lean) |
 | NumberField | 3 | [AutomorphicForm/CentreCutSiegelSet](CentreCutSiegelSet.lean) → [NumberField/SiegelVolume](../NumberField/SiegelVolume.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [Corank](Corank.lean), imported by [AllRanks/Var
 
 [Basic/Corank](Corank.lean) → [Variety/StructureModule](../../../AllRanks/Variety/StructureModule.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Corank.lean](Corank.lean#L174) at line 174
+## Statement of `exists_isClasses`
 
-~~~lean
-theorem exists_small (fin : SRk ⊤ (img f) ≠ ∞) {δ : ℝ≥0∞} (p : 0 < δ) :
-~~~
+In this directory, [Basic.Ideals](Ideals.lean#L86) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Ideals.lean](Ideals.lean#L160) at line 160
+- $( h : \mathsf{IsCompact} \thinspace C )$
 
-~~~lean
-theorem exists_ne_zero {c : Const L →ᵣ E} {x y : Var c} (h : ∀ σ ∈ tsupport P, x ≠ α.move σ y) : ∃ f ∈ Γ.I P, x.pair y f ≠ 0 := by
-~~~
+- $( o : 1 \notin C )$
+
+The conclusion is
+
+$$
+\exists C^{\prime} , C \subseteq C^{\prime} \land \mathsf{IsClasses} \thinspace C^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_isClasses
+    (h : IsCompact C)
+    (o : 1 ∉ C) :
+    ∃ C', C ⊆ C' ∧ IsClasses C'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Ideals"]
+    m2["Main"]
+    m3["QuotientParts"]
+    m4["DensePlaces"]
+    m5["Crossing"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Basic.Defs](Defs.lean) · [Basic.Ideals](Ideals.lean) · [ValuedField.Main](../../ValuedField/Main.lean) · [Basic.QuotientParts](QuotientParts.lean) · [HiddenLength.DensePlaces](../Cover/HiddenLength/DensePlaces.lean) · [PolynomialRules.Crossing](../PolynomialRules/Crossing.lean)
 
 ## Files here
 
@@ -65,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PolynomialRules | 2 | [Basic/Ideals](Ideals.lean) → [PolynomialRules/Crossing](../PolynomialRules/Crossing.lean) |
 | AllRanks | 1 | [Basic/Corank](Corank.lean) → [Variety/StructureModule](../../../AllRanks/Variety/StructureModule.lean) |
 | Arakelov | 1 | [Basic/Corank](Corank.lean) → [CycleModels/SheafRanks](../../../Arakelov/Currents/CycleModels/SheafRanks.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [Rounding/Main](Rounding/Main.lean), imported by
 
 [Rounding/Main](Rounding/Main.lean) → [Products/Main](../Main.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Rounding/Main.lean](Rounding/Main.lean#L8) at line 8
+## Statement of `le_iff`
 
-~~~lean
-theorem exists_seconds {d : ℕ} [NeZero d] (c : Bounds d) {θ : ℚ≥0} (one : 1 ≤ θ) (m N : ℕ) : ∃ g : Point, g .slow = 1 ∧
-~~~
+In this directory, [Slices.RowLattice](RowLattice.lean#L22) gives the following theorem. Section variables and instances remain in scope.
 
-From [SecondSlices/SliceSum.lean](SecondSlices/SliceSum.lean#L76) at line 76
+The conclusion is
 
-~~~lean
-theorem exists_total {𝓢 : Profiles} {Δ : 𝓢.Ψ → Deform F} [∀ ψ E, (Δ ψ).Fits (K.both K' E)] {t₂ τ₂ : 𝓢.Ψ → ι → Transport.Test H} (setup : ∀ ψ, (Δ ψ).toSetup = U)
-~~~
+$$
+I \le J \leftrightarrow I . 1 \le J . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_iff :
+    I ≤ J ↔ I.1 ≤ J.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DefinableSubspaces.Defs"]
+    m1["RowLattice"]
+    m2["RankFunction"]
+    m3["FlandersNumber"]
+    m4["HalfSlice"]
+    m5["Filtration.Defs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[DefinableSubspaces.Defs](../DefinableSubspaces/Defs.lean) · [Slices.RowLattice](RowLattice.lean) · [SubspaceLattice.RankFunction](../SubspaceLattice/RankFunction.lean) · [Semistability.FlandersNumber](../Semistability/FlandersNumber.lean) · [Product.HalfSlice](Product/HalfSlice.lean) · [Filtration.Defs](Filtration/Defs.lean)
 
 ## Subdirectories
 
@@ -71,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LiftEstimates | 2 | [Rounding/AlmostExactness](Rounding/AlmostExactness.lean) → [LiftEstimates/ModuleCompatibility](../LiftEstimates/ModuleCompatibility.lean) |
 | DefinableSubspaces | 1 | [Rounding/Defs](Rounding/Defs.lean) → [DefinableSubspaces/UnionsOfAtoms](../DefinableSubspaces/UnionsOfAtoms.lean) |
 | GenericPoint | 1 | [SingleSlice/FiltrationPresentation](SingleSlice/FiltrationPresentation.lean) → [GenericPoint/RelationCover](../GenericPoint/RelationCover.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

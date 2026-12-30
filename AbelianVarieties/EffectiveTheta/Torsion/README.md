@@ -16,17 +16,62 @@ One exit from this directory is [Dense](Dense.lean), imported by [EffectiveTheta
 
 [Torsion/Dense](Dense.lean) → [Theta/Main](../Theta/Main.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Dense.lean](Dense.lean#L26) at line 26
+## Statement of `point_ne_zero`
 
-~~~lean
-theorem torsionDense : TorsionDense := by
-~~~
+In this directory, [Torsion.Sections](Sections.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Rational.lean](Rational.lean#L46) at line 46
+$$
+( h : \mathbf{N1}_{2} \thinspace \Omega )
+$$
 
-~~~lean
-theorem torsionRational : TorsionRational := by
-~~~
+- $( \mathsf{hN} : \mathsf{Even} \thinspace N )$
+
+- $( N_{0} : N \ne 0 )$
+
+- $( a : V \thinspace \nu )$
+
+Here $\mathbf{N1}$ denotes `InSiegelHalfSpace`.
+
+The conclusion is
+
+$$
+\mathsf{point} \thinspace N \thinspace \Omega \thinspace a \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem point_ne_zero
+    (h : InSiegelHalfSpace₂ Ω)
+    (hN : Even N)
+    (N₀ : N ≠ 0)
+    (a : V ν) :
+    point N Ω a ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Parts"]
+    m1["Sections"]
+    m2["ProjectiveMap"]
+    m3["Rational"]
+    m4["TangentKernel"]
+    m5["Nonvanishing"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Theta.Parts](../Theta/Parts.lean) · [Torsion.Sections](Sections.lean) · [ThetaSeries.ProjectiveMap](../../ThetaFunctions/ThetaSeries/ProjectiveMap.lean) · [Torsion.Rational](Rational.lean) · [Torsion.TangentKernel](TangentKernel.lean) · [Torsion.Nonvanishing](Nonvanishing.lean)
 
 ## Files here
 
@@ -58,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Theta | 4 | [Torsion/Dense](Dense.lean) → [Theta/Main](../Theta/Main.lean) |
 | AbcConjecture | 2 | [Torsion/Dense](Dense.lean) → [ThetaMap/EvenLevels](../../../AbcConjecture/NumberFields/ThetaHeights/ThetaMap/EvenLevels.lean) |
 | Equations | 1 | [Torsion/Sections](Sections.lean) → [Equations/Main](../Equations/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

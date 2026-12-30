@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [MarkedGroupsMany
 
 [CuspEigenvectors/Main](Main.lean) → [Assembly/ProvedStatements](../Assembly/ProvedStatements.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `handle_index_inj`
 
-~~~lean
-theorem cuspRelationsAtTorsionPoints_holds : CuspRelationsAtTorsionPoints p := by
-~~~
+In this directory, [CuspEigenvectors.CuspIndices](CuspIndices.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EigenvectorRelation.lean](EigenvectorRelation.lean#L43) at line 43
+- $\lbrace g \thinspace m : \mathbb{N} \rbrace$
 
-~~~lean
-theorem exists_transpose_derivative_eigenvector_relation (hNAT : SenDerivativeProperty p) (hp2 : p ≠ 2) {g m : ℕ} {H : Subgroup (padicInertiaSubgroup p)}
-~~~
+- $\lbrace i \thinspace j : \mathsf{Fin} \thinspace ( g \cdot 2 ) \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{ab} \thinspace m \thinspace i = \mathsf{ab} \thinspace m \thinspace j \leftrightarrow i = j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem handle_index_inj
+    {g m : ℕ}
+    {i j : Fin (g * 2)} :
+    ab m i = ab m j ↔ i = j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["CuspIndices"]
+    m2["ProjectorColumns"]
+    m3["TorsionPointValues"]
+    m4["LinearCoefficients"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[MarkedGroupsManyCusps.IntermediateStatements](../IntermediateStatements.lean) · [CuspEigenvectors.CuspIndices](CuspIndices.lean) · [CuspEigenvectors.ProjectorColumns](ProjectorColumns.lean) · [CuspEigenvectors.TorsionPointValues](TorsionPointValues.lean) · [CuspEigenvectors.LinearCoefficients](LinearCoefficients.lean)
 
 ## Files here
 
@@ -60,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 4 | [CuspEigenvectors/Main](Main.lean) → [CuspEigenvectors/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/MarkedGroupsManyCusps/CuspEigenvectors/Main.lean) |
 | InnerNilpotentPart | 2 | [CuspEigenvectors/EigenvectorRelation](EigenvectorRelation.lean) → [RankBound/AnalyticHypotheses](../../InnerNilpotentPart/RankBound/AnalyticHypotheses.lean) |
 | Assembly | 1 | [CuspEigenvectors/Main](Main.lean) → [Assembly/ProvedStatements](../Assembly/ProvedStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

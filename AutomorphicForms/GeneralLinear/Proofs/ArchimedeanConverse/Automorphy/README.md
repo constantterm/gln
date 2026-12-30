@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [Automorphy/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `subS`
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.St_base → ConverseTheoremPreliminaries.CongruenceSubgroupWeakApproximation → St_spl → TwoPlaceHeckeOperatorFormula → WhittakerCentreAndRightTranslates → Whitt…
-~~~
+In this directory, [Automorphy.RealPlaces](RealPlaces.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SumsAgree.lean](SumsAgree.lean#L56) at line 56
+- $( S : \mathsf{Finset} \thinspace ( \mathsf{Pl} \thinspace k ) )$
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.St_base → ConverseTheoremPreliminaries.InverseTransposeLongWeylRules → ConverseTheoremPreliminaries.UnfoldingNonnegative → ConverseTheoremPreliminaries.St_L1 …
-~~~
+- $( u \thinspace u^{\prime} : \mathsf{Pl} \thinspace k )$
+
+The conclusion is
+
+$$
+S \subseteq \mathsf{insert} \thinspace u \thinspace ( \mathsf{insert} \thinspace u^{\prime} \thinspace S )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem subS
+    (S : Finset (Pl k))
+    (u u' : Pl k) :
+    S ⊆ insert u (insert u' S)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CentreAndTranslates"]
+    m1["RealPlaces"]
+    m2["Moduli"]
+    m3["LocalWhittakerFunction"]
+    m4["Invariance"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ArchimedeanConverse.CentreAndTranslates](../../../ArchimedeanConverse/CentreAndTranslates.lean) · [Automorphy.RealPlaces](RealPlaces.lean) · [GluingTwoPlaces.Moduli](../GluingTwoPlaces/Moduli.lean) · [SupercuspidalType.LocalWhittakerFunction](../../ConverseTheoremPreliminaries/SupercuspidalType/LocalWhittakerFunction.lean) · [Automorphy.Invariance](Invariance.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 2 | [Automorphy/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

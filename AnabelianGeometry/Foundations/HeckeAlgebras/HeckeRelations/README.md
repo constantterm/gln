@@ -16,17 +16,50 @@ One exit from this directory is [Dimension](Dimension.lean), imported by [Harmon
 
 [HeckeRelations/Dimension](Dimension.lean) → [AdelicFourier/ElementaryDivisors](../../HarmonicAnalysis/AdelicFourier/ElementaryDivisors.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Dimension.lean](Dimension.lean#L194) at line 194
+## Statement of `heckeRecurrence_succ_mul_succ`
 
-~~~lean
-theorem whittakerDataHeckeProperty_holds : WhittakerDataHeckeProperty := heckeIdentityReduction_holds heckeEigenvalueRelations_holds repartitionQuotientCard_holds repartitionCharacterSum_holds
-~~~
+In this directory, [HeckeRelations.Eigenvalues](Eigenvalues.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Eigenvalues.lean](Eigenvalues.lean#L220) at line 220
+- $( a \thinspace b : R )$
 
-~~~lean
-theorem heckeEigenvalueRelations_holds : HeckeEigenvalueRelations := fun ka K _ _ _ R _ t E F hE hF => by
-~~~
+- $( m : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\forall n , \mathsf{hR} \thinspace a \thinspace b \thinspace ( m + 1 ) \cdot \mathsf{hR} \thinspace a \thinspace b \thinspace ( n + 1 ) = \mathsf{hR} \thinspace a \thinspace b \thinspace ( m + n + 2 ) + b \cdot \mathsf{hR} \thinspace a \thinspace b \thinspace m \cdot \mathsf{hR} \thinspace a \thinspace b \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem heckeRecurrence_succ_mul_succ
+    (a b : R)
+    (m : ℕ) :
+    ∀ n, hR a b (m + 1) * hR a b (n + 1) = hR a b (m + n + 2) + b * hR a b m * hR a b n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Eigenvalues"]
+    m2["HeckeRelations.Main"]
+    m3["FunctionFieldPlaces.Main"]
+    m4["Dimension"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[HeckeRelations.Statement](Statement.lean) · [HeckeRelations.Eigenvalues](Eigenvalues.lean) · [HeckeRelations.Main](Main.lean) · [FunctionFieldPlaces.Main](../../Curves/FunctionFieldPlaces/Main.lean) · [HeckeRelations.Dimension](Dimension.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | HarmonicAnalysis | 1 | [HeckeRelations/Dimension](Dimension.lean) → [AdelicFourier/ElementaryDivisors](../../HarmonicAnalysis/AdelicFourier/ElementaryDivisors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Part01](Part01.lean), imported by [LemmasOne/Se
 
 [SectionThree/Part01](Part01.lean) → [SectionNine/Main](../SectionNine/Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L41) at line 41
+## Statement of `lg0_eq_zero_iff_theta_lg_eq_zero`
 
-~~~lean
-theorem lo_holds : PointsWithGivenLogarithm := by
-~~~
+In this directory, [SectionThree.Part07](Part07.lean#L97) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L8) at line 8
+- $( z : E . \mathsf{toSv} . Z )$
 
-~~~lean
-theorem torsionRankAndQuaternionAction_holds : TorsionRankAndQuaternionAction := by
-~~~
+The conclusion is
+
+$$
+\mathsf{lg0} \thinspace E . \mathsf{toSv} \thinspace z = 0 \leftrightarrow P . \theta \thinspace ( E . V . \mathsf{lg} \thinspace ( 0 , 0 ) \thinspace z ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lg0_eq_zero_iff_theta_lg_eq_zero
+    (z : E.toSv.Z) :
+    lg0 E.toSv z = 0 ↔ P.θ (E.V.lg (0, 0) z) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part06"]
+    m1["Part07"]
+    m2["MemLp"]
+    m3["Part08"]
+    m4["Part05"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SectionThree.Part06](Part06.lean) · [SectionThree.Part07](Part07.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [SectionOne.Part08](../SectionOne/Part08.lean) · [SectionThree.Part05](Part05.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SectionFive | 1 | [SectionThree/Part02](Part02.lean) → [SectionFive/Part05](../SectionFive/Part05.lean) |
 | SectionNine | 1 | [SectionThree/Part01](Part01.lean) → [SectionNine/Main](../SectionNine/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

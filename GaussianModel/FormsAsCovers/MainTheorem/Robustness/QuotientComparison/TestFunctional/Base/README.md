@@ -16,17 +16,44 @@ One exit from this directory is [Poles](Poles.lean), imported by [PiecesTheorem/
 
 [Base/Poles](Poles.lean) → [Terms/QuotientPoles](../../../../PiecesTheorem/Terms/QuotientPoles.lean) → … 10 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [Poles.lean](Poles.lean#L295) at line 295
+## Statement of `rk_le`
 
-~~~lean
-theorem Host.lies_free {F : Type} [OpField F] [Consts Y.C F] [Serves Y.C F] {S : Exchange Y.C F} {T : NearSectionPair H S} (h : Host A S.toTwin) (p : Placing B T) :
-~~~
+In this directory, [Base.Pencil](Pencil.lean#L24) gives the following theorem. Section variables and instances remain in scope.
 
-From [BijectiveLimit.lean](BijectiveLimit.lean#L149) at line 149
+The conclusion is
 
-~~~lean
-theorem exists_bijective (h : HasMatrices 𝓑 S) (am : Weak.ample H a) (cZ : IsConvex Z.1) (on : OnBase 𝓑 Z) (flat : ∀ l, (Cone.of Y.wide (W l) am).IsFlat 𝓑 Y.steady)
-~~~
+$$
+\mathsf{Mx} . \mathsf{rk} \thinspace ( C . \mathsf{act} \thinspace a \thinspace b \thinspace s ) \le C . \mathsf{dim} \thinspace a \land \mathsf{Mx} . \mathsf{rk} \thinspace ( C . \mathsf{act} \thinspace a \thinspace b \thinspace s ) \le C . \mathsf{dim} \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rk_le :
+    Mx.rk (C.act a b s) ≤ C.dim a ∧ Mx.rk (C.act a b s) ≤ C.dim b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WideModule"]
+    m1["Pencil"]
+    m2["ConvexDegrees"]
+    m3["MonomialRank"]
+    m4["RankMultiple"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[TestFunctional.WideModule](../WideModule.lean) · [Base.Pencil](Pencil.lean) · [Base.ConvexDegrees](ConvexDegrees.lean) · [Base.MonomialRank](MonomialRank.lean) · [TestFunctional.RankMultiple](../RankMultiple.lean)
 
 ## Files here
 
@@ -59,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PiecesTheorem | 3 | [Base/Poles](Poles.lean) → [Terms/QuotientPoles](../../../../PiecesTheorem/Terms/QuotientPoles.lean) |
 | BaseTransport | 2 | [Base/Poles](Poles.lean) → [ExactSubmodules/Bertini](../../BaseTransport/ExactSubmodules/Bertini.lean) |
 | Degrees | 1 | [Base/Poles](Poles.lean) → [Degrees/Bertini](../../Degrees/Bertini.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

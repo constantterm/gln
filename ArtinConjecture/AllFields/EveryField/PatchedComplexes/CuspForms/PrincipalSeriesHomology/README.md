@@ -16,11 +16,47 @@ One exit from this directory is [PrincipalLevel](PrincipalLevel.lean), imported 
 
 [PrincipalSeriesHomology/PrincipalLevel](PrincipalLevel.lean) → [CuspForms/PrincipalSeriesHomology](../PrincipalSeriesHomology.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [PrincipalLevel.lean](PrincipalLevel.lean#L205) at line 205
+## Statement of `lev_zero`
 
-~~~lean
-theorem bound (w : π.Wt wt) (l : ArtinGalois.RCt.LocEig a (MvPolynomial.aeval (value S V ξ Q)) π) {p : ℕ} [Fact p.Prime] (ι : PadicAlgCl p ≃+* ℂ)
-~~~
+In this directory, [PrincipalSeriesHomology.PrincipalLevel](PrincipalLevel.lean#L118) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( h : \mathsf{IsAct} \thinspace a )$
+
+The conclusion is
+
+$$
+\forall v \notin V , r \thinspace v = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma lev_zero
+    (h : IsAct a) :
+    ∀ v ∉ V, r v = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["PrincipalLevel"]
+    m2["CuspForm"]
+    m3["BalancedEigensystem"]
+    m4["PrincipalSeriesHomology"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CuspForms.Defs](../Defs.lean) · [PrincipalSeriesHomology.PrincipalLevel](PrincipalLevel.lean) · [Classicality.CuspForm](../../../../Lifts/Classicality/CuspForm.lean) · [Classicality.BalancedEigensystem](../../../../Lifts/Classicality/BalancedEigensystem.lean) · [CuspForms.PrincipalSeriesHomology](../PrincipalSeriesHomology.lean)
 
 ## Files here
 
@@ -48,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PrincipalSeriesHomology.lean | 1 | [PrincipalSeriesHomology/PrincipalLevel](PrincipalLevel.lean) → [CuspForms/PrincipalSeriesHomology](../PrincipalSeriesHomology.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

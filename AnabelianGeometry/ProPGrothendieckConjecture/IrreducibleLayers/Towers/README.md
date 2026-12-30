@@ -16,17 +16,48 @@ One exit from this directory is [ExtensionKernel](ExtensionKernel.lean), importe
 
 [Towers/ExtensionKernel](ExtensionKernel.lean) → [Part23/Part40](../../LemmasTwo/Part23/Part40.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ExtensionKernel.lean](ExtensionKernel.lean#L93) at line 93
+## Statement of `extensionKernelTowerStatement_holds`
 
-~~~lean
-theorem levelsDetermineUnderLargerGroup_holds : ProPGrothendieck.IR.LevelsDetermineUnderLargerGroup := by
-~~~
+In this directory, [Towers.ExtensionKernel](ExtensionKernel.lean#L63) gives the following theorem. Section variables and instances remain in scope.
 
-From [Level.lean](Level.lean#L13) at line 13
+Here $\mathbf{N1}$ denotes `extensionKernelTowerStatement`.
 
-~~~lean
-theorem k5_of (sk : ProPGrothendieck.IR.SubPadicSubfieldExists) (bh : ProPGrothendieck.IR.LevelsDetermineUnderLargerGroup) (og : ProPGrothendieck.IR.OneLayerGivesAllLayers) (z1 : ProPGrothendieck.IR.Z1)…
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem extensionKernelTowerStatement_holds :
+    extensionKernelTowerStatement
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CurveTower"]
+    m1["ExtensionKernel"]
+    m2["EqualGenusRamification"]
+    m3["EquivariantFixedFields"]
+    m4["Main"]
+    m5["Part40"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CurveTowers.CurveTower](../../SurfaceGroupActions/CurveTowers/CurveTower.lean) · [Towers.ExtensionKernel](ExtensionKernel.lean) · [CurveTowers.EqualGenusRamification](../../SurfaceGroupActions/CurveTowers/EqualGenusRamification.lean) · [CurveTowers.EquivariantFixedFields](../../SurfaceGroupActions/CurveTowers/EquivariantFixedFields.lean) · [Towers.Main](Main.lean) · [Part23.Part40](../../LemmasTwo/Part23/Part40.lean)
 
 ## Files here
 
@@ -64,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InfiniteGeometricImage | 5 | [Towers/Level](Level.lean) → [Steps/Part10](../../InfiniteGeometricImage/LevelQuotients/Steps/Part10.lean) |
 | IrreducibleLayer | 3 | [Towers/Main](Main.lean) → [IrreducibleLayer/Conclusion](../IrreducibleLayer/Conclusion.lean) |
 | LemmasTwo | 1 | [Towers/ExtensionKernel](ExtensionKernel.lean) → [Part23/Part40](../../LemmasTwo/Part23/Part40.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

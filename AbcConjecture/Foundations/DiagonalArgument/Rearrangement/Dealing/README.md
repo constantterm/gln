@@ -16,17 +16,48 @@ One exit from this directory is [Composition](Composition.lean), imported by [Di
 
 [Dealing/Composition](Composition.lean) → [Rearrangement/Dealing](../Dealing.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Composition.lean](Composition.lean#L133) at line 133
+## Statement of `moved_of_not`
 
-~~~lean
-lemma wt_shift {D : Type} [Fintype D] {ν : (Q → F) → Q → Q₁} (col : Q₁ → D) (ι : D → Bits T) {S : Bits T × Q → F}
-~~~
+In this directory, [Dealing.Composition](Composition.lean#L24) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Stage.lean](Stage.lean#L54) at line 54
+- $\lbrace p : P \rbrace$
 
-~~~lean
-lemma two_stages {T T₁ T₂ b a a' w : ℕ} {ι₁ : Bits T₁ → Bits T} {ι₂ : Bits T₂ → Bits T} (hT : T₁ + T₂ = T)
-~~~
+- $( h : \forall j , S \thinspace j = 1 \to \nu \thinspace j \ne p )$
+
+The conclusion is
+
+$$
+\mathsf{moved} \thinspace S \thinspace \nu \thinspace v \thinspace p = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma moved_of_not
+    {p : P}
+    (h : ∀ j, S j = 1 → ν j ≠ p) :
+    moved S ν v p = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PairConditions"]
+    m1["Composition"]
+    m2["EvenSpreading"]
+    m3["Dealing"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Boxes.PairConditions](../../Boxes/PairConditions.lean) · [Dealing.Composition](Composition.lean) · [Dealing.EvenSpreading](EvenSpreading.lean) · [Rearrangement.Dealing](../Dealing.lean)
 
 ## Files here
 
@@ -54,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Dealing.lean | 2 | [Dealing/Composition](Composition.lean) → [Rearrangement/Dealing](../Dealing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

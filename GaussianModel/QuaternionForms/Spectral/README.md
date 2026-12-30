@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [QuaternionForms/
 
 [Spectral/Main](Main.lean) → [Disc/Defs](../Disc/Defs.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Points/Defs.lean](Points/Defs.lean#L36) at line 36
+## Statement of `quot_mul_eq_zero`
 
-~~~lean
-@[simp] theorem lenTo_hom (x : Pt R) (s a) : QuaternionForms.lenTo s (x a) = x.lenTo s a := by rw [← NHom.lenTo_pt, pt_hom]
-~~~
+In this subtree, [SpectralParts.Basic](SpectralParts/Basic.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Rigid/DefinableSubmodules.lean](Rigid/DefinableSubmodules.lean#L161) at line 161
+- $( l : \rho \thinspace 1 \cdot f = f )$
 
-~~~lean
-theorem Formula.exists_dvd (Φ : Formula R) : ∃ a b : R, ∀ {B : Type} [Ring B] (σ : R →ₙ+* B), Φ.Mem σ (σ 1) ↔ σ (a * b) ∣ σ a := by
-~~~
+The conclusion is
+
+$$
+\rho^{\prime \prime} \thinspace 1 \cdot f = 0 \leftrightarrow \rho^{\prime} \thinspace 1 \cdot f = f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem quot_mul_eq_zero
+    (l : ρ 1 * f = f) :
+    ρ'' 1 * f = 0 ↔ ρ' 1 * f = f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["Basic"]
+    m2["EscapingPart"]
+    m3["ExpandingSubmodule"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Lattice.Main](Lattice/Main.lean) · [SpectralParts.Basic](SpectralParts/Basic.lean) · [SpectralParts.EscapingPart](SpectralParts/EscapingPart.lean) · [SpectralParts.ExpandingSubmodule](SpectralParts/ExpandingSubmodule.lean)
 
 ## Subdirectories
 
@@ -73,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllRanks | 2 | [Spectral/Main](Main.lean) → [ModeratePlaces/LatticeEigenvalues](../../AllRanks/ModeratePlaces/LatticeEigenvalues.lean) |
 | GlobalCurve | 2 | [Unvalued/Main](Unvalued/Main.lean) → [GlobalCurve/Defs](../GlobalCurve/Defs.lean) |
 | Cone | 1 | [Spectral/Main](Main.lean) → [StandardRepresentation/Lattice](../Cone/StandardRepresentation/Lattice.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

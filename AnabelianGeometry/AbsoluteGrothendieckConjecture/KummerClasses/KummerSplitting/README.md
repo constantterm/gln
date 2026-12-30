@@ -16,17 +16,58 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [KummerSplitting/Main](Main.lean) → [KummerClasses/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L15) at line 15
+## Statement of `isGalois_kummerSplittingField`
 
-~~~lean
-theorem powersModDegreeOnePrimes_of_bauerDegreeBound (h0 : ThinSetClosureProperties) (hB : BauerDegreeBound) : PowersModDegreeOnePrimes := by
-~~~
+In this directory, [KummerSplitting.KummerExtension](KummerExtension.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalSplitting.lean](LocalSplitting.lean#L10) at line 10
+- $( M : \mathbb{N} )$
 
-~~~lean
-theorem ncard_degree_one_primes_above_of_pow_mod {M : ℕ} (hM : 0 < M) {ζ : F} (hζ : IsPrimitiveRoot ζ M) {u b : 𝓞 F}
-~~~
+- $( c : F )$
+
+- $( \mathsf{hM} : 0 \lt M )$
+
+- $( \mathsf{hc} : c \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `kummerSplittingField`.
+
+The conclusion is
+
+$$
+\mathsf{IsGalois} \thinspace F \thinspace ( \mathbf{N1}_{2} \thinspace F \thinspace M \thinspace c )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isGalois_kummerSplittingField
+    (M : ℕ)
+    (c : F)
+    (hM : 0 < M)
+    (hc : c ≠ 0) :
+    IsGalois F (kummerSplittingField₂ F M c)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["KummerExtension"]
+    m2["LocalSplitting"]
+    m3["PointClasses"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[KummerClasses.IntermediateStatements](../IntermediateStatements.lean) · [KummerSplitting.KummerExtension](KummerExtension.lean) · [KummerSplitting.LocalSplitting](LocalSplitting.lean) · [KummerClasses.PointClasses](../PointClasses.lean) · [KummerSplitting.Main](Main.lean)
 
 ## Files here
 
@@ -56,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [KummerSplitting/Main](Main.lean) → [KummerClasses/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [Stabilisation](Stabilisation.lean), imported by
 
 [FourierRiemannSums/Stabilisation](Stabilisation.lean) → [Operators/Fourier](../../../AllFields/EveryField/Operators/Fourier.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Stabilisation.lean](Stabilisation.lean#L22) at line 22
+## Statement of `uniform_open`
 
-~~~lean
-theorem fourier_spec (𝔰 : Stage Q K F) {Y : Set (Mat K N N)} (h : Kron.IsTest (dom p 𝔰.j K N) Y) (l : SquareMatrix₁₃ N K) :
-~~~
+In this directory, [FourierRiemannSums.AdelicCompactOpens](AdelicCompactOpens.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FourierEquivariance.lean](FourierEquivariance.lean#L81) at line 81
+- $\lbrace Y : \mathsf{Set} \thinspace ( \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace ( \mathsf{Af} \thinspace K ) ) \rbrace$
 
-~~~lean
-theorem fourier_move_eq (𝔰 : Stage Q K F) {Y : Set (Mat K N N)} (h : Kron.IsTest (dom p 𝔰.j K N) Y) (γ : GeneralLinearOver K N × GeneralLinearOver K N)
-~~~
+- $( \mathsf{hc} : \mathsf{IsCompact} \thinspace Y )$
+
+- $( \mathsf{ho} : \mathsf{IsOpen} \thinspace Y )$
+
+The conclusion is
+
+$$
+\exists M : \mathbb{N} , M \ne 0 \land \forall y \in Y , \mathsf{near} \thinspace y \thinspace M \subseteq Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem uniform_open
+    {Y : Set (Matrix (Fin N) (Fin N) (Af K))}
+    (hc : IsCompact Y)
+    (ho : IsOpen Y) :
+    ∃ M : ℕ, M ≠ 0 ∧ ∀ y ∈ Y, near y M ⊆ Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lattice"]
+    m1["AdelicCompactOpens"]
+    m2["Estimates"]
+    m3["Stabilisation"]
+    m4["Adele"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Adele.Lattice](../../../SolubleLayers/ZetaCocycles/KroneckerCocycle/Adele/Lattice.lean) · [FourierRiemannSums.AdelicCompactOpens](AdelicCompactOpens.lean) · [FourierRiemannSums.Estimates](Estimates.lean) · [FourierRiemannSums.Stabilisation](Stabilisation.lean) · [KroneckerCocycle.Adele](../../../SolubleLayers/ZetaCocycles/KroneckerCocycle/Adele.lean)
 
 ## Files here
 
@@ -66,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 2 | [FourierRiemannSums/FourierEquivariance](FourierEquivariance.lean) → [Operators/Fourier](../../../AllFields/EveryField/Operators/Fourier.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

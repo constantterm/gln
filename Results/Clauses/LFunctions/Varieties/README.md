@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [Varieties/Main](Main.lean) → [JointSatoTate/Main](../../AutomorphicForms/JointSatoTate/Main.lean) → [Results/Main](../../../Main.lean) → [Results/All](../../../All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `conj_Gammaℝ`
 
-~~~lean
-theorem result : Result :=
-~~~
+In this directory, [Varieties.SignAndGrowth](SignAndGrowth.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HodgeNumbersMain.lean](HodgeNumbersMain.lean#L9) at line 9
+- $( s : \mathbb{C} )$
 
-~~~lean
-theorem result_hodge : Result ∧ WithHodgeNumbers := ⟨result, withHodgeNumbers_of result.2.2.2.1 hodgeTate.2⟩
-~~~
+The conclusion is
+
+$$
+\mathsf{conj} \thinspace ( \mathsf{Gamma} \mathbb{R} \thinspace s ) = \mathsf{Gamma} \mathbb{R} \thinspace ( \mathsf{conj} \thinspace s )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_Gammaℝ
+    (s : ℂ) :
+    conj (Gammaℝ s) = Gammaℝ (conj s)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["SignAndGrowth"]
+    m2["UnitaryTwist"]
+    m3["Assembly"]
+    m4["FromWeilPolynomials"]
+    m5["Pure"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Poles.Statement](../Poles/Statement.lean) · [Varieties.SignAndGrowth](SignAndGrowth.lean) · [SerreFactors.UnitaryTwist](../SerreFactors/UnitaryTwist.lean) · [Varieties.Assembly](Assembly.lean) · [Modularity.FromWeilPolynomials](../../AbelianVarieties/Modularity/FromWeilPolynomials.lean) · [DualFunctionalEquation.Pure](../DualFunctionalEquation/Pure.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelianVarieties | 2 | [Varieties/Main](Main.lean) → [Modularity/WeilPolynomialFamily](../../AbelianVarieties/Modularity/WeilPolynomialFamily.lean) |
 | AutomorphicForms | 2 | [Varieties/Main](Main.lean) → [JointSatoTate/Main](../../AutomorphicForms/JointSatoTate/Main.lean) |
 | EllipticCurves | 2 | [Varieties/Main](Main.lean) → [Modularity/Main](../../EllipticCurves/Modularity/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

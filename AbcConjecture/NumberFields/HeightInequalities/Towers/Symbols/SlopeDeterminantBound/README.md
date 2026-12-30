@@ -16,11 +16,42 @@ One exit from this directory is [HadamardBound](HadamardBound.lean), imported by
 
 [SlopeDeterminantBound/HadamardBound](HadamardBound.lean) → [RelativeDiscriminant/StageDeductions](../../../../RelativeDiscriminant/StageDeductions.lean) → … 6 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [HadamardBound.lean](HadamardBound.lean#L17) at line 17
+## Statement of `detArch`
 
-~~~lean
-theorem detArch : DetArch := by
-~~~
+In this directory, [SlopeDeterminantBound.HadamardBound](HadamardBound.lean#L17) gives the following theorem. Section variables and instances remain in scope.
+
+The conclusion is
+
+$$
+\mathsf{DetArch}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem detArch :
+    DetArch
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SlopeDeterminantBound"]
+    m1["HadamardBound"]
+    m2["StageDeductions"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Symbols.SlopeDeterminantBound](../SlopeDeterminantBound.lean) · [SlopeDeterminantBound.HadamardBound](HadamardBound.lean) · [RelativeDiscriminant.StageDeductions](../../../../RelativeDiscriminant/StageDeductions.lean) · [RelativeDiscriminant.Main](../../../../RelativeDiscriminant/Main.lean)
 
 ## Files here
 
@@ -45,5 +76,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RelativeDiscriminant | 1 | [SlopeDeterminantBound/HadamardBound](HadamardBound.lean) → [RelativeDiscriminant/StageDeductions](../../../../RelativeDiscriminant/StageDeductions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

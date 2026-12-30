@@ -16,17 +16,42 @@ One exit from this directory is [Main](Main.lean), imported by [GlobalCurve/Char
 
 [CrossingBounds/Main](Main.lean) → [Chart/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L144) at line 144
+## Statement of `mem_columns`
 
-~~~lean
-theorem _root_.QuaternionForms.Global.Charts.Expansion.crossing (t : (b : L) ∈ R.tame) (sing : ∀ z ∈ α.periodic (tsupport P), z.rank b < 1) :
-~~~
+In this directory, [CrossingBounds.Colength](Colength.lean#L15) gives the following theorem. Section variables and instances remain in scope.
 
-From [SylvesterMatrix.lean](SylvesterMatrix.lean#L127) at line 127
+The conclusion is
 
-~~~lean
-theorem _root_.QuaternionForms.Global.Charts.Expansion.equation (R : Rules α κ) (X : Expansion R.T b) (P : Profile Z) {ε : ℝ} (pos : 0 < ε) :
-~~~
+$$
+d \in \mathsf{columns} \thinspace L \thinspace w \leftrightarrow \forall n , w \le n \to d \thinspace n = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_columns :
+    d ∈ columns L w ↔ ∀ n, w ≤ n → d n = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CrossingAnnihilator"]
+    m1["Colength"]
+    m2["DensePolynomials"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CrossingBounds.CrossingAnnihilator](CrossingAnnihilator.lean) · [CrossingBounds.Colength](Colength.lean) · [CrossingBounds.DensePolynomials](DensePolynomials.lean) · [CrossingBounds.Main](Main.lean)
 
 ## Files here
 
@@ -58,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [CrossingBounds/Main](Main.lean) → [Chart/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

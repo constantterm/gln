@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [SteinbergForms/M
 
 [ChowTheorem/Main](Main.lean) → [Model/GenericLimit](../GenericLimit.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L100) at line 100
+## Statement of `Model.Plain.fits`
 
-~~~lean
-theorem exists_limit (𝒰 : Ultrafilter ℕ) (free : (𝒰 : Filter ℕ) ≤ atTop) : ∃ C : ℕ, ∀ᶠ ε : ℝ in 𝓝[>] 0, ∃ w ∈ Icc (ε ^ C) (ε ^ C)⁻¹,
-~~~
+In this directory, [ChowTheorem.Main](Main.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L8) at line 8
+- $( p : \mathsf{Plain} \thinspace h )$
 
-~~~lean
-structure Sections (K : Cell G → Ω.Sub Unit) (V : Set G) (w θ ε : ℝ) (Y B : Ω.Sub Unit) : Prop where
-~~~
+- $( s )$
+
+The conclusion is
+
+$$
+h \in \mathsf{fits} \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Model.Plain.fits
+    (p : Plain h)
+    (s) :
+    h ∈ fits s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ComponentSections"]
+    m1["ChowTheorem.Main"]
+    m2["Deformation.Main"]
+    m3["AdeleCoordinates"]
+    m4["GenericLimit"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ChowTheorem.ComponentSections](ComponentSections.lean) · [ChowTheorem.Main](Main.lean) · [Deformation.Main](../../Deformation/Main.lean) · [Model.AdeleCoordinates](../AdeleCoordinates.lean) · [Model.GenericLimit](../GenericLimit.lean)
 
 ## Files here
 
@@ -60,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenericLimit.lean | 1 | [ChowTheorem/Main](Main.lean) → [Model/GenericLimit](../GenericLimit.lean) |
 | LimitFieldEmbedding.lean | 1 | [ChowTheorem/JetApproximation](JetApproximation.lean) → [Model/LimitFieldEmbedding](../LimitFieldEmbedding.lean) |
 | RationalFrames | 1 | [ChowTheorem/Defs](Defs.lean) → [RationalFrames/NearlyConstantCoordinates](../RationalFrames/NearlyConstantCoordinates.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

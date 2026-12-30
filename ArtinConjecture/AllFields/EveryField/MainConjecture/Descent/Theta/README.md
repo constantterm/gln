@@ -16,17 +16,47 @@ One exit from this directory is [Limit](Limit.lean), imported by [MainConjecture
 
 [Theta/Limit](Limit.lean) → [Descent/Theta](../Theta.lean) → … 12 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Limit.lean](Limit.lean#L39) at line 39
+## Statement of `closed`
 
-~~~lean
-theorem exists_isEig (t : Tow ϖ (fun j => algebraMap R (TruncatedStageRing R j)) φ) (ch : ∀ j, ArtinAllFields.Cx.IsChar p (𝔫.lev Q 0) (TupleFiniteness.FinitenessOnLine.chi 𝔫 δ j)) {d : ℤ} (hd : |d| ≤ F.…
-~~~
+In this directory, [Theta.Stage](Stage.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Stage.lean](Stage.lean#L102) at line 102
+- $( \mathsf{cl} : \forall y , f \thinspace ( d \thinspace y ) = 0 )$
 
-~~~lean
-theorem exists_vals [IsAdicComplete (maximalIdeal O) O] (occ : Sh.PatchedCuspForms.rank (X.sys D.ps ∅) T H k ≠ 0) {A : ℕ → Type} [∀ j, CommRing (A j)] [∀ j, Algebra ℤ_[p] (A j)]
-~~~
+The conclusion is
+
+$$
+\forall y , F \thinspace ( d \thinspace y ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem closed
+    (cl : ∀ y, f (d y) = 0) :
+    ∀ y, F (d y) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Linear"]
+    m1["Stage"]
+    m2["Complexes"]
+    m3["Chains"]
+    m4["Theta"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Theta.Linear](Linear.lean) · [Theta.Stage](Stage.lean) · [RankInduction.Complexes](../../../RankInduction/Complexes.lean) · [BaseChange.Chains](../../../PatchedComplexes/BaseChange/Chains.lean) · [Descent.Theta](../Theta.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Theta.lean | 2 | [Theta/Limit](Limit.lean) → [Descent/Theta](../Theta.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

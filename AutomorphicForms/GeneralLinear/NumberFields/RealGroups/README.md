@@ -16,17 +16,51 @@ One exit from this directory is [InfinitePlaces/InducedTraces](InfinitePlaces/In
 
 [InfinitePlaces/InducedTraces](InfinitePlaces/InducedTraces.lean) → [SatoTateGroup/Composition](../GaloisRepresentations/SatoTateGroup/Composition.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InfinitePlaces/InducedTraces.lean](InfinitePlaces/InducedTraces.lean#L41) at line 41
+## Statement of `zero_mem`
 
-~~~lean
-theorem s_ind : St_ind := by
-~~~
+In this subtree, [SphericalWhittaker.PrincipalSeriesCalculus](SphericalWhittaker/PrincipalSeriesCalculus.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SphericalWhittaker/JacquetFunctional.lean](SphericalWhittaker/JacquetFunctional.lean#L38) at line 38
+- $( \mathsf{hf} : f \in \mathbf{N1} \thinspace L )$
 
-~~~lean
-theorem s_mul : St_mul := by
-~~~
+Here $\mathbf{N1}$ denotes `NormalisedPrincipalSeries`.
+
+The conclusion is
+
+$$
+( 0 : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace \mathbb{R} \to \mathbb{C} ) \in \mathbf{N1} \thinspace L
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem zero_mem
+    (hf : f ∈ NormalisedPrincipalSeries L) :
+    (0 : GL (Fin n) ℝ → ℂ) ∈ NormalisedPrincipalSeries L
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Assembly"]
+    m1["PrincipalSeriesCalculus"]
+    m2["Steps"]
+    m3["SphericalDerivatives"]
+    m4["ExponentLowering"]
+    m5["OrthogonalMeans"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[EveryPlace.Assembly](../../EveryPlace/Assembly.lean) · [SphericalWhittaker.PrincipalSeriesCalculus](SphericalWhittaker/PrincipalSeriesCalculus.lean) · [MaassNewformsLeastEigenvalue.Steps](../AutomorphicForms/MaassNewformsLeastEigenvalue/Steps.lean) · [SphericalWhittaker.SphericalDerivatives](SphericalWhittaker/SphericalDerivatives.lean) · [SphericalWhittaker.ExponentLowering](SphericalWhittaker/ExponentLowering.lean) · [SphericalWhittaker.OrthogonalMeans](SphericalWhittaker/OrthogonalMeans.lean)
 
 ## Subdirectories
 
@@ -57,5 +91,3 @@ theorem s_mul : St_mul := by
 | Statements | 2 | [InfinitePlaces/InducedTraces](InfinitePlaces/InducedTraces.lean) → [Corollaries/EveryNumberField](../Statements/Corollaries/EveryNumberField.lean) |
 | GaloisRepresentations | 1 | [InfinitePlaces/InducedTraces](InfinitePlaces/InducedTraces.lean) → [SatoTateGroup/Composition](../GaloisRepresentations/SatoTateGroup/Composition.lean) |
 | LFunctions | 1 | [InfinitePlaces/InducedTraces](InfinitePlaces/InducedTraces.lean) → [Poles/Composition](../LFunctions/Poles/Composition.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

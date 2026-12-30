@@ -16,17 +16,54 @@ One exit from this directory is [TwistedCanonical](TwistedCanonical.lean), impor
 
 [Forms/TwistedCanonical](TwistedCanonical.lean) → [Part03/Main](../../../Curves/Part03/Main.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TwistedCanonical.lean](TwistedCanonical.lean#L123) at line 123
+## Statement of `exists_effective_of_finrank_riemannRoch_pos`
 
-~~~lean
-theorem twistedCanonical_holds : TwistedCanonicalSystemsSameRatios := by
-~~~
+In this directory, [Forms.TwistedCanonicalMovingPart](TwistedCanonicalMovingPart.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HyperellipticFibres.lean](HyperellipticFibres.lean#L198) at line 198
+- $\lbrace D : \mathbf{N1} . \mathsf{Dv} \thinspace k \thinspace F \rbrace$
 
-~~~lean
-theorem nonhyperellipticGenusSix_of_genericZerosParallelPair (gp2 : ProPGrothendieck.HyperbolicCurves.GenericZerosParallelPair) : ProPGrothendieck.HyperbolicCurves.NonhyperellipticGenusSixCondition := (…
-~~~
+- $( h : 0 \lt \mathsf{dm} \thinspace k \thinspace ( \mathsf{LL} \thinspace D ) )$
+
+Here $\mathbf{N1}$ denotes `FunctionFieldAdelesRiemannRoch`.
+
+The conclusion is
+
+$$
+\exists f : F , f \ne 0 \land 0 \le D + \mathsf{dv} \thinspace k \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_effective_of_finrank_riemannRoch_pos
+    {D : FunctionFieldAdelesRiemannRoch.Dv k F}
+    (h : 0 < dm k (LL D)) :
+    ∃ f : F, f ≠ 0 ∧ 0 ≤ D + dv k f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FormalCocycles"]
+    m1["TwistedCanonical<br/>MovingPart"]
+    m2["PairingWithVector"]
+    m3["BasePoints"]
+    m4["Eigenvectors"]
+    m5["GeneralTangent"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Propositions.FormalCocycles](../Propositions/FormalCocycles.lean) · [Forms.TwistedCanonicalMovingPart](TwistedCanonicalMovingPart.lean) · [ProperCurves.PairingWithVector](../../ProperCurves/PairingWithVector.lean) · [Forms.BasePoints](../../AffineCurves/Forms/BasePoints.lean) · [Forms.Eigenvectors](Eigenvectors.lean) · [TangentLines.GeneralTangent](../TangentLines/GeneralTangent.lean)
 
 ## Files here
 
@@ -66,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InvariantSurjection | 3 | [Forms/Eigenvectors](Eigenvectors.lean) → [WeightOneClasses/WeightOneInjective](../InvariantSurjection/WeightOneClasses/WeightOneInjective.lean) |
 | TangentLines | 3 | [Forms/NonHyperelliptic](NonHyperelliptic.lean) → [TangentLines/RatiosPreserved](../TangentLines/RatiosPreserved.lean) |
 | Curves | 2 | [Forms/HyperellipticFibres](HyperellipticFibres.lean) → [Part03/Main](../../../Curves/Part03/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

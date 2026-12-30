@@ -16,17 +16,58 @@ One exit from this directory is [AdicCompletion](AdicCompletion.lean), imported 
 
 [DiscreteValuationRings/AdicCompletion](AdicCompletion.lean) → [NeronOggShafarevich/CompletionIntegralClosure](../../../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/NeronOggShafarevich/CompletionIntegralClosure.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AdicCompletion.lean](AdicCompletion.lean#L203) at line 203
+## Statement of `dimensionLEOne_of_ringKrullDim_le_one`
 
-~~~lean
-theorem IsDiscreteValuationRing.adicCompletion_isDomain_isDiscreteValuationRing_isAdicComplete
-~~~
+In this directory, [DiscreteValuationRings.DominatingLocalRing](DominatingLocalRing.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DominatingLocalRing.lean](DominatingLocalRing.lean#L299) at line 299
+- $( C : \mathsf{Type} \thinspace u )$
 
-~~~lean
-theorem IsLocalRing.exists_valuationSubring_isDiscreteValuationRing_dominates
-~~~
+- $[ \mathsf{CommRing} \thinspace C ]$
+
+- $[ \mathsf{IsDomain} \thinspace C ]$
+
+- $( h : \mathsf{ringKrullDim} \thinspace C \le 1 )$
+
+The conclusion is
+
+$$
+\mathsf{Ring} . \mathsf{DimensionLEOne} \thinspace C
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dimensionLEOne_of_ringKrullDim_le_one
+    (C : Type u)
+    [CommRing C]
+    [IsDomain C]
+    (h : ringKrullDim C ≤ 1) :
+    Ring.DimensionLEOne C
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["DominatingLocalRing"]
+    m2["KrullAkizuki"]
+    m3["Geometrically<br/>ConnectedModel"]
+    m4["CountablyManyConjugates"]
+    m5["ResidueValuativeSquare<br/>DiscreteValuation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [DiscreteValuationRings.DominatingLocalRing](DominatingLocalRing.lean) · [DimensionTheory.KrullAkizuki](../../Algebra/DimensionTheory/KrullAkizuki.lean) · [NoetherianApproximation.GeometricallyConnectedModel](../../Schemes/NoetherianApproximation/GeometricallyConnectedModel.lean) · [ComplexUniformization.CountablyManyConjugates](../../../../../Functoriality/SmallRank/AbelianVarieties/ComplexUniformization/CountablyManyConjugates.lean) · [Proper.ResidueValuativeSquareDiscreteValuation](../../Schemes/Proper/ResidueValuativeSquareDiscreteValuation.lean)
 
 ## Files here
 
@@ -59,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Schemes | 2 | [DiscreteValuationRings/DominatingLocalRing](DominatingLocalRing.lean) → [NoetherianApproximation/GeometricallyConnectedModel](../../Schemes/NoetherianApproximation/GeometricallyConnectedModel.lean) |
 | Motives | 1 | [DiscreteValuationRings/AdicCompletion](AdicCompletion.lean) → [NeronOggShafarevich/CompletionIntegralClosure](../../../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/NeronOggShafarevich/CompletionIntegralClosure.lean) |
 | Reciprocity | 1 | [DiscreteValuationRings/AdicCompletion](AdicCompletion.lean) → [HeckeMaps/GraphClosureQuasiFinite](../../../../../Reciprocity/RegularWeight/ModuliSpaces/HeckeMaps/GraphClosureQuasiFinite.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

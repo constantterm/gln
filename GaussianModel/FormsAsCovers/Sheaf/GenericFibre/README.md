@@ -16,11 +16,49 @@ One exit from this directory is [Defs](Defs.lean), imported by [FibrePowers/Tota
 
 [GenericFibre/Defs](Defs.lean) → [TotalSpace/Main](../../FibrePowers/TotalSpace/Main.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L14) at line 14
+## Statement of `vol_mono`
 
-~~~lean
-structure TotalSpaceStructure (B : Variety K EB dB) (Y : Variety k EY dY) (X : Variety K EX dX) where
-~~~
+In a related module on the import path, [SequenceRing.RanksVolumes](../SequenceRing/RanksVolumes.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( l : D \le W )$
+
+The conclusion is
+
+$$
+X . \mathsf{vol} \thinspace D \le X . \mathsf{vol} \thinspace W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem vol_mono
+    (l : D ≤ W) :
+    X.vol D ≤ X.vol W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RanksVolumes"]
+    m1["Defs"]
+    m2["Main"]
+    m3["ProductMatching"]
+    m4["Rank"]
+    m5["FilteredAlgebra"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m4 --> m0
+    m5 --> m0
+```
+
+[SequenceRing.RanksVolumes](../SequenceRing/RanksVolumes.lean) · [GenericFibre.Defs](Defs.lean) · [TotalSpace.Main](../../FibrePowers/TotalSpace/Main.lean) · [Growth.ProductMatching](../Growth/ProductMatching.lean) · [Spaces.Rank](../../../Ramanujan/Field/Spaces/Rank.lean) · [Families.FilteredAlgebra](../../../AllRanks/Families/FilteredAlgebra.lean)
 
 ## Files here
 
@@ -46,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FibrePowers | 1 | [GenericFibre/Defs](Defs.lean) → [TotalSpace/Main](../../FibrePowers/TotalSpace/Main.lean) |
 | Growth | 1 | [GenericFibre/Defs](Defs.lean) → [Growth/ProductMatching](../Growth/ProductMatching.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

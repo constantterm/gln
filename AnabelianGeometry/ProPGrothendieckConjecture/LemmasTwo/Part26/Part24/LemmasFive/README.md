@@ -16,17 +16,47 @@ One exit from this directory is [Part01](Part01.lean), imported by [Part26/Main/
 
 [LemmasFive/Part01](Part01.lean) → [Main/Part02](../../Main/Part02.lean) → … 5 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L69) at line 69
+## Statement of `v2_cm`
 
-~~~lean
-theorem v0_of (km : Z.TowerLayersStatement) (ly : LayerLevelsStatement) (tl : LayersOverTameLayer) (_ : InertiaProPTameLayersGood) (_ : ClassesAndPairing) : V0 := fun p hp X ζ U z n k _ ρ rc _ => (event…
-~~~
+In this directory, [LemmasFive.Part12](Part12.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part18.lean](Part18.lean#L7) at line 7
+- $\lbrace g \thinspace x : X . P \rbrace$
 
-~~~lean
-theorem v4_of (_km : Z.TowerLayersStatement) (_ly : LayerLevelsStatement) (_tl : LayersOverTameLayer) (tg : InertiaProPTameLayersGood) (om : ClassesAndPairing) (ml : FormsModP) (_st : B.ST) (lg : Stable…
-~~~
+Here $\mathbf{N1}$ denotes `v2_c`.
+
+The conclusion is
+
+$$
+x \in \mathbf{N1} \thinspace X \thinspace H \thinspace g \leftrightarrow g \cdot x \cdot g^{-1} \in H
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem v2_cm
+    {g x : X.P} :
+    x ∈ v2_c X H g ↔ g * x * g⁻¹ ∈ H
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Part12"]
+    m2["Reduction.Part13"]
+    m3["LemmasFive.Part13"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[FirstLemmas.Basic](../../Part08/FirstLemmas/Basic.lean) · [LemmasFive.Part12](Part12.lean) · [Reduction.Part13](../../Reduction/Part13.lean) · [LemmasFive.Part13](Part13.lean)
 
 ## Files here
 
@@ -84,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FirstLemmas | 3 | [LemmasFive/Part17](Part17.lean) → [FirstLemmas/Part02](../FirstLemmas/Part02.lean) |
 | ThirdLemmas | 2 | [LemmasFive/Part19](Part19.lean) → [ThirdLemmas/Part10](../ThirdLemmas/Part10.lean) |
 | SecondLemmas | 1 | [LemmasFive/Part19](Part19.lean) → [SecondLemmas/Part14](../SecondLemmas/Part14.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,63 @@ One exit from this directory is [Main](Main.lean), imported by [DeformationCompo
 
 [SplittingAlgebra/Main](Main.lean) → [AuxiliaryField/Splitting](../../DeformationComponents/AuxiliaryField/Splitting.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L70) at line 70
+## Statement of `exists_list`
 
-~~~lean
-theorem main {E E₀ : PField p} (X : Dom E₀) (Y : Dom E) {I : Type} [Finite I] {m : ℕ} [NeZero m]
-~~~
+In this directory, [SplittingAlgebra.Main](Main.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace K : \mathsf{Type} \rbrace$
+
+- $\lbrace m : \mathbb{N} \rbrace$
+
+- $[ \mathsf{NeZero} \thinspace m ]$
+
+- $( s : \mathsf{Multiset} \thinspace K )$
+
+- $( \mathsf{hs} : s . \mathsf{card} = m )$
+
+- $( a : K )$
+
+- $( \mathsf{ha} : a \in s )$
+
+The conclusion is
+
+$$
+\exists \beta : \mathsf{Fin} \thinspace m \to K , \mathsf{Finset} . \mathsf{univ} . \mathsf{val} . \mathsf{map} \thinspace \beta = s \land \beta \thinspace 0 = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_list
+    {K : Type}
+    {m : ℕ}
+    [NeZero m]
+    (s : Multiset K)
+    (hs : s.card = m)
+    (a : K)
+    (ha : a ∈ s) :
+    ∃ β : Fin m → K, Finset.univ.val.map β = s ∧ β 0 = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DomainFamilies"]
+    m1["Main"]
+    m2["Families"]
+    m3["Splitting"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Automorphy.DomainFamilies](../../../AllFields/EveryField/Automorphy/DomainFamilies.lean) · [SplittingAlgebra.Main](Main.lean) · [Statements.Families](../../DeformationComponents/Statements/Families.lean) · [AuxiliaryField.Splitting](../../DeformationComponents/AuxiliaryField/Splitting.lean)
 
 ## Files here
 
@@ -46,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 1 | [SplittingAlgebra/Main](Main.lean) → [AuxiliaryField/Splitting](../../DeformationComponents/AuxiliaryField/Splitting.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

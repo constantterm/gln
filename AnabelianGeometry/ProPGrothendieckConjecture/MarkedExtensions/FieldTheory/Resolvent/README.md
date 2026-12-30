@@ -16,17 +16,61 @@ One exit from this directory is [Eigenvector](Eigenvector.lean), imported by [Ir
 
 [Resolvent/Eigenvector](Eigenvector.lean) → [IrreducibleLayer/InertiaAtPlace](../../../IrreducibleLayers/IrreducibleLayer/InertiaAtPlace.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Eigenvector.lean](Eigenvector.lean#L81) at line 81
+## Statement of `exists_valuationSubring_lying_over₂`
 
-~~~lean
-theorem exists_resolvent_ne_zero₂ (c : (Ω ≃ₐ[L] Ω) →* Lˣ) (hc : (c.ker : Set (Ω ≃ₐ[L] Ω)) ∈ 𝓝 1) : ∃ y : Ω, y ≠ 0 ∧ ∀ s, s y = algebraMap L Ω (c s) * y := by
-~~~
+In this directory, [Resolvent.Main](Main.lean#L6) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L18) at line 18
+- $\lbrace L \thinspace \Omega : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem unramifiedCharacters_of_hypotheses (kf : ProPGrothendieck.MarkedExtensions₂.FixedRootsFiniteExtensions) (fv : ProPGrothendieck.MarkedExtensions₂.FV) : ProPGrothendieck.MarkedExtensions₂.Unramifi…
-~~~
+- $[ \mathsf{Field} \thinspace L ]$
+
+- $[ \mathsf{Field} \thinspace \Omega ]$
+
+- $[ \mathsf{Algebra} \thinspace L \thinspace \Omega ]$
+
+- $( O : \mathbf{N1} \thinspace L )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+\exists W : \mathbf{N1} \thinspace \Omega , ( \forall a \in O , \mathsf{algebraMap} \thinspace L \thinspace \Omega \thinspace a \in W ) \land \forall a , W . \mathsf{valuation} \thinspace ( \mathsf{algebraMap} \thinspace L \thinspace \Omega \thinspace a ) = 1 \to O . \mathsf{valuation} \thinspace a = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_valuationSubring_lying_over₂
+    {L Ω : Type}
+    [Field L]
+    [Field Ω]
+    [Algebra L Ω]
+    (O : ValuationSubring L) :
+    ∃ W : ValuationSubring Ω, (∀ a ∈ O, algebraMap L Ω a ∈ W) ∧ ∀ a, W.valuation (algebraMap L Ω a) = 1 → O.valuation a = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Eigenvector"]
+    m1["Main"]
+    m2["FiniteGenerationAssembly"]
+    m3["InertiaAtPlace"]
+    m4["Part02"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Resolvent.Eigenvector](Eigenvector.lean) · [Resolvent.Main](Main.lean) · [MarkedExtensions.FiniteGenerationAssembly](../../FiniteGenerationAssembly.lean) · [IrreducibleLayer.InertiaAtPlace](../../../IrreducibleLayers/IrreducibleLayer/InertiaAtPlace.lean) · [Assembly.Part02](../../../IrreducibleLayers/InertiaAction/Assembly/Part02.lean)
 
 ## Files here
 
@@ -54,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FiniteGenerationAssembly.lean | 1 | [Resolvent/Main](Main.lean) → [MarkedExtensions/FiniteGenerationAssembly](../../FiniteGenerationAssembly.lean) |
 | IrreducibleLayers | 1 | [Resolvent/Eigenvector](Eigenvector.lean) → [IrreducibleLayer/InertiaAtPlace](../../../IrreducibleLayers/IrreducibleLayer/InertiaAtPlace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

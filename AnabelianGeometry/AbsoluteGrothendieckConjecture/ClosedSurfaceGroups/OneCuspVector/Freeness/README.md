@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [ClosedSurfaceGro
 
 [Freeness/Main](Main.lean) → [OneCuspVector/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `hor_iff_mem_eigensections`
 
-~~~lean
-theorem oneCuspVector_freeness_holds (p : ℕ) [Fact p.Prime] : horizontalCyclesFree p := by
-~~~
+In this directory, [Freeness.Eigensections](Eigensections.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Determinant.lean](Determinant.lean#L12) at line 12
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem isUnit_det_gram {n m : ℕ} {e : Fin m → Fin R → IteratedPowerSeries D.K} {g : Matrix (Fin m) (Fin m) (TT D.K (D.ρ n))}
-~~~
+- $\lbrace w : \mathsf{Fin} \thinspace R \to \mathbf{N1} \thinspace D . K \rbrace$
+
+Here $\mathbf{N1}$ denotes `IteratedPowerSeries`, $\mathbf{N2}$ denotes `IsHorizontalCycle`, $\mathbf{N3}$ denotes `eigensectionSubmodule`.
+
+The conclusion is
+
+$$
+D . \mathbf{N2} \thinspace n \thinspace \top \thinspace w \leftrightarrow w \in \mathbf{N3} \thinspace D \thinspace n \thinspace D . x \thinspace \mathsf{True}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hor_iff_mem_eigensections
+    {n : ℕ}
+    {w : Fin R → IteratedPowerSeries D.K} :
+    D.IsHorizontalCycle n ⊤ w ↔ w ∈ eigensectionSubmodule D n D.x True
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LevelEigensections"]
+    m1["Eigensections"]
+    m2["IntermediateStatements"]
+    m3["GramEntries"]
+    m4["ComponentSum"]
+    m5["Decomposition"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[EigensectionFreeness.LevelEigensections](../../../ConstantClasses/EigensectionFreeness/LevelEigensections.lean) · [Freeness.Eigensections](Eigensections.lean) · [OneCuspVector.IntermediateStatements](../IntermediateStatements.lean) · [Freeness.GramEntries](GramEntries.lean) · [Freeness.ComponentSum](ComponentSum.lean) · [Freeness.Decomposition](Decomposition.lean)
 
 ## Files here
 
@@ -64,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 10 | [Freeness/Main](Main.lean) → [Freeness/Main](../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ClosedSurfaceGroups/OneCuspVector/Freeness/Main.lean) |
 | Main.lean | 1 | [Freeness/Main](Main.lean) → [OneCuspVector/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

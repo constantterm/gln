@@ -16,17 +16,50 @@ One exit from this directory is [CyclotomicExtension](CyclotomicExtension.lean),
 
 [UnramifiedCoefficientExtension/CyclotomicExtension](CyclotomicExtension.lean) → [AuxiliaryFields/CoefficientField](../../RankInduction/PotentialDiagonalizability/AuxiliaryFields/CoefficientField.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CyclotomicExtension.lean](CyclotomicExtension.lean#L162) at line 162
+## Statement of `mem_T`
 
-~~~lean
-theorem res_T {L : IntermediateField ℚ_[p] (PadicAlgCl p)} {f : ℕ} (hf : 0 < f) {ζ : (PadicAlgCl p)}
-~~~
+In this directory, [UnramifiedCoefficientExtension.CyclotomicExtension](CyclotomicExtension.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PolynomialNorm.lean](PolynomialNorm.lean#L110) at line 110
+- $\lbrace K : \mathbf{N1} \thinspace \mathbb{Q} \mathbf{N2} [ p ] \thinspace ( \mathsf{PadicAlgCl} \thinspace p ) \rbrace$
 
-~~~lean
-theorem exists_poly (K : IntermediateField ℚ_[p] (PadicAlgCl p)) {ζ : (PadicAlgCl p)} (hint : IsIntegral K ζ) {y : (PadicAlgCl p)} (hy : y ∈ IntermediateField.adjoin K {ζ}) :
-~~~
+- $\lbrace \zeta \thinspace y : ( \mathsf{PadicAlgCl} \thinspace p ) \rbrace$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`, $\mathbf{N2}$ denotes `_`.
+
+The conclusion is
+
+$$
+y \in T \thinspace K \thinspace \zeta \leftrightarrow y \in \mathbf{N1} . \mathsf{adjoin} \thinspace K \thinspace \lbrace \zeta \rbrace
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_T
+    {K : IntermediateField ℚ_[p] (PadicAlgCl p)}
+    {ζ y : (PadicAlgCl p)} :
+    y ∈ T K ζ ↔ y ∈ IntermediateField.adjoin K {ζ}
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PolynomialNorm"]
+    m1["CyclotomicExtension"]
+    m2["Defs"]
+    m3["CoefficientField"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[UnramifiedCoefficientExtension.PolynomialNorm](PolynomialNorm.lean) · [UnramifiedCoefficientExtension.CyclotomicExtension](CyclotomicExtension.lean) · [AuxiliaryFieldConstruction.Defs](../../RankInduction/AuxiliaryFieldConstruction/Defs.lean) · [AuxiliaryFields.CoefficientField](../../RankInduction/PotentialDiagonalizability/AuxiliaryFields/CoefficientField.lean)
 
 ## Files here
 
@@ -55,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 1 | [UnramifiedCoefficientExtension/CyclotomicExtension](CyclotomicExtension.lean) → [AuxiliaryFields/CoefficientField](../../RankInduction/PotentialDiagonalizability/AuxiliaryFields/CoefficientField.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

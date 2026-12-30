@@ -16,17 +16,51 @@ One exit from this directory is [FiniteOrderExponent](FiniteOrderExponent.lean),
 
 [Assembly/FiniteOrderExponent](FiniteOrderExponent.lean) → [Layers/FundamentalGroupComparison](../../../ReciprocityLaw/Layers/FundamentalGroupComparison.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteOrderExponent.lean](FiniteOrderExponent.lean#L44) at line 44
+## Statement of `pullback_along_section_of_GQ`
 
-~~~lean
-theorem finiteOrderExponent_MemL_holds : ThreeCuspExponentNegOneExample := threeCuspExponentNegOneExample_of_everyTypeOccurs surfaceGroupBasicProperties_holds everyTypeOccurs_holds
-~~~
+In this directory, [Assembly.PullbackReduction](PullbackReduction.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AddedCuspUniqueness.lean](AddedCuspUniqueness.lean#L14) at line 14
+- $( h : \mathbf{N1} )$
 
-~~~lean
-theorem addedCuspUniquenessExample_holds : AddedCuspUniquenessExample := addedCuspUniquenessExample_of_centralisers everyTypeOccurs_holds finiteOrderExponent_CZ_holds
-~~~
+Here $\mathbf{N1}$ denotes `GenericPointSpecialisations`, $\mathbf{N2}$ denotes `CurveIsPullbackOfMovingCusp`.
+
+The conclusion is
+
+$$
+\mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pullback_along_section_of_GQ
+    (h : GenericPointSpecialisations) :
+    CurveIsPullbackOfMovingCusp
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part03"]
+    m1["PullbackReduction"]
+    m2["Curves.Pullback<br/>AlongSection"]
+    m3["Insertion"]
+    m4["Assembly.Pullback<br/>AlongSection"]
+    m5["MovingCusp"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Curves.Part03](../Curves/Part03.lean) · [Assembly.PullbackReduction](PullbackReduction.lean) · [Curves.PullbackAlongSection](../Curves/PullbackAlongSection.lean) · [CuspConjugacy.Insertion](../CuspConjugacy/Insertion.lean) · [Assembly.PullbackAlongSection](PullbackAlongSection.lean) · [MarkedExtensions.MovingCusp](../../MarkedExtensions/MovingCusp.lean)
 
 ## Files here
 
@@ -66,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | OrbifoldSurfaceGroups | 9 | [Assembly/PullbackAlongSection](PullbackAlongSection.lean) → [Layers/Part05](../../OrbifoldSurfaceGroups/Layers/Part05.lean) |
 | MarkedExtensions | 8 | [Assembly/LocalisationAtPlaces](LocalisationAtPlaces.lean) → [MarkedExtensions/MapToFibre](../../MarkedExtensions/MapToFibre.lean) |
 | AbsoluteGenusZero | 6 | [Assembly/AddedCuspUniqueness](AddedCuspUniqueness.lean) → [MarkedLine/Main](../../AbsoluteGenusZero/MarkedLine/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [UnipotentRadical/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L33) at line 33
+## Statement of `lc_zero`
 
-~~~lean
-theorem main : St_rel → St_row → AllLeviEmbeddingProperties → AllWeylElementProperties → St_nn := by
-~~~
+In this directory, [UnipotentRadical.Anticommutation](Anticommutation.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OppositeEntries.lean](OppositeEntries.lean#L64) at line 64
+- $( \gamma : \mathsf{Fin} \thinspace n \to \mathsf{SpinorMatrix} \thinspace R \thinspace n )$
 
-~~~lean
-theorem NB_oo_oo_eq_one_and_NB_oo_ix_pair (x : RadicalRoot d n → R) : UnipotentElementMatrix x (oo n) (oo n) = 1 ∧ ∀ α, UnipotentElementMatrix x (oo n) (ix n {α.1.1, α.1.2}) = x α := by
-~~~
+The conclusion is
+
+$$
+\mathsf{lc} \thinspace \gamma \thinspace ( 0 : \mathsf{Fin} \thinspace n \to R ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lc_zero
+    (γ : Fin n → SpinorMatrix R n) :
+    lc γ (0 : Fin n → R) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Anticommutation"]
+    m2["LongPart"]
+    m3["Rows"]
+    m4["CliffordRelations"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[SpinorGroup.Statement](../../../SpinorGroup/Statement.lean) · [UnipotentRadical.Anticommutation](Anticommutation.lean) · [UnipotentRadical.LongPart](LongPart.lean) · [UnipotentRadical.Rows](Rows.lean) · [SpinorGroup.CliffordRelations](../CliffordRelations.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 1 | [UnipotentRadical/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

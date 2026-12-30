@@ -16,17 +16,44 @@ One exit from this directory is [Theorems](Theorems.lean), imported by [Completi
 
 [OrbitVolume/Theorems](Theorems.lean) → [Valuation/Orbit](../Valuation/Orbit.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L81) at line 81
+## Statement of `Cocompact.exists_compact`
 
-~~~lean
-theorem IsCut.mass (c : IsCut D w) : w.mass = covolume D := by
-~~~
+In this directory, [OrbitVolume.Main](Main.lean#L26) gives the following theorem. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L7) at line 7
+The conclusion is
 
-~~~lean
-noncomputable def covolume {Z : Flow} (D : Subgroup Z) [Cocompact D] : ℝ := if h : ∃ ℓ, Scaled.Cyclic D ℓ then h.choose else 1
-~~~
+$$
+\exists K : \mathsf{Set} \thinspace Z , \mathsf{IsCompact} \thinspace K \land \forall \sigma , \exists \delta \in D , \sigma \cdot \delta \in K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Cocompact.exists_compact :
+    ∃ K : Set Z, IsCompact K ∧ ∀ σ, ∃ δ ∈ D, σ * δ ∈ K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Main"]
+    m2["Group.Theorems"]
+    m3["OrbitVolume.Theorems"]
+    m4["KernelTransfer"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[OrbitVolume.Defs](Defs.lean) · [OrbitVolume.Main](Main.lean) · [Group.Theorems](../../Disc/Group/Theorems.lean) · [OrbitVolume.Theorems](Theorems.lean) · [RiemannRoch.KernelTransfer](../../GlobalCurve/Cover/RiemannRoch/KernelTransfer.lean)
 
 ## Files here
 
@@ -56,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GlobalCurve | 1 | [OrbitVolume/Main](Main.lean) → [RiemannRoch/KernelTransfer](../../GlobalCurve/Cover/RiemannRoch/KernelTransfer.lean) |
 | Twist | 1 | [OrbitVolume/Theorems](Theorems.lean) → [Twist/BorelSection](../Twist/BorelSection.lean) |
 | Valuation | 1 | [OrbitVolume/Theorems](Theorems.lean) → [Valuation/Orbit](../Valuation/Orbit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

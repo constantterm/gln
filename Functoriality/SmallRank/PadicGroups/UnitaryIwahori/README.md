@@ -16,17 +16,61 @@ One exit from this directory is [CosetCount](CosetCount.lean), imported by [Padi
 
 [UnitaryIwahori/CosetCount](CosetCount.lean) → [SphericalCriterion/GeneralLinearTransfer](../SphericalCriterion/GeneralLinearTransfer.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CosetCount.lean](CosetCount.lean#L1560) at line 1560
+## Statement of `mem_fx_iff_forall_fixed`
 
-~~~lean
-theorem asm : SphericalIntertwinerFunctionals.SatakeConjugacyReduction := fun hM hE hB hF h1 h2 hneg =>
-~~~
+In this directory, [UnitaryIwahori.CosetCount](CosetCount.lean#L909) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IwasawaDecomposition.lean](IwasawaDecomposition.lean#L382) at line 382
+- $\lbrace G : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem borelEigenfunctional_of_frobenius (hN : NN) (hF : UnitaryBaseChange.SphericalIntertwinerFunctionals.FrobeniusEigenfunctional) : UnitaryBaseChange.InertSatakeSeparation.KGa := by
-~~~
+- $[ \mathsf{Group} \thinspace G ]$
+
+- $( \sigma : \mathsf{Rp} \thinspace G )$
+
+- $( J : \mathsf{Subgroup} \thinspace G )$
+
+- $\lbrace y : \sigma . Y \rbrace$
+
+The conclusion is
+
+$$
+y \in \mathsf{fx} \thinspace \sigma \thinspace J \leftrightarrow \forall j \in J , \sigma . \pi \thinspace j \thinspace y = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_fx_iff_forall_fixed
+    {G : Type}
+    [Group G]
+    (σ : Rp G)
+    (J : Subgroup G)
+    {y : σ.Y} :
+    y ∈ fx σ J ↔ ∀ j ∈ J, σ.π j y = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IwahoriSubgroup"]
+    m1["CosetCount"]
+    m2["IwasawaDecomposition"]
+    m3["ParabolicSubgroups"]
+    m4["GeneralLinearTransfer"]
+    m5["ConditionalLift"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[UnitaryIwahori.IwahoriSubgroup](IwahoriSubgroup.lean) · [UnitaryIwahori.CosetCount](CosetCount.lean) · [UnitaryIwahori.IwasawaDecomposition](IwasawaDecomposition.lean) · [JacquetModules.ParabolicSubgroups](../JacquetModules/ParabolicSubgroups.lean) · [SphericalCriterion.GeneralLinearTransfer](../SphericalCriterion/GeneralLinearTransfer.lean) · [UnitaryBaseChange.ConditionalLift](../../Assembly/UnitaryBaseChange/ConditionalLift.lean)
 
 ## Files here
 
@@ -63,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeckeJacquet | 2 | [UnitaryIwahori/IwahoriSubgroup](IwahoriSubgroup.lean) → [HeckeJacquet/UnitaryCosetCount](../HeckeJacquet/UnitaryCosetCount.lean) |
 | Assembly | 1 | [UnitaryIwahori/CosetCount](CosetCount.lean) → [UnitaryBaseChange/ConditionalLift](../../Assembly/UnitaryBaseChange/ConditionalLift.lean) |
 | TraceFormula | 1 | [UnitaryIwahori/CosetCount](CosetCount.lean) → [UnitaryDescent/LevelsAndSemigroups](../../TraceFormula/UnitaryDescent/LevelsAndSemigroups.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

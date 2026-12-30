@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/ZetaCoc
 
 [ClosedFormGrowth/Main](Main.lean) → [ZetaCocycle/Conclusion](../../Assembly/ZetaCocycle/Conclusion.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `nu_mul_inv`
 
-~~~lean
-theorem ArtinGalois.Z.etaGr_holds : ArtinGalois.Z.EtaGr := by
-~~~
+In this directory, [ClosedFormGrowth.EntryBounds](EntryBounds.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConeBounds.lean](ConeBounds.lean#L207) at line 207
+- $( g : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace K )$
 
-~~~lean
-theorem sz_cont {x : X.H} (hx : x ∈ X.cone) : ContinuousAt X.sz x := by
-~~~
+The conclusion is
+
+$$
+\mathsf{nu} \thinspace g \cdot \mathsf{nu} \thinspace g^{-1} = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nu_mul_inv
+    (g : GL (Fin N) K) :
+    nu g * nu g⁻¹ = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConeBounds"]
+    m1["EntryBounds"]
+    m2["MemLp"]
+    m3["DerivativeGrowth"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ClosedFormGrowth.ConeBounds](ConeBounds.lean) · [ClosedFormGrowth.EntryBounds](EntryBounds.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [ClosedFormGrowth.DerivativeGrowth](DerivativeGrowth.lean)
 
 ## Files here
 
@@ -58,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [ClosedFormGrowth/Main](Main.lean) → [ZetaCocycle/Conclusion](../../Assembly/ZetaCocycle/Conclusion.lean) |
 | Topology | 1 | [ClosedFormGrowth/ConeBounds](ConeBounds.lean) → [TwistedChains/ScalingLemmas](../../Topology/TwistedChains/ScalingLemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [Functoriality/Al
 
 [ExactLayer/Main](Main.lean) → [AllFields/Frame](../../AllFields/Frame.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L43) at line 43
+## Statement of `mainClauseHypotheses_admissibleFieldClass`
 
-~~~lean
-theorem tensorSphericalEverywhere_of_class (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) {𝒞 : CharactersWithLocalConditions.Fld → Prop} (F : Fr 𝒞) (k : CharactersWithLocalConditions.Fld) [N…
-~~~
+In this directory, [ExactLayer.Main](Main.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Induction.lean](Induction.lean#L324) at line 324
+- $( \mathsf{hG} : \mathbf{N1} . \mathbf{N2} )$
 
-~~~lean
-theorem temperedOfOneInfinitePlace_holds (H : _root_.AdmissibleField.Prerequisites₂) (d : In.LargestExponentGoodPlaces₂) (p : In.ClassPowersGoodPlaces) (G : In.HasGoodPlaces₃) (i : In.ArchimedeanExponen…
-~~~
+Here $\mathbf{N1}$ denotes `UnitarySimilitudeShimura`, $\mathbf{N2}$ denotes `GaloisRepWeightZeroUnitary`, $\mathbf{N3}$ denotes `MainClauseHypotheses`, $\mathbf{N4}$ denotes `AdmissibleFieldClass`.
+
+The conclusion is
+
+$$
+\mathbf{N3} \thinspace \mathbf{N4} . A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mainClauseHypotheses_admissibleFieldClass
+    (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) :
+    MainClauseHypotheses AdmissibleFieldClass.A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Induction"]
+    m1["Main"]
+    m2["Sphericity"]
+    m3["StrongArtin"]
+    m4["Frame"]
+    m5["ExactTransferClass"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ExactLayer.Induction](Induction.lean) · [ExactLayer.Main](Main.lean) · [ExactLayer.Sphericity](Sphericity.lean) · [ExactLayer.StrongArtin](StrongArtin.lean) · [AllFields.Frame](../../AllFields/Frame.lean) · [ClassesOfFields.ExactTransferClass](../../ClassesOfFields/ExactTransferClass.lean)
 
 ## Files here
 
@@ -63,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllFields | 1 | [ExactLayer/Main](Main.lean) → [AllFields/Frame](../../AllFields/Frame.lean) |
 | ClassesOfFields | 1 | [ExactLayer/Main](Main.lean) → [ClassesOfFields/ExactTransferClass](../../ClassesOfFields/ExactTransferClass.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

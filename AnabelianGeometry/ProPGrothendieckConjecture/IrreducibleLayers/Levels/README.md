@@ -16,17 +16,57 @@ One exit from this directory is [BaseChange](BaseChange.lean), imported by [Lemm
 
 [Levels/BaseChange](BaseChange.lean) → [Part23/Part40](../../LemmasTwo/Part23/Part40.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BaseChange.lean](BaseChange.lean#L64) at line 64
+## Statement of `eq_one_of_centralizes_openSubgroup`
 
-~~~lean
-theorem Gm_base_change {k' F' E' : Type} [Field k'] [CharZero k'] [IsAlgClosed k'] [Field F'] [Algebra F' k'] [Algebra.IsAlgebraic F' k'] [Group E'] [TopologicalSpace E']
-~~~
+In this directory, [Levels.InnerOnDeeperLevel](InnerOnDeeperLevel.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InnerOnDeeperLevel.lean](InnerOnDeeperLevel.lean#L79) at line 79
+- $( Y : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem irreducibleOnCofinalLayers_mono {G G' : Set (Q → Q)} (le : G ⊆ G') (h : IrreducibleOnCofinalLayers p G) : IrreducibleOnCofinalLayers p G' := fun U =>
-~~~
+- $( V : \mathsf{OpenSubgroup} \thinspace Y . Q )$
+
+- $( d : Y . Q )$
+
+Here $\mathbf{N1}$ denotes `ClosedProPSurfaceGroup`.
+
+The conclusion is
+
+$$
+( \forall v \in V , d \cdot v = v \cdot d ) \to d = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_one_of_centralizes_openSubgroup
+    (Y : ClosedProPSurfaceGroup p)
+    (V : OpenSubgroup Y.Q)
+    (d : Y.Q) :
+    (∀ v ∈ V, d * v = v * d) → d = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenKernel"]
+    m1["InnerOnDeeperLevel"]
+    m2["Hyperbolic<br/>CurveStatements"]
+    m3["Part03"]
+    m4["Part02"]
+    m5["FiniteOrbitOfLines"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[CurveTowers.OpenKernel](../../SurfaceGroupActions/CurveTowers/OpenKernel.lean) · [Levels.InnerOnDeeperLevel](InnerOnDeeperLevel.lean) · [IrreducibleLayers.HyperbolicCurveStatements](../HyperbolicCurveStatements.lean) · [Levels.Part03](Part03.lean) · [Lemmas.Part02](../../LemmasTwo/Part23/Lemmas/Part02.lean) · [FiniteOrbits.FiniteOrbitOfLines](../../InfiniteGeometricImage/FiniteOrbits/FiniteOrbitOfLines.lean)
 
 ## Files here
 
@@ -70,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Weights | 3 | [Levels/ClosedCase](ClosedCase.lean) → [Weights/Part03](../Weights/Part03.lean) |
 | LemmasTwo | 2 | [Levels/BaseChange](BaseChange.lean) → [Part23/Part40](../../LemmasTwo/Part23/Part40.lean) |
 | Automorphisms | 1 | [Levels/ClosedCase](ClosedCase.lean) → [Automorphisms/FunctionField](../Automorphisms/FunctionField.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [Naturality](Naturality.lean), imported by [AllF
 
 [TraceMap/Naturality](Naturality.lean) → [ProperMotives/CompatibleSystems](../../../AllFields/ProperMotives/CompatibleSystems.lean) → [ProperMotives/Main](../../../AllFields/ProperMotives/Main.lean) → [Results/Main](../../../Main.lean) → [Results/All](../../../All.lean)
 
-From [Naturality.lean](Naturality.lean#L204) at line 204
+## Statement of `isIso_gal`
 
-~~~lean
-theorem st_commute (cup : Cup) (sheets : SheetsOfFiniteMap) (natural : St_natural) (duality : St_duality) : St_commute :=
-~~~
+In this directory, [TraceMap.Naturality](Naturality.lean#L128) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Product.lean](Product.lean#L101) at line 101
+$$
+[ \mathsf{IsIso} \thinspace ( \mathsf{spectrumMap}_{2} \thinspace \sigma ) ]
+$$
 
-~~~lean
-theorem st_product (cup : Cup) (maps : St_maps) (_graph : St_graph) (proj : St_projection) (degreeAt : St_degreeAt) (space : All SpaceLevel) (prime : St_prime)
-~~~
+The conclusion is
+
+$$
+\mathsf{IsIso} \thinspace ( \mathsf{galMap} \thinspace f \thinspace \varphi \thinspace \sigma )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isIso_gal
+    [IsIso (spectrumMap₂ σ)] :
+    IsIso (galMap f φ σ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProjectiveSpace"]
+    m1["Naturality"]
+    m2["Theorems"]
+    m3["AdicCoefficientSteps"]
+    m4["CompatibleSystems"]
+    m5["Modifications"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Bertini.ProjectiveSpace](../../../../Reciprocity/AllWeights/Schemes/Bertini/ProjectiveSpace.lean) · [TraceMap.Naturality](Naturality.lean) · [WeilCohomology.Theorems](../../../../Functoriality/SmallRank/EtaleCohomology/WeilCohomology/Theorems.lean) · [Correspondences.AdicCoefficientSteps](../Correspondences/AdicCoefficientSteps.lean) · [ProperMotives.CompatibleSystems](../../../AllFields/ProperMotives/CompatibleSystems.lean) · [ProperCorrespondences.Modifications](../../../AllFields/ProperCorrespondences/Modifications.lean)
 
 ## Files here
 
@@ -66,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFields | 5 | [TraceMap/Naturality](Naturality.lean) → [ProperMotives/CompatibleSystems](../../../AllFields/ProperMotives/CompatibleSystems.lean) |
 | Correspondences | 5 | [TraceMap/IndependenceOfProjection](IndependenceOfProjection.lean) → [Correspondences/ChowUnconditionalSteps](../Correspondences/ChowUnconditionalSteps.lean) |
 | CorrespondenceRing | 2 | [TraceMap/LinearSectionClass](LinearSectionClass.lean) → [CorrespondenceRing/ChowMain](../CorrespondenceRing/ChowMain.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

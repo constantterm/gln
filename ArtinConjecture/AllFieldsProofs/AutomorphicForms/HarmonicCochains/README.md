@@ -16,17 +16,49 @@ One exit from this directory is [CoefficientCochains](CoefficientCochains.lean),
 
 [HarmonicCochains/CoefficientCochains](CoefficientCochains.lean) → [BettiBound/Main](../BettiBound/Main.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CoefficientCochains.lean](CoefficientCochains.lean#L94) at line 94
+## Statement of `mem_productFixedVectors`
 
-~~~lean
-theorem ThetaMeasures.classCo_holds : ThetaMeasures.ClassCo := by
-~~~
+In this directory, [HarmonicCochains.ProductDoubleCosets](ProductDoubleCosets.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntertwinerExpansion.lean](IntertwinerExpansion.lean#L118) at line 118
+- $\lbrace v : W \rbrace$
 
-~~~lean
-theorem classExp2_holds : ThetaMeasures.ClassExp2 := by
-~~~
+Here $\mathbf{N1}$ denotes `productFixedVectors`.
+
+The conclusion is
+
+$$
+v \in \mathbf{N1} \thinspace U \thinspace \pi \leftrightarrow \forall k : \forall i , H \thinspace i , ( \forall i , k \thinspace i \in U \thinspace i ) \to \pi \thinspace k \thinspace v = v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_productFixedVectors
+    {v : W} :
+    v ∈ productFixedVectors U π ↔ ∀ k : ∀ i, H i, (∀ i, k i ∈ U i) → π k v = v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["ProductDoubleCosets"]
+    m2["OrdinaryLineInvariants"]
+    m3["Lemmas"]
+    m4["OrdinaryMultiplicityOne"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[BettiBound.Statement](../BettiBound/Statement.lean) · [HarmonicCochains.ProductDoubleCosets](ProductDoubleCosets.lean) · [HarmonicCochains.OrdinaryLineInvariants](OrdinaryLineInvariants.lean) · [OrdinaryLine.Lemmas](../../HeckeAlgebras/OrdinaryLine/Lemmas.lean) · [HarmonicCochains.OrdinaryMultiplicityOne](OrdinaryMultiplicityOne.lean)
 
 ## Files here
 
@@ -68,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | BettiBound | 4 | [HarmonicCochains/CoefficientCochains](CoefficientCochains.lean) → [BettiBound/Main](../BettiBound/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

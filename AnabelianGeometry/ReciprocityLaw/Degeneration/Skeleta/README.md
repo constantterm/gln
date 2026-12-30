@@ -16,17 +16,47 @@ One exit from this directory is [Curve](Curve.lean), imported by [Degeneration/D
 
 [Skeleta/Curve](Curve.lean) → [DualGraphs/StableReduction](../DualGraphs/StableReduction.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Curve.lean](Curve.lean#L173) at line 173
+## Statement of `exists_stable_superset`
 
-~~~lean
-theorem curveSkeleton_of (line : LineSkeleton) (cover : SkeletonCover) (image : SkeletonImage)
-~~~
+In this directory, [Skeleta.CurveOverLine](CurveOverLine.lean#L65) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Nodal.lean](Nodal.lean#L105) at line 105
+- $( D_{0} : \mathsf{Finset} \thinspace ( \mathsf{PadicAlgCl} \thinspace q ) )$
 
-~~~lean
-theorem nodalSkeleton_of (hC : CurveSkeleton) (hS : SkeletonStable) : NodalSkeleton := by
-~~~
+The conclusion is
+
+$$
+\exists D , D_{0} \subseteq D \land \forall \sigma : \mathsf{LocalGalois} \thinspace q , \forall a \in D , \sigma \thinspace a \in D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_stable_superset
+    (D₀ : Finset (PadicAlgCl q)) :
+    ∃ D, D₀ ⊆ D ∧ ∀ σ : LocalGalois q, ∀ a ∈ D, σ a ∈ D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CurveGroups"]
+    m1["CurveOverLine"]
+    m2["Places"]
+    m3["CurvePlaceFields"]
+    m4["CurvePlaces"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Skeleta.CurveGroups](CurveGroups.lean) · [Skeleta.CurveOverLine](CurveOverLine.lean) · [Layers.Places](../../Layers/Places.lean) · [HodgeTateWeights.CurvePlaceFields](../../HodgeTateWeights/CurvePlaceFields.lean) · [Skeleta.CurvePlaces](CurvePlaces.lean)
 
 ## Files here
 
@@ -69,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CoversOfLine | 2 | [Skeleta/Basic](Basic.lean) → [CoversOfLine/Residue](../CoversOfLine/Residue.lean) |
 | HomologyCovers | 1 | [Skeleta/Statements](Statements.lean) → [HomologyCovers/GaloisAction](../HomologyCovers/GaloisAction.lean) |
 | MayerVietoris | 1 | [Skeleta/Basic](Basic.lean) → [MayerVietoris/Classes](../MayerVietoris/Classes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

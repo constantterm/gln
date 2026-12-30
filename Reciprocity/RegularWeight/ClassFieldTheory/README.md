@@ -16,17 +16,58 @@ One exit from this directory is [RayClassCharacters/Statements](RayClassCharacte
 
 [RayClassCharacters/Statements](RayClassCharacters/Statements.lean) → [TorsionLimits/LocalKummerFiniteness](../GaloisRepresentations/TorsionLimits/LocalKummerFiniteness.lean) → … 12 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [RayClassCharacters/Statements.lean](RayClassCharacters/Statements.lean#L334) at line 334
+## Statement of `conjIff`
 
-~~~lean
-theorem iwahoriHeckeIdentityData_of_identity (h : T.IwahoriHeckeIdentity) (L : Fld) [NumberField L] (v : Pl L) (N : ℕ) :
-~~~
+In this subtree, [AlgebraicCharacters.Statements](AlgebraicCharacters/Statements.lean#L1316) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RayClassCharacters/PrincipalElements.lean](RayClassCharacters/PrincipalElements.lean#L521) at line 521
+- $\lbrace F \thinspace M : \mathsf{Fld} \rbrace$
 
-~~~lean
-theorem dense (hC : GaloisRepresentationStatements.ChebotarevSplitPlaces₂) : GaloisRepresentationStatements.Dense := by
-~~~
+- $( \mathsf{hc} : \mathsf{CM} \thinspace F \thinspace M )$
+
+- $\lbrace c \thinspace y : G \rbrace$
+
+- $( \mathsf{hcF} : c \in \mathsf{Gal} \thinspace F )$
+
+The conclusion is
+
+$$
+c \cdot y \cdot c^{-1} \in \mathsf{Gal} \thinspace M \leftrightarrow y \in \mathsf{Gal} \thinspace M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma conjIff
+    {F M : Fld}
+    (hc : CM F M)
+    {c y : G}
+    (hcF : c ∈ Gal F) :
+    c * y * c⁻¹ ∈ Gal M ↔ y ∈ Gal M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PrescribedNorm"]
+    m1["Statements"]
+    m2["MemLp"]
+    m3["LocalGlobalCompatibility"]
+    m4["LocalCharacters"]
+    m5["TowerAscent"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AlgebraicCharacters.PrescribedNorm](AlgebraicCharacters/PrescribedNorm.lean) · [AlgebraicCharacters.Statements](AlgebraicCharacters/Statements.lean) · [Compatibility.MemLp](../../../ForMathlib/Compatibility/MemLp.lean) · [Automorphy.LocalGlobalCompatibility](../../../Functoriality/SmallRank/GaloisRepresentations/Automorphy/LocalGlobalCompatibility.lean) · [AlgebraicCharacters.LocalCharacters](AlgebraicCharacters/LocalCharacters.lean) · [AlgebraicCharacters.TowerAscent](AlgebraicCharacters/TowerAscent.lean)
 
 ## Subdirectories
 
@@ -59,5 +100,3 @@ theorem dense (hC : GaloisRepresentationStatements.ChebotarevSplitPlaces₂) : G
 | HeckeAlgebras | 13 | [RayClassCharacters/Statements](RayClassCharacters/Statements.lean) → [InducedModules/LevelChangedAtSplitPlaces](../HeckeAlgebras/InducedModules/LevelChangedAtSplitPlaces.lean) |
 | Families | 12 | [AlgebraicCharacters/Statements](AlgebraicCharacters/Statements.lean) → [GenericRoots/ClassicalWeightFiniteness](../Families/GenericRoots/ClassicalWeightFiniteness.lean) |
 | Assembly | 9 | [RayClassCharacters/DeepLevel](RayClassCharacters/DeepLevel.lean) → [Reciprocity/WeightStatements](../Assembly/Reciprocity/WeightStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

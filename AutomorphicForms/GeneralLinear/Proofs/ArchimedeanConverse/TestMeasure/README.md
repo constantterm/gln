@@ -16,17 +16,56 @@ One exit from this directory is [CompactSupport](CompactSupport.lean), imported 
 
 [TestMeasure/CompactSupport](CompactSupport.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CompactSupport.lean](CompactSupport.lean#L12) at line 12
+## Statement of `unipotent_and_superdiagonal_elementary`
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.St_base → ConverseTheoremPreliminaries.St_f1 → SymmetricFunctions.LocalIwasawaDecomposition₃ → WhittakerDiagonalLocalInvariance → RamifiedOperatorDualSide := by
-~~~
+In this directory, [TestMeasure.SimpleRootBound](SimpleRootBound.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CutFunctionValue.lean](CutFunctionValue.lean#L34) at line 34
+- $( M : \mathsf{MatApi} \thinspace K \thinspace n )$
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.St_base → ConverseTheoremPreliminaries.St_f1 → SymmetricFunctions.LocalIwasawaDecomposition₃ → RamifiedOperatorDirectSide := by
-~~~
+- $( i : \mathsf{Fin} \thinspace n )$
+
+- $( b : i . \mathsf{val} + 1 \lt n )$
+
+- $( x : K )$
+
+The conclusion is
+
+$$
+\mathsf{Uni} \thinspace ( \mathsf{el} \thinspace i \thinspace x ) \land \mathsf{sup} \thinspace 0 \thinspace ( \mathsf{el} \thinspace i \thinspace x ) = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unipotent_and_superdiagonal_elementary
+    (M : MatApi K n)
+    (i : Fin n)
+    (b : i.val + 1 < n)
+    (x : K) :
+    Uni (el i x) ∧ sup 0 (el i x) = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalLevel"]
+    m1["SimpleRootBound"]
+    m2["ResidueCardinality"]
+    m3["UniformiserExists"]
+    m4["TorusMove"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TestMeasure.LocalLevel](LocalLevel.lean) · [TestMeasure.SimpleRootBound](SimpleRootBound.lean) · [Places.ResidueCardinality](../../ConverseTheoremPreliminaries/Places/ResidueCardinality.lean) · [Places.UniformiserExists](../../ConverseTheoremPreliminaries/Places/UniformiserExists.lean) · [TestMeasure.TorusMove](TorusMove.lean)
 
 ## Files here
 
@@ -82,5 +121,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConverseData | 1 | [TestMeasure/CompactModuloUnipotent](CompactModuloUnipotent.lean) → [ConverseData/DiagonalSigns](../ConverseData/DiagonalSigns.lean) |
 | CuspidalSubspaces | 1 | [TestMeasure/RightTranslates](RightTranslates.lean) → [CuspidalSubspaces/ClassTranslates](../CuspidalSubspaces/ClassTranslates.lean) |
 | JacquetModules | 1 | [TestMeasure/LocalLevel](LocalLevel.lean) → [JacquetModules/LowerBound](../JacquetModules/LowerBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

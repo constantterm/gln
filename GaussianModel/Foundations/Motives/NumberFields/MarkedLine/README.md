@@ -16,17 +16,47 @@ One exit from this directory is [SectionCount](SectionCount.lean), imported by [
 
 [MarkedLine/SectionCount](SectionCount.lean) → [BaseExistence/SelectedPrimes](../../../../../Motives/AbelianVarieties/BaseExistence/SelectedPrimes.lean) → … 4 modules … → [Results/Definitions](../../../../../Results/Definitions.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SectionCount.lean](SectionCount.lean#L153) at line 153
+## Statement of `exists_isRadius`
 
-~~~lean
-theorem exists_congruent (r : 0 ∈ X.unmarkedPoints) (e : 0 < ε) : ∃ h > 0, ∀ᶠ p : ℕ in atTop, ∀ᶠ m : ℕ in atTop, p.Prime → ∀ 𝔭 F, IsFrob p 𝔭 F → ∀ g,
-~~~
+In this directory, [MarkedLine.Stack](Stack.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Congruence.lean](Congruence.lean#L189) at line 189
+- $( S : \mathsf{Finset} \thinspace K )$
 
-~~~lean
-theorem frobenius {E} (H : ∀ c ∈ X'.pts, ∃ b, X.mark b = X'.mark c ∧ Fermat p 𝔭 b c) (h : 0 ∈ X.unmarkedPoints) (h' : 0 ∈ X'.unmarkedPoints) (hp : 0 < p)
-~~~
+The conclusion is
+
+$$
+\exists \rho \thinspace r , 0 \lt r \land \mathsf{Ideles} . \mathsf{IsRadius} \thinspace S \thinspace \rho \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_isRadius
+    (S : Finset K) :
+    ∃ ρ r, 0 < r ∧ Ideles.IsRadius S ρ r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SectionCount"]
+    m1["Motives.NumberFields.<br/>MarkedLine.Stack"]
+    m2["Bubble.Main"]
+    m3["MarkedLine.Main"]
+    m4["Theta.NumberFields.<br/>MarkedLine.Stack"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[MarkedLine.SectionCount](SectionCount.lean) · [MarkedLine.Stack](Stack.lean) · [Bubble.Main](../../../Theta/Bubble/Main.lean) · [MarkedLine.Main](Main.lean) · [MarkedLine.Stack](../../../../LanglandsGroup/Models/Scale/Theta/NumberFields/MarkedLine/Stack.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 1 | [MarkedLine/Main](Main.lean) → [NumberFields/Main](../Main.lean) |
 | Motives | 1 | [MarkedLine/SectionCount](SectionCount.lean) → [BaseExistence/SelectedPrimes](../../../../../Motives/AbelianVarieties/BaseExistence/SelectedPrimes.lean) |
 | Varieties | 1 | [MarkedLine/FermatBinomial](FermatBinomial.lean) → [Pascal/OrdinaryPrimes](../../../../Varieties/Pascal/OrdinaryPrimes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

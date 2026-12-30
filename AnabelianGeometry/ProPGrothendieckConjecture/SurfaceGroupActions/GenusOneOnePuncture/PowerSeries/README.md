@@ -16,17 +16,47 @@ One exit from this directory is [Divisibility](Divisibility.lean), imported by [
 
 [PowerSeries/Divisibility](Divisibility.lean) → [Assembly/FirstReduction](../Assembly/FirstReduction.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Divisibility.lean](Divisibility.lean#L36) at line 36
+## Statement of `constantCoeff_character_eq_one₃`
 
-~~~lean
-theorem power_series_divisibility_holds : LA := by
-~~~
+In this directory, [PowerSeries.GradingCommutator](GradingCommutator.lean#L63) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GradingNonvanishing.lean](GradingNonvanishing.lean#L18) at line 18
+- $( q )$
 
-~~~lean
-theorem le_N0 : LeadingTermCalculus → LineCharactersExist → LA → N0 := by
-~~~
+The conclusion is
+
+$$
+\mathsf{constantCoeff} \thinspace ( \mathsf{ch} \thinspace q ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem constantCoeff_character_eq_one₃
+    (q) :
+    constantCoeff (ch q) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Nodes"]
+    m1["GradingCommutator"]
+    m2["MatrixBrackets"]
+    m3["WordRelation"]
+    m4["GradingNonvanishing"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Statements.Nodes](../../Statements/Nodes.lean) · [PowerSeries.GradingCommutator](GradingCommutator.lean) · [ScalarCommutant.MatrixBrackets](../../ScalarCommutant/MatrixBrackets.lean) · [ScalarCommutant.WordRelation](../../ScalarCommutant/WordRelation.lean) · [PowerSeries.GradingNonvanishing](GradingNonvanishing.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 8 | [PowerSeries/CocyclePart01](CocyclePart01.lean) → [Assembly/Main](../Assembly/Main.lean) |
 | LeadingTerms | 2 | [PowerSeries/Divisibility](Divisibility.lean) → [LeadingTerms/FormNonzero](../LeadingTerms/FormNonzero.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

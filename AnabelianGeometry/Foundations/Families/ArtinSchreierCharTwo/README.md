@@ -16,17 +16,56 @@ One exit from this directory is [FiniteInertiaImage](FiniteInertiaImage.lean), i
 
 [ArtinSchreierCharTwo/FiniteInertiaImage](FiniteInertiaImage.lean) → [ArtinSchreierCharTwo/FromHurwitz](../../Curves/ArtinSchreierCharTwo/FromHurwitz.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteInertiaImage.lean](FiniteInertiaImage.lean#L11) at line 11
+## Statement of `exists_add_mul_ne_zero`
 
-~~~lean
-theorem unramifiedRepCharTwo_of_hurwitz (hH : HurwitzAffineLineTameCoversTrivial) : UnramifiedRepCharTwo := by
-~~~
+In this directory, [ArtinSchreierCharTwo.GeometryGluing](GeometryGluing.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GeometryGluing.lean](GeometryGluing.lean#L176) at line 176
+- $\lbrace F : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem charTwo_geometric_gluing : KloostermanJacobianTorsionOfParts := kloostermanJacobianExists_of_parts
-~~~
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $( c \thinspace d : F )$
+
+- $( \mathsf{hd} : d \ne 0 )$
+
+The conclusion is
+
+$$
+\exists t_{0} : F , c + d \cdot t_{0} \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_add_mul_ne_zero
+    {F : Type}
+    [Field F]
+    (c d : F)
+    (hd : d ≠ 0) :
+    ∃ t₀ : F, c + d * t₀ ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GenericCurveStatement"]
+    m1["GeometryGluing"]
+    m2["Main"]
+    m3["ActionOfPowers"]
+    m4["FromHurwitz"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ArtinSchreierCharTwo.GenericCurveStatement](GenericCurveStatement.lean) · [ArtinSchreierCharTwo.GeometryGluing](GeometryGluing.lean) · [PicardTorsionFiniteField.Main](../../Curves/Curves/PicardTorsionFiniteField/Main.lean) · [PicardFrobenius.ActionOfPowers](../../Curves/PicardFrobenius/ActionOfPowers.lean) · [ArtinSchreierCharTwo.FromHurwitz](../../Curves/ArtinSchreierCharTwo/FromHurwitz.lean)
 
 ## Files here
 
@@ -67,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Curves | 11 | [ArtinSchreierCharTwo/FiniteInertiaImage](FiniteInertiaImage.lean) → [ArtinSchreierCharTwo/FromHurwitz](../../Curves/ArtinSchreierCharTwo/FromHurwitz.lean) |
 | GaloisRepresentations | 2 | [ArtinSchreierCharTwo/FixedPointSystem](FixedPointSystem.lean) → [IsotypicPartCharTwo/TraceCount](../../GaloisRepresentations/IsotypicPartCharTwo/TraceCount.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

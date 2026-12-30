@@ -16,11 +16,50 @@ One exit from this directory is [Basic](Basic.lean), imported by [Stepanov/Resid
 
 [MeanIntersection/Basic](Basic.lean) → [ResidueFields/Thresholds](../../../RankTwo/Arithmetic/Stepanov/ResidueFields/Thresholds.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L45) at line 45
+## Statement of `map_prodOn`
 
-~~~lean
-theorem meet_le_meet (i : Integrable J) (k : Integrable K) : meet J X Z ≤ meet K X Z + (∫ v, max (J v - K v) 0) * rk X := by
-~~~
+In this directory, [MeanIntersection.Basic](Basic.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( j : \mathbf{N1} \thinspace L \thinspace K )$
+
+- $( A )$
+
+Here $\mathbf{N1}$ denotes `SitedFieldEmbedding`.
+
+The conclusion is
+
+$$
+j \thinspace ( \mathsf{prodOn} \thinspace P \thinspace Y \thinspace A ) = \mathsf{prodOn} \thinspace P \thinspace ( j \thinspace Y ) \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem map_prodOn
+    (j : SitedFieldEmbedding L K)
+    (A) :
+    j (prodOn P Y A) = prodOn P (j Y) A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Spins.Basic"]
+    m1["MeanIntersection.Basic"]
+    m2["Degeneration"]
+    m3["Thresholds"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Spins.Basic](../../../Foundations/Nullstellensatz/Spins/Basic.lean) · [MeanIntersection.Basic](Basic.lean) · [RemoteFields.Degeneration](../Degeneration.lean) · [ResidueFields.Thresholds](../../../RankTwo/Arithmetic/Stepanov/ResidueFields/Thresholds.lean)
 
 ## Files here
 
@@ -46,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankTwo | 1 | [MeanIntersection/Basic](Basic.lean) → [ResidueFields/Thresholds](../../../RankTwo/Arithmetic/Stepanov/ResidueFields/Thresholds.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

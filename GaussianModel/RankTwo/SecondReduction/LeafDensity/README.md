@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [SecondReduction/
 
 [LeafDensity/Main](Main.lean) → [TwoPrimes/Algebraic](../TwoPrimes/Algebraic.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L48) at line 48
+## Statement of `intEmb_inj`
 
-~~~lean
-theorem AllMixed.sameExponents (law : ∀ {φ : Lattices.Lat → ℝ}, Measurable φ → Bdd φ → (F.w fun z => φ (F.plane z)) = ∫ l, φ l) : SameExponents (plain F Y p m) := by
-~~~
+In this directory, [LeafDensity.SlopesAndCrossings](SlopesAndCrossings.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LatticeChart.lean](LatticeChart.lean#L57) at line 57
+- $\lbrace a \thinspace b : \mathsf{FldInt} \rbrace$
 
-~~~lean
-theorem lineBezout_piece [Countable F.I] (E : F.Embeds R f) {P : F.Chart} {Λ : Planes.Levels W} (dis : Disjoint P.low.sites Λ.sites)
-~~~
+The conclusion is
+
+$$
+\mathsf{intEmb} \thinspace a = \mathsf{intEmb} \thinspace b \leftrightarrow a = b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem intEmb_inj
+    {a b : FldInt} :
+    intEmb a = intEmb b ↔ a = b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["SlopesAndCrossings"]
+    m2["SubspaceLimit"]
+    m3["RandomRowsColumns"]
+    m4["BezoutForProducts"]
+    m5["GenericRankBound"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LeafDensity.Defs](Defs.lean) · [LeafDensity.SlopesAndCrossings](SlopesAndCrossings.lean) · [ValuedLimits.SubspaceLimit](../../Foundations/ValuedLimits/SubspaceLimit.lean) · [Grid.RandomRowsColumns](../../Points/Grid/RandomRowsColumns.lean) · [Rows.BezoutForProducts](Rows/BezoutForProducts.lean) · [LongPoints.GenericRankBound](LongPoints/GenericRankBound.lean)
 
 ## Subdirectories
 
@@ -84,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Jensen | 2 | [JetsAtLongPoints/Defs](JetsAtLongPoints/Defs.lean) → [LargePrime/UpperBoundCost](../Jensen/LargePrime/UpperBoundCost.lean) |
 | MainComponent | 1 | [LeafDensity/Bezout](Bezout.lean) → [ConservationLaw/LatticeInPiece](../../MainComponent/ConservationLaw/LatticeInPiece.lean) |
 | Orbits | 1 | [LongPoints/ApproximateConstancy](LongPoints/ApproximateConstancy.lean) → [AngleSeparation/DistinctJets](../Orbits/LargePrime/AngleSeparation/DistinctJets.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

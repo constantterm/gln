@@ -16,17 +16,52 @@ One exit from this directory is [LocalStep](LocalStep.lean), imported by [Linear
 
 [SpectralKernel/LocalStep](LocalStep.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalStep.lean](LocalStep.lean#L59) at line 59
+## Statement of `aF_snd_apply_self`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.SpectralMeasureDensities.localWhittakerOnCosetsClaim_holds : ArtinGalois.AutomorphicHeckeAnalysis.SpectralMeasureDensities.LocalWhittakerOnCosetsClaim := by
-~~~
+In this directory, [SpectralKernel.LocalEmbedding](LocalEmbedding.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L4) at line 4
+- $( u : \mathbf{N1} . \mathsf{Pl} \thinspace k )$
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.SpectralMeasureDensities.j_holds : ArtinGalois.AutomorphicHeckeAnalysis.SpectralMeasureDensities.J := by
-~~~
+- $( x : u . \mathsf{adicCompletion} \thinspace k )$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`, $\mathbf{N2}$ denotes `singleFiniteAdele`.
+
+The conclusion is
+
+$$
+( \mathbf{N2} \thinspace u \thinspace x ) . 2 \thinspace u = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem aF_snd_apply_self
+    (u : RamanujanSelberg.Pl k)
+    (x : u.adicCompletion k) :
+    (singleFiniteAdele u x).2 u = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WhittakerDensities"]
+    m1["LocalEmbedding"]
+    m2["RightTranslation"]
+    m3["LocalAbsoluteValue"]
+    m4["LevelGroup"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[SpectralDecomposition.WhittakerDensities](../../Statements/SpectralDecomposition/WhittakerDensities.lean) · [SpectralKernel.LocalEmbedding](LocalEmbedding.lean) · [SpectralKernel.RightTranslation](RightTranslation.lean) · [OrbitalFactorization.LocalAbsoluteValue](../../TraceFormula/OrbitalFactorization/LocalAbsoluteValue.lean) · [ConductorOnSupport.LevelGroup](../ConductorOnSupport/LevelGroup.lean)
 
 ## Files here
 
@@ -87,5 +122,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 4 | [SpectralKernel/SpectralMeasureCombination](SpectralMeasureCombination.lean) → [WhittakerMeasure/Exists](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/WhittakerMeasure/Exists.lean) |
 | HeckeAlgebras | 3 | [SpectralKernel/LocallyConstantFibres](LocallyConstantFibres.lean) → [SpectralHeckeAction/Main](../../HeckeAlgebras/SpectralHeckeAction/Main.lean) |
 | ThetaComponents | 2 | [SpectralKernel/HeckeWordsLinear](HeckeWordsLinear.lean) → [ThetaComponents/PeterssonUnfolding](../ThetaComponents/PeterssonUnfolding.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,59 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CurveMo
 
 [CoverOverTilt/Main](Main.lean) → [CurveModels/Part02](../../Assembly/CurveModels/Part02.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L185) at line 185
+## Statement of `exists_not_mem_finite_of_injective`
 
-~~~lean
-theorem cover_over_tilt_holds (hG0 : G0) (hG1 : G1) (hC1 : C1) (hM0 : M0) (hL0 : L0) (hL2 : L2) (hW2 : W2) (hN1 : N1)
-~~~
+In this directory, [CoverOverTilt.LargePoints](LargePoints.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LiftOnClasses.lean](LiftOnClasses.lean#L68) at line 68
+- $\lbrace \alpha : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem lift_sub_class_pt_mem_filtration {S' K' : Type} [NormedField S'] [NormedCommRing K'] [IsUltrametricDist S'] {l : ℕ}
-~~~
+- $\lbrace f : \mathbb{N} \to \alpha \rbrace$
+
+- $( \mathsf{hf} : \mathsf{Function} . \mathsf{Injective} \thinspace f )$
+
+- $\lbrace F : \mathsf{Set} \thinspace \alpha \rbrace$
+
+- $( \mathsf{hF} : F . \mathsf{Finite} )$
+
+The conclusion is
+
+$$
+\exists n , f \thinspace n \notin F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_not_mem_finite_of_injective
+    {α : Type}
+    {f : ℕ → α}
+    (hf : Function.Injective f)
+    {F : Set α}
+    (hF : F.Finite) :
+    ∃ n, f n ∉ F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RatioOfReadings"]
+    m1["LargePoints"]
+    m2["RationalMapStatement"]
+    m3["ClassToPoint"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CoverOverTilt.RatioOfReadings](RatioOfReadings.lean) · [CoverOverTilt.LargePoints](LargePoints.lean) · [CoverOverTilt.RationalMapStatement](RationalMapStatement.lean) · [PointsNearOrigin.ClassToPoint](../../EllipticCurves/PointsNearOrigin/ClassToPoint.lean) · [CoverOverTilt.Main](Main.lean)
 
 ## Files here
 
@@ -69,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProPGrothendieckConjecture | 2 | [CoverOverTilt/LiftOnClasses](LiftOnClasses.lean) → [SectionThree/Part03](../../../ProPGrothendieckConjecture/LemmasOne/SectionThree/Part03.lean) |
 | Assembly | 1 | [CoverOverTilt/Main](Main.lean) → [CurveModels/Part02](../../Assembly/CurveModels/Part02.lean) |
 | QuaternionActionOnCover | 1 | [CoverOverTilt/Main](Main.lean) → [QuaternionActionOnCover/CoverNontrivial](../QuaternionActionOnCover/CoverNontrivial.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

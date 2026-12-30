@@ -16,17 +16,54 @@ One exit from this directory is [SolubleRadical](SolubleRadical.lean), imported 
 
 [SolubleTransfers/SolubleRadical](SolubleRadical.lean) → [Conclusions/Automorphy](../../../../Reciprocity/FontaineMazur/Conclusions/Automorphy.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SolubleRadical.lean](SolubleRadical.lean#L16) at line 16
+## Statement of `totallyComplex_iff_isTotallyComplex`
 
-~~~lean
-theorem radical' : Radical := radical ab (modelsInAlgClosure_of_towers twF) strongArtinTotallyReal_holds inf00
-~~~
+In this directory, [SolubleTransfers.BaseChangeInduction](BaseChangeInduction.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StatementComparison.lean](StatementComparison.lean#L710) at line 710
+- $( k : \mathsf{Fld} )$
 
-~~~lean
-theorem serre (T : SolubleTowers.AutomorphicTransferInputs) (h : SolubleTowers.Towers) (hL : LiftG) (hO : CentralCharacterAtRealPlaces) (hR : Raise) : SolubleTowers.SerreSoluble := by
-~~~
+- $[ \mathsf{NumberField} \thinspace k ]$
+
+Here $\mathbf{N1}$ denotes `IsTotallyComplex`.
+
+The conclusion is
+
+$$
+\mathsf{TCx} \thinspace k \leftrightarrow \mathbf{N1} \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem totallyComplex_iff_isTotallyComplex
+    (k : Fld)
+    [NumberField k] :
+    TCx k ↔ IsTotallyComplex k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SolubleRadical"]
+    m1["BaseChangeInduction"]
+    m2["ArthurClozel"]
+    m3["ArchimedeanBound"]
+    m4["EulerFactorInduction"]
+    m5["SingleMember"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SolubleTransfers.SolubleRadical](SolubleRadical.lean) · [SolubleTransfers.BaseChangeInduction](BaseChangeInduction.lean) · [BaseChange.ArthurClozel](../../Statements/BaseChange/ArthurClozel.lean) · [CyclicBaseChange.ArchimedeanBound](../../AutomorphicForms/CyclicBaseChange/ArchimedeanBound.lean) · [SolubleTransfers.EulerFactorInduction](EulerFactorInduction.lean) · [PrimeRankBaseChange.SingleMember](../../AutomorphicForms/PrimeRankBaseChange/SingleMember.lean)
 
 ## Files here
 
@@ -68,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AdmissibleClasses | 7 | [SolubleTransfers/ArtinAndTensorProducts](ArtinAndTensorProducts.lean) → [SolubleCase/Part06](../../../AdmissibleClasses/SolubleCase/Part06.lean) |
 | ArtinConjecture | 7 | [SolubleTransfers/StatementComparison](StatementComparison.lean) → [Layers/AbsoluteGaloisGroup](../../../../ArtinConjecture/SolubleLayers/Main/Layers/AbsoluteGaloisGroup.lean) |
 | EndTheorems | 3 | [SolubleTransfers/EulerFactorInduction](EulerFactorInduction.lean) → [EndTheorems/Part01](../EndTheorems/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

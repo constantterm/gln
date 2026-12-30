@@ -16,17 +16,47 @@ One exit from this directory is [IsomorphismLift](IsomorphismLift.lean), importe
 
 [InverseLimit/IsomorphismLift](IsomorphismLift.lean) → [FiniteClasses/BackAndForth](../../Assembly/FiniteClasses/BackAndForth.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IsomorphismLift.lean](IsomorphismLift.lean#L9) at line 9
+## Statement of `l_ne_p`
 
-~~~lean
-theorem v3_holds : PadicSections.G.InverseLimitStatements.LimitIsomorphismStatement := by
-~~~
+In this directory, [InverseLimit.OpenFrattini](OpenFrattini.lean#L65) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L16) at line 16
+- $( c : \mathsf{Curve} \thinspace p \thinspace l \thinspace m \thinspace b \thinspace n \thinspace s \thinspace Q )$
 
-~~~lean
-theorem l_of (hOp : FrattiniOpenness.FrattiniSeriesIsOpen) (hK : KoenigIsomorphisms.KoenigLemmaForIsomorphisms) (hV3 : InverseLimitStatements.LimitIsomorphismStatement)
-~~~
+The conclusion is
+
+$$
+l \ne p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem l_ne_p
+    (c : Curve p l m b n s Q) :
+    l ≠ p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["OpenFrattini"]
+    m2["Defs"]
+    m3["MarkedPlaces"]
+    m4["DescentStep"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FrattiniOpenness.Statement](../FrattiniOpenness/Statement.lean) · [InverseLimit.OpenFrattini](OpenFrattini.lean) · [BackAndForthGluing.Defs](../../Families/BackAndForthGluing/Defs.lean) · [Descent.MarkedPlaces](../Descent/MarkedPlaces.lean) · [InverseLimit.DescentStep](DescentStep.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [InverseLimit/IsomorphismLift](IsomorphismLift.lean) → [FiniteClasses/BackAndForth](../../Assembly/FiniteClasses/BackAndForth.lean) |
 | Families | 1 | [InverseLimit/Statements](Statements.lean) → [BackAndForthGluing/Defs](../../Families/BackAndForthGluing/Defs.lean) |
 | FieldTheory | 1 | [InverseLimit/Statements](Statements.lean) → [CountableModels/LiftingStatement](../../FieldTheory/CountableModels/LiftingStatement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [HybridCorrelatio
 
 [Transfer/Main](Main.lean) → [ProductOfSurfaces/ProductMaps](../ProductMaps.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `sys_one`
 
-~~~lean
-theorem Transfer.nonempty_arrow {𝓕 : Varieties (fun _ : ℕ => Ω) ι} {𝓖 : Varieties (fun _ : ℕ => Ω') ι'} {φ} (e : Transfer 𝓕 𝓖 l r)
-~~~
+In this directory, [Transfer.RuzsaForFamilies](RuzsaForFamilies.lean#L27) gives the following theorem. Section variables and instances remain in scope.
 
-From [PetridisInequality.lean](PetridisInequality.lean#L128) at line 128
+The conclusion is
 
-~~~lean
-theorem exists_share {M : Sys Ω'} {b b' q : ℝ} (r : k'.Rich) (o : T.Over k F) (v : R.Over k F) (h : Q.IsSub k (T * R)) (oq : Q.Over k F) (m : M.Over k' ⊤)
-~~~
+$$
+e . \mathsf{sys} \thinspace 1 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sys_one :
+    e.sys 1 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PetridisInequality"]
+    m1["RuzsaForFamilies"]
+    m2["FunctionFieldMorphism"]
+    m3["VolumeLowerBound"]
+    m4["IntersectionNumbers"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Transfer.PetridisInequality](PetridisInequality.lean) · [Transfer.RuzsaForFamilies](RuzsaForFamilies.lean) · [ProductOfSurfaces.FunctionFieldMorphism](../FunctionFieldMorphism.lean) · [Invariance.VolumeLowerBound](../../../../MaassForms/Classes/Invariance/VolumeLowerBound.lean) · [Transfer.IntersectionNumbers](IntersectionNumbers.lean)
 
 ## Files here
 
@@ -58,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ProductMaps.lean | 1 | [Transfer/Main](Main.lean) → [ProductOfSurfaces/ProductMaps](../ProductMaps.lean) |
 | SteinbergRankThree | 1 | [Transfer/PetridisInequality](PetridisInequality.lean) → [ProductGrowth/HighMultiplicities](../../../../SteinbergRankThree/Descent/Tower/Boxes/ProductGrowth/HighMultiplicities.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

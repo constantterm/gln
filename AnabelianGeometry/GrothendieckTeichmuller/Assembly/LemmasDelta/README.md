@@ -16,17 +16,47 @@ One exit from this directory is [Part02](Part02.lean), imported by [Assembly/Gro
 
 [LemmasDelta/Part02](Part02.lean) → [GrothendieckTeichmuller/Main](../GrothendieckTeichmuller/Main.lean) → [Ihara/IharaIsomorphism](../../../TeichmullerForms/Ihara/IharaIsomorphism.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part02.lean](Part02.lean#L22) at line 22
+## Statement of `formValue_add`
 
-~~~lean
-theorem polynomialFamily_d4 (l : BaseFacts) (zr : ProfiniteEndomorphisms.RestrictionAlongFieldMap) : D4 := d4_of l.b zr polynomialFamily_h4 h5_holds
-~~~
+In this directory, [LemmasDelta.Part03](Part03.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part14.lean](Part14.lean#L95) at line 95
+$$
+( a \thinspace c : \mathsf{SurfaceForm}_{2} \thinspace K )
+$$
 
-~~~lean
-theorem rulingCurveGeneration_and_fibration_facts (b : Base) (ta : T.PathGroupTopologyFacts) (fib : T.Fib) (pa : EquivariantTuples.PartnersExist) (rt : SmallPolynomialsSplit) (ru : RulingStatement) (cl …
-~~~
+The conclusion is
+
+$$
+\mathsf{fv} \thinspace \iota \thinspace ( a + c ) \thinspace z = \mathsf{fv} \thinspace \iota \thinspace a \thinspace z + \mathsf{fv} \thinspace \iota \thinspace c \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem formValue_add
+    (a c : SurfaceForm₂ K) :
+    fv ι (a + c) z = fv ι a z + fv ι c z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part11"]
+    m1["Part03"]
+    m2["Part02"]
+    m3["Part05"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[LemmasDelta.Part11](Part11.lean) · [LemmasDelta.Part03](Part03.lean) · [LemmasDelta.Part02](Part02.lean) · [LemmasDelta.Part05](Part05.lean)
 
 ## Files here
 
@@ -69,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GrothendieckTeichmuller | 3 | [LemmasDelta/Part02](Part02.lean) → [GrothendieckTeichmuller/Main](../GrothendieckTeichmuller/Main.lean) |
 | LemmasPhi | 3 | [LemmasDelta/Part14](Part14.lean) → [LemmasPhi/Part01](../LemmasPhi/Part01.lean) |
 | EllipticCurves | 1 | [LemmasDelta/Part14](Part14.lean) → [UniformizationLemmas/Part01](../../EllipticCurves/UniformizationLemmas/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

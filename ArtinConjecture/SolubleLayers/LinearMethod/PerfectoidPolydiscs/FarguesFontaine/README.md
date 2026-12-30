@@ -16,17 +16,47 @@ One exit from this directory is [CoverSections](CoverSections.lean), imported by
 
 [FarguesFontaine/CoverSections](CoverSections.lean) → [PerfectoidPolydiscs/FarguesFontaineExistence](../FarguesFontaineExistence.lean) → … 20 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CoverSections.lean](CoverSections.lean#L83) at line 83
+## Statement of `uniform`
 
-~~~lean
-theorem surj (w) (m : w ∈ (ut U Ω).P.E (j + 1)) : ∃ x : Fin (j + 1) → (ut U Ω).T, ‖x‖ < 1 ∧ sec x = w := by
-~~~
+In this directory, [FarguesFontaine.TeichmullerDigits](TeichmullerDigits.lean#L111) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TeichmullerApproximation.lean](TeichmullerApproximation.lean#L159) at line 159
+- $( h : \forall t \in \mathsf{Icc} \thinspace a \thinspace b , P . N \thinspace t \thinspace ( u - v ) \lt P . N \thinspace t \thinspace v )$
 
-~~~lean
-theorem div {w} (hw : w ∈ locallyDigitFamilies U Z) (c : IsCompact Z) (x : tilt U Z) (u : R) (hu : ∀ ξ, ‖x.1 ξ‖ = ‖ξ.φ u‖) (ne : ∀ z ∈ Z, z u ≠ 0) (x1 : ∀ ξ, ‖x.1 ξ‖ < 1) :
-~~~
+The conclusion is
+
+$$
+\exists l \lt 1 , \forall t \in \mathsf{Icc} \thinspace a \thinspace b , \mathsf{Sim} \thinspace t \thinspace l \thinspace u \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem uniform
+    (h : ∀ t ∈ Icc a b, P.N t (u - v) < P.N t v) :
+    ∃ l < 1, ∀ t ∈ Icc a b, Sim t l u v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["QuotientNorm"]
+    m1["TeichmullerDigits"]
+    m2["FrobeniusEigenspaces"]
+    m3["NewtonMethod"]
+    m4["CommonTeichmullerDigits"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[FarguesFontaine.QuotientNorm](QuotientNorm.lean) · [FarguesFontaine.TeichmullerDigits](TeichmullerDigits.lean) · [FarguesFontaine.FrobeniusEigenspaces](FrobeniusEigenspaces.lean) · [FarguesFontaine.NewtonMethod](NewtonMethod.lean) · [FarguesFontaine.CommonTeichmullerDigits](CommonTeichmullerDigits.lean)
 
 ## Subdirectories
 
@@ -74,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FarguesFontaineExistence.lean | 2 | [FarguesFontaine/CoverSections](CoverSections.lean) → [PerfectoidPolydiscs/FarguesFontaineExistence](../FarguesFontaineExistence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

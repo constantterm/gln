@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Construction/Fla
 
 [Plane/Main](Main.lean) → [FlatPieces/Main](../FlatPieces/Main.lean) → … 2 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L27) at line 27
+## Statement of `finite_dual`
 
-~~~lean
-theorem HasBoundedMoments.exists_flat_bounded : ∃ D > 0, ∃ W : ℕ → Mixture (View M), IsFlat W D ∧ IsFlat (fun n => Mixture.map View.split (W n)) 0 ∧
-~~~
+In this directory, [Plane.MatrixCone](MatrixCone.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L10) at line 10
+- $( h : X . \mathsf{Pos} )$
 
-~~~lean
-inductive Side | A | M deriving DecidableEq
-~~~
+The conclusion is
+
+$$
+c . \mathsf{heat} \thinspace ( M . V . \mathsf{along} \thinspace ( \mathsf{dual} \thinspace X ) ) \ne \infty
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem finite_dual
+    (h : X.Pos) :
+    c.heat (M.V.along (dual X)) ≠ ∞
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PositiveMatrices"]
+    m1["MatrixCone"]
+    m2["BogomolovInequality"]
+    m3["HarderNarasimhan<br/>Refinement"]
+    m4["MemberInstability"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Plane.PositiveMatrices](PositiveMatrices.lean) · [Plane.MatrixCone](MatrixCone.lean) · [Instability.BogomolovInequality](../Instability/BogomolovInequality.lean) · [Instability.HarderNarasimhanRefinement](../Instability/HarderNarasimhanRefinement.lean) · [Plane.MemberInstability](MemberInstability.lean)
 
 ## Subdirectories
 
@@ -67,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FlatPieces | 2 | [Plane/Main](Main.lean) → [FlatPieces/Main](../FlatPieces/Main.lean) |
 | Transport | 2 | [Plane/Main](Main.lean) → [Stages/Discriminant](../Transport/Stages/Discriminant.lean) |
 | RegularSheaves | 1 | [Plane/Defs](Defs.lean) → [Family/EnsembleMembers](../RegularSheaves/Family/EnsembleMembers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

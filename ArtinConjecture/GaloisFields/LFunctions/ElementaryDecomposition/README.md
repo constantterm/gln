@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/ZetaCoc
 
 [ElementaryDecomposition/Main](Main.lean) → [ZetaCocycle/GodementJacquetGeneric](../../Assembly/ZetaCocycle/GodementJacquetGeneric.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `psi_nontriv`
 
-~~~lean
-theorem ArtinGalois.LocalZetaUnfolding.dec_holds : ArtinGalois.LocalZetaUnfolding.Dec := by
-~~~
+In this directory, [ElementaryDecomposition.DiagonalSplitting](DiagonalSplitting.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnipotentProduct.lean](UnipotentProduct.lean#L144) at line 144
+- $( D : \mathbf{N1} . \mathsf{Ms} \thinspace x )$
 
-~~~lean
-theorem Fpsi_unipotent_mul (D : LocalCorrespondence.Ms x) {φ : Fn x n} (hφ : IsSchwartzVanishingIf false φ) (w : UnipotentIndex n → x.K)
-~~~
+Here $\mathbf{N1}$ denotes `LocalCorrespondence`.
+
+The conclusion is
+
+$$
+\exists s : x . K , ( D . \psi \thinspace s : \mathbb{C} ) \ne 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem psi_nontriv
+    (D : LocalCorrespondence.Ms x) :
+    ∃ s : x.K, (D.ψ s : ℂ) ≠ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ElementaryPieces"]
+    m1["DiagonalSplitting"]
+    m2["Decomposition"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ElementaryDecomposition.ElementaryPieces](ElementaryPieces.lean) · [ElementaryDecomposition.DiagonalSplitting](DiagonalSplitting.lean) · [ElementaryDecomposition.Decomposition](Decomposition.lean) · [ElementaryDecomposition.Main](Main.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 1 | [ElementaryDecomposition/Main](Main.lean) → [Assembly/GodementJacquet](../../../SolubleLayers/LinearMethod/Assembly/GodementJacquet.lean) |
 | WhittakerUnipotentIntegral | 1 | [ElementaryDecomposition/UnipotentProduct](UnipotentProduct.lean) → [WhittakerUnipotentIntegral/UnipotentCoordinates](../WhittakerUnipotentIntegral/UnipotentCoordinates.lean) |
 | WhittakerZetaIntegral | 1 | [ElementaryDecomposition/Main](Main.lean) → [WhittakerZetaIntegral/HessenbergDecomposition](../WhittakerZetaIntegral/HessenbergDecomposition.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

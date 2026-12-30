@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [CharacterFamilies/Main](Main.lean) → [PrincipalBlocks/BlockParameters](../BlockParameters.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L66) at line 66
+## Statement of `det_eq`
 
-~~~lean
-theorem main (U : Fin n → WD x 1) : ∃ 𝔤 : SymplecticTransfer.Fam n x.v, 𝔤.IsSupercuspidalFamily₂ ∧ Princ 𝔤 {z | ∃ i u, deg u = 0 ∧ (U i).ρ u 0 0 = z} ∧
-~~~
+In this directory, [CharacterFamilies.UnitaryFamily](UnitaryFamily.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnitaryFamily.lean](UnitaryFamily.lean#L99) at line 99
+- $\lbrace i : \mathsf{Fin} \thinspace n \rbrace$
 
-~~~lean
-theorem subquotient_iff_constituent (σ : LocalCorrespondence.Irr x n) : LocalHarmonicAnalysis.Jac.SubQ ((L0 (fam χ)).X (sz (fam χ) z)) σ.π ↔ ArtinGalois.PrincipalSeriesJacquet.Con C σ := by
-~~~
+$$
+( M : \mathsf{Matrix} \thinspace ( ( \mathsf{borel}_{2} \thinspace n ) . B \thinspace i ) \thinspace ( ( \mathsf{borel}_{2} \thinspace n ) . B \thinspace i ) \thinspace x . K )
+$$
+
+- $( a \thinspace b )$
+
+The conclusion is
+
+$$
+M . \mathsf{det} = M \thinspace a \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem det_eq
+    {i : Fin n}
+    (M : Matrix ((borel₂ n).B i) ((borel₂ n).B i) x.K)
+    (a b) :
+    M.det = M a b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConjugateFamilies"]
+    m1["UnitaryFamily"]
+    m2["Subquotient"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CharacterFamilies.ConjugateFamilies](ConjugateFamilies.lean) · [CharacterFamilies.UnitaryFamily](UnitaryFamily.lean) · [PrincipalSeries.Subquotient](../../../../GaloisFields/PadicGroups/PrincipalSeries/Subquotient.lean) · [CharacterFamilies.Main](Main.lean)
 
 ## Files here
 
@@ -55,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | BlockParameters.lean | 1 | [CharacterFamilies/Main](Main.lean) → [PrincipalBlocks/BlockParameters](../BlockParameters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

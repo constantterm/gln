@@ -16,17 +16,47 @@ One exit from this directory is [Theorems](Theorems.lean), imported by [Disc/Cha
 
 [Matrix/Theorems](Theorems.lean) → [ChangeOfGroup/Descent](../../Disc/ChangeOfGroup/Descent.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ChangeOfField.lean](ChangeOfField.lean#L217) at line 217
+## Statement of `exists_like`
 
-~~~lean
-theorem share_push_field (X Y : Submodule Kᵐᵒᵖ (ι → K)) : share (push j X) (push j Y) = Rk X Y := by
-~~~
+In this directory, [Matrix.GenericLattices](GenericLattices.lean#L254) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Module.lean](Module.lean#L171) at line 171
+- $( a : \mathsf{Matrix} \thinspace \iota \thinspace \kappa \thinspace E )$
 
-~~~lean
-theorem exists_continuous_lenTo (c : K →ᵣ R) (a : Matrix ι κ R) (s : ℝ) :
-~~~
+The conclusion is
+
+$$
+\exists c , \mathsf{Like} \thinspace a \thinspace c \land v \thinspace c = \mathsf{Mx} . v \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_like
+    (a : Matrix ι κ E) :
+    ∃ c, Like a c ∧ v c = Mx.v a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Transfer"]
+    m1["GenericLattices"]
+    m2["PoleLength"]
+    m3["Additivity"]
+    m4["Blocks"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Law.Transfer](Law/Transfer.lean) · [Matrix.GenericLattices](GenericLattices.lean) · [Law.PoleLength](Law/PoleLength.lean) · [Law.Additivity](Law/Additivity.lean) · [Law.Blocks](Law/Blocks.lean)
 
 ## Subdirectories
 
@@ -72,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Arakelov | 2 | [Matrix/ChangeOfField](ChangeOfField.lean) → [InfinitePlaces/StabiliserSymmetry](../../../Arakelov/InfinitePlaces/StabiliserSymmetry.lean) |
 | Cover | 1 | [Matrix/Theorems](Theorems.lean) → [Cover/SeriesQuotients](../../Cover/SeriesQuotients.lean) |
 | Zeros | 1 | [Matrix/Theorems](Theorems.lean) → [Lattice/Quotient](../../Zeros/Lattice/Quotient.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

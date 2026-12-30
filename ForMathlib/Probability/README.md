@@ -16,17 +16,45 @@ One exit from this directory is [FibreResampling](FibreResampling.lean), importe
 
 [Probability/FibreResampling](FibreResampling.lean) → [Family/Entropy](../../GaussianModel/AbcAndZeta/ModuloPrime/Family/Entropy.lean) → … 5 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [FibreResampling.lean](FibreResampling.lean#L75) at line 75
+## Statement of `mem_fibre`
 
-~~~lean
-theorem Uniform.entropy_pair_add_le [Fintype Θ] {S : SampleSpace → Θ} {e u : Θ → Γ}
-~~~
+In this directory, [Probability.Uniform](Uniform.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Uniform.lean](Uniform.lean#L154) at line 154
+- $\lbrace \omega \thinspace \omega^{\prime} : \Omega \rbrace$
 
-~~~lean
-theorem mul_prob_le_expect {f : Ω → ℝ} {L : ℝ} (hf : ∀ ω ∈ s, 0 ≤ f ω)
-~~~
+The conclusion is
+
+$$
+\omega^{\prime} \in s . \mathsf{fibre} \thinspace X \thinspace \omega \leftrightarrow \omega^{\prime} \in s \land X \thinspace \omega^{\prime} = X \thinspace \omega
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_fibre
+    {ω ω' : Ω} :
+    ω' ∈ s.fibre X ω ↔ ω' ∈ s ∧ X ω' = X ω
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Setoid"]
+    m1["Probability.Uniform"]
+    m2["Entropy.Uniform"]
+    m3["Model"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Combinatorics.Setoid](../Combinatorics/Setoid.lean) · [Probability.Uniform](Uniform.lean) · [Entropy.Uniform](../Entropy/Uniform.lean) · [Traces.Model](../../Reciprocity/FontaineMazur/Traces/Model.lean)
 
 ## Subdirectories
 
@@ -73,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Entropy | 2 | [Probability/Uniform](Uniform.lean) → [Entropy/Uniform](../Entropy/Uniform.lean) |
 | NumberField | 1 | [Probability/UniformLatticeBox](UniformLatticeBox.lean) → [House/SmallResidue](../NumberField/House/SmallResidue.lean) |
 | NumberTheory | 1 | [Proof/FejerKernel](Edgeworth/Proof/FejerKernel.lean) → [PrimeNumberTheorem/Tauberian](../NumberTheory/PrimeNumberTheorem/Tauberian.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

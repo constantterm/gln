@@ -16,17 +16,54 @@ One exit from this directory is [OpenInSmoothProjective](OpenInSmoothProjective.
 
 [Modifications/OpenInSmoothProjective](OpenInSmoothProjective.lean) → [SmoothProper/Main](../../EtaleCohomology/SmoothProper/Main.lean) → [SmoothProper/LFunctionMain](../../EtaleCohomology/SmoothProper/LFunctionMain.lean) → [Results/Main](../../../Main.lean) → [Results/All](../../../All.lean)
 
-From [OpenInSmoothProjective.lean](OpenInSmoothProjective.lean#L56) at line 56
+## Statement of `modification`
 
-~~~lean
-theorem modification' : FlatteningTheory.HeadChowNoeth.{0} → St_Resolution → SchemeBaseChangeLaws → St_Modification := fun chow res bc =>
-~~~
+In this directory, [Modifications.OpenInSmoothProjective](OpenInSmoothProjective.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProjectiveSpaceComparison.lean](ProjectiveSpaceComparison.lean#L21) at line 21
+- $( \mathsf{cover} : \mathbf{N1} )$
 
-~~~lean
-theorem isHProjective_iff {R : Type} [CommRing R] {X : Scheme.{0}} (f : X ⟶ Spec (.of R)) : FlatteningTheory.IsHProjective f ↔ IsProjective f := by
-~~~
+- $( \mathsf{bc} : \mathbf{N2} )$
+
+Here $\mathbf{N1}$ denotes `St_cover`, $\mathbf{N2}$ denotes `SchemeBaseChangeLaws`, $\mathbf{N3}$ denotes `St_Modification`.
+
+The conclusion is
+
+$$
+\mathbf{N3}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem modification
+    (cover : St_cover)
+    (bc : SchemeBaseChangeLaws) :
+    St_Modification
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ChowResolutionCover"]
+    m1["OpenInSmoothProjective"]
+    m2["Dimension"]
+    m3["GeometricSteps"]
+    m4["Main"]
+    m5["PoincareDuality"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Modifications.ChowResolutionCover](ChowResolutionCover.lean) · [Modifications.OpenInSmoothProjective](OpenInSmoothProjective.lean) · [SmoothProper.Dimension](../../EtaleCohomology/SmoothProper/Dimension.lean) · [Mixed.GeometricSteps](../../EtaleCohomology/Mixed/GeometricSteps.lean) · [SmoothProper.Main](../../EtaleCohomology/SmoothProper/Main.lean) · [ProperCorrespondences.PoincareDuality](../../../AllFields/ProperCorrespondences/PoincareDuality.lean)
 
 ## Files here
 
@@ -58,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllFields | 11 | [Modifications/ChowResolutionCover](ChowResolutionCover.lean) → [ProperCorrespondences/HironakaChowLemma](../../../AllFields/ProperCorrespondences/HironakaChowLemma.lean) |
 | EtaleCohomology | 6 | [Modifications/OpenInSmoothProjective](OpenInSmoothProjective.lean) → [SmoothProper/Main](../../EtaleCohomology/SmoothProper/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

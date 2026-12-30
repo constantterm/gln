@@ -16,17 +16,50 @@ One exit from this directory is [Part03](Part03.lean), imported by [GaloisCohomo
 
 [ProEllQuotient/Part03](Part03.lean) → [KummerCocycles/InertiaGenerators](../../GaloisCohomology/KummerCocycles/InertiaGenerators.lean) → … 20 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part03.lean](Part03.lean#L103) at line 103
+## Statement of `nrLEndP_inv`
 
-~~~lean
-theorem generatorCentralizerProcyclic_holds : GeneratorCentralizerProcyclic := by
-~~~
+In this directory, [ProEllQuotient.MatchedSubgroup](MatchedSubgroup.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Generators.lean](Generators.lean#L130) at line 130
+- $\lbrace e : E \rbrace$
 
-~~~lean
-theorem nrLCoreGenP_holds : FiniteInertiaGeneratorsGenerate := by
-~~~
+- $( h : \mathsf{NrLRelAt} \thinspace \pi \thinspace l \thinspace a \thinspace \mathsf{be} \thinspace e )$
+
+The conclusion is
+
+$$
+\mathsf{NrLRelAt} \thinspace \pi \thinspace l \thinspace a \thinspace \mathsf{be} \thinspace e^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nrLEndP_inv
+    {e : E}
+    (h : NrLRelAt π l a be e) :
+    NrLRelAt π l a be e⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiltrationDivisibility"]
+    m1["MatchedSubgroup"]
+    m2["InertiaMatching"]
+    m3["Part01"]
+    m4["FrobeniusConjugates"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ProEllQuotient.FiltrationDivisibility](FiltrationDivisibility.lean) · [ProEllQuotient.MatchedSubgroup](MatchedSubgroup.lean) · [ProEllQuotient.InertiaMatching](InertiaMatching.lean) · [ProEllQuotient.Part01](Part01.lean) · [ProEllQuotient.FrobeniusConjugates](FrobeniusConjugates.lean)
 
 ## Files here
 
@@ -69,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | KummerCharacters | 1 | [ProEllQuotient/InertiaMatchingLemmas](InertiaMatchingLemmas.lean) → [KummerCharacters/Statement02](../KummerCharacters/Statement02.lean) |
 | ProfiniteGroups | 1 | [ProEllQuotient/TameFrobeniusAction](TameFrobeniusAction.lean) → [LowerCentralSeries/TorsionFreeStatement](../../ProfiniteGroups/LowerCentralSeries/TorsionFreeStatement.lean) |
 | Specialization | 1 | [ProEllQuotient/Statement](Statement.lean) → [Specialization/Statement02](../Specialization/Statement02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

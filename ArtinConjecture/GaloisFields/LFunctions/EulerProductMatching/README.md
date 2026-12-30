@@ -16,17 +16,47 @@ One exit from this directory is [DualMain](DualMain.lean), imported by [LFunctio
 
 [EulerProductMatching/DualMain](DualMain.lean) → [VerticalStripBounds/FinitePlacesConclusion](../VerticalStripBounds/FinitePlacesConclusion.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DualMain.lean](DualMain.lean#L8) at line 8
+## Statement of `detOn_top`
 
-~~~lean
-theorem ArtinGalois.FamilyConductorBounds.entMatchL3_holds : ArtinGalois.FamilyConductorBounds.EntMatchL3 := by
-~~~
+In this directory, [EulerProductMatching.UnramifiedExponential](UnramifiedExponential.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L7) at line 7
+- $( A : \mathsf{Mat} \thinspace n )$
 
-~~~lean
-theorem ArtinGalois.InducedOftenGood.entMatchB_holds : ArtinGalois.InducedOftenGood.EntMatchB := by
-~~~
+The conclusion is
+
+$$
+\mathsf{detOn} \thinspace A \thinspace \top = A . \mathsf{det}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem detOn_top
+    (A : Mat n) :
+    detOn A ⊤ = A.det
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EulerProductBound"]
+    m1["UnramifiedExponential"]
+    m2["PowerSums"]
+    m3["MajorantSeries"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[RankinSelbergConvexity.EulerProductBound](../RankinSelbergConvexity/EulerProductBound.lean) · [EulerProductMatching.UnramifiedExponential](UnramifiedExponential.lean) · [EulerProductMatching.PowerSums](PowerSums.lean) · [EulerProductMatching.MajorantSeries](MajorantSeries.lean) · [RankinSelbergConvexity.Main](../RankinSelbergConvexity/Main.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | VerticalStripBounds | 2 | [EulerProductMatching/DualMain](DualMain.lean) → [VerticalStripBounds/FinitePlacesConclusion](../VerticalStripBounds/FinitePlacesConclusion.lean) |
 | FamilyEulerProduct | 1 | [EulerProductMatching/TermBound](TermBound.lean) → [FamilyEulerProduct/RootBounds](../FamilyEulerProduct/RootBounds.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

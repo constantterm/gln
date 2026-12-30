@@ -16,17 +16,44 @@ One exit from this directory is [CoordinatesAndNorms](CoordinatesAndNorms.lean),
 
 [LeafConnection/CoordinatesAndNorms](CoordinatesAndNorms.lean) → [LeafSplitting/Main](../ClosedGroupsModuloCusps/LeafSplitting/Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CoordinatesAndNorms.lean](CoordinatesAndNorms.lean#L22) at line 22
+## Statement of `leafRadius_nonneg_atEveryPrime`
 
-~~~lean
-theorem comparisonStatement_holds₂_atEveryPrime : ComparisonStatementAtEveryPrime p := by apply M1.m1_cmp_atEveryPrime'
-~~~
+In this subtree, [LevelDescent.LevelRings](LevelDescent/LevelRings.lean#L33) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L7) at line 7
+The conclusion is
 
-~~~lean
-theorem coordinateChangeSplitting_holds_atEveryPrime : CoordinateChangeSplittingAtEveryPrime p := by apply CoordinateChange₂.coordinateChangeSplitting_of_normProperties_atEveryPrime; exacts [coordinateN…
-~~~
+$$
+\forall i , 0 \le \mathsf{rd} \thinspace p \thinspace Z . R \thinspace Z . \delta \thinspace n \thinspace a \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem leafRadius_nonneg_atEveryPrime :
+    ∀ i, 0 ≤ rd p Z.R Z.δ n a i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClassSeparation"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>LeafConnection.LevelDescent.LevelRings"]
+    m2["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.LeafConnection.LevelDescent.LevelRings"]
+    m3["LeafCoboundaries"]
+    m4["BoundedGrowth"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[DirectImage.ClassSeparation](DirectImage/ClassSeparation.lean) · [LevelDescent.LevelRings](LevelDescent/LevelRings.lean) · [LevelDescent.LevelRings](../../../AbsoluteGrothendieckConjecture/LeafConnection/LevelDescent/LevelRings.lean) · [LevelDescent.LeafCoboundaries](LevelDescent/LeafCoboundaries.lean) · [LevelDescent.BoundedGrowth](LevelDescent/BoundedGrowth.lean)
 
 ## Subdirectories
 
@@ -74,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ClosedGroupsModuloCusps | 21 | [LeafConnection/CoordinatesAndNorms](CoordinatesAndNorms.lean) → [LeafSplitting/Main](../ClosedGroupsModuloCusps/LeafSplitting/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

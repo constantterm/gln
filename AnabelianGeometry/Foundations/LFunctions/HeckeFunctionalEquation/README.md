@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Functio
 
 [HeckeFunctionalEquation/Main](Main.lean) → [FunctionalEquation/Part04](../../Assembly/FunctionalEquation/Part04.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `mem_riemannRochSpace_iff_inL₄`
 
-~~~lean
-theorem heckeFunctionalEquationCoeff_of_base_of_finiteness (hBase : Base) (hFin : FunctionFieldDivisorFiniteness) : HeckeFunctionalEquationCoeff := by
-~~~
+In this directory, [HeckeFunctionalEquation.RiemannRochSpaces](RiemannRochSpaces.lean#L96) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PrincipalDivisorValues.lean](PrincipalDivisorValues.lean#L81) at line 81
+- $( D : B . \mathsf{HDiv} \thinspace \mathsf{ka} \thinspace K )$
 
-~~~lean
-theorem hecke_piE_div_inv_eq_residues {R : Type} [CommGroup R] {M : Finset (B.HPlace ka K)}
-~~~
+- $( a : K )$
+
+The conclusion is
+
+$$
+a \in B . \mathsf{LSp} \thinspace D \leftrightarrow B . \mathsf{InL} \thinspace D \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_riemannRochSpace_iff_inL₄
+    (D : B.HDiv ka K)
+    (a : K) :
+    a ∈ B.LSp D ↔ B.InL D a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HeckeStatements"]
+    m1["RiemannRochSpaces"]
+    m2["RiemannRochCardinality"]
+    m3["Dimension"]
+    m4["ReductionOfSections"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[FunctionalEquation.HeckeStatements](../FunctionalEquation/HeckeStatements.lean) · [HeckeFunctionalEquation.RiemannRochSpaces](RiemannRochSpaces.lean) · [HeckeFunctionalEquation.RiemannRochCardinality](RiemannRochCardinality.lean) · [HeckeRelations.Dimension](../../HeckeAlgebras/HeckeRelations/Dimension.lean) · [ConstantReduction.ReductionOfSections](../../Curves/ConstantReduction/ReductionOfSections.lean)
 
 ## Files here
 
@@ -74,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeckeRationality | 3 | [HeckeFunctionalEquation/PrincipalDivisorValues](PrincipalDivisorValues.lean) → [HeckeRationality/LowCoefficients](../HeckeRationality/LowCoefficients.lean) |
 | ClassFieldTheory | 2 | [HeckeFunctionalEquation/ConductorRepartitions](ConductorRepartitions.lean) → [FunctionFieldReciprocity/ExistenceUniqueness](../../ClassFieldTheory/FunctionFieldReciprocity/ExistenceUniqueness.lean) |
 | Curves | 2 | [HeckeFunctionalEquation/RiemannRochSpaces](RiemannRochSpaces.lean) → [ConstantReduction/ReductionOfSections](../../Curves/ConstantReduction/ReductionOfSections.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [CentralAction](CentralAction.lean), imported by
 
 [PatchedCohomology/CentralAction](CentralAction.lean) → [Reciprocity/WeightStatements](../../Assembly/Reciprocity/WeightStatements.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CentralAction.lean](CentralAction.lean#L11) at line 11
+## Statement of `tr_eq`
 
-~~~lean
-theorem central_element_acts_through_ring_element : Classicality.T.CentralElementsAction := by
-~~~
+In this directory, [PatchedCohomology.DiagonalUnitDecomposition](DiagonalUnitDecomposition.lean#L387) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InvariantRingAction.lean](InvariantRingAction.lean#L216) at line 216
+- $( k : \mathbb{N} )$
 
-~~~lean
-theorem occurrence_zero_holds : ChangeOfWeight.T.PatchedFibreOccurrence := occ0_of_opGen ChangeOfWeight.T.opGen_holds
-~~~
+- $( h : \mathsf{opF} \thinspace M \thinspace ( k + 1 ) \le \mathsf{opF} \thinspace M \thinspace k )$
+
+The conclusion is
+
+$$
+\mathsf{qHom} \thinspace M \thinspace h = M . \mathsf{tr} \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tr_eq
+    (k : ℕ)
+    (h : opF M (k + 1) ≤ opF M k) :
+    qHom M h = M.tr k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["DiagonalUnit<br/>Decomposition"]
+    m2["Defs"]
+    m3["FiniteSlopeFunctor"]
+    m4["BinomialInterpolation"]
+    m5["UnipotentKernel"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CochainTowers.Statements](../../HomologicalAlgebra/CochainTowers/Statements.lean) · [PatchedCohomology.DiagonalUnitDecomposition](DiagonalUnitDecomposition.lean) · [Towers.Defs](../../HomologicalAlgebra/Towers/Defs.lean) · [Patching.FiniteSlopeFunctor](../../Families/Patching/FiniteSlopeFunctor.lean) · [Classicality.BinomialInterpolation](../../Families/Classicality/BinomialInterpolation.lean) · [SiegelParabolic.UnipotentKernel](../../AutomorphicForms/SiegelParabolic/UnipotentKernel.lean)
 
 ## Files here
 
@@ -67,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InducedModules | 3 | [PatchedCohomology/DiagonalUnitDecomposition](DiagonalUnitDecomposition.lean) → [InducedModules/LevelLemma](../InducedModules/LevelLemma.lean) |
 | Assembly | 2 | [PatchedCohomology/CentralAction](CentralAction.lean) → [Reciprocity/WeightStatements](../../Assembly/Reciprocity/WeightStatements.lean) |
 | CosetSums | 1 | [PatchedCohomology/DiagonalUnitDecomposition](DiagonalUnitDecomposition.lean) → [CosetSums/IwahoriBernsteinCommutation](../CosetSums/IwahoriBernsteinCommutation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

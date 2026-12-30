@@ -16,17 +16,51 @@ One exit from this directory is [MackeyInduction](MackeyInduction.lean), importe
 
 [AcyclicModules/MackeyInduction](MackeyInduction.lean) → [HomologicalDimension/Main](../HomologicalDimension/Main.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MackeyInduction.lean](MackeyInduction.lean#L261) at line 261
+## Statement of `ind_apply`
 
-~~~lean
-theorem ArtinAllFieldsProofs.Dim.mackeyInd_holds : ArtinAllFieldsProofs.Dim.MackeyInd := by
-~~~
+In this directory, [AcyclicModules.NormsAugmentation](NormsAugmentation.lean#L148) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DimensionShifting.lean](DimensionShifting.lean#L70) at line 70
+- $( g : F )$
 
-~~~lean
-theorem ArtinAllFieldsProofs.Dim.shiftUp_holds : ArtinAllFieldsProofs.Dim.ShiftUp := by
-~~~
+- $( f : F \to A )$
+
+- $( k : F )$
+
+The conclusion is
+
+$$
+\mathsf{ind} \thinspace F \thinspace A \thinspace g \thinspace f \thinspace k = f \thinspace ( g^{-1} \cdot k )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ind_apply
+    (g : F)
+    (f : F → A)
+    (k : F) :
+    ind F A g f k = f (g⁻¹ * k)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LowDegreeChains"]
+    m1["NormsAugmentation"]
+    m2["PrimeCyclicQuotient"]
+    m3["NakayamaRim"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[AcyclicModules.LowDegreeChains](LowDegreeChains.lean) · [AcyclicModules.NormsAugmentation](NormsAugmentation.lean) · [AcyclicModules.PrimeCyclicQuotient](PrimeCyclicQuotient.lean) · [AcyclicModules.NakayamaRim](NakayamaRim.lean)
 
 ## Files here
 
@@ -59,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HomologicalDimension | 3 | [AcyclicModules/DimensionShifting](DimensionShifting.lean) → [HomologicalDimension/Main](../HomologicalDimension/Main.lean) |
 | PermutationResolutions | 1 | [AcyclicModules/MackeyInduction](MackeyInduction.lean) → [PermutationResolutions/OrbitShapiro](../PermutationResolutions/OrbitShapiro.lean) |
 | TensorInduction | 1 | [AcyclicModules/MackeyInduction](MackeyInduction.lean) → [TensorInduction/SignedPermutationModules](../TensorInduction/SignedPermutationModules.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

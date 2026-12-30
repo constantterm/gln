@@ -16,17 +16,49 @@ One exit from this directory is [Basic](Basic.lean), imported by [ForMathlib/Hei
 
 [AbsoluteValue/Basic](Basic.lean) → [Height/Roots](../../Height/Roots.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L118) at line 118
+## Statement of `mem_valuationSubring`
 
-~~~lean
-theorem _root_.IsNonarchimedean.absoluteValue_comp {F : Type*} [Field F] (hv : IsNonarchimedean v)
-~~~
+In this directory, [AbsoluteValue.Basic](Basic.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Real.lean](Real.lean#L85) at line 85
+- $\lbrace a : K \rbrace$
 
-~~~lean
-theorem _root_.Valuation.IsGaussFamily.exists_map_eq_map_algebraMap_of_isAlgebraic [IsAlgClosed L]
-~~~
+Here $\mathbf{N1}$ denotes `valuationSubring`.
+
+The conclusion is
+
+$$
+a \in v . \mathbf{N1} \thinspace \mathsf{hv} \leftrightarrow v \thinspace a \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_valuationSubring
+    {a : K} :
+    a ∈ v.valuationSubring hv ↔ v a ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Congruence"]
+    m1["Basic"]
+    m2["Real"]
+    m3["Roots"]
+    m4["AbsoluteValue"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Valuation.Congruence](../Congruence.lean) · [AbsoluteValue.Basic](Basic.lean) · [AbsoluteValue.Real](Real.lean) · [Height.Roots](../../Height/Roots.lean) · [Place.AbsoluteValue](../../NumberField/Place/AbsoluteValue.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaussianModel | 2 | [AbsoluteValue/ValuativeCriteria](ValuativeCriteria.lean) → [OneDenominator/ClearingDenominators](../../../GaussianModel/AbcAndZeta/WittVanishing/OneDenominator/ClearingDenominators.lean) |
 | NumberField | 2 | [AbsoluteValue/Basic](Basic.lean) → [Place/AbsoluteValue](../../NumberField/Place/AbsoluteValue.lean) |
 | Height | 1 | [AbsoluteValue/Basic](Basic.lean) → [Height/Roots](../../Height/Roots.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

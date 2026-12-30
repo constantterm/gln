@@ -16,17 +16,50 @@ One exit from this directory is [ExhaustedBases](ExhaustedBases.lean), imported 
 
 [CoverTower/ExhaustedBases](ExhaustedBases.lean) → [MainTheorem/ChoicesExist](../../MainTheorem/ChoicesExist.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ExhaustedBases.lean](ExhaustedBases.lean#L103) at line 103
+## Statement of `fixesMembers_iff`
 
-~~~lean
-theorem exists_rising (abs : LanglandsGroupTheory.IsAbsolute W) (true : Λ.IsTrue (Fast.ordinary L n)) (frob : AreFrobenius Λ Fr) (rank : 2 ≤ frank n) (B : Total.Bases n) {m}
-~~~
+In this directory, [CoverTower.Exhaustion](Exhaustion.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TowerLevels.lean](TowerLevels.lean#L66) at line 66
+- $\lbrace f \rbrace$
 
-~~~lean
-theorem exists_towerLevels (frob : AreFrobenius Λ Fr) (rank : 2 ≤ frank n) (B : Total.Bases n) {m} (uses : ∀ s ∈ 𝓖.sights, s.UsesOnly m) (left : 𝓖.SeesLegs) (right : 𝓗.SeesLegs)
-~~~
+- $( r : \mathsf{Maass} . \mathsf{Legs} . \mathsf{Restricts} \thinspace W \thinspace M \thinspace f )$
+
+The conclusion is
+
+$$
+\mathsf{FixesMembers} \thinspace W \thinspace z \thinspace M . \mathsf{field} \leftrightarrow f \thinspace z = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fixesMembers_iff
+    {f}
+    (r : Maass.Legs.Restricts W M f) :
+    FixesMembers W z M.field ↔ f z = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompatibleEquations"]
+    m1["Exhaustion"]
+    m2["CoverTower"]
+    m3["ExhaustedBases"]
+    m4["Groups"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[CoverTower.CompatibleEquations](CompatibleEquations.lean) · [CoverTower.Exhaustion](Exhaustion.lean) · [Fibres.CoverTower](../../Fibres/CoverTower.lean) · [CoverTower.ExhaustedBases](ExhaustedBases.lean) · [Tower.Groups](../../PiecesTheorem/Comparison/Tower/Groups.lean)
 
 ## Files here
 
@@ -75,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FinerCover | 3 | [CoverTower/IntersectionScaling](IntersectionScaling.lean) → [FinerCover/CompositumMaps](../FinerCover/CompositumMaps.lean) |
 | FarBound | 1 | [CoverTower/SurfaceBands](SurfaceBands.lean) → [Majorant/Flat](../../FarBound/Local/Subquotient/Boxes/Majorant/Flat.lean) |
 | Fibres | 1 | [CoverTower/Main](Main.lean) → [Fibres/CoverTower](../../Fibres/CoverTower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

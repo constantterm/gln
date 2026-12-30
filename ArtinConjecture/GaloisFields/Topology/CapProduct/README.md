@@ -16,17 +16,47 @@ One exit from this directory is [HadamardLabels](HadamardLabels.lean), imported 
 
 [CapProduct/HadamardLabels](HadamardLabels.lean) → [Assembly/Automorphic](../../../SolubleLayers/LinearMethod/Assembly/Automorphic.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HadamardLabels.lean](HadamardLabels.lean#L59) at line 59
+## Statement of `ptγ_mul`
 
-~~~lean
-theorem split_join (h1 : LabelledCapsHomologous) (h2 : HadamardShortLatticeVectorsSubspace) : ArtinGalois.FineFundamentalChainCap.LabelledCapFine := labelledCapFine_of_labelChange_prism_hadamard h1 pris…
-~~~
+In this directory, [CapProduct.PrismIdentity](PrismIdentity.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Labels.lean](Labels.lean#L6) at line 6
+- $( g \thinspace \gamma : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace K )$
 
-~~~lean
-theorem ArtinGalois.FineFundamentalChainCap.labelledCapOfFine_holds : ArtinGalois.FineFundamentalChainCap.LabelledCapOfFine := by
-~~~
+The conclusion is
+
+$$
+\mathsf{pt} \gamma \thinspace X \thinspace ( g \cdot \gamma ) = X . \mathsf{act} \thinspace g \thinspace ( \mathsf{pt} \gamma \thinspace X \thinspace \gamma )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ptγ_mul
+    (g γ : GL (Fin N) K) :
+    ptγ X (g * γ) = X.act g (ptγ X γ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PrismCochain"]
+    m1["PrismIdentity"]
+    m2["PrismCombinatorics"]
+    m3["RelativeCycle"]
+    m4["HadamardLabels"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CapProduct.PrismCochain](PrismCochain.lean) · [CapProduct.PrismIdentity](PrismIdentity.lean) · [CapProduct.PrismCombinatorics](PrismCombinatorics.lean) · [RelativeHomology.RelativeCycle](../RelativeHomology/RelativeCycle.lean) · [CapProduct.HadamardLabels](HadamardLabels.lean)
 
 ## Files here
 
@@ -71,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 3 | [CapProduct/CycleGeometry](CycleGeometry.lean) → [RelativeCycles/AlternatingCochains](../../../SolubleLayers/LinearMethod/RelativeCycles/AlternatingCochains.lean) |
 | Assembly | 2 | [CapProduct/PoincareDuality](PoincareDuality.lean) → [LocallySymmetricSpaces/CapPoincareDuality](../../Assembly/LocallySymmetricSpaces/CapPoincareDuality.lean) |
 | ChainPullback | 1 | [CapProduct/CycleGeometry](CycleGeometry.lean) → [ChainPullback/FibreSums](../ChainPullback/FibreSums.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

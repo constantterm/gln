@@ -16,17 +16,53 @@ One exit from this directory is [Part02](Part02.lean), imported by [ProfiniteGro
 
 [LemmasTau/Part02](Part02.lean) → [ProfiniteCompletion/AssemblyPart01](../../ProfiniteGroups/ProfiniteCompletion/AssemblyPart01.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part02.lean](Part02.lean#L91) at line 91
+## Statement of `forall_fv_ne_zero_iff`
 
-~~~lean
-theorem deltaClauseSeven_holds : deltaClauseSeven := by
-~~~
+In this directory, [LemmasTau.Part06](Part06.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L57) at line 57
+- $( t : \mathbb{C} )$
 
-~~~lean
-theorem deltaClauseOne_holds : deltaClauseOne := by
-~~~
+- $( \mathsf{ht} : t \notin \iota \thinspace^{\prime \prime} \thinspace ( D . S : \mathsf{Set} \thinspace K ) )$
+
+- $( p : \mathbb{C} )$
+
+The conclusion is
+
+$$
+( \forall g \in D . \mathsf{SurfaceFormSet} , \mathsf{fv} \thinspace \iota \thinspace g \thinspace ( t , p ) \ne 0 ) \leftrightarrow \forall j , p \ne D . u \thinspace \iota \thinspace j \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem forall_fv_ne_zero_iff
+    (t : ℂ)
+    (ht : t ∉ ι '' (D.S : Set K))
+    (p : ℂ) :
+    (∀ g ∈ D.SurfaceFormSet, fv ι g (t, p) ≠ 0) ↔ ∀ j, p ≠ D.u ι j t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part02"]
+    m1["Part06"]
+    m2["AssemblyPart01"]
+    m3["Part05"]
+    m4["AssemblyPart02"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[LoopRelations.Part02](../../FundamentalGroups/LoopRelations/Part02.lean) · [LemmasTau.Part06](Part06.lean) · [ProfiniteCompletion.AssemblyPart01](../../ProfiniteGroups/ProfiniteCompletion/AssemblyPart01.lean) · [LemmasTau.Part05](Part05.lean) · [ProfiniteCompletion.AssemblyPart02](../../ProfiniteGroups/ProfiniteCompletion/AssemblyPart02.lean)
 
 ## Files here
 
@@ -60,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProfiniteGroups | 7 | [LemmasTau/Part01](Part01.lean) → [ProfiniteCompletion/AssemblyPart01](../../ProfiniteGroups/ProfiniteCompletion/AssemblyPart01.lean) |
 | EllipticCurves | 1 | [LemmasTau/Part01](Part01.lean) → [Uniformization/Part07](../../EllipticCurves/Uniformization/Part07.lean) |
 | LemmasPhi | 1 | [LemmasTau/Part02](Part02.lean) → [LemmasPhi/Part06](../LemmasPhi/Part06.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

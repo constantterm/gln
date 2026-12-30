@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicCount
 
 [CountingPlaces/Main](Main.lean) → [Count/Places](../../RankInduction/AutomorphicCount/Count/Places.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `galois_rt_eq_or_eq_neg`
 
-~~~lean
-theorem placesY : PlacesY := by
-~~~
+In this directory, [CountingPlaces.LocalField](LocalField.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PlacesAboveP.lean](PlacesAboveP.lean#L211) at line 211
+$$
+( s : \mathbf{N1}_{2} \thinspace p )
+$$
 
-~~~lean
-theorem residueCard_place_eq_prime_sq (hk : IsGround C k) (g : 𝔾 p) : (SymplecticTransfer.qv (placeUnder₉ C k g) : ℝ) = (p : ℝ) ^ 2 := by
-~~~
+Here $\mathbf{N1}$ denotes `PadicAbsoluteGaloisGroup`.
+
+The conclusion is
+
+$$
+s \thinspace ( \mathsf{rt} \thinspace B ) = \mathsf{rt} \thinspace B \lor s \thinspace ( \mathsf{rt} \thinspace B ) = - \mathsf{rt} \thinspace B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem galois_rt_eq_or_eq_neg
+    (s : PadicAbsoluteGaloisGroup₂ p) :
+    s (rt B) = rt B ∨ s (rt B) = -rt B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LimitFieldLemmas"]
+    m1["LocalField"]
+    m2["DomainFamiliesDefs"]
+    m3["LocalClassFieldTheory"]
+    m4["PlacesAboveP"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LinearMethod.LimitFieldLemmas](../../../SolubleLayers/LinearMethod/LimitFieldLemmas.lean) · [CountingPlaces.LocalField](LocalField.lean) · [Automorphy.DomainFamiliesDefs](../../../AllFields/EveryField/Automorphy/DomainFamiliesDefs.lean) · [LinearMethod.LocalClassFieldTheory](../../../SolubleLayers/LinearMethod/LocalClassFieldTheory.lean) · [CountingPlaces.PlacesAboveP](PlacesAboveP.lean)
 
 ## Files here
 
@@ -58,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 1 | [CountingPlaces/Main](Main.lean) → [Count/Places](../../RankInduction/AutomorphicCount/Count/Places.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

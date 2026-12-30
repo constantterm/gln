@@ -16,17 +16,50 @@ One exit from this directory is [StabiliserLogarithm](StabiliserLogarithm.lean),
 
 [MatrixExponential/StabiliserLogarithm](StabiliserLogarithm.lean) → [SpecialPoints/Density](../../ModuliSpaces/SpecialPoints/Density.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [StabiliserLogarithm.lean](StabiliserLogarithm.lean#L120) at line 120
+## Statement of `exists_log`
 
-~~~lean
-theorem exists_log_stab (F : Type) [RCLike F] (g : ℕ) (J : Type) [Fintype J] [DecidableEq J] :
-~~~
+In this directory, [MatrixExponential.Logarithm](Logarithm.lean#L228) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Logarithm.lean](Logarithm.lean#L228) at line 228
+- $\lbrace T : \mathsf{Mat} \thinspace F \thinspace n \rbrace$
 
-~~~lean
-theorem exists_log {T : Mat F n} (h : nm (T - 1) ≤ 1 / 8) :
-~~~
+- $( h : \mathsf{nm} \thinspace ( T - 1 ) \le 1 / 8 )$
+
+The conclusion is
+
+$$
+\exists Y , \mathsf{NormedSpace} . \mathsf{exp} \thinspace Y = T \land \mathsf{nm} \thinspace Y \le 2 \cdot \mathsf{nm} \thinspace ( T - 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_log
+    {T : Mat F n}
+    (h : nm (T - 1) ≤ 1 / 8) :
+    ∃ Y, NormedSpace.exp Y = T ∧ nm Y ≤ 2 * nm (T - 1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LieAlgebraBasis"]
+    m1["Logarithm"]
+    m2["StabiliserLogarithm"]
+    m3["TensorDerivation"]
+    m4["DiscExpansion"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[StabilizerOrbits.LieAlgebraBasis](../../RealGroups/StabilizerOrbits/LieAlgebraBasis.lean) · [MatrixExponential.Logarithm](Logarithm.lean) · [MatrixExponential.StabiliserLogarithm](StabiliserLogarithm.lean) · [MatrixExponential.TensorDerivation](TensorDerivation.lean) · [SymplecticFrames.DiscExpansion](../../RealGroups/SymplecticFrames/DiscExpansion.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RealGroups | 5 | [MatrixExponential/Logarithm](Logarithm.lean) → [SymplecticFrames/DiscExpansion](../../RealGroups/SymplecticFrames/DiscExpansion.lean) |
 | Analysis | 1 | [MatrixExponential/StabiliserLogarithm](StabiliserLogarithm.lean) → [ComplexEstimates/PropagationOfSmallness](../../Analysis/ComplexEstimates/PropagationOfSmallness.lean) |
 | ModuliSpaces | 1 | [MatrixExponential/StabiliserLogarithm](StabiliserLogarithm.lean) → [SpecialPoints/Density](../../ModuliSpaces/SpecialPoints/Density.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

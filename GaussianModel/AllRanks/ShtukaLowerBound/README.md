@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AllRanks/Moderat
 
 [ShtukaLowerBound/Main](Main.lean) → [ModeratePlaces/ShtukaField](../ModeratePlaces/ShtukaField.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L49) at line 49
+## Statement of `masses_edges`
 
-~~~lean
-theorem Setting.num_act (𝓖 : Setting L n) {h : GL (Fin n) 𝔸} (lin : h ∈ linearGL n) (Δ : Fin (2 * frank n) → Val (Exponent n) → ℝ) (p : ∀ i, IsPolytope (Δ i)) :
-~~~
+In this directory, [ShtukaLowerBound.TwoFarCycles](TwoFarCycles.lean#L63) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Preliminaries.lean](Preliminaries.lean#L11) at line 11
+- $( e : \mathsf{Fin} \thinspace m \to \mathsf{Exponent} \thinspace n )$
 
-~~~lean
-structure FarData (m : ℕ) where
-~~~
+The conclusion is
+
+$$
+\exists b , \forall R \ge 1 , \forall j , \mathsf{masses} \thinspace ( \mathsf{edges} \thinspace e \thinspace R \thinspace j ) \le b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem masses_edges
+    (e : Fin m → Exponent n) :
+    ∃ b, ∀ R ≥ 1, ∀ j, masses (edges e R j) ≤ b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Preliminaries"]
+    m1["TwoFarCycles"]
+    m2["VolumeGrowth"]
+    m3["Heights"]
+    m4["DeterminantScaling"]
+    m5["LineHeightVolume"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ShtukaLowerBound.Preliminaries](Preliminaries.lean) · [ShtukaLowerBound.TwoFarCycles](TwoFarCycles.lean) · [FarCycle.VolumeGrowth](FarCycle/VolumeGrowth.lean) · [CountingFunctions.Heights](../CountingFunctions/Heights.lean) · [ShtukaLowerBound.DeterminantScaling](DeterminantScaling.lean) · [ShtukaLowerBound.LineHeightVolume](LineHeightVolume.lean)
 
 ## Subdirectories
 
@@ -87,5 +119,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Base | 2 | [ShtukaLowerBound/LegHeights](LegHeights.lean) → [Base/BoundedHeights](../Base/BoundedHeights.lean) |
 | Volume | 2 | [ShtukaLowerBound/SpanFlows](SpanFlows.lean) → [Volume/VolumeGrowth](../Volume/VolumeGrowth.lean) |
 | Growth | 1 | [ShtukaLowerBound/Preliminaries](Preliminaries.lean) → [Growth/Tame](../Growth/Tame.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

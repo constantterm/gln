@@ -16,17 +16,45 @@ One exit from this directory is [LefschetzCongruence/Lefschetz/Main](LefschetzCo
 
 [Lefschetz/Main](LefschetzCongruence/Lefschetz/Main.lean) → [Assembly/PatchedChains](../Assembly/PatchedChains.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [LefschetzCongruence/Lefschetz/Main.lean](LefschetzCongruence/Lefschetz/Main.lean#L10) at line 10
+## Statement of `exists_compl`
 
-~~~lean
-theorem TraceOperator.congruence (H : TraceOperator p κ) (h2 : p ≠ 2) : TraceCongruence p κ := by
-~~~
+In this subtree, [KTheory.IdempotentSemiring](LefschetzCongruence/KTheory/IdempotentSemiring.lean#L114) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main/Statement.lean](Main/Statement.lean#L7) at line 7
+- $( a : V \thinspace R )$
 
-~~~lean
-structure _root_.ArtinAllFields.Fld.Lev.HasStep {F F' : Fld E} (S : F.Lev) (S' : F'.Lev) (ψ : F.G → ZMod p) : Prop where
-~~~
+The conclusion is
+
+$$
+\exists ( b : V \thinspace R ) \thinspace ( n : \mathbb{N} ) , a + b = n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_compl
+    (a : V R) :
+    ∃ (b : V R) (n : ℕ), a + b = n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["IdempotentSemiring"]
+    m2["CocycleLineBundles"]
+    m3["MilnorSquares"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[KTheory.Defs](LefschetzCongruence/KTheory/Defs.lean) · [KTheory.IdempotentSemiring](LefschetzCongruence/KTheory/IdempotentSemiring.lean) · [KTheory.CocycleLineBundles](LefschetzCongruence/KTheory/CocycleLineBundles.lean) · [KTheory.MilnorSquares](LefschetzCongruence/KTheory/MilnorSquares.lean)
 
 ## Subdirectories
 
@@ -67,5 +95,3 @@ structure _root_.ArtinAllFields.Fld.Lev.HasStep {F F' : Fld E} (S : F.Lev) (S' :
 | PatchedComplexes | 18 | [Main/Assembly](Main/Assembly.lean) → [PatchedChains/Assembly](../PatchedComplexes/PatchedChains/Assembly.lean) |
 | EveryField | 15 | [Units/FullLevel](Units/FullLevel.lean) → [PatchedComplexes/FixedField](../EveryField/PatchedComplexes/FixedField.lean) |
 | GammaSpaces | 15 | [TraceTheorem/Statements](LefschetzCongruence/TraceTheorem/Statements.lean) → [Equivariant/Trace](../GammaSpaces/Equivariant/Trace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

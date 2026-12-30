@@ -16,17 +16,45 @@ One exit from this directory is [NeatLatticeStabilisers](NeatLatticeStabilisers.
 
 [Epsilon/NeatLatticeStabilisers](NeatLatticeStabilisers.lean) → [OrdinaryChains/Epsilon](../Epsilon.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [NeatLatticeStabilisers.lean](NeatLatticeStabilisers.lean#L109) at line 109
+## Statement of `other_side`
 
-~~~lean
-theorem finite_classes (o : IsOpen (U : Set (GA K N))) : ∃ T : Finset (GA K N), ∀ a, ∃ γ, ∃ u ∈ U, X.emb γ * a * u ∈ T := by
-~~~
+In this directory, [Epsilon.RootsOfUnity](RootsOfUnity.lean#L174) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RootsOfUnity.lean](RootsOfUnity.lean#L179) at line 179
+- $( \mathsf{hv} : v \in \mathsf{wild} \thinspace p \thinspace K )$
 
-~~~lean
-theorem sum_side [IsTotallyComplex K] (hT : ∀ v ∈ wild p K, v ∈ T ↔ θ - 1 ∈ v.asIdeal) :
-~~~
+The conclusion is
+
+$$
+- \theta - 1 \in v . \mathsf{asIdeal} \leftrightarrow \theta - 1 \notin v . \mathsf{asIdeal}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem other_side
+    (hv : v ∈ wild p K) :
+    -θ - 1 ∈ v.asIdeal ↔ θ - 1 ∉ v.asIdeal
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Norm"]
+    m1["RootsOfUnity"]
+    m2["Epsilon"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Epsilon.Norm](Norm.lean) · [Epsilon.RootsOfUnity](RootsOfUnity.lean) · [OrdinaryChains.Epsilon](../Epsilon.lean) · [FiniteGeneration.Main](../../../EveryField/PatchedComplexes/FiniteGeneration/Main.lean)
 
 ## Files here
 
@@ -58,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryField | 2 | [Epsilon/Norm](Norm.lean) → [AlgebraicCoefficients/EmbeddingExtension](../../../EveryField/PatchedComplexes/CuspForms/AlgebraicCoefficients/EmbeddingExtension.lean) |
 | Lifts | 1 | [Epsilon/NeatLatticeStabilisers](NeatLatticeStabilisers.lean) → [Control/CongruenceSubgroupHomology](../../../Lifts/Classicality/Control/CongruenceSubgroupHomology.lean) |
 | ZetaOperator | 1 | [Epsilon/Norm](Norm.lean) → [ResidueFormula/LatticeCompositionStep](../../ZetaOperator/ResidueFormula/LatticeCompositionStep.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

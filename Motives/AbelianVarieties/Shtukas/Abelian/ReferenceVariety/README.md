@@ -16,17 +16,49 @@ One exit from this directory is [Approximation/Defs](Approximation/Defs.lean), i
 
 [Approximation/Defs](Approximation/Defs.lean) → [HilbertIrreducibility/Branches](../../../HilbertIrreducibility/Branches.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Approximation/Defs.lean](Approximation/Defs.lean#L66) at line 66
+## Statement of `mem_G`
 
-~~~lean
-theorem classes_iff {P : (σ → ℤ) → Prop} : (∀ᶠ t in classes σ, P t) ↔
-~~~
+In this directory, [ReferenceVariety.RepresentationOrder](RepresentationOrder.lean#L278) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Approximation/Bertini.lean](Approximation/Bertini.lean#L158) at line 158
+- $\lbrace \sigma : \mathsf{GalQ} \rbrace$
 
-~~~lean
-theorem exists_line {P : (MvPolynomial σ k)[X]} (mo : P.Monic) (ir : Irreducible P) : ∃ a b, Irreducible (P.map (line a b)) := by
-~~~
+The conclusion is
+
+$$
+\sigma \in A . G \leftrightarrow \sigma \in V . H \land \sigma \thinspace \circ A . x = A . x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_G
+    {σ : GalQ} :
+    σ ∈ A.G ↔ σ ∈ V.H ∧ σ ∘ A.x = A.x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClassicalStatements"]
+    m1["RepresentationOrder"]
+    m2["Prime"]
+    m3["SmallIntegerTraces"]
+    m4["EmptyFibre"]
+    m5["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ReferenceVariety.ClassicalStatements](ClassicalStatements.lean) · [ReferenceVariety.RepresentationOrder](RepresentationOrder.lean) · [Abelian.Prime](../Prime.lean) · [Galois.SmallIntegerTraces](../../Galois/SmallIntegerTraces.lean) · [Approximation.EmptyFibre](Approximation/EmptyFibre.lean) · [ReferenceVariety.Defs](Defs.lean)
 
 ## Subdirectories
 
@@ -83,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Order | 2 | [ReferenceVariety/ResidueFrobeniusFixedNumbers](ResidueFrobeniusFixedNumbers.lean) → [CanonicalLifts/Main](../Order/CanonicalLifts/Main.lean) |
 | Main.lean | 1 | [ReferenceVariety/Main](Main.lean) → [Abelian/Main](../Main.lean) |
 | Vectors | 1 | [ReferenceVariety/Defs](Defs.lean) → [Vectors/Defs](../Vectors/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

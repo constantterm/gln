@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [FrameLattice/Main](Main.lean) → [LeafFromCurves/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `exists_map_inc_of_integral_matrix`
 
-~~~lean
-theorem latticeStatement_holds (p : ℕ) [Fact p.Prime] : LatticeStatement p := by
-~~~
+In this directory, [FrameLattice.LatticeIntegralMatrices](LatticeIntegralMatrices.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LatticeSpan.lean](LatticeSpan.lean#L47) at line 47
+- $( M : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace h ) \thinspace ( \mathsf{Fin} \thinspace h ) \thinspace ( \mathsf{WittVector} \thinspace p \thinspace E ) )$
 
-~~~lean
-theorem thetaColumns_mem_of_frame (T : Tilt p K E) (LL : Submodule K (Fin h → K))
-~~~
+- $( \mathsf{hM} : \mathbf{N1} \thinspace p \thinspace M )$
+
+Here $\mathbf{N1}$ denotes `HasIntegralWittEntries`, $\mathbf{N2}$ denotes `WittVectorUnitBall`.
+
+The conclusion is
+
+$$
+\exists M^{\prime} : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace h ) \thinspace ( \mathsf{Fin} \thinspace h ) \thinspace ( \mathbf{N2} \thinspace p \thinspace E ) , M = M^{\prime} . \mathsf{map} \thinspace ( \mathsf{inc} \thinspace p \thinspace E )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_map_inc_of_integral_matrix
+    (M : Matrix (Fin h) (Fin h) (WittVector p E))
+    (hM : HasIntegralWittEntries p M) :
+    ∃ M' : Matrix (Fin h) (Fin h) (WittVectorUnitBall p E), M = M'.map (inc p E)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LatticesAreFree"]
+    m1["LatticeIntegralMatrices"]
+    m2["LatticeVectors"]
+    m3["LatticeSpan"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[FrameLattice.LatticesAreFree](LatticesAreFree.lean) · [FrameLattice.LatticeIntegralMatrices](LatticeIntegralMatrices.lean) · [FrameLattice.LatticeVectors](LatticeVectors.lean) · [FrameLattice.LatticeSpan](LatticeSpan.lean)
 
 ## Files here
 
@@ -55,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [FrameLattice/Main](Main.lean) → [LeafFromCurves/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [Part02](Part02.lean), imported by [UniversalFam
 
 [Arithmetic/Part02](Part02.lean) → [ArithmeticHypotheses/Part01](../ArithmeticHypotheses/Part01.lean) → … 9 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Part02.lean](Part02.lean#L11) at line 11
+## Statement of `ex_eq`
 
-~~~lean
-abbrev Mx (r : ℕ) := {p : Fin r × Fin r // p.1 ≤ p.2}
-~~~
+In a related module on the import path, [GaloisAction.Basic](../../Siegel/GaloisAction/Basic.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L33) at line 33
+- $\lbrace a \thinspace b : \mathbb{C} \rbrace$
 
-~~~lean
-structure Dm (g n : ℕ) where
-~~~
+- $( h : \mathsf{ex} \thinspace a = \mathsf{ex} \thinspace b )$
+
+The conclusion is
+
+$$
+\exists n : \mathbb{Z} , a = b + n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex_eq
+    {a b : ℂ}
+    (h : ex a = ex b) :
+    ∃ n : ℤ, a = b + n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Basic"]
+    m2["Part01"]
+    m3["Statement"]
+    m4["Part02"]
+    m5["Main"]
+    m0 --> m1
+    m0 --> m2
+    m3 --> m2
+    m2 --> m4
+    m1 --> m5
+```
+
+[Siegel.Defs](../../Siegel/Defs.lean) · [GaloisAction.Basic](../../Siegel/GaloisAction/Basic.lean) · [Arithmetic.Part01](Part01.lean) · [UniversalFamily.Statement](../Statement.lean) · [Arithmetic.Part02](Part02.lean) · [PeriodMatrixEstimates.Main](../../SiegelEffective/PeriodMatrixEstimates/Main.lean)
 
 ## Files here
 
@@ -54,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ArithmeticHypotheses | 2 | [Arithmetic/Part02](Part02.lean) → [ArithmeticHypotheses/Part01](../ArithmeticHypotheses/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [ExtensionBijection](ExtensionBijection.lean), i
 
 [Assembly/ExtensionBijection](ExtensionBijection.lean) → [CurveGroupIsomorphisms/Main](../Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ExtensionBijection.lean](ExtensionBijection.lean#L59) at line 59
+## Statement of `card_places_eq_of_curveQuotient`
 
-~~~lean
-theorem curveUniqueness_of_quotientIsomorphism {c : Prop} (hQ : IsomOfNoFurtherPExtension p c) : Uniq p c := by
-~~~
+In this directory, [Assembly.ExtensionBijection](ExtensionBijection.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GermsToIsomorphisms.lean](GermsToIsomorphisms.lean#L30) at line 30
+$$
+( h : \mathsf{IsQuotW} \thinspace p \thinspace \pi . \mathsf{ker} . \mathsf{subtype} \thinspace \pi \thinspace x \thinspace g \thinspace M \thinspace b \thinspace S \thinspace \rho \thinspace a \thinspace \varepsilon \thinspace \Phi )
+$$
 
-~~~lean
-theorem curveIsomorphism_of_germIsomorphism {c : Prop} (hI : IsomOverOpenSubgroupFromFields p c) : Isom p c := by
-~~~
+The conclusion is
+
+$$
+S . \mathsf{card} = n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem card_places_eq_of_curveQuotient
+    (h : IsQuotW p π.ker.subtype π x g M b S ρ a ε Φ) :
+    S.card = n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["ExtensionBijection"]
+    m2["VertexIsomorphisms"]
+    m3["Main"]
+    m4["TowerIsomorphisms"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[CurveGroupIsomorphisms.Statement](../Statement.lean) · [Assembly.ExtensionBijection](ExtensionBijection.lean) · [InducedIsomorphisms.VertexIsomorphisms](../../NodalCurves/InducedIsomorphisms/VertexIsomorphisms.lean) · [CurveGroupIsomorphisms.Main](../Main.lean) · [CurveIsomorphisms.TowerIsomorphisms](../../NodalDataProfiniteIntegers/CurveIsomorphisms/TowerIsomorphisms.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 1 | [Assembly/GermsToIsomorphisms](GermsToIsomorphisms.lean) → [Assembly/GermsToIsomorphisms](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/CurveGroupIsomorphisms/Assembly/GermsToIsomorphisms.lean) |
 | ExtensionExistence | 1 | [Assembly/IsomorphismLiftLemmas](IsomorphismLiftLemmas.lean) → [ExtensionExistence/ClosedNormalKernel](../ExtensionExistence/ClosedNormalKernel.lean) |
 | NodalDataProfiniteIntegers | 1 | [Assembly/ExtensionBijection](ExtensionBijection.lean) → [CurveIsomorphisms/TowerIsomorphisms](../../NodalDataProfiniteIntegers/CurveIsomorphisms/TowerIsomorphisms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Span](Span.lean), imported by [ThetaImage/State
 
 [LevelTheta/Span](Span.lean) → [Statements/Main](../Statements/Main.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Span.lean](Span.lean#L455) at line 455
+## Statement of `map_cast_eq`
 
-~~~lean
-theorem levelThetaSpan_holds : LevelThetaSpan := by
-~~~
+In this directory, [LevelTheta.SymplecticTransport](SymplecticTransport.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Membership.lean](Membership.lean#L261) at line 261
+- $\lbrace X \thinspace Y : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace g ) \thinspace ( \mathsf{Fin} \thinspace g ) \thinspace \mathbb{Z} \rbrace$
 
-~~~lean
-theorem levelThetaMem_holds : LevelThetaMem := by
-~~~
+- $( h : X = Y )$
+
+The conclusion is
+
+$$
+X . \mathsf{map} \thinspace ( \mathsf{Int} . \mathsf{cast} : \mathbb{Z} \to \mathbb{C} ) = Y . \mathsf{map} \thinspace ( \mathsf{Int} . \mathsf{cast} : \mathbb{Z} \to \mathbb{C} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem map_cast_eq
+    {X Y : Matrix (Fin g) (Fin g) ℤ}
+    (h : X = Y) :
+    X.map (Int.cast : ℤ → ℂ) = Y.map (Int.cast : ℤ → ℂ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements.Statement"]
+    m1["SymplecticTransport"]
+    m2["Main"]
+    m3["JacobiReduction"]
+    m4["ThetaCone.Statement"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Statements.Statement](../Statements/Statement.lean) · [LevelTheta.SymplecticTransport](SymplecticTransport.lean) · [Statements.Main](../Statements/Main.lean) · [ThetaHeightExplicit.JacobiReduction](../../../../../ZilberPink/Siegel/ThetaHeightExplicit/JacobiReduction.lean) · [ThetaCone.Statement](../ThetaCone/Statement.lean)
 
 ## Files here
 
@@ -60,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ThetaBicone | 3 | [LevelTheta/Span](Span.lean) → [ThetaFunctions/CongruenceTransformation](../../ThetaBicone/ThetaFunctions/CongruenceTransformation.lean) |
 | Transformation | 2 | [LevelTheta/Membership](Membership.lean) → [Transformation/ThetaFunctionTransformation](../Transformation/ThetaFunctionTransformation.lean) |
 | EffectiveFaltingsHeight | 1 | [LevelTheta/Span](Span.lean) → [EffectiveFaltingsHeight/ThetaCongruenceTransformation](../../EffectiveFaltingsHeight/ThetaCongruenceTransformation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

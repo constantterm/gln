@@ -16,17 +16,49 @@ One exit from this directory is [EtaleSheaves](EtaleSheaves.lean), imported by [
 
 [Foundations/EtaleSheaves](EtaleSheaves.lean) → [WeilCohomology/ModuleBaseChange](../WeilCohomology/ModuleBaseChange.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EtaleSheaves.lean](EtaleSheaves.lean#L1647) at line 1647
+## Statement of `exists_small_3a`
 
-~~~lean
-theorem IsPush.acyc {φ : DerivedArrowOver f n K L} (h : φ.IsPush) : φ.Acyc := by
-~~~
+In this directory, [Foundations.ProjectiveObjects](ProjectiveObjects.lean#L496) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DerivedAdjunction.lean](DerivedAdjunction.lean#L1031) at line 1031
+- $( p : X )$
 
-~~~lean
-theorem injective_pullback_obj (I : Sh Λ X) (hI : Injective I) : Injective ((pb Λ g').obj I) :=
-~~~
+The conclusion is
+
+$$
+\exists y : \mathsf{GPt} \thinspace X , y . \mathsf{pt} = p \land y . \mathsf{Small}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_small_3a
+    (p : X) :
+    ∃ y : GPt X, y.pt = p ∧ y.Small
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EtaleSheaves"]
+    m1["ProjectiveObjects"]
+    m2["LocallyConstantFunctions"]
+    m3["ArrowCalculus"]
+    m4["Main"]
+    m5["ConstantSheaf"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Foundations.EtaleSheaves](EtaleSheaves.lean) · [Foundations.ProjectiveObjects](ProjectiveObjects.lean) · [Sections.LocallyConstantFunctions](../Sections/LocallyConstantFunctions.lean) · [Foundations.ArrowCalculus](ArrowCalculus.lean) · [ProperBaseChange.Main](../ProperBaseChange/Main.lean) · [Sections.ConstantSheaf](../Sections/ConstantSheaf.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Pushforward | 18 | [Foundations/DerivedAdjunction](DerivedAdjunction.lean) → [Pushforward/EtaleBaseChange](../Pushforward/EtaleBaseChange.lean) |
 | Limits | 15 | [Foundations/EtaleSheaves](EtaleSheaves.lean) → [Limits/CofilteredBaseChange](../Limits/CofilteredBaseChange.lean) |
 | Lefschetz | 12 | [Foundations/EtaleSheaves](EtaleSheaves.lean) → [Lefschetz/TraceExtension](../Lefschetz/TraceExtension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

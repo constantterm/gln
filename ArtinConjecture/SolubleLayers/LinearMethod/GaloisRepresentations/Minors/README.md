@@ -16,17 +16,56 @@ One exit from this directory is [SerreCondition](SerreCondition.lean), imported 
 
 [Minors/SerreCondition](SerreCondition.lean) → [Coordinates/BaseChange](../../../../AllFields/EveryField/Automorphy/TrivialZeros/GreenLemma/Coordinates/BaseChange.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SerreCondition.lean](SerreCondition.lean#L143) at line 143
+## Statement of `Grade.faithful`
 
-~~~lean
-theorem Grade.level [IsNoetherianRing A] [IsNoetherianRing B] [PComplete p B] (r : Reduction A B) (hp : r.u ∣ p) {x : Ideal B}
-~~~
+In this directory, [Minors.GradeTwo](GradeTwo.lean#L105) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Assembly.lean](Assembly.lean#L27) at line 27
+- $\lbrace d : \iota \to R \rbrace$
 
-~~~lean
-theorem KuriharaNumerators.minors [IsNoetherianRing A] [IsNoetherianRing B] [PComplete p A] [PComplete p B] [IsDomain B] {r : Reduction A B} {x : Ideal B}
-~~~
+- $( H : \mathsf{Grade} \thinspace P \thinspace d )$
+
+- $\lbrace y \rbrace$
+
+- $( h : \forall i , d \thinspace i \cdot y = 0 )$
+
+The conclusion is
+
+$$
+\exists s , s \cdot y = 0 \land s \notin P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Grade.faithful
+    {d : ι → R}
+    (H : Grade P d)
+    {y}
+    (h : ∀ i, d i * y = 0) :
+    ∃ s, s * y = 0 ∧ s ∉ P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Dimension"]
+    m1["GradeTwo"]
+    m2["NormalDomains"]
+    m3["LocalCompletion"]
+    m4["SerreCondition"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CohenMacaulay.Dimension](../../../Algebra/CohenMacaulay/Dimension.lean) · [Minors.GradeTwo](GradeTwo.lean) · [Normality.NormalDomains](../../../Algebra/Normality/NormalDomains.lean) · [Normality.LocalCompletion](../../../Algebra/Normality/LocalCompletion.lean) · [Minors.SerreCondition](SerreCondition.lean)
 
 ## Files here
 
@@ -60,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllFields | 1 | [Minors/SerreCondition](SerreCondition.lean) → [Coordinates/BaseChange](../../../../AllFields/EveryField/Automorphy/TrivialZeros/GreenLemma/Coordinates/BaseChange.lean) |
 | Minors.lean | 1 | [Minors/Assembly](Assembly.lean) → [GaloisRepresentations/Minors](../Minors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

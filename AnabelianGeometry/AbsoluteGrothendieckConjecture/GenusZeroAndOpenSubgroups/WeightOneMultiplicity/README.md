@@ -16,17 +16,63 @@ One exit from this directory is [Heis](Heis.lean), imported by [ProPCurveGroup/A
 
 [WeightOneMultiplicity/Heis](Heis.lean) → [Assembly/Rank](../../ProPCurveGroup/Assembly/Rank.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Heis.lean](Heis.lean#L118) at line 118
+## Statement of `link_res_inj`
 
-~~~lean
-theorem iso0_heis (hM : MarkSys p α β x) {l l' : F → ℤ_[p]} (hl : IsHom p ⊤ l)
-~~~
+In this directory, [WeightOneMultiplicity.TwistedClasses](TwistedClasses.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwistedClasses.lean](TwistedClasses.lean#L229) at line 229
+- $[ \mathbf{N1} \thinspace F ]$
 
-~~~lean
-theorem link_main : LinkStatement p := by
-~~~
+- $[ \mathsf{CompactSpace} \thinspace F ]$
+
+- $( U : \mathsf{Subgroup} \thinspace F )$
+
+- $[ U . \mathsf{Normal} ]$
+
+- $( \mathsf{hU} : \mathsf{IsOpen} \thinspace ( U : \mathsf{Set} \thinspace F ) )$
+
+Here $\mathbf{N1}$ denotes `IsTopologicalGroup`, $\mathbf{N2}$ denotes `link_res`.
+
+The conclusion is
+
+$$
+\mathsf{LinearMap} . \mathsf{ker} \thinspace ( \mathbf{N2} \thinspace p \thinspace U ) = \bot
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem link_res_inj
+    [IsTopologicalGroup F]
+    [CompactSpace F]
+    (U : Subgroup F)
+    [U.Normal]
+    (hU : IsOpen (U : Set F)) :
+    LinearMap.ker (link_res p U) = ⊥
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LowerBound"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.Genus<br/>ZeroAndOpenSubgroups.WeightOneMultiplicity.TwistedClasses"]
+    m2["CharacterTwist"]
+    m3["SenOperator<br/>Existence.Main"]
+    m4["GenusZeroAndOpen<br/>Subgroups.Main"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.GenusZero<br/>AndOpenSubgroups.WeightOneMultiplicity.TwistedClasses"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[WeightOneMultiplicity.LowerBound](LowerBound.lean) · [WeightOneMultiplicity.TwistedClasses](TwistedClasses.lean) · [NonzeroUniformWeights.CharacterTwist](../../ClosedSurfaceWeights/NonzeroUniformWeights/CharacterTwist.lean) · [SenOperatorExistence.Main](../../PuncturedSurfaceWeights/SenOperatorExistence/Main.lean) · [GenusZeroAndOpenSubgroups.Main](../Main.lean) · [WeightOneMultiplicity.TwistedClasses](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/GenusZeroAndOpenSubgroups/WeightOneMultiplicity/TwistedClasses.lean)
 
 ## Files here
 
@@ -60,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 2 | [WeightOneMultiplicity/TwistedClasses](TwistedClasses.lean) → [WeightOneMultiplicity/TwistedClasses](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/GenusZeroAndOpenSubgroups/WeightOneMultiplicity/TwistedClasses.lean) |
 | ClosedSurfaceGroups | 2 | [WeightOneMultiplicity/Heis](Heis.lean) → [CuspSections/PreimageMarking](../../ClosedSurfaceGroups/CuspSections/PreimageMarking.lean) |
 | ProPCurveGroup | 2 | [WeightOneMultiplicity/Heis](Heis.lean) → [Assembly/Rank](../../ProPCurveGroup/Assembly/Rank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [NonspecialDivisors](NonspecialDivisors.lean), i
 
 [Divisors/NonspecialDivisors](NonspecialDivisors.lean) → [MattuckTheorem/FromDivisibility](../FromDivisibility.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NonspecialDivisors.lean](NonspecialDivisors.lean#L74) at line 74
+## Statement of `exists_mem_not_mem_of_dm_lt_dm`
 
-~~~lean
-theorem existsNonspecialDivisor_holds : ExistsNonspecialDivisor X := by
-~~~
+In this directory, [Divisors.NonspecialDivisors](NonspecialDivisors.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClassAsSumOfPoints.lean](ClassAsSumOfPoints.lean#L55) at line 55
+- $\lbrace D \thinspace E : \mathsf{Dv} \thinspace k \thinspace X . F \rbrace$
 
-~~~lean
-theorem classIsSumOfGenusPoints_holds : ClassIsSumOfGenusPoints X := by
-~~~
+- $( h : \mathsf{dm} \thinspace k \thinspace ( \mathsf{LL} \thinspace D ) \lt \mathsf{dm} \thinspace k \thinspace ( \mathsf{LL} \thinspace E ) )$
+
+Here $\mathbf{N1}$ denotes `RiemannRochSubspace`.
+
+The conclusion is
+
+$$
+\exists f \in \mathbf{N1}_{4} \thinspace E , f \notin \mathbf{N1}_{4} \thinspace D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_not_mem_of_dm_lt_dm
+    {D E : Dv k X.F}
+    (h : dm k (LL D) < dm k (LL E)) :
+    ∃ f ∈ RiemannRochSubspace₄ E, f ∉ RiemannRochSubspace₄ D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ValuesAndClasses"]
+    m1["NonspecialDivisors"]
+    m2["PlaneModelSimplePoint"]
+    m3["FromDivisibility"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[MattuckTheorem.ValuesAndClasses](../ValuesAndClasses.lean) · [Divisors.NonspecialDivisors](NonspecialDivisors.lean) · [Divisors.PlaneModelSimplePoint](PlaneModelSimplePoint.lean) · [MattuckTheorem.FromDivisibility](../FromDivisibility.lean)
 
 ## Files here
 
@@ -56,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FromDivisibility.lean | 3 | [Divisors/ClassAsSumOfPoints](ClassAsSumOfPoints.lean) → [MattuckTheorem/FromDivisibility](../FromDivisibility.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

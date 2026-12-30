@@ -16,17 +16,54 @@ One exit from this directory is [FunctionFieldIsCurve](FunctionFieldIsCurve.lean
 
 [SmoothCurves/FunctionFieldIsCurve](FunctionFieldIsCurve.lean) → [Jacobians/SmoothProperModels](../../../../../AnabelianGeometry/SectionConjecture/Jacobians/SmoothProperModels.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FunctionFieldIsCurve.lean](FunctionFieldIsCurve.lean#L188) at line 188
+## Statement of `_root_.AlgebraicCurve.Place.adicValuation_le_one_iff_mem`
 
-~~~lean
-theorem AlgebraicCurve.isCurveOver_of_isIntegral_of_smoothOfRelativeDimension_one
-~~~
+In this directory, [SmoothCurves.AffineOpenContainingFiniteSet](AffineOpenContainingFiniteSet.lean#L366) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FunctionFieldFinitelyGenerated.lean](FunctionFieldFinitelyGenerated.lean#L51) at line 51
+- $( v : \mathsf{Place} \thinspace K \thinspace F )$
 
-~~~lean
-theorem AlgebraicCurve.essFiniteType_functionField
-~~~
+- $\lbrace f : F \rbrace$
+
+Here $\mathbf{N1}$ denotes `toValuationSubring`.
+
+The conclusion is
+
+$$
+v . \mathsf{adicValuation} \thinspace f \le 1 \leftrightarrow f \in v . \mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem _root_.AlgebraicCurve.Place.adicValuation_le_one_iff_mem
+    (v : Place K F)
+    {f : F} :
+    v.adicValuation f ≤ 1 ↔ f ∈ v.toValuationSubring
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FunctionField<br/>FinitelyGenerated"]
+    m1["AffineOpen<br/>ContainingFiniteSet"]
+    m2["FunctionFieldIsCurve"]
+    m3["NongenericPointClosed"]
+    m4["CurveModelRiemannRoch"]
+    m5["ChartVanishingH1"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SmoothCurves.FunctionFieldFinitelyGenerated](FunctionFieldFinitelyGenerated.lean) · [SmoothCurves.AffineOpenContainingFiniteSet](AffineOpenContainingFiniteSet.lean) · [SmoothCurves.FunctionFieldIsCurve](FunctionFieldIsCurve.lean) · [SmoothCurves.NongenericPointClosed](NongenericPointClosed.lean) · [SmoothProperCurve.CurveModelRiemannRoch](../SmoothProperCurve/CurveModelRiemannRoch.lean) · [RelativePicard.ChartVanishingH1](../RelativePicard/ChartVanishingH1.lean)
 
 ## Files here
 
@@ -72,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InvertibleSheaf | 9 | [SmoothCurves/AffineSectionsIntersection](AffineSectionsIntersection.lean) → [InvertibleSheaf/DivisorPresentation](../InvertibleSheaf/DivisorPresentation.lean) |
 | LineBundles | 6 | [SmoothCurves/ClosedPointOfPlace](ClosedPointOfPlace.lean) → [LineBundles/PresentationsLinearlyEquivalent](../LineBundles/PresentationsLinearlyEquivalent.lean) |
 | CurveModel | 4 | [SmoothCurves/FunctionFieldFinitelyGenerated](FunctionFieldFinitelyGenerated.lean) → [CurveModel/GenusUniqueness](../CurveModel/GenusUniqueness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

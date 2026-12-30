@@ -16,17 +16,49 @@ One exit from this directory is [TateStatements](TateStatements.lean), imported 
 
 [GroupCochains/TateStatements](TateStatements.lean) → [EquivariantCells/Statements](../../Topology/EquivariantCells/Statements.lean) → … 22 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TateStatements.lean](TateStatements.lean#L8) at line 8
+## Type of `X`
 
-~~~lean
-def DSq : Prop :=
-~~~
+In a related module on the import path, [MiddleSpace.KernelFactor](../../Topology/MiddleSpace/KernelFactor.lean#L91) gives the following def. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TateDefs.lean](TateDefs.lean#L56) at line 56
+- $( x : Z . \mathsf{Ct} )$
 
-~~~lean
-structure IsGen (c : C) (N : ℕ) : Prop where
-~~~
+The result has type
+
+$$
+\mathsf{Submodule} \thinspace K \thinspace ( \mathsf{Fin} \thinspace ( N + 1 ) \to K )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+def X
+    (x : Z.Ct) :
+    Submodule K (Fin (N + 1) → K)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SchwartzFunctions"]
+    m1["KernelFactor"]
+    m2["TateDefs"]
+    m3["TateStatements"]
+    m4["Defs"]
+    m5["ProjectiveCoefficients"]
+    m0 --> m1
+    m2 --> m0
+    m2 --> m3
+    m2 --> m4
+    m5 --> m1
+```
+
+[HermitianSpaces.SchwartzFunctions](../../Statements/HermitianSpaces/SchwartzFunctions.lean) · [MiddleSpace.KernelFactor](../../Topology/MiddleSpace/KernelFactor.lean) · [GroupCochains.TateDefs](TateDefs.lean) · [GroupCochains.TateStatements](TateStatements.lean) · [EquivariantCells.Defs](../../Topology/EquivariantCells/Defs.lean) · [SmoothComplex.ProjectiveCoefficients](../../HomologicalAlgebra/SmoothComplex/ProjectiveCoefficients.lean)
 
 ## Files here
 
@@ -45,5 +77,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Topology | 2 | [GroupCochains/TateStatements](TateStatements.lean) → [EquivariantCells/Statements](../../Topology/EquivariantCells/Statements.lean) |
 | Statements | 1 | [GroupCochains/TateDefs](TateDefs.lean) → [HermitianSpaces/SchwartzFunctions](../../Statements/HermitianSpaces/SchwartzFunctions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

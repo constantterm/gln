@@ -16,17 +16,47 @@ One exit from this directory is [Leray](Leray.lean), imported by [LinearMethod/P
 
 [SoftComplexes/Leray](Leray.lean) → [PerfectoidPolydiscs/CompactSupportCohomology](../CompactSupportCohomology.lean) → … 24 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Leray.lean](Leray.lean#L58) at line 58
+## Statement of `bd_quot`
 
-~~~lean
-theorem bij (inj : ∀ y, ∀ j ≤ k + 1, ∀ c, 𝒞.Chain Z j c → 𝒞.Closed (Z ∩ g ⁻¹' {y}) j c → 𝒟.Exact (Z' ∩ g' ⁻¹' {y}) (j + n) (T c) → 𝒞.Exact (Z ∩ g ⁻¹' {y}) j c)
-~~~
+In this directory, [SoftComplexes.CompactSupportSections](CompactSupportSections.lean#L74) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CompactSupportSections.lean](CompactSupportSections.lean#L187) at line 187
+- $\lbrace b \rbrace$
 
-~~~lean
-theorem Hom.compare (t : P.Hom Q T) (lP : P.From m) {m'} (lQ : Q.From m') (inj : ∀ y, ∀ j ≤ k, ∀ c, P.Cyc y j c → Q.Bd y j (T c) → P.Bd y j c)
-~~~
+The conclusion is
+
+$$
+( P . \mathsf{quot} \thinspace F ) . \mathsf{Bd} \thinspace y \thinspace k \thinspace b \leftrightarrow \forall i \thinspace j , y \in F \thinspace i \land y \in F \thinspace j \to P . \mathsf{Bd} \thinspace y \thinspace k \thinspace ( b \thinspace i - b \thinspace j )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bd_quot
+    {b} :
+    (P.quot F).Bd y k b ↔ ∀ i j, y ∈ F i ∧ y ∈ F j → P.Bd y k (b i - b j)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompactSupportSections"]
+    m1["DirectImage"]
+    m2["RiemannSums"]
+    m3["CompactCovers"]
+    m4["Leray"]
+    m0 --> m1
+    m0 --> m2
+    m2 --> m3
+    m1 --> m4
+```
+
+[SoftComplexes.CompactSupportSections](CompactSupportSections.lean) · [SoftComplexes.DirectImage](DirectImage.lean) · [Descent.RiemannSums](../Descent/RiemannSums.lean) · [Descent.CompactCovers](../Descent/CompactCovers.lean) · [SoftComplexes.Leray](Leray.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CompactSupportCohomology.lean | 1 | [SoftComplexes/Leray](Leray.lean) → [PerfectoidPolydiscs/CompactSupportCohomology](../CompactSupportCohomology.lean) |
 | Depth | 1 | [SoftComplexes/MayerVietoris](MayerVietoris.lean) → [Depth/RungeKey](../Depth/RungeKey.lean) |
 | DiscsWithHoles | 1 | [SoftComplexes/MayerVietoris](MayerVietoris.lean) → [DiscsWithHoles/AlgebraicallyClosedField](../DiscsWithHoles/AlgebraicallyClosedField.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

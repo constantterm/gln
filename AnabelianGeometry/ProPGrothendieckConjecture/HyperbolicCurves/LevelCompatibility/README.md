@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [HyperbolicCurves
 
 [LevelCompatibility/Main](Main.lean) → [HomTheorem/Statement](../HomTheorem/Statement.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L56) at line 56
+## Statement of `levelKernelData_mem_iff_fixes`
 
-~~~lean
-theorem levelCompatibility_of_inducingIsomorphismUnique (_co : RestrictionCompositionFormRules) (lf : LF) (uq : InducingIsomorphismUnique) : LevelCompatibility := by
-~~~
+In this directory, [LevelCompatibility.LevelKernels](LevelKernels.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LevelKernels.lean](LevelKernels.lean#L34) at line 34
+- $( l : \mathbf{N1} \thinspace k )$
 
-~~~lean
-theorem levelKernelData_conj_eq_of_le (G : IsProPCurveGroup p C k) (l1 l2 : LevelKernelData k) (le : ∀ a ∈ l2.V, a ∈ l1.V) (d u w : ProPGrothendieck.Ge M) (hu : k u ∈ l2.V) (hw : k w ∈ l2.V)
-~~~
+- $( u : \mathbf{N2} . \mathsf{Ge} \thinspace M )$
+
+Here $\mathbf{N1}$ denotes `LevelKernelData`, $\mathbf{N2}$ denotes `ProPGrothendieck`.
+
+The conclusion is
+
+$$
+k \thinspace u \in l . V \leftrightarrow \forall z \in l . L , u . 1 \thinspace z = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem levelKernelData_mem_iff_fixes
+    (l : LevelKernelData k)
+    (u : ProPGrothendieck.Ge M) :
+    k u ∈ l.V ↔ ∀ z ∈ l.L, u.1 z = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DecompositionGroups.Main"]
+    m1["LevelKernels"]
+    m2["LevelCompatibility.Main"]
+    m3["CommutingModuloNormal"]
+    m4["Units"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[DecompositionGroups.Main](../DecompositionGroups/Main.lean) · [LevelCompatibility.LevelKernels](LevelKernels.lean) · [LevelCompatibility.Main](Main.lean) · [Automorphisms.CommutingModuloNormal](../AffineCurves/Automorphisms/CommutingModuloNormal.lean) · [ConjugationGraph.Units](../NormalizedGraphs/ConjugationGraph/Units.lean)
 
 ## Files here
 
@@ -54,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AffineCurves | 1 | [LevelCompatibility/LevelKernels](LevelKernels.lean) → [Automorphisms/CommutingModuloNormal](../AffineCurves/Automorphisms/CommutingModuloNormal.lean) |
 | HomTheorem | 1 | [LevelCompatibility/Main](Main.lean) → [HomTheorem/Statement](../HomTheorem/Statement.lean) |
 | NormalizedGraphs | 1 | [LevelCompatibility/LevelKernels](LevelKernels.lean) → [ConjugationGraph/Units](../NormalizedGraphs/ConjugationGraph/Units.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

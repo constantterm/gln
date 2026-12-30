@@ -16,17 +16,48 @@ One exit from this directory is [InductiveStep](InductiveStep.lean), imported by
 
 [PrimitiveClasses/InductiveStep](InductiveStep.lean) → [ArtinSchreierPicard/Part01](../../Statements/ArtinSchreierPicard/Part01.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InductiveStep.lean](InductiveStep.lean#L16) at line 16
+## Statement of `tripod_geometric_group_all_primes`
 
-~~~lean
-def mv {F : Type} [Field F] (k : Fin 3) (x : F) : F := ![x, 1 - x, 1 - x⁻¹] k
-~~~
+In a related module on the import path, [TripodGroup.GeometricGroupAllPrimes](../TripodGroup/GeometricGroupAllPrimes.lean#L12) gives the following theorem. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L12) at line 12
+Here $\mathbf{N1}$ denotes `TripodGeometricGroupAllPrimes`.
 
-~~~lean
-def IsNatUnitOutsidePlaces (S : Set (ValuationSubring ℚ)) (a : ℕ) : Prop :=
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tripod_geometric_group_all_primes :
+    TripodGeometricGroupAllPrimes
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SectionStatements"]
+    m1["GeometricGroupAllPrimes"]
+    m2["InductiveStep"]
+    m3["Statement"]
+    m4["LocallyCuspidal"]
+    m5["Part01"]
+    m0 --> m1
+    m0 --> m2
+    m3 --> m2
+    m4 --> m2
+    m2 --> m5
+```
+
+[GenusZeroFiniteness.SectionStatements](../GenusZeroFiniteness/SectionStatements.lean) · [TripodGroup.GeometricGroupAllPrimes](../TripodGroup/GeometricGroupAllPrimes.lean) · [PrimitiveClasses.InductiveStep](InductiveStep.lean) · [PrimitiveClasses.Statement](Statement.lean) · [GenusZeroFiniteness.LocallyCuspidal](../GenusZeroFiniteness/LocallyCuspidal.lean) · [ArtinSchreierPicard.Part01](../../Statements/ArtinSchreierPicard/Part01.lean)
 
 ## Files here
 
@@ -54,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Statements | 1 | [PrimitiveClasses/InductiveStep](InductiveStep.lean) → [ArtinSchreierPicard/Part01](../../Statements/ArtinSchreierPicard/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [Defs](Defs.lean), imported by [QuaternionForms/
 
 [Disc/Defs](Defs.lean) → [Position/Defs](../Position/Defs.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L99) at line 99
+## Statement of `lift_var`
 
-~~~lean
-theorem actOver_apply (a) : T.actOver c a = c.series (T.act a) := rfl
-~~~
+In this directory, [Disc.Defs](Defs.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PowerSeries/Defs.lean](PowerSeries/Defs.lean#L10) at line 10
+- $( x : \iota \to \mathsf{Point} \thinspace c )$
 
-~~~lean
-def LevelLE (I J : RIdeal (MvPowerSeries ι (𝒪 E))) : Prop := ∀ (N : ℕ) (s : ℝ), SLen I (J ⊔ deep s ⊔ ⨆ i, img (MvPowerSeries.X i ^ N)) = 0
-~~~
+- $( i \thinspace a )$
+
+The conclusion is
+
+$$
+\mathsf{lift} \thinspace x \thinspace ( \mathsf{var} \thinspace F \thinspace i \thinspace a ) = x \thinspace i \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lift_var
+    (x : ι → Point c)
+    (i a) :
+    lift x (var F i a) = x i a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Scaling"]
+    m1["Disc.Defs"]
+    m2["Group.Theorems"]
+    m3["Length.Theorems"]
+    m4["PowerSeries.Defs"]
+    m5["Variables"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Disc.Scaling](Scaling.lean) · [Disc.Defs](Defs.lean) · [Group.Theorems](Group/Theorems.lean) · [Length.Theorems](../Length/Theorems.lean) · [PowerSeries.Defs](PowerSeries/Defs.lean) · [Potential.Variables](Potential/Variables.lean)
 
 ## Subdirectories
 
@@ -76,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Completion | 8 | [PowerSeries/Defs](PowerSeries/Defs.lean) → [Completion/Defs](../Completion/Defs.lean) |
 | Cone | 4 | [ChangeOfGroup/Theorems](ChangeOfGroup/Theorems.lean) → [Cone/Covers](../Cone/Covers.lean) |
 | GlobalCurve | 3 | [Group/Defs](Group/Defs.lean) → [GlobalCurve/TranslationsAndPeriods](../GlobalCurve/TranslationsAndPeriods.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,47 @@ One exit from this directory is [SenOperatorTransport](SenOperatorTransport.lean
 
 [OperatorTransport/SenOperatorTransport](SenOperatorTransport.lean) → [GaloisTransport/Equivariance](../GaloisTransport/Equivariance.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SenOperatorTransport.lean](SenOperatorTransport.lean#L17) at line 17
+## Statement of `inertiaCyclotomicChar_conj`
 
-~~~lean
-theorem sen_operator_spec_conjugateEnd {H0 : Subgroup (padicInertiaSubgroup p)} {F : Type} [Group F] [TopologicalSpace F]
-~~~
+In this directory, [OperatorTransport.SenOperatorTransport](SenOperatorTransport.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( s \thinspace t : \mathbf{N1} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `padicInertiaSubgroup`, $\mathbf{N2}$ denotes `inertiaCyclotomicChar`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace p \thinspace ( s^{-1} \cdot t \cdot s ) = \mathbf{N2} \thinspace p \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inertiaCyclotomicChar_conj
+    (s t : padicInertiaSubgroup p) :
+    inertiaCyclotomicChar p (s⁻¹ * t * s) = inertiaCyclotomicChar p t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HomTransport"]
+    m1["SenOperatorTransport"]
+    m2["SenOperatorFreeGroup.Galois<br/>Transport.Equivariance"]
+    m3["SenOperatorSurfaceGroup.<br/>GaloisTransport.Equivariance"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[GaloisTransport.HomTransport](../GaloisTransport/HomTransport.lean) · [OperatorTransport.SenOperatorTransport](SenOperatorTransport.lean) · [GaloisTransport.Equivariance](../GaloisTransport/Equivariance.lean) · [GaloisTransport.Equivariance](../../SenOperatorSurfaceGroup/GaloisTransport/Equivariance.lean)
 
 ## Files here
 
@@ -46,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GaloisTransport | 1 | [OperatorTransport/SenOperatorTransport](SenOperatorTransport.lean) → [GaloisTransport/Equivariance](../GaloisTransport/Equivariance.lean) |
 | SenOperatorSurfaceGroup | 1 | [OperatorTransport/SenOperatorTransport](SenOperatorTransport.lean) → [GaloisTransport/Equivariance](../../SenOperatorSurfaceGroup/GaloisTransport/Equivariance.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

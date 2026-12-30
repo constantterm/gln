@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [PadicHodgeTheory
 
 [TeichmullerDigits/Main](Main.lean) → [PeriodRingNorm/Main](../PeriodRingNorm/Main.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `exists_lt_bound_of_forall_lt`
 
-~~~lean
-theorem powerNormLossBound_holds : PowerNormLossBound := by
-~~~
+In this directory, [TeichmullerDigits.PowerLowerBound](PowerLowerBound.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PowerLowerBound.lean](PowerLowerBound.lean#L27) at line 27
+- $( g : \mathbb{N} \to \mathbb{R} )$
 
-~~~lean
-theorem uniformiser_pow_mul_norm_pow_lt_norm_pow (hB : D.IsTeichmullerThetaPair te θ) (a : D.A) (ha : (a : R) ≠ 0) (n : ℕ) (hn : 0 < n) :
-~~~
+- $( \rho : \mathbb{R} )$
+
+The conclusion is
+
+$$
+\forall i : \mathbb{N} , ( \forall j \lt i , g \thinspace j \lt \rho ) \to \exists \mathsf{la} \lt \rho , \forall j \lt i , g \thinspace j \le \mathsf{la}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_lt_bound_of_forall_lt
+    (g : ℕ → ℝ)
+    (ρ : ℝ) :
+    ∀ i : ℕ, (∀ j < i, g j < ρ) → ∃ la < ρ, ∀ j < i, g j ≤ la
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussLemma"]
+    m1["PowerLowerBound"]
+    m2["IdealComparison"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[TeichmullerDigits.GaussLemma](GaussLemma.lean) · [TeichmullerDigits.PowerLowerBound](PowerLowerBound.lean) · [TeichmullerDigits.IdealComparison](IdealComparison.lean) · [TeichmullerDigits.Main](Main.lean)
 
 ## Files here
 
@@ -60,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PeriodRingNorm | 1 | [TeichmullerDigits/Main](Main.lean) → [PeriodRingNorm/Main](../PeriodRingNorm/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

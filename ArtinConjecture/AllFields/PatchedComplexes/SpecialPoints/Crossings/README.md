@@ -16,17 +16,45 @@ One exit from this directory is [CrossingPoint](CrossingPoint.lean), imported by
 
 [Crossings/CrossingPoint](CrossingPoint.lean) → [Points/Sheet](../../Points/Sheet.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CrossingPoint.lean](CrossingPoint.lean#L10) at line 10
+## Statement of `proj_incl`
 
-~~~lean
-theorem exists_at_crossing (H : IsReal Pa Th) (hc : ∀ g, S.art (c g) = g) (sp : σ.IsReflectionTransition v i ρ) (deep : v.1.place.IsDeep F.G)
-~~~
+In this directory, [Crossings.KummerCharacters](KummerCharacters.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CrossingDerivative.lean](CrossingDerivative.lean#L28) at line 28
+- $( h : v . 1 . H )$
 
-~~~lean
-theorem isFibreTaylorCondition_of_crossing (H : IsReal Pa Th) (sp : σ.IsReflectionTransition v i ρ) (deep : v.1.place.IsDeep F.G)
-~~~
+The conclusion is
+
+$$
+S . \mathsf{proj} \thinspace v \thinspace ( S . \mathsf{incl} \thinspace v . 1 \thinspace h ) = h
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem proj_incl
+    (h : v.1.H) :
+    S.proj v (S.incl v.1 h) = h
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnitsKummerClasses"]
+    m1["KummerCharacters"]
+    m2["CharactersAndRanks"]
+    m3["CrossingDerivative"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Towers.UnitsKummerClasses](../../../BaseChange/Towers/UnitsKummerClasses.lean) · [Crossings.KummerCharacters](KummerCharacters.lean) · [Units.CharactersAndRanks](../../../BaseChange/Units/CharactersAndRanks.lean) · [Crossings.CrossingDerivative](CrossingDerivative.lean)
 
 ## Files here
 
@@ -57,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Points | 1 | [Crossings/CrossingPoint](CrossingPoint.lean) → [Points/Sheet](../../Points/Sheet.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,53 @@ One exit from this directory is [NilpotentSubgroups](NilpotentSubgroups.lean), i
 
 [BrauerInduction/NilpotentSubgroups](NilpotentSubgroups.lean) → [CMBaseChange/Statement](../../AutomorphicForms/CMBaseChange/Statement.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NilpotentSubgroups.lean](NilpotentSubgroups.lean#L66) at line 66
+## Statement of `nil_chain`
 
-~~~lean
-theorem nil_chain_down [Group.IsNilpotent H] (J : Subgroup H) (P : Subgroup H → Prop) (h0 : P ⊤)
-~~~
+In this directory, [BrauerInduction.NilpotentSubgroups](NilpotentSubgroups.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $[ \mathsf{Group} . \mathsf{IsNilpotent} \thinspace H ]$
+
+- $( J : \mathsf{Subgroup} \thinspace H )$
+
+- $( \mathsf{hJ} : J \ne \top )$
+
+The conclusion is
+
+$$
+\exists J^{\prime} : \mathsf{Subgroup} \thinspace H , J \lt J^{\prime} \land ( J . \mathsf{subgroupOf} \thinspace J^{\prime} ) . \mathsf{Normal} \land ( J . \mathsf{relIndex} \thinspace J^{\prime} ) . \mathsf{Prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nil_chain
+    [Group.IsNilpotent H]
+    (J : Subgroup H)
+    (hJ : J ≠ ⊤) :
+    ∃ J' : Subgroup H, J < J' ∧ (J.subgroupOf J').Normal ∧ (J.relIndex J').Prime
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FieldAndLocalHypotheses"]
+    m1["NilpotentSubgroups"]
+    m2["CMBaseChange.Statement"]
+    m3["BrauerDescent.Statement"]
+    m4["Part01"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[SymmetricPowerDeduction.FieldAndLocalHypotheses](../../Statements/SymmetricPowerDeduction/FieldAndLocalHypotheses.lean) · [BrauerInduction.NilpotentSubgroups](NilpotentSubgroups.lean) · [CMBaseChange.Statement](../../AutomorphicForms/CMBaseChange/Statement.lean) · [BrauerDescent.Statement](../../AutomorphicForms/BrauerDescent/Statement.lean) · [Parts.Part01](../../Parts/Part01.lean)
 
 ## Files here
 
@@ -46,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AutomorphicForms | 3 | [BrauerInduction/NilpotentSubgroups](NilpotentSubgroups.lean) → [BrauerDescent/Statement](../../AutomorphicForms/BrauerDescent/Statement.lean) |
 | Parts | 1 | [BrauerInduction/NilpotentSubgroups](NilpotentSubgroups.lean) → [Parts/Part01](../../Parts/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

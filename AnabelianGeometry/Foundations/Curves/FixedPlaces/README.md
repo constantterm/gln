@@ -16,17 +16,49 @@ One exit from this directory is [PlaceCount](PlaceCount.lean), imported by [Curv
 
 [FixedPlaces/PlaceCount](PlaceCount.lean) → [InvolutionDescent/IntegerDivisibility](../InvolutionDescent/IntegerDivisibility.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PlaceCount.lean](PlaceCount.lean#L51) at line 51
+## Statement of `exists_place_comap_eq₆`
 
-~~~lean
-theorem card_le_ncard_places_over (T : Finset (HPlace k F))
-~~~
+In this directory, [FixedPlaces.PlaceCount](PlaceCount.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DivisorValuation.lean](DivisorValuation.lean#L72) at line 72
+- $( V : \mathsf{HPlace} \thinspace k \thinspace F )$
 
-~~~lean
-theorem one_le_divisor_of_valuation_lt_one (hF : IsFunField k L) {V : HPlace k L} {y : L} {D : HDiv k L}
-~~~
+The conclusion is
+
+$$
+\exists W : \mathsf{HPlace} \thinspace k \thinspace E , W . 1 . \mathsf{comap} \thinspace ( \mathsf{algebraMap} \thinspace F \thinspace E ) = V . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_place_comap_eq₆
+    (V : HPlace k F) :
+    ∃ W : HPlace k E, W.1.comap (algebraMap F E) = V.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["PlaceCount"]
+    m2["Step"]
+    m3["PrimeDegreeStep"]
+    m4["IntegerDivisibility"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[GenericTower.Defs](../../FundamentalGroups/GenericTower/Defs.lean) · [FixedPlaces.PlaceCount](PlaceCount.lean) · [AbelianHurwitz.Step](../AbelianHurwitz/Step.lean) · [FixedPlaces.PrimeDegreeStep](PrimeDegreeStep.lean) · [InvolutionDescent.IntegerDivisibility](../InvolutionDescent/IntegerDivisibility.lean) · [ArtinSchreierGenus.Main](../ArtinSchreierGenus/Main.lean)
 
 ## Files here
 
@@ -81,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 2 | [FixedPlaces/Statements](Statements.lean) → [CurveModels/AbstractModelSpecialization](../../Families/CurveModels/AbstractModelSpecialization.lean) |
 | Valuations | 2 | [FixedPlaces/DivisorValuation](DivisorValuation.lean) → [GaussPoints/ValueAtPoint](../../Valuations/GaussPoints/ValueAtPoint.lean) |
 | ArtinSchreierGenus | 1 | [FixedPlaces/PlaceCount](PlaceCount.lean) → [ArtinSchreierGenus/Main](../ArtinSchreierGenus/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

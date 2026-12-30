@@ -16,17 +16,51 @@ One exit from this directory is [Statements](Statements.lean), imported by [Isog
 
 [Velu/Statements](Statements.lean) → [Uniformisation/Statements](../IsogenyEstimate/Uniformisation/Statements.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L18) at line 18
+## Statement of `exists_const_of_deriv_eq_zero`
 
-~~~lean
-def yc {W : WeierstrassCurve.Affine Om} : W.Point → Om
-~~~
+In this directory, [Velu.RationalFunctionDerivations](RationalFunctionDerivations.lean#L124) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L793) at line 793
+- $[ \mathsf{CharZero} \thinspace \mathsf{Om} ]$
 
-~~~lean
-theorem normalized_velu_equation : IsogenyEstimate.V.V2b := by
-~~~
+- $( z : \mathsf{RatFunc} \thinspace \mathsf{Om} )$
+
+- $( \mathsf{hz} : \mathsf{dx} \thinspace z = 0 )$
+
+The conclusion is
+
+$$
+\exists c : \mathsf{Om} , z = \mathsf{algebraMap} \thinspace \mathsf{Om} \thinspace ( \mathsf{RatFunc} \thinspace \mathsf{Om} ) \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_const_of_deriv_eq_zero
+    [CharZero Om]
+    (z : RatFunc Om)
+    (hz : dx z = 0) :
+    ∃ c : Om, z = algebraMap Om (RatFunc Om) c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["RationalFunction<br/>Derivations"]
+    m2["DerivationExtension"]
+    m3["DifferentialEquation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Velu.Statements](Statements.lean) · [Velu.RationalFunctionDerivations](RationalFunctionDerivations.lean) · [GeneralLemmas.DerivationExtension](../GeneralLemmas/DerivationExtension.lean) · [Velu.DifferentialEquation](DifferentialEquation.lean)
 
 ## Files here
 
@@ -69,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Lifting | 5 | [Velu/Main](Main.lean) → [Lifting/FunctionField](../Lifting/FunctionField.lean) |
 | IsogenyEstimate | 4 | [Velu/Part01](Part01.lean) → [Uniformisation/Part01](../IsogenyEstimate/Uniformisation/Part01.lean) |
 | ZilberPink | 1 | [Velu/VeluHeight](VeluHeight.lean) → [ModularTorusHeights/IsogenyHeight](../../../ZilberPink/Modular/ModularTorusHeights/IsogenyHeight.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [LatticeSlopes](LatticeSlopes.lean), imported by
 
 [RelativeFreeModule/LatticeSlopes](LatticeSlopes.lean) → [HalvesExistence/BigPolytope](../../FarBound/Wild/Square/HalvesExistence/BigPolytope.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LatticeSlopes.lean](LatticeSlopes.lean#L201) at line 201
+## Statement of `excess_le`
 
-~~~lean
-theorem slopes (c : IsConvex D) (p : 0 < ε) : ∃ δ > 0, ∃ b > 0, ∀ᶠ V in X.systems D, ∀ g ∈ V, ∀ q, Ann q g → ∀ r > 0, HasFewFunctions B.Ω δ r ((q * ·) '' V) →
-~~~
+In this directory, [RelativeFreeModule.Basic](Basic.lean#L224) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ThickPointLayers.lean](ThickPointLayers.lean#L211) at line 211
+- $( p : 0 \lt \Lambda )$
 
-~~~lean
-theorem hasLayers (core : S.IsCore j F₀) (fix : ∀ h ∈ β, ∃ φ : X.F →ₒ X.F, EqOn h φ F₀ ∧ ∀ c, φ (emb B.L X.F c) = emb B.L X.F c) (maps : ∀ h ∈ β, MapsTo h F₀ (range j))
-~~~
+Here $\mathbf{N1}$ denotes `HasFewFunctions`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace K \thinspace \delta \thinspace r \thinspace A \to \mathsf{excess} \thinspace K \thinspace \Lambda \thinspace A \thinspace \varnothing \le r / \Lambda + \delta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem excess_le
+    (p : 0 < Λ) :
+    HasFewFunctions K δ r A → excess K Λ A ∅ ≤ r / Λ + δ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Flanders"]
+    m1["Basic"]
+    m2["Defs"]
+    m3["UniversalSystems"]
+    m4["RuzsaCovering"]
+    m5["FactorSections"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Free.Flanders](../../Model/Free/Flanders.lean) · [RelativeFreeModule.Basic](Basic.lean) · [Towers.Defs](../../../ShtukaSquare/Towers/Defs.lean) · [RelativeFreeModule.UniversalSystems](UniversalSystems.lean) · [RelativeFreeModule.RuzsaCovering](RuzsaCovering.lean) · [Layers.FactorSections](../Layers/FactorSections.lean)
 
 ## Files here
 
@@ -97,5 +131,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ShtukaModels | 5 | [RelativeFreeModule/ThickPointLayers](ThickPointLayers.lean) → [ShtukaModels/Main](../ShtukaModels/Main.lean) |
 | Layers | 3 | [RelativeFreeModule/TightMatricesCertificate](TightMatricesCertificate.lean) → [Layers/FactorFlag](../Layers/FactorFlag.lean) |
 | Graded | 2 | [RelativeFreeModule/Denominators](Denominators.lean) → [Graded/FiltrationStep](../Graded/FiltrationStep.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

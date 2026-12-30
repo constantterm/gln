@@ -16,17 +16,47 @@ One exit from this directory is [Counting](Counting.lean), imported by [GeneralL
 
 [HeightBounds/Counting](Counting.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Counting.lean](Counting.lean#L31) at line 31
+## Statement of `nm_archComponent_le_height`
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → AdelicAnalysis.St_bas → AdelicAnalysis.St_box → AdelicAnalysis.St_cmp → AdelicAnalysis.AllIdeleLogNormProperties → ReductionTheory.St_mat → ConverseTheoremPrelim…
-~~~
+In this directory, [HeightBounds.CramerInfinitePlaces](CramerInfinitePlaces.lean#L64) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Cramer.lean](Cramer.lean#L12) at line 12
+- $( g : G \thinspace k \thinspace n )$
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → AdelicAnalysis.AllIdeleLogNormProperties → ReductionTheory.St_mat → GodementJacquet.St_ht → EisensteinSums.St_min…
-~~~
+Here $\mathbf{N1}$ denotes `glInfiniteComponent`.
+
+The conclusion is
+
+$$
+\mathsf{nm} \thinspace ( \mathbf{N1} \thinspace g ) \le \mathsf{hh} \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nm_archComponent_le_height
+    (g : G k n) :
+    nm (glInfiniteComponent g) ≤ hh g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CramerFinitePlaces"]
+    m1["CramerInfinitePlaces"]
+    m2["CramerConstant"]
+    m3["Cramer"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[HeightBounds.CramerFinitePlaces](CramerFinitePlaces.lean) · [HeightBounds.CramerInfinitePlaces](CramerInfinitePlaces.lean) · [HeightBounds.CramerConstant](CramerConstant.lean) · [HeightBounds.Cramer](Cramer.lean)
 
 ## Files here
 
@@ -67,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 5 | [HeightBounds/Counting](Counting.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

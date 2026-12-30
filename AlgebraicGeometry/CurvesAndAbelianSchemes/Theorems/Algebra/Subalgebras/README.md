@@ -16,17 +16,56 @@ One exit from this directory is [FinitelyGeneratedRestrictScalars](FinitelyGener
 
 [Subalgebras/FinitelyGeneratedRestrictScalars](FinitelyGeneratedRestrictScalars.lean) → [NoetherianApproximation/FinitePresentationModel](../../Schemes/NoetherianApproximation/FinitePresentationModel.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FinitelyGeneratedRestrictScalars.lean](FinitelyGeneratedRestrictScalars.lean#L33) at line 33
+## Statement of `le_of_forall_mul_le`
 
-~~~lean
-theorem Subalgebra.fg_restrictScalars_and_le_of_fg
-~~~
+In this directory, [Subalgebras.KrullAkizuki](KrullAkizuki.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KrullAkizuki.lean](KrullAkizuki.lean#L618) at line 618
+- $\lbrace x \thinspace y \thinspace c : \mathbb{N} \infty \rbrace$
 
-~~~lean
-theorem Subalgebra.isNoetherianRing_and_dimensionLEOne_of_isFractionRing_of_finite
-~~~
+- $( \mathsf{hy} : y \ne \top )$
+
+- $( \mathsf{hc} : c \ne \top )$
+
+- $( h : \forall k : \mathbb{N} , ( k : \mathbb{N} \infty ) \cdot x \le ( k : \mathbb{N} \infty ) \cdot y + c )$
+
+The conclusion is
+
+$$
+x \le y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_of_forall_mul_le
+    {x y c : ℕ∞}
+    (hy : y ≠ ⊤)
+    (hc : c ≠ ⊤)
+    (h : ∀ k : ℕ, (k : ℕ∞) * x ≤ (k : ℕ∞) * y + c) :
+    x ≤ y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["Subalgebras.KrullAkizuki"]
+    m2["ResidueValuativeSquare<br/>DiscreteValuation"]
+    m3["DimensionTheory.<br/>KrullAkizuki"]
+    m4["HenselianDiscrete<br/>Subextension"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [Subalgebras.KrullAkizuki](KrullAkizuki.lean) · [Proper.ResidueValuativeSquareDiscreteValuation](../../Schemes/Proper/ResidueValuativeSquareDiscreteValuation.lean) · [DimensionTheory.KrullAkizuki](../DimensionTheory/KrullAkizuki.lean) · [Henselian.HenselianDiscreteSubextension](../../Valuations/Henselian/HenselianDiscreteSubextension.lean)
 
 ## Files here
 
@@ -58,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelianVarieties | 2 | [Subalgebras/LiftToLocalizationAway](LiftToLocalizationAway.lean) → [GroupLawExistence/JacobianGroupLawLocusOpen](../../AbelianVarieties/GroupLawExistence/JacobianGroupLawLocusOpen.lean) |
 | DimensionTheory | 1 | [Subalgebras/KrullAkizuki](KrullAkizuki.lean) → [DimensionTheory/KrullAkizuki](../DimensionTheory/KrullAkizuki.lean) |
 | Valuations | 1 | [Subalgebras/KrullAkizuki](KrullAkizuki.lean) → [Henselian/HenselianDiscreteSubextension](../../Valuations/Henselian/HenselianDiscreteSubextension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

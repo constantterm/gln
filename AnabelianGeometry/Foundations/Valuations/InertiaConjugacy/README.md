@@ -16,17 +16,70 @@ One exit from this directory is [Main](Main.lean), imported by [Valuations/TameI
 
 [InertiaConjugacy/Main](Main.lean) → [TameInertia/Main](../TameInertia/Main.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `permHomOfStableFinset_app`
 
-~~~lean
-theorem proInertiaConjugacyOfFunctionField_holds (p : ℕ) (ka E A : Type) [Field ka] [Field E] [Field A] [Algebra E A]
-~~~
+In this directory, [InertiaConjugacy.PermutationAction](PermutationAction.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statements.lean](Statements.lean#L9) at line 9
+- $\lbrace E \thinspace A : \mathsf{Type} \rbrace$
 
-~~~lean
-def IsWildInertiaElement (W : ValuationSubring A) (g : GaloisClosureAutGroup E A) : Prop :=
-~~~
+- $[ \mathsf{Field} \thinspace E ]$
+
+- $[ \mathsf{Field} \thinspace A ]$
+
+- $[ \mathsf{Algebra} \thinspace E \thinspace A ]$
+
+- $\lbrace T : \mathsf{Finset} \thinspace A \rbrace$
+
+- $\lbrace \mathsf{hT} : \forall g : \mathbf{N1} \thinspace E \thinspace A , \forall a \in T , g \thinspace a \in T \rbrace$
+
+- $\lbrace g \thinspace h : \mathbf{N1} \thinspace E \thinspace A \rbrace$
+
+- $( e : \mathbf{N2} \thinspace T \thinspace \mathsf{hT} \thinspace g = \mathbf{N2} \thinspace T \thinspace \mathsf{hT} \thinspace h )$
+
+Here $\mathbf{N1}$ denotes `GaloisClosureAutGroup`, $\mathbf{N2}$ denotes `PermHomOfStableFinset`.
+
+The conclusion is
+
+$$
+\forall a \in T , g \thinspace a = h \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem permHomOfStableFinset_app
+    {E A : Type}
+    [Field E]
+    [Field A]
+    [Algebra E A]
+    {T : Finset A}
+    {hT : ∀ g : GaloisClosureAutGroup E A, ∀ a ∈ T, g a ∈ T}
+    {g h : GaloisClosureAutGroup E A}
+    (e : PermHomOfStableFinset T hT g = PermHomOfStableFinset T hT h) :
+    ∀ a ∈ T, g a = h a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteFormLemmas"]
+    m1["PermutationAction"]
+    m2["Part01"]
+    m3["FiniteLevelDetection"]
+    m4["FromTameDetection"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[InertiaConjugacy.FiniteFormLemmas](FiniteFormLemmas.lean) · [InertiaConjugacy.PermutationAction](PermutationAction.lean) · [InertiaConjugacy.Part01](Part01.lean) · [InertiaConjugacy.FiniteLevelDetection](FiniteLevelDetection.lean) · [InertiaConjugacy.FromTameDetection](FromTameDetection.lean)
 
 ## Files here
 
@@ -72,5 +125,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TameDetection | 2 | [InertiaConjugacy/DetectionStatements](DetectionStatements.lean) → [TameDetection/Reduction](../TameDetection/Reduction.lean) |
 | FundamentalGroups | 1 | [InertiaConjugacy/Main](Main.lean) → [ConstantMapUniqueness/InertiaAction](../../FundamentalGroups/ConstantMapUniqueness/InertiaAction.lean) |
 | TameInertia | 1 | [InertiaConjugacy/Main](Main.lean) → [TameInertia/Main](../TameInertia/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

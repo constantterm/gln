@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Part01/Lemmas/Pa
 
 [AdditiveMaps/Main](Main.lean) → [Lemmas/Part10](../../../LemmasTwo/Part20/Part01/Lemmas/Part10.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L174) at line 174
+## Statement of `conj_mem_level_group_iff_of_mem`
 
-~~~lean
-theorem s5_of (lv : LevelsRanksParameters) (eu : EulerRankExistsUnique) (_ : SheetFunctionsSeriesZerosUnits) (_ : SheetWeierstrassFactorization) (_ : WildInertiaAndTameGroup) (a0 : A0) (s3 : S3) (s4 : S…
-~~~
+In this directory, [AdditiveMaps.Main](Main.lean#L82) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Lemmas.lean](Lemmas.lean#L131) at line 131
+- $( m : g \in A . J )$
 
-~~~lean
-theorem exists_injective_zmod_addCircle_onto_torsion {m : ℕ} (m0 : 0 < m) : ∃ ι : ZMod m →+ AddCircle (1 : ℚ), Function.Injective ι ∧ ∀ u, m • u = 0 → ∃ a, ι a = u := by
-~~~
+- $( s )$
+
+The conclusion is
+
+$$
+g^{-1} \cdot s \cdot g \in U . J \leftrightarrow s \in U . J
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_mem_level_group_iff_of_mem
+    (m : g ∈ A.J)
+    (s) :
+    g⁻¹ * s * g ∈ U.J ↔ s ∈ U.J
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["Main"]
+    m2["BoundedFunctions"]
+    m3["FaithfulPart"]
+    m4["Part10"]
+    m5["Part02"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AdditiveMaps.Lemmas](Lemmas.lean) · [AdditiveMaps.Main](Main.lean) · [Basic.BoundedFunctions](../../../SurfaceGroupActions/SenTheory/Basic/BoundedFunctions.lean) · [Statements.FaithfulPart](../../Statements/FaithfulPart.lean) · [Lemmas.Part10](../../../LemmasTwo/Part20/Part01/Lemmas/Part10.lean) · [Lemmas.Part02](../../../LemmasTwo/Part20/Part01/Lemmas/Part02.lean)
 
 ## Files here
 
@@ -56,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LemmasTwo | 2 | [AdditiveMaps/Main](Main.lean) → [Lemmas/Part10](../../../LemmasTwo/Part20/Part01/Lemmas/Part10.lean) |
 | MainTheorems | 1 | [AdditiveMaps/Main](Main.lean) → [MainTheorems/Main](../../MainTheorems/Main.lean) |
 | PadicSeriesOnSheets | 1 | [AdditiveMaps/Main](Main.lean) → [FiniteKernel/Main](../../PadicSeriesOnSheets/FiniteKernel/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

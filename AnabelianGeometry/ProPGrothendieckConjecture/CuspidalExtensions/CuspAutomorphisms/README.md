@@ -16,17 +16,45 @@ One exit from this directory is [FiltrationModuloConjugation](FiltrationModuloCo
 
 [CuspAutomorphisms/FiltrationModuloConjugation](FiltrationModuloConjugation.lean) → [Assembly/UniquenessReduction](../Assembly/UniquenessReduction.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiltrationModuloConjugation.lean](FiltrationModuloConjugation.lean#L72) at line 72
+## Statement of `exists_mem_action_eq_conj`
 
-~~~lean
-theorem filledCuspFiltrationLemma_of : CentralisersProcyclicMalnormal → FilledCuspLemma1 → HyperbolicSurfaceCuspLemma → InfiniteProfiniteGroupLemma → FilledCuspLemma2 → FilledCuspLemma3 → FilledCuspFilt…
-~~~
+In this directory, [CuspAutomorphisms.ActionOnTuples](ActionOnTuples.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L109) at line 109
+- $( y : F )$
 
-~~~lean
-theorem HI_of : LF → ObstructionMeasureOnOrbits → ProfiniteActionLemma1 → HyperbolicSurfaceCuspLemma → SurfaceGroupBasicProperties → FixedClassVanishing := by
-~~~
+The conclusion is
+
+$$
+\exists x \in N , \mathsf{ac} \thinspace x = \mathsf{MulAut} . \mathsf{conj} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_action_eq_conj
+    (y : F) :
+    ∃ x ∈ N, ac x = MulAut.conj y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InnerExponent"]
+    m1["ActionOnTuples"]
+    m2["Part02"]
+    m3["MovingCuspExistence"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[CuspAutomorphisms.InnerExponent](InnerExponent.lean) · [CuspAutomorphisms.ActionOnTuples](ActionOnTuples.lean) · [CuspAutomorphisms.Part02](Part02.lean) · [Assembly.MovingCuspExistence](../Assembly/MovingCuspExistence.lean)
 
 ## Files here
 
@@ -68,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CuspConjugacy | 1 | [CuspAutomorphisms/ShuffleSums](ShuffleSums.lean) → [CuspConjugacy/LimitOfConjugates](../CuspConjugacy/LimitOfConjugates.lean) |
 | Measures | 1 | [CuspAutomorphisms/ScaledTestFunction](ScaledTestFunction.lean) → [Measures/Part05](../Measures/Part05.lean) |
 | Obstruction | 1 | [CuspAutomorphisms/ScaledTestFunction](ScaledTestFunction.lean) → [Obstruction/Part01](../Obstruction/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

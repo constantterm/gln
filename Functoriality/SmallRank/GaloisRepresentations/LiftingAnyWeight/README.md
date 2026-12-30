@@ -16,17 +16,46 @@ One exit from this directory is [Statement](Statement.lean), imported by [Galois
 
 [LiftingAnyWeight/Statement](Statement.lean) → [LiftingTotallyReal/DihedralCosetSpan](../LiftingTotallyReal/DihedralCosetSpan.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L437) at line 437
+## Statement of `ell_not_mem_over_auxiliary_anyWeight`
 
-~~~lean
-theorem setup (hP : PatchingLocalProducts) (hS : IharaSystemAnyWeight) (hU : TameInertiaUnipotent) (hB : HodgeBoxRingLocalType) (hTD : TameTaylorWilesSystems.T.TameRingSpecialFibreDimension) (hChi : Tam…
-~~~
+In this directory, [LiftingAnyWeight.PairedSystems](PairedSystems.lean#L595) gives the following theorem. Section variables and instances remain in scope.
 
-From [AutomorphicModule.lean](AutomorphicModule.lean#L806) at line 806
+The conclusion is
 
-~~~lean
-theorem g4W (hU : AutomorphyLifting.E.UnitaryFormsExistEveryRank) (hA : AutOfW) (hI : AutomorphyLifting.LR.T.InterpolationModPower) (hB : AutomorphyLifting.T.BfF) (hAt : AutomorphyLifting.E.At)
-~~~
+$$
+\forall w \in Q , \forall P^{\prime} , \mathsf{Ov} \thinspace w \thinspace P^{\prime} \to ( l : \mathsf{Zb} ) \notin P^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ell_not_mem_over_auxiliary_anyWeight :
+    ∀ w ∈ Q, ∀ P', Ov w P' → (l : Zb) ∉ P'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AutomorphicModule"]
+    m1["PairedSystems"]
+    m2["UnipotentDimension"]
+    m3["TaylorWilesPoints"]
+    m4["Main"]
+    m5["LiftingWithLevel"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LiftingAnyWeight.AutomorphicModule](AutomorphicModule.lean) · [LiftingAnyWeight.PairedSystems](PairedSystems.lean) · [LiftingAnyWeight.UnipotentDimension](UnipotentDimension.lean) · [LiftingAnyWeight.TaylorWilesPoints](TaylorWilesPoints.lean) · [LiftingAnyWeight.Main](Main.lean) · [LiftingTotallyReal.LiftingWithLevel](../LiftingTotallyReal/LiftingWithLevel.lean)
 
 ## Files here
 
@@ -88,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphyLifting | 3 | [LiftingAnyWeight/Main](Main.lean) → [AutomorphyLifting/Main](../AutomorphyLifting/Main.lean) |
 | LiftingEveryRank | 3 | [LiftingAnyWeight/AutomorphicModule](AutomorphicModule.lean) → [LiftingEveryRank/LiftingTheorems](../LiftingEveryRank/LiftingTheorems.lean) |
 | FontaineMazurAllRanks | 2 | [LiftingAnyWeight/Polarisation](Polarisation.lean) → [FontaineMazurAllRanks/PolarisationForm](../FontaineMazurAllRanks/PolarisationForm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,55 @@ One exit from this directory is [Assembly](Assembly.lean), imported by [Absolute
 
 [WeightOrthogonality/Assembly](Assembly.lean) → [PuncturedSurfaceWeights/Main](../Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Assembly.lean](Assembly.lean#L108) at line 108
+## Statement of `mem_of_isLift`
 
-~~~lean
-theorem z1fin_of (hDBL : ExistsSurfaceDouble p) (hGRP : MaximalityPassesToDouble p) (hPHI : ActionExtendsToDouble p) (hSC : SC_Cut p)
-~~~
+In this directory, [WeightOrthogonality.Main](Main.lean#L149) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L233) at line 233
+- $\lbrace W : \mathsf{Subgroup} \thinspace D \rbrace$
 
-~~~lean
-theorem weights_orthogonal_in_double : WeightsOrthogonalInDoubleOfSumNeOne p := by
-~~~
+- $\lbrace c \thinspace y : D \rbrace$
+
+- $( h : \mathsf{IsLift} \thinspace W \thinspace c \thinspace y )$
+
+The conclusion is
+
+$$
+y \in W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_of_isLift
+    {W : Subgroup D}
+    {c y : D}
+    (h : IsLift W c y) :
+    y ∈ W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UniformWeights.<br/>WeightOrthogonality"]
+    m1["Main"]
+    m2["IntermediateStatements"]
+    m3["Assembly"]
+    m4["BothSides"]
+    m5["StableClasses.<br/>WeightOrthogonality"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[UniformWeights.WeightOrthogonality](../../ClosedSurfaceWeights/UniformWeights/WeightOrthogonality.lean) · [WeightOrthogonality.Main](Main.lean) · [PuncturedSurfaceWeights.IntermediateStatements](../IntermediateStatements.lean) · [WeightOrthogonality.Assembly](Assembly.lean) · [WeightOrthogonality.BothSides](BothSides.lean) · [StableClasses.WeightOrthogonality](../../ClosedSurfaceGroups/StableClasses/WeightOrthogonality.lean)
 
 ## Files here
 
@@ -57,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedSurfaceGroups | 1 | [WeightOrthogonality/Main](Main.lean) → [StableClasses/WeightOrthogonality](../../ClosedSurfaceGroups/StableClasses/WeightOrthogonality.lean) |
 | GenusZeroAndOpenSubgroups | 1 | [WeightOrthogonality/BothSides](BothSides.lean) → [CuspidalElements/MirrorDouble](../../GenusZeroAndOpenSubgroups/CuspidalElements/MirrorDouble.lean) |
 | Main.lean | 1 | [WeightOrthogonality/Assembly](Assembly.lean) → [PuncturedSurfaceWeights/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,45 @@ One exit from this directory is [ClosedForm](ClosedForm.lean), imported by [Tore
 
 [LocalPrimitive/ClosedForm](ClosedForm.lean) → [Jacobian/LocalPrimitive](../LocalPrimitive.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ClosedForm.lean](ClosedForm.lean#L221) at line 221
+## Statement of `formMap_apply`
 
-~~~lean
-theorem exists_primitive {A B : ℂ → ℂ} {c : ℂ} {r : ℝ} (hA : ContDiffOn ℝ ∞ A (ball c r))
-~~~
+In this directory, [LocalPrimitive.ClosedForm](ClosedForm.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( a \thinspace b \thinspace v : \mathbb{C} )$
+
+The conclusion is
+
+$$
+\mathsf{formMap} \thinspace a \thinspace b \thinspace v = a \cdot v + b \cdot \mathsf{conj} \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem formMap_apply
+    (a b v : ℂ) :
+    formMap a b v = a * v + b * conj v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Corollaries"]
+    m1["ClosedForm"]
+    m2["LocalPrimitive"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+```
+
+[Curve.Corollaries](../../Curve/Corollaries.lean) · [LocalPrimitive.ClosedForm](ClosedForm.lean) · [Jacobian.LocalPrimitive](../LocalPrimitive.lean) · [Jacobian.Main](../Main.lean)
 
 ## Files here
 
@@ -45,5 +79,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LocalPrimitive.lean | 1 | [LocalPrimitive/ClosedForm](ClosedForm.lean) → [Jacobian/LocalPrimitive](../LocalPrimitive.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

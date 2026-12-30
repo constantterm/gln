@@ -16,17 +16,49 @@ One exit from this directory is [SenTraceWeight](SenTraceWeight.lean), imported 
 
 [GenusZeroDeterminant/SenTraceWeight](SenTraceWeight.lean) → [GenusZeroDeterminant/SenTraceWeight](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/AbelRelationChowForm/GenusZeroDeterminant/SenTraceWeight.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SenTraceWeight.lean](SenTraceWeight.lean#L59) at line 59
+## Statement of `multiIndicesDegreeLe_zero`
 
-~~~lean
-theorem senTraceEqDetWeight_holds : SenTraceEqDetWeight p := by
-~~~
+In this directory, [GenusZeroDeterminant.OrderZeroJets](OrderZeroJets.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DeterminantData.lean](DeterminantData.lean#L11) at line 11
+- $( h : \mathbb{N} )$
 
-~~~lean
-theorem determinantData_of_senTraceEqDetWeight : InC p → GaussFieldCocycleHypotheses p → GenusZeroWeightNorm p → SenTraceEqDetWeight p → GenusZeroDataExistence p :=
-~~~
+Here $\mathbf{N1}$ denotes `multiIndicesDegreeLe`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace h \thinspace 0 = \lbrace 0 \rbrace
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem multiIndicesDegreeLe_zero
+    (h : ℕ) :
+    multiIndicesDegreeLe h 0 = {0}
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["JetEigenvectors"]
+    m1["OrderZeroJets"]
+    m2["Statement"]
+    m3["TorsionPointRadius"]
+    m4["SenTraceWeight"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[GenusZeroDeterminant.JetEigenvectors](JetEigenvectors.lean) · [GenusZeroDeterminant.OrderZeroJets](OrderZeroJets.lean) · [AbelRelationChowForm.Statement](../Statement.lean) · [SenMatrix.TorsionPointRadius](../../HodgeTateWeightsFreeProP/SenMatrix/TorsionPointRadius.lean) · [GenusZeroDeterminant.SenTraceWeight](SenTraceWeight.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MarkingAndFoxMatrix | 2 | [GenusZeroDeterminant/FoxMatrixStatement](FoxMatrixStatement.lean) → [MarkingAndFoxMatrix/FoxMatrixPushforward](../MarkingAndFoxMatrix/FoxMatrixPushforward.lean) |
 | ClosedSurfaceGroups | 1 | [GenusZeroDeterminant/SenTraceWeight](SenTraceWeight.lean) → [AbelRelation/TorsionPointFibre](../../ClosedSurfaceGroups/AbelRelation/TorsionPointFibre.lean) |
 | CompleteCurvesLocalTheorem | 1 | [GenusZeroDeterminant/SenTraceWeight](SenTraceWeight.lean) → [AbelRelation/TorsionPointFibre](../../CompleteCurvesLocalTheorem/ClosedSurfaceGroups/AbelRelation/TorsionPointFibre.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

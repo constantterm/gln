@@ -16,17 +16,52 @@ One exit from this directory is [LevelZero](LevelZero.lean), imported by [Linear
 
 [FiniteModel/LevelZero](LevelZero.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LevelZero.lean](LevelZero.lean#L67) at line 67
+## Statement of `mem_fittingNilpotentPart`
 
-~~~lean
-theorem ArtinGalois.Fam.finiteModelFinOrderOfComparison_holds : ArtinGalois.Fam.FiniteModelFinOrderOfComparison := ArtinGaloisProofs.FiniteModelLevelZero.head
-~~~
+In this directory, [FiniteModel.SymmetrisedFittingParts](SymmetrisedFittingParts.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LevelZeroSummand.lean](LevelZeroSummand.lean#L4) at line 4
+- $( a : S )$
 
-~~~lean
-theorem ArtinGalois.Fam.finModel0cS_holds : ArtinGalois.Fam.FinModel0cS := by
-~~~
+- $( x : V )$
+
+Here $\mathbf{N1}$ denotes `fittingNilpotentPart`.
+
+The conclusion is
+
+$$
+x \in \mathbf{N1} \thinspace ( \sigma \thinspace a ) \leftrightarrow a \in \mathsf{radAnn} \thinspace \sigma \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_fittingNilpotentPart
+    (a : S)
+    (x : V) :
+    x ∈ fittingNilpotentPart (σ a) ↔ a ∈ radAnn σ x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteModelGalois"]
+    m1["SymmetrisedFittingParts"]
+    m2["EigenCharacters"]
+    m3["SymmetrisedOperators"]
+    m4["FiniteModelHecke"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[CohomologyComparison.FiniteModelGalois](../../Statements/CohomologyComparison/FiniteModelGalois.lean) · [FiniteModel.SymmetrisedFittingParts](SymmetrisedFittingParts.lean) · [FiniteModel.EigenCharacters](EigenCharacters.lean) · [FiniteModel.SymmetrisedOperators](SymmetrisedOperators.lean) · [AutomorphicFamilies.FiniteModelHecke](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/FiniteModelHecke.lean)
 
 ## Files here
 
@@ -85,5 +120,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FibreComparison | 2 | [FiniteModel/IsomorphicCoefficientRing](IsomorphicCoefficientRing.lean) → [FibreComparison/TransportOfOperators](../FibreComparison/TransportOfOperators.lean) |
 | HeckeAlgebras | 1 | [FiniteModel/FreeOverLocalRing](FreeOverLocalRing.lean) → [CommutingOperators/Main](../../HeckeAlgebras/CommutingOperators/Main.lean) |
 | HomologicalAlgebra | 1 | [FiniteModel/FreeOverLocalRing](FreeOverLocalRing.lean) → [IdempotentSummand/ImageComplex](../../HomologicalAlgebra/IdempotentSummand/ImageComplex.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

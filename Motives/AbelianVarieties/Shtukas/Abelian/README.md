@@ -16,17 +16,49 @@ One exit from this directory is [ReferenceVariety/Approximation/Defs](ReferenceV
 
 [Approximation/Defs](ReferenceVariety/Approximation/Defs.lean) → [HilbertIrreducibility/Branches](../../HilbertIrreducibility/Branches.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ReferenceVariety/Approximation/Defs.lean](ReferenceVariety/Approximation/Defs.lean#L66) at line 66
+## Statement of `IsPrimeOver.exists_algebraicPrime`
 
-~~~lean
-theorem classes_iff {P : (σ → ℤ) → Prop} : (∀ᶠ t in classes σ, P t) ↔
-~~~
+In this directory, [Abelian.Prime](Prime.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ReferenceVariety/Approximation/Bertini.lean](ReferenceVariety/Approximation/Bertini.lean#L158) at line 158
+- $( h : \mathsf{IsPrimeOver} \thinspace p \thinspace v )$
 
-~~~lean
-theorem exists_line {P : (MvPolynomial σ k)[X]} (mo : P.Monic) (ir : Irreducible P) : ∃ a b, Irreducible (P.map (line a b)) := by
-~~~
+The conclusion is
+
+$$
+\exists w : \mathsf{AlgebraicPrime} , w . p = p \land w . \mathsf{abs} = v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsPrimeOver.exists_algebraicPrime
+    (h : IsPrimeOver p v) :
+    ∃ w : AlgebraicPrime, w.p = p ∧ w.abs = v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Prime"]
+    m2["Frobenius"]
+    m3["GluedVariety"]
+    m4["ProductCanonicalLift"]
+    m5["ExactTwist"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Abelian.Basic](Basic.lean) · [Abelian.Prime](Prime.lean) · [Galois.Frobenius](../Galois/Frobenius.lean) · [Order.GluedVariety](Order/GluedVariety.lean) · [ReferenceVariety.ProductCanonicalLift](ReferenceVariety/ProductCanonicalLift.lean) · [Twist.ExactTwist](Twist/ExactTwist.lean)
 
 ## Subdirectories
 
@@ -74,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HilbertIrreducibility | 4 | [Approximation/Bertini](ReferenceVariety/Approximation/Bertini.lean) → [HilbertIrreducibility/Branches](../../HilbertIrreducibility/Branches.lean) |
 | Main.lean | 1 | [Abelian/Main](Main.lean) → [AbelianVarieties/Main](../../Main.lean) |
 | Theta | 1 | [Curves/InfinitePrimes](Curves/InfinitePrimes.lean) → [Elliptic/ProductFormula](../Theta/Elliptic/ProductFormula.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

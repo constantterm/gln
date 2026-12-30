@@ -16,17 +16,49 @@ One exit from this directory is [ValuesPerPrime](ValuesPerPrime.lean), imported 
 
 [Crossings/ValuesPerPrime](ValuesPerPrime.lean) → [RankOneUnits/ConstantOnClosedOrbits](../../../FormsAsCovers/ShtukaGraph/RankOneUnits/ConstantOnClosedOrbits.lean) → … 6 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ValuesPerPrime.lean](ValuesPerPrime.lean#L62) at line 62
+## Statement of `onOrbit`
 
-~~~lean
-theorem exists_same (o' : Q.OnOrbit p v' u') : ∃ s, SameValues Θ v v' s := by
-~~~
+In this directory, [Crossings.Main](Main.lean#L91) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DepthUnit.lean](DepthUnit.lean#L95) at line 95
+- $\lbrace p \thinspace v \rbrace$
 
-~~~lean
-theorem excTo_sub_mem {ι : Type} [Finite ι] (X Y : L.Sub ι) (v) {a b : ℝ} (n : 0 ≤ a) (l : a ≤ b) :
-~~~
+The conclusion is
+
+$$
+0 \lt Q . \mathsf{unit} \thinspace ( p , v ) \to Q . \mathsf{OnOrbit} \thinspace p \thinspace v \thinspace ( Q . \mathsf{unit} \thinspace ( p , v ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem onOrbit
+    {p v} :
+    0 < Q.unit (p, v) → Q.OnOrbit p v (Q.unit (p, v))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalLength"]
+    m1["Crossings.Main"]
+    m2["Vanishing"]
+    m3["Orbit"]
+    m4["TangentLine.Main"]
+    m5["ConstantSections"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Crossings.LocalLength](LocalLength.lean) · [Crossings.Main](Main.lean) · [Crossings.Vanishing](Vanishing.lean) · [Crossings.Orbit](Orbit.lean) · [TangentLine.Main](../../SecondReduction/PascalLine/TangentLine/Main.lean) · [Saturated.ConstantSections](../../SecondReduction/Series/Saturated/ConstantSections.lean)
 
 ## Files here
 
@@ -70,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FarImages | 1 | [Crossings/Defs](Defs.lean) → [FarImages/Main](../FarImages/Main.lean) |
 | FormsAsCovers | 1 | [Crossings/ValuesPerPrime](ValuesPerPrime.lean) → [RankOneUnits/ConstantOnClosedOrbits](../../../FormsAsCovers/ShtukaGraph/RankOneUnits/ConstantOnClosedOrbits.lean) |
 | Main.lean | 1 | [Crossings/Orbit](Orbit.lean) → [Square/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

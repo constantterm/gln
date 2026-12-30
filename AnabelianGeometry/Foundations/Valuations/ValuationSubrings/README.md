@@ -16,17 +16,50 @@ One exit from this directory is [ExistsOver](ExistsOver.lean), imported by [Fiel
 
 [ValuationSubrings/ExistsOver](ExistsOver.lean) → [Derivations/Integrality](../../FieldTheory/Derivations/Integrality.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ExistsOver.lean](ExistsOver.lean#L7) at line 7
+## Statement of `lt_one_iff`
 
-~~~lean
-theorem exists_over {L Y : Type} [Field L] [Field Y] [Algebra L Y] (V : ValuationSubring L) :
-~~~
+In this directory, [ValuationSubrings.Integrality](Integrality.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Integrality.lean](Integrality.lean#L70) at line 70
+- $( u : \mathbf{N1} \thinspace F )$
 
-~~~lean
-theorem notMem_fin (hK : B.IsFunField ka K) (c : K) : {v : ValuationSubring K | c ∉ v}.Finite := by
-~~~
+- $( a : F )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+u . \mathsf{valuation} \thinspace a \lt 1 \leftrightarrow a = 0 \lor a^{-1} \notin u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lt_one_iff
+    (u : ValuationSubring F)
+    (a : F) :
+    u.valuation a < 1 ↔ a = 0 ∨ a⁻¹ ∉ u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FinitelyManyZeros"]
+    m1["Integrality"]
+    m2["CentredValuation"]
+    m3["Part01"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[FrobeniusLimit.FinitelyManyZeros](../../FieldTheory/FrobeniusLimit/FinitelyManyZeros.lean) · [ValuationSubrings.Integrality](Integrality.lean) · [PlacesAndPoints.CentredValuation](../../GaloisRepresentations/PlacesAndPoints/CentredValuation.lean) · [FunctionField.Part01](../../GaloisRepresentations/FunctionField/Part01.lean)
 
 ## Files here
 
@@ -69,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EtaleCohomology | 1 | [ValuationSubrings/ExistsOver](ExistsOver.lean) → [LefschetzTrace/ConstantSubfield](../../EtaleCohomology/LefschetzTrace/ConstantSubfield.lean) |
 | FieldTheory | 1 | [ValuationSubrings/ExistsOver](ExistsOver.lean) → [Derivations/Integrality](../../FieldTheory/Derivations/Integrality.lean) |
 | GaloisCohomology | 1 | [ValuationSubrings/ExtensionAlongEmbedding](ExtensionAlongEmbedding.lean) → [ContinuousCocycles/GeometricFixesCompositum](../../GaloisCohomology/ContinuousCocycles/GeometricFixesCompositum.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

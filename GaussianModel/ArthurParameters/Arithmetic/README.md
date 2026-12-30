@@ -16,17 +16,50 @@ One exit from this directory is [Completion](Completion.lean), imported by [AllF
 
 [Arithmetic/Completion](Completion.lean) → [HaarMeasure/Main](../../../Results/AllFields/HaarMeasure/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Completion.lean](Completion.lean#L54) at line 54
+## Statement of `exists_blocks`
 
-~~~lean
-theorem exists_algebra : ∃ _ : Algebra ℤ_[p] (v.adicCompletionIntegers E), Module.Finite ℤ_[p] (v.adicCompletionIntegers E) := by
-~~~
+In this directory, [Arithmetic.Descent](Descent.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AutomorphicSpace.lean](AutomorphicSpace.lean#L80) at line 80
+- $\lbrace X \rbrace$
 
-~~~lean
-theorem ergodic_away (v : Place E) {f : G.Space E → ℂ} (m : AEMeasurable f (G.measure E))
-~~~
+- $( c : \mathsf{Commute} \thinspace X \thinspace ( T . \Theta \thinspace n ) )$
+
+The conclusion is
+
+$$
+\exists Y , \mathsf{blocks} \thinspace T . j \thinspace Y = X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_blocks
+    {X}
+    (c : Commute X (T.Θ n)) :
+    ∃ Y, blocks T.j Y = X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CongruenceSubgroups"]
+    m1["Descent"]
+    m2["HermitianGenerator"]
+    m3["InvariantPolynomials"]
+    m4["LatticePair"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Arithmetic.CongruenceSubgroups](CongruenceSubgroups.lean) · [Arithmetic.Descent](Descent.lean) · [Arithmetic.HermitianGenerator](HermitianGenerator.lean) · [Arithmetic.InvariantPolynomials](InvariantPolynomials.lean) · [Arithmetic.LatticePair](LatticePair.lean)
 
 ## Files here
 
@@ -78,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AmbientVariety | 1 | [Arithmetic/LatticePair](LatticePair.lean) → [LinearShtukas/TangentSeparation](../AmbientVariety/LinearShtukas/TangentSeparation.lean) |
 | Results | 1 | [Arithmetic/Completion](Completion.lean) → [HaarMeasure/Main](../../../Results/AllFields/HaarMeasure/Main.lean) |
 | Satake | 1 | [Arithmetic/CompactForm](CompactForm.lean) → [Satake/FaithfulRepresentation](../Satake/FaithfulRepresentation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

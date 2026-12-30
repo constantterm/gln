@@ -16,17 +16,58 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [Parseval/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `cnt`
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.St_base → SmoothVectors₃.AllRightTranslationProperties → ConverseTheoremPreliminaries.SliceMeasureIntegration → ConverseTheoremPreliminaries.SphericalHeckeGen…
-~~~
+In this directory, [Parseval.JointEigenvectors](JointEigenvectors.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FixedLevel.lean](FixedLevel.lean#L15) at line 15
+- $[ \mathbf{N1} . \mathsf{SeparableSpace} \thinspace H ]$
 
-~~~lean
-theorem lvl (hb : St_base) (hrt : SmoothVectors₃.AllRightTranslationProperties) (hcm : SphericalHeckeGeneratorsCommute) (had : HeckeOperatorTranspose) (hsa : ConverseTheoremPreliminaries.ConvolutionPair…
-~~~
+- $\lbrace \iota : \mathsf{Type} \rbrace$
+
+- $\lbrace v : \iota \to H \rbrace$
+
+- $( \mathsf{hv} : \mathsf{Orthonormal} \thinspace \mathbb{C} \thinspace v )$
+
+Here $\mathbf{N1}$ denotes `TopologicalSpace`.
+
+The conclusion is
+
+$$
+\mathsf{Countable} \thinspace \iota
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cnt
+    [TopologicalSpace.SeparableSpace H]
+    {ι : Type}
+    {v : ι → H}
+    (hv : Orthonormal ℂ v) :
+    Countable ι
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["JointEigenvectors"]
+    m2["EigenspaceSpan"]
+    m3["InfinitePlace"]
+    m4["FixedLevel"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[PoincareParseval.Statement](../../../PoincareParseval/Statement.lean) · [Parseval.JointEigenvectors](JointEigenvectors.lean) · [Parseval.EigenspaceSpan](EigenspaceSpan.lean) · [PlaceComponent.InfinitePlace](../PlaceComponent/InfinitePlace.lean) · [Parseval.FixedLevel](FixedLevel.lean)
 
 ## Files here
 
@@ -58,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 1 | [Parseval/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

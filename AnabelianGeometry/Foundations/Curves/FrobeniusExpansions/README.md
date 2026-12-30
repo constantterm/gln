@@ -16,17 +16,48 @@ One exit from this directory is [SeriesCriterion](SeriesCriterion.lean), importe
 
 [FrobeniusExpansions/SeriesCriterion](SeriesCriterion.lean) → [SeriesEvaluation/UniformizerSeries](../SeriesEvaluation/UniformizerSeries.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SeriesCriterion.lean](SeriesCriterion.lean#L59) at line 59
+## Statement of `vc`
 
-~~~lean
-theorem of_cof {V : HPlace k F} {T f : F} {a : ℕ → k} (hT : V.1.valuation T ≤ 1)
-~~~
+In this directory, [FrobeniusExpansions.SeriesCriterion](SeriesCriterion.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L11) at line 11
+- $( V : \mathsf{HPlace} \thinspace k \thinspace F )$
 
-~~~lean
-theorem hTw_holds : TwistedDetNeZero := by
-~~~
+- $( c : k )$
+
+The conclusion is
+
+$$
+V . 1 . \mathsf{valuation} \thinspace ( \mathsf{algebraMap} \thinspace k \thinspace F \thinspace c ) \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem vc
+    (V : HPlace k F)
+    (c : k) :
+    V.1.valuation (algebraMap k F c) ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FormsCartierOperator"]
+    m1["SeriesCriterion"]
+    m2["PowerShift"]
+    m3["UniformizerSeries"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[OrdinaryCover.FormsCartierOperator](../../Ordinarity/OrdinaryCover/FormsCartierOperator.lean) · [FrobeniusExpansions.SeriesCriterion](SeriesCriterion.lean) · [FrobeniusExpansions.PowerShift](PowerShift.lean) · [SeriesEvaluation.UniformizerSeries](../SeriesEvaluation/UniformizerSeries.lean)
 
 ## Files here
 
@@ -60,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SeriesEvaluation | 1 | [FrobeniusExpansions/SeriesCriterion](SeriesCriterion.lean) → [SeriesEvaluation/UniformizerSeries](../SeriesEvaluation/UniformizerSeries.lean) |
 | ThetaSetProper | 1 | [FrobeniusExpansions/Main](Main.lean) → [ThetaSetProper/Main](../ThetaSetProper/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

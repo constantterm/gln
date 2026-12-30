@@ -16,11 +16,44 @@ One exit from this directory is [Frobenius](Frobenius.lean), imported by [Automo
 
 [BreakUnit/Frobenius](Frobenius.lean) → [Count/SevenPlacesBreaks](../../RankInduction/AutomorphicCount/Count/SevenPlacesBreaks.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Frobenius.lean](Frobenius.lean#L32) at line 32
+## Statement of `breakUnit`
 
-~~~lean
-theorem exists_frobenius_mem_localGaloisGroup (C : Const p) (k : DworkFamily.St.Fld) [NumberField k] (g : 𝔾 p) (v : RamanujanSelberg.Pl k)
-~~~
+In this directory, [BreakUnit.Frobenius](Frobenius.lean#L20) gives the following theorem. Section variables and instances remain in scope.
+
+The conclusion is
+
+$$
+\mathsf{ArtinGalois} . \mathsf{BMid} . \mathsf{BreakUnit}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem breakUnit :
+    ArtinGalois.BMid.BreakUnit
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LimitFieldLemmas"]
+    m1["Frobenius"]
+    m2["Statement"]
+    m3["Existence"]
+    m4["SevenPlacesBreaks"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LinearMethod.LimitFieldLemmas](../../../SolubleLayers/LinearMethod/LimitFieldLemmas.lean) · [BreakUnit.Frobenius](Frobenius.lean) · [AutomorphicCount.Statement](../../RankInduction/AutomorphicCount/Statement.lean) · [UnramifiedRepresentation.Existence](../../../GaloisFields/GaloisRepresentations/UnramifiedRepresentation/Existence.lean) · [Count.SevenPlacesBreaks](../../RankInduction/AutomorphicCount/Count/SevenPlacesBreaks.lean)
 
 ## Files here
 
@@ -48,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 1 | [BreakUnit/Frobenius](Frobenius.lean) → [Count/SevenPlacesBreaks](../../RankInduction/AutomorphicCount/Count/SevenPlacesBreaks.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [WeightOneDefs](WeightOneDefs.lean), imported by
 
 [MarkedGroups/WeightOneDefs](WeightOneDefs.lean) → [Weights/WeightsAndLocalLawStatements](../../ProPReciprocityLaw/ReciprocityAtEveryPrime/Weights/WeightsAndLocalLawStatements.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [WeightOneDefs.lean](WeightOneDefs.lean#L16) at line 16
+## Statement of `exists_mem_ab_eq₆`
 
-~~~lean
-def W1 : Prop := ∃ ψ : Q → ℂ_[p], IsZeroExtendedHom ⊤ ψ ∧ ψ ≠ 0 ∧ ∀ᶠ e in 𝓝 (1 : E), e ∈ S → ∀ u, ψ (κ e u) = zC p (padicCyclotomicChar (r e) : ℤ_[p]ˣ) * r e • ψ u
-~~~
+In this directory, [MarkedGroups.FormCoefficients](FormCoefficients.lean#L218) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConverseDefs.lean](ConverseDefs.lean#L12) at line 12
+- $\lbrace X : \mathsf{Ctx} \thinspace p \rbrace$
 
-~~~lean
-def MarkInertiaGroups : Set (Set Q) := insert {1} {S | ∃ c q, S = Cyc (q * x c * q⁻¹)}
-~~~
+- $( M : \mathsf{Mod} \thinspace X )$
+
+- $( a : \mathsf{Fin} \thinspace M . h \to \mathbb{Z} \mathbf{N1} [ p ] )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\exists v \in M . V , M . \mathsf{ab} \thinspace v = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_ab_eq₆
+    {X : Ctx p}
+    (M : Mod X)
+    (a : Fin M.h → ℤ_[p]) :
+    ∃ v ∈ M.V, M.ab v = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GoodOverCusps"]
+    m1["FormCoefficients"]
+    m2["NoNodeTheorems"]
+    m3["MatrixRank"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[MarkedGroups.GoodOverCusps](GoodOverCusps.lean) · [MarkedGroups.FormCoefficients](FormCoefficients.lean) · [CompleteCurvesLocal.NoNodeTheorems](../../AbsoluteGrothendieckConjecture/CompleteCurvesLocal/NoNodeTheorems.lean) · [FreeGroupTowers.MatrixRank](../FreeGroupTowers/MatrixRank.lean)
 
 ## Subdirectories
 
@@ -104,5 +140,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | IrreducibleLayers | 28 | [CommonInertia/SmallLifts](CommonInertia/SmallLifts.lean) → [Automorphisms/InertiaFixesConstants](../IrreducibleLayers/Automorphisms/InertiaFixesConstants.lean) |
 | FourPuncturedLine | 10 | [AffineCurveTowers/Lemmas](AffineCurveTowers/Lemmas.lean) → [Tower/KernelFieldStable](../FourPuncturedLine/Tower/KernelFieldStable.lean) |
 | AtEveryPrime | 9 | [InertiaAndFiniteOrbits/ExactCase](InertiaAndFiniteOrbits/ExactCase.lean) → [InertiaAndFiniteOrbits/ExactCase](../../AtEveryPrime/ProPGrothendieckConjecture/MarkedGroups/InertiaAndFiniteOrbits/ExactCase.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

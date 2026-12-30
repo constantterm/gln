@@ -16,17 +16,50 @@ One exit from this directory is [MixedDegrees](MixedDegrees.lean), imported by [
 
 [Flatness/MixedDegrees](MixedDegrees.lean) → [Towers/Geometry](../Towers/Geometry.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MixedDegrees.lean](MixedDegrees.lean#L9) at line 9
+## Statement of `exists_pair`
 
-~~~lean
-structure Space.Strong (Y : Space R) : Prop where
-~~~
+In this directory, [Flatness.Mixture](Mixture.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Torsion.lean](Torsion.lean#L54) at line 54
+- $\lbrace F : \mathsf{Set} \thinspace R \rbrace$
 
-~~~lean
-theorem Geometry.torsion (sym : Y.Symmetric 𝔾) (hom : Y.Homogeneous 𝔾 C) (ample : Y.Ample) (inv : Invariant 𝔾 ρ t₀) (sρ : ρ ∈ sec R w) (le : t₀ ≤ t)
-~~~
+- $( c : F . \mathsf{Countable} )$
+
+The conclusion is
+
+$$
+\exists E , \mathsf{IsPair} \thinspace E \land \forall s \in F , \mathsf{Passes} \thinspace E \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_pair
+    {F : Set R}
+    (c : F.Countable) :
+    ∃ E, IsPair E ∧ ∀ s ∈ F, Passes E s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MixedDegrees"]
+    m1["Mixture"]
+    m2["Generators"]
+    m3["HallIdeal"]
+    m4["TranslateMeans"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Flatness.MixedDegrees](MixedDegrees.lean) · [Flatness.Mixture](Mixture.lean) · [Flatness.Generators](Generators.lean) · [SoundFrames.HallIdeal](../SoundFrames/HallIdeal.lean) · [Smooth.TranslateMeans](../Smooth/TranslateMeans.lean)
 
 ## Files here
 
@@ -64,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Smooth | 3 | [Flatness/MixedDegrees](MixedDegrees.lean) → [Smooth/ColumnModules](../Smooth/ColumnModules.lean) |
 | Towers | 2 | [Flatness/MixedDegrees](MixedDegrees.lean) → [Towers/Geometry](../Towers/Geometry.lean) |
 | Nullstellensatz | 1 | [Flatness/TriangularRank](TriangularRank.lean) → [Nullstellensatz/Defs](../Nullstellensatz/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

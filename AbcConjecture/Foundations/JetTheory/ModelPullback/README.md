@@ -16,11 +16,42 @@ One exit from this directory is [Pullback](Pullback.lean), imported by [Foundati
 
 [ModelPullback/Pullback](Pullback.lean) → [JetTheory/DenseCore](../DenseCore.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Pullback.lean](Pullback.lean#L97) at line 97
+## Statement of `steps_lift`
 
-~~~lean
-theorem exists_below (W : LeveledPartitionPartyModel K) :
-~~~
+In this directory, [ModelPullback.Pullback](Pullback.lean#L87) gives the following theorem. Section variables and instances remain in scope.
+
+The conclusion is
+
+$$
+\forall U \in W . \mathsf{steps} , \exists V \in b . \mathsf{model} . \mathsf{steps} , b . \varphi . \mathsf{app} \thinspace \mathsf{Unit} \thinspace V = U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem steps_lift :
+    ∀ U ∈ W.steps, ∃ V ∈ b.model.steps, b.φ.app Unit V = U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["VariableFiltration<br/>PartyModel"]
+    m1["Pullback"]
+    m2["LengthPreservingMaps"]
+    m3["DenseCore"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Places.VariableFiltrationPartyModel](../../Places/VariableFiltrationPartyModel.lean) · [ModelPullback.Pullback](Pullback.lean) · [DefinableSubmodules.LengthPreservingMaps](../../Preliminaries/DefinableSubmodules/LengthPreservingMaps.lean) · [JetTheory.DenseCore](../DenseCore.lean)
 
 ## Files here
 
@@ -46,5 +77,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DenseCore.lean | 1 | [ModelPullback/Pullback](Pullback.lean) → [JetTheory/DenseCore](../DenseCore.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

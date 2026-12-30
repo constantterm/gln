@@ -16,17 +16,54 @@ One exit from this directory is [CuspidalNotSum](CuspidalNotSum.lean), imported 
 
 [IsobaricEigensystems/CuspidalNotSum](CuspidalNotSum.lean) → [TensorDecomposition/HypothesesHold](../TensorDecomposition/HypothesesHold.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CuspidalNotSum.lean](CuspidalNotSum.lean#L124) at line 124
+## Statement of `mem_prod`
 
-~~~lean
-theorem ArtinGalois.CuspidalCohomologyInputs.cuspidal_eigensystem_not_sum : ArtinGalois.CuspidalCohomologyInputs.L1b := fun _ _ _ f Sb hf hS hr h => ArtinGaloisProofs.l1b.main f Sb hf hS hr h
-~~~
+In this directory, [IsobaricEigensystems.SphericalAction](SphericalAction.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RegularAlgebraicForm.lean](RegularAlgebraicForm.lean#L118) at line 118
+- $\lbrace J : \forall w : \mathsf{Pl} \thinspace E , \mathsf{Subgroup} \thinspace ( \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace ( \mathsf{Fv} \thinspace E \thinspace w ) ) \rbrace$
 
-~~~lean
-theorem cusp_form {n : ℕ} (hn : 0 < n) (P : Cusp E (Fin n)) (hu : P.Unitary) (hR : P.IsRegularAlgebraic) :
-~~~
+- $\lbrace g : \mathsf{GLa} \thinspace E \thinspace N \rbrace$
+
+Here $\mathbf{N1}$ denotes `localComponentGL`.
+
+The conclusion is
+
+$$
+g \in \mathsf{prodGL} \thinspace J \leftrightarrow \forall w , \mathbf{N1} \thinspace w \thinspace g \in J \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_prod
+    {J : ∀ w : Pl E, Subgroup (GL (Fin N) (Fv E w))}
+    {g : GLa E N} :
+    g ∈ prodGL J ↔ ∀ w, localComponentGL w g ∈ J w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TransferInvariance"]
+    m1["SphericalAction"]
+    m2["ConvolutionOperators"]
+    m3["HeckeSystem"]
+    m4["Conjugate<br/>CuspidalIsobaric"]
+    m5["ListLevel"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[OrbitalIntegrals.TransferInvariance](../../../../Functoriality/SmallRank/TraceFormula/OrbitalIntegrals/TransferInvariance.lean) · [IsobaricEigensystems.SphericalAction](SphericalAction.lean) · [Characters.ConvolutionOperators](../../../../Functoriality/SmallRank/PadicGroups/Characters/ConvolutionOperators.lean) · [UnitaryU22.HeckeSystem](../../../../Functoriality/SmallRank/AutomorphicForms/UnitaryU22/HeckeSystem.lean) · [IsobaricEigensystems.ConjugateCuspidalIsobaric](ConjugateCuspidalIsobaric.lean) · [CuspidalCohomology.ListLevel](../../../SolubleLayers/AutomorphicForms/CuspidalCohomology/ListLevel.lean)
 
 ## Files here
 
@@ -70,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AlgebraicCentralCharacter | 4 | [IsobaricEigensystems/RegularAlgebraicForm](RegularAlgebraicForm.lean) → [AlgebraicCentralCharacter/OccurringSystem](../AlgebraicCentralCharacter/OccurringSystem.lean) |
 | CohomologyOccurrence | 3 | [IsobaricEigensystems/CuspidalNotSum](CuspidalNotSum.lean) → [CohomologyOccurrence/Reduction](../CohomologyOccurrence/Reduction.lean) |
 | OccurrenceInCohomology | 3 | [IsobaricEigensystems/CuspidalModel](CuspidalModel.lean) → [OccurrenceInCohomology/IntegralLevel](../OccurrenceInCohomology/IntegralLevel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CurveMo
 
 [LimitDifferential/Main](Main.lean) → [CurveModels/Part05](../../Assembly/CurveModels/Part05.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `laurentResidue_add`
 
-~~~lean
-theorem limit_differential_theorem (hN1 : N1) (hL1 : L1) (hL3 : L3) : O3 := by
-~~~
+In this directory, [LimitDifferential.Residues](Residues.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Residues.lean](Residues.lean#L17) at line 17
+- $( x \thinspace y : K )$
 
-~~~lean
-theorem residue_mul_limitLogDeriv_eq_gapPart (hN1 : N1) (hL1 : L1) (hL3 : L3) (z : C.toCe.Z l) (hz : C.toCe.at z 0 = 0) (w : K) :
-~~~
+The conclusion is
+
+$$
+C . \mathsf{re} \thinspace ( x + y ) = C . \mathsf{re} \thinspace x + C . \mathsf{re} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem laurentResidue_add
+    (x y : K) :
+    C.re (x + y) = C.re x + C.re y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Linearity"]
+    m1["Residues"]
+    m2["Main"]
+    m3["NormBounds"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[LimitDifferential.Linearity](Linearity.lean) · [LimitDifferential.Residues](Residues.lean) · [LimitDifferential.Main](Main.lean) · [ResidueFormula.NormBounds](../ResidueFormula/NormBounds.lean)
 
 ## Files here
 
@@ -62,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ResidueFormula | 2 | [LimitDifferential/Residues](Residues.lean) → [ResidueFormula/NormBounds](../ResidueFormula/NormBounds.lean) |
 | Assembly | 1 | [LimitDifferential/Main](Main.lean) → [CurveModels/Part05](../../Assembly/CurveModels/Part05.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [Defs](Defs.lean), imported by [LinearMethod/Pat
 
 [AuxiliaryFamily/Defs](Defs.lean) → [PatchedFamilies/PatchedForm](../../../SolubleLayers/LinearMethod/PatchedFamilies/PatchedForm.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L12) at line 12
+## Statement of `m_zero`
 
-~~~lean
-structure FitsZ (B : Base J.p) : Prop where
-~~~
+In a related module on the import path, [PatchedFamilies.PatchedForm](../../../SolubleLayers/LinearMethod/PatchedFamilies/PatchedForm.lean#L92) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Patching.lean](Patching.lean#L9) at line 9
+- $( c : \mathsf{ArtinGalois} . \mathsf{Fam} . \mathsf{Coef} \thinspace J )$
 
-~~~lean
-def PatF : Prop := AllFake fun _ B D _ _ _ 𝓕 L => ∀ X : Family B L 𝓕.HeckeRingScalarExtension, IsFakeZ 𝓕 X → Patched X ∧
-~~~
+- $( h : \mathsf{IsOfFinOrder} \thinspace \chi . \mu )$
+
+The conclusion is
+
+$$
+\forall \tau , \chi . m \thinspace \tau = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem m_zero
+    (c : ArtinGalois.Fam.Coef J)
+    (h : IsOfFinOrder χ.μ) :
+    ∀ τ, χ.m τ = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["PatchedForm"]
+    m2["AuxiliaryOperators"]
+    m3["AdmissibleLoci"]
+    m4["Basic"]
+    m5["Patching"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[AuxiliaryFamily.Defs](Defs.lean) · [PatchedFamilies.PatchedForm](../../../SolubleLayers/LinearMethod/PatchedFamilies/PatchedForm.lean) · [Families.AuxiliaryOperators](../Families/AuxiliaryOperators.lean) · [HidaFamilies.AdmissibleLoci](../HidaFamilies/AdmissibleLoci.lean) · [FreeQuotients.Basic](../FreeQuotients/Basic.lean) · [AuxiliaryFamily.Patching](Patching.lean)
 
 ## Files here
 
@@ -63,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 2 | [AuxiliaryFamily/Defs](Defs.lean) → [PatchedFamilies/PatchedForm](../../../SolubleLayers/LinearMethod/PatchedFamilies/PatchedForm.lean) |
 | FamilyModels | 1 | [AuxiliaryFamily/Defs](Defs.lean) → [FamilyModels/ModelFromHalves](../FamilyModels/ModelFromHalves.lean) |
 | Lattices | 1 | [AuxiliaryFamily/Weights](Weights.lean) → [CoefficientLattices/Reduction](../../Lattices/CoefficientLattices/Reduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

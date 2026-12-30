@@ -16,17 +16,53 @@ One exit from this directory is [EllipticTwist](EllipticTwist.lean), imported by
 
 [WeilGroupCharacters/EllipticTwist](EllipticTwist.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EllipticTwist.lean](EllipticTwist.lean#L177) at line 177
+## Statement of `rho_comm`
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.twistEllipticClaim_holds : ArtinGalois.EllipticWhittakerLocal.TwistEllipticClaim := by
-~~~
+In this directory, [WeilGroupCharacters.ArtinMapOpenKernel](ArtinMapOpenKernel.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ArtinMapOpenKernel.lean](ArtinMapOpenKernel.lean#L101) at line 101
+- $( \chi : \mathbf{N1} . \mathsf{WD} \thinspace x \thinspace 1 )$
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.weilCharacterSmoothClaim_holds : ArtinGalois.EllipticWhittakerLocal.WeilCharacterSmoothClaim := by
-~~~
+- $\lbrace w : x . W \rbrace$
+
+- $( h : w \in \mathsf{commutator} \thinspace x . W )$
+
+Here $\mathbf{N1}$ denotes `LocalCorrespondence`.
+
+The conclusion is
+
+$$
+\mathsf{deg} \thinspace w = 0 \land \chi . \rho \thinspace w = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rho_comm
+    (χ : LocalCorrespondence.WD x 1)
+    {w : x.W}
+    (h : w ∈ commutator x.W) :
+    deg w = 0 ∧ χ.ρ w = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeilGroupSurjective"]
+    m1["ArtinMapOpenKernel"]
+    m2["Part01"]
+    m3["WeakTransfer"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[WeilGroupCharacters.WeilGroupSurjective](WeilGroupSurjective.lean) · [WeilGroupCharacters.ArtinMapOpenKernel](ArtinMapOpenKernel.lean) · [Assembly.Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) · [Assembly.WeakTransfer](../../../SolubleLayers/Complements/LinearMethod/Assembly/WeakTransfer.lean)
 
 ## Files here
 
@@ -67,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 6 | [WeilGroupCharacters/EllipticTwist](EllipticTwist.lean) → [RankinSelberg/EllipticParameter](../../../SolubleLayers/AutomorphicForms/RankinSelberg/EllipticParameter.lean) |
 | GaloisRepresentations | 5 | [WeilGroupCharacters/ConductorExistence](ConductorExistence.lean) → [LocalParameters/WeilGroupCharacters](../../GaloisRepresentations/LocalParameters/WeilGroupCharacters.lean) |
 | LFunctions | 1 | [WeilGroupCharacters/DegreeInExtension](DegreeInExtension.lean) → [LocalFactors/WeilDeligneTwist](../../LFunctions/LocalFactors/WeilDeligneTwist.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [CorankLimits/OppositeHardField](CorankLimits/Op
 
 [CorankLimits/OppositeHardField](CorankLimits/OppositeHardField.lean) → [Pascal/Field](../../Varieties/Pascal/Field.lean) → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [CorankLimits/OppositeHardField.lean](CorankLimits/OppositeHardField.lean#L116) at line 116
+## Statement of `angle_mem`
 
-~~~lean
-protected theorem wid (d : Dual y y') (f) : wid y' f = wid y f := by
-~~~
+In this directory, [GenericBundles.RationalBundles](RationalBundles.lean#L59) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CorankLimits/Pencil.lean](CorankLimits/Pencil.lean#L92) at line 92
+- $( t )$
 
-~~~lean
-theorem continuous_pencilRank : Continuous (pencilRank A) := continuous_iff_continuousAt.2 fun y => tendsto_iff_dist_tendsto_zero.2 <|
-~~~
+The conclusion is
+
+$$
+- ( \pi / 3 ) \le \mathsf{angle} \thinspace t \land \mathsf{angle} \thinspace t \le \pi / 3
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem angle_mem
+    (t) :
+    -(π / 3) ≤ angle t ∧ angle t ≤ π / 3
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DiagonalTwists"]
+    m1["RationalBundles"]
+    m2["ExplicitRanks"]
+    m3["TwistedSum"]
+    m4["HilbertPolynomial"]
+    m5["Regular"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GenericBundles.DiagonalTwists](DiagonalTwists.lean) · [GenericBundles.RationalBundles](RationalBundles.lean) · [GenericBundles.ExplicitRanks](ExplicitRanks.lean) · [GenericBundles.TwistedSum](TwistedSum.lean) · [GenericBundles.HilbertPolynomial](HilbertPolynomial.lean) · [GenericBundles.Regular](Regular.lean)
 
 ## Subdirectories
 
@@ -87,5 +119,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | State | 9 | [GenericBundles/Main](Main.lean) → [State/Imitation](../State/Imitation.lean) |
 | Family | 4 | [GenericBundles/RationalBundles](RationalBundles.lean) → [Smooth/CentralBundle](../Family/Smooth/CentralBundle.lean) |
 | Arakelov | 3 | [CorankLimits/OppositeHardField](CorankLimits/OppositeHardField.lean) → [ThetaMultipliers/HereditaryMultipliers](../../Arakelov/ThetaMultipliers/HereditaryMultipliers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Existence](Existence.lean), imported by [JetThe
 
 [MinimalDegeneration/Existence](Existence.lean) → [Bands/PureObjects](../PureObjects.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L140) at line 140
+## Statement of `FinitaryGL.exists_e_zero`
 
-~~~lean
-theorem exists_min_degen (O : Obj K G) {J : Type} (x x' : J → O.M.F) (h : ∀ j, Fil.Opp (x j) (x' j)) :
-~~~
+In this directory, [MinimalDegeneration.RowColumnBarycenters](RowColumnBarycenters.lean#L69) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GeneratedObject.lean](GeneratedObject.lean#L131) at line 131
+- $\lbrace v : \mathsf{Vec} \thinspace p \rbrace$
 
-~~~lean
-theorem keepsSub_of_fixed {S : M.Sub Unit} (hS : S ∈ M.WordClosure (steps 𝒢) Unit) (fix : ∀ g, (a.hom g).app Unit S = S) :
-~~~
+- $( \mathsf{hv} : v \ne 0 )$
+
+The conclusion is
+
+$$
+\exists g : \mathsf{FinitaryGL} \thinspace p , g . 1 \thinspace ( e \thinspace p \thinspace 0 ) = v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem FinitaryGL.exists_e_zero
+    {v : Vec p}
+    (hv : v ≠ 0) :
+    ∃ g : FinitaryGL p, g.1 (e p 0) = v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GradedFiberProperties"]
+    m1["RowColumnBarycenters"]
+    m2["GeneratedObject"]
+    m3["UltrapowerLimits"]
+    m4["PureObjects"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Bands.GradedFiberProperties](../GradedFiberProperties.lean) · [MinimalDegeneration.RowColumnBarycenters](RowColumnBarycenters.lean) · [MinimalDegeneration.GeneratedObject](GeneratedObject.lean) · [Bands.UltrapowerLimits](../UltrapowerLimits.lean) · [Bands.PureObjects](../PureObjects.lean)
 
 ## Files here
 
@@ -56,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PureObjects.lean | 2 | [MinimalDegeneration/Existence](Existence.lean) → [Bands/PureObjects](../PureObjects.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

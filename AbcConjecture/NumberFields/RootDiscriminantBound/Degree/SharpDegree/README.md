@@ -16,17 +16,45 @@ One exit from this directory is [Volume](Volume.lean), imported by [RootDiscrimi
 
 [SharpDegree/Volume](Volume.lean) → [Degree/SharpDegree](../SharpDegree.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Volume.lean](Volume.lean#L55) at line 55
+## Statement of `planeChangeInv_mul`
 
-~~~lean
-theorem volumeLaw_sharpDegreeOver (d : Degree A) (pw : IsBuiltOnPowers (ω := ω) B) (he : IsPlaneBasis e) :
-~~~
+In this directory, [SharpDegree.PlaneMatrix](PlaneMatrix.lean#L76) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OverNumberField.lean](OverNumberField.lean#L93) at line 93
+- $[ \mathsf{DecidableEq} \thinspace \iota ]$
 
-~~~lean
-theorem sharpDegreeOver_deg (d : Degree A) (he : IsPlaneBasis e) (S : B.M.Sub ι) :
-~~~
+The conclusion is
+
+$$
+\mathsf{planeChangeInv} \thinspace \omega \thinspace e \thinspace \iota \cdot \mathsf{planeChange} \thinspace \omega \thinspace e \thinspace \iota = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem planeChangeInv_mul
+    [DecidableEq ι] :
+    planeChangeInv ω e ι * planeChange ω e ι = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FieldExtension.Degree"]
+    m1["PlaneMatrix"]
+    m2["RootDiscriminant<br/>Bound.Degree"]
+    m3["PlanePairs"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[FieldExtension.Degree](../../../AllDegrees/FieldExtension/Degree.lean) · [SharpDegree.PlaneMatrix](PlaneMatrix.lean) · [RootDiscriminantBound.Degree](../../Degree.lean) · [SharpDegree.PlanePairs](PlanePairs.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SharpDegree.lean | 1 | [SharpDegree/Volume](Volume.lean) → [Degree/SharpDegree](../SharpDegree.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

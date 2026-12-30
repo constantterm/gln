@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [ModerateGrowth/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `one_add_nm_ginf_le_hh`
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.St_base → SmoothVectors₃.SiegelSetReduction → St_ht → St_ht2 → ModerateGrowthHeightBound := by
-~~~
+In this directory, [ModerateGrowth.LevelSplitting](LevelSplitting.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RapidDecayOnBands.lean](RapidDecayOnBands.lean#L12) at line 12
+- $( g : G \thinspace k \thinspace n )$
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.St_base → ConverseTheoremPreliminaries.InverseTransposeLongWeylRules → St_ht → St_ht2 → RapidDecayStability := by
-~~~
+Here $\mathbf{N1}$ denotes `glInfiniteComponent`.
+
+The conclusion is
+
+$$
+1 + \mathsf{nm} \thinspace ( \mathbf{N1} \thinspace g ) \le \mathsf{hh} \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_add_nm_ginf_le_hh
+    (g : G k n) :
+    1 + nm (glInfiniteComponent g) ≤ hh g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HeightsConstantTerms"]
+    m1["LevelSplitting"]
+    m2["HeightBound"]
+    m3["RankOneCharacters"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[GodementJacquet.HeightsConstantTerms](../../../GodementJacquet/HeightsConstantTerms.lean) · [ModerateGrowth.LevelSplitting](LevelSplitting.lean) · [ModerateGrowth.HeightBound](HeightBound.lean) · [InducedModel.RankOneCharacters](../../LocalZetaFunction/InducedModel/RankOneCharacters.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 2 | [ModerateGrowth/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | LocalZetaFunction | 1 | [ModerateGrowth/LevelSplitting](LevelSplitting.lean) → [InducedModel/RankOneCharacters](../../LocalZetaFunction/InducedModel/RankOneCharacters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

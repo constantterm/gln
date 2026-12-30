@@ -16,17 +16,49 @@ One exit from this directory is [DirichletIntegral](DirichletIntegral.lean), imp
 
 [Analysis/DirichletIntegral](DirichletIntegral.lean) → [Curve/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [DirichletIntegral.lean](DirichletIntegral.lean#L131) at line 131
+## Statement of `logFn_zero_iff`
 
-~~~lean
-theorem dirichletIntegralLemmas_holds : DirichletIntegralLemmasOf := fun {_} =>
-~~~
+In this directory, [Analysis.LogarithmicPoles](LogarithmicPoles.lean#L22) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EnergyBound.lean](EnergyBound.lean#L141) at line 141
+- $\lbrace h : S . C \to \mathbb{C} \rbrace$
 
-~~~lean
-theorem energyBoundLemmas_holds : EnergyBoundLemmasOf := by
-~~~
+Here $\mathbf{N1}$ denotes `SurfaceContDiffAt`.
+
+The conclusion is
+
+$$
+S . \mathsf{LogFn} \thinspace h \thinspace 0 \leftrightarrow \forall P , S . \mathbf{N1} \thinspace 2 \thinspace 0 \thinspace 0 \thinspace h \thinspace P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma logFn_zero_iff
+    {h : S.C → ℂ} :
+    S.LogFn h 0 ↔ ∀ P, S.SurfaceContDiffAt 2 0 0 h P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Corollaries"]
+    m1["LogarithmicPoles"]
+    m2["Curve.Main"]
+    m3["Jacobian.Main"]
+    m4["RiemannSurface"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Curve.Corollaries](../Corollaries.lean) · [Analysis.LogarithmicPoles](LogarithmicPoles.lean) · [Curve.Main](../Main.lean) · [Jacobian.Main](../../Jacobian/Main.lean) · [Prym.RiemannSurface](../../../../../AnabelianGeometry/TeichmullerForms/Prym/RiemannSurface.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 11 | [Analysis/DirichletIntegral](DirichletIntegral.lean) → [Curve/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

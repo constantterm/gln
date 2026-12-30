@@ -16,17 +16,49 @@ One exit from this directory is [Statement](Statement.lean), imported by [Linear
 
 [IntegralFactorisation/Statement](Statement.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L15) at line 15
+## Statement of `exists_place_eq_or_eq_conjOf`
 
-~~~lean
-theorem yAm_of (hI : ArtinGalois.AutomorphicHeckeAnalysis.AntiInvariantHaarMeasure.AmInfFin) (hB : ArtinGalois.AutomorphicHeckeAnalysis.AntiInvariantHaarMeasure.IntegralPointsCompactNhds) : ArtinGalois.…
-~~~
+In this directory, [IntegralFactorisation.LocalConjugation](LocalConjugation.lean#L116) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Fubini.lean](Fubini.lean#L137) at line 137
+- $( p : \mathbf{N1} . \mathsf{Pl} \thinspace k )$
 
-~~~lean
-theorem antiInvariantAdelicFubini_of_local (hI : AmInfFin) (hB : IntegralPointsCompactNhds) (hL : ArtinGalois.AutomorphicHeckeAnalysis.Fg.ConjLoc) : ArtinGalois.AutomorphicHeckeAnalysis.Fg.AntiInvariant…
-~~~
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+\exists v : ( \mathsf{places} \thinspace k ) . V , p = v . 1 \lor p = \mathsf{conjOf} \thinspace v . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_place_eq_or_eq_conjOf
+    (p : RamanujanSelberg.Pl k) :
+    ∃ v : (places k).V, p = v.1 ∨ p = conjOf v.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalContinuity"]
+    m1["LocalConjugation"]
+    m2["Main"]
+    m3["ConjugatePlaces"]
+    m4["AdelicLift"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[IntegralFactorisation.LocalContinuity](LocalContinuity.lean) · [IntegralFactorisation.LocalConjugation](LocalConjugation.lean) · [Conjugation.Main](../Conjugation/Main.lean) · [SatakePowerSums.ConjugatePlaces](../../LFunctions/SatakePowerSums/ConjugatePlaces.lean) · [IntegralFactorisation.AdelicLift](AdelicLift.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [IntegralFactorisation/Statement](Statement.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

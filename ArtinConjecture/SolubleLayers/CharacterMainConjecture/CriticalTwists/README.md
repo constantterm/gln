@@ -16,17 +16,52 @@ One exit from this directory is [Coefficients](Coefficients.lean), imported by [
 
 [CriticalTwists/Coefficients](Coefficients.lean) → [ParallelLoci/ScalarEmbedding](../../../AllFields/EveryField/ParallelLoci/ScalarEmbedding.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Coefficients.lean](Coefficients.lean#L96) at line 96
+## Statement of `exists_seq`
 
-~~~lean
-theorem inside (𝒞 : Z.Coeffs B) {W : Type} [CommRing W] [Algebra W (𝕌 p)]
-~~~
+In this directory, [CriticalTwists.Level](Level.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FlippedTypes.lean](FlippedTypes.lean#L114) at line 114
+- $( K : \mathsf{LimitField} \thinspace p )$
 
-~~~lean
-theorem data (P92 : P.P9_2 p) (P101 : P.PadicPeriodTheoremForCharacter p) (𝒞 : Z.Coeffs B) (hB : B.IsStd) (hF : F.IsStd) (ind : F.Induces τ) (hK : (Typ.flip F τ).Over K)
-~~~
+- $( w : \mathsf{Place} \thinspace p )$
+
+The conclusion is
+
+$$
+\exists v , \mathsf{Place} . \mathsf{ofSeq} \thinspace p \thinspace v \in w . \mathsf{prime} \thinspace K \land \mathsf{True}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_seq
+    (K : LimitField p)
+    (w : Place p) :
+    ∃ v, Place.ofSeq p v ∈ w.prime K ∧ True
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Level"]
+    m2["MixedTypes.Main"]
+    m3["CriticalTwists.Main"]
+    m4["KatzFunctionalEquation"]
+    m5["Branches"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[CriticalTwists.Defs](Defs.lean) · [CriticalTwists.Level](Level.lean) · [MixedTypes.Main](../MixedTypes/Main.lean) · [CriticalTwists.Main](Main.lean) · [CharacterMainConjecture.KatzFunctionalEquation](../KatzFunctionalEquation.lean) · [UnitEquation.Branches](../../LinearMethod/Characters/UnitEquation/Branches.lean)
 
 ## Files here
 
@@ -72,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LinearMethod | 4 | [CriticalTwists/AlgebraicSequences](AlgebraicSequences.lean) → [RankOne/TrivialFormValues](../../LinearMethod/Families/RankOne/TrivialFormValues.lean) |
 | KatzFunctionalEquation.lean | 3 | [CriticalTwists/Coefficients](Coefficients.lean) → [CharacterMainConjecture/KatzFunctionalEquation](../KatzFunctionalEquation.lean) |
 | AllFields | 1 | [CriticalTwists/Coefficients](Coefficients.lean) → [ParallelLoci/ScalarEmbedding](../../../AllFields/EveryField/ParallelLoci/ScalarEmbedding.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

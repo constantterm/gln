@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [CoefficientRings/Main](Main.lean) → [SurfaceGroupDuality/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L69) at line 69
+## Statement of `variableSubstHom_X`
 
-~~~lean
-theorem coefficientProperties_padic : CoefficientProperties p := by
-~~~
+In this directory, [CoefficientRings.UniversalCharacter](UniversalCharacter.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UniversalCharacter.lean](UniversalCharacter.lean#L73) at line 73
+- $( d : \mathbb{N} )$
 
-~~~lean
-theorem kap0_cc (d : ℕ) (b : Multiplicative (Fin d → ℤ_[p])) :
-~~~
+- $( i : \mathsf{Fin} \thinspace d )$
+
+Here $\mathbf{N1}$ denotes `variableSubstHom`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p \thinspace d \thinspace i \thinspace ( \mathsf{MvPowerSeries} . X \thinspace ( ) ) = \mathsf{MvPowerSeries} . X \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem variableSubstHom_X
+    (d : ℕ)
+    (i : Fin d) :
+    variableSubstHom p d i (MvPowerSeries.X ()) = MvPowerSeries.X i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PowerSeriesTopology"]
+    m1["UniversalCharacter"]
+    m2["CoefficientRings.Main"]
+    m3["SurfaceGroupDuality.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[CoefficientRings.PowerSeriesTopology](PowerSeriesTopology.lean) · [CoefficientRings.UniversalCharacter](UniversalCharacter.lean) · [CoefficientRings.Main](Main.lean) · [SurfaceGroupDuality.Main](../Main.lean)
 
 ## Files here
 
@@ -53,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [CoefficientRings/Main](Main.lean) → [SurfaceGroupDuality/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

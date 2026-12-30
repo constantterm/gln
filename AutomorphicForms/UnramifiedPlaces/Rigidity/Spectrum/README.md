@@ -16,17 +16,52 @@ One exit from this directory is [CuspFormClasses](CuspFormClasses.lean), importe
 
 [Spectrum/CuspFormClasses](CuspFormClasses.lean) → [Assembly/Main](../Assembly/Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CuspFormClasses.lean](CuspFormClasses.lean#L310) at line 310
+## Statement of `sub`
 
-~~~lean
-theorem s_dec (Hh : HilbertPeterssonConvolutionStatement) (Hc : St_class) : St_dec := by
-~~~
+In this directory, [Spectrum.CuspFormClasses](CuspFormClasses.lean#L104) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Decomposition.lean](Decomposition.lean#L154) at line 154
+- $( \mathsf{hn} : 0 \lt n )$
 
-~~~lean
-theorem s_proj (H : HilbertPeterssonConvolutionStatement) (K : St_class) : St_proj := by
-~~~
+- $( \sigma : \mathsf{Class} \thinspace n )$
+
+The conclusion is
+
+$$
+\exists V : \mathsf{Submodule} \thinspace \mathbb{C} \thinspace ( \mathsf{Fn} \thinspace n ) , \forall \varphi , \varphi \in V \leftrightarrow \sigma . \mathsf{Has} \thinspace \varphi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma sub
+    (hn : 0 < n)
+    (σ : Class n) :
+    ∃ V : Submodule ℂ (Fn n), ∀ φ, φ ∈ V ↔ σ.Has φ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CuspFormComparison"]
+    m1["Spectrum.CuspFormClasses"]
+    m2["CircleMethodConverse.<br/>CuspFormClasses"]
+    m3["ExistenceOfLevel"]
+    m4["Main"]
+    m5["MellinBound"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CircleMethodZetaIntegrals.CuspFormComparison](../../../GeneralLinear/NumberFields/LFunctions/CircleMethodZetaIntegrals/CuspFormComparison.lean) · [Spectrum.CuspFormClasses](CuspFormClasses.lean) · [CircleMethodConverse.CuspFormClasses](../../../GeneralLinear/NumberFields/LFunctions/CircleMethodConverse/CuspFormClasses.lean) · [CircleMethodConverse.ExistenceOfLevel](../../../GeneralLinear/NumberFields/LFunctions/CircleMethodConverse/ExistenceOfLevel.lean) · [Assembly.Main](../Assembly/Main.lean) · [Voronoi.MellinBound](../Voronoi/MellinBound.lean)
 
 ## Files here
 
@@ -60,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 3 | [Spectrum/CuspFormClasses](CuspFormClasses.lean) → [Assembly/Main](../Assembly/Main.lean) |
 | Mirabolic | 1 | [Spectrum/HilbertBoundedKernels](HilbertBoundedKernels.lean) → [Mirabolic/FourierPart01](../Mirabolic/FourierPart01.lean) |
 | Voronoi | 1 | [Spectrum/CuspFormClasses](CuspFormClasses.lean) → [Voronoi/MellinBound](../Voronoi/MellinBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [LocalAboveP](LocalAboveP.lean), imported by [LF
 
 [TateZetaIntegral/LocalAboveP](LocalAboveP.lean) → [KatzMeasure/ExistenceFromCocycle](../KatzMeasure/ExistenceFromCocycle.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalAboveP.lean](LocalAboveP.lean#L133) at line 133
+## Statement of `mem_L0`
 
-~~~lean
-theorem ArtinAllFieldsProofs.Z.X.headTateP_holds : ArtinAllFieldsProofs.Z.X.HeadTateP := by
-~~~
+In this directory, [TateZetaIntegral.ProductIntegral](ProductIntegral.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Global.lean](Global.lean#L8) at line 8
+- $\lbrace u : \mathbf{N1} \thinspace K \rbrace$
 
-~~~lean
-theorem ArtinAllFieldsProofs.Z.X.headTateGlobalOf_holds : ArtinAllFieldsProofs.Z.X.HeadTateGlobalOf := by
-~~~
+Here $\mathbf{N1}$ denotes `AdelicMultiplicativeGroup`.
+
+The conclusion is
+
+$$
+u \in \mathsf{L0} \thinspace K \leftrightarrow \forall w , \mathsf{co} \thinspace w \thinspace u \in \mathsf{OO} \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_L0
+    {u : AdelicMultiplicativeGroup K} :
+    u ∈ L0 K ↔ ∀ w, co w u ∈ OO w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SchwartzFourierTransform"]
+    m1["ProductIntegral"]
+    m2["TestFunctionTransform"]
+    m3["LocalGammaFactor"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[TateZetaIntegral.SchwartzFourierTransform](SchwartzFourierTransform.lean) · [TateZetaIntegral.ProductIntegral](ProductIntegral.lean) · [TateZetaIntegral.TestFunctionTransform](TestFunctionTransform.lean) · [TateZetaIntegral.LocalGammaFactor](LocalGammaFactor.lean)
 
 ## Files here
 
@@ -74,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | KatzMeasure | 5 | [TateZetaIntegral/Global](Global.lean) → [KatzMeasure/ExistenceFromCocycle](../KatzMeasure/ExistenceFromCocycle.lean) |
 | KatzMeasureExistence | 1 | [TateZetaIntegral/LocalAboveP](LocalAboveP.lean) → [KatzMeasureExistence/ShellIntegrals](../KatzMeasureExistence/ShellIntegrals.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

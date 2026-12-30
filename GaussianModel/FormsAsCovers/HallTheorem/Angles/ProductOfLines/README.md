@@ -16,17 +16,49 @@ One exit from this directory is [ProjectiveSpaceToLines](ProjectiveSpaceToLines.
 
 [ProductOfLines/ProjectiveSpaceToLines](ProjectiveSpaceToLines.lean) → [Regular/CentralChargePositivityMoment](../Regular/CentralChargePositivityMoment.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ProjectiveSpaceToLines.lean](ProjectiveSpaceToLines.lean#L153) at line 153
+## Statement of `tie_le_tie`
 
-~~~lean
-theorem explicit_twist {n : ℤ} (p : 0 ≤ n) :
-~~~
+In this directory, [ProductOfLines.TopDegreeMonomial](TopDegreeMonomial.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L145) at line 145
+- $\lbrace i \thinspace k : \mathsf{Fin} \thinspace r \rbrace$
 
-~~~lean
-theorem explicit_stab {z : ℍ} (l : r * (low z + π) < θ + π / 2) (u : θ < π / 2) : (∀ j, Fits ((stab r (R j) z).rankFn θ)) ∧
-~~~
+Here $\mathbf{N1}$ denotes `invIndexAddThree`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace i \le \mathbf{N1} \thinspace k \leftrightarrow k \le i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tie_le_tie
+    {i k : Fin r} :
+    invIndexAddThree i ≤ invIndexAddThree k ↔ k ≤ i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DescentBasis"]
+    m1["TopDegreeMonomial"]
+    m2["ProjectiveSpaceToLines"]
+    m3["CentralCharge<br/>PositivityMoment"]
+    m4["Components"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Symmetric.DescentBasis](../../../../Ramanujan/Module/Symmetric/DescentBasis.lean) · [ProductOfLines.TopDegreeMonomial](TopDegreeMonomial.lean) · [ProductOfLines.ProjectiveSpaceToLines](ProjectiveSpaceToLines.lean) · [Regular.CentralChargePositivityMoment](../Regular/CentralChargePositivityMoment.lean) · [Symmetric.Components](../../../../Ramanujan/Module/Symmetric/Components.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Cohomology | 3 | [ProductOfLines/ProjectiveSpaceToLines](ProjectiveSpaceToLines.lean) → [GenericBundles/RationalBundles](../../../../Cohomology/GenericBundles/RationalBundles.lean) |
 | Regular | 1 | [ProductOfLines/ProjectiveSpaceToLines](ProjectiveSpaceToLines.lean) → [Regular/CentralChargePositivityMoment](../Regular/CentralChargePositivityMoment.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

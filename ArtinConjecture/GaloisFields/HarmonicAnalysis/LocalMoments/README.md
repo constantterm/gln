@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [LocalMoments/Main](Main.lean) → [GaussianMoments/LocalEstimate](../../../SolubleLayers/AutomorphicForms/GaussianMoments/LocalEstimate.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `T0_eq`
 
-~~~lean
-theorem ArtinGalois.GaussianLocalMoments.gaussianMomentsOfDerivatives_holds : ArtinGalois.GaussianLocalMoments.GaussianMomentsOfDerivatives := by
-~~~
+In this directory, [LocalMoments.TaylorRemainder](TaylorRemainder.lean#L13) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TraceBound.lean](TraceBound.lean#L43) at line 43
+- $( g : \mathbb{C} \to \mathbb{C} )$
 
-~~~lean
-lemma x_bound (i : W.Fam) (p : B.P) (g : W.K) : ‖W.x i p g‖ ≤ 2 * W.n + 2 := by
-~~~
+- $( z : \mathbb{C} )$
+
+The conclusion is
+
+$$
+g \thinspace z = g \thinspace 0 + z \cdot \mathsf{T0} \thinspace g \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma T0_eq
+    (g : ℂ → ℂ)
+    (z : ℂ) :
+    g z = g 0 + z * T0 g z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TaylorRemainder"]
+    m1["TraceBound"]
+    m2["LocalBoundFromMoments"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[LocalMoments.TaylorRemainder](TaylorRemainder.lean) · [LocalMoments.TraceBound](TraceBound.lean) · [GaussianMoments.LocalBoundFromMoments](../../../SolubleLayers/AutomorphicForms/GaussianMoments/LocalBoundFromMoments.lean)
 
 ## Files here
 
@@ -58,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | CompactGroupPolynomials | 2 | [LocalMoments/Main](Main.lean) → [CompactGroupPolynomials/MeanConclusion](../CompactGroupPolynomials/MeanConclusion.lean) |
 | SolubleLayers | 2 | [LocalMoments/Main](Main.lean) → [GaussianMoments/LocalEstimate](../../../SolubleLayers/AutomorphicForms/GaussianMoments/LocalEstimate.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

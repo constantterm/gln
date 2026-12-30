@@ -16,17 +16,56 @@ One exit from this directory is [RootValuationStatement](RootValuationStatement.
 
 [ModEllCongruence/RootValuationStatement](RootValuationStatement.lean) → [LPolynomialDivisibility/ExceptionalSet](../LPolynomialDivisibility/ExceptionalSet.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RootValuationStatement.lean](RootValuationStatement.lean#L11) at line 11
+## Statement of `valuation_lt_one_iff_mem_and_not_unit`
 
-~~~lean
-def RootValuationOfPowerDivisibility : Prop :=
-~~~
+In this directory, [ModEllCongruence.ConjugationTransport](ConjugationTransport.lean#L105) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L8) at line 8
+- $\lbrace O : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem reductionHypothesisOfKummer_holds : KummerReductionSourceData.ReductionHypothesisOfKummer := reductionHypothesisOfKummer_of_modL SUnitExceptionalSet.lPolynomialComparisonModPrime_holds
-~~~
+- $[ \mathsf{Field} \thinspace O ]$
+
+- $( A : \mathbf{N1} \thinspace O )$
+
+- $( x : O )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+A . \mathsf{valuation} \thinspace x \lt 1 \leftrightarrow x \in A \land \neg ( x \ne 0 \land x^{-1} \in A )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_lt_one_iff_mem_and_not_unit
+    {O : Type}
+    [Field O]
+    (A : ValuationSubring O)
+    (x : O) :
+    A.valuation x < 1 ↔ x ∈ A ∧ ¬ (x ≠ 0 ∧ x⁻¹ ∈ A)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["ConjugationTransport"]
+    m2["Transport"]
+    m3["FromTraceKummerResidue"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[DivisibilityModPrime.Defs](../DivisibilityModPrime/Defs.lean) · [ModEllCongruence.ConjugationTransport](ConjugationTransport.lean) · [ModEllCongruence.Transport](Transport.lean) · [ModEllCongruence.FromTraceKummerResidue](FromTraceKummerResidue.lean)
 
 ## Files here
 
@@ -66,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [ModEllCongruence/Main](Main.lean) → [KummerReduction/Main](../../Assembly/KummerReduction/Main.lean) |
 | DivisibilityModPrime | 1 | [ModEllCongruence/FromTraceKummerResidue](FromTraceKummerResidue.lean) → [DivisibilityModPrime/Main](../DivisibilityModPrime/Main.lean) |
 | LPolynomialDivisibility | 1 | [ModEllCongruence/RootValuationStatement](RootValuationStatement.lean) → [LPolynomialDivisibility/ExceptionalSet](../LPolynomialDivisibility/ExceptionalSet.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

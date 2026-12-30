@@ -16,17 +16,49 @@ One exit from this directory is [OperatorProducts](OperatorProducts.lean), impor
 
 [FractionOperators/OperatorProducts](OperatorProducts.lean) → [GaussPointTypes/ApproximateSolutions](../../Canonical/GaussPointTypes/ApproximateSolutions.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OperatorProducts.lean](OperatorProducts.lean#L210) at line 210
+## Statement of `exists_small_of_count`
 
-~~~lean
-theorem On.blow_mul (h : C.On S) (o : c.On T) (d : Disjoint S T) (a) : C.blow a * c = C.blow (a * c) := by
-~~~
+In this directory, [FractionOperators.SmallInMeasure](SmallInMeasure.lean#L215) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SmallInMeasure.lean](SmallInMeasure.lean#L228) at line 228
+- $( l : a . \mathsf{count} \thinspace t \lt \varepsilon )$
 
-~~~lean
-theorem Deep.count_mul_right (h : Deep s b) (a : Bop K) (l : θ ≤ t + s := by linarith) : (a * b).count θ ≤ a.count t :=
-~~~
+The conclusion is
+
+$$
+\exists \theta \gt t , \mathsf{Small} \thinspace \theta \thinspace \varepsilon \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_small_of_count
+    (l : a.count t < ε) :
+    ∃ θ > t, Small θ ε a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmithForm"]
+    m1["SmallInMeasure"]
+    m2["OperatorCalculus"]
+    m3["Length"]
+    m4["OperatorProducts"]
+    m5["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LatticeBases.SmithForm](../../../RankTwo/Foundations/LatticeBases/SmithForm.lean) · [FractionOperators.SmallInMeasure](SmallInMeasure.lean) · [Adic.OperatorCalculus](../../../SteinbergRankThree/Adic/OperatorCalculus.lean) · [Leaves.Length](../../../SteinbergRankThree/Labels/Leaves/Length.lean) · [FractionOperators.OperatorProducts](OperatorProducts.lean) · [RationalModel.Defs](../../Canonical/RationalModel/Defs.lean)
 
 ## Files here
 
@@ -70,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Cells | 4 | [FractionOperators/FractionConstruction](FractionConstruction.lean) → [Cells/ApproximateSurjectivity](../Cells/ApproximateSurjectivity.lean) |
 | HodgeMetric | 4 | [FractionOperators/GeneralSections](GeneralSections.lean) → [GaussUnits/SpanningForms](../../HodgeMetric/GaussUnits/SpanningForms.lean) |
 | AffinoidFractions | 3 | [FractionOperators/FractionConstruction](FractionConstruction.lean) → [AffinoidFractions/FractionLength](../AffinoidFractions/FractionLength.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

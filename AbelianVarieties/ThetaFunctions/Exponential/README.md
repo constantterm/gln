@@ -16,17 +16,52 @@ One exit from this directory is [EtaleChart](EtaleChart.lean), imported by [Thet
 
 [Exponential/EtaleChart](EtaleChart.lean) → [Algebraization/ConjugatePoints](../Algebraization/ConjugatePoints.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [EtaleChart.lean](EtaleChart.lean#L229) at line 229
+## Statement of `Et.dim_eq`
 
-~~~lean
-theorem et_dim (A : AbVar F) : Nonempty (Et A (dim A)) := by
-~~~
+In this directory, [Exponential.EtaleChart](EtaleChart.lean#L210) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Lattice.lean](Lattice.lean#L13) at line 13
+- $\lbrace A : \mathsf{AbVar} \thinspace F \rbrace$
 
-~~~lean
-theorem expLattice : ExpLattice := fun _ _ _ _ _ _ h => (ExponentialDifferentials.main h).1
-~~~
+- $( C : \mathsf{Et} \thinspace A \thinspace n )$
+
+The conclusion is
+
+$$
+\mathsf{dim} \thinspace A = n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Et.dim_eq
+    {A : AbVar F}
+    (C : Et A n) :
+    dim A = n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Differentials"]
+    m1["EtaleChart"]
+    m2["Compact"]
+    m3["ExponentialMap"]
+    m4["Lemmas"]
+    m5["ConjugatePoints"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Exponential.Differentials](Differentials.lean) · [Exponential.EtaleChart](EtaleChart.lean) · [ComplexPoints.Compact](../ComplexPoints/Compact.lean) · [GeometricPoints.ExponentialMap](../GeometricPoints/ExponentialMap.lean) · [Exponential.Lemmas](Lemmas.lean) · [Algebraization.ConjugatePoints](../Algebraization/ConjugatePoints.lean)
 
 ## Files here
 
@@ -66,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 8 | [Exponential/AbelianVariety](AbelianVariety.lean) → [Assembly/All](../Assembly/All.lean) |
 | TorusEmbedding | 6 | [Exponential/Conjugate](Conjugate.lean) → [TorusEmbedding/ClosedSubgroupLines](../TorusEmbedding/ClosedSubgroupLines.lean) |
 | Algebraization | 3 | [Exponential/EtaleChart](EtaleChart.lean) → [Algebraization/ConjugatePoints](../Algebraization/ConjugatePoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

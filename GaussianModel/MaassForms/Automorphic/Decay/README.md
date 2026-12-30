@@ -16,17 +16,45 @@ One exit from this directory is [ConstantTerm](ConstantTerm.lean), imported by [
 
 [Decay/ConstantTerm](ConstantTerm.lean) → [NewformExistence/Main](../NewformExistence/Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConstantTerm.lean](ConstantTerm.lean#L132) at line 132
+## Statement of `horo_triangular`
 
-~~~lean
-theorem constant_eq_zero (h : Smooth φ) (v) (g : G ℓ) (m : γ ∈ Γ ℓ) {T : ℝ}
-~~~
+In this directory, [Decay.HorocyclePeriod](HorocyclePeriod.lean#L70) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HorocyclePeriod.lean](HorocyclePeriod.lean#L70) at line 70
+- $( h : \delta . 1 \thinspace 1 \thinspace 0 = 0 )$
 
-~~~lean
-theorem horo_triangular (h : δ.1 1 0 = 0) : ∃ a ≠ 0, ∀ x, horo φ v g (δ * γ) x = horo φ v (g * rat δ) γ (a * x) := by
-~~~
+The conclusion is
+
+$$
+\exists a \ne 0 , \forall x , \mathsf{horo} \thinspace \varphi \thinspace v \thinspace g \thinspace ( \delta \cdot \gamma ) \thinspace x = \mathsf{horo} \thinspace \varphi \thinspace v \thinspace ( g \cdot \mathsf{rat} \thinspace \delta ) \thinspace \gamma \thinspace ( a \cdot x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem horo_triangular
+    (h : δ.1 1 0 = 0) :
+    ∃ a ≠ 0, ∀ x, horo φ v g (δ * γ) x = horo φ v (g * rat δ) γ (a * x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Growth"]
+    m1["HorocyclePeriod"]
+    m2["ConstantTerm"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Decay.Growth](Growth.lean) · [Decay.HorocyclePeriod](HorocyclePeriod.lean) · [Decay.ConstantTerm](ConstantTerm.lean) · [NewformExistence.Main](../NewformExistence/Main.lean)
 
 ## Files here
 
@@ -54,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | NewformExistence | 1 | [Decay/ConstantTerm](ConstantTerm.lean) → [NewformExistence/Main](../NewformExistence/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

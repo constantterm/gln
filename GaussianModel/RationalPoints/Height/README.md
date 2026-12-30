@@ -16,17 +16,48 @@ One exit from this directory is [HomologyLengths](HomologyLengths.lean), importe
 
 [Height/HomologyLengths](HomologyLengths.lean) → [RationalPoints/Theorems](../Theorems.lean) → [RationalPoints/Main](../Main.lean) → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [HomologyLengths.lean](HomologyLengths.lean#L103) at line 103
+## Statement of `exists_value`
 
-~~~lean
-theorem lengths (j) : 2 * delta P (j + 1) - delta P j - delta P (j + 2) ∈ Set.Icc 0 (2 * P.slack) ∧
-~~~
+In this directory, [Height.HomologyLengths](HomologyLengths.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Multiples.lean](Multiples.lean#L93) at line 93
+- $\lbrace f : M \thinspace k \to k \rbrace$
 
-~~~lean
-theorem naive_nsmul_le {L : Lin} [World L] [Module k L.M] [Scalars k L] {P : Point k L} (h : Bdl (P line)) {m : ℕ} (pos : m ≠ 0) :
-~~~
+- $( h : f \in \mathsf{binary} \thinspace k \thinspace j )$
+
+The conclusion is
+
+$$
+\exists v , \forall p , \mathsf{value} \thinspace j \thinspace p \thinspace v = f \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_value
+    {f : M k → k}
+    (h : f ∈ binary k j) :
+    ∃ v, ∀ p, value j p v = f p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["HomologyLengths"]
+    m2["OnePointLifting"]
+    m3["Theorems"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Height.Basic](Basic.lean) · [Height.HomologyLengths](HomologyLengths.lean) · [Height.OnePointLifting](OnePointLifting.lean) · [RationalPoints.Theorems](../Theorems.lean)
 
 ## Files here
 
@@ -77,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Smearing | 2 | [Height/HilbertSpace](HilbertSpace.lean) → [Smearing/ReturnToConstants](../Smearing/ReturnToConstants.lean) |
 | Theorems.lean | 2 | [Height/HomologyLengths](HomologyLengths.lean) → [RationalPoints/Theorems](../Theorems.lean) |
 | Elliptic | 1 | [Height/NearlyExactPoints](NearlyExactPoints.lean) → [Elliptic/ExactnessCriterion](../Elliptic/ExactnessCriterion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

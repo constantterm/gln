@@ -16,17 +16,51 @@ One exit from this directory is [Assembly](Assembly.lean), imported by [RankOne/
 
 [CohomologyCoordinates/Assembly](Assembly.lean) → [ContinuationAlongCurve/CohomologyCoordinates](../ContinuationAlongCurve/CohomologyCoordinates.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Assembly.lean](Assembly.lean#L20) at line 20
+## Statement of `val_pairForm`
 
-~~~lean
-theorem coord_of {χ : F.G →* Rˣ} {ι : 𝕆 R →+* C} (hι : IsPoint ι) (χ' : Chars 𝒯.G C)
-~~~
+In this directory, [CohomologyCoordinates.LinearAlgebra](LinearAlgebra.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PropertiesAtCentre.lean](PropertiesAtCentre.lean#L83) at line 83
+- $( b : G \to A )$
 
-~~~lean
-theorem det_ne_zero {χ : F.G →* Rˣ} (h : Good X S (.ofChar χ)) {k : ℤ}
-~~~
+- $( g_{0} \thinspace g : G )$
+
+- $( z : G \to \mathsf{Unit} \to A )$
+
+The conclusion is
+
+$$
+( \mathsf{pairForm} \thinspace b \thinspace g_{0} \thinspace g ) . \mathsf{val} \thinspace z = b \thinspace g_{0} \cdot z \thinspace g \thinspace ( ) - b \thinspace g \cdot z \thinspace g_{0} \thinspace ( )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem val_pairForm
+    (b : G → A)
+    (g₀ g : G)
+    (z : G → Unit → A) :
+    (pairForm b g₀ g).val z = b g₀ * z g () - b g * z g₀ ()
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Local"]
+    m1["LinearAlgebra"]
+    m2["Generators"]
+    m3["Assembly"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Determinant.Local](../../../AllFields/EveryField/MainConjecture/Determinant/Local.lean) · [CohomologyCoordinates.LinearAlgebra](LinearAlgebra.lean) · [Pole.Generators](../../../AllFields/EveryField/MainConjecture/Pole/Generators.lean) · [CohomologyCoordinates.Assembly](Assembly.lean)
 
 ## Files here
 
@@ -54,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ContinuationAlongCurve | 2 | [CohomologyCoordinates/Assembly](Assembly.lean) → [ContinuationAlongCurve/CohomologyCoordinates](../ContinuationAlongCurve/CohomologyCoordinates.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

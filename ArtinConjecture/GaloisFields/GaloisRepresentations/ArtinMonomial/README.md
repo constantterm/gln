@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Main/Layers/Asse
 
 [ArtinMonomial/Main](Main.lean) → [Layers/Assembly](../../../SolubleLayers/Main/Layers/Assembly.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L5) at line 5
+## Statement of `avg_congr`
 
-~~~lean
-theorem ArtinGalois.ConditionalReductions.artinMonomialReduction_holds : ArtinGalois.ConditionalReductions.ArtinMonomialReduction :=
-~~~
+In this directory, [ArtinMonomial.CharacterOrthogonality](CharacterOrthogonality.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InertiaFrobeniusChebotarev.lean](InertiaFrobeniusChebotarev.lean#L112) at line 112
+- $\lbrace f \thinspace g : \mathsf{AbsGaloisRat} \to \mathbb{C} \rbrace$
 
-~~~lean
-theorem dense (L : Fld) (hf : FiniteDimensional ℚ L) (hG : CharactersWithLocalConditions.GalOver F L) (p : RamanujanSelberg.Pl F → Prop)
-~~~
+- $( h : \forall x \in \mathsf{Gal} \thinspace F , f \thinspace x = g \thinspace x )$
+
+The conclusion is
+
+$$
+\mathsf{avg} \thinspace F \thinspace L \thinspace f = \mathsf{avg} \thinspace F \thinspace L \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem avg_congr
+    {f g : AbsGaloisRat → ℂ}
+    (h : ∀ x ∈ Gal F, f x = g x) :
+    avg F L f = avg F L g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BrauerInduction"]
+    m1["CharacterOrthogonality"]
+    m2["VirtualMonomialSums"]
+    m3["FamilyData"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ArtinMonomial.BrauerInduction](BrauerInduction.lean) · [ArtinMonomial.CharacterOrthogonality](CharacterOrthogonality.lean) · [ArtinMonomial.VirtualMonomialSums](VirtualMonomialSums.lean) · [ArtinMonomial.FamilyData](FamilyData.lean)
 
 ## Files here
 
@@ -67,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 1 | [ArtinMonomial/InertiaFrobeniusChebotarev](InertiaFrobeniusChebotarev.lean) → [ModelHeckeData/InducedEntries](../../Families/ModelHeckeData/InducedEntries.lean) |
 | NumberFields | 1 | [ArtinMonomial/InertiaFrobeniusChebotarev](InertiaFrobeniusChebotarev.lean) → [MarkedLimitPrimes/LocalData](../../NumberFields/MarkedLimitPrimes/LocalData.lean) |
 | SolubleLayers | 1 | [ArtinMonomial/Main](Main.lean) → [Layers/Assembly](../../../SolubleLayers/Main/Layers/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,51 @@ One exit from this directory is [IteratedSubdivision](IteratedSubdivision.lean),
 
 [LebesgueNumber/IteratedSubdivision](IteratedSubdivision.lean) → [RelativeCycles/LebesgueNumber](../LebesgueNumber.lean) → … 19 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [IteratedSubdivision.lean](IteratedSubdivision.lean#L101) at line 101
+## Statement of `E_cob`
 
-~~~lean
-theorem main (ne : X.cone.Nonempty) (D : (Fin m → X.Z) →₀ ℤ) (ok : ∀ σ ∈ D.support, Ok X (.ofFn σ))
-~~~
+In this directory, [LebesgueNumber.IteratedSubdivision](IteratedSubdivision.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( b )$
+
+- $( f : \mathsf{List} \thinspace X . Z \to A )$
+
+- $( x : \mathsf{TupleChain} \thinspace X \thinspace ( k + 2 ) )$
+
+The conclusion is
+
+$$
+E \thinspace b \thinspace ( \mathsf{cob} \thinspace f ) \thinspace x = E \thinspace b \thinspace f \thinspace ( \mathsf{bdM} \thinspace k \thinspace x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem E_cob
+    (b)
+    (f : List X.Z → A)
+    (x : TupleChain X (k + 2)) :
+    E b (cob f) x = E b f (bdM k x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["IteratedSubdivision"]
+    m2["GeometricHypotheses"]
+    m3["LebesgueNumber"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RelativeCycles.Defs](../Defs.lean) · [LebesgueNumber.IteratedSubdivision](IteratedSubdivision.lean) · [Subdivision.GeometricHypotheses](../../../../GaloisFields/Topology/Subdivision/GeometricHypotheses.lean) · [RelativeCycles.LebesgueNumber](../LebesgueNumber.lean)
 
 ## Files here
 
@@ -46,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LebesgueNumber.lean | 1 | [LebesgueNumber/IteratedSubdivision](IteratedSubdivision.lean) → [RelativeCycles/LebesgueNumber](../LebesgueNumber.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

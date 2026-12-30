@@ -16,17 +16,45 @@ One exit from this directory is [LocalFourierInversion/Main](LocalFourierInversi
 
 [LocalFourierInversion/Main](LocalFourierInversion/Main.lean) → [TateZetaComparison/FourierTransform](../LFunctions/TateZetaComparison/FourierTransform.lean) → … 12 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [LocalFourierInversion/Main.lean](LocalFourierInversion/Main.lean#L103) at line 103
+## Statement of `mem_ball`
 
-~~~lean
-theorem ArtinAllFieldsProofs.Z.X.headFourierInv_holds : ArtinAllFieldsProofs.Z.X.HeadFourierInv := by
-~~~
+In this subtree, [LocalFourierInversion.InvariantIntegral](LocalFourierInversion/InvariantIntegral.lean#L69) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SchwartzBoxes/Decomposition.lean](SchwartzBoxes/Decomposition.lean#L86) at line 86
+- $\lbrace a \thinspace x : \mathsf{Kw} \rbrace$
 
-~~~lean
-theorem ArtinAllFieldsProofs.Z.X.headBoxes_holds : ArtinAllFieldsProofs.Z.X.HeadBoxes := by
-~~~
+The conclusion is
+
+$$
+x \in \mathsf{ball} \thinspace w \thinspace a \leftrightarrow \mathsf{Valued} . v \thinspace ( a^{-1} \cdot x ) \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_ball
+    {a x : Kw} :
+    x ∈ ball w a ↔ Valued.v (a⁻¹ * x) ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdditiveCharacter"]
+    m1["InvariantIntegral"]
+    m2["Main"]
+    m3["FourierTransform"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[LocalFourierInversion.AdditiveCharacter](LocalFourierInversion/AdditiveCharacter.lean) · [LocalFourierInversion.InvariantIntegral](LocalFourierInversion/InvariantIntegral.lean) · [LocalFourierInversion.Main](LocalFourierInversion/Main.lean) · [TateZetaComparison.FourierTransform](../LFunctions/TateZetaComparison/FourierTransform.lean)
 
 ## Subdirectories
 
@@ -53,5 +81,3 @@ theorem ArtinAllFieldsProofs.Z.X.headBoxes_holds : ArtinAllFieldsProofs.Z.X.Head
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LFunctions | 6 | [LocalFourierInversion/Main](LocalFourierInversion/Main.lean) → [TateZetaComparison/FourierTransform](../LFunctions/TateZetaComparison/FourierTransform.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

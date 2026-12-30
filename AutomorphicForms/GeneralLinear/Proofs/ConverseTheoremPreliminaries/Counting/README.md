@@ -16,17 +16,49 @@ One exit from this directory is [ConjugateBounds](ConjugateBounds.lean), importe
 
 [Counting/ConjugateBounds](ConjugateBounds.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ConjugateBounds.lean](ConjugateBounds.lean#L11) at line 11
+## Statement of `npos`
 
-~~~lean
-theorem main : St_base → RationalConjugateCountBound := by
-~~~
+In this directory, [Counting.DeterminantBound](DeterminantBound.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RationalMatrices.lean](RationalMatrices.lean#L16) at line 16
+- $( h : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace m ) \thinspace ( \mathsf{EE} \thinspace k ) )$
 
-~~~lean
-theorem main : St_base → St_cnt := by
-~~~
+The conclusion is
+
+$$
+0 \lt \mathsf{mixedEmbedding} . \mathsf{norm} \thinspace h . \mathsf{val} . \mathsf{det}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem npos
+    (h : GL (Fin m) (EE k)) :
+    0 < mixedEmbedding.norm h.val.det
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WhittakerSumBounds"]
+    m1["DeterminantBound"]
+    m2["SlabLemmas"]
+    m3["Convergence"]
+    m4["ConjugateBounds"]
+    m5["ProductIntegral"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ConverseTheoremPreliminaries.WhittakerSumBounds](../../../ConverseTheoremPreliminaries/WhittakerSumBounds.lean) · [Counting.DeterminantBound](DeterminantBound.lean) · [Translates.SlabLemmas](../Translates/SlabLemmas.lean) · [AdelicGroup.Convergence](../../AdelicAnalysis/AdelicGroup/Convergence.lean) · [Counting.ConjugateBounds](ConjugateBounds.lean) · [PoissonSummation.ProductIntegral](../../ArchimedeanModels/LFunctions/PoissonSummation/ProductIntegral.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryPlace | 2 | [Counting/ConjugateBounds](ConjugateBounds.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | ArchimedeanModels | 1 | [Counting/DeterminantBound](DeterminantBound.lean) → [PoissonSummation/ProductIntegral](../../ArchimedeanModels/LFunctions/PoissonSummation/ProductIntegral.lean) |
 | Unfolding | 1 | [Counting/CardinalityBound](CardinalityBound.lean) → [Unfolding/MajorantMeasurable](../Unfolding/MajorantMeasurable.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [GaloisGroupInvariance](GaloisGroupInvariance.le
 
 [Covers/GaloisGroupInvariance](GaloisGroupInvariance.lean) → [RayClass/Extension](../../../../RankTwo/BaseField/RayClass/Extension.lean) → … 7 modules … → [Results/Definitions](../../../../../Results/Definitions.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [GaloisGroupInvariance.lean](GaloisGroupInvariance.lean#L9) at line 9
+## Statement of `exists_sameCover`
 
-~~~lean
-theorem exists_sameCover (keeps : φ.KeepsSlopes) : ∃ N' : Cover (Θ.map φ.weak) Z, SameCover φ N N' := by
-~~~
+In this directory, [Covers.GaloisGroupInvariance](GaloisGroupInvariance.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L12) at line 12
+- $( \mathsf{keeps} : \varphi . \mathsf{KeepsSlopes} )$
 
-~~~lean
-structure Contains (N' : Cover Θ Z') (N : Cover Θ Z) (q : Z' →ₜ* Z) : Prop where
-~~~
+The conclusion is
+
+$$
+\exists N^{\prime} : \mathsf{Cover} \thinspace ( \Theta . \mathsf{map} \thinspace \varphi . \mathsf{weak} ) \thinspace Z , \mathsf{SameCover} \thinspace \varphi \thinspace N \thinspace N^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_sameCover
+    (keeps : φ.KeepsSlopes) :
+    ∃ N' : Cover (Θ.map φ.weak) Z, SameCover φ N N'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["GaloisGroupInvariance"]
+    m2["Main"]
+    m3["Extension"]
+    m4["ValuesPerPeriod"]
+    m5["RankOneShtukas"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Covers.Defs](Defs.lean) · [Covers.GaloisGroupInvariance](GaloisGroupInvariance.lean) · [Integers.Main](../../../../Foundations/Integers/Main.lean) · [RayClass.Extension](../../../../RankTwo/BaseField/RayClass/Extension.lean) · [Crossings.ValuesPerPeriod](../../../../RankTwo/Square/Crossings/ValuesPerPeriod.lean) · [ClassField.RankOneShtukas](../../../../FormsAsCovers/Cover/ClassField/RankOneShtukas.lean)
 
 ## Files here
 
@@ -57,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RankTwo | 2 | [Covers/GaloisGroupInvariance](GaloisGroupInvariance.lean) → [RayClass/Extension](../../../../RankTwo/BaseField/RayClass/Extension.lean) |
 | SteinbergRankThree | 2 | [Covers/Defs](Defs.lean) → [DecompositionGroups/EulerArtinReciprocity](../../../../SteinbergRankThree/Shimura/DecompositionGroups/EulerArtinReciprocity.lean) |
 | FormsAsCovers | 1 | [Covers/GaloisGroupInvariance](GaloisGroupInvariance.lean) → [ClassField/RankOneShtukas](../../../../FormsAsCovers/Cover/ClassField/RankOneShtukas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

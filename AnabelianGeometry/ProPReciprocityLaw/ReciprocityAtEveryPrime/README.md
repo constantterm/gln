@@ -16,17 +16,45 @@ One exit from this directory is [Statement](Statement.lean), imported by [Result
 
 [ReciprocityAtEveryPrime/Statement](Statement.lean) → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L10) at line 10
+## Statement of `exists_under_eq`
 
-~~~lean
-def ProPReciprocityAtEveryPrime : Prop :=
-~~~
+In this subtree, [GluingOfFilledLevels.InertiaGroupsOfRamifiedCover](GluingOfFilledLevels/InertiaGroupsOfRamifiedCover.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UniqueIsomorphism/Statement.lean](UniqueIsomorphism/Statement.lean#L16) at line 16
+- $( v : \mathsf{Place} \thinspace k \thinspace F )$
 
-~~~lean
-theorem comp_inv_left_eq_iff (u : C ≅ C') {T Y : Scheme} (y : T ⟶ Y) (π : Y ⟶ C'.left) (x : T ⟶ C.left) :
-~~~
+The conclusion is
+
+$$
+\exists w : \mathsf{Place} \thinspace k \thinspace E , w . \mathsf{under} \thinspace F = v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_under_eq
+    (v : Place k F) :
+    ∃ w : Place k E, w.under F = v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RamifiedCovers"]
+    m1["InertiaGroups<br/>OfRamifiedCover"]
+    m2["ConditionalCurve<br/>FromFillings"]
+    m3["CurveFromFillings"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[GluingOfFilledLevels.RamifiedCovers](GluingOfFilledLevels/RamifiedCovers.lean) · [GluingOfFilledLevels.InertiaGroupsOfRamifiedCover](GluingOfFilledLevels/InertiaGroupsOfRamifiedCover.lean) · [GluingOfFilledLevels.ConditionalCurveFromFillings](GluingOfFilledLevels/ConditionalCurveFromFillings.lean) · [GluingOfFilledLevels.CurveFromFillings](GluingOfFilledLevels/CurveFromFillings.lean)
 
 ## Subdirectories
 
@@ -73,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Results | 4 | [ReciprocityAtEveryPrime/ProPReciprocityAtEveryPrime](ProPReciprocityAtEveryPrime.lean) → [Results/Main](../../../Results/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

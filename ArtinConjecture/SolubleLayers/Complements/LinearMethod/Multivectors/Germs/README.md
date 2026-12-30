@@ -16,17 +16,55 @@ One exit from this directory is [EulerFactors](EulerFactors.lean), imported by [
 
 [Germs/EulerFactors](EulerFactors.lean) → [RootTower/Satake](../../Crystalline/RootTower/Satake.lean) → … 12 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [EulerFactors.lean](EulerFactors.lean#L32) at line 32
+## Statement of `EulerAt.seed`
 
-~~~lean
-theorem EulerAt.seed {x Q} (h : EulerAt G.fam x w Q) (hx : G.fam.LiesOverAnchor x) : ∃ a, SatAt w G.φ0 a ∧ Q = hp J a := h.at0 hF (seed_origin G hF) hx
-~~~
+In this directory, [Germs.EulerFactors](EulerFactors.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PatchedLimits.lean](PatchedLimits.lean#L22) at line 22
+- $\lbrace x \thinspace Q \rbrace$
 
-~~~lean
-theorem patched (max : IsMax D) {W} (Y : Fam.Forms B W L 𝓕.HeckeRingScalarExtension) (sub : Y.pts ⊆ X.pts) (e : Y.π = X.π) : Y.Patched X.S₀ :=
-~~~
+- $( h : \mathsf{EulerAt} \thinspace G . \mathsf{fam} \thinspace x \thinspace w \thinspace Q )$
+
+- $( \mathsf{hx} : G . \mathsf{fam} . \mathsf{LiesOverAnchor} \thinspace x )$
+
+The conclusion is
+
+$$
+\exists a , \mathsf{SatAt} \thinspace w \thinspace G . \varphi 0 \thinspace a \land Q = \mathsf{hp} \thinspace J \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem EulerAt.seed
+    {x Q}
+    (h : EulerAt G.fam x w Q)
+    (hx : G.fam.LiesOverAnchor x) :
+    ∃ a, SatAt w G.φ0 a ∧ Q = hp J a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Chart"]
+    m1["EulerFactors"]
+    m2["Points"]
+    m3["FamilyForm"]
+    m4["Satake"]
+    m5["SatakeBaseChange"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Germs.Chart](Chart.lean) · [Germs.EulerFactors](EulerFactors.lean) · [Germs.Points](Points.lean) · [Assembly.FamilyForm](../../Assembly/FamilyForm.lean) · [RootTower.Satake](../../Crystalline/RootTower/Satake.lean) · [RootTower.SatakeBaseChange](../../Crystalline/RootTower/SatakeBaseChange.lean)
 
 ## Subdirectories
 
@@ -73,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GermOnJet.lean | 4 | [Germs/EulerFactors](EulerFactors.lean) → [Multivectors/GermOnJet](../GermOnJet.lean) |
 | Crystalline | 3 | [Germs/EulerFactors](EulerFactors.lean) → [RootTower/Satake](../../Crystalline/RootTower/Satake.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

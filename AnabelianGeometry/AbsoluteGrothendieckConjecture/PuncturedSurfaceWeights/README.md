@@ -16,17 +16,51 @@ One exit from this directory is [CuspGroups/ProcyclicSubgroups](CuspGroups/Procy
 
 [CuspGroups/ProcyclicSubgroups](CuspGroups/ProcyclicSubgroups.lean) → [VertexGroupPresentation/FiniteQuotientsDensity](../NodalTheorem/VertexGroupPresentation/FiniteQuotientsDensity.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [CuspGroups/ProcyclicSubgroups.lean](CuspGroups/ProcyclicSubgroups.lean#L137) at line 137
+## Statement of `contHomZMod_map_one`
 
-~~~lean
-theorem padicMulHom_cont (k : ℤ_[p]) : Continuous (padicMulHom p k) :=
-~~~
+In this subtree, [CentralExtension.Defs](CentralExtension/Defs.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CuspDistributions/TorsionCuspInfiniteOrder.lean](CuspDistributions/TorsionCuspInfiniteOrder.lean#L157) at line 157
+- $( l : \mathbf{N1} \thinspace p \thinspace F )$
 
-~~~lean
-theorem kap_inj (hM : MarkSys p α β x) (c : Fin n) (e : Multiplicative ℤ_[p] →* F)
-~~~
+Here $\mathbf{N1}$ denotes `locallyConstantHomsZMod`.
+
+The conclusion is
+
+$$
+( l : F \to \mathsf{ZMod} \thinspace p ) \thinspace 1 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem contHomZMod_map_one
+    (l : locallyConstantHomsZMod p F) :
+    (l : F → ZMod p) 1 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["Defs"]
+    m2["GenusBound"]
+    m3["VertexExtension"]
+    m4["Splitting"]
+    m5["SurfaceGroup<br/>Homomorphisms"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PuncturedSurfaceWeights.IntermediateStatements](IntermediateStatements.lean) · [CentralExtension.Defs](CentralExtension/Defs.lean) · [EdgeCount.GenusBound](../ClosedSurfaceWeights/OrthogonalProcyclicFiniteness/EdgeCount/GenusBound.lean) · [EdgeCount.VertexExtension](../ClosedSurfaceWeights/OrthogonalProcyclicFiniteness/EdgeCount/VertexExtension.lean) · [CentralExtension.Splitting](CentralExtension/Splitting.lean) · [SharpCount.SurfaceGroupHomomorphisms](SharpCount/SurfaceGroupHomomorphisms.lean)
 
 ## Subdirectories
 
@@ -80,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedSurfaceGroups | 19 | [CuspGroups/CuspConjugators](CuspGroups/CuspConjugators.lean) → [VertexGaloisAction/TwistRestriction](../ClosedSurfaceGroups/VertexGaloisAction/TwistRestriction.lean) |
 | AtEveryPrime | 18 | [PuncturedSurfaceWeights/Main](Main.lean) → [PuncturedSurfaceWeights/Main](../../AtEveryPrime/AbsoluteGrothendieckConjecture/PuncturedSurfaceWeights/Main.lean) |
 | ProPTrees | 16 | [PuncturedSurfaceWeights/Main](Main.lean) → [Assembly/NodeFamilyGraph](../ProPTrees/Assembly/NodeFamilyGraph.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [BaseChange/BaseField](BaseChange/BaseField.lean
 
 [BaseChange/BaseField](BaseChange/BaseField.lean) → [GaussPoints/Statement](../../SenTheoryFullRank/GaussPoints/Statement.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BaseChange/BaseField.lean](BaseChange/BaseField.lean#L77) at line 77
+## Statement of `mem_closure_smallExponents_iff`
 
-~~~lean
-theorem componentBoundBaseField''_of (S : W4Base p Cp G)
-~~~
+In this directory, [ComponentDecomposition.GroupRing](GroupRing.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NormalFormUniqueness.lean](NormalFormUniqueness.lean#L327) at line 327
+- $\lbrace t : \mathbf{N1} \thinspace p \thinspace S . h \rbrace$
 
-~~~lean
-theorem aedeca_partA'_thm (S : W4Base p Cp G) : AbsoluteGrothendieck.PadicPeriodAnalysis.ComponentDecomposition.quotientNormEqMaxComponent S := by
-~~~
+Here $\mathbf{N1}$ denotes `padicRationalSpace`, $\mathbf{N2}$ denotes `aedeca_small`.
+
+The conclusion is
+
+$$
+t \in \mathsf{AddSubgroup} . \mathsf{closure} \thinspace S . T \leftrightarrow t \in \mathbf{N2} \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_closure_smallExponents_iff
+    {t : padicRationalSpace p S.h} :
+    t ∈ AddSubgroup.closure S.T ↔ t ∈ aedeca_small S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExponentApproximation"]
+    m1["GroupRing"]
+    m2["Main"]
+    m3["Conditional"]
+    m4["DensityReduction"]
+    m5["RadiusEstimate"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[ComponentDecomposition.ExponentApproximation](ExponentApproximation.lean) · [ComponentDecomposition.GroupRing](GroupRing.lean) · [ComponentDecomposition.Main](Main.lean) · [ComponentDecomposition.Conditional](Conditional.lean) · [ComponentDecomposition.DensityReduction](DensityReduction.lean) · [Decomposition.RadiusEstimate](../../SenTheoryFullRank/GaussPoints/Decomposition/RadiusEstimate.lean)
 
 ## Subdirectories
 
@@ -86,5 +120,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AlmostOrthogonalBases | 10 | [FixedLevel/CharacterTwist](FixedLevel/CharacterTwist.lean) → [AlmostOrthogonalBases/ClassLowerBound](../../AlmostOrthogonalBases/ClassLowerBound.lean) |
 | LeafConnection | 6 | [ComponentDecomposition/ExponentialSumProjectorModule](ExponentialSumProjectorModule.lean) → [ComponentsDerivatives/IntegralExponents](../../LeafConnection/ComponentsDerivatives/IntegralExponents.lean) |
 | LeafBundles | 4 | [BaseChange/Trace](BaseChange/Trace.lean) → [Embeddings/FiniteExtension](../../LeafBundles/TraceDecomposition/Embeddings/FiniteExtension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

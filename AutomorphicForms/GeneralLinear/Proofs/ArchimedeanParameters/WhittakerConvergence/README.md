@@ -16,17 +16,46 @@ One exit from this directory is [Dyadic](Dyadic.lean), imported by [GeneralLinea
 
 [WhittakerConvergence/Dyadic](Dyadic.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Dyadic.lean](Dyadic.lean#L19) at line 19
+## Statement of `shell`
 
-~~~lean
-theorem main : ArchimedeanWhittakerIntegrals.ModulusCharacterKernelRules → ArchimedeanWhittakerIntegrals.St_sc → DyadicLastRowWeightComparison := by
-~~~
+In this directory, [WhittakerConvergence.DyadicShell](DyadicShell.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L94) at line 94
+- $( u : \mathbb{R} )$
 
-~~~lean
-theorem main : ArchimedeanRankinSelberg.ZetaMajorantFarRight → ArchimedeanWhittakerIntegrals.ModulusCharacterKernelRules → LocalIntegralConvergenceFarRight := by
-~~~
+- $( \mathsf{hu} : 0 \lt u )$
+
+The conclusion is
+
+$$
+\exists j : \mathbb{Z} , \mathsf{Real} . \mathsf{exp} \thinspace ( j \cdot \mathsf{Real} . \mathsf{log} \thinspace 2 ) \le u \land 1 \le \mathsf{Real} . \mathsf{exp} \thinspace ( - ( j \cdot \mathsf{Real} . \mathsf{log} \thinspace 2 ) ) \cdot u \land \mathsf{Real} . \mathsf{exp} \thinspace ( - ( j \cdot \mathsf{Real} . \mathsf{log} \thinspace 2 ) ) \cdot u \le 2
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem shell
+    (u : ℝ)
+    (hu : 0 < u) :
+    ∃ j : ℤ, Real.exp (j * Real.log 2) ≤ u ∧ 1 ≤ Real.exp (-(j * Real.log 2)) * u ∧ Real.exp (-(j * Real.log 2)) * u ≤ 2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DyadicShell"]
+    m1["ScaledIntegrand"]
+    m2["Dyadic"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[WhittakerConvergence.DyadicShell](DyadicShell.lean) · [WhittakerConvergence.ScaledIntegrand](ScaledIntegrand.lean) · [WhittakerConvergence.Dyadic](Dyadic.lean)
 
 ## Files here
 
@@ -62,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 2 | [WhittakerConvergence/Dyadic](Dyadic.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | ArchimedeanRankinSelberg | 1 | [WhittakerConvergence/GaugeBound](GaugeBound.lean) → [Majorants/RightWhittakerBound](../../ArchimedeanRankinSelberg/Majorants/RightWhittakerBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

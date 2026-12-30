@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [ArthurParameters
 
 [Steinberg/Main](Main.lean) → [Ramified/Main](../Main.lean) → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L161) at line 161
+## Statement of `exists_right`
 
-~~~lean
-theorem _root_.ArthurParameters.Ramified.decay (h : ∀ {ι n : Type} [Fintype ι] [DecidableEq ι] [Fintype n] [DecidableEq n] {C : Cartan ι} (G : Chevalley C n),
-~~~
+In this directory, [Steinberg.IwahoriHecke](IwahoriHecke.lean#L180) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PolynomialGrowth.lean](PolynomialGrowth.lean#L81) at line 81
+- $( A )$
 
-~~~lean
-theorem slow_of_bound (bound : G.HeckeBound) : Slow G v := by
-~~~
+The conclusion is
+
+$$
+\exists r , A \cdot \mathsf{st} \thinspace L = \mathsf{theta} \thinspace L \thinspace r \cdot \mathsf{st} \thinspace L
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_right
+    (A) :
+    ∃ r, A * st L = theta L r * st L
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Spherical"]
+    m1["IwahoriHecke"]
+    m2["UnitaryAction"]
+    m3["JacquetConstantTerm"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[KatoIdentity.Spherical](../../BaseChange/KatoIdentity/Spherical.lean) · [Steinberg.IwahoriHecke](IwahoriHecke.lean) · [Steinberg.UnitaryAction](UnitaryAction.lean) · [Steinberg.JacquetConstantTerm](JacquetConstantTerm.lean)
 
 ## Files here
 
@@ -75,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Steinberg/Main](Main.lean) → [Ramified/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

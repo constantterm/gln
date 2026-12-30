@@ -16,11 +16,52 @@ One exit from this directory is [Statement](Statement.lean), imported by [Proofs
 
 [ExactTransfers/Statement](Statement.lean) → [ExactTransfers/WeakArchimedeanBound](../Proofs/ExactTransfers/WeakArchimedeanBound.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L15) at line 15
+## Statement of `coord_mixedEmbedding_eq_embedding`
 
-~~~lean
-def Mx (g : Form k) : Prop := InCuspidalClass g g.φ ∧ (∀ τ, ∃ l, RamanujanSelberg.HasInfinitesimalCharacter τ g.φ l) ∧ ∀ g' : Form k, Same g g' → (∀ v a, Sat v g'.φ a → Sat v g.φ a) ∧ ∀ τ l, RamanujanSe…
-~~~
+In a related module on the import path, [ExactTransfers.HeckeCharacterLemmas](../Proofs/ExactTransfers/HeckeCharacterLemmas.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( w : \mathsf{InfinitePlace} \thinspace k )$
+
+- $( x : k )$
+
+The conclusion is
+
+$$
+\mathsf{cz} \thinspace w \thinspace ( \mathsf{mixedEmbedding} \thinspace k \thinspace x ) = w . \mathsf{embedding} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coord_mixedEmbedding_eq_embedding
+    (w : InfinitePlace k)
+    (x : k) :
+    cz w (mixedEmbedding k x) = w.embedding x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExactTransfers.Statement"]
+    m1["HeckeCharacterLemmas"]
+    m2["TemperedEverywhere.<br/>Statement"]
+    m3["ExactWeakTransfers"]
+    m4["Defs"]
+    m5["WeakArchimedeanBound"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[ExactTransfers.Statement](Statement.lean) · [ExactTransfers.HeckeCharacterLemmas](../Proofs/ExactTransfers/HeckeCharacterLemmas.lean) · [TemperedEverywhere.Statement](../TemperedEverywhere/Statement.lean) · [Background.ExactWeakTransfers](../Background/ExactWeakTransfers.lean) · [ProductsFromTransfers.Defs](../ProductsFromTransfers/Defs.lean) · [ExactTransfers.WeakArchimedeanBound](../Proofs/ExactTransfers/WeakArchimedeanBound.lean)
 
 ## Files here
 
@@ -52,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [ExactTransfers/Statement](Statement.lean) → [Statements/GaussianFieldTowers](../Assembly/Statements/GaussianFieldTowers.lean) |
 | LiftsWithoutProducts | 1 | [ExactTransfers/Statement](Statement.lean) → [LiftsWithoutProducts/Statement](../LiftsWithoutProducts/Statement.lean) |
 | TemperedSphericalParameters | 1 | [ExactTransfers/Statement](Statement.lean) → [TemperedSphericalParameters/Statement](../TemperedSphericalParameters/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

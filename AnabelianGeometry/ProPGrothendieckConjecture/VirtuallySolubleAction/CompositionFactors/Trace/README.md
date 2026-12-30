@@ -16,17 +16,44 @@ One exit from this directory is [Subquotient](Subquotient.lean), imported by [Pr
 
 [Trace/Subquotient](Subquotient.lean) → [VirtuallySolubleAction/Main](../../Main.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Subquotient.lean](Subquotient.lean#L131) at line 131
+## Statement of `mem_subquotientAnnihilator_iff`
 
-~~~lean
-theorem stepsDeterminedByTraces_holds : StepsDeterminedByTraces := by
-~~~
+In this directory, [Trace.Derivative](Derivative.lean#L27) gives the following theorem. Section variables and instances remain in scope.
 
-From [Derivative.lean](Derivative.lean#L94) at line 94
+Here $\mathbf{N1}$ denotes `subquotientAnnihilator`.
 
-~~~lean
-theorem trace_derivative_mul_eq_zero_iff [CharZero C] (h : isCoveringInFamily 𝒮 S' S) (D : C →+ C) (δ : B →+ B) (lb : ∀ x y, δ (x * y) = x * δ y + δ x * y) {E : Submodule C M → B → C} (hE : ∀ W x, E W x…
-~~~
+The conclusion is
+
+$$
+x \in \mathbf{N1} \thinspace \rho \thinspace T^{\prime} \thinspace T \leftrightarrow \forall c \in T , \rho \thinspace x \thinspace c \in T^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_subquotientAnnihilator_iff :
+    x ∈ subquotientAnnihilator ρ T' T ↔ ∀ c ∈ T, ρ x c ∈ T'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TraceFormGram"]
+    m1["Derivative"]
+    m2["MatrixRingKernel"]
+    m3["Subquotient"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Cohomology.TraceFormGram](../../../IrreducibleLayers/SurfaceGroupCase/Cohomology/TraceFormGram.lean) · [Trace.Derivative](Derivative.lean) · [Constituents.MatrixRingKernel](../../BoundedFunctions/Constituents/MatrixRingKernel.lean) · [Trace.Subquotient](Subquotient.lean)
 
 ## Files here
 
@@ -57,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 1 | [Trace/Subquotient](Subquotient.lean) → [VirtuallySolubleAction/Main](../../Main.lean) |
 | Restriction | 1 | [Trace/Subquotient](Subquotient.lean) → [Restriction/CommonFactor](../Restriction/CommonFactor.lean) |
 | TriangularCocycles | 1 | [Trace/Subquotient](Subquotient.lean) → [NoIntertwiners/LinearSystem](../../TriangularCocycles/NoIntertwiners/LinearSystem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

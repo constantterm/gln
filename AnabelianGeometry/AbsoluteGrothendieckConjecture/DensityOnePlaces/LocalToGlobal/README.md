@@ -16,17 +16,62 @@ One exit from this directory is [CoprimeLevels](CoprimeLevels.lean), imported by
 
 [LocalToGlobal/CoprimeLevels](CoprimeLevels.lean) → [DensityOnePlaces/Theorems](../Theorems.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CoprimeLevels.lean](CoprimeLevels.lean#L69) at line 69
+## Statement of `bezout_exists_eq_pow_mul_of_coprime`
 
-~~~lean
-theorem exactPointFromLevels_of_coprime : ExactPointFromLevels := by
-~~~
+In this directory, [LocalToGlobal.CoprimeLevels](CoprimeLevels.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L27) at line 27
+- $\lbrace u \thinspace s \thinspace z : K \rbrace$
 
-~~~lean
-theorem as_row (hT : MarkedExtensionProperties) (hD : LinesAtDensityOne) (hL : ∀ (p : ℕ) [Fact p.Prime], LocalStepStatement p) (hE : ExactPointFromLevels)
-~~~
+- $( \mathsf{hu} : u \ne 0 )$
+
+- $\lbrace a \thinspace b : \mathbb{N} \rbrace$
+
+- $( h : \mathsf{Nat} . \mathsf{Coprime} \thinspace a \thinspace b )$
+
+- $( \mathsf{hs} : u = s^{a} )$
+
+- $( \mathsf{hz} : u = z^{b} )$
+
+The conclusion is
+
+$$
+\exists r : K , u = r^{( a \cdot b )}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bezout_exists_eq_pow_mul_of_coprime
+    {u s z : K}
+    (hu : u ≠ 0)
+    {a b : ℕ}
+    (h : Nat.Coprime a b)
+    (hs : u = s ^ a)
+    (hz : u = z ^ b) :
+    ∃ r : K, u = r ^ (a * b)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["CoprimeLevels"]
+    m2["GluingAtInfinity"]
+    m3["Main"]
+    m4["Theorems"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[DensityOnePlaces.Statement](../Statement.lean) · [LocalToGlobal.CoprimeLevels](CoprimeLevels.lean) · [MarkedExtensions.GluingAtInfinity](../../GenusZeroGluing/MarkedExtensions/GluingAtInfinity.lean) · [MarkedLineExtensions.Main](../../MarkedLineExtensions/Main.lean) · [DensityOnePlaces.Theorems](../Theorems.lean)
 
 ## Files here
 
@@ -54,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Theorems.lean | 2 | [LocalToGlobal/CoprimeLevels](CoprimeLevels.lean) → [DensityOnePlaces/Theorems](../Theorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [Cell](Cell.lean), imported by [Families/Cohomol
 
 [PositiveHermitianCone/Cell](Cell.lean) → [CohomologyFiniteness/StabilizerResolutionOpenLevel](../../Families/CohomologyFiniteness/StabilizerResolutionOpenLevel.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Cell.lean](Cell.lean#L7) at line 7
+## Statement of `real_of_pos`
 
-~~~lean
-theorem cellG_holds : CellStatementGL := by
-~~~
+In this directory, [PositiveHermitianCone.BlockChart](BlockChart.lean#L111) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CompactCore.lean](CompactCore.lean#L12) at line 12
+- $\lbrace z : \mathbb{C} \rbrace$
 
-~~~lean
-theorem coreOf_holds : CoreOf := by
-~~~
+- $( h : 0 \lt z )$
+
+The conclusion is
+
+$$
+( ( z . \mathsf{re} : \mathbb{R} ) : \mathbb{C} ) = z \land 0 \lt z . \mathsf{re}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem real_of_pos
+    {z : ℂ}
+    (h : 0 < z) :
+    ((z.re : ℝ) : ℂ) = z ∧ 0 < z.re
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Concavity"]
+    m1["BlockChart"]
+    m2["HoroballConvexity"]
+    m3["Stabilizer<br/>ResolutionOpenLevel"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[PositiveHermitianCone.Concavity](Concavity.lean) · [PositiveHermitianCone.BlockChart](BlockChart.lean) · [PositiveHermitianCone.HoroballConvexity](HoroballConvexity.lean) · [CohomologyFiniteness.StabilizerResolutionOpenLevel](../../Families/CohomologyFiniteness/StabilizerResolutionOpenLevel.lean)
 
 ## Files here
 
@@ -60,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Families | 6 | [PositiveHermitianCone/Cell](Cell.lean) → [CohomologyFiniteness/ResolutionFromGeometry](../../Families/CohomologyFiniteness/ResolutionFromGeometry.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

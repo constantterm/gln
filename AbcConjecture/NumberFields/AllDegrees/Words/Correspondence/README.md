@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [AllDegrees/Words
 
 [Correspondence/Main](Main.lean) → [Words/Main](../Main.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L16) at line 16
+## Statement of `of_unitFrame`
 
-~~~lean
-theorem dictionaryWithIntegerConstants_holds : DictionaryWithIntegerConstants :=
-~~~
+In this directory, [Correspondence.ZeroAtoms](ZeroAtoms.lean#L57) gives the following theorem. Section variables and instances remain in scope.
 
-From [ZeroAtoms.lean](ZeroAtoms.lean#L69) at line 69
+The conclusion is
 
-~~~lean
-theorem zeroAtoms : ZeroAtoms := by
-~~~
+$$
+\mathsf{Matrix} . \mathsf{of} \thinspace ( \mathsf{unitFrame} \thinspace \mathsf{dep} \thinspace p ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem of_unitFrame :
+    Matrix.of (unitFrame dep p) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["ZeroAtoms"]
+    m2["Correspondence.Main"]
+    m3["Words.Main"]
+    m4["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Correspondence.Statement](Statement.lean) · [Correspondence.ZeroAtoms](ZeroAtoms.lean) · [Correspondence.Main](Main.lean) · [Words.Main](../Main.lean) · [Correspondence.Assembly](Assembly.lean)
 
 ## Files here
 
@@ -67,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Correspondence/Main](Main.lean) → [Words/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [RiemannExistence/Main](Main.lean) → [PuncturedLine/FreenessMarkingDescent](../PuncturedLine/FreenessMarkingDescent.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L33) at line 33
+## Statement of `secAt_one`
 
-~~~lean
-theorem riemannExistenceForLine_holds : RiemannExistenceForLine := riemannExistenceForLine_of_cartanLemma_birkhoff BanachHolomorphicSplitting.cartanLemma_holds BanachHolomorphicSplitting.birkhoffFactori…
-~~~
+In this directory, [RiemannExistence.Basic](Basic.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L6) at line 6
+- $\lbrace F : \mathbb{C} \to E \rbrace$
 
-~~~lean
-def RiemannExistenceForLine : Prop := ∀ (m : ℕ) (a : Fin m → ℂ) (G : Type) [Group G] [Finite G] (g : Fin m → G),
-~~~
+- $\lbrace \mathsf{u0} : \mathbb{C} \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{SecAt} \thinspace 1 \thinspace F \thinspace \mathsf{u0} \leftrightarrow \mathsf{AnalyticAt} \thinspace \mathbb{C} \thinspace F \thinspace \mathsf{u0}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem secAt_one
+    {F : ℂ → E}
+    {u0 : ℂ} :
+    SecAt 1 F u0 ↔ AnalyticAt ℂ F u0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Basic"]
+    m2["RegularRepresentation"]
+    m3["Division"]
+    m4["Freeness"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[RiemannExistence.Defs](Defs.lean) · [RiemannExistence.Basic](Basic.lean) · [FunctionRing.RegularRepresentation](FunctionRing/RegularRepresentation.lean) · [FunctionRing.Division](FunctionRing/Division.lean) · [FunctionRing.Freeness](FunctionRing/Freeness.lean)
 
 ## Subdirectories
 
@@ -69,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | PuncturedLine | 3 | [RiemannExistence/Main](Main.lean) → [PuncturedLine/FreenessMarkingDescent](../PuncturedLine/FreenessMarkingDescent.lean) |
 | Foundations | 1 | [RiemannExistence/Main](Main.lean) → [PicardTorsionCharZero/FunctionsWithDivisibleOrders](../../Foundations/Curves/Curves/PicardTorsionCharZero/FunctionsWithDivisibleOrders.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

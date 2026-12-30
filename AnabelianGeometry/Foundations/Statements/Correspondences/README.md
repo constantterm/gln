@@ -16,17 +16,61 @@ One exit from this directory is [SingleClosure](SingleClosure.lean), imported by
 
 [Correspondences/SingleClosure](SingleClosure.lean) → [ContinuousCocycles/Defs](../../GaloisCohomology/ContinuousCocycles/Defs.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SingleClosure.lean](SingleClosure.lean#L12) at line 12
+## Statement of `q_gt_two`
 
-~~~lean
-def Br : Prop := ForallGlobalFunctionField fun p l _ _ K _ _ => ∀ X : Cv K, FiniteDimensional K X.F → X.S.Finite → ∃ (L : Type) (_ : Field L) (_ : Algebra (kF (K := K) p) L)
-~~~
+In a related module on the import path, [WordOperators.TraceBoundStatement](../../Lattices/WordOperators/TraceBoundStatement.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrobeniusAtPointOrCusp.lean](FrobeniusAtPointOrCusp.lean#L13) at line 13
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-def FrobeniusAtPointOrCuspExists : Prop := ForallGlobalFunctionField fun p _ _ _ K _ _ => ∀ (Y : Cv K) (a n : ℕ) (y : HE.Cl K), Y.IsAdmissibleCurve p a → Y.F.toSubfield = SubfieldWithFiniteConstants p {…
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $( p : \mathbb{N} )$
+
+- $( X : \mathsf{Src} \thinspace K )$
+
+- $( \mathsf{hX} : \mathsf{SrcAx} \thinspace p \thinspace X )$
+
+The conclusion is
+
+$$
+2 \lt \mathsf{qq} \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem q_gt_two
+    {K : Type}
+    [Field K]
+    (p : ℕ)
+    (X : Src K)
+    (hX : SrcAx p X) :
+    2 < qq X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Pattern"]
+    m1["TraceBoundStatement"]
+    m2["ReadingStatement"]
+    m3["PatternPositions"]
+    m4["Statement"]
+    m5["FromDigitPatterns"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m4 --> m1
+    m1 --> m5
+```
+
+[Correspondences.Pattern](Pattern.lean) · [WordOperators.TraceBoundStatement](../../Lattices/WordOperators/TraceBoundStatement.lean) · [DigitPatterns.ReadingStatement](../../Combinatorics/DigitPatterns/ReadingStatement.lean) · [CutWords.PatternPositions](../../Combinatorics/CutWords/PatternPositions.lean) · [ReciprocalRoots.Statement](../../LFunctions/ReciprocalRoots/Statement.lean) · [DigitSums.FromDigitPatterns](../../Combinatorics/DigitSums/FromDigitPatterns.lean)
 
 ## Files here
 
@@ -66,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Places | 2 | [Correspondences/SingleClosure](SingleClosure.lean) → [Places/RationalSubfield](../Places/RationalSubfield.lean) |
 | ProLTower | 2 | [Correspondences/FrobeniusAtPointOrCusp](FrobeniusAtPointOrCusp.lean) → [ProLTower/GeometricSubgroup](../ProLTower/GeometricSubgroup.lean) |
 | Combinatorics | 1 | [Correspondences/Pattern](Pattern.lean) → [CutWords/PatternPositions](../../Combinatorics/CutWords/PatternPositions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Chevalley](Chevalley.lean), imported by [ForMat
 
 [Place/Chevalley](Chevalley.lean) → [Valuation/LocalAt](../LocalAt.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Chevalley.lean](Chevalley.lean#L57) at line 57
+## Statement of `residue_eq_zero_iff_valuation_lt_one`
 
-~~~lean
-theorem Ideal.exists_valuationSubring_lt_one_iff (p : Ideal A) [p.IsPrime]
-~~~
+In this directory, [Place.Composite](Composite.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Conjugate.lean](Conjugate.lean#L78) at line 78
+- $( a : V )$
 
-~~~lean
-theorem exists_algHom_comap_eq [CharZero E] [Algebra.IsAlgebraic E L]
-~~~
+The conclusion is
+
+$$
+\mathsf{residue} \thinspace V \thinspace a = 0 \leftrightarrow V . \mathsf{valuation} \thinspace a \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem residue_eq_zero_iff_valuation_lt_one
+    (a : V) :
+    residue V a = 0 ↔ V.valuation a < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Specialization"]
+    m1["Composite"]
+    m2["Basic"]
+    m3["Chevalley"]
+    m4["Residue"]
+    m5["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Place.Specialization](Specialization.lean) · [Place.Composite](Composite.lean) · [Extension.Basic](../Extension/Basic.lean) · [Place.Chevalley](Chevalley.lean) · [Place.Residue](Residue.lean) · [Reduction.Defs](../../Curve/Reduction/Defs.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbsoluteValue | 1 | [Place/Conjugate](Conjugate.lean) → [AbsoluteValue/Real](../AbsoluteValue/Real.lean) |
 | Curve | 1 | [Place/Composite](Composite.lean) → [Reduction/Defs](../../Curve/Reduction/Defs.lean) |
 | Inertia | 1 | [Place/Conjugate](Conjugate.lean) → [Inertia/Lift](../Inertia/Lift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

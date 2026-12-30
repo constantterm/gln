@@ -16,17 +16,45 @@ One exit from this directory is [DualBasis](DualBasis.lean), imported by [Abelia
 
 [TraceForm/DualBasis](DualBasis.lean) → [EndomorphismIdempotent/SemisimpleIdempotent](../../AbelianVarieties/EndomorphismIdempotent/SemisimpleIdempotent.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DualBasis.lean](DualBasis.lean#L86) at line 86
+## Statement of `regularTrace₂_comm`
 
-~~~lean
-lemma traceForm_casimir_one (hnd : (regularTraceForm₂ (A := A)).Nondegenerate) :
-~~~
+In this directory, [TraceForm.Part01](Part01.lean#L22) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ModuleProjection.lean](ModuleProjection.lean#L82) at line 82
+- $( x \thinspace y : A )$
 
-~~~lean
-theorem matrixProjection_ss2 (h : ExistsLeftLinearMatrixProjection) : MatrixSubalgebraTraceFormStatement := by
-~~~
+The conclusion is
+
+$$
+\mathsf{regularTrace}_{2} \thinspace ( x \cdot y ) = \mathsf{regularTrace}_{2} \thinspace ( y \cdot x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma regularTrace₂_comm
+    (x y : A) :
+    regularTrace₂ (x * y) = regularTrace₂ (y * x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NilpotentOfTraceZero"]
+    m1["Part01"]
+    m2["DualBasis"]
+    m3["Lemmas"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[TraceForm.NilpotentOfTraceZero](NilpotentOfTraceZero.lean) · [TraceForm.Part01](Part01.lean) · [TraceForm.DualBasis](DualBasis.lean) · [SemisimpleMatrixAlgebras.Lemmas](../../Algebra/SemisimpleMatrixAlgebras/Lemmas.lean)
 
 ## Files here
 
@@ -55,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Algebra | 3 | [TraceForm/ModuleProjection](ModuleProjection.lean) → [SemisimpleMatrixAlgebras/Main](../../Algebra/SemisimpleMatrixAlgebras/Main.lean) |
 | AbelianVarieties | 1 | [TraceForm/DualBasis](DualBasis.lean) → [EndomorphismIdempotent/SemisimpleIdempotent](../../AbelianVarieties/EndomorphismIdempotent/SemisimpleIdempotent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

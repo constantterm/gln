@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Statements/Defin
 
 [Poles/Main](Main.lean) → [Definitions/ChosenObjects](../../Statements/Definitions/ChosenObjects.lean) → [Results/Main](../../../Main.lean) → [Results/All](../../../All.lean)
 
-From [Main.lean](Main.lean#L30) at line 30
+## Statement of `twist_eq_iff`
 
-~~~lean
-theorem poles_main : Poles :=
-~~~
+In this directory, [Poles.NormCharacters](NormCharacters.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EulerProduct.lean](EulerProduct.lean#L78) at line 78
+- $( z : \mathbb{C} )$
 
-~~~lean
-theorem cuspForms (H : GrandRiemannWithPoles) : CuspFormsEntire := fun k _ π u h => by
-~~~
+- $( \pi \thinspace \pi^{\prime} : \mathsf{CF} \thinspace k )$
+
+The conclusion is
+
+$$
+\pi = \mathsf{normTwist} \thinspace z \thinspace \pi^{\prime} \leftrightarrow \mathsf{normTwist} \thinspace ( - z ) \thinspace \pi = \pi^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem twist_eq_iff
+    (z : ℂ)
+    (π π' : CF k) :
+    π = normTwist z π' ↔ normTwist (-z) π = π'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["NormCharacters"]
+    m2["InfinitesimalCharacter"]
+    m3["Main"]
+    m4["EulerProduct"]
+    m5["RealExponents"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Poles.Statement](Statement.lean) · [Poles.NormCharacters](NormCharacters.lean) · [AutomorphicToGalois.InfinitesimalCharacter](../../../../Reciprocity/AllWeights/GaloisRepresentations/AutomorphicToGalois/InfinitesimalCharacter.lean) · [Characters.Main](../../../../Reciprocity/LocalLanglands/Characters/Main.lean) · [Poles.EulerProduct](EulerProduct.lean) · [CuspFormCorrespondence.RealExponents](../../AutomorphicForms/CuspFormCorrespondence/RealExponents.lean)
 
 ## Files here
 
@@ -64,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFields | 5 | [Poles/TateCharacter](TateCharacter.lean) → [NonUnitaryPairs/GrandRiemannHypothesis](../../../AllFields/NonUnitaryPairs/GrandRiemannHypothesis.lean) |
 | EtaleCohomology | 2 | [Poles/Main](Main.lean) → [Automorphy/WeilDeligneIndependenceMain](../../EtaleCohomology/Automorphy/WeilDeligneIndependenceMain.lean) |
 | GrandRiemannHypothesis | 2 | [Poles/Main](Main.lean) → [GrandRiemannHypothesis/Main](../GrandRiemannHypothesis/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

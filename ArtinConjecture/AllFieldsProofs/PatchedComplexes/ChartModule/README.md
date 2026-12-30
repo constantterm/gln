@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [EveryField/Patch
 
 [ChartModule/Main](Main.lean) → [PatchedComplexes/Chart](../../../AllFields/EveryField/PatchedComplexes/Chart.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L380) at line 380
+## Statement of `mem_productLocalLevel_iff`
 
-~~~lean
-theorem isMod [IsSt p R] (h : IsChart p g η I) (odd : p ≠ 2) : IsMod (Set.range fun j => (g j).w) (chart p N g η) := by
-~~~
+In this directory, [ChartModule.ProductHeckeOperators](ProductHeckeOperators.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DiamondOperators.lean](DiamondOperators.lean#L246) at line 246
+- $\lbrace x : \mathsf{GA} \thinspace K \thinspace N \rbrace$
 
-~~~lean
-theorem diamondNorm_apply (f : ChartLevelModule p N R g) (b : GA K N) :
-~~~
+Here $\mathbf{N1}$ denotes `ProductLocalLevel`.
+
+The conclusion is
+
+$$
+x \in \mathbf{N1} \thinspace w \thinspace A \leftrightarrow \forall j , \mathsf{atPlace}_{2} \thinspace ( w \thinspace j ) \thinspace x \in A \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_productLocalLevel_iff
+    {x : GA K N} :
+    x ∈ ProductLocalLevel w A ↔ ∀ j, atPlace₂ (w j) x ∈ A j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdelicMatrices"]
+    m1["ProductHeckeOperators"]
+    m2["ChartDefs"]
+    m3["HeckeAlgebra"]
+    m4["ChartLevel"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PrincipalSeries.AdelicMatrices](../../../AllFields/Assembly/PrincipalSeries/AdelicMatrices.lean) · [ChartModule.ProductHeckeOperators](ProductHeckeOperators.lean) · [PatchedComplexes.ChartDefs](../../../AllFields/EveryField/PatchedComplexes/ChartDefs.lean) · [IwahoriLevel.HeckeAlgebra](../../../AllFields/IwahoriLevel/HeckeAlgebra.lean) · [ChartModule.ChartLevel](ChartLevel.lean)
 
 ## Files here
 
@@ -56,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllFields | 1 | [ChartModule/Main](Main.lean) → [PatchedComplexes/Chart](../../../AllFields/EveryField/PatchedComplexes/Chart.lean) |
 | EveryField | 1 | [ChartModule/Main](Main.lean) → [KoszulRegularity/TorusGrading](../../EveryField/KoszulRegularity/TorusGrading.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [RankRings/Defs](RankRings/Defs.lean), imported 
 
 [RankRings/Defs](RankRings/Defs.lean) → [TraceBound/GroundFields](../../ArthurParameters/TraceBound/GroundFields.lean) → … 3 modules … → [Results/Beyond](../../../Results/Beyond.lean) → [Results/All](../../../Results/All.lean)
 
-From [RankRings/Defs.lean](RankRings/Defs.lean#L29) at line 29
+## Statement of `jet_eq_zero`
 
-~~~lean
-@[simp] theorem frob_tmul (p : ℕ) {R O : Type*} [Ring R] [CommRing O] [ExpChar O p] (r : R) (f : O) : frob p R O (r ⊗ₜ f) = r ⊗ₜ (f ^ p) := rfl
-~~~
+In this subtree, [CartierTrace.BilinearForm](CartierTrace/BilinearForm.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Charts/TaylorCompletion.lean](Charts/TaylorCompletion.lean#L145) at line 145
+- $\lbrace f : \iota \to S \rbrace$
 
-~~~lean
-theorem isPBasis_iff_linearDet {φ : Fin d → MvPowerSeries (Fin d) k} : IsPBasis p φ ↔ linearDet φ ≠ 0 := by
-~~~
+The conclusion is
+
+$$
+\mathsf{jet} \thinspace N \thinspace f = 0 \leftrightarrow \forall x , \mathsf{Small} \thinspace N \thinspace ( f \thinspace x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem jet_eq_zero
+    {f : ι → S} :
+    jet N f = 0 ↔ ∀ x, Small N (f x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cartier"]
+    m1["BilinearForm"]
+    m2["Sections"]
+    m3["Jets"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[CartierTrace.Cartier](CartierTrace/Cartier.lean) · [CartierTrace.BilinearForm](CartierTrace/BilinearForm.lean) · [CartierTrace.Sections](CartierTrace/Sections.lean) · [CartierTrace.Jets](CartierTrace/Jets.lean)
 
 ## Subdirectories
 
@@ -72,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Tube | 7 | [CartierTrace/Main](CartierTrace/Main.lean) → [Tube/Main](../Tube/Main.lean) |
 | Laminations | 2 | [RankRings/Defs](RankRings/Defs.lean) → [Symbols/Defs](../Laminations/Symbols/Defs.lean) |
 | MainTheorems.lean | 1 | [Completion/Main](Completion/Main.lean) → [Ramanujan/MainTheorems](../MainTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

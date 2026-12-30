@@ -16,17 +16,49 @@ One exit from this directory is [Closure](Closure.lean), imported by [AllRanks/V
 
 [Points/Closure](Closure.lean) → [Values/OnePlace](../../Values/OnePlace.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Closure.lean](Closure.lean#L28) at line 28
+## Statement of `VPoint.space_eq_inf`
 
-~~~lean
-theorem exists_closed (C : Maass.Curve k G P) [C.IsLine] (o : P) (j : SitedFieldEmbedding k (lin E)) :
-~~~
+In this directory, [Points.Line](Line.lean#L135) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Kernels.lean](Kernels.lean#L30) at line 30
+- $\lbrace x : F . \mathsf{VPoint} \thinspace E^{\prime} \rbrace$
 
-~~~lean
-theorem exists_test {S : Set (Maass.Frame F.K G F.P)} (mem : S ⊆ F.var.frames)
-~~~
+The conclusion is
+
+$$
+x . \mathsf{space} = F . \mathsf{inf} \leftrightarrow F . \mathsf{var} . \mathsf{IsInfty} \thinspace x . \mathsf{pp}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem VPoint.space_eq_inf
+    {x : F.VPoint E'} :
+    x.space = F.inf ↔ F.var.IsInfty x.pp
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Line"]
+    m2["Compact"]
+    m3["GroupLaw"]
+    m4["ConstantExtension"]
+    m5["CompactifiedGroup"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Points.Basic](Basic.lean) · [Points.Line](Line.lean) · [Points.Compact](Compact.lean) · [Line.GroupLaw](../../Line/GroupLaw.lean) · [Points.ConstantExtension](ConstantExtension.lean) · [Points.CompactifiedGroup](CompactifiedGroup.lean)
 
 ## Files here
 
@@ -72,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FatPoints | 2 | [Points/Compact](Compact.lean) → [FatPoints/Main](../FatPoints/Main.lean) |
 | Sections | 2 | [Points/Basic](Basic.lean) → [Sections/Cells](../Sections/Cells.lean) |
 | FormsAsCovers | 1 | [Points/UltraproductLimit](UltraproductLimit.lean) → [Contact/Reduction](../../../FormsAsCovers/ShtukaSquare/Contact/Reduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

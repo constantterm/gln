@@ -16,17 +16,43 @@ One exit from this directory is [Invariants](Invariants.lean), imported by [Tube
 
 [HasseInvariants/Invariants](Invariants.lean) → [FormalScheme/CanonicalBundle](../FormalScheme/CanonicalBundle.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Invariants.lean](Invariants.lean#L115) at line 115
+## Statement of `after_zero`
 
-~~~lean
-theorem exists_most_pow (𝔖 : Setup) : ∃ n : ℕ, ∀ (S : Type) [CommRing S] [Algebra 𝔖.k S] (x : 𝔖.Display S),
-~~~
+In this directory, [HasseInvariants.SemilinearReturn](SemilinearReturn.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L14) at line 14
+- $( w )$
 
-~~~lean
-theorem exists_lies (𝔖 : Setup) (n : ℕ) : ∃ Q, ∀ (S : Type) [CommRing S] [Algebra 𝔖.k S] [Algebra.FiniteType 𝔖.k S] (x : 𝔖.Display S),
-~~~
+The conclusion is
+
+$$
+\mathsf{after} \thinspace \sigma \thinspace N \thinspace 0 \thinspace w = w \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem after_zero
+    (w) :
+    after σ N 0 w = w 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SemilinearReturn"]
+    m1["Invariants"]
+    m2["CanonicalBundle"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[HasseInvariants.SemilinearReturn](SemilinearReturn.lean) · [HasseInvariants.Invariants](Invariants.lean) · [FormalScheme.CanonicalBundle](../FormalScheme/CanonicalBundle.lean)
 
 ## Files here
 
@@ -60,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FormalScheme | 2 | [HasseInvariants/Defs](Defs.lean) → [FormalScheme/Chart](../FormalScheme/Chart.lean) |
 | Components | 1 | [HasseInvariants/Invariants](Invariants.lean) → [Components/Main](../Components/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

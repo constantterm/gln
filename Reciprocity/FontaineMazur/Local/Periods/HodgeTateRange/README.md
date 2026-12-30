@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [GaloisRepresenta
 
 [HodgeTateRange/Main](Main.lean) → [CompatibleSystems/ChevalleySemisimplicity](../../../../../Results/Clauses/GaloisRepresentations/CompatibleSystems/ChevalleySemisimplicity.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L216) at line 216
+## Statement of `exists_isMinimal`
 
-~~~lean
-theorem _root_.FontaineMazurTheory.hodgeTateRange : HodgeTateRangeForPureRepresentations := by
-~~~
+In this directory, [HodgeTateRange.Induced](Induced.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Action.lean](Action.lean#L130) at line 130
+- $( \mathsf{st} : \forall g , U \le U . \mathsf{comap} \thinspace ( \rho \thinspace g ) )$
 
-~~~lean
-theorem exists_kummer_periods {c : GalK ℚ_[ℓ] → ℤ_[ℓ]} (hc : IsKummerCocycle c) :
-~~~
+- $( \mathsf{ne} : U \ne \bot )$
+
+The conclusion is
+
+$$
+\exists U^{\prime} \le U , \mathsf{IsMinimal} \thinspace \rho \thinspace U^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_isMinimal
+    (st : ∀ g, U ≤ U.comap (ρ g))
+    (ne : U ≠ ⊥) :
+    ∃ U' ≤ U, IsMinimal ρ U'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Induced"]
+    m2["Theorems"]
+    m3["SemistableNoPoles"]
+    m4["IntegralForms"]
+    m5["FrobeniusReciprocity"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Trace.Basic](../../../Character/Trace/Basic.lean) · [HodgeTateRange.Induced](Induced.lean) · [Reductivity.Theorems](../../../../../ForMathlib/RepresentationTheory/Reductivity/Theorems.lean) · [HodgeTateRange.SemistableNoPoles](SemistableNoPoles.lean) · [Global.IntegralForms](../../../../../PadicHodgeTheory/DeRham/Global/IntegralForms.lean) · [FrobeniusSemisimplicity.FrobeniusReciprocity](../../../../AllWeights/GaloisRepresentations/FrobeniusSemisimplicity/FrobeniusReciprocity.lean)
 
 ## Files here
 
@@ -65,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Comparison | 1 | [HodgeTateRange/Statement](Statement.lean) → [HodgeTate/Filtration](../../../Comparison/HodgeTate/Filtration.lean) |
 | HodgeTate | 1 | [HodgeTateRange/Main](Main.lean) → [HodgeTate/Polygon](../../HodgeTate/Polygon.lean) |
 | Invariants.lean | 1 | [HodgeTateRange/Action](Action.lean) → [Periods/Invariants](../Invariants.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

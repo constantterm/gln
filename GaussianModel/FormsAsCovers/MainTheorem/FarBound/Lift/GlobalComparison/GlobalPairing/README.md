@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [TorsionSheavesSh
 
 [GlobalPairing/Main](Main.lean) → [Tilts/PointCharts](../../../TorsionSheavesShort/Tilts/PointCharts.lean) → … 10 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L151) at line 151
+## Statement of `subset`
 
-~~~lean
-theorem exists_pairing {φ : J → σ.Ω} {core s} (c : Lift.PointClass X'.self.all core L.h (σ.ord <| φ ·) (σ.roots φ) s (N : ℝ)⁻¹) (Γ : σ.GlobalClass N H' D 𝓓)
-~~~
+In this directory, [GlobalPairing.GlobalData](GlobalData.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GlobalData.lean](GlobalData.lean#L69) at line 69
+- $( k )$
 
-~~~lean
-theorem exists_global {φ : J → σ.Ω} {core s} (c : Lift.PointClass X'.self.all core L.h (σ.ord <| φ ·) (σ.roots φ) s (N : ℝ)⁻¹) (Γ : σ.GlobalClass N H' D 𝓓)
-~~~
+The conclusion is
+
+$$
+\exists c , h . \mathsf{widths} . \mathsf{of} \thinspace k \subseteq D . \mathsf{sec} \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem subset
+    (k) :
+    ∃ c, h.widths.of k ⊆ D.sec c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["GlobalData"]
+    m2["ClassAndTest"]
+    m3["WideRayFrames"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[GlobalPairing.Main](Main.lean) · [GlobalPairing.GlobalData](GlobalData.lean) · [TopClass.ClassAndTest](../../../StableLattices/TopClass/ClassAndTest.lean) · [CornerBounds.WideRayFrames](../../../LongSheaves/CornerBounds/WideRayFrames.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LongSheaves | 2 | [GlobalPairing/WideFrames](WideFrames.lean) → [MultipleCovers/MonomialSplitting](../../../LongSheaves/MultipleCovers/MonomialSplitting.lean) |
 | StableLattices | 2 | [GlobalPairing/GlobalData](GlobalData.lean) → [TopClass/ClassAndTest](../../../StableLattices/TopClass/ClassAndTest.lean) |
 | TorsionSheavesShort | 1 | [GlobalPairing/Main](Main.lean) → [Tilts/PointCharts](../../../TorsionSheavesShort/Tilts/PointCharts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

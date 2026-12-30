@@ -16,17 +16,51 @@ One exit from this directory is [OneCusp](OneCusp.lean), imported by [NodalCurve
 
 [CuspOrthogonality/OneCusp](OneCusp.lean) → [VertexCurves/Nodes](../../NodalCurves/VertexCurves/Nodes.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OneCusp.lean](OneCusp.lean#L23) at line 23
+## Statement of `sd_cyc_conj`
 
-~~~lean
-theorem orthogonalityOneCusp_holds : OrthogonalityOneCusp p := by
-~~~
+In this directory, [CuspOrthogonality.Descent](Descent.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OpenNormalSubgroups.lean](OpenNormalSubgroups.lean#L103) at line 103
+- $( s : D )$
 
-~~~lean
-theorem sd_lvl_second [CompactSpace D] [T2Space D] {F : Type} [Group F] [TopologicalSpace F]
-~~~
+- $\lbrace c \thinspace x : D \rbrace$
+
+- $( \mathsf{hx} : x \in \mathsf{Cyc} \thinspace c )$
+
+The conclusion is
+
+$$
+s \cdot x \cdot s^{-1} \in \mathsf{Cyc} \thinspace ( s \cdot c \cdot s^{-1} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sd_cyc_conj
+    (s : D)
+    {c x : D}
+    (hx : x ∈ Cyc c) :
+    s * x * s⁻¹ ∈ Cyc (s * c * s⁻¹)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["Descent"]
+    m2["PadicPairingVanishing"]
+    m3["CuspLifts"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[PuncturedSurfaceWeights.IntermediateStatements](../../PuncturedSurfaceWeights/IntermediateStatements.lean) · [CuspOrthogonality.Descent](Descent.lean) · [Coboundary.PadicPairingVanishing](../../ClosedSurfaceWeights/OrthogonalProcyclicFiniteness/Coboundary/PadicPairingVanishing.lean) · [CuspOrthogonality.CuspLifts](CuspLifts.lean)
 
 ## Files here
 
@@ -58,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [CuspOrthogonality/OneCusp](OneCusp.lean) → [Assembly/Reduction](../Assembly/Reduction.lean) |
 | NodalCurves | 1 | [CuspOrthogonality/OneCusp](OneCusp.lean) → [VertexCurves/Nodes](../../NodalCurves/VertexCurves/Nodes.lean) |
 | ProPGrothendieckConjecture | 1 | [CuspOrthogonality/OneCusp](OneCusp.lean) → [LevelQuotients/GluingToPairing](../../../ProPGrothendieckConjecture/InfiniteGeometricImage/LevelQuotients/GluingToPairing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

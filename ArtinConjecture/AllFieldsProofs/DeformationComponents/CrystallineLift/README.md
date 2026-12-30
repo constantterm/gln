@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [DeformationCompo
 
 [CrystallineLift/Main](Main.lean) → [Families/Main](../Families/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L17) at line 17
+## Statement of `Dom.Pt.finite`
 
-~~~lean
-theorem lemma8 : ST.lemma8 (p := p) := by
-~~~
+In a related module on the import path, [Automorphy.DomainFamilies](../../../AllFields/EveryField/Automorphy/DomainFamilies.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Grading.lean](Grading.lean#L9) at line 9
+- $\lbrace B : \mathsf{Dom} \thinspace E \rbrace$
 
-~~~lean
-theorem l8grade : ST.l8grade (p := p) := ArtinAllFieldsProofs.CompletedGradedRing.grade
-~~~
+- $( b : B . \mathsf{Pt} )$
+
+Here $\mathbf{N1}$ denotes `FiniteDimensional`, $\mathbf{N2}$ denotes `_`.
+
+The conclusion is
+
+$$
+\exists E^{\prime} \ge E , \mathbf{N1} \thinspace \mathbb{Q} \mathbf{N2} [ p ] \thinspace E^{\prime} \land \forall a , b . f \thinspace a \in E^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Dom.Pt.finite
+    {B : Dom E}
+    (b : B.Pt) :
+    ∃ E' ≥ E, FiniteDimensional ℚ_[p] E' ∧ ∀ a, b.f a ∈ E'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DomainFamilies"]
+    m1["Field"]
+    m2["LargeCoefficients"]
+    m3["Main"]
+    m4["MemLp"]
+    m5["EmbeddingsKrasner"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m4 --> m0
+    m5 --> m0
+```
+
+[Automorphy.DomainFamilies](../../../AllFields/EveryField/Automorphy/DomainFamilies.lean) · [CrystallineLift.Field](Field.lean) · [Statements.LargeCoefficients](../Statements/LargeCoefficients.lean) · [CrystallineLift.Main](Main.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [TameInertiaWeights.EmbeddingsKrasner](../../../../Functoriality/SmallRank/PadicHodgeTheory/TameInertiaWeights/EmbeddingsKrasner.lean)
 
 ## Files here
 
@@ -62,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Families | 1 | [CrystallineLift/Main](Main.lean) → [Families/Main](../Families/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [Integrality](Integrality.lean), imported by [Ab
 
 [IntegralLogarithm/Integrality](Integrality.lean) → [DepthsAndLogarithms/SubgroupsAndLogarithm](../SubgroupsAndLogarithm.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Integrality.lean](Integrality.lean#L24) at line 24
+## Statement of `frobenius_series_mul`
 
-~~~lean
-theorem formalLogarithmIntegrality_holds : FormalLogarithmIntegrality p := by
-~~~
+In this directory, [IntegralLogarithm.FrobeniusModPrime](FrobeniusModPrime.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L43) at line 43
+- $\lbrace h : \mathbb{N} \rbrace$
 
-~~~lean
-theorem lm_main : LM_Cut p := by
-~~~
+- $( f \thinspace g : \mathsf{MvPowerSeries} \thinspace ( \mathsf{Fin} \thinspace h ) \thinspace \mathbb{Q} \mathbf{N1} [ p ] )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\mathsf{frob} \thinspace p \thinspace ( f \cdot g ) = \mathsf{frob} \thinspace p \thinspace f \cdot \mathsf{frob} \thinspace p \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem frobenius_series_mul
+    {h : ℕ}
+    (f g : MvPowerSeries (Fin h) ℚ_[p]) :
+    frob p (f * g) = frob p f * frob p g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["FrobeniusModPrime"]
+    m2["FrobeniusCongruence"]
+    m3["Integrality"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[DepthsAndLogarithms.IntermediateStatements](../IntermediateStatements.lean) · [IntegralLogarithm.FrobeniusModPrime](FrobeniusModPrime.lean) · [IntegralLogarithm.FrobeniusCongruence](FrobeniusCongruence.lean) · [IntegralLogarithm.Integrality](Integrality.lean) · [IntegralLogarithm.Main](Main.lean)
 
 ## Files here
 
@@ -59,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | DeterminantFactorization | 5 | [IntegralLogarithm/Integrality](Integrality.lean) → [IntegralLogarithm/ExistenceUniqueness](../../DeterminantFactorization/IntegralLogarithm/ExistenceUniqueness.lean) |
 | SubgroupsAndLogarithm.lean | 2 | [IntegralLogarithm/Integrality](Integrality.lean) → [DepthsAndLogarithms/SubgroupsAndLogarithm](../SubgroupsAndLogarithm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

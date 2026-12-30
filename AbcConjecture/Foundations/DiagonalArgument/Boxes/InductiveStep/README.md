@@ -16,17 +16,51 @@ One exit from this directory is [Bins](Bins.lean), imported by [DiagonalArgument
 
 [InductiveStep/Bins](Bins.lean) → [Boxes/InductiveStep](../InductiveStep.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Bins.lean](Bins.lean#L15) at line 15
+## Statement of `le_two_mul_div`
 
-~~~lean
-theorem surviving_box_of_bins : ∃ l, 1 ≤ l ∧ ∀ [Val] {Fr : Frame} {T h i W W' N j k τ τ' w : ℕ} {p : BoxParameters} (Q J : Type) [Fintype Q]
-~~~
+In this directory, [InductiveStep.Sizes](Sizes.lean#L16) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Sizes.lean](Sizes.lean#L97) at line 97
+- $\lbrace a \thinspace b : \mathbb{N} \rbrace$
 
-~~~lean
-lemma books {E R B C W N w s t U : ℕ} (hC : 400000 * (E + 2) + E * (2 * R + 6) + 5 * B ≤ C) (hw : 1 ≤ w) (hs : w ≤ s)
-~~~
+- $( \mathsf{hb} : 0 \lt b )$
+
+- $( h : b \le a )$
+
+The conclusion is
+
+$$
+a \le 2 \cdot b \cdot ( a / b )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma le_two_mul_div
+    {a b : ℕ}
+    (hb : 0 < b)
+    (h : b ≤ a) :
+    a ≤ 2 * b * (a / b)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AllInstances"]
+    m1["Sizes"]
+    m2["InstanceStep"]
+    m3["InductiveStep"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[InductiveStep.AllInstances](AllInstances.lean) · [InductiveStep.Sizes](Sizes.lean) · [Boxes.InstanceStep](../InstanceStep.lean) · [Boxes.InductiveStep](../InductiveStep.lean)
 
 ## Files here
 
@@ -59,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | InductiveStep.lean | 2 | [InductiveStep/Bins](Bins.lean) → [Boxes/InductiveStep](../InductiveStep.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

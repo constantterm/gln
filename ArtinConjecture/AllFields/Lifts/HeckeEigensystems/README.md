@@ -16,17 +16,65 @@ One exit from this directory is [RamifiedClasses](RamifiedClasses.lean), importe
 
 [HeckeEigensystems/RamifiedClasses](RamifiedClasses.lean) → [EdgeLemmas/PurePoint](../../EveryField/RankInduction/Purity/EdgeLemmas/PurePoint.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RamifiedClasses.lean](RamifiedClasses.lean#L26) at line 26
+## Statement of `root_one`
 
-~~~lean
-theorem exists_slots (X : TwistRingValuations.Site b S n Γ B κ Pa) (hφ : X.φ = (frob ·.1)) (std : Std S₁ S b) :
-~~~
+In this directory, [HeckeEigensystems.RamifiedClasses](RamifiedClasses.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaloisDefs.lean](GaloisDefs.lean#L15) at line 15
+- $\lbrace R : \mathsf{Type} \rbrace$
 
-~~~lean
-structure Std : Prop where
-~~~
+- $[ \mathsf{CommRing} \thinspace R ]$
+
+- $[ \mathsf{IsDomain} \thinspace R ]$
+
+- $( c : ( p : R ) = 0 )$
+
+- $\lbrace \zeta : R \rbrace$
+
+- $\lbrace a : \mathbb{N} \rbrace$
+
+- $( h : \zeta^{( p^{a} )} = 1 )$
+
+The conclusion is
+
+$$
+\zeta = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem root_one
+    {R : Type}
+    [CommRing R]
+    [IsDomain R]
+    (c : (p : R) = 0)
+    {ζ : R}
+    {a : ℕ}
+    (h : ζ ^ p ^ a = 1) :
+    ζ = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisDefs"]
+    m1["RamifiedClasses"]
+    m2["InitialPointLemmas"]
+    m3["Retractions"]
+    m4["PurePoint"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[HeckeEigensystems.GaloisDefs](GaloisDefs.lean) · [HeckeEigensystems.RamifiedClasses](RamifiedClasses.lean) · [Monodromy.InitialPointLemmas](../../Monodromy/InitialPointLemmas.lean) · [Restriction.Retractions](../LiftingRing/Restriction/Retractions.lean) · [EdgeLemmas.PurePoint](../../EveryField/RankInduction/Purity/EdgeLemmas/PurePoint.lean)
 
 ## Subdirectories
 
@@ -64,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryField | 1 | [HeckeEigensystems/RamifiedClasses](RamifiedClasses.lean) → [EdgeLemmas/PurePoint](../../EveryField/RankInduction/Purity/EdgeLemmas/PurePoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

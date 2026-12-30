@@ -16,17 +16,51 @@ One exit from this directory is [Cramer](Cramer.lean), imported by [Elimination/
 
 [Ideal/Cramer](Cramer.lean) → [Polynomial/Factor](../Polynomial/Factor.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Cramer.lean](Cramer.lean#L153) at line 153
+## Statement of `aeval_mem_span_smallPolyValues`
 
-~~~lean
-theorem mem_span_of_mem_vanishingIdeal {D : Set (ι → k)} (hD : ∀ y ∈ D, ∀ i, y i ∈ S)
-~~~
+In this directory, [Ideal.Cramer](Cramer.lean#L109) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RootRelations.lean](RootRelations.lean#L128) at line 128
+- $( \mathsf{degree} : P . \mathsf{totalDegree} \le g )$
 
-~~~lean
-theorem exists_sum_smul_eq_of_sum_smul_eq (hσ : σ.Absorbs id) {μ : Type*} [Fintype μ]
-~~~
+Here $\mathbf{N1}$ denotes `smallPolyValues`.
+
+The conclusion is
+
+$$
+\mathsf{aeval} \thinspace w \thinspace P \in \mathsf{span} \thinspace R \thinspace ( \mathbf{N1} \thinspace g \thinspace ( \mathsf{range} \thinspace w ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem aeval_mem_span_smallPolyValues
+    (degree : P.totalDegree ≤ g) :
+    aeval w P ∈ span R (smallPolyValues g (range w))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Direction"]
+    m1["Ideal.Cramer"]
+    m2["Size"]
+    m3["Determinant.Cramer"]
+    m4["Factor"]
+    m5["Bounds"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Homogeneous.Direction](../../Polynomial/Homogeneous/Direction.lean) · [Ideal.Cramer](Cramer.lean) · [Elimination.Size](../Size.lean) · [Determinant.Cramer](../../LinearAlgebra/Determinant/Cramer.lean) · [Polynomial.Factor](../Polynomial/Factor.lean) · [Specialization.Bounds](../Specialization/Bounds.lean)
 
 ## Files here
 
@@ -61,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Polynomial | 1 | [Ideal/Cramer](Cramer.lean) → [Polynomial/Factor](../Polynomial/Factor.lean) |
 | Specialization | 1 | [Ideal/Cramer](Cramer.lean) → [Specialization/Bounds](../Specialization/Bounds.lean) |
 | Variety | 1 | [Ideal/Cramer](Cramer.lean) → [Variety/Perron](../Variety/Perron.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

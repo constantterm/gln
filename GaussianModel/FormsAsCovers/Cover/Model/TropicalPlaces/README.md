@@ -16,17 +16,48 @@ One exit from this directory is [VerticalDivisors](VerticalDivisors.lean), impor
 
 [TropicalPlaces/VerticalDivisors](VerticalDivisors.lean) → [Volume/CoverPlaces](../../../MainTheorem/NearSheaf/Volume/CoverPlaces.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [VerticalDivisors.lean](VerticalDivisors.lean#L48) at line 48
+## Statement of `InCorner.zero`
 
-~~~lean
-theorem isVertical_of_two (div : IsDivisor D) (pos : 0 ≤ D)
-~~~
+In this directory, [TropicalPlaces.Corner](Corner.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AlmostTropical.lean](AlmostTropical.lean#L46) at line 46
+- $( k : \mathsf{InCorner} \thinspace ( \mathsf{seen} \thinspace p \thinspace h ) \thinspace i )$
 
-~~~lean
-theorem almost_tropical (two : 2 ≤ frank n) : ∀ᶠ p in almost P, Tropical (pair p).chain (graph (pair p).det) := by
-~~~
+- $( s : \mathsf{Stays} \thinspace ( \mathsf{seen} \thinspace p \thinspace h ) )$
+
+The conclusion is
+
+$$
+\mathsf{left} \thinspace ( \mathsf{seen} \thinspace p \thinspace h ) \thinspace i = 0 \land \mathsf{right} \thinspace ( \mathsf{seen} \thinspace p \thinspace h ) \thinspace i = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem InCorner.zero
+    (k : InCorner (seen p h) i)
+    (s : Stays (seen p h)) :
+    left (seen p h) i = 0 ∧ right (seen p h) i = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConeOrder"]
+    m1["Corner"]
+    m2["AlmostTropical"]
+    m3["Tropical"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[TropicalPlaces.ConeOrder](ConeOrder.lean) · [TropicalPlaces.Corner](Corner.lean) · [TropicalPlaces.AlmostTropical](AlmostTropical.lean) · [Model.Tropical](../Tropical.lean)
 
 ## Files here
 
@@ -61,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | MainTheorem | 1 | [TropicalPlaces/VerticalDivisors](VerticalDivisors.lean) → [Volume/CoverPlaces](../../../MainTheorem/NearSheaf/Volume/CoverPlaces.lean) |
 | Tropical.lean | 1 | [TropicalPlaces/AlmostTropical](AlmostTropical.lean) → [Model/Tropical](../Tropical.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

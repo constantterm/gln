@@ -16,17 +16,45 @@ One exit from this directory is [PairCauchy](PairCauchy.lean), imported by [Eige
 
 [LocalFactors/PairCauchy](PairCauchy.lean) → [RankinSelbergHolomorphy/EulerProduct](../../EigenvectorFromZeros/RankinSelbergHolomorphy/EulerProduct.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PairCauchy.lean](PairCauchy.lean#L70) at line 70
+## Statement of `lastEntry_zero₂`
 
-~~~lean
-theorem main : SymmetricFunctions.St_cauchy → PairLocalPieriSeries := by
-~~~
+In this directory, [LocalFactors.AsaiDiagonal](AsaiDiagonal.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PairDiagonal.lean](PairDiagonal.lean#L71) at line 71
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem diagonalGL_fun_one : (dg fun _ => 1 : GL (Fin n) A) = 1 := by
-~~~
+The conclusion is
+
+$$
+\mathsf{lastEntry} \thinspace ( 0 : \mathsf{Fin} \thinspace n \to \mathbb{Z} ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lastEntry_zero₂
+    {n : ℕ} :
+    lastEntry (0 : Fin n → ℤ) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ScalarMatrices"]
+    m1["AsaiDiagonal"]
+    m2["Integrals"]
+    m3["AsaiLemmas"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[TwistsAndConjugates.ScalarMatrices](../../TwistsAndConjugates/ScalarMatrices.lean) · [LocalFactors.AsaiDiagonal](AsaiDiagonal.lean) · [RankinSelbergIntegrals.Integrals](../../../RankinSelbergIntegrals/Integrals.lean) · [LocalFactors.AsaiLemmas](AsaiLemmas.lean)
 
 ## Files here
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GlobalArchimedeanVectors | 2 | [LocalFactors/PairDiagonal](PairDiagonal.lean) → [GlobalArchimedeanVectors/ConjugateCharacter](../../GlobalArchimedeanVectors/ConjugateCharacter.lean) |
 | ArchimedeanBounds | 1 | [LocalFactors/PairDiagonal](PairDiagonal.lean) → [ArchimedeanBounds/ImprovedDecayLemmas](../../ArchimedeanBounds/ImprovedDecayLemmas.lean) |
 | ConverseTheoremPreliminaries | 1 | [LocalFactors/Pair](Pair.lean) → [Matrices/InverseTransposeOne](../../ConverseTheoremPreliminaries/Matrices/InverseTransposeOne.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

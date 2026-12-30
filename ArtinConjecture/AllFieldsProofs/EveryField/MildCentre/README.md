@@ -16,17 +16,48 @@ One exit from this directory is [GenericPoint](GenericPoint.lean), imported by [
 
 [MildCentre/GenericPoint](GenericPoint.lean) → [Companions/SumsOfCharacters](../../../AllFields/EveryField/Companions/SumsOfCharacters.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GenericPoint.lean](GenericPoint.lean#L22) at line 22
+## Statement of `collisionCount_append`
 
-~~~lean
-theorem main_core {S : D.K.Lev} {𝔣 : RankInduction₂.Frame W (2 * D.b) S} (𝔬 : FieldChoices 𝔨 𝔫) (dual : Bool) {a : ℕ} (z : ParallelLocusPoint 𝔣 𝔫 (𝔅.P a _ 0 S))
-~~~
+In this directory, [MildCentre.Lemmas](Lemmas.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IteratedProduct.lean](IteratedProduct.lean#L82) at line 82
+- $( w : \mathsf{Fin} \thinspace N \to \mathbb{Z} )$
 
-~~~lean
-theorem IsSumS.mild {𝔬 : FieldChoices 𝔨 𝔫} {𝒯 : Torus u.K} {k₀ : Type} [Field k₀] [NumberField k₀] (Q : L.Op.Quad p k₀ 𝔨.𝔈) (root : ∃ ζ : u.K, IsPrimitiveRoot ζ p)
-~~~
+- $( w^{\prime} : \mathsf{Fin} \thinspace N^{\prime} \to \mathbb{Z} )$
+
+The conclusion is
+
+$$
+\mathsf{collisionCount} \thinspace t \thinspace m \thinspace ( \mathsf{Fin} . \mathsf{append} \thinspace w \thinspace w^{\prime} ) = \mathsf{collisionCount} \thinspace t \thinspace m \thinspace w + \mathsf{collisionCount} \thinspace t \thinspace m \thinspace w^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem collisionCount_append
+    (w : Fin N → ℤ)
+    (w' : Fin N' → ℤ) :
+    collisionCount t m (Fin.append w w') = collisionCount t m w + collisionCount t m w'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Retraction"]
+    m1["Lemmas"]
+    m2["Retractions"]
+    m3["RankOne"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[MildCentre.Retraction](Retraction.lean) · [MildCentre.Lemmas](Lemmas.lean) · [Companions.Retractions](../../../AllFields/EveryField/Companions/Retractions.lean) · [MildCentre.RankOne](RankOne.lean)
 
 ## Files here
 
@@ -59,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [MildCentre/GenericPoint](GenericPoint.lean) → [Companions/SumsOfCharacters](../../../AllFields/EveryField/Companions/SumsOfCharacters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

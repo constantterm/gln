@@ -16,17 +16,47 @@ One exit from this directory is [DualGraphNoCutVertex](DualGraphNoCutVertex.lean
 
 [GenericCharacters/DualGraphNoCutVertex](DualGraphNoCutVertex.lean) → [Nodes/GenericCharacters](../GenericCharacters.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [DualGraphNoCutVertex.lean](DualGraphNoCutVertex.lean#L115) at line 115
+## Statement of `exists_notMem_group`
 
-~~~lean
-theorem eventually_isDeepAt [CompactSpace P] [TotallyDisconnectedSpace P] :
-~~~
+In this directory, [GenericCharacters.DualGraphNoCutVertex](DualGraphNoCutVertex.lean#L108) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FoxCalculusOnCusps.lean](FoxCalculusOnCusps.lean#L173) at line 173
+- $( v : G . \mathsf{Vertex} )$
 
-~~~lean
-theorem IsBalanced.exists_isCocycle [CompactSpace D] [TotallyDisconnectedSpace D] (hm : IsBalanced D m)
-~~~
+The conclusion is
+
+$$
+\exists x , x \notin G . \mathsf{group} \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_notMem_group
+    (v : G.Vertex) :
+    ∃ x, x ∉ G.group v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PuncturedCurves<br/>AndGraphsOfGroups"]
+    m1["DualGraphNoCutVertex"]
+    m2["GenericCharacters"]
+    m3["NodeSplitsMembersAtTwo"]
+    m4["GluingUnramifiedCovers"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Nodes.PuncturedCurvesAndGraphsOfGroups](../PuncturedCurvesAndGraphsOfGroups.lean) · [GenericCharacters.DualGraphNoCutVertex](DualGraphNoCutVertex.lean) · [Nodes.GenericCharacters](../GenericCharacters.lean) · [Nodes.NodeSplitsMembersAtTwo](../NodeSplitsMembersAtTwo.lean) · [Nodes.GluingUnramifiedCovers](../GluingUnramifiedCovers.lean)
 
 ## Files here
 
@@ -54,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GenericCharacters.lean | 2 | [GenericCharacters/DualGraphNoCutVertex](DualGraphNoCutVertex.lean) → [Nodes/GenericCharacters](../GenericCharacters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

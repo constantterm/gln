@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [Varieties/Heart/
 
 [Cut/Main](Main.lean) → [Heart/Main](../Main.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L94) at line 94
+## Statement of `exists_step_le`
 
-~~~lean
-theorem ThreeBundles.balances (P : ThreeBundles R m s l) (ha : a = 2 * S.width + 7) (setup : ∀ (n) [NeZero n], Nonempty (Setup (S.var Qbar) R n m s)) (far : 2 * m + S.width ≤ P.c) :
-~~~
+In this directory, [Cut.BalancedImpliesRegular](BalancedImpliesRegular.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ChangeOfModel.lean](ChangeOfModel.lean#L137) at line 137
+- $\lbrace f : \mathbb{N} \to \mathbb{R} \rbrace$
 
-~~~lean
-theorem Bundle.on_shift (K : Bundle R S.width) (z : Stage R S.width) [NeZero n] {w} (h : w + a = b) :
-~~~
+- $\lbrace N : \mathbb{N} \rbrace$
+
+- $( h : f \thinspace ( N + 1 ) - f \thinspace 0 \le ( N + 1 ) \cdot \delta )$
+
+The conclusion is
+
+$$
+\exists i \lt N + 1 , f \thinspace ( i + 1 ) - f \thinspace i \le \delta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_step_le
+    {f : ℕ → ℝ}
+    {N : ℕ}
+    (h : f (N + 1) - f 0 ≤ (N + 1) * δ) :
+    ∃ i < N + 1, f (i + 1) - f i ≤ δ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Imbalance"]
+    m1["BalancedImpliesRegular"]
+    m2["ChangeOfModel"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Cut.Imbalance](Imbalance.lean) · [Cut.BalancedImpliesRegular](BalancedImpliesRegular.lean) · [Cut.ChangeOfModel](ChangeOfModel.lean) · [Cut.Main](Main.lean)
 
 ## Files here
 
@@ -62,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Cut/Main](Main.lean) → [Heart/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

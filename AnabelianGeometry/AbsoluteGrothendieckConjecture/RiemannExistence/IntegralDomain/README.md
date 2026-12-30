@@ -16,17 +16,58 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [IntegralDomain/Main](Main.lean) → [RiemannExistence/Main](../Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L66) at line 66
+## Statement of `notMem_range_of_mem_planeMinusHalfLines`
 
-~~~lean
-theorem riemannExistence_integralDomain_holds : Dom_Cut := by
-~~~
+In this directory, [IntegralDomain.SlitPlane](SlitPlane.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SlitPlane.lean](SlitPlane.lean#L67) at line 67
+- $\lbrace m : \mathbb{N} \rbrace$
 
-~~~lean
-theorem spread {m : ℕ} (a : Fin m → ℂ) {F H : ℂ → ℂ} {u0 : ℂ} {d : ℝ} (hd : d ≠ 0) (hF : ∀ᶠ u in 𝓝 u0, F u = 0)
-~~~
+- $\lbrace a : \mathsf{Fin} \thinspace m \to \mathbb{C} \rbrace$
+
+- $\lbrace u : \mathbb{C} \rbrace$
+
+- $( h : u \in \mathbf{N1} \thinspace a )$
+
+Here $\mathbf{N1}$ denotes `PlaneMinusHalfLines`.
+
+The conclusion is
+
+$$
+u \notin \mathsf{Set} . \mathsf{range} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem notMem_range_of_mem_planeMinusHalfLines
+    {m : ℕ}
+    {a : Fin m → ℂ}
+    {u : ℂ}
+    (h : u ∈ PlaneMinusHalfLines a) :
+    u ∉ Set.range a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["SlitPlane"]
+    m2["IntegralDomain.Main"]
+    m3["RegularRepresentation"]
+    m4["RiemannExistence.Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[RiemannExistence.Basic](../Basic.lean) · [IntegralDomain.SlitPlane](SlitPlane.lean) · [IntegralDomain.Main](Main.lean) · [FunctionRing.RegularRepresentation](../FunctionRing/RegularRepresentation.lean) · [RiemannExistence.Main](../Main.lean)
 
 ## Files here
 
@@ -52,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [IntegralDomain/Main](Main.lean) → [RiemannExistence/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

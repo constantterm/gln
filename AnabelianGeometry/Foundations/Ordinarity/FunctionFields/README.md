@@ -16,17 +16,47 @@ One exit from this directory is [FiniteOverAdjoin](FiniteOverAdjoin.lean), impor
 
 [FunctionFields/FiniteOverAdjoin](FiniteOverAdjoin.lean) → [FunctionFields/PlacesAndForms](../../WildCovers/FunctionFields/PlacesAndForms.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteOverAdjoin.lean](FiniteOverAdjoin.lean#L10) at line 10
+## Statement of `place_exists_not_mem₂`
 
-~~~lean
-theorem finiteOverTranscendentalUnconditional_holds (q : ℕ) : FiniteOverTranscendentalUnconditional.{u} q := by
-~~~
+In this directory, [FunctionFields.WeakApproximation](WeakApproximation.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UniformizerNotPower.lean](UniformizerNotPower.lean#L51) at line 51
+- $( V : \mathsf{HPlace} \thinspace k \thinspace F )$
 
-~~~lean
-theorem formPullbackInjCoprimeDegImplication_holds (q : ℕ) : FormPullbackInjCoprimeDegImplication.{u} q := by
-~~~
+The conclusion is
+
+$$
+\exists x : F , x \notin V . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem place_exists_not_mem₂
+    (V : HPlace k F) :
+    ∃ x : F, x ∉ V.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Hypotheses"]
+    m1["WeakApproximation"]
+    m2["FinitelyManyZeros"]
+    m3["Main"]
+    m4["Part01"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[CartierOperator.Hypotheses](../../OrdinaryCovers/CartierOperator/Hypotheses.lean) · [FunctionFields.WeakApproximation](WeakApproximation.lean) · [FunctionFields.FinitelyManyZeros](FinitelyManyZeros.lean) · [CartierOperator.Main](../../OrdinaryCovers/CartierOperator/Main.lean) · [ThetaSetProper.Part01](../../Curves/ThetaSetProper/Part01.lean)
 
 ## Files here
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 13 | [FunctionFields/FiniteOverAdjoin](FiniteOverAdjoin.lean) → [RiemannHurwitz/PowerSubfieldRank](../../Curves/RiemannHurwitz/PowerSubfieldRank.lean) |
 | OrdinaryCovers | 11 | [FunctionFields/DiscreteOfBound](DiscreteOfBound.lean) → [CartierOperator/Main](../../OrdinaryCovers/CartierOperator/Main.lean) |
 | TraceFormula | 1 | [FunctionFields/UniformizerNotPower](UniformizerNotPower.lean) → [TrivialDeterminant/BoundedPoleOrder](../../TraceFormula/TrivialDeterminant/BoundedPoleOrder.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

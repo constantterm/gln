@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [UnitEmbeddingProducts/Main](Main.lean) → [KummerClasses/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `card_embeddingsOverCMType`
 
-~~~lean
-theorem unitEmbeddingProductTorsion_holds : UnitEmbeddingProductTorsion := by
-~~~
+In this directory, [UnitEmbeddingProducts.ConjugatePairs](ConjugatePairs.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CMField.lean](CMField.lean#L24) at line 24
+- $[ \mathsf{IsCMField} \thinspace F ]$
 
-~~~lean
-theorem exists_half_embeddings_prod_unit_pow_eq_one [IsCMField F] (e : ℕ) (he : 2 * e = Module.finrank ℚ k) :
-~~~
+- $( e : \mathbb{N} )$
+
+- $( \mathsf{he} : 2 \cdot e = \mathsf{Module} . \mathsf{finrank} \thinspace \mathbb{Q} \thinspace k )$
+
+Here $\mathbf{N1}$ denotes `embeddingsOverCMType`.
+
+The conclusion is
+
+$$
+\mathsf{Fintype} . \mathsf{card} \thinspace ( \mathbf{N1} \thinspace F ) = e
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem card_embeddingsOverCMType
+    [IsCMField F]
+    (e : ℕ)
+    (he : 2 * e = Module.finrank ℚ k) :
+    Fintype.card (embeddingsOverCMType F) = e
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EmbeddingFibres"]
+    m1["ConjugatePairs"]
+    m2["CMField"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[UnitEmbeddingProducts.EmbeddingFibres](EmbeddingFibres.lean) · [UnitEmbeddingProducts.ConjugatePairs](ConjugatePairs.lean) · [UnitEmbeddingProducts.CMField](CMField.lean) · [UnitEmbeddingProducts.Main](Main.lean)
 
 ## Files here
 
@@ -57,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [UnitEmbeddingProducts/Main](Main.lean) → [KummerClasses/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

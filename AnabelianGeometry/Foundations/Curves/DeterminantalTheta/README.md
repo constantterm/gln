@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Implica
 
 [DeterminantalTheta/Main](Main.lean) → [Implications/Part02](../../Assembly/Implications/Part02.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `curveDivisor_deg_add`
 
-~~~lean
-theorem placeDivisorSeventhStatement_holds : PlaceDivisorSeventhStatement := by
-~~~
+In this directory, [DeterminantalTheta.Level](Level.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Rationality.lean](Rationality.lean#L12) at line 12
+- $( A \thinspace A^{\prime} : C . \mathsf{Dv} )$
 
-~~~lean
-theorem determinantalThetaRationality_of (hPv : PlaceDivisorSecondStatement) : JhL := by
-~~~
+The conclusion is
+
+$$
+( A + A^{\prime} ) . \mathsf{deg} = A . \mathsf{deg} + A^{\prime} . \mathsf{deg}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem curveDivisor_deg_add
+    (A A' : C.Dv) :
+    (A + A').deg = A.deg + A'.deg
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LaplaceExpansion"]
+    m1["Level"]
+    m2["Part01"]
+    m3["Statement"]
+    m4["VanishingLocus"]
+    m5["CanonicalPlusPoint"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[DeterminantalTheta.LaplaceExpansion](LaplaceExpansion.lean) · [DeterminantalTheta.Level](Level.lean) · [DeterminantalTheta.Part01](Part01.lean) · [CoefficientDeterminant.Statement](../CoefficientDeterminant/Statement.lean) · [DeterminantalTheta.VanishingLocus](VanishingLocus.lean) · [ThetaSymmetry.CanonicalPlusPoint](../ThetaSymmetry/CanonicalPlusPoint.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 6 | [DeterminantalTheta/Main](Main.lean) → [Implications/Part02](../../Assembly/Implications/Part02.lean) |
 | ThetaSymmetry | 3 | [DeterminantalTheta/Main](Main.lean) → [ThetaSymmetry/Main](../ThetaSymmetry/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

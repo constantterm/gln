@@ -16,11 +16,49 @@ One exit from this directory is [Series](Series.lean), imported by [MainConjectu
 
 [Downward/Series](Series.lean) → [Descent/Downward](../Downward.lean) → … 12 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Series.lean](Series.lean#L50) at line 50
+## Statement of `card_blk`
 
-~~~lean
-theorem full : ∃ T : ρ.Y →ₗ[ℂ] GL (Fin n) x.K → ℂ, Function.Injective T ∧ (∀ g y z, T (ρ.π g y) z = T y (z * g)) ∧ ∀ f, ArtinSoluble.Z.Form.InSeries χ f → ∃ y, T y = f := by
-~~~
+In a related module on the import path, [PrincipalSeries.UnlinkedIrreducible](../../../../../GaloisFields/PadicGroups/PrincipalSeries/UnlinkedIrreducible.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( i : \mathsf{Fin} \thinspace n )$
+
+The conclusion is
+
+$$
+\mathsf{Fintype} . \mathsf{card} \thinspace ( ( \mathsf{borel} \thinspace n ) . B \thinspace i ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem card_blk
+    (i : Fin n) :
+    Fintype.card ((borel n).B i) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnlinkedIrreducible"]
+    m1["Series"]
+    m2["DegreeZero"]
+    m3["FullPrincipalSeries"]
+    m4["Downward"]
+    m5["UnlinkedPrincipalSeries"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[PrincipalSeries.UnlinkedIrreducible](../../../../../GaloisFields/PadicGroups/PrincipalSeries/UnlinkedIrreducible.lean) · [Downward.Series](Series.lean) · [Descent.DegreeZero](../../../../../AllFieldsProofs/AutomorphicForms/Descent/DegreeZero.lean) · [ZetaOperator.FullPrincipalSeries](../../../../../SolubleLayers/LinearMethod/ZetaOperator/FullPrincipalSeries.lean) · [Descent.Downward](../Downward.lean) · [Iwahori.UnlinkedPrincipalSeries](../../../../../../Functoriality/SmallRank/PadicGroups/Iwahori/UnlinkedPrincipalSeries.lean)
 
 ## Files here
 
@@ -47,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Downward.lean | 1 | [Downward/Series](Series.lean) → [Descent/Downward](../Downward.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

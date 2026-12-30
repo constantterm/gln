@@ -16,17 +16,57 @@ One exit from this directory is [Generators](Generators.lean), imported by [Abso
 
 [HyperplanePoints/Generators](Generators.lean) → [TowersToLine/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Generators.lean](Generators.lean#L44) at line 44
+## Statement of `pt_fix_closure`
 
-~~~lean
-theorem pt_Gens (p : ℕ) [Fact p.Prime] (h : In p) : GeneratorsOpenStabiliser p := by
-~~~
+In this directory, [HyperplanePoints.FixedField](FixedField.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwistedFiniteOrbit.lean](TwistedFiniteOrbit.lean#L7) at line 7
+- $\lbrace \mathsf{CC} : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem pt_Tw (p : ℕ) [Fact p.Prime] (h : In p) : TwistedConjugationAction p := by
-~~~
+- $[ \mathsf{Field} \thinspace \mathsf{CC} ]$
+
+- $( \sigma : \mathsf{RingAut} \thinspace \mathsf{CC} )$
+
+- $( s : \mathsf{Set} \thinspace \mathsf{CC} )$
+
+- $( \mathsf{hs} : \forall a \in s , \sigma \thinspace a = a )$
+
+The conclusion is
+
+$$
+\forall a \in \mathsf{Subfield} . \mathsf{closure} \thinspace s , \sigma \thinspace a = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pt_fix_closure
+    {CC : Type}
+    [Field CC]
+    (σ : RingAut CC)
+    (s : Set CC)
+    (hs : ∀ a ∈ s, σ a = a) :
+    ∀ a ∈ Subfield.closure s, σ a = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LiftModOpenSubgroup"]
+    m1["FixedField"]
+    m2["PointClass"]
+    m3["LiftModuloOpenSubgroup"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[HyperplanePoints.LiftModOpenSubgroup](LiftModOpenSubgroup.lean) · [HyperplanePoints.FixedField](FixedField.lean) · [CuspClasses.PointClass](../CuspClasses/PointClass.lean) · [GaussPoints.LiftModuloOpenSubgroup](../../HodgeTateWeights/GaussPoints/LiftModuloOpenSubgroup.lean)
 
 ## Files here
 
@@ -66,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CuspClasses | 5 | [HyperplanePoints/AlgebraicOverFixedConstants](AlgebraicOverFixedConstants.lean) → [CuspClasses/PointClass](../CuspClasses/PointClass.lean) |
 | HodgeTateWeights | 3 | [HyperplanePoints/FixedField](FixedField.lean) → [GaussPoints/LiftModuloOpenSubgroup](../../HodgeTateWeights/GaussPoints/LiftModuloOpenSubgroup.lean) |
 | Main.lean | 2 | [HyperplanePoints/Generators](Generators.lean) → [TowersToLine/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

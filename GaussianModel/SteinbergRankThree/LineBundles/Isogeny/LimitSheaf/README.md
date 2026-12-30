@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [LineBundles/Isog
 
 [LimitSheaf/Main](Main.lean) → [Isogeny/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L14) at line 14
+## Statement of `exists_points`
 
-~~~lean
-theorem exists_sheaf {K : Lin} [Tensor K] (h : Maass.HardSubspace₂.Separating (⊤ : Class K)) (z : ∀ (n : ℕ) (v : K.M), n ≠ 0 → n • v = 0 → v = 0)
-~~~
+In this directory, [LimitSheaf.SubtorusRestriction](SubtorusRestriction.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Dimension/Main.lean](Dimension/Main.lean#L50) at line 50
+- $( f )$
 
-~~~lean
-theorem realises [Scalars K] : Realises K (Op K)ᵐᵒᵖ := fun M _ _ _ _ ⟨α, _, g, j⟩ p => by
-~~~
+- $( n : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\exists y : \mathsf{Fin} \thinspace n \to \mathbb{C} , \mathsf{Apart} \thinspace ( \tau \thinspace f ) \thinspace y \land \forall j , y \thinspace j \in Q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_points
+    (f)
+    (n : ℕ) :
+    ∃ y : Fin n → ℂ, Apart (τ f) y ∧ ∀ j, y j ∈ Q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MixtureModule"]
+    m1["SubtorusRestriction"]
+    m2["SubtorusInvariants"]
+    m3["SlopeBound"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LimitSheaf.MixtureModule](MixtureModule.lean) · [LimitSheaf.SubtorusRestriction](SubtorusRestriction.lean) · [PieceSelection.SubtorusInvariants](PieceSelection/SubtorusInvariants.lean) · [Sheaves.SlopeBound](../Sheaves/SlopeBound.lean) · [LimitSheaf.Main](Main.lean)
 
 ## Subdirectories
 
@@ -72,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FlatSheaves | 4 | [Dimension/Lemmas](Dimension/Lemmas.lean) → [Ulrich/Defs](../FlatSheaves/Ulrich/Defs.lean) |
 | Main.lean | 1 | [LimitSheaf/Main](Main.lean) → [Isogeny/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

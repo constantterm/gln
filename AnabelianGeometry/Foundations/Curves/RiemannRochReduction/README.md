@@ -16,17 +16,60 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Implica
 
 [RiemannRochReduction/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `exists_max`
 
-~~~lean
-theorem riemannRochReduction_holds : LocalEquationAuxiliaryC := PadicSections.G.RiemannRochReductionParts.riemannRochReduction_of_spans_of_lifts reductionSpansRiemannRochSpace_holds leastOrderLiftsFromR…
-~~~
+In this directory, [RiemannRochReduction.EchelonForm](EchelonForm.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L15) at line 15
+- $\lbrace n \thinspace m : \mathbb{N} \rbrace$
 
-~~~lean
-theorem reductionSpansRiemannRochSpace_holds : PadicSections.G.RiemannRochReductionParts.ReductionSpansRiemannRochSpace := by
-~~~
+- $( w : \mathbf{N1} \thinspace \Omega )$
+
+- $( A : \mathsf{Fin} \thinspace n \to \mathsf{Fin} \thinspace m \to \Omega )$
+
+- $( \mathsf{i0} : \mathsf{Fin} \thinspace n )$
+
+- $( \mathsf{a0} : \mathsf{Fin} \thinspace m )$
+
+- $( \mathsf{h0} : A \thinspace \mathsf{i0} \thinspace \mathsf{a0} \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+\exists i \thinspace \alpha , A \thinspace i \thinspace \alpha \ne 0 \land \forall j \thinspace \beta , A \thinspace j \thinspace \beta / A \thinspace i \thinspace \alpha \in w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_max
+    {n m : ℕ}
+    (w : ValuationSubring Ω)
+    (A : Fin n → Fin m → Ω)
+    (i0 : Fin n)
+    (a0 : Fin m)
+    (h0 : A i0 a0 ≠ 0) :
+    ∃ i α, A i α ≠ 0 ∧ ∀ j β, A j β / A i α ∈ w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EchelonForm"]
+    m1["CommonDenominator"]
+    m2["Part02"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[RiemannRochReduction.EchelonForm](EchelonForm.lean) · [RiemannRochReduction.CommonDenominator](CommonDenominator.lean) · [RiemannRochReduction.Part02](Part02.lean)
 
 ## Files here
 
@@ -61,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [RiemannRochReduction/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

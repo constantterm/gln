@@ -16,17 +16,58 @@ One exit from this directory is [Part03](Part03.lean), imported by [InfiniteGeom
 
 [Lemmas/Part03](Part03.lean) → [OuterAutomorphisms/Main](../../../InfiniteGeometricImage/OuterAutomorphisms/Main.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part03.lean](Part03.lean#L10) at line 10
+## Statement of `exists_additive_restriction`
 
-~~~lean
-theorem universalFrameExists_holds : ProPGrothendieck.IR.UniversalFrameExists := by
-~~~
+In this directory, [Lemmas.Part01](Part01.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PadicPowers.lean](PadicPowers.lean#L23) at line 23
+- $( o : \mathsf{IsOpen} \thinspace ( N : \mathsf{Set} \thinspace X . Q ) )$
 
-~~~lean
-theorem universalStatement_holds : UV := by
-~~~
+- $( \mathsf{le} : N \le O )$
+
+- $\lbrace m : X . F \rbrace$
+
+- $( h : \mathbf{N1} \thinspace O \thinspace m )$
+
+Here $\mathbf{N1}$ denotes `IsZeroExtendedHom`.
+
+The conclusion is
+
+$$
+\exists m^{\prime} , \mathbf{N1} \thinspace N \thinspace m^{\prime} \land \forall y \in N , m^{\prime} \thinspace y = m \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_additive_restriction
+    (o : IsOpen (N : Set X.Q))
+    (le : N ≤ O)
+    {m : X.F}
+    (h : IsZeroExtendedHom O m) :
+    ∃ m', IsZeroExtendedHom N m' ∧ ∀ y ∈ N, m' y = m y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FunctionCoefficients"]
+    m1["Part01"]
+    m2["Homomorphism<br/>ExtensionTrace"]
+    m3["GoodLayers"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PowerSeries.FunctionCoefficients](../../../SurfaceGroupActions/RepresentationDeformations/PowerSeries/FunctionCoefficients.lean) · [Lemmas.Part01](Part01.lean) · [UniformAction.HomomorphismExtensionTrace](../../../SurfaceGroupActions/RepresentationDeformations/UniformAction/HomomorphismExtensionTrace.lean) · [Layers.GoodLayers](../Layers/GoodLayers.lean) · [Main.Main](../Main/Main.lean)
 
 ## Files here
 
@@ -65,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | VirtuallySolubleAction | 9 | [Lemmas/PadicPowers](PadicPowers.lean) → [StableFamilies/BoundedSections](../../../VirtuallySolubleAction/BoundedFunctions/StableFamilies/BoundedSections.lean) |
 | Main | 8 | [Lemmas/PadicPowers](PadicPowers.lean) → [Main/InnerGroupReducible](../Main/InnerGroupReducible.lean) |
 | Automorphisms | 6 | [Lemmas/Part02](Part02.lean) → [Automorphisms/InertiaFixesConstants](../../Automorphisms/InertiaFixesConstants.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

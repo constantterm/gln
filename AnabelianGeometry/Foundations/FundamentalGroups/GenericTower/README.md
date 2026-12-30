@@ -16,17 +16,49 @@ One exit from this directory is [CharacterDatum](CharacterDatum.lean), imported 
 
 [GenericTower/CharacterDatum](CharacterDatum.lean) → [FrobeniusEigenvectors/PicardTorsionStatement](../FrobeniusEigenvectors/PicardTorsionStatement.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CharacterDatum.lean](CharacterDatum.lean#L12) at line 12
+## Statement of `twCusp_close`
 
-~~~lean
-def TwDatumC : Prop :=
-~~~
+In this directory, [GenericTower.CuspLemma](CuspLemma.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L13) at line 13
+- $( \mathsf{hSep} : \mathbf{N1} )$
 
-~~~lean
-def twOverSet (S : Set (HPlace k L)) (E : Type) [Field E] [Algebra L E]
-~~~
+Here $\mathbf{N1}$ denotes `InertiaGroupsSeparated`, $\mathbf{N2}$ denotes `MatchPreservesCuspInertia`.
+
+The conclusion is
+
+$$
+\mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem twCusp_close
+    (hSep : InertiaGroupsSeparated) :
+    MatchPreservesCuspInertia
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Reduction"]
+    m1["CuspLemma"]
+    m2["TowerLayers.Main"]
+    m3["Conjugation"]
+    m4["GenericTower.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[GenericTower.Reduction](Reduction.lean) · [GenericTower.CuspLemma](CuspLemma.lean) · [TowerLayers.Main](../TowerLayers/Main.lean) · [CuspidalInertia.Conjugation](../CuspidalInertia/Conjugation.lean) · [GenericTower.Main](Main.lean)
 
 ## Files here
 
@@ -73,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Statements | 9 | [GenericTower/GaloisStatements](GaloisStatements.lean) → [NonIsotrivialCurves/Defs](../../Statements/NonIsotrivialCurves/Defs.lean) |
 | TowerGaloisGroup | 9 | [GenericTower/Basic](Basic.lean) → [TowerGaloisGroup/Profinite](../TowerGaloisGroup/Profinite.lean) |
 | CuspidalInertia | 8 | [GenericTower/CuspStatement](CuspStatement.lean) → [CuspidalInertia/CuspLemmaReduction](../CuspidalInertia/CuspLemmaReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

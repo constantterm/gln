@@ -16,17 +16,58 @@ One exit from this directory is [Statements](Statements.lean), imported by [Fiel
 
 [ConstantAutomorphismLimits/Statements](Statements.lean) → [RationalRelation/Statements](../RationalRelation/Statements.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L79) at line 79
+## Statement of `mapJ_one`
 
-~~~lean
-theorem uniformAutomorphismByCompactness_of (ha : OuterMapDependsOnRootsOfUnity) (hb : FinitelyManyConstantsAtLevel) (hc : NearOneEqualityDescends) (hk : ConstantAutomorphismCompactness) (hq : FieldSize…
-~~~
+In this directory, [ConstantAutomorphismLimits.Part02](Part02.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrobeniusFixedPoints.lean](FrobeniusFixedPoints.lean#L131) at line 131
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem rootsOfUnityAgreementExtends_holds : RootsOfUnityAgreementExtends := by
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $( D : \mathsf{HE} . \mathsf{Datum} \thinspace K )$
+
+- $( j : D . \mathsf{Om} \to \mathsf{HE} . \mathsf{Cl} \thinspace K )$
+
+Here $\mathbf{N1}$ denotes `mapCoefficients`.
+
+The conclusion is
+
+$$
+\mathsf{HE} . \mathbf{N1}_{2} \thinspace D \thinspace j \thinspace 1 = \mathsf{Polynomial} . C \thinspace ( j \thinspace 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mapJ_one
+    {K : Type}
+    [Field K]
+    (D : HE.Datum K)
+    (j : D.Om → HE.Cl K) :
+    HE.mapCoefficients₂ D j 1 = Polynomial.C (j 1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConstantAutomorphism<br/>Limits.Statements"]
+    m1["Part02"]
+    m2["Main"]
+    m3["GlobalFromParts"]
+    m4["RationalRelation.<br/>Statements"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[ConstantAutomorphismLimits.Statements](Statements.lean) · [ConstantAutomorphismLimits.Part02](Part02.lean) · [ConstantAutomorphismLimits.Main](Main.lean) · [FunctionFieldHomomorphisms.GlobalFromParts](../../Assembly/FunctionFieldHomomorphisms/GlobalFromParts.lean) · [RationalRelation.Statements](../RationalRelation/Statements.lean)
 
 ## Files here
 
@@ -65,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [ConstantAutomorphismLimits/FrobeniusFixedPoints](FrobeniusFixedPoints.lean) → [FunctionFieldHomomorphisms/GlobalFromKummer](../../Assembly/FunctionFieldHomomorphisms/GlobalFromKummer.lean) |
 | RationalRelation | 2 | [ConstantAutomorphismLimits/Statements](Statements.lean) → [RationalRelation/Statements](../RationalRelation/Statements.lean) |
 | KummerMatching | 1 | [ConstantAutomorphismLimits/FrobeniusFixedPoints](FrobeniusFixedPoints.lean) → [KummerMatching/Agreement](../KummerMatching/Agreement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

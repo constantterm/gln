@@ -16,17 +16,58 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [Tsen/Main](Main.lean) → [PuncturedLine/TsenAndLineGroup](../TsenAndLineGroup.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L81) at line 81
+## Statement of `P_aeval`
 
-~~~lean
-theorem tsenTheorem_of_existsNontrivialSolution (h0 : TsenBaseNontrivialSolution) : TsenTheorem := by
-~~~
+In this directory, [Tsen.DegreeFiltration](DegreeFiltration.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NormForms.lean](NormForms.lean#L27) at line 27
+- $( T : M )$
 
-~~~lean
-theorem cuspidalStabilizerNormalizes_of_tsenTheorem (h : TsenTheorem) : NormStatement := by
-~~~
+- $( n : \mathbb{N} )$
+
+- $( q : \mathsf{Polynomial} \thinspace k )$
+
+- $( \mathsf{hq} : q . \mathsf{natDegree} \le n )$
+
+Here $\mathbf{N1}$ denotes `powersSpanDegreeLe`.
+
+The conclusion is
+
+$$
+\mathsf{Polynomial} . \mathsf{aeval} \thinspace T \thinspace q \in \mathbf{N1} \thinspace k \thinspace T \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem P_aeval
+    (T : M)
+    (n : ℕ)
+    (q : Polynomial k)
+    (hq : q.natDegree ≤ n) :
+    Polynomial.aeval T q ∈ powersSpanDegreeLe k T n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement02"]
+    m1["DegreeFiltration"]
+    m2["Main"]
+    m3["TsenUnderdetermined<br/>Systems"]
+    m4["TsenAndLineGroup"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[PuncturedLine.Statement02](../Statement02.lean) · [Tsen.DegreeFiltration](DegreeFiltration.lean) · [Tsen.Main](Main.lean) · [PuncturedLine.TsenUnderdeterminedSystems](../TsenUnderdeterminedSystems.lean) · [PuncturedLine.TsenAndLineGroup](../TsenAndLineGroup.lean)
 
 ## Files here
 
@@ -54,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TsenAndLineGroup.lean | 2 | [Tsen/Main](Main.lean) → [PuncturedLine/TsenAndLineGroup](../TsenAndLineGroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

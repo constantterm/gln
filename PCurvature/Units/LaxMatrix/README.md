@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Units/OperatorAc
 
 [LaxMatrix/Main](Main.lean) → [OperatorAction/Main](../OperatorAction/Main.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L53) at line 53
+## Statement of `lead_ne`
 
-~~~lean
-theorem _root_.PCurvatureTheory.Diag.Action.exists_shape (k : ℕ) (π : ℂ_[p]) : ∃ (γ : Fin s → ℤ_[p]) (B : Fin s → Matrix (Fin s) (Fin s) ℤ_[p]),
-~~~
+In this directory, [LaxMatrix.Main](Main.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProperFractions.lean](ProperFractions.lean#L65) at line 65
+- $( j )$
 
-~~~lean
-theorem exists_matrix {p s : ℕ} [Fact p.Prime] (D : Nodes p s) :
-~~~
+The conclusion is
+
+$$
+\mathsf{aeval} \thinspace ( D . \mathsf{point} \thinspace j ) \thinspace D . \mathsf{lead} \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lead_ne
+    (j) :
+    aeval (D.point j) D.lead ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompanionMatrix"]
+    m1["LaxMatrix.Main"]
+    m2["ProperFractions"]
+    m3["OperatorAction.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LaxMatrix.CompanionMatrix](CompanionMatrix.lean) · [LaxMatrix.Main](Main.lean) · [LaxMatrix.ProperFractions](ProperFractions.lean) · [OperatorAction.Main](../OperatorAction/Main.lean)
 
 ## Files here
 
@@ -53,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | OperatorAction | 1 | [LaxMatrix/Main](Main.lean) → [OperatorAction/Main](../OperatorAction/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

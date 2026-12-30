@@ -16,17 +16,72 @@ One exit from this directory is [Main](Main.lean), imported by [ProPGrothendieck
 
 [WeightOneInjectivity/Main](Main.lean) → [DifferentialForms/Injectivity](../../../ProPGrothendieckConjecture/DifferentialForms/Injectivity.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `additiveOn_conj`
 
-~~~lean
-theorem differentialInjective_of_fullTower (hP : PuncturedCurveFullTower p) : DifferentialInjective p :=
-~~~
+In this directory, [WeightOneInjectivity.Reduction](Reduction.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Reduction.lean](Reduction.lean#L41) at line 41
+- $\lbrace F : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem differentialInjective_of_closure (hG : GaloisTheoryStatement p) (hN : SmoothCurveNoNode.SmoothCurveGroupNoNode p) (hI : W83.DifferentialInjective p) (hP : PuncturedCurveFullTower p) :
-~~~
+- $[ \mathsf{Group} \thinspace F ]$
+
+- $\lbrace V : \mathsf{Subgroup} \thinspace F \rbrace$
+
+- $\lbrace w : F \to \mathbb{C} \mathbf{N1} [ p ] \rbrace$
+
+- $( h : \forall v \in V , \forall v^{\prime} \in V , w \thinspace ( v \cdot v^{\prime} ) = w \thinspace v + w \thinspace v^{\prime} )$
+
+- $\lbrace l \thinspace v : F \rbrace$
+
+- $( \mathsf{hl} : l \in V )$
+
+- $( \mathsf{hv} : v \in V )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+w \thinspace ( l \cdot v \cdot l^{-1} ) = w \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem additiveOn_conj
+    {F : Type}
+    [Group F]
+    {V : Subgroup F}
+    {w : F → ℂ_[p]}
+    (h : ∀ v ∈ V, ∀ v' ∈ V, w (v * v') = w v + w v')
+    {l v : F}
+    (hl : l ∈ V)
+    (hv : v ∈ V) :
+    w (l * v * l⁻¹) = w v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompleteCurves<br/>Local.Statement"]
+    m1["Reduction"]
+    m2["SmoothCurveNo<br/>Node.Statement"]
+    m3["InjectivityStatement"]
+    m4["Main"]
+    m5["InjectivityLemmas"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CompleteCurvesLocal.Statement](../Statement.lean) · [WeightOneInjectivity.Reduction](Reduction.lean) · [SmoothCurveNoNode.Statement](../../SmoothCurveNoNode/Statement.lean) · [GenusBound.InjectivityStatement](../../GenusBound/InjectivityStatement.lean) · [WeightOneInjectivity.Main](Main.lean) · [CompleteCurves.InjectivityLemmas](../../HomologyCharacter/ClosedSurfaceGroups/CompleteCurves/InjectivityLemmas.lean)
 
 ## Files here
 
@@ -59,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HomologyCharacter | 2 | [WeightOneInjectivity/Main](Main.lean) → [CompleteCurves/Injectivity](../../HomologyCharacter/ClosedSurfaceGroups/CompleteCurves/Injectivity.lean) |
 | ProPGrothendieckConjecture | 2 | [WeightOneInjectivity/Main](Main.lean) → [DifferentialForms/Injectivity](../../../ProPGrothendieckConjecture/DifferentialForms/Injectivity.lean) |
 | Theorems.lean | 1 | [WeightOneInjectivity/Main](Main.lean) → [CompleteCurvesLocal/Theorems](../Theorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

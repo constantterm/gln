@@ -16,17 +16,45 @@ One exit from this directory is [Part23](Part23.lean), imported by [ClassicalThe
 
 [ClassFieldTheory/Part23](Part23.lean) → [Foundations/ZpExtensions](../ZpExtensions.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part23.lean](Part23.lean#L600) at line 600
+## Statement of `involutionCosetRep_eq_or_eq_mul`
 
-~~~lean
-theorem degree_eq₂ {L : Fld} [NumberField L] {w : AdelicSymplecticBasics.Pl L} (h : (l : 𝓞 L) ∈ w.asIdeal) {P : Ideal AlgebraicIntegers₂}
-~~~
+In this directory, [ClassFieldTheory.Part21](Part21.lean#L1094) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part06.lean](Part06.lean#L1188) at line 1188
+- $( \gamma : \Gamma )$
 
-~~~lean
-lemma exp_lat : ∃ (N : ℤ) (E : AdicCompletionAt v → AdicCompletionAt v), (∀ σ : AdicCompletionAt v →+* AdicCompletionAt v, Continuous σ → ∀ a, Valued.v a ≤ exp N →
-~~~
+The conclusion is
+
+$$
+\mathsf{uu} \thinspace \gamma_{0} \thinspace \gamma = \gamma \lor \mathsf{uu} \thinspace \gamma_{0} \thinspace \gamma = \gamma_{0} \cdot \gamma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem involutionCosetRep_eq_or_eq_mul
+    (γ : Γ) :
+    uu γ₀ γ = γ ∨ uu γ₀ γ = γ₀ * γ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part20"]
+    m1["Part21"]
+    m2["Part22"]
+    m3["Part23"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ClassFieldTheory.Part20](Part20.lean) · [ClassFieldTheory.Part21](Part21.lean) · [ClassFieldTheory.Part22](Part22.lean) · [ClassFieldTheory.Part23](Part23.lean)
 
 ## Files here
 
@@ -77,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisChebotarev.lean | 1 | [ClassFieldTheory/Part23](Part23.lean) → [ClassicalTheorems/GaloisChebotarev](../../GaloisChebotarev.lean) |
 | Krasner.lean | 1 | [ClassFieldTheory/Part23](Part23.lean) → [ClassicalTheorems/Krasner](../../Krasner.lean) |
 | Logarithm.lean | 1 | [ClassFieldTheory/Part23](Part23.lean) → [Foundations/Logarithm](../Logarithm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

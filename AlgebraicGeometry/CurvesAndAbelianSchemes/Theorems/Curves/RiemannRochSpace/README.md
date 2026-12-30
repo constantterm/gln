@@ -16,17 +16,54 @@ One exit from this directory is [DimensionDifferenceBound](DimensionDifferenceBo
 
 [RiemannRochSpace/DimensionDifferenceBound](DimensionDifferenceBound.lean) → [RiemannRoch/PoleDivisor](../../../../../AnabelianGeometry/SectionConjecture/RiemannRoch/PoleDivisor.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [DimensionDifferenceBound.lean](DimensionDifferenceBound.lean#L731) at line 731
+## Statement of `mem_iff_ord_nonneg`
 
-~~~lean
-theorem ell_sub_ell_le_degree_sub_degree {K F : Type*} [Field K] [Field F] [Algebra K F] [IsCurveOver K F] {D₁ D₂ : Divisor K F} (hD : D₁ ≤ D₂)
-~~~
+In this directory, [RiemannRochSpace.DimensionDifferenceBound](DimensionDifferenceBound.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteDimensional.lean](FiniteDimensional.lean#L1100) at line 1100
+- $\lbrace f : F \rbrace$
 
-~~~lean
-theorem finiteDimensional_lSpace {K F : Type*} [Field K] [Field F] [Algebra K F] [IsCurveOver K F] [hL0 : FiniteDimensional K ↥(LSpace (0 : Divisor K F))]
-~~~
+- $( \mathsf{hf} : f \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `toValuationSubring`.
+
+The conclusion is
+
+$$
+f \in v . \mathbf{N1} \leftrightarrow 0 \le v . \mathsf{ord} \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_iff_ord_nonneg
+    {f : F}
+    (hf : f ≠ 0) :
+    f ∈ v.toValuationSubring ↔ 0 ≤ v.ord f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdelicIndex"]
+    m1["DimensionDifferenceBound"]
+    m2["DivisorClassGroup"]
+    m3["IsCurveOver"]
+    m4["PoleDivisor"]
+    m5["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AlgebraicCurve.AdelicIndex](../../../Definitions/AlgebraicCurve/AdelicIndex.lean) · [RiemannRochSpace.DimensionDifferenceBound](DimensionDifferenceBound.lean) · [AlgebraicCurve.DivisorClassGroup](../../../Definitions/AlgebraicCurve/DivisorClassGroup.lean) · [AlgebraicCurve.IsCurveOver](../../../Definitions/AlgebraicCurve/IsCurveOver.lean) · [RiemannRoch.PoleDivisor](../../../../../AnabelianGeometry/SectionConjecture/RiemannRoch/PoleDivisor.lean) · [MoretBailly.Defs](../../../../../Functoriality/SmallRank/Curves/MoretBailly/Defs.lean)
 
 ## Files here
 
@@ -59,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RelativePicard | 3 | [RiemannRochSpace/NegativeDegreeVanishing](NegativeDegreeVanishing.lean) → [RelativePicard/RepresentabilityAlgebraicallyClosed](../RelativePicard/RepresentabilityAlgebraicallyClosed.lean) |
 | CurveModel | 2 | [RiemannRochSpace/DimensionDifferenceBound](DimensionDifferenceBound.lean) → [CurveModel/MorphismOfHolomorphicMap](../CurveModel/MorphismOfHolomorphicMap.lean) |
 | Repartitions | 2 | [RiemannRochSpace/DimensionAddPrincipal](DimensionAddPrincipal.lean) → [Repartitions/RiemannStrongApproximation](../Repartitions/RiemannStrongApproximation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

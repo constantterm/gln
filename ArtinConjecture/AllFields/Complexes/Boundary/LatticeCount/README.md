@@ -16,17 +16,51 @@ One exit from this directory is [BlockTriangular](BlockTriangular.lean), importe
 
 [LatticeCount/BlockTriangular](BlockTriangular.lean) → [FaceKernel/LastColumn](../../ZetaOperator/ThetaLift/FaceKernel/LastColumn.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BlockTriangular.lean](BlockTriangular.lean#L161) at line 161
+## Statement of `exists_parabolicCell_eq₂`
 
-~~~lean
-theorem orientation_embedding (γ δ : par (endSub n K b)) : X.orientationGenerator R (X.emb γ.1) (X.emb δ.1) = wt R X b (el X (ql b γ) * (el X (ql b δ))⁻¹) *
-~~~
+In this directory, [LatticeCount.BlockTriangular](BlockTriangular.lean#L112) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SmoothFamilies.lean](SmoothFamilies.lean#L73) at line 73
+- $( a : \mathbf{N1} \thinspace n \thinspace X \thinspace b )$
 
-~~~lean
-theorem kuhn_base {N J : Type} [AddCommGroup N] {g : ℕ} (t : Fin g → N) {c : List (N × J) → W} (cl : ∀ s, cob c s = 0)
-~~~
+Here $\mathbf{N1}$ denotes `AdelicParabolicSubgroup`.
+
+The conclusion is
+
+$$
+\exists w \thinspace m , \mathsf{pc} \thinspace X \thinspace b \thinspace w \thinspace m = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_parabolicCell_eq₂
+    (a : AdelicParabolicSubgroup n X b) :
+    ∃ w m, pc X b w m = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Epsilon"]
+    m1["BlockTriangular"]
+    m2["Defs"]
+    m3["Blocks"]
+    m4["SolenoidTrace"]
+    m5["LastColumn"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[OrdinaryChains.Epsilon](../../OrdinaryChains/Epsilon.lean) · [LatticeCount.BlockTriangular](BlockTriangular.lean) · [Boundary.Defs](../Defs.lean) · [Ends.Blocks](../../OrdinaryChains/Ends/Blocks.lean) · [LatticeCount.SolenoidTrace](SolenoidTrace.lean) · [FaceKernel.LastColumn](../../ZetaOperator/ThetaLift/FaceKernel/LastColumn.lean)
 
 ## Files here
 
@@ -66,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ZetaOperator | 2 | [LatticeCount/BlockTriangular](BlockTriangular.lean) → [FaceKernel/LastColumn](../../ZetaOperator/ThetaLift/FaceKernel/LastColumn.lean) |
 | CountingLattices.lean | 1 | [LatticeCount/Main](Main.lean) → [Boundary/CountingLattices](../CountingLattices.lean) |
 | LeviZeta.lean | 1 | [LatticeCount/SmoothFamilies](SmoothFamilies.lean) → [Boundary/LeviZeta](../LeviZeta.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

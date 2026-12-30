@@ -16,17 +16,54 @@ One exit from this directory is [ConstantExtension](ConstantExtension.lean), imp
 
 [ChebotarevDegree/ConstantExtension](ConstantExtension.lean) → [ZetaFunction/FixedPlaces](../ZetaFunction/FixedPlaces.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConstantExtension.lean](ConstantExtension.lean#L72) at line 72
+## Statement of `card_powFixedRoots_le`
 
-~~~lean
-theorem frob_gen (T : ConstantExtensionTwist ka E E₁ σ) {s : ℕ} {V : HPlace T.k T.L} (hV : (K.PlacePermOfAut T.ps ^ s) V = V)
-~~~
+In this directory, [ChebotarevDegree.SmallDegreePoints](SmallDegreePoints.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L10) at line 10
+- $\lbrace k : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem chebotarev_degree_holds : ConstantTwistFixedPlaces := by
-~~~
+- $[ \mathsf{Field} \thinspace k ]$
+
+- $\lbrace N : \mathbb{N} \rbrace$
+
+- $( \mathsf{hN} : 1 \lt N )$
+
+The conclusion is
+
+$$
+( \mathsf{rt} \thinspace k \thinspace N ) . \mathsf{card} \le N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem card_powFixedRoots_le
+    {k : Type}
+    [Field k]
+    {N : ℕ}
+    (hN : 1 < N) :
+    (rt k N).card ≤ N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmallDegreePoints"]
+    m1["ConstantExtension"]
+    m2["ResidueFieldCard"]
+    m3["PlaceUniqueness"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[ChebotarevDegree.SmallDegreePoints](SmallDegreePoints.lean) · [ChebotarevDegree.ConstantExtension](ConstantExtension.lean) · [ChebotarevDegree.ResidueFieldCard](ResidueFieldCard.lean) · [ConstantExtension.PlaceUniqueness](../ConstantExtension/PlaceUniqueness.lean)
 
 ## Files here
 
@@ -65,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Chebotarev | 1 | [ChebotarevDegree/Main](Main.lean) → [Chebotarev/OfTwist](../Chebotarev/OfTwist.lean) |
 | FundamentalGroups | 1 | [ChebotarevDegree/ResidueFieldCard](ResidueFieldCard.lean) → [RepresentationPullback/ConstantAutomorphisms](../../FundamentalGroups/RepresentationPullback/ConstantAutomorphisms.lean) |
 | ZetaFunction | 1 | [ChebotarevDegree/ConstantExtension](ConstantExtension.lean) → [ZetaFunction/FixedPlaces](../ZetaFunction/FixedPlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

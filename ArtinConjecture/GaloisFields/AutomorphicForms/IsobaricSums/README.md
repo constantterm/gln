@@ -16,17 +16,54 @@ One exit from this directory is [StrongMultiplicityOne](StrongMultiplicityOne.le
 
 [IsobaricSums/StrongMultiplicityOne](StrongMultiplicityOne.lean) → [WeakBaseChange/UnitarySumParameters](../WeakBaseChange/UnitarySumParameters.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [StrongMultiplicityOne.lean](StrongMultiplicityOne.lean#L122) at line 122
+## Statement of `self_mem`
 
-~~~lean
-theorem ArtinGalois.BaseChangeLemmaOfInputs.strongMultiplicityOneOfInputs_holds : ArtinGalois.BaseChangeLemmaOfInputs.StrongMultiplicityOneOfInputs := fun _ F _ _ S S' h h' H => ArtinGaloisProofs.RealEx…
-~~~
+In this directory, [IsobaricSums.TwistExistence](TwistExistence.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CapelliMeasurable.lean](CapelliMeasurable.lean#L4) at line 4
+- $( f : \mathbf{N1} . \mathsf{Form} \thinspace K )$
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.L4.xCapMeas_holds : ArtinGalois.AutomorphicHeckeAnalysis.L4.XCapMeas := by
-~~~
+- $( \mathsf{hf} : \mathsf{ArtinGalois} . \mathsf{Aut} . \mathsf{Sph} \thinspace f . \varphi )$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+f . \varphi \in \mathsf{ArtinGalois} . \mathsf{Aut} . \mathsf{SatakeSpan} \thinspace f . \varphi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem self_mem
+    (f : RamanujanSelberg.Form K)
+    (hf : ArtinGalois.Aut.Sph f.φ) :
+    f.φ ∈ ArtinGalois.Aut.SatakeSpan f.φ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UniformPureSystems"]
+    m1["TwistExistence"]
+    m2["CharacterTwists"]
+    m3["ParameterExistence"]
+    m4["IsobaricBlocks"]
+    m5["Twists"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[TestFunctions.UniformPureSystems](../../Statements/TestFunctions/UniformPureSystems.lean) · [IsobaricSums.TwistExistence](TwistExistence.lean) · [SmallOperators.CharacterTwists](../../HeckeAlgebras/SmallOperators/CharacterTwists.lean) · [LocalFactors.ParameterExistence](../../LFunctions/LocalFactors/ParameterExistence.lean) · [EpsilonFactors.IsobaricBlocks](../../LFunctions/EpsilonFactors/IsobaricBlocks.lean) · [FrobeniusRoots.Twists](../../GaloisRepresentations/FrobeniusRoots/Twists.lean)
 
 ## Files here
 
@@ -72,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 3 | [IsobaricSums/IntegralExponents](IntegralExponents.lean) → [BoundedParameters/EllipticSupercuspidal](../../GaloisRepresentations/BoundedParameters/EllipticSupercuspidal.lean) |
 | LocalParameters | 3 | [IsobaricSums/GenericParameter](GenericParameter.lean) → [LocalParameters/Genericity](../LocalParameters/Genericity.lean) |
 | AlgebraicCentralCharacter | 1 | [IsobaricSums/StrongMultiplicityOne](StrongMultiplicityOne.lean) → [AlgebraicCentralCharacter/MemberCharactersAlgcenv](../AlgebraicCentralCharacter/MemberCharactersAlgcenv.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

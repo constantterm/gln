@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/RootN
 
 [LAdicLogarithm/Main](Main.lean) → [RootNumber/Reduction](../../LFunctions/RootNumber/Reduction.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L82) at line 82
+## Statement of `sq_zero`
 
-~~~lean
-theorem padicLogLimitInjective_holds : PadicLogLimitInjective := by
-~~~
+In this directory, [LAdicLogarithm.UltrametricEstimates](UltrametricEstimates.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L11) at line 11
+- $( l : \mathbb{N} )$
 
-~~~lean
-def PadicLogLimitConverges : Prop :=
-~~~
+- $( x : K )$
+
+The conclusion is
+
+$$
+\mathsf{sq} \thinspace l \thinspace x \thinspace 0 = x - 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sq_zero
+    (l : ℕ)
+    (x : K) :
+    sq l x 0 = x - 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["UltrametricEstimates"]
+    m2["Convergence"]
+    m3["CommonExponent"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[LAdicLogarithm.Statement](Statement.lean) · [LAdicLogarithm.UltrametricEstimates](UltrametricEstimates.lean) · [LAdicLogarithm.Convergence](Convergence.lean) · [RootDuality.CommonExponent](../../LFunctions/RootDuality/CommonExponent.lean)
 
 ## Files here
 
@@ -47,5 +78,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LFunctions | 14 | [LAdicLogarithm/Main](Main.lean) → [RootNumber/Reduction](../../LFunctions/RootNumber/Reduction.lean) |
 | RepresentationTheory | 1 | [LAdicLogarithm/Statement](Statement.lean) → [InducedFunctions/ConjugatorSpan](../../RepresentationTheory/InducedFunctions/ConjugatorSpan.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

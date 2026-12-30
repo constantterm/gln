@@ -16,11 +16,57 @@ One exit from this directory is [Part01](Part01.lean), imported by [MetabelianUn
 
 [Parts/Part01](Part01.lean) → [GenericForms/PullbackUpToFactor](../GenericForms/PullbackUpToFactor.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L94) at line 94
+## Statement of `pointHyperplane_eq_of_proportional`
 
-~~~lean
-theorem line_of_goodForm (tg : A.IsProPGroupOfCurve₂) {L : Y.Q → ℂ_[p]} {G : X.Ω} {m : ℕ} {V : Fin m → A.P} (hb : IsBoundedHom ⊤ L) (wv : A.HasWeight₂ ⊤ 1 L) (e : ∀ W, A.bz 1 L W = X.ev W G) (gd : A.Gd …
-~~~
+In a related module on the import path, [GenericForms.PointHyperplane](../GenericForms/PointHyperplane.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace c : \mathsf{Qb} \thinspace p \rbrace$
+
+- $( h : \forall i , x \thinspace i = c \cdot x^{\prime} \thinspace i )$
+
+- $( o : x \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `pointHyperplane`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace x = \mathbf{N1} \thinspace x^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pointHyperplane_eq_of_proportional
+    {c : Qb p}
+    (h : ∀ i, x i = c * x' i)
+    (o : x ≠ 0) :
+    pointHyperplane x = pointHyperplane x'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["PointHyperplane"]
+    m2["WeightOneInjective"]
+    m3["NonHyperelliptic"]
+    m4["WeightZeroKernel"]
+    m5["PullbackUpToFactor"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[Parts.Part01](Part01.lean) · [GenericForms.PointHyperplane](../GenericForms/PointHyperplane.lean) · [CurveMaps.WeightOneInjective](../CurveMaps/WeightOneInjective.lean) · [Forms.NonHyperelliptic](../Forms/NonHyperelliptic.lean) · [Punctures.WeightZeroKernel](../../Punctures/WeightZeroKernel.lean) · [GenericForms.PullbackUpToFactor](../GenericForms/PullbackUpToFactor.lean)
 
 ## Files here
 
@@ -50,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenericForms | 2 | [Parts/Part01](Part01.lean) → [GenericForms/PointHyperplane](../GenericForms/PointHyperplane.lean) |
 | InvariantSurjection | 1 | [Parts/Part01](Part01.lean) → [WeightOneClasses/Surjectivity](../InvariantSurjection/WeightOneClasses/Surjectivity.lean) |
 | TangentLines | 1 | [Parts/Part01](Part01.lean) → [TangentLines/GeometricAutomorphism](../TangentLines/GeometricAutomorphism.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [FunctionField](FunctionField.lean), imported by
 
 [ConstantFieldExtension/FunctionField](FunctionField.lean) → [ReciprocityPrimePower/ReductionToCover](../../ClassFieldTheory/ReciprocityPrimePower/ReductionToCover.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FunctionField.lean](FunctionField.lean#L10) at line 10
+## Statement of `finiteExtensionBasisImage_mem`
 
-~~~lean
-theorem functionFieldOverClosureConstants_holds : FunctionFieldOverClosureConstants := by
-~~~
+In this directory, [ConstantFieldExtension.CompositumField](CompositumField.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConstantsAlgebraicallyClosed.lean](ConstantsAlgebraicallyClosed.lean#L42) at line 42
+- $\lbrace x : \mathsf{Cl} \thinspace K \rbrace$
 
-~~~lean
-theorem isAlgClosed_closureConstantField (hp : p.Prime) [CharP (Cl K) p] : IsAlgClosed (ClosureConstantField (K := K) p) := by
-~~~
+- $( \mathsf{hx} : x \in \mathbf{N1} \thinspace E )$
+
+Here $\mathbf{N1}$ denotes `FiniteExtensionBasisImage`, $\mathbf{N2}$ denotes `ConstantExtensionByBasis`.
+
+The conclusion is
+
+$$
+x \in \mathbf{N2} \thinspace p \thinspace E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem finiteExtensionBasisImage_mem
+    {x : Cl K}
+    (hx : x ∈ FiniteExtensionBasisImage E) :
+    x ∈ ConstantExtensionByBasis p E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Constants"]
+    m1["CompositumField"]
+    m2["FrobeniusOrbits"]
+    m3["GaloisAction"]
+    m4["FrobeniusFiniteOrbits"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ConstantFieldExtension.Constants](Constants.lean) · [ConstantFieldExtension.CompositumField](CompositumField.lean) · [ConstantFieldExtension.FrobeniusOrbits](FrobeniusOrbits.lean) · [UnramifiedArtinSchreier.GaloisAction](../../ClassFieldTheory/UnramifiedArtinSchreier/GaloisAction.lean) · [KummerChebotarev.FrobeniusFiniteOrbits](../../Valuations/KummerChebotarev/FrobeniusFiniteOrbits.lean)
 
 ## Files here
 
@@ -74,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 7 | [ConstantFieldExtension/ConstantsAlgebraicallyClosed](ConstantsAlgebraicallyClosed.lean) → [KummerPicardTorsion/FromFunctionField](../../Curves/KummerPicardTorsion/FromFunctionField.lean) |
 | GaloisRepresentations | 6 | [ConstantFieldExtension/FrobeniusOrbits](FrobeniusOrbits.lean) → [KummerCharacters/Frobenius](../../GaloisRepresentations/KummerCharacters/Frobenius.lean) |
 | GaloisCohomology | 5 | [ConstantFieldExtension/ConstantsAlgebraicallyClosed](ConstantsAlgebraicallyClosed.lean) → [RestrictionToInertia/PlaceOrbits](../../GaloisCohomology/RestrictionToInertia/PlaceOrbits.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

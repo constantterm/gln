@@ -16,17 +16,50 @@ One exit from this directory is [MainTerm](MainTerm.lean), imported by [Rigidity
 
 [Kuznetsov/MainTerm](MainTerm.lean) → [Assembly/Main](../Assembly/Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MainTerm.lean](MainTerm.lean#L73) at line 73
+## Statement of `split`
 
-~~~lean
-theorem s_main (hl : St_local) (hh : HilbertPeterssonConvolutionStatement) (hc : St_class) (ho : St_only) (hk : St_hecke) (hp : St_component) (hz : St_nonzero) : St_main := by
-~~~
+In this directory, [Kuznetsov.WhittakerNonvanishing](WhittakerNonvanishing.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SpectralSide.lean](SpectralSide.lean#L84) at line 84
+- $( S : \mathsf{Finset} \thinspace ( \mathsf{Pl} \thinspace \mathbb{Q} ) )$
 
-~~~lean
-theorem s_kuznetsov (lo : St_local) (hil : HilbertPeterssonConvolutionStatement) (sob : SobolevTypeConvolutionSupBound) (cls : St_class) (dec : St_dec) (hker : St_ker) (hon : St_only) (row : St_row) :
-~~~
+- $( h : G \thinspace \mathbb{Q} \thinspace n )$
+
+Here $\mathbf{N1}$ denotes `IsTrivialAtInfinityAndOn`.
+
+The conclusion is
+
+$$
+\exists x : G \thinspace \mathbb{Q} \thinspace n , \mathbf{N1} \thinspace S \thinspace x \land \forall v \notin S , \mathsf{gv} \thinspace v \thinspace x = \mathsf{gv} \thinspace v \thinspace h
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem split
+    (S : Finset (Pl ℚ))
+    (h : G ℚ n) :
+    ∃ x : G ℚ n, IsTrivialAtInfinityAndOn S x ∧ ∀ v ∉ S, gv v x = gv v h
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["WhittakerNonvanishing"]
+    m2["Cutoff"]
+    m3["MainTerm"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Assembly.Statements](../Assembly/Statements.lean) · [Kuznetsov.WhittakerNonvanishing](WhittakerNonvanishing.lean) · [CircleMethodConverse.Cutoff](../../../GeneralLinear/NumberFields/LFunctions/CircleMethodConverse/Cutoff.lean) · [Kuznetsov.MainTerm](MainTerm.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 2 | [Kuznetsov/MainTerm](MainTerm.lean) → [Assembly/Main](../Assembly/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

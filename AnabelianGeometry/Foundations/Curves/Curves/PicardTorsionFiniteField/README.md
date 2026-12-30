@@ -16,17 +16,64 @@ One exit from this directory is [DivisibilityFinitenessCount](DivisibilityFinite
 
 [PicardTorsionFiniteField/DivisibilityFinitenessCount](DivisibilityFinitenessCount.lean) → [FrobeniusEigenvectors/PicardTorsion](../../../FundamentalGroups/FrobeniusEigenvectors/PicardTorsion.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [DivisibilityFinitenessCount.lean](DivisibilityFinitenessCount.lean#L17) at line 17
+## Statement of `degHom_eq_abstractDivisorDegree`
 
-~~~lean
-theorem picTorsionCardOverPrimeClosure_holds : PicTorsionCardOverPrimeClosure.{0} := by
-~~~
+In this directory, [PicardTorsionFiniteField.PicardIsomorphism](PicardIsomorphism.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L26) at line 26
+- $( k \thinspace F : \mathsf{Type} )$
 
-~~~lean
-theorem picZero_torsion_card_finiteField_closure : PicZeroTorsionCardFiniteFieldClosure :=
-~~~
+- $[ \mathsf{Field} \thinspace k ]$
+
+- $[ \mathsf{IsAlgClosed} \thinspace k ]$
+
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $[ \mathsf{Algebra} \thinspace k \thinspace F ]$
+
+- $( \mathsf{hF} : \mathsf{IsFunField} \thinspace k \thinspace F )$
+
+Here $\mathbf{N1}$ denotes `AbstractDivisorDegree`.
+
+The conclusion is
+
+$$
+\mathsf{degHom} \thinspace k \thinspace F = \mathbf{N1} \thinspace ( \mathsf{HPlace} \thinspace k \thinspace F )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem degHom_eq_abstractDivisorDegree
+    (k F : Type)
+    [Field k]
+    [IsAlgClosed k]
+    [Field F]
+    [Algebra k F]
+    (hF : IsFunField k F) :
+    degHom k F = AbstractDivisorDegree (HPlace k F)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["PicardIsomorphism"]
+    m2["PlacesDegreeOne"]
+    m3["Main"]
+    m4["FiniteFieldModel"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[PicardTorsionFiniteField.Statement](Statement.lean) · [PicardTorsionFiniteField.PicardIsomorphism](PicardIsomorphism.lean) · [Curves.PlacesDegreeOne](../../../CurvesGoodReduction/Curves/PlacesDegreeOne.lean) · [PicardTorsionFiniteField.Main](Main.lean) · [PRank.FiniteFieldModel](../../PRank/FiniteFieldModel.lean)
 
 ## Files here
 
@@ -72,5 +119,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | OrdinaryCovers | 5 | [PicardTorsionFiniteField/Statement](Statement.lean) → [PadicUnits/Main](../../../OrdinaryCovers/PadicUnits/Main.lean) |
 | FiniteFieldCounts | 4 | [PicardTorsionFiniteField/EffectiveDivisorCountStatement](EffectiveDivisorCountStatement.lean) → [FiniteFieldCounts/LargeDegreeCount](../FiniteFieldCounts/LargeDegreeCount.lean) |
 | ConstantReduction | 3 | [PicardTorsionFiniteField/GeometricInstance](GeometricInstance.lean) → [ConstantReduction/ConstantPoints](../../ConstantReduction/ConstantPoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

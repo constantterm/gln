@@ -16,17 +16,51 @@ One exit from this directory is [StableComplementStatements](StableComplementSta
 
 [Semisimplicity/StableComplementStatements](StableComplementStatements.lean) → [Statements/UnramifiedExtension](../InfiniteGeometricImage/UnramifiedExtensions/Statements/UnramifiedExtension.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [StableComplementStatements.lean](StableComplementStatements.lean#L16) at line 16
+## Statement of `invariantMaps_of_reduction`
 
-~~~lean
-def HasStableComplements₄ {C V Γ : Type} [Field C] [AddCommGroup V] [Module C V] (ρ : Γ → Module.End C V) : Prop := ∀ W : Submodule C V, (∀ g, ∀ v ∈ W, ρ g v ∈ W) → ∃ W', (∀ g, ∀ v ∈ W', ρ g v ∈ W') ∧ I…
-~~~
+In this directory, [Semisimplicity.InvariantMaps](InvariantMaps.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InvariantMaps.lean](InvariantMaps.lean#L54) at line 54
+- $( \mathsf{re} : \mathsf{IR} . \mathbf{N1} . \mathbf{N2} )$
 
-~~~lean
-theorem invariantMaps_of_reduction (re : IR.SingleIrreducibleLayer.WeightedBaseAllDimensions) : FV := by
-~~~
+Here $\mathbf{N1}$ denotes `SingleIrreducibleLayer`, $\mathbf{N2}$ denotes `WeightedBaseAllDimensions`.
+
+The conclusion is
+
+$$
+\mathsf{FV}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem invariantMaps_of_reduction
+    (re : IR.SingleIrreducibleLayer.WeightedBaseAllDimensions) :
+    FV
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ContinuousFunctionals"]
+    m1["InvariantMaps"]
+    m2["QuotientsThroughProP"]
+    m3["FixedField.Part02"]
+    m4["TwistVanishing"]
+    m5["Steps.Part02"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Semisimplicity.ContinuousFunctionals](ContinuousFunctionals.lean) · [Semisimplicity.InvariantMaps](InvariantMaps.lean) · [CurvesBelowTowers.QuotientsThroughProP](../CurvesBelowTowers/QuotientsThroughProP.lean) · [FixedField.Part02](../InfiniteGeometricImage/CyclotomicWeights/FixedField/Part02.lean) · [UnramifiedExtensions.TwistVanishing](../InfiniteGeometricImage/UnramifiedExtensions/TwistVanishing.lean) · [Steps.Part02](../InfiniteGeometricImage/UnramifiedExtensions/Steps/Part02.lean)
 
 ## Files here
 
@@ -59,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | InfiniteGeometricImage | 4 | [Semisimplicity/InvariantMaps](InvariantMaps.lean) → [Steps/Part02](../InfiniteGeometricImage/UnramifiedExtensions/Steps/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

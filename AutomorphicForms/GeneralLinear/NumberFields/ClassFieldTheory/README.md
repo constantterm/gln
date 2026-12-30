@@ -16,17 +16,47 @@ One exit from this directory is [WeilForms/HeckeCharacters](WeilForms/HeckeChara
 
 [WeilForms/HeckeCharacters](WeilForms/HeckeCharacters.lean) → [WeilForm/LanglandsToWeilGroup](../../../../Results/AllFields/WeilForm/LanglandsToWeilGroup.lean) → [WeilForm/Main](../../../../Results/AllFields/WeilForm/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WeilForms/HeckeCharacters.lean](WeilForms/HeckeCharacters.lean#L87) at line 87
+## Statement of `eq`
 
-~~~lean
-theorem s_hecke : St_hecke := by
-~~~
+In this subtree, [WeilForms.Quotient](WeilForms/Quotient.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeilForms/Lifts.lean](WeilForms/Lifts.lean#L72) at line 72
+- $\lbrace w^{\prime} \rbrace$
 
-~~~lean
-theorem s_lifts (c : Cuspidal.St_char) (m : Cuspidal.St_mem) (h2 : St_hecke) (h4 : St_local) (h11 : St_class) (h13 : St_param) : St_lifts := by
-~~~
+The conclusion is
+
+$$
+\mathsf{mk} \thinspace B \thinspace w = \mathsf{mk} \thinspace B \thinspace w^{\prime} \leftrightarrow w^{-1} \cdot w^{\prime} \in J
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq
+    {w'} :
+    mk B w = mk B w' ↔ w⁻¹ * w' ∈ J
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["Quotient"]
+    m2["Main"]
+    m3["Lifts"]
+    m4["StatementComparison"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[WeilForms.Lemmas](WeilForms/Lemmas.lean) · [WeilForms.Quotient](WeilForms/Quotient.lean) · [WeilForms.Main](WeilForms/Main.lean) · [WeilForms.Lifts](WeilForms/Lifts.lean) · [WeilGroup.StatementComparison](../Statements/WeilGroup/StatementComparison.lean)
 
 ## Subdirectories
 
@@ -58,5 +88,3 @@ theorem s_lifts (c : Cuspidal.St_char) (m : Cuspidal.St_mem) (h2 : St_hecke) (h4
 | Results | 3 | [WeilForms/HeckeCharacters](WeilForms/HeckeCharacters.lean) → [WeilForm/LanglandsToWeilGroup](../../../../Results/AllFields/WeilForm/LanglandsToWeilGroup.lean) |
 | LocalFields | 2 | [LocalArtinMap/WeilCharactersFactor](LocalArtinMap/WeilCharactersFactor.lean) → [Completions/IdeleNorm](../LocalFields/Completions/IdeleNorm.lean) |
 | Statements | 2 | [WeilForms/Main](WeilForms/Main.lean) → [WeilGroup/StatementComparison](../Statements/WeilGroup/StatementComparison.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

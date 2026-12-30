@@ -16,17 +16,50 @@ One exit from this directory is [FiniteOrderLogarithm](FiniteOrderLogarithm.lean
 
 [LocalSolution/FiniteOrderLogarithm](FiniteOrderLogarithm.lean) → [RiemannExistence/Main](../Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteOrderLogarithm.lean](FiniteOrderLogarithm.lean#L7) at line 7
+## Statement of `lo_log_right`
 
-~~~lean
-theorem lo_log : Log_Cut := by
-~~~
+In this directory, [LocalSolution.LogarithmBranch](LogarithmBranch.lean#L80) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L30) at line 30
+- $\lbrace z : \mathbb{C} \rbrace$
 
-~~~lean
-theorem lo_loc : Loc_Cut := by
-~~~
+- $( \mathsf{hz} : 0 \lt z . \mathsf{im} )$
+
+The conclusion is
+
+$$
+\mathsf{log} \thinspace ( - z ) = \mathsf{log} \thinspace z - \mathsf{Real} . \mathsf{pi} \cdot I
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lo_log_right
+    {z : ℂ}
+    (hz : 0 < z.im) :
+    log (-z) = log z - Real.pi * I
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["LogarithmBranch"]
+    m2["LocalSolution.Main"]
+    m3["RegularRepresentation"]
+    m4["RiemannExistence.Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[RiemannExistence.Basic](../Basic.lean) · [LocalSolution.LogarithmBranch](LogarithmBranch.lean) · [LocalSolution.Main](Main.lean) · [FunctionRing.RegularRepresentation](../FunctionRing/RegularRepresentation.lean) · [RiemannExistence.Main](../Main.lean)
 
 ## Files here
 
@@ -54,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 2 | [LocalSolution/FiniteOrderLogarithm](FiniteOrderLogarithm.lean) → [RiemannExistence/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [AlgebraicGeometr
 
 [Gluing/Main](Main.lean) → [Flattening/NagataMain](../NagataMain.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L76) at line 76
+## Statement of `exists_of_pushout_inl_eq_inr`
 
-~~~lean
-theorem rowJoin (hG : RowGraph.{u}) : RowJoin.{u} := by
-~~~
+In this directory, [Gluing.Factorisation](Factorisation.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Properness.lean](Properness.lean#L40) at line 40
+- $( x : A )$
 
-~~~lean
-theorem proper {S X₁ X₂ Y₁ Y₂ G W : Scheme.{u}} [QuasiSeparatedSpace S] [CompactSpace Y₁] [CompactSpace Y₂]
-~~~
+- $( y : B )$
+
+- $( e : \mathsf{pushout} . \mathsf{inl} \thinspace a \thinspace b \thinspace x = \mathsf{pushout} . \mathsf{inr} \thinspace a \thinspace b \thinspace y )$
+
+The conclusion is
+
+$$
+\exists w , a \thinspace w = x \land b \thinspace w = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_of_pushout_inl_eq_inr
+    (x : A)
+    (y : B)
+    (e : pushout.inl a b x = pushout.inr a b y) :
+    ∃ w, a w = x ∧ b w = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NagataStatements"]
+    m1["Factorisation"]
+    m2["Properness"]
+    m3["Main"]
+    m4["AffineBlowup"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Flattening.NagataStatements](../NagataStatements.lean) · [Gluing.Factorisation](Factorisation.lean) · [Gluing.Properness](Properness.lean) · [Gluing.Main](Main.lean) · [Flattening.AffineBlowup](../AffineBlowup.lean)
 
 ## Files here
 
@@ -53,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | NagataMain.lean | 1 | [Gluing/Main](Main.lean) → [Flattening/NagataMain](../NagataMain.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

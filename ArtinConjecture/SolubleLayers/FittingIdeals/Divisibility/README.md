@@ -16,17 +16,50 @@ One exit from this directory is [IdealsAndMinors](IdealsAndMinors.lean), importe
 
 [Divisibility/IdealsAndMinors](IdealsAndMinors.lean) → [RankInduction/Levels](../../../AllFields/EveryField/RankInduction/Levels.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IdealsAndMinors.lean](IdealsAndMinors.lean#L100) at line 100
+## Statement of `restricts_enlarge`
 
-~~~lean
-theorem complementaryMinor_eq {X : Matrix ι (ι ⊕ ι) A} {J : Finset ι} {C : Matrix ι ι A} (h : X * frame J C = 0) :
-~~~
+In this directory, [Divisibility.MatrixRestriction](MatrixRestriction.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Shear.lean](Shear.lean#L35) at line 35
+- $\lbrace Q^{\prime} \rbrace$
 
-~~~lean
-theorem exists_series [Fact p.Prime] [IsMulTorsionFree Γ] :
-~~~
+- $( h : W . \mathsf{EnlargeOn} \thinspace N \thinspace Q \thinspace Q^{\prime} \thinspace T )$
+
+The conclusion is
+
+$$
+\mathsf{Restricts} \thinspace M \thinspace W \thinspace N \thinspace Q \thinspace T \leftrightarrow \mathsf{Restricts} \thinspace M \thinspace W \thinspace N \thinspace Q^{\prime} \thinspace T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem restricts_enlarge
+    {Q'}
+    (h : W.EnlargeOn N Q Q' T) :
+    Restricts M W N Q T ↔ Restricts M W N Q' T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FittingIdeal"]
+    m1["MatrixRestriction"]
+    m2["PresentedModule"]
+    m3["Main"]
+    m4["StalkQuasiIsomorphism"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Divisibility.FittingIdeal](FittingIdeal.lean) · [Divisibility.MatrixRestriction](MatrixRestriction.lean) · [MainRepresentation.PresentedModule](../MainRepresentation/PresentedModule.lean) · [Divisibility.Main](Main.lean) · [Divisibility.StalkQuasiIsomorphism](StalkQuasiIsomorphism.lean)
 
 ## Files here
 
@@ -81,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFields | 1 | [Divisibility/IdealsAndMinors](IdealsAndMinors.lean) → [RankInduction/Levels](../../../AllFields/EveryField/RankInduction/Levels.lean) |
 | AllFieldsProofs | 1 | [Divisibility/Unmixed](Unmixed.lean) → [IwasawaHeights/Dimension](../../../AllFieldsProofs/BaseChange/IwasawaHeights/Dimension.lean) |
 | TwistPolynomials | 1 | [Divisibility/IdealsAndMinors](IdealsAndMinors.lean) → [GroundField/AnticyclotomicUnfolding](../../TwistPolynomials/GroundField/AnticyclotomicUnfolding.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

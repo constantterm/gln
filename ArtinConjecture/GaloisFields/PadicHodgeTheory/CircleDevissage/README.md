@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [CircleDevissage/Main](Main.lean) → [TwistFamilies/BoundaryValueHypotheses](../../../SolubleLayers/AutomorphicForms/TwistFamilies/BoundaryValueHypotheses.lean) → … 23 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `tensorAnnulusAction_zero`
 
-~~~lean
-theorem ArtinGalois.PadicHodgeTateDualityStatements.circAsmC_holds : ArtinGalois.PadicHodgeTateDualityStatements.CircAsmC := by
-~~~
+In this directory, [CircleDevissage.Invariants](Invariants.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FirstCohomology.lean](FirstCohomology.lean#L9) at line 9
+- $\lbrace d : \mathbb{N} \rbrace$
 
-~~~lean
-theorem devissage_first_cohomology (hQt : ∀ y : AnnulusBaseChange p R, AnnulusBaseChangeX p R * y = 0 → y = 0)
-~~~
+- $( \rho : \Gamma \thinspace p \to \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace d ) \thinspace ( \mathsf{Fin} \thinspace d ) \thinspace R )$
+
+- $( \mathsf{th} : \Gamma \thinspace p \to R )$
+
+- $( g : \Gamma \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `tensorAnnulusAction`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p \thinspace R \thinspace \rho \thinspace \mathsf{th} \thinspace g \thinspace 0 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tensorAnnulusAction_zero
+    {d : ℕ}
+    (ρ : Γ p → Matrix (Fin d) (Fin d) R)
+    (th : Γ p → R)
+    (g : Γ p) :
+    tensorAnnulusAction p R ρ th g 0 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteLevel"]
+    m1["Invariants"]
+    m2["CocycleStep"]
+    m3["CocycleSum"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[CircleDevissage.FiniteLevel](FiniteLevel.lean) · [CircleDevissage.Invariants](Invariants.lean) · [CircleDevissage.CocycleStep](CocycleStep.lean) · [CircleDevissage.CocycleSum](CocycleSum.lean)
 
 ## Files here
 
@@ -59,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [CircleDevissage/Main](Main.lean) → [TwistFamilies/BoundaryValueHypotheses](../../../SolubleLayers/AutomorphicForms/TwistFamilies/BoundaryValueHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

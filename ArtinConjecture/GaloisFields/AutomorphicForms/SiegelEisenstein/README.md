@@ -16,17 +16,51 @@ One exit from this directory is [DegeneratePrincipalSeries](DegeneratePrincipalS
 
 [SiegelEisenstein/DegeneratePrincipalSeries](DegeneratePrincipalSeries.lean) → [UnitaryGroups/QuasiSplitModel](../UnitaryGroups/QuasiSplitModel.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DegeneratePrincipalSeries.lean](DegeneratePrincipalSeries.lean#L10) at line 10
+## Statement of `amFub`
 
-~~~lean
-def IsHerm (b : Matrix (Fin N) (Fin N) A) : Prop := dag c b = b
-~~~
+In a related module on the import path, [AutomorphicFamilies.FubiniImaginaryAdeles](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/FubiniImaginaryAdeles.lean#L92) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Continuation.lean](Continuation.lean#L10) at line 10
+- $( H : \mathsf{ConjLoc} )$
 
-~~~lean
-structure HolFam (d : Kp) (N : ℕ) (χ : (QuadraticAdeleRing d)ˣ →* ℂˣ) where
-~~~
+Here $\mathbf{N1}$ denotes `AntiInvariantAdelicFubini`.
+
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem amFub
+    (H : ConjLoc) :
+    AntiInvariantAdelicFubini
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdelicPoints"]
+    m1["FubiniImaginaryAdeles"]
+    m2["Series"]
+    m3["Degenerate<br/>PrincipalSeries"]
+    m4["Continuation"]
+    m5["FiniteComponents"]
+    m0 --> m1
+    m0 --> m2
+    m3 --> m2
+    m2 --> m4
+    m5 --> m1
+```
+
+[UnitaryGroups.AdelicPoints](../../Statements/UnitaryGroups/AdelicPoints.lean) · [AutomorphicFamilies.FubiniImaginaryAdeles](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/FubiniImaginaryAdeles.lean) · [SiegelEisenstein.Series](Series.lean) · [SiegelEisenstein.DegeneratePrincipalSeries](DegeneratePrincipalSeries.lean) · [SiegelEisenstein.Continuation](Continuation.lean) · [Fubini.FiniteComponents](../../Adeles/Fubini/FiniteComponents.lean)
 
 ## Files here
 
@@ -54,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LFunctions | 1 | [SiegelEisenstein/Continuation](Continuation.lean) → [Doubling/GlobalUnfolding](../../LFunctions/Doubling/GlobalUnfolding.lean) |
 | UnitaryGroups | 1 | [SiegelEisenstein/DegeneratePrincipalSeries](DegeneratePrincipalSeries.lean) → [UnitaryGroups/QuasiSplitModel](../UnitaryGroups/QuasiSplitModel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

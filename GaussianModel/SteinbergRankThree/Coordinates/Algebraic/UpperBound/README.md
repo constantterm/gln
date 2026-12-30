@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [Algebraic/ThetaF
 
 [UpperBound/Main](Main.lean) → [ThetaForms/Main](../ThetaForms/Main.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L41) at line 41
+## Statement of `exists_pow_le_exp`
 
-~~~lean
-theorem upper (t : ∀ a, IsThickness (A a)) (p : 0 < w) (e : 0 < ε) : OnThinCells (K := K) fun s g z Z η L => ∀ Y : J → K.Sub Unit,
-~~~
+In this directory, [UpperBound.PolynomialApproximation](PolynomialApproximation.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LengthBound.lean](LengthBound.lean#L63) at line 63
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem conditions_le (mZ : MeasurableSet Z) (mA : ∀ a, Measurable (A a)) (e : 0 < η) (p : 0 ≤ w) (l : w < w') (lc : c < c') (pc : 0 ≤ c')
-~~~
+- $\lbrace a : \mathbb{R} \rbrace$
+
+- $( p : 0 \lt a )$
+
+The conclusion is
+
+$$
+\exists c \gt 0 , \forall k : \mathbb{N} , ( k + 2 : \mathbb{R} )^{n} \le c \cdot \mathsf{exp} \thinspace ( k / a )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_pow_le_exp
+    (n : ℕ)
+    {a : ℝ}
+    (p : 0 < a) :
+    ∃ c > 0, ∀ k : ℕ, (k + 2 : ℝ) ^ n ≤ c * exp (k / a)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Independence"]
+    m1["PolynomialApproximation"]
+    m2["FibrePolynomial"]
+    m3["Weight"]
+    m4["Coefficients"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Interpolation.Independence](../../Interpolation/Independence.lean) · [UpperBound.PolynomialApproximation](PolynomialApproximation.lean) · [Theta.FibrePolynomial](../Theta/FibrePolynomial.lean) · [Theta.Weight](../Theta/Weight.lean) · [UpperBound.Coefficients](Coefficients.lean)
 
 ## Files here
 
@@ -63,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ThetaForms | 1 | [UpperBound/Main](Main.lean) → [ThetaForms/Main](../ThetaForms/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

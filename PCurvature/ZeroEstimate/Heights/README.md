@@ -16,17 +16,40 @@ One exit from this directory is [Main](Main.lean), imported by [ZeroEstimate/Gen
 
 [Heights/Main](Main.lean) → [Generic/Main](../Generic/Main.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `low_mul`
 
-~~~lean
-theorem Equation.wronskians_le [CharZero κ] {q : κ[X]} {A G : Matrix ι ι K[X]} {n : ℕ} (h : Equation q A G n) (hG : G.det ≠ 0) :
-~~~
+In this directory, [Heights.HilbertFunction](HilbertFunction.lean#L26) gives the following theorem. Section variables and instances remain in scope.
 
-From [WronskianDegrees.lean](WronskianDegrees.lean#L53) at line 53
+The conclusion is
 
-~~~lean
-theorem sum_ne_zero {w : Fin h → K} (hw : LinearIndependent κ w) {c : Fin h → κ[X]} (hc : c ≠ 0) :
-~~~
+$$
+x \in \mathsf{low} \thinspace F \thinspace a \thinspace E \to y \in \mathsf{low} \thinspace F \thinspace a \thinspace E^{\prime} \to x \cdot y \in \mathsf{low} \thinspace F \thinspace a \thinspace ( E + E^{\prime} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem low_mul :
+    x ∈ low F a E → y ∈ low F a E' → x * y ∈ low F a (E + E')
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HilbertFunction"]
+    m1["WronskianDegrees"]
+    m2["Main"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[Heights.HilbertFunction](HilbertFunction.lean) · [Heights.WronskianDegrees](WronskianDegrees.lean) · [Heights.Main](Main.lean)
 
 ## Files here
 
@@ -57,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Generic | 1 | [Heights/Main](Main.lean) → [Generic/Main](../Generic/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

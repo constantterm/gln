@@ -16,17 +16,47 @@ One exit from this directory is [LegendreFrobenius/ClassAtNode](LegendreFrobeniu
 
 [LegendreFrobenius/ClassAtNode](LegendreFrobenius/ClassAtNode.lean) → [LegendreFamily/Membership](../Assembly/LegendreFamily/Membership.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LegendreFrobenius/ClassAtNode.lean](LegendreFrobenius/ClassAtNode.lean#L80) at line 80
+## Statement of `kf_ext`
 
-~~~lean
-theorem _root_.MumfordTateTateForms.LG.Sd.frobenius_class_at_node_of (M : LegendreMoebiusStatement) (hJ : TransportMatrixLemma) (V : ValStmt) (Ke : Sd.KedlayaProposition) (Cn : CanonicalIsogenyLiftsFrob…
-~~~
+In this subtree, [LegendreFrobenius.ColumnRecurrence](LegendreFrobenius/ColumnRecurrence.lean#L65) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LegendreFrobenius/Kedlaya.lean](LegendreFrobenius/Kedlaya.lean#L5) at line 5
+- $\lbrace f \thinspace g : \mathsf{S1} \thinspace F \rbrace$
 
-~~~lean
-theorem kedlaya_frobenius_of_rational_of_isogeny (H : ∀ (p : ℕ) [Fact p.Prime] (y x : ℂ_[p]), p ≠ 2 → Gd y → ‖x - y‖ < 1 → ShiftMatrix₂ y x = TransportMatrix₃ y x) (r : Rat CubicTransportElement) (i : I…
-~~~
+The conclusion is
+
+$$
+f = g \leftrightarrow \forall m , \mathsf{kf} \thinspace f \thinspace m = \mathsf{kf} \thinspace g \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem kf_ext
+    {f g : S1 F} :
+    f = g ↔ ∀ m, kf f m = kf g m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Isogenies<br/>TransportFrobenius"]
+    m1["ColumnRecurrence"]
+    m2["TransportMatrix"]
+    m3["TransportValues"]
+    m4["Membership"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[LegendreFamily.IsogeniesTransportFrobenius](../Statements/LegendreFamily/IsogeniesTransportFrobenius.lean) · [LegendreFrobenius.ColumnRecurrence](LegendreFrobenius/ColumnRecurrence.lean) · [LegendreFrobenius.TransportMatrix](LegendreFrobenius/TransportMatrix.lean) · [LegendreFrobenius.TransportValues](LegendreFrobenius/TransportValues.lean) · [LegendreClasses.Membership](../EllipticCurves/LegendreClasses/Membership.lean)
 
 ## Subdirectories
 
@@ -52,5 +82,3 @@ theorem kedlaya_frobenius_of_rational_of_isogeny (H : ∀ (p : ℕ) [Fact p.Prim
 | --- | ---: | --- |
 | Assembly | 4 | [LegendreFrobenius/ClassAtNode](LegendreFrobenius/ClassAtNode.lean) → [LegendreFamily/Membership](../Assembly/LegendreFamily/Membership.lean) |
 | EllipticCurves | 1 | [LegendreFrobenius/FunctionalPullback](LegendreFrobenius/FunctionalPullback.lean) → [LegendreIsogenies/TwoLifts](../EllipticCurves/LegendreIsogenies/TwoLifts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

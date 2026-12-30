@@ -16,17 +16,47 @@ One exit from this directory is [HomSpaces](HomSpaces.lean), imported by [Automo
 
 [WeilDeligne/HomSpaces](HomSpaces.lean) → [AutomorphicFamilies/WeilTraceSum](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/WeilTraceSum.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HomSpaces.lean](HomSpaces.lean#L72) at line 72
+## Statement of `scalar1_eq_one`
 
-~~~lean
-theorem weilRepFirstReduction_holds : ArtinGalois.EL.NWDa := fun _ => ArtinGaloisProofs.WeilDeligneDecomposition.main
-~~~
+In this directory, [WeilDeligne.WeilCharacterEigenvector](WeilCharacterEigenvector.lean#L91) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwistsAndBoundedness.lean](TwistsAndBoundedness.lean#L8) at line 8
+- $( c : \mathbb{C} )$
 
-~~~lean
-theorem ArtinGalois.EL.weilRepSecondReduction_holds : ArtinGalois.EL.NWDb := by
-~~~
+The conclusion is
+
+$$
+\mathsf{Matrix} . \mathsf{scalar} \thinspace ( \mathsf{Fin} \thinspace 1 ) \thinspace c = 1 \leftrightarrow c = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem scalar1_eq_one
+    (c : ℂ) :
+    Matrix.scalar (Fin 1) c = 1 ↔ c = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["JacquetModuleHypotheses"]
+    m1["WeilCharacterEigenvector"]
+    m2["CentralCharacterBound"]
+    m3["CompletelySplitPlaces"]
+    m4["DiagonalUnramified<br/>Parameters"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[LocalLemmas.JacquetModuleHypotheses](../../Statements/LocalLemmas/JacquetModuleHypotheses.lean) · [WeilDeligne.WeilCharacterEigenvector](WeilCharacterEigenvector.lean) · [WhittakerGauge.CentralCharacterBound](../../PadicGroups/WhittakerGauge/CentralCharacterBound.lean) · [Oldforms.CompletelySplitPlaces](../../Families/Oldforms/CompletelySplitPlaces.lean) · [Oldforms.DiagonalUnramifiedParameters](../../Families/Oldforms/DiagonalUnramifiedParameters.lean)
 
 ## Files here
 
@@ -88,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 9 | [WeilDeligne/HomSpaces](HomSpaces.lean) → [AbelianTwists/FromStepCharacters](../../AutomorphicForms/AbelianTwists/FromStepCharacters.lean) |
 | Assembly | 6 | [WeilDeligne/GammaDeterminesFactors](GammaDeterminesFactors.lean) → [InductionBaseChange/Main](../../Assembly/InductionBaseChange/Main.lean) |
 | Families | 6 | [WeilDeligne/AbelianRepresentations](AbelianRepresentations.lean) → [AxisInduction/DiagonalCharacterSum](../../Families/AxisInduction/DiagonalCharacterSum.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

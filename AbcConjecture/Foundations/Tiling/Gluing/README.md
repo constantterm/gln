@@ -16,17 +16,48 @@ One exit from this directory is [RegionBound](RegionBound.lean), imported by [Fo
 
 [Gluing/RegionBound](RegionBound.lean) → [Tiling/Gluing](../Gluing.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RegionBound.lean](RegionBound.lean#L80) at line 80
+## Statement of `exists_close_ne_zero`
 
-~~~lean
-theorem le_Phi_region [Nonempty V] {s : ℝ}
-~~~
+In this directory, [Gluing.Parts](Parts.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Parts.lean](Parts.lean#L109) at line 109
+- $\lbrace T : \mathsf{Fam} \thinspace B \thinspace Z \thinspace W \thinspace V \thinspace X \rbrace$
 
-~~~lean
-theorem V1_actPlace_le (hD : D.Good ε γ₀) {y : V → E2} (hR : ∀ b, D.vert b ⊆ region y) :
-~~~
+- $( \mathsf{h0} : T \ne 0 )$
+
+The conclusion is
+
+$$
+\exists u \thinspace \theta , ( \forall b \thinspace z , \theta \thinspace b \thinspace z = 0 \lor \theta \thinspace b \thinspace z = 1 ) \land T . \mathsf{close} \thinspace u \thinspace \theta \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_close_ne_zero
+    {T : Fam B Z W V X}
+    (h0 : T ≠ 0) :
+    ∃ u θ, (∀ b z, θ b z = 0 ∨ θ b z = 1) ∧ T.close u θ ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ActiveEntry"]
+    m1["Parts"]
+    m2["RegionBound"]
+    m3["Gluing"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+```
+
+[Tiling.ActiveEntry](../ActiveEntry.lean) · [Gluing.Parts](Parts.lean) · [Gluing.RegionBound](RegionBound.lean) · [Tiling.Gluing](../Gluing.lean)
 
 ## Files here
 
@@ -52,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Gluing.lean | 1 | [Gluing/RegionBound](RegionBound.lean) → [Tiling/Gluing](../Gluing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [AllRanks/HodgeSi
 
 [LefschetzLift/Main](Main.lean) → [HodgeSign/Variety](../HodgeSign/Variety.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L35) at line 35
+## Statement of `moduleProduct_le_iff`
 
-~~~lean
-theorem lefschetz [RamanujanBound.IsHard (lin K)] : (V.alg X.alg).Lefschetz (V.chi X.numbers.num) := by
-~~~
+In this directory, [LefschetzLift.ModuleProduct](ModuleProduct.lean#L83) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L9) at line 9
+- $\lbrace Y \rbrace$
 
-~~~lean
-structure ToricAlg.Sheaf where
-~~~
+The conclusion is
+
+$$
+\mathsf{moduleProduct} \thinspace \varphi \thinspace N \le Y \leftrightarrow \forall \xi \in N , \forall v , \mathsf{vec} \thinspace \varphi \thinspace \xi \thinspace v \in Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem moduleProduct_le_iff
+    {Y} :
+    moduleProduct φ N ≤ Y ↔ ∀ ξ ∈ N, ∀ v, vec φ ξ v ∈ Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Rank"]
+    m1["ModuleProduct"]
+    m2["Systems"]
+    m3["SheafOverModule"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Spaces.Rank](../../Ramanujan/Field/Spaces/Rank.lean) · [LefschetzLift.ModuleProduct](ModuleProduct.lean) · [Variety.Systems](../Variety/Systems.lean) · [LefschetzLift.SheafOverModule](SheafOverModule.lean)
 
 ## Subdirectories
 
@@ -79,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Complexes | 1 | [LefschetzLift/Defs](Defs.lean) → [Complexes/NullClasses](../Complexes/NullClasses.lean) |
 | Families | 1 | [LefschetzLift/Defs](Defs.lean) → [Families/InverseImage](../Families/InverseImage.lean) |
 | HodgeSign | 1 | [LefschetzLift/Main](Main.lean) → [HodgeSign/Variety](../HodgeSign/Variety.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

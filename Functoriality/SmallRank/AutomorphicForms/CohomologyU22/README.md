@@ -16,17 +16,47 @@ One exit from this directory is [BlockTriangularMatrices](BlockTriangularMatrice
 
 [CohomologyU22/BlockTriangularMatrices](BlockTriangularMatrices.lean) → [QuasiSplitUnitary/ParabolicSubgroups](../../../../Reciprocity/RegularWeight/AutomorphicForms/QuasiSplitUnitary/ParabolicSubgroups.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BlockTriangularMatrices.lean](BlockTriangularMatrices.lean#L1318) at line 1318
+## Statement of `selectPlace_eq_or_eq_conjPlace`
 
-~~~lean
-theorem openLev_of {Gf 𝒢 : Type} [Group Gf] [TopologicalSpace Gf] [Group 𝒢] [TopologicalSpace 𝒢] [IsTopologicalGroup 𝒢]
-~~~
+In this directory, [CohomologyU22.AdelicUnitaryGroup](AdelicUnitaryGroup.lean#L127) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [QuotientDatum.lean](QuotientDatum.lean#L566) at line 566
+- $( u : \mathsf{Pl} \thinspace E )$
 
-~~~lean
-theorem unitaryTwoTwoCuspidality_holds : UnitaryTwoTwoCuspidality := by
-~~~
+The conclusion is
+
+$$
+\mathsf{sel} \thinspace u = u \lor \mathsf{sel} \thinspace u = \mathsf{cP} \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem selectPlace_eq_or_eq_conjPlace
+    (u : Pl E) :
+    sel u = u ∨ sel u = cP u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConjugatePlace"]
+    m1["AdelicUnitaryGroup"]
+    m2["MatrixFrames"]
+    m3["Defs"]
+    m4["LatticeDatum"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[UnitaryDefinitions.ConjugatePlace](../UnitaryDefinitions/ConjugatePlace.lean) · [CohomologyU22.AdelicUnitaryGroup](AdelicUnitaryGroup.lean) · [AlgebrasWithInvolution.MatrixFrames](../../Adeles/AlgebrasWithInvolution/MatrixFrames.lean) · [UnitaryU22.Defs](../UnitaryU22/Defs.lean) · [CohomologyU22.LatticeDatum](LatticeDatum.lean)
 
 ## Files here
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClassFieldTheory | 1 | [CohomologyU22/HeightFunctions](HeightFunctions.lean) → [ChevalleyCongruence/DegreeOneModuli](../../ClassFieldTheory/ChevalleyCongruence/DegreeOneModuli.lean) |
 | CohomologyGL2 | 1 | [CohomologyU22/BlockTriangularMatrices](BlockTriangularMatrices.lean) → [CohomologyGL2/ThreeTermRecurrence](../CohomologyGL2/ThreeTermRecurrence.lean) |
 | GL2Eisenstein | 1 | [CohomologyU22/BlockTriangularMatrices](BlockTriangularMatrices.lean) → [GL2Eisenstein/ComplexBorelSubgroup](../GL2Eisenstein/ComplexBorelSubgroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

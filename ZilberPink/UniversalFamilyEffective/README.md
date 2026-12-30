@@ -16,17 +16,45 @@ One exit from this directory is [ComponentsDegreeBounds](ComponentsDegreeBounds.
 
 [UniversalFamilyEffective/ComponentsDegreeBounds](ComponentsDegreeBounds.lean) → [ShimuraEffective/Defs](../ShimuraEffective/Defs.lean) → … 6 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [ComponentsDegreeBounds.lean](ComponentsDegreeBounds.lean#L161) at line 161
+## Statement of `thirtyTwo_mul_sq_le_kk`
 
-~~~lean
-theorem compF (fx : SiegelBackgroundResults) (hM : F.Model Y θ 𝒯) {b δ : ℕ} (hE : HasConeEquationsOfDegreeLe Y θ 𝒯 b) (hb : b + 1 ≤ δ) (hn : Fintype.card κ + 2 ≤ δ)
-~~~
+In this directory, [UniversalFamilyEffective.ComponentsDegreeBounds](ComponentsDegreeBounds.lean#L68) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Words.lean](Words.lean#L16) at line 16
+- $( n : \mathbb{N} )$
 
-~~~lean
-structure GoodM (g M b : ℕ) : Prop where
-~~~
+The conclusion is
+
+$$
+32 \cdot ( n + 1 )^{2} \le \mathsf{kk} \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem thirtyTwo_mul_sq_le_kk
+    (n : ℕ) :
+    32 * (n + 1) ^ 2 ≤ kk n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Words"]
+    m1["ComponentsDegreeBounds"]
+    m2["ConeIdealTree"]
+    m3["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[UniversalFamilyEffective.Words](Words.lean) · [UniversalFamilyEffective.ComponentsDegreeBounds](ComponentsDegreeBounds.lean) · [UniformBounds.ConeIdealTree](../SiegelEffective/UniformBounds/ConeIdealTree.lean) · [ShimuraEffective.Defs](../ShimuraEffective/Defs.lean)
 
 ## Files here
 
@@ -53,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ShimuraEffective | 1 | [UniversalFamilyEffective/ComponentsDegreeBounds](ComponentsDegreeBounds.lean) → [ShimuraEffective/Defs](../ShimuraEffective/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

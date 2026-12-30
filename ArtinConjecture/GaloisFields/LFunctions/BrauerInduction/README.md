@@ -16,17 +16,47 @@ One exit from this directory is [Multiplicities](Multiplicities.lean), imported 
 
 [BrauerInduction/Multiplicities](Multiplicities.lean) → [BaseChange/TowerStep](../../Assembly/BaseChange/TowerStep.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Multiplicities.lean](Multiplicities.lean#L5) at line 5
+## Statement of `one_le_q`
 
-~~~lean
-theorem ArtinGalois.CharacterMultiplicity.brauerCoreMultiplicityOfInputs_holds : ArtinGalois.CharacterMultiplicity.BrauerCoreMultiplicityOfInputs := by
-~~~
+In this directory, [BrauerInduction.InducedFamilies](InducedFamilies.lean#L70) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Core.lean](Core.lean#L47) at line 47
+- $( v : \mathbf{N1} . \mathsf{Pl} \thinspace F )$
 
-~~~lean
-theorem core (hM : ArtinGalois.LocalGlobalCompatibilityInputs.Main) (hO : Ops) (hFG : FunGam) (hE : ParameterEqOfGammaFactorEq) (hFS : ArtinGalois.BaseChangeIntermediate.FunSum)
-~~~
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+( 1 : \mathbb{R} ) \le \mathbf{N1} . q \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_le_q
+    (v : RamanujanSelberg.Pl F) :
+    (1 : ℝ) ≤ RamanujanSelberg.q v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TraceMultiplicity"]
+    m1["InducedFamilies"]
+    m2["InductionFinitePlaces"]
+    m3["Core"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[BrauerInduction.TraceMultiplicity](TraceMultiplicity.lean) · [BrauerInduction.InducedFamilies](InducedFamilies.lean) · [Determinants.InductionFinitePlaces](../../GaloisRepresentations/Determinants/InductionFinitePlaces.lean) · [BrauerInduction.Core](Core.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanParameters | 2 | [BrauerInduction/TwistedMultiplicities](TwistedMultiplicities.lean) → [ArchimedeanParameters/BrauerRelation](../ArchimedeanParameters/BrauerRelation.lean) |
 | Assembly | 1 | [BrauerInduction/Multiplicities](Multiplicities.lean) → [BaseChange/TowerStep](../../Assembly/BaseChange/TowerStep.lean) |
 | LocalFields | 1 | [BrauerInduction/Core](Core.lean) → [Extensions/MiddleField](../../LocalFields/Extensions/MiddleField.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

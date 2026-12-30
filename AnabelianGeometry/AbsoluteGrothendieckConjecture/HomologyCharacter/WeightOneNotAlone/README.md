@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [WeightOneNotAlone/Main](Main.lean) → [HomologyCharacter/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L22) at line 22
+## Statement of `tw_add_comm`
 
-~~~lean
-theorem tw_main : AbsoluteGrothendieck.CharacterOnH2FromWeights.Two_Cut p := by
-~~~
+In this directory, [WeightOneNotAlone.HeisenbergFunctions](HeisenbergFunctions.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CommutatorDerivative.lean](CommutatorDerivative.lean#L10) at line 10
+- $\lbrace l : G \to A \rbrace$
 
-~~~lean
-theorem tw_prod (hEXT : AuxiliaryIntermediateStatement p) (hALG : AlgebraicStep p) (hsenEquivariant : SenOperatorEquivariance p) (p2 : p ≠ 2)
-~~~
+- $( h : \forall u \thinspace v : G , l \thinspace ( u \cdot v ) = l \thinspace u + l \thinspace v )$
+
+- $( u \thinspace v : G )$
+
+The conclusion is
+
+$$
+l \thinspace ( u \cdot v \cdot u^{-1} \cdot v^{-1} ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tw_add_comm
+    {l : G → A}
+    (h : ∀ u v : G, l (u * v) = l u + l v)
+    (u v : G) :
+    l (u * v * u⁻¹ * v⁻¹) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["HeisenbergFunctions"]
+    m2["DeepSubgroupEstimate"]
+    m3["CommutatorDerivative"]
+    m4["MagnusCommutator<br/>HeisenbergFunction"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[DepthThree.Statement](../../DepthThree/Statement.lean) · [WeightOneNotAlone.HeisenbergFunctions](HeisenbergFunctions.lean) · [WeightOneNotAlone.DeepSubgroupEstimate](DeepSubgroupEstimate.lean) · [WeightOneNotAlone.CommutatorDerivative](CommutatorDerivative.lean) · [WeightOneNotAlone.MagnusCommutatorHeisenbergFunction](MagnusCommutatorHeisenbergFunction.lean)
 
 ## Files here
 
@@ -64,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 3 | [WeightOneNotAlone/Main](Main.lean) → [WeightOneNotAlone/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/HomologyCharacter/WeightOneNotAlone/Main.lean) |
 | Main.lean | 1 | [WeightOneNotAlone/Main](Main.lean) → [HomologyCharacter/Main](../Main.lean) |
 | ProPGrothendieckConjecture | 1 | [WeightOneNotAlone/Main](Main.lean) → [SurfaceGroupTowers/CyclotomicCharacterReduction](../../../ProPGrothendieckConjecture/SurfaceGroupTowers/CyclotomicCharacterReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

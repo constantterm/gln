@@ -16,17 +16,50 @@ One exit from this directory is [FlatKernelBaseChange](FlatKernelBaseChange.lean
 
 [ModuleComplexes/FlatKernelBaseChange](FlatKernelBaseChange.lean) → [CoherentCohomology/ProjectiveSectionsOfVanishing](../../Schemes/CoherentCohomology/ProjectiveSectionsOfVanishing.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FlatKernelBaseChange.lean](FlatKernelBaseChange.lean#L216) at line 216
+## Statement of `mem_W`
 
-~~~lean
-theorem Module.Flat.flat_ker_and_bijective_kerBaseChangeHom_of_forall_ker_le_range
-~~~
+In this directory, [ModuleComplexes.ProjectiveModelOfFlatComplex](ProjectiveModelOfFlatComplex.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExactOfFibrewiseExact.lean](ExactOfFibrewiseExact.lean#L195) at line 195
+- $\lbrace m : \mathbb{N} \rbrace$
 
-~~~lean
-theorem Module.Flat.ker_le_range_of_forall_isMaximal_ker_baseChange_quotient_le_range
-~~~
+- $\lbrace f : \mathbb{N} \to R \rbrace$
+
+The conclusion is
+
+$$
+f \in W \thinspace R \thinspace m \leftrightarrow \forall k , m \le k \to f \thinspace k = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_W
+    {m : ℕ}
+    {f : ℕ → R} :
+    f ∈ W R m ↔ ∀ k, m ≤ k → f k = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["ProjectiveModel<br/>OfFlatComplex"]
+    m2["KernelOfSurjection"]
+    m3["JacobianTrivial<br/>KernelOverLocalRing"]
+    m4["CechProjectiveComplex"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [ModuleComplexes.ProjectiveModelOfFlatComplex](ProjectiveModelOfFlatComplex.lean) · [Flatness.KernelOfSurjection](../../Algebra/Flatness/KernelOfSurjection.lean) · [MumfordBundle.JacobianTrivialKernelOverLocalRing](../../AbelianVarieties/MumfordBundle/JacobianTrivialKernelOverLocalRing.lean) · [CohomologyBaseChange.CechProjectiveComplex](../../Schemes/CohomologyBaseChange/CechProjectiveComplex.lean)
 
 ## Files here
 
@@ -66,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ModuliSpaces | 6 | [ModuleComplexes/ExactOfFibrewiseExact](ExactOfFibrewiseExact.lean) → [HilbertFunctor/PointOfFlatSubscheme](../../ModuliSpaces/HilbertFunctor/PointOfFlatSubscheme.lean) |
 | AbelianVarieties | 5 | [ModuleComplexes/ProjectiveModelOfFlatComplex](ProjectiveModelOfFlatComplex.lean) → [MumfordBundle/JacobianTrivialKernelOverLocalRing](../../AbelianVarieties/MumfordBundle/JacobianTrivialKernelOverLocalRing.lean) |
 | DoubleComplex | 1 | [ModuleComplexes/CohomologyOfIsomorphicComplexes](CohomologyOfIsomorphicComplexes.lean) → [DoubleComplex/TotalCohomologyOfExactRows](../DoubleComplex/TotalCohomologyOfExactRows.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

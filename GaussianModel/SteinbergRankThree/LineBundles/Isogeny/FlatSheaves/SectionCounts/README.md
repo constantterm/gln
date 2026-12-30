@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Isogeny/FlatShea
 
 [SectionCounts/Main](Main.lean) → [FlatSheaves/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L117) at line 117
+## Statement of `Tends.exists_real`
 
-~~~lean
-theorem exists_counts (e : τ true = .I) (h : ∃ᶠ b in atTop, Nonempty (Sharp S ι τ b)) :
-~~~
+In this directory, [SectionCounts.TwistDiagonalisation](TwistDiagonalisation.lean#L105) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JacobiAction.lean](JacobiAction.lean#L97) at line 97
+- $( h : \mathsf{Tends} \thinspace \mathsf{true} \thinspace A \thinspace T )$
 
-~~~lean
-theorem Sharp.segre_le (e : τ true = .I) (W : Sharp S ι τ b) (ρ : ℕ) {κ : ℝ} (h : 0 < κ) (γ) (p : Fin m → Pencil ι) : ∃ c,
-~~~
+- $( e : \tau = . I )$
+
+The conclusion is
+
+$$
+\exists K \in \mathsf{moves} \thinspace \tau \thinspace \mathsf{true} , \forall b \thinspace i \thinspace j , A \thinspace b \thinspace \mathsf{true} \thinspace i \thinspace j + K \thinspace b \thinspace i \thinspace j \in \mathsf{entries} \thinspace \mathsf{false}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Tends.exists_real
+    (h : Tends true A T)
+    (e : τ = .I) :
+    ∃ K ∈ moves τ true, ∀ b i j, A b true i j + K b i j ∈ entries false
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ScalarSections"]
+    m1["TwistDiagonalisation"]
+    m2["RealLowerBound"]
+    m3["Generation"]
+    m4["JacobiAction"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[SectionCounts.ScalarSections](ScalarSections.lean) · [SectionCounts.TwistDiagonalisation](TwistDiagonalisation.lean) · [SectionCounts.RealLowerBound](RealLowerBound.lean) · [SectionCounts.Generation](Generation.lean) · [SectionCounts.JacobiAction](JacobiAction.lean)
 
 ## Subdirectories
 
@@ -73,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [SectionCounts/Main](Main.lean) → [FlatSheaves/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

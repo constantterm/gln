@@ -16,17 +16,47 @@ One exit from this directory is [TestFunction](TestFunction.lean), imported by [
 
 [FreeMean/TestFunction](TestFunction.lean) → [Family/FreeMean](../FreeMean.lean) → … 11 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [TestFunction.lean](TestFunction.lean#L124) at line 124
+## Statement of `below_eq_iff`
 
-~~~lean
-theorem test_monomials {y : ℝ} (ex : ∀ x, x ∈ a.support ∨ x ∈ a'.support → below x.1 ≠ p₀ ∧ ¬(below x.1 : ℤ) ∣ discr k)
-~~~
+In this directory, [FreeMean.Vanishing](Vanishing.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Vanishing.lean](Vanishing.lean#L158) at line 158
+- $\lbrace w : \mathsf{Place} \thinspace k \rbrace$
 
-~~~lean
-theorem flickerIntegral₂_normal_mul_eq_zero (hf : Nice f) (hd : ¬(below v : ℤ) ∣ discr k) (hW : ∀ w, below w = below v → IsWhittakerAt w ψ f)
-~~~
+The conclusion is
+
+$$
+\mathsf{below} \thinspace w = \mathsf{below} \thinspace v \leftrightarrow w = v \lor w = \mathsf{bar} \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem below_eq_iff
+    {w : Place k} :
+    below w = below v ↔ w = v ∨ w = bar v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Period"]
+    m1["Vanishing"]
+    m2["Shintani"]
+    m3["Commutativity"]
+    m4["TestFunction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FreeMean.Period](Period.lean) · [FreeMean.Vanishing](Vanishing.lean) · [FreeMean.Shintani](Shintani.lean) · [Hecke.Commutativity](../Hecke/Commutativity.lean) · [FreeMean.TestFunction](TestFunction.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FreeMean.lean | 1 | [FreeMean/TestFunction](TestFunction.lean) → [Family/FreeMean](../FreeMean.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

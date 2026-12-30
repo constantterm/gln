@@ -16,17 +16,53 @@ One exit from this directory is [DeckOrbit/Main](DeckOrbit/Main.lean), imported 
 
 [DeckOrbit/Main](DeckOrbit/Main.lean) → [PeriodBound/Main](../Assembly/PeriodBound/Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DeckOrbit/Main.lean](DeckOrbit/Main.lean#L15) at line 15
+## Statement of `Raw.Deck.mul`
 
-~~~lean
-theorem orbit_of (G : GenericTorsionTowerProperty) : OrbitProperty := by
-~~~
+In this subtree, [DeckOrbit.UnipotentProducts](DeckOrbit/UnipotentProducts.lean#L68) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DeckOrbit/DeckInGalois.lean](DeckOrbit/DeckInGalois.lean#L83) at line 83
+- $\lbrace \gamma \thinspace \gamma^{\prime} : \mathsf{Mx} \thinspace g \thinspace \mathbb{Z} \rbrace$
 
-~~~lean
-theorem deck_gal {p : ℕ} [Fact p.Prime] [Fact l.Prime] (h : Std Φ K l) (ha : Φ.a = 0) (X : ∀ ν, Tow Φ K (l ^ ν)) (io : ℂ →+* ℂ_[p]) {z x}
-~~~
+- $( h : \Phi . \mathsf{Deck} \thinspace \gamma )$
+
+- $( h^{\prime} : \Phi . \mathsf{Deck} \thinspace \gamma^{\prime} )$
+
+The conclusion is
+
+$$
+\Phi . \mathsf{Deck} \thinspace ( \gamma \cdot \gamma^{\prime} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Raw.Deck.mul
+    {γ γ' : Mx g ℤ}
+    (h : Φ.Deck γ)
+    (h' : Φ.Deck γ') :
+    Φ.Deck (γ * γ')
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SharpConditions"]
+    m1["UnipotentProducts"]
+    m2["DeckInGalois"]
+    m3["Main"]
+    m4["TensorTransport"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[PeriodBound.SharpConditions](../Statements/PeriodBound/SharpConditions.lean) · [DeckOrbit.UnipotentProducts](DeckOrbit/UnipotentProducts.lean) · [DeckOrbit.DeckInGalois](DeckOrbit/DeckInGalois.lean) · [DeckOrbit.Main](DeckOrbit/Main.lean) · [LegendreDisc.TensorTransport](../EllipticCurves/LegendreDisc/TensorTransport.lean)
 
 ## Subdirectories
 
@@ -51,5 +87,3 @@ theorem deck_gal {p : ℕ} [Fact p.Prime] [Fact l.Prime] (h : Std Φ K l) (ha : 
 | --- | ---: | --- |
 | Assembly | 1 | [DeckOrbit/Main](DeckOrbit/Main.lean) → [PeriodBound/Main](../Assembly/PeriodBound/Main.lean) |
 | EllipticCurves | 1 | [DeckOrbit/DeckInGalois](DeckOrbit/DeckInGalois.lean) → [LegendreClasses/SheetTransport](../EllipticCurves/LegendreClasses/SheetTransport.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

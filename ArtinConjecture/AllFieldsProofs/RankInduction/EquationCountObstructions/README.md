@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [EveryField/RankI
 
 [EquationCountObstructions/Main](Main.lean) → [RankInduction/LocalSpaces](../../../AllFields/EveryField/RankInduction/LocalSpaces.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L220) at line 220
+## Statement of `erase_mul_of_mem_triangular`
 
-~~~lean
-theorem symGoal (O : Type) [CommRing O] [IsScal p O] : SymGoal (F := F) (n := n) O := by
-~~~
+In this directory, [EquationCountObstructions.AllowedMatrices](AllowedMatrices.lean#L78) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalDataLift.lean](LocalDataLift.lean#L64) at line 64
+- $( \mathsf{hx} : x \in \mathsf{tri} \thinspace n \thinspace R \thinspace s )$
 
-~~~lean
-theorem lift_loc [IsLocalRing B] [IsLocalRing B₀] [Algebra O B] [Algebra O B₀] (L : ∀ v : WildPrime F, LocBasis v.1) {𝔠 : Cond F}
-~~~
+- $( \mathsf{hy} : y \in \mathsf{tri} \thinspace n \thinspace R \thinspace s )$
+
+The conclusion is
+
+$$
+\mathsf{er} \thinspace Z \thinspace ( x \cdot y ) = \mathsf{er} \thinspace Z \thinspace x \cdot \mathsf{er} \thinspace Z \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem erase_mul_of_mem_triangular
+    (hx : x ∈ tri n R s)
+    (hy : y ∈ tri n R s) :
+    er Z (x * y) = er Z x * er Z y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FirstOrderGroup"]
+    m1["AllowedMatrices"]
+    m2["Basic"]
+    m3["PlaceLift"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[GeneratorsRelations.FirstOrderGroup](../../../AllFields/GaloisPoints/GeneratorsRelations/FirstOrderGroup.lean) · [EquationCountObstructions.AllowedMatrices](AllowedMatrices.lean) · [LocalPresentation.Basic](../LocalPresentation/Basic.lean) · [EquationCountObstructions.PlaceLift](PlaceLift.lean)
 
 ## Files here
 
@@ -57,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [EquationCountObstructions/Main](Main.lean) → [RankInduction/LocalSpaces](../../../AllFields/EveryField/RankInduction/LocalSpaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

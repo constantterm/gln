@@ -16,17 +16,50 @@ One exit from this directory is [BaseCase](BaseCase.lean), imported by [GeneralL
 
 [WhittakerFunctional/BaseCase](BaseCase.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BaseCase.lean](BaseCase.lean#L38) at line 38
+## Statement of `low_iff`
 
-~~~lean
-theorem main : ReductionTheory.St_mat → ConverseTheoremPreliminaries.InverseTransposeLongWeylRules → ConverseTheoremPreliminaries.St_r1 → ConverseTheoremPreliminaries.InducedDerivativeBounds → St_ext → …
-~~~
+In this directory, [WhittakerFunctional.LowerTriangular](LowerTriangular.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InductionStep.lean](InductionStep.lean#L11) at line 11
+- $( p : \mathbb{N} )$
 
-~~~lean
-theorem main : ReductionTheory.St_mat → ConverseTheoremPreliminaries.InverseTransposeLongWeylRules → ConverseTheoremPreliminaries.St_r1 → St_ext → OscillatoryIntegralModerateGrowth → OscillatoryIntegral…
-~~~
+- $( \gamma : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace \mathbb{R} )$
+
+Here $\mathbf{N1}$ denotes `IsUnipotentFromRow`, $\mathbf{N2}$ denotes `IsLowerTriangular`.
+
+The conclusion is
+
+$$
+\mathsf{Low} \thinspace p \thinspace \gamma \leftrightarrow \mathbf{N1} \thinspace p \thinspace \gamma \land \mathbf{N2}_{2} \thinspace \gamma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem low_iff
+    (p : ℕ)
+    (γ : GL (Fin n) ℝ) :
+    Low p γ ↔ IsUnipotentFromRow p γ ∧ IsLowerTriangular₂ γ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ColumnsBlocksConjugation"]
+    m1["LowerTriangular"]
+    m2["ColumnMatrices"]
+    m3["RightTranslates"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Matrices.ColumnsBlocksConjugation](../../ReductionTheory/Matrices/ColumnsBlocksConjugation.lean) · [WhittakerFunctional.LowerTriangular](LowerTriangular.lean) · [OscillatoryIntegrals.ColumnMatrices](../OscillatoryIntegrals/ColumnMatrices.lean) · [WhittakerFunctional.RightTranslates](RightTranslates.lean)
 
 ## Files here
 
@@ -72,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 4 | [WhittakerFunctional/BaseCase](BaseCase.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | RealCalculus | 1 | [WhittakerFunctional/BaseCaseLemmas](BaseCaseLemmas.lean) → [RealCalculus/OneParameterDerivative](../RealCalculus/OneParameterDerivative.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

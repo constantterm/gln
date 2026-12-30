@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Automorphic/Tens
 
 [HeckeCharacters/Main](Main.lean) → [TensorProducts/Irreducible](../TensorProducts/Irreducible.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L91) at line 91
+## Statement of `exists_pt`
 
-~~~lean
-theorem Weil.exists_matches (h : IsChar 1 χ) : ∃ ψ, W.Matches χ ψ := by
-~~~
+In this directory, [HeckeCharacters.SubgroupSums](SubgroupSums.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Nonvanishing/Landau.lean](Nonvanishing/Landau.lean#L97) at line 97
+- $\lbrace x \thinspace y : \kappa \to \mathbb{R} \rbrace$
 
-~~~lean
-theorem singular {α β : Place F → ℂ} {A : ℂ → ℂ} (u : ∀ v ∉ S, ‖α v * β v‖ = 1) (d : DifferentiableOn ℂ A {s | 0 < s.re}) :
-~~~
+- $( h : \forall j , \mathsf{ec} \thinspace ( x \thinspace j ) = \mathsf{ec} \thinspace ( y \thinspace j ) )$
+
+The conclusion is
+
+$$
+\exists n , x = y + \mathsf{pt} \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_pt
+    {x y : κ → ℝ}
+    (h : ∀ j, ec (x j) = ec (y j)) :
+    ∃ n, x = y + pt n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PoissonSummation"]
+    m1["SubgroupSums"]
+    m2["Characters"]
+    m3["RayCharacters"]
+    m4["InfinityTypes"]
+    m5["DifferenceKernel"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[HeckeCharacters.PoissonSummation](PoissonSummation.lean) · [HeckeCharacters.SubgroupSums](SubgroupSums.lean) · [Hecke.Characters](../../../Foundations/Hecke/Characters.lean) · [HeckeCharacters.RayCharacters](RayCharacters.lean) · [Resolution.InfinityTypes](../FourthMoment/Resolution/InfinityTypes.lean) · [FourthMoment.DifferenceKernel](../FourthMoment/DifferenceKernel.lean)
 
 ## Subdirectories
 
@@ -72,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Covers | 1 | [HeckeCharacters/Main](Main.lean) → [Covers/Traces](../Covers/Traces.lean) |
 | FormsAsCovers | 1 | [Nonvanishing/Landau](Nonvanishing/Landau.lean) → [ShtukaGraph/LiouvilleGenericFibre](../../../FormsAsCovers/ShtukaGraph/LiouvilleGenericFibre.lean) |
 | Primes | 1 | [Nonvanishing/Main](Nonvanishing/Main.lean) → [Primes/Correlation](../Primes/Correlation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

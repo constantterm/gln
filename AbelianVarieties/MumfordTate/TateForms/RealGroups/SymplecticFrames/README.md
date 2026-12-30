@@ -16,17 +16,52 @@ One exit from this directory is [PeriodBlocks](PeriodBlocks.lean), imported by [
 
 [SymplecticFrames/PeriodBlocks](PeriodBlocks.lean) → [Isogenies/IsogenyGerm](../../../../PadicPeriodBound/SiegelFamilies/Isogenies/IsogenyGerm.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PeriodBlocks.lean](PeriodBlocks.lean#L172) at line 172
+## Statement of `Sieg.exists_frame`
 
-~~~lean
-theorem isUnit_det_periodBlockSnd_blockTriangularFrame {A D X : Mat ℝ g} (h : Aᵀ * D = 1) : IsUnit (periodBlockSnd (cx (blockTriangularFrame A D X))).det := by
-~~~
+In this directory, [SymplecticFrames.Existence](Existence.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Existence.lean](Existence.lean#L196) at line 196
+- $\lbrace \Omega : \mathsf{Mat} \thinspace \mathbb{C} \thinspace g \rbrace$
 
-~~~lean
-theorem exists_entryNorm_le_of_period_near (g : ℕ) : ∃ C : ℝ, ∀ s : Mat ℝ (g + g), IsSymplecticMatrix s →
-~~~
+- $( h : \mathsf{Sieg} \thinspace \Omega )$
+
+Here $\mathbf{N1}$ denotes `IsSymplecticMatrix`.
+
+The conclusion is
+
+$$
+\exists s : \mathsf{Mat} \thinspace \mathbb{R} \thinspace ( g + g ) , \mathbf{N1} \thinspace s \land \mathsf{per} \thinspace ( \mathsf{cx} \thinspace s ) = \Omega
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Sieg.exists_frame
+    {Ω : Mat ℂ g}
+    (h : Sieg Ω) :
+    ∃ s : Mat ℝ (g + g), IsSymplecticMatrix s ∧ per (cx s) = Ω
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NormLowerBound"]
+    m1["Existence"]
+    m2["DiscExpansion"]
+    m3["DiscCubicBound"]
+    m4["DiscRealMatrices"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[SymplecticFrames.NormLowerBound](NormLowerBound.lean) · [SymplecticFrames.Existence](Existence.lean) · [SymplecticFrames.DiscExpansion](DiscExpansion.lean) · [SymplecticFrames.DiscCubicBound](DiscCubicBound.lean) · [SymplecticFrames.DiscRealMatrices](DiscRealMatrices.lean)
 
 ## Files here
 
@@ -68,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ThetaModels | 4 | [SymplecticFrames/Existence](Existence.lean) → [ThetaModels/PointConjugates](../../../ThetaModels/PointConjugates.lean) |
 | PadicPeriodBound | 3 | [SymplecticFrames/PeriodBlocks](PeriodBlocks.lean) → [Isogenies/IsogenyGerm](../../../../PadicPeriodBound/SiegelFamilies/Isogenies/IsogenyGerm.lean) |
 | LieTheory | 2 | [SymplecticFrames/DiscExpansion](DiscExpansion.lean) → [MatrixSubalgebras/Gain](../../LieTheory/MatrixSubalgebras/Gain.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

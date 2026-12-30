@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [RankInduction/Li
 
 [SelmerToDerivation/Main](Main.lean) → [LinkingOverField/Main](../../../../AllFieldsProofs/RankInduction/LinkingOverField/Main.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L14) at line 14
+## Statement of `mul`
 
-~~~lean
-theorem _root_.ArtinAllFieldsProofs.BlockSelmerTransfer.derivation_of_selmer_cocycle (h : IsBase A 𝔶) [𝔶.IsPrime] (C : Cut n) (X : Finset D.K.Prime) (S₀ : A.Level)
-~~~
+In this directory, [SelmerToDerivation.PointsAndTangents](PointsAndTangents.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalConditions.lean](LocalConditions.lean#L97) at line 97
+- $( a \thinspace b )$
 
-~~~lean
-theorem IsSolutionAtZero.exists_join (ct : ∀ a : ElementCoordinate n, IsCont A fun g => a.val (((uS O D.K n).map f).x g)) (s : Sep S f)
-~~~
+The conclusion is
+
+$$
+\mathsf{lx} \thinspace f \thinspace ( a \cdot b ) = \mathsf{lx} \thinspace f \thinspace a \cdot \mathsf{lx} \thinspace f \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mul
+    (a b) :
+    lx f (a * b) = lx f a * lx f b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BlockAlgebra"]
+    m1["PointsAndTangents"]
+    m2["DerivationCocycles"]
+    m3["TangentSolution"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SelmerToDerivation.BlockAlgebra](BlockAlgebra.lean) · [SelmerToDerivation.PointsAndTangents](PointsAndTangents.lean) · [LinkingOverField.DerivationCocycles](../../../../AllFieldsProofs/RankInduction/LinkingOverField/DerivationCocycles.lean) · [SelmerToDerivation.TangentSolution](TangentSolution.lean)
 
 ## Files here
 
@@ -58,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFieldsProofs | 1 | [SelmerToDerivation/Main](Main.lean) → [LinkingOverField/Main](../../../../AllFieldsProofs/RankInduction/LinkingOverField/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

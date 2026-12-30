@@ -16,17 +16,55 @@ One exit from this directory is [Statement](Statement.lean), imported by [DepthT
 
 [TorsionDivision/Statement](Statement.lean) → [CuspRelations/Statement](../CuspRelations/Statement.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L11) at line 11
+## Statement of `coeff_monomialDivQuotRem_snd_eq_zero`
 
-~~~lean
-def invariantDerivationPadicComplex {h : ℕ} (i : Fin h) (f : MvPowerSeries (Fin h) ℂ_[p]) :
-~~~
+In this directory, [TorsionDivision.PolynomialDivision](PolynomialDivision.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FourierInversion.lean](FourierInversion.lean#L46) at line 46
+- $\lbrace N : \mathbb{N} \rbrace$
 
-~~~lean
-theorem torsionFourierCoeff_inversion {h k : ℕ} (g : (Fin h → ℂ_[p]) → ℂ_[p]) {z : Fin h → ℂ_[p]}
-~~~
+- $( \mathsf{hN} : 0 \lt N )$
+
+- $( j : \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `monomialDivQuotRem`.
+
+The conclusion is
+
+$$
+\forall e , N \le e \to ( \mathbf{N1} \thinspace p \thinspace N \thinspace j ) . 2 . \mathsf{coeff} \thinspace e = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coeff_monomialDivQuotRem_snd_eq_zero
+    {N : ℕ}
+    (hN : 0 < N)
+    (j : ℕ) :
+    ∀ e, N ≤ e → (monomialDivQuotRem p N j).2.coeff e = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Radius"]
+    m1["PolynomialDivision"]
+    m2["PolynomialBounds"]
+    m3["DerivationEvaluation"]
+    m4["FourierInversion"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[TorsionDivision.Radius](Radius.lean) · [TorsionDivision.PolynomialDivision](PolynomialDivision.lean) · [TorsionDivision.PolynomialBounds](PolynomialBounds.lean) · [TorsionDivision.DerivationEvaluation](DerivationEvaluation.lean) · [TorsionDivision.FourierInversion](FourierInversion.lean)
 
 ## Files here
 
@@ -67,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TransportRankOne | 3 | [TorsionDivision/Statement](Statement.lean) → [TorsionTranslates/Statement](../../TransportRankOne/TorsionTranslates/Statement.lean) |
 | DepthThree | 2 | [TorsionDivision/Main](Main.lean) → [HigherOrderDivision/Substitution](../../DepthThree/HigherOrderDivision/Substitution.lean) |
 | MarkedGroupsManyCusps | 1 | [TorsionDivision/Main](Main.lean) → [ProjectorDerivativeVanishing/FirstOrderMinors](../../MarkedGroupsManyCusps/ProjectorDerivativeVanishing/FirstOrderMinors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

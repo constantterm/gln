@@ -16,17 +16,49 @@ One exit from this directory is [Statements](Statements.lean), imported by [Shim
 
 [SpecialSubdomains/Statements](Statements.lean) → [HermitianDomains/RationalSubspaceSpans](../HermitianDomains/RationalSubspaceSpans.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L11) at line 11
+## Statement of `realSpan_le_iff`
 
-~~~lean
-def gq {n : ℕ} (γ : IntegralGL₃ n) : SquareMatrix₁₁ n ℚ := γ.1.map (Int.cast : ℤ → ℚ)
-~~~
+In a related module on the import path, [HermitianDomains.RationalSubspaceSpans](../HermitianDomains/RationalSubspaceSpans.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Algebraicity.lean](Algebraicity.lean#L10) at line 10
+- $\lbrace W : \mathsf{Submodule} \thinspace \mathbb{R} \thinspace ( \mathsf{CoordVector} \thinspace n \thinspace \mathbb{R} ) \rbrace$
 
-~~~lean
-def WeaklySpecialSiegelCount : Prop := ∀ (D : LieLatticeDatum) (M : ℕ) U y, 0 < M → 3 ∣ M → D.Nor U y → ∃ C : ℕ, ∀ (w : ℕ) (ι : Type) [Fintype ι]
-~~~
+The conclusion is
+
+$$
+\mathsf{rs} \thinspace U \le W \leftrightarrow \forall x \in U , \mathsf{cq} \thinspace x \in W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem realSpan_le_iff
+    {W : Submodule ℝ (CoordVector n ℝ)} :
+    rs U ≤ W ↔ ∀ x ∈ U, cq x ∈ W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SpecialSubdomains.<br/>Statements"]
+    m1["RationalSubspaceSpans"]
+    m2["ModularFormStatements"]
+    m3["Reduction"]
+    m4["Algebraicity"]
+    m5["Analysis.Statements"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[SpecialSubdomains.Statements](Statements.lean) · [HermitianDomains.RationalSubspaceSpans](../HermitianDomains/RationalSubspaceSpans.lean) · [Siegel.ModularFormStatements](../../Siegel/ModularFormStatements.lean) · [Shimura.Reduction](../Reduction.lean) · [SpecialSubdomains.Algebraicity](Algebraicity.lean) · [Analysis.Statements](../Analysis/Statements.lean)
 
 ## Files here
 
@@ -57,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Finiteness | 1 | [SpecialSubdomains/Algebraicity](Algebraicity.lean) → [Finiteness/GroupAction](../Finiteness/GroupAction.lean) |
 | GaloisOrbits | 1 | [SpecialSubdomains/Algebraicity](Algebraicity.lean) → [GaloisOrbits/Statements](../GaloisOrbits/Statements.lean) |
 | HermitianDomains | 1 | [SpecialSubdomains/Statements](Statements.lean) → [HermitianDomains/RationalSubspaceSpans](../HermitianDomains/RationalSubspaceSpans.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

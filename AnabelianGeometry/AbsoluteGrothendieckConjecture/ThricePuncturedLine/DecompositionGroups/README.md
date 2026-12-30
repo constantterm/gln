@@ -16,17 +16,49 @@ One exit from this directory is [ConjugatePlaces](ConjugatePlaces.lean), importe
 
 [DecompositionGroups/ConjugatePlaces](ConjugatePlaces.lean) → [ThricePuncturedLine/Theorems](../Theorems.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConjugatePlaces.lean](ConjugatePlaces.lean#L20) at line 20
+## Statement of `rho_eq_zero_iff_valuation_lt_one`
 
-~~~lean
-theorem placesConjugateOfRestrictEq_holds : PlacesConjugateOfRestrictEq := by
-~~~
+In this directory, [DecompositionGroups.ResidueAction](ResidueAction.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ResidueSurjectivity.lean](ResidueSurjectivity.lean#L8) at line 8
+- $( r : \mathbf{N1} \thinspace L \thinspace O )$
 
-~~~lean
-theorem residueSurjectivity_holds : Res_Cut := by
-~~~
+Here $\mathbf{N1}$ denotes `valuationRingsOverInter`, $\mathbf{N2}$ denotes `residueMapOnSubring`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace L \thinspace O \thinspace r = 0 \leftrightarrow O . \mathsf{valuation} \thinspace ( r : M ) \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rho_eq_zero_iff_valuation_lt_one
+    (r : valuationRingsOverInter L O) :
+    residueMapOnSubring L O r = 0 ↔ O.valuation (r : M) < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConjugateValuationRings"]
+    m1["ResidueAction"]
+    m2["Residue<br/>SurjectivityGeneral"]
+    m3["InertiaImages"]
+    m4["ResidueSurjectivity"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[KummerExtensions.ConjugateValuationRings](../../FunctionFields/KummerExtensions/ConjugateValuationRings.lean) · [DecompositionGroups.ResidueAction](ResidueAction.lean) · [DecompositionGroups.ResidueSurjectivityGeneral](ResidueSurjectivityGeneral.lean) · [KummerTheory.InertiaImages](../../ProPCurveGroup/KummerTheory/InertiaImages.lean) · [DecompositionGroups.ResidueSurjectivity](ResidueSurjectivity.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Theorems.lean | 3 | [DecompositionGroups/ConjugatePlaces](ConjugatePlaces.lean) → [ThricePuncturedLine/Theorems](../Theorems.lean) |
 | DecompositionGroupSurjectivity | 1 | [DecompositionGroups/ResidueSurjectivity](ResidueSurjectivity.lean) → [DecompositionGroupSurjectivity/InertiaLift](../DecompositionGroupSurjectivity/InertiaLift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

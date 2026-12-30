@@ -16,17 +16,49 @@ One exit from this directory is [CuspFormComparison](CuspFormComparison.lean), i
 
 [CircleMethodZetaIntegrals/CuspFormComparison](CuspFormComparison.lean) → [TwistedTraceFormula/CentralCharacter](../../TraceFormula/TwistedTraceFormula/CentralCharacter.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CuspFormComparison.lean](CuspFormComparison.lean#L77) at line 77
+## Statement of `off_empty`
 
-~~~lean
-theorem sat_ne {v : Pl E} {φ : G E r → ℂ} {b : Multiset ℂ} (hs : Sat v φ b) (h0 : φ ≠ 0) : 0 ∉ b := by
-~~~
+In this directory, [CircleMethodZetaIntegrals.AdelicTensorProducts](AdelicTensorProducts.lean#L117) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IwasawaHaarMeasure.lean](IwasawaHaarMeasure.lean#L116) at line 116
+- $( X : \mathsf{Mat} \thinspace r \thinspace r \thinspace E )$
 
-~~~lean
-theorem s_iwasawa : St_iwasawa E := by
-~~~
+The conclusion is
+
+$$
+\mathsf{Off} \thinspace \varnothing \thinspace X \leftrightarrow \forall i \thinspace j , X \thinspace i \thinspace j \in \mathsf{integral} \thinspace E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem off_empty
+    (X : Mat r r E) :
+    Off ∅ X ↔ ∀ i j, X i j ∈ integral E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BasicFunctions"]
+    m1["AdelicTensorProducts"]
+    m2["Steps"]
+    m3["ArchimedeanBumps"]
+    m4["FiniteTestFunctions"]
+    m5["UnconditionalLemmas"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Poisson.BasicFunctions](../../../../../GaussianModel/RankTwo/Automorphic/Measure/Poisson/BasicFunctions.lean) · [CircleMethodZetaIntegrals.AdelicTensorProducts](AdelicTensorProducts.lean) · [CircleMethodConverse.Steps](../CircleMethodConverse/Steps.lean) · [CircleMethodZetaIntegrals.ArchimedeanBumps](ArchimedeanBumps.lean) · [CircleMethodZetaIntegrals.FiniteTestFunctions](FiniteTestFunctions.lean) · [CircleMethodConverse.UnconditionalLemmas](../CircleMethodConverse/UnconditionalLemmas.lean)
 
 ## Files here
 
@@ -85,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CircleMethodConverse | 15 | [CircleMethodZetaIntegrals/IwasawaHaarMeasure](IwasawaHaarMeasure.lean) → [CircleMethodConverse/Main](../CircleMethodConverse/Main.lean) |
 | TraceFormula | 3 | [CircleMethodZetaIntegrals/CuspFormComparison](CuspFormComparison.lean) → [TwistedTraceFormula/CentralCharacter](../../TraceFormula/TwistedTraceFormula/CentralCharacter.lean) |
 | PadicGroups | 2 | [CircleMethodZetaIntegrals/FourierSupport](FourierSupport.lean) → [IwahoriSubgroup/MatrixLattices](../../PadicGroups/IwahoriSubgroup/MatrixLattices.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

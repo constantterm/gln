@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [DeRhamExactness/Main](Main.lean) → [Assembly/FixedPrimesPreliminaries](../../../SolubleLayers/LinearMethod/Assembly/FixedPrimesPreliminaries.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L58) at line 58
+## Statement of `fI_mul_fI`
 
-~~~lean
-theorem exUp_holds : ArtinGalois.HarmonicFormComparison.ExUp := ArtinGaloisProofs.DeRhamExactness.exUp_of fun D j Y => ArtinGaloisProofs.DeRhamExactness.ex_fin1 D j Y
-~~~
+In this directory, [DeRhamExactness.Exponential](Exponential.lean#L94) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Exponential.lean](Exponential.lean#L194) at line 194
+- $( Z \thinspace Z^{\prime} : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace D . N ) \thinspace ( \mathsf{Fin} \thinspace D . N ) \thinspace ( \mathbf{N1} \thinspace D . K ) )$
 
-~~~lean
-theorem ex_spec (Y : RealLieAlgebraCoordinates D j) : IsInfM D j (fun ι => NormedSpace.exp (rl D j Y ι)) (ex D j Y) :=
-~~~
+Here $\mathbf{N1}$ denotes `InfiniteAdeleRing`.
+
+The conclusion is
+
+$$
+\mathsf{fI} \thinspace D \thinspace Z \cdot \mathsf{fI} \thinspace D \thinspace Z^{\prime} = \mathsf{fI} \thinspace D \thinspace ( Z \cdot Z^{\prime} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fI_mul_fI
+    (Z Z' : Matrix (Fin D.N) (Fin D.N) (InfiniteAdeleRing D.K)) :
+    fI D Z * fI D Z' = fI D (Z * Z')
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FinitePartProjection"]
+    m1["Exponential"]
+    m2["Main"]
+    m3["FixedPrimesPreliminaries"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[DeRhamExactness.FinitePartProjection](FinitePartProjection.lean) · [DeRhamExactness.Exponential](Exponential.lean) · [DeRhamExactness.Main](Main.lean) · [Assembly.FixedPrimesPreliminaries](../../../SolubleLayers/LinearMethod/Assembly/FixedPrimesPreliminaries.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SignLemma | 1 | [DeRhamExactness/Main](Main.lean) → [SignLemma/FromHypotheses](../SignLemma/FromHypotheses.lean) |
 | SolubleLayers | 1 | [DeRhamExactness/Main](Main.lean) → [Assembly/FixedPrimesPreliminaries](../../../SolubleLayers/LinearMethod/Assembly/FixedPrimesPreliminaries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Ultrapower](Ultrapower.lean), imported by [Coho
 
 [Series/Ultrapower](Ultrapower.lean) → [Field/Defs](../../../Cohomology/Field/Defs.lean) → … 2 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Ultrapower.lean](Ultrapower.lean#L128) at line 128
+## Statement of `exists_image`
 
-~~~lean
-theorem map_comp_reindex : (map V φ).comp (reindex f h) = (reindex f h).comp (map U φ) := hom_ext (by simp)
-~~~
+In this directory, [Series.SmithForm](SmithForm.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Completion.lean](Completion.lean#L222) at line 222
+- $( X : \mathsf{Ser} \thinspace F )$
 
-~~~lean
-theorem OpHom.ext_dense {K : Type} [OpField K] {ι : Type*} {i : ι → K} (d : DenseRange i) {φ ψ : K →ₒ R} (h : ∀ x, φ (i x) = ψ (i x)) : φ = ψ :=
-~~~
+The conclusion is
+
+$$
+\exists Y , X \cdot Y \cdot X = X \land X \cdot Y \in \mathsf{Val} \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_image
+    (X : Ser F) :
+    ∃ Y, X * Y * X = X ∧ X * Y ∈ Val 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ValuationRank"]
+    m1["SmithForm"]
+    m2["Scalars"]
+    m3["Roots"]
+    m4["Compression"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Series.ValuationRank](ValuationRank.lean) · [Series.SmithForm](SmithForm.lean) · [Series.Scalars](Scalars.lean) · [Puiseux.Roots](../../../QuaternionForms/ValuedFieldLimits/Puiseux/Roots.lean) · [Transport.Compression](../Transport/Compression.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllRanks | 3 | [Series/Ultrapower](Ultrapower.lean) → [LefschetzLift/GenericPoints](../../../AllRanks/LefschetzLift/GenericPoints.lean) |
 | Cohomology | 3 | [Series/Ultrapower](Ultrapower.lean) → [Field/Defs](../../../Cohomology/Field/Defs.lean) |
 | FormsAsCovers | 3 | [Series/Ultrapower](Ultrapower.lean) → [PiecesTheorem/Defs](../../../FormsAsCovers/MainTheorem/PiecesTheorem/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

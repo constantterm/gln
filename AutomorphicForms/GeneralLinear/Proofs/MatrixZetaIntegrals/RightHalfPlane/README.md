@@ -16,17 +16,45 @@ One exit from this directory is [ArchimedeanInvariance](ArchimedeanInvariance.le
 
 [RightHalfPlane/ArchimedeanInvariance](ArchimedeanInvariance.lean) → [SchwartzBruhat/EulerProduct](../../LocalZetaFunction/SchwartzBruhat/EulerProduct.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ArchimedeanInvariance.lean](ArchimedeanInvariance.lean#L89) at line 89
+## Statement of `mb_sub_one_iff_mb_one`
 
-~~~lean
-theorem jE_mul_mem_UN_iff (hc : AdelicGLComponentProperties k n) (N : (Ad k)ˣ) (x : GL (Fin n) (EE k)) (y : G k n) : jE x * y ∈ CongruenceUnits₂ N ↔ y ∈ CongruenceUnits₂ N := by
-~~~
+In this directory, [RightHalfPlane.LocalFactor](LocalFactor.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalFactor.lean](LocalFactor.lean#L91) at line 91
+- $( A : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{kv} \thinspace v ) )$
 
-~~~lean
-theorem loc_fac (hq : NumberFieldPlaces.St_q1) (hp : TwistsAndConjugates.UniformiserAndDetCompatibility) (hb : AdeleComponentProperties k) (hc : AdelicGLComponentProperties k n) (hc1 : AdelicGLComponent…
-~~~
+The conclusion is
+
+$$
+\mathsf{mb} \thinspace ( A - 1 ) \thinspace 1 \leftrightarrow \mathsf{mb} \thinspace A \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mb_sub_one_iff_mb_one
+    (A : Matrix (Fin n) (Fin n) (kv v)) :
+    mb (A - 1) 1 ↔ mb A 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FinitePart"]
+    m1["LocalFactor"]
+    m2["ArchimedeanEntryBound"]
+    m3["ArchimedeanInvariance"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RightHalfPlane.FinitePart](FinitePart.lean) · [RightHalfPlane.LocalFactor](LocalFactor.lean) · [PeriodLemmas.ArchimedeanEntryBound](../../PeriodLemmas/ArchimedeanEntryBound.lean) · [RightHalfPlane.ArchimedeanInvariance](ArchimedeanInvariance.lean)
 
 ## Files here
 
@@ -56,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LocalZetaFunction | 3 | [RightHalfPlane/ArchimedeanInvariance](ArchimedeanInvariance.lean) → [SchwartzBruhat/EulerProduct](../../LocalZetaFunction/SchwartzBruhat/EulerProduct.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [PaddingImage](PaddingImage.lean), imported by [
 
 [FrobeniusScaling/PaddingImage](PaddingImage.lean) → [PaddingEmbedding/BoxEmbedding](../../../Lift/NearModule/Ruzsa/PaddingEmbedding/BoxEmbedding.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PaddingImage.lean](PaddingImage.lean#L56) at line 56
+## Statement of `tilts_le_dist`
 
-~~~lean
-theorem hull_act {X : Sys Ω} (x : X.Over S.const ⊤) (a0 : ∀ i, 0 < a i) (l : 0 ≤ Λ) :
-~~~
+In this directory, [FrobeniusScaling.Heights](Heights.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L11) at line 11
+- $( x : V . \mathsf{field} \thinspace X )$
 
-~~~lean
-theorem rational_diagonal {I : Type} {𝓕 𝓖 : Varieties (fun _ : I => Ω) (Fin 2)} {s : I → ℝ} {X : I → Sys Ω} (f : ∀ n, 𝓕.term n = S.variety)
-~~~
+- $( y : V . \mathsf{field} \thinspace Y )$
+
+- $( l : 0 \le \Lambda )$
+
+The conclusion is
+
+$$
+\mathsf{tilts} \thinspace V \thinspace \Lambda \thinspace Y \le \mathsf{tilts} \thinspace V \thinspace \Lambda \thinspace X + 2 \cdot \Lambda \cdot \mathsf{dist} \thinspace X \thinspace Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tilts_le_dist
+    (x : V.field X)
+    (y : V.field Y)
+    (l : 0 ≤ Λ) :
+    tilts V Λ Y ≤ tilts V Λ X + 2 * Λ * dist X Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PaddingImage"]
+    m1["Heights"]
+    m2["Subsheaves"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[FrobeniusScaling.PaddingImage](PaddingImage.lean) · [FrobeniusScaling.Heights](Heights.lean) · [Sheaf.Subsheaves](../../../TameSystems/Sheaf/Subsheaves.lean) · [FrobeniusScaling.Main](Main.lean)
 
 ## Files here
 
@@ -58,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Heights | 2 | [FrobeniusScaling/PaddingImage](PaddingImage.lean) → [Generic/BoxCovers](../../../Heights/Frames/Exact/Filters/Generic/BoxCovers.lean) |
 | Lift | 1 | [FrobeniusScaling/PaddingImage](PaddingImage.lean) → [PaddingEmbedding/BoxEmbedding](../../../Lift/NearModule/Ruzsa/PaddingEmbedding/BoxEmbedding.lean) |
 | MainComponent | 1 | [FrobeniusScaling/PaddingImage](PaddingImage.lean) → [Ruzsa/GenericSurface](../../../MainComponent/Ruzsa/GenericSurface.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

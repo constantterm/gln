@@ -16,11 +16,47 @@ One exit from this directory is [AdditionFormula](AdditionFormula.lean), importe
 
 [FormalLogarithm/AdditionFormula](AdditionFormula.lean) → [Logarithm/DerivativeIdentity](../../RankOneSenTheory/AbelRelation/Logarithm/DerivativeIdentity.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AdditionFormula.lean](AdditionFormula.lean#L254) at line 254
+## Statement of `addTaylor_C`
 
-~~~lean
-theorem expMulLog_addition_formula (c : K) :
-~~~
+In this directory, [FormalLogarithm.AdditionFormula](AdditionFormula.lean#L114) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( a : R )$
+
+The conclusion is
+
+$$
+\mathsf{addTaylor} \thinspace ( C \thinspace a : \mathsf{MvPowerSeries} \thinspace ( \mathsf{Fin} \thinspace 1 ) \thinspace R ) = C \thinspace ( C \thinspace a )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem addTaylor_C
+    (a : R) :
+    addTaylor (C a : MvPowerSeries (Fin 1) R) = C (C a)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TaylorMapComparison"]
+    m1["AdditionFormula"]
+    m2["RestrictionCompatibility"]
+    m3["DerivativeIdentity"]
+    m4["TaylorCompatibility"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[HasseDerivatives.TaylorMapComparison](../HasseDerivatives/TaylorMapComparison.lean) · [FormalLogarithm.AdditionFormula](AdditionFormula.lean) · [RankOneTaylorMaps.RestrictionCompatibility](../RankOneTaylorMaps/RestrictionCompatibility.lean) · [Logarithm.DerivativeIdentity](../../RankOneSenTheory/AbelRelation/Logarithm/DerivativeIdentity.lean) · [LeafWitness.TaylorCompatibility](../LeafWitness/TaylorCompatibility.lean)
 
 ## Files here
 
@@ -47,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LeafWitness | 1 | [FormalLogarithm/AdditionFormula](AdditionFormula.lean) → [LeafWitness/TaylorCompatibility](../LeafWitness/TaylorCompatibility.lean) |
 | RankOneSenTheory | 1 | [FormalLogarithm/AdditionFormula](AdditionFormula.lean) → [Logarithm/DerivativeIdentity](../../RankOneSenTheory/AbelRelation/Logarithm/DerivativeIdentity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

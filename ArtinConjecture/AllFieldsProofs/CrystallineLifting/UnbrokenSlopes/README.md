@@ -16,11 +16,46 @@ One exit from this directory is [Slopes](Slopes.lean), imported by [DeformationC
 
 [UnbrokenSlopes/Slopes](Slopes.lean) → [Statements/FrobeniusOccurrence](../../DeformationComponents/Statements/FrobeniusOccurrence.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Slopes.lean](Slopes.lean#L220) at line 220
+## Statement of `normAbsoluteValue_isNonarchimedean`
 
-~~~lean
-theorem unbroken {n : ℕ} {h : Fin (n + 1) → ℤ} (w : ℕ) (hh : ∀ i j : Fin (n + 1), j.val = i.val + 1 → h j + 2 ≤ h i)
-~~~
+In this directory, [UnbrokenSlopes.Slopes](Slopes.lean#L20) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `IsNonarchimedean`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace ( \mathsf{nv} : \mathsf{AbsoluteValue} \thinspace ( \mathsf{PadicAlgCl} \thinspace p ) \thinspace \mathbb{R} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem normAbsoluteValue_isNonarchimedean :
+    IsNonarchimedean (nv : AbsoluteValue (PadicAlgCl p) ℝ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BreuilKisin<br/>CrystallineLattices"]
+    m1["Slopes"]
+    m2["Weights"]
+    m3["Statement"]
+    m4["FrobeniusOccurrence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PotentialDiagonalisability.BreuilKisinCrystallineLattices](../../../../Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean) · [UnbrokenSlopes.Slopes](Slopes.lean) · [LinearMethod.Weights](../../../SolubleLayers/LinearMethod/Weights.lean) · [CrystallineFrobenius.Statement](../../../../Reciprocity/RegularWeight/PadicHodgeTheory/CrystallineFrobenius/Statement.lean) · [Statements.FrobeniusOccurrence](../../DeformationComponents/Statements/FrobeniusOccurrence.lean)
 
 ## Files here
 
@@ -47,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 1 | [UnbrokenSlopes/Slopes](Slopes.lean) → [Statements/FrobeniusOccurrence](../../DeformationComponents/Statements/FrobeniusOccurrence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

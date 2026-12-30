@@ -16,17 +16,49 @@ One exit from this directory is [Intrinsic/FrameFlip](Intrinsic/FrameFlip.lean),
 
 [Intrinsic/FrameFlip](Intrinsic/FrameFlip.lean) → [Pascal/FramedLine](../../../Varieties/Pascal/FramedLine.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Intrinsic/FrameFlip.lean](Intrinsic/FrameFlip.lean#L94) at line 94
+## Statement of `exists_mem_logs`
 
-~~~lean
-theorem exists_flip (d : Disjoint F.sites G.sites) (p : 0 < M'.scale) (e : ε ∈ Set.Ioc 0 1) (near : |M.scale / M'.scale - 1| ≤ ε) :
-~~~
+In this subtree, [Matching.UniformTests](Matching/UniformTests.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Matching/Line/DiagonalMultiples.lean](Matching/Line/DiagonalMultiples.lean#L168) at line 168
+- $( l : a \lt a^{\prime} )$
 
-~~~lean
-theorem exists_diagonal [Nonempty κ] [Nonempty κ'] {d α β} {T : ℕ} (r : Q.Ratio d α) (r' : Q'.Ratio d β) (c : T * α < Nat.card κ) (c' : T * β < Nat.card κ') :
-~~~
+The conclusion is
+
+$$
+\exists t \in \mathsf{logs} , a \lt t \land t \lt a^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_logs
+    (l : a < a') :
+    ∃ t ∈ logs, a < t ∧ t < a'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["UniformTests"]
+    m2["Congruences"]
+    m3["Main"]
+    m4["Liouville"]
+    m5["TermRank"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TangentLine.Defs](TangentLine/Defs.lean) · [Matching.UniformTests](Matching/UniformTests.lean) · [Matching.Congruences](Matching/Congruences.lean) · [Reductions.Main](../../../Foundations/Motives/Reductions/Main.lean) · [Matching.Liouville](Matching/Liouville.lean) · [Matching.TermRank](Matching/TermRank.lean)
 
 ## Subdirectories
 
@@ -68,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Varieties | 4 | [Intrinsic/FrameFlip](Intrinsic/FrameFlip.lean) → [Pascal/FramedLine](../../../Varieties/Pascal/FramedLine.lean) |
 | Series | 2 | [PascalLine/Main](Main.lean) → [Series/Main](../Series/Main.lean) |
 | Arakelov | 1 | [Line/DiagonalMultiples](Matching/Line/DiagonalMultiples.lean) → [Places/DiagonalIdealPowers](../../../Arakelov/Places/DiagonalIdealPowers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

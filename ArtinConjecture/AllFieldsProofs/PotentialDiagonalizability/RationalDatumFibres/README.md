@@ -16,11 +16,57 @@ One exit from this directory is [FibreClass](FibreClass.lean), imported by [Pote
 
 [RationalDatumFibres/FibreClass](FibreClass.lean) → [Connection/FibresRelated](../../RankInduction/PotentialDiagonalizability/Connection/FibresRelated.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FibreClass.lean](FibreClass.lean#L15) at line 15
+## Statement of `connectsWithin_symm`
 
-~~~lean
-theorem fib51Chain (B : Base p) {E : PadicCoeffField p} [FiniteDimensional ℚ_[p] E] (ϖ : OE E) (hE : IsSplittingCoefficientField B E ϖ) (lam : SgK B.𝒦 E → Fin n → ℕ) {A : Type} [CommRing A] [Algebra ℤ_[…
-~~~
+In a related module on the import path, [Connection.Symmetry](../../RankInduction/PotentialDiagonalizability/Connection/Symmetry.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( M : \mathbf{N1} \thinspace p )$
+
+- $\lbrace \rho \thinspace \rho^{\prime} : \mathsf{LRep} \thinspace p \thinspace n \rbrace$
+
+- $( h : \mathsf{ConnectsWithin} \thinspace M \thinspace \rho \thinspace \rho^{\prime} )$
+
+Here $\mathbf{N1}$ denotes `PadicCoeffField`.
+
+The conclusion is
+
+$$
+\mathsf{ConnectsWithin} \thinspace M \thinspace \rho^{\prime} \thinspace \rho
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem connectsWithin_symm
+    (M : PadicCoeffField p)
+    {ρ ρ' : LRep p n}
+    (h : ConnectsWithin M ρ ρ') :
+    ConnectsWithin M ρ' ρ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Symmetry"]
+    m1["FibreClass"]
+    m2["Frame"]
+    m3["Approximation"]
+    m4["FibresRelated"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m0 --> m5
+```
+
+[Connection.Symmetry](../../RankInduction/PotentialDiagonalizability/Connection/Symmetry.lean) · [RationalDatumFibres.FibreClass](FibreClass.lean) · [AuxiliaryFields.Frame](../../RankInduction/PotentialDiagonalizability/AuxiliaryFields/Frame.lean) · [RationalData.Approximation](../../RankInduction/PotentialDiagonalizability/RationalData/Approximation.lean) · [Connection.FibresRelated](../../RankInduction/PotentialDiagonalizability/Connection/FibresRelated.lean) · [RationalData.Main](../../RankInduction/PotentialDiagonalizability/RationalData/Main.lean)
 
 ## Files here
 
@@ -45,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 1 | [RationalDatumFibres/FibreClass](FibreClass.lean) → [Connection/FibresRelated](../../RankInduction/PotentialDiagonalizability/Connection/FibresRelated.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

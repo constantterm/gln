@@ -16,17 +16,47 @@ One exit from this directory is [Results](Results.lean), imported by [Spectral/S
 
 [Potential/Results](Results.lean) → [SpectralParts/Tower](../SpectralParts/Tower.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Laws.lean](Laws.lean#L134) at line 134
+## Statement of `bounded`
 
-~~~lean
-theorem Pt.isKernel_min {α : Type*} [HasConst R] [TopologicalSpace α] {κ : α → Measure (Pt R)} (r : ∀ i, (κ i).Regular)
-~~~
+In this directory, [Potential.Continuous](Continuous.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Measures.lean](Measures.lean#L74) at line 74
+- $( h : \mathbf{N1} \thinspace K \thinspace u )$
 
-~~~lean
-theorem Pt.isKernel [TopologicalSpace α] {κ : α → Measure (Pt R)} (r : ∀ i, (κ i).Regular) (b : ∃ C : NNReal, ∀ i, κ i univ ≤ C)
-~~~
+Here $\mathbf{N1}$ denotes `IsContinuousPotential`.
+
+The conclusion is
+
+$$
+\exists C , \forall x \in K , u \thinspace x \le C
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bounded
+    (h : IsContinuousPotential K u) :
+    ∃ C, ∀ x ∈ K, u x ≤ C
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["Continuous"]
+    m2["Lengths"]
+    m3["Measures"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Points.Main](../Points/Main.lean) · [Potential.Continuous](Continuous.lean) · [Potential.Lengths](Lengths.lean) · [Potential.Measures](Measures.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Lattice | 1 | [Potential/Main](Main.lean) → [Lattice/Measure](../Lattice/Measure.lean) |
 | SpectralParts | 1 | [Potential/Results](Results.lean) → [SpectralParts/Tower](../SpectralParts/Tower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

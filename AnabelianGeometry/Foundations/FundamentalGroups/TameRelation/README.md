@@ -16,17 +16,62 @@ One exit from this directory is [Main](Main.lean), imported by [FundamentalGroup
 
 [TameRelation/Main](Main.lean) → [ExponentOne/GeometricPart](../ExponentOne/GeometricPart.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `valuation_le_iff_valuation_map_le₂`
 
-~~~lean
-theorem kummerTameRelation_holds : KummerTameRelation :=
-~~~
+In this directory, [TameRelation.ValuationInvariance](ValuationInvariance.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Reduction.lean](Reduction.lean#L90) at line 90
+- $\lbrace E : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem valuation_eq_one_of_pow_eq_one₁₁ {C : Type} [Field C] (s : ValuationSubring C) (r : ℕ)
-~~~
+- $[ \mathsf{Field} \thinspace E ]$
+
+- $( s : \mathbf{N1} \thinspace ( \mathsf{HE} . \mathsf{Cl} \thinspace E ) )$
+
+- $( g : \mathsf{HE} . \mathsf{GK} \thinspace E )$
+
+- $( \mathsf{hg} : \forall a , g \thinspace a \in s \leftrightarrow a \in s )$
+
+- $( x \thinspace y : \mathsf{HE} . \mathsf{Cl} \thinspace E )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+s . \mathsf{valuation} \thinspace x \le s . \mathsf{valuation} \thinspace y \leftrightarrow s . \mathsf{valuation} \thinspace ( g \thinspace x ) \le s . \mathsf{valuation} \thinspace ( g \thinspace y )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_le_iff_valuation_map_le₂
+    {E : Type}
+    [Field E]
+    (s : ValuationSubring (HE.Cl E))
+    (g : HE.GK E)
+    (hg : ∀ a, g a ∈ s ↔ a ∈ s)
+    (x y : HE.Cl E) :
+    s.valuation x ≤ s.valuation y ↔ s.valuation (g x) ≤ s.valuation (g y)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Reduction"]
+    m1["ValuationInvariance"]
+    m2["Main"]
+    m3["GeometricPart"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[TameRelation.Reduction](Reduction.lean) · [TameRelation.ValuationInvariance](ValuationInvariance.lean) · [TameRelation.Main](Main.lean) · [ExponentOne.GeometricPart](../ExponentOne/GeometricPart.lean)
 
 ## Files here
 
@@ -56,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ExponentOne | 2 | [TameRelation/Main](Main.lean) → [ExponentOne/GeometricPart](../ExponentOne/GeometricPart.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

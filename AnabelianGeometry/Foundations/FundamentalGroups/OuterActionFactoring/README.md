@@ -16,17 +16,56 @@ One exit from this directory is [FixedFieldFixing](FixedFieldFixing.lean), impor
 
 [OuterActionFactoring/FixedFieldFixing](FixedFieldFixing.lean) → [OpenSubgroupField/FixedField](../OpenSubgroupField/FixedField.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FixedFieldFixing.lean](FixedFieldFixing.lean#L18) at line 18
+## Statement of `valuation_lt_one_iff_mem_and_inv_not_mem`
 
-~~~lean
-theorem mem_of_fixes_separableFixedField {L A : Type} [Field L] [Field A] [Algebra L A] [IsAlgClosed A]
-~~~
+In this directory, [OuterActionFactoring.StabilizerTrivialOnTower](StabilizerTrivialOnTower.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Conjugation.lean](Conjugation.lean#L36) at line 36
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem galoisConjMulEquiv_cont [Algebra.IsIntegral K M] (τ : M ≃+* M) (h : KeepsBaseField (K := K) τ) :
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $( V : \mathbf{N1} \thinspace K )$
+
+- $( x : K )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+V . \mathsf{valuation} \thinspace x \lt 1 \leftrightarrow x \in V \land ( x = 0 \lor x^{-1} \notin V )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_lt_one_iff_mem_and_inv_not_mem
+    {K : Type}
+    [Field K]
+    (V : ValuationSubring K)
+    (x : K) :
+    V.valuation x < 1 ↔ x ∈ V ∧ (x = 0 ∨ x⁻¹ ∉ V)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["StabilizerTrivialOnTower"]
+    m2["StabilizerStable"]
+    m3["FrattiniInertia<br/>Characters"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[GenericTower.Basic](../GenericTower/Basic.lean) · [OuterActionFactoring.StabilizerTrivialOnTower](StabilizerTrivialOnTower.lean) · [OuterActionFactoring.StabilizerStable](StabilizerStable.lean) · [OuterActionFactoring.FrattiniInertiaCharacters](FrattiniInertiaCharacters.lean)
 
 ## Files here
 
@@ -84,5 +123,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | OpenSubgroupField | 2 | [OuterActionFactoring/FixedFieldFixing](FixedFieldFixing.lean) → [OpenSubgroupField/FixedField](../OpenSubgroupField/FixedField.lean) |
 | CuspidalInertia | 1 | [OuterActionFactoring/Conjugation](Conjugation.lean) → [CuspidalInertia/Conjugation](../CuspidalInertia/Conjugation.lean) |
 | FieldTheory | 1 | [OuterActionFactoring/FixedFieldFixing](FixedFieldFixing.lean) → [GaloisTheory/OpenSubgroupFixedFields](../../FieldTheory/GaloisTheory/OpenSubgroupFixedFields.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

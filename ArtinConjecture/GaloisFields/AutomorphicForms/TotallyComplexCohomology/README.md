@@ -16,17 +16,52 @@ One exit from this directory is [InductiveStep](InductiveStep.lean), imported by
 
 [TotallyComplexCohomology/InductiveStep](InductiveStep.lean) → [CohomologyComparison/SphericalActionPrincipalLevel](../../../AllFieldsProofs/EveryField/Automorphy/CohomologyComparison/SphericalActionPrincipalLevel.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InductiveStep.lean](InductiveStep.lean#L92) at line 92
+## Statement of `mem_prod`
 
-~~~lean
-theorem ArtinGalois.RCt.step_holds : ArtinGalois.RCt.Step := by
-~~~
+In this directory, [TotallyComplexCohomology.PrincipalLevel](PrincipalLevel.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PrincipalLevel.lean](PrincipalLevel.lean#L168) at line 168
+- $\lbrace J : \forall w : \mathsf{Pl} \thinspace E , \mathsf{Subgroup} \thinspace ( \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace ( \mathsf{Fv} \thinspace E \thinspace w ) ) \rbrace$
 
-~~~lean
-theorem sph_lev (L : Level ℂ (GLa E N)) (S : Finset (Pl E)) (h : IsProductLevelGL L S) : ∃ m : Pl E → ℕ, (∀ v ∉ S, m v = 0) ∧
-~~~
+- $\lbrace g : \mathsf{GLa} \thinspace E \thinspace N \rbrace$
+
+Here $\mathbf{N1}$ denotes `localComponentGL`.
+
+The conclusion is
+
+$$
+g \in \mathsf{prodGL} \thinspace J \leftrightarrow \forall w , \mathbf{N1} \thinspace w \thinspace g \in J \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_prod
+    {J : ∀ w : Pl E, Subgroup (GL (Fin N) (Fv E w))}
+    {g : GLa E N} :
+    g ∈ prodGL J ↔ ∀ w, localComponentGL w g ∈ J w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Integrality"]
+    m1["PrincipalLevel"]
+    m2["InductiveStep"]
+    m3["TwistedEigenvalues"]
+    m4["SphericalActionAtLevel"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Satake.Integrality](../../../../Reciprocity/RegularWeight/HeckeAlgebras/Satake/Integrality.lean) · [TotallyComplexCohomology.PrincipalLevel](PrincipalLevel.lean) · [TotallyComplexCohomology.InductiveStep](InductiveStep.lean) · [TotallyComplexCohomology.TwistedEigenvalues](TwistedEigenvalues.lean) · [CohomologyComparison.SphericalActionAtLevel](../../../AllFieldsProofs/EveryField/Automorphy/CohomologyComparison/SphericalActionAtLevel.lean)
 
 ## Files here
 
@@ -75,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TensorDecomposition | 11 | [TotallyComplexCohomology/HighestWeight](HighestWeight.lean) → [TensorDecomposition/HypothesesHold](../TensorDecomposition/HypothesesHold.lean) |
 | CohomologyOccurrence | 8 | [TotallyComplexCohomology/EigenclassExistence](EigenclassExistence.lean) → [CohomologyOccurrence/Reduction](../CohomologyOccurrence/Reduction.lean) |
 | Assembly | 6 | [TotallyComplexCohomology/HighestWeight](HighestWeight.lean) → [BaseChange/ParametersAllPlaces](../../Assembly/BaseChange/ParametersAllPlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

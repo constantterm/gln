@@ -16,17 +16,57 @@ One exit from this directory is [AdditiveFunctionForm](AdditiveFunctionForm.lean
 
 [CuspGroups/AdditiveFunctionForm](AdditiveFunctionForm.lean) → [CuspClasses/CuspClassLemmas](../../TowerBranchPoint/CuspClasses/CuspClassLemmas.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AdditiveFunctionForm.lean](AdditiveFunctionForm.lean#L21) at line 21
+## Statement of `exists_mem_ab_eq₅_atEveryPrime`
 
-~~~lean
-theorem additive_factor_through_form_atEveryPrime {X : CtxAtEveryPrime p} (M : ModAtEveryPrime X) {w : X.F → ℂ_[p]} (hwc : ContinuousOn w M.V)
-~~~
+In this directory, [CuspGroups.AdditiveFunctionForm](AdditiveFunctionForm.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PadicPowers.lean](PadicPowers.lean#L11) at line 11
+- $\lbrace X : \mathbf{N1} \thinspace p \rbrace$
 
-~~~lean
-theorem padicPowers_proof_atEveryPrime : PadicPowersAtEveryPrime p := by
-~~~
+- $( M : \mathbf{N2} \thinspace X )$
+
+- $( a : \mathsf{Fin} \thinspace M . h \to \mathbb{Z} \mathbf{N3} [ p ] )$
+
+Here $\mathbf{N1}$ denotes `CtxAtEveryPrime`, $\mathbf{N2}$ denotes `ModAtEveryPrime`, $\mathbf{N3}$ denotes `_`.
+
+The conclusion is
+
+$$
+\exists v \in M . V , M . \mathsf{ab} \thinspace v = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_ab_eq₅_atEveryPrime
+    {X : CtxAtEveryPrime p}
+    (M : ModAtEveryPrime X)
+    (a : Fin M.h → ℤ_[p]) :
+    ∃ v ∈ M.V, M.ab v = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussPointClasses"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>TowersToLine.CuspGroups.AdditiveFunctionForm"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>TowersToLine.CuspGroups.AdditiveFunctionForm"]
+    m3["Span"]
+    m4["CuspClassLemmas"]
+    m5["LatticeMapFromKernels"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[GenusZero.GaussPointClasses](../../GenusZero/GaussPointClasses.lean) · [CuspGroups.AdditiveFunctionForm](AdditiveFunctionForm.lean) · [CuspGroups.AdditiveFunctionForm](../../../../AbsoluteGrothendieckConjecture/TowersToLine/CuspGroups/AdditiveFunctionForm.lean) · [CuspGroups.Span](Span.lean) · [CuspClasses.CuspClassLemmas](../../TowerBranchPoint/CuspClasses/CuspClassLemmas.lean) · [ModulesAndCusps.LatticeMapFromKernels](../../TowerBranchPoint/ModulesAndCusps/LatticeMapFromKernels.lean)
 
 ## Files here
 
@@ -64,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TowerBranchPoint | 4 | [CuspGroups/AdditiveFunctionForm](AdditiveFunctionForm.lean) → [CuspClasses/CuspClassLemmas](../../TowerBranchPoint/CuspClasses/CuspClassLemmas.lean) |
 | Main.lean | 2 | [CuspGroups/Rank](Rank.lean) → [TowersToLine/Main](../Main.lean) |
 | GenusBound | 1 | [CuspGroups/AdditiveFunctionForm](AdditiveFunctionForm.lean) → [CuspsOfOpenSubgroups/OrbitLiftsPairingKernel](../../GenusBound/CuspsOfOpenSubgroups/OrbitLiftsPairingKernel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

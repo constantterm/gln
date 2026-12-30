@@ -16,17 +16,49 @@ One exit from this directory is [BlockMatrices](BlockMatrices.lean), imported by
 
 [MirabolicTranslates/BlockMatrices](BlockMatrices.lean) → [Factorization/Basic](../Factorization/Basic.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BlockMatrices.lean](BlockMatrices.lean#L36) at line 36
+## Statement of `lastRow_eq₂`
 
-~~~lean
-theorem main : St_blk := by
-~~~
+In this directory, [MirabolicTranslates.BlockMatrices](BlockMatrices.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwistedWeight.lean](TwistedWeight.lean#L36) at line 36
+- $( g : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace ( m + 1 ) ) \thinspace R )$
 
-~~~lean
-theorem wq (hb : St_base) {T : Finset (Pl k)} {a : G k m → ℂ} (ha : IsWhittakerWeight T a) {h₁ : G k m} (h1 : IsTrivialOffPlaces T h₁) {b : Fin m → Ad k}
-~~~
+The conclusion is
+
+$$
+\mathsf{lastRow}_{4} \thinspace g = g . \mathsf{val} \thinspace ( \mathsf{Fin} . \mathsf{last} \thinspace m )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lastRow_eq₂
+    (g : GL (Fin (m + 1)) R) :
+    lastRow₄ g = g.val (Fin.last m)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Gluing"]
+    m1["BlockMatrices"]
+    m2["BlockEntries"]
+    m3["MirabolicDecomposition"]
+    m4["Basic"]
+    m5["RowFunction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ArchimedeanConverse.Gluing](../../../ArchimedeanConverse/Gluing.lean) · [MirabolicTranslates.BlockMatrices](BlockMatrices.lean) · [Matrices.BlockEntries](../../ConverseTheoremPreliminaries/Matrices/BlockEntries.lean) · [WhittakerSums.MirabolicDecomposition](../../ConverseTheoremPreliminaries/WhittakerSums/MirabolicDecomposition.lean) · [Factorization.Basic](../Factorization/Basic.lean) · [Gluing.RowFunction](../Gluing/RowFunction.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Cutoff | 1 | [MirabolicTranslates/TwistedWeight](TwistedWeight.lean) → [Cutoff/LevelOfSum](../Cutoff/LevelOfSum.lean) |
 | Factorization | 1 | [MirabolicTranslates/BlockMatrices](BlockMatrices.lean) → [Factorization/Basic](../Factorization/Basic.lean) |
 | Transvections | 1 | [MirabolicTranslates/Main](Main.lean) → [Transvections/OnePlace](../Transvections/OnePlace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [FormLattice/Main](Main.lean) → [UnramifiedTowers/Openness](../Openness.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `lattice_of_forms_killing_kernel`
 
-~~~lean
-theorem lattice_of_forms_killing_kernel (p : ℕ) [Fact p.Prime] : AbsoluteGrothendieck.UnramifiedTowerOpen.Lat_Cut p := by
-~~~
+In this directory, [FormLattice.Main](Main.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ModuleAlgebraicPoint.lean](ModuleAlgebraicPoint.lean#L18) at line 18
+- $( p : \mathbb{N} )$
 
-~~~lean
-theorem exists_module_algebraic_point_common_kernel (hEx : GenusZeroDataExist p) {V : Subgroup X.F} (hV : IsOpen (V : Set X.F))
-~~~
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+Here $\mathbf{N1}$ denotes `AbsoluteGrothendieck`, $\mathbf{N2}$ denotes `UnramifiedTowerOpen`, $\mathbf{N3}$ denotes `Lat_Cut`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathbf{N2} . \mathbf{N3} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lattice_of_forms_killing_kernel
+    (p : ℕ)
+    [Fact p.Prime] :
+    AbsoluteGrothendieck.UnramifiedTowerOpen.Lat_Cut p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ModuleAlgebraicPoint"]
+    m1["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.UnramifiedTowers.FormLattice.Main"]
+    m2["Hypotheses"]
+    m3["FreeQuotientStatements"]
+    m4["Openness"]
+    m5["AtEveryPrime.AbsoluteGrothendieck<br/>Conjecture.UnramifiedTowers.FormLattice.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FormLattice.ModuleAlgebraicPoint](ModuleAlgebraicPoint.lean) · [FormLattice.Main](Main.lean) · [TowerBranchPoint.Hypotheses](../../TowerBranchPoint/Hypotheses.lean) · [UnramifiedTowers.FreeQuotientStatements](../FreeQuotientStatements.lean) · [UnramifiedTowers.Openness](../Openness.lean) · [FormLattice.Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/UnramifiedTowers/FormLattice/Main.lean)
 
 ## Files here
 
@@ -62,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 6 | [FormLattice/Main](Main.lean) → [FormLattice/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/UnramifiedTowers/FormLattice/Main.lean) |
 | Openness.lean | 1 | [FormLattice/Main](Main.lean) → [UnramifiedTowers/Openness](../Openness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

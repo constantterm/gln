@@ -16,17 +16,52 @@ One exit from this directory is [Places](Places.lean), imported by [SectionConje
 
 [UnramifiedOutsideS/Places](Places.lean) → [CompletionReduction/GenusSeparableConstants](../CompletionReduction/GenusSeparableConstants.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Places.lean](Places.lean#L307) at line 307
+## Statement of `red_eq_zero_iff`
 
-~~~lean
-theorem mem_unr_of_isAlgebraic (S : Set (ValuationSubring F)) {x : AlgebraicClosure F} (hx : IsAlgebraic k x) :
-~~~
+In this directory, [UnramifiedOutsideS.Places](Places.lean#L200) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MaximalUnramified.lean](MaximalUnramified.lean#L173) at line 173
+- $( \mathsf{hw} : \mathsf{IsPlace} \thinspace k \thinspace w )$
 
-~~~lean
-theorem maximal_unramified_outside_properties : U where
-~~~
+- $( x : w )$
+
+The conclusion is
+
+$$
+\mathsf{red} \thinspace \mathsf{hF} \thinspace \iota \thinspace \mathsf{hw} \thinspace x = 0 \leftrightarrow ( x : E ) \in w . \mathsf{nonunits}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem red_eq_zero_iff
+    (hw : IsPlace k w)
+    (x : w) :
+    red hF ι hw x = 0 ↔ (x : E) ∈ w.nonunits
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConjugateValuationRings"]
+    m1["Places"]
+    m2["FunctionFields"]
+    m3["MaximalUnramified"]
+    m4["InertiaAndRamification"]
+    m5["DedekindModels"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[UnramifiedOutsideS.ConjugateValuationRings](ConjugateValuationRings.lean) · [UnramifiedOutsideS.Places](Places.lean) · [Statement.FunctionFields](../Statement/FunctionFields.lean) · [UnramifiedOutsideS.MaximalUnramified](MaximalUnramified.lean) · [UnramifiedOutsideS.InertiaAndRamification](InertiaAndRamification.lean) · [UnramifiedOutsideS.DedekindModels](DedekindModels.lean)
 
 ## Files here
 
@@ -60,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FundamentalGroups | 2 | [UnramifiedOutsideS/Places](Places.lean) → [FundamentalGroups/CuspsAndCentre](../FundamentalGroups/CuspsAndCentre.lean) |
 | HypothesisComparison | 2 | [UnramifiedOutsideS/Places](Places.lean) → [HypothesisComparison/GeometricGaloisGroup](../HypothesisComparison/GeometricGaloisGroup.lean) |
 | CompletionReduction | 1 | [UnramifiedOutsideS/Places](Places.lean) → [CompletionReduction/GenusSeparableConstants](../CompletionReduction/GenusSeparableConstants.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

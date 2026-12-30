@@ -16,17 +16,51 @@ One exit from this directory is [Statement](Statement.lean), imported by [Absolu
 
 [TraceGluing/Statement](Statement.lean) → [DivisorClasses/PicardReduction](../DivisorClasses/PicardReduction.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L17) at line 17
+## Statement of `exists_comap`
 
-~~~lean
-def PropI (l : ℕ) [Fact l.Prime] {k : Type} [Field k] [NumberField k] (ε : ℕ+ → Kb k) {m : ℕ} (z : Fin (m + 2) → k)
-~~~
+In a related module on the import path, [Local.GeometricField](../../ReciprocityLaw/Local/GeometricField.lean#L99) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GroupStatements.lean](GroupStatements.lean#L9) at line 9
+- $( O : \mathbf{N1} \thinspace ( \mathbf{N2} \thinspace M ) )$
 
-~~~lean
-def AlgebraicFormsSpan : Prop := ∀ (K : Type) [Field K] (A : Type) [Ring A] [Algebra K A] [FiniteDimensional K A]
-~~~
+Here $\mathbf{N1}$ denotes `ValuationSubring`, $\mathbf{N2}$ denotes `AlgebraicClosure`.
+
+The conclusion is
+
+$$
+\exists W : \mathbf{N1} \thinspace C . \Omega , W . \mathsf{comap} \thinspace D . e . \mathsf{toRingHom} = O
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_comap
+    (O : ValuationSubring (AlgebraicClosure M)) :
+    ∃ W : ValuationSubring C.Ω, W.comap D.e.toRingHom = O
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProfiniteSurface<br/>Group.Defs"]
+    m1["GeometricField"]
+    m2["GroupStatements"]
+    m3["TraceGluing.Defs"]
+    m4["Statement"]
+    m5["RiemannExistence"]
+    m0 --> m1
+    m0 --> m2
+    m3 --> m2
+    m2 --> m4
+    m5 --> m1
+```
+
+[ProfiniteSurfaceGroup.Defs](../ProfiniteSurfaceGroup/Defs.lean) · [Local.GeometricField](../../ReciprocityLaw/Local/GeometricField.lean) · [TraceGluing.GroupStatements](GroupStatements.lean) · [TraceGluing.Defs](Defs.lean) · [TraceGluing.Statement](Statement.lean) · [Layers.RiemannExistence](../../ReciprocityLaw/Layers/RiemannExistence.lean)
 
 ## Files here
 
@@ -56,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DivisorClasses | 1 | [TraceGluing/Statement](Statement.lean) → [DivisorClasses/PicardReduction](../DivisorClasses/PicardReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

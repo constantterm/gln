@@ -16,17 +16,52 @@ One exit from this directory is [TrivialModule](TrivialModule.lean), imported by
 
 [SenOperator/TrivialModule](TrivialModule.lean) → [HodgeTateWeights/EigensectionCount](../EigensectionCount.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TrivialModule.lean](TrivialModule.lean#L58) at line 58
+## Statement of `constantCoeff_log_eq_zero`
 
-~~~lean
-theorem equivariantMapCommutesSen_proof : EquivariantMapCommutesSen p := by
-~~~
+In this directory, [SenOperator.ConstantTermRepresentation](ConstantTermRepresentation.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L32) at line 32
+- $\lbrace h : \mathbb{N} \rbrace$
 
-~~~lean
-theorem senOperator_end : End_Cut p := by
-~~~
+- $( i : \mathsf{Fin} \thinspace h )$
+
+The conclusion is
+
+$$
+\mathsf{constantCoeff} \thinspace ( \mathsf{logOneAddX}_{2} \thinspace p \thinspace i ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem constantCoeff_log_eq_zero
+    {h : ℕ}
+    (i : Fin h) :
+    constantCoeff (logOneAddX₂ p i) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["ConstantTerm<br/>Representation"]
+    m2["LogarithmUniqueness"]
+    m3["Substitution"]
+    m4["ConstantTermPolynomial"]
+    m5["EigenHomomorphisms"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[HodgeTateWeights.Statement](../Statement.lean) · [SenOperator.ConstantTermRepresentation](ConstantTermRepresentation.lean) · [PowerSeries.LogarithmUniqueness](../../OpenGroupSplitting/SenOperator/PowerSeries/LogarithmUniqueness.lean) · [FoxCalculus.Substitution](../../OpenGroupSplitting/FoxCalculus/Substitution.lean) · [SenOperator.ConstantTermPolynomial](ConstantTermPolynomial.lean) · [SenOperator.EigenHomomorphisms](EigenHomomorphisms.lean)
 
 ## Files here
 
@@ -67,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SenOperatorWeights | 3 | [SenOperator/ConstantTermRepresentation](ConstantTermRepresentation.lean) → [CocycleTwist/DifferentiableUnit](../../SenOperatorWeights/CocycleTwist/DifferentiableUnit.lean) |
 | EigensectionCount.lean | 2 | [SenOperator/Main](Main.lean) → [HodgeTateWeights/EigensectionCount](../EigensectionCount.lean) |
 | AllJets | 1 | [SenOperator/ConstantTermRepresentation](ConstantTermRepresentation.lean) → [VanishingOrder/OrderPreservation](../../AllJets/VanishingOrder/OrderPreservation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

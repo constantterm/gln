@@ -16,17 +16,48 @@ One exit from this directory is [Rescaling](Rescaling.lean), imported by [MainTh
 
 [TestFunctionals/Rescaling](Rescaling.lean) → [MainTheorem/FarTestBounds](../../MainTheorem/FarTestBounds.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Rescaling.lean](Rescaling.lean#L9) at line 9
+## Statement of `apart_comm`
 
-~~~lean
-theorem Frame.Bounds.smul {w τ A C} {c : ι → ℝ} (h : F.Bounds w τ A) (pos : 0 < C) (le : ∀ n, |c n| ≤ C) : F.Bounds w (fun n => c n • τ n) (C * A) :=
-~~~
+In this directory, [TestFunctionals.FlawBoundOnRay](FlawBoundOnRay.lean#L100) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L36) at line 36
+- $( w \thinspace g )$
 
-~~~lean
-theorem _root_.FormsAsCovers.Summit.Products.Lat.move_lt_half : (Rough.exists_move d).choose < half d :=
-~~~
+- $( Z \thinspace Z^{\prime} : E . \mathsf{Sub} )$
+
+The conclusion is
+
+$$
+\mathsf{apart} \thinspace w \thinspace g \thinspace Z \thinspace Z^{\prime} = \mathsf{apart} \thinspace w \thinspace g \thinspace Z^{\prime} \thinspace Z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem apart_comm
+    (w g)
+    (Z Z' : E.Sub) :
+    apart w g Z Z' = apart w g Z' Z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RowsAboveInterval"]
+    m1["FlawBoundOnRay"]
+    m2["AdditivityLimits"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[TestFunctionals.RowsAboveInterval](RowsAboveInterval.lean) · [TestFunctionals.FlawBoundOnRay](FlawBoundOnRay.lean) · [TestFunctionals.AdditivityLimits](AdditivityLimits.lean) · [TestFunctionals.Main](Main.lean)
 
 ## Files here
 
@@ -64,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Defs.lean | 1 | [TestFunctionals/Defs](Defs.lean) → [Products/Defs](../Defs.lean) |
 | FibreFiltration | 1 | [TestFunctionals/Main](Main.lean) → [FibreFiltration/FaultsAlongMaps](../FibreFiltration/FaultsAlongMaps.lean) |
 | Fibres | 1 | [TestFunctionals/Defs](Defs.lean) → [FarTests/FrameExtension](../../Fibres/FarTests/FrameExtension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

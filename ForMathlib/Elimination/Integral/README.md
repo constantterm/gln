@@ -16,17 +16,50 @@ One exit from this directory is [Denominator](Denominator.lean), imported by [Al
 
 [Integral/Denominator](Denominator.lean) → [SmallTraceModel/SmallGenerator](../../../Reciprocity/FontaineMazur/DeRham/Algebraic/SmallTraceModel/SmallGenerator.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Denominator.lean](Denominator.lean#L45) at line 45
+## Statement of `_root_.AlgebraicIndependent.exists_aeval_eq_of_isIntegral`
 
-~~~lean
-theorem IsSmallFamily.exists_integralGrowth_natCast_mul {ξ : ι → K} {t : τ → K}
-~~~
+In this directory, [Integral.Growth](Growth.lean#L385) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Growth.lean](Growth.lean#L409) at line 409
+- $( \mathsf{integral} : \mathsf{IsIntegral} \thinspace ( \mathsf{Algebra} . \mathsf{adjoin} \thinspace \mathbb{Z} \thinspace ( \mathsf{range} \thinspace t ) ) \thinspace a )$
 
-~~~lean
-theorem mem_smallRoots {σ : GrowthScale} {s : ℕ} (card_le : Fintype.card ι ≤ σ.dim s)
-~~~
+- $( \mathsf{mem} : a \in \mathsf{adjoin} \thinspace \mathbb{Q} \thinspace ( \mathsf{range} \thinspace t ) )$
+
+The conclusion is
+
+$$
+\exists P : \mathsf{MvPolynomial} \thinspace \iota \thinspace \mathbb{Z} , \mathsf{aeval} \thinspace t \thinspace P = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem _root_.AlgebraicIndependent.exists_aeval_eq_of_isIntegral
+    (integral : IsIntegral (Algebra.adjoin ℤ (range t)) a)
+    (mem : a ∈ adjoin ℚ (range t)) :
+    ∃ P : MvPolynomial ι ℤ, aeval t P = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LemmasPart03"]
+    m1["Integral.Growth"]
+    m2["Norm.Growth"]
+    m3["Normalization"]
+    m4["Denominator"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Compatibility02.LemmasPart03](../../Compatibility02/LemmasPart03.lean) · [Integral.Growth](Growth.lean) · [Norm.Growth](../../Polynomial/Norm/Growth.lean) · [IntegralClosure.Normalization](../../Valuation/IntegralClosure/Normalization.lean) · [Integral.Denominator](Denominator.lean)
 
 ## Files here
 
@@ -56,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Reciprocity | 1 | [Integral/Denominator](Denominator.lean) → [SmallTraceModel/SmallGenerator](../../../Reciprocity/FontaineMazur/DeRham/Algebraic/SmallTraceModel/SmallGenerator.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

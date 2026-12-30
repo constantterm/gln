@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/JetT
 
 [MeetLift/Main](Main.lean) → [JetTheory/MeetLift](../MeetLift.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L64) at line 64
+## Statement of `exists_frame_add`
 
-~~~lean
-theorem lift_meet (hc : c ≠ 0) (le : c ≤ ϱ) (hβ : ∀ μ, β μ ≤ ϱ) (supp : ∀ μ ∉ win η l, β μ = 0) :
-~~~
+In this directory, [MeetLift.LowerBound](LowerBound.lean#L75) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L113) at line 113
+- $\lbrace m : \mathbb{N} \rbrace$
 
-~~~lean
-theorem dRay_cancel {Z : NameSampleSpace → Γ} {Z' : NameSampleSpace → Δ} (h : Indep Z' Z) {Ξ Ξ' x y : W.M.F} (hN : InInvariantPolarCone Ξ') (hΞ' : Fix Z' Ξ')
-~~~
+- $( \mathsf{hm} : m \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `FinitaryGLZModPow`.
+
+The conclusion is
+
+$$
+\exists g : \mathbf{N1} \thinspace p \thinspace j , \mathsf{fr} \thinspace g \thinspace 0 = \mathsf{eA} \thinspace 0 + \mathsf{eA} \thinspace m \land \mathsf{fr} \thinspace g \thinspace m = \mathsf{eA} \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_frame_add
+    {m : ℕ}
+    (hm : m ≠ 0) :
+    ∃ g : FinitaryGLZModPow p j, fr g 0 = eA 0 + eA m ∧ fr g m = eA m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UpperBound"]
+    m1["LowerBound"]
+    m2["LiftLabels"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[MeetLift.UpperBound](UpperBound.lean) · [MeetLift.LowerBound](LowerBound.lean) · [JetTheory.LiftLabels](../LiftLabels.lean) · [MeetLift.Main](Main.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | WittJets | 2 | [MeetLift/Basic](Basic.lean) → [ExactJets/JetProjection](../../WittJets/ExactJets/JetProjection.lean) |
 | MeetLift.lean | 1 | [MeetLift/Main](Main.lean) → [JetTheory/MeetLift](../MeetLift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

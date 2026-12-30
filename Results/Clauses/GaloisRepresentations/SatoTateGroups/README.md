@@ -16,17 +16,51 @@ One exit from this directory is [AlgebraicSubgroup](AlgebraicSubgroup.lean), imp
 
 [SatoTateGroups/AlgebraicSubgroup](AlgebraicSubgroup.lean) → [SatoTateConjugacy/Main](../SatoTateConjugacy/Main.lean) → [Results/Main](../../../Main.lean) → [Results/All](../../../All.lean)
 
-From [AlgebraicSubgroup.lean](AlgebraicSubgroup.lean#L68) at line 68
+## Statement of `isCharacter_iff`
 
-~~~lean
-theorem s_down : St_generic → St_dense → St_near → St_fill → St_down := by
-~~~
+In this directory, [SatoTateGroups.ConjugacyClassBijection](ConjugacyClassBijection.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DirectSums.lean](DirectSums.lean#L44) at line 44
+- $\lbrace f : G \to \mathbb{C} \rbrace$
 
-~~~lean
-theorem s_blocks (G : St_generic) : St_blocks := fun D k _ n m ρ τ => by
-~~~
+Here $\mathbf{N1}$ denotes `IsUnitaryRepCharacter`.
+
+The conclusion is
+
+$$
+\mathsf{IsCharacter} \thinspace f \leftrightarrow \mathbf{N1} \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isCharacter_iff
+    {f : G → ℂ} :
+    IsCharacter f ↔ IsUnitaryRepCharacter f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Steps"]
+    m1["ConjugacyClassBijection"]
+    m2["FirstPart"]
+    m3["LieQuotients"]
+    m4["Main"]
+    m5["CompactSubgroups"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SatoTateGroups.Steps](Steps.lean) · [SatoTateGroups.ConjugacyClassBijection](ConjugacyClassBijection.lean) · [LanglandsGroupUniqueness.FirstPart](../../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/LanglandsGroupUniqueness/FirstPart.lean) · [LanglandsGroupUniqueness.LieQuotients](../../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/LanglandsGroupUniqueness/LieQuotients.lean) · [SatoTateGroups.Main](Main.lean) · [SatoTateIndependence.CompactSubgroups](../../../AllFields/SatoTateIndependence/CompactSubgroups.lean)
 
 ## Files here
 
@@ -89,5 +123,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SatoTateConjugacy | 13 | [SatoTateGroups/AlgebraicSubgroup](AlgebraicSubgroup.lean) → [SatoTateConjugacy/Main](../SatoTateConjugacy/Main.lean) |
 | AllFields | 11 | [SatoTateGroups/ImageClosureProjections](ImageClosureProjections.lean) → [SatoTateIndependence/Assembly](../../../AllFields/SatoTateIndependence/Assembly.lean) |
 | AutomorphicForms | 1 | [SatoTateGroups/Main](Main.lean) → [TwistedDescent/TateTheorem](../../AutomorphicForms/TwistedDescent/TateTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

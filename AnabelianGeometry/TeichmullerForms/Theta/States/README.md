@@ -16,17 +16,59 @@ One exit from this directory is [Main](Main.lean), imported by [Theta/Lagrangian
 
 [States/Main](Main.lean) → [LagrangianHalf/Main](../LagrangianHalf/Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L25) at line 25
+## Statement of `closedBall_subset_of_mem`
 
-~~~lean
-theorem exists_degeneration {ι κ k : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [Semiring k]
-~~~
+In this directory, [States.Basic](Basic.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L9) at line 9
+- $[ \mathbf{N1} \thinspace E ]$
 
-~~~lean
-def IsDiffuse (K : Type*) {E : Type*} [NormedField K] [NormedAddCommGroup E] [NormedSpace K E]
-~~~
+- $\lbrace x \thinspace y : E \rbrace$
+
+- $\lbrace r \thinspace R : \mathbb{R} \rbrace$
+
+- $( h : x \in \mathsf{closedBall} \thinspace y \thinspace R )$
+
+- $( \mathsf{hr} : r \le R )$
+
+Here $\mathbf{N1}$ denotes `IsUltrametricDist`.
+
+The conclusion is
+
+$$
+\mathsf{closedBall} \thinspace x \thinspace r \subseteq \mathsf{closedBall} \thinspace y \thinspace R
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem closedBall_subset_of_mem
+    [IsUltrametricDist E]
+    {x y : E}
+    {r R : ℝ}
+    (h : x ∈ closedBall y R)
+    (hr : r ≤ R) :
+    closedBall x r ⊆ closedBall y R
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Basic"]
+    m2["Blowup"]
+    m3["TilingsPadicDigits"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[States.Defs](Defs.lean) · [States.Basic](Basic.lean) · [States.Blowup](Blowup.lean) · [LagrangianHalf.TilingsPadicDigits](../LagrangianHalf/TilingsPadicDigits.lean)
 
 ## Files here
 
@@ -56,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LagrangianHalf | 2 | [States/Main](Main.lean) → [LagrangianHalf/Main](../LagrangianHalf/Main.lean) |
 | Nilsequences | 2 | [States/Defs](Defs.lean) → [Nilsequences/Mixtures](../Nilsequences/Mixtures.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

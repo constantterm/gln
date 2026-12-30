@@ -16,17 +16,46 @@ One exit from this directory is [Part01](Part01.lean), imported by [IrreducibleL
 
 [Weights/Part01](Part01.lean) → [Automorphisms/InnerModuloSubgroup](../Automorphisms/InnerModuloSubgroup.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L6) at line 6
+## Statement of `inertiaCharacterCriterion_and_example_and_proP`
 
-~~~lean
-theorem g0_holds : ProPGrothendieck.IR.G0 := by
-~~~
+In this directory, [Weights.Main](Main.lean#L12) gives the following theorem. Section variables and instances remain in scope.
 
-From [FiniteIndexSubgroups.lean](FiniteIndexSubgroups.lean#L46) at line 46
+Here $\mathbf{N1}$ denotes `InertiaCharacterCriterion`, $\mathbf{N2}$ denotes `InertiaCharacterExample`, $\mathbf{N3}$ denotes `InertiaCharacterProPCriterion`.
 
-~~~lean
-theorem inertiaCharacterCriterion_of (g0 : ProPGrothendieck.IR.G0) (fi : ProPGrothendieck.IR.IrreducibleLayersFiniteIndex) (hj : ProPGrothendieck.IR.InertiaCharacterExtendsGlobally) (zc : ProPGrothendie…
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \land \mathbf{N2} \land \mathbf{N3}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inertiaCharacterCriterion_and_example_and_proP :
+    InertiaCharacterCriterion ∧ InertiaCharacterExample ∧ InertiaCharacterProPCriterion
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["Weights.Main"]
+    m2["FiniteIndexSubgroups"]
+    m3["Part03"]
+    m4["FrattiniDescent.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Weights.Part01](Part01.lean) · [Weights.Main](Main.lean) · [Weights.FiniteIndexSubgroups](FiniteIndexSubgroups.lean) · [Weights.Part03](Part03.lean) · [FrattiniDescent.Main](../FrattiniDescent/Main.lean)
 
 ## Files here
 
@@ -65,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InfiniteGeometricImage | 3 | [Weights/Part03](Part03.lean) → [InfiniteGeometricImage/CriterionAssembly](../../InfiniteGeometricImage/CriterionAssembly.lean) |
 | FrattiniDescent | 1 | [Weights/Main](Main.lean) → [FrattiniDescent/Main](../FrattiniDescent/Main.lean) |
 | IrreducibleLayer | 1 | [Weights/Part03](Part03.lean) → [IrreducibleLayer/FiniteIndexMain](../IrreducibleLayer/FiniteIndexMain.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

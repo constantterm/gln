@@ -16,17 +16,52 @@ One exit from this directory is [Part01](Part01.lean), imported by [AutomorphicF
 
 [RealQuadraticModularity/Part01](Part01.lean) → [ProModularity/Shifts](../../AutomorphicForms/ProModularity/Shifts.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L12) at line 12
+## Statement of `isDomain_mvPowerSeries₂`
 
-~~~lean
-def TotallyRealModularFormProperty : Prop := ∀ (F : Type) [Field F] [NumberField F], IsTotallyReal F → 2 ≤ Module.finrank ℚ F →
-~~~
+In a related module on the import path, [ModularFunctions.QuasimodularAlgebraicity](../../AutomorphicForms/ModularFunctions/QuasimodularAlgebraicity.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LevelGamma1.lean](LevelGamma1.lean#L13) at line 13
+- $( \sigma \thinspace K : \mathsf{Type} )$
 
-~~~lean
-def G1 (W' : Subgroup (HE.GK ℚ)) [NumberField (Fx W')] (𝔱 : Ideal (𝓞 (Fx W'))) (M : ℕ)
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+The conclusion is
+
+$$
+\mathsf{IsDomain} \thinspace ( \mathsf{MvPowerSeries} \thinspace \sigma \thinspace K )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isDomain_mvPowerSeries₂
+    (σ K : Type)
+    [Field K] :
+    IsDomain (MvPowerSeries σ K)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PoissonSummation"]
+    m1["QuasimodularAlgebraicity"]
+    m2["LatticesAndSeries"]
+    m3["Basic"]
+    m4["GroupAction"]
+    m5["LatticeNeighbours"]
+    m0 --> m1
+    m0 --> m2
+    m3 --> m2
+    m4 --> m2
+    m2 --> m5
+```
+
+[ModularFunctions.PoissonSummation](../../AutomorphicForms/ModularFunctions/PoissonSummation.lean) · [ModularFunctions.QuasimodularAlgebraicity](../../AutomorphicForms/ModularFunctions/QuasimodularAlgebraicity.lean) · [RealQuadraticModularity.LatticesAndSeries](LatticesAndSeries.lean) · [RealQuadraticModularity.Basic](Basic.lean) · [RealQuadraticModularity.GroupAction](GroupAction.lean) · [RealQuadraticModularity.LatticeNeighbours](LatticeNeighbours.lean)
 
 ## Files here
 
@@ -60,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 2 | [RealQuadraticModularity/Part01](Part01.lean) → [ProModularity/Shifts](../../AutomorphicForms/ProModularity/Shifts.lean) |
 | GaloisRepresentations | 1 | [RealQuadraticModularity/LevelGamma1](LevelGamma1.lean) → [CompatibleSystems/GoodPrimes](../../GaloisRepresentations/CompatibleSystems/GoodPrimes.lean) |
 | HeckeCongruence | 1 | [RealQuadraticModularity/LatticesAndSeries](LatticesAndSeries.lean) → [HeckeCongruence/HeckeRecursion](../HeckeCongruence/HeckeRecursion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,73 @@ One exit from this directory is [FreeBases](FreeBases.lean), imported by [Closed
 
 [WeightOneOccurrence/FreeBases](FreeBases.lean) → [ModuleJets/Main](../../ClosedSurfaceGroups/ModuleJets/Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FreeBases.lean](FreeBases.lean#L46) at line 46
+## Statement of `magnus_length_one_add`
 
-~~~lean
-theorem markedGroup_basicProperties_holds : AbsoluteGrothendieck.SenSplittingMarkedGroup.BasicProperties₂ p := by
-~~~
+In this directory, [WeightOneOccurrence.TwoCusps](TwoCusps.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TateVanishing.lean](TateVanishing.lean#L12) at line 12
+- $\lbrace V : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem tateTwistNoInvariants_holds : AbsoluteGrothendieck.SenSplittingMarkedGroup.TateTwistNoInvariants p := by
-~~~
+- $[ \mathsf{Group} \thinspace V ]$
+
+- $[ \mathbf{N1} \thinspace V ]$
+
+- $\lbrace R : \mathbb{N} \rbrace$
+
+- $\lbrace b : \mathsf{Fin} \thinspace R \to ( \top : \mathsf{Subgroup} \thinspace V ) \rbrace$
+
+- $\lbrace \mu : V \to \mathsf{List} \thinspace ( \mathsf{Fin} \thinspace R ) \to \mathbb{Z} \mathbf{N2} [ p ] \rbrace$
+
+$$
+( h \mu : \mathsf{IsMagnusSeries}_{2} \thinspace p \thinspace b \thinspace \mu )
+$$
+
+- $( i : \mathsf{Fin} \thinspace R )$
+
+- $( u \thinspace v : V )$
+
+Here $\mathbf{N1}$ denotes `TopologicalSpace`, $\mathbf{N2}$ denotes `_`.
+
+The conclusion is
+
+$$
+\mu \thinspace ( u \cdot v ) \thinspace [ i ] = \mu \thinspace u \thinspace [ i ] + \mu \thinspace v \thinspace [ i ]
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem magnus_length_one_add
+    {V : Type}
+    [Group V]
+    [TopologicalSpace V]
+    {R : ℕ}
+    {b : Fin R → (⊤ : Subgroup V)}
+    {μ : V → List (Fin R) → ℤ_[p]}
+    (hμ : IsMagnusSeries₂ p b μ)
+    (i : Fin R)
+    (u v : V) :
+    μ (u * v) [i] = μ u [i] + μ v [i]
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Existence"]
+    m1["TwoCusps"]
+    m2["HodgeTateStatements"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[MagnusExpansion.Existence](../../SenOperatorBound/MagnusExpansion/Existence.lean) · [WeightOneOccurrence.TwoCusps](TwoCusps.lean) · [OpenGroupSplitting.HodgeTateStatements](../HodgeTateStatements.lean) · [WeightOneOccurrence.Main](Main.lean)
 
 ## Files here
 
@@ -63,5 +119,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedSurfaceGroups | 4 | [WeightOneOccurrence/FreeBases](FreeBases.lean) → [ModuleJets/Main](../../ClosedSurfaceGroups/ModuleJets/Main.lean) |
 | Assembly | 3 | [WeightOneOccurrence/FreeBases](FreeBases.lean) → [Assembly/Splitting](../Assembly/Splitting.lean) |
 | AtEveryPrime | 3 | [WeightOneOccurrence/TateVanishing](TateVanishing.lean) → [WeightOneOccurrence/TateVanishing](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/OpenGroupSplitting/WeightOneOccurrence/TateVanishing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

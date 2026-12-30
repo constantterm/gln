@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AdicConstants/La
 
 [Embedding/Main](Main.lean) → [LargeMatrices/AllNumberFields](../../../../MaassForms/AdicConstants/LargeMatrices/AllNumberFields.lean) → … 2 modules … → [Results/Definitions](../../../../../Results/Definitions.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L101) at line 101
+## Statement of `mem_fibre`
 
-~~~lean
-theorem Base.eventually_theta (B : Base L) : ∀ᶠ c in atTop, ∀ {𝒰} {L' : Lin} [World L'] (Λ : ModelUltralimit 𝒰 (fun _ => L) c L'),
-~~~
+In this directory, [Embedding.Matrices](Matrices.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Matrices.lean](Matrices.lean#L65) at line 65
+- $\lbrace u \thinspace v \rbrace$
 
-~~~lean
-theorem limit_matrices {𝒰 c} {L' : Lin} [World L'] (Λ : ModelUltralimit 𝒰 L c L') (hc : ∀ n, finrank ℚ (layer n) / finrank ℚ K = c n) :
-~~~
+The conclusion is
+
+$$
+v \in \mathsf{fibre} \thinspace i \thinspace n \thinspace u \leftrightarrow \mathsf{below} \thinspace i \thinspace v = u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_fibre
+    {u v} :
+    v ∈ fibre i n u ↔ below i v = u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Matrices"]
+    m2["Limit"]
+    m3["SubfieldMatrices"]
+    m4["Main"]
+    m5["SpecialPoints"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Embedding.Defs](Defs.lean) · [Embedding.Matrices](Matrices.lean) · [Embedding.Limit](Limit.lean) · [Embedding.SubfieldMatrices](SubfieldMatrices.lean) · [Embedding.Main](Main.lean) · [GenericPoints.SpecialPoints](../../../../SteinbergRankThree/Descent/RuledSurface/Packings/GenericPoints/SpecialPoints.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Motives | 2 | [Embedding/Main](Main.lean) → [BaseExistence/SelectedPrimes](../../../../../Motives/AbelianVarieties/BaseExistence/SelectedPrimes.lean) |
 | SteinbergRankThree | 2 | [Embedding/Matrices](Matrices.lean) → [GenericPoints/SpecialPoints](../../../../SteinbergRankThree/Descent/RuledSurface/Packings/GenericPoints/SpecialPoints.lean) |
 | Main.lean | 1 | [Embedding/Main](Main.lean) → [NumberFields/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

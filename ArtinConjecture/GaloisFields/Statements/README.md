@@ -16,17 +16,52 @@ One exit from this directory is [MainTheorems/ArtinDedekind](MainTheorems/ArtinD
 
 [MainTheorems/ArtinDedekind](MainTheorems/ArtinDedekind.lean) → [EveryField/Statement](../../AllFields/EveryField/Statement.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [MainTheorems/ArtinDedekind.lean](MainTheorems/ArtinDedekind.lean#L9) at line 9
+## Statement of `stable_of_finiteGalois`
 
-~~~lean
-def ArtinAll : Prop := ∀ (F L : Type) [Field F] [NumberField F] [Field L] [Algebra F L] [IsGalois F L]
-~~~
+In this subtree, [GlobalData.SmallerField](GlobalData/SmallerField.lean#L147) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaloisDeformations/CrystallineLiftingRings.lean](GaloisDeformations/CrystallineLiftingRings.lean#L30) at line 30
+- $( \mathsf{L0} : \mathsf{Fld} )$
 
-~~~lean
-structure CrysRing (E : Cf p) (k : Fld) (P : Ideal Zb) (h : HodgeTateWeightFamily p) (R : CompleteNoetherianLocalAlgebra E) (ρ : Rep n R.R) (I : Ideal R.R) :
-~~~
+- $( \mathsf{hL0} : \mathsf{FinGal} \thinspace \mathsf{L0} )$
+
+The conclusion is
+
+$$
+\forall g : \mathsf{AbsGaloisRat} , \forall x \in \mathsf{L0} , g \thinspace x \in \mathsf{L0}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem stable_of_finiteGalois
+    (L0 : Fld)
+    (hL0 : FinGal L0) :
+    ∀ g : AbsGaloisRat, ∀ x ∈ L0, g x ∈ L0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CrystallineLiftingRings"]
+    m1["SmallerField"]
+    m2["GoodPoints"]
+    m3["Basic"]
+    m4["CMField"]
+    m5["DerivedSeries"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GaloisDeformations.CrystallineLiftingRings](GaloisDeformations/CrystallineLiftingRings.lean) · [GlobalData.SmallerField](GlobalData/SmallerField.lean) · [Families.GoodPoints](Families/GoodPoints.lean) · [GlobalData.Basic](GlobalData/Basic.lean) · [AuxiliaryData.CMField](../NumberFields/AuxiliaryData/CMField.lean) · [AuxiliaryData.DerivedSeries](../NumberFields/AuxiliaryData/DerivedSeries.lean)
 
 ## Subdirectories
 
@@ -157,5 +192,3 @@ structure CrysRing (E : Cf p) (k : Fld) (P : Ideal Zb) (h : HodgeTateWeightFamil
 | LFunctions | 382 | [BaseChange/ConverseTheorem](BaseChange/ConverseTheorem.lean) → [ConverseTheorem/RankTwo](../LFunctions/ConverseTheorem/RankTwo.lean) |
 | GaloisRepresentations | 282 | [BaseChange/ArtinInduction](BaseChange/ArtinInduction.lean) → [ArtinInduction/Main](../GaloisRepresentations/ArtinInduction/Main.lean) |
 | SolubleLayers | 220 | [LocalConstants/InducedCharacterStatements](LocalConstants/InducedCharacterStatements.lean) → [AutomorphicFamilies/WeilTraceSum](../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/WeilTraceSum.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

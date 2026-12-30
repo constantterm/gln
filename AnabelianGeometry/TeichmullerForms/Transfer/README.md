@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AnabelianGeometr
 
 [Transfer/Main](Main.lean) → [TeichmullerForms/Assembly](../Assembly.lean) → [TeichmullerForms/Main](../Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L24) at line 24
+## Statement of `exists_ratCast_le_size`
 
-~~~lean
-theorem transferTheorem : TransferTheorem p := by
-~~~
+In this directory, [Transfer.Norms](Norms.lean#L346) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Analytic/Skoda.lean](Analytic/Skoda.lean#L153) at line 153
+- $( q : \mathbb{Q} )$
 
-~~~lean
-theorem skoda : Skoda F := by
-~~~
+The conclusion is
+
+$$
+\exists n , \forall v , \mathsf{IsStandard} \thinspace v \to v \thinspace q \le \mathsf{size} \thinspace v \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ratCast_le_size
+    (q : ℚ) :
+    ∃ n, ∀ v, IsStandard v → v q ≤ size v n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Charts"]
+    m1["Norms"]
+    m2["Places"]
+    m3["Density"]
+    m4["Fibre"]
+    m5["Affine"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Transfer.Charts](Charts.lean) · [Transfer.Norms](Norms.lean) · [Transfer.Places](Places.lean) · [Bounded.Density](../Moduli/Bounded/Density.lean) · [FibreSeparation.Fibre](FibreSeparation/Fibre.lean) · [Analytic.Affine](Analytic/Affine.lean)
 
 ## Subdirectories
 
@@ -93,5 +125,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Hecke | 5 | [Transfer/Charts](Charts.lean) → [Hecke/ComplexPoints](../Hecke/ComplexPoints.lean) |
 | Prym | 4 | [Transfer/Charts](Charts.lean) → [Prym/Compactification](../Prym/Compactification.lean) |
 | Siegel | 2 | [Transfer/Norms](Norms.lean) → [Siegel/Sections](../Siegel/Sections.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

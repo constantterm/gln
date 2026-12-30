@@ -16,17 +16,48 @@ One exit from this directory is [LevelThree](LevelThree.lean), imported by [ProP
 
 [LegendreFamily/LevelThree](LevelThree.lean) → [Bound/Base](../../../../../AnabelianGeometry/ProPReciprocityLaw/Bound/Base.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LevelThree.lean](LevelThree.lean#L52) at line 52
+## Statement of `sharp`
 
-~~~lean
-theorem head : MumfordTateTateForms.LG.Head := head_of sharp member
-~~~
+In this directory, [LegendreFamily.LevelThree](LevelThree.lean#L50) gives the following theorem. Section variables and instances remain in scope.
 
-From [Membership.lean](Membership.lean#L21) at line 21
+Here $\mathbf{N1}$ denotes `MumfordTateTateForms`.
 
-~~~lean
-theorem legendre_membership_holds : LegendreMembership := legendre_class_membership_of legendre_moebius transport_properties valueStatement_holds sheet_transport (isogeny_step_of_moebius_of_velu legendr…
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} . \mathsf{LG} . \mathsf{Sharp} \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sharp :
+    MumfordTateTateForms.LG.Sharp 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Inputs"]
+    m1["LevelThree"]
+    m2["SharpFromTies"]
+    m3["Ties"]
+    m4["Base"]
+    m5["BaseOver<br/>TranscendentalPoint"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PeriodBound.Inputs](../PeriodBound/Inputs.lean) · [LegendreFamily.LevelThree](LevelThree.lean) · [PeriodBound.SharpFromTies](../PeriodBound/SharpFromTies.lean) · [PeriodBound.Ties](../PeriodBound/Ties.lean) · [Bound.Base](../../../../../AnabelianGeometry/ProPReciprocityLaw/Bound/Base.lean) · [PeriodBound.BaseOverTranscendentalPoint](../PeriodBound/BaseOverTranscendentalPoint.lean)
 
 ## Files here
 
@@ -57,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | PeriodBound | 2 | [LegendreFamily/LevelThree](LevelThree.lean) → [PeriodBound/BaseOverTranscendentalPoint](../PeriodBound/BaseOverTranscendentalPoint.lean) |
 | AnabelianGeometry | 1 | [LegendreFamily/LevelThree](LevelThree.lean) → [Bound/Base](../../../../../AnabelianGeometry/ProPReciprocityLaw/Bound/Base.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

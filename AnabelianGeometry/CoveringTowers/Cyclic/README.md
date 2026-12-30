@@ -16,17 +16,49 @@ One exit from this directory is [BrauerCharts](BrauerCharts.lean), imported by [
 
 [Cyclic/BrauerCharts](BrauerCharts.lean) → [Metabelian/Uniqueness](../Metabelian/Uniqueness.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [BrauerCharts.lean](BrauerCharts.lean#L251) at line 251
+## Statement of `exists_inverse`
 
-~~~lean
-theorem exists_cochain {u : ι → ι → V} (hu : ∀ α β, residue V (u α β) = 1)
-~~~
+In this directory, [Cyclic.BrauerCharts](BrauerCharts.lean#L83) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L19) at line 19
+- $( \mathsf{hf} : \mathsf{IsUnit} \thinspace ( \mathsf{algebraMap} \thinspace S \thinspace V \thinspace f ) )$
 
-~~~lean
-theorem cyclicStep : CyclicStep := by
-~~~
+The conclusion is
+
+$$
+\exists u \in \mathsf{chart} \thinspace V \thinspace t \thinspace f , \mathsf{algebraMap} \thinspace S \thinspace V \thinspace f \cdot u = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_inverse
+    (hf : IsUnit (algebraMap S V f)) :
+    ∃ u ∈ chart V t f, algebraMap S V f * u = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BrauerDefs"]
+    m1["BrauerCharts"]
+    m2["Cech"]
+    m3["BrauerLifting"]
+    m4["BrauerSections"]
+    m5["Uniqueness"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Cyclic.BrauerDefs](BrauerDefs.lean) · [Cyclic.BrauerCharts](BrauerCharts.lean) · [Algebra.Cech](../Algebra/Cech.lean) · [Cyclic.BrauerLifting](BrauerLifting.lean) · [Cyclic.BrauerSections](BrauerSections.lean) · [Metabelian.Uniqueness](../Metabelian/Uniqueness.lean)
 
 ## Files here
 
@@ -103,5 +135,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Exact | 1 | [Cyclic/BrauerCharts](BrauerCharts.lean) → [Twist/Main](../Exact/Twist/Main.lean) |
 | Generic | 1 | [Cyclic/Main](Main.lean) → [Generic/Realization](../Generic/Realization.lean) |
 | Metabelian | 1 | [Cyclic/BrauerCharts](BrauerCharts.lean) → [Metabelian/Uniqueness](../Metabelian/Uniqueness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

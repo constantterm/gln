@@ -16,17 +16,50 @@ One exit from this directory is [Orbit](Orbit.lean), imported by [QuaternionForm
 
 [Valuation/Orbit](Orbit.lean) → [Completion/Crossings](../Crossings.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Orbit.lean](Orbit.lean#L112) at line 112
+## Statement of `len_eq_zero`
 
-~~~lean
-theorem IsCentre.scale (h : IsCentre o x) (p : 0 < c) : IsCentre o (x.scale c) :=
-~~~
+In this directory, [Valuation.Proportional](Proportional.lean#L93) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Germ.lean](Germ.lean#L119) at line 119
+- $\lbrace x : \mathsf{Pt} \thinspace R \rbrace$
 
-~~~lean
-theorem len_of (Γ : Ideals α) (A : o.Germ) (P) : Len ⊤ (Γ.of P A.y A.origin) = green Γ o P A.y.hom.pt := by
-~~~
+- $\lbrace a \rbrace$
+
+The conclusion is
+
+$$
+x . \mathsf{len} \thinspace a = 0 \leftrightarrow \mathsf{rks} \thinspace 0 \thinspace ( x \thinspace a ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem len_eq_zero
+    {x : Pt R}
+    {a} :
+    x.len a = 0 ↔ rks 0 (x a) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["Proportional"]
+    m2["Defs"]
+    m3["Orbit"]
+    m4["PlacesOfLine"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Specialisation.Main](../../Specialisation/Main.lean) · [Valuation.Proportional](Proportional.lean) · [Basic.Defs](../../GlobalCurve/Basic/Defs.lean) · [Valuation.Orbit](Orbit.lean) · [Valuation.PlacesOfLine](PlacesOfLine.lean)
 
 ## Files here
 
@@ -65,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Twist | 4 | [Valuation/Orbit](Orbit.lean) → [Twist/GreenFunction](../Twist/GreenFunction.lean) |
 | Crossings.lean | 2 | [Valuation/Orbit](Orbit.lean) → [Completion/Crossings](../Crossings.lean) |
 | Kernels | 1 | [Valuation/Germ](Germ.lean) → [Kernels/CrossingUniqueness](../Kernels/CrossingUniqueness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

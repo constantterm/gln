@@ -16,17 +16,53 @@ One exit from this directory is [LocalisationFormula](LocalisationFormula.lean),
 
 [Euler/LocalisationFormula](LocalisationFormula.lean) → [KroneckerClass/Euler](../Euler.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LocalisationFormula.lean](LocalisationFormula.lean#L241) at line 241
+## Statement of `ω_perm`
 
-~~~lean
-theorem monic (F : Submodule K (J → K)) : IsMonic P p (Fintype.card J * d) c F := by
-~~~
+In this directory, [Euler.Prisms](Prisms.lean#L71) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KuhnTriangulation.lean](KuhnTriangulation.lean#L46) at line 46
+- $\lbrace \mathsf{ts} \thinspace \mathsf{us} : \mathsf{List} \thinspace N \rbrace$
 
-~~~lean
-theorem kuhn_eq {n : ℕ} (t : Fin n → N) (v : V) (c : List V → B) : kuhn c (fun S => (∑ i ∈ S, t i) +ᵥ v) = ω v (.ofFn t) c := by
-~~~
+- $( h : \mathsf{ts} . \mathsf{Perm} \thinspace \mathsf{us} )$
+
+- $( H : \mathsf{AddSubgroup} \thinspace B )$
+
+The conclusion is
+
+$$
+\omega \thinspace v \thinspace \mathsf{ts} \thinspace c \in H \leftrightarrow \omega \thinspace v \thinspace \mathsf{us} \thinspace c \in H
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ω_perm
+    {ts us : List N}
+    (h : ts.Perm us)
+    (H : AddSubgroup B) :
+    ω v ts c ∈ H ↔ ω v us c ∈ H
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KroneckerCocycle.<br/>Coboundary"]
+    m1["Prisms"]
+    m2["KuhnTriangulation"]
+    m3["CyclicAction"]
+    m4["Tori.Coboundary"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[KroneckerCocycle.Coboundary](../../../../SolubleLayers/ZetaCocycles/KroneckerCocycle/Coboundary.lean) · [Euler.Prisms](Prisms.lean) · [Euler.KuhnTriangulation](KuhnTriangulation.lean) · [Euler.CyclicAction](CyclicAction.lean) · [Tori.Coboundary](../../OrdinaryChains/Tori/Coboundary.lean)
 
 ## Files here
 
@@ -63,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Euler.lean | 1 | [Euler/LocalisationFormula](LocalisationFormula.lean) → [KroneckerClass/Euler](../Euler.lean) |
 | EveryField | 1 | [Euler/KuhnTriangulation](KuhnTriangulation.lean) → [StandardFlagCohomology/TorusCubes](../../../EveryField/Operators/StandardFlagCohomology/TorusCubes.lean) |
 | SphereSpectrum | 1 | [Euler/Index](Index.lean) → [AdelicLine/Line](../../../SphereSpectrum/PerfectRings/AdelicLine/Line.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

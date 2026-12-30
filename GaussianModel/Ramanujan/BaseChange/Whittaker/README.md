@@ -16,17 +16,49 @@ One exit from this directory is [NormsToLattices](NormsToLattices.lean), importe
 
 [Whittaker/NormsToLattices](NormsToLattices.lean) → [CuspidalSpectrum/HeckeSatakeComparison](../../../FormsAsCovers/Correspondence/CuspidalSpectrum/HeckeSatakeComparison.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NormsToLattices.lean](NormsToLattices.lean#L43) at line 43
+## Statement of `exists_append`
 
-~~~lean
-theorem isWhittakerEquivariant_rep (w : IsWhittaker ψ W) : IsWhittakerEquivariant₂ ψ fun A : LatAt n v => W A.rep := fun y A => by
-~~~
+In this directory, [Whittaker.LatticeBlocks](LatticeBlocks.lean#L73) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Pieri.lean](Pieri.lean#L146) at line 146
+- $\lbrace P : ( \mathsf{Fin} \thinspace ( a + b ) \to K ) \to \mathsf{Prop} \rbrace$
 
-~~~lean
-theorem IsWhittakerEquivariant₂.eq_zero_of_deep (e : IsWhittakerEquivariant₂ ψ w) (d : Dual O ψ) (fin : FiniteDimensional ℂ (Submodule.span ℂ (.range fun h => Change.act O h w))) {N : ℕ}
-~~~
+The conclusion is
+
+$$
+( \exists z , P \thinspace z ) \leftrightarrow \exists u \thinspace v , P \thinspace ( \mathsf{Fin} . \mathsf{append} \thinspace u \thinspace v )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_append
+    {P : (Fin (a + b) → K) → Prop} :
+    (∃ z, P z) ↔ ∃ u v, P (Fin.append u v)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LatticeGradedPieces"]
+    m1["LatticeBlocks"]
+    m2["Parabolic"]
+    m3["NeighbourCount"]
+    m4["RadicalLatticeSum"]
+    m5["JacquetLatticeSums"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Whittaker.LatticeGradedPieces](LatticeGradedPieces.lean) · [Whittaker.LatticeBlocks](LatticeBlocks.lean) · [ConstantTerm.Parabolic](../ConstantTerm/Parabolic.lean) · [Whittaker.NeighbourCount](NeighbourCount.lean) · [Whittaker.RadicalLatticeSum](RadicalLatticeSum.lean) · [Whittaker.JacquetLatticeSums](JacquetLatticeSums.lean)
 
 ## Files here
 
@@ -76,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FormsAsCovers | 2 | [Whittaker/NormsToLattices](NormsToLattices.lean) → [CuspidalSpectrum/HeckeSatakeComparison](../../../FormsAsCovers/Correspondence/CuspidalSpectrum/HeckeSatakeComparison.lean) |
 | TensorProducts | 2 | [Whittaker/Main](Main.lean) → [CuspForms/FrequencyDeletion](../../../TensorProducts/CuspForms/FrequencyDeletion.lean) |
 | SpectralTheory | 1 | [Whittaker/Main](Main.lean) → [SpectralTheory/NontemperedPart](../SpectralTheory/NontemperedPart.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

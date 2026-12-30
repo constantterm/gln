@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [CharactersModPrime/Main](Main.lean) → [DepthsAndLogarithms/SubgroupsAndLogarithm](../SubgroupsAndLogarithm.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `self_mem_Cyc`
 
-~~~lean
-theorem orthogonalClosedSubgroupProcyclic_holds : OrthogonalClosedSubgroupProcyclic p := orthogonalClosedSubgroupProcyclic_of_infinite_classes p (AbsoluteGrothendieck.ConfigurationProductFibres.MaximalP…
-~~~
+In this directory, [CharactersModPrime.Orthogonality](Orthogonality.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Determinant.lean](Determinant.lean#L27) at line 27
+- $( y : F )$
 
-~~~lean
-theorem nonProcyclicIndependentCharacters_holds : NonProcyclicIndependentCharacters p := by
-~~~
+The conclusion is
+
+$$
+y \in \mathsf{Cyc} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem self_mem_Cyc
+    (y : F) :
+    y ∈ Cyc y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["Orthogonality"]
+    m2["Reduction"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[CharactersModPrime.Lemmas](Lemmas.lean) · [CharactersModPrime.Orthogonality](Orthogonality.lean) · [CharactersModPrime.Reduction](Reduction.lean) · [CharactersModPrime.Main](Main.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | DeterminantFactorization | 1 | [CharactersModPrime/Determinant](Determinant.lean) → [SurfaceGroups/TwoIndependentHomomorphisms](../../DeterminantFactorization/SurfaceGroups/TwoIndependentHomomorphisms.lean) |
 | SubgroupsAndLogarithm.lean | 1 | [CharactersModPrime/Main](Main.lean) → [DepthsAndLogarithms/SubgroupsAndLogarithm](../SubgroupsAndLogarithm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

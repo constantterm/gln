@@ -16,17 +16,45 @@ One exit from this directory is [GenerationByDoubleCoset](GenerationByDoubleCose
 
 [GL4/GenerationByDoubleCoset](GenerationByDoubleCoset.lean) → [LevelStructures/BijectiveOnTorsion](../../../../Reciprocity/RegularWeight/AbelianVarieties/LevelStructures/BijectiveOnTorsion.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GenerationByDoubleCoset.lean](GenerationByDoubleCoset.lean#L946) at line 946
+## Statement of `emb_add`
 
-~~~lean
-theorem isogT_of_localIsogenyCalculus (K : LocalIsogenyCalculus₂) (po : PolOf) (io : IsogenyOfLocalElementCharZero) : IsogenyReductionSameRing := by
-~~~
+In this directory, [GL4.LatticesIwasawaDecomposition](LatticesIwasawaDecomposition.lean#L594) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LatticesIwasawaDecomposition.lean](LatticesIwasawaDecomposition.lean#L1172) at line 1172
+- $( a \thinspace b : \mathsf{Fin} \thinspace 4 \to O )$
 
-~~~lean
-theorem localLatticeIdentityGLFour : LocalLatticeIdentityGLFour₂ := by
-~~~
+The conclusion is
+
+$$
+( \mathsf{emb} \thinspace ( a + b ) : \mathsf{Fin} \thinspace 4 \to F ) = \mathsf{emb} \thinspace a + \mathsf{emb} \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem emb_add
+    (a b : Fin 4 → O) :
+    (emb (a + b) : Fin 4 → F) = emb a + emb b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["LatticesIwasawa<br/>Decomposition"]
+    m2["Defs"]
+    m3["MultiAdditiveCocycles"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Compatibility.Statements](../../../../ForMathlib/Compatibility/Statements.lean) · [GL4.LatticesIwasawaDecomposition](LatticesIwasawaDecomposition.lean) · [ArithmeticGroupCohomology.Defs](../../HomologicalAlgebra/ArithmeticGroupCohomology/Defs.lean) · [ArithmeticGroupCohomology.MultiAdditiveCocycles](../../HomologicalAlgebra/ArithmeticGroupCohomology/MultiAdditiveCocycles.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EllipticCurves | 1 | [GL4/GenerationByDoubleCoset](GenerationByDoubleCoset.lean) → [OverCMFields/QuadraticOrderIsogeny](../../EllipticCurves/OverCMFields/QuadraticOrderIsogeny.lean) |
 | HomologicalAlgebra | 1 | [GL4/LatticesIwasawaDecomposition](LatticesIwasawaDecomposition.lean) → [ArithmeticGroupCohomology/MultiAdditiveCocycles](../../HomologicalAlgebra/ArithmeticGroupCohomology/MultiAdditiveCocycles.lean) |
 | ModuliSpaces | 1 | [GL4/GenerationByDoubleCoset](GenerationByDoubleCoset.lean) → [HeckeCorrespondences/LevelSpecialisation](../../ModuliSpaces/HeckeCorrespondences/LevelSpecialisation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

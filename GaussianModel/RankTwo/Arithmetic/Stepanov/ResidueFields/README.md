@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Arithmetic/Stepa
 
 [ResidueFields/Main](Main.lean) → [Stepanov/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L48) at line 48
+## Statement of `exists_image`
 
-~~~lean
-theorem residues (stack : ∀ (Λ : Legs) P, Θ.field ≤ P → Λ.Stacks Q P) : Residues Q where
-~~~
+In this directory, [ResidueFields.ImageField](ImageField.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BoundedDensity.lean](BoundedDensity.lean#L86) at line 86
+- $( f : \mathsf{Mat} \thinspace \iota \thinspace \kappa )$
 
-~~~lean
-theorem exists_share (ℓ) (e : 0 < ε) : ∃ a > 0, ∀ᶠ σ in atTop, ∀ t (S : Set (PrimePlace L)),
-~~~
+- $( a : M \thinspace A )$
+
+The conclusion is
+
+$$
+\exists C , M \thinspace C \land x \thinspace C = ( x \thinspace A ) . \mathsf{map} \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_image
+    (f : Mat ι κ)
+    (a : M A) :
+    ∃ C, M C ∧ x C = (x A).map f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Complement"]
+    m1["ImageField"]
+    m2["Point"]
+    m3["SubfieldConstants"]
+    m4["Main"]
+    m5["Points"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RichFields.Complement](../../../../MaassForms/RichFields/Complement.lean) · [ResidueFields.ImageField](ImageField.lean) · [RichFields.Point](../../../../MaassForms/RichFields/Point.lean) · [RichFields.SubfieldConstants](../../../../MaassForms/RichFields/SubfieldConstants.lean) · [ResidueFields.Main](Main.lean) · [Assembly.Points](../../Assembly/Points.lean)
 
 ## Files here
 
@@ -67,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 4 | [ResidueFields/PositiveUltrafilters](PositiveUltrafilters.lean) → [Assembly/BaseFields](../../Assembly/BaseFields.lean) |
 | Main.lean | 1 | [ResidueFields/Main](Main.lean) → [Stepanov/Main](../Main.lean) |
 | SignComparison | 1 | [ResidueFields/BoundedDensity](BoundedDensity.lean) → [Legs/FarField](../../../SignComparison/Legs/FarField.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

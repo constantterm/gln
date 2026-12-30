@@ -16,11 +16,52 @@ One exit from this directory is [Statement](Statement.lean), imported by [Abelia
 
 [Weights/Statement](Statement.lean) → [Statement/NumberFieldTheorems](../Shtukas/AbelianVarieties/Statement/NumberFieldTheorems.lean) → … 2 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L43) at line 43
+## Statement of `mem_half`
 
-~~~lean
-structure IsGaloisRep (ρ : Representation ℚ_[ℓ] AbsoluteGaloisGroupOfRationals V) : Prop where
-~~~
+In a related module on the import path, [LFunction.DirichletSeries](../AbelianVarieties/Weights/LFunction/DirichletSeries.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace c : \mathbb{R} \rbrace$
+
+- $\lbrace z : \mathbb{C} \rbrace$
+
+The conclusion is
+
+$$
+z \in \mathsf{half} \thinspace c \leftrightarrow c \lt z . \mathsf{re}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_half
+    {c : ℝ}
+    {z : ℂ} :
+    z ∈ half c ↔ c < z.re
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Motives.Weights.<br/>Statement"]
+    m1["DirichletSeries"]
+    m2["ConverseTheorem.<br/>Weights.Statement"]
+    m3["SquareRoot<br/>Cancellation.Statement"]
+    m4["NumberFieldTheorems"]
+    m5["RankTwoEllipticCurves"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[Weights.Statement](Statement.lean) · [LFunction.DirichletSeries](../AbelianVarieties/Weights/LFunction/DirichletSeries.lean) · [Weights.Statement](../../GaussianModel/SteinbergRankThree/Automorphic/GL3/ConverseTheorem/Weights/Statement.lean) · [SquareRootCancellation.Statement](../SquareRootCancellation/Statement.lean) · [Statement.NumberFieldTheorems](../Shtukas/AbelianVarieties/Statement/NumberFieldTheorems.lean) · [Statement.RankTwoEllipticCurves](../Shtukas/Statement/RankTwoEllipticCurves.lean)
 
 ## Files here
 
@@ -47,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AbelianVarieties | 16 | [Weights/Statement](Statement.lean) → [Comparison/MostPrimesBound](../AbelianVarieties/Comparison/MostPrimesBound.lean) |
 | Shtukas | 2 | [Weights/Statement](Statement.lean) → [Statement/NumberFieldTheorems](../Shtukas/AbelianVarieties/Statement/NumberFieldTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

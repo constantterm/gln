@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [ClosedProfiniteN
 
 [Assembly/Main](Main.lean) → [ProPCompletion/ConnectedGraph](../../ClosedProfiniteNodal/ProPCompletion/ConnectedGraph.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L42) at line 42
+## Statement of `imageGraph_flagGenerator_eq`
 
-~~~lean
-theorem as_ex (hG : GroupProperty p) (hL : Lim_Cut p) (hA : AmalgamationOfVertexExtensions p) (hH : HT_Cut p) (hW : GluedExtensionWeightCondition p) (hN : Nod_Cut p)
-~~~
+In this directory, [Assembly.ImageGraph](ImageGraph.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GraphFlows.lean](GraphFlows.lean#L44) at line 44
+- $( v : \mathsf{Fin} \thinspace ( S . r + 1 ) )$
 
-~~~lean
-theorem graph_flows_on_connected_graph : Flow_Cut := by
-~~~
+- $( b : S . \mathsf{Fa} \thinspace v )$
+
+The conclusion is
+
+$$
+( \mathsf{grd} \thinspace y \thinspace \alpha \thinspace \beta \thinspace i \thinspace t ) . y \thinspace b . 1 = i \thinspace v \thinspace ( y \thinspace v \thinspace b )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem imageGraph_flagGenerator_eq
+    (v : Fin (S.r + 1))
+    (b : S.Fa v) :
+    (grd y α β i t).y b.1 = i v (y v b)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PadicPowers"]
+    m1["Assembly.ImageGraph"]
+    m2["MarkedSystems"]
+    m3["IntermediateStatements"]
+    m4["GraphFixed"]
+    m5["Converse.ImageGraph"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[NodalCurves.PadicPowers](../../NodalCurves/PadicPowers.lean) · [Assembly.ImageGraph](ImageGraph.lean) · [VertexCurves.MarkedSystems](../../NodalCurves/VertexCurves/MarkedSystems.lean) · [NodalDataConverse.IntermediateStatements](../IntermediateStatements.lean) · [Assembly.GraphFixed](GraphFixed.lean) · [Converse.ImageGraph](../../NodalDataProfiniteIntegers/Converse/ImageGraph.lean)
 
 ## Files here
 
@@ -68,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NodalDataProfiniteIntegers | 7 | [Assembly/GluedExtensionCurves](GluedExtensionCurves.lean) → [Converse/GluedExtensionDatum](../../NodalDataProfiniteIntegers/Converse/GluedExtensionDatum.lean) |
 | GraphFundamentalGroup.lean | 5 | [Assembly/FundamentalGroupExistence](FundamentalGroupExistence.lean) → [NodalDataConverse/GraphFundamentalGroup](../GraphFundamentalGroup.lean) |
 | ClosedProfiniteNodal | 1 | [Assembly/Main](Main.lean) → [ProPCompletion/ConnectedGraph](../../ClosedProfiniteNodal/ProPCompletion/ConnectedGraph.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

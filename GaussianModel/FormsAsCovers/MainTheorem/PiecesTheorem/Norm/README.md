@@ -16,17 +16,49 @@ One exit from this directory is [ProfileIntegral](ProfileIntegral.lean), importe
 
 [Norm/ProfileIntegral](ProfileIntegral.lean) → [MainTheorem/PieceTests](../../MainTheorem/PieceTests.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ProfileIntegral.lean](ProfileIntegral.lean#L70) at line 70
+## Statement of `exists_injective`
 
-~~~lean
-theorem FilterPositions.FarTestFamily.eventually_labels (Φ : A.FarTestFamily a 𝓛) : ∀ᶠ H in polars C.Top, ∀ ⦃j ψ⦄, A.IsOn j ψ →
-~~~
+In this directory, [Norm.DeepSequences](DeepSequences.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SolutionBound.lean](SolutionBound.lean#L109) at line 109
+- $( n : g \in ( Y . \mathsf{all} . \mathsf{rich} \thinspace H ) . \mathsf{nef} )$
 
-~~~lean
-theorem exists_solution_le (k : Option (Fin 2)) (y : ℝ) {t : ℚ≥0} (t0 : 0 < t) (t1 : t ≤ 1) {K : ℝ} (K0 : 0 ≤ K) : ∃ c ≥ 0, ∀ Q : Fin 2 → C.T.P → ℝ,
-~~~
+The conclusion is
+
+$$
+\exists z \in \mathsf{injective} \thinspace Y \thinspace H , z \in Y . \mathsf{all} . \mathsf{deg} \thinspace H \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_injective
+    (n : g ∈ (Y.all.rich H).nef) :
+    ∃ z ∈ injective Y H, z ∈ Y.all.deg H g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StrongNormOfTests"]
+    m1["DeepSequences"]
+    m2["EvenSites"]
+    m3["RankExtension"]
+    m4["BoundaryEquation"]
+    m5["RankAgreement"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Norm.StrongNormOfTests](StrongNormOfTests.lean) · [Norm.DeepSequences](DeepSequences.lean) · [StabilityConditions.EvenSites](../../Transport/StabilityConditions/EvenSites.lean) · [Ranks.RankExtension](../../Robustness/Ranks/RankExtension.lean) · [Norm.BoundaryEquation](BoundaryEquation.lean) · [Norm.RankAgreement](RankAgreement.lean)
 
 ## Subdirectories
 
@@ -89,5 +121,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Densities | 2 | [Norm/RoundingPair](RoundingPair.lean) → [Densities/ProportionalDensities](../Densities/ProportionalDensities.lean) |
 | MainTheorem | 2 | [Norm/ProfileIntegral](ProfileIntegral.lean) → [MainTheorem/PieceTests](../../MainTheorem/PieceTests.lean) |
 | Terms | 2 | [Norm/SolutionBound](SolutionBound.lean) → [Terms/SolutionBound](../Terms/SolutionBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

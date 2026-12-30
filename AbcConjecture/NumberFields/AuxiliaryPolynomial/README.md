@@ -16,17 +16,49 @@ One exit from this directory is [Statement](Statement.lean), imported by [Number
 
 [AuxiliaryPolynomial/Statement](Statement.lean) → [SharpBound/AbcInequality](../SharpBound/AbcInequality.lean) → … 10 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L65) at line 65
+## Statement of `eval_sep`
 
-~~~lean
-theorem results_of (mean : MeanDegree) (tail : DegreeTail) (pole : PoleMassOf) (count : WeightedCountOf)
-~~~
+In a related module on the import path, [AuxiliaryOrder.GenericPoints](../../Foundations/WittJets/WittPolynomials/AuxiliaryOrder/GenericPoints.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Count.lean](Count.lean#L7) at line 7
+- $( Q : O \thinspace K \thinspace ( \mathsf{constDepth} \thinspace 3 \thinspace ( m + 1 ) ) )$
 
-~~~lean
-def slope (p : ℕ) {m : ℕ} (α : Fin m → ℕ) : ℕ := ∑ j : Fin m, ((j : ℕ) + 1) * p ^ ((j : ℕ) + 1) * α j
-~~~
+The conclusion is
+
+$$
+( \mathsf{sep} \thinspace K \thinspace m \thinspace Q ) . \mathsf{eval} \thinspace ( X \thinspace ( \mathsf{u0} \thinspace m ) ) = Q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eval_sep
+    (Q : O K (constDepth 3 (m + 1))) :
+    (sep K m Q).eval (X (u0 m)) = Q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GenericPoints"]
+    m1["Statement"]
+    m2["Count"]
+    m3["Bounds"]
+    m4["LowerTail"]
+    m5["AbcInequality"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m4 --> m1
+    m1 --> m5
+```
+
+[AuxiliaryOrder.GenericPoints](../../Foundations/WittJets/WittPolynomials/AuxiliaryOrder/GenericPoints.lean) · [AuxiliaryPolynomial.Statement](Statement.lean) · [AuxiliaryPolynomial.Count](Count.lean) · [Elimination.Bounds](../Elimination/Bounds.lean) · [WittJets.LowerTail](../../Preliminaries/WittJets/LowerTail.lean) · [SharpBound.AbcInequality](../SharpBound/AbcInequality.lean)
 
 ## Files here
 
@@ -54,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SharpBound | 1 | [AuxiliaryPolynomial/Statement](Statement.lean) → [SharpBound/AbcInequality](../SharpBound/AbcInequality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

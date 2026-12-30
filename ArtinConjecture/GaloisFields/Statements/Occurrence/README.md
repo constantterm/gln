@@ -16,17 +16,49 @@ One exit from this directory is [Basic](Basic.lean), imported by [AutomorphicFor
 
 [Occurrence/Basic](Basic.lean) → [FixedVectors/LocalToGlobal](../../AutomorphicForms/FixedVectors/LocalToGlobal.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L9) at line 9
+## Statement of `pe_cF_eq_res`
 
-~~~lean
-def IsHeckeCompatibleFactorisation {B : Base} (D : Datum B) {V : Type} [AddCommGroup V] [Module ℂ V]
-~~~
+In a related module on the import path, [Weights.LongestElement](../../AutomorphicForms/Weights/LongestElement.lean#L77) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeightsFixedVectors.lean](WeightsFixedVectors.lean#L9) at line 9
+- $( i : \mathsf{Fac} \thinspace D )$
 
-~~~lean
-def PiOf {B : Base} (D : Datum B) (φ : RamanujanSelberg.G D.K D.N → ℂ) (Pi : AutomorphicRepresentationsGL.Cusp D.K (Fin D.N)) : Prop :=
-~~~
+The conclusion is
+
+$$
+\mathsf{pe} \thinspace ( \mathsf{cF} \thinspace i ) = i . \mathsf{res}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pe_cF_eq_res
+    (i : Fac D) :
+    pe (cF i) = i.res
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeightsFixedVectors"]
+    m1["LongestElement"]
+    m2["SomeDegree"]
+    m3["LevelConjugation"]
+    m4["GlobalToLocal"]
+    m5["HodgeTateCharacters"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m5 --> m1
+```
+
+[Occurrence.WeightsFixedVectors](WeightsFixedVectors.lean) · [Weights.LongestElement](../../AutomorphicForms/Weights/LongestElement.lean) · [Occurrence.SomeDegree](SomeDegree.lean) · [Occurrence.LevelConjugation](LevelConjugation.lean) · [FixedVectors.GlobalToLocal](../../AutomorphicForms/FixedVectors/GlobalToLocal.lean) · [AlgebraicCharacters.HodgeTateCharacters](../../../../Functoriality/SmallRank/ClassFieldTheory/AlgebraicCharacters/HodgeTateCharacters.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFieldsProofs | 1 | [Occurrence/SomeDegree](SomeDegree.lean) → [HarmonicEigenclasses/Model](../../../AllFieldsProofs/AutomorphicForms/HarmonicEigenclasses/Model.lean) |
 | CohomologyModel | 1 | [Occurrence/LocalExistence](LocalExistence.lean) → [CohomologyModel/Basic](../CohomologyModel/Basic.lean) |
 | GLnCohomology | 1 | [Occurrence/SomeDegree](SomeDegree.lean) → [GLnCohomology/IsotypicSpace](../GLnCohomology/IsotypicSpace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

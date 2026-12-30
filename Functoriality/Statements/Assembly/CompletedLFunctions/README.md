@@ -16,11 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [NumberFields/Rec
 
 [CompletedLFunctions/Main](Main.lean) → [ReciprocityModels/Hypotheses](../../../../Results/Clauses/NumberFields/ReciprocityModels/Hypotheses.lean) → [ReciprocityModels/Main](../../../../Results/Clauses/NumberFields/ReciprocityModels/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `completedLFunctions_main`
 
-~~~lean
-theorem completedLFunctions_main (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : Main := ⟨h1G hG, h2G hG, CompletedLFunctionTheory.nonVac, CompletedLFunctionTheory.coord⟩
-~~~
+In this directory, [CompletedLFunctions.Main](Main.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{hG} : \mathbf{N1} . \mathbf{N2} )$
+
+Here $\mathbf{N1}$ denotes `UnitarySimilitudeShimura`, $\mathbf{N2}$ denotes `GaloisRepWeightZeroUnitary`.
+
+The conclusion is
+
+$$
+\mathsf{Main}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem completedLFunctions_main
+    (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) :
+    Main
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CuspidalTheorems"]
+    m1["Main"]
+    m2["Contragredient"]
+    m3["ContinuousCharacters"]
+    m4["Hypotheses"]
+    m5["DirichletCharacter"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AutomorphicRepresentations.CuspidalTheorems](../AutomorphicRepresentations/CuspidalTheorems.lean) · [CompletedLFunctions.Main](Main.lean) · [CompletedLFunctions.Contragredient](../../LFunctions/CompletedLFunctions/Contragredient.lean) · [ArchimedeanParameters.ContinuousCharacters](../../ArchimedeanParameters/ContinuousCharacters.lean) · [ReciprocityModels.Hypotheses](../../../../Results/Clauses/NumberFields/ReciprocityModels/Hypotheses.lean) · [ArtinLFunctions.DirichletCharacter](../../LFunctions/ArtinLFunctions/DirichletCharacter.lean)
 
 ## Files here
 
@@ -51,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Bridges | 1 | [CompletedLFunctions/Main](Main.lean) → [Bridges/Part02](../../../Bridges/Part02.lean) |
 | LFunctions | 1 | [CompletedLFunctions/Main](Main.lean) → [ArtinLFunctions/DirichletCharacter](../../LFunctions/ArtinLFunctions/DirichletCharacter.lean) |
 | Results | 1 | [CompletedLFunctions/Main](Main.lean) → [ReciprocityModels/Hypotheses](../../../../Results/Clauses/NumberFields/ReciprocityModels/Hypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [CompositionFactors](CompositionFactors.lean), i
 
 [WeightGap/CompositionFactors](CompositionFactors.lean) → [Weights/TraceLinearity](../../GaloisRepresentations/Weights/TraceLinearity.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CompositionFactors.lean](CompositionFactors.lean#L111) at line 111
+## Statement of `mem_pairwiseMul`
 
-~~~lean
-theorem cons (Z : LadicGaloisSystem l A) : ∃ L : List (LadicGaloisSystem l A), (∀ T ∈ L, T.Simple ∧ Ker Z T) ∧ ∀ g, rt Z g = (L.map (rt · g)).sum := by
-~~~
+In this directory, [WeightGap.TopModulusRoots](TopModulusRoots.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Purity.lean](Purity.lean#L143) at line 143
+- $\lbrace B \thinspace C : \mathsf{Multiset} \thinspace K \rbrace$
 
-~~~lean
-theorem fs_le {ι : Type} {T : Set ι} (hT : T.Finite) {f : ι → ℂ} {t : ℝ} (h : ∀ z ∈ T, ‖f z‖ ≤ t) : ‖∑ᶠ z ∈ T, f z‖ ≤ T.ncard * t := by
-~~~
+- $\lbrace z : K \rbrace$
+
+The conclusion is
+
+$$
+z \in \mathsf{mm} \thinspace B \thinspace C \leftrightarrow \exists x \in B , \exists y \in C , x \cdot y = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_pairwiseMul
+    {B C : Multiset K}
+    {z : K} :
+    z ∈ mm B C ↔ ∃ x ∈ B, ∃ y ∈ C, x * y = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Roots"]
+    m1["TopModulusRoots"]
+    m2["DirectSum"]
+    m3["LocalFactorRoots"]
+    m4["CompositionFactors"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[LocalSystems.Roots](../LocalSystems/Roots.lean) · [WeightGap.TopModulusRoots](TopModulusRoots.lean) · [WeightGap.DirectSum](DirectSum.lean) · [Weights.LocalFactorRoots](../../GaloisRepresentations/Weights/LocalFactorRoots.lean) · [WeightGap.CompositionFactors](CompositionFactors.lean)
 
 ## Files here
 
@@ -67,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [WeightGap/Main](Main.lean) → [UnramifiedCorrespondence/ChebotarevOnCurves](../../Assembly/UnramifiedCorrespondence/ChebotarevOnCurves.lean) |
 | MeanValue | 1 | [WeightGap/Main](Main.lean) → [MeanValue/FibreEigenvalueBound](../MeanValue/FibreEigenvalueBound.lean) |
 | Pushforward | 1 | [WeightGap/Purity](Purity.lean) → [Pushforward/Denominators](../Pushforward/Denominators.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

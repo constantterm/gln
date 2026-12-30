@@ -16,17 +16,48 @@ One exit from this directory is [Character](Character.lean), imported by [Linear
 
 [DihedralCocycle/Character](Character.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Character.lean](Character.lean#L5) at line 5
+## Statement of `mem_Gal`
 
-~~~lean
-theorem x_chi_holds : ArtinGalois.AutomorphyLiftingGlobalData.X_chi := by
-~~~
+In this directory, [DihedralCocycle.ComplexConjugation](ComplexConjugation.lean#L8) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L7) at line 7
+- $\lbrace k : \mathsf{Fld} \rbrace$
 
-~~~lean
-theorem dihedralFieldOfPoitouTate_holds : DihedralFieldOfPoitouTate := by
-~~~
+- $\lbrace g : \mathsf{AbsGaloisRat} \rbrace$
+
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace k \leftrightarrow \forall x \in k , g \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mem_Gal
+    {k : Fld}
+    {g : AbsGaloisRat} :
+    g ∈ Gal k ↔ ∀ x ∈ k, g x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FieldAndCharacters"]
+    m1["ComplexConjugation"]
+    m2["CharacterLocalData"]
+    m3["IndexTwoExtension"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[InducedRepresentation.FieldAndCharacters](../../Statements/InducedRepresentation/FieldAndCharacters.lean) · [DihedralCocycle.ComplexConjugation](ComplexConjugation.lean) · [DihedralCocycle.CharacterLocalData](CharacterLocalData.lean) · [PadicHomomorphisms.IndexTwoExtension](../PadicHomomorphisms/IndexTwoExtension.lean)
 
 ## Files here
 
@@ -68,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Anticyclotomic | 1 | [DihedralCocycle/CharacterLocalData](CharacterLocalData.lean) → [Anticyclotomic/RankOne](../Anticyclotomic/RankOne.lean) |
 | AutomorphicForms | 1 | [DihedralCocycle/CharacterLocalData](CharacterLocalData.lean) → [DihedralAutomorphy/ConjugationStablePlaces](../../AutomorphicForms/DihedralAutomorphy/ConjugationStablePlaces.lean) |
 | GaloisRepresentations | 1 | [DihedralCocycle/PrimesBelow](PrimesBelow.lean) → [JetDeformations/DecompositionGroupLimit](../../GaloisRepresentations/JetDeformations/DecompositionGroupLimit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

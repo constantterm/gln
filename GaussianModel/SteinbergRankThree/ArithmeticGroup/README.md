@@ -16,17 +16,47 @@ One exit from this directory is [Places/PadicCompletion](Places/PadicCompletion.
 
 [Places/PadicCompletion](Places/PadicCompletion.lean) → [Ideles/LocalIdeles](../Shimura/Ideles/LocalIdeles.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Places/PadicCompletion.lean](Places/PadicCompletion.lean#L41) at line 41
+## Statement of `isUnit_reducedNorm`
 
-~~~lean
-theorem exists_padicEquiv {p : ℕ} [P : Fact p.Prime] (e : pnorm v = p) (n : ‖(p : v.adicCompletion K)‖ = (p : ℝ)⁻¹) :
-~~~
+In this directory, [ArithmeticGroup.ReducedNorm](ReducedNorm.lean#L248) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AdelesAwayFromPrime.lean](AdelesAwayFromPrime.lean#L99) at line 99
+- $\lbrace x : \mathsf{Alg} \thinspace R \rbrace$
 
-~~~lean
-@[fun_prop] theorem continuous_fin (h : w ≠ v) : Continuous (fin w h) := (continuous_ev w).comp continuous_adele
-~~~
+The conclusion is
+
+$$
+\mathsf{IsUnit} \thinspace ( \mathsf{reducedNorm}_{2} \thinspace x ) \leftrightarrow \mathsf{IsUnit} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isUnit_reducedNorm
+    {x : Alg R} :
+    IsUnit (reducedNorm₂ x) ↔ IsUnit x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Datum"]
+    m1["ReducedNorm"]
+    m2["SimpleAlgebra"]
+    m3["Defs"]
+    m4["Places"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ArithmeticGroup.Datum](Datum.lean) · [ArithmeticGroup.ReducedNorm](ReducedNorm.lean) · [ArithmeticGroup.SimpleAlgebra](SimpleAlgebra.lean) · [ArithmeticGroup.Defs](Defs.lean) · [GodementJacquet.Places](../Automorphic/GodementJacquet/Places.lean)
 
 ## Subdirectories
 
@@ -97,5 +127,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Automorphic | 11 | [ArithmeticGroup/EigenformToSteinbergForm](EigenformToSteinbergForm.lean) → [Automorphic/Main](../Automorphic/Main.lean) |
 | Shimura | 10 | [ArithmeticGroup/AdelesAwayFromPrime](AdelesAwayFromPrime.lean) → [Ideles/AdelicBasis](../Shimura/Ideles/AdelicBasis.lean) |
 | Separation | 8 | [ArithmeticGroup/LocalPlaces](LocalPlaces.lean) → [Tubes/RealGroupScalars](../Separation/Tubes/RealGroupScalars.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

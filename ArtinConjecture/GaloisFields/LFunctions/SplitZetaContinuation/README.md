@@ -16,17 +16,49 @@ One exit from this directory is [Constants](Constants.lean), imported by [Automo
 
 [SplitZetaContinuation/Constants](Constants.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Constants.lean](Constants.lean#L4) at line 4
+## Statement of `uU_blockTriangular_and_diag_eq_one`
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.splitCoprimeFoldingOfParts_holds : ArtinGalois.EllipticWhittakerLocal.SplitCoprimeFoldingOfParts := by
-~~~
+In this directory, [SplitZetaContinuation.CellGeometry](CellGeometry.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L8) at line 8
+- $( b : \mathsf{QL} . \mathsf{Tri} \thinspace r \to Q . x . K )$
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.xS3contU_holds : ArtinGalois.EllipticWhittakerLocal.SplitContinuationOfGaugeBound := by
-~~~
+Here $\mathbf{N1}$ denotes `BlockTriangular`.
+
+The conclusion is
+
+$$
+( \mathsf{uU} \thinspace Q \thinspace b ) . \mathsf{val} . \mathbf{N1} \thinspace \mathsf{id} \land \forall i , ( \mathsf{uU} \thinspace Q \thinspace b ) . \mathsf{val} \thinspace i \thinspace i = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem uU_blockTriangular_and_diag_eq_one
+    (b : QL.Tri r → Q.x.K) :
+    (uU Q b).val.BlockTriangular id ∧ ∀ i, (uU Q b).val i i = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegrandSupport"]
+    m1["CellGeometry"]
+    m2["Level"]
+    m3["DeterminantOnCells"]
+    m4["CellBounds"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SplitZetaContinuation.IntegrandSupport](IntegrandSupport.lean) · [SplitZetaContinuation.CellGeometry](CellGeometry.lean) · [WhittakerGauge.Level](../../PadicGroups/WhittakerGauge/Level.lean) · [LocalFunctionalEquation.DeterminantOnCells](../LocalFunctionalEquation/DeterminantOnCells.lean) · [SplitZetaContinuation.CellBounds](CellBounds.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SolubleLayers | 2 | [SplitZetaContinuation/Constants](Constants.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) |
 | TraceFormula | 2 | [SplitZetaContinuation/IntegrandSupport](IntegrandSupport.lean) → [SplitOrbitalConvergence/DeterminantsAndContinuity](../../TraceFormula/SplitOrbitalConvergence/DeterminantsAndContinuity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

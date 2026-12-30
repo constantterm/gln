@@ -16,17 +16,49 @@ One exit from this directory is [ExistsOfCompact](ExistsOfCompact.lean), importe
 
 [OrderedAffineCover/ExistsOfCompact](ExistsOfCompact.lean) → [NeronOggShafarevich/GlobalGeneration](../../../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/NeronOggShafarevich/GlobalGeneration.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ExistsOfCompact.lean](ExistsOfCompact.lean#L36) at line 36
+## Statement of `altImg_deg0`
 
-~~~lean
-theorem AlgebraicGeometry.Scheme.OrderedAffineCover.nonempty_of_compactSpace (V : Scheme.{u}) [CompactSpace V] : Nonempty V.OrderedAffineCover := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicG…
-~~~
+In this directory, [OrderedAffineCover.CechExactOnAffine](CechExactOnAffine.lean#L81) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExistsOfCompactSmall.lean](ExistsOfCompactSmall.lean#L40) at line 40
+- $( \sigma : K . \mathsf{Idx} \thinspace 0 )$
 
-~~~lean
-theorem AlgebraicGeometry.Scheme.nonempty_orderedAffineCover_of_compactSpace
-~~~
+The conclusion is
+
+$$
+\mathsf{altImg} \thinspace K \thinspace \sigma = \lbrace \sigma . 1 \thinspace 0 \rbrace
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem altImg_deg0
+    (σ : K.Idx 0) :
+    altImg K σ = {σ.1 0}
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["CechExactOnAffine"]
+    m2["CoverOfOpen"]
+    m3["RowsExact"]
+    m4["ChowDirectImageSupport"]
+    m5["SliceCocycleOnAffineOpen"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [OrderedAffineCover.CechExactOnAffine](CechExactOnAffine.lean) · [CechCohomology.CoverOfOpen](../../../Definitions/CechCohomology/CoverOfOpen.lean) · [Leray.RowsExact](../Leray/RowsExact.lean) · [Leray.ChowDirectImageSupport](../Leray/ChowDirectImageSupport.lean) · [CechCohomology.SliceCocycleOnAffineOpen](../CechCohomology/SliceCocycleOnAffineOpen.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Leray | 4 | [OrderedAffineCover/AugmentationInjective](AugmentationInjective.lean) → [Leray/RowsExact](../Leray/RowsExact.lean) |
 | Motives | 4 | [OrderedAffineCover/ExistsOfCompact](ExistsOfCompact.lean) → [NeronOggShafarevich/GlobalGeneration](../../../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/NeronOggShafarevich/GlobalGeneration.lean) |
 | Functoriality | 1 | [OrderedAffineCover/ExistsOfCompactSmall](ExistsOfCompactSmall.lean) → [AbelianSchemes/IsogenyRelation](../../../../../Functoriality/SmallRank/AbelianVarieties/AbelianSchemes/IsogenyRelation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

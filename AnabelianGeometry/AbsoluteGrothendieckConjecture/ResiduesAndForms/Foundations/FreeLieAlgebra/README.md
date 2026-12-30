@@ -16,17 +16,50 @@ One exit from this directory is [Statement](Statement.lean), imported by [Residu
 
 [FreeLieAlgebra/Statement](Statement.lean) → [Foundations/Statements](../Statements.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L5) at line 5
+## Statement of `wordCoeff_neg`
 
-~~~lean
-inductive Gen (m g : ℕ) : Type
-~~~
+In this directory, [FreeLieAlgebra.Example](Example.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Example.lean](Example.lean#L272) at line 272
+- $( x : \mathbf{N1} \thinspace K \thinspace m \thinspace g )$
 
-~~~lean
-theorem freeLieDerivationCoreExample_holds :
-~~~
+- $( v : \mathsf{List} \thinspace ( \mathsf{Gen} \thinspace m \thinspace g ) )$
+
+Here $\mathbf{N1}$ denotes `FreeAlgebraOnGenerators`.
+
+The conclusion is
+
+$$
+\mathsf{coeff} \thinspace ( - x ) \thinspace v = - \mathsf{coeff} \thinspace x \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wordCoeff_neg
+    (x : FreeAlgebraOnGenerators K m g)
+    (v : List (Gen m g)) :
+    coeff (-x) v = -coeff x v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Example"]
+    m2["Statements"]
+    m3["RootCongruence"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[FreeLieAlgebra.Statement](Statement.lean) · [FreeLieAlgebra.Example](Example.lean) · [Foundations.Statements](../Statements.lean) · [FixedFieldTower.RootCongruence](../../../HodgeTateWeights/FixedFieldTower/RootCongruence.lean)
 
 ## Files here
 
@@ -46,5 +79,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Statements.lean | 3 | [FreeLieAlgebra/Example](Example.lean) → [Foundations/Statements](../Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

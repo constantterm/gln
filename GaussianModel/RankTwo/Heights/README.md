@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [RankTwo/Congruen
 
 [Heights/Main](Main.lean) → [Congruence/Main](../Congruence/Main.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `mem_legBox`
 
-~~~lean
-theorem Ground.AtPrime.Ready.main (h : 𝒜.Ready) (same : ∀ p, Θ.primes.div p = W.primes.div p) :
-~~~
+In this directory, [Heights.LegCubes](LegCubes.lean#L11) gives the following theorem. Section variables and instances remain in scope.
 
-From [CompleteSystems/Basic.lean](CompleteSystems/Basic.lean#L174) at line 174
+The conclusion is
 
-~~~lean
-theorem balanced (p : 0 < H) (e : 0 < ε) :
-~~~
+$$
+u \in \mathsf{legBox} \thinspace a \thinspace b \leftrightarrow u . 1 \in \mathsf{Icc} \thinspace a \thinspace b \land \forall i , u . 2 \thinspace i \in \mathsf{Icc} \thinspace a \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_legBox :
+    u ∈ legBox a b ↔ u.1 ∈ Icc a b ∧ ∀ i, u.2 i ∈ Icc a b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Boxes"]
+    m1["LegCubes"]
+    m2["PositionBoxes"]
+    m3["Defs"]
+    m4["SmallCubes"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Square.Boxes](../Square/Boxes.lean) · [Heights.LegCubes](LegCubes.lean) · [Heights.PositionBoxes](PositionBoxes.lean) · [Heights.Defs](Defs.lean) · [Lift.SmallCubes](../Lift/SmallCubes.lean)
 
 ## Subdirectories
 
@@ -81,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SignComparison | 23 | [CompleteSystems/Main](CompleteSystems/Main.lean) → [Twist/Main](../SignComparison/Twist/Main.lean) |
 | MainComponent | 7 | [Filters/Main](Frames/Exact/Filters/Main.lean) → [Ruzsa/ExactFrames](../MainComponent/Ruzsa/ExactFrames.lean) |
 | Descent | 3 | [TaylorLayers/Defs](TaylorLayers/Defs.lean) → [Descent/Defs](../Descent/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

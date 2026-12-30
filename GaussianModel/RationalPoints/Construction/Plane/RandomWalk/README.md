@@ -16,17 +16,45 @@ One exit from this directory is [Minimax](Minimax.lean), imported by [Constructi
 
 [RandomWalk/Minimax](Minimax.lean) → [Plane/FiniteSample](../FiniteSample.lean) → … 5 modules … → [Results/Definitions](../../../../../Results/Definitions.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Minimax.lean](Minimax.lean#L50) at line 50
+## Statement of `second_comm`
 
-~~~lean
-theorem System.exists_filter (hm : ∀ σ, 0 < m σ) {ε : ℝ} (pos : 0 < ε) : ∃ K ≥ 0, ∀ {I : Type u} {C : Type v} [Fintype I] [DecidableEq I] [Preorder C]
-~~~
+In this directory, [RandomWalk.Basic](Basic.lean#L73) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FullVariance.lean](FullVariance.lean#L173) at line 173
+- $( X \thinspace X^{\prime} )$
 
-~~~lean
-theorem exists_varianceDefect_le (hm : ∀ σ, 0 < m σ) (pos : 0 < ε) : ∃ K ≥ 0, ∀ {I : Type u} {C : Type v} [Fintype I] [DecidableEq I] [Preorder C]
-~~~
+The conclusion is
+
+$$
+\mathsf{second} \thinspace \mu \thinspace X \thinspace X^{\prime} = \mathsf{second} \thinspace \mu \thinspace X^{\prime} \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem second_comm
+    (X X') :
+    second μ X X' = second μ X' X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WickFormula"]
+    m1["Basic"]
+    m2["RefinementSystem"]
+    m3["PenalisedMinimum"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RandomWalk.WickFormula](WickFormula.lean) · [RandomWalk.Basic](Basic.lean) · [Plane.RefinementSystem](../RefinementSystem.lean) · [RandomWalk.PenalisedMinimum](PenalisedMinimum.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FiniteSample.lean | 1 | [RandomWalk/Minimax](Minimax.lean) → [Plane/FiniteSample](../FiniteSample.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

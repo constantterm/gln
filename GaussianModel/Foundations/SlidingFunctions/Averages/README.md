@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Algebraicity/Fan
 
 [Averages/Main](Main.lean) → [Fan/Main](../../../FiniteCovers/Algebraicity/Fan/Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L70) at line 70
+## Statement of `volume_band_eq_one`
 
-~~~lean
-theorem tower (T : Tower D Z) : T.Calculus where
-~~~
+In this directory, [Averages.Weights](Weights.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L52) at line 52
+- $( Z : \mathsf{Flow} )$
 
-~~~lean
-theorem avg_further (h : Marked m) (h' : Marked m') (t z) (d : ∀ ζ, m ζ = 0 ∨ m' ζ = 0) :
-~~~
+- $( \xi )$
+
+The conclusion is
+
+$$
+\mathsf{volume} \thinspace ( \mathsf{unitBand} \thinspace Z \thinspace \xi ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem volume_band_eq_one
+    (Z : Flow)
+    (ξ) :
+    volume (unitBand Z ξ) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Notation"]
+    m1["Weights"]
+    m2["Main"]
+    m3["LipschitzAverages"]
+    m4["Limits"]
+    m5["Basic"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Averages.Notation](Notation.lean) · [Averages.Weights](Weights.lean) · [ClassicalTheorems.Main](../../Motives/ClassicalTheorems/Main.lean) · [GaloisMarks.LipschitzAverages](../../Motives/GaloisMarks/LipschitzAverages.lean) · [Averages.Limits](Limits.lean) · [Averages.Basic](Basic.lean)
 
 ## Files here
 
@@ -69,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Box | 2 | [Averages/Basic](Basic.lean) → [Box/Basic](../Box/Basic.lean) |
 | ConditionalMeans | 2 | [Averages/Basic](Basic.lean) → [ConditionalMeans/GenericPoints](../ConditionalMeans/GenericPoints.lean) |
 | Levels | 2 | [Averages/Product](Product.lean) → [Levels/BlindWideInvariance](../Levels/BlindWideInvariance.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

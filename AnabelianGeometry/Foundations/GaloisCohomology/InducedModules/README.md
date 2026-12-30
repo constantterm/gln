@@ -16,17 +16,45 @@ One exit from this directory is [Transfer](Transfer.lean), imported by [Fundamen
 
 [InducedModules/Transfer](Transfer.lean) → [MarkedGroups/TransferTransport](../../FundamentalGroups/MarkedGroups/TransferTransport.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Transfer.lean](Transfer.lean#L35) at line 35
+## Statement of `rho_one_iff`
 
-~~~lean
-theorem transfer_trans {K H : Subgroup G} (hKH : K ≤ H) [K.FiniteIndex] [H.FiniteIndex]
-~~~
+In this directory, [InducedModules.PlaceRepresentatives](PlaceRepresentatives.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PlaceRepresentatives.lean](PlaceRepresentatives.lean#L160) at line 160
+- $( x : D . E )$
 
-~~~lean
-theorem sum_placeRepresentatives (hN : IsOpen (N : Set (DatumQuotientGroup D))) [Fintype (DatumQuotientGroup D ⧸ N)] {B : Type} [AddCommGroup B]
-~~~
+The conclusion is
+
+$$
+\rho \thinspace x = 1 \leftrightarrow x \in \mathsf{NP}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rho_one_iff
+    (x : D.E) :
+    ρ x = 1 ↔ x ∈ NP
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Shapiro"]
+    m1["PlaceRepresentatives"]
+    m2["Main"]
+    m3["CharacterDescent"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[InducedModules.Shapiro](Shapiro.lean) · [InducedModules.PlaceRepresentatives](PlaceRepresentatives.lean) · [InducedModules.Main](Main.lean) · [MarkedGroups.CharacterDescent](../../FundamentalGroups/MarkedGroups/CharacterDescent.lean)
 
 ## Files here
 
@@ -62,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FundamentalGroups | 2 | [InducedModules/Transfer](Transfer.lean) → [MarkedGroups/TransferTransport](../../FundamentalGroups/MarkedGroups/TransferTransport.lean) |
 | GradedLimit | 2 | [InducedModules/Main](Main.lean) → [GradedLimit/Main](../GradedLimit/Main.lean) |
 | FieldTheory | 1 | [InducedModules/Transfer](Transfer.lean) → [KummerTransfer/TransferOfCharacterKey](../../FieldTheory/KummerTransfer/TransferOfCharacterKey.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

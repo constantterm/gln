@@ -16,17 +16,46 @@ One exit from this directory is [CommonRay](CommonRay.lean), imported by [Strong
 
 [Rays/CommonRay](CommonRay.lean) → [GeometricRank/RayChoiceProperties](../../StrongRank/GeometricRank/RayChoiceProperties.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [CommonRay.lean](CommonRay.lean#L42) at line 42
+## Statement of `relationDegreeBound_pos`
 
-~~~lean
-theorem exists_powerCellFormulaAll (h : ∀ a k, ∃ Ψ : ℕ → C.T.P → ℝ, (∀ m, Summit.Exact.IsBase C.o (C.pr · |>.det) 0 (Ψ m)) ∧ RoundAgreementOnRays C s a k Ψ A) :
-~~~
+In this directory, [Rays.RaysForAllCovers](RaysForAllCovers.lean#L45) gives the following theorem. Section variables and instances remain in scope.
 
-From [BandOfSlope.lean](BandOfSlope.lean#L56) at line 56
+Here $\mathbf{N1}$ denotes `relationDegreeBound`.
 
-~~~lean
-theorem nonempty_pullbackFormula (i) (x : ℂ) :
-~~~
+The conclusion is
+
+$$
+0 \lt \mathbf{N1} \thinspace d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem relationDegreeBound_pos :
+    0 < relationDegreeBound d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RoundTestDensities"]
+    m1["RaysForAllCovers"]
+    m2["TestWithRays"]
+    m3["RayRoot"]
+    m4["TwoPowerCells"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Densities.RoundTestDensities](../Densities/RoundTestDensities.lean) · [Rays.RaysForAllCovers](RaysForAllCovers.lean) · [Rays.TestWithRays](TestWithRays.lean) · [Labels.RayRoot](../../StrongRank/Labels/RayRoot.lean) · [RoundTests.TwoPowerCells](../RoundTests/TwoPowerCells.lean)
 
 ## Files here
 
@@ -63,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FaceValues | 1 | [Rays/CommonRay](CommonRay.lean) → [FaceValues/RayForLiftTests](../FaceValues/RayForLiftTests.lean) |
 | Lift | 1 | [Rays/BandOfSlope](BandOfSlope.lean) → [LiftData/FactorDivisors](../../Lift/LiftData/FactorDivisors.lean) |
 | Terms | 1 | [Rays/BandOfSlope](BandOfSlope.lean) → [Terms/CommonAtlasCountable](../../Terms/CommonAtlasCountable.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

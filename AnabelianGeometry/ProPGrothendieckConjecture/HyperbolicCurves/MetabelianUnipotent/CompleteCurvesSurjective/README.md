@@ -16,11 +16,46 @@ One exit from this directory is [InvariantCovering](InvariantCovering.lean), imp
 
 [CompleteCurvesSurjective/InvariantCovering](InvariantCovering.lean) → [Assembly/Part03](../../Assembly/Part03.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [InvariantCovering.lean](InvariantCovering.lean#L91) at line 91
+## Statement of `properCoveringExample_holds`
 
-~~~lean
-theorem properCoveringExample_holds : ProPGrothendieck.HyperbolicCurves.ProperCoveringExample := by
-~~~
+In this directory, [CompleteCurvesSurjective.InvariantCovering](InvariantCovering.lean#L91) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `ProPGrothendieck`, $\mathbf{N2}$ denotes `HyperbolicCurves`, $\mathbf{N3}$ denotes `ProperCoveringExample`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathbf{N2} . \mathbf{N3}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem properCoveringExample_holds :
+    ProPGrothendieck.HyperbolicCurves.ProperCoveringExample
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["InvariantCovering"]
+    m2["TwistExample"]
+    m3["CompleteCurvesSurjective"]
+    m4["Part03"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Compatibility.MemLp](../../../../../ForMathlib/Compatibility/MemLp.lean) · [CompleteCurvesSurjective.InvariantCovering](InvariantCovering.lean) · [CompleteCurvesBijective.TwistExample](../CompleteCurvesBijective/TwistExample.lean) · [Statements.CompleteCurvesSurjective](../Statements/CompleteCurvesSurjective.lean) · [Assembly.Part03](../../Assembly/Part03.lean)
 
 ## Files here
 
@@ -47,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [CompleteCurvesSurjective/InvariantCovering](InvariantCovering.lean) → [Assembly/Part03](../../Assembly/Part03.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

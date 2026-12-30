@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Descent/Walls/Sh
 
 [IdealCut/Main](Main.lean) → [Walls/SharpWalls](../SharpWalls.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `wall_sys`
 
-~~~lean
-theorem exists_cut_wall : ∃ c : ℝ, ∀ {K F : RankTwoForms.Ground} {e : K.Hom F} {X} {μ M ω ε : ℝ} {ζ β γ : F.S.SystemClass₂}, Wall e μ X → 0 < M → 0 < ω → 0 < ε →
-~~~
+In this directory, [IdealCut.WallProducts](WallProducts.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MeanWall.lean](MeanWall.lean#L85) at line 85
+- $\lbrace N \thinspace B \rbrace$
 
-~~~lean
-theorem exists_cut_fixed (wall : Wall e μ X) (z : F.S.Fixed Z) (l : F.S.Fixed L) (g : F.S.Fixed G) (p : 0 < ω)
-~~~
+The conclusion is
+
+$$
+\mathsf{Wall} \thinspace e \thinspace \mu \thinspace ( \mathsf{sys} \thinspace N \thinspace B ) \leftrightarrow F . S . V . \mathsf{const} \thinspace N \land 0 \lt \mathsf{exc} \thinspace N \thinspace B \land \exists A , \mathsf{Gentle} \thinspace K . S \thinspace A \thinspace \mu \land \mathsf{Fun} . \mathsf{map} \thinspace e . \mathsf{emb} \thinspace A = B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wall_sys
+    {N B} :
+    Wall e μ (sys N B) ↔ F.S.V.const N ∧ 0 < exc N B ∧ ∃ A, Gentle K.S A μ ∧ Fun.map e.emb A = B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Wall"]
+    m1["WallProducts"]
+    m2["Slopes"]
+    m3["MeanWall"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Walls.Wall](../Wall.lean) · [IdealCut.WallProducts](WallProducts.lean) · [Pieces.Slopes](../../RationalApproximation/Pieces/Slopes.lean) · [IdealCut.MeanWall](MeanWall.lean) · [ExponentialMoments.Main](ExponentialMoments/Main.lean)
 
 ## Subdirectories
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SharpWalls.lean | 1 | [IdealCut/Main](Main.lean) → [Walls/SharpWalls](../SharpWalls.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [GammaMeasurable](GammaMeasurable.lean), importe
 
 [InertTestFunctions/GammaMeasurable](GammaMeasurable.lean) → [AutomorphicFamilies/InertTestFunctions](../InertTestFunctions.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [GammaMeasurable.lean](GammaMeasurable.lean#L50) at line 50
+## Statement of `triv_iff`
 
-~~~lean
-theorem measurable_gam {k : Type} [Field k] [NumberField k] {w : RamanujanSelberg.Pl k} {Ω : Type} [MeasurableSpace Ω]
-~~~
+In this directory, [InertTestFunctions.WhittakerValue](WhittakerValue.lean#L95) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L12) at line 12
+- $( n : \mathbb{Z} )$
 
-~~~lean
-theorem inert_testFunctions_of_families (hF : Families) : LocalOutsideInertNormalisedClaim := by
-~~~
+The conclusion is
+
+$$
+\mathsf{Triv} \thinspace Q . \mathsf{Dy} \thinspace ( n - d ) \leftrightarrow \mathsf{Triv} \thinspace Q . \mathsf{Dx} \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem triv_iff
+    (n : ℤ) :
+    Triv Q.Dy (n - d) ↔ Triv Q.Dx n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InertWhittakerFunction"]
+    m1["WhittakerValue"]
+    m2["LocalFamily"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[UnramifiedTestFunctions.InertWhittakerFunction](../../../../GaloisFields/PadicGroups/UnramifiedTestFunctions/InertWhittakerFunction.lean) · [InertTestFunctions.WhittakerValue](WhittakerValue.lean) · [UnramifiedFamilies.LocalFamily](../../../../GaloisFields/Statements/UnramifiedFamilies/LocalFamily.lean) · [InertTestFunctions.Main](Main.lean)
 
 ## Files here
 
@@ -62,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | InertTestFunctions.lean | 2 | [InertTestFunctions/GammaMeasurable](GammaMeasurable.lean) → [AutomorphicFamilies/InertTestFunctions](../InertTestFunctions.lean) |
 | UnramifiedTestFunctions | 1 | [InertTestFunctions/GammaMeasurable](GammaMeasurable.lean) → [UnramifiedTestFunctions/UnramifiedFamilies](../UnramifiedTestFunctions/UnramifiedFamilies.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

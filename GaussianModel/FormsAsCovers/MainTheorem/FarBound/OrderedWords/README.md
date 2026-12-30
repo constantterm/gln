@@ -16,17 +16,49 @@ One exit from this directory is [Defs](Defs.lean), imported by [FarBound/Words/D
 
 [OrderedWords/Defs](Defs.lean) → [Words/Defs](../Words/Defs.lean) → … 17 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L11) at line 11
+## Statement of `exists_finset`
 
-~~~lean
-structure Tuple (G : Type) : Type 1 where
-~~~
+In this directory, [OrderedWords.Basic](Basic.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WordExactness.lean](WordExactness.lean#L80) at line 80
+- $( m : x \in \mathsf{polys} \thinspace S )$
 
-~~~lean
-theorem IsOrderedIn.tendsto_zero (h : IsOrderedIn 𝒰 P) {F : Set ℚ} {x y : FreeRing (Gen K J ℚ I)} (mx : x ∈ polys (on S True F)) (my : y ∈ polys (on Sᶜ False Fᶜ))
-~~~
+The conclusion is
+
+$$
+\exists s : \mathsf{Finset} \thinspace G , \uparrow s \subseteq S \land x \in \mathsf{polys} \thinspace ( s : \mathsf{Set} \thinspace G )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_finset
+    (m : x ∈ polys S) :
+    ∃ s : Finset G, ↑s ⊆ S ∧ x ∈ polys (s : Set G)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Basic"]
+    m2["Shuffle"]
+    m3["RankRings"]
+    m4["WordExactness"]
+    m5["RightExactness"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[OrderedWords.Defs](Defs.lean) · [OrderedWords.Basic](Basic.lean) · [OrderedWords.Shuffle](Shuffle.lean) · [HallTheorem.RankRings](../../../HallTheorem/RankRings.lean) · [OrderedWords.WordExactness](WordExactness.lean) · [Words.RightExactness](../Words/RightExactness.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Words | 4 | [OrderedWords/Defs](Defs.lean) → [Words/Defs](../Words/Defs.lean) |
 | Wild | 1 | [OrderedWords/LatticeTerms](LatticeTerms.lean) → [JointIndependence/OrderedCopies](../Wild/JointIndependence/OrderedCopies.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

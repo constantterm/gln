@@ -16,17 +16,45 @@ One exit from this directory is [ExactCut](ExactCut.lean), imported by [TensorPr
 
 [Tube/ExactCut](ExactCut.lean) → [Hodge/Annihilation](../../Hodge/Annihilation.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ExactCut.lean](ExactCut.lean#L139) at line 139
+## Statement of `exists_young`
 
-~~~lean
-theorem exists_staysAtBoundedLattice_of_ready (n : ℕ) (b : Bounded R B) : ∀ᶠ Q in wide R, ∀ (𝒯 : Theory R P) (c : ι → P → Chain n) y α, 𝒯.Ready c Q y →
-~~~
+In this directory, [Tube.StandardLatticeCoordinates](StandardLatticeCoordinates.lean#L150) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AdelicLattice.lean](AdelicLattice.lean#L270) at line 270
+- $( s : \mathsf{Stays} \thinspace c )$
 
-~~~lean
-theorem basis_of_det (m : t ∈ timesAt c σ) {A : Matrix (Fin n) (Fin n) ℝ} (sub : spanOf A ⊆ points c t) (z : A.det ≠ 0) (l : σ + Real.log |A.det| ≤ 69 / 100) :
-~~~
+The conclusion is
+
+$$
+\exists j , \mathsf{age} \thinspace c \thinspace ( \mathsf{Pi} . \mathsf{single} \thinspace j \thinspace 1 ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_young
+    (s : Stays c) :
+    ∃ j, age c (Pi.single j 1) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Label"]
+    m1["StandardLattice<br/>Coordinates"]
+    m2["OneChart"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Tube.Label](Label.lean) · [Tube.StandardLatticeCoordinates](StandardLatticeCoordinates.lean) · [Wall.OneChart](../Wall/OneChart.lean) · [Tube.Main](Main.lean)
 
 ## Files here
 
@@ -64,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Lattices.lean | 1 | [Tube/AdelicLattice](AdelicLattice.lean) → [Cycles/Lattices](../Lattices.lean) |
 | PoincareSeries.lean | 1 | [Tube/Main](Main.lean) → [Cycles/PoincareSeries](../PoincareSeries.lean) |
 | Rules.lean | 1 | [Tube/Main](Main.lean) → [Cycles/Rules](../Rules.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

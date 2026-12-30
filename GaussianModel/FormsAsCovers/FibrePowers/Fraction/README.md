@@ -16,17 +16,50 @@ One exit from this directory is [Inclusions](Inclusions.lean), imported by [Fibr
 
 [Fraction/Inclusions](Inclusions.lean) → [Transfer/SiegelLemma](../../../TensorProducts/FibreProduct/Transfer/SiegelLemma.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Inclusions.lean](Inclusions.lean#L107) at line 107
+## Statement of `exists_row`
 
-~~~lean
-theorem mul (h : Frac K ε N M) (k : Frac K ε' N' M') (n : Sep N N') (m : Sep M M') : Frac K (ε + ε') (N * N') (M * M') := by
-~~~
+In this directory, [Fraction.Hulls](Hulls.lean#L107) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Rays.lean](Rays.lean#L207) at line 207
+- $( x : X . \mathsf{Over} \thinspace k \thinspace \top )$
 
-~~~lean
-theorem hasRays (𝓕 : J → Factor) : HasRays 𝓕 := by
-~~~
+- $( R : \mathsf{Finset} \thinspace ( \mathsf{Op} \thinspace \Omega ) )$
+
+The conclusion is
+
+$$
+\exists S , \mathsf{Row} \thinspace k \thinspace X \thinspace S \land 1 \in S \land \mathsf{Sep} \thinspace R \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_row
+    (x : X.Over k ⊤)
+    (R : Finset (Op Ω)) :
+    ∃ S, Row k X S ∧ 1 ∈ S ∧ Sep R S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Fraction.Basic"]
+    m1["Hulls"]
+    m2["Stable<br/>Multiplicities.Basic"]
+    m3["Small"]
+    m4["SmallHeightOperators"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Fraction.Basic](Basic.lean) · [Fraction.Hulls](Hulls.lean) · [StableMultiplicities.Basic](../StableMultiplicities/Basic.lean) · [Fraction.Small](Small.lean) · [AlgebraicClosure.SmallHeightOperators](../../MainTheorem/PiecesTheorem/AlgebraicClosure/SmallHeightOperators.lean)
 
 ## Files here
 
@@ -64,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Dimension | 2 | [Fraction/Defs](Defs.lean) → [Dimension/UpperBound](../Dimension/UpperBound.lean) |
 | Shtuka | 2 | [Fraction/Defs](Defs.lean) → [Shtuka/Medians](../Shtuka/Medians.lean) |
 | Comparison | 1 | [Fraction/Defs](Defs.lean) → [Comparison/Negligible](../Comparison/Negligible.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

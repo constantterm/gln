@@ -16,11 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [ProPGrothendieck
 
 [LayerExistence/Main](Main.lean) → [AbsoluteGenusZero/Assembly](../Assembly.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L77) at line 77
+## Statement of `exists_inclusion_eq_conj`
 
-~~~lean
-theorem cuspidalActionExists_of_layersGenusZero (ly : LayersGenusZero) : CuspidalActionExists := fun p _ n K Ω P E _ _ _ _ _ _ _ _ _ _ _ X _ => ⟨meK X, fun e => ⟨inclusion_extensionConjAut X e, rfl⟩, fu…
-~~~
+In this directory, [LayerExistence.Main](Main.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( e : E )$
+
+- $( q : P )$
+
+The conclusion is
+
+$$
+\exists y , X . j \thinspace y = e \cdot X . j \thinspace q \cdot e^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_inclusion_eq_conj
+    (e : E)
+    (q : P) :
+    ∃ y, X.j y = e * X.j q * e⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DescentSteps"]
+    m1["Main"]
+    m2["CrossRatioCovering"]
+    m3["Assembly"]
+    m4["Part18"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[AbsoluteGenusZero.DescentSteps](../DescentSteps.lean) · [LayerExistence.Main](Main.lean) · [AbsoluteGenusZero.CrossRatioCovering](../CrossRatioCovering.lean) · [AbsoluteGenusZero.Assembly](../Assembly.lean) · [SectionOne.Part18](../../LemmasTwo/SectionOne/Part18.lean)
 
 ## Files here
 
@@ -47,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly.lean | 1 | [LayerExistence/Main](Main.lean) → [AbsoluteGenusZero/Assembly](../Assembly.lean) |
 | LemmasTwo | 1 | [LayerExistence/Main](Main.lean) → [SectionOne/Part18](../../LemmasTwo/SectionOne/Part18.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

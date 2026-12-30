@@ -16,17 +16,49 @@ One exit from this directory is [Systems](Systems.lean), imported by [Automorphy
 
 [Completion/Systems](Systems.lean) → [CMFields/Defs](../CMFields/Defs.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Systems.lean](Systems.lean#L125) at line 125
+## Statement of `exists_apply_one`
 
-~~~lean
-theorem isBounded_ofFn {n : ℕ} {a : X → Fin n → ℂ} (h : ∀ v i, ‖a v i‖ ≤ 1) : IsBounded n (ofFn a) :=
-~~~
+In this directory, [Completion.LocalTerms](LocalTerms.lean#L144) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Bound.lean](Bound.lean#L57) at line 57
+- $( h : \mathsf{Shows} \thinspace \mathsf{law} \thinspace \chi \thinspace b )$
 
-~~~lean
-theorem IsRational.twistBound [Borrowed] (h : IsRational σ.toRingHom w τ α) (card : ∀ p, (α p).card = n) (unit : IsUnitary a)
-~~~
+The conclusion is
+
+$$
+\exists p : \mathbb{N} , p . \mathsf{Prime} \land \chi \thinspace 1 = b \thinspace p \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_apply_one
+    (h : Shows law χ b) :
+    ∃ p : ℕ, p.Prime ∧ χ 1 = b p 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Euler"]
+    m1["LocalTerms"]
+    m2["ExplicitFormula"]
+    m3["Phase"]
+    m4["Realisation"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Completion.Euler](Euler.lean) · [Completion.LocalTerms](LocalTerms.lean) · [Completion.ExplicitFormula](ExplicitFormula.lean) · [Completion.Phase](Phase.lean) · [Galois.Realisation](../Galois/Realisation.lean) · [FunctionalEquations.Main](../FunctionalEquations/Main.lean)
 
 ## Files here
 
@@ -71,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AuxiliaryFields | 3 | [Completion/Systems](Systems.lean) → [AuxiliaryFields/Main](../AuxiliaryFields/Main.lean) |
 | Local | 2 | [Completion/ExplicitFormula](ExplicitFormula.lean) → [Parameters/ExplicitFormula](../../Local/Parameters/ExplicitFormula.lean) |
 | CMFields | 1 | [Completion/Systems](Systems.lean) → [CMFields/Defs](../CMFields/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

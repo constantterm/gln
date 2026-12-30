@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [AllJets/Main](Main.lean) → [ClosedGroupsModuloCusps/ExistenceTheorems](../ClosedGroupsModuloCusps/ExistenceTheorems.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L27) at line 27
+## Statement of `relatorPrefix_mul_cusp_eq_one_atEveryPrime`
 
-~~~lean
-theorem oneCuspSectionProperties_holds_atEveryPrime : ClosedSurfaceClasses.L0.ClosedGroupStatementAtEveryPrime p :=
-~~~
+In this subtree, [Generators.PrescribedDifferences](Generators/PrescribedDifferences.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AuxiliaryTheorems.lean](AuxiliaryTheorems.lean#L74) at line 74
+- $\lbrace c : \mathbf{N1} \thinspace p \thinspace B \rbrace$
 
-~~~lean
-theorem allJets_JS_holds_atEveryPrime : JetNilpotentPartFromFunctionsAtEveryPrime p := by apply JetsAtTorsionPointAtEveryPrime.torsionPointJets_of_directionFixedByOpenGroup; exacts [allJets_semisimplePa…
-~~~
+- $( \mathsf{hc} : c . n = 1 )$
+
+- $( i : \mathsf{Fin} \thinspace c . n )$
+
+Here $\mathbf{N1}$ denotes `CapAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathsf{pf} \thinspace ( \mathsf{taAtEveryPrime} \thinspace c ) \thinspace ( \mathsf{tbAtEveryPrime} \thinspace c ) \thinspace c . g \cdot c . x \thinspace i = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem relatorPrefix_mul_cusp_eq_one_atEveryPrime
+    {c : CapAtEveryPrime p B}
+    (hc : c.n = 1)
+    (i : Fin c.n) :
+    pf (taAtEveryPrime c) (tbAtEveryPrime c) c.g * c.x i = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CommutatorGeneration"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>AllJets.Generators.PrescribedDifferences"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>AllJets.Generators.PrescribedDifferences"]
+    m3["CuspQuadraticFunctions"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Generators.CommutatorGeneration](Generators/CommutatorGeneration.lean) · [Generators.PrescribedDifferences](Generators/PrescribedDifferences.lean) · [Generators.PrescribedDifferences](../../../AbsoluteGrothendieckConjecture/AllJets/Generators/PrescribedDifferences.lean) · [SurfaceGroups.CuspQuadraticFunctions](../InnerNilpotentPart/SurfaceGroups/CuspQuadraticFunctions.lean) · [Generators.Main](Generators/Main.lean)
 
 ## Subdirectories
 
@@ -89,5 +127,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ClosedGroupsModuloCusps | 1 | [AllJets/Main](Main.lean) → [ClosedGroupsModuloCusps/ExistenceTheorems](../ClosedGroupsModuloCusps/ExistenceTheorems.lean) |
 | HomologyCharacter | 1 | [AllJets/Main](Main.lean) → [Classes/Main](../HomologyCharacter/ClosedSurfaceGroups/Classes/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

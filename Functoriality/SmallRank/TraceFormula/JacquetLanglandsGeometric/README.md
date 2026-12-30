@@ -16,17 +16,49 @@ One exit from this directory is [Statement](Statement.lean), imported by [TraceF
 
 [JacquetLanglandsGeometric/Statement](Statement.lean) → [GlobalCochains/DiagonalBlockSum](../GlobalCochains/DiagonalBlockSum.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L1906) at line 1906
+## Statement of `single_ne`
 
-~~~lean
-theorem pT_cont (δ : AdelicGL2₂ F) (δ' : RealCenterTimesFiniteGL2 F) (y : FiniteAdelicGL2 F) (hy : δ'.2 = y * δ.2 * y⁻¹) [LG (AdelicGL2₂ F)] [LG (FiniteAdelicGL2 F)] : Continuous (pT δ δ' y hy) := by
-~~~
+In this directory, [JacquetLanglandsGeometric.Statement](Statement.lean#L1020) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TorusHeights.lean](TorusHeights.lean#L1092) at line 1092
+- $( i : \mathsf{Fin} \thinspace 2 )$
 
-~~~lean
-theorem ellipticClassMatching_of_ellipticOrbitalIntegrals (hELL : EllipticOrbitalIntegrals₂) (hC : ConjugacyClassMatching) (hL : QuaternionUnitsCocompactLattice) (hT : SimpleTraceFormula.AdelicGroupProp…
-~~~
+The conclusion is
+
+$$
+( \mathsf{Pi} . \mathsf{single} \thinspace i \thinspace ( 1 : F ) : \mathsf{Fin} \thinspace 2 \to F ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem single_ne
+    (i : Fin 2) :
+    (Pi.single i (1 : F) : Fin 2 → F) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LatticesOrbitalIntegrals"]
+    m1["Statement"]
+    m2["MemLp"]
+    m3["IdeleClassCompactness"]
+    m4["TorusHeights"]
+    m5["OrbitalIntegralVanishing"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[JacquetLanglandsGeometric.LatticesOrbitalIntegrals](LatticesOrbitalIntegrals.lean) · [JacquetLanglandsGeometric.Statement](Statement.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [CuspidalBasics.IdeleClassCompactness](../../AutomorphicForms/CuspidalBasics/IdeleClassCompactness.lean) · [JacquetLanglandsGeometric.TorusHeights](TorusHeights.lean) · [JacquetLanglandsGeometric.OrbitalIntegralVanishing](OrbitalIntegralVanishing.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 4 | [JacquetLanglandsGeometric/TorusHeights](TorusHeights.lean) → [JacquetLanglands/TraceIdentity](../../AutomorphicForms/JacquetLanglands/TraceIdentity.lean) |
 | GlobalCochains | 1 | [JacquetLanglandsGeometric/Statement](Statement.lean) → [GlobalCochains/DiagonalBlockSum](../GlobalCochains/DiagonalBlockSum.lean) |
 | JacquetLanglandsSpectral | 1 | [JacquetLanglandsGeometric/Statement](Statement.lean) → [JacquetLanglandsSpectral/Statement](../JacquetLanglandsSpectral/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

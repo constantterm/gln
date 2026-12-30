@@ -16,17 +16,50 @@ One exit from this directory is [IwasawaDecomposition](IwasawaDecomposition.lean
 
 [DoubleCosets/IwasawaDecomposition](IwasawaDecomposition.lean) → [Parabolic/Finiteness](../Parabolic/Finiteness.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [IwasawaDecomposition.lean](IwasawaDecomposition.lean#L14) at line 14
+## Statement of `loc_tri`
 
-~~~lean
-theorem iwasawa {σ : Set (CoordSubspace K N)} (ch : IsChain (· ≤ ·) σ) (a : GA K N) :
-~~~
+In this directory, [DoubleCosets.IwasawaLemmas](IwasawaLemmas.lean#L91) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ParabolicClassNumber.lean](ParabolicClassNumber.lean#L14) at line 14
+- $[ \mathsf{LinearOrder} \thinspace \iota ]$
 
-~~~lean
-theorem finite_par_cosets {σ : Set (CoordSubspace K N)} (ch : IsChain (· ≤ ·) σ) {L : Subgroup (GA K N)}
-~~~
+- $( a : \mathsf{Matrix} \thinspace \iota \thinspace \iota \thinspace F )$
+
+The conclusion is
+
+$$
+\exists k : \mathsf{Matrix} \thinspace \iota \thinspace \iota \thinspace F , \mathsf{IntInv} \thinspace O \thinspace k \land \forall i \thinspace j , j \lt i \to ( a \cdot k ) \thinspace i \thinspace j = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem loc_tri
+    [LinearOrder ι]
+    (a : Matrix ι ι F) :
+    ∃ k : Matrix ι ι F, IntInv O k ∧ ∀ i j, j < i → (a * k) i j = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["IwasawaLemmas"]
+    m2["IwasawaDecomposition"]
+    m3["Finiteness"]
+    m4["ColumnGroupHomology"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Parabolic.Defs](../Parabolic/Defs.lean) · [DoubleCosets.IwasawaLemmas](IwasawaLemmas.lean) · [DoubleCosets.IwasawaDecomposition](IwasawaDecomposition.lean) · [Parabolic.Finiteness](../Parabolic/Finiteness.lean) · [Parabolic.ColumnGroupHomology](../Parabolic/ColumnGroupHomology.lean)
 
 ## Files here
 
@@ -60,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Parabolic | 3 | [DoubleCosets/Finiteness](Finiteness.lean) → [Parabolic/Finiteness](../Parabolic/Finiteness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

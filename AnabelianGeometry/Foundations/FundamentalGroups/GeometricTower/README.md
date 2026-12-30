@@ -16,17 +16,49 @@ One exit from this directory is [RingMapFamily](RingMapFamily.lean), imported by
 
 [GeometricTower/RingMapFamily](RingMapFamily.lean) → [KummerCovers/PlaceMatching](../KummerCovers/PlaceMatching.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RingMapFamily.lean](RingMapFamily.lean#L101) at line 101
+## Statement of `gTop_block`
 
-~~~lean
-theorem gTop_block (Lv : GTopLeaves) : RefinedOddPrimeFifthStep := by
-~~~
+In this directory, [GeometricTower.RingMapFamily](RingMapFamily.lean#L101) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CyclotomicFiniteField.lean](CyclotomicFiniteField.lean#L55) at line 55
+- $( \mathsf{Lv} : \mathsf{GTopLeaves} )$
 
-~~~lean
-theorem rootsFin {F : Type} [Field F] (p l : ℕ) (hp : p.Prime) (hl : l.Prime) [CharP F p] (b : ℕ) :
-~~~
+Here $\mathbf{N1}$ denotes `RefinedOddPrimeFifthStep`.
+
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gTop_block
+    (Lv : GTopLeaves) :
+    RefinedOddPrimeFifthStep
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["RingMapFamily"]
+    m2["Part03"]
+    m3["PlaceMatching"]
+    m4["OddCharacteristic"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[FieldMap.Statement](../../Curves/FieldMap/Statement.lean) · [GeometricTower.RingMapFamily](RingMapFamily.lean) · [FunctionFieldReconstruction.Part03](../../Assembly/FunctionFieldReconstruction/Part03.lean) · [KummerCovers.PlaceMatching](../KummerCovers/PlaceMatching.lean) · [FunctionFieldReconstruction.OddCharacteristic](../../Assembly/FunctionFieldReconstruction/OddCharacteristic.lean)
 
 ## Files here
 
@@ -70,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [GeometricTower/RingMapFamily](RingMapFamily.lean) → [FunctionFieldReconstruction/OddCharacteristic](../../Assembly/FunctionFieldReconstruction/OddCharacteristic.lean) |
 | KummerCovers | 1 | [GeometricTower/RingMapFamily](RingMapFamily.lean) → [KummerCovers/PlaceMatching](../KummerCovers/PlaceMatching.lean) |
 | LFunctions | 1 | [GeometricTower/CyclotomicFiniteField](CyclotomicFiniteField.lean) → [UnitRootZeta/Comparison](../../LFunctions/UnitRootZeta/Comparison.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

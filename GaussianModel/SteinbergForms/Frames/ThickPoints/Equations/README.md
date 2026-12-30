@@ -16,17 +16,46 @@ One exit from this directory is [BoxProduct](BoxProduct.lean), imported by [Fram
 
 [Equations/BoxProduct](BoxProduct.lean) → [Shadows/Margins](../../Shadows/Margins.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BoxProduct.lean](BoxProduct.lean#L111) at line 111
+## Statement of `exists_varies`
 
-~~~lean
-theorem eventually_acts_le_add_of_factors {T : Width} {i} (p : T.Pos) (a : v.field A) (h : ∀ᶠ E in G.rod i (T i), v.acts E Y A ≤ ε)
-~~~
+In this directory, [Equations.RationalVariation](RationalVariation.lean#L123) gives the following theorem. Section variables and instances remain in scope.
 
-From [CellEquations.lean](CellEquations.lean#L138) at line 138
+The conclusion is
 
-~~~lean
-theorem hasEquations (iso : ∀ k, (R.v k).Isotropic) : R.HasEquations t := fun Ψ small δ d => by
-~~~
+$$
+\exists c \gt 0 , \exists B , \rho . \mathsf{Varies} \thinspace c \thinspace B \thinspace B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_varies :
+    ∃ c > 0, ∃ B, ρ.Varies c B B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BoxProduct"]
+    m1["RationalVariation"]
+    m2["Sums"]
+    m3["Main"]
+    m4["PowerOrders"]
+    m5["CellEquations"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Equations.BoxProduct](BoxProduct.lean) · [Equations.RationalVariation](RationalVariation.lean) · [Equations.Sums](../../../../SteinbergRankThree/Frames/ThickPoints/Equations/Sums.lean) · [IsolatingEquations.Main](../IsolatingEquations/Main.lean) · [Equations.PowerOrders](PowerOrders.lean) · [Equations.CellEquations](CellEquations.lean)
 
 ## Files here
 
@@ -63,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProportionalOrders.lean | 2 | [Equations/CellEquations](CellEquations.lean) → [ThickPoints/ProportionalOrders](../ProportionalOrders.lean) |
 | Model | 1 | [Equations/BoxProduct](BoxProduct.lean) → [Rotations/UltrafilterSizes](../../../Model/RationalFrames/TowerProperties/Rotations/UltrafilterSizes.lean) |
 | Shadows | 1 | [Equations/BoxProduct](BoxProduct.lean) → [Shadows/Margins](../../Shadows/Margins.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

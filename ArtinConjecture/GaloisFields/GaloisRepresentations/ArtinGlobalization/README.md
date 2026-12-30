@@ -16,17 +16,53 @@ One exit from this directory is [LocalBrauerInduction](LocalBrauerInduction.lean
 
 [ArtinGlobalization/LocalBrauerInduction](LocalBrauerInduction.lean) → [ConductorBounds/StepBound](../../../SolubleLayers/AutomorphicForms/ConductorBounds/StepBound.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalBrauerInduction.lean](LocalBrauerInduction.lean#L153) at line 153
+## Statement of `M_mul`
 
-~~~lean
-theorem localBrauerOfLocalLanglands_holds : ArtinGalois.LocalGlobalisation.LocalBrauerOfLocalLanglands := by
-~~~
+In this directory, [ArtinGlobalization.VirtualDifferences](VirtualDifferences.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L39) at line 39
+- $\lbrace a \thinspace b : \mathbb{N} \rbrace$
 
-~~~lean
-theorem ArtinGalois.ConditionalReductions.nGlob_holds : ArtinGalois.ConditionalReductions.GlobalizationOfKrasner := by
-~~~
+- $( X \thinspace X^{\prime} : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace a ) \thinspace ( \mathsf{Fin} \thinspace a ) \thinspace \mathbb{C} )$
+
+- $( Y \thinspace Y^{\prime} : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace b ) \thinspace ( \mathsf{Fin} \thinspace b ) \thinspace \mathbb{C} )$
+
+The conclusion is
+
+$$
+M \thinspace X \thinspace Y \cdot M \thinspace X^{\prime} \thinspace Y^{\prime} = M \thinspace ( X \cdot X^{\prime} ) \thinspace ( Y \cdot Y^{\prime} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem M_mul
+    {a b : ℕ}
+    (X X' : Matrix (Fin a) (Fin a) ℂ)
+    (Y Y' : Matrix (Fin b) (Fin b) ℂ) :
+    M X Y * M X' Y' = M (X * X') (Y * Y')
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BrauerOrthogonality"]
+    m1["VirtualDifferences"]
+    m2["InducedTrivialExistence"]
+    m3["Globalization"]
+    m4["IntegerCombinations"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LocalConstants.BrauerOrthogonality](../../Statements/LocalConstants/BrauerOrthogonality.lean) · [ArtinGlobalization.VirtualDifferences](VirtualDifferences.lean) · [Determinants.InducedTrivialExistence](../Determinants/InducedTrivialExistence.lean) · [BaseChange.Globalization](../../Statements/BaseChange/Globalization.lean) · [ArtinGlobalization.IntegerCombinations](IntegerCombinations.lean)
 
 ## Files here
 
@@ -60,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 2 | [ArtinGlobalization/LocalBrauerInduction](LocalBrauerInduction.lean) → [InductionBaseChange/Main](../../Assembly/InductionBaseChange/Main.lean) |
 | SolubleLayers | 2 | [ArtinGlobalization/LocalBrauerInduction](LocalBrauerInduction.lean) → [ConductorBounds/StepBound](../../../SolubleLayers/AutomorphicForms/ConductorBounds/StepBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [MatrixCoefficien
 
 [Riesz/Main](Main.lean) → [PatchedHomology/Riesz](../MatrixCoefficients/PatchedHomology/Riesz.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L36) at line 36
+## Statement of `Fit.pow`
 
-~~~lean
-theorem isFredholmWord_cx [NeZero N] [IsLocalRing A] [IsNoetherianRing A] [IsLocalRing Q] [IsArtinianRing Q] (f : A →+* Q) (ok : y.Ok) (le : V.set ⊆ wild p _) {x : StageRingProduct R →+* A} (ae : Factor…
-~~~
+In this directory, [Riesz.Fitting](Fitting.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CompactWord.lean](CompactWord.lean#L76) at line 76
+- $( h : \mathsf{Fit} \thinspace t )$
 
-~~~lean
-theorem IsFredholmWord.lifts [∀ i, (I i).Additive] (fr : IsFredholmWord p x I P) {τ : κ → (P ⟶ P)} (t : Tri x P τ)
-~~~
+- $( n : \mathbb{N} )$
+
+- $( v )$
+
+The conclusion is
+
+$$
+\exists w , v - ( t^{n} ) \thinspace w \in \mathsf{nil} \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Fit.pow
+    (h : Fit t)
+    (n : ℕ)
+    (v) :
+    ∃ w, v - (t ^ n) w ∈ nil t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OperatorDefs"]
+    m1["Fitting"]
+    m2["Decomposition"]
+    m3["TopDegree"]
+    m4["LimitDefs"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[RigidSpaces.OperatorDefs](../../../RigidSpaces/OperatorDefs.lean) · [Riesz.Fitting](Fitting.lean) · [Riesz.Decomposition](Decomposition.lean) · [Riesz.TopDegree](TopDegree.lean) · [Patching.LimitDefs](../../../PatchedComplexes/Patching/LimitDefs.lean)
 
 ## Files here
 
@@ -60,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MatrixCoefficients | 1 | [Riesz/Main](Main.lean) → [PatchedHomology/Riesz](../MatrixCoefficients/PatchedHomology/Riesz.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

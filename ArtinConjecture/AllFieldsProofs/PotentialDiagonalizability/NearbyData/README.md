@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [PotentialDiagona
 
 [NearbyData/Main](Main.lean) → [Perturbation/NearbyPeriodMatrix](../../RankInduction/PotentialDiagonalizability/Perturbation/NearbyPeriodMatrix.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `M_dec`
 
-~~~lean
-theorem l6NearAux {E : PadicCoeffField p} [FiniteDimensional ℚ_[p] E] {lam : Sg E → Fin n → ℕ} {A : Type} [CommRing A]
-~~~
+In a related module on the import path, [PeriodRings.MaxToDeRham](../../../../Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/MaxToDeRham.lean#L64) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Approximation.lean](Approximation.lean#L13) at line 13
+- $( z : \mathbf{N1} \thinspace p \thinspace A )$
 
-~~~lean
-theorem exists_nearby_datum_uniform (δ : Dat lam o) (hA : Coef p A) (hM : T.AmaxCoefficientProperties p A) (hD : T.DeRhamRingEmbedding p A) (hF : T.FundamentalExactSequence p A)
-~~~
+Here $\mathbf{N1}$ denotes `AmaxWithCoefficients`.
+
+The conclusion is
+
+$$
+\exists r \thinspace w , z = \mathsf{aM} \thinspace p \thinspace A \thinspace r + \mathsf{TM} \thinspace p \thinspace A \cdot w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem M_dec
+    (z : AmaxWithCoefficients p A) :
+    ∃ r w, z = aM p A r + TM p A * w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MaxToDeRham"]
+    m1["Main"]
+    m2["Approximation"]
+    m3["DeRhamCoefficients"]
+    m4["NearbyPeriodMatrix"]
+    m5["AinfCompleteness"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[PeriodRings.MaxToDeRham](../../../../Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/MaxToDeRham.lean) · [NearbyData.Main](Main.lean) · [NearbyData.Approximation](Approximation.lean) · [PeriodRings.DeRhamCoefficients](../../../../Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/DeRhamCoefficients.lean) · [Perturbation.NearbyPeriodMatrix](../../RankInduction/PotentialDiagonalizability/Perturbation/NearbyPeriodMatrix.lean) · [PeriodRings.AinfCompleteness](../../../../Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/AinfCompleteness.lean)
 
 ## Files here
 
@@ -53,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 1 | [NearbyData/Main](Main.lean) → [Perturbation/NearbyPeriodMatrix](../../RankInduction/PotentialDiagonalizability/Perturbation/NearbyPeriodMatrix.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

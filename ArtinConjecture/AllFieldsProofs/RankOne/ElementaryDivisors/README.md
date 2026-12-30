@@ -16,17 +16,48 @@ One exit from this directory is [JetDecomposition](JetDecomposition.lean), impor
 
 [ElementaryDivisors/JetDecomposition](JetDecomposition.lean) → [ContinuationAlongCurve/ElementaryDivisors](../ContinuationAlongCurve/ElementaryDivisors.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [JetDecomposition.lean](JetDecomposition.lean#L26) at line 26
+## Statement of `in_iff`
 
-~~~lean
-theorem dec {χ : F.G →* Rˣ} {ι : 𝕆 R →+* C.C} (pt : IsPoint ι) {k : ℤ} {m : Emb p u.K → ℤ} (hi : High t m ![k]) (γ : Path 𝒯 t C m)
-~~~
+In a related module on the import path, [Pole.Banach](../../../AllFields/EveryField/MainConjecture/Pole/Banach.lean#L93) gives the following theorem. Section variables and instances remain in scope.
 
-From [OrdersOfMinors.lean](OrdersOfMinors.lean#L111) at line 111
+Here $\mathbf{N1}$ denotes `IsPositionCocycle`.
 
-~~~lean
-theorem pow_dvd_det_of_vec' {ι : Type} [Fintype ι] [DecidableEq ι] {q : ℕ} (A : Matrix ι ι K⟦X⟧) (c : ι → K⟦X⟧) (a : ι)
-~~~
+The conclusion is
+
+$$
+x . \mathbf{N1} \thinspace t \thinspace r \thinspace z \leftrightarrow z \in D . \mathsf{sub} \thinspace x \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem in_iff :
+    x.IsPositionCocycle t r z ↔ z ∈ D.sub x t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Banach"]
+    m1["CohomologyAtTwist"]
+    m2["RigidExponentials"]
+    m3["TateGaloisCohomology"]
+    m4["JetDecomposition"]
+    m5["Galois"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[Pole.Banach](../../../AllFields/EveryField/MainConjecture/Pole/Banach.lean) · [ElementaryDivisors.CohomologyAtTwist](CohomologyAtTwist.lean) · [Companions.RigidExponentials](../../../AllFields/EveryField/Companions/RigidExponentials.lean) · [Rank.TateGaloisCohomology](../../../SolubleLayers/LinearMethod/Blocks/Rank/TateGaloisCohomology.lean) · [ElementaryDivisors.JetDecomposition](JetDecomposition.lean) · [Blocks.Galois](../../../SolubleLayers/LinearMethod/Blocks/Galois.lean)
 
 ## Files here
 
@@ -56,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ContinuationAlongCurve | 2 | [ElementaryDivisors/JetDecomposition](JetDecomposition.lean) → [ContinuationAlongCurve/ElementaryDivisors](../ContinuationAlongCurve/ElementaryDivisors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

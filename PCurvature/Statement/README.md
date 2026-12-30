@@ -16,11 +16,49 @@ One exit from this directory is [Curvature](Curvature.lean), imported by [PCurva
 
 [Statement/Curvature](Curvature.lean) → [PCurvature/Statement](../Statement.lean) → [EquivalentForms/Variants](../EquivalentForms/Variants.lean) → [Results/Definitions](../../Results/Definitions.lean) → [Results/All](../../Results/All.lean)
 
-From [Curvature.lean](Curvature.lean#L8) at line 8
+## Statement of `subst_C`
 
-~~~lean
-noncomputable def higher (q : R[X]) (A : Matrix ι ι R[X]) : ℕ → Matrix ι ι R[X]
-~~~
+In a related module on the import path, [KatzTheorems.HigherDerivatives](../KatzTheorems/HigherDerivatives.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( c : K )$
+
+The conclusion is
+
+$$
+\mathsf{subst} \thinspace \varepsilon \thinspace ( C \thinspace c ) = \mathsf{single} \thinspace 0 \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem subst_C
+    (c : K) :
+    subst ε (C c) = single 0 c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Curvature"]
+    m1["HigherDerivatives"]
+    m2["Statement"]
+    m3["Defs"]
+    m4["Reduction"]
+    m5["RationalEigenvalues"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+    m4 --> m1
+    m1 --> m5
+```
+
+[Statement.Curvature](Curvature.lean) · [KatzTheorems.HigherDerivatives](../KatzTheorems/HigherDerivatives.lean) · [PCurvature.Statement](../Statement.lean) · [PCurvature.Defs](../Defs.lean) · [KatzTheorems.Reduction](../KatzTheorems/Reduction.lean) · [KatzTheorems.RationalEigenvalues](../KatzTheorems/RationalEigenvalues.lean)
 
 ## Files here
 
@@ -39,5 +77,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Defs.lean | 1 | [Statement/Curvature](Curvature.lean) → [PCurvature/Defs](../Defs.lean) |
 | KatzTheorems | 1 | [Statement/Curvature](Curvature.lean) → [KatzTheorems/HigherDerivatives](../KatzTheorems/HigherDerivatives.lean) |
 | Statement.lean | 1 | [Statement/Curvature](Curvature.lean) → [PCurvature/Statement](../Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

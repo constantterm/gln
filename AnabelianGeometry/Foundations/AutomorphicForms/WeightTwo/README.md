@@ -16,17 +16,54 @@ One exit from this directory is [WeightPolynomials](WeightPolynomials.lean), imp
 
 [WeightTwo/WeightPolynomials](WeightPolynomials.lean) → [HilbertModularity/NarrowClassRepresentatives](../HilbertModularity/NarrowClassRepresentatives.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WeightPolynomials.lean](WeightPolynomials.lean#L13) at line 13
+## Statement of `exists_natCast_valuation_lt_one`
 
-~~~lean
-def EvenMultidegreePolynomials (W : Subgroup (HE.GK ℚ)) (k : HilbertQuasimodularForms.T (Fx W) → ℕ) :
-~~~
+In a related module on the import path, [PlacesAndPrimes.MaximalIdeal](../../NumberFields/PlacesAndPrimes/MaximalIdeal.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntegralCoefficients.lean](IntegralCoefficients.lean#L15) at line 15
+- $( u : \mathbf{N1} \thinspace ( \mathsf{HE} . \mathsf{Cl} \thinspace \mathbb{Q} ) )$
 
-~~~lean
-def IntegralCoeffFirstImplication : Prop := NN → PowerSeriesIdealStatement
-~~~
+- $( \mathsf{hu} : u \ne \top )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+\exists n : \mathbb{N} , n \ne 0 \land u . \mathsf{valuation} \thinspace ( ( n : \mathsf{HE} . \mathsf{Cl} \thinspace \mathbb{Q} ) ) \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_natCast_valuation_lt_one
+    (u : ValuationSubring (HE.Cl ℚ))
+    (hu : u ≠ ⊤) :
+    ∃ n : ℕ, n ≠ 0 ∧ u.valuation ((n : HE.Cl ℚ)) < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegralCoefficients"]
+    m1["MaximalIdeal"]
+    m2["CommonIdempotent"]
+    m3["FourierExpansions"]
+    m4["Statements"]
+    m5["IdealRecurrence"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[WeightTwo.IntegralCoefficients](IntegralCoefficients.lean) · [PlacesAndPrimes.MaximalIdeal](../../NumberFields/PlacesAndPrimes/MaximalIdeal.lean) · [WeightTwo.CommonIdempotent](CommonIdempotent.lean) · [ModularFunctions.FourierExpansions](../ModularFunctions/FourierExpansions.lean) · [Determinants.Statements](../../Valuations/Determinants/Statements.lean) · [WeightTwo.IdealRecurrence](IdealRecurrence.lean)
 
 ## Files here
 
@@ -61,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClassFieldTheory | 1 | [WeightTwo/CommonIdempotent](CommonIdempotent.lean) → [PrimeExponent/VariablePrime](../../ClassFieldTheory/PrimeExponent/VariablePrime.lean) |
 | NumberFields | 1 | [WeightTwo/IntegralCoefficients](IntegralCoefficients.lean) → [PlacesAndPrimes/MaximalIdeal](../../NumberFields/PlacesAndPrimes/MaximalIdeal.lean) |
 | ProModularity | 1 | [WeightTwo/IntegralCoefficients](IntegralCoefficients.lean) → [ProModularity/LinearForm](../ProModularity/LinearForm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

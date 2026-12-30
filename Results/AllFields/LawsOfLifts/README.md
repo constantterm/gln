@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Results/Main](..
 
 [LawsOfLifts/Main](Main.lean) → [Results/Main](../../Main.lean) → [Results/All](../../All.lean)
 
-From [Main.lean](Main.lean#L17) at line 17
+## Statement of `Piece.one`
 
-~~~lean
-theorem SectionsAndComplements.Close.LawsOfLifts.result : Result ∧ Rest.WeilDeligneOperations₂.SubquotientsInductionsAboveEll :=
-~~~
+In this directory, [LawsOfLifts.CompositionFactors](CompositionFactors.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L25) at line 25
+- $\lbrace g : G \rbrace$
 
-~~~lean
-def entrywise (u : ∀ i, GL (Fin (n i)) ℂ →* GL (Fin (n' i)) ℂ) : ComplexLGroup k E n →* ComplexLGroup k E n' where
-~~~
+The conclusion is
+
+$$
+\mathsf{Piece} \thinspace \tau \thinspace a \to \tau \thinspace g = 1 \to a \thinspace g = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Piece.one
+    {g : G} :
+    Piece τ a → τ g = 1 → a g = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SemisimpleDecomposition"]
+    m1["CompositionFactors"]
+    m2["BurnsideBlocks"]
+    m3["Branching"]
+    m4["Degrees"]
+    m5["GaloisComplexCharacters"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[IsobaricReciprocity.SemisimpleDecomposition](../../Clauses/AutomorphicForms/IsobaricReciprocity/SemisimpleDecomposition.lean) · [LawsOfLifts.CompositionFactors](CompositionFactors.lean) · [MaximalCompactSubgroups.BurnsideBlocks](../../Clauses/LieTheory/MaximalCompactSubgroups/BurnsideBlocks.lean) · [LawsOfLifts.Branching](Branching.lean) · [LawsOfLifts.Degrees](Degrees.lean) · [WeilFormLifts.GaloisComplexCharacters](../WeilFormLifts/GaloisComplexCharacters.lean)
 
 ## Files here
 
@@ -78,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Transfers | 2 | [LawsOfLifts/LGroupLifts](LGroupLifts.lean) → [Transfers/LawsOfLifts](../Transfers/LawsOfLifts.lean) |
 | Main.lean | 1 | [LawsOfLifts/Main](Main.lean) → [Results/Main](../../Main.lean) |
 | WeilFormLifts | 1 | [LawsOfLifts/CompositionFactors](CompositionFactors.lean) → [WeilFormLifts/GaloisComplexCharacters](../WeilFormLifts/GaloisComplexCharacters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

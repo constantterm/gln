@@ -16,17 +16,51 @@ One exit from this directory is [TameCount](TameCount.lean), imported by [ClassF
 
 [KummerSelmerCount/TameCount](TameCount.lean) → [HeckeCharacterBound/EmptyModulus](../HeckeCharacterBound/EmptyModulus.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TameCount.lean](TameCount.lean#L62) at line 62
+## Statement of `valuation_algebraMap_const_eq_one₁₁`
 
-~~~lean
-theorem tameCharacterCount_of (hR : ArtinReciprocityCharacters) (hI : ChebotarevGaloisCharacterUnique) (hB : Base) (hF : FunctionFieldDivisorFiniteness) (hH : HeckeCharacterCountUpperBound)
-~~~
+In this directory, [KummerSelmerCount.DivisorArithmetic](DivisorArithmetic.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L16) at line 16
+- $( V : B . \mathsf{HPlace} \thinspace \mathsf{ka} \thinspace K )$
 
-~~~lean
-def SelmerUnitSubgroup (M : Finset (B.HPlace ka K)) (n : ℕ) : Subgroup Kˣ where
-~~~
+- $\lbrace c : \mathsf{ka} \rbrace$
+
+- $( \mathsf{hc} : c \ne 0 )$
+
+The conclusion is
+
+$$
+V . 1 . \mathsf{valuation} \thinspace ( \mathsf{algebraMap} \thinspace \mathsf{ka} \thinspace K \thinspace c ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_algebraMap_const_eq_one₁₁
+    (V : B.HPlace ka K)
+    {c : ka}
+    (hc : c ≠ 0) :
+    V.1.valuation (algebraMap ka K c) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["DivisorArithmetic"]
+    m2["PicardFiniteness"]
+    m3["CountingMap"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[KummerSelmerCount.Defs](Defs.lean) · [KummerSelmerCount.DivisorArithmetic](DivisorArithmetic.lean) · [KummerSelmerCount.PicardFiniteness](PicardFiniteness.lean) · [KummerSelmerCount.CountingMap](CountingMap.lean)
 
 ## Files here
 
@@ -63,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeckeCharacterBound | 2 | [KummerSelmerCount/TameCount](TameCount.lean) → [HeckeCharacterBound/EmptyModulus](../HeckeCharacterBound/EmptyModulus.lean) |
 | KummerCharacters | 2 | [KummerSelmerCount/TameCount](TameCount.lean) → [KummerCharacters/SelmerEmbedding](../KummerCharacters/SelmerEmbedding.lean) |
 | Assembly | 1 | [KummerSelmerCount/LowerBound](LowerBound.lean) → [FunctionalEquation/Part07](../../Assembly/FunctionalEquation/Part07.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

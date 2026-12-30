@@ -16,17 +16,54 @@ One exit from this directory is [Defs](Defs.lean), imported by [LinearMethod/Zet
 
 [Values/Defs](Defs.lean) → [ZetaOperator/GaloisCharacters](../../ZetaOperator/GaloisCharacters.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L12) at line 12
+## Statement of `Coef.exists_eq_integersInComplexPadic`
 
-~~~lean
-structure Source where
-~~~
+In this directory, [Values.Spectral](Spectral.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Stage.lean](Stage.lean#L112) at line 112
+- $\lbrace O : \mathsf{Subring} \thinspace \mathbb{C} \mathbf{N1} [ p ] \rbrace$
 
-~~~lean
-theorem posOn (hW : 0 < W.κ) (h : st.Adm W s χ) (v : B.PrimesAboveP L) : (𝔰.F v.K).PosOn s (𝔰.𝒱 W) (B.comp v.emb (Fam.tw ν χ)) := by
-~~~
+- $( h : \mathsf{IsO} \thinspace O )$
+
+Here $\mathbf{N1}$ denotes `_`, $\mathbf{N2}$ denotes `IntegersInComplexPadic`.
+
+The conclusion is
+
+$$
+\exists C : \mathsf{Coef} \thinspace p , O = C . \mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Coef.exists_eq_integersInComplexPadic
+    {O : Subring ℂ_[p]}
+    (h : IsO O) :
+    ∃ C : Coef p, O = C.IntegersInComplexPadic
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Eigenconditions"]
+    m1["Spectral"]
+    m2["ValueLaws"]
+    m3["FunctionLaurent"]
+    m4["Existence"]
+    m5["SpectralAnalyticity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Values.Eigenconditions](Eigenconditions.lean) · [Values.Spectral](Spectral.lean) · [Hypotheses.ValueLaws](../Hypotheses/ValueLaws.lean) · [Coefficients.FunctionLaurent](../Coefficients/FunctionLaurent.lean) · [Theta.Existence](../Theta/Existence.lean) · [PatchedFamilies.SpectralAnalyticity](../../PatchedFamilies/SpectralAnalyticity.lean)
 
 ## Files here
 
@@ -68,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ZetaOperator | 4 | [Values/Defs](Defs.lean) → [ZetaOperator/GaloisCharacters](../../ZetaOperator/GaloisCharacters.lean) |
 | GaloisRepresentations | 3 | [Values/Main](Main.lean) → [Assembly/Main](../../GaloisRepresentations/Assembly/Main.lean) |
 | Theta | 3 | [Values/Spectral](Spectral.lean) → [Theta/Existence](../Theta/Existence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

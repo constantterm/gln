@@ -16,17 +16,45 @@ One exit from this directory is [TestFunctionAction](TestFunctionAction.lean), i
 
 [Forms/TestFunctionAction](TestFunctionAction.lean) → [WangSpecialCase/Main](../WangSpecialCase/Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TestFunctionAction.lean](TestFunctionAction.lean#L104) at line 104
+## Statement of `Flat.exists_eq`
 
-~~~lean
-theorem isForm (hasse : HassePrinciple) (t : IsTest U e) (f : IsForm a φ) : IsForm a (act e φ) := by
-~~~
+In this directory, [Forms.Pairing](Pairing.lean#L75) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Eigenforms.lean](Eigenforms.lean#L73) at line 73
+- $( h )$
 
-~~~lean
-theorem image_le (hasse : HassePrinciple) : image e ≤ .span ℂ {f | ∃ b φ, IsForm b φ ∧ (fun x : NormOneGroup D FullAdeleRing => act e φ x) = f} := by
-~~~
+The conclusion is
+
+$$
+\exists x : \mathsf{Flat} , \mathsf{shift} \thinspace h = \mathsf{shift} \thinspace x . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Flat.exists_eq
+    (h) :
+    ∃ x : Flat, shift h = shift x.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TestFunctionAction"]
+    m1["Pairing"]
+    m2["HeckeNormality"]
+    m3["NormOneExtension"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Forms.TestFunctionAction](TestFunctionAction.lean) · [Forms.Pairing](Pairing.lean) · [Forms.HeckeNormality](HeckeNormality.lean) · [Forms.NormOneExtension](NormOneExtension.lean)
 
 ## Files here
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | WangSpecialCase | 2 | [Forms/TestFunctionAction](TestFunctionAction.lean) → [WangSpecialCase/Main](../WangSpecialCase/Main.lean) |
 | TrueCovers | 1 | [Forms/Eigenforms](Eigenforms.lean) → [RamifiedCharacter/Hecke](../../TrueCovers/RamifiedCharacter/Hecke.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

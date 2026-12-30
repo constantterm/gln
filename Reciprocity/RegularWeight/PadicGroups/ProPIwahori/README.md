@@ -16,17 +16,49 @@ One exit from this directory is [Invariants](Invariants.lean), imported by [Galo
 
 [ProPIwahori/Invariants](Invariants.lean) → [IwahoriPatching/Statements](../../GaloisRepresentations/IwahoriPatching/Statements.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Invariants.lean](Invariants.lean#L322) at line 322
+## Statement of `ex_ne`
 
-~~~lean
-theorem tri_core {s s' : Equiv.Perm (Fin m)} {ϖ : (AdelicSymplecticBasics.Fv F v)ˣ} {N : Matrix (Fin m) (Fin m) (AdelicSymplecticBasics.Fv F v)}
-~~~
+In this directory, [ProPIwahori.GeneralisedEigenspaces](GeneralisedEigenspaces.lean#L284) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GeneralisedEigenspaces.lean](GeneralisedEigenspaces.lean#L1356) at line 1356
+- $( \mathsf{q0} : \mathsf{ql} \ne 0 )$
 
-~~~lean
-theorem FramedDeformation.triB_holds : FramedDeformation.JacquetTriangularityStatements.T.UnipotentPermMatrixLemma := by
-~~~
+The conclusion is
+
+$$
+\exists y , \mathsf{ql} \thinspace y \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex_ne
+    (q0 : ql ≠ 0) :
+    ∃ y, ql y ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Invariants"]
+    m1["GeneralisedEigenspaces"]
+    m2["Basic"]
+    m3["Admissibility"]
+    m4["Main"]
+    m5["CommutingOperators"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ProPIwahori.Invariants](Invariants.lean) · [ProPIwahori.GeneralisedEigenspaces](GeneralisedEigenspaces.lean) · [LocalComponents.Basic](../../../../Functoriality/SmallRank/AutomorphicForms/LocalComponents/Basic.lean) · [JacquetModules.Admissibility](../../../../Functoriality/SmallRank/PadicGroups/JacquetModules/Admissibility.lean) · [DefiniteUnitary.Main](../../AutomorphicForms/DefiniteUnitary/Main.lean) · [TaylorWilesLevel.CommutingOperators](../../HeckeAlgebras/TaylorWilesLevel/CommutingOperators.lean)
 
 ## Files here
 
@@ -56,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 4 | [ProPIwahori/GeneralisedEigenspaces](GeneralisedEigenspaces.lean) → [DefiniteUnitary/Main](../../AutomorphicForms/DefiniteUnitary/Main.lean) |
 | HeckeAlgebras | 2 | [ProPIwahori/GeneralisedEigenspaces](GeneralisedEigenspaces.lean) → [TaylorWilesLevel/CommutingOperators](../../HeckeAlgebras/TaylorWilesLevel/CommutingOperators.lean) |
 | GaloisRepresentations | 1 | [ProPIwahori/Invariants](Invariants.lean) → [IwahoriPatching/Statements](../../GaloisRepresentations/IwahoriPatching/Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

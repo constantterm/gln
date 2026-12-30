@@ -16,17 +16,47 @@ One exit from this directory is [CuspFormOfStandard](CuspFormOfStandard.lean), i
 
 [ElementaryDefinition/CuspFormOfStandard](CuspFormOfStandard.lean) → [AdmissibleFields/ExistenceStatementOfExistence](../../AutomorphicForms/AdmissibleFields/ExistenceStatementOfExistence.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CuspFormOfStandard.lean](CuspFormOfStandard.lean#L8) at line 8
+## Statement of `integral_whole`
 
-~~~lean
-theorem galTo : GeneralLinearForms.InfinitesimalCharacterComparison.St_galTo := by
-~~~
+In this directory, [ElementaryDefinition.Basic](Basic.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CuspFormToStandard.lean](CuspFormToStandard.lean#L13) at line 13
+- $( x : S )$
 
-~~~lean
-theorem galFrom : GeneralLinearForms.InfinitesimalCharacterComparison.St_galFrom := by
-~~~
+The conclusion is
+
+$$
+\mathsf{Integral} \thinspace \mathsf{Whole} \thinspace x \leftrightarrow \mathsf{IsIntegral} \thinspace \mathbb{Z} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem integral_whole
+    (x : S) :
+    Integral Whole x ↔ IsIntegral ℤ x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Basic"]
+    m2["ComplexNumbers"]
+    m3["EllAdicIntegers"]
+    m4["AlgebraicClosure"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[ElementaryDefinition.Defs](Defs.lean) · [ElementaryDefinition.Basic](Basic.lean) · [BridgeTransfers.ComplexNumbers](../../../../AutomorphicForms/GeneralLinear/BridgeTransfers/ComplexNumbers.lean) · [ElementaryDefinition.EllAdicIntegers](EllAdicIntegers.lean) · [ElementaryDefinition.AlgebraicClosure](AlgebraicClosure.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AutomorphicForms | 9 | [ElementaryDefinition/CuspFormOfStandard](CuspFormOfStandard.lean) → [AdmissibleFields/ExistenceStatementOfExistence](../../AutomorphicForms/AdmissibleFields/ExistenceStatementOfExistence.lean) |
 | AutomorphicToGalois | 1 | [ElementaryDefinition/Existence](Existence.lean) → [AutomorphicToGalois/ReciprocityOfExistence](../AutomorphicToGalois/ReciprocityOfExistence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

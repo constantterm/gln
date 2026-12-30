@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [QuaternionForms/
 
 [Scale/Main](Main.lean) → [Specialisation/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Splitting.lean](Splitting.lean#L99) at line 99
+## Statement of `Special.Place.mem_red`
 
-~~~lean
-theorem isValuation_iff : IsValuation S.val ↔ ∀ a, a ∈ S.tight := ⟨fun h a => S.coe_tight.ge (h.dense a), S.isValuation⟩
-~~~
+In this directory, [Scale.ValuedField](ValuedField.lean#L123) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ValuedField.lean](ValuedField.lean#L147) at line 147
+- $\lbrace a : F \rbrace$
 
-~~~lean
-theorem Entire.exists_act {B : Type} [Ring B] [MulSemiringAction 𝔖 B] (ρ : Act (Entire F) B)
-~~~
+The conclusion is
+
+$$
+a \in \mathsf{red} . \mathsf{special} . \mathsf{finite} \leftrightarrow 0 \le v \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Special.Place.mem_red
+    {a : F} :
+    a ∈ red.special.finite ↔ 0 ≤ v a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Splitting"]
+    m1["ValuedField"]
+    m2["Row.Results"]
+    m3["Residue.Results"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Scale.Splitting](Splitting.lean) · [Scale.ValuedField](ValuedField.lean) · [Row.Results](../../ValuedField/Row/Results.lean) · [Residue.Results](../../ValuedField/Residue/Results.lean) · [Scale.Main](Main.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FormsAsCovers | 1 | [Scale/Splitting](Splitting.lean) → [GaussPoints/ValuedFieldComparison](../../../FormsAsCovers/ShtukaSquare/GaussPoints/ValuedFieldComparison.lean) |
 | Main.lean | 1 | [Scale/Main](Main.lean) → [Specialisation/Main](../Main.lean) |
 | ValuedFieldLimits | 1 | [Scale/Main](Main.lean) → [Puiseux/Roots](../../ValuedFieldLimits/Puiseux/Roots.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [SphericalZetaInt
 
 [HermiteNormalForm/Main](Main.lean) → [Tamagawa/CosetSums](../../SphericalZetaIntegral/Tamagawa/CosetSums.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L130) at line 130
+## Statement of `singleRowMatrix_mul_singleRowMatrix`
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → ReductionTheory.St_mat → LocalSphericalIntegrals.LocalHaarMeasureProperties → St_herm := by
-~~~
+In this directory, [HermiteNormalForm.TriangularReduction](TriangularReduction.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TriangularReduction.lean](TriangularReduction.lean#L109) at line 109
+- $( a_{0} : \mathsf{Fin} \thinspace n )$
 
-~~~lean
-theorem uniq (hB : AdeleComponentProperties k) (hR : ∀ a, IsResidueSystem v (π a) (N a) (R a)) (hπ : ∀ a, π a ≠ 0) (M M' κ : Matrix (Fin n) (Fin n) (kv v))
-~~~
+- $( t \thinspace t^{\prime} : \mathsf{Fin} \thinspace n \to \mathsf{kv} \thinspace v )$
+
+The conclusion is
+
+$$
+\mathsf{rw0} \thinspace v \thinspace a_{0} \thinspace t \cdot \mathsf{rw0} \thinspace v \thinspace a_{0} \thinspace t^{\prime} = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem singleRowMatrix_mul_singleRowMatrix
+    (a₀ : Fin n)
+    (t t' : Fin n → kv v) :
+    rw0 v a₀ t * rw0 v a₀ t' = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ResidueRepresentatives"]
+    m1["TriangularReduction"]
+    m2["Main"]
+    m3["CosetSums"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[HermiteNormalForm.ResidueRepresentatives](ResidueRepresentatives.lean) · [HermiteNormalForm.TriangularReduction](TriangularReduction.lean) · [HermiteNormalForm.Main](Main.lean) · [Tamagawa.CosetSums](../../SphericalZetaIntegral/Tamagawa/CosetSums.lean)
 
 ## Files here
 
@@ -54,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SphericalZetaIntegral | 1 | [HermiteNormalForm/Main](Main.lean) → [Tamagawa/CosetSums](../../SphericalZetaIntegral/Tamagawa/CosetSums.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

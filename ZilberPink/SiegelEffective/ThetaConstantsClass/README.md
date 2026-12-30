@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [SiegelEffective/
 
 [ThetaConstantsClass/Main](Main.lean) → [Assembly/Preliminaries](../Assembly/Preliminaries.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `rr_pos_and_le_four`
 
-~~~lean
-theorem SiegelEffective.thetaConstantsClass_holds : SiegelEffective.ThetaConstantsInClass :=
-~~~
+In this directory, [ThetaConstantsClass.PfaffianChart](PfaffianChart.lean#L102) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SiegelSet.lean](SiegelSet.lean#L173) at line 173
+- $( l : \mathbb{N} )$
 
-~~~lean
-theorem thetaConstantsClass_of_regularZeroBound (kc : ChainRegularZeroBound) (adj : RegularZeroBoundAdjoinAlgebraic) (lin : RegularZeroBoundLinearSystem) (cls : RegularZeroBoundForClass) (wca : ComplexF…
-~~~
+- $( t : \mathsf{Cx} \thinspace g \to \mathbb{R} )$
+
+The conclusion is
+
+$$
+0 \lt \mathsf{rr} \thinspace l \thinspace t \land \mathsf{rr} \thinspace l \thinspace t \le 4
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rr_pos_and_le_four
+    (l : ℕ)
+    (t : Cx g → ℝ) :
+    0 < rr l t ∧ rr l t ≤ 4
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["JacobiDecomposition"]
+    m1["PfaffianChart"]
+    m2["FunctionSpaces"]
+    m3["SeparableRelations"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ThetaConstantsClass.JacobiDecomposition](JacobiDecomposition.lean) · [ThetaConstantsClass.PfaffianChart](PfaffianChart.lean) · [PfaffianCalculus.FunctionSpaces](../../Khovanskii/PfaffianCalculus/FunctionSpaces.lean) · [ThetaConstantsClass.SeparableRelations](SeparableRelations.lean)
 
 ## Files here
 
@@ -62,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [ThetaConstantsClass/Main](Main.lean) → [Assembly/Preliminaries](../Assembly/Preliminaries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

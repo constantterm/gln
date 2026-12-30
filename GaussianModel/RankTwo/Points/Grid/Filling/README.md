@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Balance/Frames/M
 
 [Filling/Main](Main.lean) → [Frames/Main](../../Balance/Frames/Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L48) at line 48
+## Statement of `polys_mono`
 
-~~~lean
-theorem Grid.typical_blocksFill {Y : Coordinate W} (u : Line.UnitDegree Y.toRules) (rate : HasRate Y.toRules) :
-~~~
+In this directory, [Filling.RowColumnToRectangle](RowColumnToRectangle.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RectangleFilling.lean](RectangleFilling.lean#L110) at line 110
+- $( l : v \le v^{\prime} )$
 
-~~~lean
-theorem fills_mul (v : IsWhole V) (v' : IsWhole V') (p : 0 < κ) (l : 2 * κ < 1) (h : FillsRows F (levels W) V a (κ ^ 2))
-~~~
+The conclusion is
+
+$$
+\psi . \mathsf{polys} \thinspace v \le \psi . \mathsf{polys} \thinspace v^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem polys_mono
+    (l : v ≤ v') :
+    ψ.polys v ≤ ψ.polys v'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PolynomialInclusion"]
+    m1["RowColumnToRectangle"]
+    m2["Basic"]
+    m3["RowLength"]
+    m4["RectangleFilling"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Filling.PolynomialInclusion](PolynomialInclusion.lean) · [Filling.RowColumnToRectangle](RowColumnToRectangle.lean) · [Weights.Basic](../../../Foundations/Weights/Basic.lean) · [Grid.RowLength](../RowLength.lean) · [Filling.RectangleFilling](RectangleFilling.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Balance | 1 | [Filling/Main](Main.lean) → [Frames/Main](../../Balance/Frames/Main.lean) |
 | Cuts | 1 | [Filling/RectangleFilling](RectangleFilling.lean) → [Cuts/Main](../../Cuts/Main.lean) |
 | MainComponent | 1 | [Filling/Multiples](Multiples.lean) → [Frames/Main](../../../MainComponent/Frames/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

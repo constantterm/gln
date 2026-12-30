@@ -16,17 +16,50 @@ One exit from this directory is [LargeConstantField](LargeConstantField.lean), i
 
 [ConstantExtension/LargeConstantField](LargeConstantField.lean) → [GluingOfFilledLevels/DivisibilityOfJacobians](../../../ProPReciprocityLaw/ReciprocityAtEveryPrime/GluingOfFilledLevels/DivisibilityOfJacobians.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LargeConstantField.lean](LargeConstantField.lean#L46) at line 46
+## Statement of `algebraMap_const_mem_of_comap_eq`
 
-~~~lean
-theorem large_constant_extension_holds : Big_Cut := by
-~~~
+In this directory, [ConstantExtension.UniformiserRootTorsor](UniformiserRootTorsor.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TranscendentalEmbeddings.lean](TranscendentalEmbeddings.lean#L30) at line 30
+- $( \mathsf{hO} : O . \mathsf{comap} \thinspace ( \mathsf{algebraMap} \thinspace F \thinspace \Omega ) = V . 1 )$
 
-~~~lean
-theorem exists_algHom_extend_toConstantExtension (K : Type) [Field K] [CharZero K] [Algebra k K] {L : Type} [Field L] [Algebra k L]
-~~~
+- $( c : k )$
+
+The conclusion is
+
+$$
+\mathsf{algebraMap} \thinspace k \thinspace \Omega \thinspace c \in O
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem algebraMap_const_mem_of_comap_eq
+    (hO : O.comap (algebraMap F Ω) = V.1)
+    (c : k) :
+    algebraMap k Ω c ∈ O
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClosedSubgroup"]
+    m1["UniformiserRootTorsor"]
+    m2["RootSystemsTransitive"]
+    m3["CyclicInertia"]
+    m4["Primitive<br/>ElementStability"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[PlaceStabilizer.ClosedSubgroup](../../FunctionFields/PlaceStabilizer/ClosedSubgroup.lean) · [ConstantExtension.UniformiserRootTorsor](UniformiserRootTorsor.lean) · [ConstantExtension.RootSystemsTransitive](RootSystemsTransitive.lean) · [KummerTheory.CyclicInertia](../KummerTheory/CyclicInertia.lean) · [ConstantExtension.PrimitiveElementStability](PrimitiveElementStability.lean)
 
 ## Files here
 
@@ -71,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Foundations | 1 | [ConstantExtension/LargeConstantField](LargeConstantField.lean) → [HyperellipticPicardDivisibility/Divisible](../../../Foundations/Curves/Curves/HyperellipticPicardDivisibility/Divisible.lean) |
 | ProPIsomorphisms | 1 | [ConstantExtension/SemilinearAction](SemilinearAction.lean) → [ProPIsomorphisms/HypothesesFromConverse](../../ProPIsomorphisms/HypothesesFromConverse.lean) |
 | ProPReciprocityLaw | 1 | [ConstantExtension/LargeConstantField](LargeConstantField.lean) → [GluingOfFilledLevels/DivisibilityOfJacobians](../../../ProPReciprocityLaw/ReciprocityAtEveryPrime/GluingOfFilledLevels/DivisibilityOfJacobians.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

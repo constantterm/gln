@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CurveMo
 
 [GenusOfReduction/Main](Main.lean) → [CurveModels/Part19](../../Assembly/CurveModels/Part19.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L52) at line 52
+## Statement of `val_iff_valuation_sub_lt_one`
 
-~~~lean
-theorem Ge_of (hND : PadicSections.G.LocalCurveModels.NoDefect₂) (hM2 : PadicSections.G.LocalCurveModels.M2) (hM3 : PadicSections.G.LocalCurveModels.M3) (hM4 : PadicSections.G.LocalCurveModels.M4)
-~~~
+In this directory, [GenusOfReduction.ValueAtPlace](ValueAtPlace.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ReducedFunctions.lean](ReducedFunctions.lean#L37) at line 37
+- $\lbrace V : \mathsf{HPlace} \thinspace k \thinspace L \rbrace$
 
-~~~lean
-theorem red_mem_gluedRiemannRochSpace (hM2 : M2) (hCn : ModelConstantsStatement) (D : HDiv Ω F) (hDon : M.IsSupportedOverGoodPoints D)
-~~~
+- $\lbrace f : L \rbrace$
+
+- $\lbrace c : k \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{Val} \thinspace V \thinspace f \thinspace c \leftrightarrow V . 1 . \mathsf{valuation} \thinspace ( f - \mathsf{algebraMap} \thinspace k \thinspace L \thinspace c ) \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem val_iff_valuation_sub_lt_one
+    {V : HPlace k L}
+    {f : L}
+    {c : k} :
+    Val V f c ↔ V.1.valuation (f - algebraMap k L c) < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["ValueAtPlace"]
+    m2["BoundedDegreePoints"]
+    m3["GaloisEquivariance"]
+    m4["GluedRiemannRochSpace"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[RiemannRoch.Part01](../RiemannRoch/Part01.lean) · [GenusOfReduction.ValueAtPlace](ValueAtPlace.lean) · [Models.BoundedDegreePoints](../../Statements/Models/BoundedDegreePoints.lean) · [WeilPairing.GaloisEquivariance](../../CurvesGoodReduction/WeilPairing/GaloisEquivariance.lean) · [GenusOfReduction.GluedRiemannRochSpace](GluedRiemannRochSpace.lean)
 
 ## Files here
 
@@ -61,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PicardReduction | 3 | [GenusOfReduction/Main](Main.lean) → [PicardReduction/Main](../PicardReduction/Main.lean) |
 | Assembly | 1 | [GenusOfReduction/Main](Main.lean) → [CurveModels/Part19](../../Assembly/CurveModels/Part19.lean) |
 | DivisorsOnDiscs | 1 | [GenusOfReduction/Main](Main.lean) → [DivisorsOnDiscs/TwistedGluedSpace](../DivisorsOnDiscs/TwistedGluedSpace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

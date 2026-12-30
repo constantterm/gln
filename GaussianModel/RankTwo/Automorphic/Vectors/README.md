@@ -16,17 +16,45 @@ One exit from this directory is [Existence](Existence.lean), imported by [Finite
 
 [Vectors/Existence](Existence.lean) → [CuspForms/InfinitesimalCharacter](../../../FiniteCovers/CuspForms/InfinitesimalCharacter.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L44) at line 44
+## Statement of `leftBy_dominated`
 
-~~~lean
-theorem exists_space : ∃ (R : Space f) (φ : Fn F), R.Has ∅ φ ∧ Eigen f f.level φ ∧ ∃ y, W φ (diagonalGL y 1) ≠ 0 := by
-~~~
+In this directory, [Vectors.Shift](Shift.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LieAlgebraAction.lean](LieAlgebraAction.lean#L161) at line 161
+- $( t : \mathsf{Idele} \thinspace F )$
 
-~~~lean
-theorem commute_casimir : Commute (casimir σ) (lie τ X) := by
-~~~
+The conclusion is
+
+$$
+H \in \mathsf{dominated} \thinspace \Omega \thinspace \nu \to \mathsf{leftBy} \thinspace ( \mathsf{diagonalGL} \thinspace t \thinspace 1 ) \thinspace H \in \mathsf{dominated} \thinspace \Omega \thinspace \nu
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem leftBy_dominated
+    (t : Idele F) :
+    H ∈ dominated Ω ν → leftBy (diagonalGL t 1) H ∈ dominated Ω ν
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RadialDerivative"]
+    m1["Shift"]
+    m2["ShiftPolynomial"]
+    m3["Shifts"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Vectors.RadialDerivative](RadialDerivative.lean) · [Vectors.Shift](Shift.lean) · [Vectors.ShiftPolynomial](ShiftPolynomial.lean) · [Divisibility.Shifts](../RankinSelberg/Divisibility/Shifts.lean)
 
 ## Subdirectories
 
@@ -77,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FiniteCovers | 3 | [Vectors/Existence](Existence.lean) → [CuspForms/InfinitesimalCharacter](../../../FiniteCovers/CuspForms/InfinitesimalCharacter.lean) |
 | StandardLFunction | 2 | [Vectors/Existence](Existence.lean) → [StandardLFunction/EntireContinuation](../StandardLFunction/EntireContinuation.lean) |
 | SteinbergRankThree | 2 | [Spectral/CompactOperators](Spectral/CompactOperators.lean) → [Eigenvector/CompactOperator](../../../SteinbergRankThree/Picard/WildClass/Eigenvector/CompactOperator.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

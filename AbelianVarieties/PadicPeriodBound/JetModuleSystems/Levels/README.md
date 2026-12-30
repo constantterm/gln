@@ -16,17 +16,45 @@ One exit from this directory is [SlowlyGrowingDepths](SlowlyGrowingDepths.lean),
 
 [Levels/SlowlyGrowingDepths](SlowlyGrowingDepths.lean) → [Register/ScalesAndPlaces](../../TranscendenceDegreeOne/Algebra/Register/ScalesAndPlaces.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SlowlyGrowingDepths.lean](SlowlyGrowingDepths.lean#L132) at line 132
+## Statement of `level_scale_le_top`
 
-~~~lean
-theorem Wide.eventually_pow_four_le_of_wide {a : MonomialBoxLevel c.b c.V} (w : Wide a) (h : 4 ≤ c.C) : ∀ᶠ j in c.UU, (c.τ j : ℝ) ^ 4 ≤ a.n j := by
-~~~
+In this directory, [Levels.Scales](Scales.lean#L194) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LaurentMatrices.lean](LaurentMatrices.lean#L39) at line 39
+- $( j \thinspace y )$
 
-~~~lean
-theorem MonomialBoxLevel.small_of (a : MonomialBoxLevel b V) {s : ℕ → Option V → ℕ} (p : ∀ j v, 0 < s j v) (h : ∀ j v, s j v ≤ a.s j v) :
-~~~
+The conclusion is
+
+$$
+( c . \mathsf{lv} \thinspace z \thinspace v \thinspace u ) . s \thinspace j \thinspace y \le c . \mathsf{top} . s \thinspace j \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem level_scale_le_top
+    (j y) :
+    (c.lv z v u).s j y ≤ c.top.s j y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ReadingTruncation"]
+    m1["Scales"]
+    m2["SlowlyGrowingDepths"]
+    m3["Heights"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Levels.ReadingTruncation](ReadingTruncation.lean) · [Levels.Scales](Scales.lean) · [Levels.SlowlyGrowingDepths](SlowlyGrowingDepths.lean) · [SubstitutionMatrices.Heights](../SubstitutionMatrices/Heights.lean)
 
 ## Files here
 
@@ -72,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SeriesMatrices | 1 | [Levels/LaurentMatrices](LaurentMatrices.lean) → [SeriesMatrices/SmallSubspaces](../SeriesMatrices/SmallSubspaces.lean) |
 | SubstitutionMatrices | 1 | [Levels/Scales](Scales.lean) → [SubstitutionMatrices/Heights](../SubstitutionMatrices/Heights.lean) |
 | Truncation | 1 | [Levels/LaurentMatrices](LaurentMatrices.lean) → [Truncation/Cones](../Truncation/Cones.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

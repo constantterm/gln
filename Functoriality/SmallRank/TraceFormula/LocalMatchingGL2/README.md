@@ -16,17 +16,49 @@ One exit from this directory is [VertexDistance](VertexDistance.lean), imported 
 
 [LocalMatchingGL2/VertexDistance](VertexDistance.lean) → [ShimuraCurve/Main](../../GaloisRepresentations/ShimuraCurve/Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [VertexDistance.lean](VertexDistance.lean#L1149) at line 1149
+## Statement of `dl_mul_wE_lt_iff`
 
-~~~lean
-theorem pairSt : OwF → OrbitalVanishingOfConstantTerm → PairSt := fun _ hC F _ _ v n D _ _ _ _ _ _ hdiv cen fin hn => by
-~~~
+In this directory, [LocalMatchingGL2.VertexDistance](VertexDistance.lean#L150) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HyperbolicVanishing.lean](HyperbolicVanishing.lean#L151) at line 151
+- $( x : \mathsf{GLv} \thinspace ( \mathsf{Fin} \thinspace 2 ) \thinspace v )$
 
-~~~lean
-theorem orbitalVanishingOfConstantTerm_of (H : OwF) : OrbitalVanishingOfConstantTerm := by
-~~~
+The conclusion is
+
+$$
+\mathsf{dl} \thinspace ( x \cdot \mathsf{wE} \thinspace v ) \lt \mathsf{dl} \thinspace x \leftrightarrow \mathsf{c0} \thinspace x \lt \mathsf{c1} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dl_mul_wE_lt_iff
+    (x : GLv (Fin 2) v) :
+    dl (x * wE v) < dl x ↔ c0 x < c1 x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EulerPoincareFunction"]
+    m1["VertexDistance"]
+    m2["Topology"]
+    m3["SmoothRepresentations"]
+    m4["Main"]
+    m5["JointEigenvectors"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalMatchingGL2.EulerPoincareFunction](EulerPoincareFunction.lean) · [LocalMatchingGL2.VertexDistance](VertexDistance.lean) · [DivisionAlgebraUnits.Topology](../../PadicGroups/DivisionAlgebraUnits/Topology.lean) · [SimpleTraceFormula.SmoothRepresentations](../../Statements/SimpleTraceFormula/SmoothRepresentations.lean) · [ShimuraCurve.Main](../../GaloisRepresentations/ShimuraCurve/Main.lean) · [ShimuraCurve.JointEigenvectors](../../GaloisRepresentations/ShimuraCurve/JointEigenvectors.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 4 | [LocalMatchingGL2/HyperbolicVanishing](HyperbolicVanishing.lean) → [ShimuraCurve/Main](../../GaloisRepresentations/ShimuraCurve/Main.lean) |
 | QuaternionComparison | 1 | [LocalMatchingGL2/Statements](Statements.lean) → [QuaternionComparison/SimilitudeGroups](../QuaternionComparison/SimilitudeGroups.lean) |
 | Reciprocity | 1 | [LocalMatchingGL2/EulerPoincareFunction](EulerPoincareFunction.lean) → [GL2Weights/FiniteOrderDichotomy](../../../../Reciprocity/RegularWeight/RepresentationTheory/GL2Weights/FiniteOrderDichotomy.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

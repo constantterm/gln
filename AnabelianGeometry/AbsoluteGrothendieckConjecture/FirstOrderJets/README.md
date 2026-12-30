@@ -16,17 +16,54 @@ One exit from this directory is [CuspidalHomomorphisms/ClosedGroupHomomorphisms]
 
 [CuspidalHomomorphisms/ClosedGroupHomomorphisms](CuspidalHomomorphisms/ClosedGroupHomomorphisms.lean) → [Generators/LevelBound](../AllJets/Generators/LevelBound.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [CuspidalHomomorphisms/ClosedGroupHomomorphisms.lean](CuspidalHomomorphisms/ClosedGroupHomomorphisms.lean#L79) at line 79
+## Statement of `st_M_comm`
 
-~~~lean
-theorem cappedGroupContext_holds : CappedGroupContext p := by
-~~~
+In this subtree, [InductionSteps.LevelSubgroup](InductionSteps/LevelSubgroup.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PolynomialDifferences/Main.lean](PolynomialDifferences/Main.lean#L24) at line 24
+- $( V : \mathsf{Subgroup} \thinspace F )$
 
-~~~lean
-theorem killsQuotientFunctions_holds : InvarianceStep p := tgt_inv_of p (poly_difference_finite_dim p) (Top.weightVectorIsEigenvector_holds p)
-~~~
+- $( k : \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `st_M`.
+
+The conclusion is
+
+$$
+\forall u \in V , \forall v \in V , u \cdot v \cdot u^{-1} \cdot v^{-1} \in \mathbf{N1} \thinspace p \thinspace V \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem st_M_comm
+    (V : Subgroup F)
+    (k : ℕ) :
+    ∀ u ∈ V, ∀ v ∈ V, u * v * u⁻¹ * v⁻¹ ∈ st_M p V k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Polynomial<br/>DifferenceStatements"]
+    m1["LevelSubgroup"]
+    m2["CoordinateSpan"]
+    m3["DivisibilitySubgroup"]
+    m4["Norm"]
+    m5["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FirstOrderJets.PolynomialDifferenceStatements](PolynomialDifferenceStatements.lean) · [InductionSteps.LevelSubgroup](InductionSteps/LevelSubgroup.lean) · [MagnusExpansion.CoordinateSpan](../SenOperatorBound/MagnusExpansion/CoordinateSpan.lean) · [NormBounds.DivisibilitySubgroup](../SenOperatorOnFunctions/NormBounds/DivisibilitySubgroup.lean) · [InductionSteps.Norm](InductionSteps/Norm.lean) · [AllJets.Defs](../AllJets/Defs.lean)
 
 ## Subdirectories
 
@@ -71,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InnerNilpotentPart | 24 | [CuspidalHomomorphisms/ClosedGroupHomomorphisms](CuspidalHomomorphisms/ClosedGroupHomomorphisms.lean) → [RankBound/ClosedGroupPassage](../InnerNilpotentPart/RankBound/ClosedGroupPassage.lean) |
 | AtEveryPrime | 23 | [PolynomialDifferences/Main](PolynomialDifferences/Main.lean) → [PolynomialDifferences/Main](../../AtEveryPrime/AbsoluteGrothendieckConjecture/FirstOrderJets/PolynomialDifferences/Main.lean) |
 | AllJets | 20 | [CuspidalHomomorphisms/ClosedGroupHomomorphisms](CuspidalHomomorphisms/ClosedGroupHomomorphisms.lean) → [DirectionInvariance/Main](../AllJets/DirectionInvariance/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [ClosedSurfaceWei
 
 [SurfaceIndexP/Main](Main.lean) → [UniformWeights/OpenSubgroupRank](../../ClosedSurfaceWeights/UniformWeights/OpenSubgroupRank.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L155) at line 155
+## Statement of `char_conjByPow`
 
-~~~lean
-theorem surfaceStep_of_normalForm_of_normalized (hML : SurfaceSystemNormalForm p) (hN : NormalizedSurfaceStep p) : SurfStep_Cut p := by
-~~~
+In this directory, [SurfaceIndexP.NormalisedSystem](NormalisedSystem.lean#L79) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SubgroupSystem.lean](SubgroupSystem.lean#L67) at line 67
+- $( \mathsf{a0} \thinspace x : U )$
 
-~~~lean
-theorem restrictFirstCoord_apply {P : Type} [Group P] (ch : U →* Multiplicative (ZMod p)) (hle : U' ≤ U)
-~~~
+- $( n : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\mathsf{ch} \thinspace ( \mathsf{conjByPow} \thinspace \mathsf{a0} \thinspace n \thinspace x ) = \mathsf{ch} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem char_conjByPow
+    (a0 x : U)
+    (n : ℕ) :
+    ch (conjByPow a0 n x) = ch x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GroupLemmas"]
+    m1["NormalisedSystem"]
+    m2["SubgroupSystem"]
+    m3["IndexPStep"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SurfaceIndexP.GroupLemmas](GroupLemmas.lean) · [SurfaceIndexP.NormalisedSystem](NormalisedSystem.lean) · [SurfaceIndexP.SubgroupSystem](SubgroupSystem.lean) · [ProjectionFormula.IndexPStep](../../ClosedSurfaceWeights/OrthogonalProcyclicFiniteness/ProjectionFormula/IndexPStep.lean)
 
 ## Files here
 
@@ -56,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ClosedSurfaceWeights | 3 | [SurfaceIndexP/Main](Main.lean) → [UniformWeights/OpenSubgroupRank](../../ClosedSurfaceWeights/UniformWeights/OpenSubgroupRank.lean) |
 | Main.lean | 1 | [SurfaceIndexP/Main](Main.lean) → [OpenSubgroups/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

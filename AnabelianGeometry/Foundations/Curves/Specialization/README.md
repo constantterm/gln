@@ -16,17 +16,51 @@ One exit from this directory is [SecondGeneratorDegree](SecondGeneratorDegree.le
 
 [Specialization/SecondGeneratorDegree](SecondGeneratorDegree.lean) → [LegendreCurve/FunctionField](../../EllipticCurves/LegendreCurve/FunctionField.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SecondGeneratorDegree.lean](SecondGeneratorDegree.lean#L51) at line 51
+## Statement of `mk_mul`
 
-~~~lean
-theorem funField (hk : IsAlgClosed k0) (t y : L0) (G : k0[X][X]) (hG : G ≠ 0)
-~~~
+In this directory, [Specialization.LimitPolynomial](LimitPolynomial.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CountableField.lean](CountableField.lean#L21) at line 21
+- $\lbrace R : \mathbb{N} \to \mathsf{Type} \rbrace$
 
-~~~lean
-theorem approximateSpecialisationsExist_holds : SpecialisationStatements.ApproximateSpecialisationsExist := by
-~~~
+- $[ \forall i , \mathsf{CommRing} \thinspace ( R \thinspace i ) ]$
+
+- $( a \thinspace b : \forall i , R \thinspace i )$
+
+The conclusion is
+
+$$
+\mathsf{mk} \thinspace U \thinspace ( a \cdot b ) = \mathsf{mk} \thinspace U \thinspace a \cdot \mathsf{mk} \thinspace U \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mk_mul
+    {R : ℕ → Type}
+    [∀ i, CommRing (R i)]
+    (a b : ∀ i, R i) :
+    mk U (a * b) = mk U a * mk U b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BoundedExpansion"]
+    m1["LimitPolynomial"]
+    m2["Statement"]
+    m3["CountableClosedFields"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Specialization.BoundedExpansion](BoundedExpansion.lean) · [Specialization.LimitPolynomial](LimitPolynomial.lean) · [Specialization.Statement](Statement.lean) · [PicardTorsion.CountableClosedFields](../PicardTorsion/CountableClosedFields.lean)
 
 ## Files here
 
@@ -71,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PicardTorsion | 4 | [Specialization/CountableField](CountableField.lean) → [PicardTorsion/CountableClosedFields](../PicardTorsion/CountableClosedFields.lean) |
 | EllipticCurves | 1 | [Specialization/SecondGeneratorDegree](SecondGeneratorDegree.lean) → [LegendreCurve/FunctionField](../../EllipticCurves/LegendreCurve/FunctionField.lean) |
 | FunctionsOfBoundedDegree | 1 | [Specialization/BoundedExpansion](BoundedExpansion.lean) → [FunctionsOfBoundedDegree/DegreeTwoFunctions](../FunctionsOfBoundedDegree/DegreeTwoFunctions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

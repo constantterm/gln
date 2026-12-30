@@ -16,17 +16,52 @@ One exit from this directory is [Characters/Division](Characters/Division.lean),
 
 [Characters/Division](Characters/Division.lean) → [LocalGlobalCompatibility/HeckeRingsGaloisPoints](../Statements/LocalGlobalCompatibility/HeckeRingsGaloisPoints.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Characters/Division.lean](Characters/Division.lean#L463) at line 463
+## Statement of `irr_dim`
 
-~~~lean
-theorem multisetEqOfPowerSumsEq_holds : MultisetEqOfPowerSumsEq := fun K _ _ s t hs ht h => MultisetPowerSums.multiset_eq_of_power_sums_eq₂ K s t hs ht h
-~~~
+In this subtree, [Characters.Division](Characters/Division.lean#L240) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CentralSubgroups/FiniteIndexPreimage.lean](CentralSubgroups/FiniteIndexPreimage.lean#L143) at line 143
+- $\lbrace \theta : \Gamma \to K \rbrace$
 
-~~~lean
-theorem map_pow_kill {R S M : Type*} [CommRing R] [CommRing S] [AddCommGroup M] [Module S M]
-~~~
+- $( h : \theta \in \mathbf{N1} . \mathbf{N2} \thinspace K \thinspace \Gamma )$
+
+Here $\mathbf{N1}$ denotes `WeilDeligneTheory`, $\mathbf{N2}$ denotes `IrreducibleCharacters`.
+
+The conclusion is
+
+$$
+\exists d : \mathbb{N} , 1 \le d \land \theta \thinspace 1 = d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma irr_dim
+    {θ : Γ → K}
+    (h : θ ∈ WeilDeligneTheory.IrreducibleCharacters K Γ) :
+    ∃ d : ℕ, 1 ≤ d ∧ θ 1 = d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BrauerNesbitt"]
+    m1["Division"]
+    m2["HeckeRingsGaloisPoints"]
+    m3["Statements"]
+    m4["CMFieldStatements"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Basics.BrauerNesbitt](../../../Functoriality/SmallRank/GaloisRepresentations/Basics/BrauerNesbitt.lean) · [Characters.Division](Characters/Division.lean) · [LocalGlobalCompatibility.HeckeRingsGaloisPoints](../Statements/LocalGlobalCompatibility/HeckeRingsGaloisPoints.lean) · [RayClassCharacters.Statements](../ClassFieldTheory/RayClassCharacters/Statements.lean) · [AutomorphyLifting.CMFieldStatements](../AutomorphicForms/AutomorphyLifting/CMFieldStatements.lean)
 
 ## Subdirectories
 
@@ -55,5 +90,3 @@ theorem map_pow_kill {R S M : Type*} [CommRing R] [CommRing S] [AddCommGroup M] 
 | HomologicalAlgebra | 2 | [CentralSubgroups/FiniteIndexPreimage](CentralSubgroups/FiniteIndexPreimage.lean) → [Annihilators/LevelAnnihilation](../HomologicalAlgebra/Annihilators/LevelAnnihilation.lean) |
 | RepresentationTheory | 2 | [Characters/Division](Characters/Division.lean) → [Semisimple/BlockSums](../RepresentationTheory/Semisimple/BlockSums.lean) |
 | Assembly | 1 | [Characters/Division](Characters/Division.lean) → [Reciprocity/ChangeOfWeight](../Assembly/Reciprocity/ChangeOfWeight.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

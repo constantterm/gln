@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [PadicSection/Cov
 
 [Lifting/Main](Main.lean) → [Covers/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L77) at line 77
+## Statement of `eq_iff`
 
-~~~lean
-theorem liftStep_of (coordinate : CoordinateStep) (generic : GenericFibreStep)
-~~~
+In this directory, [Lifting.Kummer](Kummer.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Kummer.lean](Kummer.lean#L184) at line 184
+- $( \mathsf{ha} : v \thinspace a \le 1 )$
 
-~~~lean
-theorem exists_kummer (ha : v a ≤ 1) (hz : ∀ P : Place κ R, ∃ h, r a - (h ^ p - h) ∈ P.1) :
-~~~
+- $( \mathsf{hb} : v \thinspace b \le 1 )$
+
+The conclusion is
+
+$$
+r \thinspace a = r \thinspace b \leftrightarrow v \thinspace ( a - b ) \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_iff
+    (ha : v a ≤ 1)
+    (hb : v b ≤ 1) :
+    r a = r b ↔ v (a - b) < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Approximation"]
+    m1["Kummer"]
+    m2["Newton"]
+    m3["Part11"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Lifting.Approximation](Approximation.lean) · [Lifting.Kummer](Kummer.lean) · [Lifting.Newton](Newton.lean) · [FirstLemmas.Part11](../../../ProPGrothendieckConjecture/LemmasTwo/Part26/CurvesPositiveCharacteristic/FirstLemmas/Part11.lean) · [Lifting.Main](Main.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Lifting/Main](Main.lean) → [Covers/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

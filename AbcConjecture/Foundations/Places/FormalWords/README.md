@@ -16,11 +16,51 @@ One exit from this directory is [Presentations](Presentations.lean), imported by
 
 [FormalWords/Presentations](Presentations.lean) → [Places/FormalWords](../FormalWords.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Presentations.lean](Presentations.lean#L163) at line 163
+## Statement of `elim_eq_zero`
 
-~~~lean
-theorem length_map_inf_ker₂ {R : Type} [CommRing R] {M : FiniteLengthSystem.{u} R} {ι κ μ : Type} [Fintype ι] [Fintype κ]
-~~~
+In this directory, [FormalWords.Presentations](Presentations.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace \alpha \thinspace \beta : \mathsf{Type} \rbrace$
+
+- $\lbrace f : \alpha \to M . W \rbrace$
+
+- $\lbrace g : \beta \to M . W \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{Sum} . \mathsf{elim} \thinspace f \thinspace g = 0 \leftrightarrow f = 0 \land g = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem elim_eq_zero
+    {α β : Type}
+    {f : α → M.W}
+    {g : β → M.W} :
+    Sum.elim f g = 0 ↔ f = 0 ∧ g = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Elements"]
+    m1["Presentations"]
+    m2["HadamardValuedLattices"]
+    m3["FormalWords"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[DefinableSubmodules.Elements](../../Preliminaries/DefinableSubmodules/Elements.lean) · [FormalWords.Presentations](Presentations.lean) · [Foundations.HadamardValuedLattices](../../HadamardValuedLattices.lean) · [Places.FormalWords](../FormalWords.lean)
 
 ## Files here
 
@@ -46,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FormalWords.lean | 1 | [FormalWords/Presentations](Presentations.lean) → [Places/FormalWords](../FormalWords.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

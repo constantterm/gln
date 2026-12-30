@@ -16,17 +16,57 @@ One exit from this directory is [Main](Main.lean), imported by [Curves/Automorph
 
 [TorsionFaithful/Main](Main.lean) → [AutomorphismsTrivialOnTorsion/PrimeOrder](../AutomorphismsTrivialOnTorsion/PrimeOrder.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L25) at line 25
+## Statement of `place_push_id`
 
-~~~lean
-theorem torsionTrivialAut_of_hurwitz (hH : KummerCoverHurwitzFormula) (hw : HurwitzPrimeOrderWild) : TorsionTrivialAutOverFpBar :=
-~~~
+In this directory, [TorsionFaithful.Powers](Powers.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L52) at line 52
+$$
+( u : \mathbf{N1}_{3} \thinspace k \thinspace F )
+$$
 
-~~~lean
-theorem primeOrderAutTrivialOverFpBar_of_hurwitz (hc : GenusLeFixedFieldGenus) (hd : HurwitzPrimeOrderAut) (he : FiniteOrderFixedFieldIsFunctionField) : PrimeOrderTorsionTrivialAutOverFpBar := by
-~~~
+- $( h : \forall y , u . \sigma \thinspace y = y )$
+
+- $( V : \mathsf{HPlace} \thinspace k \thinspace F )$
+
+Here $\mathbf{N1}$ denotes `ConstantPreservingAut`.
+
+The conclusion is
+
+$$
+\mathsf{HPlace} . \mathsf{push} \thinspace u \thinspace V = V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem place_push_id
+    (u : ConstantPreservingAut₃ k F)
+    (h : ∀ y, u.σ y = y)
+    (V : HPlace k F) :
+    HPlace.push u V = V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ReductionToPrimeOrder"]
+    m1["Powers"]
+    m2["Main"]
+    m3["Iterates"]
+    m4["ContinuityStatements"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[TorsionFaithful.ReductionToPrimeOrder](ReductionToPrimeOrder.lean) · [TorsionFaithful.Powers](Powers.lean) · [FilteredConjugacy.Main](../../ProfiniteGroups/FilteredConjugacy/Main.lean) · [PicardFrobenius.Iterates](../PicardFrobenius/Iterates.lean) · [PicardFrobenius.ContinuityStatements](../PicardFrobenius/ContinuityStatements.lean)
 
 ## Files here
 
@@ -73,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PicardFrobenius | 2 | [TorsionFaithful/Powers](Powers.lean) → [PicardFrobenius/Iterates](../PicardFrobenius/Iterates.lean) |
 | ProfiniteGroups | 2 | [TorsionFaithful/OverFiniteFieldClosure](OverFiniteFieldClosure.lean) → [FilteredConjugacy/Main](../../ProfiniteGroups/FilteredConjugacy/Main.lean) |
 | AutomorphismsTrivialOnTorsion | 1 | [TorsionFaithful/Main](Main.lean) → [AutomorphismsTrivialOnTorsion/PrimeOrder](../AutomorphismsTrivialOnTorsion/PrimeOrder.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [LevelZeroPoints/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `cls_surj`
 
-~~~lean
-theorem ArtinGalois.Fam.goodPointEisensteinImplication_holds : ArtinGalois.Fam.GoodPointEisensteinImplication := by
-~~~
+In this directory, [LevelZeroPoints.Cohomology](Cohomology.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ArithmeticPoint.lean](ArithmeticPoint.lean#L7) at line 7
+- $( v : \mathbf{N1} \thinspace C \thinspace \mathsf{f0} \thinspace i )$
 
-~~~lean
-theorem h9LvlN_holds : ArtinGalois.Fam.H9LvlN := by
-~~~
+Here $\mathbf{N1}$ denotes `LevelZeroCohomology`.
+
+The conclusion is
+
+$$
+\exists x \thinspace \mathsf{hx} , \mathsf{cls} \thinspace C \thinspace \mathsf{f0} \thinspace i \thinspace x \thinspace \mathsf{hx} = v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cls_surj
+    (v : LevelZeroCohomology C f0 i) :
+    ∃ x hx, cls C f0 i x hx = v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LevelMaps"]
+    m1["Cohomology"]
+    m2["CommutingOperators"]
+    m3["MatrixFamilies"]
+    m4["ClassMap"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LevelZeroPoints.LevelMaps](LevelMaps.lean) · [LevelZeroPoints.Cohomology](Cohomology.lean) · [LevelZeroPoints.CommutingOperators](CommutingOperators.lean) · [LevelZeroPoints.MatrixFamilies](MatrixFamilies.lean) · [LevelZeroPoints.ClassMap](ClassMap.lean)
 
 ## Files here
 
@@ -77,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Approximation | 1 | [LevelZeroPoints/IwasawaAlgebraLimits](IwasawaAlgebraLimits.lean) → [Approximation/SequenceOfPoints](../Approximation/SequenceOfPoints.lean) |
 | FamilyThroughPoint | 1 | [LevelZeroPoints/LevelMaps](LevelMaps.lean) → [FamilyThroughPoint/HeckePolynomialGaloisInvariance](../FamilyThroughPoint/HeckePolynomialGaloisInvariance.lean) |
 | SeparatingHeckeElement | 1 | [LevelZeroPoints/PointBelow](PointBelow.lean) → [SeparatingHeckeElement/PointsOverOrigin](../SeparatingHeckeElement/PointsOverOrigin.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

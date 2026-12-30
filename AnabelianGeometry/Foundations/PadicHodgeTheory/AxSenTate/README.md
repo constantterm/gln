@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CurveMo
 
 [AxSenTate/Main](Main.lean) → [CurveModels/Main](../../Assembly/CurveModels/Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `one_le_axDegreeConstant`
 
-~~~lean
-theorem axLemma_of_G0 (hG0 : G0) : AxLemma₄ := by
-~~~
+In this directory, [AxSenTate.InductionConstant](InductionConstant.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Variant.lean](Variant.lean#L9) at line 9
+- $( d : \mathbb{N} )$
 
-~~~lean
-theorem AxV_C_axV_of (hAx : AxLemma₄) : AxV := by
-~~~
+Here $\mathbf{N1}$ denotes `AxDegreeConstant`.
+
+The conclusion is
+
+$$
+1 \le \mathbf{N1} \thinspace l \thinspace d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_le_axDegreeConstant
+    (d : ℕ) :
+    1 ≤ AxDegreeConstant l d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MatrixPowers"]
+    m1["InductionConstant"]
+    m2["AxLemma"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[PadicEstimates.MatrixPowers](../../LocalFields/PadicEstimates/MatrixPowers.lean) · [AxSenTate.InductionConstant](InductionConstant.lean) · [AxSenTate.AxLemma](AxLemma.lean) · [AxSenTate.Main](Main.lean)
 
 ## Files here
 
@@ -69,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [AxSenTate/Main](Main.lean) → [CurveModels/Main](../../Assembly/CurveModels/Main.lean) |
 | Curves | 1 | [AxSenTate/Main](Main.lean) → [UltrafilterLimits/ValuesUnderAction](../../Curves/UltrafilterLimits/ValuesUnderAction.lean) |
 | WeightBound | 1 | [AxSenTate/CyclicExtension](CyclicExtension.lean) → [WeightBound/WeightSum](../WeightBound/WeightSum.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

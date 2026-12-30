@@ -16,17 +16,47 @@ One exit from this directory is [Commutativity](Commutativity.lean), imported by
 
 [PositiveMonoid/Commutativity](Commutativity.lean) → [CohomologyComparison/Part01](../../Families/CohomologyComparison/Part01.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Commutativity.lean](Commutativity.lean#L7) at line 7
+## Statement of `bS_mul_eq_add_bL_mul_bU`
 
-~~~lean
-theorem ArtinGalois.Fam.positiveCommuteOfMultiplicative_holds : ArtinGalois.Fam.PositiveCommuteOfMultiplicative := by
-~~~
+In this directory, [PositiveMonoid.MatrixBlocks](MatrixBlocks.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Multiplicativity.lean](Multiplicativity.lean#L102) at line 102
+- $( g \thinspace h : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace L )$
 
-~~~lean
-theorem ArtinGalois.Fam.monoidActionMulOfUniformiser_holds : ArtinGalois.Fam.MonoidActionMulOfUniformiser := by
-~~~
+The conclusion is
+
+$$
+\mathsf{bS} \thinspace \mathsf{k0} \thinspace ( g \cdot h ) = \mathsf{bS} \thinspace \mathsf{k0} \thinspace g \cdot \mathsf{bS} \thinspace \mathsf{k0} \thinspace h + \mathsf{bL} \thinspace \mathsf{k0} \thinspace g \cdot \mathsf{bU} \thinspace \mathsf{k0} \thinspace h
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bS_mul_eq_add_bL_mul_bU
+    (g h : Matrix (Fin N) (Fin N) L) :
+    bS k0 (g * h) = bS k0 g * bS k0 h + bL k0 g * bU k0 h
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BlockDeterminant"]
+    m1["MatrixBlocks"]
+    m2["BlockDeterminantProduct"]
+    m3["UnitPartResidue"]
+    m4["TwoDiagonalElements"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[AuxiliaryOperators.BlockDeterminant](../AuxiliaryOperators/BlockDeterminant.lean) · [PositiveMonoid.MatrixBlocks](MatrixBlocks.lean) · [PositiveMonoid.BlockDeterminantProduct](BlockDeterminantProduct.lean) · [AuxiliaryOperators.UnitPartResidue](../AuxiliaryOperators/UnitPartResidue.lean) · [PositiveMonoid.TwoDiagonalElements](TwoDiagonalElements.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Families | 2 | [PositiveMonoid/Commutativity](Commutativity.lean) → [CohomologyComparison/Part01](../../Families/CohomologyComparison/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

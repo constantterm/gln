@@ -16,11 +16,47 @@ One exit from this directory is [Basic](Basic.lean), imported by [DeformationCom
 
 [CocycleInterpolation/Basic](Basic.lean) → [CrystallineLift/Interpolation](../../DeformationComponents/CrystallineLift/Interpolation.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L146) at line 146
+## Statement of `mem_span_X_sub_of_value_zero`
 
-~~~lean
-theorem interp {𝒦 : PField p} {ϖ : IntegerSubring₂ E} (hϖ : IsUniformiserCubeDvd ϖ) {ψ : 𝒦.fixingSubgroup →* (IntegralPowerSeries₄ E)ˣ}
-~~~
+In this directory, [CocycleInterpolation.Basic](Basic.lean#L37) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{hf} : \mathsf{AtX} \thinspace t \thinspace f \thinspace 0 )$
+
+The conclusion is
+
+$$
+f \in \mathsf{Ideal} . \mathsf{span} \thinspace \lbrace \mathsf{xX} - \mathsf{cX} \thinspace t \rbrace
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mem_span_X_sub_of_value_zero
+    (hf : AtX t f 0) :
+    f ∈ Ideal.span {xX - cX t}
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LargeCoefficients"]
+    m1["Basic"]
+    m2["Interpolation"]
+    m3["Main"]
+    m4["Field"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Statements.LargeCoefficients](../../DeformationComponents/Statements/LargeCoefficients.lean) · [CocycleInterpolation.Basic](Basic.lean) · [CrystallineLift.Interpolation](../../DeformationComponents/CrystallineLift/Interpolation.lean) · [CrystallineLift.Main](../../DeformationComponents/CrystallineLift/Main.lean) · [CrystallineLift.Field](../../DeformationComponents/CrystallineLift/Field.lean)
 
 ## Files here
 
@@ -45,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 1 | [CocycleInterpolation/Basic](Basic.lean) → [CrystallineLift/Interpolation](../../DeformationComponents/CrystallineLift/Interpolation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

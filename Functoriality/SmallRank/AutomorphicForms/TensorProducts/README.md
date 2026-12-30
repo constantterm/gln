@@ -16,17 +16,49 @@ One exit from this directory is [JordanChains](JordanChains.lean), imported by [
 
 [TensorProducts/JordanChains](JordanChains.lean) → [Ramanujan/Statement](../Ramanujan/Statement.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [JordanChains.lean](JordanChains.lean#L997) at line 997
+## Statement of `exists_eq_twist_of_mem_string`
 
-~~~lean
-theorem asaiPolynomial_log (U : Multiset ℂ) (x : ℂ) (h : ∀ a ∈ U, ‖a * x‖ < 1) :
-~~~
+In this directory, [TensorProducts.PoleCount](PoleCount.lean#L220) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClebschGordanStrings.lean](ClebschGordanStrings.lean#L341) at line 341
+- $( h : a \in \mathsf{str} \thinspace p )$
 
-~~~lean
-theorem sum_size_le_sum_min_of_zeroOne_matrix {l : Fin R → ℕ} (β : SymplecticTransfer.Blocks n) (Mx : Fin R → Finset (Fin β.r)) (hc : ∀ j, (Mx j).card = l j)
-~~~
+The conclusion is
+
+$$
+\exists z : \mathbb{C} , a = \mathsf{tw} \thinspace ( \mathsf{nu} \thinspace x \thinspace z ) \thinspace p . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eq_twist_of_mem_string
+    (h : a ∈ str p) :
+    ∃ z : ℂ, a = tw (nu x z) p.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["JordanChains"]
+    m1["PoleCount"]
+    m2["LocalFactorsOnClasses"]
+    m3["ArchimedeanFactor"]
+    m4["ClebschGordanDatum"]
+    m5["Statement"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TensorProducts.JordanChains](JordanChains.lean) · [TensorProducts.PoleCount](PoleCount.lean) · [TensorProduct.LocalFactorsOnClasses](../TensorProduct/LocalFactorsOnClasses.lean) · [TensorProduct.ArchimedeanFactor](../../LFunctions/TensorProduct/ArchimedeanFactor.lean) · [TensorProducts.ClebschGordanDatum](ClebschGordanDatum.lean) · [Ramanujan.Statement](../Ramanujan/Statement.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Temperedness | 5 | [TensorProducts/JordanChains](JordanChains.lean) → [Temperedness/SatakeBounds](../Temperedness/SatakeBounds.lean) |
 | Statements | 4 | [TensorProducts/JordanChains](JordanChains.lean) → [CMFields/TensorSymmetricPowers](../../Statements/CMFields/TensorSymmetricPowers.lean) |
 | GaloisRepresentations | 3 | [TensorProducts/ClebschGordanMultisets](ClebschGordanMultisets.lean) → [SolubleArtin/DescentFrobeniusTraces](../../GaloisRepresentations/SolubleArtin/DescentFrobeniusTraces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [Embedding](Embedding.lean), imported by [Sheare
 
 [GradedRows/Embedding](Embedding.lean) → [ProductOfLines/Product](../ProductOfLines/Product.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Embedding.lean](Embedding.lean#L91) at line 91
+## Statement of `saturated_point`
 
-~~~lean
-theorem exists_embedAdj : ∃ j : embedLeftAdjoint 𝔸 R ⊣ embed 𝔸 R, IsIso j.counit := by
-~~~
+In this directory, [GradedRows.Defs](Defs.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L142) at line 142
+- $( K : \mathsf{GradedComplex} \thinspace ( \mathsf{linesDeg} \thinspace 0 ) \thinspace R )$
 
-~~~lean
-theorem vanishes_const (a : Fin r → ℤ) (j : Fin r) (W : Val R) : Vanishes j (a j - 1) ((const r R a).obj W) := fun b e n => by
-~~~
+- $( a )$
+
+The conclusion is
+
+$$
+( \mathsf{lines} \thinspace 0 ) . \mathsf{Saturated} \thinspace K \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem saturated_point
+    (K : GradedComplex (linesDeg 0) R)
+    (a) :
+    (lines 0).Saturated K a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RightDerived"]
+    m1["GradedRows.Defs"]
+    m2["Beilinson.Defs"]
+    m3["Symmetric.Defs"]
+    m4["Embedding"]
+    m5["PartialProduct"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GradedRows.RightDerived](RightDerived.lean) · [GradedRows.Defs](Defs.lean) · [Beilinson.Defs](../../../Ramanujan/Module/ProductOfLines/Beilinson/Defs.lean) · [Symmetric.Defs](../../../Ramanujan/Module/Symmetric/Defs.lean) · [GradedRows.Embedding](Embedding.lean) · [ProductOfLines.PartialProduct](../ProductOfLines/PartialProduct.lean)
 
 ## Files here
 
@@ -54,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ProductOfLines | 2 | [GradedRows/Embedding](Embedding.lean) → [ProductOfLines/Product](../ProductOfLines/Product.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

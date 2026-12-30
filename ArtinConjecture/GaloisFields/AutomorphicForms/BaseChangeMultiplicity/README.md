@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [BaseChangeMultiplicity/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L14) at line 14
+## Statement of `ArtinGalois.UnitaryFormCount.baseChangeMultiplicity_holds`
 
-~~~lean
-theorem ArtinGalois.UnitaryFormCount.baseChangeMultiplicity_holds : ArtinGalois.UnitaryFormCount.BoundedBaseChangeMultiplicity := by
-~~~
+In this directory, [BaseChangeMultiplicity.Main](Main.lean#L14) gives the following theorem. Section variables and instances remain in scope.
 
-From [DescentOfConstituents.lean](DescentOfConstituents.lean#L20) at line 20
+Here $\mathbf{N1}$ denotes `UnitaryFormCount`, $\mathbf{N2}$ denotes `BoundedBaseChangeMultiplicity`.
 
-~~~lean
-theorem down3m (inp : LocalGlobalInputs₂) (up : AbstractAscent) {E : CharactersWithLocalConditions.Fld} [NumberField E] [IsCMField E] {n : ℕ}
-~~~
+The conclusion is
+
+$$
+\mathsf{ArtinGalois} . \mathbf{N1} . \mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ArtinGalois.UnitaryFormCount.baseChangeMultiplicity_holds :
+    ArtinGalois.UnitaryFormCount.BoundedBaseChangeMultiplicity
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalComponentIso"]
+    m1["Main"]
+    m2["ConditionalLift"]
+    m3["IntegralForms"]
+    m4["Part02"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[BaseChangeMultiplicity.LocalComponentIso](LocalComponentIso.lean) · [BaseChangeMultiplicity.Main](Main.lean) · [UnitaryBaseChange.ConditionalLift](../../../../Functoriality/SmallRank/Assembly/UnitaryBaseChange/ConditionalLift.lean) · [UnitaryGroups.IntegralForms](../UnitaryGroups/IntegralForms.lean) · [Assembly.Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean)
 
 ## Files here
 
@@ -58,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllFieldsProofs | 2 | [BaseChangeMultiplicity/DescentOfConstituents](DescentOfConstituents.lean) → [IsomorphicComponents/Supercuspidality](../../../AllFieldsProofs/AdelicLevels/IsomorphicComponents/Supercuspidality.lean) |
 | SolubleLayers | 1 | [BaseChangeMultiplicity/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

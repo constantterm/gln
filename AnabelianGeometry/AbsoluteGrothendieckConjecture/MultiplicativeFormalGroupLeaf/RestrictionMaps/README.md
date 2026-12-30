@@ -16,17 +16,49 @@ One exit from this directory is [Frobenius](Frobenius.lean), imported by [Multip
 
 [RestrictionMaps/Frobenius](Frobenius.lean) → [Restriction/Basic](../../SingleWeightOne/MultiplicativeFormalGroup/Restriction/Basic.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Frobenius.lean](Frobenius.lean#L112) at line 112
+## Statement of `r_bounds`
 
-~~~lean
-theorem levelRestriction_succ_eq_subst_one_add_X_pow_sub_one (n : ℕ) (x : (rankOneBase P).Ainf) :
-~~~
+In this directory, [RestrictionMaps.TateAlgebraImage](TateAlgebraImage.lean#L108) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BinomialExponential.lean](BinomialExponential.lean#L118) at line 118
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem expMulLog_int {p : ℕ} [Fact p.Prime] (ι : ℤ_[p] →+* Cp) (a : ℤ_[p]) :
-~~~
+The conclusion is
+
+$$
+0 \le \mathsf{levelRadius} \thinspace p \thinspace n \land \mathsf{levelRadius} \thinspace p \thinspace n \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem r_bounds
+    (n : ℕ) :
+    0 ≤ levelRadius p n ∧ levelRadius p n < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BinomialExponential"]
+    m1["TateAlgebraImage"]
+    m2["Defs"]
+    m3["Estimates"]
+    m4["GaussNormBound"]
+    m5["LeafFunctions"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RestrictionMaps.BinomialExponential](BinomialExponential.lean) · [RestrictionMaps.TateAlgebraImage](TateAlgebraImage.lean) · [RestrictionMaps.Defs](Defs.lean) · [ClosedDiscs.Estimates](../ClosedDiscs/Estimates.lean) · [RestrictionMaps.GaussNormBound](GaussNormBound.lean) · [LeafWitness.LeafFunctions](../LeafWitness/LeafFunctions.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LogSubstitutionIsometryKey | 2 | [RestrictionMaps/GaussNormMultiplicative](GaussNormMultiplicative.lean) → [LogSubstitutionIsometryKey/SpectralNormBound](../LogSubstitutionIsometryKey/SpectralNormBound.lean) |
 | RankOneDecomposition | 2 | [RestrictionMaps/GaussNormBound](GaussNormBound.lean) → [RankOneDecomposition/Decomposition](../RankOneDecomposition/Decomposition.lean) |
 | RestrictionIdentities | 2 | [RestrictionMaps/BinomialExponential](BinomialExponential.lean) → [RestrictionIdentities/LogExpSubstitution](../RestrictionIdentities/LogExpSubstitution.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

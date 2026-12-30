@@ -16,17 +16,56 @@ One exit from this directory is [RelationPowers](RelationPowers.lean), imported 
 
 [SectionBaseChange/RelationPowers](RelationPowers.lean) → [CanonicalInertiaGenerators/FrobeniusConjugation](../CanonicalInertiaGenerators/FrobeniusConjugation.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RelationPowers.lean](RelationPowers.lean#L24) at line 24
+## Statement of `fix_top`
 
-~~~lean
-theorem pow_rel {K : Type} [Field K] {k2 : Type} [Field k2] {b2 : Fin n → Option k2}
-~~~
+In this directory, [SectionBaseChange.ConstantFieldIsomorphism](ConstantFieldIsomorphism.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrobeniusPowers.lean](FrobeniusPowers.lean#L33) at line 33
+- $( l : \mathbb{N} )$
 
-~~~lean
-theorem pow_keep (ph : MarkedLineTower l b ≃+* MarkedLineTower l b) (Wl : ValuationSubring (MarkedLineTower l b)) (h : ∀ x, ph x ∈ Wl ↔ x ∈ Wl)
-~~~
+- $\lbrace n : \mathbb{N} \rbrace$
+
+- $( b : \mathsf{Fin} \thinspace n \to \mathsf{Option} \thinspace k )$
+
+- $( \sigma : \mathbf{N1} \thinspace l \thinspace b )$
+
+Here $\mathbf{N1}$ denotes `MarkedLineGaloisGroup`, $\mathbf{N2}$ denotes `lineCoverFixingSubgroup`.
+
+The conclusion is
+
+$$
+\sigma \in \mathbf{N2} \thinspace l \thinspace b \thinspace ( \mathsf{tM} \thinspace l \thinspace b )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fix_top
+    (l : ℕ)
+    {n : ℕ}
+    (b : Fin n → Option k)
+    (σ : MarkedLineGaloisGroup l b) :
+    σ ∈ lineCoverFixingSubgroup l b (tM l b)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ValueAtPlace"]
+    m1["ConstantFieldIsomorphism"]
+    m2["GenusZero"]
+    m3["Transport"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SectionBaseChange.ValueAtPlace](ValueAtPlace.lean) · [SectionBaseChange.ConstantFieldIsomorphism](ConstantFieldIsomorphism.lean) · [Sections.GenusZero](../../Statements/Sections/GenusZero.lean) · [SectionBaseChange.Transport](Transport.lean)
 
 ## Files here
 
@@ -59,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | CanonicalInertiaGenerators | 2 | [SectionBaseChange/RelationPowers](RelationPowers.lean) → [CanonicalInertiaGenerators/FrobeniusConjugation](../CanonicalInertiaGenerators/FrobeniusConjugation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

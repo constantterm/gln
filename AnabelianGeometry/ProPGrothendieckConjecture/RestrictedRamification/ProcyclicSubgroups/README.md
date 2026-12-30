@@ -16,17 +16,46 @@ One exit from this directory is [ProcyclicCriterion](ProcyclicCriterion.lean), i
 
 [ProcyclicSubgroups/ProcyclicCriterion](ProcyclicCriterion.lean) → [Lemmas/Part24](../../LemmasTwo/Part20/Part02/Lemmas/Part24.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ProcyclicCriterion.lean](ProcyclicCriterion.lean#L134) at line 134
+## Statement of `isProPSubgroup_range`
 
-~~~lean
-theorem commutingProPIsProcyclic_of (hF : ProPGrothendieck.RestrictedRamification.ClosedFieldProperties ∧ ProPGrothendieck.RestrictedRamification.LocalPowersAndCharacters ∧ ProPGrothendieck.RestrictedRa…
-~~~
+In a related module on the import path, [KummerCharacters.ProPNormalizer](../KummerCharacters/ProPNormalizer.lean#L14) gives the following theorem. Section variables and instances remain in scope.
 
-From [TorsionModuleLattice.lean](TorsionModuleLattice.lean#L11) at line 11
+The conclusion is
 
-~~~lean
-def IsSmoothTorsionLatticeAction : Prop := IsClosed (V : Set G) ∧ h ∈ Subgroup.normalizer (V : Set G) ∧ (∃ (b : ℕ) (α : G → Fin b → ℤ_[p]) (u : ℤ_[p]), (p : ℤ_[p]) ^ 2 ∣ u - 1 ∧ ContinuousOn α V ∧
-~~~
+$$
+\mathsf{isProPSubgroup} \thinspace p \thinspace c . \mathsf{toMonoidHom} . \mathsf{range}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isProPSubgroup_range :
+    isProPSubgroup p c.toMonoidHom.range
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProPNormalizer"]
+    m1["ProcyclicCriterion"]
+    m2["TorsionModuleLattice"]
+    m3["LocalSymbols"]
+    m4["Part24"]
+    m5["UniformPowers"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[KummerCharacters.ProPNormalizer](../KummerCharacters/ProPNormalizer.lean) · [ProcyclicSubgroups.ProcyclicCriterion](ProcyclicCriterion.lean) · [ProcyclicSubgroups.TorsionModuleLattice](TorsionModuleLattice.lean) · [DecompositionGroups.LocalSymbols](../DecompositionGroups/LocalSymbols.lean) · [Lemmas.Part24](../../LemmasTwo/Part20/Part02/Lemmas/Part24.lean) · [TowerModule.UniformPowers](../../InfiniteGeometricImage/AffineAction/Towers/TowerModule/UniformPowers.lean)
 
 ## Files here
 
@@ -58,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedProPSubgroups | 1 | [ProcyclicSubgroups/TorsionModuleLattice](TorsionModuleLattice.lean) → [ClosedProPSubgroups/Statement](../ClosedProPSubgroups/Statement.lean) |
 | InfiniteGeometricImage | 1 | [ProcyclicSubgroups/ProcyclicCriterion](ProcyclicCriterion.lean) → [TowerModule/UniformPowers](../../InfiniteGeometricImage/AffineAction/Towers/TowerModule/UniformPowers.lean) |
 | LemmasTwo | 1 | [ProcyclicSubgroups/ProcyclicCriterion](ProcyclicCriterion.lean) → [Lemmas/Part24](../../LemmasTwo/Part20/Part02/Lemmas/Part24.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

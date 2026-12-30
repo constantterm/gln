@@ -16,17 +16,49 @@ One exit from this directory is [BlockFunctions](BlockFunctions.lean), imported 
 
 [RibbonInductionStep/BlockFunctions](BlockFunctions.lean) → [RankInduction/LocalCondition](../../../AllFields/EveryField/RankInduction/LocalCondition.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BlockFunctions.lean](BlockFunctions.lean#L26) at line 26
+## Statement of `exists_tan`
 
-~~~lean
-theorem blockFunction_mem_ordinary_of_le_maximalIdeal (hb : blks O D ≤ maximalIdeal (𝔹 O D)) (v : DistinguishedWildPrimes D) (g : Dec v.1.1) : (uB O D).f v g ∈ ordinaryBlockComponent O D := by
-~~~
+In a related module on the import path, [RankInduction.SeriesRings](../../../AllFields/EveryField/RankInduction/SeriesRings.lean#L201) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ErrorVanishing.lean](ErrorVanishing.lean#L8) at line 8
+- $( a : \sigma \to B )$
 
-~~~lean
-theorem err_eq_zero {O R U : Type} [CommRing O] [CommRing R] [CommRing U] [Algebra O R] [Algebra O U]
-~~~
+The conclusion is
+
+$$
+\exists d \in \mathsf{Tan} \thinspace f \thinspace \varnothing , \forall i , d \thinspace ( X \thinspace O \thinspace i ) = a \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_tan
+    (a : σ → B) :
+    ∃ d ∈ Tan f ∅, ∀ i, d (X O i) = a i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SeriesRings"]
+    m1["BlockFunctions"]
+    m2["InductionDefs"]
+    m3["Regularity"]
+    m4["LocalCondition"]
+    m5["Statement"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[RankInduction.SeriesRings](../../../AllFields/EveryField/RankInduction/SeriesRings.lean) · [RibbonInductionStep.BlockFunctions](BlockFunctions.lean) · [RankInduction.InductionDefs](../../../AllFields/EveryField/RankInduction/InductionDefs.lean) · [RibbonInductionStep.Regularity](Regularity.lean) · [RankInduction.LocalCondition](../../../AllFields/EveryField/RankInduction/LocalCondition.lean) · [NormalisedFiltration.Statement](../NormalisedFiltration/Statement.lean)
 
 ## Files here
 
@@ -56,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllFields | 4 | [RibbonInductionStep/BlockFunctions](BlockFunctions.lean) → [RankInduction/LocalCondition](../../../AllFields/EveryField/RankInduction/LocalCondition.lean) |
 | NormalisedFiltration | 3 | [RibbonInductionStep/BlockFunctions](BlockFunctions.lean) → [NormalisedFiltration/Statement](../NormalisedFiltration/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

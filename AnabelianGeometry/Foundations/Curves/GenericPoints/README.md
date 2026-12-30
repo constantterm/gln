@@ -16,17 +16,61 @@ One exit from this directory is [NoBasePoint](NoBasePoint.lean), imported by [Cu
 
 [GenericPoints/NoBasePoint](NoBasePoint.lean) → [PicardDivisibility/Main](../PicardDivisibility/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NoBasePoint.lean](NoBasePoint.lean#L14) at line 14
+## Statement of `algebraMap_mem_place_of_transcendental_placeValue`
 
-~~~lean
-theorem independentPointAvoidsBaseLocus_holds : independentPointAvoidsBaseLocus := by
-~~~
+In this directory, [GenericPoints.TranscendentalValue](TranscendentalValue.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CanonicalDivisor.lean](CanonicalDivisor.lean#L27) at line 27
+- $( \mathsf{hF} : \mathbf{N1} \thinspace k \thinspace L \thinspace \kappa \thinspace F )$
 
-~~~lean
-theorem exists_functionDivisor_eq_sub_canonical [IsAlgClosed ka] (hF : B.IsFunField ka K) {g : ℕ} (hg : B.IsGenus ka K (g : ℤ))
-~~~
+- $( P : B . \mathsf{HPlace} \thinspace \kappa \thinspace F )$
+
+- $( \mathsf{x0} : L )$
+
+- $( \mathsf{hx} : \mathsf{algebraMap} \thinspace L \thinspace F \thinspace \mathsf{x0} \in P . 1 )$
+
+- $( \mathsf{ht} : \mathsf{Transcendental} \thinspace k \thinspace ( \mathsf{vl} \thinspace P \thinspace ( \mathsf{algebraMap} \thinspace L \thinspace F \thinspace \mathsf{x0} ) ) )$
+
+Here $\mathbf{N1}$ denotes `IsConstantCompositum`.
+
+The conclusion is
+
+$$
+\forall f : L , \mathsf{algebraMap} \thinspace L \thinspace F \thinspace f \in P . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem algebraMap_mem_place_of_transcendental_placeValue
+    (hF : IsConstantCompositum k L κ F)
+    (P : B.HPlace κ F)
+    (x0 : L)
+    (hx : algebraMap L F x0 ∈ P.1)
+    (ht : Transcendental k (vl P (algebraMap L F x0))) :
+    ∀ f : L, algebraMap L F f ∈ P.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CanonicalDivisor"]
+    m1["TranscendentalValue"]
+    m2["AlgebraicValues"]
+    m3["Places"]
+    m4["AlgebraicClosure"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[GenericPoints.CanonicalDivisor](CanonicalDivisor.lean) · [GenericPoints.TranscendentalValue](TranscendentalValue.lean) · [GenericPoints.AlgebraicValues](AlgebraicValues.lean) · [BaseChange.Places](../BaseChange/Places.lean) · [GenericPoints.AlgebraicClosure](AlgebraicClosure.lean)
 
 ## Files here
 
@@ -74,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PicardDivisibility | 2 | [GenericPoints/NoBasePoint](NoBasePoint.lean) → [PicardDivisibility/Main](../PicardDivisibility/Main.lean) |
 | FieldTheory | 1 | [GenericPoints/Embedding](Embedding.lean) → [TranscendenceDegree/ClosedExtension](../../FieldTheory/TranscendenceDegree/ClosedExtension.lean) |
 | GeneralPoints | 1 | [GenericPoints/CanonicalDivisor](CanonicalDivisor.lean) → [GeneralPoints/PrincipalDivisor](../GeneralPoints/PrincipalDivisor.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

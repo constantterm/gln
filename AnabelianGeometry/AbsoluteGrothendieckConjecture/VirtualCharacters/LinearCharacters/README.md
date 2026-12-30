@@ -16,11 +16,48 @@ One exit from this directory is [RootsOfUnity](RootsOfUnity.lean), imported by [
 
 [LinearCharacters/RootsOfUnity](RootsOfUnity.lean) → [InducedRepresentations/CupProductRepresentation](../../LocalPoints/InducedRepresentations/CupProductRepresentation.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RootsOfUnity.lean](RootsOfUnity.lean#L35) at line 35
+## Statement of `ex_surj`
 
-~~~lean
-theorem ex_surj {z : ℂ} (hz : z ^ l = 1) : ∃ t : ZMod l, ex l t = z := by
-~~~
+In this directory, [LinearCharacters.RootsOfUnity](RootsOfUnity.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace z : \mathbb{C} \rbrace$
+
+- $( \mathsf{hz} : z^{l} = 1 )$
+
+The conclusion is
+
+$$
+\exists t : \mathsf{ZMod} \thinspace l , \mathsf{ex} \thinspace l \thinspace t = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex_surj
+    {z : ℂ}
+    (hz : z ^ l = 1) :
+    ∃ t : ZMod l, ex l t = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteGroupStatements"]
+    m1["RootsOfUnity"]
+    m2["CupProductRepresentation"]
+    m3["ProfiniteCharacters"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[VirtualCharacters.FiniteGroupStatements](../FiniteGroupStatements.lean) · [LinearCharacters.RootsOfUnity](RootsOfUnity.lean) · [InducedRepresentations.CupProductRepresentation](../../LocalPoints/InducedRepresentations/CupProductRepresentation.lean) · [VirtualSections.ProfiniteCharacters](../../VirtualSections/ProfiniteCharacters.lean)
 
 ## Files here
 
@@ -45,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LocalPoints | 1 | [LinearCharacters/RootsOfUnity](RootsOfUnity.lean) → [InducedRepresentations/CupProductRepresentation](../../LocalPoints/InducedRepresentations/CupProductRepresentation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Additivity](Additivity.lean), imported by [Line
 
 [EpsilonFactors/Additivity](Additivity.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Additivity.lean](Additivity.lean#L4) at line 4
+## Statement of `detOn_bot`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.EpsilonContinuityPieces.epsSum_holds : ArtinGalois.AutomorphicHeckeAnalysis.EpsilonContinuityPieces.EpsSum := ArtinGaloisProofs.EpsilonFactorOfSum.main
-~~~
+In this directory, [EpsilonFactors.TateRamifiedConstant](TateRamifiedConstant.lean#L72) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Assembly.lean](Assembly.lean#L4) at line 4
+- $( A : \mathbf{N1} . \mathsf{Mat} \thinspace 1 )$
 
-~~~lean
-theorem e3Join_holds : ArtinGalois.EllipticWhittakerLocal.E3Join := by
-~~~
+Here $\mathbf{N1}$ denotes `LocalCorrespondence`.
+
+The conclusion is
+
+$$
+\mathsf{detOn} \thinspace A \thinspace ( \bot : \mathsf{Submodule} \thinspace \mathbb{C} \thinspace ( \mathsf{Fin} \thinspace 1 \to \mathbb{C} ) ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem detOn_bot
+    (A : LocalCorrespondence.Mat 1) :
+    detOn A (⊥ : Submodule ℂ (Fin 1 → ℂ)) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TateConductor"]
+    m1["TateRamifiedConstant"]
+    m2["CharacterContinuity"]
+    m3["SplitPlaceValue"]
+    m4["WeilGroupCharacters"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[EllipticRepresentations.TateConductor](../../PadicGroups/EllipticRepresentations/TateConductor.lean) · [EpsilonFactors.TateRamifiedConstant](TateRamifiedConstant.lean) · [PrincipalSeries.CharacterContinuity](../../PadicGroups/PrincipalSeries/CharacterContinuity.lean) · [Doubling.SplitPlaceValue](../Doubling/SplitPlaceValue.lean) · [LocalParameters.WeilGroupCharacters](../../GaloisRepresentations/LocalParameters/WeilGroupCharacters.lean)
 
 ## Files here
 
@@ -95,5 +127,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | VerticalStripBounds | 3 | [EpsilonFactors/GaloisSide](GaloisSide.lean) → [VerticalStripBounds/RamifiedPlacesConclusion](../VerticalStripBounds/RamifiedPlacesConclusion.lean) |
 | GammaFactors | 1 | [EpsilonFactors/GaloisSide](GaloisSide.lean) → [GammaFactors/UnramifiedParameter](../GammaFactors/UnramifiedParameter.lean) |
 | StripIdentity | 1 | [EpsilonFactors/ContragredientParameter](ContragredientParameter.lean) → [StripIdentity/LocalRatio](../StripIdentity/LocalRatio.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Injectivity](Injectivity.lean), imported by [To
 
 [DeRhamTheorem/Injectivity](Injectivity.lean) → [FiniteDimensionality/DeRhamCohomology](../FiniteDimensionality/DeRhamCohomology.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Injectivity.lean](Injectivity.lean#L109) at line 109
+## Statement of `systemCoboundary_sub`
 
-~~~lean
-theorem ArtinGalois.DeRhamListComparison.dRInjG_holds : ArtinGalois.DeRhamListComparison.DeRhamInjectiveAllDegrees := by
-~~~
+In this directory, [DeRhamTheorem.InvariantSystemsOfForms](InvariantSystemsOfForms.lean#L74) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Surjectivity.lean](Surjectivity.lean#L4) at line 4
+- $( F \thinspace G : \mathsf{Sys} \thinspace X \thinspace k \thinspace m )$
 
-~~~lean
-theorem dRSurjG_holds : ArtinGalois.DeRhamListComparison.DeRhamSurjectiveAllDegrees := by
-~~~
+The conclusion is
+
+$$
+\mathsf{dl} \thinspace X \thinspace ( F - G ) = \mathsf{dl} \thinspace X \thinspace F - \mathsf{dl} \thinspace X \thinspace G
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem systemCoboundary_sub
+    (F G : Sys X k m) :
+    dl X (F - G) = dl X F - dl X G
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Surjectivity<br/>ByWhitneyForms"]
+    m1["InvariantSystemsOfForms"]
+    m2["AlternatingSumsOfForms"]
+    m3["LinearityOfClosedForms"]
+    m4["ClosedSystemDescent"]
+    m5["ScaleInvariantPrimitive"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[DeRhamTheorem.SurjectivityByWhitneyForms](SurjectivityByWhitneyForms.lean) · [DeRhamTheorem.InvariantSystemsOfForms](InvariantSystemsOfForms.lean) · [DeRhamTheorem.AlternatingSumsOfForms](AlternatingSumsOfForms.lean) · [FiniteDimensionality.LinearityOfClosedForms](../FiniteDimensionality/LinearityOfClosedForms.lean) · [DeRhamTheorem.ClosedSystemDescent](ClosedSystemDescent.lean) · [DeRhamTheorem.ScaleInvariantPrimitive](ScaleInvariantPrimitive.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FiniteDimensionality | 2 | [DeRhamTheorem/Injectivity](Injectivity.lean) → [FiniteDimensionality/DeRhamCohomology](../FiniteDimensionality/DeRhamCohomology.lean) |
 | PeriodExactness | 1 | [DeRhamTheorem/Injectivity](Injectivity.lean) → [PeriodExactness/Main](../PeriodExactness/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

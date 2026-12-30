@@ -16,17 +16,52 @@ One exit from this directory is [ResidueTheoremFiniteField](ResidueTheoremFinite
 
 [CurveStatements/ResidueTheoremFiniteField](ResidueTheoremFiniteField.lean) → [KummerCoverReduction/Genus](../../Curves/KummerCoverReduction/Genus.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ResidueTheoremFiniteField.lean](ResidueTheoremFiniteField.lean#L48) at line 48
+## Statement of `mem_riemannRochSpace_iff_inL₂`
 
-~~~lean
-theorem curveTheorems_of_residueSum (hB : CurveBasicProperties.{0}) (hRR : RiemannRochAlgClosed.{0}) (hS : ResidueSumZeroFiniteClosure) (sE : ResidueMapExistsOfBaseFacts)
-~~~
+In a related module on the import path, [RiemannHurwitz.Orders](../../Curves/Curves/RiemannHurwitz/Orders.lean#L102) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BasicProperties.lean](BasicProperties.lean#L11) at line 11
+- $( E : \mathsf{HDiv} \thinspace k \thinspace F )$
 
-~~~lean
-def CurveBasicProperties : Prop := ∀ (k F : Type u) [Field k] [IsAlgClosed k] [Field F] [Algebra k F],
-~~~
+- $( x : F )$
+
+The conclusion is
+
+$$
+x \in \mathsf{LSp} \thinspace E \leftrightarrow \mathsf{InL} \thinspace E \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_riemannRochSpace_iff_inL₂
+    (E : HDiv k F)
+    (x : F) :
+    x ∈ LSp E ↔ InL E x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BasicProperties"]
+    m1["Orders"]
+    m2["Implications"]
+    m3["RiemannRochResidueMaps"]
+    m4["PrincipalDegreeZero"]
+    m5["FunctionWithVanishing"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[CurveStatements.BasicProperties](BasicProperties.lean) · [RiemannHurwitz.Orders](../../Curves/Curves/RiemannHurwitz/Orders.lean) · [CurveStatements.Implications](Implications.lean) · [CurveStatements.RiemannRochResidueMaps](RiemannRochResidueMaps.lean) · [Curves.PrincipalDegreeZero](../Curves/PrincipalDegreeZero.lean) · [Residues.FunctionWithVanishing](../../Curves/Curves/Residues/FunctionWithVanishing.lean)
 
 ## Files here
 
@@ -70,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FunctionFields | 10 | [CurveStatements/BasicProperties](BasicProperties.lean) → [KummerCover/HurwitzGenus](../../FunctionFields/KummerCover/HurwitzGenus.lean) |
 | FundamentalGroups | 9 | [CurveStatements/TorsionAutomorphisms](TorsionAutomorphisms.lean) → [FrobeniusCocycles/PermutationZetaFunctions](../../FundamentalGroups/FrobeniusCocycles/PermutationZetaFunctions.lean) |
 | Assembly | 8 | [CurveStatements/BasicProperties](BasicProperties.lean) → [Hypotheses/Bundle](../../Assembly/Hypotheses/Bundle.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

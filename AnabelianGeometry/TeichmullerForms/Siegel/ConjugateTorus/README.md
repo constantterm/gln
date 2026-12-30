@@ -16,17 +16,50 @@ One exit from this directory is [Torsion](Torsion.lean), imported by [ProPRecipr
 
 [ConjugateTorus/Torsion](Torsion.lean) → [Motives/JacobiansTorus](../../../ProPReciprocityLaw/Motives/JacobiansTorus.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Torsion.lean](Torsion.lean#L106) at line 106
+## Statement of `exists_factor_of_mk_eq`
 
-~~~lean
-theorem exists_isConjugation (h : IsConjugate σ τ τ' u) :
-~~~
+In this directory, [ConjugateTorus.Isomorphism](Isomorphism.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [E8TensorConjugate.lean](E8TensorConjugate.lean#L70) at line 70
+- $( \mathsf{hf} : \mathbf{N1} \thinspace \tau \thinspace m \thinspace f )$
 
-~~~lean
-theorem exists_conj_e8Theta (p : ℕ) [Fact p.Prime] (h : IsConjugate σ τ τ' u) :
-~~~
+- $( h : ( z : \mathsf{Torus} \thinspace \tau ) = w )$
+
+Here $\mathbf{N1}$ denotes `IsThetaEmbedding`.
+
+The conclusion is
+
+$$
+\exists r : \mathbb{C} , \forall j , f \thinspace j \thinspace z = r \cdot f \thinspace j \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_factor_of_mk_eq
+    (hf : IsThetaEmbedding τ m f)
+    (h : (z : Torus τ) = w) :
+    ∃ r : ℂ, ∀ j, f j z = r * f j w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Embedding"]
+    m1["Isomorphism"]
+    m2["Products"]
+    m3["Torsion"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ConjugateTorus.Embedding](Embedding.lean) · [ConjugateTorus.Isomorphism](Isomorphism.lean) · [Chow.Products](../../../../AbelianVarieties/ThetaFunctions/Chow/Products.lean) · [ConjugateTorus.Torsion](Torsion.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ProPReciprocityLaw | 3 | [ConjugateTorus/Torsion](Torsion.lean) → [Varieties/Profinite](../../../ProPReciprocityLaw/Family/Varieties/Profinite.lean) |
 | ConjugateTorus.lean | 2 | [ConjugateTorus/E8TensorConjugate](E8TensorConjugate.lean) → [Siegel/ConjugateTorus](../ConjugateTorus.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

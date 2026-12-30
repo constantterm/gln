@@ -16,17 +16,52 @@ One exit from this directory is [Subquotient](Subquotient.lean), imported by [Ha
 
 [Limits/Subquotient](Subquotient.lean) → [OrthogonalCopies/Main](../Main.lean) → … 3 modules … → [Results/Definitions](../../../../../Results/Definitions.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Subquotient.lean](Subquotient.lean#L155) at line 155
+## Statement of `keepers_graph`
 
-~~~lean
-theorem exists_action {H : Heights K L} {S : Subquot L α} [Degrees S.lin] {H' : Heights K S.lin}
-~~~
+In this directory, [Limits.Constants](Constants.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L63) at line 63
+- $\lbrace G \thinspace b \rbrace$
 
-~~~lean
-theorem exists_copies (h : ∀ (n : ℕ), ∀ ε > 0, ∃ (L : Lin) (_ : Ranked L) (_ : Complete L) (_ : Degrees L) (H : Heights K L)
-~~~
+- $( g : \mathsf{IsGraph} \thinspace G \thinspace a )$
+
+Here $\mathbf{N1}$ denotes `stabilizerSubring`.
+
+The conclusion is
+
+$$
+b \in \mathbf{N1} \thinspace G \leftrightarrow \mathsf{Commute} \thinspace a \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem keepers_graph
+    {G b}
+    (g : IsGraph G a) :
+    b ∈ stabilizerSubring G ↔ Commute a b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Constants"]
+    m2["SitePermutations"]
+    m3["Subquotient"]
+    m4["Limit"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[NeutralFlag.Defs](../../NeutralFlag/Defs.lean) · [Limits.Constants](Constants.lean) · [ChargedBits.SitePermutations](../../../../Foundations/ChargedBits/SitePermutations.lean) · [Limits.Subquotient](Subquotient.lean) · [Limits.Limit](Limit.lean)
 
 ## Files here
 
@@ -60,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 2 | [Limits/Main](Main.lean) → [OrthogonalCopies/Main](../Main.lean) |
 | Ramanujan | 1 | [Limits/DirectSum](DirectSum.lean) → [HardFields/SumOfCopies](../../../../Ramanujan/HardFields/SumOfCopies.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

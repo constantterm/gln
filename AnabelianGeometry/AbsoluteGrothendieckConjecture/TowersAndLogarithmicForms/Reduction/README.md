@@ -16,17 +16,49 @@ One exit from this directory is [Lemmas](Lemmas.lean), imported by [CompleteCurv
 
 [Reduction/Lemmas](Lemmas.lean) → [WeightOneInjectivity/Reduction](../../CompleteCurvesLocal/WeightOneInjectivity/Reduction.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Lemmas.lean](Lemmas.lean#L100) at line 100
+## Statement of `mem_cyc_self₂`
 
-~~~lean
-theorem hom_conj_invariant {V : Subgroup F} {φ : V → ℂ_[p]} (hφ : isContinuousHomToCp p V φ) (a b : V) : φ (a * b * a⁻¹) = φ b := by
-~~~
+In this directory, [Reduction.Lemmas](Lemmas.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L12) at line 12
+- $( a : F )$
 
-~~~lean
-theorem red_main (hEx : GenusZeroDataExist p) : ReductionStatement p := by
-~~~
+The conclusion is
+
+$$
+a \in \mathsf{Cyc} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_cyc_self₂
+    (a : F) :
+    a ∈ Cyc a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InertiaReduction"]
+    m1["Lemmas"]
+    m2["CappedGroupStatements"]
+    m3["CuspClassCount"]
+    m4["Main"]
+    m5["Reduction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ClosedSurfaceGroups.InertiaReduction](../../ClosedSurfaceGroups/InertiaReduction.lean) · [Reduction.Lemmas](Lemmas.lean) · [TowersAndLogarithmicForms.CappedGroupStatements](../CappedGroupStatements.lean) · [CappedGroupWeights.CuspClassCount](../../GenusZeroAndOpenSubgroups/CappedGroupWeights/CuspClassCount.lean) · [Reduction.Main](Main.lean) · [WeightOneInjectivity.Reduction](../../CompleteCurvesLocal/WeightOneInjectivity/Reduction.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DensityOnePlaces | 1 | [Reduction/Lemmas](Lemmas.lean) → [WeightOneForms/FormOnCurve](../../DensityOnePlaces/WeightOneForms/FormOnCurve.lean) |
 | GenusBound | 1 | [Reduction/Lemmas](Lemmas.lean) → [MultiplicityOne/WeightOneCoordinates](../../GenusBound/MultiplicityOne/WeightOneCoordinates.lean) |
 | Main.lean | 1 | [Reduction/Main](Main.lean) → [TowersAndLogarithmicForms/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

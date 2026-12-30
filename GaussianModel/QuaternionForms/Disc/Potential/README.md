@@ -16,17 +16,45 @@ One exit from this directory is [Theorems](Theorems.lean), imported by [Disc/Cha
 
 [Potential/Theorems](Theorems.lean) → [ChangeOfGroup/Theorems](../ChangeOfGroup/Theorems.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Variables.lean](Variables.lean#L56) at line 56
+## Statement of `Test.le`
 
-~~~lean
-theorem mem_space {y p} : p ∈ V.space y ↔ p.comap V.alg = y ∧ ∀ i, 0 < (V.var i).depthAt p := .rfl
-~~~
+In this directory, [Potential.ProperFunctions](ProperFunctions.lean#L79) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Translation.lean](Translation.lean#L133) at line 133
+- $( h : \mathsf{Test} \thinspace y \thinspace V \thinspace N \thinspace \psi )$
 
-~~~lean
-theorem gauss_move (h : 0 < s) : (Δ.gauss V y s).map (Pt.comap (V.move S fun _ => σ)) = Δ.gauss V y (expo σ * s) := by
-~~~
+The conclusion is
+
+$$
+\exists C \gt ( 0 : \mathbb{R}_{\ge 0} ) , \forall p \in V . \mathsf{space} \thinspace y , \psi \thinspace p \le C \cdot \mathsf{min} \thinspace ( V . t \thinspace p ) \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Test.le
+    (h : Test y V N ψ) :
+    ∃ C > (0 : ℝ≥0), ∀ p ∈ V.space y, ψ p ≤ C * min (V.t p) 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Mass"]
+    m1["ProperFunctions"]
+    m2["RieszMeasure"]
+    m3["Reciprocity"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Potential.Mass](Mass.lean) · [Potential.ProperFunctions](ProperFunctions.lean) · [Potential.RieszMeasure](RieszMeasure.lean) · [Potential.Reciprocity](Reciprocity.lean)
 
 ## Files here
 
@@ -69,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ChangeOfGroup | 1 | [Potential/Theorems](Theorems.lean) → [ChangeOfGroup/Theorems](../ChangeOfGroup/Theorems.lean) |
 | Curve | 1 | [Potential/Variables](Variables.lean) → [Curve/Variety](../Curve/Variety.lean) |
 | Tree | 1 | [Potential/Theorems](Theorems.lean) → [Tree/GenericPoints](../../Tree/GenericPoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

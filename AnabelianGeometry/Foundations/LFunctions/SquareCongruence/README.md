@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Functio
 
 [SquareCongruence/Main](Main.lean) → [FunctionalEquation/Part04](../../Assembly/FunctionalEquation/Part04.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L18) at line 18
+## Statement of `completeHomogeneous_pair_zero`
 
-~~~lean
-theorem twistedLFunctionPolynomial_of_rationality_of_chebotarev (hX : LratX) (hCheb : PoleCheb) (hCF : HeckeCharacterHasGaloisCharacter) (hHKr : HeckeLFunctionRoots) (hEul : EulerProductCoefficientIdent…
-~~~
+In this directory, [SquareCongruence.CompleteHomogeneous](CompleteHomogeneous.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NormBounds.lean](NormBounds.lean#L77) at line 77
+- $\lbrace R : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem ellAdicAlgClosure_norm_prime_pos (l : ℕ) [Fact l.Prime] : 0 < ‖(l : EllAdicAlgClosure l)‖ := by
-~~~
+- $[ \mathsf{CommRing} \thinspace R ]$
+
+- $( a \thinspace b : R )$
+
+The conclusion is
+
+$$
+\mathsf{hC} \thinspace ( \lbrace a , b \rbrace : \mathsf{Multiset} \thinspace R ) \thinspace 0 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem completeHomogeneous_pair_zero
+    {R : Type}
+    [CommRing R]
+    (a b : R) :
+    hC ({a, b} : Multiset R) 0 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HeckeCharacters"]
+    m1["CompleteHomogeneous"]
+    m2["TwistedCongruence"]
+    m3["TraceCongruence"]
+    m4["CoefficientCongruences"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[FunctionFieldIdeles.HeckeCharacters](../../Adeles/FunctionFieldIdeles/HeckeCharacters.lean) · [SquareCongruence.CompleteHomogeneous](CompleteHomogeneous.lean) · [SquareCongruence.TwistedCongruence](TwistedCongruence.lean) · [SquareCongruence.TraceCongruence](TraceCongruence.lean) · [SquareCongruence.CoefficientCongruences](CoefficientCongruences.lean)
 
 ## Files here
 
@@ -67,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 3 | [SquareCongruence/NormBounds](NormBounds.lean) → [DualInvariants/Reduction](../../GaloisRepresentations/DualInvariants/Reduction.lean) |
 | Poles | 3 | [SquareCongruence/RootPowerSums](RootPowerSums.lean) → [Poles/LocalFactors](../Poles/LocalFactors.lean) |
 | Assembly | 1 | [SquareCongruence/Main](Main.lean) → [FunctionalEquation/Part04](../../Assembly/FunctionalEquation/Part04.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

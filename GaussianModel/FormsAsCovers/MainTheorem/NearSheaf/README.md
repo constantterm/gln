@@ -16,17 +16,50 @@ One exit from this directory is [Frame/Main](Frame/Main.lean), imported by [Main
 
 [Frame/Main](Frame/Main.lean) → [MainTheorem/FilteredMeans](../MainTheorem/FilteredMeans.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Frame/Main.lean](Frame/Main.lean#L171) at line 171
+## Statement of `exists_central`
 
-~~~lean
-theorem exists_signals : ∀ᶠ C : Choices G in choices G, ∀ [C.HasGrids], C.IsUncorrelated → ∃ Φ : ℝ → ℝ, Continuous Φ ∧ HasCompactSupport Φ ∧ ∫ t, Φ t = 1 ∧ ∀ A : C.FilterPositions,
-~~~
+In this subtree, [Moments.FarClasses](Moments/FarClasses.lean#L71) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SecondLift/RegularKernel.lean](SecondLift/RegularKernel.lean#L77) at line 77
+- $\lbrace g \rbrace$
 
-~~~lean
-theorem Kernels.exists_columns (odd : ∀ {x}, Lies (.range GaussianFoundations.TestsBoundedBy.odd) x → Lies (.range GaussianFoundations.TestsBoundedBy.odd) (T x)) (a) :
-~~~
+- $( \mathsf{ne} : \varphi \thinspace g \ne 0 )$
+
+The conclusion is
+
+$$
+\exists x , \varphi \thinspace x \ne 0 \land \mathsf{detPos} \thinspace x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_central
+    {g}
+    (ne : φ g ≠ 0) :
+    ∃ x, φ x ≠ 0 ∧ detPos x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SecondMoment"]
+    m1["FarClasses"]
+    m2["InvariantMeasure"]
+    m3["Support"]
+    m4["NarrowWideBands"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Moments.SecondMoment](Moments/SecondMoment.lean) · [Moments.FarClasses](Moments/FarClasses.lean) · [CuspForms.InvariantMeasure](../../../AllRanks/CuspForms/InvariantMeasure.lean) · [FirstMoment.Support](FirstMoment/Support.lean) · [FarTests.NarrowWideBands](../Fibres/FarTests/NarrowWideBands.lean)
 
 ## Subdirectories
 
@@ -65,5 +98,3 @@ theorem Kernels.exists_columns (odd : ∀ {x}, Lies (.range GaussianFoundations.
 | Products | 5 | [SecondLift/RegularKernel](SecondLift/RegularKernel.lean) → [Products/Main](../Products/Main.lean) |
 | Fibres | 4 | [Moments/FarClasses](Moments/FarClasses.lean) → [FarTests/NarrowWideBands](../Fibres/FarTests/NarrowWideBands.lean) |
 | Robustness | 3 | [Frame/PolytopeVolumeRatio](Frame/PolytopeVolumeRatio.lean) → [Assembly/EventualStepPolytopes](../Robustness/QuotientComparison/Assembly/EventualStepPolytopes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

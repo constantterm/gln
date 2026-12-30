@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [Induction/Main](Main.lean) → [LocalFactors/ExactInduction](../ExactInduction.lean) → … 15 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L63) at line 63
+## Statement of `root_add`
 
-~~~lean
-theorem InductionHypotheses.exactM (kit : InductionHypotheses) : ArtinGalois.ZZ.ExactM := by
-~~~
+In this directory, [Induction.RootNumbers](RootNumbers.lean#L98) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FactorsOfInduction.lean](FactorsOfInduction.lean#L82) at line 82
+- $( h : \mathsf{Ch} \thinspace x \thinspace \theta )$
 
-~~~lean
-theorem InductionHypotheses.exact : ∑ i, (M i).f.n = Module.finrank F K * N.f.n ∧
-~~~
+- $( k : \mathsf{Ch} \thinspace x \thinspace \eta )$
+
+The conclusion is
+
+$$
+\mathsf{root} \thinspace \psi \thinspace ( \theta + \eta ) = \mathsf{root} \thinspace \psi \thinspace \theta \cdot \mathsf{root} \thinspace \psi \thinspace \eta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem root_add
+    (h : Ch x θ)
+    (k : Ch x η) :
+    root ψ (θ + η) = root ψ θ * root ψ η
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Local"]
+    m1["RootNumbers"]
+    m2["Part02"]
+    m3["LanglandsConstant"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CyclicExtensions.Local](../../../CharacterMainConjecture/Zeta/CyclicExtensions/Local.lean) · [Induction.RootNumbers](RootNumbers.lean) · [LocalLanglands.Part02](../../../../../Functoriality/Statements/Assembly/LocalLanglands/Part02.lean) · [Induction.LanglandsConstant](LanglandsConstant.lean)
 
 ## Files here
 
@@ -61,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ExactInduction.lean | 1 | [Induction/Main](Main.lean) → [LocalFactors/ExactInduction](../ExactInduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [TheoremsPart02](TheoremsPart02.lean), imported 
 
 [Equation/TheoremsPart02](TheoremsPart02.lean) → [ChangeOfGroup/Zeros](../ChangeOfGroup/Zeros.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L214) at line 214
+## Statement of `block_span`
 
-~~~lean
-theorem spans_mul (h : Δ.Spans P a) (k : Δ.Spans Q b) : Δ.Spans (P + Q) (a * b) := by
-~~~
+In this directory, [Equation.RankOneLattices](RankOneLattices.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Cokernel.lean](Cokernel.lean#L147) at line 147
+- $( h : \mathsf{IsBlock} \thinspace C \thinspace I \thinspace q \thinspace b )$
 
-~~~lean
-theorem len_eq (r : ‖q‖ = β.mass) (small : β.adj.mass ≤ 1) (k : a ⫫ Δ.frames) :
-~~~
+- $( z : Z )$
+
+The conclusion is
+
+$$
+\exists r , z - b \cdot C \thinspace r \in I
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem block_span
+    (h : IsBlock C I q b)
+    (z : Z) :
+    ∃ r, z - b * C r ∈ I
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["RankOneLattices"]
+    m2["Basic"]
+    m3["Jet"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Equation.Defs](Defs.lean) · [Equation.RankOneLattices](RankOneLattices.lean) · [Equation.Basic](Basic.lean) · [Equation.Jet](Jet.lean)
 
 ## Files here
 
@@ -67,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GreenMeasure | 1 | [Equation/TheoremsPart02](TheoremsPart02.lean) → [GreenMeasure/Comparison](../GreenMeasure/Comparison.lean) |
 | Potential | 1 | [Equation/TheoremsPart02](TheoremsPart02.lean) → [Potential/Harnack](../Potential/Harnack.lean) |
 | Stepanov | 1 | [Equation/Theorems](Theorems.lean) → [Stepanov/Vandermonde](../../Stepanov/Vandermonde.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

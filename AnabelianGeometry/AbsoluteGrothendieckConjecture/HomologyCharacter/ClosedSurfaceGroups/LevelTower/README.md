@@ -16,17 +16,49 @@ One exit from this directory is [Statement](Statement.lean), imported by [Closed
 
 [LevelTower/Statement](Statement.lean) → [TowerPoints/Assembly](../TowerPoints/Assembly.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L1050) at line 1050
+## Statement of `chainSubgroup_succ_le`
 
-~~~lean
-structure In : Prop where
-~~~
+In this directory, [LevelTower.FormDetection](FormDetection.lean#L822) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClassFromTower.lean](ClassFromTower.lean#L1464) at line 1464
+- $( l : \mathbb{N} )$
 
-~~~lean
-theorem visibleClassFromTower_of_inputs (hI : In p) : LevelTowerBasics.VisibleClassFromTower p := by
-~~~
+The conclusion is
+
+$$
+S . V \thinspace ( l + 1 ) \le S . V \thinspace l
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem chainSubgroup_succ_le
+    (l : ℕ) :
+    S.V (l + 1) ≤ S.V l
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["FormDetection"]
+    m2["Decomposition"]
+    m3["CompleteCurves.Main"]
+    m4["LevelTower.Main"]
+    m5["DiagonalBound"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LevelTower.Statement](Statement.lean) · [LevelTower.FormDetection](FormDetection.lean) · [LevelTower.Decomposition](Decomposition.lean) · [CompleteCurves.Main](../CompleteCurves/Main.lean) · [LevelTower.Main](Main.lean) · [LevelTower.DiagonalBound](DiagonalBound.lean)
 
 ## Files here
 
@@ -81,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ChainStabilisers | 7 | [LevelTower/DiagonalBound](DiagonalBound.lean) → [ChainStabilisers/Procyclic](../ChainStabilisers/Procyclic.lean) |
 | TowerPoints | 7 | [LevelTower/ClassFromTower](ClassFromTower.lean) → [TowerPoints/TowerExistence](../TowerPoints/TowerExistence.lean) |
 | LimitForm | 6 | [LevelTower/NormalisedPoint](NormalisedPoint.lean) → [LimitForm/Hyperplanes](../LimitForm/Hyperplanes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

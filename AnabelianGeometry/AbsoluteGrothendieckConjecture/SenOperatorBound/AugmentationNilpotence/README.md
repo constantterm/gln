@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [AugmentationNilpotence/Main](Main.lean) → [SenOperatorBound/Bound](../Bound.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `G_rid`
 
-~~~lean
-theorem augmentationPowerInclusion_holds (p : ℕ) [Fact p.Prime] : AugmentationPowerInclusion p := by
-~~~
+In this directory, [AugmentationNilpotence.AugmentationPowers](AugmentationPowers.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IndexPrimePower.lean](IndexPrimePower.lean#L8) at line 8
+- $( W : \mathsf{Subgroup} \thinspace F )$
 
-~~~lean
-theorem exists_augmentationSpan_top_pow_le_of_index (p : ℕ) [Fact p.Prime] (V : Subgroup F) [V.Normal] (e : ℕ) (hidx : V.index = p ^ e) :
-~~~
+- $( n : \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `augmentationSpan`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace W \thinspace n \cdot \top \le \mathbf{N1} \thinspace W \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem G_rid
+    (W : Subgroup F)
+    (n : ℕ) :
+    augmentationSpan W n * ⊤ ≤ augmentationSpan W n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["AugmentationPowers"]
+    m2["PrimePowerDivisibility"]
+    m3["ReductionKernel"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[AugmentationNilpotence.Basic](Basic.lean) · [AugmentationNilpotence.AugmentationPowers](AugmentationPowers.lean) · [AugmentationNilpotence.PrimePowerDivisibility](PrimePowerDivisibility.lean) · [AugmentationNilpotence.ReductionKernel](ReductionKernel.lean)
 
 ## Files here
 
@@ -60,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Bound.lean | 1 | [AugmentationNilpotence/Main](Main.lean) → [SenOperatorBound/Bound](../Bound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

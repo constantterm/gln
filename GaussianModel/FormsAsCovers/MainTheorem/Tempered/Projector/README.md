@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [MainTheorem/Temp
 
 [Projector/Main](Main.lean) → [Tempered/Main](../Main.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L207) at line 207
+## Statement of `leafy_right`
 
-~~~lean
-theorem projects : Projects σ μ := by
-~~~
+In this directory, [Projector.CasimirPolynomials](CasimirPolynomials.lean#L98) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Frames.lean](Frames.lean#L129) at line 129
+- $( e \thinspace a \thinspace b )$
 
-~~~lean
-theorem bd_lat' (j) : Bd fun a : Datum k H => lat' a j := fun i => by
-~~~
+- $\lbrace X \rbrace$
+
+The conclusion is
+
+$$
+X \in \mathsf{leafy} \thinspace n \to \mathsf{rightD} \thinspace e \thinspace a \thinspace b \thinspace X \in \mathsf{leafy} \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem leafy_right
+    (e a b)
+    {X} :
+    X ∈ leafy n → rightD e a b X ∈ leafy n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HighestWeight"]
+    m1["CasimirPolynomials"]
+    m2["FixedPeriods"]
+    m3["BlockAction"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Projector.HighestWeight](HighestWeight.lean) · [Projector.CasimirPolynomials](CasimirPolynomials.lean) · [Projector.FixedPeriods](FixedPeriods.lean) · [Projector.BlockAction](BlockAction.lean)
 
 ## Files here
 
@@ -69,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 1 | [Projector/Main](Main.lean) → [Tempered/Main](../Main.lean) |
 | NewtonSeries | 1 | [Projector/Frames](Frames.lean) → [NewtonSeries/RightDerivatives](../NewtonSeries/RightDerivatives.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

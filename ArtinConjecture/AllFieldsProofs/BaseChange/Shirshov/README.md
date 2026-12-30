@@ -16,17 +16,49 @@ One exit from this directory is [Trace](Trace.lean), imported by [EisensteinDivi
 
 [Shirshov/Trace](Trace.lean) → [Ladder/Shirshov](../../../AllFields/EisensteinDivisor/Ladder/Shirshov.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Trace.lean](Trace.lean#L21) at line 21
+## Statement of `Blk.last`
 
-~~~lean
-theorem trace_mem (r N : ℕ) : ∃ L : ℕ, ∀ {R : Type} [CommRing R]
-~~~
+In this directory, [Shirshov.Lemmas](Lemmas.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Lemmas.lean](Lemmas.lean#L506) at line 506
+- $\lbrace x : \alpha \rbrace$
 
-~~~lean
-theorem shirshov (r N m : ℕ) : ∃ L : ℕ, ∀ w : List (Fin r), L ≤ w.length →
-~~~
+- $\lbrace t : \mathsf{List} \thinspace \alpha \rbrace$
+
+- $( h : \mathsf{Blk} \thinspace x \thinspace t )$
+
+The conclusion is
+
+$$
+\exists y \thinspace c , x \lt y \land t = y : : c + + [ x ]
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Blk.last
+    {x : α}
+    {t : List α}
+    (h : Blk x t) :
+    ∃ y c, x < y ∧ t = y :: c ++ [x]
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["Trace"]
+    m2["Shirshov"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[Shirshov.Lemmas](Lemmas.lean) · [Shirshov.Trace](Trace.lean) · [Ladder.Shirshov](../../../AllFields/EisensteinDivisor/Ladder/Shirshov.lean)
 
 ## Files here
 
@@ -44,5 +76,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [Shirshov/Trace](Trace.lean) → [Ladder/Shirshov](../../../AllFields/EisensteinDivisor/Ladder/Shirshov.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [BraidRelations](BraidRelations.lean), imported 
 
 [ParahoricProjections/BraidRelations](BraidRelations.lean) → [TwistedTraceFormula/SplitPlaceTypes](../../TraceFormula/TwistedTraceFormula/SplitPlaceTypes.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BraidRelations.lean](BraidRelations.lean#L172) at line 172
+## Statement of `cases_mul`
 
-~~~lean
-theorem s_braid (k : Type) [Field k] [NumberField k] [GeneralLinearForms.RankinSelbergDefinitions.AdeleTopologyProperties k] : St_braid k := fun v m he hm => by
-~~~
+In this directory, [ParahoricProjections.BraidParahoricCosets](BraidParahoricCosets.lean#L127) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AdjointOperator.lean](AdjointOperator.lean#L129) at line 129
+- $( j : \mathbb{Z} )$
 
-~~~lean
-theorem s_op (k : Type) [Field k] [NumberField k] [AdeleTopologyProperties k] (hb : St_braid k) (hn : St_norm k) (hA : St_supA k) (hB : St_supB k) : St_op k := by
-~~~
+- $( m : \mathbb{N} )$
+
+The conclusion is
+
+$$
+j \cdot m \le - m \lor j \cdot m = 0 \lor j \cdot m = m \lor 2 \cdot m \le j \cdot m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cases_mul
+    (j : ℤ)
+    (m : ℕ) :
+    j * m ≤ -m ∨ j * m = 0 ∨ j * m = m ∨ 2 * m ≤ j * m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProjectionLayers"]
+    m1["BraidParahoricCosets"]
+    m2["ResidueField"]
+    m3["EisensteinCosets"]
+    m4["BraidRelations"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ParahoricProjections.ProjectionLayers](ProjectionLayers.lean) · [ParahoricProjections.BraidParahoricCosets](BraidParahoricCosets.lean) · [FinitePlaces.ResidueField](../../../Proofs/FinitePlaces/ResidueField.lean) · [IwahoriSubgroup.EisensteinCosets](../IwahoriSubgroup/EisensteinCosets.lean) · [ParahoricProjections.BraidRelations](BraidRelations.lean)
 
 ## Files here
 
@@ -61,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 3 | [ParahoricProjections/AdjointOperator](AdjointOperator.lean) → [SteinbergConverse/Main](../../AutomorphicForms/SteinbergConverse/Main.lean) |
 | LFunctions | 1 | [ParahoricProjections/BraidRelations](BraidRelations.lean) → [SupercuspidalConverse/FromFourSteps](../../LFunctions/SupercuspidalConverse/FromFourSteps.lean) |
 | TraceFormula | 1 | [ParahoricProjections/BraidRelations](BraidRelations.lean) → [TwistedTraceFormula/SplitPlaceTypes](../../TraceFormula/TwistedTraceFormula/SplitPlaceTypes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

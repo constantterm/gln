@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/MeanV
 
 [Insertion/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L235) at line 235
+## Statement of `one_mem_len`
 
-~~~lean
-theorem ArtinGalois.AuxiliaryFactorMean.iAsm_holds : ArtinGalois.AuxiliaryFactorMean.InsertionAssembly := ArtinGaloisProofs.LegInsertion.insertion_assembly
-~~~
+In this directory, [Insertion.TruncationLength](TruncationLength.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TruncatedSeries.lean](TruncatedSeries.lean#L5) at line 5
+- $( \mathsf{hA3} : W . \mathsf{A3} \thinspace c )$
 
-~~~lean
-theorem ArtinGalois.AuxiliaryFactorMean.legCutAsLineIntegral_holds : ArtinGalois.AuxiliaryFactorMean.LegCutAsLineIntegral := ArtinGaloisProofs.LegCutIntegral.main ArtinGalois.MeanValueTheory.basicEstima…
-~~~
+The conclusion is
+
+$$
+( 1 : W . \mathsf{Pt} \thinspace i \to \mathbb{C} ) \in W . \mathsf{Len} \thinspace i \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_mem_len
+    (hA3 : W.A3 c) :
+    (1 : W.Pt i → ℂ) ∈ W.Len i 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SeriesValue"]
+    m1["TruncationLength"]
+    m2["NormBound"]
+    m3["TruncatedSeriesBound"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Insertion.SeriesValue](SeriesValue.lean) · [Insertion.TruncationLength](TruncationLength.lean) · [Insertion.NormBound](NormBound.lean) · [Insertion.TruncatedSeriesBound](TruncatedSeriesBound.lean)
 
 ## Files here
 
@@ -72,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MeanValues | 2 | [Insertion/Statement](Statement.lean) → [MeanValues/CrossPairing](../MeanValues/CrossPairing.lean) |
 | AuxiliaryIntegrals | 1 | [Insertion/Statement](Statement.lean) → [AuxiliaryIntegrals/Linearity](../AuxiliaryIntegrals/Linearity.lean) |
 | IntegralInterchange | 1 | [Insertion/Statement](Statement.lean) → [IntegralInterchange/UniformNormBound](../IntegralInterchange/UniformNormBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

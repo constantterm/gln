@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Topology/Relativ
 
 [SortingHomotopy/Main](Main.lean) → [RelativeChains/Assembly](../../Topology/RelativeChains/Assembly.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `face_cons_zero`
 
-~~~lean
-theorem ArtinGalois.SmallRelativeCycleSubdivision.sorting_homotopy_holds : ArtinGalois.SmallRelativeCycleSubdivision.PrismSorting := by
-~~~
+In this directory, [SortingHomotopy.Coboundary](Coboundary.lean#L113) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Equivariant.lean](Equivariant.lean#L27) at line 27
+- $\lbrace k : \mathbb{N} \rbrace$
 
-~~~lean
-theorem core (Z G : Type) (act : G → Z → Z) (n : ℕ) (T : Set (Fin (n + 1) → Z)) (φ : Z → Z) (ty : Z → Fin (n + 1))
-~~~
+- $( c : Z )$
+
+- $( t : \mathsf{Fin} \thinspace ( k + 1 ) \to Z )$
+
+The conclusion is
+
+$$
+( \mathsf{Fin} . \mathsf{cons} \thinspace c \thinspace t : \mathsf{Fin} \thinspace ( k + 2 ) \to Z ) \thinspace \circ ( 0 : \mathsf{Fin} \thinspace ( k + 2 ) ) . \mathsf{succAbove} = t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem face_cons_zero
+    {k : ℕ}
+    (c : Z)
+    (t : Fin (k + 1) → Z) :
+    (Fin.cons c t : Fin (k + 2) → Z) ∘ (0 : Fin (k + 2)).succAbove = t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Coboundary"]
+    m1["SortingChainMap"]
+    m2["ConeHomotopy"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[SortingHomotopy.Coboundary](Coboundary.lean) · [SortingHomotopy.SortingChainMap](SortingChainMap.lean) · [SortingHomotopy.ConeHomotopy](ConeHomotopy.lean)
 
 ## Files here
 
@@ -55,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Topology | 1 | [SortingHomotopy/Main](Main.lean) → [RelativeChains/Assembly](../../Topology/RelativeChains/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

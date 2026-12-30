@@ -16,17 +16,49 @@ One exit from this directory is [MovingConstants](MovingConstants.lean), importe
 
 [Cover/MovingConstants](MovingConstants.lean) → [Loss/CommonField](../../Loss/CommonField.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [MovingConstants.lean](MovingConstants.lean#L69) at line 69
+## Statement of `exists_root`
 
-~~~lean
-theorem exists_moving {x : S} (hℓ : (ℓ : S) ≠ 0) (hx : x ≠ 0) {H₀ : Subgroup (GalK ℚ_[ℓ])}
-~~~
+In this directory, [Cover.RingOfCovers](RingOfCovers.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteCover.lean](FiniteCover.lean#L67) at line 67
+- $\lbrace P : R [ X ] \rbrace$
 
-~~~lean
-theorem HasWeightsIn.exists_cover (h : HasWeightsIn ρ w) (cont : Continuous ρ) (pos : 0 < w) :
-~~~
+- $( \mathsf{monic} : P . \mathsf{Monic} )$
+
+- $( \mathsf{pos} : P . \mathsf{natDegree} \ne 0 )$
+
+The conclusion is
+
+$$
+\exists a , P . \mathsf{eval} \thinspace a = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_root
+    {P : R[X]}
+    (monic : P.Monic)
+    (pos : P.natDegree ≠ 0) :
+    ∃ a, P.eval a = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RingOfCovers"]
+    m1["Uniformiser"]
+    m2["MovingConstants"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[Cover.RingOfCovers](RingOfCovers.lean) · [Cover.Uniformiser](Uniformiser.lean) · [Cover.MovingConstants](MovingConstants.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Jets | 1 | [Cover/FiniteCover](FiniteCover.lean) → [Jets/SmallerDisc](../Jets/SmallerDisc.lean) |
 | Loss | 1 | [Cover/MovingConstants](MovingConstants.lean) → [Loss/CommonField](../../Loss/CommonField.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Statements/ThetaModel](Statements/ThetaModel.le
 
 [Statements/ThetaModel](Statements/ThetaModel.lean) → [HeightBound/Defs](../HeightBound/Defs.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statements/ThetaModel.lean](Statements/ThetaModel.lean#L122) at line 122
+## Statement of `mem_anticommuting_iff`
 
-~~~lean
-theorem conn_and_M2_and_M0c_of_parts (gal : GaloisMarkingComposition) (lvl : GoodLevelExists) (a2 : SiegelZilberPink.A2) (a7 : A7) (loc : PropernessOffBoundary) (u1 : U1) (j1 : J1) (j2 : J2)
-~~~
+In this subtree, [LieAlgebra.AnticommutingIdeal](Lemmas/LieAlgebra/AnticommutingIdeal.lean#L12) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ThetaModel/ExponentialSums.lean](ThetaModel/ExponentialSums.lean#L128) at line 128
+- $\lbrace J \thinspace a : \mathsf{Mat} \thinspace g \thinspace \mathbb{R} \rbrace$
 
-~~~lean
-theorem analyticAt_exponential_sum : M0a := by
-~~~
+The conclusion is
+
+$$
+a \in \mathsf{pp} \thinspace J \leftrightarrow a \cdot J + J \cdot a = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mem_anticommuting_iff
+    {J a : Mat g ℝ} :
+    a ∈ pp J ↔ a * J + J * a = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part02"]
+    m1["AnticommutingIdeal"]
+    m2["Assembly.Main"]
+    m3["OptimalSubvarieties.Main"]
+    m4["GeometricDefs"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Statements.Part02](Statements/Part02.lean) · [LieAlgebra.AnticommutingIdeal](Lemmas/LieAlgebra/AnticommutingIdeal.lean) · [Assembly.Main](../Assembly/Main.lean) · [OptimalSubvarieties.Main](../../SiegelEffective/OptimalSubvarieties/Main.lean) · [HeightBound.GeometricDefs](../HeightBound/GeometricDefs.lean)
 
 ## Subdirectories
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeightBound | 2 | [Statements/ThetaModel](Statements/ThetaModel.lean) → [HeightBound/Defs](../HeightBound/Defs.lean) |
 | Shimura | 2 | [AxSchanuel/Defs](Defs.lean) → [Analysis/Statements](../../Shimura/Analysis/Statements.lean) |
 | UniversalFamily | 2 | [Statements/Part06](Statements/Part06.lean) → [CoversAndMonodromy/Connectedness](../../UniversalFamily/CoversAndMonodromy/Connectedness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

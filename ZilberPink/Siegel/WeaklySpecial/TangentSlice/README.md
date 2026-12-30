@@ -16,17 +16,49 @@ One exit from this directory is [HodgeFrame](HodgeFrame.lean), imported by [Sieg
 
 [TangentSlice/HodgeFrame](HodgeFrame.lean) → [WeaklySpecial/TangentSlice](../TangentSlice.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HodgeFrame.lean](HodgeFrame.lean#L168) at line 168
+## Statement of `xi_add`
 
-~~~lean
-theorem xi_smul (τ s : Pt g) (c : ℂ) : xi τ (c • s) = c • xi τ s := by
-~~~
+In this directory, [TangentSlice.HodgeFrame](HodgeFrame.lean#L165) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Intertwining.lean](Intertwining.lean#L49) at line 49
+- $( \tau \thinspace s \thinspace t : \mathsf{Pt} \thinspace g )$
 
-~~~lean
-theorem complexStructure_siegelChartInverse_mul {τ₀ : Pt g} (h : τ₀ ∈ siegel g) {s : Pt g} (hs : s ∈ disc τ₀) :
-~~~
+The conclusion is
+
+$$
+\mathsf{xi} \thinspace \tau \thinspace ( s + t ) = \mathsf{xi} \thinspace \tau \thinspace s + \mathsf{xi} \thinspace \tau \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem xi_add
+    (τ s t : Pt g) :
+    xi τ (s + t) = xi τ s + xi τ t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ComplexStructure"]
+    m1["HodgeFrame"]
+    m2["LieAlgebraStatements"]
+    m3["Intertwining"]
+    m4["PositiveForm"]
+    m5["SliceRank"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[WeaklySpecial.ComplexStructure](../ComplexStructure.lean) · [TangentSlice.HodgeFrame](HodgeFrame.lean) · [Siegel.LieAlgebraStatements](../../LieAlgebraStatements.lean) · [TangentSlice.Intertwining](Intertwining.lean) · [TangentSlice.PositiveForm](PositiveForm.lean) · [TangentSlice.SliceRank](SliceRank.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TangentSlice.lean | 5 | [TangentSlice/HodgeFrame](HodgeFrame.lean) → [WeaklySpecial/TangentSlice](../TangentSlice.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

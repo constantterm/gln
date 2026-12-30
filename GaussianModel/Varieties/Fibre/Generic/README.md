@@ -16,17 +16,42 @@ One exit from this directory is [SpecialCycles](SpecialCycles.lean), imported by
 
 [Generic/SpecialCycles](SpecialCycles.lean) → [Fibre/Residues](../Residues.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SpecialCycles.lean](SpecialCycles.lean#L108) at line 108
+## Statement of `mem_grid`
 
-~~~lean
-theorem exists_special [NeZero m] (X : Variety A) [Embedded X (P.power m)] [Jets.Base X] :
-~~~
+In this directory, [Generic.SolutionDimension](SolutionDimension.lean#L104) gives the following theorem. Section variables and instances remain in scope.
 
-From [Smoothing.lean](Smoothing.lean#L212) at line 212
+The conclusion is
 
-~~~lean
-theorem exists_smooth (big : (eventually_atTop.1 (meet_ofWord g moving (even g const))).choose ≤ a) : ∃ b ≥ a, ∃ w, ∀ ε > 0, ∀ᶠ T : Finset marks in atTop, ∀ᶠ t in g.filter,
-~~~
+$$
+b \in \mathsf{grid} \thinspace s \thinspace c \thinspace b \land \mathsf{up} \thinspace s \thinspace c \thinspace b \in \mathsf{grid} \thinspace s \thinspace c \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_grid :
+    b ∈ grid s c b ∧ up s c b ∈ grid s c b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SubbundleSolutions"]
+    m1["SolutionDimension"]
+    m2["Countable"]
+    m3["IntersectionNumber"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Generic.SubbundleSolutions](SubbundleSolutions.lean) · [Generic.SolutionDimension](SolutionDimension.lean) · [CycleClasses.Countable](../../CycleClasses/Countable.lean) · [Generic.IntersectionNumber](IntersectionNumber.lean)
 
 ## Files here
 
@@ -74,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LargePlace | 1 | [Generic/AlgebraicExtension](AlgebraicExtension.lean) → [LargePlace/Rank](../LargePlace/Rank.lean) |
 | PermutationGraphs.lean | 1 | [Generic/Smoothing](Smoothing.lean) → [Fibre/PermutationGraphs](../PermutationGraphs.lean) |
 | Residues.lean | 1 | [Generic/SpecialCycles](SpecialCycles.lean) → [Fibre/Residues](../Residues.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

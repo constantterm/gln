@@ -16,17 +16,47 @@ One exit from this directory is [LimitField](LimitField.lean), imported by [Patc
 
 [Conjugation/LimitField](LimitField.lean) → [PatchedChains/Conjugation](../../../PatchedComplexes/PatchedChains/Conjugation.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LimitField.lean](LimitField.lean#L47) at line 47
+## Statement of `mem_S`
 
-~~~lean
-theorem exists_stages (hg : g ∈ E.E) {E₀ : Type} [Field E₀] [NumberField E₀] [∀ m, Algebra E₀ (F.StageField m)] (ι : E₀ →+* Qb) (fix : ∀ g ∈ E.E, ∀ a, toAbsoluteGalois p g (ι a) = ι a)
-~~~
+In this directory, [Conjugation.Coefficients](Coefficients.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L129) at line 129
+- $( v )$
 
-~~~lean
-theorem equiv [NeZero N] (lev : IsLev p S) (nil : IsNilpotent (p : R)) {c : Ker N N K R} (hc : X.IsKernel c) {w} (st : KeepsKer X σ c w) {Ψ' Ψ : OrdinaryCoefficientSystem N K R W}
-~~~
+The conclusion is
+
+$$
+\mathsf{below} \thinspace ( \mathsf{gal} \thinspace K \thinspace \sigma ) \thinspace v \in S \leftrightarrow v \in S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_S
+    (v) :
+    below (gal K σ) v ∈ S ↔ v ∈ S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HeckePolynomial"]
+    m1["Coefficients"]
+    m2["GaloisAction"]
+    m3["Main"]
+    m4["LimitField"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[OrdinaryChains.HeckePolynomial](../HeckePolynomial.lean) · [Conjugation.Coefficients](Coefficients.lean) · [EquivariantOperator.GaloisAction](../../../SphereSpectrum/EquivariantOperator/GaloisAction.lean) · [Conjugation.Main](Main.lean) · [Conjugation.LimitField](LimitField.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PatchedComplexes | 2 | [Conjugation/LimitField](LimitField.lean) → [PatchedChains/Conjugation](../../../PatchedComplexes/PatchedChains/Conjugation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,56 @@ One exit from this directory is [FrameExistence](FrameExistence.lean), imported 
 
 [Excellence/FrameExistence](FrameExistence.lean) → [FixedPrimes/FamilyTheorems](../../../SolubleLayers/LinearMethod/FixedPrimes/FamilyTheorems.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FrameExistence.lean](FrameExistence.lean#L115) at line 115
+## Statement of `nat_of_le`
 
-~~~lean
-theorem r15_2aC_holds : NormalCoverEtaleStep := by
-~~~
+In this directory, [Excellence.CoheightDrop](CoheightDrop.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CompletionNormal.lean](CompletionNormal.lean#L4) at line 4
+- $\lbrace d : \mathsf{WithBot} \thinspace \mathbb{N} \infty \rbrace$
 
-~~~lean
-theorem ArtinGalois.ReciprocityTheoremAssembly.powerSeriesCompletionNormal_holds : ArtinGalois.ReciprocityTheoremAssembly.PowerSeriesCompletionNormal := by
-~~~
+- $\lbrace k : \mathbb{N} \rbrace$
+
+- $( \mathsf{h0} : d \ne \bot )$
+
+- $( h : d \le k )$
+
+The conclusion is
+
+$$
+\exists k^{\prime} : \mathbb{N} , d = k^{\prime} \land k^{\prime} \le k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nat_of_le
+    {d : WithBot ℕ∞}
+    {k : ℕ}
+    (h0 : d ≠ ⊥)
+    (h : d ≤ k) :
+    ∃ k' : ℕ, d = k' ∧ k' ≤ k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Dimension"]
+    m1["CoheightDrop"]
+    m2["NormalizationMain"]
+    m3["PowerSeriesNormalization"]
+    m4["CohenStructure"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[CohenMacaulay.Dimension](../../../SolubleLayers/Algebra/CohenMacaulay/Dimension.lean) · [Excellence.CoheightDrop](CoheightDrop.lean) · [Excellence.NormalizationMain](NormalizationMain.lean) · [Excellence.PowerSeriesNormalization](PowerSeriesNormalization.lean) · [CompleteLocalRings.CohenStructure](../../../SolubleLayers/Algebra/CompleteLocalRings/CohenStructure.lean)
 
 ## Files here
 
@@ -87,5 +126,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CompletedLocalRings | 4 | [Excellence/CompletionDefs](CompletionDefs.lean) → [CompletedLocalRings/Flat](../CompletedLocalRings/Flat.lean) |
 | RepresentationTheory | 2 | [Excellence/CompletionDefs](CompletionDefs.lean) → [PolarisedExtension/SpanningIrreducible](../../RepresentationTheory/PolarisedExtension/SpanningIrreducible.lean) |
 | Statements | 2 | [Excellence/CompletionDefs](CompletionDefs.lean) → [GaloisFamilies/GaloisSide](../../Statements/GaloisFamilies/GaloisSide.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,55 @@ One exit from this directory is [LocalExistence](LocalExistence.lean), imported 
 
 [GreenbergWiles/LocalExistence](LocalExistence.lean) → [WeightSteps/StepRing](../../Families/WeightSteps/StepRing.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalExistence.lean](LocalExistence.lean#L611) at line 611
+## Statement of `mem_Gal_adj`
 
-~~~lean
-theorem good_decompositionGroup (l : ℕ) [Fact l.Prime] (F : Fld) (T : Finset (Ideal Zb)) (c : InfinitePlace F → Gal F)
-~~~
+In this directory, [GreenbergWiles.Approximation](Approximation.lean#L177) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Approximation.lean](Approximation.lean#L364) at line 364
+- $\lbrace L : \mathsf{Fld} \rbrace$
 
-~~~lean
-lemma dvd_residueCard_sub_one_of_frobenius_mem {k : Fld} [FiniteDimensional ℚ k] {Pm : Ideal Zb} [Pm.IsMaximal] {N : ℕ} (hN : (N : Zb) ∉ Pm)
-~~~
+- $\lbrace S : \mathsf{Finset} \thinspace \mathsf{Qb} \rbrace$
+
+- $\lbrace g : G \rbrace$
+
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace ( \mathsf{adj} \thinspace L \thinspace S ) \leftrightarrow g \in \mathsf{Gal} \thinspace L \land \forall x \in S , g \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mem_Gal_adj
+    {L : Fld}
+    {S : Finset Qb}
+    {g : G} :
+    g ∈ Gal (adj L S) ↔ g ∈ Gal L ∧ ∀ x ∈ S, g x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Chebotarev"]
+    m1["Approximation"]
+    m2["ChangeOfField"]
+    m3["LocalReciprocity"]
+    m4["LocalExistence"]
+    m5["GaloisFixedElement"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Reciprocity.Chebotarev](../../../../Functoriality/SmallRank/ClassFieldTheory/Reciprocity/Chebotarev.lean) · [GreenbergWiles.Approximation](Approximation.lean) · [WeilGroup.ChangeOfField](../../../../Functoriality/SmallRank/LocalFields/WeilGroup/ChangeOfField.lean) · [ArtinMap.LocalReciprocity](../../../../Functoriality/SmallRank/ClassFieldTheory/ArtinMap/LocalReciprocity.lean) · [GreenbergWiles.LocalExistence](LocalExistence.lean) · [CentralExtensions.GaloisFixedElement](../CentralExtensions/GaloisFixedElement.lean)
 
 ## Files here
 
@@ -64,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CentralExtensions | 2 | [GreenbergWiles/Approximation](Approximation.lean) → [CentralExtensions/GaloisFixedElement](../CentralExtensions/GaloisFixedElement.lean) |
 | HeckeAlgebras | 2 | [GreenbergWiles/Approximation](Approximation.lean) → [TaylorWilesLevel/GoodPlaces](../../HeckeAlgebras/TaylorWilesLevel/GoodPlaces.lean) |
 | Families | 1 | [GreenbergWiles/LocalExistence](LocalExistence.lean) → [WeightSteps/StepRing](../../Families/WeightSteps/StepRing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

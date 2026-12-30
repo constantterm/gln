@@ -16,17 +16,51 @@ One exit from this directory is [FormVanishing](FormVanishing.lean), imported by
 
 [Splittings/FormVanishing](FormVanishing.lean) → [Assembly/Main](../Assembly/Main.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FormVanishing.lean](FormVanishing.lean#L8) at line 8
+## Statement of `comp_mem_span_of_comp_mem`
 
-~~~lean
-theorem nf_of (ko : ProPGrothendieck.MarkedExtensions₂.B.LowOrderTerms) : ProPGrothendieck.MarkedExtensions₂.B.CohomologyNotFreeAtOrigin := by
-~~~
+In this directory, [Splittings.CoboundaryWedge](CoboundaryWedge.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FreeModuleFactorization.lean](FreeModuleFactorization.lean#L109) at line 109
+- $( k : O \to O )$
 
-~~~lean
-theorem n3_of (_r0 : R0) (uf : PowerSeriesUniqueFactorization) (ev : SubstitutionsAndPoints) (zv : CocyclesFromValues) (_bc : UniversalCharacterBaseChange) (sg : SpansForUniversalCharacter) (nd : Stable…
-~~~
+- $\lbrace S : \mathsf{Set} \thinspace ( O \to K ) \rbrace$
+
+- $( h : \forall c \in S , \Gamma \thinspace \circ c \thinspace \circ k \in S )$
+
+The conclusion is
+
+$$
+\forall c \in \mathsf{span} \thinspace K \thinspace S , \Gamma \thinspace \circ c \thinspace \circ k \in \mathsf{span} \thinspace K \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem comp_mem_span_of_comp_mem
+    (k : O → O)
+    {S : Set (O → K)}
+    (h : ∀ c ∈ S, Γ ∘ c ∘ k ∈ S) :
+    ∀ c ∈ span K S, Γ ∘ c ∘ k ∈ span K S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SubquotientMaps"]
+    m1["CoboundaryWedge"]
+    m2["FreeModuleFactorization"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Splittings.SubquotientMaps](SubquotientMaps.lean) · [Splittings.CoboundaryWedge](CoboundaryWedge.lean) · [Splittings.FreeModuleFactorization](FreeModuleFactorization.lean) · [Assembly.Main](../Assembly/Main.lean)
 
 ## Files here
 
@@ -63,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 4 | [Splittings/FormVanishing](FormVanishing.lean) → [Assembly/Main](../Assembly/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

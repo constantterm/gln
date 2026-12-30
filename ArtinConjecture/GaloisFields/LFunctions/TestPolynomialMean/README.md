@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [TestPolynomialMean/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L31) at line 31
+## Statement of `cons_eq_update_cons_zero`
 
-~~~lean
-theorem j_holds : ArtinGalois.AutomorphicHeckeAnalysis.Pt.J := by
-~~~
+In this directory, [TestPolynomialMean.LineShift](LineShift.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LineIdentity.lean](LineIdentity.lean#L12) at line 12
+- $\lbrace m : \mathbb{N} \rbrace$
 
-~~~lean
-theorem lineFull : LineFull := by
-~~~
+- $( w \thinspace w_{0} : \mathbb{C} )$
+
+- $( v : \mathsf{Fin} \thinspace m \to \mathbb{C} )$
+
+The conclusion is
+
+$$
+( \mathsf{Fin} . \mathsf{cons} \thinspace w \thinspace v : \mathsf{Fin} \thinspace ( m + 1 ) \to \mathbb{C} ) = \mathsf{Function} . \mathsf{update} \thinspace ( \mathsf{Fin} . \mathsf{cons} \thinspace w_{0} \thinspace v ) \thinspace 0 \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cons_eq_update_cons_zero
+    {m : ℕ}
+    (w w₀ : ℂ)
+    (v : Fin m → ℂ) :
+    (Fin.cons w v : Fin (m + 1) → ℂ) = Function.update (Fin.cons w₀ v) 0 w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegralEstimates.<br/>LineShift"]
+    m1["TestPolynomial<br/>Mean.LineShift"]
+    m2["StripHolomorphic"]
+    m3["MultivariableStripBound"]
+    m4["GaussianWeight"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[IntegralEstimates.LineShift](../../Analysis/IntegralEstimates/LineShift.lean) · [TestPolynomialMean.LineShift](LineShift.lean) · [TestPolynomialMean.StripHolomorphic](StripHolomorphic.lean) · [IntegralEstimates.MultivariableStripBound](../../Analysis/IntegralEstimates/MultivariableStripBound.lean) · [TestPolynomialMean.GaussianWeight](GaussianWeight.lean)
 
 ## Files here
 
@@ -63,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [TestPolynomialMean/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

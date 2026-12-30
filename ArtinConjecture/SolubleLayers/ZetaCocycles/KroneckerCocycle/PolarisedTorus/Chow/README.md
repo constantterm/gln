@@ -16,17 +16,45 @@ One exit from this directory is [Part04](Part04.lean), imported by [AbelianVarie
 
 [Chow/Part04](Part04.lean) → [Algebraisation/Chow](../../../../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/Algebraisation/Chow.lean) → … 5 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Part04.lean](Part04.lean#L207) at line 207
+## Statement of `herm_lin`
 
-~~~lean
-theorem main (hΛ : IsLat Λ) (hS : Sieg Λ E) (hsep : Sep Λ E) (hb : ∀ w, 0 < w → ∀ v, ∃ θ ∈ Th Λ E w, θ v ≠ 0)
-~~~
+In this directory, [Chow.Part02](Part02.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part03.lean](Part03.lean#L208) at line 208
+- $( a : \mathsf{Fin} \thinspace g \to \mathbb{C} )$
 
-~~~lean
-theorem Sys.gen (h : Sys Λ E m s) {n : ℕ} {δ b}
-~~~
+The conclusion is
+
+$$
+\exists L : ( \mathsf{Fin} \thinspace g \to \mathbb{C} ) \to L [ \mathbb{C} ] \thinspace \mathbb{C} , \forall v , \mathsf{herm} \thinspace E \thinspace v \thinspace a = L \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem herm_lin
+    (a : Fin g → ℂ) :
+    ∃ L : (Fin g → ℂ) →L[ℂ] ℂ, ∀ v, herm E v a = L v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["Part02"]
+    m2["Part03"]
+    m3["Part04"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Chow.Part01](Part01.lean) · [Chow.Part02](Part02.lean) · [Chow.Part03](Part03.lean) · [Chow.Part04](Part04.lean)
 
 ## Files here
 
@@ -56,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Motives | 1 | [Chow/Part04](Part04.lean) → [Algebraisation/Chow](../../../../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/Algebraisation/Chow.lean) |
 | ThetaNullstellensatz.lean | 1 | [Chow/Part04](Part04.lean) → [PolarisedTorus/ThetaNullstellensatz](../ThetaNullstellensatz.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

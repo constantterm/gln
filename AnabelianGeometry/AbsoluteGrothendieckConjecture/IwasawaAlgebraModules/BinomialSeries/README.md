@@ -16,11 +16,57 @@ One exit from this directory is [Main](Main.lean), imported by [SenDataSplitting
 
 [BinomialSeries/Main](Main.lean) → [DualityForm/FoxMatrixSurjective](../../SenDataSplitting/DualityForm/FoxMatrixSurjective.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L41) at line 41
+## Statement of `pw_mul_sub_one_mem_span`
 
-~~~lean
-theorem binomialCharacterProperties_holds : BinomialCharacterProperties p := by
-~~~
+In this directory, [BinomialSeries.Main](Main.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace h : \mathbb{N} \rbrace$
+
+- $( i : \mathsf{Fin} \thinspace h )$
+
+- $( a \thinspace c : \mathbb{Z} \mathbf{N1} [ p ] )$
+
+Here $\mathbf{N1}$ denotes `_`, $\mathbf{N2}$ denotes `onePlusXPadicPow`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace p \thinspace i \thinspace ( c \cdot a ) - 1 \in \mathsf{Ideal} . \mathsf{span} \thinspace \lbrace \mathbf{N2} \thinspace p \thinspace i \thinspace a - 1 \rbrace
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pw_mul_sub_one_mem_span
+    {h : ℕ}
+    (i : Fin h)
+    (a c : ℤ_[p]) :
+    onePlusXPadicPow p i (c * a) - 1 ∈ Ideal.span {onePlusXPadicPow p i a - 1}
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IdealsAndModules"]
+    m1["Main"]
+    m2["BinomialSeries"]
+    m3["HomCoordinates"]
+    m4["FoxMatrixSurjective"]
+    m5["Inversion"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[IwasawaAlgebraModules.IdealsAndModules](../IdealsAndModules.lean) · [BinomialSeries.Main](Main.lean) · [FreeProPGroups.BinomialSeries](../../HodgeTateWeightsFreeProP/FreeProPGroups/BinomialSeries.lean) · [FreeProPGroups.HomCoordinates](../../HodgeTateWeightsFreeProP/FreeProPGroups/HomCoordinates.lean) · [DualityForm.FoxMatrixSurjective](../../SenDataSplitting/DualityForm/FoxMatrixSurjective.lean) · [DualityForm.Inversion](../../SenDataSplitting/DualityForm/Inversion.lean)
 
 ## Files here
 
@@ -49,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | OpenGroupSplitting | 3 | [BinomialSeries/Main](Main.lean) → [WeightLinearAlgebra/ActionModuloSaturation](../../OpenGroupSplitting/WeightLinearAlgebra/ActionModuloSaturation.lean) |
 | ClosedSurfaceGroups | 1 | [BinomialSeries/Main](Main.lean) → [CycleJets/CoefficientFunctions](../../ClosedSurfaceGroups/CycleJets/CoefficientFunctions.lean) |
 | SenOperatorWeights | 1 | [BinomialSeries/Main](Main.lean) → [EulerOperator/LeafRestriction](../../SenOperatorWeights/EulerOperator/LeafRestriction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

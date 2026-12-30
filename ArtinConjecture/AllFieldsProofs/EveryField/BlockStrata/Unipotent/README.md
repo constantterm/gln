@@ -16,17 +16,58 @@ One exit from this directory is [ParabolicElement](ParabolicElement.lean), impor
 
 [Unipotent/ParabolicElement](ParabolicElement.lean) → [BlockStrata/SingleStratumStatementsKey](../SingleStratumStatementsKey.lean) → … 15 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ParabolicElement.lean](ParabolicElement.lean#L11) at line 11
+## Statement of `par_mem`
 
-~~~lean
-theorem exists_z (k : ℕ) (u : Kˣ) : ∃ z : ArtinAllFields.Ch.par (EndAndLeviPositions.stp N K k), IsBlockScalarElement k u (z : GeneralLinearOver K N) := by
-~~~
+In this directory, [Unipotent.ParabolicLinearAlgebra](ParabolicLinearAlgebra.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L15) at line 15
+- $\lbrace F : \mathsf{CoordSubspace} \thinspace K \thinspace N \rbrace$
 
-~~~lean
-theorem unip_key (X : Side p K) (B : Blk N M K) (le : B.V ⊆ wild p K) {J J₀ : Subgroup (GA K M)} (hJ : IsCompactOpenSubgroupAt B.V J)
-~~~
+- $( \gamma : \mathsf{par} \thinspace F )$
+
+- $\lbrace x : \mathsf{Fin} \thinspace N \to K \rbrace$
+
+- $( \mathsf{hx} : x \in F )$
+
+Here $\mathbf{N1}$ denotes `GeneralLinearOver`.
+
+The conclusion is
+
+$$
+( \gamma : \mathbf{N1} \thinspace K \thinspace N ) . 1 . \mathsf{mulVec} \thinspace x \in F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem par_mem
+    {F : CoordSubspace K N}
+    (γ : par F)
+    {x : Fin N → K}
+    (hx : x ∈ F) :
+    (γ : GeneralLinearOver K N).1.mulVec x ∈ F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["ParabolicLinearAlgebra"]
+    m2["Main"]
+    m3["RationalRadical"]
+    m4["Levels"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Unipotent.Defs](Defs.lean) · [Unipotent.ParabolicLinearAlgebra](ParabolicLinearAlgebra.lean) · [Unipotent.Main](Main.lean) · [Radical.RationalRadical](../Radical/RationalRadical.lean) · [Induction.Levels](../Induction/Levels.lean)
 
 ## Files here
 
@@ -63,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Fibres | 2 | [Unipotent/Defs](Defs.lean) → [Fibres/SemilinearPower](../Fibres/SemilinearPower.lean) |
 | SingleStratumStatementsKey.lean | 2 | [Unipotent/Main](Main.lean) → [BlockStrata/SingleStratumStatementsKey](../SingleStratumStatementsKey.lean) |
 | Degree | 1 | [Unipotent/Defs](Defs.lean) → [Degree/FinitelyGenerated](../Degree/FinitelyGenerated.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [Curves/Main](Curves/Main.lean), imported by [Ab
 
 [Curves/Main](Curves/Main.lean) → [CurveGroupPresentation/Theorems](../CurveGroupPresentation/Theorems.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Curves/Main.lean](Curves/Main.lean#L12) at line 12
+## Statement of `localTheoremConverse_of_prime_atEveryPrime`
 
-~~~lean
-theorem localTheoremConverse_of_prime_atEveryPrime (p : ℕ) [Fact p.Prime] : LocalTheoremConverseAtEveryPrime p := by
-~~~
+In this subtree, [Curves.Main](Curves/Main.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L12) at line 12
+- $( p : \mathbb{N} )$
 
-~~~lean
-def LocalTheoremConverseAtEveryPrime (p : ℕ) [Fact p.Prime] : Prop := 2 ≤ p → ∀ (Γ : Subgroup (padicAbsGaloisGroup p)) (E : Type) [Group E] [TopologicalSpace E] [IsTopologicalGroup E] [CompactSpace E] […
-~~~
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+Here $\mathbf{N1}$ denotes `LocalTheoremConverseAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem localTheoremConverse_of_prime_atEveryPrime
+    (p : ℕ)
+    [Fact p.Prime] :
+    LocalTheoremConverseAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProPTower"]
+    m1["AtEveryPrime.AbsoluteGrothendieck<br/>Conjecture.PuncturedLine.Curves.Main"]
+    m2["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.PuncturedLine.Curves.Main"]
+    m3["LocalTheorem<br/>MarkedExtensions"]
+    m4["Theorems"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Curves.ProPTower](Curves/ProPTower.lean) · [Curves.Main](Curves/Main.lean) · [Curves.Main](../../../AbsoluteGrothendieckConjecture/PuncturedLine/Curves/Main.lean) · [AbsoluteGrothendieckConjecture.LocalTheoremMarkedExtensions](../LocalTheoremMarkedExtensions.lean) · [CurveGroupPresentation.Theorems](../CurveGroupPresentation/Theorems.lean)
 
 ## Subdirectories
 
@@ -59,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | CurveGroupPresentation | 2 | [Curves/Main](Curves/Main.lean) → [CurveGroupPresentation/Theorems](../CurveGroupPresentation/Theorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

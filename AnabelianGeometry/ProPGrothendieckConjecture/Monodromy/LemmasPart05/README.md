@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Monodromy/Lemmas
 
 [LemmasPart05/Main](Main.lean) → [LemmasPart05/Main](../../../AtEveryPrime/ProPGrothendieckConjecture/Monodromy/LemmasPart05/Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `exists_trivial_point`
 
-~~~lean
-theorem weightsGiveSimpleParts_holds : WeightsGiveSimpleParts := P.sp_of_ls simpleAtGeneralPoints_holds
-~~~
+In this directory, [LemmasPart05.Part05](Part05.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part05.lean](Part05.lean#L73) at line 73
+- $( h : \mathbb{N} )$
 
-~~~lean
-theorem subquotientEnd_conj {N : Subgroup G} (nn : N.Normal) (hN : N ≤ X.g.ker) (g) (e) (m : e ∈ N) : K.en X.ρ X.d ((X.J g).1 * (X.J e).1.map (X.σ g) * (X.J g)⁻¹.1) = K.en X.ρ X.d (X.J (g * e * g⁻¹)).1 …
-~~~
+The conclusion is
+
+$$
+\exists \mathsf{ev} : \mathsf{Pt} \thinspace p \thinspace h , \mathsf{IsPointOfLevel} \thinspace \mathsf{ev} \thinspace 0 \land \forall a , \mathsf{ev} \thinspace ( \mathsf{th} \thinspace p \thinspace a ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_trivial_point
+    (h : ℕ) :
+    ∃ ev : Pt p h, IsPointOfLevel ev 0 ∧ ∀ a, ev (th p a) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part04"]
+    m1["Part05"]
+    m2["Statement"]
+    m3["Character<br/>Varieties.Part02"]
+    m4["LemmasPart05.Part02"]
+    m5["Part03"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LemmasPart05.Part04](Part04.lean) · [LemmasPart05.Part05](Part05.lean) · [LemmasPart05.Statement](Statement.lean) · [CharacterVarieties.Part02](../../InfiniteGeometricImage/CharacterVarieties/Part02.lean) · [LemmasPart05.Part02](Part02.lean) · [LemmasPart05.Part03](Part03.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LemmasPart06 | 4 | [LemmasPart05/Part01](Part01.lean) → [LemmasPart06/Main](../LemmasPart06/Main.lean) |
 | ProPReciprocityLaw | 3 | [LemmasPart05/Part01](Part01.lean) → [BigMonodromy/MagnusRepresentationOverIwasawaAlgebra](../../../ProPReciprocityLaw/ReciprocityAtEveryPrime/BigMonodromy/MagnusRepresentationOverIwasawaAlgebra.lean) |
 | FiniteOrderPoints | 1 | [LemmasPart05/Part05](Part05.lean) → [FiniteOrderPoints/TangentFormSimilitude](../FiniteOrderPoints/TangentFormSimilitude.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

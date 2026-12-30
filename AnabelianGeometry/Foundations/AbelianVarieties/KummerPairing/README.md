@@ -16,17 +16,57 @@ One exit from this directory is [KummerValueFixed](KummerValueFixed.lean), impor
 
 [KummerPairing/KummerValueFixed](KummerValueFixed.lean) → [CoverPairing/CharacterPowers](../../Curves/CoverPairing/CharacterPowers.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [KummerValueFixed.lean](KummerValueFixed.lean#L161) at line 161
+## Statement of `FL_le_of_le`
 
-~~~lean
-theorem km_of_kummerValueFixed_trivialDivisor (hA : KummerValueFixed) (hB : TrivialDivisorOfFixedKummer) : CurvePairFourthProperty :=
-~~~
+In this directory, [KummerPairing.RationalNormalization](RationalNormalization.lean#L116) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RationalNormalization.lean](RationalNormalization.lean#L119) at line 119
+- $\lbrace C : \mathsf{Cv} \thinspace K \thinspace \Omega \rbrace$
 
-~~~lean
-theorem exists_normalization_mem_functionsOver (hKta : Kta) (hH1 : ThetaRatioIsValue) (hZ : ThetaZeroPlacesFinite) (hp : p.Prime) (hU : IsUniversalDomain p K k Ω)
-~~~
+- $\lbrace L \thinspace L^{\prime} : \mathbf{N1} \thinspace K \thinspace \Omega \rbrace$
+
+- $( \mathsf{hle} : L \le L^{\prime} )$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`, $\mathbf{N2}$ denotes `FunctionSubfieldOver`.
+
+The conclusion is
+
+$$
+C . \mathbf{N2} \thinspace L \le C . \mathbf{N2} \thinspace L^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem FL_le_of_le
+    {C : Cv K Ω}
+    {L L' : IntermediateField K Ω}
+    (hle : L ≤ L') :
+    C.FunctionSubfieldOver L ≤ C.FunctionSubfieldOver L'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BasicProperties"]
+    m1["RationalNormalization"]
+    m2["Leading<br/>CoefficientProduct"]
+    m3["AutomorphyFactorRational"]
+    m4["SpanFromBasis"]
+    m5["EvaluationMultiplicative"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Curves.BasicProperties](../../CurvesGoodReduction/Curves/BasicProperties.lean) · [KummerPairing.RationalNormalization](RationalNormalization.lean) · [ThetaPullback.LeadingCoefficientProduct](../ThetaPullback/LeadingCoefficientProduct.lean) · [CartierGenerators.AutomorphyFactorRational](../CartierGenerators/AutomorphyFactorRational.lean) · [ThetaTensorSpan.SpanFromBasis](../ThetaTensorSpan/SpanFromBasis.lean) · [CartierGenerators.EvaluationMultiplicative](../CartierGenerators/EvaluationMultiplicative.lean)
 
 ## Files here
 
@@ -59,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CartierGenerators | 1 | [KummerPairing/RationalNormalization](RationalNormalization.lean) → [CartierGenerators/EvaluationMultiplicative](../CartierGenerators/EvaluationMultiplicative.lean) |
 | Curves | 1 | [KummerPairing/KummerValueFixed](KummerValueFixed.lean) → [CoverPairing/CharacterPowers](../../Curves/CoverPairing/CharacterPowers.lean) |
 | ThetaTensorSpan | 1 | [KummerPairing/RationalNormalization](RationalNormalization.lean) → [ThetaTensorSpan/SpanFromBasis](../ThetaTensorSpan/SpanFromBasis.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

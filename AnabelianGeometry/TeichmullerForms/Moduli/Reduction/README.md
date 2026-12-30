@@ -16,17 +16,50 @@ One exit from this directory is [Gauss](Gauss.lean), imported by [Descent/Conver
 
 [Reduction/Gauss](Gauss.lean) → [Converse/BertiniNoether](../../../ProPReciprocityLaw/Descent/Converse/BertiniNoether.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Gauss.lean](Gauss.lean#L284) at line 284
+## Statement of `exists_eq`
 
-~~~lean
-theorem exists_sub_le_derivative (h : IsGauss K ν x) (hν : ∀ m : ℕ, m ≠ 0 → ν m = 1) (f : F) :
-~~~
+In this directory, [Reduction.Gauss](Gauss.lean#L179) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GoodReduction.lean](GoodReduction.lean#L326) at line 326
+- $( h : \mathsf{IsGauss} \thinspace K \thinspace \nu \thinspace x )$
 
-~~~lean
-theorem GaloisCurve.exists_reduction [IsAlgClosed k] [CharZero k] {C : GaloisCurve T.K g G} {C₀ : GaloisCurve k g G}
-~~~
+- $( f : F )$
+
+The conclusion is
+
+$$
+\exists c , \nu \thinspace ( \mathsf{algebraMap} \thinspace K \thinspace F \thinspace c ) = \nu \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eq
+    (h : IsGauss K ν x)
+    (f : F) :
+    ∃ c, ν (algebraMap K F c) = ν f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RiemannRoch"]
+    m1["Gauss"]
+    m2["Integral"]
+    m3["Deuring"]
+    m4["BertiniNoether"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Rigidity.RiemannRoch](../../Rigidity/RiemannRoch.lean) · [Reduction.Gauss](Gauss.lean) · [Reduction.Integral](Integral.lean) · [Reduction.Deuring](Deuring.lean) · [Converse.BertiniNoether](../../../ProPReciprocityLaw/Descent/Converse/BertiniNoether.lean)
 
 ## Files here
 
@@ -73,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reduction.lean | 3 | [Reduction/GoodReduction](GoodReduction.lean) → [Moduli/Reduction](../Reduction.lean) |
 | PluricanonicalForms | 1 | [Reduction/Gauss](Gauss.lean) → [PluricanonicalForms/ConstantReduction](../PluricanonicalForms/ConstantReduction.lean) |
 | ProPReciprocityLaw | 1 | [Reduction/Gauss](Gauss.lean) → [Converse/BertiniNoether](../../../ProPReciprocityLaw/Descent/Converse/BertiniNoether.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

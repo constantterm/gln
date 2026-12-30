@@ -16,17 +16,47 @@ One exit from this directory is [UniformizerAlmostEverywhere](UniformizerAlmostE
 
 [Differentials/UniformizerAlmostEverywhere](UniformizerAlmostEverywhere.lean) → [RiemannRoch/DivisorOfForm](../RiemannRoch/DivisorOfForm.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [UniformizerAlmostEverywhere.lean](UniformizerAlmostEverywhere.lean#L34) at line 34
+## Statement of `laurentResidueMulDeriv_X₃`
 
-~~~lean
-theorem finite_not_isUnif_sub_const (hB : CurveBasicProperties.{0}) (hF : IsFunField k F) {x : F}
-~~~
+In this directory, [Differentials.LaurentDerivative](LaurentDerivative.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LaurentDerivative.lean](LaurentDerivative.lean#L137) at line 137
+- $( a : \mathsf{LaurentSeries} \thinspace k )$
 
-~~~lean
-theorem valuation_derivative_uniformizer_eq_one₂ {V : HPlace k F} {t : F} {φ : F →ₐ[k] LaurentSeries k}
-~~~
+Here $\mathbf{N1}$ denotes `LaurentResidueMulDeriv`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace a \thinspace \mathsf{LaurentSeriesX} = a . \mathsf{coeff} \thinspace ( - 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem laurentResidueMulDeriv_X₃
+    (a : LaurentSeries k) :
+    LaurentResidueMulDeriv a LaurentSeriesX = a.coeff (-1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FormsResiduesStatements"]
+    m1["LaurentDerivative"]
+    m2["DivisorOfForm"]
+    m3["Main02"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[RiemannRoch.FormsResiduesStatements](../RiemannRoch/FormsResiduesStatements.lean) · [Differentials.LaurentDerivative](LaurentDerivative.lean) · [RiemannRoch.DivisorOfForm](../RiemannRoch/DivisorOfForm.lean) · [RiemannRoch.Main02](../RiemannRoch/Main02.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinSchreierFamily | 1 | [Differentials/UniformizerAlmostEverywhere](UniformizerAlmostEverywhere.lean) → [ArtinSchreierFamily/PlaceStabilizerOpen](../../ArtinSchreierFamily/PlaceStabilizerOpen.lean) |
 | ClassFieldTheory | 1 | [Differentials/UniformizerAlmostEverywhere](UniformizerAlmostEverywhere.lean) → [FrobeniusElements/ValuationRingLemmas](../../../ClassFieldTheory/FrobeniusElements/ValuationRingLemmas.lean) |
 | GenericPoint | 1 | [Differentials/UniformizerAlmostEverywhere](UniformizerAlmostEverywhere.lean) → [GenericPoint/PointwiseToGeneric](../../GenericPoint/PointwiseToGeneric.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

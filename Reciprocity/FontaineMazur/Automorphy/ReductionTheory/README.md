@@ -16,17 +16,47 @@ One exit from this directory is [LatticeSlopes](LatticeSlopes.lean), imported by
 
 [ReductionTheory/LatticeSlopes](LatticeSlopes.lean) → [Kirillov/Main](../Kirillov/Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LatticeSlopes.lean](LatticeSlopes.lean#L305) at line 305
+## Statement of `slopesLE_lines`
 
-~~~lean
-theorem slopesGE_lines_const_mul : SlopesGE μ (lines K (fun _ => ν) * g) ↔ SlopesGE (μ - ν) g := by
-~~~
+In this directory, [ReductionTheory.LatticeSlopes](LatticeSlopes.lean#L287) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Height.lean](Height.lean#L156) at line 156
+- $\lbrace t : \mathsf{Fin} \thinspace n \to \mathbb{R} \rbrace$
 
-~~~lean
-theorem logIdelicNorm_le {c : ℝ} (h : IsUnit z) (hN : N ≠ 0) (int : ∀ v, ‖at_ v (N • z)‖ ≤ 1) (arch : ‖z.1‖ ≤ c) :
-~~~
+The conclusion is
+
+$$
+\mathsf{SlopesLE} \thinspace \mu \thinspace ( \mathsf{lines} \thinspace K \thinspace t ) \leftrightarrow \forall i , t \thinspace i \le \mu
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem slopesLE_lines
+    {t : Fin n → ℝ} :
+    SlopesLE μ (lines K t) ↔ ∀ i, t i ≤ μ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Height"]
+    m1["LatticeSlopes"]
+    m2["LatticeReduction"]
+    m3["Main"]
+    m4["InnerOuterParts"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ReductionTheory.Height](Height.lean) · [ReductionTheory.LatticeSlopes](LatticeSlopes.lean) · [ReductionTheory.LatticeReduction](LatticeReduction.lean) · [Kirillov.Main](../Kirillov/Main.lean) · [Twists.InnerOuterParts](../Twists/InnerOuterParts.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Eisenstein | 1 | [ReductionTheory/IntegralMatrices](IntegralMatrices.lean) → [Eisenstein/Unfolding](../Eisenstein/Unfolding.lean) |
 | Hecke | 1 | [ReductionTheory/Height](Height.lean) → [Hecke/Global](../Hecke/Global.lean) |
 | Kirillov | 1 | [ReductionTheory/LatticeSlopes](LatticeSlopes.lean) → [Kirillov/Main](../Kirillov/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

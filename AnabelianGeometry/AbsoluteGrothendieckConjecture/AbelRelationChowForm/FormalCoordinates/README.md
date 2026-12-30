@@ -16,17 +16,54 @@ One exit from this directory is [ChainRule](ChainRule.lean), imported by [LeafCo
 
 [FormalCoordinates/ChainRule](ChainRule.lean) → [CoordinateNorm/SubstitutionDerivative](../../LeafConnection/CoordinateNorm/SubstitutionDerivative.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ChainRule.lean](ChainRule.lean#L119) at line 119
+## Statement of `pos_and_lt_one_of_mem_admissibleNormRadii₂`
 
-~~~lean
-theorem sum_mul_pderiv_subst_chain_rule {a : σ → MvPowerSeries τ K} (ha : ∀ s, constantCoeff (a s) = 0)
-~~~
+In this directory, [FormalCoordinates.Holomorphy](Holomorphy.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L22) at line 22
+- $\lbrace r : \mathbb{R} \rbrace$
 
-~~~lean
-theorem formalPart_of_gaussFieldCocycleHypotheses (hC : InC p) (hG : GaussFieldCocycleHypotheses p) : AbelRelationFormalPart p := by
-~~~
+- $( \mathsf{hr} : r \in \mathbf{N1} \thinspace \mathbb{C} \mathbf{N2} [ p ] \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `admissibleNormRadii`, $\mathbf{N2}$ denotes `_`.
+
+The conclusion is
+
+$$
+0 \lt r \land r \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pos_and_lt_one_of_mem_admissibleNormRadii₂
+    {r : ℝ}
+    (hr : r ∈ admissibleNormRadii ℂ_[p] p) :
+    0 < r ∧ r < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InverseCoordinates"]
+    m1["Holomorphy"]
+    m2["EulerOperator"]
+    m3["EvaluationRingHom"]
+    m4["LatticeMapNonvanishing"]
+    m5["SecondDerivative<br/>Holomorphic"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FormalCoordinates.InverseCoordinates](InverseCoordinates.lean) · [FormalCoordinates.Holomorphy](Holomorphy.lean) · [FormalCoordinates.EulerOperator](EulerOperator.lean) · [FormalCoordinates.EvaluationRingHom](EvaluationRingHom.lean) · [FormalCoordinates.LatticeMapNonvanishing](LatticeMapNonvanishing.lean) · [FormalCoordinates.SecondDerivativeHolomorphic](SecondDerivativeHolomorphic.lean)
 
 ## Files here
 
@@ -77,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 4 | [FormalCoordinates/Main](Main.lean) → [FormalCoordinates/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/AbelRelationChowForm/FormalCoordinates/Main.lean) |
 | LeafConnection | 1 | [FormalCoordinates/ChainRule](ChainRule.lean) → [CoordinateNorm/SubstitutionDerivative](../../LeafConnection/CoordinateNorm/SubstitutionDerivative.lean) |
 | Reductions.lean | 1 | [FormalCoordinates/Main](Main.lean) → [AbelRelationChowForm/Reductions](../Reductions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

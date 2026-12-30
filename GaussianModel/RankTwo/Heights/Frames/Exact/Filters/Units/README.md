@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Exact/Filters/Ex
 
 [Units/Main](Main.lean) → [Filters/ExactFrames](../ExactFrames.lean) → … 11 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L69) at line 69
+## Statement of `exists_isHalf`
 
-~~~lean
-theorem ExactFrameFilterProperties.units (h : ExactFrameFilterProperties 𝓢) (pa : 0 < a) (pb : 0 < b) (p : 0 < H) (e : 0 < ε) (z : 0 < ζ) :
-~~~
+In this directory, [Units.Main](Main.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaussPointUnit.lean](GaussPointUnit.lean#L65) at line 65
+- $( z : Q . P )$
 
-~~~lean
-theorem ExactFrameFilterProperties.gauss_unit (h : ExactFrameFilterProperties 𝓢) (pa : ∀ i, 0 < a i) (p : 0 < H) (e : 0 < ε) : ∀ᶠ δ in 𝓝[>] 0, ∀ᶠ V in cuttingBlockFilter 𝓢 0, ∀ᶠ V' in cuttingBlockFilter…
-~~~
+- $( u : U . \mathsf{Countable} )$
+
+The conclusion is
+
+$$
+\exists B : \mathsf{Space} \thinspace K \thinspace Q . P , \mathsf{IsHalf} \thinspace B \land \mathsf{Disjoint} \thinspace U \thinspace B . \mathsf{sites}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_isHalf
+    (z : Q.P)
+    (u : U.Countable) :
+    ∃ B : Space K Q.P, IsHalf B ∧ Disjoint U B.sites
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussPointUnit"]
+    m1["Main"]
+    m2["Basic"]
+    m3["GeneralSections"]
+    m4["ExactFrames"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Units.GaussPointUnit](GaussPointUnit.lean) · [Units.Main](Main.lean) · [CompleteSystems.Basic](../../../../CompleteSystems/Basic.lean) · [Frames.GeneralSections](../../../GeneralSections.lean) · [Filters.ExactFrames](../ExactFrames.lean)
 
 ## Files here
 
@@ -60,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ExactFrames.lean | 1 | [Units/Main](Main.lean) → [Filters/ExactFrames](../ExactFrames.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [EdgeSplitting](EdgeSplitting.lean), imported by
 
 [Rounds/EdgeSplitting](EdgeSplitting.lean) → [Splitting/Rounds](../Rounds.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [EdgeSplitting.lean](EdgeSplitting.lean#L41) at line 41
+## Statement of `mv_iff`
 
-~~~lean
-lemma mvStep_split (D : Type) [Fintype D] {r : ℕ} (hr : 0 < r) (c : ℕ) :
-~~~
+In this directory, [Rounds.SideConditions](SideConditions.lean#L51) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Iteration.lean](Iteration.lean#L178) at line 178
+- $\lbrace e \thinspace l \thinspace w \rbrace$
 
-~~~lean
-lemma MvStep.spl {c e f : ℕ} {l w : ℝ} (h : MvStep hyp D D e l w 0 c f) (hl : l ≤ 1 / 8) (hw : w ≤ 1 / 2) :
-~~~
+Here $\mathbf{N1}$ denotes `IsSplittingMove`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace \mathsf{hyp} \thinspace D \thinspace D^{\prime} \thinspace e \thinspace l \thinspace w \leftrightarrow \forall c , \exists c^{\prime} \thinspace f , \mathsf{MvStep} \thinspace \mathsf{hyp} \thinspace D \thinspace D^{\prime} \thinspace e \thinspace l \thinspace w \thinspace c \thinspace c^{\prime} \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mv_iff
+    {e l w} :
+    IsSplittingMove hyp D D' e l w ↔ ∀ c, ∃ c' f, MvStep hyp D D' e l w c c' f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Normalization"]
+    m1["SideConditions"]
+    m2["EdgeSplitting"]
+    m3["Iteration"]
+    m4["RoutingMove"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Splitting.Normalization](../Normalization.lean) · [Rounds.SideConditions](SideConditions.lean) · [Rounds.EdgeSplitting](EdgeSplitting.lean) · [Rounds.Iteration](Iteration.lean) · [Rounds.RoutingMove](RoutingMove.lean)
 
 ## Files here
 
@@ -57,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Rounds.lean | 4 | [Rounds/EdgeSplitting](EdgeSplitting.lean) → [Splitting/Rounds](../Rounds.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

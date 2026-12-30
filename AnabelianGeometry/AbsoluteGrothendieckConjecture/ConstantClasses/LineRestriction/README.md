@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [ConstantClasses/
 
 [LineRestriction/Main](Main.lean) → [Nonpersistence/NoPersistentClass](../Nonpersistence/NoPersistentClass.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `mem_antidiagonal_iff_add_eq`
 
-~~~lean
-theorem lineBounds_of_almostOrthonormalBasis (p : ℕ) [Fact p.Prime] : Gfx_Cut → TateAlgebraModuleAlmostOrthonormalBasisLattice → Line_Cut p := by
-~~~
+In this directory, [LineRestriction.Diagonal](Diagonal.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DivisibleCombination.lean](DivisibleCombination.lean#L62) at line 62
+- $\lbrace q : \mathbb{N} \times \mathbb{N} \rbrace$
 
-~~~lean
-theorem eigen_low_coeff_combination {K : Type} [NontriviallyNormedField K] [CharZero K] {T : Matrix (Fin R) (Fin R) (IteratedPowerSeries K)} {x : K}
-~~~
+- $\lbrace k : \mathbb{N} \rbrace$
+
+The conclusion is
+
+$$
+q \in \mathsf{antidiagonal} \thinspace k \leftrightarrow q . 1 + q . 2 = k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_antidiagonal_iff_add_eq
+    {q : ℕ × ℕ}
+    {k : ℕ} :
+    q ∈ antidiagonal k ↔ q.1 + q.2 = k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["All"]
+    m1["Diagonal"]
+    m2["LineSubstitution"]
+    m3["Substitution"]
+    m4["LineGaussNorm"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ConstantClasses.All](../All.lean) · [LineRestriction.Diagonal](Diagonal.lean) · [LineRestriction.LineSubstitution](LineSubstitution.lean) · [LeafRestriction.Substitution](../LeafRestriction/Substitution.lean) · [LineRestriction.LineGaussNorm](LineGaussNorm.lean)
 
 ## Files here
 
@@ -65,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedSurfaceGroups | 4 | [LineRestriction/Main](Main.lean) → [Line/Main](../../ClosedSurfaceGroups/OneCuspVector/Line/Main.lean) |
 | CompleteCurvesLocalTheorem | 4 | [LineRestriction/LineGaussNorm](LineGaussNorm.lean) → [OriginBounds/LineBasisKey](../../CompleteCurvesLocalTheorem/LagrangianKernel/OriginBounds/LineBasisKey.lean) |
 | Nonpersistence | 1 | [LineRestriction/Main](Main.lean) → [Nonpersistence/NoPersistentClass](../Nonpersistence/NoPersistentClass.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

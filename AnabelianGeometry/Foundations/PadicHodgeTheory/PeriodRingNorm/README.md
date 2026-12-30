@@ -16,17 +16,60 @@ One exit from this directory is [Main](Main.lean), imported by [PadicHodgeTheory
 
 [PeriodRingNorm/Main](Main.lean) → [FrobeniusFixedField/Reduction](../FrobeniusFixedField/Reduction.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `exists_pow_pow_lt_of_lt_one`
 
-~~~lean
-theorem p1_holds : P1 := p1_of integralSubringIsClosed_holds powerNormLossBound_holds teichmullerPowerNorm_holds
-~~~
+In this directory, [PeriodRingNorm.TeichmullerNorm](TeichmullerNorm.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Reduction.lean](Reduction.lean#L78) at line 78
+- $\lbrace w \thinspace c : \mathbb{R} \rbrace$
 
-~~~lean
-theorem p1_of (hC : IntegralSubringIsClosed) (hL : PowerNormLossBound) (hT : TeichmullerPowerNorm) : P1 := by
-~~~
+- $( \mathsf{hw1} : w \lt 1 )$
+
+- $( \mathsf{hc} : 0 \lt c )$
+
+- $( l : \mathbb{N} )$
+
+- $( \mathsf{hl} : 2 \le l )$
+
+- $( \mathsf{hw0} : 0 \le w )$
+
+The conclusion is
+
+$$
+\exists s : \mathbb{N} , w^{( l^{s} )} \lt c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_pow_pow_lt_of_lt_one
+    {w c : ℝ}
+    (hw1 : w < 1)
+    (hc : 0 < c)
+    (l : ℕ)
+    (hl : 2 ≤ l)
+    (hw0 : 0 ≤ w) :
+    ∃ s : ℕ, w ^ (l ^ s) < c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Reduction"]
+    m1["TeichmullerNorm"]
+    m2["Main"]
+    m3["TiltUltrametric"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[PeriodRingNorm.Reduction](Reduction.lean) · [PeriodRingNorm.TeichmullerNorm](TeichmullerNorm.lean) · [PeriodRingNorm.Main](Main.lean) · [PeriodRingNorm.TiltUltrametric](TiltUltrametric.lean)
 
 ## Files here
 
@@ -62,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TeichmullerLift | 3 | [PeriodRingNorm/TiltUltrametric](TiltUltrametric.lean) → [TeichmullerLift/ReductionNorm](../TeichmullerLift/ReductionNorm.lean) |
 | FrobeniusFixedField | 1 | [PeriodRingNorm/Main](Main.lean) → [FrobeniusFixedField/Reduction](../FrobeniusFixedField/Reduction.lean) |
 | TeichmullerDigits | 1 | [PeriodRingNorm/Reduction](Reduction.lean) → [TeichmullerDigits/Shift](../TeichmullerDigits/Shift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

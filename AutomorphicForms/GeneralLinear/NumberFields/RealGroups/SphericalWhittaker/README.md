@@ -16,17 +16,51 @@ One exit from this directory is [JacquetFunctional](JacquetFunctional.lean), imp
 
 [SphericalWhittaker/JacquetFunctional](JacquetFunctional.lean) → [MaassNewformsLeastEigenvalue/Main](../../AutomorphicForms/MaassNewformsLeastEigenvalue/Main.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [JacquetFunctional.lean](JacquetFunctional.lean#L38) at line 38
+## Statement of `zero_mem`
 
-~~~lean
-theorem s_mul : St_mul := by
-~~~
+In this directory, [SphericalWhittaker.PrincipalSeriesCalculus](PrincipalSeriesCalculus.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CyclicVector.lean](CyclicVector.lean#L7) at line 7
+- $( \mathsf{hf} : f \in \mathbf{N1} \thinspace L )$
 
-~~~lean
-theorem s_cyc : St_cyc := by
-~~~
+Here $\mathbf{N1}$ denotes `NormalisedPrincipalSeries`.
+
+The conclusion is
+
+$$
+( 0 : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace \mathbb{R} \to \mathbb{C} ) \in \mathbf{N1} \thinspace L
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem zero_mem
+    (hf : f ∈ NormalisedPrincipalSeries L) :
+    (0 : GL (Fin n) ℝ → ℂ) ∈ NormalisedPrincipalSeries L
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Assembly"]
+    m1["PrincipalSeriesCalculus"]
+    m2["Steps"]
+    m3["SphericalDerivatives"]
+    m4["ExponentLowering"]
+    m5["OrthogonalMeans"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[EveryPlace.Assembly](../../../EveryPlace/Assembly.lean) · [SphericalWhittaker.PrincipalSeriesCalculus](PrincipalSeriesCalculus.lean) · [MaassNewformsLeastEigenvalue.Steps](../../AutomorphicForms/MaassNewformsLeastEigenvalue/Steps.lean) · [SphericalWhittaker.SphericalDerivatives](SphericalDerivatives.lean) · [SphericalWhittaker.ExponentLowering](ExponentLowering.lean) · [SphericalWhittaker.OrthogonalMeans](OrthogonalMeans.lean)
 
 ## Files here
 
@@ -63,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AutomorphicForms | 8 | [SphericalWhittaker/CyclicVector](CyclicVector.lean) → [MaassNewformsLeastEigenvalue/Main](../../AutomorphicForms/MaassNewformsLeastEigenvalue/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

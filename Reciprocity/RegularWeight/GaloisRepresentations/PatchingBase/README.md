@@ -16,17 +16,52 @@ One exit from this directory is [LevelsAndOperators](LevelsAndOperators.lean), i
 
 [PatchingBase/LevelsAndOperators](LevelsAndOperators.lean) → [Reciprocity/WeightStatements](../../Assembly/Reciprocity/WeightStatements.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LevelsAndOperators.lean](LevelsAndOperators.lean#L1362) at line 1362
+## Statement of `kap_spec`
 
-~~~lean
-theorem baseEx_of_concretePatchedFunctorExists (h : ReciprocityAssembly.A.ConcretePatchedFunctorExists) : T.BaseEx :=
-~~~
+In this directory, [PatchingBase.GeneralisedInverse](GeneralisedInverse.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnramifiedDecomposition.lean](UnramifiedDecomposition.lean#L802) at line 802
+- $( f : \mathbb{N} \to \mathbb{N} )$
 
-~~~lean
-theorem exEll_of : ChangeOfWeight.T.EllEx → ChangeOfWeight.T.TransOf → WeilDeligneTheory.Cheb → ExEll := by
-~~~
+- $( n : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\mathsf{kap} \thinspace f \thinspace n = 0 \lor f \thinspace ( \mathsf{kap} \thinspace f \thinspace n ) \le n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem kap_spec
+    (f : ℕ → ℕ)
+    (n : ℕ) :
+    kap f n = 0 ∨ f (kap f n) ≤ n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnalyticCurves"]
+    m1["GeneralisedInverse"]
+    m2["WildInertia"]
+    m3["InertiaLifting"]
+    m4["LevelsAndOperators"]
+    m5["UnramifiedDecomposition"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalLiftingRings.AnalyticCurves](../../../../Functoriality/SmallRank/GaloisRepresentations/LocalLiftingRings/AnalyticCurves.lean) · [PatchingBase.GeneralisedInverse](GeneralisedInverse.lean) · [WeilGroup.WildInertia](../../../../Functoriality/SmallRank/LocalFields/WeilGroup/WildInertia.lean) · [CharactersWithLocalConditions.InertiaLifting](../../../../Functoriality/SmallRank/NumberFields/CharactersWithLocalConditions/InertiaLifting.lean) · [PatchingBase.LevelsAndOperators](LevelsAndOperators.lean) · [PatchingBase.UnramifiedDecomposition](UnramifiedDecomposition.lean)
 
 ## Files here
 
@@ -61,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [PatchingBase/LevelsAndOperators](LevelsAndOperators.lean) → [Reciprocity/WeightStatements](../../Assembly/Reciprocity/WeightStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

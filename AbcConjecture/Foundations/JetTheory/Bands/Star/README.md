@@ -16,17 +16,47 @@ One exit from this directory is [Legs](Legs.lean), imported by [JetTheory/Bands/
 
 [Star/Legs](Legs.lean) → [Bands/Profile](../Profile.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Legs.lean](Legs.lean#L71) at line 71
+## Statement of `exists_two_other`
 
-~~~lean
-theorem exists_leg_res (ι : ℕ ↪ ℕ) : ∃ g : FinitaryGL p, ∀ (X : Member a) s, (X.res ι).leg s = a.fil g (X.leg s) := by
-~~~
+In this directory, [Star.Legs](Legs.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Level.lean](Level.lean#L135) at line 135
+- $( s : \mathsf{OnePoint} \thinspace ( \mathsf{ZMod} \thinspace p ) )$
 
-~~~lean
-theorem nrm_hInf_sq_box_le (hM : M.mass = 1) {m : ℝ} (hy : IsStar N y m) (h2 : 2 ≤ N.card)
-~~~
+The conclusion is
+
+$$
+\exists t \thinspace u , s \ne t \land s \ne u \land t \ne u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_two_other
+    (s : OnePoint (ZMod p)) :
+    ∃ t u, s ≠ t ∧ s ≠ u ∧ t ≠ u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemberOperations"]
+    m1["Star.Legs"]
+    m2["Profile"]
+    m3["MemberOrder.Legs"]
+    m4["Star"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Bands.MemberOperations](../MemberOperations.lean) · [Star.Legs](Legs.lean) · [Bands.Profile](../Profile.lean) · [MemberOrder.Legs](../MemberOrder/Legs.lean) · [Bands.Star](../Star.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MemberOrder | 2 | [Star/Legs](Legs.lean) → [MemberOrder/Legs](../MemberOrder/Legs.lean) |
 | Star.lean | 2 | [Star/Legs](Legs.lean) → [Bands/Star](../Star.lean) |
 | Profile.lean | 1 | [Star/Legs](Legs.lean) → [Bands/Profile](../Profile.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

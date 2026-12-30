@@ -16,17 +16,44 @@ One exit from this directory is [LocalTheorem/CrossedProductTower](LocalTheorem/
 
 [LocalTheorem/CrossedProductTower](LocalTheorem/CrossedProductTower.lean) → [NonsplitClasses/TowerAndPoints](../../HomologyCharacter/ClosedSurfaceGroups/NonsplitClasses/TowerAndPoints.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LocalTheorem/CrossedProductTower.lean](LocalTheorem/CrossedProductTower.lean#L66) at line 66
+## Statement of `levelSubgroup_add_le₂_atEveryPrime`
 
-~~~lean
-theorem localTheoremForExtension_of_towers_atEveryPrime : LocalTheoremForExtensionAtEveryPrime p := localTheoremNonsplitExtension_of_towers_atEveryPrime (x_Tow_atEveryPrime I O) (x_Pts_atEveryPrime I O)
-~~~
+In this subtree, [Stabilisers.CongruentCosets](Stabilisers/CongruentCosets.lean#L57) gives the following theorem. Section variables and instances remain in scope.
 
-From [LocalTheorem/NonsplitExtension.lean](LocalTheorem/NonsplitExtension.lean#L13) at line 13
+The conclusion is
 
-~~~lean
-theorem localTheoremForExtension_holds_atEveryPrime : LocalTheoremForExtensionAtEveryPrime p := localTheoremForExtension_of_towers_atEveryPrime h (x_Out_atEveryPrime h)
-~~~
+$$
+\forall ( e \thinspace j : \mathbb{N} ) , \Phi . V \thinspace ( j + e ) \le \Phi . V \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem levelSubgroup_add_le₂_atEveryPrime :
+    ∀ (e j : ℕ), Φ.V (j + e) ≤ Φ.V j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Tower"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.CompleteCurves<br/>LocalTheorem.CrossedProducts.Stabilisers.CongruentCosets"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.Complete<br/>CurvesLocalTheorem.CrossedProducts.Stabilisers.CongruentCosets"]
+    m3["IndexLowerBound"]
+    m4["FreeChainStabiliser"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Statements.Tower](Statements/Tower.lean) · [Stabilisers.CongruentCosets](Stabilisers/CongruentCosets.lean) · [Stabilisers.CongruentCosets](../../../../AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/CrossedProducts/Stabilisers/CongruentCosets.lean) · [Stabilisers.IndexLowerBound](Stabilisers/IndexLowerBound.lean) · [Stabilisers.FreeChainStabiliser](Stabilisers/FreeChainStabiliser.lean)
 
 ## Subdirectories
 
@@ -66,5 +93,3 @@ theorem localTheoremForExtension_holds_atEveryPrime : LocalTheoremForExtensionAt
 | --- | ---: | --- |
 | HomologyCharacter | 9 | [LocalTheorem/CrossedProductTower](LocalTheorem/CrossedProductTower.lean) → [NonsplitClasses/TowerAndPoints](../../HomologyCharacter/ClosedSurfaceGroups/NonsplitClasses/TowerAndPoints.lean) |
 | NonsplitExtension.lean | 1 | [LocalTheorem/NonsplitExtension](LocalTheorem/NonsplitExtension.lean) → [CompleteCurvesLocalTheorem/NonsplitExtension](../NonsplitExtension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

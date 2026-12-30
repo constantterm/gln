@@ -16,11 +16,57 @@ One exit from this directory is [Defs](Defs.lean), imported by [LFunctions/Ranki
 
 [LocalCoefficients/Defs](Defs.lean) → [RankinSelbergLocal/TestVectors](../../LFunctions/RankinSelbergLocal/TestVectors.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L401) at line 401
+## Statement of `l1_far`
 
-~~~lean
-theorem ord_le (hq : 1 < q) {p c φ : ℂ → ℂ} {z : ℂ} {e : ℕ} (hp : IsLaurentPolynomialInPower q p) (hc : IsLaurentPolynomialInPower q c)
-~~~
+In this directory, [LocalCoefficients.Defs](Defs.lean#L351) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{hq} : 1 \lt q )$
+
+- $( a : \mathbf{N1} \thinspace q \thinspace f )$
+
+- $( h : f \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `IsLaurentPolynomialInPower`.
+
+The conclusion is
+
+$$
+\exists x : \mathbb{R} , \forall s : \mathbb{C} , x \lt s . \mathsf{re} \to f \thinspace s \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem l1_far
+    (hq : 1 < q)
+    (a : IsLaurentPolynomialInPower q f)
+    (h : f ≠ 0) :
+    ∃ x : ℝ, ∀ s : ℂ, x < s.re → f s ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MatrixGroups"]
+    m1["Defs"]
+    m2["Eventually<br/>ConstantIntegrals"]
+    m3["TwistedGeometricLemma"]
+    m4["TestVectors"]
+    m5["LaurentPolynomialOrder"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AdelicGroups.MatrixGroups](../../Adeles/AdelicGroups/MatrixGroups.lean) · [LocalCoefficients.Defs](Defs.lean) · [IntertwiningOperators.EventuallyConstantIntegrals](../../PadicGroups/IntertwiningOperators/EventuallyConstantIntegrals.lean) · [WhittakerFunctionals.TwistedGeometricLemma](../../PadicGroups/WhittakerFunctionals/TwistedGeometricLemma.lean) · [RankinSelbergLocal.TestVectors](../../LFunctions/RankinSelbergLocal/TestVectors.lean) · [UnitaryLocalFactors.LaurentPolynomialOrder](../../LFunctions/UnitaryLocalFactors/LaurentPolynomialOrder.lean)
 
 ## Files here
 
@@ -46,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LFunctions | 2 | [LocalCoefficients/Defs](Defs.lean) → [RankinSelbergLocal/TestVectors](../../LFunctions/RankinSelbergLocal/TestVectors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

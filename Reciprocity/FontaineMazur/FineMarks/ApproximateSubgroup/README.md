@@ -16,17 +16,42 @@ One exit from this directory is [AlmostHomomorphismAction](AlmostHomomorphismAct
 
 [ApproximateSubgroup/AlmostHomomorphismAction](AlmostHomomorphismAction.lean) → [Ranks/RankOnBoxIdeal](../../DeRham/Algebraic/Ranks/RankOnBoxIdeal.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AlmostHomomorphismAction.lean](AlmostHomomorphismAction.lean#L126) at line 126
+## Statement of `exists_lift_eq_add`
 
-~~~lean
-theorem almostHomMap_sum {ι : Type} (s : Finset ι) {θ : ι → ∀ i, A i → B i} (h : ∀ j, S.IsAlmostHom (θ j)) (x) :
-~~~
+In this directory, [ApproximateSubgroup.RealDigits](RealDigits.lean#L73) gives the following theorem. Section variables and instances remain in scope.
 
-From [BarycentreGroups.lean](BarycentreGroups.lean#L120) at line 120
+The conclusion is
 
-~~~lean
-theorem IsUpper.inducedElementHom_mem_of_within {j : ∀ i, B i → A i} (h : m.IsUpper Z K) (hj : S.IsAlmostHom j)
-~~~
+$$
+\exists e , B . \mathsf{lift} \thinspace ( B . \mathsf{toTorus} \thinspace r ) = r + B . \mathsf{emb} \thinspace e
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_lift_eq_add :
+    ∃ e, B.lift (B.toTorus r) = r + B.emb e
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LevelHomomorphisms"]
+    m1["RealDigits"]
+    m2["FloorMultiplication"]
+    m3["AlgebraicIntegerBalls"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[FineMarks.LevelHomomorphisms](../LevelHomomorphisms.lean) · [ApproximateSubgroup.RealDigits](RealDigits.lean) · [ApproximateSubgroup.FloorMultiplication](FloorMultiplication.lean) · [Shape.AlgebraicIntegerBalls](../../Local/Lattice/Shape/AlgebraicIntegerBalls.lean)
 
 ## Files here
 
@@ -74,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reading | 7 | [ApproximateSubgroup/BarycentreGroups](BarycentreGroups.lean) → [Reading/HalfLevelBox](../Reading/HalfLevelBox.lean) |
 | DeRham | 2 | [ApproximateSubgroup/AlmostHomomorphismAction](AlmostHomomorphismAction.lean) → [Ranks/RankOnBoxIdeal](../../DeRham/Algebraic/Ranks/RankOnBoxIdeal.lean) |
 | Trace | 1 | [ApproximateSubgroup/RealScalarAction](RealScalarAction.lean) → [Trace/SeedComplexAction](../Trace/SeedComplexAction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

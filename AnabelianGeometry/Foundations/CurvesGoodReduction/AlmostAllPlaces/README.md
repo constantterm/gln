@@ -16,17 +16,57 @@ One exit from this directory is [TableBaseChange](TableBaseChange.lean), importe
 
 [AlmostAllPlaces/TableBaseChange](TableBaseChange.lean) → [Shafarevich/Part02](../../Curves/Shafarevich/Part02.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TableBaseChange.lean](TableBaseChange.lean#L144) at line 144
+## Statement of `ne_zero_and_inv_mem_of_isUnit`
 
-~~~lean
-theorem frac_gen {K : Type*} [Field K] {m : ℕ}
-~~~
+In this directory, [AlmostAllPlaces.ValuationRestriction](ValuationRestriction.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MultiplicationTable.lean](MultiplicationTable.lean#L53) at line 53
+- $\lbrace K : \mathsf{Type} \thinspace u \rbrace$
 
-~~~lean
-structure DegreeOnePlaceMulTable (L FL : Type u) [Field L] [Field FL] [Algebra L FL] (T : Finset FL) where
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $( A : \mathbf{N1} \thinspace K )$
+
+- $( a : A )$
+
+- $( h : \mathsf{IsUnit} \thinspace a )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+( a : K ) \ne 0 \land ( a : K )^{-1} \in A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ne_zero_and_inv_mem_of_isUnit
+    {K : Type u}
+    [Field K]
+    (A : ValuationSubring K)
+    (a : A)
+    (h : IsUnit a) :
+    (a : K) ≠ 0 ∧ (a : K)⁻¹ ∈ A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ValuationRestriction"]
+    m1["NumberFieldRestriction"]
+    m2["AlmostAllPlaces"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[AlmostAllPlaces.ValuationRestriction](ValuationRestriction.lean) · [AlmostAllPlaces.NumberFieldRestriction](NumberFieldRestriction.lean) · [GoodReduction.AlmostAllPlaces](../../Curves/Curves/GoodReduction/AlmostAllPlaces.lean)
 
 ## Files here
 
@@ -59,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 19 | [AlmostAllPlaces/TableBaseChange](TableBaseChange.lean) → [Shafarevich/Part02](../../Curves/Shafarevich/Part02.lean) |
 | FundamentalGroups | 1 | [AlmostAllPlaces/AlgebraicResidueField](AlgebraicResidueField.lean) → [CompositeValuation/ConstantResidues](../../FundamentalGroups/CompositeValuation/ConstantResidues.lean) |
 | Valuations | 1 | [AlmostAllPlaces/MultiplicationTable](MultiplicationTable.lean) → [GaussValuation/PolynomialValue](../../Valuations/GaussValuation/PolynomialValue.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

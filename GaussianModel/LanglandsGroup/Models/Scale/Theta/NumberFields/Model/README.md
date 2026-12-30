@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Models/Scale/Cod
 
 [Model/Main](Main.lean) → [Scale/CodesOfRescaling](../../../CodesOfRescaling.lean) → … 5 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L24) at line 24
+## Statement of `drop_nonneg`
 
-~~~lean
-theorem Base.eventually_theta (B : Base L) : ∀ᶠ c in atTop, ∀ {𝒰} {L' : Lin} [World L'] (Λ : ModelUltralimit 𝒰 (fun _ => L) c L'),
-~~~
+In a related module on the import path, [LocalSolutions.Main](../../LocalSolutions/Main.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L8) at line 8
+- $( H : X . \mathsf{Bubbling} \thinspace \rho \thinspace p \thinspace \theta \thinspace ( g \cdot k ) \thinspace s \thinspace h )$
 
-~~~lean
-structure Scaling (𝓜 : LargeMatrices K L) (V : Ideles.Place K → L₀.Div) extends Emb L L₀ where
-~~~
+The conclusion is
+
+$$
+0 \le X . \mathsf{drop} \thinspace g \thinspace k \thinspace p \thinspace \theta + C \cdot h
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem drop_nonneg
+    (H : X.Bubbling ρ p θ (g * k) s h) :
+    0 ≤ X.drop g k p θ + C * h
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalSolutions.Main"]
+    m1["Model.Main"]
+    m2["Defs"]
+    m3["Embedding.Main"]
+    m4["FaithfulCode"]
+    m5["CodesOfRescaling"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m4 --> m1
+    m1 --> m5
+```
+
+[LocalSolutions.Main](../../LocalSolutions/Main.lean) · [Model.Main](Main.lean) · [Model.Defs](Defs.lean) · [Embedding.Main](../../../../../../Foundations/Motives/NumberFields/Embedding/Main.lean) · [Theta.FaithfulCode](../../FaithfulCode.lean) · [Scale.CodesOfRescaling](../../../CodesOfRescaling.lean)
 
 ## Files here
 
@@ -57,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | CodesOfRescaling.lean | 1 | [Model/Main](Main.lean) → [Scale/CodesOfRescaling](../../../CodesOfRescaling.lean) |
 | MarkedLine | 1 | [Model/Defs](Defs.lean) → [MarkedLine/Main](../MarkedLine/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

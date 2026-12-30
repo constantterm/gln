@@ -16,17 +16,55 @@ One exit from this directory is [Part07](Part07.lean), imported by [Assembly/Gro
 
 [RationalDeckGroup/Part07](Part07.lean) → [GrothendieckTeichmuller/Main](../../Assembly/GrothendieckTeichmuller/Main.lean) → [Ihara/IharaIsomorphism](../../../TeichmullerForms/Ihara/IharaIsomorphism.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part07.lean](Part07.lean#L34) at line 34
+## Statement of `eq_of_affine_eq`
 
-~~~lean
-theorem DF_of_Lib (L : BaseFacts) : DiscreteSetFilling := by
-~~~
+In this directory, [RationalDeckGroup.Automorphisms](Automorphisms.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L100) at line 100
+- $\lbrace g \thinspace h : \mathsf{M2} \rbrace$
 
-~~~lean
-theorem C1_of_K0_K1_K2_RK (L : BaseFacts) (k0 : K0) (k1 : K1) (k2 : K2) (rk : ForgetTransportLiftCompatibility) : C1 := by
-~~~
+$$
+\lbrace t \thinspace s : \mathsf{Fin} \thinspace 2 \to \mathbf{N1}_{2} \rbrace
+$$
+
+- $( H : \mathsf{aff} \thinspace g \thinspace t = \mathsf{aff} \thinspace h \thinspace s )$
+
+Here $\mathbf{N1}$ denotes `ProfiniteIntegerRing`.
+
+The conclusion is
+
+$$
+g = h \land t = s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_of_affine_eq
+    {g h : M2}
+    {t s : Fin 2 → ProfiniteIntegerRing₂}
+    (H : aff g t = aff h s) :
+    g = h ∧ t = s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Automorphisms"]
+    m2["Matrix"]
+    m3["Part08"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RationalDeckGroup.Defs](Defs.lean) · [RationalDeckGroup.Automorphisms](Automorphisms.lean) · [GaugeMatrix.Matrix](../GaugeMatrix/Matrix.lean) · [RationalDeckGroup.Part08](Part08.lean)
 
 ## Files here
 
@@ -79,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RationalComparison | 2 | [RationalDeckGroup/Deck](Deck.lean) → [RationalComparison/Part05](../RationalComparison/Part05.lean) |
 | GaugeMatrix | 1 | [RationalDeckGroup/Deck](Deck.lean) → [GaugeMatrix/ClausePart01](../GaugeMatrix/ClausePart01.lean) |
 | GaugeMatrixLemmas | 1 | [RationalDeckGroup/Part03](Part03.lean) → [GaugeMatrixLemmas/Part10](../GaugeMatrixLemmas/Part10.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

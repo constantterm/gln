@@ -16,17 +16,49 @@ One exit from this directory is [MeetProjection](MeetProjection.lean), imported 
 
 [LocalPeriod/MeetProjection](MeetProjection.lean) → [LiftsAtScale/LocalPeriod](../LocalPeriod.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [MeetProjection.lean](MeetProjection.lean#L95) at line 95
+## Statement of `_root_.AbcNumberFields.LiftsT.Num.share`
 
-~~~lean
-theorem _root_.AbcNumberFields.LiftsT.dbl_lp {x x' : (NameSampleSpace → ZMod (p ^ n)) → W.M.F} {X Y : NameSampleSpace → ℤ} {Q : ℤ} {E' L₀ : NameSampleSpace → ZMod (p ^ n)} (hx : IsNormalPoint x)
-~~~
+In this directory, [LocalPeriod.NumericalBounds](NumericalBounds.lean#L121) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Middle.lean](Middle.lean#L36) at line 36
+- $( a : \mathbb{N} )$
 
-~~~lean
-theorem _root_.AbcNumberFields.LiftsT.three_lp {q q' : ℕ} [NeZero q] [NeZero q'] (hq : Real.log (Fintype.card (ZMod q)) ≤ s.J)
-~~~
+The conclusion is
+
+$$
+0 \le ( s . J^{-1} )^{( a + 1 )} \land 10 \cdot ( s . J^{-1} )^{( a + 1 )} \le ( s . J^{-1} )^{a}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem _root_.AbcNumberFields.LiftsT.Num.share
+    (a : ℕ) :
+    0 ≤ s.J⁻¹ ^ (a + 1) ∧ 10 * s.J⁻¹ ^ (a + 1) ≤ s.J⁻¹ ^ a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Sizes"]
+    m1["NumericalBounds"]
+    m2["Cone"]
+    m3["Scale"]
+    m4["MeetProjection"]
+    m5["Periodicity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalPeriodicity.Sizes](../../../../Foundations/JetTheory/Lifts/LocalPeriodicity/Sizes.lean) · [LocalPeriod.NumericalBounds](NumericalBounds.lean) · [LocalPeriodicity.Cone](../../../../Foundations/JetTheory/Lifts/LocalPeriodicity/Cone.lean) · [LiftsAtScale.Scale](../Scale.lean) · [LocalPeriod.MeetProjection](MeetProjection.lean) · [LocalPeriod.Periodicity](Periodicity.lean)
 
 ## Files here
 
@@ -57,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LocalPeriod.lean | 3 | [LocalPeriod/MeetProjection](MeetProjection.lean) → [LiftsAtScale/LocalPeriod](../LocalPeriod.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

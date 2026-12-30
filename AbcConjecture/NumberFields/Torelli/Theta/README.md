@@ -16,17 +16,54 @@ One exit from this directory is [FamilyThetaFunctions](FamilyThetaFunctions.lean
 
 [Theta/FamilyThetaFunctions](FamilyThetaFunctions.lean) → [Prym/ThetaFunctionExistence](../../../../AnabelianGeometry/TeichmullerForms/Prym/ThetaFunctionExistence.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FamilyThetaFunctions.lean](FamilyThetaFunctions.lean#L192) at line 192
+## Statement of `symplectic_int_of_mem_gauss`
 
-~~~lean
-theorem Theta.thetasOf_proof : SiegelFacts → GaussLaws → ThetaSeriesAnalytic → SeriesLaws → ThetasOf := by
-~~~
+In this directory, [Theta.GaussianLattice](GaussianLattice.lean#L60) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrobeniusBasis.lean](FrobeniusBasis.lean#L149) at line 149
+- $\lbrace g : \mathbb{N} \rbrace$
 
-~~~lean
-theorem Theta.frobenius_proof [UptoEnergy] : Frobenius := by
-~~~
+- $\lbrace x \thinspace y : \mathsf{Euc} \thinspace g \rbrace$
+
+- $( \mathsf{hx} : x \in \mathsf{gauss} \thinspace g )$
+
+- $( \mathsf{hy} : y \in \mathsf{gauss} \thinspace g )$
+
+The conclusion is
+
+$$
+\exists n : \mathbb{Z} , \mathsf{sy} \thinspace x \thinspace y = n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma symplectic_int_of_mem_gauss
+    {g : ℕ}
+    {x y : Euc g}
+    (hx : x ∈ gauss g)
+    (hy : y ∈ gauss g) :
+    ∃ n : ℤ, sy x y = n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Siegel"]
+    m1["GaussianLattice"]
+    m2["Corollaries"]
+    m3["ThetaFunctionExistence"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Theta.Siegel](Siegel.lean) · [Theta.GaussianLattice](GaussianLattice.lean) · [Curve.Corollaries](../Curve/Corollaries.lean) · [Prym.ThetaFunctionExistence](../../../../AnabelianGeometry/TeichmullerForms/Prym/ThetaFunctionExistence.lean)
 
 ## Files here
 
@@ -62,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AnabelianGeometry | 8 | [Theta/FamilyThetaFunctions](FamilyThetaFunctions.lean) → [Prym/ThetaFunctionExistence](../../../../AnabelianGeometry/TeichmullerForms/Prym/ThetaFunctionExistence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [PadicPowers](PadicPowers.lean), imported by [In
 
 [Logarithms/PadicPowers](PadicPowers.lean) → [AffineAction/Lemmas](../../Lemmas.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [PadicPowers.lean](PadicPowers.lean#L60) at line 60
+## Statement of `mem_trivial_mod_group_iff`
 
-~~~lean
-theorem padic_power_statement_holds : PadicPowersOfAutomorphisms := by
-~~~
+In this directory, [Logarithms.OneParameterSubgroups](OneParameterSubgroups.lean#L97) gives the following theorem. Section variables and instances remain in scope.
 
-From [BracketOfLogarithms.lean](BracketOfLogarithms.lean#L120) at line 120
+Here $\mathbf{N1}$ denotes `TrivialOnQuotientGroup`.
 
-~~~lean
-theorem exists_bracket_log_eq_log_combination (c : IsOpenCharacteristicSubgroup U) {k} (m : k ∈ G) : ∃ d : _ →₀ ℂ_[p], (∀ k ∈ d.support, k ∈ G) ∧ ∀ l, IsZeroExtendedHom U l → br (lg s) (lg k) l = lw d l…
-~~~
+The conclusion is
+
+$$
+k \in \mathbf{N1} \thinspace Z \thinspace Z^{\prime} \leftrightarrow \forall l \in Z , l \thinspace \circ k - l \in Z^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_trivial_mod_group_iff :
+    k ∈ TrivialOnQuotientGroup Z Z' ↔ ∀ l ∈ Z, l ∘ k - l ∈ Z'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BracketOfLogarithms"]
+    m1["OneParameterSubgroups"]
+    m2["EigenvalueLogarithms"]
+    m3["RationalChain"]
+    m4["Part04"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Logarithms.BracketOfLogarithms](BracketOfLogarithms.lean) · [Logarithms.OneParameterSubgroups](OneParameterSubgroups.lean) · [LogarithmWeights.EigenvalueLogarithms](../../../LogarithmWeights/EigenvalueLogarithms.lean) · [Logarithms.RationalChain](RationalChain.lean) · [Assembly.Part04](../Assembly/Part04.lean)
 
 ## Files here
 
@@ -65,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Layers | 1 | [Logarithms/BracketOfLogarithms](BracketOfLogarithms.lean) → [Layers/FormsOfLayer](../Layers/FormsOfLayer.lean) |
 | Lemmas.lean | 1 | [Logarithms/PadicPowers](PadicPowers.lean) → [AffineAction/Lemmas](../../Lemmas.lean) |
 | Moments | 1 | [Logarithms/LogarithmFamily](LogarithmFamily.lean) → [Moments/ConstantMoments](../Moments/ConstantMoments.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

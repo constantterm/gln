@@ -16,17 +16,43 @@ One exit from this directory is [HypothesesProved](HypothesesProved.lean), impor
 
 [DeRham/HypothesesProved](HypothesesProved.lean) → [ReciprocityLaw/Main](../Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [HypothesesProved.lean](HypothesesProved.lean#L16) at line 16
+## Statement of `mem_invariants`
 
-~~~lean
-theorem homologyIsSum_holds : HomologyIsSum :=
-~~~
+In this directory, [DeRham.AlmostInvariant](AlmostInvariant.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L20) at line 20
+- $\lbrace x : E \rbrace$
 
-~~~lean
-theorem abelianOfWeights (basis : Step.AbelianOfBasis) (pure : Step.AbelianPure)
-~~~
+The conclusion is
+
+$$
+x \in \mathsf{invariants} \thinspace \rho \leftrightarrow \forall g , \rho \thinspace g \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_invariants
+    {x : E} :
+    x ∈ invariants ρ ↔ ∀ g, ρ g x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AlmostInvariant"]
+    m1["Limit"]
+    m2["Main"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[DeRham.AlmostInvariant](AlmostInvariant.lean) · [DeRham.Limit](Limit.lean) · [DeRham.Main](Main.lean)
 
 ## Subdirectories
 
@@ -113,5 +139,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | UnrestrictedRamification | 4 | [DeRham/AxSenTate](AxSenTate.lean) → [UnrestrictedRamification/WeightUnique](../UnrestrictedRamification/WeightUnique.lean) |
 | LFunctions | 3 | [DeRham/Main](Main.lean) → [LFunctions/CyclotomicTheorem](../LFunctions/CyclotomicTheorem.lean) |
 | LObjectEntireness | 3 | [DeRham/Lifting](Lifting.lean) → [LObjectEntireness/Multiplier](../LObjectEntireness/Multiplier.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

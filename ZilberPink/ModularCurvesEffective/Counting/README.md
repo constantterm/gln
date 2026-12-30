@@ -16,11 +16,46 @@ One exit from this directory is [PointCount](PointCount.lean), imported by [Modu
 
 [Counting/PointCount](PointCount.lean) → [Assembly/Reduction](../../ModularEffective/Assembly/Reduction.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [PointCount.lean](PointCount.lean#L49) at line 49
+## Statement of `matrixEntryBound_holds`
 
-~~~lean
-theorem matrixEntryBound_holds : MatrixEntryBound := by
-~~~
+In this directory, [Counting.PointCount](PointCount.lean#L49) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `MatrixEntryBound`.
+
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem matrixEntryBound_holds :
+    MatrixEntryBound
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CountingOrbitStatements"]
+    m1["PointCount"]
+    m2["Reduction"]
+    m3["Defs"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ModularCurvesEffective.CountingOrbitStatements](../CountingOrbitStatements.lean) · [Counting.PointCount](PointCount.lean) · [Assembly.Reduction](../../ModularEffective/Assembly/Reduction.lean) · [ModularEffective.Defs](../../ModularEffective/Defs.lean) · [Assembly.Main](../../ModularEffective/Assembly/Main.lean)
 
 ## Files here
 
@@ -45,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ModularEffective | 1 | [Counting/PointCount](PointCount.lean) → [Assembly/Reduction](../../ModularEffective/Assembly/Reduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

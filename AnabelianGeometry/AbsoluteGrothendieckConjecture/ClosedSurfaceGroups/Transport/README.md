@@ -16,17 +16,52 @@ One exit from this directory is [TransportInvariants](TransportInvariants.lean),
 
 [Transport/TransportInvariants](TransportInvariants.lean) → [ClosedSurfaceGroups/FromExistence](../FromExistence.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TransportInvariants.lean](TransportInvariants.lean#L102) at line 102
+## Statement of `tr_del_ne`
 
-~~~lean
-theorem transportMatrixModCusps_holds₂ : TransportMatrixModCusps p := fun X X1 M M1 z z1 t => by
-~~~
+In this directory, [Transport.CuspSections](CuspSections.lean#L106) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EigensectionTransport.lean](EigensectionTransport.lean#L110) at line 110
+- $( \mathsf{hCL} : \mathsf{ClassesOfPoint} \thinspace p )$
 
-~~~lean
-theorem tr_val (hCL : ClassesOfPoint p) (hCu : CuspStatement p) {Φ : Matrix (Fin M1.FreeModuleRank) (Fin M.FreeModuleRank) (padicIntMvPowerSeries p M1.h)} {Φ'}
-~~~
+- $( z : \mathsf{Pt} \thinspace M )$
+
+The conclusion is
+
+$$
+\exists r , \mathsf{es} \thinspace ( z . \beta \thinspace ( M . \delta \thinspace r ) ) - 1 \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tr_del_ne
+    (hCL : ClassesOfPoint p)
+    (z : Pt M) :
+    ∃ r, es (z.β (M.δ r)) - 1 ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["JetsToSeries"]
+    m1["CuspSections"]
+    m2["SymmetryMatrixExistence"]
+    m3["TwistsAndAdditivity"]
+    m4["EtaTransport"]
+    m5["SenOperatorsOnCycles"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Transport.JetsToSeries](JetsToSeries.lean) · [Transport.CuspSections](CuspSections.lean) · [Transport.SymmetryMatrixExistence](SymmetryMatrixExistence.lean) · [SenDataSplitting.TwistsAndAdditivity](../../SenDataSplitting/TwistsAndAdditivity.lean) · [Transport.EtaTransport](EtaTransport.lean) · [Transport.SenOperatorsOnCycles](SenOperatorsOnCycles.lean)
 
 ## Files here
 
@@ -71,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 11 | [Transport/TransportInvariants](TransportInvariants.lean) → [Transport/TransportInvariants](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ClosedSurfaceGroups/Transport/TransportInvariants.lean) |
 | FromExistence.lean | 1 | [Transport/TransportInvariants](TransportInvariants.lean) → [ClosedSurfaceGroups/FromExistence](../FromExistence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

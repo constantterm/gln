@@ -16,17 +16,46 @@ One exit from this directory is [Theorems](Theorems.lean), imported by [ProPGrot
 
 [CurveGroupPresentation/Theorems](Theorems.lean) → [OpenImageReduction/SchreierFormula](../../ProPGrothendieckConjecture/OpenImageReduction/SchreierFormula.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Theorems.lean](Theorems.lean#L13) at line 13
+## Statement of `as_card`
 
-~~~lean
-theorem existsGraphMovingExtension_holds_atEveryPrime : ExistsMarkedExtensionInstanceAtEveryPrime p := SurfaceGroupStructure.existsGraphMovingExtension_of_padicInstance_atEveryPrime p (curvePadicInstanc…
-~~~
+In a related module on the import path, [SurfaceGroupStructure.ArithmeticGroup](../../../AbsoluteGrothendieckConjecture/CurveGroupPresentation/SurfaceGroupStructure/ArithmeticGroup.lean#L38) gives the following theorem. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L14) at line 14
+The conclusion is
 
-~~~lean
-def PadicInstanceOfLocalHypothesesAtEveryPrime : Prop := 2 ≤ p → ∀ (Γ : Subgroup (padicAbsGaloisGroup p)) (M : Type) [Field M] [Algebra (RatFunc (Qb p)) M] [FiniteDimensional (RatFunc (Qb p)) M]
-~~~
+$$
+\mathsf{Cardinal} . \mathsf{mk} \thinspace ( \mathsf{Qb} \thinspace p ) \le \mathsf{Cardinal} . \mathsf{continuum}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem as_card :
+    Cardinal.mk (Qb p) ≤ Cardinal.continuum
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.Curve<br/>GroupPresentation.SurfaceGroupStructure.ArithmeticGroup"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.CurveGroup<br/>Presentation.SurfaceGroupStructure.ArithmeticGroup"]
+    m2["AtEveryPrime.AbsoluteGrothendieck<br/>Conjecture.CurveGroupPresentation.Statement"]
+    m3["PuncturedLine.Statement"]
+    m4["Theorems"]
+    m5["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.CurveGroupPresentation.Statement"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[SurfaceGroupStructure.ArithmeticGroup](../../../AbsoluteGrothendieckConjecture/CurveGroupPresentation/SurfaceGroupStructure/ArithmeticGroup.lean) · [SurfaceGroupStructure.ArithmeticGroup](SurfaceGroupStructure/ArithmeticGroup.lean) · [CurveGroupPresentation.Statement](Statement.lean) · [PuncturedLine.Statement](../PuncturedLine/Statement.lean) · [CurveGroupPresentation.Theorems](Theorems.lean) · [CurveGroupPresentation.Statement](../../../AbsoluteGrothendieckConjecture/CurveGroupPresentation/Statement.lean)
 
 ## Subdirectories
 
@@ -59,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ProPGrothendieckConjecture | 2 | [CurveGroupPresentation/Theorems](Theorems.lean) → [OpenImageReduction/SchreierFormula](../../ProPGrothendieckConjecture/OpenImageReduction/SchreierFormula.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

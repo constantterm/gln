@@ -16,17 +16,50 @@ One exit from this directory is [Stages](Stages.lean), imported by [DiagonalArgu
 
 [StarMove/Stages](Stages.lean) → [Splitting/StarMove](../StarMove.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Stages.lean](Stages.lean#L150) at line 150
+## Statement of `flag_of_code`
 
-~~~lean
-lemma cost_starMove_bound_of_few_heavy_blocks {δ Ψ : ℝ} (hδ : 0 < δ) {σ : ℕ} {ω : R → F} (hn : ∀ k o, n k o ω ≤ 𝒜.z)
-~~~
+In this directory, [StarMove.Block](Block.lean#L60) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Links.lean](Links.lean#L151) at line 151
+- $\lbrace b : \mathsf{BlockIndexBit} \rbrace$
 
-~~~lean
-lemma cost_sum_sq_bundle_width_eq (o : X) : ∑ q, (∑ p, ((bd π cl n μ op q p o).w : ℝ)) ^ 2 / mult q =
-~~~
+- $( h : ( \mathsf{code} \thinspace b ) . \mathsf{isRight} )$
+
+The conclusion is
+
+$$
+b \thinspace ( . \mathsf{inl} \thinspace \mathsf{false} ) = 1 \lor b \thinspace ( . \mathsf{inl} \thinspace \mathsf{true} ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma flag_of_code
+    {b : BlockIndexBit}
+    (h : (code b).isRight) :
+    b (.inl false) = 1 ∨ b (.inl true) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Block"]
+    m2["Crossing"]
+    m3["CloudRouting"]
+    m4["Links"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Splitting.Defs](../Defs.lean) · [StarMove.Block](Block.lean) · [StarMove.Crossing](Crossing.lean) · [Splitting.CloudRouting](../CloudRouting.lean) · [StarMove.Links](Links.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | StarMove.lean | 1 | [StarMove/Stages](Stages.lean) → [Splitting/StarMove](../StarMove.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

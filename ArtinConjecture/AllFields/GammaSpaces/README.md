@@ -16,17 +16,47 @@ One exit from this directory is [Equivariant/Trace](Equivariant/Trace.lean), imp
 
 [Equivariant/Trace](Equivariant/Trace.lean) → [Assembly/PatchedChains](../Assembly/PatchedChains.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Equivariant/Trace.lean](Equivariant/Trace.lean#L83) at line 83
+## Statement of `mem_high`
 
-~~~lean
-theorem traceOperator (h2 : p ≠ 2) : TraceOperator p κ :=
-~~~
+In this subtree, [ProjectiveDimension.BorelHomotopyOrbits](ProjectiveDimension/BorelHomotopyOrbits.lean#L71) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StableCategory/Instance.lean](StableCategory/Instance.lean#L8) at line 8
+- $\lbrace n \thinspace x \rbrace$
 
-~~~lean
-theorem stable (hp : p ≠ 2) : Stable p where
-~~~
+The conclusion is
+
+$$
+x \in \mathsf{high} \thinspace K \thinspace n \leftrightarrow \forall i \le n , x \thinspace i = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mem_high
+    {n x} :
+    x ∈ high K n ↔ ∀ i ≤ n, x i = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PrimePowerGroups"]
+    m1["BorelHomotopyOrbits"]
+    m2["Main"]
+    m3["Cones"]
+    m4["PermutationLattice"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[ProjectiveDimension.PrimePowerGroups](ProjectiveDimension/PrimePowerGroups.lean) · [ProjectiveDimension.BorelHomotopyOrbits](ProjectiveDimension/BorelHomotopyOrbits.lean) · [ProjectiveDimension.Main](ProjectiveDimension/Main.lean) · [FiniteProjectiveDimension.Cones](FiniteProjectiveDimension/Cones.lean) · [ProjectiveDimension.PermutationLattice](ProjectiveDimension/PermutationLattice.lean)
 
 ## Subdirectories
 
@@ -86,5 +116,3 @@ theorem stable (hp : p ≠ 2) : Stable p where
 | AllFieldsProofs | 7 | [Foundations/Operations](Foundations/Operations.lean) → [GammaSpaceHomotopyCategory/SphericalChainMaps](../../AllFieldsProofs/GammaSpaces/GammaSpaceHomotopyCategory/SphericalChainMaps.lean) |
 | Assembly | 1 | [Equivariant/Trace](Equivariant/Trace.lean) → [Assembly/PatchedChains](../Assembly/PatchedChains.lean) |
 | Lifts | 1 | [CyclicTower/DirectSystemDefs](CyclicTower/DirectSystemDefs.lean) → [Lifts/WordSequenceDefs](../Lifts/WordSequenceDefs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

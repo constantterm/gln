@@ -16,17 +16,45 @@ One exit from this directory is [LatticeGenerators](LatticeGenerators.lean), imp
 
 [Kunneth/LatticeGenerators](LatticeGenerators.lean) → [LeadingTerm/Defs](../../Isogeny/LeadingTerm/Defs.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LatticeGenerators.lean](LatticeGenerators.lean#L138) at line 138
+## Statement of `slice_apply`
 
-~~~lean
-theorem stableOff_lat (l : L.allSites ⊆ S) : StableOff S (L.lat j ρ) := fun a o n s m => by
-~~~
+In this directory, [Kunneth.Slices](Slices.lean#L94) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ComplementaryParts.lean](ComplementaryParts.lean#L145) at line 145
+- $( w \thinspace r \thinspace y )$
 
-~~~lean
-theorem isProduct_extra (u : A₁ ⊕ A₂ ≃ A) {L₁ : ∀ c : A₁ ⊕ B, Label K (LeafOf c) (GroupOf c) (BaseOf c)} {L₂ : A₂ → Label K Hs Γ G}
-~~~
+The conclusion is
+
+$$
+h . \mathsf{slice} \thinspace w \thinspace r \thinspace y = r \thinspace ( e . \mathsf{leaf} . \mathsf{pair} \thinspace y \thinspace w )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem slice_apply
+    (w r y) :
+    h.slice w r y = r (e.leaf.pair y w)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OrdinarySections"]
+    m1["Slices"]
+    m2["ExternalProduct"]
+    m3["OperatorLifts"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Kunneth.OrdinarySections](OrdinarySections.lean) · [Kunneth.Slices](Slices.lean) · [Products.ExternalProduct](../../../Lamination/Products/ExternalProduct.lean) · [Kunneth.OperatorLifts](OperatorLifts.lean)
 
 ## Files here
 
@@ -69,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Frames | 2 | [Kunneth/ComplementaryParts](ComplementaryParts.lean) → [PassiveFactor/OperatorLift](../../../Frames/ThickPoints/Rotations/PassiveFactor/OperatorLift.lean) |
 | Picard | 2 | [Kunneth/Bipartitions](Bipartitions.lean) → [Invariants/Tubes](../../../Picard/WildClass/Trees/Invariants/Tubes.lean) |
 | SteinbergForms | 2 | [Kunneth/ComplementaryParts](ComplementaryParts.lean) → [Rotation/OperatorLift](../../../../SteinbergForms/FactorTheorem/Rotation/OperatorLift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

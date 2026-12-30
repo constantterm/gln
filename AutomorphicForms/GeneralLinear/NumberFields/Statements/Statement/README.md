@@ -16,17 +16,49 @@ One exit from this directory is [EveryNumberField](EveryNumberField.lean), impor
 
 [Statement/EveryNumberField](EveryNumberField.lean) → [Clauses/SecondPart](../../../../../Results/Clauses/SecondPart.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [EveryNumberField.lean](EveryNumberField.lean#L5) at line 5
+## Statement of `isCusp_iff`
 
-~~~lean
-theorem GeneralLinearForms.MainTheorems₃.everything : GeneralLinearForms.AdelicTransferComparison.Transfers → GeneralLinearForms.MainTheorems₃.Extras ∧ GeneralLinearForms.MainTheorems₃.Varieties ∧ Gener…
-~~~
+In a related module on the import path, [Frames.RationalFrame](../../Assembly/Frames/RationalFrame.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RationalField.lean](RationalField.lean#L9) at line 9
+- $\lbrace \varphi : G \thinspace \mathbb{Q} \thinspace n \to \mathbb{C} \rbrace$
 
-~~~lean
-def Realised (Q : AutomorphicGLn.Statement.RationalCuspForms) : Prop :=
-~~~
+The conclusion is
+
+$$
+\mathsf{IsCusp} \thinspace \varphi \leftrightarrow \mathsf{RamanujanBound} . \mathsf{Statement} . \mathsf{IsCuspForm} \thinspace \varphi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isCusp_iff
+    {φ : G ℚ n → ℂ} :
+    IsCusp φ ↔ RamanujanBound.Statement.IsCuspForm φ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RationalField"]
+    m1["RationalFrame"]
+    m2["FormsAsCovers.Statement"]
+    m3["EveryPlace.Statement"]
+    m4["Hypotheses"]
+    m5["Towers"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[Statement.RationalField](RationalField.lean) · [Frames.RationalFrame](../../Assembly/Frames/RationalFrame.lean) · [FormsAsCovers.Statement](../../../../../GaussianModel/FormsAsCovers/Statement.lean) · [EveryPlace.Statement](../../../EveryPlace/Statement.lean) · [ExponentBound.Hypotheses](../../../../../GaussianModel/FormsAsCovers/MainTheorem/Tempered/ExponentBound/Hypotheses.lean) · [Statement.Towers](Towers.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [Statement/RationalField](RationalField.lean) → [Frames/RationalFrame](../../Assembly/Frames/RationalFrame.lean) |
 | LFunctions | 1 | [Statement/RationalField](RationalField.lean) → [RiemannHypothesis/GrandRiemannHypothesisStatement](../../LFunctions/RiemannHypothesis/GrandRiemannHypothesisStatement.lean) |
 | Representations | 1 | [Statement/EveryNumberField](EveryNumberField.lean) → [Representations/Steps](../Representations/Steps.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

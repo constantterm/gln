@@ -16,17 +16,49 @@ One exit from this directory is [HarishChandraModule](HarishChandraModule.lean),
 
 [KFiniteVectors/HarishChandraModule](HarishChandraModule.lean) → [CuspFormVectors/CompactAveraging](../../AutomorphicForms/CuspFormVectors/CompactAveraging.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HarishChandraModule.lean](HarishChandraModule.lean#L176) at line 176
+## Statement of `mem_FS`
 
-~~~lean
-theorem inner_expG_eq_zero_of_inner_Lu_pow (X) (f : CuspFiniteVectorSpan π) (v : D.E.E) (h : ∀ m, ⟪v, I D ((UnitaryLieAction D w X ^ m) f)⟫_ℂ = 0) :
-~~~
+In this directory, [KFiniteVectors.HarishChandraModule](HarishChandraModule.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Admissibility.lean](Admissibility.lean#L94) at line 94
+- $\lbrace f \rbrace$
 
-~~~lean
-theorem dec : ∃ A : URep (GL (Fin n) ℝ), ∀ x, IsKFiniteVector₂ (ur D.E) (AutomorphicRepresentationsGL.StandardMaximalCompactAdelic K n) x →
-~~~
+Here $\mathbf{N1}$ denotes `CuspFiniteVectorSpan`.
+
+The conclusion is
+
+$$
+f \in \mathbf{N1} \thinspace \pi \leftrightarrow f \in \pi . \mathsf{fin}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_FS
+    {f} :
+    f ∈ CuspFiniteVectorSpan π ↔ f ∈ π.fin
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Admissibility"]
+    m1["HarishChandraModule"]
+    m2["Statement"]
+    m3["CompactAveraging"]
+    m4["DualLattice"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[KFiniteVectors.Admissibility](Admissibility.lean) · [KFiniteVectors.HarishChandraModule](HarishChandraModule.lean) · [LanglandsClassification.Statement](../LanglandsClassification/Statement.lean) · [CuspFormVectors.CompactAveraging](../../AutomorphicForms/CuspFormVectors/CompactAveraging.lean) · [HilbertModularForms.DualLattice](../../AutomorphicForms/HilbertModularForms/DualLattice.lean)
 
 ## Files here
 
@@ -55,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AutomorphicForms | 2 | [KFiniteVectors/HarishChandraModule](HarishChandraModule.lean) → [CuspFormVectors/CompactAveraging](../../AutomorphicForms/CuspFormVectors/CompactAveraging.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

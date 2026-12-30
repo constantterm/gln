@@ -16,17 +16,48 @@ One exit from this directory is [Existence](Existence.lean), imported by [FirstO
 
 [Frame/Existence](Existence.lean) → [PolynomialDifferences/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L14) at line 14
+## Statement of `galois_stableUnderOpenSubgroup_holds_atEveryPrime`
 
-~~~lean
-theorem frame_of_atEveryPrime (hE : SenOperatorOnFunctionsExistsAtEveryPrime p) (hW : WeightVectorIsEigenvectorAtEveryPrime p) (hF : PolyDifferenceFiniteDimAtEveryPrime p) (hM : SenOperatorOnFunctions.M…
-~~~
+In a related module on the import path, [PolynomialDifferences.Main](../Main.lean#L27) gives the following theorem. Section variables and instances remain in scope.
 
-From [GaloisStability.lean](GaloisStability.lean#L13) at line 13
+Here $\mathbf{N1}$ denotes `GaloisActionStepAtEveryPrime`.
 
-~~~lean
-theorem frame_gal_of_atEveryPrime (hFr : FrameExistsAtEveryPrime p) : GaloisActionStepAtEveryPrime p := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem galois_stableUnderOpenSubgroup_holds_atEveryPrime :
+    GaloisActionStepAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AtEveryPrime.AbsoluteGrothendieckConjecture.First<br/>OrderJets.PolynomialDifferences.Frame.Existence"]
+    m1["Main"]
+    m2["WeightBasis"]
+    m3["WeightSpan"]
+    m4["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>FirstOrderJets.PolynomialDifferences.Frame.Existence"]
+    m5["GaloisStability"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m5 --> m1
+```
+
+[Frame.Existence](Existence.lean) · [PolynomialDifferences.Main](../Main.lean) · [Frame.WeightBasis](WeightBasis.lean) · [Frame.WeightSpan](WeightSpan.lean) · [Frame.Existence](../../../../../AbsoluteGrothendieckConjecture/FirstOrderJets/PolynomialDifferences/Frame/Existence.lean) · [Frame.GaloisStability](GaloisStability.lean)
 
 ## Files here
 
@@ -56,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 2 | [Frame/Existence](Existence.lean) → [PolynomialDifferences/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

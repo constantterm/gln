@@ -16,17 +16,52 @@ One exit from this directory is [ArchimedeanNorm/Analytic](ArchimedeanNorm/Analy
 
 [ArchimedeanNorm/Analytic](ArchimedeanNorm/Analytic.lean) → [ThetaCone/HalfPeriodsNoCommonZero](../ThetaImage/ThetaCone/HalfPeriodsNoCommonZero.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ArchimedeanNorm/Analytic.lean](ArchimedeanNorm/Analytic.lean#L440) at line 440
+## Statement of `exists_mem_of_isTransversal`
 
-~~~lean
-theorem lintegral_abs_det_le_lintegral_tsum_fiber {E : Type*} [NormedAddCommGroup E]
-~~~
+In this directory, [FaltingsThetaComparison.ConjugateFibrePoint](ConjugateFibrePoint.lean#L26) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Presentations/InjectiveEven.lean](Presentations/InjectiveEven.lean#L10) at line 10
+- $\lbrace T : \mathsf{Finset} \thinspace ( \mathsf{Characteristic} \thinspace g \thinspace M ) \rbrace$
 
-~~~lean
-def ThetaMapInjectiveTwo : Prop :=
-~~~
+- $( \mathsf{hT} : \mathbf{N1} \thinspace M \thinspace T )$
+
+Here $\mathbf{N1}$ denotes `IsQuarterTransversal`.
+
+The conclusion is
+
+$$
+\exists c , c \in T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma exists_mem_of_isTransversal
+    {T : Finset (Characteristic g M)}
+    (hT : IsQuarterTransversal M T) :
+    ∃ c, c ∈ T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Conjugate"]
+    m1["ConjugateFibrePoint"]
+    m2["Main"]
+    m3["InjectiveEven"]
+    m4["ThetaPresentations"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Presentations.Conjugate](Presentations/Conjugate.lean) · [FaltingsThetaComparison.ConjugateFibrePoint](ConjugateFibrePoint.lean) · [Presentations.Main](Presentations/Main.lean) · [Presentations.InjectiveEven](Presentations/InjectiveEven.lean) · [Torus.ThetaPresentations](../Torus/ThetaPresentations.lean)
 
 ## Subdirectories
 
@@ -79,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EffectiveFaltingsHeight | 4 | [Presentations/ProportionalThetaConstants](Presentations/ProportionalThetaConstants.lean) → [Levels/Conjugate](../EffectiveFaltingsHeight/Levels/Conjugate.lean) |
 | ThetaImage | 3 | [ArchimedeanNorm/Analytic](ArchimedeanNorm/Analytic.lean) → [ThetaCone/HalfPeriodsNoCommonZero](../ThetaImage/ThetaCone/HalfPeriodsNoCommonZero.lean) |
 | SmoothThetaFamily | 2 | [Presentations/Statements](Presentations/Statements.lean) → [SmoothThetaFamily/ThetaImageFieldOfDefinition](../SmoothThetaFamily/ThetaImageFieldOfDefinition.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

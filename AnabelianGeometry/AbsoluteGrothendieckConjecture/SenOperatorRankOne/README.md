@@ -16,17 +16,45 @@ One exit from this directory is [DifferenceQuotients/Operators](DifferenceQuotie
 
 [DifferenceQuotients/Operators](DifferenceQuotients/Operators.lean) → [FontaineTheta/GaloisAction](../HodgeTateRankTwoLattice/FontaineTheta/GaloisAction.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [DifferenceQuotients/Operators.lean](DifferenceQuotients/Operators.lean#L143) at line 143
+## Statement of `oneSubDivPow_one`
 
-~~~lean
-theorem cocycleOperator_mul {m0 : ℕ} {U : ℤ_[p] → Matrix (Fin R) (Fin R) (padicIntSeries p)}
-~~~
+In this subtree, [KummerModule.Quotient](KummerModule/Quotient.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KummerModule/Derivative.lean](KummerModule/Derivative.lean#L22) at line 22
+- $( k : \mathbb{N} )$
 
-~~~lean
-theorem kummerCocycleDerivEqLog_holds : KummerCocycleDerivEqNegSmulLog := by
-~~~
+The conclusion is
+
+$$
+\mathsf{oneSubDivPow} \thinspace p \thinspace k \thinspace 1 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem oneSubDivPow_one
+    (k : ℕ) :
+    oneSubDivPow p k 1 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Quotient"]
+    m2["Derivative"]
+    m3["BinomialSeries"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[KummerModule.Statement](KummerModule/Statement.lean) · [KummerModule.Quotient](KummerModule/Quotient.lean) · [KummerModule.Derivative](KummerModule/Derivative.lean) · [KummerModule.BinomialSeries](KummerModule/BinomialSeries.lean)
 
 ## Subdirectories
 
@@ -66,5 +94,3 @@ theorem kummerCocycleDerivEqLog_holds : KummerCocycleDerivEqNegSmulLog := by
 | RankOneSenTheory | 6 | [Statements/HodgeTateGammaModules](Statements/HodgeTateGammaModules.lean) → [PowerSeriesLift/TateBound](../RankOneSenTheory/TwoTateTwists/PowerSeriesLift/TateBound.lean) |
 | HodgeTateRankTwoLattice | 5 | [DifferenceQuotients/Operators](DifferenceQuotients/Operators.lean) → [FontaineTheta/GaloisAction](../HodgeTateRankTwoLattice/FontaineTheta/GaloisAction.lean) |
 | SenTheoryFullRank | 5 | [DifferenceQuotients/Operators](DifferenceQuotients/Operators.lean) → [LeafPullback/Cocycle](../SenTheoryFullRank/GaussPoints/LeafPullback/Cocycle.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

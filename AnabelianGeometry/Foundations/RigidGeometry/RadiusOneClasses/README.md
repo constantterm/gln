@@ -16,17 +16,59 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CurveMo
 
 [RadiusOneClasses/Main](Main.lean) → [CurveModels/Part10](../../Assembly/CurveModels/Part10.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `inv_mem_of_one_le_valuation`
 
-~~~lean
-theorem coprimeDivisible_of_weilBound (hA0 : A0) (hM3 : M3) (hM6 : M6) (hD1 : D1) (hL0 : L0) (hL2 : L2) (hN1 : N1) (hW1 : W1) : D3 :=
-~~~
+In this directory, [RadiusOneClasses.GoodChart](GoodChart.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GoodChart.lean](GoodChart.lean#L60) at line 60
+- $\lbrace E : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem existsGoodChartAtInfinity_holds (hM3 : M3) (hM6 : M6) : ExistsGoodChartAtInfinity := by
-~~~
+- $[ \mathsf{Field} \thinspace E ]$
+
+- $( V : \mathbf{N1} \thinspace E )$
+
+- $( y : E )$
+
+- $( h : 1 \le V . \mathsf{valuation} \thinspace y )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+y^{-1} \in V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inv_mem_of_one_le_valuation
+    {E : Type}
+    [Field E]
+    (V : ValuationSubring E)
+    (y : E)
+    (h : 1 ≤ V.valuation y) :
+    y⁻¹ ∈ V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["GoodChart"]
+    m2["Main"]
+    m3["DiscPointInjective"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[RadiusOneClasses.Statement](Statement.lean) · [RadiusOneClasses.GoodChart](GoodChart.lean) · [RadiusOneClasses.Main](Main.lean) · [TorsionClasses.DiscPointInjective](../TorsionClasses/DiscPointInjective.lean)
 
 ## Files here
 
@@ -64,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | TorsionClasses | 4 | [RadiusOneClasses/OneUnitClasses](OneUnitClasses.lean) → [TorsionClasses/RadiusOne](../TorsionClasses/RadiusOne.lean) |
 | Assembly | 1 | [RadiusOneClasses/Main](Main.lean) → [CurveModels/Part10](../../Assembly/CurveModels/Part10.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

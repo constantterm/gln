@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [BigImage/GaloisT
 
 [GeometricAutomorphism/Main](Main.lean) → [GaloisTowers/InductionBase](../../BigImage/GaloisTowers/InductionBase.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L59) at line 59
+## Statement of `finiteImageActsLinearly_of_trivialCentraliser`
 
-~~~lean
-theorem fg_of (_gs : ProPGrothendieck.HyperbolicCurves.SubPadicGaloisFieldClass) (sm : ProPGrothendieck.HyperbolicCurves.TrivialCentraliserInfiniteImageUp) : ProPGrothendieck.HyperbolicCurves.FiniteImag…
-~~~
+In this directory, [GeometricAutomorphism.Main](Main.lean#L7) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteModel.lean](FiniteModel.lean#L22) at line 22
+- $( \mathsf{sm} : \mathbf{N1} . \mathbf{N2} . \mathbf{N3} )$
 
-~~~lean
-theorem fg_mod [Algebra k K] [Algebra k Ω] [IsScalarTower k K Ω] (f : L.FG) (d : Algebra.trdeg K L = 1) {C : Set (ValuationSubring L)} (c : C.Finite) {t : Ω} (m : t ∈ L)
-~~~
+Here $\mathbf{N1}$ denotes `ProPGrothendieck`, $\mathbf{N2}$ denotes `HyperbolicCurves`, $\mathbf{N3}$ denotes `TrivialCentraliserInfiniteImageUp`, $\mathbf{N4}$ denotes `FiniteImageActsLinearly`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathbf{N2} . \mathbf{N4}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem finiteImageActsLinearly_of_trivialCentraliser
+    (sm : ProPGrothendieck.HyperbolicCurves.TrivialCentraliserInfiniteImageUp) :
+    ProPGrothendieck.HyperbolicCurves.FiniteImageActsLinearly
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteModel"]
+    m1["Main"]
+    m2["Places"]
+    m3["InductionBase"]
+    m4["Unit"]
+    m5["CurveOverTower"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[GeometricAutomorphism.FiniteModel](FiniteModel.lean) · [GeometricAutomorphism.Main](Main.lean) · [GeometricAutomorphism.Places](Places.lean) · [GaloisTowers.InductionBase](../../BigImage/GaloisTowers/InductionBase.lean) · [Assembly.Unit](../../Assembly/Unit.lean) · [GaloisTowers.CurveOverTower](../../BigImage/GaloisTowers/CurveOverTower.lean)
 
 ## Files here
 
@@ -59,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GeometricAutomorphisms | 2 | [GeometricAutomorphism/Main](Main.lean) → [Centralizer/LinearityOverConstants](../../GeometricAutomorphisms/Centralizer/LinearityOverConstants.lean) |
 | PuncturedCurves | 2 | [GeometricAutomorphism/FiniteModel](FiniteModel.lean) → [PuncturedCurves/FinitelyGeneratedFieldOpen](../../PuncturedCurves/FinitelyGeneratedFieldOpen.lean) |
 | Assembly | 1 | [GeometricAutomorphism/Main](Main.lean) → [Assembly/Unit](../../Assembly/Unit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

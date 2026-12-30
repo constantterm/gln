@@ -16,17 +16,49 @@ One exit from this directory is [OperatorLift](OperatorLift.lean), imported by [
 
 [Division/OperatorLift](OperatorLift.lean) → [Rotations/Division](../Division.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [OperatorLift.lean](OperatorLift.lean#L171) at line 171
+## Statement of `recode_mem`
 
-~~~lean
-theorem _root_.SteinbergRankThree.Lam.Framing.Lifts.pointJets_only (h : (T a).Lifts Z z t ((T a).label.only Z' * (T a).label.app A) c) (k : MeasurableSet Z)
-~~~
+In this directory, [Division.OperatorLift](OperatorLift.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ThickGraph.lean](ThickGraph.lean#L106) at line 106
+- $( c \thinspace s )$
 
-~~~lean
-theorem sub_thickGraphKernel_le (a : Sparse graphSpread (support E)) (b : Sparse graphSpread (support β)) (w : ∀ v, graphCostWidth * (E.peak + β.peak) < (T v).w) :
-~~~
+The conclusion is
+
+$$
+T . \mathsf{recode} \thinspace c \thinspace s \in L . \mathsf{sections} \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem recode_mem
+    (c s) :
+    T.recode c s ∈ L.sections j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RichSubfields"]
+    m1["OperatorLift"]
+    m2["Frame"]
+    m3["Division"]
+    m4["MonomialBound"]
+    m5["Surjectivity"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[RichFields.RichSubfields](../../../../../MaassForms/RichFields/RichSubfields.lean) · [Division.OperatorLift](OperatorLift.lean) · [Diagonals.Frame](../../../../Lamination/Diagonals/Frame.lean) · [Rotations.Division](../Division.lean) · [DeepJetRank.MonomialBound](../DeepJetRank/MonomialBound.lean) · [PassiveFactor.Surjectivity](../PassiveFactor/Surjectivity.lean)
 
 ## Files here
 
@@ -56,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DeepJetRank | 2 | [Division/Monomials](Monomials.lean) → [DeepJetRank/MonomialBound](../DeepJetRank/MonomialBound.lean) |
 | Division.lean | 2 | [Division/OperatorLift](OperatorLift.lean) → [Rotations/Division](../Division.lean) |
 | PassiveFactor | 2 | [Division/Monomials](Monomials.lean) → [PassiveFactor/DimensionBound](../PassiveFactor/DimensionBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

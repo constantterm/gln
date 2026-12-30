@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Cohomology/Sprea
 
 [Support/Main](Main.lean) → [Spreading/LinearSystems](../../Spreading/LinearSystems.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Sheaves.lean](Sheaves.lean#L103) at line 103
+## Statement of `mem_idealOf`
 
-~~~lean
-theorem ext_cover (h : ∀ x : X.Point, ∃ i, idealOf (f i) ≤ x.ideal) {B : Type*} [NormedAddCommGroup B] [NormedSpace ℝ B] {S T : ClassSpace X R →L[ℝ] B}
-~~~
+In this directory, [Support.Defs](Defs.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DerivedRestriction.lean](DerivedRestriction.lean#L99) at line 99
+- $( s : X . \mathsf{Form} )$
 
-~~~lean
-theorem eventually_push : ∀ᶠ v in atTop, ∀ {R : Type} [Ring R] [Norm R] [Neumann R] [Algebra k R] {σ : Stability (FiniteComplexes X R)}, (polar X).Standard (scale _ v) σ →
-~~~
+The conclusion is
+
+$$
+s . \mathsf{val} \in \mathsf{idealOf} \thinspace f \leftrightarrow f . \mathsf{ring} \thinspace s . \mathsf{val} = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_idealOf
+    (s : X.Form) :
+    s.val ∈ idealOf f ↔ f.ring s.val = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Annihilator"]
+    m1["Defs"]
+    m2["Basic"]
+    m3["DerivedTensor"]
+    m4["Nilpotence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Support.Annihilator](Annihilator.lean) · [Support.Defs](Defs.lean) · [Complexes.Basic](../Basic.lean) · [Complexes.DerivedTensor](../DerivedTensor.lean) · [Support.Nilpotence](Nilpotence.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Lifting | 3 | [Support/Main](Main.lean) → [Lifting/Square](../../Lifting/Square.lean) |
 | Spreading | 1 | [Support/Main](Main.lean) → [Spreading/LinearSystems](../../Spreading/LinearSystems.lean) |
 | Varieties | 1 | [Support/Sheaves](Sheaves.lean) → [LargePlace/Twist](../../../Varieties/Fibre/LargePlace/Twist.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

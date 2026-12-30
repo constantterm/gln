@@ -16,17 +16,47 @@ One exit from this directory is [Degree](Degree.lean), imported by [Classes/Inva
 
 [FixedSystems/Degree](Degree.lean) → [Invariance/Basic](../Invariance/Basic.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Degree.lean](Degree.lean#L156) at line 156
+## Statement of `degree_one`
 
-~~~lean
-theorem Fixed.exists_smul (x : V.Fixed X) {t : ℝ} (h : 0 ≤ t) :
-~~~
+In this directory, [FixedSystems.Fixed](Fixed.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Fixed.lean](Fixed.lean#L130) at line 130
+- $( i )$
 
-~~~lean
-theorem exists_degree_eq (i : ι) {t : ℝ} (h : 0 ≤ t) : ∃ X, V.Fixed X ∧ X.Over V.const (V.fieldOn {i}) ∧ (V.var i).degree X = t := by
-~~~
+The conclusion is
+
+$$
+( V . \mathsf{var} \thinspace i ) . \mathsf{degree} \thinspace 1 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem degree_one
+    (i) :
+    (V.var i).degree 1 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MixtureHeight"]
+    m1["Fixed"]
+    m2["SiteRelations"]
+    m3["ProductDistribution"]
+    m4["Degree"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[RichFields.MixtureHeight](../../RichFields/MixtureHeight.lean) · [FixedSystems.Fixed](Fixed.lean) · [RichFields.SiteRelations](../../RichFields/SiteRelations.lean) · [Degree.ProductDistribution](../../Variety/Degree/ProductDistribution.lean) · [FixedSystems.Degree](Degree.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Hull | 1 | [FixedSystems/Degree](Degree.lean) → [Hull/StableHulls](../Hull/StableHulls.lean) |
 | Invariance | 1 | [FixedSystems/Degree](Degree.lean) → [Invariance/Basic](../Invariance/Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [SimultaneousTranslates](SimultaneousTranslates.
 
 [Reduction/SimultaneousTranslates](SimultaneousTranslates.lean) → [Place/ValuedLimit](../../../GaussPoints/Place/ValuedLimit.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SimultaneousTranslates.lean](SimultaneousTranslates.lean#L53) at line 53
+## Statement of `red_eq`
 
-~~~lean
-theorem DenseOrbits.becomeGeneric [IsRich Ω] {x : Maass.PPoint v.field L} (e : x.Extends j) : ∃ l : Filter G, l.NeBot ∧ H ∈ l ∧
-~~~
+In this directory, [Reduction.GenericReduction](GenericReduction.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L68) at line 68
+- $( P : \mathsf{Val} \thinspace K )$
 
-~~~lean
-theorem Model.separated_of_dense (dense : 𝓜.v.DenseOrbits H) (c : 𝓜.v.HasContacts) (m : 𝒞.Measures (𝓜.S.generic.comap 𝓜.cm)) (r : 𝓜.Reads 𝒞)
-~~~
+- $( X : K . \mathsf{Sub} \thinspace \iota )$
+
+The conclusion is
+
+$$
+P . \mathsf{red} \thinspace X = P . \mathsf{toPoint} \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem red_eq
+    (P : Val K)
+    (X : K.Sub ι) :
+    P.red X = P.toPoint X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmallKernels"]
+    m1["GenericReduction"]
+    m2["Defs"]
+    m3["GoodPoints"]
+    m4["ReducedLimits"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Reduction.SmallKernels](SmallKernels.lean) · [Reduction.GenericReduction](GenericReduction.lean) · [Separation.Defs](../../Defs.lean) · [Reduction.GoodPoints](GoodPoints.lean) · [Reduction.ReducedLimits](ReducedLimits.lean)
 
 ## Files here
 
@@ -64,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GaussPoints | 1 | [Reduction/SimultaneousTranslates](SimultaneousTranslates.lean) → [Place/ValuedLimit](../../../GaussPoints/Place/ValuedLimit.lean) |
 | Main.lean | 1 | [Reduction/Main](Main.lean) → [Orbit/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

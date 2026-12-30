@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Line
 
 [Tangent/Main](Main.lean) → [Lines/Main](../Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L29) at line 29
+## Statement of `axis_fst`
 
-~~~lean
-theorem exists_hasGraph_rescale [A.Closed] [A'.Closed] (hr : r ≠ r') (sat : A.Saturated A') {p : ℕ} (hp : p.Prime) [CharP A.Point p]
-~~~
+In this directory, [Tangent.NewtonPolygonEdge](NewtonPolygonEdge.lean#L16) gives the following theorem. Section variables and instances remain in scope.
 
-From [NewtonPolygonEdge.lean](NewtonPolygonEdge.lean#L79) at line 79
+The conclusion is
 
-~~~lean
-theorem exists_edge (C : Curve A B) : ∃ τ > 0, ∃ c > 0, ∀ η > 0, ∃ Z, Lies {(r, 0), (r', 1)} Z ∧ Z ≠ ⊥ ∧
-~~~
+$$
+\exists \beta \in C . \mathsf{terms} , \beta . 1 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem axis_fst :
+    ∃ β ∈ C.terms, β.1 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Geometry"]
+    m1["NewtonPolygonEdge"]
+    m2["Substitution"]
+    m3["Product.Main"]
+    m4["Tangent.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Tangent.Geometry](Geometry.lean) · [Tangent.NewtonPolygonEdge](NewtonPolygonEdge.lean) · [Tangent.Substitution](Substitution.lean) · [Product.Main](../Product/Main.lean) · [Tangent.Main](Main.lean)
 
 ## Files here
 
@@ -59,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Tangent/Main](Main.lean) → [Lines/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

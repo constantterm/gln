@@ -16,17 +16,47 @@ One exit from this directory is [AbstractLocality](AbstractLocality.lean), impor
 
 [Locality/AbstractLocality](AbstractLocality.lean) → [FaceKernel/RadicalTrace](../../ZetaOperator/ThetaLift/FaceKernel/RadicalTrace.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AbstractLocality.lean](AbstractLocality.lean#L380) at line 380
+## Statement of `mem_image`
 
-~~~lean
-theorem locality : ∃ (r : R) (u : ℤˣ), M.Periods g κ (fun s U => r * tr s U) (u : ℤ) ∧
-~~~
+In this directory, [Locality.ThomIsomorphism](ThomIsomorphism.lean#L68) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CupProduct.lean](CupProduct.lean#L98) at line 98
+- $( \gamma \thinspace y \thinspace U )$
 
-~~~lean
-theorem exact_prism {c : List (V × Bool) → Set X → R} (d : ∀ r, IsDist S.dom (c r)) (cl : ∀ r U, IsTest S.dom U → cob (c · U) r = 0)
-~~~
+The conclusion is
+
+$$
+A . \iota \thinspace ( E . \mathsf{act} \thinspace \gamma \thinspace y ) \in A . \mathsf{act} \thinspace \gamma \thinspace^{\prime \prime} \thinspace U \leftrightarrow A . \iota \thinspace y \in U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_image
+    (γ y U) :
+    A.ι (E.act γ y) ∈ A.act γ '' U ↔ A.ι y ∈ U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CupProduct"]
+    m1["ThomIsomorphism"]
+    m2["UniversalTrace"]
+    m3["Fibration"]
+    m4["AbstractLocality"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Locality.CupProduct](CupProduct.lean) · [Locality.ThomIsomorphism](ThomIsomorphism.lean) · [Locality.UniversalTrace](UniversalTrace.lean) · [Chains.Fibration](../../../Chains/Fibration.lean) · [Locality.AbstractLocality](AbstractLocality.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryField | 6 | [Locality/SchwartzFunctions](SchwartzFunctions.lean) → [StandardFlagCohomology/ClosedSupportChains](../../../EveryField/Operators/StandardFlagCohomology/ClosedSupportChains.lean) |
 | Locality.lean | 1 | [Locality/AbstractLocality](AbstractLocality.lean) → [Boundary/Locality](../Locality.lean) |
 | ZetaOperator | 1 | [Locality/AbstractLocality](AbstractLocality.lean) → [FaceKernel/RadicalTrace](../../ZetaOperator/ThetaLift/FaceKernel/RadicalTrace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

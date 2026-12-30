@@ -16,17 +16,49 @@ One exit from this directory is [PlanarPlaces](PlanarPlaces.lean), imported by [
 
 [Leaf/PlanarPlaces](PlanarPlaces.lean) → [Poles/GoodPlaces](../../FormsAtInfinity/Poles/GoodPlaces.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PlanarPlaces.lean](PlanarPlaces.lean#L13) at line 13
+## Statement of `exists_acting`
 
-~~~lean
-theorem Joined.equation_planar [IsGauss (Fld n)] (J : Joined L n) (two : 2 ≤ frank n) {m} (uses : ∀ s ∈ J.𝓖.sights, s.UsesOnly m) :
-~~~
+In this directory, [Leaf.GraphNeighbourhood](GraphNeighbourhood.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DiagonalContinuation.lean](DiagonalContinuation.lean#L63) at line 63
+- $( e : n = k + k )$
 
-~~~lean
-theorem OnPatch.onLeaf [IsGauss (Fld n)] [NeZero n] : Lower.OnLeaf fun p : P => thetaProfileOrder (pair p) := fun R => by
-~~~
+The conclusion is
+
+$$
+\exists K : \mathsf{Complexify} \thinspace n \thinspace k , K . \mathsf{rot} = \mathsf{acting} \thinspace n \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_acting
+    (e : n = k + k) :
+    ∃ K : Complexify n k, K.rot = acting n i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LogarithmicPole"]
+    m1["GraphNeighbourhood"]
+    m2["OpenFrames"]
+    m3["ThetaProfileEquations"]
+    m4["DiagonalContinuation"]
+    m5["DeterminantPhase"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Leaf.LogarithmicPole](LogarithmicPole.lean) · [Leaf.GraphNeighbourhood](GraphNeighbourhood.lean) · [Leaf.OpenFrames](OpenFrames.lean) · [Bands.ThetaProfileEquations](../../ShtukaGraph/Bands/ThetaProfileEquations.lean) · [Leaf.DiagonalContinuation](DiagonalContinuation.lean) · [Phase.DeterminantPhase](../../FormsAtInfinity/Phase/DeterminantPhase.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FormsAtInfinity | 7 | [Leaf/DiagonalContinuation](DiagonalContinuation.lean) → [Poles/GoodPlaces](../../FormsAtInfinity/Poles/GoodPlaces.lean) |
 | MainTheorem | 1 | [Leaf/PlanarPlaces](PlanarPlaces.lean) → [FibreSquare/ModeratePlaces](../../MainTheorem/Model/FibreSquare/ModeratePlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

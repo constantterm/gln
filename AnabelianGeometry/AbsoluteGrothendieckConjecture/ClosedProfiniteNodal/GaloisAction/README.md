@@ -16,17 +16,58 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [GaloisAction/Main](Main.lean) → [ClosedProfiniteNodal/NodalData](../NodalData.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L22) at line 22
+## Statement of `mem_cyc_iff_conj_mem_cyc_of_edge_relation`
 
-~~~lean
-theorem ad_main (hIs : NodalCurveGraphOfGroups.ExtensionIsoFromTowers p) (hS : Stab_Cut p) (hT : EdgeThicknessClassStatement p) : ActionOnCurveDatum p := by
-~~~
+In this directory, [GaloisAction.CurveAndFlagGroups](CurveAndFlagGroups.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ThicknessClass.lean](ThicknessClass.lean#L22) at line 22
+- $( \mathsf{hH} : \mathbf{N1} \thinspace p \thinspace \pi \thinspace \alpha \thinspace \beta \thinspace x )$
 
-~~~lean
-theorem ad_th (hT : EdgeThicknessClassStatement p) (hS : Stab_Cut p) (hp : p ≠ 2) (hH : IsClosedSurfaceGroupExtension p π α β x) (hG : Nod p π x g G) (hε : IsCompatiblePrimitiveRootSystem₃ ε) (hC : IsCu…
-~~~
+- $\lbrace t \thinspace \mathsf{y1} \thinspace \mathsf{y2} : \pi . \mathsf{ker} \rbrace$
+
+- $( H : t \cdot \mathsf{y2} \cdot t^{-1} \cdot \mathsf{y1} = 1 )$
+
+- $( z : \pi . \mathsf{ker} )$
+
+Here $\mathbf{N1}$ denotes `IsClosedSurfaceGroupExtension`.
+
+The conclusion is
+
+$$
+z \in \mathsf{Cyc} \thinspace \mathsf{y2} \leftrightarrow t \cdot z \cdot t^{-1} \in \mathsf{Cyc} \thinspace \mathsf{y1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_cyc_iff_conj_mem_cyc_of_edge_relation
+    (hH : IsClosedSurfaceGroupExtension p π α β x)
+    {t y1 y2 : π.ker}
+    (H : t * y2 * t⁻¹ * y1 = 1)
+    (z : π.ker) :
+    z ∈ Cyc y2 ↔ t * z * t⁻¹ ∈ Cyc y1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FlagNormalisers"]
+    m1["CurveAndFlagGroups"]
+    m2["ThicknessAgreement"]
+    m3["NodalDataIntermediate<br/>Statements"]
+    m4["VertexAndFlag"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[InducedIsomorphisms.FlagNormalisers](../InducedIsomorphisms/FlagNormalisers.lean) · [GaloisAction.CurveAndFlagGroups](CurveAndFlagGroups.lean) · [InducedIsomorphisms.ThicknessAgreement](../InducedIsomorphisms/ThicknessAgreement.lean) · [ClosedProfiniteNodal.NodalDataIntermediateStatements](../NodalDataIntermediateStatements.lean) · [GaloisAction.VertexAndFlag](VertexAndFlag.lean)
 
 ## Files here
 
@@ -56,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | NodalData.lean | 1 | [GaloisAction/Main](Main.lean) → [ClosedProfiniteNodal/NodalData](../NodalData.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

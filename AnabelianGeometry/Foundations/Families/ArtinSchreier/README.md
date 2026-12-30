@@ -16,17 +16,56 @@ One exit from this directory is [OddPrimes](OddPrimes.lean), imported by [Galois
 
 [ArtinSchreier/OddPrimes](OddPrimes.lean) → [WildInertia/Defs](../../GaloisRepresentations/WildInertia/Defs.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OddPrimes.lean](OddPrimes.lean#L94) at line 94
+## Statement of `semilinearAut_ext_sigma`
 
-~~~lean
-theorem artinSchreierFamilyOddPrime_of_isotypicRep_of_descent (hF : QuadraticFamilyIsotypicRep) (hS : TwistedQuadraticSumValuation) (hI : FiniteInertiaAtInftyCriterion)
-~~~
+In this directory, [ArtinSchreier.GeometryGluing](GeometryGluing.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AllPrimes.lean](AllPrimes.lean#L14) at line 14
+$$
+\lbrace s \thinspace t : \mathbf{N1}_{3} \thinspace K \thinspace Y \rbrace
+$$
 
-~~~lean
-theorem unramifiedRankTwoRepExists_holds : G.UnramifiedRankTwoRepExists :=
-~~~
+- $( h : s . \sigma = t . \sigma )$
+
+Here $\mathbf{N1}$ denotes `ConstantPreservingAut`.
+
+The conclusion is
+
+$$
+s = t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem semilinearAut_ext_sigma
+    {s t : ConstantPreservingAut₃ K Y}
+    (h : s.σ = t.σ) :
+    s = t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GenericCurveStatement"]
+    m1["ArtinSchreier.<br/>GeometryGluing"]
+    m2["Main"]
+    m3["ActionOfPowers"]
+    m4["ArtinSchreierChar<br/>Two.GeometryGluing"]
+    m5["OddCharacteristicOfParts"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ArtinSchreier.GenericCurveStatement](GenericCurveStatement.lean) · [ArtinSchreier.GeometryGluing](GeometryGluing.lean) · [PicardTorsionFiniteField.Main](../../Curves/Curves/PicardTorsionFiniteField/Main.lean) · [PicardFrobenius.ActionOfPowers](../../Curves/PicardFrobenius/ActionOfPowers.lean) · [ArtinSchreierCharTwo.GeometryGluing](../ArtinSchreierCharTwo/GeometryGluing.lean) · [ArtinSchreierFamily.OddCharacteristicOfParts](../../Curves/ArtinSchreierFamily/OddCharacteristicOfParts.lean)
 
 ## Files here
 
@@ -63,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FieldTheory | 5 | [ArtinSchreier/AllPrimes](AllPrimes.lean) → [GaloisHomomorphism/OfDatum](../../FieldTheory/GaloisHomomorphism/OfDatum.lean) |
 | ArtinSchreierCharTwo | 3 | [ArtinSchreier/GeometryGluing](GeometryGluing.lean) → [ArtinSchreierCharTwo/GeometryGluing](../ArtinSchreierCharTwo/GeometryGluing.lean) |
 | Valuations | 2 | [ArtinSchreier/GenericCurveStatement](GenericCurveStatement.lean) → [RationalFunctionClosure/ExistenceOverPoint](../../Valuations/RationalFunctionClosure/ExistenceOverPoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

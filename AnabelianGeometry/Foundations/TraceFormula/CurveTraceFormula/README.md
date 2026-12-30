@@ -16,17 +16,63 @@ One exit from this directory is [Statement](Statement.lean), imported by [Fundam
 
 [CurveTraceFormula/Statement](Statement.lean) → [FrobeniusCocycles/TraceFormula](../../FundamentalGroups/FrobeniusCocycles/TraceFormula.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L16) at line 16
+## Statement of `val_lt_one_iff`
 
-~~~lean
-def dualRep (ρ : Representation O (towerGaloisGroup₂ k L A l S) R) :
-~~~
+In this directory, [CurveTraceFormula.FiniteZeros](FiniteZeros.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteZeros.lean](FiniteZeros.lean#L42) at line 42
+- $\lbrace E : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem roots_finite {k : Type} [Field k] {N : ℕ} (hN : N ≠ 1) : {c : k | c ^ N = c}.Finite := by
-~~~
+- $[ \mathsf{Field} \thinspace E ]$
+
+- $( V : \mathbf{N1} \thinspace E )$
+
+- $\lbrace a : E \rbrace$
+
+- $( \mathsf{ha} : a \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+V . \mathsf{valuation} \thinspace a \lt 1 \leftrightarrow a^{-1} \notin V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem val_lt_one_iff
+    {E : Type}
+    [Field E]
+    (V : ValuationSubring E)
+    {a : E}
+    (ha : a ≠ 0) :
+    V.valuation a < 1 ↔ a⁻¹ ∉ V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BasicProperties"]
+    m1["FiniteZeros"]
+    m2["ValueAtPoint"]
+    m3["FiniteFixedPlaces"]
+    m4["PeriodicOrbits"]
+    m5["RegularAwayFromPoint"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Curves.BasicProperties](../../CurvesGoodReduction/Curves/BasicProperties.lean) · [CurveTraceFormula.FiniteZeros](FiniteZeros.lean) · [ResidueDisc.ValueAtPoint](../../Curves/Curves/ResidueDisc/ValueAtPoint.lean) · [CurveTraceFormula.FiniteFixedPlaces](FiniteFixedPlaces.lean) · [CurveTraceFormula.PeriodicOrbits](PeriodicOrbits.lean) · [FormChains.RegularAwayFromPoint](../../Curves/FormChains/RegularAwayFromPoint.lean)
 
 ## Files here
 
@@ -73,5 +119,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 3 | [CurveTraceFormula/Statement](Statement.lean) → [Equidistribution/WeightZeroSystems](../../GaloisRepresentations/Equidistribution/WeightZeroSystems.lean) |
 | FiniteLevels | 2 | [CurveTraceFormula/PartStatements](PartStatements.lean) → [FiniteLevels/Statements](../FiniteLevels/Statements.lean) |
 | GaloisCohomology | 2 | [CurveTraceFormula/PartStatements](PartStatements.lean) → [FreeProLCocycles/Main](../../GaloisCohomology/FreeProLCocycles/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

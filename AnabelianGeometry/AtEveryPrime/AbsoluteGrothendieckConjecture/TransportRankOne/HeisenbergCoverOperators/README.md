@@ -16,17 +16,57 @@ One exit from this directory is [OperatorsOnTranslate](OperatorsOnTranslate.lean
 
 [HeisenbergCoverOperators/OperatorsOnTranslate](OperatorsOnTranslate.lean) → [TransportRankOne/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [OperatorsOnTranslate.lean](OperatorsOnTranslate.lean#L60) at line 60
+## Statement of `latticeMap_surjective_atEveryPrime`
 
-~~~lean
-theorem coverOperatorsImplication_of_descent_of_memKer_atEveryPrime (hDe : weightFormsDescendAtEveryPrime p) (hKE : eigensectionMemKerOnTranslateAtEveryPrime p) : HeisenbergOperatorsReductionAtEveryPrim…
-~~~
+In this directory, [HeisenbergCoverOperators.PullbackFormsIndependent](PullbackFormsIndependent.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EigenvaluesOnTranslate.lean](EigenvaluesOnTranslate.lean#L19) at line 19
+- $\lbrace X : \mathbf{N1} \thinspace p \rbrace$
 
-~~~lean
-theorem U_at_atEveryPrime (hEx : GenusZeroDataExistAtEveryPrime p) (hU : ClassesEqOnTorsionTranslatesAtEveryPrime p) (hUh : PullbackFormsSpanAnnihilatorAtEveryPrime p) {X : CtxAtEveryPrime p} {M M' : Mo…
-~~~
+- $( M : \mathbf{N2} \thinspace X )$
+
+- $( a : M . B )$
+
+Here $\mathbf{N1}$ denotes `CtxAtEveryPrime`, $\mathbf{N2}$ denotes `ModAtEveryPrime`.
+
+The conclusion is
+
+$$
+\exists w \in M . V , M . \mathsf{ab} \thinspace w = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem latticeMap_surjective_atEveryPrime
+    {X : CtxAtEveryPrime p}
+    (M : ModAtEveryPrime X)
+    (a : M.B) :
+    ∃ w ∈ M.V, M.ab w = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussPointClasses"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Transport<br/>RankOne.HeisenbergCoverOperators.PullbackFormsIndependent"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.Transport<br/>RankOne.HeisenbergCoverOperators.PullbackFormsIndependent"]
+    m3["FoxMatrixConjugation"]
+    m4["WeightOneFormsBasis"]
+    m5["PullbackOfForm"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[GenusZero.GaussPointClasses](../../GenusZero/GaussPointClasses.lean) · [HeisenbergCoverOperators.PullbackFormsIndependent](PullbackFormsIndependent.lean) · [HeisenbergCoverOperators.PullbackFormsIndependent](../../../../AbsoluteGrothendieckConjecture/TransportRankOne/HeisenbergCoverOperators/PullbackFormsIndependent.lean) · [HeisenbergCoverOperators.FoxMatrixConjugation](FoxMatrixConjugation.lean) · [HeisenbergCoverOperators.WeightOneFormsBasis](WeightOneFormsBasis.lean) · [FormDescent.PullbackOfForm](../FormDescent/PullbackOfForm.lean)
 
 ## Files here
 
@@ -76,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FormDescent | 4 | [HeisenbergCoverOperators/EigenvaluesOnTranslate](EigenvaluesOnTranslate.lean) → [FormDescent/EigensectionsInKernel](../FormDescent/EigensectionsInKernel.lean) |
 | Main.lean | 1 | [HeisenbergCoverOperators/OperatorsOnTranslate](OperatorsOnTranslate.lean) → [TransportRankOne/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

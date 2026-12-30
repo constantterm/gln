@@ -16,17 +16,55 @@ One exit from this directory is [FiniteTest](FiniteTest.lean), imported by [Robu
 
 [HodgeBound/FiniteTest](FiniteTest.lean) → [HilbertFunctional/TranslationDirectImage](../HilbertFunctional/TranslationDirectImage.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FiniteTest.lean](FiniteTest.lean#L103) at line 103
+## Statement of `liesOn_iff`
 
-~~~lean
-theorem finite_push (h : IsSpecial Z N pr) (v : IsRapid w σ) (pulls : Exact.Pulls ρ) (h' : IsSpecial (Z ∘ ρ) N (pr ∘ ρ)) :
-~~~
+In this directory, [HodgeBound.FiniteTest](FiniteTest.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ThetaVerticalPoles.lean](ThetaVerticalPoles.lean#L35) at line 35
+- $\lbrace g : \mathsf{Deg} \thinspace H \rbrace$
 
-~~~lean
-theorem exists_pole_split [NeZero d] (one : 1 ≤ K) : ∃ C > 0, ∀ K' ≥ (0 : ℝ), ∃ Λ > 0, ∀ {Y : X.Over} {H} {q Ω W W' : Deg H} {θ θ' : ℝ}, IsAmple (Y.all.rich H) q →
-~~~
+- $( z : 0 \le g . 1 )$
+
+- $\lbrace E : ( Y . \mathsf{all} . \mathsf{axes} \thinspace H ) . \mathsf{Mod} \thinspace V \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{LiesOn} \thinspace g . 1 \thinspace E \leftrightarrow \mathsf{Large} . \mathsf{Nil} \thinspace ( ( Y . \mathsf{all} . \mathsf{cox} \thinspace H ) . \mathsf{form} \thinspace g ) \thinspace E . \mathsf{obj}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem liesOn_iff
+    {g : Deg H}
+    (z : 0 ≤ g.1)
+    {E : (Y.all.axes H).Mod V} :
+    LiesOn g.1 E ↔ Large.Nil ((Y.all.cox H).form g) E.obj
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["FiniteTest"]
+    m2["DirectImage"]
+    m3["AmpleDegree"]
+    m4["TranslatedComplex"]
+    m5["TranslationDirectImage"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[HodgeBound.Defs](Defs.lean) · [HodgeBound.FiniteTest](FiniteTest.lean) · [HodgeBound.DirectImage](DirectImage.lean) · [FarTests.AmpleDegree](../../Fibres/FarTests/AmpleDegree.lean) · [HodgeBound.TranslatedComplex](TranslatedComplex.lean) · [HilbertFunctional.TranslationDirectImage](../HilbertFunctional/TranslationDirectImage.lean)
 
 ## Files here
 
@@ -67,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FineSheaves | 2 | [HodgeBound/ApproximateSplitting](ApproximateSplitting.lean) → [FineSheaves/FullNorm](../FineSheaves/FullNorm.lean) |
 | HilbertFunctional | 2 | [HodgeBound/FiniteTest](FiniteTest.lean) → [HilbertFunctional/TranslationDirectImage](../HilbertFunctional/TranslationDirectImage.lean) |
 | QuotientComparison | 2 | [HodgeBound/ThetaVerticalPoles](ThetaVerticalPoles.lean) → [TestFunctional/DirectImageClass](../QuotientComparison/TestFunctional/DirectImageClass.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

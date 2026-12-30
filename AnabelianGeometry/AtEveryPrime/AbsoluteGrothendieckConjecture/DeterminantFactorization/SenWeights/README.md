@@ -16,17 +16,63 @@ One exit from this directory is [HomomorphismWeight](HomomorphismWeight.lean), i
 
 [SenWeights/HomomorphismWeight](HomomorphismWeight.lean) → [DeterminantFactorization/AssociativityTheorem](../AssociativityTheorem.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [HomomorphismWeight.lean](HomomorphismWeight.lean#L12) at line 12
+## Statement of `hasSenWeight_unique_atEveryPrime`
 
-~~~lean
-theorem homWeightExistsUnique_holds_atEveryPrime (p : ℕ) [Fact p.Prime] : HomWeightExistsUniqueAtEveryPrime p := by
-~~~
+In this directory, [SenWeights.Uniqueness](Uniqueness.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeightRules.lean](WeightRules.lean#L10) at line 10
+- $( \mathsf{hp} : 2 \le p )$
 
-~~~lean
-theorem senWeight_rules_holds_atEveryPrime : SenWeightRulesAtEveryPrime p := by
-~~~
+- $( f : \mathbf{N1} \thinspace p \to \mathbb{C} \mathbf{N2} [ p ] )$
+
+- $( \gamma \thinspace \gamma^{\prime} : \mathbb{C} \mathbf{N2} [ p ] )$
+
+- $( \mathsf{h1} : \mathsf{HasSenWeight} \thinspace p \thinspace f \thinspace \gamma )$
+
+- $( \mathsf{h2} : \mathsf{HasSenWeight} \thinspace p \thinspace f \thinspace \gamma^{\prime} )$
+
+Here $\mathbf{N1}$ denotes `padicInertiaSubgroup`, $\mathbf{N2}$ denotes `_`.
+
+The conclusion is
+
+$$
+\gamma = \gamma^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hasSenWeight_unique_atEveryPrime
+    (hp : 2 ≤ p)
+    (f : padicInertiaSubgroup p → ℂ_[p])
+    (γ γ' : ℂ_[p])
+    (h1 : HasSenWeight p f γ)
+    (h2 : HasSenWeight p f γ') :
+    γ = γ'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>DeterminantFactorization.SenWeights.Uniqueness"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>DeterminantFactorization.SenWeights.Uniqueness"]
+    m2["Main"]
+    m3["Theorems"]
+    m4["WeightRules"]
+    m5["HomomorphismWeight"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SenWeights.Uniqueness](../../../../AbsoluteGrothendieckConjecture/DeterminantFactorization/SenWeights/Uniqueness.lean) · [SenWeights.Uniqueness](Uniqueness.lean) · [NormalizedTraces.Main](../../SenDataFromTilt/NormalizedTraces/Main.lean) · [SenDataFromTilt.Theorems](../../SenDataFromTilt/Theorems.lean) · [SenWeights.WeightRules](WeightRules.lean) · [SenWeights.HomomorphismWeight](HomomorphismWeight.lean)
 
 ## Files here
 
@@ -60,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AssociativityTheorem.lean | 2 | [SenWeights/HomomorphismWeight](HomomorphismWeight.lean) → [DeterminantFactorization/AssociativityTheorem](../AssociativityTheorem.lean) |
 | HodgeTateWeights | 1 | [SenWeights/Uniqueness](Uniqueness.lean) → [Truncations/TwistedDifferenceQuotients](../../HodgeTateWeights/Truncations/TwistedDifferenceQuotients.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [CochainMaps](CochainMaps.lean), imported by [Au
 
 [GroupCohomology/CochainMaps](CochainMaps.lean) → [DeRhamCohomology/Defs](../../AutomorphicForms/DeRhamCohomology/Defs.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CochainMaps.lean](CochainMaps.lean#L742) at line 742
+## Statement of `iCocycles_zero`
 
-~~~lean
-theorem key_zero (c : GradedPolynomialForms κ) : (D (In (HomotopyWeights c)) + In (HomotopyWeights (D c))) ∅ = c ∅ - C (coeff 0 (c ∅)) := by
-~~~
+In this directory, [GroupCohomology.CochainMaps](CochainMaps.lean#L109) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PolynomialResolution.lean](PolynomialResolution.lean#L1371) at line 1371
+- $( A : \mathsf{Rep} \thinspace R \thinspace G )$
 
-~~~lean
-theorem mapSmul (M : Rep T Γ) (f : M ⟶ M) (c : T) (hf : ∀ v, f.hom v = c • v) (n : ℕ) (x : groupCohomology M n) :
-~~~
+- $( n : \mathbb{N} )$
+
+The conclusion is
+
+$$
+( \mathsf{iCocycles} \thinspace A \thinspace n \thinspace ( 0 : \mathsf{cocycles} \thinspace A \thinspace n ) : ( \mathsf{Fin} \thinspace n \to G ) \to A . V ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem iCocycles_zero
+    (A : Rep R G)
+    (n : ℕ) :
+    (iCocycles A n (0 : cocycles A n) : (Fin n → G) → A.V) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ShortNames"]
+    m1["CochainMaps"]
+    m2["EulerPoincare<br/>Kernels.Defs"]
+    m3["ArithmeticGroup<br/>Cohomology.Defs"]
+    m4["PolynomialResolution"]
+    m5["DeRhamCohomology.Defs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.ShortNames](../../../../ForMathlib/Compatibility/ShortNames.lean) · [GroupCohomology.CochainMaps](CochainMaps.lean) · [EulerPoincareKernels.Defs](../../../../Functoriality/SmallRank/RealGroups/EulerPoincareKernels/Defs.lean) · [ArithmeticGroupCohomology.Defs](../../../../Functoriality/SmallRank/HomologicalAlgebra/ArithmeticGroupCohomology/Defs.lean) · [GroupCohomology.PolynomialResolution](PolynomialResolution.lean) · [DeRhamCohomology.Defs](../../AutomorphicForms/DeRhamCohomology/Defs.lean)
 
 ## Files here
 
@@ -64,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RepresentationTheory | 2 | [GroupCohomology/PolynomialResolution](PolynomialResolution.lean) → [HighestWeight/PolynomialDecomposition](../../RepresentationTheory/HighestWeight/PolynomialDecomposition.lean) |
 | ModuliSpaces | 1 | [GroupCohomology/SelfInjectiveDuality](SelfInjectiveDuality.lean) → [IwahoriModels/Main](../../ModuliSpaces/IwahoriModels/Main.lean) |
 | WeightedShifting | 1 | [GroupCohomology/CochainMaps](CochainMaps.lean) → [WeightedShifting/DimensionShiftingFiltration](../WeightedShifting/DimensionShiftingFiltration.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

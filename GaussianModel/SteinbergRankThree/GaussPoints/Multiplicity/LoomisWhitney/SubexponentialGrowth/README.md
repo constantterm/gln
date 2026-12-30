@@ -16,17 +16,54 @@ One exit from this directory is [Limit](Limit.lean), imported by [Multiplicity/L
 
 [SubexponentialGrowth/Limit](Limit.lean) → [LoomisWhitney/SubexponentialGrowth](../SubexponentialGrowth.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Limit.lean](Limit.lean#L18) at line 18
+## Statement of `raw_sys_mul_le_add_of_near_kernel`
 
-~~~lean
-theorem slow_of_near (n : k N) (p : 0 < exc N A) (h : ∀ ε > 0, ∃ B, dist A B < ε ∧ (0 < exc N B → HasSubexponentialMultiplicity k (sys N B))) : Slow k (sys N A) := by
-~~~
+In this directory, [SubexponentialGrowth.Limit](Limit.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HullBound.lean](HullBound.lean#L121) at line 121
+- $( n : k \thinspace N )$
 
-~~~lean
-theorem scant (x : DominatesHullIncrease k Z X) (z : Z.Over k ⊤) (s : HasSubexponentialMultiplicity k Z) : HasSubexponentialMultiplicity k X := by
-~~~
+- $( w : k \thinspace W . \mathsf{source} )$
+
+- $( l : 0 \le \Lambda )$
+
+- $( e : \mathsf{exc} \thinspace B \thinspace A \le \varepsilon )$
+
+The conclusion is
+
+$$
+( \mathsf{sys} \thinspace N \thinspace A \cdot W ) . \mathsf{raw} \thinspace k \thinspace \Lambda \le W . \mathsf{raw} \thinspace k \thinspace ( \varepsilon \cdot \Lambda ) + ( \mathsf{sys} \thinspace N \thinspace B \cdot W ) . \mathsf{raw} \thinspace k \thinspace \Lambda
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem raw_sys_mul_le_add_of_near_kernel
+    (n : k N)
+    (w : k W.source)
+    (l : 0 ≤ Λ)
+    (e : exc B A ≤ ε) :
+    (sys N A * W).raw k Λ ≤ W.raw k (ε * Λ) + (sys N B * W).raw k Λ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HullBound"]
+    m1["Limit"]
+    m2["Defs"]
+    m3["SubexponentialGrowth"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SubexponentialGrowth.HullBound](HullBound.lean) · [SubexponentialGrowth.Limit](Limit.lean) · [Multiplicity.Defs](../../Defs.lean) · [LoomisWhitney.SubexponentialGrowth](../SubexponentialGrowth.lean)
 
 ## Files here
 
@@ -53,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SubexponentialGrowth.lean | 1 | [SubexponentialGrowth/Limit](Limit.lean) → [LoomisWhitney/SubexponentialGrowth](../SubexponentialGrowth.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

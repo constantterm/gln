@@ -16,17 +16,58 @@ One exit from this directory is [Places](Places.lean), imported by [ShapeHeight/
 
 [Statements/Places](Places.lean) → [Heights/ArchimedeanBaseChange](../ArchimedeanBaseChange.lean) → … 6 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Places.lean](Places.lean#L10) at line 10
+## Statement of `shapeHeight_nonneg`
 
-~~~lean
-def ShapeHeightSum : Prop := ∀ (F : Type) [Field F] [NumberField F] (g : F[X]), shapeVector g ≠ 0 →
-~~~
+In a related module on the import path, [Heights.HeightControl](../HeightControl.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Roots.lean](Roots.lean#L10) at line 10
+- $\lbrace F : \mathsf{Type} \rbrace$
 
-~~~lean
-def LocalPolyRoots : Prop := ∀ (K : Type) [Field K] {M : ℕ} (e : Fin M → K) (t : K), (∀ j, e j ≠ t) →
-~~~
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $[ \mathsf{NumberField} \thinspace F ]$
+
+- $( g : F [ X ] )$
+
+The conclusion is
+
+$$
+0 \le \mathsf{shapeHeight} \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem shapeHeight_nonneg
+    {F : Type}
+    [Field F]
+    [NumberField F]
+    (g : F[X]) :
+    0 ≤ shapeHeight g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Roots"]
+    m1["HeightControl"]
+    m2["Places"]
+    m3["CoefficientHeight"]
+    m4["SplittingField"]
+    m5["CharpolyHeight"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m1 --> m5
+```
+
+[Statements.Roots](Roots.lean) · [Heights.HeightControl](../HeightControl.lean) · [Statements.Places](Places.lean) · [Heights.CoefficientHeight](../CoefficientHeight.lean) · [Heights.SplittingField](../SplittingField.lean) · [WitnessTraces.CharpolyHeight](../../../../HeightInequalities/Points/WitnessTraces/CharpolyHeight.lean)
 
 ## Files here
 
@@ -56,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FiniteBaseChange.lean | 1 | [Statements/Places](Places.lean) → [Heights/FiniteBaseChange](../FiniteBaseChange.lean) |
 | HeightControl.lean | 1 | [Statements/Roots](Roots.lean) → [Heights/HeightControl](../HeightControl.lean) |
 | LogHeightBaseChange.lean | 1 | [Statements/Places](Places.lean) → [Heights/LogHeightBaseChange](../LogHeightBaseChange.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,42 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/MeanV
 
 [ExponentialFamilies/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L145) at line 145
+## Statement of `hηz`
 
-~~~lean
-theorem ArtinGalois.MonomialIntegralShift.kzero_holds : ArtinGalois.MonomialIntegralShift.DiscardedTupleIntegralZero := ArtinGaloisProofs.MonomialIntegralShiftProof.kzero_holds
-~~~
+In this directory, [ExponentialFamilies.SliceVanishing](SliceVanishing.lean#L21) gives the following theorem. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L9) at line 9
+The conclusion is
 
-~~~lean
-def DiscardedTupleIntegralZero : Prop := Order fun B c Y n₀ r _ _ e₄ W => W.EventuallyWithUniformConstant fun i _ => ∀ vdm ψ η j, Adm W i Y n₀ r vdm ψ η j →
-~~~
+$$
+\forall ( k : \mathsf{Fin} \thinspace ( \mathsf{hh} \thinspace B \thinspace n_{0} ) ) \thinspace ( x : \mathbb{R} ) , ( ( \mathsf{hh} \thinspace B \thinspace n_{0} : \mathbb{N} ) : \mathbb{R} ) \lt x \to \eta \thinspace k \thinspace x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hηz :
+    ∀ (k : Fin (hh B n₀)) (x : ℝ), ((hh B n₀ : ℕ) : ℝ) < x → η k x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdmissibleData"]
+    m1["SliceVanishing"]
+    m2["Main"]
+    m3["ReductionToHighRank"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ExponentialFamilies.AdmissibleData](AdmissibleData.lean) · [ExponentialFamilies.SliceVanishing](SliceVanishing.lean) · [ExponentialFamilies.Main](Main.lean) · [MeanValueAssembly.ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean)
 
 ## Files here
 
@@ -63,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SquareIntegralRepresentation | 2 | [ExponentialFamilies/Statement](Statement.lean) → [SquareIntegralRepresentation/Main](../SquareIntegralRepresentation/Main.lean) |
 | MeanValueAssembly | 1 | [ExponentialFamilies/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

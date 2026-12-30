@@ -16,17 +16,47 @@ One exit from this directory is [UniformPolynomialNorms](UniformPolynomialNorms.
 
 [LocalTests/UniformPolynomialNorms](UniformPolynomialNorms.lean) → [TorsionSheavesShort/Defs](../../TorsionSheavesShort/Defs.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [UniformPolynomialNorms.lean](UniformPolynomialNorms.lean#L278) at line 278
+## Statement of `le_top`
 
-~~~lean
-theorem exact_eq {X : Summit.Model P d} (F : Layers.Family X) {z V B} {k : List (Layers.Factor d m z V B)} {l : List (P → ℝ)} {L : List (LinePolynomialData d b)}
-~~~
+In this directory, [LocalTests.GraphTest](GraphTest.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L97) at line 97
+- $( p )$
 
-~~~lean
-theorem on_of_margin {X : Summit.Model P d} {F : Family X} {m B R δ p D W a} {k : List (Factor d m z V B)} {l} (h : F.IsExact k l R δ) (fits : F.Fits k l R 1 p) (s : F.Small D)
-~~~
+The conclusion is
+
+$$
+0 \le \mathsf{top} \thinspace k \thinspace p \land \forall x \in k , x . \upsilon \thinspace p \le \mathsf{top} \thinspace k \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_top
+    (p) :
+    0 ≤ top k p ∧ ∀ x ∈ k, x.υ p ≤ top k p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CuttingAndGluing"]
+    m1["GraphTest"]
+    m2["ProductNorms"]
+    m3["SheavesOverInfinity"]
+    m4["ExtensionByZero"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[LocalTests.CuttingAndGluing](CuttingAndGluing.lean) · [LocalTests.GraphTest](GraphTest.lean) · [LocalTests.ProductNorms](ProductNorms.lean) · [LocalTests.SheavesOverInfinity](SheavesOverInfinity.lean) · [LocalTests.ExtensionByZero](ExtensionByZero.lean)
 
 ## Files here
 
@@ -70,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TorsionSheavesShort | 3 | [LocalTests/Main](Main.lean) → [TorsionSheavesShort/Defs](../../TorsionSheavesShort/Defs.lean) |
 | BoundedTests.lean | 1 | [LocalTests/UniformPolynomialNorms](UniformPolynomialNorms.lean) → [LongSheaves/BoundedTests](../BoundedTests.lean) |
 | Diagonal | 1 | [LocalTests/SheavesOverInfinity](SheavesOverInfinity.lean) → [Diagonal/NearlyFiniteTests](../../../Diagonal/NearlyFiniteTests.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

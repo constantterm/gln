@@ -16,17 +16,58 @@ One exit from this directory is [GenericElimination](GenericElimination.lean), i
 
 [Elimination/GenericElimination](GenericElimination.lean) → [MainTheorems/CyclicSubgroupBoundOfDiscriminant](../MainTheorems/CyclicSubgroupBoundOfDiscriminant.lean) → … 10 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [GenericElimination.lean](GenericElimination.lean#L10) at line 10
+## Statement of `vars_shear`
 
-~~~lean
-theorem E2_holds : IsogenyEstimate.E.E2 := IsogenyEstimate.E.E2_of_E1 IsogenyEstimate.E.E1a_holds IsogenyEstimate.E.E1b_holds
-~~~
+In this directory, [Elimination.Shears](Shears.lean#L175) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statements.lean](Statements.lean#L15) at line 15
+- $( j : \mathsf{Fin} \thinspace n )$
 
-~~~lean
-def below {n : ℕ} (j : Fin n) : Finset (Fin n) := Finset.univ.filter fun i => i ≤ j
-~~~
+- $( c : \mathsf{Fin} \thinspace n \to \mathbb{N} )$
+
+- $( i \thinspace k : \mathsf{Fin} \thinspace n )$
+
+- $( \mathsf{hk} : k \in ( \mathsf{shear} \thinspace j \thinspace c \thinspace i ) . \mathsf{vars} )$
+
+The conclusion is
+
+$$
+k = i \lor k = j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem vars_shear
+    (j : Fin n)
+    (c : Fin n → ℕ)
+    (i k : Fin n)
+    (hk : k ∈ (shear j c i).vars) :
+    k = i ∨ k = j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["Shears"]
+    m2["PolynomialNorms"]
+    m3["GenericElimination"]
+    m4["Core"]
+    m5["Construction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Elimination.Statements](Statements.lean) · [Elimination.Shears](Shears.lean) · [GeneralLemmas.PolynomialNorms](../GeneralLemmas/PolynomialNorms.lean) · [Elimination.GenericElimination](GenericElimination.lean) · [AuxiliaryPolynomial.Core](../AuxiliaryPolynomial/Core.lean) · [AuxiliaryPolynomial.Construction](../AuxiliaryPolynomial/Construction.lean)
 
 ## Files here
 
@@ -68,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AuxiliaryPolynomial | 14 | [Elimination/AlgebraicRelation](AlgebraicRelation.lean) → [AuxiliaryPolynomial/Core](../AuxiliaryPolynomial/Core.lean) |
 | Multiplicity | 7 | [Elimination/AlgebraicRelation](AlgebraicRelation.lean) → [Multiplicity/MultiplicityEstimate](../Multiplicity/MultiplicityEstimate.lean) |
 | MainTheorems | 1 | [Elimination/GenericElimination](GenericElimination.lean) → [MainTheorems/CyclicSubgroupBoundOfDiscriminant](../MainTheorems/CyclicSubgroupBoundOfDiscriminant.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

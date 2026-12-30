@@ -16,17 +16,50 @@ One exit from this directory is [RestrictedConnection](RestrictedConnection.lean
 
 [ConnectionBound/RestrictedConnection](RestrictedConnection.lean) → [TorsionPointNormalForm/TaylorCoefficients](../../SenOperatorRankOne/TorsionPointNormalForm/TaylorCoefficients.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RestrictedConnection.lean](RestrictedConnection.lean#L183) at line 183
+## Statement of `vectorGaussNorm_nonneg₅`
 
-~~~lean
-theorem snorm_ds_firstHalfCoords_sub_lastHalfCoords_le (hW : W4Norm S) {n : ℕ} (hn1 : D.n1 ≤ n) {w : Fin (D.R + D.R) → S.PS}
-~~~
+In this directory, [ConnectionBound.Bound](Bound.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DerivationBound.lean](DerivationBound.lean#L41) at line 41
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem leafDerivation_bounded {S : W4Base p Cp G} {L : LeafData S} (Y : leafFunctionData S L) :
-~~~
+- $( w : \mathsf{Fin} \thinspace n \to \mathsf{MvPowerSeries} \thinspace ( \mathsf{Fin} \thinspace g ) \thinspace \mathsf{Cp} )$
+
+Here $\mathbf{N1}$ denotes `vectorGaussNorm`.
+
+The conclusion is
+
+$$
+0 \le \mathbf{N1} \thinspace r \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem vectorGaussNorm_nonneg₅
+    {n : ℕ}
+    (w : Fin n → MvPowerSeries (Fin g) Cp) :
+    0 ≤ vectorGaussNorm r w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RestrictedConnection"]
+    m1["Bound"]
+    m2["Idempotent"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ConnectionBound.RestrictedConnection](RestrictedConnection.lean) · [ConnectionBound.Bound](Bound.lean) · [LocalNormalForm.Idempotent](../LocalNormalForm/Idempotent.lean) · [LeafBundle.Main](../LeafBundle/Main.lean)
 
 ## Files here
 
@@ -62,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AlmostOrthogonalBases | 4 | [ConnectionBound/RestrictedConnection](RestrictedConnection.lean) → [ConnectionBounds/Part02](../../AlmostOrthogonalBases/ConnectionBounds/Part02.lean) |
 | LeafBundle | 3 | [ConnectionBound/Bound](Bound.lean) → [LeafBundle/Main](../LeafBundle/Main.lean) |
 | SenOperatorRankOne | 2 | [ConnectionBound/DerivationBound](DerivationBound.lean) → [GammaModules/DerivationBound](../../SenOperatorRankOne/GammaModules/DerivationBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

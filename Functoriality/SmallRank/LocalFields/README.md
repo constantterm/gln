@@ -16,17 +16,49 @@ One exit from this directory is [WeilGroup/NilpotentExpLog](WeilGroup/NilpotentE
 
 [WeilGroup/NilpotentExpLog](WeilGroup/NilpotentExpLog.lean) → [WeilDeligne/HodgeTateWeights](../../../Results/AllFields/WeilDeligne/HodgeTateWeights.lean) → [WeilDeligne/Main](../../../Results/AllFields/WeilDeligne/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [WeilGroup/NilpotentExpLog.lean](WeilGroup/NilpotentExpLog.lean#L391) at line 391
+## Statement of `exists_over`
 
-~~~lean
-lemma exists_normal_field_matrixNorm_sub_one_lt {r : G → Mat n (Ql l)} (r1 : r 1 = 1) (hc : ContinuousOn r H) {c : ℝ} (c0 : 0 < c)
-~~~
+In this subtree, [Completions.Extensions](Completions/Extensions.lean#L222) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeilGroup/ChangeOfField.lean](WeilGroup/ChangeOfField.lean#L290) at line 290
+- $( u : \mathsf{Pl} \thinspace F )$
 
-~~~lean
-lemma inv_step (hC : Chebotarev) (hG : GlobRec) (hH : T.Hecke) (hR : T.Rec) (hW : T.Weil)
-~~~
+The conclusion is
+
+$$
+\exists x : \mathsf{Pl} \thinspace L , \mathsf{dn} \thinspace x = u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_over
+    (u : Pl F) :
+    ∃ x : Pl L, dn x = u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdelicGroup"]
+    m1["Extensions"]
+    m2["FieldIsomorphism<br/>Transport"]
+    m3["StandardAdditive<br/>Character"]
+    m4["LocalDegreeAndNorms"]
+    m5["BaseChangeIdentity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CuspidalBasics.AdelicGroup](../AutomorphicForms/CuspidalBasics/AdelicGroup.lean) · [Completions.Extensions](Completions/Extensions.lean) · [CuspidalBasics.FieldIsomorphismTransport](../AutomorphicForms/CuspidalBasics/FieldIsomorphismTransport.lean) · [ArtinMap.StandardAdditiveCharacter](../ClassFieldTheory/ArtinMap/StandardAdditiveCharacter.lean) · [Completions.LocalDegreeAndNorms](Completions/LocalDegreeAndNorms.lean) · [SimpleTraceFormula.BaseChangeIdentity](../Assembly/SimpleTraceFormula/BaseChangeIdentity.lean)
 
 ## Subdirectories
 
@@ -58,5 +90,3 @@ lemma inv_step (hC : Chebotarev) (hG : GlobRec) (hH : T.Hecke) (hR : T.Rec) (hW 
 | ArtinConjecture | 16 | [WeilGroup/DecompositionGroupRepresentations](WeilGroup/DecompositionGroupRepresentations.lean) → [AuxiliaryData/ResidueExtensionExistence](../../../ArtinConjecture/GaloisFields/NumberFields/AuxiliaryData/ResidueExtensionExistence.lean) |
 | AutomorphicForms | 14 | [Completions/LocalDegreeAndNorms](Completions/LocalDegreeAndNorms.lean) → [StrongMultiplicityOne/TwistOrbitEulerFactors](../AutomorphicForms/StrongMultiplicityOne/TwistOrbitEulerFactors.lean) |
 | ClassFieldTheory | 9 | [WeilGroup/ChangeOfField](WeilGroup/ChangeOfField.lean) → [AlgebraicCharacters/HodgeTateCharacters](../ClassFieldTheory/AlgebraicCharacters/HodgeTateCharacters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

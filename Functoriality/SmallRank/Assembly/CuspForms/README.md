@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [FontaineMazur/Co
 
 [CuspForms/Main](Main.lean) → [Conclusions/Automorphy](../../../../Reciprocity/FontaineMazur/Conclusions/Automorphy.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L279) at line 279
+## Statement of `e_cen`
 
-~~~lean
-theorem main : TotallyRealFunctorialityTheorem := fun F _ _ _ =>
-~~~
+In this directory, [CuspForms.FunctionsAndRepresentations](FunctionsAndRepresentations.lean#L960) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DefinitionComparison.lean](DefinitionComparison.lean#L202) at line 202
+- $( \mathsf{he} : \mathbf{N1} \thinspace e )$
 
-~~~lean
-theorem checks : CuspFormExistsEveryRank ∧ SatakeInfCharWellDefined ∧ RankOneCuspFormHeckeCharacter ∧ RealPlaceConditionIffForm ∧ ∀ (k : CharactersWithLocalConditions.Fld) [NumberField k] (π : Automorph…
-~~~
+$$
+( z : \mathsf{IdeleGroup}_{3} \thinspace K )
+$$
+
+Here $\mathbf{N1}$ denotes `IsAdelicModelComparison`, $\mathbf{N2}$ denotes `blockScalarDiagonal`.
+
+The conclusion is
+
+$$
+\exists z^{\prime} , e \thinspace ( \mathbf{N2} \thinspace n \thinspace z^{\prime} ) = \mathsf{scA} \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem e_cen
+    (he : IsAdelicModelComparison e)
+    (z : IdeleGroup₃ K) :
+    ∃ z', e (blockScalarDiagonal n z') = scA z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FieldIsomorphism<br/>Transport"]
+    m1["FunctionsAnd<br/>Representations"]
+    m2["AdeleRing"]
+    m3["ArtinCharacters"]
+    m4["Main"]
+    m5["IsomorphicFamilies"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CuspidalBasics.FieldIsomorphismTransport](../../AutomorphicForms/CuspidalBasics/FieldIsomorphismTransport.lean) · [CuspForms.FunctionsAndRepresentations](FunctionsAndRepresentations.lean) · [FlathNumberField.AdeleRing](../../AutomorphicForms/FlathNumberField/AdeleRing.lean) · [HeckeCharacters.ArtinCharacters](../../ClassFieldTheory/HeckeCharacters/ArtinCharacters.lean) · [CuspForms.Main](Main.lean) · [RestrictedTensorProducts.IsomorphicFamilies](../../../../Results/AllFields/RestrictedTensorProducts/IsomorphicFamilies.lean)
 
 ## Files here
 
@@ -63,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Statements | 18 | [CuspForms/FunctionsAndRepresentations](FunctionsAndRepresentations.lean) → [ModelComparison/Archimedean](../../../Statements/AutomorphicForms/ModelComparison/Archimedean.lean) |
 | Reciprocity | 7 | [CuspForms/Main](Main.lean) → [Conclusions/Automorphy](../../../../Reciprocity/FontaineMazur/Conclusions/Automorphy.lean) |
 | EllipticCurves | 6 | [CuspForms/FunctionsAndRepresentations](FunctionsAndRepresentations.lean) → [Conductor/HeckeOperatorsAndLevels](../../EllipticCurves/Conductor/HeckeOperatorsAndLevels.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

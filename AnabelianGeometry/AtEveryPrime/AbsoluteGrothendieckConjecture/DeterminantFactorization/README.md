@@ -16,17 +16,55 @@ One exit from this directory is [AssociativityTheorem](AssociativityTheorem.lean
 
 [DeterminantFactorization/AssociativityTheorem](AssociativityTheorem.lean) → [UniversalNorms/CofinalityAndRank](../CompleteCurvesLocalTheorem/ClosedSurfaceGroups/UniversalNorms/CofinalityAndRank.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AssociativityTheorem.lean](AssociativityTheorem.lean#L23) at line 23
+## Statement of `levelCoeff_add_atEveryPrime`
 
-~~~lean
-theorem weightOneFixedVector_holds_atEveryPrime : WeightOneFixedVectorAtEveryPrime p := Hi.hi_main_atEveryPrime
-~~~
+In this subtree, [CocycleSupports.CocycleCoefficients](CocycleSupports/CocycleCoefficients.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GroupRingStatements.lean](GroupRingStatements.lean#L10) at line 10
+- $( \mathsf{hEV} : \mathbf{N1} \thinspace p )$
 
-~~~lean
-def GroupRingEvaluationRulesAtEveryPrime : Prop := ∀ h : ℕ, (∀ f : padicIntMvPowerSeries p h, ev p 1 f = padicIntToComplexPadic p (constantCoeff f)) ∧
-~~~
+- $\lbrace h \thinspace m : \mathbb{N} \rbrace$
+
+- $( f \thinspace g : \mathbf{N2} \thinspace p \thinspace h )$
+
+Here $\mathbf{N1}$ denotes `GroupRingEvaluationRulesAtEveryPrime`, $\mathbf{N2}$ denotes `padicIntMvPowerSeries`.
+
+The conclusion is
+
+$$
+\mathsf{levelCoeff}_{2} \thinspace m \thinspace ( f + g ) = \mathsf{levelCoeff}_{2} \thinspace m \thinspace f + \mathsf{levelCoeff}_{2} \thinspace m \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem levelCoeff_add_atEveryPrime
+    (hEV : GroupRingEvaluationRulesAtEveryPrime p)
+    {h m : ℕ}
+    (f g : padicIntMvPowerSeries p h) :
+    levelCoeff₂ m (f + g) = levelCoeff₂ m f + levelCoeff₂ m g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GroupRingStatements"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Determinant<br/>Factorization.CocycleSupports.CocycleCoefficients"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>DeterminantFactorization.CocycleSupports.CocycleCoefficients"]
+    m3["CoefficientHomomorphisms"]
+    m4["LevelDecomposition"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[DeterminantFactorization.GroupRingStatements](GroupRingStatements.lean) · [CocycleSupports.CocycleCoefficients](CocycleSupports/CocycleCoefficients.lean) · [CocycleSupports.CocycleCoefficients](../../../AbsoluteGrothendieckConjecture/DeterminantFactorization/CocycleSupports/CocycleCoefficients.lean) · [CocycleSupports.CoefficientHomomorphisms](CocycleSupports/CoefficientHomomorphisms.lean) · [CocycleSupports.LevelDecomposition](CocycleSupports/LevelDecomposition.lean)
 
 ## Subdirectories
 
@@ -76,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CompleteCurvesLocalTheorem | 3 | [DeterminantFactorization/AssociativityTheorem](AssociativityTheorem.lean) → [UniversalNorms/CofinalityAndRank](../CompleteCurvesLocalTheorem/ClosedSurfaceGroups/UniversalNorms/CofinalityAndRank.lean) |
 | GenusZero | 3 | [DeterminantFactorization/DeterminantTheorem](DeterminantTheorem.lean) → [GenusZero/Main](../GenusZero/Main.lean) |
 | TransportRankOne | 3 | [IntegralLogarithm/EvaluationRules](IntegralLogarithm/EvaluationRules.lean) → [FoxKernel/CrossedHomomorphism](../TransportRankOne/Cofinality/FoxKernel/CrossedHomomorphism.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

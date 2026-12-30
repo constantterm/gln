@@ -16,17 +16,50 @@ One exit from this directory is [TruncatedBound](TruncatedBound.lean), imported 
 
 [HilbertSchmidt/TruncatedBound](TruncatedBound.lean) → [TwistedSpectralSide/SpectralLocalisation](../../TraceFormula/TwistedSpectralSide/SpectralLocalisation.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TruncatedBound.lean](TruncatedBound.lean#L110) at line 110
+## Statement of `ht_bd`
 
-~~~lean
-theorem hSconv (hC : C.PolynomialLatticeCount) (hF : C.TruncationInvariantCompactSupport) : TruncatedConvHilbertSchmidtBound := by
-~~~
+In this directory, [HilbertSchmidt.WeightedCountingBound](WeightedCountingBound.lean#L710) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeightedCountingBound.lean](WeightedCountingBound.lean#L1078) at line 1078
+- $\lbrace K : \mathsf{Set} \thinspace d . g . H \rbrace$
 
-~~~lean
-theorem S.productKernelHilbertSchmidt_holds : S.ProductKernelHilbertSchmidt := by
-~~~
+- $( \mathsf{hC} : \mathsf{IsCompact} \thinspace K )$
+
+The conclusion is
+
+$$
+\exists B : \mathbb{R} , 1 \le B \land \forall a \in K , \mathsf{htG} \thinspace d \thinspace a \le B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ht_bd
+    {K : Set d.g.H}
+    (hC : IsCompact K) :
+    ∃ B : ℝ, 1 ≤ B ∧ ∀ a ∈ K, htG d a ≤ B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TruncatedBound"]
+    m1["WeightedCountingBound"]
+    m2["BlockKernel"]
+    m3["ConvolutionBlocks"]
+    m4["SpectralLocalisation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[HilbertSchmidt.TruncatedBound](TruncatedBound.lean) · [HilbertSchmidt.WeightedCountingBound](WeightedCountingBound.lean) · [HilbertSchmidt.BlockKernel](BlockKernel.lean) · [HilbertSchmidt.ConvolutionBlocks](ConvolutionBlocks.lean) · [TwistedSpectralSide.SpectralLocalisation](../../TraceFormula/TwistedSpectralSide/SpectralLocalisation.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | TraceFormula | 2 | [HilbertSchmidt/TruncatedBound](TruncatedBound.lean) → [TwistedSpectralSide/SpectralLocalisation](../../TraceFormula/TwistedSpectralSide/SpectralLocalisation.lean) |
 | AutomorphicForms | 1 | [HilbertSchmidt/BlockKernel](BlockKernel.lean) → [CuspidalSpectrum/Periodisation](../../AutomorphicForms/CuspidalSpectrum/Periodisation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

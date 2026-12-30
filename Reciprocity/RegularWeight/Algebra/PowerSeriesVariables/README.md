@@ -16,17 +16,52 @@ One exit from this directory is [NilpotentEvaluation](NilpotentEvaluation.lean),
 
 [PowerSeriesVariables/NilpotentEvaluation](NilpotentEvaluation.lean) → [ChangeOfWeight/DecompositionRestriction](../../Families/ChangeOfWeight/DecompositionRestriction.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NilpotentEvaluation.lean](NilpotentEvaluation.lean#L385) at line 385
+## Statement of `yFree_iff`
 
-~~~lean
-theorem awayLocalizedAddHom_algebraMap_smul (f : X →+ X) (hf : ∀ x, f (s • x) = s • f x) (c : R) (hc : ∀ x, f (c • x) = c • f x)
-~~~
+In this directory, [PowerSeriesVariables.CoefficientsOfProduct](CoefficientsOfProduct.lean#L78) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RegularParameters.lean](RegularParameters.lean#L215) at line 215
+- $( y : \sigma )$
 
-~~~lean
-theorem stdYHolds : ChangeOfWeight.T.StandardModulePowerSeries := by
-~~~
+- $( g : \mathsf{MvPowerSeries} \thinspace \sigma \thinspace O )$
+
+Here $\mathbf{N1}$ denotes `setVariablesZero`.
+
+The conclusion is
+
+$$
+\mathsf{yFree} \thinspace y \thinspace g \leftrightarrow \mathbf{N1} \thinspace \lbrace y \rbrace \thinspace g = g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem yFree_iff
+    (y : σ)
+    (g : MvPowerSeries σ O) :
+    yFree y g ↔ setVariablesZero {y} g = g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["VanishingVariables"]
+    m1["CoefficientsOfProduct"]
+    m2["CoefficientIsomorphism"]
+    m3["RegularParameters"]
+    m4["NilpotentEvaluation"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[PowerSeriesVariables.VanishingVariables](VanishingVariables.lean) · [PowerSeriesVariables.CoefficientsOfProduct](CoefficientsOfProduct.lean) · [PowerSeriesVariables.CoefficientIsomorphism](CoefficientIsomorphism.lean) · [PowerSeriesVariables.RegularParameters](RegularParameters.lean) · [PowerSeriesVariables.NilpotentEvaluation](NilpotentEvaluation.lean)
 
 ## Files here
 
@@ -59,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 6 | [PowerSeriesVariables/NilpotentEvaluation](NilpotentEvaluation.lean) → [ChangeOfWeight/DecompositionRestriction](../../Families/ChangeOfWeight/DecompositionRestriction.lean) |
 | HeckeAlgebras | 1 | [PowerSeriesVariables/NilpotentEvaluation](NilpotentEvaluation.lean) → [Refinements/ShiftedKernel](../../HeckeAlgebras/Refinements/ShiftedKernel.lean) |
 | RigidGeometry | 1 | [PowerSeriesVariables/NilpotentEvaluation](NilpotentEvaluation.lean) → [TateSeries/Derivatives](../../RigidGeometry/TateSeries/Derivatives.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

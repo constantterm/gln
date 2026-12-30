@@ -16,17 +16,47 @@ One exit from this directory is [Square](Square.lean), imported by [ShtukaSquare
 
 [Density/Square](Square.lean) → [Towers/Square](../Towers/Square.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Square.lean](Square.lean#L151) at line 151
+## Statement of `lies_val`
 
-~~~lean
-theorem exists_lift [Complete Ω] (h : IsSquare y x) : ∃ φ : SitedFieldEmbedding (SquareField L n) Ω, φ.comp (fst L n) = y ∧ φ.comp (snd L n) = x := by
-~~~
+In this directory, [Density.RuzsaCovering](RuzsaCovering.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FarCycles.lean](FarCycles.lean#L98) at line 98
+- $( c : A . \mathsf{Countable} )$
 
-~~~lean
-theorem exists_directions (x : GenericPoint (matrices L) n) (std : ∀ i g, (x.pt i).g * g = g * (x.pt i).g) (v : Sht.HasValues A Y) (l : 0 ≤ Λ) {b : ℝ} (b0 : 0 ≤ b) (J : ℕ)
-~~~
+The conclusion is
+
+$$
+\mathsf{Lies} \thinspace S \thinspace ( \mathsf{Subtype} . \mathsf{val} : A \to F ) \leftrightarrow \forall a \in A , \mathsf{Lies} \thinspace S \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lies_val
+    (c : A.Countable) :
+    Lies S (Subtype.val : A → F) ↔ ∀ a ∈ A, Lies S a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NearlyVanishing"]
+    m1["RuzsaCovering"]
+    m2["SiegelLemma"]
+    m3["RankPullback"]
+    m4["ApproximateCombination"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Density.NearlyVanishing](NearlyVanishing.lean) · [Density.RuzsaCovering](RuzsaCovering.lean) · [Density.SiegelLemma](SiegelLemma.lean) · [RankFunctions.RankPullback](../../MainTheorem/Robustness/RankFunctions/RankPullback.lean) · [SharpLaw.ApproximateCombination](../ThickPoint/SharpLaw/ApproximateCombination.lean)
 
 ## Files here
 
@@ -74,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Towers | 3 | [Density/Square](Square.lean) → [Towers/Square](../Towers/Square.lean) |
 | Cover | 1 | [Density/Rosenlicht](Rosenlicht.lean) → [ClassField/LagrangeGeneratedByConstants](../../Cover/ClassField/LagrangeGeneratedByConstants.lean) |
 | ModuleRanks | 1 | [Density/Tower](Tower.lean) → [Models/GeneratingVector](../ModuleRanks/Models/GeneratingVector.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [FiltrationMean](FiltrationMean.lean), imported 
 
 [RankModule/FiltrationMean](FiltrationMean.lean) → [Model/Basic](../../Model/Gaussian/Model/Basic.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiltrationMean.lean](FiltrationMean.lean#L12) at line 12
+## Statement of `mem_bot`
 
-~~~lean
-theorem inner_indicator_add_le {X : RealFiltration (M.Sub ι)} {Y : RealFiltration (M.Sub κ)}
-~~~
+In this directory, [RankModule.Operations](Operations.lean#L174) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GeneratedHom.lean](GeneratedHom.lean#L50) at line 50
+- $\lbrace x \rbrace$
 
-~~~lean
-theorem exists_reduction (generated : ∀ ι [Fintype ι], Dense (definableFrom U ι))
-~~~
+The conclusion is
+
+$$
+x \in ( \bot : M . \mathsf{Sub} \thinspace \iota ) \leftrightarrow x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_bot
+    {x} :
+    x ∈ (⊥ : M.Sub ι) ↔ x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Operations"]
+    m2["Products"]
+    m3["Hom"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[RankModule.Defs](Defs.lean) · [RankModule.Operations](Operations.lean) · [RankModule.Products](Products.lean) · [RankModule.Hom](Hom.lean)
 
 ## Files here
 
@@ -72,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Model | 4 | [RankModule/FiltrationMean](FiltrationMean.lean) → [Model/Basic](../../Model/Gaussian/Model/Basic.lean) |
 | ModuloPrime | 3 | [RankModule/Endomorphisms](Endomorphisms.lean) → [Orbit/Scalars](../../ModuloPrime/SpectralMeasure/Orbit/Scalars.lean) |
 | Sections | 3 | [RankModule/Filtration](Filtration.lean) → [Sections/HarderNarasimhan](../Sections/HarderNarasimhan.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

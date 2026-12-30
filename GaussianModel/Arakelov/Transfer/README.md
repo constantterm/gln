@@ -16,17 +16,42 @@ One exit from this directory is [Sections](Sections.lean), imported by [Arakelov
 
 [Transfer/Sections](Sections.lean) → [Eigenspaces/ProductsOfPowers](../Eigenspaces/ProductsOfPowers.lean) → … 9 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Sections.lean](Sections.lean#L131) at line 131
+## Statement of `cut_eq_zero`
 
-~~~lean
-theorem Expansion.pair_mark (hz : z ∈ E.fibre.powers U E.Φ) (c : U.Close b u g h a) (c' : U.Close b u g' (fun i => D • S.units (u i) + h i) a') {m : S.Mark} {G : ∀ k, Finset _}
-~~~
+In this directory, [Transfer.TruncatedSeries](TruncatedSeries.lean#L62) gives the following theorem. Section variables and instances remain in scope.
 
-From [SplitProducts.lean](SplitProducts.lean#L126) at line 126
+The conclusion is
 
-~~~lean
-theorem Fibre.pow_mem_powers {𝔣 : Fibre Qbar σ ν} {m z n} (h : z ∈ 𝔣.simple Φ m) (free : m = false → U.free) (p : U.HasRateOrEventuallyConst m n) (pos : IsUnit z ∨ ∀ᶠ i in U.l, n i ≠ 0) : (z ^ n ·) ∈ 𝔣.…
-~~~
+$$
+\mathsf{cut} \thinspace k \thinspace n \thinspace f = 0 \leftrightarrow f \in \mathsf{deep} \thinspace A \thinspace \sigma \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cut_eq_zero :
+    cut k n f = 0 ↔ f ∈ deep A σ n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PowerMultiplication"]
+    m1["TruncatedSeries"]
+    m2["SubspaceMatrices"]
+    m3["Branches"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Transfer.PowerMultiplication](PowerMultiplication.lean) · [Transfer.TruncatedSeries](TruncatedSeries.lean) · [Transfer.SubspaceMatrices](../../Varieties/Transfer/SubspaceMatrices.lean) · [Transfer.Branches](Branches.lean)
 
 ## Files here
 
@@ -79,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Currents | 1 | [Transfer/Main](Main.lean) → [CycleModels/SectionCoordinates](../Currents/CycleModels/SectionCoordinates.lean) |
 | InfinitePlaces | 1 | [Transfer/Main](Main.lean) → [InfinitePlaces/RationalExpansion](../InfinitePlaces/RationalExpansion.lean) |
 | MatrixModules | 1 | [Transfer/PascalLines](PascalLines.lean) → [MatrixModules/LegsAndSites](../MatrixModules/LegsAndSites.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

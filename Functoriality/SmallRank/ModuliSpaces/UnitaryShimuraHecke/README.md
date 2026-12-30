@@ -16,17 +16,49 @@ One exit from this directory is [HasseInvariant](HasseInvariant.lean), imported 
 
 [UnitaryShimuraHecke/HasseInvariant](HasseInvariant.lean) → [TwistedShimuraVariety/Main](../TwistedShimuraVariety/Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HasseInvariant.lean](HasseInvariant.lean#L1314) at line 1314
+## Statement of `cls_eq`
 
-~~~lean
-theorem hasse_of_frob_of_ordCalc (sx : ShEx) (ob : ModuliObjectBaseChange) (fr : Frob) (oc : OrdCalc) (fo : FrobOrd) : Hasse := by
-~~~
+In this directory, [UnitaryShimuraHecke.InfiniteLevelPoints](InfiniteLevelPoints.lean#L83) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IgusaSpecialFibre.lean](IgusaSpecialFibre.lean#L576) at line 576
+- $\lbrace p \thinspace p^{\prime} : \mathbf{N1} \thinspace c \rbrace$
 
-~~~lean
-theorem finRed_of_isogenyReduction (hi : IsogenyReduction) (hw : SpecialisationMapProperties) (f0 : IsogenyDeterminedByVisibleKernel) (f1 : VisibleKernelByPointsAndOrder) (ob : ModuliObjectBaseChange) (…
-~~~
+Here $\mathbf{N1}$ denotes `AlgebraicInfiniteLevelPoint`.
+
+The conclusion is
+
+$$
+\mathsf{cls} \thinspace H \thinspace p = \mathsf{cls} \thinspace H \thinspace p^{\prime} \leftrightarrow \mathsf{Rel} \thinspace 1 \thinspace p \thinspace p^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cls_eq
+    {p p' : AlgebraicInfiniteLevelPoint c} :
+    cls H p = cls H p' ↔ Rel 1 p p'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HeckeMaps"]
+    m1["InfiniteLevelPoints"]
+    m2["ShimuraDatum"]
+    m3["GenericSmoothness"]
+    m4["Tower"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[UnitaryShimuraHecke.HeckeMaps](HeckeMaps.lean) · [UnitaryShimuraHecke.InfiniteLevelPoints](InfiniteLevelPoints.lean) · [UnitaryShimuraVariety.ShimuraDatum](../../Statements/UnitaryShimuraVariety/ShimuraDatum.lean) · [UnitaryShimuraVariety.GenericSmoothness](../../Assembly/UnitaryShimuraVariety/GenericSmoothness.lean) · [TwistedShimuraVariety.Tower](../TwistedShimuraVariety/Tower.lean)
 
 ## Files here
 
@@ -69,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TwistedShimuraVariety | 10 | [UnitaryShimuraHecke/ForgetfulMapEtale](ForgetfulMapEtale.lean) → [TwistedShimuraVariety/Main](../TwistedShimuraVariety/Main.lean) |
 | Assembly | 8 | [UnitaryShimuraHecke/IgusaTangentSpace](IgusaTangentSpace.lean) → [UnitaryShimuraVariety/CanonicalLifts](../../Assembly/UnitaryShimuraVariety/CanonicalLifts.lean) |
 | IntegralModels | 5 | [UnitaryShimuraHecke/HeckeMaps](HeckeMaps.lean) → [IntegralModels/TorsionPointCount](../IntegralModels/TorsionPointCount.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

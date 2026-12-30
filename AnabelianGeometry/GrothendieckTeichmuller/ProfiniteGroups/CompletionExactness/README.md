@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Grothen
 
 [CompletionExactness/Main](Main.lean) → [GrothendieckTeichmuller/Main](../../Assembly/GrothendieckTeichmuller/Main.lean) → [Ihara/IharaIsomorphism](../../../TeichmullerForms/Ihara/IharaIsomorphism.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L35) at line 35
+## Statement of `mem_V`
 
-~~~lean
-theorem p1_all : All where
-~~~
+In this directory, [CompletionExactness.HopfPart01](HopfPart01.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L7) at line 7
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-class abbrev IsProfiniteGroup (P : Type) [Group P] [TopologicalSpace P] : Prop :=
-~~~
+- $\lbrace p : P \rbrace$
+
+The conclusion is
+
+$$
+p \in V \thinspace P \thinspace n \leftrightarrow \forall k \le n , \forall \varphi \in A \thinspace P \thinspace k , \varphi \thinspace p = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_V
+    {n : ℕ}
+    {p : P} :
+    p ∈ V P n ↔ ∀ k ≤ n, ∀ φ ∈ A P k, φ p = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["HopfPart01"]
+    m2["CompletionExactness.Main"]
+    m3["Extension"]
+    m4["Grothendieck<br/>Teichmuller.Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[CompletionExactness.Defs](Defs.lean) · [CompletionExactness.HopfPart01](HopfPart01.lean) · [CompletionExactness.Main](Main.lean) · [CompletionExactness.Extension](Extension.lean) · [GrothendieckTeichmuller.Main](../../Assembly/GrothendieckTeichmuller/Main.lean)
 
 ## Files here
 
@@ -76,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [CompletionExactness/Main](Main.lean) → [GrothendieckTeichmuller/Main](../../Assembly/GrothendieckTeichmuller/Main.lean) |
 | ProfiniteCompletion | 1 | [CompletionExactness/Basic](Basic.lean) → [ProfiniteCompletion/Part01](../ProfiniteCompletion/Part01.lean) |
 | Topology | 1 | [CompletionExactness/Open](Open.lean) → [ConfigurationSpaces/Covering](../../Topology/ConfigurationSpaces/Covering.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

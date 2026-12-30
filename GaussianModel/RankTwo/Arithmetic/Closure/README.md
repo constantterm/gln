@@ -16,17 +16,52 @@ One exit from this directory is [ClosedFields](ClosedFields.lean), imported by [
 
 [Closure/ClosedFields](ClosedFields.lean) → [Pascal/Germs](../../../Varieties/Pascal/Germs.lean) → … 6 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ClosedFields.lean](ClosedFields.lean#L66) at line 66
+## Statement of `exists_closure_le`
 
-~~~lean
-theorem exists_emb_of_point (x : Maass.PPoint N Ω') (σ : PartialFieldEmb E Ω') (h : ∀ ⦃ι : Type⦄ [Finite ι] ⦃X : Ω.Sub ι⦄, E X → x X = σ X) :
-~~~
+In this directory, [Closure.ClosedFields](ClosedFields.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L62) at line 62
+- $( r : E . \mathsf{Rich} )$
 
-~~~lean
-theorem isClosure_germs : IsClosure (C.germs Θ.field) (C.germs C.field) :=
-~~~
+- $( l : E \le k )$
+
+The conclusion is
+
+$$
+\exists N \le k , \mathsf{IsClosure} \thinspace E \thinspace N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_closure_le
+    (r : E.Rich)
+    (l : E ≤ k) :
+    ∃ N ≤ k, IsClosure E N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["ClosedFields"]
+    m2["SeparablyClosed"]
+    m3["Subfield"]
+    m4["ConstantRemoval"]
+    m5["Germs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Hensel.Main](../../../Foundations/Nullstellensatz/Hensel/Main.lean) · [Closure.ClosedFields](ClosedFields.lean) · [Imaginaries.SeparablyClosed](../../../Foundations/Nullstellensatz/Imaginaries/SeparablyClosed.lean) · [RichFields.Subfield](../../../MaassForms/RichFields/Subfield.lean) · [Closure.ConstantRemoval](ConstantRemoval.lean) · [Pascal.Germs](../../../Varieties/Pascal/Germs.lean)
 
 ## Files here
 
@@ -64,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [Closure/ClosedFields](ClosedFields.lean) → [Assembly/GaloisClasses](../Assembly/GaloisClasses.lean) |
 | SignComparison | 2 | [Closure/Germs](Germs.lean) → [SignComparison/Defs](../../SignComparison/Defs.lean) |
 | FiniteCovers | 1 | [Closure/ClosedFields](ClosedFields.lean) → [SmallHeight/Roots](../../../FiniteCovers/ApproximateModules/SmallHeight/Roots.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [IsobaricSum](IsobaricSum.lean), imported by [Lo
 
 [CompatibleSystems/IsobaricSum](IsobaricSum.lean) → [Conjugates/Purity](../../../../Reciprocity/LocalLanglands/Conjugates/Purity.lean) → [RankTwo/ClozelConjugation](../../../../GaussianModel/RankTwo/ClozelConjugation.lean) → [Results/Main](../../../Main.lean) → [Results/All](../../../All.lean)
 
-From [IsobaricSum.lean](IsobaricSum.lean#L96) at line 96
+## Statement of `exists_diagonal`
 
-~~~lean
-theorem compatibleSystems_of (S : AutomorphicRepresentationsGL.SupercuspidalCorrespondenceExists) (rec : IsobaricReciprocity) (ind : IsobaricIndependence)
-~~~
+In this directory, [CompatibleSystems.KroneckerProduct](KroneckerProduct.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InductionAssembly.lean](InductionAssembly.lean#L14) at line 14
+- $\lbrace r : \mathbb{N} \rbrace$
 
-~~~lean
-theorem algebraicInduction_of (rec : IsobaricReciprocity) : AlgebraicInduction := by
-~~~
+- $( A : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace r ) \thinspace ( \mathsf{Fin} \thinspace r ) \thinspace \mathbb{C} )$
+
+The conclusion is
+
+$$
+\exists a : \mathsf{Fin} \thinspace r \to \mathbb{C} , A . \mathsf{charpoly} = ( \mathsf{diagonal} \thinspace a ) . \mathsf{charpoly}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_diagonal
+    {r : ℕ}
+    (A : Matrix (Fin r) (Fin r) ℂ) :
+    ∃ a : Fin r → ℂ, A.charpoly = (diagonal a).charpoly
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OperationsStatement"]
+    m1["KroneckerProduct"]
+    m2["TruncatedExponential"]
+    m3["ChevalleySemisimplicity"]
+    m4["PowerEigenvalues"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[CompatibleSystems.OperationsStatement](OperationsStatement.lean) · [CompatibleSystems.KroneckerProduct](KroneckerProduct.lean) · [InvariantForms.TruncatedExponential](../../../../Reciprocity/RegularWeight/RepresentationTheory/InvariantForms/TruncatedExponential.lean) · [CompatibleSystems.ChevalleySemisimplicity](ChevalleySemisimplicity.lean) · [Functoriality.PowerEigenvalues](../../AutomorphicForms/Functoriality/PowerEigenvalues.lean)
 
 ## Files here
 
@@ -75,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DeligneNewforms | 3 | [CompatibleSystems/Main](Main.lean) → [DeligneNewforms/Main](../DeligneNewforms/Main.lean) |
 | LGroup | 3 | [CompatibleSystems/InductionAssembly](InductionAssembly.lean) → [LGroup/ParameterExtension](../LGroup/ParameterExtension.lean) |
 | WeightMonodromy | 2 | [CompatibleSystems/Main](Main.lean) → [WeightMonodromy/FontaineMazurEquivalences](../WeightMonodromy/FontaineMazurEquivalences.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

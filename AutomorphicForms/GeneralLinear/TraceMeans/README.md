@@ -16,11 +16,55 @@ One exit from this directory is [Statement](Statement.lean), imported by [Proofs
 
 [TraceMeans/Statement](Statement.lean) → [TraceMeans/TensorWords](../Proofs/TraceMeans/TensorWords.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L12) at line 12
+## Statement of `exists_mul_of_mem_ten`
 
-~~~lean
-def St_mean : Prop := ∀ (k : Type) [Field k] [NumberField k] (S : Finset (Pl k)), (∀ σ : ℝ, 1 < σ → Summable fun v : Pl k => Real.log (q v) * q v ^ (-σ)) ∧ ∀ a b, satakeSystemTheory.Cusp S a → satakeSys…
-~~~
+In a related module on the import path, [TraceMeans.TensorWords](../Proofs/TraceMeans/TensorWords.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace a \thinspace b : \mathsf{Multiset} \thinspace \mathbb{C} \rbrace$
+
+- $\lbrace z : \mathbb{C} \rbrace$
+
+- $( h : z \in \mathsf{ten} \thinspace a \thinspace b )$
+
+The conclusion is
+
+$$
+\exists x \in a , \exists y \in b , z = x \cdot y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mul_of_mem_ten
+    {a b : Multiset ℂ}
+    {z : ℂ}
+    (h : z ∈ ten a b) :
+    ∃ x ∈ a, ∃ y ∈ b, z = x * y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TraceMeans.Statement"]
+    m1["TensorWords"]
+    m2["IsobaricSums"]
+    m3["TemperedProducts.<br/>Statement"]
+    m4["RefinedMultiplicityOne"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[TraceMeans.Statement](Statement.lean) · [TraceMeans.TensorWords](../Proofs/TraceMeans/TensorWords.lean) · [SolubleTowers.IsobaricSums](../SolubleTowers/IsobaricSums.lean) · [TemperedProducts.Statement](../TemperedProducts/Statement.lean) · [Background.RefinedMultiplicityOne](../Background/RefinedMultiplicityOne.lean) · [TemperedCorollaries.Main](../Proofs/TemperedCorollaries/Main.lean)
 
 ## Files here
 
@@ -48,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Proofs | 6 | [TraceMeans/Statement](Statement.lean) → [TemperedCorollaries/Main](../Proofs/TemperedCorollaries/Main.lean) |
 | EveryPlace | 1 | [TraceMeans/Statement](Statement.lean) → [EveryPlace/UnramifiedToEveryPlaceReduction](../EveryPlace/UnramifiedToEveryPlaceReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,48 @@ One exit from this directory is [ValuesAtPlaces](ValuesAtPlaces.lean), imported 
 
 [KummerCharacters/ValuesAtPlaces](ValuesAtPlaces.lean) → [MattuckTheorem/ValuesAndClasses](../../MattuckTheorem/ValuesAndClasses.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ValuesAtPlaces.lean](ValuesAtPlaces.lean#L68) at line 68
+## Statement of `kap_ex`
 
-~~~lean
-theorem kap_h {n : ℕ} (hn : 1 ≤ n) {σ : RingAut X.F} {π : Place k X.F → Place k X.F}
-~~~
+In this directory, [KummerCharacters.ValuesAtPlaces](ValuesAtPlaces.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{hf} : f \ne 0 )$
+
+- $( h : \mathsf{ord} \thinspace P \thinspace f = 0 )$
+
+The conclusion is
+
+$$
+\exists a : k , a \ne 0 \land \mathsf{Val} \thinspace P \thinspace f \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem kap_ex
+    (hf : f ≠ 0)
+    (h : ord P f = 0) :
+    ∃ a : k, a ≠ 0 ∧ Val P f a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["ValuesAtPlaces"]
+    m2["Divisor"]
+    m3["ValuesAndClasses"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[PlaceTransport.Main](../PlaceTransport/Main.lean) · [KummerCharacters.ValuesAtPlaces](ValuesAtPlaces.lean) · [RiemannInequality.Divisor](../../ClassGroupTorsion/RiemannInequality/Divisor.lean) · [MattuckTheorem.ValuesAndClasses](../../MattuckTheorem/ValuesAndClasses.lean)
 
 ## Files here
 
@@ -46,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MattuckTheorem | 1 | [KummerCharacters/ValuesAtPlaces](ValuesAtPlaces.lean) → [MattuckTheorem/ValuesAndClasses](../../MattuckTheorem/ValuesAndClasses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

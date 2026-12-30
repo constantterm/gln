@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [FontaineMazur/Mo
 
 [Branches/Main](Main.lean) → [MonodromyGroup/Generator](../Generator.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L54) at line 54
+## Statement of `exists_word_event`
 
-~~~lean
-theorem exists_isNormal [IsThick 𝓠] [G.SplitPlaces] (base : G.HasBaseCurve P) (hA : Algebraic P atTop 𝓠 A)
-~~~
+In this directory, [Branches.BranchPolynomials](BranchPolynomials.lean#L91) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SamplePosition.lean](SamplePosition.lean#L137) at line 137
+- $( h \Omega : \mathsf{MeasurableSet} \thinspace \Omega )$
 
-~~~lean
-theorem exists_isNormal : ∃ 𝓜, IsNormal P 𝓜 𝓠 μ fun x u => (place G 0 0).sub (b u x) := by
-~~~
+- $( \mathsf{pos} : 0 \lt \varepsilon )$
+
+The conclusion is
+
+$$
+\exists \Phi , \forall u , \mathsf{dist} \thinspace ( \mathsf{ev}_{1} \thinspace ( F \thinspace u ) \thinspace ( b \thinspace u ) \thinspace \Phi ) \thinspace ( ( \mathsf{atSample} \thinspace G \thinspace 0 ) . \mathsf{sub} \thinspace ( \xi \thinspace \Omega ) ) \le \varepsilon
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_word_event
+    (hΩ : MeasurableSet Ω)
+    (pos : 0 < ε) :
+    ∃ Φ, ∀ u, dist (ev₁ (F u) (b u) Φ) ((atSample G 0).sub (ξ Ω)) ≤ ε
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Conjugates"]
+    m1["BranchPolynomials"]
+    m2["Lattice"]
+    m3["AlgebraicBranches"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Branches.Conjugates](Conjugates.lean) · [Branches.BranchPolynomials](BranchPolynomials.lean) · [Family.Lattice](../Family/Lattice.lean) · [Branches.AlgebraicBranches](AlgebraicBranches.lean)
 
 ## Files here
 
@@ -63,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Generator.lean | 1 | [Branches/Main](Main.lean) → [MonodromyGroup/Generator](../Generator.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

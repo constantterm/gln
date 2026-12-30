@@ -16,17 +16,51 @@ One exit from this directory is [Statement](Statement.lean), imported by [DepthT
 
 [Contraction/Statement](Statement.lean) → [CuspRelations/Statement](../CuspRelations/Statement.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L10) at line 10
+## Statement of `exists_isPrimitiveRoot_prime_pow_complexPadic`
 
-~~~lean
-def groupRingBasisSubOne (O : Type) [CommRing O] {h k : ℕ} (m : Fin h) :
-~~~
+In this directory, [Contraction.AugmentationBound](AugmentationBound.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AugmentationBound.lean](AugmentationBound.lean#L133) at line 133
+- $( k : \mathbb{N} )$
 
-~~~lean
-theorem augmentationBoundAtTorsionPoints_holds : augmentationBoundAtTorsionPoints p :=
-~~~
+Here $\mathbf{N1}$ denotes `_`, $\mathbf{N2}$ denotes `IsPrimitiveRoot`.
+
+The conclusion is
+
+$$
+\exists \omega : \mathbb{C} \mathbf{N1} [ p ] , \mathbf{N2} \thinspace \omega \thinspace ( p^{k} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_isPrimitiveRoot_prime_pow_complexPadic
+    (k : ℕ) :
+    ∃ ω : ℂ_[p], IsPrimitiveRoot ω (p ^ k)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["AugmentationBound"]
+    m2["FourierAnalysis"]
+    m3["LevelComparison"]
+    m4["Theorem"]
+    m5["KoszulComplexes"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Contraction.Statement](Statement.lean) · [Contraction.AugmentationBound](AugmentationBound.lean) · [Shapiro.FourierAnalysis](../../RankOneSenTheory/AbelRelation/Shapiro/FourierAnalysis.lean) · [KoszulAlgebra.LevelComparison](../../InnerNilpotentPart/KoszulAlgebra/LevelComparison.lean) · [CuspRelations.Theorem](../CuspRelations/Theorem.lean) · [SeriesFamilies.KoszulComplexes](../../InnerNilpotentPart/SeriesFamilies/KoszulComplexes.lean)
 
 ## Files here
 
@@ -54,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InnerNilpotentPart | 3 | [Contraction/AugmentationBound](AugmentationBound.lean) → [KoszulAlgebra/LevelComparison](../../InnerNilpotentPart/KoszulAlgebra/LevelComparison.lean) |
 | CuspRelations | 2 | [Contraction/Statement](Statement.lean) → [CuspRelations/Statement](../CuspRelations/Statement.lean) |
 | MarkedGroupsManyCusps | 1 | [Contraction/AugmentationBound](AugmentationBound.lean) → [ProjectorDerivativeVanishing/FirstOrderMinors](../../MarkedGroupsManyCusps/ProjectorDerivativeVanishing/FirstOrderMinors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

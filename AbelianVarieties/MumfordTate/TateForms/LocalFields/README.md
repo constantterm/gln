@@ -16,17 +16,50 @@ One exit from this directory is [ResidueRings/Idempotent](ResidueRings/Idempoten
 
 [ResidueRings/Idempotent](ResidueRings/Idempotent.lean) → [Window/AtFixedPlace](../../../PadicPeriodBound/TranscendenceDegreeOne/NumberFields/Window/AtFixedPlace.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ResidueRings/Idempotent.lean](ResidueRings/Idempotent.lean#L212) at line 212
+## Statement of `PadicLagrangeInterpolation.e1`
 
-~~~lean
-theorem exists_near_one_p_pow_dvd_mul (r : ℕ) : ∃ j : 𝓞 L, ‖io (j - 1)‖ ≤ ((p : ℝ) ^ r)⁻¹ ∧ ∀ a : 𝓞 L, ‖io a‖ ≤ ((p : ℝ) ^ r)⁻¹ → ((p ^ r : ℕ) : 𝓞 L) ∣ j * a := by
-~~~
+In this subtree, [PadicPoints.LagrangeInterpolation](PadicPoints/LagrangeInterpolation.lean#L141) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PadicPoints/QuotientCardinality.lean](PadicPoints/QuotientCardinality.lean#L99) at line 99
+- $( M \thinspace a : \mathbb{N} )$
 
-~~~lean
-theorem exists_ideal_residue_quotient [FiniteDimensional ℚ_[p] k] {r : ℕ} (h : 0 < r) {V : Subring ℂ_[p]} (hV : ∀ x, x ∈ V ↔ x ∈ k ∧ ‖x‖ ≤ 1) :
-~~~
+- $( h : 1 \le a )$
+
+The conclusion is
+
+$$
+M + 1 + M \cdot ( a - 1 ) + ( a - 1 ) = ( M + 1 ) \cdot a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem PadicLagrangeInterpolation.e1
+    (M a : ℕ)
+    (h : 1 ≤ a) :
+    M + 1 + M * (a - 1) + (a - 1) = (M + 1) * a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["LagrangeInterpolation"]
+    m2["FrameLeftInverseEnv"]
+    m3["QuotientCardinality"]
+    m4["NearlyInvertibleEnv"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[PadicPoints.Defs](PadicPoints/Defs.lean) · [PadicPoints.LagrangeInterpolation](PadicPoints/LagrangeInterpolation.lean) · [LocalValues.FrameLeftInverseEnv](../../../PadicPeriodBound/TranscendenceDegreeOne/Families/LocalValues/FrameLeftInverseEnv.lean) · [PadicPoints.QuotientCardinality](PadicPoints/QuotientCardinality.lean) · [LocalValues.NearlyInvertibleEnv](../../../PadicPeriodBound/TranscendenceDegreeOne/Families/LocalValues/NearlyInvertibleEnv.lean)
 
 ## Subdirectories
 
@@ -57,5 +90,3 @@ theorem exists_ideal_residue_quotient [FiniteDimensional ℚ_[p] k] {r : ℕ} (h
 | Assembly | 6 | [ApproximationLemmas/FormCoefficients](ApproximationLemmas/FormCoefficients.lean) → [AbelianFamily/ArithmeticLemmas](../Assembly/AbelianFamily/ArithmeticLemmas.lean) |
 | GaloisRepresentations | 1 | [PadicLogarithm/Main](PadicLogarithm/Main.lean) → [TorsionRepresentations/LongOrbits](../GaloisRepresentations/TorsionRepresentations/LongOrbits.lean) |
 | Heights | 1 | [ApproximationLemmas/NewtonIteration](ApproximationLemmas/NewtonIteration.lean) → [TruncatedSeries/Presentation](../Heights/TruncatedSeries/Presentation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

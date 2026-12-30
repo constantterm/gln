@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [SmallParameters/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L37) at line 37
+## Statement of `smallLoc_holds`
 
-~~~lean
-theorem smallLoc_holds : ArtinGalois.AutomorphicHeckeAnalysis.InducedEmbeddingSmallness.SmallLoc := by
-~~~
+In this directory, [SmallParameters.Main](Main.lean#L37) gives the following theorem. Section variables and instances remain in scope.
 
-From [FieldTransport.lean](FieldTransport.lean#L21) at line 21
+Here $\mathbf{N1}$ denotes `AutomorphicHeckeAnalysis`, $\mathbf{N2}$ denotes `InducedEmbeddingSmallness`.
 
-~~~lean
-theorem unit_conj {K L : Type} [Field K] [NumberField K] [Field L] [NumberField L] (σ : K ≃+* L) {n : ℕ}
-~~~
+The conclusion is
+
+$$
+\mathsf{ArtinGalois} . \mathbf{N1} . \mathbf{N2} . \mathsf{SmallLoc}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem smallLoc_holds :
+    ArtinGalois.AutomorphicHeckeAnalysis.InducedEmbeddingSmallness.SmallLoc
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FieldTransport"]
+    m1["Main"]
+    m2["Part01"]
+    m3["WeakTransfer"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SmallParameters.FieldTransport](FieldTransport.lean) · [SmallParameters.Main](Main.lean) · [Assembly.Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) · [Assembly.WeakTransfer](../../../SolubleLayers/Complements/LinearMethod/Assembly/WeakTransfer.lean)
 
 ## Files here
 
@@ -55,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [SmallParameters/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [JacobianPointedMorphismIsHomomorphism](Jacobian
 
 [Rigidity/JacobianPointedMorphismIsHomomorphism](JacobianPointedMorphismIsHomomorphism.lean) → [AbelianSchemes/JacobianCommutativity](../AbelianSchemes/JacobianCommutativity.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [JacobianPointedMorphismIsHomomorphism.lean](JacobianPointedMorphismIsHomomorphism.lean#L271) at line 271
+## Statement of `exists_toN_eq`
 
-~~~lean
-theorem GoodReductionJacobian.AbelianSchemePropertyBundle.schemeHomOverComp_mul_eq_mul_of_schemeHomOverComp_one_eq_one
-~~~
+In this directory, [Rigidity.JacobianEqOnPrimePowerTorsion](JacobianEqOnPrimePowerTorsion.lean#L572) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JacobianEqOnPrimePowerTorsion.lean](JacobianEqOnPrimePowerTorsion.lean#L908) at line 908
+- $\lbrace x : \mathsf{SchemeHomOver} \thinspace \mathsf{pt} \thinspace \mathsf{gN} \rbrace$
 
-~~~lean
-theorem GoodReductionJacobian.RelativeGroupLaw.eq_of_forall_isTorsionPoint_pow_schemeHomOverComp_eq
-~~~
+- $( \mathsf{hx} : x \in \mathsf{ClosurePoints} \thinspace H )$
+
+The conclusion is
+
+$$
+\exists z : \mathsf{SchemeHomOver} \thinspace \mathsf{pt} \thinspace ( \mathsf{gZ} \thinspace H ) , \mathsf{toN} \thinspace H \thinspace z = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_toN_eq
+    {x : SchemeHomOver pt gN}
+    (hx : x ∈ ClosurePoints H) :
+    ∃ z : SchemeHomOver pt (gZ H), toN H z = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RelativeGroupLaw"]
+    m1["JacobianEqOn<br/>PrimePowerTorsion"]
+    m2["RelativePicardZero"]
+    m3["OpenCommand"]
+    m4["JacobianFiniteOrder<br/>AutomorphismFixingTorsion"]
+    m5["TorsionPointsShort"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AbelianSchemes.RelativeGroupLaw](../../../Definitions/AbelianSchemes/RelativeGroupLaw.lean) · [Rigidity.JacobianEqOnPrimePowerTorsion](JacobianEqOnPrimePowerTorsion.lean) · [GoodReductionJacobian.RelativePicardZero](../../../Definitions/GoodReductionJacobian/RelativePicardZero.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [Rigidity.JacobianFiniteOrderAutomorphismFixingTorsion](JacobianFiniteOrderAutomorphismFixingTorsion.lean) · [GroupSchemes.TorsionPointsShort](../../../../../Results/Clauses/AbelianVarieties/GroupSchemes/TorsionPointsShort.lean)
 
 ## Files here
 
@@ -73,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Motives | 4 | [Rigidity/JacobianPointedMorphismIsHomomorphism](JacobianPointedMorphismIsHomomorphism.lean) → [NeronOggShafarevich/AbelianSchemeDescent](../../../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/NeronOggShafarevich/AbelianSchemeDescent.lean) |
 | GroupLawExistence | 3 | [Rigidity/JacobianGroupLawDeterminedByIdentity](JacobianGroupLawDeterminedByIdentity.lean) → [GroupLawExistence/JacobianGroupLawLocusOpen](../GroupLawExistence/JacobianGroupLawLocusOpen.lean) |
 | Schemes | 3 | [Rigidity/JacobianPointedMorphismIsHomomorphism02](JacobianPointedMorphismIsHomomorphism02.lean) → [AlgebraicGroupStructure/JacobianQuasiRetractionOntoProperSubgroup](../../Schemes/AlgebraicGroupStructure/JacobianQuasiRetractionOntoProperSubgroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

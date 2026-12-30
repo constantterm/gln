@@ -16,17 +16,49 @@ One exit from this directory is [Circles](Circles.lean), imported by [Crossing/F
 
 [AnnulusComparison/Circles](Circles.lean) → [Fibres/FibresAtPrime](../../Crossing/Fibres/FibresAtPrime.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Circles.lean](Circles.lean#L152) at line 152
+## Statement of `exists_setting_off`
 
-~~~lean
-theorem exists_passage (free : (𝒦 : Filter ℕ) ≤ atTop) {c : Fin 2 → Rim} (gen : ∀ i, (B i).IsGeneric (c i)) (kind : ∀ i, (c i).HasKind j) :
-~~~
+In this directory, [AnnulusComparison.Circles](Circles.lean#L118) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AnnulusPartition.lean](AnnulusPartition.lean#L82) at line 82
+- $( c : U . \mathsf{Countable} )$
 
-~~~lean
-theorem _root_.SteinbergForms.Filling.Stokes.Passage.cuts_labels {σ : Scale} {K : Lin} [Tensor K] [ValuedField K] [AdicField σ K] {Λ : FilledFibreOverMultiple.Leaves P K} {S : Shared Λ.setting} {𝒦 X j}
-~~~
+The conclusion is
+
+$$
+\exists L^{\prime} : \mathsf{Setting} \thinspace K \thinspace ( m + 1 ) \thinspace \Gamma \thinspace G , L^{\prime} . \mathsf{toG} = L . \mathsf{toG} \land L^{\prime} . \mathsf{toSL} = L . \mathsf{toSL} \land \mathsf{Disjoint} \thinspace U \thinspace L^{\prime} . \mathsf{sites}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_setting_off
+    (c : U.Countable) :
+    ∃ L' : Setting K (m + 1) Γ G, L'.toG = L.toG ∧ L'.toSL = L.toSL ∧ Disjoint U L'.sites
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PackedFamilies"]
+    m1["Circles"]
+    m2["ColumnsNearGraph"]
+    m3["Main"]
+    m4["FibresAtPrime"]
+    m5["GeneralGroundField"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Fibres.PackedFamilies](../../Crossing/Fibres/PackedFamilies.lean) · [AnnulusComparison.Circles](Circles.lean) · [BaseFunctions.ColumnsNearGraph](../AnnulusChow/BaseFunctions/ColumnsNearGraph.lean) · [AnnulusChow.Main](../AnnulusChow/Main.lean) · [Fibres.FibresAtPrime](../../Crossing/Fibres/FibresAtPrime.lean) · [Theta.GeneralGroundField](../AnnulusChow/Theta/GeneralGroundField.lean)
 
 ## Files here
 
@@ -57,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Crossing | 2 | [AnnulusComparison/AnnulusPartition](AnnulusPartition.lean) → [Fibres/FibresAtPrime](../../Crossing/Fibres/FibresAtPrime.lean) |
 | AnnulusChow | 1 | [AnnulusComparison/Circles](Circles.lean) → [Theta/GeneralGroundField](../AnnulusChow/Theta/GeneralGroundField.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

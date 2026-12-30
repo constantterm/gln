@@ -16,17 +16,49 @@ One exit from this directory is [ConstituentsToStep](ConstituentsToStep.lean), i
 
 [BlockStep/ConstituentsToStep](ConstituentsToStep.lean) → [KatzMeasure/BlockPoint](../RankInduction/Purity/KatzMeasure/BlockPoint.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConstituentsToStep.lean](ConstituentsToStep.lean#L45) at line 45
+## Statement of `toG_eq_one_iff`
 
-~~~lean
-theorem ZetaOperatorFamily.exists_step (dp : S.IsDeep) (hS : S.Large) (e : C.k' = 0) {o : Bool} (ho : bif o then C.first = true else b + 2 * D.b ≤ C.k) :
-~~~
+In this directory, [BlockStep.XiMeasures](XiMeasures.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OpenConditions.lean](OpenConditions.lean#L90) at line 90
+- $\lbrace g \rbrace$
 
-~~~lean
-theorem at_clear (e : C.k' = 0) (y : ∀ c k, c + k ≤ n → MC.SimpleBase A (summand 𝔶 c k)) (y' : MC.SimpleBase A 𝔶) : ∀ᶠ S in high A, ∀ (ν : NumberedSplittingAlgebra (𝔱.fr n S)) 𝔰 𝔵,
-~~~
+The conclusion is
+
+$$
+\mathsf{toG} \thinspace T \thinspace g = 1 \leftrightarrow \mathsf{IsOfFinOrder} \thinspace ( T . \mathsf{toCl} \thinspace g )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem toG_eq_one_iff
+    {g} :
+    toG T g = 1 ↔ IsOfFinOrder (T.toCl g)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["XiMeasureDefs"]
+    m1["XiMeasures"]
+    m2["Nonvanishing"]
+    m3["TransitionMaps"]
+    m4["DeterminantPair"]
+    m5["Letters"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[BlockStep.XiMeasureDefs](XiMeasureDefs.lean) · [BlockStep.XiMeasures](XiMeasures.lean) · [EulerFactorValue.Nonvanishing](../../../AllFieldsProofs/EveryField/EulerFactorValue/Nonvanishing.lean) · [LevelGroup.TransitionMaps](../../../AllFieldsProofs/EveryField/LevelGroup/TransitionMaps.lean) · [SimpleZeros.DeterminantPair](SimpleZeros/DeterminantPair.lean) · [BlockStep.Letters](Letters.lean)
 
 ## Subdirectories
 
@@ -110,5 +142,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFieldsProofs | 132 | [BlockStep/ConstantLetters](ConstantLetters.lean) → [PolarMeasure/IntegrationRelations](../../../AllFieldsProofs/EveryField/PolarMeasure/IntegrationRelations.lean) |
 | Compressions | 11 | [BlockStep/ConstituentsToStep](ConstituentsToStep.lean) → [RigidFaces/OccursOnFace](../Compressions/LinkedModules/RigidFaces/OccursOnFace.lean) |
 | RankInduction | 5 | [BlockStep/ConstituentsToStep](ConstituentsToStep.lean) → [KatzMeasure/BlockPoint](../RankInduction/Purity/KatzMeasure/BlockPoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [PairsTranscendenceDegree](PairsTranscendenceDeg
 
 [LegendreFamily/PairsTranscendenceDegree](PairsTranscendenceDegree.lean) → [EqualityCaseToChain/Part02](../../Heights/EqualityCaseToChain/Part02.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PairsTranscendenceDegree.lean](PairsTranscendenceDegree.lean#L76) at line 76
+## Statement of `periods_span_real`
 
-~~~lean
-theorem pairs_transcendence_degree_holds : DeStmt := by
-~~~
+In this directory, [LegendreFamily.QuasiPeriods](QuasiPeriods.lean#L85) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ThetaClass.lean](ThetaClass.lean#L100) at line 100
+- $( z : \mathbb{C} )$
 
-~~~lean
-theorem theta_class_of_theta_of_fibre (hT : LegendreThetaStatement) (hF : SigmaFibreStatement) : ClassStatement₃ := fun l _ o => by
-~~~
+The conclusion is
+
+$$
+\exists a \thinspace b : \mathbb{R} , z = a \cdot P \thinspace 0 + b \cdot P \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem periods_span_real
+    (z : ℂ) :
+    ∃ a b : ℝ, z = a * P 0 + b * P 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SigmaFunctions"]
+    m1["QuasiPeriods"]
+    m2["GaloisActionWeilPairing"]
+    m3["KleinForms"]
+    m4["SigmaFromTheta"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[LegendreTheta.SigmaFunctions](../LegendreTheta/SigmaFunctions.lean) · [LegendreFamily.QuasiPeriods](QuasiPeriods.lean) · [LegendreFamily.GaloisActionWeilPairing](GaloisActionWeilPairing.lean) · [LegendreFamily.KleinForms](KleinForms.lean) · [LegendreTheta.SigmaFromTheta](../LegendreTheta/SigmaFromTheta.lean)
 
 ## Files here
 
@@ -67,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Heights | 1 | [LegendreFamily/PairsTranscendenceDegree](PairsTranscendenceDegree.lean) → [EqualityCaseToChain/Part02](../../Heights/EqualityCaseToChain/Part02.lean) |
 | LegendreIsogenies | 1 | [LegendreFamily/ThetaClass](ThetaClass.lean) → [LegendreIsogenies/VeluCoordinates](../LegendreIsogenies/VeluCoordinates.lean) |
 | Statements | 1 | [LegendreFamily/Fibre](Fibre.lean) → [LegendreFamily/IsogeniesTransportFrobenius](../../Statements/LegendreFamily/IsogeniesTransportFrobenius.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

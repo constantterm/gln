@@ -16,17 +16,47 @@ One exit from this directory is [StackLimits](StackLimits.lean), imported by [Ga
 
 [Degrees/StackLimits](StackLimits.lean) → [GaussianFlags/StacksAndSums](../../../../RankTwo/Algebraicity/Gauss/GaussianFlags/StacksAndSums.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [StackLimits.lean](StackLimits.lean#L77) at line 77
+## Statement of `rk_stack`
 
-~~~lean
-theorem Follows.sections (h : Follows u T M m B U N) (s : Steps u B r U) (b : x ∈ B) (p : 0 < T.width)
-~~~
+In this directory, [Degrees.Defs](Defs.lean#L87) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L103) at line 103
+- $( b : x \in B )$
 
-~~~lean
-theorem Sections.le_rk_stack (h : Sections u T M m B r U N) (b : x ∈ B) (w : 1 ≤ T.width) : T.unit * ((T.width - 1) * r 1) ≤ rk (u.integral N) := by
-~~~
+The conclusion is
+
+$$
+\mathsf{rk} \thinspace ( u . \mathsf{integral} \thinspace ( U \thinspace x ) ) = r \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rk_stack
+    (b : x ∈ B) :
+    rk (u.integral (U x)) = r 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Count"]
+    m1["Defs"]
+    m2["Stack"]
+    m3["SiteRelations"]
+    m4["StackLimits"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Values.Count](../../../Line/Values/Count.lean) · [Degrees.Defs](Defs.lean) · [RichFields.Stack](../../../RichFields/Stack.lean) · [RichFields.SiteRelations](../../../RichFields/SiteRelations.lean) · [Degrees.StackLimits](StackLimits.lean)
 
 ## Files here
 
@@ -54,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankTwo | 1 | [Degrees/StackLimits](StackLimits.lean) → [GaussianFlags/StacksAndSums](../../../../RankTwo/Algebraicity/Gauss/GaussianFlags/StacksAndSums.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

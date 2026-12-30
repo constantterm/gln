@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [GraphsAndZeros/P
 
 [LevelZeros/Main](Main.lean) → [PairsNearIdentity/Main](../PairsNearIdentity/Main.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L61) at line 61
+## Statement of `exists_isFormSeriesOnSheet_of_isPointOnSheet`
 
-~~~lean
-theorem t5_of (sh : GraphClassPullbackUnique) (lm : SimpleZerosLiftsValues) (lh : MatchedZerosOnLevels) (hr : GraphZeroSubnormalSubgroup) : T5 := by
-~~~
+In this directory, [LevelZeros.Main](Main.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Lemmas.lean](Lemmas.lean#L118) at line 118
+- $\lbrace d : \mathsf{SheetWithZero} \thinspace 2 \thinspace X \rbrace$
 
-~~~lean
-theorem t5_sd (p2 : p ≠ 2) (ly : ValuesAtPointsOverPoint₂) (h : IsSimpleZeroOffCusps A e d) {k : ℕ} {b : Fin k → X.Au → ℤ_[p]} (hb : ∀ i, A.IsPadicClass p (b i)) :
-~~~
+- $( h : \mathsf{IsPointOnSheet} \thinspace A \thinspace d )$
+
+- $( k : A . \mathsf{IsPadicClass} \thinspace p \thinspace e )$
+
+Here $\mathbf{N1}$ denotes `IsFormSeriesOnSheet`.
+
+The conclusion is
+
+$$
+\exists \varphi , \mathbf{N1} \thinspace A \thinspace e \thinspace d \thinspace \varphi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_isFormSeriesOnSheet_of_isPointOnSheet
+    {d : SheetWithZero 2 X}
+    (h : IsPointOnSheet A d)
+    (k : A.IsPadicClass p e) :
+    ∃ φ, IsFormSeriesOnSheet A e d φ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["LevelZeros.Main"]
+    m2["Graphs"]
+    m3["GeometricIsomorphisms"]
+    m4["PairsNearIdentity.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LevelZeros.Lemmas](Lemmas.lean) · [LevelZeros.Main](Main.lean) · [Statements.Graphs](../../Statements/Graphs.lean) · [MainTheorems.GeometricIsomorphisms](../../MainTheorems/GeometricIsomorphisms.lean) · [PairsNearIdentity.Main](../PairsNearIdentity/Main.lean)
 
 ## Files here
 
@@ -54,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PairsNearIdentity | 1 | [LevelZeros/Main](Main.lean) → [PairsNearIdentity/Main](../PairsNearIdentity/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

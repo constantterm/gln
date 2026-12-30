@@ -16,17 +16,51 @@ One exit from this directory is [Measures](Measures.lean), imported by [Part11/M
 
 [Assembly/Measures](Measures.lean) → [MainResults/Part03](../../LemmasTwo/Part26/Part11/MainResults/Part03.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Measures.lean](Measures.lean#L116) at line 116
+## Statement of `index_openSubgroup_evaluationClosure_eq_pow`
 
-~~~lean
-theorem memberA0 (p : ℕ) [Fact p.Prime] (K Ω : Type) [Field K] [NumberField K] [Field Ω] [Algebra K Ω] [IsAlgClosure K Ω] :
-~~~
+In this directory, [Assembly.MarkedExtensionExistence](MarkedExtensionExistence.lean#L97) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MarkedExtensionExistence.lean](MarkedExtensionExistence.lean#L215) at line 215
+- $( U : \mathsf{OpenSubgroup} \thinspace ( \mathbf{N1} \thinspace p ) )$
 
-~~~lean
-theorem marked_extension_existence : ExistsExtensionTwoClasses := by
-~~~
+Here $\mathbf{N1}$ denotes `evaluationClosure`.
+
+The conclusion is
+
+$$
+\exists e , U . \mathsf{toSubgroup} . \mathsf{index} = p^{e}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem index_openSubgroup_evaluationClosure_eq_pow
+    (U : OpenSubgroup (evaluationClosure p)) :
+    ∃ e, U.toSubgroup.index = p ^ e
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PadicContinuity"]
+    m1["MarkedExtensionExistence"]
+    m2["TestFunctions"]
+    m3["Measures"]
+    m4["CocycleExample"]
+    m5["LiftingFiniteQuotients"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Measures.PadicContinuity](../Measures/PadicContinuity.lean) · [Assembly.MarkedExtensionExistence](MarkedExtensionExistence.lean) · [Statements.TestFunctions](../Statements/TestFunctions.lean) · [Assembly.Measures](Measures.lean) · [Assembly.CocycleExample](CocycleExample.lean) · [SurfaceGroups.LiftingFiniteQuotients](../../CuspidalExtensions/SurfaceGroups/LiftingFiniteQuotients.lean)
 
 ## Files here
 
@@ -64,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NumberFieldCase | 3 | [Assembly/PadicLogarithm](PadicLogarithm.lean) → [CharactersAndWeights/FrobeniusData](../../NumberFieldCase/CharactersAndWeights/FrobeniusData.lean) |
 | Reciprocity | 2 | [Assembly/Measures](Measures.lean) → [Reciprocity/NontrivialCharacter](../Reciprocity/NontrivialCharacter.lean) |
 | FourPuncturedLine | 1 | [Assembly/Measures](Measures.lean) → [FourPuncturedLine/AffineLift](../../FourPuncturedLine/AffineLift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

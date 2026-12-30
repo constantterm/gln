@@ -16,17 +16,47 @@ One exit from this directory is [LinearMethod/LocalModel/WeightRepresentationPro
 
 [LocalModel/WeightRepresentationProperties](LinearMethod/LocalModel/WeightRepresentationProperties.lean) → [Automorphy/Supports](../AllFields/EveryField/Automorphy/Supports.lean) → … 5 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [LinearMethod/LocalModel/WeightRepresentationProperties.lean](LinearMethod/LocalModel/WeightRepresentationProperties.lean#L74) at line 74
+## Statement of `fil_smul`
 
-~~~lean
-theorem span_loc [Algebra (PadicAlgCl p) R] [TopologicalSpace R] (χ : Kˣ →ₜ* Rˣ) {U : Set (GL (Fin N) K)} (hU : IsOpen U)
-~~~
+In this subtree, [PeriodRings.DeRhamRing](PadicPeriods/PeriodRings/DeRhamRing.lean#L80) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ZetaCocycles/KroneckerCocycle/PolarisedTorus/Chow/Part04.lean](ZetaCocycles/KroneckerCocycle/PolarisedTorus/Chow/Part04.lean#L207) at line 207
+- $( a : \mathsf{Qp} \thinspace p )$
 
-~~~lean
-theorem main (hΛ : IsLat Λ) (hS : Sieg Λ E) (hsep : Sep Λ E) (hb : ∀ w, 0 < w → ∀ v, ∃ θ ∈ Th Λ E w, θ v ≠ 0)
-~~~
+The conclusion is
+
+$$
+x \in \mathsf{Fil} \thinspace p \thinspace n \to \mathsf{al} \thinspace a \cdot x \in \mathsf{Fil} \thinspace p \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fil_smul
+    (a : Qp p) :
+    x ∈ Fil p n → al a * x ∈ Fil p n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TateTwists"]
+    m1["DeRhamRing"]
+    m2["TateDeRham"]
+    m3["FrobeniusInvariants"]
+    m4["SpreadingIdentities"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[PeriodRings.TateTwists](PadicPeriods/PeriodRings/TateTwists.lean) · [PeriodRings.DeRhamRing](PadicPeriods/PeriodRings/DeRhamRing.lean) · [PeriodRings.TateDeRham](PadicPeriods/PeriodRings/TateDeRham.lean) · [PeriodRings.FrobeniusInvariants](PadicPeriods/PeriodRings/FrobeniusInvariants.lean) · [MixedTypes.SpreadingIdentities](CharacterMainConjecture/MixedTypes/SpreadingIdentities.lean)
 
 ## Subdirectories
 
@@ -71,5 +101,3 @@ theorem main (hΛ : IsLat Λ) (hS : Sieg Λ E) (hsep : Sep Λ E) (hb : ∀ w, 0 
 | GaloisFields | 321 | [IwasawaAlgebra/PowerSeries](Algebra/IwasawaAlgebra/PowerSeries.lean) → [HidaVanishing/OccurrenceInDegree](../GaloisFields/Families/HidaVanishing/OccurrenceInDegree.lean) |
 | Functoriality | 2 | [Layers/GaloisTheory](Main/Layers/GaloisTheory.lean) → [ClassesOfFields/Main](../../Functoriality/ClassesOfFields/Main.lean) |
 | Motives | 1 | [Chow/Part04](ZetaCocycles/KroneckerCocycle/PolarisedTorus/Chow/Part04.lean) → [Algebraisation/Chow](../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/Algebraisation/Chow.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

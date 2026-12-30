@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Ultrapr
 
 [LayerGerms/Main](Main.lean) → [Ultraproduct/LimitLayers](../../Assembly/Ultraproduct/LimitLayers.lean) → … 20 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L22) at line 22
+## Statement of `mdeg_layer_extension`
 
-~~~lean
-theorem layerGerms_of_uniformLayerBounds (hK2 : UniformLayerBounds)
-~~~
+In this directory, [LayerGerms.LayerExtension](LayerExtension.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LayerExtension.lean](LayerExtension.lean#L109) at line 109
+- $( y : \mathsf{twT} \thinspace K \thinspace F \thinspace E \thinspace l \thinspace S )$
 
-~~~lean
-theorem algEquiv_eq_one_of_fixes_layer_generators₂ {R : ℕ} (ys : Fin R → twT K F E l S) (hys : ∀ t, ys t ∈ FrattiniLayerField K F E l (j + 1) S)
-~~~
+- $( \mathsf{hy} : y \in \mathbf{N1} \thinspace K \thinspace F \thinspace E \thinspace l \thinspace ( j + 1 ) \thinspace S )$
+
+Here $\mathbf{N1}$ denotes `FrattiniLayerField`.
+
+The conclusion is
+
+$$
+\mathsf{letI}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mdeg_layer_extension
+    (y : twT K F E l S)
+    (hy : y ∈ FrattiniLayerField K F E l (j + 1) S) :
+    letI
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DegreeInvariance"]
+    m1["LayerExtension"]
+    m2["RootsOfUnity"]
+    m3["MarkedPlaces"]
+    m4["DegreeProperties"]
+    m5["FixedGenerators"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[LimitQuotientMap.DegreeInvariance](../LimitQuotientMap/DegreeInvariance.lean) · [LayerGerms.LayerExtension](LayerExtension.lean) · [LayerInduction.RootsOfUnity](../LayerInduction/RootsOfUnity.lean) · [LayerGerms.MarkedPlaces](MarkedPlaces.lean) · [LayerGerms.DegreeProperties](DegreeProperties.lean) · [LayerDegree.FixedGenerators](../LayerDegree/FixedGenerators.lean)
 
 ## Files here
 
@@ -59,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [LayerGerms/Main](Main.lean) → [Ultraproduct/LimitLayers](../../Assembly/Ultraproduct/LimitLayers.lean) |
 | LayerDegree | 1 | [LayerGerms/LayerExtension](LayerExtension.lean) → [LayerDegree/FixedGenerators](../LayerDegree/FixedGenerators.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

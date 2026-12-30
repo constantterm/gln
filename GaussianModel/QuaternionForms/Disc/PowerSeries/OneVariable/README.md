@@ -16,17 +16,45 @@ One exit from this directory is [BaseChange](BaseChange.lean), imported by [Powe
 
 [OneVariable/BaseChange](BaseChange.lean) → [Measure/Reduction](../Measure/Reduction.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BaseChange.lean](BaseChange.lean#L110) at line 110
+## Statement of `exists_generator`
 
-~~~lean
-theorem IsStronglyClosed.levelClosed (h : IsStronglyClosed J) : LevelClosed J := fun I l z m => by
-~~~
+In this directory, [OneVariable.Main](Main.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KernelGenerator.lean](KernelGenerator.lean#L103) at line 103
+- $( h : \mathsf{IsBasisMod} \thinspace C \thinspace K \thinspace p \thinspace b )$
 
-~~~lean
-theorem generator_spec {W : Matrix κ κ B} {γ : κ → B} (l : W * (padded h + vecMulVec (h.rem 1) γ) = 1) (r : (padded h + vecMulVec (h.rem 1) γ) * W = 1) :
-~~~
+The conclusion is
+
+$$
+\exists f , \mathsf{img} \thinspace f = K \land \mathsf{Division} \thinspace f \thinspace p \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_generator
+    (h : IsBasisMod C K p b) :
+    ∃ f, img f = K ∧ Division f p b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BaseChange"]
+    m1["Main"]
+    m2["Theorems"]
+    m3["Division"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[OneVariable.BaseChange](BaseChange.lean) · [OneVariable.Main](Main.lean) · [OneVariable.Theorems](Theorems.lean) · [SeveralVariables.Division](../SeveralVariables/Division.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Measure | 6 | [OneVariable/BaseChange](BaseChange.lean) → [Measure/Reduction](../Measure/Reduction.lean) |
 | SeveralVariables | 1 | [OneVariable/Main](Main.lean) → [SeveralVariables/Division](../SeveralVariables/Division.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

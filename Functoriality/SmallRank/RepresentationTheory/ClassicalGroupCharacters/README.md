@@ -16,17 +16,49 @@ One exit from this directory is [HighestWeightFunctions](HighestWeightFunctions.
 
 [ClassicalGroupCharacters/HighestWeightFunctions](HighestWeightFunctions.lean) → [DefiniteUnitaryGroups/IntermediateStatements](../../AutomorphicForms/DefiniteUnitaryGroups/IntermediateStatements.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HighestWeightFunctions.lean](HighestWeightFunctions.lean#L186) at line 186
+## Statement of `WW_monic_and_natDegree`
 
-~~~lean
-theorem hf_all (a : Fin n → ℤ) (ha : Antitone a) : HasHighestWeightFunction a := by
-~~~
+In this directory, [ClassicalGroupCharacters.SymplecticCauchyIdentity](SymplecticCauchyIdentity.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CharacterStatements.lean](CharacterStatements.lean#L9) at line 9
+- $( j : \mathbb{N} )$
 
-~~~lean
-def symplecticEigenvalues (z : Fin n → ℂˣ) : Fin n ⊕ Fin n → ℂ := Sum.elim (fun i => (z i : ℂ)) fun i => ((z i)⁻¹ : ℂˣ)
-~~~
+The conclusion is
+
+$$
+( \mathsf{WW} \thinspace ( j + 1 ) ) . \mathsf{Monic} \land ( \mathsf{WW} \thinspace ( j + 1 ) ) . \mathsf{natDegree} = j + 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem WW_monic_and_natDegree
+    (j : ℕ) :
+    (WW (j + 1)).Monic ∧ (WW (j + 1)).natDegree = j + 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CharacterStatements"]
+    m1["SymplecticCauchyIdentity"]
+    m2["KoikeCauchyDeterminant"]
+    m3["SymplecticWeylFormula"]
+    m4["LevelChoice"]
+    m5["SymplecticCharacters"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ClassicalGroupCharacters.CharacterStatements](CharacterStatements.lean) · [ClassicalGroupCharacters.SymplecticCauchyIdentity](SymplecticCauchyIdentity.lean) · [ClassicalGroupCharacters.KoikeCauchyDeterminant](KoikeCauchyDeterminant.lean) · [ClassicalGroupCharacters.SymplecticWeylFormula](SymplecticWeylFormula.lean) · [UnitaryLift.LevelChoice](../../AutomorphicForms/UnitaryLift/LevelChoice.lean) · [WeylIntegralMean.SymplecticCharacters](../../../../ArtinConjecture/GaloisFields/RepresentationTheory/WeylIntegralMean/SymplecticCharacters.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 2 | [ClassicalGroupCharacters/HighestWeightFunctions](HighestWeightFunctions.lean) → [DefiniteUnitaryGroups/IntermediateStatements](../../AutomorphicForms/DefiniteUnitaryGroups/IntermediateStatements.lean) |
 | Reciprocity | 1 | [ClassicalGroupCharacters/HighestWeightFunctions](HighestWeightFunctions.lean) → [SupercuspidalTypes/LatticeFiltration](../../../../Reciprocity/RegularWeight/PadicGroups/SupercuspidalTypes/LatticeFiltration.lean) |
 | TraceFormula | 1 | [ClassicalGroupCharacters/HighestWeightFunctions](HighestWeightFunctions.lean) → [UnitaryComparison/HighestWeightVectors](../../TraceFormula/UnitaryComparison/HighestWeightVectors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

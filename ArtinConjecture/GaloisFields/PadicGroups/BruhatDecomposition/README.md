@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [BruhatDecomposition/Main](Main.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L197) at line 197
+## Statement of `valued_det_le_one_of_isIntegralMatrix`
 
-~~~lean
-theorem ArtinGalois.CyclicBaseChangeInputs.bruhat_holds : ArtinGalois.CyclicBaseChangeInputs.Bruhat := by
-~~~
+In this directory, [BruhatDecomposition.Uniqueness](Uniqueness.lean#L11) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Uniqueness.lean](Uniqueness.lean#L248) at line 248
+- $\lbrace M : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace x . K \rbrace$
 
-~~~lean
-lemma uniq {ϖ : x.Kˣ} (hϖ : RamanujanSelberg.Unif x.v ϖ) (i j : ℕ) {y y' : GL (Fin n) x.K} (hy : Mono ϖ y) (hy' : Mono ϖ y')
-~~~
+$$
+( h : \mathbf{N1}_{10} \thinspace M )
+$$
+
+Here $\mathbf{N1}$ denotes `IsIntegralMatrix`.
+
+The conclusion is
+
+$$
+\mathsf{Valued} . v \thinspace M . \mathsf{det} \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma valued_det_le_one_of_isIntegralMatrix
+    {M : Matrix (Fin n) (Fin n) x.K}
+    (h : IsIntegralMatrix₁₀ M) :
+    Valued.v M.det ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CyclicBaseChange"]
+    m1["Uniqueness"]
+    m2["Main"]
+    m3["Families"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Hypotheses.CyclicBaseChange](../../Statements/Hypotheses/CyclicBaseChange.lean) · [BruhatDecomposition.Uniqueness](Uniqueness.lean) · [BruhatDecomposition.Main](Main.lean) · [Assembly.Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean)
 
 ## Files here
 
@@ -52,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 3 | [BruhatDecomposition/Main](Main.lean) → [Assembly/AuxiliaryHeckeAlgebra](../../../SolubleLayers/LinearMethod/Assembly/AuxiliaryHeckeAlgebra.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

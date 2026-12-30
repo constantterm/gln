@@ -16,17 +16,49 @@ One exit from this directory is [Duality](Duality.lean), imported by [RealGroups
 
 [LanglandsQuotients/Duality](Duality.lean) → [LanglandsQuotients/Uniqueness](../../RealGroups/LanglandsQuotients/Uniqueness.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Duality.lean](Duality.lean#L13) at line 13
+## Statement of `gen_iff`
 
-~~~lean
-def Onto (P' P : Submodule ℂ (GLFunction n 𝕜)) : Prop := ∃ A, IsGKModuleMap (.id _) P' P A ∧ ∀ f ∈ P, ∃ f' ∈ P', A f' = f
-~~~
+In a related module on the import path, [LocalLanglands.SmoothRepresentations](../../../SmallRank/PadicGroups/LocalLanglands/SmoothRepresentations.lean#L82) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IrreducibilityStatements.lean](IrreducibilityStatements.lean#L16) at line 16
+- $\lbrace \rho : \mathsf{Rp} \thinspace ( \mathsf{GLv} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace v ) \rbrace$
 
-~~~lean
-def HasUniqueMaximalSubmodule (P : Submodule ℂ (GLFunction n 𝕜)) : Prop := ∃ R < P, IsGK R ∧ ∀ N < P, IsGK N → N ≤ R
-~~~
+The conclusion is
+
+$$
+\mathsf{Generic} \thinspace \rho \thinspace \psi \leftrightarrow \exists \Lambda \ne 0 , \mathsf{WhF} \thinspace \rho \thinspace \psi \thinspace \Lambda
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gen_iff
+    {ρ : Rp (GLv (Fin n) v)} :
+    Generic ρ ψ ↔ ∃ Λ ≠ 0, WhF ρ ψ Λ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmoothRepresentations"]
+    m1["GlobalBlocks"]
+    m2["InfinitePlaces"]
+    m3["BorelJacquetModules"]
+    m4["ParameterUniqueness"]
+    m5["FinitePlaces"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalLanglands.SmoothRepresentations](../../../SmallRank/PadicGroups/LocalLanglands/SmoothRepresentations.lean) · [LanglandsQuotients.GlobalBlocks](GlobalBlocks.lean) · [LanglandsQuotients.InfinitePlaces](InfinitePlaces.lean) · [AutomorphicRepresentations.BorelJacquetModules](../AutomorphicRepresentations/BorelJacquetModules.lean) · [LanglandsQuotients.ParameterUniqueness](ParameterUniqueness.lean) · [LanglandsQuotients.FinitePlaces](FinitePlaces.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RepresentationTheory | 7 | [LanglandsQuotients/IrreducibilityStatements](IrreducibilityStatements.lean) → [SimpleModules/Isotypic](../../RepresentationTheory/SimpleModules/Isotypic.lean) |
 | PadicGroups | 6 | [LanglandsQuotients/IrreducibilityStatements](IrreducibilityStatements.lean) → [ParabolicInduction/SphericalLine](../../PadicGroups/ParabolicInduction/SphericalLine.lean) |
 | Results | 4 | [LanglandsQuotients/FinitePlaces](FinitePlaces.lean) → [NonSemisimple/Steps](../../../../Results/AllFields/NonSemisimple/Steps.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

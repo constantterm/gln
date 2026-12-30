@@ -16,11 +16,52 @@ One exit from this directory is [SimilitudeLifting](SimilitudeLifting.lean), imp
 
 [CocycleClause/SimilitudeLifting](SimilitudeLifting.lean) → [Analytic/LogarithmBound](../Analytic/LogarithmBound.lean) → … 5 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [SimilitudeLifting.lean](SimilitudeLifting.lean#L18) at line 18
+## Statement of `logarithm_bounds_of_parts_atEveryPrime`
 
-~~~lean
-theorem logarithm_bounds_of_parts_atEveryPrime (a : A1AtEveryPrime) (b : A2AtEveryPrime) : LogarithmConvergenceBoundsAtEveryPrime := fun p _ X => ⟨(a p X).1, fun O c h => ⟨((a p X).2 O c h).1, ((a p X).…
-~~~
+In this directory, [CocycleClause.SimilitudeLifting](SimilitudeLifting.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( a : \mathsf{A1AtEveryPrime} )$
+
+- $( b : \mathsf{A2AtEveryPrime} )$
+
+Here $\mathbf{N1}$ denotes `LogarithmConvergenceBoundsAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem logarithm_bounds_of_parts_atEveryPrime
+    (a : A1AtEveryPrime)
+    (b : A2AtEveryPrime) :
+    LogarithmConvergenceBoundsAtEveryPrime
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrattiniTrivialAction"]
+    m1["AtEveryPrime.ProPGrothendieckConjecture.SurfaceGroupActions.<br/>RepresentationDeformations.CocycleClause.SimilitudeLifting"]
+    m2["AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.<br/>RepresentationDeformations.CocycleClause.SimilitudeLifting"]
+    m3["LogarithmBound"]
+    m4["Stability"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Statements.FrattiniTrivialAction](../../Statements/FrattiniTrivialAction.lean) · [CocycleClause.SimilitudeLifting](SimilitudeLifting.lean) · [CocycleClause.SimilitudeLifting](../../../../../ProPGrothendieckConjecture/SurfaceGroupActions/RepresentationDeformations/CocycleClause/SimilitudeLifting.lean) · [Analytic.LogarithmBound](../Analytic/LogarithmBound.lean) · [Analytic.Stability](../Analytic/Stability.lean)
 
 ## Files here
 
@@ -46,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Analytic | 2 | [CocycleClause/SimilitudeLifting](SimilitudeLifting.lean) → [Analytic/LogarithmBound](../Analytic/LogarithmBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

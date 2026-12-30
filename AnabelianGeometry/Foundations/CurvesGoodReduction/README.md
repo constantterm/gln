@@ -16,17 +16,52 @@ One exit from this directory is [GoodReduction/RankOneStatements](GoodReduction/
 
 [GoodReduction/RankOneStatements](GoodReduction/RankOneStatements.lean) → [Prym/SpecialiseDefs](../../ReciprocityLaw/Prym/SpecialiseDefs.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [GoodReduction/RankOneStatements.lean](GoodReduction/RankOneStatements.lean#L13) at line 13
+## Statement of `CPMove_mem`
 
-~~~lean
-def ClosedRk1 (E : Type u) [Field E] (O : ValuationSubring E) : Prop :=
-~~~
+In this subtree, [Curves.MovingLemma](Curves/MovingLemma.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FunctionFields/DegreeOverSimpleSubfield.lean](FunctionFields/DegreeOverSimpleSubfield.lean#L11) at line 11
+- $( D : \mathsf{HDiv} \thinspace k \thinspace F )$
 
-~~~lean
-theorem degreeOverSimpleSubfield_holds : Z.DegreeOverSimpleSubfield.{u} := by
-~~~
+- $( f : F )$
+
+The conclusion is
+
+$$
+f \in \mathsf{LSp} \thinspace D \leftrightarrow \mathsf{InL} \thinspace D \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem CPMove_mem
+    (D : HDiv k F)
+    (f : F) :
+    f ∈ LSp D ↔ InL D f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BasicProperties"]
+    m1["MovingLemma"]
+    m2["Spaces"]
+    m3["OpenStabilisers"]
+    m4["NonSpecialPlaces"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[CurveStatements.BasicProperties](CurveStatements/BasicProperties.lean) · [Curves.MovingLemma](Curves/MovingLemma.lean) · [HyperellipticRiemannRoch.Spaces](../Curves/Curves/HyperellipticRiemannRoch/Spaces.lean) · [Tower.OpenStabilisers](Tower/OpenStabilisers.lean) · [KernelOfReduction.NonSpecialPlaces](KernelOfReduction/NonSpecialPlaces.lean) · [WeilPairing.Main](../Curves/Curves/WeilPairing/Main.lean)
 
 ## Subdirectories
 
@@ -73,5 +108,3 @@ theorem degreeOverSimpleSubfield_holds : Z.DegreeOverSimpleSubfield.{u} := by
 | Ordinarity | 66 | [CurveStatements/TorsionAutomorphisms](CurveStatements/TorsionAutomorphisms.lean) → [Frobenius/AlgebraicOverPrimeField](../Ordinarity/Frobenius/AlgebraicOverPrimeField.lean) |
 | FunctionFields | 29 | [CurveStatements/BasicProperties](CurveStatements/BasicProperties.lean) → [KummerCover/HurwitzGenus](../FunctionFields/KummerCover/HurwitzGenus.lean) |
 | WildCovers | 27 | [Curves/BasicProperties](Curves/BasicProperties.lean) → [Chart/UnitConditionGeometric](../WildCovers/Chart/UnitConditionGeometric.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

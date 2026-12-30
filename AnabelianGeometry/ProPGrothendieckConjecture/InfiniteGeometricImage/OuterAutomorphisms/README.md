@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [InfiniteGeometri
 
 [OuterAutomorphisms/Main](Main.lean) → [OuterAutomorphisms/Main](../../../AtEveryPrime/ProPGrothendieckConjecture/InfiniteGeometricImage/OuterAutomorphisms/Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L19) at line 19
+## Statement of `outerLog_eq_log_and_log_exists`
 
-~~~lean
-theorem mainStatement_of_hypotheses (fx : NormalSubgroupNodeGivesNode) (h1 : H1) (h2 : H2) (h3 : H3) (h4 : H4) (h5 : H5) : P.ConstantMomentsOrInnerKernel := by
-~~~
+In this directory, [OuterAutomorphisms.GradedPairs](GradedPairs.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GradedPairs.lean](GradedPairs.lean#L109) at line 109
+- $\lbrace X : \mathsf{Fr} \thinspace p \rbrace$
 
-~~~lean
-theorem Nn_mono_of_cr {G : Subgroup (MulAut Y.Q)} (g : ∀ k ∈ G, Continuous k) {O U : Subgroup Y.Q} (c : IsOpenCharacteristicSubgroup O) (d : IsOpenCharacteristicSubgroup U) (le : U ≤ O) : HomologyTrivia…
-~~~
+- $( e : X . E )$
+
+Here $\mathbf{N1}$ denotes `SurfaceGroupOuterActions`, $\mathbf{N2}$ denotes `ActionLogarithm`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathbf{N2} \thinspace e = \mathsf{lg} \thinspace ( X . \kappa \thinspace e ) \land \mathsf{leG} \thinspace p \thinspace ( X . \kappa \thinspace e )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem outerLog_eq_log_and_log_exists
+    {X : Fr p}
+    (e : X.E) :
+    SurfaceGroupOuterActions.ActionLogarithm e = lg (X.κ e) ∧ leG p (X.κ e)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part03"]
+    m1["GradedPairs"]
+    m2["LengthBoundStatements"]
+    m3["SolubleBaseCase"]
+    m4["Main"]
+    m5["LogarithmFixesClass"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Assembly.Part03](../../SurfaceGroupActions/RepresentationDeformations/Assembly/Part03.lean) · [OuterAutomorphisms.GradedPairs](GradedPairs.lean) · [InfiniteGeometricImage.LengthBoundStatements](../LengthBoundStatements.lean) · [InfiniteGeometricImage.SolubleBaseCase](../SolubleBaseCase.lean) · [OuterAutomorphisms.Main](Main.lean) · [OuterAutomorphisms.LogarithmFixesClass](LogarithmFixesClass.lean)
 
 ## Files here
 
@@ -65,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LemmasTwo | 2 | [OuterAutomorphisms/Main](Main.lean) → [Lemmas/Part07](../../LemmasTwo/Part20/Lemmas/Part07.lean) |
 | LogarithmWeights | 2 | [OuterAutomorphisms/Main](Main.lean) → [Steps/Part09](../LogarithmWeights/Steps/Part09.lean) |
 | AtEveryPrime | 1 | [OuterAutomorphisms/Main](Main.lean) → [OuterAutomorphisms/Main](../../../AtEveryPrime/ProPGrothendieckConjecture/InfiniteGeometricImage/OuterAutomorphisms/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [CrystallineData](CrystallineData.lean), importe
 
 [CharacterFamily/CrystallineData](CrystallineData.lean) → [Statements/UniversalRing](../../DeformationComponents/Statements/UniversalRing.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CrystallineData.lean](CrystallineData.lean#L190) at line 190
+## Statement of `ser_neg`
 
-~~~lean
-theorem crys_data {C : ArtinAllFields.EF.Const p} {𝒦 : ArtinSoluble.L.PField p} (h𝒦 : UnramifiedQuadraticBase C ≤ 𝒦)
-~~~
+In this directory, [CharacterFamily.ExponentialSeries](ExponentialSeries.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UniversalCharacter.lean](UniversalCharacter.lean#L72) at line 72
+- $( u : R )$
 
-~~~lean
-theorem eta_one (C : ArtinAllFields.EF.Const p) (hχ : IsChi χ) (E : PadicCoeffField p) [FiniteDimensional ℚ_[p] E] (hE : K0 p ≤ E)
-~~~
+The conclusion is
+
+$$
+\mathsf{ser} \thinspace \mathsf{hp} \thinspace q \thinspace u \cdot \mathsf{ser} \thinspace \mathsf{hp} \thinspace q \thinspace ( - u ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ser_neg
+    (u : R) :
+    ser hp q u * ser hp q (-u) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdicExponential"]
+    m1["ExponentialSeries"]
+    m2["PowerUnit"]
+    m3["UniversalCharacter"]
+    m4["ContinuousFamilies"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[PowerSeries.AdicExponential](../../../../Reciprocity/RegularWeight/Analysis/PowerSeries/AdicExponential.lean) · [CharacterFamily.ExponentialSeries](ExponentialSeries.lean) · [CharacterFamily.PowerUnit](PowerUnit.lean) · [CharacterFamily.UniversalCharacter](UniversalCharacter.lean) · [RefinedPoints.ContinuousFamilies](../../../../Reciprocity/RegularWeight/PadicHodgeTheory/RefinedPoints/ContinuousFamilies.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 1 | [CharacterFamily/CrystallineData](CrystallineData.lean) → [Statements/UniversalRing](../../DeformationComponents/Statements/UniversalRing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

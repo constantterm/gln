@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [Naturality/Main](Main.lean) → [SurfaceGroupDuality/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `naturality_lemma1`
 
-~~~lean
-theorem cupProductMulDegree_of_sections (hS : Sec_Cut p) (hL : LinkStatement p) (hA : Alg_Cut) (hD : Dense_Cut p) : CupProductMulDegree p := by
-~~~
+In this directory, [Naturality.Zero](Zero.lean#L9) gives the following theorem. Section variables and instances remain in scope.
 
-From [CupCoboundary.lean](CupCoboundary.lean#L9) at line 9
+Here $\mathbf{N1}$ denotes `_`.
 
-~~~lean
-theorem exists_continuous_cup_primitive {V : Type} [Group V] [TopologicalSpace V] [IsTopologicalGroup V] [CompactSpace V]
-~~~
+The conclusion is
+
+$$
+\mathsf{IsCoef} \thinspace p \thinspace \mathbb{Z} \mathbf{N1} [ p ]
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem naturality_lemma1 :
+    IsCoef p ℤ_[p]
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClosedSurface"]
+    m1["Zero"]
+    m2["Main"]
+    m3["FreePresentation"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Naturality.ClosedSurface](ClosedSurface.lean) · [Naturality.Zero](Zero.lean) · [Naturality.Main](Main.lean) · [FreeCover.FreePresentation](../../SurfaceQuotient/FreeCover/FreePresentation.lean)
 
 ## Files here
 
@@ -62,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | UnramifiedTowers | 2 | [Naturality/CupCoboundary](CupCoboundary.lean) → [Isotropy/FreeCrossedHomomorphisms](../../UnramifiedTowers/Isotropy/FreeCrossedHomomorphisms.lean) |
 | Main.lean | 1 | [Naturality/Main](Main.lean) → [SurfaceGroupDuality/Main](../Main.lean) |
 | SurfaceQuotient | 1 | [Naturality/Zero](Zero.lean) → [FreeCover/FreePresentation](../../SurfaceQuotient/FreeCover/FreePresentation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

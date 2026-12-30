@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CurveMo
 
 [LegendreExpansion/Main](Main.lean) → [CurveModels/Part01](../../Assembly/CurveModels/Part01.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L79) at line 79
+## Statement of `coeff_zero_legendrePolarBasis`
 
-~~~lean
-theorem G0_holds : G0 := by
-~~~
+In this directory, [LegendreExpansion.PolarBasis](PolarBasis.lean#L80) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntegralModel.lean](IntegralModel.lean#L42) at line 42
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem finite_support_residue_terms {f g : LaurentSeries (Polynomial ℤ)} :
-~~~
+Here $\mathbf{N1}$ denotes `LegendrePolarBasis`.
+
+The conclusion is
+
+$$
+( \mathbf{N1} \thinspace c \thinspace n ) . \mathsf{coeff} \thinspace 0 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coeff_zero_legendrePolarBasis
+    (n : ℕ) :
+    (LegendrePolarBasis c n).coeff 0 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PolarPartUniqueness"]
+    m1["PolarBasis"]
+    m2["IntegralModel"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[LegendreExpansion.PolarPartUniqueness](PolarPartUniqueness.lean) · [LegendreExpansion.PolarBasis](PolarBasis.lean) · [LegendreExpansion.IntegralModel](IntegralModel.lean) · [LegendreExpansion.Main](Main.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [LegendreExpansion/Main](Main.lean) → [CurveModels/Part01](../../Assembly/CurveModels/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

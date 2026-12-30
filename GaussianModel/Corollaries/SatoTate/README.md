@@ -16,17 +16,45 @@ One exit from this directory is [CompactGroups](CompactGroups.lean), imported by
 
 [SatoTate/CompactGroups](CompactGroups.lean) → [WeilForms/CompactModuloCentre](../../../AutomorphicForms/GeneralLinear/NumberFields/ClassFieldTheory/WeilForms/CompactModuloCentre.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [CompactGroups.lean](CompactGroups.lean#L65) at line 65
+## Statement of `mem_primes`
 
-~~~lean
-theorem integral_of_mean [MeasurableSpace G] [BorelSpace G] (μ : Measure G) [μ.IsHaarMeasure] [IsProbabilityMeasure μ] {f : G → ℂ} {m}
-~~~
+In this directory, [SatoTate.LogarithmicWeights](LogarithmicWeights.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeylCriterion.lean](WeylCriterion.lean#L44) at line 44
+- $\lbrace v \rbrace$
 
-~~~lean
-theorem continuous_roots {n : ℕ} {Φ : Multiset ℂ → ℂ} (c : Continuous fun α : Fin n → ℂ => Φ (univ.val.map α)) :
-~~~
+The conclusion is
+
+$$
+v \in \mathsf{primes} \thinspace E \thinspace x \leftrightarrow v . \mathsf{asIdeal} . \mathsf{absNorm} \le x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_primes
+    {v} :
+    v ∈ primes E x ↔ v.asIdeal.absNorm ≤ x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["LogarithmicWeights"]
+    m2["WeylCriterion"]
+    m3["Intervals"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Corollaries.Basic](../Basic.lean) · [SatoTate.LogarithmicWeights](LogarithmicWeights.lean) · [SatoTate.WeylCriterion](WeylCriterion.lean) · [SatoTate.Intervals](../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/SatoTate/Intervals.lean)
 
 ## Files here
 
@@ -58,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AutomorphicForms | 3 | [SatoTate/CompactGroups](CompactGroups.lean) → [WeilForms/CompactModuloCentre](../../../AutomorphicForms/GeneralLinear/NumberFields/ClassFieldTheory/WeilForms/CompactModuloCentre.lean) |
 | RepresentationTheorems.lean | 1 | [SatoTate/Main](Main.lean) → [Corollaries/RepresentationTheorems](../RepresentationTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

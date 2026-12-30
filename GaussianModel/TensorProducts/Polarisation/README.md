@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [TensorProducts/W
 
 [Polarisation/Main](Main.lean) → [WeilInequality/Cycles](../WeilInequality/Cycles.lean) → … 11 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L60) at line 60
+## Statement of `monomials_anti`
 
-~~~lean
-theorem sign [Fintype J] [Nonempty J] : ∃ (y : J → ι → Cls P) (C : ι → ℝ), Bounded R C ∧
-~~~
+In this directory, [Polarisation.DominatedProducts](DominatedProducts.lean#L105) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L10) at line 10
+- $( s : T \subseteq S )$
 
-~~~lean
-structure IsLinear (u : ι → P → ℝ) : Prop where
-~~~
+The conclusion is
+
+$$
+\mathsf{monomials} \thinspace H \thinspace S \le \mathsf{monomials} \thinspace H \thinspace T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem monomials_anti
+    (s : T ⊆ S) :
+    monomials H S ≤ monomials H T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HodgeSign.Defs"]
+    m1["DominatedProducts"]
+    m2["QuadraticError<br/>BoundsCost.Defs"]
+    m3["Products"]
+    m4["Differences"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[HodgeSign.Defs](../HodgeSign/Defs.lean) · [Polarisation.DominatedProducts](DominatedProducts.lean) · [QuadraticErrorBoundsCost.Defs](QuadraticErrorBoundsCost/Defs.lean) · [Stumps.Products](Stumps/Products.lean) · [Polarisation.Differences](Differences.lean)
 
 ## Subdirectories
 
@@ -82,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Base | 2 | [Polarisation/Defs](Defs.lean) → [Base/Separation](../Base/Separation.lean) |
 | WeilInequality | 2 | [Polarisation/Main](Main.lean) → [WeilInequality/Cycles](../WeilInequality/Cycles.lean) |
 | Hodge | 1 | [Polarisation/Defs](Defs.lean) → [Hodge/Comparison](../Hodge/Comparison.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

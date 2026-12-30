@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [ArthurParameters
 
 [LinearShtukas/Main](Main.lean) → [ShtukaModuli/Main](../../ShtukaModuli/Main.lean) → … 2 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L19) at line 19
+## Statement of `isUnit_iff`
 
-~~~lean
-theorem exists_systems (ne : w ≠ []) {small radius : ℕ} (roomy : 100 * (small + w.length + 1) ≤ radius) :
-~~~
+In this directory, [LinearShtukas.WittDisc](WittDisc.lean#L214) gives the following theorem. Section variables and instances remain in scope.
 
-From [WittDisc.lean](WittDisc.lean#L315) at line 315
+The conclusion is
 
-~~~lean
-theorem isFrobenius [IsDomain R] [PerfectRing R 𝔊.p] : (𝔊.disc R).IsFrobenius L.σ (algebraMap 𝔊.F.K _) where
-~~~
+$$
+\mathsf{IsUnit} \thinspace z \leftrightarrow \mathsf{IsUnit} \thinspace ( \mathsf{res} \thinspace z )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isUnit_iff :
+    IsUnit z ↔ IsUnit (res z)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnramifiedSubfield"]
+    m1["WittDisc"]
+    m2["RationalLattice"]
+    m3["SquareZero"]
+    m4["RestrictionOfScalars"]
+    m5["GroundFields"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LinearShtukas.UnramifiedSubfield](UnramifiedSubfield.lean) · [LinearShtukas.WittDisc](WittDisc.lean) · [ChevalleyGroup.RationalLattice](../../ChevalleyGroup/RationalLattice.lean) · [WittVectors.SquareZero](../../../Ramanujan/Tube/WittVectors/SquareZero.lean) · [LinearShtukas.RestrictionOfScalars](RestrictionOfScalars.lean) · [TraceBound.GroundFields](../../TraceBound/GroundFields.lean)
 
 ## Files here
 
@@ -74,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ShtukaModuli | 2 | [LinearShtukas/Main](Main.lean) → [ShtukaModuli/Main](../../ShtukaModuli/Main.lean) |
 | TraceBound | 1 | [LinearShtukas/WittDisc](WittDisc.lean) → [TraceBound/GroundFields](../../TraceBound/GroundFields.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

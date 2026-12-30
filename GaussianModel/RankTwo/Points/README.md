@@ -16,17 +16,46 @@ One exit from this directory is [Grid/Action/KroneckerProduct](Grid/Action/Krone
 
 [Action/KroneckerProduct](Grid/Action/KroneckerProduct.lean) → [Intrinsic/FrameFlip](../SecondReduction/PascalLine/Intrinsic/FrameFlip.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Grid/Action/KroneckerProduct.lean](Grid/Action/KroneckerProduct.lean#L13) at line 13
+## Statement of `exists_firstWindow`
 
-~~~lean
-theorem Frame.exists_kronecker (F : Frame W Q) (F' : Frame W Q') (d : Disjoint F.sites F'.sites) : ∃ G : Frame W (Q.mul Q'), G.sites = F.sites ∪ F'.sites ∧
-~~~
+In this directory, [Points.FarLegs](FarLegs.lean#L81) gives the following theorem. Section variables and instances remain in scope.
 
-From [Balance/Frames/Main.lean](Balance/Frames/Main.lean#L72) at line 72
+The conclusion is
 
-~~~lean
-theorem Far.Embeds.poised (e : F.Embeds R f) (h : (F.sample R f).IsGeneric F.w) (c : F.Carries Γ) (fill : Grid.BlocksFill G (Blocks.plainMember F Y.toRules))
-~~~
+$$
+\exists T \ge 0 , \forall t \ge T , ( \mathsf{primesIn} \thinspace 1 \thinspace t ) . \mathsf{Nonempty}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_firstWindow :
+    ∃ T ≥ 0, ∀ t ≥ T, (primesIn 1 t).Nonempty
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Means"]
+    m1["FarLegs"]
+    m2["RandomPointsSample"]
+    m3["Windows"]
+    m4["Statement"]
+    m5["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RandomPoints.Means](RandomPoints/Means.lean) · [Points.FarLegs](FarLegs.lean) · [Points.RandomPointsSample](RandomPointsSample.lean) · [BaseField.Windows](../BaseField/Windows.lean) · [Points.Statement](Statement.lean) · [Legs.Defs](Legs/Defs.lean)
 
 ## Subdirectories
 
@@ -85,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Congruence | 52 | [Points/Consequences](Consequences.lean) → [Fibre/FarSubsystems](../Congruence/Fibre/FarSubsystems.lean) |
 | MainComponent | 37 | [Frames/NarrowBases](Balance/Frames/NarrowBases.lean) → [Frames/Absorption](../MainComponent/Frames/Absorption.lean) |
 | FatPointMass | 19 | [RandomPoints/Main](RandomPoints/Main.lean) → [FatPointMass/ClusterExistence](../FatPointMass/ClusterExistence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

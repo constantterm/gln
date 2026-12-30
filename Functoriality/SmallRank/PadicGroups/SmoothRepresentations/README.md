@@ -16,17 +16,55 @@ One exit from this directory is [SchurLemmaHeisenberg](SchurLemmaHeisenberg.lean
 
 [SmoothRepresentations/SchurLemmaHeisenberg](SchurLemmaHeisenberg.lean) → [Rationality/UniqueModels](../../../../Results/AllFields/Rationality/UniqueModels.lean) → [Rationality/UniqueModelsMain](../../../../Results/AllFields/Rationality/UniqueModelsMain.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SchurLemmaHeisenberg.lean](SchurLemmaHeisenberg.lean#L289) at line 289
+## Statement of `eK_add_of_fSmooth`
 
-~~~lean
-theorem inHeis (ψ : GlobalAddCharacter F S0) (n : ℕ) : InHeis ψ n := fun M v x => heis_loc (ψ.loc_cont v) (M v) x
-~~~
+In this directory, [SmoothRepresentations.SurjectivitySpectrum](SurjectivitySpectrum.lean#L137) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SeparationLemma.lean](SeparationLemma.lean#L173) at line 173
+- $\lbrace f \thinspace f^{\prime} : G \to \mathbb{C} \rbrace$
 
-~~~lean
-theorem sepAdm : SepAdm := by
-~~~
+- $( h : \mathsf{FSmooth} \thinspace f )$
+
+- $( h^{\prime} : \mathsf{FSmooth} \thinspace f^{\prime} )$
+
+The conclusion is
+
+$$
+\mathsf{eK} \thinspace K \thinspace ( f + f^{\prime} ) = \mathsf{eK} \thinspace K \thinspace f + \mathsf{eK} \thinspace K \thinspace f^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eK_add_of_fSmooth
+    {f f' : G → ℂ}
+    (h : FSmooth f)
+    (h' : FSmooth f') :
+    eK K (f + f') = eK K f + eK K f'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProductMeasures"]
+    m1["SurjectivitySpectrum"]
+    m2["DoubleCosetOrdering"]
+    m3["SubgroupHaarMeasures"]
+    m4["SeparationLemma"]
+    m5["SymplecticCartan"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AdelicGroups.ProductMeasures](../../Adeles/AdelicGroups/ProductMeasures.lean) · [SmoothRepresentations.SurjectivitySpectrum](SurjectivitySpectrum.lean) · [Decompositions.DoubleCosetOrdering](../Decompositions/DoubleCosetOrdering.lean) · [GeometricLemma.SubgroupHaarMeasures](../GeometricLemma/SubgroupHaarMeasures.lean) · [SmoothRepresentations.SeparationLemma](SeparationLemma.lean) · [Decompositions.SymplecticCartan](../Decompositions/SymplecticCartan.lean)
 
 ## Files here
 
@@ -62,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunctions | 3 | [SmoothRepresentations/SeparationLemma](SeparationLemma.lean) → [LocalRankinSelberg/WhittakerCompleteness](../../LFunctions/LocalRankinSelberg/WhittakerCompleteness.lean) |
 | ArtinConjecture | 2 | [SmoothRepresentations/SchurLemmaHeisenberg](SchurLemmaHeisenberg.lean) → [CompactInduction/CentralCharacter](../../../../ArtinConjecture/GaloisFields/PadicGroups/CompactInduction/CentralCharacter.lean) |
 | AutomorphicForms | 2 | [SmoothRepresentations/SchurLemmaHeisenberg](SchurLemmaHeisenberg.lean) → [FourierExpansion/UnramifiedHeckeOperators](../../AutomorphicForms/FourierExpansion/UnramifiedHeckeOperators.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,49 @@ One exit from this directory is [IsogeniesTransportFrobenius](IsogeniesTransport
 
 [LegendreFamily/IsogeniesTransportFrobenius](IsogeniesTransportFrobenius.lean) → [LegendreClasses/Membership](../../EllipticCurves/LegendreClasses/Membership.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [IsogeniesTransportFrobenius.lean](IsogeniesTransportFrobenius.lean#L31) at line 31
+## Statement of `sigma_xCoordinate_surjective`
 
-~~~lean
-structure Vel (g : M2 ℤ) (π : Equiv.Perm (Fin 4)) (h : ℕ) (τ : Pt) (t t' μ κ : ℂ) (w : ℕ → Fin 4 → ℂ) : Prop where
-~~~
+In a related module on the import path, [LegendreIsogenies.IsogenyPolynomialIdentity](../../EllipticCurves/LegendreIsogenies/IsogenyPolynomialIdentity.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( x : \mathbb{C} )$
+
+The conclusion is
+
+$$
+\exists z , s \thinspace 0 \thinspace z \ne 0 \land \mathsf{sx} \thinspace s \thinspace z = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sigma_xCoordinate_surjective
+    (x : ℂ) :
+    ∃ z, s 0 z ≠ 0 ∧ sx s z = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Isogenies<br/>TransportFrobenius"]
+    m1["IsogenyPolynomial<br/>Identity"]
+    m2["Fibre"]
+    m3["LegendreTheta.Main"]
+    m4["LegendreDisc.Main"]
+    m5["Membership"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[LegendreFamily.IsogeniesTransportFrobenius](IsogeniesTransportFrobenius.lean) · [LegendreIsogenies.IsogenyPolynomialIdentity](../../EllipticCurves/LegendreIsogenies/IsogenyPolynomialIdentity.lean) · [LegendreFamily.Fibre](../../EllipticCurves/LegendreFamily/Fibre.lean) · [LegendreTheta.Main](../../EllipticCurves/LegendreTheta/Main.lean) · [LegendreDisc.Main](../../EllipticCurves/LegendreDisc/Main.lean) · [LegendreClasses.Membership](../../EllipticCurves/LegendreClasses/Membership.lean)
 
 ## Files here
 
@@ -46,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EllipticCurves | 10 | [LegendreFamily/IsogeniesTransportFrobenius](IsogeniesTransportFrobenius.lean) → [LegendreClasses/Density](../../EllipticCurves/LegendreClasses/Density.lean) |
 | PadicHodgeTheory | 3 | [LegendreFamily/IsogeniesTransportFrobenius](IsogeniesTransportFrobenius.lean) → [LegendreFrobenius/Adjugate](../../PadicHodgeTheory/LegendreFrobenius/Adjugate.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

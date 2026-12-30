@@ -16,17 +16,50 @@ One exit from this directory is [DatumTotallyComplex](DatumTotallyComplex.lean),
 
 [FieldChains/DatumTotallyComplex](DatumTotallyComplex.lean) → [LocalGlobalCompatibility/AwayFromP](../../GaloisRepresentations/LocalGlobalCompatibility/AwayFromP.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DatumTotallyComplex.lean](DatumTotallyComplex.lean#L18) at line 18
+## Statement of `mem_gal`
 
-~~~lean
-theorem ArtinGalois.ZCoh.datumTotallyComplex_holds : ArtinGalois.ZCoh.DatumTotallyComplex := by
-~~~
+In this directory, [FieldChains.LimitFields](LimitFields.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ModelHypotheses.lean](ModelHypotheses.lean#L92) at line 92
+- $\lbrace k : \mathsf{Fld} \rbrace$
 
-~~~lean
-theorem ArtinGalois.ReachedChainsBrauerSetting.brSetC_holds : ArtinGalois.ReachedChainsBrauerSetting.BrSetC := by
-~~~
+- $\lbrace g : \mathsf{AbsGaloisRat} \rbrace$
+
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace k \leftrightarrow \forall x \in k , g \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_gal
+    {k : Fld}
+    {g : AbsGaloisRat} :
+    g ∈ Gal k ↔ ∀ x ∈ k, g x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenSubgroups"]
+    m1["LimitFields"]
+    m2["Transfer"]
+    m3["Global"]
+    m4["CyclicChain"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Chebotarev.OpenSubgroups](../../../SolubleLayers/SelmerGroups/Chebotarev/OpenSubgroups.lean) · [FieldChains.LimitFields](LimitFields.lean) · [ZetaCocycles.Transfer](../../../SolubleLayers/ZetaCocycles/Transfer.lean) · [Chebotarev.Global](../../../SolubleLayers/SelmerGroups/Chebotarev/Global.lean) · [FieldChains.CyclicChain](CyclicChain.lean)
 
 ## Files here
 
@@ -60,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 2 | [FieldChains/CyclicChain](CyclicChain.lean) → [PatchedFamilies/SliceTower](../../../SolubleLayers/LinearMethod/PatchedFamilies/SliceTower.lean) |
 | AutomorphicForms | 1 | [FieldChains/ComplexConjugation](ComplexConjugation.lean) → [CohomologyOccurrence/Reduction](../../AutomorphicForms/CohomologyOccurrence/Reduction.lean) |
 | HeckeAlgebras | 1 | [FieldChains/PlacePrimeToP](PlacePrimeToP.lean) → [CochainOperators/NullHomotopy](../../HeckeAlgebras/CochainOperators/NullHomotopy.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

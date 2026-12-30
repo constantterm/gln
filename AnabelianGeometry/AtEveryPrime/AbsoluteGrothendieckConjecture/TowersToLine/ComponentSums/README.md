@@ -16,11 +16,54 @@ One exit from this directory is [ClassPoint](ClassPoint.lean), imported by [Towe
 
 [ComponentSums/ClassPoint](ClassPoint.lean) → [CuspClasses/CurveSum](../CuspClasses/CurveSum.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ClassPoint.lean](ClassPoint.lean#L53) at line 53
+## Statement of `mem_FF_of_mem_constants_union_range_theta`
 
-~~~lean
-theorem at_iff_exists_smul_atEveryPrime {x : z.G.CC} (hl : z.Level) (hx : z.Cl x) {r : z.G.CC} {q : Fin (M.d + 1) → z.G.CC}
-~~~
+In a related module on the import path, [CuspClasses.CurveSum](../../../../AbsoluteGrothendieckConjecture/TowersToLine/CuspClasses/CurveSum.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace n : \mathbb{N} \rbrace$
+
+$$
+( G : \mathsf{GaussField}_{2} \thinspace p \thinspace n )
+$$
+
+The conclusion is
+
+$$
+\forall c \in ( G . C^{\prime} : \mathsf{Set} \thinspace G . \mathsf{CC} ) \cup \mathsf{Set} . \mathsf{range} \thinspace G . \theta , c \in G . \mathsf{FF}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_FF_of_mem_constants_union_range_theta
+    {n : ℕ}
+    (G : GaussField₂ p n) :
+    ∀ c ∈ (G.C' : Set G.CC) ∪ Set.range G.θ, c ∈ G.FF
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.TowersToLine.ComponentSums.ClassPoint"]
+    m1["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.TowersToLine.CuspClasses.CurveSum"]
+    m2["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>TowersToLine.ComponentSums.ClassPoint"]
+    m3["Statement"]
+    m4["AtEveryPrime.AbsoluteGrothendieck<br/>Conjecture.TowersToLine.CuspClasses.CurveSum"]
+    m5["GroupedSums"]
+    m0 --> m1
+    m0 --> m2
+    m3 --> m2
+    m2 --> m4
+    m5 --> m1
+```
+
+[ComponentSums.ClassPoint](../../../../AbsoluteGrothendieckConjecture/TowersToLine/ComponentSums/ClassPoint.lean) · [CuspClasses.CurveSum](../../../../AbsoluteGrothendieckConjecture/TowersToLine/CuspClasses/CurveSum.lean) · [ComponentSums.ClassPoint](ClassPoint.lean) · [TowersToLine.Statement](../Statement.lean) · [CuspClasses.CurveSum](../CuspClasses/CurveSum.lean) · [ComponentSums.GroupedSums](../../../../AbsoluteGrothendieckConjecture/TowersToLine/ComponentSums/GroupedSums.lean)
 
 ## Files here
 
@@ -46,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | CuspClasses | 1 | [ComponentSums/ClassPoint](ClassPoint.lean) → [CuspClasses/CurveSum](../CuspClasses/CurveSum.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

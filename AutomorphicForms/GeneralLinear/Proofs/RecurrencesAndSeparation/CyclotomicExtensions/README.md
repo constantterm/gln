@@ -16,17 +16,52 @@ One exit from this directory is [CompositumSpan](CompositumSpan.lean), imported 
 
 [CyclotomicExtensions/CompositumSpan](CompositumSpan.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CompositumSpan.lean](CompositumSpan.lean#L30) at line 30
+## Statement of `rk`
 
-~~~lean
-theorem main : St_sq1 := by
-~~~
+In this directory, [CyclotomicExtensions.StepsAfterAdjoining](StepsAfterAdjoining.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L8) at line 8
+- $[ \mathbf{N1} \thinspace k \thinspace L ]$
 
-~~~lean
-theorem main : St_pt → CyclotomicPlaceDegrees → CyclotomicDegreeOnePlaceExists := by
-~~~
+- $( \mathsf{hs} : \mathsf{Submodule} . \mathsf{span} \thinspace k^{\prime} \thinspace ( \mathsf{Set} . \mathsf{range} \thinspace ( \mathsf{algebraMap} \thinspace L \thinspace L^{\prime} ) ) = \top )$
+
+Here $\mathbf{N1}$ denotes `FiniteDimensional`.
+
+The conclusion is
+
+$$
+\mathsf{Module} . \mathsf{finrank} \thinspace k^{\prime} \thinspace L^{\prime} \le \mathsf{Module} . \mathsf{finrank} \thinspace k \thinspace L
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rk
+    [FiniteDimensional k L]
+    (hs : Submodule.span k' (Set.range (algebraMap L L')) = ⊤) :
+    Module.finrank k' L' ≤ Module.finrank k L
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlacesInTowers"]
+    m1["StepsAfterAdjoining"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m4["Steps"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[RecurrencesAndSeparation.PlacesInTowers](../../../RecurrencesAndSeparation/PlacesInTowers.lean) · [CyclotomicExtensions.StepsAfterAdjoining](StepsAfterAdjoining.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean) · [FieldTowers.Steps](../FieldTowers/Steps.lean)
 
 ## Files here
 
@@ -58,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 5 | [CyclotomicExtensions/CompositumSpan](CompositumSpan.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [ConjugateFundamentalDomain](ConjugateFundamenta
 
 [UnipotentDecomposition/ConjugateFundamentalDomain](ConjugateFundamentalDomain.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConjugateFundamentalDomain.lean](ConjugateFundamentalDomain.lean#L90) at line 90
+## Statement of `positionMatrix_zero`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.UnipotentMeasureInputs.conjugationPreservesUnipotentIntegral_holds : ArtinGalois.AutomorphicHeckeAnalysis.UnipotentMeasureInputs.ConjugationPreservesUnipoten…
-~~~
+In this directory, [UnipotentDecomposition.RationalTranslates](RationalTranslates.lean#L80) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L115) at line 115
+Here $\mathbf{N1}$ denotes `UnipotentPosition`.
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.UnipotentMeasureInputs.uDec_holds : ArtinGalois.AutomorphicHeckeAnalysis.UnipotentMeasureInputs.UnipotentMeasureDecomposition₂ := by
-~~~
+The conclusion is
+
+$$
+\mathsf{yP} \thinspace N \thinspace r \thinspace ( 0 : \mathbf{N1} \thinspace N \thinspace r \to R ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem positionMatrix_zero :
+    yP N r (0 : UnipotentPosition N r → R) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Shear"]
+    m1["RationalTranslates"]
+    m2["SemidirectCoordinates"]
+    m3["ProductMeasure"]
+    m4["ConjugationMeasure"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[UnipotentDecomposition.Shear](Shear.lean) · [UnipotentDecomposition.RationalTranslates](RationalTranslates.lean) · [UnipotentDecomposition.SemidirectCoordinates](SemidirectCoordinates.lean) · [UnipotentDecomposition.ProductMeasure](ProductMeasure.lean) · [UnipotentDecomposition.ConjugationMeasure](ConjugationMeasure.lean)
 
 ## Files here
 
@@ -69,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TraceFormula | 2 | [UnipotentDecomposition/ConjugationMeasure](ConjugationMeasure.lean) → [UnipotentTiling/CoordinatePositions](../../TraceFormula/UnipotentTiling/CoordinatePositions.lean) |
 | Assembly | 1 | [UnipotentDecomposition/Unfolding](Unfolding.lean) → [HidaFamilies/Unfolding](../../Assembly/HidaFamilies/Unfolding.lean) |
 | MeasureTheory | 1 | [UnipotentDecomposition/ConjugationMeasure](ConjugationMeasure.lean) → [HaarCoordinates/DiagonalConjugation](../../MeasureTheory/HaarCoordinates/DiagonalConjugation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

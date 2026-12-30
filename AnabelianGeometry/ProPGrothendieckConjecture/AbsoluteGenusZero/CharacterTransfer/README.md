@@ -16,17 +16,47 @@ One exit from this directory is [InvariantCharacter](InvariantCharacter.lean), i
 
 [CharacterTransfer/InvariantCharacter](InvariantCharacter.lean) → [LemmasPart11/Part05](../../LemmasTwo/SectionTwo/LemmasPart11/Part05.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InvariantCharacter.lean](InvariantCharacter.lean#L54) at line 54
+## Statement of `l2_one`
 
-~~~lean
-theorem isFreeProPOn_reindex_iff {I X : Type} (f : I → X) (i : Function.Injective f) (s : Finset X) (m : ∀ c, c ∈ s ↔ ∃ i, f i = c) (G : X → P) :
-~~~
+In this directory, [CharacterTransfer.InvariantCharacter](InvariantCharacter.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L82) at line 82
+- $( h : \forall x \in N , \forall y \in N , \tau \thinspace ( x \cdot y ) = \tau \thinspace x + \tau \thinspace y )$
 
-~~~lean
-theorem l2_of (fs : FreeExponentKernel) (l1 : L1) : L2 := fun p _ m P _ _ _ S O a b n g t => by
-~~~
+The conclusion is
+
+$$
+\tau \thinspace 1 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem l2_one
+    (h : ∀ x ∈ N, ∀ y ∈ N, τ (x * y) = τ x + τ y) :
+    τ 1 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CrossRatioCovering"]
+    m1["InvariantCharacter"]
+    m2["TransferDegree"]
+    m3["Part05"]
+    m4["Part08"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[AbsoluteGenusZero.CrossRatioCovering](../CrossRatioCovering.lean) · [CharacterTransfer.InvariantCharacter](InvariantCharacter.lean) · [CharacterTransfer.TransferDegree](TransferDegree.lean) · [LemmasPart11.Part05](../../LemmasTwo/SectionTwo/LemmasPart11/Part05.lean) · [LemmasPart11.Part08](../../LemmasTwo/SectionTwo/LemmasPart11/Part08.lean)
 
 ## Files here
 
@@ -55,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LemmasTwo | 2 | [CharacterTransfer/InvariantCharacter](InvariantCharacter.lean) → [LemmasPart11/Part05](../../LemmasTwo/SectionTwo/LemmasPart11/Part05.lean) |
 | Assembly.lean | 1 | [CharacterTransfer/Main](Main.lean) → [AbsoluteGenusZero/Assembly](../Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,58 @@ One exit from this directory is [Clusters](Clusters.lean), imported by [ClosedSu
 
 [Transports/Clusters](Clusters.lean) → [Classes/LocalTheorem](../Classes/LocalTheorem.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Clusters.lean](Clusters.lean#L167) at line 167
+## Statement of `galoisAction_inv_apply_apply`
 
-~~~lean
-theorem transport_pair_property : Pair_Of p := fun hEx hEm hCL hSt hH1 hTR =>
-~~~
+In this directory, [Transports.GaloisTwist](GaloisTwist.lean#L157) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StepExistence.lean](StepExistence.lean#L29) at line 29
+- $\lbrace X : \mathsf{Ctx} \thinspace p \rbrace$
 
-~~~lean
-theorem stepsExist_of_transportsAndPairsExist₄ (hE : BasicObjectsExist₂ p) (hM : EmbeddingStatement p) (hP : TransportsAndPairsExist p) : StepsExist p :=
-~~~
+- $( A : \mathsf{Arith} \thinspace X . \mathsf{toBase} )$
+
+- $( \sigma : A . \mathsf{G1} )$
+
+- $( w : X . F )$
+
+The conclusion is
+
+$$
+A . \rho 1 \thinspace \sigma^{-1} \thinspace ( A . \rho 1 \thinspace \sigma \thinspace w ) = w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem galoisAction_inv_apply_apply
+    {X : Ctx p}
+    (A : Arith X.toBase)
+    (σ : A.G1)
+    (w : X.F) :
+    A.ρ1 σ⁻¹ (A.ρ1 σ w) = w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SplittingComparison"]
+    m1["GaloisTwist"]
+    m2["Statement"]
+    m3["GaloisConjugationTwist"]
+    m4["Clusters"]
+    m5["ArithmeticSymmetries"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Transports.SplittingComparison](SplittingComparison.lean) · [Transports.GaloisTwist](GaloisTwist.lean) · [Classes.Statement](../Classes/Statement.lean) · [PairSymmetries.GaloisConjugationTwist](../../../CompleteCurvesLocalTheorem/PairSymmetries/GaloisConjugationTwist.lean) · [Transports.Clusters](Clusters.lean) · [Transports.ArithmeticSymmetries](ArithmeticSymmetries.lean)
 
 ## Files here
 
@@ -64,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NonsplitClasses | 20 | [Transports/Clusters](Clusters.lean) → [NonsplitClasses/AlgebraicPointsKey](../NonsplitClasses/AlgebraicPointsKey.lean) |
 | AtEveryPrime | 11 | [Transports/Clusters](Clusters.lean) → [Transports/Clusters](../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/HomologyCharacter/ClosedSurfaceGroups/Transports/Clusters.lean) |
 | Classes | 3 | [Transports/Clusters](Clusters.lean) → [Classes/LocalTheorem](../Classes/LocalTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [Comap](Comap.lean), imported by [AllFields/Prop
 
 [Flattening/Comap](Comap.lean) → [ProperCorrespondences/EliminationOfIndeterminacy](../../Results/AllFields/ProperCorrespondences/EliminationOfIndeterminacy.lean) → [ProperCorrespondences/Main](../../Results/AllFields/ProperCorrespondences/Main.lean) → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [Comap.lean](Comap.lean#L48) at line 48
+## Statement of `isSat_iff`
 
-~~~lean
-theorem rowComap : RowComap.{u} := by
-~~~
+In this directory, [Flattening.Finiteness](Finiteness.lean#L47) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CartierDivisor.lean](CartierDivisor.lean#L32) at line 32
+- $\lbrace t : A \rbrace$
 
-~~~lean
-theorem rowCart (hC : RowComap.{u}) : CartierLocalCriterion.{u} := by
-~~~
+- $\lbrace L \thinspace N : \mathsf{Sub} \thinspace n \thinspace r \thinspace A \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{IsSat} \thinspace \lbrace t \rbrace \thinspace L \thinspace N \leftrightarrow N = \mathsf{sat} \thinspace t \thinspace L
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma isSat_iff
+    {t : A}
+    {L N : Sub n r A} :
+    IsSat {t} L N ↔ N = sat t L
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Saturation"]
+    m1["Finiteness"]
+    m2["Main"]
+    m3["SaturationLocalisation"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Flattening.Saturation](Saturation.lean) · [Flattening.Finiteness](Finiteness.lean) · [Flattening.Main](Main.lean) · [Flattening.SaturationLocalisation](SaturationLocalisation.lean)
 
 ## Subdirectories
 
@@ -91,5 +122,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | BlowUps | 11 | [Flattening/Blowup](Blowup.lean) → [BlowUps/BlowupCharts](../BlowUps/BlowupCharts.lean) |
 | Results | 10 | [Flattening/CartierDivisor](CartierDivisor.lean) → [ProperCorrespondences/EliminationOfIndeterminacy](../../Results/AllFields/ProperCorrespondences/EliminationOfIndeterminacy.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

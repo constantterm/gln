@@ -16,17 +16,49 @@ One exit from this directory is [NilpotentPartInner](NilpotentPartInner.lean), i
 
 [KoszulAlgebra/NilpotentPartInner](NilpotentPartInner.lean) → [InnerNilpotentPart/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NilpotentPartInner.lean](NilpotentPartInner.lean#L8) at line 8
+## Statement of `gridMonomial_zero`
 
-~~~lean
-theorem innerNilpotentAlgebraStep_of_cyclicRelation {p : ℕ} [Fact p.Prime] (hBAS : BasicProperties₂ p) (hsurfaceSubgroups : OpenSubgroupSurfaceQuotient p) (hCYC : SenOperatorCyclicRelation p) : Algebrai…
-~~~
+In this directory, [KoszulAlgebra.GridFunctions](GridFunctions.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NilpotentPartTensor.lean](NilpotentPartTensor.lean#L47) at line 47
+- $( \zeta : \mathsf{Fin} \thinspace h \to \mathbb{C} \mathbf{N1} [ p ] )$
 
-~~~lean
-theorem exists_finsuppEval_eq_neg_intersectionForm {G : Type} {g : ℕ} (α β : Fin g → G) (w : G → ℂ_[p]) :
-~~~
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\mathsf{gridMonomial} \thinspace \zeta \thinspace ( 0 : \mathsf{Fin} \thinspace h \to \mathsf{ZMod} \thinspace ( p^{k} ) ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gridMonomial_zero
+    (ζ : Fin h → ℂ_[p]) :
+    gridMonomial ζ (0 : Fin h → ZMod (p ^ k)) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AugmentationBound"]
+    m1["GridFunctions"]
+    m2["FourierInversion"]
+    m3["AnalyticStatements"]
+    m4["BoundedDivision"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Contraction.AugmentationBound](../../DepthTwo/Contraction/AugmentationBound.lean) · [KoszulAlgebra.GridFunctions](GridFunctions.lean) · [TorsionDivision.FourierInversion](../../DepthTwo/TorsionDivision/FourierInversion.lean) · [InnerNilpotentPart.AnalyticStatements](../AnalyticStatements.lean) · [KoszulAlgebra.BoundedDivision](BoundedDivision.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 3 | [KoszulAlgebra/NilpotentPartInner](NilpotentPartInner.lean) → [KoszulAlgebra/NilpotentPartInner](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/InnerNilpotentPart/KoszulAlgebra/NilpotentPartInner.lean) |
 | AuxiliaryTheorems.lean | 3 | [KoszulAlgebra/CommutingFiniteOrder](CommutingFiniteOrder.lean) → [InnerNilpotentPart/AuxiliaryTheorems](../AuxiliaryTheorems.lean) |
 | Main.lean | 1 | [KoszulAlgebra/NilpotentPartInner](NilpotentPartInner.lean) → [InnerNilpotentPart/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

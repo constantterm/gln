@@ -16,17 +16,51 @@ One exit from this directory is [ConditionalLifts](ConditionalLifts.lean), impor
 
 [Cohomology/ConditionalLifts](ConditionalLifts.lean) → [Annihilators/LevelAnnihilation](../../HomologicalAlgebra/Annihilators/LevelAnnihilation.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConditionalLifts.lean](ConditionalLifts.lean#L22) at line 22
+## Statement of `torsionCoefficientVanishingStatement_of`
 
-~~~lean
-theorem lifts_of (hV : UnitaryVanishing.Van) (hF : IntegralDuality.FinTop) (hP : IntegralDuality.FinPres) (hB : IntegralDuality.BaseCh) (hG : UnitaryTraceFormula.WeakGaloisRepresentationsOfCuspForms) :
-~~~
+In this directory, [Cohomology.ConditionalLifts](ConditionalLifts.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LiftsFromVanishing.lean](LiftsFromVanishing.lean#L7) at line 7
+- $( \mathsf{hV} : \mathbf{N1} . \mathsf{Van} )$
 
-~~~lean
-theorem lifts_of_van [IwahoriModel.Rank] (hV : UnitaryVanishing.Van) : TorsionCoefficientVanishingStatement ∧ LatticeCoefficientVanishingStatement ∧ LiftG ∧ LiftAnnihilatorForm ∧ CharacteristicZeroLift …
-~~~
+Here $\mathbf{N1}$ denotes `UnitaryVanishing`, $\mathbf{N2}$ denotes `TorsionCoefficientVanishingStatement`.
+
+The conclusion is
+
+$$
+\mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem torsionCoefficientVanishingStatement_of
+    (hV : UnitaryVanishing.Van) :
+    TorsionCoefficientVanishingStatement
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LevelChangeMap"]
+    m1["ConditionalLifts"]
+    m2["CoherentRings"]
+    m3["Main"]
+    m4["LiftsFromVanishing"]
+    m5["LevelAnnihilation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[IntegralDuality.LevelChangeMap](../../HomologicalAlgebra/IntegralDuality/LevelChangeMap.lean) · [Cohomology.ConditionalLifts](ConditionalLifts.lean) · [CommutativeRings.CoherentRings](../../Algebra/CommutativeRings/CoherentRings.lean) · [GeneralLinearCohomology.Main](../../AutomorphicForms/GeneralLinearCohomology/Main.lean) · [Cohomology.LiftsFromVanishing](LiftsFromVanishing.lean) · [Annihilators.LevelAnnihilation](../../HomologicalAlgebra/Annihilators/LevelAnnihilation.lean)
 
 ## Files here
 
@@ -57,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 4 | [Cohomology/ConditionalLifts](ConditionalLifts.lean) → [CohomologyVanishing/HeckeNilpotence](../../AutomorphicForms/CohomologyVanishing/HeckeNilpotence.lean) |
 | HomologicalAlgebra | 2 | [Cohomology/ConditionalLifts](ConditionalLifts.lean) → [Annihilators/LevelAnnihilation](../../HomologicalAlgebra/Annihilators/LevelAnnihilation.lean) |
 | LocalGlobalCompatibility | 2 | [Cohomology/ConditionalLifts](ConditionalLifts.lean) → [LocalGlobalCompatibility/GaloisPointsFromVanishing](../LocalGlobalCompatibility/GaloisPointsFromVanishing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

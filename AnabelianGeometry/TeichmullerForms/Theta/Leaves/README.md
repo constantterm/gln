@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [TeichmullerForms
 
 [Leaves/Main](Main.lean) → [Theta/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L45) at line 45
+## Statement of `InLeaf.exists_coe_eq`
 
-~~~lean
-theorem eventually_finiteLeaves (hδ : IsWeilUnit δ) (c : ℕ) : ∀ᶠ n in atTop, FiniteLeaves d δ c n := by
-~~~
+In this directory, [Leaves.Weyl](Weyl.lean#L117) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Powers.lean](Powers.lean#L156) at line 156
+- $( h : \mathsf{InLeaf} \thinspace \beta \thinspace f )$
 
-~~~lean
-theorem mem_span [Nonempty d] (hn : threshold d < n) {F : (Fin (n + 1) → d → ℚ_[p]) → ℂ} (h : IsClassIntegral δ c ι F)
-~~~
+- $( \mathsf{hf} : \mathsf{Continuous} \thinspace f )$
+
+The conclusion is
+
+$$
+\exists g \in \mathsf{leafSpace} \thinspace \beta , g = f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem InLeaf.exists_coe_eq
+    (h : InLeaf β f)
+    (hf : Continuous f) :
+    ∃ g ∈ leafSpace β, g = f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lattices"]
+    m1["Weyl"]
+    m2["InvariantMean"]
+    m3["Analytic"]
+    m4["BesselInequality"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Leaves.Lattices](Lattices.lean) · [Leaves.Weyl](Weyl.lean) · [Leaves.InvariantMean](InvariantMean.lean) · [Theta.Analytic](../../Siegel/Theta/Analytic.lean) · [Leaves.BesselInequality](BesselInequality.lean)
 
 ## Files here
 
@@ -64,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Leaves/Main](Main.lean) → [Theta/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

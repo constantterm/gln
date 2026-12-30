@@ -16,17 +16,47 @@ One exit from this directory is [EqualityUpToMonomials](EqualityUpToMonomials.le
 
 [SymplecticLocalCoefficients/EqualityUpToMonomials](EqualityUpToMonomials.lean) → [Conductor/CasselmanNewVector](../../EllipticCurves/Conductor/CasselmanNewVector.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EqualityUpToMonomials.lean](EqualityUpToMonomials.lean#L511) at line 511
+## Statement of `lev_B`
 
-~~~lean
-theorem gammaEq_unramified_char (S : SupercuspidalCorrespondenceExists) : GammaEqUnramifiedChar := fun K S0 n ψ v 𝒲 t Pi hn wm odd sph sb g u ge =>
-~~~
+In this directory, [SymplecticLocalCoefficients.SimpleReflection](SimpleReflection.lean#L1029) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OpenCellIntegrals.lean](OpenCellIntegrals.lean#L244) at line 244
+- $( k : \mathsf{Lev} \thinspace a \thinspace h \thinspace l )$
 
-~~~lean
-theorem lcUnr : LcUnr := fun F _ _ v n ψ 𝒲 t ρ r hn hc wm odd ⟨W, mem, sph⟩ sb g ⟨y0, y1, y2⟩ hr => by
-~~~
+The conclusion is
+
+$$
+l \in \mathsf{BB} \thinspace v \thinspace ( 1 + n ) \leftrightarrow h \in \mathsf{BB} \thinspace v \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lev_B
+    (k : Lev a h l) :
+    l ∈ BB v (1 + n) ↔ h ∈ BB v n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PrincipalSeriesGamma"]
+    m1["SimpleReflection"]
+    m2["CasselmanCriterion"]
+    m3["TateIntegral"]
+    m4["EqualityUpToMonomials"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SymplecticLocalCoefficients.PrincipalSeriesGamma](PrincipalSeriesGamma.lean) · [SymplecticLocalCoefficients.SimpleReflection](SimpleReflection.lean) · [SymplecticLocalCoefficients.CasselmanCriterion](CasselmanCriterion.lean) · [SymplecticLocalCoefficients.TateIntegral](TateIntegral.lean) · [SymplecticLocalCoefficients.EqualityUpToMonomials](EqualityUpToMonomials.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EllipticCurves | 1 | [SymplecticLocalCoefficients/EqualityUpToMonomials](EqualityUpToMonomials.lean) → [Conductor/CasselmanNewVector](../../EllipticCurves/Conductor/CasselmanNewVector.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

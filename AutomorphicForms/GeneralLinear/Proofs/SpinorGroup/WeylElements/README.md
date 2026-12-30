@@ -16,17 +16,48 @@ One exit from this directory is [LongElement](LongElement.lean), imported by [Ge
 
 [WeylElements/LongElement](LongElement.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LongElement.lean](LongElement.lean#L61) at line 61
+## Statement of `w_val`
 
-~~~lean
-theorem main : St_rel → St_row → AllLeviEmbeddingProperties → AllWeylElementProperties := fun H Hr Hm R _ n =>
-~~~
+In this directory, [WeylElements.Basic](Basic.lean#L79) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Lemmas.lean](Lemmas.lean#L74) at line 74
+- $( H : \mathsf{Rel} \thinspace R \thinspace n )$
 
-~~~lean
-theorem det_transposeInv₂ {m : ℕ} (g : GL (Fin m) R) : GeneralLinearGroup.det (transposeInverse₃ g) = (GeneralLinearGroup.det g)⁻¹ := by
-~~~
+- $( I : \mathsf{Finset} \thinspace ( \mathsf{Fin} \thinspace n ) )$
+
+The conclusion is
+
+$$
+( \mathsf{wI} \thinspace R \thinspace I ) . \mathsf{val} = \mathsf{pr} \thinspace ( \mathsf{eM} \thinspace R + \mathsf{fM} \thinspace R ) \thinspace I
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem w_val
+    (H : Rel R n)
+    (I : Finset (Fin n)) :
+    (wI R I).val = pr (eM R + fM R) I
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SignedPermutations"]
+    m1["Basic"]
+    m2["Lemmas"]
+    m3["LongElement"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[WeylElements.SignedPermutations](SignedPermutations.lean) · [WeylElements.Basic](Basic.lean) · [WeylElements.Lemmas](Lemmas.lean) · [WeylElements.LongElement](LongElement.lean)
 
 ## Files here
 
@@ -54,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 1 | [WeylElements/LongElement](LongElement.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

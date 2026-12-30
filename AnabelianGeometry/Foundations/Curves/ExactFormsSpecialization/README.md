@@ -16,17 +16,62 @@ One exit from this directory is [JacobianCase](JacobianCase.lean), imported by [
 
 [ExactFormsSpecialization/JacobianCase](JacobianCase.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [JacobianCase.lean](JacobianCase.lean#L20) at line 20
+## Statement of `specialization_closure_mem_subring`
 
-~~~lean
-theorem jacobianSpecializationKillsParameters_of_premises (hJR : CurveWithFormFifthStatement) (hJ8 : J8) (hJ8L : J8L) (hCr : PlaceDivisorNinthStatement) (hSp0 : RingHomExtendsToSpecialization) (hPp : Mu…
-~~~
+In this directory, [ExactFormsSpecialization.SecondSpecialization](SecondSpecialization.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L26) at line 26
+- $\lbrace \Omega : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem ry_of_jacobianSpecialization_of_tensorTaylorMap (hAv : PlaceDivisorSixthStatement) (hRa : PlaceDivisorFifthStatement) (hJ6 : J6) (hJ5 : J5) (hPv : PlaceDivisorSecondStatement) (hRs : ResidueStat…
-~~~
+- $[ \mathsf{Field} \thinspace \Omega ]$
+
+- $( S : \mathsf{Set} \thinspace \Omega )$
+
+- $( \mathsf{sp} : \mathsf{Sp} \thinspace \Omega )$
+
+- $( L : \mathsf{Subring} \thinspace \Omega )$
+
+$$
+( h : \forall a \in S , \exists b \in L , \mathsf{sp} . \mathsf{SpecializesTo}_{2} \thinspace a \thinspace b )
+$$
+
+The conclusion is
+
+$$
+\forall a \in \mathsf{Subring} . \mathsf{closure} \thinspace S , \exists b \in L , \mathsf{sp} . \mathsf{SpecializesTo}_{2} \thinspace a \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem specialization_closure_mem_subring
+    {Ω : Type}
+    [Field Ω]
+    (S : Set Ω)
+    (sp : Sp Ω)
+    (L : Subring Ω)
+    (h : ∀ a ∈ S, ∃ b ∈ L, sp.SpecializesTo₂ a b) :
+    ∀ a ∈ Subring.closure S, ∃ b ∈ L, sp.SpecializesTo₂ a b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["VanishingCoefficients"]
+    m1["SecondSpecialization"]
+    m2["Main"]
+    m3["ZeroOrderBound"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ExactFormsSpecialization.VanishingCoefficients](VanishingCoefficients.lean) · [ExactFormsSpecialization.SecondSpecialization](SecondSpecialization.lean) · [UniversalDomain.Main](../../FieldTheory/UniversalDomain/Main.lean) · [ExactFormsSpecialization.ZeroOrderBound](ZeroOrderBound.lean)
 
 ## Files here
 
@@ -77,5 +122,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | TruncatedTaylorMap | 4 | [ExactFormsSpecialization/RegularFunctions](RegularFunctions.lean) → [TruncatedTaylorMap/Main](../TruncatedTaylorMap/Main.lean) |
 | Assembly | 2 | [ExactFormsSpecialization/JacobianCase](JacobianCase.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

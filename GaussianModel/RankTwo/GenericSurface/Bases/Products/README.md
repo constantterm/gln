@@ -16,11 +16,51 @@ One exit from this directory is [Defs](Defs.lean), imported by [GenericSurface/B
 
 [Products/Defs](Defs.lean) → [Bases/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L9) at line 9
+## Statement of `degree_le_weightedDegree`
 
-~~~lean
-def GenericSurface.HasProducts {Ω : Lin} [Tensor Ω] (S : GenericSurface Ω) : Prop := ∃ C : ℝ,
-~~~
+In a related module on the import path, [Bases.WeightedSize](../WeightedSize.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( s \thinspace i )$
+
+Here $\mathbf{N1}$ denotes `halfWeightedDegree`.
+
+The conclusion is
+
+$$
+\mathsf{degree} \thinspace s \thinspace i \le \mathbf{N1} \thinspace s \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem degree_le_weightedDegree
+    (s i) :
+    degree s i ≤ halfWeightedDegree s i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeightedSize"]
+    m1["Products.Defs"]
+    m2["BaseChange.Defs"]
+    m3["StableHull.Defs"]
+    m4["Main"]
+    m5["Statements"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Bases.WeightedSize](../WeightedSize.lean) · [Products.Defs](Defs.lean) · [BaseChange.Defs](../../../BaseChange/Defs.lean) · [StableHull.Defs](../../../../MaassForms/Variety/StableHull/Defs.lean) · [Bases.Main](../Main.lean) · [FatPointMass.Statements](../../../FatPointMass/Statements.lean)
 
 ## Files here
 
@@ -48,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FatPointMass | 2 | [Products/Defs](Defs.lean) → [FatPointMass/Statements](../../../FatPointMass/Statements.lean) |
 | Main.lean | 1 | [Products/Defs](Defs.lean) → [Bases/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

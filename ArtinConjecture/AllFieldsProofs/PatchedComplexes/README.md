@@ -16,17 +16,45 @@ One exit from this directory is [ChartPrincipalSeries/ProjectionEigenvalues](Cha
 
 [ChartPrincipalSeries/ProjectionEigenvalues](ChartPrincipalSeries/ProjectionEigenvalues.lean) → [PatchedComplexes/Chart](../../AllFields/EveryField/PatchedComplexes/Chart.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ChartPrincipalSeries/ProjectionEigenvalues.lean](ChartPrincipalSeries/ProjectionEigenvalues.lean#L12) at line 12
+## Statement of `tr_zero`
 
-~~~lean
-theorem pi_kill (N n : ℕ) : ∀ (X : Side p K) (R ι : Type) [CommRing R] [IsSt p R] [Algebra ℤ_[p] R] [Fintype ι] (g : ι → Gen K) (η : ι → R[X]) I,
-~~~
+In this subtree, [FullSupport.CosetCoefficients](ArithmeticHomologyFiniteness/FullSupport/CosetCoefficients.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ChartModule/Main.lean](ChartModule/Main.lean#L380) at line 380
+- $( b \thinspace x : \mathsf{GA} \thinspace K \thinspace N )$
 
-~~~lean
-theorem isMod [IsSt p R] (h : IsChart p g η I) (odd : p ≠ 2) : IsMod (Set.range fun j => (g j).w) (chart p N g η) := by
-~~~
+The conclusion is
+
+$$
+\mathsf{tr} \thinspace L \thinspace b \thinspace x \thinspace ( 0 : \mathsf{GA} \thinspace K \thinspace N \to W ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tr_zero
+    (b x : GA K N) :
+    tr L b x (0 : GA K N → W) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NeatLevel"]
+    m1["CosetCoefficients"]
+    m2["VoronoiDomination"]
+    m3["Finiteness"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[FullSupport.NeatLevel](ArithmeticHomologyFiniteness/FullSupport/NeatLevel.lean) · [FullSupport.CosetCoefficients](ArithmeticHomologyFiniteness/FullSupport/CosetCoefficients.lean) · [FullSupport.VoronoiDomination](ArithmeticHomologyFiniteness/FullSupport/VoronoiDomination.lean) · [FullSupport.Finiteness](ArithmeticHomologyFiniteness/FullSupport/Finiteness.lean)
 
 ## Subdirectories
 
@@ -71,5 +99,3 @@ theorem isMod [IsSt p R] (h : IsChart p g η I) (odd : p ≠ 2) : IsMod (Set.ran
 | Finiteness | 29 | [ChartFiniteness/BlockStages](ChartFiniteness/BlockStages.lean) → [PatchedComplexFiniteness/Main](../Finiteness/PatchedComplexFiniteness/Main.lean) |
 | EveryField | 18 | [ChartLocalOperators/TorusOperatorFormula](ChartLocalOperators/TorusOperatorFormula.lean) → [PrincipalSeriesKernel/Main](../EveryField/PrincipalSeriesKernel/Main.lean) |
 | BlockStep | 1 | [ChartFiniteness/StagewiseFiniteness](ChartFiniteness/StagewiseFiniteness.lean) → [BasicTestFiniteness/ParabolicStage](../BlockStep/BasicTestFiniteness/ParabolicStage.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

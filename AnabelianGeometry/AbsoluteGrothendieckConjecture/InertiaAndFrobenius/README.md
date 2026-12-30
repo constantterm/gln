@@ -16,17 +16,44 @@ One exit from this directory is [Cyclotomic/FrobeniusPowers](Cyclotomic/Frobeniu
 
 [Cyclotomic/FrobeniusPowers](Cyclotomic/FrobeniusPowers.lean) → [Lemmas/Part02](../../ProPGrothendieckConjecture/Reductions/Part05/Lemmas/Part02.lean) → … 14 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Cyclotomic/FrobeniusPowers.lean](Cyclotomic/FrobeniusPowers.lean#L48) at line 48
+## Statement of `hermiteBoundedIndexSubgroup_holds`
 
-~~~lean
-theorem conjugateToFrobeniusPower_holds : ConjugateToFrobeniusPower := by
-~~~
+In this subtree, [AbsoluteGaloisGroup.Hermite](AbsoluteGaloisGroup/Hermite.lean#L16) gives the following theorem. Section variables and instances remain in scope.
 
-From [Places/IntegralAtPlace.lean](Places/IntegralAtPlace.lean#L67) at line 67
+Here $\mathbf{N1}$ denotes `HermiteBoundedIndexSubgroup`.
 
-~~~lean
-theorem place_place [IsGalois ℚ A] [IsAlgClosed Ω] [CharZero Ω] {p : ℕ} (h0 : p.Prime)
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hermiteBoundedIndexSubgroup_holds :
+    HermiteBoundedIndexSubgroup
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HermiteFiniteness"]
+    m1["Hermite"]
+    m2["Ramification"]
+    m3["FromHermiteFrobenius"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[AbsoluteGaloisGroup.HermiteFiniteness](AbsoluteGaloisGroup/HermiteFiniteness.lean) · [AbsoluteGaloisGroup.Hermite](AbsoluteGaloisGroup/Hermite.lean) · [AbsoluteGaloisGroup.Ramification](AbsoluteGaloisGroup/Ramification.lean) · [LimitSections.FromHermiteFrobenius](../../Foundations/FinitenessOfRationalPoints/LimitSections/FromHermiteFrobenius.lean)
 
 ## Subdirectories
 
@@ -55,5 +82,3 @@ theorem place_place [IsGalois ℚ A] [IsAlgClosed Ω] [CharZero Ω] {p : ℕ} (h
 | --- | ---: | --- |
 | Foundations | 2 | [AbsoluteGaloisGroup/Hermite](AbsoluteGaloisGroup/Hermite.lean) → [LimitSections/FromHermiteFrobenius](../../Foundations/FinitenessOfRationalPoints/LimitSections/FromHermiteFrobenius.lean) |
 | ProPGrothendieckConjecture | 2 | [Cyclotomic/FrobeniusPowers](Cyclotomic/FrobeniusPowers.lean) → [Lemmas/Part02](../../ProPGrothendieckConjecture/Reductions/Part05/Lemmas/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

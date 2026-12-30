@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [PotentialDiagona
 
 [ElementaryDivisors/Main](Main.lean) → [CrystallinePoints/InvariantDatum](../../RankInduction/PotentialDiagonalizability/CrystallinePoints/InvariantDatum.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L58) at line 58
+## Statement of `galoisEmbeddingAction_mul`
 
-~~~lean
-theorem l8core' (B : Base p) (ϖ : OE E) (hE : IsSplittingCoefficientField B E ϖ) {N : ℕ}
-~~~
+In this directory, [ElementaryDivisors.Main](Main.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Uniqueness.lean](Uniqueness.lean#L61) at line 61
+- $( g \thinspace h : \Gamma \thinspace p )$
 
-~~~lean
-theorem elementaryDivisor_exponent_unique {V : Type} [CommRing V] [IsDomain V] [IsDiscreteValuationRing V] {ξ : V} (hξ : Irreducible ξ)
-~~~
+- $( \sigma : \mathsf{Sg} \thinspace E )$
+
+The conclusion is
+
+$$
+\mathsf{gS} \thinspace ( g \cdot h ) \thinspace \sigma = \mathsf{gS} \thinspace g \thinspace ( \mathsf{gS} \thinspace h \thinspace \sigma )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem galoisEmbeddingAction_mul
+    (g h : Γ p)
+    (σ : Sg E) :
+    gS (g * h) σ = gS g (gS h σ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DeRhamComponents"]
+    m1["Main"]
+    m2["Uniqueness"]
+    m3["InvariantDatum"]
+    m4["HodgeNumbers"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[ElementaryDivisors.DeRhamComponents](DeRhamComponents.lean) · [ElementaryDivisors.Main](Main.lean) · [ElementaryDivisors.Uniqueness](Uniqueness.lean) · [CrystallinePoints.InvariantDatum](../../RankInduction/PotentialDiagonalizability/CrystallinePoints/InvariantDatum.lean) · [LocalPath.HodgeNumbers](../../../AllFields/EveryField/Automorphy/LocalPath/HodgeNumbers.lean)
 
 ## Files here
 
@@ -54,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllFields | 1 | [ElementaryDivisors/Main](Main.lean) → [LocalPath/HodgeNumbers](../../../AllFields/EveryField/Automorphy/LocalPath/HodgeNumbers.lean) |
 | RankInduction | 1 | [ElementaryDivisors/Main](Main.lean) → [CrystallinePoints/InvariantDatum](../../RankInduction/PotentialDiagonalizability/CrystallinePoints/InvariantDatum.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

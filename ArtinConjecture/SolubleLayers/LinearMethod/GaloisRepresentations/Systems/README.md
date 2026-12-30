@@ -16,17 +16,47 @@ One exit from this directory is [ShearAlgebra](ShearAlgebra.lean), imported by [
 
 [Systems/ShearAlgebra](ShearAlgebra.lean) → [Companions/TwistedExactFormula](../../../../AllFields/EveryField/Companions/TwistedExactFormula.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ShearAlgebra.lean](ShearAlgebra.lean#L113) at line 113
+## Statement of `flip_flip`
 
-~~~lean
-theorem twist_cancel {η' : G →* Λˣ} (hη') (e : ∀ g, (η g).1 * η' g = 1) (x) : E.twist η' hη' (E.twist η hη x) = x :=
-~~~
+In this directory, [Systems.ShearMaps](ShearMaps.lean#L129) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HeckeSystems.lean](HeckeSystems.lean#L48) at line 48
+- $( x )$
 
-~~~lean
-theorem point_branch (x : Λ →+* Ultra ℂ_[p]) (b φ) : x (D.branch Λ b φ) = algebraMap ℂ_[p] _ (Fam.br D b φ) := by
-~~~
+The conclusion is
+
+$$
+\mathsf{flip} \thinspace \Lambda \thinspace S \thinspace \mathsf{hc} \thinspace ( \mathsf{flip} \thinspace \Lambda \thinspace S \thinspace \mathsf{hc} \thinspace x ) = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem flip_flip
+    (x) :
+    flip Λ S hc (flip Λ S hc x) = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ShearAlgebra"]
+    m1["ShearMaps"]
+    m2["BoundaryRing"]
+    m3["BoundaryRings"]
+    m4["ShearedSystems"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Systems.ShearAlgebra](ShearAlgebra.lean) · [Systems.ShearMaps](ShearMaps.lean) · [Points.BoundaryRing](../Points/BoundaryRing.lean) · [LeadingForms.BoundaryRings](../../LeadingForms/BoundaryRings.lean) · [Systems.ShearedSystems](ShearedSystems.lean)
 
 ## Files here
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Complements | 3 | [Systems/HeckeSystems](HeckeSystems.lean) → [GaloisRepresentations/EulerBranch](../../../Complements/LinearMethod/GaloisRepresentations/EulerBranch.lean) |
 | FixedPrimes | 2 | [Systems/KuriharaFormsDefs](KuriharaFormsDefs.lean) → [FixedPrimes/GaloisForms](../../FixedPrimes/GaloisForms.lean) |
 | AllFields | 1 | [Systems/ShearAlgebra](ShearAlgebra.lean) → [Companions/TwistedExactFormula](../../../../AllFields/EveryField/Companions/TwistedExactFormula.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

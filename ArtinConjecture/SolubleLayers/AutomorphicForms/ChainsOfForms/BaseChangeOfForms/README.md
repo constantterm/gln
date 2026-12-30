@@ -16,17 +16,54 @@ One exit from this directory is [Conductor](Conductor.lean), imported by [Linear
 
 [BaseChangeOfForms/Conductor](Conductor.lean) → [Assembly/Part01](../../../LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Conductor.lean](Conductor.lean#L87) at line 87
+## Statement of `generic`
 
-~~~lean
-theorem tower (hI : AutomorphicInputs) [IsTotallyComplex K] {C : Fld} (t : PrimeDegreeTower K C) (c) : ∀ [NumberField C] (w : RamanujanSelberg.Pl C),
-~~~
+In this directory, [BaseChangeOfForms.Conductor](Conductor.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Ordinary.lean](Ordinary.lean#L29) at line 29
+- $( h : \mathbf{N1} \thinspace \varphi )$
 
-~~~lean
-theorem ord (hI : AutomorphicInputs) (hT : BaseChangeTowerProperties) (reach : Reach D.K K) {n} {χ : Arith D} (hm : ∀ τ, χ.m τ = 0) {φ} {φ' : RamanujanSelberg.G K D.N → ℂ} (hF : IsForm n χ φ) (hbc : IsC…
-~~~
+- $( w )$
+
+Here $\mathbf{N1}$ denotes `IsAlmostSphericalCuspForm`.
+
+The conclusion is
+
+$$
+\exists \sigma , \mathsf{Loc} \thinspace w \thinspace \varphi \thinspace \sigma \land \sigma . \mathsf{Generic}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem generic
+    (h : IsAlmostSphericalCuspForm φ)
+    (w) :
+    ∃ σ, Loc w φ σ ∧ σ.Generic
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ArtinConductor"]
+    m1["Conductor"]
+    m2["CollectedStatements"]
+    m3["ConductorEpsilon"]
+    m4["Part01"]
+    m5["FormsAlongChains"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RankinSelberg.ArtinConductor](../../RankinSelberg/ArtinConductor.lean) · [BaseChangeOfForms.Conductor](Conductor.lean) · [RankinSelberg.CollectedStatements](../../RankinSelberg/CollectedStatements.lean) · [RankinSelberg.ConductorEpsilon](../../RankinSelberg/ConductorEpsilon.lean) · [Assembly.Part01](../../../LinearMethod/Assembly/Part01.lean) · [ChainsOfForms.FormsAlongChains](../FormsAlongChains.lean)
 
 ## Files here
 
@@ -56,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FormsAlongChains.lean | 2 | [BaseChangeOfForms/Conductor](Conductor.lean) → [ChainsOfForms/FormsAlongChains](../FormsAlongChains.lean) |
 | LinearMethod | 1 | [BaseChangeOfForms/Conductor](Conductor.lean) → [Assembly/Part01](../../../LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

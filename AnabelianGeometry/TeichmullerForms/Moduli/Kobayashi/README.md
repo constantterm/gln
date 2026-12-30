@@ -16,17 +16,45 @@ One exit from this directory is [BersNorm](BersNorm.lean), imported by [Teichmul
 
 [Kobayashi/BersNorm](BersNorm.lean) → [Moduli/Kobayashi](../Kobayashi.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BersNorm.lean](BersNorm.lean#L132) at line 132
+## Statement of `exists_mul_eq`
 
-~~~lean
-theorem Slice.exists_small_determinant (hg : 2 ≤ g) (S : Slice Qbar g G) (hS : S.centre S.boundary = 0)
-~~~
+In this directory, [Kobayashi.Meromorphic](Meromorphic.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Evaluation.lean](Evaluation.lean#L215) at line 215
+- $( a : \mathsf{DiscField} )$
 
-~~~lean
-theorem isBounded_evaluation {g : ℕ} (hg : 2 ≤ g) {P : ProfiniteGrp.{0}} (k : ℕ) (X : MarkedCurve g P) (q : X.Frame) :
-~~~
+The conclusion is
+
+$$
+\exists p \thinspace q , \mathsf{of} \thinspace q \ne 0 \land a \cdot \mathsf{of} \thinspace q = \mathsf{of} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mul_eq
+    (a : DiscField) :
+    ∃ p q, of q ≠ 0 ∧ a * of q = of p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Discs"]
+    m1["Meromorphic"]
+    m2["Series"]
+    m3["Brody"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Kobayashi.Discs](Discs.lean) · [Kobayashi.Meromorphic](Meromorphic.lean) · [Rigidity.Series](../../Rigidity/Series.lean) · [Kobayashi.Brody](Brody.lean)
 
 ## Files here
 
@@ -68,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Kobayashi.lean | 3 | [Kobayashi/BersNorm](BersNorm.lean) → [Moduli/Kobayashi](../Kobayashi.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

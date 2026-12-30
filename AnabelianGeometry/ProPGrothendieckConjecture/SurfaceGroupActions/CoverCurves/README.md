@@ -16,17 +16,51 @@ One exit from this directory is [InertiaGenerators](InertiaGenerators.lean), imp
 
 [CoverCurves/InertiaGenerators](InertiaGenerators.lean) → [NodalFibres/VertexModel](../NodalFibres/VertexModel.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InertiaGenerators.lean](InertiaGenerators.lean#L177) at line 177
+## Statement of `sc_eq_zero_iff`
 
-~~~lean
-theorem ine : InertiaAtMarkedPoint := by
-~~~
+In this directory, [CoverCurves.VertexUnitConstant](VertexUnitConstant.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LinearConstancy.lean](LinearConstancy.lean#L102) at line 102
+- $( w : L . X . \mathsf{Fn} )$
 
-~~~lean
-theorem lcs_of_nodalCurveLimits_chowFormLinearFactors : SurfaceActionLimitTower.A.ST → SeriesGrowthTranscendence.UltrafilterLimitEmbedding → SeriesGrowthTranscendence.CurvesDeterminedBySubspaces → Nodal…
-~~~
+- $( f : Q )$
+
+- $( v : \mathsf{Fin} \thinspace ( S . r + 1 ) )$
+
+The conclusion is
+
+$$
+L . \mathsf{sc} \thinspace w \thinspace f \thinspace v = 0 \leftrightarrow w \thinspace ( L . \mathsf{cm} \thinspace f \thinspace v ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sc_eq_zero_iff
+    (w : L.X.Fn)
+    (f : Q)
+    (v : Fin (S.r + 1)) :
+    L.sc w f v = 0 ↔ w (L.cm f v) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["VertexUnitConstant"]
+    m2["MainChowForm"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[CoverCurves.Part01](Part01.lean) · [CoverCurves.VertexUnitConstant](VertexUnitConstant.lean) · [CoverCurves.MainChowForm](MainChowForm.lean) · [SurfaceGroupActions.Main](../Main.lean)
 
 ## Subdirectories
 
@@ -83,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GoodReduction | 3 | [CoverCurves/InertiaGenerators](InertiaGenerators.lean) → [GoodReduction/FreeActionCyclic](../GoodReduction/FreeActionCyclic.lean) |
 | AbsoluteGenusZero | 1 | [CoverCurves/IntegralFunctionValue](IntegralFunctionValue.lean) → [CoveringCorrespondences/CyclotomicTwistForms](../../AbsoluteGenusZero/CoveringCorrespondences/CyclotomicTwistForms.lean) |
 | CurveTowers | 1 | [CoverCurves/InertiaGenerators](InertiaGenerators.lean) → [CurveTowers/FixedField](../CurveTowers/FixedField.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

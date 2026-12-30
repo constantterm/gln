@@ -16,17 +16,58 @@ One exit from this directory is [SectionsRankOfVanishing](SectionsRankOfVanishin
 
 [EulerCharacteristic/SectionsRankOfVanishing](SectionsRankOfVanishing.lean) → [GroupSchemes/LineBundleSections](../../../../../Results/Clauses/AbelianVarieties/GroupSchemes/LineBundleSections.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SectionsRankOfVanishing.lean](SectionsRankOfVanishing.lean#L74) at line 74
+## Statement of `withBot_aux`
 
-~~~lean
-theorem AlgebraicGeometry.OModulePresheaf.finrank_sections_eq_eulerChar_of_iso_of_forall_subsingleton_HSucc
-~~~
+In this directory, [EulerCharacteristic.LeadingCoefficientGenericRank](LeadingCoefficientGenericRank.lean#L116) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FieldBaseChange.lean](FieldBaseChange.lean#L92) at line 92
+- $( D : \mathsf{WithBot} \thinspace \mathbb{N} \infty )$
 
-~~~lean
-theorem AlgebraicGeometry.OModulePresheaf.eulerChar_pullback_eq_eulerChar_of_isPullback_of_field
-~~~
+- $( \mathsf{hD} : 0 \le D )$
+
+- $( d : \mathbb{N} )$
+
+- $( h : D + 1 \le ( d : \mathsf{WithBot} \thinspace \mathbb{N} \infty ) )$
+
+The conclusion is
+
+$$
+1 \le d \land D \le ( ( d - 1 : \mathbb{N} ) : \mathsf{WithBot} \thinspace \mathbb{N} \infty )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem withBot_aux
+    (D : WithBot ℕ∞)
+    (hD : 0 ≤ D)
+    (d : ℕ)
+    (h : D + 1 ≤ (d : WithBot ℕ∞)) :
+    1 ≤ d ∧ D ≤ ((d - 1 : ℕ) : WithBot ℕ∞)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Additivity"]
+    m1["LeadingCoefficient<br/>GenericRank"]
+    m2["TwistPolynomial"]
+    m3["Functor"]
+    m4["JacobianMultiplication<br/>DegreeInvertible"]
+    m5["JacobianEulerCharacteristic<br/>LeadingCoefficient"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[EulerCharacteristic.Additivity](Additivity.lean) · [EulerCharacteristic.LeadingCoefficientGenericRank](LeadingCoefficientGenericRank.lean) · [EulerCharacteristic.TwistPolynomial](TwistPolynomial.lean) · [RelativePicard.Functor](../../../Definitions/RelativePicard/Functor.lean) · [EndomorphismDegree.JacobianMultiplicationDegreeInvertible](../../AbelianVarieties/EndomorphismDegree/JacobianMultiplicationDegreeInvertible.lean) · [EndomorphismDegree.JacobianEulerCharacteristicLeadingCoefficient](../../AbelianVarieties/EndomorphismDegree/JacobianEulerCharacteristicLeadingCoefficient.lean)
 
 ## Files here
 
@@ -70,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Motives | 5 | [EulerCharacteristic/FieldBaseChange](FieldBaseChange.lean) → [CanonicalLifts/PolarisationTypeSpecialisation](../../../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/CanonicalLifts/PolarisationTypeSpecialisation.lean) |
 | CoherentCohomology | 2 | [EulerCharacteristic/TensorPowerPolynomial](TensorPowerPolynomial.lean) → [CoherentCohomology/EulerHilbertPolynomial](../CoherentCohomology/EulerHilbertPolynomial.lean) |
 | ProjectiveSpace | 1 | [EulerCharacteristic/TensorPowerPolynomialMonoidal](TensorPowerPolynomialMonoidal.lean) → [ProjectiveSpace/HilbertPolynomial](../ProjectiveSpace/HilbertPolynomial.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

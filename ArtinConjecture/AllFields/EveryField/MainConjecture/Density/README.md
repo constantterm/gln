@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [EveryField/MainC
 
 [Density/Main](Main.lean) → [MainConjecture/Dense](../Dense.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L73) at line 73
+## Statement of `isUnit_zero`
 
-~~~lean
-theorem Hyp.dense {A X} (h : Hyp S A X 𝔭 P Z) (l1 : S.L1) (dict : IsMarkingDictionary P Y) (fr : Frames Y Z) (sp : Y.Spans) (int : Y.Integral) {𝔵 : Ideal R} [𝔵.IsPrime] (sum : IsSum Y 𝔵)
-~~~
+In this directory, [Density.SpanOrder](SpanOrder.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Marking.lean](Marking.lean#L13) at line 13
+- $\lbrace y : \mathsf{Mat} \thinspace n \thinspace K \rbrace$
 
-~~~lean
-theorem nonempty_mark {A : D.Cls} (lev : D.IsLevel A.set S) : Nonempty (Mark D S) := by
-~~~
+The conclusion is
+
+$$
+\mathsf{IsUnit} \thinspace ( \mathsf{Ot} . \mathsf{of} \thinspace 0 \thinspace y ) \leftrightarrow \forall i , y \thinspace i \thinspace i \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isUnit_zero
+    {y : Mat n K} :
+    IsUnit (Ot.of 0 y) ↔ ∀ i, y i i ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["SpanOrder"]
+    m2["SpanAlgebra"]
+    m3["GroupIdentities"]
+    m4["Span"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Density.Lemmas](Lemmas.lean) · [Density.SpanOrder](SpanOrder.lean) · [Density.SpanAlgebra](SpanAlgebra.lean) · [GaloisPoints.GroupIdentities](../../../GaloisPoints/GroupIdentities.lean) · [Density.Span](Span.lean)
 
 ## Subdirectories
 
@@ -98,5 +128,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Dense.lean | 3 | [Density/Main](Main.lean) → [MainConjecture/Dense](../Dense.lean) |
 | AllFieldsProofs | 1 | [Density/Word](Word.lean) → [ArcExistence/UnitBallField](../../../../AllFieldsProofs/EveryField/ArcExistence/UnitBallField.lean) |
 | LocalAtP | 1 | [Density/Chart](Chart.lean) → [AnticyclotomicBase/ChartTransfer](../../LocalAtP/AnticyclotomicBase/ChartTransfer.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Siegel/ThetaHeig
 
 [Vanishing/Main](Main.lean) → [ThetaHeightExplicit/NullRelations](../../../../../ZilberPink/Siegel/ThetaHeightExplicit/NullRelations.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L81) at line 81
+## Statement of `two_mul_inv_one_sub_exp_neg_le`
 
-~~~lean
-theorem siegel_vanishing (h : ExactReduction) (g : ℕ) : ∃ M₀ : ℕ, ∀ M : ℕ, M₀ ≤ M → 0 < M → 4 ∣ M → ∃ C : ℝ,
-~~~
+In this directory, [Vanishing.MaximumPrinciple](MaximumPrinciple.lean#L192) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AlmostMaximalTranslate.lean](AlmostMaximalTranslate.lean#L215) at line 215
+- $\lbrace a : \mathbb{R} \rbrace$
 
-~~~lean
-theorem exists_nearMax_translate (h : ExactReduction) (g : ℕ) : ∃ (c : ℝ) (M₀ : ℕ), 0 < c ∧
-~~~
+- $( \mathsf{ha} : 0 \lt a )$
+
+The conclusion is
+
+$$
+2 \cdot ( 1 - \mathsf{Real} . \mathsf{exp} \thinspace ( - a ) )^{-1} \le 2 + 2 / a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem two_mul_inv_one_sub_exp_neg_le
+    {a : ℝ}
+    (ha : 0 < a) :
+    2 * (1 - Real.exp (-a))⁻¹ ≤ 2 + 2 / a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GoodLevel"]
+    m1["MaximumPrinciple"]
+    m2["Defs"]
+    m3["Expansion"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Level.GoodLevel](../../Level/GoodLevel.lean) · [Vanishing.MaximumPrinciple](MaximumPrinciple.lean) · [Level.Defs](../../Level/Defs.lean) · [Coefficients.Expansion](../Coefficients/Expansion.lean) · [Vanishing.Main](Main.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Dimension.lean | 1 | [Vanishing/Main](Main.lean) → [ThetaRing/Dimension](../Dimension.lean) |
 | ZilberPink | 1 | [Vanishing/Main](Main.lean) → [ThetaHeightExplicit/NullRelations](../../../../../ZilberPink/Siegel/ThetaHeightExplicit/NullRelations.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [MarkedLineExtens
 
 [LineInertia/Main](Main.lean) → [LineQuotient/DecompositionSurjective](../LineQuotient/DecompositionSurjective.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L42) at line 42
+## Statement of `ge_alg_mem`
 
-~~~lean
-theorem exists_canonical_generator_at_infinity : ∀ (K : Type) [Field K] [CharZero K] (Ω : Type) [Field Ω] [Algebra K Ω] [Algebra (RatFunc K) Ω]
-~~~
+In this directory, [LineInertia.GroupComparison](GroupComparison.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InertiaGeneratedAtPoints.lean](InertiaGeneratedAtPoints.lean#L13) at line 13
+- $\lbrace z : \Omega \rbrace$
 
-~~~lean
-theorem inertia_iff_mem_closedCyclic_at_infinity : ∀ (K : Type) [Field K] [CharZero K] (Ω : Type) [Field Ω] [Algebra K Ω] [Algebra (RatFunc K) Ω]
-~~~
+- $( \mathsf{hz} : \mathsf{IsAlgebraic} \thinspace K \thinspace z )$
+
+The conclusion is
+
+$$
+\exists c : \mathsf{AA} \thinspace K \thinspace \Omega , \mathsf{algebraMap} \thinspace ( \mathsf{AA} \thinspace K \thinspace \Omega ) \thinspace \Omega \thinspace c = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ge_alg_mem
+    {z : Ω}
+    (hz : IsAlgebraic K z) :
+    ∃ c : AA K Ω, algebraMap (AA K Ω) Ω c = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["GroupComparison"]
+    m2["Topology"]
+    m3["PolynomialInvariants"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[LineInertia.Basic](Basic.lean) · [LineInertia.GroupComparison](GroupComparison.lean) · [LineInertia.Topology](Topology.lean) · [CuspExponent.PolynomialInvariants](../CuspExponent/PolynomialInvariants.lean)
 
 ## Files here
 
@@ -69,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CuspExponent | 3 | [LineInertia/Basic](Basic.lean) → [CuspExponent/RootAction](../CuspExponent/RootAction.lean) |
 | PuncturedLine | 3 | [LineInertia/Main](Main.lean) → [Inertia/Places](../../PuncturedLine/Inertia/Places.lean) |
 | CurveGroupPresentation | 1 | [LineInertia/InertiaGeneratedAtPoints](InertiaGeneratedAtPoints.lean) → [PlacesDoubleCosets/PolesOnLine](../../CurveGroupPresentation/PlacesDoubleCosets/PolesOnLine.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

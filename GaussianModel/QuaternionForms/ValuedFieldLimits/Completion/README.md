@@ -16,11 +16,49 @@ One exit from this directory is [Theorems](Theorems.lean), imported by [Quaterni
 
 [Completion/Theorems](Theorems.lean) → [ValuedFieldLimits/Theorems](../Theorems.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L208) at line 208
+## Statement of `coe_ofConst`
 
-~~~lean
-theorem vComplete_of_v (h : ∀ a : ℕ → E, (∀ n : ℕ, (n : ℝ) ≤ v (a (n + 1) - a n)) → ∃ b, TendstoM a atTop b) : VComplete E := by
-~~~
+In this directory, [Completion.Main](Main.lean#L181) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( a : \mathsf{Const} \thinspace E )$
+
+The conclusion is
+
+$$
+( \mathsf{ofConst} \thinspace E \thinspace a : \mathsf{Completed} \thinspace E ) = \mathsf{of} \thinspace E \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coe_ofConst
+    (a : Const E) :
+    (ofConst E a : Completed E) = of E a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ValuedField.Main"]
+    m1["Completion.Main"]
+    m2["Rescaling.Theorems"]
+    m3["Subfield.Main"]
+    m4["Completion.Theorems"]
+    m5["ValuedSpecialisation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ValuedField.Main](../../ValuedField/Main.lean) · [Completion.Main](Main.lean) · [Rescaling.Theorems](../Rescaling/Theorems.lean) · [Subfield.Main](../Subfield/Main.lean) · [Completion.Theorems](Theorems.lean) · [InfinitePlaces.ValuedSpecialisation](../../../Arakelov/InfinitePlaces/ValuedSpecialisation.lean)
 
 ## Files here
 
@@ -51,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Completion | 1 | [Completion/Theorems](Theorems.lean) → [Valuation/Germ](../../Completion/Valuation/Germ.lean) |
 | Puiseux | 1 | [Completion/Theorems](Theorems.lean) → [Puiseux/Main](../Puiseux/Main.lean) |
 | Theorems.lean | 1 | [Completion/Theorems](Theorems.lean) → [ValuedFieldLimits/Theorems](../Theorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

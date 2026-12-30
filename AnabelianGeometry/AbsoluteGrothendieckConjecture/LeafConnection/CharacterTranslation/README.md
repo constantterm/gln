@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [CharacterTranslation/Main](Main.lean) → [LeafConnection/CoordinatesAndNorms](../CoordinatesAndNorms.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L85) at line 85
+## Statement of `expConvergenceRadius_le_one₅`
 
-~~~lean
-theorem tr_main (_ : IsNormProperties p) (hInd : IndependenceStatement p) : CharacterTranslationIsometric p := tr_of_ind hInd
-~~~
+In this directory, [CharacterTranslation.CharacterExponential](CharacterExponential.lean#L67) gives the following theorem. Section variables and instances remain in scope.
 
-From [GenericVariables.lean](GenericVariables.lean#L64) at line 64
+Here $\mathbf{N1}$ denotes `expConvergenceRadius`.
 
-~~~lean
-theorem tr_norm_θ (k : Fin g) : ‖G.θ k‖ = 1 := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem expConvergenceRadius_le_one₅ :
+    expConvergenceRadius p ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussNorms"]
+    m1["CharacterExponential"]
+    m2["Logarithm"]
+    m3["PowersNearOne"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CharacterTranslation.GaussNorms](GaussNorms.lean) · [CharacterTranslation.CharacterExponential](CharacterExponential.lean) · [SmallCharacters.Logarithm](../../PadicPeriodAnalysis/ComponentDecomposition/SmallCharacters/Logarithm.lean) · [SmallCharacters.PowersNearOne](../../PadicPeriodAnalysis/ComponentDecomposition/SmallCharacters/PowersNearOne.lean) · [CharacterTranslation.Main](Main.lean)
 
 ## Files here
 
@@ -62,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | CoordinatesAndNorms.lean | 1 | [CharacterTranslation/Main](Main.lean) → [LeafConnection/CoordinatesAndNorms](../CoordinatesAndNorms.lean) |
 | GridBound | 1 | [CharacterTranslation/GenericVariables](GenericVariables.lean) → [GridBound/CoordinateQuotient](../GridBound/CoordinateQuotient.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

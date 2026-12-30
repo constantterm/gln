@@ -16,17 +16,50 @@ One exit from this directory is [RestrictionSurjective](RestrictionSurjective.le
 
 [LargeField/RestrictionSurjective](RestrictionSurjective.lean) → [AutomorphicFamilies/Gluing](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/Gluing.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RestrictionSurjective.lean](RestrictionSurjective.lean#L70) at line 70
+## Statement of `gmem`
 
-~~~lean
-theorem ArtinGalois.BNodes6.i9Onto_holds : ArtinGalois.BNodes6.I9Onto := by
-~~~
+In this directory, [LargeField.Monotone](Monotone.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TotallyRealBase.lean](TotallyRealBase.lean#L132) at line 132
+- $\lbrace k : \mathsf{Fld} \rbrace$
 
-~~~lean
-theorem totReal_F0 (d7 : I7 d6) : TotReal (d7.frakKPlus ⊔ d1.Q') :=
-~~~
+- $\lbrace g : \mathsf{AbsGaloisRat} \rbrace$
+
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace k \leftrightarrow \forall x \in k , g \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gmem
+    {k : Fld}
+    {g : AbsGaloisRat} :
+    g ∈ Gal k ↔ ∀ x ∈ k, g x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EvenSurjective"]
+    m1["Monotone"]
+    m2["EvenAndMonotone"]
+    m3["FieldConditions"]
+    m4["ProjectorsAlongTower"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[GlobalData.EvenSurjective](../../Statements/GlobalData/EvenSurjective.lean) · [LargeField.Monotone](Monotone.lean) · [LargeField.EvenAndMonotone](EvenAndMonotone.lean) · [DeformationData.FieldConditions](../../GaloisRepresentations/DeformationData/FieldConditions.lean) · [DeformationData.ProjectorsAlongTower](../../GaloisRepresentations/DeformationData/ProjectorsAlongTower.lean)
 
 ## Files here
 
@@ -71,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DihedralField | 3 | [LargeField/PrescribedActions](PrescribedActions.lean) → [DihedralField/ExistenceFromChebotarev](../DihedralField/ExistenceFromChebotarev.lean) |
 | SolubleLayers | 3 | [LargeField/EvenAndMonotone](EvenAndMonotone.lean) → [AutomorphicFamilies/Gluing](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/Gluing.lean) |
 | AuxiliaryData | 1 | [LargeField/TotallyRealBase](TotallyRealBase.lean) → [AuxiliaryData/ResidueExtensionExistence](../AuxiliaryData/ResidueExtensionExistence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

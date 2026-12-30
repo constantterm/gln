@@ -16,17 +16,45 @@ One exit from this directory is [BaseChange](BaseChange.lean), imported by [ProP
 
 [Converse/BaseChange](BaseChange.lean) → [Descent/Converse](../Converse.lean) → [Descent/Examples](../Examples.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BaseChange.lean](BaseChange.lean#L87) at line 87
+## Statement of `exists_zero`
 
-~~~lean
-theorem nonempty_baseChange [RiemannExistence] [Fact p.Prime] {X : Extension K} (M : ProModel p X K)
-~~~
+In this directory, [Converse.BertiniNoether](BertiniNoether.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Specialization.lean](Specialization.lean#L222) at line 222
+- $( h : \mathsf{IsGauss} \thinspace k \thinspace W . \mathsf{valuation} \thinspace x )$
 
-~~~lean
-theorem eventually_isUnramifiedAt [Fact p.Prime] {X : Extension K} (M : ProModel p X K)
-~~~
+The conclusion is
+
+$$
+\exists U \le W , ( \forall c , \mathsf{algebraMap} \thinspace k \thinspace F \thinspace c \in W \to \mathsf{algebraMap} \thinspace k \thinspace F \thinspace c \in U ) \land U . \mathsf{valuation} \thinspace x \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_zero
+    (h : IsGauss k W.valuation x) :
+    ∃ U ≤ W, (∀ c, algebraMap k F c ∈ W → algebraMap k F c ∈ U) ∧ U.valuation x < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Valuations"]
+    m1["BertiniNoether"]
+    m2["Gauss"]
+    m3["Specialization"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CoversOfLine.Valuations](../../../ReciprocityLaw/Degeneration/CoversOfLine/Valuations.lean) · [Converse.BertiniNoether](BertiniNoether.lean) · [Reduction.Gauss](../../../TeichmullerForms/Moduli/Reduction/Gauss.lean) · [Converse.Specialization](Specialization.lean)
 
 ## Files here
 
@@ -60,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Converse.lean | 2 | [Converse/BaseChange](BaseChange.lean) → [Descent/Converse](../Converse.lean) |
 | Cusps | 1 | [Converse/Specialization](Specialization.lean) → [Cusps/Specialization](../../Cusps/Specialization.lean) |
 | ReciprocityAtEveryPrime | 1 | [Converse/BaseChange](BaseChange.lean) → [ExtensionsWithoutNodes/CurveFromOuterModel](../../ReciprocityAtEveryPrime/ExtensionsWithoutNodes/CurveFromOuterModel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

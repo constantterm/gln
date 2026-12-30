@@ -16,17 +16,59 @@ One exit from this directory is [Uniqueness](Uniqueness.lean), imported by [Line
 
 [Contragredient/Uniqueness](Uniqueness.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Uniqueness.lean](Uniqueness.lean#L5) at line 5
+## Statement of `whittakerModel_subset_of_iso₅`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.RieszLocalDistributionExistence.dualUniq_holds : ArtinGalois.AutomorphicHeckeAnalysis.RieszLocalDistributionExistence.DualUniq := by
-~~~
+In this directory, [Contragredient.IsomorphismInvariance](IsomorphismInvariance.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IsomorphismInvariance.lean](IsomorphismInvariance.lean#L34) at line 34
+- $\lbrace x : \mathbf{N1} . \mathsf{LF} \rbrace$
 
-~~~lean
-theorem dual_cong {x : LocalCorrespondence.LF} {n : ℕ} {σ σ' τ : LocalCorrespondence.Irr x n} (h : σ.Iso σ') (hd : σ.IsDual τ) :
-~~~
+- $\lbrace n : \mathbb{N} \rbrace$
+
+- $\lbrace \sigma \thinspace \tau : \mathbf{N1} . \mathsf{Irr} \thinspace x \thinspace n \rbrace$
+
+- $( h : \sigma . \mathsf{Iso} \thinspace \tau )$
+
+- $( \psi : \mathsf{AddChar} \thinspace x . K \thinspace \mathsf{Circle} )$
+
+Here $\mathbf{N1}$ denotes `LocalCorrespondence`.
+
+The conclusion is
+
+$$
+\sigma . \mathsf{Wh} \thinspace \psi \subseteq \tau . \mathsf{Wh} \thinspace \psi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem whittakerModel_subset_of_iso₅
+    {x : LocalCorrespondence.LF}
+    {n : ℕ}
+    {σ τ : LocalCorrespondence.Irr x n}
+    (h : σ.Iso τ)
+    (ψ : AddChar x.K Circle) :
+    σ.Wh ψ ⊆ τ.Wh ψ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KirillovWitnesses"]
+    m1["IsomorphismInvariance"]
+    m2["RieszRepresentation"]
+    m3["StandardData"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[UnramifiedComputations.KirillovWitnesses](../../Statements/UnramifiedComputations/KirillovWitnesses.lean) · [Contragredient.IsomorphismInvariance](IsomorphismInvariance.lean) · [SplitTestFunctions.RieszRepresentation](../../TraceFormula/SplitTestFunctions/RieszRepresentation.lean) · [SplitTestFunctions.StandardData](../../TraceFormula/SplitTestFunctions/StandardData.lean)
 
 ## Files here
 
@@ -60,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 3 | [Contragredient/Existence](Existence.lean) → [Unramified/SplitWeights](../../../SolubleLayers/AutomorphicForms/RankinSelberg/Unramified/SplitWeights.lean) |
 | TraceFormula | 2 | [Contragredient/IsomorphismInvariance](IsomorphismInvariance.lean) → [SplitTestFunctions/RieszRepresentation](../../TraceFormula/SplitTestFunctions/RieszRepresentation.lean) |
 | LFunctions | 1 | [Contragredient/Supercuspidal](Supercuspidal.lean) → [SupercuspidalPlaces/FamilyMember](../../LFunctions/SupercuspidalPlaces/FamilyMember.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

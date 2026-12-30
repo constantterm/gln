@@ -16,17 +16,61 @@ One exit from this directory is [TranscendentalElementMoved](TranscendentalEleme
 
 [FixedFields/TranscendentalElementMoved](TranscendentalElementMoved.lean) → [HeightPairing/Main](../../Heights/HeightPairing/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TranscendentalElementMoved.lean](TranscendentalElementMoved.lean#L14) at line 14
+## Statement of `mem_frobeniusRootField₂`
 
-~~~lean
-theorem transcendental_element_moved_of (hXs : PlaceDivisorTenthStatement) : FxP := by
-~~~
+In this directory, [FixedFields.FrobeniusRootField](FrobeniusRootField.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AlgebraicOfFixed.lean](AlgebraicOfFixed.lean#L31) at line 31
+- $( p : \mathbb{N} )$
 
-~~~lean
-theorem alg_of_fix {k : Type} [Field k] [Algebra K k] [Algebra k Ω] [IsScalarTower K k Ω]
-~~~
+- $[ \mathsf{ExpChar} \thinspace \Omega \thinspace p ]$
+
+- $( m : \mathbb{N} )$
+
+- $( L : \mathbf{N1} \thinspace K \thinspace \Omega )$
+
+- $( a : \Omega )$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`, $\mathbf{N2}$ denotes `frobeniusRootField`.
+
+The conclusion is
+
+$$
+a \in \mathbf{N2}_{3} \thinspace p \thinspace m \thinspace L \leftrightarrow a^{( p^{m} )} \in L
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_frobeniusRootField₂
+    (p : ℕ)
+    [ExpChar Ω p]
+    (m : ℕ)
+    (L : IntermediateField K Ω)
+    (a : Ω) :
+    a ∈ frobeniusRootField₃ p m L ↔ a ^ p ^ m ∈ L
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Specialization"]
+    m1["FrobeniusRootField"]
+    m2["RationalSubgroup"]
+    m3["Part04"]
+    m4["Conjunction"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[CurveWithForm.Specialization](../../Curves/CurveWithForm/Specialization.lean) · [FixedFields.FrobeniusRootField](FrobeniusRootField.lean) · [Homomorphisms.RationalSubgroup](../../AbelianVarieties/Homomorphisms/RationalSubgroup.lean) · [Implications.Part04](../../Assembly/Implications/Part04.lean) · [Hypotheses.Conjunction](../../Assembly/Hypotheses/Conjunction.lean)
 
 ## Files here
 
@@ -56,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AbelianVarieties | 3 | [FixedFields/TranscendentalElementMoved](TranscendentalElementMoved.lean) → [QuotientPigeonhole/Main](../../AbelianVarieties/QuotientPigeonhole/Main.lean) |
 | Heights | 1 | [FixedFields/TranscendentalElementMoved](TranscendentalElementMoved.lean) → [HeightPairing/Main](../../Heights/HeightPairing/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

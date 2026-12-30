@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [FontaineMazur/Mo
 
 [Separation/Main](Main.lean) → [MonodromyGroup/Generator](../Generator.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L23) at line 23
+## Statement of `meetDim_comm`
 
-~~~lean
-theorem Frobenius.IsCover.exists_isExactCover [G.SplitPlaces] (base : G.HasBaseCurve P) (h : V.IsCover G 𝓠) :
-~~~
+In this directory, [Separation.LargeDeviations](LargeDeviations.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SeparatedMarks.lean](SeparatedMarks.lean#L152) at line 152
+- $( S \thinspace T : E . \mathsf{Sub} )$
 
-~~~lean
-theorem Frobenius.IsCover.exists_separated [G.SplitPlaces] (h : V.IsCover G 𝓠) :
-~~~
+The conclusion is
+
+$$
+\mathsf{meetDim} \thinspace h \thinspace S \thinspace T = \mathsf{meetDim} \thinspace h \thinspace T \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem meetDim_comm
+    (S T : E.Sub) :
+    meetDim h S T = meetDim h T S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Reduction"]
+    m1["LargeDeviations"]
+    m2["LocalIndependence"]
+    m3["SeparatingFactors"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Product.Reduction](../../Ground/Product/Reduction.lean) · [Separation.LargeDeviations](LargeDeviations.lean) · [Extension.LocalIndependence](../../Extension/LocalIndependence.lean) · [Separation.SeparatingFactors](SeparatingFactors.lean)
 
 ## Files here
 
@@ -60,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Generator.lean | 1 | [Separation/Main](Main.lean) → [MonodromyGroup/Generator](../Generator.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

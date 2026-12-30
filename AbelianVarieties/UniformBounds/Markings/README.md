@@ -16,17 +16,49 @@ One exit from this directory is [AbelianVarietyLattice](AbelianVarietyLattice.le
 
 [Markings/AbelianVarietyLattice](AbelianVarietyLattice.lean) → [UniformBounds/Main](../Main.lean) → [TeichmullerForms/Main](../../../AnabelianGeometry/TeichmullerForms/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [AbelianVarietyLattice.lean](AbelianVarietyLattice.lean#L9) at line 9
+## Statement of `v0`
 
-~~~lean
-theorem marking₂ (zh : CoherentResidueProperties) : MarkingOfAbelianVariety := by
-~~~
+In this directory, [Markings.ZarhinMatrices](ZarhinMatrices.lean#L95) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IsogeniesAndPowers.lean](IsogeniesAndPowers.lean#L71) at line 71
+- $\lbrace A : \mathsf{Matrix} \thinspace a \thinspace b \thinspace \mathbb{Q} \rbrace$
 
-~~~lean
-theorem AbelianUniformBounds.P.markingIsogeny_of_coherentResidues (zh : AbelianUniformBounds.CoherentResidueProperties) : AbelianUniformBounds.MarkingIsogeny := fun k _ _ _ _ _ _ L =>
-~~~
+Here $\mathbf{N1}$ denotes `IsIntegralRatMatrix`.
+
+The conclusion is
+
+$$
+V \thinspace D \thinspace 0 \thinspace A \leftrightarrow \mathbf{N1} \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem v0
+    {A : Matrix a b ℚ} :
+    V D 0 A ↔ IsIntegralRatMatrix A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Unimodular<br/>LatticeEmbedding"]
+    m1["ZarhinMatrices"]
+    m2["Zarhin"]
+    m3["Main"]
+    m4["SubgroupLattice"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[SiegelSpace.UnimodularLatticeEmbedding](../../../ZilberPink/Shimura/SiegelSpace/UnimodularLatticeEmbedding.lean) · [Markings.ZarhinMatrices](ZarhinMatrices.lean) · [Markings.Zarhin](Zarhin.lean) · [UniformBounds.Main](../Main.lean) · [Isogenies.SubgroupLattice](../Isogenies/SubgroupLattice.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 5 | [Markings/AbelianVarietyLattice](AbelianVarietyLattice.lean) → [UniformBounds/Main](../Main.lean) |
 | AndrePinkZannier | 3 | [Markings/BlockSum](BlockSum.lean) → [AndrePinkZannier/BlockSumThetaConstants](../AndrePinkZannier/BlockSumThetaConstants.lean) |
 | RelativeStatements.lean | 1 | [Markings/BlockSum](BlockSum.lean) → [UniformBounds/RelativeStatements](../RelativeStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,50 @@ One exit from this directory is [Lemmas](Lemmas.lean), imported by [Effective/Po
 
 [Bound/Lemmas](Lemmas.lean) → [PolynomialBounds/CramerTangentVector](../../../HeightInequalities/Effective/PolynomialBounds/CramerTangentVector.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Lemmas.lean](Lemmas.lean#L120) at line 120
+## Statement of `le_jump`
 
-~~~lean
-theorem boundLaws : BoundLaws := fun _ h =>
-~~~
+In this directory, [Bound.Lemmas](Lemmas.lean#L74) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( h : \mathsf{Good} \thinspace G )$
+
+- $( b : \mathbb{N} )$
+
+The conclusion is
+
+$$
+G \thinspace b \le \mathsf{jump} \thinspace G \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_jump
+    (h : Good G)
+    (b : ℕ) :
+    G b ≤ jump G b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Bound"]
+    m1["Lemmas"]
+    m2["CramerTangentVector"]
+    m3["MergingPlacesBound"]
+    m4["StagesAlgebraBound"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Effective.Bound](../Bound.lean) · [Bound.Lemmas](Lemmas.lean) · [PolynomialBounds.CramerTangentVector](../../../HeightInequalities/Effective/PolynomialBounds/CramerTangentVector.lean) · [AlgebraicPoints.MergingPlacesBound](../../../HeightInequalities/AlgebraicPoints/MergingPlacesBound.lean) · [AlgebraicPoints.StagesAlgebraBound](../../../HeightInequalities/AlgebraicPoints/StagesAlgebraBound.lean)
 
 ## Files here
 
@@ -47,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeightInequalities | 8 | [Bound/Lemmas](Lemmas.lean) → [PolynomialBounds/CramerTangentVector](../../../HeightInequalities/Effective/PolynomialBounds/CramerTangentVector.lean) |
 | Assembly.lean | 1 | [Bound/Lemmas](Lemmas.lean) → [Effective/Assembly](../Assembly.lean) |
 | StrongLangVojta | 1 | [Bound/Lemmas](Lemmas.lean) → [ExplicitBounds/RootHeight](../../StrongLangVojta/ExplicitBounds/RootHeight.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

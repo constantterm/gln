@@ -16,17 +16,51 @@ One exit from this directory is [StabilityConditions](StabilityConditions.lean),
 
 [Sheaf/StabilityConditions](StabilityConditions.lean) → [Toric/PositiveRank](../Toric/PositiveRank.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [StabilityConditions.lean](StabilityConditions.lean#L130) at line 130
+## Statement of `Turn.exists_inv`
 
-~~~lean
-theorem flat (l : |a| ≤ s.v) : Flat (polar X n) m m ((G.view z L k).rank a) := by
-~~~
+In this directory, [Sheaf.ComplexMapSubspace](ComplexMapSubspace.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Free.lean](Free.lean#L158) at line 158
+- $\lbrace r \rbrace$
 
-~~~lean
-theorem exists_sections (E : FiniteComplexes X R) (b : X.G) : ∃ (n : ℕ) (p : sheaf R (Fin n) b ⟶ E), ∀ {F} (g : E ⟶ F), p ≫ g = 0 → Cx.hrank g.hom (-b) 0 = 0 := by
-~~~
+- $( t : \mathsf{Turn} \thinspace r )$
+
+- $( j )$
+
+The conclusion is
+
+$$
+\exists q , t . t \thinspace ( . X \thinspace j \cdot q ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Turn.exists_inv
+    {r}
+    (t : Turn r)
+    (j) :
+    ∃ q, t.t (.X j * q) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TranslatedSections"]
+    m1["ComplexMapSubspace"]
+    m2["Main"]
+    m3["Formula"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Sheaf.TranslatedSections](TranslatedSections.lean) · [Sheaf.ComplexMapSubspace](ComplexMapSubspace.lean) · [Toric.Main](../Toric/Main.lean) · [Sheaf.Formula](Formula.lean)
 
 ## Files here
 
@@ -67,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Cut | 1 | [Sheaf/LocalOperators](LocalOperators.lean) → [Cut/UntranslatedCut](../Cut/UntranslatedCut.lean) |
 | Toric | 1 | [Sheaf/StabilityConditions](StabilityConditions.lean) → [Toric/PositiveRank](../Toric/PositiveRank.lean) |
 | Translation | 1 | [Sheaf/Free](Free.lean) → [Translation/TranslatedBundle](../Translation/TranslatedBundle.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [SublatticeSaturation](SublatticeSaturation.lean
 
 [Volume/SublatticeSaturation](SublatticeSaturation.lean) → [CurveFibres/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [SublatticeSaturation.lean](SublatticeSaturation.lean#L37) at line 37
+## Statement of `deg_bot_top_fin`
 
-~~~lean
-theorem barBasics : BarBasics := fun A ℓ _ _ _ _ t S =>
-~~~
+In this directory, [Volume.TrivialDegrees](TrivialDegrees.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TorsionScalar.lean](TorsionScalar.lean#L23) at line 23
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem tauAtSmul (bar : BarBasics) : TauAtSmul := by
-~~~
+The conclusion is
+
+$$
+A . \mathsf{dg} . \mathsf{deg} \thinspace ( \bot : A . M . \mathsf{Sub} \thinspace ( \mathsf{Fin} \thinspace n ) ) = 0 \land A . \mathsf{dg} . \mathsf{deg} \thinspace ( \top : A . M . \mathsf{Sub} \thinspace ( \mathsf{Fin} \thinspace n ) ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deg_bot_top_fin
+    (n : ℕ) :
+    A.dg.deg (⊥ : A.M.Sub (Fin n)) = 0 ∧ A.dg.deg (⊤ : A.M.Sub (Fin n)) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["TrivialDegrees"]
+    m2["Main"]
+    m3["TwistedDivision"]
+    m4["LinearFormDivision"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Volume.Statement](Statement.lean) · [Volume.TrivialDegrees](TrivialDegrees.lean) · [CurveFibres.Main](../Main.lean) · [Fibre.TwistedDivision](../../../Additive/Fibre/TwistedDivision.lean) · [FibreInequalities.LinearFormDivision](../../FibreInequalities/LinearFormDivision.lean)
 
 ## Files here
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Additive | 4 | [Volume/SublatticeSaturation](SublatticeSaturation.lean) → [Fibre/TwistedDivision](../../../Additive/Fibre/TwistedDivision.lean) |
 | FibreInequalities | 4 | [Volume/SublatticeSaturation](SublatticeSaturation.lean) → [FibreInequalities/LinearFormDivision](../../FibreInequalities/LinearFormDivision.lean) |
 | VolumeBound.lean | 1 | [Volume/Statement](Statement.lean) → [CurveFibres/VolumeBound](../VolumeBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

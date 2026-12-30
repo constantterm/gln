@@ -16,11 +16,49 @@ One exit from this directory is [Defs](Defs.lean), imported by [AbsoluteGrothend
 
 [SenData/Defs](Defs.lean) → [HodgeTateWeightsFreeProP/Statement](../../HodgeTateWeightsFreeProP/Statement.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L13) at line 13
+## Statement of `pPowerRootOfP_ne`
 
-~~~lean
-abbrev inertiaCyclotomicCharVal (σ : padicInertiaSubgroup p) : ℤ_[p] := ((inertiaCyclotomicChar p σ : ℤ_[p]ˣ) : ℤ_[p])
-~~~
+In a related module on the import path, [KummerCocycle.Cocycle](../KummerCocycle/Cocycle.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( n : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\mathsf{pPowerRootOfP} \thinspace p \thinspace n \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pPowerRootOfP_ne
+    (n : ℕ) :
+    pPowerRootOfP p n ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Cocycle"]
+    m2["SenOperator<br/>Tilt.Statement"]
+    m3["HodgeTateGammaModules"]
+    m4["HodgeTateWeights<br/>FreeProP.Statement"]
+    m5["SenOperatorModule"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[SenData.Defs](Defs.lean) · [KummerCocycle.Cocycle](../KummerCocycle/Cocycle.lean) · [SenOperatorTilt.Statement](../../SenOperatorRankOne/SenOperatorTilt/Statement.lean) · [Statements.HodgeTateGammaModules](../../SenOperatorRankOne/Statements/HodgeTateGammaModules.lean) · [HodgeTateWeightsFreeProP.Statement](../../HodgeTateWeightsFreeProP/Statement.lean) · [SenDataFromTilt.SenOperatorModule](../SenOperatorModule.lean)
 
 ## Files here
 
@@ -49,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CharacteristicP | 1 | [SenData/Defs](Defs.lean) → [CharacteristicP/Statement](../CharacteristicP/Statement.lean) |
 | FormalGroupOperator | 1 | [SenData/Defs](Defs.lean) → [Action/Semilinear](../FormalGroupOperator/Action/Semilinear.lean) |
 | HodgeTateJets | 1 | [SenData/Defs](Defs.lean) → [HodgeTateJets/Statement](../HodgeTateJets/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

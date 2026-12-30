@@ -16,17 +16,50 @@ One exit from this directory is [Defs](Defs.lean), imported by [Legs/Points/Heig
 
 [Models/Defs](Defs.lean) → [Points/HeightsAndCongruences](../Points/HeightsAndCongruences.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L27) at line 27
+## Statement of `config_move`
 
-~~~lean
-@[simp] theorem mem_smul {γ : GalQ} {x} : x ∈ (γ • P).ideal ↔ γ⁻¹ • x ∈ P.ideal := .rfl
-~~~
+In this directory, [Models.LiouvilleInequality](LiouvilleInequality.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TensorProducts.lean](TensorProducts.lean#L90) at line 90
+- $( I : \mathsf{Model} \thinspace L \thinspace \alpha )$
 
-~~~lean
-theorem IsPoint.tensor {x : β → GalQ → ℝ → Config L α} (h : ∀ b, IsPoint W (x b)) (p : α' → β × α) : IsPoint W fun γ t => (Config.tensor (x · γ t)).comap p where
-~~~
+- $( g )$
+
+The conclusion is
+
+$$
+( I . \mathsf{move} \thinspace g ) . \mathsf{config} = I . \mathsf{config} . \mathsf{move} \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem config_move
+    (I : Model L α)
+    (g) :
+    (I.move g).config = I.config.move g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["LiouvilleInequality"]
+    m2["Liouville"]
+    m3["Ultraproduct"]
+    m4["TensorProducts"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Models.Defs](Defs.lean) · [Models.LiouvilleInequality](LiouvilleInequality.lean) · [Reductions.Liouville](../../../Foundations/Motives/Reductions/Liouville.lean) · [RichFields.Ultraproduct](../../../MaassForms/RichFields/Ultraproduct.lean) · [Models.TensorProducts](TensorProducts.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Places | 1 | [Models/Defs](Defs.lean) → [Places/AlgebraicIntegerPrimes](../Places/AlgebraicIntegerPrimes.lean) |
 | Points | 1 | [Models/Defs](Defs.lean) → [Points/HeightsAndCongruences](../Points/HeightsAndCongruences.lean) |
 | ReciprocityLaw | 1 | [Models/TensorProducts](TensorProducts.lean) → [ReciprocityLaw/WeilGroupConjugates](../ReciprocityLaw/WeilGroupConjugates.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

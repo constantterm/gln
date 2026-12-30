@@ -16,17 +16,54 @@ One exit from this directory is [ShortCells](ShortCells.lean), imported by [Gene
 
 [Cells/ShortCells](ShortCells.lean) → [CellTests/Main](../../GenericPrime/CellTests/Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ShortCells.lean](ShortCells.lean#L129) at line 129
+## Statement of `le_level`
 
-~~~lean
-theorem IsBoundedTestFunction.truncatedHeightBoundPrice_cellFlag {C w : ℕ} {Q ξ h ℓ σ b : ℝ} {τ : Z → L.SubspaceFlag} (k : IsBoundedTestFunction P C Q ξ τ) (c : CellIn P.IsSubspaceOfW τ) (n : ∀ z, ‖τ z‖…
-~~~
+In this directory, [Cells.LongCells](LongCells.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LongCells.lean](LongCells.lean#L96) at line 96
+- $( h : k . \mathsf{IsLong} \thinspace n \thinspace Q )$
 
-~~~lean
-theorem mark_bound_of_stepwise {r : Z → Z} (m : Mark P) (c : HasCells P r K) (s : Stepwise r) (k : 0 ≤ K) (Φ : Z → L.SubspaceFlag) (n : ∀ z, (Φ z).In P.ConstW)
-~~~
+- $( c : k . \mathsf{cap} \in \mathsf{Ioc} \thinspace 0 \thinspace ( n : \mathbb{R} ) )$
+
+- $( \mathsf{two} : 2 \le n )$
+
+- $( q : 0 \le Q )$
+
+The conclusion is
+
+$$
+Q \le 4 \cdot n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_level
+    (h : k.IsLong n Q)
+    (c : k.cap ∈ Ioc 0 (n : ℝ))
+    (two : 2 ≤ n)
+    (q : 0 ≤ Q) :
+    Q ≤ 4 * n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ShortCells"]
+    m1["LongCells"]
+    m2["MarkedCombs"]
+    m3["RepresentationMarks"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Cells.ShortCells](ShortCells.lean) · [Cells.LongCells](LongCells.lean) · [IsolatedValues.MarkedCombs](../MarkedCombs.lean) · [IsolatedValues.RepresentationMarks](../RepresentationMarks.lean)
 
 ## Files here
 
@@ -58,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DitheredDigits | 1 | [Cells/ShortCells](ShortCells.lean) → [DitheredDigits/Probes](../DitheredDigits/Probes.lean) |
 | GenericPrime | 1 | [Cells/ShortCells](ShortCells.lean) → [CellTests/Main](../../GenericPrime/CellTests/Main.lean) |
 | RepresentationMarks.lean | 1 | [Cells/LongCells](LongCells.lean) → [IsolatedValues/RepresentationMarks](../RepresentationMarks.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

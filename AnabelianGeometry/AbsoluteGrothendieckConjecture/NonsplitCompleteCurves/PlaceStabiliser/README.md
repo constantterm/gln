@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [PlaceStabiliser/Main](Main.lean) → [NonsplitCompleteCurves/LocalTheorem](../LocalTheorem.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L82) at line 82
+## Statement of `sk_inl_closure`
 
-~~~lean
-theorem sk_main (p : ℕ) [Fact p.Prime] (hG : GaloisTheoryStatement p) : Sec_Cut p := by
-~~~
+In this directory, [PlaceStabiliser.CrossedProductTopology](CrossedProductTopology.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PlacesOfTower.lean](PlacesOfTower.lean#L86) at line 86
+- $\lbrace l : X . F \rbrace$
 
-~~~lean
-theorem sk_keeper (hG : GaloisTheoryStatement p) (T : Pre0 A) (O : Place (Qb p) T.KK) :
-~~~
+- $( \mathsf{hl} : \mathsf{CrossedProduct} . \mathsf{inl} \thinspace l \in \mathsf{closure} \thinspace ( T . E : \mathsf{Set} \thinspace ( \mathsf{CrossedProduct} \thinspace A ) ) )$
+
+The conclusion is
+
+$$
+l \in T . D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sk_inl_closure
+    {l : X.F}
+    (hl : CrossedProduct.inl l ∈ closure (T.E : Set (CrossedProduct A))) :
+    l ∈ T.D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.Nonsplit<br/>CompleteCurves.PlaceStabiliser.CrossedProductTopology"]
+    m2["PlacesOfTower"]
+    m3["Compactness"]
+    m4["AtEveryPrime.AbsoluteGrothendieckConjecture.Nonsplit<br/>CompleteCurves.PlaceStabiliser.CrossedProductTopology"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[CompleteCurveTowers.Defs](../CrossedProductTowers/CompleteCurveTowers/Defs.lean) · [PlaceStabiliser.CrossedProductTopology](CrossedProductTopology.lean) · [PlaceStabiliser.PlacesOfTower](PlacesOfTower.lean) · [CrossedProducts.Compactness](../../HomologyCharacter/ClosedSurfaceGroups/CrossedProducts/Compactness.lean) · [PlaceStabiliser.CrossedProductTopology](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/NonsplitCompleteCurves/PlaceStabiliser/CrossedProductTopology.lean)
 
 ## Files here
 
@@ -56,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 3 | [PlaceStabiliser/Main](Main.lean) → [PlaceStabiliser/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/NonsplitCompleteCurves/PlaceStabiliser/Main.lean) |
 | HomologyCharacter | 3 | [PlaceStabiliser/Main](Main.lean) → [CrossedProducts/ContinuousSection](../../HomologyCharacter/ClosedSurfaceGroups/CrossedProducts/ContinuousSection.lean) |
 | LocalTheorem.lean | 1 | [PlaceStabiliser/Main](Main.lean) → [NonsplitCompleteCurves/LocalTheorem](../LocalTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

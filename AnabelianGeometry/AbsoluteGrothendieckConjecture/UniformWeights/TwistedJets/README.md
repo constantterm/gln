@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [TwistedJets/Main](Main.lean) → [UniformWeights/MarkedGroups](../MarkedGroups.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L153) at line 153
+## Statement of `j2_free`
 
-~~~lean
-theorem j2_all : AllMarkedFromHodgeTateJets p := j2_all_main p
-~~~
+In this directory, [TwistedJets.FreeRank](FreeRank.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MarkedGroups.lean](MarkedGroups.lean#L11) at line 11
+- $\lbrace g \thinspace m : \mathbb{N} \rbrace$
 
-~~~lean
-theorem j2_all_main : AllMarkedFromHodgeTateJets p := by
-~~~
+- $( \alpha \thinspace \beta : \mathsf{Fin} \thinspace g \to F )$
+
+- $( x : \mathsf{Fin} \thinspace ( m + 1 ) \to F )$
+
+- $( h : \mathsf{MarkSys} \thinspace p \thinspace \alpha \thinspace \beta \thinspace x )$
+
+The conclusion is
+
+$$
+\exists ( R : \mathbb{N} ) \thinspace ( b : \mathsf{Fin} \thinspace R \to ( \top : \mathsf{Subgroup} \thinspace F ) ) , 2 \le R \land \mathsf{FreeSys} \thinspace p \thinspace \top \thinspace R \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem j2_free
+    {g m : ℕ}
+    (α β : Fin g → F)
+    (x : Fin (m + 1) → F)
+    (h : MarkSys p α β x) :
+    ∃ (R : ℕ) (b : Fin R → (⊤ : Subgroup F)), 2 ≤ R ∧ FreeSys p ⊤ R b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MarkedSystems"]
+    m1["FreeRank"]
+    m2["HodgeTateJetStatements"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[EquivariantQuotient.MarkedSystems](../../GenusZeroAndOpenSubgroups/EquivariantQuotient/MarkedSystems.lean) · [TwistedJets.FreeRank](FreeRank.lean) · [UniformWeights.HodgeTateJetStatements](../HodgeTateJetStatements.lean) · [TwistedJets.Main](Main.lean)
 
 ## Files here
 
@@ -59,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MarkedGroups.lean | 1 | [TwistedJets/Main](Main.lean) → [UniformWeights/MarkedGroups](../MarkedGroups.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

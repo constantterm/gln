@@ -16,17 +16,54 @@ One exit from this directory is [AbelianSchemeModel](AbelianSchemeModel.lean), i
 
 [ProjectiveModels/AbelianSchemeModel](AbelianSchemeModel.lean) → [InAbelianSchemes/Main](../../Curves/InAbelianSchemes/Main.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AbelianSchemeModel.lean](AbelianSchemeModel.lean#L11) at line 11
+## Statement of `exists_dehomogenisation_eq`
 
-~~~lean
-theorem wModel_of : WModel := fun _ _ _ _ _ _ _ X j G hg hj =>
-~~~
+In this directory, [ProjectiveModels.DefiningForms](DefiningForms.lean#L59) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DefiningForms.lean](DefiningForms.lean#L142) at line 142
+- $( i : \mathsf{Fin} \thinspace ( n + 1 ) )$
 
-~~~lean
-theorem wCuts_of (h : VersalFamily.LCoords) : ClosedSubschemeCutOutByForms := by
-~~~
+$$
+( a : \mathbf{N1}_{2} \thinspace R \thinspace n \thinspace i )
+$$
+
+Here $\mathbf{N1}$ denotes `AffineChartRing`.
+
+The conclusion is
+
+$$
+\exists ( k : \mathbb{N} ) \thinspace ( F : \mathsf{MvPolynomial} \thinspace ( \mathsf{Fin} \thinspace ( n + 1 ) ) \thinspace R ) , F . \mathsf{IsHomogeneous} \thinspace k \land \mathsf{dehomogenize}_{3} \thinspace i \thinspace F = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_dehomogenisation_eq
+    (i : Fin (n + 1))
+    (a : AffineChartRing₂ R n i) :
+    ∃ (k : ℕ) (F : MvPolynomial (Fin (n + 1)) R), F.IsHomogeneous k ∧ dehomogenize₃ i F = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["DefiningForms"]
+    m2["HomogeneousCoordinates"]
+    m3["ProjectiveOpenSets"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ProjectiveModels.Defs](Defs.lean) · [ProjectiveModels.DefiningForms](DefiningForms.lean) · [VersalFamily.HomogeneousCoordinates](../../Families/VersalFamily/HomogeneousCoordinates.lean) · [VersalFamily.ProjectiveOpenSets](../../Families/VersalFamily/ProjectiveOpenSets.lean) · [InAbelianSchemes.Main](../../Curves/InAbelianSchemes/Main.lean)
 
 ## Files here
 
@@ -64,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Curves | 4 | [ProjectiveModels/AbelianSchemeModel](AbelianSchemeModel.lean) → [InAbelianSchemes/Main](../../Curves/InAbelianSchemes/Main.lean) |
 | Assembly | 1 | [ProjectiveModels/Defs](Defs.lean) → [MainTheorems/FirstOfSecondHypotheses](../../Assembly/MainTheorems/FirstOfSecondHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

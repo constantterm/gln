@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [SenDataFromTilt/
 
 [SolvableQuotient/Main](Main.lean) → [FieldOfNorms/TiltFaithfulness](../FieldOfNorms/TiltFaithfulness.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L26) at line 26
+## Statement of `existsSolvableQuotient_holds`
 
-~~~lean
-theorem existsSolvableQuotient_holds (p : ℕ) [Fact p.Prime] : AbsoluteGrothendieck.SenDataFromTilt.FieldOfNormsFaithful.existsSolvableQuotient p := by
-~~~
+In this directory, [SolvableQuotient.Main](Main.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RamificationFiltration.lean](RamificationFiltration.lean#L168) at line 168
+- $( p : \mathbb{N} )$
 
-~~~lean
-theorem exists_solvable_chain_of_finite_orbit (hiso : ∀ (g : G) (x : F), ‖g • x‖ = ‖x‖) (H : Subgroup G) (v : F)
-~~~
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+Here $\mathbf{N1}$ denotes `AbsoluteGrothendieck`, $\mathbf{N2}$ denotes `SenDataFromTilt`, $\mathbf{N3}$ denotes `FieldOfNormsFaithful`, $\mathbf{N4}$ denotes `existsSolvableQuotient`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathbf{N2} . \mathbf{N3} . \mathbf{N4} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem existsSolvableQuotient_holds
+    (p : ℕ)
+    [Fact p.Prime] :
+    AbsoluteGrothendieck.SenDataFromTilt.FieldOfNormsFaithful.existsSolvableQuotient p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RamificationFiltration"]
+    m1["Main"]
+    m2["OpenSubgroups"]
+    m3["GaloisPreliminaries"]
+    m4["TiltFaithfulness"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SolvableQuotient.RamificationFiltration](RamificationFiltration.lean) · [SolvableQuotient.Main](Main.lean) · [StableExtensions.OpenSubgroups](../../PadicGaloisTowers/StableExtensions/OpenSubgroups.lean) · [RankOneLeafTheorem.GaloisPreliminaries](../../PadicGaloisTowers/RankOneLeafTheorem/GaloisPreliminaries.lean) · [FieldOfNorms.TiltFaithfulness](../FieldOfNorms/TiltFaithfulness.lean)
 
 ## Files here
 
@@ -53,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FieldOfNorms | 1 | [SolvableQuotient/Main](Main.lean) → [FieldOfNorms/TiltFaithfulness](../FieldOfNorms/TiltFaithfulness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

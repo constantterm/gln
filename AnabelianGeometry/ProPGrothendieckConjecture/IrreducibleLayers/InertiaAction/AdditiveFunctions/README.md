@@ -16,17 +16,47 @@ One exit from this directory is [Bound](Bound.lean), imported by [GroupAlgebraFi
 
 [AdditiveFunctions/Bound](Bound.lean) → [Congruence/InvariantLine](../../../VirtuallySolubleAction/GroupAlgebraFiltration/Congruence/InvariantLine.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Bound.lean](Bound.lean#L157) at line 157
+## Statement of `exists_stable_openNormalSubgroup_le`
 
-~~~lean
-theorem tripodOperatorBound_of : ProPGrothendieck.IR.J2.TripodTreeStatement → ProPGrothendieck.IR.J2.TripodOperatorBound := by
-~~~
+In this directory, [AdditiveFunctions.FiniteModule](FiniteModule.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ActionOnConstants.lean](ActionOnConstants.lean#L43) at line 43
+- $( N : \mathbf{N1} \thinspace Y . T )$
 
-~~~lean
-theorem eq_of (dk : ProPGrothendieck.IR.J2.DK) : ProPGrothendieck.IR.J2.MomentIntegralInertiaEquivariant := by
-~~~
+Here $\mathbf{N1}$ denotes `OpenNormalSubgroup`.
+
+The conclusion is
+
+$$
+\exists N^{\prime} : \mathbf{N1} \thinspace Y . T , \forall y \in N^{\prime} , y \in N \land \forall e , Y . \tau \thinspace e \thinspace y \in N^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_stable_openNormalSubgroup_le
+    (N : OpenNormalSubgroup Y.T) :
+    ∃ N' : OpenNormalSubgroup Y.T, ∀ y ∈ N', y ∈ N ∧ ∀ e, Y.τ e y ∈ N'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SenOperator"]
+    m1["FiniteModule"]
+    m2["Tripod"]
+    m3["Part04"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SenTheory.SenOperator](../../../SurfaceGroupActions/RepresentationDeformations/SenTheory/SenOperator.lean) · [AdditiveFunctions.FiniteModule](FiniteModule.lean) · [Statements.Tripod](../Statements/Tripod.lean) · [Assembly.Part04](../Assembly/Part04.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 6 | [AdditiveFunctions/ActionOnConstants](ActionOnConstants.lean) → [Assembly/Part04](../Assembly/Part04.lean) |
 | VirtuallySolubleAction | 1 | [AdditiveFunctions/Bound](Bound.lean) → [Congruence/InvariantLine](../../../VirtuallySolubleAction/GroupAlgebraFiltration/Congruence/InvariantLine.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [WeightOneEigenvectors](WeightOneEigenvectors.le
 
 [Transfer/WeightOneEigenvectors](WeightOneEigenvectors.lean) → [InnerNilpotentPart/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [WeightOneEigenvectors.lean](WeightOneEigenvectors.lean#L10) at line 10
+## Statement of `normBoundOnLevel_holds_atEveryPrime`
 
-~~~lean
-theorem orthogonalWeightOneEigenvectors_of_traceFromLevel_atEveryPrime (hBAS : BasicProperties₂AtEveryPrime p) (hsurfaceSubgroups : OpenSubgroupSurfaceQuotientAtEveryPrime p) (hLEV : LevelPropertiesAtEv…
-~~~
+In this directory, [Transfer.NormBound](NormBound.lean#L16) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L121) at line 121
+Here $\mathbf{N1}$ denotes `NormBoundOnLevelAtEveryPrime`.
 
-~~~lean
-theorem traceFromLevel_of_openSubgroupsAreSurfaceGroups_atEveryPrime (hsurfaceSubgroups : OpenSubgroupSurfaceQuotientAtEveryPrime p) : TransferPropertiesAtEveryPrime p := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem normBoundOnLevel_holds_atEveryPrime :
+    NormBoundOnLevelAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.InnerNilpotentPart.Transfer.NormBound"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>InnerNilpotentPart.Transfer.NormBound"]
+    m2["Main"]
+    m3["ClosedGroupHomomorphisms"]
+    m4["AuxiliaryTheorems"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Transfer.NormBound](../../../../AbsoluteGrothendieckConjecture/InnerNilpotentPart/Transfer/NormBound.lean) · [Transfer.NormBound](NormBound.lean) · [PolynomialDifferences.Main](../../FirstOrderJets/PolynomialDifferences/Main.lean) · [CuspidalHomomorphisms.ClosedGroupHomomorphisms](../../FirstOrderJets/CuspidalHomomorphisms/ClosedGroupHomomorphisms.lean) · [InnerNilpotentPart.AuxiliaryTheorems](../AuxiliaryTheorems.lean)
 
 ## Files here
 
@@ -56,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AuxiliaryTheorems.lean | 2 | [Transfer/Main](Main.lean) → [InnerNilpotentPart/AuxiliaryTheorems](../AuxiliaryTheorems.lean) |
 | Main.lean | 1 | [Transfer/WeightOneEigenvectors](WeightOneEigenvectors.lean) → [InnerNilpotentPart/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

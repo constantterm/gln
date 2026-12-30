@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [SteinbergRankThr
 
 [ReaderField/Main](Main.lean) → [Frames/Lamination](../Lamination.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `CMPoint.toLam_point`
 
-~~~lean
-@[simps toSymmetries] def setting (h : R.symmetries.Generates) : R.v.Setting W.pairs := ⟨R.symmetries, R.values, R.still, h⟩
-~~~
+In this directory, [ReaderField.GenericTranslates](GenericTranslates.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Existence.lean](Existence.lean#L9) at line 9
+- $( x : \mathsf{Special} )$
 
-~~~lean
-theorem Origin.HasLabels.eventually_nonempty_rational_readers [Datum] {O : Origin} [Sheaves O.L] [Places O.L] (h : O.HasLabels) (S : O.Stretch) {𝒱 : Ultrafilter ℕ}
-~~~
+The conclusion is
+
+$$
+\mathsf{toLam} \thinspace x . \mathsf{point} = \mathsf{Lam} . \mathsf{point} \thinspace x . \mathsf{pt}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem CMPoint.toLam_point
+    (x : Special) :
+    toLam x.point = Lam.point x.pt
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Connected"]
+    m1["GenericTranslates"]
+    m2["IndependentCells"]
+    m3["ScarceSets"]
+    m4["Defs"]
+    m5["Lamination"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ReaderField.Connected](Connected.lean) · [ReaderField.GenericTranslates](GenericTranslates.lean) · [GenericTranslates.IndependentCells](GenericTranslates/IndependentCells.lean) · [GenericTranslates.ScarceSets](GenericTranslates/ScarceSets.lean) · [ReaderField.Defs](Defs.lean) · [Rotations.Lamination](../ThickPoints/Rotations/Lamination.lean)
 
 ## Subdirectories
 
@@ -75,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PolynomialGrowth | 2 | [ReaderField/Symmetries](Symmetries.lean) → [PolynomialGrowth/LeafwiseHolderContinuity](../PolynomialGrowth/LeafwiseHolderContinuity.lean) |
 | Separation | 2 | [ReaderField/Main](Main.lean) → [Model/Main](../../Separation/SpecialFibre/Polynomials/Model/Main.lean) |
 | ApproximateRationality.lean | 1 | [ReaderField/Main](Main.lean) → [Frames/ApproximateRationality](../ApproximateRationality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

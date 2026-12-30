@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [GaussianModel/Fi
 
 [Classical/Main](Main.lean) → [FiniteCovers/MainTheoremPart03](../../MainTheoremPart03.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L29) at line 29
+## Statement of `exists_residue`
 
-~~~lean
-theorem holomorphicForms (artin : ArtinAtEveryPrime) (galois : GaloisRepresentations) : HolomorphicForms := fun N n k l χ f a h => by
-~~~
+In this directory, [Classical.ResidueStrongApproximation](ResidueStrongApproximation.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClassicalAdelicCorrespondence.lean](ClassicalAdelicCorrespondence.lean#L25) at line 25
+- $( h : x \in \mathsf{integral} \thinspace \mathbb{Q} )$
 
-~~~lean
-theorem examples : Examples where
-~~~
+The conclusion is
+
+$$
+\exists n : \mathbb{Z} , x - n \in \mathsf{multiples} \thinspace \mathbb{Q} \thinspace N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_residue
+    (h : x ∈ integral ℚ) :
+    ∃ n : ℤ, x - n ∈ multiples ℚ N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["ResidueStrong<br/>Approximation"]
+    m2["LevelOneMaass<br/>Forms.AdelicLift"]
+    m3["Classical.AdelicLift"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Classical.Defs](Defs.lean) · [Classical.ResidueStrongApproximation](ResidueStrongApproximation.lean) · [LevelOneMaassForms.AdelicLift](../../../RankTwo/Automorphic/LevelOneMaassForms/AdelicLift.lean) · [Classical.AdelicLift](AdelicLift.lean)
 
 ## Files here
 
@@ -68,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 4 | [Classical/ClassicalAdelicCorrespondence](ClassicalAdelicCorrespondence.lean) → [Examples/Steps](../../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/Examples/Steps.lean) |
 | MainTheoremPart01.lean | 1 | [Classical/ClassicalAdelicCorrespondence](ClassicalAdelicCorrespondence.lean) → [FiniteCovers/MainTheoremPart01](../../MainTheoremPart01.lean) |
 | MainTheoremPart03.lean | 1 | [Classical/Main](Main.lean) → [FiniteCovers/MainTheoremPart03](../../MainTheoremPart03.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

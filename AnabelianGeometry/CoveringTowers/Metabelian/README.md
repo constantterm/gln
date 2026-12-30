@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [AnabelianGeometr
 
 [Metabelian/Main](Main.lean) → [CoveringTowers/Main](../Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L24) at line 24
+## Statement of `exists_eq_blockVector`
 
-~~~lean
-theorem metabelianTheorem : MetabelianTheorem := by
-~~~
+In this directory, [Metabelian.Block](Block.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Uniqueness.lean](Uniqueness.lean#L124) at line 124
+- $( v : \mathsf{Index} \thinspace ( n + 1 ) \to R )$
 
-~~~lean
-theorem isomorphic_of_agree (h : Standing ρ X)
-~~~
+The conclusion is
+
+$$
+\exists s \thinspace w , v = \mathsf{blockVector} \thinspace s \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eq_blockVector
+    (v : Index (n + 1) → R) :
+    ∃ s w, v = blockVector s w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Block"]
+    m2["Symplectic"]
+    m3["Basic"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Metabelian.Defs](Defs.lean) · [Metabelian.Block](Block.lean) · [First.Symplectic](../First/Symplectic.lean) · [Metabelian.Basic](Basic.lean)
 
 ## Files here
 
@@ -92,5 +120,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Forms | 1 | [Metabelian/Main](Main.lean) → [Forms/Conclusion](../Forms/Conclusion.lean) |
 | Main.lean | 1 | [Metabelian/Main](Main.lean) → [CoveringTowers/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

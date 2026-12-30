@@ -16,17 +16,56 @@ One exit from this directory is [Completions](Completions.lean), imported by [As
 
 [FieldTransport/Completions](Completions.lean) → [CuspForms/Main](../../Assembly/CuspForms/Main.lean) → [Conclusions/Automorphy](../../../../Reciprocity/FontaineMazur/Conclusions/Automorphy.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Completions.lean](Completions.lean#L286) at line 286
+## Statement of `localTemperedCondition_iff_of_rel`
 
-~~~lean
-theorem t3u : T3u := fun k K _ _ _ _ σ H y ⟨v, hv⟩ => by
-~~~
+In this directory, [FieldTransport.Clauses](Clauses.lean#L91) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NumberFieldModels.lean](NumberFieldModels.lean#L81) at line 81
+- $\lbrace x : \mathsf{UC} \thinspace k \rbrace$
 
-~~~lean
-theorem mod : Mod := ⟨ClauseTransportFieldIso.mod1, fun F K L _ _ _ _ _ _ _ _ _ _ _ _ hs => by
-~~~
+- $\lbrace y : \mathsf{UC} \thinspace K \rbrace$
+
+- $( r : \mathsf{Rel} \thinspace \sigma \thinspace a \thinspace x \thinspace y )$
+
+- $( v : \mathsf{Pl} \thinspace K )$
+
+The conclusion is
+
+$$
+\mathsf{TpV} \thinspace x \thinspace ( a \thinspace v ) \leftrightarrow \mathsf{TpV} \thinspace y \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem localTemperedCondition_iff_of_rel
+    {x : UC k}
+    {y : UC K}
+    (r : Rel σ a x y)
+    (v : Pl K) :
+    TpV x (a v) ↔ TpV y v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SatakeForm"]
+    m1["Clauses"]
+    m2["Completions"]
+    m3["NumberFieldModels"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[CuspForms.SatakeForm](../../Statements/CuspForms/SatakeForm.lean) · [FieldTransport.Clauses](Clauses.lean) · [FieldTransport.Completions](Completions.lean) · [FieldTransport.NumberFieldModels](NumberFieldModels.lean) · [Cuspidality.Main](../../../Statements/AutomorphicForms/Cuspidality/Main.lean)
 
 ## Files here
 
@@ -63,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinConjecture | 7 | [FieldTransport/Completions](Completions.lean) → [MainTheorems/RationalsInducible](../../../../ArtinConjecture/GaloisFields/Assembly/MainTheorems/RationalsInducible.lean) |
 | Assembly | 5 | [FieldTransport/Completions](Completions.lean) → [CuspForms/Main](../../Assembly/CuspForms/Main.lean) |
 | GaloisRepresentations | 4 | [FieldTransport/Completions](Completions.lean) → [ConjugateSelfDual/NonSplitPlaces](../../GaloisRepresentations/ConjugateSelfDual/NonSplitPlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

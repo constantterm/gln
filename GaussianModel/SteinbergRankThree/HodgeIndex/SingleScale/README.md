@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [IntersectionNumb
 
 [SingleScale/Main](Main.lean) → [RiemannRoch/Volume](../../Picard/Modules/IntersectionNumbers/RiemannRoch/Volume.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L64) at line 64
+## Statement of `exists_slope`
 
-~~~lean
-theorem bogomolov (sharp : V.IsSharp) (tame : V.IsTame) (x : V.Finite X) {η u L : ℝ} (n : 0 < η) (z : 0 < u) (l : 1 ≤ L) (e : 0 < ε) :
-~~~
+In this directory, [SingleScale.MeanRadius](MeanRadius.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StableHulls.lean](StableHulls.lean#L177) at line 177
+- $( z : 0 \le a )$
 
-~~~lean
-theorem Variety.IsSharp.eventually_hull_le [Complete Ω] (sharp : V.IsSharp) (tame : V.IsTame) {X : Sys Ω} (x : X.Over V.const V.field) (w : 0 < η)
-~~~
+The conclusion is
+
+$$
+\exists \sigma \in \mathsf{Icc} \thinspace ( 0 : \mathbb{R} ) \thinspace 1 , \forall b \ge 0 , h \thinspace b - h \thinspace a \le \sigma \cdot ( b - a )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_slope
+    (z : 0 ≤ a) :
+    ∃ σ ∈ Icc (0 : ℝ) 1, ∀ b ≥ 0, h b - h a ≤ σ * (b - a)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MeanComparison"]
+    m1["MeanRadius"]
+    m2["Concavity"]
+    m3["StableRadius"]
+    m4["RuzsaHullBounds"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Radius.MeanComparison](../../Frames/Degrees/Radius/MeanComparison.lean) · [SingleScale.MeanRadius](MeanRadius.lean) · [Powers.Concavity](../Volume/Powers/Concavity.lean) · [SingleScale.StableRadius](StableRadius.lean) · [SingleScale.RuzsaHullBounds](RuzsaHullBounds.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Frames | 2 | [SingleScale/Defs](Defs.lean) → [Degrees/Tame](../../Frames/Degrees/Tame.lean) |
 | Picard | 2 | [SingleScale/Main](Main.lean) → [RiemannRoch/Volume](../../Picard/Modules/IntersectionNumbers/RiemannRoch/Volume.lean) |
 | DimensionCount | 1 | [SingleScale/Main](Main.lean) → [DimensionCount/Bogomolov](../DimensionCount/Bogomolov.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [Existence](Existence.lean), imported by [Cover/
 
 [Sections/Existence](Existence.lean) → [Square/Dimension](../Square/Dimension.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L93) at line 93
+## Statement of `exists_chart`
 
-~~~lean
-theorem IsWeakCurve.exists_sections (hS : IsWeakCurve V d S) [IsSpace W] (t : Tensor E W T)
-~~~
+In this directory, [Sections.Conditions](Conditions.lean#L33) gives the following theorem. Section variables and instances remain in scope.
 
-From [UnevenVanishing.lean](UnevenVanishing.lean#L89) at line 89
+The conclusion is
 
-~~~lean
-theorem hasUnevenSubspaces {G : Ground Λ} (weak : HasWeakCurve G V) {Λ' : DepthSpace} {Δ : X.DepthLimit (fun _ => Λ) Λ'}
-~~~
+$$
+\exists C : \mathsf{Chart} \thinspace ( X . \mathsf{farDepths} \thinspace \Lambda ) \thinspace ( \mathsf{MeasureTheory} . \mathsf{volume} : \mathsf{MeasureTheory} . \mathsf{Measure} \thinspace ( \mathsf{Pt} \thinspace K ) ) , X . \mathsf{farDepth} \thinspace V = C
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_chart :
+    ∃ C : Chart (X.farDepths Λ) (MeasureTheory.volume : MeasureTheory.Measure (Pt K)), X.farDepth V = C
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Conditions"]
+    m2["LatticesInProducts"]
+    m3["ThinBumps"]
+    m4["LowFrequencyConditions"]
+    m5["RationalFamily"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[WeakCurve.Basic](../WeakCurve/Basic.lean) · [Sections.Conditions](Conditions.lean) · [Product.LatticesInProducts](../../Ground/Product/LatticesInProducts.lean) · [Divisor.ThinBumps](../Divisor/ThinBumps.lean) · [Sections.LowFrequencyConditions](LowFrequencyConditions.lean) · [Sheet.RationalFamily](../Sheet/RationalFamily.lean)
 
 ## Files here
 
@@ -63,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Product | 1 | [Sections/Existence](Existence.lean) → [Product/DiagonalExistence](../Product/DiagonalExistence.lean) |
 | Sheet | 1 | [Sections/Conditions](Conditions.lean) → [Sheet/RationalFamily](../Sheet/RationalFamily.lean) |
 | Square | 1 | [Sections/Existence](Existence.lean) → [Square/Dimension](../Square/Dimension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

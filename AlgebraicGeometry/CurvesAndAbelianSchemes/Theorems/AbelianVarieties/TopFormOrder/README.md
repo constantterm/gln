@@ -16,17 +16,52 @@ One exit from this directory is [NeronTopFormMapComposition](NeronTopFormMapComp
 
 [TopFormOrder/NeronTopFormMapComposition](NeronTopFormMapComposition.lean) → [RelativeGroupLaw/JacobianInvariantTopForm](../../Schemes/RelativeGroupLaw/JacobianInvariantTopForm.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [NeronTopFormMapComposition.lean](NeronTopFormMapComposition.lean#L97) at line 97
+## Statement of `addOrd_algebraMap_eq_zero_iff`
 
-~~~lean
-theorem NeronModelInfra.TopFormOrder.topFormMap_topFormMap
-~~~
+In this directory, [TopFormOrder.NeronIntegralTopForms](NeronIntegralTopForms.lean#L81) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NeronBasisTopFormGenerates.lean](NeronBasisTopFormGenerates.lean#L129) at line 129
+- $\lbrace x : O \rbrace$
 
-~~~lean
-theorem NeronModelInfra.TopFormOrder.topFormMap_iotaMulti_ne_zero_and_forall_exists_smul_eq
-~~~
+- $( \mathsf{hx} : x \ne 0 )$
+
+The conclusion is
+
+$$
+\mathsf{addOrd} \thinspace O \thinspace L \thinspace ( \mathsf{algebraMap} \thinspace O \thinspace L \thinspace x ) = 0 \leftrightarrow \mathsf{IsUnit} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma addOrd_algebraMap_eq_zero_iff
+    {x : O}
+    (hx : x ≠ 0) :
+    addOrd O L (algebraMap O L x) = 0 ↔ IsUnit x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["NeronIntegralTopForms"]
+    m2["TopFormOrder"]
+    m3["NeronOrderComparison"]
+    m4["MinimalComponentsExist"]
+    m5["TranslationExtension<br/>MinimalModel"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [TopFormOrder.NeronIntegralTopForms](NeronIntegralTopForms.lean) · [NeronModel.TopFormOrder](../../../Definitions/NeronModel/TopFormOrder.lean) · [TopFormOrder.NeronOrderComparison](NeronOrderComparison.lean) · [NeronModels.MinimalComponentsExist](../NeronModels/MinimalComponentsExist.lean) · [NeronModels.TranslationExtensionMinimalModel](../NeronModels/TranslationExtensionMinimalModel.lean)
 
 ## Files here
 
@@ -57,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | NeronModels | 13 | [TopFormOrder/NeronAdditiveOrder](NeronAdditiveOrder.lean) → [NeronModels/TranslationExtensionMinimalModel](../NeronModels/TranslationExtensionMinimalModel.lean) |
 | Schemes | 4 | [TopFormOrder/NeronTopFormMapComposition](NeronTopFormMapComposition.lean) → [RelativeGroupLaw/JacobianInvariantTopForm](../../Schemes/RelativeGroupLaw/JacobianInvariantTopForm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

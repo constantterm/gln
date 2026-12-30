@@ -16,17 +16,61 @@ One exit from this directory is [FrobeniusLift](FrobeniusLift.lean), imported by
 
 [ConstantExtensions/FrobeniusLift](FrobeniusLift.lean) → [Purity/Part07](../../GaloisRepresentations/Purity/Part07.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FrobeniusLift.lean](FrobeniusLift.lean#L12) at line 12
+## Statement of `constantExtensionSubfield_forall_isSeparable`
 
-~~~lean
-theorem exists_galois_frobenius_on_constSet (p : ℕ) (hp : p.Prime) (ka K : Type) [Field ka] [Finite ka] [CharP ka p]
-~~~
+In this directory, [ConstantExtensions.Separability](Separability.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FinitelyManyPlacesOver.lean](FinitelyManyPlacesOver.lean#L29) at line 29
+- $( p : \mathbb{N} )$
 
-~~~lean
-theorem cFDOverFinL_holds : PlacesOverFinite₂ := by
-~~~
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+- $( K : \mathsf{Type} )$
+
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $[ \mathsf{CharP} \thinspace K \thinspace p ]$
+
+Here $\mathbf{N1}$ denotes `constantExtensionSubfield`.
+
+The conclusion is
+
+$$
+\forall z \in \mathbf{N1} \thinspace p \thinspace K , \mathsf{IsSeparable} \thinspace K \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem constantExtensionSubfield_forall_isSeparable
+    (p : ℕ)
+    [Fact p.Prime]
+    (K : Type)
+    [Field K]
+    [CharP K p] :
+    ∀ z ∈ constantExtensionSubfield p K, IsSeparable K z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["Separability"]
+    m2["Defs"]
+    m3["ConstantField"]
+    m4["ConstantExtension"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[TameDescent.Statements](../../ClassFieldTheory/TameDescent/Statements.lean) · [ConstantExtensions.Separability](Separability.lean) · [ReciprocityTame.Defs](../../ClassFieldTheory/ReciprocityTame/Defs.lean) · [PPartGrowth.ConstantField](../../ClassFieldTheory/PPartGrowth/ConstantField.lean) · [PPartGrowth.ConstantExtension](../../ClassFieldTheory/PPartGrowth/ConstantExtension.lean)
 
 ## Files here
 
@@ -63,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ClassFieldTheory | 12 | [ConstantExtensions/FinitelyManyPlacesOver](FinitelyManyPlacesOver.lean) → [LocalNorms/Main](../../ClassFieldTheory/LocalNorms/Main.lean) |
 | GaloisRepresentations | 3 | [ConstantExtensions/FrobeniusLift](FrobeniusLift.lean) → [Purity/Part07](../../GaloisRepresentations/Purity/Part07.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

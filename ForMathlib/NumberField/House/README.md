@@ -16,17 +16,50 @@ One exit from this directory is [MeanLogNorm](MeanLogNorm.lean), imported by [Fo
 
 [House/MeanLogNorm](MeanLogNorm.lean) → [NumberField/Order](../Order.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [MeanLogNorm.lean](MeanLogNorm.lean#L67) at line 67
+## Statement of `house_le_iff_forall_infinitePlace`
 
-~~~lean
-theorem meanLogAbs_le_log_of_house_le {x : F} {q : ℝ} (hq : 1 ≤ q) (h : house x ≤ q) :
-~~~
+In this directory, [House.Bounds](Bounds.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SmallResidue.lean](SmallResidue.lean#L62) at line 62
+- $\lbrace x : K \rbrace$
 
-~~~lean
-theorem exists_toZModPow_smul_eq [IsGalois ℚ L] [DecidableEq Gal(L/ℚ)] (ω : Basis Gal(L/ℚ) ℤ (𝓞 L))
-~~~
+- $\lbrace C : \mathbb{R} \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{house} \thinspace x \le C \leftrightarrow \forall w : \mathsf{InfinitePlace} \thinspace K , w \thinspace x \le C
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem house_le_iff_forall_infinitePlace
+    {x : K}
+    {C : ℝ} :
+    house x ≤ C ↔ ∀ w : InfinitePlace K, w x ≤ C
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Determinant.Bounds"]
+    m1["House.Bounds"]
+    m2["SmallResidue"]
+    m3["Ball"]
+    m4["House"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Determinant.Bounds](../../LinearAlgebra/Determinant/Bounds.lean) · [House.Bounds](Bounds.lean) · [House.SmallResidue](SmallResidue.lean) · [House.Ball](Ball.lean) · [Height.House](../../Height/House.lean)
 
 ## Files here
 
@@ -64,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Height | 1 | [House/Bounds](Bounds.lean) → [Height/House](../../Height/House.lean) |
 | Order.lean | 1 | [House/MeanLogNorm](MeanLogNorm.lean) → [NumberField/Order](../Order.lean) |
 | Polynomial | 1 | [House/Bounds](Bounds.lean) → [ProjectiveLine/HermiteTrace](../../Polynomial/ProjectiveLine/HermiteTrace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

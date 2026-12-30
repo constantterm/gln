@@ -16,17 +16,46 @@ One exit from this directory is [NullSpace](NullSpace.lean), imported by [Picard
 
 [RootModule/NullSpace](NullSpace.lean) → [Modules/BundleProductRoots](../../BundleProductRoots.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [NullSpace.lean](NullSpace.lean#L64) at line 64
+## Statement of `Lower.exists_isCell`
 
-~~~lean
-theorem thin_nearlyInThickJets (c : IsCell S E) : ∃ C > (0 : ℝ), ∀ᶠ γ : Profile G in thin G, ∀ {R p N A Q}, Based v R p N A Q → ∀ u ≥ 1, u ≤ R.width → ∀ δ > (0 : ℝ),
-~~~
+In this directory, [RootModule.NullSpace](NullSpace.lean#L14) gives the following theorem. Section variables and instances remain in scope.
 
-From [ChainRank.lean](ChainRank.lean#L125) at line 125
+The conclusion is
 
-~~~lean
-theorem le_excess_chain_jets (cn : v.const N) (fa : v.field A) (n : On (p.sites ∪ (T.sites ∪ T'.sites))ᶜ N) (a : On (p.sites ∪ (T.sites ∪ T'.sites))ᶜ A) :
-~~~
+$$
+\exists E , \mathsf{IsCell} \thinspace S \thinspace E \land 0 \lt E \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Lower.exists_isCell :
+    ∃ E, IsCell S E ∧ 0 < E 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cells"]
+    m1["NullSpace"]
+    m2["Defs"]
+    m3["ThickJets"]
+    m4["BundleProductRoots"]
+    m5["RootRelations"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[RootModule.Cells](Cells.lean) · [RootModule.NullSpace](NullSpace.lean) · [IntersectionNumbers.Defs](../Defs.lean) · [RootModule.ThickJets](ThickJets.lean) · [Modules.BundleProductRoots](../../BundleProductRoots.lean) · [TwoRootBound.RootRelations](../TwoRootBound/RootRelations.lean)
 
 ## Files here
 
@@ -61,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BundleProductRoots.lean | 1 | [RootModule/NullSpace](NullSpace.lean) → [Modules/BundleProductRoots](../../BundleProductRoots.lean) |
 | RootModule.lean | 1 | [RootModule/ThickJets](ThickJets.lean) → [IntersectionNumbers/RootModule](../RootModule.lean) |
 | SecondFactorCoefficient.lean | 1 | [RootModule/ChainRank](ChainRank.lean) → [IntersectionNumbers/SecondFactorCoefficient](../SecondFactorCoefficient.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

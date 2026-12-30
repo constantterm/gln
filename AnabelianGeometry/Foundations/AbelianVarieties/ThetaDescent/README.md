@@ -16,17 +16,54 @@ One exit from this directory is [DivisionPoints](DivisionPoints.lean), imported 
 
 [ThetaDescent/DivisionPoints](DivisionPoints.lean) → [LevelImages/Main](../LevelImages/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DivisionPoints.lean](DivisionPoints.lean#L8) at line 8
+## Statement of `le_restrictScalars₂`
 
-~~~lean
-theorem thetaFunctionSecondStatement_of : C0 → Dv := by
-~~~
+In this directory, [ThetaDescent.TorsionPointField](TorsionPointField.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L14) at line 14
+- $\lbrace L : \mathbf{N1} \thinspace K \thinspace \Omega \rbrace$
 
-~~~lean
-theorem thetaDescent_of_section_statements : S0a → S0b → S0c → S0d → Dv → C0 → ThetaFunctionThirdStatement := by
-~~~
+- $( E : \mathbf{N1} \thinspace L \thinspace \Omega )$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`, $\mathbf{N2}$ denotes `restrictScalars`.
+
+The conclusion is
+
+$$
+L \le E . \mathbf{N2} \thinspace K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_restrictScalars₂
+    {L : IntermediateField K Ω}
+    (E : IntermediateField L Ω) :
+    L ≤ E.restrictScalars K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["TorsionPointField"]
+    m2["ClosureOfCompositum"]
+    m3["ConstantField"]
+    m4["GenericPointMultiple"]
+    m5["SectionsAvoidZeros"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ThetaFunctions.Statements](../ThetaFunctions/Statements.lean) · [ThetaDescent.TorsionPointField](TorsionPointField.lean) · [UniversalDomain.ClosureOfCompositum](../../FieldTheory/UniversalDomain/ClosureOfCompositum.lean) · [UniversalDomain.ConstantField](../../FieldTheory/UniversalDomain/ConstantField.lean) · [ThetaDescent.GenericPointMultiple](GenericPointMultiple.lean) · [ProductOfTranslates.SectionsAvoidZeros](../ProductOfTranslates/SectionsAvoidZeros.lean)
 
 ## Files here
 
@@ -64,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [ThetaDescent/DivisionPoints](DivisionPoints.lean) → [ThetaFunctions/Products](../../Assembly/ThetaFunctions/Products.lean) |
 | Homomorphisms | 1 | [ThetaDescent/DivisionPoints](DivisionPoints.lean) → [Homomorphisms/Saturation](../Homomorphisms/Saturation.lean) |
 | MorphismMultiples | 1 | [ThetaDescent/GenericPointMultiple](GenericPointMultiple.lean) → [MorphismMultiples/GenericMultiple](../MorphismMultiples/GenericMultiple.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

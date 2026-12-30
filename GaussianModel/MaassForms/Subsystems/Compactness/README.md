@@ -16,17 +16,52 @@ One exit from this directory is [RankOneRescaling](RankOneRescaling.lean), impor
 
 [Compactness/RankOneRescaling](RankOneRescaling.lean) → [GeneralSubspaces/Subsheaf](../../../RankTwo/TameSystems/GeneralSubspaces/Subsheaf.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RankOneRescaling.lean](RankOneRescaling.lean#L58) at line 58
+## Statement of `excess_image_eq_excess_preimage₂`
 
-~~~lean
-theorem Within.exists_shrink (h : Within P (sys ⊤ A * Q)) (r : k.Rich) (p : k P.source) (q : Q.Over k k) :
-~~~
+In this directory, [Compactness.RankOneRescaling](RankOneRescaling.lean#L7) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Subsystems.lean](Subsystems.lean#L40) at line 40
+- $( f : \Omega . \mathsf{Map} \thinspace \iota \thinspace \kappa )$
 
-~~~lean
-protected theorem pow (h : Within X Y) : ∀ m : ℕ, Within (X ^ m) (Y ^ m)
-~~~
+- $( N \thinspace K )$
+
+The conclusion is
+
+$$
+\mathsf{exc} \thinspace ( f . \mathsf{image} \thinspace N ) \thinspace K = \mathsf{exc} \thinspace N \thinspace ( f . \mathsf{preimage} \thinspace K )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem excess_image_eq_excess_preimage₂
+    (f : Ω.Map ι κ)
+    (N K) :
+    exc (f.image N) K = exc N (f.preimage K)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Subsystems"]
+    m1["RankOneRescaling"]
+    m2["Cancellation"]
+    m3["Subsheaf"]
+    m4["FlatSystems"]
+    m5["KernelApproximation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compactness.Subsystems](Subsystems.lean) · [Compactness.RankOneRescaling](RankOneRescaling.lean) · [RichFields.Cancellation](../../RichFields/Cancellation.lean) · [GeneralSubspaces.Subsheaf](../../../RankTwo/TameSystems/GeneralSubspaces/Subsheaf.lean) · [Values.FlatSystems](../../../RankTwo/BaseChange/Values/FlatSystems.lean) · [Relations.KernelApproximation](../../../SteinbergRankThree/Descent/Flat/Jets/Relations/KernelApproximation.lean)
 
 ## Files here
 
@@ -54,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | RankTwo | 2 | [Compactness/RankOneRescaling](RankOneRescaling.lean) → [GeneralSubspaces/Subsheaf](../../../RankTwo/TameSystems/GeneralSubspaces/Subsheaf.lean) |
 | SteinbergRankThree | 1 | [Compactness/RankOneRescaling](RankOneRescaling.lean) → [Relations/KernelApproximation](../../../SteinbergRankThree/Descent/Flat/Jets/Relations/KernelApproximation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [AbelianStep](AbelianStep.lean), imported by [Pr
 
 [Pairs/AbelianStep](AbelianStep.lean) → [VirtuallySolubleAction/Main](../../Main.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AbelianStep.lean](AbelianStep.lean#L87) at line 87
+## Statement of `p1_tw`
 
-~~~lean
-theorem risingFamiliesPersist_of_ranks : BoundedFunctionRingProperties → RanksWithAlgebraicConstants → RisingFamiliesPersist := by
-~~~
+In this directory, [Pairs.JetComponent](JetComponent.lean#L122) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GoodPair.lean](GoodPair.lean#L104) at line 104
+- $\lbrace \zeta : \mathsf{Pt} \thinspace p \thinspace V \rbrace$
 
-~~~lean
-theorem p1_of (bf : BoundedFunctionRingProperties) (un : SpansStabiliseUniformly) (ul : CommonConstituentsAreRare) (pe : RisingFamiliesPersist) : P1 := by
-~~~
+- $( h : \zeta . \mathsf{comp} \thinspace j = 1 )$
+
+The conclusion is
+
+$$
+\mathsf{Continuous} \thinspace ( \chi \cdot \zeta ) \land ( \chi \cdot \zeta ) . \mathsf{comp} \thinspace j = t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem p1_tw
+    {ζ : Pt p V}
+    (h : ζ.comp j = 1) :
+    Continuous (χ * ζ) ∧ (χ * ζ).comp j = t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DeeperSubgroup"]
+    m1["JetComponent"]
+    m2["MemLp"]
+    m3["Walls"]
+    m4["GoodPair"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Pairs.DeeperSubgroup](DeeperSubgroup.lean) · [Pairs.JetComponent](JetComponent.lean) · [Compatibility.MemLp](../../../../../ForMathlib/Compatibility/MemLp.lean) · [JumpDivisors.Walls](../../JumpDivisors/Walls.lean) · [Pairs.GoodPair](GoodPair.lean)
 
 ## Files here
 
@@ -66,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClassRanks | 3 | [Pairs/InverseCharacter](InverseCharacter.lean) → [ClassRanks/ClassesOffThinSet](../ClassRanks/ClassesOffThinSet.lean) |
 | Main.lean | 3 | [Pairs/AbelianStep](AbelianStep.lean) → [VirtuallySolubleAction/Main](../../Main.lean) |
 | TriangularCocycles | 3 | [Pairs/AbelianStep](AbelianStep.lean) → [TriangularCocycles/Main](../../TriangularCocycles/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

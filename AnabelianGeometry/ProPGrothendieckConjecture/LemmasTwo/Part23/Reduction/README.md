@@ -16,17 +16,54 @@ One exit from this directory is [Part01](Part01.lean), imported by [Part23/Lemma
 
 [Reduction/Part01](Part01.lean) → [Lemmas/Part25](../Lemmas/Part25.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L14) at line 14
+## Statement of `layer_trans`
 
-~~~lean
-abbrev HasMotivicLayers₂ : Prop := CurveTowers.A.CompletedCyclicLayersMotivic p (CuspGroups₄ X.S) X.j.toMonoidHom X.π.toMonoidHom
-~~~
+In a related module on the import path, [Lemmas.Part07](../Lemmas/Part07.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L10) at line 10
+- $( a : \mathbf{N1} \thinspace p \thinspace U \thinspace O )$
 
-~~~lean
-def SubgroupPairLayerCondition (U O : Subgroup Q) : Prop := O ≤ U ∧ ∃ k : ℕ, (∀ y ∈ U, y ^ p ^ k ∈ O) ∧ ∀ l : U →* Multiplicative ℤ_[p], Continuous l → ∀ y : U, y.1 ∈ O → (p : ℤ_[p]) ^ k ∣ (l y).toAdd
-~~~
+- $( b : \mathbf{N1} \thinspace p \thinspace O \thinspace P )$
+
+Here $\mathbf{N1}$ denotes `SubgroupPairLayerCondition`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p \thinspace U \thinspace P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem layer_trans
+    (a : SubgroupPairLayerCondition p U O)
+    (b : SubgroupPairLayerCondition p O P) :
+    SubgroupPairLayerCondition p U P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part02"]
+    m1["Part07"]
+    m2["FiniteOrbit"]
+    m3["FiniteOrbits"]
+    m4["Part01"]
+    m5["Part11"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[Reduction.Part02](Part02.lean) · [Lemmas.Part07](../Lemmas/Part07.lean) · [Statements.FiniteOrbit](../../../InfiniteGeometricImage/FiniteOrbits/Statements/FiniteOrbit.lean) · [Statements.FiniteOrbits](../../../VirtuallySolubleAction/Statements/FiniteOrbits.lean) · [Reduction.Part01](Part01.lean) · [Lemmas.Part11](../Lemmas/Part11.lean)
 
 ## Files here
 
@@ -57,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Lemmas | 19 | [Reduction/Part01](Part01.lean) → [Lemmas/Part25](../Lemmas/Part25.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

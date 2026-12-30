@@ -16,17 +16,49 @@ One exit from this directory is [OpenSubgroups](OpenSubgroups.lean), imported by
 
 [CycleJets/OpenSubgroups](OpenSubgroups.lean) → [SenOperator/FullModule](../../ClosedGroupsModuloCusps/SenOperator/FullModule.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [OpenSubgroups.lean](OpenSubgroups.lean#L10) at line 10
+## Statement of `oneCuspOpenSubgroup_of_moduleJets_atEveryPrime`
 
-~~~lean
-theorem open_subgroup_closed_surface_group_atEveryPrime : Sub_Cut_atEveryPrime p := by
-~~~
+In this directory, [CycleJets.OneCusp](OneCusp.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OneCusp.lean](OneCusp.lean#L31) at line 31
+- $( \mathsf{hN} : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem oneCuspOpenSubgroup_of_moduleJets_atEveryPrime (hN : ModuleJetsOfCycleJetsAtEveryPrime p) : OneCaseStatementAtEveryPrime p := by
-~~~
+Here $\mathbf{N1}$ denotes `ModuleJetsOfCycleJetsAtEveryPrime`, $\mathbf{N2}$ denotes `OneCaseStatementAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem oneCuspOpenSubgroup_of_moduleJets_atEveryPrime
+    (hN : ModuleJetsOfCycleJetsAtEveryPrime p) :
+    OneCaseStatementAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenSubgroups"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>ClosedSurfaceGroups.CycleJets.OneCusp"]
+    m2["Main"]
+    m3["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.ClosedSurfaceGroups.CycleJets.OneCusp"]
+    m4["FromExistence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CycleJets.OpenSubgroups](OpenSubgroups.lean) · [CycleJets.OneCusp](OneCusp.lean) · [CycleJets.Main](Main.lean) · [CycleJets.OneCusp](../../../../AbsoluteGrothendieckConjecture/ClosedSurfaceGroups/CycleJets/OneCusp.lean) · [ClosedSurfaceGroups.FromExistence](../FromExistence.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ClosedGroupsModuloCusps | 1 | [CycleJets/OpenSubgroups](OpenSubgroups.lean) → [SenOperator/FullModule](../../ClosedGroupsModuloCusps/SenOperator/FullModule.lean) |
 | FromExistence.lean | 1 | [CycleJets/OneCusp](OneCusp.lean) → [ClosedSurfaceGroups/FromExistence](../FromExistence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [ExplicitLocalUnit](ExplicitLocalUnit.lean), imp
 
 [XiValues/ExplicitLocalUnit](ExplicitLocalUnit.lean) → [ExplicitUnit/FormulaExistence](../ExplicitUnit/FormulaExistence.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [ExplicitLocalUnit.lean](ExplicitLocalUnit.lean#L107) at line 107
+## Statement of `rho_apply`
 
-~~~lean
-theorem _root_.ArtinAllFields.EF.MC.RankOneMainConjecture.exists_xiLoc (j : ∀ v : B.PrimesAboveP F.K, CompletedUnramifiedIntegers p v.K →+* W) (hj : ∀ v w, Ints.e (j v w) = w.1) : ∃ l : ∀ v, ExplicitLoc…
-~~~
+In this directory, [XiValues.CharacterMainConjecture](CharacterMainConjecture.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FarValues.lean](FarValues.lean#L34) at line 34
+- $( g \thinspace i \thinspace j )$
 
-~~~lean
-theorem exists_xi : ∃ (A : Ext p W) (b : (𝔸 A.O 𝔬.X.H)ˣ), ∀ S, Mod 𝔬.X S → ∀ k, ∃ (𝒞 : L.Fam.Coef p) (c : (Iwasawa 𝒞.WW S.LevelClassGroup)ˣ) (u : (𝕀 A.O S.LevelClassGroup)ˣ),
-~~~
+The conclusion is
+
+$$
+\mathsf{rho} \thinspace S \thinspace \Lambda \thinspace g \thinspace i \thinspace j = \mathsf{Iwasawa} . \mathsf{of} \thinspace \Lambda \thinspace ( S . \mathsf{toCl} \thinspace g )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rho_apply
+    (g i j) :
+    rho S Λ g i j = Iwasawa.of Λ (S.toCl g)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TaylorExpansion"]
+    m1["CharacterMainConjecture"]
+    m2["Main"]
+    m3["MainConjecture"]
+    m4["ExplicitLocalUnit"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[XiValues.TaylorExpansion](TaylorExpansion.lean) · [XiValues.CharacterMainConjecture](CharacterMainConjecture.lean) · [Period.Main](../Period/Main.lean) · [Characters.MainConjecture](../../../../../SolubleLayers/Complements/LinearMethod/Characters/MainConjecture.lean) · [XiValues.ExplicitLocalUnit](ExplicitLocalUnit.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ExplicitUnit | 1 | [XiValues/ExplicitLocalUnit](ExplicitLocalUnit.lean) → [ExplicitUnit/FormulaExistence](../ExplicitUnit/FormulaExistence.lean) |
 | MainConjecture.lean | 1 | [XiValues/FarValues](FarValues.lean) → [RankOneMainConjecture/MainConjecture](../MainConjecture.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

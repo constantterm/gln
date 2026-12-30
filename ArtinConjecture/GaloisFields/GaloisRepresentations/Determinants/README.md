@@ -16,17 +16,51 @@ One exit from this directory is [LocalEquality](LocalEquality.lean), imported by
 
 [Determinants/LocalEquality](LocalEquality.lean) → [ConductorBounds/StepBound](../../../SolubleLayers/AutomorphicForms/ConductorBounds/StepBound.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalEquality.lean](LocalEquality.lean#L128) at line 128
+## Statement of `complexDet_add`
 
-~~~lean
-theorem ArtinGalois.EN.nDetEq_holds : ArtinGalois.EN.NDetEq := by
-~~~
+In this directory, [Determinants.ComplexToRealInduction](ComplexToRealInduction.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CharacterGroup.lean](CharacterGroup.lean#L150) at line 150
+$$
+( P \thinspace Q : \mathbf{N1}_{5} )
+$$
 
-~~~lean
-theorem ArtinGalois.InducedDeterminant.nDetGrp_holds : ArtinGalois.InducedDeterminant.NDetGrp := by
-~~~
+Here $\mathbf{N1}$ denotes `ComplexParameter`.
+
+The conclusion is
+
+$$
+\mathsf{detComplex} \thinspace ( P + Q ) = \mathsf{detComplex} \thinspace P + \mathsf{detComplex} \thinspace Q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem complexDet_add
+    (P Q : ComplexParameter₅) :
+    detComplex (P + Q) = detComplex P + detComplex Q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InducedCharacter<br/>Statements"]
+    m1["ComplexToRealInduction"]
+    m2["InductionInfinitePlaces"]
+    m3["Induction"]
+    m4["WeilTraceSum"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[LocalConstants.InducedCharacterStatements](../../Statements/LocalConstants/InducedCharacterStatements.lean) · [Determinants.ComplexToRealInduction](ComplexToRealInduction.lean) · [Determinants.InductionInfinitePlaces](InductionInfinitePlaces.lean) · [Determinants.Induction](Induction.lean) · [AutomorphicFamilies.WeilTraceSum](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/WeilTraceSum.lean)
 
 ## Files here
 
@@ -69,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 4 | [Determinants/CharacterGroup](CharacterGroup.lean) → [InductionBaseChange/Main](../../Assembly/InductionBaseChange/Main.lean) |
 | AutomorphicForms | 3 | [Determinants/CharacterGroup](CharacterGroup.lean) → [NearEquivalence/Hypotheses](../../AutomorphicForms/NearEquivalence/Hypotheses.lean) |
 | ArtinGlobalization | 1 | [Determinants/InducedTrivialExistence](InducedTrivialExistence.lean) → [ArtinGlobalization/VirtualDifferences](../ArtinGlobalization/VirtualDifferences.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

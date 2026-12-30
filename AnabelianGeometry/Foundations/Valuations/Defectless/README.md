@@ -16,17 +16,62 @@ One exit from this directory is [PoleBound](PoleBound.lean), imported by [Assemb
 
 [Defectless/PoleBound](PoleBound.lean) → [CurveModels/Part01](../../Assembly/CurveModels/Part01.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PoleBound.lean](PoleBound.lean#L101) at line 101
+## Statement of `exists_eq_evalAtGenerators_of_mem_monomialSpan`
 
-~~~lean
-theorem monomialSpan_dimensionBound_holds (h0 : M0) : RiemannRochSpaceCountBound :=
-~~~
+In this directory, [Defectless.PoleBound](PoleBound.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L9) at line 9
+- $( x : F )$
 
-~~~lean
-theorem noDefect_of_boundedness_of_dimensionBound (h0 : M0) (hb : SupNormIntegralityCriterion) (hd : RiemannRochSpaceCountBound) : NoDefect₂ :=
-~~~
+- $( m : \mathbb{N} )$
+
+- $( f : F )$
+
+$$
+( \mathsf{hf} : f \in \mathsf{MonomialSpan}_{2} \thinspace M \thinspace x \thinspace m )
+$$
+
+Here $\mathbf{N1}$ denotes `EvalAtGenerators`.
+
+The conclusion is
+
+$$
+\exists G , f = \mathbf{N1} \thinspace M \thinspace x \thinspace G
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eq_evalAtGenerators_of_mem_monomialSpan
+    (x : F)
+    (m : ℕ)
+    (f : F)
+    (hf : f ∈ MonomialSpan₂ M x m) :
+    ∃ G, f = EvalAtGenerators M x G
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DimensionBound"]
+    m1["PoleBound"]
+    m2["ReversedPolynomial"]
+    m3["Part01"]
+    m4["TransferMain"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Defectless.DimensionBound](DimensionBound.lean) · [Defectless.PoleBound](PoleBound.lean) · [Defectless.ReversedPolynomial](ReversedPolynomial.lean) · [CurveModels.Part01](../../Assembly/CurveModels/Part01.lean) · [ChartChange.TransferMain](../../Curves/ChartChange/TransferMain.lean) · [SeparatingChart.Main](../../Curves/SeparatingChart/Main.lean)
 
 ## Files here
 
@@ -76,5 +121,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SupremumNorm | 4 | [Defectless/Incomparability](Incomparability.lean) → [SupremumNorm/MaximalIdealComparison](../SupremumNorm/MaximalIdealComparison.lean) |
 | Assembly | 2 | [Defectless/Main](Main.lean) → [CurveModels/Part01](../../Assembly/CurveModels/Part01.lean) |
 | GaussPointsOfDiscs | 1 | [Defectless/InverseCoordinateModel](InverseCoordinateModel.lean) → [GaussPointsOfDiscs/Inverse](../GaussPointsOfDiscs/Inverse.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

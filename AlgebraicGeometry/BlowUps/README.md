@@ -16,17 +16,45 @@ One exit from this directory is [BoundaryLocus](BoundaryLocus.lean), imported by
 
 [BlowUps/BoundaryLocus](BoundaryLocus.lean) → [ProperCorrespondences/EliminationOfIndeterminacy](../../Results/AllFields/ProperCorrespondences/EliminationOfIndeterminacy.lean) → [ProperCorrespondences/Main](../../Results/AllFields/ProperCorrespondences/Main.lean) → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [BoundaryLocus.lean](BoundaryLocus.lean#L69) at line 69
+## Statement of `ne0`
 
-~~~lean
-theorem boundary_locus_properties [IsIntegral W] [IsIntegral W'] (c : W' ⟶ W) {U : W.Opens}
-~~~
+In this directory, [BlowUps.RatioCharts](RatioCharts.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClosedImmersionCharts.lean](ClosedImmersionCharts.lean#L115) at line 115
+- $[ \mathsf{Nontrivial} \thinspace ( \mathsf{blowupAlg} \thinspace J \thinspace a ) ]$
 
-~~~lean
-lemma scale {σ : Type} {B K : Type u} [CommRing B] [CommRing K] (φ : B →+* K) (t : σ → B)
-~~~
+The conclusion is
+
+$$
+a \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ne0
+    [Nontrivial (blowupAlg J a)] :
+    a ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["RatioCharts"]
+    m2["Main"]
+    m3["EliminationOf<br/>Indeterminacy"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[BlowUps.Defs](Defs.lean) · [BlowUps.RatioCharts](RatioCharts.lean) · [BlowUps.Main](Main.lean) · [ProperCorrespondences.EliminationOfIndeterminacy](../../Results/AllFields/ProperCorrespondences/EliminationOfIndeterminacy.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Results | 6 | [BlowUps/BoundaryLocus](BoundaryLocus.lean) → [ProperCorrespondences/EliminationOfIndeterminacy](../../Results/AllFields/ProperCorrespondences/EliminationOfIndeterminacy.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

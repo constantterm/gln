@@ -16,17 +16,50 @@ One exit from this directory is [OrdinaryPlaces](OrdinaryPlaces.lean), imported 
 
 [KatzMeasures/OrdinaryPlaces](OrdinaryPlaces.lean) → [KatzMeasure/ImaginaryQuadraticField](../../../../AllFields/Complexes/KroneckerClass/KatzMeasure/ImaginaryQuadraticField.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [OrdinaryPlaces.lean](OrdinaryPlaces.lean#L135) at line 135
+## Statement of `lat_rat`
 
-~~~lean
-theorem Tamely.vol_mem (h : Tamely X P) (hX : X.mixed = ∅) {m : ℕ} (m0 : m ≠ 0) :
-~~~
+In this directory, [KatzMeasures.BoundedFunctions](BoundedFunctions.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RiemannSums.lean](RiemannSums.lean#L66) at line 66
+- $\lbrace z \rbrace$
 
-~~~lean
-theorem exists_dist (ν₀ : AdelicDistribution k p n) (W : ∀ j x, ν₀ ((bx j x).indicator 1) ∈ Witt p) : ∃ ν : AdelicDistribution k p n, IsDist ν ∧
-~~~
+- $( h : z \in \mathsf{lat} \thinspace X \thinspace n \thinspace \delta )$
+
+The conclusion is
+
+$$
+\exists y , \mathsf{emb} \thinspace X . \Phi \thinspace y = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lat_rat
+    {z}
+    (h : z ∈ lat X n δ) :
+    ∃ y, emb X.Φ y = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ChartGluing"]
+    m1["BoundedFunctions"]
+    m2["IntegralDifferentials"]
+    m3["Tower"]
+    m4["Characters"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[KatzMeasures.ChartGluing](ChartGluing.lean) · [KatzMeasures.BoundedFunctions](BoundedFunctions.lean) · [KatzMeasures.IntegralDifferentials](IntegralDifferentials.lean) · [KroneckerCocycle.Tower](../Tower.lean) · [KatzMeasures.Characters](Characters.lean)
 
 ## Files here
 
@@ -72,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ResidueDiscCovers | 2 | [KatzMeasures/OrdinaryPlaces](OrdinaryPlaces.lean) → [StandardCover/Completions](../ResidueDiscCovers/StandardCover/Completions.lean) |
 | AutomorphicForms | 1 | [KatzMeasures/OrdinaryPlaces](OrdinaryPlaces.lean) → [KatzMeasure/HaarModulus](../../../AutomorphicForms/KatzMeasure/HaarModulus.lean) |
 | CharacterMainConjecture | 1 | [KatzMeasures/OrdinaryPlaces](OrdinaryPlaces.lean) → [ThetaClass/Boxes](../../../CharacterMainConjecture/Zeta/FlippedTypes/ThetaClass/Boxes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

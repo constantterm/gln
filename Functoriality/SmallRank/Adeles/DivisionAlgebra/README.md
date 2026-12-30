@@ -16,17 +16,51 @@ One exit from this directory is [LocalAlgebras](LocalAlgebras.lean), imported by
 
 [DivisionAlgebra/LocalAlgebras](LocalAlgebras.lean) → [DepthZeroTypes/ConjugateUnramifiedTwist](../../PadicGroups/DepthZeroTypes/ConjugateUnramifiedTwist.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalAlgebras.lean](LocalAlgebras.lean#L190) at line 190
+## Statement of `mem_glAwayFromS_iff_map_eval`
 
-~~~lean
-theorem sfb : AdelicGroupProperties → DivisionIdeleGroupProperties := fun _ => by
-~~~
+In this directory, [DivisionAlgebra.ArchimedeanData](ArchimedeanData.lean#L688) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ArchimedeanData.lean](ArchimedeanData.lean#L831) at line 831
+- $\lbrace g : \mathsf{GF} \thinspace E \thinspace n \rbrace$
 
-~~~lean
-theorem exists_fr (hn : 0 < n) (S : Finset (Pl E)) (hs : ∀ w ∉ S, Nonempty (DefiniteUnitaryGroup.Spl B n w)) : Nonempty (Fr A S) :=
-~~~
+Here $\mathbf{N1}$ denotes `FiniteAdelicGLAwayFrom`.
+
+The conclusion is
+
+$$
+g \in \mathbf{N1}_{2} \thinspace n \thinspace S \leftrightarrow \forall v \in S , g . \mathsf{val} . \mathsf{map} \thinspace ( \mathsf{ev} \thinspace v ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_glAwayFromS_iff_map_eval
+    {g : GF E n} :
+    g ∈ FiniteAdelicGLAwayFrom₂ n S ↔ ∀ v ∈ S, g.val.map (ev v) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompactQuotient"]
+    m1["ArchimedeanData"]
+    m2["IdeleClassCompactness"]
+    m3["CyclicAlgebra"]
+    m4["LocalAlgebras"]
+    m5["ConjugacyFiniteness"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AdelicGroups.CompactQuotient](../AdelicGroups/CompactQuotient.lean) · [DivisionAlgebra.ArchimedeanData](ArchimedeanData.lean) · [CuspidalBasics.IdeleClassCompactness](../../AutomorphicForms/CuspidalBasics/IdeleClassCompactness.lean) · [BrauerGroup.CyclicAlgebra](../../ClassFieldTheory/BrauerGroup/CyclicAlgebra.lean) · [DivisionAlgebra.LocalAlgebras](LocalAlgebras.lean) · [JacquetLanglands.ConjugacyFiniteness](../../TraceFormula/JacquetLanglands/ConjugacyFiniteness.lean)
 
 ## Files here
 
@@ -60,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 3 | [DivisionAlgebra/LocalAlgebras](LocalAlgebras.lean) → [DefiniteUnitaryGroups/LocalTypes](../../AutomorphicForms/DefiniteUnitaryGroups/LocalTypes.lean) |
 | TraceFormula | 3 | [DivisionAlgebra/ArchimedeanData](ArchimedeanData.lean) → [JacquetLanglands/ConjugacyFiniteness](../../TraceFormula/JacquetLanglands/ConjugacyFiniteness.lean) |
 | GaloisRepresentations | 1 | [DivisionAlgebra/ArchimedeanData](ArchimedeanData.lean) → [ShimuraCurve/SimilitudeComponents](../../GaloisRepresentations/ShimuraCurve/SimilitudeComponents.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

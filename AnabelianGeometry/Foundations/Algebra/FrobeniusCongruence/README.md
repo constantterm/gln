@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Frobeni
 
 [FrobeniusCongruence/Main](Main.lean) → [FrobeniusModels/FromFibrePoints](../../Assembly/FrobeniusModels/FromFibrePoints.lean) → … 20 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L33) at line 33
+## Statement of `t_th`
 
-~~~lean
-theorem sicong_holds : PadicSections.G.GeoOfGalS.FrobeniusLiftCongruence := by
-~~~
+In this directory, [FrobeniusCongruence.Extensionality](Extensionality.lean#L18) gives the following theorem. Section variables and instances remain in scope.
 
-From [Abstract.lean](Abstract.lean#L20) at line 20
+Here $\mathbf{N1}$ denotes `LevelPolynomialLift`, $\mathbf{N2}$ denotes `levelAdjoinedRoot`.
 
-~~~lean
-theorem abs_cong {A : Type} [CommRing A] (p n : ℕ) [Fact p.Prime] (si : A →+* A) (S : Set A)
-~~~
+The conclusion is
+
+$$
+\mathsf{AdjoinRoot} . \mathsf{root} \thinspace ( \mathbf{N1} \thinspace \mathsf{om} \thinspace q \thinspace \kappa \thinspace \mathsf{Fs} \thinspace \mathsf{Fb} ) = \mathbf{N2} \thinspace \mathsf{om} \thinspace q \thinspace \kappa \thinspace \mathsf{Fs} \thinspace \mathsf{Fb}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem t_th :
+    AdjoinRoot.root (LevelPolynomialLift om q κ Fs Fb) = levelAdjoinedRoot om q κ Fs Fb
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisActionStatements"]
+    m1["Extensionality"]
+    m2["Main"]
+    m3["Abstract"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[WittLiftFunctoriality.GaloisActionStatements](../../FormalGeometry/WittLiftFunctoriality/GaloisActionStatements.lean) · [FrobeniusCongruence.Extensionality](Extensionality.lean) · [FrobeniusCongruence.Main](Main.lean) · [FrobeniusCongruence.Abstract](Abstract.lean)
 
 ## Files here
 
@@ -55,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [FrobeniusCongruence/Main](Main.lean) → [FrobeniusModels/FromFibrePoints](../../Assembly/FrobeniusModels/FromFibrePoints.lean) |
 | FibreFrobeniusTrace | 1 | [FrobeniusCongruence/Main](Main.lean) → [FibreFrobeniusTrace/Main](../FibreFrobeniusTrace/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

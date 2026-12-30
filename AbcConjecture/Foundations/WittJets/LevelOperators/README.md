@@ -16,17 +16,52 @@ One exit from this directory is [FineFunctions](FineFunctions.lean), imported by
 
 [LevelOperators/FineFunctions](FineFunctions.lean) → [JetContinuation/OrbitCauchy](../../../NumberFields/AllDegrees/JetContinuation/OrbitCauchy.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FineFunctions.lean](FineFunctions.lean#L189) at line 189
+## Statement of `mem_weightSpace₂`
 
-~~~lean
-theorem of_cases {J : Type} [Finite J] (f : ι → J) (h : ∀ j, FamilyLevelFixedProperty N p fun D (i : {i // f i = j}) => y D i) :
-~~~
+In this directory, [LevelOperators.GeneralLinear](GeneralLinear.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Specialization.lean](Specialization.lean#L144) at line 144
+- $\lbrace c : \mathbb{Z} \rbrace$
 
-~~~lean
-theorem wordProduct_levelFixed (𝔴 : WittWord p m ι) : FamilyLevelFixedProperty (X.nl 0) p (X.pf 𝔴) := by
-~~~
+- $\lbrace v : \mathsf{AA} \thinspace p \thinspace m \rbrace$
+
+The conclusion is
+
+$$
+v \in \mathsf{onW} \thinspace p \thinspace m \thinspace k \thinspace c \leftrightarrow \forall l , k \thinspace l \ne c \to v \thinspace l = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_weightSpace₂
+    {c : ℤ}
+    {v : AA p m} :
+    v ∈ onW p m k c ↔ ∀ l, k l ≠ c → v l = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeightedLevels"]
+    m1["LevelOperators.<br/>GeneralLinear"]
+    m2["Submodules"]
+    m3["SubspacePoints.<br/>GeneralLinear"]
+    m4["Modules"]
+    m5["Basic"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LevelOperators.WeightedLevels](WeightedLevels.lean) · [LevelOperators.GeneralLinear](GeneralLinear.lean) · [ExactJets.Submodules](../ExactJets/Submodules.lean) · [SubspacePoints.GeneralLinear](../../JetTheory/SubspacePoints/GeneralLinear.lean) · [PlaneCurves.Modules](PlaneCurves/Modules.lean) · [LevelCommutant.Basic](LevelCommutant/Basic.lean)
 
 ## Subdirectories
 
@@ -93,5 +128,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NumberFields | 11 | [LevelOperators/FineFunctions](FineFunctions.lean) → [JetContinuation/OrbitCauchy](../../../NumberFields/AllDegrees/JetContinuation/OrbitCauchy.lean) |
 | Definitions | 2 | [CoordinateModules/Basic](CoordinateModules/Basic.lean) → [Definitions/WittAction](../Definitions/WittAction.lean) |
 | LengthDimension | 2 | [CoordinateModules/Basic](CoordinateModules/Basic.lean) → [JointLaw/Modularity](../LengthDimension/JointLaw/Modularity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

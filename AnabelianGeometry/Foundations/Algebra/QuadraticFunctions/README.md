@@ -16,17 +16,45 @@ One exit from this directory is [Vanishing](Vanishing.lean), imported by [Assemb
 
 [QuadraticFunctions/Vanishing](Vanishing.lean) → [Implications/Part01](../../Assembly/Implications/Part01.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Vanishing.lean](Vanishing.lean#L9) at line 9
+## Statement of `BB_map_add_left`
 
-~~~lean
-theorem quadraticProductRelation_holds : QuadraticProductRelation := by
-~~~
+In this directory, [QuadraticFunctions.NormalForm](NormalForm.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FromSymmetricBilinear.lean](FromSymmetricBilinear.lean#L11) at line 11
+- $( a \thinspace a^{\prime} \thinspace b : \mathsf{Fin} \thinspace r \to \mathbb{Z} )$
 
-~~~lean
-theorem quadratic_Qb_holds : Qb := by
-~~~
+The conclusion is
+
+$$
+\mathsf{BB} \thinspace f \thinspace ( a + a^{\prime} ) \thinspace b = \mathsf{BB} \thinspace f \thinspace a \thinspace b + \mathsf{BB} \thinspace f \thinspace a^{\prime} \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem BB_map_add_left
+    (a a' b : Fin r → ℤ) :
+    BB f (a + a') b = BB f a b + BB f a' b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ThirdDifference"]
+    m1["NormalForm"]
+    m2["AnnihilatingFunctional"]
+    m3["LiftAlongSurjection"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[QuadraticFunctions.ThirdDifference](ThirdDifference.lean) · [QuadraticFunctions.NormalForm](NormalForm.lean) · [QuadraticFunctions.AnnihilatingFunctional](AnnihilatingFunctional.lean) · [QuadraticFunctions.LiftAlongSurjection](LiftAlongSurjection.lean)
 
 ## Files here
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AbelianVarieties | 9 | [QuadraticFunctions/Vanishing](Vanishing.lean) → [LevelImages/Main](../../AbelianVarieties/LevelImages/Main.lean) |
 | Assembly | 5 | [QuadraticFunctions/FromSymmetricBilinear](FromSymmetricBilinear.lean) → [Implications/Part04](../../Assembly/Implications/Part04.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

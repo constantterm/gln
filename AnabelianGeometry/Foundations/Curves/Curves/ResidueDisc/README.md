@@ -16,17 +16,47 @@ One exit from this directory is [UniformizerOrderOne](UniformizerOrderOne.lean),
 
 [ResidueDisc/UniformizerOrderOne](UniformizerOrderOne.lean) → [LiftingForms/ReductionOfPlacesSurjective](../../../OrdinaryCovers/LiftingForms/ReductionOfPlacesSurjective.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [UniformizerOrderOne.lean](UniformizerOrderOne.lean#L34) at line 34
+## Statement of `RDiscQuot_red_one`
 
-~~~lean
-theorem RDiscZeroB_one (V : HPlace K F) {τ f : F} (hτ : IsUnif V τ) {D : HDiv K F}
-~~~
+In this directory, [ResidueDisc.DifferenceQuotient](DifferenceQuotient.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L18) at line 18
+- $( G : \mathsf{GoodRed} \thinspace E \thinspace O \thinspace F \thinspace \mathsf{Fb} )$
 
-~~~lean
-theorem RDisc5_main (hRP : Api_RedPlace5.{0}) (hRU : Api_RedUnit5.{0}) : ResidueDiscExpansionRankOne.{0} :=
-~~~
+The conclusion is
+
+$$
+G . \mathsf{red} \thinspace 1 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem RDiscQuot_red_one
+    (G : GoodRed E O F Fb) :
+    G.red 1 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Constants"]
+    m1["DifferenceQuotient"]
+    m2["PlacesDegreeOne"]
+    m3["Main"]
+    m4["DiscExpansion"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[ResidueDisc.Constants](Constants.lean) · [ResidueDisc.DifferenceQuotient](DifferenceQuotient.lean) · [Curves.PlacesDegreeOne](../../../CurvesGoodReduction/Curves/PlacesDegreeOne.lean) · [ResidueDisc.Main](Main.lean) · [Chart.DiscExpansion](../../../WildCovers/Chart/DiscExpansion.lean)
 
 ## Files here
 
@@ -67,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RigidGeometry | 2 | [ResidueDisc/AnalyticSum](AnalyticSum.lean) → [ResidueDiscs/IsometryOnIntegers](../../RigidGeometry/ResidueDiscs/IsometryOnIntegers.lean) |
 | FundamentalGroups | 1 | [ResidueDisc/ValueAtPoint](ValueAtPoint.lean) → [InertiaGenerator/Uniformizer](../../../FundamentalGroups/InertiaGenerator/Uniformizer.lean) |
 | GoodReduction | 1 | [ResidueDisc/Main](Main.lean) → [GoodReduction/RankOneFromRiemannRoch](../GoodReduction/RankOneFromRiemannRoch.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

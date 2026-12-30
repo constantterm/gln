@@ -16,17 +16,52 @@ One exit from this directory is [Centerless](Centerless.lean), imported by [Comp
 
 [Proof/Centerless](Centerless.lean) → [Structure/Theorems](../Theorems.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Centerless.lean](Centerless.lean#L150) at line 150
+## Statement of `exists_map_eq_exp`
 
-~~~lean
-theorem eq_zero_of_isPerfect [PreconnectedSpace G] [Group.IsPerfect G] (inj : Function.Injective σ)
-~~~
+In this directory, [Proof.LieAlgebra](LieAlgebra.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Conjugacy.lean](Conjugacy.lean#L129) at line 129
+- $( \mathsf{closed} : \mathsf{IsClosed} \thinspace ( H : \mathsf{Set} \thinspace G ) )$
 
-~~~lean
-theorem IsMaximalTorus.lieAlgebra_le (hT : IsMaximalTorus T) (closed : IsClosed (H : Set G))
-~~~
+- $( \mathsf{hX} : X \in \mathsf{lieAlgebra} \thinspace \sigma \thinspace H )$
+
+The conclusion is
+
+$$
+\exists g \in H , \sigma \thinspace g = \mathsf{exp} \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_map_eq_exp
+    (closed : IsClosed (H : Set G))
+    (hX : X ∈ lieAlgebra σ H) :
+    ∃ g ∈ H, σ g = exp X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["LieAlgebra"]
+    m2["Structure"]
+    m3["MatrixExpContinuous"]
+    m4["Centerless"]
+    m5["Torus"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Proof.Defs](Defs.lean) · [Proof.LieAlgebra](LieAlgebra.lean) · [Proof.Structure](../../Proof/Structure.lean) · [Calculus.MatrixExpContinuous](../../../../Calculus/MatrixExpContinuous.lean) · [Proof.Centerless](Centerless.lean) · [Proof.Torus](Torus.lean)
 
 ## Files here
 
@@ -61,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Theorems.lean | 2 | [Proof/Centerless](Centerless.lean) → [Structure/Theorems](../Theorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

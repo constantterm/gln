@@ -16,17 +16,49 @@ One exit from this directory is [WeierstrassCoordinateRingDedekind](WeierstrassC
 
 [FunctionField/WeierstrassCoordinateRingDedekind](WeierstrassCoordinateRingDedekind.lean) → [WeilPairing/WeierstrassExistsPairingOnTorsion](../../../Proofs/WeilPairing/WeierstrassExistsPairingOnTorsion.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [WeierstrassCoordinateRingDedekind.lean](WeierstrassCoordinateRingDedekind.lean#L7) at line 7
+## Statement of `cong_iff`
 
-~~~lean
-theorem WeierstrassCurve.Affine.CoordinateRing.isDedekindDomain {K : Type*} [Field K] [IsAlgClosed K] (W : WeierstrassCurve K) [W.IsElliptic] : IsDedekindDomain W.toAffine.CoordinateRing := by p2m_exact…
-~~~
+In a related module on the import path, [EllipticCurve.FunctionFieldPullback](../../../Definitions/EllipticCurve/FunctionFieldPullback.lean#L861) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeierstrassConstantOfTrivialDivisor.lean](WeierstrassConstantOfTrivialDivisor.lean#L5) at line 5
+- $\lbrace a \thinspace b : L \rbrace$
 
-~~~lean
-theorem WeierstrassCurve.Affine.FunctionField.exists_eq_algebraMap_of_valuation_eq_one {F : Type*} [Field F] {W : WeierstrassCurve F} [IsDedekindDomain W.toAffine.CoordinateRing] {f : W.toAffine.Functio…
-~~~
+The conclusion is
+
+$$
+v . \mathsf{Cong} \thinspace a \thinspace b \leftrightarrow v \thinspace ( a - b ) \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cong_iff
+    {a b : L} :
+    v.Cong a b ↔ v (a - b) < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FunctionFieldPullback"]
+    m1["WeierstrassGalois<br/>ActionOnPlaces"]
+    m2["OpenCommand"]
+    m3["TorsionGalois<br/>Irreducibility"]
+    m4["WeierstrassWeil<br/>FunctionGalois"]
+    m5["MemLp"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[EllipticCurve.FunctionFieldPullback](../../../Definitions/EllipticCurve/FunctionFieldPullback.lean) · [FunctionField.WeierstrassGaloisActionOnPlaces](WeierstrassGaloisActionOnPlaces.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [FreyCurve.TorsionGaloisIrreducibility](../../../Definitions/FreyCurve/TorsionGaloisIrreducibility.lean) · [WeilPairing.WeierstrassWeilFunctionGalois](../../../Proofs/WeilPairing/WeierstrassWeilFunctionGalois.lean) · [Compatibility.MemLp](../../../../../ForMathlib/Compatibility/MemLp.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Proofs | 14 | [FunctionField/WeierstrassCoordinateRingDedekind](WeierstrassCoordinateRingDedekind.lean) → [WeilPairing/WeierstrassExistsPairingOnTorsion](../../../Proofs/WeilPairing/WeierstrassExistsPairingOnTorsion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

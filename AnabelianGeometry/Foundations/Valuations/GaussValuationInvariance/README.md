@@ -16,17 +16,59 @@ One exit from this directory is [Theorem](Theorem.lean), imported by [Assembly/G
 
 [GaussValuationInvariance/Theorem](Theorem.lean) → [GoodReduction/PointPushing](../../Assembly/GoodReduction/PointPushing.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Theorem.lean](Theorem.lean#L8) at line 8
+## Statement of `valuation_lt_one_iff_inv_not_mem₆`
 
-~~~lean
-theorem gaussRing_preserved : GaussRingPreserved := gaussRing_preserved_of_rankOneOverPlace rank_one_over_place
-~~~
+In this directory, [GaussValuationInvariance.Content](Content.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L10) at line 10
+- $\lbrace M : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem gaussRing_preserved_of_rankOneOverPlace (hSO : RankOneOverPlace) : GaussRingPreserved := by
-~~~
+- $[ \mathsf{Field} \thinspace M ]$
+
+- $( B : \mathbf{N1} \thinspace M )$
+
+- $( x : M )$
+
+- $( \mathsf{hx} : x \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+B . \mathsf{valuation} \thinspace x \lt 1 \leftrightarrow x^{-1} \notin B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_lt_one_iff_inv_not_mem₆
+    {M : Type}
+    [Field M]
+    (B : ValuationSubring M)
+    (x : M)
+    (hx : x ≠ 0) :
+    B.valuation x < 1 ↔ x⁻¹ ∉ B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Content"]
+    m1["Transport"]
+    m2["Units"]
+    m3["Lemmas"]
+    m0 --> m1
+    m0 --> m2
+    m1 --> m3
+```
+
+[GaussValuationInvariance.Content](Content.lean) · [GaussValuationInvariance.Transport](Transport.lean) · [GaussValuationInvariance.Units](Units.lean) · [GaussValuationInvariance.Lemmas](Lemmas.lean)
 
 ## Files here
 
@@ -58,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 2 | [GaussValuationInvariance/Theorem](Theorem.lean) → [GoodReduction/PointPushing](../../Assembly/GoodReduction/PointPushing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

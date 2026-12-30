@@ -16,17 +16,49 @@ One exit from this directory is [Complex](Complex.lean), imported by [GaussianMo
 
 [Koszul/Complex](Complex.lean) → [Varieties/Defs](../../../Varieties/Defs.lean) → [Pascal/Field](../../../Varieties/Pascal/Field.lean) → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Complex.lean](Complex.lean#L94) at line 94
+## Statement of `Good.toCohomology_injective_of_good`
 
-~~~lean
-theorem exists_d_eq_of_regular [Fintype σ]
-~~~
+In this directory, [Koszul.RightResolution](RightResolution.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalSplitting.lean](LocalSplitting.lean#L80) at line 80
+- $( h : M . \mathsf{Good} \thinspace g )$
 
-~~~lean
-theorem Deep.flatOn {M : X.Mod} {g g' : X.G} (d : M.Deep X.dim h g') (r : M.Regular h g) : X.FlatOn Z M := by
-~~~
+The conclusion is
+
+$$
+\forall m \in M . \mathsf{deg} \thinspace g , M . \mathsf{toH} \thinspace m = 0 \to m = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Good.toCohomology_injective_of_good
+    (h : M.Good g) :
+    ∀ m ∈ M.deg g, M.toH m = 0 → m = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GradedComplex"]
+    m1["RightResolution"]
+    m2["LocalExactnessForms"]
+    m3["GoodDegrees"]
+    m4["LocalCohomologyShift"]
+    m5["Regularity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Koszul.GradedComplex](GradedComplex.lean) · [Koszul.RightResolution](RightResolution.lean) · [Points.LocalExactnessForms](../Points/LocalExactnessForms.lean) · [CechCohomology.GoodDegrees](../CechCohomology/GoodDegrees.lean) · [Koszul.LocalCohomologyShift](LocalCohomologyShift.lean) · [Koszul.Regularity](Regularity.lean)
 
 ## Subdirectories
 
@@ -78,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Varieties | 7 | [Koszul/Complex](Complex.lean) → [Varieties/Defs](../../../Varieties/Defs.lean) |
 | Lifting | 5 | [Koszul/GradedComplex](GradedComplex.lean) → [Lifting/Koszul](../../Lifting/Koszul.lean) |
 | Arakelov | 4 | [Koszul/Complex](Complex.lean) → [Digits/CechLocalCohomology](../../../Arakelov/Digits/CechLocalCohomology.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

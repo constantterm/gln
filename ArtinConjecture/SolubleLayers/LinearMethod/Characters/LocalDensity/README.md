@@ -16,17 +16,52 @@ One exit from this directory is [CommutatorForms](CommutatorForms.lean), importe
 
 [LocalDensity/CommutatorForms](CommutatorForms.lean) → [InducedComparison/EvenTransport](../../Multivectors/InitialGaloisForm/InducedComparison/EvenTransport.lean) → … 15 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CommutatorForms.lean](CommutatorForms.lean#L74) at line 74
+## Statement of `exists_cl`
 
-~~~lean
-theorem isForm [CommGroup G] [TopologicalSpace G] {U : Set (Chars G F)} (hU : Chars.Affinoid U) (π : K.fixingSubgroup →ₜ* G)
-~~~
+In this directory, [LocalDensity.CommutatorForms](CommutatorForms.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Torus.lean](Torus.lean#L64) at line 64
+- $( e : \delta = \mathsf{onUnits} \thinspace \chi )$
 
-~~~lean
-theorem exists_edge (φ : Kˣ →ₜ* G) (ℓ : G →ₜ* Multiplicative ℚ_[p])
-~~~
+- $( x : H \thinspace \delta )$
+
+The conclusion is
+
+$$
+\exists z , \mathsf{Coc} \thinspace \chi \thinspace z \land \mathsf{cl} \thinspace \delta \thinspace z = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_cl
+    (e : δ = onUnits χ)
+    (x : H δ) :
+    ∃ z, Coc χ z ∧ cl δ z = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Galois"]
+    m1["CommutatorForms"]
+    m2["UniversalCharacter"]
+    m3["HalvesDefs"]
+    m4["Spreading"]
+    m5["EvenTransport"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Blocks.Galois](../../Blocks/Galois.lean) · [LocalDensity.CommutatorForms](CommutatorForms.lean) · [Blocks.UniversalCharacter](../../Blocks/UniversalCharacter.lean) · [Characters.HalvesDefs](../HalvesDefs.lean) · [LocalDensity.Spreading](Spreading.lean) · [InducedComparison.EvenTransport](../../Multivectors/InitialGaloisForm/InducedComparison/EvenTransport.lean)
 
 ## Files here
 
@@ -63,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Multivectors | 2 | [LocalDensity/CommutatorForms](CommutatorForms.lean) → [InducedComparison/BoundaryBasisCoordinates](../../Multivectors/InitialGaloisForm/InducedComparison/BoundaryBasisCoordinates.lean) |
 | Bundles | 1 | [LocalDensity/Torus](Torus.lean) → [Bundles/LogAdditiveCharacters](../../Bundles/LogAdditiveCharacters.lean) |
 | LocalDensity.lean | 1 | [LocalDensity/Main](Main.lean) → [Characters/LocalDensity](../LocalDensity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

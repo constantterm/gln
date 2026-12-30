@@ -16,17 +16,45 @@ One exit from this directory is [FormsFiniteField](FormsFiniteField.lean), impor
 
 [RiemannRoch/FormsFiniteField](FormsFiniteField.lean) → [OrdinaryCover/Main](../OrdinaryCover/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FormsFiniteField.lean](FormsFiniteField.lean#L10) at line 10
+## Statement of `hDiv_deg_add₃`
 
-~~~lean
-theorem riemannRochForForms_of_canonicalFiniteClosure (q : ℕ) (hB : V.CurveBasicProperties.{0}) (hRRK : V.RiemannRochCanonicalFiniteClosure) : RiemannRochForForms.{0} q := by
-~~~
+In this directory, [RiemannRoch.SimplePolePowers](SimplePolePowers.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PlaceClassInjective.lean](PlaceClassInjective.lean#L12) at line 12
+- $( A \thinspace B : \mathsf{HDiv} \thinspace K \thinspace \mathsf{FK} )$
 
-~~~lean
-theorem place_eq_of_principal_sub_of_curveFacts (hB : PadicSections.V.CurveBasicProperties.{u}) : AbelJacobiInjective.{u} := by
-~~~
+The conclusion is
+
+$$
+( A + B ) . \mathsf{deg} = A . \mathsf{deg} + B . \mathsf{deg}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hDiv_deg_add₃
+    (A B : HDiv K FK) :
+    (A + B).deg = A.deg + B.deg
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PointInjectivity"]
+    m1["SimplePolePowers"]
+    m2["DimensionGrowth"]
+    m3["FinitenessHypotheses"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[TowerKummer.PointInjectivity](../../CurvesGoodReduction/TowerKummer/PointInjectivity.lean) · [RiemannRoch.SimplePolePowers](SimplePolePowers.lean) · [RiemannRoch.DimensionGrowth](DimensionGrowth.lean) · [MovingDivisors.FinitenessHypotheses](../../Curves/MovingDivisors/FinitenessHypotheses.lean)
 
 ## Files here
 
@@ -67,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Existence | 2 | [RiemannRoch/GenusMinusOneFiniteField](GenusMinusOneFiniteField.lean) → [Existence/MainFiniteField](../Existence/MainFiniteField.lean) |
 | Characters | 1 | [RiemannRoch/FrobeniusFixedCanonicalClass](FrobeniusFixedCanonicalClass.lean) → [Characters/AssemblyFiniteField](../Characters/AssemblyFiniteField.lean) |
 | Curves | 1 | [RiemannRoch/SimplePolePowers](SimplePolePowers.lean) → [MovingDivisors/FinitenessHypotheses](../../Curves/MovingDivisors/FinitenessHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

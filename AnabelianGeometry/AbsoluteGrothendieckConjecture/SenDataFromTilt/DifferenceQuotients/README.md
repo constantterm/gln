@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [HodgeTateWeights
 
 [DifferenceQuotients/Main](Main.lean) → [Weights/WeightsWellDefined](../../HodgeTateWeightsFreeProP/Weights/WeightsWellDefined.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L50) at line 50
+## Statement of `inertiaCyclotomicCharVal_conj`
 
-~~~lean
-theorem diff_quotient_limit_zero_of_tate_sen (hp3 : 3 ≤ p) (hT1C : tateSenTraceCp p) (hT23 : cyclotomicTateSenProjection p) :
-~~~
+In this directory, [DifferenceQuotients.Basic](Basic.lean#L117) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TateFixedElements.lean](TateFixedElements.lean#L25) at line 25
+- $( g \thinspace \sigma : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem differenceQuotient_limit_eq_zero_of_fixed (hp3 : 3 ≤ p) (hT23 : cyclotomicTateSenProjection p) (H1 : Subgroup (padicInertiaSubgroup p))
-~~~
+Here $\mathbf{N1}$ denotes `padicInertiaSubgroup`, $\mathbf{N2}$ denotes `inertiaCyclotomicCharVal`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace p \thinspace ( g^{-1} \cdot \sigma \cdot g ) = \mathbf{N2} \thinspace p \thinspace \sigma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inertiaCyclotomicCharVal_conj
+    (g σ : padicInertiaSubgroup p) :
+    inertiaCyclotomicCharVal p (g⁻¹ * σ * g) = inertiaCyclotomicCharVal p σ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>SenDataFromTilt.DifferenceQuotients.Basic"]
+    m2["CoboundaryOnKernel"]
+    m3["DenseSolutions"]
+    m4["TateFixedElements"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>SenDataFromTilt.DifferenceQuotients.Basic"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[HodgeTateJets.Statement](../HodgeTateJets/Statement.lean) · [DifferenceQuotients.Basic](Basic.lean) · [KummerCocycle.CoboundaryOnKernel](../KummerCocycle/CoboundaryOnKernel.lean) · [KummerCocycle.DenseSolutions](../KummerCocycle/DenseSolutions.lean) · [DifferenceQuotients.TateFixedElements](TateFixedElements.lean) · [DifferenceQuotients.Basic](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/SenDataFromTilt/DifferenceQuotients/Basic.lean)
 
 ## Files here
 
@@ -60,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DeterminantFactorization | 1 | [DifferenceQuotients/Main](Main.lean) → [SenWeights/Uniqueness](../../DeterminantFactorization/SenWeights/Uniqueness.lean) |
 | GaussPointSenTheory | 1 | [DifferenceQuotients/Main](Main.lean) → [Jets/Eigenvectors](../../GaussPointSenTheory/Jets/Eigenvectors.lean) |
 | OpenGroupSplitting | 1 | [DifferenceQuotients/Main](Main.lean) → [WeightOneOccurrence/TateVanishing](../../OpenGroupSplitting/WeightOneOccurrence/TateVanishing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

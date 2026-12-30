@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [RankTwo/Automorp
 
 [AdjointSquare/Main](Main.lean) → [Automorphic/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L32) at line 32
+## Statement of `local_zero`
 
-~~~lean
-theorem Λ_second (p : 0 < ε) : ∃ (K : ℝ) (N : ℕ), ∀ ψ, Known.IsPrimitive ψ → ∀ Z ≥ (ψ.𝔪.absNorm : ℝ) ^ (3 / 2 + ε),
-~~~
+In this directory, [AdjointSquare.DirichletSeries](DirichletSeries.lean#L67) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AnalyticConductor.lean](AnalyticConductor.lean#L117) at line 117
+- $( v )$
 
-~~~lean
-theorem differentiableOn_damping (j) : DifferentiableOn ℂ (fun s => damping j (s - t * I)) {s | 0 < s.re} := fun s p => by
-~~~
+The conclusion is
+
+$$
+\mathsf{without} \thinspace S \thinspace ( \mathsf{localCoeff} \thinspace f ) \thinspace v \thinspace 0 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem local_zero
+    (v) :
+    without S (localCoeff f) v 0 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Moments"]
+    m1["DirichletSeries"]
+    m2["Defs"]
+    m3["AnalyticConductor"]
+    m4["EulerProduct"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Ideals.Moments](../Ideals/Moments.lean) · [AdjointSquare.DirichletSeries](DirichletSeries.lean) · [RankinSelberg.Defs](../RankinSelberg/Defs.lean) · [AdjointSquare.AnalyticConductor](AnalyticConductor.lean) · [Mellin.EulerProduct](../Shimura/Mellin/EulerProduct.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 1 | [AdjointSquare/Main](Main.lean) → [Automorphic/Main](../Main.lean) |
 | Shimura | 1 | [AdjointSquare/DirichletSeries](DirichletSeries.lean) → [Mellin/EulerProduct](../Shimura/Mellin/EulerProduct.lean) |
 | SteinbergRankThree | 1 | [AdjointSquare/AnalyticConductor](AnalyticConductor.lean) → [LargeValues/DetectingPolynomial](../../../SteinbergRankThree/Automorphic/LargeValues/DetectingPolynomial.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

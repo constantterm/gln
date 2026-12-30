@@ -16,17 +16,46 @@ One exit from this directory is [Smoothing](Smoothing.lean), imported by [TraceF
 
 [GelfandInvariants/Smoothing](Smoothing.lean) → [TwistedAssembly/Main](../../TraceFormula/TwistedAssembly/Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Smoothing.lean](Smoothing.lean#L1513) at line 1513
+## Statement of `Ctx.hRQ`
 
-~~~lean
-theorem abstractContraction_holds : AbstractContraction := by
-~~~
+In this directory, [GelfandInvariants.Smoothing](Smoothing.lean#L1090) gives the following lemma. Section variables and instances remain in scope.
 
-From [ModulusOfContinuity.lean](ModulusOfContinuity.lean#L1483) at line 1483
+The conclusion is
 
-~~~lean
-theorem J_conv {a b c : SmoothCompactKernels N δ} (ha : Ker w a.1) (hb : Ker w b.1) (hc : c.1 = kernelConvolution₂ μ a.1 b.1) (x) :
-~~~
+$$
+\forall z \in C , R \thinspace ( \mathsf{Qf} \thinspace z ) = F \thinspace ( z - R \thinspace z )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma Ctx.hRQ :
+    ∀ z ∈ C, R (Qf z) = F (z - R z)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MeasureLemmas"]
+    m1["Smoothing"]
+    m2["Defs"]
+    m3["BurnsideCommutant"]
+    m4["Centrality"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LanglandsClassification.MeasureLemmas](../LanglandsClassification/MeasureLemmas.lean) · [GelfandInvariants.Smoothing](Smoothing.lean) · [ChainMapKernels.Defs](../ChainMapKernels/Defs.lean) · [UnitaryCohomology.BurnsideCommutant](../UnitaryCohomology/BurnsideCommutant.lean) · [GelfandInvariants.Centrality](Centrality.lean) · [TwistedAssembly.Main](../../TraceFormula/TwistedAssembly/Main.lean)
 
 ## Files here
 
@@ -67,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HarmonicAnalysis | 6 | [GelfandInvariants/ActionOnCochains](ActionOnCochains.lean) → [Regularity/RegularRepresentationPairing](../../HarmonicAnalysis/Regularity/RegularRepresentationPairing.lean) |
 | HeckeAlgebras | 1 | [GelfandInvariants/ModulusOfContinuity](ModulusOfContinuity.lean) → [SphericalOperators/GelfandTrick](../../HeckeAlgebras/SphericalOperators/GelfandTrick.lean) |
 | LieTheory | 1 | [GelfandInvariants/HighestWeightScalars](HighestWeightScalars.lean) → [PerelomovPopov/EmptyWord](../../LieTheory/PerelomovPopov/EmptyWord.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

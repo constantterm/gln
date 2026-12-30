@@ -16,17 +16,49 @@ One exit from this directory is [CocycleHypotheses](CocycleHypotheses.lean), imp
 
 [ZetaCocycle/CocycleHypotheses](CocycleHypotheses.lean) → [ZetaCocycle/GodementJacquetGeneric](../../Assembly/ZetaCocycle/GodementJacquetGeneric.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CocycleHypotheses.lean](CocycleHypotheses.lean#L6) at line 6
+## Statement of `dom_iff`
 
-~~~lean
-def P4C : Prop := ArtinGalois.Z.P4
-~~~
+In a related module on the import path, [GaussianCocycle.HermitianPartForm](../../Analysis/GaussianCocycle/HermitianPartForm.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DifferentialForms.lean](DifferentialForms.lean#L9) at line 9
+- $( H : J \to J \to \mathbb{C} )$
 
-~~~lean
-def face {n : ℕ} (j : Fin (n + 2)) (t : Fin n → ℝ) : Fin (n + 1) → ℝ :=
-~~~
+The conclusion is
+
+$$
+H \in \mathsf{Dom} \thinspace J \leftrightarrow \forall x : J \to \mathbb{C} , x \ne 0 \to 0 \lt \mathsf{qf} \thinspace H \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dom_iff
+    (H : J → J → ℂ) :
+    H ∈ Dom J ↔ ∀ x : J → ℂ, x ≠ 0 → 0 < qf H x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ThetaSeries"]
+    m1["HermitianPartForm"]
+    m2["SimplicialCycles"]
+    m3["Pullback"]
+    m4["Main"]
+    m5["ActionAndMeasure"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[ZetaCocycle.ThetaSeries](ThetaSeries.lean) · [GaussianCocycle.HermitianPartForm](../../Analysis/GaussianCocycle/HermitianPartForm.lean) · [ZetaCocycle.SimplicialCycles](SimplicialCycles.lean) · [ZetaCocycle.Pullback](Pullback.lean) · [ConeQuotientIntegration.Main](../../AutomorphicForms/ConeQuotientIntegration/Main.lean) · [ConeQuotientIntegration.ActionAndMeasure](../../AutomorphicForms/ConeQuotientIntegration/ActionAndMeasure.lean)
 
 ## Files here
 
@@ -73,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunctions | 13 | [ZetaCocycle/AnalyticData](AnalyticData.lean) → [GodementJacquetLocal/GammaFactorNonvanishing](../../LFunctions/GodementJacquetLocal/GammaFactorNonvanishing.lean) |
 | Assembly | 5 | [ZetaCocycle/CocycleHypotheses](CocycleHypotheses.lean) → [ZetaCocycle/GodementJacquetGeneric](../../Assembly/ZetaCocycle/GodementJacquetGeneric.lean) |
 | LocallySymmetricSpaces | 3 | [ZetaCocycle/AnalyticData](AnalyticData.lean) → [LocallySymmetricSpaces/FundamentalClass](../LocallySymmetricSpaces/FundamentalClass.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

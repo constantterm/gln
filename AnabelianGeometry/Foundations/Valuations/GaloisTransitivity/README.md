@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [Curves/DivisorPu
 
 [GaloisTransitivity/Main](Main.lean) → [DivisorPullbackPushforward/GaloisTransitivity](../../Curves/DivisorPullbackPushforward/GaloisTransitivity.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L48) at line 48
+## Statement of `valuation_lt_one_iff_algebraMap_lt_one`
 
-~~~lean
-theorem galois_transitive_on_valuations_holds : GaloisTransitiveOnValuationSubrings := by
-~~~
+In this directory, [GaloisTransitivity.IntegralQuotient](IntegralQuotient.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnitDenominator.lean](UnitDenominator.lean#L70) at line 70
+- $( B : \mathbf{N1} \thinspace L )$
 
-~~~lean
-theorem valuationSubring_le_of_integral_lt_one [FiniteDimensional K L] (B B' : ValuationSubring L)
-~~~
+- $( \mathsf{hB} : B . \mathsf{comap} \thinspace ( \mathsf{algebraMap} \thinspace K \thinspace L ) = A )$
+
+- $( a : K )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+A . \mathsf{valuation} \thinspace a \lt 1 \leftrightarrow B . \mathsf{valuation} \thinspace ( \mathsf{algebraMap} \thinspace K \thinspace L \thinspace a ) \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_lt_one_iff_algebraMap_lt_one
+    (B : ValuationSubring L)
+    (hB : B.comap (algebraMap K L) = A)
+    (a : K) :
+    A.valuation a < 1 ↔ B.valuation (algebraMap K L a) < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegralTruncation"]
+    m1["IntegralQuotient"]
+    m2["PlaceTrace"]
+    m3["UnitDenominator"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[GaloisTransitivity.IntegralTruncation](IntegralTruncation.lean) · [GaloisTransitivity.IntegralQuotient](IntegralQuotient.lean) · [KummerCover.PlaceTrace](../../FunctionFields/KummerCover/PlaceTrace.lean) · [GaloisTransitivity.UnitDenominator](UnitDenominator.lean)
 
 ## Files here
 
@@ -57,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 3 | [GaloisTransitivity/Main](Main.lean) → [DivisorPullbackPushforward/GaloisTransitivity](../../Curves/DivisorPullbackPushforward/GaloisTransitivity.lean) |
 | Assembly | 1 | [GaloisTransitivity/Main](Main.lean) → [GoodReduction/TowerDownFromKummer](../../Assembly/GoodReduction/TowerDownFromKummer.lean) |
 | GaussPoints | 1 | [GaloisTransitivity/Main](Main.lean) → [GaussPoints/Bound](../GaussPoints/Bound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

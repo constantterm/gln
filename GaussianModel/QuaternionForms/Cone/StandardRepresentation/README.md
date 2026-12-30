@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [QuaternionForms/
 
 [StandardRepresentation/Main](Main.lean) → [LocalFactors/ExplicitFormulaFields](../../LocalFactors/ExplicitFormulaFields.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L32) at line 32
+## Statement of `ratio_turn`
 
-~~~lean
-theorem HasSpin.exists_half_prime (k : α.HasSpin none) {o : α.Place} (C : o.Completion) {p : Nat.Primes} (h : o.IsOver p) : ∃ M : C.S.Covering, M.HasHalf := by
-~~~
+In this directory, [StandardRepresentation.FramedLattices](FramedLattices.lean#L28) gives the following theorem. Section variables and instances remain in scope.
 
-From [FramedLattices.lean](FramedLattices.lean#L155) at line 155
+The conclusion is
 
-~~~lean
-theorem Ref.differ_point (W : Ref S) (σ : D) (h : Scales r (S σ)) : W.Differ (.point A) (.map (.point A) h) (W.Y.rot σ)⁻¹ := by
-~~~
+$$
+\mathsf{Link} . \mathsf{ratio} \thinspace ( \mathsf{turn} \thinspace u \thinspace s ) \thinspace ( \mathsf{turn} \thinspace w \thinspace t ) = . \mathsf{ratio} \thinspace u \thinspace w \leftrightarrow s = t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ratio_turn :
+    Link.ratio (turn u s) (turn w t) = .ratio u w ↔ s = t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RelativePosition"]
+    m1["FramedLattices"]
+    m2["Covers"]
+    m3["Main"]
+    m4["Cover"]
+    m5["GenericPoints"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[StandardRepresentation.RelativePosition](RelativePosition.lean) · [StandardRepresentation.FramedLattices](FramedLattices.lean) · [Cone.Covers](../Covers.lean) · [Specialisation.Main](../../Specialisation/Main.lean) · [StandardRepresentation.Cover](Cover.lean) · [StandardRepresentation.GenericPoints](GenericPoints.lean)
 
 ## Files here
 
@@ -62,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 1 | [StandardRepresentation/Main](Main.lean) → [LocalGroups/WeilGroupTimesSU2](../../../../AutomorphicForms/UnramifiedPlaces/LocalGroups/WeilGroupTimesSU2.lean) |
 | ComplexPlace.lean | 1 | [StandardRepresentation/FramedLattices](FramedLattices.lean) → [Cone/ComplexPlace](../ComplexPlace.lean) |
 | LocalFactors | 1 | [StandardRepresentation/Main](Main.lean) → [LocalFactors/ExplicitFormulaFields](../../LocalFactors/ExplicitFormulaFields.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

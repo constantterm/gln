@@ -16,17 +16,47 @@ One exit from this directory is [CharacterSums](CharacterSums.lean), imported by
 
 [NonZeroDivisors/CharacterSums](CharacterSums.lean) → [Faces/ThetaNonZeroDivisor](../../../../Compressions/Faces/ThetaNonZeroDivisor.lean) → … 9 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [CharacterSums.lean](CharacterSums.lean#L222) at line 222
+## Statement of `Ind.ne`
 
-~~~lean
-theorem exists_denom (r : Ready 𝔱 A 𝔶 S) (inn : RankInduction₂.Inner (Cond.locus {} 𝔶 S) 𝔮 𝔶) : ∃ a : (𝔱.fr n S).Ops 𝔱.𝔫 → _, a 1 ∉ hecke 𝔮 ∧
-~~~
+In this directory, [NonZeroDivisors.IndependentTranslates](IndependentTranslates.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IndependentTranslates.lean](IndependentTranslates.lean#L144) at line 144
+- $( h : \mathsf{Ind} \thinspace N \thinspace r )$
 
-~~~lean
-theorem Ind.mul [Field K] [Algebra B K] [IsFractionRing B K] (hN : N ∈ [⊥, CommGroup.torsion G]) {a' c : _ → _ → _ → K} (h : Ind N a) (h' : Ind N a') {f : 𝔸 B G} (u : IsUnit f)
-~~~
+The conclusion is
+
+$$
+\exists U \thinspace g \thinspace k , N \le U . \mathsf{toSubgroup} \land r \thinspace U \thinspace g \thinspace k \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Ind.ne
+    (h : Ind N r) :
+    ∃ U g k, N ≤ U.toSubgroup ∧ r U g k ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["JetLifting"]
+    m1["IndependentTranslates"]
+    m2["ModuleMeasures"]
+    m3["CharacterSums"]
+    m4["ProductFormula"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[ParallelSolutions.JetLifting](../../../../LocalAtP/ParallelSolutions/JetLifting.lean) · [NonZeroDivisors.IndependentTranslates](IndependentTranslates.lean) · [CancellationLemmas.ModuleMeasures](../../CancellationLemmas/ModuleMeasures.lean) · [NonZeroDivisors.CharacterSums](CharacterSums.lean) · [CancellationLemmas.ProductFormula](../../CancellationLemmas/ProductFormula.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Compressions | 2 | [NonZeroDivisors/CharacterSums](CharacterSums.lean) → [Faces/ThetaNonZeroDivisor](../../../../Compressions/Faces/ThetaNonZeroDivisor.lean) |
 | CancellationLemmas | 1 | [NonZeroDivisors/IndependentTranslates](IndependentTranslates.lean) → [CancellationLemmas/ProductFormula](../../CancellationLemmas/ProductFormula.lean) |
 | ThetaNonZeroDivisor.lean | 1 | [NonZeroDivisors/CharacterSums](CharacterSums.lean) → [ArcLemmas/ThetaNonZeroDivisor](../ThetaNonZeroDivisor.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

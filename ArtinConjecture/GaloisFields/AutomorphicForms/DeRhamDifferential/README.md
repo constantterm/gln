@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [DeRhamDifferential/Main](Main.lean) → [SignLemma/FromHypotheses](../SignLemma/FromHypotheses.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `prodMatrix_mul₃`
 
-~~~lean
-theorem ArtinGalois.HarmonicFormComparison.dRd_holds : ArtinGalois.HarmonicFormComparison.DRd := by
-~~~
+In this directory, [DeRhamDifferential.FiniteInfiniteCommute](FiniteInfiniteCommute.lean#L70) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DerivativeSmoothness.lean](DerivativeSmoothness.lean#L146) at line 146
+- $( P \thinspace P^{\prime} \thinspace Q \thinspace Q^{\prime} )$
 
-~~~lean
-theorem smooth_dC₂ (F : RamanujanSelberg.G D.K D.N → ℂ) (hF : IsSmoothAtInfinity₂ D j F) (Z : ComplexLieAlgebraCoordinates D) : IsSmoothAtInfinity₂ D j (fun x => dC D j F Z x) := by
-~~~
+The conclusion is
+
+$$
+\mathsf{pm} \thinspace D \thinspace P \thinspace Q \cdot \mathsf{pm} \thinspace D \thinspace P^{\prime} \thinspace Q^{\prime} = \mathsf{pm} \thinspace D \thinspace ( P \cdot P^{\prime} ) \thinspace ( Q \cdot Q^{\prime} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem prodMatrix_mul₃
+    (P P' Q Q') :
+    pm D P Q * pm D P' Q' = pm D (P * P') (Q * Q')
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DeRhamResolution"]
+    m1["FiniteInfiniteCommute"]
+    m2["DerivativeSmoothness"]
+    m3["RelativeMinorExpansion"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[CochainModel.DeRhamResolution](../../Statements/CochainModel/DeRhamResolution.lean) · [DeRhamDifferential.FiniteInfiniteCommute](FiniteInfiniteCommute.lean) · [DeRhamDifferential.DerivativeSmoothness](DerivativeSmoothness.lean) · [ChevalleyEilenberg.RelativeMinorExpansion](../../LieTheory/ChevalleyEilenberg/RelativeMinorExpansion.lean)
 
 ## Files here
 
@@ -68,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LieTheory | 2 | [DeRhamDifferential/RationalEquivariance](RationalEquivariance.lean) → [ChevalleyEilenberg/DifferentialOnBasis](../../LieTheory/ChevalleyEilenberg/DifferentialOnBasis.lean) |
 | Adeles | 1 | [DeRhamDifferential/DerivativeSmoothness](DerivativeSmoothness.lean) → [Charts/Surjectivity](../../Adeles/Charts/Surjectivity.lean) |
 | RepresentativeIndependence | 1 | [DeRhamDifferential/DerivativeSmoothness](DerivativeSmoothness.lean) → [RepresentativeIndependence/SmoothTranslate](../RepresentativeIndependence/SmoothTranslate.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

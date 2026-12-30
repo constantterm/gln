@@ -16,17 +16,51 @@ One exit from this directory is [CoordinateRingDedekind](CoordinateRingDedekind.
 
 [WeierstrassFunctionField/CoordinateRingDedekind](CoordinateRingDedekind.lean) → [FunctionField/WeierstrassCoordinateRingDedekind](../../Theorems/EllipticCurves/FunctionField/WeierstrassCoordinateRingDedekind.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CoordinateRingDedekind.lean](CoordinateRingDedekind.lean#L187) at line 187
+## Statement of `mk_mem_XYIdeal_iff'`
 
-~~~lean
-theorem solution {K : Type*} [Field K] [IsAlgClosed K] (W : WeierstrassCurve K) [W.IsElliptic] : IsDedekindDomain W.toAffine.CoordinateRing :=
-~~~
+In this directory, [WeierstrassFunctionField.CoordinateRingDedekind](CoordinateRingDedekind.lean#L39) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MultiplicationPullbackValuation.lean](MultiplicationPullbackValuation.lean#L78) at line 78
+- $\lbrace x \thinspace y : F \rbrace$
 
-~~~lean
-theorem solution {F : Type*} {K : Type*} [Field F] [Field K] [Algebra F K] [DecidableEq K] [IsAlgClosed K] (W : WeierstrassCurve F) [W.IsElliptic] [IsDedekindDomain (W⁄K).CoordinateRing] {n : ℕ} (hn : (…
-~~~
+- $( h : W . \mathsf{Equation} \thinspace x \thinspace y )$
+
+- $( p : F [ X ] [ Y ] )$
+
+The conclusion is
+
+$$
+\mathsf{mk} \thinspace W \thinspace p \in \mathsf{XYIdeal} \thinspace W \thinspace x \thinspace ( C \thinspace y ) \leftrightarrow p . \mathsf{evalEval} \thinspace x \thinspace y = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mk_mem_XYIdeal_iff'
+    {x y : F}
+    (h : W.Equation x y)
+    (p : F[X][Y]) :
+    mk W p ∈ XYIdeal W x (C y) ↔ p.evalEval x y = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["CoordinateRingDedekind"]
+    m2["OpenCommand"]
+    m3["WeierstrassCoordinate<br/>RingDedekind"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [WeierstrassFunctionField.CoordinateRingDedekind](CoordinateRingDedekind.lean) · [Proofs.OpenCommand](../OpenCommand.lean) · [FunctionField.WeierstrassCoordinateRingDedekind](../../Theorems/EllipticCurves/FunctionField/WeierstrassCoordinateRingDedekind.lean)
 
 ## Files here
 
@@ -67,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Theorems | 14 | [WeierstrassFunctionField/CoordinateRingDedekind](CoordinateRingDedekind.lean) → [FunctionField/WeierstrassCoordinateRingDedekind](../../Theorems/EllipticCurves/FunctionField/WeierstrassCoordinateRingDedekind.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

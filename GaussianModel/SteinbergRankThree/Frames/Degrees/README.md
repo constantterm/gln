@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [SteinbergRankThr
 
 [Degrees/Main](Main.lean) → [Frames/ApproximateRationality](../ApproximateRationality.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L103) at line 103
+## Statement of `Covers.rad_le`
 
-~~~lean
-theorem hasJetDegrees (k : v.HasPadDegrees κ) (p : 0 ≤ κ) : v.HasJetDegrees κ := fun t t0 h h0 => by
-~~~
+In this directory, [Degrees.Radius](Radius.lean#L65) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L39) at line 39
+- $( c : \mathsf{Covers} \thinspace k \thinspace \varepsilon \thinspace X \thinspace Y )$
 
-~~~lean
-theorem exists_degLe_of_deficit : ∃ K > 0, ∀ {B : Ω.Sub Unit} {C : ℝ}, v.field B → B ≠ ⊤ →
-~~~
+- $( p : 0 \lt \kappa )$
+
+- $( l : 0 \le r )$
+
+The conclusion is
+
+$$
+Y . \mathsf{rad} \thinspace k \thinspace \kappa \thinspace r \le X . \mathsf{rad} \thinspace k \thinspace \kappa \thinspace r + \varepsilon \cdot r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Covers.rad_le
+    (c : Covers k ε X Y)
+    (p : 0 < κ)
+    (l : 0 ≤ r) :
+    Y.rad k κ r ≤ X.rad k κ r + ε * r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MeanComparison"]
+    m1["Radius"]
+    m2["Mixture"]
+    m3["CoveringsInclusions"]
+    m4["RadiusExcess"]
+    m5["ProductRelations"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Radius.MeanComparison](Radius/MeanComparison.lean) · [Degrees.Radius](Radius.lean) · [Hull.Mixture](../../../MaassForms/Variety/Hull/Mixture.lean) · [Hull.CoveringsInclusions](../../../MaassForms/Variety/Hull/CoveringsInclusions.lean) · [Degrees.RadiusExcess](RadiusExcess.lean) · [Degrees.ProductRelations](ProductRelations.lean)
 
 ## Subdirectories
 
@@ -81,5 +119,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Picard | 2 | [Degrees/Tame](Tame.lean) → [RiemannRoch/Volume](../../Picard/Modules/IntersectionNumbers/RiemannRoch/Volume.lean) |
 | ApproximateRationality.lean | 1 | [Degrees/Main](Main.lean) → [Frames/ApproximateRationality](../ApproximateRationality.lean) |
 | Defs.lean | 1 | [Degrees/Defs](Defs.lean) → [Frames/Defs](../Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

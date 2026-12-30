@@ -16,17 +16,51 @@ One exit from this directory is [GaussFields/GaussPointClasses](GaussFields/Gaus
 
 [GaussFields/GaussPointClasses](GaussFields/GaussPointClasses.lean) → [NonsplitLocalTheorem/BranchPointSection](../BranchPointSection.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GaussFields/GaussPointClasses.lean](GaussFields/GaussPointClasses.lean#L117) at line 117
+## Statement of `mem_conjSubgroup_iff₄`
 
-~~~lean
-theorem ex_of (hL : LinkStatement p) (h1 : CleanPairModule₂ p) (h2 : Full_Cut p) (h3 : Rk_Cut p) (h4 : Dim_Cut p)
-~~~
+In this subtree, [TowerForms.CoordinateChange](TowerForms/CoordinateChange.lean#L221) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaussFields/Main.lean](GaussFields/Main.lean#L11) at line 11
+- $( x : \mathbf{N1} \thinspace A )$
 
-~~~lean
-theorem w71_Ex : GaussPointExistence₃ p := Ex.ex_main p (Gf.isCompatibleRootsOfUnity_eps p) (Gf.nonempty_gaussField p)
-~~~
+Here $\mathbf{N1}$ denotes `GroupCrossedProduct`.
+
+The conclusion is
+
+$$
+x \in \mathsf{omE} \thinspace T \thinspace f \leftrightarrow f^{-1} \cdot x \cdot f \in T . E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_conjSubgroup_iff₄
+    (x : GroupCrossedProduct A) :
+    x ∈ omE T f ↔ f⁻¹ * x * f ∈ T.E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussPointClasses"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>NonsplitLocalTheorem.Towers.TowerForms.CoordinateChange"]
+    m2["Notation"]
+    m3["Main"]
+    m4["ConjugateTower"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.Nonsplit<br/>LocalTheorem.Towers.TowerForms.CoordinateChange"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[GaussFields.GaussPointClasses](GaussFields/GaussPointClasses.lean) · [TowerForms.CoordinateChange](TowerForms/CoordinateChange.lean) · [NonsplitLocalTheorem.Notation](../Notation.lean) · [TowerForms.Main](TowerForms/Main.lean) · [TowerForms.ConjugateTower](TowerForms/ConjugateTower.lean) · [TowerForms.CoordinateChange](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/NonsplitLocalTheorem/Towers/TowerForms/CoordinateChange.lean)
 
 ## Subdirectories
 
@@ -60,5 +94,3 @@ theorem w71_Ex : GaussPointExistence₃ p := Ex.ex_main p (Gf.isCompatibleRootsO
 | CrossedProductTower | 10 | [BranchPoint/ChainStatements](BranchPoint/ChainStatements.lean) → [CrossedProductTower/BranchPoint](../CrossedProductTower/BranchPoint.lean) |
 | BranchPointSection | 2 | [Levels/CuspConjugation](Levels/CuspConjugation.lean) → [BranchPointSection/PlaceStabiliser](../BranchPointSection/PlaceStabiliser.lean) |
 | BranchPointSection.lean | 1 | [GaussFields/GaussPointClasses](GaussFields/GaussPointClasses.lean) → [NonsplitLocalTheorem/BranchPointSection](../BranchPointSection.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

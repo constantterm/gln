@@ -16,17 +16,49 @@ One exit from this directory is [Coboundary](Coboundary.lean), imported by [Rank
 
 [CocycleAnnihilation/Coboundary](Coboundary.lean) → [ObstructionVanishing/UniformDetection](../ObstructionVanishing/UniformDetection.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Coboundary.lean](Coboundary.lean#L10) at line 10
+## Statement of `rad`
 
-~~~lean
-theorem gam (X : Γ →* MatrixVectorAlgebra n R) (lam : R)
-~~~
+In this directory, [CocycleAnnihilation.FormVanishing](FormVanishing.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CyclotomicCocycle.lean](CyclotomicCocycle.lean#L15) at line 15
+- $( a \thinspace b : \mathbf{N1} \thinspace n \thinspace R )$
 
-~~~lean
-theorem cyc (f : F.G → M) (hf : ∀ g h, f (g * h) = f g + (F.ε g : ℤ_[p]) • f h) (h0 : ∀ g, F.ε g = 1 → f g = 0) :
-~~~
+Here $\mathbf{N1}$ denotes `MatrixVectorAlgebra`.
+
+The conclusion is
+
+$$
+B \thinspace a \thinspace b = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rad
+    (a b : MatrixVectorAlgebra n R) :
+    B a b = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CyclicCocycles"]
+    m1["FormVanishing"]
+    m2["Coboundary"]
+    m3["AlgebraRepresentations"]
+    m4["UniformDetection"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[DualCocycles.CyclicCocycles](../../../AllFields/GaloisPoints/DualCocycles/CyclicCocycles.lean) · [CocycleAnnihilation.FormVanishing](FormVanishing.lean) · [CocycleAnnihilation.Coboundary](Coboundary.lean) · [DualCocycles.AlgebraRepresentations](../../../AllFields/GaloisPoints/DualCocycles/AlgebraRepresentations.lean) · [ObstructionVanishing.UniformDetection](../ObstructionVanishing/UniformDetection.lean)
 
 ## Files here
 
@@ -54,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ObstructionVanishing | 3 | [CocycleAnnihilation/Coboundary](Coboundary.lean) → [ObstructionVanishing/UniformDetection](../ObstructionVanishing/UniformDetection.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

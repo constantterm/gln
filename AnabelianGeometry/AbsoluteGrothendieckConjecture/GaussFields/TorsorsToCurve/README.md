@@ -16,17 +16,44 @@ One exit from this directory is [Statement](Statement.lean), imported by [Absolu
 
 [TorsorsToCurve/Statement](Statement.lean) → [GaussFieldsAbelConverse/Statement](../../GaussFieldsAbelConverse/Statement.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L13) at line 13
+## Statement of `curveOfTorsors_thm`
 
-~~~lean
-def curveExistenceConclusion (K : Type) [NontriviallyNormedField K] [IsUltrametricDist K] (d : ℕ) (HH : Type)
-~~~
+In this directory, [TorsorsToCurve.Main](Main.lean#L50) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L50) at line 50
+The conclusion is
 
-~~~lean
-theorem curveOfTorsors_thm : curveOfTorsors := by
-~~~
+$$
+\mathsf{curveOfTorsors}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem curveOfTorsors_thm :
+    curveOfTorsors
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["TorsorsToCurve.Main"]
+    m2["KummerDataHypotheses"]
+    m3["OneFormCoordinates.Main"]
+    m4["AbelRelation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TorsorsToCurve.Statement](Statement.lean) · [TorsorsToCurve.Main](Main.lean) · [LogDerivativeLimits.KummerDataHypotheses](../LogDerivativeLimits/KummerDataHypotheses.lean) · [OneFormCoordinates.Main](../OneFormCoordinates/Main.lean) · [TwistedCohomology.AbelRelation](../../GaussFieldsAbelConverse/TwistedCohomology/AbelRelation.lean)
 
 ## Files here
 
@@ -54,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GaussFieldsAbelConverse | 2 | [TorsorsToCurve/Statement](Statement.lean) → [GaussFieldsAbelConverse/Statement](../../GaussFieldsAbelConverse/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

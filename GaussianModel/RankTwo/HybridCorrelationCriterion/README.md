@@ -16,17 +16,47 @@ One exit from this directory is [EigenvalueCorrelation/HardSubspaces](Eigenvalue
 
 [EigenvalueCorrelation/HardSubspaces](EigenvalueCorrelation/HardSubspaces.lean) → [SmallField/HardSeparating](../../SteinbergRankThree/ConstantExtension/SmallField/HardSeparating.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [EigenvalueCorrelation/HardSubspaces.lean](EigenvalueCorrelation/HardSubspaces.lean#L125) at line 125
+## Statement of `exists_part`
 
-~~~lean
-theorem Strong.map {K F : Lin} [Tensor K] [Tensor F] (h : Strong K) (e : SitedFieldEmbedding K F) : Strong F := fun n => have ⟨𝓗, h⟩ := h n; ⟨𝓗.map e, h⟩
-~~~
+In this subtree, [SectionCounting.NegligibleShifts](Tower/Balls/SectionCounting/NegligibleShifts.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Degenerations/Main.lean](Degenerations/Main.lean#L68) at line 68
+- $( h : X . \mathsf{whole} = \mathsf{sys} \thinspace N \thinspace A )$
 
-~~~lean
-theorem eventually_nef {a} {D : F.S.Prim} (h : Nef (a, D)) : ∀ᶠ t : ℝ in 𝓝[>] 0, Nef (1 / 2, t • D) := by
-~~~
+Here $\mathbf{N1}$ denotes `subsystemClassMk`.
+
+The conclusion is
+
+$$
+\exists C , \mathbf{N1} \thinspace C \thinspace N \thinspace A = X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_part
+    (h : X.whole = sys N A) :
+    ∃ C, subsystemClassMk C N A = X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalProportions"]
+    m1["NegligibleShifts"]
+    m2["KernelPerturbation"]
+    m3["VanishingSections"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Ideals.LocalProportions](Tower/Ideals/LocalProportions.lean) · [SectionCounting.NegligibleShifts](Tower/Balls/SectionCounting/NegligibleShifts.lean) · [PointsWithModule.KernelPerturbation](../Multipliers/Balls/PointsWithModule/KernelPerturbation.lean) · [SectionCounting.VanishingSections](Tower/Balls/SectionCounting/VanishingSections.lean)
 
 ## Subdirectories
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SignComparison | 3 | [EigenvalueCorrelation/FieldsOverSequence](EigenvalueCorrelation/FieldsOverSequence.lean) → [AlgebraicClasses/UltrafilterIteration](../SignComparison/AlgebraicClasses/UltrafilterIteration.lean) |
 | BaseField | 1 | [EigenvalueCorrelation/HardSubspaces](EigenvalueCorrelation/HardSubspaces.lean) → [Existence/Main](../BaseField/Existence/Main.lean) |
 | FormsAsCovers | 1 | [FlatSystems/Flat](ProductOfSurfaces/FlatSystems/Flat.lean) → [Legs/FibrePower](../../FormsAsCovers/MainTheorem/PiecesTheorem/Legs/FibrePower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [ConstantClasses/
 
 [AxLemma/Main](Main.lean) → [Nonpersistence/NoPersistentClass](../Nonpersistence/NoPersistentClass.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `ax_lemma_isometry_group`
 
-~~~lean
-theorem ax_lemma_isometry_group : Axg_Cut := by
-~~~
+In this directory, [AxLemma.Main](Main.lean#L8) gives the following theorem. Section variables and instances remain in scope.
 
-From [ConjugatesOrbit.lean](ConjugatesOrbit.lean#L20) at line 20
+Here $\mathbf{N1}$ denotes `Axg_Cut`.
 
-~~~lean
-theorem exists_smul_eq_of_root_minpoly {y : K} (hy : IsAlgebraic (FixedPoints.subfield Γ K) y) (r : K)
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ax_lemma_isometry_group :
+    Axg_Cut
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConjugatesOrbit"]
+    m1["ConstantClasses.<br/>AxLemma.Main"]
+    m2["PadicPeriodAnalysis.<br/>AxLemma.Main"]
+    m3["NoPersistentClass"]
+    m4["MovedElements"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[AxLemma.ConjugatesOrbit](ConjugatesOrbit.lean) · [AxLemma.Main](Main.lean) · [AxLemma.Main](../../PadicPeriodAnalysis/AxLemma/Main.lean) · [Nonpersistence.NoPersistentClass](../Nonpersistence/NoPersistentClass.lean) · [GaussFieldGalois.MovedElements](../../LeafConnection/GaussFieldGalois/MovedElements.lean)
 
 ## Files here
 
@@ -54,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LeafConnection | 1 | [AxLemma/Main](Main.lean) → [GaussFieldGalois/MovedElements](../../LeafConnection/GaussFieldGalois/MovedElements.lean) |
 | Nonpersistence | 1 | [AxLemma/Main](Main.lean) → [Nonpersistence/NoPersistentClass](../Nonpersistence/NoPersistentClass.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

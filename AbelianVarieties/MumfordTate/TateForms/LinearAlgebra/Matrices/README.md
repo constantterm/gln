@@ -16,17 +16,50 @@ One exit from this directory is [SmithNormalFormZMod](SmithNormalFormZMod.lean),
 
 [Matrices/SmithNormalFormZMod](SmithNormalFormZMod.lean) → [PrimePowerLengths/Purity](../../../../PadicPeriodBound/JetModuleSystems/PrimePowerLengths/Purity.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SmithNormalFormZMod.lean](SmithNormalFormZMod.lean#L255) at line 255
+## Statement of `exists_smithFormRelation_perm_columns`
 
-~~~lean
-theorem exists_smithNormalForm_zmod_prime_pow (q d : ℕ) (hq : q.Prime) (ι : Type) [Fintype ι] [DecidableEq ι] (t : Matrix ι ι (ZMod (q ^ d))) :
-~~~
+In this directory, [Matrices.SmithNormalFormZMod](SmithNormalFormZMod.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TransvectionProducts.lean](TransvectionProducts.lean#L239) at line 239
+- $( t : \mathsf{Matrix} \thinspace \iota \thinspace \iota \thinspace R )$
 
-~~~lean
-theorem sl_induction {R F : Type} [Fintype R] [DecidableEq R] [Field F] (R₂ : Set R) (p : Matrix R R F → Prop) (h1 : p 1)
-~~~
+- $( \sigma : \mathsf{Equiv} . \mathsf{Perm} \thinspace \iota )$
+
+Here $\mathbf{N1}$ denotes `smithFormRelation`.
+
+The conclusion is
+
+$$
+\exists t^{\prime} , \mathbf{N1} \thinspace t \thinspace t^{\prime} \land \forall i \thinspace j , t^{\prime} \thinspace i \thinspace j = t \thinspace i \thinspace ( \sigma \thinspace j )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_smithFormRelation_perm_columns
+    (t : Matrix ι ι R)
+    (σ : Equiv.Perm ι) :
+    ∃ t', smithFormRelation t t' ∧ ∀ i j, t' i j = t i (σ j)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmithNormalFormZMod"]
+    m1["Purity"]
+    m2["FiniteLengthIntervals"]
+    m3["ColengthAdditivity"]
+    m0 --> m1
+    m0 --> m2
+    m2 --> m3
+```
+
+[Matrices.SmithNormalFormZMod](SmithNormalFormZMod.lean) · [PrimePowerLengths.Purity](../../../../PadicPeriodBound/JetModuleSystems/PrimePowerLengths/Purity.lean) · [JetGap.FiniteLengthIntervals](../../../../PadicPeriodBound/JetGap/FiniteLengthIntervals.lean) · [PrimePowerLengths.ColengthAdditivity](../../../../PadicPeriodBound/JetModuleSystems/PrimePowerLengths/ColengthAdditivity.lean)
 
 ## Files here
 
@@ -52,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PadicPeriodBound | 4 | [Matrices/SmithNormalFormZMod](SmithNormalFormZMod.lean) → [JetGap/FiniteLengthIntervals](../../../../PadicPeriodBound/JetGap/FiniteLengthIntervals.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

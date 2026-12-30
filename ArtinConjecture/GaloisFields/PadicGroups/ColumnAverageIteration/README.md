@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [ColumnAverageIteration/Main](Main.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `upperRightUnipotent_last`
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.yX1iter3_holds : ArtinGalois.EllipticWhittakerLocal.InertDoublingIterationOfSteps := by
-~~~
+In this directory, [ColumnAverageIteration.FirstLastOrbitalIntegral](FirstLastOrbitalIntegral.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ChainOfSteps.lean](ChainOfSteps.lean#L105) at line 105
+- $( m \thinspace r : \mathbb{N} )$
 
-~~~lean
-theorem isDot_prod (lam : ℂ) (f : ℕ → ℂ) (hf : ∀ i, IsDot Q lam (f i)) (s : Finset ℕ) :
-~~~
+- $( z : \mathsf{Fin} \thinspace r \times \mathsf{Fin} \thinspace ( m + 1 - m - 1 ) \to Q . x . K )$
+
+The conclusion is
+
+$$
+Q . \mathsf{nZ} \thinspace ( m + 1 ) \thinspace r \thinspace m \thinspace z = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem upperRightUnipotent_last
+    (m r : ℕ)
+    (z : Fin r × Fin (m + 1 - m - 1) → Q.x.K) :
+    Q.nZ (m + 1) r m z = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BoxFourierTransform"]
+    m1["FirstLastOrbitalIntegral"]
+    m2["OneStep"]
+    m3["ChainOfSteps"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ColumnAverageIteration.BoxFourierTransform](BoxFourierTransform.lean) · [ColumnAverageIteration.FirstLastOrbitalIntegral](FirstLastOrbitalIntegral.lean) · [ColumnAverageIteration.OneStep](OneStep.lean) · [ColumnAverageIteration.ChainOfSteps](ChainOfSteps.lean)
 
 ## Files here
 
@@ -58,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [ColumnAverageIteration/Main](Main.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

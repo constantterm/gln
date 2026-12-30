@@ -16,17 +16,47 @@ One exit from this directory is [Defs](Defs.lean), imported by [LinearMethod/Bun
 
 [Reduction/Defs](Defs.lean) → [Bundles/ResidualForms](../../LinearMethod/Bundles/ResidualForms.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L16) at line 16
+## Statement of `br_comp_toGal_eq_branch`
 
-~~~lean
-@[simp] theorem Matrices.relabel_lam : M.relabel.lam = M.lam := rfl
-~~~
+In this directory, [Reduction.GenericPoint](GenericPoint.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Lines.lean](Lines.lean#L107) at line 107
+- $( b : \mathsf{Bool} )$
 
-~~~lean
-theorem green_alt [CA.IsCNL A] (hp : (p : R) = 0) (hc : D.CStable S) (t : Bool) (hQ : L.Splits Q) (hs : SimpleFor θ Q) :
-~~~
+The conclusion is
+
+$$
+( \mathsf{br} \thinspace R \thinspace L \thinspace b ) . \mathsf{comp} \thinspace L . \mathsf{toGal} = D . \mathsf{branch} \thinspace R \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem br_comp_toGal_eq_branch
+    (b : Bool) :
+    (br R L b).comp L.toGal = D.branch R b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["GenericPoint"]
+    m2["PrincipalMinors"]
+    m3["PluckerVectors"]
+    m4["Signs"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Reduction.Defs](Defs.lean) · [Reduction.GenericPoint](GenericPoint.lean) · [Reduction.PrincipalMinors](PrincipalMinors.lean) · [Reduction.PluckerVectors](PluckerVectors.lean) · [Bundles.Signs](../../LinearMethod/Bundles/Signs.lean)
 
 ## Files here
 
@@ -67,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Bundles | 1 | [Reduction/Main](Main.lean) → [Bundles/Main](../Bundles/Main.lean) |
 | Layers | 1 | [Reduction/SignedPermutation](SignedPermutation.lean) → [Layers/ResidualRank](../Layers/ResidualRank.lean) |
 | TwistPolynomials | 1 | [Reduction/Lines](Lines.lean) → [SettingExistence/Generators](../../TwistPolynomials/SettingExistence/Generators.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

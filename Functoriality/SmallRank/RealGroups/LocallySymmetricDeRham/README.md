@@ -16,17 +16,49 @@ One exit from this directory is [Statements](Statements.lean), imported by [Auto
 
 [LocallySymmetricDeRham/Statements](Statements.lean) → [DeRhamCohomology/Defs](../../../../Reciprocity/RegularWeight/AutomorphicForms/DeRhamCohomology/Defs.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L1385) at line 1385
+## Statement of `proj_split`
 
-~~~lean
-theorem hodge_of_parts (hW : WeakCl) (hP : PrimL2) (hR : SmoothDecayingRepresentative) : Hodge := by
-~~~
+In this directory, [LocallySymmetricDeRham.FirstOrderOperators](FirstOrderOperators.lean#L929) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L1291) at line 1291
+- $( j : \mathsf{Fin} \thinspace r )$
 
-~~~lean
-theorem integral_bruhatFunction_mul_right (hΛ : IsFiniteInCompacts Λ) (h : IsBruhatFunction₂ Λ f) {φ : 𝔸 → V} (hφ : Continuous φ) (hinv : ∀ l ∈ Λ, ∀ z, φ (l * z) = φ z) (t : 𝔸) :
-~~~
+The conclusion is
+
+$$
+\exists Q , \mathsf{proj} \thinspace z = P \thinspace z \thinspace j \cdot Q \land \mathsf{proj} \thinspace z = Q \cdot P \thinspace z \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem proj_split
+    (j : Fin r) :
+    ∃ Q, proj z = P z j * Q ∧ proj z = Q * P z j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["FirstOrderOperators"]
+    m2["Defs"]
+    m3["FlowProjection"]
+    m4["Duality"]
+    m5["SmoothLocalSections"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocallySymmetricDeRham.Statements](Statements.lean) · [LocallySymmetricDeRham.FirstOrderOperators](FirstOrderOperators.lean) · [LocallySymmetricDeRham.Defs](Defs.lean) · [LocallySymmetricDeRham.FlowProjection](FlowProjection.lean) · [LocallySymmetricDeRham.Duality](Duality.lean) · [LocallySymmetricDeRham.SmoothLocalSections](SmoothLocalSections.lean)
 
 ## Files here
 
@@ -74,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinConjecture | 8 | [LocallySymmetricDeRham/DualComplex](DualComplex.lean) → [HarmonicCochains/OperatorTransfer](../../../../ArtinConjecture/GaloisFields/AutomorphicForms/HarmonicCochains/OperatorTransfer.lean) |
 | Algebra | 3 | [LocallySymmetricDeRham/Convolution](Convolution.lean) → [FiniteAlgebras/IdealsProductZero](../../Algebra/FiniteAlgebras/IdealsProductZero.lean) |
 | HarmonicAnalysis | 2 | [LocallySymmetricDeRham/FirstOrderOperators](FirstOrderOperators.lean) → [BumpFunctions/InvariantCutoff](../../HarmonicAnalysis/BumpFunctions/InvariantCutoff.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

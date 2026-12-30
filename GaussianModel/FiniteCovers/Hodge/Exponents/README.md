@@ -16,11 +16,53 @@ One exit from this directory is [ConjugateIndices](ConjugateIndices.lean), impor
 
 [Exponents/ConjugateIndices](ConjugateIndices.lean) → [Infinity/CoverWeight](../../../SteinbergForms/TrueCovers/Infinity/CoverWeight.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConjugateIndices.lean](ConjugateIndices.lean#L144) at line 144
+## Statement of `range_eq`
 
-~~~lean
-theorem parameters (h : ∀ σ, HasExponents f.φ σ (s σ) (t σ)) {ρ : Join.Unitary Λ.group d} (e : HasEigenvalues Λ ρ (satake f)) (g : Z) (z) :
-~~~
+In this directory, [Exponents.ConjugateIndices](ConjugateIndices.lean#L89) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{un} : \mathsf{Unramified} \thinspace \eta )$
+
+- $( \mathsf{cover} : \mathsf{HasCover} \thinspace \Lambda \thinspace \iota \thinspace \eta \thinspace \mu \thinspace m )$
+
+- $( x )$
+
+The conclusion is
+
+$$
+( \exists c , m \thinspace c = x ) \leftrightarrow \exists \sigma , - \mu \thinspace \sigma = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem range_eq
+    (un : Unramified η)
+    (cover : HasCover Λ ι η μ m)
+    (x) :
+    (∃ c, m c = x) ↔ ∃ σ, -μ σ = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CuspForms"]
+    m1["ConjugateIndices"]
+    m2["InfinitesimalCharacter"]
+    m3["Reciprocity"]
+    m4["CoverWeight"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Assembly.CuspForms](../../Assembly/CuspForms.lean) · [Exponents.ConjugateIndices](ConjugateIndices.lean) · [CuspForms.InfinitesimalCharacter](../../CuspForms/InfinitesimalCharacter.lean) · [Assembly.Reciprocity](../../Assembly/Reciprocity.lean) · [Infinity.CoverWeight](../../../SteinbergForms/TrueCovers/Infinity/CoverWeight.lean)
 
 ## Files here
 
@@ -48,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SteinbergForms | 1 | [Exponents/ConjugateIndices](ConjugateIndices.lean) → [Infinity/CoverWeight](../../../SteinbergForms/TrueCovers/Infinity/CoverWeight.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

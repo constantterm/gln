@@ -16,17 +16,50 @@ One exit from this directory is [FiniteRepresentatives](FiniteRepresentatives.le
 
 [LocalPowerRoots/FiniteRepresentatives](FiniteRepresentatives.lean) → [Sublemmas/Part10](../../../ProPGrothendieckConjecture/PartOne/Sublemmas/Part10.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteRepresentatives.lean](FiniteRepresentatives.lean#L16) at line 16
+## Statement of `algebraMap_mem_V_iff₂`
 
-~~~lean
-theorem exists_finite_representatives_mod_pow (hFin : PadicSections.V.PicTorsionFiniteCharZeroOrAlgOverFinite) [IsAlgClosed Ω] [CharZero Ω] (hF : IsFunField Ω F)
-~~~
+In this directory, [LocalPowerRoots.ResidueDegreeBound](ResidueDegreeBound.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L59) at line 59
+- $( i : \mathsf{Fin} \thinspace M . n )$
 
-~~~lean
-theorem modelExistence_of_picTorsionFinite (hDm : GaussModelUnitStatement) (hM0 : M0) (hM2 : M2) (hM5 : M5) (hFin : PadicSections.V.PicTorsionFiniteCharZeroOrAlgOverFinite) : ModelExistenceStatement := by
-~~~
+- $( c : \Omega )$
+
+The conclusion is
+
+$$
+\mathsf{algebraMap} \thinspace \Omega \thinspace F \thinspace c \in M . V \thinspace i \leftrightarrow c \in b . O
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem algebraMap_mem_V_iff₂
+    (i : Fin M.n)
+    (c : Ω) :
+    algebraMap Ω F c ∈ M.V i ↔ c ∈ b.O
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Constants"]
+    m1["ResidueDegreeBound"]
+    m2["UnitUpToConstant"]
+    m3["CompositeUnit"]
+    m4["FiniteExtensionForm"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[CurveModels.Constants](../../Statements/CurveModels/Constants.lean) · [LocalPowerRoots.ResidueDegreeBound](ResidueDegreeBound.lean) · [LocalPowerRoots.UnitUpToConstant](UnitUpToConstant.lean) · [LocalPowerRoots.CompositeUnit](CompositeUnit.lean) · [CurveModels.FiniteExtensionForm](../../Statements/CurveModels/FiniteExtensionForm.lean)
 
 ## Files here
 
@@ -64,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ProPGrothendieckConjecture | 2 | [LocalPowerRoots/FiniteRepresentatives](FiniteRepresentatives.lean) → [Sublemmas/Part10](../../../ProPGrothendieckConjecture/PartOne/Sublemmas/Part10.lean) |
 | Assembly | 1 | [LocalPowerRoots/Main](Main.lean) → [CurveModels/Part16](../../Assembly/CurveModels/Part16.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

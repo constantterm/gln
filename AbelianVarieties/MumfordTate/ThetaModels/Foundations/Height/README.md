@@ -16,11 +16,53 @@ One exit from this directory is [SmallGenerator](SmallGenerator.lean), imported 
 
 [Height/SmallGenerator](SmallGenerator.lean) → [ThetaFunction/SymplecticLattices](../ThetaFunction/SymplecticLattices.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SmallGenerator.lean](SmallGenerator.lean#L329) at line 329
+## Statement of `natDegree_minpoly_le_of_finrank_le`
 
-~~~lean
-theorem exists_integral_generator_norm_le {N : ℕ} (hn : finrank ℚ K ≤ n)
-~~~
+In this directory, [Height.SmallGenerator](SmallGenerator.lean#L215) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace a : K \rbrace$
+
+- $( \mathsf{ha} : \mathsf{IsIntegral} \thinspace \mathbb{Z} \thinspace a )$
+
+- $( \mathsf{hn} : \mathsf{finrank} \thinspace \mathbb{Q} \thinspace K \le n )$
+
+The conclusion is
+
+$$
+( \mathsf{minpoly} \thinspace \mathbb{Z} \thinspace a ) . \mathsf{natDegree} \le n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem natDegree_minpoly_le_of_finrank_le
+    {a : K}
+    (ha : IsIntegral ℤ a)
+    (hn : finrank ℚ K ≤ n) :
+    (minpoly ℤ a).natDegree ≤ n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClosureRules"]
+    m1["SmallGenerator"]
+    m2["SymplecticLattices"]
+    m3["PointHom"]
+    m4["AlgebraicHomomorphisms"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Computability.ClosureRules](../Computability/ClosureRules.lean) · [Height.SmallGenerator](SmallGenerator.lean) · [ThetaFunction.SymplecticLattices](../ThetaFunction/SymplecticLattices.lean) · [AbelianVariety.PointHom](../AbelianVariety/PointHom.lean) · [AbelianVariety.AlgebraicHomomorphisms](../AbelianVariety/AlgebraicHomomorphisms.lean)
 
 ## Files here
 
@@ -45,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ThetaFunction | 1 | [Height/SmallGenerator](SmallGenerator.lean) → [ThetaFunction/SymplecticLattices](../ThetaFunction/SymplecticLattices.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

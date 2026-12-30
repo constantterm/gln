@@ -16,11 +16,54 @@ One exit from this directory is [Basic](Basic.lean), imported by [PotentialDiago
 
 [DiagonalTupleEquivalence/Basic](Basic.lean) → [DiagonalEnds/DiagonalSolutionsEquivalent](../../RankInduction/PotentialDiagonalizability/DiagonalEnds/DiagonalSolutionsEquivalent.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L100) at line 100
+## Statement of `col_ne`
 
-~~~lean
-theorem diag_same [ValuationRing V] (S : SpecialFibreDatum V n N) [Finite S.J] (hinj : Function.Injective S.prev) (q : ℕ)
-~~~
+In this directory, [DiagonalTupleEquivalence.Basic](Basic.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace K : \mathsf{Type} \rbrace$
+
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $( g : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace K )$
+
+- $( l : \mathsf{Fin} \thinspace n )$
+
+The conclusion is
+
+$$
+\exists k , g . \mathsf{val} \thinspace k \thinspace l \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem col_ne
+    {K : Type}
+    [Field K]
+    (g : GL (Fin n) K)
+    (l : Fin n) :
+    ∃ k, g.val k l ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AinfWithCoefficients"]
+    m1["Basic"]
+    m2["DiagonalPoint"]
+    m3["DiagonalSolutions<br/>Equivalent"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[PeriodRings.AinfWithCoefficients](../../../../Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/AinfWithCoefficients.lean) · [DiagonalTupleEquivalence.Basic](Basic.lean) · [PotentialDiagonalisability.DiagonalPoint](../../../../Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/DiagonalPoint.lean) · [DiagonalEnds.DiagonalSolutionsEquivalent](../../RankInduction/PotentialDiagonalizability/DiagonalEnds/DiagonalSolutionsEquivalent.lean)
 
 ## Files here
 
@@ -45,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 1 | [DiagonalTupleEquivalence/Basic](Basic.lean) → [DiagonalEnds/DiagonalSolutionsEquivalent](../../RankInduction/PotentialDiagonalizability/DiagonalEnds/DiagonalSolutionsEquivalent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

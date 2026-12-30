@@ -16,17 +16,50 @@ One exit from this directory is [Flag](Flag.lean), imported by [EveryField/RankI
 
 [FlagPreservingDerivation/Flag](Flag.lean) → [RankInduction/GaloisDerivations](../../../AllFields/EveryField/RankInduction/GaloisDerivations.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Flag.lean](Flag.lean#L13) at line 13
+## Statement of `inl_mul_fst`
 
-~~~lean
-theorem exists_flagged_derivation_of_galois (hp : 𝔭.IsPrime) (ge : Cond.all O n {} S ≤ 𝔭)
-~~~
+In this directory, [FlagPreservingDerivation.DualNumbers](DualNumbers.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L38) at line 38
+- $( a : R )$
 
-~~~lean
-theorem isUnit_det_j (v : WildPrime F) : IsUnit (toMat (uS O F n).t ((uS O F n).j v).y).det := by
-~~~
+- $( y : \mathsf{TrivSqZeroExt} \thinspace R \thinspace R )$
+
+The conclusion is
+
+$$
+( \mathsf{inl} \thinspace a \cdot y ) . \mathsf{fst} = a \cdot y . \mathsf{fst}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inl_mul_fst
+    (a : R)
+    (y : TrivSqZeroExt R R) :
+    (inl a * y).fst = a * y.fst
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Completeness"]
+    m1["DualNumbers"]
+    m2["AnalyticRingDefs"]
+    m3["TriangularAlgebra"]
+    m4["FrameVariation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CompleteLocalRings.Completeness](../../../SolubleLayers/Algebra/CompleteLocalRings/Completeness.lean) · [FlagPreservingDerivation.DualNumbers](DualNumbers.lean) · [RankInduction.AnalyticRingDefs](../../../AllFields/EveryField/RankInduction/AnalyticRingDefs.lean) · [GaloisPoints.TriangularAlgebra](../../../AllFields/GaloisPoints/TriangularAlgebra.lean) · [FlagPreservingDerivation.FrameVariation](FrameVariation.lean)
 
 ## Files here
 
@@ -56,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [FlagPreservingDerivation/Flag](Flag.lean) → [RankInduction/GaloisDerivations](../../../AllFields/EveryField/RankInduction/GaloisDerivations.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

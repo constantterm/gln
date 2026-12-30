@@ -16,17 +16,52 @@ One exit from this directory is [FibreRepresentative](FibreRepresentative.lean),
 
 [Slope/FibreRepresentative](FibreRepresentative.lean) → [RootDiscriminantBound/Main](../../RootDiscriminantBound/Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FibreRepresentative.lean](FibreRepresentative.lean#L53) at line 53
+## Statement of `gam_symm`
 
-~~~lean
-theorem fibreRepOf : FibreRepOf := by
-~~~
+In this directory, [Slope.ExactPoints](ExactPoints.lean#L125) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExactPoints.lean](ExactPoints.lean#L147) at line 147
+- $( S : \mathsf{Window} \thinspace A \thinspace n )$
 
-~~~lean
-theorem _root_.AbcNumberFields.DegreeFree.Layer.exactPointLawsOf_holds : ExactPointLawsOf₂ := by
-~~~
+- $( a \thinspace b : \sigma \times \mathsf{Fin} \thinspace n \to \mathbb{R} )$
+
+The conclusion is
+
+$$
+\mathsf{Gam} \thinspace S \thinspace a \thinspace b = \mathsf{Gam} \thinspace S \thinspace b \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gam_symm
+    (S : Window A n)
+    (a b : σ × Fin n → ℝ) :
+    Gam S a b = Gam S b a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiltrationOperations"]
+    m1["ExactPoints"]
+    m2["NormalMoments"]
+    m3["Implications"]
+    m4["Main"]
+    m5["OrderWitness"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[HadamardValuedLattices.FiltrationOperations](../../../Foundations/HadamardValuedLattices/FiltrationOperations.lean) · [Slope.ExactPoints](ExactPoints.lean) · [Probability.NormalMoments](../../../Foundations/Preliminaries/Probability/NormalMoments.lean) · [SingleScale.Implications](../SingleScale/Implications.lean) · [RootDiscriminantBound.Main](../../RootDiscriminantBound/Main.lean) · [Curve.OrderWitness](../JetContinuation/Curve/OrderWitness.lean)
 
 ## Files here
 
@@ -54,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | JetContinuation | 4 | [Slope/ExactPoints](ExactPoints.lean) → [Curve/OrderWitness](../JetContinuation/Curve/OrderWitness.lean) |
 | RootDiscriminantBound | 2 | [Slope/ExactPoints](ExactPoints.lean) → [RootDiscriminantBound/Main](../../RootDiscriminantBound/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

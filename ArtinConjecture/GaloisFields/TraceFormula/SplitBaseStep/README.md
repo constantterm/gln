@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [SplitBaseStep/Main](Main.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `unitriangularChar_eq_one_of_size_one`
 
-~~~lean
-theorem splitStepZeroOfFibrewiseChange_holds : ArtinGalois.EllipticWhittakerLocal.SplitStepZeroOfFibrewiseChange := by
-~~~
+In this directory, [SplitBaseStep.PairSubstitution](PairSubstitution.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Step.lean](Step.lean#L13) at line 13
+- $( Q : \mathsf{QS} \thinspace G )$
 
-~~~lean
-theorem step (hcore : SplitFibrewiseChangeOfVariables (F := F) (k := k)) (hint : SplitOrbitalIntegrable (F := F) (k := k)) :
-~~~
+- $\lbrace t : \mathbb{N} \rbrace$
+
+- $( \mathsf{ht} : t = 1 )$
+
+- $( U : \mathsf{QL} . \mathsf{Tri} \thinspace t \to Q . x . K )$
+
+Here $\mathbf{N1}$ denotes `splitUnipotentCharacter`.
+
+The conclusion is
+
+$$
+Q . \mathbf{N1} \thinspace U = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unitriangularChar_eq_one_of_size_one
+    (Q : QS G)
+    {t : ℕ}
+    (ht : t = 1)
+    (U : QL.Tri t → Q.x.K) :
+    Q.splitUnipotentCharacter U = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BlockUnipotent"]
+    m1["PairSubstitution"]
+    m2["JointIntegrability"]
+    m3["Fubini"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[WhittakerInversion.BlockUnipotent](../../PadicGroups/WhittakerInversion/BlockUnipotent.lean) · [SplitBaseStep.PairSubstitution](PairSubstitution.lean) · [SplitOrbitalIntegrals.JointIntegrability](../SplitOrbitalIntegrals/JointIntegrability.lean) · [SplitBaseStep.Fubini](Fubini.lean)
 
 ## Files here
 
@@ -56,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [SplitBaseStep/Main](Main.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

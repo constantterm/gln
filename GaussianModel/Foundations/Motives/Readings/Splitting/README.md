@@ -16,17 +16,45 @@ One exit from this directory is [Defs](Defs.lean), imported by [NumberFields/Emb
 
 [Splitting/Defs](Defs.lean) → [Embedding/Main](../../NumberFields/Embedding/Main.lean) → … 3 modules … → [Results/Definitions](../../../../../Results/Definitions.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L6) at line 6
+## Statement of `mem_Y`
 
-~~~lean
-class GaussianBits : Prop where
-~~~
+In this directory, [Splitting.Reconstruction](Reconstruction.lean#L104) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Transport.lean](Transport.lean#L48) at line 48
+- $\lbrace x \rbrace$
 
-~~~lean
-theorem hasReadings [h : Readings.HasEntropy] (k : ∀ (ℓ) [Fact (1 < ℓ)] (I : Type) [Countable I] [Infinite I], Nonempty (SitedCharts L ℓ I)) : HasReadings L :=
-~~~
+The conclusion is
+
+$$
+x \in E . Y \thinspace \xi \thinspace t \leftrightarrow E . e \thinspace \xi \thinspace t \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_Y
+    {x} :
+    x ∈ E.Y ξ t ↔ E.e ξ t x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GradedLimits"]
+    m1["Reconstruction"]
+    m2["Conditioning"]
+    m3["BinaryDigitsBits"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Splitting.GradedLimits](GradedLimits.lean) · [Splitting.Reconstruction](Reconstruction.lean) · [Splitting.Conditioning](Conditioning.lean) · [Splitting.BinaryDigitsBits](BinaryDigitsBits.lean)
 
 ## Files here
 
@@ -71,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 1 | [Splitting/Main](Main.lean) → [Readings/Main](../Main.lean) |
 | NumberFields | 1 | [Splitting/Defs](Defs.lean) → [Embedding/Main](../../NumberFields/Embedding/Main.lean) |
 | SteinbergForms | 1 | [Splitting/Endomorphisms](Endomorphisms.lean) → [Cycles/ExternalProduct](../../../../SteinbergForms/Cycles/ExternalProduct.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

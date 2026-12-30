@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [FormRatios/Main](Main.lean) → [ProPIsomorphisms/Deductions](../Deductions.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L41) at line 41
+## Statement of `mem_geometric_group_of_full`
 
-~~~lean
-theorem ratioFieldUnion_tower (h : In p) (hZ : Zen_Cut p) : RatioFieldUnionStableFaithful p := by
-~~~
+In this directory, [FormRatios.CuspStability](CuspStability.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CuspStability.lean](CuspStability.lean#L32) at line 32
+- $( T : \mathsf{Pre} \thinspace A )$
 
-~~~lean
-theorem exists_eq_mul_mem_cyc_of_fixes_ratios (h : TowerFormsPoints.In p) (T : Pre A) (hF : IsFullTower T.toPre0) {V : Subgroup X.F} (hV : IsOpen (V : Set X.F))
-~~~
+- $( \mathsf{hF} : \mathsf{IsFullTower} \thinspace T . \mathsf{toPre0} )$
+
+- $( d : X . F )$
+
+The conclusion is
+
+$$
+d \in T . D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_geometric_group_of_full
+    (T : Pre A)
+    (hF : IsFullTower T.toPre0)
+    (d : X.F) :
+    d ∈ T.D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>ProPIsomorphisms.FormRatios.CuspStability"]
+    m2["FormsWithCuspValues"]
+    m3["Main"]
+    m4["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>ProPIsomorphisms.FormRatios.CuspStability"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[ProPIsomorphisms.IntermediateStatements](../IntermediateStatements.lean) · [FormRatios.CuspStability](CuspStability.lean) · [CuspsOfOpenSubgroups.FormsWithCuspValues](../../GenusBound/CuspsOfOpenSubgroups/FormsWithCuspValues.lean) · [FormRatios.Main](Main.lean) · [FormRatios.CuspStability](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ProPIsomorphisms/FormRatios/CuspStability.lean)
 
 ## Files here
 
@@ -56,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 2 | [FormRatios/Main](Main.lean) → [FormRatios/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ProPIsomorphisms/FormRatios/Main.lean) |
 | Deductions.lean | 1 | [FormRatios/Main](Main.lean) → [ProPIsomorphisms/Deductions](../Deductions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

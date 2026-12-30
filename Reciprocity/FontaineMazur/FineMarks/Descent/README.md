@@ -16,17 +16,45 @@ One exit from this directory is [ReaderBoxes](ReaderBoxes.lean), imported by [Fi
 
 [Descent/ReaderBoxes](ReaderBoxes.lean) → [Mark/VectorLength](../Mark/VectorLength.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ReaderBoxes.lean](ReaderBoxes.lean#L43) at line 43
+## Statement of `tiny_add_tiny_le`
 
-~~~lean
-theorem eventually_stage (M : ℕ) : ∀ᶠ g : ℕ in atTop, ∀ {S : W.Stage} {t T n N : ℕ} {X : ℝ} {γ : Γ}
-~~~
+In this directory, [Descent.ManySmallMarks](ManySmallMarks.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L23) at line 23
+- $( \mathsf{large} : 100 \le T )$
 
-~~~lean
-@[simp] theorem displace_apply (ξ : A → Θ) (d : B → Θ) (x : A × B) : displace ξ d x = ξ x.1 + d x.2 := rfl
-~~~
+The conclusion is
+
+$$
+\mathsf{tiny} \thinspace T + \mathsf{tiny} \thinspace T \le \mathsf{tiny} \thinspace T \cdot ( T + 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tiny_add_tiny_le
+    (large : 100 ≤ T) :
+    tiny T + tiny T ≤ tiny T * (T + 1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RemovingSmallMark"]
+    m1["ManySmallMarks"]
+    m2["Main"]
+    m3["ReaderBoxes"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Descent.RemovingSmallMark](RemovingSmallMark.lean) · [Descent.ManySmallMarks](ManySmallMarks.lean) · [Descent.Main](Main.lean) · [Descent.ReaderBoxes](ReaderBoxes.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Mark | 2 | [Descent/ReaderBoxes](ReaderBoxes.lean) → [Mark/VectorLength](../Mark/VectorLength.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

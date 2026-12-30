@@ -16,17 +16,51 @@ One exit from this directory is [Theorem](Theorem.lean), imported by [HodgeTateW
 
 [DifferentiableBasis/Theorem](Theorem.lean) → [SenMatrix/PolydiscOperator](../../HodgeTateWeightsFreeProP/SenMatrix/PolydiscOperator.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Theorem.lean](Theorem.lean#L16) at line 16
+## Statement of `existsDifferentiableBasis_holds_atEveryPrime`
 
-~~~lean
-theorem tiltCongruentCocyclesDerivatives_of_pieces_atEveryPrime (hCP : CharPNormalCosetFamilyAtEveryPrime) (hT23 : cyclotomicTateSenProjectionAtEveryPrime p)
-~~~
+In this directory, [DifferentiableBasis.Theorem](Theorem.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MatrixPower/UnitLogarithm.lean](MatrixPower/UnitLogarithm.lean#L22) at line 22
+- $( \mathsf{hp3} : 2 \le p )$
 
-~~~lean
-theorem padicIntPowLogProps_holds_atEveryPrime : padicIntPowLogPropsAtEveryPrime p := by
-~~~
+Here $\mathbf{N1}$ denotes `existsDifferentiableBasisAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem existsDifferentiableBasis_holds_atEveryPrime
+    (hp3 : 2 ≤ p) :
+    existsDifferentiableBasisAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Decompletion.Main"]
+    m1["Theorem"]
+    m2["DerivativeExtension"]
+    m3["Frame.Main"]
+    m4["PolydiscOperator"]
+    m5["TiltComparison"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Decompletion.Main](Decompletion/Main.lean) · [DifferentiableBasis.Theorem](Theorem.lean) · [Frame.DerivativeExtension](Frame/DerivativeExtension.lean) · [Frame.Main](Frame/Main.lean) · [SenMatrix.PolydiscOperator](../../HodgeTateWeightsFreeProP/SenMatrix/PolydiscOperator.lean) · [Cocycle.TiltComparison](../../SenOperatorBound/Cocycle/TiltComparison.lean)
 
 ## Subdirectories
 
@@ -70,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CompleteCurvesLocalTheorem | 1 | [DifferentiableBasis/Theorem](Theorem.lean) → [DualityAndTransport/SenMatrixOfCocycle](../../CompleteCurvesLocalTheorem/FreeCover/DualityAndTransport/SenMatrixOfCocycle.lean) |
 | GaussFieldsAbelConverse | 1 | [MatrixPower/UnitLogarithm](MatrixPower/UnitLogarithm.lean) → [TwistedCohomology/TwistedOperator](../../GaussFieldsAbelConverse/TwistedCohomology/TwistedOperator.lean) |
 | HodgeTateWeights | 1 | [DifferentiableBasis/Theorem](Theorem.lean) → [SenOperator/PowerSeriesOperator](../../HodgeTateWeights/SenOperator/PowerSeriesOperator.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [AdelicLattices](AdelicLattices.lean), imported 
 
 [FiniteDomination/AdelicLattices](AdelicLattices.lean) → [Epsilon/NeatLatticeStabilisers](../../../../AllFields/Complexes/OrdinaryChains/Epsilon/NeatLatticeStabilisers.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AdelicLattices.lean](AdelicLattices.lean#L54) at line 54
+## Statement of `le_tr`
 
-~~~lean
-theorem adelic (op : IsOpen (U : Set (GL ι (Af K)))) [MulAction (GL ι K) (GL ι (Af K) ⧸ U)]
-~~~
+In this directory, [FiniteDomination.Voronoi](Voronoi.lean#L89) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Voronoi.lean](Voronoi.lean#L316) at line 316
+- $( v : \iota \to K )$
 
-~~~lean
-theorem of_lattices {𝒜 : Type} [MulAction (GL ι K) 𝒜] (free : ∀ (γ : GL ι K) (a : 𝒜), γ • a = a → IsOfFinOrder γ → γ = 1)
-~~~
+The conclusion is
+
+$$
+\exists c \gt 0 , \forall Q , \mathsf{Pos} \thinspace Q \to Q \thinspace v \le c \cdot \mathsf{tr} \thinspace Q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_tr
+    (v : ι → K) :
+    ∃ c > 0, ∀ Q, Pos Q → Q v ≤ c * tr Q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Chains"]
+    m1["Voronoi"]
+    m2["AdelicLattices"]
+    m3["Mahler"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[FiniteDomination.Chains](Chains.lean) · [FiniteDomination.Voronoi](Voronoi.lean) · [FiniteDomination.AdelicLattices](AdelicLattices.lean) · [PoincareDuality.Mahler](../../../../AllFields/Chains/PoincareDuality/Mahler.lean)
 
 ## Files here
 
@@ -57,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFieldsProofs | 1 | [FiniteDomination/AdelicLattices](AdelicLattices.lean) → [FiniteDomination/Defs](../../../../AllFieldsProofs/HomologicalAlgebra/FiniteDomination/Defs.lean) |
 | FiniteDomination.lean | 1 | [FiniteDomination/AdelicLattices](AdelicLattices.lean) → [ZetaOperator/FiniteDomination](../FiniteDomination.lean) |
 | IntegralClass.lean | 1 | [FiniteDomination/IntegralLattice](IntegralLattice.lean) → [ZetaOperator/IntegralClass](../IntegralClass.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

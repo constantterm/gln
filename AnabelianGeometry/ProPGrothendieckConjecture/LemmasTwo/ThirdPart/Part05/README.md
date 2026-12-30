@@ -16,17 +16,46 @@ One exit from this directory is [Part03](Part03.lean), imported by [ReciprocityL
 
 [Part05/Part03](Part03.lean) → [HodgeTateWeights/AbelianWeightsUnconditional](../../../../ReciprocityLaw/HodgeTateWeights/AbelianWeightsUnconditional.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part03.lean](Part03.lean#L8) at line 8
+## Statement of `injective_comparison_and_mem_iff_range`
 
-~~~lean
-theorem KC_holds : FreeCase.TorsionBasesCyclotomicTwist := by
-~~~
+In this directory, [Part05.Part04](Part04.lean#L26) gives the following theorem. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L20) at line 20
+Here $\mathbf{N1}$ denotes `GermSpanOfClasses`.
 
-~~~lean
-theorem model_aux_statement_holds₂ : PushforwardsExistTorsionCompatible := by
-~~~
+The conclusion is
+
+$$
+\mathsf{Function} . \mathsf{Injective} \thinspace ( \mathsf{th} \thinspace e ) \land \forall x , x \in \mathbf{N1} \thinspace p \thinspace C \leftrightarrow \exists v , \mathsf{th} \thinspace e \thinspace v = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem injective_comparison_and_mem_iff_range :
+    Function.Injective (th e) ∧ ∀ x, x ∈ GermSpanOfClasses p C ↔ ∃ v, th e v = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StatementsPart04"]
+    m1["Part04"]
+    m2["Basic"]
+    m3["KummerClasses"]
+    m4["Part01"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Part05.StatementsPart04](StatementsPart04.lean) · [Part05.Part04](Part04.lean) · [CyclotomicCharacter.Basic](../../../AbsoluteGenusZero/CyclotomicCharacter/Basic.lean) · [CyclotomicCharacter.KummerClasses](../../../AbsoluteGenusZero/CyclotomicCharacter/KummerClasses.lean) · [Part05.Part01](Part01.lean)
 
 ## Files here
 
@@ -64,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ReciprocityLaw | 3 | [Part05/Part03](Part03.lean) → [HodgeTateWeights/AbelianWeightsUnconditional](../../../../ReciprocityLaw/HodgeTateWeights/AbelianWeightsUnconditional.lean) |
 | Monodromy | 1 | [Part05/Part02](Part02.lean) → [Monodromy/Part01](../../../Monodromy/Part01.lean) |
 | ProPReciprocityLaw | 1 | [Part05/Part03](Part03.lean) → [Weights/WeilLayersPureHodgeTate](../../../../ProPReciprocityLaw/Eigenforms/Weights/WeilLayersPureHodgeTate.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

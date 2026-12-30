@@ -16,17 +16,60 @@ One exit from this directory is [CoherentBaseChange](CoherentBaseChange.lean), i
 
 [CohomologyBounds/CoherentBaseChange](CoherentBaseChange.lean) → [FiniteType/ChainComplexComparison](../FiniteType/ChainComplexComparison.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CoherentBaseChange.lean](CoherentBaseChange.lean#L242) at line 242
+## Statement of `bd_get`
 
-~~~lean
-theorem exists_selfAdjoint_chineseRemainder_elem (p : ℕ) [hp : Fact p.Prime] (k : ℕ) (w : Pl F) (hw : w ∈ UnitaryTraceFormula.ovP F p) (hc : cP w ≠ w) :
-~~~
+In this directory, [CohomologyBounds.FiveLemma](FiveLemma.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProductRetract.lean](ProductRetract.lean#L661) at line 661
+- $\lbrace C : \mathbf{N1} \thinspace S \rbrace$
 
-~~~lean
-theorem kil_cone_iff_of_semilinear_inverse (F : TowerKillingTransfer.TM Pr T T') (G : TowerKillingTransfer.TM Q T' T) (hGF : ∀ n i j v, G.f n i j (F.f n i j v) = v)
-~~~
+- $\lbrace k : \mathbb{N} \rbrace$
+
+- $\lbrace v : C . X \thinspace ( k + 1 ) \rbrace$
+
+- $( h : v \in C . B \thinspace ( k + 1 ) )$
+
+Here $\mathbf{N1}$ denotes `NonnegCochainComplex`.
+
+The conclusion is
+
+$$
+\exists w , C . d \thinspace k \thinspace w = v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bd_get
+    {C : NonnegCochainComplex S}
+    {k : ℕ}
+    {v : C.X (k + 1)}
+    (h : v ∈ C.B (k + 1)) :
+    ∃ w, C.d k w = v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AbstractDatum"]
+    m1["FiveLemma"]
+    m2["FunctionSpaces"]
+    m3["GlobalData"]
+    m4["UnipotentKernel"]
+    m5["LatticeRestriction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[DefiniteUnitaryGroups.AbstractDatum](../../../../Functoriality/SmallRank/AutomorphicForms/DefiniteUnitaryGroups/AbstractDatum.lean) · [CohomologyBounds.FiveLemma](FiveLemma.lean) · [SiegelParabolic.FunctionSpaces](../../AutomorphicForms/SiegelParabolic/FunctionSpaces.lean) · [SiegelParabolic.GlobalData](../../AutomorphicForms/SiegelParabolic/GlobalData.lean) · [SiegelParabolic.UnipotentKernel](../../AutomorphicForms/SiegelParabolic/UnipotentKernel.lean) · [SiegelParabolic.LatticeRestriction](../../AutomorphicForms/SiegelParabolic/LatticeRestriction.lean)
 
 ## Files here
 
@@ -62,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeckeAlgebras | 2 | [CohomologyBounds/FiveLemma](FiveLemma.lean) → [CosetSums/IwahoriBernsteinCommutation](../../HeckeAlgebras/CosetSums/IwahoriBernsteinCommutation.lean) |
 | Annihilators | 1 | [CohomologyBounds/ProductRetract](ProductRetract.lean) → [Annihilators/LevelAnnihilation](../Annihilators/LevelAnnihilation.lean) |
 | NumberFields | 1 | [CohomologyBounds/CoherentBaseChange](CoherentBaseChange.lean) → [CMFields/ChineseRemainderElement](../../NumberFields/CMFields/ChineseRemainderElement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,56 @@ One exit from this directory is [CommonBase](CommonBase.lean), imported by [Piec
 
 [ConcreteModel/CommonBase](CommonBase.lean) → [Terms/CommonChoices](../../Terms/CommonChoices.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [CommonBase.lean](CommonBase.lean#L72) at line 72
+## Statement of `exists_single`
 
-~~~lean
-theorem eventually_lower {p : ∀ C : Choices G, C.base.counted.Atlas → Prop} (h : ∀ C : Choices G, ∃ A : C.base.counted.Atlas, ∀ atlases, p { C with atlases } A) :
-~~~
+In this directory, [ConcreteModel.IntegralProducts](IntegralProducts.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CompositumFunctions.lean](CompositumFunctions.lean#L102) at line 102
+- $\lbrace \tau \thinspace X \thinspace b \rbrace$
 
-~~~lean
-theorem ConstantCompositum.exists_hom : ∃ ι : U.F →ₒ E, (∀ a : K, ι (emb _ _ a) = emb _ _ a) ∧ ∀ s, ι (U.hom s) = c'.hom s := by
-~~~
+- $\lbrace P : \mathsf{Polys} \thinspace F \thinspace \tau \thinspace X \rbrace$
+
+- $( O : \mathsf{Ops} \thinspace F . \mathsf{sqConsts} \thinspace ( P . \mathsf{on} \thinspace ( \mathsf{leg} \thinspace F \thinspace b ) ) \thinspace \tau )$
+
+- $( i )$
+
+The conclusion is
+
+$$
+\exists A , \mathsf{leg} \thinspace F \thinspace b \thinspace A = ( O . e \thinspace i ) . \mathsf{graph}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_single
+    {τ X b}
+    {P : Polys F τ X}
+    (O : Ops F.sqConsts (P.on (leg F b)) τ)
+    (i) :
+    ∃ A, leg F b A = (O.e i).graph
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FactorFlows"]
+    m1["IntegralProducts"]
+    m2["Main"]
+    m3["BandOfCovers"]
+    m4["BalancedSquare"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[ConcreteModel.FactorFlows](FactorFlows.lean) · [ConcreteModel.IntegralProducts](IntegralProducts.lean) · [Base.Main](../../Base/Main.lean) · [ConcreteModel.BandOfCovers](BandOfCovers.lean) · [Boxes.BalancedSquare](../../Comparison/Boxes/BalancedSquare.lean)
 
 ## Files here
 
@@ -80,5 +119,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Fibres | 5 | [ConcreteModel/BigPoles](BigPoles.lean) → [Subquotient/BaseChains](../../../Fibres/Refinement/Subquotient/BaseChains.lean) |
 | Global | 3 | [ConcreteModel/EvenLine](EvenLine.lean) → [Global/InjectiveUnits](../Global/InjectiveUnits.lean) |
 | Robustness | 3 | [ConcreteModel/SitePlacement](SitePlacement.lean) → [Base/Poles](../../../Robustness/QuotientComparison/TestFunctional/Base/Poles.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

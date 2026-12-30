@@ -16,17 +16,50 @@ One exit from this directory is [FarSide](FarSide.lean), imported by [RankTwo/Co
 
 [FibreToQuadrics/FarSide](FarSide.lean) → [Congruence/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FarSide.lean](FarSide.lean#L44) at line 44
+## Statement of `act_diag`
 
-~~~lean
-theorem Huge.hasFarSide [ValuedLimits] {ℋ : Huge L S} {φ : Lattices.Form} (modules : ℋ.HasModules R Θ) (types : ℋ.HasTypes R φ) (𝒞 : Classes S) :
-~~~
+In this directory, [FibreToQuadrics.AdaptedBasis](AdaptedBasis.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Types/Main.lean](Types/Main.lean#L25) at line 25
+- $( f : K . \mathsf{Map} \thinspace \mathsf{Unit} \thinspace \mathsf{Unit} )$
 
-~~~lean
-theorem HasPairs.hasTypes {f : Lattices.Form} (h : HasPairs S Y 𝓕 f)
-~~~
+- $( M : K . \mathsf{Mod} \thinspace \mathsf{Unit} )$
+
+The conclusion is
+
+$$
+( \mathsf{diag} \thinspace \iota \thinspace f ) . \mathsf{act} \thinspace ( M . \mathsf{pow} \thinspace \iota ) = ( f . \mathsf{act} \thinspace M ) . \mathsf{pow} \thinspace \iota
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem act_diag
+    (f : K.Map Unit Unit)
+    (M : K.Mod Unit) :
+    (diag ι f).act (M.pow ι) = (f.act M).pow ι
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FibreBasis"]
+    m1["AdaptedBasis"]
+    m2["Defs"]
+    m3["Extension"]
+    m4["GaussFibre"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FibreToQuadrics.FibreBasis](FibreBasis.lean) · [FibreToQuadrics.AdaptedBasis](AdaptedBasis.lean) · [Congruence.Defs](../Defs.lean) · [ValuedLimits.Extension](../../Foundations/ValuedLimits/Extension.lean) · [FibreToQuadrics.GaussFibre](GaussFibre.lean)
 
 ## Subdirectories
 
@@ -71,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Leaf | 1 | [Types/Leaves](Types/Leaves.lean) → [Limits/Main](../../Leaf/ColumnBlocks/Limits/Main.lean) |
 | Rows | 1 | [Types/Leaves](Types/Leaves.lean) → [Block/EventualRowBlocks](../Rows/Block/EventualRowBlocks.lean) |
 | SignComparison | 1 | [FibreToQuadrics/FarSide](FarSide.lean) → [FarClasses/FarSign](../../SignComparison/FarClasses/FarSign.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

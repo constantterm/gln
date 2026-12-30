@@ -16,17 +16,51 @@ One exit from this directory is [Forms](Forms.lean), imported by [CompleteCurves
 
 [SurfaceGroupTowers/Forms](Forms.lean) → [WeightOneInjectivity/Main](../WeightOneInjectivity/Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Forms.lean](Forms.lean#L1062) at line 1062
+## Statement of `mem_conjActingSubgroup_iff₂`
 
-~~~lean
-theorem closedSurfaceTowers_Conj : ConjugationStatement p := OM.conj_main (p := p) (gaussFieldIsometricEmbeddings_holds₂ p) (etaEmbeddingNaturality_holds p)
-~~~
+In this directory, [SurfaceGroupTowers.Forms](Forms.lean#L257) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaloisAction.lean](GaloisAction.lean#L835) at line 835
+- $( x : \mathbf{N1} \thinspace A )$
 
-~~~lean
-theorem towerPoints_of_existence (hE : GenusZeroDataExist p) : Pnt_Cut p := towerPoints_of_nonempty p (hE.2.1 1)
-~~~
+Here $\mathbf{N1}$ denotes `ArithSemidirectProduct`.
+
+The conclusion is
+
+$$
+x \in \mathsf{omE} \thinspace T \thinspace f \leftrightarrow f^{-1} \cdot x \cdot f \in T . E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_conjActingSubgroup_iff₂
+    (x : ArithSemidirectProduct A) :
+    x ∈ omE T f ↔ f⁻¹ * x * f ∈ T.E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlaceStabilizers"]
+    m1["Forms"]
+    m2["ConjugationCosetSums"]
+    m3["OpenSubgroupRank"]
+    m4["Generators"]
+    m5["GaloisElements"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SurfaceGroupTowers.PlaceStabilizers](PlaceStabilizers.lean) · [SurfaceGroupTowers.Forms](Forms.lean) · [UniformWeights.ConjugationCosetSums](../../ClosedSurfaceWeights/UniformWeights/ConjugationCosetSums.lean) · [UniformWeights.OpenSubgroupRank](../../ClosedSurfaceWeights/UniformWeights/OpenSubgroupRank.lean) · [SurfaceGroupTowers.Generators](Generators.lean) · [SurfaceGroupTowers.GaloisElements](GaloisElements.lean)
 
 ## Files here
 
@@ -66,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CompleteCurvesLocalTheorem | 3 | [SurfaceGroupTowers/Forms](Forms.lean) → [ClosedSurfaceGroups/TowerAssembly](../../CompleteCurvesLocalTheorem/ClosedSurfaceGroups/TowerAssembly.lean) |
 | ClosedSurfaceGroups | 2 | [SurfaceGroupTowers/Forms](Forms.lean) → [ClosedSurfaceGroups/TowerAssembly](../../ClosedSurfaceGroups/TowerAssembly.lean) |
 | CompleteCurveRecognition | 2 | [SurfaceGroupTowers/ClosureEmbedding](ClosureEmbedding.lean) → [CompleteCurveRecognition/TowerOfCompleteCurve](../CompleteCurveRecognition/TowerOfCompleteCurve.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

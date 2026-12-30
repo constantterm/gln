@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [TrueCovers/Patch
 
 [Automorphic/Main](Main.lean) → [Patching/Main](../TrueCovers/Patching/Main.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L60) at line 60
+## Statement of `exists_finset`
 
-~~~lean
-theorem claims (ramanujan : ∀ n, RamanujanBound.Statement.Ramanujan n) : Claims :=
-~~~
+In this directory, [Automorphic.Coefficient](Coefficient.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StandardLFunction/Tamagawa.lean](StandardLFunction/Tamagawa.lean#L181) at line 181
+- $[ \mathsf{ContinuousMul} \thinspace G ]$
 
-~~~lean
-theorem Inverts.integral {S P} (h : Inverts (v := v) S α P) {G : Type} [Group G] [MeasurableSpace G] [MeasurableMul G] {ν : Measure G} [ν.IsMulRightInvariant]
-~~~
+The conclusion is
+
+$$
+\exists T : \mathsf{Finset} \thinspace G , \forall u \thinspace c , ( \forall g \in T , \varphi \thinspace ( g \cdot u \cdot g^{-1} ) = c ) \to \forall g , \varphi \thinspace ( g \cdot u \cdot g^{-1} ) = c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_finset
+    [ContinuousMul G] :
+    ∃ T : Finset G, ∀ u c, (∀ g ∈ T, φ (g * u * g⁻¹) = c) → ∀ g, φ (g * u * g⁻¹) = c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Coefficient"]
+    m2["Main"]
+    m3["Copies"]
+    m4["Average"]
+    m5["GramMatrix"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Models.Defs](../../LanglandsGroup/Models/Defs.lean) · [Automorphic.Coefficient](Coefficient.lean) · [PrimeLabels.Main](../../LanglandsGroup/PrimeLabels/Main.lean) · [Models.Copies](../../LanglandsGroup/Models/Copies.lean) · [Automorphic.Average](Average.lean) · [Crossing.GramMatrix](../Crossing/GramMatrix.lean)
 
 ## Subdirectories
 
@@ -77,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Crossing | 1 | [Automorphic/Coefficient](Coefficient.lean) → [Crossing/GramMatrix](../Crossing/GramMatrix.lean) |
 | FormsAsCovers | 1 | [StandardLFunction/Tamagawa](StandardLFunction/Tamagawa.lean) → [CuspidalSpectrum/Tamagawa](../../FormsAsCovers/Correspondence/CuspidalSpectrum/Tamagawa.lean) |
 | Main.lean | 1 | [Automorphic/Consequences](Consequences.lean) → [SteinbergForms/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

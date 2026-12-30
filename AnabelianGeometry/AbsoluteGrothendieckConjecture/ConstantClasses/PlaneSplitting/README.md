@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [ConstantClasses/
 
 [PlaneSplitting/Main](Main.lean) → [Nonpersistence/NoPersistentClass](../Nonpersistence/NoPersistentClass.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L90) at line 90
+## Statement of `planeRestriction_C₂`
 
-~~~lean
-theorem planeSplittingProjectorBound_holds₂ (p : ℕ) [Fact p.Prime] : PlaneSplittingProjectorBound₂ p := by
-~~~
+In this directory, [PlaneSplitting.PolydiscRestriction](PolydiscRestriction.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LeafPullback.lean](LeafPullback.lean#L88) at line 88
+- $( a : s . G . \mathsf{CC} )$
 
-~~~lean
-theorem matrix_entry_mem_tateAlgebraEqualRadius (n : ℕ) (i j : Fin M.R) : M.T i j ∈ tateAlgebraEqualRadius ℂ_[p] M.h (Y.rho n) := by
-~~~
+The conclusion is
+
+$$
+\mathsf{rho} \thinspace s \thinspace n \thinspace ( Y . \mathsf{jt} \thinspace n \thinspace ( \mathsf{MvPowerSeries} . C \thinspace a ) ) = \mathsf{kC} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem planeRestriction_C₂
+    (a : s.G.CC) :
+    rho s n (Y.jt n (MvPowerSeries.C a)) = kC a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Connection"]
+    m1["PolydiscRestriction"]
+    m2["Basic"]
+    m3["IsogenyComponents"]
+    m4["LeafPullback"]
+    m5["IdempotentEigensections"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LeafBundleTheorem.Connection](../../PadicPeriodAnalysis/LeafBundleTheorem/Connection.lean) · [PlaneSplitting.PolydiscRestriction](PolydiscRestriction.lean) · [LeafRestriction.Basic](../LeafRestriction/Basic.lean) · [LeafBundleTheorem.IsogenyComponents](../../PadicPeriodAnalysis/LeafBundleTheorem/IsogenyComponents.lean) · [PlaneSplitting.LeafPullback](LeafPullback.lean) · [PlaneSplitting.IdempotentEigensections](IdempotentEigensections.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 6 | [PlaneSplitting/Main](Main.lean) → [PlaneSplitting/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ConstantClasses/PlaneSplitting/Main.lean) |
 | Nonpersistence | 1 | [PlaneSplitting/Main](Main.lean) → [Nonpersistence/NoPersistentClass](../Nonpersistence/NoPersistentClass.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

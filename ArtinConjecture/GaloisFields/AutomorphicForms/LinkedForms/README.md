@@ -16,17 +16,62 @@ One exit from this directory is [NoBreak](NoBreak.lean), imported by [LinearMeth
 
 [LinkedForms/NoBreak](NoBreak.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NoBreak.lean](NoBreak.lean#L8) at line 8
+## Statement of `unip_one`
 
-~~~lean
-theorem ArtinGalois.BNodes2.linkedFormNoBreak_holds : ArtinGalois.BNodes2.LinkedFormNoBreak := fun hB hst hLS p _ d1 d2 d3 d4 =>
-~~~
+In this directory, [LinkedForms.WeilDeligneIrreducibility](WeilDeligneIrreducibility.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Tempered.lean](Tempered.lean#L6) at line 6
+- $\lbrace x : \mathbf{N1} . \mathsf{LF} \rbrace$
 
-~~~lean
-theorem ArtinGalois.BNodes.linkedTempered_holds : ArtinGalois.BNodes.LinkedTempered := by
-~~~
+- $( V : \mathbf{N1} . \mathsf{WD} \thinspace x \thinspace n )$
+
+- $( \mathsf{hV} : V . \mathsf{Irr} )$
+
+- $( M : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace \mathbb{C} )$
+
+- $( \mathsf{hM} : \mathsf{IsNilpotent} \thinspace M )$
+
+- $( \mathsf{hc} : \forall w , M \cdot V . \rho \thinspace w = V . \rho \thinspace w \cdot M )$
+
+Here $\mathbf{N1}$ denotes `LocalCorrespondence`.
+
+The conclusion is
+
+$$
+M = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unip_one
+    {x : LocalCorrespondence.LF}
+    (V : LocalCorrespondence.WD x n)
+    (hV : V.Irr)
+    (M : Matrix (Fin n) (Fin n) ℂ)
+    (hM : IsNilpotent M)
+    (hc : ∀ w, M * V.ρ w = V.ρ w * M) :
+    M = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DecompositionGroup"]
+    m1["WeilDeligne<br/>Irreducibility"]
+    m2["DataProperties"]
+    m3["SecondPlace"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[AdmissibleRepresentations.DecompositionGroup](../../../../Functoriality/SmallRank/PadicHodgeTheory/AdmissibleRepresentations/DecompositionGroup.lean) · [LinkedForms.WeilDeligneIrreducibility](WeilDeligneIrreducibility.lean) · [GlobalData.DataProperties](../../Statements/GlobalData/DataProperties.lean) · [LinkedForms.SecondPlace](SecondPlace.lean)
 
 ## Files here
 
@@ -58,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SolubleLayers | 2 | [LinkedForms/NoBreak](NoBreak.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) |
 | CongruentFormsLowerBound | 1 | [LinkedForms/SecondPlace](SecondPlace.lean) → [CongruentFormsLowerBound/WeilElementLift](../CongruentFormsLowerBound/WeilElementLift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

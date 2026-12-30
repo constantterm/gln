@@ -16,17 +16,52 @@ One exit from this directory is [Convergence](Convergence.lean), imported by [Fo
 
 [PoincareSeries/Convergence](Convergence.lean) → [FrameInclusion/LocalOperators](../../Frames/Forms/FrameInclusion/LocalOperators.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Convergence.lean](Convergence.lean#L91) at line 91
+## Statement of `mem_ball`
 
-~~~lean
-theorem le_series (b : L.Le φ ρ) (w : IsWeight ρ) (k : j.Keeps ρ) : L.Le (L.series j φ) ρ := by
-~~~
+In this directory, [PoincareSeries.Topology](Topology.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LineBundleAction.lean](LineBundleAction.lean#L99) at line 99
+- $\lbrace R \thinspace t \rbrace$
 
-~~~lean
-theorem mem_T (w : IsWeight ρ) : s ∈ L.T j ρ ↔ s ∈ L.sections j ∧ ∃ t, L.Le s fun i g z => size t i * ρ i g z := by
-~~~
+- $\lbrace s : J . \mathsf{Fun} \rbrace$
+
+The conclusion is
+
+$$
+s \in J . \mathsf{ball} \thinspace R \thinspace t \leftrightarrow J . \mathsf{Bdd} \thinspace R \thinspace t \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_ball
+    {R t}
+    {s : J.Fun} :
+    s ∈ J.ball R t ↔ J.Bdd R t s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["Topology"]
+    m2["SaturatedComplete"]
+    m3["Operators"]
+    m4["SchwarzLemma"]
+    m5["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Functions.Main](../Functions/Main.lean) · [PoincareSeries.Topology](Topology.lean) · [Adic.SaturatedComplete](../../Adic/SaturatedComplete.lean) · [Ordinary.Operators](../Ordinary/Operators.lean) · [PoincareSeries.SchwarzLemma](SchwarzLemma.lean) · [PoincareSeries.Defs](Defs.lean)
 
 ## Files here
 
@@ -67,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Coordinates | 3 | [PoincareSeries/Convergence](Convergence.lean) → [ThetaForms/PoincareSeries](../../Coordinates/Algebraic/ThetaForms/PoincareSeries.lean) |
 | ExactSequences | 3 | [PoincareSeries/Lemmas](Lemmas.lean) → [ExactSequences/ScalarSections](../ExactSequences/ScalarSections.lean) |
 | FrameRank | 2 | [PoincareSeries/Lemmas](Lemmas.lean) → [FrameRank/NeumannSeries](../FrameRank/NeumannSeries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

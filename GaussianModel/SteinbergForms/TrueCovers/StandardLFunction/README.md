@@ -16,17 +16,49 @@ One exit from this directory is [Defs](Defs.lean), imported by [TrueCovers/Patch
 
 [StandardLFunction/Defs](Defs.lean) → [Patching/Main](../Patching/Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L8) at line 8
+## Statement of `lattice_congr`
 
-~~~lean
-class NoExceptions : Prop where
-~~~
+In this directory, [StandardLFunction.TestFunctions](TestFunctions.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L129) at line 129
+- $( h : \forall v \thinspace i \thinspace j , \mathsf{ev} \thinspace v \thinspace ( x \thinspace i \thinspace j ) = \mathsf{ev} \thinspace v \thinspace ( y \thinspace i \thinspace j ) )$
 
-~~~lean
-theorem eq_of_powerSum {s t : Multiset ℂ} (a : 0 ∉ s) (b : 0 ∉ t) (h : ∀ k : ℕ+, LanglandsGroupTheory.Forms.powerSum s k = LanglandsGroupTheory.Forms.powerSum t k) : s = t := by
-~~~
+The conclusion is
+
+$$
+x \in \mathsf{lattice} \thinspace S \thinspace N \leftrightarrow y \in \mathsf{lattice} \thinspace S \thinspace N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lattice_congr
+    (h : ∀ v i j, ev v (x i j) = ev v (y i j)) :
+    x ∈ lattice S N ↔ y ∈ lattice S N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EulerProducts"]
+    m1["TestFunctions"]
+    m2["BasicFunctions"]
+    m3["Gaussians"]
+    m4["Growth"]
+    m5["Entire"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[StandardLFunction.EulerProducts](EulerProducts.lean) · [StandardLFunction.TestFunctions](TestFunctions.lean) · [Poisson.BasicFunctions](../../../RankTwo/Automorphic/Measure/Poisson/BasicFunctions.lean) · [StandardLFunction.Gaussians](../../Automorphic/StandardLFunction/Gaussians.lean) · [StandardLFunction.Growth](Growth.lean) · [StandardLFunction.Entire](Entire.lean)
 
 ## Files here
 
@@ -70,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 3 | [StandardLFunction/GaloisRepresentations](GaloisRepresentations.lean) → [TrueCovers/Main](../Main.lean) |
 | Patching | 1 | [StandardLFunction/Defs](Defs.lean) → [Patching/Main](../Patching/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

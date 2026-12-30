@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [Transfer/TestCho
 
 [GridTests/Main](Main.lean) → [TestChoice/Grids](../Transfer/TestChoice/Grids.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L32) at line 32
+## Statement of `exists_val`
 
-~~~lean
-theorem solves_far (R₀ : ℕ) : ∃ (K : ℝ≥0) (C : ℕ), 0 < C ∧ ∀ j, ∃ s₀ : Fin 2 → Grid j → SL(3, ℚ_[ℓ]) × SL(3, ℚ_[ℓ]), ∀ᶠ s in 𝓝 s₀,
-~~~
+In this directory, [GridTests.ModuleSemiring](ModuleSemiring.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteCover.lean](FiniteCover.lean#L57) at line 57
+- $\lbrace a : Q \rbrace$
 
-~~~lean
-theorem solves_of_follows (hL : 2 * R₀ < L) : ∃ (K : ℝ≥0) (C : ℕ), 0 < C ∧ ∀ j, ∃ b₀ : ℕ, ∀ (s s' : Fin 2 → Grid j → SL(3, ℚ_[ℓ])) b,
-~~~
+- $( h : a \cdot \mu . Z \le \mu . Z )$
+
+The conclusion is
+
+$$
+\exists b : \mathsf{Mod} \thinspace \mu , b . \mathsf{val} = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_val
+    {a : Q}
+    (h : a * μ.Z ≤ μ.Z) :
+    ∃ b : Mod μ, b.val = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ModuleSemiring"]
+    m1["OneTest"]
+    m2["TwoTests"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[GridTests.ModuleSemiring](ModuleSemiring.lean) · [GridTests.OneTest](OneTest.lean) · [GridTests.TwoTests](TwoTests.lean)
 
 ## Files here
 
@@ -60,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Transfer | 1 | [GridTests/Main](Main.lean) → [TestChoice/Grids](../Transfer/TestChoice/Grids.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

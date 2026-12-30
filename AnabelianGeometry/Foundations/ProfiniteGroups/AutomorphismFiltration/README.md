@@ -16,17 +16,61 @@ One exit from this directory is [Kernel](Kernel.lean), imported by [FundamentalG
 
 [AutomorphismFiltration/Kernel](Kernel.lean) → [GenusZero/FromFrobeniusDensity](../../FundamentalGroups/GenusZero/FromFrobeniusDensity.lean) → … 22 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Kernel.lean](Kernel.lean#L10) at line 10
+## Statement of `continuousConjEquiv_apply`
 
-~~~lean
-theorem discrepancyMemNextLevel_holds : AuxiliaryKernelStatement := discrepancyMemNextLevel_of_level_identities level_one_character_identity higher_level_class_identity
-~~~
+In this directory, [AutomorphismFiltration.KernelAlgebra](KernelAlgebra.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Commutator.lean](Commutator.lean#L69) at line 69
+- $\lbrace D : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem commutatorClass_holds : AuxiliaryClassStatement := commutatorClass_of_discrepancyMemNextLevel discrepancyMemNextLevel_holds
-~~~
+- $[ \mathsf{Group} \thinspace D ]$
+
+- $[ \mathbf{N1} \thinspace D ]$
+
+- $[ \mathbf{N2} \thinspace D ]$
+
+- $( c \thinspace w : D )$
+
+Here $\mathbf{N1}$ denotes `TopologicalSpace`, $\mathbf{N2}$ denotes `IsTopologicalGroup`, $\mathbf{N3}$ denotes `continuousConjEquiv`.
+
+The conclusion is
+
+$$
+\mathbf{N3} \thinspace c \thinspace w = c \cdot w \cdot c^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem continuousConjEquiv_apply
+    {D : Type}
+    [Group D]
+    [TopologicalSpace D]
+    [IsTopologicalGroup D]
+    (c w : D) :
+    continuousConjEquiv c w = c * w * c⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["KernelAlgebra"]
+    m2["KernelTopology"]
+    m3["Lemmas"]
+    m4["KernelDensity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AutomorphismFiltration.Statements](Statements.lean) · [AutomorphismFiltration.KernelAlgebra](KernelAlgebra.lean) · [AutomorphismFiltration.KernelTopology](KernelTopology.lean) · [LowerCentralSeries.Lemmas](../LowerCentralSeries/Lemmas.lean) · [AutomorphismFiltration.KernelDensity](KernelDensity.lean)
 
 ## Files here
 
@@ -73,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FundamentalGroups | 4 | [AutomorphismFiltration/Commutator](Commutator.lean) → [GenusZero/FromFrobeniusDensity](../../FundamentalGroups/GenusZero/FromFrobeniusDensity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

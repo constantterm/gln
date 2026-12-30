@@ -16,11 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [ProPCurveGroup/W
 
 [OpenSubgroupType/Main](Main.lean) → [Weights/ZeroOrOne](../../ProPCurveGroup/Weights/ZeroOrOne.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L81) at line 81
+## Statement of `mem_cyc_conj_iff`
 
-~~~lean
-theorem openSubgroupTypeWithCusps_of_singleRelation (hA : SingleRelationModP p) (hB : CuspidalFormNondegenerate p) (h3 : MarkedRelatorNormalForm p) : OpenSubgroupTypeWithCusps p := by
-~~~
+In this directory, [OpenSubgroupType.Main](Main.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( t \thinspace c \thinspace d : F )$
+
+The conclusion is
+
+$$
+d \in \mathsf{Cyc} \thinspace ( t \cdot c \cdot t^{-1} ) \leftrightarrow t^{-1} \cdot d \cdot t \in \mathsf{Cyc} \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_cyc_conj_iff
+    (t c d : F) :
+    d ∈ Cyc (t * c * t⁻¹) ↔ t⁻¹ * d * t ∈ Cyc c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Restriction.Main"]
+    m1["OpenSubgroupType.Main"]
+    m2["ProcyclicUnder<br/>Automorphisms"]
+    m3["CountInDouble"]
+    m4["ZeroOrOne"]
+    m5["VertexRelation.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Restriction.Main](../Restriction/Main.lean) · [OpenSubgroupType.Main](Main.lean) · [UniformWeights.ProcyclicUnderAutomorphisms](../../ClosedSurfaceWeights/UniformWeights/ProcyclicUnderAutomorphisms.lean) · [FreeSystems.CountInDouble](../FreeSystems/CountInDouble.lean) · [Weights.ZeroOrOne](../../ProPCurveGroup/Weights/ZeroOrOne.lean) · [VertexRelation.Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ProPTrees/VertexRelation/Main.lean)
 
 ## Files here
 
@@ -53,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 1 | [OpenSubgroupType/Main](Main.lean) → [VertexRelation/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ProPTrees/VertexRelation/Main.lean) |
 | ClosedProPNodal | 1 | [OpenSubgroupType/Main](Main.lean) → [Weights/RestrictionOfForm](../../ClosedProPNodal/Weights/RestrictionOfForm.lean) |
 | ProPCurveGroup | 1 | [OpenSubgroupType/Main](Main.lean) → [Weights/ZeroOrOne](../../ProPCurveGroup/Weights/ZeroOrOne.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,42 @@ One exit from this directory is [Main](Main.lean), imported by [Lift/BoundedHeig
 
 [Parameters/Main](Main.lean) → [BoundedHeight/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L42) at line 42
+## Statement of `large`
 
-~~~lean
-theorem hasTwisted (recipes : HasUniformConstruction 𝓛) (twisted : TwistedBlocks) (kits : HasBoundedDegreeFamilies 𝓛) (frames : 𝓛.HasFrames) (pages : 𝓛.HasSeparatingSections) {C₂}
-~~~
+In this directory, [Parameters.LocalConstruction](LocalConstruction.lean#L90) gives the following theorem. Section variables and instances remain in scope.
 
-From [BalancedFrames.lean](BalancedFrames.lean#L114) at line 114
+The conclusion is
 
-~~~lean
-theorem likely_shapes (B : 𝓛.HasFrames) : Moderate fun η ζ => ∀ r ≥ ζ⁻¹, ∃ δ > 0, ∀ b ≤ η⁻¹, ∀ τ ≥ η, ∀ X : Option Bool → _, (∀ o, Coarse S j δ r b (X o)) →
-~~~
+$$
+99 \le c . H
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem large :
+    99 ≤ c.H
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BalancedFrames"]
+    m1["LocalConstruction"]
+    m2["Statement"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Parameters.BalancedFrames](BalancedFrames.lean) · [Parameters.LocalConstruction](LocalConstruction.lean) · [Parameters.Statement](Statement.lean) · [Parameters.Main](Main.lean)
 
 ## Files here
 
@@ -62,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FixedFrame | 4 | [Parameters/BalancedFrames](BalancedFrames.lean) → [FixedFrame/BasisChoice](../../FixedFrame/BasisChoice.lean) |
 | CongruenceSolutions.lean | 1 | [Parameters/Defs](Defs.lean) → [BoundedHeight/CongruenceSolutions](../CongruenceSolutions.lean) |
 | Main.lean | 1 | [Parameters/Main](Main.lean) → [BoundedHeight/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [SmallSubfields/Existence](SmallSubfields/Existe
 
 [SmallSubfields/Existence](SmallSubfields/Existence.lean) → [SmallField/NeutralAutomorphism](../ConstantExtension/SmallField/NeutralAutomorphism.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [SmallSubfields/Existence.lean](SmallSubfields/Existence.lean#L123) at line 123
+## Statement of `mem_disc`
 
-~~~lean
-theorem eventually_forall_mem {α : Type} {A : α → L.Sub ι} (s : TopologicalSpace.IsSeparable (.range A)) (x : ∀ a, N.field (A a))
-~~~
+In this directory, [Line.Addresses](Addresses.lean#L68) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SmallSubfields/Defs.lean](SmallSubfields/Defs.lean#L32) at line 32
+- $\lbrace r \thinspace a \rbrace$
 
-~~~lean
-theorem rich : F.field.Rich :=
-~~~
+The conclusion is
+
+$$
+a \in \mathsf{disc} \thinspace v \thinspace r \leftrightarrow v . \mathsf{valuation} \thinspace F \thinspace a \le \mathsf{WithZero} . \mathsf{exp} \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_disc
+    {r a} :
+    a ∈ disc v r ↔ v.valuation F a ≤ WithZero.exp r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SiteEquidistribution"]
+    m1["Addresses"]
+    m2["AdelesAwayFromPrime"]
+    m3["Group"]
+    m4["Pullback"]
+    m5["PoleFrames"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Ideles.SiteEquidistribution](../../Foundations/Ideles/SiteEquidistribution.lean) · [Line.Addresses](Addresses.lean) · [ArithmeticGroup.AdelesAwayFromPrime](../ArithmeticGroup/AdelesAwayFromPrime.lean) · [Curve.Group](../../MaassForms/Curve/Group.lean) · [Sites.Pullback](Sites/Pullback.lean) · [Line.PoleFrames](PoleFrames.lean)
 
 ## Subdirectories
 
@@ -79,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConstantExtension | 5 | [SmallSubfields/Existence](SmallSubfields/Existence.lean) → [SmallField/Defs](../ConstantExtension/SmallField/Defs.lean) |
 | Shimura | 5 | [Dilation/Embeddings](Dilation/Embeddings.lean) → [Shimura/Main](../Shimura/Main.lean) |
 | AllRanks | 1 | [BalancedPatterns/Existence](BalancedPatterns/Existence.lean) → [Descent/GaussianMarks](../../AllRanks/Descent/GaussianMarks.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

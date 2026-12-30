@@ -16,17 +16,50 @@ One exit from this directory is [Resultant](Resultant.lean), imported by [AllRan
 
 [Sections/Resultant](Resultant.lean) → [Values/PrescribedDivisor](../../Values/PrescribedDivisor.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Resultant.lean](Resultant.lean#L167) at line 167
+## Statement of `isJoin_conj`
 
-~~~lean
-theorem hasDiv_quotient [Tensor Ω] [Complete Ω] [IsRich Ω] {C : Maass.Curve Ω G P} [C.IsAdditive] {v : C.Var} (r : v.Rational x₀) (β : Profile G)
-~~~
+In this directory, [Sections.Division](Division.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Cells.lean](Cells.lean#L47) at line 47
+- $( h : \mathsf{IsJoin} \thinspace B \thinspace n \thinspace A )$
 
-~~~lean
-theorem exists_zeros_part (r : F.var.Rational y) (w : ψ.mass + β.mass ≤ T.width) (s : ∀ g, φ g ≤ ∫ u, ψ (u * g) * β u) (e : 0 < ε) :
-~~~
+- $( k : \mathsf{IsJoin} \thinspace B \thinspace n \thinspace A^{\prime} )$
+
+The conclusion is
+
+$$
+\exists g , \mathsf{perm} \thinspace g \thinspace A = A^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isJoin_conj
+    (h : IsJoin B n A)
+    (k : IsJoin B n A') :
+    ∃ g, perm g A = A'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FewFunctions"]
+    m1["Division"]
+    m2["Reduction"]
+    m3["Quotient"]
+    m4["LongWordFatPoint"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Sections.FewFunctions](FewFunctions.lean) · [Sections.Division](Division.lean) · [Points.Reduction](../Points/Reduction.lean) · [Weight.Quotient](../Quotient.lean) · [FatPoints.LongWordFatPoint](../FatPoints/LongWordFatPoint.lean)
 
 ## Files here
 
@@ -71,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FormsAsCovers | 1 | [Sections/Cells](Cells.lean) → [Curves/Schwarz](../../../FormsAsCovers/ShtukaSquare/Curves/Schwarz.lean) |
 | Values | 1 | [Sections/Resultant](Resultant.lean) → [Values/PrescribedDivisor](../../Values/PrescribedDivisor.lean) |
 | Word.lean | 1 | [Sections/Degree](Degree.lean) → [Weight/Word](../Word.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

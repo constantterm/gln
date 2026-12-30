@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [InfiniteGeometri
 
 [TorsionFree/Main](Main.lean) → [CharacterVarieties/Part05](../../../ProPGrothendieckConjecture/InfiniteGeometricImage/CharacterVarieties/Part05.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L19) at line 19
+## Statement of `thetaSeq_eq_one_of_eq_zero`
 
-~~~lean
-theorem torsion_free_classes : FixedClassFamilyModPNonzero p := by
-~~~
+In this directory, [TorsionFree.RelativeTheta](RelativeTheta.lean#L72) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Corestriction.lean](Corestriction.lean#L63) at line 63
+- $( \mathsf{hS} : \forall r \in S , c \thinspace r = 0 )$
 
-~~~lean
-theorem corestriction_trans {R A B C : Subgroup G} (hR : R.Normal) (hBA : B ≤ A) (hCB : C ≤ B)
-~~~
+- $( a : \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `th_seq`.
+
+The conclusion is
+
+$$
+\forall r \in S , \mathbf{N1} \thinspace p \thinspace U \thinspace c \thinspace a \thinspace r = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem thetaSeq_eq_one_of_eq_zero
+    (hS : ∀ r ∈ S, c r = 0)
+    (a : ℕ) :
+    ∀ r ∈ S, th_seq p U c a r = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Theta"]
+    m1["RelativeTheta"]
+    m2["CharacterKillsTorsion"]
+    m3["Main"]
+    m4["FamilyExtension"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Theta.Theta](../../FiniteLevelDuality/Theta/Theta.lean) · [TorsionFree.RelativeTheta](RelativeTheta.lean) · [TorsionFree.CharacterKillsTorsion](CharacterKillsTorsion.lean) · [FiniteLevelDuality.Main](../../FiniteLevelDuality/Main.lean) · [TorsionFree.FamilyExtension](FamilyExtension.lean)
 
 ## Files here
 
@@ -66,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ProPGrothendieckConjecture | 2 | [TorsionFree/Main](Main.lean) → [CharacterVarieties/Part05](../../../ProPGrothendieckConjecture/InfiniteGeometricImage/CharacterVarieties/Part05.lean) |
 | Main.lean | 1 | [TorsionFree/Main](Main.lean) → [SurfaceQuotient/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

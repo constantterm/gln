@@ -16,11 +16,60 @@ One exit from this directory is [Main](Main.lean), imported by [HyperbolicCurves
 
 [Places/Main](Main.lean) → [HomTheorem/Statement](../HomTheorem/Statement.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `relIndex_zy_T_ne_zero`
 
-~~~lean
-theorem existsUnramifiedContinuousMap_holds : ExistsUnramifiedContinuousMap := by
-~~~
+In a related module on the import path, [FieldMaps.TrivialAutomorphisms](../FieldMaps/TrivialAutomorphisms.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( W : \mathsf{OpenSubgroup} \thinspace Q )$
+
+- $( \mathsf{ch} : \mathbf{N1} \thinspace W . \mathsf{toSubgroup} )$
+
+- $\lbrace N : \mathsf{Subgroup} \thinspace ( \mathsf{MulAut} \thinspace Q ) \rbrace$
+
+- $( c : \forall n \in N , \mathsf{Continuous} \thinspace n )$
+
+Here $\mathbf{N1}$ denotes `SubgroupLayerCondition`, $\mathbf{N2}$ denotes `autTrivialModSubgroup`.
+
+The conclusion is
+
+$$
+( \mathbf{N2} \thinspace W . \mathsf{toSubgroup} ) . \mathsf{relIndex} \thinspace N \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem relIndex_zy_T_ne_zero
+    (W : OpenSubgroup Q)
+    (ch : SubgroupLayerCondition W.toSubgroup)
+    {N : Subgroup (MulAut Q)}
+    (c : ∀ n ∈ N, Continuous n) :
+    (autTrivialModSubgroup W.toSubgroup).relIndex N ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Places.Main"]
+    m1["TrivialAutomorphisms"]
+    m2["FixedPlaces"]
+    m3["UnramifiedMap"]
+    m4["CurveStructures.Main"]
+    m5["Statement"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[Places.Main](Main.lean) · [FieldMaps.TrivialAutomorphisms](../FieldMaps/TrivialAutomorphisms.lean) · [WeightCriterion.FixedPlaces](../../SurfaceGroupActions/WeightCriterion/FixedPlaces.lean) · [Reductions.UnramifiedMap](../Reductions/UnramifiedMap.lean) · [CurveStructures.Main](../../SurfaceGroupActions/CurveStructures/Main.lean) · [HomTheorem.Statement](../HomTheorem/Statement.lean)
 
 ## Files here
 
@@ -50,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FieldMaps | 1 | [Places/Main](Main.lean) → [FieldMaps/TrivialAutomorphisms](../FieldMaps/TrivialAutomorphisms.lean) |
 | HomTheorem | 1 | [Places/Main](Main.lean) → [HomTheorem/Statement](../HomTheorem/Statement.lean) |
 | MetabelianUnipotent | 1 | [Places/Main](Main.lean) → [WeightOneClasses/FinitePlaces](../MetabelianUnipotent/InvariantSurjection/WeightOneClasses/FinitePlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

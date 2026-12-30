@@ -16,17 +16,54 @@ One exit from this directory is [TermwiseAgreement](TermwiseAgreement.lean), imp
 
 [LatticeTests/TermwiseAgreement](TermwiseAgreement.lean) → [Sheaves/BaseChange](../Sheaves/BaseChange.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TermwiseAgreement.lean](TermwiseAgreement.lean#L150) at line 150
+## Statement of `exists_hasAgreeingTests`
 
-~~~lean
-theorem IsLimit.has (p : T.IsPlain) (k : Matches (after d 4 b) δ η (fun s => y (mk₃ fun _ => s)) M N)
-~~~
+In this directory, [LatticeTests.ApproximateConjugacy](ApproximateConjugacy.lean#L154) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TermwiseLimit.lean](TermwiseLimit.lean#L81) at line 81
+- $[ \mathsf{NeZero} \thinspace d ]$
 
-~~~lean
-theorem exists_spread (c : IsConvex D) : ∃ y, X.self.flat.all.IsChart D y ∧ ∀ i, (y i).1 ∈ X.self.flat.all.sec D ∧ ∃ z ∈ X.self.all.sec D, spread X z = y i := by
-~~~
+- $( b : \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `HasAgreeingTests`.
+
+The conclusion is
+
+$$
+\exists C , b \le C \land \mathbf{N1} \thinspace d \thinspace b \thinspace C
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_hasAgreeingTests
+    [NeZero d]
+    (b : ℕ) :
+    ∃ C, b ≤ C ∧ HasAgreeingTests d b C
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteRelations"]
+    m1["ApproximateConjugacy"]
+    m2["ActionRatio"]
+    m3["PascalMatrices"]
+    m4["UnipotentUntwist"]
+    m5["GridApproximation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LatticeTests.FiniteRelations](FiniteRelations.lean) · [LatticeTests.ApproximateConjugacy](ApproximateConjugacy.lean) · [LatticeTests.ActionRatio](ActionRatio.lean) · [LatticeTests.PascalMatrices](PascalMatrices.lean) · [Diagonal.UnipotentUntwist](../UnipotentUntwist.lean) · [RankComparison.GridApproximation](../../Robustness/RankComparison/GridApproximation.lean)
 
 ## Files here
 
@@ -80,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LatticeTranslates | 4 | [LatticeTests/TermwiseAgreement](TermwiseAgreement.lean) → [LatticeTranslates/GeneratedLattice](../LatticeTranslates/GeneratedLattice.lean) |
 | Graded | 3 | [LatticeTests/ChangeOfRing](ChangeOfRing.lean) → [Graded/Main](../Graded/Main.lean) |
 | Robustness | 3 | [LatticeTests/TermwiseLimit](TermwiseLimit.lean) → [UltralimitComparison/BasePreservedSubspaces](../../Robustness/UltralimitComparison/BasePreservedSubspaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

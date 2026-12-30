@@ -16,17 +16,47 @@ One exit from this directory is [Reciprocity/GaloisRepresentations](Reciprocity/
 
 [Reciprocity/GaloisRepresentations](Reciprocity/GaloisRepresentations.lean) → [LocalGlobal/WeilDeligneTwists](../GaloisRepresentations/LocalGlobal/WeilDeligneTwists.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Reciprocity/GaloisRepresentations.lean](Reciprocity/GaloisRepresentations.lean#L323) at line 323
+## Statement of `fin2_cases`
 
-~~~lean
-theorem top (l3 : GaloisRepExistsAlmostEverywhere) (pa : W0.PotentialAutomorphyAll .pst) (g : W0.GeoC .dR False) :
-~~~
+In this subtree, [Reciprocity.ConstantLabelWeights](Reciprocity/ConstantLabelWeights.lean#L1367) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Reciprocity/TotallyRealCharacters.lean](Reciprocity/TotallyRealCharacters.lean#L714) at line 714
+- $( h : \mathsf{Fin} \thinspace 2 )$
 
-~~~lean
-theorem clsUp0 : World.ClsUp := clsUp basic
-~~~
+The conclusion is
+
+$$
+h = 0 \lor h = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fin2_cases
+    (h : Fin 2) :
+    h = 0 ∨ h = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PolarisedTwist"]
+    m1["ConstantLabelWeights"]
+    m2["MemLp"]
+    m3["DeRhamLaws"]
+    m4["DeRhamPurity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[RegularAlgebraic.PolarisedTwist](RegularAlgebraic/PolarisedTwist.lean) · [Reciprocity.ConstantLabelWeights](Reciprocity/ConstantLabelWeights.lean) · [Compatibility.MemLp](../../../ForMathlib/Compatibility/MemLp.lean) · [AdmissibleRepresentations.DeRhamLaws](../../../Functoriality/SmallRank/PadicHodgeTheory/AdmissibleRepresentations/DeRhamLaws.lean) · [Reciprocity.DeRhamPurity](Reciprocity/DeRhamPurity.lean)
 
 ## Subdirectories
 
@@ -60,5 +90,3 @@ theorem clsUp0 : World.ClsUp := clsUp basic
 | AutomorphicForms | 7 | [Cohomology/ConditionalLifts](Cohomology/ConditionalLifts.lean) → [CohomologyVanishing/HeckeNilpotence](../AutomorphicForms/CohomologyVanishing/HeckeNilpotence.lean) |
 | EllipticCurves | 4 | [Reciprocity/LiftingTheorems](Reciprocity/LiftingTheorems.lean) → [MonodromyOverP/PolarisedBlocks](../EllipticCurves/MonodromyOverP/PolarisedBlocks.lean) |
 | HomologicalAlgebra | 3 | [Cohomology/ConditionalLifts](Cohomology/ConditionalLifts.lean) → [Annihilators/LevelAnnihilation](../HomologicalAlgebra/Annihilators/LevelAnnihilation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

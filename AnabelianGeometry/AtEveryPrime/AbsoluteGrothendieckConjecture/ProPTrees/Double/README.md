@@ -16,17 +16,49 @@ One exit from this directory is [ActionExtension](ActionExtension.lean), importe
 
 [Double/ActionExtension](ActionExtension.lean) → [Assembly/Reduction](../Assembly/Reduction.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ActionExtension.lean](ActionExtension.lean#L11) at line 11
+## Statement of `familyHypotheses_of_orthogonalityOneCusp_atEveryPrime`
 
-~~~lean
-theorem actionExtendsToDouble_holds_atEveryPrime : ActionExtendsToDoubleNearOneAtEveryPrime p := by
-~~~
+In this directory, [Double.CuspNodeFamily](CuspNodeFamily.lean#L127) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CuspNodeFamily.lean](CuspNodeFamily.lean#L155) at line 155
+- $( \mathsf{hO1} : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem familyHypotheses_holds₂_atEveryPrime : FamilyHypothesesAtEveryPrime p := fun h => familyHypotheses_of_orthogonalityOneCusp_atEveryPrime p h h
-~~~
+Here $\mathbf{N1}$ denotes `OrthogonalityOneCusp`, $\mathbf{N2}$ denotes `FamilyHypothesesAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem familyHypotheses_of_orthogonalityOneCusp_atEveryPrime
+    (hO1 : OrthogonalityOneCusp p) :
+    FamilyHypothesesAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.ProPTrees.Double.CuspNodeFamily"]
+    m1["AtEveryPrime.AbsoluteGrothendieck<br/>Conjecture.ProPTrees.Double.CuspNodeFamily"]
+    m2["Main"]
+    m3["ClassPreservation<br/>Statements"]
+    m4["Reduction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Double.CuspNodeFamily](../../../../AbsoluteGrothendieckConjecture/ProPTrees/Double/CuspNodeFamily.lean) · [Double.CuspNodeFamily](CuspNodeFamily.lean) · [PuncturedSurfaceWeights.Main](../../PuncturedSurfaceWeights/Main.lean) · [ProPTrees.ClassPreservationStatements](../ClassPreservationStatements.lean) · [Assembly.Reduction](../Assembly/Reduction.lean)
 
 ## Files here
 
@@ -55,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 3 | [Double/ActionExtension](ActionExtension.lean) → [Assembly/Reduction](../Assembly/Reduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

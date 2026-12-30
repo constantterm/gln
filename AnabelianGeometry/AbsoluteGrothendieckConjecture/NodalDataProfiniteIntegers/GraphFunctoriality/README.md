@@ -16,17 +16,48 @@ One exit from this directory is [ActionOnGraph](ActionOnGraph.lean), imported by
 
 [GraphFunctoriality/ActionOnGraph](ActionOnGraph.lean) → [Stabilisers/CyclotomicCharacter](../../ClosedProfiniteNodal/Stabilisers/CyclotomicCharacter.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ActionOnGraph.lean](ActionOnGraph.lean#L89) at line 89
+## Statement of `st_map_mem`
 
-~~~lean
-theorem st_C_uniq (hR : IsRigidProfiniteGraph G) {e : E} {b b' b'' : GraphFlag k n} (h : as_C G e b b') (h' : as_C G e b b'') : b' = b'' :=
-~~~
+In this directory, [GraphFunctoriality.CorrespondingLevels](CorrespondingLevels.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Stabilisers.lean](Stabilisers.lean#L18) at line 18
+- $\lbrace X : \mathsf{Subgroup} \thinspace F \rbrace$
 
-~~~lean
-theorem st_stab (hRig : st_Rig p) : Stab_Cut p := by
-~~~
+- $\lbrace a : F \rbrace$
+
+The conclusion is
+
+$$
+\varphi \thinspace a \in X . \mathsf{map} \thinspace \varphi . \mathsf{toMonoidHom} \leftrightarrow a \in X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem st_map_mem
+    {X : Subgroup F}
+    {a : F} :
+    φ a ∈ X.map φ.toMonoidHom ↔ a ∈ X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CorrespondingCusps"]
+    m1["CorrespondingLevels"]
+    m2["LevelTreesNaturality"]
+    m3["CorrespondingGraphs"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[GraphFunctoriality.CorrespondingCusps](CorrespondingCusps.lean) · [GraphFunctoriality.CorrespondingLevels](CorrespondingLevels.lean) · [GraphFunctoriality.LevelTreesNaturality](LevelTreesNaturality.lean) · [Stabilisers.CorrespondingGraphs](../../ClosedProfiniteNodal/Stabilisers/CorrespondingGraphs.lean)
 
 ## Files here
 
@@ -69,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ClosedProfiniteNodal | 10 | [GraphFunctoriality/ActionOnGraph](ActionOnGraph.lean) → [Stabilisers/CyclotomicCharacter](../../ClosedProfiniteNodal/Stabilisers/CyclotomicCharacter.lean) |
 | Main.lean | 3 | [GraphFunctoriality/Functoriality](Functoriality.lean) → [NodalDataProfiniteIntegers/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

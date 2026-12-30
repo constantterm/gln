@@ -16,17 +16,55 @@ One exit from this directory is [Part01](Part01.lean), imported by [Assembly/End
 
 [BundledImplications/Part01](Part01.lean) → [EndTheorems/ImplicationsPart03](../EndTheorems/ImplicationsPart03.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L68) at line 68
+## Statement of `_root_.BundledImplications.L.BundledModularity.BundledEpsilonProduct.unr_of`
 
-~~~lean
-theorem BundledImplications.K.BundledLowRankResults.totallyReal_results_of_bundle (F : Type) [Field F] [NumberField F] [_root_.NumberField.IsTotallyReal F] (h : _root_.BundledImplications.A2) :
-~~~
+In this directory, [BundledImplications.Part05](Part05.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part03.lean](Part03.lean#L239) at line 239
+- $( \pi : \mathsf{Cusp} \thinspace k \thinspace ( \mathsf{Fin} \thinspace 2 ) )$
 
-~~~lean
-theorem _root_.BundledImplications.L.BundledTotallyRealBaseChange.baseChange_totallyReal_of_inputs (hG : _root_.BundledImplications.A2) (gl : BaseChangeAndInduction.Glob) (H : LocalLanglandsCorresponden…
-~~~
+- $\lbrace v : \mathsf{Pl} \thinspace k \rbrace$
+
+- $( h : ( \pi . \mathsf{loc} \thinspace v ) . \mathsf{Sph} )$
+
+The conclusion is
+
+$$
+\mathsf{Unr} \thinspace ( \mathsf{Cusp} . \mathsf{par} \thinspace ( \mathsf{ptV} \thinspace k \thinspace v ) \thinspace \pi )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem _root_.BundledImplications.L.BundledModularity.BundledEpsilonProduct.unr_of
+    (π : Cusp k (Fin 2))
+    {v : Pl k}
+    (h : (π.loc v).Sph) :
+    Unr (Cusp.par (ptV k v) π)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Bundled<br/>Implications.Part01"]
+    m1["Part05"]
+    m2["Part03"]
+    m3["Closed<br/>Implications.Part01"]
+    m4["Part06"]
+    m5["Part22"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[BundledImplications.Part01](Part01.lean) · [BundledImplications.Part05](Part05.lean) · [BundledImplications.Part03](Part03.lean) · [ClosedImplications.Part01](../ClosedImplications/Part01.lean) · [BundledImplications.Part06](Part06.lean) · [BundledImplications.Part22](Part22.lean)
 
 ## Files here
 
@@ -89,5 +127,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EndTheorems | 38 | [BundledImplications/Part01](Part01.lean) → [EndTheorems/ImplicationsPart03](../EndTheorems/ImplicationsPart03.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

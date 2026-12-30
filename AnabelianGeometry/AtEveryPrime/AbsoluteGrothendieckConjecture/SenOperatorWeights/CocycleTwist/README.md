@@ -16,17 +16,55 @@ One exit from this directory is [ActionDerivative](ActionDerivative.lean), impor
 
 [CocycleTwist/ActionDerivative](ActionDerivative.lean) → [FormLeibnizRule/HorizontalForm](../../CompleteCurvesLocalTheorem/FormLeibnizRule/HorizontalForm.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ActionDerivative.lean](ActionDerivative.lean#L55) at line 55
+## Statement of `sc_unit_atEveryPrime`
 
-~~~lean
-theorem sc_diff_atEveryPrime (hS : SenAtEveryPrime p act N U T) {v w : Fin R → padicComplexPowerSeries p h}
-~~~
+In this directory, [CocycleTwist.DifferentiableVectors](DifferentiableVectors.lean#L79) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L91) at line 91
+- $\lbrace U : \mathbf{N1} \thinspace p \to \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace 1 ) \thinspace ( \mathsf{Fin} \thinspace 1 ) \thinspace ( \mathbf{N2} \thinspace p \thinspace h ) \rbrace$
 
-~~~lean
-theorem sc_sec_atEveryPrime : Sec_Cut_atEveryPrime p := by
-~~~
+- $\lbrace T : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace 1 ) \thinspace ( \mathsf{Fin} \thinspace 1 ) \thinspace ( \mathbf{N3} \thinspace p \thinspace h ) \rbrace$
+
+- $( \mathsf{hS} : \mathbf{N4} \thinspace p \thinspace \mathsf{act} \thinspace N \thinspace U \thinspace T )$
+
+Here $\mathbf{N1}$ denotes `padicInertiaSubgroup`, $\mathbf{N2}$ denotes `padicIntMvPowerSeries`, $\mathbf{N3}$ denotes `padicComplexPowerSeries`, $\mathbf{N4}$ denotes `SenAtEveryPrime`, $\mathbf{N5}$ denotes `sc_S`.
+
+The conclusion is
+
+$$
+\exists u \in \mathbf{N5} \thinspace \mathsf{act} \thinspace N \thinspace U \thinspace T , \mathsf{coeff} \thinspace 0 \thinspace ( u \thinspace 0 ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sc_unit_atEveryPrime
+    {U : padicInertiaSubgroup p → Matrix (Fin 1) (Fin 1) (padicIntMvPowerSeries p h)}
+    {T : Matrix (Fin 1) (Fin 1) (padicComplexPowerSeries p h)}
+    (hS : SenAtEveryPrime p act N U T) :
+    ∃ u ∈ sc_S act N U T, coeff 0 (u 0) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.Sen<br/>OperatorWeights.CocycleTwist.DifferentiableVectors"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Sen<br/>OperatorWeights.CocycleTwist.DifferentiableVectors"]
+    m2["Statements"]
+    m3["DifferentiableUnit"]
+    m4["KoszulDerivatives"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[CocycleTwist.DifferentiableVectors](../../../../AbsoluteGrothendieckConjecture/SenOperatorWeights/CocycleTwist/DifferentiableVectors.lean) · [CocycleTwist.DifferentiableVectors](DifferentiableVectors.lean) · [SenOperatorWeights.Statements](../Statements.lean) · [CocycleTwist.DifferentiableUnit](DifferentiableUnit.lean) · [FormLeibnizRule.KoszulDerivatives](../../CompleteCurvesLocalTheorem/FormLeibnizRule/KoszulDerivatives.lean)
 
 ## Files here
 
@@ -62,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedGroupsModuloCusps | 4 | [CocycleTwist/Main](Main.lean) → [SenOperator/SectionChange](../../ClosedGroupsModuloCusps/SenOperator/SectionChange.lean) |
 | CompleteCurvesLocalTheorem | 3 | [CocycleTwist/ActionDerivative](ActionDerivative.lean) → [FormLeibnizRule/HorizontalForm](../../CompleteCurvesLocalTheorem/FormLeibnizRule/HorizontalForm.lean) |
 | Main.lean | 1 | [CocycleTwist/Main](Main.lean) → [SenOperatorWeights/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

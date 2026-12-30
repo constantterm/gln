@@ -16,17 +16,57 @@ One exit from this directory is [DivisiblePicard](DivisiblePicard.lean), importe
 
 [FibreDifference/DivisiblePicard](DivisiblePicard.lean) → [FormChainPoints/CanonicalFamily](../FormChainPoints/CanonicalFamily.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DivisiblePicard.lean](DivisiblePicard.lean#L18) at line 18
+## Statement of `eval_linearFormProduct_eq_zero_iff`
 
-~~~lean
-theorem PicHyp.fin {k F : Type} [Field k] [Field F] [Algebra k F] (h : PicHyp k F) (N : ℕ)
-~~~
+In this directory, [FibreDifference.NetLinearForms](NetLinearForms.lean#L138) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FromKernel.lean](FromKernel.lean#L22) at line 22
+- $( S : \mathsf{Finset} \thinspace ( \mathsf{HPlace} \thinspace k \thinspace F ) )$
 
-~~~lean
-theorem core_of_eq (p l n : ℕ) (hE : TwoFibresDifferenceInKernel p l n) : FibreDifferenceConclusion p l n := by
-~~~
+- $( \mathsf{lf} : \mathsf{HPlace} \thinspace k \thinspace F \to \mathsf{Module} . \mathsf{Dual} \thinspace k \thinspace ( \mathsf{Fin} \thinspace 3 \to k ) )$
+
+- $( s \thinspace s^{\prime} : \mathsf{Fin} \thinspace 3 \to k )$
+
+Here $\mathbf{N1}$ denotes `PairedLinearFormProduct`.
+
+The conclusion is
+
+$$
+\mathsf{MvPolynomial} . \mathsf{eval} \thinspace ( \mathsf{Sum} . \mathsf{elim} \thinspace s \thinspace s^{\prime} ) \thinspace ( \mathbf{N1} \thinspace S \thinspace \mathsf{lf} ) = 0 \leftrightarrow \exists V \in S , \mathsf{lf} \thinspace V \thinspace s = 0 \lor \mathsf{lf} \thinspace V \thinspace s^{\prime} = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eval_linearFormProduct_eq_zero_iff
+    (S : Finset (HPlace k F))
+    (lf : HPlace k F → Module.Dual k (Fin 3 → k))
+    (s s' : Fin 3 → k) :
+    MvPolynomial.eval (Sum.elim s s') (PairedLinearFormProduct S lf) = 0 ↔ ∃ V ∈ S, lf V s = 0 ∨ lf V s' = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DivisiblePicard"]
+    m1["NetLinearForms"]
+    m2["Bihomogeneous"]
+    m3["ClosedSetData"]
+    m4["PolynomialProducts"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FibreDifference.DivisiblePicard](DivisiblePicard.lean) · [FibreDifference.NetLinearForms](NetLinearForms.lean) · [FibreDifference.Bihomogeneous](Bihomogeneous.lean) · [FibreDifference.ClosedSetData](ClosedSetData.lean) · [FibreDifference.PolynomialProducts](PolynomialProducts.lean) · [FibreDifference.Main](../../Assembly/FibreDifference/Main.lean)
 
 ## Files here
 
@@ -91,5 +131,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DegreeZeroClasses | 8 | [FibreDifference/DivisiblePicard](DivisiblePicard.lean) → [DegreeZeroClasses/BaseCase](../DegreeZeroClasses/BaseCase.lean) |
 | DivisorPullback | 8 | [FibreDifference/DivisiblePicard](DivisiblePicard.lean) → [DivisorPullback/AdditiveUnique](../DivisorPullback/AdditiveUnique.lean) |
 | ReducedDivisors | 8 | [FibreDifference/DivisiblePicard](DivisiblePicard.lean) → [ReducedDivisors/Main03](../ReducedDivisors/Main03.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

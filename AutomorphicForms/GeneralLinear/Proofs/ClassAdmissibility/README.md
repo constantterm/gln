@@ -16,17 +16,50 @@ One exit from this directory is [AdjointAdmissibility](AdjointAdmissibility.lean
 
 [ClassAdmissibility/AdjointAdmissibility](AdjointAdmissibility.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AdjointAdmissibility.lean](AdjointAdmissibility.lean#L9) at line 9
+## Statement of `innerProduct_zero_left₂`
 
-~~~lean
-theorem main : LevelPreservingAnnihilation → WhittakerRays.LevelAnnihilatorDependsOnClass := by
-~~~
+In this directory, [ClassAdmissibility.AdjointIdempotent](AdjointIdempotent.lean#L83) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ComplexConjugation.lean](ComplexConjugation.lean#L30) at line 30
+- $[ \mathbf{N1} \thinspace k ]$
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → AdelicAnalysis.St_avg → AdelicAnalysis.St_psi → AdelicAnalysis.AllIdeleLogNormProperties → AdelicAnalysis.St_char → AdelicAnalysis.St_cusp …
-~~~
+- $( F : G \thinspace k \thinspace n \to \mathbb{C} )$
+
+Here $\mathbf{N1}$ denotes `AdeleTopologyProperties`.
+
+The conclusion is
+
+$$
+\mathsf{ip} \thinspace ( 0 : G \thinspace k \thinspace n \to \mathbb{C} ) \thinspace F = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem innerProduct_zero_left₂
+    [AdeleTopologyProperties k]
+    (F : G k n → ℂ) :
+    ip (0 : G k n → ℂ) F = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClassInnerProduct"]
+    m1["AdjointIdempotent"]
+    m2["Admissibility"]
+    m3["InnerProductAdjoint"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ClassAdmissibility.ClassInnerProduct](../../ClassAdmissibility/ClassInnerProduct.lean) · [ClassAdmissibility.AdjointIdempotent](AdjointIdempotent.lean) · [ClassAdmissibility.Admissibility](Admissibility.lean) · [ClassAdmissibility.InnerProductAdjoint](InnerProductAdjoint.lean)
 
 ## Files here
 
@@ -77,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RecurrencesAndSeparation | 4 | [ClassAdmissibility/Admissibility](Admissibility.lean) → [TorusIntegral/RaySeriesClosure](../RecurrencesAndSeparation/TorusIntegral/RaySeriesClosure.lean) |
 | EigenvectorFromZeros | 2 | [ClassAdmissibility/Admissibility](Admissibility.lean) → [WhittakerGrowth/FixedSpan](../EigenvectorFromZeros/WhittakerGrowth/FixedSpan.lean) |
 | GlobalArchimedeanVectors | 2 | [ClassAdmissibility/ConvolutionEigenfunction](ConvolutionEigenfunction.lean) → [GlobalArchimedeanVectors/SelfAdjointConvolution](../GlobalArchimedeanVectors/SelfAdjointConvolution.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

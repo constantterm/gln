@@ -16,17 +16,51 @@ One exit from this directory is [Statement](Statement.lean), imported by [Absolu
 
 [NoNode/Statement](Statement.lean) → [NonsplitCompleteCurves/IntermediateStatements](../../NonsplitCompleteCurves/IntermediateStatements.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L14) at line 14
+## Statement of `mem_conjActingSubgroup_iff_atEveryPrime`
 
-~~~lean
-structure FinitelyRamifiedPretowerAtEveryPrime {X : BaseAtEveryPrime p} (A : ArithAtEveryPrime X) extends Pre0AtEveryPrime A where
-~~~
+In this directory, [NoNode.Forms](Forms.lean#L234) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HyperplanePointClass.lean](HyperplanePointClass.lean#L460) at line 460
+- $( x : \mathbf{N1} \thinspace A )$
 
-~~~lean
-theorem hyperplanePointGivesClass_of_cocycle_atEveryPrime (h : HyperplaneCocycleGivesClassAtEveryPrime p) : HyperplanePointGivesBlockAtEveryPrime p := by
-~~~
+Here $\mathbf{N1}$ denotes `ArithSemidirectProductAtEveryPrime`, $\mathbf{N2}$ denotes `omEAtEveryPrime`.
+
+The conclusion is
+
+$$
+x \in \mathbf{N2} \thinspace T \thinspace f \leftrightarrow f^{-1} \cdot x \cdot f \in T . E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_conjActingSubgroup_iff_atEveryPrime
+    (x : ArithSemidirectProductAtEveryPrime A) :
+    x ∈ omEAtEveryPrime T f ↔ f⁻¹ * x * f ∈ T.E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlaceStabilizers"]
+    m1["AtEveryPrime.AbsoluteGrothendieck<br/>Conjecture.CompleteCurvesLocal.NoNode.Forms"]
+    m2["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.CompleteCurvesLocal.NoNode.Forms"]
+    m3["HyperplanePointClass"]
+    m4["RamifiedTowerPoints"]
+    m5["Unramified<br/>TowerComparison"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[NoNode.PlaceStabilizers](PlaceStabilizers.lean) · [NoNode.Forms](Forms.lean) · [NoNode.Forms](../../../../AbsoluteGrothendieckConjecture/CompleteCurvesLocal/NoNode/Forms.lean) · [NoNode.HyperplanePointClass](HyperplanePointClass.lean) · [NoNode.RamifiedTowerPoints](RamifiedTowerPoints.lean) · [NoNode.UnramifiedTowerComparison](UnramifiedTowerComparison.lean)
 
 ## Files here
 
@@ -68,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NodalSurfaceGroups | 2 | [NoNode/Forms](Forms.lean) → [NodeTowers/TwoForms](../../NodalSurfaceGroups/NodeTowers/TwoForms.lean) |
 | Hyperelliptic | 1 | [NoNode/Statement](Statement.lean) → [RatioFieldUnion/Part02](../Hyperelliptic/RatioFieldUnion/Part02.lean) |
 | NonsplitCompleteCurves | 1 | [NoNode/Statement](Statement.lean) → [NonsplitCompleteCurves/IntermediateStatements](../../NonsplitCompleteCurves/IntermediateStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

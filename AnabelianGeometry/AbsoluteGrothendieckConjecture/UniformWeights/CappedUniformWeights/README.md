@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [CappedUniformWeights/Main](Main.lean) → [UniformWeights/TensorInductionCapping](../TensorInductionCapping.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `map_cusp_eq_one₂`
 
-~~~lean
-theorem cappedGroupUniformWeights_holds : CappedGroupUniformWeights p := by
-~~~
+In this directory, [CappedUniformWeights.CappedTrace](CappedTrace.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeightsOccur.lean](WeightsOccur.lean#L18) at line 18
+- $( h \pi : \mathsf{Continuous} \thinspace \pi )$
 
-~~~lean
-theorem weights_zero_one_le_mult_capped (hMH : MarkedGaloisHypotheses p H0 F ρ α β x) (hZ : GaloisEigenclassElements p ρ ⊆ Cusp x) (hg : 1 ≤ g)
-~~~
+- $( \mathsf{hker} : \forall z : F , \pi \thinspace z = 1 \leftrightarrow z \in ( \mathsf{Subgroup} . \mathsf{normalClosure} \thinspace ( \mathsf{Set} . \mathsf{range} \thinspace x ) ) . \mathbf{N1} )$
+
+Here $\mathbf{N1}$ denotes `topologicalClosure`.
+
+The conclusion is
+
+$$
+\forall z \in \mathsf{Cusp} \thinspace x , \pi \thinspace z = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem map_cusp_eq_one₂
+    (hπ : Continuous π)
+    (hker : ∀ z : F, π z = 1 ↔ z ∈ (Subgroup.normalClosure (Set.range x)).topologicalClosure) :
+    ∀ z ∈ Cusp x, π z = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PullbackImage"]
+    m1["CappedTrace"]
+    m2["ConjugationTrace"]
+    m3["TraceFactorization"]
+    m4["Averaging"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CappedUniformWeights.PullbackImage](PullbackImage.lean) · [CappedUniformWeights.CappedTrace](CappedTrace.lean) · [CappedUniformWeights.ConjugationTrace](ConjugationTrace.lean) · [CappedUniformWeights.TraceFactorization](TraceFactorization.lean) · [CappedUniformWeights.Averaging](Averaging.lean)
 
 ## Files here
 
@@ -63,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TensorInductionCapping.lean | 1 | [CappedUniformWeights/Main](Main.lean) → [UniformWeights/TensorInductionCapping](../TensorInductionCapping.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

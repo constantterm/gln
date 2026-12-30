@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [VertexStabilisers/Main](Main.lean) → [WeakMarkings/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L97) at line 97
+## Statement of `vertexStabilizerImage_le`
 
-~~~lean
-theorem nodalTheoremFromNode_of_weightsNodeGiveCircle (hC : WeightsNodeGiveCircle p) : NodalTheoremFromNode p := by
-~~~
+In this directory, [VertexStabilisers.VertexCuspMarking](VertexCuspMarking.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FlagStabilisers.lean](FlagStabilisers.lean#L12) at line 12
+- $( G : \mathbf{N1} \thinspace \pi . \mathsf{ker} \thinspace k \thinspace n )$
 
-~~~lean
-theorem flag_stabiliser_pw_and_vertex_decomposition (hp : p ≠ 2) (hH : HypW p π α β) (hG : G.Good p (nl π.ker) g) (hR : G.Rig) (u : E → ℤ_[p]ˣ)
-~~~
+- $( v : \mathsf{Fin} \thinspace ( G . r + 1 ) )$
+
+Here $\mathbf{N1}$ denotes `CuspidalGraphOfGroups`, $\mathbf{N2}$ denotes `vertexStabilizerImage`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace G \thinspace v \le \Gamma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem vertexStabilizerImage_le
+    (G : CuspidalGraphOfGroups π.ker k n)
+    (v : Fin (G.r + 1)) :
+    vertexStabilizerImage G v ≤ Γ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["VertexCuspMarking"]
+    m2["MarkedCusps"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[WeakMarkings.Statement](../Statement.lean) · [VertexStabilisers.VertexCuspMarking](VertexCuspMarking.lean) · [VertexCurves.MarkedCusps](../../NodalCurves/VertexCurves/MarkedCusps.lean) · [VertexStabilisers.Main](Main.lean)
 
 ## Files here
 
@@ -61,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 2 | [VertexStabilisers/Main](Main.lean) → [VertexStabilisers/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/WeakMarkings/VertexStabilisers/Main.lean) |
 | Main.lean | 1 | [VertexStabilisers/Main](Main.lean) → [WeakMarkings/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

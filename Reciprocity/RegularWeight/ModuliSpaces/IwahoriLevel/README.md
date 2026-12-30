@@ -16,17 +16,47 @@ One exit from this directory is [IntegralPoints](IntegralPoints.lean), imported 
 
 [IwahoriLevel/IntegralPoints](IntegralPoints.lean) → [Reciprocity/LocalGlobalAwayFromP](../../Assembly/Reciprocity/LocalGlobalAwayFromP.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IntegralPoints.lean](IntegralPoints.lean#L1736) at line 1736
+## Statement of `col_mem'`
 
-~~~lean
-theorem shVarI : EichlerShimuraIwahori.J.ShVarI :=
-~~~
+In this directory, [IwahoriLevel.IntegralPoints](IntegralPoints.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwistedReductionFrobenius.lean](TwistedReductionFrobenius.lean#L611) at line 611
+- $( y : \mathsf{Fin} \thinspace D . N \to \mathsf{Kw} \thinspace w )$
 
-~~~lean
-theorem torSec_of_torLevF (tf : TorLevF) : TorSec := by
-~~~
+The conclusion is
+
+$$
+l . \mathsf{col} \thinspace y \in D . \Lambda \leftrightarrow \mathsf{IntV} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem col_mem'
+    (y : Fin D.N → Kw w) :
+    l.col y ∈ D.Λ ↔ IntV y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConnectedLines"]
+    m1["IntegralPoints"]
+    m2["TorsionSections"]
+    m3["TwistedReduction<br/>Frobenius"]
+    m4["LocalGlobalAwayFromP"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[IwahoriLevel.ConnectedLines](ConnectedLines.lean) · [IwahoriLevel.IntegralPoints](IntegralPoints.lean) · [IwahoriLevel.TorsionSections](TorsionSections.lean) · [IwahoriLevel.TwistedReductionFrobenius](TwistedReductionFrobenius.lean) · [Reciprocity.LocalGlobalAwayFromP](../../Assembly/Reciprocity/LocalGlobalAwayFromP.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [IwahoriLevel/IntegralPoints](IntegralPoints.lean) → [Reciprocity/LocalGlobalAwayFromP](../../Assembly/Reciprocity/LocalGlobalAwayFromP.lean) |
 | HeckeAlgebras | 1 | [IwahoriLevel/TwistedReductionFrobenius](TwistedReductionFrobenius.lean) → [DoubleCosets/AbstractCosetCount](../../HeckeAlgebras/DoubleCosets/AbstractCosetCount.lean) |
 | IwahoriModel | 1 | [IwahoriLevel/ConnectedLines](ConnectedLines.lean) → [IwahoriModel/RealValuation](../IwahoriModel/RealValuation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

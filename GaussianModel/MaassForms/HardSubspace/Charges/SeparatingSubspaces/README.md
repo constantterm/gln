@@ -16,17 +16,47 @@ One exit from this directory is [FirstConditioning](FirstConditioning.lean), imp
 
 [SeparatingSubspaces/FirstConditioning](FirstConditioning.lean) → [HardSubspaces/FlagsAndThetaCode](../../../../Arakelov/Spectrum/Points/HardSubspaces/FlagsAndThetaCode.lean) → … 3 modules … → [Results/Definitions](../../../../../Results/Definitions.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FirstConditioning.lean](FirstConditioning.lean#L45) at line 45
+## Statement of `rk_eq`
 
-~~~lean
-theorem exists_transfer_bits (M : LargeMatrices F L) {C} (Q : ∀ T : Finset Site, Cube L T C) : ∃ (L' : Lin) (_ : World L'),
-~~~
+In this directory, [SeparatingSubspaces.RankPreservation](RankPreservation.lean#L106) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RankPreservation.lean](RankPreservation.lean#L119) at line 119
+- $( h : \mathsf{Takes} \thinspace \varphi \thinspace f \thinspace f^{\prime} )$
 
-~~~lean
-theorem exists_moved_eq (swaps : (Neutral : Class L).HasSwaps) (φ : Consts L →+* Consts L') {X : L.Sub ι} (n : Neutral X) :
-~~~
+The conclusion is
+
+$$
+\mathsf{rk} \thinspace f^{\prime} . \mathsf{range} = \mathsf{rk} \thinspace f . \mathsf{range}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rk_eq
+    (h : Takes φ f f') :
+    rk f'.range = rk f.range
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Separating"]
+    m1["RankPreservation"]
+    m2["AmbientField"]
+    m3["Main"]
+    m4["FlagsAndThetaCode"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[HardSubspace.Separating](../../Separating.lean) · [SeparatingSubspaces.RankPreservation](RankPreservation.lean) · [RichFields.AmbientField](../../../RichFields/AmbientField.lean) · [SeparatingSubspaces.Main](Main.lean) · [HardSubspaces.FlagsAndThetaCode](../../../../Arakelov/Spectrum/Points/HardSubspaces/FlagsAndThetaCode.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Arakelov | 2 | [SeparatingSubspaces/FirstConditioning](FirstConditioning.lean) → [HardSubspaces/FlagsAndThetaCode](../../../../Arakelov/Spectrum/Points/HardSubspaces/FlagsAndThetaCode.lean) |
 | Main.lean | 1 | [SeparatingSubspaces/Main](Main.lean) → [Charges/Main](../Main.lean) |
 | SteinbergRankThree | 1 | [SeparatingSubspaces/Main](Main.lean) → [Realisation/ConditioningEmbedding](../../../../SteinbergRankThree/LineBundles/Isogeny/Realisation/ConditioningEmbedding.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

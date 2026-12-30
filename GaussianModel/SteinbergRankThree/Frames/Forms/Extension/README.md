@@ -16,17 +16,47 @@ One exit from this directory is [ExtensionTheorem](ExtensionTheorem.lean), impor
 
 [Extension/ExtensionTheorem](ExtensionTheorem.lean) → [Wronskians/DecayingTerm](../Wronskians/DecayingTerm.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ExtensionTheorem.lean](ExtensionTheorem.lean#L159) at line 159
+## Statement of `otherGap_le_one`
 
-~~~lean
-theorem exists_extension (h : Distant S) (n : a ∉ B) (p : 0 < t) (hu : B.card * (extensionWidthCost k * t) ≤ u) (hv : ∀ b ∈ B, extensionWidthCost k * t ≤ v b)
-~~~
+In this directory, [Extension.DecayingWeights](DecayingWeights.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DecayingWeights.lean](DecayingWeights.lean#L84) at line 84
+- $( S \thinspace y \thinspace z )$
 
-~~~lean
-theorem isWeight_moved (k S) (a : ι) (B t u v) : IsWeight fun (i : σ) (_ : H) => moved k S a B t u v i := by
-~~~
+The conclusion is
+
+$$
+\mathsf{otherGap} \thinspace S \thinspace y \thinspace z \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem otherGap_le_one
+    (S y z) :
+    otherGap S y z ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["DecayingWeights"]
+    m2["Weights"]
+    m3["StarExtension"]
+    m4["PoincareSeries"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Extension.Defs](Defs.lean) · [Extension.DecayingWeights](DecayingWeights.lean) · [Diagonals.Weights](../../../Lamination/Diagonals/Weights.lean) · [Extension.StarExtension](StarExtension.lean) · [Twists.PoincareSeries](../Twists/PoincareSeries.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Twists | 2 | [Extension/ExtensionTheorem](ExtensionTheorem.lean) → [Twists/RootToLeaf](../Twists/RootToLeaf.lean) |
 | Wronskians | 1 | [Extension/ExtensionTheorem](ExtensionTheorem.lean) → [Wronskians/DecayingTerm](../Wronskians/DecayingTerm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Part02](Part02.lean), imported by [Assembly/Cus
 
 [ReductionTheory/Part02](Part02.lean) → [CuspFormsGLn/Part04](../../Assembly/CuspFormsGLn/Part04.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part02.lean](Part02.lean#L63) at line 63
+## Statement of `exists_gl_two_first_column_eq`
 
-~~~lean
-theorem iwasawa_type_holds : T0 := by
-~~~
+In this directory, [ReductionTheory.Part04](Part04.lean#L130) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnipotentCovering.lean](UnipotentCovering.lean#L111) at line 111
+- $\lbrace y : \mathsf{Fin} \thinspace 2 \to K \rbrace$
 
-~~~lean
-theorem reduction_finiteness_holds (g0 : G0) (t0 : T0) : T3 := by
-~~~
+- $( \mathsf{hy} : y \ne 0 )$
+
+The conclusion is
+
+$$
+\exists \delta : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace 2 ) \thinspace K , \forall j , \delta . \mathsf{val} \thinspace j \thinspace 0 = y \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_gl_two_first_column_eq
+    {y : Fin 2 → K}
+    (hy : y ≠ 0) :
+    ∃ δ : GL (Fin 2) K, ∀ j, δ.val j 0 = y j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TriangularSystem"]
+    m1["Part04"]
+    m2["HoweMean"]
+    m3["Part07"]
+    m4["Part06"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ReductionTheory.TriangularSystem](TriangularSystem.lean) · [ReductionTheory.Part04](Part04.lean) · [CuspFormsGLn.HoweMean](../../Statements/CuspFormsGLn/HoweMean.lean) · [CuspFormsGLn.Part07](../../AutomorphicForms/CuspFormsGLn/Part07.lean) · [CuspFormsGLn.Part06](../../Assembly/CuspFormsGLn/Part06.lean)
 
 ## Files here
 
@@ -64,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HarmonicAnalysis | 1 | [ReductionTheory/TriangularSystem](TriangularSystem.lean) → [AdelicFourier/ElementaryDivisors](../../HarmonicAnalysis/AdelicFourier/ElementaryDivisors.lean) |
 | LFunctions | 1 | [ReductionTheory/TriangularSystem](TriangularSystem.lean) → [GodementJacquet/MatrixPoissonSummation](../../LFunctions/GodementJacquet/MatrixPoissonSummation.lean) |
 | TraceFormula | 1 | [ReductionTheory/TriangularSystem](TriangularSystem.lean) → [ConstantFieldExtension/RiemannRoch](../../TraceFormula/ConstantFieldExtension/RiemannRoch.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

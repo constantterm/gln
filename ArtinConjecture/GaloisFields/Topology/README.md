@@ -16,17 +16,47 @@ One exit from this directory is [CapProduct/HadamardLabels](CapProduct/HadamardL
 
 [CapProduct/HadamardLabels](CapProduct/HadamardLabels.lean) → [Assembly/Automorphic](../../SolubleLayers/LinearMethod/Assembly/Automorphic.lean) → … 15 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [CapProduct/HadamardLabels.lean](CapProduct/HadamardLabels.lean#L59) at line 59
+## Statement of `hermitianMatrix_zero`
 
-~~~lean
-theorem split_join (h1 : LabelledCapsHomologous) (h2 : HadamardShortLatticeVectorsSubspace) : ArtinGalois.FineFundamentalChainCap.LabelledCapFine := labelledCapFine_of_labelChange_prism_hadamard h1 pris…
-~~~
+In this subtree, [ConeFan.StabilizerAction](ConeFan/StabilizerAction.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CapProduct/Labels.lean](CapProduct/Labels.lean#L6) at line 6
+- $\lbrace N : \mathbb{N} \rbrace$
 
-~~~lean
-theorem ArtinGalois.FineFundamentalChainCap.labelledCapOfFine_holds : ArtinGalois.FineFundamentalChainCap.LabelledCapOfFine := by
-~~~
+The conclusion is
+
+$$
+\mathsf{hm} \thinspace ( 0 : \mathsf{Fin} \thinspace N \to \mathsf{Fin} \thinspace N \to \mathbb{R} ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hermitianMatrix_zero
+    {N : ℕ} :
+    hm (0 : Fin N → Fin N → ℝ) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConeFan"]
+    m1["StabilizerAction"]
+    m2["OpenCone"]
+    m3["ProperActionOnRays"]
+    m4["FineCones"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Triangulation.ConeFan](../Statements/Triangulation/ConeFan.lean) · [ConeFan.StabilizerAction](ConeFan/StabilizerAction.lean) · [ConeFan.OpenCone](ConeFan/OpenCone.lean) · [ConeFan.ProperActionOnRays](ConeFan/ProperActionOnRays.lean) · [RelativeCycles.FineCones](../../SolubleLayers/LinearMethod/RelativeCycles/FineCones.lean)
 
 ## Subdirectories
 
@@ -87,5 +117,3 @@ theorem ArtinGalois.FineFundamentalChainCap.labelledCapOfFine_holds : ArtinGaloi
 | Analysis | 7 | [CapProduct/Leibniz](CapProduct/Leibniz.lean) → [RelativeWhitneyForms/HomologousCaps](../Analysis/RelativeWhitneyForms/HomologousCaps.lean) |
 | Statements | 6 | [InvariantFans/PolyhedralFanStatements](InvariantFans/PolyhedralFanStatements.lean) → [LocallySymmetricSpaces/CombinatorialPoincareDuality](../Statements/LocallySymmetricSpaces/CombinatorialPoincareDuality.lean) |
 | Combinatorics | 4 | [FanSubdivision/BarycentricSubdivision](FanSubdivision/BarycentricSubdivision.lean) → [OrderedSubdivision/GenericOrderedFan](../Combinatorics/OrderedSubdivision/GenericOrderedFan.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

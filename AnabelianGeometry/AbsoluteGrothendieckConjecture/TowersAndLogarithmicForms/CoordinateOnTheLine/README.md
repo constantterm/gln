@@ -16,17 +16,47 @@ One exit from this directory is [ActionOnFunctionField](ActionOnFunctionField.le
 
 [CoordinateOnTheLine/ActionOnFunctionField](ActionOnFunctionField.lean) → [Conclusion/Main](../../GenusBound/Conclusion/Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ActionOnFunctionField.lean](ActionOnFunctionField.lean#L47) at line 47
+## Statement of `mem_cyc_conj_iff₃`
 
-~~~lean
-theorem fullLevelFieldAction_B (f : ArithSemidirectProduct₂ A) (c : Fin X.n) (z : T.M ⊤) :
-~~~
+In this directory, [CoordinateOnTheLine.Preliminaries](Preliminaries.lean#L78) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CanonicalGeneratorsUnit.lean](CanonicalGeneratorsUnit.lean#L61) at line 61
+- $( d \thinspace x \thinspace g : F )$
 
-~~~lean
-theorem exists_unit_pw_canonicalCuspGenerator (hG : GaloisTheoryStatement p) (hL : GaussPointLambdaExists p) (hC : Cus_Cut p) (T : Pre A) (hF : T.Full) (h2 : 2 ≤ X.n) :
-~~~
+The conclusion is
+
+$$
+g \in \mathsf{Cyc} \thinspace ( d \cdot x \cdot d^{-1} ) \leftrightarrow d^{-1} \cdot g \cdot d \in \mathsf{Cyc} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_cyc_conj_iff₃
+    (d x g : F) :
+    g ∈ Cyc (d * x * d⁻¹) ↔ d⁻¹ * g * d ∈ Cyc x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FunctionFieldTheorems"]
+    m1["Preliminaries"]
+    m2["ArithmeticFormsBasic"]
+    m3["Embedding"]
+    m4["PlacesOverCusps"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AbsoluteGrothendieckConjecture.FunctionFieldTheorems](../../FunctionFieldTheorems.lean) · [CoordinateOnTheLine.Preliminaries](Preliminaries.lean) · [GaloisRestriction.ArithmeticFormsBasic](../../GaussFieldsAbelConverse/GaloisRestriction/ArithmeticFormsBasic.lean) · [ProjectiveLine.Embedding](../ProjectiveLine/Embedding.lean) · [CoordinateOnTheLine.PlacesOverCusps](PlacesOverCusps.lean)
 
 ## Files here
 
@@ -73,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenusBound | 4 | [CoordinateOnTheLine/ActionOnFunctionField](ActionOnFunctionField.lean) → [Conclusion/Main](../../GenusBound/Conclusion/Main.lean) |
 | ProPIsomorphisms | 4 | [CoordinateOnTheLine/ActionOnFunctionField](ActionOnFunctionField.lean) → [OneCusp/GeneratorUnitPower](../../ProPIsomorphisms/OneCusp/GeneratorUnitPower.lean) |
 | Main.lean | 1 | [CoordinateOnTheLine/Main](Main.lean) → [TowersAndLogarithmicForms/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

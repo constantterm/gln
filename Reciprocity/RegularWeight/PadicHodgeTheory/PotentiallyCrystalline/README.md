@@ -16,17 +16,57 @@ One exit from this directory is [FiniteHodgeTateWeights](FiniteHodgeTateWeights.
 
 [PotentiallyCrystalline/FiniteHodgeTateWeights](FiniteHodgeTateWeights.lean) → [ClozelRationality/Clozel](../../../../ArtinConjecture/SolubleLayers/AutomorphicForms/ClozelRationality/Clozel.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteHodgeTateWeights.lean](FiniteHodgeTateWeights.lean#L174) at line 174
+## Statement of `nrm_ex`
 
-~~~lean
-theorem endN : NormFunctor.C.EndN := by
-~~~
+In this directory, [PotentiallyCrystalline.BlockSums](BlockSums.lean#L264) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CommonField.lean](CommonField.lean#L435) at line 435
+- $( M \thinspace K^{\prime} : \mathsf{Fld} )$
 
-~~~lean
-theorem pure_seed_holds : NormFunctor.C.SeedPureOffS := NormFunctor.SecondLiftingLemmas.seedPu
-~~~
+- $( \mathsf{hK}^{\prime} : M \le K^{\prime} )$
+
+- $( \mathsf{hfd} : \mathbf{N1} \thinspace \mathbb{Q} \thinspace K^{\prime} )$
+
+Here $\mathbf{N1}$ denotes `FiniteDimensional`.
+
+The conclusion is
+
+$$
+\exists K^{\prime \prime} : \mathsf{Fld} , K^{\prime} \le K^{\prime \prime} \land \mathbf{N1} \thinspace \mathbb{Q} \thinspace K^{\prime \prime} \land \mathsf{GalOver} \thinspace M \thinspace K^{\prime \prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nrm_ex
+    (M K' : Fld)
+    (hK' : M ≤ K')
+    (hfd : FiniteDimensional ℚ K') :
+    ∃ K'' : Fld, K' ≤ K'' ∧ FiniteDimensional ℚ K'' ∧ GalOver M K''
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnramifiedCrystalline"]
+    m1["BlockSums"]
+    m2["HodgeTateWeights"]
+    m3["WeierstrassScheme"]
+    m4["CrystallineCharacter"]
+    m5["DualTateModulePairing"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AdmissibleRepresentations.UnramifiedCrystalline](../../../../Functoriality/SmallRank/PadicHodgeTheory/AdmissibleRepresentations/UnramifiedCrystalline.lean) · [PotentiallyCrystalline.BlockSums](BlockSums.lean) · [AdmissibleRepresentations.HodgeTateWeights](../../../../Functoriality/SmallRank/PadicHodgeTheory/AdmissibleRepresentations/HodgeTateWeights.lean) · [TateModule.WeierstrassScheme](../../../../Functoriality/SmallRank/EllipticCurves/TateModule/WeierstrassScheme.lean) · [PotentiallyCrystalline.CrystallineCharacter](CrystallineCharacter.lean) · [RankTwoBlocks.DualTateModulePairing](../../GaloisRepresentations/RankTwoBlocks/DualTateModulePairing.lean)
 
 ## Files here
 
@@ -62,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinConjecture | 1 | [PotentiallyCrystalline/FiniteHodgeTateWeights](FiniteHodgeTateWeights.lean) → [ClozelRationality/Clozel](../../../../ArtinConjecture/SolubleLayers/AutomorphicForms/ClozelRationality/Clozel.lean) |
 | Assembly | 1 | [PotentiallyCrystalline/CommonField](CommonField.lean) → [Reciprocity/AutomorphyFromChangeOfWeight](../../Assembly/Reciprocity/AutomorphyFromChangeOfWeight.lean) |
 | HeckeAlgebras | 1 | [PotentiallyCrystalline/FiniteHodgeTateWeights](FiniteHodgeTateWeights.lean) → [ParahoricLevel/UnitaryBaseChange](../../HeckeAlgebras/ParahoricLevel/UnitaryBaseChange.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

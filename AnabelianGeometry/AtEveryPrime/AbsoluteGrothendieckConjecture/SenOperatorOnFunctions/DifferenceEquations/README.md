@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [SenOperatorOnFun
 
 [DifferenceEquations/Main](Main.lean) → [Assembly/Part01](../Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `int_of_atEveryPrime`
 
-~~~lean
-theorem int_of_atEveryPrime (hMAG : MagnusExpansion p) (hQF : BidegreeSpaceBasicPropertiesAtEveryPrime p) : FreeOnDifferentialsAtEveryPrime p := by
-~~~
+In this directory, [DifferenceEquations.Main](Main.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SolutionOnSubgroup.lean](SolutionOnSubgroup.lean#L13) at line 13
+- $( \mathsf{hMAG} : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem exists_bounded_solution_difference_eq_atEveryPrime (H0 : Subgroup (padicInertiaSubgroup p)) (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F]
-~~~
+- $( \mathsf{hQF} : \mathbf{N2} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `MagnusExpansion`, $\mathbf{N2}$ denotes `BidegreeSpaceBasicPropertiesAtEveryPrime`, $\mathbf{N3}$ denotes `FreeOnDifferentialsAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N3} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem int_of_atEveryPrime
+    (hMAG : MagnusExpansion p)
+    (hQF : BidegreeSpaceBasicPropertiesAtEveryPrime p) :
+    FreeOnDifferentialsAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CocycleRule"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>SenOperatorOnFunctions.DifferenceEquations.Main"]
+    m2["SolutionOnSubgroup"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>SenOperatorOnFunctions.DifferenceEquations.Main"]
+    m4["Part01"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[DifferenceEquations.CocycleRule](CocycleRule.lean) · [DifferenceEquations.Main](Main.lean) · [DifferenceEquations.SolutionOnSubgroup](SolutionOnSubgroup.lean) · [DifferenceEquations.Main](../../../../AbsoluteGrothendieckConjecture/SenOperatorOnFunctions/DifferenceEquations/Main.lean) · [Assembly.Part01](../Assembly/Part01.lean)
 
 ## Files here
 
@@ -55,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [DifferenceEquations/Main](Main.lean) → [Assembly/Part01](../Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

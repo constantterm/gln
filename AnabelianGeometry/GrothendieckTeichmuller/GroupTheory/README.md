@@ -16,17 +16,50 @@ One exit from this directory is [BraidRelations/Kernel](BraidRelations/Kernel.le
 
 [BraidRelations/Kernel](BraidRelations/Kernel.lean) → [GrothendieckTeichmuller/Main](../Assembly/GrothendieckTeichmuller/Main.lean) → [Ihara/IharaIsomorphism](../../TeichmullerForms/Ihara/IharaIsomorphism.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [BraidRelations/Kernel.lean](BraidRelations/Kernel.lean#L122) at line 122
+## Statement of `exists_set_fin_ncard_eq`
 
-~~~lean
-theorem kerOf_holds : KerOf := by
-~~~
+In this subtree, [BraidHomomorphisms.Part06](BraidHomomorphisms/Part06.lean#L120) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BraidRelations/Hexagon.lean](BraidRelations/Hexagon.lean#L126) at line 126
+- $( n \thinspace k : \mathbb{N} )$
 
-~~~lean
-theorem hexagonOf_holds : HexagonOf := by
-~~~
+- $( \mathsf{hk} : k \le n )$
+
+The conclusion is
+
+$$
+\exists A : \mathsf{Set} \thinspace ( \mathsf{Fin} \thinspace n ) , A . \mathsf{ncard} = k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_set_fin_ncard_eq
+    (n k : ℕ)
+    (hk : k ≤ n) :
+    ∃ A : Set (Fin n), A.ncard = k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part02"]
+    m1["Part06"]
+    m2["Main"]
+    m3["IharaIsomorphism"]
+    m4["Part03"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[GrothendieckTeichmuller.Part02](../ProfiniteGroups/GrothendieckTeichmuller/Part02.lean) · [BraidHomomorphisms.Part06](BraidHomomorphisms/Part06.lean) · [GrothendieckTeichmuller.Main](../Assembly/GrothendieckTeichmuller/Main.lean) · [Ihara.IharaIsomorphism](../../TeichmullerForms/Ihara/IharaIsomorphism.lean) · [GrothendieckTeichmuller.Part03](../ProfiniteGroups/GrothendieckTeichmuller/Part03.lean)
 
 ## Subdirectories
 
@@ -54,5 +87,3 @@ theorem hexagonOf_holds : HexagonOf := by
 | --- | ---: | --- |
 | Assembly | 23 | [ArtinCoxeter/Main](ArtinCoxeter/Main.lean) → [GrothendieckTeichmuller/Main](../Assembly/GrothendieckTeichmuller/Main.lean) |
 | FundamentalGroups | 4 | [ArtinCoxeter/Part03](ArtinCoxeter/Part03.lean) → [Marking/UniqueUpToInner](../FundamentalGroups/Marking/UniqueUpToInner.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

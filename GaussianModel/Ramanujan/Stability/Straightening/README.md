@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [FormsAsCovers/Sh
 
 [Straightening/Main](Main.lean) → [ShearedStability/Deformation](../../../FormsAsCovers/ShearedStability/Deformation.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L182) at line 182
+## Statement of `up`
 
-~~~lean
-theorem Slicing.pair (t₀ : ρ.Turns τ U₀.obj 0) (t₁ : ρ.Turns τ U₁.obj 0) (c : ρ.Complete fun E => τ.mass (U₀.obj E) + τ.mass (U₁.obj E))
-~~~
+In this directory, [Straightening.OptimalSubobject](OptimalSubobject.lean#L83) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OptimalSubobject.lean](OptimalSubobject.lean#L168) at line 168
+- $( t : \mathsf{IsExt} \thinspace X \thinspace x . B \thinspace Y )$
 
-~~~lean
-theorem exists_cut (E : D) : ∃ A B, IsExt A E B ∧ S.Low θ A ∧ S.High θ B := by
-~~~
+- $( p : W . P \thinspace X )$
+
+- $( q : W . Q \thinspace Y )$
+
+The conclusion is
+
+$$
+\exists y , x \le y \land \mathsf{IsExt} \thinspace x . A \thinspace y . A \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem up
+    (t : IsExt X x.B Y)
+    (p : W.P X)
+    (q : W.Q Y) :
+    ∃ y, x ≤ y ∧ IsExt x.A y.A X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["OptimalSubobject"]
+    m2["StabilityCondition"]
+    m3["InfiniteSums<br/>Intersections"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Straightening.Defs](Defs.lean) · [Straightening.OptimalSubobject](OptimalSubobject.lean) · [Straightening.StabilityCondition](StabilityCondition.lean) · [Subobjects.InfiniteSumsIntersections](../../../FormsAsCovers/HallTheorem/Angles/Subobjects/InfiniteSumsIntersections.lean)
 
 ## Files here
 
@@ -65,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Module | 2 | [Straightening/Main](Main.lean) → [Module/Defs](../../Module/Defs.lean) |
 | Lines | 1 | [Straightening/Main](Main.lean) → [Lines/Twist](../Lines/Twist.lean) |
 | RoughCuts | 1 | [Straightening/Main](Main.lean) → [RoughCuts/Main](../RoughCuts/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

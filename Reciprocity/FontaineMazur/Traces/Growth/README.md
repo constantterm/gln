@@ -16,17 +16,42 @@ One exit from this directory is [Main](Main.lean), imported by [FontaineMazur/Tr
 
 [Growth/Main](Main.lean) → [Traces/Main](../Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L68) at line 68
+## Statement of `houseLE_iff`
 
-~~~lean
-theorem IntegralTraces.nonempty_growth (h : R.IntegralTraces ι) : Nonempty (R.Growth E) :=
-~~~
+In this directory, [Growth.House](House.lean#L43) gives the following theorem. Section variables and instances remain in scope.
 
-From [DigitSets.lean](DigitSets.lean#L206) at line 206
+The conclusion is
 
-~~~lean
-theorem DigitSets.k_anti {C L D D' : ℝ} (T : DigitSets ι C L) (hD : D ∈ Set.Icc 0 L)
-~~~
+$$
+\mathsf{HouseLE} \thinspace x \thinspace h \leftrightarrow \mathsf{house} \thinspace ( x : E ) \le \mathsf{exp} \thinspace h
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem houseLE_iff :
+    HouseLE x h ↔ house (x : E) ≤ exp h
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GenericMultipliers"]
+    m1["House"]
+    m2["DigitSets"]
+    m3["PowerSums"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Torus.GenericMultipliers](../Torus/GenericMultipliers.lean) · [Growth.House](House.lean) · [Growth.DigitSets](DigitSets.lean) · [Growth.PowerSums](PowerSums.lean)
 
 ## Files here
 
@@ -65,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Local | 1 | [Growth/PowerSums](PowerSums.lean) → [Poles/Denominators](../../Local/Infinity/Poles/Denominators.lean) |
 | Main.lean | 1 | [Growth/Main](Main.lean) → [Traces/Main](../Main.lean) |
 | Purity | 1 | [Growth/Main](Main.lean) → [Purity/LargestExponent](../Purity/LargestExponent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

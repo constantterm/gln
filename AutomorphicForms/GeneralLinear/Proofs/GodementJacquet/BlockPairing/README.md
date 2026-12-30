@@ -16,17 +16,51 @@ One exit from this directory is [HeckeTranslates](HeckeTranslates.lean), importe
 
 [BlockPairing/HeckeTranslates](HeckeTranslates.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [HeckeTranslates.lean](HeckeTranslates.lean#L28) at line 28
+## Statement of `mem_ad`
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.St_base → ConverseTheoremPreliminaries.InverseTransposeLongWeylRules → St_ht → St_ht2 → ConverseTheoremPreliminaries.St_sim → AllBlockMatrixIdentities → Rapid…
-~~~
+In this directory, [BlockPairing.HeckeRelationIntegrated](HeckeRelationIntegrated.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SatakeParameters.lean](SatakeParameters.lean#L15) at line 15
+- $\lbrace i \thinspace l \thinspace j : \mathbb{N} \rbrace$
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.St_base → ConverseTheoremPreliminaries.InverseTransposeLongWeylRules → St_ht → St_ht2 → ConverseTheoremPreliminaries.St_sim → AllBlockMatrixIdentities → Rapid…
-~~~
+- $\lbrace p : \mathbb{N} \times \mathbb{N} \rbrace$
+
+- $( \mathsf{hp} : p \in \mathsf{ad} \thinspace i \thinspace l \thinspace j )$
+
+The conclusion is
+
+$$
+p . 1 \le i \land p . 2 \le l \land p . 1 + p . 2 = j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_ad
+    {i l j : ℕ}
+    {p : ℕ × ℕ}
+    (hp : p ∈ ad i l j) :
+    p.1 ≤ i ∧ p.2 ≤ l ∧ p.1 + p.2 = j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HeckeRelationPointwise"]
+    m1["HeckeRelationIntegrated"]
+    m2["HeckeRelation"]
+    m3["SphericalInvariance"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[BlockPairing.HeckeRelationPointwise](HeckeRelationPointwise.lean) · [BlockPairing.HeckeRelationIntegrated](HeckeRelationIntegrated.lean) · [BlockPairing.HeckeRelation](HeckeRelation.lean) · [BlockPairing.SphericalInvariance](SphericalInvariance.lean)
 
 ## Files here
 
@@ -77,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NumberFields | 4 | [BlockPairing/FiniteSums](FiniteSums.lean) → [LanglandsLemma/ConstantTerm](../../../NumberFields/AutomorphicForms/LanglandsLemma/ConstantTerm.lean) |
 | EisensteinSums | 3 | [BlockPairing/IntegrandBound](IntegrandBound.lean) → [Unfolding/Main](../../EisensteinSums/Unfolding/Main.lean) |
 | EigenvectorFromZeros | 1 | [BlockPairing/LinearCombinations](LinearCombinations.lean) → [BandPairing/EigenformPairing](../../EigenvectorFromZeros/BandPairing/EigenformPairing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

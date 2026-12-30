@@ -16,17 +16,47 @@ One exit from this directory is [GaloisOrbits/MumfordTateSize](GaloisOrbits/Mumf
 
 [GaloisOrbits/MumfordTateSize](GaloisOrbits/MumfordTateSize.lean) → [MumfordTate/TraceRelationsLemmas](../../AbelianVarieties/UniformBounds/MumfordTate/TraceRelationsLemmas.lean) → … 3 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [GaloisOrbits/MumfordTateSize.lean](GaloisOrbits/MumfordTateSize.lean#L162) at line 162
+## Statement of `le_kap`
 
-~~~lean
-theorem mumfordTateSpan : ShimuraEffective.G.MumfordTateSizeBound := fun D κ bg sm => by
-~~~
+In this directory, [ShimuraEffective.Statement](Statement.lean#L96) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LevelSystem.lean](LevelSystem.lean#L18) at line 18
+- $( s : \mathbb{N} )$
 
-~~~lean
-theorem of_szOf {P : ℕ → Prop} (m : ∀ a b, a ≤ b → P a → P b) {R : ℕ} (h : szOf P ≤ R) : P R := by
-~~~
+The conclusion is
+
+$$
+s \le \mathsf{kap} \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_kap
+    (s : ℕ) :
+    s ≤ kap s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Shimura.Statement"]
+    m1["ShimuraEffective.<br/>Statement"]
+    m2["GaloisOrbits.Statement"]
+    m3["Defs"]
+    m4["Statements"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Shimura.Statement](../Shimura/Statement.lean) · [ShimuraEffective.Statement](Statement.lean) · [GaloisOrbits.Statement](GaloisOrbits/Statement.lean) · [ShimuraEffective.Defs](Defs.lean) · [LevelReduction.Statements](LevelReduction/Statements.lean)
 
 ## Subdirectories
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AbelianVarieties | 1 | [GaloisOrbits/MumfordTateSize](GaloisOrbits/MumfordTateSize.lean) → [MumfordTate/TraceRelationsLemmas](../../AbelianVarieties/UniformBounds/MumfordTate/TraceRelationsLemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

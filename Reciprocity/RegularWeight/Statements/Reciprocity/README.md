@@ -16,11 +16,52 @@ One exit from this directory is [IndependentFormulation](IndependentFormulation.
 
 [Reciprocity/IndependentFormulation](IndependentFormulation.lean) → [BaseChange/MultisetEnumeration](../../AutomorphicForms/BaseChange/MultisetEnumeration.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IndependentFormulation.lean](IndependentFormulation.lean#L21) at line 21
+## Statement of `exists_nat_dvd`
 
-~~~lean
-inductive Kind | pcris | pst | dR
-~~~
+In a related module on the import path, [BaseChange.MultisetEnumeration](../../AutomorphicForms/BaseChange/MultisetEnumeration.lean#L168) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( y : \mathsf{Zb} )$
+
+- $( \mathsf{hy} : y \ne 0 )$
+
+The conclusion is
+
+$$
+\exists m : \mathbb{N} , m \ne 0 \land \exists w : \mathsf{Zb} , ( m : \mathsf{Zb} ) = y \cdot w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_nat_dvd
+    (y : Zb)
+    (hy : y ≠ 0) :
+    ∃ m : ℕ, m ≠ 0 ∧ ∃ w : Zb, (m : Zb) = y * w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IndependentFormulation"]
+    m1["MultisetEnumeration"]
+    m2["Statement"]
+    m3["GlobalReciprocity"]
+    m4["IsobaricMembers"]
+    m5["AllPlaces"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Reciprocity.IndependentFormulation](IndependentFormulation.lean) · [BaseChange.MultisetEnumeration](../../AutomorphicForms/BaseChange/MultisetEnumeration.lean) · [FontaineMazurCompatibleSystems.Statement](../../../../Functoriality/SmallRank/GaloisRepresentations/FontaineMazurCompatibleSystems/Statement.lean) · [EndStatements.GlobalReciprocity](../EndStatements/GlobalReciprocity.lean) · [BaseChange.IsobaricMembers](../../AutomorphicForms/BaseChange/IsobaricMembers.lean) · [ExactWeights.AllPlaces](../../PadicHodgeTheory/ExactWeights/AllPlaces.lean)
 
 ## Files here
 
@@ -45,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AutomorphicForms | 1 | [Reciprocity/IndependentFormulation](IndependentFormulation.lean) → [BaseChange/MultisetEnumeration](../../AutomorphicForms/BaseChange/MultisetEnumeration.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

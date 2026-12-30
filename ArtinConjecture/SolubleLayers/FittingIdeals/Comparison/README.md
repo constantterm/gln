@@ -16,17 +16,47 @@ One exit from this directory is [WilesFormula](WilesFormula.lean), imported by [
 
 [Comparison/WilesFormula](WilesFormula.lean) → [FramedLifting/UnramifiedCochains](../../../AllFields/GaloisPoints/FramedLifting/UnramifiedCochains.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WilesFormula.lean](WilesFormula.lean#L313) at line 313
+## Statement of `ln_fun_eq_card_mul`
 
-~~~lean
-theorem ln_loc_iInf_eq_add (hρ : IsFin p ρ) (hq : q.IsDeep K) (hτ : ↑τ = q.τ) (hu : TrivialOn ρ q.w.I) {L : Submodule R X}
-~~~
+In this directory, [Comparison.WilesFormula](WilesFormula.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Hartogs.lean](Hartogs.lean#L129) at line 129
+- $[ \mathsf{Finite} \thinspace X ]$
 
-~~~lean
-theorem Over.t1 (o : C.Over C' φ ψ) (e : r'.comp α = (truncMap ψ.cech).comp r) (x) :
-~~~
+The conclusion is
+
+$$
+\mathsf{ln} \thinspace ( X \to Y ) = \mathsf{Nat} . \mathsf{card} \thinspace X \cdot \mathsf{ln} \thinspace Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ln_fun_eq_card_mul
+    [Finite X] :
+    ln (X → Y) = Nat.card X * ln Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["WilesFormula"]
+    m2["LimitFields"]
+    m3["GlobalCocycles"]
+    m4["UnramifiedCochains"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[LimitFields.Main](../../SelmerGroups/LimitFields/Main.lean) · [Comparison.WilesFormula](WilesFormula.lean) · [Duality.LimitFields](../../SelmerGroups/Duality/LimitFields.lean) · [Comparison.GlobalCocycles](GlobalCocycles.lean) · [FramedLifting.UnramifiedCochains](../../../AllFields/GaloisPoints/FramedLifting/UnramifiedCochains.lean)
 
 ## Files here
 
@@ -83,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LinearMethod | 4 | [Comparison/GlobalCocycles](GlobalCocycles.lean) → [Residual/SelmerSummand](../../LinearMethod/Bundles/Residual/SelmerSummand.lean) |
 | Complexes | 2 | [Comparison/Hartogs](Hartogs.lean) → [Complexes/CohenMacaulayCoefficients](../Complexes/CohenMacaulayCoefficients.lean) |
 | AllFields | 1 | [Comparison/WilesFormula](WilesFormula.lean) → [FramedLifting/UnramifiedCochains](../../../AllFields/GaloisPoints/FramedLifting/UnramifiedCochains.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

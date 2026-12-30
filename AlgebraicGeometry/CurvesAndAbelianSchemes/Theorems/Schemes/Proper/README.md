@@ -16,17 +16,49 @@ One exit from this directory is [ChowLemma](ChowLemma.lean), imported by [Scheme
 
 [Proper/ChowLemma](ChowLemma.lean) → [Descent/ProperFiniteTypeModel](../Descent/ProperFiniteTypeModel.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ChowLemma.lean](ChowLemma.lean#L845) at line 845
+## Statement of `mem_auxiliaryOpen`
 
-~~~lean
-theorem AlgebraicGeometry.exists_isProper_surjective_isOpenImmersion_comp_eq_of_isSeparated
-~~~
+In this directory, [Proper.ChowLemma](ChowLemma.lean#L151) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExtensionFromLaurent.lean](ExtensionFromLaurent.lean#L332) at line 332
+- $\lbrace x : X \rbrace$
 
-~~~lean
-theorem AlgebraicGeometry.exists_toLaurent_comp_eq_of_isProper {k : Type u} [Field k] {Z : Scheme.{u}}
-~~~
+The conclusion is
+
+$$
+x \in D . \mathsf{Uo} \leftrightarrow \forall k , x \in D . U \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mem_auxiliaryOpen
+    {x : X} :
+    x ∈ D.Uo ↔ ∀ k, x ∈ D.U k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["ChowLemma"]
+    m2["ChartAlgHom"]
+    m3["Basic"]
+    m4["ProperFiniteTypeModel"]
+    m5["JacobianAbelianSchemeOf<br/>ProperIdentityComponent"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [Proper.ChowLemma](ChowLemma.lean) · [ProjectiveSpace.ChartAlgHom](../ProjectiveSpace/ChartAlgHom.lean) · [ProjectiveSpace.Basic](../../../Definitions/ProjectiveSpace/Basic.lean) · [Descent.ProperFiniteTypeModel](../Descent/ProperFiniteTypeModel.lean) · [NeronModels.JacobianAbelianSchemeOfProperIdentityComponent](../../AbelianVarieties/NeronModels/JacobianAbelianSchemeOfProperIdentityComponent.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Functoriality | 2 | [Proper/ResidueValuativeSquareDiscreteValuation](ResidueValuativeSquareDiscreteValuation.lean) → [UnitaryShimuraVariety/DiscreteValuationCompletion](../../../../../Functoriality/SmallRank/Assembly/UnitaryShimuraVariety/DiscreteValuationCompletion.lean) |
 | Descent | 1 | [Proper/ChowLemma](ChowLemma.lean) → [Descent/ProperFiniteTypeModel](../Descent/ProperFiniteTypeModel.lean) |
 | Morphisms | 1 | [Proper/ResidueValuativeSquareDiscreteValuation](ResidueValuativeSquareDiscreteValuation.lean) → [Morphisms/ResidueUniversallyClosedDiscreteValuationCriterion](../Morphisms/ResidueUniversallyClosedDiscreteValuationCriterion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

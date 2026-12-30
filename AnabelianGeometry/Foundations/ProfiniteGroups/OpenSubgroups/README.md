@@ -16,17 +16,63 @@ One exit from this directory is [NormalCore](NormalCore.lean), imported by [Curv
 
 [OpenSubgroups/NormalCore](NormalCore.lean) → [ConstantExtension/ProLKernel](../../Curves/ConstantExtension/ProLKernel.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NormalCore.lean](NormalCore.lean#L37) at line 37
+## Statement of `exists_uniform_conj_pow_mem`
 
-~~~lean
-theorem exists_uniform_conj_pow_mem [CompactSpace (HE.GK K)] {H U : Subgroup (HE.GK K)}
-~~~
+In this directory, [OpenSubgroups.NormalCore](NormalCore.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OpenImage.lean](OpenImage.lean#L6) at line 6
+- $[ \mathsf{CompactSpace} \thinspace ( \mathsf{HE} . \mathsf{GK} \thinspace K ) ]$
 
-~~~lean
-theorem isOpen_map_inf_of_isOpen {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
-~~~
+- $\lbrace H \thinspace U : \mathsf{Subgroup} \thinspace ( \mathsf{HE} . \mathsf{GK} \thinspace K ) \rbrace$
+
+- $( \mathsf{hH} : \mathsf{IsOpen} \thinspace ( H : \mathsf{Set} \thinspace ( \mathsf{HE} . \mathsf{GK} \thinspace K ) ) )$
+
+- $( \mathsf{hU} : \mathsf{IsOpen} \thinspace ( U : \mathsf{Set} \thinspace ( \mathsf{HE} . \mathsf{GK} \thinspace K ) ) )$
+
+- $( l : \mathbb{N} )$
+
+- $( b : \mathsf{HE} . \mathsf{GK} \thinspace K )$
+
+- $( \mathsf{hb} : \forall h \in H , \exists e : \mathbb{N} , h \cdot b^{( l^{e} )} \cdot h^{-1} \in U )$
+
+The conclusion is
+
+$$
+\exists e : \mathbb{N} , \forall h \in H , h \cdot b^{( l^{e} )} \cdot h^{-1} \in U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_uniform_conj_pow_mem
+    [CompactSpace (HE.GK K)]
+    {H U : Subgroup (HE.GK K)}
+    (hH : IsOpen (H : Set (HE.GK K)))
+    (hU : IsOpen (U : Set (HE.GK K)))
+    (l : ℕ)
+    (b : HE.GK K)
+    (hb : ∀ h ∈ H, ∃ e : ℕ, h * b ^ l ^ e * h⁻¹ ∈ U) :
+    ∃ e : ℕ, ∀ h ∈ H, h * b ^ l ^ e * h⁻¹ ∈ U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AutomorphismGroupCompact"]
+    m1["NormalCore"]
+    m2["Defs03"]
+    m3["ProLKernel"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LevelZeroDatum.AutomorphismGroupCompact](../../FundamentalGroups/LevelZeroDatum/AutomorphismGroupCompact.lean) · [OpenSubgroups.NormalCore](NormalCore.lean) · [ConstantExtension.Defs03](../../Curves/ConstantExtension/Defs03.lean) · [ConstantExtension.ProLKernel](../../Curves/ConstantExtension/ProLKernel.lean)
 
 ## Files here
 
@@ -54,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Curves | 1 | [OpenSubgroups/NormalCore](NormalCore.lean) → [ConstantExtension/ProLKernel](../../Curves/ConstantExtension/ProLKernel.lean) |
 | FundamentalGroups | 1 | [OpenSubgroups/OpenImage](OpenImage.lean) → [Correspondences/AdmissiblePreimage](../../FundamentalGroups/Correspondences/AdmissiblePreimage.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

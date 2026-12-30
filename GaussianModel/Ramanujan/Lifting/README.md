@@ -16,17 +16,49 @@ One exit from this directory is [Defs](Defs.lean), imported by [ArthurParameters
 
 [Lifting/Defs](Defs.lean) → [SquareIntegrable/VectorClasses](../../ArthurParameters/SquareIntegrable/VectorClasses.lean) → … 4 modules … → [Results/Beyond](../../../Results/Beyond.lean) → [Results/All](../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L33) at line 33
+## Statement of `exists_unit`
 
-~~~lean
-structure IsStandard [P.Projective] (π : P.Covering Γ) (std : P.Mod → ℝ) : Prop where
-~~~
+In this directory, [Lifting.FrobeniusRootWeight](FrobeniusRootWeight.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrobeniusRootWeight.lean](FrobeniusRootWeight.lean#L64) at line 64
+- $( F : \mathsf{Fld} \thinspace p )$
 
-~~~lean
-theorem additive_rootEuler : Variety.IsAdditive π.Z fun V : P.Mod => V.rootEuler p 0 := by
-~~~
+The conclusion is
+
+$$
+\exists W : F . \mathsf{spaces} \thinspace k , \mathsf{len} \thinspace W = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_unit
+    (F : Fld p) :
+    ∃ W : F.spaces k, len W = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntersectionNumbers"]
+    m1["FrobeniusRootWeight"]
+    m2["Basic"]
+    m3["Main"]
+    m4["Weights"]
+    m5["UnipotentFactors"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Lifting.IntersectionNumbers](IntersectionNumbers.lean) · [Lifting.FrobeniusRootWeight](FrobeniusRootWeight.lean) · [Degree.Basic](../Cycles/Degree/Basic.lean) · [Brackets.Main](../Field/Brackets/Main.lean) · [Lifting.Weights](Weights.lean) · [Averaging.UnipotentFactors](../Averaging/UnipotentFactors.lean)
 
 ## Subdirectories
 
@@ -91,5 +123,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Pairing | 5 | [Lifting/Quotient](Quotient.lean) → [TorsionFunctor/Main](../Pairing/TorsionFunctor/Main.lean) |
 | Averaging | 4 | [Lifting/FrobeniusRootWeight](FrobeniusRootWeight.lean) → [Averaging/UnipotentFactors](../Averaging/UnipotentFactors.lean) |
 | Sheaf | 1 | [Lifting/Koszul](Koszul.lean) → [Sheaf/HilbertPolynomial](../Sheaf/HilbertPolynomial.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

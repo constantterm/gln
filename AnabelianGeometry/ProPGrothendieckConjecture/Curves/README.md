@@ -16,17 +16,47 @@ One exit from this directory is [Part03/Main](Part03/Main.lean), imported by [Re
 
 [Part03/Main](Part03/Main.lean) → [Prym/Separation](../../ReciprocityLaw/Prym/Separation.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Part03/Main.lean](Part03/Main.lean#L29) at line 29
+## Statement of `mem_fixedField_top_iff_forall`
 
-~~~lean
-theorem and_retractionRigidBallConclusion_holds : CurveOfCurveAtOnePlace ∧ RetractionRigidBallConclusion := by
-~~~
+In this subtree, [Part03.Part03](Part01/Part03/Part03.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part03/Part03.lean](Part03/Part03.lean#L194) at line 194
+- $( z : F )$
 
-~~~lean
-theorem isOpen_ker_of_eq_primitiveRoot_pow_appr {V : Type} [Group V] [TopologicalSpace V] [IsTopologicalGroup V] {l : V →* Multiplicative ℤ_[p]} (hl : Continuous l) {m : ℕ} {θ : ℂ_[p]} {ψ : V →* ℂ_[p]}
-~~~
+The conclusion is
+
+$$
+z \in \mathsf{fx} \thinspace k \thinspace \mathsf{af} \thinspace \top \leftrightarrow \forall d , \mathsf{af} \thinspace d \thinspace z = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_fixedField_top_iff_forall
+    (z : F) :
+    z ∈ fx k af ⊤ ↔ ∀ d, af d z = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements.Part03"]
+    m1["Part03.Part03"]
+    m2["FixedField"]
+    m3["ConstantsTransport"]
+    m4["Part02"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Statements.Part03](Part01/Statements/Part03.lean) · [Part03.Part03](Part01/Part03/Part03.lean) · [CurveTowers.FixedField](../SurfaceGroupActions/CurveTowers/FixedField.lean) · [CurveTowers.ConstantsTransport](../SurfaceGroupActions/CurveTowers/ConstantsTransport.lean) · [Part03.Part02](Part01/Part03/Part02.lean)
 
 ## Subdirectories
 
@@ -81,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ReciprocityLaw | 17 | [Part03/Main](Part03/Main.lean) → [Prym/Separation](../../ReciprocityLaw/Prym/Separation.lean) |
 | LemmasOne | 6 | [Part06/Part12](Part06/Part12.lean) → [SectionNine/Part07](../LemmasOne/SectionNine/Part07.lean) |
 | MultiplicityOne | 1 | [Part03/Part04](Part03/Part04.lean) → [MultiplicityOne/TraceMatchingStatements](../MultiplicityOne/TraceMatchingStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,54 @@ One exit from this directory is [OverField](OverField.lean), imported by [Abelia
 
 [FibreSections/OverField](OverField.lean) → [GroupSchemes/LineBundleSections](../../../../../Results/Clauses/AbelianVarieties/GroupSchemes/LineBundleSections.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [OverField.lean](OverField.lean#L80) at line 80
+## Statement of `exists_toCochain_eq`
 
-~~~lean
-theorem AlgebraicGeometry.Scheme.Modules.geomFibreH0Finrank_id_eq_finrank_sections
-~~~
+In this directory, [FibreSections.ResidueUpperSemicontinuity](ResidueUpperSemicontinuity.lean#L201) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BaseChange.lean](BaseChange.lean#L172) at line 172
+- $( c : ( \mathbf{N1} . \mathsf{ofModules} \thinspace \pi \thinspace M ) . \mathsf{cochain} \thinspace K \thinspace 0 )$
 
-~~~lean
-theorem AlgebraicGeometry.Scheme.Modules.geomFibreH0Finrank_eq_of_isPullback
-~~~
+- $( \mathsf{hc} : c \in ( \mathbf{N1} . \mathsf{ofModules} \thinspace \pi \thinspace M ) . \mathsf{H0} \thinspace K )$
+
+Here $\mathbf{N1}$ denotes `OModulePresheaf`.
+
+The conclusion is
+
+$$
+\exists x : \Gamma ( M , \top ) , \mathsf{toCochain} \thinspace \pi \thinspace M \thinspace K \thinspace x = c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_toCochain_eq
+    (c : (OModulePresheaf.ofModules π M).cochain K 0)
+    (hc : c ∈ (OModulePresheaf.ofModules π M).H0 K) :
+    ∃ x : Γ(M, ⊤), toCochain π M K x = c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["ResidueUpper<br/>Semicontinuity"]
+    m2["CoverComap"]
+    m3["TwoChartCech"]
+    m4["PicardTrivialFromPoints"]
+    m5["JacobianFibreSections<br/>Specialization"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [FibreSections.ResidueUpperSemicontinuity](ResidueUpperSemicontinuity.lean) · [CechCohomology.CoverComap](../../../Definitions/CechCohomology/CoverComap.lean) · [CechCohomology.TwoChartCech](../../../Definitions/CechCohomology/TwoChartCech.lean) · [RigidifiedLineBundles.PicardTrivialFromPoints](../RigidifiedLineBundles/PicardTrivialFromPoints.lean) · [LineBundles.JacobianFibreSectionsSpecialization](../../AbelianVarieties/LineBundles/JacobianFibreSectionsSpecialization.lean)
 
 ## Files here
 
@@ -65,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ModuliSpaces | 5 | [FibreSections/LocalIsomorphismInvariance](LocalIsomorphismInvariance.lean) → [HilbertScheme/HomSchemeRepresentable](../../ModuliSpaces/HilbertScheme/HomSchemeRepresentable.lean) |
 | Motives | 2 | [FibreSections/BaseChange](BaseChange.lean) → [VersalFamily/AbelianSchemeFibres](../../../../../Motives/AbelianVarieties/ClassicalResults/Families/VersalFamily/AbelianSchemeFibres.lean) |
 | GeometricProperties | 1 | [FibreSections/ResidueUpperSemicontinuity](ResidueUpperSemicontinuity.lean) → [GeometricProperties/SmoothIrreducibleFibresOpen](../GeometricProperties/SmoothIrreducibleFibresOpen.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

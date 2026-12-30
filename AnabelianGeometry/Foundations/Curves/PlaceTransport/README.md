@@ -16,17 +16,45 @@ One exit from this directory is [BaseFieldTower](BaseFieldTower.lean), imported 
 
 [PlaceTransport/BaseFieldTower](BaseFieldTower.lean) → [GoodReduction/ResidueFieldIsomorphism](../GoodReduction/ResidueFieldIsomorphism.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BaseFieldTower.lean](BaseFieldTower.lean#L179) at line 179
+## Statement of `isGenus_iff`
 
-~~~lean
-theorem isHyperbolicCurveData_iff {n : ℕ} (g : ℕ) (S : Fin n → HPlace k' L) :
-~~~
+In this directory, [PlaceTransport.BaseFieldGenus](BaseFieldGenus.lean#L122) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Divisors.lean](Divisors.lean#L85) at line 85
+- $( g : \mathbb{Z} )$
 
-~~~lean
-theorem semilinearPlaceMap_mem_torsionSupport {Cu : Set (HPlace k N)} {Cu' : Set (HPlace k N')}
-~~~
+The conclusion is
+
+$$
+\mathsf{IsGenus} \thinspace k \thinspace L \thinspace g \leftrightarrow \mathsf{IsGenus} \thinspace k^{\prime} \thinspace L \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isGenus_iff
+    (g : ℤ) :
+    IsGenus k L g ↔ IsGenus k' L g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BaseFieldPlaces"]
+    m1["BaseFieldGenus"]
+    m2["BaseFieldTower"]
+    m3["ResidueFieldIsomorphism"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[PlaceTransport.BaseFieldPlaces](BaseFieldPlaces.lean) · [PlaceTransport.BaseFieldGenus](BaseFieldGenus.lean) · [PlaceTransport.BaseFieldTower](BaseFieldTower.lean) · [GoodReduction.ResidueFieldIsomorphism](../GoodReduction/ResidueFieldIsomorphism.lean)
 
 ## Files here
 
@@ -60,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GoodReduction | 1 | [PlaceTransport/BaseFieldTower](BaseFieldTower.lean) → [GoodReduction/ResidueFieldIsomorphism](../GoodReduction/ResidueFieldIsomorphism.lean) |
 | LimitField | 1 | [PlaceTransport/Divisors](Divisors.lean) → [LimitField/IsomorphismTransport](../LimitField/IsomorphismTransport.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

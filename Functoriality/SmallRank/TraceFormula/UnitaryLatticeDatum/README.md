@@ -16,17 +16,51 @@ One exit from this directory is [SmoothExtensions](SmoothExtensions.lean), impor
 
 [UnitaryLatticeDatum/SmoothExtensions](SmoothExtensions.lean) → [UnitaryBaseChange/Main](../UnitaryBaseChange/Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SmoothExtensions.lean](SmoothExtensions.lean#L759) at line 759
+## Statement of `WU_apply₂`
 
-~~~lean
-theorem globalUnitary_holds : UnitaryLatticeDatum₂ := globalUnitary_of_parts isotypicAlongFactors_holds cuspidal_unitary archComponent_factors localComponent_of_map
-~~~
+In this directory, [UnitaryLatticeDatum.ProductAtInfinity](ProductAtInfinity.lean#L220) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TraceIdentity.lean](TraceIdentity.lean#L37) at line 37
+- $( x : \mathsf{UC} \thinspace ( \mathsf{Sg} \thinspace \mathsf{sg} ) )$
 
-~~~lean
-theorem unitary_traceIdentity_of_kernel_trace (hGeo : Geo) (hlef : EulerPoincareLefschetz) (hSoft : Soft) (hEllipticOrbitsProper : EllipticOrbitsProper) (hREG : RegularVanishing) (hAM : AdelicMatchingOf…
-~~~
+Here $\mathbf{N1}$ denotes `RestrictToUnitary`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace \mathsf{sg} \thinspace \xi \thinspace x = \xi \thinspace x . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem WU_apply₂
+    (x : UC (Sg sg)) :
+    RestrictToUnitary sg ξ x = ξ x.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdelicSplitting"]
+    m1["ProductAtInfinity"]
+    m2["CochainStatements"]
+    m3["HarmonicIndexSign"]
+    m4["GlobalUnitaryTrace"]
+    m5["CocompactLattice"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[UnitaryLatticeDatum.AdelicSplitting](AdelicSplitting.lean) · [UnitaryLatticeDatum.ProductAtInfinity](ProductAtInfinity.lean) · [UnitaryLatticeDatum.CochainStatements](CochainStatements.lean) · [UnitaryLatticeDatum.HarmonicIndexSign](HarmonicIndexSign.lean) · [UnitaryBaseChange.GlobalUnitaryTrace](../../Assembly/UnitaryBaseChange/GlobalUnitaryTrace.lean) · [UnitarySpectralSide.CocompactLattice](../UnitarySpectralSide/CocompactLattice.lean)
 
 ## Files here
 
@@ -68,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [UnitaryLatticeDatum/ProductAtInfinity](ProductAtInfinity.lean) → [UnitaryBaseChange/GlobalUnitaryTrace](../../Assembly/UnitaryBaseChange/GlobalUnitaryTrace.lean) |
 | RealGroups | 1 | [UnitaryLatticeDatum/SymmetricSpace](SymmetricSpace.lean) → [UnitaryCohomology/Statements](../../RealGroups/UnitaryCohomology/Statements.lean) |
 | UnitaryBaseChange | 1 | [UnitaryLatticeDatum/SmoothExtensions](SmoothExtensions.lean) → [UnitaryBaseChange/Main](../UnitaryBaseChange/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

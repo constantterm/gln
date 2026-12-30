@@ -16,11 +16,47 @@ One exit from this directory is [BaseChange](BaseChange.lean), imported by [Ever
 
 [ChartBaseChange/BaseChange](BaseChange.lean) → [PatchedComplexes/Chart](../../../AllFields/EveryField/PatchedComplexes/Chart.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BaseChange.lean](BaseChange.lean#L192) at line 192
+## Statement of `range_subset`
 
-~~~lean
-theorem exists_chart_baseChange (h : IsChart p g η I) [Module.Free R (chart p N g η)] (φ : R →+* R') (η' : ι → R'[X])
-~~~
+In this directory, [ChartBaseChange.BaseChange](BaseChange.lean#L87) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{hA} : \mathsf{Over} \thinspace \varphi \thinspace A \thinspace A^{\prime} )$
+
+The conclusion is
+
+$$
+\mathsf{Set} . \mathsf{range} \thinspace A^{\prime} . \mathsf{hom} \subseteq \mathsf{Submodule} . \mathsf{span} \thinspace R^{\prime} \thinspace ( \mathsf{bas} \thinspace \varphi \thinspace J \thinspace^{\prime \prime} \thinspace \mathsf{Set} . \mathsf{range} \thinspace A . \mathsf{hom} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem range_subset
+    (hA : Over φ A A') :
+    Set.range A'.hom ⊆ Submodule.span R' (bas φ J '' Set.range A.hom)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ChartDefs"]
+    m1["BaseChange"]
+    m2["PermutationModules"]
+    m3["TorusOperatorFormula"]
+    m4["Chart"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PatchedComplexes.ChartDefs](../../../AllFields/EveryField/PatchedComplexes/ChartDefs.lean) · [ChartBaseChange.BaseChange](BaseChange.lean) · [IwahoriLevel.PermutationModules](../../../AllFields/IwahoriLevel/PermutationModules.lean) · [ChartLocalOperators.TorusOperatorFormula](../ChartLocalOperators/TorusOperatorFormula.lean) · [PatchedComplexes.Chart](../../../AllFields/EveryField/PatchedComplexes/Chart.lean)
 
 ## Files here
 
@@ -46,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [ChartBaseChange/BaseChange](BaseChange.lean) → [PatchedComplexes/Chart](../../../AllFields/EveryField/PatchedComplexes/Chart.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Defs](Defs.lean), imported by [Foundations/Tili
 
 [PlacedValues/Defs](Defs.lean) → [Tiling/WeightedPlaced](../WeightedPlaced.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L12) at line 12
+## Statement of `labelSum_ne_zero`
 
-~~~lean
-def labelSum {M : Type} [Fintype M] [DecidableEq M] (S : Finset V) (m₀ : M) (T : M → (∀ v, X v) → ℚ)
-~~~
+In this directory, [PlacedValues.ChainRule](ChainRule.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ChainRule.lean](ChainRule.lean#L141) at line 141
+- $( \mathsf{hS} : S . \mathsf{Nonempty} )$
 
-~~~lean
-theorem weightedValue_chain_rule_exp (y : V → P) (hT : ∀ m, T m ≠ 0) (hg : 0 < F.g fun v : S => y v) (wt : ∀ v, X v × M → ℝ) :
-~~~
+- $( \mathsf{hT} : T \thinspace m_{0} \ne 0 )$
+
+The conclusion is
+
+$$
+\mathsf{labelSum} \thinspace S \thinspace m_{0} \thinspace T \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem labelSum_ne_zero
+    (hS : S.Nonempty)
+    (hT : T m₀ ≠ 0) :
+    labelSum S m₀ T ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["PlacedValues.ChainRule"]
+    m2["BoundingSchemes"]
+    m3["WeightedPlaced"]
+    m4["WeightedTensors.<br/>ChainRule"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[PlacedValues.Defs](Defs.lean) · [PlacedValues.ChainRule](ChainRule.lean) · [PlacedValues.BoundingSchemes](BoundingSchemes.lean) · [Tiling.WeightedPlaced](../WeightedPlaced.lean) · [WeightedTensors.ChainRule](../WeightedTensors/ChainRule.lean)
 
 ## Files here
 
@@ -56,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | WeightedPlaced.lean | 4 | [PlacedValues/ChainRule](ChainRule.lean) → [Tiling/WeightedPlaced](../WeightedPlaced.lean) |
 | WeightedTensors | 2 | [PlacedValues/ChainRule](ChainRule.lean) → [WeightedTensors/ChainRule](../WeightedTensors/ChainRule.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

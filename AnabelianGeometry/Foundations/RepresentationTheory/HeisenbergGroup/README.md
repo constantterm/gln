@@ -16,17 +16,45 @@ One exit from this directory is [EigenvectorsTranslate](EigenvectorsTranslate.le
 
 [HeisenbergGroup/EigenvectorsTranslate](EigenvectorsTranslate.lean) → [SymmetricEigenSections/UniquenessCore](../../AbelianVarieties/SymmetricEigenSections/UniquenessCore.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EigenvectorsTranslate.lean](EigenvectorsTranslate.lean#L10) at line 10
+## Statement of `ex_ne`
 
-~~~lean
-theorem heisenberg_eigenvectors_translate_of_isotropic {K Ω : Type} [Field K] [Field Ω] [Algebra K Ω] {M : Type} [AddCommGroup M]
-~~~
+In this directory, [HeisenbergGroup.Scalars](Scalars.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JointEigenspace.lean](JointEigenspace.lean#L22) at line 22
+- $[ \mathsf{Nontrivial} \thinspace V ]$
 
-~~~lean
-theorem finrank_EgS_mul_card_eq_finrank [IsAlgClosed L] [Finite G] (V : Submodule L (M → Ω)) [FiniteDimensional L V]
-~~~
+The conclusion is
+
+$$
+\exists u : V , u \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex_ne
+    [Nontrivial V] :
+    ∃ u : V, u ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Clauses"]
+    m1["Scalars"]
+    m2["CharacterExtension"]
+    m3["EndomorphismSpan"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[HeisenbergGroup.Clauses](Clauses.lean) · [HeisenbergGroup.Scalars](Scalars.lean) · [HeisenbergGroup.CharacterExtension](CharacterExtension.lean) · [HeisenbergGroup.EndomorphismSpan](EndomorphismSpan.lean)
 
 ## Files here
 
@@ -61,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AbelianVarieties | 2 | [HeisenbergGroup/EigenvectorsTranslate](EigenvectorsTranslate.lean) → [SymmetricEigenSections/UniquenessCore](../../AbelianVarieties/SymmetricEigenSections/UniquenessCore.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

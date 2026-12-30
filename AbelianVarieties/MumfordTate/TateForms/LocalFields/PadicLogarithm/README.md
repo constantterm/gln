@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [GaloisRepresenta
 
 [PadicLogarithm/Main](Main.lean) → [TorsionRepresentations/LongOrbits](../../GaloisRepresentations/TorsionRepresentations/LongOrbits.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L115) at line 115
+## Statement of `clog_ev_add`
 
-~~~lean
-theorem norm_ev_pow_sub (p : ℕ) [Fact p.Prime] (R : Matrix (Fin n) (Fin n) ℚ_[p]) (u : ℚ_[p])
-~~~
+In this directory, [PadicLogarithm.TensorLinearization](TensorLinearization.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CauchySequence.lean](CauchySequence.lean#L58) at line 58
+- $( w \thinspace w^{\prime} : ( J \to \mathsf{Fin} \thinspace n ) \to \mathbb{Q} \mathbf{N1} [ p ] )$
 
-~~~lean
-theorem clog_sc_cauchy (u : ℚ_[p]) (hu : ‖u - 1‖ ≤ ((p : ℝ) ^ 2)⁻¹) :
-~~~
+- $( A : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace \mathbb{Q} \mathbf{N1} [ p ] )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\mathsf{ev} \thinspace ( w + w^{\prime} ) \thinspace A = \mathsf{ev} \thinspace w \thinspace A + \mathsf{ev} \thinspace w^{\prime} \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem clog_ev_add
+    (w w' : (J → Fin n) → ℚ_[p])
+    (A : Matrix (Fin n) (Fin n) ℚ_[p]) :
+    ev (w + w') A = ev w A + ev w' A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProductApproximation"]
+    m1["TensorLinearization"]
+    m2["PowerBounds"]
+    m3["CauchySequence"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[PadicLogarithm.ProductApproximation](ProductApproximation.lean) · [PadicLogarithm.TensorLinearization](TensorLinearization.lean) · [PadicLogarithm.PowerBounds](PowerBounds.lean) · [PadicLogarithm.CauchySequence](CauchySequence.lean)
 
 ## Files here
 
@@ -56,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GaloisRepresentations | 1 | [PadicLogarithm/Main](Main.lean) → [TorsionRepresentations/LongOrbits](../../GaloisRepresentations/TorsionRepresentations/LongOrbits.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

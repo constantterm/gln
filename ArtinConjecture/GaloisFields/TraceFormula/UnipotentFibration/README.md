@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/HidaFam
 
 [UnipotentFibration/Main](Main.lean) → [HidaFamilies/Unfolding](../../Assembly/HidaFamilies/Unfolding.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L129) at line 129
+## Statement of `yM_blockTriangular_and_diag_eq_one`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.UnfoldingTilingPieces.yFib_holds : ArtinGalois.AutomorphicHeckeAnalysis.UnfoldingTilingPieces.UnfoldingStabilizerDomain := by
-~~~
+In this directory, [UnipotentFibration.MatrixCoordinates](MatrixCoordinates.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MiddleHaarMeasure.lean](MiddleHaarMeasure.lean#L68) at line 68
+- $\lbrace n \thinspace s : \mathbb{N} \rbrace$
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.UnfoldingTilingPieces.midHaar_holds : ArtinGalois.AutomorphicHeckeAnalysis.UnfoldingTilingPieces.MidHaar := by
-~~~
+- $( c : \mathsf{YCo} \thinspace k \thinspace n \thinspace s )$
+
+Here $\mathbf{N1}$ denotes `BlockTriangular`.
+
+The conclusion is
+
+$$
+( \mathsf{yM} \thinspace n \thinspace s \thinspace c ) . \mathbf{N1} \thinspace \mathsf{id} \land \forall i , \mathsf{yM} \thinspace n \thinspace s \thinspace c \thinspace i \thinspace i = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem yM_blockTriangular_and_diag_eq_one
+    {n s : ℕ}
+    (c : YCo k n s) :
+    (yM n s c).BlockTriangular id ∧ ∀ i, yM n s c i i = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MiddleBlock"]
+    m1["MatrixCoordinates"]
+    m2["Shear"]
+    m3["StabiliserBlock"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[UnipotentFibration.MiddleBlock](MiddleBlock.lean) · [UnipotentFibration.MatrixCoordinates](MatrixCoordinates.lean) · [UnipotentFibration.Shear](Shear.lean) · [UnipotentFibration.StabiliserBlock](StabiliserBlock.lean)
 
 ## Files here
 
@@ -63,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 2 | [UnipotentFibration/Main](Main.lean) → [HidaFamilies/Unfolding](../../Assembly/HidaFamilies/Unfolding.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

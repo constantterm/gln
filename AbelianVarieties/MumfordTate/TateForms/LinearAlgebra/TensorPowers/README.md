@@ -16,17 +16,45 @@ One exit from this directory is [Defs](Defs.lean), imported by [GaloisRepresenta
 
 [TensorPowers/Defs](Defs.lean) → [TorsionTower/Defs](../../GaloisRepresentations/TorsionTower/Defs.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L14) at line 14
+## Statement of `slotwiseBlock_one`
 
-~~~lean
-structure ShearCarrier (n : ℕ) {J : Type} [Fintype J] (j : J → ℕ) : Type 1 extends Carrier n j where
-~~~
+In this directory, [TensorPowers.Shears](Shears.lean#L78) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs02.lean](Defs02.lean#L14) at line 14
+- $( p : \Sigma \thinspace i : J , \mathsf{Fin} \thinspace ( j \thinspace i + 1 ) )$
 
-~~~lean
-structure Carrier (n : ℕ) {J : Type} [Fintype J] (j : J → ℕ) : Type 1 where
-~~~
+The conclusion is
+
+$$
+\mathsf{K2} \thinspace ( 1 : ( \Sigma \thinspace i : J , \mathsf{Fin} \thinspace ( j \thinspace i ) ) \to \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace S ) \thinspace p = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma slotwiseBlock_one
+    (p : Σ i : J, Fin (j i + 1)) :
+    K2 (1 : (Σ i : J, Fin (j i)) → Matrix (Fin n) (Fin n) S) p = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Shears"]
+    m2["CyclicModule"]
+    m3["Carrier"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[TensorPowers.Defs](Defs.lean) · [TensorPowers.Shears](Shears.lean) · [TensorPowers.CyclicModule](CyclicModule.lean) · [TensorPowers.Carrier](Carrier.lean)
 
 ## Files here
 
@@ -53,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EllipticCurves | 1 | [TensorPowers/Defs](Defs.lean) → [Frobenius/Defs](../../EllipticCurves/Frobenius/Defs.lean) |
 | GaloisRepresentations | 1 | [TensorPowers/Defs](Defs.lean) → [TorsionTower/Defs](../../GaloisRepresentations/TorsionTower/Defs.lean) |
 | Matrices | 1 | [TensorPowers/Defs02](Defs02.lean) → [Matrices/TransvectionProducts](../Matrices/TransvectionProducts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

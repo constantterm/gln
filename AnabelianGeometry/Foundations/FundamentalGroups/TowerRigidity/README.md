@@ -16,17 +16,49 @@ One exit from this directory is [Statement](Statement.lean), imported by [Fundam
 
 [TowerRigidity/Statement](Statement.lean) → [RigidLayers/Statements](../RigidLayers/Statements.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L11) at line 11
+## Statement of `genRig_of_steps`
 
-~~~lean
-def TowerCentraliserRigidity : Prop :=
-~~~
+In this directory, [TowerRigidity.Reduction](Reduction.lean#L64) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L11) at line 11
+- $( h : \mathsf{GenRigSteps} )$
 
-~~~lean
-theorem genRig : TowerCentraliserRigidity :=
-~~~
+Here $\mathbf{N1}$ denotes `TowerCentraliserRigidity`.
+
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem genRig_of_steps
+    (h : GenRigSteps) :
+    TowerCentraliserRigidity
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Reduction"]
+    m2["LayersPreserved"]
+    m3["LayerReduction"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[TowerRigidity.Statement](Statement.lean) · [TowerRigidity.Reduction](Reduction.lean) · [TowerRigidity.LayersPreserved](LayersPreserved.lean) · [TowerRigidity.LayerReduction](LayerReduction.lean) · [CofinalLayers.Main](../CofinalLayers/Main.lean)
 
 ## Files here
 
@@ -70,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | KummerCriterion | 1 | [TowerRigidity/LayerFunctionField](LayerFunctionField.lean) → [KummerCriterion/PlaceTransfer](../KummerCriterion/PlaceTransfer.lean) |
 | LimitLayers | 1 | [TowerRigidity/LayerFunctionField](LayerFunctionField.lean) → [LimitLayers/LayerFunctionField](../LimitLayers/LayerFunctionField.lean) |
 | ProSigmaRigidity | 1 | [TowerRigidity/Main](Main.lean) → [ProSigmaRigidity/Statement](../ProSigmaRigidity/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

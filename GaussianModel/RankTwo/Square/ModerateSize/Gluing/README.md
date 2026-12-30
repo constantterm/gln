@@ -16,17 +16,53 @@ One exit from this directory is [Defs](Defs.lean), imported by [NearModule/Serie
 
 [Gluing/Defs](Defs.lean) → [Series/GluedTranslates](../../../Lift/NearModule/Series/GluedTranslates.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L8) at line 8
+## Statement of `Net.mass_gap`
 
-~~~lean
-class Gluing : Prop where
-~~~
+In this directory, [Gluing.PrescribedTaylorSeries](PrescribedTaylorSeries.lean#L91) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L38) at line 38
+- $( n : \mathsf{Net} \thinspace H \thinspace s )$
 
-~~~lean
-theorem exists_glued : ∃ C : ℕ, ∀ {ι : Type} [Finite ι] {P} {A : Posn → L.Sub ι} {ε H : ℝ}, Θ.field ≤ P → Q.Sized P ε H A → Nat.card ι + 2 ≤ H → H⁻¹ ≤ ε →
-~~~
+- $( t : 0 \le \theta )$
+
+- $( l : 2 \le H )$
+
+The conclusion is
+
+$$
+\mathsf{mass} \thinspace ( \mathsf{gap} \thinspace H \thinspace \theta \thinspace a ) \le 4 \cdot \theta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Net.mass_gap
+    (n : Net H s)
+    (t : 0 ≤ θ)
+    (l : 2 ≤ H) :
+    mass (gap H θ a) ≤ 4 * θ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SeparatedNet"]
+    m1["PrescribedTaylorSeries"]
+    m2["Complement"]
+    m3["Kernels"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Gluing.SeparatedNet](SeparatedNet.lean) · [Gluing.PrescribedTaylorSeries](PrescribedTaylorSeries.lean) · [RichFields.Complement](../../../../MaassForms/RichFields/Complement.lean) · [ModerateSize.Kernels](../Kernels.lean) · [Gluing.Main](Main.lean)
 
 ## Files here
 
@@ -59,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Lift | 1 | [Gluing/Defs](Defs.lean) → [Series/GluedTranslates](../../../Lift/NearModule/Series/GluedTranslates.lean) |
 | Main.lean | 1 | [Gluing/Main](Main.lean) → [ModerateSize/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

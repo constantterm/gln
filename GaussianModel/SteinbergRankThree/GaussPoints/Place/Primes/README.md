@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [SteinbergRankThr
 
 [Primes/Main](Main.lean) → [Congruence/AlgebraicClasses](../../../Congruence/AlgebraicClasses.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L67) at line 67
+## Statement of `exists_mapAut`
 
-~~~lean
-theorem exhausts {div} (h : (W.artin embE).IsTrue N div) : Frobenius.Exhausts N div (map Place.toPrime (sound W σ)) := by
-~~~
+In this directory, [Primes.CoarseUltrapower](CoarseUltrapower.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RealExponentField/Field.lean](RealExponentField/Field.lean#L123) at line 123
+- $\lbrace \tau : \mathsf{Aut} \thinspace L \rbrace$
 
-~~~lean
-theorem exists_dilation [Complete F] (σ : SitedFieldEmbedding K K) {c : ℝ} (n : c ≠ 0) :
-~~~
+- $( m : F . \mathsf{HasMap} \thinspace \tau . 1 )$
+
+The conclusion is
+
+$$
+\exists g , \mathsf{mapAut} \thinspace F . \mathsf{incl} . \mathsf{toHom} \thinspace g = \tau
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mapAut
+    {τ : Aut L}
+    (m : F.HasMap τ.1) :
+    ∃ g, mapAut F.incl.toHom g = τ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["CoarseUltrapower"]
+    m2["PureSequences"]
+    m3["Main"]
+    m4["ValuedField"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Primes.Defs](Defs.lean) · [Primes.CoarseUltrapower](CoarseUltrapower.lean) · [Primes.PureSequences](PureSequences.lean) · [Valuation.Main](../../../../MaassForms/Reduction/Valuation/Main.lean) · [Primes.ValuedField](ValuedField.lean)
 
 ## Subdirectories
 
@@ -68,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | TrivialValuation | 3 | [RealExponentField/Field](RealExponentField/Field.lean) → [TrivialValuation/Field](../../TrivialValuation/Field.lean) |
 | Congruence | 1 | [Primes/Main](Main.lean) → [Congruence/AlgebraicClasses](../../../Congruence/AlgebraicClasses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

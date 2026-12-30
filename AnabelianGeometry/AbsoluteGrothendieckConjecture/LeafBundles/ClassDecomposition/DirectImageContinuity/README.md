@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [ClassDecompositi
 
 [DirectImageContinuity/Main](Main.lean) → [DirectImage/Existence](../DirectImage/Existence.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L89) at line 89
+## Statement of `leafFunctionData_act_sub₂`
 
-~~~lean
-theorem rhoTop_thm (N : leafBundle S L Y) (hW : W4Norm S) (j : ℕ) (H' : Subgroup G)
-~~~
+In this directory, [DirectImageContinuity.ActionOnFunctions](ActionOnFunctions.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Columns.lean](Columns.lean#L18) at line 18
+- $( \sigma : G )$
 
-~~~lean
-theorem eventually_norm_directImageAction_column_sub_le {r : ℝ} (hr : r ∈ admissibleNormRadii Cp p) (x : Fin N.B.n × (Fin S.h → Fin (p ^ j)))
-~~~
+- $( f \thinspace h : \mathsf{MvPowerSeries} \thinspace ( \mathsf{Fin} \thinspace S . g ) \thinspace \mathsf{Cp} )$
+
+The conclusion is
+
+$$
+Y . \mathsf{act} \thinspace \sigma \thinspace ( f - h ) = Y . \mathsf{act} \thinspace \sigma \thinspace f - Y . \mathsf{act} \thinspace \sigma \thinspace h
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem leafFunctionData_act_sub₂
+    (σ : G)
+    (f h : MvPowerSeries (Fin S.g) Cp) :
+    Y.act σ (f - h) = Y.act σ f - Y.act σ h
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SectionSpace"]
+    m1["ActionOnFunctions"]
+    m2["Connection"]
+    m3["ColumnExpansion"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Splitting.SectionSpace](../../../PadicPeriodAnalysis/Splitting/SectionSpace.lean) · [DirectImageContinuity.ActionOnFunctions](ActionOnFunctions.lean) · [DirectImage.Connection](../DirectImage/Connection.lean) · [DirectImageContinuity.ColumnExpansion](ColumnExpansion.lean)
 
 ## Files here
 
@@ -58,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DirectImage | 1 | [DirectImageContinuity/Main](Main.lean) → [DirectImage/Existence](../DirectImage/Existence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

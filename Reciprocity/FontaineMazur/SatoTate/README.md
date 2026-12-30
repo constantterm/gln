@@ -16,17 +16,47 @@ One exit from this directory is [Mean](Mean.lean), imported by [EllipticCurves/S
 
 [SatoTate/Mean](Mean.lean) → [SatoTate/ThreeLaws](../../../Results/Clauses/EllipticCurves/SatoTate/ThreeLaws.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Mean.lean](Mean.lean#L81) at line 81
+## Statement of `coe_smallPrimes`
 
-~~~lean
-theorem of_near (h : ∀ ε > 0, ∃ b m', HasNaturalMean b m' ∧ ‖m - m'‖ ≤ ε ∧ ∀ᶠ 𝔭 in cofinite, ‖a 𝔭 - b 𝔭‖ ≤ ε) :
-~~~
+In this directory, [SatoTate.Mean](Mean.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L64) at line 64
+- $( X : \mathbb{N} )$
 
-~~~lean
-structure Law : Prop where
-~~~
+The conclusion is
+
+$$
+\uparrow ( \mathsf{smallPrimes} \thinspace F \thinspace X ) = \mathsf{primesUpTo} \thinspace F \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coe_smallPrimes
+    (X : ℕ) :
+    ↑(smallPrimes F X) = primesUpTo F X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Mean"]
+    m2["Density"]
+    m3["Intervals"]
+    m4["ThreeLaws"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[SatoTate.Statement](Statement.lean) · [SatoTate.Mean](Mean.lean) · [SatoTate.Density](Density.lean) · [RankTwo.Intervals](RankTwo/Intervals.lean) · [SatoTate.ThreeLaws](../../../Results/Clauses/EllipticCurves/SatoTate/ThreeLaws.lean)
 
 ## Subdirectories
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Results | 9 | [SatoTate/Mean](Mean.lean) → [SatoTate/Portmanteau](../../../Results/Clauses/EllipticCurves/SatoTate/Portmanteau.lean) |
 | EllipticCurves | 3 | [SatoTate/Mean](Mean.lean) → [SatoTate/NormalisedTraces](../EllipticCurves/SatoTate/NormalisedTraces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

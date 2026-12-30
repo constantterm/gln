@@ -16,17 +16,48 @@ One exit from this directory is [FiniteConstantFields](FiniteConstantFields.lean
 
 [PointsFromCrossedMaps/FiniteConstantFields](FiniteConstantFields.lean) → [Alignment/BoundedFibres](../../Curves/Alignment/BoundedFibres.lean) → … 20 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteConstantFields.lean](FiniteConstantFields.lean#L62) at line 62
+## Statement of `TT_mono`
 
-~~~lean
-theorem ext_conj {p : ℕ} [CharP ka p] (hp : p.Prime) (α : Cl K) (D : ℕ) (hD : 0 < D) :
-~~~
+In this directory, [PointsFromCrossedMaps.FiniteConstantFields](FiniteConstantFields.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FixedElements.lean](FixedElements.lean#L12) at line 12
+- $\lbrace p \thinspace a : \mathbb{N} \rbrace$
 
-~~~lean
-theorem geometricFixedHasPowerInCompositum_holds : GeometricFixedHasPowerInCompositum := by
-~~~
+- $( b : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\mathsf{TT} \thinspace K \thinspace p \thinspace a \subseteq \mathsf{TT} \thinspace K \thinspace p \thinspace ( a \cdot b )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem TT_mono
+    {p a : ℕ}
+    (b : ℕ) :
+    TT K p a ⊆ TT K p (a * b)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FixedElementsStatement"]
+    m1["FiniteConstantFields"]
+    m2["ConstantsAndFixedFields"]
+    m3["BoundedFibres"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[PointsFromCrossedMaps.FixedElementsStatement](FixedElementsStatement.lean) · [PointsFromCrossedMaps.FiniteConstantFields](FiniteConstantFields.lean) · [GaloisHomomorphism.ConstantsAndFixedFields](../../FieldTheory/GaloisHomomorphism/ConstantsAndFixedFields.lean) · [Alignment.BoundedFibres](../../Curves/Alignment/BoundedFibres.lean)
 
 ## Files here
 
@@ -63,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 5 | [PointsFromCrossedMaps/FiniteConstantFields](FiniteConstantFields.lean) → [Alignment/BoundedFibres](../../Curves/Alignment/BoundedFibres.lean) |
 | GaloisCohomology | 1 | [PointsFromCrossedMaps/Statement](Statement.lean) → [KummerUnits/Statement](../../GaloisCohomology/KummerUnits/Statement.lean) |
 | Valuations | 1 | [PointsFromCrossedMaps/LimitStatement](LimitStatement.lean) → [Extension/IntermediateField](../../Valuations/Extension/IntermediateField.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

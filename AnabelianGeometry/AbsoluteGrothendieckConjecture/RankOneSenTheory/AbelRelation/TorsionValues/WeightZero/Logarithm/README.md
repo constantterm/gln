@@ -16,11 +16,48 @@ One exit from this directory is [Lemmas](Lemmas.lean), imported by [TorsionValue
 
 [Logarithm/Lemmas](Lemmas.lean) → [WeightZero/Logarithm](../Logarithm.lean) → … 11 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [Lemmas.lean](Lemmas.lean#L34) at line 34
+## Statement of `padicLogDiscProperties_holds`
 
-~~~lean
-theorem norm_one_add_pow_prime_sub_le (hp : p ≠ 2) (u : ℂ_[p]) (hu : ‖u‖ ≤ (p : ℝ)⁻¹) :
-~~~
+In a related module on the import path, [WeightZero.Logarithm](../Logarithm.lean#L143) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `padicLogDiscProperties`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem padicLogDiscProperties_holds :
+    padicLogDiscProperties p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.RankOneSen<br/>Theory.AbelRelation.TorsionValues.WeightZero.Logarithm.Lemmas"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.RankOne<br/>SenTheory.AbelRelation.TorsionValues.WeightZero.Logarithm"]
+    m2["Statement"]
+    m3["AtEveryPrime.AbsoluteGrothendieckConjecture.RankOneSen<br/>Theory.AbelRelation.TorsionValues.WeightZero.Logarithm.Lemmas"]
+    m4["DiscApproximation"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.RankOneSen<br/>Theory.AbelRelation.TorsionValues.WeightZero.Logarithm"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Logarithm.Lemmas](Lemmas.lean) · [WeightZero.Logarithm](../Logarithm.lean) · [WeightZero.Statement](../Statement.lean) · [Logarithm.Lemmas](../../../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/RankOneSenTheory/AbelRelation/TorsionValues/WeightZero/Logarithm/Lemmas.lean) · [WeightZero.DiscApproximation](../DiscApproximation.lean) · [WeightZero.Logarithm](../../../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/RankOneSenTheory/AbelRelation/TorsionValues/WeightZero/Logarithm.lean)
 
 ## Files here
 
@@ -46,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 1 | [Logarithm/Lemmas](Lemmas.lean) → [Logarithm/Lemmas](../../../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/RankOneSenTheory/AbelRelation/TorsionValues/WeightZero/Logarithm/Lemmas.lean) |
 | Logarithm.lean | 1 | [Logarithm/Lemmas](Lemmas.lean) → [WeightZero/Logarithm](../Logarithm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

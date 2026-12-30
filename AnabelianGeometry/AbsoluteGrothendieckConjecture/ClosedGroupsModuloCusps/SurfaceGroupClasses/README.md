@@ -16,17 +16,55 @@ One exit from this directory is [ClosedGroupStatements](ClosedGroupStatements.le
 
 [SurfaceGroupClasses/ClosedGroupStatements](ClosedGroupStatements.lean) → [Classes/Statement](../../HomologyCharacter/ClosedSurfaceGroups/Classes/Statement.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ClosedGroupStatements.lean](ClosedGroupStatements.lean#L14) at line 14
+## Statement of `exists_mem_preimage_subgroup_proj_eq`
 
-~~~lean
-def ClosedGroupStatement : Prop := ∀ (B : Base p) (c : AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0.Cap p B), HasUniformSymmetricWeights p B → c.n = 1 →
-~~~
+In a related module on the import path, [SenOperator.OpenSubgroupPreimage](../SenOperator/OpenSubgroupPreimage.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MarkedGroupStatements.lean](MarkedGroupStatements.lean#L11) at line 11
+- $( \mathsf{hW} : \forall y , y \in W \leftrightarrow X . \mathsf{pr} \thinspace y \in V )$
 
-~~~lean
-def MarkedGroupDataExist₂ : Prop :=
-~~~
+- $\lbrace v : X . F \rbrace$
+
+- $( \mathsf{hv} : v \in V )$
+
+The conclusion is
+
+$$
+\exists y \in W , X . \mathsf{pr} \thinspace y = v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_preimage_subgroup_proj_eq
+    (hW : ∀ y, y ∈ W ↔ X.pr y ∈ V)
+    {v : X.F}
+    (hv : v ∈ V) :
+    ∃ y ∈ W, X.pr y = v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClosedGroupStatements"]
+    m1["OpenSubgroupPreimage"]
+    m2["ClosedGroups"]
+    m3["MarkedGroupStatements"]
+    m4["SenBaseChangeStatements"]
+    m5["PlaneBase"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[SurfaceGroupClasses.ClosedGroupStatements](ClosedGroupStatements.lean) · [SenOperator.OpenSubgroupPreimage](../SenOperator/OpenSubgroupPreimage.lean) · [SurfaceGroupClasses.ClosedGroups](ClosedGroups.lean) · [SurfaceGroupClasses.MarkedGroupStatements](MarkedGroupStatements.lean) · [OpenGroupSplitting.SenBaseChangeStatements](../../OpenGroupSplitting/SenBaseChangeStatements.lean) · [SurfaceGroupClasses.PlaneBase](PlaneBase.lean)
 
 ## Files here
 
@@ -65,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SenOperator | 5 | [SurfaceGroupClasses/ClosedGroups](ClosedGroups.lean) → [SenOperator/SurfaceOpenSubgroups](../SenOperator/SurfaceOpenSubgroups.lean) |
 | InductiveStep | 3 | [SurfaceGroupClasses/MarkedGroupStatements](MarkedGroupStatements.lean) → [InductiveStep/MarkedStepStatement](../InductiveStep/MarkedStepStatement.lean) |
 | HomologyCharacter | 2 | [SurfaceGroupClasses/ClosedGroupStatements](ClosedGroupStatements.lean) → [Classes/Statement](../../HomologyCharacter/ClosedSurfaceGroups/Classes/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

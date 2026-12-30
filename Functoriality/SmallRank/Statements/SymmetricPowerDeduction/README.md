@@ -16,17 +16,52 @@ One exit from this directory is [Conclusions](Conclusions.lean), imported by [Au
 
 [SymmetricPowerDeduction/Conclusions](Conclusions.lean) → [SymmetricPowerDeduction/ParameterAlgebra](../../AutomorphicForms/SymmetricPowerDeduction/ParameterAlgebra.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Conclusions.lean](Conclusions.lean#L6) at line 6
+## Statement of `GG_antitone`
 
-~~~lean
-def PaddingLemma (W : AutomorphicData) : Prop := ∀ (K : TotallyRealSubfield) (n N : ℕ) (b : ℝ), 0 ≤ b → n ≤ N → (2 * N + 1).Prime →
-~~~
+In this directory, [SymmetricPowerDeduction.LocalParameters](LocalParameters.lean#L129) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalParameters.lean](LocalParameters.lean#L129) at line 129
+- $\lbrace F \thinspace K : \mathbf{N1} \rbrace$
 
-~~~lean
-theorem GG_antitone {F K : TotallyRealSubfield} (h : F ≤ K) : GG K ≤ GG F := IntermediateField.fixingSubgroup_le h
-~~~
+- $( h : F \le K )$
+
+Here $\mathbf{N1}$ denotes `TotallyRealSubfield`.
+
+The conclusion is
+
+$$
+\mathsf{GG} \thinspace K \le \mathsf{GG} \thinspace F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem GG_antitone
+    {F K : TotallyRealSubfield}
+    (h : F ≤ K) :
+    GG K ≤ GG F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["LocalParameters"]
+    m2["AutomorphicData"]
+    m3["SegmentSupports"]
+    m4["ComponentEigenvectors"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[DirichletSeriesPositivity.Statement](../../LFunctions/DirichletSeriesPositivity/Statement.lean) · [SymmetricPowerDeduction.LocalParameters](LocalParameters.lean) · [SymmetricPowerDeduction.AutomorphicData](AutomorphicData.lean) · [TotallyRealFunctoriality.SegmentSupports](../../AutomorphicForms/TotallyRealFunctoriality/SegmentSupports.lean) · [PeriodData.ComponentEigenvectors](../../../../Reciprocity/RegularWeight/PadicHodgeTheory/PeriodData/ComponentEigenvectors.lean)
 
 ## Files here
 
@@ -59,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [SymmetricPowerDeduction/GaloisHypotheses](GaloisHypotheses.lean) → [AutomorphicComparison/LocalStatement](../../Assembly/AutomorphicComparison/LocalStatement.lean) |
 | Reciprocity | 2 | [SymmetricPowerDeduction/LocalParameters](LocalParameters.lean) → [PeriodData/ComponentEigenvectors](../../../../Reciprocity/RegularWeight/PadicHodgeTheory/PeriodData/ComponentEigenvectors.lean) |
 | RepresentationTheory | 1 | [SymmetricPowerDeduction/FieldAndLocalHypotheses](FieldAndLocalHypotheses.lean) → [BrauerInduction/NilpotentSubgroups](../../RepresentationTheory/BrauerInduction/NilpotentSubgroups.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

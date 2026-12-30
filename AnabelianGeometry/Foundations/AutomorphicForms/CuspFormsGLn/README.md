@@ -16,17 +16,49 @@ One exit from this directory is [Part09](Part09.lean), imported by [Assembly/Cus
 
 [CuspFormsGLn/Part09](Part09.lean) → [CuspFormsGLn/Part04](../../Assembly/CuspFormsGLn/Part04.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part09.lean](Part09.lean#L78) at line 78
+## Statement of `mem_constantFamilies_iff`
 
-~~~lean
-theorem cuspForm_lemma_of_irreducibility : Irr → FiniteCuspDataOfLevel → CuspFormOrthogonalUnlessDual → R0 → DoubleCosetMass.MassLevelChange → DoubleCosetMass.M0 → G0 → G1 → CuspFormsFiniteSupport → Cus…
-~~~
+In this directory, [CuspFormsGLn.Part07](Part07.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part05.lean](Part05.lean#L15) at line 15
+- $( x : \mathsf{Fam} \thinspace \mathsf{ka} \thinspace K \thinspace k )$
 
-~~~lean
-theorem coefficient_embedding_holds : WhittakerChangeOfValues := by
-~~~
+The conclusion is
+
+$$
+x \in \mathsf{cG} \thinspace \mathsf{ka} \thinspace \top \leftrightarrow \exists \gamma , \mathsf{cst} \thinspace \gamma = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_constantFamilies_iff
+    (x : Fam ka K k) :
+    x ∈ cG ka ⊤ ↔ ∃ γ, cst γ = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["Part07"]
+    m2["HoweMean"]
+    m3["Part01"]
+    m4["Part06"]
+    m5["Part12"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FunctionFieldPlaces.Main](../../Curves/FunctionFieldPlaces/Main.lean) · [CuspFormsGLn.Part07](Part07.lean) · [CuspFormsGLn.HoweMean](../../Statements/CuspFormsGLn/HoweMean.lean) · [Twists.Part01](../Twists/Part01.lean) · [CuspFormsGLn.Part06](Part06.lean) · [CuspFormsGLn.Part12](Part12.lean)
 
 ## Files here
 
@@ -73,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Whittaker | 3 | [CuspFormsGLn/Part02](Part02.lean) → [Whittaker/MirabolicInvariantTwist](../Whittaker/MirabolicInvariantTwist.lean) |
 | GaloisRepresentations | 2 | [CuspFormsGLn/Part09](Part09.lean) → [Purity/Part01](../../GaloisRepresentations/Purity/Part01.lean) |
 | HoweVectors | 2 | [CuspFormsGLn/Part04](Part04.lean) → [HoweVectors/Part03](../HoweVectors/Part03.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [CharacterLPolynomials](CharacterLPolynomials.le
 
 [QuadraticInduction/CharacterLPolynomials](CharacterLPolynomials.lean) → [TowerBaseChange/PrincipalSeriesQuadraticStep](../TowerBaseChange/PrincipalSeriesQuadraticStep.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CharacterLPolynomials.lean](CharacterLPolynomials.lean#L126) at line 126
+## Statement of `exists_evalq_X_eq`
 
-~~~lean
-theorem unr_one : Unr (1 : Chr x) := ⟨0, nu_zero.symm⟩
-~~~
+In this directory, [QuadraticInduction.CharacterLPolynomials](CharacterLPolynomials.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BiquadraticEulerPolynomials.lean](BiquadraticEulerPolynomials.lean#L143) at line 143
+- $\lbrace y : \mathbb{C} \rbrace$
 
-~~~lean
-theorem sat_four (I : In) (Q : QuadraticTowerSquare F) {A : Isob Q.k} {X : Isob F} {t : AutomorphicTensorProduct.Pl F → Multiset ℂ}
-~~~
+- $( \mathsf{hy} : y \ne 0 )$
+
+The conclusion is
+
+$$
+\exists s , \mathsf{evq} \thinspace x . v \thinspace ( X : \mathbb{C} [ X ] ) \thinspace s = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_evalq_X_eq
+    {y : ℂ}
+    (hy : y ≠ 0) :
+    ∃ s, evq x.v (X : ℂ[X]) s = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["CharacterLPolynomials"]
+    m2["Halving"]
+    m3["NonSplitPlaces"]
+    m4["PrincipalSeries<br/>QuadraticStep"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[GammaFactors.Main](../../LFunctions/GammaFactors/Main.lean) · [QuadraticInduction.CharacterLPolynomials](CharacterLPolynomials.lean) · [QuadraticInduction.Halving](Halving.lean) · [QuadraticInduction.NonSplitPlaces](NonSplitPlaces.lean) · [TowerBaseChange.PrincipalSeriesQuadraticStep](../TowerBaseChange/PrincipalSeriesQuadraticStep.lean)
 
 ## Files here
 
@@ -87,5 +120,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 9 | [QuadraticInduction/Main](Main.lean) → [BaseChangeAndInduction/GL2](../../Assembly/BaseChangeAndInduction/GL2.lean) |
 | AutomorphicInduction | 8 | [QuadraticInduction/CharacterLPolynomials](CharacterLPolynomials.lean) → [AutomorphicInduction/GenericClasses](../AutomorphicInduction/GenericClasses.lean) |
 | SolubleTransfers | 8 | [QuadraticInduction/BiquadraticEulerPolynomials](BiquadraticEulerPolynomials.lean) → [SolubleTransfers/TensorProductBaseCase](../SolubleTransfers/TensorProductBaseCase.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

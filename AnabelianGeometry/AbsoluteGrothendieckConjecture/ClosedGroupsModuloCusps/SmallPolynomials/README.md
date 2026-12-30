@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [ClosedGroupsModu
 
 [SmallPolynomials/Main](Main.lean) → [PlaneSplitting/SplittingTheorem](../PlaneSplitting/SplittingTheorem.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L118) at line 118
+## Statement of `scaledRenameHom_C`
 
-~~~lean
-theorem pa2_main : PlaneSmallPolynomialImplication p := fun h1 _ h3 => pa2_act p h1 h3
-~~~
+In this directory, [SmallPolynomials.VariableIdentification](VariableIdentification.lean#L93) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LeafSplitting.lean](LeafSplitting.lean#L18) at line 18
+- $( c : \mathsf{CC} )$
 
-~~~lean
-theorem exists_radii_leafModule_acts (M : Dat p) (lam ζ : Fin M.h → ℂ_[p]) (g m : ℕ) (G : GaussField₂ p g) (c : Fin g → Fin M.h → ℂ_[p])
-~~~
+Here $\mathbf{N1}$ denotes `scaledRenameHom`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace \varphi \thinspace u \thinspace ( C \thinspace c ) = C \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem scaledRenameHom_C
+    (c : CC) :
+    scaledRenameHom φ u (C c) = C c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TwistsAndScalings"]
+    m1["VariableIdentification"]
+    m2["AddingVariables"]
+    m3["Numerators"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CoordinateNorm.TwistsAndScalings](../../LeafConnection/CoordinateNorm/TwistsAndScalings.lean) · [SmallPolynomials.VariableIdentification](VariableIdentification.lean) · [FormCompletion.AddingVariables](../../LeafConnection/FormCompletion/AddingVariables.lean) · [SmallPolynomials.Numerators](Numerators.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 2 | [SmallPolynomials/Main](Main.lean) → [SmallPolynomials/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ClosedGroupsModuloCusps/SmallPolynomials/Main.lean) |
 | PlaneSplitting | 1 | [SmallPolynomials/Main](Main.lean) → [PlaneSplitting/SplittingTheorem](../PlaneSplitting/SplittingTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

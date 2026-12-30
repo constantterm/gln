@@ -16,17 +16,48 @@ One exit from this directory is [Existence](Existence.lean), imported by [Height
 
 [LimitCones/Existence](Existence.lean) → [TorsionCongruence/ShortFixedVectors](../TorsionCongruence/ShortFixedVectors.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L9) at line 9
+## Statement of `Wb.card_pos`
 
-~~~lean
-theorem limitConeSystem_exists (h : Head) : LimitConeSystemStatement := fun _ dg T => by
-~~~
+In this directory, [LimitCones.LatticeAtPlaces](LatticeAtPlaces.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OperatorsAtPlaces.lean](OperatorsAtPlaces.lean#L108) at line 108
+- $( T : \mathsf{Tower} )$
 
-~~~lean
-theorem off_le {C₀ : ℝ} (X : LimitLatticeCrossStatement) (FL : ∀ j, FieldLaws dg C₀ (T.L j)) (LL : LimLaws dg S.s) (Λ : Lim dg S.amb)
-~~~
+- $( j )$
+
+The conclusion is
+
+$$
+( 0 : \mathbb{R} ) \lt \mathsf{card} \thinspace ( T . G \thinspace j ) \land ( 0 : \mathbb{R} ) \lt \mathsf{card} \thinspace ( B \thinspace ( T . L \thinspace j ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Wb.card_pos
+    (T : Tower)
+    (j) :
+    (0 : ℝ) < card (T.G j) ∧ (0 : ℝ) < card (B (T.L j))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OperatorsAtPlaces"]
+    m1["LatticeAtPlaces"]
+    m2["Existence"]
+    m3["ShortFixedVectors"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[LimitCones.OperatorsAtPlaces](OperatorsAtPlaces.lean) · [LimitCones.LatticeAtPlaces](LatticeAtPlaces.lean) · [LimitCones.Existence](Existence.lean) · [TorsionCongruence.ShortFixedVectors](../TorsionCongruence/ShortFixedVectors.lean)
 
 ## Files here
 
@@ -71,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GradedLattices | 1 | [LimitCones/OperatorsAtPlaces](OperatorsAtPlaces.lean) → [GradedLattices/GradedLatticeAtPlaces](../../GradedLattices/GradedLatticeAtPlaces.lean) |
 | PeriodBound | 1 | [LimitCones/UltraproductIsomorphisms](UltraproductIsomorphisms.lean) → [PeriodBound/OrbitsAndPlaces](../PeriodBound/OrbitsAndPlaces.lean) |
 | TorsionCongruence | 1 | [LimitCones/Existence](Existence.lean) → [TorsionCongruence/ShortFixedVectors](../TorsionCongruence/ShortFixedVectors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

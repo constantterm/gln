@@ -16,17 +16,43 @@ One exit from this directory is [Main](Main.lean), imported by [RankTwo/Heights/
 
 [Exponents/Main](Main.lean) → [Heights/TypicalPlace](../TypicalPlace.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L10) at line 10
+## Statement of `gap_sub_le`
 
-~~~lean
-structure Sizes.Section (𝒮 : Sizes S j) where
-~~~
+In this directory, [Exponents.LawOfLargeNumbers](LawOfLargeNumbers.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SeparatingSubsystems.lean](SeparatingSubsystems.lean#L95) at line 95
+- $( t \thinspace s )$
 
-~~~lean
-theorem hasSeeds [Grid.HasModels F] (eq : 𝓛.toHuge = 𝒜.huge g) (degrees : F.FiniteDegrees R ((𝒜.emb 0).comp j))
-~~~
+The conclusion is
+
+$$
+\mathsf{gap} \thinspace \mu \thinspace t - \mathsf{gap} \thinspace \mu \thinspace s \le \mathsf{max} \thinspace ( t - s ) \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gap_sub_le
+    (t s) :
+    gap μ t - gap μ s ≤ max (t - s) 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LawOfLargeNumbers"]
+    m1["ExponentAtPoint"]
+    m2["NeutralLattices"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[Exponents.LawOfLargeNumbers](LawOfLargeNumbers.lean) · [Exponents.ExponentAtPoint](ExponentAtPoint.lean) · [Exponents.NeutralLattices](NeutralLattices.lean)
 
 ## Files here
 
@@ -74,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Lift | 2 | [Exponents/Defs](Defs.lean) → [BoundedHeight/Defs](../../Lift/BoundedHeight/Defs.lean) |
 | LimitLinearSeries | 1 | [Exponents/Defs](Defs.lean) → [LimitLinearSeries/SectionLattice](../LimitLinearSeries/SectionLattice.lean) |
 | TypicalPlace.lean | 1 | [Exponents/Main](Main.lean) → [Heights/TypicalPlace](../TypicalPlace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

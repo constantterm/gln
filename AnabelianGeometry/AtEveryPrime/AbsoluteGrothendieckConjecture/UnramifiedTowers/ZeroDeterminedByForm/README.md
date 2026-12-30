@@ -16,11 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [ZeroDeterminedByForm/Main](Main.lean) → [UnramifiedTowers/Openness](../Openness.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `zero_determined_by_form_atEveryPrime`
 
-~~~lean
-theorem zero_determined_by_form_atEveryPrime : Sep_Cut_atEveryPrime p := by
-~~~
+In this directory, [ZeroDeterminedByForm.Main](Main.lean#L13) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `Sep_Cut_atEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem zero_determined_by_form_atEveryPrime :
+    Sep_Cut_atEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Hypotheses"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>UnramifiedTowers.ZeroDeterminedByForm.Main"]
+    m2["BranchPoint<br/>FromStatements"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>UnramifiedTowers.ZeroDeterminedByForm.Main"]
+    m4["Openness"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TowerBranchPoint.Hypotheses](../../TowerBranchPoint/Hypotheses.lean) · [ZeroDeterminedByForm.Main](Main.lean) · [TowerBranchPoint.BranchPointFromStatements](../../TowerBranchPoint/BranchPointFromStatements.lean) · [ZeroDeterminedByForm.Main](../../../../AbsoluteGrothendieckConjecture/UnramifiedTowers/ZeroDeterminedByForm/Main.lean) · [UnramifiedTowers.Openness](../Openness.lean)
 
 ## Files here
 
@@ -48,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Openness.lean | 1 | [ZeroDeterminedByForm/Main](Main.lean) → [UnramifiedTowers/Openness](../Openness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

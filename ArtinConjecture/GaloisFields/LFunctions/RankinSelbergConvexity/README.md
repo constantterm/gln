@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [RankinSelbergConvexity/Main](Main.lean) → [RankinSelberg/BrumleyBound](../../../SolubleLayers/AutomorphicForms/RankinSelberg/BrumleyBound.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L116) at line 116
+## Statement of `tw_zero`
 
-~~~lean
-theorem ArtinGalois.BaseChangeLemmaOfInputs.lFunctionBoundOfConvexity_holds : ArtinGalois.BaseChangeLemmaOfInputs.HTReduction := by
-~~~
+In this directory, [RankinSelbergConvexity.Main](Main.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EulerProductBound.lean](EulerProductBound.lean#L102) at line 102
+- $( f \thinspace g : \mathbf{N1} . \mathsf{Form} \thinspace F )$
 
-~~~lean
-theorem euler {θ : ℝ} (hθ : θ < 1) (d : ℕ) : ∃ M : ℝ, 1 ≤ M ∧ ∀ (η : Fam F) (Φ : ∀ v : RamanujanSelberg.Pl F, (lf v).W),
-~~~
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+\mathsf{Tw} \thinspace f \thinspace g \thinspace 0 \leftrightarrow \mathsf{Pair} . \mathsf{Near} \thinspace f \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tw_zero
+    (f g : RamanujanSelberg.Form F) :
+    Tw f g 0 ↔ Pair.Near f g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EulerProductBound"]
+    m1["Main"]
+    m2["ThreeLines"]
+    m3["MemLp"]
+    m4["BrumleyBound"]
+    m5["ConjugateLFunction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RankinSelbergConvexity.EulerProductBound](EulerProductBound.lean) · [RankinSelbergConvexity.Main](Main.lean) · [RankinSelbergConvexity.ThreeLines](ThreeLines.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [RankinSelberg.BrumleyBound](../../../SolubleLayers/AutomorphicForms/RankinSelberg/BrumleyBound.lean) · [RankinSelberg.ConjugateLFunction](../../../SolubleLayers/AutomorphicForms/RankinSelberg/ConjugateLFunction.lean)
 
 ## Files here
 
@@ -61,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PairSeries | 2 | [RankinSelbergConvexity/Main](Main.lean) → [PairSeries/LocalDivisibility](../PairSeries/LocalDivisibility.lean) |
 | RankinSelbergLogarithm | 2 | [RankinSelbergConvexity/Main](Main.lean) → [RankinSelbergLogarithm/RootBounds](../RankinSelbergLogarithm/RootBounds.lean) |
 | EpsilonGammaBounds | 1 | [RankinSelbergConvexity/Main](Main.lean) → [EpsilonGammaBounds/EpsilonSize](../EpsilonGammaBounds/EpsilonSize.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

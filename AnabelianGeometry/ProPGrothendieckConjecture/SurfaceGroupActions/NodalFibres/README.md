@@ -16,17 +16,49 @@ One exit from this directory is [VertexModel](VertexModel.lean), imported by [Ei
 
 [NodalFibres/VertexModel](VertexModel.lean) → [Nodes/Curves](../../../ProPReciprocityLaw/Eigenforms/Nodes/Curves.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [VertexModel.lean](VertexModel.lean#L104) at line 104
+## Statement of `isAlgebraic_iff_mem_constants₂`
 
-~~~lean
-theorem vertexCurve_V0 (h : V1) : V0 := fun p _ Y Z A l S w a => let ⟨k, M, b⟩ := h p Y Z A l S w a; ⟨k, inferInstance, inferInstance, M, b⟩
-~~~
+In this directory, [NodalFibres.VertexModel](VertexModel.lean#L70) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [VertexCurve.lean](VertexCurve.lean#L115) at line 115
+- $\lbrace x : X . \Omega \rbrace$
 
-~~~lean
-theorem nodalFibre_VC : V0 → GraphVertexFieldExists := fun _ => nodalFibre_VC0
-~~~
+The conclusion is
+
+$$
+\mathsf{IsAlgebraic} \thinspace k \thinspace x \leftrightarrow x \in X . \mathsf{ConstantField}_{3}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isAlgebraic_iff_mem_constants₂
+    {x : X.Ω} :
+    IsAlgebraic k x ↔ x ∈ X.ConstantField₃
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Normaliser<br/>FiniteConjugates"]
+    m1["VertexModel"]
+    m2["SeparatingFunction"]
+    m3["InertiaGenerators"]
+    m4["VertexCurve"]
+    m5["Curves"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[NodalFibres.NormaliserFiniteConjugates](NormaliserFiniteConjugates.lean) · [NodalFibres.VertexModel](VertexModel.lean) · [QuadraticRoots.SeparatingFunction](../../../AbsoluteGrothendieckConjecture/ClosedSurfaceWeights/OrthogonalProcyclicFiniteness/QuadraticRoots/SeparatingFunction.lean) · [CoverCurves.InertiaGenerators](../CoverCurves/InertiaGenerators.lean) · [NodalFibres.VertexCurve](VertexCurve.lean) · [Nodes.Curves](../../../ProPReciprocityLaw/Eigenforms/Nodes/Curves.lean)
 
 ## Files here
 
@@ -71,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbsoluteGenusZero | 2 | [NodalFibres/PlacesBaseChange](PlacesBaseChange.lean) → [ConstantExtensionStabilizers/Main](../../AbsoluteGenusZero/ConstantExtensionStabilizers/Main.lean) |
 | AtEveryPrime | 2 | [NodalFibres/VertexFieldOfDefinition](VertexFieldOfDefinition.lean) → [NodalFibres/VertexFieldOfDefinition](../../../AtEveryPrime/ProPGrothendieckConjecture/SurfaceGroupActions/NodalFibres/VertexFieldOfDefinition.lean) |
 | IrreducibleLayers | 2 | [NodalFibres/PlacesBaseChange](PlacesBaseChange.lean) → [Levels/WholeGroup](../../IrreducibleLayers/Levels/WholeGroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,63 @@ One exit from this directory is [ExistenceTheorem](ExistenceTheorem.lean), impor
 
 [Existence/ExistenceTheorem](ExistenceTheorem.lean) → [RayClassFields/Theorems](../../RayClassFields/Theorems.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ExistenceTheorem.lean](ExistenceTheorem.lean#L30) at line 30
+## Statement of `simple_zero`
 
-~~~lean
-theorem existence_theorem (K : Type) [Field K] [NumberField K] (m : Ideal (𝓞 K)) (H : Subgroup (IdealGroup K)) :
-~~~
+In a related module on the import path, [RayClassFields.Theorems](../../RayClassFields/Theorems.lean#L204) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Ramification.lean](Ramification.lean#L197) at line 197
+- $\lbrace L : \mathbb{C} \to \mathbb{C} \rbrace$
 
-~~~lean
-theorem isUnramifiedIn_of_matchesCofinitely [IsAbelianGalois K L] (m : Ideal (𝓞 K)) (hm : m ≠ ⊥) (χ : NonzeroPrime K → ℂˣ)
-~~~
+- $( \mathsf{hL} : \mathsf{Differentiable} \thinspace \mathbb{C} \thinspace L )$
+
+- $\lbrace n : \mathbb{N} \rbrace$
+
+- $( h : \mathbf{N1} \thinspace L \thinspace 0 = n )$
+
+- $( \mathsf{hn} : n = 1 )$
+
+Here $\mathbf{N1}$ denotes `analyticOrderAt`.
+
+The conclusion is
+
+$$
+L \thinspace 0 = 0 \land \mathsf{deriv} \thinspace L \thinspace 0 \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem simple_zero
+    {L : ℂ → ℂ}
+    (hL : Differentiable ℂ L)
+    {n : ℕ}
+    (h : analyticOrderAt L 0 = n)
+    (hn : n = 1) :
+    L 0 = 0 ∧ deriv L 0 ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExistenceTheorem"]
+    m1["Theorems"]
+    m2["Ramification"]
+    m3["ArtinReciprocity"]
+    m4["EulerProduct"]
+    m5["AdicCharacter"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m1
+    m4 --> m1
+    m1 --> m5
+```
+
+[Existence.ExistenceTheorem](ExistenceTheorem.lean) · [RayClassFields.Theorems](../../RayClassFields/Theorems.lean) · [Existence.Ramification](Ramification.lean) · [Reciprocity.ArtinReciprocity](../Reciprocity/ArtinReciprocity.lean) · [HeckeLFunction.EulerProduct](../../HeckeLFunction/EulerProduct.lean) · [Hecke.AdicCharacter](../../../../Reciprocity/FontaineMazur/Local/HodgeTate/Hecke/AdicCharacter.lean)
 
 ## Files here
 
@@ -55,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RayClassFields | 1 | [Existence/ExistenceTheorem](ExistenceTheorem.lean) → [RayClassFields/Theorems](../../RayClassFields/Theorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

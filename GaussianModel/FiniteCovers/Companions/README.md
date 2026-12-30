@@ -16,17 +16,45 @@ One exit from this directory is [RealTraces](RealTraces.lean), imported by [Conv
 
 [Companions/RealTraces](RealTraces.lean) → [Systems/Main](../Converse/Systems/Main.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [RealTraces.lean](RealTraces.lean#L13) at line 13
+## Statement of `exists_real_field`
 
-~~~lean
-theorem IsWeilFunction.exists_motives (ex : S.Existence) (h : IsWeilFunction S.T E r a f) (ι : ℚ_[ℓ] →+* ℂ) :
-~~~
+In this subtree, [Representations.WeilNumbers](Representations/WeilNumbers.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L25) at line 25
+- $[ \mathsf{NumberField} \thinspace E ]$
 
-~~~lean
-theorem HasClasses.exists_galois (j : PadicAlgCl ℓ ≃+* ℂ) : ∃ r : k.fixingSubgroup →ₜ* GL (Fin R.d) (PadicAlgCl ℓ),
-~~~
+The conclusion is
+
+$$
+\exists F : \mathsf{Subfield} \thinspace \mathbb{R} , \mathsf{NumberField} \thinspace F \land \forall x \in E , x . \mathsf{re} \in F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_real_field
+    [NumberField E] :
+    ∃ F : Subfield ℝ, NumberField F ∧ ∀ x ∈ E, x.re ∈ F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["WeilNumbers"]
+    m2["PowerSums"]
+    m3["InducedTrace"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Companions.Defs](Defs.lean) · [Representations.WeilNumbers](Representations/WeilNumbers.lean) · [IntegerTraces.PowerSums](../../Foundations/SlidingFunctions/IntegerTraces/PowerSums.lean) · [Representations.InducedTrace](Representations/InducedTrace.lean)
 
 ## Subdirectories
 
@@ -73,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Converse | 4 | [Companions/RealTraces](RealTraces.lean) → [Systems/Main](../Converse/Systems/Main.lean) |
 | Assembly | 1 | [Companions/Main](Main.lean) → [Purity/Companions](../Assembly/Purity/Companions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

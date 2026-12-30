@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [RankInduction/Ri
 
 [NormalField/Main](Main.lean) → [RibbonInductionStep/NormalField](../RibbonInductionStep/NormalField.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L47) at line 47
+## Statement of `epsilonMatrix_mul_epsilonMatrix`
 
-~~~lean
-theorem field_of_gamma (H : LadderSegmentFamilies 𝔜 I) (U : Uniserial 𝔩) (hV : IsLocal V 𝔩) (m0 : 0 < m)
-~~~
+In this directory, [NormalField.Gauge](Gauge.lean#L95) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InertiaElement.lean](InertiaElement.lean#L9) at line 9
+- $( X \thinspace Y : \mathsf{Mat} \thinspace n \thinspace R )$
 
-~~~lean
-theorem exists_gamma {p : ℕ} [Fact p.Prime] (D : Setting p) :
-~~~
+The conclusion is
+
+$$
+\mathsf{epsilonMatrix} \thinspace X \cdot \mathsf{epsilonMatrix} \thinspace Y = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem epsilonMatrix_mul_epsilonMatrix
+    (X Y : Mat n R) :
+    epsilonMatrix X * epsilonMatrix Y = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaugeEquation"]
+    m1["Gauge"]
+    m2["TorsionFree"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[NormalField.GaugeEquation](GaugeEquation.lean) · [NormalField.Gauge](Gauge.lean) · [NormalField.TorsionFree](TorsionFree.lean) · [NormalField.Main](Main.lean)
 
 ## Files here
 
@@ -60,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | RibbonInductionStep | 2 | [NormalField/InertiaElement](InertiaElement.lean) → [RibbonInductionStep/NormalField](../RibbonInductionStep/NormalField.lean) |
 | NormalisedFiltration | 1 | [NormalField/Main](Main.lean) → [NormalisedFiltration/NormalField](../NormalisedFiltration/NormalField.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

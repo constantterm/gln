@@ -16,17 +16,57 @@ One exit from this directory is [Statement](Statement.lean), imported by [Fundam
 
 [LowerCentralSeries/Statement](Statement.lean) → [TripodSections/LimitStatements](../../FundamentalGroups/TripodSections/LimitStatements.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L9) at line 9
+## Statement of `isLyndon_and_length_eq_of_mem_lyndonWordsFinset`
 
-~~~lean
-def ClosedLowerCentralTerm (G : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] (j : ℕ) : Subgroup G :=
-~~~
+In this directory, [LowerCentralSeries.TorsionFreeMagnus](TorsionFreeMagnus.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Abelianization.lean](Abelianization.lean#L10) at line 10
+- $\lbrace d \thinspace j : \mathbb{N} \rbrace$
 
-~~~lean
-def IsDualCharacterFamily₂ {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {ι : Type} [DecidableEq ι]
-~~~
+- $\lbrace w : \mathsf{List} \thinspace ( \mathsf{Fin} \thinspace d ) \rbrace$
+
+- $( h : w \in \mathbf{N1} \thinspace d \thinspace j )$
+
+Here $\mathbf{N1}$ denotes `lyndonWordsFinset`, $\mathbf{N2}$ denotes `LyndonWordBrackets`.
+
+The conclusion is
+
+$$
+\mathbf{N2} . \mathsf{IsLyndon} \thinspace w \land w . \mathsf{length} = j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isLyndon_and_length_eq_of_mem_lyndonWordsFinset
+    {d j : ℕ}
+    {w : List (Fin d)}
+    (h : w ∈ lyndonWordsFinset d j) :
+    LyndonWordBrackets.IsLyndon w ∧ w.length = j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["TorsionFreeMagnus"]
+    m2["TorsionFreeStatement"]
+    m3["MagnusWitt"]
+    m4["DualCharactersStatement"]
+    m5["LyndonSpan"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LowerCentralSeries.Lemmas](Lemmas.lean) · [LowerCentralSeries.TorsionFreeMagnus](TorsionFreeMagnus.lean) · [LowerCentralSeries.TorsionFreeStatement](TorsionFreeStatement.lean) · [LyndonWords.MagnusWitt](../../LieTheory/LyndonWords/MagnusWitt.lean) · [MarkedElements.DualCharactersStatement](../../FundamentalGroups/MarkedElements/DualCharactersStatement.lean) · [GradedLieRing.LyndonSpan](../../GroupTheory/GradedLieRing/LyndonSpan.lean)
 
 ## Files here
 
@@ -66,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GroupTheory | 5 | [LowerCentralSeries/GradedAction](GradedAction.lean) → [MagnusMap/CommutatorMembership](../../GroupTheory/MagnusMap/CommutatorMembership.lean) |
 | AdicCharacters | 2 | [LowerCentralSeries/Abelianization](Abelianization.lean) → [AdicCharacters/DualFamily](../AdicCharacters/DualFamily.lean) |
 | FibreProductActions | 1 | [LowerCentralSeries/Abelianization](Abelianization.lean) → [FibreProductActions/MatchedActionsStatement](../FibreProductActions/MatchedActionsStatement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

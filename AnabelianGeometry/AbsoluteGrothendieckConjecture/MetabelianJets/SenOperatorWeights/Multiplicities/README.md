@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [Multiplicities/Main](Main.lean) → [MetabelianJets/SenOperatorTheorems](../../SenOperatorTheorems.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L68) at line 68
+## Statement of `sh_D_b`
 
-~~~lean
-theorem sh_main (hEx : MetabelianModulesExist p) : ShOf_Cut p := fun hFun hRel hLoc hCls =>
-~~~
+In this directory, [Multiplicities.LeafColumns](LeafColumns.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statements.lean](Statements.lean#L9) at line 9
+- $( i : \mathsf{Fin} \thinspace M . R )$
 
-~~~lean
-def MultiplicityLeSubgroupMultiplicity : Prop := ∀ (X : AbsoluteGrothendieck.TM.Ctx p) (M M' : AbsoluteGrothendieck.TM.Mod X) (g : ℕ) (G : GaussField₂ p g) (c : Fin g → Fin M.h → ℂ_[p])
-~~~
+Here $\mathbf{N1}$ denotes `sh_D`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace M \thinspace \mathsf{io} \thinspace \beta \thinspace ( M . b \thinspace i ) = \mathsf{Pi} . \mathsf{single} \thinspace i \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sh_D_b
+    (i : Fin M.R) :
+    sh_D M io β (M.b i) = Pi.single i 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CosetRepresentatives"]
+    m1["LeafColumns"]
+    m2["LeafInequality"]
+    m3["TorsionLeafModule"]
+    m4["ModuleInequality"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Multiplicities.CosetRepresentatives](CosetRepresentatives.lean) · [Multiplicities.LeafColumns](LeafColumns.lean) · [Multiplicities.LeafInequality](LeafInequality.lean) · [EulerOperator.TorsionLeafModule](../../../SenOperatorWeights/EulerOperator/TorsionLeafModule.lean) · [Multiplicities.ModuleInequality](ModuleInequality.lean)
 
 ## Files here
 
@@ -70,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | CosetComponents | 1 | [Multiplicities/Statements](Statements.lean) → [CosetComponents/Main](../CosetComponents/Main.lean) |
 | SenOperatorTheorems.lean | 1 | [Multiplicities/Main](Main.lean) → [MetabelianJets/SenOperatorTheorems](../../SenOperatorTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

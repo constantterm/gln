@@ -16,17 +16,45 @@ One exit from this directory is [TraceField](TraceField.lean), imported by [Inte
 
 [Size/TraceField](TraceField.lean) → [Poles/ModerateHeights](../../DeRham/Integrality/Poles/ModerateHeights.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TraceField.lean](TraceField.lean#L73) at line 73
+## Statement of `HasSize.mem_poles`
 
-~~~lean
-theorem BoundedConductor.exists_sizesLE (h : R.BoundedConductor) :
-~~~
+In this directory, [Size.Poles](Poles.lean#L81) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L167) at line 167
+- $( h : O . \mathsf{HasSize} \thinspace a \thinspace D )$
 
-~~~lean
-theorem BoundedConductor.frequently_rarePoles (h : R.BoundedConductor) (large : ¬R.SmallTraces) :
-~~~
+The conclusion is
+
+$$
+\pi \in O . \mathsf{poles} \thinspace a \leftrightarrow O . \mathsf{IsPole} \thinspace a \thinspace \pi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem HasSize.mem_poles
+    (h : O.HasSize a D) :
+    π ∈ O.poles a ↔ O.IsPole a π
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Order"]
+    m1["Poles"]
+    m2["SparsePoleChoice"]
+    m3["BoxDenominators"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Size.Order](Order.lean) · [Size.Poles](Poles.lean) · [Size.SparsePoleChoice](SparsePoleChoice.lean) · [Poles.BoxDenominators](../../DeRham/Algebraic/Poles/BoxDenominators.lean)
 
 ## Files here
 
@@ -64,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | DeRham | 5 | [Size/TraceField](TraceField.lean) → [Poles/ModerateHeights](../../DeRham/Integrality/Poles/ModerateHeights.lean) |
 | Poles | 1 | [Size/Main](Main.lean) → [Poles/Main](../Poles/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

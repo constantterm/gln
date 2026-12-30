@@ -16,17 +16,52 @@ One exit from this directory is [MarkedSystem](MarkedSystem.lean), imported by [
 
 [PlaneDuality/MarkedSystem](MarkedSystem.lean) → [CrossedProducts/Notation](../../WeakMarkings/CrossedProducts/Notation.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [MarkedSystem.lean](MarkedSystem.lean#L35) at line 35
+## Statement of `beta_eq_map_beta_atEveryPrime`
 
-~~~lean
-theorem nonempty_markedGeneratorSystem_atEveryPrime (M : ModAtEveryPrime X) (hP : M.Perfect) : Nonempty (markedGeneratorSystemAtEveryPrime M) := by
-~~~
+In this directory, [PlaneDuality.FormOnAxis](FormOnAxis.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L10) at line 10
+- $( s : \mathbf{N1} \thinspace z )$
 
-~~~lean
-theorem planeDuality_holds_atEveryPrime (p : ℕ) [Fact p.Prime] : Dual_Cut_atEveryPrime p := by
-~~~
+- $( a : M . B )$
+
+Here $\mathbf{N1}$ denotes `SrcAtEveryPrime`.
+
+The conclusion is
+
+$$
+s . \beta \thinspace a = s . \varphi \thinspace ( z . \beta \thinspace a )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem beta_eq_map_beta_atEveryPrime
+    (s : SrcAtEveryPrime z)
+    (a : M.B) :
+    s.β a = s.φ (z.β a)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MarkedSystem"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>ConstantClasses.PlaneDuality.FormOnAxis"]
+    m2["StepStatements"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>ConstantClasses.PlaneDuality.FormOnAxis"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PlaneDuality.MarkedSystem](MarkedSystem.lean) · [PlaneDuality.FormOnAxis](FormOnAxis.lean) · [ConstantClasses.StepStatements](../StepStatements.lean) · [PlaneDuality.FormOnAxis](../../../../AbsoluteGrothendieckConjecture/ConstantClasses/PlaneDuality/FormOnAxis.lean) · [PlaneDuality.Main](Main.lean)
 
 ## Files here
 
@@ -61,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NonsplitLocalTheorem | 1 | [PlaneDuality/MarkedSystem](MarkedSystem.lean) → [NonsplitLocalTheorem/Notation](../../NonsplitLocalTheorem/Notation.lean) |
 | TowerBranchPoint | 1 | [PlaneDuality/MarkedSystem](MarkedSystem.lean) → [CuspClasses/PointsOverBase](../../TowerBranchPoint/CuspClasses/PointsOverBase.lean) |
 | WeakMarkings | 1 | [PlaneDuality/MarkedSystem](MarkedSystem.lean) → [CrossedProducts/Notation](../../WeakMarkings/CrossedProducts/Notation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

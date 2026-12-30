@@ -16,17 +16,49 @@ One exit from this directory is [DecompositionImage](DecompositionImage.lean), i
 
 [PlaceStabilisers/DecompositionImage](DecompositionImage.lean) → [GraphOfPuncturedCurves/CurvesAtVertices](../../../ProPReciprocityLaw/ReciprocityAtEveryPrime/Nodes/GraphOfPuncturedCurves/CurvesAtVertices.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DecompositionImage.lean](DecompositionImage.lean#L88) at line 88
+## Statement of `fixingSubgroup_kernelField`
 
-~~~lean
-theorem exists_mem_cyc_conj_iff_exists_inertia (hP : Pow_Cut p) (hc : Continuous π) (hF : ProP p F) (hε : Eps p ε) {x : F}
-~~~
+In this directory, [PlaceStabilisers.KernelFixedField](KernelFixedField.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L8) at line 8
+- $( \mathsf{hc} : \mathsf{Continuous} \thinspace \pi )$
 
-~~~lean
-theorem place_stabilizers (h : In p) : Plc_Cut p := by
-~~~
+Here $\mathbf{N1}$ denotes `KernelFixedField`.
+
+The conclusion is
+
+$$
+( \mathbf{N1}_{3} \thinspace \pi ) . \mathsf{fixingSubgroup} = \pi . \mathsf{ker}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fixingSubgroup_kernelField
+    (hc : Continuous π) :
+    (KernelFixedField₃ π).fixingSubgroup = π.ker
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DecompositionImage"]
+    m1["KernelFixedField"]
+    m2["Main"]
+    m3["PlaceStabilizerGenerator"]
+    m4["AlgebraicClosure<br/>Isomorphisms"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[PlaceStabilisers.DecompositionImage](DecompositionImage.lean) · [PlaceStabilisers.KernelFixedField](KernelFixedField.lean) · [PlaceStabilisers.Main](Main.lean) · [RestrictionField.PlaceStabilizerGenerator](../../DensityOnePlaces/RestrictionField/PlaceStabilizerGenerator.lean) · [TowerIsomorphisms.AlgebraicClosureIsomorphisms](../../NodalCurves/TowerIsomorphisms/AlgebraicClosureIsomorphisms.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NodalDataProfiniteIntegers | 2 | [PlaceStabilisers/DecompositionImage](DecompositionImage.lean) → [KummerCocycles/FlagCocycle](../../NodalDataProfiniteIntegers/KummerCocycles/FlagCocycle.lean) |
 | AtEveryPrime | 1 | [PlaceStabilisers/Main](Main.lean) → [PlaceStabilisers/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ProPIsomorphisms/PlaceStabilisers/Main.lean) |
 | CurveTower | 1 | [PlaceStabilisers/DecompositionImage](DecompositionImage.lean) → [CurveTower/TowerFromActions](../CurveTower/TowerFromActions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

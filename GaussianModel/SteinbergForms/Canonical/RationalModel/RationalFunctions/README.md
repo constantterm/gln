@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Canonical/Ration
 
 [RationalFunctions/Main](Main.lean) → [RationalModel/Main](../Main.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L121) at line 121
+## Statement of `exists_good`
 
-~~~lean
-theorem plain : Plain (Twigs.of (carries 𝒮 c σ Φ dim scale)) := fun w pos δ δ₀ => by
-~~~
+In this directory, [RationalFunctions.Ring](Ring.lean#L199) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Descent.lean](Descent.lean#L123) at line 123
+- $( i : \mathsf{Above} \thinspace L . \mathsf{toFibre} \thinspace t \thinspace f )$
 
-~~~lean
-theorem descend {J : Type} [Fintype J] {x : J → _} (pw : ∀ k, 0 < w k) (pu : ∀ k, 0 < u k) (one : 1 ≤ θ) (pb : 0 < b) (m : F ∈ ring L N) (i : Above L.toFibre 0 F)
-~~~
+The conclusion is
+
+$$
+f \in \mathsf{ring} \thinspace L \thinspace N \to \exists U \thinspace e \thinspace a , \mathsf{Good} \thinspace L \thinspace N \thinspace U \thinspace t \thinspace e \thinspace a \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_good
+    (i : Above L.toFibre t f) :
+    f ∈ ring L N → ∃ U e a, Good L N U t e a f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Ring"]
+    m2["Forms"]
+    m3["NearlyIntegralOperators"]
+    m4["DiagonalLimits"]
+    m5["Limit"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RationalFunctions.Defs](Defs.lean) · [RationalFunctions.Ring](Ring.lean) · [Fibre.Forms](../../LimitFibre/Fibre/Forms.lean) · [Canonical.NearlyIntegralOperators](../../NearlyIntegralOperators.lean) · [RationalFunctions.DiagonalLimits](DiagonalLimits.lean) · [Cox.Limit](../Cox/Limit.lean)
 
 ## Files here
 
@@ -72,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | IntegralBases | 1 | [RationalFunctions/DiagonalLimits](DiagonalLimits.lean) → [IntegralBases/RationalFormLift](../IntegralBases/RationalFormLift.lean) |
 | Main.lean | 1 | [RationalFunctions/Main](Main.lean) → [RationalModel/Main](../Main.lean) |
 | RationalSides.lean | 1 | [RationalFunctions/MiddleFibre](MiddleFibre.lean) → [RationalModel/RationalSides](../RationalSides.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [NonsplitSectionIntegrabilityPositive/Main](Main.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `det_sectionLowerRightCornerCodim`
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.yCoreInt1_holds : ArtinGalois.EllipticWhittakerLocal.YCoreInt1 := by
-~~~
+In this directory, [NonsplitSectionIntegrabilityPositive.Corner](Corner.lean#L65) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Integrability.lean](Integrability.lean#L122) at line 122
+- $( \mathsf{hrj} : r \lt j )$
 
-~~~lean
-theorem core_l1 (h2 : 2 * (r' + 1) < m + 1) (hrj : r' + 1 < j) (hL : m + 1 < j + (r' + 1)) (hjn : j < m + 1)
-~~~
+- $( h : j \le n )$
+
+Here $\mathbf{N1}$ denotes `SectionLowerRightCornerCodim`.
+
+The conclusion is
+
+$$
+( \mathbf{N1} \thinspace Q \thinspace n \thinspace r \thinspace j \thinspace X \thinspace \mathsf{yd} \thinspace \mathsf{yk} \thinspace h ) . \mathsf{det} = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem det_sectionLowerRightCornerCodim
+    (hrj : r < j)
+    (h : j ≤ n) :
+    (SectionLowerRightCornerCodim Q n r j X yd yk h).det = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Triangularity"]
+    m1["Corner"]
+    m2["PointBounds"]
+    m3["Integrability"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[NonsplitSectionIntegrabilityPositive.Triangularity](Triangularity.lean) · [NonsplitSectionIntegrabilityPositive.Corner](Corner.lean) · [NonsplitSectionIntegrabilityPositive.PointBounds](PointBounds.lean) · [NonsplitSectionIntegrabilityPositive.Integrability](Integrability.lean)
 
 ## Files here
 
@@ -56,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [NonsplitSectionIntegrabilityPositive/Main](Main.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

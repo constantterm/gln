@@ -16,17 +16,47 @@ One exit from this directory is [TaylorSeries/Recursion](TaylorSeries/Recursion.
 
 [TaylorSeries/Recursion](TaylorSeries/Recursion.lean) → [LegendreDisc/TensorTransport](../../../PadicPeriodBound/TranscendenceDegreeOne/EllipticCurves/LegendreDisc/TensorTransport.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TaylorSeries/Recursion.lean](TaylorSeries/Recursion.lean#L271) at line 271
+## Statement of `lmW6_ball`
 
-~~~lean
-theorem seriesRecursion_taylorSeries {κ : Type} [Fintype κ] (c : σ → κ → κ → κ → ℂ) (w : κ → (σ → ℂ) → ℂ) (an : ∀ a, AnalyticAt ℂ (w a) 0)
-~~~
+In this subtree, [PuncturedPlane.TaylorBounds](PuncturedPlane/TaylorBounds.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TaylorSeries/CauchyExponentialSums.lean](TaylorSeries/CauchyExponentialSums.lean#L209) at line 209
+- $( p : \mathsf{Pl} \thinspace S )$
 
-~~~lean
-theorem coeff_taylorSeries_tsum_exp {J : Type} (a : J → ℂ) (l : J → σ → ℂ) (h : Summable fun j => ‖a j‖ * Real.exp (∑ k, ‖l j k‖))
-~~~
+The conclusion is
+
+$$
+\exists r \gt 0 , \forall s \in S , s \notin \mathsf{ball} \thinspace p . 1 \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lmW6_ball
+    (p : Pl S) :
+    ∃ r > 0, ∀ s ∈ S, s ∉ ball p.1 r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cusps"]
+    m1["TaylorBounds"]
+    m2["TaylorTwoConstants"]
+    m3["TaylorFiniteOrderAtCusp"]
+    m4["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[PuncturedPlane.Cusps](PuncturedPlane/Cusps.lean) · [PuncturedPlane.TaylorBounds](PuncturedPlane/TaylorBounds.lean) · [RiemannSurfaces.TaylorTwoConstants](RiemannSurfaces/TaylorTwoConstants.lean) · [PuncturedPlane.TaylorFiniteOrderAtCusp](PuncturedPlane/TaylorFiniteOrderAtCusp.lean) · [ModularLambda.Defs](../AutomorphicForms/ModularLambda/Defs.lean)
 
 ## Subdirectories
 
@@ -65,5 +95,3 @@ theorem coeff_taylorSeries_tsum_exp {J : Type} (a : J → ℂ) (l : J → σ →
 | Assembly | 6 | [ThetaGrowth/Band](ThetaGrowth/Band.lean) → [AbelianFamily/ThetaGrowth](../Assembly/AbelianFamily/ThetaGrowth.lean) |
 | Algebra | 3 | [TaylorSeries/Recursion](TaylorSeries/Recursion.lean) → [Polynomials/HomogeneousPowerSeries](../Algebra/Polynomials/HomogeneousPowerSeries.lean) |
 | AnabelianGeometry | 3 | [TaylorSeries/Recursion](TaylorSeries/Recursion.lean) → [ReturnOfTranslates/TransportOnOddTorsion](../../../../AnabelianGeometry/ProPReciprocityLaw/PrimeTwo/HeckeTranslates/ReturnOfTranslates/TransportOnOddTorsion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [PlaceProperties](PlaceProperties.lean), importe
 
 [LocalDatum/PlaceProperties](PlaceProperties.lean) → [GaloisDeformations/RefinedLimitFlag](../GaloisDeformations/RefinedLimitFlag.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PlaceProperties.lean](PlaceProperties.lean#L315) at line 315
+## Statement of `pt_mul`
 
-~~~lean
-theorem crys_prod (hL : PeriodModule.CrystallineCharacterLaws p) {E : PadicCoeffField p} {H : Subgroup (Γ p)} {f : ℕ} {ι : Type} (s : Finset ι)
-~~~
+In this directory, [LocalDatum.PlaceProperties](PlaceProperties.lean#L180) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PlaceStatements.lean](PlaceStatements.lean#L380) at line 380
+- $( \mathsf{hy} : \mathsf{Hyp} \thinspace S \thinspace H \thinspace C )$
 
-~~~lean
-theorem emb_uniq (hinj : ∀ e e', LA.pl e = LA.pl e' → (∀ x : ∀ v, LA.K v, LA.τ e (x _) = LA.τ e' (x _)) → e = e')
-~~~
+- $( k : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\forall a \in H , \forall b \in H , S . \mathsf{pt} \thinspace C \thinspace k \thinspace ( a \cdot b ) = S . \mathsf{pt} \thinspace C \thinspace k \thinspace a \cdot S . \mathsf{pt} \thinspace C \thinspace k \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pt_mul
+    (hy : Hyp S H C)
+    (k : ℕ) :
+    ∀ a ∈ H, ∀ b ∈ H, S.pt C k (a * b) = S.pt C k a * S.pt C k b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlaceStatements"]
+    m1["PlaceProperties"]
+    m2["ResidueDegree"]
+    m3["ResidueFieldSize"]
+    m4["RefinedLimitFlag"]
+    m5["WeightStatements"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalDatum.PlaceStatements](PlaceStatements.lean) · [LocalDatum.PlaceProperties](PlaceProperties.lean) · [LocalDatum.ResidueDegree](ResidueDegree.lean) · [LocalDatum.ResidueFieldSize](ResidueFieldSize.lean) · [GaloisDeformations.RefinedLimitFlag](../GaloisDeformations/RefinedLimitFlag.lean) · [Reciprocity.WeightStatements](../../Assembly/Reciprocity/WeightStatements.lean)
 
 ## Files here
 
@@ -66,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisDeformations | 2 | [LocalDatum/PlaceProperties](PlaceProperties.lean) → [GaloisDeformations/EndpointWeights](../GaloisDeformations/EndpointWeights.lean) |
 | RefinedPoints | 2 | [LocalDatum/PlaceStatements](PlaceStatements.lean) → [RefinedPoints/ConjugateDecompositionGroups](../RefinedPoints/ConjugateDecompositionGroups.lean) |
 | AnalyticFunctions | 1 | [LocalDatum/Uniformizer](Uniformizer.lean) → [AnalyticFunctions/IwahoriAction](../AnalyticFunctions/IwahoriAction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

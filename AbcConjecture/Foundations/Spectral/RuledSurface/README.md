@@ -16,17 +16,48 @@ One exit from this directory is [Ultralimit](Ultralimit.lean), imported by [Foun
 
 [RuledSurface/Ultralimit](Ultralimit.lean) → [Spectral/RuledSurface](../RuledSurface.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Ultralimit.lean](Ultralimit.lean#L143) at line 143
+## Statement of `corner_inj`
 
-~~~lean
-theorem tendsto_phi {P : ℕ → Type} (G : ∀ n, GeoPFun (P n)) (ι : ∀ n, Λ → P n) (h : ∀ n, Short pos c (G n) (ι n))
-~~~
+In this directory, [RuledSurface.Ultralimit](Ultralimit.lean#L75) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Quadrilateral.lean](Quadrilateral.lean#L161) at line 161
+- $\lbrace i \thinspace j \thinspace i^{\prime} \thinspace j^{\prime} : \mathsf{Bool} \rbrace$
 
-~~~lean
-theorem surf_sq_eq (h : IsSquare G.toPFun L A B C D) {p : P} {ξ η x y : ℝ} (hp : Near G.toPFun L A B C D p ξ η)
-~~~
+- $( h : c \thinspace i \thinspace j = c \thinspace i^{\prime} \thinspace j^{\prime} )$
+
+The conclusion is
+
+$$
+i = i^{\prime} \land j = j^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem corner_inj
+    {i j i' j' : Bool}
+    (h : c i j = c i' j') :
+    i = i' ∧ j = j'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Quadrilateral"]
+    m1["Ultralimit"]
+    m2["RuledSurface"]
+    m3["BlockValue"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[RuledSurface.Quadrilateral](Quadrilateral.lean) · [RuledSurface.Ultralimit](Ultralimit.lean) · [Spectral.RuledSurface](../RuledSurface.lean) · [Spectral.BlockValue](../BlockValue.lean)
 
 ## Files here
 
@@ -53,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RuledSurface.lean | 1 | [RuledSurface/Ultralimit](Ultralimit.lean) → [Spectral/RuledSurface](../RuledSurface.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [SurfaceGroupCase
 
 [Scalars/Main](Main.lean) → [Main/Main](../Main/Main.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L67) at line 67
+## Statement of `s1_st`
 
-~~~lean
-theorem s1_of (uv : UV) (fx : FX) (_jm : SurfaceCohomologyMatrixStatement) (gi : SurfaceIrreducibleIffGram) : S1 := by
-~~~
+In this directory, [Scalars.CommutatorGroup](CommutatorGroup.lean#L88) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ScalarModuloLine.lean](ScalarModuloLine.lean#L88) at line 88
+- $( \mathsf{so} : \mathbf{N1} \thinspace O )$
 
-~~~lean
-theorem s1_core (K : Type) [Field K] [CharZero K] [Algebra R K] [IsDomain R] [IsFractionRing R K] {Z : Type} [AddCommGroup Z] [Module R Z] (ev : Z →ₗ[R] Fin h ⊕ Fin h → R) (b : Z) (o : Fin h) (ho : ev b…
-~~~
+- $( e : X . E )$
+
+- $\lbrace v \rbrace$
+
+- $( h : v \in \mathbf{N2} \thinspace O )$
+
+Here $\mathbf{N1}$ denotes `IsOpenActionStableSubgroup`, $\mathbf{N2}$ denotes `sr_K`.
+
+The conclusion is
+
+$$
+X . \kappa \thinspace e \thinspace v \in \mathbf{N2} \thinspace O
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem s1_st
+    (so : IsOpenActionStableSubgroup O)
+    (e : X.E)
+    {v}
+    (h : v ∈ sr_K O) :
+    X.κ e v ∈ sr_K O
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CommonKernel"]
+    m1["CommutatorGroup"]
+    m2["Scalars.Main"]
+    m3["Main.Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+```
+
+[Homomorphisms.CommonKernel](../Homomorphisms/CommonKernel.lean) · [Scalars.CommutatorGroup](CommutatorGroup.lean) · [Scalars.Main](Main.lean) · [Main.Main](../Main/Main.lean)
 
 ## Files here
 
@@ -58,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Automorphisms | 1 | [Scalars/ScalarModuloLine](ScalarModuloLine.lean) → [Automorphisms/LayerScalar](../../Automorphisms/LayerScalar.lean) |
 | Main | 1 | [Scalars/Main](Main.lean) → [Main/Main](../Main/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

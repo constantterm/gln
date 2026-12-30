@@ -16,17 +16,47 @@ One exit from this directory is [Integers/Smooth](Integers/Smooth.lean), importe
 
 [Integers/Smooth](Integers/Smooth.lean) → [Kernels/Existence](../../RankTwo/Square/Kernels/Existence.lean) → … 5 modules … → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [Integers/Smooth.lean](Integers/Smooth.lean#L92) at line 92
+## Statement of `field_apply`
 
-~~~lean
-theorem theta_le {M : SubField L₀} (lt : constants L₀ < M) (le : M ≤ Θ.field) (flow : ∀ ξ, M ≤ into (Θ.cover.act (Flow.line.real ξ)) M) : Θ.field ≤ M :=
-~~~
+In this directory, [Moduli.Defs](Defs.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Integers/TripodFamilies.lean](Integers/TripodFamilies.lean#L122) at line 122
+- $\lbrace X : L . \mathsf{Sub} \thinspace \iota \rbrace$
 
-~~~lean
-theorem close_lim [ByRanks] (p : 0 < ε) : ∃ δ > 0, ∀ ⦃I : Type⦄ ⦃𝒰 : Ultrafilter I⦄ ⦃K : I → Lin⦄ [∀ i, Tensor (K i)] [∀ i, Complete (K i)] ⦃Ω : Lin⦄
-~~~
+The conclusion is
+
+$$
+c . \mathsf{field} \thinspace X \leftrightarrow c . \mathsf{Alg} \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem field_apply
+    {X : L.Sub ι} :
+    c.field X ↔ c.Alg X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Germs"]
+    m1["Moduli.Defs"]
+    m2["Smooth"]
+    m3["Integers.Defs"]
+    m4["Regular.Defs"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Statement.Germs](../Statement/Germs.lean) · [Moduli.Defs](Defs.lean) · [Integers.Smooth](Integers/Smooth.lean) · [Integers.Defs](Integers/Defs.lean) · [Regular.Defs](Regular/Defs.lean)
 
 ## Subdirectories
 
@@ -79,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Varieties | 3 | [Integers/TripodFamilies](Integers/TripodFamilies.lean) → [Pascal/Existence](../../Varieties/Pascal/Existence.lean) |
 | Arakelov | 1 | [Tripod/PlaneConstruction](Tripod/PlaneConstruction.lean) → [Places/Rigidity](../../Arakelov/Places/Rigidity.lean) |
 | FiniteCovers | 1 | [Convergence/Packing](Germ/Convergence/Packing.lean) → [Construction/PackingUniqueness](../../FiniteCovers/Square/Construction/PackingUniqueness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

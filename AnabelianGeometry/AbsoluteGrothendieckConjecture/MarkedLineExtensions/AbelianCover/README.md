@@ -16,17 +16,47 @@ One exit from this directory is [LocalRestriction](LocalRestriction.lean), impor
 
 [AbelianCover/LocalRestriction](LocalRestriction.lean) → [Extensions/FixedField](../../../ProPGrothendieckConjecture/CuspidalExtensions/Extensions/FixedField.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalRestriction.lean](LocalRestriction.lean#L73) at line 73
+## Statement of `coe_mem_coverQuotientKernel_iff`
 
-~~~lean
-theorem gm_mor (hm : Mark pr x) (hC : Cov pr x p ι M q ρ1 s y1 cb tb) (hκ : IsConjugationAction q κ) (e : Gam pr p ι) :
-~~~
+In this directory, [AbelianCover.ProPKernel](ProPKernel.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BaseLine.lean](BaseLine.lean#L85) at line 85
+- $( u : \mathsf{Uab} \thinspace \mathsf{pr} \thinspace M )$
 
-~~~lean
-theorem card_map_ker_eq_relIndex (hm : Mark pr x) (hC : Cov pr x p ι M q ρ1 s y1 cb tb) (hκ : IsConjugationAction q κ) (h : Fd q κ y1 b ac a1 am)
-~~~
+Here $\mathbf{N1}$ denotes `CoverQuotientKernel`.
+
+The conclusion is
+
+$$
+( u : E ) \in \mathbf{N1} \thinspace \mathsf{pr} \thinspace M \thinspace q \leftrightarrow q \thinspace u = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coe_mem_coverQuotientKernel_iff
+    (u : Uab pr M) :
+    (u : E) ∈ CoverQuotientKernel pr M q ↔ q u = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CommonKernel"]
+    m1["ProPKernel"]
+    m2["CuspImages"]
+    m3["LocalRestriction"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[AbelianCover.CommonKernel](CommonKernel.lean) · [AbelianCover.ProPKernel](ProPKernel.lean) · [AbelianCover.CuspImages](CuspImages.lean) · [AbelianCover.LocalRestriction](LocalRestriction.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LocalStep.lean | 1 | [AbelianCover/GaloisOverLine](GaloisOverLine.lean) → [MarkedLineExtensions/LocalStep](../LocalStep.lean) |
 | ProPGrothendieckConjecture | 1 | [AbelianCover/LocalRestriction](LocalRestriction.lean) → [Extensions/FixedField](../../../ProPGrothendieckConjecture/CuspidalExtensions/Extensions/FixedField.lean) |
 | ThricePuncturedLine | 1 | [AbelianCover/LocalRestriction](LocalRestriction.lean) → [LocalRestriction/ExtensionRestriction](../../ThricePuncturedLine/LocalRestriction/ExtensionRestriction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [WordWeights](WordWeights.lean), imported by [Pr
 
 [WeightFiltration/WordWeights](WordWeights.lean) → [DeterminantLaw/Statement](../DeterminantLaw/Statement.lean) → … 20 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WordWeights.lean](WordWeights.lean#L12) at line 12
+## Statement of `length_le_wordWeight`
 
-~~~lean
-def wt {d : ℕ} (i : Fin d) : ℕ := if i.1 < 2 then 1 else 2
-~~~
+In a related module on the import path, [WordExpansion.WeightedSumEmptyWord](../WordExpansion/WeightedSumEmptyWord.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FreeGroupStatements.lean](FreeGroupStatements.lean#L12) at line 12
+- $\lbrace d : \mathbb{N} \rbrace$
 
-~~~lean
-def FreeProLHomExists : Prop :=
-~~~
+- $( w : \mathsf{List} \thinspace ( \mathsf{Fin} \thinspace d ) )$
+
+The conclusion is
+
+$$
+w . \mathsf{length} \le \mathsf{wordWeight}_{2} \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem length_le_wordWeight
+    {d : ℕ}
+    (w : List (Fin d)) :
+    w.length ≤ wordWeight₂ w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WordWeights"]
+    m1["WeightedSumEmptyWord"]
+    m2["Defs"]
+    m3["FreeGroupStatements"]
+    m4["AutomorphismMatrix"]
+    m5["Statement"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[WeightFiltration.WordWeights](WordWeights.lean) · [WordExpansion.WeightedSumEmptyWord](../WordExpansion/WeightedSumEmptyWord.lean) · [ProLGroups.Defs](../ProLGroups/Defs.lean) · [WeightFiltration.FreeGroupStatements](FreeGroupStatements.lean) · [WeightFiltration.AutomorphismMatrix](AutomorphismMatrix.lean) · [DeterminantLaw.Statement](../DeterminantLaw/Statement.lean)
 
 ## Files here
 
@@ -56,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CoordinateFunctions | 3 | [WeightFiltration/AutomorphismMatrix](AutomorphismMatrix.lean) → [CoordinateFunctions/MatrixRecursion](../CoordinateFunctions/MatrixRecursion.lean) |
 | DeterminantLaw | 2 | [WeightFiltration/WordWeights](WordWeights.lean) → [DeterminantLaw/Statement](../DeterminantLaw/Statement.lean) |
 | FundamentalGroups | 2 | [WeightFiltration/WordWeights](WordWeights.lean) → [GenusOne/GroupOfLifts](../../FundamentalGroups/GenusOne/GroupOfLifts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

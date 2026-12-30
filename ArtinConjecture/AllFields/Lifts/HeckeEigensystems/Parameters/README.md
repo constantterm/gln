@@ -16,11 +16,49 @@ One exit from this directory is [Defs](Defs.lean), imported by [Lifts/HeckeEigen
 
 [Parameters/Defs](Defs.lean) → [HeckeEigensystems/Defs](../Defs.lean) → … 16 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L8) at line 8
+## Statement of `congr`
 
-~~~lean
-def Seen [IsLocalRing B] (k : B →+* K) (θ : {w : F.Prime // w.place ∉ S ∧ w.place.IsFixed} × ℕ → K) : Prop :=
-~~~
+In a related module on the import path, [DirectSummands.WordForms](../../DirectSummands/WordForms.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( q : M . \mathsf{act} \thinspace f = M . \mathsf{act} \thinspace f^{\prime} )$
+
+The conclusion is
+
+$$
+\mathsf{form} \thinspace \psi \thinspace u \thinspace f = \mathsf{form} \thinspace \psi \thinspace u \thinspace f^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem congr
+    (q : M.act f = M.act f') :
+    form ψ u f = form ψ u f'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WordForms"]
+    m1["HeckeEigensystems.Defs"]
+    m2["Parameters.Defs"]
+    m3["Annihilation<br/>WithParameters"]
+    m4["TamePrimeDefs"]
+    m5["Algebra"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m2
+    m4 --> m2
+    m5 --> m0
+```
+
+[DirectSummands.WordForms](../../DirectSummands/WordForms.lean) · [HeckeEigensystems.Defs](../Defs.lean) · [Parameters.Defs](Defs.lean) · [Assembly.AnnihilationWithParameters](../../../Assembly/AnnihilationWithParameters.lean) · [Lifts.TamePrimeDefs](../../TamePrimeDefs.lean) · [WordAlgebra.Algebra](../../WordAlgebra/Algebra.lean)
 
 ## Files here
 
@@ -46,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Defs.lean | 1 | [Parameters/Defs](Defs.lean) → [HeckeEigensystems/Defs](../Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

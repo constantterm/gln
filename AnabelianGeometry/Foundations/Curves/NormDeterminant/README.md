@@ -16,17 +16,58 @@ One exit from this directory is [PositiveOrder](PositiveOrder.lean), imported by
 
 [NormDeterminant/PositiveOrder](PositiveOrder.lean) → [ProductFormula/Part03](../../LFunctions/ProductFormula/Part03.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PositiveOrder.lean](PositiveOrder.lean#L45) at line 45
+## Statement of `valuation_lt_one_iff_inv_notMem₂`
 
-~~~lean
-theorem pos_of_valuation_eq_unif_zpow_lt_one {ka K : Type} [Field ka] [Field K] [Algebra ka K] (V : B.HPlace ka K) (t f : K)
-~~~
+In this directory, [NormDeterminant.PositiveOrder](PositiveOrder.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConstantCoefficients.lean](ConstantCoefficients.lean#L15) at line 15
+- $\lbrace E : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem det_oneAddGenericMatrix_low_coeff_const {ka K : Type} [Field ka] [Finite ka] [Field K] [Algebra ka K]
-~~~
+- $[ \mathsf{Field} \thinspace E ]$
+
+- $( A : \mathbf{N1} \thinspace E )$
+
+- $( x : E )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+A . \mathsf{valuation} \thinspace x \lt 1 \leftrightarrow ( x \ne 0 \to x^{-1} \notin A )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_lt_one_iff_inv_notMem₂
+    {E : Type}
+    [Field E]
+    (A : ValuationSubring E)
+    (x : E) :
+    A.valuation x < 1 ↔ (x ≠ 0 → x⁻¹ ∉ A)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Reciprocity"]
+    m1["PositiveOrder"]
+    m2["Part11"]
+    m3["Part03"]
+    m4["NormCoefficients"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[UnitRootCharacters.Reciprocity](../../Statements/UnitRootCharacters/Reciprocity.lean) · [NormDeterminant.PositiveOrder](PositiveOrder.lean) · [NormDeterminant.Part11](Part11.lean) · [ProductFormula.Part03](../../LFunctions/ProductFormula/Part03.lean) · [WittVectors.NormCoefficients](../../ClassFieldTheory/WittVectors/NormCoefficients.lean)
 
 ## Files here
 
@@ -74,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ClassFieldTheory | 10 | [NormDeterminant/ConstantCoefficients](ConstantCoefficients.lean) → [WittVectors/Part05Lemmas](../../ClassFieldTheory/WittVectors/Part05Lemmas.lean) |
 | LFunctions | 1 | [NormDeterminant/PositiveOrder](PositiveOrder.lean) → [ProductFormula/Part03](../../LFunctions/ProductFormula/Part03.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

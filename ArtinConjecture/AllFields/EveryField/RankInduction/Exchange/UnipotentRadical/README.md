@@ -16,17 +16,40 @@ One exit from this directory is [Main](Main.lean), imported by [Exchange/Join/Si
 
 [UnipotentRadical/Main](Main.lean) → [Join/SimpleTransforms](../Join/SimpleTransforms.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L137) at line 137
+## Statement of `null_zero`
 
-~~~lean
-theorem transport [IsNoetherianRing A] [Finite ι] (hB : Halves p B B') (sw : IsSwap p B B' (wildIdeleCharacter D y₁) (wildIdeleCharacter D y₂)) {𝔭 : Ideal A} [𝔭.IsPrime]
-~~~
+In this directory, [UnipotentRadical.KrullLinearEquations](KrullLinearEquations.lean#L16) gives the following theorem. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L14) at line 14
+The conclusion is
 
-~~~lean
-structure Caps where
-~~~
+$$
+F \in \mathsf{null} \thinspace 0 \thinspace 0 \leftrightarrow \forall x , F \thinspace x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem null_zero :
+    F ∈ null 0 0 ↔ ∀ x, F x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KrullLinearEquations"]
+    m1["KrullTotalComplex"]
+    m2["KrullExtension"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[UnipotentRadical.KrullLinearEquations](KrullLinearEquations.lean) · [UnipotentRadical.KrullTotalComplex](KrullTotalComplex.lean) · [UnipotentRadical.KrullExtension](KrullExtension.lean)
 
 ## Subdirectories
 
@@ -86,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Join | 5 | [UnipotentRadical/Main](Main.lean) → [Join/SimpleTransforms](../Join/SimpleTransforms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

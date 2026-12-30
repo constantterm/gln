@@ -16,17 +16,58 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [EquivariantIsomorphisms/Main](Main.lean) → [ClosedProfiniteNodal/NodalData](../NodalData.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L22) at line 22
+## Statement of `mem_cyc_iff_conj_mem_cyc_of_conj_mul_eq_one`
 
-~~~lean
-theorem nodalIsomTheorem_of_intermediate (hIs : NodalCurveGraphOfGroups.ExtensionIsoFromTowers p) (hLf : NodalCurveGraphOfGroups.CurveIsoLiftsToExtensions p) (hF : FunAuxiliaryStatement p) (hK : NodalCu…
-~~~
+In this directory, [EquivariantIsomorphisms.FlagConjugation](FlagConjugation.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Surjectivity.lean](Surjectivity.lean#L28) at line 28
+- $( \mathsf{hH} : \mathbf{N1} \thinspace p \thinspace \pi \thinspace \alpha \thinspace \beta \thinspace x )$
 
-~~~lean
-theorem exists_markedIso_inducing_equivariant_dataIso (hIs : NodalCurveGraphOfGroups.ExtensionIsoFromTowers p) (hLf : NodalCurveGraphOfGroups.CurveIsoLiftsToExtensions p) (hK : NodalCurveGraphOfGroups.K…
-~~~
+- $\lbrace t \thinspace \mathsf{y1} \thinspace \mathsf{y2} : \pi . \mathsf{ker} \rbrace$
+
+- $( H : t \cdot \mathsf{y2} \cdot t^{-1} \cdot \mathsf{y1} = 1 )$
+
+- $( z : \pi . \mathsf{ker} )$
+
+Here $\mathbf{N1}$ denotes `IsClosedSurfaceGroupExtension`.
+
+The conclusion is
+
+$$
+z \in \mathsf{Cyc} \thinspace \mathsf{y2} \leftrightarrow t \cdot z \cdot t^{-1} \in \mathsf{Cyc} \thinspace \mathsf{y1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_cyc_iff_conj_mem_cyc_of_conj_mul_eq_one
+    (hH : IsClosedSurfaceGroupExtension p π α β x)
+    {t y1 y2 : π.ker}
+    (H : t * y2 * t⁻¹ * y1 = 1)
+    (z : π.ker) :
+    z ∈ Cyc y2 ↔ t * z * t⁻¹ ∈ Cyc y1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FlagGroups"]
+    m1["FlagConjugation"]
+    m2["NodalDataIntermediate<br/>Statements"]
+    m3["ActionOnFlagGroups"]
+    m4["Equivariance"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[EquivariantIsomorphisms.FlagGroups](FlagGroups.lean) · [EquivariantIsomorphisms.FlagConjugation](FlagConjugation.lean) · [ClosedProfiniteNodal.NodalDataIntermediateStatements](../NodalDataIntermediateStatements.lean) · [EquivariantIsomorphisms.ActionOnFlagGroups](../../NodalDataProfiniteIntegers/EquivariantIsomorphisms/ActionOnFlagGroups.lean) · [EquivariantIsomorphisms.Equivariance](Equivariance.lean)
 
 ## Files here
 
@@ -68,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | NodalData.lean | 1 | [EquivariantIsomorphisms/Main](Main.lean) → [ClosedProfiniteNodal/NodalData](../NodalData.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

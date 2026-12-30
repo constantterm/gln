@@ -16,17 +16,47 @@ One exit from this directory is [Complex](Complex.lean), imported by [LinearAlge
 
 [Automorphism/Complex](Complex.lean) → [Nilpotent/Basic](../../LinearAlgebra/Nilpotent/Basic.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Complex.lean](Complex.lean#L91) at line 91
+## Statement of `finrank_adjoin_eq_ncard_orbit`
 
-~~~lean
-theorem forall_div_mem_iff_ringEquiv_comp_eq_smul {α : Type*} (k : IntermediateField ℚ ℂ)
-~~~
+In this directory, [Automorphism.Galois](Galois.lean#L79) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Galois.lean](Galois.lean#L116) at line 116
+- $( x : \iota \to F )$
 
-~~~lean
-theorem IntermediateField.fixingSubgroup_fixedField_of_isOpen [CharZero k] {H : Subgroup Gal(F/k)}
-~~~
+The conclusion is
+
+$$
+\mathsf{finrank} \thinspace k \thinspace ( \mathsf{adjoin} \thinspace k \thinspace ( \mathsf{Set} . \mathsf{range} \thinspace x ) ) = ( \mathsf{orbit} \thinspace G \thinspace x ) . \mathsf{ncard}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem finrank_adjoin_eq_ncard_orbit
+    (x : ι → F) :
+    finrank k (adjoin k (Set.range x)) = (orbit G x).ncard
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Conjugate"]
+    m1["Galois"]
+    m2["Steinitz"]
+    m3["Adjoin"]
+    m4["AdjoinDegree"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[IntegralExtension.Conjugate](../../CommutativeAlgebra/IntegralExtension/Conjugate.lean) · [Automorphism.Galois](Galois.lean) · [Automorphism.Steinitz](Steinitz.lean) · [Field.Adjoin](../Adjoin.lean) · [Galois.AdjoinDegree](../../NumberField/Galois/AdjoinDegree.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Adjoin.lean | 1 | [Automorphism/Galois](Galois.lean) → [Field/Adjoin](../Adjoin.lean) |
 | Embedding.lean | 1 | [Automorphism/Steinitz](Steinitz.lean) → [Field/Embedding](../Embedding.lean) |
 | GaussianModel | 1 | [Automorphism/Complex](Complex.lean) → [AbelProblem/HeckeRelation](../../../GaussianModel/AbcAndZeta/Corollaries/SerreUniformity/AbelProblem/HeckeRelation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

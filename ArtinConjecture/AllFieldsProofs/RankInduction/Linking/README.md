@@ -16,17 +16,47 @@ One exit from this directory is [TangentTriples](TangentTriples.lean), imported 
 
 [Linking/TangentTriples](TangentTriples.lean) → [RankInduction/LinkedSums](../../../AllFields/EveryField/RankInduction/LinkedSums.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TangentTriples.lean](TangentTriples.lean#L38) at line 38
+## Statement of `twChartBy_one`
 
-~~~lean
-theorem exists_src_tan (C : Cut n) (S : D.K.Lev) (X : Finset D.K.Prime) [IsCNL (Tgt O D n ⧸ tgtIdeal O D C S X)]
-~~~
+In this directory, [Linking.Coordinates](Coordinates.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L11) at line 11
+- $( \eta : \mathsf{Fin} \thinspace ( m + 1 ) \to R )$
 
-~~~lean
-def scale₃ (c : R) (g : El m R) : El m R := ⟨c • g.y, fun j => c ^ (m - j.1) * g.e j⟩
-~~~
+The conclusion is
+
+$$
+\mathsf{twChartBy} \thinspace 1 \thinspace 1 \thinspace \eta = \eta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem twChartBy_one
+    (η : Fin (m + 1) → R) :
+    twChartBy 1 1 η = η
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Coordinates"]
+    m2["TrivialSolution"]
+    m3["LinkingSourceSmooth.Main"]
+    m4["LinkingTargetSmooth.Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Linking.Defs](Defs.lean) · [Linking.Coordinates](Coordinates.lean) · [Linking.TrivialSolution](TrivialSolution.lean) · [LinkingSourceSmooth.Main](../LinkingSourceSmooth/Main.lean) · [LinkingTargetSmooth.Main](../LinkingTargetSmooth/Main.lean)
 
 ## Files here
 
@@ -69,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SelmerFromLinking | 2 | [Linking/GaloisRepresentation](GaloisRepresentation.lean) → [SelmerFromLinking/Forward](../SelmerFromLinking/Forward.lean) |
 | TwistedSolutions | 2 | [Linking/Defs](Defs.lean) → [TwistedSolutions/Coordinates](../TwistedSolutions/Coordinates.lean) |
 | AllFields | 1 | [Linking/TangentTriples](TangentTriples.lean) → [RankInduction/LinkedSums](../../../AllFields/EveryField/RankInduction/LinkedSums.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

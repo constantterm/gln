@@ -16,17 +16,50 @@ One exit from this directory is [Basic](Basic.lean), imported by [Adeles/RealPla
 
 [Automorphic/Basic](Basic.lean) → [RealPlaces/CongruenceSubgroup](../../Adeles/RealPlaces/CongruenceSubgroup.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L12) at line 12
+## Statement of `PZ_of_PY_of_NX`
 
-~~~lean
-def IsFixedFieldInclusion {W W' : Subgroup AbsoluteGaloisGroupRat₄} (i : Fx W →+* Fx W') : Prop := W' ≤ W ∧ TwoAdicTraceWeights.IsOpenContainingConjugations W' ∧ ∀ c, (i c : HE.Cl ℚ) = c
-~~~
+In this directory, [Automorphic.RepresentationAndForm](RepresentationAndForm.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RepresentationAndForm.lean](RepresentationAndForm.lean#L19) at line 19
+- $( h : \mathbf{N1} \thinspace l )$
 
-~~~lean
-theorem PZ_of_PY_of_NX (h : ModularityOfRepAndForm l) (g : CompatibleSystemConstruction.G2 l → SystemsHaveRepAndForm l) : QuaternionicProModularityTheorem l := fun hl h2 => h hl (g h2)
-~~~
+- $( g : \mathbf{N2} . \mathsf{G2} \thinspace l \to \mathbf{N3} \thinspace l )$
+
+Here $\mathbf{N1}$ denotes `ModularityOfRepAndForm`, $\mathbf{N2}$ denotes `CompatibleSystemConstruction`, $\mathbf{N3}$ denotes `SystemsHaveRepAndForm`, $\mathbf{N4}$ denotes `QuaternionicProModularityTheorem`.
+
+The conclusion is
+
+$$
+\mathbf{N4} \thinspace l
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem PZ_of_PY_of_NX
+    (h : ModularityOfRepAndForm l)
+    (g : CompatibleSystemConstruction.G2 l → SystemsHaveRepAndForm l) :
+    QuaternionicProModularityTheorem l
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Congruence"]
+    m1["RepresentationAndForm"]
+    m2["NarrowClassReduction"]
+    m3["CongruenceSubgroup"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Automorphic.Congruence](Congruence.lean) · [Automorphic.RepresentationAndForm](RepresentationAndForm.lean) · [CompatibleSystems.NarrowClassReduction](../../GaloisRepresentations/CompatibleSystems/NarrowClassReduction.lean) · [RealPlaces.CongruenceSubgroup](../../Adeles/RealPlaces/CongruenceSubgroup.lean)
 
 ## Files here
 
@@ -60,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Adeles | 2 | [Automorphic/Basic](Basic.lean) → [RealPlaces/CongruenceSubgroup](../../Adeles/RealPlaces/CongruenceSubgroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

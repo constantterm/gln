@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Frames/ThickPoin
 
 [AbsorbingSystems/Main](Main.lean) → [ThickPoints/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L43) at line 43
+## Statement of `hull_perm_le`
 
-~~~lean
-theorem Setting.hasPads (f : R.HasFractions) (k : v.Corrects) (g : R.HasGrowth) : R.HasPads := by
-~~~
+In this directory, [AbsorbingSystems.Entropy](Entropy.lean#L120) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Tower/ApproximateKernel.lean](Tower/ApproximateKernel.lean#L17) at line 17
+- $( g )$
 
-~~~lean
-theorem KeepsShares.near (h : v.KeepsShares δ V (R.act φ B) (R.act φ C) fun τ => R.act φ (R.shade s ψ τ (B ⊔ C))) (e : R.Cells s ψ) (m : φ ∈ s)
-~~~
+- $( t : 0 \lt \tau )$
+
+The conclusion is
+
+$$
+W . \mathsf{hull} \thinspace \tau \thinspace ( \mathsf{perm} \thinspace g \thinspace A ) \le W . \mathsf{hull} \thinspace \tau \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hull_perm_le
+    (g)
+    (t : 0 < τ) :
+    W.hull τ (perm g A) ≤ W.hull τ A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Weight"]
+    m1["Entropy"]
+    m2["MinimiserFlag"]
+    m3["SmallEntropy"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[AbsorbingSystems.Weight](Weight.lean) · [AbsorbingSystems.Entropy](Entropy.lean) · [Flags.MinimiserFlag](../Flags/MinimiserFlag.lean) · [AbsorbingSystems.SmallEntropy](SmallEntropy.lean)
 
 ## Subdirectories
 
@@ -70,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SteinbergForms | 4 | [Tower/RandomDivisor](Tower/RandomDivisor.lean) → [RationalTowers/BoundedWidth](../../../../SteinbergForms/Frames/RationalTowers/BoundedWidth.lean) |
 | Main.lean | 1 | [AbsorbingSystems/Main](Main.lean) → [ThickPoints/Main](../Main.lean) |
 | RationalApproximation | 1 | [AbsorbingSystems/Defs](Defs.lean) → [RationalApproximation/WideProduct](../RationalApproximation/WideProduct.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

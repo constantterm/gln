@@ -16,17 +16,45 @@ One exit from this directory is [Spectrum](Spectrum.lean), imported by [Motives/
 
 [Tate/Spectrum](Spectrum.lean) → [VarietiesOverRationals/CohomologyRepresentation](../../../AutomorphicForms/GeneralLinear/NumberFields/Motives/VarietiesOverRationals/CohomologyRepresentation.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Spectrum.lean](Spectrum.lean#L99) at line 99
+## Statement of `mem_fixed`
 
-~~~lean
-theorem exists_riemann : ∃ (A : Type) (_ : NormedRing A) (_ : NormedAlgebra ℝ A) (ρ : G →* A), Continuous ρ ∧ ∀ (N : ℕ) (g : ℕ → G),
-~~~
+In this directory, [Tate.EulerProduct](EulerProduct.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L63) at line 63
+- $\lbrace v \rbrace$
 
-~~~lean
-theorem hasseWeil (h : Theorems) : HasseWeil := fun d c S s => by
-~~~
+The conclusion is
+
+$$
+v \in \mathsf{fixed} \thinspace U \leftrightarrow \forall h , U \thinspace ( 1 , h ) \thinspace v = v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_fixed
+    {v} :
+    v ∈ fixed U ↔ ∀ h, U (1, h) v = v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["EulerProduct"]
+    m2["SixExponentials"]
+    m3["Spectrum"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Zeros.Statement](../../Foundations/Zeros/Statement.lean) · [Tate.EulerProduct](EulerProduct.lean) · [ClassicalTheorems.SixExponentials](../../Foundations/Motives/ClassicalTheorems/SixExponentials.lean) · [Tate.Spectrum](Spectrum.lean)
 
 ## Files here
 
@@ -67,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 1 | [Tate/Spectrum](Spectrum.lean) → [VarietiesOverRationals/CohomologyRepresentation](../../../AutomorphicForms/GeneralLinear/NumberFields/Motives/VarietiesOverRationals/CohomologyRepresentation.lean) |
 | CycleClasses | 1 | [Tate/DefectContinuity](DefectContinuity.lean) → [CycleClasses/BaseChange](../CycleClasses/BaseChange.lean) |
 | Main.lean | 1 | [Tate/Main](Main.lean) → [Varieties/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

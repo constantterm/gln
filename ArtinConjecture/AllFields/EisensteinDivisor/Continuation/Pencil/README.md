@@ -16,17 +16,51 @@ One exit from this directory is [DividedDifferences](DividedDifferences.lean), i
 
 [Pencil/DividedDifferences](DividedDifferences.lean) → [WildCollision/DualBases](../WildCollision/DualBases.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [DividedDifferences.lean](DividedDifferences.lean#L171) at line 171
+## Statement of `exists_sigma`
 
-~~~lean
-theorem torsion_of_wild (hS : S.Full) (deep : S.IsDeep) [CharP R p] {x} (hx : x ∈ S.homs R)
-~~~
+In this directory, [Pencil.DividedDifferences](DividedDifferences.lean#L158) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L205) at line 205
+- $( \mathsf{hS} : S . \mathbf{N1} )$
 
-~~~lean
-theorem presents (le : 𝓔.J ≤ y.ker) (v : Pn.VersalAt S y Z) (corank : Pn.corank y ≤ 2) :
-~~~
+Here $\mathbf{N1}$ denotes `HasSplitArtinAndInjectiveUnits`.
+
+The conclusion is
+
+$$
+\exists a : S . U_{0} , S . \mathsf{kummerClass} \thinspace a = F . \sigma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_sigma
+    (hS : S.HasSplitArtinAndInjectiveUnits) :
+    ∃ a : S.U₀, S.kummerClass a = F.σ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CharacterPoints"]
+    m1["DividedDifferences"]
+    m2["Lemmas"]
+    m3["UnitsKummerClasses"]
+    m4["Basic"]
+    m5["DualBases"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Monodromy.CharacterPoints](../../../Monodromy/CharacterPoints.lean) · [Pencil.DividedDifferences](DividedDifferences.lean) · [Monodromy.Lemmas](../../../Monodromy/Lemmas.lean) · [Towers.UnitsKummerClasses](../../../BaseChange/Towers/UnitsKummerClasses.lean) · [Pencil.Basic](Basic.lean) · [WildCollision.DualBases](../WildCollision/DualBases.lean)
 
 ## Files here
 
@@ -61,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryField | 2 | [Pencil/Basic](Basic.lean) → [FaceLemmas/XiLemmas](../../../EveryField/RankInduction/Purity/FaceLemmas/XiLemmas.lean) |
 | WildCollision | 2 | [Pencil/DividedDifferences](DividedDifferences.lean) → [WildCollision/DualBases](../WildCollision/DualBases.lean) |
 | Collisions | 1 | [Pencil/Basic](Basic.lean) → [Collisions/Corank](../Collisions/Corank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

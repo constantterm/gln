@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Unramif
 
 [ProductDecomposition/Main](Main.lean) → [UnramifiedCorrespondence/Products](../../Assembly/UnramifiedCorrespondence/Products.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L17) at line 17
+## Statement of `ext`
 
-~~~lean
-theorem hProd_of : TeichmullerTraceCharacters → RPush → Pts → Cheb → Clf → Kep → Rig → EquidistributionPlaceCorrespondence → CutE → ConjugateInductionRestriction → HAv → MergeForAll → VirtualProductForA…
-~~~
+In this directory, [ProductDecomposition.RationalPointTerms](RationalPointTerms.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RationalPointTerms.lean](RationalPointTerms.lean#L23) at line 23
+- $( \mathsf{hb} : \mathsf{Base} \thinspace \mathsf{ka} \thinspace \mathsf{kb} \thinspace l )$
 
-~~~lean
-theorem term (hp : Pts) (hc : Cheb) (hk : Kep) (hr : Rig) (hf : Clf) (h : IsAdmissibleCurveCoordinates C ka S) (hb : Base ka kb l) (hY : IsZariskiClosedOver ka Y) (hs : IsFrobeniusStableSet ka Y)
-~~~
+- $\lbrace c : \mathbb{N} \rbrace$
+
+- $( \mathsf{hc} : 1 \le c )$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`.
+
+The conclusion is
+
+$$
+\exists k : \mathbf{N1} \thinspace \mathsf{ka} \thinspace \mathsf{kb} , \mathsf{Module} . \mathsf{finrank} \thinspace \mathsf{ka} \thinspace k = c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ext
+    (hb : Base ka kb l)
+    {c : ℕ}
+    (hc : 1 ≤ c) :
+    ∃ k : IntermediateField ka kb, Module.finrank ka k = c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClosedCurve"]
+    m1["RationalPointTerms"]
+    m2["Main"]
+    m3["Products"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ProductDecomposition.ClosedCurve](ClosedCurve.lean) · [ProductDecomposition.RationalPointTerms](RationalPointTerms.lean) · [ProductDecomposition.Main](Main.lean) · [UnramifiedCorrespondence.Products](../../Assembly/UnramifiedCorrespondence/Products.lean)
 
 ## Files here
 
@@ -64,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [ProductDecomposition/Main](Main.lean) → [UnramifiedCorrespondence/Products](../../Assembly/UnramifiedCorrespondence/Products.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

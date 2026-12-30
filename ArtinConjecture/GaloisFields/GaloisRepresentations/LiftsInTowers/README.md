@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Lifts/T
 
 [LiftsInTowers/Main](Main.lean) → [Lifts/ThreeStatements](../../Assembly/Lifts/ThreeStatements.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L5) at line 5
+## Statement of `mem_gal`
 
-~~~lean
-theorem z_pre2_holds : ArtinGalois.AutomorphyLiftingGlobalData.LargeFieldChoiceOfConjugation := by
-~~~
+In this directory, [LiftsInTowers.AdmissibleField](AdmissibleField.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HodgeTateTransfer.lean](HodgeTateTransfer.lean#L17) at line 17
+- $\lbrace k : \mathsf{Fld} \rbrace$
 
-~~~lean
-theorem ht_move {n : ℕ} {p : ℕ} [Fact p.Prime] {H H' : Subgroup (Γ p)} {ρ ρ' : LocalGaloisMatrixFunction p n} (X : GL (Fin n) (PadicAlgClosure p))
-~~~
+- $\lbrace g : \mathsf{AbsGaloisRat} \rbrace$
+
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace k \leftrightarrow \forall x \in k , g \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_gal
+    {k : Fld}
+    {g : AbsGaloisRat} :
+    g ∈ Gal k ↔ ∀ x ∈ k, g x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CoefficientExtension"]
+    m1["AdmissibleField"]
+    m2["PlaceRepresentatives"]
+    m3["ComplexConjugation"]
+    m4["QuadraticCompositum"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LiftsInTowers.CoefficientExtension](CoefficientExtension.lean) · [LiftsInTowers.AdmissibleField](AdmissibleField.lean) · [LiftingTower.PlaceRepresentatives](../LiftingTower/PlaceRepresentatives.lean) · [PolarisedLifts.ComplexConjugation](../PolarisedLifts/ComplexConjugation.lean) · [LiftsInTowers.QuadraticCompositum](QuadraticCompositum.lean)
 
 ## Files here
 
@@ -78,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 3 | [LiftsInTowers/Main](Main.lean) → [Lifts/FirstStatement](../../Assembly/Lifts/FirstStatement.lean) |
 | GaloisCohomology | 1 | [LiftsInTowers/HodgeTateTransfer](HodgeTateTransfer.lean) → [SelmerVanishing/CrystallineAboveP](../../GaloisCohomology/SelmerVanishing/CrystallineAboveP.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

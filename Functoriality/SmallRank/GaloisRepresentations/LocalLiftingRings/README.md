@@ -16,17 +16,49 @@ One exit from this directory is [AnalyticCurves](AnalyticCurves.lean), imported 
 
 [LocalLiftingRings/AnalyticCurves](AnalyticCurves.lean) → [DelignePurity/TraceDuality](../../../../Reciprocity/AllWeights/EtaleCohomology/DelignePurity/TraceDuality.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AnalyticCurves.lean](AnalyticCurves.lean#L1191) at line 1191
+## Statement of `Conn.red_eq`
 
-~~~lean
-theorem _root_.LocalLiftingRing.p72 (hK : Kummer) (hc : T.Curve) (ra : T.RegAlg) : T.LiftsConnectAwayFromEll := by
-~~~
+In this directory, [LocalLiftingRings.TameRelation](TameRelation.lean#L659) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L523) at line 523
+- $( h : \mathsf{Conn} \thinspace H \thinspace S \thinspace \rho_{1} \thinspace \rho_{2} )$
 
-~~~lean
-theorem _root_.LocalLiftingRing.tm : T.Tm := by
-~~~
+The conclusion is
+
+$$
+\forall g \in H , \mathsf{red} \thinspace \rho_{2} \thinspace g = \mathsf{red} \thinspace \rho_{1} \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma Conn.red_eq
+    (h : Conn H S ρ₁ ρ₂) :
+    ∀ g ∈ H, red ρ₂ g = red ρ₁ g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["TameRelation"]
+    m2["SteinbergLocus"]
+    m3["KroneckerProduct"]
+    m4["RegularFunctions"]
+    m5["InertialType"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalLiftingRings.Statement](Statement.lean) · [LocalLiftingRings.TameRelation](TameRelation.lean) · [LiftingRings.SteinbergLocus](../LiftingRings/SteinbergLocus.lean) · [TensorProductLifting.KroneckerProduct](../TensorProductLifting/KroneckerProduct.lean) · [LocalLiftingRings.RegularFunctions](RegularFunctions.lean) · [LocalLiftingRings.InertialType](InertialType.lean)
 
 ## Files here
 
@@ -68,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeckeAlgebras | 12 | [LocalLiftingRings/Statement](Statement.lean) → [TaylorWilesSystems/AbstractAutomorphicData](../../HeckeAlgebras/TaylorWilesSystems/AbstractAutomorphicData.lean) |
 | PadicHodgeTheory | 11 | [LocalLiftingRings/AnalyticCurves](AnalyticCurves.lean) → [PotentialDiagonalisability/Main](../../PadicHodgeTheory/PotentialDiagonalisability/Main.lean) |
 | AutomorphicForms | 10 | [LocalLiftingRings/Defs](Defs.lean) → [Definitions/AttachedGaloisRepresentations](../../AutomorphicForms/Definitions/AttachedGaloisRepresentations.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

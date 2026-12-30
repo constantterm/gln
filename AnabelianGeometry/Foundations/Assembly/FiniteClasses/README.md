@@ -16,17 +16,49 @@ One exit from this directory is [Family](Family.lean), imported by [FundamentalG
 
 [FiniteClasses/Family](Family.lean) → [MultiplicityOneTower/LevelsAndTraceFunctions](../../FundamentalGroups/MultiplicityOneTower/LevelsAndTraceFunctions.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Family.lean](Family.lean#L37) at line 37
+## Statement of `lim_holds`
 
-~~~lean
-theorem block6 (h0 : FiniteClassesAtLevelZero) (hl : PrimeCharFamilyLimitStatement) (hb : LargeSetsProperty) (hf : AuxiliaryStatementSeventeen) (F : Fam) (hF : PrimeCharFamilyHypotheses F)
-~~~
+In this directory, [FiniteClasses.LimitsAndFiniteness](LimitsAndFiniteness.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AbstractFrame.lean](AbstractFrame.lean#L40) at line 40
+- $( \mathsf{hLay} : \mathsf{LimitLayers} . \mathsf{AllLimitLayers} )$
 
-~~~lean
-theorem block (h : Leaves F) :
-~~~
+Here $\mathbf{N1}$ denotes `PrimeCharFamilyLimitStatement`.
+
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lim_holds
+    (hLay : LimitLayers.AllLimitLayers) :
+    PrimeCharFamilyLimitStatement
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Family"]
+    m1["LimitsAndFiniteness"]
+    m2["FromGeneratorBound"]
+    m3["DataTransfer"]
+    m4["BackAndForth"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FiniteClasses.Family](Family.lean) · [FiniteClasses.LimitsAndFiniteness](LimitsAndFiniteness.lean) · [LevelZeroFiniteness.FromGeneratorBound](../../FundamentalGroups/LevelZeroFiniteness/FromGeneratorBound.lean) · [UltraproductLimits.DataTransfer](../../Families/UltraproductLimits/DataTransfer.lean) · [FiniteClasses.BackAndForth](BackAndForth.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Statements | 2 | [FiniteClasses/Family](Family.lean) → [MarkedCurves/DefinableZeros](../../Statements/MarkedCurves/DefinableZeros.lean) |
 | FieldTheory | 1 | [FiniteClasses/Family](Family.lean) → [CountableModels/LiftingStatement](../../FieldTheory/CountableModels/LiftingStatement.lean) |
 | ModuliSpaces | 1 | [FiniteClasses/Family](Family.lean) → [LabelledCurves/RigidRange](../../ModuliSpaces/LabelledCurves/RigidRange.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

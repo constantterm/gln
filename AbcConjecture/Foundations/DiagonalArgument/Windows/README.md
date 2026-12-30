@@ -16,17 +16,56 @@ One exit from this directory is [PieceSystems](PieceSystems.lean), imported by [
 
 [Windows/PieceSystems](PieceSystems.lean) → [Diagonalization/SplittingLevel](../Diagonalization/SplittingLevel.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PieceSystems.lean](PieceSystems.lean#L91) at line 91
+## Statement of `nth_eq`
 
-~~~lean
-theorem windows {l a a' kb I n₀ k σ₁ J M γ : ℕ} {𝓜 : WordOperationMenu l} {P : SplittingParameters} (e : ∀ k, 𝓜.Ar k ↪ Fin (a' + 1))
-~~~
+In this directory, [Windows.ComputedFunctions](ComputedFunctions.lean#L93) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ComputedFunctions.lean](ComputedFunctions.lean#L123) at line 123
+- $\lbrace J : \mathsf{Type} \rbrace$
 
-~~~lean
-lemma ind_eq_one' (p : Prop) : ((ind p : F) = 1) = p := propext (eq_ind.1 rfl)
-~~~
+- $[ \mathsf{Fintype} \thinspace J ]$
+
+- $\lbrace S : J \to \mathsf{Prop} \rbrace$
+
+- $\lbrace i \thinspace j \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{nth} \thinspace S \thinspace i = \mathsf{some} \thinspace j \leftrightarrow S \thinspace j \land \mathsf{rk} \thinspace S \thinspace j = i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma nth_eq
+    {J : Type}
+    [Fintype J]
+    {S : J → Prop}
+    {i j} :
+    nth S i = some j ↔ S j ∧ rk S j = i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IndexFunctions"]
+    m1["ComputedFunctions"]
+    m2["Evaluator"]
+    m3["Control"]
+    m4["Packing"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Splitting.IndexFunctions](../Splitting/IndexFunctions.lean) · [Windows.ComputedFunctions](ComputedFunctions.lean) · [Windows.Evaluator](Evaluator.lean) · [Evaluator.Control](Evaluator/Control.lean) · [PieceSystems.Packing](PieceSystems/Packing.lean)
 
 ## Subdirectories
 
@@ -61,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Diagonalization | 4 | [Windows/PieceSystems](PieceSystems.lean) → [Diagonalization/SplittingLevel](../Diagonalization/SplittingLevel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

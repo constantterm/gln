@@ -16,17 +16,49 @@ One exit from this directory is [OperatorChains](OperatorChains.lean), imported 
 
 [IwahoriCells/OperatorChains](OperatorChains.lean) → [PatchedFunctors/OperatorActionUniqueness](../../Families/PatchedFunctors/OperatorActionUniqueness.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OperatorChains.lean](OperatorChains.lean#L903) at line 903
+## Statement of `red_mem_parahoricOpen_iff`
 
-~~~lean
-theorem stA4 (Λ : Type) [CommRing Λ] {l k : ℕ} [Coef Λ l k] (h : NearbyCycleOperatorFacts Λ l) (h1 : StA1 Λ l) (h2 : AnnihilationTransfer Λ l)
-~~~
+In this directory, [IwahoriCells.ReducedCountTransport](ReducedCountTransport.lean#L178) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CornerCell.lean](CornerCell.lean#L1406) at line 1406
+- $( y : w . \mathsf{XP} . \mathsf{Pt} )$
 
-~~~lean
-theorem cellOpen_le_preimage_parahoricOpen (hmd : ModelProperties Λ l) [CharZero K] (hl : IsUnit (l : O)) (hL : LiftP O K)
-~~~
+The conclusion is
+
+$$
+y . \mathsf{red} . \mathsf{pt} \in w . \mathsf{YP} \leftrightarrow y \notin w . \mathsf{tN}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem red_mem_parahoricOpen_iff
+    (y : w.XP.Pt) :
+    y.red.pt ∈ w.YP ↔ y ∉ w.tN
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CornerCell"]
+    m1["ReducedCountTransport"]
+    m2["IwahoriModelModification"]
+    m3["ModelsAndPoints"]
+    m4["CellFiltration"]
+    m5["KernelRelation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[IwahoriCells.CornerCell](CornerCell.lean) · [IwahoriCells.ReducedCountTransport](ReducedCountTransport.lean) · [IwahoriCells.IwahoriModelModification](IwahoriModelModification.lean) · [NearbyCycleOperators.ModelsAndPoints](../NearbyCycleOperators/ModelsAndPoints.lean) · [EichlerShimura.CellFiltration](../EichlerShimura/CellFiltration.lean) · [Correspondences.KernelRelation](../Correspondences/KernelRelation.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MiddleDegreeVanishing | 5 | [IwahoriCells/CornerCell](CornerCell.lean) → [MiddleDegreeVanishing/EndStatementAssembly](../MiddleDegreeVanishing/EndStatementAssembly.lean) |
 | Correspondences | 3 | [IwahoriCells/CornerCell](CornerCell.lean) → [Correspondences/KernelRelation](../Correspondences/KernelRelation.lean) |
 | Families | 1 | [IwahoriCells/OperatorChains](OperatorChains.lean) → [PatchedFunctors/OperatorActionUniqueness](../../Families/PatchedFunctors/OperatorActionUniqueness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

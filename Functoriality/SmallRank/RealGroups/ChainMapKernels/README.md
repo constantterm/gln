@@ -16,17 +16,47 @@ One exit from this directory is [Convolution](Convolution.lean), imported by [Tr
 
 [ChainMapKernels/Convolution](Convolution.lean) → [TwistedAssembly/Main](../../TraceFormula/TwistedAssembly/Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Convolution.lean](Convolution.lean#L1562) at line 1562
+## Statement of `ioL_single`
 
-~~~lean
-theorem continuousPolarCoordinates_holds : ∀ N, ContinuousPolarCoordinates N := fun N =>
-~~~
+In this directory, [ChainMapKernels.FockAlgebra](FockAlgebra.lean#L336) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WignerHomotopy.lean](WignerHomotopy.lean#L427) at line 427
+- $( i : \iota )$
 
-~~~lean
-theorem JJ_gel_eq_neg_one_pow_smul (h r : Bool) (n : ℕ) (k : SmoothCompactKernels N δ) {c : CochainIndex N δ → π.E} (hc : ∀ q, c q ∈ SmoothVectorEstimates.SmoothVectors₄ (SymmetricComplexGL N) π) (p) :
-~~~
+The conclusion is
+
+$$
+\mathsf{ioL} \thinspace ( \mathsf{Pi} . \mathsf{single} \thinspace i \thinspace 1 : \iota \to \mathbb{R} ) = \mathsf{io} \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ioL_single
+    (i : ι) :
+    ioL (Pi.single i 1 : ι → ℝ) = io i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Differentials"]
+    m1["FockAlgebra"]
+    m2["ConeHomotopy"]
+    m3["Main"]
+    m4["Convolution"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[EulerPoincareKernels.Differentials](../EulerPoincareKernels/Differentials.lean) · [ChainMapKernels.FockAlgebra](FockAlgebra.lean) · [EulerPoincareKernels.ConeHomotopy](../EulerPoincareKernels/ConeHomotopy.lean) · [TwistedAssembly.Main](../../TraceFormula/TwistedAssembly/Main.lean) · [ChainMapKernels.Convolution](Convolution.lean)
 
 ## Files here
 
@@ -69,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TwistedConstantTerm | 9 | [ChainMapKernels/ConstantTerm](ConstantTerm.lean) → [TwistedConstantTerm/Bounds](../TwistedConstantTerm/Bounds.lean) |
 | EulerPoincareKernels | 5 | [ChainMapKernels/Convolution](Convolution.lean) → [EulerPoincareKernels/ConeHomotopy](../EulerPoincareKernels/ConeHomotopy.lean) |
 | ArtinConjecture | 1 | [ChainMapKernels/Convolution](Convolution.lean) → [KoszulComplexModel/LeviDerivative](../../../../ArtinConjecture/AllFieldsProofs/LieTheory/KoszulComplexModel/LeviDerivative.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

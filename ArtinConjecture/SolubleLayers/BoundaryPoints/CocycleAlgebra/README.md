@@ -16,17 +16,46 @@ One exit from this directory is [Values](Values.lean), imported by [SolubleLayer
 
 [CocycleAlgebra/Values](Values.lean) → [BoundaryPoints/Twist](../Twist.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Values.lean](Values.lean#L233) at line 233
+## Statement of `Eig.mem_poly`
 
-~~~lean
-theorem dotProduct_cocycle_mul_eq_add (ha : a ∈ Z1 ρ R) (ℓ : ν → R) (φ : G) {h : G} (hh : h ∈ Φ.H) :
-~~~
+In this directory, [CocycleAlgebra.CosetValues](CosetValues.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CosetValues.lean](CosetValues.lean#L118) at line 118
+- $\lbrace F : G \to \kappa \rbrace$
 
-~~~lean
-theorem exists_forall_ne_zero [H.Normal] (hz : z ≠ 0) (hf : ¬ IsOfFinOrder z) {ι : Type} (s : Finset ι)
-~~~
+- $( h : \mathsf{Eig} \thinspace H \thinspace \sigma \thinspace z \thinspace F )$
+
+The conclusion is
+
+$$
+F \in \mathsf{Poly} \thinspace H \thinspace \sigma \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Eig.mem_poly
+    {F : G → κ}
+    (h : Eig H σ z F) :
+    F ∈ Poly H σ z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CosetValues"]
+    m1["Values"]
+    m2["Twist"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[CocycleAlgebra.CosetValues](CosetValues.lean) · [CocycleAlgebra.Values](Values.lean) · [BoundaryPoints.Twist](../Twist.lean)
 
 ## Files here
 
@@ -53,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Twist.lean | 1 | [CocycleAlgebra/Values](Values.lean) → [BoundaryPoints/Twist](../Twist.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

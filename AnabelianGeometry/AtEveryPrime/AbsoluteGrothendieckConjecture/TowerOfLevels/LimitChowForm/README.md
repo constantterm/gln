@@ -16,17 +16,56 @@ One exit from this directory is [Hyperplanes](Hyperplanes.lean), imported by [We
 
 [LimitChowForm/Hyperplanes](Hyperplanes.lean) → [CrossedProducts/Notation](../../WeakMarkings/CrossedProducts/Notation.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Hyperplanes.lean](Hyperplanes.lean#L58) at line 58
+## Statement of `limitPointProperties_holds₇_atEveryPrime`
 
-~~~lean
-theorem visible_dim_one_and_visible_of_spec_atEveryPrime (hI : InAtEveryPrime p) (hG : G0AtEveryPrime X) (Φ : FamAtEveryPrime A) (l t : ℕ) (y : Φ.J l → Φ.C l) (hy : (Φ.zt t l).IsVisible₂ y) :
-~~~
+In this directory, [LimitChowForm.Main](Main.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ChowSplitting.lean](ChowSplitting.lean#L40) at line 40
+- $( \mathsf{hI} : \mathsf{InAtEveryPrime} \thinspace p )$
 
-~~~lean
-theorem exists_chowForm_splitting_on_hyperplanes_atEveryPrime (hI : InAtEveryPrime p) {X : CtxAtEveryPrime p} (hG : G0AtEveryPrime X) (M : L0.ModAtEveryPrime X) (z : PtAtEveryPrime M) (hM : M.IsFull) (h…
-~~~
+- $( \mathsf{hDec} : \mathbf{N1} \thinspace p )$
+
+- $( \mathsf{hNL} : \mathbf{N2} \thinspace p )$
+
+- $( \mathsf{hB0} : \mathbf{N3} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `WeightZeroOneDecompositionAtEveryPrime`, $\mathbf{N2}$ denotes `LevelMatricesCocycleAtEveryPrime`, $\mathbf{N3}$ denotes `AncestorLimitsBaseLevelAtEveryPrime`, $\mathbf{N4}$ denotes `LimitPointPropertiesAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N4} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem limitPointProperties_holds₇_atEveryPrime
+    (hI : InAtEveryPrime p)
+    (hDec : WeightZeroOneDecompositionAtEveryPrime p)
+    (hNL : LevelMatricesCocycleAtEveryPrime p)
+    (hB0 : AncestorLimitsBaseLevelAtEveryPrime p) :
+    LimitPointPropertiesAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LinearIndependence"]
+    m1["AtEveryPrime.AbsoluteGrothendieck<br/>Conjecture.TowerOfLevels.LimitChowForm.Main"]
+    m2["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.TowerOfLevels.LimitChowForm.Main"]
+    m3["Results"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LimitChowForm.LinearIndependence](LinearIndependence.lean) · [LimitChowForm.Main](Main.lean) · [LimitChowForm.Main](../../../../AbsoluteGrothendieckConjecture/TowerOfLevels/LimitChowForm/Main.lean) · [TowerOfLevels.Results](../Results.lean)
 
 ## Files here
 
@@ -67,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NonsplitLocalTheorem | 2 | [LimitChowForm/ChowSplitting](ChowSplitting.lean) → [NonsplitLocalTheorem/Notation](../../NonsplitLocalTheorem/Notation.lean) |
 | WeakMarkings | 2 | [LimitChowForm/ChowSplitting](ChowSplitting.lean) → [CrossedProducts/Notation](../../WeakMarkings/CrossedProducts/Notation.lean) |
 | Results.lean | 1 | [LimitChowForm/Main](Main.lean) → [TowerOfLevels/Results](../Results.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

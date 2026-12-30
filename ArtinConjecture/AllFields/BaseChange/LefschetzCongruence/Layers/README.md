@@ -16,17 +16,48 @@ One exit from this directory is [LayerZeroTrace](LayerZeroTrace.lean), imported 
 
 [Layers/LayerZeroTrace](LayerZeroTrace.lean) → [Lefschetz/LayerCongruence](../Lefschetz/LayerCongruence.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LayerZeroTrace.lean](LayerZeroTrace.lean#L68) at line 68
+## Statement of `Maps.exists_gen`
 
-~~~lean
-theorem exists_trace (ν : Λ →* Γ) (ne : I ≠ ⊤) (reg : Reg I p) (fin : maximalIdeal _ ≤ (I ⊔ .span {(p : Iwasawa W Γ)}).radical) :
-~~~
+In this directory, [Layers.DirectLimit](DirectLimit.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SmoothFunctions.lean](SmoothFunctions.lean#L185) at line 185
+- $( h : \mathsf{Maps} \thinspace K \thinspace c )$
 
-~~~lean
-theorem artinian : IsArtinian (Iwasawa W Γ) E := by
-~~~
+- $( x : \mathsf{Lim} \thinspace K \thinspace c )$
+
+The conclusion is
+
+$$
+\exists m \thinspace a , x = \mathsf{cls} \thinspace ( \mathsf{gen} \thinspace m \thinspace a )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Maps.exists_gen
+    (h : Maps K c)
+    (x : Lim K c) :
+    ∃ m a, x = cls (gen m a)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Tor"]
+    m1["DirectLimit"]
+    m2["Torus"]
+    m3["LocalCohomology"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Layers.Tor](Tor.lean) · [Layers.DirectLimit](DirectLimit.lean) · [Layers.Torus](Torus.lean) · [Lefschetz.LocalCohomology](../Lefschetz/LocalCohomology.lean)
 
 ## Files here
 
@@ -63,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GammaSpaces | 1 | [Layers/SmoothFunctions](SmoothFunctions.lean) → [LadderLimits/SmoothFunctions](../../../GammaSpaces/LadderLimits/SmoothFunctions.lean) |
 | Lifts | 1 | [Layers/ChangeOfCoefficients](ChangeOfCoefficients.lean) → [IwasawaQuotients/Coordinates](../../../Lifts/IwasawaQuotients/Coordinates.lean) |
 | SphereSpectrum | 1 | [Layers/SmoothFunctions](SmoothFunctions.lean) → [PatchedLimit/FlatCoefficients](../../../SphereSpectrum/PatchedLimit/FlatCoefficients.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

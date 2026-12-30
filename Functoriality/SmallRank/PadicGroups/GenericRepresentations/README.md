@@ -16,17 +16,52 @@ One exit from this directory is [GelfandKazhdan](GelfandKazhdan.lean), imported 
 
 [GenericRepresentations/GelfandKazhdan](GelfandKazhdan.lean) → [Conjugates/Main](../../../../Reciprocity/LocalLanglands/Conjugates/Main.lean) → [RankTwo/ClozelConjugation](../../../../GaussianModel/RankTwo/ClozelConjugation.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GelfandKazhdan.lean](GelfandKazhdan.lean#L143) at line 143
+## Statement of `gen_tw`
 
-~~~lean
-theorem gk (W : WeilGroupTheorems) (P : LocalLanglandsGL) (Z : ZelevinskySegmentProducts) (Z3 : ZelevinskySquareIntegrable) (Z7 : ZelevinskyGenericUnlinked) : GK := fun x n ρ ρ' h e => by
-~~~
+In this directory, [GenericRepresentations.ShalikaGenericity](ShalikaGenericity.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ShalikaGenericity.lean](ShalikaGenericity.lean#L123) at line 123
+- $\lbrace \rho : \mathsf{Rp} \thinspace ( \mathsf{GLv} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace v ) \rbrace$
 
-~~~lean
-theorem shalika_cuspidalComponentsGeneric_of_zelevinsky (W : WeilGroupTheorems) (Z7 : ZelevinskyGenericUnlinked) (I : T.Inv) (S : T.Cusps) (C : T.Cmp) (L : T.LocalComponentsAdmissible) : ShalikaCuspidal…
-~~~
+- $\lbrace z \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{Generic} \thinspace ( \rho . \mathsf{tw} \thinspace z ) \thinspace \psi \leftrightarrow \mathsf{Generic} \thinspace \rho \thinspace \psi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gen_tw
+    {ρ : Rp (GLv (Fin n) v)}
+    {z} :
+    Generic (ρ.tw z) ψ ↔ Generic ρ ψ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdelicGroup"]
+    m1["ShalikaGenericity"]
+    m2["Twists"]
+    m3["ProductFormulaRings"]
+    m4["Langlands<br/>SubrepresentationModels"]
+    m5["ChevalleyReplicas"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CuspidalBasics.AdelicGroup](../../AutomorphicForms/CuspidalBasics/AdelicGroup.lean) · [GenericRepresentations.ShalikaGenericity](ShalikaGenericity.lean) · [LocalLanglands.Twists](../LocalLanglands/Twists.lean) · [ReductionTheory.ProductFormulaRings](../../Adeles/ReductionTheory/ProductFormulaRings.lean) · [Rationality.LanglandsSubrepresentationModels](../../../../Results/AllFields/Rationality/LanglandsSubrepresentationModels.lean) · [Replicas.ChevalleyReplicas](../../Algebra/Replicas/ChevalleyReplicas.lean)
 
 ## Files here
 
@@ -63,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BernsteinZelevinsky | 3 | [GenericRepresentations/GelfandKazhdan](GelfandKazhdan.lean) → [BernsteinZelevinsky/WhittakerHeredity](../BernsteinZelevinsky/WhittakerHeredity.lean) |
 | GaloisRepresentations | 2 | [GenericRepresentations/CasselmanUnramified](CasselmanUnramified.lean) → [RankOne/ParameterOperations](../../GaloisRepresentations/RankOne/ParameterOperations.lean) |
 | LocalLanglandsRankOne | 2 | [GenericRepresentations/CasselmanUnramified](CasselmanUnramified.lean) → [LocalLanglandsRankOne/PrincipalSeriesHecke](../LocalLanglandsRankOne/PrincipalSeriesHecke.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

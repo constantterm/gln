@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [CompleteCurvesLo
 
 [CommutatorClass/Main](Main.lean) → [ClosedSurfaceGroups/Main](../Main.lean) → … 6 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `exists_mem_ab_eq_of_lattice_atEveryPrime`
 
-~~~lean
-theorem commutator_class_moved₂_atEveryPrime (p : ℕ) [Fact p.Prime] : I_Of_atEveryPrime p := by
-~~~
+In this directory, [CommutatorClass.CongruenceSubgroups](CongruenceSubgroups.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CongruenceSubgroups.lean](CongruenceSubgroups.lean#L78) at line 78
+- $( a : M . B )$
 
-~~~lean
-theorem exists_closed_surface_presentation_atEveryPrime (hcu : ClosedSurfaceClasses.L0.CuspStatementAtEveryPrime p) : ∃ (g : ℕ) (s : ProPSurfaceGroupDuality.Gen g 0 → M.V), ProPSurfaceGroupDuality.Pres …
-~~~
+The conclusion is
+
+$$
+\exists v \in M . V , M . \mathsf{ab} \thinspace v = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_ab_eq_of_lattice_atEveryPrime
+    (a : M.B) :
+    ∃ v ∈ M.V, M.ab v = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PairOfClosedGroup"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.CompleteCurvesLocal<br/>Theorem.ClosedSurfaceGroups.CommutatorClass.CongruenceSubgroups"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurves<br/>LocalTheorem.ClosedSurfaceGroups.CommutatorClass.CongruenceSubgroups"]
+    m3["Notation"]
+    m4["CommutatorClass.<br/>IndependentCommutator"]
+    m5["AbelRelation.<br/>IndependentCommutator"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ClosedSurfaceGroups.PairOfClosedGroup](../PairOfClosedGroup.lean) · [CommutatorClass.CongruenceSubgroups](CongruenceSubgroups.lean) · [CommutatorClass.CongruenceSubgroups](../../../../../AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/ClosedSurfaceGroups/CommutatorClass/CongruenceSubgroups.lean) · [Statements.Notation](../TowerOfLevels/Statements/Notation.lean) · [CommutatorClass.IndependentCommutator](IndependentCommutator.lean) · [AbelRelation.IndependentCommutator](../../../HomologyCharacter/ClosedSurfaceGroups/AbelRelation/IndependentCommutator.lean)
 
 ## Files here
 
@@ -57,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | HomologyCharacter | 1 | [CommutatorClass/CongruenceSubgroups](CongruenceSubgroups.lean) → [AbelRelation/IndependentCommutator](../../../HomologyCharacter/ClosedSurfaceGroups/AbelRelation/IndependentCommutator.lean) |
 | Main.lean | 1 | [CommutatorClass/Main](Main.lean) → [ClosedSurfaceGroups/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

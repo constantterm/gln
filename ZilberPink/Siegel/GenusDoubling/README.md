@@ -16,17 +16,50 @@ One exit from this directory is [QuarticRelation](QuarticRelation.lean), importe
 
 [GenusDoubling/QuarticRelation](QuarticRelation.lean) → [UniformBounds/Integrality](../../SiegelEffective/UniformBounds/Integrality.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [QuarticRelation.lean](QuarticRelation.lean#L127) at line 127
+## Statement of `emb_inj`
 
-~~~lean
-theorem quarticRelationSystem_holds : SiegelNullsSystem := by
-~~~
+In this directory, [GenusDoubling.Doubling](Doubling.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DistinctEmbeddings.lean](DistinctEmbeddings.lean#L89) at line 89
+- $\lbrace i \thinspace j : \mathsf{Bool} \rbrace$
 
-~~~lean
-theorem autFixesOfCongruent_of (smk : MarkingOfThetaConjugate) (sys : SiegelNullsSystem) (hsu : ThetaSystemHouseBound) (aut : F.ComplexAutomorphismExtension₂) : AutFixesOfCongruent := by
-~~~
+- $\lbrace a \thinspace b : \mathsf{Fin} \thinspace g \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{emb} \thinspace i \thinspace a = \mathsf{emb} \thinspace j \thinspace b \leftrightarrow i = j \land a = b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem emb_inj
+    {i j : Bool}
+    {a b : Fin g} :
+    emb i a = emb j b ↔ i = j ∧ a = b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PunctureStatements"]
+    m1["Doubling"]
+    m2["FamilyOfPairs"]
+    m3["Geometry"]
+    m4["ModelCovering"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[HeightBound.PunctureStatements](../HeightBound/PunctureStatements.lean) · [GenusDoubling.Doubling](Doubling.lean) · [GenusDoubling.FamilyOfPairs](FamilyOfPairs.lean) · [GenericPoint.Geometry](../HeightBound/GenericPoint/Geometry.lean) · [Orbits.ModelCovering](../HeightBound/Orbits/ModelCovering.lean)
 
 ## Files here
 
@@ -61,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [GenusDoubling/DistinctEmbeddings](DistinctEmbeddings.lean) → [Assembly/Main](../Assembly/Main.lean) |
 | HeightBound | 1 | [GenusDoubling/FamilyOfPairs](FamilyOfPairs.lean) → [GenericPoint/Geometry](../HeightBound/GenericPoint/Geometry.lean) |
 | SiegelEffective | 1 | [GenusDoubling/QuarticRelation](QuarticRelation.lean) → [UniformBounds/Integrality](../../SiegelEffective/UniformBounds/Integrality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

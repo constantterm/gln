@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [PrimitiveElementCovering/Main](Main.lean) → [FundamentalGroupGenerators/Main](../Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `aeval_mul_eq_ev_qf`
 
-~~~lean
-theorem ps_ps : PrimitiveElementGivesCovering := by
-~~~
+In this directory, [PrimitiveElementCovering.PointFromRoot](PointFromRoot.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Transitivity.lean](Transitivity.lean#L31) at line 31
+- $( h : \mathsf{Prim} \thinspace \rho \thinspace x \thinspace y \thinspace F \thinspace \Delta )$
 
-~~~lean
-theorem ps_trans (h : Prim ρ x y F Δ) (P Q : R →ₐ[ℂ] ℂ) (hPQ : P x = Q x)
-~~~
+- $( f : R )$
+
+The conclusion is
+
+$$
+\mathsf{aeval} \thinspace x \thinspace \Delta \cdot f = \mathsf{ev} \thinspace x \thinspace y \thinspace ( \mathsf{qf} \thinspace h \thinspace f )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem aeval_mul_eq_ev_qf
+    (h : Prim ρ x y F Δ)
+    (f : R) :
+    aeval x Δ * f = ev x y (qf h f)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["PointFromRoot"]
+    m2["Transitivity"]
+    m3["LocalSections"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[PrimitiveElementCovering.Basic](Basic.lean) · [PrimitiveElementCovering.PointFromRoot](PointFromRoot.lean) · [PrimitiveElementCovering.Transitivity](Transitivity.lean) · [PrimitiveElementCovering.LocalSections](LocalSections.lean)
 
 ## Files here
 
@@ -57,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [PrimitiveElementCovering/Main](Main.lean) → [FundamentalGroupGenerators/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

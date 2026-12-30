@@ -16,11 +16,45 @@ One exit from this directory is [DisjointUnion](DisjointUnion.lean), imported by
 
 [ChartTensorProduct/DisjointUnion](DisjointUnion.lean) → [PatchedComplexes/Chart](../../../AllFields/EveryField/PatchedComplexes/Chart.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DisjointUnion.lean](DisjointUnion.lean#L412) at line 412
+## Statement of `Cut.le₁`
 
-~~~lean
-theorem split {κ κ' : Type} (f : κ → ι) (f' : κ' → ι) (cov : ∀ j, j ∈ Set.range f ∨ j ∈ Set.range f')
-~~~
+In this directory, [ChartTensorProduct.DisjointUnion](DisjointUnion.lean#L64) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( c : \mathsf{Cut} \thinspace J \thinspace J_{1} \thinspace J_{2} )$
+
+The conclusion is
+
+$$
+J \le J_{1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Cut.le₁
+    (c : Cut J J₁ J₂) :
+    J ≤ J₁
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ChartDefs"]
+    m1["DisjointUnion"]
+    m2["PermutationModules"]
+    m3["Chart"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[PatchedComplexes.ChartDefs](../../../AllFields/EveryField/PatchedComplexes/ChartDefs.lean) · [ChartTensorProduct.DisjointUnion](DisjointUnion.lean) · [IwahoriLevel.PermutationModules](../../../AllFields/IwahoriLevel/PermutationModules.lean) · [PatchedComplexes.Chart](../../../AllFields/EveryField/PatchedComplexes/Chart.lean)
 
 ## Files here
 
@@ -45,5 +79,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [ChartTensorProduct/DisjointUnion](DisjointUnion.lean) → [PatchedComplexes/Chart](../../../AllFields/EveryField/PatchedComplexes/Chart.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

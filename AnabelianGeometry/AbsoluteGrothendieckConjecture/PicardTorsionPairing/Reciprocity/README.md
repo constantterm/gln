@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [PadicSection/Ind
 
 [Reciprocity/Main](Main.lean) → [Index/TateBound](../../../PadicSection/Index/TateBound.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L54) at line 54
+## Statement of `eq_single_of_nonneg_of_deg_eq_one`
 
-~~~lean
-theorem reciprocity_of_norm : Nrm_Cut → WeilReciprocity₃ := fun hN k _ _ X f g D E hf hg hDE => by
-~~~
+In this directory, [Reciprocity.RationalFunctionFieldPlaces](RationalFunctionFieldPlaces.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProjectiveLine.lean](ProjectiveLine.lean#L12) at line 12
+- $\lbrace D : \mathsf{Dv} \thinspace k \thinspace F \rbrace$
 
-~~~lean
-theorem weil_reciprocity_projective_line {t h : F} (ht : Transcendental k t) (hT : k⟮t⟯ = ⊤) (h0 : h ≠ 0)
-~~~
+- $( \mathsf{h0} : \forall V : \mathsf{Place} \thinspace k \thinspace F , 0 \le D \thinspace V )$
+
+- $( \mathsf{h1} : \mathsf{deg} \thinspace D = 1 )$
+
+The conclusion is
+
+$$
+\exists Q : \mathsf{Place} \thinspace k \thinspace F , D = \mathsf{Finsupp} . \mathsf{single} \thinspace Q \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_single_of_nonneg_of_deg_eq_one
+    {D : Dv k F}
+    (h0 : ∀ V : Place k F, 0 ≤ D V)
+    (h1 : deg D = 1) :
+    ∃ Q : Place k F, D = Finsupp.single Q 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FunctionValues"]
+    m1["RationalFunction<br/>FieldPlaces"]
+    m2["ProjectiveLine"]
+    m3["ValuesAndMovingDivisors"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[PicardTorsionPairing.FunctionValues](../FunctionValues.lean) · [Reciprocity.RationalFunctionFieldPlaces](RationalFunctionFieldPlaces.lean) · [Reciprocity.ProjectiveLine](ProjectiveLine.lean) · [FunctionFieldMaps.ValuesAndMovingDivisors](../FunctionFieldMaps/ValuesAndMovingDivisors.lean) · [Reciprocity.Main](Main.lean)
 
 ## Files here
 
@@ -53,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PadicSection | 1 | [Reciprocity/Main](Main.lean) → [Index/TateBound](../../../PadicSection/Index/TateBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

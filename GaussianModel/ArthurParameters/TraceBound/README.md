@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [GaussianModel/Ar
 
 [TraceBound/Main](Main.lean) → [ArthurParameters/Main](../Main.lean) → [Results/Beyond](../../../Results/Beyond.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L75) at line 75
+## Statement of `near_iff`
 
-~~~lean
-theorem arthur (change : G.BaseChange) : G.Arthur := by
-~~~
+In this directory, [TraceBound.RationalChambers](RationalChambers.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Eigenforms.lean](Eigenforms.lean#L17) at line 17
+- $\lbrace g : G . \mathsf{points} \thinspace K \rbrace$
 
-~~~lean
-theorem exists_eigenform [Nonempty ι] {l} (hl : ∀ i ε, bundle ε (sides 𝔊 D h i).F.lam = l (Satake.walk (half D i) ε.1)) {x : ∀ i, Mat (half D i) (half D i)}
-~~~
+- $\lbrace y : \mathsf{Chamber} \thinspace G \thinspace D \rbrace$
+
+Here $\mathbf{N1}$ denotes `rationalAffineRootSL2`.
+
+The conclusion is
+
+$$
+\mathsf{Near} \thinspace s \thinspace g \thinspace y \leftrightarrow \exists h , y = \uparrow ( g \cdot \mathbf{N1} \thinspace G \thinspace D \thinspace s \thinspace h )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem near_iff
+    {g : G.points K}
+    {y : Chamber G D} :
+    Near s g y ↔ ∃ h, y = ↑(g * rationalAffineRootSL2 G D s h)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LatticeCount"]
+    m1["RationalChambers"]
+    m2["Defs"]
+    m3["CycleTests"]
+    m4["ChamberHecke"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[ChevalleyGroup.LatticeCount](../ChevalleyGroup/LatticeCount.lean) · [TraceBound.RationalChambers](RationalChambers.lean) · [Satake.Defs](../Satake/Defs.lean) · [TraceBound.CycleTests](CycleTests.lean) · [Satake.ChamberHecke](../Satake/ChamberHecke.lean)
 
 ## Files here
 
@@ -69,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Ramified | 2 | [TraceBound/SpectralGap](SpectralGap.lean) → [Ramified/CouplingGaps](../Ramified/CouplingGaps.lean) |
 | Main.lean | 1 | [TraceBound/Main](Main.lean) → [ArthurParameters/Main](../Main.lean) |
 | Satake | 1 | [TraceBound/RationalChambers](RationalChambers.lean) → [Satake/ChamberHecke](../Satake/ChamberHecke.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

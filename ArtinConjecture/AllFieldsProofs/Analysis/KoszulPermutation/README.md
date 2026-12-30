@@ -16,17 +16,47 @@ One exit from this directory is [KoszulRescaling](KoszulRescaling.lean), importe
 
 [KoszulPermutation/KoszulRescaling](KoszulRescaling.lean) → [TestComplex/RootPermutation](../../../AllFields/EveryField/Analysis/TestComplex/RootPermutation.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [KoszulRescaling.lean](KoszulRescaling.lean#L29) at line 29
+## Statement of `kosReindex_perm`
 
-~~~lean
-theorem kos_smul_qIsog {G : Type} [Group G] (A : Kos ι (Rep.{0} R G)) (c : ι → R) :
-~~~
+In this directory, [KoszulPermutation.KoszulReindex](KoszulReindex.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PermutationGluing.lean](PermutationGluing.lean#L73) at line 73
+- $( \sigma : \iota \simeq \iota )$
 
-~~~lean
-theorem perm_core (𝒱 : Weight N) (k : V.ι → ℤ) (e : ℕ) (b : ℕ) : ∃ c : ℕ, ∀ (R : Type) [CommRing R], IsNilpotent (p : R) →
-~~~
+The conclusion is
+
+$$
+( \mathsf{Finset} . \mathsf{univ} . \mathsf{toList} . \mathsf{map} \thinspace \sigma ) . \mathsf{Perm} \thinspace ( \mathsf{Finset} . \mathsf{univ} . \mathsf{toList} : \mathsf{List} \thinspace \iota )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem kosReindex_perm
+    (σ : ι ≃ ι) :
+    (Finset.univ.toList.map σ).Perm (Finset.univ.toList : List ι)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Koszul"]
+    m1["KoszulReindex"]
+    m2["KoszulEndomorphisms"]
+    m3["Level"]
+    m4["KoszulIsogeny"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[BaseChange.Koszul](../../../AllFields/EveryField/PatchedComplexes/BaseChange/Koszul.lean) · [KoszulPermutation.KoszulReindex](KoszulReindex.lean) · [KoszulPermutation.KoszulEndomorphisms](KoszulEndomorphisms.lean) · [BaseChange.Level](../../../AllFields/EveryField/PatchedComplexes/BaseChange/Level.lean) · [KoszulPermutation.KoszulIsogeny](KoszulIsogeny.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 2 | [KoszulPermutation/KoszulRescaling](KoszulRescaling.lean) → [TestComplex/RootPermutation](../../../AllFields/EveryField/Analysis/TestComplex/RootPermutation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

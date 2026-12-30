@@ -16,17 +16,49 @@ One exit from this directory is [SchreierFormula](SchreierFormula.lean), importe
 
 [OpenImageReduction/SchreierFormula](SchreierFormula.lean) → [CurveTowers/EquivariantFixedFields](../SurfaceGroupActions/CurveTowers/EquivariantFixedFields.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [SchreierFormula.lean](SchreierFormula.lean#L52) at line 52
+## Statement of `trdeg_restrictScalars_eq`
 
-~~~lean
-theorem sf : ProSigmaFreeSchreier := by
-~~~
+In this directory, [OpenImageReduction.OpenQuotient](OpenQuotient.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SurfaceOpenSubgroups.lean](SurfaceOpenSubgroups.lean#L67) at line 67
+- $( M : \mathbf{N1} \thinspace \mathsf{K1} \thinspace \Omega )$
 
-~~~lean
-theorem sc : SchreierForClosedSurfaces := by
-~~~
+Here $\mathbf{N1}$ denotes `IntermediateField`, $\mathbf{N2}$ denotes `restrictScalars`.
+
+The conclusion is
+
+$$
+\mathsf{Algebra} . \mathsf{trdeg} \thinspace \mathsf{K1} \thinspace M = \mathsf{Algebra} . \mathsf{trdeg} \thinspace K \thinspace ( M . \mathbf{N2} \thinspace K )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem trdeg_restrictScalars_eq
+    (M : IntermediateField K1 Ω) :
+    Algebra.trdeg K1 M = Algebra.trdeg K (M.restrictScalars K)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KernelAndConstants"]
+    m1["OpenQuotient"]
+    m2["NumberFieldCase"]
+    m3["ReductionToCurves"]
+    m4["CurveOverConstants"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ProSigmaHomConjecture.KernelAndConstants](../ProSigmaHomConjecture/KernelAndConstants.lean) · [OpenImageReduction.OpenQuotient](OpenQuotient.lean) · [ProSigmaFreeGroups.NumberFieldCase](../ProSigmaFreeGroups/NumberFieldCase.lean) · [HigherDimensionalSources.ReductionToCurves](../HigherDimensionalSources/ReductionToCurves.lean) · [ProPGroupsOfCurves.CurveOverConstants](../ProPGroupsOfCurves/CurveOverConstants.lean)
 
 ## Files here
 
@@ -69,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HyperbolicCurves | 5 | [OpenImageReduction/ModelsAndCentres](ModelsAndCentres.lean) → [GaloisTowers/MapOfLine](../HyperbolicCurves/BigImage/GaloisTowers/MapOfLine.lean) |
 | AtEveryPrime | 3 | [OpenImageReduction/SchreierFormula](SchreierFormula.lean) → [OpenImageReduction/SchreierFormula](../../AtEveryPrime/ProPGrothendieckConjecture/OpenImageReduction/SchreierFormula.lean) |
 | Curves | 2 | [OpenImageReduction/SchreierFormula](SchreierFormula.lean) → [Part03/Part04](../Curves/Part01/Part03/Part04.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

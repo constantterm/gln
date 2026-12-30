@@ -16,17 +16,65 @@ One exit from this directory is [PowerExpansion](PowerExpansion.lean), imported 
 
 [CartierOnProduct/PowerExpansion](PowerExpansion.lean) → [GenericPointPairs/ResidueFieldEquality](../GenericPointPairs/ResidueFieldEquality.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PowerExpansion.lean](PowerExpansion.lean#L14) at line 14
+## Statement of `functions_over_subfield_mono`
 
-~~~lean
-theorem exists_pth_power_expansion_coordinate (p : ℕ) (K k Ω : Type) [Field K] [Field k] [Field Ω] [Algebra K k]
-~~~
+In this directory, [CartierOnProduct.GenericValues](GenericValues.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TensorEvaluation.lean](TensorEvaluation.lean#L28) at line 28
+- $\lbrace K \thinspace \Omega : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem ev_tmul_eq_cf_mul_cf (p : ℕ) (K k Ω : Type) [Field K] [Field k] [Field Ω] [Algebra K k]
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $[ \mathsf{Field} \thinspace \Omega ]$
+
+- $[ \mathsf{Algebra} \thinspace K \thinspace \Omega ]$
+
+- $( C : \mathsf{Cv} \thinspace K \thinspace \Omega )$
+
+- $\lbrace L \thinspace L^{\prime} : \mathbf{N1} \thinspace K \thinspace \Omega \rbrace$
+
+- $( h : L \le L^{\prime} )$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`, $\mathbf{N2}$ denotes `FunctionSubfieldOver`.
+
+The conclusion is
+
+$$
+C . \mathbf{N2} \thinspace L \le C . \mathbf{N2} \thinspace L^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem functions_over_subfield_mono
+    {K Ω : Type}
+    [Field K]
+    [Field Ω]
+    [Algebra K Ω]
+    (C : Cv K Ω)
+    {L L' : IntermediateField K Ω}
+    (h : L ≤ L') :
+    C.FunctionSubfieldOver L ≤ C.FunctionSubfieldOver L'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Formula"]
+    m1["GenericValues"]
+    m2["Specialization"]
+    m3["TensorEvaluation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CartierOperator.Formula](../CartierOperator/Formula.lean) · [CartierOnProduct.GenericValues](GenericValues.lean) · [GenericTuples.Specialization](../GenericTuples/Specialization.lean) · [CartierOnProduct.TensorEvaluation](TensorEvaluation.lean)
 
 ## Files here
 
@@ -59,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AbelianVarieties | 1 | [CartierOnProduct/TensorEvaluation](TensorEvaluation.lean) → [ThetaTensorSpan/Part01](../../AbelianVarieties/ThetaTensorSpan/Part01.lean) |
 | GenericPointPairs | 1 | [CartierOnProduct/PowerExpansion](PowerExpansion.lean) → [GenericPointPairs/ResidueFieldEquality](../GenericPointPairs/ResidueFieldEquality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

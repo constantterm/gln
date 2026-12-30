@@ -16,17 +16,52 @@ One exit from this directory is [PairRanks](PairRanks.lean), imported by [Infini
 
 [ValuationRanks/PairRanks](PairRanks.lean) → [Compare/Main](../../../../PCurvature/Hull/Infinity/Compare/Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PairRanks.lean](PairRanks.lean#L105) at line 105
+## Statement of `rel`
 
-~~~lean
-theorem isClosed_general (f : Mat ι κ) : IsClosed {A | ϖ.General f A} := by
-~~~
+In this directory, [ValuationRanks.PoleRanks](PoleRanks.lean#L74) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SmithForm.lean](SmithForm.lean#L149) at line 149
+- $( h : \mathsf{HasValue} \thinspace x \thinspace a \thinspace a^{\prime} )$
 
-~~~lean
-theorem Powers.exists_smith_indep (ϖ : Powers v) (h : OverConsts P) {a : L.Map ι κ} (m : P.HasMap a) {X : L.Sub μ} (i : Indep a.graph X) (s) :
-~~~
+- $\lbrace u \thinspace w \rbrace$
+
+The conclusion is
+
+$$
+( x \thinspace a . \mathsf{graph} ) . \mathsf{Rel} \thinspace u \thinspace w \leftrightarrow a^{\prime} \thinspace u = w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rel
+    (h : HasValue x a a')
+    {u w} :
+    (x a.graph).Rel u w ↔ a' u = w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExactIsomorphism"]
+    m1["PoleRanks"]
+    m2["PointCalculus"]
+    m3["TensorOperators"]
+    m4["Category"]
+    m5["IntegralComplements"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[RichFields.ExactIsomorphism](../../RichFields/ExactIsomorphism.lean) · [ValuationRanks.PoleRanks](PoleRanks.lean) · [RichFields.PointCalculus](../../RichFields/PointCalculus.lean) · [ValuationRanks.TensorOperators](TensorOperators.lean) · [ValuationRanks.Category](Category.lean) · [LatticeBases.IntegralComplements](../../../RankTwo/Foundations/LatticeBases/IntegralComplements.lean)
 
 ## Files here
 
@@ -75,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PCurvature | 2 | [ValuationRanks/PairRanks](PairRanks.lean) → [Compare/Main](../../../../PCurvature/Hull/Infinity/Compare/Main.lean) |
 | SteinbergForms | 2 | [ValuationRanks/PoleRanks](PoleRanks.lean) → [ValuedFields/IntegralOperators](../../../SteinbergForms/AbsoluteConstants/ValuedFields/IntegralOperators.lean) |
 | SteinbergRankThree | 1 | [ValuationRanks/Main](Main.lean) → [Orders/Defs](../../../SteinbergRankThree/GaussPoints/Place/Primes/Orders/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,61 @@ One exit from this directory is [UnramifiedTransitive](UnramifiedTransitive.lean
 
 [ReductionLifting/UnramifiedTransitive](UnramifiedTransitive.lean) → [FundamentalIdentity/Main](../../Valuations/FundamentalIdentity/Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UnramifiedTransitive.lean](UnramifiedTransitive.lean#L74) at line 74
+## Statement of `valuation_lt_one_iff_inv_notMem₄`
 
-~~~lean
-theorem unr_trans {K F F'' F' : Type} [Field K] [Field F] [Field F''] [Field F']
-~~~
+In this directory, [ReductionLifting.PlaceBelow](PlaceBelow.lean#L84) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PlaceBelow.lean](PlaceBelow.lean#L90) at line 90
+- $\lbrace F : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem unif_down {K F F' : Type} [Field K] [Field F] [Field F'] [Algebra K F]
-~~~
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $( A : \mathbf{N1} \thinspace F )$
+
+- $( a : F )$
+
+- $( \mathsf{ha} : a \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+A . \mathsf{valuation} \thinspace a \lt 1 \leftrightarrow a^{-1} \notin A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_lt_one_iff_inv_notMem₄
+    {F : Type}
+    [Field F]
+    (A : ValuationSubring F)
+    (a : F)
+    (ha : a ≠ 0) :
+    A.valuation a < 1 ↔ a⁻¹ ∉ A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["PlaceBelow"]
+    m2["UnramifiedTransitive"]
+    m3["Places"]
+    m4["UnramifiedStabilisers"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[GoodReduction.Defs](../GoodReduction/Defs.lean) · [ReductionLifting.PlaceBelow](PlaceBelow.lean) · [ReductionLifting.UnramifiedTransitive](UnramifiedTransitive.lean) · [ConstantPlaces.Places](../ConstantPlaces/Places.lean) · [ProSigmaRigidity.UnramifiedStabilisers](../../FundamentalGroups/ProSigmaRigidity/UnramifiedStabilisers.lean)
 
 ## Files here
 
@@ -76,5 +120,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [ReductionLifting/DatumTransport](DatumTransport.lean) → [GoodReduction/TowerUp](../../Assembly/GoodReduction/TowerUp.lean) |
 | ConstantPlaces | 1 | [ReductionLifting/PlaceBelow](PlaceBelow.lean) → [ConstantPlaces/Places](../ConstantPlaces/Places.lean) |
 | CoverPairing | 1 | [ReductionLifting/UnramifiedTransitive](UnramifiedTransitive.lean) → [CoverPairing/Part02](../CoverPairing/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

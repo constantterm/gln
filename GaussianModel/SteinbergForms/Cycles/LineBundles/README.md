@@ -16,17 +16,49 @@ One exit from this directory is [GenericPointDescent](GenericPointDescent.lean),
 
 [LineBundles/GenericPointDescent](GenericPointDescent.lean) → [Cycles/LineBundles](../LineBundles.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GenericPointDescent.lean](GenericPointDescent.lean#L60) at line 60
+## Statement of `matrixRank_eq_zero_iff`
 
-~~~lean
-theorem nearIso [S.Smooth] (v : S.Var) {T M} (t : T ∈ v.frames) (m : M ∈ v.frames) (w : T.width = M.width) (ψ : J → Cell G) (f : ∀ i, S.Fits T (ψ i)) {ε} (p : 0 < ε) :
-~~~
+In this directory, [LineBundles.OperatorMatrices](OperatorMatrices.lean#L107) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TranslationAction.lean](TranslationAction.lean#L145) at line 145
+- $[ \mathsf{Ranked} \thinspace K ]$
 
-~~~lean
-theorem isForms {R : (stageOf v free).Roots} (𝒜 : R.base.Forms) : v.IsForms 𝒰 (Roots.forms 𝒜).toForms where
-~~~
+The conclusion is
+
+$$
+\mathsf{marking}_{2} \thinspace f = 0 \leftrightarrow f = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem matrixRank_eq_zero_iff
+    [Ranked K] :
+    marking₂ f = 0 ↔ f = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FactorwiseInequality"]
+    m1["OperatorMatrices"]
+    m2["Matrix"]
+    m3["UltralimitMaps"]
+    m4["Base"]
+    m5["FieldExtension"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LineBundles.FactorwiseInequality](FactorwiseInequality.lean) · [LineBundles.OperatorMatrices](OperatorMatrices.lean) · [OperatorCorrespondence.Matrix](../../../Foundations/Laurent/OperatorCorrespondence/Matrix.lean) · [RichFields.UltralimitMaps](../../../MaassForms/RichFields/UltralimitMaps.lean) · [LineBundles.Base](Base.lean) · [LineBundles.FieldExtension](FieldExtension.lean)
 
 ## Subdirectories
 
@@ -105,5 +137,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Canonical | 2 | [LineBundles/UltraproductSections](UltraproductSections.lean) → [CoveringMap/FunctionSequenceRing](../../Canonical/CoveringMap/FunctionSequenceRing.lean) |
 | Descent | 1 | [LineBundles/OperatorMatrices](OperatorMatrices.lean) → [DeFinetti/Operators](../../Descent/DeFinetti/Operators.lean) |
 | GeneralSections | 1 | [LineBundles/ScalarSectionAxioms](ScalarSectionAxioms.lean) → [GeneralSections/ThinStars](../GeneralSections/ThinStars.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

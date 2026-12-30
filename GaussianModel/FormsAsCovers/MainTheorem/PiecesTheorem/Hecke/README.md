@@ -16,17 +16,45 @@ One exit from this directory is [BoundedUnits](BoundedUnits.lean), imported by [
 
 [Hecke/BoundedUnits](BoundedUnits.lean) → [Boundary/UnitBands](../../Boundary/UnitBands.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BoundedUnits.lean](BoundedUnits.lean#L53) at line 53
+## Statement of `below`
 
-~~~lean
-theorem fills_band_of_contDiff (smooth : ContDiff ℝ ∞ ψ) (compact : HasCompactSupport ψ) (nn : 0 ≤ ψ) : Fills c {p | IsFinite (c p)} fun p => band (c p) ψ := by
-~~~
+In this directory, [Hecke.PerturbedCoordinates](PerturbedCoordinates.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [VanishingOperators.lean](VanishingOperators.lean#L86) at line 86
+- $( i )$
 
-~~~lean
-theorem mem_vanishing_of_approx {ι : Type} [Countable ι] {Ψ : ι → Operator P} (lines : ∀ υ ∈ L, υ ⊔ 0 ∈ Deg B) (mem : ∀ i, Ψ i ∈ dead X B Z L)
-~~~
+The conclusion is
+
+$$
+\alpha - a \thinspace i \in Y . \mathsf{Div} \land \mathsf{Below} \thinspace ( \alpha - a \thinspace i ) \thinspace e
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem below
+    (i) :
+    α - a i ∈ Y.Div ∧ Below (α - a i) e
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EquivariantTheta"]
+    m1["PerturbedCoordinates"]
+    m2["PatchCancellation"]
+    m3["SmallPatch"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Hecke.EquivariantTheta](EquivariantTheta.lean) · [Hecke.PerturbedCoordinates](PerturbedCoordinates.lean) · [Hecke.PatchCancellation](PatchCancellation.lean) · [Hecke.SmallPatch](SmallPatch.lean)
 
 ## Files here
 
@@ -83,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Robustness | 2 | [Hecke/AmpleMass](AmpleMass.lean) → [HodgeBound/DirectImage](../../Robustness/HodgeBound/DirectImage.lean) |
 | NearSheaf | 1 | [Hecke/AmpleMass](AmpleMass.lean) → [FirstMoment/ModelComplexes](../../NearSheaf/FirstMoment/ModelComplexes.lean) |
 | Norm | 1 | [Hecke/AmpleMass](AmpleMass.lean) → [Norm/ThickComplex](../Norm/ThickComplex.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,54 @@ One exit from this directory is [DegreeSum](DegreeSum.lean), imported by [Ellipt
 
 [Divisors/DegreeSum](DegreeSum.lean) → [TateModule/KernelBound](../../../../../Functoriality/SmallRank/EllipticCurves/TateModule/KernelBound.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [DegreeSum.lean](DegreeSum.lean#L22) at line 22
+## Statement of `mem_iff_ord_nonneg`
 
-~~~lean
-theorem AlgebraicCurve.Divisor.degree_eq_sum {K F : Type*} [Field K] [Field F] [Algebra K F] (D : Divisor K F) :
-~~~
+In this directory, [Divisors.DegreeSumSupport](DegreeSumSupport.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PrincipalDivisorsSeparableExtension.lean](PrincipalDivisorsSeparableExtension.lean#L343) at line 343
+- $\lbrace f : F \rbrace$
 
-~~~lean
-theorem AlgebraicCurve.hasPrincipalDivisors_of_finiteDimensional_of_isSeparable
-~~~
+- $( \mathsf{hf} : f \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `toValuationSubring`.
+
+The conclusion is
+
+$$
+f \in v . \mathbf{N1} \leftrightarrow 0 \le v . \mathsf{ord} \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_iff_ord_nonneg
+    {f : F}
+    (hf : f ≠ 0) :
+    f ∈ v.toValuationSubring ↔ 0 ≤ v.ord f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdelicIndex"]
+    m1["DegreeSumSupport"]
+    m2["DivisorClassGroup"]
+    m3["IsCurveOver"]
+    m4["Defs"]
+    m5["ConstantsOfRationalPlace"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AlgebraicCurve.AdelicIndex](../../../Definitions/AlgebraicCurve/AdelicIndex.lean) · [Divisors.DegreeSumSupport](DegreeSumSupport.lean) · [AlgebraicCurve.DivisorClassGroup](../../../Definitions/AlgebraicCurve/DivisorClassGroup.lean) · [AlgebraicCurve.IsCurveOver](../../../Definitions/AlgebraicCurve/IsCurveOver.lean) · [MoretBailly.Defs](../../../../../Functoriality/SmallRank/Curves/MoretBailly/Defs.lean) · [FunctionFields.ConstantsOfRationalPlace](../FunctionFields/ConstantsOfRationalPlace.lean)
 
 ## Files here
 
@@ -59,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Functoriality | 5 | [Divisors/DegreeSum](DegreeSum.lean) → [TateModule/KernelBound](../../../../../Functoriality/SmallRank/EllipticCurves/TateModule/KernelBound.lean) |
 | FunctionFields | 2 | [Divisors/PrincipalDivisorsSeparableExtension](PrincipalDivisorsSeparableExtension.lean) → [FunctionFields/CurveOfSeparableTranscendental](../FunctionFields/CurveOfSeparableTranscendental.lean) |
 | AnabelianGeometry | 1 | [Divisors/DegreeSum](DegreeSum.lean) → [Jacobians/Places](../../../../../AnabelianGeometry/SectionConjecture/Jacobians/Places.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

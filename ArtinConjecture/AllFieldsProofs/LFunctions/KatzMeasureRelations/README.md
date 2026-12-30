@@ -16,17 +16,45 @@ One exit from this directory is [AllPrimesStatements](AllPrimesStatements.lean),
 
 [KatzMeasureRelations/AllPrimesStatements](AllPrimesStatements.lean) → [RankOne/AdelicComparison](../../../AllFields/RankOne/AdelicComparison.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AllPrimesStatements.lean](AllPrimesStatements.lean#L13) at line 13
+## Statement of `commutator_le_stab`
 
-~~~lean
-def HeadProjGalAll : Prop := ∀ (p : ℕ) [Fact p.Prime], HeadProjGal (p := p)
-~~~
+In this directory, [KatzMeasureRelations.GaloisProjection](GaloisProjection.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LevelAbove.lean](LevelAbove.lean#L71) at line 71
+- $( h : \mathsf{IsFn} \thinspace G \thinspace S \thinspace f )$
 
-~~~lean
-theorem ArtinAllFieldsProofs.Z.G.headLevelAbove_holds : ArtinAllFieldsProofs.Z.G.HeadLevelAbove := by
-~~~
+The conclusion is
+
+$$
+\mathsf{commutator} \thinspace G \le \mathsf{stab} \thinspace G \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem commutator_le_stab
+    (h : IsFn G S f) :
+    commutator G ≤ stab G f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AllPrimesStatements"]
+    m1["GaloisProjection"]
+    m2["ModulusLevel"]
+    m3["AdelicComparison"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[KatzMeasureRelations.AllPrimesStatements](AllPrimesStatements.lean) · [KatzMeasureRelations.GaloisProjection](GaloisProjection.lean) · [GaloisKatzMeasure.ModulusLevel](../GaloisKatzMeasure/ModulusLevel.lean) · [RankOne.AdelicComparison](../../../AllFields/RankOne/AdelicComparison.lean)
 
 ## Files here
 
@@ -79,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFields | 16 | [KatzMeasureRelations/AllPrimesStatements](AllPrimesStatements.lean) → [RankOne/AdelicComparison](../../../AllFields/RankOne/AdelicComparison.lean) |
 | ClassFieldTheory | 2 | [KatzMeasureRelations/LevelAbove](LevelAbove.lean) → [AlgebraicHeckeCharacters/GaloisCharacter](../../ClassFieldTheory/AlgebraicHeckeCharacters/GaloisCharacter.lean) |
 | GaloisKatzMeasure | 2 | [KatzMeasureRelations/LevelAbove](LevelAbove.lean) → [GaloisKatzMeasure/ImaginaryQuadraticLevel](../GaloisKatzMeasure/ImaginaryQuadraticLevel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

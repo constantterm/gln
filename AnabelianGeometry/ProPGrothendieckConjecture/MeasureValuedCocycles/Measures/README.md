@@ -16,17 +16,53 @@ One exit from this directory is [PadicContinuity](PadicContinuity.lean), importe
 
 [Measures/PadicContinuity](PadicContinuity.lean) → [SurfaceGroups/DenseGenerators](../../CuspidalExtensions/SurfaceGroups/DenseGenerators.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PadicContinuity.lean](PadicContinuity.lean#L77) at line 77
+## Statement of `exists_conj_inclusion_eq_inclusion`
 
-~~~lean
-theorem continuous_of_isLocallyConstant_toZModPow₂ {X : Type*} [TopologicalSpace X] (f : X → ℤ_[p]) (h : ∀ k, IsLocallyConstant fun x => PadicInt.toZModPow k (f x)) :
-~~~
+In this directory, [Measures.Part09](Part09.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part18.lean](Part18.lean#L28) at line 28
+- $( M : \mathbf{N1} \thinspace \chi \thinspace s \thinspace P \thinspace E )$
 
-~~~lean
-theorem extension_pair_lemma : ExtensionPairLemma := by
-~~~
+- $( e : E )$
+
+- $( q : P )$
+
+Here $\mathbf{N1}$ denotes `MarkedFreeProPExtension`.
+
+The conclusion is
+
+$$
+\exists r , e \cdot M . j \thinspace q \cdot e^{-1} = M . j \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_conj_inclusion_eq_inclusion
+    (M : MarkedFreeProPExtension χ s P E)
+    (e : E)
+    (q : P) :
+    ∃ r, e * M.j q * e⁻¹ = M.j r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PadicContinuity"]
+    m1["Part09"]
+    m2["TestFunctions"]
+    m3["Measures"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Measures.PadicContinuity](PadicContinuity.lean) · [Measures.Part09](Part09.lean) · [Statements.TestFunctions](../Statements/TestFunctions.lean) · [Assembly.Measures](../Assembly/Measures.lean)
 
 ## Files here
 
@@ -81,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MeasureProducts | 9 | [Measures/PadicContinuity](PadicContinuity.lean) → [MeasureProducts/Main](../MeasureProducts/Main.lean) |
 | Cocycles | 8 | [Measures/PadicContinuity](PadicContinuity.lean) → [Cocycles/CharacterCongruenceSubgroup](../Cocycles/CharacterCongruenceSubgroup.lean) |
 | Places | 8 | [Measures/PadicContinuity](PadicContinuity.lean) → [Places/GaloisInertia](../Places/GaloisInertia.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

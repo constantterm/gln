@@ -16,17 +16,46 @@ One exit from this directory is [HeckeCharacterExtension](HeckeCharacterExtensio
 
 [DefiniteQuaternionAlgebras/HeckeCharacterExtension](HeckeCharacterExtension.lean) → [PrimeRankBaseChange/SingleMember](../PrimeRankBaseChange/SingleMember.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HeckeCharacterExtension.lean](HeckeCharacterExtension.lean#L1939) at line 1939
+## Statement of `ex_s`
 
-~~~lean
-theorem QuaternionJacquetLanglands.hil (hA : QuaternionJacquetLanglands.Alg) : QuaternionJacquetLanglands.AdelicHilbert90 := by
-~~~
+In this directory, [DefiniteQuaternionAlgebras.HeckeCharacterExtension](HeckeCharacterExtension.lean#L994) gives the following theorem. Section variables and instances remain in scope.
 
-From [OneDimensionalConstituents.lean](OneDimensionalConstituents.lean#L222) at line 222
+The conclusion is
 
-~~~lean
-theorem one : Alg → Cls → FormsAdmissibleSemisimple → CMExtensionsEmbedInQuaternion → NormOneStrongApproximation → One := fun hA hC _ hE hS F _ _ _ Q => by
-~~~
+$$
+\exists s : L , s \ne 0 \land \mathsf{star} \thinspace s = - s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex_s :
+    ∃ s : L, s ≠ 0 ∧ star s = -s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CMEmbeddings"]
+    m1["HeckeCharacterExtension"]
+    m2["SkolemNoether"]
+    m3["FirstInequality"]
+    m4["SingleMember"]
+    m5["ProductGroup<br/>Representations"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[DefiniteQuaternionAlgebras.CMEmbeddings](CMEmbeddings.lean) · [DefiniteQuaternionAlgebras.HeckeCharacterExtension](HeckeCharacterExtension.lean) · [DefiniteQuaternionAlgebras.SkolemNoether](SkolemNoether.lean) · [Reciprocity.FirstInequality](../../ClassFieldTheory/Reciprocity/FirstInequality.lean) · [PrimeRankBaseChange.SingleMember](../PrimeRankBaseChange/SingleMember.lean) · [QuaternionToUnitary.ProductGroupRepresentations](../QuaternionToUnitary/ProductGroupRepresentations.lean)
 
 ## Files here
 
@@ -71,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TraceFormula | 7 | [DefiniteQuaternionAlgebras/CMEmbeddings](CMEmbeddings.lean) → [QuaternionComparison/QuadraticEmbeddings](../../TraceFormula/QuaternionComparison/QuadraticEmbeddings.lean) |
 | ArtinConjecture | 4 | [DefiniteQuaternionAlgebras/HeckeCharacterExtension](HeckeCharacterExtension.lean) → [TwistingCharacter/Existence](../../../../ArtinConjecture/AllFieldsProofs/AdelicLevels/TwistingCharacter/Existence.lean) |
 | Statements | 3 | [DefiniteQuaternionAlgebras/Defs](Defs.lean) → [JacquetLanglands/Correspondence](../../Statements/JacquetLanglands/Correspondence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

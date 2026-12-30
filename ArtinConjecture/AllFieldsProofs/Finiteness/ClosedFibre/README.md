@@ -16,11 +16,53 @@ One exit from this directory is [SemilinearTensor](SemilinearTensor.lean), impor
 
 [ClosedFibre/SemilinearTensor](SemilinearTensor.lean) → [ChartFiniteness/OrdinaryClosedFibre](../../PatchedComplexes/ChartFiniteness/OrdinaryClosedFibre.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SemilinearTensor.lean](SemilinearTensor.lean#L63) at line 63
+## Statement of `isSt_field`
 
-~~~lean
-theorem fibre_stage (X : Side p K) {S T : Set (Pl K)} {A : Set (Pos K)} [IsSt p R] [IsLocalRing R] [Algebra ℤ_[p] R]
-~~~
+In this directory, [ClosedFibre.SemilinearTensor](SemilinearTensor.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( k : \mathsf{Type} )$
+
+- $[ \mathsf{Field} \thinspace k ]$
+
+- $( h : ( p : k ) = 0 )$
+
+The conclusion is
+
+$$
+\mathsf{IsSt} \thinspace p \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isSt_field
+    (k : Type)
+    [Field k]
+    (h : (p : k) = 0) :
+    IsSt p k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FixedField"]
+    m1["SemilinearTensor"]
+    m2["Chart"]
+    m3["InducedModules"]
+    m4["OrdinaryClosedFibre"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PatchedComplexes.FixedField](../../../AllFields/EveryField/PatchedComplexes/FixedField.lean) · [ClosedFibre.SemilinearTensor](SemilinearTensor.lean) · [PatchedComplexes.Chart](../../../AllFields/EveryField/PatchedComplexes/Chart.lean) · [PatchedComplexes.InducedModules](../../../AllFields/EveryField/PatchedComplexes/InducedModules.lean) · [ChartFiniteness.OrdinaryClosedFibre](../../PatchedComplexes/ChartFiniteness/OrdinaryClosedFibre.lean)
 
 ## Files here
 
@@ -46,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PatchedComplexes | 1 | [ClosedFibre/SemilinearTensor](SemilinearTensor.lean) → [ChartFiniteness/OrdinaryClosedFibre](../../PatchedComplexes/ChartFiniteness/OrdinaryClosedFibre.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

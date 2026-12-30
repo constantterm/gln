@@ -16,17 +16,50 @@ One exit from this directory is [FlatSections](FlatSections.lean), imported by [
 
 [LocalSections/FlatSections](FlatSections.lean) → [LocalLanglands/Twists](../LocalLanglands/Twists.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FlatSections.lean](FlatSections.lean#L163) at line 163
+## Statement of `P_inv`
 
-~~~lean
-theorem flat_tr {ξ : 𝔣.Z → 𝔣.Fn} (h : 𝔣.Flat ξ) (a) :
-~~~
+In this directory, [LocalSections.SphericalSection](SphericalSection.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeilRepresentationSmoothness.lean](WeilRepresentationSmoothness.lean#L99) at line 99
+- $( a : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace A )$
 
-~~~lean
-theorem sectionIntegrandEquivariance_holds : SectionIntegrandEquivariance M := by
-~~~
+- $( b : \mathsf{Sym} \thinspace n \thinspace A )$
+
+The conclusion is
+
+$$
+\exists c , ( \mathsf{mS} \thinspace a \cdot \mathsf{nS} \thinspace b )^{-1} = \mathsf{mS} \thinspace a^{-1} \cdot \mathsf{nS} \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem P_inv
+    (a : GL (Fin n) A)
+    (b : Sym n A) :
+    ∃ c, (mS a * nS b)⁻¹ = mS a⁻¹ * nS c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FlatSections"]
+    m1["SphericalSection"]
+    m2["OpenCell"]
+    m3["SphericalProperties"]
+    m4["ConstantZetaIntegral"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[LocalSections.FlatSections](FlatSections.lean) · [LocalSections.SphericalSection](SphericalSection.lean) · [LocalSections.OpenCell](OpenCell.lean) · [LocalSections.SphericalProperties](SphericalProperties.lean) · [LocalSections.ConstantZetaIntegral](ConstantZetaIntegral.lean)
 
 ## Files here
 
@@ -62,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MetaplecticCover | 3 | [LocalSections/SphericalSection](SphericalSection.lean) → [MetaplecticCover/SiegelCharacter](../MetaplecticCover/SiegelCharacter.lean) |
 | Assembly | 2 | [LocalSections/ConstantZetaIntegral](ConstantZetaIntegral.lean) → [SymplecticTransfer/GeneratingFamily](../../Assembly/SymplecticTransfer/GeneratingFamily.lean) |
 | HeckeAlgebras | 1 | [LocalSections/FlatSections](FlatSections.lean) → [SphericalRepresentations/ShintaniFormula](../../HeckeAlgebras/SphericalRepresentations/ShintaniFormula.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

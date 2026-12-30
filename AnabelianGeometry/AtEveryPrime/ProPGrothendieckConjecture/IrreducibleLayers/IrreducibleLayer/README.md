@@ -16,11 +16,44 @@ One exit from this directory is [BaseWeights](BaseWeights.lean), imported by [Le
 
 [IrreducibleLayer/BaseWeights](BaseWeights.lean) → [Part24/Part03](../../LemmasTwo/Part24/Part03.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BaseWeights.lean](BaseWeights.lean#L13) at line 13
+## Statement of `prime_mul_pred_ne_zero`
 
-~~~lean
-theorem torsion_padicUnits_isOfFinOrder_iff_pow_mul_pred_eq_one_atEveryPrime (p2 : 2 ≤ p) (u : ℤ_[p]ˣ) : IsOfFinOrder u ↔ u ^ (p * (p - 1)) = 1 := isOfFinOrder_padicUnit_iff_pow_prime_mul_pred_eq_one u
-~~~
+In a related module on the import path, [ProPGrothendieckConjecture.PadicUnitTorsion](../../PadicUnitTorsion.lean#L34) gives the following theorem. Section variables and instances remain in scope.
+
+The conclusion is
+
+$$
+p \cdot ( p - 1 ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem prime_mul_pred_ne_zero :
+    p * (p - 1) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PadicUnitTorsion"]
+    m1["AtEveryPrime.ProPGrothendieckConjecture.<br/>IrreducibleLayers.IrreducibleLayer.BaseWeights"]
+    m2["AnabelianGeometry.ProPGrothendieckConjecture.<br/>IrreducibleLayers.IrreducibleLayer.BaseWeights"]
+    m3["Part03"]
+    m4["RescaledMark"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m0 --> m4
+```
+
+[ProPGrothendieckConjecture.PadicUnitTorsion](../../PadicUnitTorsion.lean) · [IrreducibleLayer.BaseWeights](BaseWeights.lean) · [IrreducibleLayer.BaseWeights](../../../../ProPGrothendieckConjecture/IrreducibleLayers/IrreducibleLayer/BaseWeights.lean) · [Part24.Part03](../../LemmasTwo/Part24/Part03.lean) · [CuspMatching.RescaledMark](../../OrbifoldSurfaceGroups/CuspMatching/RescaledMark.lean)
 
 ## Files here
 
@@ -46,5 +79,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LemmasTwo | 1 | [IrreducibleLayer/BaseWeights](BaseWeights.lean) → [Part24/Part03](../../LemmasTwo/Part24/Part03.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

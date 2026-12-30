@@ -16,17 +16,49 @@ One exit from this directory is [ReductionToCurves](ReductionToCurves.lean), imp
 
 [HigherDimensionalSources/ReductionToCurves](ReductionToCurves.lean) → [SurfaceAndFreeGroups/FreeProPGroups](../SurfaceAndFreeGroups/FreeProPGroups.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ReductionToCurves.lean](ReductionToCurves.lean#L145) at line 145
+## Statement of `valuation_aeval_lt_one_iff`
 
-~~~lean
-theorem free_subPadic_variety_case_of_frattini (st : ST) (fr : FrattiniOfOpenIsOpen) : FreeSubPadicVarietyExtension := varietyExtensionTheorem_of_curve_case st fr _ fun p _ K Q E _ _ _ _ _ _ _ _ _ _ _ _…
-~~~
+In this directory, [HigherDimensionalSources.PlacesOverRationalPoint](PlacesOverRationalPoint.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DecompositionGroup.lean](DecompositionGroup.lean#L242) at line 242
+- $( q : E [ X ] )$
 
-~~~lean
-theorem trivial_place_complex_example : Algebra.IsAlgebraic (⊥ : IntermediateField ℝ ℂ) ℂ ∧
-~~~
+The conclusion is
+
+$$
+W . \mathsf{valuation} \thinspace ( \mathsf{aeval} \thinspace t \thinspace q ) \lt 1 \leftrightarrow q . \mathsf{eval} \thinspace a = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_aeval_lt_one_iff
+    (q : E[X]) :
+    W.valuation (aeval t q) < 1 ↔ q.eval a = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PuncturedLine"]
+    m1["PlacesOverRationalPoint"]
+    m2["BelyiMaps"]
+    m3["PencilIrreducibility"]
+    m4["CrossRatios"]
+    m5["MainReduction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[FreeQuotientExamples.PuncturedLine](../FreeQuotientExamples/PuncturedLine.lean) · [HigherDimensionalSources.PlacesOverRationalPoint](PlacesOverRationalPoint.lean) · [ProSigmaFreeGroups.BelyiMaps](../ProSigmaFreeGroups/BelyiMaps.lean) · [HigherDimensionalSources.PencilIrreducibility](PencilIrreducibility.lean) · [MarkedLine.CrossRatios](../MarkedLine/CrossRatios.lean) · [FourPuncturedLine.MainReduction](../FourPuncturedLine/MainReduction.lean)
 
 ## Files here
 
@@ -70,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FourPuncturedLine | 2 | [HigherDimensionalSources/DecompositionGroup](DecompositionGroup.lean) → [FourPuncturedLine/SubgroupSection](../FourPuncturedLine/SubgroupSection.lean) |
 | MarkedLine | 2 | [HigherDimensionalSources/DecompositionGroup](DecompositionGroup.lean) → [MarkedLine/ResidueValues](../MarkedLine/ResidueValues.lean) |
 | AbsoluteProP | 1 | [HigherDimensionalSources/DecompositionGroup](DecompositionGroup.lean) → [Families/GaussPointLemmas](../AbsoluteProP/Families/GaussPointLemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

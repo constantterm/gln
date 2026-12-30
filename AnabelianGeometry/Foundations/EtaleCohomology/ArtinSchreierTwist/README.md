@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [GaloisRepresenta
 
 [ArtinSchreierTwist/Main](Main.lean) → [Purity/MainTheorems](../../GaloisRepresentations/Purity/MainTheorems.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `int`
 
-~~~lean
-theorem artinSchreierTwist_five_of_different (hD : ProductFormulaTraceTheory.DifferentInCovers) (hP : Pts) (hR : Rst) (u0 : U0) (wg : LFunctionRootPoleBounds) (ws : CompleteLFunctionSymmetry) : F5 := by
-~~~
+In this directory, [ArtinSchreierTwist.PureTraceBound](PureTraceBound.lean#L7) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L69) at line 69
+- $( h : \mathbf{N1} \thinspace \mathsf{ka} \thinspace f )$
 
-~~~lean
-theorem artinSchreierTwistExtensionByZero_main : Pts → Pull → Lin → Nrm → TeichmullerTraceCharacters → RPush → F2 := by
-~~~
+- $( x : A )$
+
+Here $\mathbf{N1}$ denotes `HasTamePolesAtMissingPlaces`.
+
+The conclusion is
+
+$$
+\exists p : \mathsf{ka} [ X ] [ X ] , p . \mathsf{Monic} \land p . \mathsf{eval}_{2} \thinspace ( \mathsf{aeval} \thinspace f ) . \mathsf{toRingHom} \thinspace x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem int
+    (h : HasTamePolesAtMissingPlaces ka f)
+    (x : A) :
+    ∃ p : ka[X][X], p.Monic ∧ p.eval₂ (aeval f).toRingHom x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["PureTraceBound"]
+    m2["Part02"]
+    m3["MainTheorems"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[PlacesAndPoints.Main](../../GaloisRepresentations/PlacesAndPoints/Main.lean) · [ArtinSchreierTwist.PureTraceBound](PureTraceBound.lean) · [ArtinSchreierTwist.Part02](Part02.lean) · [Purity.MainTheorems](../../GaloisRepresentations/Purity/MainTheorems.lean)
 
 ## Files here
 
@@ -67,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GaloisRepresentations | 4 | [ArtinSchreierTwist/Main](Main.lean) → [Purity/MainTheorems](../../GaloisRepresentations/Purity/MainTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

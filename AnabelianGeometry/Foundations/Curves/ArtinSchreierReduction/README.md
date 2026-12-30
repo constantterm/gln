@@ -16,17 +16,52 @@ One exit from this directory is [Statement](Statement.lean), imported by [Valuat
 
 [ArtinSchreierReduction/Statement](Statement.lean) → [RationalFunctionClosure/Statement](../../Valuations/RationalFunctionClosure/Statement.lean) → … 21 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L12) at line 12
+## Statement of `algebraMap_mem_curveGaussRing_iff`
 
-~~~lean
-def IsArtinSchreierFibre (p : ℕ) {F : Type} [Field F] [Fintype F] (t₀ : AlgebraicClosure F)
-~~~
+In this directory, [ArtinSchreierReduction.GaussRingValueGroup](GaussRingValueGroup.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Equivariance.lean](Equivariance.lean#L46) at line 46
+- $( H : \mathbf{N1} \thinspace w \thinspace p \thinspace \Phi \thinspace z \thinspace y \thinspace z_{0} \thinspace y_{0} )$
 
-~~~lean
-theorem gaussRing_residue_equivariant (H : IsGaussReductionData w p Φ z y z₀ y₀) (φ : Y →+* Y) (θ : K →+* K)
-~~~
+- $( c : K )$
+
+Here $\mathbf{N1}$ denotes `IsGaussReductionData`.
+
+The conclusion is
+
+$$
+\mathsf{algebraMap} \thinspace K \thinspace Y \thinspace c \in \mathsf{CurveGaussRing} \thinspace H \leftrightarrow c \in w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem algebraMap_mem_curveGaussRing_iff
+    (H : IsGaussReductionData w p Φ z y z₀ y₀)
+    (c : K) :
+    algebraMap K Y c ∈ CurveGaussRing H ↔ c ∈ w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussRing"]
+    m1["GaussRingValueGroup"]
+    m2["Equivariance"]
+    m3["GaussRingGoodReduction"]
+    m4["Quotients"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ArtinSchreierReduction.GaussRing](GaussRing.lean) · [ArtinSchreierReduction.GaussRingValueGroup](GaussRingValueGroup.lean) · [ArtinSchreierReduction.Equivariance](Equivariance.lean) · [ArtinSchreierReduction.GaussRingGoodReduction](GaussRingGoodReduction.lean) · [CharTwoGoodReduction.Quotients](../CharTwoGoodReduction/Quotients.lean)
 
 ## Files here
 
@@ -77,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinSchreierFamily | 2 | [ArtinSchreierReduction/GoodReductionOffInfinity](GoodReductionOffInfinity.lean) → [ArtinSchreierFamily/OfRamification](../ArtinSchreierFamily/OfRamification.lean) |
 | ArtinSchreierGenus | 1 | [ArtinSchreierReduction/Statement](Statement.lean) → [ArtinSchreierGenus/Statement](../ArtinSchreierGenus/Statement.lean) |
 | Valuations | 1 | [ArtinSchreierReduction/Statement](Statement.lean) → [RationalFunctionClosure/Statement](../../Valuations/RationalFunctionClosure/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

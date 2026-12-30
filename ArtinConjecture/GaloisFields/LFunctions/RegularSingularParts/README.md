@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/MeanV
 
 [RegularSingularParts/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L53) at line 53
+## Statement of `star_eq_iff`
 
-~~~lean
-theorem factorApproximationReduction_holds : ArtinGalois.MeanValueTheory.FactorApproximationReduction := by
-~~~
+In this directory, [RegularSingularParts.FourProducts](FourProducts.lean#L54) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FourProducts.lean](FourProducts.lean#L147) at line 147
+- $( \mathsf{hx} : W . \mathsf{Ax} \thinspace c )$
 
-~~~lean
-lemma prod_le {α : Type} (f : α → ℂ) {b : ℝ} (hb : 1 ≤ b) {n : ℕ} : ∀ l : List α, l.length ≤ n →
-~~~
+- $\lbrace a \thinspace b : B . \mathsf{Form} \rbrace$
+
+The conclusion is
+
+$$
+B . \mathsf{star} \thinspace a = B . \mathsf{star} \thinspace b \leftrightarrow a = b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma star_eq_iff
+    (hx : W.Ax c)
+    {a b : B.Form} :
+    B.star a = B.star b ↔ a = b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SourceFactor"]
+    m1["FourProducts"]
+    m2["InverseApproximation"]
+    m3["Main"]
+    m4["PermutationInvariance"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[FactorApproximation.SourceFactor](../FactorApproximation/SourceFactor.lean) · [RegularSingularParts.FourProducts](FourProducts.lean) · [FactorApproximation.InverseApproximation](../FactorApproximation/InverseApproximation.lean) · [RegularSingularParts.Main](Main.lean) · [ConfigurationMeasure.PermutationInvariance](../ConfigurationMeasure/PermutationInvariance.lean)
 
 ## Files here
 
@@ -56,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ConfigurationMeasure | 1 | [RegularSingularParts/FourProducts](FourProducts.lean) → [ConfigurationMeasure/PermutationInvariance](../ConfigurationMeasure/PermutationInvariance.lean) |
 | MeanValueAssembly | 1 | [RegularSingularParts/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

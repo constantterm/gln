@@ -16,17 +16,52 @@ One exit from this directory is [FubiniMain](FubiniMain.lean), imported by [Rank
 
 [HaarFactorization/FubiniMain](FubiniMain.lean) → [LocalIntegrals/Main](../../../SolubleLayers/AutomorphicForms/RankinSelberg/LocalIntegrals/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FubiniMain.lean](FubiniMain.lean#L6) at line 6
+## Statement of `mem_T`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.ProductMeasureFubini.generalLinearFubiniProduct_holds : ArtinGalois.AutomorphicHeckeAnalysis.ProductMeasureFubini.GeneralLinearFubiniProduct := by
-~~~
+In this directory, [HaarFactorization.LocalMeasures](LocalMeasures.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalConjugation.lean](LocalConjugation.lean#L6) at line 6
+- $\lbrace v : ( \mathsf{places} \thinspace k ) . V \rbrace$
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.PeriodInvarianceFactorisation.barLoc_holds : ArtinGalois.AutomorphicHeckeAnalysis.PeriodInvarianceFactorisation.BarLoc := by
-~~~
+- $\lbrace w : \mathbf{N1} . \mathsf{Pl} \thinspace k \rbrace$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+w \in T \thinspace v \leftrightarrow w = v . 1 \lor w = \mathsf{conjOf} \thinspace v . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_T
+    {v : (places k).V}
+    {w : RamanujanSelberg.Pl k} :
+    w ∈ T v ↔ w = v.1 ∨ w = conjOf v.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["LocalMeasures"]
+    m2["SplittingOff"]
+    m3["FamilyMember"]
+    m4["FubiniOnePlace"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[HaarFactorization.Basic](Basic.lean) · [HaarFactorization.LocalMeasures](LocalMeasures.lean) · [HaarFactorization.SplittingOff](SplittingOff.lean) · [SupercuspidalPlaces.FamilyMember](../../LFunctions/SupercuspidalPlaces/FamilyMember.lean) · [HaarFactorization.FubiniOnePlace](FubiniOnePlace.lean)
 
 ## Files here
 
@@ -66,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 4 | [HaarFactorization/FubiniMain](FubiniMain.lean) → [LocalIntegrals/Main](../../../SolubleLayers/AutomorphicForms/RankinSelberg/LocalIntegrals/Main.lean) |
 | TraceFormula | 2 | [HaarFactorization/TestFunctionFactorization](TestFunctionFactorization.lean) → [SplitTestFunctions/UnitShell](../../TraceFormula/SplitTestFunctions/UnitShell.lean) |
 | LFunctions | 1 | [HaarFactorization/Basic](Basic.lean) → [SupercuspidalPlaces/FamilyMember](../../LFunctions/SupercuspidalPlaces/FamilyMember.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

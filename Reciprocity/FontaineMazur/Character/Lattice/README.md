@@ -16,17 +16,49 @@ One exit from this directory is [DigitBase](DigitBase.lean), imported by [Local/
 
 [Lattice/DigitBase](DigitBase.lean) → [Monodromy/IntegralForm](../../Local/Monodromy/IntegralForm.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DigitBase.lean](DigitBase.lean#L133) at line 133
+## Statement of `inertia_le_level`
 
-~~~lean
-theorem exists_tate {χ : Gal(Ω/ℚ) →* PadicAlgCl ℓ} (h : IsTate χ) :
-~~~
+In this directory, [Lattice.Trace](Trace.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AdicCompletion.lean](AdicCompletion.lean#L182) at line 182
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem exists_isGenerator_concentrated (v : InfinitePlace E) {c : ℝ} (hc : c < 1) :
-~~~
+The conclusion is
+
+$$
+\mathsf{inertiaOutside} \thinspace \Omega \thinspace \mathsf{bad} \le T . \mathsf{level} \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inertia_le_level
+    (n : ℕ) :
+    inertiaOutside Ω bad ≤ T.level n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ScaledTrace"]
+    m1["Trace"]
+    m2["Lattice"]
+    m3["WeilPolynomials"]
+    m4["Main"]
+    m5["Constituents"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Lattice.ScaledTrace](ScaledTrace.lean) · [Lattice.Trace](Trace.lean) · [Trace.Lattice](../../Boxes/Trace/Lattice.lean) · [Mark.WeilPolynomials](../../FineMarks/Mark/WeilPolynomials.lean) · [Lattice.Main](Main.lean) · [Character.Constituents](../Constituents.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Local | 2 | [Lattice/DigitBase](DigitBase.lean) → [Monodromy/IntegralForm](../../Local/Monodromy/IntegralForm.lean) |
 | AllWeights | 1 | [Lattice/AdicCompletion](AdicCompletion.lean) → [LocalGlobalCompatibility/FontaineTateTwist](../../../AllWeights/PadicHodgeTheory/LocalGlobalCompatibility/FontaineTateTwist.lean) |
 | Constituents.lean | 1 | [Lattice/Trace](Trace.lean) → [Character/Constituents](../Constituents.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [RegularRings/UniqueFactorization](RegularRings/
 
 [RegularRings/UniqueFactorization](RegularRings/UniqueFactorization.lean) → [LineBundles/JacobianExistenceOfFiniteBySections](../AbelianVarieties/LineBundles/JacobianExistenceOfFiniteBySections.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RegularRings/UniqueFactorization.lean](RegularRings/UniqueFactorization.lean#L1458) at line 1458
+## Statement of `Module.exists_isSMulRegular_of_depth_pos`
 
-~~~lean
-theorem IsRegularRing.uniqueFactorizationMonoid_of_isLocalRing
-~~~
+In this subtree, [RegularRings.KrullDepthEqDimension](RegularRings/KrullDepthEqDimension.lean#L502) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RegularRings/IsDomain.lean](RegularRings/IsDomain.lean#L397) at line 397
+- $( h : 0 \lt \mathsf{Module} . \mathsf{depth} \thinspace R \thinspace M )$
 
-~~~lean
-theorem IsRegularLocalRing.isDomain (R : Type*) [CommRing R] [IsRegularLocalRing R] :
-~~~
+The conclusion is
+
+$$
+\exists x \in \mathsf{maximalIdeal} \thinspace R , \mathsf{IsSMulRegular} \thinspace M \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma Module.exists_isSMulRegular_of_depth_pos
+    (h : 0 < Module.depth R M) :
+    ∃ x ∈ maximalIdeal R, IsSMulRegular M x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["KrullDepthEqDimension"]
+    m2["PatchingSystem"]
+    m3["UniqueFactorization"]
+    m4["KrullMiracleFlatness"]
+    m5["RationalMapExtension"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Proofs.OpenCommand](../../Proofs/OpenCommand.lean) · [RegularRings.KrullDepthEqDimension](RegularRings/KrullDepthEqDimension.lean) · [CommutativeAlgebra.PatchingSystem](../../Definitions/CommutativeAlgebra/PatchingSystem.lean) · [RegularRings.UniqueFactorization](RegularRings/UniqueFactorization.lean) · [Flatness.KrullMiracleFlatness](Flatness/KrullMiracleFlatness.lean) · [AbelianSchemes.RationalMapExtension](../AbelianVarieties/AbelianSchemes/RationalMapExtension.lean)
 
 ## Subdirectories
 
@@ -86,5 +118,3 @@ theorem IsRegularLocalRing.isDomain (R : Type*) [CommRing R] [IsRegularLocalRing
 | Functoriality | 41 | [Etale/NormalLocalization](Etale/NormalLocalization.lean) → [Lefschetz/TraceFormula](../../../../Functoriality/SmallRank/EtaleCohomology/Lefschetz/TraceFormula.lean) |
 | ModuliSpaces | 30 | [GradedRings/HomogeneousPrimeAvoidance](GradedRings/HomogeneousPrimeAvoidance.lean) → [PolarisedAbelianSchemes/ThetaModuliQuasiProjective](../ModuliSpaces/PolarisedAbelianSchemes/ThetaModuliQuasiProjective.lean) |
 | ArtinConjecture | 13 | [Depth/KrullAssociatedPrimeBound](Depth/KrullAssociatedPrimeBound.lean) → [FixedPointDerivations/Syzygies](../../../../ArtinConjecture/GaloisFields/Algebra/FixedPointDerivations/Syzygies.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

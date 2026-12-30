@@ -16,17 +16,47 @@ One exit from this directory is [FramesJetOperators](FramesJetOperators.lean), i
 
 [PuncturedPlane/FramesJetOperators](FramesJetOperators.lean) → [RankEstimates/Defs](../../LinearAlgebra/RankEstimates/Defs.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FramesJetOperators.lean](FramesJetOperators.lean#L20) at line 20
+## Statement of `lmW6_ball`
 
-~~~lean
-structure TayLaws (x : Pl S) : Prop where
-~~~
+In this directory, [PuncturedPlane.TaylorBounds](TaylorBounds.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TaylorBounds.lean](TaylorBounds.lean#L279) at line 279
+- $( p : \mathsf{Pl} \thinspace S )$
 
-~~~lean
-theorem tay_le (x : Pl S) : ∃ (Z : Set (UniversalCover₂ x)) (C : ℝ), IsCompact Z ∧ 0 ≤ C ∧ ∀ (f : UniversalCover₂ x → ℂ) (B : ℝ), Hol f →
-~~~
+The conclusion is
+
+$$
+\exists r \gt 0 , \forall s \in S , s \notin \mathsf{ball} \thinspace p . 1 \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lmW6_ball
+    (p : Pl S) :
+    ∃ r > 0, ∀ s ∈ S, s ∉ ball p.1 r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cusps"]
+    m1["TaylorBounds"]
+    m2["TaylorTwoConstants"]
+    m3["TaylorFiniteOrderAtCusp"]
+    m4["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[PuncturedPlane.Cusps](Cusps.lean) · [PuncturedPlane.TaylorBounds](TaylorBounds.lean) · [RiemannSurfaces.TaylorTwoConstants](../RiemannSurfaces/TaylorTwoConstants.lean) · [PuncturedPlane.TaylorFiniteOrderAtCusp](TaylorFiniteOrderAtCusp.lean) · [ModularLambda.Defs](../../AutomorphicForms/ModularLambda/Defs.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 2 | [PuncturedPlane/TaylorBounds](TaylorBounds.lean) → [ModularLambda/Defs](../../AutomorphicForms/ModularLambda/Defs.lean) |
 | LinearAlgebra | 1 | [PuncturedPlane/FramesJetOperators](FramesJetOperators.lean) → [RankEstimates/Defs](../../LinearAlgebra/RankEstimates/Defs.lean) |
 | PadicPeriodBound | 1 | [PuncturedPlane/FramesJetOperators](FramesJetOperators.lean) → [GradedLattices/CuspedLatticeOperators](../../../../PadicPeriodBound/GradedLattices/CuspedLatticeOperators.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

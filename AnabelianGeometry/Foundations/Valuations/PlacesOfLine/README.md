@@ -16,17 +16,47 @@ One exit from this directory is [FrobeniusPeriodicSubfield](FrobeniusPeriodicSub
 
 [PlacesOfLine/FrobeniusPeriodicSubfield](FrobeniusPeriodicSubfield.lean) → [CurveTraceFormula/ConstantField](../../TraceFormula/CurveTraceFormula/ConstantField.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FrobeniusPeriodicSubfield.lean](FrobeniusPeriodicSubfield.lean#L59) at line 59
+## Statement of `mem_kO_iff_mem_algebraicConstants`
 
-~~~lean
-theorem mem_of_root {P : Polynomial F} (hP : P ≠ 0) (hc : ∀ n, P.coeff n ∈ sub (F := F) p)
-~~~
+In this directory, [PlacesOfLine.ConstantField](ConstantField.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L116) at line 116
+- $\lbrace x : D . \mathsf{Om} \rbrace$
 
-~~~lean
-theorem chebotarevWeilReciprocityCore_of_cheb (hC : ChebotarevFiniteFieldSplit.ChebotarevTwoPoints) : ChebotarevWeilReciprocityCore :=
-~~~
+Here $\mathbf{N1}$ denotes `algebraicConstants`.
+
+The conclusion is
+
+$$
+x \in \mathsf{kO} \thinspace p \thinspace D \leftrightarrow x \in \mathbf{N1} \thinspace p \thinspace D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_kO_iff_mem_algebraicConstants
+    {x : D.Om} :
+    x ∈ kO p D ↔ x ∈ algebraicConstants p D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Frobenius<br/>PeriodicSubfield"]
+    m1["ConstantField"]
+    m2["ArithmeticStepStatement"]
+    m3["PolynomialPullback"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[PlacesOfLine.FrobeniusPeriodicSubfield](FrobeniusPeriodicSubfield.lean) · [PlacesOfLine.ConstantField](ConstantField.lean) · [PlacesOfLine.ArithmeticStepStatement](ArithmeticStepStatement.lean) · [PlacesOfLine.PolynomialPullback](PolynomialPullback.lean)
 
 ## Files here
 
@@ -72,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FundamentalGroups | 2 | [PlacesOfLine/FrobeniusPeriodicSubfield](FrobeniusPeriodicSubfield.lean) → [TowerInstance/Constants](../../FundamentalGroups/TowerInstance/Constants.lean) |
 | Assembly | 1 | [PlacesOfLine/Main](Main.lean) → [PlacesAndCharacters/Part01](../../Assembly/PlacesAndCharacters/Part01.lean) |
 | Curves | 1 | [PlacesOfLine/ChebotarevStepStatement](ChebotarevStepStatement.lean) → [ChebotarevOnLine/FiniteOrbits](../../Curves/ChebotarevOnLine/FiniteOrbits.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

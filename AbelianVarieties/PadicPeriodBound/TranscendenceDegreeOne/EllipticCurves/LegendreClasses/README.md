@@ -16,17 +16,52 @@ One exit from this directory is [SheetTransport](SheetTransport.lean), imported 
 
 [LegendreClasses/SheetTransport](SheetTransport.lean) → [LegendreFamily/Membership](../../Assembly/LegendreFamily/Membership.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SheetTransport.lean](SheetTransport.lean#L193) at line 193
+## Statement of `intCast_zmod_vector_surjective`
 
-~~~lean
-theorem sheet_transport_of_transport_values (V : ValStmt) : LegendreTransportLemma := fun τ h => by
-~~~
+In this directory, [LegendreClasses.SheetTransport](SheetTransport.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BaseClass.lean](BaseClass.lean#L155) at line 155
+- $[ \mathsf{NeZero} \thinspace N ]$
 
-~~~lean
-theorem classStatement_of_moebius_of_velu (M : LegendreMoebiusStatement) (V : VeluIsogenyStatement) : LegendreClassesLemma := fun k => ⟨weightZero_pow_baseClass, fun c => ⟨fun W => ⟨BaseSubfield₂, le_rf…
-~~~
+- $( w : \mathsf{Fin} \thinspace ( g + g ) \to \mathsf{ZMod} \thinspace N )$
+
+The conclusion is
+
+$$
+\exists m , \mathsf{cz} \thinspace N \thinspace m = w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem intCast_zmod_vector_surjective
+    [NeZero N]
+    (w : Fin (g + g) → ZMod N) :
+    ∃ m, cz N m = w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Generic"]
+    m1["SheetTransport"]
+    m2["GaloisFromTowers"]
+    m3["DeckInGalois"]
+    m4["BaseClass"]
+    m5["Membership"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TorsionTower.Generic](../../../../MumfordTate/TateForms/Families/TorsionTower/Generic.lean) · [LegendreClasses.SheetTransport](SheetTransport.lean) · [TorsionTower.GaloisFromTowers](../../../../MumfordTate/TateForms/GaloisRepresentations/TorsionTower/GaloisFromTowers.lean) · [DeckOrbit.DeckInGalois](../../GaloisRepresentations/DeckOrbit/DeckInGalois.lean) · [LegendreClasses.BaseClass](BaseClass.lean) · [LegendreFamily.Membership](../../Assembly/LegendreFamily/Membership.lean)
 
 ## Files here
 
@@ -60,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 6 | [LegendreClasses/BaseClass](BaseClass.lean) → [LegendreFamily/Membership](../../Assembly/LegendreFamily/Membership.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

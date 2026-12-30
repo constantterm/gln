@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [SublatticeModule/Main](Main.lean) → [ClosedSurfaceGroups/FromExistence](../FromExistence.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L87) at line 87
+## Statement of `is_Iso_atEveryPrime`
 
-~~~lean
-theorem sublattice_module_classes_iso_atEveryPrime : KernelBoundedByPowerSpaceAtEveryPrime p := by
-~~~
+In this directory, [SublatticeModule.Main](Main.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FoxMatrix.lean](FoxMatrix.lean#L25) at line 25
+- $( \mathsf{hCu} : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem exists_sublattice_fox_matrix_atEveryPrime {X : CtxAtEveryPrime p} (M M' : ModAtEveryPrime X) (z : PtAtEveryPrime M) (k : ℕ) (π : M'.B →ₗ[ℤ_[p]] M.B)
-~~~
+Here $\mathbf{N1}$ denotes `CuspStatementAtEveryPrime`, $\mathbf{N2}$ denotes `KernelClassesInvariantAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem is_Iso_atEveryPrime
+    (hCu : CuspStatementAtEveryPrime p) :
+    KernelClassesInvariantAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FoxMatrix"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>ClosedSurfaceGroups.SublatticeModule.Main"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>ClosedSurfaceGroups.SublatticeModule.Main"]
+    m3["IntermediateStatements"]
+    m4["FromExistence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SublatticeModule.FoxMatrix](FoxMatrix.lean) · [SublatticeModule.Main](Main.lean) · [SublatticeModule.Main](../../../../AbsoluteGrothendieckConjecture/ClosedSurfaceGroups/SublatticeModule/Main.lean) · [Clusters.IntermediateStatements](../Clusters/IntermediateStatements.lean) · [ClosedSurfaceGroups.FromExistence](../FromExistence.lean)
 
 ## Files here
 
@@ -55,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FromExistence.lean | 1 | [SublatticeModule/Main](Main.lean) → [ClosedSurfaceGroups/FromExistence](../FromExistence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

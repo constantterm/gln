@@ -16,17 +16,49 @@ One exit from this directory is [Count](Count.lean), imported by [Density/Cohomo
 
 [GreenbergWiles/Count](Count.lean) → [CohomologyCounts/Counts](../CohomologyCounts/Counts.lean) → … 16 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Count.lean](Count.lean#L272) at line 272
+## Statement of `cc_mem`
 
-~~~lean
-theorem card_le_finrank_cocycles_trivial (lev : D.IsLevel A.set S) (M : Mark D S) :
-~~~
+In this directory, [GreenbergWiles.Count](Count.lean#L110) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MinusPart.lean](MinusPart.lean#L173) at line 173
+- $( b : \mathsf{Bool} )$
 
-~~~lean
-theorem card_minus_ge (lev : D.IsLevel A.set S) (M : Mark D S) :
-~~~
+The conclusion is
+
+$$
+\mathsf{cc} \thinspace b \in D . F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cc_mem
+    (b : Bool) :
+    cc b ∈ D.F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FieldsWeights<br/>LevelsLemmas"]
+    m1["Count"]
+    m2["LimitFields"]
+    m3["CocycleCount"]
+    m4["MinusPart"]
+    m5["Counts"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[EveryField.FieldsWeightsLevelsLemmas](../../../FieldsWeightsLevelsLemmas.lean) · [GreenbergWiles.Count](Count.lean) · [Duality.LimitFields](../../../../../SolubleLayers/SelmerGroups/Duality/LimitFields.lean) · [Models.CocycleCount](../../../../../SolubleLayers/SelmerGroups/Models/CocycleCount.lean) · [GreenbergWiles.MinusPart](MinusPart.lean) · [CohomologyCounts.Counts](../CohomologyCounts/Counts.lean)
 
 ## Files here
 
@@ -55,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | CohomologyCounts | 2 | [GreenbergWiles/Count](Count.lean) → [CohomologyCounts/Counts](../CohomologyCounts/Counts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

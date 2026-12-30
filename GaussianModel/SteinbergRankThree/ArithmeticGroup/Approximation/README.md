@@ -16,17 +16,50 @@ One exit from this directory is [WeakApproximation](WeakApproximation.lean), imp
 
 [Approximation/WeakApproximation](WeakApproximation.lean) → [ArithmeticGroups/LocalCommutators](../../../SteinbergForms/ArithmeticGroups/LocalCommutators.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WeakApproximation.lean](WeakApproximation.lean#L65) at line 65
+## Statement of `rest_incl_mul`
 
-~~~lean
-theorem Γ.exists_near_pi {ι : Type*} [Finite ι] {K : ι → Type} [∀ i, NormedField (K i)] [∀ i, Algebra E (K i)] (φ : ∀ i, Scal →ₐ[E] K i)
-~~~
+In this directory, [Approximation.KneserFactor](KneserFactor.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SL3AlmostSimple.lean](SL3AlmostSimple.lean#L153) at line 153
+- $( F : \mathsf{DirectFactor} \thinspace A \thinspace B )$
 
-~~~lean
-theorem exists_escape : ∃ T : Set SL(3, K), T.Finite ∧
-~~~
+- $( t \thinspace x )$
+
+The conclusion is
+
+$$
+F . \mathsf{rest} \thinspace ( F . \mathsf{incl} \thinspace t \cdot x ) = F . \mathsf{rest} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rest_incl_mul
+    (F : DirectFactor A B)
+    (t x) :
+    F.rest (F.incl t * x) = F.rest x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SL3AlmostSimple"]
+    m1["KneserFactor"]
+    m2["Approximation.<br/>StrongApproximation"]
+    m3["WeakApproximation"]
+    m4["ArithmeticGroup.<br/>StrongApproximation"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Approximation.SL3AlmostSimple](SL3AlmostSimple.lean) · [Approximation.KneserFactor](KneserFactor.lean) · [Approximation.StrongApproximation](StrongApproximation.lean) · [Approximation.WeakApproximation](WeakApproximation.lean) · [ArithmeticGroup.StrongApproximation](../StrongApproximation.lean)
 
 ## Files here
 
@@ -62,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Orbits | 1 | [Approximation/SL3AlmostSimple](SL3AlmostSimple.lean) → [Orbits/SparseDoubleCosets](../Orbits/SparseDoubleCosets.lean) |
 | StrongApproximation.lean | 1 | [Approximation/StrongApproximation](StrongApproximation.lean) → [ArithmeticGroup/StrongApproximation](../StrongApproximation.lean) |
 | Zassenhaus | 1 | [Approximation/SL3AlmostSimple](SL3AlmostSimple.lean) → [Zassenhaus/Main](../Zassenhaus/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

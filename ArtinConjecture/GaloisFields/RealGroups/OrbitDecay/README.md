@@ -16,17 +16,52 @@ One exit from this directory is [Hilbert90](Hilbert90.lean), imported by [Assemb
 
 [OrbitDecay/Hilbert90](Hilbert90.lean) → [LocalTheory/InfinitePlace](../../Assembly/LocalTheory/InfinitePlace.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Hilbert90.lean](Hilbert90.lean#L69) at line 69
+## Statement of `Lm_GL`
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.hilbertNinetyUnitDetClaim_holds : ArtinGalois.EllipticWhittakerLocal.HilbertNinetyUnitDetClaim := by
-~~~
+In this directory, [OrbitDecay.RightDerivativeWords](RightDerivativeWords.lean#L69) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NormComparison.lean](NormComparison.lean#L60) at line 60
+$$
+\lbrace g : \mathbf{N1}_{2} \thinspace N \rbrace
+$$
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.normComparison_holds : ArtinGalois.EllipticWhittakerLocal.L2Cmp := by
-~~~
+- $( \mathsf{hg} : \mathsf{IsUnit} \thinspace g . \mathsf{det} )$
+
+Here $\mathbf{N1}$ denotes `ComplexMatrixSpace`, $\mathbf{N2}$ denotes `OrthogonalLeftMulMap`.
+
+The conclusion is
+
+$$
+\forall o , \forall M \in \mathsf{GLs} \thinspace N , \mathbf{N2} \thinspace g \thinspace o \thinspace M \in \mathsf{GLs} \thinspace N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Lm_GL
+    {g : ComplexMatrixSpace₂ N}
+    (hg : IsUnit g.det) :
+    ∀ o, ∀ M ∈ GLs N, OrthogonalLeftMulMap g o M ∈ GLs N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ParametricDerivative"]
+    m1["RightDerivativeWords"]
+    m2["DerivativesDecay"]
+    m3["TestFunctionAverage"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[OrbitDecay.ParametricDerivative](ParametricDerivative.lean) · [OrbitDecay.RightDerivativeWords](RightDerivativeWords.lean) · [ArchimedeanTestFunction.DerivativesDecay](../ArchimedeanTestFunction/DerivativesDecay.lean) · [UnitaryAverages.TestFunctionAverage](../UnitaryAverages/TestFunctionAverage.lean)
 
 ## Files here
 
@@ -67,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 1 | [OrbitDecay/Hilbert90](Hilbert90.lean) → [SystemCentralCharacter/ArchimedeanScalar](../../AutomorphicForms/SystemCentralCharacter/ArchimedeanScalar.lean) |
 | ConvolutionFixedVector | 1 | [OrbitDecay/KernelDerivativeBound](KernelDerivativeBound.lean) → [ConvolutionFixedVector/ConvolutionCentral](../ConvolutionFixedVector/ConvolutionCentral.lean) |
 | WhittakerInjectivity | 1 | [OrbitDecay/Hilbert90](Hilbert90.lean) → [WhittakerInjectivity/Vanishing](../WhittakerInjectivity/Vanishing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,56 @@ One exit from this directory is [AlongARay](AlongARay.lean), imported by [Genera
 
 [PieriFunctions/AlongARay](AlongARay.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AlongARay.lean](AlongARay.lean#L69) at line 69
+## Statement of `pair`
 
-~~~lean
-theorem main : GodementJacquet.PieriRecursionHasSolution → St_tail → HeckePolynomialOnRaySequence := by
-~~~
+In this directory, [PieriFunctions.Recurrence](Recurrence.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Recurrence.lean](Recurrence.lean#L120) at line 120
+- $( l : \mathsf{Fin} \thinspace ( m + 1 ) \to \mathbb{Z} )$
 
-~~~lean
-theorem main : CompleteHomogeneousOnDeltaSequence := by
-~~~
+- $( j : \mathbb{N} )$
+
+- $\lbrace t : \mathsf{Finset} \thinspace ( \mathsf{Fin} \thinspace ( m + 1 ) ) \rbrace$
+
+- $( h : ( 0 : \mathsf{Fin} \thinspace ( m + 1 ) ) \notin t )$
+
+The conclusion is
+
+$$
+W \thinspace l \thinspace j \thinspace ( \mathsf{insert} \thinspace 0 \thinspace t ) = W \thinspace l \thinspace j \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pair
+    (l : Fin (m + 1) → ℤ)
+    (j : ℕ)
+    {t : Finset (Fin (m + 1))}
+    (h : (0 : Fin (m + 1)) ∉ t) :
+    W l j (insert 0 t) = W l j t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HeckeOnWhittaker"]
+    m1["Recurrence"]
+    m2["Assembly"]
+    m3["Tail"]
+    m4["Dihedral"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[EigenvectorFromZeros.HeckeOnWhittaker](../../../EigenvectorFromZeros/HeckeOnWhittaker.lean) · [PieriFunctions.Recurrence](Recurrence.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean) · [PieriFunctions.Tail](Tail.lean) · [EigenvalueQuarter.Dihedral](../../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean)
 
 ## Files here
 
@@ -60,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 4 | [PieriFunctions/AlongARay](AlongARay.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | Gluing | 1 | [PieriFunctions/Swap](Swap.lean) → [Gluing/ColumnLemmas](../Gluing/ColumnLemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

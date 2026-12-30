@@ -16,17 +16,49 @@ One exit from this directory is [Rotation](Rotation.lean), imported by [Position
 
 [RankOne/Rotation](Rotation.lean) → [UnitQuaternions/Defs](../../../QuaternionForms/Position/UnitQuaternions/Defs.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Rotation.lean](Rotation.lean#L120) at line 120
+## Statement of `rot_eq`
 
-~~~lean
-theorem SpecialOrthogonalThree.center_eq_bot : Subgroup.center SpecialOrthogonalThree = ⊥ := (Subgroup.Normal.eq_bot_or_eq_top inferInstance).resolve_right fun e =>
-~~~
+In this directory, [RankOne.Rotation](Rotation.lean#L84) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Quaternions.lean](Quaternions.lean#L138) at line 138
+- $\lbrace p \thinspace q \rbrace$
 
-~~~lean
-theorem perfect : commutator S3 = ⊤ := by_contra fun t => by
-~~~
+The conclusion is
+
+$$
+\mathsf{rot} \thinspace p = \mathsf{rot} \thinspace q \leftrightarrow p = q \lor p = - q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rot_eq
+    {p q} :
+    rot p = rot q ↔ p = q ∨ p = -q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Quaternions"]
+    m1["Rotation"]
+    m2["CompactLieGroups.Defs"]
+    m3["Subgroups"]
+    m4["CentralExtension"]
+    m5["UnitQuaternions.Defs"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[RankOne.Quaternions](Quaternions.lean) · [RankOne.Rotation](Rotation.lean) · [CompactLieGroups.Defs](../Defs.lean) · [RankOne.Subgroups](Subgroups.lean) · [RankOne.CentralExtension](CentralExtension.lean) · [UnitQuaternions.Defs](../../../QuaternionForms/Position/UnitQuaternions/Defs.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 1 | [RankOne/Quaternions](Quaternions.lean) → [LocalLanglandsBijection/InverseRoots](../../../../AutomorphicForms/GeneralLinear/NumberFields/PadicGroups/LocalLanglandsBijection/InverseRoots.lean) |
 | Laurent | 1 | [RankOne/Main](Main.lean) → [Clifford/Main](../../Laurent/Clifford/Main.lean) |
 | Statement | 1 | [RankOne/Rotation](Rotation.lean) → [Statement/Poisson](../../Statement/Poisson.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

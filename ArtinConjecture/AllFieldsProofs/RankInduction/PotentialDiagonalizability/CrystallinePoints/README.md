@@ -16,17 +16,52 @@ One exit from this directory is [PointOfMatrix](PointOfMatrix.lean), imported by
 
 [CrystallinePoints/PointOfMatrix](PointOfMatrix.lean) → [Connection/UnbrokenSameClassProof](../Connection/UnbrokenSameClassProof.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PointOfMatrix.lean](PointOfMatrix.lean#L10) at line 10
+## Statement of `galoisEmbeddingAction_mul`
 
-~~~lean
-theorem lemma8b (B : Base p) {E : PadicCoeffField p} [FiniteDimensional ℚ_[p] E] (ϖ : OE E) (hE : IsSplittingCoefficientField B E ϖ) (X : DistinguishedElementData B.𝒦 E) (hX : X.u = B.x) (hcl : ∀ z : Fl…
-~~~
+In a related module on the import path, [ElementaryDivisors.Main](../../../PotentialDiagonalizability/ElementaryDivisors/Main.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CrystallineDatum.lean](CrystallineDatum.lean#L15) at line 15
+- $( g \thinspace h : \Gamma \thinspace p )$
 
-~~~lean
-theorem exists_datum_of_crystalline (B : Base p) (V : LRep p n) (hc : Crys B.𝒦.fixingSubgroup V)
-~~~
+- $( \sigma : \mathsf{Sg} \thinspace E )$
+
+The conclusion is
+
+$$
+\mathsf{gS} \thinspace ( g \cdot h ) \thinspace \sigma = \mathsf{gS} \thinspace g \thinspace ( \mathsf{gS} \thinspace h \thinspace \sigma )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem galoisEmbeddingAction_mul
+    (g h : Γ p)
+    (σ : Sg E) :
+    gS (g * h) σ = gS g (gS h σ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["InvariantDatum"]
+    m2["Frame"]
+    m3["FrobeniusMatrix"]
+    m4["DeRhamComponents"]
+    m5["Uniqueness"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m4 --> m0
+    m5 --> m0
+```
+
+[ElementaryDivisors.Main](../../../PotentialDiagonalizability/ElementaryDivisors/Main.lean) · [CrystallinePoints.InvariantDatum](InvariantDatum.lean) · [AuxiliaryFields.Frame](../AuxiliaryFields/Frame.lean) · [CrystallinePoints.FrobeniusMatrix](FrobeniusMatrix.lean) · [ElementaryDivisors.DeRhamComponents](../../../PotentialDiagonalizability/ElementaryDivisors/DeRhamComponents.lean) · [ElementaryDivisors.Uniqueness](../../../PotentialDiagonalizability/ElementaryDivisors/Uniqueness.lean)
 
 ## Files here
 
@@ -60,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Connection | 1 | [CrystallinePoints/PointOfMatrix](PointOfMatrix.lean) → [Connection/UnbrokenSameClassProof](../Connection/UnbrokenSameClassProof.lean) |
 | PointData | 1 | [CrystallinePoints/CrystallineDatum](CrystallineDatum.lean) → [PointData/DeterminantDivides](../PointData/DeterminantDivides.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

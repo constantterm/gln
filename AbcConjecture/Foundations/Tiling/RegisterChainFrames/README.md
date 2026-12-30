@@ -16,17 +16,47 @@ One exit from this directory is [Frame](Frame.lean), imported by [Foundations/Ti
 
 [RegisterChainFrames/Frame](Frame.lean) → [Tiling/LevelZero](../LevelZero.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Frame.lean](Frame.lean#L215) at line 215
+## Statement of `e_pos`
 
-~~~lean
-theorem ChainRegisterProduct.same_mul {I' : Finset Bit} {c : VChain I} {c' : VChain I'} {n : Fin c.q → ℕ} {n' : Fin c'.q → ℕ}
-~~~
+In this directory, [RegisterChainFrames.Chain](Chain.lean#L116) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Limit.lean](Limit.lean#L27) at line 27
+- $( i : \mathsf{Fin} \thinspace c . q )$
 
-~~~lean
-theorem inFrame_of_tendsto (F : Flat) {C R J : Type} {r : HeightedRankFunction C R} {pc : J → ℝ → C} {pr : J → ℝ → R}
-~~~
+The conclusion is
+
+$$
+0 \lt c . e \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem e_pos
+    (i : Fin c.q) :
+    0 < c.e i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Support"]
+    m1["Chain"]
+    m2["ModelAtZeroLaws"]
+    m3["UniformTypes"]
+    m4["Frame"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ProbabilityLemmas.Support](../../Preliminaries/ProbabilityLemmas/Support.lean) · [RegisterChainFrames.Chain](Chain.lean) · [Tiling.ModelAtZeroLaws](../ModelAtZeroLaws.lean) · [Tiling.UniformTypes](../UniformTypes.lean) · [RegisterChainFrames.Frame](Frame.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LevelZero.lean | 2 | [RegisterChainFrames/Frame](Frame.lean) → [Tiling/LevelZero](../LevelZero.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

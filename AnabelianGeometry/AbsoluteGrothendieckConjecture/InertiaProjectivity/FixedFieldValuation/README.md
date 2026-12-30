@@ -16,17 +16,52 @@ One exit from this directory is [Discreteness](Discreteness.lean), imported by [
 
 [FixedFieldValuation/Discreteness](Discreteness.lean) → [AxSenTate/EigenCharacter](../../HomologyCharacter/AxSenTate/EigenCharacter.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Discreteness.lean](Discreteness.lean#L31) at line 31
+## Statement of `mem_maxUnramified_of_fixed_by_inertia`
 
-~~~lean
-theorem existsUniformizerFixedField_holds : ExistsUniformizerFixedField p := by
-~~~
+In this directory, [FixedFieldValuation.ValueGroup](ValueGroup.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ResidueRootsOfUnity.lean](ResidueRootsOfUnity.lean#L49) at line 49
+- $( a : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem residueRepresentativesPDivisible_holds : ResidueRepresentativesPDivisible p := ⟨exists_primeToPRootOfUnity_norm_sub_lt_one p, exists_pow_prime_eq_of_mem_primeToPRootsOfUnity p⟩
-~~~
+- $( \mathsf{ha} : \forall \sigma : \mathbf{N2} \thinspace p , ( \sigma : \mathbf{N3} \thinspace p ) \thinspace a = a )$
+
+Here $\mathbf{N1}$ denotes `PadicAlgebraicClosure`, $\mathbf{N2}$ denotes `padicInertiaSubgroup`, $\mathbf{N3}$ denotes `padicAbsGaloisGroup`.
+
+The conclusion is
+
+$$
+a \in \mathsf{maxUnramified} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_maxUnramified_of_fixed_by_inertia
+    (a : PadicAlgebraicClosure p)
+    (ha : ∀ σ : padicInertiaSubgroup p, (σ : padicAbsGaloisGroup p) a = a) :
+    a ∈ maxUnramified p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PthRootNearOne"]
+    m1["ValueGroup"]
+    m2["Continuity"]
+    m3["IrreducibleReduction"]
+    m4["Discreteness"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FixedFieldValuation.PthRootNearOne](PthRootNearOne.lean) · [FixedFieldValuation.ValueGroup](ValueGroup.lean) · [GaloisActionOnCp.Continuity](../../MultiplicativeFormalGroupLeaf/GaloisActionOnCp/Continuity.lean) · [CyclotomicReduction.IrreducibleReduction](../../PadicGaloisTowers/CyclotomicReduction/IrreducibleReduction.lean) · [FixedFieldValuation.Discreteness](Discreteness.lean)
 
 ## Files here
 
@@ -59,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProjectivityFromCohomologyVanishing.lean | 3 | [FixedFieldValuation/Discreteness](Discreteness.lean) → [InertiaProjectivity/ProjectivityFromCohomologyVanishing](../ProjectivityFromCohomologyVanishing.lean) |
 | HomologyCharacter | 2 | [FixedFieldValuation/Discreteness](Discreteness.lean) → [AxSenTate/EigenCharacter](../../HomologyCharacter/AxSenTate/EigenCharacter.lean) |
 | ProPGrothendieckConjecture | 2 | [FixedFieldValuation/Discreteness](Discreteness.lean) → [SurfaceGroupTowers/Inertia](../../../ProPGrothendieckConjecture/SurfaceGroupTowers/Inertia.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

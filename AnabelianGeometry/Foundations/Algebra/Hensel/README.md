@@ -16,11 +16,63 @@ One exit from this directory is [NilpotentIdeal](NilpotentIdeal.lean), imported 
 
 [Hensel/NilpotentIdeal](NilpotentIdeal.lean) → [FrobeniusDecomposition/FrobeniusLift](../FrobeniusDecomposition/FrobeniusLift.lean) → … 24 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NilpotentIdeal.lean](NilpotentIdeal.lean#L37) at line 37
+## Statement of `nil_of_mem`
 
-~~~lean
-theorem hensn_holds : PadicSections.G.StableImageTrace.HenselNilpotentIdeal := by
-~~~
+In this directory, [Hensel.NilpotentIdeal](NilpotentIdeal.lean#L11) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace B : \mathsf{Type} \rbrace$
+
+- $[ \mathsf{CommRing} \thinspace B ]$
+
+- $\lbrace I : \mathsf{Ideal} \thinspace B \rbrace$
+
+- $\lbrace n : \mathbb{N} \rbrace$
+
+- $( \mathsf{hn} : I^{n} = \bot )$
+
+- $\lbrace x : B \rbrace$
+
+- $( \mathsf{hx} : x \in I )$
+
+The conclusion is
+
+$$
+x^{n} = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma nil_of_mem
+    {B : Type}
+    [CommRing B]
+    {I : Ideal B}
+    {n : ℕ}
+    (hn : I ^ n = ⊥)
+    {x : B}
+    (hx : x ∈ I) :
+    x ^ n = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TraceAlongChain"]
+    m1["NilpotentIdeal"]
+    m2["FrobeniusLift"]
+    m3["HenselRoot"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[FrobeniusModels.TraceAlongChain](../FrobeniusModels/TraceAlongChain.lean) · [Hensel.NilpotentIdeal](NilpotentIdeal.lean) · [FrobeniusDecomposition.FrobeniusLift](../FrobeniusDecomposition/FrobeniusLift.lean) · [WittLiftFunctoriality.HenselRoot](../../FormalGeometry/WittLiftFunctoriality/HenselRoot.lean)
 
 ## Files here
 
@@ -46,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FormalGeometry | 1 | [Hensel/NilpotentIdeal](NilpotentIdeal.lean) → [WittLiftFunctoriality/HenselRoot](../../FormalGeometry/WittLiftFunctoriality/HenselRoot.lean) |
 | FrobeniusDecomposition | 1 | [Hensel/NilpotentIdeal](NilpotentIdeal.lean) → [FrobeniusDecomposition/FrobeniusLift](../FrobeniusDecomposition/FrobeniusLift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Product/Odometer
 
 [ExactSequences/Main](Main.lean) → [Odometer/DimensionMonomial](../../LineBundles/Product/Odometer/DimensionMonomial.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Splitting.lean](Splitting.lean#L111) at line 111
+## Statement of `IsShade.loweredWeight_le`
 
-~~~lean
-theorem split [Finite κ'] (n : IsWide p.ω ρ) (k : j.Keeps ρ) (n' : ∀ b, IsWeight (τ b)) (k' : ∀ b, j.Keeps (τ b))
-~~~
+In this directory, [ExactSequences.Twists](Twists.lean#L115) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RegularModules/Defs.lean](RegularModules/Defs.lean#L15) at line 15
+- $( h : \mathsf{IsShade} \thinspace \sigma \thinspace \Gamma \thinspace \omega \thinspace \mu )$
 
-~~~lean
-structure Scalars where
-~~~
+- $( Z \thinspace R \thinspace g \thinspace z )$
+
+The conclusion is
+
+$$
+\mathsf{lowerOnPatch} \thinspace Z \thinspace R \thinspace \mu \thinspace g \thinspace z \le \mu \thinspace g \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsShade.loweredWeight_le
+    (h : IsShade σ Γ ω μ)
+    (Z R g z) :
+    lowerOnPatch Z R μ g z ≤ μ g z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Colourings"]
+    m1["Twists"]
+    m2["PartialSums"]
+    m3["RungeApproximation"]
+    m4["Generation"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ExactSequences.Colourings](Colourings.lean) · [ExactSequences.Twists](Twists.lean) · [ExactSequences.PartialSums](PartialSums.lean) · [ExactSequences.RungeApproximation](RungeApproximation.lean) · [Sections.Generation](../../Picard/Nets/Sections/Generation.lean)
 
 ## Subdirectories
 
@@ -75,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SteinbergForms | 7 | [RegularModules/Koszul](RegularModules/Koszul.lean) → [ScalarSections/CubeCohomology](../../../SteinbergForms/Cycles/ScalarSections/CubeCohomology.lean) |
 | Frames | 4 | [ExactSequences/Colourings](Colourings.lean) → [Scalars/Cutoff](../../Frames/Forms/Scalars/Cutoff.lean) |
 | Generation | 2 | [ExactSequences/Splitting](Splitting.lean) → [Transfer/Sections](../../Generation/Transfer/Sections.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

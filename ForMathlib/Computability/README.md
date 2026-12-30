@@ -16,17 +16,46 @@ One exit from this directory is [ComputablePredicates](ComputablePredicates.lean
 
 [Computability/ComputablePredicates](ComputablePredicates.lean) → [Equations/Main](../../AbelianVarieties/EffectiveTheta/Equations/Main.lean) → … 5 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [ComputablePredicates.lean](ComputablePredicates.lean#L268) at line 268
+## Statement of `mem_ints_iff_natAbs_le`
 
-~~~lean
-theorem pprime {f : α → ℕ} (hf : Computable f) : ComputablePred fun a => (f a).Prime :=
-~~~
+In this directory, [Computability.PrimitiveRecursiveCubes](PrimitiveRecursiveCubes.lean#L129) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LogHeightIntegral.lean](LogHeightIntegral.lean#L134) at line 134
+- $\lbrace b : \mathbb{N} \rbrace$
 
-~~~lean
-theorem integral {T : κ × ι → Type} [∀ q, Fintype (T q)] (c : Option (Σ q, T q) → K)
-~~~
+- $\lbrace z : \mathbb{Z} \rbrace$
+
+The conclusion is
+
+$$
+z \in \mathsf{integerList} \thinspace b \leftrightarrow z . \mathsf{natAbs} \le b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_ints_iff_natAbs_le
+    {b : ℕ}
+    {z : ℤ} :
+    z ∈ integerList b ↔ z.natAbs ≤ b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PrimitiveRecursiveCubes"]
+    m1["ComputablePredicates"]
+    m2["Main"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[Computability.PrimitiveRecursiveCubes](PrimitiveRecursiveCubes.lean) · [Computability.ComputablePredicates](ComputablePredicates.lean) · [Equations.Main](../../AbelianVarieties/EffectiveTheta/Equations/Main.lean)
 
 ## Files here
 
@@ -45,5 +74,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AbelianVarieties | 5 | [Computability/ComputablePredicates](ComputablePredicates.lean) → [Equations/Main](../../AbelianVarieties/EffectiveTheta/Equations/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

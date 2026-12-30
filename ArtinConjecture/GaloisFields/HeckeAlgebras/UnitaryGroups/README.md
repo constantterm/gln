@@ -16,11 +16,51 @@ One exit from this directory is [SatakeUniqueness](SatakeUniqueness.lean), impor
 
 [UnitaryGroups/SatakeUniqueness](SatakeUniqueness.lean) → [Polarization/EulerPolynomials](../../Families/Polarization/EulerPolynomials.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SatakeUniqueness.lean](SatakeUniqueness.lean#L52) at line 52
+## Statement of `multiset_eq_of_esymm_eq₁₀`
 
-~~~lean
-theorem ArtinGalois.UGrpF.N.satUnique_holds : ArtinGalois.UGrpF.N.SatUnique := by
-~~~
+In this directory, [UnitaryGroups.SatakeUniqueness](SatakeUniqueness.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace a \thinspace b : \mathsf{Multiset} \thinspace \mathbb{C} \rbrace$
+
+- $( \mathsf{hc} : a . \mathsf{card} = b . \mathsf{card} )$
+
+- $( h : \forall i \le a . \mathsf{card} , a . \mathsf{esymm} \thinspace i = b . \mathsf{esymm} \thinspace i )$
+
+The conclusion is
+
+$$
+a = b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem multiset_eq_of_esymm_eq₁₀
+    {a b : Multiset ℂ}
+    (hc : a.card = b.card)
+    (h : ∀ i ≤ a.card, a.esymm i = b.esymm i) :
+    a = b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Automorphic<br/>FormsProperties"]
+    m1["SatakeUniqueness"]
+    m2["EulerPolynomials"]
+    m3["HeckeEigenvalue"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[UnitaryGroups.AutomorphicFormsProperties](../../Statements/UnitaryGroups/AutomorphicFormsProperties.lean) · [UnitaryGroups.SatakeUniqueness](SatakeUniqueness.lean) · [Polarization.EulerPolynomials](../../Families/Polarization/EulerPolynomials.lean) · [PatchedEigenspace.HeckeEigenvalue](../../Families/PatchedEigenspace/HeckeEigenvalue.lean)
 
 ## Files here
 
@@ -45,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Families | 1 | [UnitaryGroups/SatakeUniqueness](SatakeUniqueness.lean) → [Polarization/EulerPolynomials](../../Families/Polarization/EulerPolynomials.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

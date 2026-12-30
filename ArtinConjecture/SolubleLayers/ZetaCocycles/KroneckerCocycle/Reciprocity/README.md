@@ -16,17 +16,48 @@ One exit from this directory is [Idele](Idele.lean), imported by [ZetaOperator/E
 
 [Reciprocity/Idele](Idele.lean) → [EllipticFunctions/Conjugates](../../../LinearMethod/ZetaOperator/EllipticFunctions/Conjugates.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Idele.lean](Idele.lean#L76) at line 76
+## Statement of `Rel.tors_iff`
 
-~~~lean
-theorem exists_idele (ex' : ∀ y, ∃ x, G x y) (bd' : ∀ x, G x 0 → ∃ a : 𝓞 k, a = x) (b : (Af k)ˣ) :
-~~~
+In this directory, [Reciprocity.Lattice](Lattice.lean#L195) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConjugateTorus.lean](ConjugateTorus.lean#L131) at line 131
+- $( r : \mathsf{Rel} \thinspace s \thinspace L \thinspace z \thinspace ( \mathsf{vs} \thinspace s \thinspace v ) )$
 
-~~~lean
-theorem Link.conj (T : Link X X' s J) (hL : tors L = X.M n) {H} (h : IsPol L H) :
-~~~
+- $( h : \mathsf{IsPol} \thinspace L \thinspace H )$
+
+The conclusion is
+
+$$
+z \in \mathsf{tors} \thinspace L \leftrightarrow v \in \mathsf{tors} \thinspace ( \mathsf{lat} \thinspace L \thinspace s )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Rel.tors_iff
+    (r : Rel s L z (vs s v))
+    (h : IsPol L H) :
+    z ∈ tors L ↔ v ∈ tors (lat L s)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExponentialMap"]
+    m1["Lattice"]
+    m2["ConjugateThetaValues"]
+    m3["ConjugateTorus"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Reciprocity.ExponentialMap](ExponentialMap.lean) · [Reciprocity.Lattice](Lattice.lean) · [Reciprocity.ConjugateThetaValues](ConjugateThetaValues.lean) · [Reciprocity.ConjugateTorus](ConjugateTorus.lean)
 
 ## Files here
 
@@ -62,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LinearMethod | 1 | [Reciprocity/Idele](Idele.lean) → [EllipticFunctions/Conjugates](../../../LinearMethod/ZetaOperator/EllipticFunctions/Conjugates.lean) |
 | Reciprocity.lean | 1 | [Reciprocity/ConjugateTorus](ConjugateTorus.lean) → [KroneckerCocycle/Reciprocity](../Reciprocity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

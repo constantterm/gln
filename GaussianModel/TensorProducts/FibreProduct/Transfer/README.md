@@ -16,17 +16,51 @@ One exit from this directory is [SiegelLemma](SiegelLemma.lean), imported by [Mo
 
 [Transfer/SiegelLemma](SiegelLemma.lean) → [FibreSquare/GoodPlaces](../../../FormsAsCovers/MainTheorem/Model/FibreSquare/GoodPlaces.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SiegelLemma.lean](SiegelLemma.lean#L14) at line 14
+## Statement of `exists_top_le`
 
-~~~lean
-theorem siuInequalityTransfer_of_counts (c : Counts 𝓜 Y) : SiuInequalityTransfer Y Y (.id E) := fun ε e => by
-~~~
+In this directory, [Transfer.Null](Null.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L60) at line 60
+- $( j : \mathsf{IsMajorant} \thinspace Z \thinspace a \thinspace Q \thinspace \varphi )$
 
-~~~lean
-theorem nonempty_geometry {o : J} (one : r o = 1) (two : ∃ j, 2 ≤ r j) : Nonempty (Geometry {c : Tuple r | Good o c}) := by
-~~~
+- $\lbrace X \rbrace$
+
+- $( h : \mathsf{IsFree} \thinspace X )$
+
+The conclusion is
+
+$$
+\exists K , \forall k , \mathsf{top} \thinspace Z \thinspace ( \mathsf{of} \thinspace ( \mathsf{partialSum} \thinspace \varphi \thinspace k ) + X ) \le K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_top_le
+    (j : IsMajorant Z a Q φ)
+    {X}
+    (h : IsFree X) :
+    ∃ K, ∀ k, top Z (of (partialSum φ k) + X) ≤ K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SiuInequality"]
+    m1["Null"]
+    m2["Main"]
+    m3["MajorantSeries"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Transfer.SiuInequality](SiuInequality.lean) · [Transfer.Null](Null.lean) · [Transfer.Main](Main.lean) · [FibreSquare.MajorantSeries](../../../FormsAsCovers/MainTheorem/Model/FibreSquare/MajorantSeries.lean)
 
 ## Files here
 
@@ -60,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FormsAsCovers | 2 | [Transfer/SiegelLemma](SiegelLemma.lean) → [FibreSquare/GoodPlaces](../../../FormsAsCovers/MainTheorem/Model/FibreSquare/GoodPlaces.lean) |
 | Main.lean | 1 | [Transfer/Main](Main.lean) → [FibreProduct/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

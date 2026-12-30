@@ -16,17 +16,47 @@ One exit from this directory is [Properties](Properties.lean), imported by [Mult
 
 [BinomialSeries/Properties](Properties.lean) → [MultiplicativeFormalGroup/Basic](../MultiplicativeFormalGroup/Basic.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Properties.lean](Properties.lean#L138) at line 138
+## Statement of `coeff_single_zero_X_mul`
 
-~~~lean
-theorem eq_of_one_add_X_mul_pderiv_eq_of_constantCoeff_eq {K : Type} [Field K] [CharZero K] (c : K)
-~~~
+In this directory, [BinomialSeries.Properties](Properties.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L12) at line 12
+- $( f : \mathsf{MvPowerSeries} \thinspace ( \mathsf{Fin} \thinspace 1 ) \thinspace R )$
 
-~~~lean
-theorem coeff_padicBinomialSeries (ι : ℤ_[p] →+* Cp) (a : ℤ_[p]) (I : Fin 1 →₀ ℕ) :
-~~~
+The conclusion is
+
+$$
+\mathsf{coeff} \thinspace ( \mathsf{single} \thinspace 0 \thinspace 0 ) \thinspace ( X \thinspace 0 \cdot f ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coeff_single_zero_X_mul
+    (f : MvPowerSeries (Fin 1) R) :
+    coeff (single 0 0) (X 0 * f) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Properties"]
+    m2["Basic"]
+    m3["Estimates"]
+    m4["PowerSeries"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[BinomialSeries.Defs](Defs.lean) · [BinomialSeries.Properties](Properties.lean) · [MultiplicativeFormalGroup.Basic](../MultiplicativeFormalGroup/Basic.lean) · [ClosedDiscs.Estimates](../ClosedDiscs/Estimates.lean) · [GaloisActionOnSeries.PowerSeries](../GaloisActionOnSeries/PowerSeries.lean)
 
 ## Files here
 
@@ -48,5 +78,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BinomialComposition | 1 | [BinomialSeries/Defs](Defs.lean) → [BinomialComposition/Composition](../BinomialComposition/Composition.lean) |
 | ClosedDiscs | 1 | [BinomialSeries/Properties](Properties.lean) → [ClosedDiscs/Estimates](../ClosedDiscs/Estimates.lean) |
 | FormalGroupTaylorMap | 1 | [BinomialSeries/Properties](Properties.lean) → [FormalGroupTaylorMap/Characters](../FormalGroupTaylorMap/Characters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

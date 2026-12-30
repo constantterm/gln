@@ -16,17 +16,51 @@ One exit from this directory is [GroupLikeRankBound](GroupLikeRankBound.lean), i
 
 [HopfAlgebras/GroupLikeRankBound](GroupLikeRankBound.lean) → [CanonicalLifts/TorsionCount](../../../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/CanonicalLifts/TorsionCount.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [GroupLikeRankBound.lean](GroupLikeRankBound.lean#L2376) at line 2376
+## Statement of `mem_K_iff`
 
-~~~lean
-theorem HopfAlgebra.free_and_finite_and_finrank_groupLike_le_of_locally_isStandardSmoothOfRelativeDimension
-~~~
+In this directory, [HopfAlgebras.GroupLikeRankBound](GroupLikeRankBound.lean#L2214) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TorsionPointTrivial.lean](TorsionPointTrivial.lean#L386) at line 386
+- $( x : H )$
 
-~~~lean
-theorem HopfAlgebra.withConv_algHom_eq_one_of_pow_eq_one_of_forall_isGroupLikeElem
-~~~
+Here $\mathbf{N1}$ denotes `AddMonoidAlgebra`.
+
+The conclusion is
+
+$$
+x \in K \thinspace k \thinspace H \leftrightarrow \exists f : \mathbf{N1} \thinspace k \thinspace ( \mathsf{CharLat} \thinspace k \thinspace H ) , \varphi \thinspace k \thinspace H \thinspace f = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_K_iff
+    (x : H) :
+    x ∈ K k H ↔ ∃ f : AddMonoidAlgebra k (CharLat k H), φ k H f = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AntipodeInvolutive"]
+    m1["GroupLikeRankBound"]
+    m2["CartierReducedness"]
+    m3["FaithfullyFlat<br/>OverSubalgebra"]
+    m4["TorsionCount"]
+    m5["CentralDegrees"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[HopfAlgebras.AntipodeInvolutive](AntipodeInvolutive.lean) · [HopfAlgebras.GroupLikeRankBound](GroupLikeRankBound.lean) · [HopfAlgebras.CartierReducedness](CartierReducedness.lean) · [HopfAlgebras.FaithfullyFlatOverSubalgebra](FaithfullyFlatOverSubalgebra.lean) · [CanonicalLifts.TorsionCount](../../../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/CanonicalLifts/TorsionCount.lean) · [IntegralModels.CentralDegrees](../../../../../Functoriality/SmallRank/ModuliSpaces/IntegralModels/CentralDegrees.lean)
 
 ## Files here
 
@@ -62,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Functoriality | 2 | [HopfAlgebras/GroupLikeRankBound](GroupLikeRankBound.lean) → [IntegralModels/CentralDegrees](../../../../../Functoriality/SmallRank/ModuliSpaces/IntegralModels/CentralDegrees.lean) |
 | Motives | 2 | [HopfAlgebras/GroupLikeRankBound](GroupLikeRankBound.lean) → [CanonicalLifts/TorsionCount](../../../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/CanonicalLifts/TorsionCount.lean) |
 | Schemes | 1 | [HopfAlgebras/CartierReducedness](CartierReducedness.lean) → [AlgebraicGroupStructure/JacobianBijectiveHomomorphismCharZero](../../Schemes/AlgebraicGroupStructure/JacobianBijectiveHomomorphismCharZero.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

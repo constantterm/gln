@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [Algebra/GroupRin
 
 [MagnusExpansion/Main](Main.lean) → [GroupRingUnits/Main](../GroupRingUnits/Main.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L55) at line 55
+## Statement of `Gd.pos`
 
-~~~lean
-theorem mg_holds₃ : PadicSections.G.FunctionFieldLanglands.GroupRingUnramifiedFrobenius.MagnusExpansionExists := by
-~~~
+In this directory, [MagnusExpansion.GradedMonoid](GradedMonoid.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LengthDerivation.lean](LengthDerivation.lean#L97) at line 97
+- $( h : \mathsf{Gd} \thinspace \mathsf{len} \thinspace X )$
 
-~~~lean
-theorem lengthDerivation_mul (hl : ∀ a b, len (a * b) = len a + len b) (a b : MonoidAlgebra O M) : LengthDerivation₂ O len (a * b) = LengthDerivation₂ O len a * b + a * LengthDerivation₂ O len b := by
-~~~
+- $\lbrace w : M \rbrace$
+
+- $( \mathsf{hw} : 1 \le \mathsf{len} \thinspace w )$
+
+The conclusion is
+
+$$
+\exists i \thinspace v , w = X \thinspace i \cdot v \land \mathsf{len} \thinspace w = \mathsf{len} \thinspace v + 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Gd.pos
+    (h : Gd len X)
+    {w : M}
+    (hw : 1 ≤ len w) :
+    ∃ i v, w = X i * v ∧ len w = len v + 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LengthDerivation"]
+    m1["GradedMonoid"]
+    m2["TruncatedGroupRing"]
+    m3["DeterminantCongruence"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[MagnusExpansion.LengthDerivation](LengthDerivation.lean) · [MagnusExpansion.GradedMonoid](GradedMonoid.lean) · [MagnusExpansion.TruncatedGroupRing](TruncatedGroupRing.lean) · [GroupRingLogarithm.DeterminantCongruence](../GroupRingLogarithm/DeterminantCongruence.lean) · [MagnusExpansion.Main](Main.lean)
 
 ## Files here
 
@@ -57,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GroupRingLogarithm | 1 | [MagnusExpansion/LengthDerivation](LengthDerivation.lean) → [GroupRingLogarithm/DeterminantCongruence](../GroupRingLogarithm/DeterminantCongruence.lean) |
 | GroupRingUnits | 1 | [MagnusExpansion/Main](Main.lean) → [GroupRingUnits/Main](../GroupRingUnits/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

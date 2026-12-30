@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [FontaineMazur/Tr
 
 [Deficiency/Main](Main.lean) → [Traces/Main](../Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L177) at line 177
+## Statement of `Nearly.exists_mul_eq`
 
-~~~lean
-theorem finite_traces (G : R.Growth E) (det : ∀ g, (R.ρ g).det = 1) :
-~~~
+In this directory, [Deficiency.RationalExponent](RationalExponent.lean#L150) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Eigenvalues.lean](Eigenvalues.lean#L90) at line 90
+- $( h : S . \mathsf{Nearly} )$
 
-~~~lean
-theorem injective_of_charZero {E : Type*} [Field E] [NumberField E] [CharZero B]
-~~~
+The conclusion is
+
+$$
+\exists a \thinspace k : \mathbb{N} , k \ne 0 \land S . \theta \cdot k = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Nearly.exists_mul_eq
+    (h : S.Nearly) :
+    ∃ a k : ℕ, k ≠ 0 ∧ S.θ * k = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AuxiliaryPolynomial"]
+    m1["RationalExponent"]
+    m2["ExponentiallySmall"]
+    m3["MemLp"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Deficiency.AuxiliaryPolynomial](AuxiliaryPolynomial.lean) · [Deficiency.RationalExponent](RationalExponent.lean) · [Deficiency.ExponentiallySmall](ExponentiallySmall.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [Deficiency.Main](Main.lean)
 
 ## Files here
 
@@ -69,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Growth | 2 | [Deficiency/Eigenvalues](Eigenvalues.lean) → [Growth/PowerSums](../Growth/PowerSums.lean) |
 | Character | 1 | [Deficiency/Eigenvalues](Eigenvalues.lean) → [Trace/Basic](../../Character/Trace/Basic.lean) |
 | Integrality | 1 | [Deficiency/Eigenvalues](Eigenvalues.lean) → [Integrality/Main](../Integrality/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

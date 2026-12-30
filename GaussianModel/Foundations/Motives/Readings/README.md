@@ -16,17 +16,50 @@ One exit from this directory is [Defs](Defs.lean), imported by [LanglandsGroup/M
 
 [Readings/Defs](Defs.lean) → [Models/Defs](../../../LanglandsGroup/Models/Defs.lean) → [FormsAsCovers/Statement](../../../FormsAsCovers/Statement.lean) → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L27) at line 27
+## Statement of `GateOn.eqOn`
 
-~~~lean
-theorem GateOn.inv (h : GateOn T γ) : GateOn T γ⁻¹ :=
-~~~
+In this directory, [Readings.Defs](Defs.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L7) at line 7
+- $( h : \mathsf{GateOn} \thinspace T \thinspace \gamma )$
 
-~~~lean
-theorem chargedBitReadingsExist_holds : ChargedBitReadingsExist := inferInstance
-~~~
+- $\lbrace x \thinspace y \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{EqOn} \thinspace ( \gamma \thinspace x ) \thinspace ( \gamma \thinspace y ) \thinspace T \leftrightarrow \mathsf{EqOn} \thinspace x \thinspace y \thinspace T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem GateOn.eqOn
+    (h : GateOn T γ)
+    {x y} :
+    EqOn (γ x) (γ y) T ↔ EqOn x y T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FlagAutomorphisms"]
+    m1["Defs"]
+    m2["ExistenceClasses"]
+    m3["SampleSpaces"]
+    m4["Probabilities"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Motives.FlagAutomorphisms](../FlagAutomorphisms.lean) · [Readings.Defs](Defs.lean) · [Readings.ExistenceClasses](ExistenceClasses.lean) · [Readings.SampleSpaces](SampleSpaces.lean) · [Readings.Probabilities](Probabilities.lean)
 
 ## Subdirectories
 
@@ -76,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SteinbergRankThree | 7 | [Readings/Main](Main.lean) → [Realisation/ReadingsChargedBits](../../../SteinbergRankThree/LineBundles/Isogeny/Realisation/ReadingsChargedBits.lean) |
 | Boxes | 3 | [Readings/Basic](Basic.lean) → [Boxes/Staircase](../Boxes/Staircase.lean) |
 | RankTwo | 3 | [Readings/RegisterFlags](RegisterFlags.lean) → [Markings/Main](../../../RankTwo/Planes/Markings/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

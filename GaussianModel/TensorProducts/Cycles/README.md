@@ -16,17 +16,47 @@ One exit from this directory is [PoincareSeries](PoincareSeries.lean), imported 
 
 [Cycles/PoincareSeries](PoincareSeries.lean) → [Hodge/Annihilation](../Hodge/Annihilation.lean) → … 14 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [PoincareSeries.lean](PoincareSeries.lean#L156) at line 156
+## Statement of `exists_of_valueAt_ne_zero`
 
-~~~lean
-theorem Expands.kills {k : I} {F : ι → GL (Fin (r k)) 𝔸 → ℂ} {T K} (e : Expands R T α K F) (b : Bounded R B) :
-~~~
+In this directory, [Cycles.Lattices](Lattices.lean#L119) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Tube/ExactCut.lean](Tube/ExactCut.lean#L139) at line 139
+- $( z : \mathsf{valueAt} \thinspace F \thinspace c \thinspace \sigma \ne 0 )$
 
-~~~lean
-theorem exists_staysAtBoundedLattice_of_ready (n : ℕ) (b : Bounded R B) : ∀ᶠ Q in wide R, ∀ (𝒯 : Theory R P) (c : ι → P → Chain n) y α, 𝒯.Ready c Q y →
-~~~
+The conclusion is
+
+$$
+\exists h , \mathsf{At} \thinspace c \thinspace h \land \mathsf{position} \thinspace h = \sigma \land F \thinspace h \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_of_valueAt_ne_zero
+    (z : valueAt F c σ ≠ 0) :
+    ∃ h, At c h ∧ position h = σ ∧ F h ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdelicLattice"]
+    m1["Lattices"]
+    m2["ExactCut"]
+    m3["FullRankLattices"]
+    m4["Frame"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Tube.AdelicLattice](Tube/AdelicLattice.lean) · [Cycles.Lattices](Lattices.lean) · [Tube.ExactCut](Tube/ExactCut.lean) · [Cycles.FullRankLattices](FullRankLattices.lean) · [Crossing.Frame](../Crossing/Frame.lean)
 
 ## Subdirectories
 
@@ -78,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Crossing | 5 | [Cycles/Lattices](Lattices.lean) → [Crossing/Frame](../Crossing/Frame.lean) |
 | Volume | 2 | [Cycles/Defs](Defs.lean) → [Volume/Defs](../Volume/Defs.lean) |
 | IntersectionNumbers | 1 | [Cycles/Defs](Defs.lean) → [IntersectionNumbers/PointCapacity](../IntersectionNumbers/PointCapacity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

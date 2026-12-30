@@ -16,17 +16,55 @@ One exit from this directory is [AttachedBaseChange](AttachedBaseChange.lean), i
 
 [LiftingEveryRank/AttachedBaseChange](AttachedBaseChange.lean) → [LocalGlobalCompatibility/TotallyReal](../LocalGlobalCompatibility/TotallyReal.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AttachedBaseChange.lean](AttachedBaseChange.lean#L198) at line 198
+## Statement of `mem_ap`
 
-~~~lean
-theorem tw_clause {π : Cusp K (Fin n)} {ι : Ql l ≃+* ℂ} {e : ℤ} {R : Rep n (Ol l)} (h : IsAttachedHalfExponent π ι e R) (c : ℤ)
-~~~
+In this directory, [LiftingEveryRank.Purity](Purity.lean#L137) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LiftingTheorems.lean](LiftingTheorems.lean#L70) at line 70
+- $\lbrace N : \mathbb{N} \rbrace$
 
-~~~lean
-theorem liftGS : LiftG :=
-~~~
+- $\lbrace x : \mathbb{C} \rbrace$
+
+- $( h : x \in \mathsf{apM} \thinspace N \thinspace 1 )$
+
+The conclusion is
+
+$$
+\exists i : \mathbb{N} , x = i - ( ( N : \mathbb{C} ) - 1 ) / 2
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mem_ap
+    {N : ℕ}
+    {x : ℂ}
+    (h : x ∈ apM N 1) :
+    ∃ i : ℕ, x = i - ((N : ℂ) - 1) / 2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IsobaricEigenvalues"]
+    m1["Purity"]
+    m2["IsobaricTwists.Main"]
+    m3["DistinctWeights"]
+    m4["LiftingTheorems"]
+    m5["LiftingAnyWeight.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LiftingEveryRank.IsobaricEigenvalues](IsobaricEigenvalues.lean) · [LiftingEveryRank.Purity](Purity.lean) · [IsobaricTwists.Main](../../AutomorphicForms/IsobaricTwists/Main.lean) · [InductionCuspidality.DistinctWeights](../../AutomorphicForms/InductionCuspidality/DistinctWeights.lean) · [LiftingEveryRank.LiftingTheorems](LiftingTheorems.lean) · [LiftingAnyWeight.Main](../LiftingAnyWeight/Main.lean)
 
 ## Files here
 
@@ -80,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FontaineMazurGL2 | 6 | [LiftingEveryRank/Main](Main.lean) → [FontaineMazurGL2/ParallelWeight](../FontaineMazurGL2/ParallelWeight.lean) |
 | SerreConjecture | 5 | [LiftingEveryRank/BiquadraticRestriction](BiquadraticRestriction.lean) → [SerreConjecture/Polarization](../SerreConjecture/Polarization.lean) |
 | AutomorphyLifting | 4 | [LiftingEveryRank/LiftingTheorems](LiftingTheorems.lean) → [AutomorphyLifting/WeightMonodromyVariants](../AutomorphyLifting/WeightMonodromyVariants.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,56 @@ One exit from this directory is [LimitIsomorphism](LimitIsomorphism.lean), impor
 
 [FittingIdempotent/LimitIsomorphism](LimitIsomorphism.lean) → [OrdinaryComparison/LevelZeroGluing](../../Families/OrdinaryComparison/LevelZeroGluing.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LimitIsomorphism.lean](LimitIsomorphism.lean#L6) at line 6
+## Statement of `zero_rows`
 
-~~~lean
-theorem finiteFamilyLimitIsoReduction_holds : FiniteFamilyLimitIsoReduction := fun h => ArtinGaloisProofs.CompleteRingCompactness.limIsoF_of_core h
-~~~
+In this directory, [FittingIdempotent.ChainEndomorphism](ChainEndomorphism.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ReductionToChainMap.lean](ReductionToChainMap.lean#L79) at line 79
+- $\lbrace R \thinspace X : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem limIsoF_of_core (hC : Core) : LimIsoF := by
-~~~
+- $\lbrace n : \mathbb{N} \rbrace$
+
+- $( \mathsf{hn} : n = 0 )$
+
+- $( M \thinspace M^{\prime} : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace X \thinspace R )$
+
+The conclusion is
+
+$$
+M = M^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem zero_rows
+    {R X : Type}
+    {n : ℕ}
+    (hn : n = 0)
+    (M M' : Matrix (Fin n) X R) :
+    M = M'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HomotopyLift"]
+    m1["ChainEndomorphism"]
+    m2["IdempotentPower"]
+    m3["RationalCohomology"]
+    m4["HomotopyCommutationLift"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FittingIdempotent.HomotopyLift](HomotopyLift.lean) · [FittingIdempotent.ChainEndomorphism](ChainEndomorphism.lean) · [FittingIdempotent.IdempotentPower](IdempotentPower.lean) · [FittingIdempotent.RationalCohomology](RationalCohomology.lean) · [IdempotentComplexes.HomotopyCommutationLift](../IdempotentComplexes/HomotopyCommutationLift.lean)
 
 ## Files here
 
@@ -62,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 3 | [FittingIdempotent/LimitIsomorphism](LimitIsomorphism.lean) → [OrdinaryComparison/LevelZeroGluing](../../Families/OrdinaryComparison/LevelZeroGluing.lean) |
 | IdempotentComplexes | 2 | [FittingIdempotent/ChainEndomorphism](ChainEndomorphism.lean) → [IdempotentComplexes/HomotopyCommutationLift](../IdempotentComplexes/HomotopyCommutationLift.lean) |
 | SolubleLayers | 1 | [FittingIdempotent/LimitIsomorphism](LimitIsomorphism.lean) → [Assembly/HidaTower](../../../SolubleLayers/LinearMethod/Assembly/HidaTower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

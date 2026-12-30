@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [ProPReciprocityL
 
 [Universal/Main](Main.lean) → [Family/Main](../Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `evalAt_constants`
 
-~~~lean
-theorem familyOfChart : FamilyOfChart := by
-~~~
+In this directory, [Universal.Standard](Standard.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Quadrics.lean](Quadrics.lean#L107) at line 107
+- $( \tau \thinspace c )$
 
-~~~lean
-theorem hasQuadrics [NeZero b] : HasQuadrics (family C Z) (forms C hζ h2) := fun i => by
-~~~
+The conclusion is
+
+$$
+\mathsf{evalAt} \thinspace \tau \thinspace ( \mathsf{constants} \thinspace C \thinspace Z \thinspace c ) = c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem evalAt_constants
+    (τ c) :
+    evalAt τ (constants C Z c) = c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Base"]
+    m1["Standard"]
+    m2["ComplexNulls"]
+    m3["Addition"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Universal.Base](Base.lean) · [Universal.Standard](Standard.lean) · [Family.ComplexNulls](../ComplexNulls.lean) · [Universal.Addition](Addition.lean)
 
 ## Files here
 
@@ -61,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Universal/Main](Main.lean) → [Family/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

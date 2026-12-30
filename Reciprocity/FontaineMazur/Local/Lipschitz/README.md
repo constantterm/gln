@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Local/Transport/
 
 [Lipschitz/Main](Main.lean) → [Transport/Comparison](../Transport/Comparison.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L65) at line 65
+## Statement of `dist_eq_zero`
 
-~~~lean
-theorem exists_curves : ∃ c : ℝ, 2 ≤ c ∧ ∀ (N : Level Ω) (M : ℝ≥0), M = 0 ∨ T.LogConductor →
-~~~
+In this directory, [Lipschitz.LieQuotientDivisors](LieQuotientDivisors.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L15) at line 15
+- $\lbrace x \thinspace y : \mathsf{Pt} \thinspace K \rbrace$
 
-~~~lean
-def Tower.LogConductor (T : Tower K Ω G) : Prop :=
-~~~
+The conclusion is
+
+$$
+g . \mathsf{dist} \thinspace x \thinspace y = 0 \leftrightarrow \mathsf{project} \thinspace \pi \thinspace x = \mathsf{project} \thinspace \pi \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dist_eq_zero
+    {x y : Pt K} :
+    g.dist x y = 0 ↔ project π x = project π y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Mollification"]
+    m1["LieQuotientDivisors"]
+    m2["Tower"]
+    m3["Gauge"]
+    m4["Curves"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Lipschitz.Mollification](Mollification.lean) · [Lipschitz.LieQuotientDivisors](LieQuotientDivisors.lean) · [Local.Tower](../Tower.lean) · [Fibres.Gauge](../Fibres/Gauge.lean) · [Lipschitz.Curves](Curves.lean)
 
 ## Files here
 
@@ -69,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Conductor | 1 | [Lipschitz/Defs](Defs.lean) → [Conductor/Main](../Conductor/Main.lean) |
 | Lattice | 1 | [Lipschitz/Main](Main.lean) → [Lattice/RepresentationBoxes](../Lattice/RepresentationBoxes.lean) |
 | Transport | 1 | [Lipschitz/Main](Main.lean) → [Transport/Comparison](../Transport/Comparison.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

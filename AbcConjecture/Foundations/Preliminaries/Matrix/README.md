@@ -16,11 +16,52 @@ One exit from this directory is [IntegerMatrixInduction](IntegerMatrixInduction.
 
 [Matrix/IntegerMatrixInduction](IntegerMatrixInduction.lean) → [Torsion/Determinant](../../Places/Torsion/Determinant.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IntegerMatrixInduction.lean](IntegerMatrixInduction.lean#L19) at line 19
+## Statement of `injective_of_det`
 
-~~~lean
-theorem int_matrix_induction (P : Matrix ι ι ℤ → Prop) (one : P 1)
-~~~
+In a related module on the import path, [Torsion.Determinant](../../Places/Torsion/Determinant.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace p : \mathsf{Matrix} \thinspace \iota \thinspace \iota \thinspace \mathbb{Z} \rbrace$
+
+- $( \mathsf{hp} : p . \mathsf{det} \ne 0 )$
+
+The conclusion is
+
+$$
+\mathsf{Function} . \mathsf{Injective} \thinspace p . \mathsf{mulVec}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem injective_of_det
+    {p : Matrix ι ι ℤ}
+    (hp : p.det ≠ 0) :
+    Function.Injective p.mulVec
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegerMatrixInduction"]
+    m1["Determinant"]
+    m2["Degree"]
+    m3["Shifts"]
+    m4["Torsion"]
+    m5["FiniteLengthIntervals"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Matrix.IntegerMatrixInduction](IntegerMatrixInduction.lean) · [Torsion.Determinant](../../Places/Torsion/Determinant.lean) · [Places.Degree](../../Places/Degree.lean) · [Torsion.Shifts](../../Places/Torsion/Shifts.lean) · [Places.Torsion](../../Places/Torsion.lean) · [JetGap.FiniteLengthIntervals](../../../../AbelianVarieties/PadicPeriodBound/JetGap/FiniteLengthIntervals.lean)
 
 ## Files here
 
@@ -37,5 +78,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Places | 1 | [Matrix/IntegerMatrixInduction](IntegerMatrixInduction.lean) → [Torsion/Determinant](../../Places/Torsion/Determinant.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

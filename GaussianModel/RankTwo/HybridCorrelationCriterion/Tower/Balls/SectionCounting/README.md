@@ -16,17 +16,47 @@ One exit from this directory is [NagataThicknessOne](NagataThicknessOne.lean), i
 
 [SectionCounting/NagataThicknessOne](NagataThicknessOne.lean) → [Balls/Nagata](../Nagata.lean) → … 12 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [NagataThicknessOne.lean](NagataThicknessOne.lean#L118) at line 118
+## Statement of `exists_part`
 
-~~~lean
-theorem steady_sub_ball_of_isRoof (r : O.IsRoof 1 s B ξ v X R) (x : Steady ξ) : Steady ((A.diag _).ns ξ - O.ball u s B) := by
-~~~
+In this directory, [SectionCounting.NegligibleShifts](NegligibleShifts.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CommonSections.lean](CommonSections.lean#L8) at line 8
+- $( h : X . \mathsf{whole} = \mathsf{sys} \thinspace N \thinspace A )$
 
-~~~lean
-theorem LevelIn.vol_add_le (h : LevelIn 𝓕 N A N) (x : LevelIn 𝓕 N A X) (y : LevelIn 𝓕 N A Y) (c : LevelIn 𝓕 N A C) (cx : C ≤ X) (cy : C ≤ Y) :
-~~~
+Here $\mathbf{N1}$ denotes `subsystemClassMk`.
+
+The conclusion is
+
+$$
+\exists C , \mathbf{N1} \thinspace C \thinspace N \thinspace A = X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_part
+    (h : X.whole = sys N A) :
+    ∃ C, subsystemClassMk C N A = X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalProportions"]
+    m1["NegligibleShifts"]
+    m2["KernelPerturbation"]
+    m3["VanishingSections"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Ideals.LocalProportions](../../Ideals/LocalProportions.lean) · [SectionCounting.NegligibleShifts](NegligibleShifts.lean) · [PointsWithModule.KernelPerturbation](../../../../Multipliers/Balls/PointsWithModule/KernelPerturbation.lean) · [SectionCounting.VanishingSections](VanishingSections.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SteinbergRankThree | 2 | [SectionCounting/NagataThicknessOne](NagataThicknessOne.lean) → [ProductBalls/Nagata](../../../../../SteinbergRankThree/Descent/Tower/Construction/Existence/ProductBalls/Nagata.lean) |
 | Nagata.lean | 1 | [SectionCounting/NagataThicknessOne](NagataThicknessOne.lean) → [Balls/Nagata](../Nagata.lean) |
 | Roof | 1 | [SectionCounting/CommonSections](CommonSections.lean) → [Roof/CoprimeDivisors](../Roof/CoprimeDivisors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

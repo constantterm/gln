@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/PeriodB
 
 [KedlayaFrobenius/Main](Main.lean) → [PeriodBound/Main](../../Assembly/PeriodBound/Main.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L81) at line 81
+## Statement of `isFrob_iff`
 
-~~~lean
-theorem _root_.MumfordTateTateForms.LG.kedlaya_frobenius : KedlayaProposition := fun tr p hp l h4 hl ht => by
-~~~
+In this directory, [KedlayaFrobenius.TransportMatrix](TransportMatrix.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TransportMatrix.lean](TransportMatrix.lean#L148) at line 148
+- $( c : \mathsf{Cub} \thinspace Q )$
 
-~~~lean
-theorem transportSum_diag (c : Cub (p := p) (X ^ 3 - X)) (h4 : p % 4 = 1) : ∃ α β, α ≠ β ∧ Tm h (X ^ 3 - X) = !![α, 0; 0, β] := by
-~~~
+- $( \mathsf{hh} : 2 \cdot h = 1 )$
+
+- $( T )$
+
+The conclusion is
+
+$$
+\mathsf{GP} . \mathsf{IsFrob} \thinspace ( \mathsf{up} \thinspace Q ) \thinspace T \leftrightarrow T = \mathsf{Tm} \thinspace h \thinspace Q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isFrob_iff
+    (c : Cub Q)
+    (hh : 2 * h = 1)
+    (T) :
+    GP.IsFrob (up Q) T ↔ T = Tm h Q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Frobenius<br/>CommutesWithShift"]
+    m1["TransportMatrix"]
+    m2["Main"]
+    m3["Rationality"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[KedlayaFrobenius.FrobeniusCommutesWithShift](FrobeniusCommutesWithShift.lean) · [KedlayaFrobenius.TransportMatrix](TransportMatrix.lean) · [KedlayaFrobenius.Main](Main.lean) · [LegendreFrobenius.Rationality](../../PadicHodgeTheory/LegendreFrobenius/Rationality.lean)
 
 ## Files here
 
@@ -60,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PadicHodgeTheory | 2 | [KedlayaFrobenius/TransportMatrix](TransportMatrix.lean) → [LegendreFrobenius/Rationality](../../PadicHodgeTheory/LegendreFrobenius/Rationality.lean) |
 | Assembly | 1 | [KedlayaFrobenius/Main](Main.lean) → [PeriodBound/Main](../../Assembly/PeriodBound/Main.lean) |
 | LegendreIsogenies | 1 | [KedlayaFrobenius/BinomialSeries](BinomialSeries.lean) → [LegendreIsogenies/CoefficientDerivative](../LegendreIsogenies/CoefficientDerivative.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

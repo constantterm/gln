@@ -16,17 +16,59 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [CofinalLevels/Main](Main.lean) → [NodalTheorem/SmallLevels](../SmallLevels.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L100) at line 100
+## Statement of `additive_apply_inv₂`
 
-~~~lean
-theorem existsCompleteCurveInstance_of_levelChainCofinal (hI : CurveGroupType.ExistsMarkedExtensionInstance p) (hC : CofinalityStatement p) : ExistsCompleteCurveInstance p := by
-~~~
+In this directory, [CofinalLevels.Transfer](Transfer.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AdditiveFunctions.lean](AdditiveFunctions.lean#L74) at line 74
+- $\lbrace H : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem exists_open_subgroup_acting_trivially_mod {E : Type} [Group E] [TopologicalSpace E] (ρ : E →* MulAut G)
-~~~
+- $[ \mathsf{Group} \thinspace H ]$
+
+- $( \varphi : H \to A )$
+
+- $( \mathsf{ha} : \forall a \thinspace b : H , \varphi \thinspace ( a \cdot b ) = \varphi \thinspace a + \varphi \thinspace b )$
+
+- $( a : H )$
+
+The conclusion is
+
+$$
+\varphi \thinspace a^{-1} = - \varphi \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem additive_apply_inv₂
+    {H : Type}
+    [Group H]
+    (φ : H → A)
+    (ha : ∀ a b : H, φ (a * b) = φ a + φ b)
+    (a : H) :
+    φ a⁻¹ = -φ a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Transfer"]
+    m2["AdditiveFunctions"]
+    m3["Main"]
+    m4["ConverseDefs"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[ProfiniteSurfaceGroup.Defs](../../ProfiniteSurfaceGroup/Defs.lean) · [CofinalLevels.Transfer](Transfer.lean) · [CofinalLevels.AdditiveFunctions](AdditiveFunctions.lean) · [CofinalLevels.Main](Main.lean) · [MarkedGroups.ConverseDefs](../../../ProPGrothendieckConjecture/MarkedGroups/ConverseDefs.lean)
 
 ## Files here
 
@@ -55,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SmallLevels.lean | 1 | [CofinalLevels/Main](Main.lean) → [NodalTheorem/SmallLevels](../SmallLevels.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

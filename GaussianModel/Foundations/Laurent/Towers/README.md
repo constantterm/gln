@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Laurent/Dirichle
 
 [Towers/Main](Main.lean) → [Dirichlet/Main](../Dirichlet/Main.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L105) at line 105
+## Statement of `depth_bounds`
 
-~~~lean
-theorem Disc.Solved.exists_boundary_nonpos_of_harmonic {F : Type} [OpField F] {G : Type} [Group G] [TopologicalSpace G] [MeasurableSpace G] [CGroup G] {𝒟 : Disc F G} [𝒟.HasEquivalentFibres]
-~~~
+In this directory, [Towers.States](States.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AttainedFunctions.lean](AttainedFunctions.lean#L97) at line 97
+- $( o : 0 \lt \delta )$
 
-~~~lean
-theorem attained_add (k : T.Harmonic u) : ∀ᶠ d in atTop, ∀ v, ContinuousOn v (states T) → Attained 𝒟 T d v → Attained 𝒟 T d (v + u) := by
-~~~
+- $( l : 0 \lt y )$
+
+The conclusion is
+
+$$
+y \lt \delta \cdot \mathsf{depth} \thinspace \delta \thinspace y \land \delta \cdot \mathsf{depth} \thinspace \delta \thinspace y \le y + \delta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem depth_bounds
+    (o : 0 < δ)
+    (l : 0 < y) :
+    y < δ * depth δ y ∧ δ * depth δ y ≤ y + δ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["States"]
+    m2["AttainedFunctions"]
+    m3["OuterFunctions"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Dirichlet.Defs](../Dirichlet/Defs.lean) · [Towers.States](States.lean) · [Towers.AttainedFunctions](AttainedFunctions.lean) · [Dirichlet.OuterFunctions](../Dirichlet/OuterFunctions.lean) · [Towers.Main](Main.lean)
 
 ## Files here
 
@@ -56,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Dirichlet | 1 | [Towers/Main](Main.lean) → [Dirichlet/Main](../Dirichlet/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

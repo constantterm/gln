@@ -16,17 +16,53 @@ One exit from this directory is [Existence](Existence.lean), imported by [LeafBu
 
 [DirectImage/Existence](Existence.lean) → [MainTheorems/Main](../../MainTheorems/Main.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L18) at line 18
+## Statement of `exists_level_le_rk_sub`
 
-~~~lean
-theorem exists_directImages (N : leafBundle S L Y) : directImagesExist N :=
-~~~
+In this directory, [DirectImage.DecomposableSeries](DecomposableSeries.lean#L105) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ActionDefs.lean](ActionDefs.lean#L40) at line 40
+- $( j : \mathbb{N} )$
 
-~~~lean
-theorem directImageAction_apply (N : leafBundle S L Y) (j : ℕ) (σ : N.H)
-~~~
+- $\lbrace r : \mathbb{R} \rbrace$
+
+- $( \mathsf{hr} : r \lt 1 )$
+
+The conclusion is
+
+$$
+\exists n , L . \mathsf{n0} + j \le n \land r \le Y . \mathsf{rk} \thinspace ( n - j )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_level_le_rk_sub
+    (j : ℕ)
+    {r : ℝ}
+    (hr : r < 1) :
+    ∃ n, L.n0 + j ≤ n ∧ r ≤ Y.rk (n - j)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DirectImage"]
+    m1["DecomposableSeries"]
+    m2["Idempotents"]
+    m3["ConnectionAlgebra"]
+    m4["Pieces"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[LeafBundleTheorem.DirectImage](../../../PadicPeriodAnalysis/LeafBundleTheorem/DirectImage.lean) · [DirectImage.DecomposableSeries](DecomposableSeries.lean) · [DirectImage.Idempotents](Idempotents.lean) · [DirectImage.ConnectionAlgebra](ConnectionAlgebra.lean) · [ClassProjectors.Pieces](../ClassProjectors/Pieces.lean)
 
 ## Files here
 
@@ -66,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DirectImageAction | 1 | [DirectImage/ActionDefs](ActionDefs.lean) → [DirectImageAction/Basic](../DirectImageAction/Basic.lean) |
 | LimitClasses | 1 | [DirectImage/Existence](Existence.lean) → [LimitClasses/WithDirectImages](../LimitClasses/WithDirectImages.lean) |
 | MainTheorems | 1 | [DirectImage/Existence](Existence.lean) → [MainTheorems/Main](../../MainTheorems/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

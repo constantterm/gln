@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [ClosedGroupsModu
 
 [Assembly/Main](Main.lean) → [LeafLattices/Main](../../ClosedGroupsModuloCusps/LeafLattices/Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L55) at line 55
+## Statement of `as_lin_lev`
 
-~~~lean
-theorem as_asm : AssemblyStatement p := by
-~~~
+In this directory, [Assembly.LevelAndRadii](LevelAndRadii.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenericRadii.lean](GenericRadii.lean#L134) at line 134
+- $( \mathsf{hL} : \mathsf{Lin} \thinspace \mathsf{io} \thinspace \beta )$
 
-~~~lean
-theorem exists_fractionEquiv_twist {m : ℕ} (γ : CC →+* CC) (hγ : Function.Surjective γ) (u : Fin (m + 1) → CC) (hu : ∀ i, u i ≠ 0) :
-~~~
+- $( j : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\mathsf{Lin} \thinspace \mathsf{io} \thinspace ( \mathsf{lev} \thinspace j \thinspace \beta )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem as_lin_lev
+    (hL : Lin io β)
+    (j : ℕ) :
+    Lin io (lev j β)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GenericRadii"]
+    m1["LevelAndRadii"]
+    m2["Assembly.Main"]
+    m3["LeafLattices.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Assembly.GenericRadii](GenericRadii.lean) · [Assembly.LevelAndRadii](LevelAndRadii.lean) · [Assembly.Main](Main.lean) · [LeafLattices.Main](../../ClosedGroupsModuloCusps/LeafLattices/Main.lean)
 
 ## Files here
 
@@ -58,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ClosedGroupsModuloCusps | 2 | [Assembly/Main](Main.lean) → [LeafLattices/Main](../../ClosedGroupsModuloCusps/LeafLattices/Main.lean) |
 | Main.lean | 1 | [Assembly/Main](Main.lean) → [LeafConnection/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

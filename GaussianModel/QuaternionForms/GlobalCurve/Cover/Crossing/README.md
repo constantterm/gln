@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [GlobalCurve/Cove
 
 [Crossing/Main](Main.lean) → [Cover/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L32) at line 32
+## Statement of `app_mem_lifts`
 
-~~~lean
-theorem rules_crossing (k : M.curve.square.energy.Crosses κ)
-~~~
+In this directory, [Crossing.Places](Places.lean#L78) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Sections.lean](Sections.lean#L149) at line 149
+- $( f : \mathsf{Mat} \thinspace \iota \thinspace \mu )$
 
-~~~lean
-theorem Pair.le_colength (h : Pair M w B C) (le : cross M w B C ≤ F) (m : ∀ v ∈ J, v ∈ width _ w ∧ (fun i : Fin w => v i) ∈ lifts φ F) :
-~~~
+The conclusion is
+
+$$
+u \in \mathsf{lifts} \thinspace \varphi \thinspace F \to f . \mathsf{app} \thinspace u \in \mathsf{lifts} \thinspace \varphi \thinspace ( F . \mathsf{map} \thinspace f )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem app_mem_lifts
+    (f : Mat ι μ) :
+    u ∈ lifts φ F → f.app u ∈ lifts φ (F.map f)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SheafLengths"]
+    m1["Places"]
+    m2["RiemannRochTheorems"]
+    m3["Results"]
+    m4["Sections"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Crossing.SheafLengths](SheafLengths.lean) · [Crossing.Places](Places.lean) · [Cover.RiemannRochTheorems](../RiemannRochTheorems.lean) · [Points.Results](../../../Specialisation/Points/Results.lean) · [Crossing.Sections](Sections.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Crossing/Main](Main.lean) → [Cover/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

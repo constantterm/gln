@@ -16,17 +16,50 @@ One exit from this directory is [Statement](Statement.lean), imported by [LFunct
 
 [EulerFactors/Statement](Statement.lean) → [SerreFactors/Statement](../../../../../Results/Clauses/LFunctions/SerreFactors/Statement.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L8) at line 8
+## Statement of `charpoly_eq`
 
-~~~lean
-def fixedVectors {G L : Type} [Group G] [Field L] {r : ℕ} (ρ : G →* GL (Fin r) L) (I : Subgroup G) : Submodule L (Fin r → L) where
-~~~
+In this directory, [EulerFactors.Mackey](Mackey.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Places.lean](Places.lean#L144) at line 144
+- $( h : \mathsf{HasCharpolyOn} \thinspace M \thinspace U \thinspace Q )$
 
-~~~lean
-theorem HasFactors.traceOn_eq [IsAlgClosed k] (h : HasFactors ρ Q) {R : Gal(Ω/ℚ) →* GL (Fin n) k} {Φ} (induced : IsInduction (inclusion Ω F) ρ R Φ)
-~~~
+- $( \mathsf{top} : \forall v , v \in U )$
+
+The conclusion is
+
+$$
+M . \mathsf{charpoly} = Q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem charpoly_eq
+    (h : HasCharpolyOn M U Q)
+    (top : ∀ v, v ∈ U) :
+    M.charpoly = Q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Mackey"]
+    m2["Basic"]
+    m3["Places"]
+    m4["Induction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[EulerFactors.Statement](Statement.lean) · [EulerFactors.Mackey](Mackey.lean) · [Trace.Basic](../../../Character/Trace/Basic.lean) · [EulerFactors.Places](Places.lean) · [EulerFactors.Induction](Induction.lean)
 
 ## Files here
 
@@ -62,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Results | 4 | [EulerFactors/Places](Places.lean) → [SerreFactors/EulerFactorsAwayFromEll](../../../../../Results/Clauses/LFunctions/SerreFactors/EulerFactorsAwayFromEll.lean) |
 | CMFields | 1 | [EulerFactors/Parameter](Parameter.lean) → [InfinitePlaces/Rational](../../CMFields/InfinitePlaces/Rational.lean) |
 | MainTheorems.lean | 1 | [EulerFactors/Main](Main.lean) → [Automorphy/MainTheorems](../../MainTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

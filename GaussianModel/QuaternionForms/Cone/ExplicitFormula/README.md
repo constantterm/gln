@@ -16,17 +16,49 @@ One exit from this directory is [GammaFactors](GammaFactors.lean), imported by [
 
 [ExplicitFormula/GammaFactors](GammaFactors.lean) → [ParameterConductorBound/Steps](../../../../AutomorphicForms/GeneralLinear/NumberFields/LFunctions/ParameterConductorBound/Steps.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GammaFactors.lean](GammaFactors.lean#L38) at line 38
+## Statement of `Spot.own_prime_eq_Ioi_inter_periods`
 
-~~~lean
-theorem differentiableOn (h : Arch a f) : DifferentiableOn ℂ f {s | 0 < s.re} := by
-~~~
+In this directory, [ExplicitFormula.LocalTerms](LocalTerms.lean#L64) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalTerms.lean](LocalTerms.lean#L96) at line 96
+- $( p : \mathsf{Nat} . \mathsf{Primes} )$
 
-~~~lean
-theorem mean (t : IsTerms κ σ a) (m : MeasurableSet s) (p : s ⊆ Ioi 0) (fin : primeMeasure s ≠ ⊤) :
-~~~
+The conclusion is
+
+$$
+\mathsf{Spot} . \mathsf{own} \thinspace p = \mathsf{Ioi} \thinspace 0 \cap \mathsf{Spot} . \mathsf{periods} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Spot.own_prime_eq_Ioi_inter_periods
+    (p : Nat.Primes) :
+    Spot.own p = Ioi 0 ∩ Spot.periods p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CrossingMeasures"]
+    m1["LocalTerms"]
+    m2["Theorems"]
+    m3["ExistenceOfPlaces"]
+    m4["LocalLanglandsGroups"]
+    m5["Gamma"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Conductors.CrossingMeasures](../../../Foundations/Motives/Conductors/CrossingMeasures.lean) · [ExplicitFormula.LocalTerms](LocalTerms.lean) · [Cone.Theorems](../Theorems.lean) · [CompactGroupLifts.ExistenceOfPlaces](../../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/CompactGroupLifts/ExistenceOfPlaces.lean) · [LocalGroups.LocalLanglandsGroups](../../../../AutomorphicForms/UnramifiedPlaces/LocalGroups/LocalLanglandsGroups.lean) · [Conjugation.Gamma](../../../../PCurvature/Hull/Conjugation/Gamma.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PCurvature | 2 | [ExplicitFormula/GammaFactors](GammaFactors.lean) → [Conjugation/Gamma](../../../../PCurvature/Hull/Conjugation/Gamma.lean) |
 | Theorems.lean | 2 | [ExplicitFormula/Formula](Formula.lean) → [Cone/Theorems](../Theorems.lean) |
 | Complements | 1 | [ExplicitFormula/Formula](Formula.lean) → [Places/ExplicitFormula](../../Complements/Places/ExplicitFormula.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

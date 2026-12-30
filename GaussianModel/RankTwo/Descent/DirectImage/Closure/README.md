@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [RankTwo/Descent/
 
 [Closure/Main](Main.lean) → [Descent/Main](../../Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L44) at line 44
+## Statement of `isPacking_iff_iso`
 
-~~~lean
-theorem DegreeOneModuleWithFarModel.exists_model (h : HasDiagonals S) {v} (W : DegreeOneModuleWithFarModel F v) :
-~~~
+In this directory, [Closure.IsomorphismInvariance](IsomorphismInvariance.lean#L12) gives the following theorem. Section variables and instances remain in scope.
 
-From [SiteTransport.lean](SiteTransport.lean#L107) at line 107
+The conclusion is
 
-~~~lean
-theorem Copy.Shares.of_meaning (M : Y.Meaning f) (C : Y.Copy X Y.sites)
-~~~
+$$
+\mathsf{IsPacking} \thinspace \Theta \leftrightarrow \mathsf{GraphIso} \thinspace \Theta \thinspace \bot \thinspace \top \thinspace \bot \thinspace \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isPacking_iff_iso :
+    IsPacking Θ ↔ GraphIso Θ ⊥ ⊤ ⊥ ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Packing"]
+    m1["IsomorphismInvariance"]
+    m2["ExactIsomorphism"]
+    m3["SystemHeight"]
+    m4["GeneralSubspace"]
+    m5["TermTransport"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Slopes.Packing](../../../../Foundations/Slopes/Packing.lean) · [Closure.IsomorphismInvariance](IsomorphismInvariance.lean) · [RichFields.ExactIsomorphism](../../../../MaassForms/RichFields/ExactIsomorphism.lean) · [Degree.SystemHeight](../../../../MaassForms/Variety/Degree/SystemHeight.lean) · [Closure.GeneralSubspace](GeneralSubspace.lean) · [Closure.TermTransport](TermTransport.lean)
 
 ## Files here
 
@@ -66,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Pairing | 1 | [Closure/IsomorphismInvariance](IsomorphismInvariance.lean) → [Newton/LatticeTransport](../../Pairing/Newton/LatticeTransport.lean) |
 | SignComparison | 1 | [Closure/IsomorphismInvariance](IsomorphismInvariance.lean) → [Cuts/Solutions](../../../SignComparison/Cuts/Solutions.lean) |
 | StageSequence.lean | 1 | [Closure/SiteTransport](SiteTransport.lean) → [DirectImage/StageSequence](../StageSequence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

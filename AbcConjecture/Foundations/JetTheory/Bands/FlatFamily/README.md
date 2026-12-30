@@ -16,17 +16,52 @@ One exit from this directory is [SmallFrames](SmallFrames.lean), imported by [Je
 
 [FlatFamily/SmallFrames](SmallFrames.lean) → [Bands/Enlargement](../Enlargement.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SmallFrames.lean](SmallFrames.lean#L93) at line 93
+## Statement of `exists_form`
 
-~~~lean
-theorem inner_eq_zero_of_frame (ι : ℕ ↪ ℕ) {ξ : M.F} {t : ℝ} (hk : ∀ i, G.KeepsAt (ι i) ξ)
-~~~
+In this directory, [FlatFamily.SmallFrames](SmallFrames.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PreservingGradings.lean](PreservingGradings.lean#L93) at line 93
+- $\lbrace v : \mathsf{Vec} \thinspace p \rbrace$
 
-~~~lean
-theorem inner_barycenter_succ_eq_zero (i : ℕ) : ip Φ.b (G.f (i + 1)) = 0 ∧ ip Φ.b (G.h (i + 1)) = 0 := by
-~~~
+- $( \mathsf{hv} : v \ne 0 )$
+
+The conclusion is
+
+$$
+\exists \psi : \mathsf{Form} \thinspace p , \mathsf{FinForm} \thinspace p \thinspace \psi \land \psi \thinspace v = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_form
+    {v : Vec p}
+    (hv : v ≠ 0) :
+    ∃ ψ : Form p, FinForm p ψ ∧ ψ v = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ParallelSets"]
+    m1["SmallFrames"]
+    m2["MemberOperations"]
+    m3["PreservingGradings"]
+    m4["Enlargement"]
+    m5["Adjoin"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Filtrations.ParallelSets](../../../Preliminaries/Filtrations/ParallelSets.lean) · [FlatFamily.SmallFrames](SmallFrames.lean) · [Bands.MemberOperations](../MemberOperations.lean) · [FlatFamily.PreservingGradings](PreservingGradings.lean) · [Bands.Enlargement](../Enlargement.lean) · [Bands.Adjoin](../Adjoin.lean)
 
 ## Files here
 
@@ -62,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HalfMember | 2 | [FlatFamily/SmallFrames](SmallFrames.lean) → [HalfMember/Half](../HalfMember/Half.lean) |
 | Plane.lean | 2 | [FlatFamily/GradedFamily](GradedFamily.lean) → [Bands/Plane](../Plane.lean) |
 | Adjoin.lean | 1 | [FlatFamily/SmallFrames](SmallFrames.lean) → [Bands/Adjoin](../Adjoin.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,47 @@ One exit from this directory is [HeckeKernels](HeckeKernels.lean), imported by [
 
 [BianchiHomology/HeckeKernels](HeckeKernels.lean) → [AlexanderSpanier/Main](../../Topology/AlexanderSpanier/Main.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HeckeKernels.lean](HeckeKernels.lean#L588) at line 588
+## Statement of `cosetOf_rep`
 
-~~~lean
-theorem algDual : AlgDual := by
-~~~
+In this directory, [BianchiHomology.HeckeKernels](HeckeKernels.lean#L145) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \sigma : \mathsf{Cos} \thinspace \iota \thinspace K )$
+
+The conclusion is
+
+$$
+\mathsf{cosetOf} \thinspace \iota \thinspace K \thinspace ( \mathsf{rep} \thinspace \sigma ) = \sigma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cosetOf_rep
+    (σ : Cos ι K) :
+    cosetOf ι K (rep σ) = σ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["HeckeKernels"]
+    m2["Main"]
+    m3["LevelCommutativeAlgebra"]
+    m4["Defs"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[AlexanderSpanier.Statements](../../Topology/AlexanderSpanier/Statements.lean) · [BianchiHomology.HeckeKernels](HeckeKernels.lean) · [AlexanderSpanier.Main](../../Topology/AlexanderSpanier/Main.lean) · [LiftingOverCMFields.LevelCommutativeAlgebra](../../GaloisRepresentations/LiftingOverCMFields/LevelCommutativeAlgebra.lean) · [EquivariantCochains.Defs](../../../../Reciprocity/RegularWeight/HomologicalAlgebra/EquivariantCochains/Defs.lean)
 
 ## Files here
 
@@ -45,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Topology | 1 | [BianchiHomology/HeckeKernels](HeckeKernels.lean) → [AlexanderSpanier/Main](../../Topology/AlexanderSpanier/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

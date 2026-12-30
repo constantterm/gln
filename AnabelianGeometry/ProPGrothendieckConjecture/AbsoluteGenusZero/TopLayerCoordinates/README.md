@@ -16,11 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [ProPGrothendieck
 
 [TopLayerCoordinates/Main](Main.lean) → [AbsoluteGenusZero/Assembly](../Assembly.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L92) at line 92
+## Statement of `crossRatio_zero_one_two_three`
 
-~~~lean
-theorem identity_preserves_top_layer_crossRatio (ly : LayersGenusZero) : ForAllGenusZeroCurves fun p _ _ _ F _ _ _ _ _ S _ => ∀ (u : _ → Cusp₂ S → PadicAlgCl p) (w : _ → F), ∃ (γ : RingAut F) (g : RingA…
-~~~
+In this directory, [TopLayerCoordinates.Main](Main.lean#L90) gives the following theorem. Section variables and instances remain in scope.
+
+The conclusion is
+
+$$
+( 0 : \mathbb{Q} ) \ne 1 \land ( 2 : \mathbb{Q} ) \ne 0 \land ( 2 : \mathbb{Q} ) \ne 1 \land \mathsf{xr} \thinspace ( 0 : \mathbb{Q} ) \thinspace 1 \thinspace 2 \thinspace 3 \in ( \top : \mathsf{Subfield} \thinspace \mathbb{Q} ) \land \mathsf{xr} \thinspace ( 0 : \mathbb{Q} ) \thinspace 1 \thinspace 2 \thinspace 3 = 3 / 4
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem crossRatio_zero_one_two_three :
+    (0 : ℚ) ≠ 1 ∧ (2 : ℚ) ≠ 0 ∧ (2 : ℚ) ≠ 1 ∧ xr (0 : ℚ) 1 2 3 ∈ (⊤ : Subfield ℚ) ∧ xr (0 : ℚ) 1 2 3 = 3 / 4
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DescentSteps"]
+    m1["Main"]
+    m2["CrossRatioCovering"]
+    m3["DivisorCharacter"]
+    m4["Assembly"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AbsoluteGenusZero.DescentSteps](../DescentSteps.lean) · [TopLayerCoordinates.Main](Main.lean) · [AbsoluteGenusZero.CrossRatioCovering](../CrossRatioCovering.lean) · [NormalisedCoordinate.DivisorCharacter](../NormalisedCoordinate/DivisorCharacter.lean) · [AbsoluteGenusZero.Assembly](../Assembly.lean)
 
 ## Files here
 
@@ -47,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly.lean | 1 | [TopLayerCoordinates/Main](Main.lean) → [AbsoluteGenusZero/Assembly](../Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

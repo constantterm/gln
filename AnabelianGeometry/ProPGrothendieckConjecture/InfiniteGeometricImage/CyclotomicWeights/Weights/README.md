@@ -16,17 +16,51 @@ One exit from this directory is [Part01](Part01.lean), imported by [InfiniteGeom
 
 [Weights/Part01](Part01.lean) → [CyclotomicWeights/Main](../Main.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L74) at line 74
+## Statement of `exists_left_mul_right_of_normal`
 
-~~~lean
-theorem firstWeightCondition_of (vu : CommutatorFlagStatement) (bw : UnipotentSubgroupWeights) : FirstWeightCondition := by
-~~~
+In this directory, [Weights.Part02](Part02.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L143) at line 143
+- $( \mathsf{nD} : D . \mathsf{Normal} )$
 
-~~~lean
-theorem weightsInZeroOneTwo_of (vu : CommutatorFlagStatement) (bw : UnipotentSubgroupWeights) (wa : FirstWeightCondition) : WeightsInZeroOneTwo := by
-~~~
+- $( g )$
+
+- $( k : D )$
+
+The conclusion is
+
+$$
+\exists k^{\prime} : D , L \thinspace k \cdot R \thinspace g = R \thinspace g \cdot L \thinspace k^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_left_mul_right_of_normal
+    (nD : D.Normal)
+    (g)
+    (k : D) :
+    ∃ k' : D, L k * R g = R g * L k'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ComplexBases"]
+    m1["Part02"]
+    m2["FunctionMatrices"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Statements.ComplexBases](../Statements/ComplexBases.lean) · [Weights.Part02](Part02.lean) · [Weights.FunctionMatrices](../../WeightsOfLogarithms/Weights/FunctionMatrices.lean) · [CyclotomicWeights.Main](../Main.lean)
 
 ## Files here
 
@@ -56,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 4 | [Weights/Part01](Part01.lean) → [CyclotomicWeights/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

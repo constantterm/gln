@@ -16,17 +16,66 @@ One exit from this directory is [GeneralReducedMember](GeneralReducedMember.lean
 
 [LinearSystems/GeneralReducedMember](GeneralReducedMember.lean) → [ReducedDivisors/Main03](../ReducedDivisors/Main03.lean) → … 25 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GeneralReducedMember.lean](GeneralReducedMember.lean#L10) at line 10
+## Statement of `forall_eval_eq_zero_iff_comp_mem`
 
-~~~lean
-theorem generalReducedMember_holds (p : ℕ) : GeneralReducedMember p :=
-~~~
+In this directory, [LinearSystems.LinearConditionsOnMembers](LinearConditionsOnMembers.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LinearConditionsOnMembers.lean](LinearConditionsOnMembers.lean#L63) at line 63
+- $\lbrace k \thinspace \sigma : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem add_apply_ne_zero_iff_mem_riemannRochSpace {k F : Type} [Field k] [Field F] [Algebra k F]
-~~~
+- $[ \mathsf{Field} \thinspace k ]$
+
+- $\lbrace r : \mathbb{N} \rbrace$
+
+- $( W : \mathsf{Submodule} \thinspace k \thinspace ( \mathsf{Fin} \thinspace r \to k ) )$
+
+- $( f : \mathsf{Fin} \thinspace r \to \sigma )$
+
+- $( x : \sigma \to k )$
+
+Here $\mathbf{N1}$ denotes `VanishingLinearPolynomials`.
+
+The conclusion is
+
+$$
+( \forall h \in \mathbf{N1} \thinspace W \thinspace f , \mathsf{eval} \thinspace x \thinspace h = 0 ) \leftrightarrow x \thinspace \circ f \in W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem forall_eval_eq_zero_iff_comp_mem
+    {k σ : Type}
+    [Field k]
+    {r : ℕ}
+    (W : Submodule k (Fin r → k))
+    (f : Fin r → σ)
+    (x : σ → k) :
+    (∀ h ∈ VanishingLinearPolynomials W f, eval x h = 0) ↔ x ∘ f ∈ W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RiemannRochSpaces"]
+    m1["LinearConditions<br/>OnMembers"]
+    m2["Statement"]
+    m3["FibreDifference.<br/>NetLinearForms"]
+    m4["MovingDivisor.<br/>NetLinearForms"]
+    m5["BadLocusEquationsKey"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[KernelOfReduction.RiemannRochSpaces](../../CurvesGoodReduction/KernelOfReduction/RiemannRochSpaces.lean) · [LinearSystems.LinearConditionsOnMembers](LinearConditionsOnMembers.lean) · [ExactForms.Statement](../ExactForms/Statement.lean) · [FibreDifference.NetLinearForms](../FibreDifference/NetLinearForms.lean) · [MovingDivisor.NetLinearForms](../MovingDivisor/NetLinearForms.lean) · [GoodTriples.BadLocusEquationsKey](../GoodTriples/BadLocusEquationsKey.lean)
 
 ## Files here
 
@@ -65,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DifferentialForms | 1 | [LinearSystems/GeneralReducedMember](GeneralReducedMember.lean) → [DifferentialForms/Main](../DifferentialForms/Main.lean) |
 | DivisorModification | 1 | [LinearSystems/GeneralReducedMember](GeneralReducedMember.lean) → [DivisorModification/Main](../DivisorModification/Main.lean) |
 | FibreDifference | 1 | [LinearSystems/LinearConditionsOnMembers](LinearConditionsOnMembers.lean) → [FibreDifference/NetLinearForms](../FibreDifference/NetLinearForms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

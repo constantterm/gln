@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [GaussianModel/La
 
 [CountableCovers/Main](Main.lean) → [LanglandsGroup/TransferCountabilityGerms](../TransferCountabilityGerms.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L150) at line 150
+## Statement of `le_mass`
 
-~~~lean
-theorem exists_absolute (Θ : Integers.Theta L) : ∃ (Z : Flow) (M : Cover Θ Z), IsAbsolute M := by
-~~~
+In this directory, [CountableCovers.Seminorms](Seminorms.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PullbackEnergy.lean](PullbackEnergy.lean#L60) at line 60
+- $( c : \mathsf{Continuous} \thinspace s )$
 
-~~~lean
-theorem sum_log_le {P : Finset Nat.Primes} {T : Set Z} (fin : c.κ T ≠ ⊤) (h : ∀ p ∈ P, ∀ z, IsFrobenius M p z → z ∈ T) :
-~~~
+The conclusion is
+
+$$
+\mathsf{volume} . \mathsf{real} \thinspace ( \mathsf{box} \thinspace s \thinspace r ) \le \mathsf{mass} \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_mass
+    (c : Continuous s) :
+    volume.real (box s r) ≤ mass A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeilInequality"]
+    m1["Seminorms"]
+    m2["Main"]
+    m3["Transfer<br/>CountabilityGerms"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[CountableCovers.WeilInequality](WeilInequality.lean) · [CountableCovers.Seminorms](Seminorms.lean) · [CountableCovers.Main](Main.lean) · [LanglandsGroup.TransferCountabilityGerms](../TransferCountabilityGerms.lean)
 
 ## Files here
 
@@ -56,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FormsAsCovers | 2 | [CountableCovers/Main](Main.lean) → [AlgebraicClosure/OneLeg](../../FormsAsCovers/MainTheorem/PiecesTheorem/AlgebraicClosure/OneLeg.lean) |
 | TransferCountabilityGerms.lean | 1 | [CountableCovers/Main](Main.lean) → [LanglandsGroup/TransferCountabilityGerms](../TransferCountabilityGerms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [Exists](Exists.lean), imported by [AutomorphicF
 
 [WhittakerMeasure/Exists](Exists.lean) → [AutomorphicFamilies/WhittakerMeasureStatement](../WhittakerMeasureStatement.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Exists.lean](Exists.lean#L73) at line 73
+## Statement of `heckeWord_cons`
 
-~~~lean
-theorem exists_isWhittakerSpectralMeasure (sob : WhittakerSobolevInequality) (ex : SpectralMeasureExists) (r0 : 0 < r) (st : ∀ Sg w ν, Z.Unr Sg → Z.InPoincareClosure Sg w → Z.IsSphericalSpectralMeasure …
-~~~
+In this directory, [WhittakerMeasure.Exists](Exists.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Unique.lean](Unique.lean#L68) at line 68
+- $( p )$
 
-~~~lean
-theorem isWhittakerSpectralMeasure_unique {Z : Fix k r} (r0 : 0 < r) {w ν d ν' d'} (h : Z.IsWhittakerSpectralMeasure Sg w ν d) (h' : Z.IsWhittakerSpectralMeasure Sg w ν' d') {F : Dat k → ℂ} (hF : IsBoun…
-~~~
+- $( l : \mathbf{N1} \thinspace k \thinspace r )$
+
+Here $\mathbf{N1}$ denotes `LocalElementWord`, $\mathbf{N2}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+\mathsf{hkW} \thinspace ( p : : l ) \thinspace w = \mathbf{N2} . \mathsf{hecke} \thinspace p . 1 \thinspace p . 2 \thinspace ( \mathsf{hkW} \thinspace l \thinspace w )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem heckeWord_cons
+    (p)
+    (l : LocalElementWord k r) :
+    hkW (p :: l) w = RamanujanSelberg.hecke p.1 p.2 (hkW l w)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Moments"]
+    m1["Exists"]
+    m2["ApproximateIdentities"]
+    m3["SpectralMeasure<br/>Combination"]
+    m4["Whittaker<br/>MeasureStatement"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[WhittakerMeasure.Moments](Moments.lean) · [WhittakerMeasure.Exists](Exists.lean) · [SpectralTheory.ApproximateIdentities](../../RankinSelberg/SpectralTheory/ApproximateIdentities.lean) · [SpectralKernel.SpectralMeasureCombination](../../../../GaloisFields/AutomorphicForms/SpectralKernel/SpectralMeasureCombination.lean) · [AutomorphicFamilies.WhittakerMeasureStatement](../WhittakerMeasureStatement.lean)
 
 ## Files here
 
@@ -55,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | WhittakerMeasureStatement.lean | 2 | [WhittakerMeasure/Exists](Exists.lean) → [AutomorphicFamilies/WhittakerMeasureStatement](../WhittakerMeasureStatement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,56 @@ One exit from this directory is [IntegralProjections](IntegralProjections.lean),
 
 [SpecialPoints/IntegralProjections](IntegralProjections.lean) → [Fibres/WidthPullback](../../Crossing/Fibres/WidthPullback.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IntegralProjections.lean](IntegralProjections.lean#L44) at line 44
+## Statement of `exists_near`
 
-~~~lean
-theorem Local.isRational [Datum] [SteinbergRankThree.Datum] {O : SteinbergRankThree.Origin} [Sheaves O.L] [Places O.L] [Legs.Claims O.W] {T : TrueCover O} [T.Large] {E E' Ek Fn : Lin} [Tensor E] [Comple…
-~~~
+In this directory, [SpecialPoints.TwoLegs](TwoLegs.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FunctionFieldEmbedding.lean](FunctionFieldEmbedding.lean#L101) at line 101
+- $\lbrace B : ( \mathsf{LegField} \thinspace C . N ) . \mathsf{Sub} \thinspace \mathsf{Unit} \rbrace$
 
-~~~lean
-theorem ae_rational : ∀ᵐ z, ∀ ψ : SitedFieldEmbedding Fn b.V.Ω, ψ.comp a = b.emb.comp u → 𝔰.Takes (P.diag.comp 𝔊.const.toSitedFieldEmbedding) (c.fixed P.V o F.pt z) b.V.emb (ψ.comp β) →
-~~~
+- $( h : C . \mathsf{legField} \thinspace \mathsf{le} \thinspace B )$
+
+- $\lbrace \varepsilon : \mathbb{R} \rbrace$
+
+- $( p : 0 \lt \varepsilon )$
+
+The conclusion is
+
+$$
+\exists f : C . \mathsf{Mixed} \thinspace N , \mathsf{dist} \thinspace B \thinspace f . \mathsf{value} \lt \varepsilon
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_near
+    {B : (LegField C.N).Sub Unit}
+    (h : C.legField le B)
+    {ε : ℝ}
+    (p : 0 < ε) :
+    ∃ f : C.Mixed N, dist B f.value < ε
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeilGroups"]
+    m1["TwoLegs"]
+    m2["RankPreservation"]
+    m3["IdempotentUltrafilter"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Legs.WeilGroups](../../Legs/WeilGroups.lean) · [SpecialPoints.TwoLegs](TwoLegs.lean) · [Valuations.RankPreservation](../../Sheets/Valuations/RankPreservation.lean) · [GaloisClosure.IdempotentUltrafilter](../../Sheets/GaloisClosure/IdempotentUltrafilter.lean) · [Local.Main](../Main.lean)
 
 ## Files here
 
@@ -78,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 3 | [SpecialPoints/AlgebraicDirectionLines](AlgebraicDirectionLines.lean) → [Local/Main](../Main.lean) |
 | FilledFibre | 2 | [SpecialPoints/ChowHypotheses](ChowHypotheses.lean) → [FibreMap/EmbeddingPoints](../../FilledFibre/FibreMap/EmbeddingPoints.lean) |
 | Sheets | 2 | [SpecialPoints/AlgebraicDirectionLines](AlgebraicDirectionLines.lean) → [GaloisClosure/SpecialBranches](../../Sheets/GaloisClosure/SpecialBranches.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

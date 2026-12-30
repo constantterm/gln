@@ -16,17 +16,52 @@ One exit from this directory is [Statement](Statement.lean), imported by [Result
 
 [Forms/Statement](Statement.lean) → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L43) at line 43
+## Statement of `exists_notMem_derived`
 
-~~~lean
-structure Form (X : Level p g k (galoisGroup K)) where
-~~~
+In this directory, [Forms.Eigenform](Eigenform.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Conclusion.lean](Conclusion.lean#L29) at line 29
+- $( h : \mathsf{Standing} \thinspace \rho \thinspace X )$
 
-~~~lean
-theorem deRhamCriterion : DeRhamCriterion :=
-~~~
+- $( U : \mathsf{Cover} \thinspace X )$
+
+The conclusion is
+
+$$
+\exists x : U . \mathsf{subgroup} , x . 1 \notin \mathsf{derived} \thinspace U . \mathsf{subgroup} \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_notMem_derived
+    (h : Standing ρ X)
+    (U : Cover X) :
+    ∃ x : U.subgroup, x.1 ∉ derived U.subgroup 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["Eigenform"]
+    m2["Germs"]
+    m3["Matching"]
+    m4["Towers"]
+    m5["Weights"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Clifford.Main](Clifford/Main.lean) · [Forms.Eigenform](Eigenform.lean) · [Forms.Germs](Germs.lean) · [Forms.Matching](Matching.lean) · [Forms.Towers](Towers.lean) · [Forms.Weights](../Exact/Forms/Weights.lean)
 
 ## Subdirectories
 
@@ -81,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Example | 4 | [Forms/Conclusion](Conclusion.lean) → [Example/Conclusion](../Example/Conclusion.lean) |
 | ProPReciprocityLaw | 4 | [Forms/Conclusion](Conclusion.lean) → [Eigenforms/NormalisedTowersAreCurves](../../ProPReciprocityLaw/Eigenforms/NormalisedTowersAreCurves.lean) |
 | Results | 3 | [Forms/Conclusion](Conclusion.lean) → [Results/Main](../../../Results/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

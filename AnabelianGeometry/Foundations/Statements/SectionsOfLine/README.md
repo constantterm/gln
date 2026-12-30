@@ -16,17 +16,54 @@ One exit from this directory is [EqualClasses](EqualClasses.lean), imported by [
 
 [SectionsOfLine/EqualClasses](EqualClasses.lean) → [MarkedLines/PlaceReduction](../MarkedLines/PlaceReduction.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EqualClasses.lean](EqualClasses.lean#L10) at line 10
+## Statement of `den_iff_isDensePlaceSet`
 
-~~~lean
-abbrev LineTowerField (k : Type) [Field k] (l : ℕ) (S : Set (HPlace k (RatFunc k))) : Type := twT k (RatFunc k) (AlgebraicClosure (RatFunc k)) l S
-~~~
+In a related module on the import path, [MarkedCurves.GenusZero](../MarkedCurves/GenusZero.lean#L76) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TowerAction.lean](TowerAction.lean#L13) at line 13
+- $( p : \mathbb{N} )$
 
-~~~lean
-abbrev ClosedCyclicSubgroup₃ {H : Type} [Group H] [TopologicalSpace H] [IsTopologicalGroup H] (z : H) : Subgroup H := (Subgroup.zpowers z).topologicalClosure
-~~~
+- $( D : \mathsf{HE} . \mathsf{Datum} \thinspace K )$
+
+Here $\mathbf{N1}$ denotes `IsDensePlaceSet`.
+
+The conclusion is
+
+$$
+\mathsf{HE} . \mathsf{Den} \thinspace p \thinspace D \leftrightarrow \mathbf{N1} \thinspace p \thinspace D . \mathsf{PL}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem den_iff_isDensePlaceSet
+    (p : ℕ)
+    (D : HE.Datum K) :
+    HE.Den p D ↔ IsDensePlaceSet p D.PL
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GenusZero"]
+    m1["Statements.Sections<br/>OfLine.PuncturedLine"]
+    m2["Basic"]
+    m3["AlgebraicOver<br/>FunctionField"]
+    m4["Assembly.SectionsOf<br/>Line.PuncturedLine"]
+    m5["PositionsOnRoots"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[MarkedCurves.GenusZero](../MarkedCurves/GenusZero.lean) · [SectionsOfLine.PuncturedLine](PuncturedLine.lean) · [GenericTower.Basic](../../FundamentalGroups/GenericTower/Basic.lean) · [SectionsOfLine.AlgebraicOverFunctionField](../../Assembly/SectionsOfLine/AlgebraicOverFunctionField.lean) · [SectionsOfLine.PuncturedLine](../../Assembly/SectionsOfLine/PuncturedLine.lean) · [SectionsOfLine.PositionsOnRoots](../../Assembly/SectionsOfLine/PositionsOnRoots.lean)
 
 ## Files here
 
@@ -71,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunctions | 4 | [SectionsOfLine/Collineations](Collineations.lean) → [TrivialZeros/CoordinateModPowers](../../LFunctions/TrivialZeros/CoordinateModPowers.lean) |
 | MarkedExtensions | 4 | [SectionsOfLine/EqualClasses](EqualClasses.lean) → [MarkedExtensions/Basic](../MarkedExtensions/Basic.lean) |
 | MarkedLines | 2 | [SectionsOfLine/EqualClasses](EqualClasses.lean) → [MarkedLines/PlaceReduction](../MarkedLines/PlaceReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [FormulaIndependence](FormulaIndependence.lean),
 
 [StableRankField/FormulaIndependence](FormulaIndependence.lean) → [PiecesTheorem/WildSpace](../../MainTheorem/PiecesTheorem/WildSpace.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FormulaIndependence.lean](FormulaIndependence.lean#L79) at line 79
+## Statement of `exists_countable`
 
-~~~lean
-theorem rk_inf_formula [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] (E : MatrixUnits (Option (κ ⊕ ι)) (Op N)) {M : κ → ι → Op N}
-~~~
+In this directory, [StableRankField.SequenceSubring](SequenceSubring.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MatrixUnits.lean](MatrixUnits.lean#L109) at line 109
+- $( m : f \in Z . \mathsf{ops} \thinspace S )$
 
-~~~lean
-theorem norm_col : 2 * ‖E.e false false * x + E.e true false * y‖ = 1 - rk (x.ker ⊓ y.ker) := by
-~~~
+The conclusion is
+
+$$
+\exists T \subseteq S , T . \mathsf{Countable} \land f \in Z . \mathsf{ops} \thinspace T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_countable
+    (m : f ∈ Z.ops S) :
+    ∃ T ⊆ S, T.Countable ∧ f ∈ Z.ops T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FormulaField"]
+    m1["SequenceSubring"]
+    m2["HybridCopies"]
+    m3["InnerSymmetries"]
+    m4["GradedStableRanks"]
+    m5["NaturalMatrixField"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[StableRankField.FormulaField](FormulaField.lean) · [StableRankField.SequenceSubring](SequenceSubring.lean) · [StableRankField.HybridCopies](HybridCopies.lean) · [DeFinetti.InnerSymmetries](../../../Ramanujan/Field/DeFinetti/InnerSymmetries.lean) · [StableRankField.GradedStableRanks](GradedStableRanks.lean) · [Gluing.NaturalMatrixField](../../HallTheorem/Gluing/NaturalMatrixField.lean)
 
 ## Files here
 
@@ -69,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HallTheorem | 1 | [StableRankField/SequenceSubring](SequenceSubring.lean) → [Gluing/NaturalMatrixField](../../HallTheorem/Gluing/NaturalMatrixField.lean) |
 | Main.lean | 1 | [StableRankField/Main](Main.lean) → [SheavesAsTuples/Main](../Main.lean) |
 | MainTheorem | 1 | [StableRankField/FormulaIndependence](FormulaIndependence.lean) → [PiecesTheorem/WildSpace](../../MainTheorem/PiecesTheorem/WildSpace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

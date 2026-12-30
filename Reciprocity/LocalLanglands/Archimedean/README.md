@@ -16,17 +16,53 @@ One exit from this directory is [GammaFactors](GammaFactors.lean), imported by [
 
 [Archimedean/GammaFactors](GammaFactors.lean) → [Transfer/InfinitePlaces](../../../Results/Clauses/AutomorphicForms/Transfer/InfinitePlaces.lean) → [Transfer/Main](../../../Results/Clauses/AutomorphicForms/Transfer/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [GammaFactors.lean](GammaFactors.lean#L127) at line 127
+## Statement of `re_eq_zero_of_mem_pE_of_tempered`
 
-~~~lean
-theorem re_R (a : SymmetricPowerDeduction.RI × ℝ) (ha : a.2 = 0) (x : ℂ) (hx : x ∈ shR a) : 0 ≤ x.re := by
-~~~
+In this directory, [Archimedean.Temperedness](Temperedness.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RealPlacesSum.lean](RealPlacesSum.lean#L93) at line 93
+- $\lbrace A : \mathsf{Isob} \thinspace k \rbrace$
 
-~~~lean
-theorem sum_real (loc : St_local) (dv : LocalLanglandsTheory.Div) {D} (B : Base D) (X : RP k → D.Z) (hX : ∀ w, D.emb (inc k) (X w) = w.1.embedding)
-~~~
+- $( T : \mathsf{TemperedInf} \thinspace A )$
+
+- $( \tau )$
+
+The conclusion is
+
+$$
+\forall a \in \mathsf{pE} \thinspace A \thinspace \tau , a . 2 . \mathsf{re} = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem re_eq_zero_of_mem_pE_of_tempered
+    {A : Isob k}
+    (T : TemperedInf A)
+    (τ) :
+    ∀ a ∈ pE A τ, a.2.re = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Vandermonde"]
+    m1["Temperedness"]
+    m2["Propositions"]
+    m3["RealPlacesSum"]
+    m4["Assembly"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Archimedean.Vandermonde](Vandermonde.lean) · [Archimedean.Temperedness](Temperedness.lean) · [Compatibility.Propositions](../Compatibility/Propositions.lean) · [Archimedean.RealPlacesSum](RealPlacesSum.lean) · [LanglandsLifts.Assembly](../../../Results/Clauses/LFunctions/LanglandsLifts/Assembly.lean)
 
 ## Files here
 
@@ -59,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Results | 5 | [Archimedean/GammaFactors](GammaFactors.lean) → [Transfer/InfinitePlaces](../../../Results/Clauses/AutomorphicForms/Transfer/InfinitePlaces.lean) |
 | Compatibility | 3 | [Archimedean/DiscreteSeriesReflection](DiscreteSeriesReflection.lean) → [Compatibility/FromPrerequisites](../Compatibility/FromPrerequisites.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

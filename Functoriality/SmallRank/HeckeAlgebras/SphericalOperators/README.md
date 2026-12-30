@@ -16,17 +16,49 @@ One exit from this directory is [SphericalVectors](SphericalVectors.lean), impor
 
 [SphericalOperators/SphericalVectors](SphericalVectors.lean) → [ConjugateSelfDual/FrobeniusElements](../../GaloisRepresentations/ConjugateSelfDual/FrobeniusElements.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SphericalVectors.lean](SphericalVectors.lean#L178) at line 178
+## Statement of `iwasawa_block_decomposition`
 
-~~~lean
-theorem heckeOperator_inv_eq_smul_of_spherical {ρ : Rp (GLv (Fin N) w)} (hg : ρ.Good) (hs : ρ.Sph) {k : ℕ} (hk : k ≤ N) {y : ρ.Y}
-~~~
+In this directory, [SphericalOperators.DoubleCosetSums](DoubleCosetSums.lean#L472) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Multiplicativity.lean](Multiplicativity.lean#L397) at line 397
+- $( c : \mathsf{GLv} \thinspace ( \mathsf{Fin} \thinspace ( a + b ) ) \thinspace w )$
 
-~~~lean
-theorem mem_WV_of_testFn {J : ∀ w : Pl E, Subgroup (GLv (Fin (n + 1)) w)} {u : Pl E} {V : Finset (Pl E)}
-~~~
+The conclusion is
+
+$$
+\exists A \thinspace B \thinspace u , \exists \kappa \in \mathsf{Kw} \thinspace w \thinspace ( a + b ) , c = \mathsf{gB} \thinspace A \thinspace B \thinspace u \cdot \kappa
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem iwasawa_block_decomposition
+    (c : GLv (Fin (a + b)) w) :
+    ∃ A B u, ∃ κ ∈ Kw w (a + b), c = gB A B u * κ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ShintaniFormula"]
+    m1["DoubleCosetSums"]
+    m2["IwasawaDecomposition"]
+    m3["MatrixIntegrality"]
+    m4["SpectralExpansions"]
+    m5["IwasawaCosets"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SphericalRepresentations.ShintaniFormula](../SphericalRepresentations/ShintaniFormula.lean) · [SphericalOperators.DoubleCosetSums](DoubleCosetSums.lean) · [AdelicGroups.IwasawaDecomposition](../../Adeles/AdelicGroups/IwasawaDecomposition.lean) · [OrbitalIntegrals.MatrixIntegrality](../../TraceFormula/OrbitalIntegrals/MatrixIntegrality.lean) · [UnitaryDefinitions.SpectralExpansions](../../AutomorphicForms/UnitaryDefinitions/SpectralExpansions.lean) · [Satake.IwasawaCosets](../../../../Reciprocity/RegularWeight/HeckeAlgebras/Satake/IwasawaCosets.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinConjecture | 4 | [SphericalOperators/SphericalUniqueness](SphericalUniqueness.lean) → [TotallyComplexCohomology/ParameterInduction](../../../../ArtinConjecture/GaloisFields/AutomorphicForms/TotallyComplexCohomology/ParameterInduction.lean) |
 | Assembly | 1 | [SphericalOperators/SphericalUniqueness](SphericalUniqueness.lean) → [UnitaryGroups/DefiniteGroup](../../Assembly/UnitaryGroups/DefiniteGroup.lean) |
 | AutomorphicForms | 1 | [SphericalOperators/DoubleCosetSums](DoubleCosetSums.lean) → [UnitaryDefinitions/SpectralExpansions](../../AutomorphicForms/UnitaryDefinitions/SpectralExpansions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

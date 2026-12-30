@@ -16,17 +16,48 @@ One exit from this directory is [NearlyRegularModule](NearlyRegularModule.lean),
 
 [Ranks/NearlyRegularModule](NearlyRegularModule.lean) → [Tame/NearlyRegularComplexes](../../FarBound/Wild/Tame/NearlyRegularComplexes.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [NearlyRegularModule.lean](NearlyRegularModule.lean#L118) at line 118
+## Statement of `exists_zero`
 
-~~~lean
-theorem exists_bare (r K : ℕ) [NeZero r] : ∀ᶠ N : ℕ in atTop, ∀ (l : Stage r) (𝔸) [Same l.𝔸 𝔸], 𝔸.h = l.h → ∀ M, ∃ Q, IsBare l 𝔸 K N M Q := by
-~~~
+In this directory, [Ranks.ExtensionsAndSums](ExtensionsAndSums.lean#L63) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KoszulHomologyLength.lean](KoszulHomologyLength.lean#L170) at line 170
+- $( \mathsf{pos} : \forall \theta \in \mathsf{Set} . \mathsf{Icc} \thinspace 0 \thinspace 1 , 0 \le \eta \thinspace \theta )$
 
-~~~lean
-theorem irreg_le_defect_coh_add [Same 𝔸' 𝔸] {X : 𝔸'.Mod R} (neg : ∀ k < r + 2, ∀ j < 0, X.obj.hl (c + k • 𝔸.h) j = 0) (l : ∀ k ∈ Icc 1 (r + 1), irreg X (c + k • 𝔸.h) ≤ η) :
-~~~
+- $( M )$
+
+The conclusion is
+
+$$
+\exists p : s . \mathsf{Probe} \thinspace \eta \thinspace M , p . \mathsf{value} = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_zero
+    (pos : ∀ θ ∈ Set.Icc 0 1, 0 ≤ η θ)
+    (M) :
+    ∃ p : s.Probe η M, p.value = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MapsToDeepComplexes"]
+    m1["ExtensionsAndSums"]
+    m2["LimitAlongLevels"]
+    m3["QuotientThickness"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Ranks.MapsToDeepComplexes](MapsToDeepComplexes.lean) · [Ranks.ExtensionsAndSums](ExtensionsAndSums.lean) · [Ranks.LimitAlongLevels](LimitAlongLevels.lean) · [Ranks.QuotientThickness](QuotientThickness.lean)
 
 ## Files here
 
@@ -81,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Products | 6 | [Ranks/RowFunctor](RowFunctor.lean) → [NearlyRegular/SmallPolynomialLimit](../../Products/NearlyRegular/SmallPolynomialLimit.lean) |
 | RankFunctions | 4 | [Ranks/NearlyRegularQuotient](NearlyRegularQuotient.lean) → [RankFunctions/SubquotientRank](../RankFunctions/SubquotientRank.lean) |
 | Diagonal | 3 | [Ranks/KoszulProjectiveSpace](KoszulProjectiveSpace.lean) → [Graded/LatticeMultiple](../../Diagonal/Graded/LatticeMultiple.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

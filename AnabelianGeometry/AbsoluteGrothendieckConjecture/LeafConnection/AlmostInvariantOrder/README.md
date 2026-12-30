@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [AlmostInvariantOrder/Main](Main.lean) → [LeafConnection/CoordinatesAndNorms](../CoordinatesAndNorms.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `beta_map_add`
 
-~~~lean
-theorem almostInvariantLowLevelBound_of_norm_properties (hT : ConstantIndependentOfOpenSubgroup p) (hI : IsNormProperties p) (_hD : IndependenceStatement p) (hP : FractionFieldNormCompletion) : AlmostIn…
-~~~
+In this directory, [AlmostInvariantOrder.Basic](Basic.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Projection.lean](Projection.lean#L9) at line 9
+- $( B : \mathbf{N1} \thinspace G \thinspace m )$
 
-~~~lean
-theorem projection_of_isNormProperties (hI : IsNormProperties p) (hP : FractionFieldNormCompletion) : Proj_Cut p := by
-~~~
+Here $\mathbf{N1}$ denotes `LatticeWithFormBasis`.
+
+The conclusion is
+
+$$
+\forall i \thinspace a \thinspace b , B . \beta \thinspace i \thinspace ( a + b ) = B . \beta \thinspace i \thinspace a + B . \beta \thinspace i \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem beta_map_add
+    (B : LatticeWithFormBasis G m) :
+    ∀ i a b, B.β i (a + b) = B.β i a + B.β i b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Basic"]
+    m2["CyclotomicCharacter"]
+    m3["ExponentialSumRing"]
+    m4["Env"]
+    m5["PrimitiveVectors"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AlmostInvariantOrder.Statement](Statement.lean) · [AlmostInvariantOrder.Basic](Basic.lean) · [HodgeTateDescent.CyclotomicCharacter](../../PuncturedLine/HodgeTateDescent/CyclotomicCharacter.lean) · [CoordinateNorm.ExponentialSumRing](../CoordinateNorm/ExponentialSumRing.lean) · [AlmostInvariantOrder.Env](Env.lean) · [GridBound.PrimitiveVectors](../GridBound/PrimitiveVectors.lean)
 
 ## Files here
 
@@ -64,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 3 | [AlmostInvariantOrder/Main](Main.lean) → [AlmostInvariantOrder/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/LeafConnection/AlmostInvariantOrder/Main.lean) |
 | GridBound | 2 | [AlmostInvariantOrder/Basic](Basic.lean) → [GridBound/PrimitiveVectors](../GridBound/PrimitiveVectors.lean) |
 | CoordinatesAndNorms.lean | 1 | [AlmostInvariantOrder/Main](Main.lean) → [LeafConnection/CoordinatesAndNorms](../CoordinatesAndNorms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

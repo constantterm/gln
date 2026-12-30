@@ -16,17 +16,46 @@ One exit from this directory is [FiltrationRay](FiltrationRay.lean), imported by
 
 [UpperBounds/FiltrationRay](FiltrationRay.lean) → [RootDiscriminantBound/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiltrationRay.lean](FiltrationRay.lean#L37) at line 37
+## Statement of `slabUpperOf`
 
-~~~lean
-theorem upperBoundOf : UpperBoundOf := by
-~~~
+In this directory, [UpperBounds.SlabPoint](SlabPoint.lean#L85) gives the following theorem. Section variables and instances remain in scope.
 
-From [SlabPoint.lean](SlabPoint.lean#L85) at line 85
+Here $\mathbf{N1}$ denotes `SlabUpperBoundOf`.
 
-~~~lean
-theorem slabUpperOf : SlabUpperBoundOf := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem slabUpperOf :
+    SlabUpperBoundOf
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LayerCake"]
+    m1["SlabPoint"]
+    m2["ConeLemmas"]
+    m3["FiltrationOperations"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Filtrations.LayerCake](../../../Foundations/Preliminaries/Filtrations/LayerCake.lean) · [UpperBounds.SlabPoint](SlabPoint.lean) · [HadamardValuedLattices.ConeLemmas](../../../Foundations/HadamardValuedLattices/ConeLemmas.lean) · [HadamardValuedLattices.FiltrationOperations](../../../Foundations/HadamardValuedLattices/FiltrationOperations.lean) · [RootDiscriminantBound.Main](../Main.lean)
 
 ## Files here
 
@@ -56,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 3 | [UpperBounds/FiltrationRay](FiltrationRay.lean) → [RootDiscriminantBound/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

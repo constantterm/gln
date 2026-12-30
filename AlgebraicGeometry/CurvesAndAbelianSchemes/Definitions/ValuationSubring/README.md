@@ -16,11 +16,48 @@ One exit from this directory is [Reduction](Reduction.lean), imported by [Proofs
 
 [ValuationSubring/Reduction](Reduction.lean) → [WeierstrassTorsion/FrobeniusCayleyHamilton](../../Proofs/WeierstrassTorsion/FrobeniusCayleyHamilton.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Reduction.lean](Reduction.lean#L291) at line 291
+## Statement of `reduceAt_of_notMem`
 
-~~~lean
-theorem reduceAt_intCast_ne_zero {n : ℤ} (hn : ¬(ℓ : ℤ) ∣ n) :
-~~~
+In this directory, [ValuationSubring.Reduction](Reduction.lean#L233) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace a : L \rbrace$
+
+- $( h : a \notin A )$
+
+The conclusion is
+
+$$
+\mathsf{reduceAt} \thinspace A \thinspace \mathsf{hA} \thinspace a = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem reduceAt_of_notMem
+    {a : L}
+    (h : a ∉ A) :
+    reduceAt A hA a = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ReductionMap"]
+    m1["Reduction"]
+    m2["FrobeniusCayleyHamilton"]
+    m3["WeierstrassFrobenius<br/>CayleyHamilton"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[WeierstrassCurve.ReductionMap](../WeierstrassCurve/ReductionMap.lean) · [ValuationSubring.Reduction](Reduction.lean) · [WeierstrassTorsion.FrobeniusCayleyHamilton](../../Proofs/WeierstrassTorsion/FrobeniusCayleyHamilton.lean) · [Torsion.WeierstrassFrobeniusCayleyHamilton](../../Theorems/EllipticCurves/Torsion/WeierstrassFrobeniusCayleyHamilton.lean)
 
 ## Files here
 
@@ -45,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Proofs | 1 | [ValuationSubring/Reduction](Reduction.lean) → [WeierstrassTorsion/FrobeniusCayleyHamilton](../../Proofs/WeierstrassTorsion/FrobeniusCayleyHamilton.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

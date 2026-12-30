@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Values/Analysis/
 
 [Ball/Main](Main.lean) → [Analysis/Main](../Values/Analysis/Main.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L136) at line 136
+## Statement of `exists_rad`
 
-~~~lean
-theorem exists_green (X : Type*) [Space X] : Nonempty (Green X) :=
-~~~
+In this directory, [Ball.Order](Order.lean#L179) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Radii.lean](Radii.lean#L7) at line 7
+- $( r : \mathbb{R} )$
 
-~~~lean
-structure IsHaarOn {G : Type*} [AddCommGroup G] [TopologicalSpace G] [MeasurableSpace G] (H : AddSubgroup G) (m : Measure G) : Prop where
-~~~
+The conclusion is
+
+$$
+\exists \omega : \mathsf{Meas} \thinspace X , \mathsf{IsRad} \thinspace \omega \land \mathsf{time} \thinspace \omega = r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_rad
+    (r : ℝ) :
+    ∃ ω : Meas X, IsRad ω ∧ time ω = r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GapRadii"]
+    m1["Order"]
+    m2["Ends"]
+    m3["Main"]
+    m4["Measure"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Ball.GapRadii](GapRadii.lean) · [Ball.Order](Order.lean) · [Ball.Ends](Ends.lean) · [Ball.Main](Main.lean) · [Ball.Measure](Measure.lean)
 
 ## Subdirectories
 
@@ -80,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FormsAsCovers | 2 | [Ball/Main](Main.lean) → [Curves/Defs](../../FormsAsCovers/ShtukaSquare/Curves/Defs.lean) |
 | Chain | 1 | [Ball/Radii](Radii.lean) → [Blocks/Main](../Chain/Blocks/Main.lean) |
 | Laplacian | 1 | [Ball/Laplacian](Laplacian.lean) → [Laplacian/Consequences](../Laplacian/Consequences.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

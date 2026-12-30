@@ -16,11 +16,57 @@ One exit from this directory is [Main](Main.lean), imported by [ProPCurveGroup/W
 
 [Restriction/Main](Main.lean) → [Weights/ZeroOrOne](../../ProPCurveGroup/Weights/ZeroOrOne.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L163) at line 163
+## Statement of `mem_cyc_of_coe_mem_cyc`
 
-~~~lean
-theorem restrictionToOpenSubgroup_holds₃ : RestrictionStatement p := by
-~~~
+In this directory, [Restriction.Main](Main.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $[ \mathbf{N1} \thinspace F ]$
+
+- $( w \thinspace d : V )$
+
+- $( h : ( d : F ) \in \mathsf{Cyc} \thinspace ( w : F ) )$
+
+Here $\mathbf{N1}$ denotes `IsTopologicalGroup`.
+
+The conclusion is
+
+$$
+d \in \mathsf{Cyc} \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_cyc_of_coe_mem_cyc
+    [IsTopologicalGroup F]
+    (w d : V)
+    (h : (d : F) ∈ Cyc (w : F)) :
+    d ∈ Cyc w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MarkedSystems"]
+    m1["Restriction.Main"]
+    m2["IntermediateStatements"]
+    m3["PuncturedSurface<br/>Weights.Main"]
+    m4["ZeroOrOne"]
+    m5["OpenSubgroupType.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[EquivariantQuotient.MarkedSystems](../EquivariantQuotient/MarkedSystems.lean) · [Restriction.Main](Main.lean) · [GenusZeroAndOpenSubgroups.IntermediateStatements](../IntermediateStatements.lean) · [PuncturedSurfaceWeights.Main](../../PuncturedSurfaceWeights/Main.lean) · [Weights.ZeroOrOne](../../ProPCurveGroup/Weights/ZeroOrOne.lean) · [OpenSubgroupType.Main](../OpenSubgroupType/Main.lean)
 
 ## Files here
 
@@ -51,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedSurfaceGroups | 2 | [Restriction/Main](Main.lean) → [Assembly/OpenSubgroups](../../ClosedSurfaceGroups/Assembly/OpenSubgroups.lean) |
 | SenDataSplitting | 2 | [Restriction/Main](Main.lean) → [DualityForm/CuspConjugacy](../../SenDataSplitting/DualityForm/CuspConjugacy.lean) |
 | Splitting | 2 | [Restriction/Main](Main.lean) → [ChainAction/Main](../../Splitting/ChainAction/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

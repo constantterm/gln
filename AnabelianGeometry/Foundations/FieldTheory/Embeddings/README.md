@@ -16,17 +16,46 @@ One exit from this directory is [PadicComplexIsomorphism](PadicComplexIsomorphis
 
 [Embeddings/PadicComplexIsomorphism](PadicComplexIsomorphism.lean) → [Purity/MainTheorems](../../GaloisRepresentations/Purity/MainTheorems.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PadicComplexIsomorphism.lean](PadicComplexIsomorphism.lean#L5) at line 5
+## Statement of `padic_complex_isomorphism_holds`
 
-~~~lean
-theorem padic_complex_isomorphism_holds : OmC := by
-~~~
+In this directory, [Embeddings.PadicComplexIsomorphism](PadicComplexIsomorphism.lean#L5) gives the following theorem. Section variables and instances remain in scope.
 
-From [AgreementOnGenerators.lean](AgreementOnGenerators.lean#L9) at line 9
+The conclusion is
 
-~~~lean
-theorem wd {k Ω E : Type} [Field k] [Field Ω] [Field E] [Algebra k Ω] [Algebra k E]
-~~~
+$$
+\mathsf{OmC}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem padic_complex_isomorphism_holds :
+    OmC
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PadicBound"]
+    m1["PadicComplexIsomorphism"]
+    m2["Hypotheses"]
+    m3["MainTheorems"]
+    m4["Main"]
+    m5["Algebraicity"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Vanishing.PadicBound](../../LFunctions/Vanishing/PadicBound.lean) · [Embeddings.PadicComplexIsomorphism](PadicComplexIsomorphism.lean) · [FunctionFieldLanglands.Hypotheses](../../Statements/FunctionFieldLanglands/Hypotheses.lean) · [Purity.MainTheorems](../../GaloisRepresentations/Purity/MainTheorems.lean) · [LocalGammaFactor.Main](../../LFunctions/LocalGammaFactor/Main.lean) · [SymmetricFunctions.Algebraicity](../../Algebra/SymmetricFunctions/Algebraicity.lean)
 
 ## Files here
 
@@ -62,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Algebra | 1 | [Embeddings/PadicComplexIsomorphism](PadicComplexIsomorphism.lean) → [SymmetricFunctions/Algebraicity](../../Algebra/SymmetricFunctions/Algebraicity.lean) |
 | Assembly | 1 | [Embeddings/PadicComplexIsomorphism](PadicComplexIsomorphism.lean) → [UnramifiedCorrespondence/Conjunctions](../../Assembly/UnramifiedCorrespondence/Conjunctions.lean) |
 | LFunctions | 1 | [Embeddings/PadicComplexIsomorphism](PadicComplexIsomorphism.lean) → [LocalGammaFactor/Main](../../LFunctions/LocalGammaFactor/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

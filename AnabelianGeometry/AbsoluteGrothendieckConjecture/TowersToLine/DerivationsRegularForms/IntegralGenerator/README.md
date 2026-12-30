@@ -16,17 +16,48 @@ One exit from this directory is [Part03](Part03.lean), imported by [TowersToLine
 
 [IntegralGenerator/Part03](Part03.lean) → [DerivationsRegularForms/IntegralPrimitiveElement](../IntegralPrimitiveElement.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part03.lean](Part03.lean#L9) at line 9
+## Statement of `exists_map_eq_of_coeff_mem_subfield`
 
-~~~lean
-theorem exists_integral_generator_prime_pow_mul (p : ℕ) [Fact p.Prime] (hp : ‖(p : CC)‖ = (p : ℝ)⁻¹) {a : CC} (ha : IsIntegral K a) :
-~~~
+In this directory, [IntegralGenerator.Part01](Part01.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L49) at line 49
+- $( q : \mathsf{CC} [ X ] )$
 
-~~~lean
-theorem exists_small_prime_pow_in_subfield (p : ℕ) [Fact p.Prime] (hp : ‖(p : CC)‖ = (p : ℝ)⁻¹) (B : ℝ) (hB : 0 < B) :
-~~~
+- $( \mathsf{hq} : \forall n , q . \mathsf{coeff} \thinspace n \in K )$
+
+The conclusion is
+
+$$
+\exists q^{\prime} : K [ X ] , q^{\prime} . \mathsf{map} \thinspace ( \mathsf{algebraMap} \thinspace K \thinspace \mathsf{CC} ) = q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_map_eq_of_coeff_mem_subfield
+    (q : CC[X])
+    (hq : ∀ n, q.coeff n ∈ K) :
+    ∃ q' : K[X], q'.map (algebraMap K CC) = q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Part01"]
+    m2["Part02"]
+    m3["FunctionField<br/>PrimitiveElement"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[GaussFieldsAbelConverse.Statement](../../../GaussFieldsAbelConverse/Statement.lean) · [IntegralGenerator.Part01](Part01.lean) · [IntegralGenerator.Part02](Part02.lean) · [DerivationsRegularForms.FunctionFieldPrimitiveElement](../FunctionFieldPrimitiveElement.lean)
 
 ## Files here
 
@@ -54,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FunctionFieldPrimitiveElement.lean | 1 | [IntegralGenerator/Part01](Part01.lean) → [DerivationsRegularForms/FunctionFieldPrimitiveElement](../FunctionFieldPrimitiveElement.lean) |
 | IntegralPrimitiveElement.lean | 1 | [IntegralGenerator/Part03](Part03.lean) → [DerivationsRegularForms/IntegralPrimitiveElement](../IntegralPrimitiveElement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [Automorphy/Local
 
 [HodgeTate/Main](Main.lean) → [LocalGlobalCompatibility/Main](../../Automorphy/LocalGlobalCompatibility/Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L42) at line 42
+## Statement of `exists_toPeriods`
 
-~~~lean
-theorem matchOfWeights [Inputs.EllipticCurves] : MatchOfWeights := fun _ _ _ _ sys all _ _ _ _ hρ deRham _ mem same =>
-~~~
+In this directory, [HodgeTate.FontaineExteriorWeights](FontaineExteriorWeights.lean#L130) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Polygon.lean](Polygon.lean#L207) at line 207
+- $( h : \mathsf{IsEffective} \thinspace \alpha \thinspace \iota \thinspace \rho )$
 
-~~~lean
-theorem exists_isPolygon [Inputs.EllipticCurves] {ℓ r w : ℕ} [Fact ℓ.Prime] {Ω : Type} [Field Ω] [CharZero Ω] [IsGalois ℚ Ω]
-~~~
+- $\lbrace d \rbrace$
+
+- $( m : d \in \mathsf{fixedPeriods} \thinspace \alpha \thinspace \rho )$
+
+The conclusion is
+
+$$
+\exists x , F . \mathsf{toPeriods} \thinspace x = d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_toPeriods
+    (h : IsEffective α ι ρ)
+    {d}
+    (m : d ∈ fixedPeriods α ρ) :
+    ∃ x, F.toPeriods x = d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdaptedBasis"]
+    m1["FontaineExteriorWeights"]
+    m2["WedgeMatrix"]
+    m3["AdmissibleFunctions"]
+    m4["Polygon"]
+    m5["Periods"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[HodgeTate.AdaptedBasis](AdaptedBasis.lean) · [HodgeTate.FontaineExteriorWeights](FontaineExteriorWeights.lean) · [HodgeTate.WedgeMatrix](WedgeMatrix.lean) · [Kummer.AdmissibleFunctions](../../DeRham/Kummer/AdmissibleFunctions.lean) · [HodgeTate.Polygon](Polygon.lean) · [HodgeTate.Periods](../../Automorphy/HasseWeil/SerreGammaFactor/HodgeTate/Periods.lean)
 
 ## Subdirectories
 
@@ -78,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Automorphy | 10 | [HodgeTate/Main](Main.lean) → [LocalGlobalCompatibility/Main](../../Automorphy/LocalGlobalCompatibility/Main.lean) |
 | Parameters | 1 | [HodgeTate/Weights](Weights.lean) → [Parameters/StatementWeights](../Parameters/StatementWeights.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

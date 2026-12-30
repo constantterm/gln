@@ -16,17 +16,44 @@ One exit from this directory is [CauchySchwarz](CauchySchwarz.lean), imported by
 
 [PrimePowerMeans/CauchySchwarz](CauchySchwarz.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CauchySchwarz.lean](CauchySchwarz.lean#L38) at line 38
+## Statement of `main`
 
-~~~lean
-theorem main : SatakeSystems.SatakeSystemAnalyticProperties → SatakeSystems.ProductsAndWeakLiftsTransfer → NumberFieldPlaces.St_chrT → NumberFieldPlaces.St_q1 → ClosedFamilies.ExistsClosedCountableFamil…
-~~~
+In this directory, [PrimePowerMeans.Diagonal](Diagonal.lean#L32) gives the following theorem. Section variables and instances remain in scope.
 
-From [Diagonal.lean](Diagonal.lean#L32) at line 32
+Here $\mathbf{N1}$ denotes `NumberFieldPlaces`, $\mathbf{N2}$ denotes `St_q1`, $\mathbf{N3}$ denotes `DirichletAnalysis`, $\mathbf{N4}$ denotes `St_pole`, $\mathbf{N5}$ denotes `EulerProductPoles`, $\mathbf{N6}$ denotes `St_pair`, $\mathbf{N7}$ denotes `St_nr`.
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → DirichletAnalysis.St_pole → EulerProductPoles.St_pair → St_nr := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} . \mathbf{N2} \to \mathbf{N3} . \mathbf{N4} \to \mathbf{N5} . \mathbf{N6} \to \mathbf{N7}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem main :
+    NumberFieldPlaces.St_q1 → DirichletAnalysis.St_pole → EulerProductPoles.St_pair → St_nr
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PowerSumIndependence"]
+    m1["Diagonal"]
+    m2["NormSquareExpansion"]
+    m3["Assembly"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[EisensteinSums.PowerSumIndependence](../../../EisensteinSums/PowerSumIndependence.lean) · [PrimePowerMeans.Diagonal](Diagonal.lean) · [PrimePowerMeans.NormSquareExpansion](../../PrimePowerMeans/NormSquareExpansion.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -56,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 4 | [PrimePowerMeans/CauchySchwarz](CauchySchwarz.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

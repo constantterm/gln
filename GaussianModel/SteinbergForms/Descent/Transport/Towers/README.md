@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Transport/Narrow
 
 [Towers/Main](Main.lean) → [NarrowComplexes/TowerSum](../NarrowComplexes/TowerSum.lean) → … 26 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L168) at line 168
+## Statement of `layer_le`
 
-~~~lean
-theorem IsGauge.le_sum {Ω : Lin} [Ranked Ω] {J : Type} [Preorder J] {P P₀ : J → Class Ω} {σ : Angles (QuasiIsoClass P)} {B C X H X' H' ρ D} (gauge : IsGauge P₀ σ ρ D)
-~~~
+In this directory, [Towers.Grading](Grading.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Grading.lean](Grading.lean#L154) at line 154
+- $( n \thinspace p )$
 
-~~~lean
-theorem scaled (q) : Scaled (total σ q) (cl _ (X.cut B)) (rk B) (total σ q) (cl _ X) := fun θ => by
-~~~
+The conclusion is
+
+$$
+( \mathsf{layer} \thinspace X \thinspace B ) . \mathsf{sub} \thinspace n \thinspace p \le X . \mathsf{sub} \thinspace n \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem layer_le
+    (n p) :
+    (layer X B).sub n p ≤ X.sub n p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FilteredComplexes"]
+    m1["Grading"]
+    m2["Main"]
+    m3["CohomologyBounds"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Towers.FilteredComplexes](FilteredComplexes.lean) · [Towers.Grading](Grading.lean) · [Towers.Main](Main.lean) · [ExactFunctors.CohomologyBounds](../ExactFunctors/CohomologyBounds.lean)
 
 ## Files here
 
@@ -57,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | NarrowComplexes | 2 | [Towers/Main](Main.lean) → [NarrowComplexes/TowerSum](../NarrowComplexes/TowerSum.lean) |
 | ExactFunctors | 1 | [Towers/Grading](Grading.lean) → [ExactFunctors/CohomologyBounds](../ExactFunctors/CohomologyBounds.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

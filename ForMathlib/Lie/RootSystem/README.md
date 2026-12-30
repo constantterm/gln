@@ -16,11 +16,43 @@ One exit from this directory is [Defs](Defs.lean), imported by [SplitGroups/Root
 
 [RootSystem/Defs](Defs.lean) → [Roots/Defs](../../NumberTheory/SplitGroups/Roots/Defs.lean) → … 11 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L14) at line 14
+## Statement of `mem_posRoots`
 
-~~~lean
-@[simp] theorem mem_posRoots {i : ι} : i ∈ posRoots b ↔ b.IsPos i := by simp [posRoots]
-~~~
+In this directory, [RootSystem.Defs](Defs.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace i : \iota \rbrace$
+
+The conclusion is
+
+$$
+i \in \mathsf{posRoots} \thinspace b \leftrightarrow b . \mathsf{IsPos} \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_posRoots
+    {i : ι} :
+    i ∈ posRoots b ↔ b.IsPos i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RootSystem.Defs"]
+    m1["Roots.Defs"]
+    m2["SplitGroups.Defs"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[RootSystem.Defs](Defs.lean) · [Roots.Defs](../../NumberTheory/SplitGroups/Roots/Defs.lean) · [SplitGroups.Defs](../../NumberTheory/SplitGroups/Defs.lean)
 
 ## Files here
 
@@ -37,5 +69,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | NumberTheory | 1 | [RootSystem/Defs](Defs.lean) → [Roots/Defs](../../NumberTheory/SplitGroups/Roots/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [CentralEmbeddingProblems](CentralEmbeddingProbl
 
 [TwoCocycles/CentralEmbeddingProblems](CentralEmbeddingProblems.lean) → [PuncturedLine/TsenAndLineGroup](../TsenAndLineGroup.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CentralEmbeddingProblems.lean](CentralEmbeddingProblems.lean#L57) at line 57
+## Statement of `hc_c1`
 
-~~~lean
-theorem hc_lift (p : ℕ) [Fact p.Prime] : H2ConditionOpenSubgroup p → LiftingStatement p := by
-~~~
+In this directory, [TwoCocycles.CocycleExtension](CocycleExtension.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CocycleExtension.lean](CocycleExtension.lean#L65) at line 65
+- $( \upsilon : G )$
 
-~~~lean
-theorem hc_h2 (p : ℕ) [Fact p.Prime] : NormStatement → H2ConditionOpenSubgroup p := by
-~~~
+The conclusion is
+
+$$
+c . 1 \thinspace 1 \thinspace \upsilon = c . 1 \thinspace 1 \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hc_c1
+    (υ : G) :
+    c.1 1 υ = c.1 1 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CocyclesAreCoboundaries"]
+    m1["CocycleExtension"]
+    m2["TsenAndLineGroup"]
+    m3["CentralEmbeddingProblems"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[TwoCocycles.CocyclesAreCoboundaries](CocyclesAreCoboundaries.lean) · [TwoCocycles.CocycleExtension](CocycleExtension.lean) · [PuncturedLine.TsenAndLineGroup](../TsenAndLineGroup.lean) · [LocalFields.CentralEmbeddingProblems](../../../ProPGrothendieckConjecture/AbsoluteProP/LocalFields/CentralEmbeddingProblems.lean)
 
 ## Files here
 
@@ -56,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ProPGrothendieckConjecture | 2 | [TwoCocycles/CentralEmbeddingProblems](CentralEmbeddingProblems.lean) → [LocalFields/CentralEmbeddingProblems](../../../ProPGrothendieckConjecture/AbsoluteProP/LocalFields/CentralEmbeddingProblems.lean) |
 | TsenAndLineGroup.lean | 2 | [TwoCocycles/CentralEmbeddingProblems](CentralEmbeddingProblems.lean) → [PuncturedLine/TsenAndLineGroup](../TsenAndLineGroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

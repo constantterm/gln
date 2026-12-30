@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Flat/GenericJets
 
 [Hulls/Main](Main.lean) → [GenericJets/Main](../GenericJets/Main.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L75) at line 75
+## Statement of `const_iff`
 
-~~~lean
-theorem imitates (d : F.IsTrue D) (h : Imitated (K := ρ.ground) (F := ⟨F.k, T⟩) ⟨F.incl.emb, c⟩ ((ρ.same F.incl c).cl D).2) :
-~~~
+In this directory, [Hulls.Defs](Defs.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HullGrowth.lean](HullGrowth.lean#L33) at line 33
+- $( C : ( \mathsf{RankTwoForms} . \mathsf{Fun} \thinspace K . k ) . \mathsf{Sub} \thinspace \mathsf{Unit} )$
 
-~~~lean
-theorem hullIn_pad (x : 𝓕.Over X) (z : 0 < w) : ∀ᶠ p in 𝓕.pads (w * 𝓕.unit ·), ∀ Λ ≥ 0,
-~~~
+The conclusion is
+
+$$
+K . S . V . \mathsf{const} \thinspace C \leftrightarrow \exists N , V . \mathsf{const} \thinspace N \land \sigma . \mathsf{emb} \thinspace N = C
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem const_iff
+    (C : (RankTwoForms.Fun K.k).Sub Unit) :
+    K.S.V.const C ↔ ∃ N, V.const N ∧ σ.emb N = C
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TermClasses"]
+    m1["Hulls.Defs"]
+    m2["Flat.Defs"]
+    m3["Identification"]
+    m4["FieldExtension"]
+    m5["StableHulls"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Nagata.TermClasses](../../../../RankTwo/Multipliers/Nagata/TermClasses.lean) · [Hulls.Defs](Defs.lean) · [Flat.Defs](../Defs.lean) · [RuledSurface.Identification](../../RuledSurface/Identification.lean) · [Hulls.FieldExtension](FieldExtension.lean) · [Hulls.StableHulls](StableHulls.lean)
 
 ## Subdirectories
 
@@ -70,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Jets | 2 | [Hulls/HullGrowth](HullGrowth.lean) → [Relations/Degree](../Jets/Relations/Degree.lean) |
 | GenericJets | 1 | [Hulls/Main](Main.lean) → [GenericJets/Main](../GenericJets/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [ClosedSubfield](ClosedSubfield.lean), imported 
 
 [AxLemma/ClosedSubfield](ClosedSubfield.lean) → [AlmostPurity/AlgebraicClosureDescent](../../../../ProPGrothendieckConjecture/SurfaceGroupActions/SenTheory/AlmostPurity/AlgebraicClosureDescent.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ClosedSubfield.lean](ClosedSubfield.lean#L81) at line 81
+## Statement of `axLemmaBaseField_holds`
 
-~~~lean
-theorem axLemmaBaseField_holds (S : gaussFieldSetting p CC) : axLemmaBaseField S := by
-~~~
+In this directory, [AxLemma.ClosedSubfield](ClosedSubfield.lean#L81) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Tower.lean](Tower.lean#L8) at line 8
+- $( S : \mathbf{N1} \thinspace p \thinspace \mathsf{CC} )$
 
-~~~lean
-theorem axLemmaTowerLimit_of_isKummerData {p : ℕ} [Fact p.Prime] {CC : Type} [NontriviallyNormedField CC]
-~~~
+Here $\mathbf{N1}$ denotes `gaussFieldSetting`, $\mathbf{N2}$ denotes `axLemmaBaseField`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem axLemmaBaseField_holds
+    (S : gaussFieldSetting p CC) :
+    axLemmaBaseField S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AlgebraicElements"]
+    m1["ClosedSubfield"]
+    m2["Tower"]
+    m3["AlgebraicClosureDescent"]
+    m4["TwistedInvariants"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[AxLemma.AlgebraicElements](AlgebraicElements.lean) · [AxLemma.ClosedSubfield](ClosedSubfield.lean) · [AxLemma.Tower](Tower.lean) · [AlmostPurity.AlgebraicClosureDescent](../../../../ProPGrothendieckConjecture/SurfaceGroupActions/SenTheory/AlmostPurity/AlgebraicClosureDescent.lean) · [TwistedCohomology.TwistedInvariants](../../../GaussFieldsAbelConverse/TwistedCohomology/TwistedInvariants.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LogDerivativeLimits | 2 | [AxLemma/ClosedSubfield](ClosedSubfield.lean) → [LogDerivativeLimits/KummerDataHypotheses](../../LogDerivativeLimits/KummerDataHypotheses.lean) |
 | Main.lean | 2 | [AxLemma/ClosedSubfield](ClosedSubfield.lean) → [HyodoTheorem/Main](../Main.lean) |
 | ProPGrothendieckConjecture | 2 | [AxLemma/ClosedSubfield](ClosedSubfield.lean) → [NonarchimedeanAnalysis/PointTransfer](../../../../ProPGrothendieckConjecture/SurfaceGroupActions/NonarchimedeanAnalysis/PointTransfer.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

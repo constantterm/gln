@@ -16,17 +16,51 @@ One exit from this directory is [Duality](Duality.lean), imported by [NumberFiel
 
 [Adelic/Duality](Duality.lean) → [Approximation/Covering](../Approximation/Covering.lean) → … 9 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Duality.lean](Duality.lean#L222) at line 222
+## Statement of `supNorm_apply_le_iff`
 
-~~~lean
-theorem mem_span_isShort (ht : s + (card κ + 1) * logDegreeRootDiscr K ≤ t) :
-~~~
+In this directory, [Adelic.Norm](Norm.lean#L195) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Norm.lean](Norm.lean#L195) at line 195
+- $[ \mathsf{Finite} \thinspace \iota ]$
 
-~~~lean
-theorem supNorm_apply_le_iff [Finite ι] {x : ι → K} (hr : 0 ≤ r) :
-~~~
+- $\lbrace x : \iota \to K \rbrace$
+
+- $( \mathsf{hr} : 0 \le r )$
+
+The conclusion is
+
+$$
+\mathsf{supNorm} \thinspace K \thinspace \iota \thinspace w \thinspace x \le r \leftrightarrow \forall i , w . \mathsf{abs} \thinspace ( x \thinspace i ) \le r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem supNorm_apply_le_iff
+    [Finite ι]
+    {x : ι → K}
+    (hr : 0 ≤ r) :
+    supNorm K ι w x ≤ r ↔ ∀ i, w.abs (x i) ≤ r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Norm"]
+    m2["House"]
+    m3["Duality"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Discriminant.Basic](../Discriminant/Basic.lean) · [Adelic.Norm](Norm.lean) · [Height.House](../../Height/House.lean) · [Adelic.Duality](Duality.lean)
 
 ## Files here
 
@@ -54,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Approximation | 1 | [Adelic/Duality](Duality.lean) → [Approximation/Covering](../Approximation/Covering.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

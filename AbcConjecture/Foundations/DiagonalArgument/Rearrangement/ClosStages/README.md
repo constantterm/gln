@@ -16,17 +16,47 @@ One exit from this directory is [AcrossCopiesReduction](AcrossCopiesReduction.le
 
 [ClosStages/AcrossCopiesReduction](AcrossCopiesReduction.lean) → [Rearrangement/ClosStages](../ClosStages.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AcrossCopiesReduction.lean](AcrossCopiesReduction.lean#L122) at line 122
+## Statement of `ld_eq_self_or_eq_mate`
 
-~~~lean
-theorem closAcross_of_coloring (hc : ColourSt) (T N : ℕ) (J Kt Kv : Type) [Fintype J] [Fintype Kt] [Fintype Kv] (hT : 10 ^ 8 ≤ T)
-~~~
+In this directory, [ClosStages.StageConditions](StageConditions.lean#L100) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EulerSplittingIteration.lean](EulerSplittingIteration.lean#L58) at line 58
+- $( i : J )$
 
-~~~lean
-lemma rounds_size {n k σ η : ℕ} (hη : η ≤ σ) :
-~~~
+The conclusion is
+
+$$
+\mathsf{ld} \thinspace c \thinspace i = i \lor \mathsf{ld} \thinspace c \thinspace i = \mathsf{mt} \thinspace c \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma ld_eq_self_or_eq_mate
+    (i : J) :
+    ld c i = i ∨ ld c i = mt c i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cycles"]
+    m1["StageConditions"]
+    m2["ControlNets"]
+    m3["ClosStages"]
+    m4["InsideInstance"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Boxes.Cycles](../../Boxes/Cycles.lean) · [ClosStages.StageConditions](StageConditions.lean) · [ClosStages.ControlNets](ControlNets.lean) · [Rearrangement.ClosStages](../ClosStages.lean) · [ClosStages.InsideInstance](InsideInstance.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ClosStages.lean | 3 | [ClosStages/AcrossCopiesReduction](AcrossCopiesReduction.lean) → [Rearrangement/ClosStages](../ClosStages.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

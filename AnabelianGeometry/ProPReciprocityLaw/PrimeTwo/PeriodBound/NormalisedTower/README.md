@@ -16,17 +16,45 @@ One exit from this directory is [DyadicPeriodBound](DyadicPeriodBound.lean), imp
 
 [NormalisedTower/DyadicPeriodBound](DyadicPeriodBound.lean) → [PeriodBound/Main](../Main.lean) → [PrimeTwo/Main](../../Main.lean) → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [DyadicPeriodBound.lean](DyadicPeriodBound.lean#L10) at line 10
+## Statement of `two_saturation_mono`
 
-~~~lean
-theorem dyadicPeriodBound : DyadicPeriodBound := by
-~~~
+In this directory, [NormalisedTower.InvertingTwo](InvertingTwo.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Specialisations.lean](Specialisations.lean#L8) at line 8
+- $( h : R \le S )$
 
-~~~lean
-theorem dyadicSpecialisations : DyadicSpecialisations := by
-~~~
+The conclusion is
+
+$$
+\mathsf{saturation} \thinspace R \le \mathsf{saturation} \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem two_saturation_mono
+    (h : R ≤ S) :
+    saturation R ≤ saturation S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InvertingTwo"]
+    m1["BaseOfModel"]
+    m2["OverconvergentSummation"]
+    m3["StandardEtaleBase"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[NormalisedTower.InvertingTwo](InvertingTwo.lean) · [NormalisedTower.BaseOfModel](BaseOfModel.lean) · [GaloisCover.OverconvergentSummation](../GaloisCover/OverconvergentSummation.lean) · [GaloisCover.StandardEtaleBase](../GaloisCover/StandardEtaleBase.lean)
 
 ## Files here
 
@@ -61,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GaloisCover | 2 | [NormalisedTower/InvertingTwo](InvertingTwo.lean) → [GaloisCover/OverconvergentSummation](../GaloisCover/OverconvergentSummation.lean) |
 | Main.lean | 2 | [NormalisedTower/DyadicPeriodBound](DyadicPeriodBound.lean) → [PeriodBound/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

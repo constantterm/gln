@@ -16,17 +16,52 @@ One exit from this directory is [Defs](Defs.lean), imported by [GaussianModel/Va
 
 [Field/Defs](Defs.lean) → [Varieties/Defs](../../Varieties/Defs.lean) → [Pascal/Field](../../Varieties/Pascal/Field.lean) → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L91) at line 91
+## Statement of `lies_iff`
 
-~~~lean
-@[simp] theorem ultraPower_comp : (φ.ultraPower U).comp (toUltraPower k R U) = (toUltraPower k R' U).comp φ :=
-~~~
+In this directory, [Field.Defs](Defs.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Hardness/Flags.lean](Hardness/Flags.lean#L191) at line 191
+- $\lbrace S \rbrace$
 
-~~~lean
-theorem width [Fintype β] [DecidableEq β] (π : α → β) (f) : width p (fibre R π) f = wid y fun a => f (π a) := by
-~~~
+- $\lbrace x : R \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{Lies} \thinspace S \thinspace ( \varphi \thinspace x ) \leftrightarrow \mathsf{Lies} \thinspace S \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lies_iff
+    {S}
+    {x : R} :
+    Lies S (φ x) ↔ Lies S x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cohomology.Defs"]
+    m1["Field.Defs"]
+    m2["Basic"]
+    m3["Ultrapower"]
+    m4["HardPositive<br/>Characteristic"]
+    m5["Scalars"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Cohomology.Defs](../Defs.lean) · [Field.Defs](Defs.lean) · [GaloisGroup.Basic](../../Foundations/Laurent/GaloisGroup/Basic.lean) · [Series.Ultrapower](../../Foundations/Laurent/Series/Ultrapower.lean) · [Field.HardPositiveCharacteristic](HardPositiveCharacteristic.lean) · [Field.Scalars](Scalars.lean)
 
 ## Subdirectories
 
@@ -75,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Formula | 2 | [Field/Defs](Defs.lean) → [Marriage/Main](../Formula/Marriage/Main.lean) |
 | GenericBundles | 2 | [Hardness/Flags](Hardness/Flags.lean) → [CorankLimits/OppositeHardField](../GenericBundles/CorankLimits/OppositeHardField.lean) |
 | State | 2 | [Field/MatrixLimits](MatrixLimits.lean) → [State/Limit](../State/Limit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,44 @@ One exit from this directory is [KaehlerBasis](KaehlerBasis.lean), imported by [
 
 [Cartier/KaehlerBasis](KaehlerBasis.lean) → [FaltingsThetaComparison/CompositumForms](../FaltingsThetaComparison/CompositumForms.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [KaehlerBasis.lean](KaehlerBasis.lean#L29) at line 29
+## Statement of `kaehlerBasisTranscendental_holds`
 
-~~~lean
-theorem kaehlerBasisOf_holds : KaehlerBasisOf := by
-~~~
+In this directory, [Cartier.KaehlerBasisTranscendental](KaehlerBasisTranscendental.lean#L33) gives the following theorem. Section variables and instances remain in scope.
 
-From [KaehlerBasisSeparable.lean](KaehlerBasisSeparable.lean#L16) at line 16
+Here $\mathbf{N1}$ denotes `KaehlerBasisTranscendental`.
 
-~~~lean
-theorem kaehlerBasisSeparable_holds : KaehlerBasisSeparable := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem kaehlerBasisTranscendental_holds :
+    KaehlerBasisTranscendental
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["KaehlerBasis<br/>Transcendental"]
+    m2["CompositumForms"]
+    m3["FormsAndRealisations"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Cartier.Statements](Statements.lean) · [Cartier.KaehlerBasisTranscendental](KaehlerBasisTranscendental.lean) · [FaltingsThetaComparison.CompositumForms](../FaltingsThetaComparison/CompositumForms.lean) · [FaltingsNormBounds.FormsAndRealisations](../FaltingsNormBounds/FormsAndRealisations.lean)
 
 ## Files here
 
@@ -48,5 +75,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FaltingsNormBounds | 3 | [Cartier/KaehlerBasis](KaehlerBasis.lean) → [FaltingsNormBounds/FormsAndRealisations](../FaltingsNormBounds/FormsAndRealisations.lean) |
 | FaltingsThetaComparison | 3 | [Cartier/KaehlerBasis](KaehlerBasis.lean) → [FaltingsThetaComparison/CompositumForms](../FaltingsThetaComparison/CompositumForms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [DegreeZeroOperators](DegreeZeroOperators.lean),
 
 [RankOne/DegreeZeroOperators](DegreeZeroOperators.lean) → [PatchedChains/RankOne](../PatchedChains/RankOne.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DegreeZeroOperators.lean](DegreeZeroOperators.lean#L80) at line 80
+## Statement of `d_barGenerator`
 
-~~~lean
-theorem exists_mass {Ψ} (e : Ψ = X.one S χ) (h : IsDifferentialGraded R (Sys.Ch Ψ)) {k} (hk : kernel κ 1 1 = k) : ∃ m : h.cx.X 0 →ₗ[R] R ⧸ 𝔞,
-~~~
+In this directory, [RankOne.BarDomination](BarDomination.lean#L80) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PatchedResolution.lean](PatchedResolution.lean#L135) at line 135
+- $( s : \mathsf{List} \thinspace V )$
 
-~~~lean
-theorem exists_piece (hY : ∀ᶠ i in 𝒰, Dom (P i) (Y i)) (top : ∀ i, dif (Y i) 0 (0 + 1) = 0) (le : Into x 𝔞 𝔠) (m : ∀ i, (Y i).X 0 →ₗ[A i] A i ⧸ 𝔞 i)
-~~~
+The conclusion is
+
+$$
+d \thinspace ( \mathsf{bg} \thinspace G \thinspace s ) = \mathsf{cob} \thinspace ( \mathsf{bg} \thinspace G ) \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem d_barGenerator
+    (s : List V) :
+    d (bg G s) = cob (bg G) s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProjectiveResolutions"]
+    m1["BarDomination"]
+    m2["MemLp"]
+    m3["ToCochainComplex"]
+    m4["ResolutionDomination"]
+    m5["DegreeZeroOperators"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RankOne.ProjectiveResolutions](ProjectiveResolutions.lean) · [RankOne.BarDomination](BarDomination.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [Chains.ToCochainComplex](../../Chains/ToCochainComplex.lean) · [RankOne.ResolutionDomination](ResolutionDomination.lean) · [RankOne.DegreeZeroOperators](DegreeZeroOperators.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryField | 3 | [RankOne/BarDomination](BarDomination.lean) → [ArcLemmas/CompletedComplexes](../../EveryField/RankInduction/Purity/ArcLemmas/CompletedComplexes.lean) |
 | PatchedChains | 3 | [RankOne/DegreeZeroOperators](DegreeZeroOperators.lean) → [PatchedChains/RankOne](../PatchedChains/RankOne.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

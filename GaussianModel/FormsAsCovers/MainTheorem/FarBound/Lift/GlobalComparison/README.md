@@ -16,17 +16,42 @@ One exit from this directory is [GlobalPairing/Main](GlobalPairing/Main.lean), i
 
 [GlobalPairing/Main](GlobalPairing/Main.lean) → [Tilts/PointCharts](../../TorsionSheavesShort/Tilts/PointCharts.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [GlobalPairing/Main.lean](GlobalPairing/Main.lean#L151) at line 151
+## Statement of `b_eq`
 
-~~~lean
-theorem exists_pairing {φ : J → σ.Ω} {core s} (c : Lift.PointClass X'.self.all core L.h (σ.ord <| φ ·) (σ.roots φ) s (N : ℝ)⁻¹) (Γ : σ.GlobalClass N H' D 𝓓)
-~~~
+In this directory, [GlobalComparison.Wall](Wall.lean#L21) gives the following theorem. Section variables and instances remain in scope.
 
-From [GlobalWords.lean](GlobalWords.lean#L103) at line 103
+The conclusion is
 
-~~~lean
-theorem exists_suits (p : HasRounds ι d d' L N C) (pos : 0 ≤ C) (far : (Lift.numbers d').N < L ∧ L ≤ N) (c0 : 0 < (c : ℝ)) (i j : ℕ) (y) : ∃ A : ℝ≥0,
-~~~
+$$
+( \mathsf{numbers} \thinspace r ) . b = r + 1 + \mathsf{gap} \thinspace r \land r + 1 \le \mathsf{gap} \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem b_eq :
+    (numbers r).b = r + 1 + gap r ∧ r + 1 ≤ gap r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Macaulay"]
+    m1["Wall"]
+    m2["Main"]
+    m3["LiftsNearGlobalTest"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[GlobalComparison.Macaulay](Macaulay.lean) · [GlobalComparison.Wall](Wall.lean) · [GlobalComparison.Main](Main.lean) · [LocalComparison.LiftsNearGlobalTest](../../TorsionSheavesShort/LocalComparison/LiftsNearGlobalTest.lean)
 
 ## Subdirectories
 
@@ -84,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LongSheaves | 3 | [GlobalPairing/WideFrames](GlobalPairing/WideFrames.lean) → [MultipleCovers/MonomialSplitting](../../LongSheaves/MultipleCovers/MonomialSplitting.lean) |
 | TorsionSheavesShort | 3 | [GlobalPairing/Main](GlobalPairing/Main.lean) → [Tilts/PointCharts](../../TorsionSheavesShort/Tilts/PointCharts.lean) |
 | PiecesTheorem | 1 | [GlobalComparison/Macaulay](Macaulay.lean) → [LimitSubmodules/MacaulayBound](../../../PiecesTheorem/LimitSubmodules/MacaulayBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [InvertibleConstants](InvertibleConstants.lean),
 
 [Models/InvertibleConstants](InvertibleConstants.lean) → [UnitsOnBand/BoxQuotient](../../../MainTheorem/PiecesTheorem/Base/UnitsOnBand/BoxQuotient.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [InvertibleConstants.lean](InvertibleConstants.lean#L72) at line 72
+## Statement of `move_iff`
 
-~~~lean
-theorem exists_units {R : Type} [OpField R] (φ : K →ₒ R) (Ω : Type) [Fintype Ω] [DecidableEq Ω] [Nonempty Ω] (Z : Set R) (fin : Z.Finite) :
-~~~
+In this directory, [Models.NegligibleVectors](NegligibleVectors.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Frames.lean](Frames.lean#L230) at line 230
+- $( J )$
 
-~~~lean
-theorem Near.exists_eq [Fintype ι] {Q w : ι → ℕ → F} {e : ℕ → E} {ζ} {ξ : ι → _}
-~~~
+The conclusion is
+
+$$
+\mathsf{Small} \thinspace x \thinspace \delta \thinspace r \thinspace ( \mathsf{move} \thinspace J \thinspace z ) \leftrightarrow \mathsf{Small} \thinspace x \thinspace \delta \thinspace r \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem move_iff
+    (J) :
+    Small x δ r (move J z) ↔ Small x δ r z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["NegligibleVectors"]
+    m2["FrameMatrix"]
+    m3["Frames"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Models.Defs](Defs.lean) · [Models.NegligibleVectors](NegligibleVectors.lean) · [Models.FrameMatrix](FrameMatrix.lean) · [Models.Frames](Frames.lean)
 
 ## Files here
 
@@ -72,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | KernelFormula | 2 | [Models/Main](Main.lean) → [KernelFormula/Hypotheses](../KernelFormula/Hypotheses.lean) |
 | FreeModulesThick.lean | 1 | [Models/OneFactor](OneFactor.lean) → [ModuleRanks/FreeModulesThick](../FreeModulesThick.lean) |
 | Graded | 1 | [Models/Main](Main.lean) → [Graded/Defs](../Graded/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

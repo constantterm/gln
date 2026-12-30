@@ -16,17 +16,46 @@ One exit from this directory is [ExtensionByZero](ExtensionByZero.lean), importe
 
 [Words/ExtensionByZero](ExtensionByZero.lean) → [Cusps/Main](../../SenOperatorBound/Cusps/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ExtensionByZero.lean](ExtensionByZero.lean#L39) at line 39
+## Statement of `cuspWordEigenDecomposition_holds`
 
-~~~lean
-theorem wordExtendByZero_of {R j : ℕ} (u : W0 R 2 → ℂ_[p]) (s : W0 R j) (hs : s.1.length ≤ 2) :
-~~~
+In this directory, [Words.Main](Main.lean#L12) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L12) at line 12
+Here $\mathbf{N1}$ denotes `CuspWordEigenDecomposition`.
 
-~~~lean
-theorem cuspWordEigenDecomposition_holds : CuspWordEigenDecomposition p := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cuspWordEigenDecomposition_holds :
+    CuspWordEigenDecomposition p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LengthTwo"]
+    m1["Main"]
+    m2["LinearEigenvalues"]
+    m3["IdealsAndModules"]
+    m4["DerivativeStructure"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Words.LengthTwo](LengthTwo.lean) · [Words.Main](Main.lean) · [Words.LinearEigenvalues](LinearEigenvalues.lean) · [IwasawaAlgebraModules.IdealsAndModules](../IdealsAndModules.lean) · [SenOperatorBound.DerivativeStructure](../../SenOperatorBound/DerivativeStructure.lean)
 
 ## Files here
 
@@ -59,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SenOperatorBound | 2 | [Words/ExtensionByZero](ExtensionByZero.lean) → [Cusps/Main](../../SenOperatorBound/Cusps/Main.lean) |
 | AtEveryPrime | 1 | [Words/LinearEigenvalues](LinearEigenvalues.lean) → [Words/LinearEigenvalues](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/IwasawaAlgebraModules/Words/LinearEigenvalues.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

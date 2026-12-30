@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [UnramifiedPlaces
 
 [RankInduction/Main](Main.lean) → [BasedRings/VandermondeDivisibility](../VandermondeDivisibility.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L45) at line 45
+## Statement of `Lev.m`
 
-~~~lean
-theorem basedRingLatticeTheorem_holds : BasedRingLatticeTheorem₂ := by
-~~~
+In this directory, [RankInduction.Step](Step.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DeepChamber.lean](DeepChamber.lean#L47) at line 47
+- $( \mathsf{ha} : \forall u \in a , H \thinspace u \le h )$
 
-~~~lean
-theorem deep0 : BasedRingDeepChamberStatement := fun n => ⟨deep_ne n, fun c _ h => deep_add c h, deep_chamber n, deep_const n⟩
-~~~
+- $( \mathsf{hb} : \forall u \in b , H \thinspace u \le k )$
+
+The conclusion is
+
+$$
+\forall u \in R . m \thinspace a \thinspace b , H \thinspace u \le h + k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Lev.m
+    (ha : ∀ u ∈ a, H u ≤ h)
+    (hb : ∀ u ∈ b, H u ≤ k) :
+    ∀ u ∈ R.m a b, H u ≤ h + k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StableQuotient"]
+    m1["Step"]
+    m2["StableProduct"]
+    m3["Variables"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[RankInduction.StableQuotient](StableQuotient.lean) · [RankInduction.Step](Step.lean) · [RankInduction.StableProduct](StableProduct.lean) · [RankInduction.Variables](Variables.lean)
 
 ## Files here
 
@@ -61,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Characters | 1 | [RankInduction/DeepChamber](DeepChamber.lean) → [Characters/FiniteDetermination](../Characters/FiniteDetermination.lean) |
 | Main.lean | 1 | [RankInduction/DeepChamber](DeepChamber.lean) → [BasedRings/Main](../Main.lean) |
 | VandermondeDivisibility.lean | 1 | [RankInduction/Main](Main.lean) → [BasedRings/VandermondeDivisibility](../VandermondeDivisibility.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

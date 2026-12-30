@@ -16,17 +16,45 @@ One exit from this directory is [NormRelations](NormRelations.lean), imported by
 
 [EulerFactors/NormRelations](NormRelations.lean) → [Characters/LevelDescent](../LevelDescent.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [NormRelations.lean](NormRelations.lean#L125) at line 125
+## Statement of `app_sub`
 
-~~~lean
-theorem exists_prime (hT : IsLevel K T) : ∃ 𝔓 : Ideal (Iwasawa W (Cl K.toSubgroup T)), 𝔓.IsPrime ∧ (∀ x ∉ 𝔓, x ∈ nonZeroDivisors _) ∧
-~~~
+In this directory, [EulerFactors.Forms](Forms.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Levels.lean](Levels.lean#L81) at line 81
+- $( c )$
 
-~~~lean
-theorem exists_indep (hT : Wide (halfSystemType B t) K T) : ∃ g h : K.toSubgroup, eps p g = 1 ∧ eps p h = 1 ∧ C.Indep p (toCl _ T g ^ 2) (toCl _ T h ^ 2) := by
-~~~
+The conclusion is
+
+$$
+\mathsf{Gal} . \mathsf{app} \thinspace ( \mathsf{Mix} . \mathsf{ev} \thinspace T \thinspace W \thinspace \chi \thinspace \circ ( F - G ) ) \thinspace c = \mathsf{Gal} . \mathsf{app} \thinspace ( \mathsf{Mix} . \mathsf{ev} \thinspace T \thinspace W \thinspace \chi \thinspace \circ F ) \thinspace c - \mathsf{Gal} . \mathsf{app} \thinspace ( \mathsf{Mix} . \mathsf{ev} \thinspace T \thinspace W \thinspace \chi \thinspace \circ G ) \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem app_sub
+    (c) :
+    Gal.app (Mix.ev T W χ ∘ (F - G)) c = Gal.app (Mix.ev T W χ ∘ F) c - Gal.app (Mix.ev T W χ ∘ G) c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CriticalPoints"]
+    m1["Forms"]
+    m2["Density"]
+    m3["NormRelations"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Characters.CriticalPoints](../CriticalPoints.lean) · [EulerFactors.Forms](Forms.lean) · [Characters.Density](../Density.lean) · [EulerFactors.NormRelations](NormRelations.lean)
 
 ## Files here
 
@@ -57,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EulerWideLevelZetaForm.lean | 2 | [EulerFactors/Levels](Levels.lean) → [Characters/EulerWideLevelZetaForm](../EulerWideLevelZetaForm.lean) |
 | LevelDescent.lean | 1 | [EulerFactors/NormRelations](NormRelations.lean) → [Characters/LevelDescent](../LevelDescent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

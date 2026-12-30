@@ -16,17 +16,47 @@ One exit from this directory is [LocalToGlobal](LocalToGlobal.lean), imported by
 
 [CauchySchwarzBound/LocalToGlobal](LocalToGlobal.lean) → [CompactGroupPolynomials/MeanConclusion](../CompactGroupPolynomials/MeanConclusion.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalToGlobal.lean](LocalToGlobal.lean#L9) at line 9
+## Statement of `place_conj₄`
 
-~~~lean
-theorem ArtinGalois.GaussianLocalMoments.cSofLoc_holds : ArtinGalois.GaussianLocalMoments.CSofLoc := by
-~~~
+In this directory, [CauchySchwarzBound.LocalFactorization](LocalFactorization.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L5) at line 5
+- $( p : B . P )$
 
-~~~lean
-theorem towerCauchySchwarzOfLocalSystems_holds : ArtinGalois.GaussianLocalMoments.TowerCauchySchwarzOfLocalSystems := by
-~~~
+The conclusion is
+
+$$
+\mathsf{pl} \thinspace ( \mathsf{bar} \thinspace p ) = \mathsf{pl} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem place_conj₄
+    (p : B.P) :
+    pl (bar p) = pl p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TracePowerBound"]
+    m1["LocalFactorization"]
+    m2["BoundedLengthSpan"]
+    m3["FiniteProductIntegral"]
+    m4["LengthFiltration"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[CauchySchwarzBound.TracePowerBound](TracePowerBound.lean) · [CauchySchwarzBound.LocalFactorization](LocalFactorization.lean) · [CauchySchwarzBound.BoundedLengthSpan](BoundedLengthSpan.lean) · [CauchySchwarzBound.FiniteProductIntegral](FiniteProductIntegral.lean) · [TruncatedMean.LengthFiltration](../../LFunctions/TruncatedMean/LengthFiltration.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | CompactGroupPolynomials | 2 | [CauchySchwarzBound/LocalToGlobal](LocalToGlobal.lean) → [CompactGroupPolynomials/MeanConclusion](../CompactGroupPolynomials/MeanConclusion.lean) |
 | LFunctions | 1 | [CauchySchwarzBound/TracePowerBound](TracePowerBound.lean) → [TruncatedMean/LengthFiltration](../../LFunctions/TruncatedMean/LengthFiltration.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

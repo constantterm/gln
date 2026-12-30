@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [Automorphic/Gode
 
 [GlobalEquation/Main](Main.lean) → [GodementJacquet/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L105) at line 105
+## Statement of `inl_mem`
 
-~~~lean
-theorem exists_L {x} (n : form f x ≠ 0) : ∃ L, Differentiable ℂ L ∧ ∀ s : ℂ, 5 < s.re → L s = product f χ s := by
-~~~
+In this directory, [GlobalEquation.OrderAndDifferent](OrderAndDifferent.lean#L13) gives the following theorem. Section variables and instances remain in scope.
 
-From [AdeleComponents.lean](AdeleComponents.lean#L135) at line 135
+Here $\mathbf{N1}$ denotes `placesWithInfinite`.
 
-~~~lean
-theorem prod_weight (χ : Global) (s g) :
-~~~
+The conclusion is
+
+$$
+. \mathsf{inl} \thinspace v \in \mathbf{N1} \thinspace S \leftrightarrow v \in S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inl_mem :
+    .inl v ∈ placesWithInfinite S ↔ v ∈ S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnramifiedCompactGroup"]
+    m1["OrderAndDifferent"]
+    m2["GaussSum"]
+    m3["GlobalTestFunction"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[EulerProduct.UnramifiedCompactGroup](../EulerProduct/UnramifiedCompactGroup.lean) · [GlobalEquation.OrderAndDifferent](OrderAndDifferent.lean) · [GlobalEquation.GaussSum](GaussSum.lean) · [GlobalEquation.GlobalTestFunction](GlobalTestFunction.lean)
 
 ## Files here
 
@@ -62,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EulerProduct | 1 | [GlobalEquation/AdeleComponents](AdeleComponents.lean) → [EulerProduct/UnramifiedCompactGroup](../EulerProduct/UnramifiedCompactGroup.lean) |
 | Main.lean | 1 | [GlobalEquation/Main](Main.lean) → [GodementJacquet/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

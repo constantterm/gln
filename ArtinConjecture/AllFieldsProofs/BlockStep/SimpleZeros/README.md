@@ -16,17 +16,47 @@ One exit from this directory is [Hensel](Hensel.lean), imported by [EveryField/B
 
 [SimpleZeros/Hensel](Hensel.lean) → [BlockStep/Zeros](../../../AllFields/EveryField/BlockStep/Zeros.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Hensel.lean](Hensel.lean#L89) at line 89
+## Statement of `finset_fin_one`
 
-~~~lean
-theorem exists_zero_near {T : F.Lev} (char : (p : O) = 0) {χ : F.G →* Oˣ} (level : ∀ h, toG T h = 1 → χ h = 1)
-~~~
+In this directory, [SimpleZeros.IwasawaDerivations](IwasawaDerivations.lean#L252) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DeepPrime.lean](DeepPrime.lean#L65) at line 65
+- $( J : \mathsf{Finset} \thinspace ( \mathsf{Fin} \thinspace 1 ) )$
 
-~~~lean
-theorem exists_prime (f1 : F.F1) (large : S.Large) (deep : S.IsDeep) (pair : IsPair S ρ χ) (reg : IsReg S ρ χ g)
-~~~
+The conclusion is
+
+$$
+J = \varnothing \lor J = \mathsf{Finset} . \mathsf{univ}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem finset_fin_one
+    (J : Finset (Fin 1)) :
+    J = ∅ ∨ J = Finset.univ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["IwasawaDerivations"]
+    m2["Derivative"]
+    m3["DeepPrime"]
+    m4["Zeros"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[SimpleZeros.Basic](Basic.lean) · [SimpleZeros.IwasawaDerivations](IwasawaDerivations.lean) · [SimpleZeros.Derivative](Derivative.lean) · [SimpleZeros.DeepPrime](DeepPrime.lean) · [BlockStep.Zeros](../../../AllFields/EveryField/BlockStep/Zeros.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 4 | [SimpleZeros/DeepPrime](DeepPrime.lean) → [BlockStep/Zeros](../../../AllFields/EveryField/BlockStep/Zeros.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

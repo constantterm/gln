@@ -16,17 +16,47 @@ One exit from this directory is [BumpFunctions/Centre](BumpFunctions/Centre.lean
 
 [BumpFunctions/Centre](BumpFunctions/Centre.lean) → [Forms/TestFunctionAction](../../Definite/Forms/TestFunctionAction.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BumpFunctions/Centre.lean](BumpFunctions/Centre.lean#L50) at line 50
+## Statement of `mul_mem_orbit`
 
-~~~lean
-theorem null_fibre {A : Type} [Group A] [TopologicalSpace A] [IsTopologicalGroup A] [LocallyCompactSpace A] [SecondCountableTopology A] [MeasurableSpace A] [BorelSpace A]
-~~~
+In this subtree, [Tubes.HaarMeasure](Tubes/HaarMeasure.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L15) at line 15
+- $( \gamma )$
 
-~~~lean
-structure Sound : Prop where
-~~~
+The conclusion is
+
+$$
+d \thinspace \gamma \cdot x \in \mathsf{orbit} \thinspace d \thinspace p \thinspace A \leftrightarrow x \in \mathsf{orbit} \thinspace d \thinspace p \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mul_mem_orbit
+    (γ) :
+    d γ * x ∈ orbit d p A ↔ x ∈ orbit d p A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Haar"]
+    m1["HaarMeasure"]
+    m2["IntegratedBernstein"]
+    m3["Positions"]
+    m4["SheetMean"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Potential.Haar](../../HodgeMetric/GaussUnits/Potential/Haar.lean) · [Tubes.HaarMeasure](Tubes/HaarMeasure.lean) · [Tubes.IntegratedBernstein](Tubes/IntegratedBernstein.lean) · [Tubes.Positions](Tubes/Positions.lean) · [Potential.SheetMean](../../HodgeMetric/GaussUnits/Potential/SheetMean.lean)
 
 ## Subdirectories
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Definite | 4 | [BumpFunctions/Centre](BumpFunctions/Centre.lean) → [Forms/TestFunctionAction](../../Definite/Forms/TestFunctionAction.lean) |
 | LimitComparison | 2 | [Atoms/Defs](Defs.lean) → [LimitComparison/Defs](../LimitComparison/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

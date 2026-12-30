@@ -16,17 +16,45 @@ One exit from this directory is [FamilyFibre](FamilyFibre.lean), imported by [Fo
 
 [Tree/FamilyFibre](FamilyFibre.lean) → [Heights/Basic](../../../../../Reciprocity/FontaineMazur/Heights/Basic.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FamilyFibre.lean](FamilyFibre.lean#L88) at line 88
+## Statement of `share_le_one`
 
-~~~lean
-theorem fibre_balanced (hϖ : ϖ ≠ 0) {N : ℕ} {i u w} (card : Fintype.card ι = N + 1)
-~~~
+In this directory, [Tree.Instability](Instability.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Growth.lean](Growth.lean#L78) at line 78
+- $( v )$
 
-~~~lean
-theorem heightLE_tree (le : t + l ≤ S.n) ⦃E⦄ (hE : Uniform E) :
-~~~
+The conclusion is
+
+$$
+\mathsf{share} \thinspace v \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem share_le_one
+    (v) :
+    share v ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Parameters"]
+    m1["Instability"]
+    m2["FourLines"]
+    m3["TentFunctions"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[HeightUpperBound.Parameters](../Parameters.lean) · [Tree.Instability](Instability.lean) · [Tree.FourLines](FourLines.lean) · [HeightUpperBound.TentFunctions](../TentFunctions.lean)
 
 ## Files here
 
@@ -67,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ShortIntervals.lean | 2 | [Tree/Growth](Growth.lean) → [HeightUpperBound/ShortIntervals](../ShortIntervals.lean) |
 | Reciprocity | 1 | [Tree/FamilyFibre](FamilyFibre.lean) → [Heights/Basic](../../../../../Reciprocity/FontaineMazur/Heights/Basic.lean) |
 | TentFunctions.lean | 1 | [Tree/Instability](Instability.lean) → [HeightUpperBound/TentFunctions](../TentFunctions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

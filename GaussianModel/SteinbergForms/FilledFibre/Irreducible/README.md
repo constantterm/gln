@@ -16,17 +16,58 @@ One exit from this directory is [Potentials](Potentials.lean), imported by [Fill
 
 [Irreducible/Potentials](Potentials.lean) → [GenericPoints/TypicalFibres](../GenericPoints/TypicalFibres.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Potentials.lean](Potentials.lean#L141) at line 141
+## Statement of `exists_between_affinoid`
 
-~~~lean
-theorem exists_filled {𝒦 : Ultrafilter ℕ} {P : Sheets.Power K 𝒦} (two : 2 ≤ m) (dense : DenseRange L.toSL) (F : Sheets.Fibre P) :
-~~~
+In this directory, [Irreducible.Potentials](Potentials.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FractionLengths.lean](FractionLengths.lean#L107) at line 107
+- $\lbrace U \thinspace V \thinspace N : \mathsf{Set} \thinspace ( \mathsf{Pt} \thinspace ( m + 1 ) ) \rbrace$
 
-~~~lean
-theorem eventually_psh (two : 2 ≤ m) (l : s.walls ⊆ W) (w : E.support ⊆ W) : ∀ᶠ d in s.designs G, ∀ᶠ q in atTop, ∀ᶠ Q in atTop,
-~~~
+- $( h : \mathsf{Leaf} . \mathsf{Affinoid} \thinspace U )$
+
+- $( l : V \subseteq U )$
+
+- $( k : N \in \mathsf{affinoidFilter} \thinspace V )$
+
+The conclusion is
+
+$$
+\exists \Omega , ( \mathsf{Leaf} . \mathsf{Affinoid} \thinspace \Omega \land V \subseteq \Omega ) \land \Omega \subseteq U \cap N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_between_affinoid
+    {U V N : Set (Pt (m + 1))}
+    (h : Leaf.Affinoid U)
+    (l : V ⊆ U)
+    (k : N ∈ affinoidFilter V) :
+    ∃ Ω, (Leaf.Affinoid Ω ∧ V ⊆ Ω) ∧ Ω ⊆ U ∩ N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Irreducible.Main"]
+    m1["Potentials"]
+    m2["Ultralimit.Main"]
+    m3["Defs"]
+    m4["TypicalFibres"]
+    m5["Potential.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Irreducible.Main](Main.lean) · [Irreducible.Potentials](Potentials.lean) · [Ultralimit.Main](../Ultralimit/Main.lean) · [GaussUnits.Defs](../../HodgeMetric/GaussUnits/Defs.lean) · [GenericPoints.TypicalFibres](../GenericPoints/TypicalFibres.lean) · [Potential.Main](../../HodgeMetric/GaussUnits/Potential/Main.lean)
 
 ## Files here
 
@@ -66,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HodgeMetric | 2 | [Irreducible/Potentials](Potentials.lean) → [Potential/Main](../../HodgeMetric/GaussUnits/Potential/Main.lean) |
 | ChowGenericFibre | 1 | [Irreducible/CircleFibres](CircleFibres.lean) → [ChowGenericFibre/SolutionToFraction](../ChowGenericFibre/SolutionToFraction.lean) |
 | Ultralimit | 1 | [Irreducible/FractionLengths](FractionLengths.lean) → [Ultralimit/FractionAction](../Ultralimit/FractionAction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

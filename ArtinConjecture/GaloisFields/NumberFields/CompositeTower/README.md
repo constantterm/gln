@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [CompositeTower/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `mem_gal`
 
-~~~lean
-theorem ArtinGalois.BNodes31.linkTheoremQuadraticExtension_holds : ArtinGalois.BNodes31.LinkTheoremQuadraticExtension := by
-~~~
+In this directory, [CompositeTower.StepLifting](StepLifting.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BadPrimesFinite.lean](BadPrimesFinite.lean#L67) at line 67
+- $\lbrace k : \mathsf{Fld} \rbrace$
 
-~~~lean
-theorem bad_finite {p : ℕ} [Fact p.Prime] {d1 : I1} {d2 : I2 d1} {d3 : I3 p d1 d2} (d4 : I4 d3) :
-~~~
+- $\lbrace g : \mathsf{AbsGaloisRat} \rbrace$
+
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace k \leftrightarrow \forall x \in k , g \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_gal
+    {k : Fld}
+    {g : AbsGaloisRat} :
+    g ∈ Gal k ↔ ∀ x ∈ k, g x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Composita"]
+    m1["StepLifting"]
+    m2["WeightBound"]
+    m3["CyclicTower"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CyclicDescent.Composita](../../AutomorphicForms/CyclicDescent/Composita.lean) · [CompositeTower.StepLifting](StepLifting.lean) · [GlobalData.WeightBound](../../Statements/GlobalData/WeightBound.lean) · [CompositeTower.CyclicTower](CyclicTower.lean)
 
 ## Files here
 
@@ -57,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Families | 1 | [CompositeTower/BadPrimesFinite](BadPrimesFinite.lean) → [LinkSpecialisation/CyclicChain](../../Families/LinkSpecialisation/CyclicChain.lean) |
 | SolubleLayers | 1 | [CompositeTower/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

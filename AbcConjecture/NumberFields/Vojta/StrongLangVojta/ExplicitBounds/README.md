@@ -16,17 +16,53 @@ One exit from this directory is [RootHeight](RootHeight.lean), imported by [Towe
 
 [ExplicitBounds/RootHeight](RootHeight.lean) → [Fibre/RootHeight](../../../HeightInequalities/Towers/Fibre/RootHeight.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [RootHeight.lean](RootHeight.lean#L44) at line 44
+## Statement of `succ_mul_add_one_le`
 
-~~~lean
-theorem rootHeightOf : RootHeightOf := by
-~~~
+In this directory, [ExplicitBounds.RootHeight](RootHeight.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HeightStatement.lean](HeightStatement.lean#L10) at line 10
+- $\lbrace G \thinspace G^{\prime} : \mathbb{N} \to \mathbb{N} \rbrace$
 
-~~~lean
-def SectionBoundGood : Prop :=
-~~~
+- $( \mathsf{hG} : \mathsf{Lift} \thinspace G \thinspace G^{\prime} )$
+
+- $( g : \mathbb{N} )$
+
+The conclusion is
+
+$$
+( g + 1 ) \cdot G \thinspace g + 1 \le G^{\prime} \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem succ_mul_add_one_le
+    {G G' : ℕ → ℕ}
+    (hG : Lift G G')
+    (g : ℕ) :
+    (g + 1) * G g + 1 ≤ G' g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HeightStatement"]
+    m1["ExplicitBounds.<br/>RootHeight"]
+    m2["Lemmas"]
+    m3["LogCoordinateHeightSum"]
+    m4["Fibre.RootHeight"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ExplicitBounds.HeightStatement](HeightStatement.lean) · [ExplicitBounds.RootHeight](RootHeight.lean) · [Bound.Lemmas](../../Effective/Bound/Lemmas.lean) · [StrongLangVojta.LogCoordinateHeightSum](../LogCoordinateHeightSum.lean) · [Fibre.RootHeight](../../../HeightInequalities/Towers/Fibre/RootHeight.lean)
 
 ## Files here
 
@@ -55,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | HeightInequalities | 1 | [ExplicitBounds/RootHeight](RootHeight.lean) → [Fibre/RootHeight](../../../HeightInequalities/Towers/Fibre/RootHeight.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

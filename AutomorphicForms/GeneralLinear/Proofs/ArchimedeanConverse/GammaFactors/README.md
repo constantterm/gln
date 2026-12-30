@@ -16,17 +16,47 @@ One exit from this directory is [EulerFactorTwist](EulerFactorTwist.lean), impor
 
 [GammaFactors/EulerFactorTwist](EulerFactorTwist.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [EulerFactorTwist.lean](EulerFactorTwist.lean#L55) at line 55
+## Statement of `weight_eq_zero_or_one`
 
-~~~lean
-theorem main : QuadraticBaseChangeEulerProduct := by
-~~~
+In this directory, [GammaFactors.ProductFormula](ProductFormula.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FlippedBlocks.lean](FlippedBlocks.lean#L184) at line 184
+- $( i : \mathbb{Z} )$
 
-~~~lean
-theorem main : ArchimedeanWhittakerIntegrals.St_flip → GammaQuotientOfSymmetricExponents := by
-~~~
+The conclusion is
+
+$$
+( \mathsf{wt} \thinspace \mathbb{R} \thinspace i : \mathbb{C} ) = 0 \lor ( \mathsf{wt} \thinspace \mathbb{R} \thinspace i : \mathbb{C} ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem weight_eq_zero_or_one
+    (i : ℤ) :
+    (wt ℝ i : ℂ) = 0 ∨ (wt ℝ i : ℂ) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RealQuadraticExtension"]
+    m1["ProductFormula"]
+    m2["MultisetShift"]
+    m3["RationalSquares"]
+    m4["ExponentialPolynomials"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ArchimedeanConverse.RealQuadraticExtension](../../../ArchimedeanConverse/RealQuadraticExtension.lean) · [GammaFactors.ProductFormula](ProductFormula.lean) · [GammaFactors.MultisetShift](MultisetShift.lean) · [Approximation.RationalSquares](../Approximation/RationalSquares.lean) · [AdditiveExponents.ExponentialPolynomials](../../AdditiveExponents/ExponentialPolynomials.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GammaPoleCount | 2 | [GammaFactors/ParameterSum](ParameterSum.lean) → [GammaPoleCount/ArchimedeanComposition](../../GammaPoleCount/ArchimedeanComposition.lean) |
 | AdditiveExponents | 1 | [GammaFactors/MultisetShift](MultisetShift.lean) → [AdditiveExponents/ExponentialPolynomials](../../AdditiveExponents/ExponentialPolynomials.lean) |
 | TwistedForms | 1 | [GammaFactors/ParameterSum](ParameterSum.lean) → [TwistedForms/ArchimedeanParameters](../TwistedForms/ArchimedeanParameters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

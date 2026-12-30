@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [TowerBranchPoint
 
 [PlaceLimit/Main](Main.lean) → [BranchPointDeduction/PlaceCase](../../BranchPointDeduction/PlaceCase.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L20) at line 20
+## Statement of `placeDerivative_self`
 
-~~~lean
-theorem tendsto_mul_div_derivative_sum_zero {t : F} (ht : IsUnif b t) (Gf : Fin n → F) (hne : ∃ j, Gf (ι j) ≠ 0)
-~~~
+In this directory, [PlaceLimit.Derivative](Derivative.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Normalisation.lean](Normalisation.lean#L20) at line 20
+- $\lbrace t : F \rbrace$
 
-~~~lean
-theorem exists_normalisation_at_place {t : F} (ht : IsUnif b t) (Gf : Fin n → F) (hne : ∃ j, Gf (ι j) ≠ 0)
-~~~
+- $( \mathsf{ht} : \mathsf{dx} \thinspace ( \mathsf{Qb} \thinspace p ) \thinspace F \thinspace t \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `derivativeWrtParameter`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p \thinspace t \thinspace t = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem placeDerivative_self
+    {t : F}
+    (ht : dx (Qb p) F t ≠ 0) :
+    derivativeWrtParameter p t t = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ResidueLimit"]
+    m1["Derivative"]
+    m2["LeadingOrder"]
+    m3["DerivativeValuation"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[PlaceLimit.ResidueLimit](ResidueLimit.lean) · [PlaceLimit.Derivative](Derivative.lean) · [PlaceLimit.LeadingOrder](LeadingOrder.lean) · [PlaceLimit.DerivativeValuation](DerivativeValuation.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | BranchPointDeduction | 1 | [PlaceLimit/Main](Main.lean) → [BranchPointDeduction/PlaceCase](../../BranchPointDeduction/PlaceCase.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [GaloisRepresenta
 
 [InducedEulerProduct/Main](Main.lean) → [Purity/MainTheorems](../../GaloisRepresentations/Purity/MainTheorems.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L4) at line 4
+## Statement of `inducedFactor_conj`
 
-~~~lean
-theorem inducedEulerProduct_holds : PadicSections.G.FunctionFieldLanglands.ProductFormulaTraceTheory.E2 := PadicSections.G.FunctionFieldLanglands.ProductFormulaTraceTheory.TruncatedProduct.of_e1 fundame…
-~~~
+In this directory, [InducedEulerProduct.TopTerm](TopTerm.lean#L75) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalFactor.lean](LocalFactor.lean#L8) at line 8
+- $( h \kappa : \forall a \in U , \forall b \in U , \kappa \thinspace ( b \cdot a \cdot b^{-1} ) = \kappa \thinspace a )$
 
-~~~lean
-theorem bij (E : LocalFrobeniusFacts p K) (h : IsOpenGaloisSubgroup₂ H) (h' : IsOpenGaloisSubgroup₂ H') (hl : H' ≤ H) (hz : H.carrier ∩ InertiaOff₂ Z ⊆ H') (hs : IsPlaceOff Z s) {κ : GK K → R[X]}
-~~~
+- $( g \thinspace c : \Gamma )$
+
+The conclusion is
+
+$$
+\mathsf{ig} \thinspace U \thinspace \kappa \thinspace ( c \cdot g \cdot c^{-1} ) = \mathsf{ig} \thinspace U \thinspace \kappa \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inducedFactor_conj
+    (hκ : ∀ a ∈ U, ∀ b ∈ U, κ (b * a * b⁻¹) = κ a)
+    (g c : Γ) :
+    ig U κ (c * g * c⁻¹) = ig U κ g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InductiveInvariant"]
+    m1["TopTerm"]
+    m2["TruncatedProduct"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[BrauerInduction.InductiveInvariant](../BrauerInduction/InductiveInvariant.lean) · [InducedEulerProduct.TopTerm](TopTerm.lean) · [InducedEulerProduct.TruncatedProduct](TruncatedProduct.lean) · [InducedEulerProduct.Main](Main.lean)
 
 ## Files here
 
@@ -57,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 2 | [InducedEulerProduct/Main](Main.lean) → [Purity/MainTheorems](../../GaloisRepresentations/Purity/MainTheorems.lean) |
 | LocalGammaFactor | 1 | [InducedEulerProduct/Main](Main.lean) → [LocalGammaFactor/Main](../LocalGammaFactor/Main.lean) |
 | ProductFormula | 1 | [InducedEulerProduct/Main](Main.lean) → [ProductFormula/Assembly](../ProductFormula/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

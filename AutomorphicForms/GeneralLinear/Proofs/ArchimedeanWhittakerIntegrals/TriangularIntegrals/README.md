@@ -16,17 +16,47 @@ One exit from this directory is [ChangeOfVariables](ChangeOfVariables.lean), imp
 
 [TriangularIntegrals/ChangeOfVariables](ChangeOfVariables.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ChangeOfVariables.lean](ChangeOfVariables.lean#L63) at line 63
+## Statement of `rot_symm`
 
-~~~lean
-theorem main : St_sc → St_v2 → St_v4 := by
-~~~
+In this directory, [TriangularIntegrals.RowColumnProducts](RowColumnProducts.lean#L34) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CoordinateBijection.lean](CoordinateBijection.lean#L61) at line 61
+- $( a : \mathsf{Fin} \thinspace n )$
 
-~~~lean
-theorem main : St_v2 := by
-~~~
+The conclusion is
+
+$$
+( ( \mathsf{finRotate} \thinspace n ) . \mathsf{symm} \thinspace a ) . \mathsf{val} = \mathsf{pr} \thinspace n \thinspace a . \mathsf{val}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma rot_symm
+    (a : Fin n) :
+    ((finRotate n).symm a).val = pr n a.val
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RankInduction"]
+    m1["RowColumnProducts"]
+    m2["BlockMatrixEntries"]
+    m3["CoordinateBijection"]
+    m4["SingleBlock"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ArchimedeanWhittakerIntegrals.RankInduction](../../../ArchimedeanWhittakerIntegrals/RankInduction.lean) · [TriangularIntegrals.RowColumnProducts](RowColumnProducts.lean) · [TriangularIntegrals.BlockMatrixEntries](BlockMatrixEntries.lean) · [TriangularIntegrals.CoordinateBijection](CoordinateBijection.lean) · [BlockDecomposition.SingleBlock](../../ArchimedeanRankinSelberg/BlockDecomposition/SingleBlock.lean)
 
 ## Files here
 
@@ -75,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryPlace | 9 | [TriangularIntegrals/ChangeOfVariables](ChangeOfVariables.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | ArchimedeanRankinSelberg | 4 | [TriangularIntegrals/BlockMatrixEntries](BlockMatrixEntries.lean) → [BlockDecomposition/SingleBlock](../../ArchimedeanRankinSelberg/BlockDecomposition/SingleBlock.lean) |
 | ArchimedeanConverse | 1 | [TriangularIntegrals/CyclicConjugation](CyclicConjugation.lean) → [LocalZetaIntegrals/Duality](../../ArchimedeanConverse/LocalZetaIntegrals/Duality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [PositiveLevel](PositiveLevel.lean), imported by
 
 [Nebentypus/PositiveLevel](PositiveLevel.lean) → [Lattices/Main](../../../SolubleLayers/LinearMethod/Lattices/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PositiveLevel.lean](PositiveLevel.lean#L58) at line 58
+## Statement of `exists_exp_lt`
 
-~~~lean
-theorem ArtinGalois.Fam.nebentypusDataPinnedPositiveLevel_holds : ArtinGalois.Fam.NebentypusDataPinnedPositiveLevel := by
-~~~
+In this directory, [Nebentypus.WeightGroupNeighborhoods](WeightGroupNeighborhoods.lean#L62) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LevelPart.lean](LevelPart.lean#L100) at line 100
+- $\lbrace g : \mathsf{WithZero} \thinspace ( \mathsf{Multiplicative} \thinspace \mathbb{Z} ) \rbrace$
 
-~~~lean
-theorem ArtinGalois.Fam.logDetIsHomomorphism_holds : ArtinGalois.Fam.LogDetIsHomomorphism := by
-~~~
+- $( \mathsf{hg} : g \ne 0 )$
+
+The conclusion is
+
+$$
+\exists k : \mathbb{N} , \mathsf{WithZero} . \mathsf{exp} \thinspace ( - ( k : \mathbb{Z} ) ) \lt g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma exists_exp_lt
+    {g : WithZero (Multiplicative ℤ)}
+    (hg : g ≠ 0) :
+    ∃ k : ℕ, WithZero.exp (-(k : ℤ)) < g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LastEntryUnit"]
+    m1["WeightGroupNeighborhoods"]
+    m2["NormOfLastEntry"]
+    m3["FiniteOrderCharacters"]
+    m4["Weight"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Nebentypus.LastEntryUnit](LastEntryUnit.lean) · [Nebentypus.WeightGroupNeighborhoods](WeightGroupNeighborhoods.lean) · [Nebentypus.NormOfLastEntry](NormOfLastEntry.lean) · [HomotopyActions.FiniteOrderCharacters](../HomotopyActions/FiniteOrderCharacters.lean) · [OrdinaryDescent.Weight](../OrdinaryDescent/Weight.lean)
 
 ## Files here
 
@@ -79,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TwistedAction | 3 | [Nebentypus/Character](Character.lean) → [TwistedAction/LargeLevel](../TwistedAction/LargeLevel.lean) |
 | GaloisNebentypus | 2 | [Nebentypus/LevelPart](LevelPart.lean) → [GaloisNebentypus/BlockDeterminantTransport](../GaloisNebentypus/BlockDeterminantTransport.lean) |
 | HeckeAlgebras | 2 | [Nebentypus/LevelPart](LevelPart.lean) → [LocalOperators/PolynomialIdentityReduction](../../HeckeAlgebras/LocalOperators/PolynomialIdentityReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

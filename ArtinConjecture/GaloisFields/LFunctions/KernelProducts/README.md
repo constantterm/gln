@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/MeanV
 
 [KernelProducts/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L232) at line 232
+## Statement of `G2.le`
 
-~~~lean
-theorem ArtinGalois.MeanValueTheory.kernelProductSecondBound_holds : ArtinGalois.MeanValueTheory.FlatTermBoundReduction := by
-~~~
+In this directory, [KernelProducts.DoubledLines](DoubledLines.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LowPart.lean](LowPart.lean#L21) at line 21
+- $\lbrace x \thinspace y : \mathbb{R} \rbrace$
 
-~~~lean
-theorem flat_member (hP : ArtinGalois.MeanValueSeriesProperties.Poly) (hPl : ∀ (B : Places) (l : B.P → W.Pt i → ℂ) μ z,
-~~~
+- $( h : x \le y )$
+
+The conclusion is
+
+$$
+\mathsf{Spn} \thinspace ( \mathsf{G2} \thinspace \mathsf{Ga} \thinspace \mathsf{Gb} ) \thinspace y \le \mathsf{Spn} \thinspace ( \mathsf{G2} \thinspace \mathsf{Ga} \thinspace \mathsf{Gb} ) \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem G2.le
+    {x y : ℝ}
+    (h : x ≤ y) :
+    Spn (G2 Ga Gb) y ≤ Spn (G2 Ga Gb) x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LargeMember"]
+    m1["DoubledLines"]
+    m2["Pairings"]
+    m3["TailSize"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[MomentBounds.LargeMember](../MomentBounds/LargeMember.lean) · [KernelProducts.DoubledLines](DoubledLines.lean) · [KernelProducts.Pairings](Pairings.lean) · [KernelProducts.TailSize](TailSize.lean) · [MomentBounds.Main](../MomentBounds/Main.lean)
 
 ## Files here
 
@@ -66,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MeanValueAssembly | 1 | [KernelProducts/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

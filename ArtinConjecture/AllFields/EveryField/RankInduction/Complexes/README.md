@@ -16,17 +16,49 @@ One exit from this directory is [UltrapowerPolydisc](UltrapowerPolydisc.lean), i
 
 [Complexes/UltrapowerPolydisc](UltrapowerPolydisc.lean) → [RankInduction/ThetaRules](../ThetaRules.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [UltrapowerPolydisc.lean](UltrapowerPolydisc.lean#L31) at line 31
+## Statement of `X_mem`
 
-~~~lean
-theorem exists_ser [IsCNL W] : ∃ e : OO (MvPowerSeries σ W) ≃+* Ser (OO W) σ,
-~~~
+In this directory, [Complexes.UltrapowerPolydisc](UltrapowerPolydisc.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EigenvectorBaseChange.lean](EigenvectorBaseChange.lean#L35) at line 35
+- $( i : \sigma )$
 
-~~~lean
-theorem vec_tens (c : Vec Y j) (φ : R →+* R') : ∃ c' : Vec ((ArtinAllFields.OperatorCalculus.tens φ).cx.obj Y) j,
-~~~
+The conclusion is
+
+$$
+\mathsf{MvPowerSeries} . X \thinspace i \in \mathsf{maximalIdeal} \thinspace ( \mathsf{MvPowerSeries} \thinspace \sigma \thinspace A )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem X_mem
+    (i : σ) :
+    MvPowerSeries.X i ∈ maximalIdeal (MvPowerSeries σ A)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Patching"]
+    m1["UltrapowerPolydisc"]
+    m2["ClosedConditions"]
+    m3["FramePolydisc"]
+    m4["ThetaRules"]
+    m5["Frame"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[PatchedComplexes.Patching](../../PatchedComplexes/Patching.lean) · [Complexes.UltrapowerPolydisc](UltrapowerPolydisc.lean) · [Representability.ClosedConditions](../Representability/ClosedConditions.lean) · [Complexes.FramePolydisc](FramePolydisc.lean) · [RankInduction.ThetaRules](../ThetaRules.lean) · [Twists.Frame](../Twists/Frame.lean)
 
 ## Files here
 
@@ -68,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Exchange | 7 | [Complexes/FiniteTriangle](FiniteTriangle.lean) → [Join/Basic](../Exchange/Join/Basic.lean) |
 | Analysis | 6 | [Complexes/PrincipalSeriesTriangle](PrincipalSeriesTriangle.lean) → [Slope/Eigenvalues](../../Analysis/Slope/Eigenvalues.lean) |
 | PatchedComplexes | 4 | [Complexes/EigenvectorBaseChange](EigenvectorBaseChange.lean) → [PatchedComplexes/HeckeEigenline](../../PatchedComplexes/HeckeEigenline.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

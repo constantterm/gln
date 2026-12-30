@@ -16,17 +16,55 @@ One exit from this directory is [Basic](Basic.lean), imported by [TraceFormula/P
 
 [UnramifiedCovers/Basic](Basic.lean) → [PicardTorsion/KummerPairingStatements](../../TraceFormula/PicardTorsion/KummerPairingStatements.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L45) at line 45
+## Statement of `res_mem`
 
-~~~lean
-theorem UnramifiedGaloisCover₂.pull_apply (c : UnramifiedGaloisCover₂ k F F') (D : HDiv k F) (P' : HPlace k F') :
-~~~
+In this directory, [UnramifiedCovers.KummerFibres](KummerFibres.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L13) at line 13
+- $( \mathsf{hfd} : \mathbf{N1} \thinspace F \thinspace F^{\prime} )$
 
-~~~lean
-def KummerPairing : Prop :=
-~~~
+- $( W : \mathsf{HPlace} \thinspace k \thinspace F^{\prime} )$
+
+- $( a : F )$
+
+Here $\mathbf{N1}$ denotes `FiniteDimensional`.
+
+The conclusion is
+
+$$
+\mathsf{algebraMap} \thinspace F \thinspace F^{\prime} \thinspace a \in W . 1 \leftrightarrow a \in ( \mathsf{res} \thinspace \mathsf{hfd} \thinspace W ) . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem res_mem
+    (hfd : FiniteDimensional F F')
+    (W : HPlace k F')
+    (a : F) :
+    algebraMap F F' a ∈ W.1 ↔ a ∈ (res hfd W).1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KummerCoverStatement"]
+    m1["KummerFibres"]
+    m2["Fibres"]
+    m3["FreeAction"]
+    m4["KummerRamificationIndex"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[UnramifiedCovers.KummerCoverStatement](KummerCoverStatement.lean) · [UnramifiedCovers.KummerFibres](KummerFibres.lean) · [WeilPairingPerfect.Fibres](../Curves/WeilPairingPerfect/Fibres.lean) · [WeilPairingPerfect.FreeAction](../Curves/WeilPairingPerfect/FreeAction.lean) · [UnramifiedCovers.KummerRamificationIndex](KummerRamificationIndex.lean)
 
 ## Files here
 
@@ -69,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DivisorDescent | 2 | [UnramifiedCovers/Basic](Basic.lean) → [DivisorDescent/AutomorphismAction](../DivisorDescent/AutomorphismAction.lean) |
 | KummerPairing | 2 | [UnramifiedCovers/KummerCover](KummerCover.lean) → [KummerPairing/Main](../KummerPairing/Main.lean) |
 | Valuations | 2 | [UnramifiedCovers/IntermediateCover](IntermediateCover.lean) → [FunctionFieldRamification/DegreeOnePlace](../../Valuations/FunctionFieldRamification/DegreeOnePlace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [StableEigenlines](StableEigenlines.lean), impor
 
 [SteinbergBlocks/StableEigenlines](StableEigenlines.lean) → [Slopes/PowersInOpenSubgroup](../../../../ArtinConjecture/GaloisFields/PadicHodgeTheory/Slopes/PowersInOpenSubgroup.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [StableEigenlines.lean](StableEigenlines.lean#L856) at line 856
+## Statement of `xc_eq_iff_inv_mul_mem`
 
-~~~lean
-theorem steinbergConjugateBaseChange_of_hypotheses (hT : DeRhamReciprocity.SharedTransferHypotheses) : T.SteinbergConjugateBaseChange := steinbergConjugateBaseChange_of hT.brG (cjX_of hT)
-~~~
+In this directory, [SteinbergBlocks.Main](Main.lean#L1209) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SteinbergPlace.lean](SteinbergPlace.lean#L131) at line 131
+- $( a \thinspace b : K )$
 
-~~~lean
-theorem matchingOfSplitPlaces_of (hG : UnitaryTraceFormula.WeakGaloisRepresentationsOfCuspForms) : SemistableCompatibility.T.MatchingOfSplitPlaces := by
-~~~
+The conclusion is
+
+$$
+\mathsf{xc} \thinspace K \thinspace I \thinspace a = \mathsf{xc} \thinspace K \thinspace I \thinspace b \leftrightarrow ( ( a : G )^{-1} \cdot b ) \in I
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma xc_eq_iff_inv_mul_mem
+    (a b : K) :
+    xc K I a = xc K I b ↔ ((a : G)⁻¹ * b) ∈ I
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StableEigenlines"]
+    m1["Main"]
+    m2["SteinbergPlace"]
+    m3["Statements"]
+    m4["PolarisedBlocks"]
+    m5["ConstantLabelWeights"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SteinbergBlocks.StableEigenlines](StableEigenlines.lean) · [SteinbergBlocks.Main](Main.lean) · [SteinbergBlocks.SteinbergPlace](SteinbergPlace.lean) · [SteinbergBlocks.Statements](Statements.lean) · [MonodromyOverP.PolarisedBlocks](../../EllipticCurves/MonodromyOverP/PolarisedBlocks.lean) · [Reciprocity.ConstantLabelWeights](../../Assembly/Reciprocity/ConstantLabelWeights.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PadicHodgeTheory | 3 | [SteinbergBlocks/Statements](Statements.lean) → [WeightChangeAtP/SatakeParameters](../../PadicHodgeTheory/WeightChangeAtP/SatakeParameters.lean) |
 | ArtinConjecture | 2 | [SteinbergBlocks/StableEigenlines](StableEigenlines.lean) → [Slopes/PowersInOpenSubgroup](../../../../ArtinConjecture/GaloisFields/PadicHodgeTheory/Slopes/PowersInOpenSubgroup.lean) |
 | DeRhamPotentialAutomorphy | 2 | [SteinbergBlocks/StableEigenlines](StableEigenlines.lean) → [DeRhamPotentialAutomorphy/PurityAndConjugation](../DeRhamPotentialAutomorphy/PurityAndConjugation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

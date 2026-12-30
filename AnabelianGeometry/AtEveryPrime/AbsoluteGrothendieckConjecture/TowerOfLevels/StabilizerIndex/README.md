@@ -16,17 +16,46 @@ One exit from this directory is [ConjugationWeight](ConjugationWeight.lean), imp
 
 [StabilizerIndex/ConjugationWeight](ConjugationWeight.lean) → [CrossedProducts/Notation](../../WeakMarkings/CrossedProducts/Notation.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ConjugationWeight.lean](ConjugationWeight.lean#L12) at line 12
+## Statement of `levelSubgroup_add_le₄_atEveryPrime`
 
-~~~lean
-theorem conj_mem_weight_atEveryPrime (X : CtxAtEveryPrime p) {V : Subgroup X.F} (hV : IsOpen (V : Set X.F)) (s : X.F)
-~~~
+In a related module on the import path, [ChainCounting.Cosets](../ChainCounting/Cosets.lean#L15) gives the following theorem. Section variables and instances remain in scope.
 
-From [FormBound.lean](FormBound.lean#L44) at line 44
+The conclusion is
 
-~~~lean
-theorem norm_apply_form_le_div_relIndex₃_atEveryPrime (hI : InAtEveryPrime p) (M : L0.ModAtEveryPrime X) : ∃ c : ℝ, M.IsFull → ∀ (k : ℕ) (M' : L0.ModAtEveryPrime X), M'.IsFull →
-~~~
+$$
+\forall ( e \thinspace j : \mathbb{N} ) , \Phi . V \thinspace ( j + e ) \le \Phi . V \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem levelSubgroup_add_le₄_atEveryPrime :
+    ∀ (e j : ℕ), Φ.V (j + e) ≤ Φ.V j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cosets"]
+    m1["UpperBound"]
+    m2["ConjugationWeight"]
+    m3["FormBound"]
+    m4["Main"]
+    m5["Statement"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[ChainCounting.Cosets](../ChainCounting/Cosets.lean) · [StabilizerIndex.UpperBound](UpperBound.lean) · [StabilizerIndex.ConjugationWeight](ConjugationWeight.lean) · [StabilizerIndex.FormBound](FormBound.lean) · [StabilizerIndex.Main](Main.lean) · [TowerOfLevels.Statement](../Statement.lean)
 
 ## Files here
 
@@ -64,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedSurfaceGroups | 1 | [StabilizerIndex/ExtensionByZero](ExtensionByZero.lean) → [Definitions/Notation](../../ClosedSurfaceGroups/TowerOfLevels/Definitions/Notation.lean) |
 | CompleteCurvesLocalTheorem | 1 | [StabilizerIndex/ExtensionByZero](ExtensionByZero.lean) → [Statements/Notation](../../CompleteCurvesLocalTheorem/ClosedSurfaceGroups/TowerOfLevels/Statements/Notation.lean) |
 | Results.lean | 1 | [StabilizerIndex/Main](Main.lean) → [TowerOfLevels/Results](../Results.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

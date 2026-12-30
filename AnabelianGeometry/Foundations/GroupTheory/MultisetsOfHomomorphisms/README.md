@@ -16,17 +16,47 @@ One exit from this directory is [Uniqueness](Uniqueness.lean), imported by [Galo
 
 [MultisetsOfHomomorphisms/Uniqueness](Uniqueness.lean) → [KummerReadings/Main](../../GaloisCohomology/KummerReadings/Main.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Uniqueness.lean](Uniqueness.lean#L6) at line 6
+## Statement of `two_mul_le`
 
-~~~lean
-theorem homEqOfValuesAmongHoms_holds : HomEqOfValuesAmongHoms := by
-~~~
+In this directory, [MultisetsOfHomomorphisms.PermutationLemmas](PermutationLemmas.lean#L67) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L18) at line 18
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem freeT2_holds : PadicSections.G.FreeT2 := by
-~~~
+The conclusion is
+
+$$
+2 \cdot n \le n . \mathsf{factorial}^{2} + 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem two_mul_le
+    (n : ℕ) :
+    2 * n ≤ n.factorial ^ 2 + 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PermutationLemmas"]
+    m1["BaseCase"]
+    m2["VirtualCharacters"]
+    m3["InductionStep"]
+    m4["Construction"]
+    m0 --> m1
+    m0 --> m2
+    m1 --> m3
+    m2 --> m4
+```
+
+[MultisetsOfHomomorphisms.PermutationLemmas](PermutationLemmas.lean) · [MultisetsOfHomomorphisms.BaseCase](BaseCase.lean) · [SylowHomomorphism.VirtualCharacters](../../ProfiniteGroups/SylowHomomorphism/VirtualCharacters.lean) · [MultisetsOfHomomorphisms.InductionStep](InductionStep.lean) · [SylowHomomorphism.Construction](../../ProfiniteGroups/SylowHomomorphism/Construction.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ProfiniteGroups | 4 | [MultisetsOfHomomorphisms/Main](Main.lean) → [SylowHomomorphism/Main](../../ProfiniteGroups/SylowHomomorphism/Main.lean) |
 | GaloisCohomology | 1 | [MultisetsOfHomomorphisms/Uniqueness](Uniqueness.lean) → [KummerReadings/Main](../../GaloisCohomology/KummerReadings/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

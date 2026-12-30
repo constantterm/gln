@@ -16,17 +16,51 @@ One exit from this directory is [DecompositionGroups](DecompositionGroups.lean),
 
 [CrystallineCharacters/DecompositionGroups](DecompositionGroups.lean) → [ClassFieldTheory/ReciprocityMap](../../../../ArtinConjecture/SolubleLayers/CharacterMainConjecture/ExplicitReciprocity/ClassFieldTheory/ReciprocityMap.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DecompositionGroups.lean](DecompositionGroups.lean#L261) at line 261
+## Statement of `unramifiedCharUnit_unramified`
 
-~~~lean
-theorem crystallineCharOneEmbedding_of_deRhamLaws (p : ℕ) [Fact p.Prime] (hD : PhiModuleTheory.T.DeRhamBasisLaws p) : CrystallineCharOneEmbedding p := PrescribedWeightCharacter.crystallineCharOneEmbeddi…
-~~~
+In this directory, [CrystallineCharacters.CharacterLimits](CharacterLimits.lean#L178) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CharacterLimits.lean](CharacterLimits.lean#L703) at line 703
+- $( H : \mathsf{Subgroup} \thinspace ( \Gamma \thinspace p ) )$
 
-~~~lean
-theorem etaLim (p : ℕ) [Fact p.Prime] (hL : EichlerShimuraIwahori.Laws p) (hS : EichlerShimuraIwahori.Slope1 p) : Classicality.T.EtaLim p := by
-~~~
+Here $\mathbf{N1}$ denotes `unramifiedCharUnit`.
+
+The conclusion is
+
+$$
+\forall g \in H , \mathsf{Deg} \thinspace g \thinspace 0 \thinspace 0 \to \mathsf{chL} \thinspace ( \mathbf{N1} \thinspace \mathsf{hc} ) \thinspace g = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unramifiedCharUnit_unramified
+    (H : Subgroup (Γ p)) :
+    ∀ g ∈ H, Deg g 0 0 → chL (unramifiedCharUnit hc) g = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DecompositionGroups"]
+    m1["CharacterLimits"]
+    m2["HodgeTateOperations"]
+    m3["Statements"]
+    m4["UnramifiedPowers"]
+    m5["RamifiedExtension"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CrystallineCharacters.DecompositionGroups](DecompositionGroups.lean) · [CrystallineCharacters.CharacterLimits](CharacterLimits.lean) · [DeRhamFamilies.HodgeTateOperations](../DeRhamFamilies/HodgeTateOperations.lean) · [TangentBound.Statements](../TangentBound/Statements.lean) · [CrystallineCharacters.UnramifiedPowers](UnramifiedPowers.lean) · [CrystallineCharacters.RamifiedExtension](RamifiedExtension.lean)
 
 ## Files here
 
@@ -66,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DiagonalPoints | 10 | [CrystallineCharacters/CharacterLimits](CharacterLimits.lean) → [DiagonalPoints/ResidueDegrees](../DiagonalPoints/ResidueDegrees.lean) |
 | WeightChangeAtP | 6 | [CrystallineCharacters/CharacterLimits](CharacterLimits.lean) → [WeightChangeAtP/CrystallineCharacterSlope](../WeightChangeAtP/CrystallineCharacterSlope.lean) |
 | GaloisRepresentations | 2 | [CrystallineCharacters/CharacterLimits](CharacterLimits.lean) → [RefinementsAtP/LocalDataOverP](../../GaloisRepresentations/RefinementsAtP/LocalDataOverP.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

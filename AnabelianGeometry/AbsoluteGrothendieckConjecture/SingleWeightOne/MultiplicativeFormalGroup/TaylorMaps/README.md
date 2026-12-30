@@ -16,17 +16,47 @@ One exit from this directory is [RestrictionCompatibility](RestrictionCompatibil
 
 [TaylorMaps/RestrictionCompatibility](RestrictionCompatibility.lean) → [TaylorCoefficients/MultiplicationIterates](../../../LeafFromCurves/TaylorCoefficients/MultiplicationIterates.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [RestrictionCompatibility.lean](RestrictionCompatibility.lean#L70) at line 70
+## Statement of `restrictedMonomial_zero`
 
-~~~lean
-theorem coeff_k_tau (n : ℕ) (hID : taylorIdentityOnMonoZero S hgh n) (x : S.Ainf)
-~~~
+In this directory, [TaylorMaps.Defs](Defs.lean#L113) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LevelChange.lean](LevelChange.lean#L117) at line 117
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem levelTaylorOnQuotient_add (m k : ℕ) (x : S.Ainf) :
-~~~
+Here $\mathbf{N1}$ denotes `restrictedMonomial`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace S \thinspace \mathsf{hgh} \thinspace n \thinspace 0 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem restrictedMonomial_zero
+    (n : ℕ) :
+    restrictedMonomial S hgh n 0 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Units"]
+    m1["Defs"]
+    m2["Main"]
+    m3["Descent"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Hasse.Units](../Hasse/Units.lean) · [TaylorMaps.Defs](Defs.lean) · [Surjectivity.Main](../Surjectivity/Main.lean) · [TaylorMaps.Descent](Descent.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LeafFromCurves | 1 | [TaylorMaps/RestrictionCompatibility](RestrictionCompatibility.lean) → [TaylorCoefficients/MultiplicationIterates](../../../LeafFromCurves/TaylorCoefficients/MultiplicationIterates.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

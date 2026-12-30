@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [UnitaryGroup/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `splitPlaceEmbedding_mem`
 
-~~~lean
-theorem ArtinGalois.DC.heckeP_holds : ArtinGalois.DC.HeckeP := by
-~~~
+In this directory, [UnitaryGroup.SplitPlace](SplitPlace.lean#L69) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InverseEigenvalues.lean](InverseEigenvalues.lean#L88) at line 88
+- $( x : \mathsf{GLv} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace w )$
 
-~~~lean
-theorem eig_inv (F : DefiniteUnitaryGroup.Frame N B C S) {π : Submodule ℂ (FiniteAdelicUnitaryGroup₄ B C → κ → ℂ)}
-~~~
+Here $\mathbf{N1}$ denotes `LocalUnitarySubgroup`.
+
+The conclusion is
+
+$$
+\mathsf{ArtinGalois} . \mathsf{DC} . \mathsf{jw} \thinspace F \thinspace w \thinspace \mathsf{hw} \thinspace x \in \mathbf{N1}_{2} \thinspace B \thinspace C \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem splitPlaceEmbedding_mem
+    (x : GLv (Fin N) w) :
+    ArtinGalois.DC.jw F w hw x ∈ LocalUnitarySubgroup₂ B C w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeightsExist"]
+    m1["SplitPlace"]
+    m2["BlockTraces"]
+    m3["UnitaryGroupProperties"]
+    m4["LocalComponent"]
+    m5["SphericalEigenvalues"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[DefiniteUnitaryGroups.WeightsExist](../../../../Functoriality/SmallRank/AutomorphicForms/DefiniteUnitaryGroups/WeightsExist.lean) · [UnitaryGroup.SplitPlace](SplitPlace.lean) · [EigenspaceSeparation.BlockTraces](../../../../Functoriality/SmallRank/TraceFormula/EigenspaceSeparation/BlockTraces.lean) · [AutomorphyLifting.UnitaryGroupProperties](../../Statements/AutomorphyLifting/UnitaryGroupProperties.lean) · [UnitaryGroup.LocalComponent](LocalComponent.lean) · [UnitaryGroup.SphericalEigenvalues](SphericalEigenvalues.lean)
 
 ## Files here
 
@@ -58,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFieldsProofs | 4 | [UnitaryGroup/Main](Main.lean) → [Operators/Commutation](../../../AllFieldsProofs/AdelicLevels/ResidualEigenform/Operators/Commutation.lean) |
 | AutomorphicForms | 1 | [UnitaryGroup/LocalComponent](LocalComponent.lean) → [UnitaryTransfer/SplitComponentUnique](../../AutomorphicForms/UnitaryTransfer/SplitComponentUnique.lean) |
 | SolubleLayers | 1 | [UnitaryGroup/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Smoothness](Smoothness.lean), imported by [Gene
 
 [Iwasawa/Smoothness](Smoothness.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Smoothness.lean](Smoothness.lean#L65) at line 65
+## Statement of `exists_unipotent_mul_diagonal_eq`
 
-~~~lean
-theorem main : ReductionTheory.St_mat → ConverseTheoremPreliminaries.InverseTransposeLongWeylRules → RealIwasawaDecompositionSmooth := by
-~~~
+In this directory, [Iwasawa.ModulusExistence](ModulusExistence.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ModulusExistence.lean](ModulusExistence.lean#L56) at line 56
+- $\lbrace b : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace K \rbrace$
 
-~~~lean
-theorem exists_D (hm : MatApi K n) (J : Subgroup (GL (Fin n) K)) (hJ : ∀ κ ∈ J, HasEntriesBoundedBy 1 κ)
-~~~
+- $( \mathsf{hb} : b \in \mathbf{N1} \thinspace n \thinspace K )$
+
+Here $\mathbf{N1}$ denotes `UpperTriangularSet`.
+
+The conclusion is
+
+$$
+\exists y \thinspace t , \mathsf{Uni} \thinspace y \land b = y \cdot \mathsf{dg} \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_unipotent_mul_diagonal_eq
+    {b : GL (Fin n) K}
+    (hb : b ∈ UpperTriangularSet n K) :
+    ∃ y t, Uni y ∧ b = y * dg t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ModulusRules"]
+    m1["ModulusExistence"]
+    m2["InterpolationInequality"]
+    m3["RayGrowth"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Iwasawa.ModulusRules](ModulusRules.lean) · [Iwasawa.ModulusExistence](ModulusExistence.lean) · [HarishChandraFunction.InterpolationInequality](../../HarishChandraFunction/InterpolationInequality.lean) · [BoundedCoefficients.RayGrowth](../../BoundedCoefficients/RayGrowth.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 1 | [Iwasawa/Smoothness](Smoothness.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | HarishChandraFunction | 1 | [Iwasawa/ModulusExistence](ModulusExistence.lean) → [HarishChandraFunction/InterpolationInequality](../../HarishChandraFunction/InterpolationInequality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [FundamentalGroup
 
 [HurwitzFormula/Main](Main.lean) → [TameCovers/FiniteExtension](../../FundamentalGroups/TameCovers/FiniteExtension.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `hurwitzFormula_HuI_holds`
 
-~~~lean
-theorem hurwitzFormula_HuI_holds : HuI := by
-~~~
+In this directory, [HurwitzFormula.Main](Main.lean#L13) gives the following theorem. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L10) at line 10
+The conclusion is
 
-~~~lean
-def HuI : Prop := ∀ (k F L : Type) [Field k] [Field F] [Field L] [Algebra k F] [Algebra k L] [Algebra F L] [IsScalarTower k F L]
-~~~
+$$
+\mathsf{HuI}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hurwitzFormula_HuI_holds :
+    HuI
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["HurwitzFormula.Main"]
+    m2["FrobeniusTwists.<br/>FiniteExtension"]
+    m3["HurwitzInequality.Main"]
+    m4["TameCovers.<br/>FiniteExtension"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[HurwitzFormula.Statement](Statement.lean) · [HurwitzFormula.Main](Main.lean) · [FrobeniusTwists.FiniteExtension](../FrobeniusTwists/FiniteExtension.lean) · [HurwitzInequality.Main](../HurwitzInequality/Main.lean) · [TameCovers.FiniteExtension](../../FundamentalGroups/TameCovers/FiniteExtension.lean)
 
 ## Files here
 
@@ -55,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FundamentalGroups | 1 | [HurwitzFormula/Main](Main.lean) → [TameCovers/FiniteExtension](../../FundamentalGroups/TameCovers/FiniteExtension.lean) |
 | Statements | 1 | [HurwitzFormula/Statement](Statement.lean) → [ProLTower/TowerLevel](../../Statements/ProLTower/TowerLevel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

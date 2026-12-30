@@ -16,17 +16,45 @@ One exit from this directory is [BarResolution](BarResolution.lean), imported by
 
 [Stalk/BarResolution](BarResolution.lean) → [GaloisRepresentations/Stalk](../Stalk.lean) → … 15 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BarResolution.lean](BarResolution.lean#L115) at line 115
+## Statement of `bm_mem_cob`
 
-~~~lean
-theorem computes_ho {w} (raw : (D.sys (.hat u f S) w).two.Raw p) (red : ∀ a, ((D.change (Coeff.red u f S) w).two.app a).IsRed (algebraMap R S u))
-~~~
+In this directory, [Stalk.BarResolution](BarResolution.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Quotient.lean](Quotient.lean#L97) at line 97
+- $( \varphi : N . \mathsf{Hom} \thinspace N^{\prime} )$
 
-~~~lean
-theorem computes_quot {F : Frame G} {Pr : Probing F.ι} {p} {D : Glue.Family P G Pr.Stage u f} (h : D.Hyp p) {t a} {N : T2 S} (X : N.Res) [Module.Flat S X.P1]
-~~~
+The conclusion is
+
+$$
+x \in \mathsf{cob} \to \mathsf{bm} \thinspace \varphi \thinspace x \in \mathsf{cob}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bm_mem_cob
+    (φ : N.Hom N') :
+    x ∈ cob → bm φ x ∈ cob
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Quotient"]
+    m1["BarResolution"]
+    m2["StalkDefs"]
+    m3["Stalk"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Stalk.Quotient](Quotient.lean) · [Stalk.BarResolution](BarResolution.lean) · [Selmer.StalkDefs](../Selmer/StalkDefs.lean) · [GaloisRepresentations.Stalk](../Stalk.lean)
 
 ## Files here
 
@@ -55,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Stalk.lean | 1 | [Stalk/BarResolution](BarResolution.lean) → [GaloisRepresentations/Stalk](../Stalk.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

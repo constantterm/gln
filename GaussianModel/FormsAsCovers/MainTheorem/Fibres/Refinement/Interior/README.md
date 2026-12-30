@@ -16,17 +16,46 @@ One exit from this directory is [SubmoduleLimit](SubmoduleLimit.lean), imported 
 
 [Interior/SubmoduleLimit](SubmoduleLimit.lean) → [Labels/RoundingCompatibility](../../../PiecesTheorem/StrongRank/Labels/RoundingCompatibility.lean) → … 12 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [SubmoduleLimit.lean](SubmoduleLimit.lean#L120) at line 120
+## Statement of `dim_lift₂`
 
-~~~lean
-theorem exists_rounded {Q : (Y.all.axes H).Mod Y.Cᵐᵒᵖ} {η ω} {c : ℝ≥0} (pos : 0 < c)
-~~~
+In this directory, [Interior.SubmoduleLimit](SubmoduleLimit.lean#L58) gives the following theorem. Section variables and instances remain in scope.
 
-From [Faces.lean](Faces.lean#L41) at line 41
+The conclusion is
 
-~~~lean
-theorem halves {S : Prime.Interior.Odd M} {ρ σ r s y : Sect Y H} {Γ t D} (split : Halved o T S ρ σ Γ t D η) (J : Face o (S.ker (ρ * σ)) Z) (N : Face o (S.rest ρ σ) Z)
-~~~
+$$
+\mathsf{dm} \thinspace ( ( \mathsf{lift} \thinspace L \thinspace J \thinspace U ) . 1 \thinspace a ) = \mathsf{dm} \thinspace ( U . 1 \thinspace a )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dim_lift₂ :
+    dm ((lift L J U).1 a) = dm (U.1 a)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["QuotientRounding"]
+    m1["SubmoduleLimit"]
+    m2["CoordinateForms"]
+    m3["TautQuotient"]
+    m4["KernelLimit"]
+    m5["RayBounds"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Interior.QuotientRounding](QuotientRounding.lean) · [Interior.SubmoduleLimit](SubmoduleLimit.lean) · [Spans.CoordinateForms](../../../Products/Spans/CoordinateForms.lean) · [LimitSubmodules.TautQuotient](../../../PiecesTheorem/LimitSubmodules/TautQuotient.lean) · [Interior.KernelLimit](KernelLimit.lean) · [Interior.RayBounds](RayBounds.lean)
 
 ## Files here
 
@@ -60,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PiecesTheorem | 5 | [Interior/SubmoduleLimit](SubmoduleLimit.lean) → [Labels/RoundingCompatibility](../../../PiecesTheorem/StrongRank/Labels/RoundingCompatibility.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

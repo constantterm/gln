@@ -16,17 +16,49 @@ One exit from this directory is [Part01](Part01.lean), imported by [EllipticCurv
 
 [ChordFunctionClass/Part01](Part01.lean) → [SupersingularFrobenius/Specialization](../SupersingularFrobenius/Specialization.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L155) at line 155
+## Statement of `hasNoPolarPart_iff_polar_eq_zero`
 
-~~~lean
-theorem chordFunctionClassFormula_of_factorisation (hG : G1) (h1 : ChordFunctionFactorisation) : ChordFunctionClassFormula := by
-~~~
+In this directory, [ChordFunctionClass.Monomial](Monomial.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Monomial.lean](Monomial.lean#L195) at line 195
+- $\lbrace x : K \rbrace$
 
-~~~lean
-theorem norm_two_eq_one_of_residue_ne_zero {l : ℕ} [Fact l.Prime] {Ω κ : Type} [Field Ω] [Field κ] (b : ConstantFieldWithResidueMap l Ω κ) (h2 : (2 : κ) ≠ 0) :
-~~~
+The conclusion is
+
+$$
+\mathsf{HasNoPolarPart} \thinspace L \thinspace x \leftrightarrow \mathsf{po} \thinspace ( L . \mathsf{co} \thinspace x ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hasNoPolarPart_iff_polar_eq_zero
+    {x : K} :
+    HasNoPolarPart L x ↔ po (L.co x) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["Monomial"]
+    m2["UnitAndRootStatements"]
+    m3["Factorisation"]
+    m4["PullbackMap"]
+    m5["ChordUnit"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[ChordFunctionClass.Part01](Part01.lean) · [ChordFunctionClass.Monomial](Monomial.lean) · [ChordFunction.UnitAndRootStatements](../ChordFunction/UnitAndRootStatements.lean) · [ChordFunction.Factorisation](../ChordFunction/Factorisation.lean) · [LegendreLift.PullbackMap](../LegendreLift/PullbackMap.lean) · [PointsNearOrigin.ChordUnit](../PointsNearOrigin/ChordUnit.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 3 | [ChordFunctionClass/Reduction](Reduction.lean) → [PatchedCorrespondence/Main](../../Curves/PatchedCorrespondence/Main.lean) |
 | PadicHodgeTheory | 3 | [ChordFunctionClass/Monomial](Monomial.lean) → [CoverOverTilt/ParameterOfClass](../../PadicHodgeTheory/CoverOverTilt/ParameterOfClass.lean) |
 | ChordFunction | 2 | [ChordFunctionClass/Monomial](Monomial.lean) → [ChordFunction/Factorisation](../ChordFunction/Factorisation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

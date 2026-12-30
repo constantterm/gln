@@ -16,17 +16,49 @@ One exit from this directory is [Basic](Basic.lean), imported by [FilledFibre/Ir
 
 [DiscFractions/Basic](Basic.lean) → [Irreducible/FractionLengths](../Irreducible/FractionLengths.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L239) at line 239
+## Statement of `block_read`
 
-~~~lean
-theorem Spec.eventually_near (s : Spec m P) (b : Back L) (w : E.support ⊆ s.walls) (B θ : ℝ) :
-~~~
+In this directory, [DiscFractions.FrameProducts](FrameProducts.lean#L59) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DiagonalSchwarz.lean](DiagonalSchwarz.lean#L86) at line 86
+- $( j \thinspace \varphi )$
 
-~~~lean
-theorem eventually_twin {κ : Type} [Fintype κ] {D E : κ → Divisor (m + 1)} {w : ℝ} (a : Ample F) (pw : 0 < w) (lw : ∀ k, 4 * w ≤ P.slack * Sum.elim (deg F) (1 : Unit → ℝ) k)
-~~~
+The conclusion is
+
+$$
+R . \mathsf{block} \thinspace j \cdot R . \mathsf{read} \thinspace \varphi = ( R . \mathsf{jets} \thinspace j ) . \mathsf{read} \thinspace \varphi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem block_read
+    (j φ) :
+    R.block j * R.read φ = (R.jets j).read φ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DiagonalSchwarz"]
+    m1["FrameProducts"]
+    m2["Operators"]
+    m3["FrameMultiple"]
+    m4["Action"]
+    m5["Basic"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[DiscFractions.DiagonalSchwarz](DiagonalSchwarz.lean) · [DiscFractions.FrameProducts](FrameProducts.lean) · [Forms.Operators](../Forms/Operators.lean) · [Ultralimit.FrameMultiple](../Ultralimit/FrameMultiple.lean) · [DiscFractions.Action](Action.lean) · [Comparison.Basic](../Discs/Comparison/Basic.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Discs | 1 | [DiscFractions/FrameProducts](FrameProducts.lean) → [Comparison/Basic](../Discs/Comparison/Basic.lean) |
 | GenericPoints | 1 | [DiscFractions/DiagonalSchwarz](DiagonalSchwarz.lean) → [GenericPoints/SheetMean](../GenericPoints/SheetMean.lean) |
 | Irreducible | 1 | [DiscFractions/Basic](Basic.lean) → [Irreducible/FractionLengths](../Irreducible/FractionLengths.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

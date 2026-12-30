@@ -16,17 +16,42 @@ One exit from this directory is [Main](Main.lean), imported by [GaussFieldsAbelC
 
 [FirstCohomology/Main](Main.lean) → [KummerKrasner/UniformConstants](../../../GaussFieldsAbelConverse/KummerKrasner/UniformConstants.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L24) at line 24
+## Statement of `kummerCharacter_apply_one`
 
-~~~lean
-theorem hyodoCocycleSplittingUniform_thm : HyodoCocycleSplittingUniform.{0} := hyodoSplittingOfSubgroupUniform_thm cocycleSplittingOnSubgroupUniform_thm
-~~~
+In this directory, [FirstCohomology.BoundedAdditiveMaps](BoundedAdditiveMaps.lean#L29) gives the following theorem. Section variables and instances remain in scope.
 
-From [OpenSubgroup.lean](OpenSubgroup.lean#L25) at line 25
+The conclusion is
 
-~~~lean
-theorem cocycleSplittingOnSubgroupAt_log_natDegree {p : ℕ} [Fact p.Prime] {CC : Type} [NontriviallyNormedField CC]
-~~~
+$$
+\forall i , \kappa \thinspace i \thinspace 1 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem kummerCharacter_apply_one :
+    ∀ i, κ i 1 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TowerApproximation"]
+    m1["BoundedAdditiveMaps"]
+    m2["OpenSubgroup"]
+    m3["CocycleSymmetry"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[FirstCohomology.TowerApproximation](TowerApproximation.lean) · [FirstCohomology.BoundedAdditiveMaps](BoundedAdditiveMaps.lean) · [FirstCohomology.OpenSubgroup](OpenSubgroup.lean) · [FirstCohomology.CocycleSymmetry](CocycleSymmetry.lean)
 
 ## Files here
 
@@ -70,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GaussFieldsAbelConverse | 2 | [FirstCohomology/Main](Main.lean) → [KummerKrasner/UniformConstants](../../../GaussFieldsAbelConverse/KummerKrasner/UniformConstants.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

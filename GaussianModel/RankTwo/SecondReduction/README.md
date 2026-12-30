@@ -16,17 +16,46 @@ One exit from this directory is [Orbits/Galois/CountableParts](Orbits/Galois/Cou
 
 [Galois/CountableParts](Orbits/Galois/CountableParts.lean) → [Models/Copies](../../LanglandsGroup/Models/Copies.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Orbits/Galois/CountableParts.lean](Orbits/Galois/CountableParts.lean#L176) at line 176
+## Statement of `mem_arc`
 
-~~~lean
-theorem exists_isPart_rich_le (p : IsPart F) (l : F ≤ old k) : ∃ N ≤ k, IsPart N ∧ N.Rich ∧ F ≤ old N := by
-~~~
+In this directory, [SecondReduction.Tiles](Tiles.lean#L88) gives the following theorem. Section variables and instances remain in scope.
 
-From [Orbits/Galois/MergingSites.lean](Orbits/Galois/MergingSites.lean#L160) at line 160
+The conclusion is
 
-~~~lean
-theorem exists_merge {L : Lin} [World L] [HasCopies L] {I : Type*} [Countable I] {s : I → Type} [∀ i, Finite (s i)] (X : ∀ i, L.Sub (s i))
-~~~
+$$
+a \in p . \mathsf{arc} \thinspace \theta \thinspace S \leftrightarrow \exists j , p . \mathsf{angle} \thinspace j \in S \land p . \mathsf{rep} \thinspace \theta \thinspace j = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_arc :
+    a ∈ p.arc θ S ↔ ∃ j, p.angle j ∈ S ∧ p.rep θ j = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DegreeOnePrimes"]
+    m1["Tiles"]
+    m2["CyclicNets"]
+    m3["LargePrime.Defs"]
+    m4["UniformRows"]
+    m5["Functions.Defs"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Lattices.DegreeOnePrimes](../Lattices/DegreeOnePrimes.lean) · [SecondReduction.Tiles](Tiles.lean) · [Leaf.CyclicNets](../Leaf/CyclicNets.lean) · [LargePrime.Defs](Orbits/LargePrime/Defs.lean) · [Rows.UniformRows](LeafDensity/Rows/UniformRows.lean) · [Functions.Defs](Orbits/Functions/Defs.lean)
 
 ## Subdirectories
 
@@ -75,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SteinbergRankThree | 11 | [Galois/MergingSites](Orbits/Galois/MergingSites.lean) → [Labels/GroundFields](../../SteinbergRankThree/Labels/GroundFields.lean) |
 | MainComponent | 8 | [SecondReduction/Defs](Defs.lean) → [ConservationLaw/LatticeInPiece](../MainComponent/ConservationLaw/LatticeInPiece.lean) |
 | Varieties | 4 | [Intrinsic/FrameFlip](PascalLine/Intrinsic/FrameFlip.lean) → [Pascal/FramedLine](../../Varieties/Pascal/FramedLine.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

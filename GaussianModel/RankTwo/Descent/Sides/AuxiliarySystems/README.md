@@ -16,17 +16,49 @@ One exit from this directory is [FlatFrames](FlatFrames.lean), imported by [Type
 
 [AuxiliarySystems/FlatFrames](FlatFrames.lean) → [Limit/Main](../../../Congruence/FibreToQuadrics/Types/Limit/Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FlatFrames.lean](FlatFrames.lean#L53) at line 53
+## Statement of `toMap_eq_sysOver`
 
-~~~lean
-theorem exists_frames (r : 0 < R) (l : 0 ≤ Λ) (e : 0 < ε) : ∃ η > 0, ∀ᶠ p in late, ∀ t : Finset (Sys Ω), ∃ Y κ B, Y.Over S.const ⊤ ∧ 0 < κ ∧ Q.IsFlat (Y, κ) B p R ε ∧
-~~~
+In this directory, [AuxiliarySystems.Basic](Basic.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L126) at line 126
+- $( T : \mathsf{Sys} \thinspace \Omega )$
 
-~~~lean
-theorem _root_.RankTwoForms.Points.Sample.IsLattice.fibreRank (l : Q.IsLattice Q.w X M) : (M.map red).HasRank Q.w X.rank := (l.hasRank Q.generic).map _
-~~~
+The conclusion is
+
+$$
+( S . \mathsf{toMap} \thinspace f ) . \mathsf{sys} \thinspace T = \mathsf{sysOver} \thinspace S \thinspace f \thinspace T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem toMap_eq_sysOver
+    (T : Sys Ω) :
+    (S.toMap f).sys T = sysOver S f T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Family"]
+    m1["Basic"]
+    m2["NefClasses"]
+    m3["GenericSurface"]
+    m4["FlatFrames"]
+    m5["CellHulls"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ClassCalculus.Family](../../../BaseChange/ClassCalculus/Family.lean) · [AuxiliarySystems.Basic](Basic.lean) · [ClassCalculus.NefClasses](../../../BaseChange/ClassCalculus/NefClasses.lean) · [Frames.GenericSurface](../../Frames/GenericSurface.lean) · [AuxiliarySystems.FlatFrames](FlatFrames.lean) · [AuxiliarySystems.CellHulls](CellHulls.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Volumes | 2 | [AuxiliarySystems/Basic](Basic.lean) → [Volumes/EventualSequences](../Volumes/EventualSequences.lean) |
 | Congruence | 1 | [AuxiliarySystems/FlatFrames](FlatFrames.lean) → [Limit/Main](../../../Congruence/FibreToQuadrics/Types/Limit/Main.lean) |
 | LatticePlacement.lean | 1 | [AuxiliarySystems/Basic](Basic.lean) → [Sides/LatticePlacement](../LatticePlacement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,56 @@ One exit from this directory is [Frobenius](Frobenius.lean), imported by [Fundam
 
 [CompositeValuation/Frobenius](Frobenius.lean) → [GenusZeroFrobeniusCriterion/ResidueNormPower](../GenusZeroFrobeniusCriterion/ResidueNormPower.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Frobenius.lean](Frobenius.lean#L41) at line 41
+## Statement of `one_lt_valuation_iff_notMem₂`
 
-~~~lean
-theorem isFrobenius_of_fixes_coordinate [IsAlgClosed k] (p : ℕ) [Fact p.Prime] [CharP k p]
-~~~
+In this directory, [CompositeValuation.PullbackOverPoint](PullbackOverPoint.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PullbackOverPoint.lean](PullbackOverPoint.lean#L27) at line 27
+- $\lbrace L : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem twOverSet_comap_of_fixed_point (ph : MarkedLineTower l a ≃+* MarkedLineTower l a) (gt : k' ≃+* k') (hT : FixesLineCoordinate l a ph)
-~~~
+- $[ \mathsf{Field} \thinspace L ]$
+
+- $( A : \mathbf{N1} \thinspace L )$
+
+- $( z : L )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+1 \lt A . \mathsf{valuation} \thinspace z \leftrightarrow z \notin A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_lt_valuation_iff_notMem₂
+    {L : Type}
+    [Field L]
+    (A : ValuationSubring L)
+    (z : L) :
+    1 < A.valuation z ↔ z ∉ A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Conjugation"]
+    m1["PullbackOverPoint"]
+    m2["Frobenius"]
+    m3["CuspClassInvariance"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[CompositeValuation.Conjugation](Conjugation.lean) · [CompositeValuation.PullbackOverPoint](PullbackOverPoint.lean) · [CompositeValuation.Frobenius](Frobenius.lean) · [ConstantCusps.CuspClassInvariance](../ConstantCusps/CuspClassInvariance.lean)
 
 ## Files here
 
@@ -71,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CoverOfLine | 1 | [CompositeValuation/RootsOfUnityResidues](RootsOfUnityResidues.lean) → [CoverOfLine/PlaceCorrespondence](../CoverOfLine/PlaceCorrespondence.lean) |
 | GenusZeroFrobeniusCriterion | 1 | [CompositeValuation/Frobenius](Frobenius.lean) → [GenusZeroFrobeniusCriterion/ResidueNormPower](../GenusZeroFrobeniusCriterion/ResidueNormPower.lean) |
 | GenusZeroUniqueness | 1 | [CompositeValuation/RootsOfUnityResidues](RootsOfUnityResidues.lean) → [GenusZeroUniqueness/LiftFixingPlace](../GenusZeroUniqueness/LiftFixingPlace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

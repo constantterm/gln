@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Frobeni
 
 [IntegralModel/Main](Main.lean) → [FrobeniusModels/FromHypotheses](../../Assembly/FrobeniusModels/FromHypotheses.lean) → … 21 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L43) at line 43
+## Statement of `Ey_ne_zero_of_transcendental`
 
-~~~lean
-theorem polynomialInGeneratorsOffSupport_holds : PolynomialInGeneratorsOffSupport := by
-~~~
+In this directory, [IntegralModel.PrimitiveElement](PrimitiveElement.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PrimitiveElement.lean](PrimitiveElement.lean#L67) at line 67
+- $\lbrace y : K \rbrace$
 
-~~~lean
-theorem adjoin_top (h : MDb k y Fs th Fb) : Algebra.adjoin k⟮y⟯ {th} = ⊤ := by
-~~~
+- $( \mathsf{Fs} : \mathsf{Finset} \thinspace k )$
+
+- $( \mathsf{hT} : \mathsf{Transcendental} \thinspace k \thinspace y )$
+
+Here $\mathbf{N1}$ denotes `LinearFactorProduct`.
+
+The conclusion is
+
+$$
+\mathbf{N1}_{3} \thinspace y \thinspace \mathsf{Fs} \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Ey_ne_zero_of_transcendental
+    {y : K}
+    (Fs : Finset k)
+    (hT : Transcendental k y) :
+    LinearFactorProduct₃ y Fs ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ModelExistence"]
+    m1["PrimitiveElement"]
+    m2["Main"]
+    m3["ReductionKernel"]
+    m4["ReductionRange"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[FrobeniusModels.ModelExistence](../../Assembly/FrobeniusModels/ModelExistence.lean) · [IntegralModel.PrimitiveElement](PrimitiveElement.lean) · [IntegralModel.Main](Main.lean) · [TruncatedWittLifts.ReductionKernel](../../Algebra/TruncatedWittLifts/ReductionKernel.lean) · [TruncatedWittLifts.ReductionRange](../../Algebra/TruncatedWittLifts/ReductionRange.lean)
 
 ## Files here
 
@@ -57,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Algebra | 2 | [IntegralModel/PrimitiveElement](PrimitiveElement.lean) → [TruncatedWittLifts/ReductionKernel](../../Algebra/TruncatedWittLifts/ReductionKernel.lean) |
 | Assembly | 2 | [IntegralModel/Main](Main.lean) → [FrobeniusModels/FromHypotheses](../../Assembly/FrobeniusModels/FromHypotheses.lean) |
 | FormalGeometry | 1 | [IntegralModel/Main](Main.lean) → [WittLiftFunctoriality/IntegralElements](../../FormalGeometry/WittLiftFunctoriality/IntegralElements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

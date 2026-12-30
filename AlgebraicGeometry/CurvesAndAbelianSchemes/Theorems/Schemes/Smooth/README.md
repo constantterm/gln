@@ -16,17 +16,52 @@ One exit from this directory is [StalkRegular](StalkRegular.lean), imported by [
 
 [Smooth/StalkRegular](StalkRegular.lean) → [LineBundles/JacobianExistenceOfFiniteBySections](../../AbelianVarieties/LineBundles/JacobianExistenceOfFiniteBySections.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [StalkRegular.lean](StalkRegular.lean#L133) at line 133
+## Statement of `exists_nu_eq_and_theta_eq_zero`
 
-~~~lean
-theorem AlgebraicGeometry.Smooth.isRegularLocalRing_stalk
-~~~
+In this directory, [Smooth.DescentAlongSmoothSurjective](DescentAlongSmoothSurjective.lean#L1001) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StalkNormal.lean](StalkNormal.lean#L121) at line 121
+- $\lbrace w : ( Q . \mathsf{comp} \thinspace P ) . \mathsf{Ring} \rbrace$
 
-~~~lean
-theorem AlgebraicGeometry.Smooth.isDomain_and_isIntegrallyClosed_stalk {U S : Scheme.{u}} (f : U ⟶ S) [Smooth f]
-~~~
+- $( \mathsf{hw} : w \in P . \mathsf{ker} . \mathsf{map} \thinspace ( Q . \mathsf{toComp} \thinspace P ) . \mathsf{toAlgHom} \cdot ( Q . \mathsf{comp} \thinspace P ) . \mathsf{ker} )$
+
+The conclusion is
+
+$$
+\exists z , \mathsf{nu} \thinspace Q \thinspace P \thinspace z = w \land \mathsf{theta} \thinspace Q \thinspace P \thinspace z = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma exists_nu_eq_and_theta_eq_zero
+    {w : (Q.comp P).Ring}
+    (hw : w ∈ P.ker.map (Q.toComp P).toAlgHom * (Q.comp P).ker) :
+    ∃ z, nu Q P z = w ∧ theta Q P z = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["DescentAlong<br/>SmoothSurjective"]
+    m2["FaithfullyFlatDescent"]
+    m3["FiniteTypeApproximation"]
+    m4["JacobianQuotient<br/>RelativeDimension"]
+    m5["ComplexAnalysis"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [Smooth.DescentAlongSmoothSurjective](DescentAlongSmoothSurjective.lean) · [FinitelyGenerated.FaithfullyFlatDescent](../../Algebra/FinitelyGenerated/FaithfullyFlatDescent.lean) · [Flatness.FiniteTypeApproximation](../../Algebra/Flatness/FiniteTypeApproximation.lean) · [RelativeGroupLaw.JacobianQuotientRelativeDimension](../../AbelianVarieties/RelativeGroupLaw/JacobianQuotientRelativeDimension.lean) · [UnitaryShimuraVariety.ComplexAnalysis](../../../../../Functoriality/SmallRank/Statements/UnitaryShimuraVariety/ComplexAnalysis.lean)
 
 ## Files here
 
@@ -73,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reciprocity | 6 | [Smooth/StalkNormal](StalkNormal.lean) → [IwahoriModel/FiniteBirationalExtension](../../../../../Reciprocity/RegularWeight/ModuliSpaces/IwahoriModel/FiniteBirationalExtension.lean) |
 | PartialActions | 5 | [Smooth/StalkNormal](StalkNormal.lean) → [PartialActions/JacobianFixedPointOfAction](../PartialActions/JacobianFixedPointOfAction.lean) |
 | GeometricProperties | 3 | [Smooth/StalkRegular](StalkRegular.lean) → [GeometricProperties/IntegralOfSmoothConnected](../GeometricProperties/IntegralOfSmoothConnected.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

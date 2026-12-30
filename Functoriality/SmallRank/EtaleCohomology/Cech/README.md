@@ -16,17 +16,54 @@ One exit from this directory is [ExtraDegeneracy](ExtraDegeneracy.lean), importe
 
 [Cech/ExtraDegeneracy](ExtraDegeneracy.lean) → [AbelianVarieties/CechDescent](../../../../Results/AllFields/AbelianVarieties/CechDescent.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ExtraDegeneracy.lean](ExtraDegeneracy.lean#L1062) at line 1062
+## Statement of `geomPointMap_default`
 
-~~~lean
-theorem col_isCechExactQuasiCompactSep (hc : IsColimit c) (h : ∀ j, IsCechExactQuasiCompactSep (F.obj j)) : IsCechExactQuasiCompactSep c.pt := by
-~~~
+In this directory, [Cech.ExtraDegeneracy](ExtraDegeneracy.lean#L721) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CartanCriterion.lean](CartanCriterion.lean#L180) at line 180
+$$
+( T : \mathsf{SmallScheme}_{2} )
+$$
 
-~~~lean
-theorem IsCechExactQuasiCompactSep.acyc [IsQuasiCompactSeparated X] {F : Sh Λ X} (h : IsCechExactQuasiCompactSep F) (n : ℤ) (hn : 0 < n) :
-~~~
+- $( x : T )$
+
+The conclusion is
+
+$$
+\mathsf{geomPointMap} \thinspace T \thinspace x \thinspace \mathsf{default} = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma geomPointMap_default
+    (T : SmallScheme₂)
+    (x : T) :
+    geomPointMap T x default = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CechNerve"]
+    m1["ExtraDegeneracy"]
+    m2["EtaleSheaves"]
+    m3["FilteredColimitSections"]
+    m4["CartanCriterion"]
+    m5["GodementEmbedding"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Cech.CechNerve](CechNerve.lean) · [Cech.ExtraDegeneracy](ExtraDegeneracy.lean) · [Foundations.EtaleSheaves](../Foundations/EtaleSheaves.lean) · [Limits.FilteredColimitSections](../Limits/FilteredColimitSections.lean) · [Cech.CartanCriterion](CartanCriterion.lean) · [Cech.GodementEmbedding](GodementEmbedding.lean)
 
 ## Files here
 
@@ -61,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CompactHausdorffSpaces | 1 | [Cech/ExtraDegeneracy](ExtraDegeneracy.lean) → [CompactHausdorffSpaces/CartesianArrows](../CompactHausdorffSpaces/CartesianArrows.lean) |
 | Duality | 1 | [Cech/ExtraDegeneracy](ExtraDegeneracy.lean) → [Duality/ConstructibleSheavesPerfectPairings](../Duality/ConstructibleSheavesPerfectPairings.lean) |
 | HomologicalAlgebra | 1 | [Cech/ExtraDegeneracy](ExtraDegeneracy.lean) → [DerivedTensorProduct/Statements](../../HomologicalAlgebra/DerivedTensorProduct/Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [MarkedLineExtens
 
 [KummerTheory/Main](Main.lean) → [LineQuotient/IntegralValuations](../LineQuotient/IntegralValuations.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `ev_C_eq_algebraMap`
 
-~~~lean
-theorem character_eq_kummer_of_unramified : Kum_Cut := by
-~~~
+In this directory, [KummerTheory.RationalPowers](RationalPowers.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Hilbert90.lean](Hilbert90.lean#L19) at line 19
+- $( c : \mathsf{AA} \thinspace K \thinspace \Omega )$
 
-~~~lean
-theorem exists_kummer_element_hilbert90 {M : ℕ+} {ζ : Ω} (hζ : IsPrimitiveRoot ζ (M : ℕ)) {χ : (Ω ≃ₐ[RatFunc K] Ω) → ZMod (M : ℕ)}
-~~~
+The conclusion is
+
+$$
+\mathsf{ev} \thinspace K \thinspace \Omega \thinspace ( C \thinspace c ) = \mathsf{algebraMap} \thinspace ( \mathsf{AA} \thinspace K \thinspace \Omega ) \thinspace \Omega \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ev_C_eq_algebraMap
+    (c : AA K Ω) :
+    ev K Ω (C c) = algebraMap (AA K Ω) Ω c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalOrders"]
+    m1["RationalPowers"]
+    m2["Hilbert90"]
+    m3["ThreeCuspCrossed<br/>Homomorphism"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[KummerTheory.LocalOrders](LocalOrders.lean) · [KummerTheory.RationalPowers](RationalPowers.lean) · [KummerTheory.Hilbert90](Hilbert90.lean) · [WeightOneCharacters.ThreeCuspCrossedHomomorphism](../../PuncturedLine/WeightOneCharacters/ThreeCuspCrossedHomomorphism.lean)
 
 ## Files here
 
@@ -62,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PuncturedLine | 3 | [KummerTheory/Hilbert90](Hilbert90.lean) → [WeightOneCharacters/ThreeCuspCrossedHomomorphism](../../PuncturedLine/WeightOneCharacters/ThreeCuspCrossedHomomorphism.lean) |
 | LineQuotient | 2 | [KummerTheory/Main](Main.lean) → [LineQuotient/IntegralValuations](../LineQuotient/IntegralValuations.lean) |
 | Main.lean | 1 | [KummerTheory/Main](Main.lean) → [MarkedLineExtensions/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

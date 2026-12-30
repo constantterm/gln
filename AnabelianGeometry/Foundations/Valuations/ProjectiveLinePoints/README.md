@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Functio
 
 [ProjectiveLinePoints/Main](Main.lean) → [FunctionFieldHomomorphisms/LocalFromPullback](../../Assembly/FunctionFieldHomomorphisms/LocalFromPullback.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L14) at line 14
+## Statement of `inv_nonconstant`
 
-~~~lean
-theorem at_most_one_unhit_point : PadicSections.G.RatFuncUnpairedPointSubsingleton :=
-~~~
+In this directory, [ProjectiveLinePoints.Residues](Residues.lean#L139) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwoDistinctPoints.lean](TwoDistinctPoints.lean#L28) at line 28
+- $\lbrace h : E \rbrace$
 
-~~~lean
-theorem two_hits_over_distinct_points : TwoHitsOverDistinctPoints := by
-~~~
+- $( \mathsf{hc} : \forall c : k , h \ne \mathsf{algebraMap} \thinspace k \thinspace E \thinspace c )$
+
+The conclusion is
+
+$$
+\forall c : k , h^{-1} \ne \mathsf{algebraMap} \thinspace k \thinspace E \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inv_nonconstant
+    {h : E}
+    (hc : ∀ c : k, h ≠ algebraMap k E c) :
+    ∀ c : k, h⁻¹ ≠ algebraMap k E c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Residues"]
+    m1["Coordinate"]
+    m2["Main"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[ProjectiveLinePoints.Residues](Residues.lean) · [ProjectiveLinePoints.Coordinate](Coordinate.lean) · [ProjectiveLinePoints.Main](Main.lean)
 
 ## Files here
 
@@ -60,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [ProjectiveLinePoints/Main](Main.lean) → [FunctionFieldHomomorphisms/LocalFromPullback](../../Assembly/FunctionFieldHomomorphisms/LocalFromPullback.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [CoherentResidues](CoherentResidues.lean), impor
 
 [Periods/CoherentResidues](CoherentResidues.lean) → [UniformBounds/Main](../Main.lean) → [TeichmullerForms/Main](../../../AnabelianGeometry/TeichmullerForms/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [CoherentResidues.lean](CoherentResidues.lean#L108) at line 108
+## Statement of `coh`
 
-~~~lean
-theorem AbelianUniformBounds.P.zh : AbelianUniformBounds.CoherentResidueProperties := by
-~~~
+In this directory, [Periods.Frames](Frames.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basis.lean](Basis.lean#L6) at line 6
+- $( s : \mathbf{N1} . \mathsf{Gal} \thinspace K )$
 
-~~~lean
-theorem AbelianUniformBounds.P.per : AbelianUniformBounds.PeriodLatticeExistence := by
-~~~
+- $( i \thinspace j : \mathsf{Rank} \thinspace g )$
+
+Here $\mathbf{N1}$ denotes `AbelianVarietyPoints`, $\mathbf{N2}$ denotes `ProfiniteIntegerRing`.
+
+The conclusion is
+
+$$
+F . \mathsf{law} \thinspace s \thinspace i \thinspace j \in \mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coh
+    (s : AbelianVarietyPoints.Gal K)
+    (i j : Rank g) :
+    F.law s i j ∈ ProfiniteIntegerRing
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PeriodFrames"]
+    m1["Frames"]
+    m2["VarietiesToLattices"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Forms.PeriodFrames](../../EffectiveTheta/Forms/PeriodFrames.lean) · [Periods.Frames](Frames.lean) · [UniformBounds.VarietiesToLattices](../VarietiesToLattices.lean) · [UniformBounds.Main](../Main.lean)
 
 ## Files here
 
@@ -60,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 4 | [Periods/Basis](Basis.lean) → [UniformBounds/Main](../Main.lean) |
 | AnabelianGeometry | 1 | [Periods/CoherentResidues](CoherentResidues.lean) → [Galois/Profinite](../../../AnabelianGeometry/TeichmullerForms/Siegel/Galois/Profinite.lean) |
 | RelativeMain.lean | 1 | [Periods/CoherentResidues](CoherentResidues.lean) → [UniformBounds/RelativeMain](../RelativeMain.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

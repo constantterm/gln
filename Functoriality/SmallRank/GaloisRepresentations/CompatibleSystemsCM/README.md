@@ -16,17 +16,49 @@ One exit from this directory is [ResidualReducibility](ResidualReducibility.lean
 
 [CompatibleSystemsCM/ResidualReducibility](ResidualReducibility.lean) → [EndTheorems/Part03](../../Assembly/EndTheorems/Part03.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ResidualReducibility.lean](ResidualReducibility.lean#L361) at line 361
+## Statement of `eps_inv`
 
-~~~lean
-theorem sysAllOf (h : ModularityOverCMFields.WithoutGenericity.FontaineMazurCrystallineCMSplit) : CompatibleSystemModularity.SysAll := K.allOfM (sysOf' h) K.diagonal_characters_general K.borel_residuall…
-~~~
+In this directory, [CompatibleSystemsCM.HeckeCharacters](HeckeCharacters.lean#L250) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L131) at line 131
+- $( g : G )$
 
-~~~lean
-theorem frob_out (fk : FiniteDimensional ℚ k) (q : IsQuadraticExtensionFld k K) (hP : P.IsMaximal) (hu : Ine P ⊓ Gal k ≤ Gal K)
-~~~
+The conclusion is
+
+$$
+\mathsf{eps} \thinspace l \thinspace g^{-1} = ( \mathsf{eps} \thinspace l \thinspace g )^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eps_inv
+    (g : G) :
+    eps l g⁻¹ = (eps l g)⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["HeckeCharacters"]
+    m2["ReciprocityStatements"]
+    m3["FirstInequality"]
+    m4["ResidualReducibility"]
+    m5["BigImageDichotomy"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CompatibleSystemsCM.Defs](Defs.lean) · [CompatibleSystemsCM.HeckeCharacters](HeckeCharacters.lean) · [ArtinMap.ReciprocityStatements](../../ClassFieldTheory/ArtinMap/ReciprocityStatements.lean) · [Reciprocity.FirstInequality](../../ClassFieldTheory/Reciprocity/FirstInequality.lean) · [CompatibleSystemsCM.ResidualReducibility](ResidualReducibility.lean) · [CompatibleSystemsCM.BigImageDichotomy](BigImageDichotomy.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AbelianVarieties | 3 | [CompatibleSystemsCM/BigImageDichotomy](BigImageDichotomy.lean) → [PotentialRealMultiplication/HomomorphismOrigin](../../AbelianVarieties/PotentialRealMultiplication/HomomorphismOrigin.lean) |
 | Assembly | 1 | [CompatibleSystemsCM/ResidualReducibility](ResidualReducibility.lean) → [EndTheorems/Part03](../../Assembly/EndTheorems/Part03.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

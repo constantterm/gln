@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [ProPGrothendieck
 
 [KummerCharacters/Main](Main.lean) → [AbsoluteGenusZero/Assembly](../Assembly.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L100) at line 100
+## Statement of `isAlgebraic_iff_exists_algebraMap_eq`
 
-~~~lean
-theorem coordinateAutomorphismExtension_of_layersGenusZero (ly : LayersGenusZero) (a0 : A0) : CoordinateAutomorphismExtension := by
-~~~
+In this directory, [KummerCharacters.Conjugation](Conjugation.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Conjugation.lean](Conjugation.lean#L67) at line 67
+- $\lbrace z : F \rbrace$
 
-~~~lean
-theorem exists_continuous_conj_geometric [Algebra.IsAlgebraic M F] (γ : RingAut F) (m : ∀ z, γ z ∈ M ↔ z ∈ M) :
-~~~
+The conclusion is
+
+$$
+\mathsf{IsAlgebraic} \thinspace k \thinspace z \leftrightarrow \exists c , \mathsf{algebraMap} \thinspace k \thinspace F \thinspace c = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isAlgebraic_iff_exists_algebraMap_eq
+    {z : F} :
+    IsAlgebraic k z ↔ ∃ c, algebraMap k F c = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LevelMaps"]
+    m1["Conjugation"]
+    m2["Part02"]
+    m3["DescentSteps"]
+    m4["CuspInertia"]
+    m5["PlacesAndProPQuotient"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ProSigmaHomConjecture.LevelMaps](../../ProSigmaHomConjecture/LevelMaps.lean) · [KummerCharacters.Conjugation](Conjugation.lean) · [Part07.Part02](../../Part07/Part02.lean) · [AbsoluteGenusZero.DescentSteps](../DescentSteps.lean) · [KummerCharacters.CuspInertia](CuspInertia.lean) · [Tower.PlacesAndProPQuotient](../../FourPuncturedLine/Tower/PlacesAndProPQuotient.lean)
 
 ## Files here
 
@@ -57,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly.lean | 1 | [KummerCharacters/Main](Main.lean) → [AbsoluteGenusZero/Assembly](../Assembly.lean) |
 | FourPuncturedLine | 1 | [KummerCharacters/Conjugation](Conjugation.lean) → [Tower/PlacesAndProPQuotient](../../FourPuncturedLine/Tower/PlacesAndProPQuotient.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

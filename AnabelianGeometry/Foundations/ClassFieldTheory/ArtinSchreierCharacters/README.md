@@ -16,17 +16,47 @@ One exit from this directory is [Count](Count.lean), imported by [ClassFieldTheo
 
 [ArtinSchreierCharacters/Count](Count.lean) → [ExistenceTheorem/WithArtinSchreierCount](../ExistenceTheorem/WithArtinSchreierCount.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Count.lean](Count.lean#L23) at line 23
+## Statement of `artinSchreierCharacter_eq_one_iff`
 
-~~~lean
-theorem artinSchreierCountModConst_of (hR : ArtinReciprocityCharacters) : ArtinSchreierCountModConst := by
-~~~
+In this directory, [ArtinSchreierCharacters.GaloisCharacter](GaloisCharacter.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InConstants.lean](InConstants.lean#L13) at line 13
+- $( g : \mathsf{HE} . \mathsf{GK} \thinspace K )$
 
-~~~lean
-theorem as_kSet {K : Type} [Field K] (p : ℕ) [hp : Fact p.Prime] [CharP (HE.Cl K) p]
-~~~
+Here $\mathbf{N1}$ denotes `artinSchreierCharacter`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace \zeta \thinspace h \zeta \thinspace y \thinspace \mathsf{hy} \thinspace g = 1 \leftrightarrow g \thinspace y = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem artinSchreierCharacter_eq_one_iff
+    (g : HE.GK K) :
+    artinSchreierCharacter ζ hζ y hy g = 1 ↔ g y = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cocycle"]
+    m1["GaloisCharacter"]
+    m2["Count"]
+    m3["WithArtinSchreierCount"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ArtinSchreierCharacters.Cocycle](Cocycle.lean) · [ArtinSchreierCharacters.GaloisCharacter](GaloisCharacter.lean) · [ArtinSchreierCharacters.Count](Count.lean) · [ExistenceTheorem.WithArtinSchreierCount](../ExistenceTheorem/WithArtinSchreierCount.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ExistenceTheorem | 1 | [ArtinSchreierCharacters/Count](Count.lean) → [ExistenceTheorem/WithArtinSchreierCount](../ExistenceTheorem/WithArtinSchreierCount.lean) |
 | PPartGrowth | 1 | [ArtinSchreierCharacters/InConstants](InConstants.lean) → [PPartGrowth/Reduction](../PPartGrowth/Reduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

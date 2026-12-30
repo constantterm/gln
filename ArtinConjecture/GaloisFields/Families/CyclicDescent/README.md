@@ -16,17 +16,60 @@ One exit from this directory is [Approximants](Approximants.lean), imported by [
 
 [CyclicDescent/Approximants](Approximants.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Approximants.lean](Approximants.lean#L10) at line 10
+## Statement of `sr_sub`
 
-~~~lean
-theorem ArtinGalois.Fam.fixedComponentBaseChangeOfParts_holds : ArtinGalois.Fam.FixedComponentBaseChangeOfParts := by
-~~~
+In this directory, [CyclicDescent.PlaceTranslation](PlaceTranslation.lean#L68) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PartsStatement.lean](PartsStatement.lean#L12) at line 12
+- $( \mathsf{hA} : \mathbf{N1} \thinspace \Delta \thinspace A )$
 
-~~~lean
-def Hyp [CanP] : Prop := Up ∧ AutomorphicInputs ∧ CoefficientRingProperties ∧ WeightRingProperties ∧ FinOrderCharsZariskiDense ∧ FamilyThroughAnchorTheorems ∧ BaseChangeTowerProperties ∧ ArtinGalois.FA.…
-~~~
+- $( f : \mathsf{Fits} \thinspace \Delta \thinspace A \thinspace S )$
+
+- $\lbrace w : \mathsf{Place} \thinspace B . p \rbrace$
+
+- $( h : w \in \mathsf{ArtinGalois} . \mathsf{Fam} . \mathbf{N2} . \mathsf{SR} \thinspace D )$
+
+Here $\mathbf{N1}$ denotes `BelongsToGroundField`, $\mathbf{N2}$ denotes `FamilyThroughAnchor`.
+
+The conclusion is
+
+$$
+w \in S . \mathsf{pR}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sr_sub
+    (hA : BelongsToGroundField Δ A)
+    (f : Fits Δ A S)
+    {w : Place B.p}
+    (h : w ∈ ArtinGalois.Fam.FamilyThroughAnchor.SR D) :
+    w ∈ S.pR
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GeneratorAction"]
+    m1["PlaceTranslation"]
+    m2["TwoGroundFields"]
+    m3["Main"]
+    m4["Representatives"]
+    m5["MovingPrimes"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[CyclicDescent.GeneratorAction](GeneratorAction.lean) · [CyclicDescent.PlaceTranslation](PlaceTranslation.lean) · [GroundFieldChange.TwoGroundFields](../GroundFieldChange/TwoGroundFields.lean) · [CyclicDescent.Main](Main.lean) · [ToralPlaces.Representatives](../ToralPlaces/Representatives.lean) · [RamificationAndTwists.MovingPrimes](../RamificationAndTwists/MovingPrimes.lean)
 
 ## Files here
 
@@ -76,5 +119,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CyclicExtension | 2 | [CyclicDescent/PartsStatement](PartsStatement.lean) → [CyclicExtension/FixedComponentMain](../CyclicExtension/FixedComponentMain.lean) |
 | LargeCoefficients | 2 | [CyclicDescent/DescentStatements](DescentStatements.lean) → [LargeCoefficients/FiniteSubfield](../LargeCoefficients/FiniteSubfield.lean) |
 | SolubleLayers | 2 | [CyclicDescent/Approximants](Approximants.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

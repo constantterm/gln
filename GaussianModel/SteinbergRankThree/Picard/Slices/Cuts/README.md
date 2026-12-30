@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [Slices/Cover/Lan
 
 [Cuts/Main](Main.lean) → [Cover/LangtonFixedScale](../Cover/LangtonFixedScale.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `Low.exists_good`
 
-~~~lean
-theorem Pencils.exists_slices {T : Finset ((ι → ℕ) × S)} (h : ∀ s ∈ T, s.2 ∈ R.sec s.1) (r : ℕ) : ∃ D₀, ∀ b v D, D₀ ≤ D → Fits b v D →
-~~~
+In this directory, [Cuts.AngleBounds](AngleBounds.lean#L71) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GeneratedSubspaces.lean](GeneratedSubspaces.lean#L119) at line 119
+- $( h : H . \mathsf{Low} \thinspace a \thinspace t \thinspace B \thinspace \bot )$
 
-~~~lean
-theorem Pencils.exists_spans (R : Pencils ι S) : ∃ e, ∀ D (E : Graded R.sec D) [Complete E.L] M, (∀ a, E.bot a = ⊥) → E.Kills 0 (R.ϖ ^ M) → Spans E e := by
-~~~
+- $( l : t \le 1 )$
+
+- $( m : \theta \in \mathsf{Icc} \thinspace ( - 3 ) \thinspace 1 )$
+
+The conclusion is
+
+$$
+\exists F , H . \mathsf{Good} \thinspace F \land F \thinspace a = H . \mathsf{fill} \thinspace a \thinspace \theta \thinspace B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Low.exists_good
+    (h : H.Low a t B ⊥)
+    (l : t ≤ 1)
+    (m : θ ∈ Icc (-3) 1) :
+    ∃ F, H.Good F ∧ F a = H.fill a θ B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GoodFamilies"]
+    m1["AngleBounds"]
+    m2["SubmoduleHull"]
+    m3["SubquotientSlicing"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Cuts.GoodFamilies](GoodFamilies.lean) · [Cuts.AngleBounds](AngleBounds.lean) · [Cuts.SubmoduleHull](SubmoduleHull.lean) · [Cuts.SubquotientSlicing](SubquotientSlicing.lean)
 
 ## Files here
 
@@ -59,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Cover | 1 | [Cuts/Main](Main.lean) → [Cover/LangtonFixedScale](../Cover/LangtonFixedScale.lean) |
 | Heart | 1 | [Cuts/GeneratedSubspaces](GeneratedSubspaces.lean) → [Heights/PositiveAffineFunctions](../Heart/Heights/PositiveAffineFunctions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

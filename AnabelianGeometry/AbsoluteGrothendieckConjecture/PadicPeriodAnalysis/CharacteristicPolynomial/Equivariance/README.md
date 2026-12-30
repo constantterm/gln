@@ -16,17 +16,49 @@ One exit from this directory is [PolynomialShift](PolynomialShift.lean), importe
 
 [Equivariance/PolynomialShift](PolynomialShift.lean) → [CharacteristicPolynomial/Basic](../../../DifferentialModules/CharacteristicPolynomial/Basic.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PolynomialShift.lean](PolynomialShift.lean#L90) at line 90
+## Statement of `vectorGaussNorm_nonneg₃`
 
-~~~lean
-theorem charpolyShiftCongruence_thm : charpolyShiftCongruence := by
-~~~
+In this directory, [Equivariance.ShiftBound](ShiftBound.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DerivationTwist.lean](DerivationTwist.lean#L65) at line 65
+- $( w : \mathsf{Fin} \thinspace n \to \mathsf{MvPowerSeries} \thinspace ( \mathsf{Fin} \thinspace g ) \thinspace C^{\prime} )$
 
-~~~lean
-theorem charPolyBoundTheorem_of_shiftCongruence_of_shiftBound (hCD : charpolyApproxCompatibleRadii) (hSh : charpolyShiftCongruence) (hT : actionShiftNormBound) : charPolyBoundTheorem :=
-~~~
+Here $\mathbf{N1}$ denotes `vectorGaussNorm`.
+
+The conclusion is
+
+$$
+0 \le \mathbf{N1} \thinspace r \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem vectorGaussNorm_nonneg₃
+    (w : Fin n → MvPowerSeries (Fin g) C') :
+    0 ≤ vectorGaussNorm r w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DerivationTwist"]
+    m1["ShiftBound"]
+    m2["FromCoefficients"]
+    m3["FromIntermediateRadius"]
+    m4["FromShiftBound"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Equivariance.DerivationTwist](DerivationTwist.lean) · [Equivariance.ShiftBound](ShiftBound.lean) · [Assembly.FromCoefficients](../Assembly/FromCoefficients.lean) · [Assembly.FromIntermediateRadius](../Assembly/FromIntermediateRadius.lean) · [Assembly.FromShiftBound](../Assembly/FromShiftBound.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 5 | [Equivariance/DerivationTwist](DerivationTwist.lean) → [Assembly/FromShiftBound](../Assembly/FromShiftBound.lean) |
 | DifferentialModules | 1 | [Equivariance/PolynomialShift](PolynomialShift.lean) → [CharacteristicPolynomial/Basic](../../../DifferentialModules/CharacteristicPolynomial/Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

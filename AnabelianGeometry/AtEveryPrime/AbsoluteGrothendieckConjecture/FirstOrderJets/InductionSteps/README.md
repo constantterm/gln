@@ -16,17 +16,44 @@ One exit from this directory is [Bound](Bound.lean), imported by [InnerNilpotent
 
 [InductionSteps/Bound](Bound.lean) → [Transfer/NormBound](../../InnerNilpotentPart/Transfer/NormBound.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Bound.lean](Bound.lean#L11) at line 11
+## Statement of `st_small_atEveryPrime`
 
-~~~lean
-theorem augmentationQuotientBound_holds_atEveryPrime (p : ℕ) [Fact p.Prime] : AugmentationQuotientBoundAtEveryPrime p := by
-~~~
+In this directory, [InductionSteps.Main](Main.lean#L12) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L12) at line 12
+Here $\mathbf{N1}$ denotes `HomSmallOnLevelAtEveryPrime`.
 
-~~~lean
-theorem st_small_atEveryPrime : HomSmallOnLevelAtEveryPrime p := U.nrm_small_of_atEveryPrime p (MagnusCoordinates.magnusExpansion_holds₂ p)
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem st_small_atEveryPrime :
+    HomSmallOnLevelAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.FirstOrderJets.InductionSteps.Main"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>FirstOrderJets.InductionSteps.Main"]
+    m2["LatticeExpansion"]
+    m3["LipschitzFunctions"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[InductionSteps.Main](../../../../AbsoluteGrothendieckConjecture/FirstOrderJets/InductionSteps/Main.lean) · [InductionSteps.Main](Main.lean) · [Norm.LatticeExpansion](../PolynomialDifferences/Norm/LatticeExpansion.lean) · [CommutatorFunctionals.LipschitzFunctions](../../AllJets/CommutatorFunctionals/LipschitzFunctions.lean)
 
 ## Files here
 
@@ -56,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllJets | 2 | [InductionSteps/Main](Main.lean) → [CommutatorFunctionals/LipschitzFunctions](../../AllJets/CommutatorFunctionals/LipschitzFunctions.lean) |
 | InnerNilpotentPart | 1 | [InductionSteps/Bound](Bound.lean) → [Transfer/NormBound](../../InnerNilpotentPart/Transfer/NormBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,59 @@ One exit from this directory is [IntegralModel](IntegralModel.lean), imported by
 
 [PrincipalSeries/IntegralModel](IntegralModel.lean) → [SupercuspidalCongruences/PadicWeight](../SupercuspidalCongruences/PadicWeight.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IntegralModel.lean](IntegralModel.lean#L531) at line 531
+## Statement of `iw_eq_one_iff_prG_eq_one`
 
-~~~lean
-theorem ex_mu {H I : Type} [Group H] [Fintype I] [DecidableEq I] (τ : H →* Matrix I I ℂ) {d : ℕ} (e : Fin d ≃ I)
-~~~
+In this directory, [PrincipalSeries.IntegralModel](IntegralModel.lean#L156) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [QuasiCharacterParameters.lean](QuasiCharacterParameters.lean#L145) at line 145
+- $\lbrace w : \mathsf{Pl} \thinspace E \rbrace$
 
-~~~lean
-theorem mem_Ind (χ : BorelBlockIndex n → x.Kˣ →* ℂˣ)
-~~~
+- $( \psi : \mathsf{Spl} \thinspace B \thinspace n \thinspace w )$
+
+$$
+\lbrace g : \mathbf{N1}_{4} \thinspace B \thinspace C \rbrace
+$$
+
+Here $\mathbf{N1}$ denotes `FiniteAdelicUnitaryGroup`, $\mathbf{N2}$ denotes `splitPlaceProjection`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace C \thinspace \psi \thinspace g = 1 \leftrightarrow \mathsf{prG} \thinspace C \thinspace w \thinspace g = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem iw_eq_one_iff_prG_eq_one
+    {w : Pl E}
+    (ψ : Spl B n w)
+    {g : FiniteAdelicUnitaryGroup₄ B C} :
+    splitPlaceProjection C ψ g = 1 ↔ prG C w g = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["IntegralModel"]
+    m2["LocalDivision<br/>Ramification"]
+    m3["CompositeField"]
+    m4["PadicWeight"]
+    m5["CoefficientTransport"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.Lemmas](../../../../ForMathlib/Compatibility/Lemmas.lean) · [PrincipalSeries.IntegralModel](IntegralModel.lean) · [CentralSimpleAlgebras.LocalDivisionRamification](../../Algebra/CentralSimpleAlgebras/LocalDivisionRamification.lean) · [DefiniteUnitaryGroups.CompositeField](../../AutomorphicForms/DefiniteUnitaryGroups/CompositeField.lean) · [SupercuspidalCongruences.PadicWeight](../SupercuspidalCongruences/PadicWeight.lean) · [DefiniteUnitaryGroups.CoefficientTransport](../../AutomorphicForms/DefiniteUnitaryGroups/CoefficientTransport.lean)
 
 ## Files here
 
@@ -61,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DivisionAlgebraRepresentations | 1 | [PrincipalSeries/QuasiCharacterParameters](QuasiCharacterParameters.lean) → [DivisionAlgebraRepresentations/CharactersMatchingElements](../DivisionAlgebraRepresentations/CharactersMatchingElements.lean) |
 | GaloisRepresentations | 1 | [PrincipalSeries/QuasiCharacterParameters](QuasiCharacterParameters.lean) → [HarrisTrick/InducedTraces](../../GaloisRepresentations/HarrisTrick/InducedTraces.lean) |
 | LFunctions | 1 | [PrincipalSeries/QuasiCharacterParameters](QuasiCharacterParameters.lean) → [ClassConverseTheorem/SegmentMultiplicativity](../../LFunctions/ClassConverseTheorem/SegmentMultiplicativity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

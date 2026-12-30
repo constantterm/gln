@@ -16,17 +16,48 @@ One exit from this directory is [Existence](Existence.lean), imported by [Abelia
 
 [Variety/Existence](Existence.lean) → [UniformBounds/Main](../../UniformBounds/Main.lean) → [TeichmullerForms/Main](../../../AnabelianGeometry/TeichmullerForms/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L80) at line 80
+## Statement of `IsPeriod.mul_self`
 
-~~~lean
-theorem varietiesExist : VarietiesExist := by
-~~~
+In this directory, [Variety.PolarisationPeriods](PolarisationPeriods.lean#L120) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Nonvacuity.lean](Nonvacuity.lean#L8) at line 8
+- $\lbrace P : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace g ) \thinspace \kappa \thinspace \mathbb{C} \rbrace$
 
-~~~lean
-theorem exists_isExp {K : Fld} (X : AbVar K) (σ : K →+* ℂ) :
-~~~
+- $( h : \mathsf{IsPeriod} \thinspace P \thinspace j )$
+
+The conclusion is
+
+$$
+j \cdot j = - 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsPeriod.mul_self
+    {P : Matrix (Fin g) κ ℂ}
+    (h : IsPeriod P j) :
+    j * j = -1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PolarisationStatement"]
+    m1["PolarisationPeriods"]
+    m2["ConjugatePolarisation"]
+    m3["InvariantRiemannForm"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Variety.PolarisationStatement](PolarisationStatement.lean) · [Variety.PolarisationPeriods](PolarisationPeriods.lean) · [Forms.ConjugatePolarisation](../Forms/ConjugatePolarisation.lean) · [Periods.InvariantRiemannForm](../../UniformBounds/Periods/InvariantRiemannForm.lean)
 
 ## Files here
 
@@ -60,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Forms | 3 | [Variety/Nonvacuity](Nonvacuity.lean) → [Forms/PeriodFrames](../Forms/PeriodFrames.lean) |
 | UniformBounds | 3 | [Variety/Existence](Existence.lean) → [UniformBounds/Main](../../UniformBounds/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

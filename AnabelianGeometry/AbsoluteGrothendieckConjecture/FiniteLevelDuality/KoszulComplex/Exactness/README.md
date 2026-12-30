@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [Exactness/Main](Main.lean) → [FiniteLevelDuality/Main](../../Main.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L110) at line 110
+## Statement of `koszulComplex_end_mul_apply`
 
-~~~lean
-theorem koszul_kernel_degree_zero : KoszulKernelDegreeZero p := by
-~~~
+In this directory, [Exactness.Operators](Operators.lean#L31) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Operators.lean](Operators.lean#L129) at line 129
+- $( F \thinspace G : \mathsf{AddMonoid} . \mathsf{End} \thinspace ( \mathbf{N1} \thinspace p \thinspace t \thinspace k ) )$
 
-~~~lean
-lemma Dj_pi_of_ne {i j : Fin t} (hij : i ≠ j) :
-~~~
+- $( f : \mathbf{N1} \thinspace p \thinspace t \thinspace k )$
+
+Here $\mathbf{N1}$ denotes `KoszulMultiComplex`.
+
+The conclusion is
+
+$$
+( F \cdot G ) \thinspace f = F \thinspace ( G \thinspace f )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma koszulComplex_end_mul_apply
+    (F G : AddMonoid.End (KoszulMultiComplex p t k))
+    (f : KoszulMultiComplex p t k) :
+    (F * G) f = F (G f)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OneVariableContraction"]
+    m1["Operators"]
+    m2["Exactness.Main"]
+    m3["FiniteLevelDuality.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Exactness.OneVariableContraction](OneVariableContraction.lean) · [Exactness.Operators](Operators.lean) · [Exactness.Main](Main.lean) · [FiniteLevelDuality.Main](../../Main.lean)
 
 ## Files here
 
@@ -54,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Exactness/Main](Main.lean) → [FiniteLevelDuality/Main](../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

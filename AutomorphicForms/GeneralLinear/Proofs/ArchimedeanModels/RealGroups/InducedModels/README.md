@@ -16,11 +16,46 @@ One exit from this directory is [BlockAssembly](BlockAssembly.lean), imported by
 
 [InducedModels/BlockAssembly](BlockAssembly.lean) → [EveryPlace/Assembly](../../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [BlockAssembly.lean](BlockAssembly.lean#L8) at line 8
+## Statement of `main`
 
-~~~lean
-theorem main : GeneralLinearForms.ArchimedeanWhittakerIntegrals.ModulusCharacterKernelRules → St_blk → St_asm := by
-~~~
+In this directory, [InducedModels.BlockAssembly](BlockAssembly.lean#L8) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `GeneralLinearForms`, $\mathbf{N2}$ denotes `ArchimedeanWhittakerIntegrals`, $\mathbf{N3}$ denotes `ModulusCharacterKernelRules`, $\mathbf{N4}$ denotes `St_blk`, $\mathbf{N5}$ denotes `St_asm`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathbf{N2} . \mathbf{N3} \to \mathbf{N4} \to \mathbf{N5}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem main :
+    GeneralLinearForms.ArchimedeanWhittakerIntegrals.ModulusCharacterKernelRules → St_blk → St_asm
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ArchimedeanModels.<br/>BlockMatrices"]
+    m1["BlockAssembly"]
+    m2["Assembly"]
+    m3["ModelLemmas.<br/>BlockMatrices"]
+    m4["Dihedral"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ArchimedeanModels.BlockMatrices](../../../../ArchimedeanModels/BlockMatrices.lean) · [InducedModels.BlockAssembly](BlockAssembly.lean) · [EveryPlace.Assembly](../../../../EveryPlace/Assembly.lean) · [ModelLemmas.BlockMatrices](../ModelLemmas/BlockMatrices.lean) · [EigenvalueQuarter.Dihedral](../../../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean)
 
 ## Files here
 
@@ -45,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 1 | [InducedModels/BlockAssembly](BlockAssembly.lean) → [EveryPlace/Assembly](../../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,55 @@ One exit from this directory is [Part05/Part03](Part05/Part03.lean), imported by
 
 [Part05/Part03](Part05/Part03.lean) → [HodgeTateWeights/AbelianWeightsUnconditional](../../../ReciprocityLaw/HodgeTateWeights/AbelianWeightsUnconditional.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part05/Part03.lean](Part05/Part03.lean#L8) at line 8
+## Statement of `exists_galois_intertwining_ringAut`
 
-~~~lean
-theorem KC_holds : FreeCase.TorsionBasesCyclotomicTwist := by
-~~~
+In this subtree, [Part03.Part02](Part03/Part02.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part05/Part01.lean](Part05/Part01.lean#L20) at line 20
+- $( a : \mathsf{RingAut} \thinspace F )$
 
-~~~lean
-theorem model_aux_statement_holds₂ : PushforwardsExistTorsionCompatible := by
-~~~
+- $( h : \forall z \in C , a \thinspace z \in C^{\prime} )$
+
+- $( v : \mathsf{Ge} \thinspace C^{\prime} )$
+
+The conclusion is
+
+$$
+\exists u : \mathsf{Ge} \thinspace C , \forall z , v . 1 \thinspace ( a \thinspace z ) = a \thinspace ( u . 1 \thinspace z )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_galois_intertwining_ringAut
+    (a : RingAut F)
+    (h : ∀ z ∈ C, a z ∈ C')
+    (v : Ge C') :
+    ∃ u : Ge C, ∀ z, v.1 (a z) = a (u.1 z)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["Part02"]
+    m2["ConjugationExtension"]
+    m3["TransferAdditiveMap"]
+    m4["Part05.Part04"]
+    m5["Part03.Part04"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Part03.Statements](Part03/Statements.lean) · [Part03.Part02](Part03/Part02.lean) · [CoveringCorrespondences.ConjugationExtension](../../AbsoluteGenusZero/CoveringCorrespondences/ConjugationExtension.lean) · [CoveringCorrespondences.TransferAdditiveMap](../../AbsoluteGenusZero/CoveringCorrespondences/TransferAdditiveMap.lean) · [Part05.Part04](Part05/Part04.lean) · [Part03.Part04](Part03/Part04.lean)
 
 ## Subdirectories
 
@@ -61,5 +99,3 @@ theorem model_aux_statement_holds₂ : PushforwardsExistTorsionCompatible := by
 | ReciprocityLaw | 4 | [Part05/Part03](Part05/Part03.lean) → [HodgeTateWeights/AbelianWeightsUnconditional](../../../ReciprocityLaw/HodgeTateWeights/AbelianWeightsUnconditional.lean) |
 | Monodromy | 3 | [Part05/Part02](Part05/Part02.lean) → [Monodromy/Part01](../../Monodromy/Part01.lean) |
 | ProPReciprocityLaw | 1 | [Part05/Part03](Part05/Part03.lean) → [Weights/WeilLayersPureHodgeTate](../../../ProPReciprocityLaw/Eigenforms/Weights/WeilLayersPureHodgeTate.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

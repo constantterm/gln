@@ -16,17 +16,55 @@ One exit from this directory is [LocalAveraging](LocalAveraging.lean), imported 
 
 [LocalKernels/LocalAveraging](LocalAveraging.lean) → [EpsilonFactors/LocalEpsilon](../../../SolubleLayers/AutomorphicForms/EpsilonFactors/LocalEpsilon.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalAveraging.lean](LocalAveraging.lean#L13) at line 13
+## Statement of `split_place_mem_placesAbove`
 
-~~~lean
-def IsMirabolicInvariantSplit {G : Glob F k} (Q : QS G) (m r' : ℕ) (V : Set (Matrix (Fin (r' + 1)) (Fin (r' + 1)) Q.x.K))
-~~~
+In this directory, [LocalKernels.SliceLocalFactor](SliceLocalFactor.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalFormalSeries.lean](LocalFormalSeries.lean#L10) at line 10
+- $( g : \mathsf{GlobalChoices} \thinspace k )$
 
-~~~lean
-def HLocS2 : Prop := ArtinGalois.BaseChangeLemmaOfInputs.ForAllNumberFieldExtensions fun F k _ _ _ _ _ => ∀ (G : Glob F k) (Q : QS G) (m r' : ℕ) (ω : Q.x.Kˣ →* ℂˣ)
-~~~
+- $( v : ( \mathsf{places} \thinspace k ) . V )$
+
+- $( h : ( \mathsf{places} \thinspace k ) . \mathsf{split} \thinspace v )$
+
+Here $\mathbf{N1}$ denotes `AutomorphicHeckeAnalysis`, $\mathbf{N2}$ denotes `SliceRegularity`.
+
+The conclusion is
+
+$$
+( g . \mathsf{Qs} \thinspace v \thinspace h ) . w \in \mathsf{ArtinGalois} . \mathbf{N1} . \mathbf{N2} . \mathsf{PlacesAbove}_{4} \thinspace g \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem split_place_mem_placesAbove
+    (g : GlobalChoices k)
+    (v : (places k).V)
+    (h : (places k).split v) :
+    (g.Qs v h).w ∈ ArtinGalois.AutomorphicHeckeAnalysis.SliceRegularity.PlacesAbove₄ g v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SliceRegularity"]
+    m1["SliceLocalFactor"]
+    m2["LocallyConstant<br/>SlicePairing"]
+    m3["SpectralKernel"]
+    m4["SpectralKernel<br/>Conditional"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[LocalKernels.SliceRegularity](SliceRegularity.lean) · [LocalKernels.SliceLocalFactor](SliceLocalFactor.lean) · [LocalKernels.LocallyConstantSlicePairing](LocallyConstantSlicePairing.lean) · [LocalKernels.SpectralKernel](SpectralKernel.lean) · [LocalKernels.SpectralKernelConditional](SpectralKernelConditional.lean)
 
 ## Files here
 
@@ -85,5 +123,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 7 | [LocalKernels/LocalAveraging](LocalAveraging.lean) → [EpsilonFactors/LocalEpsilon](../../../SolubleLayers/AutomorphicForms/EpsilonFactors/LocalEpsilon.lean) |
 | AutomorphicForms | 4 | [LocalKernels/LocalMultiplicityOne](LocalMultiplicityOne.lean) → [LocalParameters/SatakeParameters](../../AutomorphicForms/LocalParameters/SatakeParameters.lean) |
 | HeckeAlgebras | 2 | [LocalKernels/TotalVariation](TotalVariation.lean) → [TotalVariation/MeasureTransport](../../HeckeAlgebras/TotalVariation/MeasureTransport.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

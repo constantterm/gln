@@ -16,17 +16,49 @@ One exit from this directory is [AnalyticVectors](AnalyticVectors.lean), importe
 
 [LocallyAnalytic/AnalyticVectors](AnalyticVectors.lean) → [HodgeTateWeights/SenFontaineTheory](../../../Reciprocity/AllWeights/PadicHodgeTheory/HodgeTateWeights/SenFontaineTheory.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [AnalyticVectors.lean](AnalyticVectors.lean#L199) at line 199
+## Statement of `period_mem_level₂`
 
-~~~lean
-theorem exists_nabla_span (cont : Continuous ρ) (inv : Q * Y = 1) (fix : ∀ h ∈ (chi p).ker, star ρ h Y = Y)
-~~~
+In this directory, [LocallyAnalytic.Taylor](Taylor.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Actions.lean](Actions.lean#L137) at line 137
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem exists_nabla [IsUltrametricDist W] (act : PadicAbsoluteGaloisGroup₃ p →* Module.End ℚ_[p] W)
-~~~
+The conclusion is
+
+$$
+\mathsf{tI} \thinspace p \in \mathsf{Lam} \thinspace p \thinspace ( n + 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem period_mem_level₂
+    (n : ℕ) :
+    tI p ∈ Lam p (n + 1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Actions"]
+    m1["Taylor"]
+    m2["OperatorBinomialSeries"]
+    m3["ThetaOnLevels"]
+    m4["FrobeniusTransport"]
+    m5["BasisExpansion"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocallyAnalytic.Actions](Actions.lean) · [LocallyAnalytic.Taylor](Taylor.lean) · [LocallyAnalytic.OperatorBinomialSeries](OperatorBinomialSeries.lean) · [LocallyAnalytic.ThetaOnLevels](ThetaOnLevels.lean) · [LocallyAnalytic.FrobeniusTransport](FrobeniusTransport.lean) · [LocallyAnalytic.BasisExpansion](BasisExpansion.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SenTheory | 6 | [LocallyAnalytic/FrobeniusTransport](FrobeniusTransport.lean) → [SenTheory/HighOrderPole](../SenTheory/HighOrderPole.lean) |
 | Reciprocity | 4 | [LocallyAnalytic/AnalyticVectors](AnalyticVectors.lean) → [HodgeTateWeights/SenFontaineTheory](../../../Reciprocity/AllWeights/PadicHodgeTheory/HodgeTateWeights/SenFontaineTheory.lean) |
 | PeriodRings | 3 | [LocallyAnalytic/CocycleExpansion](CocycleExpansion.lean) → [PeriodRings/TateVanishing](../PeriodRings/TateVanishing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

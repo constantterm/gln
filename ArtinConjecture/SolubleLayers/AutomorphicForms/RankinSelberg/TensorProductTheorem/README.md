@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [TensorProductTheorem/Main](Main.lean) → [Assembly/Part01](../../../LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L159) at line 159
+## Statement of `notMem_above`
 
-~~~lean
-theorem TransY_holds : ArtinGalois.AutomorphicHeckeAnalysis.TensorDecompositionPieces.TransY := by
-~~~
+In this directory, [TensorProductTheorem.Main](Main.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WhittakerModel.lean](WhittakerModel.lean#L71) at line 71
+- $\lbrace w \rbrace$
 
-~~~lean
-theorem inMod2_iff (g : GlobalChoices k) (m : IsFormOfMember τ f) (l : ∀ f, IsFormOfMember τ f → RamanujanSelberg.Link f π) (E₀) (W) :
-~~~
+The conclusion is
+
+$$
+w \notin \mathsf{above} \thinspace E_{0} \leftrightarrow \forall v \in E_{0} , w \ne v . 1 \land w \ne \mathsf{conjOf} \thinspace v . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem notMem_above
+    {w} :
+    w ∉ above E₀ ↔ ∀ v ∈ E₀, w ≠ v.1 ∧ w ≠ conjOf v.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SphericalFactors"]
+    m1["Main"]
+    m2["SumOfProducts"]
+    m3["WhittakerModel"]
+    m4["Part01"]
+    m5["DistinguishedPureTensor"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TensorProductTheorem.SphericalFactors](SphericalFactors.lean) · [TensorProductTheorem.Main](Main.lean) · [TensorProductTheorem.SumOfProducts](SumOfProducts.lean) · [TensorProductTheorem.WhittakerModel](WhittakerModel.lean) · [Assembly.Part01](../../../LinearMethod/Assembly/Part01.lean) · [Unramified.DistinguishedPureTensor](../Unramified/DistinguishedPureTensor.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LinearMethod | 1 | [TensorProductTheorem/Main](Main.lean) → [Assembly/Part01](../../../LinearMethod/Assembly/Part01.lean) |
 | Unramified | 1 | [TensorProductTheorem/Main](Main.lean) → [Unramified/DistinguishedPureTensor](../Unramified/DistinguishedPureTensor.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

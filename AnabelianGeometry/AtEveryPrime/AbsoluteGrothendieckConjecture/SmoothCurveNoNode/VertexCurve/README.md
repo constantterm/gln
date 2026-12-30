@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [VertexCurve/Main](Main.lean) → [SmoothCurveNoNode/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L75) at line 75
+## Statement of `inl_inj`
 
-~~~lean
-theorem vertex_curve_of_places_atEveryPrime (hP : ProPCurveIsomorphisms.Plc_Cut p) (hZ : ProPCurveIsomorphisms.Zen_Cut_atEveryPrime p) : Vtx_Cut_atEveryPrime p := by
-~~~
+In a related module on the import path, [NonsplitLocalTheorem.CrossedProducts](../../NonsplitLocalTheorem/CrossedProducts.lean#L133) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SubgroupTower.lean](SubgroupTower.lean#L82) at line 82
+- $\lbrace v \thinspace w : X . F \rbrace$
 
-~~~lean
-theorem subgroupActionTower_mv_atEveryPrime (h : closedSubgroupActionDataAtEveryPrime M E Φ) (d : X.F) (hd : ((semidirectKernelEquiv A.ρ1 d : (galoisSemidirectRight A.ρ1).ker) : galoisSemidirect A.ρ1) ∈ E)
-~~~
+Here $\mathbf{N1}$ denotes `GroupCrossedProductAtEveryPrime`.
+
+The conclusion is
+
+$$
+( \mathsf{inl} \thinspace v : \mathbf{N1} \thinspace A ) = \mathsf{inl} \thinspace w \leftrightarrow v = w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inl_inj
+    {v w : X.F} :
+    (inl v : GroupCrossedProductAtEveryPrime A) = inl w ↔ v = w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>NonsplitLocalTheorem.CrossedProducts"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>SmoothCurveNoNode.VertexCurve.SubgroupTower"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>SmoothCurveNoNode.VertexCurve.SubgroupTower"]
+    m3["Defs"]
+    m4["Main"]
+    m5["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.NonsplitLocalTheorem.CrossedProducts"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[NonsplitLocalTheorem.CrossedProducts](../../NonsplitLocalTheorem/CrossedProducts.lean) · [VertexCurve.SubgroupTower](SubgroupTower.lean) · [VertexCurve.SubgroupTower](../../../../AbsoluteGrothendieckConjecture/SmoothCurveNoNode/VertexCurve/SubgroupTower.lean) · [SmoothCurveNoNode.Defs](../Defs.lean) · [VertexCurve.Main](Main.lean) · [NonsplitLocalTheorem.CrossedProducts](../../../../AbsoluteGrothendieckConjecture/NonsplitLocalTheorem/CrossedProducts.lean)
 
 ## Files here
 
@@ -56,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [VertexCurve/Main](Main.lean) → [SmoothCurveNoNode/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

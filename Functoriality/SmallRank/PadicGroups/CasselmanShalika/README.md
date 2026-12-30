@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [CasselmanShalika/Main](Main.lean) → [GeneralLinearGroups/QuadraticExtensions](../../AutomorphicForms/GeneralLinearGroups/QuadraticExtensions.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L189) at line 189
+## Statement of `low_iff`
 
-~~~lean
-theorem casselman_shalika_symplectic : AutomorphicRepresentationsGL.Sp.CasselmanShalikaSymplecticFormula := fun F _ _ n v ψ 𝒲 hψ h W hW sp => by
-~~~
+In this directory, [CasselmanShalika.RankOneRelations](RankOneRelations.lean#L153) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RankOneRelations.lean](RankOneRelations.lean#L321) at line 321
+- $\lbrace l : \mathsf{Sp} \thinspace n \thinspace ( \mathsf{Fv} \thinspace F \thinspace v ) \rbrace$
 
-~~~lean
-theorem hecke [FiniteDimensional ℂ (fx π (IwahoriSubgroupSp v n))] (hW : IsWhittakerFunctionalSp π ψ Λ) (hψ : OddUnram v ψ)
-~~~
+The conclusion is
+
+$$
+l \in ( \mathsf{spD} \thinspace v \thinspace n ) . P \thinspace ( - \mathsf{wtB} \thinspace n ) \leftrightarrow \mathsf{Low} \thinspace l
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem low_iff
+    {l : Sp n (Fv F v)} :
+    l ∈ (spD v n).P (-wtB n) ↔ Low l
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RootSubgroups"]
+    m1["RankOneRelations"]
+    m2["Main02"]
+    m3["WeylCharacterFormula"]
+    m4["UnlinkedPrincipalSeries"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[CasselmanShalika.RootSubgroups](RootSubgroups.lean) · [CasselmanShalika.RankOneRelations](RankOneRelations.lean) · [CasselmanShalika.Main02](Main02.lean) · [CasselmanShalika.WeylCharacterFormula](WeylCharacterFormula.lean) · [Iwahori.UnlinkedPrincipalSeries](../Iwahori/UnlinkedPrincipalSeries.lean)
 
 ## Files here
 
@@ -86,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunctions | 3 | [CasselmanShalika/SplitTorusCharacter](SplitTorusCharacter.lean) → [SplitPlaceEntireness/BlockProduct](../../LFunctions/SplitPlaceEntireness/BlockProduct.lean) |
 | GindikinKarpelevich | 1 | [CasselmanShalika/FunctionBounds](FunctionBounds.lean) → [GindikinKarpelevich/CasselmanShalikaAverage](../GindikinKarpelevich/CasselmanShalikaAverage.lean) |
 | Iwahori | 1 | [CasselmanShalika/RankOneRelations](RankOneRelations.lean) → [Iwahori/UnlinkedPrincipalSeries](../Iwahori/UnlinkedPrincipalSeries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [ExtensionFieldPoints](ExtensionFieldPoints.lean
 
 [EllipticCurves/ExtensionFieldPoints](ExtensionFieldPoints.lean) → [EllipticCurves/Defs](../../Reciprocity/FontaineMazur/EllipticCurves/Defs.lean) → … 4 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [ExtensionFieldPoints.lean](ExtensionFieldPoints.lean#L144) at line 144
+## Statement of `mem_maximalIdeal_iff`
 
-~~~lean
-theorem E₀_eq_top (v : Valuation K Γ) [W.IsIntegral v.integer] (h : v W.Δ = 1) : E₀ W v = ⊤ := by
-~~~
+In this directory, [EllipticCurves.RamificationGroups](RamificationGroups.lean#L25) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IsogenyPointCount.lean](IsogenyPointCount.lean#L259) at line 259
+- $\lbrace b : B \rbrace$
 
-~~~lean
-theorem IsIsogeny.card_eq [Finite K] : Nat.card W.toAffine.Point = Nat.card W'.toAffine.Point := by
-~~~
+The conclusion is
+
+$$
+b \in \mathsf{maximalIdeal} \thinspace B \leftrightarrow w \thinspace b \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mem_maximalIdeal_iff
+    {b : B} :
+    b ∈ maximalIdeal B ↔ w b < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExtensionFieldPoints"]
+    m1["RamificationGroups"]
+    m2["TameConductor"]
+    m3["ValuationRing"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[EllipticCurves.ExtensionFieldPoints](ExtensionFieldPoints.lean) · [EllipticCurves.RamificationGroups](RamificationGroups.lean) · [EllipticCurves.TameConductor](TameConductor.lean) · [EllipticCurves.ValuationRing](../../Reciprocity/FontaineMazur/EllipticCurves/ValuationRing.lean)
 
 ## Files here
 
@@ -77,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Reciprocity | 8 | [EllipticCurves/DivisionField](DivisionField.lean) → [EllipticCurves/TateModule](../../Reciprocity/FontaineMazur/EllipticCurves/TateModule.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

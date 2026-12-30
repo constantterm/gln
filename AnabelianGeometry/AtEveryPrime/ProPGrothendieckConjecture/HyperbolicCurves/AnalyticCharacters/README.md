@@ -16,11 +16,44 @@ One exit from this directory is [Lemmas/Part06](Lemmas/Part06.lean), imported by
 
 [Lemmas/Part06](Lemmas/Part06.lean) → [InertiaAndFiniteOrbits/WeightOneOccurs](../../MarkedGroups/InertiaAndFiniteOrbits/WeightOneOccurs.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Lemmas/Part06.lean](Lemmas/Part06.lean#L13) at line 13
+## Statement of `tt_holds_atEveryPrime`
 
-~~~lean
-theorem tt_holds_atEveryPrime : TTAtEveryPrime := by
-~~~
+In this subtree, [Lemmas.Part06](Lemmas/Part06.lean#L13) gives the following theorem. Section variables and instances remain in scope.
+
+The conclusion is
+
+$$
+\mathsf{TTAtEveryPrime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tt_holds_atEveryPrime :
+    TTAtEveryPrime
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["AtEveryPrime.ProPGrothendieckConjecture.<br/>HyperbolicCurves.AnalyticCharacters.Lemmas.Part06"]
+    m2["Uniqueness"]
+    m3["AnabelianGeometry.ProPGrothendieckConjecture.<br/>HyperbolicCurves.AnalyticCharacters.Lemmas.Part06"]
+    m4["WeightOneOccurs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[HomologyCharacter.Main](../../../AbsoluteGrothendieckConjecture/HomologyCharacter/Main.lean) · [Lemmas.Part06](Lemmas/Part06.lean) · [SenOperator.Uniqueness](../../SurfaceGroupActions/SenTheory/SenOperator/Uniqueness.lean) · [Lemmas.Part06](../../../../ProPGrothendieckConjecture/HyperbolicCurves/AnalyticCharacters/Lemmas/Part06.lean) · [InertiaAndFiniteOrbits.WeightOneOccurs](../../MarkedGroups/InertiaAndFiniteOrbits/WeightOneOccurs.lean)
 
 ## Subdirectories
 
@@ -46,5 +79,3 @@ theorem tt_holds_atEveryPrime : TTAtEveryPrime := by
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MarkedGroups | 1 | [Lemmas/Part06](Lemmas/Part06.lean) → [InertiaAndFiniteOrbits/WeightOneOccurs](../../MarkedGroups/InertiaAndFiniteOrbits/WeightOneOccurs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

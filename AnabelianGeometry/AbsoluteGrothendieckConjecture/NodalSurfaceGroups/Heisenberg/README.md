@@ -16,17 +16,51 @@ One exit from this directory is [Marking](Marking.lean), imported by [AbsoluteGr
 
 [Heisenberg/Marking](Marking.lean) → [NodalSurfaceGroups/TreeAndCurves](../TreeAndCurves.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Marking.lean](Marking.lean#L43) at line 43
+## Statement of `heisenbergExp_one`
 
-~~~lean
-theorem mark_main : Mark_Cut p := by
-~~~
+In this directory, [Heisenberg.Group](Group.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FlagExponentHomology.lean](FlagExponentHomology.lean#L42) at line 42
+$$
+( a : \mathbf{N1}_{2} \thinspace p )
+$$
 
-~~~lean
-theorem link_main : Link_Cut p := by
-~~~
+Here $\mathbf{N1}$ denotes `PadicHeisenbergGroup`.
+
+The conclusion is
+
+$$
+\mathsf{hexp} \thinspace a \thinspace ( \mathsf{Multiplicative} . \mathsf{ofAdd} \thinspace 1 ) = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem heisenbergExp_one
+    (a : PadicHeisenbergGroup₂ p) :
+    hexp a (Multiplicative.ofAdd 1) = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TreeAndVertexCurves"]
+    m1["Group"]
+    m2["MaximalProcyclic<br/>Subgroups"]
+    m3["ProportionalForms"]
+    m4["Products"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[NodalCurves.TreeAndVertexCurves](../../NodalCurves/TreeAndVertexCurves.lean) · [Heisenberg.Group](Group.lean) · [NodalSurfaceGroups.MaximalProcyclicSubgroups](../MaximalProcyclicSubgroups.lean) · [SurfaceForm.ProportionalForms](../../OpenSubgroups/SurfaceForm/ProportionalForms.lean) · [Heisenberg.Products](Products.lean)
 
 ## Files here
 
@@ -63,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 2 | [Heisenberg/FlagExponentHomology](FlagExponentHomology.lean) → [Heisenberg/FlagExponentHomology](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/NodalSurfaceGroups/Heisenberg/FlagExponentHomology.lean) |
 | TreeAndCurves.lean | 2 | [Heisenberg/FlagExponentHomology](FlagExponentHomology.lean) → [NodalSurfaceGroups/TreeAndCurves](../TreeAndCurves.lean) |
 | ClosedSurfaceLevels | 1 | [Heisenberg/Marking](Marking.lean) → [GraphContraction/Marking](../../ClosedSurfaceLevels/GraphContraction/Marking.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

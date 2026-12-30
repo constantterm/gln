@@ -16,17 +16,49 @@ One exit from this directory is [HodgeTateWeightComparison](HodgeTateWeightCompa
 
 [AutomorphyLifting/HodgeTateWeightComparison](HodgeTateWeightComparison.lean) → [IsobaricEigensystems/RegularAlgebraicForm](../../../../ArtinConjecture/GaloisFields/AutomorphicForms/IsobaricEigensystems/RegularAlgebraicForm.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HodgeTateWeightComparison.lean](HodgeTateWeightComparison.lean#L654) at line 654
+## Statement of `conj_mem_F`
 
-~~~lean
-theorem liftPhiM (hP : NormFunctor.C.POneC) (h1 : NormFunctor.C.PreFld) (h2 : NormFunctor.C.FldUp) (h3 : NormFunctor.C.GrEx) (h5 : NormFunctor.C.AutWt)
-~~~
+In this directory, [AutomorphyLifting.CMFieldStatements](CMFieldStatements.lean#L794) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CMFieldStatements.lean](CMFieldStatements.lean#L1363) at line 1363
+- $\lbrace g : G \rbrace$
 
-~~~lean
-theorem trT_box (hBL : FramedDeformation.T.BoxLaw) {lo hi : ℤ} (hle : lo ≤ hi) : TrT (torBox l m lo hi) := by
-~~~
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace F \leftrightarrow c \cdot g \cdot c^{-1} \in \mathsf{Gal} \thinspace F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_mem_F
+    {g : G} :
+    g ∈ Gal F ↔ c * g * c⁻¹ ∈ Gal F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["CMFieldStatements"]
+    m2["EmbeddingsAndPlaces"]
+    m3["FrobeniusDensity"]
+    m4["HodgeTateWeight<br/>Comparison"]
+    m5["ComparisonPlaces"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [AutomorphyLifting.CMFieldStatements](CMFieldStatements.lean) · [DefiniteUnitaryGroups.EmbeddingsAndPlaces](../../../../Functoriality/SmallRank/AutomorphicForms/DefiniteUnitaryGroups/EmbeddingsAndPlaces.lean) · [WeightCongruences.FrobeniusDensity](../../../../Functoriality/SmallRank/AutomorphicForms/WeightCongruences/FrobeniusDensity.lean) · [AutomorphyLifting.HodgeTateWeightComparison](HodgeTateWeightComparison.lean) · [AutomorphyLifting.ComparisonPlaces](ComparisonPlaces.lean)
 
 ## Files here
 
@@ -69,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 6 | [AutomorphyLifting/EigensystemFrobeniusTraces](EigensystemFrobeniusTraces.lean) → [InitialPoint/LimitsOfSystems](../../Families/InitialPoint/LimitsOfSystems.lean) |
 | HeckeAlgebras | 5 | [AutomorphyLifting/CMFieldStatements](CMFieldStatements.lean) → [TaylorWilesLevel/LevelIdeal](../../HeckeAlgebras/TaylorWilesLevel/LevelIdeal.lean) |
 | PadicHodgeTheory | 5 | [AutomorphyLifting/HodgeTateWeightComparison](HodgeTateWeightComparison.lean) → [PotentiallyCrystalline/FiniteHodgeTateWeights](../../PadicHodgeTheory/PotentiallyCrystalline/FiniteHodgeTateWeights.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

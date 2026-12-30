@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [CupProductCoboundary/Main](Main.lean) → [TransportRankOne/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L26) at line 26
+## Statement of `coeff_zero_one_C_mul_X_mul`
 
-~~~lean
-theorem cupProductCoboundaryImplication_holds : CupProductCoboundaryReduction p := by
-~~~
+In this directory, [CupProductCoboundary.MatrixActionOnJets](MatrixActionOnJets.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EigenvalueShift.lean](EigenvalueShift.lean#L92) at line 92
+- $( b : \mathsf{CC} )$
 
-~~~lean
-theorem jetMap_expSeries_smul (y : CC) : ∀ w ∈ kernelEigensectionModule β0 T δ, oneJetMap T (es y • w) = oneJetMap T w := by
-~~~
+- $( f : \mathsf{PowerSeries} \thinspace \mathsf{CC} )$
+
+The conclusion is
+
+$$
+\mathsf{coeff} \thinspace 0 \thinspace ( C \thinspace b \cdot X \cdot f ) = 0 \land \mathsf{coeff} \thinspace 1 \thinspace ( C \thinspace b \cdot X \cdot f ) = b \cdot \mathsf{coeff} \thinspace 0 \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coeff_zero_one_C_mul_X_mul
+    (b : CC)
+    (f : PowerSeries CC) :
+    coeff 0 (C b * X * f) = 0 ∧ coeff 1 (C b * X * f) = b * coeff 0 f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConnectionJetMap"]
+    m1["MatrixActionOnJets"]
+    m2["JetsInKernel"]
+    m3["KernelOverSubfield"]
+    m4["MatrixCompression"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[CupProductCoboundary.ConnectionJetMap](ConnectionJetMap.lean) · [CupProductCoboundary.MatrixActionOnJets](MatrixActionOnJets.lean) · [CupProductCoboundary.JetsInKernel](JetsInKernel.lean) · [CupProductCoboundary.KernelOverSubfield](KernelOverSubfield.lean) · [CupProductCoboundary.MatrixCompression](MatrixCompression.lean)
 
 ## Files here
 
@@ -68,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 1 | [CupProductCoboundary/Main](Main.lean) → [CupProductCoboundary/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TransportRankOne/CupProductCoboundary/Main.lean) |
 | CompleteCurvesLocalTheorem | 1 | [CupProductCoboundary/Main](Main.lean) → [PeriodMapRank/EigenvectorSum](../../CompleteCurvesLocalTheorem/ClosedSurfaceGroups/PeriodMapRank/EigenvectorSum.lean) |
 | Main.lean | 1 | [CupProductCoboundary/Main](Main.lean) → [TransportRankOne/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

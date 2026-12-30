@@ -16,17 +16,45 @@ One exit from this directory is [Multiplicity/Ideals/SurfaceMultiplicities](Mult
 
 [Ideals/SurfaceMultiplicities](Multiplicity/Ideals/SurfaceMultiplicities.lean) → [Congruence/AlgebraicClasses](../Congruence/AlgebraicClasses.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Multiplicity/Ideals/SurfaceMultiplicities.lean](Multiplicity/Ideals/SurfaceMultiplicities.lean#L12) at line 12
+## Statement of `rk_le`
 
-~~~lean
-theorem nonempty_multiplicity (top : v.field = ⊤) : Nonempty (Multiplicity v.variety) := ⟨(v.whole top).multiplicity⟩
-~~~
+In this subtree, [Ideals.Monomials](Multiplicity/Ideals/Monomials.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Multiplicity/Main.lean](Multiplicity/Main.lean#L39) at line 39
+- $( s : \mathsf{Special} \thinspace j \thinspace c \thinspace A \thinspace Y )$
 
-~~~lean
-theorem Term.mult_le (fin : a.Finite V) (W : Whole V) (u : t.Uses V.const a) (v : t.Valid B y) (v' : t.Valid B' y') (c : ∀ p, (S p).Countable)
-~~~
+The conclusion is
+
+$$
+\mathsf{Cut} \thinspace j \thinspace c \thinspace A \thinspace Y \thinspace U \thinspace V \to \mathsf{rk} \thinspace U \le \mathsf{rk} \thinspace V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rk_le
+    (s : Special j c A Y) :
+    Cut j c A Y U V → rk U ≤ rk V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Independence"]
+    m1["Monomials"]
+    m2["Point"]
+    m3["RankSpecialisation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Sites.Independence](../../Foundations/Sites/Independence.lean) · [Ideals.Monomials](Multiplicity/Ideals/Monomials.lean) · [RichFields.Point](../../MaassForms/RichFields/Point.lean) · [Ideals.RankSpecialisation](Multiplicity/Ideals/RankSpecialisation.lean)
 
 ## Subdirectories
 
@@ -76,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Frobenius | 5 | [CellLists/RadiusBounds](CellLists/RadiusBounds.lean) → [Radius/Main](../Frobenius/Radius/Main.lean) |
 | AllRanks | 1 | [LoomisWhitney/GeneralSection](Multiplicity/LoomisWhitney/GeneralSection.lean) → [Sections/Division](../../AllRanks/Weight/Sections/Division.lean) |
 | Picard | 1 | [Sections/Relations](Multiplicity/Eigenvalues/Sections/Relations.lean) → [StableDimension/TupleHulls](../Picard/Modules/Flat/StableDimension/TupleHulls.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

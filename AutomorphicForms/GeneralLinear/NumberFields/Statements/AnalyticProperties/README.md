@@ -16,17 +16,47 @@ One exit from this directory is [Theorem](Theorem.lean), imported by [Statements
 
 [AnalyticProperties/Theorem](Theorem.lean) → [Complements/Theorem](../Complements/Theorem.lean) → [Newforms/Main](../../../../../Results/Clauses/AutomorphicForms/Newforms/Main.lean) → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Theorem.lean](Theorem.lean#L28) at line 28
+## Statement of `adjoint`
 
-~~~lean
-theorem group [Footing] (W : CommonWitness) (K : Type) [Field K] [NumberField K] (g : Good K) : Group Good W.L K := ⟨fun ε p _ v P h => by
-~~~
+In this directory, [AnalyticProperties.Poles](Poles.lean#L88) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L11) at line 11
+- $( \pi : \mathsf{CuspidalRep} \thinspace K )$
 
-~~~lean
-structure HasEquation {ι : Type} (Q : ι → ℝ) (β : ι → Multiset ℂ) (μ : Multiset ℂ) (N : ℝ) (ε : ℂ) : Prop where
-~~~
+Here $\mathbf{N1}$ denotes `isobaricPoleOrder`.
+
+The conclusion is
+
+$$
+\exists P : \mathsf{Isobaric} \thinspace K , \mathsf{tensorDual}_{2} \thinspace \pi = \mathsf{one} \thinspace K + P \land \forall u , P . \mathbf{N1} \thinspace u = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem adjoint
+    (π : CuspidalRep K) :
+    ∃ P : Isobaric K, tensorDual₂ π = one K + P ∧ ∀ u, P.isobaricPoleOrder u = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Poles"]
+    m2["Composition"]
+    m3["LowRank"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[AnalyticProperties.Statement](Statement.lean) · [AnalyticProperties.Poles](Poles.lean) · [RepresentationsGoodField.Composition](../RepresentationsGoodField/Composition.lean) · [AnalyticProperties.LowRank](LowRank.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Complements | 2 | [AnalyticProperties/Theorem](Theorem.lean) → [Complements/Theorem](../Complements/Theorem.lean) |
 | Parameters | 2 | [AnalyticProperties/LowRank](LowRank.lean) → [Parameters/Theorem](../Parameters/Theorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

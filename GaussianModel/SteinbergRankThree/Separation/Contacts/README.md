@@ -16,17 +16,47 @@ One exit from this directory is [RegularValues](RegularValues.lean), imported by
 
 [Contacts/RegularValues](RegularValues.lean) → [Place/Basic](../../GaussPoints/Place/Basic.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RegularValues.lean](RegularValues.lean#L111) at line 111
+## Statement of `regular_perm`
 
-~~~lean
-theorem exists_isValue (p : P) : ∃ x : Ω.Sub Unit → Ω.Sub Unit, v.IsValue x ∧ (∀ X, v.const X → x X = X) ∧
-~~~
+In this directory, [Contacts.RegularValues](RegularValues.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L17) at line 17
+- $( g )$
 
-~~~lean
-structure IsValue (x : Ω.Sub Unit → L.Sub Unit) : Prop where
-~~~
+The conclusion is
+
+$$
+X \in v . \mathsf{regular} \to \mathsf{perm} \thinspace g \thinspace X \in v . \mathsf{regular}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem regular_perm
+    (g) :
+    X ∈ v.regular → perm g X ∈ v.regular
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["RegularValues"]
+    m2["ExactPairs"]
+    m3["Basic"]
+    m4["NearlyGenericTubes"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Contacts.Defs](Defs.lean) · [Contacts.RegularValues](RegularValues.lean) · [Contacts.ExactPairs](ExactPairs.lean) · [Place.Basic](../../GaussPoints/Place/Basic.lean) · [CellLists.NearlyGenericTubes](../../GaussPoints/CellLists/NearlyGenericTubes.lean)
 
 ## Files here
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Orbit | 6 | [Contacts/Defs](Defs.lean) → [Orbit/Defs](../Orbit/Defs.lean) |
 | GaussPoints | 4 | [Contacts/RegularValues](RegularValues.lean) → [Place/Basic](../../GaussPoints/Place/Basic.lean) |
 | Tubes | 2 | [Contacts/Defs](Defs.lean) → [Tubes/Defs](../Tubes/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

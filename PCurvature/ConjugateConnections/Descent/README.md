@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [PCurvature/Conju
 
 [Descent/Main](Main.lean) → [ConjugateConnections/ConjugateMonodromy](../ConjugateMonodromy.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L84) at line 84
+## Statement of `exists_regular`
 
-~~~lean
-theorem Has.gauge {c G d} (h : Has S q c) (g : Sys.Gauge S T G d) : ∃ q', Has T q' c := by
-~~~
+In this directory, [Descent.Main](Main.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Equivalences.lean](Equivalences.lean#L102) at line 102
+- $\lbrace G \thinspace d \rbrace$
 
-~~~lean
-theorem exists_arithmetic {A} (h : Equivalent S.q (S.A ⊗ₖ (1 : Matrix ι ι ℂ[X])) q A)
-~~~
+- $( g : \mathsf{Sys} . \mathsf{Gauge} \thinspace S \thinspace T \thinspace G \thinspace d )$
+
+The conclusion is
+
+$$
+\exists G \thinspace d , \mathsf{Sys} . \mathsf{Gauge} \thinspace S \thinspace T \thinspace G \thinspace d \land d . \mathsf{eval} \thinspace 0 \ne 0 \land G . \mathsf{det} . \mathsf{eval} \thinspace 0 \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_regular
+    {G d}
+    (g : Sys.Gauge S T G d) :
+    ∃ G d, Sys.Gauge S T G d ∧ d.eval 0 ≠ 0 ∧ G.det.eval 0 ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Equivalences"]
+    m1["Main"]
+    m2["ConjugateMonodromy"]
+    m3["CommonNumberField"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Descent.Equivalences](Equivalences.lean) · [Descent.Main](Main.lean) · [ConjugateConnections.ConjugateMonodromy](../ConjugateMonodromy.lean) · [ConjugateConnections.CommonNumberField](../CommonNumberField.lean)
 
 ## Files here
 
@@ -53,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ConjugateMonodromy.lean | 1 | [Descent/Main](Main.lean) → [ConjugateConnections/ConjugateMonodromy](../ConjugateMonodromy.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

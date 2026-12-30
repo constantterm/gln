@@ -16,17 +16,48 @@ One exit from this directory is [InfinitelyManyValues](InfinitelyManyValues.lean
 
 [PicardFrobeniusEigenpart/InfinitelyManyValues](InfinitelyManyValues.lean) → [CyclotomicCharacter/Nonvanishing](../../../ProPGrothendieckConjecture/AbsoluteGenusZero/CyclotomicCharacter/Nonvanishing.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InfinitelyManyValues.lean](InfinitelyManyValues.lean#L178) at line 178
+## Statement of `at_add₂`
 
-~~~lean
-theorem pu_eq_zero_of_sum_inducedByPoint_eq_zero (hY0 : Y0) (hU0 : U0) (hU2 : U2) (hX2 : X2) (hT0 : T0) (hT1 : T1) (hE2 : E2) (hIz : H.PointMapFibreStatement)
-~~~
+In this directory, [PicardFrobeniusEigenpart.PointsOnComponent](PointsOnComponent.lean#L74) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CompositeAutomorphism.lean](CompositeAutomorphism.lean#L186) at line 186
+- $( x \thinspace y : C . Z \thinspace l )$
 
-~~~lean
-theorem push_push_sub_pow_smul_mem {l : ℕ} [Fact l.Prime] {Ω F : Type} [Field Ω] [Field F] [Algebra Ω F] (j : Ω →+* ℂ_[l])
-~~~
+- $( n : \mathbb{N} )$
+
+The conclusion is
+
+$$
+C . \mathsf{at} \thinspace ( x + y ) \thinspace n = C . \mathsf{at} \thinspace x \thinspace n + C . \mathsf{at} \thinspace y \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem at_add₂
+    (x y : C.Z l)
+    (n : ℕ) :
+    C.at (x + y) n = C.at x n + C.at y n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MapOfPoint"]
+    m1["PointsOnComponent"]
+    m2["Vanishing"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[PicardFrobeniusEigenpart.MapOfPoint](MapOfPoint.lean) · [PicardFrobeniusEigenpart.PointsOnComponent](PointsOnComponent.lean) · [PicardFrobeniusEigenpart.Vanishing](Vanishing.lean) · [PicardFrobeniusEigenpart.Main](Main.lean)
 
 ## Files here
 
@@ -64,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 2 | [PicardFrobeniusEigenpart/CoprimePullback](CoprimePullback.lean) → [CurveModels/Part11](../../Assembly/CurveModels/Part11.lean) |
 | ProPGrothendieckConjecture | 2 | [PicardFrobeniusEigenpart/InfinitelyManyValues](InfinitelyManyValues.lean) → [CyclotomicCharacter/Nonvanishing](../../../ProPGrothendieckConjecture/AbsoluteGenusZero/CyclotomicCharacter/Nonvanishing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

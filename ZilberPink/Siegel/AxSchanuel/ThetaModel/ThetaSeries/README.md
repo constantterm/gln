@@ -16,17 +16,47 @@ One exit from this directory is [LatticeExponentialSum](LatticeExponentialSum.le
 
 [ThetaSeries/LatticeExponentialSum](LatticeExponentialSum.lean) → [ThetaModel/ThetaSeries](../ThetaSeries.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LatticeExponentialSum.lean](LatticeExponentialSum.lean#L52) at line 52
+## Statement of `sym_add`
 
-~~~lean
-lemma summable_exp_neg_mul_abs {c : ℝ} (hc : 0 < c) :
-~~~
+In this directory, [ThetaSeries.SymmetricMatrix](SymmetricMatrix.lean#L19) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SymmetricMatrix.lean](SymmetricMatrix.lean#L56) at line 56
+- $( v \thinspace w : \mathbf{N1} \thinspace g )$
 
-~~~lean
-lemma dotProduct_mulVec_comm_of_isSymm {τ : Pt g} (hτ : τ.IsSymm) (x z : Fin g → ℂ) :
-~~~
+Here $\mathbf{N1}$ denotes `SymmetricCoordinateSpace`.
+
+The conclusion is
+
+$$
+\mathsf{sym} \thinspace ( v + w ) = \mathsf{sym} \thinspace v + \mathsf{sym} \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma sym_add
+    (v w : SymmetricCoordinateSpace g) :
+    sym (v + w) = sym v + sym w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["SymmetricMatrix"]
+    m2["ThetaSeries"]
+    m3["Moments"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[AxSchanuel.Defs](../../Defs.lean) · [ThetaSeries.SymmetricMatrix](SymmetricMatrix.lean) · [ThetaModel.ThetaSeries](../ThetaSeries.lean) · [ThetaDerivatives.Moments](../../../../SiegelEffective/ThetaDerivatives/Moments.lean)
 
 ## Files here
 
@@ -53,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SiegelEffective | 2 | [ThetaSeries/LatticeExponentialSum](LatticeExponentialSum.lean) → [ThetaDerivatives/Moments](../../../../SiegelEffective/ThetaDerivatives/Moments.lean) |
 | ThetaSeries.lean | 2 | [ThetaSeries/LatticeExponentialSum](LatticeExponentialSum.lean) → [ThetaModel/ThetaSeries](../ThetaSeries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

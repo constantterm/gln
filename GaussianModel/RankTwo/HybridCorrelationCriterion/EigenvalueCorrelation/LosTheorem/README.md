@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [HybridCorrelatio
 
 [LosTheorem/Main](Main.lean) → [EigenvalueCorrelation/Correlation](../Correlation.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L47) at line 47
+## Statement of `exists_tends`
 
-~~~lean
-theorem tendsto_norm {p} (m : p ∈ Submodule.span ℝ (pairs 𝒰 A)) : Tendsto (fun i => ‖p.2 i‖) 𝒰 (𝓝 ‖p.1‖) := by
-~~~
+In this directory, [LosTheorem.SubsheafTerms](SubsheafTerms.lean#L86) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SubsheafTerms.lean](SubsheafTerms.lean#L138) at line 138
+- $( \tau : S . \mathsf{Terms} \thinspace f \thinspace T \thinspace U )$
 
-~~~lean
-theorem map (h : Tends τ B Z) (τ' : S.Terms f' T' U') (e : ∀ i, (σ i).comp (f i) = f' i) (u : U.IsChange U' (.uprod 𝒰 σ)) (t : ∀ i, (T i).IsChange (T' i) (σ i)) :
-~~~
+- $( z : U . \mathsf{Fixed} \thinspace ( \mathsf{sys} \thinspace \top \thinspace Z ) )$
+
+The conclusion is
+
+$$
+\exists B , \mathsf{Tends} \thinspace \tau \thinspace B \thinspace Z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_tends
+    (τ : S.Terms f T U)
+    (z : U.Fixed (sys ⊤ Z)) :
+    ∃ B, Tends τ B Z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CountableSites"]
+    m1["SubsheafTerms"]
+    m2["Limits"]
+    m3["HullsDetermineHeights"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Smoothing.CountableSites](../../../../MaassForms/Congruence/Smoothing/CountableSites.lean) · [LosTheorem.SubsheafTerms](SubsheafTerms.lean) · [ClassCalculus.Limits](../../../BaseChange/ClassCalculus/Limits.lean) · [Slopes.HullsDetermineHeights](../../../BaseChange/Slopes/HullsDetermineHeights.lean) · [LosTheorem.Main](Main.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Correlation.lean | 1 | [LosTheorem/Main](Main.lean) → [EigenvalueCorrelation/Correlation](../Correlation.lean) |
 | SignComparison | 1 | [LosTheorem/Main](Main.lean) → [AlgebraicClasses/UltrapowerOrthogonality](../../../SignComparison/AlgebraicClasses/UltrapowerOrthogonality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

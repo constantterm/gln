@@ -16,17 +16,65 @@ One exit from this directory is [Retraction](Retraction.lean), imported by [Oper
 
 [GammaKernelRetraction/Retraction](Retraction.lean) → [GammaKernelAssembly/Main](../GammaKernelAssembly/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Retraction.lean](Retraction.lean#L16) at line 16
+## Statement of `sumExtend_inl`
 
-~~~lean
-theorem nodeRetract : ArtinAllFieldsProofs.GammaKernelAssembly.NodeRetract := nodeRetract_of nodeRetractW ArtinAllFieldsProofs.NullVectorPassage.nodePassage
-~~~
+In this directory, [GammaKernelRetraction.WittValuedRetraction](WittValuedRetraction.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PassageStatement.lean](PassageStatement.lean#L9) at line 9
+- $\lbrace \iota \thinspace K \thinspace V : \mathsf{Type} \rbrace$
 
-~~~lean
-def NullVectorPassageStatement : Prop := ∀ {p : ℕ} [Fact p.Prime] {Λ A B : Type} (D : Λ → A → Witt p) (D' : Λ → B → Witt p)
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $[ \mathsf{AddCommGroup} \thinspace V ]$
+
+- $[ \mathsf{Module} \thinspace K \thinspace V ]$
+
+- $\lbrace v : \iota \to V \rbrace$
+
+- $( \mathsf{hs} : \mathbf{N1} \thinspace K \thinspace v )$
+
+- $( i : \iota )$
+
+Here $\mathbf{N1}$ denotes `LinearIndependent`.
+
+The conclusion is
+
+$$
+\mathsf{Module} . \mathsf{Basis} . \mathsf{sumExtend} \thinspace \mathsf{hs} \thinspace ( \mathsf{Sum} . \mathsf{inl} \thinspace i ) = v \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sumExtend_inl
+    {ι K V : Type}
+    [Field K]
+    [AddCommGroup V]
+    [Module K V]
+    {v : ι → V}
+    (hs : LinearIndependent K v)
+    (i : ι) :
+    Module.Basis.sumExtend hs (Sum.inl i) = v i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WittValuedStatement"]
+    m1["WittValuedRetraction"]
+    m2["BasisExpansion"]
+    m3["Retraction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[GammaKernelRetraction.WittValuedStatement](WittValuedStatement.lean) · [GammaKernelRetraction.WittValuedRetraction](WittValuedRetraction.lean) · [GammaKernelRetraction.BasisExpansion](BasisExpansion.lean) · [GammaKernelRetraction.Retraction](Retraction.lean)
 
 ## Files here
 
@@ -59,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GammaKernelAssembly | 1 | [GammaKernelRetraction/Retraction](Retraction.lean) → [GammaKernelAssembly/Main](../GammaKernelAssembly/Main.lean) |
 | GammaKernelPassage | 1 | [GammaKernelRetraction/PassageStatement](PassageStatement.lean) → [GammaKernelPassage/Passage](../GammaKernelPassage/Passage.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

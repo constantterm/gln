@@ -16,17 +16,42 @@ One exit from this directory is [BasicWeights](BasicWeights.lean), imported by [
 
 [ClassicalForms/BasicWeights](BasicWeights.lean) → [Assembly/AuxiliaryHeckeAlgebra](../../../SolubleLayers/LinearMethod/Assembly/AuxiliaryHeckeAlgebra.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BasicWeights.lean](BasicWeights.lean#L6) at line 6
+## Statement of `ArtinGalois.ZZ1.formExN_holds`
 
-~~~lean
-theorem ArtinGalois.ZZ.datumFormWeightsOfExtra_holds : ArtinGalois.ZZ.DatumFormWeightsOfExtra := by
-~~~
+In this directory, [ClassicalForms.FiniteOrderCharacter](FiniteOrderCharacter.lean#L30) gives the following theorem. Section variables and instances remain in scope.
 
-From [FiniteOrderCharacter.lean](FiniteOrderCharacter.lean#L30) at line 30
+The conclusion is
 
-~~~lean
-theorem ArtinGalois.ZZ1.formExN_holds : ArtinGalois.ZZ1.FormExN := by
-~~~
+$$
+\mathsf{ArtinGalois} . \mathsf{ZZ1} . \mathsf{FormExN}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ArtinGalois.ZZ1.formExN_holds :
+    ArtinGalois.ZZ1.FormExN
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InfinitesimalCharacter"]
+    m1["FiniteOrderCharacter"]
+    m2["ClassicalForms"]
+    m3["AuxiliaryHeckeAlgebra"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ClassicalForms.InfinitesimalCharacter](InfinitesimalCharacter.lean) · [ClassicalForms.FiniteOrderCharacter](FiniteOrderCharacter.lean) · [AuxiliaryFamily.ClassicalForms](../../Statements/AuxiliaryFamily/ClassicalForms.lean) · [Assembly.AuxiliaryHeckeAlgebra](../../../SolubleLayers/LinearMethod/Assembly/AuxiliaryHeckeAlgebra.lean)
 
 ## Files here
 
@@ -56,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 2 | [ClassicalForms/BasicWeights](BasicWeights.lean) → [Assembly/AuxiliaryHeckeAlgebra](../../../SolubleLayers/LinearMethod/Assembly/AuxiliaryHeckeAlgebra.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

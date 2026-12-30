@@ -16,11 +16,48 @@ One exit from this directory is [Counting](Counting.lean), imported by [Effectiv
 
 [MostPrimes/Counting](Counting.lean) → [Representatives/Transfer](../../../NumberFields/Effective/Representatives/Transfer.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Counting.lean](Counting.lean#L70) at line 70
+## Statement of `half_le_log`
 
-~~~lean
-theorem exists_prime_blocks (S : Finset ℕ) (hS : ∀ P ∈ S, P.Prime) {T L : ℝ} (hT : 0 ≤ T) (hL : 0 ≤ L)
-~~~
+In this directory, [MostPrimes.Counting](Counting.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace P : \mathbb{N} \rbrace$
+
+- $( \mathsf{hP} : P . \mathsf{Prime} )$
+
+The conclusion is
+
+$$
+( 1 / 2 : \mathbb{R} ) \le \mathsf{Real} . \mathsf{log} \thinspace P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem half_le_log
+    {P : ℕ}
+    (hP : P.Prime) :
+    (1 / 2 : ℝ) ≤ Real.log P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Counting"]
+    m1["Transfer"]
+    m2["LevelDefs"]
+    m3["MostPrimes"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[MostPrimes.Counting](Counting.lean) · [Representatives.Transfer](../../../NumberFields/Effective/Representatives/Transfer.lean) · [ScaleStructure.LevelDefs](../../../NumberFields/Effective/ScaleStructure/LevelDefs.lean) · [Variables.MostPrimes](../Variables/MostPrimes.lean)
 
 ## Files here
 
@@ -38,5 +75,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | NumberFields | 2 | [MostPrimes/Counting](Counting.lean) → [Representatives/Transfer](../../../NumberFields/Effective/Representatives/Transfer.lean) |
 | Variables | 1 | [MostPrimes/Counting](Counting.lean) → [Variables/MostPrimes](../Variables/MostPrimes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

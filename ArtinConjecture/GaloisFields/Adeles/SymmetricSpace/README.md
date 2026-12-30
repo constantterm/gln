@@ -16,17 +16,42 @@ One exit from this directory is [SplitSurjectivity](SplitSurjectivity.lean), imp
 
 [SymmetricSpace/SplitSurjectivity](SplitSurjectivity.lean) → [KirillovProduct/Main](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/KirillovProduct/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SplitSurjectivity.lean](SplitSurjectivity.lean#L5) at line 5
+## Statement of `conj_localInclusion_one_snd_conjOf`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.SplitWeightDensity.surjS_holds : ArtinGalois.AutomorphicHeckeAnalysis.SplitWeightDensity.SplitComponentSurjective := by
-~~~
+In this directory, [SymmetricSpace.ConjugateComponent](ConjugateComponent.lean#L26) gives the following theorem. Section variables and instances remain in scope.
 
-From [NormOne.lean](NormOne.lean#L66) at line 66
+The conclusion is
 
-~~~lean
-theorem key' (hw : conjOf w ≠ w) : (ConjugateComponentMatrix c w y).map c * ConjugateComponentMatrix c w y = 1 := by
-~~~
+$$
+( c \thinspace ( d \thinspace w \thinspace 1 ) ) . 2 \thinspace ( \mathsf{conjOf} \thinspace w ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_localInclusion_one_snd_conjOf :
+    (c (d w 1)).2 (conjOf w) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SingleSupport"]
+    m1["ConjugateComponent"]
+    m2["NormOne"]
+    m3["SplitSurjectivity"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SymmetricSpace.SingleSupport](SingleSupport.lean) · [SymmetricSpace.ConjugateComponent](ConjugateComponent.lean) · [SymmetricSpace.NormOne](NormOne.lean) · [SymmetricSpace.SplitSurjectivity](SplitSurjectivity.lean)
 
 ## Files here
 
@@ -55,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [SymmetricSpace/SplitSurjectivity](SplitSurjectivity.lean) → [KirillovProduct/Main](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/KirillovProduct/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [WeightOneForms](WeightOneForms.lean), imported 
 
 [Existence/WeightOneForms](WeightOneForms.lean) → [NonsplitClasses/WeightOneFormsKey](../../HomologyCharacter/ClosedSurfaceGroups/NonsplitClasses/WeightOneFormsKey.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [WeightOneForms.lean](WeightOneForms.lean#L77) at line 77
+## Statement of `exists_ne_zero_mem_Hw_top_one_atEveryPrime`
 
-~~~lean
-theorem exists_arithmeticWeightOneForm_eq_atEveryPrime (M : ModAtEveryPrime X) (hF : M.IsFull) {ψ : M.V → ℂ_[p]} (hψh : isContinuousHomToCp p M.V ψ)
-~~~
+In this directory, [Existence.WeightOneOccurs](WeightOneOccurs.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeightBases.lean](WeightBases.lean#L15) at line 15
+- $( B : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem exists_action_of_full_atEveryPrime (hp : 2 ≤ p) (hT : TateTwistNoInvariantsAtEveryPrime p) (hAct : isJointlyContinuousAction p H0 F ρ) (hG1 : openSubgroupHomologyHodgeTate p H0 F ρ) (hW : OnlyWe…
-~~~
+Here $\mathbf{N1}$ denotes `BaseAtEveryPrime`.
+
+The conclusion is
+
+$$
+\exists \varphi \in \mathsf{HomsOfWeight}_{2} \thinspace p \thinspace B . \rho \thinspace \top \thinspace 1 , \varphi \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ne_zero_mem_Hw_top_one_atEveryPrime
+    (B : BaseAtEveryPrime p) :
+    ∃ φ ∈ HomsOfWeight₂ p B.ρ ⊤ 1, φ ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TateVanishing"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>ClosedSurfaceGroups.Existence.WeightOneOccurs"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>ClosedSurfaceGroups.Existence.WeightOneOccurs"]
+    m3["JetStatements"]
+    m4["Existence.FullModule"]
+    m5["SenOperator.FullModule"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[WeightOneOccurrence.TateVanishing](../../OpenGroupSplitting/WeightOneOccurrence/TateVanishing.lean) · [Existence.WeightOneOccurs](WeightOneOccurs.lean) · [Existence.WeightOneOccurs](../../../../AbsoluteGrothendieckConjecture/ClosedSurfaceGroups/Existence/WeightOneOccurs.lean) · [ClosedSurfaceGroups.JetStatements](../JetStatements.lean) · [Existence.FullModule](FullModule.lean) · [SenOperator.FullModule](../../ClosedGroupsModuloCusps/SenOperator/FullModule.lean)
 
 ## Files here
 
@@ -64,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FromExistence.lean | 1 | [Existence/Main](Main.lean) → [ClosedSurfaceGroups/FromExistence](../FromExistence.lean) |
 | HomologyCharacter | 1 | [Existence/WeightOneForms](WeightOneForms.lean) → [NonsplitClasses/WeightOneFormsKey](../../HomologyCharacter/ClosedSurfaceGroups/NonsplitClasses/WeightOneFormsKey.lean) |
 | NonsplitCompleteCurves | 1 | [Existence/WeightOneForms](WeightOneForms.lean) → [Notation/Part01](../../NonsplitCompleteCurves/CrossedProductTowers/Notation/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

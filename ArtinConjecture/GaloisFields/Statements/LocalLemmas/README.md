@@ -16,17 +16,49 @@ One exit from this directory is [JacquetModules](JacquetModules.lean), imported 
 
 [LocalLemmas/JacquetModules](JacquetModules.lean) → [JacquetLifting/Main](../../PadicGroups/JacquetLifting/Main.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [JacquetModules.lean](JacquetModules.lean#L12) at line 12
+## Statement of `lt_iff`
 
-~~~lean
-def NO (i : ℕ) : Subgroup (GL (Fin n) x.K) :=
-~~~
+In a related module on the import path, [OrdinaryPart.ParabolicMatrices](../../HeckeAlgebras/OrdinaryPart/ParabolicMatrices.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PrincipalSeriesPairs.lean](PrincipalSeriesPairs.lean#L8) at line 8
+- $\lbrace a : \mathsf{Fin} \thinspace ( m + 1 ) \rbrace$
 
-~~~lean
-def PrincipalSeriesEigenspaceNeZero : Prop := ∀ (a : LocalCorrespondence.ArtinMapFamily) (ε : LocalCorrespondence.EpsilonFactorFunction) (r : LocalCorrespondence.Rec), LocalCorrespondence.IsLocalLanglan…
-~~~
+The conclusion is
+
+$$
+a . \mathsf{val} \lt m \leftrightarrow a \ne \mathsf{LastIndex}_{4} \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lt_iff
+    {a : Fin (m + 1)} :
+    a.val < m ↔ a ≠ LastIndex₄ m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PrincipalSeriesPairs"]
+    m1["ParabolicMatrices"]
+    m2["JacquetModuleHypotheses"]
+    m3["Main"]
+    m4["PairsOccur"]
+    m5["CharacterSumParameters"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[LocalLemmas.PrincipalSeriesPairs](PrincipalSeriesPairs.lean) · [OrdinaryPart.ParabolicMatrices](../../HeckeAlgebras/OrdinaryPart/ParabolicMatrices.lean) · [LocalLemmas.JacquetModuleHypotheses](JacquetModuleHypotheses.lean) · [CuspidalCohomology.Main](../CuspidalCohomology/Main.lean) · [PrincipalSeriesSupport.PairsOccur](../../PadicGroups/PrincipalSeriesSupport/PairsOccur.lean) · [OrdinaryPart.CharacterSumParameters](../../HeckeAlgebras/OrdinaryPart/CharacterSumParameters.lean)
 
 ## Files here
 
@@ -57,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 3 | [LocalLemmas/JacquetModules](JacquetModules.lean) → [CohomologyComparison/OperatorsOnLineDefs](../../Families/CohomologyComparison/OperatorsOnLineDefs.lean) |
 | FamilyHypotheses | 2 | [LocalLemmas/JacquetModules](JacquetModules.lean) → [FamilyHypotheses/HypothesisReductions](../FamilyHypotheses/HypothesisReductions.lean) |
 | GaloisRepresentations | 2 | [LocalLemmas/JacquetModuleHypotheses](JacquetModuleHypotheses.lean) → [WeilDeligne/Semisimplicity](../../GaloisRepresentations/WeilDeligne/Semisimplicity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [AutomorphicRealisation](AutomorphicRealisation.
 
 [Constituents/AutomorphicRealisation](AutomorphicRealisation.lean) → [NonSemisimple/Main](../NonSemisimple/Main.lean) → [Results/Main](../../Main.lean) → [Results/All](../../All.lean)
 
-From [AutomorphicRealisation.lean](AutomorphicRealisation.lean#L50) at line 50
+## Statement of `trace_iff`
 
-~~~lean
-theorem st_support : St_support := fun a ε rec L F _ _ s m σ => by
-~~~
+In this directory, [Constituents.JordanHolderFactors](JordanHolderFactors.lean#L92) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LanglandsLemma.lean](LanglandsLemma.lean#L67) at line 67
+- $\lbrace M \rbrace$
 
-~~~lean
-theorem st_constituent : St_factor → St_constituent := by
-~~~
+The conclusion is
+
+$$
+( \forall g , ( \rho \thinspace g ) . \mathsf{val} . \mathsf{trace} = \mathsf{total} \thinspace M \thinspace g ) \leftrightarrow \mathsf{factors} \thinspace \rho = M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem trace_iff
+    {M} :
+    (∀ g, (ρ g).val.trace = total M g) ↔ factors ρ = M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IsobaricReciprocity.<br/>BrauerNesbitt"]
+    m1["JordanHolderFactors"]
+    m2["SubquotientCharpoly"]
+    m3["Constituents.<br/>BrauerNesbitt"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[IsobaricReciprocity.BrauerNesbitt](../../Clauses/AutomorphicForms/IsobaricReciprocity/BrauerNesbitt.lean) · [Constituents.JordanHolderFactors](JordanHolderFactors.lean) · [ProperMotives.SubquotientCharpoly](../ProperMotives/SubquotientCharpoly.lean) · [Constituents.BrauerNesbitt](BrauerNesbitt.lean)
 
 ## Files here
 
@@ -82,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | OpenVarieties | 8 | [Constituents/BoundsOverNumberField](BoundsOverNumberField.lean) → [OpenVarieties/WeightsAndConstituents](../OpenVarieties/WeightsAndConstituents.lean) |
 | NonSemisimple | 5 | [Constituents/AutomorphicRealisation](AutomorphicRealisation.lean) → [NonSemisimple/Main](../NonSemisimple/Main.lean) |
 | FiniteOrderAutomorphisms | 2 | [Constituents/Companions](Companions.lean) → [FiniteOrderAutomorphisms/IsotypicParts](../FiniteOrderAutomorphisms/IsotypicParts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

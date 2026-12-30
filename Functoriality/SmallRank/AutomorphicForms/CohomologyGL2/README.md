@@ -16,17 +16,49 @@ One exit from this directory is [Statements](Statements.lean), imported by [Numb
 
 [CohomologyGL2/Statements](Statements.lean) → [CMFields/CMChainDegree](../../NumberFields/CMFields/CMChainDegree.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L223) at line 223
+## Statement of `conj_hermitianPairing`
 
-~~~lean
-theorem eis3Of_holds₂ : Eis3Of := by
-~~~
+In this directory, [CohomologyGL2.Main](Main.lean#L327) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ThreeTermRecurrence.lean](ThreeTermRecurrence.lean#L1030) at line 1030
+- $( u \thinspace v : \mathsf{Finset} \thinspace \iota \to \mathbb{C} )$
 
-~~~lean
-theorem nonEisensteinHarmonicEigenvector_of_ph (hP : CodifferentialOrthogonal.CompactEigenclassPairingStatement) : NonEisensteinHarmonicEigenvector := CuspidalClassReduction.nonEisensteinHarmonicEigenve…
-~~~
+The conclusion is
+
+$$
+\mathsf{conj} \thinspace ( \mathsf{pr2} \thinspace u \thinspace v ) = \mathsf{pr2} \thinspace v \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_hermitianPairing
+    (u v : Finset ι → ℂ) :
+    conj (pr2 u v) = pr2 v u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["Main"]
+    m2["ThreeTermRecurrence"]
+    m3["GaloisRepresentations"]
+    m4["CoefficientSystem"]
+    m5["LevelCommutativeAlgebra"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CohomologyGL2.Statements](Statements.lean) · [CohomologyGL2.Main](Main.lean) · [CohomologyGL2.ThreeTermRecurrence](ThreeTermRecurrence.lean) · [UnitaryGroups.GaloisRepresentations](../../Assembly/UnitaryGroups/GaloisRepresentations.lean) · [ComplexPlace.CoefficientSystem](../../../../Reciprocity/RegularWeight/RealGroups/ComplexPlace/CoefficientSystem.lean) · [LiftingOverCMFields.LevelCommutativeAlgebra](../../GaloisRepresentations/LiftingOverCMFields/LevelCommutativeAlgebra.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinConjecture | 3 | [CohomologyGL2/ThreeTermRecurrence](ThreeTermRecurrence.lean) → [HarmonicCochains/ClassMap](../../../../ArtinConjecture/GaloisFields/AutomorphicForms/HarmonicCochains/ClassMap.lean) |
 | Reciprocity | 3 | [CohomologyGL2/Main](Main.lean) → [ComplexPlace/CoefficientSystem](../../../../Reciprocity/RegularWeight/RealGroups/ComplexPlace/CoefficientSystem.lean) |
 | GL2Eisenstein | 2 | [CohomologyGL2/ThreeTermRecurrence](ThreeTermRecurrence.lean) → [GL2Eisenstein/AdelicHeight](../GL2Eisenstein/AdelicHeight.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

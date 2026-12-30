@@ -16,17 +16,51 @@ One exit from this directory is [FieldAtPlace](FieldAtPlace.lean), imported by [
 
 [Place/FieldAtPlace](FieldAtPlace.lean) → [Labels/Main](../../Labels/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FieldAtPlace.lean](FieldAtPlace.lean#L104) at line 104
+## Statement of `ellDiv_map`
 
-~~~lean
-theorem ae_rk_map_hat {α β : Type} [Finite α] [Finite β] (f : Mat α β) (X : L.Sub α) :
-~~~
+In this directory, [Place.Defs](Defs.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DeepPoint.lean](DeepPoint.lean#L50) at line 50
+- $\lbrace L^{\prime} : \mathsf{Lin} \rbrace$
 
-~~~lean
-theorem IsDeep.exists_deep
-~~~
+- $[ \mathsf{World} \thinspace L^{\prime} ]$
+
+- $( \varphi : \mathsf{Ext} \thinspace L \thinspace L^{\prime} )$
+
+The conclusion is
+
+$$
+\mathsf{ellDiv} \thinspace ( W . \mathsf{map} \thinspace \varphi ) = \varphi . \mathsf{div} \thinspace ( \mathsf{ellDiv} \thinspace W )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ellDiv_map
+    {L' : Lin}
+    [World L']
+    (φ : Ext L L') :
+    ellDiv (W.map φ) = φ.div (ellDiv W)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DeepReduction"]
+    m1["Defs"]
+    m2["PrimePowers"]
+    m3["Padic"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Adic.DeepReduction](../DeepReduction.lean) · [Place.Defs](Defs.lean) · [ValuedLimits.PrimePowers](../../../RankTwo/Foundations/ValuedLimits/PrimePowers.lean) · [Place.Padic](Padic.lean)
 
 ## Files here
 
@@ -64,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SteinbergForms | 4 | [Place/FieldAtPlace](FieldAtPlace.lean) → [GroundFields/Limit](../../../SteinbergForms/AbsoluteConstants/GroundFields/Limit.lean) |
 | Labels | 2 | [Place/FieldAtPlace](FieldAtPlace.lean) → [Labels/Main](../../Labels/Main.lean) |
 | Line | 1 | [Place/Ultraproduct](Ultraproduct.lean) → [SmallSubfields/Compactness](../../Line/SmallSubfields/Compactness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

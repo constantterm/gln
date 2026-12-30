@@ -16,17 +16,47 @@ One exit from this directory is [Statement](Statement.lean), imported by [Result
 
 [ReciprocityLaw/Statement](Statement.lean) → [Results/Definitions](../../Results/Definitions.lean) → [Results/All](../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L44) at line 44
+## Statement of `conj_mem_part`
 
-~~~lean
-structure Reciprocity : Prop where
-~~~
+In this subtree, [Prym.Basic](Prym/Basic.lean#L317) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L34) at line 34
+- $( \mathsf{he} : \mathsf{conj} \thinspace e \thinspace \theta = \theta )$
 
-~~~lean
-theorem bothCasesOccur : BothCasesOccur :=
-~~~
+The conclusion is
+
+$$
+\forall l \in \mathsf{part} \thinspace \theta , \mathsf{conj} \thinspace e \thinspace l \in \mathsf{part} \thinspace \theta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_mem_part
+    (he : conj e θ = θ) :
+    ∀ l ∈ part θ, conj e l ∈ part θ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Words"]
+    m1["Basic"]
+    m2["PartBasis"]
+    m3["WeightZero"]
+    m4["JoinLayers"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Prym.Words](Prym/Words.lean) · [Prym.Basic](Prym/Basic.lean) · [Prym.PartBasis](Prym/PartBasis.lean) · [VanishingCycles.WeightZero](Degeneration/VanishingCycles/WeightZero.lean) · [Prym.JoinLayers](Prym/JoinLayers.lean)
 
 ## Subdirectories
 
@@ -104,5 +134,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TeichmullerForms | 17 | [ReciprocityLaw/ComplementsMain](ComplementsMain.lean) → [Complements/ParametersMain](../TeichmullerForms/Complements/ParametersMain.lean) |
 | Results | 14 | [ReciprocityLaw/ComplementsMain](ComplementsMain.lean) → [Results/Main](../../Results/Main.lean) |
 | SectionConjecture | 8 | [Layers/MochizukiHomTheorem](Layers/MochizukiHomTheorem.lean) → [Statement/Main](../SectionConjecture/Statement/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

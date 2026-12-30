@@ -16,17 +16,49 @@ One exit from this directory is [Complements/Theorem](Complements/Theorem.lean),
 
 [Complements/Theorem](Complements/Theorem.lean) → [Newforms/Main](../../../../Results/Clauses/AutomorphicForms/Newforms/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Complements/Theorem.lean](Complements/Theorem.lean#L35) at line 35
+## Statement of `lawIn_iff`
 
-~~~lean
-theorem final₂' : (∀ (F : Type) [Field F] [NumberField F], Good F) → Result ∧ AllFieldsComplements := fun g => theorem_and_complements_of_transfers (transfers_iff.2 g)
-~~~
+In this subtree, [SatoTate.Theorem](SatoTate/Theorem.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Complements/Statement.lean](Complements/Statement.lean#L23) at line 23
+- $\lbrace \Gamma \rbrace$
 
-~~~lean
-structure UnconditionalComplements : Prop where
-~~~
+The conclusion is
+
+$$
+\mathsf{LawIn} \thinspace n \thinspace \alpha \thinspace \Gamma \leftrightarrow \mathsf{ST} . \mathsf{LawIn} \thinspace n \thinspace \alpha \thinspace \Gamma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lawIn_iff
+    {Γ} :
+    LawIn n α Γ ↔ ST.LawIn n α Γ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Components"]
+    m1["SatoTate.Theorem"]
+    m2["RankTwoEigenform"]
+    m3["Statement"]
+    m4["Complements.Theorem"]
+    m5["ArchimedeanUniqueness"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SatoTate.Components](SatoTate/Components.lean) · [SatoTate.Theorem](SatoTate/Theorem.lean) · [SatoTate.RankTwoEigenform](SatoTate/RankTwoEigenform.lean) · [SatoTate.Statement](SatoTate/Statement.lean) · [Complements.Theorem](Complements/Theorem.lean) · [Parameters.ArchimedeanUniqueness](Parameters/ArchimedeanUniqueness.lean)
 
 ## Subdirectories
 
@@ -74,5 +106,3 @@ structure UnconditionalComplements : Prop where
 | LFunctions | 10 | [AllNumberFields/FromPotentialAutomorphy](AllNumberFields/FromPotentialAutomorphy.lean) → [GodementJacquet/Theorem](../LFunctions/GodementJacquet/Theorem.lean) |
 | GaloisRepresentations | 8 | [AllNumberFields/PartialFromTransfers](AllNumberFields/PartialFromTransfers.lean) → [LanglandsGroupLocalParameters/Main](../GaloisRepresentations/LanglandsGroupLocalParameters/Main.lean) |
 | Motives | 3 | [AllNumberFields/FromTransfers](AllNumberFields/FromTransfers.lean) → [BettiHodgeNumbers/Conclusion](../Motives/BettiHodgeNumbers/Conclusion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [AbstractNet](AbstractNet.lean), imported by [To
 
 [InvariantNets/AbstractNet](AbstractNet.lean) → [InvariantFans/PolyhedralFanOnRays](../InvariantFans/PolyhedralFanOnRays.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AbstractNet.lean](AbstractNet.lean#L5) at line 5
+## Statement of `hd_symm₂`
 
-~~~lean
-theorem ArtinGalois.TFanR.netAbs_holds : ArtinGalois.TFanR.NetAbs := by
-~~~
+In this directory, [InvariantNets.CompactBalls](CompactBalls.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CompactBalls.lean](CompactBalls.lean#L94) at line 94
+- $( \Omega : \mathsf{Set} \thinspace E )$
 
-~~~lean
-theorem ArtinGalois.TFanR.coneDistBallCompact_holds : ArtinGalois.TFanR.ConeDistBallCompact := by
-~~~
+- $( x \thinspace y : E )$
+
+The conclusion is
+
+$$
+\mathsf{hd} \thinspace \Omega \thinspace y \thinspace x = \mathsf{hd} \thinspace \Omega \thinspace x \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hd_symm₂
+    (Ω : Set E)
+    (x y : E) :
+    hd Ω y x = hd Ω x y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UpperRatio"]
+    m1["CompactBalls"]
+    m2["PolyhedralFanOnRays"]
+    m3["Nondegeneracy"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[InvariantNets.UpperRatio](UpperRatio.lean) · [InvariantNets.CompactBalls](CompactBalls.lean) · [InvariantFans.PolyhedralFanOnRays](../InvariantFans/PolyhedralFanOnRays.lean) · [PoincareDuality.Nondegeneracy](../PoincareDuality/Nondegeneracy.lean)
 
 ## Files here
 
@@ -59,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | InvariantFans | 5 | [InvariantNets/AbstractNet](AbstractNet.lean) → [InvariantFans/PolyhedralFanOnRays](../InvariantFans/PolyhedralFanOnRays.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

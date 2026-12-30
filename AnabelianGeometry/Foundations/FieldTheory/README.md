@@ -16,17 +16,47 @@ One exit from this directory is [Ultraproduct/Defs](Ultraproduct/Defs.lean), imp
 
 [Ultraproduct/Defs](Ultraproduct/Defs.lean) → [Shafarevich/IsomorphicReductions](../Curves/Shafarevich/IsomorphicReductions.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Ultraproduct/Defs.lean](Ultraproduct/Defs.lean#L55) at line 55
+## Statement of `HhpSumsKey_p`
 
-~~~lean
-theorem piMap_null : eventuallyZeroIdeal U k ≤ (eventuallyZeroIdeal U L).comap (piMap (k := k) (L := L)) := by
-~~~
+In this subtree, [CharacterSums.CharacterSumVanishesKey](CharacterSums/CharacterSumVanishesKey.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AutomorphismRestriction/Main.lean](AutomorphismRestriction/Main.lean#L61) at line 61
+- $( h \zeta : \mathbf{N1} \thinspace \zeta \thinspace p )$
 
-~~~lean
-theorem towerPairFourthStep_of : TowerPairFourthStep := by
-~~~
+Here $\mathbf{N1}$ denotes `IsPrimitiveRoot`.
+
+The conclusion is
+
+$$
+\exists e : \mathsf{PP} , ( p : \mathsf{PP} ) = ( \zeta - 1 ) \cdot e
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem HhpSumsKey_p
+    (hζ : IsPrimitiveRoot ζ p) :
+    ∃ e : PP, (p : PP) = (ζ - 1) * e
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SecondOrderExpansion"]
+    m1["CharacterSumVanishesKey"]
+    m2["SumResidue"]
+    m3["GaussSum<br/>NondivisibilityKey"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CharacterSums.SecondOrderExpansion](CharacterSums/SecondOrderExpansion.lean) · [CharacterSums.CharacterSumVanishesKey](CharacterSums/CharacterSumVanishesKey.lean) · [CharacterSums.SumResidue](CharacterSums/SumResidue.lean) · [CharacterSums.GaussSumNondivisibilityKey](CharacterSums/GaussSumNondivisibilityKey.lean)
 
 ## Subdirectories
 
@@ -136,5 +166,3 @@ theorem towerPairFourthStep_of : TowerPairFourthStep := by
 | Valuations | 90 | [FrobeniusLimit/FinitelyManyZeros](FrobeniusLimit/FinitelyManyZeros.lean) → [ValuationSubrings/Integrality](../Valuations/ValuationSubrings/Integrality.lean) |
 | AbelianVarieties | 68 | [AutomorphismExtension/Main02](AutomorphismExtension/Main02.lean) → [LevelImages/Main](../AbelianVarieties/LevelImages/Main.lean) |
 | Assembly | 65 | [AutomorphismRestriction/Main](AutomorphismRestriction/Main.lean) → [Implications/Part07](../Assembly/Implications/Part07.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

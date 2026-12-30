@@ -16,17 +16,57 @@ One exit from this directory is [AffineNeighbourhood](AffineNeighbourhood.lean),
 
 [WeilRestriction/AffineNeighbourhood](AffineNeighbourhood.lean) → [Jacobians/GaloisDescent](../../../../../AnabelianGeometry/SectionConjecture/Jacobians/GaloisDescent.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AffineNeighbourhood.lean](AffineNeighbourhood.lean#L15) at line 15
+## Statement of `bundle`
 
-~~~lean
-theorem affine : StAffine := by
-~~~
+In this directory, [WeilRestriction.GaloisDescent](GaloisDescent.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaloisDescent.lean](GaloisDescent.lean#L56) at line 56
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem descend : StDescend := by
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $( A : \mathsf{AbelianVariety} \thinspace K )$
+
+Here $\mathbf{N1}$ denotes `AbelianSchemePropertyBundle`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace K \thinspace A . X . \mathsf{hom}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bundle
+    {K : Type}
+    [Field K]
+    (A : AbelianVariety K) :
+    AbelianSchemePropertyBundle K A.X.hom
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GroupLaws"]
+    m1["WeilRestriction.<br/>GaloisDescent"]
+    m2["JacobianPointed<br/>MorphismIsHomomorphism"]
+    m3["Endomorphisms.<br/>GaloisDescent"]
+    m4["Main"]
+    m5["Jacobians.GaloisDescent"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GroupSchemes.GroupLaws](../../../../../Results/Clauses/AbelianVarieties/GroupSchemes/GroupLaws.lean) · [WeilRestriction.GaloisDescent](GaloisDescent.lean) · [Rigidity.JacobianPointedMorphismIsHomomorphism](../../../../../AlgebraicGeometry/CurvesAndAbelianSchemes/Theorems/AbelianVarieties/Rigidity/JacobianPointedMorphismIsHomomorphism.lean) · [Endomorphisms.GaloisDescent](../../../../../Results/Clauses/AbelianVarieties/Endomorphisms/GaloisDescent.lean) · [WeilRestriction.Main](Main.lean) · [Jacobians.GaloisDescent](../../../../../AnabelianGeometry/SectionConjecture/Jacobians/GaloisDescent.lean)
 
 ## Files here
 
@@ -62,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AnabelianGeometry | 3 | [WeilRestriction/AffineNeighbourhood](AffineNeighbourhood.lean) → [Jacobians/GaloisDescent](../../../../../AnabelianGeometry/SectionConjecture/Jacobians/GaloisDescent.lean) |
 | Assembly | 1 | [WeilRestriction/Main](Main.lean) → [MainTheorems/OfFirstHypotheses](../../Assembly/MainTheorems/OfFirstHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

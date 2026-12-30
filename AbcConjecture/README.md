@@ -18,17 +18,57 @@ One exit from this directory is [NumberFields/AllDegrees/Vojta/ExplicitBounds/St
 
 [ExplicitBounds/Statement](NumberFields/AllDegrees/Vojta/ExplicitBounds/Statement.lean) → [CanonicalLifts/VojtaGaussMap](../Motives/AbelianVarieties/ClassicalResults/Heights/CanonicalLifts/VojtaGaussMap.lean) → … 2 modules … → [Results/Main](../Results/Main.lean) → [Results/All](../Results/All.lean)
 
-From [NumberFields/AllDegrees/Vojta/ExplicitBounds/Statement.lean](NumberFields/AllDegrees/Vojta/ExplicitBounds/Statement.lean#L11) at line 11
+### Which parameters are uniform?
 
-~~~lean
-def FramesWith : Prop :=
-~~~
+The [binary form stage](NumberFields/BinaryForm/Statement.lean#L11) takes a root certificate, size hypotheses and a bound $k$. For every prime $p$ above that bound and each choice of local data and nonnegative weights, it asks for an exponent vector. Writing $B$ for `sizeBound`, $V$ for the specified stage space and a bar for the reduction in the source, the size constraint and the witness have the form
 
-From [NumberFields/AlgebraicPoints/Main.lean](NumberFields/AlgebraicPoints/Main.lean#L27) at line 27
+$$
+ B(d,q,r,s,l,m,\kappa)\le k\lt p,
+ \qquad \exists e\in\mathbb N^d,\quad
+ \overline{\prod_{i=1}^d X_{\mathrm{numer},i}^{e_i}}\in V.
+$$
 
-~~~lean
-theorem allPointsTower : AllPointsTower :=
-~~~
+The order allows $e$ to depend on the prime and the weights. Swapping those quantifiers would ask for a simultaneous certificate.
+
+## Statement of `gr_eq_iff`
+
+In this subtree, [InvariantDegree.Balance](Foundations/Places/DegreeExistence/InvariantDegree/Balance.lean#L71) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace a \thinspace b : \mathsf{Iso} \thinspace A \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{gr} \thinspace a = \mathsf{gr} \thinspace b \leftrightarrow \exists c , a + c = b + c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gr_eq_iff
+    {a b : Iso A} :
+    gr a = gr b ↔ ∃ c, a + c = b + c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GateAndCut"]
+    m1["Balance"]
+    m2["InequalitySystem"]
+    m3["InvariantDegree"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[InvariantDegree.GateAndCut](Foundations/Places/DegreeExistence/InvariantDegree/GateAndCut.lean) · [InvariantDegree.Balance](Foundations/Places/DegreeExistence/InvariantDegree/Balance.lean) · [InvariantDegree.InequalitySystem](Foundations/Places/DegreeExistence/InvariantDegree/InequalitySystem.lean) · [DegreeExistence.InvariantDegree](Foundations/Places/DegreeExistence/InvariantDegree.lean)
 
 ## Subdirectories
 
@@ -60,5 +100,3 @@ theorem allPointsTower : AllPointsTower :=
 | AnabelianGeometry | 19 | [Jacobian/Main](NumberFields/Torelli/Jacobian/Main.lean) → [Prym/TorsionClasses](../AnabelianGeometry/TeichmullerForms/Prym/TorsionClasses.lean) |
 | Motives | 2 | [ExplicitBounds/Statement](NumberFields/AllDegrees/Vojta/ExplicitBounds/Statement.lean) → [CanonicalLifts/VojtaGaussMap](../Motives/AbelianVarieties/ClassicalResults/Heights/CanonicalLifts/VojtaGaussMap.lean) |
 | Reciprocity | 2 | [Proof/SerreUniformityQuestion](SerreUniformity/Proof/SerreUniformityQuestion.lean) → [SatoTate/Main](../Reciprocity/FontaineMazur/EllipticCurves/SatoTate/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

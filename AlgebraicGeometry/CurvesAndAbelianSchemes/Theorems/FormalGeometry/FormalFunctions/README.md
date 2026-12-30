@@ -16,17 +16,49 @@ One exit from this directory is [StructureSheafCoboundaries](StructureSheafCobou
 
 [FormalFunctions/StructureSheafCoboundaries](StructureSheafCoboundaries.lean) → [Morphisms/ZariskiConnectedness](../../Schemes/Morphisms/ZariskiConnectedness.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [StructureSheafCoboundaries.lean](StructureSheafCoboundaries.lean#L796) at line 796
+## Statement of `mkM_eq_mkM`
 
-~~~lean
-theorem AlgebraicGeometry.OModulePresheaf.exists_d_eq_d_of_forall_d_mem_pow_of_isProper
-~~~
+In this directory, [FormalFunctions.StructureSheafCoboundaries](StructureSheafCoboundaries.lean#L658) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CoherentCoboundaries.lean](CoherentCoboundaries.lean#L614) at line 614
+- $\lbrace z \thinspace z^{\prime} : \mathsf{Z1} \thinspace I \thinspace q \thinspace K \rbrace$
 
-~~~lean
-theorem AlgebraicGeometry.OModulePresheaf.exists_d_eq_d_of_forall_d_mem_pow_smul_of_isProper
-~~~
+The conclusion is
+
+$$
+\mathsf{mkM} \thinspace I \thinspace q \thinspace K \thinspace z = \mathsf{mkM} \thinspace I \thinspace q \thinspace K \thinspace z^{\prime} \leftrightarrow z - z^{\prime} \in \mathsf{B1} \thinspace I \thinspace q \thinspace K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mkM_eq_mkM
+    {z z' : Z1 I q K} :
+    mkM I q K z = mkM I q K z' ↔ z - z' ∈ B1 I q K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["StructureSheaf<br/>Coboundaries"]
+    m2["OrderedAffineCover"]
+    m3["DifferentialSquareZero"]
+    m4["CoherentCoboundaries"]
+    m5["ZariskiConnectedness"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [FormalFunctions.StructureSheafCoboundaries](StructureSheafCoboundaries.lean) · [CechCohomology.OrderedAffineCover](../../../Definitions/CechCohomology/OrderedAffineCover.lean) · [CechCohomology.DifferentialSquareZero](../../Schemes/CechCohomology/DifferentialSquareZero.lean) · [FormalFunctions.CoherentCoboundaries](CoherentCoboundaries.lean) · [Morphisms.ZariskiConnectedness](../../Schemes/Morphisms/ZariskiConnectedness.lean)
 
 ## Files here
 
@@ -54,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Schemes | 2 | [FormalFunctions/StructureSheafCoboundaries](StructureSheafCoboundaries.lean) → [Morphisms/ZariskiConnectedness](../../Schemes/Morphisms/ZariskiConnectedness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Hull/Single/Main
 
 [Conjugation/Main](Main.lean) → [Single/Main](../Single/Main.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L51) at line 51
+## Statement of `exists_lift`
 
-~~~lean
-theorem exists_fixes_conj (e : periods v = ⊤) {i : Qbar} (sq : i ^ 2 = -1) : ∃ z, Fixes z v ∧ gal z i = -i := by
-~~~
+In this directory, [Conjugation.Main](Main.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Gamma.lean](Gamma.lean#L107) at line 107
+- $\lbrace u \rbrace$
 
-~~~lean
-theorem exists_conj (h : QuaternionForms.Weil.IsTower γ D μ) {i : Qbar} (sq : i ^ 2 = -1) : ∃ z ∈ D none, γ z i = -i := by
-~~~
+- $( h : u \in \mathsf{tower} . \mathsf{act} . \mathsf{periods} \thinspace v )$
+
+The conclusion is
+
+$$
+\exists z , \mathsf{Fixes} \thinspace z \thinspace v \land \mathsf{galOf} \thinspace z = ( \mathsf{Flow} . \mathsf{snd} \thinspace \mathsf{GalQ} \thinspace u )^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_lift
+    {u}
+    (h : u ∈ tower.act.periods v) :
+    ∃ z, Fixes z v ∧ galOf z = (Flow.snd GalQ u)⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Gamma"]
+    m1["Conjugation.Main"]
+    m2["Orbits"]
+    m3["Single.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Conjugation.Gamma](Gamma.lean) · [Conjugation.Main](Main.lean) · [Places.Orbits](../../../GaussianModel/Arakelov/Places/Orbits.lean) · [Single.Main](../Single/Main.lean)
 
 ## Files here
 
@@ -52,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Single | 1 | [Conjugation/Main](Main.lean) → [Single/Main](../Single/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

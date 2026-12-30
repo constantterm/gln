@@ -16,17 +16,47 @@ One exit from this directory is [FinitePointEvaluation](FinitePointEvaluation.le
 
 [ThickModules/FinitePointEvaluation](FinitePointEvaluation.lean) → [Matrices/PolynomialLimit](../../MainTheorem/PiecesTheorem/Matrices/PolynomialLimit.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FinitePointEvaluation.lean](FinitePointEvaluation.lean#L138) at line 138
+## Statement of `one_one`
 
-~~~lean
-theorem exists_tie_of_rich [HasPoints K F] {C v : ℝ} (C0 : 0 < C) (v0 : 0 < v) (δ0 : 0 < δ) : ∃ θ > 0, ∀ s : F, ∃ T₀ : Set GaussianFoundations.Site, T₀.Countable ∧
-~~~
+In this directory, [ThickModules.Basic](Basic.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClearedDenominators.lean](ClearedDenominators.lean#L120) at line 120
+- $( v )$
 
-~~~lean
-theorem padded_of_mem (h : X.Axioms) {s : X.F} (m : UltraPower.diag late s ∈ X.𝒜 D) (t0 : 0 < t) (δ0 : 0 < δ) : Padded X D t δ (UltraPower.diag late s) :=
-~~~
+The conclusion is
+
+$$
+M . \mathsf{one} \thinspace v \cdot M . \mathsf{one} \thinspace v = M . \mathsf{one} \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_one
+    (v) :
+    M.one v * M.one v = M.one v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Basic"]
+    m2["CommonDenominators"]
+    m3["StructureModule"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ThickModules.Defs](Defs.lean) · [ThickModules.Basic](Basic.lean) · [Variety.CommonDenominators](../../../AllRanks/Variety/CommonDenominators.lean) · [Variety.StructureModule](../../../AllRanks/Variety/StructureModule.lean) · [ThickModules.Main](Main.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Bounds | 2 | [ThickModules/WildCokernelBound](WildCokernelBound.lean) → [FieldMixtures/EigenvalueGenerators](../../Bounds/FieldMixtures/EigenvalueGenerators.lean) |
 | MainTheorem | 2 | [ThickModules/FinitePointEvaluation](FinitePointEvaluation.lean) → [Matrices/PolynomialLimit](../../MainTheorem/PiecesTheorem/Matrices/PolynomialLimit.lean) |
 | ShtukaSquare | 1 | [ThickModules/FinitePointEvaluation](FinitePointEvaluation.lean) → [NearlyRegularModules/WildCommutators](../../ShtukaSquare/NearlyRegularModules/WildCommutators.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

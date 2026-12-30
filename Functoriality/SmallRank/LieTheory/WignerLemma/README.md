@@ -16,17 +16,45 @@ One exit from this directory is [Statement](Statement.lean), imported by [RealGr
 
 [WignerLemma/Statement](Statement.lean) → [UnitaryCohomology/CompactInvariance](../../RealGroups/UnitaryCohomology/CompactInvariance.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L669) at line 669
+## Statement of `mem_er_iff_ne`
 
-~~~lean
-theorem w1 : W1 := by
-~~~
+In this directory, [WignerLemma.ChevalleyEilenberg](ChevalleyEilenberg.lean#L377) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ChevalleyEilenberg.lean](ChevalleyEilenberg.lean#L397) at line 397
+- $\lbrace c \thinspace d : \sigma \rbrace$
 
-~~~lean
-theorem IsExteriorTensorAlgebra.cof (h : IsExteriorTensorAlgebra φ e ι) (hE : SatisfiesGLCommutationRelations E) (hx : ∀ y, x * y = y * x) {n : ℤ} {C C' : A} (hC : IsCapelliElement φ e E x n C)
-~~~
+The conclusion is
+
+$$
+d \in \mathsf{er} \thinspace c \leftrightarrow d \ne c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_er_iff_ne
+    {c d : σ} :
+    d ∈ er c ↔ d ≠ c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ChevalleyEilenberg"]
+    m1["Capelli"]
+    m2["Statement"]
+    m3["Defs"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[WignerLemma.ChevalleyEilenberg](ChevalleyEilenberg.lean) · [WignerLemma.Capelli](Capelli.lean) · [WignerLemma.Statement](Statement.lean) · [CuspForms.Defs](../../Statements/CuspForms/Defs.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinConjecture | 1 | [WignerLemma/CharacteristicIdentity](CharacteristicIdentity.lean) → [Capelli/Newton](../../../../ArtinConjecture/SolubleLayers/AutomorphicForms/RankinSelberg/SpectralTheory/Capelli/Newton.lean) |
 | Statements | 1 | [WignerLemma/ChevalleyEilenberg](ChevalleyEilenberg.lean) → [CuspForms/Defs](../../Statements/CuspForms/Defs.lean) |
 | TraceFormula | 1 | [WignerLemma/Statement](Statement.lean) → [MatrixLatticeDatum/SymmetricSpace](../../TraceFormula/MatrixLatticeDatum/SymmetricSpace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

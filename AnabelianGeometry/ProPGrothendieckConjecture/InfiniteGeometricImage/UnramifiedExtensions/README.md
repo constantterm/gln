@@ -16,17 +16,56 @@ One exit from this directory is [Steps/Part05](Steps/Part05.lean), imported by [
 
 [Steps/Part05](Steps/Part05.lean) → [CurveTowers/FibreKilledByCharacters](../CurveTowers/FibreKilledByCharacters.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Steps/Part05.lean](Steps/Part05.lean#L22) at line 22
+## Statement of `map_mem_of_continuous_of_mapsTo`
 
-~~~lean
-theorem curveHasNoInvariantForm_of (ab : SingleIrreducibleLayer.CharacterFiniteOrderOverAlgebraic) : CurveHasNoInvariantForm := by
-~~~
+In this directory, [UnramifiedExtensions.InvariantClassLimit](InvariantClassLimit.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L51) at line 51
+- $\lbrace O : \mathsf{Subgroup} \thinspace U \rbrace$
 
-~~~lean
-theorem w_head : MovingCurveCriterion ∧ MovingCurveCriterionComplexBase ∧ M.ArithmeticImageStatement :=
-~~~
+- $( k : \mathsf{MulAut} \thinspace U )$
+
+- $( c : \mathsf{Continuous} \thinspace k )$
+
+- $( h : \forall u \in O , k \thinspace u \in O )$
+
+The conclusion is
+
+$$
+\forall u \in \mathsf{wF} \thinspace p \thinspace O , k \thinspace u \in \mathsf{wF} \thinspace p \thinspace O
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem map_mem_of_continuous_of_mapsTo
+    {O : Subgroup U}
+    (k : MulAut U)
+    (c : Continuous k)
+    (h : ∀ u ∈ O, k u ∈ O) :
+    ∀ u ∈ wF p O, k u ∈ wF p O
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TwoLevelNodes"]
+    m1["InvariantClassLimit"]
+    m2["NormVanishing"]
+    m3["FamilyTree"]
+    m4["OrbitAction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Statements.TwoLevelNodes](Statements/TwoLevelNodes.lean) · [UnramifiedExtensions.InvariantClassLimit](InvariantClassLimit.lean) · [FreeProPQuotients.NormVanishing](../FreeProPQuotients/NormVanishing.lean) · [LevelQuotients.FamilyTree](../LevelQuotients/FamilyTree.lean) · [UnramifiedExtensions.OrbitAction](OrbitAction.lean)
 
 ## Subdirectories
 
@@ -84,5 +123,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FiniteOrbits | 4 | [UnramifiedExtensions/ConjugatingElement](ConjugatingElement.lean) → [FiniteOrbits/AutomorphismPowers](../FiniteOrbits/AutomorphismPowers.lean) |
 | CurveTowers | 1 | [Steps/Part05](Steps/Part05.lean) → [CurveTowers/FibreKilledByCharacters](../CurveTowers/FibreKilledByCharacters.lean) |
 | LemmasTwo | 1 | [UnramifiedExtensions/Main](Main.lean) → [Part20/Preliminaries](../../LemmasTwo/Part20/Preliminaries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

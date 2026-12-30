@@ -16,17 +16,42 @@ One exit from this directory is [DiagonalElement](DiagonalElement.lean), importe
 
 [DihedralInduction/DiagonalElement](DiagonalElement.lean) → [ClassicalPointSelection/FrobeniusPolynomial](../../Families/ClassicalPointSelection/FrobeniusPolynomial.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DiagonalElement.lean](DiagonalElement.lean#L257) at line 257
+## Statement of `P_nonempty`
 
-~~~lean
-theorem ArtinGalois.Fam.n_L8b_holds : ArtinGalois.Fam.EisensteinLocusFifthImplication := by
-~~~
+In this directory, [DihedralInduction.WeightGroupNontrivial](WeightGroupNontrivial.lean#L234) gives the following lemma. Section variables and instances remain in scope.
 
-From [NonAbelian.lean](NonAbelian.lean#L7) at line 7
+The conclusion is
 
-~~~lean
-theorem ArtinGalois.Fam.dihedralInduction_nonAbelian : ArtinGalois.Fam.EisensteinLocusFourthImplication := by
-~~~
+$$
+\exists v , v \in D . P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma P_nonempty :
+    ∃ v, v ∈ D.P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InertiaAtSmallPlaces"]
+    m1["WeightGroupNontrivial"]
+    m2["WeilDeligneTwists"]
+    m3["DiagonalElement"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[DihedralInduction.InertiaAtSmallPlaces](InertiaAtSmallPlaces.lean) · [DihedralInduction.WeightGroupNontrivial](WeightGroupNontrivial.lean) · [LocalGlobal.WeilDeligneTwists](../../../../Reciprocity/RegularWeight/GaloisRepresentations/LocalGlobal/WeilDeligneTwists.lean) · [DihedralInduction.DiagonalElement](DiagonalElement.lean)
 
 ## Files here
 
@@ -69,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [DihedralInduction/DiagonalElement](DiagonalElement.lean) → [HidaFamilies/HypothesisFreePart](../../Assembly/HidaFamilies/HypothesisFreePart.lean) |
 | InducedDeterminant | 1 | [DihedralInduction/SeparatingElement](SeparatingElement.lean) → [InducedDeterminant/Unramified](../InducedDeterminant/Unramified.lean) |
 | LiftsInTowers | 1 | [DihedralInduction/ConjugateCharacterWeight](ConjugateCharacterWeight.lean) → [LiftsInTowers/RankCasts](../LiftsInTowers/RankCasts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

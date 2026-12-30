@@ -16,17 +16,51 @@ One exit from this directory is [InitialFrame](InitialFrame.lean), imported by [
 
 [OrthonormalBases/InitialFrame](InitialFrame.lean) → [WittFrames/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InitialFrame.lean](InitialFrame.lean#L113) at line 113
+## Statement of `normOn_sub_le`
 
-~~~lean
-theorem frameModP_holds : FrameModP := frameModP_of_orthonormalBasisExistence on_best orthonormalBasisExistence_holds
-~~~
+In this directory, [OrthonormalBases.Basic](Basic.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Existence.lean](Existence.lean#L6) at line 6
+- $\lbrace N : ( \mathsf{Fin} \thinspace h \to K ) \to \mathbb{R} \rbrace$
 
-~~~lean
-theorem orthonormalBasisExistence_holds : OrthonormalBasisExistence := by
-~~~
+- $( \mathsf{hN} : \mathsf{NormOn} \thinspace N )$
+
+- $( x \thinspace y : \mathsf{Fin} \thinspace h \to K )$
+
+The conclusion is
+
+$$
+N \thinspace ( x - y ) \le \mathsf{max} \thinspace ( N \thinspace x ) \thinspace ( N \thinspace y )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem normOn_sub_le
+    {N : (Fin h → K) → ℝ}
+    (hN : NormOn N)
+    (x y : Fin h → K) :
+    N (x - y) ≤ max (N x) (N y)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["Basic"]
+    m2["BestApproximation"]
+    m3["Extension"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[WittFrames.IntermediateStatements](../IntermediateStatements.lean) · [OrthonormalBases.Basic](Basic.lean) · [OrthonormalBases.BestApproximation](BestApproximation.lean) · [OrthonormalBases.Extension](Extension.lean)
 
 ## Files here
 
@@ -55,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [OrthonormalBases/InitialFrame](InitialFrame.lean) → [WittFrames/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [FilledFibre/Stok
 
 [PotentialTheory/Main](Main.lean) → [Stokes/SectionBounds](../../FilledFibre/Stokes/SectionBounds.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GenericMargin.lean](GenericMargin.lean#L196) at line 196
+## Statement of `exists_btwn`
 
-~~~lean
-theorem le_of_peak {G : Pt n → ℝ} (h : ∀ φ, Psh V φ → ∀ x ∈ V, ∀ ε > 0, ∃ z ∈ V, z ∈ B ∧ φ x ≤ φ z + ε) (H : Harmonic V G) {f} (a : Analytic V f)
-~~~
+In this directory, [PotentialTheory.BerkovichTopology](BerkovichTopology.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BerkovichTopology.lean](BerkovichTopology.lean#L268) at line 268
+- $( h : a \lt b )$
 
-~~~lean
-theorem close_smul {D : Set SL(n, ℚ_[ℓ])} (c : IsCompact D) (o : N ∈ close (D • B)) : ∀ᶠ p in close B, ∀ d ∈ D, (d • p.1, d • p.2) ∈ N := by
-~~~
+The conclusion is
+
+$$
+\exists q : \mathbb{Q} , a \lt \mathsf{pw} \thinspace q \land \mathsf{pw} \thinspace q \lt b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_btwn
+    (h : a < b) :
+    ∃ q : ℚ, a < pw q ∧ pw q < b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["BerkovichTopology"]
+    m2["LinearForms"]
+    m3["CompactMonodromyBumps"]
+    m4["Plurisubharmonic"]
+    m5["NearbyLegs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PotentialTheory.Defs](Defs.lean) · [PotentialTheory.BerkovichTopology](BerkovichTopology.lean) · [Weight.LinearForms](../Weight/LinearForms.lean) · [Hartogs.CompactMonodromyBumps](../Hartogs/CompactMonodromyBumps.lean) · [PotentialTheory.Plurisubharmonic](Plurisubharmonic.lean) · [PotentialTheory.NearbyLegs](NearbyLegs.lean)
 
 ## Files here
 
@@ -81,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Lists | 7 | [PotentialTheory/BerkovichTopology](BerkovichTopology.lean) → [Lists/GridBarrier](../Lists/GridBarrier.lean) |
 | HodgeMetric | 3 | [PotentialTheory/Main](Main.lean) → [Potential/Neighbourhoods](../../HodgeMetric/GaussUnits/Potential/Neighbourhoods.lean) |
 | Canonical | 2 | [PotentialTheory/GenericMargin](GenericMargin.lean) → [Tubes/Idempotent](../../Canonical/Atoms/Tubes/Idempotent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

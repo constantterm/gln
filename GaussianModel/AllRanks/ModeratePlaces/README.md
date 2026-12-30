@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [GaussianModel/Al
 
 [ModeratePlaces/Main](Main.lean) → [AllRanks/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `resolvent_spec`
 
-~~~lean
-theorem nonempty_shtukas {n : ℕ} [HasField n] (two : 2 ≤ frank n) : Nonempty (Shtukas n) := by
-~~~
+In this directory, [ModeratePlaces.SpecialisationLimit](SpecialisationLimit.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Comap.lean](Comap.lean#L108) at line 108
+- $( a : L )$
 
-~~~lean
-theorem order_comap {X : I → InvertibleMatrixClass Ω} (x : IsBoundedSelfAgreeing h 𝒰 X) : ∀ᵐ x ∂S.μ, (S.comap T).order X x = S.order (fun i => (X i).map T.emb) x := by
-~~~
+The conclusion is
+
+$$
+\exists \gamma : \mathsf{Const} \thinspace L , ( a - \gamma ) \cdot \mathsf{resolvent} \thinspace a = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem resolvent_spec
+    (a : L) :
+    ∃ γ : Const L, (a - γ) * resolvent a = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TruncatedPoleLengths"]
+    m1["SpecialisationLimit"]
+    m2["Specialisation.Main"]
+    m3["Ultraproduct.Main"]
+    m4["SpecialisationMeasure"]
+    m5["OreFieldOfFractions"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ModeratePlaces.TruncatedPoleLengths](TruncatedPoleLengths.lean) · [ModeratePlaces.SpecialisationLimit](SpecialisationLimit.lean) · [Specialisation.Main](../../QuaternionForms/Specialisation/Main.lean) · [Ultraproduct.Main](../../QuaternionForms/ValuedFieldLimits/Ultraproduct/Main.lean) · [ModeratePlaces.SpecialisationMeasure](SpecialisationMeasure.lean) · [JointVariety.OreFieldOfFractions](../../FormsAsCovers/ShtukaGraph/JointVariety/OreFieldOfFractions.lean)
 
 ## Subdirectories
 
@@ -96,5 +128,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TensorProducts | 2 | [ModeratePlaces/NumberFieldShtukas](NumberFieldShtukas.lean) → [Compositum/OneFactor](../../TensorProducts/FibreProduct/Compositum/OneFactor.lean) |
 | VarietyProperties | 2 | [ModeratePlaces/Main](Main.lean) → [VarietyProperties/Lattices](../VarietyProperties/Lattices.lean) |
 | Main.lean | 1 | [ModeratePlaces/Main](Main.lean) → [AllRanks/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

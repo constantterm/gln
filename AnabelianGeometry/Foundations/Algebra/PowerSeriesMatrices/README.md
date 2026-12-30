@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [Curves/ThetaSetP
 
 [PowerSeriesMatrices/Main](Main.lean) → [ThetaSetProper/Main](../../Curves/ThetaSetProper/Main.lean) → … 27 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `variablesIdeal_le_jacobson_bot`
 
-~~~lean
-theorem hLin_holds : PowerSeriesMinorNeZero := by
-~~~
+In this directory, [PowerSeriesMatrices.Nakayama](Nakayama.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MaximalIdeal.lean](MaximalIdeal.lean#L47) at line 47
+- $\lbrace k : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem hMax_of_cc {k : Type} [Field k] {g : ℕ} (f : MvPowerSeries (Fin g) k)
-~~~
+- $[ \mathsf{Field} \thinspace k ]$
+
+- $( g : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\mathsf{VariablesIdeal}_{2} \thinspace k \thinspace g \le \mathsf{Ideal} . \mathsf{jacobson} \thinspace \bot
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem variablesIdeal_le_jacobson_bot
+    {k : Type}
+    [Field k]
+    (g : ℕ) :
+    VariablesIdeal₂ k g ≤ Ideal.jacobson ⊥
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ThetaNonzero"]
+    m1["Nakayama"]
+    m2["Main"]
+    m3["DeterminantIdentity"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ThetaSetProper.ThetaNonzero](../../Curves/ThetaSetProper/ThetaNonzero.lean) · [PowerSeriesMatrices.Nakayama](Nakayama.lean) · [PowerSeriesMatrices.Main](Main.lean) · [PowerSeriesMatrices.DeterminantIdentity](DeterminantIdentity.lean)
 
 ## Files here
 
@@ -55,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Curves | 2 | [PowerSeriesMatrices/Main](Main.lean) → [ThetaSetProper/Main](../../Curves/ThetaSetProper/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

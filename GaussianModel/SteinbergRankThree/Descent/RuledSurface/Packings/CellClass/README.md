@@ -16,17 +16,45 @@ One exit from this directory is [Orthogonal](Orthogonal.lean), imported by [Pack
 
 [CellClass/Orthogonal](Orthogonal.lean) → [Nagata/Main](../Nagata/Main.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Orthogonal.lean](Orthogonal.lean#L81) at line 81
+## Statement of `exists_cellFits`
 
-~~~lean
-theorem cl_dot_cell (i : u.Independent z) (r : ∀ n, v.Rational (z n)) (a n) : (Map.ofLe l p).towerHom.cl a ⬝ v.cell (z n) ζ = 0 := by
-~~~
+In this directory, [CellClass.Main](Main.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L70) at line 70
+- $( C : \mathbb{R} )$
 
-~~~lean
-theorem Map.cl_cell {τ : Scaling G} (φ : v.Map v' τ) (a : ∀ ψ, τ.app ψ = τ.scale • ψ) (r' : v'.Rational x') (s' : tsupport ζ ⊆ interior S'.nhd)
-~~~
+The conclusion is
+
+$$
+\exists T , v . \mathsf{CellFits} \thinspace T \thinspace x \thinspace \zeta \thinspace 1 \land C \le T . \mathsf{width}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_cellFits
+    (C : ℝ) :
+    ∃ T, v.CellFits T x ζ 1 ∧ C ≤ T.width
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CauchyNet"]
+    m1["Main"]
+    m2["Orthogonal"]
+    m3["CellClasses"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[CellClass.CauchyNet](CauchyNet.lean) · [CellClass.Main](Main.lean) · [CellClass.Orthogonal](Orthogonal.lean) · [NearlyConstantJets.CellClasses](../../../Tower/Boxes/NearlyConstantJets/CellClasses.lean)
 
 ## Files here
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Nagata | 1 | [CellClass/Orthogonal](Orthogonal.lean) → [Nagata/Main](../Nagata/Main.lean) |
 | Tower | 1 | [CellClass/Main](Main.lean) → [NearlyConstantJets/CellClasses](../../../Tower/Boxes/NearlyConstantJets/CellClasses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

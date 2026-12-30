@@ -16,17 +16,49 @@ One exit from this directory is [Statement](Statement.lean), imported by [Number
 
 [LiftsAtScale/Statement](Statement.lean) → [Effective/LiftsAtScale](../LiftsAtScale.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L19) at line 19
+## Statement of `ex_pos`
 
-~~~lean
-structure _root_.AbcNumberFields.LiftsT.Seed {s : Sc} (𝒮 : AbcNumberFields.LiftsT.Fam A n C₀ s) {j : ℕ} (B : BoxAtLevel s n C₀ j) (G : A.M.F) (ε D : ℝ) : Prop where
-~~~
+In this directory, [LiftsAtScale.LocalPeriod](LocalPeriod.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Chain/Part01.lean](Chain/Part01.lean#L73) at line 73
+- $( n \thinspace j : \mathbb{N} )$
 
-~~~lean
-theorem _root_.AbcNumberFields.LiftsT.one (a' : ℕ)
-~~~
+The conclusion is
+
+$$
+\mathsf{ex} \thinspace n \thinspace j = ( \mathsf{ex} \thinspace n \thinspace j - 1 ) + 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex_pos
+    (n j : ℕ) :
+    ex n j = (ex n j - 1) + 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Scale"]
+    m1["LocalPeriod"]
+    m2["MeetProjection"]
+    m3["Middle"]
+    m4["Step"]
+    m5["Part03"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LiftsAtScale.Scale](Scale.lean) · [LiftsAtScale.LocalPeriod](LocalPeriod.lean) · [LocalPeriod.MeetProjection](LocalPeriod/MeetProjection.lean) · [LocalPeriod.Middle](LocalPeriod/Middle.lean) · [Doubling.Step](Doubling/Step.lean) · [Chain.Part03](Chain/Part03.lean)
 
 ## Subdirectories
 
@@ -75,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LiftsAtScale.lean | 5 | [Chain/Part01](Chain/Part01.lean) → [Effective/LiftsAtScale](../LiftsAtScale.lean) |
 | LinearLifts | 3 | [Doubling/Curve](Doubling/Curve.lean) → [LinearLifts/HalvedCurveHeight](../LinearLifts/HalvedCurveHeight.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

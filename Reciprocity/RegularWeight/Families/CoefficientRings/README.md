@@ -16,17 +16,51 @@ One exit from this directory is [MatrixDivisibility](MatrixDivisibility.lean), i
 
 [CoefficientRings/MatrixDivisibility](MatrixDivisibility.lean) → [Reciprocity/ParahoricLifting](../../Assembly/Reciprocity/ParahoricLifting.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MatrixDivisibility.lean](MatrixDivisibility.lean#L600) at line 600
+## Statement of `isC`
 
-~~~lean
-theorem mem_span_X_sup_span_X_iff_constantCoeff_eq_zero [IsLocalRing O] {f : MvPowerSeries (Fin 2) O} :
-~~~
+In this directory, [CoefficientRings.MatrixDivisibility](MatrixDivisibility.lean#L579) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BadModuleTransport.lean](BadModuleTransport.lean#L98) at line 98
+- $( c : O )$
 
-~~~lean
-theorem quotient_powerSeries_holds : Classicality.T.PowerSeriesQuotientByLinear := PowerSeriesPresentationQuotient.quotient_powerSeries
-~~~
+Here $\mathbf{N1}$ denotes `TwoVariableRenaming`.
+
+The conclusion is
+
+$$
+\exists a , \mathbf{N1} . \mathsf{phi} \thinspace O \thinspace ( \mathsf{PowerSeries} . C \thinspace a ) = C \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isC
+    (c : O) :
+    ∃ a, TwoVariableRenaming.phi O (PowerSeries.C a) = C c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["MatrixDivisibility"]
+    m2["Defs"]
+    m3["UniversalProperty"]
+    m4["ParahoricLifting"]
+    m5["HeckeValuesRationality"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [CoefficientRings.MatrixDivisibility](MatrixDivisibility.lean) · [PatchingAlgebra.Defs](../../../../Functoriality/SmallRank/Algebra/PatchingAlgebra/Defs.lean) · [LocalLiftingRings.UniversalProperty](../../../../Functoriality/SmallRank/GaloisRepresentations/LocalLiftingRings/UniversalProperty.lean) · [Reciprocity.ParahoricLifting](../../Assembly/Reciprocity/ParahoricLifting.lean) · [RegularAlgebraic.HeckeValuesRationality](../../Assembly/RegularAlgebraic/HeckeValuesRationality.lean)
 
 ## Files here
 
@@ -64,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PatchedFunctor | 4 | [CoefficientRings/MatrixDivisibility](MatrixDivisibility.lean) → [PatchedFunctor/VariableIdeals](../PatchedFunctor/VariableIdeals.lean) |
 | HeckeAlgebras | 3 | [CoefficientRings/MatrixDivisibility](MatrixDivisibility.lean) → [InducedModules/GeneralLinearInduction](../../HeckeAlgebras/InducedModules/GeneralLinearInduction.lean) |
 | SiegelStratum | 3 | [CoefficientRings/MatrixDivisibility](MatrixDivisibility.lean) → [SiegelStratum/VanishingAtPrimes](../SiegelStratum/VanishingAtPrimes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

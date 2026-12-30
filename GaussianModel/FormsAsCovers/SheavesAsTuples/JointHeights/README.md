@@ -16,17 +16,60 @@ One exit from this directory is [Main](Main.lean), imported by [Cover/ClassField
 
 [JointHeights/Main](Main.lean) → [ClassField/LagrangeGeneratedByConstants](../../Cover/ClassField/LagrangeGeneratedByConstants.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L103) at line 103
+## Statement of `exists_step`
 
-~~~lean
-theorem algClosedIn_jointHeights (s : k.Swaps ⊤) (swaps : ∀ h ∈ H, (Neutral : Class h.L).HasSwaps) : AlgClosedIn (jointHeights 𝒰 H w) ⊤ :=
-~~~
+In this directory, [JointHeights.PolynomialGrowth](PolynomialGrowth.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FactorHeights.lean](FactorHeights.lean#L26) at line 26
+- $\lbrace f : \mathbb{N} \to \mathbb{N} \to \mathbb{R} \rbrace$
 
-~~~lean
-theorem algClosedIn_square (𝓜 : F.Moderate) (pos : ∀ i, 0 < w i) : AlgClosedIn (jointHeights 𝒰 F.sqSizes w) ⊤ :=
-~~~
+- $\lbrace n \thinspace J : \mathbb{N} \rbrace$
+
+- $( \mathsf{mono} : \forall j \thinspace i , f \thinspace j \thinspace i \le f \thinspace ( j + 1 ) \thinspace i )$
+
+- $( \mathsf{lo} : \forall i , 0 \le f \thinspace 0 \thinspace i )$
+
+- $( \mathsf{hi} : \forall i , f \thinspace n \thinspace i \le 2 )$
+
+- $( \mathsf{long} : J \cdot 2 \lt n \cdot \delta )$
+
+The conclusion is
+
+$$
+\exists j \lt n , \forall i \lt J , f \thinspace ( j + 1 ) \thinspace i - f \thinspace j \thinspace i \le \delta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_step
+    {f : ℕ → ℕ → ℝ}
+    {n J : ℕ}
+    (mono : ∀ j i, f j i ≤ f (j + 1) i)
+    (lo : ∀ i, 0 ≤ f 0 i)
+    (hi : ∀ i, f n i ≤ 2)
+    (long : J * 2 < n * δ) :
+    ∃ j < n, ∀ i < J, f (j + 1) i - f j i ≤ δ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BoundedHeight<br/>Approximation"]
+    m1["PolynomialGrowth"]
+    m2["RoughBase"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[JointHeights.BoundedHeightApproximation](BoundedHeightApproximation.lean) · [JointHeights.PolynomialGrowth](PolynomialGrowth.lean) · [CountingFunctions.RoughBase](../../../AllRanks/CountingFunctions/RoughBase.lean) · [JointHeights.Main](Main.lean)
 
 ## Files here
 
@@ -57,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Cover | 1 | [JointHeights/Main](Main.lean) → [ClassField/LagrangeGeneratedByConstants](../../Cover/ClassField/LagrangeGeneratedByConstants.lean) |
 | MainTheorem | 1 | [JointHeights/FactorHeights](FactorHeights.lean) → [AlgebraicClosure/OneLeg](../../MainTheorem/PiecesTheorem/AlgebraicClosure/OneLeg.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

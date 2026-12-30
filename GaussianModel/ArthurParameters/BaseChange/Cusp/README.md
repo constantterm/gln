@@ -16,17 +16,49 @@ One exit from this directory is [CellClosures](CellClosures.lean), imported by [
 
 [Cusp/CellClosures](CellClosures.lean) → [Steinberg/HallLittlewoodBound](../../Ramified/Steinberg/HallLittlewoodBound.lean) → … 3 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CellClosures.lean](CellClosures.lean#L167) at line 167
+## Statement of `mem_par`
 
-~~~lean
-theorem step_conj_iff (ℓ : Tame v) {φ h} {g : G.points K} : ((KatoIdentity.step G ℓ ν)⁻¹ * g * KatoIdentity.step G ℓ ν).1 ∈ G.group ((disc v).gauge φ h) ↔
-~~~
+In this directory, [Cusp.Parabolic](Parabolic.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L59) at line 59
+- $\lbrace g \rbrace$
 
-~~~lean
-theorem exists_orbits (prime : (finrank E F).Prime) (ne : θ ≠ 1) (h : ∀ i, Descends (omitNode G i) θ) :
-~~~
+The conclusion is
+
+$$
+g \in \mathsf{par} \thinspace R \thinspace G \thinspace \nu \leftrightarrow G . \mathsf{Above} \thinspace \nu \thinspace 0 \thinspace g . 1 . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_par
+    {g} :
+    g ∈ par R G ν ↔ G.Above ν 0 g.1.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LatticeIndependence"]
+    m1["Parabolic"]
+    m2["GlobalParabolic"]
+    m3["Defs"]
+    m4["CellClosures"]
+    m5["ApproximateEigenvectors"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Induction.LatticeIndependence](../../Spectrum/Induction/LatticeIndependence.lean) · [Cusp.Parabolic](Parabolic.lean) · [Induction.GlobalParabolic](../../Spectrum/Induction/GlobalParabolic.lean) · [BaseChange.Defs](../Defs.lean) · [Cusp.CellClosures](CellClosures.lean) · [Cusp.ApproximateEigenvectors](ApproximateEigenvectors.lean)
 
 ## Files here
 
@@ -74,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Ramified | 3 | [Cusp/CellClosures](CellClosures.lean) → [Steinberg/HallLittlewoodBound](../../Ramified/Steinberg/HallLittlewoodBound.lean) |
 | ThinCharacters.lean | 1 | [Cusp/Main](Main.lean) → [BaseChange/ThinCharacters](../ThinCharacters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,62 @@ One exit from this directory is [Existence](Existence.lean), imported by [Curves
 
 [CharacteristicPolynomial/Existence](Existence.lean) → [LocalExpansions/FrobeniusDivisor](../../Curves/LocalExpansions/FrobeniusDivisor.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L85) at line 85
+## Statement of `pow_mem_valuationSubring_iff_of_pos`
 
-~~~lean
-theorem charpolyExistence_holds : AndEx := by
-~~~
+In this directory, [CharacteristicPolynomial.Existence](Existence.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Reversed.lean](Reversed.lean#L59) at line 59
+- $\lbrace L : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem traceFormulaModP_of_reversedCharpoly (hEx : AndEx) (hEu : EulerFactorEnlargePlaces) (hVa : ReversedCharpolyOneUpToDegree) (hEul : AndEul) : TraceFormulaModP := by
-~~~
+- $[ \mathsf{Field} \thinspace L ]$
+
+- $( V : \mathbf{N1} \thinspace L )$
+
+- $( a : L )$
+
+- $\lbrace q : \mathbb{N} \rbrace$
+
+- $( \mathsf{hq} : 0 \lt q )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+a^{q} \in V \leftrightarrow a \in V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pow_mem_valuationSubring_iff_of_pos
+    {L : Type}
+    [Field L]
+    (V : ValuationSubring L)
+    (a : L)
+    {q : ℕ}
+    (hq : 0 < q) :
+    a ^ q ∈ V ↔ a ∈ V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Reversed"]
+    m1["Existence"]
+    m2["Frobenius"]
+    m3["FrobeniusDivisor"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CharacteristicPolynomial.Reversed](Reversed.lean) · [CharacteristicPolynomial.Existence](Existence.lean) · [GeometricFunctionField.Frobenius](../../Curves/GeometricFunctionField/Frobenius.lean) · [LocalExpansions.FrobeniusDivisor](../../Curves/LocalExpansions/FrobeniusDivisor.lean)
 
 ## Files here
 
@@ -53,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Curves | 1 | [CharacteristicPolynomial/Existence](Existence.lean) → [LocalExpansions/FrobeniusDivisor](../../Curves/LocalExpansions/FrobeniusDivisor.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

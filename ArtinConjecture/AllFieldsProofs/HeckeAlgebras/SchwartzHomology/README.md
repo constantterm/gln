@@ -16,17 +16,46 @@ One exit from this directory is [AnnihilationStatement](AnnihilationStatement.le
 
 [SchwartzHomology/AnnihilationStatement](AnnihilationStatement.lean) → [Control/Hecke](../../../AllFields/Lifts/Classicality/Control/Hecke.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AnnihilationStatement.lean](AnnihilationStatement.lean#L8) at line 8
+## Statement of `bdry_iff`
 
-~~~lean
-def IntegralWeightHeckeData.wtW {E : CharactersWithLocalConditions.Fld} {N : ℕ} (k : (E →+* ℂ) → Fin N → ℤ) : (E →+* ℂ) → Fin N → ℤ :=
-~~~
+In this directory, [SchwartzHomology.SaturatedBoundaries](SaturatedBoundaries.lean#L94) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FinitenessStatement.lean](FinitenessStatement.lean#L9) at line 9
+- $( n : \mathbb{N} )$
 
-~~~lean
-def IntegralWeightHeckeData.Gam {G Γ : Type} [Group G] [Group Γ] (ι : Γ →* G) (J : Subgroup G) (g : G) : Subgroup Γ :=
-~~~
+- $( y : C . \mathsf{cycles} \thinspace n )$
+
+The conclusion is
+
+$$
+C . \mathsf{homology} \pi \thinspace n \thinspace y = 0 \leftrightarrow \exists t , C . \mathsf{iCycles} \thinspace n \thinspace y = C . d \thinspace ( n + 1 ) \thinspace n \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bdry_iff
+    (n : ℕ)
+    (y : C.cycles n) :
+    C.homologyπ n y = 0 ↔ ∃ t, C.iCycles n y = C.d (n + 1) n t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SaturatedBoundaries"]
+    m1["UniversalCoefficients"]
+    m2["Main"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[SchwartzHomology.SaturatedBoundaries](SaturatedBoundaries.lean) · [SchwartzHomology.UniversalCoefficients](UniversalCoefficients.lean) · [Control.Main](../../../AllFields/Lifts/Classicality/Control/Main.lean)
 
 ## Files here
 
@@ -75,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllFields | 9 | [SchwartzHomology/AnnihilationStatement](AnnihilationStatement.lean) → [Control/Hecke](../../../AllFields/Lifts/Classicality/Control/Hecke.lean) |
 | PadicGroups | 1 | [SchwartzHomology/AnnihilationLemmaStatements](AnnihilationLemmaStatements.lean) → [SchwartzFunctions/TotallyComplexStatement](../../PadicGroups/SchwartzFunctions/TotallyComplexStatement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

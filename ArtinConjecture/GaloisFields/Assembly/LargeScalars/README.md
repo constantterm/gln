@@ -16,17 +16,50 @@ One exit from this directory is [ScalarField](ScalarField.lean), imported by [As
 
 [LargeScalars/ScalarField](ScalarField.lean) → [Germs/ContinuousJetModels](../Germs/ContinuousJetModels.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ScalarField.lean](ScalarField.lean#L21) at line 21
+## Statement of `two_le_kappa`
 
-~~~lean
-theorem ArtinGalois.LargeScalars.largeEx_holds : ArtinGalois.LargeScalars.LargeEx := by
-~~~
+In this directory, [LargeScalars.DataExistence](DataExistence.lean#L92) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DataExistence.lean](DataExistence.lean#L113) at line 113
+- $\lbrace \mathsf{d3} : \mathsf{I3} \thinspace p \thinspace \mathsf{d1} \thinspace \mathsf{d2} \rbrace$
 
-~~~lean
-theorem ArtinGalois.LargeScalars.dataEx_holds : ArtinGalois.LargeScalars.DataEx := by
-~~~
+- $( \mathsf{d4} : \mathsf{I4} \thinspace \mathsf{d3} )$
+
+The conclusion is
+
+$$
+2 \le \mathsf{d4} . \kappa
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem two_le_kappa
+    {d3 : I3 p d1 d2}
+    (d4 : I4 d3) :
+    2 ≤ d4.κ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["DataExistence"]
+    m2["PlacesAboveP"]
+    m3["LargeScalars"]
+    m4["ContinuousJetModels"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Main.Defs](../../../SolubleLayers/Main/Defs.lean) · [LargeScalars.DataExistence](DataExistence.lean) · [BasePoint.PlacesAboveP](../../GaloisRepresentations/BasePoint/PlacesAboveP.lean) · [FamilyAssembly.LargeScalars](../../Statements/FamilyAssembly/LargeScalars.lean) · [Germs.ContinuousJetModels](../Germs/ContinuousJetModels.lean)
 
 ## Files here
 
@@ -63,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Germs | 4 | [LargeScalars/DataExistence](DataExistence.lean) → [Germs/ContinuousJetModels](../Germs/ContinuousJetModels.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

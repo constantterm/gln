@@ -16,17 +16,59 @@ One exit from this directory is [PlacesAbove](PlacesAbove.lean), imported by [Cu
 
 [KummerCovers/PlacesAbove](PlacesAbove.lean) → [DivisorClassLevel/Part02](../../Curves/DivisorClassLevel/Part02.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PlacesAbove.lean](PlacesAbove.lean#L21) at line 21
+## Statement of `place_mem_iff_iff_eq`
 
-~~~lean
-theorem placesOverCorrespond_holds : PlacesOverCorrespond := by
-~~~
+In this directory, [KummerCovers.PlacesAbove](PlacesAbove.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statements.lean](Statements.lean#L11) at line 11
+- $\lbrace k \thinspace F : \mathsf{Type} \rbrace$
 
-~~~lean
-def KummerCoverRamificationIndex : Prop :=
-~~~
+- $[ \mathsf{Field} \thinspace k ]$
+
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $[ \mathsf{Algebra} \thinspace k \thinspace F ]$
+
+- $( P \thinspace Q : \mathsf{HPlace} \thinspace k \thinspace F )$
+
+The conclusion is
+
+$$
+( \forall f : F , f \in P . 1 \leftrightarrow f \in Q . 1 ) \leftrightarrow P = Q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem place_mem_iff_iff_eq
+    {k F : Type}
+    [Field k]
+    [Field F]
+    [Algebra k F]
+    (P Q : HPlace k F) :
+    (∀ f : F, f ∈ P.1 ↔ f ∈ Q.1) ↔ P = Q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlaceMatching"]
+    m1["PlacesAbove"]
+    m2["Statements"]
+    m3["ConstantField"]
+    m4["Part02"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[KummerCovers.PlaceMatching](PlaceMatching.lean) · [KummerCovers.PlacesAbove](PlacesAbove.lean) · [KummerCovers.Statements](Statements.lean) · [PRankTower.ConstantField](../../Curves/PRankTower/ConstantField.lean) · [DivisorClassLevel.Part02](../../Curves/DivisorClassLevel/Part02.lean)
 
 ## Files here
 
@@ -64,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LayerFieldMaps | 3 | [KummerCovers/RootExistence](RootExistence.lean) → [LayerFieldMaps/KummerCovers](../LayerFieldMaps/KummerCovers.lean) |
 | Curves | 2 | [KummerCovers/PlacesAbove](PlacesAbove.lean) → [DivisorClassLevel/Part02](../../Curves/DivisorClassLevel/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

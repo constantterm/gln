@@ -16,17 +16,55 @@ One exit from this directory is [FlatDescent](FlatDescent.lean), imported by [Al
 
 [RegularityDescent/FlatDescent](FlatDescent.lean) → [RigidSpaces/RegularLocalRings](../../../AllFields/RigidSpaces/RegularLocalRings.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FlatDescent.lean](FlatDescent.lean#L11) at line 11
+## Statement of `HasFiniteFreeResolution₂.zero_iff`
 
-~~~lean
-theorem isRegularLocalRing_of_flat_of_finiteFreeResolution (A B : Type) [CommRing A] [CommRing B] [Algebra A B]
-~~~
+In a related module on the import path, [FiniteFreeResolutions.Defs](../../FiniteFreeResolutions/Defs.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FlatBaseChange.lean](FlatBaseChange.lean#L32) at line 32
+- $\lbrace M : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem finiteFreeResolution_of_tensor [IsNoetherianRing A] [IsLocalRing A] [IsLocalRing B] [IsLocalHom (algebraMap A B)]
-~~~
+- $[ \mathsf{AddCommGroup} \thinspace M ]$
+
+- $[ \mathsf{Module} \thinspace A \thinspace M ]$
+
+Here $\mathbf{N1}$ denotes `HasFiniteFreeResolution`.
+
+The conclusion is
+
+$$
+\mathbf{N1}_{2} \thinspace A \thinspace M \thinspace 0 \leftrightarrow \mathsf{Module} . \mathsf{Finite} \thinspace A \thinspace M \land \mathsf{Module} . \mathsf{Free} \thinspace A \thinspace M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem HasFiniteFreeResolution₂.zero_iff
+    {M : Type}
+    [AddCommGroup M]
+    [Module A M] :
+    HasFiniteFreeResolution₂ A M 0 ↔ Module.Finite A M ∧ Module.Free A M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["FlatBaseChange"]
+    m2["FlatDescent"]
+    m3["Localization"]
+    m4["Schanuel"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m0 --> m4
+```
+
+[FiniteFreeResolutions.Defs](../../FiniteFreeResolutions/Defs.lean) · [RegularityDescent.FlatBaseChange](FlatBaseChange.lean) · [RegularityDescent.FlatDescent](FlatDescent.lean) · [FiniteFreeResolutions.Localization](../../FiniteFreeResolutions/Localization.lean) · [FiniteFreeResolutions.Schanuel](../../FiniteFreeResolutions/Schanuel.lean)
 
 ## Files here
 
@@ -52,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [RegularityDescent/FlatDescent](FlatDescent.lean) → [RigidSpaces/RegularLocalRings](../../../AllFields/RigidSpaces/RegularLocalRings.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

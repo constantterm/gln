@@ -16,17 +16,47 @@ One exit from this directory is [Factors](Factors.lean), imported by [Abelian/Or
 
 [CanonicalLifts/Factors](Factors.lean) → [Order/Main](../Main.lean) → … 5 modules … → [Results/Definitions](../../../../../../Results/Definitions.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Factors.lean](Factors.lean#L19) at line 19
+## Statement of `int_neg`
 
-~~~lean
-theorem factors (H : Frames h c₀) {X : Family ℓ (8 * h)} (B : X.Basic) : Abelian.Vectors.Factors H X := by
-~~~
+In this directory, [CanonicalLifts.HilbertSchmidtNorm](HilbertSchmidtNorm.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L114) at line 114
+- $( A : \mathsf{Matrix} \thinspace \iota \thinspace \kappa \thinspace \mathbb{Z} )$
 
-~~~lean
-theorem seeds [Entries W] (hg : 0 < g) : ∃ C, ∀ (I : Index) (a : I → D.primes), I.HasSize (fun i => (D.v (a i)).p) 1 →
-~~~
+The conclusion is
+
+$$
+\mathsf{intMat} \thinspace R \thinspace ( - A ) = - \mathsf{intMat} \thinspace R \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem int_neg
+    (A : Matrix ι κ ℤ) :
+    intMat R (-A) = -intMat R A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["HilbertSchmidtNorm"]
+    m2["ReducedBasis"]
+    m3["Tensors"]
+    m4["Casimir"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[CanonicalLifts.Defs](Defs.lean) · [CanonicalLifts.HilbertSchmidtNorm](HilbertSchmidtNorm.lean) · [CanonicalLifts.ReducedBasis](ReducedBasis.lean) · [CanonicalLifts.Tensors](Tensors.lean) · [CanonicalLifts.Casimir](Casimir.lean)
 
 ## Files here
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 2 | [CanonicalLifts/Factors](Factors.lean) → [Order/Main](../Main.lean) |
 | FixedLattice | 1 | [CanonicalLifts/HilbertSchmidtNorm](HilbertSchmidtNorm.lean) → [FixedLattice/Tensors](../../FixedLattice/Tensors.lean) |
 | Frames | 1 | [CanonicalLifts/Defs](Defs.lean) → [Frames/LatticeGeneration](../Frames/LatticeGeneration.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

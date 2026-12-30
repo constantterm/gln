@@ -16,17 +16,45 @@ One exit from this directory is [SenTheorem](SenTheorem.lean), imported by [Padi
 
 [PeriodData/SenTheorem](SenTheorem.lean) → [DeRhamClasses/SplittingModule](../DeRhamClasses/SplittingModule.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SenTheorem.lean](SenTheorem.lean#L345) at line 345
+## Statement of `ex_lift`
 
-~~~lean
-theorem endS (p : ℕ) [Fact p.Prime] : SemistableOfBmaxAdmissible p := by
-~~~
+In this directory, [PeriodData.TraceDualBasis](TraceDualBasis.lean#L202) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LowerBound.lean](LowerBound.lean#L1090) at line 1090
+- $( \sigma : \mathsf{Sg} \thinspace E )$
 
-~~~lean
-theorem _root_.PhiModuleTheory.I.curveClassification_of_latticeModification (p : ℕ) [Fact p.Prime] (h0 : PhiModuleTheory.I.LatticeModificationClassification p) : PhiModuleTheory.I.CurveClassificationOut…
-~~~
+The conclusion is
+
+$$
+\exists \delta : \Gamma \thinspace p , \forall x : E , \delta \thinspace ( x : \mathsf{Qp} \thinspace p ) = \sigma \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex_lift
+    (σ : Sg E) :
+    ∃ δ : Γ p, ∀ x : E, δ (x : Qp p) = σ x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WittIdempotents"]
+    m1["TraceDualBasis"]
+    m2["FrobeniusMax<br/>ToCrystalline"]
+    m3["AdmissibleSummands"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[AdmissibleRepresentations.WittIdempotents](../../../../Functoriality/SmallRank/PadicHodgeTheory/AdmissibleRepresentations/WittIdempotents.lean) · [PeriodData.TraceDualBasis](TraceDualBasis.lean) · [PeriodRings.FrobeniusMaxToCrystalline](../../../../Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/FrobeniusMaxToCrystalline.lean) · [PeriodData.AdmissibleSummands](AdmissibleSummands.lean)
 
 ## Files here
 
@@ -72,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinConjecture | 2 | [PeriodData/ComponentEigenvectors](ComponentEigenvectors.lean) → [LocalParameters/CharactersAndRanks](../../../../ArtinConjecture/AllFields/Lifts/TameLevel/LocalParameters/CharactersAndRanks.lean) |
 | SemistablePeriods | 2 | [PeriodData/SenTheorem](SenTheorem.lean) → [SemistablePeriods/SemistableImpliesDeRham](../SemistablePeriods/SemistableImpliesDeRham.lean) |
 | TateSen | 2 | [PeriodData/ExtensionVanishing](ExtensionVanishing.lean) → [TateSen/SuccessiveApproximation](../TateSen/SuccessiveApproximation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

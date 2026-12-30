@@ -16,17 +16,52 @@ One exit from this directory is [ThetaFunctionNonzero](ThetaFunctionNonzero.lean
 
 [FaltingsNormBounds/ThetaFunctionNonzero](ThetaFunctionNonzero.lean) → [Statements/Main](../ThetaImage/Statements/Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ThetaFunctionNonzero.lean](ThetaFunctionNonzero.lean#L100) at line 100
+## Statement of `exists_quotient`
 
-~~~lean
-theorem thetaFunctionNonzero_holds : ThetaFunctionNonzero := by
-~~~
+In this directory, [FaltingsNormBounds.RealisationAlmostEverywhere](RealisationAlmostEverywhere.lean#L78) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statements.lean](Statements.lean#L19) at line 19
+- $\lbrace \mathsf{hM} : 0 \lt M \rbrace$
 
-~~~lean
-def chartRing (hM : 0 < M) (ρ : MvPolynomial (Characteristic g M) L →ₐ[L] F)
-~~~
+- $( k : \mathbf{N1} \thinspace \mathsf{hM} \thinspace \rho )$
+
+Here $\mathbf{N1}$ denotes `thetaFunctionField`.
+
+The conclusion is
+
+$$
+\exists P \thinspace Q : \mathsf{MvPolynomial} \thinspace ( \mathsf{Characteristic} \thinspace g \thinspace M ) \thinspace L , \rho \thinspace Q \ne 0 \land ( k : F ) = \rho \thinspace P / \rho \thinspace Q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_quotient
+    {hM : 0 < M}
+    (k : thetaFunctionField hM ρ) :
+    ∃ P Q : MvPolynomial (Characteristic g M) L, ρ Q ≠ 0 ∧ (k : F) = ρ P / ρ Q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Charts"]
+    m1["Realisation<br/>AlmostEverywhere"]
+    m2["FormsAndRealisations"]
+    m3["LinearDisjointness<br/>Standard"]
+    m4["RingHomAlmostEverywhere"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[FaltingsNormBounds.Charts](Charts.lean) · [FaltingsNormBounds.RealisationAlmostEverywhere](RealisationAlmostEverywhere.lean) · [FaltingsNormBounds.FormsAndRealisations](FormsAndRealisations.lean) · [SmoothThetaFamily.LinearDisjointnessStandard](../SmoothThetaFamily/LinearDisjointnessStandard.lean) · [Realization.RingHomAlmostEverywhere](../ThetaBicone/Realization/RingHomAlmostEverywhere.lean)
 
 ## Files here
 
@@ -65,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FaltingsThetaComparison | 6 | [FaltingsNormBounds/AnalyticZeroSetNull](AnalyticZeroSetNull.lean) → [Presentations/Main](../FaltingsThetaComparison/Presentations/Main.lean) |
 | ThetaImage | 6 | [FaltingsNormBounds/ThetaFunctionNonzero](ThetaFunctionNonzero.lean) → [Statements/Main](../ThetaImage/Statements/Main.lean) |
 | EffectiveFaltingsHeight | 1 | [FaltingsNormBounds/ThetaFunctionNonzero](ThetaFunctionNonzero.lean) → [EffectiveFaltingsHeight/ThetaCongruenceTransformation](../EffectiveFaltingsHeight/ThetaCongruenceTransformation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [FarBandNodes](FarBandNodes.lean), imported by [
 
 [Nodes/FarBandNodes](FarBandNodes.lean) → [Moments/BandIntersections](../Moments/BandIntersections.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FarBandNodes.lean](FarBandNodes.lean#L122) at line 122
+## Statement of `pad_on`
 
-~~~lean
-theorem res_band_eq_sum_fibres (three : 3 ≤ frank n) (band : OnBand pr η V) (meet : ∀ᶠ c in atTop, Meet V D c pr s) (good : ∀ 𝔭 ∈ s, ↑N ∉ 𝔭.asIdeal) (w : IsShort f σ)
-~~~
+In this directory, [Nodes.FormalCompletion](FormalCompletion.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FibreOnBand.lean](FibreOnBand.lean#L86) at line 86
+- $( h : \forall p \notin \Omega , u \thinspace p = 0 )$
 
-~~~lean
-theorem OnBand.mono (band : OnBand pr η W) (d : D ∈ (whole P).Div) (n : 0 ≤ D) (l : D ≤ W) : OnBand pr η D :=
-~~~
+The conclusion is
+
+$$
+\mathsf{pad} \thinspace \Omega \thinspace ( \mathsf{on} \thinspace \Omega \thinspace u ) = u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pad_on
+    (h : ∀ p ∉ Ω, u p = 0) :
+    pad Ω (on Ω u) = u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["FormalCompletion"]
+    m2["FibreOnBand"]
+    m3["SignedRestrictions"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Nodes.Defs](Defs.lean) · [Nodes.FormalCompletion](FormalCompletion.lean) · [Nodes.FibreOnBand](FibreOnBand.lean) · [Nodes.SignedRestrictions](SignedRestrictions.lean)
 
 ## Files here
 
@@ -65,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Moments | 3 | [Nodes/FarBandNodes](FarBandNodes.lean) → [Moments/BandIntersections](../Moments/BandIntersections.lean) |
 | Cover | 2 | [Nodes/CrossingFormula](CrossingFormula.lean) → [Cover/FixedPrime](../Cover/FixedPrime.lean) |
 | Volume | 2 | [Nodes/FibreOnBand](FibreOnBand.lean) → [Volume/DegreeSeries](../Volume/DegreeSeries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

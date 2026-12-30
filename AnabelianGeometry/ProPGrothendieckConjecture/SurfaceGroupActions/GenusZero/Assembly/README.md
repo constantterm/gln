@@ -16,17 +16,46 @@ One exit from this directory is [Part01](Part01.lean), imported by [SurfaceGroup
 
 [Assembly/Part01](Part01.lean) → [GenusZero/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L35) at line 35
+## Statement of `framesAndWeightsAtPoint_of_sectionOperators`
 
-~~~lean
-theorem genusZero_OZ_holds : MarkedLoopsGood := OZ_of_AN_RP_GZ_GK_LG_GW unipotent_an_holds unipotent_rp_holds genusZero_GZ_holds genusZero_GK_holds (LG_of_RP unipotent_rp_holds) genusZero_GW_holds
-~~~
+In this directory, [Assembly.Part02](Part02.lean#L19) gives the following theorem. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L21) at line 21
+Here $\mathbf{N1}$ denotes `StableNormalLevels`, $\mathbf{N2}$ denotes `LayerCohomologyBasis`, $\mathbf{N3}$ denotes `SectionOperators`, $\mathbf{N4}$ denotes `MarkedLineWeightsZeroOne`, $\mathbf{N5}$ denotes `FramesAndWeightsAtPoint`.
 
-~~~lean
-theorem FL0_of_TZ_NZ_TT_OZ (tz : OperatorKillsTraces) (nz : TraceKillingKillsHoms) (tt : TT) (oz : MarkedLoopsGood) : SurfaceActionLimitTower.GenusZeroDenseImageCriterion :=
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \to \mathbf{N2} \to \mathbf{N3} \to \mathbf{N4} \to \mathbf{N5}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem framesAndWeightsAtPoint_of_sectionOperators :
+    StableNormalLevels → LayerCohomologyBasis → SectionOperators → MarkedLineWeightsZeroOne → FramesAndWeightsAtPoint
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CurveReduction"]
+    m1["Part02"]
+    m2["Part03"]
+    m3["WeightSpan"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Assembly.CurveReduction](CurveReduction.lean) · [Assembly.Part02](Part02.lean) · [Curves.Part03](../../OnePuncture/Curves/Part03.lean) · [GenusZero.WeightSpan](../WeightSpan.lean) · [GenusZero.Main](../Main.lean)
 
 ## Files here
 
@@ -58,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | MarkedGroups | 3 | [Assembly/Part01](Part01.lean) → [FramesAndDerivations/FamilyRank](../../../MarkedGroups/FramesAndDerivations/FamilyRank.lean) |
 | Main.lean | 2 | [Assembly/Part01](Part01.lean) → [GenusZero/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

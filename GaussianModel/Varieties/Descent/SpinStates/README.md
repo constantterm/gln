@@ -16,17 +16,48 @@ One exit from this directory is [Defs](Defs.lean), imported by [Varieties/Descen
 
 [SpinStates/Defs](Defs.lean) → [Descent/EulerCharacteristic](../EulerCharacteristic.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L13) at line 13
+## Statement of `_root_.GaussianVarieties.Descent.exists_range_eq`
 
-~~~lean
-structure State where
-~~~
+In this directory, [SpinStates.InfinitelyManySpins](InfinitelyManySpins.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L41) at line 41
+- $( c : T . \mathsf{Countable} )$
 
-~~~lean
-theorem exists_state [Saturated F] [γ.HasSections] [Fintype κ] (div : S.Divides a₀) : ∃ P : Rig B γ.n K.len, ∀ (A : Arm γ K P.mid.v) (l : Frame) W (h : Sym) (Y Z : κ → Submodule 𝕌 𝕌),
-~~~
+- $( i : T . \mathsf{Infinite} )$
+
+The conclusion is
+
+$$
+\exists a : \mathsf{Frame} , \mathsf{Set} . \mathsf{range} \thinspace a = T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem _root_.GaussianVarieties.Descent.exists_range_eq
+    (c : T.Countable)
+    (i : T.Infinite) :
+    ∃ a : Frame, Set.range a = T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RationalApproximation"]
+    m1["InfinitelyManySpins"]
+    m2["SubquotientCopies"]
+    m3["WildSquare"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SpinStates.RationalApproximation](RationalApproximation.lean) · [SpinStates.InfinitelyManySpins](InfinitelyManySpins.lean) · [SpinStates.SubquotientCopies](SubquotientCopies.lean) · [SpinStates.WildSquare](WildSquare.lean)
 
 ## Files here
 
@@ -70,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EulerCharacteristic.lean | 1 | [SpinStates/Defs](Defs.lean) → [Descent/EulerCharacteristic](../EulerCharacteristic.lean) |
 | Spins.lean | 1 | [SpinStates/Defs](Defs.lean) → [Descent/Spins](../Spins.lean) |
 | WildImitation.lean | 1 | [SpinStates/Main](Main.lean) → [Descent/WildImitation](../WildImitation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

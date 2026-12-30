@@ -16,17 +16,44 @@ One exit from this directory is [ConeChart](ConeChart.lean), imported by [Quater
 
 [Nahm/ConeChart](ConeChart.lean) → [Position/Charts](../Charts.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConeChart.lean](ConeChart.lean#L170) at line 170
+## Statement of `mem_tsupport_adj`
 
-~~~lean
-theorem ker_eq_model (r : ∀ a, RotatesRayTo o a (ray a)) (m : level a ∈ far (-1) P.adj {level b}) :
-~~~
+In this directory, [Nahm.SeparatedPotentials](SeparatedPotentials.lean#L10) gives the following theorem. Section variables and instances remain in scope.
 
-From [CompactSpaces.lean](CompactSpaces.lean#L58) at line 58
+The conclusion is
 
-~~~lean
-theorem dist_integral_le {X : Type*} [MeasurableSpace X] {μ : Measure X} [IsProbabilityMeasure μ] {f g : X → ℝ} (i : Integrable f μ) (j : Integrable g μ) {ε : ℝ}
-~~~
+$$
+\sigma \in \mathsf{tsupport} \thinspace P . \mathsf{adj} \leftrightarrow \sigma^{-1} \in \mathsf{tsupport} \thinspace P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_tsupport_adj :
+    σ ∈ tsupport P.adj ↔ σ⁻¹ ∈ tsupport P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["SeparatedPotentials"]
+    m2["Homogeneous"]
+    m3["Cone"]
+    m4["GreenFunctions"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Nahm.Defs](Defs.lean) · [Nahm.SeparatedPotentials](SeparatedPotentials.lean) · [Nahm.Homogeneous](Homogeneous.lean) · [Gradient.Cone](../Gradient/Cone.lean) · [RichConfiguration.GreenFunctions](../RichConfiguration/GreenFunctions.lean)
 
 ## Files here
 
@@ -66,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Gradient | 2 | [Nahm/Eigenfunctions](Eigenfunctions.lean) → [Gradient/AffinePotential](../Gradient/AffinePotential.lean) |
 | RichConfiguration | 2 | [Nahm/CompactSpaces](CompactSpaces.lean) → [RichConfiguration/Cone](../RichConfiguration/Cone.lean) |
 | Charts.lean | 1 | [Nahm/ConeChart](ConeChart.lean) → [Position/Charts](../Charts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

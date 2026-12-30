@@ -16,17 +16,47 @@ One exit from this directory is [TwistedLimit](TwistedLimit.lean), imported by [
 
 [SummandTwists/TwistedLimit](TwistedLimit.lean) → [Tripod/TwistedPoint](../TwistedPoint.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [TwistedLimit.lean](TwistedLimit.lean#L116) at line 116
+## Statement of `vx_mem_range_vx_two_iff`
 
-~~~lean
-theorem twist₃ (z : U₃ O D →ₐ[O] E.Λ) (f) (γ : D.K.G) (g : Good S (d₃ D) (RingHom.ker z)) (fr : FreeAcross (d₃ D) D.K.G S (.range (vx D 2)) (RingHom.ker z))
-~~~
+In this directory, [SummandTwists.TwistedLimit](TwistedLimit.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Newton.lean](Newton.lean#L219) at line 219
+- $\lbrace a \thinspace i \rbrace$
 
-~~~lean
-theorem newton [IsCNL O] {P} (c : IsEquationalCondition (U := Ser O σ) (V := E.Λ⟦X⟧) P) {I : Ideal (Ser O σ)} (cnl : IsCNL (_ ⧸ I)) (z : Ser O σ →ₐ[O] E.Λ) [IsLocalHom z]
-~~~
+The conclusion is
+
+$$
+\mathsf{vx} \thinspace D \thinspace a \thinspace i \in \mathsf{Set} . \mathsf{range} \thinspace ( \mathsf{vx} \thinspace D \thinspace 2 ) \leftrightarrow a = 2
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem vx_mem_range_vx_two_iff
+    {a i} :
+    vx D a i ∈ Set.range (vx D 2) ↔ a = 2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CyclotomicPowerSeries"]
+    m1["TwistedLimit"]
+    m2["FormalSmoothness"]
+    m3["Newton"]
+    m4["TwistedPoint"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SummandTwists.CyclotomicPowerSeries](CyclotomicPowerSeries.lean) · [SummandTwists.TwistedLimit](TwistedLimit.lean) · [SummandTwists.FormalSmoothness](FormalSmoothness.lean) · [SummandTwists.Newton](Newton.lean) · [Tripod.TwistedPoint](../TwistedPoint.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFieldsProofs | 1 | [SummandTwists/Newton](Newton.lean) → [ArcExistence/NewtonAlongLine](../../../../../AllFieldsProofs/EveryField/ArcExistence/NewtonAlongLine.lean) |
 | ComplementarySummands.lean | 1 | [SummandTwists/BlockDiagonalSum](BlockDiagonalSum.lean) → [Tripod/ComplementarySummands](../ComplementarySummands.lean) |
 | TwistedPoint.lean | 1 | [SummandTwists/TwistedLimit](TwistedLimit.lean) → [Tripod/TwistedPoint](../TwistedPoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

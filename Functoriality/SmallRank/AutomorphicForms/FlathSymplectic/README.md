@@ -16,17 +16,49 @@ One exit from this directory is [Lemmas](Lemmas.lean), imported by [AllFields/Ar
 
 [FlathSymplectic/Lemmas](Lemmas.lean) → [ArchimedeanComponents/BoundedExtension](../../../../Results/AllFields/ArchimedeanComponents/BoundedExtension.lean) → [ArchimedeanComponents/Main](../../../../Results/AllFields/ArchimedeanComponents/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Lemmas.lean](Lemmas.lean#L747) at line 747
+## Statement of `exists_inducedFunctional_ne_zero`
 
-~~~lean
-theorem realise (h1 : ∀ i, μ i (D i) = 1) (hD : ∀ i, IsFundamentalDomain (Γ i) (D i) (μ i))
-~~~
+In this directory, [FlathSymplectic.WhittakerFunctional](WhittakerFunctional.lean#L90) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KFiniteCuspForms.lean](KFiniteCuspForms.lean#L315) at line 315
+- $( h : W \thinspace x \ne 0 )$
 
-~~~lean
-theorem inFlathR {κ} (hn : 1 ≤ n) (ψ : GlobalAddCharacter F S0) (m : SymplecticMeasureData F S0 n) (σ0 : Sigma0 F S0 n κ) : WhittakerFunctionals.FlathFactorisation ψ m σ0 := by
-~~~
+The conclusion is
+
+$$
+\exists u : E . E , \mathsf{Good} \thinspace \mathsf{j1} \thinspace \mathsf{j2} \thinspace X \thinspace u \land \mathsf{Lam} \thinspace \mathsf{j1} \thinspace \mathsf{j2} \thinspace W \thinspace u \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_inducedFunctional_ne_zero
+    (h : W x ≠ 0) :
+    ∃ u : E.E, Good j1 j2 X u ∧ Lam j1 j2 W u ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["WhittakerFunctional"]
+    m2["KFiniteCuspForms"]
+    m3["CompactQuotient"]
+    m4["LocalComponents"]
+    m5["FourierJacobiUniqueness"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FlathSymplectic.Lemmas](Lemmas.lean) · [FlathSymplectic.WhittakerFunctional](WhittakerFunctional.lean) · [FlathSymplectic.KFiniteCuspForms](KFiniteCuspForms.lean) · [AdelicGroups.CompactQuotient](../../Adeles/AdelicGroups/CompactQuotient.lean) · [FlathSymplectic.LocalComponents](LocalComponents.lean) · [AnalyticHypotheses.FourierJacobiUniqueness](../../Assembly/AnalyticHypotheses/FourierJacobiUniqueness.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FlathNumberField | 2 | [FlathSymplectic/IrreducibleFactor](IrreducibleFactor.lean) → [FlathNumberField/CasimirOperator](../FlathNumberField/CasimirOperator.lean) |
 | StrongMultiplicityOne | 2 | [FlathSymplectic/WhittakerFunctional](WhittakerFunctional.lean) → [StrongMultiplicityOne/SymplecticMatrixDatum](../StrongMultiplicityOne/SymplecticMatrixDatum.lean) |
 | CuspidalSpectrum | 1 | [FlathSymplectic/Lemmas](Lemmas.lean) → [CuspidalSpectrum/Lemmas](../CuspidalSpectrum/Lemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

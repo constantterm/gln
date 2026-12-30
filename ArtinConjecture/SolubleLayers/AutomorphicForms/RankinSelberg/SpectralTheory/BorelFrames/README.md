@@ -16,17 +16,49 @@ One exit from this directory is [TwistFamilies](TwistFamilies.lean), imported by
 
 [BorelFrames/TwistFamilies](TwistFamilies.lean) → [SpectralTheory/GenericComponents](../GenericComponents.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [TwistFamilies.lean](TwistFamilies.lean#L90) at line 90
+## Statement of `ann_iso`
 
-~~~lean
-theorem satakeParams_iff (ex : ∀ f : RamanujanSelberg.Form k, Sph f.φ → ∃ σ, Loc v f.φ σ) {i : Fin n → Idx Sg} {t} (h : IsDatumOfIsobaricSum Sg r S (datum i t)) (σ : LocalCorrespondence.Irr (lf v) r) :
-~~~
+In this directory, [BorelFrames.UnitaryTwists](UnitaryTwists.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnitaryTwists.lean](UnitaryTwists.lean#L73) at line 73
+- $( h : \mathbf{N1} . \mathbf{N2} \thinspace \rho \thinspace \rho^{\prime} )$
 
-~~~lean
-theorem exists_family (P : AutomorphicRepresentationsGL.LocalGLRepresentationTheorems) {m : ℕ} {d : Fin m → ℕ} (pos : ∀ j, 0 < d j) (hn : ∑ j, d j = n) (σ : ∀ j, Rp (GLv (Fin (d j)) x.v))
-~~~
+Here $\mathbf{N1}$ denotes `AutomorphicRepresentationsGL`, $\mathbf{N2}$ denotes `IsIsomorphicRep`.
+
+The conclusion is
+
+$$
+\mathsf{ann} \thinspace U \thinspace g \thinspace \rho = \mathsf{ann} \thinspace U \thinspace g \thinspace \rho^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ann_iso
+    (h : AutomorphicRepresentationsGL.IsIsomorphicRep ρ ρ') :
+    ann U g ρ = ann U g ρ'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Frame"]
+    m1["UnitaryTwists"]
+    m2["Twists"]
+    m3["TransposeInverse"]
+    m4["GenericComponents"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[BorelFrames.Frame](Frame.lean) · [BorelFrames.UnitaryTwists](UnitaryTwists.lean) · [LocalLanglands.Twists](../../../../../../Functoriality/SmallRank/PadicGroups/LocalLanglands/Twists.lean) · [LocalLanglands.TransposeInverse](../../../../../../Functoriality/Statements/Assembly/LocalLanglands/TransposeInverse.lean) · [SpectralTheory.GenericComponents](../GenericComponents.lean)
 
 ## Files here
 
@@ -57,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GenericComponents.lean | 2 | [BorelFrames/TwistFamilies](TwistFamilies.lean) → [SpectralTheory/GenericComponents](../GenericComponents.lean) |
 | AutomorphicFamilies | 1 | [BorelFrames/TwistFamilies](TwistFamilies.lean) → [AutomorphicFamilies/NoShiftsTheorem](../../../AutomorphicFamilies/NoShiftsTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

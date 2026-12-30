@@ -16,17 +16,47 @@ One exit from this directory is [DivisorClassGroup](DivisorClassGroup.lean), imp
 
 [AlgebraicCurve/DivisorClassGroup](DivisorClassGroup.lean) → [RiemannRoch/AlgebraicallyClosed](../../Theorems/Curves/RiemannRoch/AlgebraicallyClosed.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DivisorClassGroup.lean](DivisorClassGroup.lean#L478) at line 478
+## Statement of `diagonal_mem_adeleBdd_iff`
 
-~~~lean
-theorem ofHeightOneSpectrum_toValuationSubring [Algebra K R] [IsScalarTower K R F]
-~~~
+In this directory, [AlgebraicCurve.AdelicIndex](AdelicIndex.lean#L88) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IsCurveOver.lean](IsCurveOver.lean#L70) at line 70
+- $\lbrace f : F \rbrace$
 
-~~~lean
-theorem forall_deg_eq_one_of_isAlgClosed [IsAlgClosed K] [IsCurveOver K F] :
-~~~
+The conclusion is
+
+$$
+\mathsf{diagonalHom} \thinspace K \thinspace F \thinspace f \in \mathsf{adeleBdd} \thinspace D \leftrightarrow f \in \mathsf{LSpace} \thinspace D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem diagonal_mem_adeleBdd_iff
+    {f : F} :
+    diagonalHom K F f ∈ adeleBdd D ↔ f ∈ LSpace D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Repartitions"]
+    m1["AdelicIndex"]
+    m2["LocalResidue"]
+    m3["RiemannRoch"]
+    m4["TateResidue"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[AlgebraicCurve.Repartitions](Repartitions.lean) · [AlgebraicCurve.AdelicIndex](AdelicIndex.lean) · [AlgebraicCurve.LocalResidue](LocalResidue.lean) · [AlgebraicCurve.RiemannRoch](RiemannRoch.lean) · [AlgebraicCurve.TateResidue](TateResidue.lean)
 
 ## Files here
 
@@ -89,5 +119,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ModularCurve | 11 | [AlgebraicCurve/DivisorClassGroup](DivisorClassGroup.lean) → [ModularCurve/CanonicalDivisor](../ModularCurve/CanonicalDivisor.lean) |
 | Functoriality | 8 | [AlgebraicCurve/RatFuncPlaceClassification](RatFuncPlaceClassification.lean) → [TateModule/KernelBound](../../../../Functoriality/SmallRank/EllipticCurves/TateModule/KernelBound.lean) |
 | AnabelianGeometry | 3 | [AlgebraicCurve/RatFuncPlaces](RatFuncPlaces.lean) → [Jacobians/Places](../../../../AnabelianGeometry/SectionConjecture/Jacobians/Places.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [SolubleTower](SolubleTower.lean), imported by [
 
 [SerreFontaineMazur/SolubleTower](SolubleTower.lean) → [Reciprocity/GaloisRepresentations](../../../../Reciprocity/RegularWeight/Assembly/Reciprocity/GaloisRepresentations.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SolubleTower.lean](SolubleTower.lean#L408) at line 408
+## Statement of `galois_ii_eq_or_eq_neg`
 
-~~~lean
-theorem cmCurveTorsionFieldSoluble_holds : CMCurveTorsionFieldSoluble := fun _ _ _ l2 tF =>
-~~~
+In this directory, [SerreFontaineMazur.SolubleTower](SolubleTower.lean#L234) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L1021) at line 1021
+- $( g : G )$
 
-~~~lean
-theorem locAOf' : KhareWintenbergerLifts.T.LocAOf' := by
-~~~
+The conclusion is
+
+$$
+g \thinspace \mathsf{ii} = \mathsf{ii} \lor g \thinspace \mathsf{ii} = - \mathsf{ii}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem galois_ii_eq_or_eq_neg
+    (g : G) :
+    g ii = ii ∨ g ii = -ii
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["SolubleTower"]
+    m2["HodgeTateCharacters"]
+    m3["Chebotarev"]
+    m4["GaloisRepresentations"]
+    m5["FrobeniusPowerSums"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SerreFontaineMazur.Defs](Defs.lean) · [SerreFontaineMazur.SolubleTower](SolubleTower.lean) · [AlgebraicCharacters.HodgeTateCharacters](../../ClassFieldTheory/AlgebraicCharacters/HodgeTateCharacters.lean) · [Reciprocity.Chebotarev](../../ClassFieldTheory/Reciprocity/Chebotarev.lean) · [Reciprocity.GaloisRepresentations](../../../../Reciprocity/RegularWeight/Assembly/Reciprocity/GaloisRepresentations.lean) · [AbelianSurfaceModularity.FrobeniusPowerSums](../../AutomorphicForms/AbelianSurfaceModularity/FrobeniusPowerSums.lean)
 
 ## Files here
 
@@ -68,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SerreNebentypus | 9 | [SerreFontaineMazur/Defs](Defs.lean) → [SerreNebentypus/Deformations](../SerreNebentypus/Deformations.lean) |
 | AutomorphicForms | 8 | [SerreFontaineMazur/SolubleTower](SolubleTower.lean) → [AbelianSurfaceModularity/FrobeniusPowerSums](../../AutomorphicForms/AbelianSurfaceModularity/FrobeniusPowerSums.lean) |
 | FontaineMazurGL2 | 5 | [SerreFontaineMazur/Defs](Defs.lean) → [FontaineMazurGL2/Defs](../FontaineMazurGL2/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [Comparison](Comparison.lean), imported by [AllF
 
 [InfinitePlaces/Comparison](Comparison.lean) → [SenTheory/SenTheorem](../../../../../Results/AllFields/SenTheory/SenTheorem.lean) → [SenTheory/Main](../../../../../Results/AllFields/SenTheory/Main.lean) → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Comparison.lean](Comparison.lean#L115) at line 115
+## Statement of `exists_angle_eq`
 
-~~~lean
-theorem hasWeightsAt_of_isRChar (h : LocalCoefficients.IsRChar σ χ a ν) (eq : ∀ g, (ψ g).val 0 0 = (ν (inclusion CharactersWithLocalConditions.Qb F g)).val.val)
-~~~
+In this directory, [InfinitePlaces.Rational](Rational.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Traces.lean](Traces.lean#L104) at line 104
+- $\lbrace k : \mathbb{Z} \rbrace$
 
-~~~lean
-theorem angles_eq_sum [Inputs.EllipticCurves] {bad} {𝔔 : ∀ p, PrimeAbove Ω p} {𝒮 : Set (Parameter 𝔔)} {P} {σ : 𝕜 →+* ℂ}
-~~~
+- $( \mathsf{mem} : k \in P . \mathsf{angles} )$
+
+The conclusion is
+
+$$
+\exists a \le w , k = w - 2 \cdot a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_angle_eq
+    {k : ℤ}
+    (mem : k ∈ P.angles) :
+    ∃ a ≤ w, k = w - 2 * a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Parameter"]
+    m1["InfinitePlaces.Rational"]
+    m2["HodgeTate.Rational"]
+    m3["Infinity"]
+    m4["Algebraic"]
+    m5["Induction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[EulerFactors.Parameter](../../HasseWeil/EulerFactors/Parameter.lean) · [InfinitePlaces.Rational](Rational.lean) · [HodgeTate.Rational](../../HasseWeil/SerreGammaFactor/HodgeTate/Rational.lean) · [SerreGammaFactor.Infinity](../../HasseWeil/SerreGammaFactor/Infinity.lean) · [InfinitePlaces.Algebraic](Algebraic.lean) · [NumberFields.Induction](../../NumberFields/Induction.lean)
 
 ## Files here
 
@@ -71,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllWeights | 3 | [InfinitePlaces/Comparison](Comparison.lean) → [PeriodRingComparison/DeRham](../../../../AllWeights/PadicHodgeTheory/PeriodRingComparison/DeRham.lean) |
 | Statement.lean | 1 | [InfinitePlaces/Statement](Statement.lean) → [CMFields/Statement](../Statement.lean) |
 | Weights | 1 | [InfinitePlaces/Traces](Traces.lean) → [Weights/DeRhamTraces](../../Weights/DeRhamTraces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

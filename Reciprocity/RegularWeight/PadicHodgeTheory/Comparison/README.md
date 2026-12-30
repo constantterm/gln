@@ -16,17 +16,52 @@ One exit from this directory is [BergerTheorem](BergerTheorem.lean), imported by
 
 [Comparison/BergerTheorem](BergerTheorem.lean) → [Reciprocity/GaloisRepresentations](../../Assembly/Reciprocity/GaloisRepresentations.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BergerTheorem.lean](BergerTheorem.lean#L5) at line 5
+## Statement of `mem_gal`
 
-~~~lean
-theorem berger : BergerDeRhamPotSemistable := fun p n _ H ρ h => by
-~~~
+In this directory, [Comparison.Definitions](Definitions.lean#L76) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Definitions.lean](Definitions.lean#L1253) at line 1253
+- $\lbrace k : \mathsf{Fld} \rbrace$
 
-~~~lean
-theorem thetaW_of_cmCharacterExistence (h25 : WeilDeligneTheory.CMCharacterExistence) (hcf : WeilDeligneTheory.T.ChrFin 1) (hch : DeRhamCharacterPotCrystalline) (C : ∀ (p : ℕ) [Fact p.Prime], Ctx p)
-~~~
+- $\lbrace g : \mathsf{AbsGaloisRat} \rbrace$
+
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace k \leftrightarrow \forall x \in k , g \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_gal
+    {k : Fld}
+    {g : AbsGaloisRat} :
+    g ∈ Gal k ↔ ∀ x ∈ k, g x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["Definitions"]
+    m2["Statement"]
+    m3["UnramifiedCrystalline"]
+    m4["BergerTheorem"]
+    m5["DeRhamCharacters"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [Comparison.Definitions](Definitions.lean) · [WeilDeligne.Statement](../../../../Functoriality/SmallRank/GaloisRepresentations/WeilDeligne/Statement.lean) · [AdmissibleRepresentations.UnramifiedCrystalline](../../../../Functoriality/SmallRank/PadicHodgeTheory/AdmissibleRepresentations/UnramifiedCrystalline.lean) · [Comparison.BergerTheorem](BergerTheorem.lean) · [Comparison.DeRhamCharacters](DeRhamCharacters.lean)
 
 ## Files here
 
@@ -61,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 6 | [Comparison/Definitions](Definitions.lean) → [Automorphy/DeRhamCharacters](../../GaloisRepresentations/Automorphy/DeRhamCharacters.lean) |
 | ArtinConjecture | 4 | [Comparison/Definitions](Definitions.lean) → [AxisInjectivity/GaloisMembership](../../../../ArtinConjecture/GaloisFields/ClassFieldTheory/AxisInjectivity/GaloisMembership.lean) |
 | AutomorphicForms | 3 | [Comparison/Definitions](Definitions.lean) → [BaseChange/Defs](../../AutomorphicForms/BaseChange/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

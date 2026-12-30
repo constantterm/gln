@@ -16,17 +16,56 @@ One exit from this directory is [OpenStabilisers](OpenStabilisers.lean), importe
 
 [Tower/OpenStabilisers](OpenStabilisers.lean) → [AlgebraicNumbers/RankOne](../../Curves/Valuations/AlgebraicNumbers/RankOne.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OpenStabilisers.lean](OpenStabilisers.lean#L141) at line 141
+## Statement of `TowBase_pole`
 
-~~~lean
-theorem TowBase_base (hCh : PartsDef38) (hRk : AlgClosureValuationOverPrimeRankOne) : FixedDiscBaseExists₂ := by
-~~~
+In this directory, [Tower.OpenStabilisers](OpenStabilisers.lean#L86) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RankOneValuationRing.lean](RankOneValuationRing.lean#L198) at line 198
+- $( \mathsf{hF} : \mathsf{IsFunField} \thinspace \Omega \thinspace F )$
 
-~~~lean
-theorem valuationRankOneResidueAlgClosed_holds : ValuationRankOneResidueAlgClosed := by
-~~~
+- $\lbrace g : \mathbb{N} \rbrace$
+
+- $( \mathsf{hg} : \mathsf{IsGenus} \thinspace \Omega \thinspace F \thinspace ( g : \mathbb{Z} ) )$
+
+- $( P : \mathsf{HPlace} \thinspace \Omega \thinspace F )$
+
+The conclusion is
+
+$$
+\exists f : F , f \notin P . 1 \land \forall Q : \mathsf{HPlace} \thinspace \Omega \thinspace F , f \notin Q . 1 \to Q = P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem TowBase_pole
+    (hF : IsFunField Ω F)
+    {g : ℕ}
+    (hg : IsGenus Ω F (g : ℤ))
+    (P : HPlace Ω F) :
+    ∃ f : F, f ∉ P.1 ∧ ∀ Q : HPlace Ω F, f ∉ Q.1 → Q = P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EmbeddingValuationRing"]
+    m1["OpenStabilisers"]
+    m2["MovingLemma"]
+    m3["PlacesDegreeOne"]
+    m4["RankOne"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ResidueAction.EmbeddingValuationRing](../ResidueAction/EmbeddingValuationRing.lean) · [Tower.OpenStabilisers](OpenStabilisers.lean) · [Curves.MovingLemma](../Curves/MovingLemma.lean) · [Curves.PlacesDegreeOne](../Curves/PlacesDegreeOne.lean) · [AlgebraicNumbers.RankOne](../../Curves/Valuations/AlgebraicNumbers/RankOne.lean)
 
 ## Files here
 
@@ -69,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FundamentalGroups | 3 | [Tower/KrullTopology](KrullTopology.lean) → [GroupOfPairs/KernelBijection](../../FundamentalGroups/GroupOfPairs/KernelBijection.lean) |
 | GaussRing | 2 | [Tower/LiftsOfAutomorphisms](LiftsOfAutomorphisms.lean) → [GaussRing/ExtensionClosedConstants](../GaussRing/ExtensionClosedConstants.lean) |
 | ConstantExtension | 1 | [Tower/CoordinateAndGenus](CoordinateAndGenus.lean) → [ConstantExtension/Genus](../ConstantExtension/Genus.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

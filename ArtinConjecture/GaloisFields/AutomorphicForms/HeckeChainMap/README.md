@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [HeckeChainMap/Main](Main.lean) → [SignLemma/FromHypotheses](../SignLemma/FromHypotheses.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `ex_fin`
 
-~~~lean
-theorem ArtinGalois.HarmonicFormComparison.chainH_holds : ArtinGalois.HarmonicFormComparison.ChainH := by
-~~~
+In this directory, [HeckeChainMap.Exponential](Exponential.lean#L64) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OrbitShift.lean](OrbitShift.lean#L65) at line 65
+- $( Y : \mathbf{N1} \thinspace D \thinspace j )$
 
-~~~lean
-theorem dual_ext {V : Type} [AddCommGroup V] [Module ℂ V] {v w : V} (h : ∀ ℓ : Module.Dual ℂ V, ℓ v = ℓ w) :
-~~~
+Here $\mathbf{N1}$ denotes `RealLieAlgebraCoordinates`, $\mathbf{N2}$ denotes `adelicFinitePart`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace D \thinspace ( \mathsf{ex} \thinspace D \thinspace j \thinspace Y ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex_fin
+    (Y : RealLieAlgebraCoordinates D j) :
+    adelicFinitePart D (ex D j Y) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Embeddings"]
+    m1["Exponential"]
+    m2["DerivedRepresentation"]
+    m3["LieAlgebraDecomposition"]
+    m4["KFiniteMembership"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[HeckeChainMap.Embeddings](Embeddings.lean) · [HeckeChainMap.Exponential](Exponential.lean) · [HeckeChainMap.DerivedRepresentation](DerivedRepresentation.lean) · [FormTransport.LieAlgebraDecomposition](../FormTransport/LieAlgebraDecomposition.lean) · [KFiniteSmoothness.KFiniteMembership](../KFiniteSmoothness/KFiniteMembership.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | KFiniteSmoothness | 1 | [HeckeChainMap/Exponential](Exponential.lean) → [KFiniteSmoothness/KFiniteMembership](../KFiniteSmoothness/KFiniteMembership.lean) |
 | RepresentativeIndependence | 1 | [HeckeChainMap/InfinitePart](InfinitePart.lean) → [RepresentativeIndependence/CompactEquivariance](../RepresentativeIndependence/CompactEquivariance.lean) |
 | SignLemma | 1 | [HeckeChainMap/Main](Main.lean) → [SignLemma/FromHypotheses](../SignLemma/FromHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

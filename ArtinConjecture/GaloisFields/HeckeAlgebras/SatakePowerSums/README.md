@@ -16,17 +16,57 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicFamil
 
 [SatakePowerSums/Main](Main.lean) → [UnramifiedTestFunctions/SplitPlaces](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/UnramifiedTestFunctions/SplitPlaces.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L27) at line 27
+## Statement of `prod_pow_bd`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.SatM.kSat_holds : ArtinGalois.AutomorphicHeckeAnalysis.SatM.SatakeExpansionSymmetricMonomial := by
-~~~
+In this directory, [SatakePowerSums.HeckeExpansion](HeckeExpansion.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HeckeExpansion.lean](HeckeExpansion.lean#L25) at line 25
+- $\lbrace \alpha : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.SatM.inertSatakeExpansionOfSplit_holds : ArtinGalois.AutomorphicHeckeAnalysis.SatM.InertSatakeExpansionOfSplit := by
-~~~
+- $( l : \mathsf{List} \thinspace \alpha )$
+
+- $( f \thinspace g : \alpha \to \mathbb{R} )$
+
+- $( e : \mathbb{N} )$
+
+- $( h : \forall x \in l , 0 \le f \thinspace x \land f \thinspace x \le g \thinspace x^{e} )$
+
+The conclusion is
+
+$$
+0 \le ( l . \mathsf{map} \thinspace f ) . \mathsf{prod} \land ( l . \mathsf{map} \thinspace f ) . \mathsf{prod} \le ( l . \mathsf{map} \thinspace g ) . \mathsf{prod}^{e}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem prod_pow_bd
+    {α : Type}
+    (l : List α)
+    (f g : α → ℝ)
+    (e : ℕ)
+    (h : ∀ x ∈ l, 0 ≤ f x ∧ f x ≤ g x ^ e) :
+    0 ≤ (l.map f).prod ∧ (l.map f).prod ≤ (l.map g).prod ^ e
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DiagonalCosets"]
+    m1["HeckeExpansion"]
+    m2["Main"]
+    m3["InertTestFunctions"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SatakePowerSums.DiagonalCosets](DiagonalCosets.lean) · [SatakePowerSums.HeckeExpansion](HeckeExpansion.lean) · [InertTestFunctions.Main](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/InertTestFunctions/Main.lean) · [AutomorphicFamilies.InertTestFunctions](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/InertTestFunctions.lean)
 
 ## Files here
 
@@ -58,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 3 | [SatakePowerSums/Main](Main.lean) → [UnramifiedTestFunctions/SplitPlaces](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/UnramifiedTestFunctions/SplitPlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

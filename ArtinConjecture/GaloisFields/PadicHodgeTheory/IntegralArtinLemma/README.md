@@ -16,17 +16,54 @@ One exit from this directory is [FinitenessVariant](FinitenessVariant.lean), imp
 
 [IntegralArtinLemma/FinitenessVariant](FinitenessVariant.lean) → [TwistFamilies/BoundaryValueHypotheses](../../../SolubleLayers/AutomorphicForms/TwistFamilies/BoundaryValueHypotheses.lean) → … 23 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FinitenessVariant.lean](FinitenessVariant.lean#L58) at line 58
+## Statement of `mem_fixR_iff`
 
-~~~lean
-theorem ArtinGalois.PadicHodgeTateDualityStatements.fin178bC_holds : ArtinGalois.PadicHodgeTateDualityStatements.Fin178bC := by
-~~~
+In this directory, [IntegralArtinLemma.CosetRepresentatives](CosetRepresentatives.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CosetRepresentatives.lean](CosetRepresentatives.lean#L42) at line 42
+- $\lbrace H : \mathsf{Subgroup} \thinspace ( \Gamma \thinspace p ) \rbrace$
 
-~~~lean
-theorem exists_pow_dvd {z : Fl p} (hz : IsZeta z) {D : Fl p} (hD : D ≠ 0) : ∃ k : ℕ, D ∣ varpi z ^ k := by
-~~~
+- $\lbrace x : \mathsf{Fl} \thinspace p \rbrace$
+
+Here $\mathbf{N1}$ denotes `fixedFieldIntegers`.
+
+The conclusion is
+
+$$
+x \in \mathbf{N1} \thinspace H \leftrightarrow \forall g \in H , \sigma F \thinspace g \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_fixR_iff
+    {H : Subgroup (Γ p)}
+    {x : Fl p} :
+    x ∈ fixedFieldIntegers H ↔ ∀ g ∈ H, σF g x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ApproximateInvariants"]
+    m1["CosetRepresentatives"]
+    m2["AxSenTate"]
+    m3["CyclotomicKernelAction"]
+    m4["SpanningFamilyVariant"]
+    m5["SpanningFamily"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CyclotomicDescent.ApproximateInvariants](../CyclotomicDescent/ApproximateInvariants.lean) · [IntegralArtinLemma.CosetRepresentatives](CosetRepresentatives.lean) · [FrobeniusAnnulus.AxSenTate](../FrobeniusAnnulus/AxSenTate.lean) · [CyclotomicDescent.CyclotomicKernelAction](../CyclotomicDescent/CyclotomicKernelAction.lean) · [IntegralArtinLemma.SpanningFamilyVariant](SpanningFamilyVariant.lean) · [IntegralArtinLemma.SpanningFamily](SpanningFamily.lean)
 
 ## Files here
 
@@ -57,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | CoefficientLifting | 1 | [IntegralArtinLemma/CosetRepresentatives](CosetRepresentatives.lean) → [CoefficientLifting/LinearCombination](../CoefficientLifting/LinearCombination.lean) |
 | SolubleLayers | 1 | [IntegralArtinLemma/FinitenessVariant](FinitenessVariant.lean) → [TwistFamilies/BoundaryValueHypotheses](../../../SolubleLayers/AutomorphicForms/TwistFamilies/BoundaryValueHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,48 @@ One exit from this directory is [Part01](Part01.lean), imported by [Assembly/Ope
 
 [Lemmas/Part01](Part01.lean) → [Open/Part01](../../Assembly/Open/Part01.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L8) at line 8
+## Statement of `openTargetMapsGeometric_and_centralizer`
 
-~~~lean
-theorem g0_of (hR : ProPGrothendieck.HyperbolicCurves.RestrictionCompositionFormRules ∧ ProPGrothendieck.HyperbolicCurves.OrderOfZeroOfForms ∧ ProPGrothendieck.HyperbolicCurves.GaloisActionAndLayers ∧ P…
-~~~
+In a related module on the import path, [Open.Part01](../../Assembly/Open/Part01.lean#L25) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `OpenTargetMapsGeometric`, $\mathbf{N2}$ denotes `OpenCurveCentralizerGeometric`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \land \mathbf{N2} \land \mathsf{NPa}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem openTargetMapsGeometric_and_centralizer :
+    OpenTargetMapsGeometric ∧ OpenCurveCentralizerGeometric ∧ NPa
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas.Part01"]
+    m1["Open.Part01"]
+    m2["Main"]
+    m3["DiscretelyValuedSubfield"]
+    m4["Unit"]
+    m5["Averaging"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m1
+    m5 --> m1
+```
+
+[Lemmas.Part01](Part01.lean) · [Open.Part01](../../Assembly/Open/Part01.lean) · [Genericity.Main](../../AffineCurves/Genericity/Main.lean) · [Reductions.DiscretelyValuedSubfield](../../Reductions/DiscretelyValuedSubfield.lean) · [Assembly.Unit](../../Assembly/Unit.lean) · [DiscBounds.Averaging](../Averaging.lean)
 
 ## Files here
 
@@ -46,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [Lemmas/Part01](Part01.lean) → [Open/Part01](../../Assembly/Open/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

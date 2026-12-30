@@ -16,17 +16,52 @@ One exit from this directory is [ActionOnModularPoints](ActionOnModularPoints.le
 
 [SeriesMatrices/ActionOnModularPoints](ActionOnModularPoints.lean) → [BranchTransfer/BlockMatrices](../../TranscendenceDegreeOne/Families/BranchTransfer/BlockMatrices.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ActionOnModularPoints.lean](ActionOnModularPoints.lean#L162) at line 162
+## Statement of `mem_zeroCoordinates_iff`
 
-~~~lean
-theorem operator_eq_value_of_evaluationMatrix (ψ : PolynomialModuleFamily k (Option V) ν) {c : Mat k ν a.ix} (q : IsQuasiIsomorphism₂ c) (e : ∀ᶠ j in (b.U : Filter ℕ), ∃ w, c j = monomialEvaluationMatri…
-~~~
+In this directory, [SeriesMatrices.SmallSubspaces](SmallSubspaces.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ReductionHeights.lean](ReductionHeights.lean#L204) at line 204
+- $\lbrace B : \sigma \to \mathsf{Prop} \rbrace$
 
-~~~lean
-theorem pairOperator_mem_iff {χ : LaurentMatrixFamily V F.L κ μ} {D' t'} (h' : Low a H χ D' t') (u : Bud b H) (o : LaurentMatrixAdmissible a φ) (p : LaurentMatrixAdmissible a χ) (x) :
-~~~
+- $\lbrace x : \sigma \to k \rbrace$
+
+The conclusion is
+
+$$
+x \in \mathsf{zc} \thinspace k \thinspace B \leftrightarrow \forall a , B \thinspace a \to x \thinspace a = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_zeroCoordinates_iff
+    {B : σ → Prop}
+    {x : σ → k} :
+    x ∈ zc k B ↔ ∀ a, B a → x a = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LaurentMatrices"]
+    m1["SmallSubspaces"]
+    m2["SectionBound"]
+    m3["SeriesReduction"]
+    m4["Representatives"]
+    m5["MonomialMatrices"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Levels.LaurentMatrices](../Levels/LaurentMatrices.lean) · [SeriesMatrices.SmallSubspaces](SmallSubspaces.lean) · [PolynomialValues.SectionBound](../PolynomialValues/SectionBound.lean) · [SeriesMatrices.SeriesReduction](SeriesReduction.lean) · [SeriesMatrices.Representatives](Representatives.lean) · [SubstitutionMatrices.MonomialMatrices](../SubstitutionMatrices/MonomialMatrices.lean)
 
 ## Files here
 
@@ -66,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TranscendenceDegreeOne | 13 | [SeriesMatrices/ActionOnModularPoints](ActionOnModularPoints.lean) → [BranchTransfer/BlockMatrices](../../TranscendenceDegreeOne/Families/BranchTransfer/BlockMatrices.lean) |
 | SubstitutionMatrices | 3 | [SeriesMatrices/OperatorAlgebra](OperatorAlgebra.lean) → [SubstitutionMatrices/JetsToModules](../SubstitutionMatrices/JetsToModules.lean) |
 | Levels | 2 | [SeriesMatrices/OperatorAlgebra](OperatorAlgebra.lean) → [Levels/MatrixBlocks](../Levels/MatrixBlocks.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

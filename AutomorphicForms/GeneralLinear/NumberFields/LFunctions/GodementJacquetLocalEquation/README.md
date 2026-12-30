@@ -16,17 +16,48 @@ One exit from this directory is [ZetaIntegralIdeal](ZetaIntegralIdeal.lean), imp
 
 [GodementJacquetLocalEquation/ZetaIntegralIdeal](ZetaIntegralIdeal.lean) → [LocalFactors/FactorsOfParameters](../../../../../Reciprocity/LocalLanglands/LocalFactors/FactorsOfParameters.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ZetaIntegralIdeal.lean](ZetaIntegralIdeal.lean#L146) at line 146
+## Statement of `exists_right`
 
-~~~lean
-theorem across (S : IsStandard μ ψ) {π : Irr v n} (E : π.Equation μ ψ β β' P) (h : F ∈ quotients μ β (coeffs π.ρ)) :
-~~~
+In this directory, [GodementJacquetLocalEquation.BlockIntegration](BlockIntegration.lean#L63) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InductionStep.lean](InductionStep.lean#L18) at line 18
+- $( g : \mathsf{GLv} \thinspace v \thinspace n )$
 
-~~~lean
-theorem c_step (L : Pairs.Place v) : St_step L := by
-~~~
+- $( u : \mathsf{IsUnit} \thinspace ( g . \mathsf{val} . \mathsf{submatrix} \thinspace ( \mathsf{hi} \thinspace h ) \thinspace ( \mathsf{hi} \thinspace h ) ) )$
+
+The conclusion is
+
+$$
+\exists a \thinspace x \thinspace b \thinspace z , g = \mathsf{bt} \thinspace h \thinspace a \thinspace x \thinspace b \cdot \mathsf{lw} \thinspace h \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_right
+    (g : GLv v n)
+    (u : IsUnit (g.val.submatrix (hi h) (hi h))) :
+    ∃ a x b z, g = bt h a x b * lw h z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Steps"]
+    m1["BlockIntegration"]
+    m2["BlockNorms"]
+    m3["ZetaIntegralProducts"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LocalLanglandsCorollaries.Steps](../../PadicGroups/LocalLanglandsCorollaries/Steps.lean) · [GodementJacquetLocalEquation.BlockIntegration](BlockIntegration.lean) · [CuspidalSupport.BlockNorms](../../PadicGroups/CuspidalSupport/BlockNorms.lean) · [GodementJacquetLocalEquation.ZetaIntegralProducts](ZetaIntegralProducts.lean)
 
 ## Files here
 
@@ -60,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | PadicGroups | 4 | [GodementJacquetLocalEquation/InductionStep](InductionStep.lean) → [LocalLanglandsCorollaries/Main](../../PadicGroups/LocalLanglandsCorollaries/Main.lean) |
 | Reciprocity | 1 | [GodementJacquetLocalEquation/ZetaIntegralIdeal](ZetaIntegralIdeal.lean) → [LocalFactors/FactorsOfParameters](../../../../../Reciprocity/LocalLanglands/LocalFactors/FactorsOfParameters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

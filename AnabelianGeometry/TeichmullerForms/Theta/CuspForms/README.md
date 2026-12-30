@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [Theta/Tower/Vani
 
 [CuspForms/Main](Main.lean) → [Tower/Vanishing](../Tower/Vanishing.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L135) at line 135
+## Statement of `exists_weylSum_mul_ne_zero`
 
-~~~lean
-theorem exists_cuspForms (p : ℕ) [Fact p.Prime] (n : Type) [Fintype n] [DecidableEq n] {k : Type}
-~~~
+In this directory, [CuspForms.Isogeny](Isogeny.lean#L148) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Isogeny.lean](Isogeny.lean#L187) at line 187
+- $( \mathsf{hF} : \mathsf{IsThetaNull} \thinspace \psi \thinspace F )$
 
-~~~lean
-theorem exists_prod_weylSum_le [Nonempty n] (J : Type) [Fintype J] : ∃ C ≥ 0,
-~~~
+- $( \mathsf{h0} : F \ne 0 )$
+
+- $( t )$
+
+The conclusion is
+
+$$
+\exists z , \mathsf{weylSum} \thinspace \psi \thinspace a \thinspace F \thinspace ( z + t ) \cdot \mathsf{weylSum} \thinspace \psi \thinspace a \thinspace F \thinspace z \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_weylSum_mul_ne_zero
+    (hF : IsThetaNull ψ F)
+    (h0 : F ≠ 0)
+    (t) :
+    ∃ z, weylSum ψ a F (z + t) * weylSum ψ a F z ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Expansion"]
+    m1["Isogeny"]
+    m2["GaussianLattice<br/>ShortVector"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CuspForms.Expansion](Expansion.lean) · [CuspForms.Isogeny](Isogeny.lean) · [CuspForms.GaussianLatticeShortVector](GaussianLatticeShortVector.lean) · [CuspForms.Main](Main.lean)
 
 ## Files here
 
@@ -55,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Tower | 1 | [CuspForms/Main](Main.lean) → [Tower/Vanishing](../Tower/Vanishing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

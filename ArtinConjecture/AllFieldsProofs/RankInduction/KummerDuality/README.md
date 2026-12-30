@@ -16,11 +16,49 @@ One exit from this directory is [Kummer](Kummer.lean), imported by [RankInductio
 
 [KummerDuality/Kummer](Kummer.lean) → [ObstructionDuality/Dual](../ObstructionDuality/Dual.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Kummer.lean](Kummer.lean#L93) at line 93
+## Statement of `FrobIs.iff`
 
-~~~lean
-theorem adX_eq_self_of_mem_Wc₂ {n : ℕ} {R₀ : Type} [CommRing R₀] (X : D.K.G →* MatrixVectorAlgebra n R₀) (g : D.K.G) :
-~~~
+In a related module on the import path, [Ladder.ProPGroup](../../../AllFields/EisensteinDivisor/Ladder/ProPGroup.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( H : \mathsf{FrobIs} \thinspace S \thinspace w \thinspace g )$
+
+The conclusion is
+
+$$
+\mathsf{FrobIs} \thinspace S \thinspace w \thinspace h \leftrightarrow g^{-1} \cdot h \in \mathsf{pKer} \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem FrobIs.iff
+    (H : FrobIs S w g) :
+    FrobIs S w h ↔ g⁻¹ * h ∈ pKer S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProPGroup"]
+    m1["Kummer"]
+    m2["GlobalCocycles"]
+    m3["TwistedArtinianLift"]
+    m4["Dual"]
+    m5["TowerDefs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[Ladder.ProPGroup](../../../AllFields/EisensteinDivisor/Ladder/ProPGroup.lean) · [KummerDuality.Kummer](Kummer.lean) · [Units.GlobalCocycles](../../../AllFields/BaseChange/Units/GlobalCocycles.lean) · [ObstructionVanishing.TwistedArtinianLift](../ObstructionVanishing/TwistedArtinianLift.lean) · [ObstructionDuality.Dual](../ObstructionDuality/Dual.lean) · [Ladder.TowerDefs](../../../AllFields/EisensteinDivisor/Ladder/TowerDefs.lean)
 
 ## Files here
 
@@ -46,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ObstructionDuality | 1 | [KummerDuality/Kummer](Kummer.lean) → [ObstructionDuality/Dual](../ObstructionDuality/Dual.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

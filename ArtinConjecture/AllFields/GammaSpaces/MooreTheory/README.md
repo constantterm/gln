@@ -16,17 +16,47 @@ One exit from this directory is [TotalComplex](TotalComplex.lean), imported by [
 
 [MooreTheory/TotalComplex](TotalComplex.lean) → [Duality/DualityEquivalence](../Duality/DualityEquivalence.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TotalComplex.lean](TotalComplex.lean#L170) at line 170
+## Statement of `coord_ext`
 
-~~~lean
-lemma tri_step {S : Type*} [Category* S] {F E C : S ⥤ GSp} (f : F ⟶ E) (_ : ∀ B, Mono (f.app B)) (g o : E ⟶ C) (hT : ∀ B, Tri R (f.app B) (g.app B) (o.app B))
-~~~
+In this directory, [MooreTheory.Coefficients](Coefficients.lean#L45) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Devissage.lean](Devissage.lean#L149) at line 149
+- $\lbrace x \thinspace y : \mathsf{Tot} \thinspace R \thinspace X \rbrace$
 
-~~~lean
-theorem bijective_pi (p a : ℕ) [Fact p.Prime] {J : Type} (G : J → SimplicialGammaGroup) (hG : ∀ j, Special (ofGrp.obj (G j))) (i : ℕ) :
-~~~
+The conclusion is
+
+$$
+x = y \leftrightarrow \forall n \thinspace c , \mathsf{coord} \thinspace x \thinspace n \thinspace c = \mathsf{coord} \thinspace y \thinspace n \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma coord_ext
+    {x y : Tot R X} :
+    x = y ↔ ∀ n c, coord x n c = coord y n c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TotalComplex"]
+    m1["Coefficients"]
+    m2["Basis"]
+    m3["Devissage"]
+    m4["ReducedProduct"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[MooreTheory.TotalComplex](TotalComplex.lean) · [MooreTheory.Coefficients](Coefficients.lean) · [StableChains.Basis](../StableChains/Basis.lean) · [MooreTheory.Devissage](Devissage.lean) · [StableChains.ReducedProduct](../StableChains/ReducedProduct.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Duality | 2 | [MooreTheory/TotalComplex](TotalComplex.lean) → [Duality/DualityEquivalence](../Duality/DualityEquivalence.lean) |
 | Simplicial | 1 | [MooreTheory/HornFilling](HornFilling.lean) → [Simplicial/Moore](../Simplicial/Moore.lean) |
 | StableChains | 1 | [MooreTheory/Coefficients](Coefficients.lean) → [StableChains/ReducedProduct](../StableChains/ReducedProduct.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

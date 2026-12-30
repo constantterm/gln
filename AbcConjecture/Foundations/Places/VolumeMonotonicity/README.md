@@ -16,17 +16,58 @@ One exit from this directory is [Tower](Tower.lean), imported by [Effective/Nume
 
 [VolumeMonotonicity/Tower](Tower.lean) → [NumericalConstants/Remainder](../../../NumberFields/Effective/NumericalConstants/Remainder.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Tower.lean](Tower.lean#L147) at line 147
+## Statement of `exists_rat_normLe`
 
-~~~lean
-theorem map_towerSub {z : A.M.F} {R : ℕ} (hz : HarderNarasimhan.IsIntegerLabel z R) (hx : x ≠ 0) :
-~~~
+In this directory, [VolumeMonotonicity.Basic](Basic.lean#L72) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RealPlace.lean](RealPlace.lean#L160) at line 160
+- $\lbrace g : \mathsf{Matrix} \thinspace \kappa \thinspace \iota \thinspace \mathbb{Q} \rbrace$
 
-~~~lean
-theorem bFin_deg_supermodular (h₀ : A.Word S₀) (ht : (S₀.map t : A.M.Sub Unit) = ⊤) (hU : A.Word U) (hU' : A.Word U') :
-~~~
+- $\lbrace N : \mathbb{R} \rbrace$
+
+- $( \mathsf{hN} : 0 \lt N )$
+
+- $( \mathsf{hg} : \mathsf{NormLe} \thinspace g \thinspace N )$
+
+The conclusion is
+
+$$
+\exists x : \mathbb{Q} , 0 \lt x \land ( x : \mathbb{R} ) \le N \land \mathsf{NormLe} \thinspace g \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_rat_normLe
+    {g : Matrix κ ι ℚ}
+    {N : ℝ}
+    (hN : 0 < N)
+    (hg : NormLe g N) :
+    ∃ x : ℚ, 0 < x ∧ (x : ℝ) ≤ N ∧ NormLe g x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Volume"]
+    m1["Basic"]
+    m2["RelativeLength"]
+    m3["Monotonicity"]
+    m4["Tower"]
+    m5["RealPlace"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Places.Volume](../Volume.lean) · [VolumeMonotonicity.Basic](Basic.lean) · [DefinableSubmodules.RelativeLength](../../Preliminaries/DefinableSubmodules/RelativeLength.lean) · [VolumeMonotonicity.Monotonicity](Monotonicity.lean) · [AbcPointBound.Tower](../FiberBounds/AbcPointBound/Tower.lean) · [AbcPointBound.RealPlace](../FiberBounds/AbcPointBound/RealPlace.lean)
 
 ## Files here
 
@@ -57,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FiberBounds | 2 | [VolumeMonotonicity/Basic](Basic.lean) → [AbcPointBound/Tower](../FiberBounds/AbcPointBound/Tower.lean) |
 | VolumeMonotonicity.lean | 2 | [VolumeMonotonicity/RealPlace](RealPlace.lean) → [Places/VolumeMonotonicity](../VolumeMonotonicity.lean) |
 | NumberFields | 1 | [VolumeMonotonicity/Tower](Tower.lean) → [NumericalConstants/Remainder](../../../NumberFields/Effective/NumericalConstants/Remainder.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,57 @@ One exit from this directory is [CochainProjection](CochainProjection.lean), imp
 
 [RetractData/CochainProjection](CochainProjection.lean) → [LocalModels/Relations](../../Families/LocalModels/Relations.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CochainProjection.lean](CochainProjection.lean#L15) at line 15
+## Statement of `hom_zero`
 
-~~~lean
-theorem top_eq {c : Coef B} {W0 : BasicWeightData D} {n cc : ℕ} {𝔞 : Ideal (LevelWeightDiamondAlgebra D c n)} {w : RamanujanSelberg.Pl D.K}
-~~~
+In this directory, [RetractData.HomotopyTransport](HomotopyTransport.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HomotopyTransport.lean](HomotopyTransport.lean#L35) at line 35
+- $\lbrace M : \mathbb{N} \rbrace$
 
-~~~lean
-theorem ret_equiv {M : ℕ} (hP : Nice P M) (hY : Nice Y M) (hfin : ∀ j, Finite (Y.X j)) (eqv : HomotopyEquiv X Y)
-~~~
+- $( \mathsf{hP} : \mathsf{Nice} \thinspace P \thinspace M )$
+
+- $\lbrace i : \mathbb{N} \rbrace$
+
+- $( \mathsf{hi} : M \lt i )$
+
+- $( x : P . \mathsf{homology} \thinspace i )$
+
+The conclusion is
+
+$$
+x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hom_zero
+    {M : ℕ}
+    (hP : Nice P M)
+    {i : ℕ}
+    (hi : M < i)
+    (x : P.homology i) :
+    x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CohomologyRetract"]
+    m1["HomotopyTransport"]
+    m2["CochainProjection"]
+    m3["FittingSummand"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[RetractData.CohomologyRetract](CohomologyRetract.lean) · [RetractData.HomotopyTransport](HomotopyTransport.lean) · [RetractData.CochainProjection](CochainProjection.lean) · [OrdinarySummand.FittingSummand](../../../SolubleLayers/LinearMethod/PatchedFamilies/OrdinarySummand/FittingSummand.lean)
 
 ## Files here
 
@@ -61,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Families | 6 | [RetractData/CochainProjection](CochainProjection.lean) → [LocalModels/Relations](../../Families/LocalModels/Relations.lean) |
 | SolubleLayers | 3 | [RetractData/CochainProjection](CochainProjection.lean) → [OrdinarySummand/OpenIdeal](../../../SolubleLayers/LinearMethod/PatchedFamilies/OrdinarySummand/OpenIdeal.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

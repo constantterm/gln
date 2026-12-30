@@ -16,17 +16,45 @@ One exit from this directory is [Limit/RegularRepresentations](Limit/RegularRepr
 
 [Limit/RegularRepresentations](Limit/RegularRepresentations.lean) → [CommutingProjectors/Main](../CommutingProjectors/Main.lean) → … 14 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Limit/RegularRepresentations.lean](Limit/RegularRepresentations.lean#L48) at line 48
+## Statement of `null_sub`
 
-~~~lean
-theorem exists_round {ε : ℝ} (p : 0 < ε) : ∃ s : Finset B, ∃ δ > (0 : ℝ), ∀ (R S : Type) [Ring R] [Algebra k R] [Norm R] [Neumann R] [Ring S] [Algebra k S] [Norm S]
-~~~
+In this directory, [Complexes.NullModules](NullModules.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SheafComparison/FreeResolution.lean](SheafComparison/FreeResolution.lean#L166) at line 166
+- $\lbrace A : \mathsf{Submodule} \thinspace R \thinspace M \rbrace$
 
-~~~lean
-theorem isSheaf_H (f : isFin _ E) (d : E.Degrees b {n}) (j : ℤ) : ((H X R j).obj E).IsSheaf := by
-~~~
+The conclusion is
+
+$$
+\mathsf{moduleLength} \thinspace R \thinspace A = 0 \leftrightarrow \forall x \in A , \mathsf{IsNull} \thinspace R \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem null_sub
+    {A : Submodule R M} :
+    moduleLength R A = 0 ↔ ∀ x ∈ A, IsNull R x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["NullModules"]
+    m2["LocallyNull"]
+    m3["Generator"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Rank.Main](../Rank/Main.lean) · [Complexes.NullModules](NullModules.lean) · [Pairing.LocallyNull](../../Ramanujan/Pairing/LocallyNull.lean) · [Complexes.Generator](Generator.lean)
 
 ## Subdirectories
 
@@ -79,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Lifting | 4 | [Limit/Main](Limit/Main.lean) → [Lifting/Main](../Lifting/Main.lean) |
 | CommutingProjectors | 2 | [Limit/RegularRepresentations](Limit/RegularRepresentations.lean) → [CommutingProjectors/Main](../CommutingProjectors/Main.lean) |
 | Family | 1 | [Complexes/Abelian](Abelian.lean) → [Smooth/Yoneda](../Family/Smooth/Yoneda.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

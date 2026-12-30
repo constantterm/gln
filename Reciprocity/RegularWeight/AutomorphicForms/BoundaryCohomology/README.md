@@ -16,17 +16,47 @@ One exit from this directory is [LevelDescent](LevelDescent.lean), imported by [
 
 [BoundaryCohomology/LevelDescent](LevelDescent.lean) → [GenericRoots/ClassicalWeightFiniteness](../../Families/GenericRoots/ClassicalWeightFiniteness.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LevelDescent.lean](LevelDescent.lean#L667) at line 667
+## Statement of `map_mem_kmm_of_mem_kS`
 
-~~~lean
-theorem charpoly_ite_toBlocks_map {R S : Type} [CommRing R] [CommRing S] (f : R →+* S) (p : Prop) [Decidable p]
-~~~
+In this directory, [BoundaryCohomology.TorsionCogenerator](TorsionCogenerator.lean#L710) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SiegelTowerCone.lean](SiegelTowerCone.lean#L457) at line 457
+- $( \mathsf{mm} : \mathsf{Pl} \thinspace L \to \mathbb{N} )$
 
-~~~lean
-theorem plF_holds : PlF := by
-~~~
+The conclusion is
+
+$$
+\forall k \in \mathsf{kS} \thinspace m \thinspace \mathsf{Sn} , e \thinspace k \in \mathsf{kmm} \thinspace m \thinspace \mathsf{Sn} \thinspace \mathsf{mm}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem map_mem_kmm_of_mem_kS
+    (mm : Pl L → ℕ) :
+    ∀ k ∈ kS m Sn, e k ∈ kmm m Sn mm
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LevelDescent"]
+    m1["TorsionCogenerator"]
+    m2["InducedPolynomialModule"]
+    m3["Defs"]
+    m4["WeightStatements"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[BoundaryCohomology.LevelDescent](LevelDescent.lean) · [BoundaryCohomology.TorsionCogenerator](TorsionCogenerator.lean) · [BoundaryCohomology.InducedPolynomialModule](InducedPolynomialModule.lean) · [DeRhamCohomology.Defs](../DeRhamCohomology/Defs.lean) · [Reciprocity.WeightStatements](../../Assembly/Reciprocity/WeightStatements.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeckeAlgebras | 6 | [BoundaryCohomology/InducedModuleRepresentation](InducedModuleRepresentation.lean) → [TraceRelations/CommutationModuloLevel](../../HeckeAlgebras/TraceRelations/CommutationModuloLevel.lean) |
 | Assembly | 3 | [BoundaryCohomology/InteriorWeights](InteriorWeights.lean) → [Reciprocity/WeightStatements](../../Assembly/Reciprocity/WeightStatements.lean) |
 | Families | 3 | [BoundaryCohomology/LevelDescent](LevelDescent.lean) → [GenericRoots/ClassicalWeightFiniteness](../../Families/GenericRoots/ClassicalWeightFiniteness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

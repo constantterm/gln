@@ -16,17 +16,55 @@ One exit from this directory is [KrullCodimensionOneOverDiscreteValuationRing](K
 
 [Stalks/KrullCodimensionOneOverDiscreteValuationRing](KrullCodimensionOneOverDiscreteValuationRing.lean) → [NeronModels/JacobianDiagonalDifferenceOpen](../../AbelianVarieties/NeronModels/JacobianDiagonalDifferenceOpen.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [KrullCodimensionOneOverDiscreteValuationRing.lean](KrullCodimensionOneOverDiscreteValuationRing.lean#L117) at line 117
+## Statement of `exists_nat_of_add_natCast_eq`
 
-~~~lean
-theorem AlgebraicGeometry.mem_of_ringKrullDim_stalk_le_one_of_isDiscreteValuationRing
-~~~
+In a related module on the import path, [NeronModels.JacobianDiagonalDifferenceOpen](../../AbelianVarieties/NeronModels/JacobianDiagonalDifferenceOpen.lean#L449) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PullbackMaximalIdeal.lean](PullbackMaximalIdeal.lean#L394) at line 394
+- $\lbrace x : \mathsf{WithBot} \thinspace \mathbb{N} \infty \rbrace$
 
-~~~lean
-theorem AlgebraicGeometry.maximalIdeal_stalk_pullback_le_of_sections
-~~~
+- $\lbrace k \thinspace n : \mathbb{N} \rbrace$
+
+- $( h : x + ( k : \mathsf{WithBot} \thinspace \mathbb{N} \infty ) = n )$
+
+The conclusion is
+
+$$
+\exists d : \mathbb{N} , x = d \land d + k = n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_nat_of_add_natCast_eq
+    {x : WithBot ℕ∞}
+    {k n : ℕ}
+    (h : x + (k : WithBot ℕ∞) = n) :
+    ∃ d : ℕ, x = d ∧ d + k = n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KrullCodimensionOneOver<br/>DiscreteValuationRing"]
+    m1["JacobianDiagonal<br/>DifferenceOpen"]
+    m2["OpenCommand"]
+    m3["JacobianDiscreteRosati<br/>CompatibleOfGenericFibre"]
+    m4["RelativeGroupLaw"]
+    m5["AbelianScheme<br/>IsNeronModel"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m4 --> m1
+    m1 --> m5
+```
+
+[Stalks.KrullCodimensionOneOverDiscreteValuationRing](KrullCodimensionOneOverDiscreteValuationRing.lean) · [NeronModels.JacobianDiagonalDifferenceOpen](../../AbelianVarieties/NeronModels/JacobianDiagonalDifferenceOpen.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [RelativeGroupLaw.JacobianDiscreteRosatiCompatibleOfGenericFibre](../../AbelianVarieties/RelativeGroupLaw/JacobianDiscreteRosatiCompatibleOfGenericFibre.lean) · [AbelianSchemes.RelativeGroupLaw](../../../Definitions/AbelianSchemes/RelativeGroupLaw.lean) · [NeronModels.AbelianSchemeIsNeronModel](../../AbelianVarieties/NeronModels/AbelianSchemeIsNeronModel.lean)
 
 ## Files here
 
@@ -54,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AbelianVarieties | 4 | [Stalks/KrullCodimensionOneOverDiscreteValuationRing](KrullCodimensionOneOverDiscreteValuationRing.lean) → [NeronModels/JacobianDiagonalDifferenceOpen](../../AbelianVarieties/NeronModels/JacobianDiagonalDifferenceOpen.lean) |
 | GroupSchemeQuotients | 1 | [Stalks/PullbackMaximalIdeal](PullbackMaximalIdeal.lean) → [GroupSchemeQuotients/JacobianAffineUnramifiedSlice](../GroupSchemeQuotients/JacobianAffineUnramifiedSlice.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

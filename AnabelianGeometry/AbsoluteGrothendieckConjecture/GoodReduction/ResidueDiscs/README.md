@@ -16,11 +16,45 @@ One exit from this directory is [Valuation](Valuation.lean), imported by [GoodRe
 
 [ResidueDiscs/Valuation](Valuation.lean) → [Integrality/Main](../Integrality/Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Valuation.lean](Valuation.lean#L136) at line 136
+## Statement of `disc_ker`
 
-~~~lean
-theorem disc_bound {P : Place κ Y.F} {f : X.F} (hf : R.Reg P f) {Q : Place k X.F} (hQ : R.red Q = P) {b c : k}
-~~~
+In this directory, [ResidueDiscs.Valuation](Valuation.lean#L103) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( o : R . O )$
+
+The conclusion is
+
+$$
+R . r \thinspace o = 0 \leftrightarrow R . O . \mathsf{valuation} \thinspace ( o : X . F ) \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem disc_ker
+    (o : R.O) :
+    R.r o = 0 ↔ R.O.valuation (o : X.F) < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RiemannInequality.Main"]
+    m1["Valuation"]
+    m2["KummerFormulaStatement"]
+    m3["Integrality.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RiemannInequality.Main](../../ClassGroupTorsion/RiemannInequality/Main.lean) · [ResidueDiscs.Valuation](Valuation.lean) · [GoodReduction.KummerFormulaStatement](../KummerFormulaStatement.lean) · [Integrality.Main](../Integrality/Main.lean)
 
 ## Files here
 
@@ -46,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Integrality | 1 | [ResidueDiscs/Valuation](Valuation.lean) → [Integrality/Main](../Integrality/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

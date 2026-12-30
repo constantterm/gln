@@ -16,17 +16,47 @@ One exit from this directory is [DirectSums](DirectSums.lean), imported by [Abel
 
 [Representations/DirectSums](DirectSums.lean) → [Modularity/GaloisForm](../Modularity/GaloisForm.lean) → … 2 modules … → [Results/Main](../../../Main.lean) → [Results/All](../../../All.lean)
 
-From [DirectSums.lean](DirectSums.lean#L183) at line 183
+## Statement of `nondegenerate_along`
 
-~~~lean
-theorem block_sum : St_block_sum := by
-~~~
+In this directory, [Representations.ExtensionOfScalars](ExtensionOfScalars.lean#L139) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExtensionOfScalars.lean](ExtensionOfScalars.lean#L207) at line 207
+- $( r : G \to \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace k )$
 
-~~~lean
-theorem commutant_extend : St_commutant_extend := by
-~~~
+The conclusion is
+
+$$
+\mathsf{Nondegenerate} \thinspace r \leftrightarrow \mathsf{Nondegenerate} \thinspace ( \mathsf{along} \thinspace ( \mathsf{algebraMap} \thinspace k \thinspace k^{\prime} ) \thinspace r )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nondegenerate_along
+    (r : G → GL (Fin n) k) :
+    Nondegenerate r ↔ Nondegenerate (along (algebraMap k k') r)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisSteps"]
+    m1["ExtensionOfScalars"]
+    m2["Faltings"]
+    m3["GaloisHalf"]
+    m4["HypothesesFromGeometry"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Statements.GaloisSteps](../Statements/GaloisSteps.lean) · [Representations.ExtensionOfScalars](ExtensionOfScalars.lean) · [Jacobians.Faltings](../../../../AnabelianGeometry/SectionConjecture/Jacobians/Faltings.lean) · [Assembly.GaloisHalf](../Assembly/GaloisHalf.lean) · [Assembly.HypothesesFromGeometry](../Assembly/HypothesesFromGeometry.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Modularity | 2 | [Representations/DirectSums](DirectSums.lean) → [Modularity/GaloisForm](../Modularity/GaloisForm.lean) |
 | AnabelianGeometry | 1 | [Representations/ExtensionOfScalars](ExtensionOfScalars.lean) → [Jacobians/Faltings](../../../../AnabelianGeometry/SectionConjecture/Jacobians/Faltings.lean) |
 | Endomorphisms | 1 | [Representations/Eigenspaces](Eigenspaces.lean) → [Endomorphisms/LieEigenspaces](../Endomorphisms/LieEigenspaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

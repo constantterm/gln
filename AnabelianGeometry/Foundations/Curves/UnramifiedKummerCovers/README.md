@@ -16,17 +16,62 @@ One exit from this directory is [Count](Count.lean), imported by [Valuations/Res
 
 [UnramifiedKummerCovers/Count](Count.lean) → [ResidueExtension/Main](../../Valuations/ResidueExtension/Main.lean) → … 23 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Count.lean](Count.lean#L10) at line 10
+## Statement of `GrdR1CntGlue_prim`
 
-~~~lean
-theorem GrdR1Cnt_holds (hPic : UltralimitFunctionField.PicAll) : UnramifiedExponentExtensionDegreeBound :=
-~~~
+In this directory, [UnramifiedKummerCovers.CountReduction](CountReduction.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RamificationIndexOne.lean](RamificationIndexOne.lean#L50) at line 50
+- $( \kappa_{0} : \mathsf{Type} )$
 
-~~~lean
-theorem GrdR1CntR_holds : UnramifiedRadicalDivisorDivisible := by
-~~~
+- $[ \mathsf{Field} \thinspace \kappa_{0} ]$
+
+- $[ \mathsf{IsAlgClosed} \thinspace \kappa_{0} ]$
+
+- $( l : \mathbb{N} )$
+
+- $( \mathsf{hl} : l . \mathsf{Prime} )$
+
+- $( \mathsf{hl0} : ( l : \kappa_{0} ) \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `IsPrimitiveRoot`.
+
+The conclusion is
+
+$$
+\exists \zeta : \kappa_{0} , \mathbf{N1} \thinspace \zeta \thinspace l
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem GrdR1CntGlue_prim
+    (κ₀ : Type)
+    [Field κ₀]
+    [IsAlgClosed κ₀]
+    (l : ℕ)
+    (hl : l.Prime)
+    (hl0 : (l : κ₀) ≠ 0) :
+    ∃ ζ : κ₀, IsPrimitiveRoot ζ l
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CountStatements"]
+    m1["CountReduction"]
+    m2["Count"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[UnramifiedKummerCovers.CountStatements](CountStatements.lean) · [UnramifiedKummerCovers.CountReduction](CountReduction.lean) · [UnramifiedKummerCovers.Count](Count.lean) · [ResidueExtension.Main](../../Valuations/ResidueExtension/Main.lean)
 
 ## Files here
 
@@ -57,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Valuations | 1 | [UnramifiedKummerCovers/Count](Count.lean) → [ResidueExtension/Main](../../Valuations/ResidueExtension/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

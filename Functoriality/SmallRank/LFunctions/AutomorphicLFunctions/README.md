@@ -16,17 +16,58 @@ One exit from this directory is [AlgebraicProperties](AlgebraicProperties.lean),
 
 [AutomorphicLFunctions/AlgebraicProperties](AlgebraicProperties.lean) → [RankOne/ParameterOperations](../../GaloisRepresentations/RankOne/ParameterOperations.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AlgebraicProperties.lean](AlgebraicProperties.lean#L323) at line 323
+## Statement of `one_dim`
 
-~~~lean
-theorem parameter_strong_base_change {F : TotallyRealSubfield} (h : F ≤ K) {n} {π : Cusp F.K (Fin n)} {π' : Cusp K.K (Fin n)} (s : IsStrongBaseChange h π π') (w : TotallyRealFieldFinitePlace K) :
-~~~
+In this directory, [AutomorphicLFunctions.SymmetricSquarePoles](SymmetricSquarePoles.lean#L341) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [QuadraticBaseChange.lean](QuadraticBaseChange.lean#L125) at line 125
+- $\lbrace x : \mathsf{Pt} \rbrace$
 
-~~~lean
-theorem autFacts (W : WeilGroupTheorems) (B : Bas) (G : GlobalGLTheorems) (O : T.ParOps) (hE : WeilDeligneTheory.T.EpsLoc) (hA : T.ArtinFiniteOrderGaloisToHeckeCharacter)
-~~~
+- $( L : ( \mathsf{locOf} \thinspace x ) . \mathsf{Laws} )$
+
+- $\lbrace \varphi : \mathsf{Par} \thinspace x \rbrace$
+
+- $( h : \mathsf{parameterDim} \thinspace \varphi = 1 )$
+
+The conclusion is
+
+$$
+\exists b \thinspace z , \varphi = \lbrace ( ( b , 0 ) , z ) \rbrace
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_dim
+    {x : Pt}
+    (L : (locOf x).Laws)
+    {φ : Par x}
+    (h : parameterDim φ = 1) :
+    ∃ b z, φ = {((b, 0), z)}
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AlgebraicProperties"]
+    m1["SymmetricSquarePoles"]
+    m2["ParameterAlgebra"]
+    m3["Automorphy.<br/>AutomorphicInduction"]
+    m4["AutomorphicLFunctions.<br/>AutomorphicInduction"]
+    m5["QuadraticExtensions"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AutomorphicLFunctions.AlgebraicProperties](AlgebraicProperties.lean) · [AutomorphicLFunctions.SymmetricSquarePoles](SymmetricSquarePoles.lean) · [SymmetricPowerDeduction.ParameterAlgebra](../../AutomorphicForms/SymmetricPowerDeduction/ParameterAlgebra.lean) · [Automorphy.AutomorphicInduction](../../GaloisRepresentations/Automorphy/AutomorphicInduction.lean) · [AutomorphicLFunctions.AutomorphicInduction](AutomorphicInduction.lean) · [GeneralLinearGroups.QuadraticExtensions](../../AutomorphicForms/GeneralLinearGroups/QuadraticExtensions.lean)
 
 ## Files here
 
@@ -67,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reciprocity | 4 | [AutomorphicLFunctions/AlgebraicProperties](AlgebraicProperties.lean) → [BaseChange/TensorAndDual](../../../../Reciprocity/RegularWeight/AutomorphicForms/BaseChange/TensorAndDual.lean) |
 | GaloisRepresentations | 3 | [AutomorphicLFunctions/AlgebraicProperties](AlgebraicProperties.lean) → [RankOne/ParameterOperations](../../GaloisRepresentations/RankOne/ParameterOperations.lean) |
 | LandauLemma | 3 | [AutomorphicLFunctions/AlgebraicProperties](AlgebraicProperties.lean) → [LandauLemma/AbsoluteConvergence](../LandauLemma/AbsoluteConvergence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

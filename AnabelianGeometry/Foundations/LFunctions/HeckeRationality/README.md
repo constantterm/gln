@@ -16,17 +16,50 @@ One exit from this directory is [LowCoefficients](LowCoefficients.lean), importe
 
 [HeckeRationality/LowCoefficients](LowCoefficients.lean) → [PoissonSummation/DivisorConductor](../PoissonSummation/DivisorConductor.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LowCoefficients.lean](LowCoefficients.lean#L61) at line 61
+## Statement of `X_sub_C_eq_C_neg_mul_one_sub_C_inv_mul_X`
 
-~~~lean
-theorem cf_one_zero_eq_one {R : Type} [CommRing R] (hd : ∀ v : B.HPlace ka K, 1 ≤ v.deg)
-~~~
+In this directory, [HeckeRationality.InverseRootFactorization](InverseRootFactorization.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PowerSeriesFactorization.lean](PowerSeriesFactorization.lean#L45) at line 45
+- $\lbrace r : F \rbrace$
 
-~~~lean
-theorem exists_dual_powerSeries_factorization {F : Type*} [NormedField F] [IsUltrametricDist F] [IsAlgClosed F] [Infinite F]
-~~~
+- $( \mathsf{hr} : r \ne 0 )$
+
+The conclusion is
+
+$$
+X - C \thinspace r = C \thinspace ( - r ) \cdot ( 1 - C \thinspace r^{-1} \cdot X )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem X_sub_C_eq_C_neg_mul_one_sub_C_inv_mul_X
+    {r : F}
+    (hr : r ≠ 0) :
+    X - C r = C (-r) * (1 - C r⁻¹ * X)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InverseRootFactorization"]
+    m1["DualPolynomial"]
+    m2["Vanishing"]
+    m3["DualPairFactorization"]
+    m4["Part01"]
+    m0 --> m1
+    m0 --> m2
+    m1 --> m3
+    m2 --> m4
+```
+
+[HeckeRationality.InverseRootFactorization](InverseRootFactorization.lean) · [HeckeRationality.DualPolynomial](DualPolynomial.lean) · [NormMap.Vanishing](../../TraceFormula/NormMap/Vanishing.lean) · [HeckeRationality.DualPairFactorization](DualPairFactorization.lean) · [BaseChange.Part01](../../Assembly/BaseChange/Part01.lean)
 
 ## Files here
 
@@ -70,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CurveZetaFunction | 2 | [HeckeRationality/TwistedZetaSeries](TwistedZetaSeries.lean) → [CurveZetaFunction/Main](../CurveZetaFunction/Main.lean) |
 | Curves | 2 | [HeckeRationality/Defs](Defs.lean) → [DegreeOneDivisor/DegreeLemmas](../../Curves/DegreeOneDivisor/DegreeLemmas.lean) |
 | ArtinInduction | 1 | [HeckeRationality/Defs](Defs.lean) → [ArtinInduction/Reduction](../ArtinInduction/Reduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

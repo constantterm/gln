@@ -16,11 +16,52 @@ One exit from this directory is [Statement](Statement.lean), imported by [Proofs
 
 [PrimePowerSums/Statement](Statement.lean) → [PrimePowerSums/Divergence](../Proofs/PrimePowerSums/Divergence.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L13) at line 13
+## Statement of `lg`
 
-~~~lean
-def PowerSumWeight (a : Sys F) (k : ℕ) (e : ℝ) (p : PlaceExponentPair F) : ℝ≥0 := (Qp p ^ (-(2 * e)) * ‖ps 1 a p‖ ^ (2 * k)).toNNReal
-~~~
+In a related module on the import path, [Separation.PrimePowerMeans](../Proofs/RecurrencesAndSeparation/Separation/PrimePowerMeans.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( x : \mathbb{R} )$
+
+- $( \mathsf{hx} : 1 \le x )$
+
+The conclusion is
+
+$$
+\mathsf{Real} . \mathsf{log} \thinspace x \cdot ( x^{2} )^{-1} \le 2 \cdot x^{( - ( 3 / 2 ) : \mathbb{R} )}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lg
+    (x : ℝ)
+    (hx : 1 ≤ x) :
+    Real.log x * (x ^ 2)⁻¹ ≤ 2 * x ^ (-(3 / 2) : ℝ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["PrimePowerMeans"]
+    m2["Means"]
+    m3["ProductsAndLifts"]
+    m4["Divergence"]
+    m5["UniformBound"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[PrimePowerSums.Statement](Statement.lean) · [Separation.PrimePowerMeans](../Proofs/RecurrencesAndSeparation/Separation/PrimePowerMeans.lean) · [PrimePowerMeans.Means](../PrimePowerMeans/Means.lean) · [SatakeSystems.ProductsAndLifts](../SatakeSystems/ProductsAndLifts.lean) · [PrimePowerSums.Divergence](../Proofs/PrimePowerSums/Divergence.lean) · [PrimePowerSums.UniformBound](../Proofs/PrimePowerSums/UniformBound.lean)
 
 ## Files here
 
@@ -47,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Proofs | 3 | [PrimePowerSums/Statement](Statement.lean) → [PrimePowerSums/Divergence](../Proofs/PrimePowerSums/Divergence.lean) |
 | EisensteinSums | 1 | [PrimePowerSums/Statement](Statement.lean) → [EisensteinSums/PowerSumIndependence](../EisensteinSums/PowerSumIndependence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

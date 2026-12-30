@@ -16,17 +16,50 @@ One exit from this directory is [Continuity](Continuity.lean), imported by [AllJ
 
 [JetFunctionals/Continuity](Continuity.lean) → [TorsionPointJets/TranslatedVectors](../../AllJets/TorsionPointJets/TranslatedVectors.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Continuity.lean](Continuity.lean#L72) at line 72
+## Statement of `pr_projectionLift_eq`
 
-~~~lean
-theorem constantCoeff_shift_groupElement_sub_one (hζ : ∃ k : ℕ, ∀ i, ζ i ^ p ^ k = 1) : ∃ k : ℕ, ∀ a : Fin h → ℤ_[p],
-~~~
+In this directory, [JetFunctionals.GroupFunctionals](GroupFunctionals.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L12) at line 12
+- $( X : \mathsf{Ctx} \thinspace p )$
 
-~~~lean
-theorem functionalsSpannedByWeightVectors_holds : functionalsSpannedByWeightVectors p := by
-~~~
+- $( y : X . F )$
+
+The conclusion is
+
+$$
+X . \mathsf{pr} \thinspace ( \mathsf{projectionLift} \thinspace p \thinspace X \thinspace y ) = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pr_projectionLift_eq
+    (X : Ctx p)
+    (y : X.F) :
+    X.pr (projectionLift p X y) = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Continuity"]
+    m1["GroupFunctionals"]
+    m2["Statement"]
+    m3["RelationSpan"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[JetFunctionals.Continuity](Continuity.lean) · [JetFunctionals.GroupFunctionals](GroupFunctionals.lean) · [SemisimpleJets.Statement](../SemisimpleJets/Statement.lean) · [RelationModule.RelationSpan](../RelationModule/RelationSpan.lean) · [JetFunctionals.Main](Main.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllJets | 1 | [JetFunctionals/Continuity](Continuity.lean) → [TorsionPointJets/TranslatedVectors](../../AllJets/TorsionPointJets/TranslatedVectors.lean) |
 | SemisimpleJets | 1 | [JetFunctionals/Main](Main.lean) → [SemisimpleJets/WeightEigenvectors](../SemisimpleJets/WeightEigenvectors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

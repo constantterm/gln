@@ -16,17 +16,56 @@ One exit from this directory is [PowerOfTwoBoundCost](PowerOfTwoBoundCost.lean),
 
 [Circuit/PowerOfTwoBoundCost](PowerOfTwoBoundCost.lean) → [VertexReduction/PatchReplacement](../../GaussianModel/AbcAndZeta/NonTreeFunctional/VertexReduction/PatchReplacement.lean) → … 21 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [PowerOfTwoBoundCost.lean](PowerOfTwoBoundCost.lean#L20) at line 20
+### Can pairwise witnesses be joined?
 
-~~~lean
-theorem log_pow (h : a ≤ 2 ^ i) : a ^ j ≤ 2 ^ (i * j) :=
-~~~
+For the [encoding](Code.lean#L64) $c\colon A\to\mathrm{Bool}^{I}$, a candidate string $u$ passes every pair test precisely when the premise below holds. The realization field requires the implication for every $u$.
 
-From [WitnessCounting.lean](WitnessCounting.lean#L34) at line 34
+$$
+\left(\forall i,j\in I,\quad \exists a\in A,\quad (u_i,u_j)=(c(a)_i,c(a)_j)\right)
+\Longrightarrow \exists b\in A,\quad c(b)=u.
+$$
 
-~~~lean
-theorem HasCircuitOfLevel.exists_solutionCount_eq {p : (I → Bool) × Ω → Prop}
-~~~
+For the even-parity example, $110$, $101$ and $011$ supply the three witnesses for $u=111$. None works for all coordinates. This is why a counting proof must establish a common assignment before it identifies the two solution sets.
+
+## Statement of `mem_items_iff`
+
+In this directory, [Circuit.Code](Code.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace a \rbrace$
+
+The conclusion is
+
+$$
+a \in \mathsf{items} \thinspace x \leftrightarrow \exists j , x \thinspace j = \mathsf{some} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_items_iff
+    {a} :
+    a ∈ items x ↔ ∃ j, x j = some a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Code"]
+    m2["Basic"]
+    m3["SortedArray"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Circuit.Defs](Defs.lean) · [Circuit.Code](Code.lean) · [Circuit.Basic](Basic.lean) · [Circuit.SortedArray](SortedArray.lean)
 
 ## Files here
 
@@ -63,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GaussianModel | 11 | [Circuit/PowerOfTwoBoundCost](PowerOfTwoBoundCost.lean) → [VertexReduction/PatchReplacement](../../GaussianModel/AbcAndZeta/NonTreeFunctional/VertexReduction/PatchReplacement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [ArthurParameters
 
 [HasseInvariants/Main](Main.lean) → [AmbientVariety/Main](../Main.lean) → … 4 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L41) at line 41
+## Statement of `display_map`
 
-~~~lean
-theorem exists_equations (m : ℕ) : ∀ᶠ N in Filter.atTop, ∀ 𝔖 : Legs, 𝔖.N = N → 𝔖.T.Nonempty → 𝔖.T.card ≤ m →
-~~~
+In this directory, [HasseInvariants.ExactQuasiIsogeny](ExactQuasiIsogeny.lean#L52) gives the following theorem. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L18) at line 18
+The conclusion is
 
-~~~lean
-theorem isBasic {𝔖 : Setup} (x : 𝔖.Display 𝔖.k) : x.window.IsBasic :=
-~~~
+$$
+( x . \mathsf{map} \thinspace a ) . \mathsf{display} = x . \mathsf{display} . \mathsf{map} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem display_map :
+    (x.map a).display = x.display.map a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ReducedFamilies"]
+    m1["ExactQuasiIsogeny"]
+    m2["Basic"]
+    m3["ZipOfDisplay"]
+    m4["BoundedQuasiIsogeny"]
+    m5["Truncation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[HasseInvariants.ReducedFamilies](ReducedFamilies.lean) · [HasseInvariants.ExactQuasiIsogeny](ExactQuasiIsogeny.lean) · [Display.Basic](../Display/Basic.lean) · [HasseInvariants.ZipOfDisplay](ZipOfDisplay.lean) · [HasseInvariants.BoundedQuasiIsogeny](BoundedQuasiIsogeny.lean) · [HasseInvariants.Truncation](Truncation.lean)
 
 ## Files here
 
@@ -62,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FormalScheme | 2 | [HasseInvariants/Defs](Defs.lean) → [FormalScheme/SupersingularCharts](../FormalScheme/SupersingularCharts.lean) |
 | Main.lean | 1 | [HasseInvariants/Main](Main.lean) → [AmbientVariety/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

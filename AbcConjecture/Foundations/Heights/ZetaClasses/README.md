@@ -16,17 +16,51 @@ One exit from this directory is [OnePrime](OnePrime.lean), imported by [Effectiv
 
 [ZetaClasses/OnePrime](OnePrime.lean) → [ScaleStructure/LevelDefs](../../../NumberFields/Effective/ScaleStructure/LevelDefs.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OnePrime.lean](OnePrime.lean#L46) at line 46
+## Statement of `only_apply`
 
-~~~lean
-theorem dist_zeta_clip_le (a : σ × Fin n → ℝ≥0) {c : ℝ} {A t : ℝ≥0} (hA : 0 < A) (ht : 0 < t)
-~~~
+In this directory, [ZetaClasses.OnePrime](OnePrime.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TameLift.lean](TameLift.lean#L61) at line 61
+- $\lbrace \sigma : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem exists_class {y : ℕ → S.A.M.F} (adm : S.Adm y) (hE : ∀ᶠ p in R.mostP, Unif fun ω α => E p α ω) {a}
-~~~
+- $( \alpha : \sigma )$
+
+- $( u : \mathsf{Unit} )$
+
+The conclusion is
+
+$$
+\mathsf{only} \thinspace \alpha \thinspace u = \alpha
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem only_apply
+    {σ : Type}
+    (α : σ)
+    (u : Unit) :
+    only α u = α
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ZetaCone"]
+    m1["OnePrime"]
+    m2["TameLift"]
+    m3["LevelDefs"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Transfer.ZetaCone](../Transfer/ZetaCone.lean) · [ZetaClasses.OnePrime](OnePrime.lean) · [ZetaClasses.TameLift](TameLift.lean) · [ScaleStructure.LevelDefs](../../../NumberFields/Effective/ScaleStructure/LevelDefs.lean)
 
 ## Files here
 
@@ -58,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NumberFields | 1 | [ZetaClasses/OnePrime](OnePrime.lean) → [ScaleStructure/LevelDefs](../../../NumberFields/Effective/ScaleStructure/LevelDefs.lean) |
 | Transfer | 1 | [ZetaClasses/TameLift](TameLift.lean) → [Transfer/FlatCones](../Transfer/FlatCones.lean) |
 | WittJets | 1 | [ZetaClasses/TameLift](TameLift.lean) → [Existence/Perturbation](../../WittJets/ExactJets/Existence/Perturbation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

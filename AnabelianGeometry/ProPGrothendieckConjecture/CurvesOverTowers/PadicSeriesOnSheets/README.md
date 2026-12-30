@@ -16,17 +16,54 @@ One exit from this directory is [OrbitOfCusps](OrbitOfCusps.lean), imported by [
 
 [PadicSeriesOnSheets/OrbitOfCusps](OrbitOfCusps.lean) → [OpenMaps/TargetCurve](../OpenMaps/TargetCurve.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OrbitOfCusps.lean](OrbitOfCusps.lean#L161) at line 161
+## Statement of `mem_hzK_iff_Rz`
 
-~~~lean
-theorem ev_of : CuspOrbitProperty := ev_holds
-~~~
+In this directory, [PadicSeriesOnSheets.CompatiblePairs](CompatiblePairs.lean#L73) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalExpansion/Main.lean](LocalExpansion/Main.lean#L144) at line 144
+- $( z : \mathbf{N1} \thinspace A \thinspace e \thinspace d )$
 
-~~~lean
-theorem localExpansionLemma_of_valuesAtPointsOverPoint (_ : ValuesAtPointsOverPoint₂) : LF := localExpansionLemma_holds
-~~~
+- $( \sigma )$
+
+Here $\mathbf{N1}$ denotes `IsSimpleZeroOffCusps`, $\mathbf{N2}$ denotes `FixesValueRatiosAtPoint`.
+
+The conclusion is
+
+$$
+\sigma \in \mathsf{hzK} \thinspace \mathsf{p2} \thinspace z \thinspace A . J \leftrightarrow \mathbf{N2} \thinspace A \thinspace d \thinspace \sigma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_hzK_iff_Rz
+    (z : IsSimpleZeroOffCusps A e d)
+    (σ) :
+    σ ∈ hzK p2 z A.J ↔ FixesValueRatiosAtPoint A d σ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["CompatiblePairs"]
+    m2["StableLevels"]
+    m3["Reduction"]
+    m4["NormalSubgroupFixingZero"]
+    m5["Transport"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Statements.Part01](../Statements/Part01.lean) · [PadicSeriesOnSheets.CompatiblePairs](CompatiblePairs.lean) · [KummerClasses.StableLevels](../KummerClasses/StableLevels.lean) · [MainTheorems.Reduction](../MainTheorems/Reduction.lean) · [GaloisActionOnZeros.NormalSubgroupFixingZero](GaloisActionOnZeros/NormalSubgroupFixingZero.lean) · [MatchingValues.Transport](MatchingValues/Transport.lean)
 
 ## Subdirectories
 
@@ -81,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GraphsAndZeros | 15 | [PadicSeriesOnSheets/ChangeOfCentre](ChangeOfCentre.lean) → [PointsOverPoint/Conjugacy](../GraphsAndZeros/PointsOverPoint/Conjugacy.lean) |
 | LargeGroupOfPairs | 15 | [WildIndex/Main](WildIndex/Main.lean) → [LargeGroupOfPairs/IntegersModuloPrimePower](../LargeGroupOfPairs/IntegersModuloPrimePower.lean) |
 | AllIsomorphisms | 11 | [PadicSeriesOnSheets/CharacterAndRepresentation](CharacterAndRepresentation.lean) → [AllIsomorphisms/FixedSubgroup](../AllIsomorphisms/FixedSubgroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

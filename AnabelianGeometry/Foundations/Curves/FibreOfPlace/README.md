@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CurveMo
 
 [FibreOfPlace/Main](Main.lean) → [CurveModels/Part02](../../Assembly/CurveModels/Part02.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L14) at line 14
+## Statement of `fibreOfPlace_holds`
 
-~~~lean
-theorem fibreOfPlace_holds : PadicSections.G.LocalCurveModels.H.FibreEqSumConjugates := by
-~~~
+In this directory, [FibreOfPlace.Main](Main.lean#L14) gives the following theorem. Section variables and instances remain in scope.
 
-From [SumOverEmbeddings.lean](SumOverEmbeddings.lean#L28) at line 28
+Here $\mathbf{N1}$ denotes `LocalCurveModels`, $\mathbf{N2}$ denotes `FibreEqSumConjugates`.
 
-~~~lean
-theorem fibre_sum_over_embeddings_tower [IsAlgClosed K] (hF : IsFunField K F) [FiniteDimensional F L] [FiniteDimensional F N]
-~~~
+The conclusion is
+
+$$
+\mathsf{PadicSections} . G . \mathbf{N1} . H . \mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fibreOfPlace_holds :
+    PadicSections.G.LocalCurveModels.H.FibreEqSumConjugates
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SumOverEmbeddings"]
+    m1["Main"]
+    m2["CurveModels.GenericPoint"]
+    m3["FunctionFieldMapFinite"]
+    m4["Part02"]
+    m5["Supersingular<br/>Frobenius.GenericPoint"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FibreOfPlace.SumOverEmbeddings](SumOverEmbeddings.lean) · [FibreOfPlace.Main](Main.lean) · [CurveModels.GenericPoint](../../Statements/CurveModels/GenericPoint.lean) · [EmbeddingCount.FunctionFieldMapFinite](../EmbeddingCount/FunctionFieldMapFinite.lean) · [CurveModels.Part02](../../Assembly/CurveModels/Part02.lean) · [SupersingularFrobenius.GenericPoint](../../EllipticCurves/SupersingularFrobenius/GenericPoint.lean)
 
 ## Files here
 
@@ -59,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [FibreOfPlace/Main](Main.lean) → [CurveModels/Part02](../../Assembly/CurveModels/Part02.lean) |
 | EllipticCurves | 1 | [FibreOfPlace/Main](Main.lean) → [SupersingularFrobenius/GenericPoint](../../EllipticCurves/SupersingularFrobenius/GenericPoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

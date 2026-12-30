@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [ConstantClasses/
 
 [CharacterDiscRestriction/Main](Main.lean) → [Nonpersistence/NoPersistentClass](../Nonpersistence/NoPersistentClass.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L27) at line 27
+## Statement of `exists_admissibleNormRadius_ge`
 
-~~~lean
-theorem characterDiscRestriction_holds : Ona_Cut p := by
-~~~
+In this directory, [CharacterDiscRestriction.GeometricDecay](GeometricDecay.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RestrictedSeries.lean](RestrictedSeries.lean#L56) at line 56
+- $\lbrace t : \mathbb{R} \rbrace$
 
-~~~lean
-theorem isRestricted_of_norm_coeff_le_one {r : ℝ} (h0 : 0 < r) (h1 : r < 1) {f : MvPowerSeries (Fin h) ℂ_[p]}
-~~~
+- $( \mathsf{ht} : t \lt 1 )$
+
+Here $\mathbf{N1}$ denotes `admissibleNormRadii`, $\mathbf{N2}$ denotes `_`.
+
+The conclusion is
+
+$$
+\exists r \in \mathbf{N1} \thinspace \mathbb{C} \mathbf{N2} [ p ] \thinspace p , t \le r \land 0 \lt r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_admissibleNormRadius_ge
+    {t : ℝ}
+    (ht : t < 1) :
+    ∃ r ∈ admissibleNormRadii ℂ_[p] p, t ≤ r ∧ 0 < r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnitBall"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>ConstantClasses.CharacterDiscRestriction.GeometricDecay"]
+    m2["RestrictedSeries"]
+    m3["AtEveryPrime.AbsoluteGrothendieckConjecture.Constant<br/>Classes.CharacterDiscRestriction.GeometricDecay"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[CharacterDiscRestriction.UnitBall](UnitBall.lean) · [CharacterDiscRestriction.GeometricDecay](GeometricDecay.lean) · [CharacterDiscRestriction.RestrictedSeries](RestrictedSeries.lean) · [CharacterDiscRestriction.GeometricDecay](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ConstantClasses/CharacterDiscRestriction/GeometricDecay.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 5 | [CharacterDiscRestriction/Main](Main.lean) → [CharacterDiscRestriction/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ConstantClasses/CharacterDiscRestriction/Main.lean) |
 | Nonpersistence | 1 | [CharacterDiscRestriction/Main](Main.lean) → [Nonpersistence/NoPersistentClass](../Nonpersistence/NoPersistentClass.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

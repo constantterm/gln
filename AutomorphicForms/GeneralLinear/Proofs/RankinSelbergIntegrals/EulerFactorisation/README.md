@@ -16,17 +16,60 @@ One exit from this directory is [UnipotentInvariance](UnipotentInvariance.lean),
 
 [EulerFactorisation/UnipotentInvariance](UnipotentInvariance.lean) → [OnePlace/Part01](../../ForcedZeros/OnePlace/Part01.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [UnipotentInvariance.lean](UnipotentInvariance.lean#L57) at line 57
+## Statement of `unipotentCompact_mul_right_iff`
 
-~~~lean
-theorem mv {α : Type} (hm : MatApi (Ad k) m) (F : G k m → α) (hF : IsInvariantUnipotentTrivialColumns 0 F) (t : Fin m → (Ad k)ˣ) (u h : G k m) (hu : Uni u) :
-~~~
+In this directory, [EulerFactorisation.UnipotentCompactSet](UnipotentCompactSet.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RationalInvariance.lean](RationalInvariance.lean#L37) at line 37
+- $( h : \mathsf{OmApi} \thinspace k \thinspace m )$
 
-~~~lean
-theorem unipotent_mul_compact_rational_mul_iff (Mk : MatApi k m) (MA : MatApi (Ad k) m) (Mv : ∀ v : Pl k, MatApi (v.adicCompletion k) m)
-~~~
+- $( v : \mathsf{Pl} \thinspace k )$
+
+- $( g \thinspace a : G \thinspace k \thinspace m )$
+
+$$
+( \mathsf{ha} : a \in ( \mathbf{N1}_{2} \thinspace 2 : \mathsf{Set} \thinspace ( G \thinspace k \thinspace m ) ) )
+$$
+
+Here $\mathbf{N1}$ denotes `BoundedEntriesSet`.
+
+The conclusion is
+
+$$
+\mathsf{NK} \thinspace v \thinspace ( g \cdot a ) \leftrightarrow \mathsf{NK} \thinspace v \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unipotentCompact_mul_right_iff
+    (h : OmApi k m)
+    (v : Pl k)
+    (g a : G k m)
+    (ha : a ∈ (BoundedEntriesSet₂ 2 : Set (G k m))) :
+    NK v (g * a) ↔ NK v g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TestVectorFamilies"]
+    m1["UnipotentCompactSet"]
+    m2["Main"]
+    m3["Part05"]
+    m4["UnipotentInvariance"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[RankinSelbergIntegrals.TestVectorFamilies](../../../RankinSelbergIntegrals/TestVectorFamilies.lean) · [EulerFactorisation.UnipotentCompactSet](UnipotentCompactSet.lean) · [InducedSystems.Main](../../../InducedSystems/Main.lean) · [SolubleTowerLemmas.Part05](../../SolubleTowerLemmas/Part05.lean) · [EulerFactorisation.UnipotentInvariance](UnipotentInvariance.lean)
 
 ## Files here
 
@@ -69,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ForcedZeros | 2 | [EulerFactorisation/RationalInvariance](RationalInvariance.lean) → [OnePlace/Part01](../../ForcedZeros/OnePlace/Part01.lean) |
 | LocalZetaFunction | 2 | [EulerFactorisation/UnipotentInvariance](UnipotentInvariance.lean) → [DualZetaIntegral/LocalMatrix](../../LocalZetaFunction/DualZetaIntegral/LocalMatrix.lean) |
 | ArchimedeanConverse | 1 | [EulerFactorisation/Translation](Translation.lean) → [FunctionalEquation/DiagonalSigns](../../ArchimedeanConverse/FunctionalEquation/DiagonalSigns.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

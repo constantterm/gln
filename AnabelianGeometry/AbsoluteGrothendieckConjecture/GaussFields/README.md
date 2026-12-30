@@ -16,17 +16,50 @@ One exit from this directory is [FontaineTheta/RootOfUnityNorms](FontaineTheta/R
 
 [FontaineTheta/RootOfUnityNorms](FontaineTheta/RootOfUnityNorms.lean) → [Towers/CyclotomicNorms](../../ProPGrothendieckConjecture/SurfaceGroupActions/SenTheory/Towers/CyclotomicNorms.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [FontaineTheta/RootOfUnityNorms.lean](FontaineTheta/RootOfUnityNorms.lean#L48) at line 48
+## Statement of `exists_real_addValuation_of_ne_zero`
 
-~~~lean
-theorem norm_root_primitiveRoot_sub_one_pow {ζ₁ ζ₂ : K} (hζ : IsPrimitiveRoot ζ₁ p) (h2 : ζ₂ ^ p = ζ₁)
-~~~
+In this subtree, [Kummer.ValuationEstimates](AlmostPurity/Kummer/ValuationEstimates.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LogDerivativeLimits/Existence/KummerData.lean](LogDerivativeLimits/Existence/KummerData.lean#L36) at line 36
+- $\lbrace x : N \rbrace$
 
-~~~lean
-theorem kummerDataExists_thm : kummerDataExists := by
-~~~
+- $( \mathsf{hx} : x \ne 0 )$
+
+The conclusion is
+
+$$
+\exists r : \mathbb{R} , v \thinspace x = ( r : \mathsf{WithTop} \thinspace \mathbb{R} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_real_addValuation_of_ne_zero
+    {x : N}
+    (hx : x ≠ 0) :
+    ∃ r : ℝ, v x = (r : WithTop ℝ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ValuationEstimates"]
+    m1["ValueGroup"]
+    m2["Interpolation"]
+    m3["MinimalPolynomial"]
+    m4["GeneratorImprovement"]
+    m0 --> m1
+    m0 --> m2
+    m2 --> m3
+    m1 --> m4
+```
+
+[Kummer.ValuationEstimates](AlmostPurity/Kummer/ValuationEstimates.lean) · [Kummer.ValueGroup](AlmostPurity/Kummer/ValueGroup.lean) · [Kummer.Interpolation](AlmostPurity/Kummer/Interpolation.lean) · [Kummer.MinimalPolynomial](AlmostPurity/Kummer/MinimalPolynomial.lean) · [Kummer.GeneratorImprovement](AlmostPurity/Kummer/GeneratorImprovement.lean)
 
 ## Subdirectories
 
@@ -67,5 +100,3 @@ theorem kummerDataExists_thm : kummerDataExists := by
 | SenDataSplitting | 9 | [HyodoTheorem/KummerMaps](HyodoTheorem/KummerMaps.lean) → [GaussFamilies/EtaNaturality](../SenDataSplitting/GaussFamilies/EtaNaturality.lean) |
 | TransportRankOne | 9 | [EigenspaceShifts/Statement](EigenspaceShifts/Statement.lean) → [TransportRankOne/PartStatements](../TransportRankOne/PartStatements.lean) |
 | TowersAndLogarithmicForms | 8 | [Existence/KummerData](LogDerivativeLimits/Existence/KummerData.lean) → [ProjectiveLine/ActionOnRoots](../TowersAndLogarithmicForms/ProjectiveLine/ActionOnRoots.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,54 @@ One exit from this directory is [IrreducibleHypersurfaceModel](IrreducibleHypers
 
 [FinitelyGenerated/IrreducibleHypersurfaceModel](IrreducibleHypersurfaceModel.lean) → [Ideals/GenericFibreIrreducible](../Ideals/GenericFibreIrreducible.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [IrreducibleHypersurfaceModel.lean](IrreducibleHypersurfaceModel.lean#L1407) at line 1407
+## Statement of `exists_le_adjoin_singleton`
 
-~~~lean
-theorem Algebra.exists_monic_irreducible_map_algebraicClosure_hypersurfaceModel_of_forall_isSeparable
-~~~
+In this directory, [FinitelyGenerated.IrreducibleHypersurfaceModel](IrreducibleHypersurfaceModel.lean#L102) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FaithfullyFlatDescent.lean](FaithfullyFlatDescent.lean#L457) at line 457
+- $[ \mathsf{Algebra} . \mathsf{IsSeparable} \thinspace k \thinspace K ]$
 
-~~~lean
-theorem Algebra.FiniteType.of_faithfullyFlat_of_finitePresentation
-~~~
+- $( B^{\prime} : \mathsf{Subalgebra} \thinspace k \thinspace \Omega )$
+
+- $( \mathsf{hB}^{\prime} : B^{\prime} \le \mathsf{fb} . \mathsf{range} )$
+
+- $[ \mathsf{Module} . \mathsf{Finite} \thinspace k \thinspace B^{\prime} ]$
+
+The conclusion is
+
+$$
+\exists \beta : K , B^{\prime} \le \mathsf{Algebra} . \mathsf{adjoin} \thinspace k \thinspace \lbrace \mathsf{fb} \thinspace \beta \rbrace
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_le_adjoin_singleton
+    [Algebra.IsSeparable k K]
+    (B' : Subalgebra k Ω)
+    (hB' : B' ≤ fb.range)
+    [Module.Finite k B'] :
+    ∃ β : K, B' ≤ Algebra.adjoin k {fb β}
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GenericNoether<br/>Normalization"]
+    m1["Irreducible<br/>HypersurfaceModel"]
+    m2["OpenCommand"]
+    m3["GenericFibreIrreducible"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[FinitelyGenerated.GenericNoetherNormalization](GenericNoetherNormalization.lean) · [FinitelyGenerated.IrreducibleHypersurfaceModel](IrreducibleHypersurfaceModel.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [Ideals.GenericFibreIrreducible](../Ideals/GenericFibreIrreducible.lean)
 
 ## Files here
 
@@ -58,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelianVarieties | 2 | [FinitelyGenerated/MaximalIdealFiniteQuotient](MaximalIdealFiniteQuotient.lean) → [PolarisedAbelianScheme/AutomorphismFiniteOrderAlgClosed](../../AbelianVarieties/PolarisedAbelianScheme/AutomorphismFiniteOrderAlgClosed.lean) |
 | Schemes | 2 | [FinitelyGenerated/FaithfullyFlatDescent](FaithfullyFlatDescent.lean) → [Smooth/DescentAlongSmoothSurjective](../../Schemes/Smooth/DescentAlongSmoothSurjective.lean) |
 | Ideals | 1 | [FinitelyGenerated/IrreducibleHypersurfaceModel](IrreducibleHypersurfaceModel.lean) → [Ideals/GenericFibreIrreducible](../Ideals/GenericFibreIrreducible.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

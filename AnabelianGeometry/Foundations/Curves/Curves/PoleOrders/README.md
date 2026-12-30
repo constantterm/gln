@@ -16,17 +16,55 @@ One exit from this directory is [RegularFunctionsConstant](RegularFunctionsConst
 
 [PoleOrders/RegularFunctionsConstant](RegularFunctionsConstant.lean) → [DegreeOnePlace/Table](../../DegreeOnePlace/Table.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [RegularFunctionsConstant.lean](RegularFunctionsConstant.lean#L11) at line 11
+## Statement of `const_of_le`
 
-~~~lean
-theorem regularEverywhereConstant_holds : RegularEverywhereConstant.{u} := by
-~~~
+In this directory, [PoleOrders.RegularAwayFromPlace](RegularAwayFromPlace.lean#L89) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AlgebraicOverRational.lean](AlgebraicOverRational.lean#L11) at line 11
+- $\lbrace f : \mathsf{FL} \rbrace$
 
-~~~lean
-theorem algebraicOverTranscendental_holds : AlgebraicOverTranscendental.{u} := by
-~~~
+- $( \mathsf{hf} : f \in \mathbf{N1} \thinspace C . P )$
+
+- $( h : C . P . 1 . \mathsf{valuation} \thinspace f \le 1 )$
+
+Here $\mathbf{N1}$ denotes `RegularAwayFromPlace`.
+
+The conclusion is
+
+$$
+\exists c : L , f = \mathsf{algebraMap} \thinspace L \thinspace \mathsf{FL} \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem const_of_le
+    {f : FL}
+    (hf : f ∈ RegularAwayFromPlace C.P)
+    (h : C.P.1.valuation f ≤ 1) :
+    ∃ c : L, f = algebraMap L FL c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["RegularAwayFromPlace"]
+    m2["DistinctValues"]
+    m3["Basic"]
+    m4["LeastPoleOrders"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PoleOrders.Statements](Statements.lean) · [PoleOrders.RegularAwayFromPlace](RegularAwayFromPlace.lean) · [PoleOrders.DistinctValues](DistinctValues.lean) · [HyperellipticConstantFunctions.Basic](../HyperellipticConstantFunctions/Basic.lean) · [PoleOrders.LeastPoleOrders](LeastPoleOrders.lean)
 
 ## Files here
 
@@ -66,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DegreeOnePlace | 5 | [PoleOrders/AlgebraicOverRational](AlgebraicOverRational.lean) → [DegreeOnePlace/Table](../../DegreeOnePlace/Table.lean) |
 | ChowRigidity | 2 | [PoleOrders/RegularFunctionsConstant](RegularFunctionsConstant.lean) → [ChowRigidity/ReducedBasis](../../ChowRigidity/ReducedBasis.lean) |
 | Valuations | 1 | [PoleOrders/Statements](Statements.lean) → [DiscretePlaces/PolynomialValues](../../Valuations/DiscretePlaces/PolynomialValues.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

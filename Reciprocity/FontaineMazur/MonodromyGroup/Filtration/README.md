@@ -16,17 +16,56 @@ One exit from this directory is [Grid](Grid.lean), imported by [MonodromyGroup/C
 
 [Filtration/Grid](Grid.lean) → [Cover/Filtration](../Cover/Filtration.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Grid.lean](Grid.lean#L70) at line 70
+## Statement of `dist_steps_le`
 
-~~~lean
-theorem dist_sq_le (one : mass L = 1) (hx : x.IsBounded R) (hy : y.IsBounded R) (pos : 0 < s) (long : 2 * R ≤ N * s)
-~~~
+In this directory, [Filtration.Grid](Grid.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Limits.lean](Limits.lean#L52) at line 52
+- $( \mathsf{one} : \mathsf{mass} \thinspace L = 1 )$
 
-~~~lean
-theorem exists_sum {Y : ℕ → K → ℝ → G.Sub} (hY : ∀ i, V.IsCoverFun (Y i)) (N : ℕ) :
-~~~
+- $( h : x . \mathsf{IsBounded} \thinspace R )$
+
+- $( \mathsf{pos} : 0 \lt s )$
+
+- $( \mathsf{long} : 2 \cdot R \le N \cdot s )$
+
+The conclusion is
+
+$$
+\mathsf{dist} \thinspace ( \mathsf{gridFilt} \thinspace s \thinspace ( - R ) \thinspace N \thinspace ( \mathsf{steps} \thinspace s \thinspace R \thinspace x ) ) \thinspace x \le s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dist_steps_le
+    (one : mass L = 1)
+    (h : x.IsBounded R)
+    (pos : 0 < s)
+    (long : 2 * R ≤ N * s) :
+    dist (gridFilt s (-R) N (steps s R x)) x ≤ s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RunningMeans"]
+    m1["Grid"]
+    m2["Defs"]
+    m3["Filtration"]
+    m4["FiltrationStepCode"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Product.RunningMeans](../../Ground/Product/RunningMeans.lean) · [Filtration.Grid](Grid.lean) · [MonodromyGroup.Defs](../Defs.lean) · [Cover.Filtration](../Cover/Filtration.lean) · [Galois.FiltrationStepCode](../Galois/FiltrationStepCode.lean)
 
 ## Files here
 
@@ -59,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Galois | 1 | [Filtration/Grid](Grid.lean) → [Galois/FiltrationStepCode](../Galois/FiltrationStepCode.lean) |
 | Generator.lean | 1 | [Filtration/Limits](Limits.lean) → [MonodromyGroup/Generator](../Generator.lean) |
 | Main.lean | 1 | [Filtration/SequencesAtInfinity](SequencesAtInfinity.lean) → [MonodromyGroup/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

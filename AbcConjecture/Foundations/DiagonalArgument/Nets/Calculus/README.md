@@ -16,11 +16,45 @@ One exit from this directory is [Factors](Factors.lean), imported by [DiagonalAr
 
 [Calculus/Factors](Factors.lean) → [Nets/CoverCalculus](../CoverCalculus.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Factors.lean](Factors.lean#L29) at line 29
+## Statement of `ind_and`
 
-~~~lean
-lemma Val.nil_le (V : Val) : Val.nil.ValuesSubset V := fun t => t.elim
-~~~
+In a related module on the import path, [Nets.Calculus](../Calculus.lean#L18) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( p \thinspace q : \mathsf{Prop} )$
+
+The conclusion is
+
+$$
+( \mathsf{ind} \thinspace ( p \land q ) : \mathsf{WeightRing} ) = \mathsf{ind} \thinspace p \cdot \mathsf{ind} \thinspace q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma ind_and
+    (p q : Prop) :
+    (ind (p ∧ q) : WeightRing) = ind p * ind q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Factors"]
+    m1["Calculus"]
+    m2["Defs"]
+    m3["CoverCalculus"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+```
+
+[Calculus.Factors](Factors.lean) · [Nets.Calculus](../Calculus.lean) · [Nets.Defs](../Defs.lean) · [Nets.CoverCalculus](../CoverCalculus.lean)
 
 ## Files here
 
@@ -46,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Calculus.lean | 1 | [Calculus/Factors](Factors.lean) → [Nets/Calculus](../Calculus.lean) |
 | CoverCalculus.lean | 1 | [Calculus/Factors](Factors.lean) → [Nets/CoverCalculus](../CoverCalculus.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

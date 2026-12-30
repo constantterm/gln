@@ -16,17 +16,47 @@ One exit from this directory is [Existence](Existence.lean), imported by [Founda
 
 [Bars/Existence](Existence.lean) → [Places/Bars](../Bars.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L66) at line 66
+## Statement of `eval_mem`
 
-~~~lean
-theorem exists_bar (gen : ∀ (ι : Type) [Fintype ι], M.WordClosure (Set.range U) ι = Set.univ)
-~~~
+In this directory, [Bars.Existence](Existence.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PureLattice.lean](PureLattice.lean#L116) at line 116
+- $( d : \mathsf{Nf} \thinspace A \thinspace \iota )$
 
-~~~lean
-theorem d1_saturatedImage_le (t : Matrix κ ι ℤ) (X Y : PureSub T ι) : ValLat.d1 (saturatedImage t X) (saturatedImage t Y) ≤ ValLat.d1 X Y := by
-~~~
+The conclusion is
+
+$$
+d . \mathsf{eval} \thinspace V \in T . C \thinspace \iota \land d . \mathsf{eval} \thinspace V \le T . o . \mathsf{pow} \thinspace \iota
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eval_mem
+    (d : Nf A ι) :
+    d.eval V ∈ T.C ι ∧ d.eval V ≤ T.o.pow ι
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NormalForm"]
+    m1["Existence"]
+    m2["PureLattice"]
+    m3["JoinDegree"]
+    m4["Bars"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Bars.NormalForm](NormalForm.lean) · [Bars.Existence](Existence.lean) · [Bars.PureLattice](PureLattice.lean) · [Places.JoinDegree](../JoinDegree.lean) · [Places.Bars](../Bars.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Bars.lean | 1 | [Bars/Existence](Existence.lean) → [Places/Bars](../Bars.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

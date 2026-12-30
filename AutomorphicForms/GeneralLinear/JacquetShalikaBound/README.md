@@ -16,17 +16,49 @@ One exit from this directory is [Estimates](Estimates.lean), imported by [Iwahor
 
 [JacquetShalikaBound/Estimates](Estimates.lean) → [LocalField/ResidueRepresentatives](../Proofs/IwahoriForms/LocalField/ResidueRepresentatives.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Estimates.lean](Estimates.lean#L11) at line 11
+## Statement of `esymm_card`
 
-~~~lean
-def SmallDeterminantPartPole : Prop := ∀ (k : Type) [Field k] [NumberField k] [AdeleTopologyProperties k] (n : ℕ) η (φ : AdelicBoundedContinuous k n) M F, 0 < n → IsChar η → IsCuspidalFunction₂ φ → (∀ z…
-~~~
+In a related module on the import path, [Duality.DualSatake](../Proofs/IwahoriForms/Duality/DualSatake.lean#L81) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ParsevalUnfolding.lean](ParsevalUnfolding.lean#L18) at line 18
+- $( s : \mathsf{Multiset} \thinspace \mathbb{C} )$
 
-~~~lean
-structure IsBumpVanishingAtZero (F : (Fin n → EE k) → ℝ) : Prop where
-~~~
+The conclusion is
+
+$$
+s . \mathsf{esymm} \thinspace ( \mathsf{Multiset} . \mathsf{card} \thinspace s ) = s . \mathsf{prod}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem esymm_card
+    (s : Multiset ℂ) :
+    s.esymm (Multiset.card s) = s.prod
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Estimates"]
+    m1["DualSatake"]
+    m2["ParsevalUnfolding"]
+    m3["QuadraticBaseChange"]
+    m4["ResidueRepresentatives"]
+    m5["ConjugateCharacters"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[JacquetShalikaBound.Estimates](Estimates.lean) · [Duality.DualSatake](../Proofs/IwahoriForms/Duality/DualSatake.lean) · [JacquetShalikaBound.ParsevalUnfolding](ParsevalUnfolding.lean) · [JacquetShalikaBound.QuadraticBaseChange](QuadraticBaseChange.lean) · [LocalField.ResidueRepresentatives](../Proofs/IwahoriForms/LocalField/ResidueRepresentatives.lean) · [Conjugation.ConjugateCharacters](../Proofs/IwahoriForms/Conjugation/ConjugateCharacters.lean)
 
 ## Files here
 
@@ -56,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Proofs | 68 | [JacquetShalikaBound/Estimates](Estimates.lean) → [Conjugation/ConjugateCharacters](../Proofs/IwahoriForms/Conjugation/ConjugateCharacters.lean) |
 | SolubleTowers | 1 | [JacquetShalikaBound/Estimates](Estimates.lean) → [SolubleTowers/IsobaricSums](../SolubleTowers/IsobaricSums.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

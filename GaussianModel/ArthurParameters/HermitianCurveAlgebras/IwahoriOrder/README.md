@@ -16,17 +16,48 @@ One exit from this directory is [SurfaceProductBall](SurfaceProductBall.lean), i
 
 [IwahoriOrder/SurfaceProductBall](SurfaceProductBall.lean) → [Surface/Main](../Surface/Main.lean) → … 5 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SurfaceProductBall.lean](SurfaceProductBall.lean#L119) at line 119
+## Statement of `mem_int`
 
-~~~lean
-theorem ball [Fintype ι] (A : ℕ → Type) [∀ b, CommRing (A b)] [∀ b, Algebra k (A b)] [∀ b, Module.Finite k (A b)] (s : ℕ → ℕ) (c : ℕ) :
-~~~
+In this directory, [IwahoriOrder.FilteredRing](FilteredRing.lean#L123) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FilteredRing.lean](FilteredRing.lean#L235) at line 235
+- $\lbrace j : \mathbb{Z} \rbrace$
 
-~~~lean
-theorem saturate_eq (h : Steady F x c) (hx : x ∈ F 1) (all : ∀ f, ∃ j, f ∈ F j) (l : c ≤ j) : F.saturate hx j = F j :=
-~~~
+- $( h : f \in F . \mathsf{int} \thinspace j )$
+
+The conclusion is
+
+$$
+f = 0 \lor \exists n : \mathbb{N} , j = n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_int
+    {j : ℤ}
+    (h : f ∈ F.int j) :
+    f = 0 ∨ ∃ n : ℕ, j = n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FilteredRing"]
+    m1["NetProduct"]
+    m2["Defs"]
+    m3["RegularFiltration"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[IwahoriOrder.FilteredRing](FilteredRing.lean) · [IwahoriOrder.NetProduct](NetProduct.lean) · [IwahoriOrder.Defs](Defs.lean) · [IwahoriOrder.RegularFiltration](RegularFiltration.lean)
 
 ## Files here
 
@@ -61,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Surface | 2 | [IwahoriOrder/SurfaceProductBall](SurfaceProductBall.lean) → [Surface/Main](../Surface/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

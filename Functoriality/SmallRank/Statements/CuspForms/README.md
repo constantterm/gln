@@ -16,17 +16,51 @@ One exit from this directory is [Statement](Statement.lean), imported by [LocalL
 
 [CuspForms/Statement](Statement.lean) → [Compatibility/Interface](../../../../Reciprocity/LocalLanglands/Compatibility/Interface.lean) → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SatakeForm.lean](SatakeForm.lean#L13) at line 13
+## Statement of `ZG_le_Zs_of_isCuspForm`
 
-~~~lean
-abbrev IsobaricMultiset (K : Type) [Field K] [NumberField K] := Multiset (UC K × ℝ)
-~~~
+In this directory, [CuspForms.Converses](Converses.lean#L114) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Converses.lean](Converses.lean#L525) at line 525
+- $( h : \mathsf{IsCuspForm} \thinspace \psi )$
 
-~~~lean
-theorem main (hS : IsClosed (S : Set H)) (hK : ∀ U ∈ 𝓝 (1 : H), ∃ J : Subgroup H, IsOpen (J : Set H) ∧ IsCompact (J : Set H) ∧ (J : Set H) ⊆ U)
-~~~
+Here $\mathbf{N1}$ denotes `RationalTimesCentre`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace K \thinspace n \le \mathsf{Zs} \thinspace \psi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ZG_le_Zs_of_isCuspForm
+    (h : IsCuspForm ψ) :
+    RationalTimesCentre K n ≤ Zs ψ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements.Cusp<br/>Forms.FunctionForm"]
+    m1["Converses"]
+    m2["Commuting<br/>EndomorphismGrowth"]
+    m3["InvariantForm"]
+    m4["DefinitionComparison"]
+    m5["Assembly.Cusp<br/>Forms.FunctionForm"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CuspForms.FunctionForm](FunctionForm.lean) · [CuspForms.Converses](Converses.lean) · [Temperedness.CommutingEndomorphismGrowth](../../AutomorphicForms/Temperedness/CommutingEndomorphismGrowth.lean) · [TemperedGL2.InvariantForm](../../PadicGroups/TemperedGL2/InvariantForm.lean) · [CuspForms.DefinitionComparison](../../Assembly/CuspForms/DefinitionComparison.lean) · [CuspForms.FunctionForm](../../Assembly/CuspForms/FunctionForm.lean)
 
 ## Files here
 
@@ -63,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reciprocity | 13 | [CuspForms/Statement](Statement.lean) → [Compatibility/Interface](../../../../Reciprocity/LocalLanglands/Compatibility/Interface.lean) |
 | Statements | 9 | [CuspForms/Converses](Converses.lean) → [AutomorphicRepresentations/CasimirStatements](../../../Statements/Statements/AutomorphicRepresentations/CasimirStatements.lean) |
 | RealGroups | 7 | [CuspForms/Defs](Defs.lean) → [Capelli/DifferentialOperators](../../RealGroups/Capelli/DifferentialOperators.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

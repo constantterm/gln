@@ -16,17 +16,53 @@ One exit from this directory is [FreeProLGroup](FreeProLGroup.lean), imported by
 
 [FiniteLevels/FreeProLGroup](FreeProLGroup.lean) → [InvariantCharacters/FrobeniusFixedCharacters](../../FundamentalGroups/InvariantCharacters/FrobeniusFixedCharacters.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FreeProLGroup.lean](FreeProLGroup.lean#L21) at line 21
+## Statement of `leftTranslation_apply₂`
 
-~~~lean
-theorem galoisGroupFreeProL_holds : GaloisGroupFreeProL := by
-~~~
+In this directory, [FiniteLevels.LeftTranslation](LeftTranslation.lean#L29) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConjugationAutomorphism.lean](ConjugationAutomorphism.lean#L106) at line 106
+- $( q : Q )$
 
-~~~lean
-theorem twistedFrobeniusConjBicontinuous_holds : PadicSections.G.TraceFormulaFiniteLevelParts.TwistedFrobeniusConjBicontinuous := by
-~~~
+- $( p : Q \to R )$
+
+- $( c : Q )$
+
+The conclusion is
+
+$$
+\mathsf{lt1} \thinspace R \thinspace Q \thinspace q \thinspace p \thinspace c = p \thinspace ( q^{-1} \cdot c )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma leftTranslation_apply₂
+    (q : Q)
+    (p : Q → R)
+    (c : Q) :
+    lt1 R Q q p c = p (q⁻¹ * c)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteLevels.Statements"]
+    m1["LeftTranslation"]
+    m2["UniversalCocycle.<br/>Statements"]
+    m3["FreeProLGroup"]
+    m4["TraceDecomposition"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[FiniteLevels.Statements](Statements.lean) · [FiniteLevels.LeftTranslation](LeftTranslation.lean) · [UniversalCocycle.Statements](../UniversalCocycle/Statements.lean) · [FiniteLevels.FreeProLGroup](FreeProLGroup.lean) · [UniversalCocycle.TraceDecomposition](../UniversalCocycle/TraceDecomposition.lean)
 
 ## Files here
 
@@ -77,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 4 | [FiniteLevels/Statements](Statements.lean) → [FrobeniusFixedPlaces/Layer](../../Curves/FrobeniusFixedPlaces/Layer.lean) |
 | UniversalCocycle | 4 | [FiniteLevels/DenseGenerators](DenseGenerators.lean) → [UniversalCocycle/Statements](../UniversalCocycle/Statements.lean) |
 | GaloisCohomology | 3 | [FiniteLevels/FreeProLGroup](FreeProLGroup.lean) → [FreeProLCocycles/Main](../../GaloisCohomology/FreeProLCocycles/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

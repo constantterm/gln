@@ -16,17 +16,45 @@ One exit from this directory is [CanonicalDivisor](CanonicalDivisor.lean), impor
 
 [ModularCurve/CanonicalDivisor](CanonicalDivisor.lean) → [RiemannRoch/AlgebraicallyClosed](../../Theorems/Curves/RiemannRoch/AlgebraicallyClosed.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CanonicalDivisor.lean](CanonicalDivisor.lean#L88) at line 88
+## Statement of `qSeriesBar_eq_zero_iff`
 
-~~~lean
-theorem ordDifferential_smul [v.DCoordGenerates] [Nontrivial Ω[F⁄K]]
-~~~
+In this directory, [ModularCurve.QAdicPlace](QAdicPlace.lean#L100) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CanonicalDivisorUniformizer.lean](CanonicalDivisorUniformizer.lean#L29) at line 29
+- $\lbrace f : F \rbrace$
 
-~~~lean
-theorem dCoord_eq : v.dCoord = KaehlerDifferential.D K F v.uniformizer := rfl
-~~~
+The conclusion is
+
+$$
+\mathsf{qSeriesBar} \thinspace L \thinspace F \thinspace f = 0 \leftrightarrow f = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem qSeriesBar_eq_zero_iff
+    {f : F} :
+    qSeriesBar L F f = 0 ↔ f = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ModularCurveX0"]
+    m1["QAdicPlace"]
+    m2["DivisorClassGroup"]
+    m3["QAdicPlaceReduction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ModularCurve.ModularCurveX0](ModularCurveX0.lean) · [ModularCurve.QAdicPlace](QAdicPlace.lean) · [AlgebraicCurve.DivisorClassGroup](../AlgebraicCurve/DivisorClassGroup.lean) · [ModularCurve.QAdicPlaceReduction](QAdicPlaceReduction.lean)
 
 ## Files here
 
@@ -82,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Proofs | 4 | [ModularCurve/CanonicalDivisor](CanonicalDivisor.lean) → [AlgebraicCurves/ResidueTheorem](../../Proofs/AlgebraicCurves/ResidueTheorem.lean) |
 | CerednikDrinfeld | 3 | [ModularCurve/UniformizedHeckeCurve](UniformizedHeckeCurve.lean) → [CerednikDrinfeld/ShimuraCurve](../CerednikDrinfeld/ShimuraCurve.lean) |
 | AnabelianGeometry | 1 | [ModularCurve/CanonicalDivisorUniformizer](CanonicalDivisorUniformizer.lean) → [RiemannRoch/FirstConsequences](../../../../AnabelianGeometry/SectionConjecture/RiemannRoch/FirstConsequences.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

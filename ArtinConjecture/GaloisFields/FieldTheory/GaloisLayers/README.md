@@ -16,17 +16,48 @@ One exit from this directory is [CompositumLayers](CompositumLayers.lean), impor
 
 [GaloisLayers/CompositumLayers](CompositumLayers.lean) → [VerticalStripBounds/RamifiedPlacesSupport](../../LFunctions/VerticalStripBounds/RamifiedPlacesSupport.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CompositumLayers.lean](CompositumLayers.lean#L6) at line 6
+## Statement of `gal_anti`
 
-~~~lean
-theorem ArtinGalois.GaloisTowerLayers.layer_holds : ArtinGalois.GaloisTowerLayers.Layer := by
-~~~
+In this directory, [GaloisLayers.PrimeStepIndex](PrimeStepIndex.lean#L7) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntermediateChains.lean](IntermediateChains.lean#L95) at line 95
+- $\lbrace A \thinspace B : \mathsf{Fld} \rbrace$
 
-~~~lean
-theorem isGalois_of_isPrimeIndexLayerStep {F L E' E : Fld} [NumberField E] [NumberField E'] (hs : IsPrimeIndexLayerStep F L E' E) :
-~~~
+- $( h : A \le B )$
+
+The conclusion is
+
+$$
+\mathsf{DworkFamily} . \mathsf{St} . \mathsf{Gal} \thinspace B \le \mathsf{DworkFamily} . \mathsf{St} . \mathsf{Gal} \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gal_anti
+    {A B : Fld}
+    (h : A ≤ B) :
+    DworkFamily.St.Gal B ≤ DworkFamily.St.Gal A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateChains"]
+    m1["PrimeStepIndex"]
+    m2["ChainOverCMField"]
+    m3["CompositumLayers"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[GaloisLayers.IntermediateChains](IntermediateChains.lean) · [GaloisLayers.PrimeStepIndex](PrimeStepIndex.lean) · [GaloisLayers.ChainOverCMField](ChainOverCMField.lean) · [GaloisLayers.CompositumLayers](CompositumLayers.lean)
 
 ## Files here
 
@@ -59,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GaloisRepresentations | 1 | [GaloisLayers/IntermediateChains](IntermediateChains.lean) → [LayerMultiplicities/RestrictedCharacters](../../GaloisRepresentations/LayerMultiplicities/RestrictedCharacters.lean) |
 | LFunctions | 1 | [GaloisLayers/CompositumLayers](CompositumLayers.lean) → [VerticalStripBounds/RamifiedPlacesSupport](../../LFunctions/VerticalStripBounds/RamifiedPlacesSupport.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

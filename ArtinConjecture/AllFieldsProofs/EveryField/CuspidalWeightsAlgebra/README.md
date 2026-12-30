@@ -16,17 +16,53 @@ One exit from this directory is [CompleteNoetherianLocal](CompleteNoetherianLoca
 
 [CuspidalWeightsAlgebra/CompleteNoetherianLocal](CompleteNoetherianLocal.lean) → [CuspidalWeights/ClassicalPointChain](../CuspidalWeights/ClassicalPointChain.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CompleteNoetherianLocal.lean](CompleteNoetherianLocal.lean#L32) at line 32
+## Statement of `part_part`
 
-~~~lean
-theorem isCompleteNoetherianLocal_of_finite {A B : Type} [CommRing A] [ArtinSoluble.CA.IsCNL A] [CommRing B] [IsLocalRing B] [Algebra A B]
-~~~
+In this directory, [CuspidalWeightsAlgebra.LevelGroup](LevelGroup.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DiscreteValuationRing.lean](DiscreteValuationRing.lean#L31) at line 31
+- $( S : F . \mathsf{Lev} )$
 
-~~~lean
-theorem exists_injective_discreteValuationRing_finite_padicInt {p : ℕ} [Fact p.Prime] (B : Type) [CommRing B] [IsDomain B] [Algebra ℤ_[p] B] [Module.Finite ℤ_[p] B]
-~~~
+- $( V : \mathsf{Set} \thinspace S . \mathsf{primes} )$
+
+- $( a : S . H )$
+
+The conclusion is
+
+$$
+S . \mathsf{part} \thinspace V \thinspace ( S . \mathsf{part} \thinspace V \thinspace a ) = S . \mathsf{part} \thinspace V \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem part_part
+    (S : F.Lev)
+    (V : Set S.primes)
+    (a : S.H) :
+    S.part V (S.part V a) = S.part V a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Charts"]
+    m1["LevelGroup"]
+    m2["HeckeFiniteness"]
+    m3["Multiplicity"]
+    m4["Eigensystems"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PatchedComplexes.Charts](../../../AllFields/EveryField/PatchedComplexes/Charts.lean) · [CuspidalWeightsAlgebra.LevelGroup](LevelGroup.lean) · [PatchedComplexes.HeckeFiniteness](../../../AllFields/EveryField/PatchedComplexes/HeckeFiniteness.lean) · [PatchedComplexes.Multiplicity](../../../AllFields/EveryField/PatchedComplexes/Multiplicity.lean) · [CuspidalWeightsAlgebra.Eigensystems](Eigensystems.lean)
 
 ## Files here
 
@@ -56,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | CuspidalWeights | 5 | [CuspidalWeightsAlgebra/CompleteNoetherianLocal](CompleteNoetherianLocal.lean) → [CuspidalWeights/ClassicalPointChain](../CuspidalWeights/ClassicalPointChain.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

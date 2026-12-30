@@ -16,17 +16,53 @@ One exit from this directory is [RationalSystems](RationalSystems.lean), importe
 
 [Statements/RationalSystems](RationalSystems.lean) → [RationalFunctions/Statement](../../Vojta/RationalFunctions/Statement.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RationalSystems.lean](RationalSystems.lean#L63) at line 63
+## Statement of `calcEx_of`
 
-~~~lean
-structure Input {σ φ : Type} (e : σ → α) (u : φ → α) (k : ℕ) (P : Jet K n (α ⊕ β)) : Prop where
-~~~
+In this directory, [Statements.CalculusExists](CalculusExists.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProductFormulas.lean](ProductFormulas.lean#L52) at line 52
+- $\lbrace \mathsf{szC} : \mathbb{N} \to \mathbb{N} \rbrace$
 
-~~~lean
-structure Alg (γ ι η ζ φ : Type) where
-~~~
+- $( \mathsf{hM} : \mathsf{Machine} )$
+
+- $( \mathsf{hC} : \mathsf{CalcOf} \thinspace \mathsf{szC} )$
+
+The conclusion is
+
+$$
+\mathsf{CalcEx}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem calcEx_of
+    {szC : ℕ → ℕ}
+    (hM : Machine)
+    (hC : CalcOf szC) :
+    CalcEx
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UniformReduction"]
+    m1["CalculusExists"]
+    m2["Statements.<br/>ProductFormulas"]
+    m3["EtaleDescent"]
+    m4["WeakDiscriminant.<br/>ProductFormulas"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Foundations.UniformReduction](../../Foundations/UniformReduction.lean) · [Statements.CalculusExists](CalculusExists.lean) · [Statements.ProductFormulas](ProductFormulas.lean) · [RelativeDiscriminant.EtaleDescent](../../RelativeDiscriminant/EtaleDescent.lean) · [WeakDiscriminant.ProductFormulas](../../Vojta/WeakDiscriminant/ProductFormulas.lean)
 
 ## Files here
 
@@ -63,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DescentToRationals | 3 | [Statements/Implications](Implications.lean) → [DescentToRationals/Statements](../DescentToRationals/Statements.lean) |
 | Lattice | 2 | [Statements/LatticeTransference](LatticeTransference.lean) → [Lattice/DenseOfNoShortDualVector](../Lattice/DenseOfNoShortDualVector.lean) |
 | LocalForms | 2 | [Statements/AuxiliaryPolynomial](AuxiliaryPolynomial.lean) → [LocalForms/Frames](../LocalForms/Frames.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

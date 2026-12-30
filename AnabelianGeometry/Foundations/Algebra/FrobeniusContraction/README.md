@@ -16,17 +16,50 @@ One exit from this directory is [LinearMap](LinearMap.lean), imported by [RigidG
 
 [FrobeniusContraction/LinearMap](LinearMap.lean) → [DworkTraceBaseChange/Main](../../RigidGeometry/DworkTraceBaseChange/Main.lean) → … 21 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LinearMap.lean](LinearMap.lean#L42) at line 42
+## Statement of `mono`
 
-~~~lean
-theorem psi_pow (D : PsiSemilinearData.Dat (A0 R Y) q) (h1 : D.si (yA R Y) = yA R Y ^ q) (hy : D.y = yA R Y)
-~~~
+In this directory, [FrobeniusContraction.Filtration](Filtration.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L14) at line 14
+- $\lbrace L \thinspace L^{\prime} : \mathbb{N} \rbrace$
 
-~~~lean
-theorem contra0_holds : PadicSections.G.StableImageTrace.ContrA0 := by
-~~~
+- $( h : L \le L^{\prime} )$
+
+Here $\mathbf{N1}$ denotes `PoleOrderFiltrationStep`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace R \thinspace Y \thinspace L \le \mathbf{N1} \thinspace R \thinspace Y \thinspace L^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mono
+    {L L' : ℕ}
+    (h : L ≤ L') :
+    PoleOrderFiltrationStep R Y L ≤ PoleOrderFiltrationStep R Y L'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalizedPolynomialRing"]
+    m1["FrobeniusContraction.<br/>Filtration"]
+    m2["PolynomialDegree"]
+    m3["PsiOperator.Filtration"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[FrobeniusModels.LocalizedPolynomialRing](../FrobeniusModels/LocalizedPolynomialRing.lean) · [FrobeniusContraction.Filtration](Filtration.lean) · [FrobeniusContraction.PolynomialDegree](PolynomialDegree.lean) · [PsiOperator.Filtration](../PsiOperator/Filtration.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | RigidGeometry | 4 | [FrobeniusContraction/LinearMap](LinearMap.lean) → [DworkTraceBaseChange/Main](../../RigidGeometry/DworkTraceBaseChange/Main.lean) |
 | PsiOperator | 3 | [FrobeniusContraction/Main](Main.lean) → [PsiOperator/Main](../PsiOperator/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

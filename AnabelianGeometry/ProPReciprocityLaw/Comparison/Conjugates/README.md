@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [ProPReciprocityL
 
 [Conjugates/Main](Main.lean) → [Comparison/Main](../Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L113) at line 113
+## Statement of `formAt_some`
 
-~~~lean
-theorem berthelotOgus_of (p : ℕ) [Fact p.Prime] (hM : ModelExists p) (hF : FormalMapExists p)
-~~~
+In this directory, [Conjugates.Congruence](Congruence.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Congruence.lean](Congruence.lean#L215) at line 215
+- $( a )$
 
-~~~lean
-theorem exists_boundedBy_sub (G : IsGoodFibre Φ (ι : ℂ →+* ℂ_[p]) r y Z)
-~~~
+The conclusion is
+
+$$
+\mathsf{formAt} \thinspace \iota \thinspace r \thinspace ( \mathsf{some} \thinspace a ) \thinspace U = X \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem formAt_some
+    (a) :
+    formAt ι r (some a) U = X a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Closure"]
+    m1["Congruence"]
+    m2["Taylor"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Conjugates.Closure](Closure.lean) · [Conjugates.Congruence](Congruence.lean) · [Conjugates.Taylor](Taylor.lean) · [Conjugates.Main](Main.lean)
 
 ## Files here
 
@@ -58,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Conjugates/Main](Main.lean) → [Comparison/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

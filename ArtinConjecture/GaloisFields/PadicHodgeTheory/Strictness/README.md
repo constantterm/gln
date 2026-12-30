@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [Strictness/Main](Main.lean) → [TwistFamilies/BoundaryValueHypotheses](../../../SolubleLayers/AutomorphicForms/TwistFamilies/BoundaryValueHypotheses.lean) → … 23 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L26) at line 26
+## Statement of `tilt_eq_zero_or_eq_zero_of_mul_eq_zero`
 
-~~~lean
-theorem ArtinGalois.TorVanishingStrictness.strictJ_holds : ArtinGalois.TorVanishingStrictness.StrictJ := by
-~~~
+In this directory, [Strictness.CompletionLevel](CompletionLevel.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TensorVanishing.lean](TensorVanishing.lean#L20) at line 20
+- $\lbrace x \thinspace y : \mathsf{Fl} \thinspace p \rbrace$
 
-~~~lean
-theorem tmul_zero_of (R : Type) [CommRing R] [Algebra (Polynomial ℤ_[p]) R] (k : ℕ) (r : R)
-~~~
+- $( h : x \cdot y = 0 )$
+
+The conclusion is
+
+$$
+x = 0 \lor y = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tilt_eq_zero_or_eq_zero_of_mul_eq_zero
+    {x y : Fl p}
+    (h : x * y = 0) :
+    x = 0 ∨ y = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TorVanishing"]
+    m1["CompletionLevel"]
+    m2["ActionMultiplicative"]
+    m3["Regularity"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[FrobeniusAnnulus.TorVanishing](../FrobeniusAnnulus/TorVanishing.lean) · [Strictness.CompletionLevel](CompletionLevel.lean) · [CircleDescent.ActionMultiplicative](../CircleDescent/ActionMultiplicative.lean) · [Strictness.Regularity](Regularity.lean)
 
 ## Files here
 
@@ -55,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [Strictness/Main](Main.lean) → [TwistFamilies/BoundaryValueHypotheses](../../../SolubleLayers/AutomorphicForms/TwistFamilies/BoundaryValueHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

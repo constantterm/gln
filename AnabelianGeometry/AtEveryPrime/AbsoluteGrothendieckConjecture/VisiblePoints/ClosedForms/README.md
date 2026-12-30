@@ -16,17 +16,61 @@ One exit from this directory is [EndomorphismKillingEta](EndomorphismKillingEta.
 
 [ClosedForms/EndomorphismKillingEta](EndomorphismKillingEta.lean) → [VisiblePoints/StepsAndIndependence](../StepsAndIndependence.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [EndomorphismKillingEta.lean](EndomorphismKillingEta.lean#L33) at line 33
+## Statement of `eq_zero_of_weight_one_zero_forms_vanish_atEveryPrime`
 
-~~~lean
-theorem commutingEndomorphismReduction_holds_atEveryPrime (p : ℕ) [Fact p.Prime] : CommutingEndomorphismReductionAtEveryPrime p := by
-~~~
+In this directory, [ClosedForms.EtaClosed](EtaClosed.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EtaClosed.lean](EtaClosed.lean#L82) at line 82
+- $( \mathsf{hEx} : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem closedFormSeparationReduction_holds_atEveryPrime (p : ℕ) [Fact p.Prime] : ClosedFormSeparationReductionAtEveryPrime p := fun hEx hH hC _ _ z =>
-~~~
+- $( z : \mathsf{PtAtEveryPrime} \thinspace M )$
+
+- $( y : \mathsf{Fin} \thinspace M . h \to z . G . \mathsf{CC} )$
+
+- $( \mathsf{hy1} : \forall j , z . G . \mathsf{frm} \thinspace ( z . c \thinspace j ) \thinspace y = 0 )$
+
+- $( \mathsf{hy0} : \forall c , M . \mathsf{FormHasWeight} \thinspace 0 \thinspace c \to z . G . \mathsf{frm} \thinspace c \thinspace y = 0 )$
+
+Here $\mathbf{N1}$ denotes `GenusZeroDataExistAtEveryPrime`.
+
+The conclusion is
+
+$$
+y = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_zero_of_weight_one_zero_forms_vanish_atEveryPrime
+    (hEx : GenusZeroDataExistAtEveryPrime p)
+    (z : PtAtEveryPrime M)
+    (y : Fin M.h → z.G.CC)
+    (hy1 : ∀ j, z.G.frm (z.c j) y = 0)
+    (hy0 : ∀ c, M.FormHasWeight 0 c → z.G.frm c y = 0) :
+    y = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>VisiblePoints.ClosedForms.EtaClosed"]
+    m2["StabiliserIndex"]
+    m3["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.VisiblePoints.ClosedForms.EtaClosed"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[VisiblePoints.Statement](../Statement.lean) · [ClosedForms.EtaClosed](EtaClosed.lean) · [EtaBound.StabiliserIndex](../../TorsionTranslateInvariance/EtaBound/StabiliserIndex.lean) · [ClosedForms.EtaClosed](../../../../AbsoluteGrothendieckConjecture/VisiblePoints/ClosedForms/EtaClosed.lean) · [VisiblePoints.Main](../Main.lean)
 
 ## Files here
 
@@ -59,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 2 | [ClosedForms/EtaClosed](EtaClosed.lean) → [VisiblePoints/Main](../Main.lean) |
 | StepsAndIndependence.lean | 1 | [ClosedForms/EndomorphismKillingEta](EndomorphismKillingEta.lean) → [VisiblePoints/StepsAndIndependence](../StepsAndIndependence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

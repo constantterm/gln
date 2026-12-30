@@ -16,17 +16,53 @@ One exit from this directory is [TangentVectors](TangentVectors.lean), imported 
 
 [LarsenAlternative/TangentVectors](TangentVectors.lean) → [TestFunctions/InertiaClusterPoint](../../EtaleCohomology/TestFunctions/InertiaClusterPoint.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TangentVectors.lean](TangentVectors.lean#L116) at line 116
+## Statement of `t1_ne`
 
-~~~lean
-theorem eq_one (g : Matrix (Fin n) (Fin n) E) (r : ℕ) (hr : (r : E) ≠ 0) (h : ∀ a b, ‖(g - 1) a b‖ < ‖(r : E)‖) (φ : ℕ → ℕ)
-~~~
+In this directory, [LarsenAlternative.EquivariantMaps](EquivariantMaps.lean#L63) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L71) at line 71
+- $\lbrace i \thinspace j : \mathsf{Fin} \thinspace N \rbrace$
 
-~~~lean
-theorem larsen_alternative_holds : Lar := by
-~~~
+- $[ \mathsf{Nonempty} \thinspace ( \mathsf{Fin} \thinspace ( d \thinspace j ) ) ]$
+
+- $( a : \mathsf{Fin} \thinspace ( d \thinspace i ) )$
+
+The conclusion is
+
+$$
+( \mathsf{t1} \thinspace \rho \thinspace i \thinspace j ) . 1 \thinspace ( \mathsf{single} \thinspace a \thinspace a \thinspace 1 ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem t1_ne
+    {i j : Fin N}
+    [Nonempty (Fin (d j))]
+    (a : Fin (d i)) :
+    (t1 ρ i j).1 (single a a 1) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MatrixCoefficients"]
+    m1["EquivariantMaps"]
+    m2["Main"]
+    m3["Density"]
+    m4["FrobeniusMean"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[LarsenAlternative.MatrixCoefficients](MatrixCoefficients.lean) · [LarsenAlternative.EquivariantMaps](EquivariantMaps.lean) · [LarsenAlternative.Main](Main.lean) · [BigMonodromy.Density](../../GaloisRepresentations/BigMonodromy/Density.lean) · [BigMonodromy.FrobeniusMean](../../GaloisRepresentations/BigMonodromy/FrobeniusMean.lean)
 
 ## Files here
 
@@ -58,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GaloisRepresentations | 2 | [LarsenAlternative/Main](Main.lean) → [BigMonodromy/Density](../../GaloisRepresentations/BigMonodromy/Density.lean) |
 | EtaleCohomology | 1 | [LarsenAlternative/TangentVectors](TangentVectors.lean) → [TestFunctions/InertiaClusterPoint](../../EtaleCohomology/TestFunctions/InertiaClusterPoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

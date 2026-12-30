@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [Curves/Hyperelli
 
 [HyperellipticUniformizers/Main](Main.lean) → [HyperellipticDivisors/Main](../HyperellipticDivisors/Main.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L24) at line 24
+## Statement of `exists_X_sub_C_mul_of_squarefree`
 
-~~~lean
-theorem hyperellipticUniformizers_holds : HyperellipticUniformizers.{u} := by
-~~~
+In this directory, [HyperellipticUniformizers.GeneralChart](GeneralChart.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ChartAtInfinity.lean](ChartAtInfinity.lean#L54) at line 54
+- $\lbrace P : K [ X ] \rbrace$
 
-~~~lean
-theorem reflect_simple_root_at_zero (g : ℕ) (hf : f ≠ 0)
-~~~
+- $( \mathsf{hsq} : \mathsf{Squarefree} \thinspace P )$
+
+- $\lbrace a : K \rbrace$
+
+- $( \mathsf{ha} : P . \mathsf{eval} \thinspace a = 0 )$
+
+The conclusion is
+
+$$
+\exists \mathsf{P1} : K [ X ] , P = ( X - C \thinspace a ) \cdot \mathsf{P1} \land \mathsf{P1} . \mathsf{eval} \thinspace a \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_X_sub_C_mul_of_squarefree
+    {P : K[X]}
+    (hsq : Squarefree P)
+    {a : K}
+    (ha : P.eval a = 0) :
+    ∃ P1 : K[X], P = (X - C a) * P1 ∧ P1.eval a ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BranchPoint"]
+    m1["GeneralChart"]
+    m2["UniformizerFrom<br/>Factorization"]
+    m3["UnramifiedPoint"]
+    m4["ChartAtInfinity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[HyperellipticUniformizers.BranchPoint](BranchPoint.lean) · [HyperellipticUniformizers.GeneralChart](GeneralChart.lean) · [HyperellipticUniformizers.UniformizerFromFactorization](UniformizerFromFactorization.lean) · [HyperellipticUniformizers.UnramifiedPoint](UnramifiedPoint.lean) · [HyperellipticUniformizers.ChartAtInfinity](ChartAtInfinity.lean)
 
 ## Files here
 
@@ -64,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HyperellipticJacobian | 2 | [HyperellipticUniformizers/Main](Main.lean) → [KernelPoints/Existence](../../../HyperellipticJacobian/KernelPoints/Existence.lean) |
 | HyperellipticDivisors | 1 | [HyperellipticUniformizers/Main](Main.lean) → [HyperellipticDivisors/Main](../HyperellipticDivisors/Main.lean) |
 | HyperellipticPicardDivisibility | 1 | [HyperellipticUniformizers/Main](Main.lean) → [HyperellipticPicardDivisibility/TorsionAtAlgebraicPoints](../HyperellipticPicardDivisibility/TorsionAtAlgebraicPoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

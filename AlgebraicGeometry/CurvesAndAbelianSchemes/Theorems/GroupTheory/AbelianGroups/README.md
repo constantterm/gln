@@ -16,17 +16,45 @@ One exit from this directory is [PolynomialFunctionBoundedDegree](PolynomialFunc
 
 [AbelianGroups/PolynomialFunctionBoundedDegree](PolynomialFunctionBoundedDegree.lean) → [EndomorphismDegree/JacobianHomogeneousPolynomial](../../AbelianVarieties/EndomorphismDegree/JacobianHomogeneousPolynomial.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PolynomialFunctionBoundedDegree.lean](PolynomialFunctionBoundedDegree.lean#L221) at line 221
+## Statement of `tri_succ`
 
-~~~lean
-theorem AddCommGroup.exists_mvPolynomial_totalDegree_le_eval_eq_of_forall_exists_polynomial_zsmul_add
-~~~
+In this directory, [AbelianGroups.CubicalFunctionMultiples](CubicalFunctionMultiples.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CubicalFunctionMultiples.lean](CubicalFunctionMultiples.lean#L112) at line 112
+- $( n : \mathbb{Z} )$
 
-~~~lean
-theorem AddCommGroup.apply_zsmul_add_eq_of_forall_cube
-~~~
+The conclusion is
+
+$$
+( n + 1 ) \cdot ( n + 1 - 1 ) / 2 = n \cdot ( n - 1 ) / 2 + n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tri_succ
+    (n : ℤ) :
+    (n + 1) * (n + 1 - 1) / 2 = n * (n - 1) / 2 + n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["CubicalFunctionMultiples"]
+    m2["JacobianPolynomial<br/>InOneVariable"]
+    m3["JacobianMultiplication<br/>PullbackLineBundle"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [AbelianGroups.CubicalFunctionMultiples](CubicalFunctionMultiples.lean) · [EndomorphismDegree.JacobianPolynomialInOneVariable](../../AbelianVarieties/EndomorphismDegree/JacobianPolynomialInOneVariable.lean) · [RelativeGroupLaw.JacobianMultiplicationPullbackLineBundle](../../AbelianVarieties/RelativeGroupLaw/JacobianMultiplicationPullbackLineBundle.lean)
 
 ## Files here
 
@@ -57,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Functoriality | 1 | [AbelianGroups/PrimaryComponentKernelResultant](PrimaryComponentKernelResultant.lean) → [AbelianSurfaces/FiniteField](../../../../../Functoriality/SmallRank/AbelianVarieties/AbelianSurfaces/FiniteField.lean) |
 | Proofs | 1 | [AbelianGroups/TorsionRankTwoStructure](TorsionRankTwoStructure.lean) → [WeierstrassTorsion/TorsionEquivZModProd](../../../Proofs/WeierstrassTorsion/TorsionEquivZModProd.lean) |
 | Schemes | 1 | [AbelianGroups/PolynomialFunctionBoundedDegree](PolynomialFunctionBoundedDegree.lean) → [EulerCharacteristic/SnapperMultivariatePolynomial](../../Schemes/EulerCharacteristic/SnapperMultivariatePolynomial.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Holomorphic](Holomorphic.lean), imported by [Pl
 
 [Defs/Holomorphic](Holomorphic.lean) → [Basic/Defs](../Basic/Defs.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Holomorphic.lean](Holomorphic.lean#L10) at line 10
+## Statement of `root_ne_zero`
 
-~~~lean
-structure Plane.Holo (P : Plane E) (r : ℝ) (a : ℂ → E) : Prop where
-~~~
+In this directory, [Defs.FieldWithLimits](FieldWithLimits.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Translates.lean](Translates.lean#L89) at line 89
+- $( x : \mathsf{Spot} \thinspace E )$
 
-~~~lean
-@[simp] theorem smul_pos (x) : (g • P).pos x = g • P.pos x := rfl
-~~~
+The conclusion is
+
+$$
+x . \mathsf{root} \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem root_ne_zero
+    (x : Spot E) :
+    x.root ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["FieldWithLimits"]
+    m2["Analysis"]
+    m3["GradedPlane"]
+    m4["TightFamilies"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[ValuedFieldLimits.Defs](../../ValuedFieldLimits/Defs.lean) · [Defs.FieldWithLimits](FieldWithLimits.lean) · [Defs.Analysis](Analysis.lean) · [Defs.GradedPlane](GradedPlane.lean) · [Basic.TightFamilies](../../ValuedFieldLimits/Basic/TightFamilies.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Basic | 1 | [Defs/Holomorphic](Holomorphic.lean) → [Basic/Defs](../Basic/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

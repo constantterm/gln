@@ -16,17 +16,44 @@ One exit from this directory is [HallLemma/Uniform](HallLemma/Uniform.lean), imp
 
 [HallLemma/Uniform](HallLemma/Uniform.lean) → [Series/NeutralSubspaces](../../Lift/NearModule/Series/NeutralSubspaces.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HallLemma/Uniform.lean](HallLemma/Uniform.lean#L141) at line 141
+## Statement of `balanced_twist`
 
-~~~lean
-theorem exists_hall_uniform (rich : k.Rich) (all : ⊤ ≤ old k) {N : E.Sub Unit} (n : k N) (oN : On T N) (cT : T.Countable) (cR : R.Countable) (lo : 0 ≤ r)
-~~~
+In this directory, [LangtonValuedLattices.BalancedLattices](BalancedLattices.lean#L74) gives the following theorem. Section variables and instances remain in scope.
 
-From [SampledSystems.lean](SampledSystems.lean#L107) at line 107
+The conclusion is
 
-~~~lean
-theorem Steady.exists_flat_of_tendsto (h : X.Steady w) (t : ∀ Λ ≥ 0, Tendsto (X.hullAt w · Λ) atTop (𝓝 (X.hull w Λ))) (e : 0 < ε) :
-~~~
+$$
+w . \mathsf{Balanced} \thinspace \theta \thinspace \eta \thinspace \Lambda \thinspace ( \mathsf{twist} \thinspace k \thinspace M ) \thinspace A \leftrightarrow w . \mathsf{Balanced} \thinspace \theta \thinspace \eta \thinspace \Lambda \thinspace M \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem balanced_twist :
+    w.Balanced θ η Λ (twist k M) A ↔ w.Balanced θ η Λ M A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HullAtDepth"]
+    m1["BalancedLattices"]
+    m2["BalancedLatticeSections"]
+    m3["Exponent"]
+    m4["ConstantExponents"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[LangtonValuedLattices.HullAtDepth](HullAtDepth.lean) · [LangtonValuedLattices.BalancedLattices](BalancedLattices.lean) · [Frames.BalancedLatticeSections](../../Heights/Frames/BalancedLatticeSections.lean) · [Frames.Exponent](../../MainComponent/Frames/Exponent.lean) · [Basic.ConstantExponents](../../MainComponent/Basic/ConstantExponents.lean)
 
 ## Subdirectories
 
@@ -79,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Lift | 20 | [HallLemma/Uniform](HallLemma/Uniform.lean) → [Series/NeutralSubspaces](../../Lift/NearModule/Series/NeutralSubspaces.lean) |
 | Congruence | 14 | [LangtonValuedLattices/Exponent](Exponent.lean) → [BoundedLattices/FlatLattice](../../Congruence/Fibre/LeadingTerms/BoundedLattices/FlatLattice.lean) |
 | SecondReduction | 13 | [LangtonValuedLattices/Exponent](Exponent.lean) → [Frames/FlatLattices](../../SecondReduction/Frames/FlatLattices.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

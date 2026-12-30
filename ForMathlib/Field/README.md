@@ -16,17 +16,49 @@ One exit from this directory is [LinearDisjointness/Basic](LinearDisjointness/Ba
 
 [LinearDisjointness/Basic](LinearDisjointness/Basic.lean) → [Extension/Integral](../Curve/Extension/Integral.lean) → … 4 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [LinearDisjointness/Basic.lean](LinearDisjointness/Basic.lean#L272) at line 272
+## Statement of `mem_algebraicHull`
 
-~~~lean
-theorem exists_ringEquiv_extends (γ : F ≃+* F) (hγ : ∀ t, γ (a t) = a t) :
-~~~
+In this subtree, [Transcendence.Dimension](Transcendence/Dimension.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Automorphism/Complex.lean](Automorphism/Complex.lean#L91) at line 91
+- $\lbrace z : \Omega \rbrace$
 
-~~~lean
-theorem forall_div_mem_iff_ringEquiv_comp_eq_smul {α : Type*} (k : IntermediateField ℚ ℂ)
-~~~
+The conclusion is
+
+$$
+z \in \mathsf{algebraicHull} \thinspace K \thinspace s \leftrightarrow \mathsf{IsAlgebraic} \thinspace ( \mathsf{adjoin} \thinspace K \thinspace s ) \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_algebraicHull
+    {z : Ω} :
+    z ∈ algebraicHull K s ↔ IsAlgebraic (adjoin K s) z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basis"]
+    m1["Dimension"]
+    m2["AlgebraicIndependent"]
+    m3["TranscendenceDegree"]
+    m4["RelationDegree"]
+    m5["Specialization"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Transcendence.Basis](Transcendence/Basis.lean) · [Transcendence.Dimension](Transcendence/Dimension.lean) · [Transcendence.AlgebraicIndependent](Transcendence/AlgebraicIndependent.lean) · [Etale.TranscendenceDegree](../CommutativeAlgebra/Etale/TranscendenceDegree.lean) · [Transcendence.RelationDegree](Transcendence/RelationDegree.lean) · [Point.Specialization](Point/Specialization.lean)
 
 ## Subdirectories
 
@@ -72,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Valuation | 6 | [Field/Embedding](Embedding.lean) → [Place/Chevalley](../Valuation/Place/Chevalley.lean) |
 | Curve | 3 | [LinearDisjointness/Basic](LinearDisjointness/Basic.lean) → [Extension/Integral](../Curve/Extension/Integral.lean) |
 | GaussianModel | 3 | [Field/MonicRoots](MonicRoots.lean) → [Adelic/Reduction](../../GaussianModel/AbcAndZeta/Model/Adelic/Reduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [SteinbergRankThr
 
 [Tubes/Main](Main.lean) → [Separation/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L107) at line 107
+## Statement of `exists_depth`
 
-~~~lean
-theorem Model.hasTubes (h : 𝓜.v.HasContacts) : 𝓜.HasTubes := by
-~~~
+In this directory, [Tubes.ValuedPoints](ValuedPoints.lean#L123) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RealGroupScalars.lean](RealGroupScalars.lean#L50) at line 50
+- $\lbrace a : \mathbb{R} \rbrace$
 
-~~~lean
-theorem exists_compact_scal : ∃ C : Set Scalˣ, IsCompact C ∧ ∀ z, ∃ a : Eˣ, Units.map (algebraMap E Scal).toMonoidHom a * z ∈ C := by
-~~~
+- $( h : \mathsf{far} \thinspace B \thinspace 0 \thinspace x \thinspace y \lt a )$
+
+The conclusion is
+
+$$
+\exists \theta \gt 0 , \mathsf{far} \thinspace B \thinspace \theta \thinspace x \thinspace y \le a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_depth
+    {a : ℝ}
+    (h : far B 0 x y < a) :
+    ∃ θ > 0, far B θ x y ≤ a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CentralPairs"]
+    m1["ValuedPoints"]
+    m2["ReducedTests"]
+    m3["ContactConsequences"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Tubes.CentralPairs](CentralPairs.lean) · [Tubes.ValuedPoints](ValuedPoints.lean) · [LatticeBases.ReducedTests](../../../RankTwo/Foundations/LatticeBases/ReducedTests.lean) · [Tubes.ContactConsequences](ContactConsequences.lean)
 
 ## Files here
 
@@ -61,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GaussPoints | 3 | [Tubes/RealGroupScalars](RealGroupScalars.lean) → [Uniqueness/Main](../../GaussPoints/Uniqueness/Main.lean) |
 | Main.lean | 1 | [Tubes/Main](Main.lean) → [Separation/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

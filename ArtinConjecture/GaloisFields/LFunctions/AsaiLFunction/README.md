@@ -16,17 +16,54 @@ One exit from this directory is [InertEulerFactor](InertEulerFactor.lean), impor
 
 [AsaiLFunction/InertEulerFactor](InertEulerFactor.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InertEulerFactor.lean](InertEulerFactor.lean#L58) at line 58
+## Statement of `bar_primePowerIndex`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.UnramifiedAsaiPeriodPieces.asEuler_holds : ArtinGalois.AutomorphicHeckeAnalysis.UnramifiedAsaiPeriodPieces.AsEuler := by
-~~~
+In this directory, [AsaiLFunction.InertEulerFactor](InertEulerFactor.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LogarithmicSeries.lean](LogarithmicSeries.lean#L81) at line 81
+- $( B : \mathsf{ArtinGalois} . \mathsf{AW} . \mathsf{Base} )$
 
-~~~lean
-theorem key {N : ℕ} (y : Fin N → ℂ) (hy : ∀ i, ‖y i‖ < 1) :
-~~~
+- $( v : B . V )$
+
+- $( \mathsf{hv} : \neg B . \mathsf{split} \thinspace v )$
+
+- $( m : \mathbb{N} + )$
+
+The conclusion is
+
+$$
+\mathsf{bar} \thinspace ( \mathsf{ep} \thinspace B \thinspace v \thinspace m ) = \mathsf{ep} \thinspace B \thinspace v \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bar_primePowerIndex
+    (B : ArtinGalois.AW.Base)
+    (v : B.V)
+    (hv : ¬ B.split v)
+    (m : ℕ+) :
+    bar (ep B v m) = ep B v m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LogarithmicSeries"]
+    m1["InertEulerFactor"]
+    m2["AsaiPeriodHypotheses"]
+    m3["Part01"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[AsaiLFunction.LogarithmicSeries](LogarithmicSeries.lean) · [AsaiLFunction.InertEulerFactor](InertEulerFactor.lean) · [UnramifiedComputations.AsaiPeriodHypotheses](../../Statements/UnramifiedComputations/AsaiPeriodHypotheses.lean) · [Assembly.Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean)
 
 ## Files here
 
@@ -52,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [AsaiLFunction/InertEulerFactor](InertEulerFactor.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

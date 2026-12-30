@@ -16,17 +16,47 @@ One exit from this directory is [JacobiReduced](JacobiReduced.lean), imported by
 
 [Matrix/JacobiReduced](JacobiReduced.lean) → [ThetaHeightExplicit/JacobiReduction](../../../../ZilberPink/Siegel/ThetaHeightExplicit/JacobiReduction.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [JacobiReduced.lean](JacobiReduced.lean#L257) at line 257
+## Statement of `jacobiDenom_pos`
 
-~~~lean
-theorem JacobiReduced.exists_bounds (g : ℕ) : ∃ c : ℝ, 0 < c ∧ ∀ Y : Matrix (Fin g) (Fin g) ℝ, JacobiReduced Y →
-~~~
+In this directory, [Matrix.JacobiReduced](JacobiReduced.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JacobiReduction.lean](JacobiReduction.lean#L16) at line 16
+- $( g : \mathbb{N} )$
 
-~~~lean
-theorem exists_jacobiReduced {g : ℕ} {Y : Matrix (Fin g) (Fin g) ℝ} (hY : Y.PosDef) :
-~~~
+The conclusion is
+
+$$
+0 \lt \mathsf{jacobiDenom} \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem jacobiDenom_pos
+    (g : ℕ) :
+    0 < jacobiDenom g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["JacobiReduced"]
+    m1["Matrix.JacobiReduction"]
+    m2["ThetaHeightExplicit.<br/>JacobiReduction"]
+    m3["ExactReduction"]
+    m4["RelativeMain"]
+    m0 --> m1
+    m0 --> m2
+    m1 --> m3
+    m2 --> m4
+```
+
+[Matrix.JacobiReduced](JacobiReduced.lean) · [Matrix.JacobiReduction](JacobiReduction.lean) · [ThetaHeightExplicit.JacobiReduction](../../../../ZilberPink/Siegel/ThetaHeightExplicit/JacobiReduction.lean) · [SiegelReduction.ExactReduction](../../ThetaHeights/SiegelReduction/ExactReduction.lean) · [UniformBounds.RelativeMain](../../../../AbelianVarieties/UniformBounds/RelativeMain.lean)
 
 ## Files here
 
@@ -55,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ThetaHeights | 3 | [Matrix/JacobiReduction](JacobiReduction.lean) → [SiegelReduction/ExactReduction](../../ThetaHeights/SiegelReduction/ExactReduction.lean) |
 | ZilberPink | 1 | [Matrix/JacobiReduced](JacobiReduced.lean) → [ThetaHeightExplicit/JacobiReduction](../../../../ZilberPink/Siegel/ThetaHeightExplicit/JacobiReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

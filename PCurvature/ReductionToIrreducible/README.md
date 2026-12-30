@@ -16,17 +16,47 @@ One exit from this directory is [AlgebraicBasis](AlgebraicBasis.lean), imported 
 
 [ReductionToIrreducible/AlgebraicBasis](AlgebraicBasis.lean) → [EquivalentForms/Variants](../EquivalentForms/Variants.lean) → [Results/Definitions](../../Results/Definitions.lean) → [Results/All](../../Results/All.lean)
 
-From [AlgebraicBasis.lean](AlgebraicBasis.lean#L71) at line 71
+## Statement of `ser_sub`
 
-~~~lean
-theorem AlgebraicBasis.isAlgebraic (h : AlgebraicBasis q A) (φ : K →+* L) (a : L) {y : ι → L⟦X⟧}
-~~~
+In this directory, [ReductionToIrreducible.StableProjector](StableProjector.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RankInduction.lean](RankInduction.lean#L53) at line 53
+- $( M \thinspace N : \mathsf{Matrix} \thinspace \iota \thinspace \kappa \thinspace K [ X ] )$
 
-~~~lean
-theorem exists_flat [NumberField K] {q : (𝓞 K)[X]} {A : Matrix ι ι (𝓞 K)[X]} (hq : q ≠ 0) (h : ∃ p₀, ∀ p ≥ p₀, p.Prime → ZeroCurvature q A p) :
-~~~
+The conclusion is
+
+$$
+\mathsf{ser} \thinspace ( M - N ) = \mathsf{ser} \thinspace M - \mathsf{ser} \thinspace N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ser_sub
+    (M N : Matrix ι κ K[X]) :
+    ser (M - N) = ser M - ser N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Burnside"]
+    m1["StableProjector"]
+    m2["Main"]
+    m3["ZeroCurvature"]
+    m4["RankInduction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ReductionToIrreducible.Burnside](Burnside.lean) · [ReductionToIrreducible.StableProjector](StableProjector.lean) · [AbelianIntegrals.Main](../AbelianIntegrals/Main.lean) · [Basic.ZeroCurvature](../Basic/ZeroCurvature.lean) · [ReductionToIrreducible.RankInduction](RankInduction.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EquivalentForms | 3 | [ReductionToIrreducible/AlgebraicBasis](AlgebraicBasis.lean) → [EquivalentForms/Variants](../EquivalentForms/Variants.lean) |
 | Conditional.lean | 1 | [ReductionToIrreducible/Main](Main.lean) → [PCurvature/Conditional](../Conditional.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

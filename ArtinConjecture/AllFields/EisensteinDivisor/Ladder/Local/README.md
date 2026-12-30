@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [EisensteinDiviso
 
 [Local/Main](Main.lean) → [Ladder/Local](../Local.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L125) at line 125
+## Statement of `up_prime`
 
-~~~lean
-theorem carries (P : Th.ComplexesTheorems) (h : PartA Th n) (hF : F.F1) (hd : S.IsDeep) (hS : S.Large) : Th.Carries S n := by
-~~~
+In this directory, [Local.SelmerLines](SelmerLines.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Algebra.lean](Algebra.lean#L194) at line 194
+- $( w : \mathsf{Place} \thinspace p )$
 
-~~~lean
-theorem isCont_cocycle (hA : (p : A) ∈ maximalIdeal A) (ψ : F.G →* A) (h1 : ∀ g, ψ g - 1 ∈ maximalIdeal A) {c : F.G → R}
-~~~
+The conclusion is
+
+$$
+\mathsf{up} \thinspace ( F . \mathsf{prime} \thinspace w ) = \mathsf{true} \leftrightarrow w \in E . P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem up_prime
+    (w : Place p) :
+    up (F.prime w) = true ↔ w ∈ E.P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SelmerDeterminant"]
+    m1["SelmerLines"]
+    m2["Lemmas"]
+    m3["LocalGenerators"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CharacterMainConjecture.SelmerDeterminant](../../../../SolubleLayers/CharacterMainConjecture/SelmerDeterminant.lean) · [Local.SelmerLines](SelmerLines.lean) · [Monodromy.Lemmas](../../../Monodromy/Lemmas.lean) · [GaloisPoints.LocalGenerators](../../../GaloisPoints/LocalGenerators.lean) · [Local.Main](Main.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Arc | 1 | [Local/Characters](Characters.lean) → [Arc/Basic](../Arc/Basic.lean) |
 | Local.lean | 1 | [Local/Main](Main.lean) → [Ladder/Local](../Local.lean) |
 | PowerSums | 1 | [Local/Characters](Characters.lean) → [PowerSums/Artinian](../PowerSums/Artinian.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [FundamentalGroup
 
 [ResidueSequence/Main](Main.lean) → [GenericTower/Reduction](../GenericTower/Reduction.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L141) at line 141
+## Statement of `deg_single_of_deg_eq_one₂`
 
-~~~lean
-theorem datum_residueProperty_of_kummer_of_canonicalGenerator (hK : TowerKummerTheory) (hC : CanonicalGeneratorExistsUnique) (hCC : CanonicalGeneratorConj) : TwResC := by
-~~~
+In this directory, [ResidueSequence.SumOfOrders](SumOfOrders.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PlacesOfOpenSubgroup.lean](PlacesOfOpenSubgroup.lean#L95) at line 95
+- $( \mathsf{hd1} : \forall V : \mathsf{HPlace} \thinspace k \thinspace F , V . \mathsf{deg} = 1 )$
 
-~~~lean
-theorem liesOver_of_place_restrict_act_eq {ι : Type} (Wg : ι → towerPlace k L A l S)
-~~~
+- $( V : \mathsf{HPlace} \thinspace k \thinspace F )$
+
+- $( c : \mathbb{Z} )$
+
+The conclusion is
+
+$$
+\mathsf{HDiv} . \mathsf{deg} \thinspace ( \mathsf{Finsupp} . \mathsf{single} \thinspace V \thinspace c ) = c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deg_single_of_deg_eq_one₂
+    (hd1 : ∀ V : HPlace k F, V.deg = 1)
+    (V : HPlace k F)
+    (c : ℤ) :
+    HDiv.deg (Finsupp.single V c) = c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KummerLayer"]
+    m1["SumOfOrders"]
+    m2["PrescribedOrders"]
+    m3["KummerStatement"]
+    m4["PlacesOfOpenSubgroup"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[GenericTower.KummerLayer](../GenericTower/KummerLayer.lean) · [ResidueSequence.SumOfOrders](SumOfOrders.lean) · [ResidueSequence.PrescribedOrders](PrescribedOrders.lean) · [GenericTower.KummerStatement](../GenericTower/KummerStatement.lean) · [ResidueSequence.PlacesOfOpenSubgroup](PlacesOfOpenSubgroup.lean)
 
 ## Files here
 
@@ -59,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 1 | [ResidueSequence/PlacesOfOpenSubgroup](PlacesOfOpenSubgroup.lean) → [FrobeniusOnUnits/UnramifiedKummerCharacter](../../Curves/FrobeniusOnUnits/UnramifiedKummerCharacter.lean) |
 | GenericTower | 1 | [ResidueSequence/Main](Main.lean) → [GenericTower/Reduction](../GenericTower/Reduction.lean) |
 | MarkedGroups | 1 | [ResidueSequence/Main](Main.lean) → [MarkedGroups/Main](../MarkedGroups/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [GroundFields/Existence](GroundFields/Existence.
 
 [GroundFields/Existence](GroundFields/Existence.lean) → [Model/Main](../Model/Main.lean) → … 11 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [GroundFields/Existence.lean](GroundFields/Existence.lean#L10) at line 10
+## Statement of `exists_toMap`
 
-~~~lean
-theorem exists_joinable (S : O.Stretch) {𝒱 : Ultrafilter ℕ} (free : (𝒱 : Filter ℕ) ≤ atTop) {F : Type} [Field F] [NumberField F] (i : F →+* Qbar)
-~~~
+In this subtree, [ValuedFields.IntegralOperators](ValuedFields/IntegralOperators.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ValuedFields/Adic.lean](ValuedFields/Adic.lean#L52) at line 52
+- $( a : F . \mathsf{Map} \thinspace \mathsf{Unit} \thinspace \mathsf{Unit} )$
 
-~~~lean
-theorem adic_of_valued (h : IsScalingEmbedding σ c) : Picard.Adic σ :=
-~~~
+The conclusion is
+
+$$
+\exists b , \mathsf{toMap} \thinspace b = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_toMap
+    (a : F.Map Unit Unit) :
+    ∃ b, toMap b = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OperatorField"]
+    m1["IntegralOperators"]
+    m2["ResidueField"]
+    m3["PoleRanks"]
+    m4["Depth"]
+    m5["FactorExchange"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[OperatorCorrespondence.OperatorField](../../Foundations/Laurent/OperatorCorrespondence/OperatorField.lean) · [ValuedFields.IntegralOperators](ValuedFields/IntegralOperators.lean) · [Valuation.ResidueField](../../MaassForms/Reduction/Valuation/ResidueField.lean) · [ValuationRanks.PoleRanks](../../MaassForms/Reduction/ValuationRanks/PoleRanks.lean) · [ValuedFields.Depth](ValuedFields/Depth.lean) · [ValuedFields.FactorExchange](ValuedFields/FactorExchange.lean)
 
 ## Subdirectories
 
@@ -69,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Canonical | 3 | [FlatFields/Main](FlatFields/Main.lean) → [FlatField/GridSubfield](../Canonical/RationalModel/FlatField/GridSubfield.lean) |
 | Descent | 3 | [AbsoluteConstants/Basic](Basic.lean) → [Classes/Algebraic](../Descent/Classes/Algebraic.lean) |
 | Minors | 3 | [ValuedFields/Adic](ValuedFields/Adic.lean) → [Minors/Main](../Minors/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

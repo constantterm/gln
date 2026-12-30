@@ -16,17 +16,47 @@ One exit from this directory is [WeilFrobenius](WeilFrobenius.lean), imported by
 
 [LocalInduction/WeilFrobenius](WeilFrobenius.lean) → [HidaFamilies/FirstConclusion](../../Assembly/HidaFamilies/FirstConclusion.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WeilFrobenius.lean](WeilFrobenius.lean#L177) at line 177
+## Statement of `mem_M`
 
-~~~lean
-theorem ArtinGalois.Fam.InductionLocalCompatibility.frobInv_holds : ArtinGalois.Fam.InductionLocalCompatibility.FrobInv := ArtinGaloisProofs.UnramifiedSplitting.frobInv
-~~~
+In this directory, [LocalInduction.CosetRepresentatives](CosetRepresentatives.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L28) at line 28
+- $\lbrace g : \mathsf{AbsGaloisRat} \rbrace$
 
-~~~lean
-theorem ArtinGalois.Fam.LocalInductionOfCharacter.n_join_holds : ArtinGalois.Fam.LocalInductionOfCharacter.N_join := by
-~~~
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace A . M \leftrightarrow g \in \mathsf{Gal} \thinspace D . F \land A . \mathsf{cc} \thinspace g = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_M
+    {g : AbsGaloisRat} :
+    g ∈ Gal A.M ↔ g ∈ Gal D.F ∧ A.cc g = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["CosetRepresentatives"]
+    m2["InducedMatrix"]
+    m3["TrivialOnInertia"]
+    m4["GaloisImage"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[WeilGroupEmbeddings.Statement](../../LocalFields/WeilGroupEmbeddings/Statement.lean) · [LocalInduction.CosetRepresentatives](CosetRepresentatives.lean) · [LocalInduction.InducedMatrix](InducedMatrix.lean) · [LocalInduction.TrivialOnInertia](TrivialOnInertia.lean) · [WeilGroupEmbeddings.GaloisImage](../../LocalFields/WeilGroupEmbeddings/GaloisImage.lean)
 
 ## Files here
 
@@ -71,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 2 | [LocalInduction/Statement](Statement.lean) → [CyclicInduction/LocalConclusion](../../AutomorphicForms/CyclicInduction/LocalConclusion.lean) |
 | LocalFields | 2 | [LocalInduction/WeilFrobenius](WeilFrobenius.lean) → [WeilGroupEmbeddings/GaloisImage](../../LocalFields/WeilGroupEmbeddings/GaloisImage.lean) |
 | SolubleLayers | 1 | [LocalInduction/RelativeDegree](RelativeDegree.lean) → [LocalComponents/LocalParameterAboveP](../../../SolubleLayers/AutomorphicForms/LocalComponents/LocalParameterAboveP.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

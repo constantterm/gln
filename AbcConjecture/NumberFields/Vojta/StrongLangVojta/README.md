@@ -16,17 +16,47 @@ One exit from this directory is [LogCoordinateHeightSum](LogCoordinateHeightSum.
 
 [StrongLangVojta/LogCoordinateHeightSum](LogCoordinateHeightSum.lean) → [Chevalley/RootOfValuesHeight](../../HeightInequalities/Towers/NormalFields/Chevalley/RootOfValuesHeight.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LogCoordinateHeightSum.lean](LogCoordinateHeightSum.lean#L33) at line 33
+## Statement of `inv_mem_away`
 
-~~~lean
-theorem logHeightLeSum : LogHeightLeSum := fun _ _ _ _ y _ => logHeight_le_sum_logHeight₁ y
-~~~
+In this directory, [StrongLangVojta.Defs](Defs.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PolynomialValueHeight.lean](PolynomialValueHeight.lean#L116) at line 116
+- $( g : \mathsf{MvPolynomial} \thinspace ( \mathsf{Fin} \thinspace ( P . M + 1 ) ) \thinspace \mathbb{Q} )$
 
-~~~lean
-theorem evalHeightLe : EvalHeightLe := by
-~~~
+The conclusion is
+
+$$
+( \mathsf{aeval} \thinspace P . x \thinspace g )^{-1} \in P . \mathsf{away} \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inv_mem_away
+    (g : MvPolynomial (Fin (P.M + 1)) ℚ) :
+    (aeval P.x g)⁻¹ ∈ P.away g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Vojta.Statement"]
+    m1["Defs"]
+    m2["HeightStatement"]
+    m3["WeakDiscriminant.<br/>Statement"]
+    m4["PolynomialValueHeight"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Vojta.Statement](../Statement.lean) · [StrongLangVojta.Defs](Defs.lean) · [StrongLangVojta.HeightStatement](HeightStatement.lean) · [WeakDiscriminant.Statement](../WeakDiscriminant/Statement.lean) · [StrongLangVojta.PolynomialValueHeight](PolynomialValueHeight.lean)
 
 ## Subdirectories
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | HeightInequalities | 6 | [StrongLangVojta/LogCoordinateHeightSum](LogCoordinateHeightSum.lean) → [Chevalley/RootOfValuesHeight](../../HeightInequalities/Towers/NormalFields/Chevalley/RootOfValuesHeight.lean) |
 | AlgebraicPoints | 1 | [StrongLangVojta/PolynomialValueHeight](PolynomialValueHeight.lean) → [QuotientFrames/TangentSystem](../../AlgebraicPoints/QuotientFrames/TangentSystem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

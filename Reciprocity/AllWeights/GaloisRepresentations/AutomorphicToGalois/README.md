@@ -16,17 +16,60 @@ One exit from this directory is [LocalLanglandsUniqueness](LocalLanglandsUniquen
 
 [AutomorphicToGalois/LocalLanglandsUniqueness](LocalLanglandsUniqueness.lean) → [Definitions/ChosenObjects](../../../../Results/Clauses/Statements/Definitions/ChosenObjects.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalLanglandsUniqueness.lean](LocalLanglandsUniqueness.lean#L11) at line 11
+## Statement of `representation_unique`
 
-~~~lean
-theorem ReciprocityAllWeights.eq_rec' (r : ∀ x : WeilDeligneTheory.Pt, AutomorphicRepresentationsGL.RecFun x) (h : AutomorphicRepresentationsGL.IsRecs r) (x : WeilDeligneTheory.Pt) (ι : Type) [Fintype ι…
-~~~
+In this directory, [AutomorphicToGalois.Uniqueness](Uniqueness.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InfinitesimalCharacter.lean](InfinitesimalCharacter.lean#L61) at line 61
+- $( \mathsf{pos} : 0 \lt r )$
 
-~~~lean
-theorem exists_unitary (pos : 0 < r) (P : AutomorphicRepresentationsGL.Cusp F (Fin r)) : ∃ (π : AutomorphicRepresentationsGL.Cusp F (Fin r)) (x : ℝ), π.Unitary ∧ P = π.twAbs x :=
-~~~
+- $( \mathsf{geometric} : \mathbf{N1} \thinspace \rho )$
+
+- $( \mathsf{cont} : \mathsf{Continuous} \thinspace \rho_{1} )$
+
+- $( h : \mathsf{Matches} \thinspace \sigma \thinspace \rho \thinspace P )$
+
+Here $\mathbf{N1}$ denotes `IsIrreducibleGeometric`.
+
+The conclusion is
+
+$$
+\mathsf{Matches} \thinspace \sigma \thinspace \rho_{1} \thinspace P \leftrightarrow \mathsf{Isomorphic} \thinspace \rho \thinspace \rho_{1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem representation_unique
+    (pos : 0 < r)
+    (geometric : IsIrreducibleGeometric ρ)
+    (cont : Continuous ρ₁)
+    (h : Matches σ ρ P) :
+    Matches σ ρ₁ P ↔ Isomorphic ρ ρ₁
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BrauerNesbitt"]
+    m1["Uniqueness"]
+    m2["Hypotheses"]
+    m3["StrongMultiplicity<br/>One.Main"]
+    m4["AutomorphicToGalois.Main"]
+    m5["TateCharacter"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AutomorphicToGalois.BrauerNesbitt](BrauerNesbitt.lean) · [AutomorphicToGalois.Uniqueness](Uniqueness.lean) · [AutomorphicToGalois.Hypotheses](Hypotheses.lean) · [StrongMultiplicityOne.Main](../../../../Functoriality/SmallRank/AutomorphicForms/StrongMultiplicityOne/Main.lean) · [AutomorphicToGalois.Main](Main.lean) · [Poles.TateCharacter](../../../../Results/Clauses/LFunctions/Poles/TateCharacter.lean)
 
 ## Files here
 
@@ -76,5 +119,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [AutomorphicToGalois/LocalLanglandsUniqueness](LocalLanglandsUniqueness.lean) → [MainTheorems/ReciprocityFromHypothesisClasses](../../Assembly/MainTheorems/ReciprocityFromHypothesisClasses.lean) |
 | FrobeniusSemisimplicity | 2 | [AutomorphicToGalois/Statement](Statement.lean) → [FrobeniusSemisimplicity/Statement](../FrobeniusSemisimplicity/Statement.lean) |
 | PadicHodgeTheory | 2 | [AutomorphicToGalois/InfinitesimalCharacter](InfinitesimalCharacter.lean) → [LocalGlobalCompatibility/Main](../../PadicHodgeTheory/LocalGlobalCompatibility/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

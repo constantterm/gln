@@ -16,17 +16,47 @@ One exit from this directory is [RationalMatrices](RationalMatrices.lean), impor
 
 [DiscMatrix/RationalMatrices](RationalMatrices.lean) → [Assembly/Main](../Assembly/Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RationalMatrices.lean](RationalMatrices.lean#L14) at line 14
+## Statement of `ev_zero`
 
-~~~lean
-theorem coreRow_of (hUni : UniRow) (hEx : ExRow) (hHor : HorRow) (hMov : MovRow) (hNat : NatRow) (hMul : MulRow) (hHat : HatRow) (hLift : LiftRow)
-~~~
+In this directory, [DiscMatrix.SimpleRoots](SimpleRoots.lean#L91) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntegersAtPlace.lean](IntegersAtPlace.lean#L117) at line 117
+- $( f : \mathsf{MvPowerSeries} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace F )$
 
-~~~lean
-theorem den (O : Subring ℂ) (hO : ∀ x ∈ O, x ∈ K) : ∃ M ≠ 0, ∀ (q : ℕ) [Fact q.Prime] (j : ℂ →+* ℂ_[q]) (N : ℕ), ¬q ∣ M → ∀ c ∈ O,
-~~~
+The conclusion is
+
+$$
+\mathsf{ev} \thinspace ( 0 : \mathsf{Fin} \thinspace n \to F ) \thinspace f = \mathsf{coeff} \thinspace 0 \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ev_zero
+    (f : MvPowerSeries (Fin n) F) :
+    ev (0 : Fin n → F) f = coeff 0 f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BoundedSeries"]
+    m1["SimpleRoots"]
+    m2["ResidueDisc"]
+    m3["FlatFrame"]
+    m4["IteratedDerivations"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[DiscMatrix.BoundedSeries](BoundedSeries.lean) · [DiscMatrix.SimpleRoots](SimpleRoots.lean) · [AnalyticFunctions.ResidueDisc](../../../MumfordTate/TateForms/Families/AnalyticFunctions/ResidueDisc.lean) · [DiscMatrix.FlatFrame](FlatFrame.lean) · [DiscMatrix.IteratedDerivations](IteratedDerivations.lean)
 
 ## Files here
 
@@ -71,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DegreeBounds | 2 | [DiscMatrix/IntegersAtPlace](IntegersAtPlace.lean) → [DegreeBounds/FilteredModel](../DegreeBounds/FilteredModel.lean) |
 | Assembly | 1 | [DiscMatrix/RationalMatrices](RationalMatrices.lean) → [Assembly/Main](../Assembly/Main.lean) |
 | Endomorphisms | 1 | [DiscMatrix/IntegersAtPlace](IntegersAtPlace.lean) → [Endomorphisms/TuplesOfForms](../Endomorphisms/TuplesOfForms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

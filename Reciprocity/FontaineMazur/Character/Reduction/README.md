@@ -16,17 +16,49 @@ One exit from this directory is [Frobenius](Frobenius.lean), imported by [PadicH
 
 [Reduction/Frobenius](Frobenius.lean) → [LocalGlobalCompatibility/WeilGroupDegree](../../../AllWeights/PadicHodgeTheory/LocalGlobalCompatibility/WeilGroupDegree.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Frobenius.lean](Frobenius.lean#L138) at line 138
+## Statement of `finrank_zmod`
 
-~~~lean
-theorem ind_pow_eq_sum [IsAlgClosed Ω] {k : Type} [Field k] {τ : Gal(Ω/ℚ) → k}
-~~~
+In this directory, [Reduction.Frobenius](Frobenius.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Trace.lean](Trace.lean#L131) at line 131
+- $[ \mathsf{Module} \thinspace ( \mathsf{ZMod} \thinspace p ) \thinspace k ]$
 
-~~~lean
-theorem HasPolynomials.isArithmetic {E : Type} [Field E] [NumberField E] {j : E →+* PadicAlgCl ℓ}
-~~~
+The conclusion is
+
+$$
+\mathsf{finrank} \thinspace ( \mathsf{ZMod} \thinspace p ) \thinspace k = f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem finrank_zmod
+    [Module (ZMod p) k] :
+    finrank (ZMod p) k = f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NumberField"]
+    m1["Frobenius"]
+    m2["BaseField"]
+    m3["Basic"]
+    m4["Trace"]
+    m5["WeilGroupDegree"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Reduction.NumberField](NumberField.lean) · [Reduction.Frobenius](Frobenius.lean) · [Galois.BaseField](../../Traces/Galois/BaseField.lean) · [Trace.Basic](../Trace/Basic.lean) · [Reduction.Trace](Trace.lean) · [LocalGlobalCompatibility.WeilGroupDegree](../../../AllWeights/PadicHodgeTheory/LocalGlobalCompatibility/WeilGroupDegree.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllWeights | 2 | [Reduction/Frobenius](Frobenius.lean) → [LocalGlobalCompatibility/WeilGroupDegree](../../../AllWeights/PadicHodgeTheory/LocalGlobalCompatibility/WeilGroupDegree.lean) |
 | DeRham | 1 | [Reduction/Trace](Trace.lean) → [Purity/FrobeniusPolynomials](../../DeRham/Purity/FrobeniusPolynomials.lean) |
 | Reduction.lean | 1 | [Reduction/Trace](Trace.lean) → [Character/Reduction](../Reduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

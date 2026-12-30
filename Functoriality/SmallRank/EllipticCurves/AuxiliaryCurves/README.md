@@ -16,17 +16,52 @@ One exit from this directory is [NodalMonodromy](NodalMonodromy.lean), imported 
 
 [AuxiliaryCurves/NodalMonodromy](NodalMonodromy.lean) → [ResidualHypotheses/SimultaneousAvoidance](../../GaloisRepresentations/ResidualHypotheses/SimultaneousAvoidance.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NodalMonodromy.lean](NodalMonodromy.lean#L1387) at line 1387
+## Statement of `mem_gal`
 
-~~~lean
-theorem componentTransitivity_holds : ComponentTransitivity := ModularityOverCMFields.TorsionCoverTransitivity.torsion_cover_transitive
-~~~
+In this directory, [AuxiliaryCurves.JointGeometricMonodromy](JointGeometricMonodromy.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwoTorsionFamily.lean](TwoTorsionFamily.lean#L1853) at line 1853
+- $\lbrace k : \mathsf{Fld} \rbrace$
 
-~~~lean
-theorem fontaineMazurGL2CMUnramified_of_lifting (h : ModularityLiftingOnePlaceBound) (g : LGp) (u : Lift0U) (w : CgAllD) (x : FontaineLaffailleInertialCharsUnram) : WithoutGenericity.FontaineMazurGL2CMU…
-~~~
+- $\lbrace \sigma : G \rbrace$
+
+The conclusion is
+
+$$
+\sigma \in \mathsf{Gal} \thinspace k \leftrightarrow \forall x \in k , \sigma \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_gal
+    {k : Fld}
+    {σ : G} :
+    σ ∈ Gal k ↔ ∀ x ∈ k, σ x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NodalMonodromy"]
+    m1["JointGeometricMonodromy"]
+    m2["BasisCover"]
+    m3["Main02"]
+    m4["CurveExistence"]
+    m5["FieldExtensionData"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AuxiliaryCurves.NodalMonodromy](NodalMonodromy.lean) · [AuxiliaryCurves.JointGeometricMonodromy](JointGeometricMonodromy.lean) · [AuxiliaryCurves.BasisCover](BasisCover.lean) · [TwistedModularCurve.Main02](../TwistedModularCurve/Main02.lean) · [AuxiliaryCurves.CurveExistence](CurveExistence.lean) · [ModularityOverCMFields.FieldExtensionData](../ModularityOverCMFields/FieldExtensionData.lean)
 
 ## Files here
 
@@ -62,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ModularityOverCMFields | 2 | [AuxiliaryCurves/JointGeometricMonodromy](JointGeometricMonodromy.lean) → [ModularityOverCMFields/FieldExtensionData](../ModularityOverCMFields/FieldExtensionData.lean) |
 | ArtinConjecture | 1 | [AuxiliaryCurves/TwoTorsionFamily](TwoTorsionFamily.lean) → [KummerCharacters/LocalValuations](../../../../ArtinConjecture/GaloisFields/ClassFieldTheory/KummerCharacters/LocalValuations.lean) |
 | Assembly | 1 | [AuxiliaryCurves/TwoTorsionFamily](TwoTorsionFamily.lean) → [CMFields/FontaineMazurFromComparison](../../Assembly/CMFields/FontaineMazurFromComparison.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

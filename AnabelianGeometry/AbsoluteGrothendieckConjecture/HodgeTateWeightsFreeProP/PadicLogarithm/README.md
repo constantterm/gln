@@ -16,17 +16,44 @@ One exit from this directory is [Convergence](Convergence.lean), imported by [De
 
 [PadicLogarithm/Convergence](Convergence.lean) → [SenWeights/LogarithmEstimate](../../DeterminantFactorization/SenWeights/LogarithmEstimate.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Convergence.lean](Convergence.lean#L119) at line 119
+## Statement of `LogMul_thm`
 
-~~~lean
-theorem LogNorm_thm : padicLogNormEq p := by
-~~~
+In this directory, [PadicLogarithm.LogMul](LogMul.lean#L66) gives the following theorem. Section variables and instances remain in scope.
 
-From [LogMul.lean](LogMul.lean#L66) at line 66
+The conclusion is
 
-~~~lean
-theorem LogMul_thm : padicLogMul p := by
-~~~
+$$
+\mathsf{padicLogMul} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem LogMul_thm :
+    padicLogMul p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DoubleSeries"]
+    m1["LogMul"]
+    m2["LogarithmOfFactor"]
+    m3["TorsionPointVanishing"]
+    m4["WeightZeroCharacter"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[PadicLogarithm.DoubleSeries](DoubleSeries.lean) · [PadicLogarithm.LogMul](LogMul.lean) · [RankOne.LogarithmOfFactor](../RankOne/LogarithmOfFactor.lean) · [CuspRelations.TorsionPointVanishing](../../DepthTwo/CuspRelations/TorsionPointVanishing.lean) · [Determinant.WeightZeroCharacter](../../DeterminantFactorization/Determinant/WeightZeroCharacter.lean)
 
 ## Files here
 
@@ -57,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DepthTwo | 2 | [PadicLogarithm/Convergence](Convergence.lean) → [CuspRelations/TorsionPointVanishing](../../DepthTwo/CuspRelations/TorsionPointVanishing.lean) |
 | RankOne | 2 | [PadicLogarithm/LogMul](LogMul.lean) → [RankOne/LogarithmOfFactor](../RankOne/LogarithmOfFactor.lean) |
 | Splitting | 1 | [PadicLogarithm/Convergence](Convergence.lean) → [RankOneSenWeight/Logarithm](../../Splitting/RankOneSenWeight/Logarithm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

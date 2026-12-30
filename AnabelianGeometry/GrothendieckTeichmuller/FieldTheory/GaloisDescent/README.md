@@ -16,17 +16,47 @@ One exit from this directory is [Part01](Part01.lean), imported by [Statements/G
 
 [GaloisDescent/Part01](Part01.lean) → [GaloisAction/Assembly](../../Statements/GaloisAction/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L195) at line 195
+## Statement of `mem_kk_iff_isAlgebraic`
 
-~~~lean
-theorem b1_den : AlgebraicPointsDense := by
-~~~
+In this directory, [GaloisDescent.Part09](Part09.lean#L7) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L166) at line 166
+- $( x : \mathbb{C} )$
 
-~~~lean
-theorem b1_descentOfInputs : descentOfInputs := by
-~~~
+The conclusion is
+
+$$
+x \in \mathsf{kk} \leftrightarrow \mathsf{IsAlgebraic} \thinspace \mathbb{Q} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_kk_iff_isAlgebraic
+    (x : ℂ) :
+    x ∈ kk ↔ IsAlgebraic ℚ x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Algebra"]
+    m1["Part09"]
+    m2["Assembly"]
+    m3["Statement"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[GaloisAction.Algebra](../../Statements/GaloisAction/Algebra.lean) · [GaloisDescent.Part09](Part09.lean) · [GaloisAction.Assembly](../../Statements/GaloisAction/Assembly.lean) · [Marking.Statement](../../FundamentalGroups/Marking/Statement.lean) · [GrothendieckTeichmuller.Main](../../Assembly/GrothendieckTeichmuller/Main.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Statements | 12 | [GaloisDescent/Part01](Part01.lean) → [GaloisAction/Assembly](../../Statements/GaloisAction/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

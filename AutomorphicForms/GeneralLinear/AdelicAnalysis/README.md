@@ -16,17 +16,49 @@ One exit from this directory is [Statement](Statement.lean), imported by [Adelic
 
 [AdelicAnalysis/Statement](Statement.lean) → [AdelicGroup/MatrixEntries](../Proofs/AdelicAnalysis/AdelicGroup/MatrixEntries.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L11) at line 11
+## Statement of `characterProjection_eq_iff`
 
-~~~lean
-structure AdeleComponentProperties (k : Type) [Field k] [NumberField k] : Prop where
-~~~
+In a related module on the import path, [Fourier.AbstractSeries](../Proofs/AdelicAnalysis/Fourier/AbstractSeries.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Convergence.lean](Convergence.lean#L10) at line 10
+- $\lbrace x \thinspace y : V \rbrace$
 
-~~~lean
-def H0 (k : Type) [Field k] [NumberField k] : Set (Ad k)ˣ := {a | ∀ v, ‖pv v a.val‖ = 1}
-~~~
+The conclusion is
+
+$$
+\mathsf{pr} \thinspace \chi \thinspace x = \mathsf{pr} \thinspace \chi \thinspace y \leftrightarrow \forall \xi , \chi \thinspace \xi \thinspace x = \chi \thinspace \xi \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem characterProjection_eq_iff
+    {x y : V} :
+    pr χ x = pr χ y ↔ ∀ ξ, χ ξ x = χ ξ y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["AbstractSeries"]
+    m2["Defs"]
+    m3["Convergence"]
+    m4["MatrixEntries"]
+    m5["HaarMeasure"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[AdelicAnalysis.Statement](Statement.lean) · [Fourier.AbstractSeries](../Proofs/AdelicAnalysis/Fourier/AbstractSeries.lean) · [RankinSelbergDefinitions.Defs](../RankinSelbergDefinitions/Defs.lean) · [AdelicAnalysis.Convergence](Convergence.lean) · [AdelicGroup.MatrixEntries](../Proofs/AdelicAnalysis/AdelicGroup/MatrixEntries.lean) · [Adeles.HaarMeasure](../Proofs/AdelicAnalysis/Adeles/HaarMeasure.lean)
 
 ## Files here
 
@@ -54,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Proofs | 28 | [AdelicAnalysis/Statement](Statement.lean) → [AdelicGroup/MatrixEntries](../Proofs/AdelicAnalysis/AdelicGroup/MatrixEntries.lean) |
 | BridgeRamanujan | 1 | [AdelicAnalysis/Statement](Statement.lean) → [BridgeRamanujan/Lemmas](../BridgeRamanujan/Lemmas.lean) |
 | ReductionTheory | 1 | [AdelicAnalysis/Statement](Statement.lean) → [ReductionTheory/Part01](../ReductionTheory/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

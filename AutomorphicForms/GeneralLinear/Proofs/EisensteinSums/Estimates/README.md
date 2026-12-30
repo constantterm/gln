@@ -16,11 +16,48 @@ One exit from this directory is [LogarithmicBound](LogarithmicBound.lean), impor
 
 [Estimates/LogarithmicBound](LogarithmicBound.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LogarithmicBound.lean](LogarithmicBound.lean#L40) at line 40
+## Statement of `fin`
 
-~~~lean
-theorem main : CompactSupportZetaIntegral := by
-~~~
+In this directory, [Estimates.LogarithmicBound](LogarithmicBound.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( A \thinspace D : \mathbb{R} )$
+
+- $( \mathsf{hA} : 0 \le A )$
+
+The conclusion is
+
+$$
+\exists C : \mathbb{R} , \forall t : \mathbb{R} , 0 \le t \to A \cdot \mathsf{Real} . \mathsf{exp} \thinspace ( D \cdot t ) \le C \cdot \mathsf{Real} . \mathsf{exp} \thinspace ( C \cdot t )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fin
+    (A D : ℝ)
+    (hA : 0 ≤ A) :
+    ∃ C : ℝ, ∀ t : ℝ, 0 ≤ t → A * Real.exp (D * t) ≤ C * Real.exp (C * t)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GodementJacquetLevelOne"]
+    m1["LogarithmicBound"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[EisensteinSums.GodementJacquetLevelOne](../../../EisensteinSums/GodementJacquetLevelOne.lean) · [Estimates.LogarithmicBound](LogarithmicBound.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean)
 
 ## Files here
 
@@ -45,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 1 | [Estimates/LogarithmicBound](LogarithmicBound.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

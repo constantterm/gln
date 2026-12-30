@@ -16,17 +16,53 @@ One exit from this directory is [Basic](Basic.lean), imported by [Cover/Square/D
 
 [Defect/Basic](Basic.lean) → [Square/Dimension](../Square/Dimension.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L249) at line 249
+## Statement of `unit_le_iff`
 
-~~~lean
-theorem hasDefect_product (hD : IsDivisor D) (le : D ≤ base c) (Z : W.Sub) :
-~~~
+In this directory, [Defect.Length](Length.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L15) at line 15
+- $\lbrace z \thinspace x : \mathbb{R} \rbrace$
 
-~~~lean
-structure _root_.FontaineMazurTheory.Cover.HasJets (c : ℝ → ℝ) : Prop where
-~~~
+- $( \mathsf{hd} : 0 \lt d )$
+
+- $( \mathsf{hz} : 0 \lt z )$
+
+The conclusion is
+
+$$
+d / z \cdot x \le a \leftrightarrow x \le a \cdot ( z / d )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unit_le_iff
+    {z x : ℝ}
+    (hd : 0 < d)
+    (hz : 0 < z) :
+    d / z * x ≤ a ↔ x ≤ a * (z / d)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Length"]
+    m2["Lattice"]
+    m3["Divisor.Basic"]
+    m4["Defect.Basic"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Defect.Defs](Defs.lean) · [Defect.Length](Length.lean) · [Defect.Lattice](Lattice.lean) · [Divisor.Basic](../Divisor/Basic.lean) · [Defect.Basic](Basic.lean)
 
 ## Files here
 
@@ -64,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Ideal | 1 | [Defect/Ideal](Ideal.lean) → [Ideal/Sheaf](../Ideal/Sheaf.lean) |
 | Sections | 1 | [Defect/Basic](Basic.lean) → [Sections/UnevenVanishing](../Sections/UnevenVanishing.lean) |
 | Square | 1 | [Defect/Basic](Basic.lean) → [Square/Dimension](../Square/Dimension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

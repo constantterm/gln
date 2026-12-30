@@ -16,17 +16,53 @@ One exit from this directory is [ValueOfGraph](ValueOfGraph.lean), imported by [
 
 [Units/ValueOfGraph](ValueOfGraph.lean) → [Matching/TripodCloseness](../Matching/TripodCloseness.lean) → … 11 modules … → [Results/Definitions](../../../../../Results/Definitions.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ValueOfGraph.lean](ValueOfGraph.lean#L26) at line 26
+## Statement of `coord_app`
 
-~~~lean
-theorem exists_step (x : Point L Ω) (z : V.zero = ⊥) (z' : V'.zero = ⊥) (e : V.unit = 1) (e' : V'.unit = 1) (o : V.In (On S)) (o' : V'.In (On Sᶜ))
-~~~
+In this directory, [Units.Main](Main.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L81) at line 81
+- $[ \mathsf{DecidableEq} \thinspace \iota ]$
 
-~~~lean
-theorem exists_perm_into {T : Set Site} (c : S.Countable) (t : T.Infinite) (d : Disjoint S T) (X : L.Sub ι) :
-~~~
+- $( i : \iota )$
+
+- $( y : \mathsf{Unit} \to L . M )$
+
+The conclusion is
+
+$$
+( \mathsf{coord} \thinspace i ) . \mathsf{app} \thinspace y = \mathsf{Pi} . \mathsf{single} \thinspace i \thinspace ( y \thinspace ( ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coord_app
+    [DecidableEq ι]
+    (i : ι)
+    (y : Unit → L.M) :
+    (coord i).app y = Pi.single i (y ())
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ValueOfGraph"]
+    m1["Main"]
+    m2["ExactFlip"]
+    m3["Defs"]
+    m4["ThreePoints"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Units.ValueOfGraph](ValueOfGraph.lean) · [Units.Main](Main.lean) · [Units.ExactFlip](ExactFlip.lean) · [PascalLine.Defs](../Defs.lean) · [PascalLine.ThreePoints](../ThreePoints.lean)
 
 ## Files here
 
@@ -56,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Matching | 1 | [Units/ValueOfGraph](ValueOfGraph.lean) → [Matching/TripodCloseness](../Matching/TripodCloseness.lean) |
 | ThreePoints.lean | 1 | [Units/Main](Main.lean) → [PascalLine/ThreePoints](../ThreePoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

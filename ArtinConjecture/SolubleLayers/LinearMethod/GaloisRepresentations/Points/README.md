@@ -16,17 +16,49 @@ One exit from this directory is [WideTori](WideTori.lean), imported by [GaloisRe
 
 [Points/WideTori](WideTori.lean) → [PluckerCone/TorusMatrix](../PluckerCone/TorusMatrix.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [WideTori.lean](WideTori.lean#L116) at line 116
+## Statement of `BoundaryRing.pow_mem`
 
-~~~lean
-theorem IsWide.exists_sound [IsDomain Λ] {x : 𝔸 D.B Λ S →+* k} (h : IsWide x γ) {H} (hρ : IsDet ρ H)
-~~~
+In this directory, [Points.BoundaryRing](BoundaryRing.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BoundaryRing.lean](BoundaryRing.lean#L130) at line 130
+- $( g : D . \Gamma )$
 
-~~~lean
-theorem exists_linePoint : ∃ x : PrimeSpectrum (BoundaryRing D X.Λbar), lineIdeal D X.Λ ≤ x.asIdeal.comap (boundaryRingReduction X).π ∧
-~~~
+The conclusion is
+
+$$
+\exists n : \mathbb{N} , g^{( p^{n} )} \in ( \mathsf{edge} \Gamma \thinspace D ) . D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem BoundaryRing.pow_mem
+    (g : D.Γ) :
+    ∃ n : ℕ, g ^ p ^ n ∈ (edgeΓ D).D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["QuotientGroups"]
+    m1["BoundaryRing"]
+    m2["AnticyclotomicTori"]
+    m3["Main"]
+    m4["SplittingDefs"]
+    m5["Expansion"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[BoundaryRing.QuotientGroups](../../BoundaryRing/QuotientGroups.lean) · [Points.BoundaryRing](BoundaryRing.lean) · [Bundles.AnticyclotomicTori](../../Bundles/AnticyclotomicTori.lean) · [Layers.Main](../../../FittingIdeals/Layers/Main.lean) · [Selmer.SplittingDefs](../Selmer/SplittingDefs.lean) · [BoundaryRing.Expansion](../BoundaryRing/Expansion.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Bundles | 1 | [Points/BoundaryRing](BoundaryRing.lean) → [Bundles/PrincipalSliceForms](../../Bundles/PrincipalSliceForms.lean) |
 | Deformation | 1 | [Points/WideTori](WideTori.lean) → [Deformation/TranscendentalTwist](../Deformation/TranscendentalTwist.lean) |
 | Hartogs | 1 | [Points/WideTori](WideTori.lean) → [Hartogs/DepthOnePrimes](../Hartogs/DepthOnePrimes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

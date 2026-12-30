@@ -16,17 +16,67 @@ One exit from this directory is [SerreVanishing](SerreVanishing.lean), imported 
 
 [Cech/SerreVanishing](SerreVanishing.lean) → [Atlas/SerreVanishing](../Atlas/SerreVanishing.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SerreVanishing.lean](SerreVanishing.lean#L19) at line 19
+## Statement of `monomialOf_mem_piece`
 
-~~~lean
-def koszul (y : C → Module.End B M) (N : ℕ) (c : Finset C → M) (J : Finset C) : M :=
-~~~
+In a related module on the import path, [Atlas.Defs](../Atlas/Defs.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Charts.lean](Charts.lean#L18) at line 18
+- $( B : \mathsf{Type} )$
 
-~~~lean
-def GradedFreeComplex.regionPiece (C : GradedFreeComplex ι B) (j : ℕ) (J : Finset ι) (d : ℤ) :
-~~~
+- $[ \mathsf{CommRing} \thinspace B ]$
+
+- $[ \mathsf{Algebra} \thinspace B \thinspace K ]$
+
+- $\lbrace \iota : \mathsf{Type} \rbrace$
+
+- $( y : \iota \to K )$
+
+- $\lbrace m : \mathbb{N} \rbrace$
+
+- $( \beta : \mathsf{Fin} \thinspace m \to \iota )$
+
+The conclusion is
+
+$$
+\mathsf{monomialOf} \thinspace y \thinspace \beta \in \mathsf{piece} \thinspace B \thinspace y \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem monomialOf_mem_piece
+    (B : Type)
+    [CommRing B]
+    [Algebra B K]
+    {ι : Type}
+    (y : ι → K)
+    {m : ℕ}
+    (β : Fin m → ι) :
+    monomialOf y β ∈ piece B y m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cech.SerreVanishing"]
+    m1["Defs"]
+    m2["Charts"]
+    m3["Atlas.SerreVanishing"]
+    m4["VectorFields"]
+    m5["Atlas"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m4 --> m1
+    m5 --> m1
+```
+
+[Cech.SerreVanishing](SerreVanishing.lean) · [Atlas.Defs](../Atlas/Defs.lean) · [Cech.Charts](Charts.lean) · [Atlas.SerreVanishing](../Atlas/SerreVanishing.lean) · [Projective.VectorFields](../../Preliminaries/Projective/VectorFields.lean) · [JetSections.Atlas](../JetSections/Atlas.lean)
 
 ## Files here
 
@@ -47,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Atlas | 2 | [Cech/SerreVanishing](SerreVanishing.lean) → [Atlas/Defs](../Atlas/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [KunnethMain](KunnethMain.lean), imported by [Au
 
 [CentralContraction/KunnethMain](KunnethMain.lean) → [HarmonicForms/Main](../HarmonicForms/Main.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [KunnethMain.lean](KunnethMain.lean#L79) at line 79
+## Statement of `compactPart_mem`
 
-~~~lean
-theorem ArtinGalois.HarmonicFormComparison.classKunnethOfSurjective_holds : ArtinGalois.HarmonicFormComparison.ClassKunnethOfSurjective := by
-~~~
+In this directory, [CentralContraction.CommutingDirection](CommutingDirection.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HorizontalForms.lean](HorizontalForms.lean#L169) at line 169
+- $( x : G )$
 
-~~~lean
-theorem form_eq_zero_of_smul_zV (hY : IsBasisVectorTransport j M ι Yf) (hi : IsStandardIdentification j M ι) (hev : IsCoefficientIntertwiner j M ρi ι ev) (htw : IsRealPowerOfAbsDet M tw) {k : ℕ}
-~~~
+The conclusion is
+
+$$
+p . \mathsf{kk} \thinspace x \in S . K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem compactPart_mem
+    (x : G) :
+    p.kk x ∈ S.K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["CommutingDirection"]
+    m2["SmoothLocalSections"]
+    m3["ExteriorContraction"]
+    m4["HarmonicContraction"]
+    m5["CentralDirection"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[DeRhamCohomology.Defs](../../../../Reciprocity/RegularWeight/AutomorphicForms/DeRhamCohomology/Defs.lean) · [CentralContraction.CommutingDirection](CommutingDirection.lean) · [LocallySymmetricDeRham.SmoothLocalSections](../../../../Functoriality/SmallRank/RealGroups/LocallySymmetricDeRham/SmoothLocalSections.lean) · [ComplexPlace.ExteriorContraction](../../../../Reciprocity/RegularWeight/RealGroups/ComplexPlace/ExteriorContraction.lean) · [CentralContraction.HarmonicContraction](HarmonicContraction.lean) · [CentralContraction.CentralDirection](CentralDirection.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | HarmonicForms | 1 | [CentralContraction/KunnethMain](KunnethMain.lean) → [HarmonicForms/Main](../HarmonicForms/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

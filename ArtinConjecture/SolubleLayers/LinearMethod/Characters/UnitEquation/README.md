@@ -16,17 +16,52 @@ One exit from this directory is [BlochKatoMultivector](BlochKatoMultivector.lean
 
 [UnitEquation/BlochKatoMultivector](BlochKatoMultivector.lean) → [Characters/UnitEquation](../UnitEquation.lean) → … 15 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BlochKatoMultivector.lean](BlochKatoMultivector.lean#L43) at line 43
+## Statement of `loc_eq`
 
-~~~lean
-theorem bk (hf : P.IsFrame t fr e) (hK : Ground B K) (hd : P.IsDets d) (h : Crit B T t χ k)
-~~~
+In this directory, [UnitEquation.BlochKatoMultivector](BlochKatoMultivector.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Branches.lean](Branches.lean#L45) at line 45
+- $\lbrace v \rbrace$
 
-~~~lean
-theorem all_branches (hT : IsLevel K T) (h : ∀ χ₀, IsPt T χ₀ → IsOfFinOrder χ₀ → UnitEq χ₀ F Δ) : ∃ μ : Polynomial _, μ.Monic ∧ IsUnit (μ.coeff 0) ∧
-~~~
+- $( g : P . G \thinspace v )$
+
+The conclusion is
+
+$$
+\mathsf{loc} \thinspace P \thinspace \chi \thinspace v \thinspace g = \chi \thinspace ( P . \mathsf{loc} \thinspace v \thinspace g )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem loc_eq
+    {v}
+    (g : P.G v) :
+    loc P χ v g = χ (P.loc v g)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BlochKatoAnnihilator"]
+    m1["BlochKatoMultivector"]
+    m2["CriticalPoints"]
+    m3["GeneralCharacters"]
+    m4["UnitEquation"]
+    m5["AnnihilatingForms"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[UnitEquation.BlochKatoAnnihilator](BlochKatoAnnihilator.lean) · [UnitEquation.BlochKatoMultivector](BlochKatoMultivector.lean) · [Characters.CriticalPoints](../CriticalPoints.lean) · [MixedTypes.GeneralCharacters](../../../CharacterMainConjecture/MixedTypes/GeneralCharacters.lean) · [Characters.UnitEquation](../UnitEquation.lean) · [Density.AnnihilatingForms](../Density/AnnihilatingForms.lean)
 
 ## Files here
 
@@ -59,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | UnitEquation.lean | 3 | [UnitEquation/BlochKatoMultivector](BlochKatoMultivector.lean) → [Characters/UnitEquation](../UnitEquation.lean) |
 | Density | 1 | [UnitEquation/BlochKatoMultivector](BlochKatoMultivector.lean) → [Density/AnnihilatingForms](../Density/AnnihilatingForms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

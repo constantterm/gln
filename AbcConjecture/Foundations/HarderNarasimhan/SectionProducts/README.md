@@ -16,17 +16,53 @@ One exit from this directory is [Sections](Sections.lean), imported by [Foundati
 
 [SectionProducts/Sections](Sections.lean) → [HarderNarasimhan/Additivity](../Additivity.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Sections.lean](Sections.lean#L129) at line 129
+## Statement of `tens_le_swap`
 
-~~~lean
-theorem add {p : K × K} (hp : p ≠ 0) : D''.hn.fib p = D.hn.fib p ⊞₂ D'.hn.fib p :=
-~~~
+In this directory, [SectionProducts.TensorImages](TensorImages.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Multiplication.lean](Multiplication.lean#L52) at line 52
+- $\lbrace S : M . \mathsf{Sub} \thinspace \iota \rbrace$
 
-~~~lean
-theorem evRow_mul_mult (p : A × A) (d d' : ℕ) :
-~~~
+- $\lbrace T : M . \mathsf{Sub} \thinspace \kappa \rbrace$
+
+- $\lbrace B : M . \mathsf{Sub} \thinspace ( \iota \times \kappa ) \rbrace$
+
+The conclusion is
+
+$$
+T . \mathsf{tens} \thinspace S \le B . \mathsf{comap} \thinspace ( \mathsf{sel} \thinspace K \thinspace ( \mathsf{Equiv} . \mathsf{prodComm} \thinspace \iota \thinspace \kappa ) ) \leftrightarrow S . \mathsf{tens} \thinspace T \le B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tens_le_swap
+    {S : M.Sub ι}
+    {T : M.Sub κ}
+    {B : M.Sub (ι × κ)} :
+    T.tens S ≤ B.comap (sel K (Equiv.prodComm ι κ)) ↔ S.tens T ≤ B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiltrationModel"]
+    m1["TensorImages"]
+    m2["RelativeLengthBasic"]
+    m3["InjectiveImageLength"]
+    m4["Sections"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Models.FiltrationModel](../../Models/FiltrationModel.lean) · [SectionProducts.TensorImages](TensorImages.lean) · [DefinableSubmodules.RelativeLengthBasic](../../Preliminaries/DefinableSubmodules/RelativeLengthBasic.lean) · [DefinableSubmodules.InjectiveImageLength](../../Preliminaries/DefinableSubmodules/InjectiveImageLength.lean) · [SectionProducts.Sections](Sections.lean)
 
 ## Files here
 
@@ -57,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Additivity.lean | 1 | [SectionProducts/Sections](Sections.lean) → [HarderNarasimhan/Additivity](../Additivity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

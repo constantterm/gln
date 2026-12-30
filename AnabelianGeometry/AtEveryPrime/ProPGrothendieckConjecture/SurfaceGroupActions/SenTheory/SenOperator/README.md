@@ -16,17 +16,55 @@ One exit from this directory is [Uniqueness](Uniqueness.lean), imported by [Repr
 
 [SenOperator/Uniqueness](Uniqueness.lean) → [Eigenfunctions/EigenvalueSum](../../RepresentationDeformations/Eigenfunctions/EigenvalueSum.lean) → … 3 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Uniqueness.lean](Uniqueness.lean#L132) at line 132
+## Statement of `hodgeTate_iff_exists_isExponentialBasis_atEveryPrime`
 
-~~~lean
-theorem senOperator_at_valuation_unique_atEveryPrime (ex : PadicExponentialAtEveryPrime) (dc : Decompletion₂) (ev : PlaceValuesAndConjugacyAtEveryPrime) (tb : TateBound₃AtEveryPrime) (hp : 2 ≤ p) {S} (r…
-~~~
+In this directory, [SenOperator.Descent](Descent.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Descent.lean](Descent.lean#L46) at line 46
+- $( \mathsf{ex} : \mathbf{N1} )$
 
-~~~lean
-theorem un_of_ld_ex_dc_ev_tb_atEveryPrime (ld : IntegralEigenbasisCriterion) : PadicExponentialAtEveryPrime → Decompletion₂ → PlaceValuesAndConjugacyAtEveryPrime → TateBound₃AtEveryPrime → SenOperatorUn…
-~~~
+- $( \mathsf{hp} : 2 \le p )$
+
+- $( w : \mathsf{Fin} \thinspace d \to \mathbb{Z} )$
+
+Here $\mathbf{N1}$ denotes `PadicExponentialAtEveryPrime`, $\mathbf{N2}$ denotes `IsHodgeTateAtValuation`, $\mathbf{N3}$ denotes `IsExponentialBasisAtEveryPrime`, $\mathbf{N4}$ denotes `integerDiagonalMatrix`.
+
+The conclusion is
+
+$$
+X . \mathbf{N2} \thinspace \rho \thinspace V \thinspace w \leftrightarrow \exists P , \mathbf{N3} \thinspace X \thinspace V \thinspace \rho \thinspace P \thinspace ( \mathbf{N4} \thinspace p \thinspace w )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hodgeTate_iff_exists_isExponentialBasis_atEveryPrime
+    (ex : PadicExponentialAtEveryPrime)
+    (hp : 2 ≤ p)
+    (w : Fin d → ℤ) :
+    X.IsHodgeTateAtValuation ρ V w ↔ ∃ P, IsExponentialBasisAtEveryPrime X V ρ P (integerDiagonalMatrix p w)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Uniqueness"]
+    m1["AtEveryPrime.ProPGrothendieckConjecture.Surface<br/>GroupActions.SenTheory.SenOperator.Descent"]
+    m2["AnabelianGeometry.ProPGrothendieckConjecture.<br/>SurfaceGroupActions.SenTheory.SenOperator.Descent"]
+    m3["Main"]
+    m4["SenOperator"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[SenOperator.Uniqueness](Uniqueness.lean) · [SenOperator.Descent](Descent.lean) · [SenOperator.Descent](../../../../../ProPGrothendieckConjecture/SurfaceGroupActions/SenTheory/SenOperator/Descent.lean) · [SenOperator.Main](Main.lean) · [SenTheory.SenOperator](../../RepresentationDeformations/SenTheory/SenOperator.lean)
 
 ## Files here
 
@@ -65,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HyperbolicCurves | 1 | [SenOperator/Uniqueness](Uniqueness.lean) → [Lemmas/Part06](../../../HyperbolicCurves/AnalyticCharacters/Lemmas/Part06.lean) |
 | InfiniteGeometricImage | 1 | [SenOperator/Uniqueness](Uniqueness.lean) → [SenOperator/LeadingTerm](../../../InfiniteGeometricImage/SenTheory/SenOperator/LeadingTerm.lean) |
 | TateSen | 1 | [SenOperator/FixedRing](FixedRing.lean) → [TateSen/DecompletedCocycle](../TateSen/DecompletedCocycle.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

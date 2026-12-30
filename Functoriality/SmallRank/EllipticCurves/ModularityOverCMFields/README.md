@@ -16,17 +16,52 @@ One exit from this directory is [SphericalCriterion](SphericalCriterion.lean), i
 
 [ModularityOverCMFields/SphericalCriterion](SphericalCriterion.lean) → [Reciprocity/TotallyRealCharacters](../../../../Reciprocity/RegularWeight/Assembly/Reciprocity/TotallyRealCharacters.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SphericalCriterion.lean](SphericalCriterion.lean#L132) at line 132
+## Statement of `pt_ex`
 
-~~~lean
-theorem weightZeroTempered_of_supercuspidalCorrespondence (I : AutomorphicTensorProduct.In) (S : SupercuspidalCorrespondenceExists) (hC : TotallyRealAndCMFunctoriality.FunctorialityTheorems) : WeightZer…
-~~~
+In this directory, [ModularityOverCMFields.LegendreCurves](LegendreCurves.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LiftingSteps.lean](LiftingSteps.lean#L171) at line 171
+- $( e : \mathsf{Fin} \thinspace 3 \to \mathsf{Qb} )$
 
-~~~lean
-theorem mod2Of : Mod2Of := by
-~~~
+- $( j : \mathsf{Fin} \thinspace 3 )$
+
+The conclusion is
+
+$$
+\exists Q : \mathsf{Pt} \thinspace ( \mathsf{lg} \thinspace e ) , Q \ne 0 \land \mathsf{xc} \thinspace Q \ne e \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pt_ex
+    (e : Fin 3 → Qb)
+    (j : Fin 3) :
+    ∃ Q : Pt (lg e), Q ≠ 0 ∧ xc Q ≠ e j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["LegendreCurves"]
+    m2["FunctionFieldStatements"]
+    m3["PointMapAdditivity"]
+    m4["OrdinaryKernel<br/>OfReduction"]
+    m5["Legendre<br/>CanonicalSubgroup"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ModularityOverCMFields.IntermediateStatements](IntermediateStatements.lean) · [ModularityOverCMFields.LegendreCurves](LegendreCurves.lean) · [ModularityOverCMFields.FunctionFieldStatements](FunctionFieldStatements.lean) · [TateModule.PointMapAdditivity](../TateModule/PointMapAdditivity.lean) · [ModularityOverCMFields.OrdinaryKernelOfReduction](OrdinaryKernelOfReduction.lean) · [OverCMFields.LegendreCanonicalSubgroup](../OverCMFields/LegendreCanonicalSubgroup.lean)
 
 ## Files here
 
@@ -77,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LocalGlobalCompatibility | 8 | [ModularityOverCMFields/IntermediateStatements](IntermediateStatements.lean) → [LocalGlobalCompatibility/Statements](../LocalGlobalCompatibility/Statements.lean) |
 | OverCMFields | 6 | [ModularityOverCMFields/FunctionFieldStatements](FunctionFieldStatements.lean) → [OverCMFields/LegendreCanonicalSubgroup](../OverCMFields/LegendreCanonicalSubgroup.lean) |
 | ClassFieldTheory | 4 | [ModularityOverCMFields/LiftingWithBounds](LiftingWithBounds.lean) → [AlgebraicHeckeCharacters/FiniteOrderTwist](../../ClassFieldTheory/AlgebraicHeckeCharacters/FiniteOrderTwist.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

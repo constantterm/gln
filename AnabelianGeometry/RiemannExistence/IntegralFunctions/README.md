@@ -16,17 +16,47 @@ One exit from this directory is [GenericLine/Main](GenericLine/Main.lean), impor
 
 [GenericLine/Main](GenericLine/Main.lean) → [Assembly/Main](../Assembly/Main.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [GenericLine/Main.lean](GenericLine/Main.lean#L277) at line 277
+## Statement of `coord_sub_notMem_lineZeroSet`
 
-~~~lean
-theorem genericLineReduction_proof : GenericLineReduction := by
-~~~
+In this subtree, [GenericLine.Main](GenericLine/Main.lean#L88) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Converse/Main.lean](Converse/Main.lean#L11) at line 11
+- $( w : \uparrow ( \mathsf{A5V} \thinspace h \thinspace x \thinspace s ) )$
 
-~~~lean
-theorem converse : RiemannExistenceConverse := by
-~~~
+The conclusion is
+
+$$
+( w . 1 : \mathsf{Fin} \thinspace ( n + 1 ) \to \mathbb{C} ) \thinspace 0 - x \thinspace 0 \notin \mathsf{LineZeroSet} \thinspace h \thinspace x \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coord_sub_notMem_lineZeroSet
+    (w : ↑(A5V h x s)) :
+    (w.1 : Fin (n + 1) → ℂ) 0 - x 0 ∉ LineZeroSet h x s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Extension"]
+    m1["GenericLine.Main"]
+    m2["FibreCardinality"]
+    m3["Integrality"]
+    m4["Assembly.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[IntegralFunctions.Extension](Extension.lean) · [GenericLine.Main](GenericLine/Main.lean) · [IntegralFunctions.FibreCardinality](FibreCardinality.lean) · [GenericLine.Integrality](GenericLine/Integrality.lean) · [Assembly.Main](../Assembly/Main.lean)
 
 ## Subdirectories
 
@@ -75,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CoprimeDiscriminantStatements.lean | 1 | [Completion/Statement](Completion/Statement.lean) → [RiemannExistence/CoprimeDiscriminantStatements](../CoprimeDiscriminantStatements.lean) |
 | FiniteEtale | 1 | [LocalPresentation/Main](LocalPresentation/Main.lean) → [FiniteEtale/PrimitiveElement](../FiniteEtale/PrimitiveElement.lean) |
 | IntermediateStatements.lean | 1 | [IntegralFunctions/Gluing](Gluing.lean) → [RiemannExistence/IntermediateStatements](../IntermediateStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

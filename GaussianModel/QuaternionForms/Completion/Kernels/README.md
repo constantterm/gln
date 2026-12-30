@@ -16,17 +16,48 @@ One exit from this directory is [CrossingUniqueness](CrossingUniqueness.lean), i
 
 [Kernels/CrossingUniqueness](CrossingUniqueness.lean) → [Completion/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CrossingUniqueness.lean](CrossingUniqueness.lean#L11) at line 11
+## Statement of `tsupport_wide`
 
-~~~lean
-theorem Translations.Place.Completion.crossing_eq (A B : o.Completion) : A.disc.crossing = B.disc.crossing := by
-~~~
+In this directory, [Kernels.ProfileExtension](ProfileExtension.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CompletionIsDisc.lean](CompletionIsDisc.lean#L168) at line 168
+- $\lbrace Q : \mathsf{Profile} \thinspace D \rbrace$
 
-~~~lean
-theorem Translations.Place.Germ.Jets.exists_disc (j : A.Jets Γ T) (n : A.Normal Γ) : ∃ Δ : Disc A.S, Δ.Generated ∧
-~~~
+- $\lbrace \sigma : D \rbrace$
+
+The conclusion is
+
+$$
+\sigma . 1 \in \mathsf{tsupport} \thinspace ( \mathsf{wide} \thinspace Q ) \to \sigma \in \mathsf{tsupport} \thinspace Q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tsupport_wide
+    {Q : Profile D}
+    {σ : D} :
+    σ.1 ∈ tsupport (wide Q) → σ ∈ tsupport Q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TranslationsAndPeriods"]
+    m1["ProfileExtension"]
+    m2["Theorems"]
+    m3["CompletionIsDisc"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[GlobalCurve.TranslationsAndPeriods](../../GlobalCurve/TranslationsAndPeriods.lean) · [Kernels.ProfileExtension](ProfileExtension.lean) · [Group.Theorems](../../Disc/Group/Theorems.lean) · [Kernels.CompletionIsDisc](CompletionIsDisc.lean)
 
 ## Files here
 
@@ -62,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 2 | [Kernels/CrossingUniqueness](CrossingUniqueness.lean) → [Completion/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

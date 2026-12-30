@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [FontaineMazur/Mo
 
 [Tower/Main](Main.lean) → [Model/Main](../Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L5) at line 5
+## Statement of `exists_primeDepths`
 
-~~~lean
-theorem FontaineMazurTheory.Model.nonempty_tower : Nonempty Tower := by
-~~~
+In this directory, [Tower.Depths](Depths.lean#L136) gives the following theorem. Section variables and instances remain in scope.
 
-From [Depths.lean](Depths.lean#L175) at line 175
+The conclusion is
 
-~~~lean
-theorem nonempty_depths : Nonempty T.Depths := by
-~~~
+$$
+\exists P : \mathsf{PrimeDepths} \thinspace W . \Lambda , \forall p , W . \mathsf{Rep} \thinspace ( T . \mathsf{primeWeights} \thinspace p ) \thinspace ( P \thinspace p )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_primeDepths :
+    ∃ P : PrimeDepths W.Λ, ∀ p, W.Rep (T.primeWeights p) (P p)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Depths"]
+    m2["FiniteDepths"]
+    m3["DepthExists"]
+    m4["Main"]
+    m5["Field"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Tower.Defs](Defs.lean) · [Tower.Depths](Depths.lean) · [Tower.FiniteDepths](FiniteDepths.lean) · [Limit.DepthExists](../../Ground/Limit/DepthExists.lean) · [Tower.Main](Main.lean) · [Limit.Field](../Limit/Field.lean)
 
 ## Files here
 
@@ -61,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Limit | 2 | [Tower/Depths](Depths.lean) → [Limit/Field](../Limit/Field.lean) |
 | Main.lean | 1 | [Tower/Main](Main.lean) → [Model/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

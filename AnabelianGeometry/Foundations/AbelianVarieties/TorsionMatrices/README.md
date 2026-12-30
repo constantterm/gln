@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Implica
 
 [TorsionMatrices/Main](Main.lean) → [Implications/Part04](../../Assembly/Implications/Part04.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L27) at line 27
+## Statement of `torsionMapsHaveIntegralMatrices_holds`
 
-~~~lean
-theorem torsionMapsHaveIntegralMatrices_holds : TorsionMapsHaveIntegralMatrices := by
-~~~
+In this directory, [TorsionMatrices.Main](Main.lean#L27) gives the following theorem. Section variables and instances remain in scope.
 
-From [Existence.lean](Existence.lean#L22) at line 22
+Here $\mathbf{N1}$ denotes `TorsionMapsHaveIntegralMatrices`.
 
-~~~lean
-theorem exists_mat (ψ : (n → ℚ_[l]) →+ G') (ι' : (n' → ℚ_[l]) →+ G')
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem torsionMapsHaveIntegralMatrices_holds :
+    TorsionMapsHaveIntegralMatrices
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Existence"]
+    m1["Main"]
+    m2["Part05"]
+    m3["Part04"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[TorsionMatrices.Existence](Existence.lean) · [TorsionMatrices.Main](Main.lean) · [ThetaStatements.Part05](../ThetaStatements/Part05.lean) · [Implications.Part04](../../Assembly/Implications/Part04.lean)
 
 ## Files here
 
@@ -54,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [TorsionMatrices/Main](Main.lean) → [Implications/Part04](../../Assembly/Implications/Part04.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

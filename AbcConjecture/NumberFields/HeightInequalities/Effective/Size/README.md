@@ -16,17 +16,48 @@ One exit from this directory is [LowestCoefficientVanishes](LowestCoefficientVan
 
 [Size/LowestCoefficientVanishes](LowestCoefficientVanishes.lean) → [GenericPoint/EtaleRelations](../GenericPoint/EtaleRelations.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LowestCoefficientVanishes.lean](LowestCoefficientVanishes.lean#L96) at line 96
+## Statement of `coeffSum_neg`
 
-~~~lean
-theorem lowestCoeffVanishes : LowestCoeffVanishes := by
-~~~
+In this directory, [Size.MonicRemainderBound](MonicRemainderBound.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MonicRemainderBound.lean](MonicRemainderBound.lean#L93) at line 93
+- $\lbrace \sigma : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem modByMonicBound : ModByMonicBound := by
-~~~
+- $( P : \mathsf{MvPolynomial} \thinspace \sigma \thinspace \mathbb{Z} )$
+
+The conclusion is
+
+$$
+\mathsf{coeffSum} \thinspace ( - P ) = \mathsf{coeffSum} \thinspace P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coeffSum_neg
+    {σ : Type}
+    (P : MvPolynomial σ ℤ) :
+    coeffSum (-P) = coeffSum P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RelationsStatement"]
+    m1["MonicRemainderBound"]
+    m2["PolynomialSize"]
+    m3["RootEquations"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Size.RelationsStatement](RelationsStatement.lean) · [Size.MonicRemainderBound](MonicRemainderBound.lean) · [Systems.PolynomialSize](../../Towers/NormalFields/Systems/PolynomialSize.lean) · [Systems.RootEquations](../../Towers/NormalFields/Systems/RootEquations.lean)
 
 ## Files here
 
@@ -60,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenericPoint | 2 | [Size/LowestCoefficientVanishes](LowestCoefficientVanishes.lean) → [GenericPoint/EtaleRelations](../GenericPoint/EtaleRelations.lean) |
 | Towers | 2 | [Size/MonicRemainderBound](MonicRemainderBound.lean) → [Systems/PolynomialSize](../../Towers/NormalFields/Systems/PolynomialSize.lean) |
 | ProductFormula | 1 | [Size/CompanionMatrices](CompanionMatrices.lean) → [ProductFormula/StageCounts](../ProductFormula/StageCounts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

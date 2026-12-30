@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [PatchedComplexes
 
 [PrincipalSeriesSurjectivity/Main](Main.lean) → [ChartPrincipalSeries/ProjectionSurjective](../../PatchedComplexes/ChartPrincipalSeries/ProjectionSurjective.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `mem_iwahoriLevel_and_weight_eq_one_of_trivial`
 
-~~~lean
-theorem pi_surj_main {p : ℕ} [Fact p.Prime] {K : Type} [Field K] [NumberField K] (N n : ℕ) (X : Side p K) (R ι : Type)
-~~~
+In this directory, [PrincipalSeriesSurjectivity.BaseVector](BaseVector.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Discriminant.lean](Discriminant.lean#L230) at line 230
+- $\lbrace c : \mathsf{GA} \thinspace K \thinspace N \rbrace$
 
-~~~lean
-theorem norm_disc : ∃ E : Module.End R (GA K N ⧸ iwQ p N g →₀ R), ∀ v,
-~~~
+- $( h : \forall j , \mathsf{evG} \thinspace ( g \thinspace j ) . w \thinspace c = 1 )$
+
+The conclusion is
+
+$$
+c \in \mathsf{iwQ} \thinspace p \thinspace N \thinspace g \land \mathsf{Up} \thinspace g \thinspace c \land \mathsf{wtB} \thinspace X \thinspace \delta \thinspace g \thinspace c = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_iwahoriLevel_and_weight_eq_one_of_trivial
+    {c : GA K N}
+    (h : ∀ j, evG (g j).w c = 1) :
+    c ∈ iwQ p N g ∧ Up g c ∧ wtB X δ g c = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TriangularElements"]
+    m1["BaseVector"]
+    m2["IwahoriSubgroup"]
+    m3["Generation"]
+    m4["ContractingCells"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[PrincipalSeriesSurjectivity.TriangularElements](TriangularElements.lean) · [PrincipalSeriesSurjectivity.BaseVector](BaseVector.lean) · [IwahoriLevel.IwahoriSubgroup](../../../AllFields/IwahoriLevel/IwahoriSubgroup.lean) · [PrincipalSeriesSurjectivity.Generation](Generation.lean) · [PrincipalSeriesSurjectivity.ContractingCells](ContractingCells.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PatchedComplexes | 1 | [PrincipalSeriesSurjectivity/Main](Main.lean) → [ChartPrincipalSeries/ProjectionSurjective](../../PatchedComplexes/ChartPrincipalSeries/ProjectionSurjective.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

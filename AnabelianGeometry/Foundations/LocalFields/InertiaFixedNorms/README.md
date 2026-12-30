@@ -16,17 +16,59 @@ One exit from this directory is [Main](Main.lean), imported by [PadicHodgeTheory
 
 [InertiaFixedNorms/Main](Main.lean) → [CoverVanishing/InertiaInvariants](../../PadicHodgeTheory/CoverVanishing/InertiaInvariants.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `isometricAut_map_aeval`
 
-~~~lean
-theorem inertiaFixedNormMemBase_of (hAx : AxLemma₄) : InertiaFixedNormMemBase := by
-~~~
+In this directory, [InertiaFixedNorms.RootOfUnityOrbit](RootOfUnityOrbit.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L7) at line 7
+- $( k : \mathbf{N1} \thinspace l )$
 
-~~~lean
-def InertiaFixedNormMemBase : Prop := ∀ (l : ℕ) [Fact l.Prime] (k : FinitePadicSubfield l) (y : ℂ_[l]), (∀ σ : Au l, IsInertiaElement₄ k σ → σ y = y) →
-~~~
+- $( \sigma : \mathsf{Au} \thinspace l )$
+
+- $( h \sigma : \mathbf{N2} \thinspace k \thinspace \sigma )$
+
+- $( r : k . 1 [ X ] )$
+
+- $( z : \mathbb{C} \mathbf{N3} [ l ] )$
+
+Here $\mathbf{N1}$ denotes `FinitePadicSubfield`, $\mathbf{N2}$ denotes `IsIsometryFixingField`, $\mathbf{N3}$ denotes `_`.
+
+The conclusion is
+
+$$
+\sigma \thinspace ( \mathsf{aeval} \thinspace z \thinspace r ) = \mathsf{aeval} \thinspace ( \sigma \thinspace z ) \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isometricAut_map_aeval
+    (k : FinitePadicSubfield l)
+    (σ : Au l)
+    (hσ : IsIsometryFixingField k σ)
+    (r : k.1[X])
+    (z : ℂ_[l]) :
+    σ (aeval z r) = aeval (σ z) r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["VandermondeNorm"]
+    m1["RootOfUnityOrbit"]
+    m2["CyclotomicNorms"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[InertiaFixedNorms.VandermondeNorm](VandermondeNorm.lean) · [InertiaFixedNorms.RootOfUnityOrbit](RootOfUnityOrbit.lean) · [InertiaFixedNorms.CyclotomicNorms](CyclotomicNorms.lean) · [InertiaFixedNorms.Main](Main.lean)
 
 ## Files here
 
@@ -59,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PadicHodgeTheory | 3 | [InertiaFixedNorms/Main](Main.lean) → [CoverVanishing/InertiaInvariants](../../PadicHodgeTheory/CoverVanishing/InertiaInvariants.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

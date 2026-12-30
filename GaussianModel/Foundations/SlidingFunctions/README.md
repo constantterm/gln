@@ -16,17 +16,49 @@ One exit from this directory is [Averages/Main](Averages/Main.lean), imported by
 
 [Averages/Main](Averages/Main.lean) → [Fan/Main](../../FiniteCovers/Algebraicity/Fan/Main.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Averages/Main.lean](Averages/Main.lean#L70) at line 70
+## Statement of `unit_mul_unit`
 
-~~~lean
-theorem tower (T : Tower D Z) : T.Calculus where
-~~~
+In this subtree, [Systems.CharacterOperations](Systems/CharacterOperations.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Values/Main.lean](Values/Main.lean#L9) at line 9
+- $( l : H \le H^{\prime} )$
 
-~~~lean
-instance hasValues : Values T where
-~~~
+The conclusion is
+
+$$
+( \mathsf{unit} \thinspace H \cdot \mathsf{unit} \thinspace H^{\prime} : G \to K ) = \mathsf{unit} \thinspace H
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unit_mul_unit
+    (l : H ≤ H') :
+    (unit H * unit H' : G → K) = unit H
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["CharacterOperations"]
+    m2["RegularRepresentation"]
+    m3["Frobenius"]
+    m4["Constituents"]
+    m5["Semisimple"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Systems.Defs](Systems/Defs.lean) · [Systems.CharacterOperations](Systems/CharacterOperations.lean) · [Arithmetic.RegularRepresentation](../Motives/Arithmetic/RegularRepresentation.lean) · [Packets.Frobenius](Packets/Frobenius.lean) · [Systems.Constituents](Systems/Constituents.lean) · [Systems.Semisimple](Systems/Semisimple.lean)
 
 ## Subdirectories
 
@@ -84,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 11 | [EllipticCurves/GoodReduction](EllipticCurves/GoodReduction.lean) → [Examples/EllipticCurves](../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/Examples/EllipticCurves.lean) |
 | SteinbergRankThree | 7 | [Curves/Main](Curves/Main.lean) → [Motives/BaseField](../../SteinbergRankThree/Automorphic/GL3/Motives/BaseField.lean) |
 | QuaternionForms | 5 | [Systems/Calculus](Systems/Calculus.lean) → [Galois/Motive](../../QuaternionForms/ModularCurves/Galois/Motive.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

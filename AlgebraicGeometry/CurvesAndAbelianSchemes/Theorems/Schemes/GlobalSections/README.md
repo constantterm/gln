@@ -16,17 +16,58 @@ One exit from this directory is [UniversallyClosedReducedConnected](UniversallyC
 
 [GlobalSections/UniversallyClosedReducedConnected](UniversallyClosedReducedConnected.lean) → [NoetherianApproximation/GeometricallyConnectedModel](../NoetherianApproximation/GeometricallyConnectedModel.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [UniversallyClosedReducedConnected.lean](UniversallyClosedReducedConnected.lean#L265) at line 265
+## Statement of `LiftsAt.mem_iff_of_zero`
 
-~~~lean
-theorem AlgebraicGeometry.bijective_appTop_of_universallyClosed_of_geometricallyReduced_of_geometricallyConnected
-~~~
+In this directory, [GlobalSections.ProperFlatNoetherianLocal](ProperFlatNoetherianLocal.lean#L231) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteOfProper.lean](FiniteOfProper.lean#L206) at line 206
+- $\lbrace I : \mathsf{Ideal} \thinspace A \rbrace$
 
-~~~lean
-theorem AlgebraicGeometry.finite_appTop_of_isProper_of_isNoetherianRing
-~~~
+- $\lbrace U : X . \mathsf{Opens} \rbrace$
+
+- $( \mathsf{hU} : \mathsf{IsAffineOpen} \thinspace U )$
+
+- $\lbrace c : \Gamma ( X , U ) \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{LiftsAt} \thinspace p \thinspace I \thinspace U \thinspace 0 \thinspace c \leftrightarrow c \in I . \mathsf{map} \thinspace ( \mathsf{alg} \thinspace p \thinspace U )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma LiftsAt.mem_iff_of_zero
+    {I : Ideal A}
+    {U : X.Opens}
+    (hU : IsAffineOpen U)
+    {c : Γ(X, U)} :
+    LiftsAt p I U 0 c ↔ c ∈ I.map (alg p U)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["ProperFlat<br/>NoetherianLocal"]
+    m2["AdicCompletionLocalRing"]
+    m3["Noetherian"]
+    m4["ProperFlatFinite<br/>PresentationLocal"]
+    m5["JacobianNilpotent<br/>ThickeningUniqueness"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [GlobalSections.ProperFlatNoetherianLocal](ProperFlatNoetherianLocal.lean) · [Algebra.AdicCompletionLocalRing](../../../Definitions/Algebra/AdicCompletionLocalRing.lean) · [AdicCompletion.Noetherian](../../Algebra/AdicCompletion/Noetherian.lean) · [GlobalSections.ProperFlatFinitePresentationLocal](ProperFlatFinitePresentationLocal.lean) · [Rigidity.JacobianNilpotentThickeningUniqueness](../../AbelianVarieties/Rigidity/JacobianNilpotentThickeningUniqueness.lean)
 
 ## Files here
 
@@ -73,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NoetherianApproximation | 2 | [GlobalSections/FiniteOfProper](FiniteOfProper.lean) → [NoetherianApproximation/GeometricallyConnectedModel](../NoetherianApproximation/GeometricallyConnectedModel.lean) |
 | RigidifiedLineBundles | 2 | [GlobalSections/BaseChangeOverField](BaseChangeOverField.lean) → [RigidifiedLineBundles/PicardTrivialFromPoints](../RigidifiedLineBundles/PicardTrivialFromPoints.lean) |
 | Rigidity | 1 | [GlobalSections/BijectiveBaseChange](BijectiveBaseChange.lean) → [Rigidity/RigidityLemma](../Rigidity/RigidityLemma.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

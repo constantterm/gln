@@ -16,11 +16,54 @@ One exit from this directory is [WeightsExistence](WeightsExistence.lean), impor
 
 [Weights/WeightsExistence](WeightsExistence.lean) → [FreeCover/SeriesValue](../FreeCover/SeriesValue.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [WeightsExistence.lean](WeightsExistence.lean#L10) at line 10
+## Statement of `seriesValueWeightSum_of_descent_of_columnIdentity_atEveryPrime`
 
-~~~lean
-theorem exists_hasCohomologyWeights_of_preservesSubgroupChar_atEveryPrime (H0 : Subgroup (padicInertiaSubgroup p)) (F : Type) [Group F] [TopologicalSpace F]
-~~~
+In a related module on the import path, [FreeCover.SeriesValue](../FreeCover/SeriesValue.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{hZR} : \mathbf{N1} \thinspace p )$
+
+- $( \mathsf{hCol} : \mathbf{N2} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `CrossedHomRelationDescent`, $\mathbf{N2}$ denotes `Col_Cut_atEveryPrime`, $\mathbf{N3}$ denotes `SeriesValueWeightSumAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N3} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem seriesValueWeightSum_of_descent_of_columnIdentity_atEveryPrime
+    (hZR : CrossedHomRelationDescent p)
+    (hCol : Col_Cut_atEveryPrime p) :
+    SeriesValueWeightSumAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AtEveryPrime.AbsoluteGrothendieckConjecture.Sen<br/>OperatorSurfaceGroup.Weights.WeightsExistence"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>SenOperatorSurfaceGroup.FreeCover.SeriesValue"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>SenOperatorSurfaceGroup.Weights.WeightsExistence"]
+    m3["FiniteDimension"]
+    m4["TraceOnFreeCover"]
+    m5["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>SenOperatorSurfaceGroup.FreeCover.SeriesValue"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m5 --> m1
+```
+
+[Weights.WeightsExistence](WeightsExistence.lean) · [FreeCover.SeriesValue](../FreeCover/SeriesValue.lean) · [Weights.WeightsExistence](../../../../AbsoluteGrothendieckConjecture/SenOperatorSurfaceGroup/Weights/WeightsExistence.lean) · [OperatorExistence.FiniteDimension](../OperatorExistence/FiniteDimension.lean) · [SenOperatorTrace.TraceOnFreeCover](../../ClosedSurfaceWeights/SenOperatorTrace/TraceOnFreeCover.lean) · [FreeCover.SeriesValue](../../../../AbsoluteGrothendieckConjecture/SenOperatorSurfaceGroup/FreeCover/SeriesValue.lean)
 
 ## Files here
 
@@ -47,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ClosedSurfaceWeights | 1 | [Weights/WeightsExistence](WeightsExistence.lean) → [SenOperatorTrace/TraceOnFreeCover](../../ClosedSurfaceWeights/SenOperatorTrace/TraceOnFreeCover.lean) |
 | FreeCover | 1 | [Weights/WeightsExistence](WeightsExistence.lean) → [FreeCover/SeriesValue](../FreeCover/SeriesValue.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

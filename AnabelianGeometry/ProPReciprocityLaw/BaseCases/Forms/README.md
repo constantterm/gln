@@ -16,17 +16,45 @@ One exit from this directory is [Hasse](Hasse.lean), imported by [ProPReciprocit
 
 [Forms/Hasse](Hasse.lean) → [BaseCases/Main](../Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Hasse.lean](Hasse.lean#L247) at line 247
+## Statement of `exists_mul_triangular`
 
-~~~lean
-theorem hasseStep : HasseStep := by
-~~~
+In this directory, [Forms.Hecke](Hecke.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L25) at line 25
+- $( \chi : \mathsf{SL} ( 2 , \mathbb{Q} ) )$
 
-~~~lean
-theorem stabilizerStep : StabilizerStep := by
-~~~
+The conclusion is
+
+$$
+\exists \gamma : \mathsf{SL} ( 2 , \mathbb{Z} ) , ( \mathsf{toRat} \thinspace \gamma \cdot \chi ) \thinspace 1 \thinspace 0 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mul_triangular
+    (χ : SL(2, ℚ)) :
+    ∃ γ : SL(2, ℤ), (toRat γ * χ) 1 0 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LevelOne"]
+    m1["Hecke"]
+    m2["Main"]
+    m3["Hasse"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Forms.LevelOne](LevelOne.lean) · [Forms.Hecke](Hecke.lean) · [Forms.Main](Main.lean) · [Forms.Hasse](Hasse.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 2 | [Forms/Hasse](Hasse.lean) → [BaseCases/Main](../Main.lean) |
 | Symmetry | 2 | [Forms/Basic](Basic.lean) → [Symmetry/Graded](../Symmetry/Graded.lean) |
 | Transport | 1 | [Forms/Basic](Basic.lean) → [Transport/Point](../Transport/Point.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

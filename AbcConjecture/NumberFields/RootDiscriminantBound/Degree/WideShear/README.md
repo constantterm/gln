@@ -16,17 +16,50 @@ One exit from this directory is [ExceptionalShearsIdeal](ExceptionalShearsIdeal.
 
 [WideShear/ExceptionalShearsIdeal](ExceptionalShearsIdeal.lean) → [Degree/WideShear](../WideShear.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ExceptionalShearsIdeal.lean](ExceptionalShearsIdeal.lean#L29) at line 29
+## Statement of `mem_ball_zero_iff_forall_normAtPlace_lt`
 
-~~~lean
-theorem exists_forall_two_mul_volume_shearBadSet_lt {I : FractionalIdeal (𝓞 F)⁰ F} (hI : I ≠ 0) :
-~~~
+In this directory, [WideShear.ExceptionalShearsIdeal](ExceptionalShearsIdeal.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LargePlace.lean](LargePlace.lean#L9) at line 9
+- $\lbrace y : \mathsf{mixedSpace} \thinspace F \rbrace$
 
-~~~lean
-theorem exists_absNorm_le_pow {F : Type*} [Field F] [NumberField F] {I : FractionalIdeal (𝓞 F)⁰ F} {b : F}
-~~~
+- $\lbrace r : \mathbb{R} \rbrace$
+
+The conclusion is
+
+$$
+y \in \mathsf{Metric} . \mathsf{ball} \thinspace ( 0 : \mathsf{mixedSpace} \thinspace F ) \thinspace r \leftrightarrow \forall w : \mathsf{InfinitePlace} \thinspace F , \mathsf{normAtPlace} \thinspace w \thinspace y \lt r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_ball_zero_iff_forall_normAtPlace_lt
+    {y : mixedSpace F}
+    {r : ℝ} :
+    y ∈ Metric.ball (0 : mixedSpace F) r ↔ ∀ w : InfinitePlace F, normAtPlace w y < r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExceptionalShearsElement"]
+    m1["ExceptionalShearsIdeal"]
+    m2["LatticeCount"]
+    m3["UnitBoxVolume"]
+    m4["WideShear"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[WideShear.ExceptionalShearsElement](ExceptionalShearsElement.lean) · [WideShear.ExceptionalShearsIdeal](ExceptionalShearsIdeal.lean) · [WideShear.LatticeCount](LatticeCount.lean) · [WideShear.UnitBoxVolume](UnitBoxVolume.lean) · [Degree.WideShear](../WideShear.lean)
 
 ## Files here
 
@@ -49,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | WideShear.lean | 2 | [WideShear/ExceptionalShearsIdeal](ExceptionalShearsIdeal.lean) → [Degree/WideShear](../WideShear.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

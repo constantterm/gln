@@ -16,17 +16,47 @@ One exit from this directory is [FiltrationSums](FiltrationSums.lean), imported 
 
 [Square/FiltrationSums](FiltrationSums.lean) → [Equation/Theta](../../Equation/Theta.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FiltrationSums.lean](FiltrationSums.lean#L38) at line 38
+## Statement of `im_le`
 
-~~~lean
-theorem Decides.sum (h : Decides S 𝓖) (f : IsFiltration S 𝔞) (g : IsFiltration S 𝔟) (p : 0 < D.1) (q : 0 < D.2) (unit : ∃ σ ∈ 𝔞 1 D, IsUnit σ) (mem : b ∈ S.sec D)
-~~~
+In this directory, [Square.FunctionField](FunctionField.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AmbientStages.lean](AmbientStages.lean#L18) at line 18
+- $( m : s \in S . \mathsf{sec} \thinspace D )$
 
-~~~lean
-theorem hasStages {K F : Type} [OpField K] [OpField F] [Consts K F] [Serves K F] {κ} {Z : Submodule (Values K)ᵐᵒᵖ (Variety.Ambient K F iteratedPairUltrafilter κ)} (fg : Z.FG)
-~~~
+The conclusion is
+
+$$
+S . \mathsf{im} \thinspace s \thinspace D^{\prime} \le S . \Gamma \thinspace ( D + D^{\prime} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem im_le
+    (m : s ∈ S.sec D) :
+    S.im s D' ≤ S.Γ (D + D')
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AmbientStages"]
+    m1["FunctionField"]
+    m2["EigenvaluePlaces"]
+    m3["TowerDescent.Main"]
+    m4["Square.Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Square.AmbientStages](AmbientStages.lean) · [Square.FunctionField](FunctionField.lean) · [Square.EigenvaluePlaces](EigenvaluePlaces.lean) · [TowerDescent.Main](../../TowerDescent/Main.lean) · [Square.Main](Main.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ThickDiagonal | 2 | [Square/Main](Main.lean) → [ThickDiagonal/Orders](../../ThickDiagonal/Orders.lean) |
 | SoundFrames | 1 | [Square/EigenvaluePlaces](EigenvaluePlaces.lean) → [SoundFrames/Main](../../SoundFrames/Main.lean) |
 | TowerDescent | 1 | [Square/AmbientStages](AmbientStages.lean) → [TowerDescent/Main](../../TowerDescent/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

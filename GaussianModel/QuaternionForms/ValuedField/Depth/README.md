@@ -16,17 +16,44 @@ One exit from this directory is [Results](Results.lean), imported by [Quaternion
 
 [Depth/Results](Results.lean) → [ValuedField/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L192) at line 192
+## Statement of `depth_ne_top_iff`
 
-~~~lean
-theorem ValuedFieldHom.int_injective : Injective (ValuedFieldHom.int : (E →ᵥ E') → 𝒪 E →ᵣ 𝒪 E') := fun φ ψ h =>
-~~~
+In this directory, [Depth.Main](Main.lean#L141) gives the following theorem. Section variables and instances remain in scope.
 
-From [Ratio.lean](Ratio.lean#L158) at line 158
+The conclusion is
 
-~~~lean
-theorem ratio : Ratio x x.depth := by
-~~~
+$$
+x . \mathsf{depth} \ne \infty \leftrightarrow \mathsf{Injective} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem depth_ne_top_iff :
+    x.depth ≠ ∞ ↔ Injective x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Ratio"]
+    m1["Depth.Main"]
+    m2["ConvergenceIn<br/>Measure.Main"]
+    m3["Results"]
+    m4["Equations"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Depth.Ratio](Ratio.lean) · [Depth.Main](Main.lean) · [ConvergenceInMeasure.Main](../ConvergenceInMeasure/Main.lean) · [Depth.Results](Results.lean) · [ThickDiagonal.Equations](../../../FormsAsCovers/ShtukaSquare/ThickDiagonal/Equations.lean)
 
 ## Files here
 
@@ -57,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FormsAsCovers | 1 | [Depth/Main](Main.lean) → [ThickDiagonal/Equations](../../../FormsAsCovers/ShtukaSquare/ThickDiagonal/Equations.lean) |
 | Main.lean | 1 | [Depth/Results](Results.lean) → [ValuedField/Main](../Main.lean) |
 | Spectral | 1 | [Depth/Results](Results.lean) → [Rigid/Main](../../Spectral/Rigid/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Constants](Constants.lean), imported by [Valuat
 
 [FrobeniusCorrespondenceConjugation/Constants](Constants.lean) → [FrobeniusDegree/FrobeniusQuotient](../../Valuations/FrobeniusDegree/FrobeniusQuotient.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Constants.lean](Constants.lean#L83) at line 83
+## Statement of `aut_apply_cX`
 
-~~~lean
-theorem cs_map {E : Type} [Field E] (g : GK E) {c : Cl E} (hc : c ∈ kSet (K := E) p) :
-~~~
+In this directory, [FrobeniusCorrespondenceConjugation.Transport](Transport.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConstantFieldChange.lean](ConstantFieldChange.lean#L89) at line 89
+- $( \sigma : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem mem_levelConstantsCharP {K : Type} [Field K] (l : ℕ) (D : Datum K) (hc : (p : D.Om) = 0) (m b : ℕ)
-~~~
+Here $\mathbf{N1}$ denotes `RatFuncZModGaloisGroup`.
+
+The conclusion is
+
+$$
+\sigma \thinspace ( \mathsf{cX} \thinspace p ) = \mathsf{cX} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem aut_apply_cX
+    (σ : RatFuncZModGaloisGroup p) :
+    σ (cX p) = cX p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Constants"]
+    m1["Transport"]
+    m2["PrimeFieldConstants"]
+    m3["FrobeniusQuotient"]
+    m4["KummerStep"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[FrobeniusCorrespondenceConjugation.Constants](Constants.lean) · [FrobeniusCorrespondenceConjugation.Transport](Transport.lean) · [FrobeniusCorrespondenceConjugation.PrimeFieldConstants](PrimeFieldConstants.lean) · [FrobeniusDegree.FrobeniusQuotient](../../Valuations/FrobeniusDegree/FrobeniusQuotient.lean) · [InducedCharacter.KummerStep](../InducedCharacter/KummerStep.lean)
 
 ## Files here
 
@@ -68,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FrobeniusCorrespondenceEvaluation | 2 | [FrobeniusCorrespondenceConjugation/Constants](Constants.lean) → [FrobeniusCorrespondenceEvaluation/Divisibility](../FrobeniusCorrespondenceEvaluation/Divisibility.lean) |
 | InducedCharacter | 2 | [FrobeniusCorrespondenceConjugation/PrimeFieldConstants](PrimeFieldConstants.lean) → [InducedCharacter/KummerStep](../InducedCharacter/KummerStep.lean) |
 | Assembly | 1 | [FrobeniusCorrespondenceConjugation/Main](Main.lean) → [ReconstructionThirdStep/ConditionalMain](../../Assembly/ReconstructionThirdStep/ConditionalMain.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

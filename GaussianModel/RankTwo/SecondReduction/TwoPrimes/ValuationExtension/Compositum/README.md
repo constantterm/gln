@@ -16,17 +16,67 @@ One exit from this directory is [Main](Main.lean), imported by [RankTwo/SecondRe
 
 [Compositum/Main](Main.lean) → [SecondReduction/Main](../../../Main.lean) → … 8 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L46) at line 46
+## Statement of `point_eq_of_gen`
 
-~~~lean
-theorem exists_values [Countable I] [Countable V] (h : ∀ i, finitary (A i)) : ∃ (C : Type) (_ : Countable C) (val : ∀ t : Tests L, Model A V t → C → ℝ),
-~~~
+In this directory, [Compositum.Main](Main.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CountableConditions.lean](CountableConditions.lean#L24) at line 24
+- $( x : \mathsf{Maass} . \mathsf{PPoint} \thinspace ( . \mathsf{gen} \thinspace A ) \thinspace K )$
 
-~~~lean
-theorem exists_countable_closed [TopologicalSpace P] [SecondCountableTopology P] {C : J → Set (L.Place × P)} (c : ∀ i, IsClosed (C i)) :
-~~~
+- $( \sigma : \mathbf{N1} \thinspace ( . \mathsf{gen} \thinspace A ) \thinspace K )$
+
+- $( h : \forall i , x \thinspace ( A \thinspace i ) = \sigma \thinspace ( A \thinspace i ) )$
+
+- $\lbrace \iota : \mathsf{Type} \rbrace$
+
+- $[ \mathsf{Finite} \thinspace \iota ]$
+
+- $\lbrace Y : \Omega . \mathsf{Sub} \thinspace \iota \rbrace$
+
+- $( y : \mathsf{SubField} . \mathsf{gen} \thinspace A \thinspace Y )$
+
+Here $\mathbf{N1}$ denotes `PartialFieldEmb`.
+
+The conclusion is
+
+$$
+x \thinspace Y = \sigma \thinspace Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem point_eq_of_gen
+    (x : Maass.PPoint (.gen A) K)
+    (σ : PartialFieldEmb (.gen A) K)
+    (h : ∀ i, x (A i) = σ (A i))
+    {ι : Type}
+    [Finite ι]
+    {Y : Ω.Sub ι}
+    (y : SubField.gen A Y) :
+    x Y = σ Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Compatibility"]
+    m1["Compositum.Main"]
+    m2["CountableConditions"]
+    m3["ValuedLimits.Main"]
+    m4["SecondReduction.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Compositum.Compatibility](Compatibility.lean) · [Compositum.Main](Main.lean) · [Compositum.CountableConditions](CountableConditions.lean) · [ValuedLimits.Main](../../../../Foundations/ValuedLimits/Main.lean) · [SecondReduction.Main](../../../Main.lean)
 
 ## Files here
 
@@ -57,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Compositum/Main](Main.lean) → [SecondReduction/Main](../../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

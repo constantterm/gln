@@ -16,17 +16,49 @@ One exit from this directory is [Basic](Basic.lean), imported by [Cohomology/Fie
 
 [RichFields/Basic](Basic.lean) → [Field/HardClosedExistence](../../../Cohomology/Field/HardClosedExistence.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L176) at line 176
+## Statement of `regular`
 
-~~~lean
-theorem inverse_mem_ops (m : y ∈ N.ops) (h : y * z = 1) (k : z * y = 1) : z ∈ N.ops := by
-~~~
+In this directory, [RichFields.Basic](Basic.lean#L127) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UltrapowerClosureEnvelope.lean](UltrapowerClosureEnvelope.lean#L203) at line 203
+- $( x : \mathsf{Op} \thinspace F )$
 
-~~~lean
-theorem _root_.GaussianFoundations.Laurent.exists_closed_envelope (a : Galois.IsClosure (⊤ : SubField F) ⊤) :
-~~~
+The conclusion is
+
+$$
+\exists y , x \cdot y \cdot x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem regular
+    (x : Op F) :
+    ∃ y, x * y * x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OperatorGaloisTheory"]
+    m1["Basic"]
+    m2["Inertia"]
+    m3["ExchangeableElements"]
+    m4["HardClosedExistence"]
+    m5["OperatorField"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[GaloisGroup.OperatorGaloisTheory](../GaloisGroup/OperatorGaloisTheory.lean) · [RichFields.Basic](Basic.lean) · [Statement.Inertia](../../Statement/Inertia.lean) · [RichFields.ExchangeableElements](ExchangeableElements.lean) · [Field.HardClosedExistence](../../../Cohomology/Field/HardClosedExistence.lean) · [GaloisCovers.OperatorField](../../../QuaternionForms/GlobalCurve/GaloisCovers/OperatorField.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SteinbergForms | 2 | [RichFields/Basic](Basic.lean) → [ValuedFields/FactorExchange](../../../SteinbergForms/AbsoluteConstants/ValuedFields/FactorExchange.lean) |
 | Cohomology | 1 | [RichFields/Basic](Basic.lean) → [Field/HardClosedExistence](../../../Cohomology/Field/HardClosedExistence.lean) |
 | Examples | 1 | [RichFields/UltrapowerClosureEnvelope](UltrapowerClosureEnvelope.lean) → [Examples/PerfectScalars](../Examples/PerfectScalars.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

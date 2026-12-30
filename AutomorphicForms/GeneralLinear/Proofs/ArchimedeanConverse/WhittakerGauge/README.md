@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [WhittakerGauge/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `main`
 
-~~~lean
-theorem main : FiniteAdelicTranslateGauge → WhittakerProductGauge := by
-~~~
+In this directory, [WhittakerGauge.Main](Main.lean#L10) gives the following theorem. Section variables and instances remain in scope.
 
-From [CentralGrowth.lean](CentralGrowth.lean#L58) at line 58
+Here $\mathbf{N1}$ denotes `FiniteAdelicTranslateGauge`, $\mathbf{N2}$ denotes `WhittakerProductGauge`.
 
-~~~lean
-theorem cen_wd [IsTotallyReal k] (hB : St_base) (T : Finset (Pl k)) (c : ℤ) (a : Sys k) (sh : G k n → ℂ) (w : (k →+* ℂ) → GL (Fin n) ℝ → ℂ)
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \to \mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem main :
+    FiniteAdelicTranslateGauge → WhittakerProductGauge
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteTranslateGauge"]
+    m1["Main"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ArchimedeanConverse.FiniteTranslateGauge](../../../ArchimedeanConverse/FiniteTranslateGauge.lean) · [WhittakerGauge.Main](Main.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean)
 
 ## Files here
 
@@ -59,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GammaPoleCount | 4 | [WhittakerGauge/CentralGrowth](CentralGrowth.lean) → [GammaPoleCount/WhittakerGrowth](../../GammaPoleCount/WhittakerGrowth.lean) |
 | EveryPlace | 1 | [WhittakerGauge/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

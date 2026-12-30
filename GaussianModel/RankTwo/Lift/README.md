@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [GaussianModel/Ra
 
 [Lift/Main](Main.lean) → [RankTwo/Geometry](../Geometry.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L22) at line 22
+## Statement of `legCube_subset`
 
-~~~lean
-theorem Stage.near (X : Stage) : X.Near := fun 𝒦 _ _ _ top depths type =>
-~~~
+In this directory, [Lift.SmallCubes](SmallCubes.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NearModule/Limit/Main.lean](NearModule/Limit/Main.lean#L90) at line 90
+- $( m : v \in \mathsf{legBox} \thinspace w \thinspace x )$
 
-~~~lean
-theorem HasReference.hasSeries (h : HasReference Q R) (nets : HasNets S Y.toRules) (same : ∀ p, Θ.primes.div p = W.primes.div p)
-~~~
+The conclusion is
+
+$$
+\mathsf{legCube} \thinspace v \thinspace w \subseteq \mathsf{legBox} \thinspace 0 \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem legCube_subset
+    (m : v ∈ legBox w x) :
+    legCube v w ⊆ legBox 0 x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Adele"]
+    m1["SmallCubes"]
+    m2["LegCubes"]
+    m3["NearModule.Defs"]
+    m4["Statement"]
+    m5["FixedFrame.Defs"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Lattices.Adele](../Lattices/Adele.lean) · [Lift.SmallCubes](SmallCubes.lean) · [Heights.LegCubes](../Heights/LegCubes.lean) · [NearModule.Defs](NearModule/Defs.lean) · [Parameters.Statement](BoundedHeight/Parameters/Statement.lean) · [FixedFrame.Defs](FixedFrame/Defs.lean)
 
 ## Subdirectories
 
@@ -72,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SignComparison | 10 | [Lift/Main](Main.lean) → [NearClasses/Main](../SignComparison/NearClasses/Main.lean) |
 | Geometry.lean | 1 | [Lift/Main](Main.lean) → [RankTwo/Geometry](../Geometry.lean) |
 | Heights | 1 | [Countable/ProductCover](NearModule/Ruzsa/Countable/ProductCover.lean) → [Modules/SmallBaseBoxes](../Heights/CompleteSystems/Modules/SmallBaseBoxes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

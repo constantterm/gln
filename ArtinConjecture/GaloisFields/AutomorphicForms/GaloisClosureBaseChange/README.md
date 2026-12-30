@@ -16,17 +16,68 @@ One exit from this directory is [FiniteCandidates](FiniteCandidates.lean), impor
 
 [GaloisClosureBaseChange/FiniteCandidates](FiniteCandidates.lean) → [Layers/Assembly](../../../SolubleLayers/Main/Layers/Assembly.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteCandidates.lean](FiniteCandidates.lean#L148) at line 148
+## Statement of `res_res`
 
-~~~lean
-theorem weakInductionExistsReduction_holds : ArtinGalois.LocalConstantInductionReductions.WeakInductionExistsReduction := by
-~~~
+In this directory, [GaloisClosureBaseChange.RankLowerBound](RankLowerBound.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L53) at line 53
+- $\lbrace K \thinspace M : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem weakInductionTowerReduction_holds : ArtinGalois.EN.WeakInductionTowerReduction := by
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $[ \mathsf{NumberField} \thinspace K ]$
+
+- $[ \mathsf{Field} \thinspace M ]$
+
+- $[ \mathsf{NumberField} \thinspace M ]$
+
+- $[ \mathsf{IsGalois} \thinspace \mathbb{Q} \thinspace M ]$
+
+- $[ \mathsf{Algebra} \thinspace K \thinspace M ]$
+
+- $( b : \mathsf{Dat} \thinspace \mathbb{Q} )$
+
+The conclusion is
+
+$$
+\mathsf{res} \thinspace M \thinspace ( \mathsf{res} \thinspace K \thinspace b ) = \mathsf{res} \thinspace M \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem res_res
+    {K M : Type}
+    [Field K]
+    [NumberField K]
+    [Field M]
+    [NumberField M]
+    [IsGalois ℚ M]
+    [Algebra K M]
+    (b : Dat ℚ) :
+    res M (res K b) = res M b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InducedCharacter<br/>Statements"]
+    m1["RankLowerBound"]
+    m2["BaseChangeFibres.Main"]
+    m3["Unramified<br/>Comparison.Main"]
+    m4["FiniteCandidates"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LocalConstants.InducedCharacterStatements](../../Statements/LocalConstants/InducedCharacterStatements.lean) · [GaloisClosureBaseChange.RankLowerBound](RankLowerBound.lean) · [BaseChangeFibres.Main](../BaseChangeFibres/Main.lean) · [UnramifiedComparison.Main](../UnramifiedComparison/Main.lean) · [GaloisClosureBaseChange.FiniteCandidates](FiniteCandidates.lean)
 
 ## Files here
 
@@ -56,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SolubleLayers | 2 | [GaloisClosureBaseChange/FiniteCandidates](FiniteCandidates.lean) → [Layers/Assembly](../../../SolubleLayers/Main/Layers/Assembly.lean) |
 | Assembly | 1 | [GaloisClosureBaseChange/FiniteCandidates](FiniteCandidates.lean) → [InductionBaseChange/Main](../../Assembly/InductionBaseChange/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

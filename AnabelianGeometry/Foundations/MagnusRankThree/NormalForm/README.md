@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Magn
 
 [NormalForm/Main](Main.lean) → [MagnusExpansion/RankThreeSurface](../../MagnusExpansion/RankThreeSurface.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L20) at line 20
+## Statement of `exists_length_eq_of_wordNormalFormHom_ne_zero`
 
-~~~lean
-theorem rankThreeNormalForms_holds : RankThreeNormalForms := by
-~~~
+In this directory, [NormalForm.Filtration](Filtration.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Filtration.lean](Filtration.lean#L67) at line 67
+- $( f : \mathsf{IntWordComb} \thinspace ( \mathsf{SL} \thinspace g ) )$
 
-~~~lean
-theorem wordNormalFormHom_mem_wordWeightFiltration (w n : ℕ) (f : IntWordComb (SL g)) (hf : f ∈ WordWeightFiltration p (fun _ : SL g => w) n) :
-~~~
+- $( l : \mathsf{List} \thinspace ( \mathsf{SL} \thinspace g ) )$
+
+- $( \mathsf{hl} : \mathbf{N1} \thinspace p \thinspace N \thinspace g \thinspace \mathsf{hg} \thinspace \kappa \thinspace f \thinspace l \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `wordNormalFormHom`.
+
+The conclusion is
+
+$$
+\exists e \in f . \mathsf{support} , e . \mathsf{length} = l . \mathsf{length}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_length_eq_of_wordNormalFormHom_ne_zero
+    (f : IntWordComb (SL g))
+    (l : List (SL g))
+    (hl : wordNormalFormHom p N g hg κ f l ≠ 0) :
+    ∃ e ∈ f.support, e.length = l.length
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["QuotientMap"]
+    m1["Filtration"]
+    m2["Product"]
+    m3["Derivation"]
+    m4["RingEndomorphism"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[NormalForm.QuotientMap](QuotientMap.lean) · [NormalForm.Filtration](Filtration.lean) · [NormalForm.Product](Product.lean) · [NormalForm.Derivation](Derivation.lean) · [SymbolAction.RingEndomorphism](../SymbolAction/RingEndomorphism.lean)
 
 ## Files here
 
@@ -65,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SymbolFiltration | 2 | [NormalForm/Inversions](Inversions.lean) → [SymbolFiltration/DigitSymbolsAdditive](../SymbolFiltration/DigitSymbolsAdditive.lean) |
 | AdaptedNormalWords | 1 | [NormalForm/Existence](Existence.lean) → [AdaptedNormalWords/Rewriting](../AdaptedNormalWords/Rewriting.lean) |
 | MagnusExpansion | 1 | [NormalForm/Main](Main.lean) → [MagnusExpansion/RankThreeSurface](../../MagnusExpansion/RankThreeSurface.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

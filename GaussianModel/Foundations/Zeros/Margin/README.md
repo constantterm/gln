@@ -16,17 +16,50 @@ One exit from this directory is [PositiveTrace](PositiveTrace.lean), imported by
 
 [Margin/PositiveTrace](PositiveTrace.lean) → [TestFunctions/ZeroCountGrowth](../../../RationalPoints/TestFunctions/ZeroCountGrowth.lean) → … 4 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PositiveTrace.lean](PositiveTrace.lean#L140) at line 140
+## Statement of `comb_bounds`
 
-~~~lean
-theorem Gives.of_test (G : S.Gives 𝓔) (a : A ∈ flowTestFunctions Z) (p : 0 ≤ A) : 𝓔.Fin A ∧ 𝓔.E A = traceSq S.τ A :=
-~~~
+In this directory, [Margin.PositivePrincipalFunctions](PositivePrincipalFunctions.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L134) at line 134
+- $\lbrace x : \mathbb{R} \rbrace$
 
-~~~lean
-theorem Spectrum.even_of_thetaNonneg (H : ThetaNonneg S.τ) (h : σ.Irreducible) (real : ∀ z i j, (σ.hom z i j).im = 0) :
-~~~
+- $( h : 0 \le x )$
+
+The conclusion is
+
+$$
+0 \le \mathsf{comb} \thinspace x \land \mathsf{comb} \thinspace x \le \mathsf{Real} . \mathsf{exp} \thinspace ( - x ) \land \mathsf{comb} \thinspace x \le x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem comb_bounds
+    {x : ℝ}
+    (h : 0 ≤ x) :
+    0 ≤ comb x ∧ comb x ≤ Real.exp (-x) ∧ comb x ≤ x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FourierVanishing"]
+    m1["PositivePrincipal<br/>Functions"]
+    m2["Complement"]
+    m3["Existence"]
+    m4["Density"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Margin.FourierVanishing](FourierVanishing.lean) · [Margin.PositivePrincipalFunctions](PositivePrincipalFunctions.lean) · [Margin.Complement](Complement.lean) · [Margin.Existence](Existence.lean) · [Margin.Density](Density.lean)
 
 ## Files here
 
@@ -63,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FormsAsCovers | 2 | [Margin/FourierVanishing](FourierVanishing.lean) → [Bands/Dense](../../../FormsAsCovers/FibrePowers/Bands/Dense.lean) |
 | EulerProduct | 1 | [Margin/PositiveTrace](PositiveTrace.lean) → [EulerProduct/ExplicitFormula](../EulerProduct/ExplicitFormula.lean) |
 | FiniteCovers | 1 | [Margin/PositiveTrace](PositiveTrace.lean) → [LevyKhintchine/ApproximateIdentity](../../../FiniteCovers/Diffusion/LevyKhintchine/ApproximateIdentity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

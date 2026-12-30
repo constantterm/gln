@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [FontaineMazur/Ch
 
 [Spectrum/Main](Main.lean) → [Character/Continuation](../../Character/Continuation.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L128) at line 128
+## Statement of `exists_log_eq_zero`
 
-~~~lean
-theorem HasSpectrum.continues (h : HasSpectrum (spectral Q e)) (sees : SeesPrimes Q law) (he : IsSmoothInEntries e) {m : ℕ}
-~~~
+In this directory, [Spectrum.EulerProductContinuation](EulerProductContinuation.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Pairing.lean](Pairing.lean#L149) at line 149
+- $( \mathsf{hE} : \mathsf{IsTest} \thinspace E )$
 
-~~~lean
-theorem hasOrderOne_complexPairing (h : SeesPrimes Q law) (he : IsSmoothInEntries e) : HasOrderOne (complexPairing Q e) := by
-~~~
+The conclusion is
+
+$$
+\exists N , \forall k \notin \mathsf{Finset} . \mathsf{range} \thinspace N , E \thinspace ( \mathsf{Real} . \mathsf{log} \thinspace k ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_log_eq_zero
+    (hE : IsTest E) :
+    ∃ N, ∀ k ∉ Finset.range N, E (Real.log k) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Poles"]
+    m1["EulerProductContinuation"]
+    m2["Contour"]
+    m3["SmoothFunctions"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Spectrum.Poles](Poles.lean) · [Spectrum.EulerProductContinuation](EulerProductContinuation.lean) · [Primes.Contour](../../Primes/Contour.lean) · [WeilPairing.SmoothFunctions](../../WeilPairing/SmoothFunctions.lean) · [Spectrum.Main](Main.lean)
 
 ## Files here
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Automorphy | 3 | [Spectrum/TestFunctions](TestFunctions.lean) → [Completion/Phase](../../Automorphy/Completion/Phase.lean) |
 | Character | 1 | [Spectrum/Main](Main.lean) → [Character/Continuation](../../Character/Continuation.lean) |
 | Local | 1 | [Spectrum/Projector](Projector.lean) → [Kernel/Quotient](../../Local/Kernel/Quotient.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

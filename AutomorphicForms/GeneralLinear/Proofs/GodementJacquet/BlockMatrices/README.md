@@ -16,17 +16,45 @@ One exit from this directory is [Diagonal](Diagonal.lean), imported by [GeneralL
 
 [BlockMatrices/Diagonal](Diagonal.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Diagonal.lean](Diagonal.lean#L9) at line 9
+## Statement of `natAdd_le_natAdd_iff_le`
 
-~~~lean
-theorem main : ReductionTheory.St_mat → ConverseTheoremPreliminaries.InverseTransposeLongWeylRules → AllBlockMatrixIdentities := fun _ _ _ _ _ _ =>
-~~~
+In this directory, [BlockMatrices.UnipotentTriangular](UnipotentTriangular.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnipotentTriangular.lean](UnipotentTriangular.lean#L35) at line 35
+- $\lbrace p \thinspace q : \mathsf{Fin} \thinspace l \rbrace$
 
-~~~lean
-theorem f_uni (y : GL (Fin (i + l)) R) : Uni y ↔ ∃ (x : Blk (i + l) i → R) (a : GL (Fin i) R) (d : GL (Fin l) R),
-~~~
+The conclusion is
+
+$$
+\mathsf{Fin} . \mathsf{natAdd} \thinspace i \thinspace q \le \mathsf{Fin} . \mathsf{natAdd} \thinspace i \thinspace p \leftrightarrow q \le p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem natAdd_le_natAdd_iff_le
+    {p q : Fin l} :
+    Fin.natAdd i q ≤ Fin.natAdd i p ↔ q ≤ p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnipotentRadical"]
+    m1["UnipotentTriangular"]
+    m2["Diagonal"]
+    m3["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[BlockMatrices.UnipotentRadical](UnipotentRadical.lean) · [BlockMatrices.UnipotentTriangular](UnipotentTriangular.lean) · [BlockMatrices.Diagonal](Diagonal.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -54,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 1 | [BlockMatrices/Diagonal](Diagonal.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

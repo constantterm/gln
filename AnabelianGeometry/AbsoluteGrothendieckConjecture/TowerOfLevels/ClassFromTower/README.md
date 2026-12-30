@@ -16,11 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [ClassFromTower/Main](Main.lean) → [TowerOfLevels/ArbitraryGenus](../ArbitraryGenus.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L91) at line 91
+## Statement of `visibleClassFromTower_holds₁₂`
 
-~~~lean
-theorem visibleClassFromTower_holds₁₂ (hI : In p) : W82.VisibleClassFromTower p := by
-~~~
+In this directory, [ClassFromTower.Main](Main.lean#L91) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{hI} : \mathsf{In} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `VisibleClassFromTower`.
+
+The conclusion is
+
+$$
+\mathsf{W82} . \mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem visibleClassFromTower_holds₁₂
+    (hI : In p) :
+    W82.VisibleClassFromTower p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.TowerOfLevels.ClassFromTower.Main"]
+    m2["Main02"]
+    m3["FormKillingGenerator"]
+    m4["ArbitraryGenus"]
+    m5["AtEveryPrime.AbsoluteGrothendieck<br/>Conjecture.TowerOfLevels.ClassFromTower.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TowerBranchPoint.Defs](../../TowerBranchPoint/Defs.lean) · [ClassFromTower.Main](Main.lean) · [TowerOfLevels.Main02](../Main02.lean) · [CuspClasses.FormKillingGenerator](../../TowersToLine/CuspClasses/FormKillingGenerator.lean) · [TowerOfLevels.ArbitraryGenus](../ArbitraryGenus.lean) · [ClassFromTower.Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TowerOfLevels/ClassFromTower/Main.lean)
 
 ## Files here
 
@@ -48,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ArbitraryGenus.lean | 1 | [ClassFromTower/Main](Main.lean) → [TowerOfLevels/ArbitraryGenus](../ArbitraryGenus.lean) |
 | AtEveryPrime | 1 | [ClassFromTower/Main](Main.lean) → [ClassFromTower/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TowerOfLevels/ClassFromTower/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

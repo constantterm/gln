@@ -16,17 +16,46 @@ One exit from this directory is [CharpolyIdentity](CharpolyIdentity.lean), impor
 
 [Jets/CharpolyIdentity](CharpolyIdentity.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CharpolyIdentity.lean](CharpolyIdentity.lean#L13) at line 13
+## Statement of `box_mono`
 
-~~~lean
-theorem completedRing_crystalline_jets_holds : ArtinGaloisProofs.CompletedRingCrystallineJets.CrystallineJetsReduction := by
-~~~
+In this directory, [Jets.PowerSeriesEvaluation](PowerSeriesEvaluation.lean#L13) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JetRing.lean](JetRing.lean#L165) at line 165
+- $\lbrace M \thinspace N : \mathbb{N} \rbrace$
 
-~~~lean
-theorem ArtinGaloisProofs.CompletedRingCrystallineJets.hatJets_holds : ArtinGaloisProofs.CompletedRingCrystallineJets.HatJets := ArtinGaloisProofs.JetRing₂.hatJets
-~~~
+- $( h : M \le N )$
+
+The conclusion is
+
+$$
+\mathsf{box} \thinspace \iota \thinspace M \le \mathsf{box} \thinspace \iota \thinspace N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma box_mono
+    {M N : ℕ}
+    (h : M ≤ N) :
+    box ι M ≤ box ι N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PowerSeriesEvaluation"]
+    m1["JetRing"]
+    m2["Part02"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[Jets.PowerSeriesEvaluation](PowerSeriesEvaluation.lean) · [Jets.JetRing](JetRing.lean) · [Assembly.Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean)
 
 ## Files here
 
@@ -57,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 2 | [Jets/CharpolyIdentity](CharpolyIdentity.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Part10](Part10.lean), imported by [Part26/Main/
 
 [ThirdLemmas/Part10](Part10.lean) → [Main/Part02](../../Main/Part02.lean) → … 5 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Part10.lean](Part10.lean#L36) at line 36
+## Statement of `exists_homClass_comp_generators_eq`
 
-~~~lean
-theorem r3_of (km : Z.TowerLayersStatement) (tl : LayersOverTameLayer) (_ : LayerLevelsStatement) (rC : CurvesPositiveChar.ReductionBasicStatement) (_ : CurvesPositiveChar.ReductionExists) (_ : CurvesPo…
-~~~
+In this directory, [ThirdLemmas.Part06](Part06.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part12.lean](Part12.lean#L13) at line 13
+- $( v : \mathsf{Fin} \thinspace m \to \mathbb{Z} \mathbf{N1} [ p ] )$
 
-~~~lean
-theorem restrictionOfForms_of_lemmas (_ : Z.TowerLayersStatement) (_ : LayerLevelsStatement) (tl : LayersOverTameLayer) (_ : ClassesAndPairing) (_ : CurvesPositiveChar.ReductionBasicStatement) (_ : Curv…
-~~~
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\exists E \in \mathsf{HomClassModule} \thinspace p , ( \forall d \in N , E \thinspace d = 0 ) \land E \thinspace \circ y = v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_homClass_comp_generators_eq
+    (v : Fin m → ℤ_[p]) :
+    ∃ E ∈ HomClassModule p, (∀ d ∈ N, E d = 0) ∧ E ∘ y = v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PrimitiveRootExponent"]
+    m1["Part06"]
+    m2["Part03"]
+    m3["Part08"]
+    m4["StatementsPart01"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AbsoluteGenusZero.PrimitiveRootExponent](../../../../AbsoluteGenusZero/PrimitiveRootExponent.lean) · [ThirdLemmas.Part06](Part06.lean) · [SecondLemmas.Part03](../SecondLemmas/Part03.lean) · [Reduction.Part08](../../Reduction/Part08.lean) · [FirstLemmas.StatementsPart01](../FirstLemmas/StatementsPart01.lean)
 
 ## Files here
 
@@ -69,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main | 3 | [ThirdLemmas/Part10](Part10.lean) → [Main/Part02](../../Main/Part02.lean) |
 | LemmasFour | 1 | [ThirdLemmas/Part07](Part07.lean) → [LemmasFour/Part10](../LemmasFour/Part10.lean) |
 | Part13 | 1 | [ThirdLemmas/Part07](Part07.lean) → [Lemmas/Part26](../../Part13/Lemmas/Part26.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

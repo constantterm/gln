@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [ArthurParameters
 
 [ShtukaModuli/Main](Main.lean) → [TraceBound/Main](../TraceBound/Main.lean) → [ArthurParameters/Main](../Main.lean) → [Results/Beyond](../../../Results/Beyond.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `weight_single`
 
-~~~lean
-theorem exists_carrier (rank : ∀ i, ∃ j ≠ i, C.A i j ≠ 0) {D : List C.Node} (all : ∀ s, s ∈ D) (ne : D ≠ []) {ξ} (h : G.Contracts ξ) (p : ℕ) :
-~~~
+In this directory, [ShtukaModuli.Defs](Defs.lean#L76) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Chart/Main.lean](Chart/Main.lean#L88) at line 88
+- $( s )$
 
-~~~lean
-theorem exists_atlas {D : List C.Node} {𝔖 : Setup G 𝔊 (D ++ D.reverse)} [𝔖.Wide] {E : Embedding 𝔖} (M : E.Moduli) (ne : D ≠ []) {ξ} (h : G.Contracts ξ) {K : ℕ}
-~~~
+The conclusion is
+
+$$
+E . \mathsf{weight} \thinspace ( \mathsf{Pi} . \mathsf{single} \thinspace s \thinspace 1 : E . \tau \to \mathbb{Z} ) = ( E . \mathsf{sys} \thinspace s ) . \mathsf{weight}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem weight_single
+    (s) :
+    E.weight (Pi.single s 1 : E.τ → ℤ) = (E.sys s).weight
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Algebraization.Defs"]
+    m1["ShtukaModuli.Defs"]
+    m2["BallPoints"]
+    m3["Constructions"]
+    m4["Extension.Defs"]
+    m5["AmpleClass"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Algebraization.Defs](Algebraization/Defs.lean) · [ShtukaModuli.Defs](Defs.lean) · [ShtukaModuli.BallPoints](BallPoints.lean) · [Variety.Constructions](../../Ramanujan/Variety/Constructions.lean) · [Extension.Defs](Extension/Defs.lean) · [HasseInvariants.AmpleClass](HasseInvariants/AmpleClass.lean)
 
 ## Subdirectories
 
@@ -83,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TraceBound | 9 | [ShtukaModuli/Main](Main.lean) → [TraceBound/Main](../TraceBound/Main.lean) |
 | AmbientVariety | 5 | [Chart/TangentInjective](Chart/TangentInjective.lean) → [LinearShtukas/Main](../AmbientVariety/LinearShtukas/Main.lean) |
 | Ramified | 1 | [ShtukaModuli/Main](Main.lean) → [Ramified/LatticeHodgeClass](../Ramified/LatticeHodgeClass.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

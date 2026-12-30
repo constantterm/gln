@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [TameKummerData/M
 
 [MetabelianModel/Main](Main.lean) → [MarkedActions/DerivedAutomorphismScalar](../MarkedActions/DerivedAutomorphismScalar.lean) → … 10 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L19) at line 19
+## Statement of `dx_apply_zero`
 
-~~~lean
-theorem g_block5G_witness : Block5GWitness := by
-~~~
+In this directory, [MetabelianModel.Basic](Basic.lean#L13) gives the following theorem. Section variables and instances remain in scope.
 
-From [PowerSeriesExample.lean](PowerSeriesExample.lean#L57) at line 57
+The conclusion is
 
-~~~lean
-theorem powerSeriesCoeffData_coprime : (powerSeriesCoeffData p).Coprime := by
-~~~
+$$
+( \mathsf{dx} : \mathsf{Fin} \thinspace 2 \to R ) \thinspace 0 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dx_apply_zero :
+    (dx : Fin 2 → R) 0 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MetabelianMagnusModel"]
+    m1["Basic"]
+    m2["Conjugation"]
+    m3["MarkedActionsRankTwo"]
+    m4["ParametrizedPairs"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[TameKummerData.MetabelianMagnusModel](../MetabelianMagnusModel.lean) · [MetabelianModel.Basic](Basic.lean) · [MetabelianModel.Conjugation](Conjugation.lean) · [TameKummerData.MarkedActionsRankTwo](../MarkedActionsRankTwo.lean) · [MetabelianModel.ParametrizedPairs](ParametrizedPairs.lean)
 
 ## Files here
 
@@ -56,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MarkedActions | 1 | [MetabelianModel/Main](Main.lean) → [MarkedActions/DerivedAutomorphismScalar](../MarkedActions/DerivedAutomorphismScalar.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,63 @@ One exit from this directory is [Statement](Statement.lean), imported by [Valuat
 
 [TrivialZeros/Statement](Statement.lean) → [FrobeniusElements/UniqueModInertia](../../Valuations/FrobeniusElements/UniqueModInertia.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L17) at line 17
+## Statement of `one_le_of_Fb`
 
-~~~lean
-abbrev CurveMatrixRep (Y : Cv K) (r : ℕ) : Type := Y.G →* Matrix.GeneralLinearGroup (Fin r) (EllAdicAlgClosure l)
-~~~
+In a related module on the import path, [FrobeniusElements.UniqueModInertia](../../Valuations/FrobeniusElements/UniqueModInertia.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CoordinateModPowers.lean](CoordinateModPowers.lean#L25) at line 25
+- $\lbrace Y : \mathsf{Cv} \thinspace K \rbrace$
 
-~~~lean
-def IsArchimedeanValuation {Ω : Type} [Field Ω] (𝒪 : ValuationSubring Ω) : Prop := ∀ x y : Ω, 𝒪.valuation x < 1 → y ≠ 0 → ∃ n : ℕ, 𝒪.valuation (x ^ n) < 𝒪.valuation y
-~~~
+- $\lbrace w : \mathbf{N1} \thinspace ( \mathsf{HE} . \mathsf{Cl} \thinspace K ) \rbrace$
+
+- $\lbrace g : Y . G \rbrace$
+
+- $\lbrace n : \mathbb{N} \rbrace$
+
+- $( h : \mathbf{N2} \thinspace p \thinspace Y \thinspace w \thinspace g \thinspace n )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`, $\mathbf{N2}$ denotes `IsFrobeniusAtGoodPlace`.
+
+The conclusion is
+
+$$
+1 \le n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_le_of_Fb
+    {Y : Cv K}
+    {w : ValuationSubring (HE.Cl K)}
+    {g : Y.G}
+    {n : ℕ}
+    (h : IsFrobeniusAtGoodPlace p Y w g n) :
+    1 ≤ n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["UniqueModInertia"]
+    m2["CoordinateModPowers"]
+    m3["PlaceDegrees"]
+    m4["Basic"]
+    m5["LeastDegree"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m5 --> m1
+```
+
+[TrivialZeros.Statement](Statement.lean) · [FrobeniusElements.UniqueModInertia](../../Valuations/FrobeniusElements/UniqueModInertia.lean) · [TrivialZeros.CoordinateModPowers](CoordinateModPowers.lean) · [ConstantExtension.PlaceDegrees](../../Curves/ConstantExtension/PlaceDegrees.lean) · [Places.Basic](../../Statements/Places/Basic.lean) · [FrobeniusElements.LeastDegree](../../Valuations/FrobeniusElements/LeastDegree.lean)
 
 ## Files here
 
@@ -55,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Valuations | 1 | [TrivialZeros/Statement](Statement.lean) → [FrobeniusElements/UniqueModInertia](../../Valuations/FrobeniusElements/UniqueModInertia.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Character](Character.lean), imported by [DeRham
 
 [Cyclotomic/Character](Character.lean) → [Tilt/Theta](../Tilt/Theta.lean) → … 3 modules … → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [Character.lean](Character.lean#L195) at line 195
+## Statement of `exists_roots`
 
-~~~lean
-theorem exists_pow_near {γ σ : PadicAbsoluteGaloisGroup₃ p} {k : ℕ} (two : 2 ≤ k) (hγ : ‖cyclotomicCharSubOne γ‖ = 𝐪 ^ k) (hσ : ‖cyclotomicCharSubOne σ‖ ≤ 𝐪 ^ k)
-~~~
+In this directory, [Cyclotomic.AlgebraicIntegers](AlgebraicIntegers.lean#L146) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Fields.lean](Fields.lean#L338) at line 338
+$$
+( a : \mathbf{N1}_{3} \thinspace p )
+$$
 
-~~~lean
-theorem res_period_mem_cyclotomicLayerField (n : ℕ) : res p (tI p) ∈ CyclotomicLayerField₂ p (n + 1) := by
-~~~
+Here $\mathbf{N1}$ denotes `PadicAlgClIntegers`.
+
+The conclusion is
+
+$$
+\exists e : \mathsf{Perfection} \thinspace ( \mathbf{N1}_{3} \thinspace p ) \thinspace p , e . 1 \thinspace 0 = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_roots
+    (a : PadicAlgClIntegers₃ p) :
+    ∃ e : Perfection (PadicAlgClIntegers₃ p) p, e.1 0 = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AlgebraicIntegersLemmas"]
+    m1["AlgebraicIntegers"]
+    m2["Defs"]
+    m3["Character"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Cyclotomic.AlgebraicIntegersLemmas](AlgebraicIntegersLemmas.lean) · [Cyclotomic.AlgebraicIntegers](AlgebraicIntegers.lean) · [PeriodRings.Defs](../PeriodRings/Defs.lean) · [Cyclotomic.Character](Character.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Tilt | 2 | [Cyclotomic/Character](Character.lean) → [Tilt/Theta](../Tilt/Theta.lean) |
 | Invariants | 1 | [Cyclotomic/Fields](Fields.lean) → [Invariants/AxSenTate](../Invariants/AxSenTate.lean) |
 | LocalIdentity | 1 | [Cyclotomic/CharacterSurjective](CharacterSurjective.lean) → [LocalIdentity/TeichmullerGaussNorms](../LocalIdentity/TeichmullerGaussNorms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

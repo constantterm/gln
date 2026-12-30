@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [LocalProperties/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `rep_one`
 
-~~~lean
-theorem ArtinGalois.AutomorphyLiftingGlobalData.localPropertiesOfChebotarev_holds : ArtinGalois.AutomorphyLiftingGlobalData.LocalPropertiesOfChebotarev := by
-~~~
+In this directory, [LocalProperties.ConjugateDual](ConjugateDual.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IrreduciblePlace.lean](IrreduciblePlace.lean#L13) at line 13
+- $\lbrace F : \mathsf{Fld} \rbrace$
 
-~~~lean
-theorem part6 (hAD : ArtinGalois.AutomorphyLiftingGlobalData.AutomorphicFormsCorrespondence) (hRL : ArtinGalois.AutomorphyLiftingGlobalData.RecLoc) (d4 : I4 d3) :
-~~~
+- $\lbrace \rho : \mathsf{Rep} \thinspace p \thinspace n \rbrace$
+
+- $( \mathsf{hr} : \mathsf{IsRep} \thinspace F \thinspace \rho )$
+
+The conclusion is
+
+$$
+\rho \thinspace 1 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rep_one
+    {F : Fld}
+    {ρ : Rep p n}
+    (hr : IsRep F ρ) :
+    ρ 1 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RamificationAwayFromP"]
+    m1["ConjugateDual"]
+    m2["FrobeniusEigenvalues"]
+    m3["TransposeSemisimple"]
+    m4["ConjugateSelfDual"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LocalProperties.RamificationAwayFromP](RamificationAwayFromP.lean) · [LocalProperties.ConjugateDual](ConjugateDual.lean) · [Basics.FrobeniusEigenvalues](../../../../Functoriality/SmallRank/GaloisRepresentations/Basics/FrobeniusEigenvalues.lean) · [UnitaryGroups.TransposeSemisimple](../../../../Functoriality/SmallRank/GaloisRepresentations/UnitaryGroups/TransposeSemisimple.lean) · [LocalProperties.ConjugateSelfDual](ConjugateSelfDual.lean)
 
 ## Files here
 
@@ -63,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [LocalProperties/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

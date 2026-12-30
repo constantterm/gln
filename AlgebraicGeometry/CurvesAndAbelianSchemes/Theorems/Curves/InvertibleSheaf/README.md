@@ -16,17 +16,53 @@ One exit from this directory is [DivisorPresentation](DivisorPresentation.lean),
 
 [InvertibleSheaf/DivisorPresentation](DivisorPresentation.lean) → [RelativePicard/ChartVanishingH1](../RelativePicard/ChartVanishingH1.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [DivisorPresentation.lean](DivisorPresentation.lean#L750) at line 750
+## Statement of `alg_add`
 
-~~~lean
-theorem AlgebraicGeometry.Scheme.Modules.IsInvertible.exists_divisor_range_eq_lSpaceOn
-~~~
+In this directory, [InvertibleSheaf.PrincipalDivisorPointPower](PrincipalDivisorPointPower.lean#L268) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SectionsFromEulerCharacteristic.lean](SectionsFromEulerCharacteristic.lean#L153) at line 153
+- $( U : X . \mathsf{Opens} )$
 
-~~~lean
-theorem AlgebraicGeometry.Scheme.Modules.IsInvertible.nontrivial_H0_sectionsOf_of_le_eulerChar_sub
-~~~
+- $[ \mathsf{Nonempty} \thinspace U ]$
+
+- $( a \thinspace b : \Gamma ( X , U ) )$
+
+The conclusion is
+
+$$
+\mathsf{alg} \thinspace U \thinspace ( a + b ) = \mathsf{alg} \thinspace U \thinspace a + \mathsf{alg} \thinspace U \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem alg_add
+    (U : X.Opens)
+    [Nonempty U]
+    (a b : Γ(X, U)) :
+    alg U (a + b) = alg U a + alg U b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DivisorPresentation"]
+    m1["PrincipalDivisor<br/>PointPower"]
+    m2["DivisorClassGroup"]
+    m3["RelativeCartierDivisor"]
+    m4["ChartVanishingH1"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[InvertibleSheaf.DivisorPresentation](DivisorPresentation.lean) · [InvertibleSheaf.PrincipalDivisorPointPower](PrincipalDivisorPointPower.lean) · [AlgebraicCurve.DivisorClassGroup](../../../Definitions/AlgebraicCurve/DivisorClassGroup.lean) · [AlgebraicCurve.RelativeCartierDivisor](../../../Definitions/AlgebraicCurve/RelativeCartierDivisor.lean) · [RelativePicard.ChartVanishingH1](../RelativePicard/ChartVanishingH1.lean)
 
 ## Files here
 
@@ -58,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | RelativePicard | 4 | [InvertibleSheaf/DivisorPresentation](DivisorPresentation.lean) → [RelativePicard/ChartVanishingH1](../RelativePicard/ChartVanishingH1.lean) |
 | CechCohomology | 1 | [InvertibleSheaf/DivisorPresentation](DivisorPresentation.lean) → [CechCohomology/InvertibleSheafComparison](../CechCohomology/InvertibleSheafComparison.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

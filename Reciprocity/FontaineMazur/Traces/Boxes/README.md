@@ -16,17 +16,47 @@ One exit from this directory is [Defs](Defs.lean), imported by [DeRham/Integrali
 
 [Boxes/Defs](Defs.lean) → [Integrality/MovingFamily](../../DeRham/Integrality/MovingFamily.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L29) at line 29
+## Statement of `relabel_refl`
 
-~~~lean
-structure IsBox (θ : ℝ) (x : P.Point V) : Prop where
-~~~
+In this directory, [Boxes.Displacement](Displacement.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ShearOrder.lean](ShearOrder.lean#L242) at line 242
+- $( x : P . \mathsf{Point} \thinspace A )$
 
-~~~lean
-theorem below_of_rel_le (nonneg : 0 ≤ θ) (hx : P.IsBox (θ ^ 2) x) (hy : P.IsBox (θ ^ 2) y)
-~~~
+The conclusion is
+
+$$
+P . \mathsf{relabel} \thinspace ( . \mathsf{refl} \thinspace A ) \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem relabel_refl
+    (x : P.Point A) :
+    P.relabel (.refl A) x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Displacement"]
+    m2["ShearOrder"]
+    m3["GraphPairing"]
+    m4["Shear"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Boxes.Defs](Defs.lean) · [Boxes.Displacement](Displacement.lean) · [Boxes.ShearOrder](ShearOrder.lean) · [Integrality.GraphPairing](../../DeRham/Integrality/GraphPairing.lean) · [CrudeSubgroups.Shear](../../FineMarks/CrudeSubgroups/Shear.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Growth | 2 | [Boxes/Local](Local.lean) → [Growth/MostPrimes](../Growth/MostPrimes.lean) |
 | Readings | 2 | [Boxes/ShearOrder](ShearOrder.lean) → [Readings/ReadingsNoisesBoxes](../Readings/ReadingsNoisesBoxes.lean) |
 | FineMarks | 1 | [Boxes/Displacement](Displacement.lean) → [CrudeSubgroups/Shear](../../FineMarks/CrudeSubgroups/Shear.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

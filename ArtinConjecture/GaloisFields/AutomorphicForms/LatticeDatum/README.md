@@ -16,17 +16,47 @@ One exit from this directory is [TotallyComplexExistence](TotallyComplexExistenc
 
 [LatticeDatum/TotallyComplexExistence](TotallyComplexExistence.lean) → [BaseChange/ParametersAllPlaces](../../Assembly/BaseChange/ParametersAllPlaces.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TotallyComplexExistence.lean](TotallyComplexExistence.lean#L27) at line 27
+## Statement of `dec_j1`
 
-~~~lean
-theorem gNEx_holds : GeneralLinearDatumExists₂ := by
-~~~
+In this directory, [LatticeDatum.InfiniteComponents](InfiniteComponents.lean#L98) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteComponents.lean](FiniteComponents.lean#L177) at line 177
+- $( h : \mathsf{GA} \thinspace E \thinspace ( \mathsf{Fin} \thinspace ( n + 1 ) ) )$
 
-~~~lean
-theorem latticeDatum_smooth_of_isHarmonic (hM : IsHarm d.g w₀ s₀ M i I) : SpectralCorrespondence d.g M i d.cor := by
-~~~
+The conclusion is
+
+$$
+\exists g \thinspace c , ( \forall a , c \cdot d . g . \mathsf{j1} \thinspace a = d . g . \mathsf{j1} \thinspace a \cdot c ) \land h = c \cdot d . g . \mathsf{j1} \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dec_j1
+    (h : GA E (Fin (n + 1))) :
+    ∃ g c, (∀ a, c * d.g.j1 a = d.g.j1 a * c) ∧ h = c * d.g.j1 g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["InfiniteComponents"]
+    m2["BaseChangeIdentity"]
+    m3["MultiplicityOne"]
+    m4["FiniteComponents"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [LatticeDatum.InfiniteComponents](InfiniteComponents.lean) · [SimpleTraceFormula.BaseChangeIdentity](../../../../Functoriality/SmallRank/Assembly/SimpleTraceFormula/BaseChangeIdentity.lean) · [LatticeDatum.MultiplicityOne](../../../../Functoriality/SmallRank/AutomorphicForms/LatticeDatum/MultiplicityOne.lean) · [LatticeDatum.FiniteComponents](FiniteComponents.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 2 | [LatticeDatum/TotallyComplexExistence](TotallyComplexExistence.lean) → [ClozelRationality/Franke](../../../SolubleLayers/AutomorphicForms/ClozelRationality/Franke.lean) |
 | TensorDecomposition | 2 | [LatticeDatum/TotallyComplexExistence](TotallyComplexExistence.lean) → [TensorDecomposition/HypothesesHold](../TensorDecomposition/HypothesesHold.lean) |
 | CohomologyOccurrence | 1 | [LatticeDatum/TotallyComplexExistence](TotallyComplexExistence.lean) → [CohomologyOccurrence/Reduction](../CohomologyOccurrence/Reduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

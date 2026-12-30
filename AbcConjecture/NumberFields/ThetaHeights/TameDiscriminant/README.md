@@ -16,11 +16,58 @@ One exit from this directory is [Statement](Statement.lean), imported by [ThetaH
 
 [TameDiscriminant/Statement](Statement.lean) → [FaltingsScheme/Statements](../FaltingsScheme/Statements.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L12) at line 12
+## Statement of `ereal_le_of_mul_le`
 
-~~~lean
-def TameDiscriminantBound : Prop :=
-~~~
+In a related module on the import path, [FaltingsThetaComparison.Main](../FaltingsThetaComparison/Main.lean#L143) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace c \thinspace r : \mathbb{R} \rbrace$
+
+- $\lbrace x : \mathsf{EReal} \rbrace$
+
+- $( \mathsf{hc} : 0 \lt c )$
+
+- $( h : ( c : \mathsf{EReal} ) \cdot x \le ( ( c \cdot r : \mathbb{R} ) : \mathsf{EReal} ) )$
+
+The conclusion is
+
+$$
+x \le ( r : \mathsf{EReal} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ereal_le_of_mul_le
+    {c r : ℝ}
+    {x : EReal}
+    (hc : 0 < c)
+    (h : (c : EReal) * x ≤ ((c * r : ℝ) : EReal)) :
+    x ≤ (r : EReal)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FaltingsScheme.<br/>Statements"]
+    m1["Main"]
+    m2["Statement"]
+    m3["FaltingsNorm<br/>Bounds.Statements"]
+    m4["ThetaStatements"]
+    m5["ThetaFunctionField"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m1
+    m4 --> m1
+    m5 --> m1
+```
+
+[FaltingsScheme.Statements](../FaltingsScheme/Statements.lean) · [FaltingsThetaComparison.Main](../FaltingsThetaComparison/Main.lean) · [TameDiscriminant.Statement](Statement.lean) · [FaltingsNormBounds.Statements](../FaltingsNormBounds/Statements.lean) · [FaltingsThetaComparison.ThetaStatements](../FaltingsThetaComparison/ThetaStatements.lean) · [SmoothThetaFamily.ThetaFunctionField](../SmoothThetaFamily/ThetaFunctionField.lean)
 
 ## Files here
 
@@ -37,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FaltingsScheme | 1 | [TameDiscriminant/Statement](Statement.lean) → [FaltingsScheme/Statements](../FaltingsScheme/Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

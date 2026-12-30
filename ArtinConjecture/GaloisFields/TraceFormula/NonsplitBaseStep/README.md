@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [NonsplitBaseStep/Main](Main.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L4) at line 4
+## Statement of `rowMatrix_mul_rowMatrix_eq_zero`
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.inertStepZeroOfOrbitIntegrable_holds : ArtinGalois.EllipticWhittakerLocal.InertStepZeroOfOrbitIntegrable := by
-~~~
+In this directory, [NonsplitBaseStep.UnipotentCommutation](UnipotentCommutation.lean#L68) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Step.lean](Step.lean#L173) at line 173
+- $( \mathsf{hj} : r \lt j )$
 
-~~~lean
-theorem main (hI2 : InertOrbitalIntegrable (F := F) (k := k)) (hCI : CoreIntSt (F := F) (k := k))
-~~~
+- $( x \thinspace y : \mathsf{Fin} \thinspace r \to Q . x . K )$
+
+The conclusion is
+
+$$
+R \thinspace Q \thinspace n \thinspace r \thinspace j \thinspace x \cdot R \thinspace Q \thinspace n \thinspace r \thinspace j \thinspace y = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rowMatrix_mul_rowMatrix_eq_zero
+    (hj : r < j)
+    (x y : Fin r → Q.x.K) :
+    R Q n r j x * R Q n r j y = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TestFunctionAverage"]
+    m1["UnipotentCommutation"]
+    m2["LocallyConstantFamily"]
+    m3["FourierInversion"]
+    m4["Step"]
+    m5["Nonvanishing"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RankinSelbergSmoothing.TestFunctionAverage](../../LFunctions/RankinSelbergSmoothing/TestFunctionAverage.lean) · [NonsplitBaseStep.UnipotentCommutation](UnipotentCommutation.lean) · [OrbitalIntegralFubini.LocallyConstantFamily](../../PadicGroups/OrbitalIntegralFubini/LocallyConstantFamily.lean) · [WhittakerInversion.FourierInversion](../../PadicGroups/WhittakerInversion/FourierInversion.lean) · [NonsplitBaseStep.Step](Step.lean) · [NonsplitOrbitalRegularity.Nonvanishing](../NonsplitOrbitalRegularity/Nonvanishing.lean)
 
 ## Files here
 
@@ -58,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NonsplitOrbitIdentity | 1 | [NonsplitBaseStep/Step](Step.lean) → [NonsplitOrbitIdentity/WeightedStep](../NonsplitOrbitIdentity/WeightedStep.lean) |
 | NonsplitOrbitalRegularity | 1 | [NonsplitBaseStep/UnipotentCommutation](UnipotentCommutation.lean) → [NonsplitOrbitalRegularity/Nonvanishing](../NonsplitOrbitalRegularity/Nonvanishing.lean) |
 | SolubleLayers | 1 | [NonsplitBaseStep/Main](Main.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

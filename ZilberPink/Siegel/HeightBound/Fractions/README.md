@@ -16,17 +16,54 @@ One exit from this directory is [Equations](Equations.lean), imported by [Siegel
 
 [Fractions/Equations](Equations.lean) → [EffectiveHeightBound/Part01](../../../SiegelEffective/EffectiveHeightBound/Part01.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Equations.lean](Equations.lean#L25) at line 25
+## Statement of `split0`
 
-~~~lean
-theorem eqs (p3 : ScaleAuxiliaryFunction.P3) (h3 : ScaleAuxiliaryFunction.H3) (disc : ScaleAuxiliaryFunction.DiscriminantAsResultant) : MinimalPolynomialEquations := by
-~~~
+In this directory, [Fractions.FractionField](FractionField.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FractionField.lean](FractionField.lean#L171) at line 171
+- $\lbrace R : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem frac : DecompositionGroupFraction := by
-~~~
+- $[ \mathsf{CommRing} \thinspace R ]$
+
+- $\lbrace n : \mathbb{N} \rbrace$
+
+- $( x : \mathsf{MvPolynomial} \thinspace ( \mathsf{Fin} \thinspace ( n + 1 ) ) \thinspace R )$
+
+The conclusion is
+
+$$
+\exists q \thinspace r , x = X \thinspace 0 \cdot q + \mathsf{rename} \thinspace \mathsf{Fin} . \mathsf{succ} \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem split0
+    {R : Type}
+    [CommRing R]
+    {n : ℕ}
+    (x : MvPolynomial (Fin (n + 1)) R) :
+    ∃ q r, x = X 0 * q + rename Fin.succ r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EquationStatements"]
+    m1["FractionField"]
+    m2["Part05"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[HeightBound.EquationStatements](../EquationStatements.lean) · [Fractions.FractionField](FractionField.lean) · [Steps.Part05](../../AuxiliaryFunction/Steps/Part05.lean) · [Assembly.Main](../../Assembly/Main.lean)
 
 ## Files here
 
@@ -56,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 3 | [Fractions/Equations](Equations.lean) → [Assembly/Main](../../Assembly/Main.lean) |
 | SiegelEffective | 1 | [Fractions/Equations](Equations.lean) → [EffectiveHeightBound/Part01](../../../SiegelEffective/EffectiveHeightBound/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

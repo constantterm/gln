@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Per
 
 [IteratedIntegrals/Main](Main.lean) → [PerfectoidPolydiscs/DistinctLegs](../DistinctLegs.lean) → … 20 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `chr_add`
 
-~~~lean
-theorem exists_hasVectors (hp : p ≠ 2) : ∃ Fr : Blk.Frame K, IsFrame Λ Fr ∧
-~~~
+In this directory, [IteratedIntegrals.SuccessiveIntegration](SuccessiveIntegration.lean#L61) gives the following theorem. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L33) at line 33
+The conclusion is
 
-~~~lean
-@[simp] theorem smul_y : (γ • ω).y j = (γ j : K) • ω.y j := rfl
-~~~
+$$
+\mathsf{chr} \thinspace \delta \thinspace ( e + e^{\prime} ) = \mathsf{chr} \thinspace \delta \thinspace e \cdot \mathsf{chr} \thinspace \delta \thinspace e^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem chr_add :
+    chr δ (e + e') = chr δ e * chr δ e'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RadialIntegrands"]
+    m1["SuccessiveIntegration"]
+    m2["TriangularCocycles"]
+    m3["FunctionAlgebra"]
+    m4["Blocks"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[IteratedIntegrals.RadialIntegrands](RadialIntegrands.lean) · [IteratedIntegrals.SuccessiveIntegration](SuccessiveIntegration.lean) · [IteratedIntegrals.TriangularCocycles](TriangularCocycles.lean) · [PuncturedDisc.FunctionAlgebra](../PuncturedDisc/FunctionAlgebra.lean) · [IteratedIntegrals.Blocks](Blocks.lean)
 
 ## Files here
 
@@ -67,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ContourIntegrals | 3 | [IteratedIntegrals/Defs](Defs.lean) → [ContourIntegrals/Contours](../ContourIntegrals/Contours.lean) |
 | DistinctLegs.lean | 1 | [IteratedIntegrals/Main](Main.lean) → [PerfectoidPolydiscs/DistinctLegs](../DistinctLegs.lean) |
 | Interpolation | 1 | [IteratedIntegrals/LocalMap](LocalMap.lean) → [Interpolation/Characters](../Interpolation/Characters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

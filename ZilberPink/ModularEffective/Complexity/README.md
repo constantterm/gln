@@ -16,17 +16,58 @@ One exit from this directory is [DegreeBound](DegreeBound.lean), imported by [Mo
 
 [Complexity/DegreeBound](DegreeBound.lean) → [Assembly/Reduction](../Assembly/Reduction.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [DegreeBound.lean](DegreeBound.lean#L284) at line 284
+## Statement of `lift_mv`
 
-~~~lean
-theorem k2_holds : ModularCurvesEffective.MatrixEntryBound → ModularCurvesEffective.LargeGaloisOrbitBound → K2 := fun _ h => ModularEffective.ConjugateDegreeBound.k2_main h
-~~~
+In this directory, [Complexity.Basic](Basic.lean#L73) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L294) at line 294
+- $\lbrace \sigma : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem largeGaloisOrbitBound_imp_complexityBound : ModularCurvesEffective.LargeGaloisOrbitBound → PrimeComplexityBound := ModularEffective.ComplexityDegreeBound.complexityBound_of_largeGaloisOrbitBound
-~~~
+- $( k : \mathbf{N1} \thinspace \mathbb{Q} \thinspace \mathbb{C} )$
+
+- $\lbrace F : \mathsf{MvPolynomial} \thinspace \sigma \thinspace \mathbb{C} \rbrace$
+
+- $( h : \forall m , F . \mathsf{coeff} \thinspace m \in k )$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`.
+
+The conclusion is
+
+$$
+\exists F^{\prime} : \mathsf{MvPolynomial} \thinspace \sigma \thinspace k , \mathsf{MvPolynomial} . \mathsf{map} \thinspace ( \mathsf{algebraMap} \thinspace k \thinspace \mathbb{C} ) \thinspace F^{\prime} = F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lift_mv
+    {σ : Type}
+    (k : IntermediateField ℚ ℂ)
+    {F : MvPolynomial σ ℂ}
+    (h : ∀ m, F.coeff m ∈ k) :
+    ∃ F' : MvPolynomial σ k, MvPolynomial.map (algebraMap k ℂ) F' = F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Arcs"]
+    m1["Basic"]
+    m2["FieldEmbeddings"]
+    m3["Main"]
+    m4["Lemmas"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Reduction.Arcs](../../Modular/Reduction/Arcs.lean) · [Complexity.Basic](Basic.lean) · [Reduction.FieldEmbeddings](../../Modular/Reduction/FieldEmbeddings.lean) · [Reduction.Main](../../Modular/Reduction/Main.lean) · [Differential.Lemmas](../Differential/Lemmas.lean)
 
 ## Files here
 
@@ -55,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [Complexity/DegreeBound](DegreeBound.lean) → [Assembly/Reduction](../Assembly/Reduction.lean) |
 | Differential | 1 | [Complexity/Basic](Basic.lean) → [Differential/Lemmas](../Differential/Lemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

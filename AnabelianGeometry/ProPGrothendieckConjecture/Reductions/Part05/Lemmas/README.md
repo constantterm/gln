@@ -16,17 +16,45 @@ One exit from this directory is [Part11](Part11.lean), imported by [Reductions/P
 
 [Lemmas/Part11](Part11.lean) → [Part05/Main](../Main.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part11.lean](Part11.lean#L19) at line 19
+## Statement of `exists_intertwiner_ne_zero`
 
-~~~lean
-theorem varietyOfPlaneOverNumberField_of (sy : SY0) (mb : MB) (rs : RS) (kf : KF) (xa : XA) (is : IS) : VarietyOfPlaneOverNumberField := by
-~~~
+In this directory, [Lemmas.Part01](Part01.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L48) at line 48
+- $( h : \forall \lbrace x \thinspace x^{\prime} \rbrace , \alpha \thinspace x = \alpha \thinspace x^{\prime} \to \beta \thinspace x = \beta \thinspace x^{\prime} )$
 
-~~~lean
-theorem firstReduction_of_hypothesis (ni : NI) : BR := by
-~~~
+The conclusion is
+
+$$
+\exists Y : \mathsf{M2} \thinspace k , Y \ne 0 \land \forall x , Y \cdot \alpha \thinspace x = \beta \thinspace x \cdot Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_intertwiner_ne_zero
+    (h : ∀ {x x'}, α x = α x' → β x = β x') :
+    ∃ Y : M2 k, Y ≠ 0 ∧ ∀ x, Y * α x = β x * Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TraceFormGram"]
+    m1["Lemmas.Part01"]
+    m2["Part05.Part01"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Cohomology.TraceFormGram](../../../IrreducibleLayers/SurfaceGroupCase/Cohomology/TraceFormGram.lean) · [Lemmas.Part01](Part01.lean) · [Part05.Part01](../Part01.lean) · [Part05.Main](../Main.lean)
 
 ## Files here
 
@@ -78,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 22 | [Lemmas/Part01](Part01.lean) → [Part05/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

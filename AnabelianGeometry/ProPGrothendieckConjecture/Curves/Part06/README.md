@@ -16,17 +16,51 @@ One exit from this directory is [Part12](Part12.lean), imported by [ReciprocityL
 
 [Part06/Part12](Part12.lean) → [Prym/LiftingLattices](../../../ReciprocityLaw/Prym/LiftingLattices.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part12.lean](Part12.lean#L21) at line 21
+## Statement of `componentAddHom_constant_eq_zero`
 
-~~~lean
-theorem weightFirstStatement_of (qw : WeightActionLemma) (q7 : Q7) : WeightFirstStatement := by
-~~~
+In this directory, [Part06.Part13](Part13.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part13.lean](Part13.lean#L145) at line 145
+- $( c : \mathsf{Pt} \thinspace a )$
 
-~~~lean
-theorem q7_holds : Q7 := by
-~~~
+Here $\mathbf{N1}$ denotes `componentAddHom`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace x \thinspace w \thinspace x_{0} \thinspace w_{0} \thinspace X \thinspace E \thinspace i \thinspace ( \mathsf{ct} \thinspace a \thinspace c ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem componentAddHom_constant_eq_zero
+    (c : Pt a) :
+    componentAddHom x w x₀ w₀ X E i (ct a c) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Part13"]
+    m2["MemLp"]
+    m3["AutomorphismShift"]
+    m4["Assembly"]
+    m5["LiftingLattices"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Part06.Statement](Statement.lean) · [Part06.Part13](Part13.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [CyclotomicCharacter.AutomorphismShift](../../AbsoluteGenusZero/CyclotomicCharacter/AutomorphismShift.lean) · [Part06.Assembly](Assembly.lean) · [Prym.LiftingLattices](../../../ReciprocityLaw/Prym/LiftingLattices.lean)
 
 ## Files here
 
@@ -74,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LemmasOne | 6 | [Part06/Part12](Part12.lean) → [SectionNine/Part07](../../LemmasOne/SectionNine/Part07.lean) |
 | LemmasTwo | 5 | [Part06/Assembly](Assembly.lean) → [Main/Part02](../../LemmasTwo/Part26/Main/Part02.lean) |
 | ReciprocityLaw | 4 | [Part06/Part12](Part12.lean) → [Prym/LiftingLattices](../../../ReciprocityLaw/Prym/LiftingLattices.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

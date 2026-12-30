@@ -16,17 +16,47 @@ One exit from this directory is [UniquenessSigma](UniquenessSigma.lean), importe
 
 [KatzMeasureRankOne/UniquenessSigma](UniquenessSigma.lean) → [RankOneKatzMeasure/Main](../RankOneKatzMeasure/Main.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UniquenessSigma.lean](UniquenessSigma.lean#L100) at line 100
+## Statement of `field_symm`
 
-~~~lean
-theorem ArtinAllFieldsProofs.C.KatzMeasureRankOne.uniqueF_holds : ArtinAllFieldsProofs.C.KatzMeasureRankOne.UniqueF := by
-~~~
+In this directory, [KatzMeasureRankOne.FieldExtensionTransport](FieldExtensionTransport.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Conjugation.lean](Conjugation.lean#L7) at line 7
+- $( h : \forall g , a \cdot g \cdot a^{-1} \in G_{2} \leftrightarrow g \in G )$
 
-~~~lean
-theorem ArtinAllFieldsProofs.C.KatzMeasureRankOne.conj_holds : ArtinAllFieldsProofs.C.KatzMeasureRankOne.Conj :=
-~~~
+The conclusion is
+
+$$
+\forall g , a^{-1} \cdot g \cdot a^{-1 -1} \in G \leftrightarrow g \in G_{2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem field_symm
+    (h : ∀ g, a * g * a⁻¹ ∈ G₂ ↔ g ∈ G) :
+    ∀ g, a⁻¹ * g * a⁻¹⁻¹ ∈ G ↔ g ∈ G₂
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PartialLFunctionProducts"]
+    m1["FieldExtensionTransport"]
+    m2["Properties"]
+    m3["ConjugateTransport"]
+    m4["FieldExtensionUniqueness"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ZetaCocycles.PartialLFunctionProducts](../../../SolubleLayers/ZetaCocycles/PartialLFunctionProducts.lean) · [KatzMeasureRankOne.FieldExtensionTransport](FieldExtensionTransport.lean) · [KatzMeasureRankOne.Properties](../../Statements/KatzMeasureRankOne/Properties.lean) · [LocalFactors.ConjugateTransport](../../../SolubleLayers/AutomorphicForms/LocalFactors/ConjugateTransport.lean) · [KatzMeasureRankOne.FieldExtensionUniqueness](FieldExtensionUniqueness.lean)
 
 ## Files here
 
@@ -83,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankOneKatzMeasure | 12 | [KatzMeasureRankOne/AvatarQuotient](AvatarQuotient.lean) → [RankOneKatzMeasure/Main](../RankOneKatzMeasure/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

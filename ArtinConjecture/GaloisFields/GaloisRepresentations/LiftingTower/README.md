@@ -16,17 +16,51 @@ One exit from this directory is [KernelField](KernelField.lean), imported by [Li
 
 [LiftingTower/KernelField](KernelField.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [KernelField.lean](KernelField.lean#L129) at line 129
+## Statement of `exists_moves`
 
-~~~lean
-theorem ramificationRemovalReduction_holds : RamificationRemovalReduction := by
-~~~
+In this directory, [LiftingTower.SpanOfImage](SpanOfImage.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L11) at line 11
+- $\lbrace \delta \thinspace s : \mathsf{Qb} \rbrace$
 
-~~~lean
-theorem n_b61_holds : N_b61 := by
-~~~
+- $\lbrace F : \mathsf{Fld} \rbrace$
+
+- $( \mathsf{hok} : \mathsf{Ok} \thinspace \delta \thinspace s \thinspace F )$
+
+The conclusion is
+
+$$
+\exists g \in \mathsf{Gal} \thinspace ( \mathsf{kF} \thinspace \delta \thinspace F ) , g \thinspace s \ne s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_moves
+    {δ s : Qb}
+    {F : Fld}
+    (hok : Ok δ s F) :
+    ∃ g ∈ Gal (kF δ F), g s ≠ s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StableSubmodule"]
+    m1["SpanOfImage"]
+    m2["IntermediateStatements"]
+    m3["FiniteImage"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LiftingTower.StableSubmodule](StableSubmodule.lean) · [LiftingTower.SpanOfImage](SpanOfImage.lean) · [Automorphy.IntermediateStatements](../../Statements/Automorphy/IntermediateStatements.lean) · [DeformationData.FiniteImage](../DeformationData/FiniteImage.lean)
 
 ## Files here
 
@@ -64,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 2 | [LiftingTower/KernelField](KernelField.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) |
 | CoefficientExtension | 1 | [LiftingTower/InductionInvariant](InductionInvariant.lean) → [CoefficientExtension/JacobsonRadical](../CoefficientExtension/JacobsonRadical.lean) |
 | Families | 1 | [LiftingTower/PlaceRepresentatives](PlaceRepresentatives.lean) → [CyclicTwist/TwistAutomorphism](../../Families/CyclicTwist/TwistAutomorphism.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

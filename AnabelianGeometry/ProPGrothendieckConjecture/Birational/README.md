@@ -16,17 +16,45 @@ One exit from this directory is [PadicCurves/ClosedConstants](PadicCurves/Closed
 
 [PadicCurves/ClosedConstants](PadicCurves/ClosedConstants.lean) → [Layers/BaseChange](../../ReciprocityLaw/Layers/BaseChange.lean) → [ReciprocityLaw/Main](../../ReciprocityLaw/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [PadicCurves/ClosedConstants.lean](PadicCurves/ClosedConstants.lean#L92) at line 92
+## Statement of `fixingFieldRelation_right_unique`
 
-~~~lean
-theorem openCurveGroupBaseChange_holds : OpenCurveGroupBaseChange := by
-~~~
+In this subtree, [GeometricIsomorphism.FixingField](GeometricIsomorphism/FixingField.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RankOneValuationStatements.lean](RankOneValuationStatements.lean#L8) at line 8
+- $\lbrace s \thinspace s^{\prime} \thinspace s^{\prime \prime} \rbrace$
 
-~~~lean
-def T3 : Prop := ForAllAutomorphismsWithValuation fun l _ _ g V => ∀ W, PreservesValuationSubring₂ V g → PreservesValuationSubring₂ W g → V.valuation l < 1 → W.valuation l < 1 → (∀ a ≠ 0, IsUnitAwayFrom…
-~~~
+The conclusion is
+
+$$
+\mathsf{A0R} \thinspace \alpha \thinspace \varphi \thinspace s \thinspace s^{\prime} \to \mathsf{A0R} \thinspace \alpha \thinspace \varphi \thinspace s \thinspace s^{\prime \prime} \to s^{\prime} = s^{\prime \prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fixingFieldRelation_right_unique
+    {s s' s''} :
+    A0R α φ s s' → A0R α φ s s'' → s' = s''
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LineAutomorphism<br/>Statements"]
+    m1["FixingField"]
+    m2["CharacterExtension"]
+    m3["GeometricIsomorphism"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Birational.LineAutomorphismStatements](LineAutomorphismStatements.lean) · [GeometricIsomorphism.FixingField](GeometricIsomorphism/FixingField.lean) · [RestrictedRamification.CharacterExtension](../RestrictedRamification/CharacterExtension.lean) · [Assembly.GeometricIsomorphism](Assembly/GeometricIsomorphism.lean)
 
 ## Subdirectories
 
@@ -81,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InfiniteGeometricImage | 1 | [GeometricIsomorphism/LocallyGeometric](GeometricIsomorphism/LocallyGeometric.lean) → [CyclotomicWeights/LocalOpenImage](../InfiniteGeometricImage/CyclotomicWeights/LocalOpenImage.lean) |
 | IrreducibleLayers | 1 | [PadicCurves/PadicEmbeddingValuation](PadicCurves/PadicEmbeddingValuation.lean) → [Assembly/InertialAutomorphisms](../IrreducibleLayers/InertiaAction/Assembly/InertialAutomorphisms.lean) |
 | LemmasTwo | 1 | [AlgebraicCurves/EmbeddingOpenMap](AlgebraicCurves/EmbeddingOpenMap.lean) → [Part24/Part03](../LemmasTwo/Part24/Part03.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [Global](Global.lean), imported by [Automorphy/G
 
 [FunctionalEquations/Global](Global.lean) → [GoodPrimes/Spherical](../GoodPrimes/Spherical.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Global.lean](Global.lean#L71) at line 71
+## Statement of `exists_hasRoots`
 
-~~~lean
-theorem norm_le_one (hn : 0 < n) (u : π.Unitary) (almost : ∀ᶠ v in cofinite, HasSatake v π (Z v)) (rh : ObeysRiemann Z)
-~~~
+In this directory, [FunctionalEquations.Phase](Phase.lean#L102) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnramifiedPrime.lean](UnramifiedPrime.lean#L76) at line 76
+- $\lbrace P : \mathbb{C} [ X ] \rbrace$
 
-~~~lean
-theorem terms_zeta (h : HasCompletion (fieldSums fun _ : Place E => {1})) (hp : p.Prime) (j : ℕ) :
-~~~
+- $( \mathsf{one} : P . \mathsf{eval} \thinspace 0 = 1 )$
+
+The conclusion is
+
+$$
+\exists Y , Y . \mathsf{card} \le P . \mathsf{natDegree} \land \mathsf{HasRoots} \thinspace P \thinspace Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_hasRoots
+    {P : ℂ[X]}
+    (one : P.eval 0 = 1) :
+    ∃ Y, Y.card ≤ P.natDegree ∧ HasRoots P Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["Phase"]
+    m2["FunctionalEquation"]
+    m3["Systems"]
+    m4["Gamma"]
+    m5["Local"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [FunctionalEquations.Phase](Phase.lean) · [EulerProductComparison.FunctionalEquation](../../../../Functoriality/SmallRank/LFunctions/EulerProductComparison/FunctionalEquation.lean) · [Completion.Systems](../Completion/Systems.lean) · [FunctionalEquations.Gamma](Gamma.lean) · [FunctionalEquations.Local](Local.lean)
 
 ## Files here
 
@@ -64,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Parameters | 2 | [FunctionalEquations/Gamma](Gamma.lean) → [Parameters/GodementJacquet](../Parameters/GodementJacquet.lean) |
 | Completion | 1 | [FunctionalEquations/Main](Main.lean) → [Completion/Bound](../Completion/Bound.lean) |
 | Descent | 1 | [FunctionalEquations/UnramifiedPrime](UnramifiedPrime.lean) → [Descent/Main](../Descent/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

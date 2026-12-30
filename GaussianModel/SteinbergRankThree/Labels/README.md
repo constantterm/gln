@@ -16,17 +16,45 @@ One exit from this directory is [AmbientField/Origin](AmbientField/Origin.lean),
 
 [AmbientField/Origin](AmbientField/Origin.lean) → [Models/MatrixModel](../../LanglandsGroup/Models/MatrixModel.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [AmbientField/Origin.lean](AmbientField/Origin.lean#L12) at line 12
+## Statement of `val_inj`
 
-~~~lean
-theorem exists_ground (W : AllFields .factorial L) [HasReadings L] (swaps : (Neutral : Class L).HasSwaps) {C} (charges : Theta.Marks.HasCharges L C) :
-~~~
+In this subtree, [Jets.Multiplication](Jets/Multiplication.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GroundFields.lean](GroundFields.lean#L50) at line 50
+- $\lbrace d \thinspace e : \mathsf{Jet} \thinspace P \thinspace n \rbrace$
 
-~~~lean
-theorem separating : HardSubspace₂.Separating (Neutral : Class S.L) := O.separating.stretch S.Λ
-~~~
+The conclusion is
+
+$$
+d . 1 = e . 1 \leftrightarrow d = e
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem val_inj
+    {d e : Jet P n} :
+    d.1 = e.1 ↔ d = e
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Jets"]
+    m1["Multiplication"]
+    m2["Pullback"]
+    m3["NormDetection"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Labels.Jets](Jets.lean) · [Jets.Multiplication](Jets/Multiplication.lean) · [Jets.Pullback](Jets/Pullback.lean) · [Jets.NormDetection](../Lamination/Dimension/Jets/NormDetection.lean)
 
 ## Subdirectories
 
@@ -77,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Lamination | 11 | [Jets/Multiplication](Jets/Multiplication.lean) → [Jets/NormDetection](../Lamination/Dimension/Jets/NormDetection.lean) |
 | Frames | 3 | [Leaves/HermiteGrid](Leaves/HermiteGrid.lean) → [Nodes/DiagonalCoefficients](../Frames/ThickPoints/Rotations/Nodes/DiagonalCoefficients.lean) |
 | LineBundles | 3 | [AmbientField/Origin](AmbientField/Origin.lean) → [Realisation/Main](../LineBundles/Isogeny/Realisation/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

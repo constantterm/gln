@@ -16,17 +16,59 @@ One exit from this directory is [FormCharacter](FormCharacter.lean), imported by
 
 [CappedQuotient/FormCharacter](FormCharacter.lean) → [Converse/SurfaceSystemIndependence](../../CompleteCurvesLocal/Converse/SurfaceSystemIndependence.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FormCharacter.lean](FormCharacter.lean#L31) at line 31
+## Statement of `open_avoid`
 
-~~~lean
-theorem eq_toZModPow_of_locallyConstant_of_eq_on_system {g n : ℕ} {α β : Fin g → F} {x : Fin n → F} (hM : MarkSys p α β x) {k : ℕ}
-~~~
+In this directory, [CappedQuotient.NormalClosure](NormalClosure.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L40) at line 40
+- $( K : \mathsf{Subgroup} \thinspace F )$
 
-~~~lean
-theorem cappingFromHodgeTateJets_holds : CappingFromHodgeTateJets p := by
-~~~
+- $[ K . \mathsf{Normal} ]$
+
+- $( \mathsf{hK} : \mathsf{IsClosed} \thinspace ( K : \mathsf{Set} \thinspace F ) )$
+
+- $( z : F )$
+
+- $( \mathsf{hz} : z \notin K )$
+
+The conclusion is
+
+$$
+\exists W : \mathsf{Subgroup} \thinspace F , \mathsf{IsOpen} \thinspace ( W : \mathsf{Set} \thinspace F ) \land W . \mathsf{Normal} \land K \le W \land z \notin W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem open_avoid
+    (K : Subgroup F)
+    [K.Normal]
+    (hK : IsClosed (K : Set F))
+    (z : F)
+    (hz : z ∉ K) :
+    ∃ W : Subgroup F, IsOpen (W : Set F) ∧ W.Normal ∧ K ≤ W ∧ z ∉ W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EquivariantQuotient.<br/>FillingCusps"]
+    m1["NormalClosure"]
+    m2["CappedQuotient.<br/>FillingCusps"]
+    m3["ProcyclicSubgroups"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[EquivariantQuotient.FillingCusps](../../GenusZeroAndOpenSubgroups/EquivariantQuotient/FillingCusps.lean) · [CappedQuotient.NormalClosure](NormalClosure.lean) · [CappedQuotient.FillingCusps](FillingCusps.lean) · [CappedGroup.ProcyclicSubgroups](../../TowersAndLogarithmicForms/CappedGroup/ProcyclicSubgroups.lean) · [CappedQuotient.Main](Main.lean)
 
 ## Files here
 
@@ -62,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [CappedQuotient/Main](Main.lean) → [Assembly/CocycleTwist](../Assembly/CocycleTwist.lean) |
 | CompleteCurvesLocal | 1 | [CappedQuotient/FormCharacter](FormCharacter.lean) → [Converse/SurfaceSystemIndependence](../../CompleteCurvesLocal/Converse/SurfaceSystemIndependence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

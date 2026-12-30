@@ -16,17 +16,46 @@ One exit from this directory is [Curve](Curve.lean), imported by [Local/Towers/M
 
 [BaseChange/Curve](Curve.lean) → [Towers/Main](../../Local/Towers/Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Curve.lean](Curve.lean#L73) at line 73
+## Statement of `htLE_filt`
 
-~~~lean
-theorem HasMarks.extension {s : Set ℝ} (h : G.HasMarks V s) (e : G.Extension G' φ) : G'.HasMarks (V.map φ) s :=
-~~~
+In this directory, [BaseChange.Filtration](Filtration.lean#L127) gives the following theorem. Section variables and instances remain in scope.
 
-From [Registers.lean](Registers.lean#L79) at line 79
+The conclusion is
 
-~~~lean
-@[simp] theorem point_info {α : Type} (Z : Ω → α) : e.point (Point.info G Z) = Point.info G' Z :=
-~~~
+$$
+\mathsf{HtLE} \thinspace ( b . \mathsf{filt} \thinspace x ) \thinspace h \leftrightarrow \mathsf{HtLE} \thinspace x \thinspace h
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem htLE_filt :
+    HtLE (b.filt x) h ↔ HtLE x h
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Slope"]
+    m1["Filtration"]
+    m2["BarycentreSum"]
+    m3["Defs"]
+    m4["Curve"]
+    m5["Registers"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[BaseChange.Slope](Slope.lean) · [BaseChange.Filtration](Filtration.lean) · [Pairing.BarycentreSum](../../Ground/Pairing/BarycentreSum.lean) · [Grading.Defs](../../Ground/Product/Grading/Defs.lean) · [BaseChange.Curve](Curve.lean) · [BaseChange.Registers](Registers.lean)
 
 ## Files here
 
@@ -61,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Local | 3 | [BaseChange/Curve](Curve.lean) → [Towers/Main](../../Local/Towers/Main.lean) |
 | FineMarks | 2 | [BaseChange/Curve](Curve.lean) → [Trace/SheetsExist](../../FineMarks/Trace/SheetsExist.lean) |
 | Windows | 1 | [BaseChange/Registers](Registers.lean) → [Windows/LimitsAndExtensions](../../Windows/LimitsAndExtensions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [ConstantCurves](ConstantCurves.lean), imported 
 
 [ContactBounds/ConstantCurves](ConstantCurves.lean) → [HarderNarasimhan/ContactInequalities](../ContactInequalities.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConstantCurves.lean](ConstantCurves.lean#L85) at line 85
+## Statement of `coord_zero_eq`
 
-~~~lean
-theorem generic_le_jet {g : Matrix (Fin 2) (Fin 2) K} (hg : g.det ≠ 0) {z : M.F} {r : ℝ}
-~~~
+In this directory, [ContactBounds.LeadingCoefficients](LeadingCoefficients.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteOrder.lean](FiniteOrder.lean#L47) at line 47
+- $( q : \mathbb{N} )$
 
-~~~lean
-theorem ContactBounds.sqrt_mul_sqrt (q : ℕ) (a b : ℝ) : √q * a * (√q * b) = q * (a * b) := by
-~~~
+The conclusion is
+
+$$
+\mathsf{coord} \thinspace K \thinspace ( q + 1 ) \thinspace 0 = \mathsf{coord} \thinspace K \thinspace 1 \thinspace 0 \cdot \mathsf{trunc} \thinspace K \thinspace 1 \thinspace ( q + 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coord_zero_eq
+    (q : ℕ) :
+    coord K (q + 1) 0 = coord K 1 0 * trunc K 1 (q + 1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SequenceLaws"]
+    m1["LeadingCoefficients"]
+    m2["ContactInequalities"]
+    m3["IntegerLabels"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ContactSequence.SequenceLaws](../ContactSequence/SequenceLaws.lean) · [ContactBounds.LeadingCoefficients](LeadingCoefficients.lean) · [HarderNarasimhan.ContactInequalities](../ContactInequalities.lean) · [HarderNarasimhan.IntegerLabels](../IntegerLabels.lean)
 
 ## Files here
 
@@ -57,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ContactInequalities.lean | 3 | [ContactBounds/ConstantCurves](ConstantCurves.lean) → [HarderNarasimhan/ContactInequalities](../ContactInequalities.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

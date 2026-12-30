@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [DegreeFour/Main](Main.lean) → [SenOperatorBound/DepthFour](../DepthFour.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `mul0_apply_s1`
 
-~~~lean
-theorem lengthFourPart_holds₂ (p : ℕ) [Fact p.Prime] : LengthFourPart p := by
-~~~
+In this directory, [DegreeFour.HomogeneousForms](HomogeneousForms.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EigenvectorProducts.lean](EigenvectorProducts.lean#L17) at line 17
+- $( x \thinspace y : \mathsf{W0} \thinspace R \thinspace 4 \to K )$
 
-~~~lean
-theorem fallingFactorialFour_tt_sub_four_mul0_eq_ev2_th3 (hGR : DerivationOnGradedPieces p) (hQL : FallingFactorialRaisesLength p) (Θ : W0 R 4 → W0 R 4 → ℂ_[p]) (hS : Str p Θ)
-~~~
+- $( i : \mathsf{Fin} \thinspace R )$
+
+The conclusion is
+
+$$
+\mathsf{truncMul} \thinspace x \thinspace y \thinspace ( \mathsf{s1} \thinspace i ) = x \thinspace \mathsf{emptyWord} \cdot y \thinspace ( \mathsf{s1} \thinspace i ) + x \thinspace ( \mathsf{s1} \thinspace i ) \cdot y \thinspace \mathsf{emptyWord}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mul0_apply_s1
+    (x y : W0 R 4 → K)
+    (i : Fin R) :
+    truncMul x y (s1 i) = x emptyWord * y (s1 i) + x (s1 i) * y emptyWord
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["HomogeneousForms"]
+    m2["Multiplication"]
+    m3["ProductValues"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SenOperatorBound.Defs](../Defs.lean) · [DegreeFour.HomogeneousForms](HomogeneousForms.lean) · [TruncatedSeries.Multiplication](../../CuspSections/TruncatedSeries/Multiplication.lean) · [DegreeFour.ProductValues](ProductValues.lean)
 
 ## Files here
 
@@ -56,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DepthFour.lean | 1 | [DegreeFour/Main](Main.lean) → [SenOperatorBound/DepthFour](../DepthFour.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

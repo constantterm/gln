@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CurveMo
 
 [TraceAlongCover/Main](Main.lean) → [CurveModels/Part03](../../Assembly/CurveModels/Part03.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `exists_bound_lt_one_of_fintype`
 
-~~~lean
-theorem trace_along_cover_of_split (hND : NoDefect₂) (h7 : M7) (hr : TCr) (h0 : M0) (h1 : M1) (h2 : M2) (h3 : M3) (hG0 : G0) (hL0 : L0)
-~~~
+In this directory, [TraceAlongCover.DivisorSum](DivisorSum.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PlaceComap.lean](PlaceComap.lean#L123) at line 123
+- $\lbrace \iota : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem fin_pole (M : GaussModel b F) (i : Fin M.n) : {W : HPlace κ (M.Fb i) | M.red i M.t ∉ W.1}.Finite :=
-~~~
+- $[ \mathsf{Fintype} \thinspace \iota ]$
+
+- $( f : \iota \to \mathbb{R} )$
+
+- $( \mathsf{hf} : \forall k , f \thinspace k \lt 1 )$
+
+The conclusion is
+
+$$
+\exists \delta \lt ( 1 : \mathbb{R} ) , 0 \le \delta \land \forall k , f \thinspace k \le \delta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_bound_lt_one_of_fintype
+    {ι : Type}
+    [Fintype ι]
+    (f : ι → ℝ)
+    (hf : ∀ k, f k < 1) :
+    ∃ δ < (1 : ℝ), 0 ≤ δ ∧ ∀ k, f k ≤ δ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlaceComap"]
+    m1["DivisorSum"]
+    m2["Gluing"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[TraceAlongCover.PlaceComap](PlaceComap.lean) · [TraceAlongCover.DivisorSum](DivisorSum.lean) · [TraceAlongCover.Gluing](Gluing.lean) · [BoundedDegreePoints.Main](../../Curves/BoundedDegreePoints/Main.lean)
 
 ## Files here
 
@@ -60,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 11 | [TraceAlongCover/DivisorSum](DivisorSum.lean) → [BoundedDegreePoints/Main](../../Curves/BoundedDegreePoints/Main.lean) |
 | Valuations | 2 | [TraceAlongCover/PlaceComap](PlaceComap.lean) → [GaussPointRestriction/FiniteFibresOfPlaces](../../Valuations/GaussPointRestriction/FiniteFibresOfPlaces.lean) |
 | Assembly | 1 | [TraceAlongCover/Main](Main.lean) → [CurveModels/Part03](../../Assembly/CurveModels/Part03.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

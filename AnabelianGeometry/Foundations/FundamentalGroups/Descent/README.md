@@ -16,17 +16,51 @@ One exit from this directory is [FiniteData](FiniteData.lean), imported by [Prof
 
 [Descent/FiniteData](FiniteData.lean) → [FrattiniSeries/Basic](../../ProfiniteGroups/FrattiniSeries/Basic.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteData.lean](FiniteData.lean#L7) at line 7
+## Statement of `labAt_none`
 
-~~~lean
-structure Dat (Q : Type) [Group Q] where
-~~~
+In this directory, [Descent.MarkedPlaces](MarkedPlaces.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrattiniImage.lean](FrattiniImage.lean#L73) at line 73
+- $\lbrace n \thinspace s : \mathbb{N} \rbrace$
 
-~~~lean
-theorem groupFrattiniSeries_map_surj {G G' : Type} [Group G] [Group G'] (l : ℕ) (f : G →* G')
-~~~
+- $( S : \mathsf{Fin} \thinspace n \to \mathsf{HPlace} \thinspace k \thinspace L )$
+
+- $( P : \mathsf{Fin} \thinspace s \to \mathsf{HPlace} \thinspace k \thinspace L )$
+
+The conclusion is
+
+$$
+\mathsf{labAt} \thinspace S \thinspace P \thinspace ( n + s ) = \mathsf{none}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem labAt_none
+    {n s : ℕ}
+    (S : Fin n → HPlace k L)
+    (P : Fin s → HPlace k L) :
+    labAt S P (n + s) = none
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["MarkedPlaces"]
+    m2["Points"]
+    m3["OpenFrattini"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Restriction.Statements](../Restriction/Statements.lean) · [Descent.MarkedPlaces](MarkedPlaces.lean) · [Descent.Points](Points.lean) · [InverseLimit.OpenFrattini](../InverseLimit/OpenFrattini.lean)
 
 ## Files here
 
@@ -69,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 3 | [Descent/Statements](Statements.lean) → [BackAndForthGluing/Defs](../../Families/BackAndForthGluing/Defs.lean) |
 | StabiliserMatching | 3 | [Descent/FrattiniImage](FrattiniImage.lean) → [StabiliserMatching/LevelPlaces](../StabiliserMatching/LevelPlaces.lean) |
 | FieldTheory | 2 | [Descent/FrattiniImage](FrattiniImage.lean) → [CountableModels/LayerCorrespondence](../../FieldTheory/CountableModels/LayerCorrespondence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

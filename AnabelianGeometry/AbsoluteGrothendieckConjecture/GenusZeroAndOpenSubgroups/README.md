@@ -16,17 +16,49 @@ One exit from this directory is [Restriction/Main](Restriction/Main.lean), impor
 
 [Restriction/Main](Restriction/Main.lean) → [Weights/ZeroOrOne](../ProPCurveGroup/Weights/ZeroOrOne.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Restriction/Main.lean](Restriction/Main.lean#L163) at line 163
+## Statement of `mem_cyc_conj_iff`
 
-~~~lean
-theorem restrictionToOpenSubgroup_holds₃ : RestrictionStatement p := by
-~~~
+In this subtree, [OpenSubgroupType.Main](OpenSubgroupType/Main.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OpenSubgroupType/Main.lean](OpenSubgroupType/Main.lean#L81) at line 81
+- $( t \thinspace c \thinspace d : F )$
 
-~~~lean
-theorem openSubgroupTypeWithCusps_of_singleRelation (hA : SingleRelationModP p) (hB : CuspidalFormNondegenerate p) (h3 : MarkedRelatorNormalForm p) : OpenSubgroupTypeWithCusps p := by
-~~~
+The conclusion is
+
+$$
+d \in \mathsf{Cyc} \thinspace ( t \cdot c \cdot t^{-1} ) \leftrightarrow t^{-1} \cdot d \cdot t \in \mathsf{Cyc} \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_cyc_conj_iff
+    (t c d : F) :
+    d ∈ Cyc (t * c * t⁻¹) ↔ t⁻¹ * d * t ∈ Cyc c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Restriction.Main"]
+    m1["OpenSubgroupType.Main"]
+    m2["CountInDouble"]
+    m3["Induction"]
+    m4["RestrictionAssembly"]
+    m5["ZeroOrOne"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Restriction.Main](Restriction/Main.lean) · [OpenSubgroupType.Main](OpenSubgroupType/Main.lean) · [FreeSystems.CountInDouble](FreeSystems/CountInDouble.lean) · [OpenSubgroupCusps.Induction](OpenSubgroupCusps/Induction.lean) · [GenusZeroAndOpenSubgroups.RestrictionAssembly](RestrictionAssembly.lean) · [Weights.ZeroOrOne](../ProPCurveGroup/Weights/ZeroOrOne.lean)
 
 ## Subdirectories
 
@@ -85,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DeterminantFactorization | 20 | [GenusZeroAndOpenSubgroups/Main](Main.lean) → [Periods/Integrality](../DeterminantFactorization/Periods/Integrality.lean) |
 | ProPTrees | 20 | [GenusZeroStructure/HomomorphismLift](GenusZeroStructure/HomomorphismLift.lean) → [VertexGroupAction/ConstantExponent](../ProPTrees/VertexGroupAction/ConstantExponent.lean) |
 | TowersAndLogarithmicForms | 19 | [EquivariantQuotient/FillingCusps](EquivariantQuotient/FillingCusps.lean) → [CappedGroup/ProcyclicSubgroups](../TowersAndLogarithmicForms/CappedGroup/ProcyclicSubgroups.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Cocycle](Cocycle.lean), imported by [Nullstelle
 
 [RoughLabels/Cocycle](Cocycle.lean) → [Hensel/Newton](../Hensel/Newton.lean) → … 5 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Cocycle.lean](Cocycle.lean#L87) at line 87
+## Statement of `le_iff`
 
-~~~lean
-theorem Tends.solves {v w : ∀ i, Label (K i) G} {u} (t : Λ.Tends (v ·) c) (t' : Λ.Tends (w ·) u) (x : ∀ i, (v i).IsCocycle S g)
-~~~
+In this directory, [RoughLabels.Basic](Basic.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L11) at line 11
+- $\lbrace X \rbrace$
 
-~~~lean
-structure SitedUltraproduct.Tends [TopologicalSpace T] (Λ : SitedUltraproduct 𝒰 K Ω) (v : ∀ i, Set T → (K i).Sub Unit) (u : Label Ω T) : Prop where
-~~~
+The conclusion is
+
+$$
+v \thinspace V \le X \leftrightarrow \forall t \in v . \mathsf{values} , t \in V \to v . \mathsf{part} \thinspace t \le X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_iff
+    {X} :
+    v V ≤ X ↔ ∀ t ∈ v.values, t ∈ V → v.part t ≤ X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdditiveFamilies"]
+    m1["Basic"]
+    m2["Factors"]
+    m3["Limit"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[RoughLabels.AdditiveFamilies](AdditiveFamilies.lean) · [RoughLabels.Basic](Basic.lean) · [RoughLabels.Factors](Factors.lean) · [RoughLabels.Limit](Limit.lean)
 
 ## Files here
 
@@ -60,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Hensel | 3 | [RoughLabels/Cocycle](Cocycle.lean) → [Hensel/Example](../Hensel/Example.lean) |
 | CocycleCorrection | 2 | [RoughLabels/Defs](Defs.lean) → [CocycleCorrection/Defs](../CocycleCorrection/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

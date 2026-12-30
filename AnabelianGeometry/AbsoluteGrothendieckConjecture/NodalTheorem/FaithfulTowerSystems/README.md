@@ -16,17 +16,50 @@ One exit from this directory is [GraphFixingElements](GraphFixingElements.lean),
 
 [FaithfulTowerSystems/GraphFixingElements](GraphFixingElements.lean) → [NodalTheorem/Theorems](../Theorems.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GraphFixingElements.lean](GraphFixingElements.lean#L57) at line 57
+## Statement of `mem_procyclic_conjNormal_iff_eq`
 
-~~~lean
-theorem graphFixingElements_statement : E1_Cut p := by
-~~~
+In this directory, [FaithfulTowerSystems.GraphFixingElements](GraphFixingElements.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GeneratorSystems.lean](GeneratorSystems.lean#L60) at line 60
+- $( a : E )$
 
-~~~lean
-theorem generatorSystem_of_faithfulTower (hC : ProfiniteSurfaceGroupLocal.Cur_Cut) (hT : TypeTheorem p) (D : Type) [Group D] [TopologicalSpace D]
-~~~
+- $( y \thinspace y^{\prime} : \pi . \mathsf{ker} )$
+
+The conclusion is
+
+$$
+( \forall d : \pi . \mathsf{ker} , d \in \mathsf{Cyc} \thinspace y \leftrightarrow \mathsf{MulAut} . \mathsf{conjNormal} \thinspace a \thinspace d \in \mathsf{Cyc} \thinspace y^{\prime} ) \leftrightarrow \mathsf{Cyc} \thinspace ( \mathsf{MulAut} . \mathsf{conjNormal} \thinspace a \thinspace y ) = \mathsf{Cyc} \thinspace y^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_procyclic_conjNormal_iff_eq
+    (a : E)
+    (y y' : π.ker) :
+    (∀ d : π.ker, d ∈ Cyc y ↔ MulAut.conjNormal a d ∈ Cyc y') ↔ Cyc (MulAut.conjNormal a y) = Cyc y'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FlagAction"]
+    m1["GraphFixingElements"]
+    m2["IntermediateStatements"]
+    m3["Theorems"]
+    m4["EdgelessGraphOfGroups"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[InducedIsomorphisms.FlagAction](../../NodalCurves/InducedIsomorphisms/FlagAction.lean) · [FaithfulTowerSystems.GraphFixingElements](GraphFixingElements.lean) · [NodalTheorem.IntermediateStatements](../IntermediateStatements.lean) · [NodalTheorem.Theorems](../Theorems.lean) · [EdgelessCase.EdgelessGraphOfGroups](../EdgelessCase/EdgelessGraphOfGroups.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EdgelessCase | 1 | [FaithfulTowerSystems/GraphFixingElements](GraphFixingElements.lean) → [EdgelessCase/EdgelessGraphOfGroups](../EdgelessCase/EdgelessGraphOfGroups.lean) |
 | GraphOfGroupsAssembly | 1 | [FaithfulTowerSystems/GeneratorSystems](GeneratorSystems.lean) → [GraphOfGroupsAssembly/TheoremFromChain](../GraphOfGroupsAssembly/TheoremFromChain.lean) |
 | Theorems.lean | 1 | [FaithfulTowerSystems/GraphFixingElements](GraphFixingElements.lean) → [NodalTheorem/Theorems](../Theorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

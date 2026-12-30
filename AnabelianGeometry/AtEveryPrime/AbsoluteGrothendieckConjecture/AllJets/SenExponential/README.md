@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [SenExponential/Main](Main.lean) → [AllJets/AuxiliaryTheorems](../AuxiliaryTheorems.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `hasDerivAt_padicLogLimit_one_atEveryPrime`
 
-~~~lean
-theorem senExponentialVectorsSpan_holds₂_atEveryPrime : SenExponentialVectorsSpanAtEveryPrime p := by
-~~~
+In this directory, [SenExponential.CyclotomicLogarithm](CyclotomicLogarithm.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeightZero.lean](WeightZero.lean#L16) at line 16
+- $( \mathsf{hp} : 2 \le p )$
 
-~~~lean
-theorem mem_span_senExponentialVectors_weight_zero_atEveryPrime (hp : 2 ≤ p) {H : Subgroup (padicInertiaSubgroup p)} (hH : IsOpen (H : Set (padicInertiaSubgroup p)))
-~~~
+The conclusion is
+
+$$
+\mathsf{HasDerivAt} \thinspace ( \mathsf{padicLogLimit} \thinspace p ) \thinspace 1 \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hasDerivAt_padicLogLimit_one_atEveryPrime
+    (hp : 2 ≤ p) :
+    HasDerivAt (padicLogLimit p) 1 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>AllJets.SenExponential.CyclotomicLogarithm"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>AllJets.SenExponential.CyclotomicLogarithm"]
+    m2["Logarithm"]
+    m3["TranslationProduct"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SenExponential.CyclotomicLogarithm](../../../../AbsoluteGrothendieckConjecture/AllJets/SenExponential/CyclotomicLogarithm.lean) · [SenExponential.CyclotomicLogarithm](CyclotomicLogarithm.lean) · [WeightZero.Logarithm](../../RankOneSenTheory/AbelRelation/TorsionValues/WeightZero/Logarithm.lean) · [SenExponential.TranslationProduct](TranslationProduct.lean)
 
 ## Files here
 
@@ -58,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AuxiliaryTheorems.lean | 1 | [SenExponential/Main](Main.lean) → [AllJets/AuxiliaryTheorems](../AuxiliaryTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

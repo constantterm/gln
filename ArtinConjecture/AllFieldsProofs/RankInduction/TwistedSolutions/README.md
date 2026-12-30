@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [RankInduction/Li
 
 [TwistedSolutions/Main](Main.lean) → [Linking/Statements](../Linking/Statements.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L78) at line 78
+## Statement of `twChartBy_one`
 
-~~~lean
-theorem src_le' (C : Cut n) (S : D.K.Lev) (X : Finset D.K.Prime) [IsCNL (Tgt O D n ⧸ tgtIdeal O D C S X)] :
-~~~
+In this directory, [TwistedSolutions.Coordinates](Coordinates.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Twist.lean](Twist.lean#L119) at line 119
+- $( \eta : \mathsf{Fin} \thinspace ( m + 1 ) \to R )$
 
-~~~lean
-theorem isSol_twBy {P : Sol F m B} {Q : Sol F 0 B} (hP : IsSol S P) (hQ : IsSol S Q) (hδ : ∀ v g, Q.δ v g 0 = 1)
-~~~
+The conclusion is
+
+$$
+\mathsf{twChartBy} \thinspace 1 \thinspace 1 \thinspace \eta = \eta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem twChartBy_one
+    (η : Fin (m + 1) → R) :
+    twChartBy 1 1 η = η
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Coordinates"]
+    m2["Main"]
+    m3["Statements"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+```
+
+[Linking.Defs](../Linking/Defs.lean) · [TwistedSolutions.Coordinates](Coordinates.lean) · [TwistedSolutions.Main](Main.lean) · [Linking.Statements](../Linking/Statements.lean)
 
 ## Files here
 
@@ -53,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Linking | 1 | [TwistedSolutions/Main](Main.lean) → [Linking/Statements](../Linking/Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

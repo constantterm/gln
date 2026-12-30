@@ -16,17 +16,47 @@ One exit from this directory is [SmoothFamilies](SmoothFamilies.lean), imported 
 
 [JetSections/SmoothFamilies](SmoothFamilies.lean) → [Smooth/WeakFrameOfCramer](../../Preliminaries/Smooth/WeakFrameOfCramer.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SmoothFamilies.lean](SmoothFamilies.lean#L202) at line 202
+## Statement of `carry_zero_left`
 
-~~~lean
-theorem eval₂_polynomial [Fintype σ] (y : R →+* A) (t : σ → A) (β : Fin r → J)
-~~~
+In this directory, [JetSections.Jet](Jet.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Atlas.lean](Atlas.lean#L10) at line 10
+- $( b : K )$
 
-~~~lean
-structure Setting (k : Type) [Field k] where
-~~~
+The conclusion is
+
+$$
+\mathsf{carry} \thinspace p \thinspace 0 \thinspace b = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem carry_zero_left
+    (b : K) :
+    carry p 0 b = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Jet"]
+    m1["SmoothFamilies"]
+    m2["Algebra"]
+    m3["JetLifts"]
+    m4["WeakFrameOfCramer"]
+    m0 --> m1
+    m0 --> m2
+    m2 --> m3
+    m1 --> m4
+```
+
+[JetSections.Jet](Jet.lean) · [JetSections.SmoothFamilies](SmoothFamilies.lean) · [JetSections.Algebra](Algebra.lean) · [JetSections.JetLifts](JetLifts.lean) · [Smooth.WeakFrameOfCramer](../../Preliminaries/Smooth/WeakFrameOfCramer.lean)
 
 ## Files here
 
@@ -50,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Atlas | 1 | [JetSections/Atlas](Atlas.lean) → [Atlas/Defs](../Atlas/Defs.lean) |
 | Preliminaries | 1 | [JetSections/SmoothFamilies](SmoothFamilies.lean) → [Smooth/WeakFrameOfCramer](../../Preliminaries/Smooth/WeakFrameOfCramer.lean) |
 | ThetaCone | 1 | [JetSections/SmoothFamilies](SmoothFamilies.lean) → [ThetaCone/Defs](../ThetaCone/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

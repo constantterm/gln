@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [DensityOnePlaces
 
 [Twist/Main](Main.lean) → [Gluing/UnitPowersOfBasis](../Gluing/UnitPowersOfBasis.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L85) at line 85
+## Statement of `twist_by_closedCyclicGroup`
 
-~~~lean
-theorem twist_by_closedCyclicGroup : TwistByClosedCyclicGroup l := fun _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ h1 h2 h3 h4 h5 h6 =>
-~~~
+In this directory, [Twist.Main](Main.lean#L85) gives the following theorem. Section variables and instances remain in scope.
 
-From [RootsOfUnityChange.lean](RootsOfUnityChange.lean#L53) at line 53
+Here $\mathbf{N1}$ denotes `TwistByClosedCyclicGroup`.
 
-~~~lean
-theorem tw_core {K : Type} [Field K] [CharZero K] {Ω : Type} [Field Ω] [Algebra K Ω] [Algebra (RatFunc K) Ω]
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace l
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem twist_by_closedCyclicGroup :
+    TwistByClosedCyclicGroup l
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RootsOfUnityChange"]
+    m1["Main"]
+    m2["AdicPowers"]
+    m3["UnitPowersOfBasis"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Twist.RootsOfUnityChange](RootsOfUnityChange.lean) · [Twist.Main](Main.lean) · [NormalisedAutomorphisms.AdicPowers](../../GenusZeroGluing/NormalisedAutomorphisms/AdicPowers.lean) · [Gluing.UnitPowersOfBasis](../Gluing/UnitPowersOfBasis.lean)
 
 ## Files here
 
@@ -53,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Gluing | 1 | [Twist/Main](Main.lean) → [Gluing/UnitPowersOfBasis](../Gluing/UnitPowersOfBasis.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

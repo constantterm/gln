@@ -16,17 +16,45 @@ One exit from this directory is [PointwiseCalculus](PointwiseCalculus.lean), imp
 
 [ThetaAsymptotics/PointwiseCalculus](PointwiseCalculus.lean) → [SiegelEffective/EffectiveBound](../EffectiveBound.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [PointwiseCalculus.lean](PointwiseCalculus.lean#L161) at line 161
+## Statement of `nn_real`
 
-~~~lean
-theorem tm_of_gaussianMomentCalculus (mom : GaussianMomentCalculus) : TM := fun g _ _ _ _ => ⟨fun z _ _ => PointwiseAnalyticBound.const z, fun i j _ hv => pointwiseBound_sym hv i j,
-~~~
+In this directory, [ThetaAsymptotics.PointwiseCalculus](PointwiseCalculus.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LeadingTerm.lean](LeadingTerm.lean#L123) at line 123
+- $( g : \mathbb{N} )$
 
-~~~lean
-theorem theta_leading_term_dominates : GaussianTailEstimate := by
-~~~
+The conclusion is
+
+$$
+( 65536 : \mathbb{R} ) \le \mathsf{nn} \thinspace g \land ( 2 \cdot g : \mathbb{R} ) \le \mathsf{nn} \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nn_real
+    (g : ℕ) :
+    (65536 : ℝ) ≤ nn g ∧ (2 * g : ℝ) ≤ nn g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ThetaStatements"]
+    m1["PointwiseCalculus"]
+    m2["LeadingTerm"]
+    m3["EffectiveBound"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[SiegelEffective.ThetaStatements](../ThetaStatements.lean) · [ThetaAsymptotics.PointwiseCalculus](PointwiseCalculus.lean) · [ThetaAsymptotics.LeadingTerm](LeadingTerm.lean) · [SiegelEffective.EffectiveBound](../EffectiveBound.lean)
 
 ## Files here
 
@@ -53,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EffectiveBound.lean | 2 | [ThetaAsymptotics/LeadingTerm](LeadingTerm.lean) → [SiegelEffective/EffectiveBound](../EffectiveBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

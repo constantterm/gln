@@ -16,17 +16,53 @@ One exit from this directory is [SliceClosedSets](SliceClosedSets.lean), importe
 
 [AndrePinkZannier/SliceClosedSets](SliceClosedSets.lean) → [UniformBounds/RelativeMain](../RelativeMain.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [SliceClosedSets.lean](SliceClosedSets.lean#L22) at line 22
+## Statement of `mem_anti_iff`
 
-~~~lean
-theorem AndrePinkZannierTheory.P.ord (emb : AndrePinkZannierTheory.BlockSumEmbedding) : AndrePinkZannierTheory.SliceOrderCorrespondence := by
-~~~
+In this directory, [AndrePinkZannier.TraceMinima](TraceMinima.lean#L172) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BlockSumDegree.lean](BlockSumDegree.lean#L8) at line 8
+- $\lbrace g : \mathbb{N} \rbrace$
 
-~~~lean
-theorem P.blockSum_degree_bound : BDG := by
-~~~
+- $\lbrace \tau : \mathsf{Pt} \thinspace g \rbrace$
+
+- $\lbrace Y : \mathsf{Mat} \thinspace g \thinspace \mathbb{R} \rbrace$
+
+The conclusion is
+
+$$
+Y \in \mathsf{anti} \thinspace \tau \leftrightarrow \mathsf{cx} \thinspace \tau \cdot Y + Y \cdot \mathsf{cx} \thinspace \tau = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_anti_iff
+    {g : ℕ}
+    {τ : Pt g}
+    {Y : Mat g ℝ} :
+    Y ∈ anti τ ↔ cx τ * Y + Y * cx τ = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ComplexStructure"]
+    m1["TraceMinima"]
+    m2["RationalSubspaces"]
+    m3["SpecialDomains"]
+    m4["RationalElementDensity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[WeaklySpecial.ComplexStructure](../../../ZilberPink/Siegel/WeaklySpecial/ComplexStructure.lean) · [AndrePinkZannier.TraceMinima](TraceMinima.lean) · [WeaklySpecial.RationalSubspaces](../../../ZilberPink/Siegel/WeaklySpecial/RationalSubspaces.lean) · [WeaklySpecial.SpecialDomains](../../../ZilberPink/Siegel/WeaklySpecial/SpecialDomains.lean) · [AndrePinkZannier.RationalElementDensity](RationalElementDensity.lean)
 
 ## Subdirectories
 
@@ -103,5 +139,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RelativeMain.lean | 39 | [AndrePinkZannier/BlockSumDegree](BlockSumDegree.lean) → [UniformBounds/RelativeMain](../RelativeMain.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,57 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CurveMo
 
 [ModelCharts/Main](Main.lean) → [CurveModels/Part04](../../Assembly/CurveModels/Part04.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `legendre_equation_iff`
 
-~~~lean
-theorem goodChart_of_statements (hSR : SR) (h0 : M0) (h1 : M1) (h2 : M2) (h3 : M3) (h5 : M5) (h6 : M6)
-~~~
+In this directory, [ModelCharts.TermwiseTraces](TermwiseTraces.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SpecialFibreReduction.lean](SpecialFibreReduction.lean#L57) at line 57
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem specialFibreParamValues_holds (h2 : M2) : SpecialFibreParamValues := by
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $( a \thinspace X \thinspace Y : K )$
+
+Here $\mathbf{N1}$ denotes `LegendreAffineCurve`.
+
+The conclusion is
+
+$$
+( \mathbf{N1} \thinspace a ) . \mathsf{Equation} \thinspace X \thinspace Y \leftrightarrow Y \cdot Y = X \cdot ( X - 1 ) \cdot ( X - a )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem legendre_equation_iff
+    {K : Type}
+    [Field K]
+    (a X Y : K) :
+    (LegendreAffineCurve a).Equation X Y ↔ Y * Y = X * (X - 1) * (X - a)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CommonPower"]
+    m1["TermwiseTraces"]
+    m2["SameResidue"]
+    m3["Part01"]
+    m4["Reduction"]
+    m5["NormOne"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ModelCharts.CommonPower](CommonPower.lean) · [ModelCharts.TermwiseTraces](TermwiseTraces.lean) · [ModelCharts.SameResidue](SameResidue.lean) · [ChordFunctionClass.Part01](../../EllipticCurves/ChordFunctionClass/Part01.lean) · [ModelCharts.Reduction](Reduction.lean) · [ModelCharts.NormOne](NormOne.lean)
 
 ## Files here
 
@@ -87,5 +127,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EllipticCurves | 2 | [ModelCharts/FinitePointsReduction](FinitePointsReduction.lean) → [GluedLifts/Main](../../EllipticCurves/GluedLifts/Main.lean) |
 | Assembly | 1 | [ModelCharts/Main](Main.lean) → [CurveModels/Part04](../../Assembly/CurveModels/Part04.lean) |
 | ChartChange | 1 | [ModelCharts/SpecialFibreReduction](SpecialFibreReduction.lean) → [ChartChange/Part02](../ChartChange/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

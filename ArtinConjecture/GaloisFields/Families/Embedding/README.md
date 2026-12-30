@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [Embedding/Main](Main.lean) → [Assembly/FixedPrimesPreliminaries](../../../SolubleLayers/LinearMethod/Assembly/FixedPrimesPreliminaries.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L4) at line 4
+## Statement of `ArtinGalois.Fam.cohomologyEmbeddingOfParts_holds`
 
-~~~lean
-theorem ArtinGalois.Fam.cohomologyEmbeddingOfParts_holds : ArtinGalois.Fam.CohomologyEmbeddingOfParts := by
-~~~
+In this directory, [Embedding.Main](Main.lean#L4) gives the following theorem. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L103) at line 103
+Here $\mathbf{N1}$ denotes `CohomologyEmbeddingOfParts`.
 
-~~~lean
-theorem ArtinGalois.Fam.cohomologyEmbeddingOfPinned_holds : ArtinGalois.Fam.CohomologyEmbeddingOfPinned := by
-~~~
+The conclusion is
+
+$$
+\mathsf{ArtinGalois} . \mathsf{Fam} . \mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ArtinGalois.Fam.cohomologyEmbeddingOfParts_holds :
+    ArtinGalois.Fam.CohomologyEmbeddingOfParts
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["Main"]
+    m2["FixedPrimesPreliminaries"]
+    m3["FixedPrimes"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Embedding.Part01](Part01.lean) · [Embedding.Main](Main.lean) · [Assembly.FixedPrimesPreliminaries](../../../SolubleLayers/LinearMethod/Assembly/FixedPrimesPreliminaries.lean) · [Assembly.FixedPrimes](../../../SolubleLayers/Complements/LinearMethod/Assembly/FixedPrimes.lean)
 
 ## Files here
 
@@ -55,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 2 | [Embedding/Part02](Part02.lean) → [Lattices/Embedding](../../../SolubleLayers/LinearMethod/Lattices/Embedding.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

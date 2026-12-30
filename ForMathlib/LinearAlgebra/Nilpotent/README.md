@@ -16,17 +16,49 @@ One exit from this directory is [Basic](Basic.lean), imported by [Traces/Galois/
 
 [Nilpotent/Basic](Basic.lean) → [Galois/UnipotentFiniteImage](../../../Reciprocity/FontaineMazur/Traces/Galois/UnipotentFiniteImage.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L48) at line 48
+## Statement of `det_one_add_of_isNilpotent`
 
-~~~lean
-theorem pow_eq_zero_of_isNilpotent_of_card_le (hM : IsNilpotent M) {k : ℕ}
-~~~
+In this directory, [Nilpotent.Basic](Basic.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MatrixExponential.lean](MatrixExponential.lean#L87) at line 87
+- $( \mathsf{hM} : \mathsf{IsNilpotent} \thinspace M )$
 
-~~~lean
-theorem exp_mul_map_eq_map_exp_mulVec_mul (f : (ι → 𝕜) →ₗ[𝕜] Matrix κ κ 𝕜) {B : Matrix κ κ 𝕜}
-~~~
+The conclusion is
+
+$$
+( 1 + M ) . \mathsf{det} = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem det_one_add_of_isNilpotent
+    (hM : IsNilpotent M) :
+    (1 + M).det = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Complex"]
+    m1["Basic"]
+    m2["Eigenvalue"]
+    m3["Series"]
+    m4["UnipotentFiniteImage"]
+    m5["Average"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Automorphism.Complex](../../Field/Automorphism/Complex.lean) · [Nilpotent.Basic](Basic.lean) · [Spectrum.Eigenvalue](../Spectrum/Eigenvalue.lean) · [Nilpotent.Series](Series.lean) · [Galois.UnipotentFiniteImage](../../../Reciprocity/FontaineMazur/Traces/Galois/UnipotentFiniteImage.lean) · [Means.Average](../../../Reciprocity/FontaineMazur/Character/Means/Average.lean)
 
 ## Files here
 
@@ -57,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Spectrum | 3 | [Nilpotent/Basic](Basic.lean) → [Spectrum/MinimalDegree](../Spectrum/MinimalDegree.lean) |
 | Reciprocity | 2 | [Nilpotent/Basic](Basic.lean) → [Galois/UnipotentFiniteImage](../../../Reciprocity/FontaineMazur/Traces/Galois/UnipotentFiniteImage.lean) |
 | SmallEntries | 1 | [Nilpotent/MatrixExponential](MatrixExponential.lean) → [SmallEntries/EntryBound](../SmallEntries/EntryBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

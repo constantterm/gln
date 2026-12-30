@@ -16,11 +16,54 @@ One exit from this directory is [Part01](Part01.lean), imported by [ThetaFunctio
 
 [Parts/Part01](Part01.lean) → [Assembly/Homomorphisms](../Assembly/Homomorphisms.lean) → … 10 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L16) at line 16
+## Statement of `extFun_id`
 
-~~~lean
-def Pro {ι : Type} (x y : ι → ℂ) : Prop := ∃ c : ℂ, c ≠ 0 ∧ x = c • y
-~~~
+In a related module on the import path, [GeometricPoints.BaseChangeMorphism](../GeometricPoints/BaseChangeMorphism.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( h : \mathsf{IsAlg} \thinspace \varphi )$
+
+- $( P : \mathsf{Geo} \thinspace A )$
+
+Here $\mathbf{N1}$ denotes `id_comp_algebraMap`.
+
+The conclusion is
+
+$$
+\mathsf{extFun} \thinspace h \thinspace ( \mathsf{RingHom} . \mathsf{id} \thinspace \mathsf{Qb} ) \thinspace ( \mathbf{N1} \thinspace K ) \thinspace ( \mathbf{N1} \thinspace F ) \thinspace P = \varphi \thinspace P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem extFun_id
+    (h : IsAlg φ)
+    (P : Geo A) :
+    extFun h (RingHom.id Qb) (id_comp_algebraMap K) (id_comp_algebraMap F) P = φ P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BaseChangeMorphism"]
+    m1["Part01"]
+    m2["Primes"]
+    m3["Defs"]
+    m4["Lemmas"]
+    m5["Homomorphisms"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m4 --> m1
+    m1 --> m5
+```
+
+[GeometricPoints.BaseChangeMorphism](../GeometricPoints/BaseChangeMorphism.lean) · [Parts.Part01](Part01.lean) · [Computability.Primes](../Computability/Primes.lean) · [GeometricPoints.Defs](../GeometricPoints/Defs.lean) · [Assembly.Lemmas](../Assembly/Lemmas.lean) · [Assembly.Homomorphisms](../Assembly/Homomorphisms.lean)
 
 ## Files here
 
@@ -50,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [Parts/Part01](Part01.lean) → [Assembly/Homomorphisms](../Assembly/Homomorphisms.lean) |
 | TorusEmbedding | 1 | [Parts/Part01](Part01.lean) → [TorusEmbedding/Defs](../TorusEmbedding/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

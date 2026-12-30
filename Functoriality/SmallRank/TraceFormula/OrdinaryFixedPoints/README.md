@@ -16,17 +16,47 @@ One exit from this directory is [TwistedInvolution](TwistedInvolution.lean), imp
 
 [OrdinaryFixedPoints/TwistedInvolution](TwistedInvolution.lean) → [TensorProduct/FromCohomology](../../Assembly/TensorProduct/FromCohomology.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TwistedInvolution.lean](TwistedInvolution.lean#L1362) at line 1362
+## Statement of `Inc.isUni_ι`
 
-~~~lean
-theorem galoisRepWeightZeroUnitary_of_parahoricToSpherical (cn : ParahoricToSphericalLevelPos) (ex : ExtensionToSimilitudeGroup) (hc : HasCoh) (hs : ShVar) : GaloisRepWeightZeroUnitary :=
-~~~
+In this directory, [OrdinaryFixedPoints.ParabolicSubgroup](ParabolicSubgroup.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DefiniteGroupStatements.lean](DefiniteGroupStatements.lean#L1561) at line 1561
+- $\lbrace g : \mathsf{GLw} \thinspace w \thinspace N \rbrace$
 
-~~~lean
-theorem trCnt : TrCnt := by
-~~~
+The conclusion is
+
+$$
+\mathsf{IsUni} \thinspace \psi \thinspace ( J . \iota \thinspace g ) \leftrightarrow \mathsf{Uni} \thinspace g . \mathsf{val}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Inc.isUni_ι
+    {g : GLw w N} :
+    IsUni ψ (J.ι g) ↔ Uni g.val
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HeckeFunctionLevel"]
+    m1["ParabolicSubgroup"]
+    m2["NonOrdinaryVanishing"]
+    m3["ConstantTerm"]
+    m4["OrdinaryFixedPoints"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[OrdinaryFixedPoints.HeckeFunctionLevel](HeckeFunctionLevel.lean) · [OrdinaryFixedPoints.ParabolicSubgroup](ParabolicSubgroup.lean) · [OrdinaryFixedPoints.NonOrdinaryVanishing](NonOrdinaryVanishing.lean) · [TwistedShimuraVariety.ConstantTerm](../../ModuliSpaces/TwistedShimuraVariety/ConstantTerm.lean) · [TwistedShimuraVariety.OrdinaryFixedPoints](../../ModuliSpaces/TwistedShimuraVariety/OrdinaryFixedPoints.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [OrdinaryFixedPoints/TwistedInvolution](TwistedInvolution.lean) → [TensorProduct/FromCohomology](../../Assembly/TensorProduct/FromCohomology.lean) |
 | QuaternionComparison | 2 | [OrdinaryFixedPoints/DefiniteGroupStatements](DefiniteGroupStatements.lean) → [QuaternionComparison/AdelicConjugacy](../QuaternionComparison/AdelicConjugacy.lean) |
 | SlopeMatrices | 2 | [OrdinaryFixedPoints/DefiniteGroupStatements](DefiniteGroupStatements.lean) → [SlopeMatrices/DominantRoot](../SlopeMatrices/DominantRoot.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

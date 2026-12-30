@@ -16,17 +16,49 @@ One exit from this directory is [ConjugateTheta](ConjugateTheta.lean), imported 
 
 [ConjugateTorus/ConjugateTheta](ConjugateTheta.lean) → [PrincipalTorus/ModelOnTorus](../PrincipalTorus/ModelOnTorus.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ConjugateTheta.lean](ConjugateTheta.lean#L115) at line 115
+## Statement of `ex_two_mul_eq_one_iff_real`
 
-~~~lean
-theorem algebraicThetaWithGaloisLaw_of_continuous {c E θ} {Φ : Gal M →* AddMonoid.End (RationalVectorPair (Fin g) ⧸ IntegralVectors₂ (Fin g))} (h : ComplexPlaceModel e Ω c E θ)
-~~~
+In this directory, [ConjugateTorus.LevelLaw](LevelLaw.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AbelianVariety.lean](AbelianVariety.lean#L40) at line 40
+- $\lbrace t : \mathbb{R} \rbrace$
 
-~~~lean
-theorem TorusGaloisAction.lc [NumberField M] {j : V (Fin g) →+ A} {φ : Five.Fix (e '' M) →* Module.End ℤ A}
-~~~
+The conclusion is
+
+$$
+\mathsf{ex} \thinspace ( 2 \cdot t ) = 1 \leftrightarrow \exists k : \mathbb{Z} , t = k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex_two_mul_eq_one_iff_real
+    {t : ℝ} :
+    ex (2 * t) = 1 ↔ ∃ k : ℤ, t = k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["LevelLaw"]
+    m2["QuadraticFactor"]
+    m3["Uniformization"]
+    m4["ConjugateTheta"]
+    m5["All"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ConjugateTorus.Lemmas](Lemmas.lean) · [ConjugateTorus.LevelLaw](LevelLaw.lean) · [ConjugateTorus.QuadraticFactor](QuadraticFactor.lean) · [ConjugateTorus.Uniformization](Uniformization.lean) · [ConjugateTorus.ConjugateTheta](ConjugateTheta.lean) · [Assembly.All](../Assembly/All.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Uniformization | 7 | [ConjugateTorus/Defs](Defs.lean) → [Uniformization/ComplexTorus](../Uniformization/ComplexTorus.lean) |
 | PrincipalTorus | 2 | [ConjugateTorus/AbelianVariety](AbelianVariety.lean) → [PrincipalTorus/ModelOnTorus](../PrincipalTorus/ModelOnTorus.lean) |
 | ThetaModel | 1 | [ConjugateTorus/ConjugateTheta](ConjugateTheta.lean) → [ThetaModel/Reindexing](../ThetaModel/Reindexing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

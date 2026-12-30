@@ -16,11 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [CuspSection/Main](Main.lean) → [ProPIsomorphisms/Deductions](../Deductions.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `exists_cusp_section_open_subgroup`
 
-~~~lean
-theorem exists_cusp_section_open_subgroup (h : ProPCurveIsomorphisms.In p) : CuspSectionOpenSubgroup p := by
-~~~
+In this directory, [CuspSection.Main](Main.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( h : \mathbf{N1} . \mathsf{In} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `ProPCurveIsomorphisms`, $\mathbf{N2}$ denotes `CuspSectionOpenSubgroup`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_cusp_section_open_subgroup
+    (h : ProPCurveIsomorphisms.In p) :
+    CuspSectionOpenSubgroup p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Existence"]
+    m1["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.ProPIsomorphisms.CuspSection.Main"]
+    m2["IntermediateStatements"]
+    m3["Deductions"]
+    m4["AtEveryPrime.AbsoluteGrothendieck<br/>Conjecture.ProPIsomorphisms.CuspSection.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Assembly.Existence](../../ProPCurveGroup/Assembly/Existence.lean) · [CuspSection.Main](Main.lean) · [ProPIsomorphisms.IntermediateStatements](../IntermediateStatements.lean) · [ProPIsomorphisms.Deductions](../Deductions.lean) · [CuspSection.Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ProPIsomorphisms/CuspSection/Main.lean)
 
 ## Files here
 
@@ -47,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 1 | [CuspSection/Main](Main.lean) → [CuspSection/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ProPIsomorphisms/CuspSection/Main.lean) |
 | Deductions.lean | 1 | [CuspSection/Main](Main.lean) → [ProPIsomorphisms/Deductions](../Deductions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

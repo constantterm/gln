@@ -16,17 +16,47 @@ One exit from this directory is [PowerSeriesLift/TateBound](PowerSeriesLift/Tate
 
 [PowerSeriesLift/TateBound](PowerSeriesLift/TateBound.lean) → [TwistedCohomology/TwistedInvariants](../../GaussFieldsAbelConverse/TwistedCohomology/TwistedInvariants.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PowerSeriesLift/TateBound.lean](PowerSeriesLift/TateBound.lean#L26) at line 26
+## Statement of `twistEuler_one`
 
-~~~lean
-theorem tate_bound_cyclotomic_twist_of_ne_zero (hp3 : 3 ≤ p) {w : ℤ} (hw : w ≠ 0) (U : Subgroup (padicInertiaSubgroup p))
-~~~
+In this subtree, [Instances.DiagonalAction](Instances/DiagonalAction.lean#L102) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Instances/CoboundaryData.lean](Instances/CoboundaryData.lean#L377) at line 377
+- $( w : \mathbb{Z} )$
 
-~~~lean
-theorem coboundary_data_y : coboundaryDataY := by
-~~~
+The conclusion is
+
+$$
+\mathsf{twistEuler} \thinspace p \thinspace w \thinspace 1 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem twistEuler_one
+    (w : ℤ) :
+    twistEuler p w 1 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["DiagonalAction"]
+    m2["BinomialSeries"]
+    m3["Main"]
+    m4["CoboundaryData"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TwoTateTwists.Statement](Statement.lean) · [Instances.DiagonalAction](Instances/DiagonalAction.lean) · [MultiplicativeLeafOperator.BinomialSeries](../../SingleWeightOne/MultiplicativeLeafOperator/BinomialSeries.lean) · [LeafBundle.Main](../../SenModuleBundle/LeafBundle/Main.lean) · [Instances.CoboundaryData](Instances/CoboundaryData.lean)
 
 ## Subdirectories
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConstantClasses | 1 | [TateAlgebraModules/IdempotentImageFree](TateAlgebraModules/IdempotentImageFree.lean) → [TwoVariableSeries/TateAlgebraIdeals](../../ConstantClasses/TwoVariableSeries/TateAlgebraIdeals.lean) |
 | GaussFieldsAbelConverse | 1 | [PowerSeriesLift/TateBound](PowerSeriesLift/TateBound.lean) → [TwistedCohomology/TwistedInvariants](../../GaussFieldsAbelConverse/TwistedCohomology/TwistedInvariants.lean) |
 | LeafConnection | 1 | [PowerSeriesLift/RootOfUnityPoints](PowerSeriesLift/RootOfUnityPoints.lean) → [GaussFieldGalois/MovedElements](../../LeafConnection/GaussFieldGalois/MovedElements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

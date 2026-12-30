@@ -16,17 +16,55 @@ One exit from this directory is [ContinuousModels](ContinuousModels.lean), impor
 
 [Rigidity/ContinuousModels](ContinuousModels.lean) → [LinearMethod/MainTheorems](../../../SolubleLayers/LinearMethod/MainTheorems.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ContinuousModels.lean](ContinuousModels.lean#L23) at line 23
+## Statement of `nfLe`
 
-~~~lean
-structure IsContinuousTameTypeDeformation (E : Cf p) (A : Type) [CommRing A] [IsLocalRing A] [Algebra E A] (δ s : Qb) (F : Fld) {ι : Type} (Q : ℕ → FrobeniusTameData ι)
-~~~
+In this directory, [Rigidity.PointExistence](PointExistence.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConditionalHypotheses.lean](ConditionalHypotheses.lean#L19) at line 19
+- $\lbrace A \thinspace B : \mathsf{DworkFamily} . \mathsf{St} . \mathsf{Fld} \rbrace$
 
-~~~lean
-def Emb {p : ℕ} [Fact p.Prime] {d1 : I1} {d2 : I2 d1} (d3 : I3 p d1 d2) : Prop := ∀ x, ArtinSoluble.Qb.toC x = d3.ι (d3.j x)
-~~~
+- $[ \mathsf{NumberField} \thinspace B ]$
+
+- $( h : A \le B )$
+
+The conclusion is
+
+$$
+\mathsf{NumberField} \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nfLe
+    {A B : DworkFamily.St.Fld}
+    [NumberField B]
+    (h : A ≤ B) :
+    NumberField A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConditionalHypotheses"]
+    m1["PointExistence"]
+    m2["CrystallineLiftingRings"]
+    m3["Statements"]
+    m4["CompletedRing"]
+    m5["FrobeniusRoots"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Rigidity.ConditionalHypotheses](ConditionalHypotheses.lean) · [Rigidity.PointExistence](PointExistence.lean) · [GaloisDeformations.CrystallineLiftingRings](../GaloisDeformations/CrystallineLiftingRings.lean) · [CyclicExtension.Statements](../../Families/CyclicExtension/Statements.lean) · [Rigidity.CompletedRing](CompletedRing.lean) · [Rigidity.FrobeniusRoots](FrobeniusRoots.lean)
 
 ## Files here
 
@@ -75,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisCohomology | 7 | [Rigidity/ContinuityTransfer](ContinuityTransfer.lean) → [LevelCocycles/ContinuousUltralimit](../../GaloisCohomology/LevelCocycles/ContinuousUltralimit.lean) |
 | GlobalData | 3 | [Rigidity/GermHypotheses](GermHypotheses.lean) → [GlobalData/Basic](../GlobalData/Basic.lean) |
 | PadicHodgeTheory | 2 | [Rigidity/PairCrystalline](PairCrystalline.lean) → [CrystallinePair/Main](../../PadicHodgeTheory/CrystallinePair/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

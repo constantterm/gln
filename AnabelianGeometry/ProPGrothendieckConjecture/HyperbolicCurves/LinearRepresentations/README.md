@@ -16,17 +16,46 @@ One exit from this directory is [ConstantsFixedByKernel](ConstantsFixedByKernel.
 
 [LinearRepresentations/ConstantsFixedByKernel](ConstantsFixedByKernel.lean) → [Assembly/Tower](../Assembly/Tower.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConstantsFixedByKernel.lean](ConstantsFixedByKernel.lean#L117) at line 117
+## Statement of `trdeg_algebraicClosure_ratFunc`
 
-~~~lean
-theorem constantsFixedByKernel_ft_holds : FT := by
-~~~
+In this directory, [LinearRepresentations.FreeGroupSurjection](FreeGroupSurjection.lean#L74) gives the following theorem. Section variables and instances remain in scope.
 
-From [FreeGroupSurjection.lean](FreeGroupSurjection.lean#L79) at line 79
+Here $\mathbf{N1}$ denotes `AlgebraicClosure`.
 
-~~~lean
-theorem freeGroupSurjection_xv_holds : TripodInfiniteImageDescends := by
-~~~
+The conclusion is
+
+$$
+\mathsf{Algebra} . \mathsf{trdeg} \thinspace K \thinspace ( \mathbf{N1} \thinspace ( \mathsf{RatFunc} \thinspace K ) ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem trdeg_algebraicClosure_ratFunc :
+    Algebra.trdeg K (AlgebraicClosure (RatFunc K)) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FieldExtension"]
+    m1["FreeGroupSurjection"]
+    m2["OpenLifting"]
+    m3["TripodPlaces"]
+    m4["Tower"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ConstantExtension.FieldExtension](../../AbsoluteGenusZero/ConstantExtension/FieldExtension.lean) · [LinearRepresentations.FreeGroupSurjection](FreeGroupSurjection.lean) · [PuncturedCurves.OpenLifting](../PuncturedCurves/OpenLifting.lean) · [TripodFreeFactor.TripodPlaces](../PuncturedCurves/TripodFreeFactor/TripodPlaces.lean) · [Assembly.Tower](../Assembly/Tower.lean)
 
 ## Files here
 
@@ -61,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 7 | [LinearRepresentations/ConstantsFixedByKernel](ConstantsFixedByKernel.lean) → [Assembly/Tower](../Assembly/Tower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

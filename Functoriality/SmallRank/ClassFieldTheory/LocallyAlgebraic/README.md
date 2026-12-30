@@ -16,17 +16,57 @@ One exit from this directory is [CharacterPeriods](CharacterPeriods.lean), impor
 
 [LocallyAlgebraic/CharacterPeriods](CharacterPeriods.lean) → [Reciprocity/Main](../Reciprocity/Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CharacterPeriods.lean](CharacterPeriods.lean#L1103) at line 1103
+## Statement of `lift`
 
-~~~lean
-theorem locAlg (hc : WeilDeligneTheory.CFT) : WeilDeligneTheory.LocAlg := LA.locAlg hc
-~~~
+In this directory, [LocallyAlgebraic.CharacterPeriods](CharacterPeriods.lean#L516) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PadicLogarithm.lean](PadicLogarithm.lean#L309) at line 309
+- $\lbrace p : O \thinspace x \rbrace$
 
-~~~lean
-theorem per_or_tow {π : R} (L : LR π q) {M : ℕ} (M0 : M ≠ 0) (h0 : ρ < 1) (n0 : ι' π ≠ 0) (h1 : ‖ι π‖ ≤ ρ)
-~~~
+- $\lbrace s : \mathbb{N} \to \mathbb{C} \mathbf{N1} [ l ] \rbrace$
+
+- $( h : \mathsf{Tow} \thinspace ( \mathsf{io} \thinspace e \thinspace p ) \thinspace x . q \thinspace s )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\exists t , \mathsf{IsTow} \thinspace e \thinspace ( \mathsf{inO} \thinspace x \thinspace p ) \thinspace t \land \forall n , \mathsf{cC} \thinspace l \thinspace ( t \thinspace n ) = s \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma lift
+    {p : O x}
+    {s : ℕ → ℂ_[l]}
+    (h : Tow (io e p) x.q s) :
+    ∃ t, IsTow e (inO x p) t ∧ ∀ n, cC l (t n) = s n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PadicLogarithm"]
+    m1["CharacterPeriods"]
+    m2["UnramifiedCrystalline"]
+    m3["HodgeTateCharacters"]
+    m4["Main"]
+    m5["LocalGlobalCompatibility"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocallyAlgebraic.PadicLogarithm](PadicLogarithm.lean) · [LocallyAlgebraic.CharacterPeriods](CharacterPeriods.lean) · [AdmissibleRepresentations.UnramifiedCrystalline](../../PadicHodgeTheory/AdmissibleRepresentations/UnramifiedCrystalline.lean) · [AlgebraicCharacters.HodgeTateCharacters](../AlgebraicCharacters/HodgeTateCharacters.lean) · [Reciprocity.Main](../Reciprocity/Main.lean) · [RankOne.LocalGlobalCompatibility](../../GaloisRepresentations/RankOne/LocalGlobalCompatibility.lean)
 
 ## Files here
 
@@ -60,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 2 | [LocallyAlgebraic/CharacterPeriods](CharacterPeriods.lean) → [RankOne/LocalGlobalCompatibility](../../GaloisRepresentations/RankOne/LocalGlobalCompatibility.lean) |
 | Curves | 1 | [LocallyAlgebraic/CharacterPeriods](CharacterPeriods.lean) → [DiagonalCurves/PlacesAndInertia](../../Curves/DiagonalCurves/PlacesAndInertia.lean) |
 | PadicHodgeTheory | 1 | [LocallyAlgebraic/CharacterPeriods](CharacterPeriods.lean) → [CharacterPeriods/GaloisFrobeniusEquation](../../PadicHodgeTheory/CharacterPeriods/GaloisFrobeniusEquation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

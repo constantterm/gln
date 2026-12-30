@@ -16,17 +16,51 @@ One exit from this directory is [TwoSidedThickModel](TwoSidedThickModel.lean), i
 
 [LimitSubmodules/TwoSidedThickModel](TwoSidedThickModel.lean) → [PiecesTheorem/TautTerms](../TautTerms.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TwoSidedThickModel.lean](TwoSidedThickModel.lean#L86) at line 86
+## Statement of `mem_iff`
 
-~~~lean
-theorem of_reach (p : IsPlain N) (e : ∀ a b s, reach N a b s = w * reach M a b s) : IsTaut N := ⟨p, fun a => (mul_zero w ▸ (h.slight a).const_mul w).congr fun _ => by
-~~~
+In this directory, [LimitSubmodules.UnitShift](UnitShift.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MatrixRanks.lean](MatrixRanks.lean#L44) at line 44
+- $\lbrace a \thinspace b : \mathsf{Deg} \thinspace H \rbrace$
 
-~~~lean
-theorem Term.Twists.sees (W : E.Twists σ m) (ne : m ≠ 0) (Γ : Standard S φ T.reserved) (clears : T.Clears) (pencils : T.HasPencils) (big : X.IsBig H) (liftingCondition : IsFed M)
-~~~
+- $( e : b - a = p )$
+
+- $\lbrace v \rbrace$
+
+The conclusion is
+
+$$
+z . \mathsf{equiv} \thinspace V \thinspace e \thinspace v \in K \thinspace b \leftrightarrow v \in K \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_iff
+    {a b : Deg H}
+    (e : b - a = p)
+    {v} :
+    z.equiv V e v ∈ K b ↔ v ∈ K a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ShallowSubmodulesLimit"]
+    m1["UnitShift"]
+    m2["TwistInequalities"]
+    m3["GeneratedSubmodule"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[LimitSubmodules.ShallowSubmodulesLimit](ShallowSubmodulesLimit.lean) · [LimitSubmodules.UnitShift](UnitShift.lean) · [LimitSubmodules.TwistInequalities](TwistInequalities.lean) · [LimitSubmodules.GeneratedSubmodule](GeneratedSubmodule.lean)
 
 ## Files here
 
@@ -87,5 +121,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | StrongRank | 4 | [LimitSubmodules/ApproximateSectionSystemsQuery](ApproximateSectionSystemsQuery.lean) → [Labels/EventualTermsOfStage](../StrongRank/Labels/EventualTermsOfStage.lean) |
 | Comparison | 3 | [LimitSubmodules/SubmoduleFromGerm](SubmoduleFromGerm.lean) → [SingleCell/KernelEquation](../Comparison/SingleCell/KernelEquation.lean) |
 | Fibres | 3 | [LimitSubmodules/GeneratedSubmodule](GeneratedSubmodule.lean) → [Refinement/GermRoundings](../../Fibres/Refinement/GermRoundings.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

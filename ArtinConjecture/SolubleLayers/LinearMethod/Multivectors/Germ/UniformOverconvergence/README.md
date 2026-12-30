@@ -16,17 +16,50 @@ One exit from this directory is [ConvergenceDomain](ConvergenceDomain.lean), imp
 
 [UniformOverconvergence/ConvergenceDomain](ConvergenceDomain.lean) → [Germ/ThetaOverconvergent](../ThetaOverconvergent.lean) → … 17 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [ConvergenceDomain.lean](ConvergenceDomain.lean#L61) at line 61
+## Statement of `exists_num`
 
-~~~lean
-theorem Expands.isSeries {Λ : Type} [CommRing Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [PComplete p Λ] [IsAdicComplete (IsLocalRing.maximalIdeal Λ) Λ]
-~~~
+In this directory, [UniformOverconvergence.CanonicalExpansion](CanonicalExpansion.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JetValue.lean](JetValue.lean#L104) at line 104
+- $( t : R )$
 
-~~~lean
-theorem has_val [IsDomain Λ] [CharZero Λ] {e : ℕ} (sharp : ∀ k a, (∀ i, ‖(y i).x a‖ ≤ (p : ℝ)⁻¹ ^ (k + e)) → (p : Λ) ^ k ∣ a) (c0 : 0 < c)
-~~~
+- $( a : \mathbb{N} \to R )$
+
+The conclusion is
+
+$$
+\exists b , \forall k , \mathsf{num} \thinspace t \thinspace b \thinspace k = a \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_num
+    (t : R)
+    (a : ℕ → R) :
+    ∃ b, ∀ k, num t b k = a k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Convergence"]
+    m1["CanonicalExpansion"]
+    m2["OverconvergenceCriterion"]
+    m3["LaurentCoefficients"]
+    m4["JetValue"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[BoundaryRing.Convergence](../../../BoundaryRing/Convergence.lean) · [UniformOverconvergence.CanonicalExpansion](CanonicalExpansion.lean) · [UniformOverconvergence.OverconvergenceCriterion](OverconvergenceCriterion.lean) · [BoundaryRing.LaurentCoefficients](../../../BoundaryRing/LaurentCoefficients.lean) · [UniformOverconvergence.JetValue](JetValue.lean)
 
 ## Files here
 
@@ -60,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Complements | 1 | [UniformOverconvergence/ConvergenceDomain](ConvergenceDomain.lean) → [Expansions/RankOne](../../../../Complements/LinearMethod/Multivectors/Germs/Expansions/RankOne.lean) |
 | ThetaOverconvergent.lean | 1 | [UniformOverconvergence/ConvergenceDomain](ConvergenceDomain.lean) → [Germ/ThetaOverconvergent](../ThetaOverconvergent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

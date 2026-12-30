@@ -16,17 +16,50 @@ One exit from this directory is [Bounds](Bounds.lean), imported by [AllDegrees/T
 
 [BinaryForms/Bounds](Bounds.lean) → [TwoParameters/Defs](../TwoParameters/Defs.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Bounds.lean](Bounds.lean#L8) at line 8
+## Statement of `max_one_mul_le`
 
-~~~lean
-def calcOneBound (B : ℕ → ℕ) : ℕ → ℕ := balanceBound (E.hgF (E.cqF B))
-~~~
+In this directory, [BinaryForms.HousesAndNorms](HousesAndNorms.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L17) at line 17
+- $\lbrace u \thinspace v : \mathbb{R} \rbrace$
 
-~~~lean
-theorem formOf (hT : ThresholdLaws) (hBE : BalancedElement) (hSR : SmallRemainder) : FormOf formBoundOfCertificate :=
-~~~
+- $( \mathsf{hv} : 0 \le v )$
+
+The conclusion is
+
+$$
+\mathsf{max} \thinspace 1 \thinspace ( u \cdot v ) \le \mathsf{max} \thinspace 1 \thinspace u \cdot \mathsf{max} \thinspace 1 \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem max_one_mul_le
+    {u v : ℝ}
+    (hv : 0 ≤ v) :
+    max 1 (u * v) ≤ max 1 u * max 1 v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["HousesAndNorms"]
+    m2["Main"]
+    m3["BinaryForms"]
+    m4["Bounds"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[BinaryForms.Statement](Statement.lean) · [BinaryForms.HousesAndNorms](HousesAndNorms.lean) · [BinaryForms.Main](Main.lean) · [TwoParameters.BinaryForms](../TwoParameters/BinaryForms.lean) · [BinaryForms.Bounds](Bounds.lean)
 
 ## Subdirectories
 
@@ -71,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TwoParameters | 2 | [BinaryForms/Bounds](Bounds.lean) → [TwoParameters/Defs](../TwoParameters/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,61 @@ One exit from this directory is [ApproximateRelation](ApproximateRelation.lean),
 
 [RelationLimits/ApproximateRelation](ApproximateRelation.lean) → [NearlyFlatTerms/Defs](../NearlyFlatTerms/Defs.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ApproximateRelation.lean](ApproximateRelation.lean#L150) at line 150
+## Statement of `Complex.Valid.coker_along`
 
-~~~lean
-theorem Nearly.of_power [IsRich Ω] {𝒰} (X : F.Power 𝒰) (n : Integrable e) (h : Nearly X.ground e c q) : Nearly F e c q := by
-~~~
+In this directory, [RelationLimits.ExactToApproximate](ExactToApproximate.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L172) at line 172
+- $\lbrace Y : \mathsf{Complex} \thinspace \Omega \thinspace G \thinspace P \thinspace \iota \thinspace n \rbrace$
 
-~~~lean
-theorem Hom.alwaysObeys [S'.Smooth] (f : F.Hom F' τ) (a : τ.aut = .refl _) (b : S'.bound = S.bound) (s : S'.nhd = S.nhd) (n : Integrable e)
-~~~
+- $( y : Y . \mathsf{Valid} \thinspace F \thinspace U )$
+
+- $( s : Y . \mathsf{IsSlim} \thinspace F \thinspace v )$
+
+- $\lbrace l \thinspace a \rbrace$
+
+- $( p : \mathsf{IsPath} \thinspace F \thinspace v \thinspace U \thinspace l )$
+
+The conclusion is
+
+$$
+( Y . \mathsf{along} \thinspace l ) . \mathsf{coker} \thinspace a = ( Y . \mathsf{coker} \thinspace a ) . \mathsf{along} \thinspace l
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Complex.Valid.coker_along
+    {Y : Complex Ω G P ι n}
+    (y : Y.Valid F U)
+    (s : Y.IsSlim F v)
+    {l a}
+    (p : IsPath F v U l) :
+    (Y.along l).coker a = (Y.coker a).along l
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ApproximateRelation"]
+    m1["ExactToApproximate"]
+    m2["LineBundles"]
+    m3["EulerCharacteristics"]
+    m4["Main"]
+    m5["BundleApproximation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RelationLimits.ApproximateRelation](ApproximateRelation.lean) · [RelationLimits.ExactToApproximate](ExactToApproximate.lean) · [Cycles.LineBundles](../LineBundles.lean) · [Cycles.EulerCharacteristics](../EulerCharacteristics.lean) · [RelationLimits.Main](Main.lean) · [NearlyFlatTerms.BundleApproximation](../NearlyFlatTerms/BundleApproximation.lean)
 
 ## Files here
 
@@ -61,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EdgeWidthAdditivity.lean | 1 | [RelationLimits/ApproximateRelation](ApproximateRelation.lean) → [Cycles/EdgeWidthAdditivity](../EdgeWidthAdditivity.lean) |
 | Minors | 1 | [RelationLimits/Main](Main.lean) → [PairingRank/RescalingLimits](../../Minors/PairingRank/RescalingLimits.lean) |
 | SmallGap | 1 | [RelationLimits/ApproximateRelation](ApproximateRelation.lean) → [SmallGap/PathImage](../SmallGap/PathImage.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

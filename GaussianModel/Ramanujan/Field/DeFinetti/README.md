@@ -16,17 +16,49 @@ One exit from this directory is [CopiesOfRing](CopiesOfRing.lean), imported by [
 
 [DeFinetti/CopiesOfRing](CopiesOfRing.lean) → [Field/ScalarExtension](../ScalarExtension.lean) → … 6 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CopiesOfRing.lean](CopiesOfRing.lean#L88) at line 88
+## Statement of `stable_graph`
 
-~~~lean
-theorem exists_field (s : Site) : ∃ (R' : Type) (_ : OpField R') (_ : Algebra K R') (_ : R →ₒ R') (m : A →+* R'),
-~~~
+In this directory, [DeFinetti.SymmetricSites](SymmetricSites.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L88) at line 88
+- $\lbrace r \thinspace s : \mathsf{Op} \thinspace N \rbrace$
 
-~~~lean
-theorem Fld.exists_ge {p : ℕ} {I : Type} [Nonempty I] {F : I → Fld p} (d : Directed (· ≤ ·) F) : ∃ F', ∀ i, F i ≤ F' := by
-~~~
+The conclusion is
+
+$$
+\mathsf{stable} \thinspace r \thinspace s . \mathsf{graph} \leftrightarrow \mathsf{Commute} \thinspace r \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem stable_graph
+    {r s : Op N} :
+    stable r s.graph ↔ Commute r s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GeneratedClasses"]
+    m1["DeFinetti.SymmetricSites"]
+    m2["ExactMaps"]
+    m3["WildField.SymmetricSites"]
+    m4["SymmetricSystemField"]
+    m5["MatrixUnits"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Classes.GeneratedClasses](../../../Foundations/Classes/GeneratedClasses.lean) · [DeFinetti.SymmetricSites](SymmetricSites.lean) · [WildField.ExactMaps](../../../SteinbergRankThree/LineBundles/WildField/ExactMaps.lean) · [WildField.SymmetricSites](../../../SteinbergRankThree/LineBundles/WildField/SymmetricSites.lean) · [DeFinetti.SymmetricSystemField](SymmetricSystemField.lean) · [StableRankField.MatrixUnits](../../../FormsAsCovers/SheavesAsTuples/StableRankField/MatrixUnits.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllRanks | 1 | [DeFinetti/InnerSymmetries](InnerSymmetries.lean) → [Tensor/DeFinettiSubspaces](../../../AllRanks/LefschetzLift/Tensor/DeFinettiSubspaces.lean) |
 | Gaussian | 1 | [DeFinetti/Main](Main.lean) → [Gaussian/Tensor](../../Gaussian/Tensor.lean) |
 | ScalarExtension.lean | 1 | [DeFinetti/CopiesOfRing](CopiesOfRing.lean) → [Field/ScalarExtension](../ScalarExtension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

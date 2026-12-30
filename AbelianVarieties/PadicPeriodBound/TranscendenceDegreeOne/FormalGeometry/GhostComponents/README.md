@@ -16,17 +16,47 @@ One exit from this directory is [WittRegularFunctions](WittRegularFunctions.lean
 
 [GhostComponents/WittRegularFunctions](WittRegularFunctions.lean) → [NodeJets/Main](../NodeJets/Main.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [WittRegularFunctions.lean](WittRegularFunctions.lean#L216) at line 216
+## Statement of `ex_bd`
 
-~~~lean
-theorem approx_generators_and_flat_section_and_witt : RegularFunctionsFromApproxGenerators ∧ FlatSectionWittStatement ∧ WitnessStatement := ⟨regular_functions_from_approx_generators, flat_section_witt_h…
-~~~
+In this directory, [GhostComponents.Presentation](Presentation.lean#L97) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L133) at line 133
+- $( h : \mathsf{Std} \thinspace \Phi \thinspace K \thinspace l )$
 
-~~~lean
-theorem ghost_components_of_approx_generators (P : RegularFunctionsFromApproxGenerators) : GhostComponentsStatement := fun K₀ n g l _ Φ K h k₀ fd ee δ w J _ z D e e' he ⟨C₀, fr⟩ => by
-~~~
+The conclusion is
+
+$$
+\exists D , D . \mathsf{totalDegree} \lt \mathsf{cc} \thinspace \Phi \land \mathsf{bd} \thinspace \Phi = \mathsf{ev} \thinspace \Phi \thinspace K \thinspace ( \Phi . b \cdot D )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex_bd
+    (h : Std Φ K l) :
+    ∃ D, D.totalDegree < cc Φ ∧ bd Φ = ev Φ K (Φ.b * D)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ResidueDisc"]
+    m1["Presentation"]
+    m2["NewtonIteration"]
+    m3["NodeJets"]
+    m4["WittRegularFunctions"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AnalyticFunctions.ResidueDisc](../../../../MumfordTate/TateForms/Families/AnalyticFunctions/ResidueDisc.lean) · [GhostComponents.Presentation](Presentation.lean) · [ApproximationLemmas.NewtonIteration](../../../../MumfordTate/TateForms/LocalFields/ApproximationLemmas/NewtonIteration.lean) · [PeriodBound.NodeJets](../../Statements/PeriodBound/NodeJets.lean) · [GhostComponents.WittRegularFunctions](WittRegularFunctions.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | NodeJets | 2 | [GhostComponents/Main](Main.lean) → [NodeJets/Main](../NodeJets/Main.lean) |
 | Families | 1 | [GhostComponents/WittRegularFunctions](WittRegularFunctions.lean) → [IntegralForm/GhostLift](../../Families/IntegralForm/GhostLift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,49 @@ One exit from this directory is [Height](Height.lean), imported by [DeformationC
 
 [PrimeContainment/Height](Height.lean) → [Statements/UniversalRing](../../DeformationComponents/Statements/UniversalRing.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Height.lean](Height.lean#L13) at line 13
+## Statement of `mem_pos_iff_exists_ph_eq`
 
-~~~lean
-theorem kill [FiniteDimensional ℚ_[p] E] (R : LocalLiftingRing.CompleteNoetherianLocalAlgebra E) (y : FramedDeformation.OPt R) (J 𝔮 𝔮' : Ideal R.R) (D : ℕ)
-~~~
+In a related module on the import path, [SemistableBase.Main](../../../../Reciprocity/RegularWeight/PadicHodgeTheory/SemistableBase/Main.lean#L324) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( l : \mathsf{Fin} \thinspace ( n_{0} \cdot m ) )$
+
+The conclusion is
+
+$$
+l \in \mathsf{pos} \thinspace o \thinspace t \leftrightarrow \exists x , \mathsf{ph} \thinspace o \thinspace t \thinspace c \thinspace h \thinspace x = l
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_pos_iff_exists_ph_eq
+    (l : Fin (n₀ * m)) :
+    l ∈ pos o t ↔ ∃ x, ph o t c h x = l
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["Height"]
+    m2["Statements"]
+    m3["FramedBlocks"]
+    m4["TorsionLimits"]
+    m5["UniversalRing"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m4 --> m1
+    m1 --> m5
+```
+
+[SemistableBase.Main](../../../../Reciprocity/RegularWeight/PadicHodgeTheory/SemistableBase/Main.lean) · [PrimeContainment.Height](Height.lean) · [Families.Statements](../../DeformationComponents/Families/Statements.lean) · [WeightChange.FramedBlocks](../../../../Reciprocity/RegularWeight/Families/WeightChange/FramedBlocks.lean) · [RefinedPoints.TorsionLimits](../../../../Reciprocity/RegularWeight/PadicHodgeTheory/RefinedPoints/TorsionLimits.lean) · [Statements.UniversalRing](../../DeformationComponents/Statements/UniversalRing.lean)
 
 ## Files here
 
@@ -46,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 1 | [PrimeContainment/Height](Height.lean) → [Statements/UniversalRing](../../DeformationComponents/Statements/UniversalRing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

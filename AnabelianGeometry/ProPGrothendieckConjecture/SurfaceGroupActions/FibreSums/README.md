@@ -16,17 +16,49 @@ One exit from this directory is [InertiaKilled](InertiaKilled.lean), imported by
 
 [FibreSums/InertiaKilled](InertiaKilled.lean) → [SurfaceGroupActions/Main](../Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InertiaKilled.lean](InertiaKilled.lean#L132) at line 132
+## Statement of `exists_transcendental_of_adjoin_ne_bot`
 
-~~~lean
-theorem lo_O5 (o1 : O1) (o2 : O2) (o3 : O3) (o4 : O4) : O5 := by
-~~~
+In this directory, [FibreSums.InertiaKilled](InertiaKilled.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OrbitDegreeBound.lean](OrbitDegreeBound.lean#L123) at line 123
+- $( h : \mathsf{adjoin} \thinspace ( \mathsf{Qb} \thinspace p ) \thinspace S \ne \bot )$
 
-~~~lean
-theorem lo_O3 : O3 := by
-~~~
+The conclusion is
+
+$$
+\exists t \in S , \mathsf{Transcendental} \thinspace ( \mathsf{Qb} \thinspace p ) \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_transcendental_of_adjoin_ne_bot
+    (h : adjoin (Qb p) S ≠ ⊥) :
+    ∃ t ∈ S, Transcendental (Qb p) t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part09"]
+    m1["InertiaKilled"]
+    m2["Part12"]
+    m3["Evaluation"]
+    m4["Main"]
+    m5["OrbitDegreeBound"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Part07.Part09](../../Part07/Part09.lean) · [FibreSums.InertiaKilled](InertiaKilled.lean) · [Part07.Part12](../../Part07/Part12.lean) · [Basic.Evaluation](../SenTheory/Basic/Evaluation.lean) · [FibreSums.Main](Main.lean) · [FibreSums.OrbitDegreeBound](OrbitDegreeBound.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 5 | [FibreSums/CosetCount](CosetCount.lean) → [SurfaceGroupActions/Main](../Main.lean) |
 | CurvesOverTowers | 1 | [FibreSums/ConstantFibreSum](ConstantFibreSum.lean) → [Transfer/FibreSum](../../CurvesOverTowers/AllIsomorphisms/Transfer/FibreSum.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

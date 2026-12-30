@@ -16,17 +16,49 @@ One exit from this directory is [TowerAction](TowerAction.lean), imported by [To
 
 [CappedGroups/TowerAction](TowerAction.lean) → [TowerForms/Main](../TowerForms/Main.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TowerAction.lean](TowerAction.lean#L418) at line 418
+## Statement of `exists_open_mem_fixedField₄`
 
-~~~lean
-theorem same_trace_iff_exists_moves₃ (hV : IsOpen (V : Set X.F)) (O O' : Place (Qb p) T.KK) :
-~~~
+In this directory, [CappedGroups.TowerAction](TowerAction.lean#L318) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CuspClass.lean](CuspClass.lean#L352) at line 352
+- $( z : T . \mathsf{KK} )$
 
-~~~lean
-theorem exists_marking_with_last_cusp (hCus : Cus_Cut p) (X : Ctx p) (A : Arith X) (c0 c : Fin X.n) (t : X.F) (U : Subgroup X.F)
-~~~
+The conclusion is
+
+$$
+\exists V^{\prime} : \mathsf{Subgroup} \thinspace X . F , \mathsf{IsOpen} \thinspace ( V^{\prime} : \mathsf{Set} \thinspace X . F ) \land z \in T . M \thinspace V^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_open_mem_fixedField₄
+    (z : T.KK) :
+    ∃ V' : Subgroup X.F, IsOpen (V' : Set X.F) ∧ z ∈ T.M V'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussPointClasses"]
+    m1["TowerAction"]
+    m2["Notation"]
+    m3["StabiliserGenerator"]
+    m4["Main"]
+    m5["CuspRepresentatives"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[GaussFields.GaussPointClasses](../GaussFields/GaussPointClasses.lean) · [CappedGroups.TowerAction](TowerAction.lean) · [NonsplitLocalTheorem.Notation](../../Notation.lean) · [CappedGroups.StabiliserGenerator](StabiliserGenerator.lean) · [TowerForms.Main](../TowerForms/Main.lean) · [TowerForms.CuspRepresentatives](../TowerForms/CuspRepresentatives.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TowerForms | 6 | [CappedGroups/CuspClass](CuspClass.lean) → [TowerForms/Main](../TowerForms/Main.lean) |
 | BranchPoint | 1 | [CappedGroups/FixedCusps](FixedCusps.lean) → [BranchPoint/ChainStep](../BranchPoint/ChainStep.lean) |
 | BranchPointSection | 1 | [CappedGroups/StabiliserGenerator](StabiliserGenerator.lean) → [BranchPointSection/RootsAtPlace](../../BranchPointSection/RootsAtPlace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

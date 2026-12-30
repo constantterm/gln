@@ -16,17 +16,53 @@ One exit from this directory is [PolynomialLifts](PolynomialLifts.lean), importe
 
 [Lifts/PolynomialLifts](PolynomialLifts.lean) → [LinearLifts/Main](../../Effective/LinearLifts/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PolynomialLifts.lean](PolynomialLifts.lean#L45) at line 45
+## Statement of `node_mem`
 
-~~~lean
-theorem polyLifts : PolyLifts := by
-~~~
+In this directory, [Lifts.ExistsNodes](ExistsNodes.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SmallLiftsOfRounds.lean](SmallLiftsOfRounds.lean#L16) at line 16
+- $\lbrace m^{\prime} : \mathbb{N} \rbrace$
 
-~~~lean
-theorem smallOfRound_of (hPrimeNumbers : PrimeNumbers) (hScaleNumbers : ScaleNumbers) (hSandwich : Sandwich) :
-~~~
+- $( \sigma : \mathsf{Fin} \thinspace k \to \mathsf{Fin} \thinspace m^{\prime} )$
+
+- $( a : \mathsf{Fin} \thinspace k )$
+
+The conclusion is
+
+$$
+1 \le \mathsf{node} \thinspace \sigma \thinspace a \land \mathsf{node} \thinspace \sigma \thinspace a \le k \cdot m^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem node_mem
+    {m' : ℕ}
+    (σ : Fin k → Fin m')
+    (a : Fin k) :
+    1 ≤ node σ a ∧ node σ a ≤ k * m'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StatementRational"]
+    m1["ExistsNodes"]
+    m2["PolynomialLifts"]
+    m3["Statement"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[PolynomialLifts.StatementRational](../../Effective/PolynomialLifts/StatementRational.lean) · [Lifts.ExistsNodes](ExistsNodes.lean) · [Lifts.PolynomialLifts](PolynomialLifts.lean) · [LinearLifts.Statement](../../Effective/LinearLifts/Statement.lean) · [LinearLifts.Main](../../Effective/LinearLifts/Main.lean)
 
 ## Files here
 
@@ -90,5 +126,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Effective | 1 | [Lifts/PolynomialLifts](PolynomialLifts.lean) → [LinearLifts/Main](../../Effective/LinearLifts/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

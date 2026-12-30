@@ -16,17 +16,47 @@ One exit from this directory is [PaddingProducts](PaddingProducts.lean), importe
 
 [Existence/PaddingProducts](PaddingProducts.lean) → [Mass/SectionCount](../../Tower/Sections/Mass/SectionCount.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PaddingProducts.lean](PaddingProducts.lean#L162) at line 162
+## Statement of `var_field`
 
-~~~lean
-theorem Hom.tendsto_product (y : (B.scaled u n).Over Y) (l : 0 ≤ Λ) :
-~~~
+In this directory, [Existence.PaddingProducts](PaddingProducts.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Multiplicity.lean](Multiplicity.lean#L86) at line 86
+- $( n )$
 
-~~~lean
-theorem exists_pow_covers (r : k.Rich) (x : X.Over k F) (z : Z.Over k F) (e : 0 < ε)
-~~~
+The conclusion is
+
+$$
+( A . \mathsf{var} \thinspace n ) . \mathsf{field} = A . \mathsf{field} \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem var_field
+    (n) :
+    (A.var n).field = A.field n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["PaddingProducts"]
+    m2["Morphisms"]
+    m3["SectionCount"]
+    m4["ApproximateGeneration"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ProductOfSurfaces.Defs](../Defs.lean) · [Existence.PaddingProducts](PaddingProducts.lean) · [Existence.Morphisms](Morphisms.lean) · [Mass.SectionCount](../../Tower/Sections/Mass/SectionCount.lean) · [Sections.ApproximateGeneration](../../Tower/Sections/ApproximateGeneration.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Existence.lean | 1 | [Existence/Heights](Heights.lean) → [ProductOfSurfaces/Existence](../Existence.lean) |
 | ProductMaps.lean | 1 | [Existence/Morphisms](Morphisms.lean) → [ProductOfSurfaces/ProductMaps](../ProductMaps.lean) |
 | SteinbergRankThree | 1 | [Existence/Multiplicity](Multiplicity.lean) → [Smoothing/HolderPowers](../../../../SteinbergRankThree/Frames/PolynomialGrowth/Smoothing/HolderPowers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

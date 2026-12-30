@@ -16,17 +16,52 @@ One exit from this directory is [PointIdeals](PointIdeals.lean), imported by [Pa
 
 [GaloisPoints/PointIdeals](PointIdeals.lean) → [PotentiallyCrystalline/FiniteHodgeTateWeights](../../PadicHodgeTheory/PotentiallyCrystalline/FiniteHodgeTateWeights.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PointIdeals.lean](PointIdeals.lean#L1363) at line 1363
+## Statement of `mem_gal`
 
-~~~lean
-theorem degreeShiftingLevel_of_charpoly {S : Finset (Pl L)} {d q n : ℕ} (hm : 0 < m) (W : levelArithmeticSubgroup l J →* Matrix (Fin d) (Fin d) (OE E))
-~~~
+In this directory, [GaloisPoints.PointIdeals](PointIdeals.lean#L1023) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NonvanishingNearDiagonal.lean](NonvanishingNearDiagonal.lean#L270) at line 270
+- $\lbrace k : \mathsf{Fld} \rbrace$
 
-~~~lean
-theorem charpoly_at {Z : PatchedRingCoordinates D q k} {U : Ultrafilter ℕ} (hA : Z.A U) (hLF : Gal D.L ≤ Gal D.F) (F : ℕ → Fld)
-~~~
+- $\lbrace g : G \rbrace$
+
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace k \leftrightarrow \forall x \in k , g \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_gal
+    {k : Fld}
+    {g : G} :
+    g ∈ Gal k ↔ ∀ x ∈ k, g x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RepeatedRootDiscriminant"]
+    m1["PointIdeals"]
+    m2["TorsionToGalois"]
+    m3["MemLp"]
+    m4["NearbyPoints"]
+    m5["FiniteHodgeTateWeights"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GaloisPoints.RepeatedRootDiscriminant](RepeatedRootDiscriminant.lean) · [GaloisPoints.PointIdeals](PointIdeals.lean) · [GaloisPoints.TorsionToGalois](TorsionToGalois.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [GaloisPoints.NearbyPoints](NearbyPoints.lean) · [PotentiallyCrystalline.FiniteHodgeTateWeights](../../PadicHodgeTheory/PotentiallyCrystalline/FiniteHodgeTateWeights.lean)
 
 ## Files here
 
@@ -67,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HomologicalAlgebra | 8 | [GaloisPoints/PointIdeals](PointIdeals.lean) → [NormFunctor/CohomologicalTriviality](../../HomologicalAlgebra/NormFunctor/CohomologicalTriviality.lean) |
 | PadicHodgeTheory | 5 | [GaloisPoints/PointIdeals](PointIdeals.lean) → [PotentiallyCrystalline/FiniteHodgeTateWeights](../../PadicHodgeTheory/PotentiallyCrystalline/FiniteHodgeTateWeights.lean) |
 | Assembly | 4 | [GaloisPoints/NonvanishingNearDiagonal](NonvanishingNearDiagonal.lean) → [Reciprocity/ParahoricLifting](../../Assembly/Reciprocity/ParahoricLifting.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

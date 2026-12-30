@@ -16,17 +16,50 @@ One exit from this directory is [ChainAxioms](ChainAxioms.lean), imported by [Is
 
 [Sheaves/ChainAxioms](ChainAxioms.lean) → [LimitSheaf/Main](../LimitSheaf/Main.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ChainAxioms.lean](ChainAxioms.lean#L27) at line 27
+## Statement of `mem_value`
 
-~~~lean
-theorem Chain.σ_le (C : Chain K V) {Z : Cls ν} (z : Z.Pos) {b : ℝ} (p : 0 ≤ b) (h : ∀ i, ∀ S ∈ between V (C.bot i) (C.top i),
-~~~
+In this directory, [Sheaves.FunctionSpaceLemmas](FunctionSpaceLemmas.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Twists.lean](Twists.lean#L224) at line 224
+- $( h : \mathsf{IsSpace} \thinspace S )$
 
-~~~lean
-theorem IsMap.entire {ι κ : Type} {V : ι → Twist τ ν} {V' : κ → Twist τ ν} {A} (h : IsMap V V' A) : Entire A := fun k i => (h k i).1
-~~~
+- $\lbrace q \thinspace w \rbrace$
+
+The conclusion is
+
+$$
+w \in \mathsf{value} \thinspace S \thinspace q \leftrightarrow \exists \varphi \in S , \varphi \thinspace q = w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_value
+    (h : IsSpace S)
+    {q w} :
+    w ∈ value S q ↔ ∃ φ ∈ S, φ q = w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FunctionSpaces"]
+    m1["FunctionSpaceLemmas"]
+    m2["CompleteLattice"]
+    m3["Tensor"]
+    m4["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Sheaves.FunctionSpaces](FunctionSpaces.lean) · [Sheaves.FunctionSpaceLemmas](FunctionSpaceLemmas.lean) · [Flag.CompleteLattice](../../../../Foundations/Flag/CompleteLattice.lean) · [Sheaves.Tensor](Tensor.lean) · [Sheaves.Defs](Defs.lean)
 
 ## Subdirectories
 
@@ -90,5 +123,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LimitSheaf | 10 | [Sheaves/ChainAxioms](ChainAxioms.lean) → [LimitSheaf/Main](../LimitSheaf/Main.lean) |
 | MixingChain | 7 | [Sheaves/ChainAxioms](ChainAxioms.lean) → [MixingChain/FiltrationWindows](../MixingChain/FiltrationWindows.lean) |
 | FlatSheaves | 1 | [Sheaves/MatrixAction](MatrixAction.lean) → [Ulrich/Relations](../FlatSheaves/Ulrich/Relations.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

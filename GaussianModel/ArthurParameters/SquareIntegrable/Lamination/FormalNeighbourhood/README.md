@@ -16,17 +16,45 @@ One exit from this directory is [PatchLimit](PatchLimit.lean), imported by [Lami
 
 [FormalNeighbourhood/PatchLimit](PatchLimit.lean) → [Nef/CornerClass](../Nef/CornerClass.lean) → … 6 modules … → [Results/Beyond](../../../../../Results/Beyond.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PatchLimit.lean](PatchLimit.lean#L101) at line 101
+## Statement of `vanishNear_mono`
 
-~~~lean
-theorem knows_cornerJet (Q : π.Patch) : (cornerAtlas M G h).Knows (cornerChart M l G Q) (cornerJet M l G Q) := .chart (𝔄 := cornerAtlas M G h) Q
-~~~
+In this directory, [FormalNeighbourhood.Denominators](Denominators.lean#L105) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PoleGrowth.lean](PoleGrowth.lean#L49) at line 49
+- $( l : J \le J^{\prime} )$
 
-~~~lean
-theorem exists_near [X.Homog J] (z : X.zeros J ⊆ C.Z) (y : X.Point) (l g : X.G) : ∃ s : X.Form, s.val ∉ y.ideal ∧ ∀ᶠ e in atTop, ∀ γ,
-~~~
+The conclusion is
+
+$$
+C . \mathsf{vanishNear} \thinspace M \thinspace y \thinspace \gamma \thinspace J \le C . \mathsf{vanishNear} \thinspace M \thinspace y \thinspace \gamma \thinspace J^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem vanishNear_mono
+    (l : J ≤ J') :
+    C.vanishNear M y γ J ≤ C.vanishNear M y γ J'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Poles"]
+    m1["Denominators"]
+    m2["FlatGluing"]
+    m3["LocalCohomology"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Germs.Poles](../../../../Ramanujan/Laminations/Germs/Poles.lean) · [FormalNeighbourhood.Denominators](Denominators.lean) · [FormalNeighbourhood.FlatGluing](FlatGluing.lean) · [FormalNeighbourhood.LocalCohomology](LocalCohomology.lean)
 
 ## Files here
 
@@ -56,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Nef | 3 | [FormalNeighbourhood/PatchLimit](PatchLimit.lean) → [Nef/CornerClass](../Nef/CornerClass.lean) |
 | Tower | 1 | [FormalNeighbourhood/PatchLimit](PatchLimit.lean) → [Matching/CornerFunctor](../../../Tower/Matching/CornerFunctor.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

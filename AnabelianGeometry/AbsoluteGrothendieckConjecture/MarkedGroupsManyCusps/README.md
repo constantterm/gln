@@ -16,17 +16,50 @@ One exit from this directory is [MagnusSeriesIdentities/FreeBasis/Part01](Magnus
 
 [FreeBasis/Part01](MagnusSeriesIdentities/FreeBasis/Part01.lean) → [MagnusBasis/Main](../HomologyCharacter/MagnusBasis/Main.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [MagnusSeriesIdentities/FreeBasis/Part01.lean](MagnusSeriesIdentities/FreeBasis/Part01.lean#L8) at line 8
+## Statement of `eq_handle_or_eq_cusp`
 
-~~~lean
-theorem magnusIdentityOne_freeBasis_holds (p : ℕ) [Fact p.Prime] : ExistsMagnusSeriesAnyBasis p := by
-~~~
+In this subtree, [LengthTwoWordProjection.Projection](LengthTwoWordProjection/Projection.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Assembly/FreeBasisStatements.lean](Assembly/FreeBasisStatements.lean#L8) at line 8
+- $\lbrace g \thinspace m : \mathbb{N} \rbrace$
 
-~~~lean
-def IsFreeProPContinuousAction (H0 : Subgroup (padicInertiaSubgroup p)) (V : Type) [Group V] [TopologicalSpace V]
-~~~
+- $( l : \mathsf{Fin} \thinspace ( g \cdot 2 + m ) )$
+
+The conclusion is
+
+$$
+( \exists i , l = \mathsf{ab} \thinspace m \thinspace i ) \lor \exists c , l = \mathsf{cu} \thinspace g \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_handle_or_eq_cusp
+    {g m : ℕ}
+    (l : Fin (g * 2 + m)) :
+    (∃ i, l = ab m i) ∨ ∃ c, l = cu g c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["Projection"]
+    m2["Main"]
+    m3["MagnusCommutator<br/>HeisenbergFunction"]
+    m4["ProvedStatements"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[MarkedGroupsManyCusps.IntermediateStatements](IntermediateStatements.lean) · [LengthTwoWordProjection.Projection](LengthTwoWordProjection/Projection.lean) · [LengthTwoWordProjection.Main](LengthTwoWordProjection/Main.lean) · [WeightOneNotAlone.MagnusCommutatorHeisenbergFunction](../HomologyCharacter/WeightOneNotAlone/MagnusCommutatorHeisenbergFunction.lean) · [Assembly.ProvedStatements](Assembly/ProvedStatements.lean)
 
 ## Subdirectories
 
@@ -75,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InnerNilpotentPart | 11 | [FreeBasis/Part01](MagnusSeriesIdentities/FreeBasis/Part01.lean) → [SurfaceGroups/FreeGroup](../InnerNilpotentPart/SurfaceGroups/FreeGroup.lean) |
 | SenOperatorOnFunctions | 7 | [DerivativeNaturality/Main](DerivativeNaturality/Main.lean) → [FiniteFunctions/Basic](../SenOperatorOnFunctions/FiniteFunctions/Basic.lean) |
 | HomologyCharacter | 3 | [FreeBasis/Part01](MagnusSeriesIdentities/FreeBasis/Part01.lean) → [MagnusBasis/Main](../HomologyCharacter/MagnusBasis/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

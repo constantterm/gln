@@ -16,17 +16,50 @@ One exit from this directory is [IntegralFunctions](IntegralFunctions.lean), imp
 
 [Local/IntegralFunctions](IntegralFunctions.lean) → [ThetaNullArithmetic/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IntegralFunctions.lean](IntegralFunctions.lean#L138) at line 138
+## Statement of `mem_Rg_of_mem_AZ`
 
-~~~lean
-theorem localIntegrality_of_houseBound (hsu : ThetaSystemHouseBound) (deg : EmbeddingCountDegreeBound) (H : ScaleAuxiliaryFunction.IntegralOfMemPlaces) (sys : SiegelNullsSystem) : MarkedPlaceCondition :…
-~~~
+In this directory, [Local.IntegralFunctions](IntegralFunctions.lean#L37) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L58) at line 58
+- $\lbrace f : L \rbrace$
 
-~~~lean
-lemma loc2 {l : ℤ} {ζ : ℤ → F} {u : SymplecticIntVec g → F} (S : Sys (2 * l) ζ u) (H : NullNonzeroInEachClass (2 * l) u) (hl : Odd l)
-~~~
+- $( h : f \in \mathsf{AZ} \thinspace T )$
+
+Here $\mathbf{N1}$ denotes `IntegralFunctionsAtPoint`.
+
+The conclusion is
+
+$$
+f \in \mathbf{N1} \thinspace E \thinspace \mathsf{ev} \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mem_Rg_of_mem_AZ
+    {f : L}
+    (h : f ∈ AZ T) :
+    f ∈ IntegralFunctionsAtPoint E ev w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["IntegralFunctions"]
+    m2["Part03"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Local.Part01](Part01.lean) · [Local.IntegralFunctions](IntegralFunctions.lean) · [NumberField.Part03](../NumberField/Part03.lean) · [ThetaNullArithmetic.Main](../Main.lean)
 
 ## Files here
 
@@ -52,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Local/IntegralFunctions](IntegralFunctions.lean) → [ThetaNullArithmetic/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

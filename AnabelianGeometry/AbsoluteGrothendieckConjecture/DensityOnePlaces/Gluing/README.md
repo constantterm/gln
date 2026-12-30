@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [Gluing/Main](Main.lean) → [DensityOnePlaces/Theorems](../Theorems.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `gl_main`
 
-~~~lean
-theorem gl_main (hDens : ∀ (l : ℕ) [Fact l.Prime], DecompositionElementsDense l) : GluingLocalExponents := by
-~~~
+In this directory, [Gluing.Main](Main.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnitPowersOfBasis.lean](UnitPowersOfBasis.lean#L47) at line 47
+- $( \mathsf{hDens} : \forall ( l : \mathbb{N} ) \thinspace [ \mathsf{Fact} \thinspace l . \mathsf{Prime} ] , \mathbf{N1} \thinspace l )$
 
-~~~lean
-theorem conj_generatorAtInfinity_cyclotomic_pow_geometric {k : Type} [Field k] [NumberField k] {Ω : Type} [Field Ω] [Algebra k Ω] [Algebra (RatFunc k) Ω]
-~~~
+Here $\mathbf{N1}$ denotes `DecompositionElementsDense`, $\mathbf{N2}$ denotes `GluingLocalExponents`.
+
+The conclusion is
+
+$$
+\mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gl_main
+    (hDens : ∀ (l : ℕ) [Fact l.Prime], DecompositionElementsDense l) :
+    GluingLocalExponents
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnitPowersOfBasis"]
+    m1["Main"]
+    m2["ValuesAndResidues"]
+    m3["Theorems"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Gluing.UnitPowersOfBasis](UnitPowersOfBasis.lean) · [Gluing.Main](Main.lean) · [DensityOnePoint.ValuesAndResidues](../../MarkedLineExtensions/DensityOnePoint/ValuesAndResidues.lean) · [DensityOnePlaces.Theorems](../Theorems.lean)
 
 ## Files here
 
@@ -54,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Theorems.lean | 1 | [Gluing/Main](Main.lean) → [DensityOnePlaces/Theorems](../Theorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

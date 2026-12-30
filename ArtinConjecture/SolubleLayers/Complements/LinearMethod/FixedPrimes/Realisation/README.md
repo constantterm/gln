@@ -16,17 +16,46 @@ One exit from this directory is [Approximants](Approximants.lean), imported by [
 
 [Realisation/Approximants](Approximants.lean) → [FixedPrimes/InitialFormLimit](../InitialFormLimit.lean) → … 12 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Approximants.lean](Approximants.lean#L52) at line 52
+## Statement of `auxiliaryFamilyStatements_holds_realisation`
 
-~~~lean
-theorem eulerLim [Fam.IsIso B] [B.Over K.toSubgroup] (hB : B.toZ.Fits) (hK : ∀ g, g ∈ K ↔ toAbsoluteGalois J.p g ∈ Gal D.K) {y} (hy : y ∈ X.pts) {ν : Fam.Ch K} (fin : IsOfFinOrder ν) {U} (hU : U ∈ 𝓝 (1 …
-~~~
+In this directory, [Realisation.Hypotheses](Hypotheses.lean#L11) gives the following theorem. Section variables and instances remain in scope.
 
-From [Forms.lean](Forms.lean#L27) at line 27
+Here $\mathbf{N1}$ denotes `AuxiliaryFamilyStatements`.
 
-~~~lean
-theorem exists_on [Fam.IsIso B] [B.Over K.toSubgroup] [PComplete J.p Λ] {V : Values B ⟨J.b, J.κ⟩} (hV : V.Laws) (g : ∀ᶠ x in gen X, Lim X x)
-~~~
+The conclusion is
+
+$$
+\mathsf{Main} . \mathsf{LayerFamilies} . \mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem auxiliaryFamilyStatements_holds_realisation :
+    Main.LayerFamilies.AuxiliaryFamilyStatements
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LimitForms.Hypotheses"]
+    m1["Realisation.Hypotheses"]
+    m2["FamilyProperties"]
+    m3["CrystallineOfKurihara"]
+    m4["FamilyPropertiesProof"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[LimitForms.Hypotheses](../../../../LinearMethod/FixedPrimes/LimitForms/Hypotheses.lean) · [Realisation.Hypotheses](Hypotheses.lean) · [Assembly.FamilyProperties](../../Assembly/FamilyProperties.lean) · [RootTower.CrystallineOfKurihara](../../Crystalline/RootTower/CrystallineOfKurihara.lean) · [Assembly.FamilyPropertiesProof](../../../../LinearMethod/Assembly/FamilyPropertiesProof.lean)
 
 ## Files here
 
@@ -58,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | InitialFormLimit.lean | 3 | [Realisation/Approximants](Approximants.lean) → [FixedPrimes/InitialFormLimit](../InitialFormLimit.lean) |
 | Assembly | 1 | [Realisation/Hypotheses](Hypotheses.lean) → [Assembly/FamilyProperties](../../Assembly/FamilyProperties.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

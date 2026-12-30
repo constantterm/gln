@@ -16,17 +16,45 @@ One exit from this directory is [IndependentSublattices](IndependentSublattices.
 
 [Tensor/IndependentSublattices](IndependentSublattices.lean) → [Places/Tensor](../Tensor.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IndependentSublattices.lean](IndependentSublattices.lean#L192) at line 192
+## Statement of `ray_max`
 
-~~~lean
-theorem dist_box_sq (hm : mass L = 1) (h0 : y.mean = y'.mean) :
-~~~
+In this directory, [Tensor.TwoChainLattice](TwoChainLattice.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwoChainLattice.lean](TwoChainLattice.lean#L101) at line 101
+- $( a \thinspace b : \mathsf{WithBot} \thinspace \mathbb{R} )$
 
-~~~lean
-theorem mem (h : Shape x y U A) {𝒜 : Sublattice L} (bot : ⊥ ∈ 𝒜) (top : ⊤ ∈ 𝒜) (hx : ∀ a, x.step a ∈ 𝒜)
-~~~
+The conclusion is
+
+$$
+\mathsf{ray} \thinspace ( \mathsf{max} \thinspace a \thinspace b ) = \mathsf{ray} \thinspace a \cap \mathsf{ray} \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ray_max
+    (a b : WithBot ℝ) :
+    ray (max a b) = ray a ∩ ray b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["JointLaws"]
+    m1["TwoChainLattice"]
+    m2["Inequalities"]
+    m3["IndependentSublattices"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Filtrations.JointLaws](../../Preliminaries/Filtrations/JointLaws.lean) · [Tensor.TwoChainLattice](TwoChainLattice.lean) · [ValuedLattices.Inequalities](../../Preliminaries/ValuedLattices/Inequalities.lean) · [Tensor.IndependentSublattices](IndependentSublattices.lean)
 
 ## Files here
 
@@ -52,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Tensor.lean | 1 | [Tensor/IndependentSublattices](IndependentSublattices.lean) → [Places/Tensor](../Tensor.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

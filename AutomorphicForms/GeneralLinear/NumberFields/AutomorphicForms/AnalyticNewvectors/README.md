@@ -16,17 +16,51 @@ One exit from this directory is [LastRowDerivatives](LastRowDerivatives.lean), i
 
 [AnalyticNewvectors/LastRowDerivatives](LastRowDerivatives.lean) → [ConductorGrowth/Theorem](../../LFunctions/ConductorGrowth/Theorem.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LastRowDerivatives.lean](LastRowDerivatives.lean#L119) at line 119
+## Statement of `DD_add_matrix`
 
-~~~lean
-theorem s_row (k : Type) [Field k] [NumberField k] [AdeleTopologyProperties k] : St_row k := fun m => by
-~~~
+In this directory, [AnalyticNewvectors.ElementaryMatrixOperators](ElementaryMatrixOperators.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LieAlgebraAction.lean](LieAlgebraAction.lean#L69) at line 69
+$$
+( X \thinspace Y : \mathbf{N1}_{2} \thinspace k \thinspace n )
+$$
 
-~~~lean
-theorem s_lie (k : Type) [Field k] [NumberField k] : St_lie k where
-~~~
+Here $\mathbf{N1}$ denotes `ArchimedeanMatrix`.
+
+The conclusion is
+
+$$
+\mathsf{DD} \thinspace ( X + Y ) = \mathsf{DD} \thinspace X + \mathsf{DD} \thinspace Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem DD_add_matrix
+    (X Y : ArchimedeanMatrix₂ k n) :
+    DD (X + Y) = DD X + DD Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KirillovConstruction"]
+    m1["Elementary<br/>MatrixOperators"]
+    m2["LieAlgebraAction"]
+    m3["RowDeterminant"]
+    m4["LastRowDerivatives"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AnalyticNewvectors.KirillovConstruction](KirillovConstruction.lean) · [AnalyticNewvectors.ElementaryMatrixOperators](ElementaryMatrixOperators.lean) · [AnalyticNewvectors.LieAlgebraAction](LieAlgebraAction.lean) · [AnalyticNewvectors.RowDeterminant](RowDeterminant.lean) · [AnalyticNewvectors.LastRowDerivatives](LastRowDerivatives.lean)
 
 ## Files here
 
@@ -75,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunctions | 12 | [AnalyticNewvectors/LastRowDerivatives](LastRowDerivatives.lean) → [ConductorGrowth/Theorem](../../LFunctions/ConductorGrowth/Theorem.lean) |
 | TestVectors | 7 | [AnalyticNewvectors/ArchimedeanNewvectors](ArchimedeanNewvectors.lean) → [TestVectors/Theorem](../TestVectors/Theorem.lean) |
 | WhittakerBounds | 4 | [AnalyticNewvectors/SobolevNormsOperators](SobolevNormsOperators.lean) → [WhittakerBounds/HeightsOfRationalPoints](../WhittakerBounds/HeightsOfRationalPoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

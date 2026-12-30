@@ -16,17 +16,47 @@ One exit from this directory is [MultiplicationMatrices/Generation](Multiplicati
 
 [MultiplicationMatrices/Generation](MultiplicationMatrices/Generation.lean) → [GradedMatrixComparison/Main](../ClosedGroupsModuloCusps/GradedMatrixComparison/Main.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [MultiplicationMatrices/Generation.lean](MultiplicationMatrices/Generation.lean#L42) at line 42
+## Statement of `conv_bd`
 
-~~~lean
-theorem gen_main (p : ℕ) [Fact p.Prime] : GenerationReduction p := by
-~~~
+In this directory, [TorsionTranslateInvariance.BoundedSeries](BoundedSeries.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EigenvaluePerturbation/Main.lean](EigenvaluePerturbation/Main.lean#L11) at line 11
+- $( h : \mathsf{Conv} \thinspace r \thinspace f )$
 
-~~~lean
-theorem core_main : Core_Cut := by
-~~~
+The conclusion is
+
+$$
+\exists c : \mathbb{R} , 0 \lt c \land \mathsf{Bd} \thinspace r \thinspace c \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conv_bd
+    (h : Conv r f) :
+    ∃ c : ℝ, 0 < c ∧ Bd r c f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["BoundedSeries"]
+    m2["Generation"]
+    m3["IndependencePerturbation"]
+    m4["InjectiveBlockMatrix"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[TorsionTranslateInvariance.Statement](Statement.lean) · [TorsionTranslateInvariance.BoundedSeries](BoundedSeries.lean) · [MultiplicationMatrices.Generation](MultiplicationMatrices/Generation.lean) · [EigenvaluePerturbation.IndependencePerturbation](EigenvaluePerturbation/IndependencePerturbation.lean) · [EigenvaluePerturbation.InjectiveBlockMatrix](EigenvaluePerturbation/InjectiveBlockMatrix.lean)
 
 ## Subdirectories
 
@@ -80,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedGroupsModuloCusps | 25 | [EigenvaluePerturbation/Main](EigenvaluePerturbation/Main.lean) → [GradedMatrixComparison/Main](../ClosedGroupsModuloCusps/GradedMatrixComparison/Main.lean) |
 | ClosedSurfaceGroups | 5 | [EigensectionIsomorphism/HolomorphicClosure](EigensectionIsomorphism/HolomorphicClosure.lean) → [ConstantTrace/Main](../ClosedSurfaceGroups/ConstantTrace/Main.lean) |
 | GenusZero | 4 | [TorsionTranslateInvariance/ClassesOnSublattice](ClassesOnSublattice.lean) → [GenusZero/Main](../GenusZero/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

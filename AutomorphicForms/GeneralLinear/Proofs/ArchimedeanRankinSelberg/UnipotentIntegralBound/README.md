@@ -16,17 +16,46 @@ One exit from this directory is [InductiveStep](InductiveStep.lean), imported by
 
 [UnipotentIntegralBound/InductiveStep](InductiveStep.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [InductiveStep.lean](InductiveStep.lean#L10) at line 10
+## Statement of `main`
 
-~~~lean
-theorem main : JacquetFunctionals.UnipotentCoordinatesSplitting → JacquetFunctionals.St_k1 → JacquetFunctionals.InducedSpaceStability → JacquetFunctionals.St_k2 → JacquetFunctionals.St_res → Archimedean…
-~~~
+In this directory, [UnipotentIntegralBound.Main](Main.lean#L23) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L23) at line 23
+Here $\mathbf{N1}$ denotes `JacquetFunctionals`, $\mathbf{N2}$ denotes `ExponentListShiftRules`, $\mathbf{N3}$ denotes `UnipotentConvergenceRankStep`, $\mathbf{N4}$ denotes `JacquetIntegralConvergenceBound`.
 
-~~~lean
-theorem main : JacquetFunctionals.ExponentListShiftRules → UnipotentConvergenceRankStep → JacquetIntegralConvergenceBound := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} . \mathbf{N2} \to \mathbf{N3} \to \mathbf{N4}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem main :
+    JacquetFunctionals.ExponentListShiftRules → UnipotentConvergenceRankStep → JacquetIntegralConvergenceBound
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnipotentConvergence"]
+    m1["Main"]
+    m2["Assembly"]
+    m3["GramDeterminants"]
+    m4["Dihedral"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ArchimedeanRankinSelberg.UnipotentConvergence](../../../ArchimedeanRankinSelberg/UnipotentConvergence.lean) · [UnipotentIntegralBound.Main](Main.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean) · [IwasawaBounds.GramDeterminants](../IwasawaBounds/GramDeterminants.lean) · [EigenvalueQuarter.Dihedral](../../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean)
 
 ## Files here
 
@@ -69,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GroupIntegrals | 2 | [UnipotentIntegralBound/CharacterNorm](CharacterNorm.lean) → [GroupIntegrals/InversionJacobian](../GroupIntegrals/InversionJacobian.lean) |
 | JacquetIntegrals | 2 | [UnipotentIntegralBound/CharacterNorm](CharacterNorm.lean) → [JacquetIntegrals/IntegralBound](../JacquetIntegrals/IntegralBound.lean) |
 | HaarMeasures | 1 | [UnipotentIntegralBound/InnerIntegral](InnerIntegral.lean) → [HaarMeasures/LongElementConjugation](../HaarMeasures/LongElementConjugation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

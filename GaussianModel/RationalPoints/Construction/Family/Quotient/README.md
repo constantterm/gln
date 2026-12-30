@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [RegularSheaves/F
 
 [Quotient/Main](Main.lean) → [Family/BoundedChains](../../RegularSheaves/Family/BoundedChains.lean) → … 5 modules … → [Results/Definitions](../../../../../Results/Definitions.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L142) at line 142
+## Statement of `deg_le`
 
-~~~lean
-theorem lower (h : IsBasis w a) (S : Finset (M k)) (neg : a - S.card + g ≤ 0) :
-~~~
+In this directory, [Quotient.Main](Main.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SpannedSubsheaf.lean](SpannedSubsheaf.lean#L51) at line 51
+- $( y : \mathsf{Fam} . \mathsf{Fin} \thinspace t \thinspace Y )$
 
-~~~lean
-theorem exists_generated (h : IsBasis w (e + S.card)) (n : e ≠ 0) (y : Fam.Fin t Y) (le : Y ≤ Y') {N} (sub : N ≤ Γ t w Y' ⊓ Fam.cut t w S Y) (pos : 0 < ε) :
-~~~
+- $( a : \mathbb{N} )$
+
+The conclusion is
+
+$$
+0 \le \mathsf{count} \thinspace t \thinspace Y \thinspace a - a \cdot \mathsf{rk} \thinspace Y - \mathsf{Fam} . \mathsf{deg} \thinspace t \thinspace Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deg_le
+    (y : Fam.Fin t Y)
+    (a : ℕ) :
+    0 ≤ count t Y a - a * rk Y - Fam.deg t Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GridSums"]
+    m1["Main"]
+    m2["Subsheaves"]
+    m3["BoundedChains"]
+    m4["TorusChain"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Quotient.GridSums](GridSums.lean) · [Quotient.Main](Main.lean) · [Quotient.Subsheaves](Subsheaves.lean) · [Family.BoundedChains](../../RegularSheaves/Family/BoundedChains.lean) · [Chain.TorusChain](../../Transport/Chain/TorusChain.lean)
 
 ## Files here
 
@@ -63,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RegularSheaves | 1 | [Quotient/Main](Main.lean) → [Family/BoundedChains](../../RegularSheaves/Family/BoundedChains.lean) |
 | Slopes.lean | 1 | [Quotient/SpannedSubsheaf](SpannedSubsheaf.lean) → [Family/Slopes](../Slopes.lean) |
 | Transport | 1 | [Quotient/Main](Main.lean) → [Chain/TorusChain](../../Transport/Chain/TorusChain.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

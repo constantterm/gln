@@ -16,17 +16,48 @@ One exit from this directory is [ZeroFree](ZeroFree.lean), imported by [NumberTh
 
 [ZeroFreeRegion/ZeroFree](ZeroFree.lean) → [PrimeIdealTheorem/Psi](../PrimeIdealTheorem/Psi.lean) → … 10 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ZeroFree.lean](ZeroFree.lean#L238) at line 238
+## Statement of `ell_zero_le`
 
-~~~lean
-theorem exists_landau_repulsion {θ : ℝ} (A D : ℝ) (hθ : θ < 1) :
-~~~
+In this directory, [ZeroFreeRegion.Ineq](Ineq.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Bounds.lean](Bounds.lean#L176) at line 176
+- $( \mathsf{hQ} : 1 \le Q )$
 
-~~~lean
-theorem exists_logDeriv_bound {θ c₀ : ℝ} (A D : ℝ) (hθ : θ < 1) (hc₀ : 0 < c₀) :
-~~~
+- $( t : \mathbb{R} )$
+
+The conclusion is
+
+$$
+\mathsf{ell} \thinspace Q \thinspace 0 \le \mathsf{ell} \thinspace Q \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ell_zero_le
+    (hQ : 1 ≤ Q)
+    (t : ℝ) :
+    ell Q 0 ≤ ell Q t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Local"]
+    m1["Ineq"]
+    m2["ZeroFree"]
+    m3["Bounds"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ZeroFreeRegion.Local](Local.lean) · [ZeroFreeRegion.Ineq](Ineq.lean) · [ZeroFreeRegion.ZeroFree](ZeroFree.lean) · [ZeroFreeRegion.Bounds](Bounds.lean)
 
 ## Files here
 
@@ -60,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Perron | 2 | [ZeroFreeRegion/Bounds](Bounds.lean) → [Perron/Abstract](../Perron/Abstract.lean) |
 | PrimeIdealTheorem | 2 | [ZeroFreeRegion/ZeroFree](ZeroFree.lean) → [PrimeIdealTheorem/Psi](../PrimeIdealTheorem/Psi.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

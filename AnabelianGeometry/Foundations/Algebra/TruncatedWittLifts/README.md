@@ -16,17 +16,52 @@ One exit from this directory is [Reduction](Reduction.lean), imported by [Assemb
 
 [TruncatedWittLifts/Reduction](Reduction.lean) → [FrobeniusModels/FromFibrePoints](../../Assembly/FrobeniusModels/FromFibrePoints.lean) → … 20 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Reduction.lean](Reduction.lean#L11) at line 11
+## Statement of `teichmullerPolyLift_zero`
 
-~~~lean
-theorem truncatedWitt_reduction_holds : PadicSections.G.WittFunctionFieldModel.RdK := ReductionFromResidue.wittLiftReduction_of_teichmullerResidue TeichmullerRingResidueProof.teichmullerRingResidue_holds
-~~~
+In this directory, [TruncatedWittLifts.FiltrationReduction](FiltrationReduction.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ReductionCompatibility.lean](ReductionCompatibility.lean#L12) at line 12
+- $( \mathsf{om} : \mathbf{N1} \thinspace k \thinspace p )$
 
-~~~lean
-theorem reductionOfLiftedPolynomial_holds : GeoOfGalS.ReductionOfLiftedPolynomial := by
-~~~
+- $( q \thinspace \kappa : \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `TeichmullerMapData`, $\mathbf{N2}$ denotes `coefficientwiseWittLift`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace \mathsf{om} \thinspace q \thinspace \kappa \thinspace 0 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem teichmullerPolyLift_zero
+    (om : TeichmullerMapData k p)
+    (q κ : ℕ) :
+    coefficientwiseWittLift om q κ 0 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiltrationMap"]
+    m1["FiltrationReduction"]
+    m2["TeichmullerInjective"]
+    m3["Statements"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TruncatedWittLifts.FiltrationMap](FiltrationMap.lean) · [TruncatedWittLifts.FiltrationReduction](FiltrationReduction.lean) · [TruncatedWittLifts.TeichmullerInjective](TeichmullerInjective.lean) · [WittLiftAxioms.Statements](../../FormalGeometry/WittLiftAxioms/Statements.lean) · [WittLiftAxioms.Main](../../FormalGeometry/WittLiftAxioms/Main.lean)
 
 ## Files here
 
@@ -72,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 2 | [TruncatedWittLifts/Reduction](Reduction.lean) → [AffinePoints/Homomorphisms](../../Curves/AffinePoints/Homomorphisms.lean) |
 | RigidGeometry | 2 | [TruncatedWittLifts/BaseChange](BaseChange.lean) → [DworkTraceBaseChange/Main](../../RigidGeometry/DworkTraceBaseChange/Main.lean) |
 | FibreFrobeniusTrace | 1 | [TruncatedWittLifts/ReductionCompatibility](ReductionCompatibility.lean) → [FibreFrobeniusTrace/PointPairs](../FibreFrobeniusTrace/PointPairs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [Basic](Basic.lean), imported by [Moduli/Integer
 
 [Convergence/Basic](Basic.lean) → [Integers/CurvesMeet](../../Integers/CurvesMeet.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L120) at line 120
+## Statement of `blocks_bot`
 
-~~~lean
-theorem ValidStage.valid (v : c.ValidStage s) : (c.tripod s x).Valid := by
-~~~
+In this directory, [Convergence.Slabs](Slabs.lean#L96) gives the following theorem. Section variables and instances remain in scope.
 
-From [Packing.lean](Packing.lean#L66) at line 66
+The conclusion is
 
-~~~lean
-theorem close_of_packed₂ [Complete Ω] {S} (h : IsPacking Φ) (h' : IsPacking Φ') (o : On S Φ) (o' : On Sᶜ Φ') {V : Slabs (Ω.Sub ι)} {V' : Slabs (Ω.Sub κ)}
-~~~
+$$
+\mathsf{blocks} \thinspace m \thinspace n \thinspace ( \bot : \mathbb{N} \to \mathbb{N} \to \Omega . \mathsf{Sub} \thinspace ( \iota \times \kappa ) ) = \bot
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem blocks_bot :
+    blocks m n (⊥ : ℕ → ℕ → Ω.Sub (ι × κ)) = ⊥
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Slabs"]
+    m2["Defs"]
+    m3["Packing"]
+    m4["DiagonalArgument"]
+    m5["Shift"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Tripod.Basic](../../Tripod/Basic.lean) · [Convergence.Slabs](Slabs.lean) · [Germ.Defs](../Defs.lean) · [Convergence.Packing](Packing.lean) · [Convergence.DiagonalArgument](DiagonalArgument.lean) · [Convergence.Shift](Shift.lean)
 
 ## Files here
 
@@ -66,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Invariant | 1 | [Convergence/Basic](Basic.lean) → [Invariant/Defs](../../Invariant/Defs.lean) |
 | Main.lean | 1 | [Convergence/Main](Main.lean) → [Germ/Main](../Main.lean) |
 | QuaternionForms | 1 | [Convergence/Packing](Packing.lean) → [Triangle/TwoFactors](../../../../QuaternionForms/GlobalCurve/Cover/Triangle/TwoFactors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

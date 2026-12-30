@@ -16,17 +16,53 @@ One exit from this directory is [CollisionOnMesh](CollisionOnMesh.lean), importe
 
 [Collision/CollisionOnMesh](CollisionOnMesh.lean) → [Laws/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CollisionOnMesh.lean](CollisionOnMesh.lean#L56) at line 56
+## Statement of `mergedSubobjectWire_fst₂`
 
-~~~lean
-theorem colOnMesh : ColOnMesh := by
-~~~
+In this directory, [Collision.MergeNetworkSum](MergeNetworkSum.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MergeInequality.lean](MergeInequality.lean#L33) at line 33
+- $\lbrace r : \mathbb{N} \rbrace$
 
-~~~lean
-theorem mergeInequality_of (good : GoodComparator) (network : NetworkSum) (mesh : ColOnMesh) : MergeInequality := by
-~~~
+- $\lbrace Y \thinspace Z : \mathbb{Z} \to A . M . \mathsf{Sub} \thinspace \mathsf{Unit} \rbrace$
+
+- $( i : \mathbb{Z} )$
+
+Here $\mathbf{N1}$ denotes `mergedSubobjectWire`.
+
+The conclusion is
+
+$$
+( \mathbf{N1} \thinspace r \thinspace Y \thinspace Z \thinspace i ) . 1 = \mathsf{Merge} . \mathsf{conv} \thinspace r \thinspace Y \thinspace Z \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mergedSubobjectWire_fst₂
+    {r : ℕ}
+    {Y Z : ℤ → A.M.Sub Unit}
+    (i : ℤ) :
+    (mergedSubobjectWire r Y Z i).1 = Merge.conv r Y Z i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["MergeNetworkSum"]
+    m2["Collision.Main"]
+    m3["Laws.Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Collision.Statement](Statement.lean) · [Collision.MergeNetworkSum](MergeNetworkSum.lean) · [Collision.Main](Main.lean) · [Laws.Main](../Main.lean)
 
 ## Files here
 
@@ -66,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 6 | [Collision/CollisionOnMesh](CollisionOnMesh.lean) → [Laws/Main](../Main.lean) |
 | SumsAndMeets | 4 | [Collision/CollisionOnMesh](CollisionOnMesh.lean) → [SumsAndMeets/CollisionAsSum](../SumsAndMeets/CollisionAsSum.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

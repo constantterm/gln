@@ -16,17 +16,49 @@ One exit from this directory is [InitialPoints](InitialPoints.lean), imported by
 
 [AnticyclotomicBase/InitialPoints](InitialPoints.lean) → [AuxiliaryFields/Main](../AuxiliaryFields/Main.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [InitialPoints.lean](InitialPoints.lean#L10) at line 10
+## Statement of `Roots.exists_bases`
 
-~~~lean
-structure IsAnti (F' : Subgroup (𝔾 p)) (Q : Set (Place p)) (γ : 𝔾 p → ℤ_[p]) : Prop where
-~~~
+In this directory, [AnticyclotomicBase.Roots](Roots.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Roots.lean](Roots.lean#L13) at line 13
+- $( r : \mathsf{Roots} \thinspace O \thinspace A )$
 
-~~~lean
-theorem Bases.exists_chain (B : Bases O A) : ∃ 𝔜, B.Under 𝔜 := JetLifting.exists_chain B
-~~~
+The conclusion is
+
+$$
+\exists B : \mathsf{Bases} \thinspace O \thinspace A , B . \mathsf{toRoots} = r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Roots.exists_bases
+    (r : Roots O A) :
+    ∃ B : Bases O A, B.toRoots = r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InitialPoints"]
+    m1["Roots"]
+    m2["Main"]
+    m3["BasePoints"]
+    m4["Critical"]
+    m5["CriticalRatio"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AnticyclotomicBase.InitialPoints](InitialPoints.lean) · [AnticyclotomicBase.Roots](Roots.lean) · [BasePoints.Main](../BasePoints/Main.lean) · [Lifting.BasePoints](../Lifting/BasePoints.lean) · [ParallelLoci.Critical](../../ParallelLoci/Critical.lean) · [CriticalRatio.CriticalRatio](../../../../AllFieldsProofs/EveryField/CriticalRatio/CriticalRatio.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ParallelLoci | 2 | [AnticyclotomicBase/Roots](Roots.lean) → [ParallelLoci/Critical](../../ParallelLoci/Critical.lean) |
 | AuxiliaryFields | 1 | [AnticyclotomicBase/InitialPoints](InitialPoints.lean) → [AuxiliaryFields/Main](../AuxiliaryFields/Main.lean) |
 | Cocycles | 1 | [AnticyclotomicBase/InitialPoints](InitialPoints.lean) → [Cocycles/Class](../Cocycles/Class.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Boxes/Tight/Main
 
 [Excess/Main](Main.lean) → [Tight/Main](../Tight/Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L78) at line 78
+## Statement of `log_card_le`
 
-~~~lean
-theorem le_norm_box_sq : ∃ C : ℕ, ∀ (S : W.Stage) {t N : ℕ}, S.level ≤ L.kernel N → 1 ≤ t → t ≤ N →
-~~~
+In this directory, [Excess.LevelStep](LevelStep.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Tower.lean](Tower.lean#L138) at line 138
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem IsTower.inner_size_le : ∃ C : ℕ, ∀ {S : W.Stage} {t N : ℕ} {Ω : ℕ → Type} [∀ n, Finite (Ω n)]
-~~~
+The conclusion is
+
+$$
+\mathsf{log} \thinspace ( \mathsf{Nat} . \mathsf{card} \thinspace ( \Omega \thinspace n ) ) \le C \cdot n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem log_card_le
+    (n : ℕ) :
+    log (Nat.card (Ω n)) ≤ C * n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OneLevel"]
+    m1["LevelStep"]
+    m2["Tower"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Excess.OneLevel](OneLevel.lean) · [Excess.LevelStep](LevelStep.lean) · [Excess.Tower](Tower.lean) · [Excess.Main](Main.lean)
 
 ## Files here
 
@@ -61,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FineMarks | 4 | [Excess/Defs](Defs.lean) → [Noise/NoiseBoxTower](../../FineMarks/Noise/NoiseBoxTower.lean) |
 | RandomWalk | 1 | [Excess/Main](Main.lean) → [RandomWalk/Main](../RandomWalk/Main.lean) |
 | Tight | 1 | [Excess/Main](Main.lean) → [Tight/Main](../Tight/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

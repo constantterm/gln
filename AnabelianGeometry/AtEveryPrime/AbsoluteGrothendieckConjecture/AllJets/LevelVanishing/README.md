@@ -16,17 +16,54 @@ One exit from this directory is [DerivativeBound](DerivativeBound.lean), importe
 
 [LevelVanishing/DerivativeBound](DerivativeBound.lean) → [LevelOperators/Main](../LevelOperators/Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [DerivativeBound.lean](DerivativeBound.lean#L59) at line 59
+## Statement of `xt_one_mem_fn_of_isHom_atEveryPrime`
 
-~~~lean
-theorem norm_fallingFactorial_correctedDerivative_le_atEveryPrime {B : ClosedSurfaceGroupGalois.L0.BaseAtEveryPrime p} {c : ClosedSurfaceGroupGalois.L0.CapAtEveryPrime p B} {T : Module.End ℂ_[p] (c.F → …
-~~~
+In a related module on the import path, [DerivativeBasics.HomomorphismWeights](../../InnerNilpotentPart/DerivativeBasics/HomomorphismWeights.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L25) at line 25
+- $\lbrace \varphi : V \to \mathbb{C} \mathbf{N1} [ p ] \rbrace$
 
-~~~lean
-theorem vanishingOnLevels_of_senOperatorWeightFacts_atEveryPrime (hS : SemisimplePartExists) (hT : SenOperatorWeightFactsAtEveryPrime p) : VanishingOnLevelsAtEveryPrime p := by
-~~~
+- $( h \varphi : \mathbf{N2} \thinspace p \thinspace V \thinspace \varphi )$
+
+Here $\mathbf{N1}$ denotes `_`, $\mathbf{N2}$ denotes `isContinuousHomToCp`.
+
+The conclusion is
+
+$$
+\mathsf{xt} \thinspace p \thinspace V \thinspace 1 \thinspace \varphi \in \mathsf{Fn} \thinspace p \thinspace ( \mathsf{ac} \thinspace p \thinspace \rho )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem xt_one_mem_fn_of_isHom_atEveryPrime
+    {φ : V → ℂ_[p]}
+    (hφ : isContinuousHomToCp p V φ) :
+    xt p V 1 φ ∈ Fn p (ac p ρ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HomomorphismWeights"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>AllJets.LevelVanishing.DerivativeBound"]
+    m2["LevelVanishing.Main"]
+    m3["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.AllJets.LevelVanishing.DerivativeBound"]
+    m4["LevelOperators.Main"]
+    m5["Polynomial<br/>Differences.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[DerivativeBasics.HomomorphismWeights](../../InnerNilpotentPart/DerivativeBasics/HomomorphismWeights.lean) · [LevelVanishing.DerivativeBound](DerivativeBound.lean) · [LevelVanishing.Main](Main.lean) · [LevelVanishing.DerivativeBound](../../../../AbsoluteGrothendieckConjecture/AllJets/LevelVanishing/DerivativeBound.lean) · [LevelOperators.Main](../LevelOperators/Main.lean) · [PolynomialDifferences.Main](../../FirstOrderJets/PolynomialDifferences/Main.lean)
 
 ## Files here
 
@@ -55,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LevelOperators | 1 | [LevelVanishing/DerivativeBound](DerivativeBound.lean) → [LevelOperators/Main](../LevelOperators/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [ProductFormula/GaussMap](ProductFormula/GaussMa
 
 [ProductFormula/GaussMap](ProductFormula/GaussMap.lean) → [ThetaHeight/GaussMapHeight](../../../../AbelianVarieties/ThetaHeight/GaussMapHeight.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ProductFormula/GaussMap.lean](ProductFormula/GaussMap.lean#L127) at line 127
+## Statement of `exists_finset`
 
-~~~lean
-theorem gaussWithOf : GaussWithOf := by
-~~~
+In this directory, [AlgebraicPoints.Denominators](Denominators.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProductFormula/NormalisedBound.lean](ProductFormula/NormalisedBound.lean#L36) at line 36
+- $( z : \zeta \to F )$
 
-~~~lean
-theorem normalBoundWithOf : NormalBoundWithOf := by
-~~~
+The conclusion is
+
+$$
+\exists T : \mathsf{Finset} \thinspace ( \mathsf{FinitePlace} \thinspace F ) , \forall v \notin T , \forall i , v \thinspace ( z \thinspace i ) \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_finset
+    (z : ζ → F) :
+    ∃ T : Finset (FinitePlace F), ∀ v ∉ T, ∀ i, v (z i) ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RationalFunctions"]
+    m1["Denominators"]
+    m2["IdealOfExponents"]
+    m3["PolynomialConstants"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Vojta.RationalFunctions](../../AllDegrees/Vojta/RationalFunctions.lean) · [AlgebraicPoints.Denominators](Denominators.lean) · [Minkowski.IdealOfExponents](../../Polarised/Hull/Minkowski/IdealOfExponents.lean) · [RelativeDiscriminant.PolynomialConstants](../../RelativeDiscriminant/PolynomialConstants.lean)
 
 ## Subdirectories
 
@@ -78,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RelativeDiscriminant | 18 | [AlgebraicPoints/ArchimedeanScale](ArchimedeanScale.lean) → [RelativeDiscriminant/Assembly](../../RelativeDiscriminant/Assembly.lean) |
 | AbelianVarieties | 2 | [ProductFormula/GaussMap](ProductFormula/GaussMap.lean) → [ThetaHeight/GaussMapHeight](../../../../AbelianVarieties/ThetaHeight/GaussMapHeight.lean) |
 | AlgebraicPoints | 1 | [ProductFormula/VojtaInequality](ProductFormula/VojtaInequality.lean) → [AlgebraicPoints/Assembly](../../AlgebraicPoints/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

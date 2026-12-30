@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [LocalPolynomials/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `one_mem_symplecticTorusPolynomials`
 
-~~~lean
-theorem ArtinGalois.ConditionalImplications.coreBoundOfLocalFactorMean_holds : ArtinGalois.ConditionalImplications.CoreBoundOfLocalFactorMean := by
-~~~
+In this directory, [LocalPolynomials.BoundedLaurentPolynomials](BoundedLaurentPolynomials.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RootBounds.lean](RootBounds.lean#L103) at line 103
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem localPolynomialMeanContinuation_holds : LocalPolynomialMeanContinuation := by
-~~~
+Here $\mathbf{N1}$ denotes `SymplecticTorusPolynomials`.
+
+The conclusion is
+
+$$
+( 1 : ( \mathsf{Fin} \thinspace n \to \mathbb{R} ) \to \mathbb{C} ) \in \mathbf{N1} \thinspace n \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_mem_symplecticTorusPolynomials
+    (n : ℕ) :
+    (1 : (Fin n → ℝ) → ℂ) ∈ SymplecticTorusPolynomials n 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SymplecticMonomial<br/>Orthogonality"]
+    m1["BoundedLaurent<br/>Polynomials"]
+    m2["LocalPolynomialMean"]
+    m3["KoikeLittlewood"]
+    m4["TorusDegree"]
+    m5["BesselInequality"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalPolynomials.SymplecticMonomialOrthogonality](SymplecticMonomialOrthogonality.lean) · [LocalPolynomials.BoundedLaurentPolynomials](BoundedLaurentPolynomials.lean) · [ThetaSystems.LocalPolynomialMean](../../Statements/ThetaSystems/LocalPolynomialMean.lean) · [LocalPolynomials.KoikeLittlewood](KoikeLittlewood.lean) · [LocalPolynomials.TorusDegree](TorusDegree.lean) · [LocalPolynomials.BesselInequality](BesselInequality.lean)
 
 ## Files here
 
@@ -79,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [LocalPolynomials/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

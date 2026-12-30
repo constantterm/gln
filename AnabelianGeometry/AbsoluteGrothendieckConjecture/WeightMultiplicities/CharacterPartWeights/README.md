@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [CharacterPartWeights/Main](Main.lean) → [WeightMultiplicities/Assembly](../Assembly.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L77) at line 77
+## Statement of `lagrangeVanishingAtZero_coeff`
 
-~~~lean
-theorem nonzero_weights_at_least_three_cusps : NonzeroWeightsAtLeastThreeCusps p := by
-~~~
+In this directory, [CharacterPartWeights.Moments](Moments.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CuspCharacters.lean](CuspCharacters.lean#L60) at line 60
+- $( S : \mathsf{Finset} \thinspace \mathbb{Z} )$
 
-~~~lean
-theorem exists_character_cusp_values_of_sum_eq_zero₂ {g n : ℕ} {α β : Fin g → F} {x : Fin n → F} (hM : MarkSys p α β x) (m : ℕ)
-~~~
+- $( k : \mathbb{Z} )$
+
+Here $\mathbf{N1}$ denotes `lagrangeVanishingAtZero`.
+
+The conclusion is
+
+$$
+( \mathbf{N1} \thinspace K \thinspace S \thinspace k ) . \mathsf{coeff} \thinspace 0 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lagrangeVanishingAtZero_coeff
+    (S : Finset ℤ)
+    (k : ℤ) :
+    (lagrangeVanishingAtZero K S k).coeff 0 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Moments"]
+    m1["Main"]
+    m2["Assembly"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[CharacterPartWeights.Moments](Moments.lean) · [CharacterPartWeights.Main](Main.lean) · [WeightMultiplicities.Assembly](../Assembly.lean)
 
 ## Files here
 
@@ -57,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly.lean | 1 | [CharacterPartWeights/Main](Main.lean) → [WeightMultiplicities/Assembly](../Assembly.lean) |
 | DeterminantFactorization | 1 | [CharacterPartWeights/CuspCharacters](CuspCharacters.lean) → [Determinant/WeightsAtCusps](../../DeterminantFactorization/Determinant/WeightsAtCusps.lean) |
 | TowersAndLogarithmicForms | 1 | [CharacterPartWeights/CuspCharacters](CuspCharacters.lean) → [WeightsAtCusps/CharacterFunctions](../../TowersAndLogarithmicForms/WeightsAtCusps/CharacterFunctions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

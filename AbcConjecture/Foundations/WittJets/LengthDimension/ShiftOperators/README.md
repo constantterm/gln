@@ -16,17 +16,45 @@ One exit from this directory is [Basis](Basis.lean), imported by [WittJets/Lengt
 
 [ShiftOperators/Basis](Basis.lean) → [LengthDimension/CellOperators](../CellOperators.lean) → … 15 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Basis.lean](Basis.lean#L71) at line 71
+## Statement of `mem_killed`
 
-~~~lean
-theorem bdeg_eq_of_bdeg_indicator_eq {s a : WittPolynomials.Mon dep} (h : ∀ l, WittPolynomials.generatorDegree₂ p (WittPolynomials.towerIndicator {l}) s = WittPolynomials.generatorDegree₂ p (WittPolynom…
-~~~
+In this directory, [ShiftOperators.Shift](Shift.lean#L64) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Shift.lean](Shift.lean#L64) at line 64
+- $\lbrace e^{\prime} \thinspace e \thinspace f : M . \mathsf{toPP} . \mathsf{defEnd} \rbrace$
 
-~~~lean
-theorem mem_killed {e' e f : M.toPP.defEnd} : f ∈ killed e' e ↔ e' * f * e = 0 := .rfl
-~~~
+The conclusion is
+
+$$
+f \in \mathsf{killed} \thinspace e^{\prime} \thinspace e \leftrightarrow e^{\prime} \cdot f \cdot e = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_killed
+    {e' e f : M.toPP.defEnd} :
+    f ∈ killed e' e ↔ e' * f * e = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EndomorphismImages"]
+    m1["Shift"]
+    m2["FiniteGradings"]
+    m3["CellOperators"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[DefinableSubmodules.EndomorphismImages](../../../Preliminaries/DefinableSubmodules/EndomorphismImages.lean) · [ShiftOperators.Shift](Shift.lean) · [LengthDimension.FiniteGradings](../FiniteGradings.lean) · [LengthDimension.CellOperators](../CellOperators.lean)
 
 ## Files here
 
@@ -55,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | CellOperators.lean | 2 | [ShiftOperators/Basis](Basis.lean) → [LengthDimension/CellOperators](../CellOperators.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

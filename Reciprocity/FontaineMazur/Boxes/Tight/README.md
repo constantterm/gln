@@ -16,17 +16,42 @@ One exit from this directory is [Main](Main.lean), imported by [Character/Consti
 
 [Tight/Main](Main.lean) → [Constituents/ReadingBox](../../Character/Constituents/ReadingBox.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L176) at line 176
+## Statement of `exists_le`
 
-~~~lean
-theorem box_congruent (A : ℕ) : ∃ C : ℕ, ∀ (S : W.Stage) {t n : ℕ}, S.level ≤ L.kernel n → 1 ≤ t → t ≤ n →
-~~~
+In this directory, [Tight.Flat](Flat.lean#L177) gives the following theorem. Section variables and instances remain in scope.
 
-From [DisplacedReadings.lean](DisplacedReadings.lean#L134) at line 134
+The conclusion is
 
-~~~lean
-theorem isBoxData_mark : ∃ C : ℕ, ∀ S : W.Stage, S.level ≤ L.coarse → ∀ {t n : ℕ}, 1 ≤ t → t ≤ n →
-~~~
+$$
+\exists \varepsilon \thinspace r , M . \mathsf{IsBoxData} \thinspace z \thinspace m \thinspace \varepsilon \thinspace r \thinspace X \land \varepsilon \cdot r \le e
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_le :
+    ∃ ε r, M.IsBoxData z m ε r X ∧ ε * r ≤ e
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Flat"]
+    m2["SeedDisplacement"]
+    m3["Frobenius"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Tight.Defs](Defs.lean) · [Tight.Flat](Flat.lean) · [Tight.SeedDisplacement](SeedDisplacement.lean) · [Mean.Frobenius](../Mean/Frobenius.lean)
 
 ## Files here
 
@@ -62,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FineMarks | 4 | [Tight/Main](Main.lean) → [Mark/DescentAtPlaces](../../FineMarks/Mark/DescentAtPlaces.lean) |
 | Mean | 4 | [Tight/DisplacedReadings](DisplacedReadings.lean) → [Mean/MarkedClasses](../Mean/MarkedClasses.lean) |
 | Character | 1 | [Tight/Main](Main.lean) → [Constituents/ReadingBox](../../Character/Constituents/ReadingBox.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

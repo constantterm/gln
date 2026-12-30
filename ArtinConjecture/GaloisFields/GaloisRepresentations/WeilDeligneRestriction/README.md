@@ -16,17 +16,58 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/Verti
 
 [WeilDeligneRestriction/Main](Main.lean) → [VerticalStripBounds/RamifiedPlacesSupport](../../LFunctions/VerticalStripBounds/RamifiedPlacesSupport.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `exists_indep`
 
-~~~lean
-theorem ArtinGalois.UnramifiedRestrictionExistence.localRestrictionStatement_holds : ArtinGalois.UnramifiedRestrictionExistence.LocalRestrictionOfBoundedConductor := by
-~~~
+In this directory, [WeilDeligneRestriction.SumOfCharacters](SumOfCharacters.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Mackey.lean](Mackey.lean#L18) at line 18
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem mackey {x y y' : LocalCorrespondence.LF} {n : ℕ} (j : LocalCorrespondence.Ext x y) (j' : LocalCorrespondence.Ext x y') (U : LocalCorrespondence.WD x n) (χ : LocalCorrespondence.WD y' 1)
-~~~
+- $\lbrace W : \mathsf{Type} \rbrace$
+
+- $( u : W \to \mathsf{Fin} \thinspace n \to \mathbb{C} )$
+
+- $( h : \mathsf{Submodule} . \mathsf{span} \thinspace \mathbb{C} \thinspace ( \mathsf{Set} . \mathsf{range} \thinspace u ) = \top )$
+
+Here $\mathbf{N1}$ denotes `LinearIndependent`.
+
+The conclusion is
+
+$$
+\exists b : \mathsf{Fin} \thinspace n \to W , \mathbf{N1} \thinspace \mathbb{C} \thinspace ( u \thinspace \circ b )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_indep
+    {n : ℕ}
+    {W : Type}
+    (u : W → Fin n → ℂ)
+    (h : Submodule.span ℂ (Set.range u) = ⊤) :
+    ∃ b : Fin n → W, LinearIndependent ℂ (u ∘ b)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalRestriction"]
+    m1["SumOfCharacters"]
+    m2["Mackey"]
+    m3["Main"]
+    m4["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[RamifiedPlaces.LocalRestriction](../../Statements/RamifiedPlaces/LocalRestriction.lean) · [WeilDeligneRestriction.SumOfCharacters](SumOfCharacters.lean) · [WeilDeligneRestriction.Mackey](Mackey.lean) · [WeilDeligneRestriction.Main](Main.lean) · [RamifiedPlaces.Assembly](../../Statements/RamifiedPlaces/Assembly.lean)
 
 ## Files here
 
@@ -55,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LFunctions | 1 | [WeilDeligneRestriction/Main](Main.lean) → [VerticalStripBounds/RamifiedPlacesSupport](../../LFunctions/VerticalStripBounds/RamifiedPlacesSupport.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

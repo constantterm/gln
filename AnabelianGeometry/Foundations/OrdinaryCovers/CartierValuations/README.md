@@ -16,17 +16,49 @@ One exit from this directory is [SeriesUniqueness](SeriesUniqueness.lean), impor
 
 [CartierValuations/SeriesUniqueness](SeriesUniqueness.lean) → [CartierOperator/ComponentRegularity](../../Curves/CartierOperator/ComponentRegularity.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SeriesUniqueness.lean](SeriesUniqueness.lean#L55) at line 55
+## Statement of `constantValueOneUnconditional_holds`
 
-~~~lean
-theorem boundedPoleFormsSpanEqUnconditional_holds (q : ℕ) : BoundedPoleFormsSpanEqUnconditional.{u} q := by
-~~~
+In this directory, [CartierValuations.SeriesUniqueness](SeriesUniqueness.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DecompositionUniqueness.lean](DecompositionUniqueness.lean#L30) at line 30
+- $( q : \mathbb{N} )$
 
-~~~lean
-theorem frobeniusCoeffUniqueImplication_holds (q : ℕ) : FrobeniusCoeffUniqueImplication.{u} q := by
-~~~
+Here $\mathbf{N1}$ denotes `ConstantValueOneUnconditional`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \lbrace u \rbrace \thinspace q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem constantValueOneUnconditional_holds
+    (q : ℕ) :
+    ConstantValueOneUnconditional.{u} q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Implications"]
+    m1["SeriesUniqueness"]
+    m2["ComponentRegularity"]
+    m3["ComponentOrderLemmas"]
+    m4["ReductionToHypotheses"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[CartierOperator.Implications](../CartierOperator/Implications.lean) · [CartierValuations.SeriesUniqueness](SeriesUniqueness.lean) · [CartierOperator.ComponentRegularity](../../Curves/CartierOperator/ComponentRegularity.lean) · [CartierInjectivity.ComponentOrderLemmas](../../Curves/CartierInjectivity/ComponentOrderLemmas.lean) · [CartierOperator.ReductionToHypotheses](../CartierOperator/ReductionToHypotheses.lean)
 
 ## Files here
 
@@ -57,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | CartierOperator | 6 | [CartierValuations/DecompositionUniqueness](DecompositionUniqueness.lean) → [CartierOperator/ReductionToHypotheses](../CartierOperator/ReductionToHypotheses.lean) |
 | Curves | 6 | [CartierValuations/SeriesUniqueness](SeriesUniqueness.lean) → [CartierOperator/ComponentRegularity](../../Curves/CartierOperator/ComponentRegularity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

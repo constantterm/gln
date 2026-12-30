@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [InfiniteGeometri
 
 [FiniteSubgroups/Main](Main.lean) → [ProPSurfaceExtensions/Assembly](../Assembly.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `mxT_sub`
 
-~~~lean
-theorem maximalFiniteSubgroups_of (ci : InfiniteIndexClosedSubgroups) (sd : SubgroupCohomologyStatement) (fx : FX) : MaximalFiniteSubgroups := by
-~~~
+In this directory, [FiniteSubgroups.GeneratorBound](GeneratorBound.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OrderPClasses.lean](OrderPClasses.lean#L39) at line 39
+- $( f : \alpha . \mathsf{ker} \to \mathsf{ZMod} \thinspace p )$
 
-~~~lean
-theorem finite_orderP_classes (ci : InfiniteIndexClosedSubgroups) (sd : SubgroupCohomologyStatement) (pr : ProP p B) (cj : Continuous j) (ij : Function.Injective j) (oj : IsOpen (j.range : Set B)) [nj :…
-~~~
+- $( x : \alpha . \mathsf{ker} )$
+
+The conclusion is
+
+$$
+( \mathsf{mxT} \thinspace \alpha \thinspace \sigma - 1 ) \thinspace f \thinspace x = f \thinspace ( \mathsf{MulAut} . \mathsf{conjNormal} \thinspace \sigma \thinspace x ) - f \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mxT_sub
+    (f : α.ker → ZMod p)
+    (x : α.ker) :
+    (mxT α σ - 1) f x = f (MulAut.conjNormal σ x) - f x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InvariantForms"]
+    m1["GeneratorBound"]
+    m2["CosetClassCount"]
+    m3["CosetClassFiniteness"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[FiniteSubgroups.InvariantForms](InvariantForms.lean) · [FiniteSubgroups.GeneratorBound](GeneratorBound.lean) · [FiniteSubgroups.CosetClassCount](CosetClassCount.lean) · [FiniteSubgroups.CosetClassFiniteness](CosetClassFiniteness.lean)
 
 ## Files here
 
@@ -62,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly.lean | 1 | [FiniteSubgroups/Main](Main.lean) → [ProPSurfaceExtensions/Assembly](../Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

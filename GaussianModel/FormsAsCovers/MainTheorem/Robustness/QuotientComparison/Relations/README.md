@@ -16,17 +16,49 @@ One exit from this directory is [SmallDegree](SmallDegree.lean), imported by [Qu
 
 [Relations/SmallDegree](SmallDegree.lean) → [Moduli/UniformOverCells](../Moduli/UniformOverCells.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [SmallDegree.lean](SmallDegree.lean#L140) at line 140
+## Statement of `eq_zero_of_forall_mul_eq_zero`
 
-~~~lean
-theorem eventually_rank_range_sectionAction_le : ∀ᶠ ζ in 𝓝 0, ∀ θ₀ ≤ ζ, ∀ {K : Type} [OpField K] {Y : X.Over} {H} {p a b : Deg H} {t} {M : GrMod (Y.all.deg H) (ModuleCat.{0} Kᵐᵒᵖ)}, X.IsBig H →
-~~~
+In this directory, [Relations.PolytopeVertices](PolytopeVertices.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PolytopeVertices.lean](PolytopeVertices.lean#L115) at line 115
+- $( e : a + g = b )$
 
-~~~lean
-theorem exists_between [Finite τ] {D : τ → P → ℝ} {Q} (poly : ∀ t, IsPoly X (D t) ∧ IsPoly X (Q - D t)) : ∃ n > 0, ∃ φ : τ → τ → Fin n × Fin n → X.F,
-~~~
+The conclusion is
+
+$$
+\forall v , ( \forall i , \mathsf{Over} . \mathsf{mul} \thinspace M \thinspace a \thinspace b \thinspace ( z \thinspace i ) \thinspace v = 0 ) \to v = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_zero_of_forall_mul_eq_zero
+    (e : a + g = b) :
+    ∀ v, (∀ i, Over.mul M a b (z i) v = 0) → v = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateRows"]
+    m1["PolytopeVertices"]
+    m2["CoordinateForms"]
+    m3["DeepModules"]
+    m4["Pushforward"]
+    m5["PolytopeRegularisation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Relations.IntermediateRows](IntermediateRows.lean) · [Relations.PolytopeVertices](PolytopeVertices.lean) · [Spans.CoordinateForms](../../../Products/Spans/CoordinateForms.lean) · [Covers.DeepModules](../../Covers/DeepModules.lean) · [Relations.Pushforward](Pushforward.lean) · [ExactRegularisation.PolytopeRegularisation](../../ExactRegularisation/PolytopeRegularisation.lean)
 
 ## Files here
 
@@ -68,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Moduli | 2 | [Relations/SmallDegree](SmallDegree.lean) → [Moduli/UniformOverCells](../Moduli/UniformOverCells.lean) |
 | Comparison | 1 | [Relations/TwistsAndNullMaps](TwistsAndNullMaps.lean) → [Comparison/FixedTwist](../Comparison/FixedTwist.lean) |
 | Conversion | 1 | [Relations/DegreeGrid](DegreeGrid.lean) → [Conversion/CellDataExistence](../Conversion/CellDataExistence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,54 @@ One exit from this directory is [ApproximateIdempotent](ApproximateIdempotent.le
 
 [Sheets/ApproximateIdempotent](ApproximateIdempotent.lean) → [KodairaSpencer/Injectivity](../../KodairaSpencer/Injectivity.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ApproximateIdempotent.lean](ApproximateIdempotent.lean#L94) at line 94
+## Statement of `mem_Om_of_fixed_by_J`
 
-~~~lean
-theorem exists_chartRingElementCondition : W0 → ForAllCharts₂ fun _ _ X c => ∀ (M : CompletedChartRing c) t B J V ρ b, IsChartInSheetDisc t B J c V ρ b → ∃ ε, ChartRingElementCondition t B J c M V ρ b ε…
-~~~
+In this directory, [Sheets.ApproximateIdempotent](ApproximateIdempotent.lean#L74) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Solution.lean](Solution.lean#L77) at line 77
+- $\lbrace f : X . \Omega \rbrace$
 
-~~~lean
-theorem exists_solution_on_sheet : W0 → H1 → ForAllCharts₂ fun p _ X c => ∀ (M : CompletedChartRing c) t B J V ρ b ε, ChartRingElementCondition t B J c M V ρ b ε →
-~~~
+- $( k : \forall s \in J , s \thinspace f = f )$
+
+Here $\mathbf{N1}$ denotes `UnramifiedElements`.
+
+The conclusion is
+
+$$
+f \in c . \mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_Om_of_fixed_by_J
+    {f : X.Ω}
+    (k : ∀ s ∈ J, s f = f) :
+    f ∈ c.UnramifiedElements
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Reduction<br/>StatementsPart01"]
+    m1["ApproximateIdempotent"]
+    m2["BoundedFunctions"]
+    m3["ValueHomomorphism"]
+    m4["RankOnePlaces"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SurfaceGroupActions.ReductionStatementsPart01](../../ReductionStatementsPart01.lean) · [Sheets.ApproximateIdempotent](ApproximateIdempotent.lean) · [Basic.BoundedFunctions](../../SenTheory/Basic/BoundedFunctions.lean) · [Basic.ValueHomomorphism](../../SenTheory/Basic/ValueHomomorphism.lean) · [Sheets.RankOnePlaces](RankOnePlaces.lean) · [Sheets.Main](Main.lean)
 
 ## Files here
 
@@ -59,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | KodairaSpencer | 3 | [Sheets/ApproximateIdempotent](ApproximateIdempotent.lean) → [KodairaSpencer/Injectivity](../../KodairaSpencer/Injectivity.lean) |
 | Assembly | 2 | [Sheets/Main](Main.lean) → [Assembly/Part01](../Assembly/Part01.lean) |
 | UnitCriterion | 1 | [Sheets/Solution](Solution.lean) → [UnitCriterion/LowerBound](../UnitCriterion/LowerBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

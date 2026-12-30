@@ -16,17 +16,49 @@ One exit from this directory is [HomomorphismsDetectCusps](HomomorphismsDetectCu
 
 [OpenCurves/HomomorphismsDetectCusps](HomomorphismsDetectCusps.lean) → [Nodes/Curves](../../../../ProPReciprocityLaw/Eigenforms/Nodes/Curves.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [HomomorphismsDetectCusps.lean](HomomorphismsDetectCusps.lean#L153) at line 153
+## Statement of `syF`
 
-~~~lean
-theorem curveTypeReduction_of_nonscalar (kt : AdmissibleCurveCondition) (aic : AIc) (aif : AIf) (nsc : NSc) (ns2 : NonscalarOfMapToCompleteCurve) (ns3 : NonscalarForPuncturedCurve) : CurveTypeReduction …
-~~~
+In this directory, [OpenCurves.ConvergenceRate](ConvergenceRate.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IndependentCoefficients.lean](IndependentCoefficients.lean#L35) at line 35
+- $( \mathsf{sy} : Y . \mathbf{N1} \thinspace O \thinspace x )$
 
-~~~lean
-theorem admissibleCurveCondition_holds : AdmissibleCurveCondition := by
-~~~
+Here $\mathbf{N1}$ denotes `IsOpenFreeProPBasis`.
+
+The conclusion is
+
+$$
+1 \le h \land \mathsf{Fr} \thinspace p \thinspace O \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem syF
+    (sy : Y.IsOpenFreeProPBasis O x) :
+    1 ≤ h ∧ Fr p O x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FreeLine"]
+    m1["ConvergenceRate"]
+    m2["LevelPoints"]
+    m3["Invariance"]
+    m4["ActionOnHomomorphisms"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[OpenCurves.FreeLine](FreeLine.lean) · [OpenCurves.ConvergenceRate](ConvergenceRate.lean) · [RowsAndFlags.LevelPoints](RowsAndFlags/LevelPoints.lean) · [KernelTrace.Invariance](../KernelTrace/Invariance.lean) · [OpenCurves.ActionOnHomomorphisms](ActionOnHomomorphisms.lean)
 
 ## Subdirectories
 
@@ -103,5 +135,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 25 | [OpenCurves/CompleteCurveAbove](CompleteCurveAbove.lean) → [Open/Part02](../../Assembly/Open/Part02.lean) |
 | ProPReciprocityLaw | 6 | [OpenCurves/HomomorphismsDetectCusps](HomomorphismsDetectCusps.lean) → [Nodes/Curves](../../../../ProPReciprocityLaw/Eigenforms/Nodes/Curves.lean) |
 | CurvesOverTowers | 1 | [OpenCurves/GroupMapContinuity](GroupMapContinuity.lean) → [RankBound/Part02](../../../CurvesOverTowers/PadicSeriesOnSheets/RankBound/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

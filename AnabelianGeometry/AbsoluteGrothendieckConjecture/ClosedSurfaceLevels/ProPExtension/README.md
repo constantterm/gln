@@ -16,17 +16,49 @@ One exit from this directory is [Kernel](Kernel.lean), imported by [AbsoluteGrot
 
 [ProPExtension/Kernel](Kernel.lean) → [ClosedSurfaceLevels/Main](../Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Kernel.lean](Kernel.lean#L32) at line 32
+## Statement of `normalizerNoPTorsion_of_invariants`
 
-~~~lean
-theorem levelKernelGroups_of_normalizerNoPTorsion (hTo : NormalizerModResidualNoPTorsion p) (hO : OneCaseStatement p) (hT : TwistedConjugationAction p) : LevelKernelGroupsStatement p := by
-~~~
+In this directory, [ProPExtension.TorsionFree](TorsionFree.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L13) at line 13
+- $( \mathsf{hNum} : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem level_proP_extension : Quo_Cut p := level_proP_extension_of_invariants p (ProPQuotientInvariants.nu_num p)
-~~~
+Here $\mathbf{N1}$ denotes `QuotientGenusAndHomologyAction`, $\mathbf{N2}$ denotes `NormalizerModResidualNoPTorsion`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem normalizerNoPTorsion_of_invariants
+    (hNum : QuotientGenusAndHomologyAction p) :
+    NormalizerModResidualNoPTorsion p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TreeAndCurves"]
+    m1["TorsionFree"]
+    m2["IntermediateTheorems"]
+    m3["IntermediateStatements"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[NodalSurfaceGroups.TreeAndCurves](../../NodalSurfaceGroups/TreeAndCurves.lean) · [ProPExtension.TorsionFree](TorsionFree.lean) · [ProfiniteSurfaceGroup.IntermediateTheorems](../../ProfiniteSurfaceGroup/IntermediateTheorems.lean) · [ClosedSurfaceLevels.IntermediateStatements](../IntermediateStatements.lean) · [ClosedSurfaceLevels.Main](../Main.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 3 | [ProPExtension/Kernel](Kernel.lean) → [ClosedSurfaceLevels/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

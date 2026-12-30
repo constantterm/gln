@@ -16,17 +16,45 @@ One exit from this directory is [AbstractSequence](AbstractSequence.lean), impor
 
 [RegularSequence/AbstractSequence](AbstractSequence.lean) → [CuspForms/RegularSequence](../RegularSequence.lean) → … 12 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [AbstractSequence.lean](AbstractSequence.lean#L153) at line 153
+## Statement of `mem_fn`
 
-~~~lean
-theorem exists_reg {ι : Type} [Fintype ι] {n : ℕ} (card : Fintype.card ι = n) {o : ι} (h : ∃ t : ι → A, t o = C.τ ∧ (∀ i, t i ∈ C.has a ξ I) ∧
-~~~
+In this directory, [RegularSequence.IwahoriCell](IwahoriCell.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PrincipalSeriesQuotient.lean](PrincipalSeriesQuotient.lean#L139) at line 139
+- $\lbrace f : G \to \mathbb{C} \rbrace$
 
-~~~lean
-theorem vals_fin : ∃ s : Finset (Tor N S), ∀ t : Tor N S, vals (.ofMul t) = 0 → ∃ b ∈ s, tor (b⁻¹ * t) ∈ lv N r := by
-~~~
+The conclusion is
+
+$$
+f \in \mathsf{Fn} \thinspace J \leftrightarrow \forall g , \forall j \in J , f \thinspace ( g \cdot j ) = f \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_fn
+    {f : G → ℂ} :
+    f ∈ Fn J ↔ ∀ g, ∀ j ∈ J, f (g * j) = f g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["IwahoriCell"]
+    m2["AdelicCell"]
+    m3["EigenfunctionSpan"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ArithmeticGroupCohomology.Defs](../../../../../../Functoriality/SmallRank/HomologicalAlgebra/ArithmeticGroupCohomology/Defs.lean) · [RegularSequence.IwahoriCell](IwahoriCell.lean) · [RegularSequence.AdelicCell](AdelicCell.lean) · [RegularSequence.EigenfunctionSpan](EigenfunctionSpan.lean)
 
 ## Files here
 
@@ -57,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RegularSequence.lean | 2 | [RegularSequence/AbstractSequence](AbstractSequence.lean) → [CuspForms/RegularSequence](../RegularSequence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

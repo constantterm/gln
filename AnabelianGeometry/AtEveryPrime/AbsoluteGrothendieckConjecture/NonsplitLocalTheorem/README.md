@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [NodalCurves/Indu
 
 [NonsplitLocalTheorem/Main](Main.lean) → [InducedIsomorphisms/Hypotheses](../NodalCurves/InducedIsomorphisms/Hypotheses.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L23) at line 23
+## Statement of `inl_inj`
 
-~~~lean
-theorem localTheoremOneCusp_holds₂_atEveryPrime : NonsplitLocalTheoremAtLeastOneCuspAtEveryPrime p := top_of_atEveryPrime p (markedExtensionCuspSection_holds_atEveryPrime p) (cusp_section_gives_split_hy…
-~~~
+In this directory, [NonsplitLocalTheorem.CrossedProducts](CrossedProducts.lean#L133) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CrossedProducts.lean](CrossedProducts.lean#L159) at line 159
+- $\lbrace v \thinspace w : X . F \rbrace$
 
-~~~lean
-theorem continuous_right : Continuous (GroupCrossedProductAtEveryPrime.right : GroupCrossedProductAtEveryPrime A → A.G1) := continuous_pair.snd
-~~~
+Here $\mathbf{N1}$ denotes `GroupCrossedProductAtEveryPrime`.
+
+The conclusion is
+
+$$
+( \mathsf{inl} \thinspace v : \mathbf{N1} \thinspace A ) = \mathsf{inl} \thinspace w \leftrightarrow v = w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inl_inj
+    {v w : X.F} :
+    (inl v : GroupCrossedProductAtEveryPrime A) = inl w ↔ v = w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.NonsplitLocalTheorem.CrossedProducts"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>NonsplitLocalTheorem.CrossedProducts"]
+    m2["GaussPointClasses"]
+    m3["FactorSystem"]
+    m4["Statement"]
+    m5["Notation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[NonsplitLocalTheorem.CrossedProducts](../../../AbsoluteGrothendieckConjecture/NonsplitLocalTheorem/CrossedProducts.lean) · [NonsplitLocalTheorem.CrossedProducts](CrossedProducts.lean) · [GenusZero.GaussPointClasses](../GenusZero/GaussPointClasses.lean) · [CrossedProduct.FactorSystem](CrossedProduct/FactorSystem.lean) · [NonsplitLocalTheorem.Statement](Statement.lean) · [NonsplitLocalTheorem.Notation](Notation.lean)
 
 ## Subdirectories
 
@@ -77,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NodalCurves | 3 | [NonsplitLocalTheorem/Main](Main.lean) → [InducedIsomorphisms/Hypotheses](../NodalCurves/InducedIsomorphisms/Hypotheses.lean) |
 | NonsplitCompleteCurves | 2 | [NonsplitLocalTheorem/Notation](Notation.lean) → [CompleteCurveTowers/PointsOfFunctionFields](../NonsplitCompleteCurves/CrossedProductTowers/CompleteCurveTowers/PointsOfFunctionFields.lean) |
 | SmoothCurveNoNode | 2 | [NonsplitLocalTheorem/CrossedProducts](CrossedProducts.lean) → [SmoothCurveNoNode/IntermediateStatements](../SmoothCurveNoNode/IntermediateStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

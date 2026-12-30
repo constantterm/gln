@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [GlobalCurve/Cove
 
 [HiddenLength/Main](Main.lean) → [Cover/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L44) at line 44
+## Statement of `eq`
 
-~~~lean
-theorem Model.nearly (p : φ.PresentsCover N α) {X' Y'} (r : M.span.Rel X' X) (s : M.span.Rel Y' Y) (x : M.tame X) (y : M.tame Y) (u : N.field U) (l : X ⊔ Y ≤ U)
-~~~
+In this directory, [HiddenLength.HeightGrowthRate](HeightGrowthRate.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DensePlaces.lean](DensePlaces.lean#L155) at line 155
+- $( h : \mathsf{Same} \thinspace s \thinspace I^{\prime} \thinspace I )$
 
-~~~lean
-theorem RankGe.exists_generator {q : Const L} (h : RankGe φ d (1 - ‖q‖)) : ∃ u x y, d * x + u * (entire L).ofConst q * y = 1 := by
-~~~
+The conclusion is
+
+$$
+\mathsf{height} \thinspace I^{\prime} = \mathsf{height} \thinspace I \land \mathsf{sheafCorank} \thinspace I^{\prime} = \mathsf{sheafCorank} \thinspace I
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq
+    (h : Same s I' I) :
+    height I' = height I ∧ sheafCorank I' = sheafCorank I
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["HeightGrowthRate"]
+    m2["HeightPreservingCopies"]
+    m3["Denominators"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Integers.Main](../../../../Foundations/Integers/Main.lean) · [HiddenLength.HeightGrowthRate](HeightGrowthRate.lean) · [GaloisCurves.HeightPreservingCopies](../../../../Foundations/Motives/GaloisCurves/HeightPreservingCopies.lean) · [HiddenLength.Denominators](Denominators.lean)
 
 ## Files here
 
@@ -61,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | DensityOfPlaces.lean | 1 | [HiddenLength/Main](Main.lean) → [Cover/DensityOfPlaces](../DensityOfPlaces.lean) |
 | Main.lean | 1 | [HiddenLength/Main](Main.lean) → [Cover/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

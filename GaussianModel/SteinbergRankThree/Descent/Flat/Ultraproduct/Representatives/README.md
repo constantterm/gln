@@ -16,17 +16,47 @@ One exit from this directory is [Classes](Classes.lean), imported by [Flat/Ultra
 
 [Representatives/Classes](Classes.lean) → [Ultraproduct/Representatives](../Representatives.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Classes.lean](Classes.lean#L122) at line 122
+## Statement of `nonneg_of_mono`
 
-~~~lean
-theorem shorter (D : F.SurfaceClass) : Shorter B F (σ.proj D) D := fun s c => by simpa only [map_sum, map_smul, proj_act] using σ.le_proj_sq (∑ g ∈ s, c g • F.act g D)
-~~~
+In this directory, [Representatives.Positivity](Positivity.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Degrees.lean](Degrees.lean#L79) at line 79
+- $( p : 0 \le a )$
 
-~~~lean
-theorem Rep.finite (h : σ.Rep X X') (x : 𝓕.Rational X) : B.V.Finite X' := ⟨h.over, fun ε e => by
-~~~
+The conclusion is
+
+$$
+0 \le f \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nonneg_of_mono
+    (p : 0 ≤ a) :
+    0 ≤ f a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NefAdjoint"]
+    m1["Positivity"]
+    m2["Representatives.Classes"]
+    m3["BaseChange.Classes"]
+    m4["Representatives"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[BaseChange.NefAdjoint](../../../BaseChange/NefAdjoint.lean) · [Representatives.Positivity](Positivity.lean) · [Representatives.Classes](Classes.lean) · [BaseChange.Classes](../../../BaseChange/Classes.lean) · [Ultraproduct.Representatives](../Representatives.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Representatives.lean | 1 | [Representatives/Classes](Classes.lean) → [Ultraproduct/Representatives](../Representatives.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

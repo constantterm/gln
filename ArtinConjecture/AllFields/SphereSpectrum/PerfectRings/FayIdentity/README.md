@@ -16,17 +16,42 @@ One exit from this directory is [KroneckerCocycle](KroneckerCocycle.lean), impor
 
 [FayIdentity/KroneckerCocycle](KroneckerCocycle.lean) → [AdelicLine/Line](../AdelicLine/Line.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [KroneckerCocycle.lean](KroneckerCocycle.lean#L133) at line 133
+## Statement of `exists_bump`
 
-~~~lean
-lemma hl_compl_act_eq_sum (γ : GL J E) (y i) : hl Pᶜ (act P γ y i) = ∑ n, γ.val i n • hl Pᶜ (y n) :=
-~~~
+In this directory, [FayIdentity.RankOne](RankOne.lean#L58) gives the following lemma. Section variables and instances remain in scope.
 
-From [RankTwo.lean](RankTwo.lean#L157) at line 157
+The conclusion is
 
-~~~lean
-theorem fay_identity (a₁ a₂ a₃ : E) (φ : Z₂ P → k) (s : IsSch φ) :
-~~~
+$$
+\exists \psi : \mathsf{half} \thinspace P \to k , \mathsf{IsSch} \thinspace \psi \land \psi \thinspace 0 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma exists_bump :
+    ∃ ψ : half P → k, IsSch ψ ∧ ψ 0 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KroneckerCocycle"]
+    m1["RankOne"]
+    m2["Combinatorics"]
+    m3["RankTwo"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[FayIdentity.KroneckerCocycle](KroneckerCocycle.lean) · [FayIdentity.RankOne](RankOne.lean) · [FayIdentity.Combinatorics](Combinatorics.lean) · [FayIdentity.RankTwo](RankTwo.lean)
 
 ## Files here
 
@@ -59,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbsoluteClassDefs.lean | 1 | [FayIdentity/KroneckerCocycle](KroneckerCocycle.lean) → [PerfectRings/AbsoluteClassDefs](../AbsoluteClassDefs.lean) |
 | AdelicLine | 1 | [FayIdentity/KroneckerCocycle](KroneckerCocycle.lean) → [AdelicLine/Line](../AdelicLine/Line.lean) |
 | KroneckerKernel.lean | 1 | [FayIdentity/RankTwo](RankTwo.lean) → [PerfectRings/KroneckerKernel](../KroneckerKernel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

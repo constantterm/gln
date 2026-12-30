@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Descent/Flat/Mai
 
 [GenericJets/Main](Main.lean) → [Flat/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L43) at line 43
+## Statement of `Reduced.exc_le_add_of_reduced`
 
-~~~lean
-theorem Over.Imitates.exists_spread (d : F.IsTrue D) : ∃ (Z : ℕ → F.Ω.Sub Unit) (S : Set Site), S.Countable ∧ (∀ n, F.v.field (Z n) ∧ On S (Z n)) ∧
-~~~
+In this directory, [GenericJets.TermSections](TermSections.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Normalisation.lean](Normalisation.lean#L80) at line 80
+- $( h : \mathsf{Reduced} \thinspace k \thinspace c \thinspace E \thinspace N \thinspace Y \thinspace s \thinspace \delta \thinspace M \thinspace \pi )$
 
-~~~lean
-theorem exists_normal (le : k ≤ F) (m : k M) (y : F Y) :
-~~~
+The conclusion is
+
+$$
+\mathsf{exc} \thinspace N \thinspace Y \le \mathsf{exc} \thinspace M \thinspace Y + \delta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Reduced.exc_le_add_of_reduced
+    (h : Reduced k c E N Y s δ M π) :
+    exc N Y ≤ exc M Y + δ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DenseSections"]
+    m1["TermSections"]
+    m2["Normalisation"]
+    m3["FatPointVanishing"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[GenericJets.DenseSections](DenseSections.lean) · [GenericJets.TermSections](TermSections.lean) · [GenericJets.Normalisation](Normalisation.lean) · [Surface.FatPointVanishing](../../../Surface/FatPointVanishing.lean) · [GenericJets.Main](Main.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Copies | 1 | [GenericJets/Normalisation](Normalisation.lean) → [Dense/Intersections](../Copies/Dense/Intersections.lean) |
 | Main.lean | 1 | [GenericJets/Main](Main.lean) → [Flat/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

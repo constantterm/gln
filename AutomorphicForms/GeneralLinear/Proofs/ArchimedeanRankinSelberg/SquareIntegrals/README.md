@@ -16,17 +16,47 @@ One exit from this directory is [Left](Left.lean), imported by [GeneralLinear/Ev
 
 [SquareIntegrals/Left](Left.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Left.lean](Left.lean#L10) at line 10
+## Statement of `D1_0s`
 
-~~~lean
-theorem main : ArchimedeanWhittakerIntegrals.ModulusCharacterKernelRules → ArchimedeanRankinSelberg.IwasawaDecompositionBounds₂ → BlockMatrixCyclicConjugation → St_inv → St_tor → NearCentreMajorantLeft …
-~~~
+In this directory, [SquareIntegrals.LastRowBound](LastRowBound.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Right.lean](Right.lean#L11) at line 11
+- $( j : \mathsf{Fin} \thinspace r )$
 
-~~~lean
-theorem main : ArchimedeanWhittakerIntegrals.ModulusCharacterKernelRules → ArchimedeanRankinSelberg.IwasawaDecompositionBounds₂ → St_tor → NearCentreMajorantRight := by
-~~~
+The conclusion is
+
+$$
+( \mathsf{D1} \thinspace h \thinspace Y ) . \mathsf{val} \thinspace 0 \thinspace j . \mathsf{succ} = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem D1_0s
+    (j : Fin r) :
+    (D1 h Y).val 0 j.succ = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LeftInequalities"]
+    m1["LastRowBound"]
+    m2["Continuation"]
+    m3["Dual"]
+    m4["LeftIntegrand"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SquareIntegrals.LeftInequalities](LeftInequalities.lean) · [SquareIntegrals.LastRowBound](LastRowBound.lean) · [ArchimedeanRankinSelberg.Continuation](../../../ArchimedeanRankinSelberg/Continuation.lean) · [WhittakerFunctions.Dual](../../ArchimedeanModels/RealGroups/WhittakerFunctions/Dual.lean) · [SquareIntegrals.LeftIntegrand](LeftIntegrand.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 2 | [SquareIntegrals/Left](Left.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | ZetaIntegrals | 1 | [SquareIntegrals/LeftInequalities](LeftInequalities.lean) → [ZetaIntegrals/PointwiseBound](../ZetaIntegrals/PointwiseBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

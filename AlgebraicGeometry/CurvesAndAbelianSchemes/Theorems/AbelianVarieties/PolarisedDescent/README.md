@@ -16,17 +16,47 @@ One exit from this directory is [PullbackOfDescentDatum](PullbackOfDescentDatum.
 
 [PolarisedDescent/PullbackOfDescentDatum](PullbackOfDescentDatum.lean) → [WeilRestriction/GaloisDescent](../../../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/WeilRestriction/GaloisDescent.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PullbackOfDescentDatum.lean](PullbackOfDescentDatum.lean#L792) at line 792
+## Statement of `exists_not_mem`
 
-~~~lean
-theorem AlgebraicGeometry.PolarisedAbelianScheme.exists_isPullback_of_descent_of_faithfullyFlat
-~~~
+In this directory, [PolarisedDescent.ZariskiGluingRigidified](ZariskiGluingRigidified.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EtaleLocalPropertyIsoInvariant.lean](EtaleLocalPropertyIsoInvariant.lean#L424) at line 424
+- $( x : \mathsf{PrimeSpectrum} \thinspace S )$
 
-~~~lean
-theorem AlgebraicGeometry.PolarisedAbelianScheme.of_iso_of_forall_isPullback_of_forall_faithfullyFlat_etale
-~~~
+The conclusion is
+
+$$
+\exists i , r \thinspace i \notin x . \mathsf{asIdeal}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_not_mem
+    (x : PrimeSpectrum S) :
+    ∃ i, r i ∉ x.asIdeal
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LevelStructureLocal"]
+    m1["ZariskiGluingRigidified"]
+    m2["ZariskiGluingCharts"]
+    m3["OpenCommand"]
+    m4["ZariskiGluing"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PolarisedDescent.LevelStructureLocal](LevelStructureLocal.lean) · [PolarisedDescent.ZariskiGluingRigidified](ZariskiGluingRigidified.lean) · [PolarisedDescent.ZariskiGluingCharts](ZariskiGluingCharts.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [PolarisedDescent.ZariskiGluing](ZariskiGluing.lean)
 
 ## Files here
 
@@ -69,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ModuliSpaces | 7 | [PolarisedDescent/EtaleLocalPropertyIsoInvariant](EtaleLocalPropertyIsoInvariant.lean) → [PolarisedAbelianSchemes/FineModuliPrimitiveRootDescent](../../ModuliSpaces/PolarisedAbelianSchemes/FineModuliPrimitiveRootDescent.lean) |
 | FramedPolarised | 1 | [PolarisedDescent/LocalPullbackOfIso](LocalPullbackOfIso.lean) → [FramedPolarised/LocalReframeThetaAdapted](../FramedPolarised/LocalReframeThetaAdapted.lean) |
 | Motives | 1 | [PolarisedDescent/PullbackOfDescentDatum](PullbackOfDescentDatum.lean) → [WeilRestriction/GaloisDescent](../../../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/WeilRestriction/GaloisDescent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

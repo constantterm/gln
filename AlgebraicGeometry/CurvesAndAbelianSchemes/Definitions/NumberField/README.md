@@ -16,17 +16,47 @@ One exit from this directory is [ArchimedeanSemilocal](ArchimedeanSemilocal.lean
 
 [NumberField/ArchimedeanSemilocal](ArchimedeanSemilocal.lean) → [AutomorphicForm/TwistedOrbitalIntegral](../AutomorphicForm/TwistedOrbitalIntegral.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ArchimedeanSemilocal.lean](ArchimedeanSemilocal.lean#L268) at line 268
+## Statement of `mem_levelOne_iff`
 
-~~~lean
-theorem continuous_conorm :
-~~~
+In this directory, [NumberField.AdelicLevel](AdelicLevel.lean#L596) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AdelicHaarMeasure.lean](AdelicHaarMeasure.lean#L195) at line 195
+- $\lbrace g : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace 2 ) \thinspace ( \mathsf{AdeleRing} \thinspace R \thinspace K ) \rbrace$
 
-~~~lean
-theorem isHaarMeasure_adelicGLHaar :
-~~~
+The conclusion is
+
+$$
+g \in \mathsf{levelOne} \thinspace R \thinspace K \thinspace N \leftrightarrow \mathsf{glFin} \thinspace R \thinspace K \thinspace g \in \mathsf{finiteLevelOne} \thinspace R \thinspace K \thinspace N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_levelOne_iff
+    {g : GL (Fin 2) (AdeleRing R K)} :
+    g ∈ levelOne R K N ↔ glFin R K g ∈ finiteLevelOne R K N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdelicHaarMeasure"]
+    m1["AdelicLevel"]
+    m2["FactorizableTestFunction"]
+    m3["SmoothAutomorphic<br/>Function"]
+    m4["WindowedSiegelSet"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[NumberField.AdelicHaarMeasure](AdelicHaarMeasure.lean) · [NumberField.AdelicLevel](AdelicLevel.lean) · [AutomorphicForm.FactorizableTestFunction](../AutomorphicForm/FactorizableTestFunction.lean) · [AutomorphicForm.SmoothAutomorphicFunction](../AutomorphicForm/SmoothAutomorphicFunction.lean) · [AutomorphicForm.WindowedSiegelSet](../AutomorphicForm/WindowedSiegelSet.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AutomorphicForm | 10 | [NumberField/ArchimedeanSemilocal](ArchimedeanSemilocal.lean) → [AutomorphicForm/TwistedOrbitalIntegral](../AutomorphicForm/TwistedOrbitalIntegral.lean) |
 | ArtinConjecture | 5 | [NumberField/AdelicHaarMeasure](AdelicHaarMeasure.lean) → [HeckeCharacterDensity/DeepCharacters](../../../../ArtinConjecture/GaloisFields/Adeles/HeckeCharacterDensity/DeepCharacters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

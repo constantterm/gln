@@ -16,17 +16,50 @@ One exit from this directory is [Cells](Cells.lean), imported by [Laminations/Sy
 
 [Digits/Cells](Cells.lean) → [Symbols/Main](../../Laminations/Symbols/Main.lean) → … 4 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Cells.lean](Cells.lean#L86) at line 86
+## Statement of `val_seg`
 
-~~~lean
-theorem finiteEntropy {Ω : Type} [MeasurableSpace Ω] (𝒞 : Colours Ω) (Γ : Type) [Group Γ] [MulAction Γ Ω] [𝒞.Invariant Γ] [IsAdelic Γ Ω]
-~~~
+In this directory, [Digits.ReadDigits](ReadDigits.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L92) at line 92
+- $\lbrace d : \mathbb{N} \to X \to \mathsf{ZMod} \thinspace b \rbrace$
 
-~~~lean
-theorem hasLogarithmicTests_of_adelic_action (L : Lin) [Sited L] [Complete L] [IsGaussian L] {Γ Ω : Type} [Group Γ] [MulAction Γ Ω] [MeasurableSpace Ω] [StandardBorelSpace Ω]
-~~~
+- $\lbrace i \thinspace x \thinspace y \rbrace$
+
+The conclusion is
+
+$$
+( \mathsf{seg} \thinspace d \thinspace i ) . \mathsf{val} \thinspace x = ( \mathsf{seg} \thinspace d \thinspace i ) . \mathsf{val} \thinspace y \leftrightarrow \forall j \lt i , d \thinspace j \thinspace x = d \thinspace j \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem val_seg
+    {d : ℕ → X → ZMod b}
+    {i x y} :
+    (seg d i).val x = (seg d i).val y ↔ ∀ j < i, d j x = d j y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CellsAndDigits"]
+    m1["ReadDigits"]
+    m2["Carries"]
+    m3["BasicStates"]
+    m4["RealPadicDigits"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Digits.CellsAndDigits](CellsAndDigits.lean) · [Digits.ReadDigits](ReadDigits.lean) · [Digits.Carries](Carries.lean) · [Digits.BasicStates](BasicStates.lean) · [Digits.RealPadicDigits](RealPadicDigits.lean)
 
 ## Files here
 
@@ -70,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Laminations | 1 | [Digits/Cells](Cells.lean) → [Symbols/Main](../../Laminations/Symbols/Main.lean) |
 | Main.lean | 1 | [Digits/Main](Main.lean) → [Labels/Main](../Main.lean) |
 | SteinbergForms | 1 | [Digits/Main](Main.lean) → [ConstantLabels/Limit](../../../SteinbergForms/ConstantLabels/Limit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

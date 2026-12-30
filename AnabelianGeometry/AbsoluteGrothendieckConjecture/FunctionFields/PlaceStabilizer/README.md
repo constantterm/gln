@@ -16,17 +16,47 @@ One exit from this directory is [ClosedSubgroup](ClosedSubgroup.lean), imported 
 
 [PlaceStabilizer/ClosedSubgroup](ClosedSubgroup.lean) → [KummerTheory/CyclicInertia](../../ProPCurveGroup/KummerTheory/CyclicInertia.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ClosedSubgroup.lean](ClosedSubgroup.lean#L37) at line 37
+## Statement of `valuation_lt_one_iff_eq_zero_or_inv_not_mem₂`
 
-~~~lean
-theorem closed_acts (O : ValuationSubring M) (s : M) (c : k) :
-~~~
+In this directory, [PlaceStabilizer.ActionOnUniformizer](ActionOnUniformizer.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L14) at line 14
+- $( z : M )$
 
-~~~lean
-theorem exists_stabiliser_with_prescribed_ratio_values {O : ValuationSubring M} {V : Place k F} {t : F} (hO : O.comap (algebraMap F M) = V.1)
-~~~
+The conclusion is
+
+$$
+O . \mathsf{valuation} \thinspace z \lt 1 \leftrightarrow z = 0 \lor z^{-1} \notin O
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_lt_one_iff_eq_zero_or_inv_not_mem₂
+    (z : M) :
+    O.valuation z < 1 ↔ z = 0 ∨ z⁻¹ ∉ O
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteStabilizer"]
+    m1["ActionOnUniformizer"]
+    m2["ValuationComap"]
+    m3["RamificationIndex"]
+    m4["FiniteLevel"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[FunctionFields.FiniteStabilizer](../FiniteStabilizer.lean) · [PlaceStabilizer.ActionOnUniformizer](ActionOnUniformizer.lean) · [PlaceStabilizer.ValuationComap](ValuationComap.lean) · [FixedFields.RamificationIndex](../../../ProPGrothendieckConjecture/SurfaceGroupActions/NodalCurves/FixedFields/RamificationIndex.lean) · [PlaceStabilizer.FiniteLevel](FiniteLevel.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PlaceStabilizer.lean | 2 | [PlaceStabilizer/Main](Main.lean) → [FunctionFields/PlaceStabilizer](../PlaceStabilizer.lean) |
 | WeakMarkings | 2 | [PlaceStabilizer/ClosedSubgroup](ClosedSubgroup.lean) → [BranchPointCharacter/CompatibleRoots](../../WeakMarkings/CrossedProducts/BranchPointCharacter/CompatibleRoots.lean) |
 | NodalCurves | 1 | [PlaceStabilizer/FiniteLevel](FiniteLevel.lean) → [KummerCocycle/UnitResidues](../../NodalCurves/KummerCocycle/UnitResidues.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

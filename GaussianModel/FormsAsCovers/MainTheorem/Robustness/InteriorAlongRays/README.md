@@ -16,17 +16,49 @@ One exit from this directory is [HeightBoundsTranslates](HeightBoundsTranslates.
 
 [InteriorAlongRays/HeightBoundsTranslates](HeightBoundsTranslates.lean) → [FactorSteps/Main](../../FarBound/Wild/Square/FactorSteps/Main.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [HeightBoundsTranslates.lean](HeightBoundsTranslates.lean#L35) at line 35
+## Statement of `nef`
 
-~~~lean
-theorem exists_low {A : T.P → ℝ} (a : IsDivisor A) : ∃ M > 0, ∀ᶠ m in 𝓝 1, ∀ g : Special n, resGL n g.toGL = m → ∀ c ≥ (0 : ℝ),
-~~~
+In this directory, [InteriorAlongRays.Defs](Defs.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PolytopeHypotheses.lean](PolytopeHypotheses.lean#L92) at line 92
+- $( i )$
 
-~~~lean
-theorem exists_slight : ∃ B > (0 : ℝ), ∀ᶠ j in atTop, ∀ x > (0 : ℝ), ∀ v, IsConvex v → 0 ≤ v → Low χ (x / B) v →
-~~~
+The conclusion is
+
+$$
+r \thinspace i \in ( C \thinspace i ) . A . \mathsf{nef}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nef
+    (i) :
+    r i ∈ (C i).A.nef
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InteriorLengths"]
+    m1["InteriorAlongRays.Defs"]
+    m2["Main"]
+    m3["PolytopeHypotheses"]
+    m4["InteriorLengthsOffset"]
+    m5["FineSheaves.Defs"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Interior.InteriorLengths](../Interior/InteriorLengths.lean) · [InteriorAlongRays.Defs](Defs.lean) · [Interior.Main](../Interior/Main.lean) · [InteriorAlongRays.PolytopeHypotheses](PolytopeHypotheses.lean) · [FineSheaves.InteriorLengthsOffset](../FineSheaves/InteriorLengthsOffset.lean) · [FineSheaves.Defs](../FineSheaves/Defs.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Covers | 1 | [InteriorAlongRays/PolytopeHypotheses](PolytopeHypotheses.lean) → [Covers/BoundaryBoundsPolytope](../Covers/BoundaryBoundsPolytope.lean) |
 | FarBound | 1 | [InteriorAlongRays/HeightBoundsTranslates](HeightBoundsTranslates.lean) → [FactorSteps/Main](../../FarBound/Wild/Square/FactorSteps/Main.lean) |
 | PiecesTheorem | 1 | [InteriorAlongRays/HeightBoundsTranslates](HeightBoundsTranslates.lean) → [GeometricRank/Factor](../../PiecesTheorem/StrongRank/GeometricRank/Factor.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

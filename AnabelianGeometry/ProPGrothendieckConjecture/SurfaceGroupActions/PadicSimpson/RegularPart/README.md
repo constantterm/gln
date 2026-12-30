@@ -16,17 +16,50 @@ One exit from this directory is [ExponentialCancellation](ExponentialCancellatio
 
 [RegularPart/ExponentialCancellation](ExponentialCancellation.lean) → [Assembly/Part02](../Assembly/Part02.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ExponentialCancellation.lean](ExponentialCancellation.lean#L97) at line 97
+## Statement of `div_mem_iff_valuation_le`
 
-~~~lean
-theorem lp_b2 : W0 → FieldOnChart → NormOffFiniteFibres → RestrictionSmallCharts → CornerRules → DivisionStatement → KummerCocyclesFixedFields → InertiaGeneration → B2 := by
-~~~
+In this directory, [RegularPart.SimpleZero](SimpleZero.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OneComponent.lean](OneComponent.lean#L292) at line 292
+- $\lbrace f \thinspace g : X . \Omega \rbrace$
 
-~~~lean
-theorem lp_bn' : W0 → InertiaAtMarkedPoints → HomomorphismsWithGivenValues → CocyclesWithGivenValues → LayerRepresentations → FieldNaturality → CornerRules → CornerIsLogarithmicForm → B3 → SmallJetsAtZe…
-~~~
+- $( \mathsf{g0} : g \ne 0 )$
+
+The conclusion is
+
+$$
+f / g \in W \leftrightarrow W . \mathsf{valuation} \thinspace f \le W . \mathsf{valuation} \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem div_mem_iff_valuation_le
+    {f g : X.Ω}
+    (g0 : g ≠ 0) :
+    f / g ∈ W ↔ W.valuation f ≤ W.valuation g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCocycle"]
+    m1["SimpleZero"]
+    m2["SeparatingElement"]
+    m3["BoundedUnramified"]
+    m4["OneSheet"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Charts.OpenCocycle](../Charts/OpenCocycle.lean) · [RegularPart.SimpleZero](SimpleZero.lean) · [Charts.SeparatingElement](../Charts/SeparatingElement.lean) · [FixedRing.BoundedUnramified](../FixedRing/BoundedUnramified.lean) · [RegularPart.OneSheet](OneSheet.lean)
 
 ## Files here
 
@@ -60,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 3 | [RegularPart/ExponentialCancellation](ExponentialCancellation.lean) → [Assembly/Part02](../Assembly/Part02.lean) |
 | SmoothFibreTowers | 1 | [RegularPart/LogarithmicDerivativePoles](LogarithmicDerivativePoles.lean) → [SmoothFibreTowers/DerivativeOne](../../SmoothFibreTowers/DerivativeOne.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

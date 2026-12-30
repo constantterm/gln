@@ -16,17 +16,44 @@ One exit from this directory is [ForwardDifferencePolynomialCriterion](ForwardDi
 
 [Polynomials/ForwardDifferencePolynomialCriterion](ForwardDifferencePolynomialCriterion.lean) → [EulerCharacteristic/TwistPolynomial](../../Schemes/EulerCharacteristic/TwistPolynomial.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ForwardDifferencePolynomialCriterion.lean](ForwardDifferencePolynomialCriterion.lean#L150) at line 150
+## Statement of `monic_P`
 
-~~~lean
-theorem fwdDiff_iter_succ_eq_zero_iff_exists_polynomial_natDegree_le
-~~~
+In this directory, [Polynomials.MultiplicativeFunctionResultant](MultiplicativeFunctionResultant.lean#L323) gives the following theorem. Section variables and instances remain in scope.
 
-From [MultiplicativeFunctionResultant.lean](MultiplicativeFunctionResultant.lean#L406) at line 406
+The conclusion is
 
-~~~lean
-theorem Polynomial.exists_monic_eq_resultant_of_mul_of_forall_exists_mvPolynomial
-~~~
+$$
+( P \thinspace D \thinspace n \thinspace \mathsf{hpoly} ) . \mathsf{Monic} \land ( P \thinspace D \thinspace n \thinspace \mathsf{hpoly} ) . \mathsf{natDegree} = n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem monic_P :
+    (P D n hpoly).Monic ∧ (P D n hpoly).natDegree = n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["Multiplicative<br/>FunctionResultant"]
+    m2["EndomorphismDegree"]
+    m3["CurveOf<br/>AlgebraicallyClosed"]
+    m4["PotentiallyAbelian"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [Polynomials.MultiplicativeFunctionResultant](MultiplicativeFunctionResultant.lean) · [AbelianSurfaces.EndomorphismDegree](../../../../../Functoriality/SmallRank/AbelianVarieties/AbelianSurfaces/EndomorphismDegree.lean) · [FunctionFields.CurveOfAlgebraicallyClosed](../../Curves/FunctionFields/CurveOfAlgebraicallyClosed.lean) · [AbelianSurfaces.PotentiallyAbelian](../../../../../Functoriality/SmallRank/Assembly/AbelianSurfaces/PotentiallyAbelian.lean)
 
 ## Files here
 
@@ -53,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Schemes | 3 | [Polynomials/ForwardDifferencePolynomialCriterion](ForwardDifferencePolynomialCriterion.lean) → [EulerCharacteristic/TwistPolynomial](../../Schemes/EulerCharacteristic/TwistPolynomial.lean) |
 | Functoriality | 1 | [Polynomials/MultiplicativeFunctionResultant](MultiplicativeFunctionResultant.lean) → [AbelianSurfaces/EndomorphismDegree](../../../../../Functoriality/SmallRank/AbelianVarieties/AbelianSurfaces/EndomorphismDegree.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

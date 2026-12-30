@@ -16,17 +16,60 @@ One exit from this directory is [Existence](Existence.lean), imported by [Ellipt
 
 [FrobeniusElement/Existence](Existence.lean) → [DualBases/Main](../../EllipticCurves/DualBases/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L11) at line 11
+## Statement of `isometryAlgHom_apply`
 
-~~~lean
-theorem existsFrobeniusOfDegreeTwoMul_holds (hG0 : PadicSections.G.SectionDatumSenTheory.G0) : ExistsFrobeniusOfDegreeTwoMul := by
-~~~
+In a related module on the import path, [WeilGroupCommutator.EqualizerField](../../GaloisRepresentations/WeilGroupCommutator/EqualizerField.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteLevel.lean](FiniteLevel.lean#L10) at line 10
+- $( \mathsf{hG0} : \mathsf{PadicSections} . G . \mathbf{N1} . \mathsf{G0} )$
 
-~~~lean
-theorem exists_aut_rootOfUnity_eq_pow (hG0 : PadicSections.G.SectionDatumSenTheory.G0) {l : ℕ} [Fact l.Prime] (k : FinitePadicSubfield l) (e : ℕ)
-~~~
+- $( \tau^{\prime} : \mathsf{Au} \thinspace l )$
+
+- $( h \tau : \mathsf{Iso} \thinspace \tau^{\prime} )$
+
+- $( x : \mathbb{C} \mathbf{N2} [ l ] )$
+
+Here $\mathbf{N1}$ denotes `SectionDatumSenTheory`, $\mathbf{N2}$ denotes `_`.
+
+The conclusion is
+
+$$
+\mathsf{IsometryAlgHom} \thinspace \mathsf{hG0} \thinspace \tau^{\prime} \thinspace h \tau \thinspace x = \tau^{\prime} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isometryAlgHom_apply
+    (hG0 : PadicSections.G.SectionDatumSenTheory.G0)
+    (τ' : Au l)
+    (hτ : Iso τ')
+    (x : ℂ_[l]) :
+    IsometryAlgHom hG0 τ' hτ x = τ' x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EqualizerField"]
+    m1["Existence"]
+    m2["FiniteLevel"]
+    m3["Statement"]
+    m4["Main"]
+    m5["RootOfUnityPowers"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[WeilGroupCommutator.EqualizerField](../../GaloisRepresentations/WeilGroupCommutator/EqualizerField.lean) · [FrobeniusElement.Existence](Existence.lean) · [FrobeniusElement.FiniteLevel](FiniteLevel.lean) · [GaloisEquivariance.Statement](../../EllipticCurves/GaloisEquivariance/Statement.lean) · [DualBases.Main](../../EllipticCurves/DualBases/Main.lean) · [WeilGroupCommutator.RootOfUnityPowers](../../GaloisRepresentations/WeilGroupCommutator/RootOfUnityPowers.lean)
 
 ## Files here
 
@@ -55,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EllipticCurves | 1 | [FrobeniusElement/Existence](Existence.lean) → [DualBases/Main](../../EllipticCurves/DualBases/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,50 @@ One exit from this directory is [LocalHomomorphismExtension](LocalHomomorphismEx
 
 [LocalHomomorphisms/LocalHomomorphismExtension](LocalHomomorphismExtension.lean) → [ComplexUniformization/JacobianLatticeQuotient](../../AbelianVarieties/ComplexUniformization/JacobianLatticeQuotient.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LocalHomomorphismExtension.lean](LocalHomomorphismExtension.lean#L154) at line 154
+## Statement of `E_add`
 
-~~~lean
-theorem exists_unique_monoidHom_multiplicative_eq_of_forall_norm_lt_map_add
-~~~
+In this directory, [LocalHomomorphisms.LocalHomomorphismExtension](LocalHomomorphismExtension.lean#L84) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{hr} : 0 \lt r )$
+
+- $( v \thinspace w : V )$
+
+The conclusion is
+
+$$
+E \thinspace r \thinspace e_{0} \thinspace ( v + w ) = E \thinspace r \thinspace e_{0} \thinspace v \cdot E \thinspace r \thinspace e_{0} \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem E_add
+    (hr : 0 < r)
+    (v w : V) :
+    E r e₀ (v + w) = E r e₀ v * E r e₀ w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["LocalHomomorphism<br/>Extension"]
+    m2["JacobianLatticeQuotient"]
+    m3["CurveOf<br/>AlgebraicallyClosed"]
+    m4["Uniformisation"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [LocalHomomorphisms.LocalHomomorphismExtension](LocalHomomorphismExtension.lean) · [ComplexUniformization.JacobianLatticeQuotient](../../AbelianVarieties/ComplexUniformization/JacobianLatticeQuotient.lean) · [FunctionFields.CurveOfAlgebraicallyClosed](../../Curves/FunctionFields/CurveOfAlgebraicallyClosed.lean) · [GroupSchemes.Uniformisation](../../../../../Results/Clauses/AbelianVarieties/GroupSchemes/Uniformisation.lean)
 
 ## Files here
 
@@ -45,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AbelianVarieties | 1 | [LocalHomomorphisms/LocalHomomorphismExtension](LocalHomomorphismExtension.lean) → [ComplexUniformization/JacobianLatticeQuotient](../../AbelianVarieties/ComplexUniformization/JacobianLatticeQuotient.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

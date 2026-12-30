@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [IntertwiningMaps/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `coe_unitOfMatrix_of_isUnit`
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.St_base → St_ht → AdelicIwasawaDecomposition₃ → St_fin1 → ZetaIntegrandIntegrable → ConverseTheoremPreliminaries.SphericalHeckeGeneratorsCommute → St_rel → St…
-~~~
+In this directory, [IntertwiningMaps.Convolution](Convolution.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ZetaRelation.lean](ZetaRelation.lean#L10) at line 10
+- $\lbrace x : \mathsf{Mx} \thinspace n \thinspace K \rbrace$
 
-~~~lean
-theorem main : St_fin1 → St_nu → PrincipalSeriesModerateGrowth₂ → ZetaIntegralsFiniteDimensional → St_g2 := by
-~~~
+- $( h : \mathsf{IsUnit} \thinspace ( \mathsf{of} \thinspace x ) )$
+
+The conclusion is
+
+$$
+( ( \mathsf{uu} \thinspace x : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace K ) : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace K ) = \mathsf{of} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coe_unitOfMatrix_of_isUnit
+    {x : Mx n K}
+    (h : IsUnit (of x)) :
+    ((uu x : GL (Fin n) K) : Matrix (Fin n) (Fin n) K) = of x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SatakeParameters"]
+    m1["Convolution"]
+    m2["Main"]
+    m3["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[IntertwiningMaps.SatakeParameters](SatakeParameters.lean) · [IntertwiningMaps.Convolution](Convolution.lean) · [IntertwiningMaps.Main](Main.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -60,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EigenvectorFromZeros | 1 | [IntertwiningMaps/Invariance](Invariance.lean) → [BandPairing/EigenformPairing](../../EigenvectorFromZeros/BandPairing/EigenformPairing.lean) |
 | NumberFields | 1 | [IntertwiningMaps/Invariance](Invariance.lean) → [LanglandsLemma/ConstantTerm](../../../NumberFields/AutomorphicForms/LanglandsLemma/ConstantTerm.lean) |
 | WhittakerExponentBound | 1 | [IntertwiningMaps/Invariance](Invariance.lean) → [Denominators/LeadingTerms](../../WhittakerExponentBound/Denominators/LeadingTerms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

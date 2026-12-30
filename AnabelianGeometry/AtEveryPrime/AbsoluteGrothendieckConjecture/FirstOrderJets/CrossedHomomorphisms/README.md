@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [AllJets/Integral
 
 [CrossedHomomorphisms/Main](Main.lean) → [IntegralWeights/IntegralEigenvalues](../../AllJets/IntegralWeights/IntegralEigenvalues.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L14) at line 14
+## Statement of `jetSpacesBasicFacts_holds_atEveryPrime`
 
-~~~lean
-theorem jetSpacesBasicFacts_holds_atEveryPrime : JetSpacesBasicFactsAtEveryPrime p := by
-~~~
+In this directory, [CrossedHomomorphisms.Main](Main.lean#L14) gives the following theorem. Section variables and instances remain in scope.
 
-From [Derivative.lean](Derivative.lean#L30) at line 30
+Here $\mathbf{N1}$ denotes `JetSpacesBasicFactsAtEveryPrime`.
 
-~~~lean
-theorem adjoint_operator_crossedHom_atEveryPrime {Φ : W →ₗ[ℂ_[p]] (F → ℂ_[p])} (hΦ : Φ ∈ CrossedHomsToDual p W) : Crs W (adT T W hW.st Φ) := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem jetSpacesBasicFacts_holds_atEveryPrime :
+    JetSpacesBasicFactsAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Derivative"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>FirstOrderJets.CrossedHomomorphisms.Main"]
+    m2["Polynomial<br/>Differences.Main"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>FirstOrderJets.CrossedHomomorphisms.Main"]
+    m4["IntegralEigenvalues"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CrossedHomomorphisms.Derivative](Derivative.lean) · [CrossedHomomorphisms.Main](Main.lean) · [PolynomialDifferences.Main](../PolynomialDifferences/Main.lean) · [CrossedHomomorphisms.Main](../../../../AbsoluteGrothendieckConjecture/FirstOrderJets/CrossedHomomorphisms/Main.lean) · [IntegralWeights.IntegralEigenvalues](../../AllJets/IntegralWeights/IntegralEigenvalues.lean)
 
 ## Files here
 
@@ -57,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllJets | 1 | [CrossedHomomorphisms/Main](Main.lean) → [IntegralWeights/IntegralEigenvalues](../../AllJets/IntegralWeights/IntegralEigenvalues.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

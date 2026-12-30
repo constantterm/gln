@@ -16,17 +16,46 @@ One exit from this directory is [Steps](Steps.lean), imported by [PadicGroups/Lo
 
 [LanglandsClassification/Steps](Steps.lean) → [LocalLanglandsCorollaries/Statement](../LocalLanglandsCorollaries/Statement.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Steps.lean](Steps.lean#L59) at line 59
+## Statement of `exponent_zero`
 
-~~~lean
-structure St_operators : Prop where
-~~~
+In this directory, [LanglandsClassification.Exponents](Exponents.lean#L40) gives the following theorem. Section variables and instances remain in scope.
 
-From [Exponents.lean](Exponents.lean#L52) at line 52
+The conclusion is
 
-~~~lean
-theorem s_exponents {K : Type} [Field K] [NumberField K] [RankinSelbergDefinitions.AdeleTopologyProperties K] {v : Pl K} (L : Pairs.Place v) : St_exponents L :=
-~~~
+$$
+\pi . \mathsf{Exponent} \thinspace L \thinspace 0 \thinspace c \leftrightarrow c = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exponent_zero :
+    π.Exponent L 0 c ↔ c = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["JacquetLemma"]
+    m1["Exponents"]
+    m2["TwistsAndTensorProducts"]
+    m3["JacquetEmbedding"]
+    m4["CoefficientDecay"]
+    m5["ExponentsInStages"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[LanglandsClassification.JacquetLemma](JacquetLemma.lean) · [LanglandsClassification.Exponents](Exponents.lean) · [AdmissibleRepresentations.TwistsAndTensorProducts](../AdmissibleRepresentations/TwistsAndTensorProducts.lean) · [LanglandsClassification.JacquetEmbedding](JacquetEmbedding.lean) · [LanglandsClassification.CoefficientDecay](CoefficientDecay.lean) · [LanglandsClassification.ExponentsInStages](ExponentsInStages.lean)
 
 ## Files here
 
@@ -79,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CuspidalSupport | 2 | [LanglandsClassification/CasselmanCriteria](CasselmanCriteria.lean) → [CuspidalSupport/LocalComponents](../CuspidalSupport/LocalComponents.lean) |
 | WhittakerModels | 2 | [LanglandsClassification/CasselmanCriteria](CasselmanCriteria.lean) → [WhittakerModels/RegularSpace](../WhittakerModels/RegularSpace.lean) |
 | AdmissibleRepresentations | 1 | [LanglandsClassification/Steps](Steps.lean) → [AdmissibleRepresentations/CompactGroupMeans](../AdmissibleRepresentations/CompactGroupMeans.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [BaseData](BaseData.lean), imported by [LeafBund
 
 [Defs/BaseData](BaseData.lean) → [Example/GaloisData](../../LeafBundles/Example/GaloisData.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BaseData.lean](BaseData.lean#L251) at line 251
+## Statement of `lat_mono`
 
-~~~lean
-theorem levelAlgebra_mono_subfield (n : ℕ) {F F₂ : Subfield Cp} (h : F ≤ F₂) : S.A n F ≤ S.A n F₂ := by
-~~~
+In this directory, [Defs.BaseData](BaseData.lean#L242) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LeafBundle.lean](LeafBundle.lean#L19) at line 19
+- $\lbrace m \thinspace n : \mathbb{N} \rbrace$
 
-~~~lean
-structure leafFunctionData (S : W4Base p Cp G) (L : LeafData S) where
-~~~
+- $( h : m \le n )$
+
+The conclusion is
+
+$$
+S . \mathsf{lat} \thinspace m \le S . \mathsf{lat} \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lat_mono
+    {m n : ℕ}
+    (h : m ≤ n) :
+    S.lat m ≤ S.lat n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BaseData"]
+    m1["LeafData"]
+    m2["GaloisData"]
+    m3["FactorialNorms"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[Defs.BaseData](BaseData.lean) · [Defs.LeafData](LeafData.lean) · [Example.GaloisData](../../LeafBundles/Example/GaloisData.lean) · [ExponentialIndependence.FactorialNorms](../../LeafBundles/ClassDecomposition/ExponentialIndependence/FactorialNorms.lean)
 
 ## Files here
 
@@ -51,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MultiplicativeFormalGroupLeaf | 7 | [Defs/PolydiscBundle](PolydiscBundle.lean) → [MultiplicativeFormalGroup/Basic](../../MultiplicativeFormalGroupLeaf/MultiplicativeFormalGroup/Basic.lean) |
 | Invariants | 4 | [Defs/BaseData](BaseData.lean) → [Invariants/FixedFieldStatements](../Invariants/FixedFieldStatements.lean) |
 | Statements | 4 | [Defs/LeafData](LeafData.lean) → [Statements/Invariants](../Statements/Invariants.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

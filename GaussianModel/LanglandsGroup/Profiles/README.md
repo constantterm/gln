@@ -16,17 +16,47 @@ One exit from this directory is [Energy](Energy.lean), imported by [LanglandsGro
 
 [Profiles/Energy](Energy.lean) → [LowPoint/Basic](../LowPoint/Basic.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Energy.lean](Energy.lean#L135) at line 135
+## Statement of `of_letter`
 
-~~~lean
-theorem Gentle.exists_margin (h : Q.Gentle A ψ) (t : Q.Thin r α) (a : 1 ≤ A) (l : r ≤ 1 / 2) (s : 5 * r * A ≤ η) :
-~~~
+In this directory, [Profiles.LetterProfiles](LetterProfiles.lean#L74) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L51) at line 51
+- $( h : Q . \mathsf{letter} \thinspace n \thinspace i \thinspace z \ne 0 )$
 
-~~~lean
-theorem pos_word {z} (h : P.word y z ≠ 0) : Z.pos z ∈ Set.Ioo 0 1 := by
-~~~
+The conclusion is
+
+$$
+i \lt 2 \cdot n \cdot Z . \mathsf{pos} \thinspace z \land 2 \cdot n \cdot Z . \mathsf{pos} \thinspace z \lt i + 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem of_letter
+    (h : Q.letter n i z ≠ 0) :
+    i < 2 * n * Z.pos z ∧ 2 * n * Z.pos z < i + 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Energy"]
+    m1["LetterProfiles"]
+    m2["Main"]
+    m3["Basic"]
+    m4["Existence"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Profiles.Energy](Energy.lean) · [Profiles.LetterProfiles](LetterProfiles.lean) · [Profiles.Main](Main.lean) · [LowPoint.Basic](../LowPoint/Basic.lean) · [LowPoint.Existence](../LowPoint/Existence.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LowPoint | 5 | [Profiles/Energy](Energy.lean) → [LowPoint/Basic](../LowPoint/Basic.lean) |
 | FormsAsCovers | 1 | [Profiles/Main](Main.lean) → [FunctionFields/Group](../../FormsAsCovers/FibrePowers/FunctionFields/Group.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

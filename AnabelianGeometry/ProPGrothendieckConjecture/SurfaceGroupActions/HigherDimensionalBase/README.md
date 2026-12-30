@@ -16,17 +16,51 @@ One exit from this directory is [WeightsInAnyDimension](WeightsInAnyDimension.le
 
 [HigherDimensionalBase/WeightsInAnyDimension](WeightsInAnyDimension.lean) → [InertiaAndFiniteOrbits/MaximalCyclicOrbits](../../MarkedGroups/InertiaAndFiniteOrbits/MaximalCyclicOrbits.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WeightsInAnyDimension.lean](WeightsInAnyDimension.lean#L65) at line 65
+## Statement of `act_mv`
 
-~~~lean
-theorem openImageGivesWeights_of_basePointGroupData : SurfaceGroupOuterActions.SenTheoryOnInertia → SurfaceGroupOuterActions.WW → SurfaceGroupOuterActions.NoFixedCyclicClass → BasePointGroupData → OpenI…
-~~~
+In this directory, [HigherDimensionalBase.RingAction](RingAction.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L25) at line 25
+$$
+\lbrace x \thinspace y : \mathsf{RationalPoints}_{2} \thinspace k \thinspace t \rbrace
+$$
 
-~~~lean
-theorem m_head : SurfaceActionLimitTower.OneFibreAnyDimensionCriterion ∧ SurfaceActionLimitTower.WeightsZeroOneNoFiniteOrbitCriterion ∧ SurfaceActionLimitTower.DL ∧ SurfaceActionLimitTower.HypothesesJoi…
-~~~
+Here $\mathbf{N1}$ denotes `coordinateClosureAction`.
+
+The conclusion is
+
+$$
+\mathsf{MovesPointTo}_{3} \thinspace s \thinspace \mathsf{id} \thinspace x \thinspace y \leftrightarrow \forall a , y \thinspace ( \mathbf{N1} \thinspace s \thinspace h \thinspace a ) = x \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem act_mv
+    {x y : RationalPoints₂ k t} :
+    MovesPointTo₃ s id x y ↔ ∀ a, y (coordinateClosureAction s h a) = x a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmallSetStatements"]
+    m1["RingAction"]
+    m2["Spreading"]
+    m3["Chains"]
+    m4["FiniteStableSet"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[SurfaceGroupActions.SmallSetStatements](../SmallSetStatements.lean) · [HigherDimensionalBase.RingAction](RingAction.lean) · [HigherDimensionalBase.Spreading](Spreading.lean) · [HigherDimensionalBase.Chains](Chains.lean) · [HigherDimensionalBase.FiniteStableSet](FiniteStableSet.lean)
 
 ## Files here
 
@@ -100,5 +134,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | OpenImage | 9 | [HigherDimensionalBase/Reduction](Reduction.lean) → [OpenImage/FiniteIndex](../OpenImage/FiniteIndex.lean) |
 | IrreducibleLayers | 7 | [HigherDimensionalBase/Main](Main.lean) → [Layers/Frame](../../IrreducibleLayers/SurfaceGroupCase/Layers/Frame.lean) |
 | FieldOfDefinition | 3 | [HigherDimensionalBase/ConjugatePoints](ConjugatePoints.lean) → [FieldOfDefinition/IntegralElements](../FieldOfDefinition/IntegralElements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

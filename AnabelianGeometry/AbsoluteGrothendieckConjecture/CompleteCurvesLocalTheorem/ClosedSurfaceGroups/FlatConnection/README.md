@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [ClosedSurfaceGro
 
 [FlatConnection/Main](Main.lean) → [FlatConnection/Main](../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/ClosedSurfaceGroups/FlatConnection/Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L40) at line 40
+## Statement of `map_derivation_matrix_add`
 
-~~~lean
-theorem fc_integralSystemSolution (hp : 3 ≤ p) (d e R : ℕ) (act c up U T) (δ : Fin R → Fin (d + 1 + e) → ℤ_[p]) (S lam)
-~~~
+In this directory, [FlatConnection.ThetaOnMatrices](ThetaOnMatrices.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Flatness.lean](Flatness.lean#L16) at line 16
+- $( A \thinspace B : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace m ) \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathbf{N1} \thinspace p \thinspace ( d + 1 + e ) ) )$
 
-~~~lean
-theorem connection_flat_mod_weight_one (hS : TorsionTranslationRingHom p) (hD : TransportRankOne.PowerSeriesDivisionStep p) (hp : 3 ≤ p) {U Q0}
-~~~
+Here $\mathbf{N1}$ denotes `padicComplexPowerSeries`.
+
+The conclusion is
+
+$$
+( A + B ) . \mathsf{map} \thinspace ( \mathsf{senDerivation}_{2} \thinspace p \thinspace d \thinspace e \thinspace c \thinspace t ) = A . \mathsf{map} \thinspace ( \mathsf{senDerivation}_{2} \thinspace p \thinspace d \thinspace e \thinspace c \thinspace t ) + B . \mathsf{map} \thinspace ( \mathsf{senDerivation}_{2} \thinspace p \thinspace d \thinspace e \thinspace c \thinspace t )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem map_derivation_matrix_add
+    (A B : Matrix (Fin m) (Fin n) (padicComplexPowerSeries p (d + 1 + e))) :
+    (A + B).map (senDerivation₂ p d e c t) = A.map (senDerivation₂ p d e c t) + B.map (senDerivation₂ p d e c t)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TorsionPointFibre"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurves<br/>LocalTheorem.ClosedSurfaceGroups.FlatConnection.ThetaOnMatrices"]
+    m2["GaugeRule"]
+    m3["AtEveryPrime.AbsoluteGrothendieckConjecture.CompleteCurves<br/>LocalTheorem.ClosedSurfaceGroups.FlatConnection.ThetaOnMatrices"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[FlatConnection.TorsionPointFibre](TorsionPointFibre.lean) · [FlatConnection.ThetaOnMatrices](ThetaOnMatrices.lean) · [FlatConnection.GaugeRule](GaugeRule.lean) · [FlatConnection.ThetaOnMatrices](../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/ClosedSurfaceGroups/FlatConnection/ThetaOnMatrices.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 8 | [FlatConnection/Main](Main.lean) → [FlatConnection/Main](../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/ClosedSurfaceGroups/FlatConnection/Main.lean) |
 | ConstantClass | 1 | [FlatConnection/Main](Main.lean) → [ConstantClass/ClassHomomorphism](../ConstantClass/ClassHomomorphism.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,43 @@ One exit from this directory is [Main](Main.lean), imported by [Parameters/Archi
 
 [Sign/Main](Main.lean) → [Archimedean/Algebraic](../../Parameters/Archimedean/Algebraic.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L145) at line 145
+## Statement of `exists_involution`
 
-~~~lean
-theorem Tower.Realises.trace_conjugation (hU : T.Realises σ ⊤ w τ U) (conductor : T.LogConductor) (ar : IsArithmetic bad ⊤ w τ)
-~~~
+In this directory, [Sign.Involution](Involution.lean#L102) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [VanishingTrace.lean](VanishingTrace.lean#L156) at line 156
+- $( \mathsf{tr} : \forall a \in O , a . \mathsf{trace} = 0 )$
 
-~~~lean
-theorem IsSigned.eq_zero [BoundedPrimes fun k => ZMod (M k)] (h : IsSigned F β e s t) (conductor : T.LogConductor) (pos : 0 < e)
-~~~
+The conclusion is
+
+$$
+\exists S , \mathsf{Anti} \thinspace O \thinspace S \land S \cdot S = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_involution
+    (tr : ∀ a ∈ O, a.trace = 0) :
+    ∃ S, Anti O S ∧ S * S = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Involution"]
+    m1["VanishingTrace"]
+    m2["Main"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[Sign.Involution](Involution.lean) · [Sign.VanishingTrace](VanishingTrace.lean) · [Sign.Main](Main.lean)
 
 ## Files here
 
@@ -58,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Parameters | 1 | [Sign/Main](Main.lean) → [Archimedean/Algebraic](../../Parameters/Archimedean/Algebraic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

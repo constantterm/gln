@@ -16,17 +16,52 @@ One exit from this directory is [ValuationSubrings](ValuationSubrings.lean), imp
 
 [Transport/ValuationSubrings](ValuationSubrings.lean) → [FunctionsOfBoundedDegree/DegreeZeroDivisors](../../Curves/FunctionsOfBoundedDegree/DegreeZeroDivisors.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ValuationSubrings.lean](ValuationSubrings.lean#L37) at line 37
+## Statement of `valuationSubringMap_spec`
 
-~~~lean
-theorem valuationSubring_eq_top_iff_of_mem_iff {W : ValuationSubring K} {W' : ValuationSubring K'} (h : ∀ x, x ∈ W ↔ φ x ∈ W') :
-~~~
+In this directory, [Transport.ValuationSubrings](ValuationSubrings.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Towers.lean](Towers.lean#L102) at line 102
+- $( W : \mathbf{N1} \thinspace K )$
 
-~~~lean
-theorem unramifiedTower_transport_eq {thK : k ≃+* k'} {thL : L ≃+* L'} {th : A ≃+* A'} (hk : Compat thK thL)
-~~~
+- $( x : K )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`, $\mathbf{N2}$ denotes `valuationSubringMap`.
+
+The conclusion is
+
+$$
+x \in W \leftrightarrow \varphi \thinspace x \in \mathbf{N2} \thinspace \varphi \thinspace W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuationSubringMap_spec
+    (W : ValuationSubring K)
+    (x : K) :
+    x ∈ W ↔ φ x ∈ valuationSubringMap φ W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ValuationSubrings"]
+    m1["Towers"]
+    m2["DegreeZeroDivisors"]
+    m3["PullbackPlace"]
+    m4["PlacesOverPoints"]
+    m0 --> m1
+    m0 --> m2
+    m2 --> m3
+    m1 --> m4
+```
+
+[Transport.ValuationSubrings](ValuationSubrings.lean) · [Transport.Towers](Towers.lean) · [FunctionsOfBoundedDegree.DegreeZeroDivisors](../../Curves/FunctionsOfBoundedDegree/DegreeZeroDivisors.lean) · [FunctionsOfBoundedDegree.PullbackPlace](../../Curves/FunctionsOfBoundedDegree/PullbackPlace.lean) · [GenusZeroMaximalIdeal.PlacesOverPoints](../GenusZeroMaximalIdeal/PlacesOverPoints.lean)
 
 ## Files here
 
@@ -66,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [Transport/Main](Main.lean) → [FiniteClasses/LimitsAndFiniteness](../../Assembly/FiniteClasses/LimitsAndFiniteness.lean) |
 | CanonicalInertiaGenerators | 1 | [Transport/CanonicalGenerators](CanonicalGenerators.lean) → [CanonicalInertiaGenerators/TowerTransport](../CanonicalInertiaGenerators/TowerTransport.lean) |
 | CoverOfLine | 1 | [Transport/Automorphisms](Automorphisms.lean) → [CoverOfLine/GaloisIsomorphism](../CoverOfLine/GaloisIsomorphism.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

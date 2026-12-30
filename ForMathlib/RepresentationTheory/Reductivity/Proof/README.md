@@ -16,17 +16,47 @@ One exit from this directory is [Coefficients](Coefficients.lean), imported by [
 
 [Proof/Coefficients](Coefficients.lean) → [Reductivity/Theorems](../Theorems.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Coefficients.lean](Coefficients.lean#L134) at line 134
+## Statement of `translate_one`
 
-~~~lean
-theorem kronPow_mem {A : Subalgebra k (G → k)} {σ : G →* Matrix m m k} (h : ∀ i j, (fun g => σ g i j) ∈ A) (r : ℕ)
-~~~
+In this directory, [Proof.Defs](Defs.lean#L82) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Lie.lean](Lie.lean#L105) at line 105
+- $( f : \mathsf{coeffAlgebra} \thinspace \pi )$
 
-~~~lean
-theorem radical_action [IsAlgClosed k] {G V : Type*} [Group G] [AddCommGroup V] [Module k V] [FiniteDimensional k V]
-~~~
+The conclusion is
+
+$$
+\mathsf{translate} \thinspace \pi \thinspace 1 \thinspace 1 \thinspace f = f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem translate_one
+    (f : coeffAlgebra π) :
+    translate π 1 1 f = f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Reductivity.Defs"]
+    m1["Proof.Defs"]
+    m2["Coefficients"]
+    m3["Lie"]
+    m4["Theorems"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Reductivity.Defs](../Defs.lean) · [Proof.Defs](Defs.lean) · [Proof.Coefficients](Coefficients.lean) · [Proof.Lie](Lie.lean) · [Reductivity.Theorems](../Theorems.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Theorems.lean | 2 | [Proof/Coefficients](Coefficients.lean) → [Reductivity/Theorems](../Theorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

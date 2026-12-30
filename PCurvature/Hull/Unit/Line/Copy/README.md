@@ -16,17 +16,49 @@ One exit from this directory is [Bubble/Main](Bubble/Main.lean), imported by [Un
 
 [Bubble/Main](Bubble/Main.lean) → [Line/Thin](../Thin.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Bubble/Main.lean](Bubble/Main.lean#L106) at line 106
+## Statement of `mem_readers`
 
-~~~lean
-theorem bubbles [Lines 𝓜] [Reductions L] : Bubbles 𝓜 (2 * Module.finrank ℚ K + 10) := by
-~~~
+In this directory, [Copy.Defs](Defs.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Line/Main.lean](Line/Main.lean#L68) at line 68
+- $\lbrace a \rbrace$
 
-~~~lean
-theorem le_layer (X : Line 𝓜) (h : l + k ≤ m) (hρ : ρ ≠ 0) (hD : D + k * #X.pts + l * #X.readers < α * #X.pts) :
-~~~
+The conclusion is
+
+$$
+a \in X . \mathsf{readers} \leftrightarrow a \in X . \mathsf{pts} \land X . \mathsf{mark} \thinspace a = \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_readers
+    {a} :
+    a ∈ X.readers ↔ a ∈ X.pts ∧ X.mark a = ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Block"]
+    m1["Defs"]
+    m2["Height"]
+    m3["BoxRadius"]
+    m4["Action"]
+    m5["Size"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Copy.Block](Block.lean) · [Copy.Defs](Defs.lean) · [Slopes.Height](../../../../../GaussianModel/Foundations/Slopes/Height.lean) · [Ideles.BoxRadius](../../../../../GaussianModel/Foundations/Ideles/BoxRadius.lean) · [Line.Action](Line/Action.lean) · [Bubble.Size](Bubble/Size.lean)
 
 ## Subdirectories
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Thin.lean | 2 | [Bubble/Main](Bubble/Main.lean) → [Line/Thin](../Thin.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

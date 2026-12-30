@@ -16,17 +16,52 @@ One exit from this directory is [BoundedDegree](BoundedDegree.lean), imported by
 
 [Base/BoundedDegree](BoundedDegree.lean) → [Rectangles/Boxes](../../../Descent/Sides/Rectangles/Boxes.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BoundedDegree.lean](BoundedDegree.lean#L56) at line 56
+## Statement of `Moves.mul`
 
-~~~lean
-theorem exists_base (a : ℝ) (e : 0 < ε) : ∃ η > 0, ∀ δ > 0, ∃ τ ≥ 0, ∀ {Z : Sys Ω} {B v t κ N A} {T₀ T₁ : Set Site}, Z.Over S.const ⊤ →
-~~~
+In this directory, [Base.BoundedDegree](BoundedDegree.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Frame.lean](Frame.lean#L69) at line 69
+- $( h : \mathsf{Moves} \thinspace \delta \thinspace X \thinspace Y )$
 
-~~~lean
-theorem exists_frame_le (z : 𝓕.Rational Z) (e : 0 < ε) : ∃ y > 0, ∀ (t : ∀ n, Finset (Sys (Ω n))) (c : I → ℝ), (∀ n, 0 < c n) →
-~~~
+- $( M )$
+
+The conclusion is
+
+$$
+\mathsf{Moves} \thinspace \delta \thinspace ( X \cdot M ) \thinspace ( Y \cdot M )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Moves.mul
+    (h : Moves δ X Y)
+    (M) :
+    Moves δ (X * M) (Y * M)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["BoundedDegree"]
+    m2["FlatProducts"]
+    m3["Subsheaves"]
+    m4["Boxes"]
+    m5["Base"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GenericSurface.Basic](../../../GenericSurface/Basic.lean) · [Base.BoundedDegree](BoundedDegree.lean) · [AuxiliarySystems.FlatProducts](../../../Descent/DirectImage/AuxiliarySystems/FlatProducts.lean) · [Sheaf.Subsheaves](../../../TameSystems/Sheaf/Subsheaves.lean) · [Rectangles.Boxes](../../../Descent/Sides/Rectangles/Boxes.lean) · [FatDiagonals.Base](../Base.lean)
 
 ## Files here
 
@@ -55,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Base.lean | 2 | [Base/BoundedDegree](BoundedDegree.lean) → [FatDiagonals/Base](../Base.lean) |
 | Descent | 1 | [Base/BoundedDegree](BoundedDegree.lean) → [Rectangles/Boxes](../../../Descent/Sides/Rectangles/Boxes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

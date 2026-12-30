@@ -16,17 +16,52 @@ One exit from this directory is [WildClass/Trees/FullFrames](WildClass/Trees/Ful
 
 [Trees/FullFrames](WildClass/Trees/FullFrames.lean) → [Descent/Main](../Descent/Main.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [WildClass/Trees/FullFrames.lean](WildClass/Trees/FullFrames.lean#L201) at line 201
+## Statement of `mem_kind`
 
-~~~lean
-theorem Label.eventually_full (L : Label K Hs Γ G) : ∀ᶠ w in atTop, ∃ F : Framing K, F.w = w ∧ F.source.space = ⊤ := by
-~~~
+In this directory, [Picard.ClassTypes](ClassTypes.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L41) at line 41
+- $\lbrace B : A . \mathsf{Over} \rbrace$
 
-~~~lean
-theorem _root_.SteinbergRankThree.Descent.Base.LaminationFrames.bounded (L : 𝓜.base.LaminationFrames ξ) {B : 𝓜.base.Over} (adic : B.Adic ξ) {S : Smoothing} (e : S.IsEigen v) {s : ℕ → ℝ}
-~~~
+- $\lbrace y \rbrace$
+
+The conclusion is
+
+$$
+y \in ( A . \mathsf{kind} \thinspace v ) . \mathsf{space} \thinspace B \leftrightarrow B . \mathsf{IsTrue} \thinspace y \land B . \mathsf{OfType} \thinspace v \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_kind
+    {B : A.Over}
+    {y} :
+    y ∈ (A.kind v).space B ↔ B.IsTrue y ∧ B.OfType v y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdicFieldExtensions"]
+    m1["ClassTypes"]
+    m2["Defs"]
+    m3["BaseChange"]
+    m4["MultiplicityBound"]
+    m5["LiftToCover"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Picard.AdicFieldExtensions](AdicFieldExtensions.lean) · [Picard.ClassTypes](ClassTypes.lean) · [Picard.Defs](Defs.lean) · [Picard.BaseChange](BaseChange.lean) · [Picard.MultiplicityBound](MultiplicityBound.lean) · [AlgebraicClasses.LiftToCover](../Descent/AlgebraicClasses/LiftToCover.lean)
 
 ## Subdirectories
 
@@ -84,5 +119,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Descent | 10 | [Picard/Main](Main.lean) → [Descent/Main](../Descent/Main.lean) |
 | LineBundles | 3 | [Picard/AdicFields](AdicFields.lean) → [WildField/AdicLimits](../LineBundles/WildField/AdicLimits.lean) |
 | Frames | 2 | [Picard/Defs](Defs.lean) → [Frames/Lamination](../Frames/Lamination.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

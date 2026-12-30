@@ -16,17 +16,51 @@ One exit from this directory is [FiniteIdeleCharacters](FiniteIdeleCharacters.le
 
 [PadicAvatar/FiniteIdeleCharacters](FiniteIdeleCharacters.lean) → [AlgebraicHeckeCharacters/PrincipalValues](../AlgebraicHeckeCharacters/PrincipalValues.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteIdeleCharacters.lean](FiniteIdeleCharacters.lean#L182) at line 182
+## Statement of `sg_one_mul_self`
 
-~~~lean
-theorem hc_open (μ : HeckeCharacter₂ K) : IsOpen ((muF μ).ker : Set (AutomorphicRepresentationsGL.FiniteAdeles₄ K)ˣ) := by
-~~~
+In this directory, [PadicAvatar.LocalIdeles](LocalIdeles.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalIdeles.lean](LocalIdeles.lean#L152) at line 152
+- $( v : \mathbf{N1} . \mathsf{Pl} \thinspace K )$
 
-~~~lean
-theorem norm_nat {p : ℕ} [Fact p.Prime] {l : ℕ} (hl : l.Prime) (h : l ≠ p) : ‖(l : ℂ_[p])‖ = 1 := by
-~~~
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+\mathsf{sg} \thinspace v \thinspace 1 \cdot \mathsf{sg} \thinspace v \thinspace 1 = \mathsf{sg} \thinspace v \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sg_one_mul_self
+    (v : RamanujanSelberg.Pl K) :
+    sg v 1 * sg v 1 = sg v 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdelicGroup"]
+    m1["LocalIdeles"]
+    m2["FiniteDifferences"]
+    m3["FiniteAdeles"]
+    m4["FiniteIdeleCharacters"]
+    m5["TorsionFreeLevel"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CuspidalBasics.AdelicGroup](../../../../Functoriality/SmallRank/AutomorphicForms/CuspidalBasics/AdelicGroup.lean) · [PadicAvatar.LocalIdeles](LocalIdeles.lean) · [ConstantTerms.FiniteDifferences](../../../../Functoriality/SmallRank/AutomorphicForms/ConstantTerms/FiniteDifferences.lean) · [CuspidalBasics.FiniteAdeles](../../../../Functoriality/SmallRank/AutomorphicForms/CuspidalBasics/FiniteAdeles.lean) · [PadicAvatar.FiniteIdeleCharacters](FiniteIdeleCharacters.lean) · [CohomologyOccurrence.TorsionFreeLevel](../../AutomorphicForms/CohomologyOccurrence/TorsionFreeLevel.lean)
 
 ## Files here
 
@@ -61,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeckeAlgebras | 1 | [PadicAvatar/TeichmullerLifts](TeichmullerLifts.lean) → [CochainOperators/UnramifiedPlace](../../HeckeAlgebras/CochainOperators/UnramifiedPlace.lean) |
 | LFunctions | 1 | [PadicAvatar/AdelicConjugation](AdelicConjugation.lean) → [SplitLocalConstants/ConjugatePlaces](../../LFunctions/SplitLocalConstants/ConjugatePlaces.lean) |
 | RepresentationTheory | 1 | [PadicAvatar/LocalIdeles](LocalIdeles.lean) → [CoefficientLattice/IdempotentAboveP](../../RepresentationTheory/CoefficientLattice/IdempotentAboveP.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

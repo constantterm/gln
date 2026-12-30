@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Zeta/FlippedType
 
 [Reciprocity/Main](Main.lean) → [FlippedTypes/Local](../../Zeta/FlippedTypes/Local.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L33) at line 33
+## Statement of `algChar_add`
 
-~~~lean
-theorem exists_isDualMap {m m' : ℕ} (hm : 0 < m) (hm' : 0 < m') {s : Fin m → Γ p} {s' : Fin m' → Γ p}
-~~~
+In this directory, [Reciprocity.ExtensionToAllCharacters](ExtensionToAllCharacters.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L11) at line 11
+- $\lbrace a : K \rbrace$
 
-~~~lean
-structure IsExps (χ : Char p 𝒢) (k : Emb p K → ℤ) (s : ι → Γ p) (h : ι → Γ p → ℂ_[p]) : Prop where
-~~~
+- $( h : a \ne 0 )$
+
+The conclusion is
+
+$$
+\mathsf{algChar} \thinspace ( k + l ) \thinspace a = \mathsf{algChar} \thinspace k \thinspace a \cdot \mathsf{algChar} \thinspace l \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem algChar_add
+    {a : K}
+    (h : a ≠ 0) :
+    algChar (k + l) a = algChar k a * algChar l a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalClassFieldTheory"]
+    m1["ExtensionToAllCharacters"]
+    m2["Operators"]
+    m3["TowerClasses"]
+    m4["DualMap"]
+    m5["GammaFunctionalEquation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Galois.LocalClassFieldTheory](../Galois/LocalClassFieldTheory.lean) · [Reciprocity.ExtensionToAllCharacters](ExtensionToAllCharacters.lean) · [Families.Operators](../Families/Operators.lean) · [Reciprocity.TowerClasses](TowerClasses.lean) · [Reciprocity.DualMap](DualMap.lean) · [ExponentialDuality.GammaFunctionalEquation](../../ExponentialDuality/GammaFunctionalEquation.lean)
 
 ## Files here
 
@@ -66,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Covers | 2 | [Reciprocity/Statement](Statement.lean) → [Covers/Fourier](../Covers/Fourier.lean) |
 | ExponentialDuality | 2 | [Reciprocity/ExtensionToAllCharacters](ExtensionToAllCharacters.lean) → [ExponentialDuality/GammaFunctionalEquation](../../ExponentialDuality/GammaFunctionalEquation.lean) |
 | Unit | 2 | [Reciprocity/ExponentialDeterminant](ExponentialDeterminant.lean) → [Unit/Main](../Unit/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

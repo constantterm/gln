@@ -16,17 +16,45 @@ One exit from this directory is [WeightsAndLevels](WeightsAndLevels.lean), impor
 
 [TotallyComplexFields/WeightsAndLevels](WeightsAndLevels.lean) → [ArithmeticHypotheses/Statements](../../../AllFieldsProofs/EveryField/Automorphy/ArithmeticHypotheses/Statements.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WeightsAndLevels.lean](WeightsAndLevels.lean#L16) at line 16
+## Statement of `indexedPlace_placeIndex`
 
-~~~lean
-structure WeightWithModels where
-~~~
+In this directory, [TotallyComplexFields.ArchimedeanDatum](ArchimedeanDatum.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HighestWeightData.lean](HighestWeightData.lean#L13) at line 13
+- $( w : \mathsf{CP} \thinspace E )$
 
-~~~lean
-def HighestWeightDataExist : Prop := ∀ (E : CharactersWithLocalConditions.Fld) [NumberField E] [IsTotallyComplex E] (N : ℕ),
-~~~
+The conclusion is
+
+$$
+\mathsf{wI} \thinspace A \thinspace ( \mathsf{ix} \thinspace A \thinspace w ) = w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem indexedPlace_placeIndex
+    (w : CP E) :
+    wI A (ix A w) = w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Existence"]
+    m1["ArchimedeanDatum"]
+    m2["SpectralComparison"]
+    m3["SpectralDatum"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LatticeDatum.Existence](../../../../Functoriality/SmallRank/AutomorphicForms/LatticeDatum/Existence.lean) · [TotallyComplexFields.ArchimedeanDatum](ArchimedeanDatum.lean) · [LatticeDatum.SpectralComparison](../../../../Functoriality/SmallRank/AutomorphicForms/LatticeDatum/SpectralComparison.lean) · [TotallyComplexFields.SpectralDatum](SpectralDatum.lean)
 
 ## Files here
 
@@ -65,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CuspidalCohomology | 6 | [TotallyComplexFields/WeightsAndLevels](WeightsAndLevels.lean) → [CuspidalCohomology/Basic](../CuspidalCohomology/Basic.lean) |
 | Heights | 5 | [TotallyComplexFields/GeneralLinearGeometry](GeneralLinearGeometry.lean) → [WellRoundedCells/HeightsAndCountability](../../Heights/WellRoundedCells/HeightsAndCountability.lean) |
 | Families | 4 | [TotallyComplexFields/CuspidalCohomology](CuspidalCohomology.lean) → [HidaControl/AdmissibleLoci](../../Families/HidaControl/AdmissibleLoci.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

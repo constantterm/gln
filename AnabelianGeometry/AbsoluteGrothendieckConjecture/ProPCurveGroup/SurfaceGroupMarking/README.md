@@ -16,17 +16,42 @@ One exit from this directory is [ProPMarking](ProPMarking.lean), imported by [Ab
 
 [SurfaceGroupMarking/ProPMarking](ProPMarking.lean) → [ProPCurveGroup/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ProPMarking.lean](ProPMarking.lean#L109) at line 109
+## Statement of `mk_mu_one`
 
-~~~lean
-theorem mk_mark (p : ℕ) [Fact p.Prime] : MarkingTheorem p := by
-~~~
+In this directory, [SurfaceGroupMarking.HeisenbergCupPairing](HeisenbergCupPairing.lean#L11) gives the following theorem. Section variables and instances remain in scope.
 
-From [SymplecticBasis.lean](SymplecticBasis.lean#L146) at line 146
+The conclusion is
 
-~~~lean
-theorem mk_symp : AlternatingMatrixSymplecticBasis := by
-~~~
+$$
+\mu \thinspace 1 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mk_mu_one :
+    μ 1 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SecondTermExpansion"]
+    m1["HeisenbergCupPairing"]
+    m2["HeisenbergValue"]
+    m3["ConjugatesProduct"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SurfaceGroupMarking.SecondTermExpansion](SecondTermExpansion.lean) · [SurfaceGroupMarking.HeisenbergCupPairing](HeisenbergCupPairing.lean) · [SurfaceGroupMarking.HeisenbergValue](HeisenbergValue.lean) · [SurfaceGroupMarking.ConjugatesProduct](ConjugatesProduct.lean)
 
 ## Files here
 
@@ -71,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 2 | [SurfaceGroupMarking/ProPMarking](ProPMarking.lean) → [ProPCurveGroup/Main](../Main.lean) |
 | NodalDataConverse | 2 | [SurfaceGroupMarking/ProPMarking](ProPMarking.lean) → [FundamentalGroupType/Main](../../NodalDataConverse/FundamentalGroupType/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

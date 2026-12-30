@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [GlobalComparison/Main](Main.lean) → [GeneralLinearGroups/QuadraticExtensions](../../AutomorphicForms/GeneralLinearGroups/QuadraticExtensions.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `mem_leviSp_zero`
 
-~~~lean
-theorem functorialLiftHypotheses_of_eq_dict_glob (H : GlobalComparisonHypotheses R) (cs : CasselmanShalikaSymplecticFormula) (W : WeilGroupTheorems) (B : Bas) (P : GlobalGLTheorems) (O : T.ParOps) (hE :…
-~~~
+In this directory, [GlobalComparison.UnitaryModels](UnitaryModels.lean#L180) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ParameterTwists.lean](ParameterTwists.lean#L116) at line 116
+- $( g : \mathsf{Sp} \thinspace n \thinspace ( \mathsf{Fv} \thinspace F \thinspace v ) )$
 
-~~~lean
-lemma pol_unr {φ : Par x} (h : Unr φ) (y) : (inverseLPolynomial φ).eval y = ((sat φ).map fun α => 1 - α * y).prod := by
-~~~
+The conclusion is
+
+$$
+g \in \mathsf{leviSp} \thinspace v \thinspace ( 0 : \mathsf{Fin} \thinspace n \to \mathbb{Z} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_leviSp_zero
+    (g : Sp n (Fv F v)) :
+    g ∈ leviSp v (0 : Fin n → ℤ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IrreducibleSubquotients"]
+    m1["UnitaryModels"]
+    m2["ParameterAlgebra"]
+    m3["ProductFormulaRings"]
+    m4["Main"]
+    m5["Correspondence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AutomorphicComparison.IrreducibleSubquotients](../AutomorphicComparison/IrreducibleSubquotients.lean) · [GlobalComparison.UnitaryModels](UnitaryModels.lean) · [SymmetricPowerDeduction.ParameterAlgebra](../../AutomorphicForms/SymmetricPowerDeduction/ParameterAlgebra.lean) · [ReductionTheory.ProductFormulaRings](../../Adeles/ReductionTheory/ProductFormulaRings.lean) · [GlobalComparison.Main](Main.lean) · [GlobalComparison.Correspondence](Correspondence.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 2 | [GlobalComparison/Main](Main.lean) → [GeneralLinearGroups/QuadraticExtensions](../../AutomorphicForms/GeneralLinearGroups/QuadraticExtensions.lean) |
 | LFunctions | 2 | [GlobalComparison/ParameterTwists](ParameterTwists.lean) → [AutomorphicLFunctions/WhittakerComponents](../../LFunctions/AutomorphicLFunctions/WhittakerComponents.lean) |
 | PadicGroups | 1 | [GlobalComparison/ParameterTwists](ParameterTwists.lean) → [LocalLanglands/LFactorPolynomial](../../PadicGroups/LocalLanglands/LFactorPolynomial.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

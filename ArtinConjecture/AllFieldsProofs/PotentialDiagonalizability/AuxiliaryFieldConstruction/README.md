@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [RankInduction/Au
 
 [AuxiliaryFieldConstruction/Main](Main.lean) → [AuxiliaryFieldConstruction/Existence](../../RankInduction/AuxiliaryFieldConstruction/Existence.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L132) at line 132
+## Statement of `galois_tiltRoot`
 
-~~~lean
-theorem exists_M_of_layer (𝒦 : PField p) (π : PadicAlgCl p) (x : PadicHodge.Fl p) (h : CompatibleRootsHypotheses 𝒦 π x) (hl : LayerP 𝒦 x) :
-~~~
+In this directory, [AuxiliaryFieldConstruction.TiltRoots](TiltRoots.lean#L93) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TrinomialRoots.lean](TrinomialRoots.lean#L20) at line 20
+- $( g : \Gamma \thinspace p )$
 
-~~~lean
-theorem exIntN (κ : ℕ) (α : PadicAlgCl p) (hα : ‖α‖ ≤ 1) : ∃ N₀ : ℕ, ∀ N, N₀ ≤ N → ∀ w : PadicAlgCl p,
-~~~
+- $( x : \mathsf{Fl} \thinspace p )$
+
+- $( a : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\sigma F \thinspace g \thinspace ( \mathsf{xr} \thinspace x \thinspace a ) = \mathsf{xr} \thinspace ( \sigma F \thinspace g \thinspace x ) \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem galois_tiltRoot
+    (g : Γ p)
+    (x : Fl p)
+    (a : ℕ) :
+    σF g (xr x a) = xr (σF g x) a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["TiltRoots"]
+    m2["Main"]
+    m3["Existence"]
+    m4["Density"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[AuxiliaryFieldConstruction.Defs](../../RankInduction/AuxiliaryFieldConstruction/Defs.lean) · [AuxiliaryFieldConstruction.TiltRoots](TiltRoots.lean) · [AuxiliaryFieldConstruction.Main](Main.lean) · [AuxiliaryFieldConstruction.Existence](../../RankInduction/AuxiliaryFieldConstruction/Existence.lean) · [AuxiliaryFieldConstruction.Density](../../RankInduction/AuxiliaryFieldConstruction/Density.lean)
 
 ## Files here
 
@@ -56,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 1 | [AuxiliaryFieldConstruction/Main](Main.lean) → [AuxiliaryFieldConstruction/Existence](../../RankInduction/AuxiliaryFieldConstruction/Existence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

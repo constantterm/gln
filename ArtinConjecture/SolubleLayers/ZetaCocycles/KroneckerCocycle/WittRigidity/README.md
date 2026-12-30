@@ -16,17 +16,49 @@ One exit from this directory is [ConjugateTypes](ConjugateTypes.lean), imported 
 
 [WittRigidity/ConjugateTypes](ConjugateTypes.lean) → [KroneckerCocycle/WittRigidity](../WittRigidity.lean) → … 15 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ConjugateTypes.lean](ConjugateTypes.lean#L121) at line 121
+## Statement of `exists_regAt`
 
-~~~lean
-theorem same (X X' : CMTypeData k p) (hj : X'.j = X.j) (s : PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p)
-~~~
+In this directory, [WittRigidity.PerfectRingDescent](PerfectRingDescent.lean#L132) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IsotypicProjectors.lean](IsotypicProjectors.lean#L364) at line 364
+- $( h : \mathsf{Alg} \thinspace X \thinspace U \thinspace F )$
 
-~~~lean
-theorem eigen_le (h : X.IsTube U) (hS : S.Good X) (hU : S.Stable U) {I : Type} [Fintype I]
-~~~
+The conclusion is
+
+$$
+\exists m , m \ne 0 \land \mathsf{RegAt} \thinspace X \thinspace m \thinspace U \thinspace F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_regAt
+    (h : Alg X U F) :
+    ∃ m, m ≠ 0 ∧ RegAt X m U F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FourierTrigonometric<br/>Polynomials"]
+    m1["PerfectRingDescent"]
+    m2["GaloisRationality"]
+    m3["UniformLimits"]
+    m4["TeichmullerFunctions"]
+    m5["FormalGroupCharacters"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[WittRigidity.FourierTrigonometricPolynomials](FourierTrigonometricPolynomials.lean) · [WittRigidity.PerfectRingDescent](PerfectRingDescent.lean) · [WittRigidity.GaloisRationality](GaloisRationality.lean) · [Tower.UniformLimits](../Tower/UniformLimits.lean) · [WittRigidity.TeichmullerFunctions](TeichmullerFunctions.lean) · [WittRigidity.FormalGroupCharacters](FormalGroupCharacters.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | KatzMeasures | 2 | [WittRigidity/FourierTrigonometricPolynomials](FourierTrigonometricPolynomials.lean) → [KatzMeasures/CellPresentation](../KatzMeasures/CellPresentation.lean) |
 | WittRigidity.lean | 2 | [WittRigidity/ConjugateTypes](ConjugateTypes.lean) → [KroneckerCocycle/WittRigidity](../WittRigidity.lean) |
 | ResidueDiscCovers | 1 | [WittRigidity/FourierTrigonometricPolynomials](FourierTrigonometricPolynomials.lean) → [StandardCover/MultilinearMeasureLemmas](../ResidueDiscCovers/StandardCover/MultilinearMeasureLemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/Hecke
 
 [CurveZetaFunction/Main](Main.lean) → [HeckeRationality/Main](../HeckeRationality/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L14) at line 14
+## Statement of `divisorClass_mk_eq_mk_iff`
 
-~~~lean
-theorem zetaRationalityFunctionalEquation_of (hD1 : ExistsDivisorDegreeOne) (hBase : Base) (hFin : FunctionFieldDivisorFiniteness) : ZetaRationalityFunctionalEquation := by
-~~~
+In this directory, [CurveZetaFunction.DivisorClasses](DivisorClasses.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClassSums.lean](ClassSums.lean#L51) at line 51
+- $( D \thinspace E : B . \mathsf{HDiv} \thinspace \mathsf{ka} \thinspace K )$
 
-~~~lean
-theorem card_divisorClassesOfDegree_eq_card_zero (hbase : FunctionFieldBasicProperties ka K) (hfp : DivisorPlaceFiniteness ka K) {D1 : B.HDiv ka K} (hD1 : D1.deg = 1)
-~~~
+Here $\mathbf{N1}$ denotes `DivisorClassGroup`.
+
+The conclusion is
+
+$$
+( E : \mathbf{N1} \thinspace \mathsf{ka} \thinspace K ) = ( D : \mathbf{N1} \thinspace \mathsf{ka} \thinspace K ) \leftrightarrow E - D \in B . \mathsf{Prin} \thinspace \mathsf{ka} \thinspace K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem divisorClass_mk_eq_mk_iff
+    (D E : B.HDiv ka K) :
+    (E : DivisorClassGroup ka K) = (D : DivisorClassGroup ka K) ↔ E - D ∈ B.Prin ka K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EffectiveDivisorsInClass"]
+    m1["DivisorClasses"]
+    m2["ClassSums"]
+    m3["RiemannRochSymmetry"]
+    m4["DivisorNorm"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[CurveZetaFunction.EffectiveDivisorsInClass](EffectiveDivisorsInClass.lean) · [CurveZetaFunction.DivisorClasses](DivisorClasses.lean) · [CurveZetaFunction.ClassSums](ClassSums.lean) · [CurveZetaFunction.RiemannRochSymmetry](RiemannRochSymmetry.lean) · [NormMap.DivisorNorm](../../TraceFormula/NormMap/DivisorNorm.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | TraceFormula | 2 | [CurveZetaFunction/EffectiveDivisorsInClass](EffectiveDivisorsInClass.lean) → [NormMap/DivisorNorm](../../TraceFormula/NormMap/DivisorNorm.lean) |
 | HeckeRationality | 1 | [CurveZetaFunction/Main](Main.lean) → [HeckeRationality/Main](../HeckeRationality/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

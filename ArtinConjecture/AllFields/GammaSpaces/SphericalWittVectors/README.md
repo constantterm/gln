@@ -16,17 +16,47 @@ One exit from this directory is [Existence](Existence.lean), imported by [GammaS
 
 [SphericalWittVectors/Existence](Existence.lean) → [Equivariant/Trace](../Equivariant/Trace.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L11) at line 11
+## Statement of `exactAt_succ_iff`
 
-~~~lean
-theorem nonempty_wittSphere (κ : Type) [Field κ] [CharP κ p] [PerfectRing κ p] : Nonempty (WittSphere p κ) := by
-~~~
+In this directory, [SphericalWittVectors.Reduction](Reduction.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L8) at line 8
+- $( n : \mathbb{N} )$
 
-~~~lean
-structure WittSphere where
-~~~
+The conclusion is
+
+$$
+C . \mathsf{ExactAt} \thinspace ( n + 1 ) \leftrightarrow \forall x , C . d \thinspace ( n + 1 ) \thinspace n \thinspace x = 0 \to \exists y , C . d \thinspace ( n + 2 ) \thinspace ( n + 1 ) \thinspace y = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exactAt_succ_iff
+    (n : ℕ) :
+    C.ExactAt (n + 1) ↔ ∀ x, C.d (n + 1) n x = 0 → ∃ y, C.d (n + 2) (n + 1) y = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DerivedCategory"]
+    m1["Reduction"]
+    m2["ChangeOfRing"]
+    m3["MooreSpace"]
+    m4["DegreeBockstein"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[SphericalLifts.DerivedCategory](../SphericalLifts/DerivedCategory.lean) · [SphericalWittVectors.Reduction](Reduction.lean) · [StableHomology.ChangeOfRing](../StableHomology/ChangeOfRing.lean) · [SphericalWittVectors.MooreSpace](MooreSpace.lean) · [Duality.DegreeBockstein](../Duality/DegreeBockstein.lean)
 
 ## Files here
 
@@ -73,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | IntegralLifts | 1 | [SphericalWittVectors/WittLaws](WittLaws.lean) → [IntegralLifts/WittChains](../IntegralLifts/WittChains.lean) |
 | SphericalLifts | 1 | [SphericalWittVectors/WittLaws](WittLaws.lean) → [SphericalLifts/SmashUnit](../SphericalLifts/SmashUnit.lean) |
 | TwistedChains | 1 | [SphericalWittVectors/RadicalIdeals](RadicalIdeals.lean) → [TwistedChains/GroupRingLocalization](../TwistedChains/GroupRingLocalization.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

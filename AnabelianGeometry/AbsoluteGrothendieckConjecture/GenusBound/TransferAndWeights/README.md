@@ -16,17 +16,53 @@ One exit from this directory is [Transfer](Transfer.lean), imported by [Absolute
 
 [TransferAndWeights/Transfer](Transfer.lean) → [GenusBound/Main](../Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Transfer.lean](Transfer.lean#L10) at line 10
+## Statement of `exists_pos_le_of_pos_on_finset`
 
-~~~lean
-theorem genusBound_transfer_holds (h : In p) : Trf_Cut p := by
-~~~
+In this directory, [TransferAndWeights.IntegerSeparation](IntegerSeparation.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Weight.lean](Weight.lean#L9) at line 9
+- $\lbrace \alpha : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem genusBound_weight_holds (h : In p) : Wt_Cut p := by
-~~~
+- $( s : \mathsf{Finset} \thinspace \alpha )$
+
+- $( f : \alpha \to \mathbb{R} )$
+
+The conclusion is
+
+$$
+\exists \delta \gt 0 , \forall a \in s , 0 \lt f \thinspace a \to \delta \le f \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_pos_le_of_pos_on_finset
+    {α : Type}
+    (s : Finset α)
+    (f : α → ℝ) :
+    ∃ δ > 0, ∀ a ∈ s, 0 < f a → δ ≤ f a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["IntegerSeparation"]
+    m2["StabiliserIndex"]
+    m3["Logarithm"]
+    m4["WeightAtPoint"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[GenusBound.Statement](../Statement.lean) · [TransferAndWeights.IntegerSeparation](IntegerSeparation.lean) · [EtaBound.StabiliserIndex](../../TorsionTranslateInvariance/EtaBound/StabiliserIndex.lean) · [OperatorLogarithm.Logarithm](../../OperatorLogarithm/Logarithm.lean) · [TransferAndWeights.WeightAtPoint](WeightAtPoint.lean)
 
 ## Files here
 
@@ -62,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 4 | [TransferAndWeights/Transfer](Transfer.lean) → [TransferAndWeights/Transfer](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/GenusBound/TransferAndWeights/Transfer.lean) |
 | Main.lean | 2 | [TransferAndWeights/Transfer](Transfer.lean) → [GenusBound/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

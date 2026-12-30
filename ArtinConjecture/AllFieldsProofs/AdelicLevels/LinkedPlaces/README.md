@@ -16,11 +16,55 @@ One exit from this directory is [Basic](Basic.lean), imported by [AutomorphicCou
 
 [LinkedPlaces/Basic](Basic.lean) → [Count/Reciprocity](../../RankInduction/AutomorphicCount/Count/Reciprocity.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L13) at line 13
+## Statement of `castRep_castRep_symm`
 
-~~~lean
-theorem prime_mem_asIdeal_of_plOf {C : Const p} {k : DworkFamily.St.Fld} [NumberField k] {g : 𝔾 p} {v : RamanujanSelberg.Pl k}
-~~~
+In this directory, [LinkedPlaces.Basic](Basic.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace n \thinspace m : \mathbb{N} \rbrace$
+
+- $( h : m = n )$
+
+- $( r : \mathsf{DworkFamily} . \mathsf{St} . \mathsf{Rep} \thinspace p \thinspace m )$
+
+Here $\mathbf{N1}$ denotes `castRepDimension`.
+
+The conclusion is
+
+$$
+\mathsf{ArtinGalois} . \mathsf{BMid} . \mathbf{N1} \thinspace h \thinspace ( \mathsf{ArtinGalois} . \mathsf{BMid} . \mathbf{N1} \thinspace h . \mathsf{symm} \thinspace r ) = r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem castRep_castRep_symm
+    {n m : ℕ}
+    (h : m = n)
+    (r : DworkFamily.St.Rep p m) :
+    ArtinGalois.BMid.castRepDimension h (ArtinGalois.BMid.castRepDimension h.symm r) = r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TowerConditions"]
+    m1["Basic"]
+    m2["Reciprocity"]
+    m3["GaloisRepresentation<br/>Properties"]
+    m4["PlaceConventions"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Count.TowerConditions](../../RankInduction/AutomorphicCount/Count/TowerConditions.lean) · [LinkedPlaces.Basic](Basic.lean) · [Count.Reciprocity](../../RankInduction/AutomorphicCount/Count/Reciprocity.lean) · [Count.GaloisRepresentationProperties](../../RankInduction/AutomorphicCount/Count/GaloisRepresentationProperties.lean) · [Count.PlaceConventions](../../RankInduction/AutomorphicCount/Count/PlaceConventions.lean)
 
 ## Files here
 
@@ -45,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 1 | [LinkedPlaces/Basic](Basic.lean) → [Count/Reciprocity](../../RankInduction/AutomorphicCount/Count/Reciprocity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

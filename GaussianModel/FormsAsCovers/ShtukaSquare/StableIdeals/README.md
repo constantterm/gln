@@ -16,17 +16,62 @@ One exit from this directory is [SubsequenceDiagonals](SubsequenceDiagonals.lean
 
 [StableIdeals/SubsequenceDiagonals](SubsequenceDiagonals.lean) → [GenericFibre/Main](../GenericFibre/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SubsequenceDiagonals.lean](SubsequenceDiagonals.lean#L90) at line 90
+## Statement of `hasJumps`
 
-~~~lean
-theorem tendsto_jump {x : ι → ℕ → R} {t : ι → σ → ℚ} (h : ∀ k m, x k m ∈ X.𝒜 (real (a - t k))) : ∀ᶠ j in fast,
-~~~
+In this directory, [StableIdeals.Main](Main.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Equations.lean](Equations.lean#L33) at line 33
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem tendsto_image (h : IsAlgebra 𝒮) (mem : ∀ l, P l ∈ 𝒮 (b l)) {g : ℕ → F →ₒ F} (keeps : ∀ m, B.Keeps (UltraPower.map late (g m)).toRingHom)
-~~~
+- $[ \mathsf{OpField} \thinspace K ]$
+
+- $[ \mathsf{Grand} . \mathsf{Variety} . \mathsf{Consts} \thinspace K \thinspace F ]$
+
+- $\lbrace d : \mathbb{N} \rbrace$
+
+- $[ \mathsf{NeZero} \thinspace d ]$
+
+- $( X : \mathsf{True} . \mathsf{Tower} \thinspace K \thinspace F \thinspace \mathsf{late} \thinspace ( \mathsf{Fin} \thinspace 2 ) \thinspace d )$
+
+The conclusion is
+
+$$
+\mathsf{HasJumps} \thinspace X . \mathsf{space}_{2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hasJumps
+    {K : Type}
+    [OpField K]
+    [Grand.Variety.Consts K F]
+    {d : ℕ}
+    [NeZero d]
+    (X : True.Tower K F late (Fin 2) d) :
+    HasJumps X.space₂
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SubsequenceDiagonals"]
+    m1["StableIdeals.Main"]
+    m2["Cokernel"]
+    m3["DirectImage.Main"]
+    m4["Equations"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[StableIdeals.SubsequenceDiagonals](SubsequenceDiagonals.lean) · [StableIdeals.Main](Main.lean) · [DirectImage.Cokernel](../DirectImage/Cokernel.lean) · [DirectImage.Main](../DirectImage/Main.lean) · [StableIdeals.Equations](Equations.lean)
 
 ## Files here
 
@@ -58,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ModuleRanks | 5 | [StableIdeals/SubsequenceDiagonals](SubsequenceDiagonals.lean) → [Models/ExtensionsSymmetries](../ModuleRanks/Models/ExtensionsSymmetries.lean) |
 | GenericFibre | 1 | [StableIdeals/SubsequenceDiagonals](SubsequenceDiagonals.lean) → [GenericFibre/Main](../GenericFibre/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

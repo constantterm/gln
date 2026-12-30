@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Automorphic/Gode
 
 [EulerProduct/Main](Main.lean) → [GodementJacquet/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L167) at line 167
+## Statement of `flip_mem_compact`
 
-~~~lean
-theorem exists_hasProd (f : Eigenform E D) (χ) (l : 5 < s.re) : ∃ c ≠ 0, HasProd (fun v : {v // v ∉ f.S} => factor f χ s v) c := by
-~~~
+In this directory, [EulerProduct.Satake](Satake.lean#L64) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Satake.lean](Satake.lean#L111) at line 111
+- $\lbrace g \rbrace$
 
-~~~lean
-theorem integral [MeasurableSpace G] [MeasurableMul G] {ν : Measure G} [ν.IsMulRightInvariant] (π : G →* GL (Fin 3) K) (e : ∀ m, π (ι m) = m)
-~~~
+The conclusion is
+
+$$
+\mathsf{flip} \thinspace g \in \mathsf{compact} \thinspace K \leftrightarrow g \in \mathsf{compact} \thinspace K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem flip_mem_compact
+    {g} :
+    flip g ∈ compact K ↔ g ∈ compact K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Tamagawa"]
+    m1["Satake"]
+    m2["EulerProduct.Main"]
+    m3["ThetaSeries.Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[EulerProduct.Tamagawa](Tamagawa.lean) · [EulerProduct.Satake](Satake.lean) · [EulerProduct.Main](Main.lean) · [ThetaSeries.Main](../ThetaSeries/Main.lean)
 
 ## Files here
 
@@ -64,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GlobalEquation | 1 | [EulerProduct/UnramifiedCompactGroup](UnramifiedCompactGroup.lean) → [GlobalEquation/OrderAndDifferent](../GlobalEquation/OrderAndDifferent.lean) |
 | Main.lean | 1 | [EulerProduct/Main](Main.lean) → [GodementJacquet/Main](../Main.lean) |
 | ThetaSeries | 1 | [EulerProduct/Satake](Satake.lean) → [ThetaSeries/Main](../ThetaSeries/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,54 @@ One exit from this directory is [Classes](Classes.lean), imported by [AbsoluteGr
 
 [Assembly/Classes](Classes.lean) → [DiscClasses/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Classes.lean](Classes.lean#L7) at line 7
+## Statement of `generator_mem_classSpace`
 
-~~~lean
-theorem discClassesOfParts_holds (p : ℕ) [Fact p.Prime] : ClassesOnLineOfParts p := by
-~~~
+In this directory, [Assembly.Representatives](Representatives.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Deformation.lean](Deformation.lean#L32) at line 32
+- $( \mathsf{hG} : \mathsf{Gens} \thinspace L \thinspace r \thinspace \mu \thinspace v \thinspace \gamma )$
 
-~~~lean
-theorem discDeformationStatementOfParts_holds (p : ℕ) [Fact p.Prime] : DiscDeformationStatementOfParts p := by
-~~~
+- $( k : \mathsf{Fin} \thinspace q )$
+
+Here $\mathbf{N1}$ denotes `GrowthClassSpan`.
+
+The conclusion is
+
+$$
+v \thinspace k \in L . \mathbf{N1} \thinspace r \thinspace \mu \thinspace ( \gamma \thinspace k )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem generator_mem_classSpace
+    (hG : Gens L r μ v γ)
+    (k : Fin q) :
+    v k ∈ L.GrowthClassSpan r μ (γ k)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Nearness"]
+    m1["Representatives"]
+    m2["CoboundaryNorm"]
+    m3["Classes"]
+    m4["Deformation"]
+    m5["FieldExtension"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Assembly.Nearness](Nearness.lean) · [Assembly.Representatives](Representatives.lean) · [ThickLeafFunctions.CoboundaryNorm](../../SenOperatorWeights/ThickLeafFunctions/CoboundaryNorm.lean) · [Assembly.Classes](Classes.lean) · [Assembly.Deformation](Deformation.lean) · [Assembly.FieldExtension](FieldExtension.lean)
 
 ## Files here
 
@@ -59,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 4 | [Assembly/Classes](Classes.lean) → [DiscClasses/Main](../Main.lean) |
 | LeafTransport | 1 | [Assembly/Representatives](Representatives.lean) → [LeafTransport/Data](../LeafTransport/Data.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

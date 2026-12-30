@@ -16,17 +16,49 @@ One exit from this directory is [FreeRankOneModule/TaylorCoefficientAction](Free
 
 [FreeRankOneModule/TaylorCoefficientAction](FreeRankOneModule/TaylorCoefficientAction.lean) → [IntegralLogarithm/ValuesSubstitution](../DeterminantFactorization/IntegralLogarithm/ValuesSubstitution.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [FreeRankOneModule/TaylorCoefficientAction.lean](FreeRankOneModule/TaylorCoefficientAction.lean#L162) at line 162
+## Statement of `logSeriesGaussNorm_nn`
 
-~~~lean
-theorem galoisActionOnTaylorCoeffs_proof : galoisActionOnTaylorCoeffs p := by
-~~~
+In this subtree, [TwistedRankOneModule.GaussNorms](TwistedRankOneModule/GaussNorms.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FontaineTheta/GaloisAction.lean](FontaineTheta/GaloisAction.lean#L158) at line 158
+- $( r : \mathbb{R} )$
 
-~~~lean
-theorem inv_period_solves_coboundary_of_ne_zero (hL : thetaTiltLogEpsilon p ≠ 0) : invSolvesKummerCoboundary p := by
-~~~
+Here $\mathbf{N1}$ denotes `logSeriesGaussNorm`.
+
+The conclusion is
+
+$$
+0 \le \mathbf{N1} \thinspace p \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem logSeriesGaussNorm_nn
+    (r : ℝ) :
+    0 ≤ logSeriesGaussNorm p r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BinomialSeries"]
+    m1["GaussNorms"]
+    m2["FactorialNorms"]
+    m3["RadiusOfConvergence"]
+    m4["SenOperator"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TwistedRankOneModule.BinomialSeries](TwistedRankOneModule/BinomialSeries.lean) · [TwistedRankOneModule.GaussNorms](TwistedRankOneModule/GaussNorms.lean) · [ExponentialIndependence.FactorialNorms](../LeafBundles/ClassDecomposition/ExponentialIndependence/FactorialNorms.lean) · [ExponentialIndependence.RadiusOfConvergence](../LeafBundles/ClassDecomposition/ExponentialIndependence/RadiusOfConvergence.lean) · [TwistedRankOneModule.SenOperator](TwistedRankOneModule/SenOperator.lean)
 
 ## Subdirectories
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaussPointSenTheory | 2 | [FreeRankOneModule/DualBasis](FreeRankOneModule/DualBasis.lean) → [SenOperator/LogarithmMatrix](../GaussPointSenTheory/SenOperator/LogarithmMatrix.lean) |
 | OpenGroupSplitting | 2 | [FreeRankOneModule/TaylorCoefficientAction](FreeRankOneModule/TaylorCoefficientAction.lean) → [SenOperator/ActionMatrixCoercion](../OpenGroupSplitting/SenOperator/ActionMatrixCoercion.lean) |
 | RankOneSenTheory | 2 | [FreeRankOneModule/TaylorCoefficientAction](FreeRankOneModule/TaylorCoefficientAction.lean) → [Shapiro/Action](../RankOneSenTheory/AbelRelation/Shapiro/Action.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

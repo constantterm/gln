@@ -16,17 +16,51 @@ One exit from this directory is [GaussFields/Theorems](GaussFields/Theorems.lean
 
 [GaussFields/Theorems](GaussFields/Theorems.lean) → [BranchedTower/Existence](../BranchedTower/Existence.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [GaussFields/Theorems.lean](GaussFields/Theorems.lean#L11) at line 11
+## Statement of `mem_conjActingGroup_iff`
 
-~~~lean
-theorem w71_Ex : GaussFieldDataExistence p := Ex.ex_main p (Gf.isCompatibleRootsOfUnity_eps p) (Gf.nonempty_gaussField p)
-~~~
+In this subtree, [CappedGroups.CoordinateChange](CappedGroups/CoordinateChange.lean#L221) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TowersToLine/Theorems.lean](TowersToLine/Theorems.lean#L21) at line 21
+- $( x : \mathbf{N1} \thinspace A )$
 
-~~~lean
-theorem hyperplanePointGivesClass_holds₃ (h : In p) : HyperplanePointGivesBlock p := KY.hyperplanePointGivesClass_of_span₄ h (algebraicFormsSpan_holds₈ p h) (generatorsOpenStabiliser_holds₃ p h)
-~~~
+Here $\mathbf{N1}$ denotes `CrossedProductGroup`.
+
+The conclusion is
+
+$$
+x \in \mathsf{omE} \thinspace T \thinspace f \leftrightarrow f^{-1} \cdot x \cdot f \in T . E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_conjActingGroup_iff
+    (x : CrossedProductGroup A) :
+    x ∈ omE T f ↔ f⁻¹ * x * f ∈ T.E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussPointClasses"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.Weak<br/>Markings.CrossedProducts.Towers.CappedGroups.CoordinateChange"]
+    m2["Notation"]
+    m3["Theorems"]
+    m4["ConjugateTower"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarkings.<br/>CrossedProducts.Towers.CappedGroups.CoordinateChange"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[GaussFields.GaussPointClasses](GaussFields/GaussPointClasses.lean) · [CappedGroups.CoordinateChange](CappedGroups/CoordinateChange.lean) · [CrossedProducts.Notation](../Notation.lean) · [CappedGroups.Theorems](CappedGroups/Theorems.lean) · [CappedGroups.ConjugateTower](CappedGroups/ConjugateTower.lean) · [CappedGroups.CoordinateChange](../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/WeakMarkings/CrossedProducts/Towers/CappedGroups/CoordinateChange.lean)
 
 ## Subdirectories
 
@@ -57,5 +91,3 @@ theorem hyperplanePointGivesClass_holds₃ (h : In p) : HyperplanePointGivesBloc
 | BranchedTower | 10 | [BranchPoint/Corollaries](BranchPoint/Corollaries.lean) → [BranchedTower/Existence](../BranchedTower/Existence.lean) |
 | BranchPointCharacter | 3 | [TowersToLine/CuspConjugation](TowersToLine/CuspConjugation.lean) → [BranchPointCharacter/PlaceFixingElements](../BranchPointCharacter/PlaceFixingElements.lean) |
 | BranchPointStatement.lean | 1 | [GaussFields/GaussPointClasses](GaussFields/GaussPointClasses.lean) → [CrossedProducts/BranchPointStatement](../BranchPointStatement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

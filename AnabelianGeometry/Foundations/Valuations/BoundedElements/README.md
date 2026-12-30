@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Implica
 
 [BoundedElements/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `one_le_boundingValue`
 
-~~~lean
-theorem compatibleSystemConstruction_holds₂ : BoundedElementsStatement₂ :=
-~~~
+In this directory, [BoundedElements.Sums](Sums.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RationalFunctionFieldCase.lean](RationalFunctionFieldCase.lean#L17) at line 17
+- $( w : \mathbf{N1} \thinspace k )$
 
-~~~lean
-theorem northcottRationalFunctionField_holds : NorthcottRationalFunctionField :=
-~~~
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+1 \le \mathsf{mu} \thinspace p \thinspace d \thinspace k \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_le_boundingValue
+    (w : ValuationSubring k) :
+    1 ≤ mu p d k w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegralOfBounded"]
+    m1["Sums"]
+    m2["Statements"]
+    m3["BoundedCoefficients"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[BoundedElements.IntegralOfBounded](IntegralOfBounded.lean) · [BoundedElements.Sums](Sums.lean) · [BoundedElements.Statements](Statements.lean) · [BoundedElements.BoundedCoefficients](BoundedCoefficients.lean)
 
 ## Files here
 
@@ -76,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AbelianVarieties | 1 | [BoundedElements/Main](Main.lean) → [LevelImages/Main](../../AbelianVarieties/LevelImages/Main.lean) |
 | Assembly | 1 | [BoundedElements/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Varieties/Pascal
 
 [TangentLine/Main](Main.lean) → [Pascal/TangentLine](../../../../Varieties/Pascal/TangentLine.lean) → … 9 modules … → [Results/Definitions](../../../../../Results/Definitions.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L66) at line 66
+## Statement of `pick_slabs`
 
-~~~lean
-theorem nonempty_tangents {Θ : Integers.Theta L} (Q : Square Θ) [s : Q.Swaps] : Nonempty (Tangents Q) := by
-~~~
+In this directory, [TangentLine.RankConvergence](RankConvergence.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L41) at line 41
+- $( s \thinspace i \thinspace a )$
 
-~~~lean
-theorem Pascal.Tangents.field [Sheaves L] [Places L] {Θ : Theta L} {Q : Square Θ} [Q.Crossings] (T : Tangents Q) (n) : (T.V n).In Θ.field.toClass :=
-~~~
+The conclusion is
+
+$$
+\mathsf{pick} \thinspace ( \mathsf{slabs} \thinspace c \thinspace s \thinspace 0 ) \thinspace i \thinspace ( \mathsf{max} \thinspace a \thinspace 0 ) = \mathsf{flag} \thinspace c \thinspace s \thinspace i \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pick_slabs
+    (s i a) :
+    pick (slabs c s 0) i (max a 0) = flag c s i a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Regular.Main"]
+    m1["RankConvergence"]
+    m2["Germ.Main"]
+    m3["GenericValues"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Regular.Main](../../../../Foundations/Moduli/Regular/Main.lean) · [TangentLine.RankConvergence](RankConvergence.lean) · [Germ.Main](../../../../Foundations/Moduli/Germ/Main.lean) · [TangentLine.GenericValues](GenericValues.lean)
 
 ## Files here
 
@@ -62,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Matching | 2 | [TangentLine/Defs](Defs.lean) → [Matching/Rescaling](../Matching/Rescaling.lean) |
 | ThreePoints.lean | 1 | [TangentLine/Main](Main.lean) → [PascalLine/ThreePoints](../ThreePoints.lean) |
 | Varieties | 1 | [TangentLine/Main](Main.lean) → [Pascal/TangentLine](../../../../Varieties/Pascal/TangentLine.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

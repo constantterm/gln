@@ -16,17 +16,49 @@ One exit from this directory is [WeylModuleLattices](WeylModuleLattices.lean), i
 
 [CochainOperators/WeylModuleLattices](WeylModuleLattices.lean) → [CuspidalCohomology/Basic](../CuspidalCohomology/Basic.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WeylModuleLattices.lean](WeylModuleLattices.lean#L32) at line 32
+## Statement of `vec_zero`
 
-~~~lean
-structure WeylData (L : Type) [Field L] [CharZero L] (n : ℕ) (a : Fin n → ℤ) where
-~~~
+In a related module on the import path, [CompactSupports.FiniteKernels](../../../../Reciprocity/RegularWeight/HomologicalAlgebra/CompactSupports/FiniteKernels.lean#L991) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClosedForms.lean](ClosedForms.lean#L5) at line 5
+- $\lbrace a : \mathbb{N} \rbrace$
 
-~~~lean
-def DescendedLatticeFreeSpanningAllBases : Prop := ∀ B : Base, DescendedLatticeFreeSpanning (B := B)
-~~~
+The conclusion is
+
+$$
+\mathsf{vec} \thinspace ( 0 : \mathsf{Fin} \thinspace a \to \mathsf{MonoidAlgebra} \thinspace k \thinspace \Gamma ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem vec_zero
+    {a : ℕ} :
+    vec (0 : Fin a → MonoidAlgebra k Γ) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteKernels"]
+    m1["StabilisersShapiro"]
+    m2["ClosedForms"]
+    m3["StabiliserFiniteness"]
+    m4["DoubleCosetDecomposition"]
+    m5["ResolutionFromGeometry"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[CompactSupports.FiniteKernels](../../../../Reciprocity/RegularWeight/HomologicalAlgebra/CompactSupports/FiniteKernels.lean) · [CochainOperators.StabilisersShapiro](StabilisersShapiro.lean) · [CochainOperators.ClosedForms](ClosedForms.lean) · [CochainOperators.StabiliserFiniteness](StabiliserFiniteness.lean) · [CohomologyFiniteness.DoubleCosetDecomposition](../../Families/CohomologyFiniteness/DoubleCosetDecomposition.lean) · [CohomologyFiniteness.ResolutionFromGeometry](../../Families/CohomologyFiniteness/ResolutionFromGeometry.lean)
 
 ## Files here
 
@@ -75,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FamilyComplexes | 7 | [CochainOperators/ClosedForms](ClosedForms.lean) → [FamilyComplexes/ComparisonAndCount](../FamilyComplexes/ComparisonAndCount.lean) |
 | LocalFields | 5 | [CochainOperators/CompletedGroupRings](CompletedGroupRings.lean) → [CoefficientRings/CompletedUltrapower](../../LocalFields/CoefficientRings/CompletedUltrapower.lean) |
 | SolubleLayers | 5 | [CochainOperators/CompletedGroupRings](CompletedGroupRings.lean) → [Coefficients/Rings](../../../SolubleLayers/LinearMethod/Families/Coefficients/Rings.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [Existence](Existence.lean), imported by [Steinb
 
 [GroundFields/Existence](Existence.lean) → [Model/Main](../../Model/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L10) at line 10
+## Statement of `field_of_mem_farTests`
 
-~~~lean
-theorem exists_joinable (S : O.Stretch) {𝒱 : Ultrafilter ℕ} (free : (𝒱 : Filter ℕ) ≤ atTop) {F : Type} [Field F] [NumberField F] (i : F →+* Qbar)
-~~~
+In this directory, [GroundFields.GenericTranslates](GenericTranslates.lean#L47) gives the following theorem. Section variables and instances remain in scope.
 
-From [EnlargementRanks.lean](EnlargementRanks.lean#L39) at line 39
+Here $\mathbf{N1}$ denotes `translateRankTests`.
 
-~~~lean
-theorem exists_pair (f : GaussianFoundations.Mat ι κ) (Y : K.Sub ι) (e : 0 < ε) : ∃ (α : Type) (_ : Finite α) (A : L.Sub α) (C : _), N.field A ∧
-~~~
+The conclusion is
+
+$$
+\forall t \in \mathbf{N1} \thinspace N , N . \mathsf{field} \thinspace t . 2 . 2 . 2
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem field_of_mem_farTests :
+    ∀ t ∈ translateRankTests N, N.field t.2.2.2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["GenericTranslates"]
+    m2["EnlargementRanks"]
+    m3["ThetaCodeGaloisExtension"]
+    m4["TwoLegFlows"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GroundFields.Defs](Defs.lean) · [GroundFields.GenericTranslates](GenericTranslates.lean) · [GroundFields.EnlargementRanks](EnlargementRanks.lean) · [Covers.ThetaCodeGaloisExtension](../../../SteinbergRankThree/ConstantExtension/SmallField/Covers/ThetaCodeGaloisExtension.lean) · [PairingRank.TwoLegFlows](../../Minors/PairingRank/TwoLegFlows.lean) · [Sheets.Main](../../Sheets/Main.lean)
 
 ## Files here
 
@@ -67,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Sheets | 3 | [GroundFields/GenericTranslates](GenericTranslates.lean) → [Sheets/Main](../../Sheets/Main.lean) |
 | Minors | 2 | [GroundFields/EnlargementRanks](EnlargementRanks.lean) → [PairingRank/TwoLegFlows](../../Minors/PairingRank/TwoLegFlows.lean) |
 | Model | 1 | [GroundFields/Existence](Existence.lean) → [Model/Main](../../Model/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

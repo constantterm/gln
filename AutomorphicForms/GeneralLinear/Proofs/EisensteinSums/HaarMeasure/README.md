@@ -16,17 +16,45 @@ One exit from this directory is [Unimodular](Unimodular.lean), imported by [Gene
 
 [HaarMeasure/Unimodular](Unimodular.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Unimodular.lean](Unimodular.lean#L11) at line 11
+## Statement of `D_mul`
 
-~~~lean
-theorem main : ArchimedeanHaarUnimodular := by
-~~~
+In this directory, [HaarMeasure.UnitsComap](UnitsComap.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RightInvariance.lean](RightInvariance.lean#L26) at line 26
+- $( g \thinspace h : V )$
 
-~~~lean
-theorem right_inv (hlr : ∀ g : V, LinearMap.det (LinearMap.mulLeft ℝ g) = LinearMap.det (LinearMap.mulRight ℝ g))
-~~~
+The conclusion is
+
+$$
+D \thinspace ( g \cdot h ) = D \thinspace g \cdot D \thinspace h
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem D_mul
+    (g h : V) :
+    D (g * h) = D g * D h
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Multiplication<br/>Determinants"]
+    m1["UnitsComap"]
+    m2["RightInvariance"]
+    m3["Unimodular"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[HaarMeasure.MultiplicationDeterminants](MultiplicationDeterminants.lean) · [HaarMeasure.UnitsComap](UnitsComap.lean) · [HaarMeasure.RightInvariance](RightInvariance.lean) · [HaarMeasure.Unimodular](Unimodular.lean)
 
 ## Files here
 
@@ -60,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EigenvectorFromZeros | 2 | [HaarMeasure/WeightedL1](WeightedL1.lean) → [Decay/DiagonalElements](../../EigenvectorFromZeros/Decay/DiagonalElements.lean) |
 | EveryPlace | 1 | [HaarMeasure/Unimodular](Unimodular.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | GammaMultiplicativity | 1 | [HaarMeasure/RightInvariance](RightInvariance.lean) → [InverseTranspose/MeasureAndConvolution](../../GammaMultiplicativity/InverseTranspose/MeasureAndConvolution.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [TateDivision](TateDivision.lean), imported by [
 
 [Injectivity/TateDivision](TateDivision.lean) → [TaylorExpansion/TorsionPointDivisibility](../../../SenModuleBundle/TaylorExpansion/TorsionPointDivisibility.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TateDivision.lean](TateDivision.lean#L101) at line 101
+## Statement of `be_map_add₂`
 
-~~~lean
-theorem quotientByFirstVariable_restricted (c : Fin (e + 1) → ℝ) (hc : ∀ i, 0 < c i)
-~~~
+In this directory, [Injectivity.TwistedRestriction](TwistedRestriction.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L18) at line 18
+- $( a \thinspace b : \mathbf{N1} \thinspace p \thinspace S . h )$
 
-~~~lean
-theorem TwoInj_thm (N : leafBundle S L Y) : fibreInjective N := by
-~~~
+Here $\mathbf{N1}$ denotes `padicRationalSpace`.
+
+The conclusion is
+
+$$
+S . \mathsf{be} \thinspace ( a + b ) = S . \mathsf{be} \thinspace a + S . \mathsf{be} \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem be_map_add₂
+    (a b : padicRationalSpace p S.h) :
+    S.be (a + b) = S.be a + S.be b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RestrictionToLine"]
+    m1["TwistedRestriction"]
+    m2["MemLp"]
+    m3["FibreSurjectivity"]
+    m4["VanishingOnLine"]
+    m5["PointCharacter"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Injectivity.RestrictionToLine](RestrictionToLine.lean) · [Injectivity.TwistedRestriction](TwistedRestriction.lean) · [Compatibility.MemLp](../../../../../ForMathlib/Compatibility/MemLp.lean) · [LeafBundleTheorem.FibreSurjectivity](../../../PadicPeriodAnalysis/LeafBundleTheorem/FibreSurjectivity.lean) · [Injectivity.VanishingOnLine](VanishingOnLine.lean) · [Injectivity.PointCharacter](PointCharacter.lean)
 
 ## Files here
 
@@ -63,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MainTheorems | 1 | [Injectivity/Main](Main.lean) → [MainTheorems/DecompositionFromTower](../../MainTheorems/DecompositionFromTower.lean) |
 | SenModuleBundle | 1 | [Injectivity/TateDivision](TateDivision.lean) → [TaylorExpansion/TorsionPointDivisibility](../../../SenModuleBundle/TaylorExpansion/TorsionPointDivisibility.lean) |
 | SenOperatorRankOne | 1 | [Injectivity/Main](Main.lean) → [ConnectionEigenvectors/Eigenvectors](../../../SenOperatorRankOne/ConnectionEigenvectors/Eigenvectors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

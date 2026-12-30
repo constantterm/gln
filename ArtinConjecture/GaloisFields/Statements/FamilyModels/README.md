@@ -16,17 +16,57 @@ One exit from this directory is [ModelFromMarkedPrimes](ModelFromMarkedPrimes.le
 
 [FamilyModels/ModelFromMarkedPrimes](ModelFromMarkedPrimes.lean) → [AuxiliaryFamilyModel/HeckeModel](../../Families/AuxiliaryFamilyModel/HeckeModel.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ModelFromMarkedPrimes.lean](ModelFromMarkedPrimes.lean#L8) at line 8
+## Statement of `deg_neg_one`
 
-~~~lean
-def MarksEx : Prop := ∀ {B : ArtinGalois.Fam.Base} {Δ : Data B} {c : ArtinGalois.Fam.Coef B} (G : Ground Δ c), FamilyTheorems →
-~~~
+In a related module on the import path, [MarkedLimitPrimes.Existence](../../NumberFields/MarkedLimitPrimes/Existence.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ModelFromHalves.lean](ModelFromHalves.lean#L7) at line 7
+- $\lbrace F : \mathsf{DworkFamily} . \mathsf{St} . \mathsf{Fld} \rbrace$
 
-~~~lean
-def ModelFirstHalfOfFamily : Prop := ArtinGalois.ZZ.FamF → ArtinGalois.J3.F_R_model_X
-~~~
+- $[ \mathsf{NumberField} \thinspace F ]$
+
+- $( u : \mathbf{N1} . \mathsf{Pl} \thinspace F )$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`, $\mathbf{N2}$ denotes `LocalCorrespondence`.
+
+The conclusion is
+
+$$
+\exists \Phi : ( \mathbf{N2} . \mathsf{lf} \thinspace u ) . W , \mathbf{N2} . \mathsf{LF} . \mathsf{deg} \thinspace \Phi = - 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deg_neg_one
+    {F : DworkFamily.St.Fld}
+    [NumberField F]
+    (u : RamanujanSelberg.Pl F) :
+    ∃ Φ : (LocalCorrespondence.lf u).W, LocalCorrespondence.LF.deg Φ = -1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ModelFromMarkedPrimes"]
+    m1["Existence"]
+    m2["IntermediateStatements"]
+    m3["Model"]
+    m4["ModelFromHalves"]
+    m5["HeckeModel"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[FamilyModels.ModelFromMarkedPrimes](ModelFromMarkedPrimes.lean) · [MarkedLimitPrimes.Existence](../../NumberFields/MarkedLimitPrimes/Existence.lean) · [Statements.IntermediateStatements](../../Families/Statements/IntermediateStatements.lean) · [FamilyModel.Model](../FamilyModel/Model.lean) · [FamilyModels.ModelFromHalves](ModelFromHalves.lean) · [AuxiliaryFamilyModel.HeckeModel](../../Families/AuxiliaryFamilyModel/HeckeModel.lean)
 
 ## Files here
 
@@ -55,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Families | 2 | [FamilyModels/ModelFromMarkedPrimes](ModelFromMarkedPrimes.lean) → [AuxiliaryFamilyModel/HeckeModel](../../Families/AuxiliaryFamilyModel/HeckeModel.lean) |
 | NumberFields | 1 | [FamilyModels/ModelFromMarkedPrimes](ModelFromMarkedPrimes.lean) → [MarkedLimitPrimes/Existence](../../NumberFields/MarkedLimitPrimes/Existence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

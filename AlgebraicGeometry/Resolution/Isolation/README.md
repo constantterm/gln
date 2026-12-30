@@ -16,17 +16,57 @@ One exit from this directory is [Step](Step.lean), imported by [Resolution/Resol
 
 [Isolation/Step](Step.lean) → [Resolution/KollarPrincipalization](../Resolution/KollarPrincipalization.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Step.lean](Step.lean#L565) at line 565
+## Statement of `exists_irreducibleComponent_mem`
 
-~~~lean
-theorem isolatedOrder_of_orderCert {V : VanishingAssignment.{u}} (hV : GeomInput V)
-~~~
+In this directory, [Isolation.VanishingGeom](VanishingGeom.lean#L263) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ChartInputs.lean](ChartInputs.lean#L837) at line 837
+- $( \alpha : \mathsf{Type} \thinspace u )$
 
-~~~lean
-theorem not_image_subset_boundary_support [AlgebraicGeometry.IsReduced Y]
-~~~
+- $[ \mathbf{N1} \thinspace \alpha ]$
+
+- $( x : \alpha )$
+
+Here $\mathbf{N1}$ denotes `TopologicalSpace`, $\mathbf{N2}$ denotes `irreducibleComponents`.
+
+The conclusion is
+
+$$
+\exists C \in \mathbf{N2} \thinspace \alpha , x \in C
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_irreducibleComponent_mem
+    (α : Type u)
+    [TopologicalSpace α]
+    (x : α) :
+    ∃ C ∈ irreducibleComponents α, x ∈ C
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Step"]
+    m1["VanishingGeom"]
+    m2["VanishingInput"]
+    m3["BlowupBasic"]
+    m4["VanishingConcrete"]
+    m5["AliveSmoothComponents"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Isolation.Step](Step.lean) · [Isolation.VanishingGeom](VanishingGeom.lean) · [Isolation.VanishingInput](VanishingInput.lean) · [Blowup.BlowupBasic](../Blowup/BlowupBasic.lean) · [Isolation.VanishingConcrete](VanishingConcrete.lean) · [Isolation.AliveSmoothComponents](AliveSmoothComponents.lean)
 
 ## Files here
 
@@ -65,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Resolution | 14 | [Isolation/ChartInputs](ChartInputs.lean) → [Resolution/KollarPrincipalization](../Resolution/KollarPrincipalization.lean) |
 | Principalization | 1 | [Isolation/VanishingConcrete](VanishingConcrete.lean) → [OrderReduction/OrderRedBodyAssembly](../Principalization/OrderReduction/OrderRedBodyAssembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

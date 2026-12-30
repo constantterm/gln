@@ -16,17 +16,54 @@ One exit from this directory is [Extension](Extension.lean), imported by [ProPGr
 
 [Logarithm/Extension](Extension.lean) → [VirtuallySolubleAction/Main](../../Main.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Extension.lean](Extension.lean#L59) at line 59
+## Statement of `extend_coe_zero_apply_coe`
 
-~~~lean
-theorem logarithm_extension_holds : LA := by
-~~~
+In this directory, [Logarithm.Extension](Extension.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Bounded.lean](Bounded.lean#L101) at line 101
+- $\lbrace A : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem logarithm_tendsto_and_norm_le (hQ : ProP p Q) {g} {a b : Fin g → Q} (sf : IsProPSurfaceGroup p a b) {κ : MulAut Q} (s : HyperbolicCurves.ActsTriviallyOnFrattiniQuotient p ⊤ κ) (m : ℕ) : ∃ C : ℝ,…
-~~~
+- $[ \mathsf{Zero} \thinspace A ]$
+
+- $( f : U \to A )$
+
+- $( t : U )$
+
+The conclusion is
+
+$$
+\mathsf{Function} . \mathsf{extend} \thinspace ( \uparrow ) \thinspace f \thinspace ( 0 : Q \to A ) \thinspace t = f \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem extend_coe_zero_apply_coe
+    {A : Type}
+    [Zero A]
+    (f : U → A)
+    (t : U) :
+    Function.extend (↑) f (0 : Q → A) t = f t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Bounded"]
+    m1["Extension"]
+    m2["Main"]
+    m3["LeafCommonField"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Logarithm.Bounded](Bounded.lean) · [Logarithm.Extension](Extension.lean) · [VirtuallySolubleAction.Main](../../Main.lean) · [LogarithmWeights.LeafCommonField](../../../InfiniteGeometricImage/LogarithmWeights/LeafCommonField.lean)
 
 ## Files here
 
@@ -55,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | InfiniteGeometricImage | 1 | [Logarithm/Extension](Extension.lean) → [LogarithmWeights/LeafCommonField](../../../InfiniteGeometricImage/LogarithmWeights/LeafCommonField.lean) |
 | Main.lean | 1 | [Logarithm/Extension](Extension.lean) → [VirtuallySolubleAction/Main](../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

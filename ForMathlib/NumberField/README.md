@@ -16,17 +16,49 @@ One exit from this directory is [Order](Order.lean), imported by [JetTransfer/Ex
 
 [NumberField/Order](Order.lean) → [ExactContact/Clusters](../../Reciprocity/FontaineMazur/JetTransfer/ExactContact/Clusters.lean) → … 4 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [Order.lean](Order.lean#L435) at line 435
+## Statement of `truncatedCount_of_infinite`
 
-~~~lean
-theorem finite_setOf_logRadical {x : K} (hx₀ : x ≠ 0) (hx₁ : x ≠ 1) :
-~~~
+In this directory, [NumberField.Order](Order.lean#L400) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Discriminant/Bounds.lean](Discriminant/Bounds.lean#L124) at line 124
+- $( \mathsf{hS} : S . \mathsf{Infinite} )$
 
-~~~lean
-theorem IsUnramifiedOutside.natAbs_discr_le (h : IsUnramifiedOutside K N) (hN : N ≠ 0) :
-~~~
+The conclusion is
+
+$$
+\mathsf{truncatedCount} \thinspace S = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem truncatedCount_of_infinite
+    (hS : S.Infinite) :
+    truncatedCount S = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MeanLogNorm"]
+    m1["Order"]
+    m2["Dedekind"]
+    m3["Counting"]
+    m4["Weight"]
+    m5["Basic"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[House.MeanLogNorm](House/MeanLogNorm.lean) · [NumberField.Order](Order.lean) · [Discrete.Dedekind](../Valuation/Discrete/Dedekind.lean) · [Prime.Counting](Prime/Counting.lean) · [Prime.Weight](Prime/Weight.lean) · [Discriminant.Basic](Discriminant/Basic.lean)
 
 ## Subdirectories
 
@@ -73,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reciprocity | 8 | [Discriminant/Bounds](Discriminant/Bounds.lean) → [Primes/Frobenius](../../Reciprocity/FontaineMazur/Primes/Frobenius.lean) |
 | Height | 5 | [Place/Average](Place/Average.lean) → [Height/Absolute](../Height/Absolute.lean) |
 | Modular | 4 | [Galois/RootsOfUnity](Galois/RootsOfUnity.lean) → [Galois/TorsionRepresentation](../Modular/Galois/TorsionRepresentation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

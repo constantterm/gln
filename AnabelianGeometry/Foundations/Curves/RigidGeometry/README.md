@@ -16,17 +16,51 @@ One exit from this directory is [ResidueDiscs/IsometryOnIntegers](ResidueDiscs/I
 
 [ResidueDiscs/IsometryOnIntegers](ResidueDiscs/IsometryOnIntegers.lean) → [Chart/UnitConditionGeometric](../../WildCovers/Chart/UnitConditionGeometric.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ResidueDiscs/IsometryOnIntegers.lean](ResidueDiscs/IsometryOnIntegers.lean#L118) at line 118
+## Statement of `red_eq_zero_iff`
 
-~~~lean
-theorem discExpansion_const_eq_C (G : V.GoodRed E ((PadicComplexInt q).comap io) FZ Fb)
-~~~
+In this subtree, [ResidueDiscs.GaussRingReduction](ResidueDiscs/GaussRingReduction.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ResidueDiscs/Equivariance.lean](ResidueDiscs/Equivariance.lean#L113) at line 113
+- $( G : \mathsf{GoodRed} \thinspace E \thinspace O \thinspace F \thinspace \mathsf{Fb} )$
 
-~~~lean
-theorem isDivOf_apply_push_of_fixed (hU : ∀ V : HPlace E F, ∃ t : F, IsUnif V t) (σ : ConstantPreservingAut₃ E F) {g0 : F}
-~~~
+- $\lbrace a : F \rbrace$
+
+- $( \mathsf{ha} : a \in G . A )$
+
+The conclusion is
+
+$$
+G . \mathsf{red} \thinspace a = 0 \leftrightarrow G . A . \mathsf{valuation} \thinspace a \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem red_eq_zero_iff
+    (G : GoodRed E O F Fb)
+    {a : F}
+    (ha : a ∈ G.A) :
+    G.red a = 0 ↔ G.A.valuation a < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RankOneStatements"]
+    m1["GaussRingReduction"]
+    m2["Genus"]
+    m3["Hyperbolicity"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[GoodReduction.RankOneStatements](../../CurvesGoodReduction/GoodReduction/RankOneStatements.lean) · [ResidueDiscs.GaussRingReduction](ResidueDiscs/GaussRingReduction.lean) · [ConstantExtension.Genus](../ConstantExtension/Genus.lean) · [ProLSurjection.Hyperbolicity](../../FundamentalGroups/ProLSurjection/Hyperbolicity.lean)
 
 ## Subdirectories
 
@@ -54,5 +88,3 @@ theorem isDivOf_apply_push_of_fixed (hU : ∀ V : HPlace E F, ∃ t : F, IsUnif 
 | Curves | 1 | [ResidueDiscs/DivisionByPrimeDlog](ResidueDiscs/DivisionByPrimeDlog.lean) → [LevelVectors/Perturbation](../Curves/LevelVectors/Perturbation.lean) |
 | FundamentalGroups | 1 | [ResidueDiscs/GaussRingReduction](ResidueDiscs/GaussRingReduction.lean) → [ProLSurjection/Hyperbolicity](../../FundamentalGroups/ProLSurjection/Hyperbolicity.lean) |
 | WildCovers | 1 | [ResidueDiscs/IsometryOnIntegers](ResidueDiscs/IsometryOnIntegers.lean) → [Chart/UnitConditionGeometric](../../WildCovers/Chart/UnitConditionGeometric.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

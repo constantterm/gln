@@ -16,17 +16,53 @@ One exit from this directory is [ExponentialSums](ExponentialSums.lean), importe
 
 [ThetaModel/ExponentialSums](ExponentialSums.lean) → [ThetaAsymptotics/LeadingTerm](../../../SiegelEffective/ThetaAsymptotics/LeadingTerm.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ExponentialSums.lean](ExponentialSums.lean#L128) at line 128
+## Statement of `exists_int_div`
 
-~~~lean
-theorem analyticAt_exponential_sum : M0a := by
-~~~
+In this directory, [ThetaModel.TransformationLaw](TransformationLaw.lean#L11) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ThetaModerateGrowth.lean](ThetaModerateGrowth.lean#L146) at line 146
+- $\lbrace \iota : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem thetaModerateGrowthImplication_holds : ThetaModerateGrowthImplication := by
-~~~
+- $[ \mathsf{Fintype} \thinspace \iota ]$
+
+- $( y : \iota \to \mathbb{Q} )$
+
+The conclusion is
+
+$$
+\exists N : \mathbb{N} , 0 \lt N \land \exists z : \iota \to \mathbb{Z} , \forall i , y \thinspace i = ( z \thinspace i : \mathbb{Q} ) / N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma exists_int_div
+    {ι : Type}
+    [Fintype ι]
+    (y : ι → ℚ) :
+    ∃ N : ℕ, 0 < N ∧ ∃ z : ι → ℤ, ∀ i, y i = (z i : ℚ) / N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ThetaModel"]
+    m1["TransformationLaw"]
+    m2["Assembly.Main"]
+    m3["OptimalSubvarieties.Main"]
+    m4["Defs"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Statements.ThetaModel](../Statements/ThetaModel.lean) · [ThetaModel.TransformationLaw](TransformationLaw.lean) · [Assembly.Main](../../Assembly/Main.lean) · [OptimalSubvarieties.Main](../../../SiegelEffective/OptimalSubvarieties/Main.lean) · [HeightBound.Defs](../../HeightBound/Defs.lean)
 
 ## Subdirectories
 
@@ -77,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 19 | [ThetaModel/CharacteristicShift](CharacteristicShift.lean) → [Assembly/Main](../../Assembly/Main.lean) |
 | SiegelEffective | 6 | [ThetaModel/ExponentialSums](ExponentialSums.lean) → [PointCount/Main](../../../SiegelEffective/PointCount/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

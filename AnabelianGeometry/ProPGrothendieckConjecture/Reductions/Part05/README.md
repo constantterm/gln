@@ -16,17 +16,45 @@ One exit from this directory is [Statements/Part01](Statements/Part01.lean), imp
 
 [Statements/Part01](Statements/Part01.lean) → [Group01/Part01](../Group01/Part01.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statements/Part01.lean](Statements/Part01.lean#L9) at line 9
+## Statement of `exists_intertwiner_ne_zero`
 
-~~~lean
-def SY0 : Prop := ∀ (p : ℕ) [Fact p.Prime] [Fact (¬ IsUnit (p : 𝓞_ℂ_[p]))] (K : Subfield (PadicAlgCl p)) [NumberField K] [IsTotallyReal K] r (κ : ℂ ≃+* PadicAlgCl p)
-~~~
+In this subtree, [Lemmas.Part01](Lemmas/Part01.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L39) at line 39
+- $( h : \forall \lbrace x \thinspace x^{\prime} \rbrace , \alpha \thinspace x = \alpha \thinspace x^{\prime} \to \beta \thinspace x = \beta \thinspace x^{\prime} )$
 
-~~~lean
-theorem lg0_of_sy1_parallelWeightTwo_tl (sy : SY1) (va : HilbertEigenformVarieties.ParallelWeightTwoVarietyOddDegree) (tl : HilbertEigenformVarieties.PlaneDeterminedByOnePlace) : LG0 := sixthReduction_o…
-~~~
+The conclusion is
+
+$$
+\exists Y : \mathsf{M2} \thinspace k , Y \ne 0 \land \forall x , Y \cdot \alpha \thinspace x = \beta \thinspace x \cdot Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_intertwiner_ne_zero
+    (h : ∀ {x x'}, α x = α x' → β x = β x') :
+    ∃ Y : M2 k, Y ≠ 0 ∧ ∀ x, Y * α x = β x * Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part05.Part01"]
+    m1["Lemmas.Part01"]
+    m2["TraceFormGram"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Part05.Part01](Part01.lean) · [Lemmas.Part01](Lemmas/Part01.lean) · [Cohomology.TraceFormGram](../../IrreducibleLayers/SurfaceGroupCase/Cohomology/TraceFormGram.lean) · [Part05.Main](Main.lean)
 
 ## Subdirectories
 
@@ -67,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Group01 | 1 | [Statements/Part01](Statements/Part01.lean) → [Group01/Part01](../Group01/Part01.lean) |
 | Part01 | 1 | [Part05/Main](Main.lean) → [Part01/Lemmas](../Part01/Lemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Norm](Norm.lean), imported by [PatchedComplexes
 
 [PrincipalSeriesRelations/Norm](Norm.lean) → [ChartPrincipalSeries/ProjectionEigenvalues](../../PatchedComplexes/ChartPrincipalSeries/ProjectionEigenvalues.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Norm.lean](Norm.lean#L162) at line 162
+## Statement of `mem_iwahoriLevel_iff_iwahoriAt`
 
-~~~lean
-theorem kos_zero (hc : IsChart p g η I) (hd : ∀ i a, (δ i a : R) - 1 ∈ I)
-~~~
+In this directory, [PrincipalSeriesRelations.CosetProducts](CosetProducts.lean#L95) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TorusAction.lean](TorusAction.lean#L104) at line 104
+- $\lbrace x : \mathsf{GA} \thinspace K \thinspace N \rbrace$
 
-~~~lean
-theorem tor_toPs (hc : IsChart p g η I) (hd : ∀ i a, (δ i a : R) - 1 ∈ I) (t : Fin N → (Af K)ˣ) :
-~~~
+The conclusion is
+
+$$
+x \in \mathsf{iwQ} \thinspace p \thinspace N \thinspace g \leftrightarrow \forall j , \mathsf{evG} \thinspace ( g \thinspace j ) . w \thinspace x \in \mathsf{iwahoriAt}_{2} \thinspace p \thinspace N \thinspace g \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_iwahoriLevel_iff_iwahoriAt
+    {x : GA K N} :
+    x ∈ iwQ p N g ↔ ∀ j, evG (g j).w x ∈ iwahoriAt₂ p N g j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Components"]
+    m1["CosetProducts"]
+    m2["Basic"]
+    m3["HeckeAlgebra"]
+    m4["BaseFunction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Local.Components](../../../AllFields/Complexes/OrdinaryChains/Local/Components.lean) · [PrincipalSeriesRelations.CosetProducts](CosetProducts.lean) · [ChartLocalOperators.Basic](../../PatchedComplexes/ChartLocalOperators/Basic.lean) · [IwahoriLevel.HeckeAlgebra](../../../AllFields/IwahoriLevel/HeckeAlgebra.lean) · [PrincipalSeriesRelations.BaseFunction](BaseFunction.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PatchedComplexes | 1 | [PrincipalSeriesRelations/Norm](Norm.lean) → [ChartPrincipalSeries/ProjectionEigenvalues](../../PatchedComplexes/ChartPrincipalSeries/ProjectionEigenvalues.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

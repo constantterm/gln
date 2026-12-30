@@ -16,17 +16,45 @@ One exit from this directory is [Frames/ExactReduction](Frames/ExactReduction.le
 
 [Frames/ExactReduction](Frames/ExactReduction.lean) → [Theta/Main](../TwoLegs/Theta/Main.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Frames/ExactReduction.lean](Frames/ExactReduction.lean#L164) at line 164
+## Statement of `exists_affine`
 
-~~~lean
-theorem exists_bridge [Legs.ExactLines] {𝓦 : Wide τ ℚ L} {Λ : SitedUltraproduct 𝒱 (fun _ => L) Ω} (𝒞 : Adic.Completion 𝓦 Λ E) (Q : Quadratic ℓ E) (𝓜 : Wide τ F L)
-~~~
+In this subtree, [Sites.AffineGroup](Sites/AffineGroup.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Values/Count.lean](Values/Count.lean#L190) at line 190
+- $( g : F . \mathsf{Affine} )$
 
-~~~lean
-theorem count_sub_le {c : ℝ} (h : 0 ≤ c) (l : D ≤ D') : count C M D - count C M (D - c) ≤ count C M D' - count C M (D' - c) := by
-~~~
+The conclusion is
+
+$$
+\exists c \thinspace f , g = F . \mathsf{affine} \thinspace ( c , f )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_affine
+    (g : F.Affine) :
+    ∃ c f, g = F.affine (c, f)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Modulus"]
+    m1["AffineGroup"]
+    m2["Circle"]
+    m3["Groups"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Sites.Modulus](Sites/Modulus.lean) · [Sites.AffineGroup](Sites/AffineGroup.lean) · [Sites.Circle](Sites/Circle.lean) · [Diagonals.Groups](Diagonals/Groups.lean)
 
 ## Subdirectories
 
@@ -73,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TwoLegs | 13 | [Frames/ExactReduction](Frames/ExactReduction.lean) → [Theta/Main](../TwoLegs/Theta/Main.lean) |
 | Modular | 2 | [Line/Defs](Defs.lean) → [Function/Defs](../Modular/Function/Defs.lean) |
 | AllRanks | 1 | [Values/Steps](Values/Steps.lean) → [Descent/CountGap](../../AllRanks/Descent/CountGap.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

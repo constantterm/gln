@@ -16,17 +16,50 @@ One exit from this directory is [Mark/WeilPolynomials](Mark/WeilPolynomials.lean
 
 [Mark/WeilPolynomials](Mark/WeilPolynomials.lean) → [Lattice/Trace](../Character/Lattice/Trace.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Mark/WeilPolynomials.lean](Mark/WeilPolynomials.lean#L112) at line 112
+## Statement of `shift_eq_zero_iff`
 
-~~~lean
-theorem isWeil_of_map_eq [NumberField E] (h : IsPureTrace bad ⊤ w τ) (rank : τ 1 = r) (hφ : IsGoodFrobenius bad p φ)
-~~~
+In this directory, [FineMarks.LevelHomomorphisms](LevelHomomorphisms.lean#L74) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CrudeSubgroups/Existence.lean](CrudeSubgroups/Existence.lean#L37) at line 37
+- $( h : k + m = n )$
 
-~~~lean
-theorem exists_elements_littleO (U : Ultrafilter I) (t : I → ℝ) (h k) :
-~~~
+- $\lbrace x : B . \mathsf{Level} \thinspace M \thinspace n \rbrace$
+
+The conclusion is
+
+$$
+B . \mathsf{shift} \thinspace n \thinspace k \thinspace x = 0 \leftrightarrow \exists y , B . \mathsf{shift} \thinspace m \thinspace n \thinspace y = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem shift_eq_zero_iff
+    (h : k + m = n)
+    {x : B.Level M n} :
+    B.shift n k x = 0 ↔ ∃ y, B.shift m n y = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CoefficientField"]
+    m1["LevelHomomorphisms"]
+    m2["ReadingSeparatesNumbers"]
+    m3["RealDigits"]
+    m4["Defs"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Boxes.CoefficientField](../Boxes/CoefficientField.lean) · [FineMarks.LevelHomomorphisms](LevelHomomorphisms.lean) · [Trace.ReadingSeparatesNumbers](Trace/ReadingSeparatesNumbers.lean) · [ApproximateSubgroup.RealDigits](ApproximateSubgroup/RealDigits.lean) · [Reading.Defs](Reading/Defs.lean)
 
 ## Subdirectories
 
@@ -73,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DeRham | 5 | [CrudeSubgroups/Existence](CrudeSubgroups/Existence.lean) → [Boxes/ExceptionalPrimes](../DeRham/Algebraic/Boxes/ExceptionalPrimes.lean) |
 | WittVectors | 3 | [CrudeSubgroups/Shear](CrudeSubgroups/Shear.lean) → [WittVectors/WindowsAtOneFrequency](../WittVectors/WindowsAtOneFrequency.lean) |
 | MonodromyGroup | 1 | [Trace/HahnBadPlaces](Trace/HahnBadPlaces.lean) → [Galois/ContactAtMostPlaces](../MonodromyGroup/Galois/ContactAtMostPlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Chart](Chart.lean), imported by [ShimuraEffecti
 
 [HermitianDomains/Chart](Chart.lean) → [GaloisOrbits/MumfordTateSize](../../ShimuraEffective/GaloisOrbits/MumfordTateSize.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Chart.lean](Chart.lean#L153) at line 153
+## Statement of `xi_mem_complexSpan_iff`
 
-~~~lean
-theorem coe_holds : Lie.DomainChartAgreement := fun _ _ h => ⟨c_dom h, Submodule.ext fun _ => c_pp'.trans (mem_cartanComplement_iff (c_pts h)).symm, fun _ m =>
-~~~
+In this directory, [HermitianDomains.SlicesIrreducibility](SlicesIrreducibility.lean#L81) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SlicesIrreducibility.lean](SlicesIrreducibility.lean#L169) at line 169
+- $( h : D . \mathsf{Nor} \thinspace U \thinspace y )$
 
-~~~lean
-theorem slices_irreducibility_of_domainChartAgreement (hc : Lie.HarishChandraEmbedding) (co : Lie.DomainChartAgreement) (ch : N.ChartAndRealFlows) (au : N.ExponentialAutomorphisms) : F.L5 := by
-~~~
+The conclusion is
+
+$$
+\mathsf{Lie} . \mathsf{xi} \thinspace D . L \thinspace y \thinspace b \in \mathsf{cs} \thinspace U \leftrightarrow b \in \mathsf{rs} \thinspace U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem xi_mem_complexSpan_iff
+    (h : D.Nor U y) :
+    Lie.xi D.L y b ∈ cs U ↔ b ∈ rs U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SpecialPoints"]
+    m1["SlicesIrreducibility"]
+    m2["UnipotentAutomorphisms"]
+    m3["MumfordTateSize"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[HermitianDomains.SpecialPoints](SpecialPoints.lean) · [HermitianDomains.SlicesIrreducibility](SlicesIrreducibility.lean) · [HermitianDomains.UnipotentAutomorphisms](UnipotentAutomorphisms.lean) · [GaloisOrbits.MumfordTateSize](../../ShimuraEffective/GaloisOrbits/MumfordTateSize.lean)
 
 ## Files here
 
@@ -69,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CanonicalModels | 1 | [HermitianDomains/Chart](Chart.lean) → [CanonicalModels/SpanProjector](../CanonicalModels/SpanProjector.lean) |
 | Finiteness | 1 | [HermitianDomains/KillingForm](KillingForm.lean) → [Finiteness/GroupAction](../Finiteness/GroupAction.lean) |
 | GaloisOrbits | 1 | [HermitianDomains/RationalSubspaceSpans](RationalSubspaceSpans.lean) → [GaloisOrbits/RationalSubspaceSize](../GaloisOrbits/RationalSubspaceSize.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [FiniteProduct](FiniteProduct.lean), imported by
 
 [IwasawaProductPrimes/FiniteProduct](FiniteProduct.lean) → [Links/Product](../../../AllFields/EisensteinDivisor/Ladder/Links/Product.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteProduct.lean](FiniteProduct.lean#L38) at line 38
+## Statement of `ser_mapCoeff_C`
 
-~~~lean
-theorem isPrime_pi {p : ℕ} [Fact p.Prime] {O Γ : Type} [CommRing O] [IsCoef p O] [CommGroup Γ] [TopologicalSpace Γ]
-~~~
+In this directory, [IwasawaProductPrimes.PrimeBaseChange](PrimeBaseChange.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwoFactors.lean](TwoFactors.lean#L23) at line 23
+- $( y : \mathsf{Iwasawa} \thinspace k \thinspace G )$
 
-~~~lean
-theorem isPrime_pair {p : ℕ} [Fact p.Prime] {O Γ Δ : Type} [CommRing O] [IsCoef p O] [CommGroup Γ] [TopologicalSpace Γ]
-~~~
+The conclusion is
+
+$$
+\mathsf{ser} \thinspace ( \mathsf{mapCoeff} \thinspace G \thinspace \mathsf{PowerSeries} . C \thinspace y ) = \mathsf{PowerSeries} . C \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ser_mapCoeff_C
+    (y : Iwasawa k G) :
+    ser (mapCoeff G PowerSeries.C y) = PowerSeries.C y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ArcExistence"]
+    m1["PrimeBaseChange"]
+    m2["Main"]
+    m3["TwoFactors"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[IwasawaProductPrimes.ArcExistence](ArcExistence.lean) · [IwasawaProductPrimes.PrimeBaseChange](PrimeBaseChange.lean) · [IwasawaAlgebra.Main](../../../SolubleLayers/Algebra/IwasawaAlgebra/Main.lean) · [IwasawaProductPrimes.TwoFactors](TwoFactors.lean)
 
 ## Files here
 
@@ -55,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [IwasawaProductPrimes/FiniteProduct](FiniteProduct.lean) → [Links/Product](../../../AllFields/EisensteinDivisor/Ladder/Links/Product.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

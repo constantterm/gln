@@ -16,17 +16,55 @@ One exit from this directory is [DirectSumLowerBound](DirectSumLowerBound.lean),
 
 [ConductorBounds/DirectSumLowerBound](DirectSumLowerBound.lean) → [CharacterExtension/Conductor](../../LocalFields/CharacterExtension/Conductor.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DirectSumLowerBound.lean](DirectSumLowerBound.lean#L26) at line 26
+## Statement of `nrm_deg0`
 
-~~~lean
-theorem ArtinGalois.ConductorsOfSums.condSumGe_holds : ArtinGalois.ConductorsOfSums.CondSumGe := by
-~~~
+In this directory, [ConductorBounds.ConductorAdditivity](ConductorAdditivity.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FamilyConductor.lean](FamilyConductor.lean#L12) at line 12
+- $( c : \mathbb{C} )$
 
-~~~lean
-theorem ArtinGalois.FamilyConductorBounds.familyConductorBoundOfTempered_holds : ArtinGalois.FamilyConductorBounds.FamilyConductorBoundOfTempered := by
-~~~
+- $\lbrace w : x . W \rbrace$
+
+- $( \mathsf{hw} : \mathsf{deg} \thinspace w = 0 )$
+
+The conclusion is
+
+$$
+\mathsf{nrm} \thinspace c \thinspace w = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nrm_deg0
+    (c : ℂ)
+    {w : x.W}
+    (hw : deg w = 0) :
+    nrm c w = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MainTheorems"]
+    m1["ConductorAdditivity"]
+    m2["Main"]
+    m3["SumsTensorsInductions"]
+    m4["DirectSumLowerBound"]
+    m5["LevelZeroCharacter"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalLanglands.MainTheorems](../../../../Functoriality/SmallRank/PadicGroups/LocalLanglands/MainTheorems.lean) · [ConductorBounds.ConductorAdditivity](ConductorAdditivity.lean) · [LocalGlobal.Main](../../../../Functoriality/Statements/Assembly/LocalGlobal/Main.lean) · [FunctionalFamilies.SumsTensorsInductions](../../LFunctions/FunctionalFamilies/SumsTensorsInductions.lean) · [ConductorBounds.DirectSumLowerBound](DirectSumLowerBound.lean) · [WeilDeligneConductors.LevelZeroCharacter](../../LocalFields/WeilDeligneConductors/LevelZeroCharacter.lean)
 
 ## Files here
 
@@ -64,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunctions | 3 | [ConductorBounds/FamilyConductor](FamilyConductor.lean) → [VerticalStripBounds/FinitePlaces](../../LFunctions/VerticalStripBounds/FinitePlaces.lean) |
 | LocalFields | 2 | [ConductorBounds/DirectSumLowerBound](DirectSumLowerBound.lean) → [CharacterExtension/Conductor](../../LocalFields/CharacterExtension/Conductor.lean) |
 | PadicGroups | 1 | [ConductorBounds/SummandsUpperBound](SummandsUpperBound.lean) → [LocalParameters/ArtinConductor](../../PadicGroups/LocalParameters/ArtinConductor.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

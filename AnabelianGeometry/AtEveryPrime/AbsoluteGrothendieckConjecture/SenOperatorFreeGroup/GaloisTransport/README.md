@@ -16,17 +16,47 @@ One exit from this directory is [Equivariance](Equivariance.lean), imported by [
 
 [GaloisTransport/Equivariance](Equivariance.lean) → [SenOperatorFreeGroup/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Equivariance.lean](Equivariance.lean#L8) at line 8
+## Statement of `link_main_atEveryPrime`
 
-~~~lean
-theorem e_main_atEveryPrime (hTH : TH_Cut_atEveryPrime p) (hcharTransformInt : CharacterTransformIntegralAtEveryPrime p) : E_Cut_atEveryPrime p :=
-~~~
+In this directory, [GaloisTransport.Integrality](Integrality.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Integrality.lean](Integrality.lean#L10) at line 10
+- $( \mathsf{hTH} : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem link_main_atEveryPrime (hTH : TH_Cut_atEveryPrime p) : CharacterTransformIntegralAtEveryPrime p := by
-~~~
+Here $\mathbf{N1}$ denotes `TH_Cut_atEveryPrime`, $\mathbf{N2}$ denotes `CharacterTransformIntegralAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem link_main_atEveryPrime
+    (hTH : TH_Cut_atEveryPrime p) :
+    CharacterTransformIntegralAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>SenOperatorFreeGroup.GaloisTransport.Integrality"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Sen<br/>OperatorFreeGroup.GaloisTransport.Integrality"]
+    m2["IntermediateStatements"]
+    m3["ConditionalTheorem"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[GaloisTransport.Integrality](../../../../AbsoluteGrothendieckConjecture/SenOperatorFreeGroup/GaloisTransport/Integrality.lean) · [GaloisTransport.Integrality](Integrality.lean) · [SenOperatorFreeGroup.IntermediateStatements](../IntermediateStatements.lean) · [SenOperatorFreeGroup.ConditionalTheorem](../ConditionalTheorem.lean)
 
 ## Files here
 
@@ -55,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ConditionalTheorem.lean | 1 | [GaloisTransport/Integrality](Integrality.lean) → [SenOperatorFreeGroup/ConditionalTheorem](../ConditionalTheorem.lean) |
 | Main.lean | 1 | [GaloisTransport/Equivariance](Equivariance.lean) → [SenOperatorFreeGroup/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

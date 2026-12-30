@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Implica
 
 [TransversalSums/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L14) at line 14
+## Statement of `am_single`
 
-~~~lean
-theorem transversal_sum_statement_holds : PadicModuleTowerStatement := by
-~~~
+In this directory, [TransversalSums.ShearMap](ShearMap.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InductionStep.lean](InductionStep.lean#L20) at line 20
+- $( u : \mathsf{Fin} \thinspace r \to \mathbb{Z} \mathbf{N1} [ l ] )$
 
-~~~lean
-theorem step (Y Z : ℕ → Type) [∀ m, AddCommGroup (Y m)] [∀ m, Module ℤ_[l] (Y m)]
-~~~
+- $( i : \mathsf{Fin} \thinspace r )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\mathsf{am} \thinspace u \thinspace i \thinspace ( \mathsf{Pi} . \mathsf{single} \thinspace i \thinspace 1 ) = u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem am_single
+    (u : Fin r → ℤ_[l])
+    (i : Fin r) :
+    am u i (Pi.single i 1) = u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PeriodicSum"]
+    m1["ShearMap"]
+    m2["Transversal"]
+    m3["BaseCase"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[TransversalSums.PeriodicSum](PeriodicSum.lean) · [TransversalSums.ShearMap](ShearMap.lean) · [TransversalSums.Transversal](Transversal.lean) · [TransversalSums.BaseCase](BaseCase.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [TransversalSums/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [FiniteGeneration/Main](Main.lean) → [ClosedGroupsModuloCusps/ClassTheorems](../ClassTheorems.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L25) at line 25
+## Statement of `fg_Le_iff`
 
-~~~lean
-theorem fg_Fg (p : ℕ) [Fact p.Prime] : Fg_Cut p := by
-~~~
+In this directory, [FiniteGeneration.Coefficients](Coefficients.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PrincipalIdealRing.lean](PrincipalIdealRing.lean#L52) at line 52
+- $( r : \mathsf{Fin} \thinspace ( m + 1 ) \to \mathbb{R} )$
 
-~~~lean
-theorem fg_pid [CompleteSpace CC] [IsAlgClosed CC] (io : ℂ_[p] →+* CC) {β : Fin (m + 1) → (Fin h → ℤ_[p]) → CC}
-~~~
+- $( g : \mathsf{PS} \thinspace m \thinspace \mathsf{CC} )$
+
+- $( K : \mathbb{R} )$
+
+Here $\mathbf{N1}$ denotes `fg_Le`.
+
+The conclusion is
+
+$$
+\mathsf{HasGaussNormLe} \thinspace r \thinspace g \thinspace K \leftrightarrow \mathbf{N1} \thinspace r \thinspace g \thinspace K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fg_Le_iff
+    (r : Fin (m + 1) → ℝ)
+    (g : PS m CC)
+    (K : ℝ) :
+    HasGaussNormLe r g K ↔ fg_Le r g K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CosetComponents"]
+    m1["Coefficients"]
+    m2["EulerOperator"]
+    m3["PrincipalIdealRing"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ThickLeafFunctions.CosetComponents](../../SenOperatorWeights/ThickLeafFunctions/CosetComponents.lean) · [FiniteGeneration.Coefficients](Coefficients.lean) · [ThickLeafFunctions.EulerOperator](../../SenOperatorWeights/ThickLeafFunctions/EulerOperator.lean) · [FiniteGeneration.PrincipalIdealRing](PrincipalIdealRing.lean)
 
 ## Files here
 
@@ -57,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ClassTheorems.lean | 1 | [FiniteGeneration/Main](Main.lean) → [ClosedGroupsModuloCusps/ClassTheorems](../ClassTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

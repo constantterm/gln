@@ -16,17 +16,55 @@ One exit from this directory is [OpenSubgroupType/Main](OpenSubgroupType/Main.le
 
 [OpenSubgroupType/Main](OpenSubgroupType/Main.lean) → [HodgeTateWeights/FillingExists](../../ReciprocityLaw/HodgeTateWeights/FillingExists.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [OpenSubgroupType/Main.lean](OpenSubgroupType/Main.lean#L10) at line 10
+## Statement of `two_le_index_mul_genus_sub_one_add_one`
 
-~~~lean
-theorem openSubgroupIsSurfaceGroup_of_hasType (hA : CurveGroupType.OpenSubgroupHasType) : OpenSubgroupIsSurfaceGroup := by
-~~~
+In this subtree, [MaximalProPQuotient.SurfaceGroupQuotient](MaximalProPQuotient/SurfaceGroupQuotient.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L55) at line 55
+- $( \mathsf{hU} : \mathsf{IsOpen} \thinspace ( U : \mathsf{Set} \thinspace F ) )$
 
-~~~lean
-theorem instances_weight_condition : Inst p (cW p) := ChainOfTowers.instances_of_converse p CurveGroupType.curveGroup_typeTheorem_holds (CurveGroupType.arithmeticGroupExists_holds p) (CurveGroupType.cur…
-~~~
+- $\lbrace g : \mathbb{N} \rbrace$
+
+- $( \mathsf{hg} : 2 \le g )$
+
+The conclusion is
+
+$$
+2 \le U . \mathsf{index} \cdot ( g - 1 ) + 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem two_le_index_mul_genus_sub_one_add_one
+    (hU : IsOpen (U : Set F))
+    {g : ℕ}
+    (hg : 2 ≤ g) :
+    2 ≤ U.index * (g - 1) + 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["SurfaceGroupQuotient"]
+    m2["IntermediateStatements"]
+    m3["UnramifiedSurfaceGroups"]
+    m4["FaithfulAction"]
+    m5["FormUnderAutomorphism"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ProfiniteSurfaceGroupLocalTheorem.Statement](Statement.lean) · [MaximalProPQuotient.SurfaceGroupQuotient](MaximalProPQuotient/SurfaceGroupQuotient.lean) · [ProfiniteSurfaceGroup.IntermediateStatements](../ProfiniteSurfaceGroup/IntermediateStatements.lean) · [Converse.UnramifiedSurfaceGroups](../CompleteCurvesLocal/Converse/UnramifiedSurfaceGroups.lean) · [MaximalProPQuotient.FaithfulAction](MaximalProPQuotient/FaithfulAction.lean) · [MaximalProPQuotient.FormUnderAutomorphism](MaximalProPQuotient/FormUnderAutomorphism.lean)
 
 ## Subdirectories
 
@@ -74,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedSurfaceLevels | 4 | [MaximalProPQuotient/FormUnderAutomorphism](MaximalProPQuotient/FormUnderAutomorphism.lean) → [ProPQuotientInvariants/Genus](../ClosedSurfaceLevels/ProPQuotientInvariants/Genus.lean) |
 | CompleteCurvesLocalTheorem | 2 | [ProfiniteSurfaceGroupLocalTheorem/Statement](Statement.lean) → [CompleteCurvesLocalTheorem/Statement](../CompleteCurvesLocalTheorem/Statement.lean) |
 | InvariantCentralSubgroup | 2 | [ProfiniteSurfaceGroupLocalTheorem/Main](Main.lean) → [InvariantCentralSubgroup/Main](../InvariantCentralSubgroup/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

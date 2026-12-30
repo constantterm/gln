@@ -16,11 +16,44 @@ One exit from this directory is [Part01](Part01.lean), imported by [LinearMethod
 
 [OrbitalTerms/Part01](Part01.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L5) at line 5
+## Statement of `ArtinGalois.AutomorphicHeckeAnalysis.Or.xThC_holds`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.Or.xThC_holds : ArtinGalois.AutomorphicHeckeAnalysis.Or.XThC := by
-~~~
+In this directory, [OrbitalTerms.Part01](Part01.lean#L5) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `AutomorphicHeckeAnalysis`.
+
+The conclusion is
+
+$$
+\mathsf{ArtinGalois} . \mathbf{N1} . \mathsf{Or} . \mathsf{XThC}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ArtinGalois.AutomorphicHeckeAnalysis.Or.xThC_holds :
+    ArtinGalois.AutomorphicHeckeAnalysis.Or.XThC
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part30"]
+    m1["OrbitalTerms.Part01"]
+    m2["Main"]
+    m3["Assembly.Part01"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ConditionalForms.Part30](../../Statements/ConditionalForms/Part30.lean) · [OrbitalTerms.Part01](Part01.lean) · [OrbitConvergence.Main](../OrbitConvergence/Main.lean) · [Assembly.Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean)
 
 ## Files here
 
@@ -46,5 +79,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [OrbitalTerms/Part01](Part01.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

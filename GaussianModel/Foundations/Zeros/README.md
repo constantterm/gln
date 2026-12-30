@@ -16,17 +16,50 @@ One exit from this directory is [Defs](Defs.lean), imported by [Foundations/Stat
 
 [Zeros/Defs](Defs.lean) → [Statement/FieldOfIntegers](../Statement/FieldOfIntegers.lean) → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L41) at line 41
+## Statement of `_root_.GaussianFoundations.Zeros.eq_zero_or_of_disjoint`
 
-~~~lean
-theorem Curve.Arithmetic.zeros [HasZeros c] (h : c.Arithmetic) : c.Zeros := HasZeros.out h
-~~~
+In this directory, [Zeros.CrossingMeasure](CrossingMeasure.lean#L78) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Energy.lean](Energy.lean#L18) at line 18
+- $( d : \mathsf{Disjoint} \thinspace ( \mathsf{tsupport} \thinspace B ) \thinspace ( \mathsf{tsupport} \thinspace C ) )$
 
-~~~lean
-structure IsOpenProfile (A : Z → ℝ) : Prop where
-~~~
+- $( z )$
+
+The conclusion is
+
+$$
+B \thinspace z = 0 \lor C \thinspace z = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem _root_.GaussianFoundations.Zeros.eq_zero_or_of_disjoint
+    (d : Disjoint (tsupport B) (tsupport C))
+    (z) :
+    B z = 0 ∨ C z = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Riesz"]
+    m1["CrossingMeasure"]
+    m2["NarrowProfiles"]
+    m3["Main"]
+    m4["WeilInequality"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Zeros.Riesz](Riesz.lean) · [Zeros.CrossingMeasure](CrossingMeasure.lean) · [Binomial.NarrowProfiles](Binomial/NarrowProfiles.lean) · [Crossings.Main](Crossings/Main.lean) · [CountableCovers.WeilInequality](../../LanglandsGroup/CountableCovers/WeilInequality.lean)
 
 ## Subdirectories
 
@@ -82,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Moduli | 10 | [Zeros/Square](Square.lean) → [Regular/Tame](../Moduli/Regular/Tame.lean) |
 | RankTwo | 10 | [HarmonicAnalysis/SchurOrthogonality](HarmonicAnalysis/SchurOrthogonality.lean) → [Arithmetic/GeometricHypotheses](../../RankTwo/Arithmetic/GeometricHypotheses.lean) |
 | SlidingFunctions | 9 | [HarmonicAnalysis/Haar](HarmonicAnalysis/Haar.lean) → [Packets/Frobenius](../SlidingFunctions/Packets/Frobenius.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

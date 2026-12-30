@@ -16,17 +16,47 @@ One exit from this directory is [Defs](Defs.lean), imported by [MainTheorem/Main
 
 [Base/Defs](Defs.lean) → [MainTheorem/LargerBadSet](../../MainTheorem/LargerBadSet.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L18) at line 18
+## Statement of `exists_ker`
 
-~~~lean
-structure Early (r : ℝ) (θ : Y → ℝ) : Prop where
-~~~
+In this directory, [Base.FrobeniusEquidistribution](FrobeniusEquidistribution.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Pencils.lean](Pencils.lean#L29) at line 29
+- $( h : \mathsf{IsConj} \thinspace \theta \thinspace y )$
 
-~~~lean
-theorem Total.narrow (A : T.counted.Atlas) {a b : ℝ} {G} (z : 0 ≤ a) : letI fast (p) := (T.place p).1.det.z; letI slow (p) := (T.place p).1.det.mirror.z
-~~~
+The conclusion is
+
+$$
+\exists g : Y . \mathsf{ker} , g \cdot \theta \cdot ( g : Y )^{-1} = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ker
+    (h : IsConj θ y) :
+    ∃ g : Y.ker, g * θ * (g : Y)⁻¹ = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CrossingOrder"]
+    m1["Frobenius<br/>Equidistribution"]
+    m2["CrossingWeights"]
+    m3["FibreLatticeSqueeze"]
+    m4["PlaceExistence"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Base.CrossingOrder](CrossingOrder.lean) · [Base.FrobeniusEquidistribution](FrobeniusEquidistribution.lean) · [Base.CrossingWeights](CrossingWeights.lean) · [Base.FibreLatticeSqueeze](FibreLatticeSqueeze.lean) · [Base.PlaceExistence](PlaceExistence.lean)
 
 ## Files here
 
@@ -74,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Model | 4 | [Base/ProfileEquations](ProfileEquations.lean) → [CoverTower/ThetaEquations](../../Model/CoverTower/ThetaEquations.lean) |
 | PiecesTheorem | 4 | [Base/EffectiveThetas](EffectiveThetas.lean) → [Boxes/UnitsVanish](../../PiecesTheorem/Comparison/Boxes/UnitsVanish.lean) |
 | Walls | 3 | [Base/NarrowSection](NarrowSection.lean) → [Walls/Defs](../Walls/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

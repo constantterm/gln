@@ -16,17 +16,58 @@ One exit from this directory is [Main](Main.lean), imported by [SmoothCurveNoNod
 
 [FormsOfHomomorphisms/Main](Main.lean) → [TowerForms/Part01](../../SmoothCurveNoNode/TowerForms/Part01.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `valuation_lt_one_iff_eq_zero_or_inv_not_mem₁₁`
 
-~~~lean
-theorem forms_of_homomorphisms_statement_of_eta (hHy : EtaExistsUnique p) (hFld : EtaBoundByIndex p) (hGal : GaloisTheoryStatement p)
-~~~
+In this directory, [FormsOfHomomorphisms.ExtensionOfPlaces](ExtensionOfPlaces.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FormOfHomomorphism.lean](FormOfHomomorphism.lean#L14) at line 14
+- $\lbrace L : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem exists_logFormPullbackAt_of_isHom₇ (hHy : EtaExistsUnique p) (hEta : AbsoluteGrothendieck.GaussFieldAbelConverse.EtaFormProperties) (hFld : EtaBoundByIndex p) (apply_eq_root_pow_mul : kummerFunc…
-~~~
+- $[ \mathsf{Field} \thinspace L ]$
+
+- $( O : \mathbf{N1} \thinspace L )$
+
+- $( z : L )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+O . \mathsf{valuation} \thinspace z \lt 1 \leftrightarrow z = 0 \lor z^{-1} \notin O
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_lt_one_iff_eq_zero_or_inv_not_mem₁₁
+    {L : Type}
+    [Field L]
+    (O : ValuationSubring L)
+    (z : L) :
+    O.valuation z < 1 ↔ z = 0 ∨ z⁻¹ ∉ O
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RootsOfUnity"]
+    m1["ExtensionOfPlaces"]
+    m2["KummerLogarithmic<br/>Derivatives"]
+    m3["BranchPlaces"]
+    m4["ClosureLifts"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[FormsOfHomomorphisms.RootsOfUnity](RootsOfUnity.lean) · [FormsOfHomomorphisms.ExtensionOfPlaces](ExtensionOfPlaces.lean) · [FormsOfHomomorphisms.KummerLogarithmicDerivatives](KummerLogarithmicDerivatives.lean) · [FormsOfHomomorphisms.BranchPlaces](BranchPlaces.lean) · [EigensectionCount.ClosureLifts](../../HodgeTateWeights/EigensectionCount/ClosureLifts.lean)
 
 ## Files here
 
@@ -75,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenusBound | 1 | [FormsOfHomomorphisms/BranchPlaces](BranchPlaces.lean) → [RiemannHurwitz/PlaceImages](../../GenusBound/RiemannHurwitz/PlaceImages.lean) |
 | KummerElementOrders | 1 | [FormsOfHomomorphisms/KummerStatements](KummerStatements.lean) → [KummerElementOrders/Main](../KummerElementOrders/Main.lean) |
 | Main.lean | 1 | [FormsOfHomomorphisms/Main](Main.lean) → [TowersAndLogarithmicForms/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

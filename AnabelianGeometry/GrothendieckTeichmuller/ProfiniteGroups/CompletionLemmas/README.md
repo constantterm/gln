@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Grothen
 
 [CompletionLemmas/Main](Main.lean) → [GrothendieckTeichmuller/Main](../../Assembly/GrothendieckTeichmuller/Main.lean) → [Ihara/IharaIsomorphism](../../../TeichmullerForms/Ihara/IharaIsomorphism.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L25) at line 25
+## Statement of `RankTwoCentralizer.ev_x`
 
-~~~lean
-theorem uf1 : OuterClassStatement := outerClassStatement_holds
-~~~
+In this directory, [CompletionLemmas.Part07](Part07.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part08.lean](Part08.lean#L18) at line 18
+- $( a \thinspace b : P )$
 
-~~~lean
-theorem outerClassStatement_holds : OuterClassStatement := by
-~~~
+The conclusion is
+
+$$
+\mathsf{ev} \thinspace a \thinspace b \thinspace \mathsf{fx} = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem RankTwoCentralizer.ev_x
+    (a b : P) :
+    ev a b fx = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Part07"]
+    m2["Main"]
+    m3["Isomorphism"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[CompletionLemmas.Basic](Basic.lean) · [CompletionLemmas.Part07](Part07.lean) · [CompletionLemmas.Main](Main.lean) · [GrothendieckTeichmuller.Isomorphism](../../Assembly/GrothendieckTeichmuller/Isomorphism.lean)
 
 ## Files here
 
@@ -73,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GrothendieckTeichmuller | 2 | [CompletionLemmas/Basic](Basic.lean) → [GrothendieckTeichmuller/Part03](../GrothendieckTeichmuller/Part03.lean) |
 | GroupLemmas | 2 | [CompletionLemmas/Basic](Basic.lean) → [GroupLemmas/Preliminaries](../GroupLemmas/Preliminaries.lean) |
 | Injectivity | 2 | [CompletionLemmas/Part10](Part10.lean) → [Injectivity/Part12](../Injectivity/Part12.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

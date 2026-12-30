@@ -16,17 +16,53 @@ One exit from this directory is [Dual](Dual.lean), imported by [AllRanks/Chart/T
 
 [Decay/Dual](Dual.lean) → [Chart/Tails](../Tails.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Dual.lean](Dual.lean#L168) at line 168
+## Statement of `support_mirror_mirror`
 
-~~~lean
-theorem IsSheet.dualMass {U : Chart n N} {U' : Chart n N'} (h : U'.IsSheet U) (x φ) : (U'.datum.ball x).dualMass φ = (U.datum.ball x).dualMass φ := by
-~~~
+In this directory, [Decay.SmoothedBall](SmoothedBall.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Ends.lean](Ends.lean#L101) at line 101
+- $\lbrace \theta : \mathsf{Test} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace \mathbb{R} \rbrace$
 
-~~~lean
-theorem negligible_thick {A : ℝ} (flat : ∀ i X, (Test.fieldFourierTransform (Ψ i)).mat X ≠ 0 → SpansBy A (X.map Prod.fst))
-~~~
+- $\lbrace \xi \rbrace$
+
+- $( h : \theta . \mathsf{mirror} . \mathsf{mirror} \thinspace \xi \ne 0 )$
+
+The conclusion is
+
+$$
+\theta \thinspace \xi \ne 0 \lor \theta \thinspace ( - \xi ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem support_mirror_mirror
+    {θ : Test (Fin n) ℝ}
+    {ξ}
+    (h : θ.mirror.mirror ξ ≠ 0) :
+    θ ξ ≠ 0 ∨ θ (-ξ) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DistantAtoms"]
+    m1["SmoothedBall"]
+    m2["TestFunctions"]
+    m3["Graph"]
+    m4["Thick"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Decay.DistantAtoms](DistantAtoms.lean) · [Decay.SmoothedBall](SmoothedBall.lean) · [Chart.TestFunctions](../TestFunctions.lean) · [Blocks.Graph](../../Chain/Blocks/Graph.lean) · [Decay.Thick](Thick.lean)
 
 ## Files here
 
@@ -64,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Product.lean | 1 | [Decay/Ends](Ends.lean) → [Chart/Product](../Product.lean) |
 | Tails.lean | 1 | [Decay/Dual](Dual.lean) → [Chart/Tails](../Tails.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

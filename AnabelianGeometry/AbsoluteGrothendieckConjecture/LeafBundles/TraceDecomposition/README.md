@@ -16,17 +16,53 @@ One exit from this directory is [Embeddings/Isometry](Embeddings/Isometry.lean),
 
 [Embeddings/Isometry](Embeddings/Isometry.lean) → [GaloisAutomorphisms/AlgebraicElements](../../PadicGaloisTowers/GaloisAutomorphisms/AlgebraicElements.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Embeddings/Isometry.lean](Embeddings/Isometry.lean#L19) at line 19
+## Statement of `mem_subfieldAsIntermediateField`
 
-~~~lean
-theorem norm_algHom_eq_of_isClosed (F0 : Subfield Cp) (x0 : Cp) (hx : x0 ∈ F0) (h1 : 1 < ‖x0‖)
-~~~
+In this subtree, [Embeddings.FiniteExtension](Embeddings/FiniteExtension.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Embeddings/TraceReduction.lean](Embeddings/TraceReduction.lean#L25) at line 25
+- $\lbrace \mathsf{F0} \thinspace F : \mathsf{Subfield} \thinspace \mathsf{Cp} \rbrace$
 
-~~~lean
-theorem componentBoundFiniteExtension_of_embeddingActs (S : W4Base p Cp G)
-~~~
+- $( h : \mathsf{F0} \le F )$
+
+- $( x : \mathsf{Cp} )$
+
+Here $\mathbf{N1}$ denotes `subfieldAsIntermediateField`.
+
+The conclusion is
+
+$$
+x \in \mathbf{N1} \thinspace h \leftrightarrow x \in F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_subfieldAsIntermediateField
+    {F0 F : Subfield Cp}
+    (h : F0 ≤ F)
+    (x : Cp) :
+    x ∈ subfieldAsIntermediateField h ↔ x ∈ F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Trace"]
+    m1["FiniteExtension"]
+    m2["Isometry"]
+    m3["AlgebraicElements"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[BaseChange.Trace](../../PadicPeriodAnalysis/ComponentDecomposition/BaseChange/Trace.lean) · [Embeddings.FiniteExtension](Embeddings/FiniteExtension.lean) · [Embeddings.Isometry](Embeddings/Isometry.lean) · [GaloisAutomorphisms.AlgebraicElements](../../PadicGaloisTowers/GaloisAutomorphisms/AlgebraicElements.lean)
 
 ## Subdirectories
 
@@ -54,5 +90,3 @@ theorem componentBoundFiniteExtension_of_embeddingActs (S : W4Base p Cp G)
 | PadicGaloisTowers | 2 | [Embeddings/Isometry](Embeddings/Isometry.lean) → [GaloisAutomorphisms/AlgebraicElements](../../PadicGaloisTowers/GaloisAutomorphisms/AlgebraicElements.lean) |
 | SenDataSplitting | 1 | [Embeddings/Isometry](Embeddings/Isometry.lean) → [GaussFieldBase/GaloisIsometricAutomorphisms](../../SenDataSplitting/GaussFieldBase/GaloisIsometricAutomorphisms.lean) |
 | SenTheoryFullRank | 1 | [Embeddings/TraceReduction](Embeddings/TraceReduction.lean) → [Decomposition/FullRankPoint](../../SenTheoryFullRank/GaussPoints/Decomposition/FullRankPoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

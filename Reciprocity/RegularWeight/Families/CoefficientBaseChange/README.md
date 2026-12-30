@@ -16,17 +16,57 @@ One exit from this directory is [TransportLemmas](TransportLemmas.lean), importe
 
 [CoefficientBaseChange/TransportLemmas](TransportLemmas.lean) → [HeckeIsogenies/IsogenyPoints](../../AbelianVarieties/HeckeIsogenies/IsogenyPoints.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TransportLemmas.lean](TransportLemmas.lean#L171) at line 171
+## Statement of `incUnit`
 
-~~~lean
-theorem gRing_apply (x : MvPowerSeries σ O') : gRing hf hq hs x = ∑ k, c (e k) * f (coefficientwiseMap₂ (q k) x) := rfl
-~~~
+In this directory, [CoefficientBaseChange.GenericClassicalPolynomial](GenericClassicalPolynomial.lean#L1439) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenericClassicalPolynomial.lean](GenericClassicalPolynomial.lean#L2045) at line 2045
+- $\lbrace E \thinspace E^{\prime} : \mathsf{Cf} \thinspace l \rbrace$
 
-~~~lean
-theorem tower (hL : T.TwLaw) (hBc : LevelwiseBaseChange.BaseChangeLevelwiseMaps) (hO : T.TwOf) (hLes : T.TowerLongExactSequence) (hBr : T.BrF) (hG : T.GeneralLinearCohomologyBounds) (hR : PowerSeriesFre…
-~~~
+- $( \mathsf{hE} : E \le E^{\prime} )$
+
+- $( o : \mathsf{OE} \thinspace E )$
+
+Here $\mathbf{N1}$ denotes `coeffIntegersInclusion`.
+
+The conclusion is
+
+$$
+\mathsf{IsUnit} \thinspace ( \mathbf{N1} \thinspace \mathsf{hE} \thinspace o ) \leftrightarrow \mathsf{IsUnit} \thinspace o
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem incUnit
+    {E E' : Cf l}
+    (hE : E ≤ E')
+    (o : OE E) :
+    IsUnit (coeffIntegersInclusion hE o) ↔ IsUnit o
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TransportLemmas"]
+    m1["GenericClassical<br/>Polynomial"]
+    m2["FinitenessNakayama"]
+    m3["LimitCohomologyAdditive"]
+    m4["Main"]
+    m5["WeightStatements"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CoefficientBaseChange.TransportLemmas](TransportLemmas.lean) · [CoefficientBaseChange.GenericClassicalPolynomial](GenericClassicalPolynomial.lean) · [CoefficientBaseChange.FinitenessNakayama](FinitenessNakayama.lean) · [CoefficientBaseChange.LimitCohomologyAdditive](LimitCohomologyAdditive.lean) · [CoefficientBaseChange.Main](Main.lean) · [Reciprocity.WeightStatements](../../Assembly/Reciprocity/WeightStatements.lean)
 
 ## Files here
 
@@ -61,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AbelianVarieties | 3 | [CoefficientBaseChange/TransportLemmas](TransportLemmas.lean) → [HeckeIsogenies/IsogenyPoints](../../AbelianVarieties/HeckeIsogenies/IsogenyPoints.lean) |
 | Assembly | 3 | [CoefficientBaseChange/GenericClassicalPolynomial](GenericClassicalPolynomial.lean) → [Reciprocity/WeightStatements](../../Assembly/Reciprocity/WeightStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

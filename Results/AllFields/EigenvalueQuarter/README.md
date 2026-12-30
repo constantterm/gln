@@ -16,17 +16,45 @@ One exit from this directory is [Dihedral](Dihedral.lean), imported by [AllField
 
 [EigenvalueQuarter/Dihedral](Dihedral.lean) → [ClassicalForms/Main](../ClassicalForms/Main.lean) → [Results/Main](../../Main.lean) → [Results/All](../../All.lean)
 
-From [Dihedral.lean](Dihedral.lean#L8) at line 8
+## Statement of `pick`
 
-~~~lean
-theorem MainClauses.ArithmeticGeometry.Congruence.s_dihedral : St_dihedral := fun F _ _ => by
-~~~
+In this directory, [EigenvalueQuarter.DihedralSigns](DihedralSigns.lean#L151) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaloisArtinRepresentations.lean](GaloisArtinRepresentations.lean#L189) at line 189
+- $( a \thinspace b : \mathsf{Prop} )$
 
-~~~lean
-theorem s_galois : St_galois := fun F _ _ n pos => by
-~~~
+The conclusion is
+
+$$
+a \land ( a \leftrightarrow b ) \lor \neg a \land \neg ( a \leftrightarrow b ) \leftrightarrow b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pick
+    (a b : Prop) :
+    a ∧ (a ↔ b) ∨ ¬a ∧ ¬(a ↔ b) ↔ b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DihedralRepresentation"]
+    m1["DihedralSigns"]
+    m2["Dihedral"]
+    m3["Eigenforms"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[RankTwo.DihedralRepresentation](../RankTwo/DihedralRepresentation.lean) · [EigenvalueQuarter.DihedralSigns](DihedralSigns.lean) · [EigenvalueQuarter.Dihedral](Dihedral.lean) · [ClassicalForms.Eigenforms](../ClassicalForms/Eigenforms.lean)
 
 ## Files here
 
@@ -62,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ClassicalForms | 4 | [EigenvalueQuarter/Dihedral](Dihedral.lean) → [ClassicalForms/Main](../ClassicalForms/Main.lean) |
 | ArchimedeanWeights | 1 | [EigenvalueQuarter/Main](Main.lean) → [ArchimedeanWeights/MultiplicityOne](../ArchimedeanWeights/MultiplicityOne.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

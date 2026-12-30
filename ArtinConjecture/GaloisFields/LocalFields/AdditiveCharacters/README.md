@@ -16,11 +16,49 @@ One exit from this directory is [TateCharacterConductor](TateCharacterConductor.
 
 [AdditiveCharacters/TateCharacterConductor](TateCharacterConductor.lean) → [VerticalStripBounds/FinitePlacesConclusion](../../LFunctions/VerticalStripBounds/FinitePlacesConclusion.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TateCharacterConductor.lean](TateCharacterConductor.lean#L56) at line 56
+## Statement of `one_lt_residueCard₁₆`
 
-~~~lean
-theorem ArtinGalois.FamilyConductorBounds.stdExC_holds : ArtinGalois.FamilyConductorBounds.StdExC := by
-~~~
+In this directory, [AdditiveCharacters.TateCharacterConductor](TateCharacterConductor.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( v : \mathbf{N1} . \mathsf{Pl} \thinspace F )$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`, $\mathbf{N2}$ denotes `SymplecticTransfer`.
+
+The conclusion is
+
+$$
+( 1 : \mathbb{R} ) \lt \mathbf{N2} . \mathsf{qv} \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_lt_residueCard₁₆
+    (v : RamanujanSelberg.Pl F) :
+    (1 : ℝ) < SymplecticTransfer.qv v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteExtensions"]
+    m1["TateCharacterConductor"]
+    m2["StandardCharacter"]
+    m3["StandardAdditive<br/>Character"]
+    m4["FinitePlacesConclusion"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LocalLanglands.FiniteExtensions](../../../../Reciprocity/RegularWeight/PadicGroups/LocalLanglands/FiniteExtensions.lean) · [AdditiveCharacters.TateCharacterConductor](TateCharacterConductor.lean) · [LocalConstants.StandardCharacter](../../LFunctions/LocalConstants/StandardCharacter.lean) · [RankinSelberg.StandardAdditiveCharacter](../../Statements/RankinSelberg/StandardAdditiveCharacter.lean) · [VerticalStripBounds.FinitePlacesConclusion](../../LFunctions/VerticalStripBounds/FinitePlacesConclusion.lean)
 
 ## Files here
 
@@ -47,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LFunctions | 1 | [AdditiveCharacters/TateCharacterConductor](TateCharacterConductor.lean) → [VerticalStripBounds/FinitePlacesConclusion](../../LFunctions/VerticalStripBounds/FinitePlacesConclusion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [Control](Control.lean), imported by [DiagonalAr
 
 [SimulatingNet/Control](Control.lean) → [Diagonalization/SimulatingNet](../SimulatingNet.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Control.lean](Control.lean#L151) at line 151
+## Statement of `advice_le`
 
-~~~lean
-theorem exists_coverNet_cell_control_aux {𝓛 : CellLayout} {x c : ℕ} (hψ : 𝓛.IsValidPlacement) (hn : 𝓛.PsiNet c) (hb : 𝓛.H + 1 ≤ 2 ^ 𝓛.b) (h5 : 10 ^ 8 ≤ 𝓛.T)
-~~~
+In this directory, [SimulatingNet.Form](Form.lean#L162) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Form.lean](Form.lean#L162) at line 162
+- $\lbrace A \thinspace W \thinspace T : \mathbb{N} \rbrace$
 
-~~~lean
-lemma advice_le {A W T : ℕ} (h5 : 10 ^ 8 ≤ T) (h7 : (A + (c + 1) * (W + 1)) * T ^ 5 ≤ x) :
-~~~
+- $( \mathsf{h5} : 10^{8} \le T )$
+
+- $( \mathsf{h7} : ( A + ( c + 1 ) \cdot ( W + 1 ) ) \cdot T^{5} \le x )$
+
+The conclusion is
+
+$$
+T + ( 2 \cdot x \cdot T^{2} + \alpha ) \le 3 \cdot x \cdot T^{2} + \alpha
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma advice_le
+    {A W T : ℕ}
+    (h5 : 10 ^ 8 ≤ T)
+    (h7 : (A + (c + 1) * (W + 1)) * T ^ 5 ≤ x) :
+    T + (2 * x * T ^ 2 + α) ≤ 3 * x * T ^ 2 + α
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Factors"]
+    m1["Form"]
+    m2["SimulatingNet"]
+    m3["Conclusion"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SimulatingNet.Factors](Factors.lean) · [SimulatingNet.Form](Form.lean) · [Diagonalization.SimulatingNet](../SimulatingNet.lean) · [Diagonalization.Conclusion](../Conclusion.lean)
 
 ## Files here
 
@@ -55,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SimulatingNet.lean | 2 | [SimulatingNet/Control](Control.lean) → [Diagonalization/SimulatingNet](../SimulatingNet.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

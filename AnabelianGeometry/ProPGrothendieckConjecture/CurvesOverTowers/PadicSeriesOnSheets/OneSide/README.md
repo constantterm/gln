@@ -16,17 +16,49 @@ One exit from this directory is [Part01](Part01.lean), imported by [GraphsAndZer
 
 [OneSide/Part01](Part01.lean) → [PointsOverPoint/Conjugacy](../../GraphsAndZeros/PointsOverPoint/Conjugacy.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L77) at line 77
+## Statement of `t3_k`
 
-~~~lean
-theorem derivCoeff_formSeries_sum_smul (p2 : p ≠ 2) (h : IsSimpleZeroOffCusps A e d) {k : ℕ} {b : Fin k → X.Au → ℤ_[p]} {φ : Fin k → ℕ → ℂ_[p]} (l : ∀ i, IsFormSeriesOnSheet A (b i) d (φ i)) (a : Fin k …
-~~~
+In this directory, [OneSide.Part01](Part01.lean#L68) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L94) at line 94
+- $( h : A . \mathsf{IsPadicClass} \thinspace p \thinspace b )$
 
-~~~lean
-theorem t3_of (sv : SmallGraphTransport) (bv : SmallTowerSecondLemma) (ev : CuspOrbitProperty) (ly : ValuesAtPointsOverPoint₂) (lf : LF) (ne : ExponentNonzeroOnLine) (nt : WildIndexProperty) (fw : Faith…
-~~~
+The conclusion is
+
+$$
+\forall k \in A . K , b \thinspace k = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem t3_k
+    (h : A.IsPadicClass p b) :
+    ∀ k ∈ A.K, b k = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Values"]
+    m1["Part01"]
+    m2["CriticalValue.Main"]
+    m3["Part02"]
+    m4["OneSide.Main"]
+    m5["Conjugacy"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Vertex.Values](../../KummerClasses/Vertex/Values.lean) · [OneSide.Part01](Part01.lean) · [CriticalValue.Main](../CriticalValue/Main.lean) · [TateAlgebra.Part02](../TateAlgebra/Part02.lean) · [OneSide.Main](Main.lean) · [PointsOverPoint.Conjugacy](../../GraphsAndZeros/PointsOverPoint/Conjugacy.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LargeGroupOfPairs | 1 | [OneSide/Main](Main.lean) → [LargeGroupOfPairs/Part04](../../LargeGroupOfPairs/Part04.lean) |
 | LemmasTwo | 1 | [OneSide/Main](Main.lean) → [Lemmas/Part28](../../../LemmasTwo/Part20/Part02/Lemmas/Part28.lean) |
 | MainTheorems | 1 | [OneSide/Main](Main.lean) → [MainTheorems/BoundedCharacters](../../MainTheorems/BoundedCharacters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

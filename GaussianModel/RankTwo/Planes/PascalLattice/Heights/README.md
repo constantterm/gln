@@ -16,17 +16,47 @@ One exit from this directory is [CoefficientReduction](CoefficientReduction.lean
 
 [Heights/CoefficientReduction](CoefficientReduction.lean) → [PascalLattice/Heights](../Heights.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CoefficientReduction.lean](CoefficientReduction.lean#L116) at line 116
+## Statement of `lead_ne_zero`
 
-~~~lean
-theorem exists_short (hC : 1 ≤ C) (hm : m ∈ triangle S W) :
-~~~
+In this directory, [Heights.CoefficientReduction](CoefficientReduction.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Factorial.lean](Factorial.lean#L69) at line 69
+- $( h : \beta \ne 0 )$
 
-~~~lean
-theorem norm_invFact_le (σ : Qbar →+* ℂ) {i : ℕ} {S : ℝ} (s : 0 < S) (l : i ≤ S) :
-~~~
+The conclusion is
+
+$$
+\mathsf{lead} \thinspace \beta \thinspace m \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lead_ne_zero
+    (h : β ≠ 0) :
+    lead β m ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Factorial"]
+    m1["CoefficientReduction"]
+    m2["PowerSeries"]
+    m3["MixedLattice"]
+    m4["Heights"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Heights.Factorial](Factorial.lean) · [Heights.CoefficientReduction](CoefficientReduction.lean) · [PascalLattice.PowerSeries](../PowerSeries.lean) · [PascalLattice.MixedLattice](../MixedLattice.lean) · [PascalLattice.Heights](../Heights.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Heights.lean | 1 | [Heights/CoefficientReduction](CoefficientReduction.lean) → [PascalLattice/Heights](../Heights.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

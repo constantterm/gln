@@ -16,17 +16,52 @@ One exit from this directory is [GridBound](GridBound.lean), imported by [Effect
 
 [TwistBound/GridBound](GridBound.lean) → [SymmetryLemma/Doubling](../../../NumberFields/Effective/SymmetryLemma/Doubling.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GridBound.lean](GridBound.lean#L104) at line 104
+## Statement of `size_move`
 
-~~~lean
-theorem exists_bound [NeZero B] {I : Fin B → Finset Name} (hI : Pairwise fun i j => Disjoint (I i) (I j))
-~~~
+In this directory, [TwistBound.GridBound](GridBound.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Halves.lean](Halves.lean#L132) at line 132
+- $( g : \mathsf{GG} \thinspace \mathsf{Name} )$
 
-~~~lean
-theorem exists_psi_mid {C δ Λ : ℝ} (hC : d.BoxLaw C) (hδ : 0 < δ) (hΛ : 0 ≤ Λ) {r : ℕ} (hr : δ ≤ r * δ)
-~~~
+- $( i : \mathsf{Fin} \thinspace B )$
+
+The conclusion is
+
+$$
+\mathsf{size} \thinspace ( \mathsf{move} \thinspace \nu \thinspace g ) \thinspace c \thinspace i = \mathsf{size} \thinspace \nu \thinspace c \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem size_move
+    (g : GG Name)
+    (i : Fin B) :
+    size (move ν g) c i = size ν c i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Halves"]
+    m1["GridBound"]
+    m2["Maximizer"]
+    m3["Doubling"]
+    m4["Twist"]
+    m5["TwistBound"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[TwistBound.Halves](Halves.lean) · [TwistBound.GridBound](GridBound.lean) · [TwistBound.Maximizer](Maximizer.lean) · [SymmetryLemma.Doubling](../../../NumberFields/Effective/SymmetryLemma/Doubling.lean) · [NumericalConstants.Twist](../../../NumberFields/Effective/NumericalConstants/Twist.lean) · [Places.TwistBound](../TwistBound.lean)
 
 ## Files here
 
@@ -57,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | NumberFields | 2 | [TwistBound/GridBound](GridBound.lean) → [SymmetryLemma/Doubling](../../../NumberFields/Effective/SymmetryLemma/Doubling.lean) |
 | TwistBound.lean | 1 | [TwistBound/GridBound](GridBound.lean) → [Places/TwistBound](../TwistBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

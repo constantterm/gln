@@ -16,17 +16,52 @@ One exit from this directory is [Defs](Defs.lean), imported by [ClassFieldTheory
 
 [AbelianSurfaces/Defs](Defs.lean) → [HeckeCharacters/CharacterLifting](../../ClassFieldTheory/HeckeCharacters/CharacterLifting.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L1263) at line 1263
+## Statement of `ex_l`
 
-~~~lean
-theorem sys (hB : T.AbelianBaseChangeBasics) (hF : T.AbelianFiniteFieldFacts) (hK : T.PRankGeUnitRoots) (hS : T.AbelianSpreadingOut) (hR : T.AbelianPointReduction) (hO : T.DefinedOverNumberFields) (hE :…
-~~~
+In this directory, [AbelianSurfaces.OrdinaryPieces](OrdinaryPieces.lean#L1143) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RankTwoSystems.lean](RankTwoSystems.lean#L273) at line 273
+- $( P : \mathsf{Ideal} \thinspace \mathsf{Zb} )$
 
-~~~lean
-theorem AbelianSurfaceModularity.gl2 (hB : T.SystemBigImage) (hM : T.OrdinaryFontaineMazurDescent) (hW : T.WeightTwoModularity) (hF : T.UnramifiedAtLFiniteOrder) (hC : T.PotentiallyAbelianCriterion) : T…
-~~~
+- $( \mathsf{hm} : P . \mathsf{IsMaximal} )$
+
+The conclusion is
+
+$$
+\exists l : \mathbb{N} , l . \mathsf{Prime} \land ( l : \mathsf{Zb} ) \notin P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex_l
+    (P : Ideal Zb)
+    (hm : P.IsMaximal) :
+    ∃ l : ℕ, l.Prime ∧ (l : Zb) ∉ P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AbelianSurfaces.Defs"]
+    m1["OrdinaryPieces"]
+    m2["SystemDefs"]
+    m3["GaloisImage.Defs"]
+    m4["GroupObjectPullback"]
+    m5["RealCoefficients"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AbelianSurfaces.Defs](Defs.lean) · [AbelianSurfaces.OrdinaryPieces](OrdinaryPieces.lean) · [AbelianSurfaces.SystemDefs](SystemDefs.lean) · [GaloisImage.Defs](../../EllipticCurves/GaloisImage/Defs.lean) · [AbelianSurfaces.GroupObjectPullback](../../AbelianVarieties/AbelianSurfaces/GroupObjectPullback.lean) · [PotentialRealMultiplication.RealCoefficients](../../AbelianVarieties/PotentialRealMultiplication/RealCoefficients.lean)
 
 ## Files here
 
@@ -76,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 6 | [AbelianSurfaces/Defs](Defs.lean) → [AbelianSurfaceModularity/FrobeniusPowerSums](../../AutomorphicForms/AbelianSurfaceModularity/FrobeniusPowerSums.lean) |
 | ArtinConjecture | 2 | [AbelianSurfaces/RankTwoSystems](RankTwoSystems.lean) → [Rationality/FrobeniusTraces](../../../../ArtinConjecture/GaloisFields/AutomorphicForms/Rationality/FrobeniusTraces.lean) |
 | Reciprocity | 2 | [AbelianSurfaces/RankTwoSystems](RankTwoSystems.lean) → [SteinbergBlocks/LinearFormExponents](../../../../Reciprocity/RegularWeight/GaloisRepresentations/SteinbergBlocks/LinearFormExponents.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

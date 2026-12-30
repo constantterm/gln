@@ -16,17 +16,51 @@ One exit from this directory is [Statement](Statement.lean), imported by [Automo
 
 [EigenvalueOneQuarter/Statement](Statement.lean) → [MaassForms/Statement](../../Results/Clauses/AutomorphicForms/MaassForms/Statement.lean) → … 3 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L8) at line 8
+## Statement of `tail_global`
 
-~~~lean
-structure IsMaassForm (N : ℕ) (χ : DirichletCharacter ℂ N) (f : ℍ → ℂ) : Prop where
-~~~
+In this subtree, [Rotation.UpperBound](ExactProducts/Rotation/UpperBound.lean#L79) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Model/ProfileLaw.lean](Model/ProfileLaw.lean#L1197) at line 1197
+- $( h : \mathbf{N1} \thinspace J \thinspace \Delta )$
 
-~~~lean
-theorem scalar_eq {m : ℕ} (hm : m ≠ 0) (𝔭 : Prime K) : ∀ᶠ n : ℕ in atTop,
-~~~
+Here $\mathbf{N1}$ denotes `IsLocalDegreeFamily`.
+
+The conclusion is
+
+$$
+\forall g \thinspace a , \mathsf{pairDegree} \thinspace J \thinspace ( \mathsf{frame} \thinspace g \thinspace a ) \thinspace 0 \le \mathsf{laplace} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tail_global
+    (h : IsLocalDegreeFamily J Δ) :
+    ∀ g a, pairDegree J (frame g a) 0 ≤ laplace a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Continuity"]
+    m1["UpperBound"]
+    m2["Realization"]
+    m3["Defs"]
+    m4["ConvexDegreeLimits"]
+    m5["PairDegree"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RankModule.Continuity](../../GaussianModel/AbcAndZeta/Foundations/RankModule/Continuity.lean) · [Rotation.UpperBound](ExactProducts/Rotation/UpperBound.lean) · [Degree.Realization](../../GaussianModel/AbcAndZeta/Model/Gaussian/Degree/Realization.lean) · [ProductFormula.Defs](../../GaussianModel/AbcAndZeta/Model/Gaussian/ProductFormula/Defs.lean) · [Selection.ConvexDegreeLimits](ExactProducts/Selection/ConvexDegreeLimits.lean) · [Twists.PairDegree](ExactProducts/Twists/PairDegree.lean)
 
 ## Subdirectories
 
@@ -60,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Reciprocity | 3 | [Model/ProfileLaw](Model/ProfileLaw.lean) → [Model/DiagonalMatrices](../../Reciprocity/FontaineMazur/Model/DiagonalMatrices.lean) |
 | Results | 1 | [EigenvalueOneQuarter/Statement](Statement.lean) → [MaassForms/Statement](../../Results/Clauses/AutomorphicForms/MaassForms/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

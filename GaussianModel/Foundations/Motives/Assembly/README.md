@@ -16,17 +16,52 @@ One exit from this directory is [GaloisExtensions](GaloisExtensions.lean), impor
 
 [Assembly/GaloisExtensions](GaloisExtensions.lean) → [Curves/Covers](../../SlidingFunctions/Curves/Covers.lean) → … 4 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GaloisExtensions.lean](GaloisExtensions.lean#L38) at line 38
+## Statement of `Supplies.recurrence`
 
-~~~lean
-theorem exists_appendix : ∃ (L : Lin) (_ : World L) (_ : Sheaves L) (_ : Places L) (Θ : Integers.Theta L) (F : Frobenii Θ.primes),
-~~~
+In this directory, [Assembly.GaloisExtensions](GaloisExtensions.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NumberFieldCurve.lean](NumberFieldCurve.lean#L15) at line 15
+- $\lbrace A \rbrace$
 
-~~~lean
-theorem HasTower.numberFields (H : HasTower F M) : ∃ C : ℝ, ∀ (E : Type) [Field E] [NumberField E] [IsGalois ℚ E],
-~~~
+- $( r : \mathsf{Recurrent} \thinspace \Theta . \mathsf{primes} \thinspace A )$
+
+The conclusion is
+
+$$
+\exists ( Z : \mathsf{Flow} ) \thinspace ( M : \mathsf{Cover} \thinspace \Theta \thinspace Z ) , \mathsf{HasTower} \thinspace F \thinspace M \land \mathsf{LiesAlong} \thinspace M . \mathsf{act} \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Supplies.recurrence
+    {A}
+    (r : Recurrent Θ.primes A) :
+    ∃ (Z : Flow) (M : Cover Θ Z), HasTower F M ∧ LiesAlong M.act A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NumberFieldCurve"]
+    m1["GaloisExtensions"]
+    m2["Crossings.Main"]
+    m3["Readings.Main"]
+    m4["Covers"]
+    m5["FrobeniusElements"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Assembly.NumberFieldCurve](NumberFieldCurve.lean) · [Assembly.GaloisExtensions](GaloisExtensions.lean) · [Crossings.Main](../Crossings/Main.lean) · [Readings.Main](../Readings/Main.lean) · [Curves.Covers](../../SlidingFunctions/Curves/Covers.lean) · [Curves.FrobeniusElements](../../SlidingFunctions/Curves/FrobeniusElements.lean)
 
 ## Files here
 
@@ -57,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SlidingFunctions | 2 | [Assembly/GaloisExtensions](GaloisExtensions.lean) → [Curves/Covers](../../SlidingFunctions/Curves/Covers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

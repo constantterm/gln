@@ -16,17 +16,47 @@ One exit from this directory is [AbsoluteField/BundleCombinations](AbsoluteField
 
 [AbsoluteField/BundleCombinations](AbsoluteField/BundleCombinations.lean) → [Embeddings/Pairing](../Definite/WangSpecialCase/Embeddings/Pairing.lean) → … 13 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [AbsoluteField/BundleCombinations.lean](AbsoluteField/BundleCombinations.lean#L211) at line 211
+## Statement of `hom_cases`
 
-~~~lean
-theorem exists_parts (c : W.Countable) (f : ∀ M, Cyc.Wide F (M.frame ()) w W → a.Flat M (j ·) ⊤ ⊥) (r : V.Countable) (d : Disjoint (U ∪ a.sites) V) :
-~~~
+In this directory, [Lifting.GradedModules](GradedModules.lean#L126) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AbsoluteField/KunnethForFibres.lean](AbsoluteField/KunnethForFibres.lean#L122) at line 122
+- $( m : s \in A . \mathsf{hom} \thinspace a \thinspace b )$
 
-~~~lean
-theorem Copies.kunneth [𝓜.S.Smooth] [IsRich N] (q : ℚ →+* IntegralOperators W.K) (int : Integrable e) (symm : ∀ g, e g⁻¹ = e g) {X : Bool → Frames W.K n} {U : Bool → Set Site}
-~~~
+The conclusion is
+
+$$
+s = 0 \lor \exists d , a + d = b \land s \in A . \mathsf{sec} \thinspace d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hom_cases
+    (m : s ∈ A.hom a b) :
+    s = 0 ∨ ∃ d, a + d = b ∧ s ∈ A.sec d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["GradedModules"]
+    m2["Defs"]
+    m3["AbelianCategory"]
+    m4["ComplexTerms"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[LengthCategory.Basic](../../Ramanujan/LengthCategory/Basic.lean) · [Lifting.GradedModules](GradedModules.lean) · [Lifting.Defs](Defs.lean) · [Basic.AbelianCategory](Basic/AbelianCategory.lean) · [Koszul.ComplexTerms](Koszul/ComplexTerms.lean)
 
 ## Subdirectories
 
@@ -74,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FilledFibre | 2 | [Lifting/Defs](Defs.lean) → [Stokes/Skoda](../FilledFibre/Stokes/Skoda.lean) |
 | Definite | 1 | [AbsoluteField/BundleCombinations](AbsoluteField/BundleCombinations.lean) → [Embeddings/Pairing](../Definite/WangSpecialCase/Embeddings/Pairing.lean) |
 | FormsAsCovers | 1 | [Amalgam/Subquotients](Amalgam/Subquotients.lean) → [Realisation/PermutationConjugation](../../FormsAsCovers/Bounds/FieldMixtures/Realisation/PermutationConjugation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [SizeCalculus](SizeCalculus.lean), imported by [
 
 [SizeBounds/SizeCalculus](SizeCalculus.lean) → [GaloisOrbits/RationalSubspaceSize](../GaloisOrbits/RationalSubspaceSize.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [SizeCalculus.lean](SizeCalculus.lean#L122) at line 122
+## Statement of `card_fun_fin_succ_le`
 
-~~~lean
-theorem of {z : E} (h : IsSmallAlgebraicNumber (s.lv i) z) : PolynomialMapSize K s z (i + 1) := ⟨fun y => algebraicSize_mono (r.al (s.bg i) h y) (s.st i 8)⟩
-~~~
+In this directory, [SizeBounds.SmallAlgebraicNumbers](SmallAlgebraicNumbers.lean#L162) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L10) at line 10
+- $[ \mathsf{DecidableEq} \thinspace \iota ]$
 
-~~~lean
-structure IsGrowthScale (F : ℕ → ℕ) : Prop where
-~~~
+- $( h : \mathsf{Fintype} . \mathsf{card} \thinspace \iota \le R )$
+
+The conclusion is
+
+$$
+\mathsf{Fintype} . \mathsf{card} \thinspace ( \iota \to \mathsf{Fin} \thinspace ( R + 1 ) ) \le \mathsf{pw} \thinspace R
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem card_fun_fin_succ_le
+    [DecidableEq ι]
+    (h : Fintype.card ι ≤ R) :
+    Fintype.card (ι → Fin (R + 1)) ≤ pw R
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmallAlgebraicNumbers"]
+    m1["AlgebraicSizeBounds"]
+    m2["PolynomialMaps"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[SizeBounds.SmallAlgebraicNumbers](SmallAlgebraicNumbers.lean) · [SizeBounds.AlgebraicSizeBounds](AlgebraicSizeBounds.lean) · [SizeBounds.PolynomialMaps](PolynomialMaps.lean)
 
 ## Files here
 
@@ -49,5 +78,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Defs.lean | 1 | [SizeBounds/Defs](Defs.lean) → [ShimuraEffective/Defs](../Defs.lean) |
 | GaloisOrbits | 1 | [SizeBounds/SizeCalculus](SizeCalculus.lean) → [GaloisOrbits/RationalSubspaceSize](../GaloisOrbits/RationalSubspaceSize.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

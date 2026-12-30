@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Cube
 
 [InfinitelyManySites/Main](Main.lean) → [Cube/Main](../Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L181) at line 181
+## Statement of `moveIndex_id`
 
-~~~lean
-theorem exists_initialChargedBitModel_of_fibres (hD : 0 < D) (h : ∀ (T : Finset Site) (S : Finset (HeightOneSpectrum (𝓞 K))), (∃ l : ℕ, T.card = 4 ^ l) →
-~~~
+In this directory, [InfinitelyManySites.AdmissibleCoefficients](AdmissibleCoefficients.lean#L40) gives the following theorem. Section variables and instances remain in scope.
 
-From [FiniteStage.lean](FiniteStage.lean#L70) at line 70
+The conclusion is
 
-~~~lean
-theorem eq_zero_of_neg {L : Lin} [Ranked L] [Degrees L] {a : AddMonoid.End L.M} {E} (h : IsMorphism a E)
-~~~
+$$
+\mathsf{moveIndex} \thinspace K \thinspace \beta \thinspace ( \mathsf{id} : s \to s ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem moveIndex_id :
+    moveIndex K β (id : s → s) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LargeMatrices"]
+    m1["AdmissibleCoefficients"]
+    m2["Defs"]
+    m3["FiniteStage"]
+    m4["AdmissibleOperators"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[ChargedBits.LargeMatrices](../../ChargedBits/LargeMatrices.lean) · [InfinitelyManySites.AdmissibleCoefficients](AdmissibleCoefficients.lean) · [CostComplexityMeasures.Defs](../../CostComplexityMeasures/Defs.lean) · [InfinitelyManySites.FiniteStage](FiniteStage.lean) · [OneNumberField.AdmissibleOperators](../../../MaassForms/AdicConstants/OneNumberField/AdmissibleOperators.lean)
 
 ## Files here
 
@@ -63,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | MaassForms | 7 | [InfinitelyManySites/CubeAxes](CubeAxes.lean) → [Charges/ExactLimit](../../../MaassForms/HardSubspace/Charges/ExactLimit.lean) |
 | Main.lean | 1 | [InfinitelyManySites/Main](Main.lean) → [Cube/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Part05](Part05.lean), imported by [AbsoluteGenu
 
 [ConstantExtension/Part05](Part05.lean) → [ConstantExtension/FieldExtension](../../AbsoluteGenusZero/ConstantExtension/FieldExtension.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part05.lean](Part05.lean#L40) at line 40
+## Statement of `exists_place_comap_eq_of_constantExtension`
 
-~~~lean
-theorem constantExtension_map : ConstantExtensionMap k k' := by
-~~~
+In this directory, [ConstantExtension.Part06](Part06.lean#L128) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part07.lean](Part07.lean#L18) at line 18
+- $( \mathsf{hX} : \mathsf{Cx} \thinspace ( \mathsf{algebraMap} \thinspace k \thinspace k^{\prime} ) \thinspace J )$
 
-~~~lean
-theorem rational_residue_of_isAlgebraic : RationalResidueOfAlgebraic k := by
-~~~
+- $( O : \mathsf{Place} \thinspace k \thinspace K )$
+
+The conclusion is
+
+$$
+\exists P : \mathsf{Place} \thinspace k^{\prime} \thinspace U , P . 1 . \mathsf{comap} \thinspace J = O . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_place_comap_eq_of_constantExtension
+    (hX : Cx (algebraMap k k') J)
+    (O : Place k K) :
+    ∃ P : Place k' U, P.1.comap J = O.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Part06"]
+    m2["Part03"]
+    m3["Main"]
+    m4["CompositumValuations"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ConstantExtension.Defs](Defs.lean) · [ConstantExtension.Part06](Part06.lean) · [ConstantExtension.Part03](Part03.lean) · [FunctionFieldTowers.Main](../Main.lean) · [PadicCurves.CompositumValuations](../../Birational/PadicCurves/CompositumValuations.lean)
 
 ## Files here
 
@@ -68,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbsoluteGenusZero | 5 | [ConstantExtension/Part05](Part05.lean) → [ConstantExtension/FieldExtension](../../AbsoluteGenusZero/ConstantExtension/FieldExtension.lean) |
 | Birational | 4 | [ConstantExtension/Part04](Part04.lean) → [PadicCurves/RangeCore](../../Birational/PadicCurves/RangeCore.lean) |
 | HomConjecture | 2 | [ConstantExtension/Part04](Part04.lean) → [HomConjecture/ReductionPart02](../../HomConjecture/ReductionPart02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

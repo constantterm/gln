@@ -16,17 +16,45 @@ One exit from this directory is [Defs](Defs.lean), imported by [GaloisRepresenta
 
 [AuxiliaryFunctions/Defs](Defs.lean) → [MumfordTateGroup/Defs](../../GaloisRepresentations/MumfordTateGroup/Defs.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L20) at line 20
+## Statement of `circleExp_neg_mul_self`
 
-~~~lean
-structure Sys (n ν r : ℕ) where
-~~~
+In this directory, [AuxiliaryFunctions.TensorTransport](TensorTransport.lean#L147) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Holomorphy.lean](Holomorphy.lean#L136) at line 136
+- $( y : \mathbb{R} )$
 
-~~~lean
-theorem Sys.auxiliaryCoordinate_differentiableAt {H : ℝ} (hH : 0 ≤ H) {Ω : Mat ℂ g} (h : Reg H Ω) (τ i) :
-~~~
+The conclusion is
+
+$$
+\mathsf{ee} \thinspace ( - y ) \cdot \mathsf{ee} \thinspace y = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem circleExp_neg_mul_self
+    (y : ℝ) :
+    ee (-y) * ee y = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteFamilies"]
+    m1["TensorTransport"]
+    m2["ThetaSeries.Holomorphy"]
+    m3["AuxiliaryFunctions.<br/>Holomorphy"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SmallAlgebraicIntegers.FiniteFamilies](../../Heights/SmallAlgebraicIntegers/FiniteFamilies.lean) · [AuxiliaryFunctions.TensorTransport](TensorTransport.lean) · [ThetaSeries.Holomorphy](../ThetaSeries/Holomorphy.lean) · [AuxiliaryFunctions.Holomorphy](Holomorphy.lean)
 
 ## Files here
 
@@ -61,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ThetaSeries | 4 | [AuxiliaryFunctions/Defs](Defs.lean) → [ThetaSeries/GaussianBound](../ThetaSeries/GaussianBound.lean) |
 | GaloisRepresentations | 2 | [AuxiliaryFunctions/Defs](Defs.lean) → [MumfordTateGroup/Defs](../../GaloisRepresentations/MumfordTateGroup/Defs.lean) |
 | Motives | 2 | [AuxiliaryFunctions/SmallValue](SmallValue.lean) → [TateHodgeTensors/StabilizerStable](../../Motives/TateHodgeTensors/StabilizerStable.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

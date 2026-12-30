@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [ReciprocityLaw/P
 
 [Sublemmas/Main](Main.lean) → [Prym/GoodReduction](../../../ReciprocityLaw/Prym/GoodReduction.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `c2_v1`
 
-~~~lean
-theorem relativeDegree_all : ProPGrothendieck.MotivicMarkedExtensions.T1.K.FixedClassesGiveGoodModel := placeModelReduction_aux_of_sublemmas (a2_of (secondReductionStatement_of_discs rc_holds (discState…
-~~~
+In this directory, [Sublemmas.Part10](Part10.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part17.lean](Part17.lean#L137) at line 137
+- $( x : F )$
 
-~~~lean
-theorem d3_cg {Ω L F : Type} [Field Ω] [Field L] [Field F] [Algebra Ω L] [Algebra Ω F] [Algebra L F] [IsScalarTower Ω L F] (S : Set Ω) (u a : L) :
-~~~
+The conclusion is
+
+$$
+V . \mathsf{valuation} \thinspace x = 1 \leftrightarrow x \ne 0 \land x \in V \land x^{-1} \in V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem c2_v1
+    (x : F) :
+    V.valuation x = 1 ↔ x ≠ 0 ∧ x ∈ V ∧ x⁻¹ ∈ V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Reduction"]
+    m1["Part10"]
+    m2["FiniteRepresentatives"]
+    m3["LocalPower"]
+    m4["Part09"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Sublemmas.Reduction](Reduction.lean) · [Sublemmas.Part10](Part10.lean) · [LocalPowerRoots.FiniteRepresentatives](../../../Foundations/Curves/LocalPowerRoots/FiniteRepresentatives.lean) · [PrimePowerClasses.LocalPower](../../../Foundations/Curves/PrimePowerClasses/LocalPower.lean) · [Sublemmas.Part09](Part09.lean)
 
 ## Files here
 
@@ -76,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PadicSection | 4 | [Sublemmas/Part15](Part15.lean) → [SmoothModels/Charts](../../../PadicSection/Covers/SmoothModels/Charts.lean) |
 | LemmasTwo | 1 | [Sublemmas/Main](Main.lean) → [MainResults/Part01](../../LemmasTwo/Part26/Part11/MainResults/Part01.lean) |
 | ReciprocityLaw | 1 | [Sublemmas/Main](Main.lean) → [Prym/GoodReduction](../../../ReciprocityLaw/Prym/GoodReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [SchmidtMain](SchmidtMain.lean), imported by [Cu
 
 [InvariantDivisorDegree/SchmidtMain](SchmidtMain.lean) → [ZetaFunction/FixedPlaces](../ZetaFunction/FixedPlaces.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SchmidtMain.lean](SchmidtMain.lean#L11) at line 11
+## Statement of `dg_nm_eq`
 
-~~~lean
-theorem degreeOneDivisorOfCounts_holds : DegreeOneDivisorOfCounts := by
-~~~
+In this directory, [InvariantDivisorDegree.LeastDegree](LeastDegree.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LeastDegree.lean](LeastDegree.lean#L22) at line 22
+- $( \tau : \mathsf{Equiv} . \mathsf{Perm} \thinspace X )$
 
-~~~lean
-theorem least_dvd {τ : Equiv.Perm X} (d : ℕ) {D0 : X →₀ ℤ} (hD0 : Inv τ D0) (hd0 : dg D0 = d)
-~~~
+- $( m : \mathbb{N} )$
+
+- $( x : X )$
+
+The conclusion is
+
+$$
+\mathsf{dg} \thinspace ( \mathsf{nm} \thinspace \tau \thinspace m \thinspace x ) = m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dg_nm_eq
+    (τ : Equiv.Perm X)
+    (m : ℕ)
+    (x : X) :
+    dg (nm τ m x) = m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CountBounds"]
+    m1["LeastDegree"]
+    m2["SchmidtMain"]
+    m3["FixedPlaces"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[InvariantDivisorDegree.CountBounds](CountBounds.lean) · [InvariantDivisorDegree.LeastDegree](LeastDegree.lean) · [InvariantDivisorDegree.SchmidtMain](SchmidtMain.lean) · [ZetaFunction.FixedPlaces](../ZetaFunction/FixedPlaces.lean)
 
 ## Files here
 
@@ -57,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Chebotarev | 1 | [InvariantDivisorDegree/SchmidtMain](SchmidtMain.lean) → [Chebotarev/OfTwist](../Chebotarev/OfTwist.lean) |
 | ZetaFunction | 1 | [InvariantDivisorDegree/SchmidtMain](SchmidtMain.lean) → [ZetaFunction/FixedPlaces](../ZetaFunction/FixedPlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

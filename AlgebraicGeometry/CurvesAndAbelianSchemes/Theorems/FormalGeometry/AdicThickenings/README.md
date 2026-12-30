@@ -16,11 +16,55 @@ One exit from this directory is [IsomorphismCriterion](IsomorphismCriterion.lean
 
 [AdicThickenings/IsomorphismCriterion](IsomorphismCriterion.lean) → [AdicThickening/MorphismAlgebraization](../AdicThickening/MorphismAlgebraization.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [IsomorphismCriterion.lean](IsomorphismCriterion.lean#L694) at line 694
+## Statement of `preimage_singleton_eq_of_isIso_zero`
 
-~~~lean
-theorem AlgebraicGeometry.isIso_of_forall_isIso_adicThickening_of_isAdicComplete_of_isClosedImmersion_proj
-~~~
+In this directory, [AdicThickenings.IsomorphismCriterion](IsomorphismCriterion.lean#L387) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $[ \mathsf{IsIso} \thinspace ( \psi n \thinspace 0 ) ]$
+
+- $( x : X )$
+
+- $( \mathsf{hx} : I \le ( f . \mathsf{base} \thinspace x ) . \mathsf{asIdeal} )$
+
+The conclusion is
+
+$$
+\exists y : \Gamma , \psi . \mathsf{base} \thinspace^{-1\prime} \thinspace \lbrace x \rbrace = \lbrace y \rbrace
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem preimage_singleton_eq_of_isIso_zero
+    [IsIso (ψn 0)]
+    (x : X)
+    (hx : I ≤ (f.base x).asIdeal) :
+    ∃ y : Γ, ψ.base ⁻¹' {x} = {y}
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["IsomorphismCriterion"]
+    m2["Basic"]
+    m3["AdicThickening"]
+    m4["MorphismAlgebraization"]
+    m5["MorphismUniqueness"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [AdicThickenings.IsomorphismCriterion](IsomorphismCriterion.lean) · [ProjectiveSpace.Basic](../../../Definitions/ProjectiveSpace/Basic.lean) · [Schemes.AdicThickening](../../../Definitions/Schemes/AdicThickening.lean) · [AdicThickening.MorphismAlgebraization](../AdicThickening/MorphismAlgebraization.lean) · [AdicThickening.MorphismUniqueness](../AdicThickening/MorphismUniqueness.lean)
 
 ## Files here
 
@@ -46,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AdicThickening | 2 | [AdicThickenings/IsomorphismCriterion](IsomorphismCriterion.lean) → [AdicThickening/MorphismAlgebraization](../AdicThickening/MorphismAlgebraization.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

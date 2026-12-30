@@ -16,17 +16,49 @@ One exit from this directory is [KummerRelationWithUnits](KummerRelationWithUnit
 
 [Reconstruction/KummerRelationWithUnits](KummerRelationWithUnits.lean) → [FunctionFieldTower/PlaceStatements](../../Curves/FunctionFieldTower/PlaceStatements.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [KummerRelationWithUnits.lean](KummerRelationWithUnits.lean#L11) at line 11
+## Statement of `rhZ_zero`
 
-~~~lean
-def IsOpenInfGeometric {ka K : Type} [Finite ka] [Field K] {l : ℕ} (S : Subgroup (Gal ka K l)) : Prop :=
-~~~
+In a related module on the import path, [PRank.CartierFixedForms](../../Curves/PRank/CartierFixedForms.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OrdinarityOverConstants.lean](OrdinarityOverConstants.lean#L11) at line 11
+- $( l : \mathbb{N} )$
 
-~~~lean
-def towerFieldConstants {ka K : Type} [Finite ka] [Field K] {l : ℕ} (E : IntermediateField K (M ka K l)) :
-~~~
+The conclusion is
+
+$$
+\mathsf{rhZ} \thinspace l \thinspace 0 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rhZ_zero
+    (l : ℕ) :
+    rhZ l 0 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CartierFixedForms"]
+    m1["OrdinaryCovers"]
+    m2["KummerRelation<br/>Conjugation"]
+    m3["OrdinarityOverConstants"]
+    m4["Part03"]
+    m5["FormsCartierOperator"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m5 --> m0
+```
+
+[PRank.CartierFixedForms](../../Curves/PRank/CartierFixedForms.lean) · [Reconstruction.OrdinaryCovers](OrdinaryCovers.lean) · [Reconstruction.KummerRelationConjugation](KummerRelationConjugation.lean) · [Reconstruction.OrdinarityOverConstants](OrdinarityOverConstants.lean) · [FunctionFieldReconstruction.Part03](../../Assembly/FunctionFieldReconstruction/Part03.lean) · [OrdinaryCover.FormsCartierOperator](../../Ordinarity/OrdinaryCover/FormsCartierOperator.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GeometricTower | 2 | [Reconstruction/KummerRelation](KummerRelation.lean) → [GeometricTower/Defs](../GeometricTower/Defs.lean) |
 | KummerCovers | 2 | [Reconstruction/KummerRelationConjugation](KummerRelationConjugation.lean) → [KummerCovers/Statements](../KummerCovers/Statements.lean) |
 | FieldTheory | 1 | [Reconstruction/KummerRelationOnLevels](KummerRelationOnLevels.lean) → [KummerRelation/Statements](../../FieldTheory/KummerRelation/Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

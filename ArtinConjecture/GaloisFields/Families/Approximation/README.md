@@ -16,17 +16,50 @@ One exit from this directory is [FromHypotheses](FromHypotheses.lean), imported 
 
 [Approximation/FromHypotheses](FromHypotheses.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FromHypotheses.lean](FromHypotheses.lean#L13) at line 13
+## Statement of `comp_eq_zero_iff`
 
-~~~lean
-theorem main (hA : WeightRingProperties) (hK3 : FormPointUnique) (hL : BoundedSeqSimpleRootLift) (h62 : SimplePointLifting) (h71 : FormsAreSimplePoints) : FiniteOrderSimplePointStructure := by
-~~~
+In this directory, [Approximation.SimplicityTransport](SimplicityTransport.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L5) at line 5
+- $\lbrace a : \mathbb{N} \rbrace$
 
-~~~lean
-theorem ArtinGalois.Fam.classicalPointsOfIwasawa_holds : ArtinGalois.Fam.ClassicalPointsOfIwasawa := by
-~~~
+- $( w : \mathsf{Fin} \thinspace a \to L )$
+
+The conclusion is
+
+$$
+w = 0 \leftrightarrow e . \mathsf{symm} \thinspace \circ w = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem comp_eq_zero_iff
+    {a : ℕ}
+    (w : Fin a → L) :
+    w = 0 ↔ e.symm ∘ w = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConvergentSequences"]
+    m1["SimplicityTransport"]
+    m2["EtaleSections"]
+    m3["OccurrenceByKernel"]
+    m4["UnobstructedTransport"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Approximation.ConvergentSequences](ConvergentSequences.lean) · [Approximation.SimplicityTransport](SimplicityTransport.lean) · [Approximation.EtaleSections](EtaleSections.lean) · [AuxiliaryFamilies.OccurrenceByKernel](../AuxiliaryFamilies/OccurrenceByKernel.lean) · [Approximation.UnobstructedTransport](UnobstructedTransport.lean)
 
 ## Files here
 
@@ -64,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 4 | [Approximation/Main](Main.lean) → [Assembly/AuxiliaryHeckeAlgebra](../../../SolubleLayers/LinearMethod/Assembly/AuxiliaryHeckeAlgebra.lean) |
 | ClassicalPointTrace | 1 | [Approximation/SimpleRoots](SimpleRoots.lean) → [ClassicalPointTrace/HenselLifting](../ClassicalPointTrace/HenselLifting.lean) |
 | HidaNeighbourhood | 1 | [Approximation/SimpleRoots](SimpleRoots.lean) → [HidaNeighbourhood/SimpleRootLimit](../HidaNeighbourhood/SimpleRootLimit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

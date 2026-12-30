@@ -16,17 +16,45 @@ One exit from this directory is [InducedFunctions](InducedFunctions.lean), impor
 
 [WeilGroup/InducedFunctions](InducedFunctions.lean) → [RepresentationOperations/Induction](../../../../LanglandsGroup/AutomorphicForms/RepresentationOperations/Induction.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [InducedFunctions.lean](InducedFunctions.lean#L52) at line 52
+## Statement of `exists_part_above`
 
-~~~lean
-theorem Cycles.ind_eq (h : Cycles G π θ t f) (onto : Surjective π) (pos : ∀ i, 0 < f i) (pow : ∀ i, t i ^ f i = w i) {φ : G → ℂ} (th : Through π φ)
-~~~
+In this directory, [WeilGroup.Main](Main.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OpenSubgroup.lean](OpenSubgroup.lean#L65) at line 65
+- $( \mathsf{lie} : Z . \mathsf{Lie} )$
 
-~~~lean
-theorem exists_weil (sees : ∀ n ≠ 0, Sees div K G n) : ∃ V : Weil F G, (∀ g, V.pos g = Y.pos g) ∧
-~~~
+The conclusion is
+
+$$
+\exists ( Z^{\prime} : \mathsf{Flow} ) \thinspace ( N^{\prime} : \mathsf{Cover} \thinspace \Gamma . \Theta \thinspace Z^{\prime} ) , N . \mathsf{field} \le N^{\prime} . \mathsf{field} \land \mathsf{Nonempty} \thinspace ( \mathsf{RayClassTheory} . \mathsf{Part} \thinspace ( \mathsf{primeDiv} \thinspace W \thinspace i ) \thinspace N^{\prime} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_part_above
+    (lie : Z.Lie) :
+    ∃ (Z' : Flow) (N' : Cover Γ.Θ Z'), N.field ≤ N'.field ∧ Nonempty (RayClassTheory.Part (primeDiv W i) N')
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenSubgroup"]
+    m1["Main"]
+    m2["NumberFieldCodesDefs"]
+    m3["Traces"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[WeilGroup.OpenSubgroup](OpenSubgroup.lean) · [WeilGroup.Main](Main.lean) · [Existence.NumberFieldCodesDefs](../../../BaseField/Existence/NumberFieldCodesDefs.lean) · [Covers.Traces](../Traces.lean)
 
 ## Files here
 
@@ -64,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 1 | [WeilGroup/InducedFunctions](InducedFunctions.lean) → [CompactGroupLifts/SlicesOverNumberField](../../../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/CompactGroupLifts/SlicesOverNumberField.lean) |
 | BaseField | 1 | [WeilGroup/FrobeniusCycles](FrobeniusCycles.lean) → [RayClass/FrobeniusCycles](../../../BaseField/RayClass/FrobeniusCycles.lean) |
 | SteinbergForms | 1 | [WeilGroup/OpenSubgroup](OpenSubgroup.lean) → [Automorphic/VirtualCharacter](../../../../SteinbergForms/Automorphic/VirtualCharacter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

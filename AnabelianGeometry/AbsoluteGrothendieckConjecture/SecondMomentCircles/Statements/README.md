@@ -16,17 +16,52 @@ One exit from this directory is [PrincipalUnits](PrincipalUnits.lean), imported 
 
 [Statements/PrincipalUnits](PrincipalUnits.lean) → [SupportOnEigenvectors/CosetVanishing](../SupportOnEigenvectors/CosetVanishing.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PrincipalUnits.lean](PrincipalUnits.lean#L8) at line 8
+## Statement of `exists_Pn_lt`
 
-~~~lean
-def U1_Cut : Prop :=
-~~~
+In a related module on the import path, [LatticeCellBound.UniformLevel](../LatticeCellBound/UniformLevel.lean#L65) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GroupEigenforms.lean](GroupEigenforms.lean#L7) at line 7
+- $\lbrace r : \mathbb{R} \rbrace$
 
-~~~lean
-def GroupTwoEigenformLemma : Prop :=
-~~~
+- $( \mathsf{hr} : 0 \lt r )$
+
+The conclusion is
+
+$$
+\exists m : \mathbb{N} , \mathsf{InvPrimePow}_{2} \thinspace p \thinspace m \lt r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_Pn_lt
+    {r : ℝ}
+    (hr : 0 < r) :
+    ∃ m : ℕ, InvPrimePow₂ p m < r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EigenformPieces"]
+    m1["UniformLevel"]
+    m2["Defs"]
+    m3["FourierBound"]
+    m4["OrbitSums"]
+    m5["ThreeEigenformVanishing"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m4 --> m1
+    m5 --> m1
+```
+
+[Statements.EigenformPieces](EigenformPieces.lean) · [LatticeCellBound.UniformLevel](../LatticeCellBound/UniformLevel.lean) · [SecondMomentCircles.Defs](../Defs.lean) · [LatticeCellBound.FourierBound](../LatticeCellBound/FourierBound.lean) · [Statements.OrbitSums](OrbitSums.lean) · [LatticeCellBound.ThreeEigenformVanishing](../LatticeCellBound/ThreeEigenformVanishing.lean)
 
 ## Files here
 
@@ -65,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CellBoundOnGroups | 5 | [Statements/LatticeDistributions](LatticeDistributions.lean) → [CellBoundOnGroups/CellBound](../CellBoundOnGroups/CellBound.lean) |
 | BoxBound | 4 | [Statements/EigenformMean](EigenformMean.lean) → [BoxBound/Main](../BoxBound/Main.lean) |
 | OrbitSums | 3 | [Statements/LatticeDistributions](LatticeDistributions.lean) → [OrbitSums/LatticeOrbitBound](../OrbitSums/LatticeOrbitBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

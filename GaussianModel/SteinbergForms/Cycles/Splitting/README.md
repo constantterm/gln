@@ -16,17 +16,50 @@ One exit from this directory is [Defs](Defs.lean), imported by [Minors/Modules/M
 
 [Splitting/Defs](Defs.lean) → [Modules/Main](../../Minors/Modules/Main.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L37) at line 37
+## Statement of `mem_slice`
 
-~~~lean
-theorem exists_splitting (v : ℝ) : ∃ w : ℝ, ∀ t : ℝ, ∃ v', ∀ {Ω : Lin} [Tensor Ω] [Complete Ω] [IsRich Ω] {P : Type} [MulAction G P] {S : Variety Ω G P}
-~~~
+In this directory, [Splitting.DoubleComplexProductFactors](DoubleComplexProductFactors.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SplittingOnFrames.lean](SplittingOnFrames.lean#L158) at line 158
+- $\lbrace s : \mathsf{Finset} \thinspace ( \iota \times I ) \rbrace$
 
-~~~lean
-theorem exists_given (v : ℝ) : ∃ w : ℝ, ∀ t : ℝ, ∃ v', ∀ {Ω : Lin} [Tensor Ω] [Complete Ω] [IsRich Ω] {P : Type} [MulAction G P] {S : Variety Ω G P}
-~~~
+- $\lbrace i \thinspace c \rbrace$
+
+The conclusion is
+
+$$
+c \in \mathsf{slice} \thinspace s \thinspace i \leftrightarrow ( i , c ) \in s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_slice
+    {s : Finset (ι × I)}
+    {i c} :
+    c ∈ slice s i ↔ (i, c) ∈ s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SplittingFormula"]
+    m1["DoubleComplex<br/>ProductFactors"]
+    m2["BoundedRankQuotient"]
+    m3["DoubleComplexSplitting"]
+    m4["FactorDoubleComplex"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Splitting.SplittingFormula](SplittingFormula.lean) · [Splitting.DoubleComplexProductFactors](DoubleComplexProductFactors.lean) · [Splitting.BoundedRankQuotient](BoundedRankQuotient.lean) · [Splitting.DoubleComplexSplitting](DoubleComplexSplitting.lean) · [Splitting.FactorDoubleComplex](FactorDoubleComplex.lean)
 
 ## Files here
 
@@ -92,5 +125,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Descent | 2 | [Splitting/SplittingOnFrames](SplittingOnFrames.lean) → [Classes/RationalSplitting](../../Descent/Classes/RationalSplitting.lean) |
 | BundleApproximation | 1 | [Splitting/Defs](Defs.lean) → [BundleApproximation/PathSumLimits](../BundleApproximation/PathSumLimits.lean) |
 | Canonical | 1 | [Splitting/Defs](Defs.lean) → [CoveringMap/WidthPullback](../../Canonical/CoveringMap/WidthPullback.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

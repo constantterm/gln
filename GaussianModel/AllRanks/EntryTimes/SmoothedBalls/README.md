@@ -16,17 +16,45 @@ One exit from this directory is [SingleAtom](SingleAtom.lean), imported by [AllR
 
 [SmoothedBalls/SingleAtom](SingleAtom.lean) → [EntryTimes/InitialPart](../InitialPart.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SingleAtom.lean](SingleAtom.lean#L111) at line 111
+## Statement of `exists_sparse_of_gauged`
 
-~~~lean
-theorem richardson_extrapolation_single_atom (n K : ℕ) : ∃ (m : ℕ) (a s : Fin m → ℝ) (c₀ C : ℝ), ∑ i, a i = 1 ∧ (∀ i, 1 ≤ s i) ∧ ∀ (c : Chain n) (w τ : ℝ), 0 < w →
-~~~
+In this directory, [SmoothedBalls.MassBound](MassBound.lean#L98) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExactValues.lean](ExactValues.lean#L138) at line 138
+- $( k : \mathbb{N} )$
 
-~~~lean
-theorem exists_entry_exact : ∃ C > 0, ∀ {c : Chain n} {N : Window} (A : Atoms c N) {d : ℕ} {w ν : ℝ} {a : A}, Sparse c ν → 0 < c.z → 1 ≤ w → 8 * w ≤ d →
-~~~
+The conclusion is
+
+$$
+\exists C \gt 0 , \forall \lbrace c : \mathsf{Chain} \thinspace n \rbrace \thinspace \lbrace h : \mathbb{R} \rbrace , \mathsf{Gauged} \thinspace c \thinspace k \thinspace h \to 0 \lt c . z \to \mathsf{Sparse} \thinspace c \thinspace ( C \cdot h / c . z )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_sparse_of_gauged
+    (k : ℕ) :
+    ∃ C > 0, ∀ {c : Chain n} {h : ℝ}, Gauged c k h → 0 < c.z → Sparse c (C * h / c.z)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ApproximateValues"]
+    m1["MassBound"]
+    m2["StoppingTime"]
+    m3["TimeBounds"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SmoothedBalls.ApproximateValues](ApproximateValues.lean) · [SmoothedBalls.MassBound](MassBound.lean) · [EntryTimes.StoppingTime](../StoppingTime.lean) · [EntryTimes.TimeBounds](../TimeBounds.lean)
 
 ## Files here
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 2 | [SmoothedBalls/ExactValues](ExactValues.lean) → [EntryTimes/Main](../Main.lean) |
 | InitialPart.lean | 1 | [SmoothedBalls/SingleAtom](SingleAtom.lean) → [EntryTimes/InitialPart](../InitialPart.lean) |
 | TimeBounds.lean | 1 | [SmoothedBalls/MassBound](MassBound.lean) → [EntryTimes/TimeBounds](../TimeBounds.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

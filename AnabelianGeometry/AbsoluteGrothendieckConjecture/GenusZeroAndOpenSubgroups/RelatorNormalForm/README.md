@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [ProPCurveGroup/W
 
 [RelatorNormalForm/Main](Main.lean) → [Weights/ZeroOrOne](../../ProPCurveGroup/Weights/ZeroOrOne.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L66) at line 66
+## Statement of `a3_hom`
 
-~~~lean
-theorem a3_main : MarkedRelatorNormalForm p := a3_of p (AbsoluteGrothendieck.GenusZeroAndOpenSubgroups.FinitePGroupNormalForm.finitePGroupRelatorNormalForm_holds p)
-~~~
+In this directory, [RelatorNormalForm.Free](Free.lean#L64) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MarkedSystem.lean](MarkedSystem.lean#L10) at line 10
+- $( \xi : \iota \to \mathsf{ZMod} \thinspace p )$
 
-~~~lean
-theorem a3_mark {V : Type} [Group V] [TopologicalSpace V] [IsTopologicalGroup V] {g m : ℕ}
-~~~
+Here $\mathbf{N1}$ denotes `locallyConstantHomsZMod`.
+
+The conclusion is
+
+$$
+\exists l \in \mathbf{N1} \thinspace p \thinspace V , \forall i , l \thinspace ( x \thinspace i ) = \xi \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem a3_hom
+    (ξ : ι → ZMod p) :
+    ∃ l ∈ locallyConstantHomsZMod p V, ∀ i, l (x i) = ξ i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Free"]
+    m2["Heis"]
+    m3["InverseLimit"]
+    m4["FreeSystemCriterion"]
+    m5["MarkedSystem"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[RelatorNormalForm.Defs](Defs.lean) · [RelatorNormalForm.Free](Free.lean) · [CuspGroups.Heis](../../PuncturedSurfaceWeights/CuspGroups/Heis.lean) · [RelatorNormalForm.InverseLimit](InverseLimit.lean) · [RelatorNormalForm.FreeSystemCriterion](FreeSystemCriterion.lean) · [RelatorNormalForm.MarkedSystem](MarkedSystem.lean)
 
 ## Files here
 
@@ -75,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DeterminantFactorization | 1 | [RelatorNormalForm/Main](Main.lean) → [CuspidalDouble/OpenSubgroupType](../../DeterminantFactorization/CuspidalDouble/OpenSubgroupType.lean) |
 | Main.lean | 1 | [RelatorNormalForm/Main](Main.lean) → [GenusZeroAndOpenSubgroups/Main](../Main.lean) |
 | ProPCurveGroup | 1 | [RelatorNormalForm/Main](Main.lean) → [Weights/ZeroOrOne](../../ProPCurveGroup/Weights/ZeroOrOne.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

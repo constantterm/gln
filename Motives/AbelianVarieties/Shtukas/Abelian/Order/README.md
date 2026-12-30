@@ -16,17 +16,50 @@ One exit from this directory is [Frames/ReferenceLattice](Frames/ReferenceLattic
 
 [Frames/ReferenceLattice](Frames/ReferenceLattice.lean) → [ReferenceVariety/Main](../ReferenceVariety/Main.lean) → … 4 modules … → [Results/Definitions](../../../../../Results/Definitions.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Frames/ReferenceLattice.lean](Frames/ReferenceLattice.lean#L286) at line 286
+## Statement of `exists_mat`
 
-~~~lean
-theorem framesExist {h : ℕ} {c₀ : ℝ} (pos : 0 < h) (hc : 0 < c₀) : Nonempty (Frames h c₀) := by
-~~~
+In this directory, [Order.NonstandardField](NonstandardField.lean#L193) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L11) at line 11
+- $\lbrace A : \mathsf{Matrix} \thinspace \iota \thinspace \kappa \thinspace X . K \rbrace$
 
-~~~lean
-theorem glued {ℓ : ℕ} [Fact ℓ.Prime] [Chebotarev] [ElementFunctorNoiseTheory] [StateTheory] [HeightAverageLaws] {M : Moduli ℓ} [M.Germs]
-~~~
+- $( h : \forall a \thinspace b , A \thinspace a \thinspace b \in X . \mathbf{N1} )$
+
+Here $\mathbf{N1}$ denotes `ModerateIntegerSubring`, $\mathbf{N2}$ denotes `HasModerateEntries`.
+
+The conclusion is
+
+$$
+\exists f , \mathbf{N2} \thinspace f \land \mathsf{mat} \thinspace X . \zeta \thinspace f = A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mat
+    {A : Matrix ι κ X.K}
+    (h : ∀ a b, A a b ∈ X.ModerateIntegerSubring) :
+    ∃ f, HasModerateEntries f ∧ mat X.ζ f = A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["NonstandardField"]
+    m2["Size"]
+    m3["Hull"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Order.Defs](Defs.lean) · [Order.NonstandardField](NonstandardField.lean) · [Basic.Size](../../Basic/Size.lean) · [Order.Hull](Hull.lean)
 
 ## Subdirectories
 
@@ -76,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ReferenceVariety | 2 | [Frames/ReferenceLattice](Frames/ReferenceLattice.lean) → [ReferenceVariety/Main](../ReferenceVariety/Main.lean) |
 | Vectors | 2 | [Frames/Operators](Frames/Operators.lean) → [Vectors/RootFixingSymmetries](../Vectors/RootFixingSymmetries.lean) |
 | WeightOneOccurrence.lean | 1 | [Order/Main](Main.lean) → [Abelian/WeightOneOccurrence](../WeightOneOccurrence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [LocalFactorBound](LocalFactorBound.lean), impor
 
 [UnramifiedFactors/LocalFactorBound](LocalFactorBound.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalFactorBound.lean](LocalFactorBound.lean#L90) at line 90
+## Statement of `inv_le_inv_and_inv_le`
 
-~~~lean
-theorem localFactor_bound : ArtinGalois.AutomorphicHeckeAnalysis.UnramifiedLocalWeights.LBd := by
-~~~
+In this directory, [UnramifiedFactors.Main](Main.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L69) at line 69
+- $\lbrace a \thinspace A : \mathbb{R} \rbrace$
 
-~~~lean
-theorem kirillovWitnessesOfPlancherel_of_weights (hW : ArtinGalois.AutomorphicHeckeAnalysis.AsaiEulerFactorisation.KirillovWitnessesOfInputs) (hL : ArtinGalois.AutomorphicHeckeAnalysis.UnramifiedLocalWe…
-~~~
+- $( \mathsf{hA} : 0 \lt A )$
+
+- $( \mathsf{ha} : A^{-1} \le a \land a \le A )$
+
+The conclusion is
+
+$$
+A^{-1} \le a^{-1} \land a^{-1} \le A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inv_le_inv_and_inv_le
+    {a A : ℝ}
+    (hA : 0 < A)
+    (ha : A⁻¹ ≤ a ∧ a ≤ A) :
+    A⁻¹ ≤ a⁻¹ ∧ a⁻¹ ≤ A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RankinSelbergFactor"]
+    m1["Main"]
+    m2["LocalWeights"]
+    m3["Part01"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[UnramifiedFactors.RankinSelbergFactor](RankinSelbergFactor.lean) · [UnramifiedFactors.Main](Main.lean) · [UnramifiedComputations.LocalWeights](../../Statements/UnramifiedComputations/LocalWeights.lean) · [Assembly.Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean)
 
 ## Files here
 
@@ -69,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SolubleLayers | 2 | [UnramifiedFactors/LocalFactorBound](LocalFactorBound.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
 | LocalFactors | 1 | [UnramifiedFactors/ConjugateCoefficients](ConjugateCoefficients.lean) → [LocalFactors/InertRankinSelbergValue](../LocalFactors/InertRankinSelbergValue.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

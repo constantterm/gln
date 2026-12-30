@@ -16,11 +16,61 @@ One exit from this directory is [BasisElementCentraliser](BasisElementCentralise
 
 [Centralisers/BasisElementCentraliser](BasisElementCentraliser.lean) → [NormalisedAutomorphisms/BasisCentraliser](../../GenusZeroGluing/NormalisedAutomorphisms/BasisCentraliser.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BasisElementCentraliser.lean](BasisElementCentraliser.lean#L159) at line 159
+## Statement of `leftTranslationAut_apply`
 
-~~~lean
-theorem centralizer_cusp_le_padic_powers {N : Type} [Group N] [TopologicalSpace N] [IsTopologicalGroup N]
-~~~
+In this directory, [Centralisers.BasisElementCentraliser](BasisElementCentraliser.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( P : \mathsf{Type} )$
+
+- $[ \mathsf{Group} \thinspace P ]$
+
+- $( h : P )$
+
+- $( a : P \to \mathsf{Multiplicative} \thinspace ( \mathsf{ZMod} \thinspace p ) )$
+
+- $( q : P )$
+
+Here $\mathbf{N1}$ denotes `leftTranslationAut`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p \thinspace P \thinspace h \thinspace a \thinspace q = a \thinspace ( h^{-1} \cdot q )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem leftTranslationAut_apply
+    (P : Type)
+    [Group P]
+    (h : P)
+    (a : P → Multiplicative (ZMod p))
+    (q : P) :
+    leftTranslationAut p P h a q = a (h⁻¹ * q)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["BasisElementCentraliser"]
+    m2["BasisCentraliser"]
+    m3["CentreAndDualBasis"]
+    m4["TameHomologyBasis"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[HodgeTateWeightsFreeProP.Statement](../../HodgeTateWeightsFreeProP/Statement.lean) · [Centralisers.BasisElementCentraliser](BasisElementCentraliser.lean) · [NormalisedAutomorphisms.BasisCentraliser](../../GenusZeroGluing/NormalisedAutomorphisms/BasisCentraliser.lean) · [NormalisedAutomorphisms.CentreAndDualBasis](../../GenusZeroGluing/NormalisedAutomorphisms/CentreAndDualBasis.lean) · [RationalPoint.TameHomologyBasis](../../../PadicSection/RationalPoint/TameHomologyBasis.lean)
 
 ## Files here
 
@@ -45,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GenusZeroGluing | 1 | [Centralisers/BasisElementCentraliser](BasisElementCentraliser.lean) → [NormalisedAutomorphisms/BasisCentraliser](../../GenusZeroGluing/NormalisedAutomorphisms/BasisCentraliser.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [SchurLemma](SchurLemma.lean), imported by [Repr
 
 [UnitaryRepresentations/SchurLemma](SchurLemma.lean) → [UnitaryRepresentations/HilbertStatement](../../RepresentationTheory/UnitaryRepresentations/HilbertStatement.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SchurLemma.lean](SchurLemma.lean#L77) at line 77
+## Statement of `rho_adj`
 
-~~~lean
-theorem exists_T (w : σ.E) (h : ∃ x, x ≠ 0 ∧ MemLp (σ.co x w) 2 μ) :
-~~~
+In this directory, [UnitaryRepresentations.SchurLemma](SchurLemma.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PeterWeyl.lean](PeterWeyl.lean#L137) at line 137
+- $( g : H )$
 
-~~~lean
-theorem peterWeylDensity_holds : PeterWeylDensity := by
-~~~
+- $( x \thinspace y : \sigma . E )$
+
+The conclusion is
+
+$$
+\mathsf{inner} \thinspace \mathbb{C} \thinspace ( \sigma . \rho \thinspace g \thinspace x ) \thinspace y = \mathsf{inner} \thinspace \mathbb{C} \thinspace x \thinspace ( \sigma . \rho \thinspace g^{-1} \thinspace y )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rho_adj
+    (g : H)
+    (x y : σ.E) :
+    inner ℂ (σ.ρ g x) y = inner ℂ x (σ.ρ g⁻¹ y)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProductMeasures"]
+    m1["SchurLemma"]
+    m2["TestFunctionHypotheses"]
+    m3["SchurOrthogonality"]
+    m4["HilbertStatement"]
+    m5["Intertwiners"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[AdelicGroups.ProductMeasures](../../Adeles/AdelicGroups/ProductMeasures.lean) · [UnitaryRepresentations.SchurLemma](SchurLemma.lean) · [SymplecticTransfer.TestFunctionHypotheses](../../Statements/SymplecticTransfer/TestFunctionHypotheses.lean) · [UnitaryRepresentations.SchurOrthogonality](SchurOrthogonality.lean) · [UnitaryRepresentations.HilbertStatement](../../RepresentationTheory/UnitaryRepresentations/HilbertStatement.lean) · [WhittakerUniqueness.Intertwiners](../../RealGroups/WhittakerUniqueness/Intertwiners.lean)
 
 ## Files here
 
@@ -59,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RealGroups | 3 | [UnitaryRepresentations/SchurOrthogonality](SchurOrthogonality.lean) → [SmoothVectors/SymplecticEnvelopingAlgebra](../../RealGroups/SmoothVectors/SymplecticEnvelopingAlgebra.lean) |
 | Assembly | 2 | [UnitaryRepresentations/PeterWeyl](PeterWeyl.lean) → [SymplecticTransfer/ReducedHypotheses02](../../Assembly/SymplecticTransfer/ReducedHypotheses02.lean) |
 | LFunctions | 2 | [UnitaryRepresentations/PeterWeyl](PeterWeyl.lean) → [GL2ConverseTheorem/FourierUniqueness](../../LFunctions/GL2ConverseTheorem/FourierUniqueness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

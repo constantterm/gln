@@ -16,17 +16,47 @@ One exit from this directory is [Plucker](Plucker.lean), imported by [SelmerGrou
 
 [GaloisForms/Plucker](Plucker.lean) → [Lines/GaloisNumbers](../Lines/GaloisNumbers.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Plucker.lean](Plucker.lean#L61) at line 61
+## Statement of `mem_Z1S_iff_isContCocycle_int`
 
-~~~lean
-theorem presents_strict (hM : ρ.IsGalMat A S Z Q ℓ X Y M) (hZ : IsStable K Z) (hρ : ρ.IsRep A (S ∪ primes K Q))
-~~~
+In this directory, [GaloisForms.RelaxedCount](RelaxedCount.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MatrixExistence.lean](MatrixExistence.lean#L42) at line 42
+- $\lbrace h \rbrace$
 
-~~~lean
-theorem exists_galMat (hb : IsBalanced E K S Z) (hρ : ρ.IsRep A (S ∪ primes K Q)) (hQ : IsNew K S Q)
-~~~
+The conclusion is
+
+$$
+h \in \mathsf{Z1S} \thinspace \sigma \thinspace S \leftrightarrow \mathsf{IsContCocycle} \thinspace \mathbb{Z} \thinspace \sigma \thinspace ( \mathsf{inertiaOff} \thinspace K \thinspace S ) \thinspace h
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_Z1S_iff_isContCocycle_int
+    {h} :
+    h ∈ Z1S σ S ↔ IsContCocycle ℤ σ (inertiaOff K S) h
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Plucker"]
+    m1["RelaxedCount"]
+    m2["Koszul"]
+    m3["CocycleCount"]
+    m4["SquareModel"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[GaloisForms.Plucker](Plucker.lean) · [GaloisForms.RelaxedCount](RelaxedCount.lean) · [GaloisForms.Koszul](Koszul.lean) · [Models.CocycleCount](../Models/CocycleCount.lean) · [GaloisForms.SquareModel](SquareModel.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Lines | 2 | [GaloisForms/MatrixExistence](MatrixExistence.lean) → [Lines/GaloisNumbers](../Lines/GaloisNumbers.lean) |
 | AllFields | 1 | [GaloisForms/SquareModel](SquareModel.lean) → [GreenLemma/Koszul](../../../AllFields/EveryField/Automorphy/TrivialZeros/GreenLemma/Koszul.lean) |
 | CharacterMainConjecture | 1 | [GaloisForms/SquareModel](SquareModel.lean) → [GaloisForms/Koszul](../../CharacterMainConjecture/GaloisForms/Koszul.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

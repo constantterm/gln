@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [CompleteCurvesLo
 
 [PeriodMapRank/Main](Main.lean) → [ClosedSurfaceGroups/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L57) at line 57
+## Statement of `r1_c_surj`
 
-~~~lean
-theorem r1_R1 : R1_Of p := by
-~~~
+In this directory, [PeriodMapRank.WeightOneKernel](WeightOneKernel.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InvariantCharacter.lean](InvariantCharacter.lean#L11) at line 11
+- $\lbrace X : \mathsf{Ctx} \thinspace p \rbrace$
 
-~~~lean
-theorem heisenberg_exists_invariant_character_with_commutators (h : ClassHypotheses₂ p) (hS : NoUniversalUnramifiedNorm p) {X : Ctx p} {M : Mod X} (z : Pt M) (hF : M.IsFull) (hz : z.Level)
-~~~
+- $( M : \mathsf{Mod} \thinspace X )$
+
+- $( a : M . B )$
+
+The conclusion is
+
+$$
+\exists v \in M . V , M . \mathsf{ab} \thinspace v = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem r1_c_surj
+    {X : Ctx p}
+    (M : Mod X)
+    (a : M.B) :
+    ∃ v ∈ M.V, M.ab v = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CentralExtension"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurves<br/>LocalTheorem.ClosedSurfaceGroups.PeriodMapRank.WeightOneKernel"]
+    m2["AbelRelationStatements"]
+    m3["IsotropicForms"]
+    m4["LevelCharacter"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.CompleteCurves<br/>LocalTheorem.ClosedSurfaceGroups.PeriodMapRank.WeightOneKernel"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[PeriodMapRank.CentralExtension](CentralExtension.lean) · [PeriodMapRank.WeightOneKernel](WeightOneKernel.lean) · [ClosedSurfaceGroups.AbelRelationStatements](../AbelRelationStatements.lean) · [PeriodMapRank.IsotropicForms](IsotropicForms.lean) · [PeriodMapRank.LevelCharacter](LevelCharacter.lean) · [PeriodMapRank.WeightOneKernel](../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/ClosedSurfaceGroups/PeriodMapRank/WeightOneKernel.lean)
 
 ## Files here
 
@@ -86,5 +124,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 20 | [PeriodMapRank/Main](Main.lean) → [PeriodMapRank/Main](../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/ClosedSurfaceGroups/PeriodMapRank/Main.lean) |
 | HomologyCharacter | 3 | [PeriodMapRank/Main](Main.lean) → [AbelRelation/PeriodMapRank](../../../HomologyCharacter/ClosedSurfaceGroups/AbelRelation/PeriodMapRank.lean) |
 | Main.lean | 1 | [PeriodMapRank/Main](Main.lean) → [ClosedSurfaceGroups/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

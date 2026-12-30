@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [ArthurParameters
 
 [Extension/Main](Main.lean) → [TraceBound/SpectralGap](../../TraceBound/SpectralGap.lean) → … 2 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L28) at line 28
+## Statement of `exists_inverse`
 
-~~~lean
-theorem isLamination (all : ∀ s, s ∈ w) (lef : M.cover₂.Lefschetz) [Formal.IsLocallyFinite 𝔊.k 𝔊.p] {Ω : Type} [MeasurableSpace Ω] [MulAction 𝔖.Γ Ω]
-~~~
+In this directory, [Extension.Jets](Jets.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Connected.lean](Connected.lean#L61) at line 61
+- $( h : v . \mathsf{eval} \thinspace a \ne 0 )$
 
-~~~lean
-theorem Path.connected (all : ∀ s, s ∈ w) {P : Path 𝔊.k 𝔖 → Prop} (moves : ∀ y z : Path 𝔊.k 𝔖, y.Moves 1 z → P y → P z)
-~~~
+- $( n )$
+
+The conclusion is
+
+$$
+\exists c , c \cdot a - 1 \in \mathsf{error} \thinspace v \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_inverse
+    (h : v.eval a ≠ 0)
+    (n) :
+    ∃ c, c * a - 1 ∈ error v n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClosedPoints"]
+    m1["Jets"]
+    m2["ArtinRees"]
+    m3["FrobeniusPowerBases"]
+    m4["Gluing"]
+    m5["Completion"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Dimension.ClosedPoints](../../../Ramanujan/Variety/Dimension/ClosedPoints.lean) · [Extension.Jets](Jets.lean) · [Lefschetz.ArtinRees](../../../Ramanujan/Variety/Lefschetz/ArtinRees.lean) · [Smooth.FrobeniusPowerBases](../../../Ramanujan/Variety/Smooth/FrobeniusPowerBases.lean) · [Extension.Gluing](Gluing.lean) · [Extension.Completion](Completion.lean)
 
 ## Files here
 
@@ -73,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Algebraicity.lean | 1 | [Extension/Connected](Connected.lean) → [ShtukaModuli/Algebraicity](../Algebraicity.lean) |
 | Lamination.lean | 1 | [Extension/Main](Main.lean) → [ShtukaModuli/Lamination](../Lamination.lean) |
 | TraceBound | 1 | [Extension/Main](Main.lean) → [TraceBound/SpectralGap](../../TraceBound/SpectralGap.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

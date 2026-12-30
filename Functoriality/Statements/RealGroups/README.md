@@ -16,17 +16,47 @@ One exit from this directory is [Casselman/Pairing](Casselman/Pairing.lean), imp
 
 [Casselman/Pairing](Casselman/Pairing.lean) → [RestrictedTensorProducts/InfinitePlace](../../../Results/AllFields/RestrictedTensorProducts/InfinitePlace.lean) → [RestrictedTensorProducts/Main](../../../Results/AllFields/RestrictedTensorProducts/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Casselman/Pairing.lean](Casselman/Pairing.lean#L422) at line 422
+## Statement of `k0`
 
-~~~lean
-theorem casselmanSubquotientIsQuotient_holds : CasselmanSubquotientIsQuotient := fun cn => ⟨fun n e₀ u₀ N Q le ir => by
-~~~
+In this subtree, [LanglandsQuotients.TranslationStep](LanglandsQuotients/TranslationStep.lean#L185) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LanglandsQuotients/SumOfImages.lean](LanglandsQuotients/SumOfImages.lean#L609) at line 609
+- $( h : \mathsf{Card} \thinspace \beta \thinspace a )$
 
-~~~lean
-theorem quotientMapImplication_holds : QuotientMapImplication := fun _ _ K _ _ n W V hI hF =>
-~~~
+The conclusion is
+
+$$
+\forall q \in \mathsf{AA} \thinspace \beta , 0 \lt \mathsf{kap} \thinspace \beta \thinspace a \thinspace q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem k0
+    (h : Card β a) :
+    ∀ q ∈ AA β, 0 < kap β a q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BlockSwaps"]
+    m1["TranslationStep"]
+    m2["RealQuotients"]
+    m3["LastBlock"]
+    m4["GeneralCase"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[StandardModules.BlockSwaps](StandardModules/BlockSwaps.lean) · [LanglandsQuotients.TranslationStep](LanglandsQuotients/TranslationStep.lean) · [LanglandsQuotients.RealQuotients](../Statements/LanglandsQuotients/RealQuotients.lean) · [LanglandsQuotients.LastBlock](LanglandsQuotients/LastBlock.lean) · [LanglandsQuotients.GeneralCase](LanglandsQuotients/GeneralCase.lean)
 
 ## Subdirectories
 
@@ -63,5 +93,3 @@ theorem quotientMapImplication_holds : QuotientMapImplication := fun _ _ K _ _ n
 | Results | 6 | [Casselman/Main](Casselman/Main.lean) → [RestrictedTensorProducts/Hypotheses](../../../Results/AllFields/RestrictedTensorProducts/Hypotheses.lean) |
 | Assembly | 4 | [LanglandsQuotients/ParameterUnique](LanglandsQuotients/ParameterUnique.lean) → [AutomorphicRepresentations/CuspidalTheorems](../Assembly/AutomorphicRepresentations/CuspidalTheorems.lean) |
 | AutomorphicRepresentations | 3 | [LanglandsQuotients/QuotientComposition](LanglandsQuotients/QuotientComposition.lean) → [AutomorphicRepresentations/RankOneQuotientMaps](../AutomorphicRepresentations/RankOneQuotientMaps.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

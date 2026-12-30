@@ -16,17 +16,52 @@ One exit from this directory is [Part03](Part03.lean), imported by [ReciprocityL
 
 [Curves/Part03](Part03.lean) → [HodgeTateWeights/AbelianWeights](../../../../ReciprocityLaw/HodgeTateWeights/AbelianWeights.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part03.lean](Part03.lean#L35) at line 35
+## Statement of `conj_heisenbergCenterHom`
 
-~~~lean
-theorem onePunctureCurves_LQ_holds : CentralInertiaQuotient := by
-~~~
+In this directory, [Curves.Part06](Part06.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FundamentalGroup.lean](FundamentalGroup.lean#L31) at line 31
+- $( c : \mathsf{ZMod} \thinspace p )$
 
-~~~lean
-theorem puncturedFundamentalGroup_TC_holds : FibreTransport₂ := by
-~~~
+- $( q : \mathbf{N1} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `grp_Heis`, $\mathbf{N2}$ denotes `heisenbergCenterHom`.
+
+The conclusion is
+
+$$
+q \cdot \mathbf{N2} \thinspace ( \mathsf{ofAdd} \thinspace c ) \cdot q^{-1} = \mathbf{N2} \thinspace ( \mathsf{ofAdd} \thinspace c )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_heisenbergCenterHom
+    (c : ZMod p)
+    (q : grp_Heis p) :
+    q * heisenbergCenterHom (ofAdd c) * q⁻¹ = heisenbergCenterHom (ofAdd c)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PadicPowers"]
+    m1["Part06"]
+    m2["TransferModP"]
+    m3["Heis"]
+    m4["Reduction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[NodalCurves.PadicPowers](../../../../AbsoluteGrothendieckConjecture/NodalCurves/PadicPowers.lean) · [Curves.Part06](Part06.lean) · [Coboundary.TransferModP](../../../../AbsoluteGrothendieckConjecture/ClosedSurfaceWeights/OrthogonalProcyclicFiniteness/Coboundary/TransferModP.lean) · [CuspGroups.Heis](../../../../AbsoluteGrothendieckConjecture/PuncturedSurfaceWeights/CuspGroups/Heis.lean) · [Assembly.Reduction](../Assembly/Reduction.lean)
 
 ## Files here
 
@@ -65,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenusOneOnePuncture | 4 | [Curves/Part01](Part01.lean) → [Weights/CupProduct](../../GenusOneOnePuncture/Weights/CupProduct.lean) |
 | IrreducibleLayers | 2 | [Curves/Part01](Part01.lean) → [Levels/WholeGroup](../../../IrreducibleLayers/Levels/WholeGroup.lean) |
 | LemmasTwo | 2 | [Curves/FundamentalGroup](FundamentalGroup.lean) → [Lemmas/Part24](../../../LemmasTwo/Part26/Part11/Lemmas/Part24.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

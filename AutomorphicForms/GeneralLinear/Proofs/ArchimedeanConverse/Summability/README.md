@@ -16,17 +16,52 @@ One exit from this directory is [FirstSeries](FirstSeries.lean), imported by [Ge
 
 [Summability/FirstSeries](FirstSeries.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FirstSeries.lean](FirstSeries.lean#L15) at line 15
+## Statement of `exE`
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.St_base → ReductionTheory.St_iw → ConverseTheoremPreliminaries.RankinSelbergUniformGauge → ConverseTheoremPreliminaries.GaugeTorusIntegralConverges → Converse…
-~~~
+In this directory, [Summability.Weights](Weights.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SecondSeries.lean](SecondSeries.lean#L41) at line 41
+- $( \mathsf{hb} : \mathbf{N1} \thinspace k )$
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.St_base → ReductionTheory.St_iw → ConverseTheoremPreliminaries.InverseTransposeLongWeylRules → ConverseTheoremPreliminaries.GaugeTorusIntegralConverges → Conv…
-~~~
+- $( S : \mathsf{Finset} \thinspace ( \mathsf{Pl} \thinspace k ) )$
+
+Here $\mathbf{N1}$ denotes `AdeleComponentProperties`.
+
+The conclusion is
+
+$$
+\exists e : \mathsf{Ad} \thinspace k , e \cdot e = e \land \mathsf{pinf} \thinspace e = 0 \land ( \forall v \in S , \mathsf{pv} \thinspace v \thinspace e = 0 ) \land \forall v \notin S , \mathsf{pv} \thinspace v \thinspace e = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exE
+    (hb : AdeleComponentProperties k)
+    (S : Finset (Pl k)) :
+    ∃ e : Ad k, e * e = e ∧ pinf e = 0 ∧ (∀ v ∈ S, pv v e = 0) ∧ ∀ v ∉ S, pv v e = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MirabolicDecomposition"]
+    m1["Weights"]
+    m2["SecondSeries"]
+    m3["SumsAgree"]
+    m4["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Summability.MirabolicDecomposition](MirabolicDecomposition.lean) · [Summability.Weights](Weights.lean) · [Summability.SecondSeries](SecondSeries.lean) · [Automorphy.SumsAgree](../Automorphy/SumsAgree.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -62,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 3 | [Summability/FirstSeries](FirstSeries.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | Automorphy | 1 | [Summability/MirabolicDecomposition](MirabolicDecomposition.lean) → [Automorphy/SumsAgree](../Automorphy/SumsAgree.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

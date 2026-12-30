@@ -16,17 +16,52 @@ One exit from this directory is [GenusAscent](GenusAscent.lean), imported by [As
 
 [HyperellipticInvolution/GenusAscent](GenusAscent.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GenusAscent.lean](GenusAscent.lean#L51) at line 51
+## Statement of `deg_mono`
 
-~~~lean
-theorem hGenUp (hHw : FunctionFieldRiemannHurwitz) (hGE : NonHyperellipticDiagonalPair.GenEx) : NonHyperellipticDiagonalPair.HGenUp := by
-~~~
+In this directory, [HyperellipticInvolution.BoundStatement](BoundStatement.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L14) at line 14
+- $\lbrace X \thinspace Y : \mathsf{HDiv} \thinspace k \thinspace F \rbrace$
 
-~~~lean
-theorem curveModelFirstProperty_of_castelnuovo (hNI : NIc) (hLv0 : TowerLevelProperty) (hPh : TowerPairFirstStep) (hPuP : PuP) (hHw : FunctionFieldRiemannHurwitz)
-~~~
+- $( h : X \le Y )$
+
+The conclusion is
+
+$$
+X . \mathsf{deg} \le Y . \mathsf{deg}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deg_mono
+    {X Y : HDiv k F}
+    (h : X ≤ Y) :
+    X.deg ≤ Y.deg
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GenusAscent"]
+    m1["BoundStatement"]
+    m2["PoleDegree"]
+    m3["RiemannRoch"]
+    m4["RiemannRochBound"]
+    m5["DegreeAtLeastTwo"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[HyperellipticInvolution.GenusAscent](GenusAscent.lean) · [HyperellipticInvolution.BoundStatement](BoundStatement.lean) · [RiemannRoch.PoleDegree](../Curves/RiemannRoch/PoleDegree.lean) · [CharacterSumVanishing.RiemannRoch](../../LFunctions/CharacterSumVanishing/RiemannRoch.lean) · [HyperellipticInvolution.RiemannRochBound](RiemannRochBound.lean) · [HyperellipticInvolution.DegreeAtLeastTwo](DegreeAtLeastTwo.lean)
 
 ## Files here
 
@@ -79,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | IsotypicPicard | 3 | [HyperellipticInvolution/GenusAscent](GenusAscent.lean) → [IsotypicPicard/PrimaryNonvanishing](../IsotypicPicard/PrimaryNonvanishing.lean) |
 | NoInvolution | 3 | [HyperellipticInvolution/NegationOnPicard](NegationOnPicard.lean) → [NoInvolution/Divisors](../NoInvolution/Divisors.lean) |
 | Isotriviality | 1 | [HyperellipticInvolution/GenusAscent](GenusAscent.lean) → [Isotriviality/AscentStatements](../Isotriviality/AscentStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

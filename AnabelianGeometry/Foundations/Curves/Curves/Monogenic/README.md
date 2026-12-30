@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [Curves/TraceOfFo
 
 [Monogenic/Main](Main.lean) → [TraceOfForms/LocalRegularity](../TraceOfForms/LocalRegularity.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L64) at line 64
+## Statement of `place_valuation_const_eq_one₁₃`
 
-~~~lean
-theorem monogenic_lemma_at_zeros (hB : CurveBasicProperties.{0}) (hE : LaurentExpansionExists) {k F : Type} [Field k] [IsAlgClosed k]
-~~~
+In this directory, [Monogenic.Places](Places.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Places.lean](Places.lean#L74) at line 74
+- $( V : \mathsf{HPlace} \thinspace k \thinspace F )$
 
-~~~lean
-theorem valuation_aeval_eq_one_of_eval_ne_zero₄ (V : HPlace k F) {θ : F} {c : k}
-~~~
+- $\lbrace c : k \rbrace$
+
+- $( \mathsf{hc} : c \ne 0 )$
+
+The conclusion is
+
+$$
+V . 1 . \mathsf{valuation} \thinspace ( \mathsf{algebraMap} \thinspace k \thinspace F \thinspace c ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem place_valuation_const_eq_one₁₃
+    (V : HPlace k F)
+    {c : k}
+    (hc : c ≠ 0) :
+    V.1.valuation (algebraMap k F c) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ResidueTheoremByTrace"]
+    m1["Places"]
+    m2["PowerIndependence"]
+    m3["LocalDerivation"]
+    m4["RiemannInequality"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[CurveStatements.ResidueTheoremByTrace](../../../CurvesGoodReduction/CurveStatements/ResidueTheoremByTrace.lean) · [Monogenic.Places](Places.lean) · [Monogenic.PowerIndependence](PowerIndependence.lean) · [TraceOfForms.LocalDerivation](../TraceOfForms/LocalDerivation.lean) · [RiemannRoch.RiemannInequality](../RiemannRoch/RiemannInequality.lean)
 
 ## Files here
 
@@ -58,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | TraceOfForms | 3 | [Monogenic/Main](Main.lean) → [TraceOfForms/LocalRegularity](../TraceOfForms/LocalRegularity.lean) |
 | RiemannRoch | 1 | [Monogenic/Places](Places.lean) → [RiemannRoch/RiemannInequality](../RiemannRoch/RiemannInequality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

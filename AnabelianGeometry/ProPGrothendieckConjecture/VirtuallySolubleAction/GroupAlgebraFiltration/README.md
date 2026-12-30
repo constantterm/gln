@@ -16,17 +16,42 @@ One exit from this directory is [Main](Main.lean), imported by [Part11/Lemmas/Pa
 
 [GroupAlgebraFiltration/Main](Main.lean) → [Lemmas/Part03](../../LemmasTwo/Part26/Part11/Lemmas/Part03.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L160) at line 160
+## Statement of `top_mul_le_and_mul_top_le`
 
-~~~lean
-theorem fn_of (wa : TruncatedGroupRingExists) (cl : ConjugateOfRationallyConjugate) (tg : TangentOfKeepsLine) (xp : TangentIntegration₂) : ProPGrothendieck.VirtuallySolubleAction.FiniteOrbitOfAllLayers …
-~~~
+In this subtree, [OneParameterConjugacy.Filtration](OneParameterConjugacy/Filtration.lean#L21) gives the following theorem. Section variables and instances remain in scope.
 
-From [SurfaceRelation/Main.lean](SurfaceRelation/Main.lean#L65) at line 65
+The conclusion is
 
-~~~lean
-theorem truncatedGroupRingExists_holds : TruncatedGroupRingExists := by
-~~~
+$$
+\top \cdot N \le N \land N \cdot \top \le N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem top_mul_le_and_mul_top_le :
+    ⊤ * N ≤ N ∧ N * ⊤ ≤ N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Deviation"]
+    m1["Filtration"]
+    m2["OneParameter<br/>Conjugacy.Main"]
+    m3["VirtuallySoluble<br/>Action.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[OneParameterConjugacy.Deviation](OneParameterConjugacy/Deviation.lean) · [OneParameterConjugacy.Filtration](OneParameterConjugacy/Filtration.lean) · [OneParameterConjugacy.Main](OneParameterConjugacy/Main.lean) · [VirtuallySolubleAction.Main](../Main.lean)
 
 ## Subdirectories
 
@@ -66,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InfiniteGeometricImage | 26 | [Congruence/Main](Congruence/Main.lean) → [InfiniteGeometricImage/Main](../../InfiniteGeometricImage/Main.lean) |
 | Main.lean | 5 | [Congruence/Main](Congruence/Main.lean) → [VirtuallySolubleAction/Main](../Main.lean) |
 | LemmasTwo | 1 | [GroupAlgebraFiltration/Main](Main.lean) → [Lemmas/Part03](../../LemmasTwo/Part26/Part11/Lemmas/Part03.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

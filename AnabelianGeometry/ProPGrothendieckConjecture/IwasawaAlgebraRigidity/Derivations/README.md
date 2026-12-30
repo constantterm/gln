@@ -16,11 +16,47 @@ One exit from this directory is [DerivationSubstitution](DerivationSubstitution.
 
 [Derivations/DerivationSubstitution](DerivationSubstitution.lean) → [Exponential/ExponentialUniqueness](../Exponential/ExponentialUniqueness.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DerivationSubstitution.lean](DerivationSubstitution.lean#L42) at line 42
+## Statement of `derivationSubst_d`
 
-~~~lean
-theorem mem_orthogonal_span_iff_dotProduct_eq_zero {r : ℕ} {a : Fin r → Fin n → ℚ_[p]} {b} : b ∈ pp (Submodule.span ℚ_[p] (Set.range a)) ↔ ∀ j, b ⬝ᵥ a j = 0 := by
-~~~
+In this directory, [Derivations.DerivationSubstitution](DerivationSubstitution.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( f : \mathbf{N1} \thinspace p \thinspace n )$
+
+Here $\mathbf{N1}$ denotes `MvPowerSeriesOverPadicSeries`, $\mathbf{N2}$ denotes `substitutionDerivation`.
+
+The conclusion is
+
+$$
+\mathsf{dS} \thinspace b \thinspace f = \mathbf{N2} \thinspace b \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem derivationSubst_d
+    (f : MvPowerSeriesOverPadicSeries p n) :
+    dS b f = substitutionDerivation b f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["DerivationSubstitution"]
+    m2["PowerSeriesStatements"]
+    m3["ExponentialUniqueness"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [Derivations.DerivationSubstitution](DerivationSubstitution.lean) · [IwasawaAlgebraRigidity.PowerSeriesStatements](../PowerSeriesStatements.lean) · [Exponential.ExponentialUniqueness](../Exponential/ExponentialUniqueness.lean)
 
 ## Files here
 
@@ -46,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Exponential | 1 | [Derivations/DerivationSubstitution](DerivationSubstitution.lean) → [Exponential/ExponentialUniqueness](../Exponential/ExponentialUniqueness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

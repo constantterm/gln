@@ -16,17 +16,47 @@ One exit from this directory is [QRDecomposition](QRDecomposition.lean), importe
 
 [PolynomialRepresentations/QRDecomposition](QRDecomposition.lean) → [ConvolutionFixedVector/UnitaryConjugation](../../RealGroups/ConvolutionFixedVector/UnitaryConjugation.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [QRDecomposition.lean](QRDecomposition.lean#L115) at line 115
+## Statement of `S_mul`
 
-~~~lean
-theorem poly_bdd {σ : Type} (P : MvPolynomial σ ℂ) :
-~~~
+In this directory, [PolynomialRepresentations.QRDecomposition](QRDecomposition.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L46) at line 46
+- $( x \thinspace y : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace \mathbb{C} )$
 
-~~~lean
-theorem ArtinGalois.Z.polLo_holds : ArtinGalois.Z.PolLo := by
-~~~
+The conclusion is
+
+$$
+S \thinspace ( x \cdot y ) \le S \thinspace x \cdot S \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem S_mul
+    (x y : Matrix (Fin N) (Fin N) ℂ) :
+    S (x * y) ≤ S x * S y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["QRDecomposition"]
+    m1["DiagonalWeightBounds"]
+    m2["UnitaryConjugation"]
+    m3["Admissibility"]
+    m4["ScalarsAndAdjugate"]
+    m0 --> m1
+    m0 --> m2
+    m2 --> m3
+    m1 --> m4
+```
+
+[PolynomialRepresentations.QRDecomposition](QRDecomposition.lean) · [PolynomialRepresentations.DiagonalWeightBounds](DiagonalWeightBounds.lean) · [ConvolutionFixedVector.UnitaryConjugation](../../RealGroups/ConvolutionFixedVector/UnitaryConjugation.lean) · [ConvolutionFixedVector.Admissibility](../../RealGroups/ConvolutionFixedVector/Admissibility.lean) · [PolynomialRepresentations.ScalarsAndAdjugate](ScalarsAndAdjugate.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [PolynomialRepresentations/Main](Main.lean) → [ZetaCocycle/Conclusion](../../Assembly/ZetaCocycle/Conclusion.lean) |
 | LFunctions | 1 | [PolynomialRepresentations/Main](Main.lean) → [ZetaIntegralUnfolding/LatticeSumBound](../../LFunctions/ZetaIntegralUnfolding/LatticeSumBound.lean) |
 | RealGroups | 1 | [PolynomialRepresentations/QRDecomposition](QRDecomposition.lean) → [ConvolutionFixedVector/UnitaryConjugation](../../RealGroups/ConvolutionFixedVector/UnitaryConjugation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

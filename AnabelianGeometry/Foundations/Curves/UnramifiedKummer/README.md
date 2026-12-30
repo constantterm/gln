@@ -16,17 +16,53 @@ One exit from this directory is [ValuationLemmas](ValuationLemmas.lean), importe
 
 [UnramifiedKummer/ValuationLemmas](ValuationLemmas.lean) → [KummerInertia/RamificationLemmas](../../Valuations/KummerInertia/RamificationLemmas.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ValuationLemmas.lean](ValuationLemmas.lean#L31) at line 31
+## Statement of `const_of_div_zero`
 
-~~~lean
-theorem exists_algebraMap_eq_of_pow_eq_one₃ (k E : Type) [Field k] [IsAlgClosed k] [Field E] [Algebra k E]
-~~~
+In this directory, [UnramifiedKummer.PicardTorsion](PicardTorsion.lean#L67) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Converse.lean](Converse.lean#L40) at line 40
+- $( \mathsf{hr} : \mathsf{Module} . \mathsf{finrank} \thinspace K \thinspace ( \mathsf{LSp} \thinspace ( 0 : \mathsf{HDiv} \thinspace K \thinspace F ) ) = 1 )$
 
-~~~lean
-theorem twS1Conv : TwS1Conv := by
-~~~
+- $\lbrace h : F \rbrace$
+
+- $( \mathsf{hh} : \mathsf{IsDivOf} \thinspace K \thinspace F \thinspace h \thinspace 0 )$
+
+The conclusion is
+
+$$
+\exists c : K , h = \mathsf{algebraMap} \thinspace K \thinspace F \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem const_of_div_zero
+    (hr : Module.finrank K (LSp (0 : HDiv K F)) = 1)
+    {h : F}
+    (hh : IsDivOf K F h 0) :
+    ∃ c : K, h = algebraMap K F c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BasicProperties"]
+    m1["PicardTorsion"]
+    m2["DegreeZeroClasses"]
+    m3["Defs"]
+    m4["PicardTorsionCount"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Curves.BasicProperties](../../CurvesGoodReduction/Curves/BasicProperties.lean) · [UnramifiedKummer.PicardTorsion](PicardTorsion.lean) · [DivisorClasses.DegreeZeroClasses](../../FinitenessOfRationalPoints/DivisorClasses/DegreeZeroClasses.lean) · [GenericTower.Defs](../../FundamentalGroups/GenericTower/Defs.lean) · [UnramifiedCharacters.PicardTorsionCount](../UnramifiedCharacters/PicardTorsionCount.lean)
 
 ## Files here
 
@@ -64,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | UnramifiedCharacters | 2 | [UnramifiedKummer/CharacterUniqueness](CharacterUniqueness.lean) → [UnramifiedCharacters/PicardTorsionCount](../UnramifiedCharacters/PicardTorsionCount.lean) |
 | FundamentalGroups | 1 | [UnramifiedKummer/CharacterKernel](CharacterKernel.lean) → [UniformiserRoot/PositiveGenus](../../FundamentalGroups/UniformiserRoot/PositiveGenus.lean) |
 | Valuations | 1 | [UnramifiedKummer/ValuationLemmas](ValuationLemmas.lean) → [KummerInertia/RamificationLemmas](../../Valuations/KummerInertia/RamificationLemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

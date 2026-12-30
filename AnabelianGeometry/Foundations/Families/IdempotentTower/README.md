@@ -16,17 +16,52 @@ One exit from this directory is [RestrictedOperator](RestrictedOperator.lean), i
 
 [IdempotentTower/RestrictedOperator](RestrictedOperator.lean) → [WordOperators/FixedFromValuationBound](../../Assembly/WordOperators/FixedFromValuationBound.lean) → … 21 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RestrictedOperator.lean](RestrictedOperator.lean#L73) at line 73
+## Statement of `ph_append_eq_mul₂`
 
-~~~lean
-theorem s0_holds : PadicSections.G.IdempotentCornerMaps.S0 := by
-~~~
+In this directory, [IdempotentTower.RestrictedOperator](RestrictedOperator.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CompatibleBases.lean](CompatibleBases.lean#L14) at line 14
+- $( X : \mathsf{Model} \thinspace W \thinspace p \thinspace \mathsf{Sg} )$
 
-~~~lean
-theorem s1_holds : PadicSections.G.IdempotentCornerMaps.S1 := by
-~~~
+- $( \mathsf{hA} : X . \mathbf{N1} )$
+
+Here $\mathbf{N1}$ denotes `IsNonemptyWordModel`.
+
+The conclusion is
+
+$$
+\forall \kappa \thinspace u \thinspace v , \mathsf{ph} \thinspace X \thinspace \mathsf{hA} \thinspace \kappa \thinspace ( u + + v ) = \mathsf{ph} \thinspace X \thinspace \mathsf{hA} \thinspace \kappa \thinspace v \cdot \mathsf{ph} \thinspace X \thinspace \mathsf{hA} \thinspace \kappa \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ph_append_eq_mul₂
+    (X : Model W p Sg)
+    (hA : X.IsNonemptyWordModel) :
+    ∀ κ u v, ph X hA κ (u ++ v) = ph X hA κ v * ph X hA κ u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FactorialPowers"]
+    m1["RestrictedOperator"]
+    m2["PeriodicPowers"]
+    m3["EndomorphismFamilies"]
+    m4["FixedFromValuationBound"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[IdempotentTower.FactorialPowers](FactorialPowers.lean) · [IdempotentTower.RestrictedOperator](RestrictedOperator.lean) · [IdempotentTower.PeriodicPowers](PeriodicPowers.lean) · [FrobeniusModels.EndomorphismFamilies](../../Algebra/FrobeniusModels/EndomorphismFamilies.lean) · [WordOperators.FixedFromValuationBound](../../Assembly/WordOperators/FixedFromValuationBound.lean)
 
 ## Files here
 
@@ -67,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [IdempotentTower/RestrictedOperator](RestrictedOperator.lean) → [WordOperators/FixedFromValuationBound](../../Assembly/WordOperators/FixedFromValuationBound.lean) |
 | Combinatorics | 1 | [IdempotentTower/CompatibleBases](CompatibleBases.lean) → [CutWords/OneStreamBlock](../../Combinatorics/CutWords/OneStreamBlock.lean) |
 | LinearAlgebra | 1 | [IdempotentTower/CompatibleBases](CompatibleBases.lean) → [WordOperators/IdempotentBasis](../../LinearAlgebra/WordOperators/IdempotentBasis.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

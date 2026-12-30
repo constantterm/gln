@@ -16,17 +16,47 @@ One exit from this directory is [Hartogs](Hartogs.lean), imported by [TheoremOfT
 
 [CommutingEquations/Hartogs](Hartogs.lean) → [Disc/Profiles](../Disc/Profiles.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Hartogs.lean](Hartogs.lean#L163) at line 163
+## Statement of `weightedPow_anti`
 
-~~~lean
-theorem square (n S₀ : ℕ) : ∃ t B, 6 ≤ t ∧ ∀ {R G : Type} [CommMonoid R] [Stage R] [Group G] [Fintype G] {A : Finset G} {X Z U V : G → R}
-~~~
+In this directory, [CommutingEquations.Basic](Basic.lean#L141) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Length.lean](Length.lean#L115) at line 115
+- $( l : a \le c )$
 
-~~~lean
-theorem cl_eq_sum_lead (p : pw Z V 1 l ≤ T) (o : l ≤ K) : cl T = ∑ b ∈ range K, ∑ j ∈ range (l - b), cl (lead T Z V j b) := by
-~~~
+The conclusion is
+
+$$
+\mathsf{pw} \thinspace f \thinspace w \thinspace i \thinspace c \le \mathsf{pw} \thinspace f \thinspace w \thinspace i \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem weightedPow_anti
+    (l : a ≤ c) :
+    pw f w i c ≤ pw f w i a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Gauge"]
+    m1["Basic"]
+    m2["GaussSchwarz"]
+    m3["GaugeConstruction"]
+    m4["Length"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Length.Gauge](../../Length/Gauge.lean) · [CommutingEquations.Basic](Basic.lean) · [CommutingEquations.GaussSchwarz](GaussSchwarz.lean) · [Length.GaugeConstruction](../../Length/GaugeConstruction.lean) · [CommutingEquations.Length](Length.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Disc | 1 | [CommutingEquations/Hartogs](Hartogs.lean) → [Disc/Profiles](../Disc/Profiles.lean) |
 | PowerSeries | 1 | [CommutingEquations/Length](Length.lean) → [PowerSeries/CommutingFamily](../PowerSeries/CommutingFamily.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

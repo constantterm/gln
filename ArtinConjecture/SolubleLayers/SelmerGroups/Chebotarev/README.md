@@ -16,17 +16,45 @@ One exit from this directory is [OpenSubgroups](OpenSubgroups.lean), imported by
 
 [Chebotarev/OpenSubgroups](OpenSubgroups.lean) → [ClassicalTheorems/Anticyclotomic](../../ClassicalTheorems/Anticyclotomic.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OpenSubgroups.lean](OpenSubgroups.lean#L6) at line 6
+## Statement of `exists_le`
 
-~~~lean
-theorem chebotarev {U : Subgroup GQ} (hU : IsOpen (U : Set GQ)) (g : GQ) (n : ℕ) :
-~~~
+In this directory, [Chebotarev.Transfer](Transfer.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CyclotomicFields.lean](CyclotomicFields.lean#L144) at line 144
+- $( K : \mathsf{LimitField} \thinspace p )$
 
-~~~lean
-theorem exists_inert (v : QPlace) (n : ℕ) : ∃ U : Subgroup GQ, U.Normal ∧ IsOpen (U : Set GQ) ∧
-~~~
+The conclusion is
+
+$$
+\exists M : \mathsf{GaloisSeq} \thinspace p , M . \mathsf{field} \le K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_le
+    (K : LimitField p) :
+    ∃ M : GaloisSeq p, M.field ≤ K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenSubgroups"]
+    m1["Transfer"]
+    m2["Places"]
+    m3["LocalGroups"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Chebotarev.OpenSubgroups](OpenSubgroups.lean) · [Chebotarev.Transfer](Transfer.lean) · [LimitFields.Places](../LimitFields/Places.lean) · [Chebotarev.LocalGroups](LocalGroups.lean)
 
 ## Files here
 
@@ -64,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFieldsProofs | 6 | [Chebotarev/CyclotomicFields](CyclotomicFields.lean) → [TwistingCharacter/ResidueField](../../../AllFieldsProofs/AdelicLevels/TwistingCharacter/ResidueField.lean) |
 | LimitFields | 3 | [Chebotarev/Global](Global.lean) → [LimitFields/Main](../LimitFields/Main.lean) |
 | AllFields | 2 | [Chebotarev/CyclotomicFields](CyclotomicFields.lean) → [Automorphy/GroundFieldCharacters](../../../AllFields/EveryField/Automorphy/GroundFieldCharacters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,72 @@ One exit from this directory is [Hypotheses](Hypotheses.lean), imported by [Line
 
 [Spherical/Hypotheses](Hypotheses.lean) → [Assembly/LevelComparison](../../Assembly/LevelComparison.lean) → … 12 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Hypotheses.lean](Hypotheses.lean#L17) at line 17
+## Statement of `isEuler`
 
-~~~lean
-theorem Partner.canHyp_type : RkBd ∧ ComplexGaloisHeckeProperty ∧ H0_hmul ∧ ComplexHeckeOneProperty ∧ ComplexGaloisSubgroupProperty ∧ ComplexGaloisMulProperty ∧ H0_form ∧ H0_sign ∧ ComplexLevelZeroPrope…
-~~~
+In this directory, [Spherical.EulerPolynomial](EulerPolynomial.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EulerPolynomial.lean](EulerPolynomial.lean#L26) at line 26
+- $\lbrace \Delta : \mathsf{Main} . \mathsf{Data} \thinspace J \rbrace$
 
-~~~lean
-theorem isEuler {Δ : Main.Data J} {G : Main.Ground Δ c} {B : L.Base J.p} {v : QPlace} (hF : Main.FamilyTheorems) (hB : B.toZ.Fits) (hv : v.char = J.p)
-~~~
+- $\lbrace G : \mathsf{Main} . \mathsf{Ground} \thinspace \Delta \thinspace c \rbrace$
+
+- $\lbrace B : L . \mathsf{Base} \thinspace J . p \rbrace$
+
+- $\lbrace v : \mathsf{QPlace} \rbrace$
+
+- $( \mathsf{hF} : \mathsf{Main} . \mathsf{FamilyTheorems} )$
+
+- $( \mathsf{hB} : B . \mathsf{toZ} . \mathsf{Fits} )$
+
+- $( \mathsf{hv} : v . \mathsf{char} = J . p )$
+
+- $( h : \neg L . \mathbf{N1} . \mathsf{IsHida} \thinspace G \thinspace v )$
+
+Here $\mathbf{N1}$ denotes `PatchedFamilies`.
+
+The conclusion is
+
+$$
+\exists k \thinspace P , L . \mathbf{N1} . \mathsf{IsEuler} \thinspace G \thinspace B \thinspace v \thinspace k \thinspace P \land P . \mathsf{natDegree} = J . p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isEuler
+    {Δ : Main.Data J}
+    {G : Main.Ground Δ c}
+    {B : L.Base J.p}
+    {v : QPlace}
+    (hF : Main.FamilyTheorems)
+    (hB : B.toZ.Fits)
+    (hv : v.char = J.p)
+    (h : ¬ L.PatchedFamilies.IsHida G v) :
+    ∃ k P, L.PatchedFamilies.IsEuler G B v k P ∧ P.natDegree = J.p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["EulerPolynomial"]
+    m2["FamilyProperties"]
+    m3["EulerPolynomials"]
+    m4["PatchedLimits"]
+    m5["SphericalEulerFactor"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Spherical.Main](Main.lean) · [Spherical.EulerPolynomial](EulerPolynomial.lean) · [Assembly.FamilyProperties](../../Assembly/FamilyProperties.lean) · [Spherical.EulerPolynomials](../../../../LinearMethod/PatchedFamilies/Spherical/EulerPolynomials.lean) · [Germs.PatchedLimits](../../Multivectors/Germs/PatchedLimits.lean) · [SphericalEigenvalues.SphericalEulerFactor](../SphericalEulerFactor.lean)
 
 ## Files here
 
@@ -58,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [Spherical/Hypotheses](Hypotheses.lean) → [Assembly/LevelComparison](../../Assembly/LevelComparison.lean) |
 | Multivectors | 1 | [Spherical/EulerPolynomial](EulerPolynomial.lean) → [Germs/PatchedLimits](../../Multivectors/Germs/PatchedLimits.lean) |
 | SphericalEulerFactor.lean | 1 | [Spherical/EulerPolynomial](EulerPolynomial.lean) → [SphericalEigenvalues/SphericalEulerFactor](../SphericalEulerFactor.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

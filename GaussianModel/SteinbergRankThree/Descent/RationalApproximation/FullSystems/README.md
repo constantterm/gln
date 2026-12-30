@@ -16,17 +16,46 @@ One exit from this directory is [Lemmas](Lemmas.lean), imported by [RationalAppr
 
 [FullSystems/Lemmas](Lemmas.lean) → [Pieces/Main](../Pieces/Main.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Lemmas.lean](Lemmas.lean#L36) at line 36
+## Statement of `rank_le`
 
-~~~lean
-theorem BoxLike.colon (z : BoxLike 𝓕 Z) (x : 𝓕.Over X) (y : 𝓕.Rational Y) (sub : ∀ᶠ n in 𝓕.𝒰, (X n * Y n).IsSub (𝓕.const n) (Z n))
-~~~
+In a related module on the import path, [Noether.Intersection](../Noether/Intersection.lean#L12) gives the following theorem. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L119) at line 119
+The conclusion is
 
-~~~lean
-theorem Full.hull_le_of_vol {f : (Fin 2 → ℝ) → ℝ} (x : 𝓕.Rational X) (c : Continuous f) (e : f 0 = v) (v0 : 0 ≤ v)
-~~~
+$$
+W . \mathsf{rank} + S_{0} . \mathsf{rank} \le S_{1} . \mathsf{rank} + S_{2} . \mathsf{rank}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rank_le :
+    W.rank + S₀.rank ≤ S₁.rank + S₂.rank
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["Intersection"]
+    m2["ExactCuts"]
+    m3["Main"]
+    m4["FrameIndependence"]
+    m5["Ingleton"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m4 --> m1
+    m5 --> m1
+```
+
+[FullSystems.Lemmas](Lemmas.lean) · [Noether.Intersection](../Noether/Intersection.lean) · [FullSystems.ExactCuts](ExactCuts.lean) · [Pieces.Main](../Pieces/Main.lean) · [GeneralSubspaces.FrameIndependence](../../../../RankTwo/TameSystems/GeneralSubspaces/FrameIndependence.lean) · [Noether.Ingleton](../Noether/Ingleton.lean)
 
 ## Files here
 
@@ -57,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Noether | 1 | [FullSystems/Lemmas](Lemmas.lean) → [Noether/Intersection](../Noether/Intersection.lean) |
 | Pieces | 1 | [FullSystems/Lemmas](Lemmas.lean) → [Pieces/Main](../Pieces/Main.lean) |
 | Twist | 1 | [FullSystems/Basic](Basic.lean) → [Twist/Evenness](../Twist/Evenness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

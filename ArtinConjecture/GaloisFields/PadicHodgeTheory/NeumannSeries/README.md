@@ -16,17 +16,57 @@ One exit from this directory is [Gluing](Gluing.lean), imported by [AutomorphicF
 
 [NeumannSeries/Gluing](Gluing.lean) → [TwistFamilies/BoundaryValueHypotheses](../../../SolubleLayers/AutomorphicForms/TwistFamilies/BoundaryValueHypotheses.lean) → … 23 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Gluing.lean](Gluing.lean#L5) at line 5
+## Statement of `congH_zero_iff_divW`
 
-~~~lean
-theorem ArtinGalois.CyclotomicTiltDescent.glue178_holds : ArtinGalois.CyclotomicTiltDescent.Glue178 := by
-~~~
+In this directory, [NeumannSeries.SeriesOrders](SeriesOrders.lean#L82) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SeriesOrders.lean](SeriesOrders.lean#L116) at line 116
+- $\lbrace z : \mathsf{Fl} \thinspace p \rbrace$
 
-~~~lean
-theorem actH_zero (z : Fl p) (c : ℕ) (g : Γ p) : twistedTruncatedAction z c g 0 = 0 := by
-~~~
+- $\lbrace c : \mathbb{N} \rbrace$
+
+- $\lbrace f : \mathbb{Z} \to \mathsf{Fl} \thinspace p \rbrace$
+
+Here $\mathbf{N1}$ denotes `CongrModVarpiPow`, $\mathbf{N2}$ denotes `VarpiPowDvdCoeff`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace z \thinspace c \thinspace f \thinspace 0 \leftrightarrow \mathbf{N2} \thinspace z \thinspace c \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem congH_zero_iff_divW
+    {z : Fl p}
+    {c : ℕ}
+    {f : ℤ → Fl p} :
+    CongrModVarpiPow z c f 0 ↔ VarpiPowDvdCoeff z c f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Truncation"]
+    m1["SeriesOrders"]
+    m2["CyclotomicKernelAction"]
+    m3["Iteration"]
+    m4["ThetaExpansion"]
+    m5["LeftInverse"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CircleDescent.Truncation](../CircleDescent/Truncation.lean) · [NeumannSeries.SeriesOrders](SeriesOrders.lean) · [CyclotomicDescent.CyclotomicKernelAction](../CyclotomicDescent/CyclotomicKernelAction.lean) · [FrobeniusAnnulus.Iteration](../FrobeniusAnnulus/Iteration.lean) · [NeumannSeries.ThetaExpansion](ThetaExpansion.lean) · [AdicCompletion.LeftInverse](../../Algebra/AdicCompletion/LeftInverse.lean)
 
 ## Files here
 
@@ -61,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CoefficientLifting | 1 | [NeumannSeries/Iteration](Iteration.lean) → [CoefficientLifting/LinearCombination](../CoefficientLifting/LinearCombination.lean) |
 | CyclotomicDescent | 1 | [NeumannSeries/ThetaExpansion](ThetaExpansion.lean) → [CyclotomicDescent/TwistedActionIdentity](../CyclotomicDescent/TwistedActionIdentity.lean) |
 | SolubleLayers | 1 | [NeumannSeries/Gluing](Gluing.lean) → [TwistFamilies/BoundaryValueHypotheses](../../../SolubleLayers/AutomorphicForms/TwistFamilies/BoundaryValueHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

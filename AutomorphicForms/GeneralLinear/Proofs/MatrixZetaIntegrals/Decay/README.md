@@ -16,17 +16,58 @@ One exit from this directory is [Nonnegativity](Nonnegativity.lean), imported by
 
 [Decay/Nonnegativity](Nonnegativity.lean) → [TestFunctions/AdelicPhase](../../LocalZetaFunction/TestFunctions/AdelicPhase.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Nonnegativity.lean](Nonnegativity.lean#L31) at line 31
+## Statement of `vec_pair`
 
-~~~lean
-theorem zero_le_decayFunction (P : ℕ) (M : (Ad k)ˣ) (x : Ad k) : 0 ≤ gz P M x := by
-~~~
+In this directory, [Decay.ProductDecay](ProductDecay.lean#L101) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProductDecay.lean](ProductDecay.lean#L101) at line 101
+- $\lbrace R : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem vec_pair {R : Type} {n : ℕ} (x : Matrix (Fin n) (Fin n) R) (i j : Fin n) : MatrixZetaIntegrals.vec x (finProdFinEquiv (i, j)) = x i j := by
-~~~
+- $\lbrace n : \mathbb{N} \rbrace$
+
+- $( x : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace R )$
+
+- $( i \thinspace j : \mathsf{Fin} \thinspace n )$
+
+Here $\mathbf{N1}$ denotes `MatrixZetaIntegrals`, $\mathbf{N2}$ denotes `finProdFinEquiv`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathsf{vec} \thinspace x \thinspace ( \mathbf{N2} \thinspace ( i , j ) ) = x \thinspace i \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem vec_pair
+    {R : Type}
+    {n : ℕ}
+    (x : Matrix (Fin n) (Fin n) R)
+    (i j : Fin n) :
+    MatrixZetaIntegrals.vec x (finProdFinEquiv (i, j)) = x i j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["ProductDecay"]
+    m2["Nonnegativity"]
+    m3["EulerProduct"]
+    m4["AdelicPhase"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[MatrixZetaIntegrals.Statement](../../../MatrixZetaIntegrals/Statement.lean) · [Decay.ProductDecay](ProductDecay.lean) · [Decay.Nonnegativity](Nonnegativity.lean) · [MatrixZetaIntegrals.EulerProduct](../EulerProduct.lean) · [TestFunctions.AdelicPhase](../../LocalZetaFunction/TestFunctions/AdelicPhase.lean)
 
 ## Files here
 
@@ -52,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LocalZetaFunction | 1 | [Decay/Nonnegativity](Nonnegativity.lean) → [TestFunctions/AdelicPhase](../../LocalZetaFunction/TestFunctions/AdelicPhase.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

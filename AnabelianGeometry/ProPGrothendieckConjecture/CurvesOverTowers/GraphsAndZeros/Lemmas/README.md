@@ -16,17 +16,47 @@ One exit from this directory is [Part02](Part02.lean), imported by [CurvesOverTo
 
 [Lemmas/Part02](Part02.lean) → [MainTheorems/GeometricRank](../../MainTheorems/GeometricRank.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part02.lean](Part02.lean#L57) at line 57
+## Statement of `lemmas_lemma3`
 
-~~~lean
-theorem graphInertiaZeroProperty_of (sh : GraphClassPullbackUnique) (lm : SimpleZerosLiftsValues) (vn : ValuesAndVerticesAtZero) (un : UpperHalfVerticesAnyOrder) : GraphInertiaZeroProperty := by
-~~~
+In this directory, [Lemmas.Part03](Part03.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part03.lean](Part03.lean#L165) at line 165
+- $( c : \neg X . \mathsf{IsAffineCurve} )$
 
-~~~lean
-theorem wh_of (tu : OntoGraphConjugateSmallRank) : CompleteSourceHomTheorem := fun _ _ _ X Y _ p2 x y cy af rk og =>
-~~~
+The conclusion is
+
+$$
+\exists A_{0} , \mathsf{tbM} \thinspace n \thinspace X \thinspace A_{0} \thinspace \omega \thinspace \iota \land A_{0} . C = \varnothing
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lemmas_lemma3
+    (c : ¬ X.IsAffineCurve) :
+    ∃ A₀, tbM n X A₀ ω ι ∧ A₀.C = ∅
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["Part03"]
+    m2["OrbitOfCusps"]
+    m3["Graphs"]
+    m4["GeometricRank"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Lemmas.Part01](Part01.lean) · [Lemmas.Part03](Part03.lean) · [PadicSeriesOnSheets.OrbitOfCusps](../../PadicSeriesOnSheets/OrbitOfCusps.lean) · [Statements.Graphs](../../Statements/Graphs.lean) · [MainTheorems.GeometricRank](../../MainTheorems/GeometricRank.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MainTheorems | 2 | [Lemmas/Part02](Part02.lean) → [MainTheorems/GeometricRank](../../MainTheorems/GeometricRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

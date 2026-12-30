@@ -16,17 +16,52 @@ One exit from this directory is [CuspFormCompleteness](CuspFormCompleteness.lean
 
 [ConverseTheoremPreliminaries/CuspFormCompleteness](CuspFormCompleteness.lean) → [SpectralTheory/RealScalarSlab](../Proofs/ConverseTheoremPreliminaries/SpectralTheory/RealScalarSlab.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [CuspFormCompleteness.lean](CuspFormCompleteness.lean#L14) at line 14
+## Statement of `loc_ne`
 
-~~~lean
-structure Ker (M : (Ad k)ˣ) (α : G k m → ℝ) : Prop where
-~~~
+In a related module on the import path, [SupercuspidalType.LocalWhittakerFunction](../Proofs/ConverseTheoremPreliminaries/SupercuspidalType/LocalWhittakerFunction.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SimpleSupercuspidalTypes.lean](SimpleSupercuspidalTypes.lean#L16) at line 16
+- $\lbrace g : H \rbrace$
 
-~~~lean
-structure SimpleSupercuspidalTypeProps (J : Subgroup (GL (Fin m) (v.adicCompletion k))) (χ : GL (Fin m) (v.adicCompletion k) → ℂ)
-~~~
+- $( h : \mathsf{loc} \thinspace N \thinspace J \thinspace \psi \thinspace \chi \thinspace g \ne 0 )$
+
+The conclusion is
+
+$$
+\exists y \thinspace j , y \in N \land j \in J \land g = y \cdot j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem loc_ne
+    {g : H}
+    (h : loc N J ψ χ g ≠ 0) :
+    ∃ y j, y ∈ N ∧ j ∈ J ∧ g = y * j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SimpleSupercuspidalTypes"]
+    m1["LocalWhittakerFunction"]
+    m2["Defs"]
+    m3["TwistsAnd<br/>Conjugates.Statement"]
+    m4["Mirabolic<br/>Expansion.Statement"]
+    m5["UnfoldingMellinInversion"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[ConverseTheoremPreliminaries.SimpleSupercuspidalTypes](SimpleSupercuspidalTypes.lean) · [SupercuspidalType.LocalWhittakerFunction](../Proofs/ConverseTheoremPreliminaries/SupercuspidalType/LocalWhittakerFunction.lean) · [ConverseTheoremPreliminaries.Defs](Defs.lean) · [TwistsAndConjugates.Statement](../TwistsAndConjugates/Statement.lean) · [MirabolicExpansion.Statement](../MirabolicExpansion/Statement.lean) · [ConverseTheoremPreliminaries.UnfoldingMellinInversion](UnfoldingMellinInversion.lean)
 
 ## Files here
 
@@ -67,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GodementJacquet | 6 | [ConverseTheoremPreliminaries/IdeleClassCharacters](IdeleClassCharacters.lean) → [GodementJacquet/RankinSelbergConvergence](../GodementJacquet/RankinSelbergConvergence.lean) |
 | KernelsHeckeCharacters | 1 | [ConverseTheoremPreliminaries/CuspFormCompleteness](CuspFormCompleteness.lean) → [KernelsHeckeCharacters/SmoothingKernels](../KernelsHeckeCharacters/SmoothingKernels.lean) |
 | UnramifiedPlaces | 1 | [ConverseTheoremPreliminaries/Defs](Defs.lean) → [HeckeOperators/BlockEstimates](../../UnramifiedPlaces/Rigidity/HeckeOperators/BlockEstimates.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

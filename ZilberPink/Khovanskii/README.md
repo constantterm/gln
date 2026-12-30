@@ -16,17 +16,50 @@ One exit from this directory is [PfaffianCalculus/FunctionSpaces](PfaffianCalcul
 
 [PfaffianCalculus/FunctionSpaces](PfaffianCalculus/FunctionSpaces.lean) → [PointCount/Count](../SiegelEffective/PointCount/Count.lean) → … 6 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [PfaffianCalculus/FunctionSpaces.lean](PfaffianCalculus/FunctionSpaces.lean#L97) at line 97
+## Statement of `exists_eval_ne`
 
-~~~lean
-theorem alg_holds : PfaffianCalculusFacts := by
-~~~
+In this directory, [Khovanskii.Count](Count.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L36) at line 36
+- $\lbrace G : \mathsf{MvPolynomial} \thinspace \iota \thinspace \mathbb{R} \rbrace$
 
-~~~lean
-theorem khovanskii_bound_and_counts : KhovanskiiBound.KhovanskiiPfaffianBound ∧ KhovanskiiBound.PilaWilkieHabeggerPilaCount ∧ KhovanskiiBound.ClassCountBound := KhovanskiiBound.khovanskii_pilaWilkie_cla…
-~~~
+- $( h : G \ne 0 )$
+
+The conclusion is
+
+$$
+\exists y , \mathsf{eval} \thinspace y \thinspace G \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eval_ne
+    {G : MvPolynomial ι ℝ}
+    (h : G ≠ 0) :
+    ∃ y, eval y G ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IndexedPointStatements"]
+    m1["Count"]
+    m2["Main"]
+    m3["ModularChains"]
+    m4["Chains"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Khovanskii.IndexedPointStatements](IndexedPointStatements.lean) · [Khovanskii.Count](Count.lean) · [Khovanskii.Main](Main.lean) · [Khovanskii.ModularChains](../ModularCurvesEffective/Khovanskii/ModularChains.lean) · [RegularZeros.Chains](../SiegelEffective/RegularZeros/Chains.lean)
 
 ## Subdirectories
 
@@ -60,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SiegelEffective | 4 | [Khovanskii/Main](Main.lean) → [RegularZeros/Chains](../SiegelEffective/RegularZeros/Chains.lean) |
 | ModularCurvesEffective | 1 | [Khovanskii/IndexedPointStatements](IndexedPointStatements.lean) → [Khovanskii/ModularChains](../ModularCurvesEffective/Khovanskii/ModularChains.lean) |
 | ModularEffective | 1 | [Khovanskii/Main](Main.lean) → [Assembly/Reduction](../ModularEffective/Assembly/Reduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

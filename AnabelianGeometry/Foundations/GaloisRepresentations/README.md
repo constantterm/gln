@@ -16,17 +16,47 @@ One exit from this directory is [Weights/Part06](Weights/Part06.lean), imported 
 
 [Weights/Part06](Weights/Part06.lean) → [Assembly/Lemmas](../../ProPGrothendieckConjecture/MarkedExtensions/Assembly/Lemmas.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Weights/Part06.lean](Weights/Part06.lean#L23) at line 23
+## Statement of `geoEq_iff_character_eq`
 
-~~~lean
-theorem completeLFunctionSymmetry_of_traceFormula : ProductFormulaTraceTheory.LFunctionRationality → ProductFormulaTraceTheory.LFunctionDuality → ProductFormulaTraceTheory.E1 → K0 → LocalEigenvaluesNorm…
-~~~
+In this subtree, [Descent.GeometricSubgroup](Descent/GeometricSubgroup.lean#L69) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EquivariantCorrespondence/CommonExtension.lean](EquivariantCorrespondence/CommonExtension.lean#L7) at line 7
+- $( R \thinspace R^{\prime} : \mathsf{Sys} \thinspace C \thinspace l \thinspace S )$
 
-~~~lean
-theorem exists_common_extension_field {l : ℕ} [Fact l.Prime] (k₀ : FinitePadicSubfield l) {n : ℕ} (ks : Fin n → FinitePadicSubfield l) :
-~~~
+The conclusion is
+
+$$
+R . \mathsf{GeoEq} \thinspace R^{\prime} \leftrightarrow \mathsf{chi} \thinspace h \thinspace R = \mathsf{chi} \thinspace h \thinspace R^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem geoEq_iff_character_eq
+    (R R' : Sys C l S) :
+    R.GeoEq R' ↔ chi h R = chi h R'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ArtinSchreier"]
+    m1["GeometricSubgroup"]
+    m2["GeometricTransitivity"]
+    m3["NonprimitivePoints"]
+    m4["SimpleSystem"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[BigMonodromy.ArtinSchreier](BigMonodromy/ArtinSchreier.lean) · [Descent.GeometricSubgroup](Descent/GeometricSubgroup.lean) · [Chebotarev.GeometricTransitivity](Chebotarev/GeometricTransitivity.lean) · [Chebotarev.NonprimitivePoints](Chebotarev/NonprimitivePoints.lean) · [Descent.SimpleSystem](Descent/SimpleSystem.lean)
 
 ## Subdirectories
 
@@ -121,5 +151,3 @@ theorem exists_common_extension_field {l : ℕ} [Fact l.Prime] (k₀ : FinitePad
 | LFunctions | 39 | [Chebotarev/Main02](Chebotarev/Main02.lean) → [LocalGammaFactor/Main](../LFunctions/LocalGammaFactor/Main.lean) |
 | FundamentalGroups | 38 | [CyclotomicCharacter/Defs](CyclotomicCharacter/Defs.lean) → [FrobeniusCocycles/UnramifiedSection](../FundamentalGroups/FrobeniusCocycles/UnramifiedSection.lean) |
 | Curves | 37 | [CorrespondenceLevels/IntegerMultiples](CorrespondenceLevels/IntegerMultiples.lean) → [PicardFrobeniusEigenpart/InfinitelyManyValues](../Curves/PicardFrobeniusEigenpart/InfinitelyManyValues.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

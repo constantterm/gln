@@ -16,17 +16,59 @@ One exit from this directory is [RestrictionToLines](RestrictionToLines.lean), i
 
 [Regularity/RestrictionToLines](RestrictionToLines.lean) → [IntegralFunctions/Extension](../Extension.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RestrictionToLines.lean](RestrictionToLines.lean#L392) at line 392
+## Statement of `mem_localisedFunctionSubalgebra`
 
-~~~lean
-theorem exists_polynomial_eq_of_continuous_root (d : ℕ) (q : Fin d → ℂ[X]) (M : ℕ) (hM : ∀ j, (q j).natDegree ≤ M)
-~~~
+In a related module on the import path, [CharacteristicPolynomial.CramerIdentity](../CharacteristicPolynomial/CramerIdentity.lean#L91) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L11) at line 11
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem regular {n : ℕ} (h : MvPolynomial (Fin n) ℂ) (hh : h ≠ 0) (c : NonvanishingLocus₃ h → ℂ) (hc : Continuous c)
-~~~
+- $( h : \mathsf{MvPolynomial} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace \mathbb{C} )$
+
+$$
+( c : \mathbf{N1}_{3} \thinspace h \to \mathbb{C} )
+$$
+
+Here $\mathbf{N1}$ denotes `NonvanishingLocus`, $\mathbf{N2}$ denotes `localisedFunctionSubalgebra`, $\mathbf{N3}$ denotes `LocalizationAwayFunctions`.
+
+The conclusion is
+
+$$
+c \in \mathbf{N2} \thinspace h \leftrightarrow c \in \mathbf{N3} \thinspace h
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_localisedFunctionSubalgebra
+    {n : ℕ}
+    (h : MvPolynomial (Fin n) ℂ)
+    (c : NonvanishingLocus₃ h → ℂ) :
+    c ∈ localisedFunctionSubalgebra h ↔ c ∈ LocalizationAwayFunctions h
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Regularity.Main"]
+    m1["CramerIdentity"]
+    m2["RestrictionToLines"]
+    m3["IntegralFunctionRing"]
+    m4["Characteristic<br/>Polynomial.Main"]
+    m5["ArtinRees"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m1 --> m4
+    m1 --> m5
+```
+
+[Regularity.Main](Main.lean) · [CharacteristicPolynomial.CramerIdentity](../CharacteristicPolynomial/CramerIdentity.lean) · [Regularity.RestrictionToLines](RestrictionToLines.lean) · [RiemannExistence.IntegralFunctionRing](../../IntegralFunctionRing.lean) · [CharacteristicPolynomial.Main](../CharacteristicPolynomial/Main.lean) · [Completion.ArtinRees](../Completion/ArtinRees.lean)
 
 ## Files here
 
@@ -55,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Completion | 1 | [Regularity/RestrictionToLines](RestrictionToLines.lean) → [Completion/TaylorLemmas](../Completion/TaylorLemmas.lean) |
 | Division | 1 | [Regularity/RestrictionToLines](RestrictionToLines.lean) → [Division/Lemmas](../Division/Lemmas.lean) |
 | Extension.lean | 1 | [Regularity/RestrictionToLines](RestrictionToLines.lean) → [IntegralFunctions/Extension](../Extension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

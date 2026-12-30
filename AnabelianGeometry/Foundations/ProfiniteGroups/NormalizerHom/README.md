@@ -16,17 +16,66 @@ One exit from this directory is [Statement](Statement.lean), imported by [Profin
 
 [NormalizerHom/Statement](Statement.lean) → [ClosedRelations/ProRElements](../ClosedRelations/ProRElements.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L19) at line 19
+## Statement of `deg_one`
 
-~~~lean
-theorem existsDegreeCompatibleHom_of_degreeCompCongrModuli (l : ℕ) (hl : l.Prime) (ab : ℕ → ℕ+)
-~~~
+In this directory, [NormalizerHom.FiniteOpenNormalOvergroups](FiniteOpenNormalOvergroups.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InverseLimit.lean](InverseLimit.lean#L17) at line 17
+- $\lbrace X : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem normalizerFiniteLevelsOfHom_holds : NormalizerFiniteLevelsOfHom := by
-~~~
+- $[ \mathsf{Group} \thinspace X ]$
+
+- $[ \mathbf{N1} \thinspace X ]$
+
+- $\lbrace \mathsf{deg} : X \to \mathbf{N2} \rbrace$
+
+- $( h : \mathbf{N3} \thinspace \mathsf{deg} )$
+
+- $( n : \mathbb{N} + )$
+
+Here $\mathbf{N1}$ denotes `TopologicalSpace`, $\mathbf{N2}$ denotes `ProfiniteInteger`, $\mathbf{N3}$ denotes `IsProfiniteDegree`.
+
+The conclusion is
+
+$$
+( \mathsf{deg} \thinspace 1 ) . 1 \thinspace n = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deg_one
+    {X : Type}
+    [Group X]
+    [TopologicalSpace X]
+    {deg : X → ProfiniteInteger}
+    (h : IsProfiniteDegree deg)
+    (n : ℕ+) :
+    (deg 1).1 n = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["FiniteOpen<br/>NormalOvergroups"]
+    m2["CompactIntersection"]
+    m3["DegreeKernel"]
+    m4["ProfinitePowers"]
+    m5["IdempotentDegree"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[NormalizerHom.Statement](Statement.lean) · [NormalizerHom.FiniteOpenNormalOvergroups](FiniteOpenNormalOvergroups.lean) · [ClosedRelations.CompactIntersection](../ClosedRelations/CompactIntersection.lean) · [NormalizerHom.DegreeKernel](DegreeKernel.lean) · [KummerTransfer.ProfinitePowers](../../GaloisCohomology/KummerTransfer/ProfinitePowers.lean) · [KummerTransfer.IdempotentDegree](../../GaloisCohomology/KummerTransfer/IdempotentDegree.lean)
 
 ## Files here
 
@@ -65,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisCohomology | 3 | [NormalizerHom/FiniteOpenNormalOvergroups](FiniteOpenNormalOvergroups.lean) → [KummerTransfer/ProfinitePowers](../../GaloisCohomology/KummerTransfer/ProfinitePowers.lean) |
 | ClosedRelations | 2 | [NormalizerHom/Statement](Statement.lean) → [ClosedRelations/ProRElements](../ClosedRelations/ProRElements.lean) |
 | Assembly | 1 | [NormalizerHom/FiniteLevel](FiniteLevel.lean) → [PlacesAndCharacters/Part01](../../Assembly/PlacesAndCharacters/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

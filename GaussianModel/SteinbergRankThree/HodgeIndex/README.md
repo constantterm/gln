@@ -16,17 +16,53 @@ One exit from this directory is [VarietyTheory](VarietyTheory.lean), imported by
 
 [HodgeIndex/VarietyTheory](VarietyTheory.lean) → [Radius/ChangeOfBasis](../Frobenius/Radius/ChangeOfBasis.lean) → … 10 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [VarietyTheory.lean](VarietyTheory.lean#L12) at line 12
+## Statement of `exists_of_defect_lt`
 
-~~~lean
-theorem IsSharp.exists_polarisation (sharp : V.IsSharp) (tight : ∀ η > 0, ∀ η' > 0, ∀ ε > 0, ∀ᶠ q in V.pads η', ∀ᶠ p in V.pads η,
-~~~
+In this directory, [HodgeIndex.Vanishing](Vanishing.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Padding/WideVolume.lean](Padding/WideVolume.lean#L157) at line 157
+- $( p : 0 \lt s )$
 
-~~~lean
-theorem Variety.frequently_hull_pad {X : Sys Ω} (x : V.Finite X) (w : 0 < η) (l : 0 ≤ Λ) (e : 0 < ε) : ∃ᶠ m : ℕ in atTop, ∀ᶠ p in V.pads (η * m),
-~~~
+- $( y : \mathsf{IsNew} \thinspace k \thinspace Y )$
+
+- $( h : W . \mathsf{defect} \thinspace s \thinspace A \thinspace Y \lt c )$
+
+The conclusion is
+
+$$
+\exists B , F \thinspace B \land W . \mathsf{Vanishes} \thinspace s \thinspace B \thinspace Y \land \mathsf{exc} \thinspace B \thinspace A \lt c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_of_defect_lt
+    (p : 0 < s)
+    (y : IsNew k Y)
+    (h : W.defect s A Y < c) :
+    ∃ B, F B ∧ W.Vanishes s B Y ∧ exc B A < c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Vanishing"]
+    m2["Points"]
+    m3["Polarisation"]
+    m4["PolarisationClass"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[HodgeIndex.Defs](Defs.lean) · [HodgeIndex.Vanishing](Vanishing.lean) · [Variety.Points](../Surface/Variety/Points.lean) · [Surface.Polarisation](../Surface/Polarisation.lean) · [Variety.PolarisationClass](../Surface/Variety/PolarisationClass.lean)
 
 ## Subdirectories
 
@@ -80,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaussPoints | 8 | [PointWeightCost/Yomdin](PointWeightCost/Yomdin.lean) → [Cells/JetSeparation](../GaussPoints/Cells/JetSeparation.lean) |
 | Surface | 6 | [Padding/Main](Padding/Main.lean) → [Uniqueness/WidthAdditivity](../Surface/Uniqueness/WidthAdditivity.lean) |
 | Frobenius | 5 | [HodgeIndex/VarietyTheory](VarietyTheory.lean) → [Frobenius/Defs](../Frobenius/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

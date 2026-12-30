@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [PlaceTransport/Main](Main.lean) → [MattuckTheorem/ValuesAndClasses](../../MattuckTheorem/ValuesAndClasses.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `place_transport_iff_map_mem`
 
-~~~lean
-theorem semilinear_preserves_place_orders : SemilinearPreservesPlaceOrders X := by
-~~~
+In this directory, [PlaceTransport.Orders](Orders.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Orders.lean](Orders.lean#L91) at line 91
+- $\lbrace V \thinspace V^{\prime} : \mathsf{Place} \thinspace k \thinspace F \rbrace$
 
-~~~lean
-theorem ord_map_eq_of_place_transport {V V' : Place k F} (h : ∀ a : F, σ a ∈ V'.1 ↔ a ∈ V.1) (a : F) : ord V' (σ a) = ord V a := by
-~~~
+The conclusion is
+
+$$
+\mathsf{Tr} \thinspace \sigma \thinspace V \thinspace V^{\prime} \leftrightarrow \forall a : F , \sigma \thinspace a \in V^{\prime} . 1 \leftrightarrow a \in V . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem place_transport_iff_map_mem
+    {V V' : Place k F} :
+    Tr σ V V' ↔ ∀ a : F, σ a ∈ V'.1 ↔ a ∈ V.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Orders"]
+    m2["Order"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[GoodReduction.Statement](../Statement.lean) · [PlaceTransport.Orders](Orders.lean) · [RiemannInequality.Order](../../ClassGroupTorsion/RiemannInequality/Order.lean) · [PlaceTransport.Main](Main.lean)
 
 ## Files here
 
@@ -55,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | KummerCharacters | 1 | [PlaceTransport/Main](Main.lean) → [KummerCharacters/ValuesAtPlaces](../KummerCharacters/ValuesAtPlaces.lean) |
 | MattuckTheorem | 1 | [PlaceTransport/Main](Main.lean) → [MattuckTheorem/ValuesAndClasses](../../MattuckTheorem/ValuesAndClasses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

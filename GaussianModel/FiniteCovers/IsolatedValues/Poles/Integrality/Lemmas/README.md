@@ -16,17 +16,43 @@ One exit from this directory is [ReadingWords](ReadingWords.lean), imported by [
 
 [Lemmas/ReadingWords](ReadingWords.lean) → [Marks/Main](../../../../GenericPrime/Marks/Main.lean) → … 6 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [ReadingWords.lean](ReadingWords.lean#L211) at line 211
+## Statement of `den_pos_iff`
 
-~~~lean
-theorem times_small {X : ℝ} {n : ℕ} (h : |s| ≤ exp X) (l : 4 * (log B + X) ≤ n) : |s| ≤ 4 ^ n ∧ ∀ x, |(Push.times B s).u x| ≤ 2 ^ (n / 2 : ℝ) := by
-~~~
+In this directory, [Lemmas.DenominatorCharacters](DenominatorCharacters.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SweepsAndPushes.lean](SweepsAndPushes.lean#L158) at line 158
+- $\lbrace g : \mathbb{R} \rbrace$
 
-~~~lean
-theorem exists_part : ∃ C : ℕ, ∀ H ≥ (1 : ℝ), ∀ V, Low E H V → ∀ (D P j : ℕ), 0 < D → 2 ≤ P → ∀ g ∈ V, PartDvd P (den g) (D * P) → PartDvd P (D * P) (den g) →
-~~~
+The conclusion is
+
+$$
+0 \lt \mathsf{den} \thinspace g \leftrightarrow \mathsf{IsAlgebraic} \thinspace \mathbb{Q} \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem den_pos_iff
+    {g : ℝ} :
+    0 < den g ↔ IsAlgebraic ℚ g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DenominatorCharacters"]
+    m1["Heights"]
+    m2["SweepsAndPushes"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[Lemmas.DenominatorCharacters](DenominatorCharacters.lean) · [Lemmas.Heights](Heights.lean) · [Lemmas.SweepsAndPushes](SweepsAndPushes.lean)
 
 ## Files here
 
@@ -57,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GenericPrime | 2 | [Lemmas/ReadingWords](ReadingWords.lean) → [Marks/Main](../../../../GenericPrime/Marks/Main.lean) |
 | Lemmas.lean | 1 | [Lemmas/SweepsAndPushes](SweepsAndPushes.lean) → [Integrality/Lemmas](../Lemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

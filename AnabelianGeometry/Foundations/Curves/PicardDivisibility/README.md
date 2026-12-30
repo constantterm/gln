@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Implica
 
 [PicardDivisibility/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `exists_algebraMap_not_mem_constants`
 
-~~~lean
-theorem picZeroDivisibleReduction_holds : PicardDivisibilityImplication := picardDivisibilityImplication_of_avoidsBaseLocus independentPointAvoidsBaseLocus_holds
-~~~
+In this directory, [PicardDivisibility.IntermediateFields](IntermediateFields.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L12) at line 12
+- $( h : \mathbf{N1} \thinspace k \thinspace L \thinspace \kappa \thinspace F )$
 
-~~~lean
-def FunctionFieldBaseChange₂ : Prop := ∀ (k L : Type) [Field k] [IsAlgClosed k] [Field L] [Algebra k L] (g : ℤ), B.IsFunField k L → B.IsGenus k L g →
-~~~
+Here $\mathbf{N1}$ denotes `IsConstantCompositum`.
+
+The conclusion is
+
+$$
+\exists f : L , \mathsf{algebraMap} \thinspace L \thinspace F \thinspace f \notin \mathsf{Set} . \mathsf{range} \thinspace ( \mathsf{algebraMap} \thinspace \kappa \thinspace F )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_algebraMap_not_mem_constants
+    (h : IsConstantCompositum k L κ F) :
+    ∃ f : L, algebraMap L F f ∉ Set.range (algebraMap κ F)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Descent"]
+    m1["IntermediateFields"]
+    m2["SubfieldCompositum"]
+    m3["Chain"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[PicardDivisibility.Descent](Descent.lean) · [PicardDivisibility.IntermediateFields](IntermediateFields.lean) · [BaseChange.SubfieldCompositum](../BaseChange/SubfieldCompositum.lean) · [TranscendenceDegree.Chain](../../FieldTheory/TranscendenceDegree/Chain.lean)
 
 ## Files here
 
@@ -73,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenericPoints | 2 | [PicardDivisibility/GenericCase](GenericCase.lean) → [GenericPoints/Statement](../GenericPoints/Statement.lean) |
 | DivisorClassLevel | 1 | [PicardDivisibility/Statement](Statement.lean) → [DivisorClassLevel/Part04](../DivisorClassLevel/Part04.lean) |
 | FieldTheory | 1 | [PicardDivisibility/IntermediateFields](IntermediateFields.lean) → [TranscendenceDegree/Chain](../../FieldTheory/TranscendenceDegree/Chain.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [Lemmas](Lemmas.lean), imported by [GaloisRepres
 
 [ArtinType/Lemmas](Lemmas.lean) → [LanglandsGroupLocalParameters/ChebotarevModel](../LanglandsGroupLocalParameters/ChebotarevModel.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Lemmas.lean](Lemmas.lean#L100) at line 100
+## Statement of `Match.half`
 
-~~~lean
-theorem eq_zero_of_sq {l : Multiset ℂ} (h : ∀ z ∈ l, z.re = 0) (s : (l.map (· ^ 2)).sum = 0) : ∀ z ∈ l, z = 0 := fun z hz => by
-~~~
+In this directory, [ArtinType.Lemmas](Lemmas.lean#L89) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L11) at line 11
+- $\lbrace l \thinspace \mu \rbrace$
 
-~~~lean
-def ArtinType (a : Pl ℚ → Multiset ℂ) (n : ℕ) : Prop :=
-~~~
+- $( \mathsf{key} : \mathsf{Match} \thinspace l \thinspace \mu )$
+
+- $( h \mu : \mathsf{Half} \thinspace \mu )$
+
+The conclusion is
+
+$$
+\forall z \in l , \exists j : \mathbb{Z} , 2 \cdot z . \mathsf{re} = j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Match.half
+    {l μ}
+    (key : Match l μ)
+    (hμ : Half μ) :
+    ∀ z ∈ l, ∃ j : ℤ, 2 * z.re = j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RationalField"]
+    m1["Lemmas"]
+    m2["InfinitesimalCharacter"]
+    m3["ChebotarevModel"]
+    m4["LarsenAlternative"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Statements.RationalField](../../../Assembly/Statements/RationalField.lean) · [ArtinType.Lemmas](Lemmas.lean) · [ArtinType.InfinitesimalCharacter](InfinitesimalCharacter.lean) · [LanglandsGroupLocalParameters.ChebotarevModel](../LanglandsGroupLocalParameters/ChebotarevModel.lean) · [Cuspidality.LarsenAlternative](../../AutomorphicForms/Cuspidality/LarsenAlternative.lean)
 
 ## Files here
 
@@ -60,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 2 | [ArtinType/Lemmas](Lemmas.lean) → [Cuspidality/LarsenAlternative](../../AutomorphicForms/Cuspidality/LarsenAlternative.lean) |
 | LFunctions | 1 | [ArtinType/Lemmas](Lemmas.lean) → [CompletedRiemannHypothesis/Statement](../../LFunctions/CompletedRiemannHypothesis/Statement.lean) |
 | LanglandsGroupLocalParameters | 1 | [ArtinType/Lemmas](Lemmas.lean) → [LanglandsGroupLocalParameters/ChebotarevModel](../LanglandsGroupLocalParameters/ChebotarevModel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

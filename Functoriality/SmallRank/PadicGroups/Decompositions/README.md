@@ -16,17 +16,49 @@ One exit from this directory is [DoubleCosetOrdering](DoubleCosetOrdering.lean),
 
 [Decompositions/DoubleCosetOrdering](DoubleCosetOrdering.lean) → [GelfandKazhdan/BesselSupport](../GelfandKazhdan/BesselSupport.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DoubleCosetOrdering.lean](DoubleCosetOrdering.lean#L167) at line 167
+## Statement of `p2`
 
-~~~lean
-theorem exists_eps (hs : Smooth π) (h0 : IsOpen (G0 : Set G)) (hJ : J ≤ G0)
-~~~
+In this directory, [Decompositions.GindikinKarpelevichPositivity](GindikinKarpelevichPositivity.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SymplecticBruhat.lean](SymplecticBruhat.lean#L254) at line 254
+- $( a \thinspace b )$
 
-~~~lean
-theorem inBru (v : Pl F) (n : ℕ) : LeviBruhatDecomposition v n := by
-~~~
+The conclusion is
+
+$$
+\mathsf{P2} \thinspace \mathsf{lam} \thinspace s ( a , b . \mathsf{swap} ) \leftrightarrow \mathsf{P1} \thinspace \mathsf{lam} \thinspace a \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem p2
+    (a b) :
+    P2 lam s(a, b.swap) ↔ P1 lam a b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IwasawaIntegration"]
+    m1["GindikinKarpelevich<br/>Positivity"]
+    m2["IwasawaExponents"]
+    m3["IwasawaDecomposition"]
+    m4["ReducedHypotheses02"]
+    m5["WhittakerHeredity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Decompositions.IwasawaIntegration](IwasawaIntegration.lean) · [Decompositions.GindikinKarpelevichPositivity](GindikinKarpelevichPositivity.lean) · [Decompositions.IwasawaExponents](IwasawaExponents.lean) · [IntertwiningOperators.IwasawaDecomposition](../IntertwiningOperators/IwasawaDecomposition.lean) · [SymplecticTransfer.ReducedHypotheses02](../../Assembly/SymplecticTransfer/ReducedHypotheses02.lean) · [BernsteinZelevinsky.WhittakerHeredity](../BernsteinZelevinsky/WhittakerHeredity.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunctions | 2 | [Decompositions/IwasawaIntegration](IwasawaIntegration.lean) → [LocalRankinSelberg/QuotientIntegral](../../LFunctions/LocalRankinSelberg/QuotientIntegral.lean) |
 | SmoothRepresentations | 2 | [Decompositions/DoubleCosetOrdering](DoubleCosetOrdering.lean) → [SmoothRepresentations/CompactCoefficientsCuspidal](../SmoothRepresentations/CompactCoefficientsCuspidal.lean) |
 | BernsteinBlocks | 1 | [Decompositions/SymplecticBruhat](SymplecticBruhat.lean) → [BernsteinBlocks/CommutingNilpotents](../BernsteinBlocks/CommutingNilpotents.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

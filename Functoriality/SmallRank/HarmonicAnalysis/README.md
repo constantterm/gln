@@ -16,17 +16,47 @@ One exit from this directory is [WeilRepresentation/AdditiveCharacter](WeilRepre
 
 [WeilRepresentation/AdditiveCharacter](WeilRepresentation/AdditiveCharacter.lean) → [FlathNumberField/AdeleRing](../AutomorphicForms/FlathNumberField/AdeleRing.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [WeilRepresentation/AdditiveCharacter.lean](WeilRepresentation/AdditiveCharacter.lean#L158) at line 158
+## Statement of `pE_eq_one_iff`
 
-~~~lean
-theorem nonempty_global_additive_character (F : Type) [Field F] [NumberField F] [IsTotallyReal F] (S0 : Finset (Pl F)) :
-~~~
+In this subtree, [WeilRepresentation.MetaplecticExistence](WeilRepresentation/MetaplecticExistence.lean#L469) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnitaryRepresentations/SchurLemma.lean](UnitaryRepresentations/SchurLemma.lean#L77) at line 77
+- $( x : E \thinspace \alpha \thinspace n )$
 
-~~~lean
-theorem exists_T (w : σ.E) (h : ∃ x, x ≠ 0 ∧ MemLp (σ.co x w) 2 μ) :
-~~~
+The conclusion is
+
+$$
+\mathsf{pE} \thinspace x = 1 \leftrightarrow \exists z , x = \mathsf{zE} \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pE_eq_one_iff
+    (x : E α n) :
+    pE x = 1 ↔ ∃ z, x = zE z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdditiveCharacter"]
+    m1["MetaplecticExistence"]
+    m2["GroupChunk"]
+    m3["SchwartzSpace"]
+    m4["QuadraticExtensions"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[WeilRepresentation.AdditiveCharacter](WeilRepresentation/AdditiveCharacter.lean) · [WeilRepresentation.MetaplecticExistence](WeilRepresentation/MetaplecticExistence.lean) · [WeilRepresentation.GroupChunk](WeilRepresentation/GroupChunk.lean) · [WeilRepresentation.SchwartzSpace](WeilRepresentation/SchwartzSpace.lean) · [GeneralLinearGroups.QuadraticExtensions](../AutomorphicForms/GeneralLinearGroups/QuadraticExtensions.lean)
 
 ## Subdirectories
 
@@ -65,5 +95,3 @@ theorem exists_T (w : σ.E) (h : ∃ x, x ≠ 0 ∧ MemLp (σ.co x w) 2 μ) :
 | TraceFormula | 10 | [HilbertSchmidt/TruncatedBound](HilbertSchmidt/TruncatedBound.lean) → [TwistedSpectralSide/SpectralLocalisation](../TraceFormula/TwistedSpectralSide/SpectralLocalisation.lean) |
 | LFunctions | 9 | [WeilRepresentation/GroupChunk](WeilRepresentation/GroupChunk.lean) → [LocalRankinSelberg/MirabolicEmbeddings](../LFunctions/LocalRankinSelberg/MirabolicEmbeddings.lean) |
 | ArtinConjecture | 8 | [WeilRepresentation/AdditiveCharacter](WeilRepresentation/AdditiveCharacter.lean) → [SobolevWhittaker/CongruenceSubgroupIndex](../../../ArtinConjecture/GaloisFields/AutomorphicForms/SobolevWhittaker/CongruenceSubgroupIndex.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

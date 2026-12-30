@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Plan
 
 [Trees/Main](Main.lean) → [PlanarCrossing/Main](../Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L131) at line 131
+## Statement of `IsSumOfAtMost.strip`
 
-~~~lean
-theorem _root_.GaussianFoundations.Seed.treesClaim : TreesClaim := by
-~~~
+In this directory, [Trees.NetworksOnWirings](NetworksOnWirings.lean#L62) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PlanarNetworks.lean](PlanarNetworks.lean#L127) at line 127
+- $\lbrace G : \mathsf{AddSubmonoid} \thinspace M \rbrace$
 
-~~~lean
-theorem IsConstraintNetwork.tree {W : Multiset (Sym2 (Fin (p + 2)))} {T : (Fin (p + 2) → ℕ) → ℤ} {ℓ n : ℕ} (h : IsConstraintNetwork m b W T)
-~~~
+- $( h : \mathsf{IsSumOfAtMost} \thinspace ( S \cup G ) \thinspace s \thinspace T )$
+
+The conclusion is
+
+$$
+\exists R , \mathsf{IsSumOfAtMost} \thinspace S \thinspace s \thinspace R \land \exists Z \in G , T = R + Z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma IsSumOfAtMost.strip
+    {G : AddSubmonoid M}
+    (h : IsSumOfAtMost (S ∪ G) s T) :
+    ∃ R, IsSumOfAtMost S s R ∧ ∃ Z ∈ G, T = R + Z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["NetworksOnWirings"]
+    m2["CrossingHypothesis"]
+    m3["ApproximateSpans"]
+    m4["Moves"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[PlanarCrossing.Defs](../Defs.lean) · [Trees.NetworksOnWirings](NetworksOnWirings.lean) · [Trees.CrossingHypothesis](CrossingHypothesis.lean) · [PlanarCrossing.ApproximateSpans](../ApproximateSpans.lean) · [Trees.Moves](Moves.lean)
 
 ## Files here
 
@@ -61,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 1 | [Trees/Main](Main.lean) → [PlanarCrossing/Main](../Main.lean) |
 | Ramanujan | 1 | [Trees/Main](Main.lean) → [WireCrossingDiagonalArgument/Trees](../../../Ramanujan/HardFields/WireCrossingDiagonalArgument/Trees.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

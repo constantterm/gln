@@ -16,17 +16,54 @@ One exit from this directory is [QuotientNorm](QuotientNorm.lean), imported by [
 
 [Translation/QuotientNorm](QuotientNorm.lean) → [ConnectionBound/Multiplication](../../../SenModuleBundle/ConnectionBound/Multiplication.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [QuotientNorm.lean](QuotientNorm.lean#L182) at line 182
+## Statement of `mem_smallExponents_iff`
 
-~~~lean
-theorem quotientNorm_le_of_components_le (S : W4Base p Cp G) (s : Finset (padicRationalSpace p S.h)) (a : padicRationalSpace p S.h → Cp)
-~~~
+In this directory, [Translation.QuotientNorm](QuotientNorm.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NormPreservation.lean](NormPreservation.lean#L201) at line 201
+- $( S : \mathsf{W4Base} \thinspace p \thinspace \mathsf{Cp} \thinspace G )$
 
-~~~lean
-theorem quotientNorm_twist_translationCharacter (S : W4Base p Cp G) (hW : W4Norm S) {C1 : Subfield Cp} (hC1c : IsClosed (C1 : Set Cp)) (hC1 : S.C ≤ C1)
-~~~
+- $\lbrace t : \mathbf{N1} \thinspace p \thinspace S . h \rbrace$
+
+Here $\mathbf{N1}$ denotes `padicRationalSpace`, $\mathbf{N2}$ denotes `aedeca_small`.
+
+The conclusion is
+
+$$
+t \in S . T \leftrightarrow t \in \mathbf{N2} \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_smallExponents_iff
+    (S : W4Base p Cp G)
+    {t : padicRationalSpace p S.h} :
+    t ∈ S.T ↔ t ∈ aedeca_small S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussIsometry"]
+    m1["QuotientNorm"]
+    m2["MemLp"]
+    m3["BaseData"]
+    m4["NormPreservation"]
+    m5["Multiplication"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Translation.GaussIsometry](GaussIsometry.lean) · [Translation.QuotientNorm](QuotientNorm.lean) · [Compatibility.MemLp](../../../../../ForMathlib/Compatibility/MemLp.lean) · [Defs.BaseData](../../Defs/BaseData.lean) · [Translation.NormPreservation](NormPreservation.lean) · [ConnectionBound.Multiplication](../../../SenModuleBundle/ConnectionBound/Multiplication.lean)
 
 ## Files here
 
@@ -63,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ExponentApproximation.lean | 1 | [Translation/QuotientNorm](QuotientNorm.lean) → [ComponentDecomposition/ExponentApproximation](../ExponentApproximation.lean) |
 | GaussPointSenTheory | 1 | [Translation/QuotientNorm](QuotientNorm.lean) → [LeafPullback/Exponential](../../../GaussPointSenTheory/LeafPullback/Exponential.lean) |
 | LeafBundles | 1 | [Translation/QuotientNorm](QuotientNorm.lean) → [CoefficientAction/ClassComponents](../../../LeafBundles/TraceDecomposition/CoefficientAction/ClassComponents.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

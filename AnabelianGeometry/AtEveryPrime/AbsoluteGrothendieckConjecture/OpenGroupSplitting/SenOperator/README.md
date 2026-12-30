@@ -16,17 +16,54 @@ One exit from this directory is [PowerSeries/Main](PowerSeries/Main.lean), impor
 
 [PowerSeries/Main](PowerSeries/Main.lean) → [PointExistence/AdaptedData](../../SenDataSplitting/PointExistence/AdaptedData.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PowerSeries/Main.lean](PowerSeries/Main.lean#L17) at line 17
+## Statement of `openGroupSplitting_of_smallTranslation_of_base_atEveryPrime`
 
-~~~lean
-theorem galoisDataGivesSenOperator_powerSeries_atEveryPrime : galoisDataGivesSenOperatorAtEveryPrime := by
-~~~
+In this directory, [SenOperator.Assembly](Assembly.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Assembly.lean](Assembly.lean#L62) at line 62
+- $( \mathsf{hF2} : \mathbf{N1} )$
 
-~~~lean
-theorem openGroupSplitting_of_smallTranslation_of_base_atEveryPrime (hF2 : smallTranslationPreservesNorm) (hB : existsBaseOverOpenImageAtEveryPrime) : openGroupSplittingAtEveryPrime := by
-~~~
+- $( \mathsf{hB} : \mathbf{N2} )$
+
+Here $\mathbf{N1}$ denotes `smallTranslationPreservesNorm`, $\mathbf{N2}$ denotes `existsBaseOverOpenImageAtEveryPrime`, $\mathbf{N3}$ denotes `openGroupSplittingAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N3}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem openGroupSplitting_of_smallTranslation_of_base_atEveryPrime
+    (hF2 : smallTranslationPreservesNorm)
+    (hB : existsBaseOverOpenImageAtEveryPrime) :
+    openGroupSplittingAtEveryPrime
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PowerSeries.Main"]
+    m1["Assembly"]
+    m2["CocycleContinuity"]
+    m3["DerivationKernel"]
+    m4["Splitting"]
+    m5["PlaneSplitting.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PowerSeries.Main](PowerSeries/Main.lean) · [SenOperator.Assembly](Assembly.lean) · [Pullback.CocycleContinuity](Pullback/CocycleContinuity.lean) · [Pullback.DerivationKernel](Pullback/DerivationKernel.lean) · [Assembly.Splitting](../Assembly/Splitting.lean) · [PlaneSplitting.Main](../../ConstantClasses/PlaneSplitting/Main.lean)
 
 ## Subdirectories
 
@@ -65,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SenDataSplitting | 5 | [PowerSeries/Main](PowerSeries/Main.lean) → [PointExistence/AdaptedData](../../SenDataSplitting/PointExistence/AdaptedData.lean) |
 | Assembly | 1 | [SenOperator/Assembly](Assembly.lean) → [Assembly/Splitting](../Assembly/Splitting.lean) |
 | ConstantClasses | 1 | [SenOperator/Assembly](Assembly.lean) → [PlaneSplitting/Main](../../ConstantClasses/PlaneSplitting/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,63 @@ One exit from this directory is [SurfaceGroupPresentation](SurfaceGroupPresentat
 
 [ProSigmaSurfaceGroups/SurfaceGroupPresentation](SurfaceGroupPresentation.lean) → [Lemmas/Part30](../LemmasTwo/Part26/Part11/Lemmas/Part30.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [SurfaceGroupPresentation.lean](SurfaceGroupPresentation.lean#L113) at line 113
+## Statement of `eq_and_eq_zero_of_riemannHurwitz_closed`
 
-~~~lean
-theorem completeCurveProPGroup_holds : CompleteCurveProPGroup := by
-~~~
+In this directory, [ProSigmaSurfaceGroups.LevelGaloisGroup](LevelGaloisGroup.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statements.lean](Statements.lean#L8) at line 8
+- $\lbrace g \thinspace n \thinspace m \thinspace d : \mathbb{N} \rbrace$
 
-~~~lean
-def aLV : Prop := ∀ (p : ℕ) [Fact p.Prime] (P : Set ℕ)
-~~~
+- $\lbrace r : \mathbb{Z} \rbrace$
+
+- $( \mathsf{hg} : 2 \le g )$
+
+- $( \mathsf{h1} : n \le m \cdot ( g - 1 ) + 1 )$
+
+- $( \mathsf{h2} : m \le d )$
+
+- $( \mathsf{hr} : 0 \le r )$
+
+- $( \mathsf{h3} : 2 \cdot ( n : \mathbb{Z} ) - 2 = d \cdot ( 2 \cdot ( g : \mathbb{Z} ) - 2 ) + r )$
+
+The conclusion is
+
+$$
+d = m \land r = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_and_eq_zero_of_riemannHurwitz_closed
+    {g n m d : ℕ}
+    {r : ℤ}
+    (hg : 2 ≤ g)
+    (h1 : n ≤ m * (g - 1) + 1)
+    (h2 : m ≤ d)
+    (hr : 0 ≤ r)
+    (h3 : 2 * (n : ℤ) - 2 = d * (2 * (g : ℤ) - 2) + r) :
+    d = m ∧ r = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["LevelGaloisGroup"]
+    m2["FunctionFieldTowers.Main"]
+    m3["ProSigmaSurface<br/>Groups.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ProSigmaSurfaceGroups.Statements](Statements.lean) · [ProSigmaSurfaceGroups.LevelGaloisGroup](LevelGaloisGroup.lean) · [FunctionFieldTowers.Main](../FunctionFieldTowers/Main.lean) · [ProSigmaSurfaceGroups.Main](Main.lean)
 
 ## Files here
 
@@ -76,5 +122,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LemmasTwo | 6 | [ProSigmaSurfaceGroups/SurfaceGroupPresentation](SurfaceGroupPresentation.lean) → [Lemmas/Part30](../LemmasTwo/Part26/Part11/Lemmas/Part30.lean) |
 | HyperbolicCurves | 5 | [ProSigmaSurfaceGroups/SurfaceGroupPresentation](SurfaceGroupPresentation.lean) → [GaloisTowers/MapOfLine](../HyperbolicCurves/BigImage/GaloisTowers/MapOfLine.lean) |
 | OpenImageReduction | 5 | [ProSigmaSurfaceGroups/LargestProPQuotient](LargestProPQuotient.lean) → [OpenImageReduction/SurfaceAndFreeGroups](../OpenImageReduction/SurfaceAndFreeGroups.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

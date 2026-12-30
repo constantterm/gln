@@ -16,17 +16,51 @@ One exit from this directory is [Geometry](Geometry.lean), imported by [HeightBo
 
 [Generation/Geometry](Geometry.lean) → [GenericPoint/Geometry](../GenericPoint/Geometry.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Geometry.lean](Geometry.lean#L44) at line 44
+## Statement of `pairAction_apply`
 
-~~~lean
-theorem geo : GeometricBoundOfParts := by
-~~~
+In this directory, [Generation.Part01](Part01.lean#L113) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L41) at line 41
+- $( \alpha : \mathsf{Bool} \to \mathsf{Sp} \thinspace g )$
 
-~~~lean
-theorem gn1 : PigeonholeProjectorOfParts := by
-~~~
+- $( \tau : \mathsf{Bool} \to \mathsf{Pt} \thinspace g )$
+
+- $( j : \mathsf{Bool} )$
+
+The conclusion is
+
+$$
+\mathsf{mv} \thinspace \alpha \thinspace \tau \thinspace j = \mathsf{act} \thinspace ( \alpha \thinspace j ) . 1 \thinspace ( \tau \thinspace j )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pairAction_apply
+    (α : Bool → Sp g)
+    (τ : Bool → Pt g)
+    (j : Bool) :
+    mv α τ j = act (α j).1 (τ j)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Chain"]
+    m1["Part01"]
+    m2["TensorBounds"]
+    m3["Geometry"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Generation.Chain](Chain.lean) · [Generation.Part01](Part01.lean) · [Endomorphisms.TensorBounds](../Endomorphisms/TensorBounds.lean) · [GenericPoint.Geometry](../GenericPoint/Geometry.lean)
 
 ## Files here
 
@@ -61,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GenericPoint | 6 | [Generation/Congruence](Congruence.lean) → [GenericPoint/Geometry](../GenericPoint/Geometry.lean) |
 | SiegelEffective | 3 | [Generation/Geometry](Geometry.lean) → [EffectiveHeightGeometry/Part03](../../../SiegelEffective/EffectiveHeightGeometry/Part03.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

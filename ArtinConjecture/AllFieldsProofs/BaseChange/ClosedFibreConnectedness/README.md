@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Ladder/Links/Com
 
 [ClosedFibreConnectedness/Main](Main.lean) → [Links/CommutativeAlgebra](../../../AllFields/EisensteinDivisor/Ladder/Links/CommutativeAlgebra.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L84) at line 84
+## Statement of `on_comap_iff`
 
-~~~lean
-theorem connected {N : ℕ} {A : Set (Place p)} (hF : F.IsBase (N + 1) A) {𝔭 𝔭' : Ideal (Iwasawa O S.LevelClassGroup)}
-~~~
+In this directory, [ClosedFibreConnectedness.Main](Main.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SmallHeight.lean](SmallHeight.lean#L65) at line 65
+- $( Q : \mathsf{Ideal} \thinspace ( \mathsf{Fib} \thinspace O \thinspace S ) )$
 
-~~~lean
-theorem isPlain_of_height_le {N : ℕ} {A : Set (Place p)} (hF : F.IsBase (N + 1) A) {q : Ideal S.Λ} [q.IsPrime]
-~~~
+- $[ Q . \mathsf{IsPrime} ]$
+
+Here $\mathbf{N1}$ denotes `IsLinkLocusPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace ( Q . \mathsf{comap} \thinspace ( \mathsf{red} \thinspace O \thinspace S ) ) \leftrightarrow \forall i , \mathsf{eqs} \thinspace O \thinspace S \thinspace i \in Q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem on_comap_iff
+    (Q : Ideal (Fib O S))
+    [Q.IsPrime] :
+    IsLinkLocusPrime (Q.comap (red O S)) ↔ ∀ i, eqs O S i ∈ Q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmallHeight"]
+    m1["Main"]
+    m2["SmoothPoints"]
+    m3["CommutativeAlgebra"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ClosedFibreConnectedness.SmallHeight](SmallHeight.lean) · [ClosedFibreConnectedness.Main](Main.lean) · [ClosedFibreConnectedness.SmoothPoints](SmoothPoints.lean) · [Links.CommutativeAlgebra](../../../AllFields/EisensteinDivisor/Ladder/Links/CommutativeAlgebra.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [ClosedFibreConnectedness/Main](Main.lean) → [Links/CommutativeAlgebra](../../../AllFields/EisensteinDivisor/Ladder/Links/CommutativeAlgebra.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,55 @@ One exit from this directory is [Statement](Statement.lean), imported by [Effect
 
 [FrameInequality/Statement](Statement.lean) → [VojtaInequality/Homogenisation](../../../HeightInequalities/Effective/VojtaInequality/Homogenisation.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L13) at line 13
+## Statement of `add_le_of_good`
 
-~~~lean
-def QuotFramesWith : Prop :=
-~~~
+In a related module on the import path, [VojtaInequality.GaussMapBound](../../../HeightInequalities/Effective/VojtaInequality/GaussMapBound.lean#L247) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace G : \mathbb{N} \to \mathbb{N} \rbrace$
+
+- $( \mathsf{hG} : \mathsf{Good} \thinspace G )$
+
+- $( b : \mathbb{N} )$
+
+The conclusion is
+
+$$
+b + b \le G \thinspace b \land b \cdot b \le G \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem add_le_of_good
+    {G : ℕ → ℕ}
+    (hG : Good G)
+    (b : ℕ) :
+    b + b ≤ G b ∧ b * b ≤ G b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrameInequality.<br/>Statement"]
+    m1["GaussMapBound"]
+    m2["GaussMap.Statement"]
+    m3["GenericPoint.Statement"]
+    m4["Homogenisation"]
+    m5["PlacesBound"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[FrameInequality.Statement](Statement.lean) · [VojtaInequality.GaussMapBound](../../../HeightInequalities/Effective/VojtaInequality/GaussMapBound.lean) · [GaussMap.Statement](../../GaussMap/Statement.lean) · [GenericPoint.Statement](../GenericPoint/Statement.lean) · [VojtaInequality.Homogenisation](../../../HeightInequalities/Effective/VojtaInequality/Homogenisation.lean) · [VojtaInequality.PlacesBound](../../../HeightInequalities/Effective/VojtaInequality/PlacesBound.lean)
 
 ## Files here
 
@@ -49,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllDegrees | 1 | [FrameInequality/Statement](Statement.lean) → [ExplicitBounds/Descent](../../../AllDegrees/Vojta/ExplicitBounds/Descent.lean) |
 | Assembly.lean | 1 | [FrameInequality/Statement](Statement.lean) → [Effective/Assembly](../Assembly.lean) |
 | TripleExponential | 1 | [FrameInequality/Statement](Statement.lean) → [TripleExponential/RationalPoints](../../TripleExponential/RationalPoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Packings/GenericPoints/SpecialPoints](Packings/
 
 [GenericPoints/SpecialPoints](Packings/GenericPoints/SpecialPoints.lean) → [LanglandsGroupIsogeny/WeilTotallyComplexCharacters](../../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/LanglandsGroupIsogeny/WeilTotallyComplexCharacters.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Packings/GenericPoints/SpecialPoints.lean](Packings/GenericPoints/SpecialPoints.lean#L67) at line 67
+## Statement of `const_iff`
 
-~~~lean
-theorem Weil.exists_real_moves (x : Special) (s) :
-~~~
+In this directory, [RuledSurface.Flow](Flow.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L9) at line 9
+- $( s )$
 
-~~~lean
-theorem Flow.Pointed.exists_ruling {Φ : A.Flow} (h : Φ.Pointed) : ∃ (I : Type) (𝒰 : Ultrafilter I) (B : A.Over),
-~~~
+- $( K^{\prime} : B . \Omega . \mathsf{Sub} \thinspace \iota )$
+
+The conclusion is
+
+$$
+B . V . \mathsf{const} \thinspace K^{\prime} \leftrightarrow \exists K , B . V . \mathsf{const} \thinspace K \land ( \Phi . \mathsf{fn} \thinspace s ) . \mathsf{emb} \thinspace K = K^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem const_iff
+    (s)
+    (K' : B.Ω.Sub ι) :
+    B.V.const K' ↔ ∃ K, B.V.const K ∧ (Φ.fn s).emb K = K'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["RuledSurface.Flow"]
+    m2["FineLineBundles"]
+    m3["Heights.Flow"]
+    m4["HighMultiplicities"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[RuledSurface.Defs](Defs.lean) · [RuledSurface.Flow](Flow.lean) · [Boxes.FineLineBundles](Boxes/FineLineBundles.lean) · [Heights.Flow](Heights/Flow.lean) · [ProductGrowth.HighMultiplicities](../Tower/Boxes/ProductGrowth/HighMultiplicities.lean)
 
 ## Subdirectories
 
@@ -73,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AlgebraicClasses | 4 | [RuledSurface/Main](Main.lean) → [AlgebraicClasses/WildToFlat](../AlgebraicClasses/WildToFlat.lean) |
 | AutomorphicForms | 1 | [GenericPoints/SpecialPoints](Packings/GenericPoints/SpecialPoints.lean) → [LanglandsGroupIsogeny/WeilTotallyComplexCharacters](../../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/LanglandsGroupIsogeny/WeilTotallyComplexCharacters.lean) |
 | HodgeIndex | 1 | [SubsheafSections/Kernel](Heights/SubsheafSections/Kernel.lean) → [Untwisting/ConstantDegree](../../HodgeIndex/Untwisting/ConstantDegree.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

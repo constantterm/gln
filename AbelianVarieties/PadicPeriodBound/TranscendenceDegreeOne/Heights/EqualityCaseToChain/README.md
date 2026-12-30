@@ -16,17 +16,48 @@ One exit from this directory is [Centres](Centres.lean), imported by [Bound/Cut/
 
 [EqualityCaseToChain/Centres](Centres.lean) → [Cut/Main](../../../../../AnabelianGeometry/ProPReciprocityLaw/Bound/Cut/Main.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Centres.lean](Centres.lean#L166) at line 166
+## Statement of `deg0`
 
-~~~lean
-theorem _root_.TranscendenceDegreeOne.E.tieToChainCutStatement_holds : TieToChainCutStatement := fun hS hP hM hO hV K₀ n g l _ Φ K hF hK fin ee _ p k δ E b _ io z x e i U zT zK pt tr eK mem => by
-~~~
+In this directory, [EqualityCaseToChain.ExactCentres](ExactCentres.lean#L102) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L131) at line 131
+- $\lbrace G : \mathsf{MvPolynomial} \thinspace V \thinspace \mathbb{Z} \rbrace$
 
-~~~lean
-theorem tie_to_chain_sharp_statement_holds : SharpTieToChainLemma := by
-~~~
+- $\lbrace u \rbrace$
+
+The conclusion is
+
+$$
+G . \mathsf{degreeOf} \thinspace u = 0 \leftrightarrow u \notin G . \mathsf{vars}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deg0
+    {G : MvPolynomial V ℤ}
+    {u} :
+    G.degreeOf u = 0 ↔ u ∉ G.vars
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["ExactCentres"]
+    m2["JetOrder"]
+    m3["CentresStep"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SmallJets.Statement](../../Families/SmallJets/Statement.lean) · [EqualityCaseToChain.ExactCentres](ExactCentres.lean) · [HasseJets.JetOrder](../../../../MumfordTate/TateForms/Heights/HasseJets/JetOrder.lean) · [EqualityCaseToChain.CentresStep](CentresStep.lean)
 
 ## Files here
 
@@ -79,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AnabelianGeometry | 6 | [EqualityCaseToChain/Centres](Centres.lean) → [Cut/Main](../../../../../AnabelianGeometry/ProPReciprocityLaw/Bound/Cut/Main.lean) |
 | EqualityCaseOverField | 4 | [EqualityCaseToChain/ChangeOfCentres](ChangeOfCentres.lean) → [EqualityCaseOverField/StabiliserLift](../EqualityCaseOverField/StabiliserLift.lean) |
 | RigidGeometry | 1 | [EqualityCaseToChain/TensorPowerAction](TensorPowerAction.lean) → [NodeToDisc/Rays](../../RigidGeometry/NodeToDisc/Rays.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

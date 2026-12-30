@@ -16,17 +16,51 @@ One exit from this directory is [IdempotentInvariants](IdempotentInvariants.lean
 
 [SemistableDeformations/IdempotentInvariants](IdempotentInvariants.lean) → [SemistablePeriods/IntegralFrobeniusEigenvalues](../SemistablePeriods/IntegralFrobeniusEigenvalues.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IdempotentInvariants.lean](IdempotentInvariants.lean#L780) at line 780
+## Statement of `bd_zero_iff`
 
-~~~lean
-theorem monodromyBox_iff_weights_and_monodromyBound (hL : T.HodgeTateDeRhamProperties p) (hN : SemistableCompatibility.T.SemistableRepLaws p) (a : LocalLiftingRing.At p k P) (hj : Ind j P) {lo hi : ℤ}
-~~~
+In this directory, [SemistableDeformations.RationalVectors](RationalVectors.lean#L579) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NonpolarisedIwahoriLifting.lean](NonpolarisedIwahoriLifting.lean#L1408) at line 1408
+- $\lbrace b : \mathsf{B0} \thinspace p \rbrace$
 
-~~~lean
-theorem boxSj (hN : ∀ (p : ℕ) [Fact p.Prime], T.SemistableRepLaws p) : T.SemistableBoxAtEmbedding := by
-~~~
+Here $\mathbf{N1}$ denotes `IsPowMultipleOfAmax`, $\mathbf{N2}$ denotes `_`.
+
+The conclusion is
+
+$$
+\mathsf{Bd} \thinspace 0 \thinspace b \leftrightarrow \mathbf{N1} \thinspace p \thinspace \mathbb{Z} \mathbf{N2} [ p ] \thinspace 0 \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bd_zero_iff
+    {b : B0 p} :
+    Bd 0 b ↔ IsPowMultipleOfAmax p ℤ_[p] 0 b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main02"]
+    m1["RationalVectors"]
+    m2["Filtrations"]
+    m3["Defs"]
+    m4["SenOperatorBound"]
+    m5["SymmetricPowerPurity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PotentialDiagonalisability.Main02](../../../../Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/Main02.lean) · [SemistableDeformations.RationalVectors](RationalVectors.lean) · [BreuilKisinModules.Filtrations](../../../../Functoriality/SmallRank/PadicHodgeTheory/BreuilKisinModules/Filtrations.lean) · [BreuilKisinModules.Defs](../../../../Functoriality/SmallRank/PadicHodgeTheory/BreuilKisinModules/Defs.lean) · [ExactWeights.SenOperatorBound](../ExactWeights/SenOperatorBound.lean) · [SemistableFamilies.SymmetricPowerPurity](../SemistableFamilies/SymmetricPowerPurity.lean)
 
 ## Files here
 
@@ -66,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | WeightChangeAtP | 6 | [SemistableDeformations/PurityStatements](PurityStatements.lean) → [WeightChangeAtP/NormalisedFrobeniusValue](../WeightChangeAtP/NormalisedFrobeniusValue.lean) |
 | HeckeAlgebras | 3 | [SemistableDeformations/NonpolarisedIwahoriLifting](NonpolarisedIwahoriLifting.lean) → [ParahoricLevel/ParahoricFixedVector](../../HeckeAlgebras/ParahoricLevel/ParahoricFixedVector.lean) |
 | Assembly | 2 | [SemistableDeformations/IsomorphismInvariance](IsomorphismInvariance.lean) → [Reciprocity/ParahoricLifting](../../Assembly/Reciprocity/ParahoricLifting.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

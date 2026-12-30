@@ -16,17 +16,52 @@ One exit from this directory is [ExactFrames](ExactFrames.lean), imported by [Co
 
 [Ruzsa/ExactFrames](ExactFrames.lean) → [Fibre/FarSubsystems](../../Congruence/Fibre/FarSubsystems.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ExactFrames.lean](ExactFrames.lean#L10) at line 10
+## Statement of `low_iff`
 
-~~~lean
-theorem Huge.Fits.frames_absorbsBoth (F : ℋ.Fits 𝓢) : F.frames.AbsorbsBoth ℋ.Q.toSample := by
-~~~
+In this directory, [Ruzsa.AmbientSystem](AmbientSystem.lean#L202) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L8) at line 8
+- $[ w . \mathsf{IsMean} ]$
 
-~~~lean
-def Blocks : Prop := ∀ ⦃a b A⦄, 0 < a → 0 < b → 0 < A → ∃ (I : Type) (𝒰 : Ultrafilter I) (_ : Unbounded (𝒰 : Filter I)) (X V κ : _),
-~~~
+- $( p : 0 \lt \delta )$
+
+The conclusion is
+
+$$
+X . \mathsf{Low} \thinspace w \thinspace \delta \thinspace \mu \thinspace \varepsilon \leftrightarrow ( 1 - \varepsilon ) \cdot \mu \cdot w \thinspace Y . \mathsf{rank} \le Y . \mathsf{hullAt} \thinspace w \thinspace \delta \thinspace \mu
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem low_iff
+    [w.IsMean]
+    (p : 0 < δ) :
+    X.Low w δ μ ε ↔ (1 - ε) * μ * w Y.rank ≤ Y.hullAt w δ μ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Product"]
+    m1["AmbientSystem"]
+    m2["SampledSystems"]
+    m3["Basis"]
+    m4["RuzsaNewtonInequalities"]
+    m5["SectionCount"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[HallLemma.Product](../../Foundations/LangtonValuedLattices/HallLemma/Product.lean) · [Ruzsa.AmbientSystem](AmbientSystem.lean) · [LangtonValuedLattices.SampledSystems](../../Foundations/LangtonValuedLattices/SampledSystems.lean) · [TensorProducts.Basis](../../Foundations/TensorProducts/Basis.lean) · [Ruzsa.RuzsaNewtonInequalities](RuzsaNewtonInequalities.lean) · [Ruzsa.SectionCount](SectionCount.lean)
 
 ## Files here
 
@@ -68,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SignComparison | 3 | [Ruzsa/FlatLattice](FlatLattice.lean) → [Twist/CompleteLattice](../../SignComparison/Twist/CompleteLattice.lean) |
 | Congruence | 2 | [Ruzsa/ExactFrames](ExactFrames.lean) → [Fibre/FarSubsystems](../../Congruence/Fibre/FarSubsystems.lean) |
 | Leaf | 1 | [Ruzsa/GenericSurface](GenericSurface.lean) → [Frames/BezoutBound](../../Leaf/ColumnBlocks/Frames/BezoutBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

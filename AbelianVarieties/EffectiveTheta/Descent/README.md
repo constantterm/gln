@@ -16,17 +16,48 @@ One exit from this directory is [ThetaConstants](ThetaConstants.lean), imported 
 
 [Descent/ThetaConstants](ThetaConstants.lean) → [Theta/Main](../Theta/Main.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ThetaConstants.lean](ThetaConstants.lean#L170) at line 170
+## Statement of `inr_mem`
 
-~~~lean
-theorem descent : Descent := by
-~~~
+In this directory, [Descent.FibrePower](FibrePower.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Induction.lean](Induction.lean#L97) at line 97
+- $\lbrace j : \mathsf{Fin} \thinspace r \rbrace$
 
-~~~lean
-theorem fibre_power (h : GaussWith e C) (hf : Injective f) (hn : Fintype.card Z + r * Fintype.card ι ≤ n) (hr : r ≤ n)
-~~~
+- $\lbrace b : \iota \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{Sum} . \mathsf{inr} \thinspace ( j , b ) \in \mathsf{range} \thinspace ( \mathsf{Sum} . \mathsf{map} \thinspace a \thinspace ( \mathsf{Prod} . \mathsf{map} \thinspace \mathsf{id} \thinspace f ) ) \leftrightarrow b \in \mathsf{range} \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inr_mem
+    {j : Fin r}
+    {b : ι} :
+    Sum.inr (j, b) ∈ range (Sum.map a (Prod.map id f)) ↔ b ∈ range f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussMapHeight"]
+    m1["FibrePower"]
+    m2["Induction"]
+    m3["ThetaConstants"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Descent.GaussMapHeight](GaussMapHeight.lean) · [Descent.FibrePower](FibrePower.lean) · [Descent.Induction](Induction.lean) · [Descent.ThetaConstants](ThetaConstants.lean)
 
 ## Files here
 
@@ -62,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Motives | 1 | [Descent/ThetaConstants](ThetaConstants.lean) → [CanonicalLifts/ThetaConstantDescent](../../../Motives/AbelianVarieties/ClassicalResults/Heights/CanonicalLifts/ThetaConstantDescent.lean) |
 | Theta | 1 | [Descent/ThetaConstants](ThetaConstants.lean) → [Theta/Main](../Theta/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

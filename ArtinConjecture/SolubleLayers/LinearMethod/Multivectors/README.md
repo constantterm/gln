@@ -16,17 +16,47 @@ One exit from this directory is [Boundary/AnalyticCoordinates](Boundary/Analytic
 
 [Boundary/AnalyticCoordinates](Boundary/AnalyticCoordinates.lean) → [Determinant/IdeleNorm](../../../AllFields/EveryField/Automorphy/CriticalPoints/Determinant/IdeleNorm.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Boundary/AnalyticCoordinates.lean](Boundary/AnalyticCoordinates.lean#L80) at line 80
+## Statement of `cell_right`
 
-~~~lean
-theorem exists_coords (hp : p ≠ 2) (h : IsFam M U δ) {x} (hx : x ∈ U) (o : Off (δ x)) : ∃ v : Emb p K → H (δ x),
-~~~
+In this subtree, [PrincipalSeries.IwasawaDecomposition](PrincipalSeries/IwasawaDecomposition.lean#L162) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ArtinFormalism/RatioShapiro.lean](ArtinFormalism/RatioShapiro.lean#L90) at line 90
+- $( m : k \in U )$
 
-~~~lean
-theorem sum [Fintype I] [Nonempty I] [NeZero N] (full : Blk.Full loc) {T : V → Type} [∀ v, Fintype (T v)] (q : ∀ v, I → T v) (onto : ∀ v, (q v).Surjective)
-~~~
+The conclusion is
+
+$$
+g \cdot k \in \mathsf{cell} \thinspace U \leftrightarrow g \in \mathsf{cell} \thinspace U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cell_right
+    (m : k ∈ U) :
+    g * k ∈ cell U ↔ g ∈ cell U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["IwasawaDecomposition"]
+    m2["CongruenceSubgroupMeans"]
+    m3["Volume"]
+    m4["ZetaFunctional"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[NewVectorLines.Defs](NewVectorLines/Defs.lean) · [PrincipalSeries.IwasawaDecomposition](PrincipalSeries/IwasawaDecomposition.lean) · [Measures.CongruenceSubgroupMeans](Measures/CongruenceSubgroupMeans.lean) · [PrincipalSeries.Volume](PrincipalSeries/Volume.lean) · [PerfectoidPolydiscs.ZetaFunctional](../PerfectoidPolydiscs/ZetaFunctional.lean)
 
 ## Subdirectories
 
@@ -79,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Crystalline | 17 | [Boundary/NormRelations](Boundary/NormRelations.lean) → [Kurihara/Forms](../Crystalline/Kurihara/Forms.lean) |
 | AllFieldsProofs | 7 | [Boundary/AnalyticCoordinates](Boundary/AnalyticCoordinates.lean) → [NormOneUnits/Units](../../../AllFieldsProofs/EveryField/NormOneUnits/Units.lean) |
 | PerfectoidPolydiscs | 7 | [Scalars/Defs](Scalars/Defs.lean) → [PerfectoidPolydiscs/Statement](../PerfectoidPolydiscs/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

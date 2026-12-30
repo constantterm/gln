@@ -16,17 +16,51 @@ One exit from this directory is [WeightZeroSystems](WeightZeroSystems.lean), imp
 
 [Equidistribution/WeightZeroSystems](WeightZeroSystems.lean) → [GoodReductionSpreading/Main](../../Curves/GoodReductionSpreading/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WeightZeroSystems.lean](WeightZeroSystems.lean#L20) at line 20
+## Statement of `deg_zero`
 
-~~~lean
-structure LadicGaloisSystem where
-~~~
+In a related module on the import path, [CharacterIndependence.GeometricSubgroup](../CharacterIndependence/GeometricSubgroup.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DominantRestriction.lean](DominantRestriction.lean#L6) at line 6
+- $\lbrace g : \mathbf{N1} \thinspace A \rbrace$
 
-~~~lean
-def Rst : Prop := ∀ (ka kb A B : Type) [Field ka] [Field kb] [Algebra ka kb] [CommRing A] [IsDomain A] [Algebra ka A] [CommRing B] [IsDomain B] [Algebra ka B] (f : A →ₐ[ka] B),
-~~~
+Here $\mathbf{N1}$ denotes `FractionFieldGaloisGroup`.
+
+The conclusion is
+
+$$
+\mathsf{Deg} \thinspace \mathsf{ka} \thinspace g \thinspace 0 \leftrightarrow \mathsf{Geo} \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deg_zero
+    {g : FractionFieldGaloisGroup A} :
+    Deg ka g 0 ↔ Geo g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DominantRestriction"]
+    m1["GeometricSubgroup"]
+    m2["WeightZeroSystems"]
+    m3["HigherDimensionalDefs"]
+    m4["Restriction"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[Equidistribution.DominantRestriction](DominantRestriction.lean) · [CharacterIndependence.GeometricSubgroup](../CharacterIndependence/GeometricSubgroup.lean) · [Equidistribution.WeightZeroSystems](WeightZeroSystems.lean) · [UnramifiedCorrespondence.HigherDimensionalDefs](../../Assembly/UnramifiedCorrespondence/HigherDimensionalDefs.lean) · [LocalSystems.Restriction](../../EtaleCohomology/LocalSystems/Restriction.lean) · [Chebotarev.Main](../Chebotarev/Main.lean)
 
 ## Files here
 
@@ -64,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BigMonodromy | 4 | [Equidistribution/Part02](Part02.lean) → [BigMonodromy/Normalization](../BigMonodromy/Normalization.lean) |
 | FundamentalGroups | 4 | [Equidistribution/Moments](Moments.lean) → [DrinfeldLemma/Main](../../FundamentalGroups/DrinfeldLemma/Main.lean) |
 | Valuations | 4 | [Equidistribution/WeightZeroSystems](WeightZeroSystems.lean) → [FormalArcs/Main](../../Valuations/FormalArcs/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

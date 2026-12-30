@@ -16,17 +16,43 @@ One exit from this directory is [GaloisBehaviour](GaloisBehaviour.lean), importe
 
 [NormalisedValues/GaloisBehaviour](GaloisBehaviour.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GaloisBehaviour.lean](GaloisBehaviour.lean#L17) at line 17
+## Statement of `choose_two_mul`
 
-~~~lean
-theorem dG_of (hF2 : F2) : RatioMovedByRootOfUnity := by
-~~~
+In this directory, [NormalisedValues.ConstantSecondRatio](ConstantSecondRatio.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DegreeBoundStatements.lean](DegreeBoundStatements.lean#L42) at line 42
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem valueRatioDegreeBound_of_conjugates_bound (hA : RootOfUnityConjugatesDegreeBound) (hS : ValueRatiosSeparable₂) (hG : RatioMovedByRootOfUnity) : ValueRatioDegreeBound := by
-~~~
+The conclusion is
+
+$$
+( n + 1 ) . \mathsf{choose} \thinspace 2 \cdot 2 = ( n + 1 ) \cdot n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem choose_two_mul
+    (n : ℕ) :
+    (n + 1).choose 2 * 2 = (n + 1) * n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConstantSecondRatio"]
+    m1["CharactersAlong<br/>Progressions"]
+    m2["CommonGaloisFactor"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[NormalisedValues.ConstantSecondRatio](ConstantSecondRatio.lean) · [NormalisedValues.CharactersAlongProgressions](CharactersAlongProgressions.lean) · [NormalisedValues.CommonGaloisFactor](CommonGaloisFactor.lean)
 
 ## Files here
 
@@ -80,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LevelImages | 2 | [NormalisedValues/DegreeBound](DegreeBound.lean) → [LevelImages/Main](../LevelImages/Main.lean) |
 | ThetaDivisorExistence | 1 | [NormalisedValues/ValuesInBaseField](ValuesInBaseField.lean) → [ThetaDivisorExistence/ThetaRatioUniqueness](../ThetaDivisorExistence/ThetaRatioUniqueness.lean) |
 | TorsionRationality | 1 | [NormalisedValues/BoundedElementsFinite](BoundedElementsFinite.lean) → [TorsionRationality/SecondClause](../TorsionRationality/SecondClause.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [RieszExtension](RieszExtension.lean), imported 
 
 [Weights/RieszExtension](RieszExtension.lean) → [Basic/Proportions](../../MainComponent/Basic/Proportions.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RieszExtension.lean](RieszExtension.lean#L118) at line 118
+## Statement of `exists_add_of_le`
 
-~~~lean
-theorem ae_ulim_iff_tendsto_prob_zero {p : ∀ i, P i → Prop} :
-~~~
+In this directory, [Weights.Constructions](Constructions.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Constructions.lean](Constructions.lean#L213) at line 213
+- $( h : w \le v )$
 
-~~~lean
-theorem ae_pow {p : P → Prop} (h : ∀ᶠ z in w.ae, p z) : ∀ᶠ y in (w.pow n).ae, ∀ k, p (y k) :=
-~~~
+The conclusion is
+
+$$
+\exists u , v = w + u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_add_of_le
+    (h : w ≤ v) :
+    ∃ u, v = w + u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Constructions"]
+    m2["LawOfLargeNumbersSample"]
+    m3["Cells"]
+    m4["Defs"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Weights.Basic](Basic.lean) · [Weights.Constructions](Constructions.lean) · [Weights.LawOfLargeNumbersSample](LawOfLargeNumbersSample.lean) · [Weights.Cells](Cells.lean) · [CompleteSystems.Defs](../../Heights/CompleteSystems/Defs.lean)
 
 ## Files here
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Congruence | 9 | [Weights/Inequalities](Inequalities.lean) → [Fibre/UniformProportion](../../Congruence/Fibre/UniformProportion.lean) |
 | SecondReduction | 8 | [Weights/Constructions](Constructions.lean) → [Frames/FlatLattices](../../SecondReduction/Frames/FlatLattices.lean) |
 | MainComponent | 6 | [Weights/RieszExtension](RieszExtension.lean) → [Basic/Proportions](../../MainComponent/Basic/Proportions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

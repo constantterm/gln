@@ -16,17 +16,52 @@ One exit from this directory is [Lemmas](Lemmas.lean), imported by [EllipticCurv
 
 [GrothendieckTeichmuller/Lemmas](Lemmas.lean) → [Uniformization/Part06](../../EllipticCurves/Uniformization/Part06.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Lemmas.lean](Lemmas.lean#L127) at line 127
+## Statement of `mem_Pi`
 
-~~~lean
-theorem fg_inc {I : Type} (a : PlaneConfiguration I) (z : PuncturedLine a) :
-~~~
+In this directory, [GrothendieckTeichmuller.Lemmas](Lemmas.lean#L83) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L104) at line 104
+- $\lbrace x : X \rbrace$
 
-~~~lean
-theorem elim_cont (a : PlaneConfiguration I) : Continuous (fun (z : PuncturedLine a) (o : Option I) => o.elim z.1 a.1) := by
-~~~
+- $\lbrace g : G \thinspace X \rbrace$
+
+Here $\mathbf{N1}$ denotes `ProfiniteFundamentalGroup`.
+
+The conclusion is
+
+$$
+g \in \mathbf{N1} \thinspace x \leftrightarrow g \in P \thinspace x \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_Pi
+    {x : X}
+    {g : G X} :
+    g ∈ ProfiniteFundamentalGroup x ↔ g ∈ P x x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Lemmas"]
+    m2["Part06"]
+    m3["Outer"]
+    m4["Part01"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[GrothendieckTeichmuller.Basic](Basic.lean) · [GrothendieckTeichmuller.Lemmas](Lemmas.lean) · [Uniformization.Part06](../../EllipticCurves/Uniformization/Part06.lean) · [GroupLemmas.Outer](../../ProfiniteGroups/GroupLemmas/Outer.lean) · [ProfiniteCompletion.Part01](../../ProfiniteGroups/ProfiniteCompletion/Part01.lean)
 
 ## Files here
 
@@ -56,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 5 | [GrothendieckTeichmuller/Lemmas](Lemmas.lean) → [LemmasPhi/Part01](../../Assembly/LemmasPhi/Part01.lean) |
 | GaugeMatrix | 4 | [GrothendieckTeichmuller/Lemmas](Lemmas.lean) → [GaugeMatrix/MatrixMain](../GaugeMatrix/MatrixMain.lean) |
 | GaugeMatrixLemmas | 3 | [GrothendieckTeichmuller/Lemmas](Lemmas.lean) → [GaugeMatrixLemmas/Part06](../GaugeMatrixLemmas/Part06.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

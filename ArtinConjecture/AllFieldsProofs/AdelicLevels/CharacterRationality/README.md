@@ -16,11 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AdelicLevels/Hig
 
 [CharacterRationality/Main](Main.lean) → [HighestWeightCharacter/RationalValues](../HighestWeightCharacter/RationalValues.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L136) at line 136
+## Statement of `infinitePlace_mk_padicEmbedding_eq`
 
-~~~lean
-theorem chi_mem (Z : Fr k n (UnitaryBaseChange.MatrixAlgebraWithInvolution₂ n k)) (l : AlgebraicWeight (UnitaryBaseChange.DefiniteFrameBoxes.definiteArchimedeanDatum k n)) (hP : IsHalf p W₀ P) (w : Pl k…
-~~~
+In this directory, [CharacterRationality.Main](Main.lean#L72) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( j : \mathsf{InfinitePlace} \thinspace k )$
+
+Here $\mathbf{N1}$ denotes `IntegralHighestWeightModel`.
+
+The conclusion is
+
+$$
+\mathsf{InfinitePlace} . \mathsf{mk} \thinspace ( \iota . \mathsf{toRingHom} . \mathsf{comp} \thinspace ( \mathbf{N1} . \mathsf{sg} \thinspace n \thinspace \iota \thinspace P \thinspace j ) ) = j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem infinitePlace_mk_padicEmbedding_eq
+    (j : InfinitePlace k) :
+    InfinitePlace.mk (ι.toRingHom.comp (IntegralHighestWeightModel.sg n ι P j)) = j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CharacterDefs"]
+    m1["Character<br/>Rationality.Main"]
+    m2["CoefficientSystem.Main"]
+    m3["RationalValues"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Model.CharacterDefs](../ResidualEigenform/Model/CharacterDefs.lean) · [CharacterRationality.Main](Main.lean) · [CoefficientSystem.Main](../ResidualEigenform/Model/CoefficientSystem/Main.lean) · [HighestWeightCharacter.RationalValues](../HighestWeightCharacter/RationalValues.lean)
 
 ## Files here
 
@@ -45,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | HighestWeightCharacter | 1 | [CharacterRationality/Main](Main.lean) → [HighestWeightCharacter/RationalValues](../HighestWeightCharacter/RationalValues.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [NonflatSpecialisation](NonflatSpecialisation.le
 
 [Gates/NonflatSpecialisation](NonflatSpecialisation.lean) → [Nullstellensatz/Corollaries](../Corollaries.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NonflatSpecialisation.lean](NonflatSpecialisation.lean#L50) at line 50
+## Statement of `exists_inv`
 
-~~~lean
-theorem _root_.GaussianFoundations.Nullstellensatz.noFlatSubspace : NoFlatSubspace := by
-~~~
+In this directory, [Gates.Determinant](Determinant.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FixedFields.lean](FixedFields.lean#L177) at line 177
+- $( h : \mathsf{HasDet} \thinspace \gamma . \mathsf{toLinearMap} \thinspace c )$
 
-~~~lean
-theorem _root_.GaussianFoundations.Nullstellensatz.proposition111 : IncompatibleConsistentSystems := by
-~~~
+The conclusion is
+
+$$
+\exists d , \mathsf{HasDet} \thinspace \gamma^{-1} . \mathsf{toLinearMap} \thinspace d \land c \cdot d = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_inv
+    (h : HasDet γ.toLinearMap c) :
+    ∃ d, HasDet γ⁻¹.toLinearMap d ∧ c * d = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Groups"]
+    m1["Determinant"]
+    m2["Traces"]
+    m3["GroupAlgebra"]
+    m4["FixedFields"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Gates.Groups](Groups.lean) · [Gates.Determinant](Determinant.lean) · [Gates.Traces](Traces.lean) · [Gates.GroupAlgebra](GroupAlgebra.lean) · [Gates.FixedFields](FixedFields.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Corollaries.lean | 1 | [Gates/NonflatSpecialisation](NonflatSpecialisation.lean) → [Nullstellensatz/Corollaries](../Corollaries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

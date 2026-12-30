@@ -16,17 +16,49 @@ One exit from this directory is [Statement](Statement.lean), imported by [Whitta
 
 [SaturatedPlaceSets/Statement](Statement.lean) → [Doubling/Nonvanishing](../Proofs/WhittakerExponentBound/Doubling/Nonvanishing.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L9) at line 9
+## Statement of `tensor_assoc₆`
 
-~~~lean
-def St_sat : Prop := ∀ (K : Type) [Field K] [NumberField K] (S : Finset (Pl K)), ∃ S' ⊇ S, LevelPlaces S'
-~~~
+In a related module on the import path, [Doubling.Nonvanishing](../Proofs/WhittakerExponentBound/Doubling/Nonvanishing.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Implication.lean](Implication.lean#L5) at line 5
+- $( a \thinspace b \thinspace c : \mathsf{Multiset} \thinspace \mathbb{C} )$
 
-~~~lean
-def SaturatedPlaceSetsImplication : Prop := NumberFieldPlaces.St_q1 → NumberFieldPlaces.St_q3 → St_sat
-~~~
+The conclusion is
+
+$$
+\mathsf{ten} \thinspace ( \mathsf{ten} \thinspace a \thinspace b ) \thinspace c = \mathsf{ten} \thinspace a \thinspace ( \mathsf{ten} \thinspace b \thinspace c )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tensor_assoc₆
+    (a b c : Multiset ℂ) :
+    ten (ten a b) c = ten a (ten b c)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SaturatedPlace<br/>Sets.Statement"]
+    m1["Nonvanishing"]
+    m2["NumberField<br/>Places.Statement"]
+    m3["NearlyEquivalentForms"]
+    m4["Implication"]
+    m5["Conclusions"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[SaturatedPlaceSets.Statement](Statement.lean) · [Doubling.Nonvanishing](../Proofs/WhittakerExponentBound/Doubling/Nonvanishing.lean) · [NumberFieldPlaces.Statement](../NumberFieldPlaces/Statement.lean) · [Background.NearlyEquivalentForms](../Background/NearlyEquivalentForms.lean) · [SaturatedPlaceSets.Implication](Implication.lean) · [TemperedEverywhere.Conclusions](../Proofs/TemperedEverywhere/Conclusions.lean)
 
 ## Files here
 
@@ -55,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Proofs | 4 | [SaturatedPlaceSets/Implication](Implication.lean) → [SaturatedPlaceSets/Existence](../Proofs/SaturatedPlaceSets/Existence.lean) |
 | SolubleTowers | 1 | [SaturatedPlaceSets/Statement](Statement.lean) → [SolubleTowers/IsobaricSums](../SolubleTowers/IsobaricSums.lean) |
 | StandardFunctionalEquation | 1 | [SaturatedPlaceSets/Statement](Statement.lean) → [StandardFunctionalEquation/Statement](../StandardFunctionalEquation/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

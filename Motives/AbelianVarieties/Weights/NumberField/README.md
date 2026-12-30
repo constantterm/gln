@@ -16,17 +16,52 @@ One exit from this directory is [SumOverPlaces](SumOverPlaces.lean), imported by
 
 [NumberField/SumOverPlaces](SumOverPlaces.lean) → [Weights/Main](../Main.lean) → … 5 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SumOverPlaces.lean](SumOverPlaces.lean#L210) at line 210
+## Statement of `isInertiaAt_rat`
 
-~~~lean
-theorem primeSumTheorem (CF : ClassFunctionTheorem ℓ) : PrimeSumTheorem ℓ := primeSum_of_traceSum (traceSumTheorem CF)
-~~~
+In this directory, [NumberField.GaloisGroup](GaloisGroup.lean#L68) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaloisGroup.lean](GaloisGroup.lean#L319) at line 319
+- $( v : \mathsf{Place} \thinspace \mathbb{Q} )$
 
-~~~lean
-theorem exists_bijOn {p : ℕ} (hp : p.Prime) (hd : ¬ (p : ℤ) ∣ NumberField.discr K) {F : AbsoluteGaloisGroupOfRationals} (h : IsFrobenius p F) :
-~~~
+- $( \sigma : \mathbf{N1} \thinspace \mathbb{Q} )$
+
+Here $\mathbf{N1}$ denotes `NumberFieldGaloisGroup`.
+
+The conclusion is
+
+$$
+\mathsf{IsInertiaAt} \thinspace v \thinspace \sigma \leftrightarrow \mathsf{IsInertia} \thinspace ( \mathsf{below} \thinspace v ) \thinspace \sigma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isInertiaAt_rat
+    (v : Place ℚ)
+    (σ : NumberFieldGaloisGroup ℚ) :
+    IsInertiaAt v σ ↔ IsInertia (below v) σ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Places"]
+    m1["GaloisGroup"]
+    m2["InductionToRationals"]
+    m3["TraceSystems"]
+    m4["Frobenius"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[NumberField.Places](Places.lean) · [NumberField.GaloisGroup](GaloisGroup.lean) · [NumberField.InductionToRationals](InductionToRationals.lean) · [NumberField.TraceSystems](TraceSystems.lean) · [Galois.Frobenius](../../Shtukas/Galois/Frobenius.lean)
 
 ## Files here
 
@@ -67,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Purity | 3 | [NumberField/GaloisGroup](GaloisGroup.lean) → [Purity/TopWeight](../Purity/TopWeight.lean) |
 | ArithmeticSquare | 1 | [NumberField/GaloisGroup](GaloisGroup.lean) → [Galois/Frobenius](../../ArithmeticSquare/Galois/Frobenius.lean) |
 | LFunction | 1 | [NumberField/Main](Main.lean) → [LFunction/Main](../LFunction/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

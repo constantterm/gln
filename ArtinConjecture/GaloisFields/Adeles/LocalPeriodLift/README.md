@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [RankinSelberg/Lo
 
 [LocalPeriodLift/Main](Main.lean) → [LocalIntegrals/Main](../../../SolubleLayers/AutomorphicForms/RankinSelberg/LocalIntegrals/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L59) at line 59
+## Statement of `finiteAdeleSingle_same`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.PeriodInvarianceFactorisation.xLift_holds : ArtinGalois.AutomorphicHeckeAnalysis.PeriodInvarianceFactorisation.PeriodLiftClaim := by
-~~~
+In this directory, [LocalPeriodLift.InfinitePart](InfinitePart.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PlaceEmbedding.lean](PlaceEmbedding.lean#L61) at line 61
+- $( u : \mathbf{N1} . \mathsf{Pl} \thinspace k )$
 
-~~~lean
-theorem jFin_cast {N : ℕ} {a b : RamanujanSelberg.Pl k} (h : a = b) (z : GL (Fin N) (a.adicCompletion k)) :
-~~~
+- $( q : u . \mathsf{adicCompletion} \thinspace k )$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+\mathsf{sgF} \thinspace u \thinspace q \thinspace u = q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem finiteAdeleSingle_same
+    (u : RamanujanSelberg.Pl k)
+    (q : u.adicCompletion k) :
+    sgF u q u = q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConjugatePlace"]
+    m1["InfinitePart"]
+    m2["PeriodInvariance"]
+    m3["PlaceEmbedding"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[AdditiveCharacter.ConjugatePlace](../AdditiveCharacter/ConjugatePlace.lean) · [LocalPeriodLift.InfinitePart](InfinitePart.lean) · [Periods.PeriodInvariance](../../Statements/Periods/PeriodInvariance.lean) · [LocalPeriodLift.PlaceEmbedding](PlaceEmbedding.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 4 | [LocalPeriodLift/Main](Main.lean) → [LocalIntegrals/Main](../../../SolubleLayers/AutomorphicForms/RankinSelberg/LocalIntegrals/Main.lean) |
 | AutomorphicForms | 1 | [LocalPeriodLift/Main](Main.lean) → [LocalComponents/LocalTranslation](../../AutomorphicForms/LocalComponents/LocalTranslation.lean) |
 | PadicGroups | 1 | [LocalPeriodLift/Main](Main.lean) → [SymmetricSpace/GlobalPointsDense](../../PadicGroups/SymmetricSpace/GlobalPointsDense.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Ideles/Defs](Ideles/Defs.lean), imported by [Au
 
 [Ideles/Defs](Ideles/Defs.lean) → [LanglandsGroupIsogeny/Steps](../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/LanglandsGroupIsogeny/Steps.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Ideles/Defs.lean](Ideles/Defs.lean#L206) at line 206
+## Statement of `Fr_snd`
 
-~~~lean
-theorem isClosedEmbedding_padicIdele : IsClosedEmbedding fun x => (padicIdele j x : GaussianFoundations.Ideles.Class F) :=
-~~~
+In this directory, [Shimura.FrobeniusFlow](FrobeniusFlow.lean#L80) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DecompositionGroups/CharacterEulerFactors.lean](DecompositionGroups/CharacterEulerFactors.lean#L88) at line 88
+- $( s )$
 
-~~~lean
-theorem eventually_euler (χ : Ideles.Class F →ₜ* Circle) : ∀ᶠ v in cofinite, euler χ v = χ (primeClass v) :=
-~~~
+The conclusion is
+
+$$
+\exists a , ( W . \mathsf{Fr} \thinspace s ) . 1 . 2 = \mathsf{central} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Fr_snd
+    (s) :
+    ∃ a, (W.Fr s).1.2 = central a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Points"]
+    m1["FrobeniusFlow"]
+    m2["SpecialPoints"]
+    m3["DistantTranslates"]
+    m4["Equicontinuity"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Shimura.Points](Points.lean) · [Shimura.FrobeniusFlow](FrobeniusFlow.lean) · [GenericPoints.SpecialPoints](../Descent/RuledSurface/Packings/GenericPoints/SpecialPoints.lean) · [Recurrence.DistantTranslates](../Descent/Recurrence/DistantTranslates.lean) · [ReaderField.Equicontinuity](../Frames/ReaderField/Equicontinuity.lean)
 
 ## Subdirectories
 
@@ -75,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConstantExtension | 6 | [DecompositionGroups/ArtinPullback](DecompositionGroups/ArtinPullback.lean) → [ConstantExtension/Statement](../ConstantExtension/Statement.lean) |
 | GaussPoints | 6 | [DecompositionGroups/InducedEulerFactors](DecompositionGroups/InducedEulerFactors.lean) → [Primes/Main](../GaussPoints/Place/Primes/Main.lean) |
 | LanglandsGroup | 6 | [DecompositionGroups/CharacterEulerFactors](DecompositionGroups/CharacterEulerFactors.lean) → [AutomorphicForms/GL1](../../LanglandsGroup/AutomorphicForms/GL1.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

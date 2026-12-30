@@ -16,17 +16,44 @@ One exit from this directory is [Part05](Part05.lean), imported by [ProPGrothend
 
 [LemmasPart02/Part05](Part05.lean) → [BigImage/SecondDiscWithSplitMaps](../../BigImage/SecondDiscWithSplitMaps.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part05.lean](Part05.lean#L134) at line 134
+## Statement of `Fd.l0`
 
-~~~lean
-theorem coneFrameCocycles_holds : ConeFrameCocycles := fun p _ G _ _ _ W X => ⟨fun _ => X.ak, fun ψ => ⟨fun ⟨n, o⟩ => by
-~~~
+In this directory, [LemmasPart02.Part05](Part05.lean#L124) gives the following theorem. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L54) at line 54
+The conclusion is
 
-~~~lean
-theorem monodromy_lemma_holds : ZeroLocusAndDegreeAtOne := monodromy_lemma_of_finitelyGenerated K.chainDegreesNonneg_holds
-~~~
+$$
+\mathsf{IsPointOfLevel} \thinspace \mathsf{ev} \thinspace 0 \leftrightarrow \mathsf{ev} \thinspace \circ X . \rho = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Fd.l0 :
+    IsPointOfLevel ev 0 ↔ ev ∘ X.ρ = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part06"]
+    m1["Part05"]
+    m2["Part08"]
+    m3["SecondDiscWithSplitMaps"]
+    m4["MagnusRepresentation<br/>OverIwasawaAlgebra"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[LemmasPart02.Part06](Part06.lean) · [LemmasPart02.Part05](Part05.lean) · [LemmasPart02.Part08](Part08.lean) · [BigImage.SecondDiscWithSplitMaps](../../BigImage/SecondDiscWithSplitMaps.lean) · [BigMonodromy.MagnusRepresentationOverIwasawaAlgebra](../../../ProPReciprocityLaw/ReciprocityAtEveryPrime/BigMonodromy/MagnusRepresentationOverIwasawaAlgebra.lean)
 
 ## Files here
 
@@ -68,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProPReciprocityLaw | 3 | [LemmasPart02/Part03](Part03.lean) → [BigMonodromy/BigImageOfMagnusRepresentation](../../../ProPReciprocityLaw/ReciprocityAtEveryPrime/BigMonodromy/BigImageOfMagnusRepresentation.lean) |
 | LemmasPart05 | 2 | [LemmasPart02/Part02](Part02.lean) → [LemmasPart05/Main](../LemmasPart05/Main.lean) |
 | LemmasPart06 | 2 | [LemmasPart02/Part03](Part03.lean) → [LemmasPart06/Main](../LemmasPart06/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

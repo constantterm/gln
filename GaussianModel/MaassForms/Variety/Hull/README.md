@@ -16,17 +16,44 @@ One exit from this directory is [Product](Product.lean), imported by [Axiomatic/
 
 [Hull/Product](Product.lean) → [Sheaves/Slopes](../Axiomatic/Sheaves/Slopes.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Product.lean](Product.lean#L150) at line 150
+## Statement of `source_mem_sys`
 
-~~~lean
-theorem IsPetridis.exc_le_petridis (p : IsPetridis k R t N P J X) (h : k.Rich) (sub : R ⊆ S) (x : On S X) (j : On S J) (km : k M) (m : On Sᶜ M)
-~~~
+In this directory, [Hull.Basic](Basic.lean#L14) gives the following theorem. Section variables and instances remain in scope.
 
-From [Minimiser.lean](Minimiser.lean#L161) at line 161
+The conclusion is
 
-~~~lean
-theorem unnormalisedHull_le_layers {K : ℕ → Ω.Sub ι} {δ : ℝ} (h : ∀ i : ℕ, IsMinimiser k (i * δ) N A (K i)) (m : ℕ) : rawHull k (m * δ) N A ≤
-~~~
+$$
+k \thinspace ( \mathsf{sys} \thinspace N \thinspace A ) . \mathsf{source} \leftrightarrow k \thinspace N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem source_mem_sys :
+    k (sys N A).source ↔ k N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Product"]
+    m1["Basic"]
+    m2["Map"]
+    m3["Mixture"]
+    m4["CoveringsInclusions"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Hull.Product](Product.lean) · [Hull.Basic](Basic.lean) · [Hull.Map](Map.lean) · [Hull.Mixture](Mixture.lean) · [Hull.CoveringsInclusions](CoveringsInclusions.lean)
 
 ## Files here
 
@@ -65,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SteinbergForms | 10 | [Hull/Map](Map.lean) → [Model/RationalStructure](../../../SteinbergForms/Model/RationalStructure.lean) |
 | Main.lean | 9 | [Hull/Basic](Basic.lean) → [Variety/Main](../Main.lean) |
 | AllRanks | 7 | [Hull/Basic](Basic.lean) → [Base/Hulls](../../../AllRanks/Base/Hulls.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

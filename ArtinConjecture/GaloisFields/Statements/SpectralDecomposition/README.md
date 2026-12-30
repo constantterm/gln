@@ -16,17 +16,51 @@ One exit from this directory is [HeckeOperatorsL2](HeckeOperatorsL2.lean), impor
 
 [SpectralDecomposition/HeckeOperatorsL2](HeckeOperatorsL2.lean) → [CapelliOperator/Main](../../RealGroups/CapelliOperator/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HeckeOperatorsL2.lean](HeckeOperatorsL2.lean#L15) at line 15
+## Statement of `smo_iff_aSmo`
 
-~~~lean
-def CapMeas : Prop := ∀ (k : DworkFamily.St.Fld) [NumberField k] [IsCMField k] (r : ℕ) (Sg : Finset (RamanujanSelberg.Pl k)) (p : InfinitePlace k) (cj : Bool)
-~~~
+In a related module on the import path, [Parts.Part01Key06](../../Parts/Part01Key06.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EigenfunctionModule.lean](EigenfunctionModule.lean#L11) at line 11
+- $( f : \mathbf{N1} . G \thinspace k \thinspace r \to \mathbb{C} )$
 
-~~~lean
-def inverseRootsAt {k : Type} [Field k] [NumberField k] {r : ℕ} (x : Dat k) (v : RamanujanSelberg.Pl k) (i : Fin r) : ℂ :=
-~~~
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`, $\mathbf{N2}$ denotes `IsSmoothAtInfinity`, $\mathbf{N3}$ denotes `IsSmoothAlongFlows`.
+
+The conclusion is
+
+$$
+\mathbf{N2}_{3} \thinspace f \leftrightarrow \mathbf{N3} \thinspace \mathsf{Pt} \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem smo_iff_aSmo
+    (f : RamanujanSelberg.G k r → ℂ) :
+    IsSmoothAtInfinity₃ f ↔ IsSmoothAlongFlows Pt f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Generalized<br/>Eigenfunctions"]
+    m1["Part01Key06"]
+    m2["Unimodularity"]
+    m3["HeckeCalculus"]
+    m4["JointSpectral<br/>Representation"]
+    m5["Part01Key07"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[SpectralDecomposition.GeneralizedEigenfunctions](GeneralizedEigenfunctions.lean) · [Parts.Part01Key06](../../Parts/Part01Key06.lean) · [AdelicMeasures.Unimodularity](../AdelicMeasures/Unimodularity.lean) · [ConverseTheorem.HeckeCalculus](../ConverseTheorem/HeckeCalculus.lean) · [SpectralDecomposition.JointSpectralRepresentation](JointSpectralRepresentation.lean) · [Parts.Part01Key07](../../Parts/Part01Key07.lean)
 
 ## Files here
 
@@ -72,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConditionalForms | 10 | [SpectralDecomposition/FibreFamily](FibreFamily.lean) → [ConditionalForms/Part14](../ConditionalForms/Part14.lean) |
 | TraceFormula | 6 | [SpectralDecomposition/HeckeOperatorsL2](HeckeOperatorsL2.lean) → [IrrelevantOrbits/Main](../../TraceFormula/IrrelevantOrbits/Main.lean) |
 | HarmonicAnalysis | 3 | [SpectralDecomposition/JointSpectralRepresentation](JointSpectralRepresentation.lean) → [SpectralDisintegration/DefsKey](../../HarmonicAnalysis/SpectralDisintegration/DefsKey.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

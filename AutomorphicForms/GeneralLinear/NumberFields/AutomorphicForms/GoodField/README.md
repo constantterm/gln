@@ -16,17 +16,54 @@ One exit from this directory is [SolubleTowers](SolubleTowers.lean), imported by
 
 [GoodField/SolubleTowers](SolubleTowers.lean) → [Parts/Footing](../../Parts/Footing.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SolubleTowers.lean](SolubleTowers.lean#L8) at line 8
+## Statement of `isMotivicAt`
 
-~~~lean
-theorem towers : LanglandsGroupStatements.PrimeSteps → EndTowers := endTowers GoodFieldModel.endLocal NoTransfers.end_core
-~~~
+In this directory, [GoodField.LocalClauses](LocalClauses.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Theorem.lean](Theorem.lean#L10) at line 10
+- $( \mathsf{an} : \mathsf{GlobalAt} \thinspace K )$
 
-~~~lean
-theorem endTowers (lo : GoodFieldModel.EndLocal) (C : Descent.Core) (p : LanglandsGroupStatements.PrimeSteps) : EndTowers := endTowers_of (endGood lo C) p
-~~~
+- $( \mathsf{lo} : \mathsf{LocalAt} \thinspace K \thinspace R_{0} \thinspace A )$
+
+- $\lbrace j \rbrace$
+
+- $\lbrace a : \mathsf{Sys} \thinspace K \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{IsOfWeight} \thinspace j \thinspace a \to \mathsf{IsMotivicAt} \thinspace j \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isMotivicAt
+    (an : GlobalAt K)
+    (lo : LocalAt K R₀ A)
+    {j}
+    {a : Sys K} :
+    IsOfWeight j a → IsMotivicAt j a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ArtinLFunctions"]
+    m1["LocalClauses"]
+    m2["Theorem"]
+    m3["ExistenceOverOneField"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[GoodField.ArtinLFunctions](ArtinLFunctions.lean) · [GoodField.LocalClauses](LocalClauses.lean) · [GoodField.Theorem](Theorem.lean) · [AdmissibleFields.ExistenceOverOneField](../../../../../Reciprocity/AllWeights/AutomorphicForms/AdmissibleFields/ExistenceOverOneField.lean)
 
 ## Files here
 
@@ -69,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleFields | 2 | [GoodField/SolubleTowers](SolubleTowers.lean) → [SolubleFields/InductionLemmas](../SolubleFields/InductionLemmas.lean) |
 | CyclicBaseChange | 1 | [GoodField/SolubleTowers](SolubleTowers.lean) → [CyclicBaseChange/SolubleTowers](../CyclicBaseChange/SolubleTowers.lean) |
 | Parts | 1 | [GoodField/SolubleTowers](SolubleTowers.lean) → [Parts/Footing](../../Parts/Footing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

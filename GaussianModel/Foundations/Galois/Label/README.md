@@ -16,17 +16,52 @@ One exit from this directory is [Haar](Haar.lean), imported by [MaassForms/RichF
 
 [Label/Haar](Haar.lean) → [RichFields/Mixture](../../../MaassForms/RichFields/Mixture.lean) → … 2 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Haar.lean](Haar.lean#L98) at line 98
+## Statement of `exists_image`
 
-~~~lean
-theorem SubField.HasPackings.exists_label (p : k.HasPackings) {T : Type*} [MeasurableSpace T] [StandardBorelSpace T] (μ : Measure T)
-~~~
+In this directory, [Label.Basic](Basic.lean#L115) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L43) at line 43
+- $( \varphi : \mathsf{Emb} \thinspace L^{\prime} \thinspace L )$
 
-~~~lean
-@[simp] theorem law_image (φ : Emb L L') : (u.image φ).law = u.law := rfl
-~~~
+- $( h : \forall V , \exists X , \varphi \thinspace X = u \thinspace V )$
+
+The conclusion is
+
+$$
+\exists v : \mathsf{Label} \thinspace L^{\prime} \thinspace T , v . \mathsf{image} \thinspace \varphi = u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_image
+    (φ : Emb L' L)
+    (h : ∀ V, ∃ X, φ X = u V) :
+    ∃ v : Label L' T, v.image φ = u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Basic"]
+    m2["Independence"]
+    m3["Extension"]
+    m4["FiniteIntegral"]
+    m5["LabelsAndReadings"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Label.Defs](Defs.lean) · [Label.Basic](Basic.lean) · [Sites.Independence](../../Sites/Independence.lean) · [Label.Extension](Extension.lean) · [Label.FiniteIntegral](FiniteIntegral.lean) · [Grading.LabelsAndReadings](../../../RationalPoints/Construction/BellInequality/GradedSheaves/Grading/LabelsAndReadings.lean)
 
 ## Files here
 
@@ -65,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Integers | 3 | [Label/DirectIntegral](DirectIntegral.lean) → [AbsoluteGalois/SplitPrimesDetermineCover](../../Integers/AbsoluteGalois/SplitPrimesDetermineCover.lean) |
 | Cocycle | 2 | [Label/Haar](Haar.lean) → [Cocycle/Solution](../Cocycle/Solution.lean) |
 | Existence | 2 | [Label/JointLabel](JointLabel.lean) → [Flags/Defs](../../Existence/Flags/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

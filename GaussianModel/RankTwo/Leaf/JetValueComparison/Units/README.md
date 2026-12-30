@@ -16,17 +16,47 @@ One exit from this directory is [IdealDegrees](IdealDegrees.lean), imported by [
 
 [Units/IdealDegrees](IdealDegrees.lean) → [JetValueComparison/Units](../Units.lean) → … 15 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [IdealDegrees.lean](IdealDegrees.lean#L98) at line 98
+## Statement of `short_mono_order`
 
-~~~lean
-theorem rk_le_shift (p : 0 ≤ ε) (e : (ε : ℝ) ≤ c) (l : c ≤ m) : rk (Δ ⊓ 𝒜.polys m (c - ε)) ≤ rk ((𝒜.mulBy m m 0 ε).image Δ ⊓ 𝒜.polys m c) := by
-~~~
+In this directory, [Units.SubsystemProportion](SubsystemProportion.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OrderIdeal.lean](OrderIdeal.lean#L102) at line 102
+- $( l : o \le o^{\prime} )$
 
-~~~lean
-theorem exists_ideal (c : Continuous χ) (pos : ∀ θ, 0 ≤ χ θ) (p : 0 < w) : ∀ᶠ d in atTop, ∀ e > 0, ∀ᶠ δ in 𝓝 0, ∀ S (T : Sys 𝓛), Label S d δ T → ∀ᶠ v in atTop,
-~~~
+The conclusion is
+
+$$
+O . \mathsf{short} \thinspace A \thinspace Y \thinspace o \thinspace \theta \le O . \mathsf{short} \thinspace A \thinspace Y \thinspace o^{\prime} \thinspace \theta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem short_mono_order
+    (l : o ≤ o') :
+    O.short A Y o θ ≤ O.short A Y o' θ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompleteLattice"]
+    m1["SubsystemProportion"]
+    m2["GeneralConstants"]
+    m3["OrderHeightBoundShort"]
+    m4["Units"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[RichFields.CompleteLattice](../../../../MaassForms/RichFields/CompleteLattice.lean) · [Units.SubsystemProportion](SubsystemProportion.lean) · [Heights.GeneralConstants](../../Heights/GeneralConstants.lean) · [JetValueComparison.OrderHeightBoundShort](../OrderHeightBoundShort.lean) · [JetValueComparison.Units](../Units.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Units.lean | 3 | [Units/IdealDegrees](IdealDegrees.lean) → [JetValueComparison/Units](../Units.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,54 @@ One exit from this directory is [LevelsAndLattices](LevelsAndLattices.lean), imp
 
 [NonPolarizable/LevelsAndLattices](LevelsAndLattices.lean) → [ExactWeights/SenOperatorBound](../../PadicHodgeTheory/ExactWeights/SenOperatorBound.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LevelsAndLattices.lean](LevelsAndLattices.lean#L1376) at line 1376
+## Statement of `exists_increasingCompPerm_eq`
 
-~~~lean
-theorem isGen (j : ℕ) (hℓ : ℓ.Prime) : ∃ h : HeckeRingGLAwayS p n S, IsGen n j ℓ h := by
-~~~
+In this directory, [NonPolarizable.MatrixBlocks](MatrixBlocks.lean#L347) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RegularityAndLimit.lean](RegularityAndLimit.lean#L384) at line 384
+- $( f : \mathsf{Fin} \thinspace r \to \mathsf{Fin} \thinspace R )$
 
-~~~lean
-theorem twI_holds : TwI := NormCharacterTwist.twIMain
-~~~
+- $( \mathsf{hf} : \mathsf{Function} . \mathsf{Injective} \thinspace f )$
+
+Here $\mathbf{N1}$ denotes `increasingCompPerm`.
+
+The conclusion is
+
+$$
+\exists x , \mathbf{N1} \thinspace x = f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_increasingCompPerm_eq
+    (f : Fin r → Fin R)
+    (hf : Function.Injective f) :
+    ∃ x, increasingCompPerm x = f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LevelsAndLattices"]
+    m1["MatrixBlocks"]
+    m2["Statements"]
+    m3["QuadraticCuspidal"]
+    m4["Main"]
+    m5["MonomialCohomologyMap"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[NonPolarizable.LevelsAndLattices](LevelsAndLattices.lean) · [NonPolarizable.MatrixBlocks](MatrixBlocks.lean) · [GeneralLinearCohomology.Statements](../GeneralLinearCohomology/Statements.lean) · [BaseChange.QuadraticCuspidal](../BaseChange/QuadraticCuspidal.lean) · [NonPolarizable.Main](Main.lean) · [NonPolarizable.MonomialCohomologyMap](MonomialCohomologyMap.lean)
 
 ## Files here
 
@@ -73,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 4 | [NonPolarizable/Main](Main.lean) → [RegularAlgebraic/HeckeValuesRationality](../../Assembly/RegularAlgebraic/HeckeValuesRationality.lean) |
 | HomologicalAlgebra | 2 | [NonPolarizable/LevelsAndLattices](LevelsAndLattices.lean) → [WeightedShifting/IntegralEntries](../../HomologicalAlgebra/WeightedShifting/IntegralEntries.lean) |
 | ArtinConjecture | 1 | [NonPolarizable/InteriorBoundaryClasses](InteriorBoundaryClasses.lean) → [BalancedRepresentations/IntegralModel](../../../../ArtinConjecture/AllFieldsProofs/GaloisRepresentations/BalancedRepresentations/IntegralModel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

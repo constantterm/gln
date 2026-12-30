@@ -16,17 +16,47 @@ One exit from this directory is [Limit](Limit.lean), imported by [MainConjecture
 
 [Approximation/Limit](Limit.lean) → [Density/Approximation](../Approximation.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Limit.lean](Limit.lean#L189) at line 189
+## Statement of `toMat_one_left`
 
-~~~lean
-theorem limit {O' : Type} [IsDomain O] [CharZero O] [Algebra ℤ_[p] O] [Module.Finite ℤ_[p] O] [PComplete p O] [Finite (ResidueField O)]
-~~~
+In this directory, [Approximation.Algebra](Algebra.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SpreadingOut.lean](SpreadingOut.lean#L193) at line 193
+- $( y : \mathsf{Mat} \thinspace n \thinspace B )$
 
-~~~lean
-theorem tame_char [Finite (ResidueField B)] (hp : (p : B) ∈ maximalIdeal B) {e : ℕ} {w : Place p} {τ : 𝔾 p}
-~~~
+The conclusion is
+
+$$
+\mathsf{toMat} \thinspace ( 1 : \mathsf{Fin} \thinspace n \to B ) \thinspace y = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem toMat_one_left
+    (y : Mat n B) :
+    toMat (1 : Fin n → B) y = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Algebra"]
+    m2["GroupHomomorphisms"]
+    m3["SpreadingOut"]
+    m4["Marking"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Density.Defs](../Defs.lean) · [Approximation.Algebra](Algebra.lean) · [Approximation.GroupHomomorphisms](GroupHomomorphisms.lean) · [Approximation.SpreadingOut](SpreadingOut.lean) · [Density.Marking](../Marking.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Approximation.lean | 1 | [Approximation/Limit](Limit.lean) → [Density/Approximation](../Approximation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

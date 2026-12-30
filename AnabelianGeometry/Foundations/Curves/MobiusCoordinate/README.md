@@ -16,17 +16,62 @@ One exit from this directory is [Frobenius](Frobenius.lean), imported by [Fundam
 
 [MobiusCoordinate/Frobenius](Frobenius.lean) → [RepresentationPullback/Part01](../../FundamentalGroups/RepresentationPullback/Part01.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Frobenius.lean](Frobenius.lean#L32) at line 32
+## Statement of `mem_iff_valuation_le_of_mul_eq`
 
-~~~lean
-theorem positiveDegreePowerIsFrobeniusPower_holds : PositiveDegreePowerIsFrobeniusPower := by
-~~~
+In this directory, [MobiusCoordinate.PlaceDichotomy](PlaceDichotomy.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ResidueFieldCardinality.lean](ResidueFieldCardinality.lean#L9) at line 9
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem card_residueField_below_eq_prime_pow {C : Type} [Field C] (p : ℕ) [hp : Fact p.Prime] [CharP C p]
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $( W : \mathbf{N1} \thinspace K )$
+
+- $( y \thinspace a \thinspace b : K )$
+
+- $( \mathsf{hb} : b \ne 0 )$
+
+- $( h : y \cdot b = a )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+y \in W \leftrightarrow W . \mathsf{valuation} \thinspace a \le W . \mathsf{valuation} \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_iff_valuation_le_of_mul_eq
+    {K : Type}
+    [Field K]
+    (W : ValuationSubring K)
+    (y a b : K)
+    (hb : b ≠ 0)
+    (h : y * b = a) :
+    y ∈ W ↔ W.valuation a ≤ W.valuation b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RationalRepresentation"]
+    m1["PlaceDichotomy"]
+    m2["PointsOfPlaces"]
+    m3["FinitelyManyPoints"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[MobiusCoordinate.RationalRepresentation](RationalRepresentation.lean) · [MobiusCoordinate.PlaceDichotomy](PlaceDichotomy.lean) · [MobiusCoordinate.PointsOfPlaces](PointsOfPlaces.lean) · [ExponentOne.FinitelyManyPoints](../../FundamentalGroups/ExponentOne/FinitelyManyPoints.lean)
 
 ## Files here
 
@@ -66,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Valuations | 2 | [MobiusCoordinate/Frobenius](Frobenius.lean) → [Approximation/FrobeniusCongruenceBase](../../Valuations/Approximation/FrobeniusCongruenceBase.lean) |
 | Assembly | 1 | [MobiusCoordinate/Main](Main.lean) → [FunctionFieldHomomorphisms/LocalFromParts](../../Assembly/FunctionFieldHomomorphisms/LocalFromParts.lean) |
 | GaloisRepresentations | 1 | [MobiusCoordinate/Frobenius](Frobenius.lean) → [FunctionFieldDescent/Frobenius](../../GaloisRepresentations/FunctionFieldDescent/Frobenius.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [ConductorOnSupport/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `exists_exp`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.L4.conductorBoundOfArtinConductor_holds : ArtinGalois.AutomorphicHeckeAnalysis.L4.ConductorBoundOfArtinConductor :=
-~~~
+In this directory, [ConductorOnSupport.CongruenceSubgroups](CongruenceSubgroups.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Reduction.lean](Reduction.lean#L55) at line 55
+- $( v : \mathbf{N1} . \mathsf{Pl} \thinspace k )$
 
-~~~lean
-theorem _root_.ArtinGaloisProofs.ConductorCarrier.conductorBoundOfArtinConductor_of_pieces (hD : CCDual) (hSu : ConductorOfSumBound) (hP : CCPlace) (hCa : CCCarrier) (hN : CCNorm) :
-~~~
+- $( L : \mathbb{N} )$
+
+- $( \mathsf{hL} : 0 \lt L )$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+\exists e : \mathbb{N} , \mathsf{Valued} . v \thinspace ( L : v . \mathsf{adicCompletion} \thinspace k ) = \mathsf{WithZero} . \mathsf{exp} \thinspace ( - ( e : \mathbb{Z} ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_exp
+    (v : RamanujanSelberg.Pl k)
+    (L : ℕ)
+    (hL : 0 < L) :
+    ∃ e : ℕ, Valued.v (L : v.adicCompletion k) = WithZero.exp (-(e : ℤ))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LevelGroup"]
+    m1["CongruenceSubgroups"]
+    m2["LocalBound"]
+    m3["ElementarySymmetric"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ConductorOnSupport.LevelGroup](LevelGroup.lean) · [ConductorOnSupport.CongruenceSubgroups](CongruenceSubgroups.lean) · [ConductorOnSupport.LocalBound](LocalBound.lean) · [CuspFormLift.ElementarySymmetric](../CuspFormLift/ElementarySymmetric.lean)
 
 ## Files here
 
@@ -64,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | CuspFormLift | 2 | [ConductorOnSupport/Reduction](Reduction.lean) → [CuspFormLift/SphericalVector](../CuspFormLift/SphericalVector.lean) |
 | SolubleLayers | 1 | [ConductorOnSupport/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

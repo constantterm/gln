@@ -16,17 +16,55 @@ One exit from this directory is [GeometricGroupComparison](GeometricGroupCompari
 
 [CurvesBelowTowers/GeometricGroupComparison](GeometricGroupComparison.lean) → [Layers/RiemannExistence](../../ReciprocityLaw/Layers/RiemannExistence.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [GeometricGroupComparison.lean](GeometricGroupComparison.lean#L148) at line 148
+## Statement of `exists_geometricGroup_eq_of_le`
 
-~~~lean
-theorem geometricGroup_comparison : CurvesBelowTowersStatements.CurveTowerComparison := by
-~~~
+In this directory, [CurvesBelowTowers.FieldsBelowCurve](FieldsBelowCurve.lean#L80) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FieldsBelowCurve.lean](FieldsBelowCurve.lean#L101) at line 101
+- $\lbrace L \thinspace M : \mathbf{N1} \thinspace F \thinspace \Omega \rbrace$
 
-~~~lean
-theorem mem_of_mem_of_mem_constantExtension [CharZero F] [IsAlgClosed Ω] {L M : IntermediateField F Ω} (hML : M ≤ L) [Algebra.IsAlgebraic M Ω]
-~~~
+- $( \mathsf{hML} : M \le L )$
+
+- $( s : \mathsf{Ge} \thinspace L )$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`.
+
+The conclusion is
+
+$$
+\exists t : \mathsf{Ge} \thinspace M , \forall x , t . 1 \thinspace x = s . 1 \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_geometricGroup_eq_of_le
+    {L M : IntermediateField F Ω}
+    (hML : M ≤ L)
+    (s : Ge L) :
+    ∃ t : Ge M, ∀ x, t.1 x = s.1 x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["FieldsBelowCurve"]
+    m2["CurveToSolutionSubfield"]
+    m3["CurveBelowCriterion"]
+    m4["ConstantExtension"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[CurvesBelowTowers.Statements](Statements.lean) · [CurvesBelowTowers.FieldsBelowCurve](FieldsBelowCurve.lean) · [CurvesBelowTowers.CurveToSolutionSubfield](CurveToSolutionSubfield.lean) · [CurvesBelowTowers.CurveBelowCriterion](CurveBelowCriterion.lean) · [Curves.ConstantExtension](../CuspidalExtensions/Curves/ConstantExtension.lean)
 
 ## Subdirectories
 
@@ -85,5 +123,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LemmasTwo | 15 | [CurvesBelowTowers/ProPSurfaceGroup](ProPSurfaceGroup.lean) → [Lemmas/Part07](../LemmasTwo/Part20/Part01/Lemmas/Part07.lean) |
 | HyperbolicCurves | 12 | [CurvesBelowTowers/GeometricGroupComparison](GeometricGroupComparison.lean) → [SubPadicFields/CommutingLinearMap](../HyperbolicCurves/SubPadicFields/CommutingLinearMap.lean) |
 | HomConjecture | 10 | [CurvesBelowTowers/Embedding](Embedding.lean) → [HomConjecture/CurveSource](../HomConjecture/CurveSource.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

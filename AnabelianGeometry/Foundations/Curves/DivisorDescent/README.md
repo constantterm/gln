@@ -16,17 +16,52 @@ One exit from this directory is [AutomorphismAction](AutomorphismAction.lean), i
 
 [DivisorDescent/AutomorphismAction](AutomorphismAction.lean) → [InvolutionDescent/Reduction](../InvolutionDescent/Reduction.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AutomorphismAction.lean](AutomorphismAction.lean#L77) at line 77
+## Statement of `piE_apply_eq_right`
 
-~~~lean
-theorem isDivOf_unique (hF : IsFunField k F') {f : F'} {D E : HDiv k F'}
-~~~
+In this directory, [DivisorDescent.GroupOfPairs](GroupOfPairs.lean#L77) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L16) at line 16
+- $( M : \mathsf{HDiv} \thinspace k \thinspace F^{\prime} )$
 
-~~~lean
-theorem t1_holds : FirstAuxiliaryTheorem := by
-~~~
+- $( x : \mathbf{N1} \thinspace k \thinspace F \thinspace M )$
+
+Here $\mathbf{N1}$ denotes `DivisorPairGroup`.
+
+The conclusion is
+
+$$
+\mathsf{piE} \thinspace F \thinspace M \thinspace x = x . 1 . \mathsf{right}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem piE_apply_eq_right
+    (M : HDiv k F')
+    (x : DivisorPairGroup k F M) :
+    piE F M x = x.1.right
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AutomorphismAction"]
+    m1["GroupOfPairs"]
+    m2["Sections"]
+    m3["Reduction"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[DivisorDescent.AutomorphismAction](AutomorphismAction.lean) · [DivisorDescent.GroupOfPairs](GroupOfPairs.lean) · [DivisorDescent.Sections](Sections.lean) · [InvolutionDescent.Reduction](../InvolutionDescent/Reduction.lean) · [DivisorDescent.Main](Main.lean)
 
 ## Files here
 
@@ -62,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CommutatorPairing | 1 | [DivisorDescent/Main](Main.lean) → [CommutatorPairing/FromEvaluationAndFamily](../CommutatorPairing/FromEvaluationAndFamily.lean) |
 | DivisorClassLevel | 1 | [DivisorDescent/AutomorphismAction](AutomorphismAction.lean) → [DivisorClassLevel/RigidDivisor](../DivisorClassLevel/RigidDivisor.lean) |
 | DivisorReduction | 1 | [DivisorDescent/AutomorphismAction](AutomorphismAction.lean) → [DivisorReduction/ResidualZeros](../DivisorReduction/ResidualZeros.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

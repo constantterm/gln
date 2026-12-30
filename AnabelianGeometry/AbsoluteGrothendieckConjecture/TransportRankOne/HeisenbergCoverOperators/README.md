@@ -16,17 +16,53 @@ One exit from this directory is [SubfieldSeriesRestriction](SubfieldSeriesRestri
 
 [HeisenbergCoverOperators/SubfieldSeriesRestriction](SubfieldSeriesRestriction.lean) → [Projectors/Main](../../ClosedGroupsModuloCusps/Projectors/Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SubfieldSeriesRestriction.lean](SubfieldSeriesRestriction.lean#L24) at line 24
+## Statement of `latticeMap_surjective`
 
-~~~lean
-theorem In_onS {CC : Type} [NontriviallyNormedField CC] [CharZero CC] {h : ℕ} (S : Subfield CC)
-~~~
+In this directory, [HeisenbergCoverOperators.PullbackFormsIndependent](PullbackFormsIndependent.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OperatorsOnTranslate.lean](OperatorsOnTranslate.lean#L58) at line 58
+- $\lbrace X : \mathsf{Ctx} \thinspace p \rbrace$
 
-~~~lean
-theorem coverOperatorsImplication_of_descent_of_memKer (hDe : weightFormsDescend p) (hKE : eigensectionMemKerOnTranslate p) : HeisenbergOperatorsReduction p :=
-~~~
+- $( M : \mathsf{Mod} \thinspace X )$
+
+- $( a : M . B )$
+
+The conclusion is
+
+$$
+\exists w \in M . V , M . \mathsf{ab} \thinspace w = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem latticeMap_surjective
+    {X : Ctx p}
+    (M : Mod X)
+    (a : M.B) :
+    ∃ w ∈ M.V, M.ab w = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PullbackFormsWeight"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.Transport<br/>RankOne.HeisenbergCoverOperators.PullbackFormsIndependent"]
+    m2["FoxMatrixConjugation"]
+    m3["WeightOneFormsBasis"]
+    m4["AtEveryPrime.AbsoluteGrothendieckConjecture.Transport<br/>RankOne.HeisenbergCoverOperators.PullbackFormsIndependent"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[HeisenbergCoverOperators.PullbackFormsWeight](PullbackFormsWeight.lean) · [HeisenbergCoverOperators.PullbackFormsIndependent](PullbackFormsIndependent.lean) · [HeisenbergCoverOperators.FoxMatrixConjugation](FoxMatrixConjugation.lean) · [HeisenbergCoverOperators.WeightOneFormsBasis](WeightOneFormsBasis.lean) · [HeisenbergCoverOperators.PullbackFormsIndependent](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TransportRankOne/HeisenbergCoverOperators/PullbackFormsIndependent.lean)
 
 ## Files here
 
@@ -87,5 +123,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedGroupsModuloCusps | 1 | [HeisenbergCoverOperators/SubfieldSeriesRestriction](SubfieldSeriesRestriction.lean) → [Projectors/Main](../../ClosedGroupsModuloCusps/Projectors/Main.lean) |
 | CompleteCurvesLocalTheorem | 1 | [HeisenbergCoverOperators/Basic](Basic.lean) → [PeriodMapRank/QuotientOperators](../../CompleteCurvesLocalTheorem/ClosedSurfaceGroups/PeriodMapRank/QuotientOperators.lean) |
 | Main.lean | 1 | [HeisenbergCoverOperators/OperatorsOnTranslate](OperatorsOnTranslate.lean) → [TransportRankOne/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

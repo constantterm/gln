@@ -16,17 +16,49 @@ One exit from this directory is [LocalKummerFiniteness](LocalKummerFiniteness.le
 
 [TorsionLimits/LocalKummerFiniteness](LocalKummerFiniteness.lean) → [AutomorphicFamilies/WeilGroupOpenSubgroups](../../../../ArtinConjecture/SolubleLayers/AutomorphicForms/AutomorphicFamilies/WeilGroupOpenSubgroups.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalKummerFiniteness.lean](LocalKummerFiniteness.lean#L735) at line 735
+## Statement of `gal_seq_one`
 
-~~~lean
-theorem near {L : Fld} {J : Type} [Fintype J] (σ : J → Rep N (Ol l)) (hσ : ∀ i, IsRep (Gal L) (σ i))
-~~~
+In this directory, [TorsionLimits.UltralimitUniformity](UltralimitUniformity.lean#L220) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ResiduesSeparateBlocks.lean](ResiduesSeparateBlocks.lean#L552) at line 552
+- $( L : \mathsf{Fld} )$
 
-~~~lean
-theorem rel_lin {L : Fld} {J : Type} [Fintype J] (f : J → Gal L → Ql l) (bb : J → ℕ → Ql l) (x : G → Ql l)
-~~~
+The conclusion is
+
+$$
+\forall n , ( 1 : \mathbb{N} \to G ) \thinspace n \in \mathsf{Gal} \thinspace L
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gal_seq_one
+    (L : Fld) :
+    ∀ n, (1 : ℕ → G) n ∈ Gal L
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalKummerFiniteness"]
+    m1["UltralimitUniformity"]
+    m2["EigenvalueMultisets"]
+    m3["BlockSumApproximation"]
+    m4["IntegralLimit<br/>Homomorphism"]
+    m5["UltrafilterConstancy"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[TorsionLimits.LocalKummerFiniteness](LocalKummerFiniteness.lean) · [TorsionLimits.UltralimitUniformity](UltralimitUniformity.lean) · [TorsionLimits.EigenvalueMultisets](EigenvalueMultisets.lean) · [TorsionLimits.BlockSumApproximation](BlockSumApproximation.lean) · [TorsionLimits.IntegralLimitHomomorphism](IntegralLimitHomomorphism.lean) · [TorsionLimits.UltrafilterConstancy](UltrafilterConstancy.lean)
 
 ## Files here
 
@@ -76,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeckeAlgebras | 11 | [TorsionLimits/CentralCharacter](CentralCharacter.lean) → [KernelOperators/CoefficientModule](../../HeckeAlgebras/KernelOperators/CoefficientModule.lean) |
 | PadicHodgeTheory | 10 | [TorsionLimits/LocalStatements](LocalStatements.lean) → [CrystallineCharacters/CharacterLimits](../../PadicHodgeTheory/CrystallineCharacters/CharacterLimits.lean) |
 | AutomorphicForms | 7 | [TorsionLimits/CentralCharacter](CentralCharacter.lean) → [BoundaryCohomology/SiegelTowerCone](../../AutomorphicForms/BoundaryCohomology/SiegelTowerCone.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

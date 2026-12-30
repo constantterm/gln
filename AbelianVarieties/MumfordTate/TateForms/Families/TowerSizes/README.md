@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Heights/Equality
 
 [TowerSizes/Main](Main.lean) → [EqualityCaseToChain/Part02](../../../../PadicPeriodBound/TranscendenceDegreeOne/Heights/EqualityCaseToChain/Part02.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `exists_tower_unit_eq_bd`
 
-~~~lean
-theorem torsionTower_holds : @TowerBasePointsProperty .wide := fun _ _ _ _ p _ K h => h.frames p.out K
-~~~
+In this directory, [TowerSizes.SizeFromValuations](SizeFromValuations.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SizeFromValuations.lean](SizeFromValuations.lean#L48) at line 48
+- $( X : \mathsf{Tow} \thinspace \Phi \thinspace K \thinspace N )$
 
-~~~lean
-theorem Tow.towerSize_of_valuation_bound (X : Tow Φ K N) (h : Std Φ K l) (s : ℕ) (f : X.S)
-~~~
+- $( h : \mathsf{Std} \thinspace \Phi \thinspace K \thinspace l )$
+
+The conclusion is
+
+$$
+\exists B : X . S , B . 1 = \mathsf{bd} \thinspace \Phi \land \exists B^{\prime} : X . S , B \cdot B^{\prime} = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_tower_unit_eq_bd
+    (X : Tow Φ K N)
+    (h : Std Φ K l) :
+    ∃ B : X.S, B.1 = bd Φ ∧ ∃ B' : X.S, B * B' = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ValueBounds"]
+    m1["SizeFromValuations"]
+    m2["RegularFunctionSize"]
+    m3["TableAtPoint"]
+    m4["Sizes"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[TowerSizes.ValueBounds](ValueBounds.lean) · [TowerSizes.SizeFromValuations](SizeFromValuations.lean) · [AnalyticFunctions.RegularFunctionSize](../AnalyticFunctions/RegularFunctionSize.lean) · [TowerSizes.TableAtPoint](TableAtPoint.lean) · [NormalisedTower.Sizes](../../../../../AnabelianGeometry/ProPReciprocityLaw/PrimeTwo/PeriodBound/NormalisedTower/Sizes.lean)
 
 ## Files here
 
@@ -67,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PadicPeriodBound | 2 | [TowerSizes/Main](Main.lean) → [EqualityCaseToChain/Part02](../../../../PadicPeriodBound/TranscendenceDegreeOne/Heights/EqualityCaseToChain/Part02.lean) |
 | Jets | 1 | [TowerSizes/Main](Main.lean) → [Jets/Defs](../Jets/Defs.lean) |
 | TowerFrames | 1 | [TowerSizes/SizeBound](SizeBound.lean) → [TowerFrames/Main](../TowerFrames/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

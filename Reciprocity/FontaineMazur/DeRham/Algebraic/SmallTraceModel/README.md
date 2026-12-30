@@ -16,17 +16,44 @@ One exit from this directory is [Existence](Existence.lean), imported by [DeRham
 
 [SmallTraceModel/Existence](Existence.lean) → [Algebraic/Main](../Main.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L90) at line 90
+## Statement of `up_mem_smallRoots`
 
-~~~lean
-theorem exists_stage {R : Rep} {O : Size.Order ℤ_[R.ℓ]} {C : ℕ} (sizes : ∀ x, R.SizesLE O x ((x + 2) ^ C))
-~~~
+In this directory, [SmallTraceModel.SmallGenerator](SmallGenerator.lean#L30) gives the following theorem. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L11) at line 11
+The conclusion is
 
-~~~lean
-structure FreeOrder (ℓ d : ℕ) [Fact ℓ.Prime] where
-~~~
+$$
+\mathsf{up} \thinspace a \in \mathsf{smallRoots} \thinspace H \thinspace ( \mathsf{range} \thinspace ( \mathsf{up} \thinspace \circ t ) ) \leftrightarrow a \in \mathsf{smallRoots} \thinspace H \thinspace ( \mathsf{range} \thinspace t )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem up_mem_smallRoots :
+    up a ∈ smallRoots H (range (up ∘ t)) ↔ a ∈ smallRoots H (range t)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompanionMatrix"]
+    m1["SmallGenerator"]
+    m2["CongruenceFreeTuples"]
+    m3["Denominator"]
+    m4["OrderOfRoot"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SmallTraceModel.CompanionMatrix](CompanionMatrix.lean) · [SmallTraceModel.SmallGenerator](SmallGenerator.lean) · [SmallTraceModel.CongruenceFreeTuples](CongruenceFreeTuples.lean) · [Integral.Denominator](../../../../../ForMathlib/Elimination/Integral/Denominator.lean) · [SmallTraceModel.OrderOfRoot](OrderOfRoot.lean)
 
 ## Files here
 
@@ -59,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 1 | [SmallTraceModel/Existence](Existence.lean) → [Algebraic/Main](../Main.lean) |
 | Poles | 1 | [SmallTraceModel/Defs](Defs.lean) → [Poles/GelfondLemmaFactor](../Poles/GelfondLemmaFactor.lean) |
 | Register | 1 | [SmallTraceModel/Defs](Defs.lean) → [Register/PolynomialBoxes](../Register/PolynomialBoxes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

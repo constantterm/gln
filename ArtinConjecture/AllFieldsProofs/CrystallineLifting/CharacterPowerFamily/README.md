@@ -16,17 +16,47 @@ One exit from this directory is [Power](Power.lean), imported by [DeformationCom
 
 [CharacterPowerFamily/Power](Power.lean) → [Families/Power](../../DeformationComponents/Families/Power.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Power.lean](Power.lean#L25) at line 25
+## Statement of `mem_sub`
 
-~~~lean
-theorem exists_pow (𝒦 : PField p) [FiniteDimensional ℚ_[p] 𝒦] (B : Dom E) (w : B) (hw : w ∈ IsLocalRing.maximalIdeal (B : Type))
-~~~
+In this directory, [CharacterPowerFamily.QuadraticFieldLogarithm](QuadraticFieldLogarithm.lean#L114) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LogarithmCharacter.lean](LogarithmCharacter.lean#L118) at line 118
+- $\lbrace x : \mathbb{C} \mathbf{N1} [ p ] \rbrace$
 
-~~~lean
-theorem exists_hom : ∃ φ : 𝒦.fixingSubgroup →ₜ* Multiplicative (ℤ_[p] × ℤ_[p]), ∀ (s : weil 𝒦) (l : ℂ_[p]),
-~~~
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+x \in \mathsf{hr} . \mathsf{sub} \leftrightarrow \exists z , \mathsf{rho} \thinspace r \thinspace z = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_sub
+    {x : ℂ_[p]} :
+    x ∈ hr.sub ↔ ∃ z, rho r z = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Exponential"]
+    m1["QuadraticFieldLogarithm"]
+    m2["LogarithmCharacter"]
+    m3["ExponentialSeries"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[CharacterPowerFamily.Exponential](Exponential.lean) · [CharacterPowerFamily.QuadraticFieldLogarithm](QuadraticFieldLogarithm.lean) · [CharacterPowerFamily.LogarithmCharacter](LogarithmCharacter.lean) · [CharacterPowerFamily.ExponentialSeries](ExponentialSeries.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 1 | [CharacterPowerFamily/Power](Power.lean) → [Families/Power](../../DeformationComponents/Families/Power.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [ConjugationInvariance](ConjugationInvariance.le
 
 [UniformPrimes/ConjugationInvariance](ConjugationInvariance.lean) → [NewtonLemma/UniformPrimes](../NewtonLemma/UniformPrimes.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConjugationInvariance.lean](ConjugationInvariance.lean#L170) at line 170
+## Statement of `FoxCalculusForcing.red_add`
 
-~~~lean
-theorem good_locConst {D : Setting p} {I₁ 𝔟 J : Ideal R} {ρ : D.K.G → Mat n R} (hρ : IsAdm I₁ 𝔟 J ρ) (cont : IsCont R ρ)
-~~~
+In this directory, [UniformPrimes.UnitCase](UnitCase.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteForcing.lean](FiniteForcing.lean#L10) at line 10
+- $( I : \mathsf{Ideal} \thinspace R )$
 
-~~~lean
-theorem exists_forcing {D : Setting p} (A : D.Cls) [CA.IsCNL R]
-~~~
+- $( x \thinspace y : \mathsf{Mat} \thinspace n \thinspace R )$
+
+The conclusion is
+
+$$
+\mathsf{red} \thinspace I \thinspace ( x + y ) = \mathsf{red} \thinspace I \thinspace x + \mathsf{red} \thinspace I \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem FoxCalculusForcing.red_add
+    (I : Ideal R)
+    (x y : Mat n R) :
+    red I (x + y) = red I x + red I y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FoxCalculus"]
+    m1["UnitCase"]
+    m2["NoetherianSupremum"]
+    m3["FiniteForcing"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[UniformPrimes.FoxCalculus](FoxCalculus.lean) · [UniformPrimes.UnitCase](UnitCase.lean) · [UniformPrimes.NoetherianSupremum](NoetherianSupremum.lean) · [UniformPrimes.FiniteForcing](FiniteForcing.lean)
 
 ## Files here
 
@@ -64,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | NewtonLemma | 4 | [UniformPrimes/ConjugationInvariance](ConjugationInvariance.lean) → [NewtonLemma/UniformPrimes](../NewtonLemma/UniformPrimes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

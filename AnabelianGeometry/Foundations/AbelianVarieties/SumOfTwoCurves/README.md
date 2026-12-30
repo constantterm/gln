@@ -16,17 +16,58 @@ One exit from this directory is [ExistenceOfPoints](ExistenceOfPoints.lean), imp
 
 [SumOfTwoCurves/ExistenceOfPoints](ExistenceOfPoints.lean) → [EffectiveDivisors/Part03](../../Curves/EffectiveDivisors/Part03.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ExistenceOfPoints.lean](ExistenceOfPoints.lean#L30) at line 30
+## Statement of `FixedPointsAddSub.a1`
 
-~~~lean
-theorem sumOfTwoCurvesSecondPart_of_infiniteFibre (hFi : InfiniteFibreProperty) (hXt : PlaceDivisorEleventhStatement) (hJR : CurveWithFormFifthStatement) (hJ8 : J8) : SumOfTwoCurvesSecondPart := by
-~~~
+In this directory, [SumOfTwoCurves.RationalPointsSubgroup](RationalPointsSubgroup.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RationalPointsSubgroup.lean](RationalPointsSubgroup.lean#L39) at line 39
+- $\lbrace G : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem FixedPointsAddSub.rationalPoint_add {K Ω : Type} [Field K] [Field Ω] [Algebra K Ω] {T : ThetaVarietyData K Ω}
-~~~
+- $[ \mathsf{AddCommGroup} \thinspace G ]$
+
+- $( a \thinspace b \thinspace c \thinspace d : G )$
+
+- $( h : a + - b = c + - d )$
+
+The conclusion is
+
+$$
+b + - d = a + - c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem FixedPointsAddSub.a1
+    {G : Type}
+    [AddCommGroup G]
+    (a b c d : G)
+    (h : a + -b = c + -d) :
+    b + -d = a + -c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExistenceOfPoints"]
+    m1["RationalPointsSubgroup"]
+    m2["RationalLift"]
+    m3["Main04"]
+    m4["FirstProjection"]
+    m5["FiniteFibres"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SumOfTwoCurves.ExistenceOfPoints](ExistenceOfPoints.lean) · [SumOfTwoCurves.RationalPointsSubgroup](RationalPointsSubgroup.lean) · [SumOfTwoCurves.RationalLift](RationalLift.lean) · [ConstantReduction.Main04](../../Curves/ConstantReduction/Main04.lean) · [InfiniteFibre.FirstProjection](../../Curves/InfiniteFibre/FirstProjection.lean) · [SumMapFibres.FiniteFibres](../../Curves/SumMapFibres/FiniteFibres.lean)
 
 ## Files here
 
@@ -71,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Curves | 14 | [SumOfTwoCurves/ExistenceOfPoints](ExistenceOfPoints.lean) → [EffectiveDivisors/Part03](../../Curves/EffectiveDivisors/Part03.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

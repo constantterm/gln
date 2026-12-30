@@ -16,17 +16,45 @@ One exit from this directory is [Testability](Testability.lean), imported by [Ra
 
 [Transport/Testability](Testability.lean) → [Construction/Main](../Main.lean) → [RationalPoints/Main](../../Main.lean) → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Testability.lean](Testability.lean#L72) at line 72
+## Statement of `exists_eq`
 
-~~~lean
-theorem Splits.General.testable {h : S.Splits} (general : h.General) {Λ₀ : h.scene.stages.Limit (hyperfilter ℕ) k K₀} {W₀} (gives₀ : Λ₀.Gives W₀) (gives : Λ.Gives W)
-~~~
+In this directory, [Transport.ChainSections](ChainSections.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Stages/Degeneration.lean](Stages/Degeneration.lean#L91) at line 91
+- $( m : y \in \mathsf{component} \thinspace C \thinspace a \thinspace N )$
 
-~~~lean
-theorem fills (m) : Flat.Fills (fun j : {j : h.scene.J n // j.1 = m} => (h.scene.stages n j.1).lo ⊓ (S.seat n m).whole.hi)
-~~~
+The conclusion is
+
+$$
+\exists x \in N , \forall i , y \thinspace i = \pi \thinspace a \thinspace ( x \thinspace i )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eq
+    (m : y ∈ component C a N) :
+    ∃ x ∈ N, ∀ i, y i = π a (x i)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["ChainSections"]
+    m2["GridRowSections"]
+    m3["GradingComparison"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Chain.Defs](Chain/Defs.lean) · [Transport.ChainSections](ChainSections.lean) · [Transport.GridRowSections](GridRowSections.lean) · [Transport.GradingComparison](GradingComparison.lean)
 
 ## Subdirectories
 
@@ -82,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | BellInequality | 2 | [Stages/Degeneration](Stages/Degeneration.lean) → [Labels/Main](../BellInequality/GradedSheaves/Labels/Main.lean) |
 | Main.lean | 1 | [Transport/Testability](Testability.lean) → [Construction/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

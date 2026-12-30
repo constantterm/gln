@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [LevelComplex/Main](Main.lean) → [Assembly/AuxiliaryHeckeAlgebra](../../../SolubleLayers/LinearMethod/Assembly/AuxiliaryHeckeAlgebra.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `bOp_one`
 
-~~~lean
-theorem ArtinGalois.ZZ.levelComplex_levFT_holds : ArtinGalois.ZZ.TensoredLevelOfFreeQuotient :=
-~~~
+In this directory, [LevelComplex.Coefficients](Coefficients.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MixedPlaces.lean](MixedPlaces.lean#L54) at line 54
+- $( h : \mathsf{TwAt} \thinspace D \thinspace c \thinspace \mathsf{W0} \thinspace n \thinspace ( \mathsf{aFree} \thinspace D \thinspace c \thinspace n \thinspace j ) \thinspace \mathsf{cc} )$
 
-~~~lean
-theorem mixedPlaceCoprimeLevel_holds : MixedPlaceCoprimeLevel := by
-~~~
+Here $\mathbf{N1}$ denotes `baseChangedMatrixAction`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace h \thinspace 1 = \mathsf{LinearMap} . \mathsf{id}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bOp_one
+    (h : TwAt D c W0 n (aFree D c n j) cc) :
+    baseChangedMatrixAction h 1 = LinearMap.id
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Coefficients"]
+    m2["Main"]
+    m3["Reduction"]
+    m4["AuxiliaryHeckeAlgebra"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[LevelComplex.Defs](Defs.lean) · [LevelComplex.Coefficients](Coefficients.lean) · [LevelComplex.Main](Main.lean) · [LevelComplex.Reduction](Reduction.lean) · [Assembly.AuxiliaryHeckeAlgebra](../../../SolubleLayers/LinearMethod/Assembly/AuxiliaryHeckeAlgebra.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [LevelComplex/Main](Main.lean) → [Assembly/AuxiliaryHeckeAlgebra](../../../SolubleLayers/LinearMethod/Assembly/AuxiliaryHeckeAlgebra.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

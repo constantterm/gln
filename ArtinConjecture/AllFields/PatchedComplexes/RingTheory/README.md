@@ -16,17 +16,44 @@ One exit from this directory is [DirectFactor](DirectFactor.lean), imported by [
 
 [RingTheory/DirectFactor](DirectFactor.lean) → [PatchedChains/RankOne](../PatchedChains/RankOne.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DirectFactor.lean](DirectFactor.lean#L161) at line 161
+## Statement of `reg_map_iff`
 
-~~~lean
-theorem ann (hp : (p : B) ∈ I) {k : ℕ} (c : Γ →* Multiplicative (ZMod (p ^ k))) (ci : ∀ t, c (i t) = 1) (cj : ∀ a, c (j a) = 1)
-~~~
+In this directory, [RingTheory.ExactPairs](ExactPairs.lean#L128) gives the following theorem. Section variables and instances remain in scope.
 
-From [UnitBases.lean](UnitBases.lean#L143) at line 143
+The conclusion is
 
-~~~lean
-theorem exists_iwasawa_eq_mom [TopologicalSpace G] [IsFiniteZpModule p G] [PComplete p R] (φ : C(G, ℤ_[p]) →+ R) : ∃ μ : Iwasawa R G, ∀ f, φ f = measureIntegral μ f := by
-~~~
+$$
+\mathsf{Reg} \thinspace ( b . \mathsf{map} \thinspace f ) \thinspace ( f \thinspace x ) \leftrightarrow \mathsf{Reg} \thinspace b \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem reg_map_iff :
+    Reg (b.map f) (f x) ↔ Reg b x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DirectFactor"]
+    m1["ExactPairs"]
+    m2["CohenMacaulayFlatness"]
+    m3["Depth"]
+    m4["FlatnessByNorm"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[RingTheory.DirectFactor](DirectFactor.lean) · [RingTheory.ExactPairs](ExactPairs.lean) · [RingTheory.CohenMacaulayFlatness](CohenMacaulayFlatness.lean) · [CommonCurve.Depth](../CommonCurve/Depth.lean) · [RingTheory.FlatnessByNorm](FlatnessByNorm.lean)
 
 ## Files here
 
@@ -66,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PatchedChains | 2 | [RingTheory/DirectFactor](DirectFactor.lean) → [PatchedChains/RankOne](../PatchedChains/RankOne.lean) |
 | CurveWithParameters | 1 | [RingTheory/CohenMacaulayFlatness](CohenMacaulayFlatness.lean) → [CurveWithParameters/DimensionCount](../CurveWithParameters/DimensionCount.lean) |
 | Cyclicity | 1 | [RingTheory/ChangeOfGenerator](ChangeOfGenerator.lean) → [Cyclicity/Ring](../Cyclicity/Ring.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

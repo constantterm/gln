@@ -16,17 +16,47 @@ One exit from this directory is [BoundedInStrips](BoundedInStrips.lean), importe
 
 [FunctionalEquation/BoundedInStrips](BoundedInStrips.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BoundedInStrips.lean](BoundedInStrips.lean#L51) at line 51
+## Statement of `up_cont`
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.St_base → ReductionTheory.St_right → ReductionTheory.ReductionTheoryDef5 → GammaMultiplicativity.GlobalIntegralUnfoldingFarRight → GammaMultiplicativity.St_la…
-~~~
+In this directory, [FunctionalEquation.BoundedInStrips](BoundedInStrips.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DiagonalSigns.lean](DiagonalSigns.lean#L66) at line 66
+- $( m : \mathbb{N} )$
 
-~~~lean
-theorem id2 (hmat : ReductionTheory.St_mat) {R : Type} [CommRing R] (m : ℕ) :
-~~~
+Here $\mathbf{N1}$ denotes `le_succ`.
+
+The conclusion is
+
+$$
+\mathsf{Continuous} \thinspace ( \mathsf{up} \thinspace m . \mathbf{N1} : G \thinspace k \thinspace m \to G \thinspace k \thinspace ( m + 1 ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem up_cont
+    (m : ℕ) :
+    Continuous (up m.le_succ : G k m → G k (m + 1))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DiagonalSigns"]
+    m1["BoundedInStrips"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[FunctionalEquation.DiagonalSigns](DiagonalSigns.lean) · [FunctionalEquation.BoundedInStrips](BoundedInStrips.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 1 | [FunctionalEquation/BoundedInStrips](BoundedInStrips.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | LocalZetaIntegrals | 1 | [FunctionalEquation/DiagonalSigns](DiagonalSigns.lean) → [LocalZetaIntegrals/SignInvariance](../LocalZetaIntegrals/SignInvariance.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

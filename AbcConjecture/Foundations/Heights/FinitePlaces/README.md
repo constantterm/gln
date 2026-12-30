@@ -16,17 +16,52 @@ One exit from this directory is [PrimeProduct](PrimeProduct.lean), imported by [
 
 [FinitePlaces/PrimeProduct](PrimeProduct.lean) → [LiouvillePoints/Congruence](../../WittJets/LiouvillePoints/Congruence.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PrimeProduct.lean](PrimeProduct.lean#L185) at line 185
+## Statement of `limitAction_mul`
 
-~~~lean
-theorem stage_laws {m : ℕ} (hm : 2 ≤ m) : (stage A m).Laws where
-~~~
+In this directory, [FinitePlaces.Ultralimit](Ultralimit.lean#L85) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Laws.lean](Laws.lean#L115) at line 115
+- $( g \thinspace h : \mathsf{GroupSeq} )$
 
-~~~lean
-theorem limPlace_laws : (limPlace H).Laws where
-~~~
+- $( p : \mathsf{Lim} \thinspace S \thinspace T )$
+
+The conclusion is
+
+$$
+\mathsf{mvL} \thinspace ( g \cdot h ) \thinspace p = \mathsf{mvL} \thinspace g \thinspace ( \mathsf{mvL} \thinspace h \thinspace p )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem limitAction_mul
+    (g h : GroupSeq)
+    (p : Lim S T) :
+    mvL (g * h) p = mvL g (mvL h p)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Centering"]
+    m1["Ultralimit"]
+    m2["AntitoneFamilies"]
+    m3["Scale"]
+    m4["PrimeProduct"]
+    m5["Laws"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Filtrations.Centering](../../Preliminaries/Filtrations/Centering.lean) · [FinitePlaces.Ultralimit](Ultralimit.lean) · [Filtrations.AntitoneFamilies](../../Preliminaries/Filtrations/AntitoneFamilies.lean) · [TameOperations.Scale](../TameOperations/Scale.lean) · [FinitePlaces.PrimeProduct](PrimeProduct.lean) · [FinitePlaces.Laws](Laws.lean)
 
 ## Files here
 
@@ -56,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Transfer | 2 | [FinitePlaces/Laws](Laws.lean) → [Transfer/FinitePlace](../Transfer/FinitePlace.lean) |
 | WittJets | 1 | [FinitePlaces/PrimeProduct](PrimeProduct.lean) → [LiouvillePoints/Congruence](../../WittJets/LiouvillePoints/Congruence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

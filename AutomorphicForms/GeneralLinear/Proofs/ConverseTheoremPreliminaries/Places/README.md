@@ -16,17 +16,47 @@ One exit from this directory is [BasicProperties](BasicProperties.lean), importe
 
 [Places/BasicProperties](BasicProperties.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BasicProperties.lean](BasicProperties.lean#L5) at line 5
+## Statement of `one_lt_q`
 
-~~~lean
-theorem main : AdelicAnalysis.AdelesLocallyCompact → AdelicAnalysis.St_bas → AdelicAnalysis.St_box → AdelicAnalysis.St_cmp → AdelicAnalysis.St_sa → AdelicAnalysis.AllIdeleLogNormProperties → AdelicAnaly…
-~~~
+In this directory, [Places.ResidueCardinality](ResidueCardinality.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AdditiveCharacterConductor.lean](AdditiveCharacterConductor.lean#L52) at line 52
+- $( v : \mathsf{Pl} \thinspace k )$
 
-~~~lean
-theorem main : St_base → ExistsLocalLevelsAndUniformisers := fun hb k _ _ => lvs (hb.bas k) (hb.dif k)
-~~~
+The conclusion is
+
+$$
+1 \lt q \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_lt_q
+    (v : Pl k) :
+    1 < q v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WhittakerGauges"]
+    m1["ResidueCardinality"]
+    m2["UniformizerIdele"]
+    m3["SimpleRootBound"]
+    m4["LocalConstancy"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ConverseTheoremPreliminaries.WhittakerGauges](../../../ConverseTheoremPreliminaries/WhittakerGauges.lean) · [Places.ResidueCardinality](ResidueCardinality.lean) · [ConstantTerms.UniformizerIdele](../../GodementJacquet/ConstantTerms/UniformizerIdele.lean) · [TestMeasure.SimpleRootBound](../../ArchimedeanConverse/TestMeasure/SimpleRootBound.lean) · [LocalTestFunctions.LocalConstancy](../../GodementJacquet/LocalTestFunctions/LocalConstancy.lean)
 
 ## Files here
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EigenvectorFromZeros | 1 | [Places/UniformiserExists](UniformiserExists.lean) → [Preliminaries/UltrametricLemmas](../../EigenvectorFromZeros/Preliminaries/UltrametricLemmas.lean) |
 | EveryPlace | 1 | [Places/BasicProperties](BasicProperties.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | LocalZetaFunction | 1 | [Places/UniformiserExists](UniformiserExists.lean) → [DualZetaIntegral/ConjugateCharacter](../../LocalZetaFunction/DualZetaIntegral/ConjugateCharacter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

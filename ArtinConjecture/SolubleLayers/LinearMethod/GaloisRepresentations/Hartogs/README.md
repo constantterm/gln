@@ -16,17 +16,49 @@ One exit from this directory is [LargeModuli](LargeModuli.lean), imported by [Ga
 
 [Hartogs/LargeModuli](LargeModuli.lean) → [Divisibility/DeepDisc](../Divisibility/DeepDisc.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LargeModuli.lean](LargeModuli.lean#L149) at line 149
+## Statement of `exists_marked`
 
-~~~lean
-theorem exists_roomy [IsLocalRing R] (x : 𝔸 D.B Λ S →+* R) {T : Lev D.K} (hT : D.IsGoodModulus T.S) (h : S.S ⊆ T.S) {q : Marked p}
-~~~
+In this directory, [Hartogs.LargeModuli](LargeModuli.lean#L73) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AuxiliarySets.lean](AuxiliarySets.lean#L66) at line 66
+- $( h : w . \mathsf{IsDeep} \thinspace D . K )$
 
-~~~lean
-theorem exists_spare {𝒞 : Set (Cl K.toSubgroup S)} (le : S ⊆ T)
-~~~
+The conclusion is
+
+$$
+\exists q : \mathsf{Marked} \thinspace p , q . w = w \land q . \mathsf{IsDeep} \thinspace D . K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_marked
+    (h : w.IsDeep D.K) :
+    ∃ q : Marked p, q.w = w ∧ q.IsDeep D.K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AuxiliarySets"]
+    m1["LargeModuli"]
+    m2["ArcExistence"]
+    m3["KuriharaFormsDefs"]
+    m4["DepthOnePrimes"]
+    m5["DeepDisc"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Hartogs.AuxiliarySets](AuxiliarySets.lean) · [Hartogs.LargeModuli](LargeModuli.lean) · [FixedPrimes.ArcExistence](../../FixedPrimes/ArcExistence.lean) · [Systems.KuriharaFormsDefs](../Systems/KuriharaFormsDefs.lean) · [Hartogs.DepthOnePrimes](DepthOnePrimes.lean) · [Divisibility.DeepDisc](../Divisibility/DeepDisc.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Divisibility | 2 | [Hartogs/LargeModuli](LargeModuli.lean) → [Divisibility/DeepDisc](../Divisibility/DeepDisc.lean) |
 | Multivectors | 1 | [Hartogs/AuxiliarySets](AuxiliarySets.lean) → [Germ/LevelLowering](../../Multivectors/Germ/LevelLowering.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

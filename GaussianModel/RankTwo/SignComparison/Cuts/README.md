@@ -16,17 +16,56 @@ One exit from this directory is [NearClassProjection](NearClassProjection.lean),
 
 [Cuts/NearClassProjection](NearClassProjection.lean) → [SignComparison/NoOppositeForm](../NoOppositeForm.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NearClassProjection.lean](NearClassProjection.lean#L8) at line 8
+## Statement of `tilt_le`
 
-~~~lean
-theorem both (X : Stage) (diagonals : HasDiagonals X.S) (φ) (type : IsType φ) : ∀ᶠ F in typicalFar X.W, F.IsFine → ∀ f (good : F.IsGood X.R f),
-~~~
+In this directory, [Cuts.PoissonLemma](PoissonLemma.lean#L86) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Model/RelationMultiplication.lean](Model/RelationMultiplication.lean#L45) at line 45
+- $( p : \mathsf{IsPower} \thinspace B \thinspace j \thinspace K )$
 
-~~~lean
-theorem Stages.Presents.multiplies (p : 𝒮.Presents τ Y) (gen : 𝒮.Generic) : p.meaning.Multiplies := by
-~~~
+- $( h : \mathsf{Height} \thinspace k \thinspace F )$
+
+- $( f : F \thinspace B . \mathsf{kernel} )$
+
+- $( l : 0 \le \Lambda )$
+
+The conclusion is
+
+$$
+F \thinspace K \land \mathsf{tiltHt} \thinspace \Lambda \thinspace ( h . \mathsf{emb} \thinspace K ) \le j \cdot B . \mathsf{rank} \cdot h . \mathsf{tilt} \thinspace B \thinspace \Lambda
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tilt_le
+    (p : IsPower B j K)
+    (h : Height k F)
+    (f : F B.kernel)
+    (l : 0 ≤ Λ) :
+    F K ∧ tiltHt Λ (h.emb K) ≤ j * B.rank * h.tilt B Λ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Solutions"]
+    m1["PoissonLemma"]
+    m2["Basic"]
+    m3["CostMonotonicity"]
+    m4["SharpCutExistence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Cuts.Solutions](Solutions.lean) · [Cuts.PoissonLemma](PoissonLemma.lean) · [GenericSurface.Basic](../../GenericSurface/Basic.lean) · [ClassCalculus.CostMonotonicity](../../BaseChange/ClassCalculus/CostMonotonicity.lean) · [Cuts.SharpCutExistence](SharpCutExistence.lean)
 
 ## Subdirectories
 
@@ -75,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Defs.lean | 1 | [Model/RelationMultiplication](Model/RelationMultiplication.lean) → [SignComparison/Defs](../Defs.lean) |
 | FarClasses | 1 | [Model/RelationMultiplication](Model/RelationMultiplication.lean) → [FarClasses/LimitRelations](../FarClasses/LimitRelations.lean) |
 | NoOppositeForm.lean | 1 | [Cuts/NearClassProjection](NearClassProjection.lean) → [SignComparison/NoOppositeForm](../NoOppositeForm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

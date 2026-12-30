@@ -16,17 +16,50 @@ One exit from this directory is [Statements](Statements.lean), imported by [Asse
 
 [Devissage/Statements](Statements.lean) → [Automorphy/Main](../../../Assembly/Automorphy/Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L9) at line 9
+## Statement of `part_idem`
 
-~~~lean
-def YBasic : Prop := ∀ (p N : ℕ) (K R W : Type) [Field K] [NumberField K] [CommRing R] [AddCommGroup W] [Module R W]
-~~~
+In this directory, [Devissage.CoefficientSystem](CoefficientSystem.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AbsenceExactSequence.lean](AbsenceExactSequence.lean#L129) at line 129
+- $( T : \mathsf{Set} \thinspace ( \mathsf{Pl} \thinspace K ) )$
 
-~~~lean
-theorem ArtinAllFieldsProofs.EfAuto.absentSES_holds : ArtinAllFieldsProofs.EfAuto.CohomologyComparison.AbsentSES := by
-~~~
+- $( x : \mathsf{GA} \thinspace K \thinspace N )$
+
+The conclusion is
+
+$$
+\mathsf{part} \thinspace T \thinspace ( \mathsf{part} \thinspace T \thinspace x ) = \mathsf{part} \thinspace T \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem part_idem
+    (T : Set (Pl K))
+    (x : GA K N) :
+    part T (part T x) = part T x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["CoefficientSystem"]
+    m2["Statements"]
+    m3["AdelicMatrices"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[OrdinaryChains.Basic](../../../../AllFields/Complexes/OrdinaryChains/Basic.lean) · [Devissage.CoefficientSystem](CoefficientSystem.lean) · [CohomologyComparison.Statements](../CohomologyComparison/Statements.lean) · [PrincipalSeries.AdelicMatrices](../../../../AllFields/Assembly/PrincipalSeries/AdelicMatrices.lean) · [Automorphy.Main](../../../Assembly/Automorphy/Main.lean)
 
 ## Files here
 
@@ -68,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 12 | [Devissage/AbsenceExactSequence](AbsenceExactSequence.lean) → [Automorphy/Main](../../../Assembly/Automorphy/Main.lean) |
 | AllFields | 5 | [Devissage/AbsenceExactSequence](AbsenceExactSequence.lean) → [LatticeGroupHomology/ConstantSystem](../../../../AllFields/EveryField/PatchedComplexes/CuspForms/LatticeGroupHomology/ConstantSystem.lean) |
 | CohomologyComparison | 1 | [Devissage/Statements](Statements.lean) → [CohomologyComparison/Statements](../CohomologyComparison/Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

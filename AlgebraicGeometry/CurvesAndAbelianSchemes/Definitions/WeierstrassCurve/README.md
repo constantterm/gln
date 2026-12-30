@@ -16,17 +16,47 @@ One exit from this directory is [VariableChangePointEquiv](VariableChangePointEq
 
 [WeierstrassCurve/VariableChangePointEquiv](VariableChangePointEquiv.lean) → [TotallyRealModularity/GoodModels](../../../../Functoriality/SmallRank/EllipticCurves/TotallyRealModularity/GoodModels.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [VariableChangePointEquiv.lean](VariableChangePointEquiv.lean#L141) at line 141
+## Statement of `rel₃_iff_oddRec`
 
-~~~lean
-lemma vcFun_rightInverse : Function.RightInverse (vcInvFun C W) (vcFun C W) := by
-~~~
+In this directory, [WeierstrassCurve.EllipticDivisibilitySequence](EllipticDivisibilitySequence.lean#L273) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EllipticDivisibilitySequence.lean](EllipticDivisibilitySequence.lean#L1843) at line 1843
+- $( m : \mathbb{Z} )$
 
-~~~lean
-theorem smul_eq_zero_iff_evalEval_ψ {x y : F} (h : W.toAffine.Nonsingular x y) (n : ℤ) :
-~~~
+The conclusion is
+
+$$
+\mathsf{Rel}_{3} \thinspace W \thinspace ( m + 1 ) \thinspace m \thinspace 1 \leftrightarrow \mathsf{OddRec} \thinspace W \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma rel₃_iff_oddRec
+    (m : ℤ) :
+    Rel₃ W (m + 1) m 1 ↔ OddRec W m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Permutation<br/>RepresentationInertia"]
+    m1["Elliptic<br/>DivisibilitySequence"]
+    m2["WeierstrassTorsionCard"]
+    m3["Weierstrass<br/>TorsionCriterion"]
+    m4["CharacteristicEquation<br/>TraceNonzeroTorsion"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Algebra.PermutationRepresentationInertia](../Algebra/PermutationRepresentationInertia.lean) · [WeierstrassCurve.EllipticDivisibilitySequence](EllipticDivisibilitySequence.lean) · [EllipticTorsion.WeierstrassTorsionCard](../../Proofs/EllipticTorsion/WeierstrassTorsionCard.lean) · [DivisionPolynomials.WeierstrassTorsionCriterion](../../Theorems/EllipticCurves/DivisionPolynomials/WeierstrassTorsionCriterion.lean) · [FrobeniusEndomorphism.CharacteristicEquationTraceNonzeroTorsion](../../Proofs/FrobeniusEndomorphism/CharacteristicEquationTraceNonzeroTorsion.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Functoriality | 2 | [WeierstrassCurve/VariableChangePointEquiv](VariableChangePointEquiv.lean) → [TateModule/PointMapAdditivity](../../../../Functoriality/SmallRank/EllipticCurves/TateModule/PointMapAdditivity.lean) |
 | ModularCurve | 2 | [WeierstrassCurve/RationalPointHom](RationalPointHom.lean) → [ModularCurve/ModuliPoint](../ModularCurve/ModuliPoint.lean) |
 | TateCurve | 1 | [WeierstrassCurve/AdditionFormula](AdditionFormula.lean) → [TateCurve/SymmetricAdditionLaw](../TateCurve/SymmetricAdditionLaw.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

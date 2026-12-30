@@ -16,17 +16,47 @@ One exit from this directory is [NoOppositeForm](NoOppositeForm.lean), imported 
 
 [SignComparison/NoOppositeForm](NoOppositeForm.lean) → [RankTwo/Geometry](../Geometry.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [NoOppositeForm.lean](NoOppositeForm.lean#L12) at line 12
+## Statement of `exists_hasSteps`
 
-~~~lean
-theorem not_opposite (X : Stage) (hard : HardSubspace₂.HardSubspaces (Integers.constants X.L))
-~~~
+In this subtree, [Volume.Main](Twist/Volume/Main.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Contradiction.lean](Contradiction.lean#L22) at line 22
+- $( h : \mathsf{IsType} \thinspace \varphi )$
 
-~~~lean
-theorem Reciprocal.not_opposes {η} (r : Reciprocal Q φ good η) (one : ∫ Λ, φ Λ ^ 2 = 1) (acts : 𝔈.Acts) (meets : 𝔈.Meets φ)
-~~~
+The conclusion is
+
+$$
+\exists M \gt 0 , \mathsf{HasSteps} \thinspace \varphi \thinspace M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_hasSteps
+    (h : IsType φ) :
+    ∃ M > 0, HasSteps φ M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Volume.Main"]
+    m2["LineBundleProductBound"]
+    m3["NearClasses"]
+    m4["Twist.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Volume.Defs](Twist/Volume/Defs.lean) · [Volume.Main](Twist/Volume/Main.lean) · [Volume.LineBundleProductBound](Twist/Volume/LineBundleProductBound.lean) · [Sides.NearClasses](../Descent/Sides/NearClasses.lean) · [Twist.Main](Twist/Main.lean)
 
 ## Subdirectories
 
@@ -70,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Geometry.lean | 1 | [SignComparison/NoOppositeForm](NoOppositeForm.lean) → [RankTwo/Geometry](../Geometry.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

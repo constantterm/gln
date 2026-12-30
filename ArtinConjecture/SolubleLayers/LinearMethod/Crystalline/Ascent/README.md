@@ -16,17 +16,48 @@ One exit from this directory is [Descent](Descent.lean), imported by [LinearMeth
 
 [Ascent/Descent](Descent.lean) → [Crystalline/Ascent](../Ascent.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Descent.lean](Descent.lean#L14) at line 14
+## Statement of `exists_inc`
 
-~~~lean
-theorem Step.Ascends.descends {E : X.Step X'} {M : S.Comp ρ} {M' : S'.Comp ρ} (a : E.Ascends M M') (h : X.Has ρ)
-~~~
+In this directory, [Ascent.Shapiro](Shapiro.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L104) at line 104
+- $\lbrace g \rbrace$
 
-~~~lean
-theorem ascends {ρ} {B : S.Blocks} {B' : S'.Blocks} {Δ : X.Kur B} {Δ' : X'.Kur B'} {M : S.Comp ρ} {M' : S'.Comp ρ} (art : E.Artin Δ Δ')
-~~~
+- $( h : E . \omega \thinspace g = 1 )$
+
+The conclusion is
+
+$$
+\exists g^{\prime} , \mathsf{inc} \thinspace E \thinspace g^{\prime} = g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_inc
+    {g}
+    (h : E.ω g = 1) :
+    ∃ g', inc E g' = g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RegularConditions"]
+    m1["Shapiro"]
+    m2["SplitLines"]
+    m3["Norm"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Ascent.RegularConditions](RegularConditions.lean) · [Ascent.Shapiro](Shapiro.lean) · [Ascent.SplitLines](SplitLines.lean) · [Ascent.Norm](Norm.lean)
 
 ## Files here
 
@@ -69,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Ascent.lean | 2 | [Ascent/Descent](Descent.lean) → [Crystalline/Ascent](../Ascent.lean) |
 | Descent | 1 | [Ascent/Defs](Defs.lean) → [Descent/OneTwist](../Descent/OneTwist.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

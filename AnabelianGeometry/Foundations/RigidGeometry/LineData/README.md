@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [RigidGeometry/Tw
 
 [LineData/Main](Main.lean) → [TwoVariableSeries/Main](../TwoVariableSeries/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L48) at line 48
+## Statement of `forall_mul_mem_iff_span`
 
-~~~lean
-theorem Ga_of_unitFactorisation_of_idealsPointwise (hL3 : L3) (hEx : ProductPowerUnitFactorisation) (hP : ProductIdealsPointwise) : ExponentialIdealsStatement := modelCondition_of_hypotheses hEx (Id_of …
-~~~
+In this directory, [LineData.ProductIdeals](ProductIdeals.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GeneratorProducts.lean](GeneratorProducts.lean#L9) at line 9
+- $\lbrace \iota : \mathsf{Type} \rbrace$
 
-~~~lean
-def FactorProducts {n m : ℕ} (N : ℕ) (F : Fin n → Fin m → K) : Fin (Fintype.card (Fin n × Fin N → Fin m) + 1) → K :=
-~~~
+- $( v : \iota \to K )$
+
+- $( s : K )$
+
+The conclusion is
+
+$$
+( \forall q , s \cdot v \thinspace q \in A ) \leftrightarrow \forall x \in \mathsf{Submodule} . \mathsf{span} \thinspace A \thinspace ( \mathsf{Set} . \mathsf{range} \thinspace v ) , s \cdot x \in A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem forall_mul_mem_iff_span
+    {ι : Type}
+    (v : ι → K)
+    (s : K) :
+    (∀ q, s * v q ∈ A) ↔ ∀ x ∈ Submodule.span A (Set.range v), s * x ∈ A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GeneratorProducts"]
+    m1["ProductIdeals"]
+    m2["IntegralSubring"]
+    m3["PointOnCurve"]
+    m4["InverseCoefficients"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[LineData.GeneratorProducts](GeneratorProducts.lean) · [LineData.ProductIdeals](ProductIdeals.lean) · [LineData.IntegralSubring](IntegralSubring.lean) · [LineDataEvaluation.PointOnCurve](../LineDataEvaluation/PointOnCurve.lean) · [LineData.InverseCoefficients](InverseCoefficients.lean)
 
 ## Files here
 
@@ -62,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LineDataEvaluation | 2 | [LineData/GeneratorProducts](GeneratorProducts.lean) → [LineDataEvaluation/PointOnCurve](../LineDataEvaluation/PointOnCurve.lean) |
 | TwoVariableSeries | 1 | [LineData/Main](Main.lean) → [TwoVariableSeries/Main](../TwoVariableSeries/Main.lean) |
 | UnitFactorization | 1 | [LineData/IntegralSubring](IntegralSubring.lean) → [UnitFactorization/Defs](../UnitFactorization/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

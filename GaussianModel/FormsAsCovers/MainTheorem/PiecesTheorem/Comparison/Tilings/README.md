@@ -16,17 +16,49 @@ One exit from this directory is [ThinCells](ThinCells.lean), imported by [Compar
 
 [Tilings/ThinCells](ThinCells.lean) → [FinerBases/FixingAllFunctions](../FinerBases/FixingAllFunctions.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [ThinCells.lean](ThinCells.lean#L140) at line 140
+## Statement of `fast_eq`
 
-~~~lean
-theorem eventually_polys {N : Integers.Cover (thetaCode L) Z} (R : Integers.Realisation N L') (𝓣 : (CoverField.of N).Two) (σ : SiteDoubling) {Y} (c : Y.Countable) :
-~~~
+In a related module on the import path, [Refinement.BandProperties](../../../Fibres/Refinement/BandProperties.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TightEquations.lean](TightEquations.lean#L113) at line 113
+- $\lbrace p \rbrace$
 
-~~~lean
-theorem tiles {R₀ : Type} [Ring R₀] [BigLength R₀] {V₀ : GrMod 𝒜 (ModuleCat.{0} R₀)} {μ : (Y → ℝ) → ℝ} {ρ γ : ℝ} (all : ∀ ε > 0, ∃ w > 0,
-~~~
+The conclusion is
+
+$$
+\mathsf{fast} \thinspace c \thinspace p = 0 \leftrightarrow ( c \thinspace p ) . z = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fast_eq
+    {p} :
+    fast c p = 0 ↔ (c p).z = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BandProperties"]
+    m1["TightEquations"]
+    m2["ThetaDivisor"]
+    m3["DensityMean"]
+    m4["BoxIsTile"]
+    m5["TiledModulesAgree"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Refinement.BandProperties](../../../Fibres/Refinement/BandProperties.lean) · [Tilings.TightEquations](TightEquations.lean) · [CoverTower.ThetaDivisor](../../../Model/CoverTower/ThetaDivisor.lean) · [AllCovers.DensityMean](../AllCovers/DensityMean.lean) · [Tilings.BoxIsTile](BoxIsTile.lean) · [RoundTests.TiledModulesAgree](../RoundTests/TiledModulesAgree.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FinerBases | 1 | [Tilings/ThinCells](ThinCells.lean) → [FinerBases/FixingAllFunctions](../FinerBases/FixingAllFunctions.lean) |
 | FinerCovers | 1 | [Tilings/LimitOfTilings](LimitOfTilings.lean) → [FinerCovers/TwoPowerCells](../FinerCovers/TwoPowerCells.lean) |
 | RichAlgebra | 1 | [Tilings/BoxIsTile](BoxIsTile.lean) → [RichAlgebra/MatchingJets](../RichAlgebra/MatchingJets.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

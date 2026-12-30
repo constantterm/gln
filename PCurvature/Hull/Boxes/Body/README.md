@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [Hull/Boxes/Betwe
 
 [Body/Main](Main.lean) → [Boxes/Between](../Between.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `exists_inner`
 
-~~~lean
-theorem exists_body (hι : ¬ComplexEmbedding.IsReal ι) (B : Box m σ) (num : B.I → B.J → α) (den : α) (w : ℕ) :
-~~~
+In this directory, [Body.Equations](Equations.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [System.lean](System.lean#L69) at line 69
+- $\lbrace E : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem exists_mend (hν : ∀ i, Gauge ι α b (ν i)) (a : I → J → FreeRing α) (P : I → Prop) (C : ℝ) : ∃ C' : ℝ, ∀ᶠ s in late F α b,
-~~~
+- $[ \mathsf{Field} \thinspace E ]$
+
+- $( A : \mathsf{Matrix} \thinspace I \thinspace J \thinspace E )$
+
+The conclusion is
+
+$$
+\exists G : \mathsf{Matrix} \thinspace J \thinspace I \thinspace E , A \cdot G \cdot A = A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_inner
+    {E : Type}
+    [Field E]
+    (A : Matrix I J E) :
+    ∃ G : Matrix J I E, A * G * A = A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Equations"]
+    m2["System"]
+    m3["Main"]
+    m4["Runs"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Boxes.Defs](../Defs.lean) · [Body.Equations](Equations.lean) · [Body.System](System.lean) · [Body.Main](Main.lean) · [Parts.Runs](../Parts/Runs.lean)
 
 ## Files here
 
@@ -58,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Between.lean | 1 | [Body/Main](Main.lean) → [Boxes/Between](../Between.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

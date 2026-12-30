@@ -16,11 +16,49 @@ One exit from this directory is [TwistedFrobenius](TwistedFrobenius.lean), impor
 
 [UnbrokenTwist/TwistedFrobenius](TwistedFrobenius.lean) → [Unbroken/TwistSlopes](../../RankInduction/PotentialDiagonalizability/Unbroken/TwistSlopes.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TwistedFrobenius.lean](TwistedFrobenius.lean#L76) at line 76
+## Statement of `fix_open`
 
-~~~lean
-theorem frobenius_matrix_cyclotomic_twist_inv (H : Subgroup (Γ p)) (V : LRep p n) (f : ℕ) (A : Matrix (Fin n) (Fin n) (Qp p)) (hA : EichlerShimuraIwahori.HasFrobeniusMatrix H V f A)
-~~~
+In a related module on the import path, [TangentBound.TorsionFreeQuotient](../../../../Reciprocity/RegularWeight/PadicHodgeTheory/TangentBound/TorsionFreeQuotient.lean#L184) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \sigma : \mathsf{Sg} \thinspace E )$
+
+The conclusion is
+
+$$
+\exists U : \mathsf{Subgroup} \thinspace ( \Gamma \thinspace p ) , \mathsf{IsOpen} \thinspace ( U : \mathsf{Set} \thinspace ( \Gamma \thinspace p ) ) \land \forall g \in U , \forall a : E , g \thinspace ( \sigma \thinspace a ) = \sigma \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fix_open
+    (σ : Sg E) :
+    ∃ U : Subgroup (Γ p), IsOpen (U : Set (Γ p)) ∧ ∀ g ∈ U, ∀ a : E, g (σ a) = σ a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TorsionFreeQuotient"]
+    m1["TwistedFrobenius"]
+    m2["CyclotomicPower"]
+    m3["CentralCharacters"]
+    m4["TwistSlopes"]
+    m5["DecompositionGroup"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[TangentBound.TorsionFreeQuotient](../../../../Reciprocity/RegularWeight/PadicHodgeTheory/TangentBound/TorsionFreeQuotient.lean) · [UnbrokenTwist.TwistedFrobenius](TwistedFrobenius.lean) · [Unbroken.CyclotomicPower](../../RankInduction/PotentialDiagonalizability/Unbroken/CyclotomicPower.lean) · [CongruenceRelation.CentralCharacters](../../../../Reciprocity/RegularWeight/GaloisRepresentations/CongruenceRelation/CentralCharacters.lean) · [Unbroken.TwistSlopes](../../RankInduction/PotentialDiagonalizability/Unbroken/TwistSlopes.lean) · [AdmissibleRepresentations.DecompositionGroup](../../../../Functoriality/SmallRank/PadicHodgeTheory/AdmissibleRepresentations/DecompositionGroup.lean)
 
 ## Files here
 
@@ -46,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 1 | [UnbrokenTwist/TwistedFrobenius](TwistedFrobenius.lean) → [Unbroken/TwistSlopes](../../RankInduction/PotentialDiagonalizability/Unbroken/TwistSlopes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

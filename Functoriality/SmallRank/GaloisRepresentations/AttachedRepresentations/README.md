@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/TensorP
 
 [AttachedRepresentations/Main](Main.lean) → [TensorProduct/FromCohomology](../../Assembly/TensorProduct/FromCohomology.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L58) at line 58
+## Statement of `unram_gen`
 
-~~~lean
-theorem gal2 (g : GaloisRepresentationAtSplitPlace) : K.GaloisCompatibilityAwayFromEll :=
-~~~
+In this directory, [AttachedRepresentations.Frobenius](Frobenius.lean#L33) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HeckeCharacters.lean](HeckeCharacters.lean#L108) at line 108
+- $\lbrace P : \mathsf{Ideal} \thinspace \mathsf{Zb} \rbrace$
 
-~~~lean
-theorem conjSelfDual₂ (hF : Fd K) {ι : Ql l ≃+* ℂ} {χ : Hecke K} {μ : G → Ql l} (hc : IsGaloisCharacterOfHecke ι χ μ)
-~~~
+- $\lbrace R : \mathsf{Rep} \thinspace n \thinspace ( \mathsf{Ol} \thinspace l ) \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{Unram} \thinspace K \thinspace P \thinspace ( \mathsf{gen} \thinspace R ) \leftrightarrow \mathsf{Unram} \thinspace K \thinspace P \thinspace R
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma unram_gen
+    {P : Ideal Zb}
+    {R : Rep n (Ol l)} :
+    Unram K P (gen R) ↔ Unram K P R
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Frobenius"]
+    m2["LocalField"]
+    m3["Basic"]
+    m4["ClozelConjugation"]
+    m5["HeckeCharacters"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AttachedRepresentations.Statement](Statement.lean) · [AttachedRepresentations.Frobenius](Frobenius.lean) · [AdelicGroups.LocalField](../../Adeles/AdelicGroups/LocalField.lean) · [LocalComponents.Basic](../../AutomorphicForms/LocalComponents/Basic.lean) · [AttachedRepresentations.ClozelConjugation](ClozelConjugation.lean) · [AttachedRepresentations.HeckeCharacters](HeckeCharacters.lean)
 
 ## Files here
 
@@ -73,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HarrisTrick | 11 | [AttachedRepresentations/DeRhamCharacters](DeRhamCharacters.lean) → [HarrisTrick/BaseChangeSupport](../HarrisTrick/BaseChangeSupport.lean) |
 | TensorProductLifting | 11 | [AttachedRepresentations/DeRhamCharacters](DeRhamCharacters.lean) → [TensorProductLifting/DescentStep](../TensorProductLifting/DescentStep.lean) |
 | EllipticCurves | 9 | [AttachedRepresentations/DeRhamCharacters](DeRhamCharacters.lean) → [TotallyRealModularity/ChebotarevDegreeOne](../../EllipticCurves/TotallyRealModularity/ChebotarevDegreeOne.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

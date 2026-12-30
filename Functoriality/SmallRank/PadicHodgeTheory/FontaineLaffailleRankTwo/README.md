@@ -16,17 +16,49 @@ One exit from this directory is [OrdinaryRepresentations](OrdinaryRepresentation
 
 [FontaineLaffailleRankTwo/OrdinaryRepresentations](OrdinaryRepresentations.lean) → [SerreNebentypus/Deformations](../../GaloisRepresentations/SerreNebentypus/Deformations.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OrdinaryRepresentations.lean](OrdinaryRepresentations.lean#L1278) at line 1278
+## Statement of `ram`
 
-~~~lean
-theorem loc_gamma (hH : H1 p) (hR : NonsplitCrystallineExtension p) (hp : 11 ≤ p) [fd : FiniteDimensional ℚ_[p] E]
-~~~
+In this directory, [FontaineLaffailleRankTwo.HilbertNinety](HilbertNinety.lean#L257) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrobeniusDegreeKernel.lean](FrobeniusDegreeKernel.lean#L432) at line 432
+- $( \mathsf{h2} : p \ne 2 )$
 
-~~~lean
-theorem gradedInduction_holds (p : ℕ) [Fact p.Prime] : GradedInduction p := by
-~~~
+The conclusion is
+
+$$
+\exists g : \Gamma \thinspace p , \mathsf{Deg} \thinspace g \thinspace 0 \thinspace 0 \land \mathsf{ce} \thinspace g \ne 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ram
+    (h2 : p ≠ 2) :
+    ∃ g : Γ p, Deg g 0 0 ∧ ce g ≠ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OrdinaryRepresentations"]
+    m1["HilbertNinety"]
+    m2["MemLp"]
+    m3["KummerClasses"]
+    m4["Main"]
+    m5["UnitClasses"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[FontaineLaffailleRankTwo.OrdinaryRepresentations](OrdinaryRepresentations.lean) · [FontaineLaffailleRankTwo.HilbertNinety](HilbertNinety.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [FontaineLaffailleRankTwo.KummerClasses](KummerClasses.lean) · [FontaineLaffailleRankTwo.Main](Main.lean) · [FontaineLaffailleRankTwo.UnitClasses](UnitClasses.lean)
 
 ## Files here
 
@@ -78,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FlatRepresentations | 5 | [FontaineLaffailleRankTwo/FlatRepresentations](FlatRepresentations.lean) → [FlatRepresentations/RankTwoUnramified](../FlatRepresentations/RankTwoUnramified.lean) |
 | FontaineLaffailleQuotients | 3 | [FontaineLaffailleRankTwo/FrobeniusDegreeKernel](FrobeniusDegreeKernel.lean) → [FontaineLaffailleQuotients/GradedDataUnramified](../FontaineLaffailleQuotients/GradedDataUnramified.lean) |
 | Reciprocity | 3 | [FontaineLaffailleRankTwo/FrobeniusDegreeKernel](FrobeniusDegreeKernel.lean) → [WeilDeligne/AlignedDiagonalPoints](../../../../Reciprocity/RegularWeight/GaloisRepresentations/WeilDeligne/AlignedDiagonalPoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

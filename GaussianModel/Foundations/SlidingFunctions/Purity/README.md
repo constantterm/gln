@@ -16,17 +16,45 @@ One exit from this directory is [Basic](Basic.lean), imported by [SlidingFunctio
 
 [Purity/Basic](Basic.lean) → [SatoTate/Examples](../SatoTate/Examples.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L127) at line 127
+## Statement of `hasWeight_iff`
 
-~~~lean
-theorem pieces_weightPart [Calculus] : pieces H (weightPart H f w) = (pieces H f).filter (OfWeight · w) :=
-~~~
+In this directory, [Purity.Conjugates](Conjugates.lean#L169) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L21) at line 21
+- $\lbrace U : \mathsf{Motive} \thinspace S \thinspace \iota \rbrace$
 
-~~~lean
-theorem Weights.of {L : Lin} [World L] [Sheaves L] [Places L] {D : PrimeDivisors L Nat.Primes} {Z : Flow} (T : Tower D Z)
-~~~
+The conclusion is
+
+$$
+U . \mathsf{HasWeight} \thinspace w \leftrightarrow \mathsf{OfWeight} \thinspace U . \mathsf{char} \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hasWeight_iff
+    {U : Motive S ι} :
+    U.HasWeight w ↔ OfWeight U.char w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Weight"]
+    m1["Conjugates"]
+    m2["SatoTateLaw"]
+    m3["Induced"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Purity.Weight](Weight.lean) · [Purity.Conjugates](Conjugates.lean) · [Purity.SatoTateLaw](SatoTateLaw.lean) · [Purity.Induced](Induced.lean)
 
 ## Files here
 
@@ -71,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SatoTate | 2 | [Purity/Basic](Basic.lean) → [SatoTate/Examples](../SatoTate/Examples.lean) |
 | Assembly | 1 | [Purity/Main](Main.lean) → [Assembly/Tower](../Assembly/Tower.lean) |
 | RationalPoints | 1 | [Purity/Exponential](Exponential.lean) → [Duality/DiscreteDecomposition](../../../RationalPoints/Duality/DiscreteDecomposition.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

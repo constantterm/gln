@@ -16,11 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [GenusZeroExtensions/Main](Main.lean) → [InertiaProjectivity/Main](../Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L91) at line 91
+## Statement of `markedExtensionGenusZero_of_weights`
 
-~~~lean
-theorem markedExtensionGenusZero_of_weights (hP : InertiaProjectiveProP p) (hG0 : AbsoluteGrothendieck.GenusZeroAndOpenSubgroups.GenusZeroStatement p) (hDZ : AbsoluteGrothendieck.MagnusFoxCusps.Conditio…
-~~~
+In this directory, [GenusZeroExtensions.Main](Main.lean#L91) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{hP} : \mathbf{N1} \thinspace p )$
+
+- $( \mathsf{hG0} : \mathbf{N2} . \mathbf{N3} . \mathbf{N4} \thinspace p )$
+
+- $( \mathsf{hDZ} : \mathbf{N2} . \mathsf{MagnusFoxCusps} . \mathbf{N5} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `InertiaProjectiveProP`, $\mathbf{N2}$ denotes `AbsoluteGrothendieck`, $\mathbf{N3}$ denotes `GenusZeroAndOpenSubgroups`, $\mathbf{N4}$ denotes `GenusZeroStatement`, $\mathbf{N5}$ denotes `ConditionDOfWCuspidal`, $\mathbf{N6}$ denotes `MarkedExtensionGenusZero`.
+
+The conclusion is
+
+$$
+\mathbf{N6} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem markedExtensionGenusZero_of_weights
+    (hP : InertiaProjectiveProP p)
+    (hG0 : AbsoluteGrothendieck.GenusZeroAndOpenSubgroups.GenusZeroStatement p)
+    (hDZ : AbsoluteGrothendieck.MagnusFoxCusps.ConditionDOfWCuspidal p) :
+    MarkedExtensionGenusZero p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Section"]
+    m1["GenusZeroExtensions.Main"]
+    m2["PuncturedSurface<br/>Weights.Main"]
+    m3["Independence"]
+    m4["InertiaProjectivity.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SectionConsequences.Section](../SectionConsequences/Section.lean) · [GenusZeroExtensions.Main](Main.lean) · [PuncturedSurfaceWeights.Main](../../PuncturedSurfaceWeights/Main.lean) · [SectionConsequences.Independence](../SectionConsequences/Independence.lean) · [InertiaProjectivity.Main](../Main.lean)
 
 ## Files here
 
@@ -46,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [GenusZeroExtensions/Main](Main.lean) → [InertiaProjectivity/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [Statements](Statements.lean), imported by [Curv
 
 [KernelOfReduction/Statements](Statements.lean) → [GoodReduction/TorsionKummerForms](../GoodReduction/TorsionKummerForms.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L13) at line 13
+## Statement of `goodRed_valuation_lt_one_iff_algebraMap`
 
-~~~lean
-def ReductionKernelRepresentation : Prop := ∀ (E : Type) [Field E] (O : ValuationSubring E) (F : Type) [Field F] [Algebra E F]
-~~~
+In this directory, [KernelOfReduction.DiscLemmas](DiscLemmas.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LinearEstimateStatement.lean](LinearEstimateStatement.lean#L13) at line 13
+- $( G : \mathsf{GoodRed} \thinspace E \thinspace O \thinspace F \thinspace \mathsf{Fb} )$
 
-~~~lean
-def ReductionKernelLinearEstimateNear : Prop := ∀ (E : Type) [Field E] (O : ValuationSubring E) (F : Type) [Field F] [Algebra E F]
-~~~
+- $( c : E )$
+
+The conclusion is
+
+$$
+O . \mathsf{valuation} \thinspace c \lt 1 \leftrightarrow G . A . \mathsf{valuation} \thinspace ( \mathsf{algebraMap} \thinspace E \thinspace F \thinspace c ) \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem goodRed_valuation_lt_one_iff_algebraMap
+    (G : GoodRed E O F Fb)
+    (c : E) :
+    O.valuation c < 1 ↔ G.A.valuation (algebraMap E F c) < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClassRepresentation"]
+    m1["DiscLemmas"]
+    m2["DiscStatements"]
+    m3["LinearEstimateStatement"]
+    m4["LinearEstimateMain"]
+    m5["Normalisation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[KernelOfReduction.ClassRepresentation](ClassRepresentation.lean) · [KernelOfReduction.DiscLemmas](DiscLemmas.lean) · [KernelOfReduction.DiscStatements](DiscStatements.lean) · [KernelOfReduction.LinearEstimateStatement](LinearEstimateStatement.lean) · [KernelOfReduction.LinearEstimateMain](LinearEstimateMain.lean) · [KernelOfReduction.Normalisation](Normalisation.lean)
 
 ## Files here
 
@@ -73,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GoodReduction | 22 | [KernelOfReduction/ClassRepresentation](ClassRepresentation.lean) → [GoodReduction/TorsionKummerForms](../GoodReduction/TorsionKummerForms.lean) |
 | HenselNormLifting | 3 | [KernelOfReduction/ClassRepresentation](ClassRepresentation.lean) → [HenselNormLifting/RiemannRochLargeDegree](../HenselNormLifting/RiemannRochLargeDegree.lean) |
 | LiftingChoices | 1 | [KernelOfReduction/ClassRepresentation](ClassRepresentation.lean) → [LiftingChoices/LiftedPlaces](../LiftingChoices/LiftedPlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

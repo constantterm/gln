@@ -16,17 +16,56 @@ One exit from this directory is [BiconePoint](BiconePoint.lean), imported by [Fa
 
 [GraphPresentation/BiconePoint](BiconePoint.lean) → [Presentations/Main](../../FaltingsThetaComparison/Presentations/Main.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BiconePoint.lean](BiconePoint.lean#L32) at line 32
+## Statement of `mem_fibreRoots`
 
-~~~lean
-theorem graphPresentationAtPointOf_holds : GraphPresentationAtPointOf := by
-~~~
+In this directory, [GraphPresentation.ContinuousRootRational](ContinuousRootRational.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ColumnRelationsNullSet.lean](ColumnRelationsNullSet.lean#L123) at line 123
+- $\lbrace F : \mathsf{Polynomial} \thinspace ( \mathsf{MvPolynomial} \thinspace ( \mathsf{Fin} \thinspace d ) \thinspace \mathbb{C} ) \rbrace$
 
-~~~lean
-theorem fibreAvoidsOfColumnRelations_holds : FibreAvoidsOfColumnRelations := by
-~~~
+- $( \mathsf{hF} : F . \mathsf{Monic} )$
+
+- $( s : \mathsf{Fin} \thinspace d \to \mathbb{C} )$
+
+- $( y : \mathbb{C} )$
+
+The conclusion is
+
+$$
+y \in \mathsf{fibreRoots} \thinspace F \thinspace s \leftrightarrow \mathsf{evalPair} \thinspace F \thinspace s \thinspace y = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_fibreRoots
+    {F : Polynomial (MvPolynomial (Fin d) ℂ)}
+    (hF : F.Monic)
+    (s : Fin d → ℂ)
+    (y : ℂ) :
+    y ∈ fibreRoots F s ↔ evalPair F s y = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CoverRoot"]
+    m1["GraphPresentation.<br/>ContinuousRootRational"]
+    m2["Main"]
+    m3["Presentations.<br/>ContinuousRootRational"]
+    m4["ThetaPresentations"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Presentations.CoverRoot](../../FaltingsThetaComparison/Presentations/CoverRoot.lean) · [GraphPresentation.ContinuousRootRational](ContinuousRootRational.lean) · [Presentations.Main](../../FaltingsThetaComparison/Presentations/Main.lean) · [Presentations.ContinuousRootRational](../../FaltingsThetaComparison/Presentations/ContinuousRootRational.lean) · [Torus.ThetaPresentations](../../Torus/ThetaPresentations.lean)
 
 ## Files here
 
@@ -67,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FaltingsThetaComparison | 12 | [GraphPresentation/BiconePoint](BiconePoint.lean) → [Presentations/Main](../../FaltingsThetaComparison/Presentations/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

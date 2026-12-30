@@ -16,17 +16,44 @@ One exit from this directory is [Recursion](Recursion.lean), imported by [Ellipt
 
 [TaylorSeries/Recursion](Recursion.lean) → [LegendreDisc/TensorTransport](../../../../PadicPeriodBound/TranscendenceDegreeOne/EllipticCurves/LegendreDisc/TensorTransport.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Recursion.lean](Recursion.lean#L271) at line 271
+## Statement of `sum_elim_zero_zero_complex`
 
-~~~lean
-theorem seriesRecursion_taylorSeries {κ : Type} [Fintype κ] (c : σ → κ → κ → κ → ℂ) (w : κ → (σ → ℂ) → ℂ) (an : ∀ a, AnalyticAt ℂ (w a) 0)
-~~~
+In this directory, [TaylorSeries.SplitVariables](SplitVariables.lean#L57) gives the following theorem. Section variables and instances remain in scope.
 
-From [CauchyExponentialSums.lean](CauchyExponentialSums.lean#L209) at line 209
+The conclusion is
 
-~~~lean
-theorem coeff_taylorSeries_tsum_exp {J : Type} (a : J → ℂ) (l : J → σ → ℂ) (h : Summable fun j => ‖a j‖ * Real.exp (∑ k, ‖l j k‖))
-~~~
+$$
+( \mathsf{Sum} . \mathsf{elim} \thinspace ( 0 : \sigma \to \mathbb{C} ) \thinspace ( 0 : \tau \to \mathbb{C} ) ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sum_elim_zero_zero_complex :
+    (Sum.elim (0 : σ → ℂ) (0 : τ → ℂ)) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Recursion"]
+    m1["SplitVariables"]
+    m2["Defs"]
+    m3["RationalPointNorm"]
+    m4["TensorTransport"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[TaylorSeries.Recursion](Recursion.lean) · [TaylorSeries.SplitVariables](SplitVariables.lean) · [SeriesPairing.Defs](../SeriesPairing/Defs.lean) · [SeriesPairing.RationalPointNorm](../SeriesPairing/RationalPointNorm.lean) · [LegendreDisc.TensorTransport](../../../../PadicPeriodBound/TranscendenceDegreeOne/EllipticCurves/LegendreDisc/TensorTransport.lean)
 
 ## Files here
 
@@ -59,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelianVarieties | 3 | [TaylorSeries/CauchyExponentialSums](CauchyExponentialSums.lean) → [ThetaQuotients/DerivativeSpan](../../AbelianVarieties/ThetaQuotients/DerivativeSpan.lean) |
 | AnabelianGeometry | 3 | [TaylorSeries/Recursion](Recursion.lean) → [ReturnOfTranslates/TransportOnOddTorsion](../../../../../AnabelianGeometry/ProPReciprocityLaw/PrimeTwo/HeckeTranslates/ReturnOfTranslates/TransportOnOddTorsion.lean) |
 | Families | 3 | [TaylorSeries/CauchyExponentialSums](CauchyExponentialSums.lean) → [AnalyticFunctions/LeibnizRule](../../Families/AnalyticFunctions/LeibnizRule.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

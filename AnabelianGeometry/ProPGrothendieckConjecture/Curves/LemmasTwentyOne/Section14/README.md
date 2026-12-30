@@ -16,17 +16,50 @@ One exit from this directory is [Part06](Part06.lean), imported by [Curves/Part0
 
 [Section14/Part06](Part06.lean) → [Part06/Part07](../../Part06/Part07.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part06.lean](Part06.lean#L192) at line 192
+## Statement of `mem_constantLimitSubfield_of_isAlgebraic`
 
-~~~lean
-theorem constantsAndShiftsAreRoots_holds : ConstantsAndShiftsAreRoots := by
-~~~
+In this directory, [Section14.Part06](Part06.lean#L127) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L200) at line 200
+- $( k : L . K )$
 
-~~~lean
-theorem lf_of : ConstantsAndShiftsAreRoots → LF := by
-~~~
+- $( \mathsf{hk} : \mathsf{IsAlgebraic} \thinspace ( \mathbf{N1} \thinspace \mathsf{hv} \thinspace L ) \thinspace k )$
+
+Here $\mathbf{N1}$ denotes `constantLimitSubfield`.
+
+The conclusion is
+
+$$
+k \in \mathbf{N1} \thinspace \mathsf{hv} \thinspace L
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_constantLimitSubfield_of_isAlgebraic
+    (k : L.K)
+    (hk : IsAlgebraic (constantLimitSubfield hv L) k) :
+    k ∈ constantLimitSubfield hv L
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Section14.Part07"]
+    m1["Part06"]
+    m2["Part06.Part07"]
+    m3["Part08"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Section14.Part07](Part07.lean) · [Section14.Part06](Part06.lean) · [Part06.Part07](../../Part06/Part07.lean) · [Section13.Part08](../Section13/Part08.lean)
 
 ## Files here
 
@@ -60,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Part06 | 4 | [Section14/Part01](Part01.lean) → [Part06/Part07](../../Part06/Part07.lean) |
 | Section13 | 1 | [Section14/Part06](Part06.lean) → [Section13/Part08](../Section13/Part08.lean) |
 | Section23 | 1 | [Section14/Part07](Part07.lean) → [Section23/Part04](../Section23/Part04.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

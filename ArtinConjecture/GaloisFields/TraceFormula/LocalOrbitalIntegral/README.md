@@ -16,17 +16,57 @@ One exit from this directory is [KernelIdentity](KernelIdentity.lean), imported 
 
 [LocalOrbitalIntegral/KernelIdentity](KernelIdentity.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [KernelIdentity.lean](KernelIdentity.lean#L5) at line 5
+## Statement of `exists_ne_entry`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.FibreFamily.measurableFibreFamilyStatement_holds : ArtinGalois.AutomorphicHeckeAnalysis.FibreFamily.MeasurableFibreFamilyStatement := by
-~~~
+In this directory, [LocalOrbitalIntegral.CoordinateBound](CoordinateBound.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SliceLocallyConstant.lean](SliceLocallyConstant.lean#L57) at line 57
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem loc_slice {G : Glob F k} (Q : QS G) (n r : ℕ) (hr : 2 * r < n) (hr1 : 1 ≤ r) (ω : Q.x.Kˣ →* ℂˣ)
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $\lbrace r : \mathbb{N} \rbrace$
+
+- $( \mathsf{hr1} : 1 \le r )$
+
+- $( a : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace r ) \thinspace K )$
+
+The conclusion is
+
+$$
+\exists i \thinspace j , a . \mathsf{val} \thinspace i \thinspace j \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ne_entry
+    {K : Type}
+    [Field K]
+    {r : ℕ}
+    (hr1 : 1 ≤ r)
+    (a : GL (Fin r) K) :
+    ∃ i j, a.val i j ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BlockFormulas"]
+    m1["CoordinateBound"]
+    m2["LocalConstancy"]
+    m3["InverseEntryBound"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[LocalOrbitalIntegral.BlockFormulas](BlockFormulas.lean) · [LocalOrbitalIntegral.CoordinateBound](CoordinateBound.lean) · [LocalOrbitalIntegral.LocalConstancy](LocalConstancy.lean) · [LocalOrbitalIntegral.InverseEntryBound](InverseEntryBound.lean)
 
 ## Files here
 
@@ -60,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SolubleLayers | 1 | [LocalOrbitalIntegral/KernelIdentity](KernelIdentity.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
 | SplitOrbitalIntegral | 1 | [LocalOrbitalIntegral/SliceLocallyConstant](SliceLocallyConstant.lean) → [SplitOrbitalIntegral/Main](../SplitOrbitalIntegral/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

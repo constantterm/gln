@@ -16,11 +16,52 @@ One exit from this directory is [DeterminantTwist](DeterminantTwist.lean), impor
 
 [NormTwist/DeterminantTwist](DeterminantTwist.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DeterminantTwist.lean](DeterminantTwist.lean#L99) at line 99
+## Statement of `logNormDet_mul_eq_add₄`
 
-~~~lean
-theorem main : NormTwistReduction := by
-~~~
+In this directory, [NormTwist.DeterminantTwist](DeterminantTwist.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{hl} : \mathbf{N1} \thinspace k )$
+
+- $( a \thinspace b : G \thinspace k \thinspace n )$
+
+Here $\mathbf{N1}$ denotes `IdeleLogNormProperties`.
+
+The conclusion is
+
+$$
+\mathsf{lnd} \thinspace ( a \cdot b ) = \mathsf{lnd} \thinspace a + \mathsf{lnd} \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem logNormDet_mul_eq_add₄
+    (hl : IdeleLogNormProperties k)
+    (a b : G k n) :
+    lnd (a * b) = lnd a + lnd b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Reduction"]
+    m1["DeterminantTwist"]
+    m2["UnipotentInvariance"]
+    m3["TwistedSatakeParameters"]
+    m4["Assembly"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[NormTwist.Reduction](../../NormTwist/Reduction.lean) · [NormTwist.DeterminantTwist](DeterminantTwist.lean) · [EulerFactorisation.UnipotentInvariance](../RankinSelbergIntegrals/EulerFactorisation/UnipotentInvariance.lean) · [TwistsAndConjugates.TwistedSatakeParameters](../TwistsAndConjugates/TwistedSatakeParameters.lean) · [EveryPlace.Assembly](../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -48,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 1 | [NormTwist/DeterminantTwist](DeterminantTwist.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

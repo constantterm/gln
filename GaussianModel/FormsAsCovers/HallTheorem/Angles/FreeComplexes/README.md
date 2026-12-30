@@ -16,17 +16,50 @@ One exit from this directory is [ProjectiveSpaceAndLines](ProjectiveSpaceAndLine
 
 [FreeComplexes/ProjectiveSpaceAndLines](ProjectiveSpaceAndLines.lean) → [Irregularity/Resolution](../../../Sheaf/Irregularity/Resolution.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ProjectiveSpaceAndLines.lean](ProjectiveSpaceAndLines.lean#L116) at line 116
+## Statement of `Has.add_iff`
 
-~~~lean
-@[simp] theorem ρ_lines : Cells.ρ (lines r) = 1 := rfl
-~~~
+In this directory, [FreeComplexes.LaurentMonomials](LaurentMonomials.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L60) at line 60
+- $( h : U . \mathsf{Has} \thinspace a \thinspace d )$
 
-~~~lean
-theorem isTri_O {S : ShortComplex (Val R)} (h : S.ShortExact) (a) : IsTri ((O 𝔸 R a).map S.f) ((O 𝔸 R a).map S.g) :=
-~~~
+- $( e )$
+
+The conclusion is
+
+$$
+U . \mathsf{Has} \thinspace b \thinspace ( e + d ) \leftrightarrow U . \mathsf{Mem} \thinspace ( e + d ) \land \mathsf{wt} \thinspace \omega \thinspace e + a = b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Has.add_iff
+    (h : U.Has a d)
+    (e) :
+    U.Has b (e + d) ↔ U.Mem (e + d) ∧ wt ω e + a = b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Beilinson.<br/>LaurentMonomials"]
+    m1["FreeComplexes.<br/>LaurentMonomials"]
+    m2["FreeGradedModules"]
+    m3["Defs"]
+    m4["TwistedConstantComplexes"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Beilinson.LaurentMonomials](../../../../Ramanujan/Module/ProductOfLines/Beilinson/LaurentMonomials.lean) · [FreeComplexes.LaurentMonomials](LaurentMonomials.lean) · [FreeComplexes.FreeGradedModules](FreeGradedModules.lean) · [FreeComplexes.Defs](Defs.lean) · [Beilinson.TwistedConstantComplexes](../../../../Ramanujan/Module/ProductOfLines/Beilinson/TwistedConstantComplexes.lean)
 
 ## Files here
 
@@ -65,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Cohomology | 7 | [FreeComplexes/ProjectiveSpaceAndLines](ProjectiveSpaceAndLines.lean) → [GenericBundles/DiagonalTwists](../../../../Cohomology/GenericBundles/DiagonalTwists.lean) |
 | ProductOfLines | 4 | [FreeComplexes/ConeSectionsCorank](ConeSectionsCorank.lean) → [ProductOfLines/Main](../ProductOfLines/Main.lean) |
 | Sheaf | 1 | [FreeComplexes/ProjectiveSpaceAndLines](ProjectiveSpaceAndLines.lean) → [Irregularity/Resolution](../../../Sheaf/Irregularity/Resolution.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

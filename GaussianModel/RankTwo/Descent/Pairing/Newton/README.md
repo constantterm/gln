@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Descent/Pairing/
 
 [Newton/Main](Main.lean) → [Pairing/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L32) at line 32
+## Statement of `CancelsFactor.rank_eq`
 
-~~~lean
-theorem Presented.Fibre.HasDegrees.newton {s : ℝ × ℝ} {c : Fin 2 → ℝ} (h : M.HasDegrees Q α β e) (mα : Measurable α) (mβ : Measurable β)
-~~~
+In this directory, [Newton.CutCancellation](CutCancellation.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LatticeTransport.lean](LatticeTransport.lean#L69) at line 69
+- $( h : \mathsf{CancelsFactor} \thinspace q \thinspace X \thinspace X^{\prime} )$
 
-~~~lean
-theorem Splits.turns (h : Splits Q U a p u u' v v' ε X) (t : Turns (Fun.const K).range X Z) : Splits Q U a p u u' v v' ε Z := by
-~~~
+- $( z )$
+
+The conclusion is
+
+$$
+X^{\prime} . \mathsf{rank} \thinspace z = X . \mathsf{rank} \thinspace z / q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem CancelsFactor.rank_eq
+    (h : CancelsFactor q X X')
+    (z) :
+    X'.rank z = X.rank z / q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SiteRelations"]
+    m1["CutCancellation"]
+    m2["Basic"]
+    m3["UnknownFactor"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RichFields.SiteRelations](../../../../MaassForms/RichFields/SiteRelations.lean) · [Newton.CutCancellation](CutCancellation.lean) · [Cuts.Basic](../../../Foundations/Cuts/Basic.lean) · [Newton.UnknownFactor](UnknownFactor.lean)
 
 ## Files here
 
@@ -62,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 1 | [Newton/Main](Main.lean) → [Pairing/Main](../Main.lean) |
 | SignComparison | 1 | [Newton/LatticeTransport](LatticeTransport.lean) → [GenericSolutions/GeneralSection](../../../SignComparison/Twist/GenericSolutions/GeneralSection.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

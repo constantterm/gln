@@ -16,17 +16,47 @@ One exit from this directory is [CharacterEulerFactors](CharacterEulerFactors.le
 
 [DecompositionGroups/CharacterEulerFactors](CharacterEulerFactors.lean) → [AutomorphicForms/GL1](../../../LanglandsGroup/AutomorphicForms/GL1.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CharacterEulerFactors.lean](CharacterEulerFactors.lean#L88) at line 88
+## Statement of `exists_gt`
 
-~~~lean
-theorem eventually_euler (χ : Ideles.Class F →ₜ* Circle) : ∀ᶠ v in cofinite, euler χ v = χ (primeClass v) :=
-~~~
+In this directory, [DecompositionGroups.Support](Support.lean#L118) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InducedFunctions.lean](InducedFunctions.lean#L120) at line 120
+- $( t )$
 
-~~~lean
-theorem exists_rep : ∃ σ : Zeros.URep Z, σ.char = ind A (χ ·) := by
-~~~
+The conclusion is
+
+$$
+\exists z \in H , \exists c , ( z , c ) \in A . \mathsf{rel} \land t \lt \mathsf{pos} \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_gt
+    (t) :
+    ∃ z ∈ H, ∃ c, (z, c) ∈ A.rel ∧ t < pos c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CharacterEulerFactors"]
+    m1["Support"]
+    m2["InducedFunctions"]
+    m3["Main"]
+    m4["LocalArtinMap"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[DecompositionGroups.CharacterEulerFactors](CharacterEulerFactors.lean) · [DecompositionGroups.Support](Support.lean) · [DecompositionGroups.InducedFunctions](InducedFunctions.lean) · [PeriodicPoints.Main](../../../Foundations/Zeros/PeriodicPoints/Main.lean) · [DecompositionGroups.LocalArtinMap](LocalArtinMap.lean)
 
 ## Files here
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SteinbergForms | 3 | [DecompositionGroups/InducedFunctions](InducedFunctions.lean) → [Crossing/LevelPairs](../../../SteinbergForms/Crossing/LevelPairs.lean) |
 | Automorphic | 1 | [DecompositionGroups/CharacterEulerFactors](CharacterEulerFactors.lean) → [GodementJacquet/DenseCharacters](../../Automorphic/GodementJacquet/DenseCharacters.lean) |
 | Frames | 1 | [DecompositionGroups/ArtinPullback](ArtinPullback.lean) → [Frames/BaseChange](../../Frames/BaseChange.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

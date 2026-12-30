@@ -16,17 +16,46 @@ One exit from this directory is [ClassField/Adeles](ClassField/Adeles.lean), imp
 
 [ClassField/Adeles](ClassField/Adeles.lean) → [Existence/NumberFieldCodes](../../../RankTwo/BaseField/Existence/NumberFieldCodes.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ClassField/Adeles.lean](ClassField/Adeles.lean#L227) at line 227
+## Statement of `mem_fixing`
 
-~~~lean
-theorem nonempty_maps (two : finrank ℚ E = 2) : Nonempty (Maps E) := by
-~~~
+In this subtree, [ClassField.KummerField](ClassField/KummerField.lean#L42) gives the following theorem. Section variables and instances remain in scope.
 
-From [Sign/FiniteFactors.lean](Sign/FiniteFactors.lean#L68) at line 68
+The conclusion is
 
-~~~lean
-theorem same_zeros_of_ratio (h : Completed a r Λ) (k : Completed b r' Λ') (h₀ : Completes b₀ r₀ Λ₀) (h₁ : Completes b₁ r₁ Λ₁)
-~~~
+$$
+\sigma \in \mathsf{fixing} \thinspace i \leftrightarrow \forall a , \sigma \thinspace ( i \thinspace a ) = i \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_fixing :
+    σ ∈ fixing i ↔ ∀ a, σ (i a) = i a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlacesOverPrimes"]
+    m1["KummerField"]
+    m2["FrobeniusInertia"]
+    m3["Kronecker"]
+    m4["Adeles"]
+    m5["PairedPlaces"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Covers.PlacesOverPrimes](../Covers/PlacesOverPrimes.lean) · [ClassField.KummerField](ClassField/KummerField.lean) · [Arithmetic.FrobeniusInertia](../../../Foundations/Motives/Arithmetic/FrobeniusInertia.lean) · [Cover.Kronecker](../../../Foundations/Motives/NumberFields/Cover/Kronecker.lean) · [ClassField.Adeles](ClassField/Adeles.lean) · [ClassField.PairedPlaces](ClassField/PairedPlaces.lean)
 
 ## Subdirectories
 
@@ -59,5 +88,3 @@ theorem same_zeros_of_ratio (h : Completed a r Λ) (k : Completed b r' Λ') (h�
 | RankTwo | 2 | [ClassField/Adeles](ClassField/Adeles.lean) → [Existence/NumberFieldCodes](../../../RankTwo/BaseField/Existence/NumberFieldCodes.lean) |
 | SteinbergRankThree | 2 | [ClassField/Adeles](ClassField/Adeles.lean) → [Ideles/AdelicBasis](../../../SteinbergRankThree/Shimura/Ideles/AdelicBasis.lean) |
 | SteinbergForms | 1 | [ClassField/ChebotarevCovers](ClassField/ChebotarevCovers.lean) → [Fibres/ArtinFrobeniusLifts](../../../SteinbergForms/Crossing/Fibres/ArtinFrobeniusLifts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

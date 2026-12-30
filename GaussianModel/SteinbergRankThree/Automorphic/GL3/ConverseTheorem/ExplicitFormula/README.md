@@ -16,17 +16,49 @@ One exit from this directory is [QuadraticInduction](QuadraticInduction.lean), i
 
 [ExplicitFormula/QuadraticInduction](QuadraticInduction.lean) → [OverRationals/SplitQuadraticFields](../OverRationals/SplitQuadraticFields.lean) → … 7 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [QuadraticInduction.lean](QuadraticInduction.lean#L191) at line 191
+## Statement of `mem_placesOver`
 
-~~~lean
-theorem norm_powerSums_le {N : ℕ} (hc : ∀ v, (α v).card = N) (h : ∀ v, ∀ z ∈ α v, ‖z‖ ≤ 1) (n : Power k) :
-~~~
+In this directory, [ExplicitFormula.QuadraticInduction](QuadraticInduction.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Continuation/Bound.lean](Continuation/Bound.lean#L108) at line 108
+- $\lbrace v : \mathsf{Place} \thinspace k \rbrace$
 
-~~~lean
-theorem exists_bound (d d' : ℝ) (P : Finset Nat.Primes) : ∃ c : ℝ, ∀ (a : ℝ → ℂ) (n : ℝ → ℕ) (b : ℕ → ℕ → ℂ) (B A : ℂ),
-~~~
+The conclusion is
+
+$$
+v \in \mathsf{placesOver} \thinspace k \thinspace p \leftrightarrow \mathsf{below} \thinspace v = p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_placesOver
+    {v : Place k} :
+    v ∈ placesOver k p ↔ below v = p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Formula"]
+    m1["QuadraticInduction"]
+    m2["FactorLogarithms"]
+    m3["Places"]
+    m4["SplitQuadraticFields"]
+    m5["RegularFormLFunctions"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ExplicitFormula.Formula](Formula.lean) · [ExplicitFormula.QuadraticInduction](QuadraticInduction.lean) · [EulerProduct.FactorLogarithms](../../../../../Foundations/Zeros/EulerProduct/FactorLogarithms.lean) · [NumberField.Places](../Weights/NumberField/Places.lean) · [OverRationals.SplitQuadraticFields](../OverRationals/SplitQuadraticFields.lean) · [WeilGroupCharacters.RegularFormLFunctions](../../WeilGroupCharacters/RegularFormLFunctions.lean)
 
 ## Subdirectories
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | WeilGroupCharacters | 5 | [Continuation/Bound](Continuation/Bound.lean) → [WeilGroupCharacters/RiemannZerosAndPoles](../../WeilGroupCharacters/RiemannZerosAndPoles.lean) |
 | ErrorEulerProduct | 3 | [Continuation/Bound](Continuation/Bound.lean) → [ErrorEulerProduct/WeakFunctionalEquation](../ErrorEulerProduct/WeakFunctionalEquation.lean) |
 | OverRationals | 1 | [ExplicitFormula/QuadraticInduction](QuadraticInduction.lean) → [OverRationals/SplitQuadraticFields](../OverRationals/SplitQuadraticFields.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [InertiaAction/As
 
 [CharactersOfOrderP/Main](Main.lean) → [Assembly/Main](../Assembly/Main.lean) → … 15 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `r1_c1`
 
-~~~lean
-theorem c_head : (UV ∧ FX ∧ FreeFoxMatrixStatement ∧ FreeFoxMatrixProducts ∧ FreeIrreducibleIffGram ∧ F3) ∧ R1 ∧ FreeTranslateGramDetStatement ∧ T2 ∧ FreeLayerIrreducibilityStatement := ⟨⟨universalState…
-~~~
+In this directory, [CharactersOfOrderP.Part02](Part02.lean#L98) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CocyclePairEquations.lean](CocyclePairEquations.lean#L224) at line 224
+- $( y : O )$
 
-~~~lean
-theorem y1_of (f2 : F2) (rk : FreeRankInPowerSeriesRing) : Y1 := by
-~~~
+The conclusion is
+
+$$
+\mathsf{constantCoeff} \thinspace ( \chi \thinspace y ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem r1_c1
+    (y : O) :
+    constantCoeff (χ y) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["Part02"]
+    m2["Part03"]
+    m3["ValuesOnGenerators"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[CharactersOfOrderP.Part01](Part01.lean) · [CharactersOfOrderP.Part02](Part02.lean) · [CharactersOfOrderP.Part03](Part03.lean) · [CharactersOfOrderP.ValuesOnGenerators](ValuesOnGenerators.lean) · [CharactersOfOrderP.Main](Main.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [CharactersOfOrderP/Main](Main.lean) → [Assembly/Main](../Assembly/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

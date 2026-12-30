@@ -16,17 +16,45 @@ One exit from this directory is [ProductDecomposition](ProductDecomposition.lean
 
 [CupProduct/ProductDecomposition](ProductDecomposition.lean) → [Eigenfunctions/ZeroWeight](../Eigenfunctions/ZeroWeight.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ProductDecomposition.lean](ProductDecomposition.lean#L100) at line 100
+## Statement of `rep_mul_rep_inv`
 
-~~~lean
-theorem dc : LogarithmConvergenceBounds → StableLevelsAndProductFunctions := by
-~~~
+In this directory, [CupProduct.TraceFormula](TraceFormula.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StableLevelsDefs.lean](StableLevelsDefs.lean#L8) at line 8
+- $( x : G )$
 
-~~~lean
-def cm (a b : Fin g → G) (i : Fin g) : G := a i * b i * (a i)⁻¹ * (b i)⁻¹
-~~~
+The conclusion is
+
+$$
+r \thinspace x \cdot r \thinspace x^{-1} = 1 \land r \thinspace x^{-1} \cdot r \thinspace x = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rep_mul_rep_inv
+    (x : G) :
+    r x * r x⁻¹ = 1 ∧ r x⁻¹ * r x = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConjugationInvariance"]
+    m1["TraceFormula"]
+    m2["Properties"]
+    m3["OpenImagePart01"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[CupProduct.ConjugationInvariance](ConjugationInvariance.lean) · [CupProduct.TraceFormula](TraceFormula.lean) · [CupProduct.Properties](Properties.lean) · [Assembly.OpenImagePart01](../Assembly/OpenImagePart01.lean)
 
 ## Files here
 
@@ -68,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Eigenfunctions | 3 | [CupProduct/ProductDecomposition](ProductDecomposition.lean) → [Eigenfunctions/ZeroWeight](../Eigenfunctions/ZeroWeight.lean) |
 | PowerSeries | 3 | [CupProduct/StableLevelsDefs](StableLevelsDefs.lean) → [PowerSeries/FunctionCoefficients](../PowerSeries/FunctionCoefficients.lean) |
 | Arcs | 2 | [CupProduct/StableLevelsDefs](StableLevelsDefs.lean) → [Arcs/KernelRank](../Arcs/KernelRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

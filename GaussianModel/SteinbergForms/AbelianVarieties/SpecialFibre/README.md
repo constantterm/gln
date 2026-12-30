@@ -16,17 +16,47 @@ One exit from this directory is [HomomorphismDivision](HomomorphismDivision.lean
 
 [SpecialFibre/HomomorphismDivision](HomomorphismDivision.lean) → [Sections/MixedVariety](../../Deformation/Sections/MixedVariety.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HomomorphismDivision.lean](HomomorphismDivision.lean#L189) at line 189
+## Statement of `mapSys_le`
 
-~~~lean
-theorem exists_nsmul_eq [B.HasCM] [Λ'.IsLattice ℚ] (φ : X.Hom Y) (c : k.Coprime p) (h : ∀ a, k • a = 0 → φ.addr a = 0) : ∃ ψ, k • ψ = φ := by
-~~~
+In this directory, [SpecialFibre.Homomorphisms](Homomorphisms.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EndomorphismsIsogenies.lean](EndomorphismsIsogenies.lean#L194) at line 194
+- $\lbrace S^{\prime} \rbrace$
 
-~~~lean
-theorem exists_central [Nonempty ι] (α : A.Action M) (pure : α.Pure) : ∃ (r : ℕ) (e : Fin r → A.Hom A), (∀ i x, Commute (α.act x) (e i).map) ∧
-~~~
+The conclusion is
+
+$$
+\mathsf{mapSys} \thinspace j \thinspace S \le S^{\prime} \leftrightarrow \forall f \in S , \mathsf{mapJets} \thinspace j \thinspace f \in S^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mapSys_le
+    {S'} :
+    mapSys j S ≤ S' ↔ ∀ f ∈ S, mapJets j f ∈ S'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LinearSystems"]
+    m1["Homomorphisms"]
+    m2["FormalMaps"]
+    m3["LineBundleDegrees"]
+    m4["RegularFunctions"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[SpecialFibre.LinearSystems](LinearSystems.lean) · [SpecialFibre.Homomorphisms](Homomorphisms.lean) · [FormalGroups.FormalMaps](../FormalGroups/FormalMaps.lean) · [SpecialFibre.LineBundleDegrees](LineBundleDegrees.lean) · [Sections.RegularFunctions](../../Deformation/Sections/RegularFunctions.lean)
 
 ## Files here
 
@@ -72,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Deformation | 3 | [SpecialFibre/HomomorphismDivision](HomomorphismDivision.lean) → [Sections/MixedVariety](../../Deformation/Sections/MixedVariety.lean) |
 | InertPrimes | 2 | [SpecialFibre/LatticeVolumes](LatticeVolumes.lean) → [InertPrimes/ReflectionLattices](../InertPrimes/ReflectionLattices.lean) |
 | Local | 2 | [SpecialFibre/IsogenyDegree](IsogenyDegree.lean) → [ThetaSections/IntegralModelSections](../../Local/ThetaSections/IntegralModelSections.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

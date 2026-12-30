@@ -16,17 +16,49 @@ One exit from this directory is [Uniformity](Uniformity.lean), imported by [Serr
 
 [SerreUniformity/Uniformity](Uniformity.lean) → [Proof/SerreUniformityQuestion](../../../../AbcConjecture/SerreUniformity/Proof/SerreUniformityQuestion.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Uniformity.lean](Uniformity.lean#L212) at line 212
+## Statement of `exists_trace_eq_zero_notMem`
 
-~~~lean
-theorem hasLargeImage_of_abcBound {F : Type} [Field F] [NumberField F]
-~~~
+In this directory, [SerreUniformity.Hyperplanes](Hyperplanes.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RootDiscriminant.lean](RootDiscriminant.lean#L64) at line 64
+- $( \mathsf{hv} : v \ne 0 )$
 
-~~~lean
-theorem logRootDiscr_le {k : ℕ} (hk : 0 < k) (le_p : k ^ 8 ≤ p) :
-~~~
+Here $\mathbf{N1}$ denotes `lineTransporter`.
+
+The conclusion is
+
+$$
+\exists Z \notin \mathbf{N1} \thinspace p \thinspace v \thinspace w , Z . \mathsf{trace} = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_trace_eq_zero_notMem
+    (hv : v ≠ 0) :
+    ∃ Z ∉ lineTransporter p v w, Z.trace = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Weight"]
+    m1["Hyperplanes"]
+    m2["LemmasPart03"]
+    m3["Intersection"]
+    m4["CongruentIsogeny"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[AbelProblem.Weight](AbelProblem/Weight.lean) · [SerreUniformity.Hyperplanes](Hyperplanes.lean) · [Compatibility02.LemmasPart03](../../../../ForMathlib/Compatibility02/LemmasPart03.lean) · [SerreUniformity.Intersection](Intersection.lean) · [SerreUniformity.CongruentIsogeny](CongruentIsogeny.lean)
 
 ## Subdirectories
 
@@ -68,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AbcConjecture | 1 | [SerreUniformity/Uniformity](Uniformity.lean) → [Proof/SerreUniformityQuestion](../../../../AbcConjecture/SerreUniformity/Proof/SerreUniformityQuestion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

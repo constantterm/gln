@@ -16,11 +16,47 @@ One exit from this directory is [Defs](Defs.lean), imported by [Hodge/Differenti
 
 [EllipticCurve/Defs](Defs.lean) → [DifferentialForms/CubicHolomorphicForm](../Hodge/DifferentialForms/CubicHolomorphicForm.lean) → … 12 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L90) at line 90
+## Statement of `turn_deg`
 
-~~~lean
-@[simp] theorem turn_var (j) : turn.ring (var j) = ![-1, i, 1] j • var j := turnAlg_var j
-~~~
+In this directory, [EllipticCurve.Defs](Defs.lean#L89) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( g )$
+
+The conclusion is
+
+$$
+\mathsf{turn} . \mathsf{deg} \thinspace g = g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem turn_deg
+    (g) :
+    turn.deg g = g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Examples"]
+    m1["Defs"]
+    m2["Main"]
+    m3["BlockProducts"]
+    m4["CubicHolomorphicForm"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Weil.Examples](../../Cohomology/Weil/Examples.lean) · [EllipticCurve.Defs](Defs.lean) · [Motive.Main](../../Cohomology/Motive/Main.lean) · [Varieties.BlockProducts](../../Varieties/BlockProducts.lean) · [DifferentialForms.CubicHolomorphicForm](../Hodge/DifferentialForms/CubicHolomorphicForm.lean)
 
 ## Files here
 
@@ -46,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Hodge | 1 | [EllipticCurve/Defs](Defs.lean) → [DifferentialForms/CubicHolomorphicForm](../Hodge/DifferentialForms/CubicHolomorphicForm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

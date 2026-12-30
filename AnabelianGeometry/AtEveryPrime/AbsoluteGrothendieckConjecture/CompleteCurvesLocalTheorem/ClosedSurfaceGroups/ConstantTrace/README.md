@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [ClosedSurfaceGro
 
 [ConstantTrace/Main](Main.lean) → [AbelRelation/Main](../AbelRelation/Main.lean) → … 7 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L18) at line 18
+## Statement of `constantTracePrimitives_holds₂_atEveryPrime`
 
-~~~lean
-theorem constantTracePrimitives_holds₂_atEveryPrime : ConstantTracePrimitivesAtEveryPrime p := by
-~~~
+In this directory, [ConstantTrace.Main](Main.lean#L18) gives the following theorem. Section variables and instances remain in scope.
 
-From [ClosedForm.lean](ClosedForm.lean#L17) at line 17
+Here $\mathbf{N1}$ denotes `ConstantTracePrimitivesAtEveryPrime`.
 
-~~~lean
-theorem trace_eq_const_add_closedForm_of_const_at_torsion_atEveryPrime (hS : TorsionTranslationRingHom p) (hD : TransportRankOne.PowerSeriesDivisionStepAtEveryPrime p) (hp : 2 ≤ p) {δ S lam}
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem constantTracePrimitives_holds₂_atEveryPrime :
+    ConstantTracePrimitivesAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClosedForm"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Complete<br/>CurvesLocalTheorem.ClosedSurfaceGroups.ConstantTrace.Main"]
+    m2["TransportRankOne.Main"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.Complete<br/>CurvesLocalTheorem.ClosedSurfaceGroups.ConstantTrace.Main"]
+    m4["AbelRelation.Main"]
+    m5["Relation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ConstantTrace.ClosedForm](ClosedForm.lean) · [ConstantTrace.Main](Main.lean) · [TransportRankOne.Main](../../../TransportRankOne/Main.lean) · [ConstantTrace.Main](../../../../../AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/ClosedSurfaceGroups/ConstantTrace/Main.lean) · [AbelRelation.Main](../AbelRelation/Main.lean) · [AbelRelation.Relation](../../../HomologyCharacter/ClosedSurfaceGroups/AbelRelation/Relation.lean)
 
 ## Files here
 
@@ -54,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AbelRelation | 1 | [ConstantTrace/Main](Main.lean) → [AbelRelation/Main](../AbelRelation/Main.lean) |
 | HomologyCharacter | 1 | [ConstantTrace/Main](Main.lean) → [AbelRelation/Relation](../../../HomologyCharacter/ClosedSurfaceGroups/AbelRelation/Relation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

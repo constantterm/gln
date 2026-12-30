@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [QuantitativeTran
 
 [BaseChange/Main](Main.lean) → [Growth/ConstantExtension](../../QuantitativeTransport/Growth/ConstantExtension.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L71) at line 71
+## Statement of `vol_eq`
 
-~~~lean
-theorem exists_baseChange (X : Grand.Variety K E d) (j : K →ₒ K') : ∃ Y : Grand.Variety K' E d, Y.numbers = X.numbers ∧ Nonempty (BaseChange j X.toPads Y.toPads) := by
-~~~
+In this directory, [BaseChange.Main](Main.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Field.lean](Field.lean#L118) at line 118
+- $( h : X . \mathsf{Axioms} )$
 
-~~~lean
-theorem exists_extension (F) [OpField F] [Consts K F] [HasPoints K F] (j : K →ₒ K') : ∃ (G : Type) (_ : OpField G) (_ : Consts K' G) (i : F →ₒ G), HasPoints K' G ∧
-~~~
+- $( h^{\prime} : Y . \mathsf{Axioms} )$
+
+- $( D )$
+
+The conclusion is
+
+$$
+Y . \mathsf{vol} \thinspace D = X . \mathsf{vol} \thinspace D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem vol_eq
+    (h : X.Axioms)
+    (h' : Y.Axioms)
+    (D) :
+    Y.vol D = X.vol D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Field"]
+    m1["BaseChange.Main"]
+    m2["Product"]
+    m3["Growth.ConstantExtension"]
+    m4["Model.ConstantExtension"]
+    m5["TotalSpace.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[BaseChange.Field](Field.lean) · [BaseChange.Main](Main.lean) · [Variety.Product](../../../AllRanks/Variety/Product.lean) · [Growth.ConstantExtension](../../QuantitativeTransport/Growth/ConstantExtension.lean) · [Model.ConstantExtension](../../MainTheorem/Model/ConstantExtension.lean) · [TotalSpace.Main](../TotalSpace/Main.lean)
 
 ## Files here
 
@@ -57,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TotalSpace | 2 | [BaseChange/Field](Field.lean) → [TotalSpace/Independence](../TotalSpace/Independence.lean) |
 | NearClass | 1 | [BaseChange/Field](Field.lean) → [Diagonal/ConstantExtension](../../NearClass/Diagonal/ConstantExtension.lean) |
 | QuantitativeTransport | 1 | [BaseChange/Main](Main.lean) → [Growth/ConstantExtension](../../QuantitativeTransport/Growth/ConstantExtension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

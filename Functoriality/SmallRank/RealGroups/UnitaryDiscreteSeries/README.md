@@ -16,17 +16,45 @@ One exit from this directory is [Defs](Defs.lean), imported by [AutomorphicForms
 
 [UnitaryDiscreteSeries/Defs](Defs.lean) → [UnitaryLift/LiftStatements](../../AutomorphicForms/UnitaryLift/LiftStatements.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L1703) at line 1703
+## Statement of `pi_inj`
 
-~~~lean
-theorem stDual : StDual := by
-~~~
+In this directory, [UnitaryDiscreteSeries.QuasiSplitCoordinates](QuasiSplitCoordinates.lean#L437) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InductionStep.lean](InductionStep.lean#L1206) at line 1206
+- $\lbrace i \thinspace j \rbrace$
 
-~~~lean
-theorem stStep : StVol → CoefficientDecayImprovement → StAdm → StStep := by
-~~~
+The conclusion is
+
+$$
+\mathsf{pi}^{\prime} \thinspace \pi \thinspace \pi^{\prime} \thinspace i = \mathsf{pi}^{\prime} \thinspace \pi \thinspace \pi^{\prime} \thinspace j \leftrightarrow i = j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pi_inj
+    {i j} :
+    pi' π π' i = pi' π π' j ↔ i = j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["QuasiSplitCoordinates"]
+    m2["InductionStep"]
+    m3["CharacterInduction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[UnitaryDiscreteSeries.Defs](Defs.lean) · [UnitaryDiscreteSeries.QuasiSplitCoordinates](QuasiSplitCoordinates.lean) · [UnitaryDiscreteSeries.InductionStep](InductionStep.lean) · [UnitaryDiscreteSeries.CharacterInduction](CharacterInduction.lean)
 
 ## Files here
 
@@ -72,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LieTheory | 3 | [UnitaryDiscreteSeries/PerelomovPopov](PerelomovPopov.lean) → [PerelomovPopov/LeviCentre](../../LieTheory/PerelomovPopov/LeviCentre.lean) |
 | SymmetricSpaces | 2 | [UnitaryDiscreteSeries/Basic](Basic.lean) → [SymmetricSpaces/EllipticElements](../SymmetricSpaces/EllipticElements.lean) |
 | TwistedConstantTerm | 2 | [UnitaryDiscreteSeries/Defs](Defs.lean) → [TwistedConstantTerm/HermitianProjection](../TwistedConstantTerm/HermitianProjection.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

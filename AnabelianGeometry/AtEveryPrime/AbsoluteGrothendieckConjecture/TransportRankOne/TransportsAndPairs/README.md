@@ -16,17 +16,51 @@ One exit from this directory is [ConjugationSymmetry](ConjugationSymmetry.lean),
 
 [TransportsAndPairs/ConjugationSymmetry](ConjugationSymmetry.lean) → [ModulesAndCusps/KernelChains](../../TowerBranchPoint/ModulesAndCusps/KernelChains.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ConjugationSymmetry.lean](ConjugationSymmetry.lean#L53) at line 53
+## Statement of `context_two_le_prime_atEveryPrime`
 
-~~~lean
-theorem exists_symmetry_conj_of_normalizes_atEveryPrime (X : CtxAtEveryPrime p) (M : ModAtEveryPrime X) (v : X.F) (hF : M.IsFull)
-~~~
+In this directory, [TransportsAndPairs.TransportFromSymmetry](TransportFromSymmetry.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L17) at line 17
+- $( X : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem transportsAndPairs_reduction_atEveryPrime : Pair_Of_atEveryPrime p := fun hEx hEm hCL hSt hH1 hTR =>
-~~~
+Here $\mathbf{N1}$ denotes `CtxAtEveryPrime`.
+
+The conclusion is
+
+$$
+2 \le p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem context_two_le_prime_atEveryPrime
+    (X : CtxAtEveryPrime p) :
+    2 ≤ p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TwistCocycle"]
+    m1["TransportFromSymmetry"]
+    m2["TwistedCocycleStatements"]
+    m3["Statements"]
+    m4["TransportLift"]
+    m5["TwistingCoboundary"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TransportsAndPairs.TwistCocycle](TwistCocycle.lean) · [TransportsAndPairs.TransportFromSymmetry](TransportFromSymmetry.lean) · [GaussFieldsAbelConverse.TwistedCocycleStatements](../../GaussFieldsAbelConverse/TwistedCocycleStatements.lean) · [GenusZero.Statements](../../GenusZero/Statements.lean) · [TransportsAndPairs.TransportLift](TransportLift.lean) · [HeisenbergCoverOperators.TwistingCoboundary](../HeisenbergCoverOperators/TwistingCoboundary.lean)
 
 ## Files here
 
@@ -77,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeisenbergCoverOperators | 2 | [TransportsAndPairs/TransportFromSymmetry](TransportFromSymmetry.lean) → [HeisenbergCoverOperators/TwistingCoboundary](../HeisenbergCoverOperators/TwistingCoboundary.lean) |
 | Main.lean | 1 | [TransportsAndPairs/Main](Main.lean) → [TransportRankOne/Main](../Main.lean) |
 | TowerBranchPoint | 1 | [TransportsAndPairs/ConjugationSymmetry](ConjugationSymmetry.lean) → [ModulesAndCusps/KernelChains](../../TowerBranchPoint/ModulesAndCusps/KernelChains.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

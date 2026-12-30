@@ -16,17 +16,49 @@ One exit from this directory is [Basic](Basic.lean), imported by [SelmerGroups/M
 
 [Representations/Basic](Basic.lean) → [Models/TransferToAllCoefficients](../Models/TransferToAllCoefficients.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L324) at line 324
+## Statement of `inertiaOff_anti`
 
-~~~lean
-theorem IsBalanced.isPrimeSet {E : ImagQuad p} {Z} (h : IsBalanced E K S Z) : IsPrimeSet K Z :=
-~~~
+In this directory, [Representations.Basic](Basic.lean#L145) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Models.lean](Models.lean#L209) at line 209
+- $( h : S \subseteq T )$
 
-~~~lean
-theorem selmerDetGenerator_localHom {ρ : MatRep K.toSubgroup ι A} (hρ : ρ.IsRep A S) (hZ : IsBalanced E K S Z) (φ : A →+* B)
-~~~
+The conclusion is
+
+$$
+\mathsf{inertiaOff} \thinspace K \thinspace T \subseteq \mathsf{inertiaOff} \thinspace K \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inertiaOff_anti
+    (h : S ⊆ T) :
+    inertiaOff K T ⊆ inertiaOff K S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Basic"]
+    m2["Main"]
+    m3["Continuity"]
+    m4["Models"]
+    m5["TransferToAll<br/>Coefficients"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Representations.Defs](Defs.lean) · [Representations.Basic](Basic.lean) · [LimitFields.Main](../LimitFields/Main.lean) · [Cochains.Continuity](../Cochains/Continuity.lean) · [Representations.Models](Models.lean) · [Models.TransferToAllCoefficients](../Models/TransferToAllCoefficients.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LinearMethod | 12 | [Representations/Models](Models.lean) → [Crystalline/ContinuousCocycles](../../LinearMethod/Crystalline/ContinuousCocycles.lean) |
 | AllFieldsProofs | 11 | [Representations/Models](Models.lean) → [SmoothnessAtP/LocalH2TrivialCoefficients](../../../AllFieldsProofs/EveryField/SmoothnessAtP/LocalH2TrivialCoefficients.lean) |
 | Selmer | 8 | [Representations/Basic](Basic.lean) → [Selmer/Level](../Selmer/Level.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

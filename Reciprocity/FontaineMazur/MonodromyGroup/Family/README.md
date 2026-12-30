@@ -16,17 +16,46 @@ One exit from this directory is [Defs](Defs.lean), imported by [MonodromyGroup/M
 
 [Family/Defs](Defs.lean) → [Marks/Defs](../Marks/Defs.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L19) at line 19
+## Statement of `tame_iff`
 
-~~~lean
-class IsRange (l : Filter ℝ) : Prop where
-~~~
+In this directory, [Family.Basic](Basic.lean#L283) gives the following theorem. Section variables and instances remain in scope.
 
-From [Lattice.lean](Lattice.lean#L78) at line 78
+The conclusion is
 
-~~~lean
-theorem Algebraic.inf [IsThickOrBot 𝓠] (hA : Algebraic P l 𝓠 A) (hB : Algebraic P l 𝓠 B) :
-~~~
+$$
+\mathsf{Tame} \thinspace P \thinspace l \thinspace A \leftrightarrow \forall \varepsilon \gt ( 0 : \mathbb{R} ) , \mathsf{Invariant} \thinspace P \thinspace l \thinspace \varnothing \thinspace \varepsilon \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tame_iff :
+    Tame P l A ↔ ∀ ε > (0 : ℝ), Invariant P l ∅ ε A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Basic"]
+    m2["Degree"]
+    m3["Subspaces"]
+    m4["Lattice"]
+    m5["Contact"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Family.Defs](Defs.lean) · [Family.Basic](Basic.lean) · [Lattice.Degree](../../Ground/Lattice/Degree.lean) · [Product.Subspaces](../../Ground/Product/Subspaces.lean) · [Family.Lattice](Lattice.lean) · [Family.Contact](Contact.lean)
 
 ## Files here
 
@@ -61,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RandomBranchSample | 4 | [Family/Defs](Defs.lean) → [RandomBranchSample/Defs](../RandomBranchSample/Defs.lean) |
 | Barycentre | 2 | [Family/Lattice](Lattice.lean) → [Barycentre/Main](../Barycentre/Main.lean) |
 | Branches | 2 | [Family/FamiliesAtInfinity](FamiliesAtInfinity.lean) → [Branches/Main](../Branches/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

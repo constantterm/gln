@@ -16,17 +16,47 @@ One exit from this directory is [CongruenceSubgroup](CongruenceSubgroup.lean), i
 
 [LocalGroups/CongruenceSubgroup](CongruenceSubgroup.lean) → [ClassAdmissibility/LevelIdempotent](../../ClassAdmissibility/LevelIdempotent.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CongruenceSubgroup.lean](CongruenceSubgroup.lean#L55) at line 55
+## Statement of `q_gt`
 
-~~~lean
-theorem congruenceSubgroup_relIndex_ne_zero (Bs : AdeleComponentProperties k) (C : AdelicGLComponentProperties k n) (v : Pl k) {t : v.adicCompletion k} (ht : t ≠ 0) (hK : IsCompact (KO v n : Set (GL (Fi…
-~~~
+In this directory, [LocalGroups.OpenStabilisers](OpenStabilisers.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OpenStabilisers.lean](OpenStabilisers.lean#L56) at line 56
+- $( v : \mathsf{Pl} \thinspace k )$
 
-~~~lean
-theorem stab_open {H G' : Type} [Group H] [TopologicalSpace H] [IsTopologicalGroup H] [Group G'] (j : H →* G') (Φ : G' → ℂ) (U : Subgroup H) (hU : IsOpen (U : Set H))
-~~~
+The conclusion is
+
+$$
+1 \lt q \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem q_gt
+    (v : Pl k) :
+    1 < q v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalZetaIntegral"]
+    m1["OpenStabilisers"]
+    m2["CongruenceSubgroup"]
+    m3["PointMassAction"]
+    m4["SchwartzBruhatInvariance"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[RecurrencesAndSeparation.LocalZetaIntegral](../../../RecurrencesAndSeparation/LocalZetaIntegral.lean) · [LocalGroups.OpenStabilisers](OpenStabilisers.lean) · [LocalGroups.CongruenceSubgroup](CongruenceSubgroup.lean) · [LocalGroups.PointMassAction](PointMassAction.lean) · [LocalGroups.SchwartzBruhatInvariance](SchwartzBruhatInvariance.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClassAdmissibility | 4 | [LocalGroups/CongruenceSubgroup](CongruenceSubgroup.lean) → [ClassAdmissibility/LevelIdempotent](../../ClassAdmissibility/LevelIdempotent.lean) |
 | GammaMultiplicativity | 3 | [LocalGroups/CongruenceSubgroup](CongruenceSubgroup.lean) → [InductiveStep/Truncation](../../GammaMultiplicativity/InductiveStep/Truncation.lean) |
 | Recurrences | 3 | [LocalGroups/PointMassAction](PointMassAction.lean) → [Recurrences/Extension](../Recurrences/Extension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

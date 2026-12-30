@@ -16,17 +16,49 @@ One exit from this directory is [DivisorIntegrals](DivisorIntegrals.lean), impor
 
 [Restriction/DivisorIntegrals](DivisorIntegrals.lean) → [Product/Frame](../FlatSheaf/Product/Frame.lean) → … 5 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DivisorIntegrals.lean](DivisorIntegrals.lean#L44) at line 44
+## Statement of `height_le`
 
-~~~lean
-theorem exists_near [S.Growth] (d : n.PosDef) {ε : ℝ} (p : 0 < ε) :
-~~~
+In this directory, [Restriction.Quadratic](Quadratic.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Quadratic.lean](Quadratic.lean#L94) at line 94
+- $\lbrace a : \mathsf{NNReal} \rbrace$
 
-~~~lean
-theorem form_apply (h : ∀ x, V.Fin (p x) Y) (l : Y ≤ V.amb.pow ι) (x : E) : V.form p Y x = V.deg (p x) Y :=
-~~~
+The conclusion is
+
+$$
+V . \mathsf{height} \thinspace x \thinspace Y \le a \leftrightarrow V . \mathsf{Fin} \thinspace x \thinspace Y \land - a \le V . \mathsf{deg} \thinspace x \thinspace Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem height_le
+    {a : NNReal} :
+    V.height x Y ≤ a ↔ V.Fin x Y ∧ -a ≤ V.deg x Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Twists"]
+    m1["Quadratic"]
+    m2["QuadraticDegree"]
+    m3["GeneralFibre"]
+    m4["SmoothedSubsheaves"]
+    m5["Forms"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Restriction.Twists](Twists.lean) · [Restriction.Quadratic](Quadratic.lean) · [QuadraticForms.QuadraticDegree](../QuadraticForms/QuadraticDegree.lean) · [Restriction.GeneralFibre](GeneralFibre.lean) · [FlatSheaf.SmoothedSubsheaves](../FlatSheaf/SmoothedSubsheaves.lean) · [Probe.Forms](../Family/Probe/Forms.lean)
 
 ## Files here
 
@@ -75,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Family | 1 | [Restriction/Quadratic](Quadratic.lean) → [Probe/Forms](../Family/Probe/Forms.lean) |
 | Isotropic | 1 | [Restriction/Quadratic](Quadratic.lean) → [Powers/FlatSheafEvaluation](../../Isotropic/Powers/FlatSheafEvaluation.lean) |
 | Peeling | 1 | [Restriction/GeneralFibre](GeneralFibre.lean) → [Peeling/ProbeInequality](../Peeling/ProbeInequality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

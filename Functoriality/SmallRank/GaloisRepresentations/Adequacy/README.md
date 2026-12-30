@@ -16,17 +16,54 @@ One exit from this directory is [CocyclesModuloScalars](CocyclesModuloScalars.le
 
 [Adequacy/CocyclesModuloScalars](CocyclesModuloScalars.lean) → [GaloisImage/Defs](../../EllipticCurves/GaloisImage/Defs.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CocyclesModuloScalars.lean](CocyclesModuloScalars.lean#L680) at line 680
+## Statement of `G0_mem`
 
-~~~lean
-theorem adTens : T.AdTens := by
-~~~
+In this directory, [Adequacy.CocyclesModuloScalars](CocyclesModuloScalars.lean#L489) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TameCase.lean](TameCase.lean#L679) at line 679
+$$
+\lbrace \Gamma : \mathsf{Subgroup} \thinspace ( \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace m ) \thinspace ( \mathsf{kl} \thinspace l ) \times \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace c ) \thinspace ( \mathsf{kl} \thinspace l ) ) \rbrace
+$$
 
-~~~lean
-theorem adAll : T.AdTens ∧ T.AdBasic ∧ T.AdPrime ∧ T.AdequacyDihedralCase ∧ T.AdequacyElement ∧ T.AdequacyElementPair ∧ T.AdTame ∧
-~~~
+- $\lbrace x \rbrace$
+
+The conclusion is
+
+$$
+x \in \mathsf{G0} \thinspace \Gamma \leftrightarrow x \in \Gamma \land x . 2 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem G0_mem
+    {Γ : Subgroup (GL (Fin m) (kl l) × GL (Fin c) (kl l))}
+    {x} :
+    x ∈ G0 Γ ↔ x ∈ Γ ∧ x.2 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["CocyclesModuloScalars"]
+    m2["Adequacy"]
+    m3["ResidualImage"]
+    m4["DihedralCase"]
+    m5["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Adequacy.Statements](Statements.lean) · [Adequacy.CocyclesModuloScalars](CocyclesModuloScalars.lean) · [TensorProductLifting.Adequacy](../TensorProductLifting/Adequacy.lean) · [TensorProductLifting.ResidualImage](../TensorProductLifting/ResidualImage.lean) · [Adequacy.DihedralCase](DihedralCase.lean) · [GaloisImage.Defs](../../EllipticCurves/GaloisImage/Defs.lean)
 
 ## Files here
 
@@ -62,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GroupTheory | 2 | [Adequacy/CocyclesModuloScalars](CocyclesModuloScalars.lean) → [Adequacy/PrimeToEllSpan](../../GroupTheory/Adequacy/PrimeToEllSpan.lean) |
 | LiftingTheorems | 2 | [Adequacy/DihedralCase](DihedralCase.lean) → [LiftingTheorems/CrystallineWeights](../LiftingTheorems/CrystallineWeights.lean) |
 | AttachedRepresentations | 1 | [Adequacy/Statements](Statements.lean) → [AttachedRepresentations/Statement](../AttachedRepresentations/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

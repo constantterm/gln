@@ -16,17 +16,42 @@ One exit from this directory is [Main](Main.lean), imported by [Automorphy/Criti
 
 [GeneralPoints/Main](Main.lean) → [CriticalPoints/GeneralPoints](../GeneralPoints.lean) → … 7 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L120) at line 120
+## Statement of `zeroParameter_X_eq_or`
 
-~~~lean
-theorem exists_above {B : Bases O A} (U : Lo.IsUnobstructedBasePoint (B.pt 0 (2 * D.b)) (quiet D (0 + 2 * D.b)) S) {v₀ : _ →ₐ[O] C} (fin : Module.Finite O v₀.range) (l : genericParallelLegIdeal O D ≤ Ri…
-~~~
+In this directory, [GeneralPoints.Fibre](Fibre.lean#L97) gives the following theorem. Section variables and instances remain in scope.
 
-From [CornerEntry.lean](CornerEntry.lean#L139) at line 139
+The conclusion is
 
-~~~lean
-theorem exists_dir {y : Dec v.1 → Mat (2 * D.b) (IntegerSubring₂ E)} (h : Lo.At { blk D 0 with zero := Z } v ℤ_[p] (IntegerSubring₂ E) y) (sm : ∀ g i, ¬ IsUnit (y g i i - 1))
-~~~
+$$
+\forall i , \mathsf{noT} \thinspace n \thinspace O \thinspace D \thinspace ( \mathsf{Ser} . X \thinspace O \thinspace i ) = \mathsf{Ser} . X \thinspace O \thinspace i \lor \exists j , . \mathsf{inl} \thinspace ( . t \thinspace j ) = i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem zeroParameter_X_eq_or :
+    ∀ i, noT n O D (Ser.X O i) = Ser.X O i ∨ ∃ j, .inl (.t j) = i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AlgebraicPoints"]
+    m1["Fibre"]
+    m2["Statement"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[GeneralPoints.AlgebraicPoints](AlgebraicPoints.lean) · [GeneralPoints.Fibre](Fibre.lean) · [LocalAtP.Statement](../../../LocalAtP/Statement.lean) · [GeneralPoints.Main](Main.lean)
 
 ## Files here
 
@@ -60,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllFieldsProofs | 4 | [GeneralPoints/CornerEntry](CornerEntry.lean) → [ArcExistence/MovingCorner](../../../../../AllFieldsProofs/EveryField/ArcExistence/MovingCorner.lean) |
 | GeneralPoints.lean | 1 | [GeneralPoints/Main](Main.lean) → [CriticalPoints/GeneralPoints](../GeneralPoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

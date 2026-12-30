@@ -16,17 +16,49 @@ One exit from this directory is [ClassicalFactors](ClassicalFactors.lean), impor
 
 [EulerProduct/ClassicalFactors](ClassicalFactors.lean) → [Zeros/Main](../Main.lean) → … 3 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ClassicalFactors.lean](ClassicalFactors.lean#L124) at line 124
+## Statement of `slit`
 
-~~~lean
-theorem classical_factors {n : ℕ} (k : Fin n → ℂ) (α : ℕ → Fin n → ℂ) (hk : ∀ i, 0 ≤ (k i).re) (hα : ∀ p i, ‖α p i‖ ≤ 1) :
-~~~
+In this directory, [EulerProduct.IntegratedFormula](IntegratedFormula.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L32) at line 32
+- $( \mathsf{hs} : 1 \lt s . \mathsf{re} )$
 
-~~~lean
-theorem counts (σ : URep Z) : Counts θ σ.char := fun f d c => by
-~~~
+The conclusion is
+
+$$
+s \in \mathsf{slitPlane} \land s - 1 \in \mathsf{slitPlane}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem slit
+    (hs : 1 < s.re) :
+    s ∈ slitPlane ∧ s - 1 ∈ slitPlane
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FactorLogarithms"]
+    m1["IntegratedFormula"]
+    m2["ProductOverZeros"]
+    m3["OrderOne"]
+    m4["XiFunction"]
+    m5["ExponentialTestFunction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[EulerProduct.FactorLogarithms](FactorLogarithms.lean) · [EulerProduct.IntegratedFormula](IntegratedFormula.lean) · [EulerProduct.ProductOverZeros](ProductOverZeros.lean) · [EulerProduct.OrderOne](OrderOne.lean) · [RiemannZeta.XiFunction](../RiemannZeta/XiFunction.lean) · [RiemannZeta.ExponentialTestFunction](../RiemannZeta/ExponentialTestFunction.lean)
 
 ## Files here
 
@@ -70,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SteinbergRankThree | 4 | [EulerProduct/IntegratedFormula](IntegratedFormula.lean) → [LFunctions/SparseMultiplicities](../../../SteinbergRankThree/Automorphic/GL3/ConverseTheorem/EulerFactors/LFunctions/SparseMultiplicities.lean) |
 | QuaternionForms | 3 | [EulerProduct/Main](Main.lean) → [Cone/Defs](../../../QuaternionForms/Cone/Defs.lean) |
 | SteinbergForms | 3 | [EulerProduct/OrderOne](OrderOne.lean) → [StandardLFunction/Defs](../../../SteinbergForms/Automorphic/StandardLFunction/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

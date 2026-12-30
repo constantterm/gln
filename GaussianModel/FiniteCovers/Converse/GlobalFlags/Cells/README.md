@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Converse/GlobalF
 
 [Cells/Main](Main.lean) → [GlobalFlags/Main](../Main.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L38) at line 38
+## Statement of `dist_le`
 
-~~~lean
-theorem agree [Linear Z'] (q : Onto Z Z') : ∀ ε > 0, ∃ C : ℕ, ∀ᶠ j : ℕ in atTop, ∀ H o m, S.Fine q j H o m → ∀ t ξ, log j ^ 2 ≤ ξ + o →
-~~~
+In this directory, [Cells.FiniteSheetedFlows](FiniteSheetedFlows.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L10) at line 10
+- $( x \thinspace y )$
 
-~~~lean
-structure IsCells (E : (Y → ℝ) → ℝ≥0∞) (a b k : ℝ) {I : Type} [Fintype I] (U : I → Set Y) : Prop
-~~~
+The conclusion is
+
+$$
+\mathsf{dist} \thinspace ( P . g \thinspace x ) \thinspace ( P . g \thinspace y ) \le \mathsf{dist} \thinspace x \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dist_le
+    (x y) :
+    dist (P.g x) (P.g y) ≤ dist x y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LinearQuotients"]
+    m1["FiniteSheetedFlows"]
+    m2["Constructions"]
+    m3["FinePartitions"]
+    m4["Energy"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Assembly.LinearQuotients](../../../Assembly/LinearQuotients.lean) · [Cells.FiniteSheetedFlows](FiniteSheetedFlows.lean) · [Flow.Constructions](../../../../Foundations/Flow/Constructions.lean) · [Cells.FinePartitions](../../../Cells/FinePartitions.lean) · [Cells.Energy](Energy.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | BandValues.lean | 1 | [Cells/Defs](Defs.lean) → [GlobalFlags/BandValues](../BandValues.lean) |
 | Main.lean | 1 | [Cells/Main](Main.lean) → [GlobalFlags/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

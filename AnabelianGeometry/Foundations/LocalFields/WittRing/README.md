@@ -16,17 +16,53 @@ One exit from this directory is [CompletenessStatement](CompletenessStatement.le
 
 [WittRing/CompletenessStatement](CompletenessStatement.lean) → [TraceDifference/WordProduct](../../TraceFormula/TraceDifference/WordProduct.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CompletenessStatement.lean](CompletenessStatement.lean#L11) at line 11
+## Statement of `wittSubring_le₂`
 
-~~~lean
-def R1c : Prop :=
-~~~
+In this directory, [WittRing.PrimeNotUnit](PrimeNotUnit.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TeichmullerSubring.lean](TeichmullerSubring.lean#L14) at line 14
+- $( X : \mathsf{Src} \thinspace K )$
 
-~~~lean
-theorem TgtW_holds : BaseWittRingLocal := by
-~~~
+- $( \mathsf{hX} : \mathsf{SrcAx} \thinspace p \thinspace X )$
+
+- $( \mathsf{om} : \mathbf{N1} \thinspace X . k \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `TeichmullerMapData`, $\mathbf{N2}$ denotes `TeichmullerWittSubring`.
+
+The conclusion is
+
+$$
+\mathsf{W0} \thinspace X \thinspace \mathsf{om} \le \mathbf{N2} \thinspace X . k \thinspace \mathsf{om} \thinspace ( \mathsf{qq} \thinspace X )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wittSubring_le₂
+    (X : Src K)
+    (hX : SrcAx p X)
+    (om : TeichmullerMapData X.k p) :
+    W0 X om ≤ TeichmullerWittSubring X.k om (qq X)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["PrimeNotUnit"]
+    m2["WittVectorIntegrality"]
+    m3["TeichmullerSubring"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[PolynomialModel.Defs](../../Algebra/PolynomialModel/Defs.lean) · [WittRing.PrimeNotUnit](PrimeNotUnit.lean) · [ReciprocalRoots.WittVectorIntegrality](../../LFunctions/ReciprocalRoots/WittVectorIntegrality.lean) · [WittRing.TeichmullerSubring](TeichmullerSubring.lean)
 
 ## Files here
 
@@ -77,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RepresentationTheory | 4 | [WittRing/Completeness](Completeness.lean) → [CornerMonoid/Main](../../RepresentationTheory/CornerMonoid/Main.lean) |
 | Algebra | 3 | [WittRing/TeichmullerSubring](TeichmullerSubring.lean) → [WordCompression/Conclusion](../../Algebra/WordCompression/Conclusion.lean) |
 | TraceFormula | 3 | [WittRing/CompletenessStatement](CompletenessStatement.lean) → [TraceDifference/WordProduct](../../TraceFormula/TraceDifference/WordProduct.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

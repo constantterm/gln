@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Heights/Degrees/
 
 [Product/Main](Main.lean) → [Degrees/Main](../Degrees/Main.lean) → … 12 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L57) at line 57
+## Statement of `price_exists_ht_sub_le_add_dist`
 
-~~~lean
-theorem product (R : Set Site) : HarderNarasimhanLattice.Product (hn 0) (hn 0) (hn 0) (fun X : L.Sub ι => Bdl X ∧ On R X) (fun Y : L.Sub κ => Bdl Y ∧ On Rᶜ Y) fun X Y => X.tens Y := by
-~~~
+In this directory, [Product.ConstantSubbundle](ConstantSubbundle.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SingleSlopeSubbundle.lean](SingleSlopeSubbundle.lean#L147) at line 147
+- $( b : \mathsf{Bdl} \thinspace Y )$
 
-~~~lean
-theorem exists_knife (w0 : 0 < w) (e : 0 < ε) : ∃ K : L.Sub Unit, Bdl K ∧ SlopesGe 0 ⊥ K (-(w + 2 * ε)) ∧ w - 3 * ε ≤ ht K := by
-~~~
+- $( e : 0 \lt \varepsilon )$
+
+The conclusion is
+
+$$
+\exists \Lambda \gt 0 , \forall X , \mathsf{Bdl} \thinspace X \to \mathsf{ht} \thinspace Y - \varepsilon \le \mathsf{ht} \thinspace X + \Lambda \cdot \mathsf{dist} \thinspace X \thinspace Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem price_exists_ht_sub_le_add_dist
+    (b : Bdl Y)
+    (e : 0 < ε) :
+    ∃ Λ > 0, ∀ X, Bdl X → ht Y - ε ≤ ht X + Λ * dist X Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PaddedHeight"]
+    m1["ConstantSubbundle"]
+    m2["SingleSlopeSubbundle"]
+    m3["Twist"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Heights.PaddedHeight](../PaddedHeight.lean) · [Product.ConstantSubbundle](ConstantSubbundle.lean) · [Product.SingleSlopeSubbundle](SingleSlopeSubbundle.lean) · [Degrees.Twist](../Degrees/Twist.lean) · [Product.Main](Main.lean)
 
 ## Files here
 
@@ -53,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Degrees | 1 | [Product/Main](Main.lean) → [Degrees/Main](../Degrees/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Statement](Statement.lean), imported by [Absolu
 
 [CompleteCurvesLocalTheorem/Statement](Statement.lean) → [HomologyCharacter/Statement](../HomologyCharacter/Statement.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L13) at line 13
+## Statement of `wedge_sub_eq_zero_iff`
 
-~~~lean
-def LocalTheoremCompleteCurvesFromWeights : Prop := ∀ (G1 : Subgroup (padicAbsGaloisGroup p)) (H0 : Subgroup (padicInertiaSubgroup p)) (F : Type) [Group F]
-~~~
+In this subtree, [LagrangianKernel.Wedge](LagrangianKernel/Wedge.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NonsplitExtension.lean](NonsplitExtension.lean#L9) at line 9
+- $\lbrace c \thinspace u \thinspace v : \mathsf{Fin} \thinspace R \to S \rbrace$
 
-~~~lean
-theorem localTheoremClosedSurfaceGroup_holds : LocalTheoremClosedSurfaceGroup p := X.localTheoremClosedSurfaceGroup_holds₂ (completeCurveLocalTheorem₂_Inp h)
-~~~
+The conclusion is
+
+$$
+\mathsf{wg} \thinspace c \thinspace ( u - v ) = 0 \leftrightarrow \mathsf{wg} \thinspace c \thinspace u = \mathsf{wg} \thinspace c \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wedge_sub_eq_zero_iff
+    {c u v : Fin R → S} :
+    wg c (u - v) = 0 ↔ wg c u = wg c v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Frames"]
+    m1["Wedge"]
+    m2["SeriesCombinations"]
+    m3["WedgeLinearTerm"]
+    m4["WedgeVanishing"]
+    m5["ClassZeroCusp"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[LagrangianKernel.Frames](LagrangianKernel/Frames.lean) · [LagrangianKernel.Wedge](LagrangianKernel/Wedge.lean) · [InvariantFrame.SeriesCombinations](../ConstantClasses/InvariantFrame/SeriesCombinations.lean) · [ConstantClasses.WedgeLinearTerm](ConstantClasses/WedgeLinearTerm.lean) · [LagrangianKernel.WedgeVanishing](LagrangianKernel/WedgeVanishing.lean) · [ConstantClasses.ClassZeroCusp](ConstantClasses/ClassZeroCusp.lean)
 
 ## Subdirectories
 
@@ -83,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HomologyCharacter | 107 | [CompleteCurvesLocalTheorem/Statement](Statement.lean) → [HomologyCharacter/Statement](../HomologyCharacter/Statement.lean) |
 | ClosedProfiniteNodal | 1 | [CompleteCurvesLocalTheorem/Statement](Statement.lean) → [Assembly/Alternative](../ClosedProfiniteNodal/Assembly/Alternative.lean) |
 | LocalTheoremFromWeights.lean | 1 | [CompleteCurvesLocalTheorem/NonsplitExtension](NonsplitExtension.lean) → [AbsoluteGrothendieckConjecture/LocalTheoremFromWeights](../LocalTheoremFromWeights.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

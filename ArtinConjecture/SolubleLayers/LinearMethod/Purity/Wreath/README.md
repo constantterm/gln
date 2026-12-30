@@ -16,17 +16,44 @@ One exit from this directory is [GlobalExtension](GlobalExtension.lean), importe
 
 [Wreath/GlobalExtension](GlobalExtension.lean) → [BasePointFamily/FiniteDetectingSet](../../../../AllFieldsProofs/CrystallineLifting/BasePointFamily/FiniteDetectingSet.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [GlobalExtension.lean](GlobalExtension.lean#L87) at line 87
+## Statement of `mem_ker`
 
-~~~lean
-theorem wreath {a : 𝔾 p → ZMod p} (ha : Hom L a) {γ} (hγ : γ ∈ D) (γ1 : a γ = 1) (le : D ≤ L) {Y : 𝔾 p → ℤ_[p]} (hY : Hom ha.ker Y) (cY : ContinuousOn Y ha.ker)
-~~~
+In this directory, [Wreath.Homomorphisms](Homomorphisms.lean#L24) gives the following theorem. Section variables and instances remain in scope.
 
-From [Homomorphisms.lean](Homomorphisms.lean#L170) at line 170
+The conclusion is
 
-~~~lean
-theorem exists_loc (dim : 12 ≤ (D.comap d.toMonoidHom).index) {ρ : Fin p × Fin p → Γ → ZMod p} (hρ : ∀ i, Hom D (ρ i)) : ∃ a c, Loc D ρ a c := by
-~~~
+$$
+g \in h . \mathsf{ker} \leftrightarrow g \in D \land f \thinspace g = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_ker :
+    g ∈ h.ker ↔ g ∈ D ∧ f g = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CorestrictionRank"]
+    m1["Homomorphisms"]
+    m2["Defs"]
+    m3["GlobalExtension"]
+    m4["Arcs"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Wreath.CorestrictionRank](CorestrictionRank.lean) · [Wreath.Homomorphisms](Homomorphisms.lean) · [Purity.Defs](../Defs.lean) · [Wreath.GlobalExtension](GlobalExtension.lean) · [LeadingForms.Arcs](../LeadingForms/Arcs.lean)
 
 ## Files here
 
@@ -62,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenericTwist | 1 | [Wreath/Defect](Defect.lean) → [GenericTwist/PolynomialWitnesses](../GenericTwist/PolynomialWitnesses.lean) |
 | GenericTwist.lean | 1 | [Wreath/Defect](Defect.lean) → [Purity/GenericTwist](../GenericTwist.lean) |
 | LeadingForms | 1 | [Wreath/Homomorphisms](Homomorphisms.lean) → [LeadingForms/Arcs](../LeadingForms/Arcs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

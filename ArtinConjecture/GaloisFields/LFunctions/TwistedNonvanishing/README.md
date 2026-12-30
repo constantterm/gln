@@ -16,17 +16,51 @@ One exit from this directory is [OftenGood](OftenGood.lean), imported by [Statem
 
 [TwistedNonvanishing/OftenGood](OftenGood.lean) → [LocalConstants/Propositions](../../Statements/LocalConstants/Propositions.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OftenGood.lean](OftenGood.lean#L12) at line 12
+## Statement of `one_lt_Qd`
 
-~~~lean
-def OftenGood' (Sig : Finset (RamanujanSelberg.Pl k)) (φd : ArtinGalois.Pair.Dat k) (C₀ d : ℕ) : Prop :=
-~~~
+In a related module on the import path, [Counting.MassPigeonhole](../../Families/Counting/MassPigeonhole.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statements.lean](Statements.lean#L13) at line 13
+- $( \mathsf{Tw} : \mathsf{Tower2} \thinspace k )$
 
-~~~lean
-def BaseChangeLemmaOfInputs : Prop := ArtinGalois.AutomorphicAnalyticInputs.Tree → ArtinGalois.LocalGlobalCompatibilityInputs.Main → ArtinGalois.TwistedNonvanishingTowers₂.SumWeakBaseChangeLemma
-~~~
+Here $\mathbf{N1}$ denotes `DeepPlaceNormProduct`.
+
+The conclusion is
+
+$$
+1 \lt \mathbf{N1} \thinspace \mathsf{Tw}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_lt_Qd
+    (Tw : Tower2 k) :
+    1 < DeepPlaceNormProduct Tw
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["MassPigeonhole"]
+    m2["OftenGood"]
+    m3["SatakeShape"]
+    m4["IntermediateStatements"]
+    m5["OftenStatement"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[TwistedNonvanishing.Statements](Statements.lean) · [Counting.MassPigeonhole](../../Families/Counting/MassPigeonhole.lean) · [TwistedNonvanishing.OftenGood](OftenGood.lean) · [PrimeRankTowers.SatakeShape](../../Assembly/PrimeRankTowers/SatakeShape.lean) · [Deformations.IntermediateStatements](../../Statements/Deformations/IntermediateStatements.lean) · [TwistedNonvanishing.OftenStatement](OftenStatement.lean)
 
 ## Files here
 
@@ -66,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 3 | [TwistedNonvanishing/Statements](Statements.lean) → [MemberShape/UnramifiedTempered](../../AutomorphicForms/MemberShape/UnramifiedTempered.lean) |
 | EnlargingPlaces | 2 | [TwistedNonvanishing/Statements](Statements.lean) → [EnlargingPlaces/Main](../EnlargingPlaces/Main.lean) |
 | Families | 2 | [TwistedNonvanishing/OftenStatement](OftenStatement.lean) → [Counting/Main02](../../Families/Counting/Main02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

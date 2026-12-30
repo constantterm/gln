@@ -16,17 +16,72 @@ One exit from this directory is [ThetaRatioRational](ThetaRatioRational.lean), i
 
 [ThetaDivisorExistence/ThetaRatioRational](ThetaRatioRational.lean) → [DivisorSpecialization/PrincipalReduction](../../Curves/DivisorSpecialization/PrincipalReduction.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ThetaRatioRational.lean](ThetaRatioRational.lean#L23) at line 23
+## Statement of `pointField_mono`
 
-~~~lean
-theorem exists_smul_thetaRatio_mem_rationalFunctions (p : ℕ) (K k Ω : Type) [Field K] [Field k] [Field Ω] [Algebra K k]
-~~~
+In this directory, [ThetaDivisorExistence.ThetaRatioRational](ThetaRatioRational.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ThetaRatioUniqueness.lean](ThetaRatioUniqueness.lean#L62) at line 62
+- $\lbrace K \thinspace \Omega : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem eq_of_placeValue_eq_thetaRatio (p : ℕ) (K k Ω : Type) [Field K] [Field k] [Field Ω] [Algebra K k]
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $[ \mathsf{Field} \thinspace \Omega ]$
+
+- $[ \mathsf{Algebra} \thinspace K \thinspace \Omega ]$
+
+- $( C : \mathsf{Cv} \thinspace K \thinspace \Omega )$
+
+- $\lbrace L \thinspace L^{\prime} : \mathbf{N1} \thinspace K \thinspace \Omega \rbrace$
+
+- $( \mathsf{hLL} : L \le L^{\prime} )$
+
+$$
+( P : C . \mathsf{CurvePlace}_{2} )
+$$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`.
+
+The conclusion is
+
+$$
+C . \mathsf{ptF} \thinspace L \thinspace P \le C . \mathsf{ptF} \thinspace L^{\prime} \thinspace P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pointField_mono
+    {K Ω : Type}
+    [Field K]
+    [Field Ω]
+    [Algebra K Ω]
+    (C : Cv K Ω)
+    {L L' : IntermediateField K Ω}
+    (hLL : L ≤ L')
+    (P : C.CurvePlace₂) :
+    C.ptF L P ≤ C.ptF L' P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ThetaCrossRatioField"]
+    m1["ThetaDivisorExistence.<br/>ThetaRatioRational"]
+    m2["RiemannRochSpaceProduct"]
+    m3["PrincipalReduction"]
+    m4["CartierThetaSections.<br/>ThetaRatioRational"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ThetaDivisorExistence.ThetaCrossRatioField](ThetaCrossRatioField.lean) · [ThetaDivisorExistence.ThetaRatioRational](ThetaRatioRational.lean) · [ThetaDivisorExistence.RiemannRochSpaceProduct](RiemannRochSpaceProduct.lean) · [DivisorSpecialization.PrincipalReduction](../../Curves/DivisorSpecialization/PrincipalReduction.lean) · [CartierThetaSections.ThetaRatioRational](../CartierThetaSections/ThetaRatioRational.lean)
 
 ## Files here
 
@@ -75,5 +130,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ThetaDivisorClass | 2 | [ThetaDivisorExistence/GeometricExistence](GeometricExistence.lean) → [ThetaDivisorClass/Main](../ThetaDivisorClass/Main.lean) |
 | Curves | 1 | [ThetaDivisorExistence/ThetaRatioRational](ThetaRatioRational.lean) → [DivisorSpecialization/PrincipalReduction](../../Curves/DivisorSpecialization/PrincipalReduction.lean) |
 | FamilyOfTwoForms | 1 | [ThetaDivisorExistence/Main](Main.lean) → [FamilyOfTwoForms/GenericPointData](../FamilyOfTwoForms/GenericPointData.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

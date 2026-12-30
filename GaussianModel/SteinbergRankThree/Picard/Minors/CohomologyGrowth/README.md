@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [Picard/Minors/Ma
 
 [CohomologyGrowth/Main](Main.lean) → [Minors/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L48) at line 48
+## Statement of `mem_vanish`
 
-~~~lean
-theorem exists_coboundary (W : Finset (G → ℝ)) : ∃ C : ℕ, ∀ {ι κ α : Type} [Fintype ι] [Nonempty ι] [Fintype κ] [DecidableEq κ] [Fintype α] {n}
-~~~
+In this directory, [CohomologyGrowth.SimplexHomotopy](SimplexHomotopy.lean#L40) gives the following theorem. Section variables and instances remain in scope.
 
-From [ChamberProduct.lean](ChamberProduct.lean#L73) at line 73
+The conclusion is
 
-~~~lean
-theorem exists_points_determining_alternating_form : ∃ X : Set (ι × Fin 3) → κ → ι → Fin 3, ∀ K : (κ → Pt ι) → ℝ,
-~~~
+$$
+z \in \mathsf{vanish} \thinspace P \leftrightarrow \forall l , ( \forall t \in l , t \in P ) \to z \thinspace l = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_vanish :
+    z ∈ vanish P ↔ ∀ l, (∀ t ∈ l, t ∈ P) → z l = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SimplexHomotopy"]
+    m1["CohomologyGrowth.Main"]
+    m2["VerticalCochain"]
+    m3["Defs"]
+    m4["Minors.Main"]
+    m0 --> m1
+    m0 --> m2
+    m2 --> m3
+    m1 --> m4
+```
+
+[CohomologyGrowth.SimplexHomotopy](SimplexHomotopy.lean) · [CohomologyGrowth.Main](Main.lean) · [Minors.VerticalCochain](../../../../SteinbergForms/Minors/VerticalCochain.lean) · [BalancedForms.Defs](../../../../SteinbergForms/Unitary/BalancedForms/Defs.lean) · [Minors.Main](../Main.lean)
 
 ## Files here
 
@@ -56,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Diagonal | 1 | [CohomologyGrowth/ChamberProduct](ChamberProduct.lean) → [InvariantChoice/Main](../Diagonal/InvariantChoice/Main.lean) |
 | Main.lean | 1 | [CohomologyGrowth/Main](Main.lean) → [Minors/Main](../Main.lean) |
 | SteinbergForms | 1 | [CohomologyGrowth/SimplexHomotopy](SimplexHomotopy.lean) → [Minors/VerticalCochain](../../../../SteinbergForms/Minors/VerticalCochain.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,44 @@ One exit from this directory is [Jouanolou](Jouanolou.lean), imported by [EtaleC
 
 [Geometry/Jouanolou](Jouanolou.lean) → [DelignePurity/ZetaRiemannHypothesis](../../../Reciprocity/AllWeights/EtaleCohomology/DelignePurity/ZetaRiemannHypothesis.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Jouanolou.lean](Jouanolou.lean#L224) at line 224
+## Statement of `Overlap.forall_eq_zero`
 
-~~~lean
-theorem val_eq (y : Point k (_ ⊕ _)) {ψ} (lies : 𝓜.Lies (y.val ∘ inl) ((𝓜.U a).π.map ψ))
-~~~
+In this directory, [Geometry.Jouanolou](Jouanolou.lean#L56) gives the following theorem. Section variables and instances remain in scope.
 
-From [Devissage.lean](Devissage.lean#L139) at line 139
+The conclusion is
 
-~~~lean
-theorem counts (weights : ∀ c, ∃ A, 𝓗.Hc 0 (zeros (𝓜.stratum c)) = .of A ∧
-~~~
+$$
+( \forall l , \varphi \thinspace ( o . s \thinspace l ) = 0 ) \leftrightarrow \forall \psi , U . \pi . \mathsf{map} \thinspace \psi \ne T . \pi . \mathsf{map} \thinspace \varphi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Overlap.forall_eq_zero :
+    (∀ l, φ (o.s l) = 0) ↔ ∀ ψ, U.π.map ψ ≠ T.π.map φ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Points"]
+    m1["Jouanolou"]
+    m2["Axioms"]
+    m3["Devissage"]
+    m4["ZetaRiemannHypothesis"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Classical.Points](../Classical/Points.lean) · [Geometry.Jouanolou](Jouanolou.lean) · [Cohomology.Axioms](../Cohomology/Axioms.lean) · [Geometry.Devissage](Devissage.lean) · [DelignePurity.ZetaRiemannHypothesis](../../../Reciprocity/AllWeights/EtaleCohomology/DelignePurity/ZetaRiemannHypothesis.lean)
 
 ## Files here
 
@@ -54,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Reciprocity | 2 | [Geometry/Devissage](Devissage.lean) → [DelignePurity/ZetaRiemannHypothesis](../../../Reciprocity/AllWeights/EtaleCohomology/DelignePurity/ZetaRiemannHypothesis.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

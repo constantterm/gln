@@ -16,17 +16,51 @@ One exit from this directory is [Clauses](Clauses.lean), imported by [Assembly/A
 
 [AdmissibleFields/Clauses](Clauses.lean) → [AutomorphicRepresentations/Functoriality](../AutomorphicRepresentations/Functoriality.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Clauses.lean](Clauses.lean#L9) at line 9
+## Statement of `theoremD0`
 
-~~~lean
-theorem admissibleFieldClauses_hold (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : AutomorphicRepComparison.AdmissibleModelClauses := admissible_field_clauses_of_baseFieldArchimedeanResult…
-~~~
+In this directory, [AdmissibleFields.Main](Main.lean#L5) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L9) at line 9
+- $( \mathsf{hG} : \mathbf{N1} . \mathbf{N2} )$
 
-~~~lean
-theorem functoriality_and_oneTemperedPlace_admissible (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : TransfersOverAdmissibleFields ∧ OneTemperedPlaceSuffices ∧ CheckFields ∧ CheckKernel ∧ …
-~~~
+Here $\mathbf{N1}$ denotes `UnitarySimilitudeShimura`, $\mathbf{N2}$ denotes `GaloisRepWeightZeroUnitary`, $\mathbf{N3}$ denotes `WeakTransfersOverAdmissibleFields`.
+
+The conclusion is
+
+$$
+\mathbf{N3}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem theoremD0
+    (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) :
+    WeakTransfersOverAdmissibleFields
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MainTheorem"]
+    m1["Main"]
+    m2["OnePlacePrerequisites"]
+    m3["SatakeBounds"]
+    m4["Functoriality"]
+    m5["Statement"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AdmissibleFields.MainTheorem](MainTheorem.lean) · [AdmissibleFields.Main](Main.lean) · [AdmissibleFields.OnePlacePrerequisites](OnePlacePrerequisites.lean) · [AdmissibleFields.SatakeBounds](../../AutomorphicForms/AdmissibleFields/SatakeBounds.lean) · [AutomorphicRepresentations.Functoriality](../AutomorphicRepresentations/Functoriality.lean) · [MainClauses.Statement](../../../AdmissibleClasses/MainClauses/Statement.lean)
 
 ## Files here
 
@@ -60,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AdmissibleClasses | 2 | [AdmissibleFields/Clauses](Clauses.lean) → [MainClauses/Statement](../../../AdmissibleClasses/MainClauses/Statement.lean) |
 | AutomorphicForms | 1 | [AdmissibleFields/MainTheorem](MainTheorem.lean) → [Cuspidality/Main](../../AutomorphicForms/Cuspidality/Main.lean) |
 | Bridges | 1 | [AdmissibleFields/Main](Main.lean) → [Bridges/Part01](../../../Bridges/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

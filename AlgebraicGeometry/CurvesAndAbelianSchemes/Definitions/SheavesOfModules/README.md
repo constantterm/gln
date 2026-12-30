@@ -16,17 +16,51 @@ One exit from this directory is [SectionsTensor](SectionsTensor.lean), imported 
 
 [SheavesOfModules/SectionsTensor](SectionsTensor.lean) → [LineBundles/JacobianExistenceOfFiniteBySections](../../Theorems/AbelianVarieties/LineBundles/JacobianExistenceOfFiniteBySections.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SectionsTensor.lean](SectionsTensor.lean#L229) at line 229
+## Statement of `tensorPowSection_zero`
 
-~~~lean
-lemma IsFrameOn.map_iso {N : X.Modules} {s : Γ(M, U)} {V : X.Opens} (h : IsFrameOn s V) (e : M ≅ N) :
-~~~
+In this directory, [SheavesOfModules.SectionsTensor](SectionsTensor.lean#L152) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PullbackMonoidal.lean](PullbackMonoidal.lean#L20) at line 20
+- $( s : \Gamma ( L , U ) )$
 
-~~~lean
-instance preservesBinaryProducts_opensMap :
-~~~
+Here $\mathbf{N1}$ denotes `tensorPowSection`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace s \thinspace 0 = \mathsf{unitSection} \thinspace U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma tensorPowSection_zero
+    (s : Γ(L, U)) :
+    tensorPowSection s 0 = unitSection U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TensorPowerBasic"]
+    m1["SectionsTensor"]
+    m2["Monoidal"]
+    m3["PresheafInternalHom"]
+    m4["GluingOfCocycle"]
+    m5["InternalHomSections"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SheavesOfModules.TensorPowerBasic](TensorPowerBasic.lean) · [SheavesOfModules.SectionsTensor](SectionsTensor.lean) · [SheafOfModules.Monoidal](../SheafOfModules/Monoidal.lean) · [SheafOfModules.PresheafInternalHom](../SheafOfModules/PresheafInternalHom.lean) · [SheavesOfModules.GluingOfCocycle](GluingOfCocycle.lean) · [SheavesOfModules.InternalHomSections](InternalHomSections.lean)
 
 ## Files here
 
@@ -82,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Functoriality | 6 | [SheavesOfModules/GluingOfCocycle](GluingOfCocycle.lean) → [AbelianSchemes/Defs](../../../../Functoriality/SmallRank/AbelianVarieties/AbelianSchemes/Defs.lean) |
 | Motives | 2 | [SheavesOfModules/PullbackLocalSection](PullbackLocalSection.lean) → [AppellHumbert/Defs](../../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/AppellHumbert/Defs.lean) |
 | ProjectiveSpace | 2 | [SheavesOfModules/PullbackMonoidalBasic](PullbackMonoidalBasic.lean) → [ProjectiveSpace/SectionRing](../ProjectiveSpace/SectionRing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

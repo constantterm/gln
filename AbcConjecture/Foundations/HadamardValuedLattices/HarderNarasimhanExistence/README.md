@@ -16,17 +16,55 @@ One exit from this directory is [Defect](Defect.lean), imported by [Foundations/
 
 [HarderNarasimhanExistence/Defect](Defect.lean) → [HadamardValuedLattices/HarderNarasimhanFiltration](../HarderNarasimhanFiltration.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defect.lean](Defect.lean#L97) at line 97
+## Statement of `exists_near`
 
-~~~lean
-theorem exists_finite (x : Fil L) {η : ℝ} (hη : 0 < η) :
-~~~
+In this directory, [HarderNarasimhanExistence.MaximizerChain](MaximizerChain.lean#L70) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Existence.lean](Existence.lean#L244) at line 244
+- $( a : \mathbb{R} )$
 
-~~~lean
-theorem IsRealDegreeFunction.exists_fil (hd : IsRealDegreeFunction P d) {B : ℝ}
-~~~
+- $\lbrace \varepsilon : \mathbb{R} \rbrace$
+
+- $( h \varepsilon : 0 \lt \varepsilon )$
+
+Here $\mathbf{N1}$ denotes `supDegreeSubSlope`.
+
+The conclusion is
+
+$$
+\exists S \in P , \mathbf{N1} \thinspace P \thinspace d \thinspace a - \varepsilon \lt d \thinspace S - a \cdot \mathsf{val} \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_near
+    (a : ℝ)
+    {ε : ℝ}
+    (hε : 0 < ε) :
+    ∃ S ∈ P, supDegreeSubSlope P d a - ε < d S - a * val S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Inequalities"]
+    m1["MaximizerChain"]
+    m2["Existence"]
+    m3["HarderNarasimhan<br/>Filtration"]
+    m4["Finite"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[ValuedLattices.Inequalities](../../Preliminaries/ValuedLattices/Inequalities.lean) · [HarderNarasimhanExistence.MaximizerChain](MaximizerChain.lean) · [HarderNarasimhanExistence.Existence](Existence.lean) · [HadamardValuedLattices.HarderNarasimhanFiltration](../HarderNarasimhanFiltration.lean) · [Filtrations.Finite](../../Preliminaries/Filtrations/Finite.lean)
 
 ## Files here
 
@@ -55,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | HarderNarasimhanFiltration.lean | 2 | [HarderNarasimhanExistence/Defect](Defect.lean) → [HadamardValuedLattices/HarderNarasimhanFiltration](../HarderNarasimhanFiltration.lean) |
 | HarderNarasimhan | 1 | [HarderNarasimhanExistence/ChoquetIntegral](ChoquetIntegral.lean) → [CurveGradedFiber/ContactInequality](../../HarderNarasimhan/CurveGradedFiber/ContactInequality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

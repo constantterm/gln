@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [WeightsAtCusps/Main](Main.lean) → [TowersAndLogarithmicForms/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L14) at line 14
+## Statement of `genusZeroCuspWeightNorm_holds_atEveryPrime`
 
-~~~lean
-theorem genusZeroCuspWeightNorm_holds_atEveryPrime : AbsoluteGrothendieck.CrossedProductTowers.GenusZeroCuspWeightNormAtEveryPrime p := by
-~~~
+In this directory, [WeightsAtCusps.Main](Main.lean#L14) gives the following theorem. Section variables and instances remain in scope.
 
-From [CuspDistributions.lean](CuspDistributions.lean#L61) at line 61
+Here $\mathbf{N1}$ denotes `AbsoluteGrothendieck`, $\mathbf{N2}$ denotes `CrossedProductTowers`, $\mathbf{N3}$ denotes `GenusZeroCuspWeightNormAtEveryPrime`.
 
-~~~lean
-theorem weightFunctionRelations_cuspDistribution_atEveryPrime {ρ : H0 →* MulAut F} {n : ℕ} {α β : Fin 0 → F} {x : Fin n → F} (hyp : MarkedGaloisHypothesesAtEveryPrime p H0 F ρ α β x)
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} . \mathbf{N2} . \mathbf{N3} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem genusZeroCuspWeightNorm_holds_atEveryPrime :
+    AbsoluteGrothendieck.CrossedProductTowers.GenusZeroCuspWeightNormAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CosetsAndCusps"]
+    m1["WeightsAtCusps.Main"]
+    m2["CuspDistributions"]
+    m3["PuncturedSurface<br/>Weights.Main"]
+    m4["TowersAndLogarithmic<br/>Forms.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[WeightsAtCusps.CosetsAndCusps](CosetsAndCusps.lean) · [WeightsAtCusps.Main](Main.lean) · [WeightsAtCusps.CuspDistributions](CuspDistributions.lean) · [PuncturedSurfaceWeights.Main](../../PuncturedSurfaceWeights/Main.lean) · [TowersAndLogarithmicForms.Main](../Main.lean)
 
 ## Files here
 
@@ -58,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [WeightsAtCusps/Main](Main.lean) → [TowersAndLogarithmicForms/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

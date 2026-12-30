@@ -16,17 +16,49 @@ One exit from this directory is [FunctionFields/CurveOfAlgebraicallyClosed](Func
 
 [FunctionFields/CurveOfAlgebraicallyClosed](FunctionFields/CurveOfAlgebraicallyClosed.lean) → [RiemannRoch/Main](../../../../AnabelianGeometry/SectionConjecture/RiemannRoch/Main.lean) → [Statement/Main](../../../../AnabelianGeometry/SectionConjecture/Statement/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FunctionFields/CurveOfAlgebraicallyClosed.lean](FunctionFields/CurveOfAlgebraicallyClosed.lean#L34) at line 34
+## Statement of `dK_apply`
 
-~~~lean
-theorem AlgebraicCurve.isCurveOver_of_isAlgClosed_of_transcendental
-~~~
+In this subtree, [SmoothProperCurve.RiemannRochGenusConstant](SmoothProperCurve/RiemannRochGenusConstant.lean#L232) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RiemannRoch/AlgebraicallyClosed.lean](RiemannRoch/AlgebraicallyClosed.lean#L124) at line 124
+- $( z : \mathsf{K0} \thinspace d )$
 
-~~~lean
-theorem AlgebraicCurve.functionFieldRiemannRoch_of_isAlgClosed_of_isCurveOver
-~~~
+The conclusion is
+
+$$
+\mathsf{dK} \thinspace d \thinspace z = ( z : \mathsf{C0} \times ( \mathsf{Fin} \thinspace ( \mathsf{rank} \thinspace d ) \to R ) ) . 2
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dK_apply
+    (z : K0 d) :
+    dK d z = (z : C0 × (Fin (rank d) → R)).2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GenusUniqueness"]
+    m1["RiemannRochGenusConstant"]
+    m2["GenusIsomorphism<br/>Invariance"]
+    m3["FunctionField<br/>OfIsomorphism"]
+    m4["Representability<br/>AlgebraicallyClosed"]
+    m5["FiniteMapUnitDegree"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CurveModel.GenusUniqueness](CurveModel/GenusUniqueness.lean) · [SmoothProperCurve.RiemannRochGenusConstant](SmoothProperCurve/RiemannRochGenusConstant.lean) · [RiemannRoch.GenusIsomorphismInvariance](RiemannRoch/GenusIsomorphismInvariance.lean) · [SmoothCurves.FunctionFieldOfIsomorphism](SmoothCurves/FunctionFieldOfIsomorphism.lean) · [RelativePicard.RepresentabilityAlgebraicallyClosed](RelativePicard/RepresentabilityAlgebraicallyClosed.lean) · [SmoothProperCurve.FiniteMapUnitDegree](SmoothProperCurve/FiniteMapUnitDegree.lean)
 
 ## Subdirectories
 
@@ -80,5 +112,3 @@ theorem AlgebraicCurve.functionFieldRiemannRoch_of_isAlgClosed_of_isCurveOver
 | AbelianVarieties | 18 | [RelativePicard/RepresentabilityAlgebraicallyClosed](RelativePicard/RepresentabilityAlgebraicallyClosed.lean) → [InvertibleSheaf/CubePullbackFormula](../AbelianVarieties/InvertibleSheaf/CubePullbackFormula.lean) |
 | Schemes | 15 | [CechCohomology/RiemannRoch](CechCohomology/RiemannRoch.lean) → [TwoAffineOpenCover/CechDifferentialRankAlgebraicallyClosed](../Schemes/TwoAffineOpenCover/CechDifferentialRankAlgebraicallyClosed.lean) |
 | Definitions | 8 | [ModularCurve/JExpansionFrobeniusIdentity](ModularCurve/JExpansionFrobeniusIdentity.lean) → [ModularCurve/FrobeniusGeometricSpecialFibre](../../Definitions/ModularCurve/FrobeniusGeometricSpecialFibre.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

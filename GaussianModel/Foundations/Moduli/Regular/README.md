@@ -16,17 +16,48 @@ One exit from this directory is [Limit](Limit.lean), imported by [Moduli/Integer
 
 [Regular/Limit](Limit.lean) → [Integers/TripodFamilies](../Integers/TripodFamilies.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Limit.lean](Limit.lean#L215) at line 215
+## Statement of `le_iff`
 
-~~~lean
-theorem exists_generic_shifts : ∃ (I : Type) (𝒰 : Ultrafilter I) (_ : Unbounded (𝒰 : Filter I)) (ℓ : I → ℝ),
-~~~
+In this directory, [Regular.Packing](Packing.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Flat.lean](Flat.lean#L104) at line 104
+- $( o : \mathsf{On} \thinspace S \thinspace X )$
 
-~~~lean
-theorem exists_flatPoint_place (v : L.Place) : ∃ p : FlatPoint c, ∀ {ι : Type} [Finite ι] {X Y : L.Sub ι}, c.Expr X → c.Expr Y →
-~~~
+- $( o^{\prime} : \mathsf{On} \thinspace S \thinspace Y )$
+
+The conclusion is
+
+$$
+\mathsf{packTwo} \thinspace \Phi \thinspace \Psi \thinspace X \le \mathsf{packTwo} \thinspace \Phi \thinspace \Psi \thinspace Y \leftrightarrow X \le Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_iff
+    (o : On S X)
+    (o' : On S Y) :
+    packTwo Φ Ψ X ≤ packTwo Φ Ψ Y ↔ X ≤ Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Tame"]
+    m1["Packing"]
+    m2["LeadingTerms"]
+    m3["ApproximateIdentity"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Regular.Tame](Tame.lean) · [Regular.Packing](Packing.lean) · [Regular.LeadingTerms](LeadingTerms.lean) · [PrimeMultiplicityOne.ApproximateIdentity](../PrimeMultiplicityOne/ApproximateIdentity.lean)
 
 ## Files here
 
@@ -73,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Integers | 3 | [Regular/Limit](Limit.lean) → [Integers/TripodFamilies](../Integers/TripodFamilies.lean) |
 | Main.lean | 2 | [Regular/Flat](Flat.lean) → [Moduli/Main](../Main.lean) |
 | Tripod | 2 | [Regular/Limit](Limit.lean) → [Tripod/Tangent](../Tripod/Tangent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

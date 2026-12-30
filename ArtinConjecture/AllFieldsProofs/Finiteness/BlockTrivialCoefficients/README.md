@@ -16,11 +16,64 @@ One exit from this directory is [HomologyBound](HomologyBound.lean), imported by
 
 [BlockTrivialCoefficients/HomologyBound](HomologyBound.lean) → [ChartFiniteness/BlockFibreFieldIndependence](../../PatchedComplexes/ChartFiniteness/BlockFibreFieldIndependence.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HomologyBound.lean](HomologyBound.lean#L106) at line 106
+## Statement of `finrank_le_of_rk`
 
-~~~lean
-theorem fibre_bound (X : Side p K) (A : Set (Pos K)) (hA : A = ∅ ∨ A = .univ) (B : Blk N M K) (le : B.V ⊆ wild p K)
-~~~
+In this directory, [BlockTrivialCoefficients.HomologyBound](HomologyBound.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace L : \mathsf{Type} \rbrace$
+
+- $[ \mathsf{Field} \thinspace L ]$
+
+- $\lbrace Y : \mathsf{ArtinAllFields} . \mathbf{N1} . \mathsf{Cx} \thinspace L \rbrace$
+
+- $\lbrace n : \mathbb{Z} \rbrace$
+
+- $\lbrace r : \mathbb{N} \rbrace$
+
+- $( h : \mathbf{N2} \thinspace ( \mathsf{Fin} \thinspace r ) \thinspace ( n - 1 ) \thinspace n \thinspace ( n + 1 ) \thinspace Y \thinspace 1 )$
+
+Here $\mathbf{N1}$ denotes `OperatorCalculus`, $\mathbf{N2}$ denotes `FiniteRankHomotopy`.
+
+The conclusion is
+
+$$
+\mathsf{Module} . \mathsf{Finite} \thinspace L \thinspace ( Y . \mathsf{homology} \thinspace n ) \land \mathsf{Module} . \mathsf{finrank} \thinspace L \thinspace ( Y . \mathsf{homology} \thinspace n ) \le r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem finrank_le_of_rk
+    {L : Type}
+    [Field L]
+    {Y : ArtinAllFields.OperatorCalculus.Cx L}
+    {n : ℤ}
+    {r : ℕ}
+    (h : FiniteRankHomotopy (Fin r) (n - 1) n (n + 1) Y 1) :
+    Module.Finite L (Y.homology n) ∧ Module.finrank L (Y.homology n) ≤ r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Chains"]
+    m1["HomologyBound"]
+    m2["Semicontinuity"]
+    m3["ResidualFiniteness"]
+    m4["BlockFibreField<br/>Independence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[BaseChange.Chains](../../../AllFields/EveryField/PatchedComplexes/BaseChange/Chains.lean) · [BlockTrivialCoefficients.HomologyBound](HomologyBound.lean) · [Multiplicities.Semicontinuity](../../../AllFields/EveryField/PatchedComplexes/Multiplicities/Semicontinuity.lean) · [PatchedComplexes.ResidualFiniteness](../../../AllFields/EveryField/PatchedComplexes/ResidualFiniteness.lean) · [ChartFiniteness.BlockFibreFieldIndependence](../../PatchedComplexes/ChartFiniteness/BlockFibreFieldIndependence.lean)
 
 ## Files here
 
@@ -45,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PatchedComplexes | 1 | [BlockTrivialCoefficients/HomologyBound](HomologyBound.lean) → [ChartFiniteness/BlockFibreFieldIndependence](../../PatchedComplexes/ChartFiniteness/BlockFibreFieldIndependence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

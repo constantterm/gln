@@ -16,11 +16,49 @@ One exit from this directory is [FactorRank](FactorRank.lean), imported by [Patc
 
 [BlockModelRank/FactorRank](FactorRank.lean) → [ChartFiniteness/BlockModel](../../PatchedComplexes/ChartFiniteness/BlockModel.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FactorRank.lean](FactorRank.lean#L10) at line 10
+## Statement of `nil_shift`
 
-~~~lean
-theorem rankAt_map {A R : Type} [CommRing A] [CommRing R] {x : A →+* R} {C : Type*} [Category C]
-~~~
+In a related module on the import path, [RigidSpaces.Riesz](../../../AllFields/RigidSpaces/Riesz.lean#L223) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( k : \mathbb{Z} )$
+
+The conclusion is
+
+$$
+\mathsf{Nil} \thinspace x \thinspace ( \mathsf{End} . \mathsf{of} \thinspace ( ( \mathsf{shiftFunctor} \thinspace ( \mathsf{Cx} \thinspace A ) \thinspace k ) . \mathsf{map} \thinspace z ) ) \leftrightarrow \mathsf{Nil} \thinspace x \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nil_shift
+    (k : ℤ) :
+    Nil x (End.of ((shiftFunctor (Cx A) k).map z)) ↔ Nil x z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Riesz"]
+    m1["FactorRank"]
+    m2["OperatorDefs"]
+    m3["BlockModel"]
+    m4["RankModuloIdeal"]
+    m5["TotalComplex"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m4 --> m0
+    m0 --> m5
+```
+
+[RigidSpaces.Riesz](../../../AllFields/RigidSpaces/Riesz.lean) · [BlockModelRank.FactorRank](FactorRank.lean) · [RigidSpaces.OperatorDefs](../../../AllFields/RigidSpaces/OperatorDefs.lean) · [ChartFiniteness.BlockModel](../../PatchedComplexes/ChartFiniteness/BlockModel.lean) · [Riesz.RankModuloIdeal](../../../AllFields/RigidSpaces/Riesz/RankModuloIdeal.lean) · [PatchedComplexes.TotalComplex](../../../AllFields/EveryField/PatchedComplexes/TotalComplex.lean)
 
 ## Files here
 
@@ -45,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PatchedComplexes | 1 | [BlockModelRank/FactorRank](FactorRank.lean) → [ChartFiniteness/BlockModel](../../PatchedComplexes/ChartFiniteness/BlockModel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

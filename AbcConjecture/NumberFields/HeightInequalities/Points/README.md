@@ -16,17 +16,48 @@ One exit from this directory is [NormalFields/Main](NormalFields/Main.lean), imp
 
 [NormalFields/Main](NormalFields/Main.lean) → [AlgebraicPoints/Main](../../AlgebraicPoints/Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NormalFields/Main.lean](NormalFields/Main.lean#L12) at line 12
+## Statement of `absSum_add`
 
-~~~lean
-theorem normalFieldsOf : NormalFieldsOf :=
-~~~
+In this subtree, [SheetAtPoint.NormRelation](SheetAtPoint/NormRelation.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WitnessTraces/Main.lean](WitnessTraces/Main.lean#L16) at line 16
+- $\lbrace \sigma : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem traceWitnessOf : TraceWitnessOf := fun H =>
-~~~
+- $( P \thinspace Q : \mathsf{MvPolynomial} \thinspace \sigma \thinspace \mathbb{Z} )$
+
+The conclusion is
+
+$$
+\mathsf{absSum} \thinspace ( P + Q ) \le \mathsf{absSum} \thinspace P + \mathsf{absSum} \thinspace Q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem absSum_add
+    {σ : Type}
+    (P Q : MvPolynomial σ ℤ) :
+    absSum (P + Q) ≤ absSum P + absSum Q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NormsAndSpanning"]
+    m1["NormRelation"]
+    m2["SheetAtPoint"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Statements.NormsAndSpanning](SheetAtPoint/Statements/NormsAndSpanning.lean) · [SheetAtPoint.NormRelation](SheetAtPoint/NormRelation.lean) · [AlgebraicPoints.SheetAtPoint](../../AlgebraicPoints/SheetAtPoint.lean) · [AlgebraicPoints.Main](../../AlgebraicPoints/Main.lean)
 
 ## Subdirectories
 
@@ -55,5 +86,3 @@ theorem traceWitnessOf : TraceWitnessOf := fun H =>
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AlgebraicPoints | 12 | [NormalFields/Main](NormalFields/Main.lean) → [AlgebraicPoints/Main](../../AlgebraicPoints/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

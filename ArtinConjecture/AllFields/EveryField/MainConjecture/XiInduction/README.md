@@ -16,17 +16,48 @@ One exit from this directory is [Pushforward](Pushforward.lean), imported by [Ev
 
 [XiInduction/Pushforward](Pushforward.lean) → [MainConjecture/Isogeny](../Isogeny.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Pushforward.lean](Pushforward.lean#L59) at line 59
+## Statement of `IsKernel.nonempty`
 
-~~~lean
-theorem atEdge_and_isPos_cnd (v : B.PrimesAboveP K.K) : AtEdge (inc R G) (cpt (rep x π) v) ∧ IsPos t ((algebraMap R _).comp j) (inc R G) (cpt (rep x π) v) (cnd B t j x π v) := by
-~~~
+In this directory, [XiInduction.Model](Model.lean#L59) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L92) at line 92
+- $( h : \mathsf{IsKernel} \thinspace S \thinspace H )$
 
-~~~lean
-theorem core {I : Type} [Fintype I] {F : I → Fld E} (ex : ∀ i, IsInGaloisPExtension K (F i)) (unr : ∀ i, UnramOutside K.G (F i).G S.set) (h : Small S x)
-~~~
+- $( \mathsf{ne} : ( \mathsf{tames} \thinspace S ) . \mathsf{Nonempty} )$
+
+The conclusion is
+
+$$
+\exists H^{\prime} \le H , \mathsf{Nonempty} \thinspace ( \mathsf{NetModel} \thinspace B \thinspace \iota \thinspace S \thinspace H^{\prime} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsKernel.nonempty
+    (h : IsKernel S H)
+    (ne : (tames S).Nonempty) :
+    ∃ H' ≤ H, Nonempty (NetModel B ι S H')
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InducedSymbolRow"]
+    m1["Model"]
+    m2["XiElement"]
+    m3["Basic"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[XiInduction.InducedSymbolRow](InducedSymbolRow.lean) · [XiInduction.Model](Model.lean) · [MainConjecture.XiElement](../XiElement.lean) · [XiInduction.Basic](Basic.lean)
 
 ## Files here
 
@@ -64,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Companions | 1 | [XiInduction/Lift](Lift.lean) → [TriangularRepresentations/LocalCocycles](../../Companions/TriangularRepresentations/LocalCocycles.lean) |
 | Isogeny.lean | 1 | [XiInduction/Pushforward](Pushforward.lean) → [MainConjecture/Isogeny](../Isogeny.lean) |
 | XiElementPart02.lean | 1 | [XiInduction/Basic](Basic.lean) → [MainConjecture/XiElementPart02](../XiElementPart02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

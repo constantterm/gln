@@ -16,17 +16,45 @@ One exit from this directory is [AdelicAnalysis/Adeles/IntegralClopen](AdelicAna
 
 [Adeles/IntegralClopen](AdelicAnalysis/Adeles/IntegralClopen.lean) → [ClassicalForms/SmoothFunctions](../../../Results/AllFields/ClassicalForms/SmoothFunctions.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [AdelicAnalysis/Adeles/IntegralClopen.lean](AdelicAnalysis/Adeles/IntegralClopen.lean#L101) at line 101
+## Statement of `hRz`
 
-~~~lean
-theorem opn' : IsClopen {x : Ad k | IsIntegralAdele₂ x} := by
-~~~
+In this subtree, [GammaFactors.RealDivisor](ArchimedeanParameters/GammaFactors/RealDivisor.lean#L102) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AdelicAnalysis/AdelicGroup/MatrixEntries.lean](AdelicAnalysis/AdelicGroup/MatrixEntries.lean#L52) at line 52
+- $( w : \mathbb{C} )$
 
-~~~lean
-theorem one_le (a b : Fin n) {R : Type} [NormedRing R] [NormOneClass R] : ‖(1 : Matrix (Fin n) (Fin n) R) a b‖ ≤ 1 := by
-~~~
+The conclusion is
+
+$$
+\mathsf{hR} \thinspace w = 0 \leftrightarrow \exists m : \mathbb{N} , w = - ( 2 \cdot m )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hRz
+    (w : ℂ) :
+    hR w = 0 ↔ ∃ m : ℕ, w = -(2 * m)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RealGammaFactors"]
+    m1["RealDivisor"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ArchimedeanParameters.RealGammaFactors](../ArchimedeanParameters/RealGammaFactors.lean) · [GammaFactors.RealDivisor](ArchimedeanParameters/GammaFactors/RealDivisor.lean) · [EveryPlace.Assembly](../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean)
 
 ## Subdirectories
 
@@ -151,5 +179,3 @@ theorem one_le (a b : Fin n) {R : Type} [NormedRing R] [NormOneClass R] : ‖(1 
 | NumberFields | 45 | [Adeles/LocallyCompact](AdelicAnalysis/Adeles/LocallyCompact.lean) → [LocalLanglandsComparison/WeilGroups](../NumberFields/PadicGroups/LocalLanglandsComparison/WeilGroups.lean) |
 | Reciprocity | 9 | [Adeles/HaarMeasure](AdelicAnalysis/Adeles/HaarMeasure.lean) → [Compatibility/InterfaceLaws](../../../Reciprocity/LocalLanglands/Compatibility/InterfaceLaws.lean) |
 | BridgeRamanujan | 7 | [Adeles/Basic](AdelicAnalysis/Adeles/Basic.lean) → [BridgeRamanujan/Main](../BridgeRamanujan/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

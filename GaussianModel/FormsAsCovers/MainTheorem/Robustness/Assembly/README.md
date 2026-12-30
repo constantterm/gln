@@ -16,17 +16,46 @@ One exit from this directory is [TotalSpace/AtlasTranslates](TotalSpace/AtlasTra
 
 [TotalSpace/AtlasTranslates](TotalSpace/AtlasTranslates.lean) → [FactorSteps/BothFactors](../../FarBound/Wild/Square/FactorSteps/BothFactors.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TotalSpace/AtlasTranslates.lean](TotalSpace/AtlasTranslates.lean#L83) at line 83
+## Statement of `grows`
 
-~~~lean
-theorem scales : A₀.model.line.Scales A.model.line (onLine (X := A.model) f.change.hom) (Prod.map ρ id) 1 :=
-~~~
+In this directory, [Assembly.Degrees](Degrees.lean#L129) gives the following theorem. Section variables and instances remain in scope.
 
-From [TotalSpace/BaseMajorant.lean](TotalSpace/BaseMajorant.lean#L34) at line 34
+The conclusion is
 
-~~~lean
-theorem eventually_legs : ∀ᶠ A in (T.innerBase full).counted.models, ∃ v, Exact.IsBasePolytope (T.place · |>.1.det) 0 ((T.innerBase full).pull v) ∧ A.model.Pseudo (v - majorant) := by
-~~~
+$$
+\exists U , \mathsf{IsConvex} \thinspace U \land X . \mathsf{vol} \thinspace U \lt X . \mathsf{vol} \thinspace ( U + p . Q )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem grows :
+    ∃ U, IsConvex U ∧ X.vol U < X.vol (U + p.Q)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DeepModules"]
+    m1["Degrees"]
+    m2["PolytopeRays"]
+    m3["RowPlane"]
+    m4["CoverHypotheses"]
+    m5["SlowerModelLevels"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Assembly.DeepModules](DeepModules.lean) · [Assembly.Degrees](Degrees.lean) · [Assembly.PolytopeRays](PolytopeRays.lean) · [Square.RowPlane](../../FarBound/Wild/Square/RowPlane.lean) · [Assembly.CoverHypotheses](CoverHypotheses.lean) · [SideComparison.SlowerModelLevels](../SideComparison/SlowerModelLevels.lean)
 
 ## Subdirectories
 
@@ -82,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GoodTest | 3 | [TotalSpace/Main](TotalSpace/Main.lean) → [GoodTest/PolytopeDivisors](../GoodTest/PolytopeDivisors.lean) |
 | Covers | 2 | [Assembly/CoveredApproximation](CoveredApproximation.lean) → [Covers/EmbeddingHypotheses](../Covers/EmbeddingHypotheses.lean) |
 | FineSheaves | 1 | [TotalSpace/RoundBase](TotalSpace/RoundBase.lean) → [FineSheaves/GoodFactorHypotheses](../FineSheaves/GoodFactorHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

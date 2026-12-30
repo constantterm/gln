@@ -16,17 +16,45 @@ One exit from this directory is [Part09](Part09.lean), imported by [ReciprocityL
 
 [Lemmas/Part09](Part09.lean) → [Prym/SpecialiseTower](../../../ReciprocityLaw/Prym/SpecialiseTower.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part09.lean](Part09.lean#L90) at line 90
+## Statement of `valuation_eq_one_iff_abs_eq_one`
 
-~~~lean
-theorem exists_model_abs_sub_const_eq_max (cv : Cv L ∅) (gw : ProPGrothendieck.MotivicMarkedExtensions.T1.Z.SubfieldAbsoluteValueCondition p L v) (P : CurveTowers.G.IsSpecialFibrePoint₂ p v W) (un : Cur…
-~~~
+In this directory, [Lemmas.Part08](Part08.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part08.lean](Part08.lean#L108) at line 108
+- $( a : K )$
 
-~~~lean
-theorem residue_uniformizer_of_uniformizer (s : Function.Surjective R) (loc : IsLocalHom R) {t : K} (h' : U.valuation t = 1) (t1 : A.valuation t < 1) (t2 : ∀ a, A.valuation a < 1 → A.valuation a ≤ A.val…
-~~~
+The conclusion is
+
+$$
+U . \mathsf{valuation} \thinspace a = 1 \leftrightarrow v \thinspace ( e \thinspace a ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_eq_one_iff_abs_eq_one
+    (a : K) :
+    U.valuation a = 1 ↔ v (e a) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Reduction"]
+    m1["Part08"]
+    m2["Part09"]
+    m3["Part14"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[PartOne.Reduction](../Reduction.lean) · [Lemmas.Part08](Part08.lean) · [Lemmas.Part09](Part09.lean) · [Sublemmas.Part14](../Sublemmas/Part14.lean)
 
 ## Files here
 
@@ -72,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 8 | [Lemmas/Part01](Part01.lean) → [PartOne/Main](../Main.lean) |
 | Sublemmas | 4 | [Lemmas/Part08](Part08.lean) → [Sublemmas/Part14](../Sublemmas/Part14.lean) |
 | ReciprocityLaw | 1 | [Lemmas/Part09](Part09.lean) → [Prym/SpecialiseTower](../../../ReciprocityLaw/Prym/SpecialiseTower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

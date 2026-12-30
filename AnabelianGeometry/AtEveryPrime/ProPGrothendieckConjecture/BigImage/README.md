@@ -16,17 +16,50 @@ One exit from this directory is [IntertwinerTensor](IntertwinerTensor.lean), imp
 
 [BigImage/IntertwinerTensor](IntertwinerTensor.lean) → [BigMonodromy/BigImageOnDeepLevels](../../../ProPReciprocityLaw/ReciprocityAtEveryPrime/BigMonodromy/BigImageOnDeepLevels.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IntertwinerTensor.lean](IntertwinerTensor.lean#L14) at line 14
+## Statement of `character_ne_one_of_not_level_zero_atEveryPrime`
 
-~~~lean
-theorem existsIntertwinerTensor_holds_atEveryPrime : ExistsIntertwinerTensorAtEveryPrime := by
-~~~
+In this directory, [BigImage.NoLineKeepsTraces](NoLineKeepsTraces.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MixedSlotWeights.lean](MixedSlotWeights.lean#L58) at line 58
+- $( o : \neg \mathsf{IsPointOfLevel} \thinspace \mathsf{ev} \thinspace 0 )$
 
-~~~lean
-theorem weightsAndOrdersOfMixedSlots_holds_atEveryPrime : WeightsAndOrdersOfMixedSlotsAtEveryPrime := by
-~~~
+- $( t : \mathsf{Tq} \thinspace \mathsf{ev} )$
+
+The conclusion is
+
+$$
+\mathsf{ev} . \mathsf{toMonoidHom} . \mathsf{comp} \thinspace X . \chi \ne 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem character_ne_one_of_not_level_zero_atEveryPrime
+    (o : ¬ IsPointOfLevel ev 0)
+    (t : Tq ev) :
+    ev.toMonoidHom.comp X.χ ≠ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DiscFrameStatements"]
+    m1["NoLineKeepsTraces"]
+    m2["LemmasPart02.Part05"]
+    m3["LemmasPart05.Part05"]
+    m4["BigImageOfMagnus<br/>Representation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[BigImage.DiscFrameStatements](DiscFrameStatements.lean) · [BigImage.NoLineKeepsTraces](NoLineKeepsTraces.lean) · [LemmasPart02.Part05](../Monodromy/LemmasPart02/Part05.lean) · [LemmasPart05.Part05](../Monodromy/LemmasPart05/Part05.lean) · [BigMonodromy.BigImageOfMagnusRepresentation](../../../ProPReciprocityLaw/ReciprocityAtEveryPrime/BigMonodromy/BigImageOfMagnusRepresentation.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ProPReciprocityLaw | 7 | [BigImage/IntertwinerTensor](IntertwinerTensor.lean) → [BigMonodromy/BigImageOnDeepLevels](../../../ProPReciprocityLaw/ReciprocityAtEveryPrime/BigMonodromy/BigImageOnDeepLevels.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

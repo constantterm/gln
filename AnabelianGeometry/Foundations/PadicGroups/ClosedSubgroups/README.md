@@ -16,11 +16,51 @@ One exit from this directory is [ConvergentSubsequence](ConvergentSubsequence.le
 
 [ClosedSubgroups/ConvergentSubsequence](ConvergentSubsequence.lean) → [Logarithm/FiltrationStabilizes](../Logarithm/FiltrationStabilizes.lean) → … 27 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConvergentSubsequence.lean](ConvergentSubsequence.lean#L21) at line 21
+## Statement of `uniq`
 
-~~~lean
-theorem subseq [TopologicalSpace AA] [IsModuleTopology ℤ_[p] AA] (Ga : Subgroup AAˣ)
-~~~
+In a related module on the import path, [Logarithm.TrivialKernel](../Logarithm/TrivialKernel.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace g \thinspace X \thinspace Y : \mathsf{AA} \rbrace$
+
+- $( \mathsf{hX} : \mathsf{IsPadicLog} \thinspace p \thinspace g \thinspace X )$
+
+- $( \mathsf{hY} : \mathsf{IsPadicLog} \thinspace p \thinspace g \thinspace Y )$
+
+The conclusion is
+
+$$
+X = Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem uniq
+    {g X Y : AA}
+    (hX : IsPadicLog p g X)
+    (hY : IsPadicLog p g Y) :
+    X = Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TrivialKernel"]
+    m1["ConvergentSubsequence"]
+    m2["FiltrationStabilizes"]
+    m3["Existence"]
+    m0 --> m1
+    m1 --> m2
+    m3 --> m0
+```
+
+[Logarithm.TrivialKernel](../Logarithm/TrivialKernel.lean) · [ClosedSubgroups.ConvergentSubsequence](ConvergentSubsequence.lean) · [Logarithm.FiltrationStabilizes](../Logarithm/FiltrationStabilizes.lean) · [Logarithm.Existence](../Logarithm/Existence.lean)
 
 ## Files here
 
@@ -45,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Logarithm | 1 | [ClosedSubgroups/ConvergentSubsequence](ConvergentSubsequence.lean) → [Logarithm/FiltrationStabilizes](../Logarithm/FiltrationStabilizes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

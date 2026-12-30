@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [SteinbergRankThr
 
 [Model/Main](Main.lean) → [Separation/FibredModels](../../../FibredModels.lean) → … 8 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `field_pattern`
 
-~~~lean
-theorem hasCoords {near grids} (c : 𝓜.ComesFrom (R.nearModel near grids)) : 𝓜.HasCoords := by
-~~~
+In this directory, [Model.RationalReadings](RationalReadings.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FieldIndependence.lean](FieldIndependence.lean#L31) at line 31
+- $( u )$
 
-~~~lean
-theorem IsAlgebraic.map (h : 𝒞.IsAlgebraic) : (𝒞.map j).IsAlgebraic where
-~~~
+The conclusion is
+
+$$
+R . \mathsf{field} \thinspace ( R . e . \mathsf{value} \thinspace R . v \thinspace ( ( R . p . \mathsf{map} \thinspace j ) . \mathsf{pull} \thinspace 1 \thinspace u ) . \mathsf{atPoint} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem field_pattern
+    (u) :
+    R.field (R.e.value R.v ((R.p.map j).pull 1 u).atPoint)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Transport"]
+    m1["RationalReadings"]
+    m2["ExactModel.Defs"]
+    m3["ReaderField.Defs"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Model.Transport](Transport.lean) · [Model.RationalReadings](RationalReadings.lean) · [ExactModel.Defs](../../../../Frames/ExactModel/Defs.lean) · [ReaderField.Defs](../../../../Frames/ReaderField/Defs.lean) · [Model.Main](Main.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FibredModels.lean | 1 | [Model/Main](Main.lean) → [Separation/FibredModels](../../../FibredModels.lean) |
 | Main.lean | 1 | [Model/FieldIndependence](FieldIndependence.lean) → [Polynomials/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

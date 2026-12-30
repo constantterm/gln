@@ -16,17 +16,50 @@ One exit from this directory is [OneParameter](OneParameter.lean), imported by [
 
 [HilbertIrreducibility/OneParameter](OneParameter.lean) → [Example/Conclusion](../../../AnabelianGeometry/CoveringTowers/Example/Conclusion.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [OneParameter.lean](OneParameter.lean#L85) at line 85
+## Statement of `exists_natDegree_eval_le`
 
-~~~lean
-theorem exists_no_root {G : Finset Qbar[X][X]} (h : ∀ g ∈ G, g.Monic ∧ Irreducible g ∧ 2 ≤ g.natDegree)
-~~~
+In this directory, [HilbertIrreducibility.OneParameter](OneParameter.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L63) at line 63
+- $( H : \mathsf{Qbar} [ X ] [ X ] )$
 
-~~~lean
-theorem exists_moves {g : Qbar[X][X]} (mo : g.Monic) (ir : Irreducible g) (two : 2 ≤ g.natDegree) {N : Subgroup GalQ}
-~~~
+- $( k : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\exists M , \forall Q : \mathsf{Qbar} [ X ] , Q . \mathsf{natDegree} \le k \to ( H . \mathsf{eval} \thinspace Q ) . \mathsf{natDegree} \le M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_natDegree_eval_le
+    (H : Qbar[X][X])
+    (k : ℕ) :
+    ∃ M, ∀ Q : Qbar[X], Q.natDegree ≤ k → (H.eval Q).natDegree ≤ M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Branches"]
+    m1["OneParameter"]
+    m2["LiouvilleInequality"]
+    m3["Main"]
+    m4["Conclusion"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[HilbertIrreducibility.Branches](Branches.lean) · [HilbertIrreducibility.OneParameter](OneParameter.lean) · [HilbertIrreducibility.LiouvilleInequality](LiouvilleInequality.lean) · [HilbertIrreducibility.Main](Main.lean) · [Example.Conclusion](../../../AnabelianGeometry/CoveringTowers/Example/Conclusion.lean)
 
 ## Files here
 
@@ -55,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AnabelianGeometry | 1 | [HilbertIrreducibility/OneParameter](OneParameter.lean) → [Example/Conclusion](../../../AnabelianGeometry/CoveringTowers/Example/Conclusion.lean) |
 | Shtukas | 1 | [HilbertIrreducibility/Main](Main.lean) → [Approximation/EmptyFibre](../Shtukas/Abelian/ReferenceVariety/Approximation/EmptyFibre.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

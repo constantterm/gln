@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [Model/CoverTower
 
 [Bands/Main](Main.lean) → [CoverTower/Subcurve](../../MainTheorem/Model/CoverTower/Subcurve.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L86) at line 86
+## Statement of `nonneg`
 
-~~~lean
-theorem exists_units (rich : (consts R.curve).Rich) : ∃ e : profiles R → ℕ → Eqn R.curve, (∀ θ n, (e θ n).IsFor θ (1 / (n + 1))) ∧ ∀ᶠ p in R.ext.copies,
-~~~
+In this directory, [Bands.CurveToSquare](CurveToSquare.lean#L84) gives the following theorem. Section variables and instances remain in scope.
 
-From [PositivePart.lean](PositivePart.lean#L76) at line 76
+The conclusion is
 
-~~~lean
-theorem IsTheta.exists_sub_mem {θ Φ : Z → ℝ} (h : IsTheta C θ) (k : IsTheta C Φ) (m : mass Φ ≠ 0) (n : comass Φ ≠ 0) :
-~~~
+$$
+\mathsf{Tied} \thinspace R \thinspace A \thinspace B \thinspace s \to 0 \le s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nonneg :
+    Tied R A B s → 0 ≤ s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Equation"]
+    m1["CurveToSquare"]
+    m2["SmallHeight"]
+    m3["Embeddings"]
+    m4["Units"]
+    m5["GenericCommutation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Bands.Equation](Equation.lean) · [Bands.CurveToSquare](CurveToSquare.lean) · [Bands.SmallHeight](SmallHeight.lean) · [Heights.Embeddings](../../../AllRanks/Heights/Embeddings.lean) · [Bands.Units](Units.lean) · [UnitsOnBand.GenericCommutation](../../MainTheorem/PiecesTheorem/Base/UnitsOnBand/GenericCommutation.lean)
 
 ## Files here
 
@@ -68,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Cover | 2 | [Bands/Main](Main.lean) → [DivisorEquations/Defs](../../Cover/DivisorEquations/Defs.lean) |
 | Period | 2 | [Bands/PositivePart](PositivePart.lean) → [Divisors/ThetaProfileDensity](../../Period/Divisors/ThetaProfileDensity.lean) |
 | Adjoin.lean | 1 | [Bands/Main](Main.lean) → [FibrePowers/Adjoin](../Adjoin.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

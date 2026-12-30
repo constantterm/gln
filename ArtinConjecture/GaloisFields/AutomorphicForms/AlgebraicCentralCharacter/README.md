@@ -16,17 +16,55 @@ One exit from this directory is [MainAlgcenv](MainAlgcenv.lean), imported by [Li
 
 [AlgebraicCentralCharacter/MainAlgcenv](MainAlgcenv.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MainAlgcenv.lean](MainAlgcenv.lean#L52) at line 52
+## Statement of `half_nat`
 
-~~~lean
-theorem ArtinGalois.CuspidalCohomologyInputs.algCenVOf_holds : ArtinGalois.CuspidalCohomologyInputs.AlgCenVOf := by
-~~~
+In this directory, [AlgebraicCentralCharacter.OccurringSystem](OccurringSystem.lean#L59) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OccurringSystem.lean](OccurringSystem.lean#L69) at line 69
+- $\lbrace N : \mathbb{N} \rbrace$
 
-~~~lean
-theorem ArtinGalois.CuspidalCohomologyInputs.algCen0Of_holds : ArtinGalois.CuspidalCohomologyInputs.AlgCen0Of := by
-~~~
+- $( \mathsf{hN} : \mathsf{Odd} \thinspace N )$
+
+- $( m : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\exists k : \mathbb{N} , m \cdot ( N - m ) = 2 \cdot k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem half_nat
+    {N : ℕ}
+    (hN : Odd N)
+    (m : ℕ) :
+    ∃ k : ℕ, m * (N - m) = 2 * k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IsobaricSum"]
+    m1["OccurringSystem"]
+    m2["PadicAvatar"]
+    m3["StrongMultiplicityOne"]
+    m4["Families"]
+    m5["FixedPrimesPreliminaries"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AlgebraicCentralCharacter.IsobaricSum](IsobaricSum.lean) · [AlgebraicCentralCharacter.OccurringSystem](OccurringSystem.lean) · [AlgebraicCentralCharacter.PadicAvatar](PadicAvatar.lean) · [TensorProduct.StrongMultiplicityOne](../../../../Functoriality/SmallRank/LFunctions/TensorProduct/StrongMultiplicityOne.lean) · [Assembly.Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) · [Assembly.FixedPrimesPreliminaries](../../../SolubleLayers/LinearMethod/Assembly/FixedPrimesPreliminaries.lean)
 
 ## Files here
 
@@ -60,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 6 | [AlgebraicCentralCharacter/MainAlgcenv](MainAlgcenv.lean) → [Assembly/AuxiliaryHeckeAlgebra](../../../SolubleLayers/LinearMethod/Assembly/AuxiliaryHeckeAlgebra.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

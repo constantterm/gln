@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Heights/FarCycle
 
 [Order/Main](Main.lean) → [FarCycle/Ample](../../../AllRanks/Heights/FarCycle/Ample.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L183) at line 183
+## Statement of `Nef.nonneg`
 
-~~~lean
-theorem Nef.up (h : Nef ξ) : ∀ᶠ k in 𝓕.slow, Nef (𝓕.up k ξ) := by
-~~~
+In this directory, [Order.Main](Main.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FormalSums.lean](FormalSums.lean#L182) at line 182
+- $( h : \mathsf{Nef} \thinspace \xi )$
 
-~~~lean
-theorem le_of_cls_le (x : 𝓕.Rational X) (y : 𝓕.Rational Y) (h : 𝓕.cls X ≤ 𝓕.cls Y) : IsCoveredByLineBundle 𝓕 X Y := .closed x y.over fun ε e => by
-~~~
+The conclusion is
+
+$$
+0 \le \xi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Nef.nonneg
+    (h : Nef ξ) :
+    0 ≤ ξ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FormalSums"]
+    m1["Order.Main"]
+    m2["Classes"]
+    m3["Degree.Main"]
+    m4["Ample"]
+    m5["PoissonLemma"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Order.FormalSums](FormalSums.lean) · [Order.Main](Main.lean) · [Variety.Classes](../Classes.lean) · [Degree.Main](../Degree/Main.lean) · [FarCycle.Ample](../../../AllRanks/Heights/FarCycle/Ample.lean) · [Cut.PoissonLemma](../Cut/PoissonLemma.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllRanks | 1 | [Order/Main](Main.lean) → [FarCycle/Ample](../../../AllRanks/Heights/FarCycle/Ample.lean) |
 | Axiomatic | 1 | [Order/Covering](Covering.lean) → [Sheaves/LineBundleDivision](../Axiomatic/Sheaves/LineBundleDivision.lean) |
 | Classes | 1 | [Order/Main](Main.lean) → [Invariance/NumericalRing](../../Classes/Invariance/NumericalRing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Cycles/LineBundl
 
 [Formal/Main](Main.lean) → [LineBundles/StarSequenceMerging](../StarSequenceMerging.lean) → … 17 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L112) at line 112
+## Statement of `exists_regular_one`
 
-~~~lean
-theorem nonempty_forms : Nonempty B.Forms := ⟨B.forms⟩
-~~~
+In this directory, [Formal.TensorCategory](TensorCategory.lean#L254) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L12) at line 12
+- $( h : f \in B . \mathsf{cl} \thinspace \lbrace 1 \rbrace )$
 
-~~~lean
-theorem vol_eq {w : ι → Width} (p : 0 ≤ w) : SteinbergForms.Forms.vol G.m (fun s : ι × Fin 2 => w s.1 s.2) = widthVolume G w := by
-~~~
+The conclusion is
+
+$$
+\exists g \in B . \mathsf{cl} \thinspace \lbrace 1 \rbrace , f \cdot g \cdot f = f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_regular_one
+    (h : f ∈ B.cl {1}) :
+    ∃ g ∈ B.cl {1}, f * g * f = f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LatticesWithDenominators"]
+    m1["TensorCategory"]
+    m2["MatrixLengths"]
+    m3["Symmetry"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Formal.LatticesWithDenominators](LatticesWithDenominators.lean) · [Formal.TensorCategory](TensorCategory.lean) · [Formal.MatrixLengths](MatrixLengths.lean) · [Formal.Symmetry](Symmetry.lean)
 
 ## Files here
 
@@ -66,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | StageForms.lean | 1 | [Formal/Defs](Defs.lean) → [LineBundles/StageForms](../StageForms.lean) |
 | StarSequenceMerging.lean | 1 | [Formal/Main](Main.lean) → [LineBundles/StarSequenceMerging](../StarSequenceMerging.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

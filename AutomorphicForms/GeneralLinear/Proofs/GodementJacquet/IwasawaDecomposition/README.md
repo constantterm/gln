@@ -16,17 +16,47 @@ One exit from this directory is [IntegrationOnGroup](IntegrationOnGroup.lean), i
 
 [IwasawaDecomposition/IntegrationOnGroup](IntegrationOnGroup.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [IntegrationOnGroup.lean](IntegrationOnGroup.lean#L8) at line 8
+## Statement of `dn_ne`
 
-~~~lean
-theorem main : IntegrationFormulaCompactFactor := by
-~~~
+In this directory, [IwasawaDecomposition.DeterminantDensity](DeterminantDensity.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DeterminantDensity.lean](DeterminantDensity.lean#L99) at line 99
+- $( g : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace K )$
 
-~~~lean
-theorem fin (L : Measure (Mx n K)) [IsFiniteMeasureOnCompacts L] : IsFiniteMeasureOnCompacts (G L) := by
-~~~
+The conclusion is
+
+$$
+\mathsf{dn} \thinspace g \ne 0 \land \mathsf{dn} \thinspace g \ne \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dn_ne
+    (g : GL (Fin n) K) :
+    dn g ≠ 0 ∧ dn g ≠ ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InvertibleMatrices"]
+    m1["DeterminantDensity"]
+    m2["IntegrationOnMatrices"]
+    m3["Determinant"]
+    m4["CoefficientFubini"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[IwasawaDecomposition.InvertibleMatrices](InvertibleMatrices.lean) · [IwasawaDecomposition.DeterminantDensity](DeterminantDensity.lean) · [IwasawaDecomposition.IntegrationOnMatrices](IntegrationOnMatrices.lean) · [LastRowIntegration.Determinant](../../ArchimedeanParameters/LastRowIntegration/Determinant.lean) · [GodementJacquet.CoefficientFubini](../../ArchimedeanParameters/GodementJacquet/CoefficientFubini.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanWhittakerIntegrals | 1 | [IwasawaDecomposition/IntegrationOnMatrices](IntegrationOnMatrices.lean) → [HaarMeasure/GeneralLinearDensity](../../ArchimedeanWhittakerIntegrals/HaarMeasure/GeneralLinearDensity.lean) |
 | CompactAverages | 1 | [IwasawaDecomposition/InvertibleMatrices](InvertibleMatrices.lean) → [CompactAverages/Averaging](../CompactAverages/Averaging.lean) |
 | EisensteinSums | 1 | [IwasawaDecomposition/TotallyRealField](TotallyRealField.lean) → [BigCell/Decompositions](../../EisensteinSums/BigCell/Decompositions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

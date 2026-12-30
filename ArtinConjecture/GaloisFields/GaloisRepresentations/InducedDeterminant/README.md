@@ -16,17 +16,49 @@ One exit from this directory is [SatakeParameter](SatakeParameter.lean), importe
 
 [InducedDeterminant/SatakeParameter](SatakeParameter.lean) → [HidaFamilies/FirstConclusion](../../Assembly/HidaFamilies/FirstConclusion.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SatakeParameter.lean](SatakeParameter.lean#L87) at line 87
+## Statement of `roots_one`
 
-~~~lean
-theorem ArtinGalois.Fam.InducedDetHeckeCharacter.pLoc_holds : ArtinGalois.Fam.InducedDetHeckeCharacter.RankOneUnramifiedCompatibility := ArtinGaloisProofs.UnramifiedSatakeFrobenius.main
-~~~
+In this directory, [InducedDeterminant.SatakeParameter](SatakeParameter.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L7) at line 7
+- $( M : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace 1 ) \thinspace ( \mathsf{Fin} \thinspace 1 ) \thinspace \mathbb{C} )$
 
-~~~lean
-theorem ArtinGalois.Fam.InducedDetHeckeCharacter.n_join_holds : ArtinGalois.Fam.InducedDetHeckeCharacter.N_join := by
-~~~
+The conclusion is
+
+$$
+M . \mathsf{charpoly} . \mathsf{roots} = \lbrace M \thinspace 0 \thinspace 0 \rbrace
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem roots_one
+    (M : Matrix (Fin 1) (Fin 1) ℂ) :
+    M.charpoly.roots = {M 0 0}
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["SatakeParameter"]
+    m2["DegreeOnePlaces"]
+    m3["HeckeRoots"]
+    m4["FirstConclusion"]
+    m5["HypothesisFreePart"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[InducedDeterminant.Statement](Statement.lean) · [InducedDeterminant.SatakeParameter](SatakeParameter.lean) · [SolubleDescent.DegreeOnePlaces](../../Families/SolubleDescent/DegreeOnePlaces.lean) · [BasePointForm.HeckeRoots](../../Families/BasePointForm/HeckeRoots.lean) · [HidaFamilies.FirstConclusion](../../Assembly/HidaFamilies/FirstConclusion.lean) · [HidaFamilies.HypothesisFreePart](../../Assembly/HidaFamilies/HypothesisFreePart.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 1 | [InducedDeterminant/SatakeParameter](SatakeParameter.lean) → [ParametersAboveP/RankOneTransfer](../../AutomorphicForms/ParametersAboveP/RankOneTransfer.lean) |
 | ClassFieldTheory | 1 | [InducedDeterminant/Statement](Statement.lean) → [AlgebraicHeckeCharacters/Statement](../../ClassFieldTheory/AlgebraicHeckeCharacters/Statement.lean) |
 | Statements | 1 | [InducedDeterminant/Statement](Statement.lean) → [FamilyAssembly/FirstHypotheses](../../Statements/FamilyAssembly/FirstHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

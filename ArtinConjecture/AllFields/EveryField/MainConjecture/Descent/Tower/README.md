@@ -16,17 +16,47 @@ One exit from this directory is [Step](Step.lean), imported by [MainConjecture/D
 
 [Tower/Step](Step.lean) → [Descent/Tower](../Tower.lean) → … 12 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Step.lean](Step.lean#L159) at line 159
+## Statement of `exists_lev`
 
-~~~lean
-theorem reach_keep (h : IsTuple Q P) (fx : w.IsFixed) (dg : Deg w k D) (pos : 0 < D) (hk : k ∈ K.G) :
-~~~
+In this directory, [Tower.Step](Step.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Weil.lean](Weil.lean#L8) at line 8
+- $( A : \mathsf{Finset} \thinspace \mathbb{N} )$
 
-~~~lean
-theorem exists_deg (hK : F.K = .ofField p K) (P : QPlace) (g : GQ) (hg : g ∈ WeilDeligneTheory.WW K P.ideal) (ne : WeilDeligneTheory.deg K P.ideal g ≠ 0) :
-~~~
+The conclusion is
+
+$$
+\exists S : K . \mathsf{Lev} , \mathsf{InducedClasses} . \mathsf{Fix} \thinspace S \land \mathsf{above} \thinspace p \thinspace A \subseteq S . \mathsf{set}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_lev
+    (A : Finset ℕ) :
+    ∃ S : K.Lev, InducedClasses.Fix S ∧ above p A ⊆ S.set
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SolutionDefs"]
+    m1["Step"]
+    m2["Disc"]
+    m3["Basic"]
+    m4["Tower"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Automorphy.SolutionDefs](../../../Automorphy/SolutionDefs.lean) · [Tower.Step](Step.lean) · [MainConjecture.Disc](../../Disc.lean) · [Induction.Basic](../../Induction/Basic.lean) · [Descent.Tower](../Tower.lean)
 
 ## Files here
 
@@ -55,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Tower.lean | 2 | [Tower/Step](Step.lean) → [Descent/Tower](../Tower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

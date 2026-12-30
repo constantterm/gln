@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [RationalPoints/C
 
 [FlatPieces/Main](Main.lean) → [Construction/Main](../Main.lean) → [RationalPoints/Main](../../Main.lean) → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L35) at line 35
+## Statement of `mem_lineSet`
 
-~~~lean
-theorem exists_flats : Nonempty (Flats k e) := by
-~~~
+In this subtree, [Links.Regular](Links/Regular.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GradedFlagDegree.lean](GradedFlagDegree.lean#L77) at line 77
+- $\lbrace i \rbrace$
 
-~~~lean
-theorem loss [c.spectrum.Growth] (x : Finset (Fin N) → c.spectrum.N) : ∃ K : ℝ, ∀ {C η : ℝ} {n : ℕ} (s : Setup b C n N) (l : Lines c s.h.R), 0 ≤ η →
-~~~
+The conclusion is
+
+$$
+i \in \mathsf{lineSet} \thinspace r \leftrightarrow ( \mathsf{none} , i ) \in r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_lineSet
+    {i} :
+    i ∈ lineSet r ↔ (none, i) ∈ r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Regular"]
+    m2["Main"]
+    m3["LineBundles"]
+    m4["Sheaf"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Links.Defs](Links/Defs.lean) · [Links.Regular](Links/Regular.lean) · [Configurations.Main](../Configurations/Main.lean) · [Family.LineBundles](../RegularSheaves/Family/LineBundles.lean) · [CentredSheaf.Sheaf](CentredSheaf/Sheaf.lean)
 
 ## Subdirectories
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [FlatPieces/Main](Main.lean) → [Construction/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

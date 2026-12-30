@@ -16,17 +16,55 @@ One exit from this directory is [Level](Level.lean), imported by [Automorphic/Ad
 
 [Arithmetic/Level](Level.lean) → [AdelicLift/Level](../../Automorphic/AdelicLift/Level.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Level.lean](Level.lean#L122) at line 122
+## Statement of `exists_unipotents`
 
-~~~lean
-theorem OfLevel.inv {φ : G ℓ → ℝ} (h : OfLevel M φ) : OfLevel M fun g => φ g⁻¹ :=
-~~~
+In a related module on the import path, [Adelic.Unipotent](../Unipotent.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Hecke.lean](Hecke.lean#L147) at line 147
+- $( g : \mathsf{SL} ( 2 , R ) )$
 
-~~~lean
-theorem OfLevel.hecke {φ : G ℓ → ℝ} (l : OfLevel M φ) (h : p.Prime) (d : ¬p ∣ M * ℓ) : OfLevel M fun g => ∑ i, φ (g * hecke ℓ M p i) := by
-~~~
+- $\lbrace x : R \rbrace$
+
+- $( h : \mathsf{IsUnit} \thinspace ( g \thinspace 1 \thinspace 0 + x \cdot g \thinspace 0 \thinspace 0 ) )$
+
+The conclusion is
+
+$$
+\exists a \thinspace b \thinspace c , g = \mathsf{lower} \thinspace ( - x ) \cdot \mathsf{upper} \thinspace a \cdot \mathsf{lower} \thinspace b \cdot \mathsf{upper} \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_unipotents
+    (g : SL(2, R))
+    {x : R}
+    (h : IsUnit (g 1 0 + x * g 0 0)) :
+    ∃ a b c, g = lower (-x) * upper a * lower b * upper c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Unipotent"]
+    m1["StrongApproximation"]
+    m2["OpenSubgroup"]
+    m3["Matrix"]
+    m4["AdelicGroup"]
+    m5["Horocycle"]
+    m0 --> m1
+    m1 --> m2
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[Adelic.Unipotent](../Unipotent.lean) · [Arithmetic.StrongApproximation](StrongApproximation.lean) · [Arithmetic.OpenSubgroup](OpenSubgroup.lean) · [Adelic.Matrix](../Matrix.lean) · [Adelic.AdelicGroup](../AdelicGroup.lean) · [SpectralGap.Horocycle](../../Automorphic/SpectralGap/Horocycle.lean)
 
 ## Files here
 
@@ -59,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Arithmetic.lean | 2 | [Arithmetic/Hecke](Hecke.lean) → [Adelic/Arithmetic](../Arithmetic.lean) |
 | Automorphic | 1 | [Arithmetic/Level](Level.lean) → [AdelicLift/Level](../../Automorphic/AdelicLift/Level.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

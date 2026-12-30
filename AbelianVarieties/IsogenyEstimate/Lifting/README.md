@@ -16,17 +16,53 @@ One exit from this directory is [FunctionFieldFromSeries](FunctionFieldFromSerie
 
 [Lifting/FunctionFieldFromSeries](FunctionFieldFromSeries.lean) → [MainTheorems/CyclicSubgroupBoundOfDiscriminant](../MainTheorems/CyclicSubgroupBoundOfDiscriminant.lean) → … 10 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [FunctionFieldFromSeries.lean](FunctionFieldFromSeries.lean#L186) at line 186
+## Statement of `val_coe`
 
-~~~lean
-theorem L3_holds : L3 := by
-~~~
+In this directory, [Lifting.FunctionFieldValuation](FunctionFieldValuation.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statements.lean](Statements.lean#L20) at line 20
+- $\lbrace w : \mathsf{AddValuation} \thinspace E \thinspace ( \mathsf{WithTop} \thinspace \mathbb{Z} ) \rbrace$
 
-~~~lean
-def LegendreCurveOverRing (l : R) : WeierstrassCurve R := { a₁ := 0, a₂ := -(1 + l), a₃ := 0, a₄ := l, a₆ := 0 }
-~~~
+- $\lbrace x : E \rbrace$
+
+- $( \mathsf{hx} : x \ne 0 )$
+
+The conclusion is
+
+$$
+\exists z : \mathbb{Z} , w \thinspace x = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem val_coe
+    {w : AddValuation E (WithTop ℤ)}
+    {x : E}
+    (hx : x ≠ 0) :
+    ∃ z : ℤ, w x = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["FunctionFieldValuation"]
+    m2["Global"]
+    m3["Derivations"]
+    m4["FunctionField"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[GeneralLemmas.Statements](../GeneralLemmas/Statements.lean) · [Lifting.FunctionFieldValuation](FunctionFieldValuation.lean) · [Multiplicity.Global](../Multiplicity/Global.lean) · [GeneralLemmas.Derivations](../GeneralLemmas/Derivations.lean) · [Lifting.FunctionField](FunctionField.lean)
 
 ## Files here
 
@@ -65,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 2 | [Lifting/Lift](Lift.lean) → [Assembly/CorePlace](../Assembly/CorePlace.lean) |
 | MainTheorems | 1 | [Lifting/FunctionFieldFromSeries](FunctionFieldFromSeries.lean) → [MainTheorems/CyclicSubgroupBoundOfDiscriminant](../MainTheorems/CyclicSubgroupBoundOfDiscriminant.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

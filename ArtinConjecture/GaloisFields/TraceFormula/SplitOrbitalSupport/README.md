@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [SplitOrbitalSupport/Main](Main.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L4) at line 4
+## Statement of `eq3_l`
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.xS1supp_holds : ArtinGalois.EllipticWhittakerLocal.SplitIntegrandSupportAllFields := by
-~~~
+In this directory, [SplitOrbitalSupport.Entries](Entries.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntegrandSupport.lean](IntegrandSupport.lean#L18) at line 18
+- $( h : r + ( t + r ) = n )$
 
-~~~lean
-theorem st : SplitOrbitalIntegrandSupport (F := F) (k := k) := by
-~~~
+- $( i : \mathsf{Fin} \thinspace r )$
+
+The conclusion is
+
+$$
+( \mathsf{eq3} \thinspace h \thinspace ( \mathsf{Sum} . \mathsf{inl} \thinspace i ) ) . \mathsf{val} = i . \mathsf{val}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq3_l
+    (h : r + (t + r) = n)
+    (i : Fin r) :
+    (eq3 h (Sum.inl i)).val = i.val
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BlockAlgebra"]
+    m1["Entries"]
+    m2["BlockEquations"]
+    m3["CoordinateBounds"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SplitOrbitalSupport.BlockAlgebra](BlockAlgebra.lean) · [SplitOrbitalSupport.Entries](Entries.lean) · [SplitOrbitalSupport.BlockEquations](BlockEquations.lean) · [SplitOrbitalSupport.CoordinateBounds](CoordinateBounds.lean)
 
 ## Files here
 
@@ -59,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [SplitOrbitalSupport/Main](Main.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

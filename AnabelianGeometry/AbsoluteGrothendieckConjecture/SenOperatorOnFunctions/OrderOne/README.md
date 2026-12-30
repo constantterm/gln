@@ -16,17 +16,52 @@ One exit from this directory is [CosetStabiliser](CosetStabiliser.lean), importe
 
 [OrderOne/CosetStabiliser](CosetStabiliser.lean) → [WeightOneNotAlone/PulledBackDerivativeKey](../../HomologyCharacter/WeightOneNotAlone/PulledBackDerivativeKey.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CosetStabiliser.lean](CosetStabiliser.lean#L22) at line 22
+## Statement of `extendByZero_one_mul_left`
 
-~~~lean
-theorem tgt_grp {H0 : Subgroup (padicInertiaSubgroup p)} {F : Type} [Group F] [TopologicalSpace F] [IsTopologicalGroup F]
-~~~
+In this directory, [OrderOne.ExtensionByZero](ExtensionByZero.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExtensionByZero.lean](ExtensionByZero.lean#L53) at line 53
+- $( V : \mathsf{Subgroup} \thinspace F )$
 
-~~~lean
-theorem tgt_keeps (V : Subgroup F) (K : Subgroup (padicInertiaSubgroup p)) (hK : ∀ σ ∈ K, ∀ y, ac p ρ σ y * y⁻¹ ∈ V) :
-~~~
+- $( q : F )$
+
+The conclusion is
+
+$$
+\forall v \in V , \forall y , \mathsf{xt} \thinspace p \thinspace V \thinspace q \thinspace 1 \thinspace ( v \cdot y ) = \mathsf{xt} \thinspace p \thinspace V \thinspace q \thinspace 1 \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem extendByZero_one_mul_left
+    (V : Subgroup F)
+    (q : F) :
+    ∀ v ∈ V, ∀ y, xt p V q 1 (v * y) = xt p V q 1 y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CosetStabiliser"]
+    m1["ExtensionByZero"]
+    m2["TateVanishing"]
+    m3["TwistedDifferences"]
+    m4["WeightVectorExtension"]
+    m5["ClosedGroupHomomorphisms"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[OrderOne.CosetStabiliser](CosetStabiliser.lean) · [OrderOne.ExtensionByZero](ExtensionByZero.lean) · [Weights.TateVanishing](../../HodgeTateWeightsFreeProP/Weights/TateVanishing.lean) · [Assembly.TwistedDifferences](../Assembly/TwistedDifferences.lean) · [OrderOne.WeightVectorExtension](WeightVectorExtension.lean) · [CuspidalHomomorphisms.ClosedGroupHomomorphisms](../../FirstOrderJets/CuspidalHomomorphisms/ClosedGroupHomomorphisms.lean)
 
 ## Files here
 
@@ -65,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FirstOrderJets | 3 | [OrderOne/ExtensionByZero](ExtensionByZero.lean) → [CuspidalHomomorphisms/ClosedGroupHomomorphisms](../../FirstOrderJets/CuspidalHomomorphisms/ClosedGroupHomomorphisms.lean) |
 | MetabelianJets | 2 | [OrderOne/ExtensionByZero](ExtensionByZero.lean) → [Abelianisation/Main](../../MetabelianJets/SenOperatorWeights/Abelianisation/Main.lean) |
 | SenOperatorWeights | 2 | [OrderOne/CosetStabiliser](CosetStabiliser.lean) → [Abelianisation/ModuleCocycle](../../SenOperatorWeights/Abelianisation/ModuleCocycle.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

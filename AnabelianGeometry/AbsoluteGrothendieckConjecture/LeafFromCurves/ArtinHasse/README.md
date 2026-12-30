@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [ArtinHasse/Main](Main.lean) → [LeafFromCurves/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `formalExp_C_mul_X_eq_rescale_exp`
 
-~~~lean
-theorem artinHasseCurveStep_holds (p : ℕ) [Fact p.Prime] : ArtinHasseCurveStep p := artinHasseCurveStep_of_wittExponential p
-~~~
+In this directory, [ArtinHasse.FormalExponential](FormalExponential.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FormalExponential.lean](FormalExponential.lean#L97) at line 97
+- $( c : K )$
 
-~~~lean
-theorem hasIntegralCoeffs₄_subst_X_pow {f : PowerSeries K} (hf : HasIntegralCoeffs₄ f) {k : ℕ} (hk : k ≠ 0) :
-~~~
+The conclusion is
+
+$$
+\mathsf{ex1} \thinspace ( C \thinspace c \cdot X ) = \mathsf{rescale} \thinspace c \thinspace ( \mathsf{exp} \thinspace K )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem formalExp_C_mul_X_eq_rescale_exp
+    (c : K) :
+    ex1 (C c * X) = rescale c (exp K)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CurveStatements"]
+    m1["ArtinHasse.<br/>FormalExponential"]
+    m2["CleanQuotient.<br/>FormalExponential"]
+    m3["RationalNorms"]
+    m4["LogSeries"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[LeafFromCurves.CurveStatements](../CurveStatements.lean) · [ArtinHasse.FormalExponential](FormalExponential.lean) · [CleanQuotient.FormalExponential](../../SenTheoryFullRank/CleanQuotient/FormalExponential.lean) · [ArtinHasse.RationalNorms](RationalNorms.lean) · [ArtinHasseDecomposition.LogSeries](../ArtinHasseDecomposition/LogSeries.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ArtinHasseDecomposition | 1 | [ArtinHasse/FormalExponential](FormalExponential.lean) → [ArtinHasseDecomposition/LogSeries](../ArtinHasseDecomposition/LogSeries.lean) |
 | Main.lean | 1 | [ArtinHasse/Main](Main.lean) → [LeafFromCurves/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

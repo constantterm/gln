@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Unramif
 
 [VirtualRepresentations/Main](Main.lean) → [UnramifiedCorrespondence/DworkStatements](../../Assembly/UnramifiedCorrespondence/DworkStatements.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L47) at line 47
+## Statement of `multisetPolynomial_add₂`
 
-~~~lean
-theorem j8c_holds : J8c := by
-~~~
+In this directory, [VirtualRepresentations.Basic](Basic.lean#L78) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DegreeOneElement.lean](DegreeOneElement.lean#L93) at line 93
+- $( A \thinspace B : \mathsf{Multiset} \thinspace R )$
 
-~~~lean
-theorem tv (h : IsAdmissibleCurveCoordinates C ka S) {c : ℕ} (hc : 1 ≤ c) : ∃ g : GK K, (∀ k, ∀ x ∈ kSet (K := K) C.p, (g ^ k) x = x ^ C.p ^ (C.f * k)) ∧
-~~~
+The conclusion is
+
+$$
+\mathsf{pp} \thinspace ( A + B ) = \mathsf{pp} \thinspace A \cdot \mathsf{pp} \thinspace B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem multisetPolynomial_add₂
+    (A B : Multiset R) :
+    pp (A + B) = pp A * pp B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InducedMatrices"]
+    m1["Basic"]
+    m2["OpenNormalKernel"]
+    m3["StableLattice"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Induction.InducedMatrices](../../RepresentationTheory/Induction/InducedMatrices.lean) · [VirtualRepresentations.Basic](Basic.lean) · [VirtualRepresentations.OpenNormalKernel](OpenNormalKernel.lean) · [VirtualRepresentations.StableLattice](StableLattice.lean)
 
 ## Files here
 
@@ -60,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | UnitRootPart | 2 | [VirtualRepresentations/DegreeOneElement](DegreeOneElement.lean) → [UnitRootPart/OpenSubgroups](../UnitRootPart/OpenSubgroups.lean) |
 | Assembly | 1 | [VirtualRepresentations/Main](Main.lean) → [UnramifiedCorrespondence/DworkStatements](../../Assembly/UnramifiedCorrespondence/DworkStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

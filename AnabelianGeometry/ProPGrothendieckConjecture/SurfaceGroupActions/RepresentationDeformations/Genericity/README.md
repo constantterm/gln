@@ -16,17 +16,53 @@ One exit from this directory is [Surjectivity](Surjectivity.lean), imported by [
 
 [Genericity/Surjectivity](Surjectivity.lean) → [Assembly/OpenImagePart01](../Assembly/OpenImagePart01.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Surjectivity.lean](Surjectivity.lean#L112) at line 112
+## Statement of `exists_diagonalization_of_separable_charpoly`
 
-~~~lean
-theorem c1_main : C1 := fun p _ X n _ _ m Y m1 m2 n3 hY η h => by
-~~~
+In this directory, [Genericity.GenericDifferences](GenericDifferences.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ContinuousLift.lean](ContinuousLift.lean#L124) at line 124
+- $[ \mathsf{IsAlgClosed} \thinspace K ]$
 
-~~~lean
-theorem c1_lift {K T E F : Type} [NontriviallyNormedField K] [CompleteSpace K] [TopologicalSpace T] [NormedAddCommGroup E] [NormedSpace K E] [FiniteDimensional K E]
-~~~
+- $( M : \mathsf{Matrix} \thinspace n \thinspace n \thinspace K )$
+
+- $( h : M . \mathsf{charpoly} . \mathsf{Separable} )$
+
+The conclusion is
+
+$$
+\exists ( P : \mathsf{GL} \thinspace n \thinspace K ) \thinspace ( a : n \to K ) , M \cdot P = P \cdot \mathsf{diagonal} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_diagonalization_of_separable_charpoly
+    [IsAlgClosed K]
+    (M : Matrix n n K)
+    (h : M.charpoly.Separable) :
+    ∃ (P : GL n K) (a : n → K), M * P = P * diagonal a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SimilitudeLifting"]
+    m1["GenericDifferences"]
+    m2["ContinuousLift"]
+    m3["BilinearCommutator"]
+    m4["Surjectivity"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[CocycleClause.SimilitudeLifting](../CocycleClause/SimilitudeLifting.lean) · [Genericity.GenericDifferences](GenericDifferences.lean) · [Genericity.ContinuousLift](ContinuousLift.lean) · [SurfaceGroups.BilinearCommutator](../SurfaceGroups/BilinearCommutator.lean) · [Genericity.Surjectivity](Surjectivity.lean)
 
 ## Files here
 
@@ -55,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [Genericity/Surjectivity](Surjectivity.lean) → [Assembly/OpenImagePart01](../Assembly/OpenImagePart01.lean) |
 | GenusOneOnePuncture | 1 | [Genericity/ContinuousLift](ContinuousLift.lean) → [GeneralPosition/ExponentIndependence](../../GenusOneOnePuncture/GeneralPosition/ExponentIndependence.lean) |
 | OnePuncture | 1 | [Genericity/Surjectivity](Surjectivity.lean) → [Families/Part01](../../OnePuncture/Families/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

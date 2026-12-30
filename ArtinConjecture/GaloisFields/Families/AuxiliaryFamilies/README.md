@@ -16,17 +16,52 @@ One exit from this directory is [Recognition](Recognition.lean), imported by [As
 
 [AuxiliaryFamilies/Recognition](Recognition.lean) → [HidaFamilies/FirstConclusion](../../Assembly/HidaFamilies/FirstConclusion.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Recognition.lean](Recognition.lean#L107) at line 107
+## Statement of `symm_e`
 
-~~~lean
-theorem recognitionImplication_holds : RecognitionImplication := by
-~~~
+In this directory, [AuxiliaryFamilies.QuotientIsomorphism](QuotientIsomorphism.lean#L76) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L126) at line 126
+- $( \mathsf{he} : \forall t , e \thinspace ( Z . \pi \thinspace t ) = Z^{\prime} . \pi \thinspace t )$
 
-~~~lean
-theorem ArtinGalois.Fam.n_ApiFake_holds : ArtinGalois.Fam.FamilyThroughAnchorImplication :=
-~~~
+- $( t : \mathsf{bT} \thinspace D \thinspace c )$
+
+The conclusion is
+
+$$
+e . \mathsf{symm} \thinspace ( Z^{\prime} . \pi \thinspace t ) = Z . \pi \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem symm_e
+    (he : ∀ t, e (Z.π t) = Z'.π t)
+    (t : bT D c) :
+    e.symm (Z'.π t) = Z.π t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Uniqueness<br/>ThroughGoodPoint"]
+    m1["QuotientIsomorphism"]
+    m2["UniquePointOfForm"]
+    m3["Implications"]
+    m4["Main"]
+    m5["CuspidalAlongTower"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AuxiliaryFamilies.UniquenessThroughGoodPoint](UniquenessThroughGoodPoint.lean) · [AuxiliaryFamilies.QuotientIsomorphism](QuotientIsomorphism.lean) · [SimplePoints.UniquePointOfForm](../SimplePoints/UniquePointOfForm.lean) · [FamilyAssembly.Implications](../../Statements/FamilyAssembly/Implications.lean) · [AuxiliaryFamilies.Main](Main.lean) · [AutomorphicFamilies.CuspidalAlongTower](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/CuspidalAlongTower.lean)
 
 ## Files here
 
@@ -67,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AuxiliaryFamilyModel | 3 | [AuxiliaryFamilies/Main](Main.lean) → [AuxiliaryFamilyModel/ClassicalPointInjectivity](../AuxiliaryFamilyModel/ClassicalPointInjectivity.lean) |
 | FamilyThroughPoint | 3 | [AuxiliaryFamilies/Density](Density.lean) → [FamilyThroughPoint/FiniteOrderCharacters](../FamilyThroughPoint/FiniteOrderCharacters.lean) |
 | HidaSeparation | 3 | [AuxiliaryFamilies/Recognition](Recognition.lean) → [HidaSeparation/Part03](../HidaSeparation/Part03.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

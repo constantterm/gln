@@ -16,17 +16,47 @@ One exit from this directory is [Division](Division.lean), imported by [NonTreeF
 
 [SurfaceMap/Division](Division.lean) → [VertexReduction/Patches](../../../GaussianModel/AbcAndZeta/NonTreeFunctional/VertexReduction/Patches.lean) → … 22 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Division.lean](Division.lean#L475) at line 475
+## Statement of `IsEntryForest.mem_iff`
 
-~~~lean
-theorem eq_clusterLabel
-~~~
+In this directory, [SurfaceMap.SpanningTreeWalk](SpanningTreeWalk.lean#L70) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PlanarityTest.lean](PlanarityTest.lean#L208) at line 208
+- $\lbrace d \thinspace v \rbrace$
 
-~~~lean
-theorem exists_hasFaces (nodup : w.Nodup) (paired : ∀ d ∈ w, d.flip ∈ w) {Entry : Set (Dart E)}
-~~~
+The conclusion is
+
+$$
+d \in M \thinspace v \leftrightarrow d \in \mathsf{rest} \thinspace v \lor d = \mathsf{ent} \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsEntryForest.mem_iff
+    {d v} :
+    d ∈ M v ↔ d ∈ rest v ∨ d = ent v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["SpanningTreeWalk"]
+    m2["PlanarityTest"]
+    m3["Discs"]
+    m4["PlanarityCertificate"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[SurfaceMap.Basic](Basic.lean) · [SurfaceMap.SpanningTreeWalk](SpanningTreeWalk.lean) · [SurfaceMap.PlanarityTest](PlanarityTest.lean) · [PlaneGraphs.Discs](../../../GaussianModel/AbcAndZeta/NonTreeFunctional/PlaneGraphs/Discs.lean) · [PlaneGraphs.PlanarityCertificate](../../../GaussianModel/AbcAndZeta/NonTreeFunctional/PlaneGraphs/PlanarityCertificate.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GaussianModel | 3 | [SurfaceMap/Division](Division.lean) → [VertexReduction/Patches](../../../GaussianModel/AbcAndZeta/NonTreeFunctional/VertexReduction/Patches.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

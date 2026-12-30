@@ -16,17 +16,49 @@ One exit from this directory is [Statement](Statement.lean), imported by [SenOpe
 
 [FiniteIndexMultiplicities/Statement](Statement.lean) → [ThickLeafFunctions/CosetComponents](../ThickLeafFunctions/CosetComponents.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L9) at line 9
+## Statement of `sh_D_b`
 
-~~~lean
-def MultiplicityLeSubgroupMultiplicity : Prop := ∀ (X : AbsoluteGrothendieck.T0.Ctx p) (M M' : AbsoluteGrothendieck.T0.Mod X) (g : ℕ) (G : GaussField₂ p g) (c : Fin g → Fin M.h → ℂ_[p])
-~~~
+In this directory, [FiniteIndexMultiplicities.LeafColumns](LeafColumns.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L67) at line 67
+- $( i : \mathsf{Fin} \thinspace M . R )$
 
-~~~lean
-theorem sh_main (hEx : ThickLeafModulesExist p) : ShOf_Cut p := fun hFun hRel hLoc hCls =>
-~~~
+Here $\mathbf{N1}$ denotes `sh_D`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace M \thinspace \mathsf{io} \thinspace \beta \thinspace ( M . b \thinspace i ) = \mathsf{Pi} . \mathsf{single} \thinspace i \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sh_D_b
+    (i : Fin M.R) :
+    sh_D M io β (M.b i) = Pi.single i 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CosetRepresentatives"]
+    m1["LeafColumns"]
+    m2["LeafInequality"]
+    m3["TorsionLeafModule"]
+    m4["ModuleInequality"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FiniteIndexMultiplicities.CosetRepresentatives](CosetRepresentatives.lean) · [FiniteIndexMultiplicities.LeafColumns](LeafColumns.lean) · [FiniteIndexMultiplicities.LeafInequality](LeafInequality.lean) · [EulerOperator.TorsionLeafModule](../EulerOperator/TorsionLeafModule.lean) · [FiniteIndexMultiplicities.ModuleInequality](ModuleInequality.lean)
 
 ## Files here
 
@@ -71,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CosetComponents | 1 | [FiniteIndexMultiplicities/Statement](Statement.lean) → [CosetComponents/Main](../CosetComponents/Main.lean) |
 | Main.lean | 1 | [FiniteIndexMultiplicities/Main](Main.lean) → [SenOperatorWeights/Main](../Main.lean) |
 | ThickLeafFunctions | 1 | [FiniteIndexMultiplicities/Statement](Statement.lean) → [ThickLeafFunctions/CosetComponents](../ThickLeafFunctions/CosetComponents.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

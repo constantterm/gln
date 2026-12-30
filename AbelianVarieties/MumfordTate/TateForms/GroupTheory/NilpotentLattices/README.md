@@ -16,17 +16,54 @@ One exit from this directory is [Defs](Defs.lean), imported by [Analysis/Riemann
 
 [NilpotentLattices/Defs](Defs.lean) → [RiemannSurfaces/CocompactSurface](../../Analysis/RiemannSurfaces/CocompactSurface.lean) → … 17 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L10) at line 10
+## Statement of `exists_nat_mul_isSmallAlgebraicInteger`
 
-~~~lean
-structure NilLat (G : Type) [Group G] (s : ℕ) where
-~~~
+In a related module on the import path, [SmallAlgebraicIntegers.FiniteFamilies](../../Heights/SmallAlgebraicIntegers/FiniteFamilies.lean#L115) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JetOperators.lean](JetOperators.lean#L12) at line 12
+- $\lbrace x : \mathbb{C} \rbrace$
 
-~~~lean
-def FiniteGroupJetOperator (L : IntermediateField K ℂ) {Q : Type} [Group Q] [Fintype Q]
-~~~
+- $( h : \mathsf{IsAlgebraic} \thinspace \mathbb{Q} \thinspace x )$
+
+Here $\mathbf{N1}$ denotes `IsSmallAlgebraicInteger`.
+
+The conclusion is
+
+$$
+\exists ( d : \mathbb{N} ) \thinspace ( H : \mathbb{R} ) , d \ne 0 \land \mathbf{N1} \thinspace H \thinspace ( d \cdot x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_nat_mul_isSmallAlgebraicInteger
+    {x : ℂ}
+    (h : IsAlgebraic ℚ x) :
+    ∃ (d : ℕ) (H : ℝ), d ≠ 0 ∧ IsSmallAlgebraicInteger H (d * x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteFamilies"]
+    m1["NilpotentLattices.Defs"]
+    m2["Statement"]
+    m3["JetOperators"]
+    m4["CocompactSurface"]
+    m5["ThetaSystems.Defs"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m5 --> m0
+```
+
+[SmallAlgebraicIntegers.FiniteFamilies](../../Heights/SmallAlgebraicIntegers/FiniteFamilies.lean) · [NilpotentLattices.Defs](Defs.lean) · [PointedCurves.Statement](../../FundamentalGroups/PointedCurves/Statement.lean) · [NilpotentLattices.JetOperators](JetOperators.lean) · [RiemannSurfaces.CocompactSurface](../../Analysis/RiemannSurfaces/CocompactSurface.lean) · [ThetaSystems.Defs](../../AbelianVarieties/ThetaSystems/Defs.lean)
 
 ## Files here
 
@@ -53,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Analysis | 2 | [NilpotentLattices/Defs](Defs.lean) → [RiemannSurfaces/CocompactSurface](../../Analysis/RiemannSurfaces/CocompactSurface.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

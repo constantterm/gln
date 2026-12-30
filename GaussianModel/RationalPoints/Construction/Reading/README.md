@@ -16,17 +16,45 @@ One exit from this directory is [LabelledGrading](LabelledGrading.lean), importe
 
 [Reading/LabelledGrading](LabelledGrading.lean) → [Grading/Main](../BellInequality/GradedSheaves/Grading/Main.lean) → … 2 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LabelledGrading.lean](LabelledGrading.lean#L144) at line 144
+## Statement of `eta_le`
 
-~~~lean
-theorem exists_gradings [Complete K] [FiniteDimensional ℝ E] [S.Growth] (y : FlatSheafReading Unit W) (flat : W.IsFlat) (u : E) : ∃ 𝒢 : ℕ → W.Grading,
-~~~
+In this directory, [Reading.EqualAxisSteps](EqualAxisSteps.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Product.lean](Product.lean#L109) at line 109
+- $( s )$
 
-~~~lean
-theorem Labelled.exists_prod [Complete K] [FiniteDimensional ℝ E] [S.Growth] {y₁ : FlatSheafReading σ W₁} {y₂ : FlatSheafReading τ W₂} {g₁ g₂}
-~~~
+The conclusion is
+
+$$
+y . \mathsf{eta} \thinspace H \thinspace a \thinspace ( G \thinspace s ) \thinspace u \le s \cdot \mathsf{rk} \thinspace ( G \thinspace s )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eta_le
+    (s) :
+    y.eta H a (G s) u ≤ s * rk (G s)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HarderNarasimhanSteps"]
+    m1["EqualAxisSteps"]
+    m2["NearDiagonal"]
+    m3["OppositeSign"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Reading.HarderNarasimhanSteps](HarderNarasimhanSteps.lean) · [Reading.EqualAxisSteps](EqualAxisSteps.lean) · [Reading.NearDiagonal](NearDiagonal.lean) · [Reading.OppositeSign](OppositeSign.lean)
 
 ## Files here
 
@@ -83,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Poincare | 3 | [Reading/Defs](Defs.lean) → [Poincare/Defs](../Poincare/Defs.lean) |
 | Isotropic | 2 | [Reading/HermitianPolarization](HermitianPolarization.lean) → [Powers/Polarisation](../../Isotropic/Powers/Polarisation.lean) |
 | Transport | 2 | [Reading/Defs](Defs.lean) → [Modules/Main](../Transport/Modules/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

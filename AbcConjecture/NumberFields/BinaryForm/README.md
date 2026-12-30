@@ -16,17 +16,45 @@ One exit from this directory is [Certificate/Defs](Certificate/Defs.lean), impor
 
 [Certificate/Defs](Certificate/Defs.lean) → [BinaryForms/Bounds](../AllDegrees/BinaryForms/Bounds.lean) → … 9 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Certificate/Defs.lean](Certificate/Defs.lean#L12) at line 12
+## Statement of `mem_span_p_iff`
 
-~~~lean
-def lineMatrix {A : Type} [CommRing A] (θ : A) : Matrix (Fin 2) (Fin 2) A := !![0, 1; 1, θ]
-~~~
+In this directory, [BinaryForm.RootsAtGoodPrime](RootsAtGoodPrime.lean#L103) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NumberField/Statement.lean](NumberField/Statement.lean#L7) at line 7
+- $( z : \mathsf{WittVector} \thinspace p \thinspace k )$
 
-~~~lean
-def PairHeight : Prop := ∀ (F : Type) [Field F] [NumberField F] (x y : 𝓞 F), y ≠ 0 →
-~~~
+The conclusion is
+
+$$
+z \in \mathsf{Ideal} . \mathsf{span} \thinspace \lbrace ( p : \mathsf{WittVector} \thinspace p \thinspace k ) \rbrace \leftrightarrow z . \mathsf{coeff} \thinspace 0 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_span_p_iff
+    (z : WittVector p k) :
+    z ∈ Ideal.span {(p : WittVector p k)} ↔ z.coeff 0 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["RootsAtGoodPrime"]
+    m2["Roots"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[BinaryForm.Statement](Statement.lean) · [BinaryForm.RootsAtGoodPrime](RootsAtGoodPrime.lean) · [BinaryForms.Roots](../AllDegrees/BinaryForms/Roots.lean) · [BinaryForms.Main](../AllDegrees/BinaryForms/Main.lean)
 
 ## Subdirectories
 
@@ -73,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllDegrees | 44 | [Certificate/Defs](Certificate/Defs.lean) → [BinaryForms/Bounds](../AllDegrees/BinaryForms/Bounds.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

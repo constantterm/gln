@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [CuspFormClass/Ph
 
 [JointVariety/Main](Main.lean) → [Phase/AdelicAction](../../FormsAtInfinity/CuspFormClass/Phase/AdelicAction.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L132) at line 132
+## Statement of `exists_detGL_global`
 
-~~~lean
-theorem _root_.FormsAsCovers.Graph.exists_covariant (two : 2 ≤ frank n) : ∃ J : Joined L n, J.𝓖 = 𝓖 ∧ J.𝓗 = 𝓗 ∧ J.IsCovariant :=
-~~~
+In this directory, [JointVariety.GenericCount](GenericCount.lean#L116) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Numbers.lean](Numbers.lean#L111) at line 111
+- $( \gamma : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace ( \mathsf{frank} \thinspace n ) ) \thinspace ( \mathsf{Fld} \thinspace n ) )$
 
-~~~lean
-theorem exists_num_map (h : Maps σ 𝓚₀ 𝓚 f) (e₀ : 𝓢₀.D = d) (e : 𝓢.D = d) (pos : 0 < d) : ∃ c : ℝ, ((𝓚.numbers 𝓢 e).comap f).num = c • (𝓚₀.numbers 𝓢₀ e₀).num := by
-~~~
+The conclusion is
+
+$$
+\exists \delta , \mathsf{detGL} \thinspace n \thinspace ( \mathsf{global} \thinspace \gamma ) = \mathsf{ratGL} \thinspace \delta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_detGL_global
+    (γ : GL (Fin (frank n)) (Fld n)) :
+    ∃ δ, detGL n (global γ) = ratGL δ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RankOne"]
+    m1["GenericCount"]
+    m2["Pair"]
+    m3["Determinant"]
+    m4["GenericLowerBound"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Points.RankOne](../Points/RankOne.lean) · [JointVariety.GenericCount](GenericCount.lean) · [JointVariety.Pair](Pair.lean) · [Canonical.Determinant](../Canonical/Determinant.lean) · [Canonical.GenericLowerBound](../Canonical/GenericLowerBound.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Canonical | 2 | [JointVariety/GenericCount](GenericCount.lean) → [Canonical/Determinant](../Canonical/Determinant.lean) |
 | FormsAtInfinity | 1 | [JointVariety/Main](Main.lean) → [Phase/AdelicAction](../../FormsAtInfinity/CuspFormClass/Phase/AdelicAction.lean) |
 | MainTheorem | 1 | [JointVariety/Pair](Pair.lean) → [Legs/FunctionOfDeterminant](../../MainTheorem/PiecesTheorem/Legs/FunctionOfDeterminant.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

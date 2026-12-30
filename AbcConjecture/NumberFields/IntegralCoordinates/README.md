@@ -16,17 +16,47 @@ One exit from this directory is [Defs](Defs.lean), imported by [NumberFields/Tow
 
 [IntegralCoordinates/Defs](Defs.lean) → [TowerBound/Bounds](../TowerBound/Bounds.lean) → … 9 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L29) at line 29
+## Statement of `hmul`
 
-~~~lean
-theorem sq_le_integralCoordDegreeBound (k : ℕ) : k ^ 2 ≤ integralCoordDegreeBound k := by
-~~~
+In this directory, [IntegralCoordinates.Denominator](Denominator.lean#L182) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WittHensel.lean](WittHensel.lean#L102) at line 102
+- $( x \thinspace y : F )$
 
-~~~lean
-theorem hensel_witt : HenselWitt := by
-~~~
+The conclusion is
+
+$$
+\mathsf{house} \thinspace ( x \cdot y ) \le \mathsf{house} \thinspace x \cdot \mathsf{house} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hmul
+    (x y : F) :
+    house (x * y) ≤ house x * house y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PrimitiveElement"]
+    m1["Denominator"]
+    m2["IntegralCoordinates.Main"]
+    m3["NumberFields.Main"]
+    m4["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[IntegralCoordinates.PrimitiveElement](PrimitiveElement.lean) · [IntegralCoordinates.Denominator](Denominator.lean) · [IntegralCoordinates.Main](Main.lean) · [NumberFields.Main](../Main.lean) · [IntegralCoordinates.Assembly](Assembly.lean)
 
 ## Files here
 
@@ -79,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Plan | 1 | [IntegralCoordinates/Defs](Defs.lean) → [Plan/Final](../Plan/Final.lean) |
 | TowerBound | 1 | [IntegralCoordinates/Defs](Defs.lean) → [TowerBound/Bounds](../TowerBound/Bounds.lean) |
 | Vojta | 1 | [IntegralCoordinates/WittHensel](WittHensel.lean) → [Cover/WittRoots](../Vojta/Cover/WittRoots.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

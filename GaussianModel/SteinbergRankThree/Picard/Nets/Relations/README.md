@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [SteinbergRankThr
 
 [Relations/Main](Main.lean) → [Picard/Main](../../Main.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L98) at line 98
+## Statement of `Takes.mem`
 
-~~~lean
-theorem bounded {χ : Minors.Poly ι →ₗ[ℝ] ℝ} (h : (cox σ ι).IsLocal χ) : Minors.Bounded χ := fun T => by
-~~~
+In this directory, [Relations.Main](Main.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LineDifferences.lean](LineDifferences.lean#L51) at line 51
+- $( h : \mathsf{Takes} \thinspace \nu \thinspace \mu \thinspace f )$
 
-~~~lean
-theorem exists_of_comparable (R) : ∀ᶠ R' in atTop, ∀ E ∈ admissible ι, ∀ {Z τ C}, Small (ι → Hs) (ι → Γ) R' Z → SemiOn R' τ →
-~~~
+- $( m : t \in ( \mathsf{cox} \thinspace \sigma \thinspace \iota ) . \mathsf{sec} \thinspace ( \xi + \nu ) )$
+
+The conclusion is
+
+$$
+f \cdot t \in ( \mathsf{cox} \thinspace \sigma \thinspace \iota ) . \mathsf{sec} \thinspace ( \xi + \mu )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Takes.mem
+    (h : Takes ν μ f)
+    (m : t ∈ (cox σ ι).sec (ξ + ν)) :
+    f * t ∈ (cox σ ι).sec (ξ + μ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GlobalSections"]
+    m1["Relations.Main"]
+    m2["CoxRing"]
+    m3["Picard.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Relations.GlobalSections](GlobalSections.lean) · [Relations.Main](Main.lean) · [Nets.CoxRing](../CoxRing.lean) · [Picard.Main](../../Main.lean)
 
 ## Files here
 
@@ -65,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | IntegralOperators.lean | 1 | [Relations/LineDifferences](LineDifferences.lean) → [Nets/IntegralOperators](../IntegralOperators.lean) |
 | Limit | 1 | [Relations/LocalWeightRelations](LocalWeightRelations.lean) → [Limit/SmallIdealPerturbation](../Limit/SmallIdealPerturbation.lean) |
 | Main.lean | 1 | [Relations/Main](Main.lean) → [Picard/Main](../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

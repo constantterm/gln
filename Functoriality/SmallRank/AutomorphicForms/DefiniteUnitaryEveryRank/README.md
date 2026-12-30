@@ -16,17 +16,42 @@ One exit from this directory is [Defs](Defs.lean), imported by [GaloisRepresenta
 
 [DefiniteUnitaryEveryRank/Defs](Defs.lean) → [LiftingEveryRank/LiftingTheorems](../../GaloisRepresentations/LiftingEveryRank/LiftingTheorems.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L775) at line 775
+## Statement of `ell_not_mem_over_auxiliary_everyRank`
 
-~~~lean
-theorem cuspFormLocalPropertyEveryRank_of_attachedProperties (hU : UnitaryFormsExistEveryRank) (hA : T.AutOf0) (hI : AutomorphyLifting.LR.T.InterpolationModPower) (hB : AutomorphyLifting.T.BfF) (hAt : At)
-~~~
+In this directory, [DefiniteUnitaryEveryRank.PairedSystems](PairedSystems.lean#L26) gives the following theorem. Section variables and instances remain in scope.
 
-From [Existence.lean](Existence.lean#L106) at line 106
+The conclusion is
 
-~~~lean
-theorem unitaryFormsExistEveryRank_of_galoisDefiniteAllForms (g0 : GaloisRepresentationExistsEveryRank) (I : UnitaryTraceFormula.SpectralInputs) (hS : UnitaryTraceFormula.Seed) (hU : UnitaryTraceFormula…
-~~~
+$$
+\forall w \in Q , \forall P^{\prime} , \mathsf{Ov} \thinspace w \thinspace P^{\prime} \to ( l : \mathsf{Zb} ) \notin P^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ell_not_mem_over_auxiliary_everyRank :
+    ∀ w ∈ Q, ∀ P', Ov w P' → (l : Zb) ∉ P'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalLevel"]
+    m1["PairedSystems"]
+    m2["UnlinkedSupports"]
+    m3["LiftingTheorems"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[DefiniteUnitaryEveryRank.LocalLevel](LocalLevel.lean) · [DefiniteUnitaryEveryRank.PairedSystems](PairedSystems.lean) · [AutomorphicSystems.UnlinkedSupports](../../HeckeAlgebras/AutomorphicSystems/UnlinkedSupports.lean) · [LiftingEveryRank.LiftingTheorems](../../GaloisRepresentations/LiftingEveryRank/LiftingTheorems.lean)
 
 ## Files here
 
@@ -63,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GaloisRepresentations | 13 | [DefiniteUnitaryEveryRank/Congruences](Congruences.lean) → [LiftingEveryRank/LiftingTheorems](../../GaloisRepresentations/LiftingEveryRank/LiftingTheorems.lean) |
 | Reciprocity | 5 | [DefiniteUnitaryEveryRank/CoefficientSystems](CoefficientSystems.lean) → [AutomorphyLifting/SymmetricPairingHomomorphism](../../../../Reciprocity/RegularWeight/GaloisRepresentations/AutomorphyLifting/SymmetricPairingHomomorphism.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

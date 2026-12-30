@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [CurvesOverTowers
 
 [TameElements/Main](Main.lean) → [MainTheorems/Main](../../MainTheorems/Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L168) at line 168
+## Statement of `fst_mem_group_iff_snd_mem_group`
 
-~~~lean
-theorem auxiliary_claim_of_inputs (h : LevelsRanksParameters ∧ EulerRankExistsUnique ∧ SheetFunctionsSeriesZerosUnits ∧ SheetWeierstrassFactorization ∧ KummerExponentsExist ∧ KummerClosedFieldProperty ∧…
-~~~
+In this directory, [TameElements.Main](Main.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Commutator.lean](Commutator.lean#L127) at line 127
+- $( G : \mathsf{taG} \thinspace n \thinspace A \thinspace A^{\prime} \thinspace R \thinspace V \thinspace t \thinspace A_{1} \thinspace A_{1}^{\prime} )$
 
-~~~lean
-theorem inv_mul_conj_smul_mul_eq_mul_smul {σ σ' τ : padicAbsGaloisGroup p} {a b a' b' x y : ℂ_[p]} (x0 : x ≠ 0) (y0 : y ≠ 0) (h : a' * τ • b = b' * τ • a) (k : y * σ' • a' * τ • (x * σ • b) = y * σ' • b…
-~~~
+The conclusion is
+
+$$
+\forall g \in R , g . 1 \in A_{1} . J \leftrightarrow g . 2 \in A_{1}^{\prime} . J
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fst_mem_group_iff_snd_mem_group
+    (G : taG n A A' R V t A₁ A₁') :
+    ∀ g ∈ R, g.1 ∈ A₁.J ↔ g.2 ∈ A₁'.J
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Commutator"]
+    m1["TameElements.Main"]
+    m2["SheetUnits"]
+    m3["WildInertia"]
+    m4["MainTheorems.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TameElements.Commutator](Commutator.lean) · [TameElements.Main](Main.lean) · [SheetsAndReduction.SheetUnits](../../SheetsAndReduction/SheetUnits.lean) · [AffineCurveAndLocalFields.WildInertia](../../AffineCurveAndLocalFields/WildInertia.lean) · [MainTheorems.Main](../../MainTheorems/Main.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | MainTheorems | 1 | [TameElements/Main](Main.lean) → [MainTheorems/Main](../../MainTheorems/Main.lean) |
 | PadicSeriesOnSheets | 1 | [TameElements/Commutator](Commutator.lean) → [SheetValues/Part02](../../PadicSeriesOnSheets/SheetValues/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

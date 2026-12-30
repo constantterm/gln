@@ -16,17 +16,44 @@ One exit from this directory is [ComponentsMain](ComponentsMain.lean), imported 
 
 [HidaVanishing/ComponentsMain](ComponentsMain.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ComponentsMain.lean](ComponentsMain.lean#L8) at line 8
+## Statement of `pRx`
 
-~~~lean
-theorem ArtinGalois.Fam.HidaVanishing.pCo_holds : ArtinGalois.Fam.HidaVanishing.PCo := by
-~~~
+In this directory, [HidaVanishing.RootAtPoint](RootAtPoint.lean#L42) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L9) at line 9
+The conclusion is
 
-~~~lean
-theorem ArtinGalois.Fam.HidaVanishing.n_join_holds : ArtinGalois.Fam.HidaVanishing.N_join := by
-~~~
+$$
+\mathsf{ArtinGalois} . \mathsf{Fam} . \mathsf{HidaVanishing} . \mathsf{PRx}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pRx :
+    ArtinGalois.Fam.HidaVanishing.PRx
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["RootAtPoint"]
+    m2["RootCriterion"]
+    m3["LevelIndependence"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[HidaVanishing.Statements](Statements.lean) · [HidaVanishing.RootAtPoint](RootAtPoint.lean) · [HidaVanishing.RootCriterion](RootCriterion.lean) · [FamilyBaseChange.LevelIndependence](../FamilyBaseChange/LevelIndependence.lean) · [HidaVanishing.Main](Main.lean)
 
 ## Files here
 
@@ -67,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 3 | [HidaVanishing/ComponentsMain](ComponentsMain.lean) → [HidaFamilies/SecondConclusion](../../Assembly/HidaFamilies/SecondConclusion.lean) |
 | SolubleLayers | 3 | [HidaVanishing/ComponentsMain](ComponentsMain.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) |
 | Statements | 1 | [HidaVanishing/Statements](Statements.lean) → [FamilyAssembly/SecondHypotheses](../../Statements/FamilyAssembly/SecondHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

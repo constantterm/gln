@@ -16,17 +16,45 @@ One exit from this directory is [Deformation](Deformation.lean), imported by [An
 
 [ShearedStability/Deformation](Deformation.lean) → [OrdinaryConstructions/ImaginarySteps](../HallTheorem/Angles/OrdinaryConstructions/ImaginarySteps.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Deformation.lean](Deformation.lean#L113) at line 113
+## Statement of `arctan_mem`
 
-~~~lean
-theorem IsTest.exists_deform (h : IsTest σ t d) (c : IsComplete σ) (l : d ∈ Icc 0 (1 / 4)) :
-~~~
+In this directory, [ShearedStability.Slopes](Slopes.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L17) at line 17
+- $( a : \mathbb{R} )$
 
-~~~lean
-structure IsTest (σ : Stability D) (t : D → ℝ) (a : ℝ) : Prop where
-~~~
+The conclusion is
+
+$$
+- ( \pi / 2 ) \lt \mathsf{arctan} \thinspace a \land \mathsf{arctan} \thinspace a \lt \pi / 2
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem arctan_mem
+    (a : ℝ) :
+    -(π / 2) < arctan a ∧ arctan a < π / 2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ShearedCentralCharge"]
+    m1["Slopes"]
+    m2["KoszulTwist"]
+    m3["FunctorOnHeart"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ShearedStability.ShearedCentralCharge](ShearedCentralCharge.lean) · [ShearedStability.Slopes](Slopes.lean) · [ShearedStability.KoszulTwist](KoszulTwist.lean) · [Descent.FunctorOnHeart](../GenericFibre/Descent/FunctorOnHeart.lean)
 
 ## Subdirectories
 
@@ -76,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MainTheorem | 3 | [ShearedStability/MapToLine](MapToLine.lean) → [Transport/Defs](../MainTheorem/Transport/Defs.lean) |
 | QuantitativeTransport | 3 | [ShearedStability/MapToLine](MapToLine.lean) → [QuantitativeTransport/Defs](../QuantitativeTransport/Defs.lean) |
 | HallTheorem | 2 | [ShearedStability/Deformation](Deformation.lean) → [OrdinaryConstructions/ImaginarySteps](../HallTheorem/Angles/OrdinaryConstructions/ImaginarySteps.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

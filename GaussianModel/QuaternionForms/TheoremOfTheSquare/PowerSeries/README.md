@@ -16,17 +16,47 @@ One exit from this directory is [Monic](Monic.lean), imported by [TheoremOfTheSq
 
 [PowerSeries/Monic](Monic.lean) → [Disc/PowersOfEquations](../Disc/PowersOfEquations.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Monic.lean](Monic.lean#L121) at line 121
+## Statement of `side_C`
 
-~~~lean
-theorem exists_space {ι : Type} [Finite ι] {P Q : ι → Profile D} (h : ∀ i, P i ⋐ Q i) {κ : ℝ} (l : 1 < κ) :
-~~~
+In this directory, [PowerSeries.Parallelogram](Parallelogram.lean#L71) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Parallelogram.lean](Parallelogram.lean#L136) at line 136
+- $( e \thinspace a )$
 
-~~~lean
-theorem ker_le (h : B.Fits C Q) (k : Q.Fits P' P) :
-~~~
+The conclusion is
+
+$$
+\mathsf{side} \thinspace T \thinspace e \thinspace ( C \thinspace a ) = \mathsf{val} \thinspace T \thinspace e . \mathsf{snd} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem side_C
+    (e a) :
+    side T e (C a) = val T e.snd a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RegularSequence"]
+    m1["Parallelogram"]
+    m2["GreenMeasure.Theorems"]
+    m3["Kernel.Theorems"]
+    m4["Monic"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PowerSeries.RegularSequence](RegularSequence.lean) · [PowerSeries.Parallelogram](Parallelogram.lean) · [GreenMeasure.Theorems](../../Disc/GreenMeasure/Theorems.lean) · [Kernel.Theorems](../../Disc/Kernel/Theorems.lean) · [PowerSeries.Monic](Monic.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Disc | 1 | [PowerSeries/Monic](Monic.lean) → [Disc/PowersOfEquations](../Disc/PowersOfEquations.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [CuspidalVectors](CuspidalVectors.lean), importe
 
 [WhittakerFunctions/CuspidalVectors](CuspidalVectors.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CuspidalVectors.lean](CuspidalVectors.lean#L10) at line 10
+## Statement of `notMem0`
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_cusp → WhittakerRays.St_sph → WhittakerRays.St_half → St_cau → AdelicAnalysis.St_cmp → NumberFieldPlaces.St_q1 → GodementJacquet.AdicCompletionPr…
-~~~
+In this directory, [WhittakerFunctions.FunctionalLemmas](FunctionalLemmas.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FunctionalUniqueness.lean](FunctionalUniqueness.lean#L46) at line 46
+- $\lbrace \beta : \mathsf{Fin} \thinspace n \to \mathbb{C} \rbrace$
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → GodementJacquet.St_nu → UnipotentSubgroupsCompact → St_e0 → WhittakerFunctionalExists → TwistedUnipotentMeanFiniteSum → AdelicAnalysis.St_cmp → NumberFieldPlaces.S…
-~~~
+- $( h \beta : \beta \in \mathsf{Tor} \thinspace n )$
+
+The conclusion is
+
+$$
+( 0 : \mathbb{C} ) \notin \mathsf{List} . \mathsf{ofFn} \thinspace \beta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem notMem0
+    {β : Fin n → ℂ}
+    (hβ : β ∈ Tor n) :
+    (0 : ℂ) ∉ List.ofFn β
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SphericalHeckeOperators"]
+    m1["FunctionalLemmas"]
+    m2["LaurentPolynomials"]
+    m3["LocalIdentification"]
+    m4["FunctionalUniqueness"]
+    m5["TorusParameters"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalZetaFunction.SphericalHeckeOperators](../../../LocalZetaFunction/SphericalHeckeOperators.lean) · [WhittakerFunctions.FunctionalLemmas](FunctionalLemmas.lean) · [RationalSeries.LaurentPolynomials](../../GammaMultiplicativity/RationalSeries/LaurentPolynomials.lean) · [GaussSums.LocalIdentification](../GaussSums/LocalIdentification.lean) · [WhittakerFunctions.FunctionalUniqueness](FunctionalUniqueness.lean) · [Operator.TorusParameters](../../LocalIntertwining/Operator/TorusParameters.lean)
 
 ## Files here
 
@@ -61,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 3 | [WhittakerFunctions/CuspidalVectors](CuspidalVectors.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | LocalIntertwining | 2 | [WhittakerFunctions/FunctionalLemmas](FunctionalLemmas.lean) → [Operator/TorusParameters](../../LocalIntertwining/Operator/TorusParameters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

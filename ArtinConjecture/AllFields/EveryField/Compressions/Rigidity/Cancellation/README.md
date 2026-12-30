@@ -16,17 +16,49 @@ One exit from this directory is [FiniteModuleAction](FiniteModuleAction.lean), i
 
 [Cancellation/FiniteModuleAction](FiniteModuleAction.lean) → [Rigidity/CharacterDensity](../CharacterDensity.lean) → … 13 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [FiniteModuleAction.lean](FiniteModuleAction.lean#L215) at line 215
+## Statement of `exists_far`
 
-~~~lean
-theorem exists_read (su : Function.Surjective x) (j : ℤ) : ∃ (Z : Type) (_ : AddCommGroup Z) (_ : Module A Z) (_ : Module.Finite A Z) (Ψ : D.Ops N S (TruncatedStageRing Λ) →ₛₗ[x] Z) (c : ℕ),
-~~~
+In this directory, [Cancellation.FiniteModuleAction](FiniteModuleAction.lean#L91) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L132) at line 132
+- $( n )$
 
-~~~lean
-theorem mem_span (σ : Scal n S 𝔱) {l} (ok : 𝔷.Ok true S l) (g : 𝕋 (OO W) D.K n →+* R) (un : IsUnit (p : R)) (𝒢 : Set ((𝔱.fr n S).Ops 𝔱.𝔫))
-~~~
+The conclusion is
+
+$$
+\exists Q : \mathsf{Submodule} \thinspace R \thinspace ( \mathsf{Oper} \thinspace N \thinspace R \thinspace X \thinspace S ) , \forall T , T \in Q \leftrightarrow \mathsf{IsFar} \thinspace n \thinspace T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_far
+    (n) :
+    ∃ Q : Submodule R (Oper N R X S), ∀ T, T ∈ Q ↔ IsFar n T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OperatorPushforward"]
+    m1["FiniteModuleAction"]
+    m2["TotalComplexLimit"]
+    m3["PoleBlock"]
+    m4["Main"]
+    m5["CharacterDensity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PatchedComplexes.OperatorPushforward](../../../PatchedComplexes/OperatorPushforward.lean) · [Cancellation.FiniteModuleAction](FiniteModuleAction.lean) · [PatchedComplexes.TotalComplexLimit](../../../PatchedComplexes/TotalComplexLimit.lean) · [Operators.PoleBlock](../../../Operators/PoleBlock.lean) · [Cancellation.Main](Main.lean) · [Rigidity.CharacterDensity](../CharacterDensity.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | CharacterDensity.lean | 1 | [Cancellation/FiniteModuleAction](FiniteModuleAction.lean) → [Rigidity/CharacterDensity](../CharacterDensity.lean) |
 | ScalarCancellation.lean | 1 | [Cancellation/Main](Main.lean) → [Rigidity/ScalarCancellation](../ScalarCancellation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

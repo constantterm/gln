@@ -16,17 +16,58 @@ One exit from this directory is [ArchimedeanChains](ArchimedeanChains.lean), imp
 
 [Regularity/ArchimedeanChains](ArchimedeanChains.lean) → [TwistedSpectralSide/SpectralLocalisation](../../TraceFormula/TwistedSpectralSide/SpectralLocalisation.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ArchimedeanChains.lean](ArchimedeanChains.lean#L1640) at line 1640
+## Statement of `small_all`
 
-~~~lean
-theorem smoothG_complexPlace_of_uniform_moderate_growth (w : AutomorphicRepresentationsGL.CP K) (hF : HUm F) (a : AutomorphicRepresentationsGL.GA K (Fin n)) : AutomorphicRepresentationsGL.SmoothG fun g …
-~~~
+In this directory, [Regularity.Smoothing](Smoothing.lean#L87) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MeanValueInequality.lean](MeanValueInequality.lean#L220) at line 220
+- $( a \thinspace b : \mathbb{N} \to \mathbb{R} )$
 
-~~~lean
-theorem S.regM : S.EigencochainModerateGrowth := by
-~~~
+- $( \mathsf{ha} : \forall i , 0 \lt a \thinspace i )$
+
+- $( \mathsf{hb} : \forall i , 0 \lt b \thinspace i )$
+
+- $( J : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\exists \varepsilon 0 : \mathbb{R} , 0 \lt \varepsilon 0 \land \varepsilon 0 \le 1 \land \forall i \le J , \varepsilon 0 \le a \thinspace i \land \varepsilon 0 \le b \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem small_all
+    (a b : ℕ → ℝ)
+    (ha : ∀ i, 0 < a i)
+    (hb : ∀ i, 0 < b i)
+    (J : ℕ) :
+    ∃ ε0 : ℝ, 0 < ε0 ∧ ε0 ≤ 1 ∧ ∀ i ≤ J, ε0 ≤ a i ∧ ε0 ≤ b i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IteratedDifferences"]
+    m1["Smoothing"]
+    m2["AdeleRing"]
+    m3["LevelSubgroup"]
+    m4["SpectralLocalisation"]
+    m5["UniformGrowth"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Regularity.IteratedDifferences](IteratedDifferences.lean) · [Regularity.Smoothing](Smoothing.lean) · [FlathNumberField.AdeleRing](../../AutomorphicForms/FlathNumberField/AdeleRing.lean) · [TwistedAssembly.LevelSubgroup](../../TraceFormula/TwistedAssembly/LevelSubgroup.lean) · [TwistedSpectralSide.SpectralLocalisation](../../TraceFormula/TwistedSpectralSide/SpectralLocalisation.lean) · [ModerateGrowth.UniformGrowth](../../../../ArtinConjecture/GaloisFields/AutomorphicForms/ModerateGrowth/UniformGrowth.lean)
 
 ## Files here
 
@@ -65,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reciprocity | 3 | [Regularity/ArchimedeanChains](ArchimedeanChains.lean) → [GeneralLinearCohomology/Main](../../../../Reciprocity/RegularWeight/AutomorphicForms/GeneralLinearCohomology/Main.lean) |
 | HilbertSchmidt | 1 | [Regularity/MeasureLemmas](MeasureLemmas.lean) → [HilbertSchmidt/WeightedCountingBound](../HilbertSchmidt/WeightedCountingBound.lean) |
 | LieTheory | 1 | [Regularity/ArchimedeanChains](ArchimedeanChains.lean) → [PerelomovPopov/EmptyWord](../../LieTheory/PerelomovPopov/EmptyWord.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

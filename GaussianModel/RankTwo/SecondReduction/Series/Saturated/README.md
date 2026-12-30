@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [SecondReduction/
 
 [Saturated/Main](Main.lean) → [Series/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L106) at line 106
+## Statement of `Off.exists_full`
 
-~~~lean
-theorem eventually_clean (a : Θ.field A) (p : Profile χ) (q : Profile Ψ) (l : χ ≤ Ψ) (e : 0 < ε) :
-~~~
+In this directory, [Saturated.SectionsAndKernel](SectionsAndKernel.lean#L170) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L10) at line 10
+- $( o : M . \mathsf{Off} \thinspace F )$
 
-~~~lean
-structure Factor.Nearly (F : Q.Factor) (η : ℝ) (A N : L.Sub ι) : Prop where
-~~~
+- $( l : M . b + 3 \le F . \mathsf{width} )$
+
+The conclusion is
+
+$$
+\exists N , M . \mathsf{sec} \thinspace F \le N \land \mathsf{Full} \thinspace F \thinspace N \thinspace M . \mathsf{sum}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Off.exists_full
+    (o : M.Off F)
+    (l : M.b + 3 ≤ F.width) :
+    ∃ N, M.sec F ≤ N ∧ Full F N M.sum
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Profiles"]
+    m1["SectionsAndKernel"]
+    m2["SubspaceSections"]
+    m3["DepthUnit"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Saturated.Profiles](Profiles.lean) · [Saturated.SectionsAndKernel](SectionsAndKernel.lean) · [Saturated.SubspaceSections](SubspaceSections.lean) · [Crossings.DepthUnit](../../../Square/Crossings/DepthUnit.lean) · [Saturated.Main](Main.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 1 | [Saturated/Main](Main.lean) → [Series/Main](../Main.lean) |
 | Units | 1 | [Saturated/Defs](Defs.lean) → [Units/ShortCellSections](../Units/ShortCellSections.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

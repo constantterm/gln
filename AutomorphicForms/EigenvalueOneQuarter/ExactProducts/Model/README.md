@@ -16,17 +16,45 @@ One exit from this directory is [Basic](Basic.lean), imported by [ExactProducts/
 
 [Model/Basic](Basic.lean) → [Basic/Main](../Basic/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L88) at line 88
+## Statement of `mean_eq_zero`
 
-~~~lean
-theorem Family.IsProduct.hasProductModel {X : Family K} (h : X.IsProduct) : HasProductModel K := by
-~~~
+In this directory, [Model.Mean](Mean.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Tail.lean](Tail.lean#L55) at line 55
+- $( \xi )$
 
-~~~lean
-theorem Independent.tail_le (indep : G.Independent) (x r) :
-~~~
+The conclusion is
+
+$$
+( G . \mathsf{filtration} \thinspace ( \mathsf{ofCoeffs} \thinspace \xi ) ) . \mathsf{mean} = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mean_eq_zero
+    (ξ) :
+    (G.filtration (ofCoeffs ξ)).mean = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Chernoff"]
+    m1["Mean"]
+    m2["IndependentSums"]
+    m3["Tail"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Model.Chernoff](Chernoff.lean) · [Model.Mean](Mean.lean) · [Model.IndependentSums](IndependentSums.lean) · [Model.Tail](Tail.lean)
 
 ## Files here
 
@@ -62,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Basic | 1 | [Model/Basic](Basic.lean) → [Basic/Main](../Basic/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

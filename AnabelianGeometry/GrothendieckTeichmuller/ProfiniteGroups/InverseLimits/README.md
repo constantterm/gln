@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Grothen
 
 [InverseLimits/Main](Main.lean) → [GrothendieckTeichmuller/Main](../../Assembly/GrothendieckTeichmuller/Main.lean) → [Ihara/IharaIsomorphism](../../../TeichmullerForms/Ihara/IharaIsomorphism.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `mul_zp₂`
 
-~~~lean
-theorem inverse_limit_statements_of_base (hB : Base) : InverseLimitAuxStatement ∧ GaugePushforward ∧ LambdaIsUnit ∧ StructureGaugeEquivalence ∧ RankOrderedLabelCondition ∧ GaugeAtArcLimit :=
-~~~
+In this directory, [InverseLimits.Part04](Part04.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L22) at line 22
+$$
+( \mathsf{a1} \thinspace \mathsf{a2} \thinspace b : \mathsf{ProfiniteInt}_{3} )
+$$
 
-~~~lean
-structure IsCompatibleGauge (B : Fam) (γ : GaugeType K) : Prop where
-~~~
+The conclusion is
+
+$$
+\mathsf{zp} \thinspace ( \mathsf{a1} \cdot \mathsf{a2} ) \thinspace b = \mathsf{zp} \thinspace \mathsf{a1} \thinspace b \cdot \mathsf{zp} \thinspace \mathsf{a2} \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mul_zp₂
+    (a1 a2 b : ProfiniteInt₃) :
+    zp (a1 * a2) b = zp a1 b * zp a2 b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Part04"]
+    m2["Lemmas"]
+    m3["Properties"]
+    m4["Part03"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[InverseLimits.Basic](Basic.lean) · [InverseLimits.Part04](Part04.lean) · [GrothendieckTeichmuller.Lemmas](../../FundamentalGroups/GrothendieckTeichmuller/Lemmas.lean) · [GrothendieckTeichmuller.Properties](../../Statements/GrothendieckTeichmuller/Properties.lean) · [InverseLimits.Part03](Part03.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 5 | [InverseLimits/Main](Main.lean) → [GrothendieckTeichmuller/Main](../../Assembly/GrothendieckTeichmuller/Main.lean) |
 | FundamentalGroups | 3 | [InverseLimits/Basic](Basic.lean) → [CoveringLemmas/Basic](../../FundamentalGroups/CoveringLemmas/Basic.lean) |
 | EllipticCurves | 1 | [InverseLimits/Basic](Basic.lean) → [Uniformization/MainStatements](../../EllipticCurves/Uniformization/MainStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [FiniteCovers/Sha
 
 [Degrees/Main](Main.lean) → [Shadows/Main](../Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L214) at line 214
+## Statement of `sheaves_iff`
 
-~~~lean
-theorem Probe.Over.gain_le (o : P.Over Ω) (h : Closure Ω) {I : Type} {s : Finset I} {κ : I → Z → ℝ} {m : I → Z → L.SubspaceFlag} {R : ℝ}
-~~~
+In this directory, [Degrees.AlgebraicSheaves](AlgebraicSheaves.lean#L24) gives the following theorem. Section variables and instances remain in scope.
 
-From [AlgebraicSheaves.lean](AlgebraicSheaves.lean#L43) at line 43
+The conclusion is
 
-~~~lean
-theorem sheaves_smul {V} (h : P.sheaves Ω F) (k : P.IsDiv V) : P.sheaves Ω (ideal V • F) := by
-~~~
+$$
+P . \mathsf{sheaves} \thinspace \Omega \thinspace F \leftrightarrow P . \mathsf{Presents} \thinspace \Omega \thinspace F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sheaves_iff :
+    P.sheaves Ω F ↔ P.Presents Ω F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MonoidAction"]
+    m1["AlgebraicSheaves"]
+    m2["Basic"]
+    m3["Heights"]
+    m4["GaloisLatticeLengths"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Sheaves.MonoidAction](../../../Foundations/Sheaves/MonoidAction.lean) · [Degrees.AlgebraicSheaves](AlgebraicSheaves.lean) · [Shadows.Basic](../Basic.lean) · [Degrees.Heights](Heights.lean) · [StageProbes.GaloisLatticeLengths](../StageProbes/GaloisLatticeLengths.lean)
 
 ## Files here
 
@@ -63,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SmallSubspaces | 2 | [Degrees/Main](Main.lean) → [SmallSubspaces/MeanPairing](../SmallSubspaces/MeanPairing.lean) |
 | Main.lean | 1 | [Degrees/Main](Main.lean) → [Shadows/Main](../Main.lean) |
 | StageProbes | 1 | [Degrees/AlgebraicSheaves](AlgebraicSheaves.lean) → [StageProbes/GaloisLatticeLengths](../StageProbes/GaloisLatticeLengths.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

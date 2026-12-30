@@ -16,17 +16,51 @@ One exit from this directory is [Chains](Chains.lean), imported by [SiegelEffect
 
 [RegularZeros/Chains](Chains.lean) → [PointCount/Main](../PointCount/Main.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Chains.lean](Chains.lean#L152) at line 152
+## Statement of `hasComplexDegreeLe_iff_polV`
 
-~~~lean
-theorem complexFunctionCalculus_holds : ComplexFunctionCalculus := by
-~~~
+In this directory, [RegularZeros.Chains](Chains.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L3) at line 3
+- $\lbrace f : \mathbf{N1} \thinspace I \rbrace$
 
-~~~lean
-theorem SiegelEffective.AV.all : SiegelEffective.ChainRegularZeroBound ∧ SiegelEffective.RegularZeroBoundAdjoinAlgebraic ∧ SiegelEffective.RegularZeroBoundLinearSystem ∧ SiegelEffective.RegularZeroBound…
-~~~
+Here $\mathbf{N1}$ denotes `RealDomainComplexFunction`, $\mathbf{N2}$ denotes `HasComplexDegreeLe`, $\mathbf{N3}$ denotes `IsChainPolynomialMap`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace L \thinspace d \thinspace f \leftrightarrow \mathbf{N3} \thinspace ( \mathsf{DL} \thinspace L ) \thinspace d \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hasComplexDegreeLe_iff_polV
+    {f : RealDomainComplexFunction I} :
+    HasComplexDegreeLe L d f ↔ IsChainPolynomialMap (DL L) d f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RowElimination"]
+    m1["Chains"]
+    m2["Khovanskii.Main"]
+    m3["ModularCount"]
+    m4["AlgebraicFunctions"]
+    m5["PointCount.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RegularZeros.RowElimination](RowElimination.lean) · [RegularZeros.Chains](Chains.lean) · [Khovanskii.Main](../../Khovanskii/Main.lean) · [Khovanskii.ModularCount](../../ModularCurvesEffective/Khovanskii/ModularCount.lean) · [RegularZeros.AlgebraicFunctions](AlgebraicFunctions.lean) · [PointCount.Main](../PointCount/Main.lean)
 
 ## Files here
 
@@ -63,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | PointCount | 1 | [RegularZeros/Chains](Chains.lean) → [PointCount/Main](../PointCount/Main.lean) |
 | ThetaConstantsClass | 1 | [RegularZeros/Main](Main.lean) → [ThetaConstantsClass/Main](../ThetaConstantsClass/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

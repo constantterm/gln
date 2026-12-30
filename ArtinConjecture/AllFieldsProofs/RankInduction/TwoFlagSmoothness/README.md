@@ -16,17 +16,45 @@ One exit from this directory is [Smooth](Smooth.lean), imported by [EveryField/R
 
 [TwoFlagSmoothness/Smooth](Smooth.lean) → [RankInduction/TwoFlags](../../../AllFields/EveryField/RankInduction/TwoFlags.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Smooth.lean](Smooth.lean#L31) at line 31
+## Statement of `out_f`
 
-~~~lean
-theorem smoothX_holds : SmoothXHead (O := O) (F := F) (n := n) := by
-~~~
+In this directory, [TwoFlagSmoothness.FrameMatrix](FrameMatrix.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L10) at line 10
+- $\lbrace i \thinspace k : \mathsf{Fin} \thinspace ( n + 1 ) \rbrace$
 
-~~~lean
-def exchangeIntervals (c m i : ℕ) : ℕ := if c ≤ i ∧ i ≤ c + m then i + m + 1 else if c + m + 1 ≤ i ∧ i ≤ c + 2 * m + 1 then i - m - 1 else i
-~~~
+The conclusion is
+
+$$
+\mathsf{Out} \thinspace \mathsf{false} \thinspace i \thinspace k \leftrightarrow i . 1 \lt k . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem out_f
+    {i k : Fin (n + 1)} :
+    Out false i k ↔ i.1 < k.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["FrameMatrix"]
+    m2["GroupIdentities"]
+    m3["ExchangedCondition"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[TwoFlagSmoothness.Defs](Defs.lean) · [TwoFlagSmoothness.FrameMatrix](FrameMatrix.lean) · [GaloisPoints.GroupIdentities](../../../AllFields/GaloisPoints/GroupIdentities.lean) · [TwoFlagSmoothness.ExchangedCondition](ExchangedCondition.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllFields | 1 | [TwoFlagSmoothness/Smooth](Smooth.lean) → [RankInduction/TwoFlags](../../../AllFields/EveryField/RankInduction/TwoFlags.lean) |
 | ExchangeRegularity | 1 | [TwoFlagSmoothness/Defs](Defs.lean) → [ExchangeRegularity/Local](../ExchangeRegularity/Local.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,54 @@ One exit from this directory is [BlockResidues](BlockResidues.lean), imported by
 
 [PairSizes/BlockResidues](BlockResidues.lean) → [Words/BlockRenaming](../../WittJets/ExactJets/Words/BlockRenaming.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BlockResidues.lean](BlockResidues.lean#L88) at line 88
+## Statement of `uniformOn_map_injOn`
 
-~~~lean
-theorem exists_chart {Z : σ → NameSampleSpace → ℤ} (l : ∀ α, Loc (Z α)) (hQ : ∀ b, 2 ≤ Q b)
-~~~
+In this directory, [PairSizes.Pair](Pair.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Shear.lean](Shear.lean#L80) at line 80
+- $\lbrace A : \mathsf{Set} \thinspace \alpha \rbrace$
 
-~~~lean
-theorem uniformResidues_shear {X Y : κ → IntVariableSeq} {W : τ → IntVariableSeq} {x y : ℕ → ℝ} {w : τ → ℕ → ℝ} {u : ℕ → ℕ}
-~~~
+- $( \mathsf{hA} : A . \mathsf{Finite} )$
+
+- $\lbrace f : \alpha \to \beta \rbrace$
+
+- $( \mathsf{hf} : \mathsf{Set} . \mathsf{InjOn} \thinspace f \thinspace A )$
+
+The conclusion is
+
+$$
+( \mathsf{uniformOn} \thinspace A ) . \mathsf{map} \thinspace f = \mathsf{uniformOn} \thinspace ( f \thinspace^{\prime \prime} \thinspace A )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem uniformOn_map_injOn
+    {A : Set α}
+    (hA : A.Finite)
+    {f : α → β}
+    (hf : Set.InjOn f A) :
+    (uniformOn A).map f = uniformOn (f '' A)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BoxLaw"]
+    m1["Pair"]
+    m2["Variables.Shear"]
+    m3["PairSizes.Shear"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ProductLaws.BoxLaw](../ProductLaws/BoxLaw.lean) · [PairSizes.Pair](Pair.lean) · [Variables.Shear](../Variables/Shear.lean) · [PairSizes.Shear](Shear.lean)
 
 ## Files here
 
@@ -55,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | WittJets | 3 | [PairSizes/BlockResidues](BlockResidues.lean) → [Words/BlockRenaming](../../WittJets/ExactJets/Words/BlockRenaming.lean) |
 | Variables | 2 | [PairSizes/BlockResidues](BlockResidues.lean) → [Variables/Sizes](../Variables/Sizes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

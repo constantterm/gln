@@ -16,17 +16,48 @@ One exit from this directory is [Part05](Part05.lean), imported by [ClassFieldTh
 
 [WittVectors/Part05](Part05.lean) → [FunctionFieldReciprocity/Conditional](../FunctionFieldReciprocity/Conditional.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part05.lean](Part05.lean#L20) at line 20
+## Statement of `coeff_esymmSeries`
 
-~~~lean
-theorem wittVector_lemma_five_holds : W5 := by
-~~~
+In this directory, [WittVectors.PowerSumCongruence](PowerSumCongruence.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L13) at line 13
+- $( A : \mathsf{Multiset} \thinspace R )$
 
-~~~lean
-theorem hMu_holds : HMu := productFormula_mu_implication_holds wittVector_lemma_seven_holds
-~~~
+- $( i : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\mathsf{coeff} \thinspace i \thinspace ( \mathsf{EsymmSeries} \thinspace A ) = A . \mathsf{esymm} \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coeff_esymmSeries
+    (A : Multiset R)
+    (i : ℕ) :
+    coeff i (EsymmSeries A) = A.esymm i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PowerSumCongruence"]
+    m1["Part04"]
+    m2["Part06"]
+    m3["Conditional"]
+    m0 --> m1
+    m0 --> m2
+    m1 --> m3
+```
+
+[WittVectors.PowerSumCongruence](PowerSumCongruence.lean) · [WittVectors.Part04](Part04.lean) · [WittVectors.Part06](Part06.lean) · [FunctionFieldReciprocity.Conditional](../FunctionFieldReciprocity/Conditional.lean)
 
 ## Files here
 
@@ -73,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FunctionFieldReciprocity | 6 | [WittVectors/Part02](Part02.lean) → [FunctionFieldReciprocity/Conditional](../FunctionFieldReciprocity/Conditional.lean) |
 | LFunctions | 2 | [WittVectors/Main](Main.lean) → [LocalGammaFactor/Main](../../LFunctions/LocalGammaFactor/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

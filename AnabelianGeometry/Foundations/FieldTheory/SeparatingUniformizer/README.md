@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Curves/ConstantR
 
 [SeparatingUniformizer/Main](Main.lean) → [ConstantReduction/SeparatingElement](../../Curves/ConstantReduction/SeparatingElement.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `mem_frobeniusPowerSubfield`
 
-~~~lean
-theorem uniformiserSeparating_holds : PadicSections.G.LocalCurveModels.UniformiserSeparating := by
-~~~
+In this directory, [SeparatingUniformizer.PowerSubfield](PowerSubfield.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Transcendental.lean](Transcendental.lean#L31) at line 31
+- $\lbrace a : F \rbrace$
 
-~~~lean
-theorem transcendental_of_isUnif₂ (hF : IsFunField κ F) (w : HPlace κ F) {t : F} (ht : IsUnif w t) :
-~~~
+Here $\mathbf{N1}$ denotes `FrobeniusPowerSubfield`.
+
+The conclusion is
+
+$$
+a \in \mathbf{N1} \thinspace F \thinspace l \leftrightarrow \exists b : F , b^{l} = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_frobeniusPowerSubfield
+    {a : F} :
+    a ∈ FrobeniusPowerSubfield F l ↔ ∃ b : F, b ^ l = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PowerSubfield"]
+    m1["Main"]
+    m2["AdjoinTop"]
+    m3["SeparatingElement"]
+    m0 --> m1
+    m0 --> m2
+    m1 --> m3
+```
+
+[SeparatingUniformizer.PowerSubfield](PowerSubfield.lean) · [SeparatingUniformizer.Main](Main.lean) · [SeparatingUniformizer.AdjoinTop](AdjoinTop.lean) · [ConstantReduction.SeparatingElement](../../Curves/ConstantReduction/SeparatingElement.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Curves | 3 | [SeparatingUniformizer/Main](Main.lean) → [ConstantFieldExtension/SeparatingElement](../../Curves/ConstantFieldExtension/SeparatingElement.lean) |
 | RigidGeometry | 1 | [SeparatingUniformizer/Main](Main.lean) → [LocalDivisibility/Main](../../RigidGeometry/LocalDivisibility/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

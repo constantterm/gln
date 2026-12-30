@@ -16,17 +16,49 @@ One exit from this directory is [NoPersistentClass](NoPersistentClass.lean), imp
 
 [Nonpersistence/NoPersistentClass](NoPersistentClass.lean) → [AbsoluteGrothendieckConjecture/LocalTheoremGenusZero](../../LocalTheoremGenusZero.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [NoPersistentClass.lean](NoPersistentClass.lean#L49) at line 49
+## Statement of `point_beta_neg_atEveryPrime`
 
-~~~lean
-theorem noConstantClassOfStep_holds_atEveryPrime : NoConstantClassOfStepAtEveryPrime p := fun H hS => Top.familyContainsLevel_of_multiplicityDrops_atEveryPrime H.2.2.2.2.2.2.2.2.2.1 (multiplicityDropsOf…
-~~~
+In this directory, [Nonpersistence.EigensectionMultiplication](EigensectionMultiplication.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EigensectionMultiplication.lean](EigensectionMultiplication.lean#L40) at line 40
+- $( a : M . B )$
 
-~~~lean
-theorem finrank_JK_le_finrank_JK_add_atEveryPrime (hF : FunAuxiliaryStatement p) (hC : ClassesOfPointAtEveryPrime p) (k : ℕ) (x : z.G.CC) (a : M.B) :
-~~~
+The conclusion is
+
+$$
+z . \beta \thinspace ( - a ) = - z . \beta \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem point_beta_neg_atEveryPrime
+    (a : M.B) :
+    z.β (-a) = -z.β a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Constant<br/>Classes.Nonpersistence.EigensectionMultiplication"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>ConstantClasses.Nonpersistence.EigensectionMultiplication"]
+    m3["ConstantClassStatements"]
+    m4["MultiplicityDrop"]
+    m5["CoordinatesAtZero"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[GenusZero.Statements](../../GenusZero/Statements.lean) · [Nonpersistence.EigensectionMultiplication](EigensectionMultiplication.lean) · [Nonpersistence.EigensectionMultiplication](../../../../AbsoluteGrothendieckConjecture/ConstantClasses/Nonpersistence/EigensectionMultiplication.lean) · [Nonpersistence.ConstantClassStatements](ConstantClassStatements.lean) · [Nonpersistence.MultiplicityDrop](MultiplicityDrop.lean) · [ClassesOfZeros.CoordinatesAtZero](../../TowerBranchPoint/ClassesOfZeros/CoordinatesAtZero.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CompleteCurvesLocalTheorem | 1 | [Nonpersistence/NoPersistentClass](NoPersistentClass.lean) → [ConstantClasses/Notation](../../CompleteCurvesLocalTheorem/FreeCover/ConstantClasses/Notation.lean) |
 | LocalTheoremGenusZero.lean | 1 | [Nonpersistence/NoPersistentClass](NoPersistentClass.lean) → [AbsoluteGrothendieckConjecture/LocalTheoremGenusZero](../../LocalTheoremGenusZero.lean) |
 | TowerBranchPoint | 1 | [Nonpersistence/EigensectionMultiplication](EigensectionMultiplication.lean) → [ClassesOfZeros/CoordinatesAtZero](../../TowerBranchPoint/ClassesOfZeros/CoordinatesAtZero.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

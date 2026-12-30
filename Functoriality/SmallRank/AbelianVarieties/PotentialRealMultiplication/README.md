@@ -16,17 +16,47 @@ One exit from this directory is [HomomorphismOrigin](HomomorphismOrigin.lean), i
 
 [PotentialRealMultiplication/HomomorphismOrigin](HomomorphismOrigin.lean) → [CMFields/FromVanishingTheorem](../../Assembly/CMFields/FromVanishingTheorem.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HomomorphismOrigin.lean](HomomorphismOrigin.lean#L677) at line 677
+## Statement of `ezm`
 
-~~~lean
-theorem surfLOfVan (v : MiddleDegreeVanishing.Van) : PotentialRMSurfaceLFunction := by
-~~~
+In this directory, [PotentialRealMultiplication.RealCoefficients](RealCoefficients.lean#L136) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SurfaceModularity.lean](SurfaceModularity.lean#L80) at line 80
+- $( a \thinspace b : G )$
 
-~~~lean
-theorem surfOf : SurfOf := fun hD hI hO hP hS hU A _ hPr ⟨u, b, hb, hu1, hu2, hun⟩ => by
-~~~
+The conclusion is
+
+$$
+\mathsf{ez} \thinspace l \thinspace ( a \cdot b ) = \mathsf{ez} \thinspace l \thinspace a \cdot \mathsf{ez} \thinspace l \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ezm
+    (a b : G) :
+    ez l (a * b) = ez l a * ez l b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["RealCoefficients"]
+    m2["Chebotarev"]
+    m3["SolubleExtension"]
+    m4["HomomorphismOrigin"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PotentialRealMultiplication.Statements](Statements.lean) · [PotentialRealMultiplication.RealCoefficients](RealCoefficients.lean) · [Reciprocity.Chebotarev](../../ClassFieldTheory/Reciprocity/Chebotarev.lean) · [LocalGlobalCompatibility.SolubleExtension](../../EllipticCurves/LocalGlobalCompatibility/SolubleExtension.lean) · [PotentialRealMultiplication.HomomorphismOrigin](HomomorphismOrigin.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [PotentialRealMultiplication/HomomorphismOrigin](HomomorphismOrigin.lean) → [CMFields/FromVanishingTheorem](../../Assembly/CMFields/FromVanishingTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

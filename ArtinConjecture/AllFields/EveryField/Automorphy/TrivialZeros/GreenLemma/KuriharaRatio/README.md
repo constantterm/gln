@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [TrivialZeros/Gre
 
 [KuriharaRatio/Main](Main.lean) → [GreenLemma/KuriharaRatio](../KuriharaRatio.lean) → … 9 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L42) at line 42
+## Statement of `IsResiduallyTrivial₂.der_add`
 
-~~~lean
-theorem der_eq (hY : ∀ g ∈ inertiaOff D.K.G T.set, Y g = 1) (J : 𝕆 B →+* X) {e ℓ e' w} (eig : Eig ((Y (frob τ.q.1)).map (J.comp (algebraMap B _))) e ℓ) (gr : IsGreen ρ T τ.q.1 f c e' w)
-~~~
+In this directory, [KuriharaRatio.Derivatives](Derivatives.lean#L64) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Point.lean](Point.lean#L131) at line 131
+- $( a \thinspace b )$
 
-~~~lean
-theorem unit_lam (fit : τ.Fits (E := N.E) (a.tw τ.T χ) x.pt a.α) :
-~~~
+The conclusion is
+
+$$
+\mathsf{der} \thinspace \xi \thinspace \psi \thinspace ( a + b ) = \mathsf{der} \thinspace \xi \thinspace \psi \thinspace a + \mathsf{der} \thinspace \xi \thinspace \psi \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsResiduallyTrivial₂.der_add
+    (a b) :
+    der ξ ψ (a + b) = der ξ ψ a + der ξ ψ b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["Derivatives"]
+    m2["Vanishing"]
+    m3["EulerNormRelation"]
+    m4["Main"]
+    m5["Point"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../../../../ForMathlib/Compatibility/MemLp.lean) · [KuriharaRatio.Derivatives](Derivatives.lean) · [GenericTwists.Vanishing](../../GenericTwists/Vanishing.lean) · [ProductFormula.EulerNormRelation](../../ProductFormula/EulerNormRelation.lean) · [KuriharaRatio.Main](Main.lean) · [KuriharaRatio.Point](Point.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | KuriharaRatio.lean | 2 | [KuriharaRatio/Main](Main.lean) → [GreenLemma/KuriharaRatio](../KuriharaRatio.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

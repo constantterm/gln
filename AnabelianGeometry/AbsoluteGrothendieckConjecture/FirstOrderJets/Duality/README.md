@@ -16,17 +16,52 @@ One exit from this directory is [ContinuousPrescribedDifferences](ContinuousPres
 
 [Duality/ContinuousPrescribedDifferences](ContinuousPrescribedDifferences.lean) → [SurfaceGroups/FreeGroup](../../InnerNilpotentPart/SurfaceGroups/FreeGroup.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ContinuousPrescribedDifferences.lean](ContinuousPrescribedDifferences.lean#L44) at line 44
+## Statement of `exists_inverseDifference_eq_on_basis`
 
-~~~lean
-theorem continuousPrescribedDifferences_holds : PrescribedDifferencesExist p := by
-~~~
+In this directory, [Duality.CupProduct](CupProduct.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L23) at line 23
+- $( \mathsf{hW} : \mathbf{N1} \thinspace p \thinspace T \thinspace W )$
 
-~~~lean
-theorem nilpotentPartMapsToPrincipal_of_cupProductPerfect (hCR : PrescribedDifferencesExist p) (hN : RelatorCupProductPerfect) (hZ : JetSpacesBasicFacts p) (hC : CuspProperties p) (hF : PolyDifferenceFi…
-~~~
+- $( a : \mathsf{Fin} \thinspace R \to W )$
+
+Here $\mathbf{N1}$ denotes `IsStableFunctionSpace`, $\mathbf{N2}$ denotes `DifferencesInSpace`, $\mathbf{N3}$ denotes `inverseDifference`.
+
+The conclusion is
+
+$$
+\exists f \in \mathbf{N2} \thinspace p \thinspace W , \forall r , \mathbf{N3} \thinspace f \thinspace ( s \thinspace r ) = a \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_inverseDifference_eq_on_basis
+    (hW : IsStableFunctionSpace p T W)
+    (a : Fin R → W) :
+    ∃ f ∈ DifferencesInSpace p W, ∀ r, inverseDifference f (s r) = a r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DualityStatements"]
+    m1["CupProduct"]
+    m2["ExtensionByZero"]
+    m3["Differences"]
+    m4["LeibnizRule"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FirstOrderJets.DualityStatements](../DualityStatements.lean) · [Duality.CupProduct](CupProduct.lean) · [Assembly.ExtensionByZero](../../SenOperatorOnFunctions/Assembly/ExtensionByZero.lean) · [PolynomialFunctions.Differences](../../SenOperatorOnFunctions/PolynomialFunctions/Differences.lean) · [Duality.LeibnizRule](LeibnizRule.lean)
 
 ## Files here
 
@@ -61,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | InnerNilpotentPart | 3 | [Duality/ContinuousPrescribedDifferences](ContinuousPrescribedDifferences.lean) → [DerivativeBasics/FreeGroupCocycles](../../InnerNilpotentPart/DerivativeBasics/FreeGroupCocycles.lean) |
 | CrossedHomomorphisms | 1 | [Duality/ContinuousPrescribedDifferences](ContinuousPrescribedDifferences.lean) → [CrossedHomomorphisms/Main](../CrossedHomomorphisms/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [RankTwo/Points/T
 
 [Skew/Main](Main.lean) → [Points/TypicalPrime](../TypicalPrime.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L97) at line 97
+## Statement of `nearlyConstant_samp_kernel_iff`
 
-~~~lean
-theorem typical_isSkew {Θ : Integers.Theta L} (Q : Square Θ) [Q.Crossings] [Q.Taylor] [Q.HasMembers Y] (same : ∀ p, Θ.primes.div p = W.primes.div p) :
-~~~
+In this directory, [Skew.MaximumPrinciple](MaximumPrinciple.lean#L101) gives the following theorem. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L12) at line 12
+The conclusion is
 
-~~~lean
-def _root_.RankTwoForms.Component.Grids.Still {w : Weight P} (G : Grids K w) (A : P → K.Sub Unit) (Θ δ : ℝ) : Prop :=
-~~~
+$$
+G . \mathsf{Still} \thinspace ( \mathsf{sampledSystem}_{2} \thinspace \top \thinspace A ) . \mathsf{kernel} \thinspace \Theta \thinspace \delta \leftrightarrow G . \mathsf{Still} \thinspace A \thinspace \Theta \thinspace \delta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nearlyConstant_samp_kernel_iff :
+    G.Still (sampledSystem₂ ⊤ A).kernel Θ δ ↔ G.Still A Θ δ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["MaximumPrinciple"]
+    m2["RowMaximumPrinciple"]
+    m3["Main"]
+    m4["ProportionComparison"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Skew.Defs](Defs.lean) · [Skew.MaximumPrinciple](MaximumPrinciple.lean) · [Skew.RowMaximumPrinciple](RowMaximumPrinciple.lean) · [Skew.Main](Main.lean) · [Exact.ProportionComparison](../../Heights/Frames/Exact/ProportionComparison.lean)
 
 ## Files here
 
@@ -68,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MainComponent | 3 | [Skew/Irreducible](Irreducible.lean) → [Frames/FarSurface](../../MainComponent/Frames/FarSurface.lean) |
 | Ruled | 1 | [Skew/Main](Main.lean) → [Ruled/Main](../Ruled/Main.lean) |
 | Separation | 1 | [Skew/GenericFibres](GenericFibres.lean) → [Separation/MeanKernelRank](../Separation/MeanKernelRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

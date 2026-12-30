@@ -16,17 +16,49 @@ One exit from this directory is [UnitsLargeSets](UnitsLargeSets.lean), imported 
 
 [Ultralimit/UnitsLargeSets](UnitsLargeSets.lean) → [Vectors/GaussListTranslation](../../Crossing/Vectors/GaussListTranslation.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UnitsLargeSets.lean](UnitsLargeSets.lean#L189) at line 189
+## Statement of `Tends.exists_le`
 
-~~~lean
-theorem exists_unit {A : Type} [Finite A] {D : A → Divisor n} {a : A → I → X → Bop K} (h : ∀ j, a j ∈ Z.regular (D j))
-~~~
+In this directory, [Ultralimit.BoundedMaps](BoundedMaps.lean#L146) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeightLimits.lean](WeightLimits.lean#L203) at line 203
+- $( h : \mathsf{Tends} \thinspace V \thinspace a \thinspace b )$
 
-~~~lean
-theorem deep_read (D E F) {t} (l : t < -Z.cross v w D) : ∀ᶠ i in 𝒰, Deep t ((Z.level i).read w F ((Z.level i).sec v D E).fn) := by
-~~~
+The conclusion is
+
+$$
+\exists t , b . \mathsf{act} \thinspace ( \mathsf{ball} \thinspace 0 ) \le \mathsf{ball} \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Tends.exists_le
+    (h : Tends V a b) :
+    ∃ t, b.act (ball 0) ≤ ball t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Extension"]
+    m1["BoundedMaps"]
+    m2["Adic.BoundedOperators"]
+    m3["Representatives"]
+    m4["Ultralimit.<br/>BoundedOperators"]
+    m5["Jets"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ValuedLimits.Extension](../../../RankTwo/Foundations/ValuedLimits/Extension.lean) · [Ultralimit.BoundedMaps](BoundedMaps.lean) · [Adic.BoundedOperators](../../../SteinbergRankThree/Adic/BoundedOperators.lean) · [ValuedLimits.Representatives](../../../RankTwo/Foundations/ValuedLimits/Representatives.lean) · [Ultralimit.BoundedOperators](BoundedOperators.lean) · [Ultralimit.Jets](Jets.lean)
 
 ## Files here
 
@@ -98,5 +130,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Restriction | 6 | [Ultralimit/Main](Main.lean) → [Restriction/Main](../Restriction/Main.lean) |
 | DiscFractions | 4 | [Ultralimit/WeightLimits](WeightLimits.lean) → [DiscFractions/DiagonalSchwarz](../DiscFractions/DiagonalSchwarz.lean) |
 | BumpFunctions | 3 | [Ultralimit/SequenceSections](SequenceSections.lean) → [BumpFunctions/Main](../BumpFunctions/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

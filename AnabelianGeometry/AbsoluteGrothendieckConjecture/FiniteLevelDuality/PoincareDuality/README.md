@@ -16,17 +16,47 @@ One exit from this directory is [UnitriangularCharacters](UnitriangularCharacter
 
 [PoincareDuality/UnitriangularCharacters](UnitriangularCharacters.lean) → [FiniteLevelDuality/Main](../Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UnitriangularCharacters.lean](UnitriangularCharacters.lean#L169) at line 169
+## Statement of `aug_bar`
 
-~~~lean
-theorem universalCrossedHomAugmentation_holds : universalCrossedHomAugmentation p := by
-~~~
+In this directory, [PoincareDuality.UnitriangularCharacters](UnitriangularCharacters.lean#L127) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L98) at line 98
+- $( g : \Phi )$
 
-~~~lean
-theorem finiteLevelPoincareDuality_holds : FiniteLevelPoincareDuality p :=
-~~~
+The conclusion is
+
+$$
+\mathsf{aug} \thinspace p \thinspace U \thinspace ( \mathsf{bar} \thinspace p \thinspace U \thinspace g ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem aug_bar
+    (g : Φ) :
+    aug p U (bar p U g) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UniversalCrossed<br/>Homomorphisms"]
+    m1["UnitriangularCharacters"]
+    m2["PoincareDuality.Main"]
+    m3["FiniteLevelDuality.Main"]
+    m4["Basic"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[PoincareDuality.UniversalCrossedHomomorphisms](UniversalCrossedHomomorphisms.lean) · [PoincareDuality.UnitriangularCharacters](UnitriangularCharacters.lean) · [PoincareDuality.Main](Main.lean) · [FiniteLevelDuality.Main](../Main.lean) · [GenusOneRelation.Basic](../GenusOneRelation/Basic.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenusOneRelation | 3 | [PoincareDuality/FiniteLevel](FiniteLevel.lean) → [GenusOneRelation/Basic](../GenusOneRelation/Basic.lean) |
 | Main.lean | 2 | [PoincareDuality/Main](Main.lean) → [FiniteLevelDuality/Main](../Main.lean) |
 | WeightMultiplicities | 1 | [PoincareDuality/UniversalCrossedHomomorphisms](UniversalCrossedHomomorphisms.lean) → [Assembly/FreeGroupCharacters](../../WeightMultiplicities/Assembly/FreeGroupCharacters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

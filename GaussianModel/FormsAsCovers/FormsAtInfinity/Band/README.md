@@ -16,17 +16,45 @@ One exit from this directory is [BoundedAngleCut](BoundedAngleCut.lean), importe
 
 [Band/BoundedAngleCut](BoundedAngleCut.lean) → [Layers/DeepPartSieve](../CuspFormClass/Layers/DeepPartSieve.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BoundedAngleCut.lean](BoundedAngleCut.lean#L55) at line 55
+## Statement of `onto_iff`
 
-~~~lean
-theorem cuts_of_between (h : x • 𝔸.h + z.g ∈ A.nef) (h' : x • 𝔸.h - z.g ∈ A.nef) (m : IsMild σ) (p : 0 ≤ c) (le : ∀ M, ‖M‖ ≤ c * σ.mass M)
-~~~
+In this directory, [Band.ExcessMass](ExcessMass.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TateHerbrandQuotient.lean](TateHerbrandQuotient.lean#L156) at line 156
+- $( t : \mathsf{IsTri} \thinspace u \thinspace v )$
 
-~~~lean
-theorem halves_of_ample [Module ℝ G] (A : Ample 𝔸) (m : IsMild σ) (p : 0 ≤ c) (cmp : ∀ M, σ.mass M ≤ c * ‖M‖ ∧ ‖M‖ ≤ c * σ.mass M)
-~~~
+The conclusion is
+
+$$
+\mathsf{Onto} \thinspace \sigma \thinspace b \thinspace c \thinspace u \leftrightarrow \mathsf{excess} \thinspace \sigma \thinspace b \thinspace C \le c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem onto_iff
+    (t : IsTri u v) :
+    Onto σ b c u ↔ excess σ b C ≤ c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Mass"]
+    m1["ExcessMass"]
+    m2["Gluing"]
+    m3["DoubleDivisorLifts"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Stability.Mass](../../../Ramanujan/Stability/Mass.lean) · [Band.ExcessMass](ExcessMass.lean) · [Complexes.Gluing](../../SheafTests/Complexes/Gluing.lean) · [Band.DoubleDivisorLifts](DoubleDivisorLifts.lean)
 
 ## Files here
 
@@ -57,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | CuspFormClass | 2 | [Band/BoundedAngleCut](BoundedAngleCut.lean) → [Layers/DeepPartSieve](../CuspFormClass/Layers/DeepPartSieve.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

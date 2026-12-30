@@ -16,17 +16,61 @@ One exit from this directory is [EveryPlace](EveryPlace.lean), imported by [Gene
 
 [TemperedEverywhere/EveryPlace](EveryPlace.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EveryPlace.lean](EveryPlace.lean#L10) at line 10
+## Statement of `par`
 
-~~~lean
-theorem main : AdelicAnalysis.AdelesLocallyCompact → TemperedEverywhere.FlatTypesOfWeakProducts → TemperedEverywhere.St_core → TemperedEverywhere.St_ev := by
-~~~
+In this directory, [TemperedEverywhere.Conclusions](Conclusions.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IwahoriVectors/Main.lean](IwahoriVectors/Main.lean#L13) at line 13
+- $\lbrace k : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → IwahoriForms.St_res → ClassAdmissibility.ClassRightTranslate → ClassAdmissibility.ClassInnerProductProperties → L…
-~~~
+- $[ \mathsf{Field} \thinspace k ]$
+
+- $[ \mathsf{NumberField} \thinspace k ]$
+
+- $( f : \mathsf{Form} \thinspace k )$
+
+- $( h : \mathsf{Eigen} \thinspace f )$
+
+The conclusion is
+
+$$
+\exists S \thinspace a , \mathsf{Par} \thinspace f \thinspace S \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem par
+    {k : Type}
+    [Field k]
+    [NumberField k]
+    (f : Form k)
+    (h : Eigen f) :
+    ∃ S a, Par f S a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProductsOverExtensions"]
+    m1["Conclusions"]
+    m2["SaturatedPlace<br/>Sets.Statement"]
+    m3["TemperedEverywhere.<br/>Statement"]
+    m4["UnitarySums"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ProductsFromTransfers.ProductsOverExtensions](../../ProductsFromTransfers/ProductsOverExtensions.lean) · [TemperedEverywhere.Conclusions](Conclusions.lean) · [SaturatedPlaceSets.Statement](../../SaturatedPlaceSets/Statement.lean) · [TemperedEverywhere.Statement](../../TemperedEverywhere/Statement.lean) · [TemperedEverywhere.UnitarySums](UnitarySums.lean) · [BoundedCoefficients.Main](../BoundedCoefficients/Main.lean)
 
 ## Subdirectories
 
@@ -73,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TemperedCorollaries | 2 | [TemperedEverywhere/Conclusions](Conclusions.lean) → [TemperedCorollaries/ClassicalForms](../TemperedCorollaries/ClassicalForms.lean) |
 | BoundedCoefficients | 1 | [TemperedEverywhere/Conclusions](Conclusions.lean) → [BoundedCoefficients/Main](../BoundedCoefficients/Main.lean) |
 | GammaPoleCount | 1 | [TemperedEverywhere/Conclusions](Conclusions.lean) → [GammaPoleCount/ArchimedeanComposition](../GammaPoleCount/ArchimedeanComposition.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

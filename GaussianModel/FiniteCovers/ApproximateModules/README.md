@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Shadows/SmallSub
 
 [ApproximateModules/Main](Main.lean) → [SmallSubspaces/HiddenFlag](../Shadows/SmallSubspaces/HiddenFlag.lean) → … 14 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L61) at line 61
+## Statement of `on_mono`
 
-~~~lean
-theorem exchangeable_shadow (j : SitedFieldEmbedding K F) {ρ : RankOneConstantFlag F} (s : IsState (P.sites {0}) ρ) (bd : ρ.LawSupportedIn (Icc a b)) (a0 : 0 < a) {l : ℕ} (l0 : 0 < l) :
-~~~
+In this directory, [ApproximateModules.SumsAndIntersections](SumsAndIntersections.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SmallHeight.lean](SmallHeight.lean#L10) at line 10
+- $( l : A \le Z )$
 
-~~~lean
-theorem closed_small (s : (Neutral : Class L).HasSwaps) {Ω : SubField L} (const : (Neutral : Class L) ≤ Ω.toClass) (cl : IsClosure Ω Ω)
-~~~
+The conclusion is
+
+$$
+\mathsf{on} \thinspace E^{\prime} \thinspace E \thinspace A \le \mathsf{on} \thinspace E^{\prime} \thinspace E \thinspace Z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem on_mono
+    (l : A ≤ Z) :
+    on E' E A ≤ on E' E Z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LimitModule"]
+    m1["SumsAndIntersections"]
+    m2["SpectralTheorem"]
+    m3["EigenvalueBound"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ApproximateModules.LimitModule](LimitModule.lean) · [ApproximateModules.SumsAndIntersections](SumsAndIntersections.lean) · [ApproximateModules.SpectralTheorem](SpectralTheorem.lean) · [ApproximateModules.EigenvalueBound](EigenvalueBound.lean)
 
 ## Subdirectories
 
@@ -72,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Shadows | 2 | [ApproximateModules/Main](Main.lean) → [SmallSubspaces/HiddenFlag](../Shadows/SmallSubspaces/HiddenFlag.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [FundamentalGroup
 
 [LiftingChoices/Main](Main.lean) → [InvariantCharacters/Part03](../../FundamentalGroups/InvariantCharacters/Part03.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L34) at line 34
+## Statement of `degHom_eq_hDiv_deg`
 
-~~~lean
-theorem lifting_of_choices_of_norm_of_jacobian (hRU : Api_RedUnit5G.{0}) (hK : ResidueFieldLiftingChoices) (hL : LiftingChoicesFromResidueData)
-~~~
+In this directory, [LiftingChoices.LiftedPlaces](LiftedPlaces.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LiftedChoices.lean](LiftedChoices.lean#L13) at line 13
+- $( D : \mathsf{HDiv} \thinspace k \thinspace F )$
 
-~~~lean
-theorem lifts_of_residueField_choices : LiftingChoicesFromResidueData := by
-~~~
+The conclusion is
+
+$$
+\mathsf{degHom} \thinspace k \thinspace F \thinspace D = \mathsf{HDiv} . \mathsf{deg} \thinspace D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem degHom_eq_hDiv_deg
+    (D : HDiv k F) :
+    degHom k F D = HDiv.deg D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["LiftedPlaces"]
+    m2["BasicProperties"]
+    m3["ClassRepresentation"]
+    m4["RiemannRochLift"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LiftingChoices.Defs](Defs.lean) · [LiftingChoices.LiftedPlaces](LiftedPlaces.lean) · [Curves.BasicProperties](../../CurvesGoodReduction/Curves/BasicProperties.lean) · [KernelOfReduction.ClassRepresentation](../KernelOfReduction/ClassRepresentation.lean) · [LiftingChoices.RiemannRochLift](RiemannRochLift.lean)
 
 ## Files here
 
@@ -75,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PicardReduction | 3 | [LiftingChoices/LiftedChoices](LiftedChoices.lean) → [PicardReduction/LiftingClasses](../PicardReduction/LiftingClasses.lean) |
 | FundamentalGroups | 2 | [LiftingChoices/Main](Main.lean) → [InvariantCharacters/Part03](../../FundamentalGroups/InvariantCharacters/Part03.lean) |
 | CharTwoGenus | 1 | [LiftingChoices/DimensionBounds](DimensionBounds.lean) → [CharTwoGenus/Main](../CharTwoGenus/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

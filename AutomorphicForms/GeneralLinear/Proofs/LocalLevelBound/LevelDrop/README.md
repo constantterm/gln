@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [LevelDrop/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L39) at line 39
+## Statement of `TB_E1_eq_of_symm`
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → NumberFieldPlaces.St_q1 → SymmetricFunctions.LocalIwasawaDecomposition₃ → GodementJacquet.AdicCompletionProperMeasure → GodementJacquet.St_lcF2 → GodementJacquet.S…
-~~~
+In this directory, [LevelDrop.Main](Main.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RowIndicator.lean](RowIndicator.lean#L81) at line 81
+- $( A : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace ( m + 1 ) ) \thinspace ( \mathsf{Fin} \thinspace ( m + 1 ) ) \thinspace ( v . \mathsf{adicCompletion} \thinspace k ) )$
 
-~~~lean
-theorem eK_mul_ir_zero_eq_zero (Bs : AdeleComponentProperties k) (ht1 : ‖t‖ < 1) (f : GL (Fin (m + 1)) (v.adicCompletion k) → ℂ) (x : Mx (m + 1) (v.adicCompletion k)) : eK f x * ir t 0 x = 0 := by
-~~~
+The conclusion is
+
+$$
+\mathsf{RightMulMatrix}_{2} \thinspace A \thinspace \mathsf{E1} = \mathsf{of} . \mathsf{symm} \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem TB_E1_eq_of_symm
+    (A : Matrix (Fin (m + 1)) (Fin (m + 1)) (v.adicCompletion k)) :
+    RightMulMatrix₂ A E1 = of.symm A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RowIndicator"]
+    m1["Main"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[LevelDrop.RowIndicator](RowIndicator.lean) · [LevelDrop.Main](Main.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean)
 
 ## Files here
 
@@ -58,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 1 | [LevelDrop/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

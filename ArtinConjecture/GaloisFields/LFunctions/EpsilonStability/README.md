@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [EpsilonStability/Main](Main.lean) → [ConductorBounds/StepBound](../../../SolubleLayers/AutomorphicForms/ConductorBounds/StepBound.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L22) at line 22
+## Statement of `conductor_unramified_eq_zero`
 
-~~~lean
-theorem ArtinGalois.ConditionalReductions.nSt_holds : ArtinGalois.ConditionalReductions.NSt := ArtinGaloisProofs.e_st.nSt_of_finSub
-~~~
+In this directory, [EpsilonStability.Irreducible](Irreducible.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DeligneHenniart.lean](DeligneHenniart.lean#L10) at line 10
+- $( x : \mathsf{Pt} )$
 
-~~~lean
-theorem st_of (hFC : ArtinGalois.WeilRepBoundedConductorFiniteness.FinCond) (hCs : WeilDeligneDictionary.Conductors) : ArtinGalois.LocalGlobalCompatibilityInputs.DeligneHenniartStability := by
-~~~
+- $( z : \mathbb{C} )$
+
+The conclusion is
+
+$$
+\mathsf{cond} \thinspace x \thinspace ( E . \mathsf{om} \thinspace x \thinspace z ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conductor_unramified_eq_zero
+    (x : Pt)
+    (z : ℂ) :
+    cond x (E.om x z) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EpsilonStability"]
+    m1["Irreducible"]
+    m2["Sums"]
+    m3["UnramifiedTwist"]
+    m4["DeligneConstants"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[HeckeCharacters.EpsilonStability](../../../../Functoriality/SmallRank/LFunctions/HeckeCharacters/EpsilonStability.lean) · [EpsilonStability.Irreducible](Irreducible.lean) · [EpsilonStability.Sums](Sums.lean) · [EpsilonStability.UnramifiedTwist](UnramifiedTwist.lean) · [LocalFactors.DeligneConstants](../../../../Reciprocity/LocalLanglands/LocalFactors/DeligneConstants.lean)
 
 ## Files here
 
@@ -69,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LocalFields | 1 | [EpsilonStability/DeligneHenniart](DeligneHenniart.lean) → [WeilDeligneConductors/UnramifiedTwists](../../LocalFields/WeilDeligneConductors/UnramifiedTwists.lean) |
 | SolubleLayers | 1 | [EpsilonStability/Main](Main.lean) → [ConductorBounds/StepBound](../../../SolubleLayers/AutomorphicForms/ConductorBounds/StepBound.lean) |
 | VerticalStripBounds | 1 | [EpsilonStability/Main](Main.lean) → [VerticalStripBounds/RamifiedPlacesConclusion](../VerticalStripBounds/RamifiedPlacesConclusion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [InertHeckeOperators](InertHeckeOperators.lean),
 
 [UnitaryBaseChange/InertHeckeOperators](InertHeckeOperators.lean) → [UnitaryAscent/SphericalLine](../UnitaryAscent/SphericalLine.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InertHeckeOperators.lean](InertHeckeOperators.lean#L360) at line 360
+## Statement of `mem_fixedVectors_iff₄`
 
-~~~lean
-theorem prI_nrmT (Z : Fr E n 𝔅) (x : FiniteAdelicUnits₃ E 𝔅) : Z.prI hv (twistedNorm₂ x) = twistedNorm₂ (Z.prI hv x) := by
-~~~
+In this directory, [UnitaryBaseChange.InertHeckeOperators](InertHeckeOperators.lean#L131) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L5) at line 5
+- $\lbrace y : \rho . Y \rbrace$
 
-~~~lean
-theorem main (smo : BaseChangeAndInduction.UnitaryIsobaricStrongMultiplicityOne) (gl : BaseChangeAndInduction.Glob) (ms : RankinSelbergTheory.ArchimedeanComponentProperty) (h2 : RankinSelbergTheory.H2) …
-~~~
+The conclusion is
+
+$$
+y \in \mathsf{fx} \thinspace \rho \thinspace J \leftrightarrow \forall j \in J , \rho . \pi \thinspace j \thinspace y = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_fixedVectors_iff₄
+    {y : ρ.Y} :
+    y ∈ fx ρ J ↔ ∀ j ∈ J, ρ.π j y = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalMatching"]
+    m1["InertHeckeOperators"]
+    m2["LiftStatements"]
+    m3["AscentDescent"]
+    m4["InertSemigroup"]
+    m5["SphericalLine"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[UnitaryBaseChange.LocalMatching](LocalMatching.lean) · [UnitaryBaseChange.InertHeckeOperators](InertHeckeOperators.lean) · [UnitaryLift.LiftStatements](../../AutomorphicForms/UnitaryLift/LiftStatements.lean) · [UnitaryBaseChange.AscentDescent](AscentDescent.lean) · [UnitaryBaseChange.InertSemigroup](InertSemigroup.lean) · [UnitaryAscent.SphericalLine](../UnitaryAscent/SphericalLine.lean)
 
 ## Files here
 
@@ -69,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reciprocity | 11 | [UnitaryBaseChange/Statement](Statement.lean) → [Twists/BoundedDenominators](../../../../Reciprocity/FontaineMazur/Automorphy/Galois/Twists/BoundedDenominators.lean) |
 | Assembly | 6 | [UnitaryBaseChange/Main](Main.lean) → [TensorProduct/FromCohomology](../../Assembly/TensorProduct/FromCohomology.lean) |
 | HeckeAlgebras | 6 | [UnitaryBaseChange/InertHeckeOperators](InertHeckeOperators.lean) → [SphericalOperators/SphericalVectors](../../HeckeAlgebras/SphericalOperators/SphericalVectors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

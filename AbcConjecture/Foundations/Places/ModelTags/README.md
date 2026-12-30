@@ -16,17 +16,48 @@ One exit from this directory is [Laws](Laws.lean), imported by [Places/BitsToNam
 
 [ModelTags/Laws](Laws.lean) → [BitsToNames/Towers](../BitsToNames/Towers.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Laws.lean](Laws.lean#L176) at line 176
+## Statement of `smul_mul`
 
-~~~lean
-theorem Under.tendsto_apply_window [Fintype ρ] [DecidableEq ρ] [Fintype κ] {s : Sys N ρ κ} (hs : s.Valid Q) :
-~~~
+In this directory, [ModelTags.ScalarAction](ScalarAction.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SpansAndVolumes.lean](SpansAndVolumes.lean#L87) at line 87
+- $( p \thinspace q : R )$
 
-~~~lean
-theorem mem_L_of_le_vol_window (hS : S ∈ T.C ι) {c : ℝ} (h : ∀ φ, c ≤ T.toNormSys.vol (T.win φ S)) : S ∈ T.L ι := by
-~~~
+- $( S : M . \mathsf{Sub} \thinspace \iota )$
+
+The conclusion is
+
+$$
+S . \mathsf{smul} \thinspace ( p \cdot q ) = ( S . \mathsf{smul} \thinspace q ) . \mathsf{smul} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem smul_mul
+    (p q : R)
+    (S : M.Sub ι) :
+    S.smul (p * q) = (S.smul q).smul p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SpansAndVolumes"]
+    m1["ScalarAction"]
+    m2["ApproximateInclusion"]
+    m3["Norms"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ModelTags.SpansAndVolumes](SpansAndVolumes.lean) · [ModelTags.ScalarAction](ScalarAction.lean) · [DefinableSubmodules.ApproximateInclusion](../../Preliminaries/DefinableSubmodules/ApproximateInclusion.lean) · [ModelNorms.Norms](../ModelNorms/Norms.lean)
 
 ## Files here
 
@@ -61,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedAction.lean | 1 | [ModelTags/SpansAndVolumes](SpansAndVolumes.lean) → [Places/ClosedAction](../ClosedAction.lean) |
 | FiltrationJoin | 1 | [ModelTags/SpansAndVolumes](SpansAndVolumes.lean) → [FiltrationJoin/Join](../FiltrationJoin/Join.lean) |
 | LiftLimit | 1 | [ModelTags/Laws](Laws.lean) → [LiftLimit/Laws](../LiftLimit/Laws.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

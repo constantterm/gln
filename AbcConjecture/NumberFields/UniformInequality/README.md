@@ -16,17 +16,47 @@ One exit from this directory is [ExplicitBounds](ExplicitBounds.lean), imported 
 
 [UniformInequality/ExplicitBounds](ExplicitBounds.lean) → [Effective/Defs](../Vojta/Effective/Defs.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ExplicitBounds.lean](ExplicitBounds.lean#L67) at line 67
+## Statement of `lp_mul_le`
 
-~~~lean
-theorem computable_KOf {A : ℕ → ℕ → ℕ} (cA : Computable₂ A) : Computable (KOf A) :=
-~~~
+In this directory, [UniformInequality.RelationBounds](RelationBounds.lean#L105) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ComputableConstants.lean](ComputableConstants.lean#L34) at line 34
+- $( x \thinspace y : \mathbb{Z} )$
 
-~~~lean
-theorem uniformEff_of {szC integralCoordDegreeBound : ℕ → ℕ} {cF : ℕ → ℕ → ℕ} (cC : Computable szC) (cO : Computable integralCoordDegreeBound)
-~~~
+The conclusion is
+
+$$
+\mathsf{lp} \thinspace ( x \cdot y ) \le \mathsf{lp} \thinspace x + \mathsf{lp} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lp_mul_le
+    (x y : ℤ) :
+    lp (x * y) ≤ lp x + lp y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UniformReduction"]
+    m1["RelationBounds"]
+    m2["Assembly"]
+    m3["HouseCalculus"]
+    m4["Shear"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Foundations.UniformReduction](../Foundations/UniformReduction.lean) · [UniformInequality.RelationBounds](RelationBounds.lean) · [UniformInequality.Assembly](Assembly.lean) · [FieldSide.HouseCalculus](../FieldSide/HouseCalculus.lean) · [AlgebraAtPrime.Shear](../AlgebraAtPrime/Shear.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Effective | 4 | [UniformInequality/ExplicitBounds](ExplicitBounds.lean) → [Certificate/Defs](../Effective/Certificate/Defs.lean) |
 | AlgebraAtPrime | 3 | [UniformInequality/Gaps](Gaps.lean) → [AlgebraAtPrime/InductionStep](../AlgebraAtPrime/InductionStep.lean) |
 | Elimination | 1 | [UniformInequality/ExplicitBounds](ExplicitBounds.lean) → [Elimination/Bounds](../Elimination/Bounds.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

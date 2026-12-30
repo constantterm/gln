@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CurveMo
 
 [FrobeniusLifts/Main](Main.lean) → [CurveModels/Part12](../../Assembly/CurveModels/Part12.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `val_valuation_le_one`
 
-~~~lean
-theorem LtL_Y1_Top_holds (hX1 : X1) (hW1 : W1) (hW2 : W2) (hN1 : N1) (hL3 : L3) (hM1 : M1)
-~~~
+In this directory, [FrobeniusLifts.ConstantsNormOne](ConstantsNormOne.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ActionOnDiscPoints.lean](ActionOnDiscPoints.lean#L24) at line 24
+- $\lbrace V : \mathsf{HPlace} \thinspace K \thinspace L \rbrace$
 
-~~~lean
-theorem frobeniusLiftPushClasses_of_pushPlace (hW1 : W1) (hN : N1) (hPq : FrobeniusLiftPushPlace) (hPc : CoverFrobeniusOnPoints) : FrobeniusLiftPushClasses := by
-~~~
+- $\lbrace f : L \rbrace$
+
+- $\lbrace c : K \rbrace$
+
+- $( h : \mathsf{Val} \thinspace V \thinspace f \thinspace c )$
+
+The conclusion is
+
+$$
+V . 1 . \mathsf{valuation} \thinspace f \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem val_valuation_le_one
+    {V : HPlace K L}
+    {f : L}
+    {c : K}
+    (h : Val V f c) :
+    V.1.valuation f ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PushedPlaceStatement"]
+    m1["ConstantsNormOne"]
+    m2["CoefficientsFromBase"]
+    m3["OffBadPlaces"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[FrobeniusLifts.PushedPlaceStatement](PushedPlaceStatement.lean) · [FrobeniusLifts.ConstantsNormOne](ConstantsNormOne.lean) · [FrobeniusLifts.CoefficientsFromBase](CoefficientsFromBase.lean) · [FrobeniusKernel.OffBadPlaces](../FrobeniusKernel/OffBadPlaces.lean)
 
 ## Files here
 
@@ -73,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FrobeniusOnClasses | 2 | [FrobeniusLifts/ApproximateHomomorphism](ApproximateHomomorphism.lean) → [FrobeniusOnClasses/FixedConstants](../FrobeniusOnClasses/FixedConstants.lean) |
 | Assembly | 1 | [FrobeniusLifts/Main](Main.lean) → [CurveModels/Part12](../../Assembly/CurveModels/Part12.lean) |
 | CoverConstruction | 1 | [FrobeniusLifts/ApproximateHomomorphism](ApproximateHomomorphism.lean) → [CoverConstruction/Basic](../CoverConstruction/Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,44 @@ One exit from this directory is [Part02](Part02.lean), imported by [SiegelEffect
 
 [ChainBound/Part02](Part02.lean) → [RegularZeros/RowElimination](../../../SiegelEffective/RegularZeros/RowElimination.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part02.lean](Part02.lean#L22) at line 22
+## Statement of `transversalRayLifting_of`
 
-~~~lean
-theorem transversalRayLifting_of : K4a → TransversalRayLifting := by
-~~~
+In this directory, [ChainBound.Part02](Part02.lean#L22) gives the following theorem. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L11) at line 11
+Here $\mathbf{N1}$ denotes `TransversalRayLifting`.
 
-~~~lean
-theorem K4a_of : K4a := by
-~~~
+The conclusion is
+
+$$
+\mathsf{K4a} \to \mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem transversalRayLifting_of :
+    K4a → TransversalRayLifting
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Part02"]
+    m2["RowElimination"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Khovanskii.Defs](../Defs.lean) · [ChainBound.Part02](Part02.lean) · [RegularZeros.RowElimination](../../../SiegelEffective/RegularZeros/RowElimination.lean) · [Khovanskii.Main](../Main.lean)
 
 ## Files here
 
@@ -57,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 5 | [ChainBound/Part01](Part01.lean) → [Khovanskii/Main](../Main.lean) |
 | SiegelEffective | 2 | [ChainBound/Part02](Part02.lean) → [RegularZeros/RowElimination](../../../SiegelEffective/RegularZeros/RowElimination.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

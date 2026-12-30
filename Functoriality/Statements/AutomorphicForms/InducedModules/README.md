@@ -16,17 +16,49 @@ One exit from this directory is [OrthogonalProjection](OrthogonalProjection.lean
 
 [InducedModules/OrthogonalProjection](OrthogonalProjection.lean) → [Constituents/LocalToGlobalMapsFactor](../../../../Results/AllFields/Constituents/LocalToGlobalMapsFactor.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OrthogonalProjection.lean](OrthogonalProjection.lean#L678) at line 678
+## Statement of `continuous_of_mem_tn`
 
-~~~lean
-theorem l4A (h : InducedModuleAdmissible) : L4A := asAny finC placeStructure_holds ind0 indSt h (invariantFormImplication_holds grp finC placeStructure_holds ind0 indSt tensorPeterssonFormExists_holds) …
-~~~
+In this directory, [InducedModules.ArchimedeanSpan](ArchimedeanSpan.lean#L522) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SmoothFiniteFunctions.lean](SmoothFiniteFunctions.lean#L381) at line 381
+- $( \mathsf{hP} : \forall i , \mathsf{IsGK} \thinspace ( P \thinspace i ) )$
 
-~~~lean
-theorem finC : InducedModule.SmoothKFiniteClosure₂ := fun K _ _ n =>
-~~~
+The conclusion is
+
+$$
+\forall F \in \mathsf{tn} \thinspace P , \mathsf{Continuous} \thinspace F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem continuous_of_mem_tn
+    (hP : ∀ i, IsGK (P i)) :
+    ∀ F ∈ tn P, Continuous F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StandardModules"]
+    m1["ArchimedeanSpan"]
+    m2["SchurTest"]
+    m3["LocalComponent"]
+    m4["OrthogonalProjection"]
+    m5["OperatorFamilies"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FiniteVectors.StandardModules](../FiniteVectors/StandardModules.lean) · [InducedModules.ArchimedeanSpan](ArchimedeanSpan.lean) · [UnitaryExponents.SchurTest](../../../SmallRank/RealGroups/UnitaryExponents/SchurTest.lean) · [Parameters.LocalComponent](../Parameters/LocalComponent.lean) · [InducedModules.OrthogonalProjection](OrthogonalProjection.lean) · [SimpleModules.OperatorFamilies](../../RepresentationTheory/SimpleModules/OperatorFamilies.lean)
 
 ## Files here
 
@@ -68,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RealGroups | 9 | [InducedModules/ModelComparison](ModelComparison.lean) → [LanglandsQuotients/Uniqueness](../../RealGroups/LanglandsQuotients/Uniqueness.lean) |
 | Results | 2 | [InducedModules/OrthogonalProjection](OrthogonalProjection.lean) → [Constituents/LocalComponents](../../../../Results/AllFields/Constituents/LocalComponents.lean) |
 | TensorProducts | 2 | [InducedModules/OrthogonalProjection](OrthogonalProjection.lean) → [Assembly/SphericalConstituent](../../../TensorProducts/Assembly/SphericalConstituent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

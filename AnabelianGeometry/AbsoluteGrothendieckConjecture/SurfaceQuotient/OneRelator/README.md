@@ -16,17 +16,57 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [OneRelator/Main](Main.lean) → [SurfaceQuotient/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `on_conj_mem`
 
-~~~lean
-theorem on_one : One_Cut p := by
-~~~
+In this directory, [OneRelator.Corestriction](Corestriction.lean#L7) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CorestrictionInvariance.lean](CorestrictionInvariance.lean#L76) at line 76
+- $\lbrace R : \mathsf{Subgroup} \thinspace G \rbrace$
 
-~~~lean
-theorem on_fam_cor [CompactSpace G] {R : Subgroup G} {U : ℕ → Subgroup G}
-~~~
+- $( \mathsf{hR} : R . \mathsf{Normal} )$
+
+- $( g : G )$
+
+- $\lbrace r : G \rbrace$
+
+- $( \mathsf{hr} : r \in R )$
+
+The conclusion is
+
+$$
+g^{-1} \cdot r \cdot g \in R
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem on_conj_mem
+    {R : Subgroup G}
+    (hR : R.Normal)
+    (g : G)
+    {r : G}
+    (hr : r ∈ R) :
+    g⁻¹ * r * g ∈ R
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DegreeTwoStatements"]
+    m1["Corestriction"]
+    m2["CorestrictionInvariance"]
+    m3["FiniteLevelClasses"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[SurfaceQuotient.DegreeTwoStatements](../DegreeTwoStatements.lean) · [OneRelator.Corestriction](Corestriction.lean) · [OneRelator.CorestrictionInvariance](CorestrictionInvariance.lean) · [OneRelator.FiniteLevelClasses](FiniteLevelClasses.lean)
 
 ## Files here
 
@@ -64,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ClassNonvanishing | 1 | [OneRelator/CorestrictionInvariance](CorestrictionInvariance.lean) → [ClassNonvanishing/Main](../ClassNonvanishing/Main.lean) |
 | Main.lean | 1 | [OneRelator/Main](Main.lean) → [SurfaceQuotient/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

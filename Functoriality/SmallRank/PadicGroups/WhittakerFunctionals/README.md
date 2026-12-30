@@ -16,17 +16,47 @@ One exit from this directory is [JacquetIntegrals](JacquetIntegrals.lean), impor
 
 [WhittakerFunctionals/JacquetIntegrals](JacquetIntegrals.lean) → [JacquetModules/GenericSupport](../JacquetModules/GenericSupport.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [JacquetIntegrals.lean](JacquetIntegrals.lean#L66) at line 66
+## Statement of `Cell.hd`
 
-~~~lean
-theorem inKir (K : KirillovRestrictionOnto n ψ) (𝔣 : Fam n v) : KirillovModelInduced 𝔣 ψ := by
-~~~
+In this directory, [WhittakerFunctionals.TwistedGeometricLemma](TwistedGeometricLemma.lean#L125) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BruhatCells.lean](BruhatCells.lean#L124) at line 124
+- $( c : \mathsf{Cell} \thinspace P \thinspace V \thinspace O \thinspace w )$
 
-~~~lean
-theorem good_or_bad {w : GL (Fin n) (Fv F v)} {π ε} (h : IsMonomialMatrix w π ε) (c : Fv F v) : w * (blockPermutationMatrix₃ 𝔣.β v)⁻¹ ∈ BlockParabolic₂ 𝔣 ∨
-~~~
+The conclusion is
+
+$$
+\forall p \in P , \forall q \in V , p \cdot w \cdot q \notin O
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Cell.hd
+    (c : Cell P V O w) :
+    ∀ p ∈ P, ∀ q ∈ V, p * w * q ∉ O
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["TwistedGeometricLemma"]
+    m2["BruhatCells"]
+    m3["CommutingNilpotents"]
+    m4["Defs"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[GeometricLemma.Main](../GeometricLemma/Main.lean) · [WhittakerFunctionals.TwistedGeometricLemma](TwistedGeometricLemma.lean) · [WhittakerFunctionals.BruhatCells](BruhatCells.lean) · [BernsteinBlocks.CommutingNilpotents](../BernsteinBlocks/CommutingNilpotents.lean) · [LocalCoefficients.Defs](../../Statements/LocalCoefficients/Defs.lean)
 
 ## Files here
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinConjecture | 2 | [WhittakerFunctionals/KirillovModel](KirillovModel.lean) → [SupercuspidalTestFunctions/DeltaVectors](../../../../ArtinConjecture/GaloisFields/PadicGroups/SupercuspidalTestFunctions/DeltaVectors.lean) |
 | Assembly | 2 | [WhittakerFunctionals/KirillovModel](KirillovModel.lean) → [SymplecticTransfer/ReducedHypotheses02](../../Assembly/SymplecticTransfer/ReducedHypotheses02.lean) |
 | BernsteinBlocks | 2 | [WhittakerFunctionals/BruhatCells](BruhatCells.lean) → [BernsteinBlocks/CommutingNilpotents](../BernsteinBlocks/CommutingNilpotents.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

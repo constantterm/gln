@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [SteinbergRankThr
 
 [Ideals/Main](Main.lean) → [Lamination/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L15) at line 15
+## Statement of `steps_le`
 
-~~~lean
-theorem exists_ideals : ∃ V ∈ 𝓝 1, ∃ C, Frame.Ideals (frames K) V C :=
-~~~
+In this directory, [Ideals.Sums](Sums.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Sections.lean](Sections.lean#L144) at line 144
+- $( p : 0 \lt \eta )$
 
-~~~lean
-theorem D_le_sec (d : a ≠ b) (p : 0 < ε) : T.source.space ⊓ (frame T h a).D (frame T h b) ψ ≤ sec T (near h a b (ψ.lower (3 * ε))) := by
-~~~
+- $( \psi \thinspace u )$
+
+The conclusion is
+
+$$
+\mathsf{steps} \thinspace \eta \thinspace \psi \thinspace u \cdot \eta \le \psi \thinspace u + \eta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem steps_le
+    (p : 0 < η)
+    (ψ u) :
+    steps η ψ u * η ≤ ψ u + η
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Sections"]
+    m1["Sums"]
+    m2["StrictInequalities"]
+    m3["DiagonalIdeals"]
+    m4["Products"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Ideals.Sections](Sections.lean) · [Ideals.Sums](Sums.lean) · [Ideals.StrictInequalities](StrictInequalities.lean) · [Separation.DiagonalIdeals](../../Separation/DiagonalIdeals.lean) · [Ideals.Products](Products.lean)
 
 ## Files here
 
@@ -61,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Picard | 2 | [Ideals/Sections](Sections.lean) → [Factors/EdgeIdealBounds](../../Picard/Nets/Stars/Factors/EdgeIdealBounds.lean) |
 | Main.lean | 1 | [Ideals/Main](Main.lean) → [Lamination/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

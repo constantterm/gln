@@ -16,17 +16,45 @@ One exit from this directory is [Nonvanishing](Nonvanishing.lean), imported by [
 
 [TorusJacobians/Nonvanishing](Nonvanishing.lean) → [Statements/Main](../Statements/Main.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Nonvanishing.lean](Nonvanishing.lean#L94) at line 94
+## Statement of `det_optionBlock`
 
-~~~lean
-theorem zJacobianNonvanishingOf_holds : ZJacobianNonvanishingOf := by
-~~~
+In this directory, [TorusJacobians.Nonvanishing](Nonvanishing.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NonvanishingReduced.lean](NonvanishingReduced.lean#L162) at line 162
+- $( A : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace g ) \thinspace ( \mathsf{Fin} \thinspace g ) \thinspace \mathbb{C} )$
 
-~~~lean
-theorem zJacobianNonvanishingReduced_holds : ZJacobianNonvanishingReduced := by
-~~~
+The conclusion is
+
+$$
+( \mathsf{optionBlock} \thinspace A ) . \mathsf{det} = A . \mathsf{det}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem det_optionBlock
+    (A : Matrix (Fin g) (Fin g) ℂ) :
+    (optionBlock A).det = A.det
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Nonvanishing"]
+    m2["Main"]
+    m3["ThetaPresentations"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Bicone.Statement](../Bicone/Statement.lean) · [TorusJacobians.Nonvanishing](Nonvanishing.lean) · [Statements.Main](../Statements/Main.lean) · [Torus.ThetaPresentations](../../Torus/ThetaPresentations.lean)
 
 ## Files here
 
@@ -55,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Statements | 2 | [TorusJacobians/Nonvanishing](Nonvanishing.lean) → [Statements/Main](../Statements/Main.lean) |
 | Torus | 2 | [TorusJacobians/Nonvanishing](Nonvanishing.lean) → [Torus/ThetaPresentations](../../Torus/ThetaPresentations.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

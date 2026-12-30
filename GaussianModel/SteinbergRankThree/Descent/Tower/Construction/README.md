@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Descent/Tower/Ma
 
 [Construction/Main](Main.lean) → [Tower/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L3) at line 3
+## Statement of `exists_share_pos`
 
-~~~lean
-theorem SteinbergRankThree.Descent.Tower.Axioms.hasTowers {K L : RankTwoForms.Ground} (a : Axioms K) (f : K.Hom L) : HasTowers L := RankTwoForms.Origin₃.hasTowers ⟨K, f, a⟩
-~~~
+In this directory, [Construction.Members](Members.lean#L68) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JetTails/Defs.lean](JetTails/Defs.lean#L10) at line 10
+- $( z : \mathsf{Centre} \thinspace K \thinspace L )$
 
-~~~lean
-def Origin₃.HasTails (B : Ball) (δ C : ℝ) : Prop := ∀ (u : ℕ → ℕ) (f : Fin 2 → _) (E b), (∀ k, (K.scaled u).Box (f k) (Pi.single k 1)) → (K.scaled u).Box E b →
-~~~
+The conclusion is
+
+$$
+\exists m , 0 \lt ( z . \mathsf{vanishing} \thinspace ( O . \mathsf{prod} \thinspace \lbrace m \rbrace ) ) . \mathsf{share}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_share_pos
+    (z : Centre K L) :
+    ∃ m, 0 < (z.vanishing (O.prod {m})).share
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Rulings"]
+    m1["Members"]
+    m2["Centre"]
+    m3["Axioms"]
+    m4["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ClassCalculus.Rulings](../../../../RankTwo/BaseChange/ClassCalculus/Rulings.lean) · [Construction.Members](Members.lean) · [Balls.Centre](../../../../RankTwo/Multipliers/Balls/Centre.lean) · [Tower.Axioms](../Axioms.lean) · [Balls.Defs](Balls/Defs.lean)
 
 ## Subdirectories
 
@@ -70,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Tails | 3 | [JetTails/Defs](JetTails/Defs.lean) → [Tails/Main](../Tails/Main.lean) |
 | Main.lean | 1 | [Construction/Main](Main.lean) → [Tower/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

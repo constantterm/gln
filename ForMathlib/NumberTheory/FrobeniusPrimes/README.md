@@ -16,11 +16,49 @@ One exit from this directory is [NormCongruence](NormCongruence.lean), imported 
 
 [FrobeniusPrimes/NormCongruence](NormCongruence.lean) → [HeckeL/ClassSum](../HeckeL/ClassSum.lean) → … 14 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [NormCongruence.lean](NormCongruence.lean#L118) at line 118
+## Statement of `isTotallyPositive_iff`
 
-~~~lean
-theorem isUnit_absNorm {a : Ideal (𝓞 K)} (h : IsCoprime a (Ideal.span {(m : 𝓞 K)})) :
-~~~
+In this directory, [FrobeniusPrimes.NormCongruence](NormCongruence.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace x : K \rbrace$
+
+Here $\mathbf{N1}$ denotes `IsTotallyPositive`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace x \leftrightarrow \forall w , 0 \lt ( \mathsf{mixedEmbedding} \thinspace K \thinspace x ) . 1 \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isTotallyPositive_iff
+    {x : K} :
+    IsTotallyPositive x ↔ ∀ w, 0 < (mixedEmbedding K x).1 w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TotallyPositive.Defs"]
+    m1["NormCongruence"]
+    m2["ClassSum"]
+    m3["HeckeCharacters.Defs"]
+    m4["Theorems"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[TotallyPositive.Defs](../HeckeCharacters/TotallyPositive/Defs.lean) · [FrobeniusPrimes.NormCongruence](NormCongruence.lean) · [HeckeL.ClassSum](../HeckeL/ClassSum.lean) · [HeckeCharacters.Defs](../HeckeCharacters/Defs.lean) · [HeckeL.Theorems](../HeckeL/Theorems.lean)
 
 ## Files here
 
@@ -45,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | HeckeL | 1 | [FrobeniusPrimes/NormCongruence](NormCongruence.lean) → [HeckeL/ClassSum](../HeckeL/ClassSum.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Frobenius](Frobenius.lean), imported by [Shtuka
 
 [Galois/Frobenius](Frobenius.lean) → [Galois/Decomposition](../../Shtukas/Galois/Decomposition.lean) → … 5 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Frobenius.lean](Frobenius.lean#L133) at line 133
+## Statement of `exists_into_part`
 
-~~~lean
-theorem cyc_inertia {p : ℕ} (hp : p.Prime) (h2 : p ≠ 2) {σ : AbsoluteGaloisGroupOfRationals} (h : IsInertia p σ) : cyc σ = 1 := by
-~~~
+In this directory, [Galois.CharacterCoefficient](CharacterCoefficient.lean#L71) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CharacterCoefficient.lean](CharacterCoefficient.lean#L160) at line 160
+- $( h : \rho . \mathbf{N1} )$
 
-~~~lean
-theorem coeff_trace : ∃ m : ℕ, Coeff χ (fun σ => LinearMap.trace K V (ρ σ)) m ∧
-~~~
+- $( v : V )$
+
+Here $\mathbf{N1}$ denotes `IsSemisimpleRepresentation`.
+
+The conclusion is
+
+$$
+\exists \mu , \mathsf{ev} \thinspace \chi \thinspace \mu = 1 \land \rho . \mathsf{asAlgebraHom} \thinspace \mu \thinspace v \in \mathsf{part} \thinspace \chi \thinspace \rho
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_into_part
+    (h : ρ.IsSemisimpleRepresentation)
+    (v : V) :
+    ∃ μ, ev χ μ = 1 ∧ ρ.asAlgebraHom μ v ∈ part χ ρ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CharacterCoefficient"]
+    m1["SummandCancellation"]
+    m2["ClassFunction"]
+    m3["Basic"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[Galois.CharacterCoefficient](CharacterCoefficient.lean) · [Comparison.SummandCancellation](../../Comparison/SummandCancellation.lean) · [Defs.ClassFunction](../../Weights/Defs/ClassFunction.lean) · [Representation.Basic](../../Weights/Representation/Basic.lean)
 
 ## Files here
 
@@ -55,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Weights | 5 | [Galois/CharacterCoefficient](CharacterCoefficient.lean) → [Defs/ClassFunction](../../Weights/Defs/ClassFunction.lean) |
 | Comparison | 1 | [Galois/CharacterCoefficient](CharacterCoefficient.lean) → [Comparison/SummandCancellation](../../Comparison/SummandCancellation.lean) |
 | Shtukas | 1 | [Galois/Frobenius](Frobenius.lean) → [Galois/Decomposition](../../Shtukas/Galois/Decomposition.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

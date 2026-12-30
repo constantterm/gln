@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Main/Layers/Asse
 
 [BoundedParameters/Main](Main.lean) → [Layers/Assembly](../../../SolubleLayers/Main/Layers/Assembly.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `mem_phi`
 
-~~~lean
-theorem ArtinGalois.LocalConstantReductions.bounded_parameters_reduction_holds : ArtinGalois.LocalConstantReductions.TwistComparisonOfLocalConstants := by
-~~~
+In this directory, [BoundedParameters.IntermediateTower](IntermediateTower.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EllipticSupercuspidal.lean](EllipticSupercuspidal.lean#L26) at line 26
+- $( E : \mathbf{N1} \thinspace K \thinspace K^{\prime \prime} )$
 
-~~~lean
-theorem ellsc (hLE : ArtinGalois.TopN.LocExists) : ArtinGalois.AutomorphyLiftingGlobalData.EllipticIsSupercuspidal := by
-~~~
+- $( x : \mathsf{Qb} )$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`.
+
+The conclusion is
+
+$$
+x \in \mathsf{phi} \thinspace E \leftrightarrow \exists y : K^{\prime \prime} , y \in E \land ( y : \mathsf{Qb} ) = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_phi
+    (E : IntermediateField K K'')
+    (x : Qb) :
+    x ∈ phi E ↔ ∃ y : K'', y ∈ E ∧ (y : Qb) = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StepLemmas"]
+    m1["IntermediateTower"]
+    m2["BoundednessAlongTowers"]
+    m3["PrimeStepDescent"]
+    m4["StepBoundAbelian"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[RamifiedPlaces.StepLemmas](../../Statements/RamifiedPlaces/StepLemmas.lean) · [BoundedParameters.IntermediateTower](IntermediateTower.lean) · [BoundedParameters.BoundednessAlongTowers](BoundednessAlongTowers.lean) · [BoundedParameters.PrimeStepDescent](PrimeStepDescent.lean) · [ConductorBounds.StepBoundAbelian](../../../SolubleLayers/AutomorphicForms/ConductorBounds/StepBoundAbelian.lean)
 
 ## Files here
 
@@ -81,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFields | 1 | [BoundedParameters/Main](Main.lean) → [Assembly/UnramifiedCharacters](../../../AllFields/EveryField/Assembly/UnramifiedCharacters.lean) |
 | AllFieldsProofs | 1 | [BoundedParameters/EllipticSupercuspidal](EllipticSupercuspidal.lean) → [WeakBaseChange/Main](../../../AllFieldsProofs/AdelicLevels/WeakBaseChange/Main.lean) |
 | Assembly | 1 | [BoundedParameters/Main](Main.lean) → [InductionBaseChange/Main](../../Assembly/InductionBaseChange/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

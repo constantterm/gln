@@ -16,17 +16,47 @@ One exit from this directory is [Jets/PolynomialDegree](Jets/PolynomialDegree.le
 
 [Jets/PolynomialDegree](Jets/PolynomialDegree.lean) → [LemmasPart07/Part02](../../Monodromy/LemmasPart07/Part02.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Jets/PolynomialDegree.lean](Jets/PolynomialDegree.lean#L52) at line 52
+## Statement of `exists_symplecticForm_eq_one`
 
-~~~lean
-theorem abelianTowerOverLayer_holds : AbelianTowerOverLayer := by
-~~~
+In this subtree, [Cohomology.DirectSummand](Cohomology/DirectSummand.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SemilinearAction/RationalPart.lean](SemilinearAction/RationalPart.lean#L87) at line 87
+- $( u : \mathsf{Ideal} . \mathsf{span} \thinspace ( \mathsf{Set} . \mathsf{range} \thinspace \xi ) = \top )$
 
-~~~lean
-theorem exists_rational_part_on_layer [CompactSpace Q] [O.Normal] {U : Subgroup Q} (le : O ≤ U) {e : ℕ} (ix : O.index = p ^ e) (ph : ∀ f : Q → ZMod p, IsZeroExtendedHom U f → ∀ y ∈ O, f y = 0) {l : Q → …
-~~~
+The conclusion is
+
+$$
+\exists b , \mathsf{mu} \thinspace \xi \thinspace b = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_symplecticForm_eq_one
+    (u : Ideal.span (Set.range ξ) = ⊤) :
+    ∃ b, mu ξ b = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Trace"]
+    m1["DirectSummand"]
+    m2["CoefficientRing"]
+    m3["Main"]
+    m4["UniversalCharacter"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[SymplecticForm.Trace](../SymplecticForm/Trace.lean) · [Cohomology.DirectSummand](Cohomology/DirectSummand.lean) · [Cohomology.CoefficientRing](Cohomology/CoefficientRing.lean) · [Main.Main](Main/Main.lean) · [Cohomology.UniversalCharacter](Cohomology/UniversalCharacter.lean)
 
 ## Subdirectories
 
@@ -67,5 +97,3 @@ theorem exists_rational_part_on_layer [CompactSpace Q] [O.Normal] {U : Subgroup 
 | VirtuallySolubleAction | 39 | [Jets/PolynomialDegree](Jets/PolynomialDegree.lean) → [UniversalCharacter/DeckGroupFaithful](../../VirtuallySolubleAction/UniversalCharacter/DeckGroupFaithful.lean) |
 | Automorphisms | 34 | [Cohomology/FiniteIndex](Cohomology/FiniteIndex.lean) → [Automorphisms/InertiaFixesConstants](../Automorphisms/InertiaFixesConstants.lean) |
 | InertiaAction | 32 | [Jets/PolynomialDegree](Jets/PolynomialDegree.lean) → [AdditiveFunctions/Bound](../InertiaAction/AdditiveFunctions/Bound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

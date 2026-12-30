@@ -16,17 +16,51 @@ One exit from this directory is [PoleOrderImplication](PoleOrderImplication.lean
 
 [Pole/PoleOrderImplication](PoleOrderImplication.lean) → [Definitions/ChosenObjects](../../../../Results/Clauses/Statements/Definitions/ChosenObjects.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PoleOrderImplication.lean](PoleOrderImplication.lean#L23) at line 23
+## Statement of `RiemannHypothesisWithOrderOfPole.forPureRepresentations`
 
-~~~lean
-theorem RiemannHypothesisWithOrderOfPole.forPureRepresentations (h : RiemannHypothesisWithOrderOfPole) :
-~~~
+In this directory, [Pole.PoleOrderImplication](PoleOrderImplication.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TateMultiplicity.lean](TateMultiplicity.lean#L22) at line 22
+- $( h : \mathbf{N1} )$
 
-~~~lean
-theorem inverseCyclotomic_pow_eq (f : Ω →+* Ω') {g : Gal(Ω/ℚ)} {g' : Ω' ≃+* Ω'} (comm : ∀ x, g' (f x) = f (g x)) (k : ℕ) :
-~~~
+Here $\mathbf{N1}$ denotes `RiemannHypothesisWithOrderOfPole`, $\mathbf{N2}$ denotes `RiemannHypothesisForPureRepresentations`.
+
+The conclusion is
+
+$$
+\mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem RiemannHypothesisWithOrderOfPole.forPureRepresentations
+    (h : RiemannHypothesisWithOrderOfPole) :
+    RiemannHypothesisForPureRepresentations
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OrderOfPoleStatement"]
+    m1["PoleOrderImplication"]
+    m2["RiemannHypothesis<br/>Statement"]
+    m3["ChosenObjects"]
+    m4["SymmetricExteriorSquares"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[FontaineMazur.OrderOfPoleStatement](../../OrderOfPoleStatement.lean) · [Pole.PoleOrderImplication](PoleOrderImplication.lean) · [FontaineMazur.RiemannHypothesisStatement](../../RiemannHypothesisStatement.lean) · [Definitions.ChosenObjects](../../../../Results/Clauses/Statements/Definitions/ChosenObjects.lean) · [LGroup.SymmetricExteriorSquares](../../../../Results/Clauses/GaloisRepresentations/LGroup/SymmetricExteriorSquares.lean) · [Character.Main](../Main.lean)
 
 ## Files here
 
@@ -59,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Automorphy | 1 | [Pole/TateMultiplicity](TateMultiplicity.lean) → [HodgeTate/Local](../../Automorphy/HasseWeil/SerreGammaFactor/HodgeTate/Local.lean) |
 | Main.lean | 1 | [Pole/PoleOrderImplication](PoleOrderImplication.lean) → [Character/Main](../Main.lean) |
 | Reduction.lean | 1 | [Pole/TateMultiplicity](TateMultiplicity.lean) → [Character/Reduction](../Reduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

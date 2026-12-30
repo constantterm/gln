@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Inte
 
 [Rigidity/Main](Main.lean) → [Integers/Main](../Main.lean) → … 2 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L14) at line 14
+## Statement of `exists_ht_le`
 
-~~~lean
-theorem exists_translation (R : Realisation N L') (lie : Z.Lie) (τ : PartialFieldEmb Θ.field L)
-~~~
+In this directory, [Rigidity.TranslateBounds](TranslateBounds.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AngleCount.lean](AngleCount.lean#L31) at line 31
+- $( h : c . \mathsf{Expr} \thinspace X )$
 
-~~~lean
-theorem rarelyDrops [Fibres R.curve] (x : N.field X) (y : N.field Y) (ox : On R.curve.σ.sitesᶜ X) (oy : On R.curve.σ.sitesᶜ Y) :
-~~~
+The conclusion is
+
+$$
+\exists C , \forall u , \mathsf{ht} \thinspace ( c . \mathsf{tr} \thinspace u \thinspace X ) \le C \cdot Z . \mathsf{exp} \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ht_le
+    (h : c.Expr X) :
+    ∃ C, ∀ u, ht (c.tr u X) ≤ C * Z.exp u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GenericPointExistence"]
+    m1["TranslateBounds"]
+    m2["PurePlaces"]
+    m3["PrimesPreserved"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Curve.GenericPointExistence](../../Curve/GenericPointExistence.lean) · [Rigidity.TranslateBounds](TranslateBounds.lean) · [Curve.PurePlaces](../../Curve/PurePlaces.lean) · [Rigidity.PrimesPreserved](PrimesPreserved.lean)
 
 ## Files here
 
@@ -64,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Rigidity/Main](Main.lean) → [Integers/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

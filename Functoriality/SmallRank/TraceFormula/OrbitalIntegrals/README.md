@@ -16,17 +16,55 @@ One exit from this directory is [TransferInvariance](TransferInvariance.lean), i
 
 [OrbitalIntegrals/TransferInvariance](TransferInvariance.lean) → [UnitarySpectralSide/FromTwistedTraceFormula](../UnitarySpectralSide/FromTwistedTraceFormula.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TransferInvariance.lean](TransferInvariance.lean#L503) at line 503
+## Statement of `cc_le`
 
-~~~lean
-theorem transfer_properties : TestFunctionTransfer := fun _ E _ _ w a b μ => by
-~~~
+In this directory, [OrbitalIntegrals.TransferInvariance](TransferInvariance.lean#L402) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MatrixIntegrality.lean](MatrixIntegrality.lean#L863) at line 863
+- $( \mathsf{ha} : 0 \lt a )$
 
-~~~lean
-theorem int_TT {k : GLv (Fin a) w} {k' : GLv (Fin b) w} (hk : k ∈ UnitaryTraceFormula.Kw w a) (hk' : k' ∈ UnitaryTraceFormula.Kw w b) (φ : LocalMatrixSpace₂ w a b → ℂ) :
-~~~
+- $( \mathsf{hb} : 0 \lt b )$
+
+- $( p : \mathsf{Fin} \thinspace ( a + b ) )$
+
+The conclusion is
+
+$$
+p \le \mathsf{cc} \thinspace \mathsf{ha} \thinspace \mathsf{hb} \leftrightarrow ( p : \mathbb{N} ) \lt a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cc_le
+    (ha : 0 < a)
+    (hb : 0 < b)
+    (p : Fin (a + b)) :
+    p ≤ cc ha hb ↔ (p : ℕ) < a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MatrixIntegrality"]
+    m1["TransferInvariance"]
+    m2["IsotypicModules"]
+    m3["Parameters"]
+    m4["FromTwistedTraceFormula"]
+    m5["GeometricSide"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[OrbitalIntegrals.MatrixIntegrality](MatrixIntegrality.lean) · [OrbitalIntegrals.TransferInvariance](TransferInvariance.lean) · [LocalComponents.IsotypicModules](../../AutomorphicForms/LocalComponents/IsotypicModules.lean) · [HeckeCharacters.Parameters](../../ClassFieldTheory/HeckeCharacters/Parameters.lean) · [UnitarySpectralSide.FromTwistedTraceFormula](../UnitarySpectralSide/FromTwistedTraceFormula.lean) · [UnitaryGroups.GeometricSide](../../Assembly/UnitaryGroups/GeometricSide.lean)
 
 ## Files here
 
@@ -65,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 4 | [OrbitalIntegrals/BlockDiagonalMatrices](BlockDiagonalMatrices.lean) → [UnitaryGroups/GeometricSide](../../Assembly/UnitaryGroups/GeometricSide.lean) |
 | FundamentalLemma | 3 | [OrbitalIntegrals/Herbrand](Herbrand.lean) → [FundamentalLemma/HermitianSpaces](../FundamentalLemma/HermitianSpaces.lean) |
 | AutomorphicForms | 2 | [OrbitalIntegrals/UnitaryCentraliser](UnitaryCentraliser.lean) → [UnitaryEndoscopy/DefiniteKappaSums](../../AutomorphicForms/UnitaryEndoscopy/DefiniteKappaSums.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

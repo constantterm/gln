@@ -16,17 +16,49 @@ One exit from this directory is [PositiveRank](PositiveRank.lean), imported by [
 
 [Toric/PositiveRank](PositiveRank.lean) → [Existence/Main](../../../Arakelov/ThetaMultipliers/Existence/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PositiveRank.lean](PositiveRank.lean#L57) at line 57
+## Statement of `whole_line`
 
-~~~lean
-theorem exists_scale [IsHard (lin R)] (v : ℕ) : ∃ s : Scale S.width, s.v = v ∧ s.b₀ = 0 ∧ s.ε ≤ 0.0001 ∧ ∀ l, l + 3 ≤ v → ∀ θ ∈ ({-(π / 3), π / 3, 0} : Set ℝ), Nonempty (Rig R s θ l) := by
-~~~
+In this directory, [Toric.BundleOfDegreeInterval](BundleOfDegreeInterval.lean#L59) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L190) at line 190
+- $( a )$
 
-~~~lean
-theorem exists_bundle [NeZero r] [IsHard (GaussianFoundations.Laurent.lin R)] (w : Whole s θ) (start : s.b₀ = 0) (mid : |θ| ≤ π / 3) (wide : 3 ≤ s.v) (c : μ → ℕ) (le : ∀ i, c i ≤ s.v) :
-~~~
+Here $\mathbf{N1}$ denotes `freeRankOneAxial`.
+
+The conclusion is
+
+$$
+\exists n : \mathbb{N} , \mathsf{rdim} \thinspace R \thinspace ( ( \mathbf{N1} \thinspace R \thinspace r ) . \mathsf{deg} \thinspace a ) = n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem whole_line
+    (a) :
+    ∃ n : ℕ, rdim R ((freeRankOneAxial R r).deg a) = n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Depth"]
+    m1["BundleOfDegreeInterval"]
+    m2["Main"]
+    m3["RegularSequence"]
+    m4["WildFieldSplitting"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Toric.Depth](Depth.lean) · [Toric.BundleOfDegreeInterval](BundleOfDegreeInterval.lean) · [Toric.Main](Main.lean) · [Toric.RegularSequence](RegularSequence.lean) · [Existence.WildFieldSplitting](../../../Arakelov/ThetaMultipliers/Existence/WildFieldSplitting.lean)
 
 ## Files here
 
@@ -70,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Sheaf | 2 | [Toric/Main](Main.lean) → [Sheaf/ComplexMapSubspace](../Sheaf/ComplexMapSubspace.lean) |
 | Cut | 1 | [Toric/PositiveRank](PositiveRank.lean) → [Cut/ChangeOfModel](../Cut/ChangeOfModel.lean) |
 | Translation | 1 | [Toric/RankComparison](RankComparison.lean) → [Translation/TranslatedBundle](../Translation/TranslatedBundle.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

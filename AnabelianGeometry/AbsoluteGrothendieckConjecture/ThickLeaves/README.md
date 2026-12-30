@@ -16,17 +16,46 @@ One exit from this directory is [Statements](Statements.lean), imported by [Abso
 
 [ThickLeaves/Statements](Statements.lean) → [UniformWeights/Statement02](../UniformWeights/Statement02.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L10) at line 10
+## Statement of `t0_main`
 
-~~~lean
-def NoNeg {H0 : Subgroup (padicInertiaSubgroup p)} {F : Type} [Group F] [TopologicalSpace F] [IsTopologicalGroup F]
-~~~
+In this directory, [ThickLeaves.Main](Main.lean#L11) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L11) at line 11
+Here $\mathbf{N1}$ denotes `ThickLeavesTheorem`.
 
-~~~lean
-theorem t0_main : ThickLeavesTheorem p :=
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem t0_main :
+    ThickLeavesTheorem p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LeafConnection.Main"]
+    m1["ThickLeaves.Main"]
+    m2["BlocksAndHolonomy.Main"]
+    m3["Deformation"]
+    m4["MetabelianJets.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LeafConnection.Main](../LeafConnection/Main.lean) · [ThickLeaves.Main](Main.lean) · [BlocksAndHolonomy.Main](../BlocksAndHolonomy/Main.lean) · [DiscClasses.Deformation](../DiscClasses/Deformation.lean) · [MetabelianJets.Main](../MetabelianJets/Main.lean)
 
 ## Files here
 
@@ -62,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LeafConnection | 2 | [ThickLeaves/Statements](Statements.lean) → [LeafConnection/LeafModuleStatements](../LeafConnection/LeafModuleStatements.lean) |
 | MetabelianJets | 2 | [ThickLeaves/Main](Main.lean) → [MetabelianJets/Main](../MetabelianJets/Main.lean) |
 | UniformWeights | 2 | [ThickLeaves/Statements](Statements.lean) → [UniformWeights/Statement02](../UniformWeights/Statement02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

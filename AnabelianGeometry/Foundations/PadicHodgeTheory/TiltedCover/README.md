@@ -16,17 +16,50 @@ One exit from this directory is [ComparisonBijective](ComparisonBijective.lean),
 
 [TiltedCover/ComparisonBijective](ComparisonBijective.lean) → [WeilGroupCommutator/SaturationTransfer](../../GaloisRepresentations/WeilGroupCommutator/SaturationTransfer.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ComparisonBijective.lean](ComparisonBijective.lean#L161) at line 161
+## Statement of `cl_one_eq_zero`
 
-~~~lean
-theorem bijective_of_lifts_of_lifts (hN : N1) (hW : W2) [IsUltrametricDist S] [IsUltrametricDist S'] {l : ℕ} (hl : l.Prime)
-~~~
+In this directory, [TiltedCover.Points](Points.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrobeniusApproximation.lean](FrobeniusApproximation.lean#L50) at line 50
+- $( \mathsf{hN} : \mathsf{N1} )$
 
-~~~lean
-theorem norm_sub_le_of_frobenius_fixed {l m : ℕ} [Fact l.Prime] [CharP B l] (hm : 0 < m) {s : S → B} {ρ : ℝ} (hs : IsApproximateHom s ρ) (hρ : ρ < 1)
-~~~
+- $( \mathsf{Cc} : \mathsf{Ce} \thinspace K )$
+
+The conclusion is
+
+$$
+\mathsf{Cc} . \mathsf{cl} \thinspace ( 1 : K ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cl_one_eq_zero
+    (hN : N1)
+    (Cc : Ce K) :
+    Cc.cl (1 : K) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Points"]
+    m2["Image"]
+    m3["OneUnitClasses"]
+    m4["RadiusOne"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[TiltedCover.Statement](Statement.lean) · [TiltedCover.Points](Points.lean) · [RadiusOneClasses.Image](../../RigidGeometry/RadiusOneClasses/Image.lean) · [RadiusOneClasses.OneUnitClasses](../../RigidGeometry/RadiusOneClasses/OneUnitClasses.lean) · [TorsionClasses.RadiusOne](../../RigidGeometry/TorsionClasses/RadiusOne.lean)
 
 ## Files here
 
@@ -64,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FrobeniusLifts | 4 | [TiltedCover/ResidueZero](ResidueZero.lean) → [FrobeniusLifts/ValuesAtPushedPlace](../FrobeniusLifts/ValuesAtPushedPlace.lean) |
 | FrobeniusOnClasses | 2 | [TiltedCover/FrobeniusApproximation](FrobeniusApproximation.lean) → [FrobeniusOnClasses/ReductionAgreement](../FrobeniusOnClasses/ReductionAgreement.lean) |
 | GaloisRepresentations | 2 | [TiltedCover/ComparisonBijective](ComparisonBijective.lean) → [WeilGroupCommutator/SaturationTransfer](../../GaloisRepresentations/WeilGroupCommutator/SaturationTransfer.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

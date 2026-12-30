@@ -16,17 +16,48 @@ One exit from this directory is [Theorem](Theorem.lean), imported by [Assembly/G
 
 [ConductorGrowth/Theorem](Theorem.lean) → [GaussianField/Unconditional](../../Assembly/GaussianField/Unconditional.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Theorem.lean](Theorem.lean#L9) at line 9
+## Statement of `uni_up`
 
-~~~lean
-theorem GeneralLinearForms.NoTransfers.s_growth : GeneralLinearForms.NoTransfers.St_growth := GeneralLinearForms.NoTransfers.growth_of fun k _ _ _ =>
-~~~
+In this directory, [ConductorGrowth.LocalIntegralCutoff](LocalIntegralCutoff.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FromLastSteps.lean](FromLastSteps.lean#L18) at line 18
+- $( h : p \le M )$
 
-~~~lean
-theorem given (row : St_row k) (loc : St_loc k) : ConductorGrowthTheorem k :=
-~~~
+- $\lbrace y : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace p ) \thinspace R \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{Uni} \thinspace ( \mathsf{up} \thinspace h \thinspace y ) \leftrightarrow \mathsf{Uni} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem uni_up
+    (h : p ≤ M)
+    {y : GL (Fin p) R} :
+    Uni (up h y) ↔ Uni y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RootExchangeBounds"]
+    m1["LocalIntegralCutoff"]
+    m2["InvariantSpace"]
+    m3["LocalIntegralSupport"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[WhittakerBounds.RootExchangeBounds](../../AutomorphicForms/WhittakerBounds/RootExchangeBounds.lean) · [ConductorGrowth.LocalIntegralCutoff](LocalIntegralCutoff.lean) · [AnalyticNewvectors.InvariantSpace](../../AutomorphicForms/AnalyticNewvectors/InvariantSpace.lean) · [ConductorGrowth.LocalIntegralSupport](LocalIntegralSupport.lean)
 
 ## Files here
 
@@ -78,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | UnramifiedPlaces | 2 | [ConductorGrowth/CayleyIdentity](CayleyIdentity.lean) → [TestVectors/AnalyticNewvectors](../../../../UnramifiedPlaces/Rigidity/TestVectors/AnalyticNewvectors.lean) |
 | Assembly | 1 | [ConductorGrowth/Theorem](Theorem.lean) → [GaussianField/Unconditional](../../Assembly/GaussianField/Unconditional.lean) |
 | PadicGroups | 1 | [ConductorGrowth/ConductorData](ConductorData.lean) → [WhittakerModels/PoincareSeriesLemmas](../../PadicGroups/WhittakerModels/PoincareSeriesLemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

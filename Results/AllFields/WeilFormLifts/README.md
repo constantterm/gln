@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [Results/Main](..
 
 [WeilFormLifts/Main](Main.lean) → [Results/Main](../../Main.lean) → [Results/All](../../All.lean)
 
-From [Main.lean](Main.lean#L21) at line 21
+## Statement of `exists_pos`
 
-~~~lean
-theorem result : Result :=
-~~~
+In this directory, [WeilFormLifts.Poles](Poles.lean#L77) gives the following theorem. Section variables and instances remain in scope.
 
-From [ArtinMapTransport.lean](ArtinMapTransport.lean#L128) at line 128
+The conclusion is
 
-~~~lean
-theorem s_move : St_move := fun _ _ _ _ _ _ τ =>
-~~~
+$$
+\exists z : \mathsf{Grp} \thinspace D \thinspace k , \mathsf{pos} \thinspace z \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_pos :
+    ∃ z : Grp D k, pos z ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Steps"]
+    m1["Poles"]
+    m2["Eigenspaces"]
+    m3["Main"]
+    m4["GlobalParameter<br/>Conjugates"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[WeilFormLifts.Steps](Steps.lean) · [WeilFormLifts.Poles](Poles.lean) · [WeilFormLifts.Eigenspaces](Eigenspaces.lean) · [Covers.Main](../Covers/Main.lean) · [WeilFormLifts.GlobalParameterConjugates](GlobalParameterConjugates.lean)
 
 ## Files here
 
@@ -87,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LanglandsGroupUniqueness | 1 | [WeilFormLifts/GlobalParameterDefs](GlobalParameterDefs.lean) → [LanglandsGroupUniqueness/Statement](../LanglandsGroupUniqueness/Statement.lean) |
 | Main.lean | 1 | [WeilFormLifts/Main](Main.lean) → [Results/Main](../../Main.lean) |
 | Transfers | 1 | [WeilFormLifts/Main](Main.lean) → [Transfers/Main](../Transfers/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

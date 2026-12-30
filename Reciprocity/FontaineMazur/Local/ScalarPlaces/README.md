@@ -16,17 +16,48 @@ One exit from this directory is [ArchimedeanTower](ArchimedeanTower.lean), impor
 
 [ScalarPlaces/ArchimedeanTower](ArchimedeanTower.lean) → [Towers/ListTower](../Towers/ListTower.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ArchimedeanTower.lean](ArchimedeanTower.lean#L42) at line 42
+## Statement of `add_le_iff`
 
-~~~lean
-theorem HasLevelCurves.exists_extension_carriesInfinity {V : FontaineMazurTheory.Places Λ} {emb : Ω →+* AlgebraicClosure ℚ} (h : HasLevelCurves G V emb) :
-~~~
+In this directory, [ScalarPlaces.Completion](Completion.lean#L98) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L122) at line 122
+- $( h : S . \mathsf{FinDeg} )$
 
-~~~lean
-theorem exists_extension (h : ∀ i, G.HasCurve (V i) (Q i)) :
-~~~
+- $\lbrace Y \thinspace Z : \mathsf{Completed} \thinspace I . \mathsf{Lat} \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{add} \thinspace S \thinspace Y \le Z \leftrightarrow Y \le Z \land \mathsf{loss} \thinspace Z \thinspace S = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem add_le_iff
+    (h : S.FinDeg)
+    {Y Z : Completed I.Lat} :
+    add S Y ≤ Z ↔ Y ≤ Z ∧ loss Z S = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Completion"]
+    m2["MetricCompletion"]
+    m3["DescendingIdeals"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ScalarPlaces.Basic](Basic.lean) · [ScalarPlaces.Completion](Completion.lean) · [Lattices.MetricCompletion](../../LinearSystem/Lattices/MetricCompletion.lean) · [ScalarPlaces.DescendingIdeals](DescendingIdeals.lean)
 
 ## Subdirectories
 
@@ -79,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Towers | 1 | [ScalarPlaces/ArchimedeanTower](ArchimedeanTower.lean) → [Towers/ListTower](../Towers/ListTower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

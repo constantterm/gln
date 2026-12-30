@@ -16,17 +16,49 @@ One exit from this directory is [HeckePolynomialLimits](HeckePolynomialLimits.le
 
 [ConjugateSelfDual/HeckePolynomialLimits](HeckePolynomialLimits.lean) → [Polarisable/Main](../Polarisable/Main.lean) → [Conclusions/Automorphy](../../../../Reciprocity/FontaineMazur/Conclusions/Automorphy.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HeckePolynomialLimits.lean](HeckePolynomialLimits.lean#L1346) at line 1346
+## Statement of `ex_char`
 
-~~~lean
-theorem exists_generalizedMatrixAlgebra [Fintype Pt] {A : Subalgebra (Ol l) (Pt → Matrix (Fin N) (Fin N) (Ql l))} {S : Subalgebra (Ol l) (Pt → Ql l)}
-~~~
+In this directory, [ConjugateSelfDual.FrobeniusElements](FrobeniusElements.lean#L201) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrobeniusElements.lean](FrobeniusElements.lean#L1075) at line 1075
+- $( P : \mathsf{Cusp} \thinspace k \thinspace ( \mathsf{Fin} \thinspace 1 ) )$
 
-~~~lean
-theorem ascentIrreducibleReduction_of_conjugatePlaceComponent (h : ConjugatePlaceComponent) : AscentIrreducibleReduction := fun I hU hMem hW h1 _ => AttachedGaloisRepresentation.upIrr h I hU hMem hW h1
-~~~
+The conclusion is
+
+$$
+\exists \chi : \mathsf{Hecke} \thinspace k , P = \chi . \mathsf{cusp}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex_char
+    (P : Cusp k (Fin 1)) :
+    ∃ χ : Hecke k, P = χ.cusp
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ArchimedeanParameters"]
+    m1["FrobeniusElements"]
+    m2["NonSplitPlaces"]
+    m3["MemLp"]
+    m4["Main"]
+    m5["DefiniteGroup"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ConjugateSelfDual.ArchimedeanParameters](ArchimedeanParameters.lean) · [ConjugateSelfDual.FrobeniusElements](FrobeniusElements.lean) · [ConjugateSelfDual.NonSplitPlaces](NonSplitPlaces.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [Polarisable.Main](../Polarisable/Main.lean) · [UnitaryGroups.DefiniteGroup](../../Assembly/UnitaryGroups/DefiniteGroup.lean)
 
 ## Files here
 
@@ -74,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Crystallinity | 7 | [ConjugateSelfDual/HeckePolynomialLimits](HeckePolynomialLimits.lean) → [Crystallinity/DefiniteGroupCongruences](../Crystallinity/DefiniteGroupCongruences.lean) |
 | ArtinConjecture | 6 | [ConjugateSelfDual/ModelOverSubfield](ModelOverSubfield.lean) → [FlickerPeriods/StrongMultiplicityOne](../../../../ArtinConjecture/GaloisFields/AutomorphicForms/FlickerPeriods/StrongMultiplicityOne.lean) |
 | Assembly | 5 | [ConjugateSelfDual/ModelOverSubfield](ModelOverSubfield.lean) → [UnitaryGroups/GaloisRepresentations](../../Assembly/UnitaryGroups/GaloisRepresentations.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

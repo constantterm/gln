@@ -16,17 +16,45 @@ One exit from this directory is [SplitCoefficients](SplitCoefficients.lean), imp
 
 [PermutationModules/SplitCoefficients](SplitCoefficients.lean) → [SmithTheory/BrauerQuotientChains](../BrauerQuotientChains.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SplitCoefficients.lean](SplitCoefficients.lean#L149) at line 149
+## Statement of `starts_map`
 
-~~~lean
-theorem isMap_one {G W : Type} [Group G] [AddCommGroup W] [Module R W] {𝒮 : Submodule R (GA L N → W)} : (Y.sys 𝒮 .univ).IsMap (srcSys G Y 𝒮) id (·, 1) id :=
-~~~
+In this directory, [PermutationModules.Chains](Chains.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FreeCoefficients.lean](FreeCoefficients.lean#L104) at line 104
+- $( t : \mathsf{List} \thinspace I_{0} )$
 
-~~~lean
-theorem exists_pull {f₀} (hf : f₀ ∈ inducedCoefficientModule X T θ₀ χ₀) : ∃ f ∈ inducedCoefficientModule Y S θ χ, pullFn 1 i m f = f₀ := by
-~~~
+The conclusion is
+
+$$
+\mathsf{Starts} \thinspace B \thinspace ( t . \mathsf{map} \thinspace j ) \leftrightarrow \mathsf{Starts} \thinspace ( j \thinspace^{-1\prime} \thinspace B ) \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem starts_map
+    (t : List I₀) :
+    Starts B (t.map j) ↔ Starts (j ⁻¹' B) t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FundamentalDomain"]
+    m1["Chains"]
+    m2["Orbits"]
+    m3["SplitCoefficients"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[PermutationModules.FundamentalDomain](FundamentalDomain.lean) · [PermutationModules.Chains](Chains.lean) · [Chains.Orbits](../../../Chains/Orbits.lean) · [PermutationModules.SplitCoefficients](SplitCoefficients.lean)
 
 ## Files here
 
@@ -60,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | BrauerQuotientChains.lean | 1 | [PermutationModules/SplitCoefficients](SplitCoefficients.lean) → [SmithTheory/BrauerQuotientChains](../BrauerQuotientChains.lean) |
 | TubularNeighbourhood.lean | 1 | [PermutationModules/SplitCoefficients](SplitCoefficients.lean) → [SmithTheory/TubularNeighbourhood](../TubularNeighbourhood.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,44 @@ One exit from this directory is [WeightProperties](WeightProperties.lean), impor
 
 [FunctionalWeights/WeightProperties](WeightProperties.lean) → [AllJets/AuxiliaryTheorems](../AuxiliaryTheorems.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WeightProperties.lean](WeightProperties.lean#L105) at line 105
+## Statement of `one_mem_monomials_zero_zero`
 
-~~~lean
-theorem senOperatorWeightFacts_of_prime (p : ℕ) [Fact p.Prime] (hS : SemisimplePartExists) : SenOperatorWeightFacts p := fun B c T hT V hV =>
-~~~
+In this directory, [FunctionalWeights.PolynomialTranslates](PolynomialTranslates.lean#L25) gives the following theorem. Section variables and instances remain in scope.
 
-From [Weights.lean](Weights.lean#L125) at line 125
+Here $\mathbf{N1}$ denotes `_`.
 
-~~~lean
-theorem mem_quotientBidegreeFunctionals_succ_of_maxGenEigenspace (j k : ℕ) (f : F → ℂ_[p]) (hf : f ∈ QuotientBidegreeFunctionals p ρ V (TotalDegreeBelow j)) (hk : f ∈ T.maxGenEigenspace (k : ℂ_[p])) :
-~~~
+The conclusion is
+
+$$
+( 1 : V \to \mathbb{C} \mathbf{N1} [ p ] ) \in \mathsf{Mon} \thinspace p \thinspace \rho \thinspace V \thinspace ( 0 , 0 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_mem_monomials_zero_zero :
+    (1 : V → ℂ_[p]) ∈ Mon p ρ V (0, 0)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FunctionStatements"]
+    m1["PolynomialTranslates"]
+    m2["Basic"]
+    m3["FrameExpansion"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[AllJets.FunctionStatements](../FunctionStatements.lean) · [FunctionalWeights.PolynomialTranslates](PolynomialTranslates.lean) · [DerivativeBasics.Basic](../../InnerNilpotentPart/DerivativeBasics/Basic.lean) · [FunctionalWeights.FrameExpansion](FrameExpansion.lean)
 
 ## Files here
 
@@ -61,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 5 | [FunctionalWeights/WeightProperties](WeightProperties.lean) → [FunctionalWeights/WeightProperties](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/AllJets/FunctionalWeights/WeightProperties.lean) |
 | AuxiliaryTheorems.lean | 1 | [FunctionalWeights/WeightProperties](WeightProperties.lean) → [AllJets/AuxiliaryTheorems](../AuxiliaryTheorems.lean) |
 | FiniteOrderOperators | 1 | [FunctionalWeights/Basic](Basic.lean) → [FiniteOrderOperators/PiecewisePolynomials](../FiniteOrderOperators/PiecewisePolynomials.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [Scaling](Scaling.lean), imported by [ClosedGrou
 
 [CoordinateNorm/Scaling](Scaling.lean) → [BoundedConnection/Main](../../ClosedGroupsModuloCusps/BoundedConnection/Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Scaling.lean](Scaling.lean#L73) at line 73
+## Statement of `nu_down`
 
-~~~lean
-theorem nu_sc (hL : Lin io β) (hG : Gen β r) (k : ℕ) (hG' : Gen β (pr p k r)) :
-~~~
+In this directory, [CoordinateNorm.Scaling](Scaling.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Substitution.lean](Substitution.lean#L134) at line 134
+- $( \mathsf{hG} : \mathsf{Gen} \thinspace \beta \thinspace r )$
 
-~~~lean
-theorem coordSubst_inVariable (h0 : ∀ i, PowerSeries.constantCoeff (l i) = 0) (i : Fin (m + 1)) (g : PowerSeries CC) :
-~~~
+Here $\mathbf{N1}$ denotes `HolomorphicFunctions`.
+
+The conclusion is
+
+$$
+\exists C : \mathbb{R} , 0 \le C \land \forall f \in \mathbf{N1} \thinspace \beta \thinspace r , \mathsf{HLe} \thinspace \beta \thinspace r \thinspace f \thinspace ( C \cdot Q . \mathsf{nu} \thinspace r \thinspace f )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nu_down
+    (hG : Gen β r) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ f ∈ HolomorphicFunctions β r, HLe β r f (C * Q.nu r f)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GroupRingDensity"]
+    m1["Scaling"]
+    m2["SubstitutionDerivative"]
+    m3["CoordinateNorm.Main"]
+    m4["BoundedConnection.Main"]
+    m5["LeafRestriction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[CoordinateNorm.GroupRingDensity](GroupRingDensity.lean) · [CoordinateNorm.Scaling](Scaling.lean) · [CoordinateNorm.SubstitutionDerivative](SubstitutionDerivative.lean) · [CoordinateNorm.Main](Main.lean) · [BoundedConnection.Main](../../ClosedGroupsModuloCusps/BoundedConnection/Main.lean) · [RestrictionNorm.LeafRestriction](../RestrictionNorm/LeafRestriction.lean)
 
 ## Files here
 
@@ -67,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AxLemma | 1 | [CoordinateNorm/ExponentialSumRing](ExponentialSumRing.lean) → [AxLemma/Basic](../AxLemma/Basic.lean) |
 | ComponentsDerivatives | 1 | [CoordinateNorm/ExponentialSumRing](ExponentialSumRing.lean) → [ComponentsDerivatives/NormedFieldEmbedding](../ComponentsDerivatives/NormedFieldEmbedding.lean) |
 | CoordinateChange | 1 | [CoordinateNorm/Substitution](Substitution.lean) → [CoordinateChange/Substitution](../CoordinateChange/Substitution.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

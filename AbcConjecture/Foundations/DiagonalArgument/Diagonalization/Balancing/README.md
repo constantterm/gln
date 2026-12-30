@@ -16,17 +16,48 @@ One exit from this directory is [WindowAssignment](WindowAssignment.lean), impor
 
 [Balancing/WindowAssignment](WindowAssignment.lean) → [Diagonalization/Balancing](../Balancing.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [WindowAssignment.lean](WindowAssignment.lean#L136) at line 136
+## Statement of `exists_tag_eq_of_item_eq_some`
 
-~~~lean
-lemma final_size {N q a b : ℕ} (hN : 1 ≤ N) (hq : 1000 ≤ q) (ha : a ≤ 150 * (N * q)) (hb : b ≤ 5 * (N * q)) :
-~~~
+In this directory, [Balancing.LabelMap](LabelMap.lean#L86) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Control.lean](Control.lean#L194) at line 194
+- $\lbrace n \thinspace z \rbrace$
 
-~~~lean
-theorem control (hF : Fn s fun x => windowControl (wordCode ν) cw (ls x) (tg x))
-~~~
+- $( h : \mathsf{item} \thinspace \nu \thinspace \mathsf{occ} \thinspace n = \mathsf{some} \thinspace z )$
+
+The conclusion is
+
+$$
+\exists j \thinspace s , \mathsf{tg} \thinspace j \thinspace s = \mathsf{some} \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma exists_tag_eq_of_item_eq_some
+    {n z}
+    (h : item ν occ n = some z) :
+    ∃ j s, tg j s = some z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["LabelMap"]
+    m2["Control"]
+    m3["ControlSizes"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Diagonalization.Defs](../Defs.lean) · [Balancing.LabelMap](LabelMap.lean) · [Balancing.Control](Control.lean) · [Balancing.ControlSizes](ControlSizes.lean)
 
 ## Files here
 
@@ -59,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Balancing.lean | 1 | [Balancing/WindowAssignment](WindowAssignment.lean) → [Diagonalization/Balancing](../Balancing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [Statement](Statement.lean), imported by [Assemb
 
 [SolubleTransfers/Statement](Statement.lean) → [SolubleTransfers/StatementComparison](../../Assembly/SolubleTransfers/StatementComparison.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L7) at line 7
+## Statement of `exists_delta`
 
-~~~lean
-def IsTower (F K : Type) [Field F] [Field K] [Algebra F K] : Prop :=
-~~~
+In a related module on the import path, [HilbertModularForms.FourierCoefficients](../../AutomorphicForms/HilbertModularForms/FourierCoefficients.lean#L480) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SerreConjecture.lean](SerreConjecture.lean#L5) at line 5
+- $\lbrace z : \mathsf{Pt} \thinspace F \rbrace$
 
-~~~lean
-abbrev ComplexAlgebraicIntegers : Type := integralClosure ℤ ℂ
-~~~
+- $( \mathsf{hz} : \mathsf{Up} \thinspace z )$
+
+The conclusion is
+
+$$
+\exists \delta : \mathbb{R} , 0 \lt \delta \land \forall w , \delta \le ( z \thinspace w ) . \mathsf{im}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_delta
+    {z : Pt F}
+    (hz : Up z) :
+    ∃ δ : ℝ, 0 < δ ∧ ∀ w, δ ≤ (z w).im
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SerreConjecture"]
+    m1["FourierCoefficients"]
+    m2["Statement"]
+    m3["FieldIsomorphism<br/>Transport"]
+    m4["MemLp"]
+    m5["AdelicGroup"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m4 --> m1
+    m5 --> m1
+```
+
+[SolubleTransfers.SerreConjecture](SerreConjecture.lean) · [HilbertModularForms.FourierCoefficients](../../AutomorphicForms/HilbertModularForms/FourierCoefficients.lean) · [CuspForms.Statement](../CuspForms/Statement.lean) · [HilbertModularForms.FieldIsomorphismTransport](../../AutomorphicForms/HilbertModularForms/FieldIsomorphismTransport.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [CuspidalBasics.AdelicGroup](../../AutomorphicForms/CuspidalBasics/AdelicGroup.lean)
 
 ## Files here
 
@@ -67,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reciprocity | 8 | [SolubleTransfers/Statement](Statement.lean) → [CMFields/Defs](../../../../Reciprocity/FontaineMazur/Automorphy/CMFields/Defs.lean) |
 | Icosahedral | 6 | [SolubleTransfers/Statement](Statement.lean) → [Icosahedral/StrongArtinAdmissibleStatement](../../../Icosahedral/StrongArtinAdmissibleStatement.lean) |
 | Assembly | 4 | [SolubleTransfers/Statement](Statement.lean) → [SolubleTransfers/StatementComparison](../../Assembly/SolubleTransfers/StatementComparison.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

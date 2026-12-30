@@ -16,17 +16,49 @@ One exit from this directory is [ClassMap](ClassMap.lean), imported by [Automorp
 
 [HarmonicCochains/ClassMap](ClassMap.lean) → [BottomDegreeCohomology/HarmonicPairing](../../../SolubleLayers/AutomorphicForms/BottomDegreeCohomology/HarmonicPairing.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ClassMap.lean](ClassMap.lean#L68) at line 68
+## Statement of `trace_ne`
 
-~~~lean
-theorem ArtinGalois.HarmonicCochainModel.classMapOfSphericalEigenAnyLevel_holds : ArtinGalois.HarmonicCochainModel.ClassMapOfSphericalEigenAnyLevel := by
-~~~
+In this directory, [HarmonicCochains.TwistHalfExponent](TwistHalfExponent.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Eigenclasses.lean](Eigenclasses.lean#L9) at line 9
+- $( m : \mathbb{N} )$
 
-~~~lean
-theorem ArtinGalois.HarmonicCochainModel.eigenclassHarmonicOfParts_holds : ArtinGalois.HarmonicCochainModel.EigenclassHarmonicOfParts := by
-~~~
+Here $\mathbf{N1}$ denotes `HermitianBasisMatrix`.
+
+The conclusion is
+
+$$
+\exists q : \mathsf{Sy} . \iota P \thinspace ( m + 1 ) , ( \mathsf{Sy} . \mathbf{N1}_{2} \thinspace q ) . \mathsf{trace} \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem trace_ne
+    (m : ℕ) :
+    ∃ q : Sy.ιP (m + 1), (Sy.HermitianBasisMatrix₂ q).trace ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmoothFunctions"]
+    m1["TwistHalfExponent"]
+    m2["DeRhamAugmentation.Main"]
+    m3["DeRhamDifferential.Main"]
+    m4["CochainToHarmonic"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[EulerPoincareKernels.SmoothFunctions](../../../../Functoriality/SmallRank/RealGroups/EulerPoincareKernels/SmoothFunctions.lean) · [HarmonicCochains.TwistHalfExponent](TwistHalfExponent.lean) · [DeRhamAugmentation.Main](../DeRhamAugmentation/Main.lean) · [DeRhamDifferential.Main](../DeRhamDifferential/Main.lean) · [HarmonicCochains.CochainToHarmonic](CochainToHarmonic.lean)
 
 ## Files here
 
@@ -80,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFieldsProofs | 3 | [HarmonicCochains/PositivePairing](PositivePairing.lean) → [HarmonicEigenclasses/Main](../../../AllFieldsProofs/AutomorphicForms/HarmonicEigenclasses/Main.lean) |
 | HarmonicForms | 3 | [HarmonicCochains/CochainToHarmonic](CochainToHarmonic.lean) → [HarmonicForms/Main](../HarmonicForms/Main.lean) |
 | CentralContraction | 1 | [HarmonicCochains/ClassMap](ClassMap.lean) → [CentralContraction/KunnethMain](../CentralContraction/KunnethMain.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [Commutation](Commutation.lean), imported by [Ge
 
 [WhittakerGrowth/Commutation](Commutation.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Commutation.lean](Commutation.lean#L104) at line 104
+## Statement of `anti_pad`
 
-~~~lean
-theorem main : AdelicBasicFactsHold → MirabolicHeckeCommute := by
-~~~
+In this directory, [WhittakerGrowth.LocalSum](LocalSum.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Lemmas.lean](Lemmas.lean#L53) at line 53
+- $( l : \mathsf{Fin} \thinspace J \to \mathbb{Z} )$
 
-~~~lean
-theorem main : EigenvectorFromZeros.St_gH := by
-~~~
+- $( h : \mathsf{Antitone} \thinspace ( \mathsf{padWithZeros} \thinspace ( J + 1 ) \thinspace l ) )$
+
+The conclusion is
+
+$$
+\mathsf{Antitone} \thinspace l \land 0 \le l
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem anti_pad
+    (l : Fin J → ℤ)
+    (h : Antitone (padWithZeros (J + 1) l)) :
+    Antitone l ∧ 0 ≤ l
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnramifiedValues"]
+    m1["LocalSum"]
+    m2["LocalAdditiveCharacter"]
+    m3["WhittakerAction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RankinSelbergHolomorphy.UnramifiedValues](../RankinSelbergHolomorphy/UnramifiedValues.lean) · [WhittakerGrowth.LocalSum](LocalSum.lean) · [HeckeOperators.LocalAdditiveCharacter](../HeckeOperators/LocalAdditiveCharacter.lean) · [WhittakerGrowth.WhittakerAction](WhittakerAction.lean)
 
 ## Files here
 
@@ -74,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | IwahoriForms | 1 | [WhittakerGrowth/ProductBounds](ProductBounds.lean) → [InnerProducts/HeckeIdentityKey](../../IwahoriForms/InnerProducts/HeckeIdentityKey.lean) |
 | LevelFunctionalEquation | 1 | [WhittakerGrowth/ProductBounds](ProductBounds.lean) → [LevelFunctionalEquation/IdeleOfInteger](../../LevelFunctionalEquation/IdeleOfInteger.lean) |
 | LocalLevelBound | 1 | [WhittakerGrowth/ColumnShift](ColumnShift.lean) → [LocalLevelBound/ColumnCoefficients](../../LocalLevelBound/ColumnCoefficients.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

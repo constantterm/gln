@@ -16,17 +16,52 @@ One exit from this directory is [EigenformPairing](EigenformPairing.lean), impor
 
 [BandPairing/EigenformPairing](EigenformPairing.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [EigenformPairing.lean](EigenformPairing.lean#L32) at line 32
+## Statement of `logDet_map_mul`
 
-~~~lean
-theorem main : AdelicBasicFactsHold → ReductionTheory.St_right → ReductionTheory.St_trans → GodementJacquet.BandVolumeFinite → ConverseTheoremPreliminaries.St_pure → SphericalFormNonzeroSatake → Spheric…
-~~~
+In this directory, [BandPairing.BandIntegrability](BandIntegrability.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BandIntegrability.lean](BandIntegrability.lean#L93) at line 93
+- $( \mathsf{hl} : \mathbf{N1} \thinspace k )$
 
-~~~lean
-theorem integrableOn_translate_mul_logDetBand (hb : GodementJacquet.BandVolumeFinite) (hl : IdeleLogNormProperties k) (hm : 0 < m) (a b : ℝ) (A B : G k m → ℂ) (cA : Continuous A) (cB : Continuous B)
-~~~
+- $( a \thinspace b : G \thinspace k \thinspace m )$
+
+Here $\mathbf{N1}$ denotes `IdeleLogNormProperties`.
+
+The conclusion is
+
+$$
+\mathsf{lnd} \thinspace ( a \cdot b ) = \mathsf{lnd} \thinspace a + \mathsf{lnd} \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem logDet_map_mul
+    (hl : IdeleLogNormProperties k)
+    (a b : G k m) :
+    lnd (a * b) = lnd a + lnd b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InverseOrbitSums"]
+    m1["BandIntegrability"]
+    m2["HeckeAdjoint"]
+    m3["Expansion"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[BandPairing.InverseOrbitSums](InverseOrbitSums.lean) · [BandPairing.BandIntegrability](BandIntegrability.lean) · [BandPairing.HeckeAdjoint](HeckeAdjoint.lean) · [WhittakerSupport.Expansion](../WhittakerSupport/Expansion.lean) · [BandIdentity.Main](../BandIdentity/Main.lean)
 
 ## Files here
 
@@ -63,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanConverse | 1 | [BandPairing/ElementarySymmetricAdjoint](ElementarySymmetricAdjoint.lean) → [HeckeOperators/Adjoint](../../ArchimedeanConverse/HeckeOperators/Adjoint.lean) |
 | EveryPlace | 1 | [BandPairing/EigenformPairing](EigenformPairing.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | WhittakerSupport | 1 | [BandPairing/BandIntegrability](BandIntegrability.lean) → [WhittakerSupport/Expansion](../WhittakerSupport/Expansion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

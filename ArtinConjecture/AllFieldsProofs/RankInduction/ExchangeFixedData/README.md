@@ -16,11 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [EveryField/RankI
 
 [ExchangeFixedData/Main](Main.lean) → [RankInduction/TwoFlags](../../../AllFields/EveryField/RankInduction/TwoFlags.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L375) at line 375
+## Statement of `turnMat_zero`
 
-~~~lean
-theorem mem_of_forall_pow {R : Type} [CommRing R] {L 𝔷 : Ideal R} (hL : ArtinSoluble.CA.IsCNL (R ⧸ L)) (hy : 𝔷 ≠ ⊤)
-~~~
+In this directory, [ExchangeFixedData.Main](Main.lean#L71) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace n : \mathbb{N} \rbrace$
+
+- $( t : \mathsf{Fin} \thinspace n \to R )$
+
+- $( v : \mathsf{WildPrime} \thinspace D . K )$
+
+The conclusion is
+
+$$
+\mathsf{turnMat} \thinspace D \thinspace 0 \thinspace t \thinspace v = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem turnMat_zero
+    {n : ℕ}
+    (t : Fin n → R)
+    (v : WildPrime D.K) :
+    turnMat D 0 t v = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Loci"]
+    m1["Main"]
+    m2["GroupIdentities"]
+    m3["TwoFlags"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RankInduction.Loci](../../../AllFields/EveryField/RankInduction/Loci.lean) · [ExchangeFixedData.Main](Main.lean) · [GaloisPoints.GroupIdentities](../../../AllFields/GaloisPoints/GroupIdentities.lean) · [RankInduction.TwoFlags](../../../AllFields/EveryField/RankInduction/TwoFlags.lean)
 
 ## Files here
 
@@ -45,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [ExchangeFixedData/Main](Main.lean) → [RankInduction/TwoFlags](../../../AllFields/EveryField/RankInduction/TwoFlags.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

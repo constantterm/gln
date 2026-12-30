@@ -16,17 +16,53 @@ One exit from this directory is [Kuhn](Kuhn.lean), imported by [Zeta/EisensteinK
 
 [CocycleValues/Kuhn](Kuhn.lean) → [EisensteinKronecker/Value](../Value.lean) → … 12 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Kuhn.lean](Kuhn.lean#L108) at line 108
+## Statement of `exists_int`
 
-~~~lean
-theorem kuhn_value (ne : φ ≠ 0) (o : Fin (r + 1) ≃ n × X.Φ) {I : Type} [MulAction (Tor r) I] (e : I → ChartCandidate (n × X.Φ)) (π : ChartCandidate (n × X.Φ) → I)
-~~~
+In this directory, [CocycleValues.Level](Level.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Uniqueness.lean](Uniqueness.lean#L90) at line 90
+- $\lbrace I : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem stair_steps (hφ : φ ∈ ball X N y) {γ : Tor r →* GL n k} (hγ : ∀ g, γ g ∈ sym X N y φ) (o : Fin (r + 1) ≃ n × X.Φ)
-~~~
+- $[ \mathsf{Fintype} \thinspace I ]$
+
+- $( x : I \to k )$
+
+The conclusion is
+
+$$
+\exists D : \mathbb{N} , D \ne 0 \land \forall i , \mathsf{IsIntegral} \thinspace \mathbb{Z} \thinspace ( D \cdot x \thinspace i )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_int
+    {I : Type}
+    [Fintype I]
+    (x : I → k) :
+    ∃ D : ℕ, D ≠ 0 ∧ ∀ i, IsIntegral ℤ (D * x i)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Level"]
+    m2["Lattice"]
+    m3["Unfolding"]
+    m4["Cocycle"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[EisensteinKronecker.Basic](../Basic.lean) · [CocycleValues.Level](Level.lean) · [LocalCohomology.Lattice](../LocalCohomology/Lattice.lean) · [EisensteinKronecker.Unfolding](../Unfolding.lean) · [CocycleValues.Cocycle](Cocycle.lean)
 
 ## Files here
 
@@ -62,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Value.lean | 2 | [CocycleValues/Kuhn](Kuhn.lean) → [EisensteinKronecker/Value](../Value.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

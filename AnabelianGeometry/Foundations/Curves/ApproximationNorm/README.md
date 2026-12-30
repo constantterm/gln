@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [Curves/ResidueDi
 
 [ApproximationNorm/Main](Main.lean) → [ResidueDiscCount/Main](../ResidueDiscCount/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `valuation_lt_one_iff_inv_not_mem₂`
 
-~~~lean
-theorem existsApproximateInverseConstants_holds (h0 : M0) : ExistsApproximateInverseConstants := by
-~~~
+In this directory, [ApproximationNorm.GaussExtensions](GaussExtensions.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RootsInDisc.lean](RootsInDisc.lean#L18) at line 18
+- $\lbrace L : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem sum_eq_card_roots_filter_sub (b : ConstantFieldWithResidueMap l Ω κ) (t : F) (E : HDiv Ω F) (c : b.O) (P Q : Polynomial Ω)
-~~~
+- $[ \mathsf{Field} \thinspace L ]$
+
+- $( A : \mathbf{N1} \thinspace L )$
+
+- $( x : L )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+A . \mathsf{valuation} \thinspace x \lt 1 \leftrightarrow ( x = 0 \lor x^{-1} \notin A )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_lt_one_iff_inv_not_mem₂
+    {L : Type}
+    [Field L]
+    (A : ValuationSubring L)
+    (x : L) :
+    A.valuation x < 1 ↔ (x = 0 ∨ x⁻¹ ∉ A)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Constants"]
+    m1["GaussExtensions"]
+    m2["FiniteOverTranscendental"]
+    m3["NormNearConstant"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CurveModels.Constants](../../Statements/CurveModels/Constants.lean) · [ApproximationNorm.GaussExtensions](GaussExtensions.lean) · [SupremumNorm.FiniteOverTranscendental](../../Valuations/SupremumNorm/FiniteOverTranscendental.lean) · [ApproximationNorm.NormNearConstant](NormNearConstant.lean)
 
 ## Files here
 
@@ -59,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ResidueDiscCount | 1 | [ApproximationNorm/Main](Main.lean) → [ResidueDiscCount/Main](../ResidueDiscCount/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [Koszul](Koszul.lean), imported by [LinearMethod
 
 [Algebra/Koszul](Koszul.lean) → [Crystalline/ErrorTerm](../ErrorTerm.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Koszul.lean](Koszul.lean#L126) at line 126
+## Statement of `cech`
 
-~~~lean
-theorem diagonal (M : Matrix n n F) (ξ : n → O)
-~~~
+In this directory, [Algebra.Koszul](Koszul.lean#L85) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BorelWeil.lean](BorelWeil.lean#L9) at line 9
+- $( u : n \to F )$
 
-~~~lean
-theorem borelWeil (ha : ∀ b, 2 ≤ a b)
-~~~
+- $( \mathsf{hu} : \forall k \thinspace l , u \thinspace k - u \thinspace l \in \mathsf{away} \thinspace ( t \thinspace k \cdot t \thinspace l ) )$
+
+The conclusion is
+
+$$
+\exists k \thinspace l \thinspace v , l \ne k \land u \thinspace k - v \in \mathsf{away} \thinspace ( t \thinspace k ) \land u \thinspace l - v \in \mathsf{away} \thinspace ( t \thinspace l )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cech
+    (u : n → F)
+    (hu : ∀ k l, u k - u l ∈ away (t k * t l)) :
+    ∃ k l v, l ≠ k ∧ u k - v ∈ away (t k) ∧ u l - v ∈ away (t l)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Koszul"]
+    m1["ErrorTerm"]
+    m2["Forms"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[Algebra.Koszul](Koszul.lean) · [Crystalline.ErrorTerm](../ErrorTerm.lean) · [Kurihara.Forms](../Kurihara/Forms.lean)
 
 ## Files here
 
@@ -50,5 +79,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ErrorTerm.lean | 1 | [Algebra/Koszul](Koszul.lean) → [Crystalline/ErrorTerm](../ErrorTerm.lean) |
 | PositionCondition | 1 | [Algebra/BorelWeil](BorelWeil.lean) → [PositionCondition/FormComparison](../PositionCondition/FormComparison.lean) |
 | RegularFunctions.lean | 1 | [Algebra/ErrorRegularity](ErrorRegularity.lean) → [Crystalline/RegularFunctions](../RegularFunctions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

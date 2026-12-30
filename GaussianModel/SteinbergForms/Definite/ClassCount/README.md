@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Definite/FarClas
 
 [ClassCount/Main](Main.lean) → [FarClasses/Parameters](../FarClasses/Parameters.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `hull_cons`
 
-~~~lean
-theorem flatRankLe (apt : IsApt C X) (fin : IsFinite e) (symm : ∀ u, e u⁻¹ = e u) (zero : ∫ u, e u = 0) (T : Legs.Tower C.N) :
-~~~
+In this directory, [ClassCount.WallRemoval](WallRemoval.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RankBound.lean](RankBound.lean#L39) at line 39
+- $( v : J \to T )$
 
-~~~lean
-theorem exists_obeysOver (apt : IsApt C X) {c : Equiv.Perm (Fin r) → ℝ} (h : Integrable e) (rel : Relates e c) (T : Legs.Tower C.N) :
-~~~
+- $( l )$
+
+The conclusion is
+
+$$
+\mathsf{hull} \thinspace ( v : : l ) = \mathsf{hull} \thinspace l \cup \mathsf{hull} \thinspace [ v ]
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hull_cons
+    (v : J → T)
+    (l) :
+    hull (v :: l) = hull l ∪ hull [v]
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Acyclic"]
+    m1["WallRemoval"]
+    m2["Cohomology"]
+    m3["ColumnInjectivity"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ClassCount.Acyclic](Acyclic.lean) · [ClassCount.WallRemoval](WallRemoval.lean) · [ClassCount.Cohomology](Cohomology.lean) · [ClassCount.ColumnInjectivity](ColumnInjectivity.lean)
 
 ## Files here
 
@@ -63,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | WangSpecialCase | 2 | [ClassCount/RankBound](RankBound.lean) → [Embeddings/Pairing](../WangSpecialCase/Embeddings/Pairing.lean) |
 | FarClasses | 1 | [ClassCount/Main](Main.lean) → [FarClasses/Parameters](../FarClasses/Parameters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

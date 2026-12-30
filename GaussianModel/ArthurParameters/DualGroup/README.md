@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [ArthurParameters
 
 [DualGroup/Main](Main.lean) → [TraceBound/Main](../TraceBound/Main.lean) → [ArthurParameters/Main](../Main.lean) → [Results/Beyond](../../../Results/Beyond.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L42) at line 42
+## Statement of `turn_inv`
 
-~~~lean
-theorem arthur_of_traceBound (change : G.BaseChange) (faithful : ∀ i, V.e i ≠ 0) {σ : Equiv.Perm m} (dual : ∀ a, V.wt (σ a) = -V.wt a)
-~~~
+In this directory, [DualGroup.DualAction](DualAction.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DualLieAlgebra.lean](DualLieAlgebra.lean#L26) at line 26
+- $( x )$
 
-~~~lean
-theorem exists_dual (C : Cartan ι) :
-~~~
+The conclusion is
+
+$$
+\mathsf{turn} \thinspace A \thinspace g^{-1} \thinspace ( \mathsf{turn} \thinspace A \thinspace g \thinspace x ) = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem turn_inv
+    (x) :
+    turn A g⁻¹ (turn A g x) = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TensorPower"]
+    m1["DualAction"]
+    m2["ChevalleyPresentation"]
+    m3["DualLieAlgebra"]
+    m4["PolarForm"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[DualGroup.TensorPower](TensorPower.lean) · [DualGroup.DualAction](DualAction.lean) · [DualGroup.ChevalleyPresentation](ChevalleyPresentation.lean) · [DualGroup.DualLieAlgebra](DualLieAlgebra.lean) · [DualGroup.PolarForm](PolarForm.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Satake | 2 | [DualGroup/TensorPower](TensorPower.lean) → [Satake/Defs](../Satake/Defs.lean) |
 | Spectrum | 2 | [DualGroup/DualLieAlgebra](DualLieAlgebra.lean) → [Induction/RankOne](../Spectrum/Induction/RankOne.lean) |
 | TraceBound | 1 | [DualGroup/Main](Main.lean) → [TraceBound/Main](../TraceBound/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

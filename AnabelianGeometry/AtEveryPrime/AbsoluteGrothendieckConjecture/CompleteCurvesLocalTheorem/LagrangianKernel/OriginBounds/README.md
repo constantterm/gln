@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [CompleteCurvesLo
 
 [OriginBounds/Main](Main.lean) → [LagrangianKernel/HalfDimension](../HalfDimension.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L44) at line 44
+## Statement of `co_one_add_lam_mul_C_X_origin_atEveryPrime`
 
-~~~lean
-theorem originBounds_of_almostOrthonormalBasis_atEveryPrime (p : ℕ) [Fact p.Prime] : Gfx_Cut → TateAlgebraModuleAlmostOrthonormalBasisLattice → originBoundsWeightOnePartAtEveryPrime p := by
-~~~
+In this directory, [OriginBounds.Jets](Jets.lean#L18) gives the following theorem. Section variables and instances remain in scope.
 
-From [Jets.lean](Jets.lean#L69) at line 69
+Here $\mathbf{N1}$ denotes `IteratedPowerSeries`.
 
-~~~lean
-theorem wedgeOperator_mulVec_leading_co_wedge_atEveryPrime {v : Fin R → IteratedPowerSeries D.K} (hv : IsPlaneEigenvectorModulo D.T D.cu D.x v) {i j : ℕ}
-~~~
+The conclusion is
+
+$$
+\mathsf{co} \thinspace ( 1 + \mathsf{kC} \thinspace D . \mathsf{lam} \cdot \mathsf{PowerSeries} . C \thinspace \mathsf{PowerSeries} . X : \mathbf{N1} \thinspace D . K ) \thinspace 0 \thinspace 0 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem co_one_add_lam_mul_C_X_origin_atEveryPrime :
+    co (1 + kC D.lam * PowerSeries.C PowerSeries.X : IteratedPowerSeries D.K) 0 0 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Complete<br/>CurvesLocalTheorem.LagrangianKernel.OriginBounds.Jets"]
+    m2["Basic"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.Complete<br/>CurvesLocalTheorem.LagrangianKernel.OriginBounds.Jets"]
+    m4["LineCoefficients"]
+    m5["WeightOnePart"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LagrangianKernel.Defs](../Defs.lean) · [OriginBounds.Jets](Jets.lean) · [LevelRings.Basic](../../../ConstantClasses/LevelRings/Basic.lean) · [OriginBounds.Jets](../../../../../AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/LagrangianKernel/OriginBounds/Jets.lean) · [OriginBounds.LineCoefficients](LineCoefficients.lean) · [OriginBounds.WeightOnePart](WeightOnePart.lean)
 
 ## Files here
 
@@ -61,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | HalfDimension.lean | 1 | [OriginBounds/Main](Main.lean) → [LagrangianKernel/HalfDimension](../HalfDimension.lean) |
 | RestrictedForm.lean | 1 | [OriginBounds/Jets](Jets.lean) → [LagrangianKernel/RestrictedForm](../RestrictedForm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

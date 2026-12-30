@@ -16,17 +16,47 @@ One exit from this directory is [DegreesCells](DegreesCells.lean), imported by [
 
 [ModuleAction/DegreesCells](DegreesCells.lean) → [LengthDimension/GradedModule](../GradedModule.lean) → … 16 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [DegreesCells.lean](DegreesCells.lean#L40) at line 40
+## Statement of `exists_mk`
 
-~~~lean
-theorem move (ε : WittPolynomials.Pt p B (PrimeFieldClosure₂ p)) (d : B → ℕ) : (a.G.sub {d}).mapEnd (pv a.T ε) ≤
-~~~
+In this directory, [ModuleAction.RescaledLength](RescaledLength.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GradingAction.lean](GradingAction.lean#L122) at line 122
+- $( y : ( \mathsf{sq0} \thinspace A ) . \mathsf{toPP} . W )$
 
-~~~lean
-theorem exists_induced : ∃ a : GAct Z.N j, IsInduced C Z a := by
-~~~
+The conclusion is
+
+$$
+\exists x : A . 1 , \mathsf{Submodule} . \mathsf{Quotient} . \mathsf{mk} \thinspace x = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mk
+    (y : (sq0 A).toPP.W) :
+    ∃ x : A.1, Submodule.Quotient.mk x = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteGradings"]
+    m1["RescaledLength"]
+    m2["GradingAction"]
+    m3["Defs"]
+    m4["DegreesCells"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[LengthDimension.FiniteGradings](../FiniteGradings.lean) · [ModuleAction.RescaledLength](RescaledLength.lean) · [ModuleAction.GradingAction](GradingAction.lean) · [LengthDimension.Defs](../Defs.lean) · [ModuleAction.DegreesCells](DegreesCells.lean)
 
 ## Files here
 
@@ -55,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GradedModule.lean | 1 | [ModuleAction/DegreesCells](DegreesCells.lean) → [LengthDimension/GradedModule](../GradedModule.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

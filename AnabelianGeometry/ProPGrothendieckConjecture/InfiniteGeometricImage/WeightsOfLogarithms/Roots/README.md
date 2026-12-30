@@ -16,17 +16,47 @@ One exit from this directory is [Transfer](Transfer.lean), imported by [AffineAc
 
 [Roots/Transfer](Transfer.lean) → [Frame/UnitLogarithm](../../AffineAction/Frame/UnitLogarithm.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Transfer.lean](Transfer.lean#L130) at line 130
+## Statement of `exists_fixed_vector_of_unipotent₄`
 
-~~~lean
-theorem transfer_statement_of (lf : LF) (inn : InnerOverFieldAtAllDepths) (rt : SO.U.UnipotentRoots) : PositiveWeightTower := by
-~~~
+In this directory, [Roots.FlagStep](FlagStep.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RootInclusion.lean](RootInclusion.lean#L56) at line 56
+- $( n : \forall c , \mathsf{IsNilpotent} \thinspace ( \rho \thinspace c - 1 ) )$
 
-~~~lean
-theorem liesOverRationalPointOutside_inclusion (o : IsOpen (U : Set Y.Q)) (cr : IsOpenCharacteristicSubgroup O) (le : O ≤ U) (lb : B' ≤ B) (kb : Kb U k B) (kb' : Kb O k B') {N} (g : IsUnipotentLogarithm…
-~~~
+The conclusion is
+
+$$
+\exists x \ne 0 , \forall c , \rho \thinspace c \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_fixed_vector_of_unipotent₄
+    (n : ∀ c, IsNilpotent (ρ c - 1)) :
+    ∃ x ≠ 0, ∀ c, ρ c x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part02"]
+    m1["FlagStep"]
+    m2["TriangularFlatStatements"]
+    m3["PowerSeriesRing"]
+    m4["UnitCocycle"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Lemmas.Part02](../../../IrreducibleLayers/SurfaceGroupCase/Lemmas/Part02.lean) · [Roots.FlagStep](FlagStep.lean) · [InfiniteGeometricImage.TriangularFlatStatements](../../TriangularFlatStatements.lean) · [FrattiniDescent.PowerSeriesRing](../../../IrreducibleLayers/FrattiniDescent/PowerSeriesRing.lean) · [Roots.UnitCocycle](UnitCocycle.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AffineAction | 11 | [Roots/Transfer](Transfer.lean) → [Frame/UnitLogarithm](../../AffineAction/Frame/UnitLogarithm.lean) |
 | Main.lean | 2 | [Roots/FirstJet](FirstJet.lean) → [InfiniteGeometricImage/Main](../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

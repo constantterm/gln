@@ -16,17 +16,49 @@ One exit from this directory is [StripGrowth](StripGrowth.lean), imported by [Fo
 
 [Twists/StripGrowth](StripGrowth.lean) → [Mellin/Main](../FourthMoment/Mellin/Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [StripGrowth.lean](StripGrowth.lean#L97) at line 97
+## Statement of `mirror_line`
 
-~~~lean
-theorem slow (h : Tame f a b) (lt : a < b) {M : ℝ} {k : ℕ} (p : 0 ≤ M) (e : ∀ s : ℂ, s.re = a ∨ s.re = b → ‖f s‖ ≤ M * (1 + |s.im|) ^ k) : Slow f a b :=
-~~~
+In this directory, [Twists.FunctionalEquation](FunctionalEquation.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RieszMeans.lean](RieszMeans.lean#L117) at line 117
+- $( t : \mathbb{R} )$
 
-~~~lean
-theorem Sums.twistedIdealSum_eq {a} {ψ : Hecke F} (h : Sums (fun 𝔫 => a 𝔫 * ψ.χ 𝔫) L) (one : 1 ≤ B) (T x : ℝ) :
-~~~
+The conclusion is
+
+$$
+1 - \mathsf{conj} \thinspace ( 1 / 2 + t \cdot I ) = 1 / 2 + t \cdot I
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mirror_line
+    (t : ℝ) :
+    1 - conj (1 / 2 + t * I) = 1 / 2 + t * I
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RieszMeans"]
+    m1["FunctionalEquation"]
+    m2["Counting"]
+    m3["Main"]
+    m4["CoverEquations"]
+    m5["DifferenceEquationFactor"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Twists.RieszMeans](RieszMeans.lean) · [Twists.FunctionalEquation](FunctionalEquation.lean) · [Ideals.Counting](../Ideals/Counting.lean) · [Twists.Main](Main.lean) · [Twists.CoverEquations](CoverEquations.lean) · [StandardLFunction.DifferenceEquationFactor](../StandardLFunction/DifferenceEquationFactor.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | StandardLFunction | 3 | [Twists/Main](Main.lean) → [StandardLFunction/FiniteEquations](../StandardLFunction/FiniteEquations.lean) |
 | AdjointSquare | 2 | [Twists/RiemannImpliesLindelof](RiemannImpliesLindelof.lean) → [AdjointSquare/HolomorphicQuotients](../AdjointSquare/HolomorphicQuotients.lean) |
 | FourthMoment | 2 | [Twists/StripGrowth](StripGrowth.lean) → [Mellin/Main](../FourthMoment/Mellin/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

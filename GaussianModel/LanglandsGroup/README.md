@@ -16,17 +16,47 @@ One exit from this directory is [Statement](Statement.lean), imported by [Result
 
 [LanglandsGroup/Statement](Statement.lean) → [Results/Definitions](../../Results/Definitions.lean) → [Results/All](../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L21) at line 21
+## Statement of `blocks_cell`
 
-~~~lean
-structure IsCopy (u : Site × J ↪ Site) (A : Family V L) (A' : Family V L') : Prop where
-~~~
+In this directory, [LanglandsGroup.AuxiliaryFactorCopy](AuxiliaryFactorCopy.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Models/Defs.lean](Models/Defs.lean#L9) at line 9
+- $( g \thinspace s \thinspace t )$
 
-~~~lean
-structure Equipped (L : Lin) [World L] : Prop where
-~~~
+The conclusion is
+
+$$
+\mathsf{blocks} \thinspace g \thinspace ( \mathsf{cell} \thinspace ( s , t ) ) = \mathsf{cell} \thinspace ( g \thinspace s , t )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem blocks_cell
+    (g s t) :
+    blocks g (cell (s, t)) = cell (g s, t)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["AuxiliaryFactorCopy"]
+    m2["Basic"]
+    m3["CountableParts"]
+    m4["Transfer"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LanglandsGroup.Statement](Statement.lean) · [LanglandsGroup.AuxiliaryFactorCopy](AuxiliaryFactorCopy.lean) · [OperatorCorrespondence.Basic](../Foundations/Laurent/OperatorCorrespondence/Basic.lean) · [Galois.CountableParts](../RankTwo/SecondReduction/Orbits/Galois/CountableParts.lean) · [LanglandsGroup.Transfer](Transfer.lean)
 
 ## Subdirectories
 
@@ -86,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SteinbergForms | 25 | [LanglandsGroup/TransferCountabilityGerms](TransferCountabilityGerms.lean) → [Patching/Main](../SteinbergForms/TrueCovers/Patching/Main.lean) |
 | FormsAsCovers | 23 | [Models/Defs](Models/Defs.lean) → [FormsAsCovers/Statement](../FormsAsCovers/Statement.lean) |
 | Corollaries | 6 | [Models/MatrixModel](Models/MatrixModel.lean) → [Galois/Main](../Corollaries/Galois/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

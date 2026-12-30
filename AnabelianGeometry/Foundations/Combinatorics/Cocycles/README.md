@@ -16,17 +16,63 @@ One exit from this directory is [TrianglesAndStars](TrianglesAndStars.lean), imp
 
 [Cocycles/TrianglesAndStars](TrianglesAndStars.lean) → [KummerTheory/OrderAtPlace](../../Statements/KummerTheory/OrderAtPlace.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TrianglesAndStars.lean](TrianglesAndStars.lean#L3) at line 3
+## Statement of `exists_maximal_pairwise_finset`
 
-~~~lean
-def CocycleEdgesTriangleOrStar : Prop :=
-~~~
+In this directory, [Cocycles.MaximalFamily](MaximalFamily.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MaximalFamily.lean](MaximalFamily.lean#L9) at line 9
+- $\lbrace \alpha : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem exists_maximal_pairwise_finset {α : Type} (P : Set α) (R : α → α → Prop) (hsym : ∀ a b, R a b → R b a)
-~~~
+- $( P : \mathsf{Set} \thinspace \alpha )$
+
+- $( R : \alpha \to \alpha \to \mathsf{Prop} )$
+
+- $( \mathsf{hsym} : \forall a \thinspace b , R \thinspace a \thinspace b \to R \thinspace b \thinspace a )$
+
+- $( \mathsf{hirr} : \forall a , \neg R \thinspace a \thinspace a )$
+
+- $( D : \mathbb{N} )$
+
+$$
+( \mathsf{hD} : \forall T : \mathsf{Finset} \thinspace \alpha , ( T : \mathsf{Set} \thinspace \alpha ) \subseteq P \to ( T : \mathsf{Set} \thinspace \alpha ) . \mathsf{Pairwise} \thinspace R \to T . \mathsf{card} \le D )
+$$
+
+The conclusion is
+
+$$
+\exists T : \mathsf{Finset} \thinspace \alpha , ( T : \mathsf{Set} \thinspace \alpha ) \subseteq P \land \forall a \in P , \exists b \in T , \neg R \thinspace b \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_maximal_pairwise_finset
+    {α : Type}
+    (P : Set α)
+    (R : α → α → Prop)
+    (hsym : ∀ a b, R a b → R b a)
+    (hirr : ∀ a, ¬ R a a)
+    (D : ℕ)
+    (hD : ∀ T : Finset α, (T : Set α) ⊆ P → (T : Set α).Pairwise R → T.card ≤ D) :
+    ∃ T : Finset α, (T : Set α) ⊆ P ∧ ∀ a ∈ P, ∃ b ∈ T, ¬ R b a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MaximalFamily"]
+    m1["ConstantCompositum"]
+    m2["FiniteOrbits"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[Cocycles.MaximalFamily](MaximalFamily.lean) · [Places.ConstantCompositum](../../Valuations/Places/ConstantCompositum.lean) · [Places.FiniteOrbits](../../Valuations/Places/FiniteOrbits.lean)
 
 ## Files here
 
@@ -45,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Statements | 2 | [Cocycles/TrianglesAndStars](TrianglesAndStars.lean) → [KummerTheory/OrderAtPlace](../../Statements/KummerTheory/OrderAtPlace.lean) |
 | Valuations | 1 | [Cocycles/MaximalFamily](MaximalFamily.lean) → [Places/ConstantCompositum](../../Valuations/Places/ConstantCompositum.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

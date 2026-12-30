@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [RankTwo/Points/T
 
 [ShortDirections/Main](Main.lean) → [Points/TypicalPrime](../../TypicalPrime.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L122) at line 122
+## Statement of `exists_int`
 
-~~~lean
-theorem blocksFill : BlocksFill Y.toRules where
-~~~
+In this directory, [ShortDirections.FareyShortDirections](FareyShortDirections.lean#L99) gives the following theorem. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L13) at line 13
+Here $\mathbf{N1}$ denotes `IntegralAtPrime`.
 
-~~~lean
-structure Spread (p : RayPrime) (c : α → Qbar) : Prop where
-~~~
+The conclusion is
+
+$$
+\exists ( n : \mathbb{Z} ) \thinspace ( u : \mathsf{Qbar} ) , \mathsf{Powers} \thinspace ( \mathbf{N1} \thinspace W \thinspace p ) \thinspace u \land z = n + ( p : \mathbb{N} ) \cdot u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_int :
+    ∃ (n : ℤ) (u : Qbar), Powers (IntegralAtPrime W p) u ∧ z = n + (p : ℕ) * u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FullSets"]
+    m1["FareyShortDirections"]
+    m2["ShortIntegerMatrices"]
+    m3["Basic"]
+    m4["ShortVectorForms"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ShortDirections.FullSets](FullSets.lean) · [ShortDirections.FareyShortDirections](FareyShortDirections.lean) · [Lattices.ShortIntegerMatrices](../../../Lattices/ShortIntegerMatrices.lean) · [Planes.Basic](../../../Planes/Basic.lean) · [ShortDirections.ShortVectorForms](ShortVectorForms.lean)
 
 ## Files here
 
@@ -69,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 1 | [ShortDirections/Main](Main.lean) → [Cuts/Main](../Main.lean) |
 | OnePlace.lean | 1 | [ShortDirections/Defs](Defs.lean) → [Cuts/OnePlace](../OnePlace.lean) |
 | RandomGaussPoint.lean | 1 | [ShortDirections/Defs](Defs.lean) → [Cuts/RandomGaussPoint](../RandomGaussPoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,58 @@ One exit from this directory is [ConstantMoments](ConstantMoments.lean), importe
 
 [Moments/ConstantMoments](ConstantMoments.lean) → [Assembly/Main](../Assembly/Main.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [ConstantMoments.lean](ConstantMoments.lean#L17) at line 17
+## Statement of `weight_derivation_add`
 
-~~~lean
-theorem innerOrConstantMoments_of_hypotheses (fx : NormalSubgroupNodeGivesNode) (h2 : ProPGrothendieck.SO.H.H2) (h3 : ProPGrothendieck.SO.H.H3) (h4 : ProPGrothendieck.SO.H.H4) (h5 : ProPGrothendieck.SO.…
-~~~
+In this directory, [Moments.PowerSeriesEmbeddings](PowerSeriesEmbeddings.lean#L80) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L7) at line 7
+- $\lbrace A : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem movingWeightPlane_of_gaugeMinors (fs : StablePieceAtOne) (gd : DoubleWeightGoodPoint) (mg : GaugeMinorsStatement) : MovingWeightPlaneStatement :=
-~~~
+- $[ \mathsf{CommRing} \thinspace A ]$
+
+- $( \beta : A )$
+
+- $( f \thinspace g : \mathbf{N1} \thinspace A )$
+
+Here $\mathbf{N1}$ denotes `PolynomialPowerSeries`, $\mathbf{N2}$ denotes `WeightedDerivative`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace \beta \thinspace ( f + g ) = \mathbf{N2} \thinspace \beta \thinspace f + \mathbf{N2} \thinspace \beta \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem weight_derivation_add
+    {A : Type}
+    [CommRing A]
+    (β : A)
+    (f g : PolynomialPowerSeries A) :
+    WeightedDerivative β (f + g) = WeightedDerivative β f + WeightedDerivative β g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeightParts"]
+    m1["PowerSeriesEmbeddings"]
+    m2["CommonField"]
+    m3["SumOfExponents"]
+    m4["Degree"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[LogarithmWeights.WeightParts](../../../LogarithmWeights/WeightParts.lean) · [Moments.PowerSeriesEmbeddings](PowerSeriesEmbeddings.lean) · [Moments.CommonField](CommonField.lean) · [Moments.SumOfExponents](SumOfExponents.lean) · [RationalPlane.Degree](../../RationalPlane/Degree.lean)
 
 ## Files here
 
@@ -59,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 2 | [Moments/ConstantMoments](ConstantMoments.lean) → [Assembly/Main](../Assembly/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [LineBundles](LineBundles.lean), imported by [Ra
 
 [Jets/LineBundles](LineBundles.lean) → [SignComparison/Defs](../../SignComparison/Defs.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LineBundles.lean](LineBundles.lean#L184) at line 184
+## Statement of `line_map`
 
-~~~lean
-theorem exists_frame_map (e : Changes 𝓕 𝓖) {α : Type} [Countable α] {X : α → ∀ n, Sys (Ω' n)} (x : ∀ j, 𝓖.Line (X j)) :
-~~~
+In this directory, [Jets.BaseChange](BaseChange.lean#L145) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BaseChangeHulls.lean](BaseChangeHulls.lean#L36) at line 36
+- $( x : ( K . \mathsf{scaled} \thinspace u ) . \mathsf{Line} \thinspace X )$
 
-~~~lean
-theorem exists_base_map {X : α → ∀ n, Sys (Ω' n)} {β : Type} [Countable β] {B : β → ∀ n, Sys (Ω n)} (x : ∀ j, 𝓖.Over (X j)) (b : ∀ j, 𝓕.Over (B j)) :
-~~~
+The conclusion is
+
+$$
+( T . \mathsf{map} \thinspace f ) . \mathsf{Line} \thinspace ( \mathsf{seq} \thinspace f \thinspace X ) \leftrightarrow T . \mathsf{Line} \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem line_map
+    (x : (K.scaled u).Line X) :
+    (T.map f).Line (seq f X) ↔ T.Line X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IdealSections"]
+    m1["BaseChange"]
+    m2["FatPointExistence"]
+    m3["ErrorComparison"]
+    m4["ConstantQuotient"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Jets.IdealSections](IdealSections.lean) · [Jets.BaseChange](BaseChange.lean) · [Jets.FatPointExistence](FatPointExistence.lean) · [Jets.ErrorComparison](ErrorComparison.lean) · [Taylor.ConstantQuotient](Taylor/ConstantQuotient.lean)
 
 ## Subdirectories
 
@@ -88,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | IdealMultipliers | 4 | [Jets/FatPointExistence](FatPointExistence.lean) → [IdealMultipliers/Descent](../IdealMultipliers/Descent.lean) |
 | SharedClass | 4 | [Jets/FatPointExistence](FatPointExistence.lean) → [SharedClass/ResidueFieldJets](../SharedClass/ResidueFieldJets.lean) |
 | SignComparison | 4 | [Jets/LineBundles](LineBundles.lean) → [SignComparison/Defs](../../SignComparison/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

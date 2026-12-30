@@ -16,17 +16,47 @@ One exit from this directory is [TranscendentalRoots](TranscendentalRoots.lean),
 
 [ProductFormula/TranscendentalRoots](TranscendentalRoots.lean) → [MainConjecture/Edge](../../../MainConjecture/Edge.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [TranscendentalRoots.lean](TranscendentalRoots.lean#L152) at line 152
+## Statement of `finite_inf`
 
-~~~lean
-theorem far_root (y : IsBase A 𝔶) (v : TamePrime D.K) : ∀ᶠ S in far A, ∀ 𝔠 : Cond D.K, 𝔠.At 𝔶 → C.edge ∈ 𝔠.zero → ∀ (k : Type) [Field k] [CharZero k] (s : 𝒰 O D.K n →+* k),
-~~~
+In this directory, [ProductFormula.SeparatingPrimes](SeparatingPrimes.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Units.lean](Units.lean#L189) at line 189
+- $( E : \iota \to \mathsf{Submodule} \thinspace k \thinspace H )$
 
-~~~lean
-theorem exists_units (y : AllSimple A 𝔶) (b) : ∀ᶠ S in high A, ∃ u : 𝔷.Units n S, IsUnits u C 𝔶 b := by
-~~~
+The conclusion is
+
+$$
+\exists s : \mathsf{Finset} \thinspace \iota , \forall i , s . \mathsf{inf} \thinspace E \le E \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem finite_inf
+    (E : ι → Submodule k H) :
+    ∃ s : Finset ι, ∀ i, s.inf E ≤ E i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ThetaRules"]
+    m1["SeparatingPrimes"]
+    m2["Unobstructedness"]
+    m3["FaceDefs"]
+    m4["DeterminedFactors"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[RankInduction.ThetaRules](../../ThetaRules.lean) · [ProductFormula.SeparatingPrimes](SeparatingPrimes.lean) · [RankInduction.Unobstructedness](../../Unobstructedness.lean) · [Purity.FaceDefs](../FaceDefs.lean) · [ProductFormula.DeterminedFactors](DeterminedFactors.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | MainConjecture | 2 | [ProductFormula/TranscendentalRoots](TranscendentalRoots.lean) → [MainConjecture/Edge](../../../MainConjecture/Edge.lean) |
 | Product.lean | 1 | [ProductFormula/Units](Units.lean) → [Purity/Product](../Product.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

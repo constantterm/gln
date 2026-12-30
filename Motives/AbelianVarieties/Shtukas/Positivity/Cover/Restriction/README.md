@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Positivity/Cover
 
 [Restriction/Main](Main.lean) → [Cover/RestrictionTheorem](../RestrictionTheorem.lean) → … 3 modules … → [Results/Definitions](../../../../../../Results/Definitions.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L323) at line 323
+## Statement of `mem_thick`
 
-~~~lean
-theorem holds (I : GraphSheaves X k) (II : HorizontalSheaves X k) (st : HasStages X k) : ∃ K, SingleIndex.Holds X K := by
-~~~
+In this directory, [Restriction.PeriodsAndPlaces](PeriodsAndPlaces.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CrossingsAndSymmetries.lean](CrossingsAndSymmetries.lean#L173) at line 173
+- $\lbrace z \thinspace y : Z \thinspace S . L . G \rbrace$
 
-~~~lean
-theorem exists_grid (cells : HasCells X.G) (K₁ J : ℕ) : ∃ K₂ : ℕ, ∀ p, ∀ ε ∈ Set.Ioc (0 : ℝ) (1 / 2), ∀ᶠ R : ℝ in atTop,
-~~~
+The conclusion is
+
+$$
+y \in S . L . \mathsf{thick} \thinspace r \thinspace \lbrace z \rbrace \leftrightarrow S . L . \mathsf{Near} \thinspace r \thinspace y \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_thick
+    {z y : Z S.L.G} :
+    y ∈ S.L.thick r {z} ↔ S.L.Near r y z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Places"]
+    m1["PeriodsAndPlaces"]
+    m2["MarkingSections"]
+    m3["Grid"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Basic.Places](../../../Basic/Places.lean) · [Restriction.PeriodsAndPlaces](PeriodsAndPlaces.lean) · [Cover.MarkingSections](../MarkingSections.lean) · [Restriction.Grid](Grid.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RestrictionTheorem.lean | 1 | [Restriction/Main](Main.lean) → [Cover/RestrictionTheorem](../RestrictionTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

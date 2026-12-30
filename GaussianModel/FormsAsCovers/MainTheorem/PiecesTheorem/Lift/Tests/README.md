@@ -16,17 +16,46 @@ One exit from this directory is [FiniteTestHypotheses](FiniteTestHypotheses.lean
 
 [Tests/FiniteTestHypotheses](FiniteTestHypotheses.lean) → [LiftData/TermData](../LiftData/TermData.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [FiniteTestHypotheses.lean](FiniteTestHypotheses.lean#L70) at line 70
+## Statement of `one_le_huge`
 
-~~~lean
-theorem exists_doubles : ∃ (o b w e : ℕ) (C : ℝ), 0 < e ∧ 1 ≤ C ∧ ∀ {f : Tests.Global.Lattices n N → ℝ} {σ}
-~~~
+In this directory, [Tests.ThreeTestValues](ThreeTestValues.lean#L29) gives the following theorem. Section variables and instances remain in scope.
 
-From [ThreeTestValues.lean](ThreeTestValues.lean#L75) at line 75
+The conclusion is
 
-~~~lean
-theorem exists_joined : ∃ (o b w e : ℕ) (C₀ : ℝ), 1 ≤ C₀ ∧ ∀ {K o₀ T q J}, AreSizes d K o₀ T q J → e + Generic.reach d ≤ J → ∃ C > (0 : ℝ), ∀ {P : Type} [Divisors P] {Z ψ σ' φ σ}
-~~~
+$$
+1 \le \mathsf{huge} \thinspace d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_le_huge :
+    1 ≤ huge d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ScaleInvariance"]
+    m1["ThreeTestValues"]
+    m2["ValuesFromDensities"]
+    m3["DoubleTestNatural"]
+    m4["ThreeTestsExist"]
+    m5["Lemmas"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Tests.ScaleInvariance](ScaleInvariance.lean) · [Tests.ThreeTestValues](ThreeTestValues.lean) · [Tests.ValuesFromDensities](ValuesFromDensities.lean) · [RoundTests.DoubleTestNatural](../../Comparison/RoundTests/DoubleTestNatural.lean) · [Tests.ThreeTestsExist](ThreeTestsExist.lean) · [Labels.Lemmas](../../StrongRank/Labels/Lemmas.lean)
 
 ## Files here
 
@@ -69,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | StrongRank | 3 | [Tests/ThreeTestValues](ThreeTestValues.lean) → [Labels/Lemmas](../../StrongRank/Labels/Lemmas.lean) |
 | Conclusion | 2 | [Tests/ThreeTestsExist](ThreeTestsExist.lean) → [Conclusion/PieceLift](../Conclusion/PieceLift.lean) |
 | Matrices | 1 | [Tests/ConstantIndependence](ConstantIndependence.lean) → [Matrices/MatrixPencils](../Matrices/MatrixPencils.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

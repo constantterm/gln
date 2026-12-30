@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Theta/Leaves/Mai
 
 [HankelRank/Main](Main.lean) → [Leaves/Main](../Leaves/Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L135) at line 135
+## Statement of `exists_height_le`
 
-~~~lean
-theorem IsFraction.ae_isRatioAt (hζ : IsFraction p ζ) (h : ∃ᵐ σ, IsRatioAt p σ ζ) :
-~~~
+In this directory, [HankelRank.ZeroOneLaw](ZeroOneLaw.lean#L67) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Density.lean](Density.lean#L159) at line 159
+- $( \mathsf{hf} : \mathsf{IsFraction} \thinspace p \thinspace f )$
 
-~~~lean
-theorem ae_exists_meanLE {ι : Type*} {G : ι → X → U → ℝ} (hm : ∀ n y, Measurable (G n · y))
-~~~
+The conclusion is
+
+$$
+\exists H , \forall y , \mathsf{height} \thinspace ( f \thinspace y ) \le H
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_height_le
+    (hf : IsFraction p f) :
+    ∃ H, ∀ y, height (f y) ≤ H
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Moments"]
+    m1["ZeroOneLaw"]
+    m2["HankelArray"]
+    m3["Field"]
+    m4["SeparationOfVariables"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[HankelRank.Moments](Moments.lean) · [HankelRank.ZeroOneLaw](ZeroOneLaw.lean) · [HankelRank.HankelArray](HankelArray.lean) · [HankelRank.Field](Field.lean) · [TheoremOfTheCube.SeparationOfVariables](../TheoremOfTheCube/SeparationOfVariables.lean)
 
 ## Files here
 
@@ -71,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Holomorphic | 2 | [HankelRank/Main](Main.lean) → [Holomorphic/Main](../Holomorphic/Main.lean) |
 | Statement.lean | 1 | [HankelRank/Defs](Defs.lean) → [Theta/Statement](../Statement.lean) |
 | Tower | 1 | [HankelRank/Theorems](Theorems.lean) → [Tower/DensityZeroMixtures](../Tower/DensityZeroMixtures.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

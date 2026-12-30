@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [Automorphic/Rank
 
 [TestVectors/Main](Main.lean) → [RankinSelberg/LocalContinuation](../LocalContinuation.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L18) at line 18
+## Statement of `exists_corner_le`
 
-~~~lean
-theorem exists_cut (f : Eigenform F) {S : Finset (Place F)} (l : ∀ v ∉ S, ¬v.asIdeal ∣ f.level) :
-~~~
+In this directory, [TestVectors.VectorBounds](VectorBounds.lean#L52) gives the following theorem. Section variables and instances remain in scope.
 
-From [EulerUnramifiedComputation.lean](EulerUnramifiedComputation.lean#L128) at line 128
+The conclusion is
 
-~~~lean
-theorem double_mul_zeta (l : ∀ v ∉ S, ¬v.asIdeal ∣ f.level) (i : ∀ v ∉ S, map (ev v) g ∈ localLevel v ⊤) (h : 3 < s.re) :
-~~~
+$$
+\exists r , \forall g : \mathsf{GA} \thinspace F , ( \forall i , g . 1 \thinspace 1 \thinspace i \in \mathsf{cube} \thinspace F \thinspace 1 ) \to \forall k \in \mathsf{maxCompact} \thinspace F , ( g \cdot k ) . 1 \thinspace 1 \thinspace 1 \in \mathsf{cube} \thinspace F \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_corner_le :
+    ∃ r, ∀ g : GA F, (∀ i, g.1 1 i ∈ cube F 1) → ∀ k ∈ maxCompact F, (g * k).1 1 1 ∈ cube F r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ArchimedeanCutoff"]
+    m1["VectorBounds"]
+    m2["EulerUnramified<br/>Computation"]
+    m3["FiniteCutoff"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TestVectors.ArchimedeanCutoff](ArchimedeanCutoff.lean) · [TestVectors.VectorBounds](VectorBounds.lean) · [TestVectors.EulerUnramifiedComputation](EulerUnramifiedComputation.lean) · [TestVectors.FiniteCutoff](FiniteCutoff.lean) · [TestVectors.Main](Main.lean)
 
 ## Files here
 
@@ -61,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Divisibility | 1 | [TestVectors/EulerUnramifiedComputation](EulerUnramifiedComputation.lean) → [Divisibility/Shifts](../Divisibility/Shifts.lean) |
 | LocalContinuation.lean | 1 | [TestVectors/Main](Main.lean) → [RankinSelberg/LocalContinuation](../LocalContinuation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [ReductionToIntegrality](ReductionToIntegrality.
 
 [Kummer/ReductionToIntegrality](ReductionToIntegrality.lean) → [DeRham/Main](../Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ReductionToIntegrality.lean](ReductionToIntegrality.lean#L87) at line 87
+## Statement of `orbitMap_mem`
 
-~~~lean
-theorem LatticesAreIntegral.effective (h : LatticesAreIntegral) (U : Traces.UPlus) :
-~~~
+In this directory, [Kummer.AdmissibleFunctions](AdmissibleFunctions.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DeRhamLattice.lean](DeRhamLattice.lean#L109) at line 109
+- $\lbrace a : B \rbrace$
 
-~~~lean
-theorem CoefficientsIn.exists_lattice (h : CoefficientsIn A ρ) (le : positive ℓ ≤ A) (hρ : Continuous ρ)
-~~~
+- $( h : a \in A )$
+
+The conclusion is
+
+$$
+\mathsf{orbitMap} \thinspace \alpha \thinspace a \in \mathsf{admissible} \thinspace \alpha \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem orbitMap_mem
+    {a : B}
+    (h : a ∈ A) :
+    orbitMap α a ∈ admissible α A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SerreTate"]
+    m1["AdmissibleFunctions"]
+    m2["ShortNames"]
+    m3["Weights"]
+    m4["FontaineExteriorWeights"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Kummer.SerreTate](SerreTate.lean) · [Kummer.AdmissibleFunctions](AdmissibleFunctions.lean) · [Compatibility.ShortNames](../../../../ForMathlib/Compatibility/ShortNames.lean) · [Kummer.Weights](Weights.lean) · [HodgeTate.FontaineExteriorWeights](../../Local/HodgeTate/FontaineExteriorWeights.lean)
 
 ## Subdirectories
 
@@ -81,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Results | 3 | [Kummer/DeRhamLattice](DeRhamLattice.lean) → [PureRepresentations/Subquotients](../../../../Results/Clauses/GaloisRepresentations/PureRepresentations/Subquotients.lean) |
 | AllWeights | 1 | [Kummer/DeRhamLattice](DeRhamLattice.lean) → [JannsenWeightMonodromy/WeilDeligneComparison](../../../AllWeights/PadicHodgeTheory/JannsenWeightMonodromy/WeilDeligneComparison.lean) |
 | Automorphy | 1 | [Kummer/SerreTate](SerreTate.lean) → [HodgeTate/Trace](../../Automorphy/HasseWeil/SerreGammaFactor/HodgeTate/Trace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

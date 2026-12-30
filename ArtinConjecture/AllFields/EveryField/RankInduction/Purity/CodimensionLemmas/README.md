@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [RankInduction/Pu
 
 [CodimensionLemmas/Main](Main.lean) → [Purity/Codimension](../Codimension.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L331) at line 331
+## Statement of `rest_le`
 
-~~~lean
-theorem exists_ring {I : Ideal (𝒰 O D.K n)} (l : sols O n S ≤ I) (ne : I ≠ ⊤) : ∃ (A : Type) (_ : CommRing A) (_ : Algebra O A) (π : 𝒰 O D.K n →ₐ[O] A),
-~~~
+In this directory, [CodimensionLemmas.LeviDecomposition](LeviDecomposition.lean#L105) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConePointExtension.lean](ConePointExtension.lean#L330) at line 330
+- $( i : \mathsf{Fin} \thinspace ( n + 1 ) )$
 
-~~~lean
-theorem of_arrows [IsCNL A] (f1 : F.F1) (l1 : S.L1) (hp : (p : A) ∈ nonunits A) (cz : IsEntrywiseContinuous A z) (η0 : ∀ v : TamePrime F, v.1 ∉ S.primes → η v = 0) {b : Bool → _} {σ : Bool → _}
-~~~
+The conclusion is
+
+$$
+( \mathsf{rest} \thinspace f \thinspace i ) . 1 \le ( \mathsf{edge} \thinspace n \thinspace f ) . 1 \leftrightarrow f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rest_le
+    (i : Fin (n + 1)) :
+    (rest f i).1 ≤ (edge n f).1 ↔ f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GeometryDefs"]
+    m1["LeviDecomposition"]
+    m2["DiagonalBlocks"]
+    m3["ConePointExtension"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Purity.GeometryDefs](../GeometryDefs.lean) · [CodimensionLemmas.LeviDecomposition](LeviDecomposition.lean) · [Summands.DiagonalBlocks](../../Summands/DiagonalBlocks.lean) · [CodimensionLemmas.ConePointExtension](ConePointExtension.lean)
 
 ## Files here
 
@@ -58,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Codimension.lean | 1 | [CodimensionLemmas/Main](Main.lean) → [Purity/Codimension](../Codimension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

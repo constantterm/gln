@@ -16,17 +16,45 @@ One exit from this directory is [Combined](Combined.lean), imported by [GeneralL
 
 [Transfers/Combined](Combined.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Combined.lean](Combined.lean#L13) at line 13
+## Statement of `card_tensor₂`
 
-~~~lean
-theorem main : AdelicAnalysis.AdelesLocallyCompact → NumberFieldPlaces.St_up → GodementJacquet.St_fib → RecurrencesAndSeparation.St_fs → WhittakerRays.St_sph → WhittakerRays.St_half → RankinSelbergInteg…
-~~~
+In this directory, [Transfers.Products](Products.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SatakeSystem.lean](SatakeSystem.lean#L27) at line 27
+- $( a \thinspace b : \mathsf{Multiset} \thinspace \mathbb{C} )$
 
-~~~lean
-theorem sys {k : Type} [Field k] [NumberField k] (f : Form k) (hf : Eigen f) : ∃ γ : Sys k, ∀ᶠ v in cofinite, Sat v f.φ (γ v) := by
-~~~
+The conclusion is
+
+$$
+( \mathsf{ten} \thinspace a \thinspace b ) . \mathsf{card} = a . \mathsf{card} \cdot b . \mathsf{card}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem card_tensor₂
+    (a b : Multiset ℂ) :
+    (ten a b).card = a.card * b.card
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SatakeSystem"]
+    m1["Transfers.Products"]
+    m2["Part01"]
+    m3["SelbergMembership.<br/>Products"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Transfers.SatakeSystem](SatakeSystem.lean) · [Transfers.Products](Products.lean) · [Transfers.Part01](Part01.lean) · [SelbergMembership.Products](../../SelbergMembership/Products.lean)
 
 ## Files here
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryPlace | 1 | [Transfers/Combined](Combined.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | NumberFields | 1 | [Transfers/Part01](Part01.lean) → [BettiHodgeNumbers/Conclusion](../../../NumberFields/Motives/BettiHodgeNumbers/Conclusion.lean) |
 | SelbergMembership | 1 | [Transfers/Products](Products.lean) → [SelbergMembership/Products](../../SelbergMembership/Products.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

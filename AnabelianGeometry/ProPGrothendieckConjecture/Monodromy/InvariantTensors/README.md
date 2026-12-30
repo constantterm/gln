@@ -16,17 +16,53 @@ One exit from this directory is [NormalMonoidDichotomy](NormalMonoidDichotomy.le
 
 [InvariantTensors/NormalMonoidDichotomy](NormalMonoidDichotomy.lean) → [LemmasPart05/Main](../LemmasPart05/Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NormalMonoidDichotomy.lean](NormalMonoidDichotomy.lean#L12) at line 12
+## Statement of `exists_order_attained`
 
-~~~lean
-theorem s1_holds : S1 := by
-~~~
+In this directory, [InvariantTensors.HomogeneousPart](HomogeneousPart.lean#L75) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InvariantTensor.lean](InvariantTensor.lean#L44) at line 44
+- $[ \mathsf{Finite} \thinspace \iota ]$
 
-~~~lean
-theorem span_or_scalar_of_invariant_tensor [CharZero K] [Nonempty m] (F : IsSubquotientCoordinates ρ d P Q) (ρ0 : ρ ≠ 0) (d0 : d ≠ 0) {σ : Γ → RingAut K} {J : Γ → GL n K} {u u' : Γ → K} {N : Set (Matrix…
-~~~
+- $\lbrace v : \iota \to R \rbrace$
+
+- $( h : \mathsf{od} \thinspace \varphi \thinspace v \le m )$
+
+The conclusion is
+
+$$
+\exists D \le m , \exists s , \mathsf{od} \thinspace \varphi \thinspace v = D \land ( \varphi \thinspace ( v \thinspace s ) ) . \mathsf{order} = D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_order_attained
+    [Finite ι]
+    {v : ι → R}
+    (h : od φ v ≤ m) :
+    ∃ D ≤ m, ∃ s, od φ v = D ∧ (φ (v s)).order = D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TriangleIdentity"]
+    m1["HomogeneousPart"]
+    m2["MemLp"]
+    m3["RankAtConePoint"]
+    m4["Part02"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[InvariantTensors.TriangleIdentity](TriangleIdentity.lean) · [InvariantTensors.HomogeneousPart](HomogeneousPart.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [InvariantTensors.RankAtConePoint](RankAtConePoint.lean) · [LemmasPart02.Part02](../LemmasPart02/Part02.lean)
 
 ## Files here
 
@@ -64,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BigImage | 2 | [InvariantTensors/InvariantTensor](InvariantTensor.lean) → [BigImage/MatricesAtTorsionPoint](../../BigImage/MatricesAtTorsionPoint.lean) |
 | LemmasPart02 | 2 | [InvariantTensors/HomogeneousPart](HomogeneousPart.lean) → [LemmasPart02/Part02](../LemmasPart02/Part02.lean) |
 | ProPReciprocityLaw | 1 | [InvariantTensors/InvariantTensor](InvariantTensor.lean) → [BigMonodromy/BilinearFormsOnAlexanderModule](../../../ProPReciprocityLaw/ReciprocityAtEveryPrime/BigMonodromy/BilinearFormsOnAlexanderModule.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/WordOpe
 
 [FiniteLevel/Main](Main.lean) → [WordOperators/CornerMonoidTheorem](../../Assembly/WordOperators/CornerMonoidTheorem.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L41) at line 41
+## Statement of `wordOperator_nil`
 
-~~~lean
-theorem continuousCornerLevelCondition_holds : ContinuousCornerLevelCondition := continuousCornerLevelCondition_of R1_holds
-~~~
+In this directory, [FiniteLevel.WordCharacters](WordCharacters.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LevelImage.lean](LevelImage.lean#L50) at line 50
+- $( M : \mathsf{Model} \thinspace W \thinspace \mathsf{pW} \thinspace \mathsf{Sg} )$
 
-~~~lean
-theorem levelImageSubmodule_stable [Fintype G] (D : CornerMonoidData X om Md Mu Mt Mv G PP j) (hD : D.IsCornerMonoidData ch la ac iom)
-~~~
+- $( \kappa : \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `ModelWordOperator`.
+
+The conclusion is
+
+$$
+M . \mathbf{N1} \thinspace \kappa \thinspace [ ] = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wordOperator_nil
+    (M : Model W pW Sg)
+    (κ : ℕ) :
+    M.ModelWordOperator κ [] = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WordCharacter"]
+    m1["WordCharacters"]
+    m2["CommutatorReduction"]
+    m3["JointFamilyOfWord"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[DigitWordLemma.WordCharacter](../../Statements/DigitWordLemma/WordCharacter.lean) · [FiniteLevel.WordCharacters](WordCharacters.lean) · [FiniteLevel.CommutatorReduction](CommutatorReduction.lean) · [FiniteLevel.JointFamilyOfWord](JointFamilyOfWord.lean)
 
 ## Files here
 
@@ -65,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [FiniteLevel/Main](Main.lean) → [WordOperators/CornerMonoidTheorem](../../Assembly/WordOperators/CornerMonoidTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

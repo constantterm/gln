@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [EveryField/MainC
 
 [Descent/Main](Main.lean) → [MainConjecture/Descent](../Descent.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L81) at line 81
+## Statement of `exists_finite`
 
-~~~lean
-theorem exists_eig (h : IsTuple Q P) (inp : Inputs) (hn : 0 < n) (f : A →+* O) {δ : _ → Q.H →* Oˣ} (nb : Numbers δ (P.map f))
-~~~
+In this directory, [Descent.Solvable](Solvable.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main02.lean](Main02.lean#L115) at line 115
+- $\lbrace D : \mathsf{Set} \thinspace B \rbrace$
 
-~~~lean
-theorem main {e : ℕ} {S : K.Lev} (h : IsTuple (wildLev K) P) (op : maximalIdeal R ^ e ≤ 𝔞) (ne : 𝔞 ≠ ⊤) (cl : Clean P 𝔞 A K) (keep) (hS : ∀ w ∈ S, w.IsFixed) :
-~~~
+- $( f : D . \mathsf{Finite} )$
+
+- $( h : \forall x \in D , \mathsf{IsIntegral} \thinspace R \thinspace x )$
+
+The conclusion is
+
+$$
+\exists C : \mathsf{Subalgebra} \thinspace R \thinspace B , \mathsf{Finite} \thinspace C \land D \subseteq C
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_finite
+    {D : Set B}
+    (f : D.Finite)
+    (h : ∀ x ∈ D, IsIntegral R x) :
+    ∃ C : Subalgebra R B, Finite C ∧ D ⊆ C
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["Solvable"]
+    m2["Newton"]
+    m3["BaseCase"]
+    m4["FramedLifting"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[FramedLifting.Main](../../../GaloisPoints/FramedLifting/Main.lean) · [Descent.Solvable](Solvable.lean) · [Descent.Newton](Newton.lean) · [Descent.BaseCase](BaseCase.lean) · [GaloisPoints.FramedLifting](../../../GaloisPoints/FramedLifting.lean)
 
 ## Subdirectories
 
@@ -86,5 +122,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Descent.lean | 1 | [Descent/Main](Main.lean) → [MainConjecture/Descent](../Descent.lean) |
 | Disc.lean | 1 | [Descent/Main02](Main02.lean) → [MainConjecture/Disc](../Disc.lean) |
 | Duality | 1 | [Descent/Congruence](Congruence.lean) → [Duality/Representation](../Duality/Representation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

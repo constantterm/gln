@@ -16,17 +16,47 @@ One exit from this directory is [FiniteCovering](FiniteCovering.lean), imported 
 
 [ChainPullback/FiniteCovering](FiniteCovering.lean) → [Assembly/Automorphic](../../../SolubleLayers/LinearMethod/Assembly/Automorphic.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteCovering.lean](FiniteCovering.lean#L97) at line 97
+## Statement of `phi_cone`
 
-~~~lean
-theorem labelCoveringCompat_of (hF : PullFund) (hI : Indep) : ArtinGalois.LabelFubiniReduction.LabelCoveringCompat := by
-~~~
+In this directory, [ChainPullback.ComplexConjugation](ComplexConjugation.lean#L105) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L6) at line 6
+- $( x : X . H )$
 
-~~~lean
-theorem ArtinGalois.FundamentalChainPullback.pullFund_holds : ArtinGalois.FundamentalChainPullback.PullFund := by
-~~~
+The conclusion is
+
+$$
+\mathsf{phi} \thinspace X \thinspace Y \thinspace x \in Y . \mathsf{cone} \leftrightarrow x \in X . \mathsf{cone}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem phi_cone
+    (x : X.H) :
+    phi X Y x ∈ Y.cone ↔ x ∈ X.cone
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Realisation"]
+    m1["ComplexConjugation"]
+    m2["ActionAndMeasure"]
+    m3["TypeChange"]
+    m4["CoordinateChange"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[FundamentalChain.Realisation](../../Statements/FundamentalChain/Realisation.lean) · [ChainPullback.ComplexConjugation](ComplexConjugation.lean) · [ConeQuotientIntegration.ActionAndMeasure](../../AutomorphicForms/ConeQuotientIntegration/ActionAndMeasure.lean) · [ChainPullback.TypeChange](TypeChange.lean) · [ChainPullback.CoordinateChange](CoordinateChange.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 3 | [ChainPullback/FiniteCovering](FiniteCovering.lean) → [Assembly/Automorphic](../../../SolubleLayers/LinearMethod/Assembly/Automorphic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

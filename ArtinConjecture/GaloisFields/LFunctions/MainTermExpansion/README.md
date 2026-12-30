@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [MainTermExpansion/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L5) at line 5
+## Statement of `one_mem_lengthFiltration_of_fam`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.Pl.yExp3_holds : ArtinGalois.AutomorphicHeckeAnalysis.Pl.ExpansionOfRestrictedResidue :=
-~~~
+In this directory, [MainTermExpansion.DiagonalMean](DiagonalMean.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Assembly.lean](Assembly.lean#L14) at line 14
+- $\lbrace B : \mathsf{Base} \rbrace$
 
-~~~lean
-theorem yExp3_of_matchedMeanEqOne (h1 : ArtinGalois.AutomorphicHeckeAnalysis.MatchedMeanEqOne) : ArtinGalois.AutomorphicHeckeAnalysis.Pl.ExpansionOfRestrictedResidue :=
-~~~
+- $( W : \mathbf{N1} \thinspace B )$
+
+- $( i : W . \mathsf{Fam} )$
+
+Here $\mathbf{N1}$ denotes `TowerWithFamilies`.
+
+The conclusion is
+
+$$
+( 1 : W . K \to \mathbb{C} ) \in W . \mathsf{LenK} \thinspace i \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_mem_lengthFiltration_of_fam
+    {B : Base}
+    (W : TowerWithFamilies B)
+    (i : W.Fam) :
+    (1 : W.K → ℂ) ∈ W.LenK i 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Biadditivity"]
+    m1["DiagonalMean"]
+    m2["Main"]
+    m3["Part01"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[MainTermExpansion.Biadditivity](Biadditivity.lean) · [MainTermExpansion.DiagonalMean](DiagonalMean.lean) · [MainTermExpansion.Main](Main.lean) · [Assembly.Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean)
 
 ## Files here
 
@@ -70,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [MainTermExpansion/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,44 @@ One exit from this directory is [Periods](Periods.lean), imported by [Deformatio
 
 [PeriodExistence/Periods](Periods.lean) → [Statements/FrobeniusOccurrence](../../DeformationComponents/Statements/FrobeniusOccurrence.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Periods.lean](Periods.lean#L171) at line 171
+## Statement of `card_roots_monic_tilt`
 
-~~~lean
-theorem periods (E : PField p) (hfd : FiniteDimensional ℚ_[p] E) (hK : ∀ z : PadicAlgCl p, z ^ (p ^ 2 - 1) = 1 → z ∈ E)
-~~~
+In this directory, [PeriodExistence.TiltSolution](TiltSolution.lean#L56) gives the following theorem. Section variables and instances remain in scope.
 
-From [TiltSolution.lean](TiltSolution.lean#L134) at line 134
+The conclusion is
 
-~~~lean
-theorem exists_solution_mod_uniformizer (n : ℕ) (l₀ l₁ : Fin (n + 1) → ℕ) (π ζ : Fl p) (hπ : π ≠ 0) (hζ : ζ ≠ 0) :
-~~~
+$$
+\forall ( d : \mathbb{N} ) \thinspace ( f : ( \mathsf{Fl} \thinspace p ) [ X ] ) , f . \mathsf{Monic} \to f . \mathsf{natDegree} = d \to \mathsf{Multiset} . \mathsf{card} \thinspace f . \mathsf{roots} = d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem card_roots_monic_tilt :
+    ∀ (d : ℕ) (f : (Fl p)[X]), f.Monic → f.natDegree = d → Multiset.card f.roots = d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DeRhamCoefficients"]
+    m1["TiltSolution"]
+    m2["BreuilKisin<br/>CrystallineLattices"]
+    m3["Weights"]
+    m4["Periods"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PeriodRings.DeRhamCoefficients](../../../../Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/DeRhamCoefficients.lean) · [PeriodExistence.TiltSolution](TiltSolution.lean) · [PotentialDiagonalisability.BreuilKisinCrystallineLattices](../../../../Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean) · [LinearMethod.Weights](../../../SolubleLayers/LinearMethod/Weights.lean) · [PeriodExistence.Periods](Periods.lean)
 
 ## Files here
 
@@ -55,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 1 | [PeriodExistence/Periods](Periods.lean) → [Statements/FrobeniusOccurrence](../../DeformationComponents/Statements/FrobeniusOccurrence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

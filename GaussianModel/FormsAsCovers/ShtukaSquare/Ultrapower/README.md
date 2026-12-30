@@ -16,11 +16,52 @@ One exit from this directory is [DiagonalLimits](DiagonalLimits.lean), imported 
 
 [Ultrapower/DiagonalLimits](DiagonalLimits.lean) → [StableIdeals/SubsequenceDiagonals](../StableIdeals/SubsequenceDiagonals.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DiagonalLimits.lean](DiagonalLimits.lean#L70) at line 70
+## Statement of `Graded.exists_finite`
 
-~~~lean
-theorem along_norm (x : ℕ → UltraPower F late) : ∀ᶠ k in slow, Tendsto (‖x ·‖) late (𝓝 ‖along k x‖) := by
-~~~
+In a related module on the import path, [Flows.Lengths](../Flows/Lengths.lean#L135) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( z : \mathsf{Graded} \thinspace X \thinspace Z )$
+
+- $( l : c \lt \mathsf{size} \thinspace X \thinspace Z \thinspace t )$
+
+The conclusion is
+
+$$
+\exists M \subseteq Z , M . \mathsf{Finite} \land c \lt \mathsf{size} \thinspace X \thinspace M \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Graded.exists_finite
+    (z : Graded X Z)
+    (l : c < size X Z t) :
+    ∃ M ⊆ Z, M.Finite ∧ c < size X M t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SectionLimits"]
+    m1["Lengths"]
+    m2["DiagonalLimits"]
+    m3["Variety.Defs"]
+    m4["SubsequenceDiagonals"]
+    m5["ThickDiagonal.Defs"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m2
+    m2 --> m4
+    m2 --> m5
+```
+
+[Towers.SectionLimits](../Towers/SectionLimits.lean) · [Flows.Lengths](../Flows/Lengths.lean) · [Ultrapower.DiagonalLimits](DiagonalLimits.lean) · [Variety.Defs](../../../AllRanks/Variety/Defs.lean) · [StableIdeals.SubsequenceDiagonals](../StableIdeals/SubsequenceDiagonals.lean) · [ThickDiagonal.Defs](../ThickDiagonal/Defs.lean)
 
 ## Files here
 
@@ -47,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | StableIdeals | 1 | [Ultrapower/DiagonalLimits](DiagonalLimits.lean) → [StableIdeals/SubsequenceDiagonals](../StableIdeals/SubsequenceDiagonals.lean) |
 | ThickDiagonal | 1 | [Ultrapower/DiagonalLimits](DiagonalLimits.lean) → [ThickDiagonal/Defs](../ThickDiagonal/Defs.lean) |
 | Towers | 1 | [Ultrapower/DiagonalLimits](DiagonalLimits.lean) → [Towers/SectionLimits](../Towers/SectionLimits.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

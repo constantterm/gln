@@ -16,17 +16,50 @@ One exit from this directory is [FiveLemma](FiveLemma.lean), imported by [EtaleC
 
 [DirectSystems/FiveLemma](FiveLemma.lean) → [MiddleDegreeVanishing/FunctionalSymmetry](../../EtaleCohomology/MiddleDegreeVanishing/FunctionalSymmetry.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiveLemma.lean](FiveLemma.lean#L79) at line 79
+## Statement of `piRingHom_apply₂`
 
-~~~lean
-theorem colimit_conditions_transfer (α : ∀ m, A m →ₗ[Λ] B m) (β : ∀ m, Z →ₗ[Λ] B m) (τ : ∀ m m', m ≤ m' → A m →ₗ[Λ] A m')
-~~~
+In this directory, [DirectSystems.SemilinearTowers](SemilinearTowers.lean#L106) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SemilinearTowers.lean](SemilinearTowers.lean#L508) at line 508
+- $( b : \forall n , R \thinspace n )$
 
-~~~lean
-theorem adjPt : Classicality.AdjoinVariableDefs.AdjPt := by
-~~~
+- $( n : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\mathsf{piRingHomMap} \thinspace \rho \thinspace b \thinspace n = \rho \thinspace n \thinspace ( b \thinspace n )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem piRingHom_apply₂
+    (b : ∀ n, R n)
+    (n : ℕ) :
+    piRingHomMap ρ b n = ρ n (b n)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UniversalProperty"]
+    m1["SemilinearTowers"]
+    m2["Statements"]
+    m3["Defs"]
+    m4["SplitPlacesChebotarev"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LocalLiftingRings.UniversalProperty](../../../../Functoriality/SmallRank/GaloisRepresentations/LocalLiftingRings/UniversalProperty.lean) · [DirectSystems.SemilinearTowers](SemilinearTowers.lean) · [RayClassCharacters.Statements](../../ClassFieldTheory/RayClassCharacters/Statements.lean) · [Towers.Defs](../Towers/Defs.lean) · [RayClassCharacters.SplitPlacesChebotarev](../../ClassFieldTheory/RayClassCharacters/SplitPlacesChebotarev.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EtaleCohomology | 2 | [DirectSystems/FiveLemma](FiveLemma.lean) → [MiddleDegreeVanishing/FunctionalSymmetry](../../EtaleCohomology/MiddleDegreeVanishing/FunctionalSymmetry.lean) |
 | ClassFieldTheory | 1 | [DirectSystems/SemilinearTowers](SemilinearTowers.lean) → [RayClassCharacters/SplitPlacesChebotarev](../../ClassFieldTheory/RayClassCharacters/SplitPlacesChebotarev.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

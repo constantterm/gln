@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [TateGroupBound/Main](Main.lean) → [UniformWeights/TensorInductionCapping](../TensorInductionCapping.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `existsUnique_add_mul_eq_zero_zmod`
 
-~~~lean
-theorem tate_group_bound : Sig_Cut p := by
-~~~
+In this directory, [TateGroupBound.IndexPSubgroup](IndexPSubgroup.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Count.lean](Count.lean#L84) at line 84
+- $( c \thinspace a : \mathsf{ZMod} \thinspace p )$
 
-~~~lean
-theorem tate_group_count (hc : isCharacterWithKernel₂ p U x χ) (hUo : IsOpen (U : Set G))
-~~~
+- $( \mathsf{ha} : a \ne 0 )$
+
+The conclusion is
+
+$$
+\exists j , j \lt p \land c + j \cdot a = 0 \land \forall j^{\prime} , j^{\prime} \lt p \to c + j^{\prime} \cdot a = 0 \to j^{\prime} = j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem existsUnique_add_mul_eq_zero_zmod
+    (c a : ZMod p)
+    (ha : a ≠ 0) :
+    ∃ j, j < p ∧ c + j * a = 0 ∧ ∀ j', j' < p → c + j' * a = 0 → j' = j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IndexPSubgroup"]
+    m1["LocallyConstantFunctions"]
+    m2["CrossedHomomorphisms"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[TateGroupBound.IndexPSubgroup](IndexPSubgroup.lean) · [TateGroupBound.LocallyConstantFunctions](LocallyConstantFunctions.lean) · [TateGroupBound.CrossedHomomorphisms](CrossedHomomorphisms.lean)
 
 ## Files here
 
@@ -64,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TensorInductionCapping.lean | 1 | [TateGroupBound/Main](Main.lean) → [UniformWeights/TensorInductionCapping](../TensorInductionCapping.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

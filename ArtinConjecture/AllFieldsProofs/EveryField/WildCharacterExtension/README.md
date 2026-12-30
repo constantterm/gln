@@ -16,11 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [TwistedOrder/Tam
 
 [WildCharacterExtension/Main](Main.lean) → [TameSplitting/WildPart](../TwistedOrder/TameSplitting/WildPart.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L17) at line 17
+## Statement of `mem_pPlaces_of_prime`
 
-~~~lean
-theorem main [Fact (7 ≤ p)] (S : F.Lev) : ∀ᶠ T in mods (Gal.wildLev F) S, S.DeepLE T ∧ ∀ w ∈ pPlaces p, ∀ f : ↥(w.D ⊓ F.G) →ₜ* Multiplicative ℤ_[p],
-~~~
+In this directory, [WildCharacterExtension.Main](Main.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace v \thinspace w : \mathsf{Place} \thinspace p \rbrace$
+
+- $( \mathsf{hv} : v \in \mathsf{pPlaces} \thinspace p )$
+
+- $( m : w \in v . \mathsf{prime} \thinspace F . G )$
+
+The conclusion is
+
+$$
+w \in \mathsf{pPlaces} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_pPlaces_of_prime
+    {v w : Place p}
+    (hv : v ∈ pPlaces p)
+    (m : w ∈ v.prime F.G) :
+    w ∈ pPlaces p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GlobalTwistDefs"]
+    m1["Main"]
+    m2["Annihilation"]
+    m3["LocalGenerators"]
+    m4["WildPart"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Companions.GlobalTwistDefs](../../../AllFields/EveryField/Companions/GlobalTwistDefs.lean) · [WildCharacterExtension.Main](Main.lean) · [MainConjecture.Annihilation](../../../AllFields/EveryField/MainConjecture/Annihilation.lean) · [GaloisPoints.LocalGenerators](../../../AllFields/GaloisPoints/LocalGenerators.lean) · [TameSplitting.WildPart](../TwistedOrder/TameSplitting/WildPart.lean)
 
 ## Files here
 
@@ -45,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TwistedOrder | 1 | [WildCharacterExtension/Main](Main.lean) → [TameSplitting/WildPart](../TwistedOrder/TameSplitting/WildPart.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

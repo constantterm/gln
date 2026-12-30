@@ -16,17 +16,49 @@ One exit from this directory is [FunctionalHypotheses](FunctionalHypotheses.lean
 
 [Sums/FunctionalHypotheses](FunctionalHypotheses.lean) → [Assembly/Defs](../Assembly/Defs.lean) → … 12 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [FunctionalHypotheses.lean](FunctionalHypotheses.lean#L34) at line 34
+## Statement of `koszul_twist_eq_add`
 
-~~~lean
-theorem exists_zigzag [NeZero d] : ∃ C ≥ (1 : ℝ), ∀ J K : ℕ, ∀ c ≥ (0 : ℝ), ∀ᶠ n : ℕ in atTop, ∀ {P ι : Type} [Grand.Limit.Divisors P] {𝕏 : Summit.Model P d} {H} {𝒰 : Ultrafilter ι}
-~~~
+In this directory, [Sums.EventualTwists](EventualTwists.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteApproximation.lean](FiniteApproximation.lean#L137) at line 137
+- $\lbrace x : \mathsf{Fin} \thinspace n \to \mathsf{Subring} . \mathsf{center} \thinspace ( Y . \mathsf{all} . \mathsf{Alg} \thinspace H ) \rbrace$
 
-~~~lean
-theorem LatticeWithQuotients.exists_finite [NeZero d] (S : LatticeWithQuotients O 𝕋 W C η θ) {t} (k : IsClear O W F n t ε) (onto : ∀ j a, Function.Surjective ((S.g j).app a).hom) (pos : 0 ≤ C ∧ 0 ≤ η ∧ …
-~~~
+The conclusion is
+
+$$
+\mathsf{kos} \thinspace \mathsf{Rk} \thinspace ( M . \mathsf{twist} \thinspace e ) \thinspace x \thinspace h \thinspace a = \mathsf{kos} \thinspace \mathsf{Rk} \thinspace M \thinspace x \thinspace h \thinspace ( a + e )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem koszul_twist_eq_add
+    {x : Fin n → Subring.center (Y.all.Alg H)} :
+    kos Rk (M.twist e) x h a = kos Rk M x h (a + e)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Coordinates"]
+    m1["EventualTwists"]
+    m2["AlmostIsomorphicModules"]
+    m3["CellData"]
+    m4["SubquotientRayChange"]
+    m5["FiniteApproximation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Sums.Coordinates](Coordinates.lean) · [Sums.EventualTwists](EventualTwists.lean) · [RankDescent.AlmostIsomorphicModules](../../../PiecesTheorem/StrongRank/RankDescent/AlmostIsomorphicModules.lean) · [Conversion.CellData](../Conversion/CellData.lean) · [Sums.SubquotientRayChange](SubquotientRayChange.lean) · [Sums.FiniteApproximation](FiniteApproximation.lean)
 
 ## Files here
 
@@ -73,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Summands | 2 | [Sums/Main](Main.lean) → [Summands/Values](../Summands/Values.lean) |
 | Comparison | 1 | [Sums/TwoSums](TwoSums.lean) → [Comparison/Inequality](../Comparison/Inequality.lean) |
 | Products | 1 | [Sums/StabilityInterval](StabilityInterval.lean) → [NearlyRegular/HilbertPolynomial](../../../Products/NearlyRegular/HilbertPolynomial.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

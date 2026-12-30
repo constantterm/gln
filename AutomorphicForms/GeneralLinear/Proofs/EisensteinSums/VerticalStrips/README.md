@@ -16,17 +16,46 @@ One exit from this directory is [Strip](Strip.lean), imported by [GeneralLinear/
 
 [VerticalStrips/Strip](Strip.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Strip.lean](Strip.lean#L125) at line 125
+## Statement of `main`
 
-~~~lean
-theorem main : St_3l → St_strip := fun T X _ D R G F R0 dn hF hG => by
-~~~
+In this directory, [VerticalStrips.Strip](Strip.lean#L125) gives the following theorem. Section variables and instances remain in scope.
 
-From [StripFamilies.lean](StripFamilies.lean#L9) at line 9
+Here $\mathbf{N1}$ denotes `St_3l`, $\mathbf{N2}$ denotes `St_strip`.
 
-~~~lean
-theorem main : AdelicAnalysis.St_psi → AdelicAnalysis.St_box → AdelicAnalysis.St_avg → ReductionTheory.St_mat → MirabolicExpansion.St_co1 → GodementJacquet.St_ht → FourierCoefficientsOfFamily := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \to \mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem main :
+    St_3l → St_strip
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ThreeLinesBanach<br/>Representations"]
+    m1["Strip"]
+    m2["Assembly"]
+    m3["GardingBound"]
+    m4["Dihedral"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[EisensteinSums.ThreeLinesBanachRepresentations](../../../EisensteinSums/ThreeLinesBanachRepresentations.lean) · [VerticalStrips.Strip](Strip.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean) · [ArchimedeanKernel.GardingBound](../ArchimedeanKernel/GardingBound.lean) · [EigenvalueQuarter.Dihedral](../../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean)
 
 ## Files here
 
@@ -64,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanFactor | 1 | [VerticalStrips/HolomorphicIntegral](HolomorphicIntegral.lean) → [ArchimedeanFactor/ValueAtIdentity](../ArchimedeanFactor/ValueAtIdentity.lean) |
 | EigenvectorFromZeros | 1 | [VerticalStrips/StripFamilyStep](StripFamilyStep.lean) → [Decay/ModerateGrowth](../../EigenvectorFromZeros/Decay/ModerateGrowth.lean) |
 | FourierCoefficients | 1 | [VerticalStrips/StripFamilyStep](StripFamilyStep.lean) → [FourierCoefficients/ModerateGrowth](../FourierCoefficients/ModerateGrowth.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

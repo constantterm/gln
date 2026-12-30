@@ -16,11 +16,46 @@ One exit from this directory is [EllipticCurves](EllipticCurves.lean), imported 
 
 [ClassicalTheorems/EllipticCurves](EllipticCurves.lean) → [TateCurve/Basis](../Local/Periods/TateCurve/Basis.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [EllipticCurves.lean](EllipticCurves.lean#L16) at line 16
+## Statement of `eq_iff`
 
-~~~lean
-structure IsTateBasis {ℓ : ℕ} [Fact ℓ.Prime] {M : Type} [AddCommGroup M] (b : ℕ → (Fin 2 → ℤ_[ℓ]) →+ M) : Prop where
-~~~
+In a related module on the import path, [TateCurve.Basis](../Local/Periods/TateCurve/Basis.lean#L102) gives the following theorem. Section variables and instances remain in scope.
+
+The conclusion is
+
+$$
+b \thinspace n \thinspace v = b \thinspace n \thinspace w \leftrightarrow \forall i , ( v \thinspace i ) . \mathsf{toZModPow} \thinspace n = ( w \thinspace i ) . \mathsf{toZModPow} \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_iff :
+    b n v = b n w ↔ ∀ i, (v i).toZModPow n = (w i).toZModPow n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClassicalTheorems.<br/>EllipticCurves"]
+    m1["Basis"]
+    m2["Defs"]
+    m3["Uniformisation"]
+    m4["Conclusions.<br/>EllipticCurves"]
+    m5["SemisimpleTate<br/>ModuleLimit"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[ClassicalTheorems.EllipticCurves](EllipticCurves.lean) · [TateCurve.Basis](../Local/Periods/TateCurve/Basis.lean) · [EllipticCurves.Defs](../EllipticCurves/Defs.lean) · [TateCurve.Uniformisation](../Local/Periods/TateCurve/Uniformisation.lean) · [Conclusions.EllipticCurves](../Conclusions/EllipticCurves.lean) · [ComplexMultiplication.SemisimpleTateModuleLimit](../../../Results/Clauses/EllipticCurves/ComplexMultiplication/SemisimpleTateModuleLimit.lean)
 
 ## Files here
 
@@ -38,5 +73,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Local | 2 | [ClassicalTheorems/EllipticCurves](EllipticCurves.lean) → [TateCurve/Basis](../Local/Periods/TateCurve/Basis.lean) |
 | EllipticCurves | 1 | [ClassicalTheorems/EllipticCurves](EllipticCurves.lean) → [EllipticCurves/Defs](../EllipticCurves/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

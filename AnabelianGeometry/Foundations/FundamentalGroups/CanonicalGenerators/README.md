@@ -16,17 +16,51 @@ One exit from this directory is [FrobeniusRootsOfUnity](FrobeniusRootsOfUnity.le
 
 [CanonicalGenerators/FrobeniusRootsOfUnity](FrobeniusRootsOfUnity.lean) → [ConverseFromCharacters/OpenSubgroups](../ConverseFromCharacters/OpenSubgroups.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FrobeniusRootsOfUnity.lean](FrobeniusRootsOfUnity.lean#L87) at line 87
+## Statement of `mod_one`
 
-~~~lean
-theorem inert_of_fr {p n : ℕ} [Fact p.Prime] [CharP (HE.Cl K) p] {g h : HE.GK K}
-~~~
+In this directory, [CanonicalGenerators.PrimitiveRoot](PrimitiveRoot.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FirstCusp.lean](FirstCusp.lean#L68) at line 68
+- $\lbrace N \thinspace j \thinspace j^{\prime} \thinspace q : \mathbb{N} \rbrace$
 
-~~~lean
-theorem move (hsep : InertiaGroupsSeparated) {b : ℕ} (hb : 1 ≤ b) {s : ValuationSubring (HE.Cl K)} (hs : s ∈ PL)
-~~~
+- $( \mathsf{hN} : 2 \le N )$
+
+- $( h : j \cdot j^{\prime} + ( N - 1 ) = N \cdot q )$
+
+The conclusion is
+
+$$
+\exists r : \mathbb{Z} , ( ( j : \mathbb{Z} ) \cdot j^{\prime} - 1 = N \cdot r )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mod_one
+    {N j j' q : ℕ}
+    (hN : 2 ≤ N)
+    (h : j * j' + (N - 1) = N * q) :
+    ∃ r : ℤ, ((j : ℤ) * j' - 1 = N * r)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["PrimitiveRoot"]
+    m2["StabiliserImage"]
+    m3["TowerIsomorphism"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[CanonicalGenerators.Basic](Basic.lean) · [CanonicalGenerators.PrimitiveRoot](PrimitiveRoot.lean) · [CanonicalGenerators.StabiliserImage](StabiliserImage.lean) · [CanonicalGenerators.TowerIsomorphism](TowerIsomorphism.lean)
 
 ## Files here
 
@@ -79,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [CanonicalGenerators/Main](Main.lean) → [Ultraproduct/LimitStatements](../../Assembly/Ultraproduct/LimitStatements.lean) |
 | ConverseFromCharacters | 1 | [CanonicalGenerators/FrobeniusRootsOfUnity](FrobeniusRootsOfUnity.lean) → [ConverseFromCharacters/OpenSubgroups](../ConverseFromCharacters/OpenSubgroups.lean) |
 | RootOrientation | 1 | [CanonicalGenerators/FirstCusp](FirstCusp.lean) → [RootOrientation/OnePointLemmas](../RootOrientation/OnePointLemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

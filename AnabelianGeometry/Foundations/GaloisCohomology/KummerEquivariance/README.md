@@ -16,17 +16,50 @@ One exit from this directory is [DegenerateElements](DegenerateElements.lean), i
 
 [KummerEquivariance/DegenerateElements](DegenerateElements.lean) → [FunctionFieldHomomorphisms/Part01](../../Assembly/FunctionFieldHomomorphisms/Part01.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DegenerateElements.lean](DegenerateElements.lean#L7) at line 7
+## Statement of `closure_aut_inv_apply_apply`
 
-~~~lean
-theorem kummerVanishingOffNondegenerate_holds : PadicSections.G.KummerVanishingOffNondegenerate := by
-~~~
+In this directory, [KummerEquivariance.Transport](Transport.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L9) at line 9
+- $( t : \mathsf{HE} . \mathsf{GK} \thinspace K )$
 
-~~~lean
-theorem placeOfValuesAndRing_holds : PadicSections.G.PlaceOfValuesAndRing := placeOfValuesAndRing_of_kummerValueEquivariant kummerCompatible_equivariant
-~~~
+- $( z : \mathsf{HE} . \mathsf{Cl} \thinspace K )$
+
+The conclusion is
+
+$$
+t^{-1} \thinspace ( t \thinspace z ) = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem closure_aut_inv_apply_apply
+    (t : HE.GK K)
+    (z : HE.Cl K) :
+    t⁻¹ (t z) = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Reduction"]
+    m1["Transport"]
+    m2["RationalFunctions"]
+    m3["KummerDatum.Main"]
+    m4["KummerEquivariance.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[KummerEquivariance.Reduction](Reduction.lean) · [KummerEquivariance.Transport](Transport.lean) · [KummerEquivariance.RationalFunctions](RationalFunctions.lean) · [KummerDatum.Main](../KummerDatum/Main.lean) · [KummerEquivariance.Main](Main.lean)
 
 ## Files here
 
@@ -55,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 2 | [KummerEquivariance/DegenerateElements](DegenerateElements.lean) → [FunctionFieldHomomorphisms/Part01](../../Assembly/FunctionFieldHomomorphisms/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

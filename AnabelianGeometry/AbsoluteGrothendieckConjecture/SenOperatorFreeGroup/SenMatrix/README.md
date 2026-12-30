@@ -16,17 +16,61 @@ One exit from this directory is [WeightsExistence](WeightsExistence.lean), impor
 
 [SenMatrix/WeightsExistence](WeightsExistence.lean) → [WeightOneMultiplicity/TwistedClasses](../../GenusZeroAndOpenSubgroups/WeightOneMultiplicity/TwistedClasses.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WeightsExistence.lean](WeightsExistence.lean#L12) at line 12
+## Statement of `isChr_inv_mul_self`
 
-~~~lean
-theorem exists_hasCohomologyWeights₂ (H0 : Subgroup (padicInertiaSubgroup p)) (F : Type) [Group F] [TopologicalSpace F]
-~~~
+In this directory, [SenMatrix.Characters](Characters.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L103) at line 103
+- $\lbrace V : \mathsf{Subgroup} \thinspace F \rbrace$
 
-~~~lean
-theorem interp_main (hID : AbsoluteGrothendieck.SenOperatorFreeProP.WeightIdentity.ID_Cut p) : AbsoluteGrothendieck.SenOperatorFreeProP.BB.Interp_Cut p :=
-~~~
+- $\lbrace \psi : \mathbf{N1} \thinspace F \thinspace \mathbb{C} \mathbf{N2} [ p ] \rbrace$
+
+- $( h \psi : \mathsf{IsChr} \thinspace p \thinspace V \thinspace \psi )$
+
+- $\lbrace v : F \rbrace$
+
+- $( \mathsf{hv} : v \in V )$
+
+Here $\mathbf{N1}$ denotes `LocallyConstant`, $\mathbf{N2}$ denotes `_`.
+
+The conclusion is
+
+$$
+\psi \thinspace v^{-1} \cdot \psi \thinspace v = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isChr_inv_mul_self
+    {V : Subgroup F}
+    {ψ : LocallyConstant F ℂ_[p]}
+    (hψ : IsChr p V ψ)
+    {v : F}
+    (hv : v ∈ V) :
+    ψ v⁻¹ * ψ v = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["Characters"]
+    m2["Main"]
+    m3["FiniteDimension"]
+    m4["ConditionalTheorem"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[SenOperatorFreeGroup.IntermediateStatements](../IntermediateStatements.lean) · [SenMatrix.Characters](Characters.lean) · [SenMatrix.Main](Main.lean) · [OperatorExistence.FiniteDimension](../../SenOperatorSurfaceGroup/OperatorExistence/FiniteDimension.lean) · [SenOperatorFreeGroup.ConditionalTheorem](../ConditionalTheorem.lean)
 
 ## Files here
 
@@ -66,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TowersAndLogarithmicForms | 2 | [SenMatrix/WeightsExistence](WeightsExistence.lean) → [WeightsAtCusps/StableCharacters](../../TowersAndLogarithmicForms/WeightsAtCusps/StableCharacters.lean) |
 | ConditionalTheorem.lean | 1 | [SenMatrix/Main](Main.lean) → [SenOperatorFreeGroup/ConditionalTheorem](../ConditionalTheorem.lean) |
 | GenusZeroAndOpenSubgroups | 1 | [SenMatrix/WeightsExistence](WeightsExistence.lean) → [WeightOneMultiplicity/TwistedClasses](../../GenusZeroAndOpenSubgroups/WeightOneMultiplicity/TwistedClasses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

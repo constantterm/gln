@@ -16,17 +16,51 @@ One exit from this directory is [Derivation](Derivation.lean), imported by [SenM
 
 [RestrictionIdentities/Derivation](Derivation.lean) → [TaylorExpansion/RingHom](../../SenModuleBundle/TaylorExpansion/RingHom.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Derivation.lean](Derivation.lean#L133) at line 133
+## Statement of `base_be_add`
 
-~~~lean
-theorem ainfDerivation_exp (n : ℕ) (t : padicRationalSpace p S.h) :
-~~~
+In this directory, [RestrictionIdentities.Derivation](Derivation.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LogExpSubstitution.lean](LogExpSubstitution.lean#L146) at line 146
+- $( a \thinspace b : \mathbf{N1} \thinspace p \thinspace S . h )$
 
-~~~lean
-theorem constantCoeff_levelRestriction (n : ℕ) (x : (rankOneBase P).Ainf) :
-~~~
+Here $\mathbf{N1}$ denotes `padicRationalSpace`.
+
+The conclusion is
+
+$$
+S . \mathsf{be} \thinspace ( a + b ) = S . \mathsf{be} \thinspace a + S . \mathsf{be} \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem base_be_add
+    (a b : padicRationalSpace p S.h) :
+    S.be (a + b) = S.be a + S.be b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LogExpSubstitution"]
+    m1["Derivation"]
+    m2["Basic"]
+    m3["DerivationCompatibility"]
+    m4["RingHom"]
+    m5["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[RestrictionIdentities.LogExpSubstitution](LogExpSubstitution.lean) · [RestrictionIdentities.Derivation](Derivation.lean) · [MultiplicativeFormalGroup.Basic](../MultiplicativeFormalGroup/Basic.lean) · [RestrictionIdentities.DerivationCompatibility](DerivationCompatibility.lean) · [TaylorExpansion.RingHom](../../SenModuleBundle/TaylorExpansion/RingHom.lean) · [MultiplicativeFormalGroup.Defs](../../SingleWeightOne/MultiplicativeFormalGroup/Defs.lean)
 
 ## Files here
 
@@ -62,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LeafWitness | 1 | [RestrictionIdentities/DerivationCompatibility](DerivationCompatibility.lean) → [LeafWitness/LeafFunctions](../LeafWitness/LeafFunctions.lean) |
 | SenModuleBundle | 1 | [RestrictionIdentities/Derivation](Derivation.lean) → [TaylorExpansion/RingHom](../../SenModuleBundle/TaylorExpansion/RingHom.lean) |
 | SingleWeightOne | 1 | [RestrictionIdentities/Derivation](Derivation.lean) → [MultiplicativeFormalGroup/Defs](../../SingleWeightOne/MultiplicativeFormalGroup/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

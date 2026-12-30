@@ -16,17 +16,51 @@ One exit from this directory is [JacobianExtensionFromGenericFibre](JacobianExte
 
 [Homomorphisms/JacobianExtensionFromGenericFibre](JacobianExtensionFromGenericFibre.lean) → [GroupSchemes/NeronModel](../../../../../Results/Clauses/AbelianVarieties/GroupSchemes/NeronModel.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [JacobianExtensionFromGenericFibre.lean](JacobianExtensionFromGenericFibre.lean#L177) at line 177
+## Statement of `exists_fam_univ`
 
-~~~lean
-theorem GoodReductionJacobian.AbelianSchemePropertyBundle.existsUnique_extension_hom_of_genericFibre
-~~~
+In this directory, [Homomorphisms.JacobianGenerationBySmoothCurves](JacobianGenerationBySmoothCurves.lean#L1083) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JacobianComplexLinearLift.lean](JacobianComplexLinearLift.lean#L220) at line 220
+- $( \mathsf{hA} : \mathbf{N1} \thinspace k \thinspace f )$
 
-~~~lean
-theorem solution
-~~~
+Here $\mathbf{N1}$ denotes `AbelianSchemePropertyBundle`.
+
+The conclusion is
+
+$$
+\exists F : \mathsf{Fam} \thinspace k \thinspace f \thinspace L , F . B = \mathsf{Set} . \mathsf{univ}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_fam_univ
+    (hA : AbelianSchemePropertyBundle k f) :
+    ∃ F : Fam k f L, F.B = Set.univ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["JacobianGeneration<br/>BySmoothCurves"]
+    m2["JacobsonOfFiniteType"]
+    m3["KrullDimensionUpperBound"]
+    m4["JacobianSequential<br/>Compactness"]
+    m5["JacobianHomomorphism<br/>OfLatticeMap"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [Homomorphisms.JacobianGenerationBySmoothCurves](JacobianGenerationBySmoothCurves.lean) · [Morphisms.JacobsonOfFiniteType](../../Schemes/Morphisms/JacobsonOfFiniteType.lean) · [SmoothRelativeDimension.KrullDimensionUpperBound](../../Schemes/SmoothRelativeDimension/KrullDimensionUpperBound.lean) · [ComplexUniformization.JacobianSequentialCompactness](../ComplexUniformization/JacobianSequentialCompactness.lean) · [ComplexUniformization.JacobianHomomorphismOfLatticeMap](../ComplexUniformization/JacobianHomomorphismOfLatticeMap.lean)
 
 ## Files here
 
@@ -70,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ComplexUniformization | 4 | [Homomorphisms/JacobianGenerationBySmoothCurves](JacobianGenerationBySmoothCurves.lean) → [ComplexUniformization/JacobianSequentialCompactness](../ComplexUniformization/JacobianSequentialCompactness.lean) |
 | MultiplicationMap | 2 | [Homomorphisms/JacobianFiniteKernelFromTorsion](JacobianFiniteKernelFromTorsion.lean) → [MultiplicationMap/JacobianQuasiFiniteOverField](../MultiplicationMap/JacobianQuasiFiniteOverField.lean) |
 | Proofs | 2 | [Homomorphisms/JacobianFiniteEndomorphismFlat](JacobianFiniteEndomorphismFlat.lean) → [Schemes/JacobianRelativeGroupLawFiniteKernel](../../../Proofs/Schemes/JacobianRelativeGroupLawFiniteKernel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

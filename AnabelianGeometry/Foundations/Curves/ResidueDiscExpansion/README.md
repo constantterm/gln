@@ -16,17 +16,49 @@ One exit from this directory is [Statements](Statements.lean), imported by [Curv
 
 [ResidueDiscExpansion/Statements](Statements.lean) → [GoodReduction/Unconditional](../GoodReduction/Unconditional.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L105) at line 105
+## Statement of `goodRed_red_one`
 
-~~~lean
-theorem residueDiscExpansion_of_clauses (hRP : Api_RedPlace5G.{0}) (hZ : DiscUnitReductionVanishing) (hK : ConstantsMemDiscRing)
-~~~
+In this directory, [ResidueDiscExpansion.DifferenceQuotient](DifferenceQuotient.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CoefficientReduction.lean](CoefficientReduction.lean#L14) at line 14
+- $( G : \mathsf{GoodRed} \thinspace E \thinspace O \thinspace F \thinspace \mathsf{Fb} )$
 
-~~~lean
-theorem discExpansionReduction_holds : DiscExpansionReduction := by
-~~~
+The conclusion is
+
+$$
+G . \mathsf{red} \thinspace 1 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem goodRed_red_one
+    (G : GoodRed E O F Fb) :
+    G.red 1 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Constants"]
+    m1["DifferenceQuotient"]
+    m2["Statements"]
+    m3["PlacesDegreeOne"]
+    m4["Main"]
+    m5["Unconditional"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ResidueDiscExpansion.Constants](Constants.lean) · [ResidueDiscExpansion.DifferenceQuotient](DifferenceQuotient.lean) · [ResidueDiscExpansion.Statements](Statements.lean) · [Curves.PlacesDegreeOne](../../CurvesGoodReduction/Curves/PlacesDegreeOne.lean) · [ResidueDiscExpansion.Main](Main.lean) · [GoodReduction.Unconditional](../GoodReduction/Unconditional.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TorsionInjectivity | 30 | [ResidueDiscExpansion/CoefficientReduction](CoefficientReduction.lean) → [TorsionInjectivity/DiscParameter](../TorsionInjectivity/DiscParameter.lean) |
 | KummerCoverReduction | 10 | [ResidueDiscExpansion/CoefficientReduction](CoefficientReduction.lean) → [KummerCoverReduction/Places](../KummerCoverReduction/Places.lean) |
 | Valuations | 2 | [ResidueDiscExpansion/UniformizerZero](UniformizerZero.lean) → [ResidueDiscs/GaussRingUnits](../../Valuations/ResidueDiscs/GaussRingUnits.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

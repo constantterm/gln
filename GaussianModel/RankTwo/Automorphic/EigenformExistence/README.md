@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [FiniteCovers/Cus
 
 [EigenformExistence/Main](Main.lean) → [CuspForms/InfinitesimalCharacter](../../../FiniteCovers/CuspForms/InfinitesimalCharacter.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L38) at line 38
+## Statement of `exists_cusp`
 
-~~~lean
-theorem nonempty_eigenform : Nonempty (Eigenform F) := by
-~~~
+In this directory, [EigenformExistence.Main](Main.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Averaging.lean](Averaging.lean#L60) at line 60
+- $( \mathsf{odd} : 2 \notin v . \mathsf{asIdeal} )$
 
-~~~lean
-theorem entry_eq_zero {k : GA F} (m : k ∈ (rational F).topologicalClosure) (a : map arch k = 1) {i j} (n : i ≠ j) (v : Place F) : ev v (k.1 i j) = 0 := by
-~~~
+The conclusion is
+
+$$
+\exists \varphi , \mathsf{IsCusp} \thinspace ( v . \mathsf{asIdeal}^{2} ) \thinspace \varphi \land \varphi \thinspace 1 \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_cusp
+    (odd : 2 ∉ v.asIdeal) :
+    ∃ φ, IsCusp (v.asIdeal ^ 2) φ ∧ φ 1 ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Averaging"]
+    m1["EigenformExistence.Main"]
+    m2["CongruenceCharacter"]
+    m3["HeckeEigenform"]
+    m4["InfinitesimalCharacter"]
+    m5["RankTwo.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[EigenformExistence.Averaging](Averaging.lean) · [EigenformExistence.Main](Main.lean) · [EigenformExistence.CongruenceCharacter](CongruenceCharacter.lean) · [EigenformExistence.HeckeEigenform](HeckeEigenform.lean) · [CuspForms.InfinitesimalCharacter](../../../FiniteCovers/CuspForms/InfinitesimalCharacter.lean) · [RankTwo.Main](../../Main.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FiniteCovers | 2 | [EigenformExistence/Main](Main.lean) → [CuspForms/InfinitesimalCharacter](../../../FiniteCovers/CuspForms/InfinitesimalCharacter.lean) |
 | Ramanujan | 2 | [EigenformExistence/HeckeCosets](HeckeCosets.lean) → [Spectrum/GL2](../../../Ramanujan/Automorphic/Spectrum/GL2.lean) |
 | Main.lean | 1 | [EigenformExistence/Main](Main.lean) → [RankTwo/Main](../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,55 @@ One exit from this directory is [DualClasses](DualClasses.lean), imported by [Ar
 
 [Cone/DualClasses](DualClasses.lean) → [TraceBound/SpectralGap](../../TraceBound/SpectralGap.lean) → … 2 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DualClasses.lean](DualClasses.lean#L34) at line 34
+## Statement of `exists_wedge`
 
-~~~lean
-theorem exists_core (h : ∀ e, path w e w.length ≠ 1 → f.mapDomain (F.weight e) = 0) : ∃ x : F.cone.stack.Point × ℤ →₀ ℂ, (∀ a ∈ x.support, ∀ l, F.cone.π l ∈ a.1.ideal) ∧
-~~~
+In this directory, [Cone.PluckerWeights](PluckerWeights.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RetracingClass.lean](RetracingClass.lean#L70) at line 70
+- $( m : \mathsf{Gal} \thinspace R )$
 
-~~~lean
-theorem ConeData.class_detector (F : G.ConeData (D ++ D.reverse) k) (one : F.q = 1) : letI z := F.cone.point (F.detector one).z
-~~~
+- $( p : \mathsf{Ideal} \thinspace R )$
+
+- $[ h : p . \mathsf{IsPrime} ]$
+
+The conclusion is
+
+$$
+\exists S , \mathsf{value} \thinspace m \thinspace ( G . \mathsf{wedge} \thinspace w \thinspace k \thinspace j \thinspace S ) \notin p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_wedge
+    (m : Gal R)
+    (p : Ideal R)
+    [h : p.IsPrime] :
+    ∃ S, value m (G.wedge w k j S) ∉ p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BottSamelson.Defs"]
+    m1["PluckerWeights"]
+    m2["Weight"]
+    m3["Tangent"]
+    m4["Cone.Defs"]
+    m5["CocharacterFlow"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[BottSamelson.Defs](../Defs.lean) · [Cone.PluckerWeights](PluckerWeights.lean) · [BottSamelson.Weight](../Weight.lean) · [Cone.Tangent](Tangent.lean) · [Cone.Defs](Defs.lean) · [Limit.CocharacterFlow](../../Trace/Limit/CocharacterFlow.lean)
 
 ## Files here
 
@@ -68,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ShtukaModuli | 3 | [Cone/DualClasses](DualClasses.lean) → [Chart/ConeCompletion](../../ShtukaModuli/Chart/ConeCompletion.lean) |
 | Ramified | 2 | [Cone/DualClasses](DualClasses.lean) → [Ramified/ConeClass](../../Ramified/ConeClass.lean) |
 | TraceBound | 2 | [Cone/DualClasses](DualClasses.lean) → [TraceBound/SpectralGap](../../TraceBound/SpectralGap.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [CuspidalPoint](CuspidalPoint.lean), imported by
 
 [CuspidalPoints/CuspidalPoint](CuspidalPoint.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CuspidalPoint.lean](CuspidalPoint.lean#L27) at line 27
+## Statement of `IntertwinesOnSubmodule.mem`
 
-~~~lean
-theorem ptCuspN5_holds : ArtinGalois.Fam.PtCuspN5 := by
-~~~
+In this directory, [CuspidalPoints.EquivariantPushforward](EquivariantPushforward.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GeneralizedEigenclass.lean](GeneralizedEigenclass.lean#L18) at line 18
+- $( h : \mathbf{N1} \thinspace G \thinspace F \thinspace T \thinspace T^{\prime} )$
 
-~~~lean
-theorem pointCohomologyOfFinOrderPointOperators_holds : PointCohomologyOfFinOrderPointOperators := by
-~~~
+Here $\mathbf{N1}$ denotes `IntertwinesOnSubmodule`.
+
+The conclusion is
+
+$$
+\forall x \in G , T \thinspace x \in G
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IntertwinesOnSubmodule.mem
+    (h : IntertwinesOnSubmodule G F T T') :
+    ∀ x ∈ G, T x ∈ G
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DegreeTransfer<br/>CentralNorm"]
+    m1["EquivariantPushforward"]
+    m2["CuspidalPoint"]
+    m3["CuspidalOccurrence"]
+    m4["SemilinearTransport"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[CohomologyComparison.DegreeTransferCentralNorm](../../Statements/CohomologyComparison/DegreeTransferCentralNorm.lean) · [CuspidalPoints.EquivariantPushforward](EquivariantPushforward.lean) · [CuspidalPoints.CuspidalPoint](CuspidalPoint.lean) · [CuspidalPoints.CuspidalOccurrence](CuspidalOccurrence.lean) · [CuspidalPoints.SemilinearTransport](SemilinearTransport.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ControlTheorem | 1 | [CuspidalPoints/ProductLevelIsLevel](ProductLevelIsLevel.lean) → [ControlTheorem/NebentypusAuxiliaryPlaces](../ControlTheorem/NebentypusAuxiliaryPlaces.lean) |
 | Nebentypus | 1 | [CuspidalPoints/ProductLevelIsLevel](ProductLevelIsLevel.lean) → [Nebentypus/FinitePartCharacter](../Nebentypus/FinitePartCharacter.lean) |
 | OrdinaryPart | 1 | [CuspidalPoints/ProductLevelIsLevel](ProductLevelIsLevel.lean) → [OrdinaryPart/LocalNebentypus](../OrdinaryPart/LocalNebentypus.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

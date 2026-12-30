@@ -16,11 +16,45 @@ One exit from this directory is [LocalGroupLaws/LocalExponential](LocalGroupLaws
 
 [LocalGroupLaws/LocalExponential](LocalGroupLaws/LocalExponential.lean) → [ComplexUniformization/JacobianLatticeQuotient](../AbelianVarieties/ComplexUniformization/JacobianLatticeQuotient.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalGroupLaws/LocalExponential.lean](LocalGroupLaws/LocalExponential.lean#L853) at line 853
+## Statement of `Φ_eq_Ψr`
 
-~~~lean
-theorem LocalGroupLaw.exists_localExp_of_differentiableOn_of_comm_of_assoc
-~~~
+In this subtree, [LocalGroupLaws.LocalExponential](LocalGroupLaws/LocalExponential.lean#L239) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( u : E )$
+
+The conclusion is
+
+$$
+\Phi \thinspace F \thinspace u = \Psi r \thinspace ( \mathsf{D1} \thinspace F \thinspace ( u , 0 ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Φ_eq_Ψr
+    (u : E) :
+    Φ F u = Ψr (D1 F (u, 0))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["LocalExponential"]
+    m2["HolomorphicIsSmooth"]
+    m3["JacobianLatticeQuotient"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Proofs.OpenCommand](../../Proofs/OpenCommand.lean) · [LocalGroupLaws.LocalExponential](LocalGroupLaws/LocalExponential.lean) · [SeveralComplexVariables.HolomorphicIsSmooth](../Analysis/SeveralComplexVariables/HolomorphicIsSmooth.lean) · [ComplexUniformization.JacobianLatticeQuotient](../AbelianVarieties/ComplexUniformization/JacobianLatticeQuotient.lean)
 
 ## Subdirectories
 
@@ -44,5 +78,3 @@ theorem LocalGroupLaw.exists_localExp_of_differentiableOn_of_comm_of_assoc
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AbelianVarieties | 1 | [LocalGroupLaws/LocalExponential](LocalGroupLaws/LocalExponential.lean) → [ComplexUniformization/JacobianLatticeQuotient](../AbelianVarieties/ComplexUniformization/JacobianLatticeQuotient.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [CurveConnected](CurveConnected.lean), imported 
 
 [HyperellipticCurve/CurveConnected](CurveConnected.lean) → [Jacobian/HyperellipticCurve](../HyperellipticCurve.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CurveConnected.lean](CurveConnected.lean#L91) at line 91
+## Statement of `chartInfinity_apply`
 
-~~~lean
-theorem connectedSpace_of_isPreconnected {U : Set (Points g)} (hU : IsPreconnected U)
-~~~
+In this directory, [HyperellipticCurve.ChartInfinity](ChartInfinity.lean#L283) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CurveForm.lean](CurveForm.lean#L86) at line 86
+- $( P : \mathsf{Points} \thinspace g )$
 
-~~~lean
-theorem meromorphicOrderAt_coefOf (hg : 1 ≤ g) (P : Points g) :
-~~~
+The conclusion is
+
+$$
+\mathsf{chartInfinity} \thinspace g \thinspace P = \mathsf{coordinate} \thinspace g \thinspace P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem chartInfinity_apply
+    (P : Points g) :
+    chartInfinity g P = coordinate g P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Compactification"]
+    m1["ChartInfinity"]
+    m2["Sector"]
+    m3["CurveAtlas"]
+    m4["FormInfinity"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[HyperellipticCurve.Compactification](Compactification.lean) · [HyperellipticCurve.ChartInfinity](ChartInfinity.lean) · [HyperellipticCurve.Sector](Sector.lean) · [HyperellipticCurve.CurveAtlas](CurveAtlas.lean) · [HyperellipticCurve.FormInfinity](FormInfinity.lean)
 
 ## Files here
 
@@ -53,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | HyperellipticCurve.lean | 2 | [HyperellipticCurve/CurveConnected](CurveConnected.lean) → [Jacobian/HyperellipticCurve](../HyperellipticCurve.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [PartialLFunctionZeros](PartialLFunctionZeros.le
 
 [ForcedZeros/PartialLFunctionZeros](PartialLFunctionZeros.lean) → [ForcedZeros/BaseVector](../Proofs/ForcedZeros/BaseVector.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [PartialLFunctionZeros.lean](PartialLFunctionZeros.lean#L23) at line 23
+## Statement of `tensor_comm₅`
 
-~~~lean
-structure IsCuspidalVectorWithRay {k : Type} [Field k] [NumberField k] [AdeleTopologyProperties k] {n : ℕ} (v : Pl k) (c : k) (α : ℂ) (S : Finset (Pl k)) (a : Sys k) (t : Fin n → (Ad k)ˣ) (η : (Ad k)ˣ →…
-~~~
+In a related module on the import path, [ForcedZeros.TensorCommutativity](../Proofs/ForcedZeros/TensorCommutativity.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CompactMean.lean](CompactMean.lean#L21) at line 21
+- $( a \thinspace b : \mathsf{Multiset} \thinspace \mathbb{C} )$
 
-~~~lean
-structure Cv (c : GL (Fin m) (v.adicCompletion k) → ℂ) (B r₁ : ℝ) : Prop where
-~~~
+The conclusion is
+
+$$
+\mathsf{ten} \thinspace a \thinspace b = \mathsf{ten} \thinspace b \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tensor_comm₅
+    (a b : Multiset ℂ) :
+    ten a b = ten b a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PartialLFunctionZeros"]
+    m1["TensorCommutativity"]
+    m2["RankinSelberg<br/>GivenVectors"]
+    m3["BaseVector"]
+    m4["LocalIntegral"]
+    m5["SpaceOfVectors"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[ForcedZeros.PartialLFunctionZeros](PartialLFunctionZeros.lean) · [ForcedZeros.TensorCommutativity](../Proofs/ForcedZeros/TensorCommutativity.lean) · [ForcedZeros.RankinSelbergGivenVectors](RankinSelbergGivenVectors.lean) · [ForcedZeros.BaseVector](../Proofs/ForcedZeros/BaseVector.lean) · [ForcedZeros.LocalIntegral](../Proofs/ForcedZeros/LocalIntegral.lean) · [ForcedZeros.SpaceOfVectors](../Proofs/ForcedZeros/SpaceOfVectors.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanParameters | 1 | [ForcedZeros/PartialLFunctionZeros](PartialLFunctionZeros.lean) → [ArchimedeanParameters/FactoredVectors](../ArchimedeanParameters/FactoredVectors.lean) |
 | ClassAdmissibility | 1 | [ForcedZeros/RankinSelbergGivenVectors](RankinSelbergGivenVectors.lean) → [ClassAdmissibility/ConvolutionEigenspaces](../ClassAdmissibility/ConvolutionEigenspaces.lean) |
 | WhittakerExponentBound | 1 | [ForcedZeros/PartialLFunctionZeros](PartialLFunctionZeros.lean) → [WhittakerExponentBound/DoublingInequality](../WhittakerExponentBound/DoublingInequality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [LocalFactors/Sta
 
 [Threefold/Main](Main.lean) → [Statements/LocalTheorems](../LocalFactors/Statements/LocalTheorems.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L196) at line 196
+## Statement of `Part.empty`
 
-~~~lean
-theorem theoremA : ThreefoldWayTheorem where
-~~~
+In this subtree, [Algebra.ProductOfCuts](Algebra/ProductOfCuts.lean#L70) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Subalgebra.lean](Subalgebra.lean#L21) at line 21
+- $[ \mathsf{HasConst} \thinspace B ]$
 
-~~~lean
-theorem subalgebra_cases (D : Subalgebra ℝ ℍ) : Nonempty (D ≃ₐ[ℝ] ℝ) ∨ Nonempty (D ≃ₐ[ℝ] ℂ) ∨ Nonempty (D ≃ₐ[ℝ] ℍ) := by
-~~~
+The conclusion is
+
+$$
+\exists P \thinspace p , \mathsf{Part} \thinspace F \thinspace \varnothing \thinspace P \thinspace p \thinspace 1 \thinspace 0 \land P . I \thinspace 1 \thinspace 0 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Part.empty
+    [HasConst B] :
+    ∃ P p, Part F ∅ P p 1 0 ∧ P.I 1 0 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Products"]
+    m1["ProductOfCuts"]
+    m2["Stars"]
+    m3["Determinant"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Algebra.Products](Algebra/Products.lean) · [Algebra.ProductOfCuts](Algebra/ProductOfCuts.lean) · [Algebra.Stars](Algebra/Stars.lean) · [Algebra.Determinant](Algebra/Determinant.lean)
 
 ## Subdirectories
 
@@ -66,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Position | 3 | [Threefold/Subalgebra](Subalgebra.lean) → [Algebra/Main](../Position/Algebra/Main.lean) |
 | Statement | 2 | [Threefold/MooreDeterminant](MooreDeterminant.lean) → [Statement/Threefold](../Statement/Threefold.lean) |
 | LocalFactors | 1 | [Threefold/Main](Main.lean) → [Statements/LocalTheorems](../LocalFactors/Statements/LocalTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

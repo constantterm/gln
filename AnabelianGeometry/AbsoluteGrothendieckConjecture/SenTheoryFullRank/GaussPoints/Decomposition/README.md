@@ -16,17 +16,51 @@ One exit from this directory is [Invariants](Invariants.lean), imported by [SenT
 
 [Decomposition/Invariants](Invariants.lean) → [GaussPoints/Assembly](../Assembly.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Invariants.lean](Invariants.lean#L470) at line 470
+## Statement of `C_le_fullRankClosedField`
 
-~~~lean
-theorem almostInvariantApproximation_of_smallTranslation (hF2 : AbsoluteGrothendieck.SenFunctionGaussPoints.Gen.Stmt.smallTranslationPreservesNorm) {S : W4Base p Cp G} (N : W4Norm S)
-~~~
+In this directory, [Decomposition.FullRankPoint](FullRankPoint.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FullRankPoint.lean](FullRankPoint.lean#L212) at line 212
+- $( S : \mathsf{W4Base} \thinspace p \thinspace \mathsf{Cp} \thinspace G )$
 
-~~~lean
-theorem componentDecompositionBound_of (S : W4Base p Cp G) (hDC : GroupRingComponentBound S) : ComponentDecompositionBound S := by
-~~~
+Here $\mathbf{N1}$ denotes `fullRankClosedField`.
+
+The conclusion is
+
+$$
+S . C \le \mathbf{N1} \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem C_le_fullRankClosedField
+    (S : W4Base p Cp G) :
+    S.C ≤ fullRankClosedField S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GroupRingComponents"]
+    m1["FullRankPoint"]
+    m2["Invariance"]
+    m3["Trace"]
+    m4["Invariants"]
+    m5["Corollaries"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Decomposition.GroupRingComponents](GroupRingComponents.lean) · [Decomposition.FullRankPoint](FullRankPoint.lean) · [MainTheorems.Invariance](../../../LeafBundles/MainTheorems/Invariance.lean) · [BaseChange.Trace](../../../PadicPeriodAnalysis/ComponentDecomposition/BaseChange/Trace.lean) · [Decomposition.Invariants](Invariants.lean) · [AlmostOrthogonalBases.Corollaries](../../../AlmostOrthogonalBases/Corollaries.lean)
 
 ## Files here
 
@@ -59,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AlmostOrthogonalBases | 1 | [Decomposition/FullRankPoint](FullRankPoint.lean) → [AlmostOrthogonalBases/Corollaries](../../../AlmostOrthogonalBases/Corollaries.lean) |
 | Assembly.lean | 1 | [Decomposition/Invariants](Invariants.lean) → [GaussPoints/Assembly](../Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

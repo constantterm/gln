@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [UnramifiedPlaces
 
 [Density/Main](Main.lean) → [BasedRings/VandermondeDivisibility](../VandermondeDivisibility.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L32) at line 32
+## Statement of `fr_mul`
 
-~~~lean
-theorem basedRingRhoStatement_of_deepChamber (d : BasedRingDeepChamberStatement) : BasedRingRhoStatement := fun n D L e => by
-~~~
+In this directory, [Density.SquareIntegrability](SquareIntegrability.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SquareIntegrability.lean](SquareIntegrability.lean#L104) at line 104
+- $( g \thinspace f \thinspace t )$
 
-~~~lean
-theorem dom (d : BasedRingDeepChamberStatement) (e : L.DensityCondition) : LaurentIntegrabilityCondition L.h (van n * bar (van n)) ∧
-~~~
+The conclusion is
+
+$$
+\mathsf{fr} \thinspace h \thinspace ( g \cdot f ) \thinspace t = \mathsf{ev} \thinspace t \thinspace g \cdot \mathsf{fr} \thinspace h \thinspace f \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fr_mul
+    (g f t) :
+    fr h (g * f) t = ev t g * fr h f t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DominatedMean"]
+    m1["SquareIntegrability"]
+    m2["Main"]
+    m3["VandermondeDivisibility"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Density.DominatedMean](DominatedMean.lean) · [Density.SquareIntegrability](SquareIntegrability.lean) · [Density.Main](Main.lean) · [BasedRings.VandermondeDivisibility](../VandermondeDivisibility.lean)
 
 ## Files here
 
@@ -55,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | VandermondeDivisibility.lean | 1 | [Density/Main](Main.lean) → [BasedRings/VandermondeDivisibility](../VandermondeDivisibility.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

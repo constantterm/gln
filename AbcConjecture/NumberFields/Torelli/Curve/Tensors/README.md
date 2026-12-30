@@ -16,17 +16,45 @@ One exit from this directory is [Charts](Charts.lean), imported by [Torelli/Curv
 
 [Tensors/Charts](Charts.lean) → [Curve/Tensors](../Tensors.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Charts.lean](Charts.lean#L167) at line 167
+## Statement of `HolAt.ord_pos_iff`
 
-~~~lean
-theorem dense_compl {T : Set S.C} (hT : T.Countable) : Dense Tᶜ := by
-~~~
+In this directory, [Tensors.Orders](Orders.lean#L83) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConnectedComplement.lean](ConnectedComplement.lean#L37) at line 37
+- $( h : S . \mathsf{HolAt} \thinspace p \thinspace a \thinspace P )$
 
-~~~lean
-theorem isPreconnected_compl {T : Set S.C} (hT : T.Finite) : IsPreconnected Tᶜ := by
-~~~
+The conclusion is
+
+$$
+0 \lt S . \mathsf{ord} \thinspace p \thinspace a \thinspace P \leftrightarrow a \thinspace P = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem HolAt.ord_pos_iff
+    (h : S.HolAt p a P) :
+    0 < S.ord p a P ↔ a P = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Derivatives"]
+    m1["Orders"]
+    m2["IdentityTheorem"]
+    m3["Tensors"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Tensors.Derivatives](Derivatives.lean) · [Tensors.Orders](Orders.lean) · [Tensors.IdentityTheorem](IdentityTheorem.lean) · [Curve.Tensors](../Tensors.lean)
 
 ## Files here
 
@@ -62,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Tensors.lean | 12 | [Tensors/Charts](Charts.lean) → [Curve/Tensors](../Tensors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [BoundedGrowth](BoundedGrowth.lean), imported by
 
 [LevelDescent/BoundedGrowth](BoundedGrowth.lean) → [LeafSplitting/DirectImageGrowth](../../ClosedGroupsModuloCusps/LeafSplitting/DirectImageGrowth.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BoundedGrowth.lean](BoundedGrowth.lean#L92) at line 92
+## Statement of `exists_zb_eq_form`
 
-~~~lean
-theorem directImageBound_of_comparison_norm (hC : ComparisonStatement p) (hN : CoordinateNormProperties p) : DirectImageBound₂ p := fun m Z W W' h0 h1 => by
-~~~
+In this directory, [LevelDescent.CoordinateNorm](CoordinateNorm.lean#L64) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L86) at line 86
+- $( h \beta : \forall i \thinspace a \thinspace b , \beta \thinspace i \thinspace ( a + b ) = \beta \thinspace i \thinspace a + \beta \thinspace i \thinspace b )$
 
-~~~lean
-theorem graphGivesLevelTrees_of_comparison (hC : ComparisonStatement p) (hN : CoordinateNormProperties p) : SpecialCaseStatement p := fun m Z W W' μ h0 h1 ⟨Γ, a0, n2, hS⟩ => by
-~~~
+- $( a : \mathsf{Fin} \thinspace m \to \mathbb{N} \infty )$
+
+The conclusion is
+
+$$
+\forall i \thinspace x , \exists y , \mathsf{zb} \thinspace a \thinspace \beta \thinspace i \thinspace x = \beta \thinspace i \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_zb_eq_form
+    (hβ : ∀ i a b, β i (a + b) = β i a + β i b)
+    (a : Fin m → ℕ∞) :
+    ∀ i x, ∃ y, zb a β i x = β i y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Fractions"]
+    m1["CoordinateNorm"]
+    m2["GaussNorm"]
+    m3["OneVariableSeries"]
+    m4["LevelRings"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LevelDescent.Fractions](Fractions.lean) · [LevelDescent.CoordinateNorm](CoordinateNorm.lean) · [TateAlgebra.GaussNorm](../../PadicPeriodAnalysis/TateAlgebra/GaussNorm.lean) · [CoordinateChange.OneVariableSeries](../CoordinateChange/OneVariableSeries.lean) · [LevelDescent.LevelRings](LevelRings.lean)
 
 ## Files here
 
@@ -62,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 4 | [LevelDescent/BoundedGrowth](BoundedGrowth.lean) → [LevelDescent/BoundedGrowth](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/LeafConnection/LevelDescent/BoundedGrowth.lean) |
 | ClosedGroupsModuloCusps | 2 | [LevelDescent/BoundedGrowth](BoundedGrowth.lean) → [LeafSplitting/DirectImageGrowth](../../ClosedGroupsModuloCusps/LeafSplitting/DirectImageGrowth.lean) |
 | Main.lean | 2 | [LevelDescent/BoundedGrowth](BoundedGrowth.lean) → [LeafConnection/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

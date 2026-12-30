@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Results/Main](..
 
 [OpenVarieties/Main](Main.lean) → [Results/Main](../../Main.lean) → [Results/All](../../All.lean)
 
-From [Main.lean](Main.lean#L14) at line 14
+## Statement of `exists_along`
 
-~~~lean
-theorem whole : Whole := ⟨result, fun F _ _ => ⟨geometric move Base.all Base.cont Base.unramified Base.deRham F,
-~~~
+In this directory, [OpenVarieties.SpacesWithOperators](SpacesWithOperators.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Models.lean](Models.lean#L125) at line 125
+- $( T : \mathsf{OperatorSpace} \thinspace G \thinspace K )$
 
-~~~lean
-theorem move : St_Move := fun F _ k σ θ ⟨J, hJ, hθ⟩ X f U ℓ _ i => by
-~~~
+The conclusion is
+
+$$
+\exists T^{\prime} , \mathsf{along} \thinspace \theta \thinspace T^{\prime} = T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_along
+    (T : OperatorSpace G K) :
+    ∃ T', along θ T' = T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["SpacesWithOperators"]
+    m2["Defs"]
+    m3["OperatorMatrices"]
+    m4["Geometric"]
+    m5["NumberFields"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[HasseWeilTransport.Main](../../Clauses/NumberFields/HasseWeilTransport/Main.lean) · [OpenVarieties.SpacesWithOperators](SpacesWithOperators.lean) · [Constituents.Defs](../Constituents/Defs.lean) · [WeightFiltration.OperatorMatrices](../WeightFiltration/OperatorMatrices.lean) · [OpenVarieties.Geometric](Geometric.lean) · [WeightFiltration.NumberFields](../WeightFiltration/NumberFields.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FiniteOrderAutomorphisms | 2 | [OpenVarieties/CompactificationStatement](CompactificationStatement.lean) → [FiniteOrderAutomorphisms/Statement](../FiniteOrderAutomorphisms/Statement.lean) |
 | Main.lean | 1 | [OpenVarieties/Main](Main.lean) → [Results/Main](../../Main.lean) |
 | WeightFiltration | 1 | [OpenVarieties/SpacesWithOperators](SpacesWithOperators.lean) → [WeightFiltration/NumberFields](../WeightFiltration/NumberFields.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

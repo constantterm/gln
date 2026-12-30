@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [SurfaceGroupCharacters/Main](Main.lean) → [VertexKernelTriviality/GroupsAndGraphSystems](../GroupsAndGraphSystems.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L22) at line 22
+## Statement of `surfaceRelator_eq_one_of_commGroup`
 
-~~~lean
-theorem twistedCocycles_surface (p : ℕ) [Fact p.Prime] : Z_Cut p := twistedCocycles_of_openSubgroups openSubgroupsAreSurfaceGroups_holds₂ p
-~~~
+In this directory, [SurfaceGroupCharacters.OpenSubgroups](OpenSubgroups.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MainReduction.lean](MainReduction.lean#L9) at line 9
+- $\lbrace Q : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem surfaceGroupSetup_of_openSubgroups (hT0 : OpenSubgroupsAreSurfaceGroups) (p : ℕ) [Fact p.Prime] : LeglessGraphSystems.InvariantOpenTripleExists p := by
-~~~
+- $[ \mathsf{CommGroup} \thinspace Q ]$
+
+- $\lbrace g : \mathbb{N} \rbrace$
+
+- $( \alpha \thinspace \beta : \mathsf{Fin} \thinspace g \to Q )$
+
+The conclusion is
+
+$$
+\mathsf{rel} \thinspace \alpha \thinspace \beta \thinspace ( \mathsf{nil} \thinspace Q ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem surfaceRelator_eq_one_of_commGroup
+    {Q : Type}
+    [CommGroup Q]
+    {g : ℕ}
+    (α β : Fin g → Q) :
+    rel α β (nil Q) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["OpenSubgroups"]
+    m2["IntermediateStatements02"]
+    m3["TwistedCocycleCount"]
+    m4["LargeOrder"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[CharacterKernels.Main](../CharacterKernels/Main.lean) · [SurfaceGroupCharacters.OpenSubgroups](OpenSubgroups.lean) · [VertexKernelTriviality.IntermediateStatements02](../IntermediateStatements02.lean) · [SurfaceGroupCharacters.TwistedCocycleCount](TwistedCocycleCount.lean) · [SurfaceGroupCharacters.LargeOrder](LargeOrder.lean)
 
 ## Files here
 
@@ -62,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GroupsAndGraphSystems.lean | 1 | [SurfaceGroupCharacters/Main](Main.lean) → [VertexKernelTriviality/GroupsAndGraphSystems](../GroupsAndGraphSystems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

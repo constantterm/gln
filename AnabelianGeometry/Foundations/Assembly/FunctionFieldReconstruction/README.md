@@ -16,17 +16,62 @@ One exit from this directory is [Part01](Part01.lean), imported by [Curves/Funct
 
 [FunctionFieldReconstruction/Part01](Part01.lean) → [FunctionFieldTower/PlaceStatements](../../Curves/FunctionFieldTower/PlaceStatements.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L57) at line 57
+## Statement of `odd_prime_cast_ne_zero_of_charTwo`
 
-~~~lean
-theorem proLAnabelianCharTwo_of_reconstruction_steps (hK : G.ReconstructionFirstStep) (hA : G.ReconstructionSecondStep) (hB : G.ReconstructionCharTwoThirdStep) (hL : G.ReconstructionCharTwoFourthStep)
-~~~
+In this directory, [FunctionFieldReconstruction.Part01](Part01.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part04.lean](Part04.lean#L45) at line 45
+- $( F : \mathsf{Type} )$
 
-~~~lean
-theorem proLAnabelianCharTwo_of_variant_steps (hK : G.VariantFirstStep) (hA : G.VariantSecondStep) (hB : G.VariantCharTwoThirdStep) (hL : G.VariantCharTwoFourthStep)
-~~~
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $[ \mathsf{CharP} \thinspace F \thinspace 2 ]$
+
+- $( l : \mathbb{N} )$
+
+- $( \mathsf{hl} : l . \mathsf{Prime} )$
+
+- $( \mathsf{h2} : l \ne 2 )$
+
+The conclusion is
+
+$$
+( l : F ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem odd_prime_cast_ne_zero_of_charTwo
+    (F : Type)
+    [Field F]
+    [CharP F 2]
+    (l : ℕ)
+    (hl : l.Prime)
+    (h2 : l ≠ 2) :
+    (l : F) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PointsRanksFieldMaps"]
+    m1["Part01"]
+    m2["Part04"]
+    m3["Part03"]
+    m4["Part02"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Reconstruction.PointsRanksFieldMaps](../../FundamentalGroups/Reconstruction/PointsRanksFieldMaps.lean) · [FunctionFieldReconstruction.Part01](Part01.lean) · [FunctionFieldReconstruction.Part04](Part04.lean) · [FunctionFieldReconstruction.Part03](Part03.lean) · [FunctionFieldReconstruction.Part02](Part02.lean)
 
 ## Files here
 
@@ -64,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Statements | 3 | [FunctionFieldReconstruction/Part03](Part03.lean) → [PRank/Towers](../../Statements/PRank/Towers.lean) |
 | FundamentalGroups | 1 | [FunctionFieldReconstruction/Part03](Part03.lean) → [GeometricTower/RingMapFamily](../../FundamentalGroups/GeometricTower/RingMapFamily.lean) |
 | GaloisRepresentations | 1 | [FunctionFieldReconstruction/Main](Main.lean) → [KummerCharacters/CompatibleDegree](../../GaloisRepresentations/KummerCharacters/CompatibleDegree.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

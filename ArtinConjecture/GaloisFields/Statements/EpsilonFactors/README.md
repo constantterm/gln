@@ -16,17 +16,57 @@ One exit from this directory is [LocalProduct](LocalProduct.lean), imported by [
 
 [EpsilonFactors/LocalProduct](LocalProduct.lean) → [AutomorphicFamilies/EpsilonChangeOfCharacter](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/EpsilonChangeOfCharacter.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalProduct.lean](LocalProduct.lean#L13) at line 13
+## Statement of `Rel.cc`
 
-~~~lean
-def localEpsilonPair (g : GlobalChoices k) (f h : RamanujanSelberg.Form k) (w : RamanujanSelberg.Pl k) (s : ℂ) : ℂ :=
-~~~
+In a related module on the import path, [AutomorphicFamilies.FunctionalEquationTransport](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/FunctionalEquationTransport.lean#L118) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Unramified.lean](Unramified.lean#L11) at line 11
+- $( r : I . \mathsf{Rel} \thinspace \sigma \thinspace \tau )$
 
-~~~lean
-def TemperedIsGeneric : Prop := ∀ (a : LocalCorrespondence.ArtinMapFamily) (ε : LocalCorrespondence.EpsilonFactorFunction) (rr : LocalCorrespondence.Rec), LocalCorrespondence.IsLocalLanglandsData a ε rr →
-~~~
+- $\lbrace \omega \rbrace$
+
+- $( h : \tau . \mathbf{N1} \thinspace \omega )$
+
+Here $\mathbf{N1}$ denotes `IsCentralCharacter`.
+
+The conclusion is
+
+$$
+\exists \omega^{\prime} , \sigma . \mathbf{N1} \thinspace \omega^{\prime} \land \omega^{\prime} \thinspace ( - 1 ) = \omega \thinspace ( - 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Rel.cc
+    (r : I.Rel σ τ)
+    {ω}
+    (h : τ.IsCentralCharacter ω) :
+    ∃ ω', σ.IsCentralCharacter ω' ∧ ω' (-1) = ω (-1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ContinuityPieces"]
+    m1["Functional<br/>EquationTransport"]
+    m2["Continuity"]
+    m3["WhittakerModels"]
+    m4["ContinuityAllPlaces"]
+    m5["SumOfTwists"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[EpsilonFactors.ContinuityPieces](ContinuityPieces.lean) · [AutomorphicFamilies.FunctionalEquationTransport](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/FunctionalEquationTransport.lean) · [EpsilonFactors.Continuity](Continuity.lean) · [EpsilonFactors.WhittakerModels](../../LFunctions/EpsilonFactors/WhittakerModels.lean) · [EpsilonFactors.ContinuityAllPlaces](../../LFunctions/EpsilonFactors/ContinuityAllPlaces.lean) · [EpsilonFactors.SumOfTwists](../../LFunctions/EpsilonFactors/SumOfTwists.lean)
 
 ## Files here
 
@@ -67,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 13 | [EpsilonFactors/LocalProduct](LocalProduct.lean) → [AutomorphicFamilies/EpsilonChangeOfCharacter](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/EpsilonChangeOfCharacter.lean) |
 | LocalMeans | 2 | [EpsilonFactors/ProductWithConstant](ProductWithConstant.lean) → [LocalMeans/LocalValuesWithConstant](../LocalMeans/LocalValuesWithConstant.lean) |
 | AutomorphicForms | 1 | [EpsilonFactors/TwistHypotheses](TwistHypotheses.lean) → [IsobaricSums/TwistedSatakeParameters](../../AutomorphicForms/IsobaricSums/TwistedSatakeParameters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,42 @@ One exit from this directory is [OverconvergentModelIsDyadic](OverconvergentMode
 
 [GaloisCover/OverconvergentModelIsDyadic](OverconvergentModelIsDyadic.lean) → [PeriodBound/SmallDiscFromDyadicFamilies](../SmallDiscFromDyadicFamilies.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [OverconvergentModelIsDyadic.lean](OverconvergentModelIsDyadic.lean#L74) at line 74
+## Statement of `exists_denominator`
 
-~~~lean
-theorem modelsAreDyadic (ι : ℂ ≃+* ℂ_[2]) : ModelsAreDyadic ι := by
-~~~
+In this directory, [GaloisCover.IntegrallyClosedSubrings](IntegrallyClosedSubrings.lean#L75) gives the following theorem. Section variables and instances remain in scope.
 
-From [UnramifiedOrigin.lean](UnramifiedOrigin.lean#L139) at line 139
+The conclusion is
 
-~~~lean
-theorem isOrigin (h : MumfordTateTateForms.LG.Std (invertTwo Φ) K₀ l) (ν : ℕ) :
-~~~
+$$
+\exists s \in S , v \thinspace s = 1 \land s \cdot f \in S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_denominator :
+    ∃ s ∈ S, v s = 1 ∧ s * f ∈ S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegrallyClosedSubrings"]
+    m1["LiftingInertia"]
+    m2["OverconvergentSummation"]
+    m3["StandardEtaleBase"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[GaloisCover.IntegrallyClosedSubrings](IntegrallyClosedSubrings.lean) · [GaloisCover.LiftingInertia](LiftingInertia.lean) · [GaloisCover.OverconvergentSummation](OverconvergentSummation.lean) · [GaloisCover.StandardEtaleBase](StandardEtaleBase.lean)
 
 ## Files here
 
@@ -63,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SmallDiscFromDyadicFamilies.lean | 1 | [GaloisCover/OverconvergentModelIsDyadic](OverconvergentModelIsDyadic.lean) → [PeriodBound/SmallDiscFromDyadicFamilies](../SmallDiscFromDyadicFamilies.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/MeanV
 
 [ChoiceOfForm/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L249) at line 249
+## Statement of `S₁_nonneg`
 
-~~~lean
-theorem ArtinGalois.MeanValueTheory.pick_holds : ArtinGalois.MeanValueTheory.Pick := by
-~~~
+In this directory, [ChoiceOfForm.TestFunction](TestFunction.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TestFunction.lean](TestFunction.lean#L85) at line 85
+- $( \mathsf{hT} : 0 \lt W . T \thinspace i )$
 
-~~~lean
-theorem choose_form (hW : W.Ax c) (hT : 1 ≤ W.T i) (hX : 0 < W.X i) (hT2 : 2 ≤ W.T i) (hm : m ≠ 0) {M₀ : ℕ}
-~~~
+- $( k \thinspace t : \mathbb{Z} )$
+
+- $( z : W . \mathsf{Pt} \thinspace i )$
+
+The conclusion is
+
+$$
+0 \le S_{1} \thinspace W \thinspace c \thinspace i \thinspace \mathsf{vdm} \thinspace \psi \thinspace \eta \thinspace j \thinspace e_{2} \thinspace e_{4} \thinspace m \thinspace k \thinspace t \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem S₁_nonneg
+    (hT : 0 < W.T i)
+    (k t : ℤ)
+    (z : W.Pt i) :
+    0 ≤ S₁ W c i vdm ψ η j e₂ e₄ m k t z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExceptionalMass"]
+    m1["TestFunction"]
+    m2["HankelTransform"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ChoiceOfForm.ExceptionalMass](ExceptionalMass.lean) · [ChoiceOfForm.TestFunction](TestFunction.lean) · [InducedDatum.HankelTransform](../../Statements/InducedDatum/HankelTransform.lean) · [ChoiceOfForm.Main](Main.lean)
 
 ## Files here
 
@@ -56,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MeanValueAssembly | 1 | [ChoiceOfForm/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

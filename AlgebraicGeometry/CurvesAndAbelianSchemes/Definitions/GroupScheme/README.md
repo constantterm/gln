@@ -16,17 +16,45 @@ One exit from this directory is [HopfKernelHopfAlgebra](HopfKernelHopfAlgebra.le
 
 [GroupScheme/HopfKernelHopfAlgebra](HopfKernelHopfAlgebra.lean) → [HopfAlgebras/GroupLikeRankBound](../../Theorems/Algebra/HopfAlgebras/GroupLikeRankBound.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HopfKernelHopfAlgebra.lean](HopfKernelHopfAlgebra.lean#L564) at line 564
+## Statement of `mem_hopfKer_iff_rhoSub`
 
-~~~lean
-theorem hopfKerVal_injective : Function.Injective (hopfKerVal π) := Subtype.val_injective
-~~~
+In this directory, [GroupScheme.HopfKernelHopfAlgebra](HopfKernelHopfAlgebra.lean#L243) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PDivisibleGroup.lean](PDivisibleGroup.lean#L308) at line 308
+- $( a : A )$
 
-~~~lean
-theorem exists_comp_transition_eq_iff (v : ℕ) {L : Type w} [CommRing L] [Algebra R L]
-~~~
+The conclusion is
+
+$$
+a \in \mathsf{hopfKer} \thinspace \pi \leftrightarrow \mathsf{rhoSub} \thinspace \pi \thinspace a = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_hopfKer_iff_rhoSub
+    (a : A) :
+    a ∈ hopfKer π ↔ rhoSub π a = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HopfKernel"]
+    m1["HopfKernelHopfAlgebra"]
+    m2["Declarations"]
+    m3["GroupLikeRankBound"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[GroupScheme.HopfKernel](HopfKernel.lean) · [GroupScheme.HopfKernelHopfAlgebra](HopfKernelHopfAlgebra.lean) · [Compatibility.Declarations](../../../../ForMathlib/Compatibility/Declarations.lean) · [HopfAlgebras.GroupLikeRankBound](../../Theorems/Algebra/HopfAlgebras/GroupLikeRankBound.lean)
 
 ## Files here
 
@@ -53,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Theorems | 2 | [GroupScheme/HopfKernelHopfAlgebra](HopfKernelHopfAlgebra.lean) → [HopfAlgebras/GroupLikeRankBound](../../Theorems/Algebra/HopfAlgebras/GroupLikeRankBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,55 @@ One exit from this directory is [Tower](Tower.lean), imported by [DeformationCom
 
 [RootTowerDegrees/Tower](Tower.lean) → [Components/Tower](../../DeformationComponents/Components/Tower.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Tower.lean](Tower.lean#L50) at line 50
+## Statement of `not_pow_p`
 
-~~~lean
-theorem exists_level {N : ℕ} (hN : N.Prime) (h2 : N ≠ 2) (π : ℕ → PadicAlgCl p) (h0 : π 0 = p) (hπ : ∀ j, π (j + 1) ^ N = π j)
-~~~
+In this directory, [RootTowerDegrees.Tower](Tower.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace N : \mathbb{N} \rbrace$
+
+- $( \mathsf{hN} : 1 \lt N )$
+
+- $( b : \mathbb{Q} \mathbf{N1} [ p ] )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+b^{N} \ne ( p : \mathbb{Q} \mathbf{N1} [ p ] )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem not_pow_p
+    {N : ℕ}
+    (hN : 1 < N)
+    (b : ℚ_[p]) :
+    b ^ N ≠ (p : ℚ_[p])
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ComponentExistence"]
+    m1["RootTowerDegrees.Tower"]
+    m2["Components.Tower"]
+    m3["Part02"]
+    m4["TameExtension"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Statements.ComponentExistence](../../DeformationComponents/Statements/ComponentExistence.lean) · [RootTowerDegrees.Tower](Tower.lean) · [Components.Tower](../../DeformationComponents/Components/Tower.lean) · [Components.Part02](../../DeformationComponents/Components/Part02.lean) · [AuxiliaryFields.TameExtension](../../DeformationComponents/AuxiliaryFields/TameExtension.lean)
 
 ## Files here
 
@@ -45,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 1 | [RootTowerDegrees/Tower](Tower.lean) → [Components/Tower](../../DeformationComponents/Components/Tower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Operations](Operations.lean), imported by [Auto
 
 [FunctionalEquation/Operations](Operations.lean) → [ConductorBounds/StepBound](../../../SolubleLayers/AutomorphicForms/ConductorBounds/StepBound.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Operations.lean](Operations.lean#L125) at line 125
+## Statement of `not_negNat`
 
-~~~lean
-theorem ArtinGalois.LocalConstantReductions.nOpsFE_holds : ArtinGalois.LocalConstantReductions.NOpsFE := by
-~~~
+In this directory, [FunctionalEquation.Differentiability](Differentiability.lean#L14) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TensorDual.lean](TensorDual.lean#L95) at line 95
+- $( s : \mathbb{C} )$
 
-~~~lean
-theorem isTensor_dual {V V' : WD x n} {W W' : WD x m} {U U' : WD x l} (h : V.IsTensorProductWD W U) (hV : V.IsDual V')
-~~~
+- $( h : 0 \lt s . \mathsf{re} )$
+
+The conclusion is
+
+$$
+\forall m : \mathbb{N} , s \ne - m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma not_negNat
+    (s : ℂ)
+    (h : 0 < s.re) :
+    ∀ m : ℕ, s ≠ -m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Differentiability"]
+    m2["AnalyticExtension"]
+    m3["FromConjugateForm"]
+    m4["EulerProduct"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[RankinSelberg.Basic](../../Statements/RankinSelberg/Basic.lean) · [FunctionalEquation.Differentiability](Differentiability.lean) · [FunctionalEquation.AnalyticExtension](AnalyticExtension.lean) · [FunctionalEquation.FromConjugateForm](FromConjugateForm.lean) · [RankinSelberg.EulerProduct](../../Statements/RankinSelberg/EulerProduct.lean)
 
 ## Files here
 
@@ -80,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanParameters | 1 | [FunctionalEquation/Operations](Operations.lean) → [ArchimedeanParameters/Hypotheses](../ArchimedeanParameters/Hypotheses.lean) |
 | Assembly | 1 | [FunctionalEquation/Operations](Operations.lean) → [InductionBaseChange/Main](../../Assembly/InductionBaseChange/Main.lean) |
 | AutomorphicForms | 1 | [FunctionalEquation/Operations](Operations.lean) → [NearEquivalence/Hypotheses](../../AutomorphicForms/NearEquivalence/Hypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

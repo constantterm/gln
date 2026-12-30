@@ -16,17 +16,47 @@ One exit from this directory is [WhittakerBounds](WhittakerBounds.lean), importe
 
 [DedekindConjecture/WhittakerBounds](WhittakerBounds.lean) → [Parameters/CapelliOperators](../../../Statements/AutomorphicForms/Parameters/CapelliOperators.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WhittakerBounds.lean](WhittakerBounds.lean#L892) at line 892
+## Statement of `mem_largestInvariantSubspace`
 
-~~~lean
-theorem DedekindConjecture.gaugeG (h : DedekindConjecture.GaugeL) : DedekindConjecture.GaugeG := by
-~~~
+In this directory, [DedekindConjecture.MaximumModulus](MaximumModulus.lean#L1137) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalStatements.lean](LocalStatements.lean#L1903) at line 1903
+- $\lbrace a \rbrace$
 
-~~~lean
-theorem natDegree_gen (b : Module.Basis (Fin n) (𝓞 F) (𝓞 K)) {x : K} (hx : F⟮x⟯ = ⊤) : (minpoly F x).natDegree = n := by
-~~~
+The conclusion is
+
+$$
+a \in \mathsf{WW} \thinspace \mu \thinspace D \thinspace s \leftrightarrow \forall x , \mathsf{rt} \thinspace x \thinspace a \in \mathsf{Gd} \thinspace \mu \thinspace D \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_largestInvariantSubspace
+    {a} :
+    a ∈ WW μ D s ↔ ∀ x, rt x a ∈ Gd μ D s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalStatements"]
+    m1["MaximumModulus"]
+    m2["PolynomialRoots"]
+    m3["Statement"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[DedekindConjecture.LocalStatements](LocalStatements.lean) · [DedekindConjecture.MaximumModulus](MaximumModulus.lean) · [JacquetExponents.PolynomialRoots](../../PadicGroups/JacquetExponents/PolynomialRoots.lean) · [LanglandsClassification.Statement](../../RealGroups/LanglandsClassification/Statement.lean) · [DedekindConjecture.Main](Main.lean)
 
 ## Files here
 
@@ -81,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reciprocity | 2 | [DedekindConjecture/LocalStatements](LocalStatements.lean) → [BoundaryFaces/GeneralLinearFaces](../../../../Reciprocity/RegularWeight/AutomorphicForms/BoundaryFaces/GeneralLinearFaces.lean) |
 | Statements | 2 | [DedekindConjecture/WhittakerBounds](WhittakerBounds.lean) → [Parameters/CapelliOperators](../../../Statements/AutomorphicForms/Parameters/CapelliOperators.lean) |
 | Assembly | 1 | [DedekindConjecture/Main](Main.lean) → [EndTheorems/Part01](../../Assembly/EndTheorems/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

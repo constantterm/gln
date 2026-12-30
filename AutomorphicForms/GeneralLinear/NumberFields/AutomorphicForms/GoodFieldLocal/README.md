@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [GoodFieldLocal/Main](Main.lean) → [GoodField/SolubleTowers](../GoodField/SolubleTowers.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `at_iff`
 
-~~~lean
-theorem GeneralLinearForms.GoodFieldModel.endLocal : GeneralLinearForms.GoodFieldModel.EndLocal :=
-~~~
+In this directory, [GoodFieldLocal.CharacterRestrictions](CharacterRestrictions.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L27) at line 27
+- $( h : M . \mathbf{N1} \thinspace x \thinspace t )$
 
-~~~lean
-structure IsRecAt : Prop where
-~~~
+Here $\mathbf{N1}$ denotes `GivesPadicEmbedding`.
+
+The conclusion is
+
+$$
+M . \mathbf{N1} \thinspace y \thinspace t \leftrightarrow x^{-1} \cdot y \in M . H \thinspace K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem at_iff
+    (h : M.GivesPadicEmbedding x t) :
+    M.GivesPadicEmbedding y t ↔ x⁻¹ * y ∈ M.H K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["CharacterRestrictions"]
+    m2["CharacterRestriction"]
+    m3["InertiaGroupMean"]
+    m4["InfinitePlaces"]
+    m5["ArtinExponent"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GoodFieldLocal.Statement](Statement.lean) · [GoodFieldLocal.CharacterRestrictions](CharacterRestrictions.lean) · [LocalParameters.CharacterRestriction](../LocalParameters/CharacterRestriction.lean) · [LocalParameters.InertiaGroupMean](../LocalParameters/InertiaGroupMean.lean) · [GoodFieldLocal.InfinitePlaces](InfinitePlaces.lean) · [GoodFieldLocal.ArtinExponent](ArtinExponent.lean)
 
 ## Files here
 
@@ -84,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunctions | 3 | [GoodFieldLocal/Statement](Statement.lean) → [DeligneLanglandsConstants/Statement](../../LFunctions/DeligneLanglandsConstants/Statement.lean) |
 | GoodField | 2 | [GoodFieldLocal/Main](Main.lean) → [GoodField/SolubleTowers](../GoodField/SolubleTowers.lean) |
 | SolubleFields | 1 | [GoodFieldLocal/InfinitePlacesNaturality](InfinitePlacesNaturality.lean) → [SolubleFields/InductionAndRestriction](../SolubleFields/InductionAndRestriction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

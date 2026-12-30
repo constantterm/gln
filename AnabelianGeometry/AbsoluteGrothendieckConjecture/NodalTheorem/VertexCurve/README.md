@@ -16,17 +16,58 @@ One exit from this directory is [KernelTransport](KernelTransport.lean), importe
 
 [VertexCurve/KernelTransport](KernelTransport.lean) → [Converse/ImageGraph](../../NodalDataProfiniteIntegers/Converse/ImageGraph.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [KernelTransport.lean](KernelTransport.lean#L34) at line 34
+## Statement of `exists_mul_pow_inv_mem_procyclic_pow`
 
-~~~lean
-theorem exists_curveQuotient_transport_along_kernelIso {ι : F →* E} {ι' : F' →* E} {pr : E →* Γ} (κ : F →* F') (hκ : Continuous κ)
-~~~
+In a related module on the import path, [VertexGroupPresentation.ProcyclicGenerators](../VertexGroupPresentation/ProcyclicGenerators.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L34) at line 34
+- $\lbrace z \thinspace u : A \rbrace$
 
-~~~lean
-theorem vertexCurve_of_surfaceGroupLocal (hL : Lift_Cut) (hE : E1_Cut p) (hEnd : ProfiniteSurfaceGroupLocal.End_Cut p) (hFull : ProfiniteSurfaceGroupLocal.Full_Cut p) (hFr : ProfiniteSurfaceGroupLocal.F…
-~~~
+- $\lbrace m : \mathbb{N} \rbrace$
+
+- $( \mathsf{hm} : 0 \lt m )$
+
+- $( \mathsf{hu} : u \in \mathsf{Cyc} \thinspace z )$
+
+The conclusion is
+
+$$
+\exists a : \mathbb{N} , u \cdot ( z^{a} )^{-1} \in \mathsf{Cyc} \thinspace ( z^{m} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mul_pow_inv_mem_procyclic_pow
+    {z u : A}
+    {m : ℕ}
+    (hm : 0 < m)
+    (hu : u ∈ Cyc z) :
+    ∃ a : ℕ, u * (z ^ a)⁻¹ ∈ Cyc (z ^ m)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProcyclicGenerators"]
+    m1["CanonicalGenerators"]
+    m2["InertiaGenerators"]
+    m3["KernelTransport"]
+    m4["IntermediateStatements"]
+    m5["ProcyclicSubgroups"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m4 --> m0
+    m5 --> m0
+```
+
+[VertexGroupPresentation.ProcyclicGenerators](../VertexGroupPresentation/ProcyclicGenerators.lean) · [VertexCurve.CanonicalGenerators](CanonicalGenerators.lean) · [RootsOfUnityAtCusps.InertiaGenerators](../../ProfiniteSurfaceGroup/RootsOfUnityAtCusps/InertiaGenerators.lean) · [VertexCurve.KernelTransport](KernelTransport.lean) · [NodalTheorem.IntermediateStatements](../IntermediateStatements.lean) · [CuspGroups.ProcyclicSubgroups](../../PuncturedSurfaceWeights/CuspGroups/ProcyclicSubgroups.lean)
 
 ## Files here
 
@@ -58,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EdgelessCase | 1 | [VertexCurve/KernelTransport](KernelTransport.lean) → [EdgelessCase/ExtensionTransport](../EdgelessCase/ExtensionTransport.lean) |
 | NodalDataProfiniteIntegers | 1 | [VertexCurve/KernelTransport](KernelTransport.lean) → [Converse/ImageGraph](../../NodalDataProfiniteIntegers/Converse/ImageGraph.lean) |
 | Theorems.lean | 1 | [VertexCurve/Main](Main.lean) → [NodalTheorem/Theorems](../Theorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

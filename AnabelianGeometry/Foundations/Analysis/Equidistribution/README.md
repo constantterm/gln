@@ -16,17 +16,46 @@ One exit from this directory is [FactorialResidues](FactorialResidues.lean), imp
 
 [Equidistribution/FactorialResidues](FactorialResidues.lean) → [DigitPatterns/DistantShifts](../../Combinatorics/DigitPatterns/DistantShifts.lean) → … 23 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FactorialResidues.lean](FactorialResidues.lean#L30) at line 30
+## Statement of `ev_add`
 
-~~~lean
-theorem d5p_holds : PadicSections.G.RankAndEquidistribution.D5p := by
-~~~
+In this directory, [Equidistribution.WeylCriterion](WeylCriterion.lean#L18) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L11) at line 11
+- $( n : \mathbb{N} )$
 
-~~~lean
-def E2 : Prop :=
-~~~
+- $( f \thinspace g : C ( \mathsf{UnitAddTorus} \thinspace ( \mathsf{Fin} \thinspace t ) , \mathbb{C} ) )$
+
+The conclusion is
+
+$$
+\mathsf{ev} \thinspace w \thinspace p \thinspace n \thinspace ( f + g ) = \mathsf{ev} \thinspace w \thinspace p \thinspace n \thinspace f + \mathsf{ev} \thinspace w \thinspace p \thinspace n \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma ev_add
+    (n : ℕ)
+    (f g : C(UnitAddTorus (Fin t), ℂ)) :
+    ev w p n (f + g) = ev w p n f + ev w p n g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeylCriterion"]
+    m1["ProductFunctions"]
+    m2["BoxMass"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[Equidistribution.WeylCriterion](WeylCriterion.lean) · [Equidistribution.ProductFunctions](ProductFunctions.lean) · [Equidistribution.BoxMass](BoxMass.lean)
 
 ## Files here
 
@@ -58,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Combinatorics | 2 | [Equidistribution/FactorialResidues](FactorialResidues.lean) → [DigitPatterns/DistantShifts](../../Combinatorics/DigitPatterns/DistantShifts.lean) |
 | LinearAlgebra | 1 | [Equidistribution/Statement](Statement.lean) → [CharacteristicPolynomial/ConstantRankPowers](../../LinearAlgebra/CharacteristicPolynomial/ConstantRankPowers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

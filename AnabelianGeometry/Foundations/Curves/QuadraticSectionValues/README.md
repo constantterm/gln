@@ -16,17 +16,56 @@ One exit from this directory is [GeneratorFunction](GeneratorFunction.lean), imp
 
 [QuadraticSectionValues/GeneratorFunction](GeneratorFunction.lean) → [CorrespondenceAdditivity/DivisorDescent](../CorrespondenceAdditivity/DivisorDescent.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GeneratorFunction.lean](GeneratorFunction.lean#L77) at line 77
+## Statement of `mem_LSp_of_div`
 
-~~~lean
-theorem rationalGenerator_of_tensorMulRiemannRoch (hGF : TensorMulRiemannRoch.GFn) : GeneratorDescentComponents.RationalGeneratorProperty := by
-~~~
+In this directory, [QuadraticSectionValues.GeneratorFunction](GeneratorFunction.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GeneratorReduction.lean](GeneratorReduction.lean#L52) at line 52
+- $( C : \mathsf{Cv} \thinspace K \thinspace \Omega )$
 
-~~~lean
-theorem nk_of_n0a_genL_spl (hN0a : N0a) (hG : GeneratorDescentComponents.RationalGeneratorProperty) (hS : GeneratorDescentComponents.Spl) : CurveJacobianStatementB :=
-~~~
+- $\lbrace u : C . F \rbrace$
+
+- $\lbrace E : C . \mathsf{Dv} \rbrace$
+
+- $( \mathsf{hu} : B . \mathsf{IsDivOf} \thinspace \Omega \thinspace C . F \thinspace u \thinspace E )$
+
+The conclusion is
+
+$$
+u \in B . \mathsf{LSp} \thinspace ( - E )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_LSp_of_div
+    (C : Cv K Ω)
+    {u : C.F}
+    {E : C.Dv}
+    (hu : B.IsDivOf Ω C.F u E) :
+    u ∈ B.LSp (-E)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GeneratorReduction"]
+    m1["GeneratorFunction"]
+    m2["DivisorSums"]
+    m3["TelescopedSections"]
+    m4["DivisorDescent"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[QuadraticSectionValues.GeneratorReduction](GeneratorReduction.lean) · [QuadraticSectionValues.GeneratorFunction](GeneratorFunction.lean) · [UltraproductGenus.DivisorSums](../UltraproductGenus/DivisorSums.lean) · [CartierThetaSections.TelescopedSections](../../AbelianVarieties/CartierThetaSections/TelescopedSections.lean) · [CorrespondenceAdditivity.DivisorDescent](../CorrespondenceAdditivity/DivisorDescent.lean)
 
 ## Files here
 
@@ -57,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | CorrespondenceAdditivity | 1 | [QuadraticSectionValues/GeneratorFunction](GeneratorFunction.lean) → [CorrespondenceAdditivity/DivisorDescent](../CorrespondenceAdditivity/DivisorDescent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

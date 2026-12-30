@@ -16,17 +16,52 @@ One exit from this directory is [TranscendenceDegreeRank](TranscendenceDegreeRan
 
 [EllipticPowers/TranscendenceDegreeRank](TranscendenceDegreeRank.lean) → [Geometric/GenericPoint](../ModularEffective/Geometric/GenericPoint.lean) → … 9 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [TranscendenceDegreeRank.lean](TranscendenceDegreeRank.lean#L114) at line 114
+## Statement of `g0_fix`
 
-~~~lean
-theorem c4_holds : ∀ E {s} (κ : Fin s → ℂ), Base E κ → M2 E κ → EllipticWeakZilberPink E → C4 E κ := by
-~~~
+In this directory, [EllipticPowers.TranscendenceDegreeRank](TranscendenceDegreeRank.lean#L94) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BoxCount.lean](BoxCount.lean#L210) at line 210
+- $( \sigma : \mathsf{G0} \thinspace \kappa )$
 
-~~~lean
-theorem c1_holds : ∀ E, C1 E := by
-~~~
+- $( i : \mathsf{Fin} \thinspace s )$
+
+The conclusion is
+
+$$
+\sigma . \mathsf{toAlgHom} . \mathsf{toRingHom} \thinspace ( \kappa \thinspace i ) = \kappa \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem g0_fix
+    (σ : G0 κ)
+    (i : Fin s) :
+    σ.toAlgHom.toRingHom (κ i) = κ i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["TranscendenceDegreeRank"]
+    m2["Rank"]
+    m3["Lemmas"]
+    m4["GenericPoint"]
+    m5["WeakZilberPink"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[EllipticPowers.Defs](Defs.lean) · [EllipticPowers.TranscendenceDegreeRank](TranscendenceDegreeRank.lean) · [AxSchanuel.Rank](../Modular/AxSchanuel/Rank.lean) · [Tori.Lemmas](../Tori/Lemmas.lean) · [Geometric.GenericPoint](../ModularEffective/Geometric/GenericPoint.lean) · [Geometric.WeakZilberPink](../ModularEffective/Geometric/WeakZilberPink.lean)
 
 ## Files here
 
@@ -58,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ModularEffective | 3 | [EllipticPowers/BoxCount](BoxCount.lean) → [ModularEffective/Finiteness](../ModularEffective/Finiteness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

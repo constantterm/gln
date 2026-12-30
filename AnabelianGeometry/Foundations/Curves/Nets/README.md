@@ -16,17 +16,49 @@ One exit from this directory is [MembersThroughPoint](MembersThroughPoint.lean),
 
 [Nets/MembersThroughPoint](MembersThroughPoint.lean) → [NetOfFunctions/LinearCombination](../NetOfFunctions/LinearCombination.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MembersThroughPoint.lean](MembersThroughPoint.lean#L19) at line 19
+## Statement of `goodNetChoice_holds`
 
-~~~lean
-theorem netExistsOddChar_of_choice_effective (p : ℕ) (hC : GoodNetChoice k F p) (hF : MembersThroughPointHyperplaneEff k F)
-~~~
+In this directory, [Nets.Main](Main.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TangentMembers.lean](TangentMembers.lean#L50) at line 50
+- $( p : \mathbb{N} )$
 
-~~~lean
-theorem netExistsOddChar_of_choice (p : ℕ) (hC : GoodNetChoice k F p) (hF : MembersThroughPointHyperplane k F)
-~~~
+The conclusion is
+
+$$
+\mathsf{GoodNetChoice} \thinspace k \thinspace F \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem goodNetChoice_holds
+    (p : ℕ) :
+    GoodNetChoice k F p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MembersThroughPoint"]
+    m1["Main"]
+    m2["LinearCombination"]
+    m3["DivisorOfScalarMultiple"]
+    m4["Part02"]
+    m5["FromTwoHypotheses"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Nets.MembersThroughPoint](MembersThroughPoint.lean) · [Nets.Main](Main.lean) · [NetOfFunctions.LinearCombination](../NetOfFunctions/LinearCombination.lean) · [NetOfFunctions.DivisorOfScalarMultiple](../NetOfFunctions/DivisorOfScalarMultiple.lean) · [FibreDifference.Part02](../../Assembly/FibreDifference/Part02.lean) · [NetClassMap.FromTwoHypotheses](../NetClassMap/FromTwoHypotheses.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NetClassMap | 2 | [Nets/Members](Members.lean) → [NetClassMap/Defs](../NetClassMap/Defs.lean) |
 | Assembly | 1 | [Nets/Main](Main.lean) → [FibreDifference/Part02](../../Assembly/FibreDifference/Part02.lean) |
 | BihomogeneousRelation | 1 | [Nets/Defs](Defs.lean) → [BihomogeneousRelation/Statement](../BihomogeneousRelation/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

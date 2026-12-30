@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [Conclusion/Main](Main.lean) → [GenusBound/Hypotheses](../Hypotheses.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L16) at line 16
+## Statement of `curveOfGenusBound_of_hypotheses_atEveryPrime`
 
-~~~lean
-theorem curveOfGenusBound_of_hypotheses_atEveryPrime (h : InAtEveryPrime p) : CurveOfGenusBoundAtEveryPrime p := by
-~~~
+In this directory, [Conclusion.Main](Main.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FreeSystem.lean](FreeSystem.lean#L11) at line 11
+- $( h : \mathsf{InAtEveryPrime} \thinspace p )$
 
-~~~lean
-theorem exists_freeSys_top_atEveryPrime (X : CtxAtEveryPrime p) : ∃ (m : ℕ) (_ : m + 1 = 2 * X.g + X.n) (b : Fin m → (⊤ : Subgroup X.F)),
-~~~
+Here $\mathbf{N1}$ denotes `CurveOfGenusBoundAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem curveOfGenusBound_of_hypotheses_atEveryPrime
+    (h : InAtEveryPrime p) :
+    CurveOfGenusBoundAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FreeSystem"]
+    m1["Main"]
+    m2["PowerRootsAtPlace"]
+    m3["Statement"]
+    m4["Hypotheses"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Conclusion.FreeSystem](FreeSystem.lean) · [Conclusion.Main](Main.lean) · [Conclusion.PowerRootsAtPlace](PowerRootsAtPlace.lean) · [GenusBound.Statement](../Statement.lean) · [GenusBound.Hypotheses](../Hypotheses.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProPIsomorphisms | 3 | [Conclusion/FreeSystem](FreeSystem.lean) → [OneCusp/Main](../../ProPIsomorphisms/OneCusp/Main.lean) |
 | WeightOneInjectivity | 2 | [Conclusion/FreeSystem](FreeSystem.lean) → [WeightOneInjectivity/GenusLowerBound](../WeightOneInjectivity/GenusLowerBound.lean) |
 | Hypotheses.lean | 1 | [Conclusion/Main](Main.lean) → [GenusBound/Hypotheses](../Hypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

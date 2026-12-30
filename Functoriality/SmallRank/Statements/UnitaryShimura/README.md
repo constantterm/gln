@@ -16,17 +16,49 @@ One exit from this directory is [WeilCohomology](WeilCohomology.lean), imported 
 
 [UnitaryShimura/WeilCohomology](WeilCohomology.lean) → [TensorProduct/FromCohomology](../../Assembly/TensorProduct/FromCohomology.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WeilCohomology.lean](WeilCohomology.lean#L44) at line 44
+## Statement of `mem_neg`
 
-~~~lean
-structure Over (k : Fld) (w : HeightOneSpectrum (𝓞 k)) where
-~~~
+In this directory, [UnitaryShimura.ThetaFunctions](ThetaFunctions.lean#L1446) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TowerCohomology.lean](TowerCohomology.lean#L15) at line 15
+- $\lbrace v : \mathsf{Fin} \thinspace N \to \mathbb{C} \rbrace$
 
-~~~lean
-structure Pack [NeZero N] (T : Tower C I) (E₀ : Fld) (l : ℕ) [Fact l.Prime] where
-~~~
+The conclusion is
+
+$$
+v \in \mathsf{Neg} \thinspace Q \leftrightarrow ( \mathsf{qf} \thinspace Q \thinspace v \thinspace v ) . \mathsf{re} \lt 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mem_neg
+    {v : Fin N → ℂ} :
+    v ∈ Neg Q ↔ (qf Q v v).re < 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PolarisedAbelianScheme"]
+    m1["ThetaFunctions"]
+    m2["RiemannForm"]
+    m3["FakeEllipticModuli"]
+    m4["ActionOnTriples"]
+    m5["FiniteCoverings"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AbelianSchemes.PolarisedAbelianScheme](../../../../AlgebraicGeometry/CurvesAndAbelianSchemes/Definitions/AbelianSchemes/PolarisedAbelianScheme.lean) · [UnitaryShimura.ThetaFunctions](ThetaFunctions.lean) · [AbelianSchemes.RiemannForm](../../../../AlgebraicGeometry/CurvesAndAbelianSchemes/Definitions/AbelianSchemes/RiemannForm.lean) · [CerednikDrinfeld.FakeEllipticModuli](../../../../AlgebraicGeometry/CurvesAndAbelianSchemes/Definitions/CerednikDrinfeld/FakeEllipticModuli.lean) · [TwistedShimuraVariety.ActionOnTriples](../../ModuliSpaces/TwistedShimuraVariety/ActionOnTriples.lean) · [ComplexUniformisation.FiniteCoverings](../../ModuliSpaces/ComplexUniformisation/FiniteCoverings.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ModuliSpaces | 15 | [UnitaryShimura/ShimuraVariety](ShimuraVariety.lean) → [TwistedShimuraVariety/ActionOnTriples](../../ModuliSpaces/TwistedShimuraVariety/ActionOnTriples.lean) |
 | EtaleCohomology | 10 | [UnitaryShimura/TowerCohomology](TowerCohomology.lean) → [ShimuraTower/SmoothProjectiveBaseChange](../../EtaleCohomology/ShimuraTower/SmoothProjectiveBaseChange.lean) |
 | HeckeAlgebras | 8 | [UnitaryShimura/HeckePolynomials](HeckePolynomials.lean) → [HeckePolynomials/FromEigenvalues](../../HeckeAlgebras/HeckePolynomials/FromEigenvalues.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

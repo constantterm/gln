@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [PCurvature/Monod
 
 [Use/Main](Main.lean) → [Monodromy/Boxes](../../Monodromy/Boxes.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L126) at line 126
+## Statement of `mem_lattice`
 
-~~~lean
-theorem Geometric₁.lucas (hZ : Geometric₁ ι w Z) {𝒰 : Ultrafilter ℕ} (top : (𝒰 : Filter ℕ) ≤ atTop) (ρ : F ≃ₐ[ℚ] F) (hε : 0 < ε) : ∃ h > (0 : ℝ),
-~~~
+In this directory, [Use.Main](Main.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Small.lean](Small.lean#L60) at line 60
+- $\lbrace v \rbrace$
 
-~~~lean
-theorem exists_denominator [Fintype Λ] {a : Λ → ℕ → F} (h : ∀ l, Small 𝒰 (a l)) :
-~~~
+The conclusion is
+
+$$
+\mathsf{up} \thinspace v \in \mathsf{lattice} \thinspace ( \mathsf{lift} \thinspace Z ) \leftrightarrow v \in \mathsf{lattice} \thinspace Z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_lattice
+    {v} :
+    up v ∈ lattice (lift Z) ↔ v ∈ lattice Z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Geometric"]
+    m1["Main"]
+    m2["Product"]
+    m3["Volume"]
+    m4["Boxes"]
+    m5["ExponentialApproximation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Use.Geometric](Geometric.lean) · [Use.Main](Main.lean) · [Use.Product](Product.lean) · [Use.Volume](Volume.lean) · [Monodromy.Boxes](../../Monodromy/Boxes.lean) · [Monodromy.ExponentialApproximation](../../Monodromy/ExponentialApproximation.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConjugateConnections | 6 | [Use/Defs](Defs.lean) → [ConjugateConnections/Defs](../../ConjugateConnections/Defs.lean) |
 | Boxes | 1 | [Use/Small](Small.lean) → [Parts/One](../Boxes/Parts/One.lean) |
 | Complex | 1 | [Use/Small](Small.lean) → [Complex/Orthogonal](../Complex/Orthogonal.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Curves/ClosedCon
 
 [Hensel/Main](Main.lean) → [ClosedConstants/Ultrapower](../../../RationalPoints/Curves/ClosedConstants/Ultrapower.lean) → … 3 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `mem_base`
 
-~~~lean
-theorem theorem89Closed : UltraproductSeparablyClosed := Hensel.theorem89Closed_of theoremB
-~~~
+In this directory, [Hensel.GaloisGroupOfLimit](GaloisGroupOfLimit.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Example.lean](Example.lean#L17) at line 17
+- $\lbrace X : \Omega . \mathsf{Sub} \thinspace \iota \rbrace$
 
-~~~lean
-theorem exists_inexact (G : Type) [Group G] [Nontrivial G] [MetricSpace G] [IsTopologicalGroup G] [CompactSpace G] [MeasurableSpace G]
-~~~
+- $( h : \forall \gamma , \mathsf{act} \thinspace C \thinspace \Lambda^{\prime} \thinspace \gamma \thinspace X = X )$
+
+The conclusion is
+
+$$
+\exists Y , \mathsf{base} \thinspace C \thinspace \Lambda \thinspace \Lambda^{\prime} \thinspace Y = X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_base
+    {X : Ω.Sub ι}
+    (h : ∀ γ, act C Λ' γ X = X) :
+    ∃ Y, base C Λ Λ' Y = X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CocycleSolutions"]
+    m1["GaloisGroupOfLimit"]
+    m2["GenericMaps"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Hensel.CocycleSolutions](CocycleSolutions.lean) · [Hensel.GaloisGroupOfLimit](GaloisGroupOfLimit.lean) · [Flat.GenericMaps](../Flat/GenericMaps.lean) · [Hensel.Main](Main.lean)
 
 ## Files here
 
@@ -63,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Imaginaries | 2 | [Hensel/Main](Main.lean) → [Imaginaries/Main](../Imaginaries/Main.lean) |
 | Cohomology | 1 | [Hensel/Main](Main.lean) → [Field/Closed](../../../Cohomology/Field/Closed.lean) |
 | FiniteCovers | 1 | [Hensel/Main](Main.lean) → [ApproximateModules/BlindFiniteForm](../../../FiniteCovers/ApproximateModules/BlindFiniteForm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

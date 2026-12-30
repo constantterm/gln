@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Results/Main](..
 
 [JointSatoTate/Main](Main.lean) → [Results/Main](../../../Main.lean) → [Results/All](../../../All.lean)
 
-From [Main.lean](Main.lean#L21) at line 21
+## Statement of `exists_ne`
 
-~~~lean
-theorem result : Result ∧ Law.Result ∧ Law.Newforms ∧ GrandRiemannWithPoles :=
-~~~
+In this directory, [JointSatoTate.AbelSummation](AbelSummation.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Chebotarev.lean](Chebotarev.lean#L132) at line 132
+- $\lbrace u \thinspace w : \mathbb{R} \rbrace$
 
-~~~lean
-theorem MainClauses.ArithmeticGeometry.Joint.s_sums (G : GlobalCorrespondence) (W : AutomorphicFormDictionary) : St_sums := fun means mom D h k _ => by
-~~~
+- $( \mathsf{ne} : u \ne w )$
+
+Here $\mathbf{N1}$ denotes `expImaginaryMul`.
+
+The conclusion is
+
+$$
+\exists h , \mathbf{N1} \thinspace u \thinspace h - \mathbf{N1} \thinspace w \thinspace h \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ne
+    {u w : ℝ}
+    (ne : u ≠ w) :
+    ∃ h, expImaginaryMul u h - expImaginaryMul w h ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AbelSummation"]
+    m1["MeansOverPlaces"]
+    m2["Main"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[JointSatoTate.AbelSummation](AbelSummation.lean) · [JointSatoTate.MeansOverPlaces](MeansOverPlaces.lean) · [JointSatoTate.Main](Main.lean)
 
 ## Files here
 
@@ -83,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 13 | [JointSatoTate/Chebotarev](Chebotarev.lean) → [SatoTateConjugacy/FixingSubgroup](../../GaloisRepresentations/SatoTateConjugacy/FixingSubgroup.lean) |
 | AllFields | 9 | [JointSatoTate/Main](Main.lean) → [Rationality/Main](../../../AllFields/Rationality/Main.lean) |
 | Main.lean | 1 | [JointSatoTate/Main](Main.lean) → [Results/Main](../../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

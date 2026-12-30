@@ -16,17 +16,49 @@ One exit from this directory is [Projection](Projection.lean), imported by [Shtu
 
 [Dimension/Projection](Projection.lean) → [JointVariety/Main](../../ShtukaGraph/JointVariety/Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Projection.lean](Projection.lean#L126) at line 126
+## Statement of `exists_nonneg_polytope`
 
-~~~lean
-theorem exists_num_eq (pos : 0 < (𝓕 j).d) (sum : (𝓕 j).d + m = d) {T : Fin m → Val (∀ j, (𝓕 j).E) → ℝ} (t : ∀ i, IsPolytope (T i)) :
-~~~
+In this directory, [Dimension.Projection](Projection.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Ruzsa.lean](Ruzsa.lean#L52) at line 52
+- $( p : \mathsf{IsPolytope} \thinspace P )$
 
-~~~lean
-theorem Compositum.hull_le_ratio {φ : Flow k} {J : Type} [Fintype J] {𝓕 : J → Factor} {𝓚 : Compositum 𝓕 φ} {W M : ℕ → Sys Ω} (𝓢 : 𝓚.smallness.Stable late W)
-~~~
+The conclusion is
+
+$$
+\exists Q , \mathsf{IsPolytope} \thinspace Q \land 0 \le Q \land \mathsf{of} \thinspace P = \mathsf{of} \thinspace Q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_nonneg_polytope
+    (p : IsPolytope P) :
+    ∃ Q, IsPolytope Q ∧ 0 ≤ Q ∧ of P = of Q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Ruzsa"]
+    m1["Projection"]
+    m2["IntersectionNumbers"]
+    m3["JointVariety.Main"]
+    m4["Comparison.Main"]
+    m5["GenericFibre"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Dimension.Ruzsa](Ruzsa.lean) · [Dimension.Projection](Projection.lean) · [Volume.IntersectionNumbers](../Volume/IntersectionNumbers.lean) · [JointVariety.Main](../../ShtukaGraph/JointVariety/Main.lean) · [Comparison.Main](../Comparison/Main.lean) · [Towers.GenericFibre](../../ShtukaSquare/Towers/GenericFibre.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TensorProducts | 3 | [Dimension/Projection](Projection.lean) → [FibreProduct/Limits](../../../TensorProducts/FibreProduct/Limits.lean) |
 | Cover | 1 | [Dimension/Ruzsa](Ruzsa.lean) → [Model/MultiplicityComparison](../../Cover/Model/MultiplicityComparison.lean) |
 | FunctionFields | 1 | [Dimension/UpperBound](UpperBound.lean) → [FunctionFields/Bounded](../FunctionFields/Bounded.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

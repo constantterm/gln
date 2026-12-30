@@ -16,11 +16,46 @@ One exit from this directory is [Surjectivity](Surjectivity.lean), imported by [
 
 [PowerSeriesSubstitution/Surjectivity](Surjectivity.lean) → [BlockStep/Idempotent](../../../AllFields/EveryField/BlockStep/Idempotent.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Surjectivity.lean](Surjectivity.lean#L121) at line 121
+## Statement of `low_one`
 
-~~~lean
-theorem exists_subst_fun [Finite σ] {L : ι → MvPowerSeries σ k}
-~~~
+In this directory, [PowerSeriesSubstitution.Surjectivity](Surjectivity.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace f : \mathsf{MvPowerSeries} \thinspace \tau \thinspace k \rbrace$
+
+- $( h : \mathsf{constantCoeff} \thinspace f = 0 )$
+
+The conclusion is
+
+$$
+\mathsf{Low} \thinspace 1 \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem low_one
+    {f : MvPowerSeries τ k}
+    (h : constantCoeff f = 0) :
+    Low 1 f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Surjectivity"]
+    m1["Idempotent"]
+    m2["Measures"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[PowerSeriesSubstitution.Surjectivity](Surjectivity.lean) · [BlockStep.Idempotent](../../../AllFields/EveryField/BlockStep/Idempotent.lean) · [FormalDisc.Measures](../../../AllFields/EveryField/BlockStep/FormalDisc/Measures.lean)
 
 ## Files here
 
@@ -37,5 +72,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [PowerSeriesSubstitution/Surjectivity](Surjectivity.lean) → [BlockStep/Idempotent](../../../AllFields/EveryField/BlockStep/Idempotent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

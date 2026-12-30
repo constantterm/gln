@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [ProPReciprocityL
 
 [CrystallineComparison/Main](Main.lean) → [PrimeTwo/ConditionalLawAtEveryPrime](../ConditionalLawAtEveryPrime.lean) → [PrimeTwo/Main](../Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L30) at line 30
+## Statement of `classes_eq_zero`
 
-~~~lean
-theorem crystallineCompares (sen : AxSenTate 2) : CrystallineCompares ι :=
-~~~
+In this directory, [CrystallineComparison.HeatFlow](HeatFlow.lean#L92) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HeatEquation.lean](HeatEquation.lean#L300) at line 300
+- $\lbrace x : I \to \mathsf{MvPowerSeries} \thinspace \sigma \thinspace K \rbrace$
 
-~~~lean
-theorem iteratedDeriv_thetaJet (h : IsPeriodMatrix Ω) (S : Mat g ℂ) (N m β d) (j : ℕ) :
-~~~
+The conclusion is
+
+$$
+\mathsf{classes} \thinspace x = 0 \leftrightarrow \forall i , \mathsf{IsBounded} \thinspace ( x \thinspace i )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem classes_eq_zero
+    {x : I → MvPowerSeries σ K} :
+    classes x = 0 ↔ ∀ i, IsBounded (x i)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AbelianIntegrals"]
+    m1["HeatFlow"]
+    m2["Statements"]
+    m3["HeatEquation"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[CrystallineComparison.AbelianIntegrals](AbelianIntegrals.lean) · [CrystallineComparison.HeatFlow](HeatFlow.lean) · [CrystallineComparison.Statements](Statements.lean) · [CrystallineComparison.HeatEquation](HeatEquation.lean)
 
 ## Files here
 
@@ -73,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TranscendenceDegreeCount | 2 | [CrystallineComparison/Statements](Statements.lean) → [InertiaConjugates/FramesAndColumns](../TranscendenceDegreeCount/InertiaConjugates/FramesAndColumns.lean) |
 | ConditionalLawAtEveryPrime.lean | 1 | [CrystallineComparison/Main](Main.lean) → [PrimeTwo/ConditionalLawAtEveryPrime](../ConditionalLawAtEveryPrime.lean) |
 | ReciprocityAtEveryPrime | 1 | [CrystallineComparison/Main](Main.lean) → [Summands/FontainePeriods](../../ReciprocityAtEveryPrime/Summands/FontainePeriods.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

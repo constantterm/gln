@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/ZetaCoc
 
 [ShuffleProductCycle/Main](Main.lean) → [ZetaCocycle/SecondCyclePairing](../../Assembly/ZetaCocycle/SecondCyclePairing.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `hermitianMatrix_zero₂`
 
-~~~lean
-theorem ArtinGalois.QuotientStokesForms.cyc2H_holds : ArtinGalois.QuotientStokesForms.LinearConeReplacementOfHolomorphic :=
-~~~
+In this directory, [ShuffleProductCycle.SimplexMeasurable](SimplexMeasurable.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PrismEquivariant.lean](PrismEquivariant.lean#L162) at line 162
+- $\lbrace N : \mathbb{N} \rbrace$
 
-~~~lean
-theorem prismEquivariant_holds : PrismEquivariant := by
-~~~
+The conclusion is
+
+$$
+\mathsf{hm} \thinspace ( 0 : \mathsf{Fin} \thinspace N \to \mathsf{Fin} \thinspace N \to \mathbb{R} ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hermitianMatrix_zero₂
+    {N : ℕ} :
+    hm (0 : Fin N → Fin N → ℝ) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ShuffleSummand"]
+    m1["SimplexMeasurable"]
+    m2["ArgumentsAndSign"]
+    m3["PrismRayForm"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ShuffleProductCycle.ShuffleSummand](ShuffleSummand.lean) · [ShuffleProductCycle.SimplexMeasurable](SimplexMeasurable.lean) · [ShuffleProductCycle.ArgumentsAndSign](ArgumentsAndSign.lean) · [ShuffleProductCycle.PrismRayForm](PrismRayForm.lean)
 
 ## Files here
 
@@ -78,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [ShuffleProductCycle/Main](Main.lean) → [ZetaCocycle/SecondCyclePairing](../../Assembly/ZetaCocycle/SecondCyclePairing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

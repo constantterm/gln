@@ -16,17 +16,52 @@ One exit from this directory is [Part11/Lemmas/Part30](Part11/Lemmas/Part30.lean
 
 [Lemmas/Part30](Part11/Lemmas/Part30.lean) → [Lemmas/Part30](../../../AtEveryPrime/ProPGrothendieckConjecture/LemmasTwo/Part26/Part11/Lemmas/Part30.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part11/Lemmas/Part30.lean](Part11/Lemmas/Part30.lean#L121) at line 121
+## Statement of `exists_galois_eq_ringAut`
 
-~~~lean
-theorem uniformApprox_holds : CurveUnramifiedAlmostEverywhere := by
-~~~
+In this subtree, [Lemmas.Part30](Part11/Lemmas/Part30.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part11/MainResults/Part02.lean](Part11/MainResults/Part02.lean#L15) at line 15
+- $( s : \mathsf{RingAut} \thinspace F )$
 
-~~~lean
-theorem cm_head : ProPGrothendieck.MotivicMarkedExtensions.T1.K.SurfaceGroupNumberFieldStatement ∧ ProPGrothendieck.MotivicMarkedExtensions.T1.K.M.LA ∧ ProPGrothendieck.MotivicMarkedExtensions.T1.K.Clos…
-~~~
+- $( h : \forall z \in C , s \thinspace z = z )$
+
+The conclusion is
+
+$$
+\exists g : \mathsf{Ge} \thinspace C , \forall z , g . 1 \thinspace z = s \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_galois_eq_ringAut
+    (s : RingAut F)
+    (h : ∀ z ∈ C, s z = z) :
+    ∃ g : Ge C, ∀ z, g.1 z = s z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["AnabelianGeometry.ProPGrothendieckConjecture.<br/>LemmasTwo.Part26.Part11.Lemmas.Part30"]
+    m2["KernelAndConstants"]
+    m3["FieldOfConstants"]
+    m4["Preliminaries"]
+    m5["AtEveryPrime.ProPGrothendieckConjecture.<br/>LemmasTwo.Part26.Part11.Lemmas.Part30"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Reduction.Part01](Part11/Reduction/Part01.lean) · [Lemmas.Part30](Part11/Lemmas/Part30.lean) · [ProSigmaHomConjecture.KernelAndConstants](../../ProSigmaHomConjecture/KernelAndConstants.lean) · [LargerConstantsAction.FieldOfConstants](../../AbsoluteGenusZero/LargerConstantsAction/FieldOfConstants.lean) · [Part11.Preliminaries](Part11/Preliminaries.lean) · [Lemmas.Part30](../../../AtEveryPrime/ProPGrothendieckConjecture/LemmasTwo/Part26/Part11/Lemmas/Part30.lean)
 
 ## Subdirectories
 
@@ -80,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PadicSection | 25 | [Divisors/AdeleMultiplication](CurvesPositiveCharacteristic/Divisors/AdeleMultiplication.lean) → [Covers/Canonical](../../../PadicSection/Covers/Canonical.lean) |
 | ThirdPart | 7 | [Lemmas/Part01](Part11/Lemmas/Part01.lean) → [Part06/Lemmas](../ThirdPart/Part06/Lemmas.lean) |
 | AtEveryPrime | 3 | [Lemmas/Part30](Part11/Lemmas/Part30.lean) → [Lemmas/Part30](../../../AtEveryPrime/ProPGrothendieckConjecture/LemmasTwo/Part26/Part11/Lemmas/Part30.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

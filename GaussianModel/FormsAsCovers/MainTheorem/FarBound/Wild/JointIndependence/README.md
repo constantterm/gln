@@ -16,17 +16,47 @@ One exit from this directory is [RuleProjections](RuleProjections.lean), importe
 
 [JointIndependence/RuleProjections](RuleProjections.lean) → [Wild/Gauges](../Gauges.lean) → … 14 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [RuleProjections.lean](RuleProjections.lean#L65) at line 65
+## Statement of `Made.finite`
 
-~~~lean
-theorem exists_end (w : B → ℤ) (y : FreeRing G) : ∃ z, ∀ ⦃V⦄ ⦃X : Words.Ops G V⦄, L.Valid X → letI P := X.comap (L.arr m)
-~~~
+In this directory, [JointIndependence.OrderedCopies](OrderedCopies.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ArrowSequences.lean](ArrowSequences.lean#L168) at line 168
+- $( h : \mathsf{Made} \thinspace S \thinspace U )$
 
-~~~lean
-theorem Case.word_comap (count : Q.Countable) (b) (π : Fin 3 ↪ B) (R R' P s) :
-~~~
+The conclusion is
+
+$$
+\exists s : \mathsf{Finset} \thinspace H , \uparrow s \subseteq S \land \mathsf{Made} \thinspace s \thinspace U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Made.finite
+    (h : Made S U) :
+    ∃ s : Finset H, ↑s ⊆ S ∧ Made s U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LatticeTerms"]
+    m1["OrderedCopies"]
+    m2["LargeQuotientRanks"]
+    m3["Main"]
+    m4["HallDomination"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[OrderedWords.LatticeTerms](../../OrderedWords/LatticeTerms.lean) · [JointIndependence.OrderedCopies](OrderedCopies.lean) · [JointIndependence.LargeQuotientRanks](LargeQuotientRanks.lean) · [Words.Main](../../Words/Main.lean) · [JointIndependence.HallDomination](HallDomination.lean)
 
 ## Files here
 
@@ -76,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Base | 1 | [JointIndependence/NullPartSurjection](NullPartSurjection.lean) → [Base/RescaledTypes](../Base/RescaledTypes.lean) |
 | Gauges.lean | 1 | [JointIndependence/RuleProjections](RuleProjections.lean) → [Wild/Gauges](../Gauges.lean) |
 | StableLattices | 1 | [JointIndependence/ArrowSequences](ArrowSequences.lean) → [StableLattices/LengthRescaling](../../StableLattices/LengthRescaling.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

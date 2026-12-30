@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [TemperedLift/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `ex_add`
 
-~~~lean
-theorem main : QuadraticCMExtensionExists → TotallyRealArchimedeanIdentification → TotallyComplexArchimedeanIdentification → AdelicAnalysis.AdelesLocallyCompact → St_sd → ArchimedeanParameters.St_pi → C…
-~~~
+In this directory, [TemperedLift.BoundedRankOne](BoundedRankOne.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ShiftVanishes.lean](ShiftVanishes.lean#L73) at line 73
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem main : InductionPlaceByPlaceComparison → CMQuadraticCharacterExists → GodementJacquet.CuspidalSumHasNoShift → ArchimedeanModels.PrincipalSeriesModelExists → St_cs → WhittakerExponentBound.St_cS …
-~~~
+- $( X : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace \mathbb{R} )$
+
+- $( t \thinspace s : \mathbb{R} )$
+
+The conclusion is
+
+$$
+\mathsf{ex} \thinspace X \thinspace ( t + s ) = \mathsf{ex} \thinspace X \thinspace t \cdot \mathsf{ex} \thinspace X \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex_add
+    {n : ℕ}
+    (X : Matrix (Fin n) (Fin n) ℝ)
+    (t s : ℝ) :
+    ex X (t + s) = ex X t * ex X s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SelfDualMeasures"]
+    m1["BoundedRankOne"]
+    m2["SmoothFunctions"]
+    m3["UnitaryShift"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ArchimedeanParameters.SelfDualMeasures](../../../ArchimedeanParameters/SelfDualMeasures.lean) · [TemperedLift.BoundedRankOne](BoundedRankOne.lean) · [InducedSections.SmoothFunctions](../../ArchimedeanRankinSelberg/InducedSections/SmoothFunctions.lean) · [TemperedLift.UnitaryShift](UnitaryShift.lean)
 
 ## Files here
 
@@ -60,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 2 | [TemperedLift/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

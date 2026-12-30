@@ -16,17 +16,48 @@ One exit from this directory is [Basic](Basic.lean), imported by [ClosedSurfaceW
 
 [NonzeroUniformWeights/Basic](Basic.lean) → [UniformWeights/ConjugationCosetSums](../UniformWeights/ConjugationCosetSums.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L257) at line 257
+## Statement of `u1_main`
 
-~~~lean
-theorem u1_main : UniformNonzeroWeights p := by
-~~~
+In this directory, [NonzeroUniformWeights.Basic](Basic.lean#L257) gives the following theorem. Section variables and instances remain in scope.
 
-From [CharacterTwist.lean](CharacterTwist.lean#L119) at line 119
+Here $\mathbf{N1}$ denotes `UniformNonzeroWeights`.
 
-~~~lean
-theorem twist_keeps_weight_multiplicity : TwistKeepsWeightMultiplicity p := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem u1_main :
+    UniformNonzeroWeights p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Basic"]
+    m2["IdempotentTraces"]
+    m3["Main"]
+    m4["CharacterTwist"]
+    m5["ConjugationCosetSums"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ClosedSurfaceWeights.Statement](../Statement.lean) · [NonzeroUniformWeights.Basic](Basic.lean) · [GaloisTransport.IdempotentTraces](../../SenOperatorFreeGroup/GaloisTransport/IdempotentTraces.lean) · [SenOperatorFreeGroup.Main](../../SenOperatorFreeGroup/Main.lean) · [NonzeroUniformWeights.CharacterTwist](CharacterTwist.lean) · [UniformWeights.ConjugationCosetSums](../UniformWeights/ConjugationCosetSums.lean)
 
 ## Files here
 
@@ -57,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenusZeroAndOpenSubgroups | 1 | [NonzeroUniformWeights/CharacterTwist](CharacterTwist.lean) → [WeightOneMultiplicity/TwistedClasses](../../GenusZeroAndOpenSubgroups/WeightOneMultiplicity/TwistedClasses.lean) |
 | Main.lean | 1 | [NonzeroUniformWeights/CharacterTwist](CharacterTwist.lean) → [ClosedSurfaceWeights/Main](../Main.lean) |
 | ProPGrothendieckConjecture | 1 | [NonzeroUniformWeights/CharacterTwist](CharacterTwist.lean) → [UniformAction/TraceFormulaOpenSubgroup](../../../ProPGrothendieckConjecture/SurfaceGroupActions/RepresentationDeformations/UniformAction/TraceFormulaOpenSubgroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [EdgelessGraph](EdgelessGraph.lean), imported by
 
 [ProPTree/EdgelessGraph](EdgelessGraph.lean) → [Functoriality/Rigidity](../../NodalSurfaceGroups/Functoriality/Rigidity.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [EdgelessGraph.lean](EdgelessGraph.lean#L12) at line 12
+## Statement of `rig_main_atEveryPrime`
 
-~~~lean
-theorem conj_vertex_group_not_le_procyclic_atEveryPrime {G : CuspidalGraphOfGroups F k n} (hp : 2 ≤ p) (hP : ProP p F) (hS : G.Str p x) (v : Fin (G.r + 1)) (s c : F)
-~~~
+In this directory, [ProPTree.Rigidity](Rigidity.lean#L11) gives the following theorem. Section variables and instances remain in scope.
 
-From [Rigidity.lean](Rigidity.lean#L11) at line 11
+Here $\mathbf{N1}$ denotes `GraphOfGroupsRigidityAtEveryPrime`.
 
-~~~lean
-theorem rig_main_atEveryPrime : GraphOfGroupsRigidityAtEveryPrime p := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rig_main_atEveryPrime :
+    GraphOfGroupsRigidityAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EdgelessGraph"]
+    m1["AtEveryPrime.AbsoluteGrothendieck<br/>Conjecture.NodalCurves.ProPTree.Rigidity"]
+    m2["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.NodalCurves.ProPTree.Rigidity"]
+    m3["GraphOfGroupsStatements"]
+    m4["TreeAndVertexCurves"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ProPTree.EdgelessGraph](EdgelessGraph.lean) · [ProPTree.Rigidity](Rigidity.lean) · [ProPTree.Rigidity](../../../../AbsoluteGrothendieckConjecture/NodalCurves/ProPTree/Rigidity.lean) · [NodalCurves.GraphOfGroupsStatements](../GraphOfGroupsStatements.lean) · [NodalCurves.TreeAndVertexCurves](../TreeAndVertexCurves.lean)
 
 ## Files here
 
@@ -56,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | NodalSurfaceGroups | 1 | [ProPTree/EdgelessGraph](EdgelessGraph.lean) → [Functoriality/Rigidity](../../NodalSurfaceGroups/Functoriality/Rigidity.lean) |
 | TreeAndVertexCurves.lean | 1 | [ProPTree/Rigidity](Rigidity.lean) → [NodalCurves/TreeAndVertexCurves](../TreeAndVertexCurves.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

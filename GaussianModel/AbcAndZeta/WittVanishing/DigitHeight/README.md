@@ -16,17 +16,49 @@ One exit from this directory is [ProjectionsAndTails](ProjectionsAndTails.lean),
 
 [DigitHeight/ProjectionsAndTails](ProjectionsAndTails.lean) → [Windows/TamePaths](../../../../Reciprocity/FontaineMazur/Windows/TamePaths.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ProjectionsAndTails.lean](ProjectionsAndTails.lean#L202) at line 202
+## Statement of `add_mul_ne_zero`
 
-~~~lean
-theorem HasFullNorm.dist_truncate_le (h : A.HasFullNorm a V) {n : ℕ} {l : ℝ} (pos : 0 < l)
-~~~
+In this directory, [DigitHeight.LargeDenominatorHeight](LargeDenominatorHeight.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DivisorPairing.lean](DivisorPairing.lean#L109) at line 109
+- $( k : \mathbb{N} )$
 
-~~~lean
-theorem excess_le_add_sqrt {v : 𝓞 F} (le : 2 * (ν v * ‖z‖) ≤ Λ) (le' : 2 * (ν v * ‖z‖) ≤ Λ') :
-~~~
+The conclusion is
+
+$$
+t + ( k + 1 ) \cdot Q \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem add_mul_ne_zero
+    (k : ℕ) :
+    t + (k + 1) * Q ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConeEstimates"]
+    m1["LargeDenominatorHeight"]
+    m2["FiltrationHeight"]
+    m3["LocalTerms"]
+    m4["PencilLawAtFraction"]
+    m5["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CatZeroCone.ConeEstimates](../../../../ForMathlib/CatZeroCone/ConeEstimates.lean) · [DigitHeight.LargeDenominatorHeight](LargeDenominatorHeight.lean) · [Adelic.FiltrationHeight](../../Lift/Adelic/FiltrationHeight.lean) · [Pencil.LocalTerms](../../Model/Adelic/Pencil/LocalTerms.lean) · [DigitHeight.PencilLawAtFraction](PencilLawAtFraction.lean) · [Interpolant.Defs](../Interpolant/Defs.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FiltrationLiouville | 2 | [DigitHeight/DigitUniformTuple](DigitUniformTuple.lean) → [FiltrationLiouville/UniformModel](../FiltrationLiouville/UniformModel.lean) |
 | Interpolant | 2 | [DigitHeight/LargeDenominatorHeight](LargeDenominatorHeight.lean) → [Interpolant/Defs](../Interpolant/Defs.lean) |
 | JetDuality | 1 | [DigitHeight/DigitUniformTuple](DigitUniformTuple.lean) → [JetDuality/Main](../JetDuality/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

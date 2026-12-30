@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [Valuations/Gauss
 
 [IncidenceCohomology/Main](Main.lean) → [GaussPoints/Bound](../../Valuations/GaussPoints/Bound.lean) → … 25 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `exists_nontrivialClassIncidence_snd_eq`
 
-~~~lean
-theorem freeQuotientCharacterBound_holds : FreeQuotientCharacterBound := freeQuotientCharacterBound_of_incidenceKerCoker incidenceKerCoker_holds
-~~~
+In this directory, [IncidenceCohomology.CoboundaryRange](CoboundaryRange.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FirstCohomology.lean](FirstCohomology.lean#L37) at line 37
+- $\lbrace V \thinspace \mathsf{Cl} \thinspace E : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem incidenceKerCoker_holds : IncidenceKerCoker := by
-~~~
+- $\lbrace \mathsf{pi} : E \to V \times \mathsf{Cl} \rbrace$
+
+- $( c : \mathbf{N1} \thinspace \mathsf{pi} )$
+
+Here $\mathbf{N1}$ denotes `nontrivialClasses`, $\mathbf{N2}$ denotes `nontrivialClassIncidence`.
+
+The conclusion is
+
+$$
+\exists e , ( \mathbf{N2} \thinspace \mathsf{pi} \thinspace e ) . 2 = c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_nontrivialClassIncidence_snd_eq
+    {V Cl E : Type}
+    {pi : E → V × Cl}
+    (c : nontrivialClasses pi) :
+    ∃ e, (nontrivialClassIncidence pi e).2 = c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CoboundaryKernel"]
+    m1["CoboundaryRange"]
+    m2["FirstCohomology"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[IncidenceCohomology.CoboundaryKernel](CoboundaryKernel.lean) · [IncidenceCohomology.CoboundaryRange](CoboundaryRange.lean) · [IncidenceCohomology.FirstCohomology](FirstCohomology.lean) · [IncidenceCohomology.Main](Main.lean)
 
 ## Files here
 
@@ -48,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Valuations | 1 | [IncidenceCohomology/Main](Main.lean) → [GaussPoints/Bound](../../Valuations/GaussPoints/Bound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

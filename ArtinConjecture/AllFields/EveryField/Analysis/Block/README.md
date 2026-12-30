@@ -16,17 +16,52 @@ One exit from this directory is [SmallSlopeClassicality](SmallSlopeClassicality.
 
 [Block/SmallSlopeClassicality](SmallSlopeClassicality.lean) → [Automorphy/Supports](../../Automorphy/Supports.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SmallSlopeClassicality.lean](SmallSlopeClassicality.lean#L36) at line 36
+## Statement of `q_eq`
 
-~~~lean
-theorem control (deep : S.IsDeep) {w₁ : ℕ} (dvd : p ^ 2 - 1 ∣ w₁) {𝒱' : Weight D.N} (wt : 𝒱'.wt = D.h + Pi.single 0 (w₁ : ℤ)) :
-~~~
+In this directory, [Block.LocalValuation](LocalValuation.lean#L163) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Existence.lean](Existence.lean#L86) at line 86
+- $( X : \mathsf{Side} \thinspace p \thinspace K )$
 
-~~~lean
-theorem isOrd {R : Type} [CommRing R] [Algebra ℤ_[p] R] [IsSt p R] (deep : S.IsDeep) (j : ∀ u, NormalClosureIntegers (V.𝒦 u) →+* R) (δ : Fin D.N → S.H →* Rˣ)
-~~~
+- $( u )$
+
+The conclusion is
+
+$$
+V . q \thinspace u = \mathsf{Ideal} . \mathsf{absNorm} \thinspace ( V . \mathsf{pl} \thinspace u ) . \mathsf{asIdeal}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem q_eq
+    (X : Side p K)
+    (u) :
+    V.q u = Ideal.absNorm (V.pl u).asIdeal
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BorelIwasawa"]
+    m1["LocalValuation"]
+    m2["Defs"]
+    m3["SmallLattice"]
+    m4["Existence"]
+    m5["Kernel"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Basic.BorelIwasawa](../../../Complexes/OrdinaryChains/Basic/BorelIwasawa.lean) · [Block.LocalValuation](LocalValuation.lean) · [TestComplex.Defs](../TestComplex/Defs.lean) · [WeightCharacter.SmallLattice](../WeightCharacter/SmallLattice.lean) · [Block.Existence](Existence.lean) · [ThetaKernelChangeOfRings.Kernel](../../../../AllFieldsProofs/Operators/ThetaKernelChangeOfRings/Kernel.lean)
 
 ## Files here
 
@@ -64,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RankInduction | 5 | [Block/Existence](Existence.lean) → [RankInduction/Complexes](../../RankInduction/Complexes.lean) |
 | MatrixCoefficients | 4 | [Block/LocalReciprocity](LocalReciprocity.lean) → [BoundedChains/WildIdeles](../MatrixCoefficients/BoundedChains/WildIdeles.lean) |
 | BlockStep | 1 | [Block/Existence](Existence.lean) → [SimpleZeros/SimpleAtPrime](../../BlockStep/SimpleZeros/SimpleAtPrime.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

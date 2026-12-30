@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [AbelianVarieties
 
 [LFunction/Main](Main.lean) → [Weights/Main](../Main.lean) → … 5 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L61) at line 61
+## Statement of `Bounded.card_le`
 
-~~~lean
-theorem cuspFormTheorem (H : TraceSumTheorem ℓ) (H' : PrimeSumTheorem ℓ) (D : Purity.WeightDecomposition ℓ) :
-~~~
+In this directory, [LFunction.EulerProduct](EulerProduct.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AnalyticContinuation.lean](AnalyticContinuation.lean#L158) at line 158
+- $( h : \mathsf{Bounded} \thinspace r \thinspace S \thinspace a )$
 
-~~~lean
-theorem norm_eq_of_prod {s : Multiset ℂ} {B : ℝ} (h : ∀ α ∈ s, ‖α‖ ≤ B) (eq : ‖s.prod‖ = B ^ s.card) :
-~~~
+The conclusion is
+
+$$
+\exists d , \forall v , ( r \thinspace v ) . \mathsf{card} \le d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Bounded.card_le
+    (h : Bounded r S a) :
+    ∃ d, ∀ v, (r v).card ≤ d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DirichletSeries"]
+    m1["EulerProduct"]
+    m2["AnalyticContinuation"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[LFunction.DirichletSeries](DirichletSeries.lean) · [LFunction.EulerProduct](EulerProduct.lean) · [LFunction.AnalyticContinuation](AnalyticContinuation.lean) · [LFunction.Main](Main.lean)
 
 ## Files here
 
@@ -57,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [LFunction/Main](Main.lean) → [Weights/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

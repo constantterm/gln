@@ -16,17 +16,52 @@ One exit from this directory is [Local/DisjointFibres](Local/DisjointFibres.lean
 
 [Local/DisjointFibres](Local/DisjointFibres.lean) → [TotalSpace/Main](../SheafTests/TotalSpace/Main.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Local/DisjointFibres.lean](Local/DisjointFibres.lean#L32) at line 32
+## Statement of `total_lift`
 
-~~~lean
-theorem areFibres_legs [IsPrincipalIdealRing (𝓞 (Fld n))] {P : Type} [Divisors P] {x : P → Pair n} (h : Tests.Flat.IsUnits fun p => (x p).chain) :
-~~~
+In this directory, [Period.Shtukas](Shtukas.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Divisors/LiesOver.lean](Divisors/LiesOver.lean#L160) at line 160
+- $( u )$
 
-~~~lean
-theorem main (places : Hecke.Places Ω (fun p => (x p).chain) fun p => graph (x p).det) (k : IsChains fun p => (x p).det) (good : ∀ 𝔭 ∉ S, ∃ G : Hecke.Good n N, G.v = 𝔭)
-~~~
+- $( h : u \in ( \mathsf{space} \thinspace \Omega ) . \mathsf{Div} )$
+
+The conclusion is
+
+$$
+\exists v \in ( \mathsf{total} \thinspace P ) . \mathsf{Div} , v \thinspace \circ \mathsf{Subtype} . \mathsf{val} = u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem total_lift
+    (u)
+    (h : u ∈ (space Ω).Div) :
+    ∃ v ∈ (total P).Div, v ∘ Subtype.val = u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FarTests"]
+    m1["Shtukas"]
+    m2["ShtukaSatakeRecurrence"]
+    m3["Main"]
+    m4["LiesOver"]
+    m5["Saturation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Period.FarTests](FarTests.lean) · [Period.Shtukas](Shtukas.lean) · [HeckeRecurrence.ShtukaSatakeRecurrence](../SheafTests/HeckeRecurrence/ShtukaSatakeRecurrence.lean) · [ShtukaGraph.Main](../ShtukaGraph/Main.lean) · [Divisors.LiesOver](Divisors/LiesOver.lean) · [Local.Saturation](Local/Saturation.lean)
 
 ## Subdirectories
 
@@ -84,5 +119,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SheafTests | 4 | [Local/DisjointFibres](Local/DisjointFibres.lean) → [TotalSpace/Main](../SheafTests/TotalSpace/Main.lean) |
 | NearClass | 2 | [Places/Transfer](Places/Transfer.lean) → [Diagonal/Cover](../NearClass/Diagonal/Cover.lean) |
 | AutomorphicForms | 1 | [Period/Main](Main.lean) → [EichlerShimura/Statement](../../../AutomorphicForms/UnramifiedPlaces/PotentialAutomorphy/EichlerShimura/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

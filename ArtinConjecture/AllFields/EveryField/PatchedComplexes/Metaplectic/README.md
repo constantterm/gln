@@ -16,17 +16,45 @@ One exit from this directory is [LocalComponents](LocalComponents.lean), importe
 
 [Metaplectic/LocalComponents](LocalComponents.lean) → [BoundedChains/FlowExistence](../../Operators/BoundedChains/FlowExistence.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LocalComponents.lean](LocalComponents.lean#L87) at line 87
+## Statement of `fib`
 
-~~~lean
-theorem IsKum.sym_eq (x y) (pw : ∀ v ∈ S, ∃ z, z ^ q = evU v (princ x)) : sym q σ S x y = 0 := by
-~~~
+In this directory, [Metaplectic.SplittingRelations](SplittingRelations.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MatricesNearIdentity.lean](MatricesNearIdentity.lean#L123) at line 123
+- $( m : \pi \thinspace e = \pi \thinspace f )$
 
-~~~lean
-theorem InJ.tendsto [CompleteSpace F] {y : GL (Fin (n + 1)) F} (h : InJ q w t y.val) {ρ : Fˣ} (big : 1 < ‖ρ.val‖) : ∃ u : GL (Fin (n + 1)) F,
-~~~
+The conclusion is
+
+$$
+\exists z , \pi \thinspace z = 1 \land e = z \cdot f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fib
+    (m : π e = π f) :
+    ∃ z, π z = 1 ∧ e = z * f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CentralExtension<br/>Splitting"]
+    m1["SplittingRelations"]
+    m2["LiftedColumns"]
+    m3["SplittingTheorem"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Metaplectic.CentralExtensionSplitting](CentralExtensionSplitting.lean) · [Metaplectic.SplittingRelations](SplittingRelations.lean) · [Metaplectic.LiftedColumns](LiftedColumns.lean) · [Metaplectic.SplittingTheorem](SplittingTheorem.lean)
 
 ## Files here
 
@@ -71,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFieldsProofs | 4 | [Metaplectic/CocycleCoordinates](CocycleCoordinates.lean) → [BasicModuleResolution/AdelicPowers](../../../../AllFieldsProofs/EveryField/BasicModuleResolution/AdelicPowers.lean) |
 | BlockStep | 2 | [Metaplectic/Defs](Defs.lean) → [BlockStep/MetaplecticCaps](../../BlockStep/MetaplecticCaps.lean) |
 | Operators | 2 | [Metaplectic/LocalComponents](LocalComponents.lean) → [BoundedChains/FlowExistence](../../Operators/BoundedChains/FlowExistence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

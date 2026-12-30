@@ -16,17 +16,42 @@ One exit from this directory is [Multiplier/Main](Multiplier/Main.lean), importe
 
 [Multiplier/Main](Multiplier/Main.lean) → [AffineAction/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Multiplier/Main.lean](Multiplier/Main.lean#L51) at line 51
+## Statement of `exists_pairing_eq_one`
 
-~~~lean
-theorem b0_of (fr : AffineActionFrame) (km : LogNilpotencyIndexExists) (jb : JordanBlockBottomWeights) (ro : RootsMapOntoRoots) (cp : NoPositiveBottomWithOneRoot) : B0 := by
-~~~
+In this subtree, [UniversalNorms.LayerPairing](UniversalNorms/LayerPairing.lean#L9) gives the following theorem. Section variables and instances remain in scope.
 
-From [Orthogonality/Main.lean](Orthogonality/Main.lean#L16) at line 16
+The conclusion is
 
-~~~lean
-theorem orthogonality_of_rootTower (fr : AffineActionFrame) (tx : RootTowerProperties) : LA := by
-~~~
+$$
+\exists y \in U , \exists z \in U , J \thinspace y \thinspace z = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_pairing_eq_one :
+    ∃ y ∈ U, ∃ z ∈ U, J y z = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["LayerPairing"]
+    m2["IndependentForms"]
+    m3["Part02"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[UniversalNorms.Part01](UniversalNorms/Part01.lean) · [UniversalNorms.LayerPairing](UniversalNorms/LayerPairing.lean) · [UniversalNorms.IndependentForms](UniversalNorms/IndependentForms.lean) · [UniversalNorms.Part02](UniversalNorms/Part02.lean)
 
 ## Subdirectories
 
@@ -63,5 +88,3 @@ theorem orthogonality_of_rootTower (fr : AffineActionFrame) (tx : RootTowerPrope
 | --- | ---: | --- |
 | Preliminaries.lean | 16 | [Cocycles/CosetMass](Cocycles/CosetMass.lean) → [AffineAction/Preliminaries](../Preliminaries.lean) |
 | Main.lean | 6 | [Multiplier/Main](Multiplier/Main.lean) → [AffineAction/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

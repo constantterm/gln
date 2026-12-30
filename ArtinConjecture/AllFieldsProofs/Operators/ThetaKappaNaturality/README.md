@@ -16,17 +16,51 @@ One exit from this directory is [LocalKappa](LocalKappa.lean), imported by [Ever
 
 [ThetaKappaNaturality/LocalKappa](LocalKappa.lean) → [Operators/Theta](../../../AllFields/EveryField/Operators/Theta.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalKappa.lean](LocalKappa.lean#L45) at line 45
+## Statement of `isTest_pi`
 
-~~~lean
-theorem kappa_bd_map (root : ∃ ζ : L, IsPrimitiveRoot ζ p) (φ₀ : Λ →ₐ[Witt p] Λ') [IsLocalHom φ₀] (φ : A →+* A')
-~~~
+In this directory, [ThetaKappaNaturality.ProductDistributions](ProductDistributions.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProductDistributions.lean](ProductDistributions.lean#L108) at line 108
+- $[ \mathsf{Finite} \thinspace P ]$
 
-~~~lean
-theorem kappaAll_spec (root : ∀ v, ∃ ζ : 𝒦 v, IsPrimitiveRoot ζ p) (𝔟 : ∀ v, Bd Λ A (𝒦 v)) (s : Bool) :
-~~~
+- $\lbrace U : P \to \mathsf{Set} \thinspace X \rbrace$
+
+- $( \mathsf{hU} : \forall v , \mathsf{IsClopen} \thinspace ( U \thinspace v ) )$
+
+The conclusion is
+
+$$
+\mathsf{IsTest} . \mathsf{univ} \thinspace ( \mathsf{Set} . \mathsf{univ} . \mathsf{pi} \thinspace U )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isTest_pi
+    [Finite P]
+    {U : P → Set X}
+    (hU : ∀ v, IsClopen (U v)) :
+    IsTest .univ (Set.univ.pi U)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LastColumn"]
+    m1["ProductDistributions"]
+    m2["MeasureConstantTerm"]
+    m3["Theta"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[FaceKernel.LastColumn](../../../AllFields/Complexes/ZetaOperator/ThetaLift/FaceKernel/LastColumn.lean) · [ThetaKappaNaturality.ProductDistributions](ProductDistributions.lean) · [Operators.MeasureConstantTerm](../../../AllFields/EveryField/Operators/MeasureConstantTerm.lean) · [Operators.Theta](../../../AllFields/EveryField/Operators/Theta.lean)
 
 ## Files here
 
@@ -53,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 2 | [ThetaKappaNaturality/LocalKappa](LocalKappa.lean) → [Operators/Theta](../../../AllFields/EveryField/Operators/Theta.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

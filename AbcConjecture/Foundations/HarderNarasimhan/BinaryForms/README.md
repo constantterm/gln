@@ -16,17 +16,45 @@ One exit from this directory is [FieldExtension](FieldExtension.lean), imported 
 
 [BinaryForms/FieldExtension](FieldExtension.lean) → [RankTwo/Mobius](../../JetTheory/RankTwo/Mobius.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FieldExtension.lean](FieldExtension.lean#L31) at line 31
+## Statement of `px_ne_zero_or_py_ne_zero`
 
-~~~lean
-theorem lineVal_map (f g : k[X]) (s : OnePoint k) :
-~~~
+In this directory, [BinaryForms.MobiusSubstitution](MobiusSubstitution.lean#L63) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MobiusSubstitution.lean](MobiusSubstitution.lean#L210) at line 210
+- $( s : \mathsf{OnePoint} \thinspace k )$
 
-~~~lean
-theorem lineVal_fibre {f g : k[X]} (h : IsCoprime f g) (s : OnePoint k) :
-~~~
+The conclusion is
+
+$$
+\mathsf{px} \thinspace s \ne 0 \lor \mathsf{py} \thinspace s \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem px_ne_zero_or_py_ne_zero
+    (s : OnePoint k) :
+    px s ≠ 0 ∨ py s ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["MobiusSubstitution"]
+    m2["Mobius"]
+    m3["WeightIntervals"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[BinaryForms.Basic](Basic.lean) · [BinaryForms.MobiusSubstitution](MobiusSubstitution.lean) · [RankTwo.Mobius](../../JetTheory/RankTwo/Mobius.lean) · [RankTwo.WeightIntervals](../../JetTheory/RankTwo/WeightIntervals.lean)
 
 ## Files here
 
@@ -53,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | JetTheory | 2 | [BinaryForms/FieldExtension](FieldExtension.lean) → [RankTwo/Mobius](../../JetTheory/RankTwo/Mobius.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

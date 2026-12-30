@@ -16,17 +16,46 @@ One exit from this directory is [DominantRoot](DominantRoot.lean), imported by [
 
 [SlopeMatrices/DominantRoot](DominantRoot.lean) → [OrdinaryFixedPoints/TwistedInvolution](../OrdinaryFixedPoints/TwistedInvolution.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DominantRoot.lean](DominantRoot.lean#L10) at line 10
+## Statement of `Lo_zero`
 
-~~~lean
-theorem root : Root := by
-~~~
+In this directory, [SlopeMatrices.UnipotentRadical](UnipotentRadical.lean#L641) gives the following theorem. Section variables and instances remain in scope.
 
-From [LocalStatement.lean](LocalStatement.lean#L97) at line 97
+The conclusion is
 
-~~~lean
-theorem loc (hS : StSoft) : Loc := by
-~~~
+$$
+\mathsf{Lo} \thinspace ( 0 : \mathsf{Fin} \thinspace ( n + 1 ) \to F ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Lo_zero :
+    Lo (0 : Fin (n + 1) → F) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ParahoricMatrices"]
+    m1["UnipotentRadical"]
+    m2["UnipotentMatrices"]
+    m3["LocalDivision<br/>Ramification"]
+    m4["LocalStatement"]
+    m5["ActionOnTriples"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SlopeMatrices.ParahoricMatrices](ParahoricMatrices.lean) · [SlopeMatrices.UnipotentRadical](UnipotentRadical.lean) · [SlopeMatrices.UnipotentMatrices](UnipotentMatrices.lean) · [CentralSimpleAlgebras.LocalDivisionRamification](../../Algebra/CentralSimpleAlgebras/LocalDivisionRamification.lean) · [SlopeMatrices.LocalStatement](LocalStatement.lean) · [TwistedShimuraVariety.ActionOnTriples](../../ModuliSpaces/TwistedShimuraVariety/ActionOnTriples.lean)
 
 ## Files here
 
@@ -65,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | QuaternionComparison | 4 | [SlopeMatrices/IntegralElements](IntegralElements.lean) → [QuaternionComparison/TorusElement](../QuaternionComparison/TorusElement.lean) |
 | OrdinaryFixedPoints | 2 | [SlopeMatrices/DominantRoot](DominantRoot.lean) → [OrdinaryFixedPoints/TwistedInvolution](../OrdinaryFixedPoints/TwistedInvolution.lean) |
 | PadicGroups | 1 | [SlopeMatrices/ParahoricMatrices](ParahoricMatrices.lean) → [ParahoricTrace/MiddleLattice](../../PadicGroups/ParahoricTrace/MiddleLattice.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

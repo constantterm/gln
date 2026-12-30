@@ -16,17 +16,52 @@ One exit from this directory is [CountingNet](CountingNet.lean), imported by [Di
 
 [ExponentCounting/CountingNet](CountingNet.lean) → [Diagonalization/ExponentCounting](../ExponentCounting.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CountingNet.lean](CountingNet.lean#L94) at line 94
+## Statement of `inTruncationWindow_expo_iff`
 
-~~~lean
-theorem counter_of {V : Val} {s α : ℕ} {I : Type} {Φ : I → (Bits T → ι → F) → WeightRing} (hH : H r = H 0)
-~~~
+In this directory, [ExponentCounting.TermValue](TermValue.lean#L54) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GroupedLookup.lean](GroupedLookup.lean#L152) at line 152
+- $( \mathsf{vr} : C \to \mathsf{Fin} \thinspace r )$
 
-~~~lean
-lemma monoCode_read {D : ℕ} (hD : 2 * D < 2 ^ b) {p : SignType × ℤ} (hp : |p.2| ≤ D) :
-~~~
+- $( n : G \to C \to \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `InTruncationWindow`, $\mathbf{N2}$ denotes `ExponentWindows`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace H \thinspace r \thinspace ( \mathsf{expo} \thinspace ( H \thinspace 0 ) \thinspace D \thinspace \mathsf{vr} \thinspace n ) \leftrightarrow \mathbf{N2} \thinspace H \thinspace D \thinspace \mathsf{vr} \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma inTruncationWindow_expo_iff
+    (vr : C → Fin r)
+    (n : G → C → ℕ) :
+    InTruncationWindow H r (expo (H 0) D vr n) ↔ ExponentWindows H D vr n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Size"]
+    m1["TermValue"]
+    m2["CountingNet"]
+    m3["ExponentCounting"]
+    m4["CellRewriting"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Nets.Size](../../Nets/Size.lean) · [ExponentCounting.TermValue](TermValue.lean) · [ExponentCounting.CountingNet](CountingNet.lean) · [Diagonalization.ExponentCounting](../ExponentCounting.lean) · [Diagonalization.CellRewriting](../CellRewriting.lean)
 
 ## Files here
 
@@ -55,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ExponentCounting.lean | 2 | [ExponentCounting/CountingNet](CountingNet.lean) → [Diagonalization/ExponentCounting](../ExponentCounting.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

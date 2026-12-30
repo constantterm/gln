@@ -16,17 +16,58 @@ One exit from this directory is [MobiusCoordinateStatement](MobiusCoordinateStat
 
 [RationalFunctionField/MobiusCoordinateStatement](MobiusCoordinateStatement.lean) → [LevelTransport/Continuity](../../FundamentalGroups/LevelTransport/Continuity.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MobiusCoordinateStatement.lean](MobiusCoordinateStatement.lean#L9) at line 9
+## Statement of `algebraMap_zmod_mem_subfield`
 
-~~~lean
-def MoebiusCoordinateClosure : Prop :=
-~~~
+In this directory, [RationalFunctionField.MobiusCoordinate](MobiusCoordinate.lean#L98) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClosureGaloisGroup.lean](ClosureGaloisGroup.lean#L13) at line 13
+- $( p : \mathbb{N} )$
 
-~~~lean
-abbrev RatFuncZModClosure : Type := Cl (RatFunc (ZMod p))
-~~~
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+- $( F : \mathsf{Subfield} \thinspace ( \mathsf{HE} . \mathsf{Cl} \thinspace ( \mathsf{RatFunc} \thinspace ( \mathsf{ZMod} \thinspace p ) ) ) )$
+
+- $( c : \mathsf{ZMod} \thinspace p )$
+
+The conclusion is
+
+$$
+\mathsf{algebraMap} \thinspace ( \mathsf{ZMod} \thinspace p ) \thinspace ( \mathsf{HE} . \mathsf{Cl} \thinspace ( \mathsf{RatFunc} \thinspace ( \mathsf{ZMod} \thinspace p ) ) ) \thinspace c \in F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem algebraMap_zmod_mem_subfield
+    (p : ℕ)
+    [Fact p.Prime]
+    (F : Subfield (HE.Cl (RatFunc (ZMod p))))
+    (c : ZMod p) :
+    algebraMap (ZMod p) (HE.Cl (RatFunc (ZMod p))) c ∈ F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MobiusCoordinate<br/>Statement"]
+    m1["MobiusCoordinate"]
+    m2["Continuity"]
+    m3["LocalFromParts"]
+    m4["NoRoot"]
+    m5["PlaceAtConstant"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[RationalFunctionField.MobiusCoordinateStatement](MobiusCoordinateStatement.lean) · [RationalFunctionField.MobiusCoordinate](MobiusCoordinate.lean) · [LevelTransport.Continuity](../../FundamentalGroups/LevelTransport/Continuity.lean) · [FunctionFieldHomomorphisms.LocalFromParts](../../Assembly/FunctionFieldHomomorphisms/LocalFromParts.lean) · [LinearFactorRoots.NoRoot](../LinearFactorRoots/NoRoot.lean) · [AdditiveRelation.PlaceAtConstant](../../FundamentalGroups/AdditiveRelation/PlaceAtConstant.lean)
 
 ## Files here
 
@@ -64,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FundamentalGroups | 6 | [RationalFunctionField/MobiusCoordinateStatement](MobiusCoordinateStatement.lean) → [LevelTransport/Continuity](../../FundamentalGroups/LevelTransport/Continuity.lean) |
 | Assembly | 3 | [RationalFunctionField/MobiusCoordinate](MobiusCoordinate.lean) → [FunctionFieldHomomorphisms/LocalFromParts](../../Assembly/FunctionFieldHomomorphisms/LocalFromParts.lean) |
 | ConstantFieldDegree | 2 | [RationalFunctionField/ClosureGaloisGroup](ClosureGaloisGroup.lean) → [ConstantFieldDegree/PairsEqualDegree](../ConstantFieldDegree/PairsEqualDegree.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

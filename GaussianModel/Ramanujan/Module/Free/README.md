@@ -16,17 +16,53 @@ One exit from this directory is [Defs](Defs.lean), imported by [Pairing/TorsionF
 
 [Free/Defs](Defs.lean) → [TorsionFunctor/FibreCoordinates](../../Pairing/TorsionFunctor/FibreCoordinates.lean) → … 8 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L83) at line 83
+## Statement of `exists_red`
 
-~~~lean
-theorem Over.regular_of_resolved [X.Projective] (o : 𝔸.Over S M) (hS : X.Polarises S.deg)
-~~~
+In this directory, [Free.TotalModule](TotalModule.lean#L137) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteResolution.lean](FiniteResolution.lean#L111) at line 111
+- $\lbrace g : \mathbb{Z} \rbrace$
 
-~~~lean
-theorem reach_finite (V : (space k σ).Mod) (h : ∀ᶠ n : ℤ in atTop, ∀ i, (V.H (i + 1)).deg n = ⊥) : ∃ D : Set ℤ, D.Finite ∧ Reach D V := by
-~~~
+- $\lbrace x : \mathsf{Poly} \thinspace p \thinspace r \rbrace$
+
+- $( h : x \in ( \mathsf{Sp} \thinspace p \thinspace r ) . \mathsf{deg} \thinspace g )$
+
+The conclusion is
+
+$$
+\exists y \in \mathsf{spaceDeg} \thinspace r \thinspace g , \mathsf{red} \thinspace p \thinspace y = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_red
+    {g : ℤ}
+    {x : Poly p r}
+    (h : x ∈ (Sp p r).deg g) :
+    ∃ y ∈ spaceDeg r g, red p y = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Elements"]
+    m1["TotalModule"]
+    m2["ProjectiveSpace"]
+    m3["RaySubalgebra"]
+    m4["BimoduleProduct"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Sheaf.Elements](../../Sheaf/Elements.lean) · [Free.TotalModule](TotalModule.lean) · [Module.ProjectiveSpace](../ProjectiveSpace.lean) · [Free.RaySubalgebra](RaySubalgebra.lean) · [Free.BimoduleProduct](BimoduleProduct.lean)
 
 ## Files here
 
@@ -64,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Cohomology | 4 | [Free/FiniteResolution](FiniteResolution.lean) → [SheafComparison/FreeResolution](../../../Cohomology/Complexes/SheafComparison/FreeResolution.lean) |
 | Main.lean | 1 | [Free/Defs](Defs.lean) → [Module/Main](../Main.lean) |
 | Pairing | 1 | [Free/Defs](Defs.lean) → [TorsionFunctor/FibreCoordinates](../../Pairing/TorsionFunctor/FibreCoordinates.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

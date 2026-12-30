@@ -16,17 +16,58 @@ One exit from this directory is [JacobsonOfFiniteType](JacobsonOfFiniteType.lean
 
 [Morphisms/JacobsonOfFiniteType](JacobsonOfFiniteType.lean) → [LineBundles/JacobianExistenceOfFiniteBySections](../../AbelianVarieties/LineBundles/JacobianExistenceOfFiniteBySections.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [JacobsonOfFiniteType.lean](JacobsonOfFiniteType.lean#L27) at line 27
+## Statement of `LiftsAt.mem_iff_of_zero`
 
-~~~lean
-theorem AlgebraicGeometry.jacobsonSpace_of_locallyOfFiniteType
-~~~
+In this directory, [Morphisms.ZariskiConnectedness](ZariskiConnectedness.lean#L195) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteFlatRankComposition.lean](FiniteFlatRankComposition.lean#L146) at line 146
+- $\lbrace I : \mathsf{Ideal} \thinspace A \rbrace$
 
-~~~lean
-theorem AlgebraicGeometry.Scheme.Hom.finrank_comp_of_finrank_eq_const
-~~~
+- $\lbrace U : X . \mathsf{Opens} \rbrace$
+
+- $( \mathsf{hU} : \mathsf{IsAffineOpen} \thinspace U )$
+
+- $\lbrace c : \Gamma ( X , U ) \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{LiftsAt} \thinspace p \thinspace I \thinspace U \thinspace 0 \thinspace c \leftrightarrow c \in I . \mathsf{map} \thinspace ( \mathsf{alg} \thinspace p \thinspace U )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma LiftsAt.mem_iff_of_zero
+    {I : Ideal A}
+    {U : X.Opens}
+    (hU : IsAffineOpen U)
+    {c : Γ(X, U)} :
+    LiftsAt p I U 0 c ↔ c ∈ I.map (alg p U)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["ZariskiConnectedness"]
+    m2["OrderedAffineCover"]
+    m3["StructureSheaf<br/>Coboundaries"]
+    m4["Geometrically<br/>ConnectedModel"]
+    m5["JacobianAbelianSchemeOf<br/>ProperIdentityComponent"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [Morphisms.ZariskiConnectedness](ZariskiConnectedness.lean) · [CechCohomology.OrderedAffineCover](../../../Definitions/CechCohomology/OrderedAffineCover.lean) · [FormalFunctions.StructureSheafCoboundaries](../../FormalGeometry/FormalFunctions/StructureSheafCoboundaries.lean) · [NoetherianApproximation.GeometricallyConnectedModel](../NoetherianApproximation/GeometricallyConnectedModel.lean) · [NeronModels.JacobianAbelianSchemeOfProperIdentityComponent](../../AbelianVarieties/NeronModels/JacobianAbelianSchemeOfProperIdentityComponent.lean)
 
 ## Files here
 
@@ -83,5 +124,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NoetherianApproximation | 5 | [Morphisms/GlobalSectionsFlatBaseChange](GlobalSectionsFlatBaseChange.lean) → [NoetherianApproximation/GeometricallyConnectedModel](../NoetherianApproximation/GeometricallyConnectedModel.lean) |
 | ModuliSpaces | 4 | [Morphisms/IsomorphismLocusFibres](IsomorphismLocusFibres.lean) → [HilbertScheme/HomSchemeRepresentable](../../ModuliSpaces/HilbertScheme/HomSchemeRepresentable.lean) |
 | GeometricProperties | 3 | [Morphisms/GlobalSectionsFlatBaseChange](GlobalSectionsFlatBaseChange.lean) → [GeometricProperties/ConnectedOverAlgebraicallyClosed](../GeometricProperties/ConnectedOverAlgebraicallyClosed.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

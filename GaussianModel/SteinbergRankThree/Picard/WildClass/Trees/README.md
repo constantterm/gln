@@ -16,17 +16,47 @@ One exit from this directory is [FullFrames](FullFrames.lean), imported by [Stei
 
 [Trees/FullFrames](FullFrames.lean) → [Descent/Main](../../../Descent/Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FullFrames.lean](FullFrames.lean#L201) at line 201
+## Statement of `turned_apply`
 
-~~~lean
-theorem Label.eventually_full (L : Label K Hs Γ G) : ∀ᶠ w in atTop, ∃ F : Framing K, F.w = w ∧ F.source.space = ⊤ := by
-~~~
+In this directory, [Trees.Recurrence](Recurrence.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L41) at line 41
+- $( a )$
 
-~~~lean
-theorem exists_recurs {D : Isogeny.TwistData₂ K (Fin 2) Unit} (h : D.IsStandard) (L : Label K Hs Γ G) {f : RealForm} (s : IsSteinberg f.φ) (l : ∀ h s, |f.φ h s| ≤ 1)
-~~~
+The conclusion is
+
+$$
+\mathsf{turned} \thinspace g \thinspace h \thinspace \alpha \thinspace a = \alpha \thinspace ( g^{-1} \cdot a \cdot h )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem turned_apply
+    (a) :
+    turned g h α a = α (g⁻¹ * a * h)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["VanishingSections"]
+    m1["Recurrence"]
+    m2["Lamination.Main"]
+    m3["Defs"]
+    m4["Trees.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Trees.VanishingSections](VanishingSections.lean) · [Trees.Recurrence](Recurrence.lean) · [Lamination.Main](../../../Lamination/Main.lean) · [WildClass.Defs](../Defs.lean) · [Trees.Main](Main.lean)
 
 ## Subdirectories
 
@@ -79,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LineBundles | 1 | [Ranks/Main](Ranks/Main.lean) → [Quotient/TreeTopForm](../../../LineBundles/IntersectionForm/Quotient/TreeTopForm.lean) |
 | Main.lean | 1 | [Trees/Main](Main.lean) → [WildClass/Main](../Main.lean) |
 | Modules | 1 | [Ranks/UpperBound](Ranks/UpperBound.lean) → [Tree/LaminationFrames](../../Modules/IntersectionNumbers/Tree/LaminationFrames.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [SatakeParameters](SatakeParameters.lean), impor
 
 [MaassRamanujan/SatakeParameters](SatakeParameters.lean) → [TotallyRealFunctoriality/SegmentParameters](../TotallyRealFunctoriality/SegmentParameters.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SatakeParameters.lean](SatakeParameters.lean#L112) at line 112
+## Statement of `pair_cases`
 
-~~~lean
-theorem isIsobaricTensorPower_zero (G : BaseChangeAndInduction.Glob) [Fact CharCusp] (π : Cusp k (Fin 2)) [IsCMField k] : IsIsobaricTensorPower π 0 (oneI k) := by
-~~~
+In this directory, [MaassRamanujan.EulerProductComparison](EulerProductComparison.lean#L68) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EulerProductComparison.lean](EulerProductComparison.lean#L291) at line 291
+- $\lbrace p \thinspace q \thinspace r \thinspace s : \mathbb{C} \rbrace$
 
-~~~lean
-theorem maass_ramanujan_selberg (B : MaassBC') (R : RamanujanOverBaseField) (S : SelbergOverBaseField) : MaassRamanujanSelberg := maassParameterBound_of_baseChange B R S
-~~~
+- $( h : ( \lbrace p , q \rbrace : \mathsf{Multiset} \thinspace \mathbb{C} ) = \lbrace r , s \rbrace )$
+
+The conclusion is
+
+$$
+( p = r \land q = s ) \lor ( p = s \land q = r )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pair_cases
+    {p q r s : ℂ}
+    (h : ({p, q} : Multiset ℂ) = {r, s}) :
+    (p = r ∧ q = s) ∨ (p = s ∧ q = r)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SatakeParameters"]
+    m1["EulerProductComparison"]
+    m2["NonsplitPlaces"]
+    m3["RamanujanFromBaseChange"]
+    m4["SatakeBounds"]
+    m5["MaassBaseChange"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[MaassRamanujan.SatakeParameters](SatakeParameters.lean) · [MaassRamanujan.EulerProductComparison](EulerProductComparison.lean) · [MaassRamanujan.NonsplitPlaces](NonsplitPlaces.lean) · [MaassRamanujan.RamanujanFromBaseChange](RamanujanFromBaseChange.lean) · [Temperedness.SatakeBounds](../Temperedness/SatakeBounds.lean) · [TensorProduct.MaassBaseChange](../../Assembly/TensorProduct/MaassBaseChange.lean)
 
 ## Files here
 
@@ -64,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reciprocity | 4 | [MaassRamanujan/EulerProductComparison](EulerProductComparison.lean) → [FunctionalEquations/Global](../../../../Reciprocity/FontaineMazur/Automorphy/FunctionalEquations/Global.lean) |
 | ArtinConjecture | 2 | [MaassRamanujan/SatakeParameters](SatakeParameters.lean) → [SatakeParameters/Twist](../../../../ArtinConjecture/AllFieldsProofs/EveryField/Automorphy/SatakeParameters/Twist.lean) |
 | Assembly | 2 | [MaassRamanujan/CasimirPositivity](CasimirPositivity.lean) → [TensorProduct/MaassBaseChange](../../Assembly/TensorProduct/MaassBaseChange.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

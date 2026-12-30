@@ -16,17 +16,49 @@ One exit from this directory is [DivisorSums](DivisorSums.lean), imported by [Cu
 
 [UltraproductGenus/DivisorSums](DivisorSums.lean) → [CoverEigenforms/EigenvectorReduction](../CoverEigenforms/EigenvectorReduction.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DivisorSums.lean](DivisorSums.lean#L41) at line 41
+## Statement of `deg_add`
 
-~~~lean
-theorem eq_sum_support (D : HDiv K F) :
-~~~
+In this directory, [UltraproductGenus.DivisorSums](DivisorSums.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RiemannRochHypotheses.lean](RiemannRochHypotheses.lean#L45) at line 45
+- $( D \thinspace E : \mathsf{HDiv} \thinspace K \thinspace F )$
 
-~~~lean
-theorem riemannRochLargeDegree_holds : RiemannRochDegreeGeTwoGenusSubOne := by
-~~~
+The conclusion is
+
+$$
+\mathsf{HDiv} . \mathsf{deg} \thinspace ( D + E ) = D . \mathsf{deg} + E . \mathsf{deg}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deg_add
+    (D E : HDiv K F) :
+    HDiv.deg (D + E) = D.deg + E.deg
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DegreeZeroClasses"]
+    m1["DivisorSums"]
+    m2["FunctionFieldStatement"]
+    m3["LaurentExpansion"]
+    m4["PlaceDegree"]
+    m5["LimitDivisor"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[DivisorClasses.DegreeZeroClasses](../../FinitenessOfRationalPoints/DivisorClasses/DegreeZeroClasses.lean) · [UltraproductGenus.DivisorSums](DivisorSums.lean) · [MainTheorem.FunctionFieldStatement](../../FinitenessOfRationalPoints/MainTheorem/FunctionFieldStatement.lean) · [ExactForms.LaurentExpansion](../ExactForms/LaurentExpansion.lean) · [UltraproductGenus.PlaceDegree](PlaceDegree.lean) · [UltraproductGenus.LimitDivisor](LimitDivisor.lean)
 
 ## Files here
 
@@ -73,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RationalSpan | 2 | [UltraproductGenus/DivisorSums](DivisorSums.lean) → [RationalSpan/FieldOfDefinition](../RationalSpan/FieldOfDefinition.lean) |
 | Specialization | 2 | [UltraproductGenus/RiemannRochHypotheses](RiemannRochHypotheses.lean) → [Specialization/BoundedExpansion](../Specialization/BoundedExpansion.lean) |
 | CartierDescent | 1 | [UltraproductGenus/DivisorSums](DivisorSums.lean) → [CartierDescent/Main](../CartierDescent/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

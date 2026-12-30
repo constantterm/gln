@@ -16,17 +16,49 @@ One exit from this directory is [DiscRestriction](DiscRestriction.lean), importe
 
 [LevelZeroModule/DiscRestriction](DiscRestriction.lean) → [NoPole/TranslateDivisibility](../../ClosedGroupsModuloCusps/NoPole/TranslateDivisibility.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DiscRestriction.lean](DiscRestriction.lean#L185) at line 185
+## Statement of `m0_Gen_nn`
 
-~~~lean
-theorem leafRestriction_mem_genericCharacterSums (hio : ∀ x, ‖io x‖ = ‖x‖)
-~~~
+In this directory, [LevelZeroModule.ExponentialSumRing](ExponentialSumRing.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConnectionBound.lean](ConnectionBound.lean#L110) at line 110
+- $( \mathsf{hG} : \mathsf{Gen} \thinspace \beta \thinspace r )$
 
-~~~lean
-theorem m0_bound : ∃ la : ℝ, ∀ n i j, Z.Q0.nu (rd p Z.R Z.δ n 0) ((m0_W Z).A i j) ≤
-~~~
+The conclusion is
+
+$$
+\forall i , 0 \le r \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem m0_Gen_nn
+    (hG : Gen β r) :
+    ∀ i, 0 ≤ r i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LeafModuleStatements"]
+    m1["ExponentialSumRing"]
+    m2["EulerOperator"]
+    m3["LeafRestriction"]
+    m4["Specialisation"]
+    m5["CoordinateMembership"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LeafConnection.LeafModuleStatements](../LeafModuleStatements.lean) · [LevelZeroModule.ExponentialSumRing](ExponentialSumRing.lean) · [ThickLeafFunctions.EulerOperator](../../SenOperatorWeights/ThickLeafFunctions/EulerOperator.lean) · [ThickLeafFunctions.LeafRestriction](../../SenOperatorWeights/ThickLeafFunctions/LeafRestriction.lean) · [LevelZeroModule.Specialisation](Specialisation.lean) · [SkewSaturation.CoordinateMembership](../../ClosedGroupsModuloCusps/SkewSaturation/CoordinateMembership.lean)
 
 ## Files here
 
@@ -68,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CoordinateChange | 1 | [LevelZeroModule/Specialisation](Specialisation.lean) → [CoordinateChange/Substitution](../CoordinateChange/Substitution.lean) |
 | DirectImage | 1 | [LevelZeroModule/Specialisation](Specialisation.lean) → [DirectImage/ClassSeparation](../DirectImage/ClassSeparation.lean) |
 | LevelDescent | 1 | [LevelZeroModule/Specialisation](Specialisation.lean) → [LevelDescent/Fractions](../LevelDescent/Fractions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [MergingBound](MergingBound.lean), imported by [
 
 [ComplexityCalculus/MergingBound](MergingBound.lean) → [CostComplexityMeasures/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MergingBound.lean](MergingBound.lean#L97) at line 97
+## Statement of `local_of_intLoc`
 
-~~~lean
-theorem exists_one_lt_complexity : ∃ (L n : ℕ) (γ : Fin n → Gam (Fin L)),
-~~~
+In this directory, [ComplexityCalculus.GatesAndShifts](GatesAndShifts.lean#L129) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LimitingComplexity.lean](LimitingComplexity.lean#L231) at line 231
+- $\lbrace x : \mathsf{Lam} \thinspace A \thinspace s \rbrace$
 
-~~~lean
-theorem compare (hε : 0 < ε) (b : ι → ℝ)
-~~~
+- $( h : x \in \Phi . \mathsf{intLoc} \thinspace s \thinspace v \thinspace \varepsilon )$
+
+The conclusion is
+
+$$
+\forall g , x . \mathsf{coeff} \thinspace g \ne 0 \to \exists a \thinspace b , g . 1 = \mathsf{loc} \thinspace a \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma local_of_intLoc
+    {x : Lam A s}
+    (h : x ∈ Φ.intLoc s v ε) :
+    ∀ g, x.coeff g ≠ 0 → ∃ a b, g.1 = loc a b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProductFormula"]
+    m1["GatesAndShifts"]
+    m2["RegisterMatrices"]
+    m3["LimitingComplexity"]
+    m4["EntryOperators"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[ComplexityCalculus.ProductFormula](ProductFormula.lean) · [ComplexityCalculus.GatesAndShifts](GatesAndShifts.lean) · [ComplexityCalculus.RegisterMatrices](RegisterMatrices.lean) · [ComplexityCalculus.LimitingComplexity](LimitingComplexity.lean) · [Cost.EntryOperators](../../../MaassForms/HardSubspace/Cost/EntryOperators.lean)
 
 ## Files here
 
@@ -69,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | MaassForms | 6 | [ComplexityCalculus/LimitingComplexity](LimitingComplexity.lean) → [Cost/MatrixCost](../../../MaassForms/HardSubspace/Cost/MatrixCost.lean) |
 | Main.lean | 1 | [ComplexityCalculus/MergingBound](MergingBound.lean) → [CostComplexityMeasures/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

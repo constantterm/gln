@@ -16,17 +16,44 @@ One exit from this directory is [ExtendLocalCharacters](ExtendLocalCharacters.le
 
 [AuxiliaryPrimes/ExtendLocalCharacters](ExtendLocalCharacters.lean) → [SelmerGroups/AuxiliaryPrimes](../AuxiliaryPrimes.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ExtendLocalCharacters.lean](ExtendLocalCharacters.lean#L205) at line 205
+## Statement of `exists_eps_ne_one`
 
-~~~lean
-theorem extend_padic [Finite ι] (h2 : p ≠ 2) (hK : TotallyComplex K.toSubgroup) (hT : IsLevel K T)
-~~~
+In this directory, [AuxiliaryPrimes.DetectingPrimes](DetectingPrimes.lean#L86) gives the following theorem. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L164) at line 164
+Here $\mathbf{N1}$ denotes `_`.
 
-~~~lean
-theorem Onto.of_reps (hT : IsPrimeSet K T)
-~~~
+The conclusion is
+
+$$
+\exists z : K . \mathsf{toSubgroup} , ( \mathsf{eps} \thinspace p \thinspace z : \mathbb{Z} \mathbf{N1} [ p ] ) - 1 \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eps_ne_one :
+    ∃ z : K.toSubgroup, (eps p z : ℤ_[p]) - 1 ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["DetectingPrimes"]
+    m2["LimitFields"]
+    m3["ExtendLocalCharacters"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[AuxiliaryPrimes.Basic](Basic.lean) · [AuxiliaryPrimes.DetectingPrimes](DetectingPrimes.lean) · [Duality.LimitFields](../Duality/LimitFields.lean) · [AuxiliaryPrimes.ExtendLocalCharacters](ExtendLocalCharacters.lean)
 
 ## Files here
 
@@ -58,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFieldsProofs | 2 | [AuxiliaryPrimes/ExtendLocalCharacters](ExtendLocalCharacters.lean) → [GrunwaldWang/PoitouTate](../../../AllFieldsProofs/EveryField/GrunwaldWang/PoitouTate.lean) |
 | AllFields | 1 | [AuxiliaryPrimes/ExtendLocalCharacters](ExtendLocalCharacters.lean) → [Units/CharactersAndRanks](../../../AllFields/BaseChange/Units/CharactersAndRanks.lean) |
 | AuxiliaryPrimes.lean | 1 | [AuxiliaryPrimes/ExtendLocalCharacters](ExtendLocalCharacters.lean) → [SelmerGroups/AuxiliaryPrimes](../AuxiliaryPrimes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

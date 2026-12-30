@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/ZetaCoc
 
 [IwasawaShells/Main](Main.lean) → [ZetaCocycle/GodementJacquetGeneric](../../Assembly/ZetaCocycle/GodementJacquetGeneric.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `haar_units_univ_ne_zero_ne_top`
 
-~~~lean
-theorem ArtinGalois.ShellSumWhittakerSupport.elementaryIdentityOfShellSum_holds : ArtinGalois.ShellSumWhittakerSupport.ElementaryIdentityOfShellSum := by
-~~~
+In this directory, [IwasawaShells.MultiplicativeHaarMeasure](MultiplicativeHaarMeasure.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ShellsOpen.lean](ShellsOpen.lean#L129) at line 129
+- $( D : \mathsf{Ms} \thinspace x )$
 
-~~~lean
-theorem ArtinGaloisProofs.ShellIntegrals.shP : ArtinGalois.ShellSumWhittakerSupport.ShP := by
-~~~
+The conclusion is
+
+$$
+D . \mathsf{dk} \thinspace 1 \thinspace \mathsf{Set} . \mathsf{univ} \ne 0 \land D . \mathsf{dk} \thinspace 1 \thinspace \mathsf{Set} . \mathsf{univ} \ne \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem haar_units_univ_ne_zero_ne_top
+    (D : Ms x) :
+    D.dk 1 Set.univ ≠ 0 ∧ D.dk 1 Set.univ ≠ ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnnulusIntegral"]
+    m1["Multiplicative<br/>HaarMeasure"]
+    m2["Main"]
+    m3["GodementJacquetGeneric"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[IwasawaShells.AnnulusIntegral](AnnulusIntegral.lean) · [IwasawaShells.MultiplicativeHaarMeasure](MultiplicativeHaarMeasure.lean) · [IwasawaShells.Main](Main.lean) · [ZetaCocycle.GodementJacquetGeneric](../../Assembly/ZetaCocycle/GodementJacquetGeneric.lean)
 
 ## Files here
 
@@ -62,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [IwasawaShells/Main](Main.lean) → [ZetaCocycle/GodementJacquetGeneric](../../Assembly/ZetaCocycle/GodementJacquetGeneric.lean) |
 | SolubleLayers | 1 | [IwasawaShells/Main](Main.lean) → [Assembly/GodementJacquet](../../../SolubleLayers/LinearMethod/Assembly/GodementJacquet.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

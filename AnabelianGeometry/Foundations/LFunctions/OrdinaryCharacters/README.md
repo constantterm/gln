@@ -16,17 +16,45 @@ One exit from this directory is [PointCountSum](PointCountSum.lean), imported by
 
 [OrdinaryCharacters/PointCountSum](PointCountSum.lean) → [PointCount/CardinalityTransfer](../../Valuations/PointCount/CardinalityTransfer.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PointCountSum.lean](PointCountSum.lean#L104) at line 104
+## Statement of `finrank_eq`
 
-~~~lean
-theorem newtonCoefficients_mem_witt : NewtonCoefficientsMemWitt := newtonCoefficients_mem_witt_of_pointCount pointCount_eq_powerSum_places
-~~~
+In this directory, [OrdinaryCharacters.PointsOfPlace](PointsOfPlace.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KummerWords.lean](KummerWords.lean#L36) at line 36
+- $( v : \mathsf{HPlace} \thinspace k \thinspace F )$
 
-~~~lean
-structure OrdinaryWordsHypotheses (p : ℕ) [Fact p.Prime] (y th : HE.Cl K) (F : Subfield (HE.Cl K)) (l m : ℕ) : Prop where
-~~~
+The conclusion is
+
+$$
+\mathsf{Module} . \mathsf{finrank} \thinspace k \thinspace ( \mathsf{IsLocalRing} . \mathsf{ResidueField} \thinspace v . 1 ) = v . \mathsf{deg}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem finrank_eq
+    (v : HPlace k F) :
+    Module.finrank k (IsLocalRing.ResidueField v.1) = v.deg
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WittCoefficients"]
+    m1["PointsOfPlace"]
+    m2["ResidueFieldCard"]
+    m3["PointCountSum"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[OrdinaryCharacters.WittCoefficients](WittCoefficients.lean) · [OrdinaryCharacters.PointsOfPlace](PointsOfPlace.lean) · [DivisorOfNorm.ResidueFieldCard](../../Curves/DivisorOfNorm/ResidueFieldCard.lean) · [OrdinaryCharacters.PointCountSum](PointCountSum.lean)
 
 ## Files here
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Curves | 2 | [OrdinaryCharacters/KummerWords](KummerWords.lean) → [PointsOverFiniteFields/ConstantExtension](../../Curves/PointsOverFiniteFields/ConstantExtension.lean) |
 | Valuations | 1 | [OrdinaryCharacters/PointCountSum](PointCountSum.lean) → [PointCount/CardinalityTransfer](../../Valuations/PointCount/CardinalityTransfer.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

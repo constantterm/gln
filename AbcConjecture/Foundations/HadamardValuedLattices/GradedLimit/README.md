@@ -16,17 +16,47 @@ One exit from this directory is [ConeRigidity](ConeRigidity.lean), imported by [
 
 [GradedLimit/ConeRigidity](ConeRigidity.lean) → [Cones/ProductsAndReading](../../../../AbelianVarieties/PadicPeriodBound/HeightLimitLattices/Cones/ProductsAndReading.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConeRigidity.lean](ConeRigidity.lean#L22) at line 22
+## Statement of `above_le`
 
-~~~lean
-theorem dist_box_of_inner_add {z x y : X} (e : ip z (x ⊞₂ y) = ip z x + ip z y) : dist (x ⊞₂ z) (y ⊞₂ z) = dist x y := by
-~~~
+In this directory, [GradedLimit.FiniteChainBlocks](FiniteChainBlocks.lean#L59) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StairFunctions.lean](StairFunctions.lean#L146) at line 146
+- $\lbrace S \thinspace T : C . \mathsf{gr} . \mathsf{Sub} \thinspace \iota \rbrace$
 
-~~~lean
-theorem box_stair_comparable {x : Fil L} {A : ℝ≥0} (hx : Within x A) (V : Fil L) {g : ℝ} (hg : g ∈ s) (t : ℝ) :
-~~~
+The conclusion is
+
+$$
+C . \mathsf{above} \thinspace S \le C . \mathsf{above} \thinspace T \leftrightarrow S \le T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem above_le
+    {S T : C.gr.Sub ι} :
+    C.above S ≤ C.above T ↔ S ≤ T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SubquotientLemmas"]
+    m1["FiniteChainBlocks"]
+    m2["RayDistanceBound"]
+    m3["Ultralimit"]
+    m4["HadamardValuedLattices"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[HadamardValuedLattices.SubquotientLemmas](../SubquotientLemmas.lean) · [GradedLimit.FiniteChainBlocks](FiniteChainBlocks.lean) · [GradedLimit.RayDistanceBound](RayDistanceBound.lean) · [GradedLimit.Ultralimit](Ultralimit.lean) · [Foundations.HadamardValuedLattices](../../HadamardValuedLattices.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | JetTheory | 2 | [GradedLimit/StairFunctions](StairFunctions.lean) → [JetTheory/Rigidity](../../JetTheory/Rigidity.lean) |
 | AbelianVarieties | 1 | [GradedLimit/ConeRigidity](ConeRigidity.lean) → [Cones/ProductsAndReading](../../../../AbelianVarieties/PadicPeriodBound/HeightLimitLattices/Cones/ProductsAndReading.lean) |
 | Places | 1 | [GradedLimit/StairFunctions](StairFunctions.lean) → [JoinDegree/Graded](../../Places/JoinDegree/Graded.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

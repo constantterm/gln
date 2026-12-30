@@ -16,17 +16,49 @@ One exit from this directory is [IntegralForms](IntegralForms.lean), imported by
 
 [UnitaryGroups/IntegralForms](IntegralForms.lean) → [BaseChangeMultiplicity/Main](../BaseChangeMultiplicity/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IntegralForms.lean](IntegralForms.lean#L18) at line 18
+## Statement of `τ_eq`
 
-~~~lean
-def WeylLat : Prop := ∀ (p n d : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (a : Fin n → ℤ) (ξ : GL (Fin n) ℂ →* WeilDeligneTheory.Mat d ℂ),
-~~~
+In a related module on the import path, [CuspidalDensity.Statement](../../../../Functoriality/SmallRank/AutomorphicForms/CuspidalDensity/Statement.lean#L145) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [QuasiSplitModel.lean](QuasiSplitModel.lean#L9) at line 9
+- $\lbrace i \thinspace j : \iota \rbrace$
 
-~~~lean
-def IsQuasiSplitHermitian {Kp : Type} [Field Kp] [NumberField Kp] {d : Kp} {N : ℕ} (H' : Matrix (Fin N) (Fin N) (Q Kp d)) : Prop :=
-~~~
+The conclusion is
+
+$$
+u . \tau \thinspace i = j \leftrightarrow i = u . \tau \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem τ_eq
+    {i j : ι} :
+    u.τ i = j ↔ i = u.τ j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["SiegelSets"]
+    m2["AdelicPoints"]
+    m3["LatticeAndPointsDefs"]
+    m4["QuasiSplitModel"]
+    m5["ThetaLift"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CuspidalDensity.Statement](../../../../Functoriality/SmallRank/AutomorphicForms/CuspidalDensity/Statement.lean) · [UnitaryGroups.SiegelSets](SiegelSets.lean) · [UnitaryGroups.AdelicPoints](../../Statements/UnitaryGroups/AdelicPoints.lean) · [SmallOperators.LatticeAndPointsDefs](../../HeckeAlgebras/SmallOperators/LatticeAndPointsDefs.lean) · [UnitaryGroups.QuasiSplitModel](QuasiSplitModel.lean) · [WeilRepresentation.ThetaLift](../WeilRepresentation/ThetaLift.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | UnitaryGroupCount | 2 | [UnitaryGroups/IntegralForms](IntegralForms.lean) → [UnitaryGroupCount/CongruenceSubgroupIndex](../UnitaryGroupCount/CongruenceSubgroupIndex.lean) |
 | BaseChangeMultiplicity | 1 | [UnitaryGroups/IntegralForms](IntegralForms.lean) → [BaseChangeMultiplicity/Main](../BaseChangeMultiplicity/Main.lean) |
 | NoncuspidalSpectrum | 1 | [UnitaryGroups/QuasiSplitModel](QuasiSplitModel.lean) → [NoncuspidalSpectrum/HeckeBaseChange](../NoncuspidalSpectrum/HeckeBaseChange.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

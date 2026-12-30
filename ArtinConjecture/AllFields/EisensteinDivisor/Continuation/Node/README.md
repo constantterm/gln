@@ -16,17 +16,43 @@ One exit from this directory is [LawDegree](LawDegree.lean), imported by [Contin
 
 [Node/LawDegree](LawDegree.lean) → [Twist/Main](../Twist/Main.lean) → … 17 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LawDegree.lean](LawDegree.lean#L26) at line 26
+## Statement of `res_eq_zero`
 
-~~~lean
-theorem IsLaw.trichotomy (site : S.Site 𝔶 ψ) (law : S.IsLaw 𝔶 ψ γ) (pos : S.Positive 𝔶 ψ γ') :
-~~~
+In this directory, [Node.Approximation](Approximation.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Degree.lean](Degree.lean#L245) at line 245
+- $\lbrace a : M_{2} \thinspace A \rbrace$
 
-~~~lean
-theorem trichotomy (site : S.Site 𝔶 ψ) (law : S.IsLaw 𝔶 ψ γ) (pos : S.Positive 𝔶 ψ γ')
-~~~
+The conclusion is
+
+$$
+\mathsf{res} \thinspace a = 0 \leftrightarrow \forall i \thinspace j , a \thinspace i \thinspace j \in \mathsf{maximalIdeal} \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem res_eq_zero
+    {a : M₂ A} :
+    res a = 0 ↔ ∀ i j, a i j ∈ maximalIdeal A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Approximation"]
+    m1["TransitionFunctions"]
+    m2["Degree"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[Node.Approximation](Approximation.lean) · [Node.TransitionFunctions](TransitionFunctions.lean) · [Node.Degree](Degree.lean)
 
 ## Files here
 
@@ -56,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Twist | 1 | [Node/LawDegree](LawDegree.lean) → [Twist/Main](../Twist/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

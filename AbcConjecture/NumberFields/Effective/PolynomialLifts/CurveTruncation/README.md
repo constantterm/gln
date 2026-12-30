@@ -16,17 +16,45 @@ One exit from this directory is [Split](Split.lean), imported by [Effective/Poly
 
 [CurveTruncation/Split](Split.lean) → [PolynomialLifts/CurveTruncation](../CurveTruncation.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Split.lean](Split.lean#L67) at line 67
+## Statement of `psi_eq`
 
-~~~lean
-theorem Lim.lift (hΦ : Lim O η' l' u Φ) (h' : JetTheory.Par p η' l') {a a' : ℝ → ℝ≥0} (hu : Curve O (three p l') a a' u) :
-~~~
+In this directory, [CurveTruncation.Limit](Limit.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Plane.lean](Plane.lean#L91) at line 91
+- $( \eta \thinspace l : \mathbb{R} )$
 
-~~~lean
-theorem Lim.fix (hΦ : Lim O η' l' u Φ) : Fix (vP p j 0 1) Φ := fun γ hγ => by
-~~~
+The conclusion is
+
+$$
+\mathsf{psi} \thinspace \eta \thinspace l = K . S . \mathsf{indicator} \thinspace ( \mathsf{JetTheory} . \mathsf{psi} \thinspace \eta \thinspace l )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem psi_eq
+    (η l : ℝ) :
+    psi η l = K.S.indicator (JetTheory.psi η l)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Curve"]
+    m1["Limit"]
+    m2["Plane"]
+    m3["Split"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ChangeOfWeight.Curve](../../../../Foundations/WittJets/ExactJets/ChangeOfWeight/Curve.lean) · [CurveTruncation.Limit](Limit.lean) · [CurveTruncation.Plane](Plane.lean) · [CurveTruncation.Split](Split.lean)
 
 ## Files here
 
@@ -53,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | CurveTruncation.lean | 1 | [CurveTruncation/Split](Split.lean) → [PolynomialLifts/CurveTruncation](../CurveTruncation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

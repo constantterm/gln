@@ -16,17 +16,48 @@ One exit from this directory is [MinimalPrime](MinimalPrime.lean), imported by [
 
 [GeometricIrreducibility/MinimalPrime](MinimalPrime.lean) → [ComponentExistence/Geometric](../../DeformationComponents/ComponentExistence/Geometric.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MinimalPrime.lean](MinimalPrime.lean#L170) at line 170
+## Statement of `exists_smul_int`
 
-~~~lean
-theorem minimalPrime_geometricallyIrreducible : ST.kisinRingGeometricComponents (p := p) := by
-~~~
+In this directory, [GeometricIrreducibility.PrimitiveInteger](PrimitiveInteger.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PrimitiveInteger.lean](PrimitiveInteger.lean#L96) at line 96
+- $\lbrace a : \mathsf{PadicAlgCl} \thinspace p \rbrace$
 
-~~~lean
-theorem exists_monic_integral_map_eq_minpoly (θ : PadicAlgCl p) (h : ‖θ‖ ≤ 1) :
-~~~
+- $( \mathsf{ha} : a \in E )$
+
+The conclusion is
+
+$$
+\exists ( N : \mathbb{N} ) \thinspace ( a^{\prime} : \mathsf{IntegerSubring}_{2} \thinspace E ) , ( p : \mathsf{PadicAlgCl} \thinspace p )^{N} \cdot a = a^{\prime} . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_smul_int
+    {a : PadicAlgCl p}
+    (ha : a ∈ E) :
+    ∃ (N : ℕ) (a' : IntegerSubring₂ E), (p : PadicAlgCl p) ^ N * a = a'.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DomainFamilies"]
+    m1["PrimitiveInteger"]
+    m2["ComponentExistence"]
+    m3["MinimalPrime"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Automorphy.DomainFamilies](../../../AllFields/EveryField/Automorphy/DomainFamilies.lean) · [GeometricIrreducibility.PrimitiveInteger](PrimitiveInteger.lean) · [Statements.ComponentExistence](../../DeformationComponents/Statements/ComponentExistence.lean) · [GeometricIrreducibility.MinimalPrime](MinimalPrime.lean)
 
 ## Files here
 
@@ -55,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 1 | [GeometricIrreducibility/MinimalPrime](MinimalPrime.lean) → [ComponentExistence/Geometric](../../DeformationComponents/ComponentExistence/Geometric.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

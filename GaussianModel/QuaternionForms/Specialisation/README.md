@@ -16,17 +16,47 @@ One exit from this directory is [Points/Defs](Points/Defs.lean), imported by [Gl
 
 [Points/Defs](Points/Defs.lean) → [GaloisCovers/Defs](../GlobalCurve/GaloisCovers/Defs.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Points/Defs.lean](Points/Defs.lean#L34) at line 34
+## Statement of `mem_entire`
 
-~~~lean
-@[simp] theorem coe_of {Λ : Lin} [Tensor Λ] [Complete Λ] [Products Λ] (φ : L →ₒ Op Λ) : ⇑(of φ) = φ := rfl
-~~~
+In this directory, [Specialisation.Defs](Defs.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Points/Main.lean](Points/Main.lean#L149) at line 149
+- $\lbrace a : L \rbrace$
 
-~~~lean
-theorem specialisationsAgree : SpecialisationsAgree := fun L E _ _ =>
-~~~
+The conclusion is
+
+$$
+a \in \mathsf{entire} \thinspace L \leftrightarrow \forall ( E : \mathsf{Type} ) \thinspace [ \mathsf{OpField} \thinspace E ] \thinspace ( z : \mathsf{Special} \thinspace L \thinspace E ) , a \in z . \mathsf{finite}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_entire
+    {a : L} :
+    a ∈ entire L ↔ ∀ (E : Type) [OpField E] (z : Special L E), a ∈ z.finite
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Subfield.Defs"]
+    m1["Specialisation.Defs"]
+    m2["Points.Defs"]
+    m3["Compactness"]
+    m4["Basis"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Subfield.Defs](Subfield/Defs.lean) · [Specialisation.Defs](Defs.lean) · [Points.Defs](Points/Defs.lean) · [Place.Compactness](Place/Compactness.lean) · [Place.Basis](Place/Basis.lean)
 
 ## Subdirectories
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Disc | 6 | [Subfield/Defs](Subfield/Defs.lean) → [Disc/Defs](../Disc/Defs.lean) |
 | GlobalCurve | 6 | [Points/Defs](Points/Defs.lean) → [GaloisCovers/Defs](../GlobalCurve/GaloisCovers/Defs.lean) |
 | ValuedFieldLimits | 4 | [Subfield/Defs](Subfield/Defs.lean) → [Laws/LawsDetermineValuation](../ValuedFieldLimits/Laws/LawsDetermineValuation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

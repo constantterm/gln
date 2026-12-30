@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [HidaUniqueness/Main](Main.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `uniq_of_iso`
 
-~~~lean
-theorem n_join_holds : ArtinGalois.Fam.PointUniqueness.N_join := by
-~~~
+In this directory, [HidaUniqueness.UniquenessOfIsomorphism](UniquenessOfIsomorphism.lean#L86) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AgreementAtLevel.lean](AgreementAtLevel.lean#L123) at line 123
+- $( \mathsf{hI} : \mathbf{N1} )$
 
-~~~lean
-theorem iso_n (C : Cx D c H) (hC : C.FamilyComplexHypotheses) (h64 : SimplePointIdealCorollary) (f : WeightDiamondIwasawaAlgebra D c →+* WeightIwasawaAlgebra D b.c') (hf : b.IsTo f)
-~~~
+Here $\mathbf{N1}$ denotes `HidaFamiliesEventuallyIsomorphic`, $\mathbf{N2}$ denotes `HidaFamilySequenceUnique`.
+
+The conclusion is
+
+$$
+\mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem uniq_of_iso
+    (hI : HidaFamiliesEventuallyIsomorphic) :
+    HidaFamilySequenceUnique
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Assembly"]
+    m1["UniquenessOfIsomorphism"]
+    m2["TensorQuotient"]
+    m3["AgreementAtLevel"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[HidaUniqueness.Assembly](Assembly.lean) · [HidaUniqueness.UniquenessOfIsomorphism](UniquenessOfIsomorphism.lean) · [HidaUniqueness.TensorQuotient](TensorQuotient.lean) · [HidaUniqueness.AgreementAtLevel](AgreementAtLevel.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [HidaUniqueness/Main](Main.lean) → [HidaFamilies/SecondConclusion](../../Assembly/HidaFamilies/SecondConclusion.lean) |
 | SolubleLayers | 1 | [HidaUniqueness/Main](Main.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) |
 | Statements | 1 | [HidaUniqueness/Statements](Statements.lean) → [FamilyAssembly/SecondHypotheses](../../Statements/FamilyAssembly/SecondHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

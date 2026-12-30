@@ -16,17 +16,47 @@ One exit from this directory is [BlockEnds/TruncatedTwistedData](BlockEnds/Trunc
 
 [BlockEnds/TruncatedTwistedData](BlockEnds/TruncatedTwistedData.lean) → [BlockStep/FiniteEnds](../../AllFields/EveryField/BlockStep/FiniteEnds.lean) → … 14 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [BlockEnds/TruncatedTwistedData.lean](BlockEnds/TruncatedTwistedData.lean#L68) at line 68
+## Statement of `ι_eq_zero`
 
-~~~lean
-theorem mk_artin_eq_one (a : S.H) (h : IsOfFinOrder a ∨ a ∈ S.U) : ClassGroupModTorsion.mk S (S.art a) = 1 := by
-~~~
+In this subtree, [HomologyModel.RankFactorisation](HomologyModel/RankFactorisation.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LetterLimits/OperatorLimit.lean](LetterLimits/OperatorLimit.lean#L83) at line 83
+- $( a : R )$
 
-~~~lean
-theorem katz_near [NeZero N] (l : Pat.IsLim StageUltrafilter₃ x) {la la' : ∀ i : StageIndex₂, (Af D.K)ˣ → R i.1}
-~~~
+The conclusion is
+
+$$
+\iota \thinspace x \thinspace a = 0 \leftrightarrow x \thinspace a = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ι_eq_zero
+    (a : R) :
+    ι x a = 0 ↔ x a = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LinearAlgebra"]
+    m1["RankFactorisation"]
+    m2["StageTransfer"]
+    m3["LinearMapBaseChange"]
+    m4["OneDegree"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[HomologyModel.LinearAlgebra](HomologyModel/LinearAlgebra.lean) · [HomologyModel.RankFactorisation](HomologyModel/RankFactorisation.lean) · [HomologyModel.StageTransfer](HomologyModel/StageTransfer.lean) · [HomologyModel.LinearMapBaseChange](HomologyModel/LinearMapBaseChange.lean) · [HomologyModel.OneDegree](HomologyModel/OneDegree.lean)
 
 ## Subdirectories
 
@@ -76,5 +106,3 @@ theorem katz_near [NeZero N] (l : Pat.IsLim StageUltrafilter₃ x) {la la' : ∀
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 62 | [BlockEnds/TruncatedTwistedData](BlockEnds/TruncatedTwistedData.lean) → [BlockStep/FiniteEnds](../../AllFields/EveryField/BlockStep/FiniteEnds.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

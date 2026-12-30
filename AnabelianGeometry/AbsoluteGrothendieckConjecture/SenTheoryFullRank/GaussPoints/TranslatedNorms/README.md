@@ -16,17 +16,51 @@ One exit from this directory is [SmallTranslations](SmallTranslations.lean), imp
 
 [TranslatedNorms/SmallTranslations](SmallTranslations.lean) → [GaussPoints/TranslationInvariance](../TranslationInvariance.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SmallTranslations.lean](SmallTranslations.lean#L141) at line 141
+## Statement of `polydiscPolyGauss_eq_zero`
 
-~~~lean
-theorem polynomialTranslationInvariance_holds : AbsoluteGrothendieck.SenFunctionGaussPoints.Gen.PolynomialTranslation.polynomialTranslationInvariance := by
-~~~
+In this directory, [TranslatedNorms.Polynomials](Polynomials.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AgreementOnSubfield.lean](AgreementOnSubfield.lean#L106) at line 106
+- $( f : \mathbf{N1} \thinspace S )$
 
-~~~lean
-theorem shiftedGaussAbs_eq_on_lieBaseSubfield :
-~~~
+Here $\mathbf{N1}$ denotes `polydiscPolyRing`, $\mathbf{N2}$ denotes `polydiscPolyGauss`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace S \thinspace f = 0 \leftrightarrow f = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem polydiscPolyGauss_eq_zero
+    (f : polydiscPolyRing S) :
+    polydiscPolyGauss S f = 0 ↔ f = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AbsoluteValues"]
+    m1["Polynomials"]
+    m2["AlgebraicIndependence"]
+    m3["MemLp"]
+    m4["MonomialLowerBound"]
+    m5["FunctionField"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TranslatedNorms.AbsoluteValues](AbsoluteValues.lean) · [TranslatedNorms.Polynomials](Polynomials.lean) · [TranslatedNorms.AlgebraicIndependence](AlgebraicIndependence.lean) · [Compatibility.MemLp](../../../../../ForMathlib/Compatibility/MemLp.lean) · [TranslatedNorms.MonomialLowerBound](MonomialLowerBound.lean) · [TranslatedNorms.FunctionField](FunctionField.lean)
 
 ## Files here
 
@@ -62,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TranslationInvariance.lean | 1 | [TranslatedNorms/SmallTranslations](SmallTranslations.lean) → [GaussPoints/TranslationInvariance](../TranslationInvariance.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

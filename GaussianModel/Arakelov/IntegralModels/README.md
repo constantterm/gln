@@ -16,17 +16,58 @@ One exit from this directory is [MultihomogeneousForms](MultihomogeneousForms.le
 
 [IntegralModels/MultihomogeneousForms](MultihomogeneousForms.lean) → [ChernForms/OrthogonalProjector](../Hodge/ChernForms/OrthogonalProjector.lean) → … 10 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [MultihomogeneousForms.lean](MultihomogeneousForms.lean#L184) at line 184
+## Statement of `_root_.Arakelov.exists_ratio`
 
-~~~lean
-theorem exists_inverse {M : Matrix n m (MvPolynomial σ A)} (h : ∀ i j, M i j ∈ forms b A a) (v : σ → K) :
-~~~
+In this directory, [IntegralModels.GenericFibre](GenericFibre.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InvertibleIdeals.lean](InvertibleIdeals.lean#L166) at line 166
+- $\lbrace J \thinspace K : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem cl_markOf {x : ι → _} {c : ι → _} (h : ∀ i, Scales R (B i).ideal (exp (x i))) (r : ∀ i, Rate γ (x i) (toH γ (c i))) (pos : 0 ≤ a) :
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $\lbrace u \thinspace v : J \to K \rbrace$
+
+- $( h : \forall j \thinspace l , u \thinspace j \cdot v \thinspace l = u \thinspace l \cdot v \thinspace j )$
+
+The conclusion is
+
+$$
+( \exists j , v \thinspace j \ne 0 ) \to \exists c , \forall j , u \thinspace j = c \cdot v \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem _root_.Arakelov.exists_ratio
+    {J K : Type}
+    [Field K]
+    {u v : J → K}
+    (h : ∀ j l, u j * v l = u l * v j) :
+    (∃ j, v j ≠ 0) → ∃ c, ∀ j, u j = c * v j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConjugatePoints"]
+    m1["GenericFibre"]
+    m2["Defs"]
+    m3["MapsDefinedByForms"]
+    m4["SegreForm"]
+    m5["LinearSystems"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[IntegralModels.ConjugatePoints](ConjugatePoints.lean) · [IntegralModels.GenericFibre](GenericFibre.lean) · [IntegralModels.Defs](Defs.lean) · [WeilCohomology.MapsDefinedByForms](../../Varieties/WeilCohomology/MapsDefinedByForms.lean) · [IntegralModels.SegreForm](SegreForm.lean) · [FlagBundles.LinearSystems](../FlagBundles/LinearSystems.lean)
 
 ## Files here
 
@@ -65,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FlagBundles | 6 | [IntegralModels/InvertibleIdeals](InvertibleIdeals.lean) → [FlagBundles/DiagonalResolution](../FlagBundles/DiagonalResolution.lean) |
 | Hodge | 1 | [IntegralModels/MultihomogeneousForms](MultihomogeneousForms.lean) → [ChernForms/OrthogonalProjector](../Hodge/ChernForms/OrthogonalProjector.lean) |
 | Lattices | 1 | [IntegralModels/SmoothGenericFibre](SmoothGenericFibre.lean) → [Volume/MonomialBasis](../Lattices/Volume/MonomialBasis.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

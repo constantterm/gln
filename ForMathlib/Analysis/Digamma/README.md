@@ -16,17 +16,48 @@ One exit from this directory is [Gauss](Gauss.lean), imported by [Local/Paramete
 
 [Digamma/Gauss](Gauss.lean) → [Parameters/CompletionFactors](../../../Reciprocity/FontaineMazur/Local/Parameters/CompletionFactors.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Gauss.lean](Gauss.lean#L85) at line 85
+## Statement of `inv_one_sub_exp_le`
 
-~~~lean
-theorem digamma_eq_integral {s : ℂ} (hs : 0 < s.re) :
-~~~
+In this directory, [Digamma.Kernel](Kernel.lean#L45) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Kernel.lean](Kernel.lean#L72) at line 72
+- $\lbrace u : \mathbb{R} \rbrace$
 
-~~~lean
-lemma norm_kernel_le {s : ℂ} {δ u : ℝ} (hδ : δ ≤ 1) (hs : δ ≤ s.re) (hu : 0 < u) :
-~~~
+- $( \mathsf{hu} : 0 \lt u )$
+
+The conclusion is
+
+$$
+( 1 - \mathsf{Real} . \mathsf{exp} \thinspace ( - u ) )^{-1} \le 1 + u^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma inv_one_sub_exp_le
+    {u : ℝ}
+    (hu : 0 < u) :
+    (1 - Real.exp (-u))⁻¹ ≤ 1 + u⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Kernel"]
+    m2["Gauss"]
+    m3["CompletionFactors"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Proof.Defs](Proof/Defs.lean) · [Digamma.Kernel](Kernel.lean) · [Digamma.Gauss](Gauss.lean) · [Parameters.CompletionFactors](../../../Reciprocity/FontaineMazur/Local/Parameters/CompletionFactors.lean)
 
 ## Subdirectories
 
@@ -58,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Reciprocity | 1 | [Digamma/Gauss](Gauss.lean) → [Parameters/CompletionFactors](../../../Reciprocity/FontaineMazur/Local/Parameters/CompletionFactors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

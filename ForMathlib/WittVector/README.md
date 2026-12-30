@@ -16,17 +16,47 @@ One exit from this directory is [SecondCoeff](SecondCoeff.lean), imported by [Vo
 
 [WittVector/SecondCoeff](SecondCoeff.lean) → [Abc/WittVanishingOnLine](../../GaussianModel/AbcAndZeta/Vojta/Abc/WittVanishingOnLine.lean) → … 6 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [SecondCoeff.lean](SecondCoeff.lean#L134) at line 134
+## Statement of `carry_add_carry`
 
-~~~lean
-theorem derivation_coeffOneAtTeichmuller (D : Derivation K S S) (x : σ → S) :
-~~~
+In this directory, [WittVector.SecondCoeff](SecondCoeff.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UniversalProperty.lean](UniversalProperty.lean#L39) at line 39
+- $( a \thinspace b \thinspace c : R )$
 
-~~~lean
-theorem exists_ringHom_teichmuller {K E : Type*} [Field K] [CharP K p] [PerfectRing K p]
-~~~
+The conclusion is
+
+$$
+\mathsf{carry} \thinspace p \thinspace a \thinspace ( b + c ) + \mathsf{carry} \thinspace p \thinspace b \thinspace c = \mathsf{carry} \thinspace p \thinspace a \thinspace b + \mathsf{carry} \thinspace p \thinspace ( a + b ) \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem carry_add_carry
+    (a b c : R) :
+    carry p a (b + c) + carry p b c = carry p a b + carry p (a + b) c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LemmasPart03"]
+    m1["SecondCoeff"]
+    m2["Teichmuller"]
+    m3["Basic"]
+    m4["WittVanishingOnLine"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Compatibility02.LemmasPart03](../Compatibility02/LemmasPart03.lean) · [WittVector.SecondCoeff](SecondCoeff.lean) · [WittJet.Teichmuller](../WittJet/Teichmuller.lean) · [Derivation.Basic](../Derivation/Basic.lean) · [Abc.WittVanishingOnLine](../../GaussianModel/AbcAndZeta/Vojta/Abc/WittVanishingOnLine.lean)
 
 ## Files here
 
@@ -54,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GaussianModel | 2 | [WittVector/SecondCoeff](SecondCoeff.lean) → [Abc/WittVanishingOnLine](../../GaussianModel/AbcAndZeta/Vojta/Abc/WittVanishingOnLine.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

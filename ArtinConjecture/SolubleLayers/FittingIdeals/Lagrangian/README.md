@@ -16,17 +16,50 @@ One exit from this directory is [Defs](Defs.lean), imported by [LinearMethod/Bun
 
 [Lagrangian/Defs](Defs.lean) → [Bundles/SliceData](../../LinearMethod/Bundles/SliceData.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L54) at line 54
+## Statement of `R_subset_level_or`
 
-~~~lean
-theorem basePlaces_subset : D.pR ⊆ C.S₀ := Set.union_subset C.large.pPlaces_subset C.large.R_subset
-~~~
+In this directory, [Lagrangian.EulerFactorUnits](EulerFactorUnits.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L187) at line 187
+- $( X : \mathsf{Slice} \thinspace D )$
 
-~~~lean
-theorem finrank_le (hL : L.Safe) (hQ : L.Splits Q) (hJ : IsUnit (X.DL false L Q ⊥ J))
-~~~
+- $( L : D . \mathsf{Layer} )$
+
+The conclusion is
+
+$$
+D . R \subseteq X . \mathsf{level} \thinspace L \lor L . \mathsf{Clean} \thinspace X . n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem R_subset_level_or
+    (X : Slice D)
+    (L : D.Layer) :
+    D.R ⊆ X.level L ∨ L.Clean X.n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RingMaps"]
+    m1["EulerFactorUnits"]
+    m2["Main"]
+    m3["Points"]
+    m4["FractionRange"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Lagrangian.RingMaps](RingMaps.lean) · [Lagrangian.EulerFactorUnits](EulerFactorUnits.lean) · [Kurihara.Main](../../SelmerGroups/Kurihara/Main.lean) · [FittingIdeals.Points](../Points.lean) · [Lagrangian.FractionRange](FractionRange.lean)
 
 ## Files here
 
@@ -68,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Cube | 1 | [Lagrangian/Main](Main.lean) → [Cube/Units](../Cube/Units.lean) |
 | Divisibility | 1 | [Lagrangian/ModulesOfGraphs](ModulesOfGraphs.lean) → [Divisibility/BlockMinors](../Divisibility/BlockMinors.lean) |
 | LinearMethod | 1 | [Lagrangian/Defs](Defs.lean) → [Bundles/SliceData](../../LinearMethod/Bundles/SliceData.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

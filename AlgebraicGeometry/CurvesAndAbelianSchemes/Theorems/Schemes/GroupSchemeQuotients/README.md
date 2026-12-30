@@ -16,17 +16,47 @@ One exit from this directory is [JacobianAbelianSchemeByFiniteFlatSubgroup](Jaco
 
 [GroupSchemeQuotients/JacobianAbelianSchemeByFiniteFlatSubgroup](JacobianAbelianSchemeByFiniteFlatSubgroup.lean) → [GroupSchemes/QuotientIsogenyRank](../../../../../Results/Clauses/AbelianVarieties/GroupSchemes/QuotientIsogenyRank.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [JacobianAbelianSchemeByFiniteFlatSubgroup.lean](JacobianAbelianSchemeByFiniteFlatSubgroup.lean#L2027) at line 2027
+## Statement of `exists_isStandardSmoothOfRelativeDimension_chart`
 
-~~~lean
-theorem GoodReductionJacobian.RelativeGroupLaw.exists_quotient_abelianSchemePropertyBundle_of_finiteFlat_subgroup
-~~~
+In this directory, [GroupSchemeQuotients.JacobianAffineUnramifiedSlice](JacobianAffineUnramifiedSlice.lean#L1868) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JacobianSmoothQuotientByNormalSubgroup.lean](JacobianSmoothQuotientByNormalSubgroup.lean#L2308) at line 2308
+- $( y : Y )$
 
-~~~lean
-theorem solution
-~~~
+The conclusion is
+
+$$
+\exists ( V : Y . \mathsf{Opens} ) \thinspace ( \mathsf{hV} : \mathsf{IsAffineOpen} \thinspace V ) \thinspace ( \mathsf{hyV} : y \in V ) , \mathsf{letI}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_isStandardSmoothOfRelativeDimension_chart
+    (y : Y) :
+    ∃ (V : Y.Opens) (hV : IsAffineOpen V) (hyV : y ∈ V), letI
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RelativePicardZero"]
+    m1["JacobianAffine<br/>UnramifiedSlice"]
+    m2["OpenCommand"]
+    m3["RelativeGroupLawKernel"]
+    m4["JacobianSmoothQuotient<br/>ByNormalSubgroup"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[GoodReductionJacobian.RelativePicardZero](../../../Definitions/GoodReductionJacobian/RelativePicardZero.lean) · [GroupSchemeQuotients.JacobianAffineUnramifiedSlice](JacobianAffineUnramifiedSlice.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [GoodReductionJacobian.RelativeGroupLawKernel](../../../Definitions/GoodReductionJacobian/RelativeGroupLawKernel.lean) · [GroupSchemeQuotients.JacobianSmoothQuotientByNormalSubgroup](JacobianSmoothQuotientByNormalSubgroup.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AlgebraicGroupStructure | 2 | [GroupSchemeQuotients/JacobianSmoothQuotientByNormalSubgroup](JacobianSmoothQuotientByNormalSubgroup.lean) → [AlgebraicGroupStructure/JacobianQuasiRetractionOntoProperSubgroup](../AlgebraicGroupStructure/JacobianQuasiRetractionOntoProperSubgroup.lean) |
 | Motives | 1 | [GroupSchemeQuotients/JacobianSmoothQuotientByNormalSubgroup](JacobianSmoothQuotientByNormalSubgroup.lean) → [CanonicalLifts/TorsionCount](../../../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/CanonicalLifts/TorsionCount.lean) |
 | Results | 1 | [GroupSchemeQuotients/JacobianAbelianSchemeByFiniteFlatSubgroup](JacobianAbelianSchemeByFiniteFlatSubgroup.lean) → [GroupSchemes/QuotientIsogenyRank](../../../../../Results/Clauses/AbelianVarieties/GroupSchemes/QuotientIsogenyRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,45 @@ One exit from this directory is [Germ](Germ.lean), imported by [EveryField/RankI
 
 [RibbonGerm/Germ](Germ.lean) → [RankInduction/GaloisRibbon](../../../AllFields/EveryField/RankInduction/GaloisRibbon.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Germ.lean](Germ.lean#L164) at line 164
+## Statement of `map_w`
 
-~~~lean
-theorem germ (hV : IsLocal V 𝔩) (U : IsUnobstructed₃ 𝔶 S) (h : b + 2 * D.b ≤ n) (N : Nice ((blk D b).locus 𝔶 S) 𝔭 𝔶) (w : Whole b 𝔭)
-~~~
+In this directory, [RibbonGerm.Germ](Germ.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( h : b + 2 \cdot D . b \le n )$
+
+The conclusion is
+
+$$
+\mathsf{blockMap} \thinspace O \thinspace D \thinspace n \thinspace b \thinspace ( \mathsf{uB} \thinspace O \thinspace D ) . w = ( \mathsf{uS} \thinspace O \thinspace D . K \thinspace n ) . w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem map_w
+    (h : b + 2 * D.b ≤ n) :
+    blockMap O D n b (uB O D).w = (uS O D.K n).w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SummandsAndTwists"]
+    m1["Germ"]
+    m2["BlockSpace"]
+    m3["GaloisRibbon"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RankInduction.SummandsAndTwists](../../../AllFields/EveryField/RankInduction/SummandsAndTwists.lean) · [RibbonGerm.Germ](Germ.lean) · [RankInduction.BlockSpace](../../../AllFields/EveryField/RankInduction/BlockSpace.lean) · [RankInduction.GaloisRibbon](../../../AllFields/EveryField/RankInduction/GaloisRibbon.lean)
 
 ## Files here
 
@@ -45,5 +79,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [RibbonGerm/Germ](Germ.lean) → [RankInduction/GaloisRibbon](../../../AllFields/EveryField/RankInduction/GaloisRibbon.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

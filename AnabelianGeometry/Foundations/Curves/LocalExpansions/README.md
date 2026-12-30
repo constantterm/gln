@@ -16,17 +16,53 @@ One exit from this directory is [FunctionsOfEachOrder](FunctionsOfEachOrder.lean
 
 [LocalExpansions/FunctionsOfEachOrder](FunctionsOfEachOrder.lean) → [GeneralPoints/Connectedness](../GeneralPoints/Connectedness.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FunctionsOfEachOrder.lean](FunctionsOfEachOrder.lean#L35) at line 35
+## Statement of `sc_le`
 
-~~~lean
-theorem orders (hL : B.IsFunField k L) (g : ℕ) (hg : B.IsGenus k L g) (z a₀ : B.HPlace k L) (hza : z ≠ a₀)
-~~~
+In this directory, [LocalExpansions.EvaluationRingHom](EvaluationRingHom.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrobeniusDivisor.lean](FrobeniusDivisor.lean#L50) at line 50
+- $\lbrace a : \mathbb{Q} \rbrace$
 
-~~~lean
-theorem orderBound_keep {ka K k L : Type} [Field ka] [Field K] [Algebra ka K] [Field k] [Field L]
-~~~
+- $( \mathsf{ha} : 0 \lt a )$
+
+- $( x \thinspace y : \mathbb{Q} )$
+
+The conclusion is
+
+$$
+\mathsf{sc} \thinspace a \thinspace x \le \mathsf{sc} \thinspace a \thinspace y \leftrightarrow x \le y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sc_le
+    {a : ℚ}
+    (ha : 0 < a)
+    (x y : ℚ) :
+    sc a x ≤ sc a y ↔ x ≤ y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ShiftedDegreeIdentity"]
+    m1["EvaluationRingHom"]
+    m2["FrobeniusRoot"]
+    m3["RiemannRochSpace"]
+    m4["Reciprocity"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[UnitRootCharacters.ShiftedDegreeIdentity](../../Statements/UnitRootCharacters/ShiftedDegreeIdentity.lean) · [LocalExpansions.EvaluationRingHom](EvaluationRingHom.lean) · [LocalExpansions.FrobeniusRoot](FrobeniusRoot.lean) · [LocalExpansions.RiemannRochSpace](RiemannRochSpace.lean) · [UnitRootCharacters.Reciprocity](../../Statements/UnitRootCharacters/Reciprocity.lean)
 
 ## Files here
 
@@ -71,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Frames | 1 | [LocalExpansions/FunctionsOfEachOrder](FunctionsOfEachOrder.lean) → [Frames/Main](../Frames/Main.lean) |
 | GeneralPoints | 1 | [LocalExpansions/FunctionsOfEachOrder](FunctionsOfEachOrder.lean) → [GeneralPoints/Connectedness](../GeneralPoints/Connectedness.lean) |
 | RationalSpan | 1 | [LocalExpansions/FunctionsOfEachOrder](FunctionsOfEachOrder.lean) → [RationalSpan/EffectiveDivisor](../RationalSpan/EffectiveDivisor.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [EichlerOrder](EichlerOrder.lean), imported by [
 
 [QuaternionAlgebra/EichlerOrder](EichlerOrder.lean) → [CerednikDrinfeld/ShimuraCurve](../CerednikDrinfeld/ShimuraCurve.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EichlerOrder.lean](EichlerOrder.lean#L95) at line 95
+## Statement of `IsDefiniteRamifiedExactlyAt.neg_left`
 
-~~~lean
-theorem IsDefiniteRamifiedExactlyAt.neg_right {q : ℕ} (h : IsDefiniteRamifiedExactlyAt a b q) : b < 0 :=
-~~~
+In this directory, [QuaternionAlgebra.EichlerOrder](EichlerOrder.lean#L92) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ReducedNorm.lean](ReducedNorm.lean#L37) at line 37
+- $\lbrace q : \mathbb{N} \rbrace$
 
-~~~lean
-theorem add_star_eq_coe_reducedTrace (x : ℍ[R, a, b]) : x + star x = ((trd x : R) : ℍ[R, a, b]) := by
-~~~
+- $( h : \mathbf{N1} \thinspace a \thinspace b \thinspace q )$
+
+Here $\mathbf{N1}$ denotes `IsDefiniteRamifiedExactlyAt`.
+
+The conclusion is
+
+$$
+a \lt 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsDefiniteRamifiedExactlyAt.neg_left
+    {q : ℕ}
+    (h : IsDefiniteRamifiedExactlyAt a b q) :
+    a < 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Order"]
+    m1["EichlerOrder"]
+    m2["SubmoduleLocalBox"]
+    m3["ShimuraCurve"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[QuaternionAlgebra.Order](Order.lean) · [QuaternionAlgebra.EichlerOrder](EichlerOrder.lean) · [QuaternionAlgebra.SubmoduleLocalBox](SubmoduleLocalBox.lean) · [CerednikDrinfeld.ShimuraCurve](../CerednikDrinfeld/ShimuraCurve.lean)
 
 ## Files here
 
@@ -48,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | CerednikDrinfeld | 2 | [QuaternionAlgebra/EichlerOrder](EichlerOrder.lean) → [CerednikDrinfeld/ShimuraCurve](../CerednikDrinfeld/ShimuraCurve.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

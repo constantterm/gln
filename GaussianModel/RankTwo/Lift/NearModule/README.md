@@ -16,17 +16,50 @@ One exit from this directory is [Limit/Main](Limit/Main.lean), imported by [Rank
 
 [Limit/Main](Limit/Main.lean) → [Lift/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Limit/Main.lean](Limit/Main.lean#L90) at line 90
+## Statement of `exists_zone`
 
-~~~lean
-theorem HasReference.hasSeries (h : HasReference Q R) (nets : HasNets S Y.toRules) (same : ∀ p, Θ.primes.div p = W.primes.div p)
-~~~
+In this subtree, [Countable.Conditions](Ruzsa/Countable/Conditions.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Series/GluedTranslates.lean](Series/GluedTranslates.lean#L84) at line 84
+- $( X : \mathsf{Sys} \thinspace \Omega )$
 
-~~~lean
-theorem HasSeries.nearSide [Q.Gluing] [Q.Rationals] (h : HasSeries Q R t d) (same : ∀ p, Θ.primes.div p = W.primes.div p) (top : Tendsto t atTop atTop)
-~~~
+- $( k )$
+
+The conclusion is
+
+$$
+\exists N \thinspace A , \mathsf{On} \thinspace ( \mathsf{zone} \thinspace k ) \thinspace N \land \mathsf{On} \thinspace ( \mathsf{zone} \thinspace k ) \thinspace A \land \mathsf{sys} \thinspace N \thinspace A = X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_zone
+    (X : Sys Ω)
+    (k) :
+    ∃ N A, On (zone k) N ∧ On (zone k) A ∧ sys N A = X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Limit.Defs"]
+    m1["Conditions"]
+    m2["Ruzsa.Defs"]
+    m3["ExistenceUniqueness"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Limit.Defs](Limit/Defs.lean) · [Countable.Conditions](Ruzsa/Countable/Conditions.lean) · [Ruzsa.Defs](Ruzsa/Defs.lean) · [Values.ExistenceUniqueness](../../Points/Values/ExistenceUniqueness.lean) · [Countable.Main](Ruzsa/Countable/Main.lean)
 
 ## Subdirectories
 
@@ -65,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SignComparison | 9 | [Limit/SlowGrowthDiagonals](Limit/SlowGrowthDiagonals.lean) → [NearClasses/Defs](../../SignComparison/NearClasses/Defs.lean) |
 | Main.lean | 4 | [Limit/Main](Limit/Main.lean) → [Lift/Main](../Main.lean) |
 | Heights | 1 | [Countable/ProductCover](Ruzsa/Countable/ProductCover.lean) → [Modules/SmallBaseBoxes](../../Heights/CompleteSystems/Modules/SmallBaseBoxes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [PolesByResidues](PolesByResidues.lean), importe
 
 [Traces/PolesByResidues](PolesByResidues.lean) → [Assembly/BranchPoints](../../ProPCurveGroup/Assembly/BranchPoints.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PolesByResidues.lean](PolesByResidues.lean#L75) at line 75
+## Statement of `dlog_eq_zero_or_neg_one_le_formOrder`
 
-~~~lean
-theorem algebraMap_polynomial_mem_of_not_liesOverInfty {W : Place k F} (hW : ¬ LiesOverInfty W) (q : k[X]) :
-~~~
+In this directory, [Traces.LogarithmicDerivative](LogarithmicDerivative.lean#L59) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PolesOfTraces.lean](PolesOfTraces.lean#L12) at line 12
+- $( V : \mathsf{Place} \thinspace k \thinspace F )$
 
-~~~lean
-theorem poleDetectedByTrace_holds₂ : PoleDetectedByTrace k F := by
-~~~
+- $\lbrace f : F \rbrace$
+
+- $( \mathsf{hf} : f \ne 0 )$
+
+The conclusion is
+
+$$
+\mathsf{dx} \thinspace k \thinspace F \thinspace f / f = 0 \lor - 1 \le \mathsf{formOrder}_{2} \thinspace V \thinspace ( \mathsf{dx} \thinspace k \thinspace F \thinspace f / f )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dlog_eq_zero_or_neg_one_le_formOrder
+    (V : Place k F)
+    {f : F}
+    (hf : f ≠ 0) :
+    dx k F f / f = 0 ∨ -1 ≤ formOrder₂ V (dx k F f / f)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SimplePole"]
+    m1["LogarithmicDerivative"]
+    m2["TracePrincipalParts"]
+    m3["HolomorphicFormVanishing"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Traces.SimplePole](SimplePole.lean) · [Traces.LogarithmicDerivative](LogarithmicDerivative.lean) · [Traces.TracePrincipalParts](TracePrincipalParts.lean) · [Assembly.HolomorphicFormVanishing](../../MarkedLineExtensions/Assembly/HolomorphicFormVanishing.lean)
 
 ## Files here
 
@@ -57,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Traces.lean | 2 | [Traces/PolesOfTraces](PolesOfTraces.lean) → [FunctionFields/Traces](../Traces.lean) |
 | MarkedLineExtensions | 1 | [Traces/LogarithmicDerivative](LogarithmicDerivative.lean) → [Assembly/HolomorphicFormVanishing](../../MarkedLineExtensions/Assembly/HolomorphicFormVanishing.lean) |
 | ProPCurveGroup | 1 | [Traces/PolesByResidues](PolesByResidues.lean) → [Assembly/BranchPoints](../../ProPCurveGroup/Assembly/BranchPoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

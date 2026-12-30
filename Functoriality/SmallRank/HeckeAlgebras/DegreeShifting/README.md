@@ -16,17 +16,55 @@ One exit from this directory is [Statements](Statements.lean), imported by [Auto
 
 [DegreeShifting/Statements](Statements.lean) → [QuasiSplitUnitary/SphericalOperators](../../../../Reciprocity/RegularWeight/AutomorphicForms/QuasiSplitUnitary/SphericalOperators.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L1220) at line 1220
+## Statement of `emb`
 
-~~~lean
-theorem mid (hM : SiegelMiddleDegreeResidue) (ι : Ql l ≃+* ℂ) (b1 : ModularityOverCMFields.IsAdmissibleCMField F) (b2 : UnitaryTraceFormula.IsLargeCMField F 5) (hL : PolarisedDeformation.Lrg hM.choose l…
-~~~
+In this directory, [DegreeShifting.Statements](Statements.lean#L764) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RayClassProductFormula.lean](RayClassProductFormula.lean#L1052) at line 1052
+- $\lbrace E \thinspace E^{\prime} : \mathsf{Cf} \thinspace l \rbrace$
 
-~~~lean
-theorem lam_eq (hU : U.Ok) (hf : FintzenShinPair U.w₀ l m (D.J U.w₀) lam) (hf' : FintzenShinPair U.w₀ l m (D.J U.w₀) lam') (k : D.J U.w₀) :
-~~~
+- $( h : E \le E^{\prime} )$
+
+- $( o : \mathsf{OE} \thinspace E )$
+
+The conclusion is
+
+$$
+\exists o^{\prime} : \mathsf{OE} \thinspace E^{\prime} , ( o : \mathsf{Ql} \thinspace l ) = o^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem emb
+    {E E' : Cf l}
+    (h : E ≤ E')
+    (o : OE E) :
+    ∃ o' : OE E', (o : Ql l) = o'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalFieldParahorics"]
+    m1["Statements"]
+    m2["SubspaceProjections"]
+    m3["UniversalProperty"]
+    m4["CoefficientRing"]
+    m5["IwahoriPieceExistence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ParahoricTypes.LocalFieldParahorics](../../PadicGroups/ParahoricTypes/LocalFieldParahorics.lean) · [DegreeShifting.Statements](Statements.lean) · [UnitarySimilitude.SubspaceProjections](../UnitarySimilitude/SubspaceProjections.lean) · [LocalLiftingRings.UniversalProperty](../../GaloisRepresentations/LocalLiftingRings/UniversalProperty.lean) · [DegreeShifting.CoefficientRing](CoefficientRing.lean) · [DegreeShifting.IwahoriPieceExistence](IwahoriPieceExistence.lean)
 
 ## Files here
 
@@ -67,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClassFieldTheory | 8 | [DegreeShifting/CoefficientRing](CoefficientRing.lean) → [ChevalleyCongruence/DegreeOneModuli](../../ClassFieldTheory/ChevalleyCongruence/DegreeOneModuli.lean) |
 | ArtinConjecture | 2 | [DegreeShifting/Statements](Statements.lean) → [IsobaricEigensystems/DoubleCosetSum](../../../../ArtinConjecture/GaloisFields/AutomorphicForms/IsobaricEigensystems/DoubleCosetSum.lean) |
 | UnitaryU22 | 2 | [DegreeShifting/Statements](Statements.lean) → [UnitaryU22/FiniteLocalHeckeRing](../UnitaryU22/FiniteLocalHeckeRing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

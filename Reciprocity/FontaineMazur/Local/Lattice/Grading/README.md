@@ -16,17 +16,48 @@ One exit from this directory is [BarycentreAverager](BarycentreAverager.lean), i
 
 [Grading/BarycentreAverager](BarycentreAverager.lean) → [Lattice/RepresentationBoxes](../RepresentationBoxes.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BarycentreAverager.lean](BarycentreAverager.lean#L29) at line 29
+## Statement of `along_eq`
 
-~~~lean
-theorem exists_barycentreData (G : Ground Λ) [Registers G] (Ω : Type) [Finite Ω] [Nonempty Ω] (h : Depth.Apart univ d) (pos : 0 < totalSize d) (s : ℝ≥0) :
-~~~
+In this directory, [Grading.Gauges](Gauges.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L42) at line 42
+- $\lbrace x : \sigma \to \mathsf{Digit} \thinspace R \thinspace M \rbrace$
 
-~~~lean
-theorem IsSharp.small_inner (P : Points) {κ κ' : ∀ i, A i → ℕ} {K : ∀ i, Set (A i)} (h : IsSharp S κ K)
-~~~
+- $\lbrace z : \mathsf{Digit} \thinspace R \thinspace M \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{along} \thinspace M \thinspace N \thinspace u \thinspace j \thinspace x = z \leftrightarrow u \cdot ( x \thinspace j ) . 1 - z . 1 \in N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem along_eq
+    {x : σ → Digit R M}
+    {z : Digit R M} :
+    along M N u j x = z ↔ u * (x j).1 - z.1 ∈ N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AlmostHomomorphisms"]
+    m1["Gauges"]
+    m2["Coordinates"]
+    m3["Bases"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Grading.AlmostHomomorphisms](AlmostHomomorphisms.lean) · [Grading.Gauges](Gauges.lean) · [Grading.Coordinates](Coordinates.lean) · [Grading.Bases](Bases.lean)
 
 ## Files here
 
@@ -64,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Infinity | 1 | [Grading/BarycentreAverager](BarycentreAverager.lean) → [NoPoles/EquationBarycentre](../../Infinity/NoPoles/EquationBarycentre.lean) |
 | Reciprocity.lean | 1 | [Grading/Main](Main.lean) → [Lattice/Reciprocity](../Reciprocity.lean) |
 | RepresentationBoxes.lean | 1 | [Grading/BarycentreAverager](BarycentreAverager.lean) → [Lattice/RepresentationBoxes](../RepresentationBoxes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

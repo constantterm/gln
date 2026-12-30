@@ -16,17 +16,62 @@ One exit from this directory is [DegreeOneTowers](DegreeOneTowers.lean), importe
 
 [BaseChange/DegreeOneTowers](DegreeOneTowers.lean) → [OperationsPreservation/InducedTraces](../../GaloisRepresentations/OperationsPreservation/InducedTraces.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DegreeOneTowers.lean](DegreeOneTowers.lean#L106) at line 106
+## Statement of `grp_step`
 
-~~~lean
-theorem ArtinGalois.EN.nTowOne_holds : ArtinGalois.EN.NTowOne := by
-~~~
+In this directory, [BaseChange.FieldTowers](FieldTowers.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SolvableCase.lean](SolvableCase.lean#L108) at line 108
+- $\lbrace G : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem ArtinGalois.EN.solvable_baseChange_reduction : ArtinGalois.EN.TowerBaseChangeReduction₂ := by
-~~~
+- $[ \mathsf{Group} \thinspace G ]$
+
+- $[ \mathsf{Finite} \thinspace G ]$
+
+- $( H : \mathsf{Subgroup} \thinspace G )$
+
+- $( \mathsf{hH} : H \ne \top )$
+
+- $( h : \mathsf{Group} . \mathsf{IsNilpotent} \thinspace G \lor ( \mathsf{Group} . \mathsf{IsSolvable} \thinspace G \land H = \bot ) )$
+
+The conclusion is
+
+$$
+\exists M : \mathsf{Subgroup} \thinspace G , H \le M \land M . \mathsf{Normal} \land M . \mathsf{index} . \mathsf{Prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem grp_step
+    {G : Type}
+    [Group G]
+    [Finite G]
+    (H : Subgroup G)
+    (hH : H ≠ ⊤)
+    (h : Group.IsNilpotent G ∨ (Group.IsSolvable G ∧ H = ⊥)) :
+    ∃ M : Subgroup G, H ≤ M ∧ M.Normal ∧ M.index.Prime
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Propositions"]
+    m1["FieldTowers"]
+    m2["StepBound"]
+    m3["GaloisTower"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[LocalConstants.Propositions](../../Statements/LocalConstants/Propositions.lean) · [BaseChange.FieldTowers](FieldTowers.lean) · [ConductorBounds.StepBound](../../../SolubleLayers/AutomorphicForms/ConductorBounds/StepBound.lean) · [CyclicBaseChange.GaloisTower](../../AutomorphicForms/CyclicBaseChange/GaloisTower.lean) · [InductionBaseChange.Main](../InductionBaseChange/Main.lean)
 
 ## Files here
 
@@ -67,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InductionBaseChange | 7 | [BaseChange/DegreeOneTowers](DegreeOneTowers.lean) → [InductionBaseChange/Main](../InductionBaseChange/Main.lean) |
 | GaloisRepresentations | 6 | [BaseChange/DegreeOneTowers](DegreeOneTowers.lean) → [OperationsPreservation/InducedTraces](../../GaloisRepresentations/OperationsPreservation/InducedTraces.lean) |
 | LFunctions | 6 | [BaseChange/DegreeOneTowers](DegreeOneTowers.lean) → [InducedFunctionalEquation/LocalEpsilonRatio](../../LFunctions/InducedFunctionalEquation/LocalEpsilonRatio.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

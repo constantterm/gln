@@ -16,17 +16,55 @@ One exit from this directory is [OpenCoverDirectLimit](OpenCoverDirectLimit.lean
 
 [Limits/OpenCoverDirectLimit](OpenCoverDirectLimit.lean) → [Descent/LineBundleDirectLimit](../Descent/LineBundleDirectLimit.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [OpenCoverDirectLimit.lean](OpenCoverDirectLimit.lean#L286) at line 286
+## Statement of `res_injective_of_eq`
 
-~~~lean
-theorem AlgebraicGeometry.Scheme.exists_iSup_preimage_eq_top_of_isDirectLimit
-~~~
+In this directory, [Limits.SectionEqualityDirectLimit](SectionEqualityDirectLimit.lean#L88) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SectionEqualityDirectLimit.lean](SectionEqualityDirectLimit.lean#L407) at line 407
+- $\lbrace Y : \mathsf{Scheme} . \lbrace u \rbrace \rbrace$
 
-~~~lean
-theorem AlgebraicGeometry.Scheme.exists_app_eq_app_of_isCompact_of_isDirectLimit
-~~~
+- $\lbrace U \thinspace U^{\prime} : Y . \mathsf{Opens} \rbrace$
+
+- $( h : U^{\prime} = U )$
+
+The conclusion is
+
+$$
+\mathsf{Function} . \mathsf{Injective} \thinspace ( Y . \mathsf{presheaf} . \mathsf{map} \thinspace ( \mathsf{homOfLE} \thinspace h . \mathsf{le} ) . \mathsf{op} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma res_injective_of_eq
+    {Y : Scheme.{u}}
+    {U U' : Y.Opens}
+    (h : U' = U) :
+    Function.Injective (Y.presheaf.map (homOfLE h.le).op)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["SectionEquality<br/>DirectLimit"]
+    m2["TwoAffineOpenCover"]
+    m3["AffineSectionsTensor"]
+    m4["SectionDescent<br/>DirectLimit"]
+    m5["LineBundleDirectLimit"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [Limits.SectionEqualityDirectLimit](SectionEqualityDirectLimit.lean) · [CechCohomology.TwoAffineOpenCover](../../../Definitions/CechCohomology/TwoAffineOpenCover.lean) · [BaseChange.AffineSectionsTensor](../BaseChange/AffineSectionsTensor.lean) · [Limits.SectionDescentDirectLimit](SectionDescentDirectLimit.lean) · [Descent.LineBundleDirectLimit](../Descent/LineBundleDirectLimit.lean)
 
 ## Files here
 
@@ -58,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Descent | 3 | [Limits/OpenCoverDirectLimit](OpenCoverDirectLimit.lean) → [Descent/LineBundleDirectLimit](../Descent/LineBundleDirectLimit.lean) |
 | AbelianVarieties | 2 | [Limits/OpenCoverDirectLimit](OpenCoverDirectLimit.lean) → [AbelianSchemes/JacobianDescentToFinitelyGeneratedSubalgebra](../../AbelianVarieties/AbelianSchemes/JacobianDescentToFinitelyGeneratedSubalgebra.lean) |
 | InvertibleSheafSections | 2 | [Limits/SectionDescentDirectLimit](SectionDescentDirectLimit.lean) → [InvertibleSheafSections/DirectLimit](../InvertibleSheafSections/DirectLimit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Hull/Infinity/At
 
 [Single/Main](Main.lean) → [Infinity/Atoms](../Infinity/Atoms.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L66) at line 66
+## Statement of `exists_moves`
 
-~~~lean
-theorem ae_single : ∀ᵐ v ∂placesOver (algebraMap F Qbar) w, ∀ {ι κ : Type} [Finite ι] [Finite κ] (a : L.Map ι κ), (KF F).HasMap a →
-~~~
+In this directory, [Single.Main](Main.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Places.lean](Places.lean#L61) at line 61
+- $( \mathsf{top} : \mathsf{periods} \thinspace v = \top )$
 
-~~~lean
-theorem exists_agreement [NumberField E] (j : E →+* Qbar) (w) (embeds : ∀ᵐ v, ∀ o : Over none v, ∃ φ, Sees o (.id _) (.mk φ))
-~~~
+The conclusion is
+
+$$
+\exists c , \mathsf{modulus} \thinspace c = 1 \land \mathsf{Fixes} \thinspace c \thinspace v \land \mathsf{gal} \thinspace c \ne 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_moves
+    (top : periods v = ⊤) :
+    ∃ c, modulus c = 1 ∧ Fixes c v ∧ gal c ≠ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Places"]
+    m1["Single.Main"]
+    m2["Scale"]
+    m3["Complex.Main"]
+    m4["Atoms"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Single.Places](Places.lean) · [Single.Main](Main.lean) · [Single.Scale](Scale.lean) · [Complex.Main](../Complex/Main.lean) · [Infinity.Atoms](../Infinity/Atoms.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Infinity | 1 | [Single/Main](Main.lean) → [Infinity/Atoms](../Infinity/Atoms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

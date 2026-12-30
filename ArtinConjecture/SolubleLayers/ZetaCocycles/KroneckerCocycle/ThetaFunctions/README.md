@@ -16,17 +16,50 @@ One exit from this directory is [Lefschetz](Lefschetz.lean), imported by [ZetaCo
 
 [ThetaFunctions/Lefschetz](Lefschetz.lean) → [KroneckerCocycle/ThetaFunctions](../ThetaFunctions.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Lefschetz.lean](Lefschetz.lean#L76) at line 76
+## Statement of `exists_ne_zero`
 
-~~~lean
-theorem tangent (h : IsPol L H) (z : J → ℂ) (l : (J → ℂ) →L[ℂ] ℂ) : ∃ θ ∈ theta L (4 • H), θ z = 0 ∧ fderiv ℂ θ z = l := by
-~~~
+In this directory, [ThetaFunctions.Heisenberg](Heisenberg.lean#L93) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteDimension.lean](FiniteDimension.lean#L148) at line 148
+- $( h : \mathsf{IsPol} \thinspace L \thinspace H )$
 
-~~~lean
-theorem tensor (h : IsPol L H) {D : Set (J → ℂ)} (hD : Dense D) :
-~~~
+- $( z : J \to \mathbb{C} )$
+
+The conclusion is
+
+$$
+\exists \theta \in \mathsf{theta} \thinspace L \thinspace H , \theta \thinspace z \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ne_zero
+    (h : IsPol L H)
+    (z : J → ℂ) :
+    ∃ θ ∈ theta L H, θ z ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BergmanKernel"]
+    m1["Heisenberg"]
+    m2["DualLattice"]
+    m3["Lefschetz"]
+    m4["AffineAcyclicity"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[ThetaFunctions.BergmanKernel](BergmanKernel.lean) · [ThetaFunctions.Heisenberg](Heisenberg.lean) · [ThetaFunctions.DualLattice](DualLattice.lean) · [ThetaFunctions.Lefschetz](Lefschetz.lean) · [Depth.AffineAcyclicity](../Depth/AffineAcyclicity.lean)
 
 ## Files here
 
@@ -60,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CharacterMainConjecture | 1 | [ThetaFunctions/FiniteDimension](FiniteDimension.lean) → [LocalCohomology/Lattice](../../../CharacterMainConjecture/Zeta/EisensteinKronecker/LocalCohomology/Lattice.lean) |
 | Depth | 1 | [ThetaFunctions/Heisenberg](Heisenberg.lean) → [Depth/AffineAcyclicity](../Depth/AffineAcyclicity.lean) |
 | Reciprocity | 1 | [ThetaFunctions/FiniteDimension](FiniteDimension.lean) → [Reciprocity/ConjugateThetaValues](../Reciprocity/ConjugateThetaValues.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [CuspClasses/NormalisesCuspGroup](CuspClasses/No
 
 [CuspClasses/NormalisesCuspGroup](CuspClasses/NormalisesCuspGroup.lean) → [Assembly/FullTowerNoNode](../SmoothCurveNoNode/Assembly/FullTowerNoNode.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [CuspClasses/NormalisesCuspGroup.lean](CuspClasses/NormalisesCuspGroup.lean#L123) at line 123
+## Statement of `exists_map_eq_of_coeff_mem_subfield`
 
-~~~lean
-theorem normalises_cuspGroup_of_preserves_place (hc : CentraliserProperties p) (T : Pre A) {O : Place (Qb p) T.KK} {c : Fin X.n} {t v ν y : X.F}
-~~~
+In this subtree, [IntegralGenerator.Part01](DerivationsRegularForms/IntegralGenerator/Part01.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CuspGroups/PadicPowers.lean](CuspGroups/PadicPowers.lean#L92) at line 92
+- $( q : \mathsf{CC} [ X ] )$
 
-~~~lean
-theorem padicPowers_of_in (p : ℕ) [Fact p.Prime] (_h : In p) : PadicPowers p := padicPowers_proof
-~~~
+- $( \mathsf{hq} : \forall n , q . \mathsf{coeff} \thinspace n \in K )$
+
+The conclusion is
+
+$$
+\exists q^{\prime} : K [ X ] , q^{\prime} . \mathsf{map} \thinspace ( \mathsf{algebraMap} \thinspace K \thinspace \mathsf{CC} ) = q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_map_eq_of_coeff_mem_subfield
+    (q : CC[X])
+    (hq : ∀ n, q.coeff n ∈ K) :
+    ∃ q' : K[X], q'.map (algebraMap K CC) = q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Part01"]
+    m2["FunctionField<br/>PrimitiveElement"]
+    m3["Part02"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[GaussFieldsAbelConverse.Statement](../GaussFieldsAbelConverse/Statement.lean) · [IntegralGenerator.Part01](DerivationsRegularForms/IntegralGenerator/Part01.lean) · [DerivationsRegularForms.FunctionFieldPrimitiveElement](DerivationsRegularForms/FunctionFieldPrimitiveElement.lean) · [IntegralGenerator.Part02](DerivationsRegularForms/IntegralGenerator/Part02.lean)
 
 ## Subdirectories
 
@@ -74,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenusBound | 18 | [CuspClasses/NearbyPoints](CuspClasses/NearbyPoints.lean) → [FunctionFields/ZerosNearPlace](../GenusBound/FunctionFields/ZerosNearPlace.lean) |
 | SmoothCurveNoNode | 7 | [CuspClasses/NormalisesCuspGroup](CuspClasses/NormalisesCuspGroup.lean) → [Assembly/FullTowerNoNode](../SmoothCurveNoNode/Assembly/FullTowerNoNode.lean) |
 | HodgeTateWeights | 6 | [CuspGroups/Rank](CuspGroups/Rank.lean) → [OpenSubgroupCurve/OpenSubgroupRank](../HodgeTateWeights/OpenSubgroupCurve/OpenSubgroupRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

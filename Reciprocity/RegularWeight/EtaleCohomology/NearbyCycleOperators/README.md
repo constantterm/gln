@@ -16,17 +16,52 @@ One exit from this directory is [ModelsAndPoints](ModelsAndPoints.lean), importe
 
 [NearbyCycleOperators/ModelsAndPoints](ModelsAndPoints.lean) → [LocalData/Transport](../../GaloisRepresentations/LocalData/Transport.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ModelsAndPoints.lean](ModelsAndPoints.lean#L1303) at line 1303
+## Statement of `intMem`
 
-~~~lean
-theorem residuePoint_mem_specialFibre (hL : LiftP O K) {A : IntegralModel₂ O K} (x : A.SpecialFibrePoints₂) : x.pt ∈ A.sp := by
-~~~
+In this directory, [NearbyCycleOperators.CuttingOverValuationRing](CuttingOverValuationRing.lean#L139) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CuttingOverValuationRing.lean](CuttingOverValuationRing.lean#L699) at line 699
+- $\lbrace y : K \rbrace$
 
-~~~lean
-theorem gcExM : GcEx Λ l := gcEx mdA (mdB mdA)
-~~~
+- $( \mathsf{hy} : \mathsf{IsIntegral} \thinspace \mathbb{Z} \thinspace y )$
+
+The conclusion is
+
+$$
+\exists a : O , \mathsf{algebraMap} \thinspace O \thinspace K \thinspace a = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem intMem
+    {y : K}
+    (hy : IsIntegral ℤ y) :
+    ∃ a : O, algebraMap O K a = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ModelsAndPoints"]
+    m1["CuttingOverValuationRing"]
+    m2["FiniteMorphismPoints"]
+    m3["GenericPoint<br/>Specialisation"]
+    m4["OperatorCalculus"]
+    m5["OperatorActionUniqueness"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[NearbyCycleOperators.ModelsAndPoints](ModelsAndPoints.lean) · [NearbyCycleOperators.CuttingOverValuationRing](CuttingOverValuationRing.lean) · [NearbyCycleOperators.FiniteMorphismPoints](FiniteMorphismPoints.lean) · [NearbyCycleOperators.GenericPointSpecialisation](GenericPointSpecialisation.lean) · [NearbyCycleOperators.OperatorCalculus](OperatorCalculus.lean) · [PatchedFunctors.OperatorActionUniqueness](../../Families/PatchedFunctors/OperatorActionUniqueness.lean)
 
 ## Files here
 
@@ -64,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ModuliSpaces | 6 | [NearbyCycleOperators/ModelsAndPoints](ModelsAndPoints.lean) → [IwahoriModel/ModelsOverTrait](../../ModuliSpaces/IwahoriModel/ModelsOverTrait.lean) |
 | EichlerShimura | 5 | [NearbyCycleOperators/FiniteEtaleTraces](FiniteEtaleTraces.lean) → [EichlerShimura/ProperBaseChange](../EichlerShimura/ProperBaseChange.lean) |
 | IwahoriCells | 4 | [NearbyCycleOperators/ModelsAndPoints](ModelsAndPoints.lean) → [IwahoriCells/OperatorChains](../IwahoriCells/OperatorChains.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

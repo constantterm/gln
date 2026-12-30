@@ -16,17 +16,42 @@ One exit from this directory is [Theorems](Theorems.lean), imported by [Quaterni
 
 [Product/Theorems](Theorems.lean) → [Zeros/Theorems](../Theorems.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Maps.lean](Maps.lean#L197) at line 197
+## Statement of `germ_eq`
 
-~~~lean
-theorem Indep.restrict (h : π.Indep σ) (τ : Q.Hom Z) : (π.comp τ).Indep σ :=
-~~~
+In this directory, [Product.Germ](Germ.lean#L45) gives the following theorem. Section variables and instances remain in scope.
 
-From [Zeros.lean](Zeros.lean#L105) at line 105
+The conclusion is
 
-~~~lean
-theorem Variety.IsProduct.map_zeros (p : IsProduct π) {y' : Pt B'} [y'.IsAnchored]
-~~~
+$$
+\mathsf{germ} \thinspace \rho = \mathsf{germ} \thinspace \tau \leftrightarrow \rho . \mathsf{Agrees} \thinspace \tau
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem germ_eq :
+    germ ρ = germ τ ↔ ρ.Agrees τ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["Germ"]
+    m2["Results"]
+    m3["Maps"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[PowerSeries.Main](../../Rings/PowerSeries/Main.lean) · [Product.Germ](Germ.lean) · [Tensor.Results](../../Rings/Tensor/Results.lean) · [Product.Maps](Maps.lean)
 
 ## Files here
 
@@ -60,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Series | 1 | [Product/Maps](Maps.lean) → [Series/Line](../Series/Line.lean) |
 | Theorems.lean | 1 | [Product/Theorems](Theorems.lean) → [Zeros/Theorems](../Theorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

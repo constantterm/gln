@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [FundamentalGroup
 
 [DivisorLifting/Main](Main.lean) → [SectionResidues/GaussNormOne](../../FundamentalGroups/SectionResidues/GaussNormOne.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L14) at line 14
+## Statement of `exists_eq_algebraMap_of_isDivOf_zero`
 
-~~~lean
-theorem equalChar_lifting_of_torsion_surjective (hDisc : Api_Disc5G.{0}) (hRU : Api_RedUnit5G.{0})
-~~~
+In this directory, [DivisorLifting.PrincipalDivisors](PrincipalDivisors.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClassLifting.lean](ClassLifting.lean#L33) at line 33
+- $( \mathsf{hB1} : \mathsf{Module} . \mathsf{finrank} \thinspace K \thinspace ( \mathsf{LSp} \thinspace ( 0 : \mathsf{HDiv} \thinspace K \thinspace F ) ) = 1 )$
 
-~~~lean
-theorem exists_divisor_sub_smul_principal_of_red_principal (hTS : TorsionClassReductionSurjective) (hDiv : PadicSections.B.PicZeroDivisible.{0})
-~~~
+- $\lbrace q : F \rbrace$
+
+- $( \mathsf{hq} : \mathsf{IsDivOf} \thinspace K \thinspace F \thinspace q \thinspace 0 )$
+
+The conclusion is
+
+$$
+\exists c : K , q = \mathsf{algebraMap} \thinspace K \thinspace F \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eq_algebraMap_of_isDivOf_zero
+    (hB1 : Module.finrank K (LSp (0 : HDiv K F)) = 1)
+    {q : F}
+    (hq : IsDivOf K F q 0) :
+    ∃ c : K, q = algebraMap K F c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BasicProperties"]
+    m1["PrincipalDivisors"]
+    m2["Defs"]
+    m3["PlaceLifting"]
+    m4["ChangeOfConstantsPicard"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Curves.BasicProperties](../../CurvesGoodReduction/Curves/BasicProperties.lean) · [DivisorLifting.PrincipalDivisors](PrincipalDivisors.lean) · [GoodReduction.Defs](../GoodReduction/Defs.lean) · [DivisorLifting.PlaceLifting](PlaceLifting.lean) · [PicardReduction.ChangeOfConstantsPicard](../PicardReduction/ChangeOfConstantsPicard.lean)
 
 ## Files here
 
@@ -63,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [DivisorLifting/ReductionNotPower](ReductionNotPower.lean) → [GoodReduction/HenselAndResidue](../../Assembly/GoodReduction/HenselAndResidue.lean) |
 | FundamentalGroups | 1 | [DivisorLifting/Main](Main.lean) → [SectionResidues/GaussNormOne](../../FundamentalGroups/SectionResidues/GaussNormOne.lean) |
 | HenselNormLifting | 1 | [DivisorLifting/Main](Main.lean) → [HenselNormLifting/ReductionToClasses](../HenselNormLifting/ReductionToClasses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

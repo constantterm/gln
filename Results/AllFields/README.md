@@ -16,17 +16,45 @@ One exit from this directory is [WeilForm/Main](WeilForm/Main.lean), imported by
 
 [WeilForm/Main](WeilForm/Main.lean) → [Results/Main](../Main.lean) → [Results/All](../All.lean)
 
-From [WeilForm/Main.lean](WeilForm/Main.lean#L29) at line 29
+## Statement of `pick`
 
-~~~lean
-theorem result : Result :=
-~~~
+In this subtree, [EigenvalueQuarter.DihedralSigns](EigenvalueQuarter/DihedralSigns.lean#L151) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BlockLifts/Main.lean](BlockLifts/Main.lean#L117) at line 117
+- $( a \thinspace b : \mathsf{Prop} )$
 
-~~~lean
-theorem result : Result :=
-~~~
+The conclusion is
+
+$$
+a \land ( a \leftrightarrow b ) \lor \neg a \land \neg ( a \leftrightarrow b ) \leftrightarrow b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pick
+    (a b : Prop) :
+    a ∧ (a ↔ b) ∨ ¬a ∧ ¬(a ↔ b) ↔ b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DihedralRepresentation"]
+    m1["DihedralSigns"]
+    m2["Dihedral"]
+    m3["Eigenforms"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[RankTwo.DihedralRepresentation](RankTwo/DihedralRepresentation.lean) · [EigenvalueQuarter.DihedralSigns](EigenvalueQuarter/DihedralSigns.lean) · [EigenvalueQuarter.Dihedral](EigenvalueQuarter/Dihedral.lean) · [ClassicalForms.Eigenforms](ClassicalForms/Eigenforms.lean)
 
 ## Subdirectories
 
@@ -106,5 +134,3 @@ theorem result : Result :=
 | Main.lean | 33 | [AbelianVarieties/Main](AbelianVarieties/Main.lean) → [Results/Main](../Main.lean) |
 | Beyond.lean | 1 | [SplitGroups/Main](SplitGroups/Main.lean) → [Results/Beyond](../Beyond.lean) |
 | Definitions.lean | 1 | [Covers/ExistenceOfData](Covers/ExistenceOfData.lean) → [Results/Definitions](../Definitions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

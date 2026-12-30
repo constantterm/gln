@@ -16,17 +16,46 @@ One exit from this directory is [Count](Count.lean), imported by [TwoLegs/Theta/
 
 [Values/Count](Count.lean) → [Theta/Instability](../../TwoLegs/Theta/Instability.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Count.lean](Count.lean#L190) at line 190
+## Statement of `marksOn_union`
 
-~~~lean
-theorem count_sub_le {c : ℝ} (h : 0 ≤ c) (l : D ≤ D') : count C M D - count C M (D - c) ≤ count C M D' - count C M (D' - c) := by
-~~~
+In this directory, [Values.Count](Count.lean#L30) gives the following theorem. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L10) at line 10
+The conclusion is
 
-~~~lean
-abbrev Problem := Set (Divisor G P × k.Sub Unit)
-~~~
+$$
+\mathsf{MarksOn} \thinspace R \thinspace ( M \cup N ) \leftrightarrow \mathsf{MarksOn} \thinspace R \thinspace M \land \mathsf{MarksOn} \thinspace R \thinspace N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem marksOn_union :
+    MarksOn R (M ∪ N) ↔ MarksOn R M ∧ MarksOn R N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Count"]
+    m2["Extension"]
+    m3["MarkedSections"]
+    m4["Steps"]
+    m5["Instability"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Values.Defs](Defs.lean) · [Values.Count](Count.lean) · [Curve.Extension](../../Curve/Extension.lean) · [Curve.MarkedSections](../../Curve/MarkedSections.lean) · [Values.Steps](Steps.lean) · [Theta.Instability](../../TwoLegs/Theta/Instability.lean)
 
 ## Files here
 
@@ -59,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Defs.lean | 1 | [Values/Defs](Defs.lean) → [Line/Defs](../Defs.lean) |
 | SteinbergRankThree | 1 | [Values/Defs](Defs.lean) → [Diagonals/PolynomialMultiplication](../../../SteinbergRankThree/Line/Diagonals/PolynomialMultiplication.lean) |
 | TwoLines | 1 | [Values/Count](Count.lean) → [TwoLines/NoCommonFunction](../TwoLines/NoCommonFunction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

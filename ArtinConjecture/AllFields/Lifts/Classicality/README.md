@@ -16,17 +16,58 @@ One exit from this directory is [Control/Hecke](Control/Hecke.lean), imported by
 
 [Control/Hecke](Control/Hecke.lean) → [DualTwist/HeckeOperators](../../../AllFieldsProofs/EveryField/Automorphy/DualTwist/HeckeOperators.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Control/Hecke.lean](Control/Hecke.lean#L134) at line 134
+## Statement of `IsPoly.iff`
 
-~~~lean
-theorem exists_stands (le : ∀ w, P w → w ∈ c.S) : ∃ op : MvPolynomial ({v // v ∉ c.S} × Fin N) O →ₗ[O] MonoidAlgebra O (GLa K N), ∀ T, Stands c P ι a T (op T) := by
-~~~
+In this directory, [Classicality.CuspForm](CuspForm.lean#L19) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Control/Embeddings.lean](Control/Embeddings.lean#L63) at line 63
+- $\lbrace e \thinspace e^{\prime} : \mathsf{Fin} \thinspace ( n + 1 ) \to \mathbb{C} \rbrace$
 
-~~~lean
-theorem exists_ring (j : O →ₐ[ℤ_[p]] Ql p) : ∃ (R : Type) (_ : CommRing R) (_ : IsDomain R) (_ : IsDiscreteValuationRing R) (_ : Algebra ℤ_[p] R)
-~~~
+- $\lbrace Q \thinspace Q^{\prime} \rbrace$
+
+- $( h : \mathsf{IsPoly} \thinspace v \thinspace e \thinspace Q )$
+
+- $( h^{\prime} : \mathsf{IsPoly} \thinspace v \thinspace e^{\prime} \thinspace Q^{\prime} )$
+
+The conclusion is
+
+$$
+Q = Q^{\prime} \leftrightarrow \forall i , e \thinspace i = e^{\prime} \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma IsPoly.iff
+    {e e' : Fin (n + 1) → ℂ}
+    {Q Q'}
+    (h : IsPoly v e Q)
+    (h' : IsPoly v e' Q') :
+    Q = Q' ↔ ∀ i, e i = e' i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AutomorphicDefs"]
+    m1["CuspForm"]
+    m2["ParameterInduction"]
+    m3["Infinitesimal<br/>CharacterUniqueness"]
+    m4["GaloisRepresentation"]
+    m5["PrincipalLevel"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Classicality.AutomorphicDefs](AutomorphicDefs.lean) · [Classicality.CuspForm](CuspForm.lean) · [TotallyComplexCohomology.ParameterInduction](../../../GaloisFields/AutomorphicForms/TotallyComplexCohomology/ParameterInduction.lean) · [ClozelConjugation.InfinitesimalCharacterUniqueness](../../../AllFieldsProofs/AutomorphicForms/ClozelConjugation/InfinitesimalCharacterUniqueness.lean) · [CuspForms.GaloisRepresentation](../../EveryField/PatchedComplexes/CuspForms/GaloisRepresentation.lean) · [PrincipalSeriesHomology.PrincipalLevel](../../EveryField/PatchedComplexes/CuspForms/PrincipalSeriesHomology/PrincipalLevel.lean)
 
 ## Subdirectories
 
@@ -65,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryField | 7 | [Control/Embeddings](Control/Embeddings.lean) → [CuspForms/ClassicalWeight](../../EveryField/PatchedComplexes/CuspForms/ClassicalWeight.lean) |
 | TameLevel | 3 | [Control/Main](Control/Main.lean) → [Control/Hecke](../TameLevel/Control/Hecke.lean) |
 | AllFieldsProofs | 2 | [Control/Hecke](Control/Hecke.lean) → [DualTwist/HeckeOperators](../../../AllFieldsProofs/EveryField/Automorphy/DualTwist/HeckeOperators.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

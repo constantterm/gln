@@ -16,17 +16,47 @@ One exit from this directory is [NonEigenvectorLevel](NonEigenvectorLevel.lean),
 
 [ChartLinearAlgebra/NonEigenvectorLevel](NonEigenvectorLevel.lean) → [SenOperatorFreeGroup/Main](../../SenOperatorFreeGroup/Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NonEigenvectorLevel.lean](NonEigenvectorLevel.lean#L129) at line 129
+## Statement of `adapted_forms_mul_inverse_eq_one`
 
-~~~lean
-theorem nonEigenvectorNeighborhoodBound_holds : NonEigenvectorNeighborhoodBound p := ⟨fun h L z hz hne => exists_level_norm_annihilating_forms p h L z hz hne, open_ne p⟩
-~~~
+In this directory, [ChartLinearAlgebra.AdaptedForms](AdaptedForms.lean#L39) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AdaptedRows.lean](AdaptedRows.lean#L56) at line 56
+- $( \mathsf{hu} : \mathsf{ui} \cdot z \thinspace \mathsf{i0} = 1 )$
 
-~~~lean
-theorem adaptedFormMatrix_holds : AdaptedFormMatrix p := by
-~~~
+The conclusion is
+
+$$
+\mathsf{Matrix} . \mathsf{of} \thinspace ( \mathsf{bv} \thinspace z \thinspace \mathsf{i0} \thinspace \mathsf{ui} ) \cdot \mathsf{bS} \thinspace z \thinspace \mathsf{i0} = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma adapted_forms_mul_inverse_eq_one
+    (hu : ui * z i0 = 1) :
+    Matrix.of (bv z i0 ui) * bS z i0 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["AdaptedForms"]
+    m2["AdaptedRows"]
+    m3["Main"]
+    m4["MatrixPowers"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[ChartLinearAlgebra.Statements](Statements.lean) · [ChartLinearAlgebra.AdaptedForms](AdaptedForms.lean) · [ChartLinearAlgebra.AdaptedRows](AdaptedRows.lean) · [ProcyclicMoments.Main](../Main.lean) · [ChartLinearAlgebra.MatrixPowers](MatrixPowers.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GrowthDescent | 3 | [ChartLinearAlgebra/Statements](Statements.lean) → [GrowthDescent/NonEigenvectorsOpen](../GrowthDescent/NonEigenvectorsOpen.lean) |
 | SenOperatorFreeGroup | 2 | [ChartLinearAlgebra/NonEigenvectorLevel](NonEigenvectorLevel.lean) → [SenOperatorFreeGroup/Main](../../SenOperatorFreeGroup/Main.lean) |
 | SenOperatorSurfaceGroup | 2 | [ChartLinearAlgebra/NonEigenvectorLevel](NonEigenvectorLevel.lean) → [SenOperatorSurfaceGroup/ConditionalTheorem](../../SenOperatorSurfaceGroup/ConditionalTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Uniqueness](Uniqueness.lean), imported by [Repr
 
 [SenOperator/Uniqueness](Uniqueness.lean) → [Eigenfunctions/EigenvalueSum](../../RepresentationDeformations/Eigenfunctions/EigenvalueSum.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Uniqueness.lean](Uniqueness.lean#L146) at line 146
+## Statement of `exists_conj_add_of_commutator_eq`
 
-~~~lean
-theorem Sn_unique (ex : PadicExponential) (dc : Decompletion₂) (ev : PlaceValuesAndConjugacy) (tb : TateBound₃) (hp : p ≠ 2) {S} (r : X.IsFixingGroupRep S ρ) (v : IsPlaceTrivialOnConstants ℚ_[p] V) {Θ Ξ…
-~~~
+In this directory, [SenOperator.LinearAlgebra](LinearAlgebra.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FixedRing.lean](FixedRing.lean#L110) at line 110
+- $( h : \Theta \cdot \theta = \theta \cdot \Theta + \theta )$
 
-~~~lean
-theorem uq0 (ex : PadicExponential) (dc : Decompletion₂) {p : ℕ} [Fact p.Prime] (hp : p ≠ 2) {G E : Type} [Group G] [NormedRing E] [MulSemiringAction G E] [NormedAlgebra ℚ_[p] E] [IsUltrametricDist E] […
-~~~
+The conclusion is
+
+$$
+\exists u : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace K , ( \Theta + \theta ) \cdot u = u \cdot \Theta \land \forall a , \mathsf{Commute} \thinspace a \thinspace \theta \to \mathsf{Commute} \thinspace a \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_conj_add_of_commutator_eq
+    (h : Θ * θ = θ * Θ + θ) :
+    ∃ u : GL (Fin n) K, (Θ + θ) * u = u * Θ ∧ ∀ a, Commute a θ → Commute a u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SpanBasis"]
+    m1["LinearAlgebra"]
+    m2["Main"]
+    m3["ShiftInvariantFunctions"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[SenOperator.SpanBasis](SpanBasis.lean) · [SenOperator.LinearAlgebra](LinearAlgebra.lean) · [Assembly.Main](../Assembly/Main.lean) · [HigherDimensionalBase.ShiftInvariantFunctions](../../HigherDimensionalBase/ShiftInvariantFunctions.lean)
 
 ## Files here
 
@@ -68,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RepresentationDeformations | 6 | [SenOperator/Uniqueness](Uniqueness.lean) → [Eigenfunctions/EigenvalueSum](../../RepresentationDeformations/Eigenfunctions/EigenvalueSum.lean) |
 | HyperbolicCurves | 5 | [SenOperator/Uniqueness](Uniqueness.lean) → [Lemmas/Part06](../../../HyperbolicCurves/AnalyticCharacters/Lemmas/Part06.lean) |
 | Assembly | 4 | [SenOperator/BlockDiagonal](BlockDiagonal.lean) → [Assembly/Main](../Assembly/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

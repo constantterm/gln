@@ -16,17 +16,61 @@ One exit from this directory is [CoprimeNaturalsUnits](CoprimeNaturalsUnits.lean
 
 [Roots/CoprimeNaturalsUnits](CoprimeNaturalsUnits.lean) → [Relative/RootCongruence](../RootCongruence.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CoprimeNaturalsUnits.lean](CoprimeNaturalsUnits.lean#L9) at line 9
+## Statement of `intCast_le_one`
 
-~~~lean
-theorem natCastUnit : NatCastUnit := by
-~~~
+In this directory, [Roots.LogarithmicDerivativeCongruence](LogarithmicDerivativeCongruence.lean#L9) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CongruenceStep.lean](CongruenceStep.lean#L86) at line 86
+- $\lbrace L : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem congStepToOf : CongStepToOf := by
-~~~
+- $[ \mathsf{Field} \thinspace L ]$
+
+- $\lbrace w : \mathsf{AbsoluteValue} \thinspace L \thinspace \mathbb{R} \rbrace$
+
+- $( \mathsf{hw} : \mathbf{N1} \thinspace w )$
+
+- $( n : \mathbb{Z} )$
+
+Here $\mathbf{N1}$ denotes `IsNonarchimedean`.
+
+The conclusion is
+
+$$
+w \thinspace ( n : L ) \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma intCast_le_one
+    {L : Type}
+    [Field L]
+    {w : AbsoluteValue L ℝ}
+    (hw : IsNonarchimedean w)
+    (n : ℤ) :
+    w (n : L) ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Roots"]
+    m1["Logarithmic<br/>DerivativeCongruence"]
+    m2["RootCongruence"]
+    m3["Main"]
+    m4["CoprimeNaturalsUnits"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Relative.Roots](../Roots.lean) · [Roots.LogarithmicDerivativeCongruence](LogarithmicDerivativeCongruence.lean) · [Relative.RootCongruence](../RootCongruence.lean) · [RelativeDiscriminant.Main](../../../RelativeDiscriminant/Main.lean) · [Roots.CoprimeNaturalsUnits](CoprimeNaturalsUnits.lean)
 
 ## Files here
 
@@ -57,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RootCongruence.lean | 4 | [Roots/CongruenceStep](CongruenceStep.lean) → [Relative/RootCongruence](../RootCongruence.lean) |
 | SlopeBounds.lean | 1 | [Roots/CoprimeNaturalsUnits](CoprimeNaturalsUnits.lean) → [Relative/SlopeBounds](../SlopeBounds.lean) |
 | SlopeDeterminantBound | 1 | [Roots/CoprimeNaturalsUnits](CoprimeNaturalsUnits.lean) → [SlopeDeterminantBound/RowBoundAtPlace](../SlopeDeterminantBound/RowBoundAtPlace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

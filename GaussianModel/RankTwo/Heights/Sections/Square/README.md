@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Heights/Sections
 
 [Square/Main](Main.lean) → [Sections/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L55) at line 55
+## Statement of `rk_eq`
 
-~~~lean
-theorem Ground.rawSections (𝒢 : Ground Q R j) (pos : 0 < unit) (𝓛 : Legs S j) (lo : 𝓛.lo = 0) (hi : 𝓛.hi = 1) (same : 𝓛.toSizes = 𝒢.toSizes)
-~~~
+In this directory, [Square.WidthOneTestElements](WidthOneTestElements.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GeneratingConstants.lean](GeneratingConstants.lean#L31) at line 31
+- $( t )$
 
-~~~lean
-theorem exists_fills [HasCopies L] [Q.Crossings] (f : Q.IsFn₂ A) (c : BoundedAtBothEndsCost Θ.field H H' A) (cV : V.Countable) (a : Posn) (h : 0 < H) (p : 0 < v) (p' : 0 < v')
-~~~
+The conclusion is
+
+$$
+\mathsf{rk} \thinspace ( \mathsf{probe} \thinspace F \thinspace x \thinspace t ) = 1 - \mathsf{area} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rk_eq
+    (t) :
+    rk (probe F x t) = 1 - area x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ZerosAndPoles"]
+    m1["WidthOneTestElements"]
+    m2["MeanFarImage"]
+    m3["ZeroEstimate"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Kernels.ZerosAndPoles](../../../Square/Kernels/ZerosAndPoles.lean) · [Square.WidthOneTestElements](WidthOneTestElements.lean) · [Square.MeanFarImage](MeanFarImage.lean) · [Square.ZeroEstimate](ZeroEstimate.lean)
 
 ## Files here
 
@@ -61,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Square/Main](Main.lean) → [Sections/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

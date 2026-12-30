@@ -16,17 +16,54 @@ One exit from this directory is [BoundedFunctionsLattice](BoundedFunctionsLattic
 
 [TorsionCharacterFunctions/BoundedFunctionsLattice](BoundedFunctionsLattice.lean) → [OuterActions/Finiteness](../../FundamentalGroups/OuterActions/Finiteness.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BoundedFunctionsLattice.lean](BoundedFunctionsLattice.lean#L8) at line 8
+## Statement of `foxMatrixLiftData_rho_eq_one`
 
-~~~lean
-abbrev Kb : Type := PadicAlgCl l
-~~~
+In this directory, [TorsionCharacterFunctions.FunctionalEquation](FunctionalEquation.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InvariantQuotients.lean](InvariantQuotients.lean#L15) at line 15
+- $( D : \mathbf{N1} \thinspace l \thinspace g \thinspace G \thinspace G_{0} )$
 
-~~~lean
-structure FoxMatrixLiftData (l : ℕ) [Fact l.Prime] (g : ℕ) (G G₀ : Type) [Group G] [TopologicalSpace G] [Group G₀] [TopologicalSpace G₀] where
-~~~
+- $( \gamma : D . \mathbf{N2} )$
+
+Here $\mathbf{N1}$ denotes `FoxMatrixLiftData`, $\mathbf{N2}$ denotes `FoxRepresentationKernel`.
+
+The conclusion is
+
+$$
+D . \rho \thinspace \gamma = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem foxMatrixLiftData_rho_eq_one
+    (D : FoxMatrixLiftData l g G G₀)
+    (γ : D.FoxRepresentationKernel) :
+    D.ρ γ = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InvariantQuotients"]
+    m1["FunctionalEquation"]
+    m2["AugmentationIdeal"]
+    m3["RootOfUnityValues"]
+    m4["Defs"]
+    m5["FactorFibres"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[TorsionCharacterFunctions.InvariantQuotients](InvariantQuotients.lean) · [TorsionCharacterFunctions.FunctionalEquation](FunctionalEquation.lean) · [FrobeniusCocycles.AugmentationIdeal](../../FundamentalGroups/FrobeniusCocycles/AugmentationIdeal.lean) · [TorsionCharacterFunctions.RootOfUnityValues](RootOfUnityValues.lean) · [FrobeniusCocycles.Defs](../../FundamentalGroups/FrobeniusCocycles/Defs.lean) · [FrobeniusCocycles.FactorFibres](../../FundamentalGroups/FrobeniusCocycles/FactorFibres.lean)
 
 ## Files here
 
@@ -64,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 1 | [TorsionCharacterFunctions/BoundedFunctionsLattice](BoundedFunctionsLattice.lean) → [CyclotomicCharacter/Statements](../../GaloisRepresentations/CyclotomicCharacter/Statements.lean) |
 | ProfiniteGroups | 1 | [TorsionCharacterFunctions/Saturation](Saturation.lean) → [FilteredModuleCocycle/JointDensity](../../ProfiniteGroups/FilteredModuleCocycle/JointDensity.lean) |
 | RigidGeometry | 1 | [TorsionCharacterFunctions/PadicExponentialRadius](PadicExponentialRadius.lean) → [LimitDifferential/LevelData](../../RigidGeometry/LimitDifferential/LevelData.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [ChoiceOfPlaces](ChoiceOfPlaces.lean), imported 
 
 [ConeSystems/ChoiceOfPlaces](ChoiceOfPlaces.lean) → [Levels/SlowlyGrowingDepths](../JetModuleSystems/Levels/SlowlyGrowingDepths.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ChoiceOfPlaces.lean](ChoiceOfPlaces.lean#L60) at line 60
+## Statement of `kp_iff`
 
-~~~lean
-theorem cone_selection : ConeSelectionStatement := by
-~~~
+In this directory, [ConeSystems.Part02](Part02.lean#L91) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L129) at line 129
+- $\lbrace y \thinspace y^{\prime} : Y \rbrace$
 
-~~~lean
-theorem card_quot {l b : ℕ} (hl : 0 < l) (H : AddSubgroup (R → ZMod q)) (h : ∀ y, l ^ b • y ∈ H) :
-~~~
+- $( h : \varphi \thinspace y = \varphi \thinspace y^{\prime} )$
+
+The conclusion is
+
+$$
+\mathsf{kp} \thinspace \varphi \thinspace y = \mathsf{kp} \thinspace \varphi \thinspace y^{\prime} \leftrightarrow y = y^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem kp_iff
+    {y y' : Y}
+    (h : φ y = φ y') :
+    kp φ y = kp φ y' ↔ y = y'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["Part02"]
+    m2["Part04"]
+    m3["TwoModulesDistance"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ConeSystems.Part01](Part01.lean) · [ConeSystems.Part02](Part02.lean) · [Parts.Part04](../TranscendenceDegreeOne/Parts/Part04.lean) · [EqualityCaseToChain.TwoModulesDistance](../TranscendenceDegreeOne/Heights/EqualityCaseToChain/TwoModulesDistance.lean)
 
 ## Files here
 
@@ -104,5 +135,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | JetModuleSystems | 21 | [ConeSystems/ChoiceOfPlaces](ChoiceOfPlaces.lean) → [Levels/SlowlyGrowingDepths](../JetModuleSystems/Levels/SlowlyGrowingDepths.lean) |
 | TranscendenceDegreeOne | 7 | [ConeSystems/Part02](Part02.lean) → [Parts/Part04](../TranscendenceDegreeOne/Parts/Part04.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

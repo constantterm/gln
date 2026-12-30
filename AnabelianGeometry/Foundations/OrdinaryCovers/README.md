@@ -16,17 +16,50 @@ One exit from this directory is [KummerCover/GaussRing](KummerCover/GaussRing.le
 
 [KummerCover/GaussRing](KummerCover/GaussRing.lean) → [Prym/SpecialiseKummer](../../ReciprocityLaw/Prym/SpecialiseKummer.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [KummerCover/GaussRing.lean](KummerCover/GaussRing.lean#L15) at line 15
+## Statement of `RTorsInjNS_A_mem`
 
-~~~lean
-theorem kummer_gauss_ring_exists : GaussRingOfKummerExtension.{u} := by
-~~~
+In this subtree, [TorsionReduction.RiemannRochSpaces](TorsionReduction/RiemannRochSpaces.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KummerCover/Statements.lean](KummerCover/Statements.lean#L14) at line 14
+- $( D : B . \mathsf{HDiv} \thinspace K \thinspace F )$
 
-~~~lean
-def GaussRingOfKummerExtension : Prop :=
-~~~
+- $( h : F )$
+
+The conclusion is
+
+$$
+h \in \mathsf{LSp} \thinspace D \leftrightarrow \mathsf{InL} \thinspace D \thinspace h
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem RTorsInjNS_A_mem
+    (D : B.HDiv K F)
+    (h : F) :
+    h ∈ LSp D ↔ InL D h
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DegreeZeroClasses"]
+    m1["RiemannRochSpaces"]
+    m2["CodimensionOne"]
+    m3["LoweringAtOnePlace"]
+    m4["InfinitelyManyReductions"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[DivisorClasses.DegreeZeroClasses](../FinitenessOfRationalPoints/DivisorClasses/DegreeZeroClasses.lean) · [TorsionReduction.RiemannRochSpaces](TorsionReduction/RiemannRochSpaces.lean) · [HyperellipticRiemannRoch.CodimensionOne](../Curves/Curves/HyperellipticRiemannRoch/CodimensionOne.lean) · [TorsionReduction.LoweringAtOnePlace](TorsionReduction/LoweringAtOnePlace.lean) · [TorsionInjectivity.InfinitelyManyReductions](../Curves/TorsionInjectivity/InfinitelyManyReductions.lean)
 
 ## Subdirectories
 
@@ -66,5 +99,3 @@ def GaussRingOfKummerExtension : Prop :=
 | WildCovers | 16 | [CartierOperator/CyclicCoverNewForms](CartierOperator/CyclicCoverNewForms.lean) → [FunctionFields/PlacesAndForms](../WildCovers/FunctionFields/PlacesAndForms.lean) |
 | FundamentalGroups | 4 | [Residues/RiemannRochForForms](Residues/RiemannRochForForms.lean) → [CofinalLayers/TowerHypotheses](../FundamentalGroups/CofinalLayers/TowerHypotheses.lean) |
 | ReciprocityLaw | 4 | [KummerCover/GaussRing](KummerCover/GaussRing.lean) → [Prym/SpecialiseKummer](../../ReciprocityLaw/Prym/SpecialiseKummer.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,44 @@ One exit from this directory is [Defs](Defs.lean), imported by [Algebraic/UpperB
 
 [Length/Defs](Defs.lean) → [UpperBound/ShortTestFunctions](../../Algebraic/UpperBound/ShortTestFunctions.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L154) at line 154
+## Statement of `length_nonneg`
 
-~~~lean
-theorem exists_fix {n : Type} [Fintype n] (s : Finset (n → Cl)) (h : ∀ v ∈ s, ∀ u, v u ∈ 𝕜) :
-~~~
+In this directory, [Length.Main](Main.lean#L14) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L73) at line 73
+The conclusion is
 
-~~~lean
-theorem length_le_add {b' : Tests α κ' ι} (hb : Over 𝕜 b) (hb' : Over 𝕜 b') (l : AtMost b C) (n : 0 ≤ M + C)
-~~~
+$$
+0 \le \mathsf{length} \thinspace Y \thinspace M \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem length_nonneg :
+    0 ≤ length Y M b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Main"]
+    m2["RescaledBoxes"]
+    m3["Approximation"]
+    m4["SplitInjection"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Length.Defs](Defs.lean) · [Length.Main](Main.lean) · [NearbyPoints.RescaledBoxes](../NearbyPoints/RescaledBoxes.lean) · [LowerBound.Approximation](../../Algebraic/LowerBound/Approximation.lean) · [ThinJets.SplitInjection](../../Algebraic/ThinJets/SplitInjection.lean)
 
 ## Files here
 
@@ -59,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MeanValue | 1 | [Length/Main](Main.lean) → [MeanValue/LemniscateBound](../MeanValue/LemniscateBound.lean) |
 | NearbyPoints | 1 | [Length/Main](Main.lean) → [NearbyPoints/RescaledBoxes](../NearbyPoints/RescaledBoxes.lean) |
 | PointTests.lean | 1 | [Length/Main](Main.lean) → [ManySolutions/PointTests](../PointTests.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,58 @@ One exit from this directory is [Descent](Descent.lean), imported by [LinearMeth
 
 [BoundaryRing/Descent](Descent.lean) → [FamilySlices/SliceRepresentation](../../FamilySlices/SliceRepresentation.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Descent.lean](Descent.lean#L143) at line 143
+## Statement of `PreRep.exists_descends`
 
-~~~lean
-theorem PreRep.exists_descends (M : PreRep X) {θ : Bool → Sys D X.Λ} (h : Laws θ) (ht : ∀ b, M.HasTiesAtWidePoints (θ b)) :
-~~~
+In this directory, [BoundaryRing.Descent](Descent.lean#L143) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Expansion.lean](Expansion.lean#L11) at line 11
+- $( M : \mathsf{PreRep} \thinspace X )$
 
-~~~lean
-theorem IsWide.exists_expand [IsDomain Λ] [CharZero Λ] {k₀ k : Type} [Field k₀] [Field k] {x : 𝔸 D.B Λ S →+* k₀} {γ}
-~~~
+- $\lbrace \theta : \mathsf{Bool} \to \mathsf{Sys} \thinspace D \thinspace X . \Lambda \rbrace$
+
+- $( h : \mathsf{Laws} \thinspace \theta )$
+
+- $( \mathsf{ht} : \forall b , M . \mathbf{N1} \thinspace ( \theta \thinspace b ) )$
+
+Here $\mathbf{N1}$ denotes `HasTiesAtWidePoints`.
+
+The conclusion is
+
+$$
+\exists \rho , M . \mathsf{Descends} \thinspace \theta \thinspace \rho
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem PreRep.exists_descends
+    (M : PreRep X)
+    {θ : Bool → Sys D X.Λ}
+    (h : Laws θ)
+    (ht : ∀ b, M.HasTiesAtWidePoints (θ b)) :
+    ∃ ρ, M.Descends θ ρ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DescentAlgebra"]
+    m1["Descent"]
+    m2["Gluing"]
+    m3["Irreducibility"]
+    m4["SliceRepresentation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[BoundaryRing.DescentAlgebra](DescentAlgebra.lean) · [BoundaryRing.Descent](Descent.lean) · [HeckeFamily.Gluing](../../../FittingIdeals/HeckeFamily/Gluing.lean) · [GaloisForms.Irreducibility](../GaloisForms/Irreducibility.lean) · [FamilySlices.SliceRepresentation](../../FamilySlices/SliceRepresentation.lean)
 
 ## Files here
 
@@ -61,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Deformation.lean | 1 | [BoundaryRing/Expansion](Expansion.lean) → [GaloisRepresentations/Deformation](../Deformation.lean) |
 | FamilySlices | 1 | [BoundaryRing/Descent](Descent.lean) → [FamilySlices/SliceRepresentation](../../FamilySlices/SliceRepresentation.lean) |
 | SelmerLift | 1 | [BoundaryRing/BanachLimit](BanachLimit.lean) → [SelmerLift/Construction](../SelmerLift/Construction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

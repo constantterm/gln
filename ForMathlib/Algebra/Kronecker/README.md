@@ -16,11 +16,49 @@ One exit from this directory is [Theorems](Theorems.lean), imported by [Represen
 
 [Kronecker/Theorems](Theorems.lean) → [Reductivity/Defs](../../RepresentationTheory/Reductivity/Defs.lean) → … 9 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Theorems.lean](Theorems.lean#L30) at line 30
+## Statement of `translate_one`
 
-~~~lean
-theorem piKronecker_conjTranspose [StarRing R] (A : ∀ i, Matrix (m i) (n i) R) :
-~~~
+In a related module on the import path, [Proof.Defs](../../RepresentationTheory/Reductivity/Proof/Defs.lean#L82) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( f : \mathsf{coeffAlgebra} \thinspace \pi )$
+
+The conclusion is
+
+$$
+\mathsf{translate} \thinspace \pi \thinspace 1 \thinspace 1 \thinspace f = f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem translate_one
+    (f : coeffAlgebra π) :
+    translate π 1 1 f = f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Reductivity.Defs"]
+    m1["Proof.Defs"]
+    m2["Theorems"]
+    m3["Kronecker.Defs"]
+    m4["Coefficients"]
+    m5["Complements"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m2
+    m1 --> m4
+    m5 --> m0
+```
+
+[Reductivity.Defs](../../RepresentationTheory/Reductivity/Defs.lean) · [Proof.Defs](../../RepresentationTheory/Reductivity/Proof/Defs.lean) · [Kronecker.Theorems](Theorems.lean) · [Kronecker.Defs](Defs.lean) · [Proof.Coefficients](../../RepresentationTheory/Reductivity/Proof/Coefficients.lean) · [ForMathlib.Complements](../../Complements.lean)
 
 ## Subdirectories
 
@@ -44,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RepresentationTheory | 1 | [Kronecker/Theorems](Theorems.lean) → [Reductivity/Defs](../../RepresentationTheory/Reductivity/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

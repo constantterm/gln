@@ -16,17 +16,50 @@ One exit from this directory is [HalfCanonicalDivisor](HalfCanonicalDivisor.lean
 
 [LinearEquivalence/HalfCanonicalDivisor](HalfCanonicalDivisor.lean) → [CartierOperator/KernelAndOrders](../CartierOperator/KernelAndOrders.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HalfCanonicalDivisor.lean](HalfCanonicalDivisor.lean#L118) at line 118
+## Statement of `LSp_add_eq_bot_iff_of_mem_prin`
 
-~~~lean
-theorem exists_exact_differential_even_divisor (hF : IsFunField k F) :
-~~~
+In this directory, [LinearEquivalence.RiemannRochSpaces](RiemannRochSpaces.lean#L67) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RiemannRochSpaces.lean](RiemannRochSpaces.lean#L99) at line 99
+- $\lbrace A \thinspace Y : \mathsf{HDiv} \thinspace k \thinspace F \rbrace$
 
-~~~lean
-theorem riemannRochSpace_add_eq_bot_iff_sub {BB : HDiv k F} (hc : IsHalfCanonicalDivisor BB) {v : HDiv k F} (hv : v.deg = 0) :
-~~~
+- $( \mathsf{hY} : Y \in \mathsf{Prin} \thinspace k \thinspace F )$
+
+The conclusion is
+
+$$
+\mathsf{LSp} \thinspace ( A + Y ) = \bot \leftrightarrow \mathsf{LSp} \thinspace A = \bot
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem LSp_add_eq_bot_iff_of_mem_prin
+    {A Y : HDiv k F}
+    (hY : Y ∈ Prin k F) :
+    LSp (A + Y) = ⊥ ↔ LSp A = ⊥
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["RiemannRochSpaces"]
+    m2["HalfCanonicalDivisor"]
+    m3["OrdinarityCriterion"]
+    m4["GenericRepresentative"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[LinearEquivalence.Defs](Defs.lean) · [LinearEquivalence.RiemannRochSpaces](RiemannRochSpaces.lean) · [LinearEquivalence.HalfCanonicalDivisor](HalfCanonicalDivisor.lean) · [LinearEquivalence.OrdinarityCriterion](OrdinarityCriterion.lean) · [ClassRepresentatives.GenericRepresentative](../ClassRepresentatives/GenericRepresentative.lean)
 
 ## Files here
 
@@ -80,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CyclicCovers | 3 | [LinearEquivalence/Degree](Degree.lean) → [CyclicCovers/GenusBoundAbove](../CyclicCovers/GenusBoundAbove.lean) |
 | DivisorNormalForm | 3 | [LinearEquivalence/Defs](Defs.lean) → [DivisorNormalForm/Basic](../DivisorNormalForm/Basic.lean) |
 | DualCohomology | 3 | [LinearEquivalence/Degree](Degree.lean) → [DualCohomology/RiemannRochSpaces](../DualCohomology/RiemannRochSpaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

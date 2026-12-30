@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [ClosedGroupsModu
 
 [LeafConnection/Main](Main.lean) → [LeafSplitting/Main](../ClosedGroupsModuloCusps/LeafSplitting/Main.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L22) at line 22
+## Statement of `c1_add`
 
-~~~lean
-theorem thickLeafTheorem_holds : AbsoluteGrothendieck.T0.ThickLeafTheorem p := picardReductionImplication_holds₄ p (AbsoluteGrothendieck.DifferentialModuleFamily.productGroupConnectionSplitting_holds p)
-~~~
+In this subtree, [LineCoordinates.ExponentialSums](LineCoordinates/ExponentialSums.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CoordinateNorm/Scaling.lean](CoordinateNorm/Scaling.lean#L73) at line 73
+- $( \mathsf{hL} : \mathsf{Lin} \thinspace \mathsf{io} \thinspace \beta )$
 
-~~~lean
-theorem nu_sc (hL : Lin io β) (hG : Gen β r) (k : ℕ) (hG' : Gen β (pr p k r)) :
-~~~
+The conclusion is
+
+$$
+\forall i \thinspace a \thinspace b , \beta \thinspace i \thinspace ( a + b ) = \beta \thinspace i \thinspace a + \beta \thinspace i \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem c1_add
+    (hL : Lin io β) :
+    ∀ i a b, β i (a + b) = β i a + β i b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OneVariableSeries"]
+    m1["ExponentialSums"]
+    m2["GenericRadii"]
+    m3["LogarithmDiscs"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[LineCoordinates.OneVariableSeries](LineCoordinates/OneVariableSeries.lean) · [LineCoordinates.ExponentialSums](LineCoordinates/ExponentialSums.lean) · [Assembly.GenericRadii](Assembly/GenericRadii.lean) · [LineCoordinates.LogarithmDiscs](LineCoordinates/LogarithmDiscs.lean)
 
 ## Subdirectories
 
@@ -90,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DifferentialModules | 1 | [LeafConnection/FormalGroupConnection](FormalGroupConnection.lean) → [DifferentialModules/FamilyOfPoints](../DifferentialModules/FamilyOfPoints.lean) |
 | DiscClasses | 1 | [LeafConnection/Main](Main.lean) → [DiscClasses/Deformation](../DiscClasses/Deformation.lean) |
 | ThickLeaves | 1 | [LeafConnection/Main](Main.lean) → [ThickLeaves/Main](../ThickLeaves/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

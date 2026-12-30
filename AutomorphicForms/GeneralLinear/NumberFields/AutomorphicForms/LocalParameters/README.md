@@ -16,17 +16,51 @@ One exit from this directory is [InducedCharacterMeans](InducedCharacterMeans.le
 
 [LocalParameters/InducedCharacterMeans](InducedCharacterMeans.lean) → [Cuspidality/CharactersAndSystems](../Cuspidality/CharactersAndSystems.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [InducedCharacterMeans.lean](InducedCharacterMeans.lean#L63) at line 63
+## Statement of `at_iff`
 
-~~~lean
-theorem s_rules : St_rules := fun M K _ _ =>
-~~~
+In this directory, [LocalParameters.CharacterRestriction](CharacterRestriction.lean#L65) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InertiaGroupMean.lean](InertiaGroupMean.lean#L56) at line 56
+- $( h : M . \mathbf{N1} \thinspace x \thinspace t )$
 
-~~~lean
-theorem isChar {M : Model} (L : M.LocRules K p) (t : K →+* PadicAlgCl p) {φ : M.H K → ℂ} {d : ℕ} (h : IsChar d φ) : IsChar d fun g : CompletionLanglandsSubgroup t => M.loc t φ g := by
-~~~
+Here $\mathbf{N1}$ denotes `DefinesPadicEmbedding`.
+
+The conclusion is
+
+$$
+M . \mathbf{N1} \thinspace y \thinspace t \leftrightarrow x^{-1} \cdot y \in M . H \thinspace K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem at_iff
+    (h : M.DefinesPadicEmbedding x t) :
+    M.DefinesPadicEmbedding y t ↔ x⁻¹ * y ∈ M.H K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StepStatements"]
+    m1["CharacterRestriction"]
+    m2["SlicesOverNumberField"]
+    m3["InducedCharacterMeans"]
+    m4["RestrictionOf<br/>ScalarsLifts"]
+    m5["UnramifiedCriterion"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalParameters.StepStatements](StepStatements.lean) · [LocalParameters.CharacterRestriction](CharacterRestriction.lean) · [CompactGroupLifts.SlicesOverNumberField](../CompactGroupLifts/SlicesOverNumberField.lean) · [LocalParameters.InducedCharacterMeans](InducedCharacterMeans.lean) · [LocalParameters.RestrictionOfScalarsLifts](RestrictionOfScalarsLifts.lean) · [LocalParameters.UnramifiedCriterion](UnramifiedCriterion.lean)
 
 ## Files here
 
@@ -79,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AsaiLifts | 7 | [LocalParameters/CharacterRestriction](CharacterRestriction.lean) → [AsaiLifts/LGroup](../AsaiLifts/LGroup.lean) |
 | PadicGroups | 6 | [LocalParameters/InertiaGroupMean](InertiaGroupMean.lean) → [LocalLanglandsBijection/DegreeAndFrobenius](../../PadicGroups/LocalLanglandsBijection/DegreeAndFrobenius.lean) |
 | GaloisRepresentations | 3 | [LocalParameters/InducedCharacterMeans](InducedCharacterMeans.lean) → [LanglandsGroupLocalParameters/ChebotarevModel](../../GaloisRepresentations/LanglandsGroupLocalParameters/ChebotarevModel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

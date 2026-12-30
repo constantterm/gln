@@ -16,17 +16,46 @@ One exit from this directory is [FirstStep](FirstStep.lean), imported by [Genera
 
 [AlgebraicRelations/FirstStep](FirstStep.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FirstStep.lean](FirstStep.lean#L12) at line 12
+## Statement of `main`
 
-~~~lean
-theorem main : InducedSpaceStability → PartitionOfUnityLeibnizRule → St_left → ExponentListShiftRules → JacquetIntegralRecursion := by
-~~~
+In this directory, [AlgebraicRelations.OperatorRelation](OperatorRelation.lean#L111) gives the following theorem. Section variables and instances remain in scope.
 
-From [OperatorRelation.lean](OperatorRelation.lean#L111) at line 111
+Here $\mathbf{N1}$ denotes `InducedSpaceStability`, $\mathbf{N2}$ denotes `PartitionOfUnityLeibnizRule`, $\mathbf{N3}$ denotes `JacquetIntegralRecursion`, $\mathbf{N4}$ denotes `ExponentListShiftRules`, $\mathbf{N5}$ denotes `St_alg`.
 
-~~~lean
-theorem main : InducedSpaceStability → PartitionOfUnityLeibnizRule → JacquetIntegralRecursion → ExponentListShiftRules → St_alg := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \to \mathbf{N2} \to \mathbf{N3} \to \mathbf{N4} \to \mathbf{N5}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem main :
+    InducedSpaceStability → PartitionOfUnityLeibnizRule → JacquetIntegralRecursion → ExponentListShiftRules → St_alg
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExponentLoweringOperator"]
+    m1["OperatorRelation"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m4["FirstStep"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[JacquetFunctionals.ExponentLoweringOperator](../../../JacquetFunctionals/ExponentLoweringOperator.lean) · [AlgebraicRelations.OperatorRelation](OperatorRelation.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean) · [AlgebraicRelations.FirstStep](FirstStep.lean)
 
 ## Files here
 
@@ -52,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 2 | [AlgebraicRelations/FirstStep](FirstStep.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

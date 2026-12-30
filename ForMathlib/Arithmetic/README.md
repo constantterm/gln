@@ -16,17 +16,60 @@ One exit from this directory is [DivisorBound](DivisorBound.lean), imported by [
 
 [Arithmetic/DivisorBound](DivisorBound.lean) → [SerreUniformity/Uniformity](../../GaussianModel/AbcAndZeta/Corollaries/SerreUniformity/Uniformity.lean) → … 5 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [DivisorBound.lean](DivisorBound.lean#L46) at line 46
+## Statement of `GrowthScale.mul_div_le`
 
-~~~lean
-theorem GrowthScale.le_of_forall_card_divisors_le_imp_le {τ : GrowthScale} {s a N : ℕ}
-~~~
+In this directory, [Arithmetic.ExceptionalPrimes](ExceptionalPrimes.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExceptionalPrimes.lean](ExceptionalPrimes.lean#L47) at line 47
+- $( \sigma : \mathsf{GrowthScale} )$
 
-~~~lean
-theorem «forall» {ι : Type*} [Fintype ι] {B : ι → ℝ} {P : ι → ℕ → Prop}
-~~~
+- $\lbrace a \thinspace b : \mathbb{N} \rbrace$
+
+- $\lbrace x \thinspace H : \mathbb{R} \rbrace$
+
+- $( \mathsf{nonneg} : 0 \le H )$
+
+- $( \mathsf{hx} : x \le \sigma \thinspace a )$
+
+- $( \mathsf{lt} : a \lt b )$
+
+The conclusion is
+
+$$
+x \cdot ( H / \sigma \thinspace b ) \le H / \sigma \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem GrowthScale.mul_div_le
+    (σ : GrowthScale)
+    {a b : ℕ}
+    {x H : ℝ}
+    (nonneg : 0 ≤ H)
+    (hx : x ≤ σ a)
+    (lt : a < b) :
+    x * (H / σ b) ≤ H / σ a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Scale"]
+    m1["ExceptionalPrimes"]
+    m2["Counting"]
+    m3["AbsoluteValue"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Growth.Scale](../Growth/Scale.lean) · [Arithmetic.ExceptionalPrimes](ExceptionalPrimes.lean) · [Prime.Counting](../NumberField/Prime/Counting.lean) · [Place.AbsoluteValue](../NumberField/Place/AbsoluteValue.lean)
 
 ## Files here
 
@@ -56,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NumberField | 2 | [Arithmetic/ExceptionalPrimes](ExceptionalPrimes.lean) → [Place/AbsoluteValue](../NumberField/Place/AbsoluteValue.lean) |
 | Combinatorics | 1 | [Arithmetic/DivisorBound](DivisorBound.lean) → [Combinatorics/SymmDiffClosed](../Combinatorics/SymmDiffClosed.lean) |
 | GaussianModel | 1 | [Arithmetic/DivisorBound](DivisorBound.lean) → [SerreUniformity/Uniformity](../../GaussianModel/AbcAndZeta/Corollaries/SerreUniformity/Uniformity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

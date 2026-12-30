@@ -16,17 +16,50 @@ One exit from this directory is [DivisibleVectors](DivisibleVectors.lean), impor
 
 [Derivations/DivisibleVectors](DivisibleVectors.lean) → [Excellence/FrameExistence](../Excellence/FrameExistence.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DivisibleVectors.lean](DivisibleVectors.lean#L75) at line 75
+## Statement of `fst_mkD`
 
-~~~lean
-theorem r15_2a_holds : ExcellentCoverEtaleStep := by
-~~~
+In this directory, [Derivations.EtaleExtension](EtaleExtension.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Frames.lean](Frames.lean#L85) at line 85
+- $\lbrace A : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem ArtinGalois.ReciprocityTheoremAssembly.frameEx_holds : ArtinGalois.ReciprocityTheoremAssembly.FrameEx := by
-~~~
+- $( a \thinspace b : A )$
+
+The conclusion is
+
+$$
+( \mathsf{mkD} \thinspace a \thinspace b ) . \mathsf{fst} = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fst_mkD
+    {A : Type}
+    (a b : A) :
+    (mkD a b).fst = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["EtaleExtension"]
+    m2["DivisibleVectors"]
+    m3["FrameExistence"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [Derivations.EtaleExtension](EtaleExtension.lean) · [Derivations.DivisibleVectors](DivisibleVectors.lean) · [Excellence.FrameExistence](../Excellence/FrameExistence.lean) · [Conditional.Main](../../../../Reciprocity/FontaineMazur/Automorphy/Conditional/Main.lean)
 
 ## Files here
 
@@ -63,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 2 | [Derivations/AlgebraicTower](AlgebraicTower.lean) → [CyclicExtension/CompletionFunctoriality](../../GaloisRepresentations/CyclicExtension/CompletionFunctoriality.lean) |
 | Families | 1 | [Derivations/ExtensionToCompletion](ExtensionToCompletion.lean) → [CyclicDescent/GammaCoordinates](../../Families/CyclicDescent/GammaCoordinates.lean) |
 | PowerSeries | 1 | [Derivations/LinearIndependence](LinearIndependence.lean) → [PowerSeries/PartialDerivatives](../PowerSeries/PartialDerivatives.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

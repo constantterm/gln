@@ -16,17 +16,56 @@ One exit from this directory is [Unramified](Unramified.lean), imported by [Asse
 
 [UnramifiedCharacters/Unramified](Unramified.lean) → [InductionBaseChange/Main](../../Assembly/InductionBaseChange/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Unramified.lean](Unramified.lean#L9) at line 9
+## Statement of `mat_one`
 
-~~~lean
-theorem ArtinGalois.CharacterMultiplicity.xiUnr_holds : ArtinGalois.CharacterMultiplicity.XiUnr := by
-~~~
+In this directory, [UnramifiedCharacters.RamificationTower](RamificationTower.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Extension.lean](Extension.lean#L27) at line 27
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem ArtinGalois.CharacterMultiplicity.xiExtN_holds : ArtinGalois.CharacterMultiplicity.XiExtN := by
-~~~
+- $( h : n = 1 )$
+
+- $( A : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace \mathbb{C} )$
+
+- $( \mathsf{hA} : A . \mathsf{det} = 1 )$
+
+The conclusion is
+
+$$
+A = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mat_one
+    {n : ℕ}
+    (h : n = 1)
+    (A : Matrix (Fin n) (Fin n) ℂ)
+    (hA : A.det = 1) :
+    A = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TrivialOnNorms"]
+    m1["RamificationTower"]
+    m2["Extensions"]
+    m3["LocalDegreeAndNorms"]
+    m4["Unramified"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[UnramifiedCharacters.TrivialOnNorms](TrivialOnNorms.lean) · [UnramifiedCharacters.RamificationTower](RamificationTower.lean) · [Completions.Extensions](../../../../Functoriality/SmallRank/LocalFields/Completions/Extensions.lean) · [Completions.LocalDegreeAndNorms](../../../../Functoriality/SmallRank/LocalFields/Completions/LocalDegreeAndNorms.lean) · [UnramifiedCharacters.Unramified](Unramified.lean)
 
 ## Files here
 
@@ -62,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 2 | [UnramifiedCharacters/Unramified](Unramified.lean) → [InductionBaseChange/Main](../../Assembly/InductionBaseChange/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

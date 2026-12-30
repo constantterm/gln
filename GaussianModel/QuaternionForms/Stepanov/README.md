@@ -16,17 +16,47 @@ One exit from this directory is [Results](Results.lean), imported by [Quaternion
 
 [Stepanov/Results](Results.lean) → [WeilGroup/Main](../WeilGroup/Main.lean) → … 11 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L61) at line 61
+## Statement of `mem_ker`
 
-~~~lean
-theorem stepanov_subquotient (n : 10 ^ 4 ≤ N) (h : Finite G → 3 * N / 2 < Nat.card G) : ∃ ε > 0,
-~~~
+In this directory, [Stepanov.Jets](Jets.lean#L70) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Bezout.lean](Bezout.lean#L228) at line 228
+- $( d : x . \mathsf{depth} \ne 0 )$
 
-~~~lean
-theorem Params.not_sudden {θ : D} {ϱ b ν : ℝ} (p : Params (expo θ) ϱ b ν ℓ) (c : ∀ σ ∈ inertia D, Commute θ σ) : ¬Sudden Δ r (b ^ 4 * ν / 4 * ν ^ 2 / 100) := fun H => by
-~~~
+The conclusion is
+
+$$
+e . \mathsf{series} \thinspace ( \mathsf{poly} \thinspace \Delta ) \cdot C \thinspace r \in \Delta . \mathsf{ker} \thinspace P \thinspace x \leftrightarrow x \thinspace ( \mathsf{jet} \thinspace \Delta \thinspace P ) \cdot r = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_ker
+    (d : x.depth ≠ 0) :
+    e.series (poly Δ) * C r ∈ Δ.ker P x ↔ x (jet Δ P) * r = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Theorems"]
+    m1["Jets"]
+    m2["Vandermonde"]
+    m3["Places"]
+    m4["BoundedPolynomials"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[GreenMeasure.Theorems](../Disc/GreenMeasure/Theorems.lean) · [Stepanov.Jets](Jets.lean) · [Stepanov.Vandermonde](Vandermonde.lean) · [QuotientsAndSubgroups.Places](../Position/QuotientsAndSubgroups/Places.lean) · [Stepanov.BoundedPolynomials](BoundedPolynomials.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | WeilGroup | 1 | [Stepanov/Results](Results.lean) → [WeilGroup/Main](../WeilGroup/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

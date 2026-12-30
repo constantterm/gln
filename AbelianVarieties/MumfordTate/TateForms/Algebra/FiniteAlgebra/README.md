@@ -16,17 +16,52 @@ One exit from this directory is [BaseChange](BaseChange.lean), imported by [Fami
 
 [FiniteAlgebra/BaseChange](BaseChange.lean) → [Lift/IntegralCoordinates](../../../../PadicPeriodBound/TranscendenceDegreeOne/Families/Lift/IntegralCoordinates.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BaseChange.lean](BaseChange.lean#L97) at line 97
+## Statement of `mem_unitalSpan_of_mem_frobeniusImage`
 
-~~~lean
-theorem FAlg.of_map (i : Function.Injective f) (h : FAlg fun i => (a i).map f) : FAlg a where
-~~~
+In this directory, [FiniteAlgebra.IdempotentNakayama](IdempotentNakayama.lean#L147) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MatrixRepresentation.lean](MatrixRepresentation.lean#L152) at line 152
+- $\lbrace y : \mathsf{Matrix} \thinspace \beta \thinspace \beta \thinspace \Lambda \rbrace$
 
-~~~lean
-theorem gridPointOffZeros_holds : GridPointOffZeros := by
-~~~
+- $( \mathsf{hy} : y \in \mathbf{N1} \thinspace a \thinspace \mathsf{hq} \thinspace \mathsf{ha} \thinspace N )$
+
+Here $\mathbf{N1}$ denotes `MatrixSubalgebraCharP`, $\mathbf{N2}$ denotes `MatrixSubmoduleZero`.
+
+The conclusion is
+
+$$
+y \in \mathbf{N2} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_unitalSpan_of_mem_frobeniusImage
+    {y : Matrix β β Λ}
+    (hy : y ∈ MatrixSubalgebraCharP a hq ha N) :
+    y ∈ MatrixSubmoduleZero a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["IdempotentNakayama"]
+    m2["IdempotentSpan"]
+    m3["MatrixRepresentation"]
+    m4["Idempotent"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[FiniteAlgebra.Defs](Defs.lean) · [FiniteAlgebra.IdempotentNakayama](IdempotentNakayama.lean) · [FiniteAlgebra.IdempotentSpan](IdempotentSpan.lean) · [FiniteAlgebra.MatrixRepresentation](MatrixRepresentation.lean) · [FiniteAlgebra.Idempotent](Idempotent.lean)
 
 ## Files here
 
@@ -50,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PadicPeriodBound | 6 | [FiniteAlgebra/BaseChange](BaseChange.lean) → [Lift/IntegralCoordinates](../../../../PadicPeriodBound/TranscendenceDegreeOne/Families/Lift/IntegralCoordinates.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

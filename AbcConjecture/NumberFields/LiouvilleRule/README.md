@@ -16,17 +16,47 @@ One exit from this directory is [Model](Model.lean), imported by [NumberFields/R
 
 [LiouvilleRule/Model](Model.lean) → [RelativeDiscriminant/Calculus](../RelativeDiscriminant/Calculus.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Model.lean](Model.lean#L13) at line 13
+## Statement of `res_zero`
 
-~~~lean
-theorem machine_of_parts_model (hD : LengthDimensionComparison WittJets.ExactX) (hW : TowerLimitOfExactSystems WittJets.ExactX)
-~~~
+In this directory, [LiouvilleRule.LengthApproximation](LengthApproximation.lean#L131) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrameBasic.lean](FrameBasic.lean#L128) at line 128
+- $( i \thinspace m : \mathbb{N} )$
 
-~~~lean
-theorem small_mul {R : Regime} {X : IntVariableSeq} (h : R.HasSize X R.LogScaleSq) {u : IntegerSeq} (hu : R.Exp u)
-~~~
+The conclusion is
+
+$$
+\mathsf{residues} \thinspace i \thinspace m \thinspace ( 0 : \iota \to \mathsf{IntegerSeq} ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem res_zero
+    (i m : ℕ) :
+    residues i m (0 : ι → IntegerSeq) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["LengthApproximation"]
+    m2["LiouvilleRule.Main"]
+    m3["NumberFields.Main"]
+    m4["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[LiouvilleRule.Statements](Statements.lean) · [LiouvilleRule.LengthApproximation](LengthApproximation.lean) · [LiouvilleRule.Main](Main.lean) · [NumberFields.Main](../Main.lean) · [LiouvilleRule.Assembly](Assembly.lean)
 
 ## Files here
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 1 | [LiouvilleRule/Main](Main.lean) → [NumberFields/Main](../Main.lean) |
 | Plan | 1 | [LiouvilleRule/Defs](Defs.lean) → [Plan/Part01](../Plan/Part01.lean) |
 | RelativeDiscriminant | 1 | [LiouvilleRule/Model](Model.lean) → [RelativeDiscriminant/Calculus](../RelativeDiscriminant/Calculus.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

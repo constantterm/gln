@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [AllDegrees/Binar
 
 [PointElements/Main](Main.lean) → [BinaryForms/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L28) at line 28
+## Statement of `place_sub_mul_le`
 
-~~~lean
-theorem formDataExists (hBE : BalancedElement) (hSR : SmallRemainder) : FormDataExists :=
-~~~
+In this directory, [PointElements.SmallBezout](SmallBezout.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SmallBezout.lean](SmallBezout.lean#L61) at line 61
+- $( w : \mathsf{InfinitePlace} \thinspace F )$
 
-~~~lean
-theorem smallBezout (hB : BalancedElement) (hR : SmallRemainder) (hC : CoverFacts) : SmallBezout := by
-~~~
+- $( a \thinspace b \thinspace c : F )$
+
+The conclusion is
+
+$$
+w \thinspace ( a - b \cdot c ) \le w \thinspace a + w \thinspace b \cdot w \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem place_sub_mul_le
+    (w : InfinitePlace F)
+    (a b c : F) :
+    w (a - b * c) ≤ w a + w b * w c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["SmallBezout"]
+    m2["PointElements.Main"]
+    m3["BinaryForms.Main"]
+    m4["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[PointElements.Statement](Statement.lean) · [PointElements.SmallBezout](SmallBezout.lean) · [PointElements.Main](Main.lean) · [BinaryForms.Main](../Main.lean) · [PointElements.Assembly](Assembly.lean)
 
 ## Files here
 
@@ -66,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [PointElements/Main](Main.lean) → [BinaryForms/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

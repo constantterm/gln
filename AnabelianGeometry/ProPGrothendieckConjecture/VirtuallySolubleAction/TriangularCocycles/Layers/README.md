@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [VirtuallySoluble
 
 [Layers/Main](Main.lean) → [TriangularCocycles/Main](../Main.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `lb_c1`
 
-~~~lean
-theorem lb_of (H : SectionsFoxVectorsFibres ∧ PrimitivesFromValuesAndPairing ∧ SaturatedFamilies₂ ∧ DeepGroupProperties ∧ BoundedFunctionRingProperties ∧ SpansStabiliseUniformly ∧ CommonConstituentsAreR…
-~~~
+In this directory, [Layers.TrivialOnHomology](TrivialOnHomology.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DeepGroup.lean](DeepGroup.lean#L38) at line 38
+- $( \psi : \mathsf{Pt} \thinspace p \thinspace V )$
 
-~~~lean
-theorem covering_of_deep_layers {m s : ℕ} (S : lb_S G U₀ Y X m s) {V O : Subgroup Q} {d : ℕ} (lV : V ≤ U₀) (oV : IsOpen (V : Set Q)) (a : HasFamiliesOnPowers p V) (D : lb_D G Y X V O d) {ψ : Pt p V} (hψ…
-~~~
+- $( x \thinspace y : V )$
+
+The conclusion is
+
+$$
+\psi \thinspace ( x \cdot y \cdot x^{-1} \cdot y^{-1} ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lb_c1
+    (ψ : Pt p V)
+    (x y : V) :
+    ψ (x * y * x⁻¹ * y⁻¹) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AbelianStep"]
+    m1["TrivialOnHomology"]
+    m2["Part07"]
+    m3["Slices"]
+    m4["DeepGroup"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Pairs.AbelianStep](../../BoundedFunctions/Pairs/AbelianStep.lean) · [Layers.TrivialOnHomology](TrivialOnHomology.lean) · [Lemmas.Part07](../Lemmas/Part07.lean) · [Statements.Slices](../../Statements/Slices.lean) · [Layers.DeepGroup](DeepGroup.lean)
 
 ## Files here
 
@@ -56,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | InfiniteGeometricImage | 2 | [Layers/DeepGroup](DeepGroup.lean) → [Steps/Part01](../../../InfiniteGeometricImage/CommutatorCocycles/Steps/Part01.lean) |
 | Main.lean | 1 | [Layers/Main](Main.lean) → [TriangularCocycles/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

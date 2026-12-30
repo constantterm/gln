@@ -16,11 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Sides/Rectangles
 
 [GeneratingCut/Main](Main.lean) → [Rectangles/MultiplicityCuts](../MultiplicityCuts.lean) → … 12 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `toMap_eq_sysOver`
 
-~~~lean
-theorem exists_ruler (i : Fin 2) (t0 : 0 < t) (e : 0 < ε) : ∀ᶠ a in atTop, ∀ᶠ p in late, ∃ X M, (S.surf.map f).Fixed X ∧ Q.IsLattice Q.w X M ∧
-~~~
+In a related module on the import path, [AuxiliarySystems.Basic](../../AuxiliarySystems/Basic.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( T : \mathsf{Sys} \thinspace \Omega )$
+
+The conclusion is
+
+$$
+( S . \mathsf{toMap} \thinspace f ) . \mathsf{sys} \thinspace T = \mathsf{sysOver} \thinspace S \thinspace f \thinspace T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem toMap_eq_sysOver
+    (T : Sys Ω) :
+    (S.toMap f).sys T = sysOver S f T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AuxiliarySystems.Basic"]
+    m1["Main"]
+    m2["Twist"]
+    m3["Cuts.Basic"]
+    m4["MultiplicityCuts"]
+    m5["Family"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[AuxiliarySystems.Basic](../../AuxiliarySystems/Basic.lean) · [GeneratingCut.Main](Main.lean) · [Ruled.Twist](../../../../Points/Ruled/Twist.lean) · [Cuts.Basic](../../../../Foundations/Cuts/Basic.lean) · [Rectangles.MultiplicityCuts](../MultiplicityCuts.lean) · [ClassCalculus.Family](../../../../BaseChange/ClassCalculus/Family.lean)
 
 ## Files here
 
@@ -47,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MultiplicityCuts.lean | 1 | [GeneratingCut/Main](Main.lean) → [Rectangles/MultiplicityCuts](../MultiplicityCuts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

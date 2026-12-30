@@ -16,17 +16,50 @@ One exit from this directory is [Part02](Part02.lean), imported by [Part26/Main/
 
 [AuxiliaryLemmas/Part02](Part02.lean) → [Main/Part02](../../Main/Part02.lean) → … 5 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Part02.lean](Part02.lean#L130) at line 130
+## Statement of `u1_inv`
 
-~~~lean
-theorem sizesAndRootsOfUnity_of_inertiaProPTameLayersGood (tg : InertiaProPTameLayersGood) (pp : T1.G.PP) : SizesAndRootsOfUnity := by
-~~~
+In this directory, [AuxiliaryLemmas.Part04](Part04.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part03.lean](Part03.lean#L29) at line 29
+- $( h : v \thinspace ( x - y ) \lt 1 )$
 
-~~~lean
-theorem u1_of (_ : B.ST) (sm : H.InertiaFieldSmooth) (dd : GoodReductionTowerFrames.DD) (xa : GoodReductionTowerFrames.FrameAuxiliaryStatement) (gm : GoodReductionTowerFrames.SectionAuxiliaryStatement) …
-~~~
+- $( o : v \thinspace y = 1 )$
+
+Here $\mathbf{N1}$ denotes `HasBoundedLeadingTerm`.
+
+The conclusion is
+
+$$
+v \thinspace x = 1 \land \mathbf{N1} \thinspace v \thinspace 1 \thinspace x^{-1} \thinspace y^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem u1_inv
+    (h : v (x - y) < 1)
+    (o : v y = 1) :
+    v x = 1 ∧ HasBoundedLeadingTerm v 1 x⁻¹ y⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Part04"]
+    m2["CharacterRootsTransfer"]
+    m3["Part05"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Part13.Basic](../Basic.lean) · [AuxiliaryLemmas.Part04](Part04.lean) · [Part04.CharacterRootsTransfer](../../../../Curves/Part04/CharacterRootsTransfer.lean) · [AuxiliaryLemmas.Part05](Part05.lean)
 
 ## Files here
 
@@ -62,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main | 3 | [AuxiliaryLemmas/Part02](Part02.lean) → [Main/Part02](../../Main/Part02.lean) |
 | Lemmas | 2 | [AuxiliaryLemmas/Part01](Part01.lean) → [Lemmas/Part26](../Lemmas/Part26.lean) |
 | Part24 | 2 | [AuxiliaryLemmas/Part02](Part02.lean) → [FirstLemmas/Part10](../../Part24/FirstLemmas/Part10.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

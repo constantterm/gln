@@ -16,11 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [CuspSection/Main](Main.lean) → [ProPIsomorphisms/Deductions](../Deductions.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `exists_cusp_section_open_subgroup_atEveryPrime`
 
-~~~lean
-theorem exists_cusp_section_open_subgroup_atEveryPrime (h : ProPCurveIsomorphisms.InAtEveryPrime p) : CuspSectionOpenSubgroupAtEveryPrime p := by
-~~~
+In this directory, [CuspSection.Main](Main.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( h : \mathbf{N1} . \mathsf{InAtEveryPrime} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `ProPCurveIsomorphisms`, $\mathbf{N2}$ denotes `CuspSectionOpenSubgroupAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_cusp_section_open_subgroup_atEveryPrime
+    (h : ProPCurveIsomorphisms.InAtEveryPrime p) :
+    CuspSectionOpenSubgroupAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.ProPIsomorphisms.CuspSection.Main"]
+    m1["AtEveryPrime.AbsoluteGrothendieck<br/>Conjecture.ProPIsomorphisms.CuspSection.Main"]
+    m2["IntermediateStatements"]
+    m3["Deductions"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CuspSection.Main](../../../../AbsoluteGrothendieckConjecture/ProPIsomorphisms/CuspSection/Main.lean) · [CuspSection.Main](Main.lean) · [ProPIsomorphisms.IntermediateStatements](../IntermediateStatements.lean) · [ProPIsomorphisms.Deductions](../Deductions.lean)
 
 ## Files here
 
@@ -46,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Deductions.lean | 1 | [CuspSection/Main](Main.lean) → [ProPIsomorphisms/Deductions](../Deductions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

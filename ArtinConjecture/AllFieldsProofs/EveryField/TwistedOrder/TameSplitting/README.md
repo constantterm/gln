@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [TwistedOrder/Pro
 
 [TameSplitting/Main](Main.lean) → [ProductTorus/Existence](../ProductTorus/Existence.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L20) at line 20
+## Statement of `mem_pPlaces_of_prime`
 
-~~~lean
-theorem a_split (h : Good X (X ⊔ S) x) (deep : S.IsDeep) (l1 : S.L1) (f1 : F.F1) {a : F.G →* Rˣ} (has : S.Has a) (small : ∀ g, (a g).1 - 1 ∈ maximalIdeal R) {e : ℤ}
-~~~
+In this directory, [TameSplitting.CommonKernel](CommonKernel.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WildPart.lean](WildPart.lean#L192) at line 192
+- $\lbrace v \thinspace w : \mathsf{Place} \thinspace p \rbrace$
 
-~~~lean
-theorem tameKer_split (h : Good X (X ⊔ S) x) (deep : S.IsDeep) (l1 : S.L1) (f1 : F.F1) {a : F.G →* Rˣ} (has : S.Has a) (small : ∀ g, (a g).1 - 1 ∈ maximalIdeal R) {e : ℤ}
-~~~
+- $( \mathsf{hv} : v \in \mathsf{pPlaces} \thinspace p )$
+
+- $( m : w \in v . \mathsf{prime} \thinspace F . G )$
+
+The conclusion is
+
+$$
+w \in \mathsf{pPlaces} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_pPlaces_of_prime
+    {v w : Place p}
+    (hv : v ∈ pPlaces p)
+    (m : w ∈ v.prime F.G) :
+    w ∈ pPlaces p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GlobalTwistDefs"]
+    m1["CommonKernel"]
+    m2["Annihilation"]
+    m3["Character"]
+    m4["WildPart"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Companions.GlobalTwistDefs](../../../../AllFields/EveryField/Companions/GlobalTwistDefs.lean) · [TameSplitting.CommonKernel](CommonKernel.lean) · [MainConjecture.Annihilation](../../../../AllFields/EveryField/MainConjecture/Annihilation.lean) · [Descent.Character](../../../../AllFields/EveryField/MainConjecture/Descent/Character.lean) · [TameSplitting.WildPart](WildPart.lean)
 
 ## Files here
 
@@ -54,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ProductTorus | 2 | [TameSplitting/Main](Main.lean) → [ProductTorus/Existence](../ProductTorus/Existence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

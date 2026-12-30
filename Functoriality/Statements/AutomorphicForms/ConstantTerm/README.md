@@ -16,17 +16,47 @@ One exit from this directory is [Admissibility](Admissibility.lean), imported by
 
 [ConstantTerm/Admissibility](Admissibility.lean) → [NonSemisimple/AutomorphicClauses](../../../../Results/AllFields/NonSemisimple/AutomorphicClauses.lean) → [NonSemisimple/Main](../../../../Results/AllFields/NonSemisimple/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Admissibility.lean](Admissibility.lean#L675) at line 675
+## Statement of `fin_f`
 
-~~~lean
-theorem admissible : AutomorphicRepresentation.Admissibility := admissibility IsobaricSumTheory.inducedModule_admissible
-~~~
+In this directory, [ConstantTerm.ProductFunctions](ProductFunctions.lean#L180) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L271) at line 271
+- $( \pi : \mathsf{Cusp} \thinspace K \thinspace ( \mathsf{Fin} \thinspace n ) )$
 
-~~~lean
-theorem ctA : CtA := fun K _ _ n => by
-~~~
+The conclusion is
+
+$$
+\forall \varphi \in \mathsf{fin} \thinspace \pi , \mathsf{Fin}^{\prime} \thinspace \varphi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fin_f
+    (π : Cusp K (Fin n)) :
+    ∀ φ ∈ fin π, Fin' φ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DeterminantTwistGrowth"]
+    m1["ProductFunctions"]
+    m2["Irreducible"]
+    m3["StableMain"]
+    m4["Admissibility"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CentralCharacter.DeterminantTwistGrowth](../CentralCharacter/DeterminantTwistGrowth.lean) · [ConstantTerm.ProductFunctions](ProductFunctions.lean) · [FiniteVectors.Irreducible](../FiniteVectors/Irreducible.lean) · [FiniteVectors.StableMain](../FiniteVectors/StableMain.lean) · [ConstantTerm.Admissibility](Admissibility.lean)
 
 ## Files here
 
@@ -74,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [ConstantTerm/Admissibility](Admissibility.lean) → [AutomorphicRepresentations/Complements](../../Assembly/AutomorphicRepresentations/Complements.lean) |
 | Parameters | 1 | [ConstantTerm/Admissibility](Admissibility.lean) → [Parameters/FinitePlaces](../Parameters/FinitePlaces.lean) |
 | Results | 1 | [ConstantTerm/Admissibility](Admissibility.lean) → [NonSemisimple/AutomorphicClauses](../../../../Results/AllFields/NonSemisimple/AutomorphicClauses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

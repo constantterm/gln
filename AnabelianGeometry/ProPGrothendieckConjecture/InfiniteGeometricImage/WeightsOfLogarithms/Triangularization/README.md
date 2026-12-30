@@ -16,17 +16,58 @@ One exit from this directory is [Main](Main.lean), imported by [ProPGrothendieck
 
 [Triangularization/Main](Main.lean) → [InfiniteGeometricImage/Main](../../Main.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L38) at line 38
+## Statement of `blockTriangular_mul_apply_diag₃`
 
-~~~lean
-theorem auxiliary_statement_holds₅ : InertiaGeneralElement := by
-~~~
+In this directory, [Triangularization.TriangularForm](TriangularForm.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Unipotence.lean](Unipotence.lean#L119) at line 119
+- $\lbrace M \thinspace N : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace C \rbrace$
 
-~~~lean
-theorem vu_of_lg : VirtuallySolubleAction.LogarithmsOnPolynomialFunctions → InertiaLongWordsVanish := fun _ => inertiaLongWordsVanish_holds
-~~~
+- $( a : M . \mathbf{N1} \thinspace \mathsf{id} )$
+
+- $( b : N . \mathbf{N1} \thinspace \mathsf{id} )$
+
+- $( i )$
+
+Here $\mathbf{N1}$ denotes `BlockTriangular`.
+
+The conclusion is
+
+$$
+( M \cdot N ) \thinspace i \thinspace i = M \thinspace i \thinspace i \cdot N \thinspace i \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem blockTriangular_mul_apply_diag₃
+    {M N : Matrix (Fin n) (Fin n) C}
+    (a : M.BlockTriangular id)
+    (b : N.BlockTriangular id)
+    (i) :
+    (M * N) i i = M i i * N i i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GroupSpan"]
+    m1["TriangularForm"]
+    m2["CharacterWeight"]
+    m3["Part01"]
+    m4["GeneralElement"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Logarithms.GroupSpan](../../../VirtuallySolubleAction/Logarithms/GroupSpan.lean) · [Triangularization.TriangularForm](TriangularForm.lean) · [Triangularization.CharacterWeight](CharacterWeight.lean) · [Weights.Part01](../../CyclotomicWeights/Weights/Part01.lean) · [Weights.GeneralElement](../../AffineAction/Unipotent/Weights/GeneralElement.lean)
 
 ## Files here
 
@@ -65,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CyclotomicWeights | 4 | [Triangularization/Main](Main.lean) → [CyclotomicWeights/GroupOfPairs](../../CyclotomicWeights/GroupOfPairs.lean) |
 | Main.lean | 3 | [Triangularization/Main](Main.lean) → [InfiniteGeometricImage/Main](../../Main.lean) |
 | AffineAction | 2 | [Triangularization/Main](Main.lean) → [Weights/Part02](../../AffineAction/Unipotent/Weights/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

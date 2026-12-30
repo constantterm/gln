@@ -16,17 +16,45 @@ One exit from this directory is [QuadraticForms](QuadraticForms.lean), imported 
 
 [ReductionTheory/QuadraticForms](QuadraticForms.lean) → [Chart/TestFunctions](../TestFunctions.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [QuadraticForms.lean](QuadraticForms.lean#L296) at line 296
+## Statement of `pt_eq_zero`
 
-~~~lean
-theorem le_form_flow (g : Matrix ι κ ℝ) (q) (h : q'.PosSemidef) (hs : 1 ≤ s) (t) :
-~~~
+In this directory, [ReductionTheory.QuadraticForms](QuadraticForms.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SuccessiveMinima.lean](SuccessiveMinima.lean#L117) at line 117
+- $\lbrace t : \iota \to \mathbb{Z} \rbrace$
 
-~~~lean
-theorem lower_of_upper (p : Q.PosDef) (r : 1 ≤ R) (h : ∀ t, quad Q t ≤ R * (t ⬝ᵥ t)) (t) : Q.det * (t ⬝ᵥ t) ≤ R ^ j * quad Q t := by
-~~~
+The conclusion is
+
+$$
+\mathsf{pt} \thinspace t = 0 \leftrightarrow t = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pt_eq_zero
+    {t : ι → ℤ} :
+    pt t = 0 ↔ t = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["QuadraticForms"]
+    m1["MinkowskiReduction"]
+    m2["TestFunctions"]
+    m3["GaussianLaws"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[ReductionTheory.QuadraticForms](QuadraticForms.lean) · [ReductionTheory.MinkowskiReduction](MinkowskiReduction.lean) · [Chart.TestFunctions](../TestFunctions.lean) · [Analysis.GaussianLaws](../../EntryTimes/Analysis/GaussianLaws.lean)
 
 ## Files here
 
@@ -58,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Coordinates.lean | 1 | [ReductionTheory/QuadraticForms](QuadraticForms.lean) → [Chart/Coordinates](../Coordinates.lean) |
 | EntryTimes | 1 | [ReductionTheory/QuadraticForms](QuadraticForms.lean) → [Analysis/GaussianLaws](../../EntryTimes/Analysis/GaussianLaws.lean) |
 | Field | 1 | [ReductionTheory/SuccessiveMinima](SuccessiveMinima.lean) → [Field/Basis](../Field/Basis.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

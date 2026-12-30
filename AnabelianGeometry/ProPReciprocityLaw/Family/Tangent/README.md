@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [ProPReciprocityL
 
 [Tangent/Main](Main.lean) → [Family/Main](../Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L126) at line 126
+## Statement of `IsNullPair.ascend`
 
-~~~lean
-theorem tangentBound : TangentBound := by
-~~~
+In this directory, [Tangent.Doubling](Doubling.lean#L103) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Smooth.lean](Smooth.lean#L137) at line 137
+- $( \mathsf{hX} : X \in \mathsf{points} \thinspace u \thinspace d )$
 
-~~~lean
-theorem exists_finrank_le [IsAlgClosed k] {D : Set (σ → k)} (hD : D.Nonempty) {g n : ℕ}
-~~~
+The conclusion is
+
+$$
+\exists X^{\prime} \in \mathsf{points} \thinspace u^{\prime} \thinspace d , \mathsf{Lifts} \thinspace u \thinspace X \thinspace X^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsNullPair.ascend
+    (hX : X ∈ points u d) :
+    ∃ X' ∈ points u' d, Lifts u X X'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Quartic"]
+    m1["Doubling"]
+    m2["Tangent.Main"]
+    m3["Family.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Tangent.Quartic](Quartic.lean) · [Tangent.Doubling](Doubling.lean) · [Tangent.Main](Main.lean) · [Family.Main](../Main.lean)
 
 ## Files here
 
@@ -55,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 1 | [Tangent/Main](Main.lean) → [Family/Main](../Main.lean) |
 | PrimeTwo | 1 | [Tangent/Smooth](Smooth.lean) → [ThetaFormalGroup/HomogeneousTangentSpace](../../PrimeTwo/ThetaFormalGroup/HomogeneousTangentSpace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

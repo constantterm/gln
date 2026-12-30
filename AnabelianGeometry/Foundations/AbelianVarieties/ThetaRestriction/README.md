@@ -16,17 +16,57 @@ One exit from this directory is [Supports](Supports.lean), imported by [AbelianV
 
 [ThetaRestriction/Supports](Supports.lean) → [TorsionZeroCount/AbelJacobi](../TorsionZeroCount/AbelJacobi.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Supports.lean](Supports.lean#L40) at line 40
+## Statement of `forall_mem_support_pnt`
 
-~~~lean
-theorem forall_mem_support_pnt (P : C.CurvePlace₂ → Prop) (W : C.CurvePlace₂) (hW : P W) : ∀ V ∈ (C.pnt W).support, P V := by
-~~~
+In this directory, [ThetaRestriction.Supports](Supports.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L6) at line 6
+$$
+( P : C . \mathsf{CurvePlace}_{2} \to \mathsf{Prop} )
+$$
 
-~~~lean
-theorem thetaRestriction_of (hJh : PlaceDivisorSeventhStatement) (hLd : PlaceDivisorFourthStatement) (hJhL : JhL) (hGv : GenericValuesStatement) (hPv : PlaceDivisorSecondStatement) (hXt : PlaceDivisorEl…
-~~~
+$$
+( W : C . \mathsf{CurvePlace}_{2} )
+$$
+
+- $( \mathsf{hW} : P \thinspace W )$
+
+The conclusion is
+
+$$
+\forall V \in ( C . \mathsf{pnt} \thinspace W ) . \mathsf{support} , P \thinspace V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem forall_mem_support_pnt
+    (P : C.CurvePlace₂ → Prop)
+    (W : C.CurvePlace₂)
+    (hW : P W) :
+    ∀ V ∈ (C.pnt W).support, P V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlaceDivisors"]
+    m1["Supports"]
+    m2["SecondClause"]
+    m3["RationalSection"]
+    m4["AbelJacobi"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[CurveWithForm.PlaceDivisors](../../Curves/CurveWithForm/PlaceDivisors.lean) · [ThetaRestriction.Supports](Supports.lean) · [ThetaRestriction.SecondClause](SecondClause.lean) · [ThetaRestriction.RationalSection](RationalSection.lean) · [TorsionZeroCount.AbelJacobi](../TorsionZeroCount/AbelJacobi.lean)
 
 ## Files here
 
@@ -72,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ThetaValues | 2 | [ThetaRestriction/ClosedFieldOfPoints](ClosedFieldOfPoints.lean) → [ThetaValues/ThetaAsValueDegree](../ThetaValues/ThetaAsValueDegree.lean) |
 | Assembly | 1 | [ThetaRestriction/Main](Main.lean) → [ThetaFunctions/Jacobian](../../Assembly/ThetaFunctions/Jacobian.lean) |
 | ThetaSectionsFinite | 1 | [ThetaRestriction/Main](Main.lean) → [ThetaSectionsFinite/VanishingOnGrid](../ThetaSectionsFinite/VanishingOnGrid.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,67 @@ One exit from this directory is [RandomMultiplier](RandomMultiplier.lean), impor
 
 [PresentationStatements/RandomMultiplier](RandomMultiplier.lean) → [Presentations/RandomMultiplier](../Presentations/RandomMultiplier.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RandomMultiplier.lean](RandomMultiplier.lean#L45) at line 45
+## Statement of `randomMultiplier_of_cut`
 
-~~~lean
-theorem randomMultiplier_of_cut (hl : DualHouseLower) (hlo : MultiplierLineOf)
-~~~
+In this directory, [PresentationStatements.RandomMultiplier](RandomMultiplier.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DifferentRelation.lean](DifferentRelation.lean#L7) at line 7
+- $( \mathsf{hl} : \mathsf{DualHouseLower} )$
 
-~~~lean
-def TraceDualOfGoodBasis : Prop := ∀ (F : Type) [Field F] [NumberField F]
-~~~
+- $( \mathsf{hlo} : \mathbf{N1} )$
+
+- $( \mathsf{hb} : \mathbf{N2} )$
+
+- $( \mathsf{hc} : \mathsf{DualClassCount} )$
+
+- $( \mathsf{hi} : \mathsf{IdealBoxCount} )$
+
+- $( \mathsf{hn} : \mathsf{NearClassCount} )$
+
+- $( h : \mathbf{N3} )$
+
+Here $\mathbf{N1}$ denotes `MultiplierLineOf`, $\mathbf{N2}$ denotes `IntegerBallCount`, $\mathbf{N3}$ denotes `RandomMultiplierCut`, $\mathbf{N4}$ denotes `RandomMultiplier`.
+
+The conclusion is
+
+$$
+\mathbf{N4}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem randomMultiplier_of_cut
+    (hl : DualHouseLower)
+    (hlo : MultiplierLineOf)
+    (hb : IntegerBallCount)
+    (hc : DualClassCount)
+    (hi : IdealBoxCount)
+    (hn : NearClassCount)
+    (h : RandomMultiplierCut) :
+    RandomMultiplier
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RemovalStages"]
+    m1["PresentationStatements.<br/>RandomMultiplier"]
+    m2["Presentations.<br/>RandomMultiplier"]
+    m3["DualClassCount"]
+    m4["DualHouseLowerBound"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[RootDiscriminantBound.RemovalStages](../RemovalStages.lean) · [PresentationStatements.RandomMultiplier](RandomMultiplier.lean) · [Presentations.RandomMultiplier](../Presentations/RandomMultiplier.lean) · [Presentations.DualClassCount](../Presentations/DualClassCount.lean) · [Presentations.DualHouseLowerBound](../Presentations/DualHouseLowerBound.lean)
 
 ## Files here
 
@@ -54,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Presentations | 15 | [PresentationStatements/DifferentRelation](DifferentRelation.lean) → [Presentations/DifferentRelation](../Presentations/DifferentRelation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

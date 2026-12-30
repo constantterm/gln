@@ -16,17 +16,52 @@ One exit from this directory is [MatchedSubsequence](MatchedSubsequence.lean), i
 
 [CyclicCoverFiniteness/MatchedSubsequence](MatchedSubsequence.lean) → [OuterActions/Finiteness](../OuterActions/Finiteness.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MatchedSubsequence.lean](MatchedSubsequence.lean#L9) at line 9
+## Statement of `genusGeTwo_iff`
 
-~~~lean
-def CyclicCoverMatchedSubsequence₂ : Prop :=
-~~~
+In a related module on the import path, [MainTheorem.FunctionFieldStatement](../../FinitenessOfRationalPoints/MainTheorem/FunctionFieldStatement.lean#L67) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L20) at line 20
+- $\lbrace g : \mathbb{Z} \rbrace$
 
-~~~lean
-def FinH.IsCyclicCoverOfGenusZero {l n : ℕ} (C : Cv l) (lab : Fin n → HPlace C.k C.L) (io : C.L ≃ₐ[C.k] C.L) : Prop :=
-~~~
+- $( \mathsf{hg} : \mathsf{IsGenus} \thinspace K \thinspace F \thinspace g )$
+
+The conclusion is
+
+$$
+\mathsf{GenusGeTwo} \thinspace K \thinspace F \leftrightarrow 2 \le g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem genusGeTwo_iff
+    {g : ℤ}
+    (hg : IsGenus K F g) :
+    GenusGeTwo K F ↔ 2 ≤ g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FunctionFieldStatement"]
+    m1["CyclicCover<br/>Finiteness.Statement"]
+    m2["GenusOneFiniteness.<br/>Statement"]
+    m3["AbsoluteGaloisGroup"]
+    m4["AutomorphismPrimaryPart"]
+    m5["AddingCusp"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[MainTheorem.FunctionFieldStatement](../../FinitenessOfRationalPoints/MainTheorem/FunctionFieldStatement.lean) · [CyclicCoverFiniteness.Statement](Statement.lean) · [GenusOneFiniteness.Statement](../GenusOneFiniteness/Statement.lean) · [ProLReconstruction.AbsoluteGaloisGroup](../../Statements/ProLReconstruction/AbsoluteGaloisGroup.lean) · [CyclicCoverFiniteness.AutomorphismPrimaryPart](AutomorphismPrimaryPart.lean) · [CyclicCovers.AddingCusp](../CyclicCovers/AddingCusp.lean)
 
 ## Files here
 
@@ -62,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CyclicCovers | 1 | [CyclicCoverFiniteness/Statement](Statement.lean) → [CyclicCovers/AddingCusp](../CyclicCovers/AddingCusp.lean) |
 | OuterActions | 1 | [CyclicCoverFiniteness/MatchedSubsequence](MatchedSubsequence.lean) → [OuterActions/Finiteness](../OuterActions/Finiteness.lean) |
 | Statements | 1 | [CyclicCoverFiniteness/TowersAgree](TowersAgree.lean) → [MarkedLines/BaseLine](../../Statements/MarkedLines/BaseLine.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

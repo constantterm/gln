@@ -16,11 +16,53 @@ One exit from this directory is [LocallyConstantParameter](LocallyConstantParame
 
 [ParametricIntegrals/LocallyConstantParameter](LocallyConstantParameter.lean) → [CohomologyGL2/Main](../../AutomorphicForms/CohomologyGL2/Main.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocallyConstantParameter.lean](LocallyConstantParameter.lean#L592) at line 592
+## Statement of `d_loc`
 
-~~~lean
-theorem redQ_holds : CuspClosedFormCohomologousInvariant := by
-~~~
+In this directory, [ParametricIntegrals.LocallyConstantParameter](LocallyConstantParameter.lean#L521) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{hLip} : \mathsf{Lip} \thinspace b )$
+
+- $\lbrace T_{0} : \mathbb{R} \rbrace$
+
+- $( \mathsf{h0} : \forall x , T_{0} \lt b \thinspace x \to e \thinspace x = 0 )$
+
+The conclusion is
+
+$$
+\exists T_{1} , \forall x , T_{1} \lt b \thinspace x \to \mathsf{dExt} \thinspace S \thinspace e \thinspace x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem d_loc
+    (hLip : Lip b)
+    {T₀ : ℝ}
+    (h0 : ∀ x, T₀ < b x → e x = 0) :
+    ∃ T₁, ∀ x, T₁ < b x → dExt S e x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HaarMeasures"]
+    m1["LocallyConstantParameter"]
+    m2["ParametricIntegrals"]
+    m3["FirstOrderOperators"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AdelicGroups.HaarMeasures](../../Adeles/AdelicGroups/HaarMeasures.lean) · [ParametricIntegrals.LocallyConstantParameter](LocallyConstantParameter.lean) · [EulerPoincareKernels.ParametricIntegrals](../../RealGroups/EulerPoincareKernels/ParametricIntegrals.lean) · [LocallySymmetricDeRham.FirstOrderOperators](../../RealGroups/LocallySymmetricDeRham/FirstOrderOperators.lean) · [CohomologyGL2.Main](../../AutomorphicForms/CohomologyGL2/Main.lean)
 
 ## Files here
 
@@ -47,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AutomorphicForms | 1 | [ParametricIntegrals/LocallyConstantParameter](LocallyConstantParameter.lean) → [CohomologyGL2/Main](../../AutomorphicForms/CohomologyGL2/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

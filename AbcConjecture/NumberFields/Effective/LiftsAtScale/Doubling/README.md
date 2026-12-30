@@ -16,17 +16,52 @@ One exit from this directory is [Curve](Curve.lean), imported by [Effective/Line
 
 [Doubling/Curve](Curve.lean) → [LinearLifts/ReducedFibre](../../LinearLifts/ReducedFibre.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Curve.lean](Curve.lean#L108) at line 108
+## Statement of `Par.wd_le`
 
-~~~lean
-theorem _root_.AbcNumberFields.LiftsT.red_fib (C₁ : ℝ)
-~~~
+In a related module on the import path, [JetTheory.BandCurves](../../../../Foundations/JetTheory/BandCurves.lean#L84) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Step.lean](Step.lean#L69) at line 69
+- $\lbrace \eta \thinspace l : \mathbb{R} \rbrace$
 
-~~~lean
-theorem _root_.AbcNumberFields.LiftsT.double (C₁ : ℝ) (κ : ℕ)
-~~~
+- $( h : \mathsf{Par} \thinspace p \thinspace \eta \thinspace l )$
+
+The conclusion is
+
+$$
+\eta / 2 \le \mathsf{wd} \thinspace \eta \land \mathsf{wd} \thinspace \eta \le \eta \land \mathsf{Real} . \mathsf{exp} \thinspace ( \mathsf{wd} \thinspace \eta ) \le 1 + \eta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Par.wd_le
+    {η l : ℝ}
+    (h : Par p η l) :
+    η / 2 ≤ wd η ∧ wd η ≤ η ∧ Real.exp (wd η) ≤ 1 + η
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BandCurves"]
+    m1["Basic"]
+    m2["Centering"]
+    m3["Averaging"]
+    m4["Curve"]
+    m5["BandUniqueness"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[JetTheory.BandCurves](../../../../Foundations/JetTheory/BandCurves.lean) · [Doubling.Basic](Basic.lean) · [Filtrations.Centering](../../../../Foundations/Preliminaries/Filtrations/Centering.lean) · [Lifts.Averaging](../../../../Foundations/JetTheory/Lifts/Averaging.lean) · [Doubling.Curve](Curve.lean) · [JetTheory.BandUniqueness](../../../../Foundations/JetTheory/BandUniqueness.lean)
 
 ## Files here
 
@@ -60,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LinearLifts | 3 | [Doubling/Curve](Curve.lean) → [LinearLifts/HalvedCurveHeight](../../LinearLifts/HalvedCurveHeight.lean) |
 | Doubling.lean | 1 | [Doubling/Depth](Depth.lean) → [LiftsAtScale/Doubling](../Doubling.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [Frames/ThickPoin
 
 [RationalApproximation/Main](Main.lean) → [ThickPoints/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L77) at line 77
+## Statement of `exists_small_drop`
 
-~~~lean
-theorem _root_.SteinbergRankThree.Surface.Var.Setting.hasImitations (R : v.Setting Φ) (pads : R.HasPads) (iso : R.HasIsolation) (fr : R.HasFractions) :
-~~~
+In this directory, [RationalApproximation.Main](Main.lean#L7) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FreeModule.lean](FreeModule.lean#L203) at line 203
+- $\lbrace x : \mathbb{N} \to \mathbb{R} \rbrace$
 
-~~~lean
-theorem thin_between (u : S.nhd ∈ 𝓝ˢ (tsupport ψ)) (n : ψ ≠ 0) (a : v.field A) (oA : On U₀ A) (p : 0 < δ) : ∀ᶠ α in thin G, ∀ {U Z B M},
-~~~
+- $\lbrace J : \mathbb{N} \rbrace$
+
+- $\lbrace \eta : \mathbb{R} \rbrace$
+
+- $( h : x \thinspace 0 - x \thinspace ( 2 \cdot J ) \lt J \cdot \eta )$
+
+The conclusion is
+
+$$
+\exists j , j + 2 \le 2 \cdot J \land x \thinspace j \le x \thinspace ( j + 2 ) + \eta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_small_drop
+    {x : ℕ → ℝ}
+    {J : ℕ}
+    {η : ℝ}
+    (h : x 0 - x (2 * J) < J * η) :
+    ∃ j, j + 2 ≤ 2 * J ∧ x j ≤ x (j + 2) + η
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WideProduct"]
+    m1["Rational<br/>Approximation.Main"]
+    m2["Powers"]
+    m3["ThickPoints.Main"]
+    m4["RationalJets"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[RationalApproximation.WideProduct](WideProduct.lean) · [RationalApproximation.Main](Main.lean) · [TightSystems.Powers](../../TightSystems/Powers.lean) · [ThickPoints.Main](../Main.lean) · [RationalFormula.RationalJets](../../../../SteinbergForms/Frames/ThickPoints/RationalFormula/RationalJets.lean)
 
 ## Files here
 
@@ -58,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SteinbergForms | 2 | [RationalApproximation/Main](Main.lean) → [RationalFormula/RationalJets](../../../../SteinbergForms/Frames/ThickPoints/RationalFormula/RationalJets.lean) |
 | Main.lean | 1 | [RationalApproximation/Main](Main.lean) → [ThickPoints/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Unramif
 
 [BranchLocusPurity/Main](Main.lean) → [UnramifiedCorrespondence/Pushforward](../../Assembly/UnramifiedCorrespondence/Pushforward.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `act`
 
-~~~lean
-theorem branchLocusPurity_of_smooth_factoriality (hL : HeightOnePrimesLocallyPrincipal) : BranchLocusPurity := by
-~~~
+In this directory, [BranchLocusPurity.Localization](Localization.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenericSmoothness.lean](GenericSmoothness.lean#L53) at line 53
+- $( g : \mathbf{N1} \thinspace A )$
 
-~~~lean
-theorem chart (k : Type) [Field k] [IsAlgClosed k] {Ω : Type} [Field Ω] [Algebra k Ω] (s : Finset Ω) : ∃ b ∈ Algebra.adjoin k (s : Set Ω), b ≠ 0 ∧
-~~~
+- $( x : \mathsf{Ab} \thinspace A )$
+
+Here $\mathbf{N1}$ denotes `FractionFieldGaloisGroup`.
+
+The conclusion is
+
+$$
+\exists y : \mathsf{Ab} \thinspace A , g \thinspace x = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem act
+    (g : FractionFieldGaloisGroup A)
+    (x : Ab A) :
+    ∃ y : Ab A, g x = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CyclotomicCharacter"]
+    m1["Localization"]
+    m2["TraceDecomposition"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Pushforward.CyclotomicCharacter](../../EtaleCohomology/Pushforward/CyclotomicCharacter.lean) · [BranchLocusPurity.Localization](Localization.lean) · [Specialization.TraceDecomposition](../../Valuations/Specialization/TraceDecomposition.lean) · [BranchLocusPurity.Main](Main.lean)
 
 ## Files here
 
@@ -60,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [BranchLocusPurity/Main](Main.lean) → [UnramifiedCorrespondence/Pushforward](../../Assembly/UnramifiedCorrespondence/Pushforward.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

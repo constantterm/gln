@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [AllRanks/EntryTi
 
 [HodgeClassCombinations/Main](Main.lean) → [EntryTimes/HodgeClass](../HodgeClass.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L148) at line 148
+## Statement of `fits_average`
 
-~~~lean
-theorem exists_isHodge : ∃ D : ℕ, ∀ {φ : Test (Fin n) ℝ} {C : ℕ} {r X η : ℝ}, Averages N φ C r X → 96 ≤ X → N.size ≤ X → exp (-X) ≤ η → φ.seminorm D ≤ X →
-~~~
+In this directory, [HodgeClassCombinations.AverageDensity](AverageDensity.lean#L14) gives the following theorem. Section variables and instances remain in scope.
 
-From [PiecewiseLinearApproximation.lean](PiecewiseLinearApproximation.lean#L34) at line 34
+The conclusion is
 
-~~~lean
-theorem exists_ramps {f : ℝ → ℝ} (hf : ContDiff ℝ ∞ f) (one : ∀ x ≤ 9 / 10, f x = 1) (zero : ∀ x ≥ 11 / 10, f x = 0) : ∃ K : ℝ, ∀ ε > 0,
-~~~
+$$
+N . \mathsf{Fits} \thinspace ( \mathsf{average} \thinspace N \thinspace \psi \thinspace b \thinspace \rho )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fits_average :
+    N.Fits (average N ψ b ρ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ShortAtomCount"]
+    m1["AverageDensity"]
+    m2["Poisson"]
+    m3["Cover"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[HodgeClassCombinations.ShortAtomCount](ShortAtomCount.lean) · [HodgeClassCombinations.AverageDensity](AverageDensity.lean) · [TestFunctions.Poisson](../../TestFunctions/Poisson.lean) · [Chart.Cover](../../Chart/Cover.lean) · [HodgeClassCombinations.Main](Main.lean)
 
 ## Files here
 
@@ -60,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | HodgeClass.lean | 2 | [HodgeClassCombinations/Main](Main.lean) → [EntryTimes/HodgeClass](../HodgeClass.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

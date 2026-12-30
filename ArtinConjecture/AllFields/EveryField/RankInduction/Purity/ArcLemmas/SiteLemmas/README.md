@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Purity/ArcLemmas
 
 [SiteLemmas/Main](Main.lean) → [ArcLemmas/Site](../Site.lean) → … 10 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L61) at line 61
+## Statement of `col_mk`
 
-~~~lean
-theorem nonempty_site (h : b + D.N ≤ n + 1) {𝔮 : Ideal σ.G} [𝔮.IsPrime] (le : σ.I b {C.edge} ≤ 𝔮)
-~~~
+In this directory, [SiteLemmas.RegularSequences](RegularSequences.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Separation.lean](Separation.lean#L84) at line 84
+- $\lbrace W : \mathsf{Ideal} \thinspace R \rbrace$
 
-~~~lean
-theorem apart (y : IsBase A 𝔶) : ∀ᶠ S in high A, ∀ (C : Cut n) b (h : C.c + b + D.N ≤ n + 1) (ν : NumberedSplittingAlgebra (𝔱.fr n S)) 𝔰 (σ : EdgeLemmas.Site 𝒪 𝔰 ν), b + 2 * D.b ≤ C.k → Seed (C.c + b) 𝔶…
-~~~
+The conclusion is
+
+$$
+\mathsf{Col} \thinspace ( ( \mathsf{Ideal} . \mathsf{Quotient} . \mathsf{mk} \thinspace W ) . \mathsf{comp} \thinspace g ) \thinspace K \thinspace \bot \leftrightarrow \mathsf{Col} \thinspace g \thinspace K \thinspace W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem col_mk
+    {W : Ideal R} :
+    Col ((Ideal.Quotient.mk W).comp g) K ⊥ ↔ Col g K W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Stalk"]
+    m1["RegularSequences"]
+    m2["Germs"]
+    m3["FlatDescent"]
+    m4["Rings"]
+    m5["WeightParameters"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RigidSpaces.Stalk](../../../../../RigidSpaces/Stalk.lean) · [SiteLemmas.RegularSequences](RegularSequences.lean) · [RankInduction.Germs](../../../Germs.lean) · [Crossing.FlatDescent](../../../../PatchedComplexes/Crossing/FlatDescent.lean) · [SiteLemmas.Rings](Rings.lean) · [SiteLemmas.WeightParameters](WeightParameters.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Site.lean | 2 | [SiteLemmas/Main](Main.lean) → [ArcLemmas/Site](../Site.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

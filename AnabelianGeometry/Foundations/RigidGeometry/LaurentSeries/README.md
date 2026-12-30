@@ -16,17 +16,47 @@ One exit from this directory is [CoefficientSubring](CoefficientSubring.lean), i
 
 [LaurentSeries/CoefficientSubring](CoefficientSubring.lean) → [LegendreLift/LiftExistence](../../EllipticCurves/LegendreLift/LiftExistence.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CoefficientSubring.lean](CoefficientSubring.lean#L125) at line 125
+## Statement of `splitting_b_mem_B_and_co_zero`
 
-~~~lean
-theorem coe_coeffSubringSplitting_h (hι : ∀ o, C.ι o ∈ T) (x : CoeffSubringSeries C T hT) : ((CoeffSubringSplitting C T hT hι).h x).1 = C.h x.1 := rfl
-~~~
+In this directory, [LaurentSeries.CoefficientSubring](CoefficientSubring.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CoefficientMap.lean](CoefficientMap.lean#L52) at line 52
+- $( x : K )$
 
-~~~lean
-theorem L1_holds : L1 := fun _r _S _K _ _ L =>
-~~~
+The conclusion is
+
+$$
+C . b \thinspace x \in C . B \land C . \mathsf{co} \thinspace ( C . b \thinspace x ) \thinspace 0 \thinspace 0 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem splitting_b_mem_B_and_co_zero
+    (x : K) :
+    C.b x ∈ C.B ∧ C.co (C.b x) 0 0 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OrthogonalDecomposition"]
+    m1["CoefficientSubring"]
+    m2["SubringEvaluation"]
+    m3["UnitCriterion"]
+    m4["LiftExistence"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[CurveModels.OrthogonalDecomposition](../../Statements/CurveModels/OrthogonalDecomposition.lean) · [LaurentSeries.CoefficientSubring](CoefficientSubring.lean) · [LaurentSeries.SubringEvaluation](SubringEvaluation.lean) · [LaurentSeries.UnitCriterion](UnitCriterion.lean) · [LegendreLift.LiftExistence](../../EllipticCurves/LegendreLift/LiftExistence.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EllipticCurves | 6 | [LaurentSeries/CoefficientSubring](CoefficientSubring.lean) → [LegendreLift/LiftExistence](../../EllipticCurves/LegendreLift/LiftExistence.lean) |
 | LineData | 3 | [LaurentSeries/UnitCriterion](UnitCriterion.lean) → [LineData/InverseCoefficients](../LineData/InverseCoefficients.lean) |
 | Assembly | 2 | [LaurentSeries/CoefficientMap](CoefficientMap.lean) → [CurveModels/Part01](../../Assembly/CurveModels/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

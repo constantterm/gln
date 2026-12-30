@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/ZetaCoc
 
 [FundamentalDomain/Main](Main.lean) → [ZetaCocycle/Conclusion](../../Assembly/ZetaCocycle/Conclusion.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L14) at line 14
+## Statement of `one_le_Bd`
 
-~~~lean
-theorem ArtinGalois.Z.gamInt_holds : ArtinGalois.Z.GamInt := ArtinGaloisProofs.PosDefFormDomain.gammaIntegral_holds
-~~~
+In this directory, [FundamentalDomain.SizeDeterminantBound](SizeDeterminantBound.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SizeDeterminantBound.lean](SizeDeterminantBound.lean#L73) at line 73
+- $( x : X . H )$
 
-~~~lean
-theorem size_mul_dete_le {x : X.H} (hx : x ∈ X.cone) :
-~~~
+The conclusion is
+
+$$
+1 \le \mathsf{Bd} \thinspace X \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_le_Bd
+    (x : X.H) :
+    1 ≤ Bd X x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InverseBound"]
+    m1["SizeDeterminantBound"]
+    m2["MemLp"]
+    m3["DifferentialForms"]
+    m4["GammaIntegral"]
+    m5["IntegrandBound"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FundamentalDomain.InverseBound](InverseBound.lean) · [FundamentalDomain.SizeDeterminantBound](SizeDeterminantBound.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [ZetaCocycle.DifferentialForms](../../Statements/ZetaCocycle/DifferentialForms.lean) · [FundamentalDomain.GammaIntegral](GammaIntegral.lean) · [ArchimedeanFibreIntegral.IntegrandBound](../../LFunctions/ArchimedeanFibreIntegral/IntegrandBound.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [FundamentalDomain/Main](Main.lean) → [ZetaCocycle/Conclusion](../../Assembly/ZetaCocycle/Conclusion.lean) |
 | LFunctions | 1 | [FundamentalDomain/SizeDeterminantBound](SizeDeterminantBound.lean) → [ArchimedeanFibreIntegral/IntegrandBound](../../LFunctions/ArchimedeanFibreIntegral/IntegrandBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

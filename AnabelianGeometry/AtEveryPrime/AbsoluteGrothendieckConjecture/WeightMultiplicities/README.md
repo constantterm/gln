@@ -16,17 +16,46 @@ One exit from this directory is [WeightZero](WeightZero.lean), imported by [Cros
 
 [WeightMultiplicities/WeightZero](WeightZero.lean) → [LocalTheorem/FromTowers](../CompleteCurvesLocalTheorem/CrossedProducts/LocalTheorem/FromTowers.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WeightZero.lean](WeightZero.lean#L14) at line 14
+## Statement of `analyticVanishingPositiveMeasure_holds_atEveryPrime`
 
-~~~lean
-theorem weightTheoremNoStableClass_holds_atEveryPrime : WeightTheoremNoStableClassAtEveryPrime p := Top.u0w_of_atEveryPrime p (analyticVanishingPositiveMeasure_holds_atEveryPrime p)
-~~~
+In this directory, [WeightMultiplicities.WeightZero](WeightZero.lean#L11) gives the following theorem. Section variables and instances remain in scope.
 
-From [Assembly/WeightZero.lean](Assembly/WeightZero.lean#L94) at line 94
+Here $\mathbf{N1}$ denotes `ZerosStatementAtEveryPrime`.
 
-~~~lean
-theorem analyticVanishingPositiveMeasure_of_genusBound_atEveryPrime (hW : UniformMultiplicitiesBoundWeightsAtEveryPrime p) (hA : HypothesesPassToLargeGenusAtEveryPrime p) (hB : GenusBoundedByWeightsAtEv…
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem analyticVanishingPositiveMeasure_holds_atEveryPrime :
+    ZerosStatementAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Assembly.WeightZero"]
+    m1["WeightMultiplicities.<br/>WeightZero"]
+    m2["GenusBound"]
+    m3["Main"]
+    m4["FromTowers"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Assembly.WeightZero](Assembly/WeightZero.lean) · [WeightMultiplicities.WeightZero](WeightZero.lean) · [GenusBound.GenusBound](GenusBound/GenusBound.lean) · [LargeGenusSubgroups.Main](LargeGenusSubgroups/Main.lean) · [LocalTheorem.FromTowers](../CompleteCurvesLocalTheorem/CrossedProducts/LocalTheorem/FromTowers.lean)
 
 ## Subdirectories
 
@@ -65,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | CompleteCurvesLocalTheorem | 1 | [WeightMultiplicities/WeightZero](WeightZero.lean) → [LocalTheorem/FromTowers](../CompleteCurvesLocalTheorem/CrossedProducts/LocalTheorem/FromTowers.lean) |
 | Splitting | 1 | [Assembly/WeightZero](Assembly/WeightZero.lean) → [OpenSubgroups/UniformWeights](../Splitting/OpenSubgroups/UniformWeights.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

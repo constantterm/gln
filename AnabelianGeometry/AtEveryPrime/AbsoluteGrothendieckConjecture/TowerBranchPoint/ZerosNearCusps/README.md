@@ -16,17 +16,54 @@ One exit from this directory is [CuspClassesAtPoints](CuspClassesAtPoints.lean),
 
 [ZerosNearCusps/CuspClassesAtPoints](CuspClassesAtPoints.lean) → [CrossedProducts/Notation](../../WeakMarkings/CrossedProducts/Notation.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CuspClassesAtPoints.lean](CuspClassesAtPoints.lean#L60) at line 60
+## Statement of `sub_beta_eq_map_atEveryPrime`
 
-~~~lean
-theorem exists_cusp_classes_tendsto₂_atEveryPrime (h : InAtEveryPrime p) (hei : VanishingCuspClassAtEveryPrime p) (hn : 2 ≤ X.n) (s : StepAtEveryPrime z1 z') (hk : s.k = 0) (hz1 : z1.Alg A)
-~~~
+In this directory, [ZerosNearCusps.CuspClassesAtPoints](CuspClassesAtPoints.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IteratedUltrafilter.lean](IteratedUltrafilter.lean#L86) at line 86
+- $( \mathsf{hs} : \mathbf{N1} \thinspace z \thinspace \mathsf{z1} \thinspace j \thinspace \iota \thinspace \varphi )$
 
-~~~lean
-theorem exists_eqv_of_pairwise_not_eqv_atEveryPrime (hcl : ClassesOfPointAtEveryPrime p) (z : PtAtEveryPrime M) (S : z.G.CC → Prop) (hS : ∀ x x', Eqv z.β x x' → S x → S x')
-~~~
+- $( a : \mathsf{M1} . B )$
+
+Here $\mathbf{N1}$ denotes `SubAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathsf{z1} . \beta \thinspace a = \varphi \thinspace ( z . \beta \thinspace ( j \thinspace a ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sub_beta_eq_map_atEveryPrime
+    (hs : SubAtEveryPrime z z1 j ι φ)
+    (a : M1.B) :
+    z1.β a = φ (z.β (j a))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LeadingForms"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Tower<br/>BranchPoint.ZerosNearCusps.CuspClassesAtPoints"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>TowerBranchPoint.ZerosNearCusps.CuspClassesAtPoints"]
+    m3["CoordinatesAtZero"]
+    m4["Main"]
+    m5["Notation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ZerosNearCusps.LeadingForms](LeadingForms.lean) · [ZerosNearCusps.CuspClassesAtPoints](CuspClassesAtPoints.lean) · [ZerosNearCusps.CuspClassesAtPoints](../../../../AbsoluteGrothendieckConjecture/TowerBranchPoint/ZerosNearCusps/CuspClassesAtPoints.lean) · [ClassesOfZeros.CoordinatesAtZero](../ClassesOfZeros/CoordinatesAtZero.lean) · [ZerosNearCusps.Main](Main.lean) · [CrossedProducts.Notation](../../WeakMarkings/CrossedProducts/Notation.lean)
 
 ## Files here
 
@@ -62,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NonsplitLocalTheorem | 2 | [ZerosNearCusps/CuspClassesAtPoints](CuspClassesAtPoints.lean) → [NonsplitLocalTheorem/Notation](../../NonsplitLocalTheorem/Notation.lean) |
 | WeakMarkings | 2 | [ZerosNearCusps/CuspClassesAtPoints](CuspClassesAtPoints.lean) → [CrossedProducts/Notation](../../WeakMarkings/CrossedProducts/Notation.lean) |
 | BranchPointFromStatements.lean | 1 | [ZerosNearCusps/Main](Main.lean) → [TowerBranchPoint/BranchPointFromStatements](../BranchPointFromStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

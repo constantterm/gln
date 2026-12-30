@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [GaussFibre/Lines
 
 [Proportions/Main](Main.lean) → [Lines/Main](../Main.lean) → … 12 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `mass`
 
-~~~lean
-theorem shares : Shares F := fun {A} _ σ b pos one h rank Y => by
-~~~
+In this directory, [Proportions.RowCounts](RowCounts.lean#L75) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AlgebraicKernelProduct.lean](AlgebraicKernelProduct.lean#L108) at line 108
+- $\lbrace q : \mathbb{N} \rbrace$
 
-~~~lean
-theorem algebraic_of_plain {Ω : Lin} [Tensor Ω] [Complete Ω] {S : GenericSurface Ω} {Y : Coordinate W} {R : S.Realises Y} {f s} (h : sampledSystem₂ ⊤ A = (F.sample R f).plain s) :
-~~~
+- $( p : 0 \lt q )$
+
+- $( D : \mathbb{N} )$
+
+The conclusion is
+
+$$
+( D \cdot q : \mathbb{N} ) \cdot ( q : \mathbb{R} )^{-1} = D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mass
+    {q : ℕ}
+    (p : 0 < q)
+    (D : ℕ) :
+    (D * q : ℕ) * (q : ℝ)⁻¹ = D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cokernel"]
+    m1["RowCounts"]
+    m2["SubsystemRanks"]
+    m3["Skew.Main"]
+    m4["Proportions.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Proportions.Cokernel](Cokernel.lean) · [Proportions.RowCounts](RowCounts.lean) · [Proportions.SubsystemRanks](SubsystemRanks.lean) · [Skew.Main](../../../../../Points/Skew/Main.lean) · [Proportions.Main](Main.lean)
 
 ## Files here
 
@@ -60,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Axes.lean | 1 | [Proportions/AlgebraicKernelProduct](AlgebraicKernelProduct.lean) → [Lines/Axes](../Axes.lean) |
 | Main.lean | 1 | [Proportions/Main](Main.lean) → [Lines/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

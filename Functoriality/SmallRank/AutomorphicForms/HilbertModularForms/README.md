@@ -16,17 +16,47 @@ One exit from this directory is [FourierCoefficients](FourierCoefficients.lean),
 
 [HilbertModularForms/FourierCoefficients](FourierCoefficients.lean) → [SolubleTransfers/StatementComparison](../../Assembly/SolubleTransfers/StatementComparison.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FourierCoefficients.lean](FourierCoefficients.lean#L1883) at line 1883
+## Statement of `roots`
 
-~~~lean
-theorem exists_posDef_isometry_order_prime (p : ℕ) (hp : p.Prime) : ∃ A S : Matrix (Fin (p - 1)) (Fin (p - 1)) ℤ, H.IsPosDefIntMatrix S ∧ Aᵀ * S * A = S ∧ A ^ p = 1 ∧ (A - 1).det ≠ 0 := by
-~~~
+In this directory, [HilbertModularForms.WeightRaising](WeightRaising.lean#L481) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FieldIsomorphismTransport.lean](FieldIsomorphismTransport.lean#L780) at line 780
+- $( s \thinspace P : \mathbb{C} )$
 
-~~~lean
-theorem thE (hP : ThP) (hA : ThetaSeriesSL2Stable) (hK : ThK) (hC : CyclotomicFormAutomorphism) (hS : StrongApproximationReduction) (hQ : OpenSubgroupDetectsSquares) (hR : FourierSeriesBasicProperties) …
-~~~
+The conclusion is
+
+$$
+\exists \alpha \thinspace \beta : \mathbb{C} , \alpha + \beta = s \land \alpha \cdot \beta = P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem roots
+    (s P : ℂ) :
+    ∃ α β : ℂ, α + β = s ∧ α * β = P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FourierCoefficients"]
+    m1["WeightRaising"]
+    m2["FunctionsAnd<br/>Representations"]
+    m3["HeckeSums"]
+    m4["SerreConjecture"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[HilbertModularForms.FourierCoefficients](FourierCoefficients.lean) · [HilbertModularForms.WeightRaising](WeightRaising.lean) · [CuspForms.FunctionsAndRepresentations](../../Assembly/CuspForms/FunctionsAndRepresentations.lean) · [CuspFormVectors.HeckeSums](../CuspFormVectors/HeckeSums.lean) · [SolubleTransfers.SerreConjecture](../../Assembly/SolubleTransfers/SerreConjecture.lean)
 
 ## Files here
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 12 | [HilbertModularForms/FourierCoefficients](FourierCoefficients.lean) → [SolubleTransfers/StatementComparison](../../Assembly/SolubleTransfers/StatementComparison.lean) |
 | GaloisRepresentations | 2 | [HilbertModularForms/FieldIsomorphismTransport](FieldIsomorphismTransport.lean) → [LocalGlobalCM/FrobeniusApproximation](../../GaloisRepresentations/LocalGlobalCM/FrobeniusApproximation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [AdaptedRows](AdaptedRows.lean), imported by [Nu
 
 [Frames/AdaptedRows](AdaptedRows.lean) → [RootDiscriminantBound/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AdaptedRows.lean](AdaptedRows.lean#L269) at line 269
+## Statement of `val_add`
 
-~~~lean
-theorem adaptAtOf : AdaptAtOf := by
-~~~
+In this directory, [Frames.Rows](Rows.lean#L186) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Frame.lean](Frame.lean#L37) at line 37
+- $( c \thinspace c^{\prime} : K . C \to \mathbb{Z} )$
 
-~~~lean
-theorem frameFactsOf : FrameFactsOf := by
-~~~
+The conclusion is
+
+$$
+K . \mathsf{val} \thinspace ( c + c^{\prime} ) = K . \mathsf{val} \thinspace c + K . \mathsf{val} \thinspace c^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem val_add
+    (c c' : K.C → ℤ) :
+    K.val (c + c') = K.val c + K.val c'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StageHypotheses"]
+    m1["Rows"]
+    m2["UnitArithmetic"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RootDiscriminantBound.StageHypotheses](../StageHypotheses.lean) · [Frames.Rows](Rows.lean) · [RootDiscriminantBound.UnitArithmetic](../UnitArithmetic.lean) · [RootDiscriminantBound.Main](../Main.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 7 | [Frames/AdaptedRows](AdaptedRows.lean) → [RootDiscriminantBound/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

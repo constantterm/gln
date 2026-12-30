@@ -16,17 +16,51 @@ One exit from this directory is [ScalarDichotomy](ScalarDichotomy.lean), importe
 
 [CharacterFamilies/ScalarDichotomy](ScalarDichotomy.lean) → [OpenCurves/WallCrossing](../../MetabelianUnipotent/OpenCurves/WallCrossing.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ScalarDichotomy.lean](ScalarDichotomy.lean#L165) at line 165
+## Statement of `exists_openNormalSubgroup_le_openSubgroup`
 
-~~~lean
-theorem dp_of (hP : CharactersCocyclesFromValues ∧ RingLawsAndGerms ∧ FX ∧ SmallGrowthVanishing ∧ FreeLineConnected ∧ TT ∧ SL ∧ RestrictionCompositionFormRules ∧ InfiniteZerosVanishing ∧ OrderOfZeroOfFo…
-~~~
+In this directory, [CharacterFamilies.FunctionRing](FunctionRing.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ScalarMatrix.lean](ScalarMatrix.lean#L88) at line 88
+- $( U : \mathsf{OpenSubgroup} \thinspace Q )$
 
-~~~lean
-theorem dp_sc (ch : SubgroupLayerCondition O) (k : Continuous κ) (l : Continuous κ.symm) (e : ψ ∘ κ = ψ) (n : ψ (x 0) ≠ 1) {a : ℂ_[p]} (s : mx O x κ ψ = a • (1 : Matrix _ _ _)) (h : NodalCurveWithGroup.…
-~~~
+Here $\mathbf{N1}$ denotes `OpenNormalSubgroup`.
+
+The conclusion is
+
+$$
+\exists N : \mathbf{N1} \thinspace Q , N . \mathsf{toSubgroup} \le U . \mathsf{toSubgroup}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_openNormalSubgroup_le_openSubgroup
+    (U : OpenSubgroup Q) :
+    ∃ N : OpenNormalSubgroup Q, N.toSubgroup ≤ U.toSubgroup
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["FunctionRing"]
+    m2["Main"]
+    m3["Part02"]
+    m4["ValuesOfFamily"]
+    m5["CharacterExponential"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Reductions.Part01](../../Reductions/Part01.lean) · [CharacterFamilies.FunctionRing](FunctionRing.lean) · [OpenSubgroupRestriction.Main](../../OpenSubgroupRestriction/Main.lean) · [Assembly.Part02](../../Assembly/Part02.lean) · [Genericity.ValuesOfFamily](../Genericity/ValuesOfFamily.lean) · [DiscBounds.CharacterExponential](../../DiscBounds/CharacterExponential.lean)
 
 ## Files here
 
@@ -66,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DiscBounds | 4 | [CharacterFamilies/FunctionRing](FunctionRing.lean) → [DiscBounds/CharacterExponential](../../DiscBounds/CharacterExponential.lean) |
 | AnalyticCharacters | 1 | [CharacterFamilies/ScalarMatrix](ScalarMatrix.lean) → [AnalyticCharacters/ExponentialLogarithm](../../AnalyticCharacters/ExponentialLogarithm.lean) |
 | Genericity | 1 | [CharacterFamilies/FunctionRing](FunctionRing.lean) → [Genericity/ValuesOfFamily](../Genericity/ValuesOfFamily.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

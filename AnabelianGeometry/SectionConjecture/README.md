@@ -16,17 +16,45 @@ One exit from this directory is [OpenCurves/Statement](OpenCurves/Statement.lean
 
 [OpenCurves/Statement](OpenCurves/Statement.lean) → [Results/Definitions](../../Results/Definitions.lean) → [Results/All](../../Results/All.lean)
 
-From [OpenCurves/Statement.lean](OpenCurves/Statement.lean#L50) at line 50
+## Statement of `ord_eq_zero_iff`
 
-~~~lean
-structure OpenConclusion : Prop where
-~~~
+In this subtree, [Places.OrderFunction](Places/OrderFunction.lean#L89) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement/Main.lean](Statement/Main.lean#L10) at line 10
+- $\lbrace x : F \rbrace$
 
-~~~lean
-theorem SectionsAndComplements.sectionConjecture : SectionsAndComplements.SectionConjecture :=
-~~~
+The conclusion is
+
+$$
+\mathsf{ord} \thinspace w \thinspace x = 0 \leftrightarrow x \in w \land x^{-1} \in w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ord_eq_zero_iff
+    {x : F} :
+    ord w x = 0 ↔ x ∈ w ∧ x⁻¹ ∈ w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConstantReduction"]
+    m1["OrderFunction"]
+    m2["CuspsAndCentre"]
+    m3["RiemannRochConsequences"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Statement.ConstantReduction](Statement/ConstantReduction.lean) · [Places.OrderFunction](Places/OrderFunction.lean) · [FundamentalGroups.CuspsAndCentre](FundamentalGroups/CuspsAndCentre.lean) · [Places.RiemannRochConsequences](Places/RiemannRochConsequences.lean)
 
 ## Subdirectories
 
@@ -77,5 +105,3 @@ theorem SectionsAndComplements.sectionConjecture : SectionsAndComplements.Sectio
 | ReciprocityLaw | 10 | [HypothesisComparison/MochizukiHomTheorem](HypothesisComparison/MochizukiHomTheorem.lean) → [Layers/MochizukiHomTheorem](../ReciprocityLaw/Layers/MochizukiHomTheorem.lean) |
 | Results | 4 | [Examples/HyperellipticCurve](Examples/HyperellipticCurve.lean) → [Results/Main](../../Results/Main.lean) |
 | ProPReciprocityLaw | 1 | [ConstantExtensions/TensorProduct](ConstantExtensions/TensorProduct.lean) → [Converse/BaseChange](../ProPReciprocityLaw/Descent/Converse/BaseChange.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

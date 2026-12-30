@@ -16,17 +16,47 @@ One exit from this directory is [NearClasses/Defs](NearClasses/Defs.lean), impor
 
 [NearClasses/Defs](NearClasses/Defs.lean) → [SignComparison/Defs](../../SignComparison/Defs.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NearClasses/Defs.lean](NearClasses/Defs.lean#L11) at line 11
+## Statement of `mass_le_one`
 
-~~~lean
-theorem Shallow.sides_pos (B : Shallow S) : 0 < B.sides.1 ∧ 0 < B.sides.2 := ⟨one_pos, Real.exp_pos _⟩
-~~~
+In this directory, [Sides.ThreeMultiplicities](ThreeMultiplicities.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AuxiliarySystems/FlatFrames.lean](AuxiliarySystems/FlatFrames.lean#L53) at line 53
+- $( U )$
 
-~~~lean
-theorem exists_frames (r : 0 < R) (l : 0 ≤ Λ) (e : 0 < ε) : ∃ η > 0, ∀ᶠ p in late, ∀ t : Finset (Sys Ω), ∃ Y κ B, Y.Over S.const ⊤ ∧ 0 < κ ∧ Q.IsFlat (Y, κ) B p R ε ∧
-~~~
+The conclusion is
+
+$$
+( Q . \mathsf{above} \thinspace U ) . \mathsf{mass} \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mass_le_one
+    (U) :
+    (Q.above U).mass ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LatticePlacement"]
+    m1["ThreeMultiplicities"]
+    m2["Exchangeable<br/>ValuedFamilies"]
+    m3["HallLemma"]
+    m4["CellMultiplicities"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Sides.LatticePlacement](LatticePlacement.lean) · [Sides.ThreeMultiplicities](ThreeMultiplicities.lean) · [SampledSystems.ExchangeableValuedFamilies](../../Foundations/SampledSystems/ExchangeableValuedFamilies.lean) · [SampledSystems.HallLemma](../../Foundations/SampledSystems/HallLemma.lean) · [Sides.CellMultiplicities](CellMultiplicities.lean)
 
 ## Subdirectories
 
@@ -76,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClassProducts.lean | 1 | [NearClasses/Defs](NearClasses/Defs.lean) → [Descent/ClassProducts](../ClassProducts.lean) |
 | Classes | 1 | [NearClasses/Defs](NearClasses/Defs.lean) → [Classes/Length](../Classes/Length.lean) |
 | Congruence | 1 | [AuxiliarySystems/FlatFrames](AuxiliarySystems/FlatFrames.lean) → [Limit/Main](../../Congruence/FibreToQuadrics/Types/Limit/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

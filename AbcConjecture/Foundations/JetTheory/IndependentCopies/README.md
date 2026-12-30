@@ -16,17 +16,52 @@ One exit from this directory is [Renamings](Renamings.lean), imported by [PadicP
 
 [IndependentCopies/Renamings](Renamings.lean) → [JetGap/Part02](../../../../AbelianVarieties/PadicPeriodBound/JetGap/Part02.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Renamings.lean](Renamings.lean#L121) at line 121
+## Statement of `off_iff`
 
-~~~lean
-theorem exchange_conj_renaming {σ g : Ren} {J J' : Finset Name} (hσ : ExchangesNames σ J J') {I' : Finset Name} (hg : Renaming g.1 I') :
-~~~
+In this directory, [IndependentCopies.Renamings](Renamings.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Mean.lean](Mean.lean#L135) at line 135
+- $\lbrace I : \mathsf{Finset} \thinspace \mathsf{Name} \rbrace$
 
-~~~lean
-theorem Apart.tendsto_bary (h : Apart x p) (hr : ∀ i, nrm (x i) ≤ r) :
-~~~
+- $\lbrace \omega \thinspace \omega^{\prime} : \mathbf{N1} \rbrace$
+
+Here $\mathbf{N1}$ denotes `NameSampleSpace`.
+
+The conclusion is
+
+$$
+\mathsf{off} \thinspace I \thinspace \omega \thinspace \omega^{\prime} \leftrightarrow \forall n \notin I , \omega \thinspace n = \omega^{\prime} \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem off_iff
+    {I : Finset Name}
+    {ω ω' : NameSampleSpace} :
+    off I ω ω' ↔ ∀ n ∉ I, ω n = ω' n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Variables"]
+    m1["Renamings"]
+    m2["ExchangeArgument"]
+    m3["Independence"]
+    m4["Part02"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[JetTheory.Variables](../Variables.lean) · [IndependentCopies.Renamings](Renamings.lean) · [IndependentCopies.ExchangeArgument](ExchangeArgument.lean) · [IndependentCopies.Independence](Independence.lean) · [JetGap.Part02](../../../../AbelianVarieties/PadicPeriodBound/JetGap/Part02.lean)
 
 ## Files here
 
@@ -57,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Projections.lean | 3 | [IndependentCopies/ExchangeArgument](ExchangeArgument.lean) → [JetTheory/Projections](../Projections.lean) |
 | NumberFields | 2 | [IndependentCopies/Renamings](Renamings.lean) → [SymmetryLemma/IndependentUniformApproximations](../../../NumberFields/Effective/SymmetryLemma/IndependentUniformApproximations.lean) |
 | AbelianVarieties | 1 | [IndependentCopies/Renamings](Renamings.lean) → [JetGap/Part02](../../../../AbelianVarieties/PadicPeriodBound/JetGap/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

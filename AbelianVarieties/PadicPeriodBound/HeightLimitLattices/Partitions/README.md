@@ -16,17 +16,50 @@ One exit from this directory is [ShiftedSumNorm](ShiftedSumNorm.lean), imported 
 
 [Partitions/ShiftedSumNorm](ShiftedSumNorm.lean) → [TorsionCongruence/ShortFixedVectors](../TorsionCongruence/ShortFixedVectors.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ShiftedSumNorm.lean](ShiftedSumNorm.lean#L95) at line 95
+## Statement of `restrict_extend₂`
 
-~~~lean
-theorem shiftedSumNormUpperBound_holds : ShiftedSumNormUpperBound := by
-~~~
+In this directory, [Partitions.FiniteSet](FiniteSet.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteSet.lean](FiniteSet.lean#L130) at line 130
+- $( I : \mathsf{Finset} \thinspace \mathsf{Name} )$
 
-~~~lean
-theorem partitionSystemStatement_holds : PartitionSystemStatement := by
-~~~
+- $( a : \mathsf{Wd} \thinspace I )$
+
+The conclusion is
+
+$$
+\mathsf{rs} \thinspace I \thinspace ( \mathsf{extend} \thinspace I \thinspace a ) = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem restrict_extend₂
+    (I : Finset Name)
+    (a : Wd I) :
+    rs I (extend I a) = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DisjointFlat"]
+    m1["FiniteSet"]
+    m2["Entropy"]
+    m3["ShortFixedVectors"]
+    m4["Statement"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Partitions.DisjointFlat](DisjointFlat.lean) · [Partitions.FiniteSet](FiniteSet.lean) · [Partitions.Entropy](Entropy.lean) · [TorsionCongruence.ShortFixedVectors](../TorsionCongruence/ShortFixedVectors.lean) · [MonomialMatrices.Statement](../MonomialMatrices/Statement.lean)
 
 ## Files here
 
@@ -63,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LevelData | 1 | [Partitions/ShiftedSumNorm](ShiftedSumNorm.lean) → [LevelData/CellAction](../LevelData/CellAction.lean) |
 | MonomialMatrices | 1 | [Partitions/FiniteSet](FiniteSet.lean) → [MonomialMatrices/Statement](../MonomialMatrices/Statement.lean) |
 | Parts | 1 | [Partitions/LetterChains](LetterChains.lean) → [Parts/Part01](../Parts/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

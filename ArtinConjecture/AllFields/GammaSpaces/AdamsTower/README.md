@@ -16,17 +16,47 @@ One exit from this directory is [UnderCategory](UnderCategory.lean), imported by
 
 [AdamsTower/UnderCategory](UnderCategory.lean) → [SphericalLifts/UniversalProperty](../SphericalLifts/UniversalProperty.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UnderCategory.lean](UnderCategory.lean#L104) at line 104
+## Statement of `exists_zeroExt`
 
-~~~lean
-theorem exists_under {p : ℕ} [Fact p.Prime] {I : Type} [SmallCategory I] {X : I ⥤ GSp} {M : D (ZMod p) I} [M.IsLE 0]
-~~~
+In this directory, [AdamsTower.Collage](Collage.lean#L156) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L49) at line 49
+- $( S : \mathsf{Cx} \thinspace p \thinspace I )$
 
-~~~lean
-theorem exists_obj (M : D (ZMod p) I) [M.IsLE 0] (h : Van M M 2) : ∃ X : I ⥤ GSp, Nonempty ((chD (ZMod p) I).obj X ≅ M) := by
-~~~
+The conclusion is
+
+$$
+\exists A : \mathsf{Cx} \thinspace p \thinspace ( \mathsf{Col} \thinspace u ) , ( \forall j \thinspace ( x : A . M \thinspace ( l \thinspace j ) ) , x = 0 ) \land A . \mathsf{comap} \thinspace ( \mathsf{inr} \thinspace u ) = S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma exists_zeroExt
+    (S : Cx p I) :
+    ∃ A : Cx p (Col u), (∀ j (x : A.M (l j)), x = 0) ∧ A.comap (inr u) = S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DerivedCategory"]
+    m1["Collage"]
+    m2["RigidityDegreeZero"]
+    m3["Rigidity"]
+    m4["Reduction"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[SphericalLifts.DerivedCategory](../SphericalLifts/DerivedCategory.lean) · [AdamsTower.Collage](Collage.lean) · [AdamsTower.RigidityDegreeZero](RigidityDegreeZero.lean) · [SphericalLifts.Rigidity](../SphericalLifts/Rigidity.lean) · [SphericalWittVectors.Reduction](../SphericalWittVectors/Reduction.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SphericalLifts | 2 | [AdamsTower/UnderCategory](UnderCategory.lean) → [SphericalLifts/UniversalProperty](../SphericalLifts/UniversalProperty.lean) |
 | StableCategory | 1 | [AdamsTower/Main](Main.lean) → [StableCategory/AdamsObstruction](../StableCategory/AdamsObstruction.lean) |
 | Straightening | 1 | [AdamsTower/Existence](Existence.lean) → [Straightening/TateLifting](../Straightening/TateLifting.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

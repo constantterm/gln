@@ -16,17 +16,47 @@ One exit from this directory is [CrystallineConjugation](CrystallineConjugation.
 
 [ConjugateFamilies/CrystallineConjugation](CrystallineConjugation.lean) → [KisinComponent/ChangeOfBasis](../../RankInduction/PotentialDiagonalizability/KisinComponent/ChangeOfBasis.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CrystallineConjugation.lean](CrystallineConjugation.lean#L15) at line 15
+## Statement of `conj_mul`
 
-~~~lean
-theorem transport (H : Subgroup (PadicHodge.Γ p)) (ρ : PadicHodge.LRep p n) (Y : GL (Fin n) (PadicHodge.Qp p)) (hc : PadicHodge.Crys H ρ)
-~~~
+In this directory, [ConjugateFamilies.Bounds](Bounds.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Bounds.lean](Bounds.lean#L136) at line 136
+- $( A \thinspace B \thinspace M : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{PadicAlgCl} \thinspace p ) )$
 
-~~~lean
-theorem conj_inv_conj₂ (B : GL (Fin n) (AutomorphyLiftingStatement.Ol p)) (σ : AutomorphyLiftingStatement.Rep n (AutomorphyLiftingStatement.Ol p)) : LocalLiftingRing.cj B⁻¹ (LocalLiftingRing.cj B σ) = σ…
-~~~
+The conclusion is
+
+$$
+A \cdot B \cdot M \cdot ( A \cdot B )^{-1} = A \cdot ( B \cdot M \cdot B^{-1} ) \cdot A^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_mul
+    (A B M : GL (Fin n) (PadicAlgCl p)) :
+    A * B * M * (A * B)⁻¹ = A * (B * M * B⁻¹) * A⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DiagonalConjugateFamily"]
+    m1["Bounds"]
+    m2["SmithNormalForm"]
+    m3["Defs"]
+    m4["CrystallineConjugation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ConjugateFamilies.DiagonalConjugateFamily](DiagonalConjugateFamily.lean) · [ConjugateFamilies.Bounds](Bounds.lean) · [ConjugateFamilies.SmithNormalForm](SmithNormalForm.lean) · [LocalLiftingRings.Defs](../../../../Functoriality/SmallRank/GaloisRepresentations/LocalLiftingRings/Defs.lean) · [ConjugateFamilies.CrystallineConjugation](CrystallineConjugation.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 1 | [ConjugateFamilies/CrystallineConjugation](CrystallineConjugation.lean) → [KisinComponent/ChangeOfBasis](../../RankInduction/PotentialDiagonalizability/KisinComponent/ChangeOfBasis.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

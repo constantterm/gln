@@ -16,17 +16,50 @@ One exit from this directory is [Doubling](Doubling.lean), imported by [AllDegre
 
 [SymmetryLemma/Doubling](Doubling.lean) → [SingleScale/SymmetricDoubling](../../AllDegrees/SingleScale/SymmetricDoubling.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Doubling.lean](Doubling.lean#L166) at line 166
+## Statement of `overwrite_own_letters`
 
-~~~lean
-theorem symDouble_of : SymDouble_of := fun _ _ hR hX hD hF => symDouble hR hX hD hF
-~~~
+In this directory, [SymmetryLemma.IndependentCopies](IndependentCopies.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IndependentCopies.lean](IndependentCopies.lean#L124) at line 124
+- $( I : \mathsf{Finset} \thinspace \mathsf{Name} )$
 
-~~~lean
-theorem distEqOfIndep_of : DistEqOfIndep_of := fun _ _ => distEqOfIndep
-~~~
+- $( \omega : \mathbf{N1} )$
+
+Here $\mathbf{N1}$ denotes `NameSampleSpace`, $\mathbf{N2}$ denotes `CoordinateRestriction`.
+
+The conclusion is
+
+$$
+\mathsf{ovr} \thinspace I \thinspace ( \mathbf{N2}_{2} \thinspace I \thinspace \omega ) \thinspace \omega = \omega
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem overwrite_own_letters
+    (I : Finset Name)
+    (ω : NameSampleSpace) :
+    ovr I (CoordinateRestriction₂ I ω) ω = ω
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StatementPrerequisites"]
+    m1["IndependentCopies"]
+    m2["Main"]
+    m3["SymmetricDoubling"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[SymmetryLemma.StatementPrerequisites](StatementPrerequisites.lean) · [SymmetryLemma.IndependentCopies](IndependentCopies.lean) · [SymmetryLemma.Main](Main.lean) · [SingleScale.SymmetricDoubling](../../AllDegrees/SingleScale/SymmetricDoubling.lean)
 
 ## Files here
 
@@ -66,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllDegrees | 3 | [SymmetryLemma/Doubling](Doubling.lean) → [SingleScale/SymmetricDoubling](../../AllDegrees/SingleScale/SymmetricDoubling.lean) |
 | Scale | 3 | [SymmetryLemma/Main](Main.lean) → [Scale/Lemmas](../Scale/Lemmas.lean) |
 | RootDiscriminantBound | 1 | [SymmetryLemma/IndependentUniformApproximations](IndependentUniformApproximations.lean) → [BasePoint/FrameIndependence](../../RootDiscriminantBound/BasePoint/FrameIndependence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

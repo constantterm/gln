@@ -16,17 +16,47 @@ One exit from this directory is [SchrodingerCommutantScalar](SchrodingerCommutan
 
 [ThetaLevel/SchrodingerCommutantScalar](SchrodingerCommutantScalar.lean) → [PolarisedAbelianSchemes/ThetaModuliOfFramed](../../ModuliSpaces/PolarisedAbelianSchemes/ThetaModuliOfFramed.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SchrodingerCommutantScalar.lean](SchrodingerCommutantScalar.lean#L152) at line 152
+## Statement of `thetaChar_zero_right`
 
-~~~lean
-theorem AlgebraicGeometry.ThetaLevel.exists_eq_smul_one_of_forall_mul_schrodMat_eq_schrodMat_mul
-~~~
+In this directory, [ThetaLevel.IntertwinerExists](IntertwinerExists.lean#L459) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SchrodingerMatrixMultiplicative.lean](SchrodingerMatrixMultiplicative.lean#L59) at line 59
+- $( k : \mathbf{N1} \thinspace \delta )$
 
-~~~lean
-theorem AlgebraicGeometry.ThetaLevel.schrodMat_one_and_schrodMat_mul
-~~~
+Here $\mathbf{N1}$ denotes `LevelGroupAuxType`.
+
+The conclusion is
+
+$$
+\mathsf{thetaChar} \thinspace \delta \thinspace d \thinspace B \thinspace \omega \thinspace k \thinspace 0 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem thetaChar_zero_right
+    (k : LevelGroupAuxType δ) :
+    thetaChar δ d B ω k 0 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["IntertwinerExists"]
+    m2["LevelGroup"]
+    m3["ThetaModuliOfFramed"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [ThetaLevel.IntertwinerExists](IntertwinerExists.lean) · [ThetaGroups.LevelGroup](../../../Definitions/ThetaGroups/LevelGroup.lean) · [PolarisedAbelianSchemes.ThetaModuliOfFramed](../../ModuliSpaces/PolarisedAbelianSchemes/ThetaModuliOfFramed.lean)
 
 ## Files here
 
@@ -55,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ModuliSpaces | 3 | [ThetaLevel/IntertwinerExists](IntertwinerExists.lean) → [PolarisedAbelianSchemes/ThetaModuliOfFramed](../../ModuliSpaces/PolarisedAbelianSchemes/ThetaModuliOfFramed.lean) |
 | FramedPolarised | 2 | [ThetaLevel/SchrodingerCommutantScalar](SchrodingerCommutantScalar.lean) → [FramedPolarised/SchrodingerFrameIdempotents](../FramedPolarised/SchrodingerFrameIdempotents.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

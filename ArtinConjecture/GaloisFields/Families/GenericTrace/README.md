@@ -16,17 +16,49 @@ One exit from this directory is [FieldExtension](FieldExtension.lean), imported 
 
 [GenericTrace/FieldExtension](FieldExtension.lean) → [HidaFamilies/FirstConclusion](../../Assembly/HidaFamilies/FirstConclusion.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FieldExtension.lean](FieldExtension.lean#L80) at line 80
+## Statement of `hasRank_or_rankAtPoint_eq_zero₂`
 
-~~~lean
-theorem ArtinGalois.Fam.F8t_gen.traceAtFieldPoint_holds : ArtinGalois.Fam.F8t_gen.TraceAtFieldPoint := by
-~~~
+In this directory, [GenericTrace.SpacesAtPoint](SpacesAtPoint.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Lift.lean](Lift.lean#L40) at line 40
+- $( \mathsf{rk} : \mathbb{N} \to \mathbb{N} )$
 
-~~~lean
-theorem ArtinGalois.Fam.F8t_gen.p_Lift_holds : ArtinGalois.Fam.F8t_gen.P_Lift := by
-~~~
+Here $\mathbf{N1}$ denotes `HasAttainedRank`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace y \thinspace \mathsf{rk} \lor \mathsf{rankAtPoint} \thinspace y \thinspace \mathsf{rk} = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hasRank_or_rankAtPoint_eq_zero₂
+    (rk : ℕ → ℕ) :
+    HasAttainedRank y rk ∨ rankAtPoint y rk = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ReadingsDefs"]
+    m1["SpacesAtPoint"]
+    m2["InfiniteFieldDeterminant"]
+    m3["OccurrenceByKernel"]
+    m4["UnobstructedExtension"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[GenericTrace.ReadingsDefs](ReadingsDefs.lean) · [GenericTrace.SpacesAtPoint](SpacesAtPoint.lean) · [GenericTrace.InfiniteFieldDeterminant](InfiniteFieldDeterminant.lean) · [AuxiliaryFamilies.OccurrenceByKernel](../AuxiliaryFamilies/OccurrenceByKernel.lean) · [GenericTrace.UnobstructedExtension](UnobstructedExtension.lean)
 
 ## Files here
 
@@ -77,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Statements | 3 | [GenericTrace/ReadingsDefs](ReadingsDefs.lean) → [FamilyAssembly/FirstHypotheses](../../Statements/FamilyAssembly/FirstHypotheses.lean) |
 | ClassicalPointTrace | 2 | [GenericTrace/TraceStatements](TraceStatements.lean) → [ClassicalPointTrace/Statements](../ClassicalPointTrace/Statements.lean) |
 | TraceLimitMap | 2 | [GenericTrace/TraceStatements](TraceStatements.lean) → [TraceLimitMap/Main](../TraceLimitMap/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

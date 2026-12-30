@@ -16,17 +16,52 @@ One exit from this directory is [Places/QuadraticExtensions](Places/QuadraticExt
 
 [Places/QuadraticExtensions](Places/QuadraticExtensions.lean) → [Reciprocity/TotallyRealCharacters](../Assembly/Reciprocity/TotallyRealCharacters.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Places/QuadraticExtensions.lean](Places/QuadraticExtensions.lean#L75) at line 75
+## Statement of `mem_gal_iff`
 
-~~~lean
-theorem fQuad : SplitImaginaryQuadraticExists := QuadraticExtensionGalois.fQuadOf UnitaryTraceFormula.qFT
-~~~
+In this subtree, [Places.ComplexConjugation](Places/ComplexConjugation.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CMFields/ConjugatePlaces.lean](CMFields/ConjugatePlaces.lean#L412) at line 412
+- $\lbrace k : \mathsf{Fld} \rbrace$
 
-~~~lean
-theorem orb_fin (w : Pl E) (δ : GL (Fin (2 * Rank.r)) (Fv E w)) :
-~~~
+- $\lbrace g : G \rbrace$
+
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace k \leftrightarrow \forall x \in k , g \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_gal_iff
+    {k : Fld}
+    {g : G} :
+    g ∈ Gal k ↔ ∀ x ∈ k, g x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AttachedGalois<br/>Representations"]
+    m1["ComplexConjugation"]
+    m2["CuspFormDefs"]
+    m3["GaloisModel"]
+    m4["AnnihilationFromShifting"]
+    m5["AllWeightsConditional"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Definitions.AttachedGaloisRepresentations](../../../Functoriality/SmallRank/AutomorphicForms/Definitions/AttachedGaloisRepresentations.lean) · [Places.ComplexConjugation](Places/ComplexConjugation.lean) · [TensorProductLifting.CuspFormDefs](../../../Functoriality/SmallRank/GaloisRepresentations/TensorProductLifting/CuspFormDefs.lean) · [AutomorphyLifting.GaloisModel](../../../Functoriality/SmallRank/Statements/AutomorphyLifting/GaloisModel.lean) · [LocalGlobalCompatibility.AnnihilationFromShifting](../Assembly/LocalGlobalCompatibility/AnnihilationFromShifting.lean) · [LocalGlobalCompatibility.AllWeightsConditional](../Assembly/LocalGlobalCompatibility/AllWeightsConditional.lean)
 
 ## Subdirectories
 
@@ -59,5 +94,3 @@ theorem orb_fin (w : Pl E) (δ : GL (Fin (2 * Rank.r)) (Fv E w)) :
 | Assembly | 12 | [Places/QuadraticExtensions](Places/QuadraticExtensions.lean) → [Reciprocity/TotallyRealCharacters](../Assembly/Reciprocity/TotallyRealCharacters.lean) |
 | HeckeAlgebras | 11 | [CMFields/ConjugatePlaces](CMFields/ConjugatePlaces.lean) → [UnitaryOperators/GenericElement](../HeckeAlgebras/UnitaryOperators/GenericElement.lean) |
 | Families | 7 | [CMFields/PrimeRepresentatives](CMFields/PrimeRepresentatives.lean) → [GenericRoots/ClassicalWeightFiniteness](../Families/GenericRoots/ClassicalWeightFiniteness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

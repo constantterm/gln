@@ -16,17 +16,58 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [FormStabilizer/Main](Main.lean) → [UnramifiedTowers/Openness](../Openness.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `towerAlgEquiv_a`
 
-~~~lean
-theorem form_stabilizer_level : Lvl_Cut p := by
-~~~
+In this directory, [FormStabilizer.TowerAction](TowerAction.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TowerAction.lean](TowerAction.lean#L76) at line 76
+- $( T : \mathsf{Pre0} \thinspace A )$
 
-~~~lean
-theorem tower_forms_monotone (p : ℕ) [Fact p.Prime] : Mono_Cut p := by
-~~~
+- $( \mathsf{hE} : T . E = \top )$
+
+- $( d : X . F )$
+
+- $( z : T . \mathsf{KK} )$
+
+The conclusion is
+
+$$
+\mathsf{towerAlgEquiv} \thinspace T \thinspace \mathsf{hE} \thinspace d \thinspace z = T . a \thinspace d \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem towerAlgEquiv_a
+    (T : Pre0 A)
+    (hE : T.E = ⊤)
+    (d : X.F)
+    (z : T.KK) :
+    towerAlgEquiv T hE d z = T.a d z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FreeQuotientStatements"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>UnramifiedTowers.FormStabilizer.TowerAction"]
+    m2["RatioStabiliserSubgroup"]
+    m3["InvariantForms"]
+    m4["Main"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>UnramifiedTowers.FormStabilizer.TowerAction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[UnramifiedTowers.FreeQuotientStatements](../FreeQuotientStatements.lean) · [FormStabilizer.TowerAction](TowerAction.lean) · [CuspsOfOpenSubgroups.RatioStabiliserSubgroup](../../GenusBound/CuspsOfOpenSubgroups/RatioStabiliserSubgroup.lean) · [FormStabilizer.InvariantForms](InvariantForms.lean) · [ZeroDeterminedByForm.Main](../ZeroDeterminedByForm/Main.lean) · [FormStabilizer.TowerAction](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/UnramifiedTowers/FormStabilizer/TowerAction.lean)
 
 ## Files here
 
@@ -59,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 3 | [FormStabilizer/Main](Main.lean) → [FormStabilizer/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/UnramifiedTowers/FormStabilizer/Main.lean) |
 | Openness.lean | 1 | [FormStabilizer/Main](Main.lean) → [UnramifiedTowers/Openness](../Openness.lean) |
 | ZeroDeterminedByForm | 1 | [FormStabilizer/TowerAction](TowerAction.lean) → [ZeroDeterminedByForm/Main](../ZeroDeterminedByForm/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,44 @@ One exit from this directory is [UniformMixing](UniformMixing.lean), imported by
 
 [HoweMoore/UniformMixing](UniformMixing.lean) → [ArithmeticGroup/HoweMoore](../HoweMoore.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UniformMixing.lean](UniformMixing.lean#L40) at line 40
+## Statement of `volume_domain`
 
-~~~lean
-theorem uniform : TendstoUniformly (fun a x => ∫ g, f (x * (g * a, 1)) * ψ g) (fun _ => (∫ x, f x ∂prob) * ∫ g, ψ g) l := by
-~~~
+In this directory, [HoweMoore.Main](Main.lean#L20) gives the following theorem. Section variables and instances remain in scope.
 
-From [WeakPairing.lean](WeakPairing.lean#L118) at line 118
+The conclusion is
 
-~~~lean
-theorem Bdd.tendsto_right [T2Space X] [μ.IsMulRightInvariant] (b : Bdd C f) {s : Set X} (m : MeasurableSet s) (c : IsCompact (closure s)) :
-~~~
+$$
+\mathsf{volume} \thinspace \mathsf{domain} \ne \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem volume_domain :
+    volume domain ≠ ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeakPairing"]
+    m1["Main"]
+    m2["RootGroupsMautner"]
+    m3["Modulus"]
+    m4["UniformMixing"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[HoweMoore.WeakPairing](WeakPairing.lean) · [HoweMoore.Main](Main.lean) · [HoweMoore.RootGroupsMautner](RootGroupsMautner.lean) · [ArithmeticGroup.Modulus](../Modulus.lean) · [HoweMoore.UniformMixing](UniformMixing.lean)
 
 ## Files here
 
@@ -57,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SteinbergForms | 2 | [HoweMoore/WeakPairing](WeakPairing.lean) → [HoweMoore/Main](../../../SteinbergForms/ArithmeticGroups/HoweMoore/Main.lean) |
 | HoweMoore.lean | 1 | [HoweMoore/UniformMixing](UniformMixing.lean) → [ArithmeticGroup/HoweMoore](../HoweMoore.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

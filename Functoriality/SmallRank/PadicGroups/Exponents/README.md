@@ -16,17 +16,49 @@ One exit from this directory is [JacquetModules](JacquetModules.lean), imported 
 
 [Exponents/JacquetModules](JacquetModules.lean) → [JacquetModules/Admissibility](../JacquetModules/Admissibility.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [JacquetModules.lean](JacquetModules.lean#L106) at line 106
+## Statement of `lev_zero`
 
-~~~lean
-theorem ann_prod' {R ι : Type} [CommRing R] [Algebra ℂ R] [Fintype ι]
-~~~
+In this directory, [Exponents.RootSums](RootSums.lean#L231) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GeneralLinear.lean](GeneralLinear.lean#L152) at line 152
+- $( g : \mathsf{Sp} \thinspace n \thinspace ( \mathsf{Fv} \thinspace F \thinspace v ) )$
 
-~~~lean
-theorem exponentsGL_of_primitiveLocalInputs (h5 : PrimitiveLocalInputs v n) (hm : StMod n v) : InExpGL 𝔣 := by
-~~~
+The conclusion is
+
+$$
+g \in \mathsf{leviSp} \thinspace v \thinspace ( 0 : \mathsf{Fin} \thinspace n \to \mathbb{Z} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lev_zero
+    (g : Sp n (Fv F v)) :
+    g ∈ leviSp v (0 : Fin n → ℤ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["JacquetModules"]
+    m1["RootSums"]
+    m2["AdjacentChambers"]
+    m3["UnipotentModulus"]
+    m4["Symplectic"]
+    m5["IwasawaIntegration"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Exponents.JacquetModules](JacquetModules.lean) · [Exponents.RootSums](RootSums.lean) · [IntertwiningOperators.AdjacentChambers](../IntertwiningOperators/AdjacentChambers.lean) · [IntertwiningOperators.UnipotentModulus](../IntertwiningOperators/UnipotentModulus.lean) · [Exponents.Symplectic](Symplectic.lean) · [Decompositions.IwasawaIntegration](../Decompositions/IwasawaIntegration.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Decompositions | 1 | [Exponents/RootSums](RootSums.lean) → [Decompositions/IwasawaIntegration](../Decompositions/IwasawaIntegration.lean) |
 | JacquetModules | 1 | [Exponents/JacquetModules](JacquetModules.lean) → [JacquetModules/Admissibility](../JacquetModules/Admissibility.lean) |
 | WhittakerFunctionals | 1 | [Exponents/GeneralLinear](GeneralLinear.lean) → [WhittakerFunctionals/BruhatCells](../WhittakerFunctionals/BruhatCells.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

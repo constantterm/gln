@@ -16,17 +16,47 @@ One exit from this directory is [KunzeStein/HolderConverse](KunzeStein/HolderCon
 
 [KunzeStein/HolderConverse](KunzeStein/HolderConverse.lean) → [ArchimedeanComponents/KunzeStein](../../../../Results/AllFields/ArchimedeanComponents/KunzeStein.lean) → [ArchimedeanComponents/Main](../../../../Results/AllFields/ArchimedeanComponents/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [KunzeStein/HolderConverse.lean](KunzeStein/HolderConverse.lean#L69) at line 69
+## Statement of `modulus_mul₃`
 
-~~~lean
-theorem dual : St_dual := fun _ _ _ _ _ _ _ _ hp hΦ h => Dual.strong hp hΦ fun F hF _ _ h1 => h F hF h1
-~~~
+In this subtree, [KunzeStein.Basic](KunzeStein/Basic.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KunzeStein/Theorem.lean](KunzeStein/Theorem.lean#L29) at line 29
+- $( s \thinspace t : K )$
 
-~~~lean
-theorem formItself : End := end_of allCoefficients kunzeStein fun _ _ _ _ _ hn => ⟨inv hn, s_perp hn, bipolarKernelExistence_holds hn, s_vecs hn, hilbertSpaceRealization hn, (s_main hn).2⟩
-~~~
+The conclusion is
+
+$$
+\mathsf{md} \thinspace d \thinspace ( s \cdot t ) = \mathsf{md} \thinspace d \thinspace s \cdot \mathsf{md} \thinspace d \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem modulus_mul₃
+    (s t : K) :
+    md d (s * t) = md d s * md d t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Steps"]
+    m1["Basic"]
+    m2["HolderConverse"]
+    m3["Convolution"]
+    m4["CuspFormCoefficient"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[KunzeStein.Steps](KunzeStein/Steps.lean) · [KunzeStein.Basic](KunzeStein/Basic.lean) · [KunzeStein.HolderConverse](KunzeStein/HolderConverse.lean) · [KunzeStein.Convolution](KunzeStein/Convolution.lean) · [KunzeStein.CuspFormCoefficient](KunzeStein/CuspFormCoefficient.lean)
 
 ## Subdirectories
 
@@ -55,5 +85,3 @@ theorem formItself : End := end_of allCoefficients kunzeStein fun _ _ _ _ _ hn =
 | Results | 4 | [KunzeStein/AllVectors](KunzeStein/AllVectors.lean) → [ArchimedeanComponents/WeakContainment](../../../../Results/AllFields/ArchimedeanComponents/WeakContainment.lean) |
 | AutomorphicForms | 2 | [KunzeStein/Theorem](KunzeStein/Theorem.lean) → [CuspidalSpectrum/Temperedness](../AutomorphicForms/CuspidalSpectrum/Temperedness.lean) |
 | Statements | 1 | [KunzeStein/Main](KunzeStein/Main.lean) → [Representations/Steps](../Statements/Representations/Steps.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

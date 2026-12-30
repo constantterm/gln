@@ -16,17 +16,52 @@ One exit from this directory is [LiftingStatements](LiftingStatements.lean), imp
 
 [CrystallineRings/LiftingStatements](LiftingStatements.lean) → [AutomorphyLifting/HodgeTateWeightComparison](../../AutomorphicForms/AutomorphyLifting/HodgeTateWeightComparison.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LiftingStatements.lean](LiftingStatements.lean#L1383) at line 1383
+## Statement of `coe_sub_one_apply_eq_map`
 
-~~~lean
-theorem fldOf_holds : CrystallineStepStatements.T.FldOf := by
-~~~
+In this directory, [CrystallineRings.LiftingStatements](LiftingStatements.lean#L1234) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HodgeTypeIntersection.lean](HodgeTypeIntersection.lean#L474) at line 474
+- $( M : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace m ) \thinspace ( \mathsf{Fin} \thinspace m ) \thinspace ( \mathsf{Ol} \thinspace l ) )$
 
-~~~lean
-theorem pts : DilationPointStatement.Pts := by
-~~~
+- $( i \thinspace j : \mathsf{Fin} \thinspace m )$
+
+The conclusion is
+
+$$
+( ( ( M - 1 ) \thinspace i \thinspace j : \mathsf{Ol} \thinspace l ) : \mathsf{Ql} \thinspace l ) = ( M . \mathsf{map} \thinspace ( ( \uparrow ) : \mathsf{Ol} \thinspace l \to \mathsf{Ql} \thinspace l ) - 1 ) \thinspace i \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coe_sub_one_apply_eq_map
+    (M : Matrix (Fin m) (Fin m) (Ol l))
+    (i j : Fin m) :
+    (((M - 1) i j : Ol l) : Ql l) = (M.map ((↑) : Ol l → Ql l) - 1) i j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnramifiedCrystalline"]
+    m1["LiftingStatements"]
+    m2["Main02"]
+    m3["DecompositionGroup"]
+    m4["HodgeTypeIntersection"]
+    m5["WeightRangeLaw"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AdmissibleRepresentations.UnramifiedCrystalline](../../../../Functoriality/SmallRank/PadicHodgeTheory/AdmissibleRepresentations/UnramifiedCrystalline.lean) · [CrystallineRings.LiftingStatements](LiftingStatements.lean) · [PotentialDiagonalisability.Main02](../../../../Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/Main02.lean) · [AdmissibleRepresentations.DecompositionGroup](../../../../Functoriality/SmallRank/PadicHodgeTheory/AdmissibleRepresentations/DecompositionGroup.lean) · [CrystallineRings.HodgeTypeIntersection](HodgeTypeIntersection.lean) · [CrystallineRings.WeightRangeLaw](WeightRangeLaw.lean)
 
 ## Files here
 
@@ -62,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SemistableFamilies | 2 | [CrystallineRings/LiftingStatements](LiftingStatements.lean) → [SemistableFamilies/IsomorphismInvariance](../SemistableFamilies/IsomorphismInvariance.lean) |
 | WeightChangeAtP | 2 | [CrystallineRings/LiftingStatements](LiftingStatements.lean) → [WeightChangeAtP/DeRhamLifting](../WeightChangeAtP/DeRhamLifting.lean) |
 | DiagonalPoints | 1 | [CrystallineRings/HodgeTypeIntersection](HodgeTypeIntersection.lean) → [DiagonalPoints/Existence](../DiagonalPoints/Existence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

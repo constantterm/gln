@@ -16,17 +16,47 @@ One exit from this directory is [AdjointSpan](AdjointSpan.lean), imported by [Si
 
 [LieAlgebra/AdjointSpan](AdjointSpan.lean) → [Assembly/Main](../../../Assembly/Main.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AdjointSpan.lean](AdjointSpan.lean#L232) at line 232
+## Statement of `mem_anticommuting_iff`
 
-~~~lean
-theorem rational_adjoint_span_lieSubalgebra : A1c := by
-~~~
+In this directory, [LieAlgebra.AnticommutingIdeal](AnticommutingIdeal.lean#L12) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AnticommutingIdeal.lean](AnticommutingIdeal.lean#L73) at line 73
+- $\lbrace J \thinspace a : \mathsf{Mat} \thinspace g \thinspace \mathbb{R} \rbrace$
 
-~~~lean
-theorem anticommuting_part_ideal : A5 := by
-~~~
+The conclusion is
+
+$$
+a \in \mathsf{pp} \thinspace J \leftrightarrow a \cdot J + J \cdot a = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mem_anticommuting_iff
+    {J a : Mat g ℝ} :
+    a ∈ pp J ↔ a * J + J * a = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part02"]
+    m1["AnticommutingIdeal"]
+    m2["Assembly.Main"]
+    m3["OptimalSubvarieties.Main"]
+    m4["GeometricDefs"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Statements.Part02](../../Statements/Part02.lean) · [LieAlgebra.AnticommutingIdeal](AnticommutingIdeal.lean) · [Assembly.Main](../../../Assembly/Main.lean) · [OptimalSubvarieties.Main](../../../../SiegelEffective/OptimalSubvarieties/Main.lean) · [HeightBound.GeometricDefs](../../../HeightBound/GeometricDefs.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 8 | [LieAlgebra/AdjointSpan](AdjointSpan.lean) → [Assembly/Main](../../../Assembly/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

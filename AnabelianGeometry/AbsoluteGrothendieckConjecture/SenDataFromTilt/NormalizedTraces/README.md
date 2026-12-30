@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [HodgeTateWeights
 
 [NormalizedTraces/Main](Main.lean) → [Weights/WeightsWellDefined](../../HodgeTateWeightsFreeProP/Weights/WeightsWellDefined.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `tateSenTraceConstant_ge1`
 
-~~~lean
-theorem cyclotomicTateSenProjection_of_three_le (hp3 : 3 ≤ p) : cyclotomicTateSenProjection p := by
-~~~
+In this directory, [NormalizedTraces.Basic](Basic.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Components.lean](Components.lean#L149) at line 149
+- $( l : \mathbb{N} )$
 
-~~~lean
-theorem exists_eq_sub_smul_norm_le_of_components (hp3 : 3 ≤ p) {l n : ℕ} (hl : 1 ≤ l) (h : l ≤ n) (γ : baseGaloisGroup p)
-~~~
+Here $\mathbf{N1}$ denotes `tateSenTraceConstant`.
+
+The conclusion is
+
+$$
+1 \le \mathbf{N1} \thinspace p \thinspace l
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tateSenTraceConstant_ge1
+    (l : ℕ) :
+    1 ≤ tateSenTraceConstant p l
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FixedElements"]
+    m1["Basic"]
+    m2["StepStatements"]
+    m3["PadicNormLemmas"]
+    m4["Decomposition"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CyclotomicKernelFixedField.FixedElements](../CyclotomicKernelFixedField/FixedElements.lean) · [NormalizedTraces.Basic](Basic.lean) · [SenDataFromTilt.StepStatements](../StepStatements.lean) · [CyclotomicTowerBound.PadicNormLemmas](../../PadicGaloisTowers/CyclotomicTowerBound/PadicNormLemmas.lean) · [NormalizedTraces.Decomposition](Decomposition.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DeterminantFactorization | 1 | [NormalizedTraces/Main](Main.lean) → [SenWeights/Uniqueness](../../DeterminantFactorization/SenWeights/Uniqueness.lean) |
 | GaussPointSenTheory | 1 | [NormalizedTraces/Main](Main.lean) → [Jets/Eigenvectors](../../GaussPointSenTheory/Jets/Eigenvectors.lean) |
 | OpenGroupSplitting | 1 | [NormalizedTraces/Main](Main.lean) → [WeightOneOccurrence/TateVanishing](../../OpenGroupSplitting/WeightOneOccurrence/TateVanishing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

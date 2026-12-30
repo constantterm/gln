@@ -16,17 +16,50 @@ One exit from this directory is [SerreFredholmDeterminant](SerreFredholmDetermin
 
 [Fredholm/SerreFredholmDeterminant](SerreFredholmDeterminant.lean) → [Borel/Main](../Borel/Main.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [SerreFredholmDeterminant.lean](SerreFredholmDeterminant.lean#L8) at line 8
+## Statement of `length_zip`
 
-~~~lean
-theorem exists_det (hc : Tendsto c cofinite (𝓝 0)) (hA : ∀ i j, ‖A i j‖ ≤ c j) :
-~~~
+In this directory, [Fredholm.Main](Main.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L94) at line 94
+- $( w : \mathsf{List} \thinspace ( \sigma \to \mathsf{Fin} \thinspace p ) )$
 
-~~~lean
-theorem Automatic.finsum [Fintype σ] [Fintype τ] {f : (σ ⊕ τ → ℕ) → ℂ_[p]} (hf : Automatic f)
-~~~
+- $( b : \tau \to \mathbb{N} )$
+
+The conclusion is
+
+$$
+( \mathsf{zip} \thinspace w \thinspace b ) . \mathsf{length} = w . \mathsf{length}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem length_zip
+    (w : List (σ → Fin p))
+    (b : τ → ℕ) :
+    (zip w b).length = w.length
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RieszResolventResidue"]
+    m1["Main"]
+    m2["CharacterSums"]
+    m3["Words"]
+    m4["ClosureProperties"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Fredholm.RieszResolventResidue](RieszResolventResidue.lean) · [Fredholm.Main](Main.lean) · [Automata.CharacterSums](../Automata/CharacterSums.lean) · [Automata.Words](../Automata/Words.lean) · [GeometricArrays.ClosureProperties](../GeometricArrays/ClosureProperties.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Borel | 1 | [Fredholm/SerreFredholmDeterminant](SerreFredholmDeterminant.lean) → [Borel/Main](../Borel/Main.lean) |
 | GeometricArrays | 1 | [Fredholm/Main](Main.lean) → [GeometricArrays/ClosureProperties](../GeometricArrays/ClosureProperties.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

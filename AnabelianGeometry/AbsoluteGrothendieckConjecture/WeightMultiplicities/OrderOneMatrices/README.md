@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [OrderOneMatrices/Main](Main.lean) → [WeightMultiplicities/WeightZero](../WeightZero.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `mem_rootsOfUnityTuples`
 
-~~~lean
-theorem orderOneMatrixRankBound_holds : OrderOneMatrixRankBound p := by
-~~~
+In this directory, [OrderOneMatrices.FourierInversion](FourierInversion.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LevelInequality.lean](LevelInequality.lean#L13) at line 13
+- $\lbrace d \thinspace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem tate_matrix_rank_level_inequality (d σ : ℕ) (f : ℤ[X]) (c n : ℕ)
-~~~
+- $\lbrace \zeta : \mathsf{Fin} \thinspace d \to \mathbb{C} \mathbf{N1} [ p ] \rbrace$
+
+Here $\mathbf{N1}$ denotes `_`, $\mathbf{N2}$ denotes `rootsOfUnityTuples`.
+
+The conclusion is
+
+$$
+\zeta \in \mathbf{N2} \thinspace p \thinspace d \thinspace n \leftrightarrow \forall k , \zeta \thinspace k^{( p^{n} )} = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_rootsOfUnityTuples
+    {d n : ℕ}
+    {ζ : Fin d → ℂ_[p]} :
+    ζ ∈ rootsOfUnityTuples p d n ↔ ∀ k, ζ k ^ (p ^ n) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CharacterSeparation"]
+    m1["FourierInversion"]
+    m2["IntermediateStatements"]
+    m3["AnnihilatorAverages"]
+    m4["GroupAlgebraCharacters"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ExteriorAlgebra.CharacterSeparation](../../FiniteLevelDuality/KoszulComplex/ExteriorAlgebra/CharacterSeparation.lean) · [OrderOneMatrices.FourierInversion](FourierInversion.lean) · [WeightMultiplicities.IntermediateStatements](../IntermediateStatements.lean) · [FreeCover.AnnihilatorAverages](../../SenOperatorSurfaceGroup/FreeCover/AnnihilatorAverages.lean) · [OrderOneMatrices.GroupAlgebraCharacters](GroupAlgebraCharacters.lean)
 
 ## Files here
 
@@ -60,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Splitting | 1 | [OrderOneMatrices/Main](Main.lean) → [RadicalRank/MatrixOrderOne](../../Splitting/RadicalRank/MatrixOrderOne.lean) |
 | WeightZero.lean | 1 | [OrderOneMatrices/Main](Main.lean) → [WeightMultiplicities/WeightZero](../WeightZero.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

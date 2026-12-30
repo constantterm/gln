@@ -16,17 +16,47 @@ One exit from this directory is [RootsOfAllOrders](RootsOfAllOrders.lean), impor
 
 [Lifting/RootsOfAllOrders](RootsOfAllOrders.lean) → [Lemmas/Part37](../../../LemmasTwo/Part20/Part02/Lemmas/Part37.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [RootsOfAllOrders.lean](RootsOfAllOrders.lean#L120) at line 120
+## Statement of `k1_K`
 
-~~~lean
-theorem k1_lift (ba : ClassBasesAndAction) (hp : p ≠ 2) (ne : r ≠ p) (c4 : A.C4) (v : V ∈ A.C) (sh : A.IsDiscSheet₂ t V ρ b) {γ : padicAbsGaloisGroup p} (h : Tendsto (fun k => γ ^ r ^ k) atTop (𝓝 1)) :
-~~~
+In this directory, [Lifting.RootsOfAllOrders](RootsOfAllOrders.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Consequences.lean](Consequences.lean#L123) at line 123
+- $( h : A . \mathsf{IsPadicClass} \thinspace r \thinspace e )$
 
-~~~lean
-theorem k2_of (_ : LevelsRanksParameters ∧ EulerRankExistsUnique ∧ SheetFunctionsSeriesZerosUnits ∧ SheetWeierstrassFactorization ∧ KummerExponentsExist ∧ KummerClosedFieldProperty ∧ WildInertiaAndTameG…
-~~~
+The conclusion is
+
+$$
+\forall k \in A . K , e \thinspace k = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem k1_K
+    (h : A.IsPadicClass r e) :
+    ∀ k ∈ A.K, e k = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteOrderMatrices"]
+    m1["RootsOfAllOrders"]
+    m2["GaloisAdjoin"]
+    m3["AllZeros"]
+    m4["Part37"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Lifting.FiniteOrderMatrices](FiniteOrderMatrices.lean) · [Lifting.RootsOfAllOrders](RootsOfAllOrders.lean) · [Basic.GaloisAdjoin](../../../SurfaceGroupActions/SenTheory/Basic/GaloisAdjoin.lean) · [Lifting.AllZeros](AllZeros.lean) · [Lemmas.Part37](../../../LemmasTwo/Part20/Part02/Lemmas/Part37.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | MainTheorems | 2 | [Lifting/Consequences](Consequences.lean) → [MainTheorems/Reduction](../../MainTheorems/Reduction.lean) |
 | LemmasTwo | 1 | [Lifting/RootsOfAllOrders](RootsOfAllOrders.lean) → [Lemmas/Part37](../../../LemmasTwo/Part20/Part02/Lemmas/Part37.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

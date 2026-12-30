@@ -16,17 +16,46 @@ One exit from this directory is [Examples](Examples.lean), imported by [AllField
 
 [DeRham/Examples](Examples.lean) → [Purity/ArithmeticCriterion](../../../../Results/AllFields/Purity/ArithmeticCriterion.lean) → [Purity/Main](../../../../Results/AllFields/Purity/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Examples.lean](Examples.lean#L177) at line 177
+## Statement of `geometric_iff`
 
-~~~lean
-theorem exists_not_deRham : ∃ ρ : Gal(AlgebraicClosure F/F) →* GL (Fin 1) (PadicAlgCl ℓ),
-~~~
+In this directory, [DeRham.Reformulation](Reformulation.lean#L73) gives the following theorem. Section variables and instances remain in scope.
 
-From [PeriodRing.lean](PeriodRing.lean#L150) at line 150
+The conclusion is
 
-~~~lean
-theorem samePeriods : SamePeriods p (toComplexInt p) := by
-~~~
+$$
+\mathsf{Geometric} \thinspace \rho \leftrightarrow \mathsf{Continuous} \thinspace \rho \land ( \mathsf{ramified} \thinspace \rho ) . \mathsf{Finite} \land \mathsf{IsDeRham} \thinspace \rho
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem geometric_iff :
+    Geometric ρ ↔ Continuous ρ ∧ (ramified ρ).Finite ∧ IsDeRham ρ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Fontaine"]
+    m1["Reformulation"]
+    m2["LatticeLemmas"]
+    m3["EulerFactors.Examples"]
+    m4["DeRham.Examples"]
+    m5["GeometricDual"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[DeRham.Fontaine](Fontaine.lean) · [DeRham.Reformulation](Reformulation.lean) · [Lattices.LatticeLemmas](../../../../ForMathlib/Lattices/LatticeLemmas.lean) · [EulerFactors.Examples](../EulerFactors/Examples.lean) · [DeRham.Examples](Examples.lean) · [DualFunctionalEquation.GeometricDual](../../../../Results/Clauses/LFunctions/DualFunctionalEquation/GeometricDual.lean)
 
 ## Files here
 
@@ -62,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NonnegativeWeights | 3 | [DeRham/Examples](Examples.lean) → [NonnegativeWeights/ResidueField](../NonnegativeWeights/ResidueField.lean) |
 | HodgeTate | 1 | [DeRham/Invariants](Invariants.lean) → [HodgeTate/LinearAlgebra](../HodgeTate/LinearAlgebra.lean) |
 | Local | 1 | [DeRham/Examples](Examples.lean) → [Parameters/TateTwist](../../Local/Parameters/TateTwist.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

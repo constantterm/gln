@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/MeanV
 
 [DiagramSum/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L96) at line 96
+## Statement of `sh_zero`
 
-~~~lean
-theorem ArtinGalois.ExpansionCollapseAssembly.xAsm_holds : ArtinGalois.ExpansionCollapseAssembly.ExpansionOfCollapseGroup := ArtinGaloisProofs.ExpansionCollapse.expansion_assembly
-~~~
+In this directory, [DiagramSum.AlgebraicIdentity](AlgebraicIdentity.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiberSum.lean](FiberSum.lean#L46) at line 46
+- $( a : B . P \to \mathbb{C} )$
 
-~~~lean
-theorem fiber_eq (hc : LabelledConfigurationBounds.CutInt) (e₂ : ℝ) (s : Finset (Fin r)) (g : Fin m → Option (Fin r)) :
-~~~
+The conclusion is
+
+$$
+\mathsf{sh} \thinspace a \thinspace 0 = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sh_zero
+    (a : B.P → ℂ) :
+    sh a 0 = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteSumsIntegrals"]
+    m1["AlgebraicIdentity"]
+    m2["Expansion"]
+    m3["ValidDiagrams"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[DiagramSum.FiniteSumsIntegrals](FiniteSumsIntegrals.lean) · [DiagramSum.AlgebraicIdentity](AlgebraicIdentity.lean) · [MeanValueTheory.Expansion](../../Statements/MeanValueTheory/Expansion.lean) · [DiagramSum.ValidDiagrams](ValidDiagrams.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MeanValueAssembly | 1 | [DiagramSum/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

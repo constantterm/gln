@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [ShellIntegral/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `add_mem_normPowerBall_iff`
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → LocalZetaFunction.ScaledCharacterConductor → ReductionTheory.St_mat → GodementJacquet.AdicCompletionProperMeasure → LocalZetaFunction.LocallyConstantOfHasLevel → L…
-~~~
+In this directory, [ShellIntegral.ShellVolume](ShellVolume.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CharacterIntegral.lean](CharacterIntegral.lean#L61) at line 61
+- $( H : \mathsf{Hy} \thinspace \mu \thinspace Q \thinspace \chi \thinspace \rho )$
 
-~~~lean
-theorem pure (H : Hy μ Q χ ρ) : ∃ d : ℤ, ∀ l : ℤ, ∫ y in NormShell₂ K Q l, conj (χ y⁻¹) * ((‖y‖⁻¹ : ℝ) : ℂ) ∂μ =
-~~~
+- $( j : \mathbb{Z} )$
+
+- $\lbrace u \thinspace u_{0} : K \rbrace$
+
+- $( \mathsf{h0} : u_{0} \in \mathsf{NormPowerBall} \thinspace K \thinspace Q \thinspace j )$
+
+The conclusion is
+
+$$
+u + u_{0} \in \mathsf{NormPowerBall} \thinspace K \thinspace Q \thinspace j \leftrightarrow u \in \mathsf{NormPowerBall} \thinspace K \thinspace Q \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem add_mem_normPowerBall_iff
+    (H : Hy μ Q χ ρ)
+    (j : ℤ)
+    {u u₀ : K}
+    (h0 : u₀ ∈ NormPowerBall K Q j) :
+    u + u₀ ∈ NormPowerBall K Q j ↔ u ∈ NormPowerBall K Q j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WhittakerFunctions"]
+    m1["ShellVolume"]
+    m2["CharacterIntegral"]
+    m3["MeasureNormalisation"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[LocalIntertwining.WhittakerFunctions](../../../LocalIntertwining/WhittakerFunctions.lean) · [ShellIntegral.ShellVolume](ShellVolume.lean) · [ShellIntegral.CharacterIntegral](CharacterIntegral.lean) · [LocalIntertwining.MeasureNormalisation](../MeasureNormalisation.lean) · [ShellIntegral.Main](Main.lean)
 
 ## Files here
 
@@ -56,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 1 | [ShellIntegral/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | SphericalVectors | 1 | [ShellIntegral/CharacterIntegral](CharacterIntegral.lean) → [Intertwining/ShellIntegrals](../../SphericalVectors/Intertwining/ShellIntegrals.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

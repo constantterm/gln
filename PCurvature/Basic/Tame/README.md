@@ -16,17 +16,50 @@ One exit from this directory is [LaurentCriterion](LaurentCriterion.lean), impor
 
 [Tame/LaurentCriterion](LaurentCriterion.lean) → [Basic/Tame](../Tame.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [LaurentCriterion.lean](LaurentCriterion.lean#L168) at line 168
+## Statement of `leibniz`
 
-~~~lean
-theorem tame_of_loc {S : Sys K ι} (hq : S.q.Splits) (h : ∀ x : Lau K, (∀ p : K[X], p ≠ 0 → aeval x p ≠ 0) → Loc θ (pull θ S x)) : S.Tame := by
-~~~
+In this directory, [Tame.LocalFundamentalMatrix](LocalFundamentalMatrix.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalFundamentalMatrix.lean](LocalFundamentalMatrix.lean#L88) at line 88
+- $( \theta : \mathsf{Derivation} \thinspace K \thinspace F \thinspace F )$
 
-~~~lean
-theorem loc_const (S : Sys K ι) {x : F} (h : θ x = 0) : Loc θ (pull θ S x) := by simpa [pull, h] using loc_zero
-~~~
+- $( M \thinspace N : \mathsf{Matrix} \thinspace \iota \thinspace \iota \thinspace F )$
+
+The conclusion is
+
+$$
+( M \cdot N ) . \mathsf{map} \thinspace \theta = M . \mathsf{map} \thinspace \theta \cdot N + M \cdot N . \mathsf{map} \thinspace \theta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem leibniz
+    (θ : Derivation K F F)
+    (M N : Matrix ι ι F) :
+    (M * N).map θ = M.map θ * N + M * N.map θ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FundamentalMatrix"]
+    m1["LocalFundamentalMatrix"]
+    m2["LaurentCriterion"]
+    m3["SolutionsModuloPrime"]
+    m4["Tame"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Basic.FundamentalMatrix](../FundamentalMatrix.lean) · [Tame.LocalFundamentalMatrix](LocalFundamentalMatrix.lean) · [Tame.LaurentCriterion](LaurentCriterion.lean) · [ReductionToIrreducible.SolutionsModuloPrime](../../ReductionToIrreducible/SolutionsModuloPrime.lean) · [Basic.Tame](../Tame.lean)
 
 ## Files here
 
@@ -53,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GaugeTransformation.lean | 1 | [Tame/LaurentCriterion](LaurentCriterion.lean) → [Basic/GaugeTransformation](../GaugeTransformation.lean) |
 | Tame.lean | 1 | [Tame/LaurentCriterion](LaurentCriterion.lean) → [Basic/Tame](../Tame.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

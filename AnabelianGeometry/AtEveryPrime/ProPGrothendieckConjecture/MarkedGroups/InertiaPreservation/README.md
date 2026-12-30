@@ -16,11 +16,60 @@ One exit from this directory is [ExponentWeight](ExponentWeight.lean), imported 
 
 [InertiaPreservation/ExponentWeight](ExponentWeight.lean) → [Part24/Part05](../../LemmasTwo/Part24/Part05.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ExponentWeight.lean](ExponentWeight.lean#L17) at line 17
+## Statement of `cocycle_one_iff_continuous_additive`
 
-~~~lean
-theorem eventually_exponent_eq_cyclotomic_on_inertia_atEveryPrime (hp : 2 ≤ p) {η : E → ℤ_[p]ˣ} {b : ℂ_[p]} (n : b ≠ 0) (h : ∀ᶠ e in 𝓝 1, zC p (η e) * b = zC p (padicCyclotomicChar (r e) : ℤ_[p]ˣ) * r e…
-~~~
+In a related module on the import path, [InertiaPreservation.ExponentWeight](../../../../ProPGrothendieckConjecture/MarkedGroups/InertiaPreservation/ExponentWeight.lean#L77) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace Q : \mathsf{Type} \rbrace$
+
+- $[ \mathsf{Group} \thinspace Q ]$
+
+- $[ \mathbf{N1} \thinspace Q ]$
+
+- $\lbrace G : Q \to \mathbb{C} \mathbf{N2} [ p ] \rbrace$
+
+Here $\mathbf{N1}$ denotes `TopologicalSpace`, $\mathbf{N2}$ denotes `_`, $\mathbf{N3}$ denotes `NodalCurveWithGroup`, $\mathbf{N4}$ denotes `IsCharacterCocyclePair`.
+
+The conclusion is
+
+$$
+\mathbf{N3} . \mathbf{N4} \thinspace \top \thinspace 1 \thinspace G \leftrightarrow \mathsf{Continuous} \thinspace G \land ( \forall a \thinspace b , G \thinspace ( a \cdot b ) = G \thinspace a + G \thinspace b ) \land \forall a , G \thinspace a^{-1} = - G \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cocycle_one_iff_continuous_additive
+    {Q : Type}
+    [Group Q]
+    [TopologicalSpace Q]
+    {G : Q → ℂ_[p]} :
+    NodalCurveWithGroup.IsCharacterCocyclePair ⊤ 1 G ↔ Continuous G ∧ (∀ a b, G (a * b) = G a + G b) ∧ ∀ a, G a⁻¹ = -G a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.ProPGrothendieckConjecture.<br/>MarkedGroups.InertiaPreservation.ExponentWeight"]
+    m1["AtEveryPrime.ProPGrothendieckConjecture.Marked<br/>Groups.InertiaPreservation.ExponentWeight"]
+    m2["HomologyCharacter.Main"]
+    m3["Part05"]
+    m4["ClassStabiliser"]
+    m5["WeightCriterion.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m4 --> m0
+    m5 --> m0
+```
+
+[InertiaPreservation.ExponentWeight](../../../../ProPGrothendieckConjecture/MarkedGroups/InertiaPreservation/ExponentWeight.lean) · [InertiaPreservation.ExponentWeight](ExponentWeight.lean) · [HomologyCharacter.Main](../../../AbsoluteGrothendieckConjecture/HomologyCharacter/Main.lean) · [Part24.Part05](../../LemmasTwo/Part24/Part05.lean) · [WeightCriterion.ClassStabiliser](../../../../ProPGrothendieckConjecture/SurfaceGroupActions/WeightCriterion/ClassStabiliser.lean) · [WeightCriterion.Main](../../../../ProPGrothendieckConjecture/SurfaceGroupActions/WeightCriterion/Main.lean)
 
 ## Files here
 
@@ -46,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LemmasTwo | 1 | [InertiaPreservation/ExponentWeight](ExponentWeight.lean) → [Part24/Part05](../../LemmasTwo/Part24/Part05.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

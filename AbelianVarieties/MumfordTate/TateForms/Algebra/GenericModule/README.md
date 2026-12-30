@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [LinearAlgebra/Mo
 
 [GenericModule/Main](Main.lean) → [MonomialMoves/MatricesOfFunctions](../../../../PadicPeriodBound/TranscendenceDegreeOne/LinearAlgebra/MonomialMoves/MatricesOfFunctions.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `differentialPairing_C`
 
-~~~lean
-theorem genMod {K V S S₀ Ω β : Type} [Field K] [CharZero K] [Fintype V] [DecidableEq V] [CommRing S] [IsDomain S] [CommRing S₀] [Field Ω]
-~~~
+In this directory, [GenericModule.DifferentialPairingProduct](DifferentialPairingProduct.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IdempotentRank.lean](IdempotentRank.lean#L164) at line 164
+- $( F : ( \sigma \to \mathbb{C} ) \to \mathbb{C} )$
 
-~~~lean
-theorem rank_idem {K n : Type} [Field K] [Fintype n] [DecidableEq n] (M : Matrix n n K) (h : IsIdempotentElem M) : (M.rank : K) = M.trace := by
-~~~
+- $( a : \mathbb{Z} )$
+
+Here $\mathbf{N1}$ denotes `differentialPairing`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace F \thinspace ( C \thinspace a ) = a \cdot F \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem differentialPairing_C
+    (F : (σ → ℂ) → ℂ)
+    (a : ℤ) :
+    differentialPairing F (C a) = a * F 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Differential<br/>PairingProduct"]
+    m2["CauchyEstimate"]
+    m3["AnalyticGerms"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[GenericModule.Defs](Defs.lean) · [GenericModule.DifferentialPairingProduct](DifferentialPairingProduct.lean) · [ThetaGrowth.CauchyEstimate](../../Analysis/ThetaGrowth/CauchyEstimate.lean) · [AdditionLaw.AnalyticGerms](../../../../PadicPeriodBound/TranscendenceDegreeOne/Algebra/AdditionLaw/AnalyticGerms.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PadicPeriodBound | 3 | [GenericModule/Main](Main.lean) → [MonomialMoves/MatricesOfFunctions](../../../../PadicPeriodBound/TranscendenceDegreeOne/LinearAlgebra/MonomialMoves/MatricesOfFunctions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

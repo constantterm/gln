@@ -16,17 +16,50 @@ One exit from this directory is [Laurent](Laurent.lean), imported by [Curves/Div
 
 [Transport/Laurent](Laurent.lean) → [DivisionTower/LeadingCoefficients](../../../../ClassicalResults/Curves/DivisionTower/LeadingCoefficients.lean) → … 5 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Laurent.lean](Laurent.lean#L133) at line 133
+## Statement of `coeff_mem`
 
-~~~lean
-theorem lower (ϖ : O) (hK : P.k ≤ K) {f : A} (h : ∀ i, ∀ n : ℤ, n < -K → ϖ ∣ (P.b i f).coeff n) :
-~~~
+In this directory, [Transport.IntegralModel](IntegralModel.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Descent.lean](Descent.lean#L60) at line 60
+- $( f : T . \mathsf{model} \thinspace v \thinspace n )$
 
-~~~lean
-theorem descend {A : Type} (u : IsNonarchimedean v) (G : Germs A) (mem : ∀ i a m, (G.f i a).coeff m ∈ K)
-~~~
+- $( m : \mathbb{N} )$
+
+The conclusion is
+
+$$
+( T . \mathsf{taylor} \thinspace f ) . \mathsf{coeff} \thinspace m \in \mathsf{integers} \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coeff_mem
+    (f : T.model v n)
+    (m : ℕ) :
+    (T.taylor f).coeff m ∈ integers v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Laurent"]
+    m1["IntegralModel"]
+    m2["Newton"]
+    m3["Defs"]
+    m4["Transport"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Transport.Laurent](Laurent.lean) · [Transport.IntegralModel](IntegralModel.lean) · [Transport.Newton](Newton.lean) · [Curves.Defs](../Defs.lean) · [Curves.Transport](../Transport.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Transport.lean | 3 | [Transport/Descent](Descent.lean) → [Curves/Transport](../Transport.lean) |
 | ClassicalResults | 1 | [Transport/Laurent](Laurent.lean) → [DivisionTower/LeadingCoefficients](../../../../ClassicalResults/Curves/DivisionTower/LeadingCoefficients.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [AbelianizedLayer](AbelianizedLayer.lean), impor
 
 [PicardPTorsion/AbelianizedLayer](AbelianizedLayer.lean) → [Regulators/GeometricSubgroup](../../TraceFormula/Regulators/GeometricSubgroup.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AbelianizedLayer.lean](AbelianizedLayer.lean#L17) at line 17
+## Statement of `act_id`
 
-~~~lean
-abbrev LayerFixedField (U : Subgroup (towerGaloisGroup₂ k L A l S)) : IntermediateField L (twT k L A l S) :=
-~~~
+In this directory, [PicardPTorsion.PicardAction](PicardAction.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnitRootCount.lean](UnitRootCount.lean#L80) at line 80
+- $( x : \mathsf{PicardZero} \thinspace k \thinspace N )$
 
-~~~lean
-theorem TL3_holds : PadicSections.G.AbelianisedLayerKummer.SingleFunctionFieldTorsion :=
-~~~
+The conclusion is
+
+$$
+\mathsf{act} \thinspace ( \mathsf{idK} \thinspace k \thinspace N ) \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem act_id
+    (x : PicardZero k N) :
+    act (idK k N) x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Automorphisms<br/>PreserveDegree"]
+    m1["PicardAction"]
+    m2["WeilSchmidt"]
+    m3["PicardDegreeZero"]
+    m4["UnitRootCount"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[DivisorClasses.AutomorphismsPreserveDegree](../../FinitenessOfRationalPoints/DivisorClasses/AutomorphismsPreserveDegree.lean) · [PicardPTorsion.PicardAction](PicardAction.lean) · [MarkedCurves.WeilSchmidt](../../Statements/MarkedCurves/WeilSchmidt.lean) · [KummerTrace.PicardDegreeZero](../KummerTrace/PicardDegreeZero.lean) · [PicardPTorsion.UnitRootCount](UnitRootCount.lean)
 
 ## Files here
 
@@ -70,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunctions | 1 | [PicardPTorsion/Valuations](Valuations.lean) → [UnitRootZeta/RootMultisets](../../LFunctions/UnitRootZeta/RootMultisets.lean) |
 | Statements | 1 | [PicardPTorsion/AbelianizedLayer](AbelianizedLayer.lean) → [MarkedLines/Lift](../../Statements/MarkedLines/Lift.lean) |
 | TraceFormula | 1 | [PicardPTorsion/AbelianizedLayer](AbelianizedLayer.lean) → [Regulators/GeometricSubgroup](../../TraceFormula/Regulators/GeometricSubgroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

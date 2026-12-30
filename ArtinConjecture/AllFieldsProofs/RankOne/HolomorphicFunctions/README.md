@@ -16,11 +16,52 @@ One exit from this directory is [PolynomialExpressions](PolynomialExpressions.le
 
 [HolomorphicFunctions/PolynomialExpressions](PolynomialExpressions.lean) → [ContinuationAlongCurve/XiHolomorphic](../ContinuationAlongCurve/XiHolomorphic.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PolynomialExpressions.lean](PolynomialExpressions.lean#L53) at line 53
+## Statement of `factor`
 
-~~~lean
-theorem retr_xi_mem {φ : Ω → Iwasawa (𝕆 R) 𝒯.G →+* C} (hφ : ∀ a, (fun w => φ w a) ∈ S) (x : MatRep F.G Unit R) (r : Retr 𝒯 X T)
-~~~
+In a related module on the import path, [CharacterMainConjecture.GaloisForms](../../../SolubleLayers/CharacterMainConjecture/GaloisForms.lean#L74) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( h : \mathsf{IsDet} \thinspace F \thinspace e \thinspace \Delta )$
+
+- $( h^{\prime} : \mathsf{IsDet} \thinspace F \thinspace e \thinspace \Delta^{\prime} )$
+
+The conclusion is
+
+$$
+\exists r , \forall g , \Delta^{\prime} \thinspace g = r \cdot \Delta \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem factor
+    (h : IsDet F e Δ)
+    (h' : IsDet F e Δ') :
+    ∃ r, ∀ g, Δ' g = r * Δ g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisForms"]
+    m1["PolynomialExpressions"]
+    m2["Defs"]
+    m3["XiHolomorphic"]
+    m4["GaloisNumbers"]
+    m5["GaloisFormsDefs"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m4 --> m0
+    m5 --> m0
+```
+
+[CharacterMainConjecture.GaloisForms](../../../SolubleLayers/CharacterMainConjecture/GaloisForms.lean) · [HolomorphicFunctions.PolynomialExpressions](PolynomialExpressions.lean) · [ContinuationAlongCurve.Defs](../ContinuationAlongCurve/Defs.lean) · [ContinuationAlongCurve.XiHolomorphic](../ContinuationAlongCurve/XiHolomorphic.lean) · [Lines.GaloisNumbers](../../../SolubleLayers/SelmerGroups/Lines/GaloisNumbers.lean) · [CharacterMainConjecture.GaloisFormsDefs](../../../SolubleLayers/CharacterMainConjecture/GaloisFormsDefs.lean)
 
 ## Files here
 
@@ -46,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ContinuationAlongCurve | 1 | [HolomorphicFunctions/PolynomialExpressions](PolynomialExpressions.lean) → [ContinuationAlongCurve/XiHolomorphic](../ContinuationAlongCurve/XiHolomorphic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

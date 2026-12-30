@@ -16,17 +16,54 @@ One exit from this directory is [ValuesLinear](ValuesLinear.lean), imported by [
 
 [LogarithmicDifferentialPTorsion/ValuesLinear](ValuesLinear.lean) → [ExactFormsSpecialization/Part01](../../Curves/ExactFormsSpecialization/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ValuesLinear.lean](ValuesLinear.lean#L68) at line 68
+## Statement of `value_algebraMap₃`
 
-~~~lean
-theorem value_sum₂ (hF : B.IsFunField Ω C.F) (V : C.CurvePlace₂) {ι : Type} (s : Finset ι) (f : ι → C.F)
-~~~
+In this directory, [LogarithmicDifferentialPTorsion.ValuesLinear](ValuesLinear.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwistedDerivativeBound.lean](TwistedDerivativeBound.lean#L50) at line 50
+$$
+( V : C . \mathsf{CurvePlace}_{2} )
+$$
 
-~~~lean
-theorem umem (hCf : CurveWithFormSecondClause) (hDe2 : DerivationStatementTwo) (p : ℕ) (K k Ω : Type) [Field K] [Field k] [Field Ω]
-~~~
+- $( c : \Omega )$
+
+The conclusion is
+
+$$
+C . \mathsf{vl} \thinspace V \thinspace ( \mathsf{algebraMap} \thinspace \Omega \thinspace C . F \thinspace c ) = c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem value_algebraMap₃
+    (V : C.CurvePlace₂)
+    (c : Ω) :
+    C.vl V (algebraMap Ω C.F c) = c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IndependentForms"]
+    m1["ValuesLinear"]
+    m2["PoleDegree"]
+    m3["ValueAtRationalPlace"]
+    m4["DifferentialEquation"]
+    m5["Part01"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LogarithmicDifferentialPTorsion.IndependentForms](IndependentForms.lean) · [LogarithmicDifferentialPTorsion.ValuesLinear](ValuesLinear.lean) · [RiemannRoch.PoleDegree](../../Curves/Curves/RiemannRoch/PoleDegree.lean) · [Divisors.ValueAtRationalPlace](../../Curves/Divisors/ValueAtRationalPlace.lean) · [LogarithmicDifferentialPTorsion.DifferentialEquation](DifferentialEquation.lean) · [ExactFormsSpecialization.Part01](../../Curves/ExactFormsSpecialization/Part01.lean)
 
 ## Files here
 
@@ -88,5 +125,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 20 | [LogarithmicDifferentialPTorsion/BasePointFreeFamily](BasePointFreeFamily.lean) → [LogarithmicDerivative/LinearProjection](../../Curves/LogarithmicDerivative/LinearProjection.lean) |
 | ThetaValues | 5 | [LogarithmicDifferentialPTorsion/ThetaNonvanishing](ThetaNonvanishing.lean) → [ThetaValues/ValuesOfFunctions](../ThetaValues/ValuesOfFunctions.lean) |
 | FieldTheory | 1 | [LogarithmicDifferentialPTorsion/GenericPointsField](GenericPointsField.lean) → [LinearDisjointness/Main02](../../FieldTheory/LinearDisjointness/Main02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

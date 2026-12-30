@@ -16,17 +16,47 @@ One exit from this directory is [LeadingForms](LeadingForms.lean), imported by [
 
 [EulerProduct/LeadingForms](LeadingForms.lean) → [CentralCharacter/Character](../../../Corollaries/CentralCharacter/Character.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LeadingForms.lean](LeadingForms.lean#L96) at line 96
+## Statement of `one_lt_shift`
 
-~~~lean
-theorem IsPartialLFunction₂.exists_pair (h : IsPartialLFunction₂ S α L) (two : 2 ≤ n) (c : IsForm S α f) (ne : f ≠ 0) (l : n / 2 < s.re) (r : s.re < (n + 1) / 2) (z : L s = 0) :
-~~~
+In this directory, [EulerProduct.Entire](Entire.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InverseTranspose.lean](InverseTranspose.lean#L104) at line 104
+- $\lbrace z : \mathbb{C} \rbrace$
 
-~~~lean
-theorem IsInside.exists_dual (h : IsInside φ) (S) (small : δ < 1) (w : ℂ) : ∃ ψ : 𝓢(RealMat n n E, ℂ), IsInside ψ ∧
-~~~
+The conclusion is
+
+$$
+1 \lt ( z - ( n - 1 ) / 2 ) . \mathsf{re} \leftrightarrow ( n + 1 ) / 2 \lt z . \mathsf{re}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_lt_shift
+    {z : ℂ} :
+    1 < (z - (n - 1) / 2).re ↔ (n + 1) / 2 < z.re
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Bump"]
+    m1["Entire"]
+    m2["EulerProduct"]
+    m3["Divisibility"]
+    m4["InverseTranspose"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[EulerProduct.Bump](Bump.lean) · [EulerProduct.Entire](Entire.lean) · [EulerProduct.EulerProduct](EulerProduct.lean) · [EulerProduct.Divisibility](Divisibility.lean) · [EulerProduct.InverseTranspose](InverseTranspose.lean)
 
 ## Files here
 
@@ -70,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConstantTermCancellation.lean | 1 | [EulerProduct/NearIdentity](NearIdentity.lean) → [Zeta/ConstantTermCancellation](../ConstantTermCancellation.lean) |
 | Corollaries | 1 | [EulerProduct/LeadingForms](LeadingForms.lean) → [CentralCharacter/Character](../../../Corollaries/CentralCharacter/Character.lean) |
 | EntireSections.lean | 1 | [EulerProduct/ZetaOperator](ZetaOperator.lean) → [Zeta/EntireSections](../EntireSections.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

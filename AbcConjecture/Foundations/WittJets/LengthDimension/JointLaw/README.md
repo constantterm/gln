@@ -16,17 +16,50 @@ One exit from this directory is [FramePoints](FramePoints.lean), imported by [Wi
 
 [JointLaw/FramePoints](FramePoints.lean) → [LengthDimension/JointLaws](../JointLaws.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FramePoints.lean](FramePoints.lean#L44) at line 44
+## Statement of `zw_succ_eq_single`
 
-~~~lean
-theorem inner_zeta_framePoints_eq_min_mul (α γ : τ) {i k : ℕ} (hi : i ≤ n) (hk : k ≤ n) :
-~~~
+In this directory, [JointLaw.FramePoints](FramePoints.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Modularity.lean](Modularity.lean#L68) at line 68
+- $( \alpha : \tau )$
 
-~~~lean
-theorem keeps_thM {l : ℕ} (hl : l = 0 ∨ l = 1) :
-~~~
+- $( i : \mathsf{Fin} \thinspace n )$
+
+The conclusion is
+
+$$
+\mathsf{zw} \thinspace n \thinspace \alpha \thinspace ( i + 1 ) = \mathsf{Pi} . \mathsf{single} \thinspace ( \alpha , i ) \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem zw_succ_eq_single
+    (α : τ)
+    (i : Fin n) :
+    zw n α (i + 1) = Pi.single (α, i) 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExactModules"]
+    m1["FramePoints"]
+    m2["JointLaws"]
+    m3["Exact"]
+    m4["WordsAndMirrors"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Definitions.ExactModules](../../Definitions/ExactModules.lean) · [JointLaw.FramePoints](FramePoints.lean) · [LengthDimension.JointLaws](../JointLaws.lean) · [Definitions.Exact](../../Definitions/Exact.lean) · [LiouvilleRule.WordsAndMirrors](../../../../NumberFields/LiouvilleRule/WordsAndMirrors.lean)
 
 ## Files here
 
@@ -56,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | JointLaws.lean | 3 | [JointLaw/FramePoints](FramePoints.lean) → [LengthDimension/JointLaws](../JointLaws.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

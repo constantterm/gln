@@ -16,17 +16,49 @@ One exit from this directory is [WeightZeroHomomorphisms](WeightZeroHomomorphism
 
 [Levels/WeightZeroHomomorphisms](WeightZeroHomomorphisms.lean) → [SpreadingOut/Chart](../SpreadingOut/Chart.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WeightZeroHomomorphisms.lean](WeightZeroHomomorphisms.lean#L196) at line 196
+## Statement of `decHom_apply`
 
-~~~lean
-theorem finrank_flat_le [Fintype ι] (hK : K ≤ E.E) (ht : t.Good) (hk : ∀ g ∈ K, toAbsoluteGalois p g ∈ t.k) :
-~~~
+In this directory, [Levels.WeightZeroHomomorphisms](WeightZeroHomomorphisms.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Homomorphisms.lean](Homomorphisms.lean#L204) at line 204
+- $( g \thinspace s )$
 
-~~~lean
-theorem exists_bound (hK : K ≤ E.E) : ∃ X, IsPrimeSet K X ∧ (∀ w ∈ X, Place.IsDeep K.toSubgroup w) ∧
-~~~
+The conclusion is
+
+$$
+\mathsf{decHom} \thinspace B \thinspace g \thinspace s = g^{-1} \cdot B . \mathsf{dec} \thinspace 1 \thinspace s \cdot g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem decHom_apply
+    (g s) :
+    decHom B g s = g⁻¹ * B.dec 1 s * g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WideLevels"]
+    m1["WeightZeroHomomorphisms"]
+    m2["Presentation"]
+    m3["SenTheorem"]
+    m4["Mixed"]
+    m5["Chart"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Levels.WideLevels](WideLevels.lean) · [Levels.WeightZeroHomomorphisms](WeightZeroHomomorphisms.lean) · [Zeta.Presentation](../Zeta/Presentation.lean) · [PadicPeriods.SenTheorem](../../PadicPeriods/SenTheorem.lean) · [Levels.Mixed](Mixed.lean) · [SpreadingOut.Chart](../SpreadingOut/Chart.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Levels.lean | 2 | [Levels/OrderAlongArc](OrderAlongArc.lean) → [CharacterMainConjecture/Levels](../Levels.lean) |
 | Main | 2 | [Levels/WideLevels](WideLevels.lean) → [BoundaryData/InvolutionAxis](../../Main/BoundaryData/InvolutionAxis.lean) |
 | Zeta | 2 | [Levels/Homomorphisms](Homomorphisms.lean) → [ZetaForm/Zeta](../Zeta/FlippedTypes/ZetaForm/Zeta.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Ramanujan/HodgeS
 
 [Rees/Main](Main.lean) → [HodgeSign/StringOfEigenvector](../../../HodgeSign/StringOfEigenvector.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L18) at line 18
+## Statement of `isSmoothAt_iff`
 
-~~~lean
-theorem Crossing.nonempty_blowUp [IsDomain X.A] [Fintype ι] (c : Crossing z) (h : ∀ i, X.SmoothAlong (z i).ideal) (n : ∀ i, (z i).ideal ≠ ⊥) :
-~~~
+In this directory, [Rees.FormalSmoothness](FormalSmoothness.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExceptionalDivisors.lean](ExceptionalDivisors.lean#L97) at line 97
+- $[ \mathsf{Algebra} \thinspace P \thinspace A ]$
 
-~~~lean
-theorem conical [PerfectField k] (i : ι) : (R.exceptional i).toCentre.Conical := fun x => by
-~~~
+- $[ p . \mathsf{IsPrime} ]$
+
+The conclusion is
+
+$$
+\mathsf{IsSmoothAt} \thinspace P \thinspace p \leftrightarrow \mathsf{LiftsAt} \thinspace ( \mathsf{algebraMap} \thinspace P \thinspace A ) \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isSmoothAt_iff
+    [Algebra P A]
+    [p.IsPrime] :
+    IsSmoothAt P p ↔ LiftsAt (algebraMap P A) p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RegularLocalRings"]
+    m1["FormalSmoothness"]
+    m2["AdaptedCoordinates"]
+    m3["ExtendedReesRing"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Smooth.RegularLocalRings](../../../Variety/Smooth/RegularLocalRings.lean) · [Rees.FormalSmoothness](FormalSmoothness.lean) · [Charts.AdaptedCoordinates](../../../Variety/Smooth/Charts/AdaptedCoordinates.lean) · [Rees.ExtendedReesRing](ExtendedReesRing.lean)
 
 ## Files here
 
@@ -58,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ExcessIntersection.lean | 1 | [Rees/Main](Main.lean) → [BlowUp/ExcessIntersection](../ExcessIntersection.lean) |
 | HodgeSign | 1 | [Rees/Main](Main.lean) → [HodgeSign/StringOfEigenvector](../../../HodgeSign/StringOfEigenvector.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [GeneralLinearLocalCase](GeneralLinearLocalCase.
 
 [WhittakerTensorProducts/GeneralLinearLocalCase](GeneralLinearLocalCase.lean) → [GindikinKarpelevich/PermutingSatakeParameters](../GindikinKarpelevich/PermutingSatakeParameters.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GeneralLinearLocalCase.lean](GeneralLinearLocalCase.lean#L127) at line 127
+## Statement of `mem_bi`
 
-~~~lean
-theorem exists_flat_of_mem_whittakerModel (hΛ : 𝔣.Jac ψ Λ) {z₀ : 𝔣.Z} {W} (hW : W ∈ 𝔣.FamilyWhittakerModel ψ z₀) :
-~~~
+In this directory, [WhittakerTensorProducts.KroneckerProducts](KroneckerProducts.lean#L232) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KroneckerProducts.lean](KroneckerProducts.lean#L1437) at line 1437
+- $\lbrace u : K \to Y \rbrace$
 
-~~~lean
-theorem tFlat : FlatFamiliesAll := by
-~~~
+- $\lbrace j \rbrace$
+
+The conclusion is
+
+$$
+j \in \mathsf{bi} \thinspace u \leftrightarrow \forall k \thinspace k^{\prime} , u \thinspace ( k \cdot j \cdot k^{\prime} ) = u \thinspace ( k \cdot k^{\prime} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_bi
+    {u : K → Y}
+    {j} :
+    j ∈ bi u ↔ ∀ k k', u (k * j * k') = u (k * k')
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GeneralLinearLocalCase"]
+    m1["KroneckerProducts"]
+    m2["Uniqueness"]
+    m3["MemLp"]
+    m4["CyclicSection"]
+    m5["LevelChoice"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[WhittakerTensorProducts.GeneralLinearLocalCase](GeneralLinearLocalCase.lean) · [WhittakerTensorProducts.KroneckerProducts](KroneckerProducts.lean) · [WhittakerTensorProducts.Uniqueness](Uniqueness.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [ParabolicInduction.CyclicSection](../../../Statements/PadicGroups/ParabolicInduction/CyclicSection.lean) · [UnitaryLift.LevelChoice](../../AutomorphicForms/UnitaryLift/LevelChoice.lean)
 
 ## Files here
 
@@ -61,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CasselmanShalika | 1 | [WhittakerTensorProducts/KroneckerProducts](KroneckerProducts.lean) → [CasselmanShalika/FunctionBounds](../CasselmanShalika/FunctionBounds.lean) |
 | GindikinKarpelevich | 1 | [WhittakerTensorProducts/GeneralLinearLocalCase](GeneralLinearLocalCase.lean) → [GindikinKarpelevich/PermutingSatakeParameters](../GindikinKarpelevich/PermutingSatakeParameters.lean) |
 | Statements | 1 | [WhittakerTensorProducts/KroneckerProducts](KroneckerProducts.lean) → [ParabolicInduction/CyclicSection](../../../Statements/PadicGroups/ParabolicInduction/CyclicSection.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

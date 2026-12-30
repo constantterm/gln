@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [Shimura/GaloisOr
 
 [Finiteness/Main](Main.lean) → [GaloisOrbits/RationalSubspaceSize](../GaloisOrbits/RationalSubspaceSize.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L199) at line 199
+## Statement of `red_cpt`
 
-~~~lean
-theorem existsGenericPointInOpen_of_compact (lv : F.LevelCharacterisation) (l9 : F.L9) (l12 : F.WeaklySpecialIsoInvariance) (ch : ShimuraVarietyStructure.ChartBoundedHomeomorphism) (fk : F.FiniteMeetsCo…
-~~~
+In this directory, [Finiteness.Main](Main.lean#L154) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GroupAction.lean](GroupAction.lean#L86) at line 86
+- $\lbrace K : \mathsf{Set} \thinspace ( \mathsf{CoordVector} \thinspace D . n \thinspace \mathbb{R} ) \rbrace$
 
-~~~lean
-theorem t0s (lv : F.LevelCharacterisation) (l5 : F.L5) (l9 : F.L9) (l12 : F.WeaklySpecialIsoInvariance) (alg : WeaklySpecialAlgebraic₂) : F.T0s := by
-~~~
+- $( \mathsf{kX} : K \subseteq D . X )$
+
+- $( \mathsf{kc} : \mathsf{IsCompact} \thinspace K )$
+
+The conclusion is
+
+$$
+\exists c , 0 \lt c \land \forall x \in K , D . \mathsf{Red} \thinspace 1 \thinspace c \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem red_cpt
+    {K : Set (CoordVector D.n ℝ)}
+    (kX : K ⊆ D.X)
+    (kc : IsCompact K) :
+    ∃ c, 0 < c ∧ ∀ x ∈ K, D.Red 1 c x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GroupAction"]
+    m1["Main"]
+    m2["Statements"]
+    m3["RationalSubspaceSize"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Finiteness.GroupAction](GroupAction.lean) · [Finiteness.Main](Main.lean) · [Structure.Statements](../Structure/Statements.lean) · [GaloisOrbits.RationalSubspaceSize](../GaloisOrbits/RationalSubspaceSize.lean)
 
 ## Files here
 
@@ -54,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GaloisOrbits | 1 | [Finiteness/Main](Main.lean) → [GaloisOrbits/RationalSubspaceSize](../GaloisOrbits/RationalSubspaceSize.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

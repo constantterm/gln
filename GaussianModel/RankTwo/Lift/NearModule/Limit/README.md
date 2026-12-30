@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [RankTwo/Lift/Mai
 
 [Limit/Main](Main.lean) → [Lift/Main](../../Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L90) at line 90
+## Statement of `exists_ofReal_le`
 
-~~~lean
-theorem HasReference.hasSeries (h : HasReference Q R) (nets : HasNets S Y.toRules) (same : ∀ p, Θ.primes.div p = W.primes.div p)
-~~~
+In this directory, [Limit.OneStage](OneStage.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OneSetModule.lean](OneSetModule.lean#L20) at line 20
+- $\lbrace \eta \rbrace$
 
-~~~lean
-structure Works {N : Coeff S} (X : Presented N.k S) {B : Shallow S} (x : N.Spec B.coeff) (V : Set Lattices.Lat) : Prop where
-~~~
+- $( e : 0 \lt \varepsilon )$
+
+- $( p : 0 \lt \eta )$
+
+The conclusion is
+
+$$
+\exists \zeta \gt 0 , \zeta \le \varepsilon \land \mathsf{ENNReal} . \mathsf{ofReal} \thinspace \zeta \le \eta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ofReal_le
+    {η}
+    (e : 0 < ε)
+    (p : 0 < η) :
+    ∃ ζ > 0, ζ ≤ ε ∧ ENNReal.ofReal ζ ≤ η
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SlowGrowthDiagonals"]
+    m1["OneStage"]
+    m2["Place"]
+    m3["NeutralSubspaces"]
+    m4["StageLimits"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Limit.SlowGrowthDiagonals](SlowGrowthDiagonals.lean) · [Limit.OneStage](OneStage.lean) · [Limit.Place](Place.lean) · [Series.NeutralSubspaces](../Series/NeutralSubspaces.lean) · [Limit.StageLimits](StageLimits.lean)
 
 ## Files here
 
@@ -70,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Series | 2 | [Limit/OneSetModule](OneSetModule.lean) → [Series/GluedTranslates](../Series/GluedTranslates.lean) |
 | Main.lean | 1 | [Limit/Main](Main.lean) → [Lift/Main](../../Main.lean) |
 | Ruzsa | 1 | [Limit/Defs](Defs.lean) → [Countable/Conditions](../Ruzsa/Countable/Conditions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [SmoothReduction](SmoothReduction.lean), importe
 
 [ZetaCorrespondence/SmoothReduction](SmoothReduction.lean) → [EulerCycles/MatrixCoefficient](../MatrixCoefficient.lean) → … 16 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [SmoothReduction.lean](SmoothReduction.lean#L131) at line 131
+## Statement of `mem_sUnitSubgroup`
 
-~~~lean
-theorem coeffCo_eq [Module O A] (hb : IsModuleValuedCorrespondence 𝒜 (ofKer S φ la c)) (dist : ∀ r, IsDist (dom p j K N) (c r)) (Z : IsZeta X S χ (toKer X c) la) (ℓ : A →ₗ[R] R)
-~~~
+In this directory, [ZetaCorrespondence.NonsmoothFunctions](NonsmoothFunctions.lean#L85) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ChainPullback.lean](ChainPullback.lean#L279) at line 279
+- $\lbrace x \rbrace$
 
-~~~lean
-theorem exists_cycle {n : ℤ} {z : (X.sys 𝒮 ∅).Ch} (deg : z ∈ DifferentialGrading.X n) (cyc : d z = 0) : ∃ (I : Type) (_ : Fintype I) (c : I → IdealsPrimeTo S × List (MatrixSiteVertex k K N) × (Mat K N N…
-~~~
+The conclusion is
+
+$$
+x \in \mathsf{sUnitSubgroup} \thinspace S \leftrightarrow \mathsf{IsSUnit} \thinspace S \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_sUnitSubgroup
+    {x} :
+    x ∈ sUnitSubgroup S ↔ IsSUnit S x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KernelCochain"]
+    m1["NonsmoothFunctions"]
+    m2["ConvolutionFunctions"]
+    m3["HeckePolynomial"]
+    m4["CocycleCoefficients"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[KernelFaces.KernelCochain](../../KernelFaces/KernelCochain.lean) · [ZetaCorrespondence.NonsmoothFunctions](NonsmoothFunctions.lean) · [OrdinaryChains.ConvolutionFunctions](../../../../Complexes/OrdinaryChains/ConvolutionFunctions.lean) · [OrdinaryChains.HeckePolynomial](../../../../Complexes/OrdinaryChains/HeckePolynomial.lean) · [ZetaCorrespondence.CocycleCoefficients](CocycleCoefficients.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MatrixCoefficient.lean | 1 | [ZetaCorrespondence/SmoothReduction](SmoothReduction.lean) → [EulerCycles/MatrixCoefficient](../MatrixCoefficient.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

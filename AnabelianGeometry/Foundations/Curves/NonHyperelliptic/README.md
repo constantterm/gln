@@ -16,17 +16,73 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Implica
 
 [NonHyperelliptic/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `DegreeTwoDivisors.eff1`
 
-~~~lean
-theorem nHz_of (hLg : CurveDerivationStatementA) (hRs : ResidueStatement) (hMk : AlgebraicBaseChangeAuxiliaryB) : NHz :=
-~~~
+In this directory, [NonHyperelliptic.Part01](Part01.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L109) at line 109
+- $\lbrace \Omega \thinspace F : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem nonHyperellipticDegreeTwoPart_of_morphism (hMk : AlgebraicBaseChangeAuxiliaryB) : NonHyperellipticDegreeTwoPart := by
-~~~
+- $[ \mathsf{Field} \thinspace \Omega ]$
+
+- $[ \mathsf{IsAlgClosed} \thinspace \Omega ]$
+
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $[ \mathsf{Algebra} \thinspace \Omega \thinspace F ]$
+
+- $( \mathsf{hF} : B . \mathsf{IsFunField} \thinspace \Omega \thinspace F )$
+
+- $\lbrace E : B . \mathsf{HDiv} \thinspace \Omega \thinspace F \rbrace$
+
+- $( \mathsf{h0} : 0 \le E )$
+
+- $( \mathsf{h1} : E . \mathsf{deg} = 1 )$
+
+The conclusion is
+
+$$
+\exists V , E = \mathsf{Finsupp} . \mathsf{single} \thinspace V \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem DegreeTwoDivisors.eff1
+    {Ω F : Type}
+    [Field Ω]
+    [IsAlgClosed Ω]
+    [Field F]
+    [Algebra Ω F]
+    (hF : B.IsFunField Ω F)
+    {E : B.HDiv Ω F}
+    (h0 : 0 ≤ E)
+    (h1 : E.deg = 1) :
+    ∃ V, E = Finsupp.single V 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Reduction"]
+    m1["Part01"]
+    m2["DivisorValuation"]
+    m3["PlaceValue"]
+    m4["Main"]
+    m5["Part04"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[NonHyperelliptic.Reduction](Reduction.lean) · [NonHyperelliptic.Part01](Part01.lean) · [DivisorReduction.DivisorValuation](../DivisorReduction/DivisorValuation.lean) · [PlaceReduction.PlaceValue](../PlaceReduction/PlaceValue.lean) · [NonHyperelliptic.Main](Main.lean) · [EffectiveDivisors.Part04](../EffectiveDivisors/Part04.lean)
 
 ## Files here
 
@@ -58,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EffectiveDivisors | 2 | [NonHyperelliptic/Part01](Part01.lean) → [EffectiveDivisors/Part04](../EffectiveDivisors/Part04.lean) |
 | Assembly | 1 | [NonHyperelliptic/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

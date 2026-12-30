@@ -16,17 +16,54 @@ One exit from this directory is [MatrixCoefficients](MatrixCoefficients.lean), i
 
 [ThetaCoefficients/MatrixCoefficients](MatrixCoefficients.lean) → [RankInduction/ThetaRules](../ThetaRules.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [MatrixCoefficients.lean](MatrixCoefficients.lean#L153) at line 153
+## Statement of `matrixCoeffLinearMap_apply`
 
-~~~lean
-theorem char_mono {E : Type*} [Ring E] (h : Betti 1 Y r) {φ : A →+* k} (su : Surjective φ) (le : ∀ a, ψ a = 0 → φ a = 0) {op : E → (Y ⟶ Y)}
-~~~
+In this directory, [ThetaCoefficients.MatrixCoefficients](MatrixCoefficients.lean#L133) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteSubalgebra.lean](FiniteSubalgebra.lean#L92) at line 92
+- $( c : \mathsf{Vec} \thinspace Y \thinspace j )$
 
-~~~lean
-theorem rat_iff {Y : Ideal R} (q : Y.IsPrime) (f : A →+* R) (g : A →+* k) (le : ∀ a, g a = 0 → f a ∈ Y) {x a b} (e : g b * x = g a) (nb : f b ∉ Y) (u v : R) :
-~~~
+- $( f )$
+
+Here $\mathbf{N1}$ denotes `matrixCoeffLinearMap`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace c \thinspace f = c . \mathsf{val} \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem matrixCoeffLinearMap_apply
+    (c : Vec Y j)
+    (f) :
+    matrixCoeffLinearMap c f = c.val f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ChartFiniteness"]
+    m1["MatrixCoefficients"]
+    m2["EigenvectorBaseChange"]
+    m3["ThetaRules"]
+    m4["CommonDenominator"]
+    m5["Annihilator"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[PatchedComplexes.ChartFiniteness](../../PatchedComplexes/ChartFiniteness.lean) · [ThetaCoefficients.MatrixCoefficients](MatrixCoefficients.lean) · [Complexes.EigenvectorBaseChange](../Complexes/EigenvectorBaseChange.lean) · [RankInduction.ThetaRules](../ThetaRules.lean) · [ThinPolynomials.CommonDenominator](../../Compressions/ThinPolynomials/CommonDenominator.lean) · [Support.Annihilator](../../Automorphy/CriticalPoints/Support/Annihilator.lean)
 
 ## Files here
 
@@ -60,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ThetaRules.lean | 2 | [ThetaCoefficients/FiniteSubalgebra](FiniteSubalgebra.lean) → [RankInduction/ThetaRules](../ThetaRules.lean) |
 | Automorphy | 1 | [ThetaCoefficients/MatrixCoefficients](MatrixCoefficients.lean) → [Support/Annihilator](../../Automorphy/CriticalPoints/Support/Annihilator.lean) |
 | ParallelLoci | 1 | [ThetaCoefficients/MatrixCoefficients](MatrixCoefficients.lean) → [RegularCompressions/EigenlineSplitting](../../ParallelLoci/RegularCompressions/EigenlineSplitting.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

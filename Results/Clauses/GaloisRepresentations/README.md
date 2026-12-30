@@ -16,17 +16,49 @@ One exit from this directory is [LGroup/Main](LGroup/Main.lean), imported by [Re
 
 [LGroup/Main](LGroup/Main.lean) → [Results/Main](../../Main.lean) → [Results/All](../../All.lean)
 
-From [LGroup/Main.lean](LGroup/Main.lean#L16) at line 16
+## Statement of `iff_param`
 
-~~~lean
-theorem MainClauses.ArithmeticGeometry.lGroups : Words ∧ LGroupGaloisRepresentationsTheorem :=
-~~~
+In this subtree, [Artin.Conductor](Artin/Conductor.lean#L255) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Artin/Main.lean](Artin/Main.lean#L11) at line 11
+- $( h : \mathsf{IsArtin} \thinspace r )$
 
-~~~lean
-theorem MainClauses.ArithmeticGeometry.artin_correspondence_holds : MainClauses.ArithmeticGeometry.Artin.Correspondence := by
-~~~
+The conclusion is
+
+$$
+\mathsf{Corresponds} \thinspace h \thinspace A \leftrightarrow \mathsf{Param} \thinspace r \thinspace A \thinspace D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem iff_param
+    (h : IsArtin r) :
+    Corresponds h A ↔ Param r A D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Conductor"]
+    m2["EulerProduct"]
+    m3["Reciprocity.Main"]
+    m4["Artin.Main"]
+    m5["ArtinRepresentations"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Artin.Statement](Artin/Statement.lean) · [Artin.Conductor](Artin/Conductor.lean) · [Poles.EulerProduct](../LFunctions/Poles/EulerProduct.lean) · [Reciprocity.Main](../../../Functoriality/SmallRank/ClassFieldTheory/Reciprocity/Main.lean) · [Artin.Main](Artin/Main.lean) · [ReciprocityModels.ArtinRepresentations](../NumberFields/ReciprocityModels/ArtinRepresentations.lean)
 
 ## Subdirectories
 
@@ -68,5 +100,3 @@ theorem MainClauses.ArithmeticGeometry.artin_correspondence_holds : MainClauses.
 | EllipticCurves | 15 | [SatoTateLaw/Main](SatoTateLaw/Main.lean) → [SatoTate/IndependenceMain](../EllipticCurves/SatoTate/IndependenceMain.lean) |
 | LFunctions | 14 | [PureRepresentations/Main](PureRepresentations/Main.lean) → [DualFunctionalEquation/Main](../LFunctions/DualFunctionalEquation/Main.lean) |
 | Motives | 8 | [DeligneNewforms/ArtinType](DeligneNewforms/ArtinType.lean) → [WeightOneSystems/HodgeTateTrichotomy](../../../Motives/AbelianVarieties/ClassicalResults/GaloisRepresentations/WeightOneSystems/HodgeTateTrichotomy.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

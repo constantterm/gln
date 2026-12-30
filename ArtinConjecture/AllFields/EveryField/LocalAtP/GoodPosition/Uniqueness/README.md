@@ -16,17 +16,47 @@ One exit from this directory is [Diagonalisation](Diagonalisation.lean), importe
 
 [Uniqueness/Diagonalisation](Diagonalisation.lean) → [GoodPosition/OrdinaryTangentSpace](../OrdinaryTangentSpace.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Diagonalisation.lean](Diagonalisation.lean#L152) at line 152
+## Statement of `ker_aug`
 
-~~~lean
-theorem coprime (k0 : 0 < k) {x : ν → Per p C}
-~~~
+In this directory, [Uniqueness.Socle](Socle.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Socle.lean](Socle.lean#L62) at line 62
+- $( s )$
 
-~~~lean
-theorem exists_lift (o : IsOrd V h) (hV : ∀ g i j, r (U g i j) = V g i j) (res : ∀ g, r (δ g) = V g i i)
-~~~
+The conclusion is
+
+$$
+r \thinspace s = 0 \leftrightarrow s \in \mathsf{IsLocalRing} . \mathsf{maximalIdeal} \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ker_aug
+    (s) :
+    r s = 0 ↔ s ∈ IsLocalRing.maximalIdeal S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OrdinaryCharacters"]
+    m1["Socle"]
+    m2["OrdinaryTangentSpace"]
+    m3["OrdinaryCentre"]
+    m4["Diagonalisation"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Uniqueness.OrdinaryCharacters](OrdinaryCharacters.lean) · [Uniqueness.Socle](Socle.lean) · [GoodPosition.OrdinaryTangentSpace](../OrdinaryTangentSpace.lean) · [Blocks.OrdinaryCentre](../../Blocks/OrdinaryCentre.lean) · [Uniqueness.Diagonalisation](Diagonalisation.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | OrdinaryTangentSpace.lean | 2 | [Uniqueness/Diagonalisation](Diagonalisation.lean) → [GoodPosition/OrdinaryTangentSpace](../OrdinaryTangentSpace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [ConnectedUniqueness](ConnectedUniqueness.lean),
 
 [Presentation/ConnectedUniqueness](ConnectedUniqueness.lean) → [GraphOfGroups/TreeActionPresentation](../../NodalSurfaceGroups/GraphOfGroups/TreeActionPresentation.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConnectedUniqueness.lean](ConnectedUniqueness.lean#L55) at line 55
+## Statement of `ps_center`
 
-~~~lean
-theorem ps_conn_add (G : CuspidalGraphOfGroups F k n) (hC : G.Conn p) (l : F → ZMod p) (q : Fin (G.r + 1) → ZMod p)
-~~~
+In this directory, [Presentation.CentralSubgroup](CentralSubgroup.lean#L7) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CentralCocycle.lean](CentralCocycle.lean#L34) at line 34
+- $[ \mathsf{Finite} \thinspace P ]$
 
-~~~lean
-theorem ps_Wedge (G : CuspidalGraphOfGroups F k n) (hS : G.Str p x) {P : Type} [Group P] (φ : ∀ v : Fin (G.r + 1), G.D v →* P)
-~~~
+- $[ \mathsf{Nontrivial} \thinspace P ]$
+
+- $( \mathsf{hp} : \mathsf{IsPGroup} \thinspace p \thinspace P )$
+
+The conclusion is
+
+$$
+\exists g : P , g \in \mathsf{Subgroup} . \mathsf{center} \thinspace P \land \mathsf{orderOf} \thinspace g = p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ps_center
+    [Finite P]
+    [Nontrivial P]
+    (hp : IsPGroup p P) :
+    ∃ g : P, g ∈ Subgroup.center P ∧ orderOf g = p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdditiveFunctions"]
+    m1["CentralSubgroup"]
+    m2["CentralCocycle"]
+    m3["CharacterLift"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Presentation.AdditiveFunctions](AdditiveFunctions.lean) · [Presentation.CentralSubgroup](CentralSubgroup.lean) · [Presentation.CentralCocycle](CentralCocycle.lean) · [Presentation.CharacterLift](CharacterLift.lean)
 
 ## Files here
 
@@ -82,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NodalSurfaceGroups | 2 | [Presentation/CentralCocycle](CentralCocycle.lean) → [GraphOfGroups/TreeActionPresentation](../../NodalSurfaceGroups/GraphOfGroups/TreeActionPresentation.lean) |
 | NodalDataProfiniteIntegers | 1 | [Presentation/LeglessVertexSet](LeglessVertexSet.lean) → [GraphFunctoriality/GenusZeroAutomorphisms](../../NodalDataProfiniteIntegers/GraphFunctoriality/GenusZeroAutomorphisms.lean) |
 | NodalTheorem | 1 | [Presentation/ConnectedUniqueness](ConnectedUniqueness.lean) → [HomomorphismCount/InducedSystem](../../NodalTheorem/HomomorphismCount/InducedSystem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

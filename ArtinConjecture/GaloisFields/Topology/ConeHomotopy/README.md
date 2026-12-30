@@ -16,17 +16,53 @@ One exit from this directory is [DualPointwise](DualPointwise.lean), imported by
 
 [ConeHomotopy/DualPointwise](DualPointwise.lean) → [PoincareDuality/Nondegeneracy](../PoincareDuality/Nondegeneracy.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DualPointwise.lean](DualPointwise.lean#L77) at line 77
+## Statement of `d2_smooth`
 
-~~~lean
-theorem ArtinGalois.PoincarePairingNondegeneracy.pointwiseHomotopyOperatorDual_holds : ArtinGalois.PoincarePairingNondegeneracy.PointwiseHomotopyOperatorDual := by
-~~~
+In this directory, [ConeHomotopy.RadialHomotopy](RadialHomotopy.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L92) at line 92
+- $( \mathsf{hU} : \mathsf{IsOpen} \thinspace U )$
 
-~~~lean
-theorem ArtinGalois.PointwiseConeHomotopy.alexanderWhitneyHomotopyOfPointwise_holds : ArtinGalois.PointwiseConeHomotopy.AlexanderWhitneyHomotopyOfPointwise := fun h => ArtinGaloisProofs.ConeHomotopyComp…
-~~~
+- $\lbrace g : \mathbb{R} \times E \to W \rbrace$
+
+- $( \mathsf{hg} : \mathsf{ContDiffOn} \thinspace \mathbb{R} \thinspace \infty \thinspace g \thinspace U )$
+
+The conclusion is
+
+$$
+\mathsf{ContDiffOn} \thinspace \mathbb{R} \thinspace \infty \thinspace ( \mathsf{d2} \thinspace g ) \thinspace U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem d2_smooth
+    (hU : IsOpen U)
+    {g : ℝ × E → W}
+    (hg : ContDiffOn ℝ ∞ g U) :
+    ContDiffOn ℝ ∞ (d2 g) U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WedgeAndStokes"]
+    m1["RadialHomotopy"]
+    m2["DualCapProduct"]
+    m3["PointHomotopy"]
+    m4["AlternatingSumsOfForms"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[DeRhamDuality.WedgeAndStokes](../../Statements/DeRhamDuality/WedgeAndStokes.lean) · [ConeHomotopy.RadialHomotopy](RadialHomotopy.lean) · [ConeHomotopy.DualCapProduct](DualCapProduct.lean) · [LocallySymmetricSpaces.PointHomotopy](../../Assembly/LocallySymmetricSpaces/PointHomotopy.lean) · [DeRhamTheorem.AlternatingSumsOfForms](../DeRhamTheorem/AlternatingSumsOfForms.lean)
 
 ## Files here
 
@@ -60,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [ConeHomotopy/Main](Main.lean) → [LocallySymmetricSpaces/ConeHomotopy](../../Assembly/LocallySymmetricSpaces/ConeHomotopy.lean) |
 | PoincareDuality | 2 | [ConeHomotopy/DualPointwise](DualPointwise.lean) → [PoincareDuality/Nondegeneracy](../PoincareDuality/Nondegeneracy.lean) |
 | DeRhamTheorem | 1 | [ConeHomotopy/RadialHomotopy](RadialHomotopy.lean) → [DeRhamTheorem/AlternatingSumsOfForms](../DeRhamTheorem/AlternatingSumsOfForms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

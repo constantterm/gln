@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Abelian/TateModu
 
 [Weights/Main](Main.lean) → [TateModules/Main](../Shtukas/Abelian/TateModules/Main.lean) → … 4 modules … → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L45) at line 45
+## Statement of `mem_conjSubgroup₃`
 
-~~~lean
-theorem weightTheoremWithTraces_holds : Statement.IndependenceOfEllNumberField ℓ ℓ' :=
-~~~
+In this subtree, [SatoTate.MaximalCompact](SatoTate/MaximalCompact.lean#L205) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Examples/Basic.lean](Examples/Basic.lean#L225) at line 225
+- $\lbrace u \thinspace g : \mathsf{GL} \thinspace n \thinspace \mathbb{C} \rbrace$
 
-~~~lean
-theorem hasWeight : ∃ S, HasWeight (polys Q) S w := by
-~~~
+The conclusion is
+
+$$
+g \in \mathsf{cj} \thinspace u \thinspace H \leftrightarrow u \cdot g \cdot u^{-1} \in H
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_conjSubgroup₃
+    {u g : GL n ℂ} :
+    g ∈ cj u H ↔ u * g * u⁻¹ ∈ H
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PolarDecomposition"]
+    m1["MaximalCompact"]
+    m2["ZariskiClosureKernel"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[AbelianVarieties.PolarDecomposition](../PolarDecomposition.lean) · [SatoTate.MaximalCompact](SatoTate/MaximalCompact.lean) · [SatoTate.ZariskiClosureKernel](SatoTate/ZariskiClosureKernel.lean) · [SatoTate.Main](SatoTate/Main.lean)
 
 ## Subdirectories
 
@@ -73,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClassicalResults | 2 | [Examples/Basic](Examples/Basic.lean) → [Untwisting/HalfTwistSlopes](../ClassicalResults/Motives/Untwisting/HalfTwistSlopes.lean) |
 | Representations | 2 | [Representation/Semisimple](Representation/Semisimple.lean) → [Factors/Semisimple](../Representations/Factors/Semisimple.lean) |
 | ArithmeticSquare | 1 | [NumberField/GaloisGroup](NumberField/GaloisGroup.lean) → [Galois/Frobenius](../ArithmeticSquare/Galois/Frobenius.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

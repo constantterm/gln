@@ -16,17 +16,54 @@ One exit from this directory is [TowerFromActions](TowerFromActions.lean), impor
 
 [CurveTower/TowerFromActions](TowerFromActions.lean) → [CurveTower/TowerFromActions](../../CompleteCurvesLocal/CurveTower/TowerFromActions.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TowerFromActions.lean](TowerFromActions.lean#L104) at line 104
+## Statement of `mem_compatibleActionsTower_base_iff`
 
-~~~lean
-theorem mem_compatibleActionsTower_base_iff (h : compatibleActions M ac r) (z : K) : z ∈ (compatibleActionsTower h).M ⊤ ↔ ∃ m : M, algebraMap M K m = z :=
-~~~
+In this directory, [CurveTower.TowerFromActions](TowerFromActions.lean#L104) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L8) at line 8
+- $( h : \mathbf{N1} \thinspace M \thinspace \mathsf{ac} \thinspace r )$
 
-~~~lean
-theorem curve_section_gives_tower (h : In p) (hZ : Zen_Cut p) (hP : Plc_Cut p) : CurveSectionGivesTower p := by
-~~~
+- $( z : K )$
+
+Here $\mathbf{N1}$ denotes `compatibleActions`, $\mathbf{N2}$ denotes `compatibleActionsTower`.
+
+The conclusion is
+
+$$
+z \in ( \mathbf{N2} \thinspace h ) . M \thinspace \top \leftrightarrow \exists m : M , \mathsf{algebraMap} \thinspace M \thinspace K \thinspace m = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_compatibleActionsTower_base_iff
+    (h : compatibleActions M ac r)
+    (z : K) :
+    z ∈ (compatibleActionsTower h).M ⊤ ↔ ∃ m : M, algebraMap M K m = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FunctionFieldTheorems"]
+    m1["ProPIsomorphisms.Curve<br/>Tower.TowerFromActions"]
+    m2["DecompositionImage"]
+    m3["TowerComparison"]
+    m4["CuspPlaces"]
+    m5["CompleteCurvesLocal.Curve<br/>Tower.TowerFromActions"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AbsoluteGrothendieckConjecture.FunctionFieldTheorems](../../FunctionFieldTheorems.lean) · [CurveTower.TowerFromActions](TowerFromActions.lean) · [PlaceStabilisers.DecompositionImage](../PlaceStabilisers/DecompositionImage.lean) · [Assembly.TowerComparison](../Assembly/TowerComparison.lean) · [CurveTower.CuspPlaces](CuspPlaces.lean) · [CurveTower.TowerFromActions](../../CompleteCurvesLocal/CurveTower/TowerFromActions.lean)
 
 ## Files here
 
@@ -58,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CompleteCurvesLocal | 1 | [CurveTower/TowerFromActions](TowerFromActions.lean) → [CurveTower/TowerFromActions](../../CompleteCurvesLocal/CurveTower/TowerFromActions.lean) |
 | Deductions.lean | 1 | [CurveTower/Main](Main.lean) → [ProPIsomorphisms/Deductions](../Deductions.lean) |
 | MarkedLineExtensions | 1 | [CurveTower/CuspPlaces](CuspPlaces.lean) → [CoverTower/CoordinateField](../../MarkedLineExtensions/CoverTower/CoordinateField.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

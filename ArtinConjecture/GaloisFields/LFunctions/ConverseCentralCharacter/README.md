@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Main/Layers/Asse
 
 [ConverseCentralCharacter/Main](Main.lean) → [Layers/Assembly](../../../SolubleLayers/Main/Layers/Assembly.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `snd_multiset_sum`
 
-~~~lean
-theorem ArtinGalois.ConverseCentralCharacter.centralCharacterArchimedeanData_holds : ArtinGalois.ConverseCentralCharacter.CentralCharacterArchimedeanData :=
-~~~
+In this directory, [ConverseCentralCharacter.FiniteDeterminant](FiniteDeterminant.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RankOneHeckeCharacter.lean](RankOneHeckeCharacter.lean#L66) at line 66
+- $( s : \mathsf{Multiset} \thinspace ( \mathbb{Z} \times \mathbb{C} ) )$
 
-~~~lean
-theorem unitaryHeckeCharacterOfDeterminant_of (hF : FinDet) : UnitaryHeckeCharacterOfDeterminant := by
-~~~
+The conclusion is
+
+$$
+s . \mathsf{sum} . 2 = ( s . \mathsf{map} \thinspace \mathsf{Prod} . \mathsf{snd} ) . \mathsf{sum}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem snd_multiset_sum
+    (s : Multiset (ℤ × ℂ)) :
+    s.sum.2 = (s.map Prod.snd).sum
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnitaryHeckeCharacter"]
+    m1["FiniteDeterminant"]
+    m2["Lemmas"]
+    m3["Parameters"]
+    m4["RankOneHeckeCharacter"]
+    m5["LocalCentralCharacter"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ConverseCentralCharacter.UnitaryHeckeCharacter](UnitaryHeckeCharacter.lean) · [ConverseCentralCharacter.FiniteDeterminant](FiniteDeterminant.lean) · [RankOne.Lemmas](../../../../Functoriality/SmallRank/AutomorphicForms/RankOne/Lemmas.lean) · [HeckeCharacters.Parameters](../../../../Functoriality/SmallRank/ClassFieldTheory/HeckeCharacters/Parameters.lean) · [ConverseCentralCharacter.RankOneHeckeCharacter](RankOneHeckeCharacter.lean) · [ConverseCentralCharacter.LocalCentralCharacter](LocalCentralCharacter.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [ConverseCentralCharacter/Main](Main.lean) → [InductionBaseChange/Main](../../Assembly/InductionBaseChange/Main.lean) |
 | SolubleLayers | 1 | [ConverseCentralCharacter/Main](Main.lean) → [Layers/Assembly](../../../SolubleLayers/Main/Layers/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

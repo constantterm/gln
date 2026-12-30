@@ -16,17 +16,63 @@ One exit from this directory is [Part05](Part05.lean), imported by [Assembly/Goo
 
 [OuterActionFactoring/Part05](Part05.lean) → [GoodReduction/FrattiniAndLift](../GoodReduction/FrattiniAndLift.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part05.lean](Part05.lean#L14) at line 14
+## Statement of `openKernelPermHom_ext`
 
-~~~lean
-theorem innerAction_of_embedding_of_points (hIo : TowerEmbeddingExists) (hPt : TowerPlacesOverPoints) (hLim : TowerReductionExists)
-~~~
+In a related module on the import path, [OuterActionFactoring.CharacteristicBasis](../../FundamentalGroups/OuterActionFactoring/CharacteristicBasis.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part03.lean](Part03.lean#L9) at line 9
+- $\lbrace d \thinspace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem innerAction_of_split_frattini (hFG : GaloisGroupProLFinitelyGenerated) (hJ : LiftConjPreservesCharOnJ) (hJ0 : LiftConjPreservesCharVanishingOnJ)
-~~~
+- $( x : \mathsf{Fin} \thinspace d \to G )$
+
+$$
+( \mathsf{hx} : \mathsf{Dense} \thinspace ( ( \mathsf{Subgroup} . \mathsf{closure} \thinspace ( \mathsf{Set} . \mathsf{range} \thinspace x ) : \mathsf{Subgroup} \thinspace G ) : \mathsf{Set} \thinspace G ) )
+$$
+
+- $( \varphi \thinspace \psi : \mathbf{N1} \thinspace G \thinspace n )$
+
+- $( h : \forall i , \varphi . 1 \thinspace ( x \thinspace i ) = \psi . 1 \thinspace ( x \thinspace i ) )$
+
+Here $\mathbf{N1}$ denotes `OpenKernelPermHom`.
+
+The conclusion is
+
+$$
+\varphi . 1 = \psi . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem openKernelPermHom_ext
+    {d n : ℕ}
+    (x : Fin d → G)
+    (hx : Dense ((Subgroup.closure (Set.range x) : Subgroup G) : Set G))
+    (φ ψ : OpenKernelPermHom G n)
+    (h : ∀ i, φ.1 (x i) = ψ.1 (x i)) :
+    φ.1 = ψ.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CharacteristicBasis"]
+    m1["Part02"]
+    m2["Part01"]
+    m3["Part03"]
+    m4["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m4 --> m0
+```
+
+[OuterActionFactoring.CharacteristicBasis](../../FundamentalGroups/OuterActionFactoring/CharacteristicBasis.lean) · [OuterActionFactoring.Part02](Part02.lean) · [OuterActionFactoring.Part01](Part01.lean) · [OuterActionFactoring.Part03](Part03.lean) · [OuterActionFactoring.Defs](../../FundamentalGroups/OuterActionFactoring/Defs.lean)
 
 ## Files here
 
@@ -59,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GoodReduction | 2 | [OuterActionFactoring/Part05](Part05.lean) → [GoodReduction/FrattiniAndLift](../GoodReduction/FrattiniAndLift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

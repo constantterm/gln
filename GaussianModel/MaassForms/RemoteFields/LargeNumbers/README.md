@@ -16,11 +16,53 @@ One exit from this directory is [Event](Event.lean), imported by [Algebraicity/D
 
 [LargeNumbers/Event](Event.lean) → [DeFinetti/TensorPowers](../../../RankTwo/Algebraicity/DeFinetti/TensorPowers.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Event.lean](Event.lean#L113) at line 113
+## Statement of `chance_mem`
 
-~~~lean
-theorem exists_event [Finite α] (z : ∀ a, On (P.sites (Ici d))ᶜ (Z a)) (θ : α → ℝ) (s0 : 0 < s) (e0 : 0 < ε) (h0 : 0 < η) :
-~~~
+In this directory, [LargeNumbers.Event](Event.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( h : \mathsf{IsState} \thinspace ( P . \mathsf{sites} \thinspace \lbrace 0 \rbrace ) \thinspace \rho )$
+
+- $( \varphi : \mathsf{Point} \thinspace L \thinspace M )$
+
+- $( d \thinspace Z )$
+
+The conclusion is
+
+$$
+\mathsf{chance} \thinspace P \thinspace \varphi \thinspace \rho \thinspace d \thinspace Z \in \mathsf{Icc} \thinspace 0 \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem chance_mem
+    (h : IsState (P.sites {0}) ρ)
+    (φ : Point L M)
+    (d Z) :
+    chance P φ ρ d Z ∈ Icc 0 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Binomial"]
+    m1["Event"]
+    m2["SiteAction"]
+    m3["Basic"]
+    m4["TensorPowers"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Sites.Binomial](../../../Foundations/Sites/Binomial.lean) · [LargeNumbers.Event](Event.lean) · [Ultralimits.SiteAction](../../../Foundations/Ultralimits/SiteAction.lean) · [Flags.Basic](../../../Foundations/Existence/Flags/Basic.lean) · [DeFinetti.TensorPowers](../../../RankTwo/Algebraicity/DeFinetti/TensorPowers.lean)
 
 ## Files here
 
@@ -46,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankTwo | 1 | [LargeNumbers/Event](Event.lean) → [DeFinetti/TensorPowers](../../../RankTwo/Algebraicity/DeFinetti/TensorPowers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

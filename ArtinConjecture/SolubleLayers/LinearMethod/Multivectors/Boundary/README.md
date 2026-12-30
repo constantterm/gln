@@ -16,17 +16,52 @@ One exit from this directory is [AnalyticCoordinates](AnalyticCoordinates.lean),
 
 [Boundary/AnalyticCoordinates](AnalyticCoordinates.lean) → [Determinant/IdeleNorm](../../../../AllFields/EveryField/Automorphy/CriticalPoints/Determinant/IdeleNorm.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AnalyticCoordinates.lean](AnalyticCoordinates.lean#L80) at line 80
+## Statement of `dil_apply`
 
-~~~lean
-theorem exists_coords (hp : p ≠ 2) (h : IsFam M U δ) {x} (hx : x ∈ U) (o : Off (δ x)) : ∃ v : Emb p K → H (δ x),
-~~~
+In this directory, [Boundary.CentralAction](CentralAction.lean#L64) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Analytic.lean](Analytic.lean#L115) at line 115
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem NearHol.eq_zero {f : Chars G C → A} (h : NearHol E f) (full : Blk.Full loc) (k : ℕ) (ζ : Roots p ℂ_[p])
-~~~
+- $( u \thinspace v \thinspace a )$
+
+The conclusion is
+
+$$
+\mathsf{dil} \thinspace n \thinspace \alpha \thinspace u \thinspace v \thinspace a = \mathsf{dilate} \thinspace n \thinspace ( \alpha \thinspace u \thinspace v ) \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dil_apply
+    (n : ℕ)
+    (u v a) :
+    dil n α u v a = dilate n (α u v) a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["CentralAction"]
+    m2["WeightRepresentation<br/>Properties"]
+    m3["Defs"]
+    m4["ScalarOnePlace"]
+    m5["ReadingTrace"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../../ForMathlib/Compatibility/MemLp.lean) · [Boundary.CentralAction](CentralAction.lean) · [LocalModel.WeightRepresentationProperties](../../LocalModel/WeightRepresentationProperties.lean) · [BoundaryVectors.Defs](../../BoundaryVectors/Defs.lean) · [Boundary.ScalarOnePlace](ScalarOnePlace.lean) · [Germ.ReadingTrace](../Germ/ReadingTrace.lean)
 
 ## Files here
 
@@ -69,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BalancedPairs | 4 | [Boundary/Analytic](Analytic.lean) → [BalancedPairs/Main](../BalancedPairs/Main.lean) |
 | Extension | 4 | [Boundary/FarTwists](FarTwists.lean) → [Extension/OnePlace](../Extension/OnePlace.lean) |
 | Scalars | 4 | [Boundary/Analytic](Analytic.lean) → [Scalars/LocalScalars](../Scalars/LocalScalars.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

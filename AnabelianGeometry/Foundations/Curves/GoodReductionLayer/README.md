@@ -16,17 +16,48 @@ One exit from this directory is [ReductionIsGood](ReductionIsGood.lean), importe
 
 [GoodReductionLayer/ReductionIsGood](ReductionIsGood.lean) → [GoodReductionRankOne/Part04](../../Assembly/GoodReductionRankOne/Part04.lean) → … 22 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ReductionIsGood.lean](ReductionIsGood.lean#L17) at line 17
+## Statement of `layerReductionIsGood_holds`
 
-~~~lean
-theorem layerReductionIsGood_holds : LayerReductionIsGood := by
-~~~
+In this directory, [GoodReductionLayer.ReductionIsGood](ReductionIsGood.lean#L17) gives the following theorem. Section variables and instances remain in scope.
 
-From [FiniteIndex.lean](FiniteIndex.lean#L39) at line 39
+Here $\mathbf{N1}$ denotes `LayerReductionIsGood`.
 
-~~~lean
-theorem movesRingsOffDecompositionClosure_of_reduction_lemmas (hK1b : DecompositionEqInertiaOffReductions) (hK2a : ReductionRestrictsToReduction) (hR1 : DecompositionImageCardLe)
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem layerReductionIsGood_holds :
+    LayerReductionIsGood
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["ReductionIsGood"]
+    m2["FunctionField"]
+    m3["PrincipalDivisorDegree"]
+    m4["FiniteIndex"]
+    m5["Part04"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GoodReductionLayer.Statements](Statements.lean) · [GoodReductionLayer.ReductionIsGood](ReductionIsGood.lean) · [ChebotarevTwist.FunctionField](../ChebotarevTwist/FunctionField.lean) · [SClassGroup.PrincipalDivisorDegree](../SClassGroup/PrincipalDivisorDegree.lean) · [GoodReductionLayer.FiniteIndex](FiniteIndex.lean) · [GoodReductionRankOne.Part04](../../Assembly/GoodReductionRankOne/Part04.lean)
 
 ## Files here
 
@@ -61,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [GoodReductionLayer/FiniteIndex](FiniteIndex.lean) → [GoodReductionRankOne/Part04](../../Assembly/GoodReductionRankOne/Part04.lean) |
 | GoodReductionRankOne | 1 | [GoodReductionLayer/ReductionIsGood](ReductionIsGood.lean) → [GoodReductionRankOne/GoodRingBelow](../GoodReductionRankOne/GoodRingBelow.lean) |
 | PositiveGenusReductions | 1 | [GoodReductionLayer/Statements](Statements.lean) → [PositiveGenusReductions/FreeAction](../PositiveGenusReductions/FreeAction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

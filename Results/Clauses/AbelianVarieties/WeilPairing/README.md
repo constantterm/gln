@@ -16,17 +16,52 @@ One exit from this directory is [RiemannForm](RiemannForm.lean), imported by [Ab
 
 [WeilPairing/RiemannForm](RiemannForm.lean) → [Assembly/GeometricTheorems](../Assembly/GeometricTheorems.lean) → … 2 modules … → [Results/Main](../../../Main.lean) → [Results/All](../../../All.lean)
 
-From [RiemannForm.lean](RiemannForm.lean#L26) at line 26
+## Statement of `pt_surjective`
 
-~~~lean
-theorem form : St_form := by
-~~~
+In this directory, [WeilPairing.Points](Points.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Pullback.lean](Pullback.lean#L39) at line 39
+- $( \mathsf{hc} : ( \mathsf{law} \thinspace A . X ) . \mathsf{IsCommutative} )$
 
-~~~lean
-theorem pairing_pull : St_pairing_pull := by
-~~~
+- $( P : ( \mathsf{law} \thinspace A . X ) . \mathsf{AlgPoints} \thinspace \mathsf{hc} \thinspace k )$
+
+The conclusion is
+
+$$
+\exists y , \mathsf{pt} \thinspace \mathsf{hc} \thinspace y = P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pt_surjective
+    (hc : (law A.X).IsCommutative)
+    (P : (law A.X).AlgPoints hc k) :
+    ∃ y, pt hc y = P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["Points"]
+    m2["GroupLaws"]
+    m3["SubgroupSteps"]
+    m4["Pullback"]
+    m5["RiemannFormDeterminant"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[WeilPairing.Lemmas](Lemmas.lean) · [WeilPairing.Points](Points.lean) · [GroupSchemes.GroupLaws](../GroupSchemes/GroupLaws.lean) · [Statements.SubgroupSteps](../Statements/SubgroupSteps.lean) · [WeilPairing.Pullback](Pullback.lean) · [WeilPairing.RiemannFormDeterminant](RiemannFormDeterminant.lean)
 
 ## Files here
 
@@ -62,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Motives | 22 | [WeilPairing/Lemmas](Lemmas.lean) → [WeilPairing/Matrix](../../../../Motives/AbelianVarieties/ClassicalResults/Families/WeilPairing/Matrix.lean) |
 | Assembly | 6 | [WeilPairing/Pullback](Pullback.lean) → [Assembly/GeometricTheorems](../Assembly/GeometricTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

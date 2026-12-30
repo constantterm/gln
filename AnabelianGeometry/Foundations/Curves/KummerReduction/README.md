@@ -16,17 +16,50 @@ One exit from this directory is [PlaceReduction](PlaceReduction.lean), imported 
 
 [KummerReduction/PlaceReduction](PlaceReduction.lean) → [GoodReduction/KummerFromHurwitz](../../Assembly/GoodReduction/KummerFromHurwitz.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PlaceReduction.lean](PlaceReduction.lean#L18) at line 18
+## Statement of `algebraMap_mem_iff_of_comap_eq`
 
-~~~lean
-theorem kummer_reduction_restricts_of_place_reduction (hRP : Api_RedPlace5G.{0}) : KummerReductionRestricts := by
-~~~
+In this directory, [KummerReduction.ResidueFieldMap](ResidueFieldMap.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L12) at line 12
+- $( \mathsf{hB} : B . \mathsf{comap} \thinspace ( \mathsf{algebraMap} \thinspace F \thinspace F^{\prime} ) = A )$
 
-~~~lean
-theorem kummer_step_of_hurwitz_sep (hT : KummerCoverHurwitzFormula) (hSep : KummerReductionSeparatesPlaces) (hRP : Api_RedPlace5G.{0})
-~~~
+- $( a : F )$
+
+The conclusion is
+
+$$
+\mathsf{algebraMap} \thinspace F \thinspace F^{\prime} \thinspace a \in B \leftrightarrow a \in A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem algebraMap_mem_iff_of_comap_eq
+    (hB : B.comap (algebraMap F F') = A)
+    (a : F) :
+    algebraMap F F' a ∈ B ↔ a ∈ A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RadicalExtension"]
+    m1["ResidueFieldMap"]
+    m2["GaussNorm"]
+    m3["ValuationRingUnique"]
+    m4["RootIntegral"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[KummerReduction.RadicalExtension](RadicalExtension.lean) · [KummerReduction.ResidueFieldMap](ResidueFieldMap.lean) · [KummerReduction.GaussNorm](GaussNorm.lean) · [KummerReduction.ValuationRingUnique](ValuationRingUnique.lean) · [KummerPlaceSeparation.RootIntegral](../KummerPlaceSeparation/RootIntegral.lean)
 
 ## Files here
 
@@ -70,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [KummerReduction/Main](Main.lean) → [GoodReduction/KummerFromHurwitz](../../Assembly/GoodReduction/KummerFromHurwitz.lean) |
 | KummerHurwitz | 2 | [KummerReduction/Defs](Defs.lean) → [KummerHurwitz/GenusFromHurwitz](../KummerHurwitz/GenusFromHurwitz.lean) |
 | ReductionDescent | 1 | [KummerReduction/Lemmas](Lemmas.lean) → [ReductionDescent/KummerStepGenus](../ReductionDescent/KummerStepGenus.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

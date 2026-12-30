@@ -16,17 +16,50 @@ One exit from this directory is [ClearDenominator](ClearDenominator.lean), impor
 
 [Taylor/ClearDenominator](ClearDenominator.lean) → [RelativeDiscriminant/Assembly](../../RelativeDiscriminant/Assembly.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ClearDenominator.lean](ClearDenominator.lean#L11) at line 11
+## Statement of `mem_signFil`
 
-~~~lean
-theorem clearRingOf : ClearRingOf := by
-~~~
+In this directory, [Taylor.FixedPoint](FixedPoint.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L71) at line 71
+- $\lbrace x : \mathbb{Z} \rbrace$
 
-~~~lean
-theorem classFamily_of (tools : RationalSystemLocalFacts) (fixed : FixedPoint) (lift : RootLift) (clear : ClearRingOf)
-~~~
+- $\lbrace a : S \rbrace$
+
+The conclusion is
+
+$$
+a \in ( \mathsf{signFil} \thinspace S ) . F \thinspace x \leftrightarrow 0 \le x \lor a = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_signFil
+    {x : ℤ}
+    {a : S} :
+    a ∈ (signFil S).F x ↔ 0 ≤ x ∨ a = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["FixedPoint"]
+    m2["WittDeformation"]
+    m3["Main"]
+    m4["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Taylor.Statement](Statement.lean) · [Taylor.FixedPoint](FixedPoint.lean) · [ProductFormula.WittDeformation](../TripleExponential/ProductFormula/WittDeformation.lean) · [PlaceClasses.Main](../PlaceClasses/Main.lean) · [RelativeDiscriminant.Assembly](../../RelativeDiscriminant/Assembly.lean)
 
 ## Files here
 
@@ -64,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TripleExponential | 9 | [Taylor/CoefficientForms](CoefficientForms.lean) → [SectionFormula/SectionTaylorCoefficients](../TripleExponential/SectionFormula/SectionTaylorCoefficients.lean) |
 | PlaceClasses | 1 | [Taylor/Statement](Statement.lean) → [PlaceClasses/Main](../PlaceClasses/Main.lean) |
 | RelativeDiscriminant | 1 | [Taylor/ClearDenominator](ClearDenominator.lean) → [RelativeDiscriminant/Assembly](../../RelativeDiscriminant/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

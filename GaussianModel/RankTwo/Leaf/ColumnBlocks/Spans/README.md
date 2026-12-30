@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [ColumnBlocks/Fra
 
 [Spans/Main](Main.lean) → [Frames/Main](../Frames/Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `iso_sample_span_testSystem`
 
-~~~lean
-theorem eventually_spanned [(seeds 𝓢).NeBot] (fits : 𝓢.Fits Q) (steady : Q.Steady 𝓢.w) (z0 : 0 < ζ) :
-~~~
+In this directory, [Spans.NearlyGeneratingSublattice](NearlyGeneratingSublattice.lean#L47) gives the following theorem. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L8) at line 8
+The conclusion is
 
-~~~lean
-structure Probes (w : Weight P) (F : Samp K P) (μ t : ℝ) (V : Samp K P) (D ε : ℝ) : Prop where
-~~~
+$$
+( \mathsf{sampledSystem}_{2} \thinspace ( \mathsf{span} \thinspace Y ) \thinspace A ) . \mathsf{Iso} \thinspace ( \mathsf{probe} \thinspace e \thinspace A )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem iso_sample_span_testSystem :
+    (sampledSystem₂ (span Y) A).Iso (probe e A)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UniformDepthAndMass"]
+    m1["NearlyGenerating<br/>Sublattice"]
+    m2["YomdinForLengths"]
+    m3["PointLengths"]
+    m4["LatticeRelations"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Spans.UniformDepthAndMass](UniformDepthAndMass.lean) · [Spans.NearlyGeneratingSublattice](NearlyGeneratingSublattice.lean) · [Cuts.YomdinForLengths](../../../Points/Cuts/YomdinForLengths.lean) · [Columns.PointLengths](../../Columns/PointLengths.lean) · [Spans.LatticeRelations](LatticeRelations.lean)
 
 ## Files here
 
@@ -61,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Frames | 2 | [Spans/Main](Main.lean) → [Frames/Main](../Frames/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

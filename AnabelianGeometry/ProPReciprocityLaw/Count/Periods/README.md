@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [ProPReciprocityL
 
 [Periods/Main](Main.lean) → [Count/Main](../Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L114) at line 114
+## Statement of `lower_raise`
 
-~~~lean
-theorem transcendentalPeriods_of (H : Periods.Inputs ι) (hp : p ≠ 2) : TranscendentalPeriods ι := by
-~~~
+In this directory, [Periods.Tensors](Tensors.lean#L73) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Lefschetz.lean](Lefschetz.lean#L104) at line 104
+- $( X : \mathsf{Fin} \thinspace t \to \mathsf{Fin} \thinspace \delta \to \mathsf{Mx} \thinspace g \thinspace k )$
 
-~~~lean
-theorem bound_lefschetz (bound : Bound.PeriodBound) (seed : LevelRing.Seed) (hg : 0 < g) (hz : LevelRing.Alg Φ z)
-~~~
+The conclusion is
+
+$$
+\mathsf{lower} \thinspace k \thinspace \delta \thinspace g \thinspace ( \mathsf{raise} \thinspace X ) = \mathsf{tensor} \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lower_raise
+    (X : Fin t → Fin δ → Mx g k) :
+    lower k δ g (raise X) = tensor X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BlockMatrices"]
+    m1["Tensors"]
+    m2["Lefschetz"]
+    m3["LagrangeInterpolation"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[PowerOfFamily.BlockMatrices](../../../../AbelianVarieties/PadicPeriodBound/SiegelFamilies/PowerOfFamily/BlockMatrices.lean) · [Periods.Tensors](Tensors.lean) · [Periods.Lefschetz](Lefschetz.lean) · [Periods.LagrangeInterpolation](../../PrimeTwo/TranscendenceDegreeCount/Periods/LagrangeInterpolation.lean)
 
 ## Files here
 
@@ -62,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PrimeTwo | 8 | [Periods/Conjugates](Conjugates.lean) → [InertiaConjugates/FramesAndColumns](../../PrimeTwo/TranscendenceDegreeCount/InertiaConjugates/FramesAndColumns.lean) |
 | Eigenforms | 1 | [Periods/Main](Main.lean) → [AbelianSummands/Periods](../../Eigenforms/AbelianSummands/Periods.lean) |
 | Main.lean | 1 | [Periods/Main](Main.lean) → [Count/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

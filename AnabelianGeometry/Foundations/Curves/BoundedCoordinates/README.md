@@ -16,17 +16,58 @@ One exit from this directory is [CramerRule](CramerRule.lean), imported by [Curv
 
 [BoundedCoordinates/CramerRule](CramerRule.lean) → [ReductionConnectedness/Main](../ReductionConnectedness/Main.lean) → … 24 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CramerRule.lean](CramerRule.lean#L41) at line 41
+## Statement of `mem_polynomialSubring_iff_coeff_mem`
 
-~~~lean
-theorem GrdNineCCutT_coord (hFin : FiniteOverRationalSubfield) (hTr : TraceIntegralPolynomial)
-~~~
+In this directory, [BoundedCoordinates.CramerRule](CramerRule.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaussLemma.lean](GaussLemma.lean#L97) at line 97
+- $\lbrace k_{1} : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem GrdNineCCutTGauss_holds : GaussLemmaBoundedDenominator := by
-~~~
+- $[ \mathsf{Field} \thinspace k_{1} ]$
+
+- $( O : \mathbf{N1} \thinspace k_{1} )$
+
+- $( F : \mathsf{Polynomial} \thinspace k_{1} )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`, $\mathbf{N2}$ denotes `grdNineCCutTGlueSO`.
+
+The conclusion is
+
+$$
+F \in \mathbf{N2} \thinspace O \leftrightarrow \forall n , F . \mathsf{coeff} \thinspace n \in O
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_polynomialSubring_iff_coeff_mem
+    {k₁ : Type}
+    [Field k₁]
+    (O : ValuationSubring k₁)
+    (F : Polynomial k₁) :
+    F ∈ grdNineCCutTGlueSO O ↔ ∀ n, F.coeff n ∈ O
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TraceStatements"]
+    m1["CramerRule"]
+    m2["Reduction<br/>Connectedness.Main"]
+    m3["TraceMatrixInvertible"]
+    m4["ReductionGenusBound.Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[BoundedCoordinates.TraceStatements](TraceStatements.lean) · [BoundedCoordinates.CramerRule](CramerRule.lean) · [ReductionConnectedness.Main](../ReductionConnectedness/Main.lean) · [BoundedCoordinates.TraceMatrixInvertible](TraceMatrixInvertible.lean) · [ReductionGenusBound.Main](../ReductionGenusBound/Main.lean)
 
 ## Files here
 
@@ -64,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ReductionConnectedness | 6 | [BoundedCoordinates/CramerRule](CramerRule.lean) → [ReductionConnectedness/Main](../ReductionConnectedness/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

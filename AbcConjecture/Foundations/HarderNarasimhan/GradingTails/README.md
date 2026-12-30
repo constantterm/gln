@@ -16,11 +16,55 @@ One exit from this directory is [Tails](Tails.lean), imported by [WittJets/Level
 
 [GradingTails/Tails](Tails.lean) → [LevelOperators/FunctionalCalculus](../../WittJets/LevelOperators/FunctionalCalculus.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Tails.lean](Tails.lean#L81) at line 81
+## Statement of `Opp.keeps_iff`
 
-~~~lean
-theorem summable_cells (x : Fil L) {δ : ℝ} (hδ : 0 < δ) :
-~~~
+In a related module on the import path, [HadamardValuedLattices.FiltrationGradings](../../HadamardValuedLattices/FiltrationGradings.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace x \thinspace x^{\prime} : \mathsf{Fil} \thinspace L \rbrace$
+
+- $( h : \mathsf{Opp} \thinspace x \thinspace x^{\prime} )$
+
+- $( z : \mathsf{Fil} \thinspace L )$
+
+The conclusion is
+
+$$
+\mathsf{Keeps} \thinspace x \thinspace x^{\prime} \thinspace z \leftrightarrow \mathsf{ip} \thinspace z \thinspace x + \mathsf{ip} \thinspace z \thinspace x^{\prime} = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Opp.keeps_iff
+    {x x' : Fil L}
+    (h : Opp x x')
+    (z : Fil L) :
+    Keeps x x' z ↔ ip z x + ip z x' = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiltrationGradings"]
+    m1["Tails"]
+    m2["StepAdditivity"]
+    m3["FunctionalCalculus"]
+    m4["IntegerGradings"]
+    m5["ConeOpposite"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m5 --> m0
+```
+
+[HadamardValuedLattices.FiltrationGradings](../../HadamardValuedLattices/FiltrationGradings.lean) · [GradingTails.Tails](Tails.lean) · [Filtrations.StepAdditivity](../../Preliminaries/Filtrations/StepAdditivity.lean) · [LevelOperators.FunctionalCalculus](../../WittJets/LevelOperators/FunctionalCalculus.lean) · [GradedStructure.IntegerGradings](../../JetTheory/GradedStructure/IntegerGradings.lean) · [HadamardValuedLattices.ConeOpposite](../../HadamardValuedLattices/ConeOpposite.lean)
 
 ## Files here
 
@@ -47,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | JetTheory | 1 | [GradingTails/Tails](Tails.lean) → [GradedStructure/IntegerGradings](../../JetTheory/GradedStructure/IntegerGradings.lean) |
 | WittJets | 1 | [GradingTails/Tails](Tails.lean) → [LevelOperators/FunctionalCalculus](../../WittJets/LevelOperators/FunctionalCalculus.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

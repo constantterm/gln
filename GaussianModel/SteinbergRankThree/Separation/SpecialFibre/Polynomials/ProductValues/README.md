@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [SpecialFibre/Pol
 
 [ProductValues/Main](Main.lean) → [Polynomials/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L85) at line 85
+## Statement of `volume_about`
 
-~~~lean
-theorem Coords.IsPolynomial.rk_sup_products_le {𝒞 : Coords K} (h : 𝒞.IsPolynomial) (a) {ε : ℝ} (pos : 0 < ε) : ∃ S : Set Site, S.Countable ∧ ∀ᶠ m : ℕ in atTop,
-~~~
+In this directory, [ProductValues.Main](Main.lean#L80) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ValueSpan.lean](ValueSpan.lean#L75) at line 75
+- $( c : \mathsf{Set} \thinspace \mathsf{Addr} )$
 
-~~~lean
-theorem exists_centres {c : Set Addr} (h : 0 ∈ c) (s : Finset Addr) : ∃ t : Finset Addr, (t : Set Addr).PairwiseDisjoint (about c) ∧
-~~~
+- $( z )$
+
+The conclusion is
+
+$$
+\mathsf{volume} . \mathsf{real} \thinspace ( \mathsf{about} \thinspace c \thinspace z ) = \mathsf{volume} . \mathsf{real} \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem volume_about
+    (c : Set Addr)
+    (z) :
+    volume.real (about c z) = volume.real c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ValueSpan"]
+    m1["ProductValues.Main"]
+    m2["CellPackings"]
+    m3["Polynomials.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ProductValues.ValueSpan](ValueSpan.lean) · [ProductValues.Main](Main.lean) · [Basic.CellPackings](../../Basic/CellPackings.lean) · [Polynomials.Main](../Main.lean)
 
 ## Files here
 
@@ -55,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [ProductValues/Main](Main.lean) → [Polynomials/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

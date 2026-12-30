@@ -16,17 +16,50 @@ One exit from this directory is [ClauseEquations](ClauseEquations.lean), importe
 
 [Systems/ClauseEquations](ClauseEquations.lean) → [NormalFields/Systems](../Systems.lean) → … 5 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [ClauseEquations.lean](ClauseEquations.lean#L113) at line 113
+## Statement of `exponent_apply`
 
-~~~lean
-theorem clauseCutOutOf : ClauseCutOutOf := by
-~~~
+In this directory, [Systems.Encoding](Encoding.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CutOutProperties.lean](CutOutProperties.lean#L21) at line 21
+- $( m : \nu \to \mathsf{Fin} \thinspace ( n + 1 ) )$
 
-~~~lean
-theorem cutOutLaws : CutOutLaws := by
-~~~
+- $( i : \nu )$
+
+The conclusion is
+
+$$
+\mathsf{exponent} \thinspace m \thinspace i = m \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exponent_apply
+    (m : ν → Fin (n + 1))
+    (i : ν) :
+    exponent m i = m i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["Encoding"]
+    m2["Systems"]
+    m3["Assembly"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Systems.Statements](Statements.lean) · [Systems.Encoding](Encoding.lean) · [NormalFields.Systems](../Systems.lean) · [AlgebraicPoints.Assembly](../../../../AlgebraicPoints/Assembly.lean) · [Systems.Main](Main.lean)
 
 ## Files here
 
@@ -74,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Systems.lean | 12 | [Systems/ClauseEquations](ClauseEquations.lean) → [NormalFields/Systems](../Systems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

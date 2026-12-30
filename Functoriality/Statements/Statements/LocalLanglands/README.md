@@ -16,17 +16,49 @@ One exit from this directory is [Consistency](Consistency.lean), imported by [Lo
 
 [LocalLanglands/Consistency](Consistency.lean) → [Transport/Completions](../../LocalFields/Transport/Completions.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Consistency.lean](Consistency.lean#L5) at line 5
+## Statement of `artin_iff₂`
 
-~~~lean
-def Fields : Prop :=
-~~~
+In a related module on the import path, [Transport.Defs](../../LocalFields/Transport/Defs.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenericAndRegular.lean](GenericAndRegular.lean#L6) at line 6
+- $( a : \mathsf{ArtinMapFamily} )$
 
-~~~lean
-def AdjointLRegularAtOne {x : LF} {n : ℕ} (V : WD x n) : Prop :=
-~~~
+The conclusion is
+
+$$
+\mathsf{IsArt} \thinspace a \leftrightarrow \forall x , \mathsf{IsArtinMapAt}_{3} \thinspace a \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem artin_iff₂
+    (a : ArtinMapFamily) :
+    IsArt a ↔ ∀ x, IsArtinMapAt₃ a x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Consistency"]
+    m1["Defs"]
+    m2["Statement"]
+    m3["Completions"]
+    m4["GelfandKazhdanDual"]
+    m5["LocalFields"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m5 --> m1
+```
+
+[LocalLanglands.Consistency](Consistency.lean) · [Transport.Defs](../../LocalFields/Transport/Defs.lean) · [LocalLanglands.Statement](../../../../Reciprocity/RegularWeight/PadicGroups/LocalLanglands/Statement.lean) · [Transport.Completions](../../LocalFields/Transport/Completions.lean) · [LocalLanglands.GelfandKazhdanDual](../../PadicGroups/LocalLanglands/GelfandKazhdanDual.lean) · [LocalLanglands.LocalFields](LocalFields.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LocalFields | 6 | [LocalLanglands/Consistency](Consistency.lean) → [Transport/Completions](../../LocalFields/Transport/Completions.lean) |
 | Assembly | 2 | [LocalLanglands/GenericAndRegular](GenericAndRegular.lean) → [LocalGlobal/RegularParameters](../../Assembly/LocalGlobal/RegularParameters.lean) |
 | AutomorphicForms | 2 | [LocalLanglands/WeilDeligneOperations](WeilDeligneOperations.lean) → [LocalGlobal/OperationDefs](../../AutomorphicForms/LocalGlobal/OperationDefs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

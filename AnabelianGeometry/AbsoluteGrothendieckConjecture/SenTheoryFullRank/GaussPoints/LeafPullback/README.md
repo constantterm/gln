@@ -16,17 +16,49 @@ One exit from this directory is [Cocycle](Cocycle.lean), imported by [TransportR
 
 [LeafPullback/Cocycle](Cocycle.lean) → [PolydiscTransport/Main](../../../TransportRankOne/PolydiscTransport/Main.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Cocycle.lean](Cocycle.lean#L110) at line 110
+## Statement of `leaf_act_one`
 
-~~~lean
-theorem openImagePulledCocycleContinuous_holds : openImagePulledCocycleContinuous := by
-~~~
+In this directory, [LeafPullback.ActionCommutes](ActionCommutes.lean#L218) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PowerSeries.lean](PowerSeries.lean#L65) at line 65
+- $( \sigma : G )$
 
-~~~lean
-theorem openImagePadicComplexPullback_eulerOperator (hHT : isHodgeTateDatum p d e act c up) (O : liesOverOpenImage d e act c up S) (Y : leafFunctionData S L)
-~~~
+The conclusion is
+
+$$
+Y . \mathsf{act} \thinspace \sigma \thinspace 1 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem leaf_act_one
+    (σ : G) :
+    Y.act σ 1 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["ActionCommutes"]
+    m2["Operators"]
+    m3["MultiplicativeLeafAction"]
+    m4["PowerSeries"]
+    m5["Equivariance"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LeafPullback.Basic](Basic.lean) · [LeafPullback.ActionCommutes](ActionCommutes.lean) · [DifferenceQuotients.Operators](../../../SenOperatorRankOne/DifferenceQuotients/Operators.lean) · [Assembly.MultiplicativeLeafAction](../../../SingleWeightOne/Assembly/MultiplicativeLeafAction.lean) · [LeafPullback.PowerSeries](PowerSeries.lean) · [Pullback.Equivariance](../../../OpenGroupSplitting/SenOperator/Pullback/Equivariance.lean)
 
 ## Files here
 
@@ -70,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MetabelianJets | 1 | [LeafPullback/Cocycle](Cocycle.lean) → [JetFunctionals/Continuity](../../../MetabelianJets/SenOperatorWeights/JetFunctionals/Continuity.lean) |
 | SenOperatorWeights | 1 | [LeafPullback/Cocycle](Cocycle.lean) → [JetFunctionals/Continuity](../../../SenOperatorWeights/JetFunctionals/Continuity.lean) |
 | TransportRankOne | 1 | [LeafPullback/Cocycle](Cocycle.lean) → [PolydiscTransport/Main](../../../TransportRankOne/PolydiscTransport/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

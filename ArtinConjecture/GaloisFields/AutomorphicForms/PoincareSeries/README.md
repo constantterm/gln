@@ -16,17 +16,57 @@ One exit from this directory is [GeneralisedEigenfunctions](GeneralisedEigenfunc
 
 [PoincareSeries/GeneralisedEigenfunctions](GeneralisedEigenfunctions.lean) → [Capelli/Convolution](../../../SolubleLayers/AutomorphicForms/RankinSelberg/SpectralTheory/Capelli/Convolution.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GeneralisedEigenfunctions.lean](GeneralisedEigenfunctions.lean#L17) at line 17
+## Statement of `rad_lift`
 
-~~~lean
-def EigU (S : Finset (RamanujanSelberg.Pl K)) (t : RamanujanSelberg.Pl K → Fin n → ℂ) (φ : GLAdeles K n → ℂ) : Prop := ∀ v ∉ S,
-~~~
+In a related module on the import path, [TwistedSpectralSide.IteratedConstantTerms](../../../../Functoriality/SmallRank/TraceFormula/TwistedSpectralSide/IteratedConstantTerms.lean#L574) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WhittakerFunctional.lean](WhittakerFunctional.lean#L12) at line 12
+- $\lbrace \mathsf{wt} : \mathsf{Fin} \thinspace n \to \mathbb{Z} \rbrace$
 
-~~~lean
-abbrev GT (T : Finset (RamanujanSelberg.Pl k)) (r : ℕ) : Type := ∀ w : T, GL (Fin r) (w.1.adicCompletion k)
-~~~
+- $\lbrace p : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathbf{N1} \thinspace K ) \rbrace$
+
+- $( h : \mathsf{Rad} \thinspace \mathsf{wt} \thinspace p . \mathsf{val} )$
+
+Here $\mathbf{N1}$ denotes `AdeleRingProduct`.
+
+The conclusion is
+
+$$
+\exists u , \mathsf{jH} \thinspace K \thinspace n \thinspace u = p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rad_lift
+    {wt : Fin n → ℤ}
+    {p : GL (Fin n) (AdeleRingProduct K)}
+    (h : Rad wt p.val) :
+    ∃ u, jH K n u = p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IteratedConstantTerms"]
+    m1["Generalised<br/>Eigenfunctions"]
+    m2["SpectralTheorem"]
+    m3["Defs"]
+    m4["InvariantFamilies"]
+    m5["SpectralSteps"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m4 --> m1
+    m1 --> m5
+```
+
+[TwistedSpectralSide.IteratedConstantTerms](../../../../Functoriality/SmallRank/TraceFormula/TwistedSpectralSide/IteratedConstantTerms.lean) · [PoincareSeries.GeneralisedEigenfunctions](GeneralisedEigenfunctions.lean) · [PoincareSeries.SpectralTheorem](SpectralTheorem.lean) · [CuspForms.Defs](../../../../Functoriality/SmallRank/Statements/CuspForms/Defs.lean) · [ConstantTerms.InvariantFamilies](../../../../Functoriality/SmallRank/AutomorphicForms/ConstantTerms/InvariantFamilies.lean) · [PoincareSeries.SpectralSteps](SpectralSteps.lean)
 
 ## Files here
 
@@ -60,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SpectralKernel | 3 | [PoincareSeries/SpectralMeasure](SpectralMeasure.lean) → [SpectralKernel/HeckeWordsLinear](../SpectralKernel/HeckeWordsLinear.lean) |
 | TraceFormula | 2 | [PoincareSeries/SpectralMeasure](SpectralMeasure.lean) → [RelativeTraceFormula/GlobalStatements](../../TraceFormula/RelativeTraceFormula/GlobalStatements.lean) |
 | Adeles | 1 | [PoincareSeries/GeneralisedEigenfunctions](GeneralisedEigenfunctions.lean) → [VolumeGrowth/ArchimedeanDecompositionKey](../../Adeles/VolumeGrowth/ArchimedeanDecompositionKey.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

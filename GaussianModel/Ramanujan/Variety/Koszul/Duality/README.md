@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Koszul/StableAnn
 
 [Duality/Main](Main.lean) → [StableAnnihilator/LocalSplitting](../StableAnnihilator/LocalSplitting.lean) → … 6 modules … → [Results/Beyond](../../../../../Results/Beyond.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L75) at line 75
+## Statement of `Coherent.deepAt_iff`
 
-~~~lean
-theorem Coherent.deepAt_modIdeal (hM : X.Coherent M) (s : List X.Form) {I : Ideal X.A} [X.Homog I] (hI : I = .ofList (s.map Form.val))
-~~~
+In this directory, [Duality.Main](Main.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExtendingMaps.lean](ExtendingMaps.lean#L114) at line 114
+- $( \mathsf{hM} : X . \mathsf{Coherent} \thinspace M )$
 
-~~~lean
-theorem exists_extend (hh : X.Ample h) (hx : IsMax x) [IsRegularLocalRing x.Ring] (hD : ringKrullDim x.Ring = D) (b e g : X.G)
-~~~
+The conclusion is
+
+$$
+M . \mathsf{DeepAt} \thinspace D \thinspace x \leftrightarrow \forall i \lt D , \mathsf{Subsingleton} \thinspace ( M . \mathsf{DualAt} \thinspace i \thinspace x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Coherent.deepAt_iff
+    (hM : X.Coherent M) :
+    M.DeepAt D x ↔ ∀ i < D, Subsingleton (M.DualAt i x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DualisingSheaf"]
+    m1["Main"]
+    m2["ClosedPoints"]
+    m3["VectorBundle"]
+    m4["ExtendingMaps"]
+    m5["LocalSplitting"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Duality.DualisingSheaf](DualisingSheaf.lean) · [Duality.Main](Main.lean) · [Dimension.ClosedPoints](../../Dimension/ClosedPoints.lean) · [Smooth.VectorBundle](../../Smooth/VectorBundle.lean) · [Duality.ExtendingMaps](ExtendingMaps.lean) · [StableAnnihilator.LocalSplitting](../StableAnnihilator/LocalSplitting.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Laminations | 2 | [Duality/NegativeTwists](NegativeTwists.lean) → [ColouredModule/Regular](../../../Laminations/ColouredModule/Regular.lean) |
 | StableAnnihilator | 2 | [Duality/ExtendingMaps](ExtendingMaps.lean) → [StableAnnihilator/LocalSplitting](../StableAnnihilator/LocalSplitting.lean) |
 | FormalSchemes | 1 | [Duality/Main](Main.lean) → [Completion/WeakLefschetz](../../../FormalSchemes/Completion/WeakLefschetz.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [ReciprocityLaw/S
 
 [CrossedMaps/Main](Main.lean) → [SurfaceGroupCuts/Pro2SurfaceAutomorphisms](../../../../ReciprocityLaw/SurfaceGroupCuts/Pro2SurfaceAutomorphisms.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `map_one_eq_zero_of_additiveOn`
 
-~~~lean
-theorem crossedMapsSpanModCoboundaries_holds : crossedMapsSpanModCoboundaries p := crossedMapsSpanModCoboundaries_of_singleClass p (crossedMapsSingleClass_holds p)
-~~~
+In this directory, [CrossedMaps.LevelHomomorphismLine](LevelHomomorphismLine.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FromCompatibleLevels.lean](FromCompatibleLevels.lean#L56) at line 56
+- $( \mathsf{hl} : \forall x \in U , \forall y \in U , l \thinspace ( x \cdot y ) = l \thinspace x + l \thinspace y )$
 
-~~~lean
-theorem crossedMapsSingleClass_of_compatibleLevels (hsel : compatibleLevelsNonzeroClass p) (hasm : compatibleLevelsAssemble p) : crossedMapsSingleClass p := by
-~~~
+The conclusion is
+
+$$
+l \thinspace 1 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem map_one_eq_zero_of_additiveOn
+    (hl : ∀ x ∈ U, ∀ y ∈ U, l (x * y) = l x + l y) :
+    l 1 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MeasureLevels"]
+    m1["LevelHomomorphismLine"]
+    m2["PerfectForm"]
+    m3["Main"]
+    m4["FromCompatibleLevels"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CrossedMaps.MeasureLevels](MeasureLevels.lean) · [CrossedMaps.LevelHomomorphismLine](LevelHomomorphismLine.lean) · [ProjectionFormula.PerfectForm](../ProjectionFormula/PerfectForm.lean) · [OpenSubgroups.Main](../../../OpenSubgroups/Main.lean) · [CrossedMaps.FromCompatibleLevels](FromCompatibleLevels.lean)
 
 ## Files here
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProPTrees | 1 | [CrossedMaps/Main](Main.lean) → [CrossedMapsCoboundaries/MeasureParts](../../../ProPTrees/CrossedMapsCoboundaries/MeasureParts.lean) |
 | PuncturedSurfaceWeights | 1 | [CrossedMaps/Main](Main.lean) → [SharpCount/ReducedTree](../../../PuncturedSurfaceWeights/SharpCount/ReducedTree.lean) |
 | ReciprocityLaw | 1 | [CrossedMaps/Main](Main.lean) → [SurfaceGroupCuts/Pro2SurfaceAutomorphisms](../../../../ReciprocityLaw/SurfaceGroupCuts/Pro2SurfaceAutomorphisms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

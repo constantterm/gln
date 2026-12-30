@@ -16,17 +16,68 @@ One exit from this directory is [Homomorphisms](Homomorphisms.lean), imported by
 
 [Counting/Homomorphisms](Homomorphisms.lean) → [PuncturedLine/FreenessMarkingDescent](../FreenessMarkingDescent.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Homomorphisms.lean](Homomorphisms.lean#L38) at line 38
+## Statement of `valuation_eq_of_isEquiv_of_uniformizer`
 
-~~~lean
-theorem embedding_into_complex : Emb_Cut := by
-~~~
+In this directory, [Counting.OddPrimes](OddPrimes.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OddPrimes.lean](OddPrimes.lean#L35) at line 35
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem oddPrimesDensityOne_degreeOne : OddPrimesDensityOne := by
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $\lbrace v \thinspace w : \mathsf{Valuation} \thinspace K \thinspace ( \mathsf{WithZero} \thinspace ( \mathsf{Multiplicative} \thinspace \mathbb{Z} ) ) \rbrace$
+
+- $( h : v . \mathsf{IsEquiv} \thinspace w )$
+
+- $\lbrace t : K \rbrace$
+
+- $( \mathsf{h1} : v \thinspace t = \mathsf{exp} \thinspace ( - 1 : \mathbb{Z} ) )$
+
+- $( \mathsf{h2} : w \thinspace t = \mathsf{exp} \thinspace ( - 1 : \mathbb{Z} ) )$
+
+- $( x : K )$
+
+The conclusion is
+
+$$
+v \thinspace x = w \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_eq_of_isEquiv_of_uniformizer
+    {K : Type}
+    [Field K]
+    {v w : Valuation K (WithZero (Multiplicative ℤ))}
+    (h : v.IsEquiv w)
+    {t : K}
+    (h1 : v t = exp (-1 : ℤ))
+    (h2 : w t = exp (-1 : ℤ))
+    (x : K) :
+    v x = w x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalEquivalence<br/>Statement"]
+    m1["OddPrimes"]
+    m2["PointClasses"]
+    m3["PrimeIdealZeta.Main"]
+    m4["PuncturedLine.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PuncturedLine.LocalEquivalenceStatement](../LocalEquivalenceStatement.lean) · [Counting.OddPrimes](OddPrimes.lean) · [KummerClasses.PointClasses](../../KummerClasses/PointClasses.lean) · [PrimeIdealZeta.Main](../../KummerClasses/PrimeIdealZeta/Main.lean) · [PuncturedLine.Main](../Main.lean)
 
 ## Files here
 
@@ -57,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CanonicalGenerators | 1 | [Counting/Homomorphisms](Homomorphisms.lean) → [CanonicalGenerators/PrimitiveRootSystems](../CanonicalGenerators/PrimitiveRootSystems.lean) |
 | Foundations | 1 | [Counting/Homomorphisms](Homomorphisms.lean) → [PicardTorsionCharZero/FunctionsWithDivisibleOrders](../../../Foundations/Curves/Curves/PicardTorsionCharZero/FunctionsWithDivisibleOrders.lean) |
 | FreenessMarkingDescent.lean | 1 | [Counting/Homomorphisms](Homomorphisms.lean) → [PuncturedLine/FreenessMarkingDescent](../FreenessMarkingDescent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

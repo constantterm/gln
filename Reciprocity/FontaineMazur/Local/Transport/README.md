@@ -16,17 +16,50 @@ One exit from this directory is [Invariants](Invariants.lean), imported by [Para
 
 [Transport/Invariants](Invariants.lean) → [AtEll/Decomposition](../Parameters/AtEll/Decomposition.lean) → [SenTheory/Main](../../../../Results/AllFields/SenTheory/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Invariants.lean](Invariants.lean#L57) at line 57
+## Statement of `exists_degree`
 
-~~~lean
-theorem hasPeriod_of_invariant (hq : q.Prime) (max : 𝔔.IsMaximal) (mem : (q : 𝓞 Ω) ∈ 𝔔) {φ : Gal(Ω/ℚ)}
-~~~
+In this directory, [Transport.LocalMaximumPrinciple](LocalMaximumPrinciple.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrobeniusBound.lean](FrobeniusBound.lean#L163) at line 163
+- $( \mathsf{mem} : x \in \mathsf{localSet} \thinspace ( T . \mathsf{kernel} \thinspace v ) )$
 
-~~~lean
-theorem exists_integer (field : IsAlgebraic ℤ α → ∃ a d : 𝓞 B.E, d ≠ 0 ∧ algebraMap _ _ d * α = algebraMap _ _ a) :
-~~~
+- $( \mathsf{nonneg} : 0 \le x . u )$
+
+The conclusion is
+
+$$
+\exists d : \mathbb{N} , x . u = d \cdot \mathsf{log} \thinspace q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_degree
+    (mem : x ∈ localSet (T.kernel v))
+    (nonneg : 0 ≤ x.u) :
+    ∃ d : ℕ, x.u = d * log q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AlmostEveryPlace"]
+    m1["LocalMaximumPrinciple"]
+    m2["Lie"]
+    m3["OneVariableHypotheses"]
+    m4["Comparison"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Transport.AlmostEveryPlace](AlmostEveryPlace.lean) · [Transport.LocalMaximumPrinciple](LocalMaximumPrinciple.lean) · [Transport.Lie](Lie.lean) · [MaximumPrinciple.OneVariableHypotheses](../MaximumPrinciple/OneVariableHypotheses.lean) · [Transport.Comparison](Comparison.lean)
 
 ## Files here
 
@@ -84,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Infinity | 4 | [Transport/Comparison](Comparison.lean) → [Infinity/MaximumPrinciple](../Infinity/MaximumPrinciple.lean) |
 | PadicHodgeTheory | 4 | [Transport/FarBoxes](FarBoxes.lean) → [Global/AbsolutelyIrreducible](../../../../PadicHodgeTheory/DeRham/Global/AbsolutelyIrreducible.lean) |
 | WittVectors | 3 | [Transport/Defs](Defs.lean) → [WittVectors/CrystallinePeriods](../../WittVectors/CrystallinePeriods.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

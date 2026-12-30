@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AbelianVarieties
 
 [HasseWeilTransport/Main](Main.lean) → [AbstractNumberField/Main](../../AbelianVarieties/AbstractNumberField/Main.lean) → [Results/Main](../../../Main.lean) → [Results/All](../../../All.lean)
 
-From [Main.lean](Main.lean#L15) at line 15
+## Statement of `isReal_iff_infinitePlaceEquiv`
 
-~~~lean
-theorem result : Result := glue inputs st_galois st_factors st_geometry
-~~~
+In this directory, [HasseWeilTransport.LocalFactors](LocalFactors.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L19) at line 19
+- $( v : \mathsf{InfinitePlace} \thinspace K )$
 
-~~~lean
-structure Factors (F : Type) [Field F] [NumberField F] where
-~~~
+Here $\mathbf{N1}$ denotes `infinitePlaceEquiv`.
+
+The conclusion is
+
+$$
+v . \mathsf{IsReal} \leftrightarrow ( \mathbf{N1} \thinspace \sigma \thinspace v ) . \mathsf{IsReal}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isReal_iff_infinitePlaceEquiv
+    (v : InfinitePlace K) :
+    v.IsReal ↔ (infinitePlaceEquiv σ v).IsReal
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["LocalFactors"]
+    m2["EntireHalfPlaneFactors"]
+    m3["Factors"]
+    m4["HasseWeil"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[HasseWeilTransport.Defs](Defs.lean) · [HasseWeilTransport.LocalFactors](LocalFactors.lean) · [HasseWeilTransport.EntireHalfPlaneFactors](EntireHalfPlaneFactors.lean) · [HasseWeilTransport.Factors](Factors.lean) · [LFunctions.HasseWeil](../../../../AnabelianGeometry/ReciprocityLaw/LFunctions/HasseWeil.lean)
 
 ## Files here
 
@@ -72,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelianVarieties | 3 | [HasseWeilTransport/Main](Main.lean) → [AbstractNumberField/Main](../../AbelianVarieties/AbstractNumberField/Main.lean) |
 | AnabelianGeometry | 2 | [HasseWeilTransport/Defs](Defs.lean) → [ReciprocityLaw/EntirenessStatement](../../../../AnabelianGeometry/ReciprocityLaw/EntirenessStatement.lean) |
 | EtaleCohomology | 2 | [HasseWeilTransport/Main](Main.lean) → [SmoothProper/AbstractNumberField](../../EtaleCohomology/SmoothProper/AbstractNumberField.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

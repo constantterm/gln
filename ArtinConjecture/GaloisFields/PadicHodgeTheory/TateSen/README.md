@@ -16,17 +16,47 @@ One exit from this directory is [OneCharacter](OneCharacter.lean), imported by [
 
 [TateSen/OneCharacter](OneCharacter.lean) → [TriangularCrystalline/SeparatedWeights](../../../AllFieldsProofs/CrystallineLifting/TriangularCrystalline/SeparatedWeights.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OneCharacter.lean](OneCharacter.lean#L10) at line 10
+## Statement of `part2`
 
-~~~lean
-theorem tateSenSemilinearTwistAllPrimes_holds : ArtinGalois.PadicHodgeTateDualityStatements.TateSenSemilinearTwistAllPrimes := by
-~~~
+In this directory, [TateSen.Part01](Part01.lean#L126) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L10) at line 10
+- $( x : \mathsf{BdR} \thinspace p )$
 
-~~~lean
-theorem fundamentalExactSeqAlgebraicAllPrimes_holds : ArtinGalois.PadicHodgeTateDualityStatements.FundamentalExactSeqAlgebraicAllPrimes := by
-~~~
+Here $\mathbf{N1}$ denotes `BcrisFrobeniusInvariants`.
+
+The conclusion is
+
+$$
+\exists b \in \mathbf{N1} \thinspace p , b - x \in \mathsf{Bplus} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem part2
+    (x : BdR p) :
+    ∃ b ∈ BcrisFrobeniusInvariants p, b - x ∈ Bplus p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FundamentalExactSequence"]
+    m1["Part01"]
+    m2["Hypotheses"]
+    m3["Part02"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CrystallineExtensions.FundamentalExactSequence](../CrystallineExtensions/FundamentalExactSequence.lean) · [TateSen.Part01](Part01.lean) · [DeRhamFamilies.Hypotheses](../DeRhamFamilies/Hypotheses.lean) · [TateSen.Part02](Part02.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFieldsProofs | 2 | [TateSen/OneCharacter](OneCharacter.lean) → [TriangularCrystalline/SeparatedWeights](../../../AllFieldsProofs/CrystallineLifting/TriangularCrystalline/SeparatedWeights.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

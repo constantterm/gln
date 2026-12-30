@@ -16,17 +16,50 @@ One exit from this directory is [Dimension](Dimension.lean), imported by [Absolu
 
 [WeightOneDimension/Dimension](Dimension.lean) → [CompleteCurvesLocal/Theorems](../Theorems.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Dimension.lean](Dimension.lean#L10) at line 10
+## Statement of `formSpaceDimEqGenus_holds_atEveryPrime`
 
-~~~lean
-theorem formSpaceDimEqGenus_holds_atEveryPrime (p : ℕ) [Fact p.Prime] : DimensionStatementAtEveryPrime p := by
-~~~
+In this directory, [WeightOneDimension.Dimension](Dimension.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HalfDimension.lean](HalfDimension.lean#L29) at line 29
+- $( p : \mathbb{N} )$
 
-~~~lean
-theorem finrank_span_weight_one_eq_genus_atEveryPrime (hV : IsOpen (V : Set X.F)) :
-~~~
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+Here $\mathbf{N1}$ denotes `DimensionStatementAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem formSpaceDimEqGenus_holds_atEveryPrime
+    (p : ℕ)
+    [Fact p.Prime] :
+    DimensionStatementAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HalfDimension"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>CompleteCurvesLocal.WeightOneDimension.Dimension"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>CompleteCurvesLocal.WeightOneDimension.Dimension"]
+    m3["Theorems"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[WeightOneDimension.HalfDimension](HalfDimension.lean) · [WeightOneDimension.Dimension](Dimension.lean) · [WeightOneDimension.Dimension](../../../../AbsoluteGrothendieckConjecture/CompleteCurvesLocal/WeightOneDimension/Dimension.lean) · [CompleteCurvesLocal.Theorems](../Theorems.lean)
 
 ## Files here
 
@@ -54,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Theorems.lean | 1 | [WeightOneDimension/Dimension](Dimension.lean) → [CompleteCurvesLocal/Theorems](../Theorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

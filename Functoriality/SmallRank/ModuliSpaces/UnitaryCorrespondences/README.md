@@ -16,17 +16,49 @@ One exit from this directory is [FrobeniusLattice](FrobeniusLattice.lean), impor
 
 [UnitaryCorrespondences/FrobeniusLattice](FrobeniusLattice.lean) → [NormalisationTower/IntermediateStatements](../../../../Reciprocity/RegularWeight/Schemes/NormalisationTower/IntermediateStatements.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FrobeniusLattice.lean](FrobeniusLattice.lean#L79) at line 79
+## Statement of `ker_pi`
 
-~~~lean
-theorem ex_S (hc : HeckeCorrIntegralPoints) (h4 : HeckeCorrTopLegsIso) (G : GD₀ c w v) : ∃ (S : c.A.Xs ≅ c.A.Xs) (h : S.hom ≫ c.A.fs = c.A.fs),
-~~~
+In this directory, [UnitaryCorrespondences.SpecialFibre](SpecialFibre.lean#L434) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SpecialFibre.lean](SpecialFibre.lean#L858) at line 858
+- $( t : T )$
 
-~~~lean
-theorem MiddleDegreeVanishing.HeckeCorrespondence.fOpen (K : LocalIsogenyCalculus₂) (NC : NilCalc) (RC : RkCalc) : KernelConditionOpenAtOrdinary := by
-~~~
+The conclusion is
+
+$$
+\pi \thinspace t = 0 \leftrightarrow t \in \mathsf{maximalIdeal} \thinspace T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ker_pi
+    (t : T) :
+    π t = 0 ↔ t ∈ maximalIdeal T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Frobenius<br/>SymmetricTensors"]
+    m1["SpecialFibre"]
+    m2["DiscreteValuation<br/>Completion"]
+    m3["Defs"]
+    m4["PointsAsRoots"]
+    m5["InfiniteLevelPoints"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AbelianSchemes.FrobeniusSymmetricTensors](../../AbelianVarieties/AbelianSchemes/FrobeniusSymmetricTensors.lean) · [UnitaryCorrespondences.SpecialFibre](SpecialFibre.lean) · [UnitaryShimuraVariety.DiscreteValuationCompletion](../../Assembly/UnitaryShimuraVariety/DiscreteValuationCompletion.lean) · [HeckeCorrespondences.Defs](../HeckeCorrespondences/Defs.lean) · [MonogenicSubgroups.PointsAsRoots](../../../../Reciprocity/RegularWeight/AbelianVarieties/MonogenicSubgroups/PointsAsRoots.lean) · [PELModuli.InfiniteLevelPoints](../../../../Reciprocity/RegularWeight/ModuliSpaces/PELModuli/InfiniteLevelPoints.lean)
 
 ## Files here
 
@@ -73,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EtaleCohomology | 2 | [UnitaryCorrespondences/FrobeniusFinite](FrobeniusFinite.lean) → [HeckeOperatorsOnStrata/FrobeniusPolynomialIdentity](../../EtaleCohomology/HeckeOperatorsOnStrata/FrobeniusPolynomialIdentity.lean) |
 | Assembly | 1 | [UnitaryCorrespondences/ClopenGenericFibres](ClopenGenericFibres.lean) → [VanishingBelowMiddleDegree/FromEndStatements](../../Assembly/VanishingBelowMiddleDegree/FromEndStatements.lean) |
 | PELLocalTheory | 1 | [UnitaryCorrespondences/InvariantDerivations](InvariantDerivations.lean) → [PELLocalTheory/SpecialisationMaps](../PELLocalTheory/SpecialisationMaps.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

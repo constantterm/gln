@@ -16,17 +16,44 @@ One exit from this directory is [Existence](Existence.lean), imported by [MainTh
 
 [Line/Existence](Existence.lean) → [MainTheorem/EigenformChoices](../../../MainTheorem/MainTheorem/EigenformChoices.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L115) at line 115
+## Statement of `unit_snd`
 
-~~~lean
-theorem exists_nonzero {Z} (real : Realises P J.numbers Z) (h : IsFamily (pair : P → _)) (three : 3 ≤ frank n) : ∀ᶠ N in atTop, ∀ [NeZero N] {μ φ S α}, IsSmoothCusp ι N μ φ →
-~~~
+In this directory, [Line.Main](Main.lean#L31) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L93) at line 93
+The conclusion is
 
-~~~lean
-theorem exists_exact [Meets d P] {pr : P → Pair n} (h : IsFamily pr) : ∃ s : RamanujanBound.Scale (d + 1 + 1), s.b₀ = 0 ∧
-~~~
+$$
+\mathsf{Prod} . \mathsf{snd} \in \mathsf{units} \thinspace ( X \times \mathbb{R} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unit_snd :
+    Prod.snd ∈ units (X × ℝ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CuspFormClass"]
+    m1["Main"]
+    m2["Tower"]
+    m3["Existence"]
+    m4["AnalysisAtInfinity"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Line.CuspFormClass](CuspFormClass.lean) · [Line.Main](Main.lean) · [Line.Tower](Tower.lean) · [Line.Existence](Existence.lean) · [ExactTests.AnalysisAtInfinity](../../../MainTheorem/ExactTests/AnalysisAtInfinity.lean)
 
 ## Files here
 
@@ -68,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FinitePlaces | 1 | [Line/Tower](Tower.lean) → [FinitePlaces/NarrowEquations](../FinitePlaces/NarrowEquations.lean) |
 | Graphs | 1 | [Line/FinitePlaces](FinitePlaces.lean) → [Graphs/SumOnComplexes](../Graphs/SumOnComplexes.lean) |
 | Resonant | 1 | [Line/CuspFormClass](CuspFormClass.lean) → [HarishChandra/TemperedTest](../Resonant/HarishChandra/TemperedTest.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

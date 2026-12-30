@@ -16,17 +16,47 @@ One exit from this directory is [EtaleNormal](EtaleNormal.lean), imported by [Th
 
 [Fibre/EtaleNormal](EtaleNormal.lean) → [ThetaCone/Etale](../../ThetaHeights/ThetaCone/Etale.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EtaleNormal.lean](EtaleNormal.lean#L15) at line 15
+## Statement of `exists_finite_adjoin_eq_top`
 
-~~~lean
-theorem isIntegrallyClosed_of_etale {P C : Type*} [CommRing P] [IsDomain P] [IsIntegrallyClosed P]
-~~~
+In a related module on the import path, [ThetaCone.Etale](../../ThetaHeights/ThetaCone/Etale.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Annihilator.lean](Annihilator.lean#L75) at line 75
+- $( \mathsf{hfin} : \mathsf{ModularFinite} \thinspace g \thinspace M )$
 
-~~~lean
-theorem one_sub_mem_of_forall_mem_pow {A : Type*} [CommRing A] [IsNoetherianRing A] (n : Ideal A) [n.IsPrime]
-~~~
+The conclusion is
+
+$$
+\exists s : \mathsf{Set} \thinspace ( \mathsf{modularRing} \thinspace g \thinspace M ) , s . \mathsf{Finite} \land \mathsf{Algebra} . \mathsf{adjoin} \thinspace \mathbb{Q} \thinspace s = \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_finite_adjoin_eq_top
+    (hfin : ModularFinite g M) :
+    ∃ s : Set (modularRing g M), s.Finite ∧ Algebra.adjoin ℚ s = ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EtaleNormal"]
+    m1["Etale"]
+    m2["Forms"]
+    m3["Transversal<br/>ProductsRadical"]
+    m4["EtaleCharts"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Fibre.EtaleNormal](EtaleNormal.lean) · [ThetaCone.Etale](../../ThetaHeights/ThetaCone/Etale.lean) · [ThetaCone.Forms](../../ThetaHeights/ThetaCone/Forms.lean) · [ThetaForms.TransversalProductsRadical](../../ThetaHeights/ThetaForms/TransversalProductsRadical.lean) · [ThetaCone.EtaleCharts](../../ThetaHeights/ThetaCone/EtaleCharts.lean)
 
 ## Files here
 
@@ -48,5 +78,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Projective | 4 | [Fibre/Annihilator](Annihilator.lean) → [Projective/FibreInjective](../Projective/FibreInjective.lean) |
 | ThetaHeights | 1 | [Fibre/EtaleNormal](EtaleNormal.lean) → [ThetaCone/Etale](../../ThetaHeights/ThetaCone/Etale.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

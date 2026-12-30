@@ -16,17 +16,55 @@ One exit from this directory is [SplitAndUnramifiedPlaces](SplitAndUnramifiedPla
 
 [QuadraticCMExtensions/SplitAndUnramifiedPlaces](SplitAndUnramifiedPlaces.lean) → [SolubleTransfers/PlaceComparison](../../AutomorphicForms/SolubleTransfers/PlaceComparison.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SplitAndUnramifiedPlaces.lean](SplitAndUnramifiedPlaces.lean#L113) at line 113
+## Statement of `idx`
 
-~~~lean
-theorem inertia_inf_le_of_unramifiedIn (h : k ≤ k') {v : AutomorphicTensorProduct.Pl k} (hu : AutomorphicTensorProduct.UnrIn h v) {P : Ideal Zb} [P.IsMaximal]
-~~~
+In this directory, [QuadraticCMExtensions.GaloisGroups](GaloisGroups.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Existence.lean](Existence.lean#L391) at line 391
+- $( h : \mathsf{Plus} \thinspace F \thinspace k )$
 
-~~~lean
-theorem split_sq (h : k ≤ k') {v : AutomorphicTensorProduct.Pl k} {P : Ideal Zb} [hP : P.IsMaximal] (hv : P.under (𝓞 k) = v.asIdeal) {n : ℕ}
-~~~
+- $( \mathsf{cm} : \mathsf{IsCMField} \thinspace k )$
+
+- $( \mathsf{hc} : \mathsf{IsCx} \thinspace c )$
+
+The conclusion is
+
+$$
+( \mathsf{Gal} \thinspace k ) . \mathsf{relIndex} \thinspace ( \mathsf{Gal} \thinspace F ) = 2
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem idx
+    (h : Plus F k)
+    (cm : IsCMField k)
+    (hc : IsCx c) :
+    (Gal k).relIndex (Gal F) = 2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SplitAndUnramifiedPlaces"]
+    m1["GaloisGroups"]
+    m2["GrunwaldPrimeDegree"]
+    m3["PolarizationCharacters"]
+    m4["Existence"]
+    m5["PrescribedCompletion"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[QuadraticCMExtensions.SplitAndUnramifiedPlaces](SplitAndUnramifiedPlaces.lean) · [QuadraticCMExtensions.GaloisGroups](GaloisGroups.lean) · [CyclicExtensions.GrunwaldPrimeDegree](../../ClassFieldTheory/CyclicExtensions/GrunwaldPrimeDegree.lean) · [PotentialAutomorphy.PolarizationCharacters](../../GaloisRepresentations/PotentialAutomorphy/PolarizationCharacters.lean) · [QuadraticCMExtensions.Existence](Existence.lean) · [LocalLanglands.PrescribedCompletion](../../PadicGroups/LocalLanglands/PrescribedCompletion.lean)
 
 ## Files here
 
@@ -61,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinConjecture | 6 | [QuadraticCMExtensions/GaloisGroups](GaloisGroups.lean) → [AutomorphyLifting/Part03](../../../../ArtinConjecture/GaloisFields/Assembly/AutomorphyLifting/Part03.lean) |
 | GaloisRepresentations | 5 | [QuadraticCMExtensions/SplitAndUnramifiedPlaces](SplitAndUnramifiedPlaces.lean) → [ConjugateSelfDual/ImaginaryQuadraticFields](../../GaloisRepresentations/ConjugateSelfDual/ImaginaryQuadraticFields.lean) |
 | Statements | 4 | [QuadraticCMExtensions/SplitAndUnramifiedPlaces](SplitAndUnramifiedPlaces.lean) → [Cuspidality/FiniteOrderCharacters](../../../Statements/AutomorphicForms/Cuspidality/FiniteOrderCharacters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

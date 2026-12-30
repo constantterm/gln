@@ -16,11 +16,58 @@ One exit from this directory is [Main](Main.lean), imported by [ProPIsomorphisms
 
 [Centralisers/Main](Main.lean) → [FormRatios/Main](../FormRatios/Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L69) at line 69
+## Statement of `torsion_subgroup_eq_bot_of_finite_atEveryPrime`
 
-~~~lean
-theorem centralizer_torsion_three_cusps_atEveryPrime (h : InAtEveryPrime p) : Zen_Cut_atEveryPrime p := fun X =>
-~~~
+In this directory, [Centralisers.Main](Main.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( h : \mathsf{InAtEveryPrime} \thinspace p )$
+
+- $( X : \mathbf{N1} \thinspace p )$
+
+- $( J : \mathsf{Subgroup} \thinspace X . F )$
+
+- $( \mathsf{hJ} : \mathsf{Finite} \thinspace J )$
+
+Here $\mathbf{N1}$ denotes `CtxAtEveryPrime`.
+
+The conclusion is
+
+$$
+J = \bot
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem torsion_subgroup_eq_bot_of_finite_atEveryPrime
+    (h : InAtEveryPrime p)
+    (X : CtxAtEveryPrime p)
+    (J : Subgroup X.F)
+    (hJ : Finite J) :
+    J = ⊥
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.ProPIsomorphisms.Centralisers.Main"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>ProPIsomorphisms.Centralisers.Main"]
+    m2["ThreeCuspsExistence"]
+    m3["IntermediateStatements"]
+    m4["FormRatios.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Centralisers.Main](../../../../AbsoluteGrothendieckConjecture/ProPIsomorphisms/Centralisers/Main.lean) · [Centralisers.Main](Main.lean) · [CuspsOfOpenSubgroups.ThreeCuspsExistence](../../GenusBound/CuspsOfOpenSubgroups/ThreeCuspsExistence.lean) · [ProPIsomorphisms.IntermediateStatements](../IntermediateStatements.lean) · [FormRatios.Main](../FormRatios/Main.lean)
 
 ## Files here
 
@@ -47,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FormRatios | 1 | [Centralisers/Main](Main.lean) → [FormRatios/Main](../FormRatios/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

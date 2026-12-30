@@ -16,17 +16,64 @@ One exit from this directory is [CupProduct](CupProduct.lean), imported by [Genu
 
 [Weights/CupProduct](CupProduct.lean) → [Assembly/Example](../Assembly/Example.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CupProduct.lean](CupProduct.lean#L32) at line 32
+## Statement of `graph_trivial_of_cnt_one`
 
-~~~lean
-theorem cuspLoopProperties_holds : CuspLoopProperties := by
-~~~
+In this directory, [Weights.NodalLine](NodalLine.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwoFrames.lean](TwoFrames.lean#L98) at line 98
+- $\lbrace p \thinspace k : \mathbb{N} \rbrace$
 
-~~~lean
-theorem weightsAtPoint_of_markedWeightsZeroOne : CuspLoopProperties → MarkedLargeOrbits → WW → WeightsAtPoint := by
-~~~
+- $\lbrace x : \mathsf{Fin} \thinspace 1 \to F \rbrace$
+
+- $( G : \mathbf{N1} \thinspace F \thinspace k \thinspace 1 )$
+
+- $( \mathsf{hS} : G . \mathsf{Str} \thinspace p \thinspace x )$
+
+- $( \mathsf{hC} : G . \mathsf{Cnt} \thinspace 1 )$
+
+- $( \mathsf{hk} : 0 \lt k )$
+
+Here $\mathbf{N1}$ denotes `CuspidalGraphOfGroups`.
+
+The conclusion is
+
+$$
+G . r = 0 \land k = 1 \land \forall v , G . \mathsf{gv} \thinspace v = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem graph_trivial_of_cnt_one
+    {p k : ℕ}
+    {x : Fin 1 → F}
+    (G : CuspidalGraphOfGroups F k 1)
+    (hS : G.Str p x)
+    (hC : G.Cnt 1)
+    (hk : 0 < k) :
+    G.r = 0 ∧ k = 1 ∧ ∀ v, G.gv v = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TreeAndVertexCurves"]
+    m1["NodalLine"]
+    m2["Main"]
+    m3["Part03"]
+    m4["SecondReduction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[NodalCurves.TreeAndVertexCurves](../../../../AbsoluteGrothendieckConjecture/NodalCurves/TreeAndVertexCurves.lean) · [Weights.NodalLine](NodalLine.lean) · [NonsplitLocalTheorem.Main](../../../../AbsoluteGrothendieckConjecture/NonsplitLocalTheorem/Main.lean) · [Curves.Part03](../../OnePuncture/Curves/Part03.lean) · [Assembly.SecondReduction](../Assembly/SecondReduction.lean)
 
 ## Files here
 
@@ -63,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GeneralPosition | 1 | [Weights/FreePresentation](FreePresentation.lean) → [GeneralPosition/BlockExtension](../GeneralPosition/BlockExtension.lean) |
 | LeadingTerms | 1 | [Weights/CupProduct](CupProduct.lean) → [LeadingTerms/MatrixAction](../LeadingTerms/MatrixAction.lean) |
 | LineFamily | 1 | [Weights/TwoFrames](TwoFrames.lean) → [LineFamily/AdditiveCharacter](../LineFamily/AdditiveCharacter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

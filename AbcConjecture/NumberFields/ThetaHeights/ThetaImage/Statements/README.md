@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [Siegel/ThetaHeig
 
 [Statements/Main](Main.lean) → [ThetaHeightExplicit/JacobiReduction](../../../../../ZilberPink/Siegel/ThetaHeightExplicit/JacobiReduction.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L112) at line 112
+## Statement of `thetaImageClosed`
 
-~~~lean
-theorem thetaImageClosed (h : ThetaImageCutOut) : ThetaImageClosed :=
-~~~
+In this directory, [Statements.Main](Main.lean#L112) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Implications.lean](Implications.lean#L51) at line 51
+- $( h : \mathbf{N1} )$
 
-~~~lean
-theorem thetaBiconeImage_of_stages (hA : SymplecticActionSiegel) (hM : MinkowskiReduction)
-~~~
+Here $\mathbf{N1}$ denotes `ThetaImageCutOut`, $\mathbf{N2}$ denotes `ThetaImageClosed`.
+
+The conclusion is
+
+$$
+\mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem thetaImageClosed
+    (h : ThetaImageCutOut) :
+    ThetaImageClosed
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Implications"]
+    m1["Main"]
+    m2["ThetaFunctionNonzero"]
+    m3["Closedness"]
+    m4["JacobiReduction"]
+    m5["ProjectiveNormality"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Statements.Implications](Implications.lean) · [Statements.Main](Main.lean) · [FaltingsNormBounds.ThetaFunctionNonzero](../../FaltingsNormBounds/ThetaFunctionNonzero.lean) · [Bicone.Closedness](../Bicone/Closedness.lean) · [ThetaHeightExplicit.JacobiReduction](../../../../../ZilberPink/Siegel/ThetaHeightExplicit/JacobiReduction.lean) · [ThetaHeightComparison.ProjectiveNormality](../../../../../ZilberPink/Siegel/ThetaHeightComparison/ProjectiveNormality.lean)
 
 ## Files here
 
@@ -62,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Transformation | 4 | [Statements/Statement](Statement.lean) → [Transformation/SiegelSymplecticAction](../Transformation/SiegelSymplecticAction.lean) |
 | AbelianVarieties | 3 | [Statements/Statement](Statement.lean) → [ThetaSpan/LeadingCoefficientDominance](../../../../../AbelianVarieties/ThetaSpan/LeadingCoefficientDominance.lean) |
 | ZilberPink | 3 | [Statements/Main](Main.lean) → [ThetaHeightExplicit/JacobiReduction](../../../../../ZilberPink/Siegel/ThetaHeightExplicit/JacobiReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [Axioms](Axioms.lean), imported by [AbsoluteGrot
 
 [ReductionModP/Axioms](Axioms.lean) → [SecondMomentCircles/LevelSeparationConsequences](../LevelSeparationConsequences.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DistributionReduction.lean](DistributionReduction.lean#L160) at line 160
+## Statement of `mp_exists_ind_ne`
 
-~~~lean
-theorem distributionReductionModP_holds : DistributionReductionModP p := by
-~~~
+In this directory, [ReductionModP.DistributionReduction](DistributionReduction.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MergingCoordinates.lean](MergingCoordinates.lean#L168) at line 168
+- $( \nu : \mathsf{Dist} \thinspace p \thinspace X )$
 
-~~~lean
-theorem mergeTwoCoordinatesModP_holds : MergeTwoCoordinatesModP p := by
-~~~
+- $( \mathsf{hne} : \nu \ne 0 )$
+
+The conclusion is
+
+$$
+\exists f \thinspace S , \mathsf{IsInd} \thinspace p \thinspace f \thinspace S \land \nu \thinspace f \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mp_exists_ind_ne
+    (ν : Dist p X)
+    (hne : ν ≠ 0) :
+    ∃ f S, IsInd p f S ∧ ν f ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MergingCoordinates"]
+    m1["DistributionReduction"]
+    m2["Axioms"]
+    m3["Orbit"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ReductionModP.MergingCoordinates](MergingCoordinates.lean) · [ReductionModP.DistributionReduction](DistributionReduction.lean) · [ReductionModP.Axioms](Axioms.lean) · [OrbitBound.Orbit](../../ProcyclicMoments/OrbitBound/Orbit.lean)
 
 ## Files here
 
@@ -55,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LevelSeparationConsequences.lean | 1 | [ReductionModP/Axioms](Axioms.lean) → [SecondMomentCircles/LevelSeparationConsequences](../LevelSeparationConsequences.lean) |
 | ProcyclicMoments | 1 | [ReductionModP/DistributionReduction](DistributionReduction.lean) → [OrbitBound/Orbit](../../ProcyclicMoments/OrbitBound/Orbit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

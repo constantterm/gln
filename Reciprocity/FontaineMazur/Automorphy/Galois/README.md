@@ -16,17 +16,52 @@ One exit from this directory is [Rational](Rational.lean), imported by [Automorp
 
 [Galois/Rational](Rational.lean) → [GoodPrimes/RegularPrimes](../GoodPrimes/RegularPrimes.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Rational.lean](Rational.lean#L128) at line 128
+## Statement of `sum_product`
 
-~~~lean
-theorem IsRational.isIrreducible [Algebra F Ω] (h : IsRational σ w τ α) (irr : IsIrreducibleTrace (inclusion Ω F).range (res (inclusion Ω F).range τ))
-~~~
+In this directory, [Galois.Rational](Rational.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Reduction.lean](Reduction.lean#L65) at line 65
+- $( Z \thinspace Z^{\prime} : \mathsf{System} \thinspace F )$
 
-~~~lean
-theorem automorphic_of_irreducible (F : Type) [Field F] [NumberField F] [Algebra F Ω]
-~~~
+- $( v )$
+
+The conclusion is
+
+$$
+( \mathsf{product} \thinspace Z \thinspace Z^{\prime} \thinspace v ) . \mathsf{sum} = ( Z \thinspace v ) . \mathsf{sum} \cdot ( Z^{\prime} \thinspace v ) . \mathsf{sum}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sum_product
+    (Z Z' : System F)
+    (v) :
+    (product Z Z' v).sum = (Z v).sum * (Z' v).sum
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Realisation"]
+    m1["Rational"]
+    m2["DirichletMeans"]
+    m3["RegularPrimes"]
+    m4["Unramified"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Galois.Realisation](Realisation.lean) · [Galois.Rational](Rational.lean) · [Completion.DirichletMeans](../Completion/DirichletMeans.lean) · [GoodPrimes.RegularPrimes](../GoodPrimes/RegularPrimes.lean) · [GoodPrimes.Unramified](../GoodPrimes/Unramified.lean) · [Descent.Main](../Descent/Main.lean)
 
 ## Subdirectories
 
@@ -68,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllWeights | 1 | [Galois/Realisation](Realisation.lean) → [WeightMonodromy/ArithmeticTateTwist](../../../AllWeights/GaloisRepresentations/WeightMonodromy/ArithmeticTateTwist.lean) |
 | CMFields | 1 | [Galois/Rational](Rational.lean) → [CMFields/Systems](../CMFields/Systems.lean) |
 | Descent | 1 | [Galois/Rational](Rational.lean) → [Descent/Main](../Descent/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

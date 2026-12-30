@@ -16,17 +16,58 @@ One exit from this directory is [Level](Level.lean), imported by [Places/Variabl
 
 [Chain/Level](Level.lean) → [VariableEntropy/Chain](../Chain.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Level.lean](Level.lean#L137) at line 137
+## Statement of `le_profileQuantile_iff`
 
-~~~lean
-theorem eq_zero_of_entropyInner_self (h : x.IsOn I) (h₀ : entropyInner I x x = 0) : x = zero := by
-~~~
+In this directory, [Chain.EntropyProfile](EntropyProfile.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Reading.lean](Reading.lean#L97) at line 97
+- $( p : \mathsf{Profile} \thinspace E \thinspace e )$
 
-~~~lean
-theorem comparable_ite (hY : Y.IsVariableOn I) (p : Prop) [Decidable p] :
-~~~
+- $\lbrace h : \mathbb{R} \rbrace$
+
+- $( \mathsf{hh} : h \in \mathsf{Ioc} \thinspace 0 \thinspace E )$
+
+- $( t : \mathbb{R} )$
+
+Here $\mathbf{N1}$ denotes `profileQuantile`.
+
+The conclusion is
+
+$$
+t \le \mathbf{N1} \thinspace e \thinspace h \leftrightarrow h \le e \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_profileQuantile_iff
+    (p : Profile E e)
+    {h : ℝ}
+    (hh : h ∈ Ioc 0 E)
+    (t : ℝ) :
+    t ≤ profileQuantile e h ↔ h ≤ e t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["JointLaws"]
+    m1["EntropyProfile"]
+    m2["Level"]
+    m3["Chain"]
+    m4["LayerCake"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Filtrations.JointLaws](../../../Preliminaries/Filtrations/JointLaws.lean) · [Chain.EntropyProfile](EntropyProfile.lean) · [Chain.Level](Level.lean) · [VariableEntropy.Chain](../Chain.lean) · [Filtrations.LayerCake](../../../Preliminaries/Filtrations/LayerCake.lean)
 
 ## Files here
 
@@ -55,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AlphabetModels | 1 | [Chain/Reading](Reading.lean) → [AlphabetModels/Model](../../AlphabetModels/Model.lean) |
 | Chain.lean | 1 | [Chain/Level](Level.lean) → [VariableEntropy/Chain](../Chain.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

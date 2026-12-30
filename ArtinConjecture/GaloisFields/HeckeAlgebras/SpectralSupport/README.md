@@ -16,17 +16,47 @@ One exit from this directory is [Vanishing](Vanishing.lean), imported by [Linear
 
 [SpectralSupport/Vanishing](Vanishing.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Vanishing.lean](Vanishing.lean#L34) at line 34
+## Statement of `th_th`
 
-~~~lean
-theorem cStep1_holds : ArtinGalois.BaseChangeLemmaOfInputs.CStep1 := by
-~~~
+In this directory, [SpectralSupport.HeckeAdjoint](HeckeAdjoint.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BiInvariantFunctions.lean](BiInvariantFunctions.lean#L101) at line 101
+- $( g : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace R )$
 
-~~~lean
-theorem hecke_phi {v : RamanujanSelberg.Pl k} {h : RamanujanSelberg.G k r → ℂ} (hR : ∀ x ∈ RamanujanSelberg.KO v r, ∀ g, h (g * RamanujanSelberg.finitePlaceEmbedding v x) = h g)
-~~~
+The conclusion is
+
+$$
+\mathsf{th} \thinspace ( \mathsf{th} \thinspace g ) = g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem th_th
+    (g : GL (Fin n) R) :
+    th (th g) = g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HeckeL2"]
+    m1["HeckeAdjoint"]
+    m2["BesselSupport"]
+    m3["Main"]
+    m4["AdditivityAndCommutation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[SpectralSupport.HeckeL2](HeckeL2.lean) · [SpectralSupport.HeckeAdjoint](HeckeAdjoint.lean) · [GelfandKazhdan.BesselSupport](../../../../Functoriality/SmallRank/PadicGroups/GelfandKazhdan/BesselSupport.lean) · [SpectralSupport.Main](Main.lean) · [SpectralSupport.AdditivityAndCommutation](AdditivityAndCommutation.lean)
 
 ## Files here
 
@@ -70,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 4 | [SpectralSupport/BiInvariantFunctions](BiInvariantFunctions.lean) → [LocalComponents/SphericalVector](../../AutomorphicForms/LocalComponents/SphericalVector.lean) |
 | HeckeWords | 1 | [SpectralSupport/Main](Main.lean) → [HeckeWords/Main](../HeckeWords/Main.lean) |
 | SolubleLayers | 1 | [SpectralSupport/Vanishing](Vanishing.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [ArchimedeanConductor/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `one_le_Aof`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.L4.xArchPoly_holds : ArtinGalois.AutomorphicHeckeAnalysis.L4.XArchPoly := by
-~~~
+In this directory, [ArchimedeanConductor.ProductBound](ProductBound.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeightBound.lean](WeightBound.lean#L25) at line 25
+- $( g : \mathbf{N1} . \mathsf{Form} \thinspace k )$
 
-~~~lean
-theorem part1 (hT : Tree) (k : Fld) [NumberField k] [IsCMField k] (r : ℕ) : ∃ (Kx : ℕ) (C : ℝ), 1 ≤ C ∧
-~~~
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+1 \le \mathsf{Aof} \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_le_Aof
+    (g : RamanujanSelberg.Form k) :
+    1 ≤ Aof g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CapelliWordBound"]
+    m1["ProductBound"]
+    m2["MemLp"]
+    m3["WeightBound"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ArchimedeanConductor.CapelliWordBound](CapelliWordBound.lean) · [ArchimedeanConductor.ProductBound](ProductBound.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [ArchimedeanConductor.WeightBound](WeightBound.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [ArchimedeanConductor/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

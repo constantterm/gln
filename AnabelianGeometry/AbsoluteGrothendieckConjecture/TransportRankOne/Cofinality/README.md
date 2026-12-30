@@ -16,17 +16,55 @@ One exit from this directory is [Heis](Heis.lean), imported by [ProfiniteSurface
 
 [Cofinality/Heis](Heis.lean) → [RootsOfUnityAtCusps/InertiaGenerators](../../ProfiniteSurfaceGroup/RootsOfUnityAtCusps/InertiaGenerators.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Heis.lean](Heis.lean#L62) at line 62
+## Statement of `exists_mem_ab_eq₄`
 
-~~~lean
-theorem cofinality_lemma5 (p k : ℕ) (g : cf_H (p ^ k)) : g ^ (p ^ (3 * k)) = 1 := by
-~~~
+In this directory, [Cofinality.WeightOneKernel](WeightOneKernel.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeightOneKernel.lean](WeightOneKernel.lean#L82) at line 82
+- $\lbrace X : \mathsf{Ctx} \thinspace p \rbrace$
 
-~~~lean
-theorem Y_anti {X : Ctx p} {M M' : Mod X} (hM : M.IsFull) (hM' : M'.IsFull) (hle : M'.V ≤ M.V)
-~~~
+- $( M : \mathsf{Mod} \thinspace X )$
+
+- $( a : M . B )$
+
+The conclusion is
+
+$$
+\exists v \in M . V , M . \mathsf{ab} \thinspace v = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_ab_eq₄
+    {X : Ctx p}
+    (M : Mod X)
+    (a : M.B) :
+    ∃ v ∈ M.V, M.ab v = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Chain"]
+    m1["WeightOneKernel"]
+    m2["Homomorphisms<br/>FromGenerators"]
+    m3["CoefficientFiltration"]
+    m4["HeisenbergPart02"]
+    m5["KernelChains"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Cofinality.Chain](Chain.lean) · [Cofinality.WeightOneKernel](WeightOneKernel.lean) · [SupportOnEigenvectors.HomomorphismsFromGenerators](../../SecondMomentCircles/SupportOnEigenvectors/HomomorphismsFromGenerators.lean) · [FoxKernel.CoefficientFiltration](FoxKernel/CoefficientFiltration.lean) · [Cofinality.HeisenbergPart02](HeisenbergPart02.lean) · [ModulesAndCusps.KernelChains](../../TowerBranchPoint/ModulesAndCusps/KernelChains.lean)
 
 ## Subdirectories
 
@@ -72,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 3 | [FoxKernel/Main](FoxKernel/Main.lean) → [TransportRankOne/Main](../Main.lean) |
 | ClosedSurfaceGroups | 2 | [FoxKernel/CrossedHomomorphism](FoxKernel/CrossedHomomorphism.lean) → [AbelRelation/TorsionPointFibre](../../ClosedSurfaceGroups/AbelRelation/TorsionPointFibre.lean) |
 | NodalTheorem | 1 | [Cofinality/Heis](Heis.lean) → [VertexGroupPresentation/PrescribedCuspOrders](../../NodalTheorem/VertexGroupPresentation/PrescribedCuspOrders.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

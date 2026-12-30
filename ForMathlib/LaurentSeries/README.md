@@ -16,17 +16,47 @@ One exit from this directory is [Convergent](Convergent.lean), imported by [Modu
 
 [LaurentSeries/Convergent](Convergent.lean) → [Expansions/Holomorphic](../Modular/Expansions/Holomorphic.lean) → … 8 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [Convergent.lean](Convergent.lean#L144) at line 144
+## Statement of `poleOrderLE_sub_iff`
 
-~~~lean
-theorem differentiableOn_eval_of_coeff_neg_eq_zero (hf : f ∈ convergent r)
-~~~
+In this directory, [LaurentSeries.Pole](Pole.lean#L79) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L199) at line 199
+- $( h \psi : \mathsf{StartsWith} \thinspace \psi \thinspace ( - A ) \thinspace c )$
 
-~~~lean
-theorem derivation_apply (f : R⸨X⸩) : derivation f = derivative R f := rfl
-~~~
+The conclusion is
+
+$$
+\mathsf{PoleOrderLE} \thinspace ( A - 1 ) \thinspace ( \varphi - \psi ) \leftrightarrow \mathsf{StartsWith} \thinspace \varphi \thinspace ( - A ) \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem poleOrderLE_sub_iff
+    (hψ : StartsWith ψ (-A) c) :
+    PoleOrderLE (A - 1) (φ - ψ) ↔ StartsWith φ (-A) c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Pole"]
+    m2["LaurentSeries"]
+    m3["Convergent"]
+    m4["Holomorphic"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[LaurentSeries.Basic](Basic.lean) · [LaurentSeries.Pole](Pole.lean) · [Expansions.LaurentSeries](../Modular/Expansions/LaurentSeries.lean) · [LaurentSeries.Convergent](Convergent.lean) · [Expansions.Holomorphic](../Modular/Expansions/Holomorphic.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Modular | 4 | [LaurentSeries/Convergent](Convergent.lean) → [Expansions/Holomorphic](../Modular/Expansions/Holomorphic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

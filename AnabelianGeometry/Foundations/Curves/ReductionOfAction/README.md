@@ -16,17 +16,49 @@ One exit from this directory is [GaussValuationStable](GaussValuationStable.lean
 
 [ReductionOfAction/GaussValuationStable](GaussValuationStable.lean) → [GaussRings/SemilinearReduction](../../Valuations/GaussRings/SemilinearReduction.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GaussValuationStable.lean](GaussValuationStable.lean#L69) at line 69
+## Statement of `mem_gh_symm`
 
-~~~lean
-theorem gaussValuation_stable_under_action {T : Type} [Field T] [Algebra L T] (u : ValuationSubring (HE.Cl K)) (t : L)
-~~~
+In this directory, [ReductionOfAction.ConjugationCompatibility](ConjugationCompatibility.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteOrbits.lean](FiniteOrbits.lean#L54) at line 54
+- $( a : \mathsf{twT} \thinspace ( \mathsf{HE} . \mathsf{Cl} \thinspace K ) \thinspace L \thinspace A \thinspace l \thinspace ( \mathsf{Set} . \mathsf{range} \thinspace S ) )$
 
-~~~lean
-theorem orbit (hfin : ∀ x : L, {y | ∃ m : ℕ, (⇑σL)^[m] x = y}.Finite) (y : L') :
-~~~
+The conclusion is
+
+$$
+\mathsf{gh} . \mathsf{symm} \thinspace a \in W \leftrightarrow a \in W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_gh_symm
+    (a : twT (HE.Cl K) L A l (Set.range S)) :
+    gh.symm a ∈ W ↔ a ∈ W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConjugateStabilizers"]
+    m1["ConjugationCompatibility"]
+    m2["Part02"]
+    m3["ResidueCharacteristic"]
+    m4["MarkedPlacesStable"]
+    m5["FiniteOrbits"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ReductionOfAction.ConjugateStabilizers](ConjugateStabilizers.lean) · [ReductionOfAction.ConjugationCompatibility](ConjugationCompatibility.lean) · [ReductionOfAction.Part02](Part02.lean) · [ReductionOfAction.ResidueCharacteristic](ResidueCharacteristic.lean) · [ReductionOfAction.MarkedPlacesStable](MarkedPlacesStable.lean) · [ReductionOfAction.FiniteOrbits](FiniteOrbits.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Valuations | 3 | [ReductionOfAction/FiniteOrbits](FiniteOrbits.lean) → [GaussRings/SemilinearReduction](../../Valuations/GaussRings/SemilinearReduction.lean) |
 | GaloisRepresentations | 1 | [ReductionOfAction/GaussValuationStable](GaussValuationStable.lean) → [TripodFamily/GaussRingInertia](../../GaloisRepresentations/TripodFamily/GaussRingInertia.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

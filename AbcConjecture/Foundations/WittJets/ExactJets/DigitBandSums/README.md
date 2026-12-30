@@ -16,11 +16,47 @@ One exit from this directory is [SteinIdentity](SteinIdentity.lean), imported by
 
 [DigitBandSums/SteinIdentity](SteinIdentity.lean) → [ExactJets/DigitBandSums](../DigitBandSums.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SteinIdentity.lean](SteinIdentity.lean#L102) at line 102
+## Statement of `SteinFn.nonneg`
 
-~~~lean
-theorem stein_identity_bandSum_law (hp : 3 ≤ p) {f f' : ℝ → ℝ} {L : ℝ} (h : SteinFn f f' L) :
-~~~
+In a related module on the import path, [Probability.Stein](../../../Preliminaries/Probability/Stein.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( h : \mathsf{SteinFn} \thinspace f \thinspace f^{\prime} \thinspace L )$
+
+The conclusion is
+
+$$
+0 \le L
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem SteinFn.nonneg
+    (h : SteinFn f f' L) :
+    0 ≤ L
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Stein"]
+    m1["SteinIdentity"]
+    m2["EvenMoments"]
+    m3["DigitBandSums"]
+    m4["Moments"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m4 --> m0
+```
+
+[Probability.Stein](../../../Preliminaries/Probability/Stein.lean) · [DigitBandSums.SteinIdentity](SteinIdentity.lean) · [BandMoments.EvenMoments](../../../JetTheory/BandMoments/EvenMoments.lean) · [ExactJets.DigitBandSums](../DigitBandSums.lean) · [Probability.Moments](../../../Preliminaries/Probability/Moments.lean)
 
 ## Files here
 
@@ -46,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DigitBandSums.lean | 1 | [DigitBandSums/SteinIdentity](SteinIdentity.lean) → [ExactJets/DigitBandSums](../DigitBandSums.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

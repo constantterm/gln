@@ -16,17 +16,40 @@ One exit from this directory is [Main](Main.lean), imported by [AnabelianGeometr
 
 [LFunctions/Main](Main.lean) → [ReciprocityLaw/EntirenessMain](../EntirenessMain.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `logFactor_zero`
 
-~~~lean
-theorem abelianOfNoPole (four : IntegralRep.Main) (G : GaloisSteps) (pure : Step.AbelianPure)
-~~~
+In this directory, [LFunctions.PoleProduct](PoleProduct.lean#L15) gives the following theorem. Section variables and instances remain in scope.
 
-From [Unconditional.lean](Unconditional.lean#L10) at line 10
+The conclusion is
 
-~~~lean
-theorem entirenessCriterion_of_noPole (C : CurveSteps) (noPole : AbelianOfNoPole) :
-~~~
+$$
+\mathsf{logFactor} \thinspace q \thinspace 0 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem logFactor_zero :
+    logFactor q 0 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PoleProduct"]
+    m1["Pole"]
+    m2["Main"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[LFunctions.PoleProduct](PoleProduct.lean) · [LFunctions.Pole](Pole.lean) · [LFunctions.Main](Main.lean)
 
 ## Files here
 
@@ -69,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LObjectEntireness | 5 | [LFunctions/Pole](Pole.lean) → [LObjectEntireness/Pole](../LObjectEntireness/Pole.lean) |
 | EntirenessMain.lean | 2 | [LFunctions/Main](Main.lean) → [ReciprocityLaw/EntirenessMain](../EntirenessMain.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

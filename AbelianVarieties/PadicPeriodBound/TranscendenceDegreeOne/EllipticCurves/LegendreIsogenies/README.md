@@ -16,17 +16,47 @@ One exit from this directory is [CanonicalIsogeny](CanonicalIsogeny.lean), impor
 
 [LegendreIsogenies/CanonicalIsogeny](CanonicalIsogeny.lean) → [LegendreFamily/Membership](../../Assembly/LegendreFamily/Membership.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CanonicalIsogeny.lean](CanonicalIsogeny.lean#L46) at line 46
+## Statement of `sigma_xCoordinate_surjective`
 
-~~~lean
-theorem canonical_isogeny_of_moebius_velu (M : LegendreMoebiusStatement) (V : VeluIsogenyStatement) : CanonicalIsogenyLiftsFrobenius := fun q hq j g τ hτ q2 hg pg gd sm => by
-~~~
+In this directory, [LegendreIsogenies.IsogenyPolynomialIdentity](IsogenyPolynomialIdentity.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Endomorphism.lean](Endomorphism.lean#L81) at line 81
+- $( x : \mathbb{C} )$
 
-~~~lean
-theorem legendre_endomorphism_of_moebius_of_canonicalIsogeny (M : LegendreMoebiusStatement) (Cn : CanonicalIsogenyLiftsFrobenius) : DegreeOnePrimeIsNorm := fun n => by
-~~~
+The conclusion is
+
+$$
+\exists z , s \thinspace 0 \thinspace z \ne 0 \land \mathsf{sx} \thinspace s \thinspace z = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sigma_xCoordinate_surjective
+    (x : ℂ) :
+    ∃ z, s 0 z ≠ 0 ∧ sx s z = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Isogenies<br/>TransportFrobenius"]
+    m1["IsogenyPolynomial<br/>Identity"]
+    m2["CanonicalIsogeny"]
+    m3["LegendreFamily.<br/>Membership"]
+    m4["LegendreClasses.<br/>Membership"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[LegendreFamily.IsogeniesTransportFrobenius](../../Statements/LegendreFamily/IsogeniesTransportFrobenius.lean) · [LegendreIsogenies.IsogenyPolynomialIdentity](IsogenyPolynomialIdentity.lean) · [LegendreIsogenies.CanonicalIsogeny](CanonicalIsogeny.lean) · [LegendreFamily.Membership](../../Assembly/LegendreFamily/Membership.lean) · [LegendreClasses.Membership](../LegendreClasses/Membership.lean)
 
 ## Files here
 
@@ -67,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 5 | [LegendreIsogenies/CanonicalIsogeny](CanonicalIsogeny.lean) → [LegendreFamily/Membership](../../Assembly/LegendreFamily/Membership.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

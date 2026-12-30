@@ -16,17 +16,45 @@ One exit from this directory is [Defs](Defs.lean), imported by [Foundations/Tili
 
 [NodeObjects/Defs](Defs.lean) → [Tiling/Nodes](../Nodes.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L73) at line 73
+## Statement of `fam_ne_zero`
 
-~~~lean
-structure NodeObjectPoint (P B : Type) [Fintype B] [DecidableEq B] (G : ℝ) where
-~~~
+In this directory, [NodeObjects.Images](Images.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DegenerationTeleportation.lean](DegenerationTeleportation.lean#L204) at line 204
+- $\lbrace T : \mathsf{Fam} \thinspace B \thinspace Z \thinspace W \thinspace V \thinspace X \rbrace$
 
-~~~lean
-theorem I_move (hF : ψ.Extends F id id) (b : B) (pos pos' : A → P) :
-~~~
+The conclusion is
+
+$$
+T \ne 0 \leftrightarrow \exists z \thinspace w \thinspace x , T \thinspace z \thinspace w \thinspace x \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fam_ne_zero
+    {T : Fam B Z W V X} :
+    T ≠ 0 ↔ ∃ z w x, T z w x ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Images"]
+    m2["LocalKernels"]
+    m3["Basic"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[NodeObjects.Defs](Defs.lean) · [NodeObjects.Images](Images.lean) · [NodeObjects.LocalKernels](LocalKernels.lean) · [NodeObjects.Basic](Basic.lean)
 
 ## Files here
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Nodes.lean | 3 | [NodeObjects/Defs](Defs.lean) → [Tiling/Nodes](../Nodes.lean) |
 | ClosedArrays | 1 | [NodeObjects/LocalKernels](LocalKernels.lean) → [ClosedArrays/LocalMaps](../ClosedArrays/LocalMaps.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

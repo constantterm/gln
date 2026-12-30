@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/WordOpe
 
 [FilteredWittModules/Main](Main.lean) → [WordOperators/CornerMonoidTheorem](../../Assembly/WordOperators/CornerMonoidTheorem.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `hp_good`
 
-~~~lean
-theorem geoax_holds : PadicSections.G.HzMdG.GeoAx := by
-~~~
+In this directory, [FilteredWittModules.FiltrationBounds](FiltrationBounds.lean#L71) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ReductionKernel.lean](ReductionKernel.lean#L27) at line 27
+- $( G : \mathsf{Geo} \thinspace W \thinspace p \thinspace \iota \thinspace q )$
 
-~~~lean
-theorem exists_eq_prime_pow_smul_mem_stable (G : Geo W p ι q) (hq : 2 ≤ q) (hart : ∀ κ, IsArtinianRing (PowerQuotientRing W p κ)) (hA : G.IsGeometricModel)
-~~~
+- $( \mathsf{hA} : G . \mathbf{N1} )$
+
+- $( \kappa : \mathbb{N} )$
+
+- $( d : \iota \to \mathsf{Fin} \thinspace q )$
+
+Here $\mathbf{N1}$ denotes `IsGeometricModel`.
+
+The conclusion is
+
+$$
+\exists c , \forall m , \forall x \in G . F \thinspace \kappa \thinspace m , \mathsf{hp} \thinspace G \thinspace \kappa \thinspace d \cdot x \in G . F \thinspace \kappa \thinspace ( m + c )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hp_good
+    (G : Geo W p ι q)
+    (hA : G.IsGeometricModel)
+    (κ : ℕ)
+    (d : ι → Fin q) :
+    ∃ c, ∀ m, ∀ x ∈ G.F κ m, hp G κ d * x ∈ G.F κ (m + c)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WordOperators"]
+    m1["FiltrationBounds"]
+    m2["ReductionKernel"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[FilteredWittModules.WordOperators](WordOperators.lean) · [FilteredWittModules.FiltrationBounds](FiltrationBounds.lean) · [FilteredWittModules.ReductionKernel](ReductionKernel.lean) · [FilteredWittModules.Main](Main.lean)
 
 ## Files here
 
@@ -57,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 2 | [FilteredWittModules/Main](Main.lean) → [WordOperators/CornerMonoidTheorem](../../Assembly/WordOperators/CornerMonoidTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

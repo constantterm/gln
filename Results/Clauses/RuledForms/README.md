@@ -16,17 +16,49 @@ One exit from this directory is [IndexInequality](IndexInequality.lean), importe
 
 [RuledForms/IndexInequality](IndexInequality.lean) → [Results/Definitions](../../Definitions.lean) → [Results/All](../../All.lean)
 
-From [IndexInequality.lean](IndexInequality.lean#L12) at line 12
+## Statement of `realGL_restrictScalarsGL_eq_one`
 
-~~~lean
-structure RuledForm (𝒩 : Type*) [AddCommGroup 𝒩] [Module ℝ 𝒩] where
-~~~
+In a related module on the import path, [RestrictionOfScalars.Adeles](../../../GaussianModel/AllRanks/RestrictionOfScalars/Adeles.lean#L178) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PairingOfGraphs.lean](PairingOfGraphs.lean#L69) at line 69
+- $\lbrace g \rbrace$
 
-~~~lean
-inductive Point : Type
-~~~
+The conclusion is
+
+$$
+\mathsf{realGL} \thinspace ( \mathsf{resGL} \thinspace n \thinspace g ) = 1 \leftrightarrow \mathsf{compArch} \thinspace g = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem realGL_restrictScalarsGL_eq_one
+    {g} :
+    realGL (resGL n g) = 1 ↔ compArch g = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Adeles"]
+    m1["PairingOfGraphs"]
+    m2["IndexInequality"]
+    m3["Defs"]
+    m4["Definitions"]
+    m5["AdelicExtension"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[RestrictionOfScalars.Adeles](../../../GaussianModel/AllRanks/RestrictionOfScalars/Adeles.lean) · [RuledForms.PairingOfGraphs](PairingOfGraphs.lean) · [RuledForms.IndexInequality](IndexInequality.lean) · [RestrictionOfScalars.Defs](../../../GaussianModel/AllRanks/RestrictionOfScalars/Defs.lean) · [Results.Definitions](../../Definitions.lean) · [RestrictionOfScalars.AdelicExtension](../../../GaussianModel/AllRanks/RestrictionOfScalars/AdelicExtension.lean)
 
 ## Files here
 
@@ -52,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Definitions.lean | 2 | [RuledForms/IndexInequality](IndexInequality.lean) → [Results/Definitions](../../Definitions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

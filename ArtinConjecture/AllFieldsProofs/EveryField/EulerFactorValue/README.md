@@ -16,11 +16,49 @@ One exit from this directory is [Nonvanishing](Nonvanishing.lean), imported by [
 
 [EulerFactorValue/Nonvanishing](Nonvanishing.lean) → [BlockStep/XiMeasures](../../../AllFields/EveryField/BlockStep/XiMeasures.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Nonvanishing.lean](Nonvanishing.lean#L152) at line 152
+## Statement of `der_push_one`
 
-~~~lean
-theorem der_euler_ne {ρ : MatRep F.G (Fin n) O} {φ : F.G} (h0 : (ρ φ).charpoly.eval (χ φ : O) ≠ 0) :
-~~~
+In this directory, [EulerFactorValue.Nonvanishing](Nonvanishing.lean#L122) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mu : \mathsf{Iwasawa} \thinspace O \thinspace ( \mathbf{N1} \thinspace T^{\prime} ) )$
+
+Here $\mathbf{N1}$ denotes `ClassGroupModTorsion`.
+
+The conclusion is
+
+$$
+\mathsf{der} \thinspace \chi \thinspace ( \mathsf{push} \thinspace O \thinspace \pi \thinspace \mu ) \thinspace 1 = \mathsf{der} \thinspace \chi \thinspace \mu \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem der_push_one
+    (μ : Iwasawa O (ClassGroupModTorsion T')) :
+    der χ (push O π μ) 1 = der χ μ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["Nonvanishing"]
+    m2["LinearForms"]
+    m3["Basic"]
+    m4["XiMeasures"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Monodromy.Lemmas](../../../AllFields/Monodromy/Lemmas.lean) · [EulerFactorValue.Nonvanishing](Nonvanishing.lean) · [Measures.LinearForms](../../../AllFields/PatchedComplexes/Measures/LinearForms.lean) · [Representations.Basic](../../../SolubleLayers/SelmerGroups/Representations/Basic.lean) · [BlockStep.XiMeasures](../../../AllFields/EveryField/BlockStep/XiMeasures.lean)
 
 ## Files here
 
@@ -46,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [EulerFactorValue/Nonvanishing](Nonvanishing.lean) → [BlockStep/XiMeasures](../../../AllFields/EveryField/BlockStep/XiMeasures.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

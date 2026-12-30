@@ -16,17 +16,52 @@ One exit from this directory is [GenericFibreDense](GenericFibreDense.lean), imp
 
 [ParahoricCells/GenericFibreDense](GenericFibreDense.lean) → [IwahoriModels/Main](../IwahoriModels/Main.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GenericFibreDense.lean](GenericFibreDense.lean#L1700) at line 1700
+## Statement of `subsetType_eq_zero_iff`
 
-~~~lean
-theorem mk_of (hD : DK) (hk : KerPt) (hG : LocalGroupProperties) (hL : LevelModelsExist) (hC : CorrespondenceModelsExist) (hP : LevelModelGeometricPoints) : ModelSchemeHypotheses :=
-~~~
+In this directory, [ParahoricCells.LatticeLemmas](LatticeLemmas.lean#L1366) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenericPoints.lean](GenericPoints.lean#L691) at line 691
+- $( I : \mathsf{Finset} \thinspace \mathsf{Ixh} )$
 
-~~~lean
-theorem iwahori_generic_points (h : ModuliProblemHypotheses) (hm : ModelSchemeHypotheses) (hp : PointHypotheses₃) (hh : LocalHeckeResults) : GenericFibrePointsExist := by
-~~~
+- $( b : \mathsf{Ixh} )$
+
+The conclusion is
+
+$$
+\mathsf{tyW} \thinspace I \thinspace b = 0 \leftrightarrow b \in I
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem subsetType_eq_zero_iff
+    (I : Finset Ixh)
+    (b : Ixh) :
+    tyW I b = 0 ↔ b ∈ I
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SubspaceProjections"]
+    m1["LatticeLemmas"]
+    m2["Degrees"]
+    m3["MatchedTerms"]
+    m4["ParahoricCosets"]
+    m5["OrdinaryCount"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[UnitarySimilitude.SubspaceProjections](../../../../Functoriality/SmallRank/HeckeAlgebras/UnitarySimilitude/SubspaceProjections.lean) · [ParahoricCells.LatticeLemmas](LatticeLemmas.lean) · [OrdinaryCount.Degrees](../../HeckeAlgebras/OrdinaryCount/Degrees.lean) · [OrdinaryCount.MatchedTerms](../../HeckeAlgebras/OrdinaryCount/MatchedTerms.lean) · [OrdinaryCount.ParahoricCosets](../../HeckeAlgebras/OrdinaryCount/ParahoricCosets.lean) · [UnitaryVanishing.OrdinaryCount](../../EtaleCohomology/UnitaryVanishing/OrdinaryCount.lean)
 
 ## Files here
 
@@ -66,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EtaleCohomology | 1 | [ParahoricCells/LatticeLemmas](LatticeLemmas.lean) → [UnitaryVanishing/OrdinaryCount](../../EtaleCohomology/UnitaryVanishing/OrdinaryCount.lean) |
 | HeckeAlgebras | 1 | [ParahoricCells/LatticeLemmas](LatticeLemmas.lean) → [OrdinaryCount/ParahoricCosets](../../HeckeAlgebras/OrdinaryCount/ParahoricCosets.lean) |
 | Uniformisation | 1 | [ParahoricCells/AmbientModelCovering](AmbientModelCovering.lean) → [Uniformisation/FamilyFibres](../Uniformisation/FamilyFibres.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

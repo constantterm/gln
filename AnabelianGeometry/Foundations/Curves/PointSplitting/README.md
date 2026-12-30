@@ -16,17 +16,53 @@ One exit from this directory is [FiniteValuationRings](FiniteValuationRings.lean
 
 [PointSplitting/FiniteValuationRings](FiniteValuationRings.lean) → [EigenvalueDifference/FiniteZeros](../../GaloisRepresentations/EigenvalueDifference/FiniteZeros.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteValuationRings.lean](FiniteValuationRings.lean#L24) at line 24
+## Statement of `mem_and_resid_ne_zero_of_valuation_eq_one`
 
-~~~lean
-theorem finite_valuationSubring_valuation_lt_one (hf : Function.Injective f) (hfrac : ∀ x : K, ∃ b c : O, c ≠ 0 ∧ x = f b / f c)
-~~~
+In this directory, [PointSplitting.ResidueMap](ResidueMap.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ValuationRingLocalization.lean](ValuationRingLocalization.lean#L24) at line 24
+- $( v : \mathbf{N1} \thinspace K )$
 
-~~~lean
-theorem exists_eq_div_notMem_valuationCentre [IsDedekindDomain O] (hf : Function.Injective f)
-~~~
+- $( b : K )$
+
+- $( \mathsf{hb} : v . \mathsf{valuation} \thinspace b = 1 )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+b \in v \land \mathsf{resid} \thinspace v \thinspace b \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_and_resid_ne_zero_of_valuation_eq_one
+    (v : ValuationSubring K)
+    (b : K)
+    (hb : v.valuation b = 1) :
+    b ∈ v ∧ resid v b ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["ResidueMap"]
+    m2["FromFiniteness"]
+    m3["ResidueFieldDescent"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[PointSplitting.Statement](Statement.lean) · [PointSplitting.ResidueMap](ResidueMap.lean) · [PointSplitting.FromFiniteness](FromFiniteness.lean) · [TraceDifference.ResidueFieldDescent](../../TraceFormula/TraceDifference/ResidueFieldDescent.lean)
 
 ## Files here
 
@@ -66,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FunctionFieldData | 1 | [PointSplitting/FiniteValuationRings](FiniteValuationRings.lean) → [FunctionFieldData/AdicValuationRing](../FunctionFieldData/AdicValuationRing.lean) |
 | GaloisRepresentations | 1 | [PointSplitting/FiniteValuationRings](FiniteValuationRings.lean) → [EigenvalueDifference/FiniteZeros](../../GaloisRepresentations/EigenvalueDifference/FiniteZeros.lean) |
 | Valuations | 1 | [PointSplitting/ValuationRingLocalization](ValuationRingLocalization.lean) → [PsiAtPlaces/PlaceOfMaximalIdeal](../../Valuations/PsiAtPlaces/PlaceOfMaximalIdeal.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

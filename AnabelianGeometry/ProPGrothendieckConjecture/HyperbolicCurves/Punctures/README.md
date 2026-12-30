@@ -16,17 +16,45 @@ One exit from this directory is [WeightZeroConsequence](WeightZeroConsequence.le
 
 [Punctures/WeightZeroConsequence](WeightZeroConsequence.lean) → [Assembly/Tower](../Assembly/Tower.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WeightZeroConsequence.lean](WeightZeroConsequence.lean#L101) at line 101
+## Statement of `Cn_iff_le_card`
 
-~~~lean
-theorem punctureConsequence_of_weightZeroSeesElements (yw : WeightZeroSeesElements) : GeometricMapCriterion := by
-~~~
+In this directory, [Punctures.RankPreservation](RankPreservation.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeightZeroKernel.lean](WeightZeroKernel.lean#L64) at line 64
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem weightZeroSeesElements_reduction (w2 : W2) : WeightZeroSeesElements := by
-~~~
+The conclusion is
+
+$$
+\mathsf{Cn}^{\prime} \thinspace L \thinspace C \thinspace n \leftrightarrow n \le S . \mathsf{card}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Cn_iff_le_card
+    {n : ℕ} :
+    Cn' L C n ↔ n ≤ S.card
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CountingHomomorphisms"]
+    m1["RankPreservation"]
+    m2["Main"]
+    m3["TowerRestriction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Automorphisms.CountingHomomorphisms](../AffineCurves/Automorphisms/CountingHomomorphisms.lean) · [Punctures.RankPreservation](RankPreservation.lean) · [TripodFreeFactor.Main](../PuncturedCurves/TripodFreeFactor/Main.lean) · [AlgebraicCurves.TowerRestriction](../../Birational/AlgebraicCurves/TowerRestriction.lean)
 
 ## Files here
 
@@ -64,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 1 | [Punctures/WeightZeroConsequence](WeightZeroConsequence.lean) → [Part07/Part03](../../Curves/Part01/Part07/Part03.lean) |
 | MetabelianUnipotent | 1 | [Punctures/WeightZeroKernel](WeightZeroKernel.lean) → [Parts/Part01](../MetabelianUnipotent/Parts/Part01.lean) |
 | NumberFieldCase | 1 | [Punctures/PunctureUniqueness](PunctureUniqueness.lean) → [AbsoluteForm/CharacterNormalisedAtPlace](../../NumberFieldCase/AbsoluteForm/CharacterNormalisedAtPlace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

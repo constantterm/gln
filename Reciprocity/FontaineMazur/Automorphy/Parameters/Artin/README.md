@@ -16,17 +16,53 @@ One exit from this directory is [FunctionalEquation](FunctionalEquation.lean), i
 
 [Artin/FunctionalEquation](FunctionalEquation.lean) → [Parameters/Artin](../Artin.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FunctionalEquation.lean](FunctionalEquation.lean#L177) at line 177
+## Statement of `spread_monic`
 
-~~~lean
-theorem exists_parameter {ι : Type} [Fintype ι] [DecidableEq ι] (A : CharactersWithLocalConditions.G →* Matrix ι ι ℂ) (smooth : ∀ᶠ g in 𝓝 1, A g = 1) :
-~~~
+In this directory, [Artin.TotallyRealFields](TotallyRealFields.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TotallyRealFields.lean](TotallyRealFields.lean#L148) at line 148
+- $\lbrace d : \mathbb{N} \rbrace$
 
-~~~lean
-theorem integral_fixedCount_eq {p : Nat.Primes} {𝔓 : PrimeAbove Ω p} {j : ℕ} {t t' : 𝔓.group → ℂ} (cont : Continuous t) (cont' : Continuous t')
-~~~
+- $( c : \mathsf{Fin} \thinspace d \to \mathbb{Q} )$
+
+- $( L : \mathbb{N} )$
+
+The conclusion is
+
+$$
+( \mathsf{spread} \thinspace c \thinspace L ) . \mathsf{Monic} \land ( \mathsf{spread} \thinspace c \thinspace L ) . \mathsf{natDegree} = d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem spread_monic
+    {d : ℕ}
+    (c : Fin d → ℚ)
+    (L : ℕ) :
+    (spread c L).Monic ∧ (spread c L).natDegree = d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Decomposition"]
+    m1["TotallyRealFields"]
+    m2["Basic"]
+    m3["Separation"]
+    m4["Artin"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AtEll.Decomposition](../../../Local/Parameters/AtEll/Decomposition.lean) · [Artin.TotallyRealFields](TotallyRealFields.lean) · [Trace.Basic](../../../Character/Trace/Basic.lean) · [Parameters.Separation](../../../Local/Parameters/Separation.lean) · [Parameters.Artin](../Artin.lean)
 
 ## Files here
 
@@ -55,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Artin.lean | 2 | [Artin/FunctionalEquation](FunctionalEquation.lean) → [Parameters/Artin](../Artin.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,49 @@ One exit from this directory is [ProportionalDensities](ProportionalDensities.le
 
 [Densities/ProportionalDensities](ProportionalDensities.lean) → [Refinement/SubalgebraRounding](../../Fibres/Refinement/SubalgebraRounding.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ProportionalDensities.lean](ProportionalDensities.lean#L102) at line 102
+## Statement of `irreg_le_lossAt`
 
-~~~lean
-theorem HasNorm.like {𝒯} (norm : HasNorm X 𝒯 U ∅ b a) (a0 : 0 < a) (nb : IsConvex b.1) (r0 : 0 < r) (lim : Tendsto ω (𝓝[>] 0) (𝓝 0)) (η0 : 0 ≤ η) {ε : ℝ} (ε0 : 0 < ε) :
-~~~
+In a related module on the import path, [Norm.SmallSection](../Norm/SmallSection.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( a \thinspace b \thinspace s )$
+
+The conclusion is
+
+$$
+\mathsf{Frame} . \mathsf{irreg} \thinspace E \thinspace b \le \mathsf{Frame} . \mathsf{irreg} \thinspace E \thinspace a + \mathsf{lossAt} \thinspace a \thinspace b \thinspace s \thinspace E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem irreg_le_lossAt
+    (a b s) :
+    Frame.irreg E b ≤ Frame.irreg E a + lossAt a b s E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmallSection"]
+    m1["ProportionalDensities"]
+    m2["RoundingPair"]
+    m3["SubalgebraRounding"]
+    m4["DensityBrackets"]
+    m5["Exhaustion"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m5 --> m0
+```
+
+[Norm.SmallSection](../Norm/SmallSection.lean) · [Densities.ProportionalDensities](ProportionalDensities.lean) · [Norm.RoundingPair](../Norm/RoundingPair.lean) · [Refinement.SubalgebraRounding](../../Fibres/Refinement/SubalgebraRounding.lean) · [Rank.DensityBrackets](../../Fibres/Refinement/Rank/DensityBrackets.lean) · [NarrowDenominators.Exhaustion](../../Boundary/NarrowDenominators/Exhaustion.lean)
 
 ## Files here
 
@@ -45,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Fibres | 2 | [Densities/ProportionalDensities](ProportionalDensities.lean) → [Refinement/SubalgebraRounding](../../Fibres/Refinement/SubalgebraRounding.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

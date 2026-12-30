@@ -16,17 +16,56 @@ One exit from this directory is [TranslationInvariance](TranslationInvariance.le
 
 [DeterminantSlices/TranslationInvariance](TranslationInvariance.lean) → [OnePlace/Part01](../../ForcedZeros/OnePlace/Part01.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TranslationInvariance.lean](TranslationInvariance.lean#L21) at line 21
+## Statement of `lnd_zz_eq_self`
 
-~~~lean
-theorem main : St_trans := by
-~~~
+In this directory, [DeterminantSlices.PositiveVolume](PositiveVolume.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PeriodTranslation.lean](PeriodTranslation.lean#L38) at line 38
+- $( \mathsf{hl} : \mathbf{N1} \thinspace k )$
 
-~~~lean
-theorem per_right (hl : IdeleLogNormProperties k) (ho : OmApi k n) (hm : MatApi (Ad k) n) (hm' : MatApi k n) (tr : St_trans) (hr : St_right)
-~~~
+- $( \mathsf{hm} : \mathsf{MatApi} \thinspace ( \mathsf{Ad} \thinspace k ) \thinspace n )$
+
+- $( \mathsf{hn} : 0 \lt n )$
+
+- $( t : \mathbb{R} )$
+
+Here $\mathbf{N1}$ denotes `IdeleLogNormProperties`, $\mathbf{N2}$ denotes `centralRealScalar`.
+
+The conclusion is
+
+$$
+\mathsf{lnd} \thinspace ( \mathbf{N2} \thinspace k \thinspace n \thinspace t ) = t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lnd_zz_eq_self
+    (hl : IdeleLogNormProperties k)
+    (hm : MatApi (Ad k) n)
+    (hn : 0 < n)
+    (t : ℝ) :
+    lnd (centralRealScalar k n t) = t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExponentialIntegral"]
+    m1["PositiveVolume"]
+    m2["ScalarMatrices"]
+    m3["PeriodTranslation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[DeterminantSlices.ExponentialIntegral](ExponentialIntegral.lean) · [DeterminantSlices.PositiveVolume](PositiveVolume.lean) · [TwistsAndConjugates.ScalarMatrices](../../TwistsAndConjugates/ScalarMatrices.lean) · [DeterminantSlices.PeriodTranslation](PeriodTranslation.lean)
 
 ## Files here
 
@@ -59,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanParameters | 1 | [DeterminantSlices/TranslationInvariance](TranslationInvariance.lean) → [InvariantMeasure/ClassTranslation](../../ArchimedeanParameters/InvariantMeasure/ClassTranslation.lean) |
 | ConverseTheoremPreliminaries | 1 | [DeterminantSlices/PeriodTranslation](PeriodTranslation.lean) → [SpectralTheory/RealScalarSlab](../../ConverseTheoremPreliminaries/SpectralTheory/RealScalarSlab.lean) |
 | ForcedZeros | 1 | [DeterminantSlices/TranslationInvariance](TranslationInvariance.lean) → [OnePlace/Part01](../../ForcedZeros/OnePlace/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,75 @@ One exit from this directory is [OrdinaryGenus](OrdinaryGenus.lean), imported by
 
 [CharacteristicTwo/OrdinaryGenus](OrdinaryGenus.lean) → [FrobeniusTwists/GaloisClosure](../../Curves/FrobeniusTwists/GaloisClosure.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OrdinaryGenus.lean](OrdinaryGenus.lean#L10) at line 10
+## Statement of `charTwoOrdinarity_mem`
 
-~~~lean
-theorem funFieldHasGenus_holds : FunFieldHasGenus := by
-~~~
+In this directory, [CharacteristicTwo.Ordinarity](Ordinarity.lean#L73) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Ordinarity.lean](Ordinarity.lean#L96) at line 96
+- $\lbrace k \thinspace L \thinspace A : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem charTwoOrdinarity_of (hF : LayersAreFunFields) (hR : LayerPrimeRootExists) (hS : LayerKummerStep) (hT : SameImageConstantsTransport)
-~~~
+- $[ \mathsf{Field} \thinspace k ]$
+
+- $[ \mathsf{Field} \thinspace L ]$
+
+- $[ \mathsf{Algebra} \thinspace k \thinspace L ]$
+
+- $[ \mathsf{Field} \thinspace A ]$
+
+- $[ \mathsf{Algebra} \thinspace L \thinspace A ]$
+
+- $\lbrace l : \mathbb{N} \rbrace$
+
+- $( H : \mathsf{Subgroup} \thinspace ( \mathbf{N1} \thinspace k \thinspace L \thinspace A \thinspace l ) )$
+
+- $( y : \mathbf{N2} \thinspace k \thinspace L \thinspace A \thinspace l )$
+
+Here $\mathbf{N1}$ denotes `fullTowerGaloisGroup`, $\mathbf{N2}$ denotes `maximalProLExtension`, $\mathbf{N3}$ denotes `fixingSubgroupIn`.
+
+The conclusion is
+
+$$
+y \in \mathsf{fixedLayer} \thinspace ( \mathbf{N3} \thinspace H \thinspace y )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem charTwoOrdinarity_mem
+    {k L A : Type}
+    [Field k]
+    [Field L]
+    [Algebra k L]
+    [Field A]
+    [Algebra L A]
+    {l : ℕ}
+    (H : Subgroup (fullTowerGaloisGroup k L A l))
+    (y : maximalProLExtension k L A l) :
+    y ∈ fixedLayer (fixingSubgroupIn H y)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Reduction"]
+    m1["Ordinarity"]
+    m2["MemLp"]
+    m3["PRank.Main"]
+    m4["OrdinaryGenus"]
+    m5["CharacteristicTwo.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CharacteristicTwo.Reduction](Reduction.lean) · [CharacteristicTwo.Ordinarity](Ordinarity.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [PRank.Main](../../Curves/PRank/Main.lean) · [CharacteristicTwo.OrdinaryGenus](OrdinaryGenus.lean) · [CharacteristicTwo.Main](Main.lean)
 
 ## Files here
 
@@ -73,5 +131,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 2 | [CharacteristicTwo/OrdinaryGenus](OrdinaryGenus.lean) → [FrobeniusTwists/GaloisClosure](../../Curves/FrobeniusTwists/GaloisClosure.lean) |
 | InertiaMatching | 2 | [CharacteristicTwo/LayerFunctionField](LayerFunctionField.lean) → [InertiaMatching/Main](../InertiaMatching/Main.lean) |
 | GeometricReconstruction | 1 | [CharacteristicTwo/Main](Main.lean) → [GeometricReconstruction/Main](../GeometricReconstruction/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

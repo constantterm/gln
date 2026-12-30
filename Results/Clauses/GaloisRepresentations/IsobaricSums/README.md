@@ -16,11 +16,49 @@ One exit from this directory is [Defs](Defs.lean), imported by [LFunctions/Serre
 
 [IsobaricSums/Defs](Defs.lean) → [SerreFactors/Statement](../../LFunctions/SerreFactors/Statement.lean) → … 2 modules … → [Results/Main](../../../Main.lean) → [Results/All](../../../All.lean)
 
-From [Defs.lean](Defs.lean#L14) at line 14
+## Statement of `dual_eq_one`
 
-~~~lean
-structure IsGeometric : Prop where
-~~~
+In a related module on the import path, [AbelianVarieties.DualsAndChangeOfBasis](../../../AllFields/AbelianVarieties/DualsAndChangeOfBasis.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( g : G )$
+
+The conclusion is
+
+$$
+\mathsf{dual} \thinspace T \thinspace g = 1 \leftrightarrow T \thinspace g = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dual_eq_one
+    (g : G) :
+    dual T g = 1 ↔ T g = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PureRepresentations.Defs"]
+    m1["DualsAndChangeOfBasis"]
+    m2["IsobaricSums.Defs"]
+    m3["Frobenius<br/>Semisimplicity.Statement"]
+    m4["LocalGlobal<br/>Compatibility.Statement"]
+    m5["Compatibility.Statement"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m2
+    m4 --> m2
+    m5 --> m2
+```
+
+[PureRepresentations.Defs](../PureRepresentations/Defs.lean) · [AbelianVarieties.DualsAndChangeOfBasis](../../../AllFields/AbelianVarieties/DualsAndChangeOfBasis.lean) · [IsobaricSums.Defs](Defs.lean) · [FrobeniusSemisimplicity.Statement](../../../../Reciprocity/AllWeights/GaloisRepresentations/FrobeniusSemisimplicity/Statement.lean) · [LocalGlobalCompatibility.Statement](../../../../Reciprocity/AllWeights/PadicHodgeTheory/LocalGlobalCompatibility/Statement.lean) · [Compatibility.Statement](../../../../Reciprocity/LocalLanglands/Compatibility/Statement.lean)
 
 ## Files here
 
@@ -49,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFields | 1 | [IsobaricSums/Defs](Defs.lean) → [Covers/Statement](../../../AllFields/Covers/Statement.lean) |
 | EllipticCurves | 1 | [IsobaricSums/Defs](Defs.lean) → [ComplexMultiplication/SemisimplicitySteps](../../EllipticCurves/ComplexMultiplication/SemisimplicitySteps.lean) |
 | PureRepresentations | 1 | [IsobaricSums/Defs](Defs.lean) → [PureRepresentations/Defs](../PureRepresentations/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

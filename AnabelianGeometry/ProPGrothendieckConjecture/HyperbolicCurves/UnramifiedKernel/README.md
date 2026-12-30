@@ -16,11 +16,60 @@ One exit from this directory is [Main](Main.lean), imported by [HyperbolicCurves
 
 [UnramifiedKernel/Main](Main.lean) → [HomTheorem/Statement](../HomTheorem/Statement.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L122) at line 122
+## Statement of `f3_conj`
 
-~~~lean
-theorem f3_of (f1 : F1) (f2 : F2) : F3 := by
-~~~
+In this directory, [UnramifiedKernel.Main](Main.lean#L104) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace q : X . \mathsf{Au} \rbrace$
+
+- $\lbrace S : \mathsf{Set} \thinspace X . \Omega \rbrace$
+
+- $\lbrace s : X . \mathsf{Au} \rbrace$
+
+- $( h : s \in X . \mathbf{N1} \thinspace ( q \thinspace^{\prime \prime} \thinspace S ) )$
+
+Here $\mathbf{N1}$ denotes `PointwiseFixingSubgroup`.
+
+The conclusion is
+
+$$
+q^{-1} \cdot s \cdot q \in X . \mathbf{N1} \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem f3_conj
+    {q : X.Au}
+    {S : Set X.Ω}
+    {s : X.Au}
+    (h : s ∈ X.PointwiseFixingSubgroup (q '' S)) :
+    q⁻¹ * s * q ∈ X.PointwiseFixingSubgroup S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DeepLevelGenus"]
+    m1["UnramifiedKernel.Main"]
+    m2["Places"]
+    m3["Assembly.Main"]
+    m4["Statement"]
+    m5["PolesAtCuspsLemmas"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CurveTowers.DeepLevelGenus](../../SurfaceGroupActions/CurveTowers/DeepLevelGenus.lean) · [UnramifiedKernel.Main](Main.lean) · [KodairaSpencer.Places](../../SurfaceGroupActions/KodairaSpencer/Places.lean) · [Assembly.Main](../../SurfaceGroupActions/PadicSimpson/Assembly/Main.lean) · [HomTheorem.Statement](../HomTheorem/Statement.lean) · [Forms.PolesAtCuspsLemmas](../AffineCurves/Forms/PolesAtCuspsLemmas.lean)
 
 ## Files here
 
@@ -47,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AffineCurves | 2 | [UnramifiedKernel/Main](Main.lean) → [Forms/PolesAtCuspsLemmas](../AffineCurves/Forms/PolesAtCuspsLemmas.lean) |
 | HomTheorem | 1 | [UnramifiedKernel/Main](Main.lean) → [HomTheorem/Statement](../HomTheorem/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

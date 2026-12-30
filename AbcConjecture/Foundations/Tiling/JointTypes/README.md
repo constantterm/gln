@@ -16,17 +16,51 @@ One exit from this directory is [UniformRows](UniformRows.lean), imported by [Fo
 
 [JointTypes/UniformRows](UniformRows.lean) → [Tiling/TileLimitPrimes](../TileLimitPrimes.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UniformRows.lean](UniformRows.lean#L73) at line 73
+## Statement of `exists_log_le`
 
-~~~lean
-theorem exists_deficit [Nonempty ρ] (C : LiouvilleClass) (hs : s.Valid (Local I E)) (K₀ : ℝ) :
-~~~
+In this directory, [JointTypes.TopTypes](TopTypes.lean#L82) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TopTypes.lean](TopTypes.lean#L163) at line 163
+- $( C : \mathbb{R} )$
 
-~~~lean
-theorem IsJointType.isJoint (h : IsJointType s.v τ π) (hn : 0 < n) (h0 : tilePart s I E j n τ ≠ 0) :
-~~~
+- $\lbrace \eta : \mathbb{R} \rbrace$
+
+- $( h \eta : 0 \lt \eta )$
+
+The conclusion is
+
+$$
+\exists n : \mathbb{N} , 0 \lt n \land C \cdot \mathsf{Real} . \mathsf{log} \thinspace ( n + 1 ) \le \eta \cdot n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_log_le
+    (C : ℝ)
+    {η : ℝ}
+    (hη : 0 < η) :
+    ∃ n : ℕ, 0 < n ∧ C * Real.log (n + 1) ≤ η * n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompactnessEntropy"]
+    m1["TopTypes"]
+    m2["TileLimitDefs"]
+    m3["UniformRows"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[JointTypes.CompactnessEntropy](CompactnessEntropy.lean) · [JointTypes.TopTypes](TopTypes.lean) · [Tiling.TileLimitDefs](../TileLimitDefs.lean) · [JointTypes.UniformRows](UniformRows.lean)
 
 ## Files here
 
@@ -54,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TileLimitPrimes.lean | 1 | [JointTypes/UniformRows](UniformRows.lean) → [Tiling/TileLimitPrimes](../TileLimitPrimes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Hartogs](Hartogs.lean), imported by [Multivecto
 
 [Extension/Hartogs](Hartogs.lean) → [Construction/ScalarToMultivector](../Construction/ScalarToMultivector.lean) → … 18 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Hartogs.lean](Hartogs.lean#L163) at line 163
+## Statement of `Agrees.high_iff`
 
-~~~lean
-theorem exists_analytic (hp : p ≠ 2) (full : Blk.Full loc) (alt : ∀ χ δ, Alt (z χ δ))
-~~~
+In this directory, [Extension.CriticalValues](CriticalValues.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OnePlace.lean](OnePlace.lean#L74) at line 74
+- $( h : \mathsf{Agrees} \thinspace \Psi \thinspace \psi )$
 
-~~~lean
-theorem IsSpot.hasVec {P : Spot W.N R K (EndValuedBanachSpace F 𝒱)} {m lam} (h : IsSpot Fr Λ η ω P m lam) (h𝒱 : 𝒱.IsBasic W) (vec : Vec.Vectors F 𝒱)
-~~~
+The conclusion is
+
+$$
+\mathsf{High} \thinspace k \thinspace \Psi \leftrightarrow \mathsf{High} \thinspace k \thinspace \psi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Agrees.high_iff
+    (h : Agrees Ψ ψ) :
+    High k Ψ ↔ High k ψ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Charts"]
+    m1["CriticalValues"]
+    m2["FarTwists"]
+    m3["Analytic"]
+    m4["OnePlace"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Extension.Charts](Charts.lean) · [Extension.CriticalValues](CriticalValues.lean) · [BoundaryVectors.FarTwists](../../BoundaryVectors/FarTwists.lean) · [Boundary.Analytic](../Boundary/Analytic.lean) · [Extension.OnePlace](OnePlace.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Construction | 2 | [Extension/Hartogs](Hartogs.lean) → [Construction/ScalarToMultivector](../Construction/ScalarToMultivector.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

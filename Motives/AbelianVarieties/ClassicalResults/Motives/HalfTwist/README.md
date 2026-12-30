@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/MainThe
 
 [HalfTwist/Main](Main.lean) → [MainTheorems/OfSecondHypotheses](../../Assembly/MainTheorems/OfSecondHypotheses.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L68) at line 68
+## Statement of `openRes_onto`
 
-~~~lean
-theorem halfTwist (hF : MainClauses.AbelianCuspForms.Faltings) : Hodge.HalfTwist 2 :=
-~~~
+In this directory, [HalfTwist.FiniteExtension](FiniteExtension.lean#L106) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RiemannFormExistence.lean](RiemannFormExistence.lean#L93) at line 93
+- $( \sigma : K^{\prime} . \mathsf{fixingSubgroup} )$
 
-~~~lean
-theorem stForm : StForm := by
-~~~
+The conclusion is
+
+$$
+\exists \sigma^{\prime} , \mathsf{openRes} \thinspace \mathsf{iso} \thinspace \sigma^{\prime} = \sigma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem openRes_onto
+    (σ : K'.fixingSubgroup) :
+    ∃ σ', openRes iso σ' = σ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SchemeStatements"]
+    m1["FiniteExtension"]
+    m2["Main"]
+    m3["OfSecondHypotheses"]
+    m4["BettiHomology"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[HalfTwist.SchemeStatements](SchemeStatements.lean) · [HalfTwist.FiniteExtension](FiniteExtension.lean) · [HalfTwist.Main](Main.lean) · [MainTheorems.OfSecondHypotheses](../../Assembly/MainTheorems/OfSecondHypotheses.lean) · [HalfTwist.BettiHomology](BettiHomology.lean)
 
 ## Files here
 
@@ -91,5 +121,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ModuliSpaces | 14 | [HalfTwist/Defs](Defs.lean) → [HermitianDomain/ArithmeticGroupAction](../../ModuliSpaces/HermitianDomain/ArithmeticGroupAction.lean) |
 | AbelianVarieties | 7 | [HalfTwist/RiemannFormExistence](RiemannFormExistence.lean) → [FaltingsTheorems/IsogenyPrincipallyPolarised](../../AbelianVarieties/FaltingsTheorems/IsogenyPrincipallyPolarised.lean) |
 | Assembly | 1 | [HalfTwist/Main](Main.lean) → [MainTheorems/OfSecondHypotheses](../../Assembly/MainTheorems/OfSecondHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

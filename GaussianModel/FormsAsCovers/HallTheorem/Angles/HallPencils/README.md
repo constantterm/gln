@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Angles/ProductOf
 
 [HallPencils/Main](Main.lean) → [ProductOfLines/Main](../ProductOfLines/Main.lean) → … 15 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L81) at line 81
+## Statement of `exists_ordinary`
 
-~~~lean
-theorem Explicit.of_cuts (h : Explicit F g) (h' : Explicit F g') (C : ℝ)
-~~~
+In this directory, [HallPencils.Basic](Basic.lean#L145) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L164) at line 164
+- $( y : \mathsf{Rep} \thinspace \iota )$
 
-~~~lean
-theorem exists_subst (y : Model F ι) (m : ι → κ → ℚ) :
-~~~
+The conclusion is
+
+$$
+\exists z : \mathsf{Model} \thinspace F \thinspace \iota , \forall j \thinspace ( A : \mathsf{Pencil} \thinspace \iota \thinspace ( V \thinspace j ) ) , ( y . \mathsf{size} + 1 ) \cdot z . \mathsf{corank} \thinspace A = y . \mathsf{corank} \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ordinary
+    (y : Rep ι) :
+    ∃ z : Model F ι, ∀ j (A : Pencil ι (V j)), (y.size + 1) * z.corank A = y.corank A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RingActionRanks"]
+    m1["Basic"]
+    m2["RankRings"]
+    m3["UniformApproximate<br/>Homomorphism"]
+    m4["OppositeAction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[HallPencils.RingActionRanks](RingActionRanks.lean) · [HallPencils.Basic](Basic.lean) · [HallTheorem.RankRings](../../RankRings.lean) · [HallPencils.UniformApproximateHomomorphism](UniformApproximateHomomorphism.lean) · [CorankLimits.OppositeAction](../../../../Cohomology/GenericBundles/CorankLimits/OppositeAction.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Cohomology | 4 | [HallPencils/Main](Main.lean) → [CorankLimits/Main](../../../../Cohomology/GenericBundles/CorankLimits/Main.lean) |
 | ProductOfLines | 1 | [HallPencils/Main](Main.lean) → [ProductOfLines/Main](../ProductOfLines/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

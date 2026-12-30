@@ -16,17 +16,47 @@ One exit from this directory is [LocalFields/ValueGroup](LocalFields/ValueGroup.
 
 [LocalFields/ValueGroup](LocalFields/ValueGroup.lean) → [Lemmas/Part03](../LemmasTwo/Part26/Part11/Lemmas/Part03.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [LocalFields/ValueGroup.lean](LocalFields/ValueGroup.lean#L104) at line 104
+## Statement of `cb_monic_and_natDegree`
 
-~~~lean
-theorem l1_holds : L1 := by
-~~~
+In this subtree, [Cubics.RootContinuity](Cubics/RootContinuity.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Families/ProperSubgroupCharacter.lean](Families/ProperSubgroupCharacter.lean#L25) at line 25
+- $( c : F \times F \times F )$
 
-~~~lean
-theorem hallAutomorphismTheorem_holds : HallAutomorphismTheorem := fun p _ P _ _ H g a => by
-~~~
+The conclusion is
+
+$$
+( \mathsf{cb} \thinspace c ) . \mathsf{Monic} \land ( \mathsf{cb} \thinspace c ) . \mathsf{natDegree} = 3
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cb_monic_and_natDegree
+    (c : F × F × F) :
+    (cb c).Monic ∧ (cb c).natDegree = 3
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CubicSteps"]
+    m1["RootContinuity"]
+    m2["CosetEmbeddings"]
+    m3["CurveAction"]
+    m4["CubicMain"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AbsoluteProP.CubicSteps](CubicSteps.lean) · [Cubics.RootContinuity](Cubics/RootContinuity.lean) · [Families.CosetEmbeddings](Families/CosetEmbeddings.lean) · [Families.CurveAction](Families/CurveAction.lean) · [AbsoluteProP.CubicMain](CubicMain.lean)
 
 ## Subdirectories
 
@@ -78,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | IwasawaAlgebraRigidity | 3 | [LocalFields/CrossedHomomorphisms](LocalFields/CrossedHomomorphisms.lean) → [SplitPrime/CharacterOfUnit](../IwasawaAlgebraRigidity/SplitPrime/CharacterOfUnit.lean) |
 | LemmasTwo | 3 | [LocalFields/ValueGroup](LocalFields/ValueGroup.lean) → [Lemmas/Part03](../LemmasTwo/Part26/Part11/Lemmas/Part03.lean) |
 | CurvesOverTowers | 1 | [LocalFields/ValueGroup](LocalFields/ValueGroup.lean) → [AffineCurveAndLocalFields/WildInertia](../CurvesOverTowers/AffineCurveAndLocalFields/WildInertia.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

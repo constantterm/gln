@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [ShtukaGraph/Join
 
 [FibrePowers/Main](Main.lean) → [JointVariety/Main](../ShtukaGraph/JointVariety/Main.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L99) at line 99
+## Statement of `exists_detGL_global`
 
-~~~lean
-theorem exists_model (e : 𝓢.D = d) (pos : 0 < d) (s : Finset (∀ j, (𝓕 j).E)) : ∃ M : 𝓚.Model (𝓚.numbers 𝓢 e), ↑s ⊆ Set.range M.f :=
-~~~
+In this subtree, [JointVariety.GenericCount](JointVariety/GenericCount.lean#L116) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Dimension/Projection.lean](Dimension/Projection.lean#L126) at line 126
+- $( \gamma : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace ( \mathsf{frank} \thinspace n ) ) \thinspace ( \mathsf{Fld} \thinspace n ) )$
 
-~~~lean
-theorem exists_num_eq (pos : 0 < (𝓕 j).d) (sum : (𝓕 j).d + m = d) {T : Fin m → Val (∀ j, (𝓕 j).E) → ℝ} (t : ∀ i, IsPolytope (T i)) :
-~~~
+The conclusion is
+
+$$
+\exists \delta , \mathsf{detGL} \thinspace n \thinspace ( \mathsf{global} \thinspace \gamma ) = \mathsf{ratGL} \thinspace \delta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_detGL_global
+    (γ : GL (Fin (frank n)) (Fld n)) :
+    ∃ δ, detGL n (global γ) = ratGL δ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RankOne"]
+    m1["GenericCount"]
+    m2["Determinant"]
+    m3["GenericLowerBound"]
+    m4["Pair"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Points.RankOne](Points/RankOne.lean) · [JointVariety.GenericCount](JointVariety/GenericCount.lean) · [Canonical.Determinant](Canonical/Determinant.lean) · [Canonical.GenericLowerBound](Canonical/GenericLowerBound.lean) · [JointVariety.Pair](JointVariety/Pair.lean)
 
 ## Subdirectories
 
@@ -82,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Cover | 18 | [Cover/Units](Cover/Units.lean) → [RankOneComparison/EquationAgreement](../Cover/RankOneComparison/EquationAgreement.lean) |
 | ShtukaGraph | 9 | [Dimension/Projection](Dimension/Projection.lean) → [JointVariety/Main](../ShtukaGraph/JointVariety/Main.lean) |
 | Period | 5 | [FibrePowers/Adjoin](Adjoin.lean) → [Divisors/Square](../Period/Divisors/Square.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,64 @@ One exit from this directory is [SeparableFixedElement](SeparableFixedElement.le
 
 [PPartGrowth/SeparableFixedElement](SeparableFixedElement.lean) → [FunctionFieldBaseChange/ConjugateElement](../../GaloisRepresentations/FunctionFieldBaseChange/ConjugateElement.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SeparableFixedElement.lean](SeparableFixedElement.lean#L12) at line 12
+## Statement of `mem_of_isSeparable_of_fixingSubgroup_fixed`
 
-~~~lean
-theorem mem_of_isSeparable_of_fixingSubgroup_fixed {K : Type} [Field K] (F : IntermediateField K (HE.Cl K)) (x : HE.Cl K)
-~~~
+In this directory, [PPartGrowth.SeparableFixedElement](SeparableFixedElement.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statements.lean](Statements.lean#L58) at line 58
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem cFPGrow_of (h1 : ArtinSchreierClassesFiniteTorsion) (h2 : OrderPHeckeCountBound) (hR : UnramifiedClassesInConstExt) : OrderPCharacterPullbackConstExt := by
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $( F : \mathbf{N1} \thinspace K \thinspace ( \mathsf{HE} . \mathsf{Cl} \thinspace K ) )$
+
+- $( x : \mathsf{HE} . \mathsf{Cl} \thinspace K )$
+
+- $( \mathsf{hs} : \mathsf{IsSeparable} \thinspace F \thinspace x )$
+
+- $( \mathsf{hfix} : \forall g \in F . \mathsf{fixingSubgroup} , g \thinspace x = x )$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`.
+
+The conclusion is
+
+$$
+x \in F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_of_isSeparable_of_fixingSubgroup_fixed
+    {K : Type}
+    [Field K]
+    (F : IntermediateField K (HE.Cl K))
+    (x : HE.Cl K)
+    (hs : IsSeparable F x)
+    (hfix : ∀ g ∈ F.fixingSubgroup, g x = x) :
+    x ∈ F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["SeparableFixedElement"]
+    m2["ConstantExtension"]
+    m3["ConstantField"]
+    m4["ConjugateElement"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[TameDescent.Statements](../TameDescent/Statements.lean) · [PPartGrowth.SeparableFixedElement](SeparableFixedElement.lean) · [PPartGrowth.ConstantExtension](ConstantExtension.lean) · [PPartGrowth.ConstantField](ConstantField.lean) · [FunctionFieldBaseChange.ConjugateElement](../../GaloisRepresentations/FunctionFieldBaseChange/ConjugateElement.lean)
 
 ## Files here
 
@@ -69,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 1 | [PPartGrowth/SeparableFixedElement](SeparableFixedElement.lean) → [FunctionFieldBaseChange/ConjugateElement](../../GaloisRepresentations/FunctionFieldBaseChange/ConjugateElement.lean) |
 | PPartDescent | 1 | [PPartGrowth/Statements](Statements.lean) → [PPartDescent/CharacterTransport](../PPartDescent/CharacterTransport.lean) |
 | PicardTorsionBound | 1 | [PPartGrowth/SeparableStatements](SeparableStatements.lean) → [PicardTorsionBound/FromInjectivity](../PicardTorsionBound/FromInjectivity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [LocalConstants/ArtinRestriction](LocalConstants
 
 [LocalConstants/ArtinRestriction](LocalConstants/ArtinRestriction.lean) → [BrauerInduction/InducedHeckeCharacters](../RepresentationTheory/BrauerInduction/InducedHeckeCharacters.lean) → … 9 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [LocalConstants/ArtinRestriction.lean](LocalConstants/ArtinRestriction.lean#L178) at line 178
+## Statement of `hermitianMatrix_zero₄`
 
-~~~lean
-theorem artBdd (hW : ArtinGalois.EL.WDa) : ArtinGalois.WeilDeligneLocalFacts.ArtinFamilyBounded := by
-~~~
+In this subtree, [ZetaIntegralUnfolding.FormContinuity](ZetaIntegralUnfolding/FormContinuity.lean#L13) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FunctionalFamilies/GammaQuotient.lean](FunctionalFamilies/GammaQuotient.lean#L191) at line 191
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem ArtinGalois.LocalConstantReductions.nFunGam_holds : ArtinGalois.LocalConstantReductions.NFunGam := fun hP hLLC =>
-~~~
+The conclusion is
+
+$$
+\mathsf{hm} \thinspace ( 0 : \mathsf{Fin} \thinspace n \to \mathsf{Fin} \thinspace n \to \mathbb{R} ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma hermitianMatrix_zero₄
+    {n : ℕ} :
+    hm (0 : Fin n → Fin n → ℝ) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LatticeSumIntegrable"]
+    m1["FormContinuity"]
+    m2["LatticeSumDecay"]
+    m3["KernelBound"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ZetaIntegralUnfolding.LatticeSumIntegrable](ZetaIntegralUnfolding/LatticeSumIntegrable.lean) · [ZetaIntegralUnfolding.FormContinuity](ZetaIntegralUnfolding/FormContinuity.lean) · [ZetaIntegralUnfolding.LatticeSumDecay](ZetaIntegralUnfolding/LatticeSumDecay.lean) · [ZetaIntegralUnfolding.KernelBound](ZetaIntegralUnfolding/KernelBound.lean)
 
 ## Subdirectories
 
@@ -224,5 +252,3 @@ theorem ArtinGalois.LocalConstantReductions.nFunGam_holds : ArtinGalois.LocalCon
 | Assembly | 70 | [ArtinDedekind/Main](ArtinDedekind/Main.lean) → [InductionBaseChange/Main](../Assembly/InductionBaseChange/Main.lean) |
 | TraceFormula | 46 | [LocalFactors/GammaIsomorphismInvariance](LocalFactors/GammaIsomorphismInvariance.lean) → [InertTestFunctions/RieszRepresentation](../TraceFormula/InertTestFunctions/RieszRepresentation.lean) |
 | GaloisRepresentations | 36 | [LocalConstants/ArtinLocalFactors](LocalConstants/ArtinLocalFactors.lean) → [LocalGlobalCompatibility/Main](../GaloisRepresentations/LocalGlobalCompatibility/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

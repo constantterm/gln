@@ -16,17 +16,52 @@ One exit from this directory is [TowerExistence](TowerExistence.lean), imported 
 
 [SurfaceGroupTowers/TowerExistence](TowerExistence.lean) → [NonsplitCompleteCurves/CrossedProductTower](../../CrossedProductTower.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TowerExistence.lean](TowerExistence.lean#L86) at line 86
+## Statement of `tower_hypotheses_of_points`
 
-~~~lean
-theorem tow_T (h : SurfaceClassHypotheses p) (hT : CofinalClassesFromTowers p) : TowerProperty p := by
-~~~
+In this directory, [SurfaceGroupTowers.TowerFromParts](TowerFromParts.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TowerFromParts.lean](TowerFromParts.lean#L22) at line 22
+- $( h : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem top_C3 (h : SurfaceClassHypotheses p) (hP : SectionGivesBlock p) : TowerFormsPoints.AlgebraicFormsSpan p ∧ TowerFormsPoints.GeneratorsOpenStabiliser p ∧ TowerFormsPoints.HyperplanePointGivesBloc…
-~~~
+- $( \mathsf{hP} : \mathbf{N2} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `SurfaceClassHypotheses`, $\mathbf{N2}$ denotes `SectionGivesBlock`, $\mathbf{N3}$ denotes `TowerFormsPoints`.
+
+The conclusion is
+
+$$
+\mathbf{N3} . \mathsf{In} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tower_hypotheses_of_points
+    (h : SurfaceClassHypotheses p)
+    (hP : SectionGivesBlock p) :
+    TowerFormsPoints.In p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TowerExistence"]
+    m1["TowerFromParts"]
+    m2["SurfaceGroupStatements"]
+    m3["ConjugateTowers"]
+    m4["CrossedProductTower"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SurfaceGroupTowers.TowerExistence](TowerExistence.lean) · [SurfaceGroupTowers.TowerFromParts](TowerFromParts.lean) · [SurfaceGroupTowers.SurfaceGroupStatements](SurfaceGroupStatements.lean) · [CompleteCurveTowers.ConjugateTowers](../CompleteCurveTowers/ConjugateTowers.lean) · [NonsplitCompleteCurves.CrossedProductTower](../../CrossedProductTower.lean)
 
 ## Files here
 
@@ -57,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | CrossedProductTower.lean | 2 | [SurfaceGroupTowers/TowerExistence](TowerExistence.lean) → [NonsplitCompleteCurves/CrossedProductTower](../../CrossedProductTower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

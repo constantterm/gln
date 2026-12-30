@@ -16,17 +16,58 @@ One exit from this directory is [MonomialIndependence](MonomialIndependence.lean
 
 [AdditionalMarkings/MonomialIndependence](MonomialIndependence.lean) → [ConstantFieldExtension/DualBasis](../../Curves/ConstantFieldExtension/DualBasis.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MonomialIndependence.lean](MonomialIndependence.lean#L38) at line 38
+## Statement of `valuation_lt_one_iff_mem_and_inv_notMem₁₂`
 
-~~~lean
-theorem linearIndependent_pow_mul_pow {K F : Type} [Field K] [Field F] [Algebra K F] {x z : F} (hx : Transcendental K x) {e : ℕ}
-~~~
+In this directory, [AdditionalMarkings.ValuesUnderExtension](ValuesUnderExtension.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DegreeUnderExtension.lean](DegreeUnderExtension.lean#L40) at line 40
+- $\lbrace F : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem finrank_adjoin_algebraMap_le_natDegree_minpoly {k k' F1 F : Type} [Field k] [Field k'] [Field F1] [Field F]
-~~~
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $( V : \mathbf{N1} \thinspace F )$
+
+- $( x : F )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+V . \mathsf{valuation} \thinspace x \lt 1 \leftrightarrow x \in V \land ( x \ne 0 \to x^{-1} \notin V )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_lt_one_iff_mem_and_inv_notMem₁₂
+    {F : Type}
+    [Field F]
+    (V : ValuationSubring F)
+    (x : F) :
+    V.valuation x < 1 ↔ x ∈ V ∧ (x ≠ 0 → x⁻¹ ∉ V)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Reduction"]
+    m1["ValuesUnderExtension"]
+    m2["PicardMap"]
+    m3["Genus"]
+    m4["DegreeUnderExtension"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AdditionalMarkings.Reduction](Reduction.lean) · [AdditionalMarkings.ValuesUnderExtension](ValuesUnderExtension.lean) · [PicardTorsion.PicardMap](../../Curves/PicardTorsion/PicardMap.lean) · [ConstantExtension.Genus](../../Curves/ConstantExtension/Genus.lean) · [AdditionalMarkings.DegreeUnderExtension](DegreeUnderExtension.lean)
 
 ## Files here
 
@@ -63,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Curves | 1 | [AdditionalMarkings/MonomialIndependence](MonomialIndependence.lean) → [ConstantFieldExtension/DualBasis](../../Curves/ConstantFieldExtension/DualBasis.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

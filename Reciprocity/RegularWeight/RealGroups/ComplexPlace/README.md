@@ -16,17 +16,57 @@ One exit from this directory is [MatrixCoefficients](MatrixCoefficients.lean), i
 
 [ComplexPlace/MatrixCoefficients](MatrixCoefficients.lean) → [QuasiSplitUnitary/ParabolicSubgroups](../../AutomorphicForms/QuasiSplitUnitary/ParabolicSubgroups.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MatrixCoefficients.lean](MatrixCoefficients.lean#L402) at line 402
+## Statement of `exists_eq_torus_of_unitary_blockTriangular`
 
-~~~lean
-theorem casimir_entry_of_harmonic {x} (hx : x ∈ SmoothInvariantCochains π (wp S s hs hS w)) (d0 : dd π (wp S s hs hS w) x = 0)
-~~~
+In this directory, [ComplexPlace.MatrixCoefficients](MatrixCoefficients.lean#L101) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HarmonicModule.lean](HarmonicModule.lean#L420) at line 420
+- $\lbrace t : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace \mathbb{C} \rbrace$
 
-~~~lean
-theorem archN_holds : GeneralLinearArchimedeanComponent := fun hP hL E _ _ n _ _ l u Pi hw => ArchimedeanComponent.arch hP hL u hw
-~~~
+- $( \mathsf{ht} : t \in \mathbf{N1} \thinspace \mathbb{C} \thinspace ( \mathsf{Fin} \thinspace n ) )$
+
+- $( h : t . \mathsf{val} . \mathbf{N2} \thinspace \mathsf{id} )$
+
+Here $\mathbf{N1}$ denotes `UnitaryMaximalCompact`, $\mathbf{N2}$ denotes `BlockTriangular`.
+
+The conclusion is
+
+$$
+\exists z \thinspace \mathsf{hz} , t = \mathsf{tz} \thinspace z \thinspace \mathsf{hz}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eq_torus_of_unitary_blockTriangular
+    {t : GL (Fin n) ℂ}
+    (ht : t ∈ UnitaryMaximalCompact ℂ (Fin n))
+    (h : t.val.BlockTriangular id) :
+    ∃ z hz, t = tz z hz
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompactInvariance"]
+    m1["MatrixCoefficients"]
+    m2["Statement"]
+    m3["TrivialCoefficients"]
+    m4["HarmonicModule"]
+    m5["ParabolicSubgroups"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[UnitaryCohomology.CompactInvariance](../../../../Functoriality/SmallRank/RealGroups/UnitaryCohomology/CompactInvariance.lean) · [ComplexPlace.MatrixCoefficients](MatrixCoefficients.lean) · [WignerLemma.Statement](../../../../Functoriality/SmallRank/LieTheory/WignerLemma/Statement.lean) · [ComplexGLnCohomology.TrivialCoefficients](../../../../Functoriality/SmallRank/RealGroups/ComplexGLnCohomology/TrivialCoefficients.lean) · [ComplexPlace.HarmonicModule](HarmonicModule.lean) · [QuasiSplitUnitary.ParabolicSubgroups](../../AutomorphicForms/QuasiSplitUnitary/ParabolicSubgroups.lean)
 
 ## Files here
 
@@ -58,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ArtinConjecture | 10 | [ComplexPlace/ExteriorContraction](ExteriorContraction.lean) → [ZetaTower/Step](../../../../ArtinConjecture/GaloisFields/Assembly/ZetaTower/Step.lean) |
 | AutomorphicForms | 8 | [ComplexPlace/MatrixCoefficients](MatrixCoefficients.lean) → [QuasiSplitUnitary/ParabolicSubgroups](../../AutomorphicForms/QuasiSplitUnitary/ParabolicSubgroups.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

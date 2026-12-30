@@ -16,11 +16,49 @@ One exit from this directory is [DegreeOneModuli](DegreeOneModuli.lean), importe
 
 [ChevalleyCongruence/DegreeOneModuli](DegreeOneModuli.lean) → [DegreeShiftingUnramified/Main](../../HeckeAlgebras/DegreeShiftingUnramified/Main.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DegreeOneModuli.lean](DegreeOneModuli.lean#L1811) at line 1811
+## Statement of `nn_lt`
 
-~~~lean
-theorem midU3_of_van (hV : Van) : LocallySymmetricDeRham.MiddleDegreeUnitary3 :=
-~~~
+In this directory, [ChevalleyCongruence.DegreeOneModuli](DegreeOneModuli.lean#L843) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace i \thinspace j : \mathsf{Fin} \thinspace 2 \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{Fin} . \mathsf{natAdd} \thinspace 2 \thinspace j \lt \mathsf{Fin} . \mathsf{natAdd} \thinspace 2 \thinspace i \leftrightarrow j \lt i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nn_lt
+    {i j : Fin 2} :
+    Fin.natAdd 2 j < Fin.natAdd 2 i ↔ j < i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NonvanishingRightOfHalf"]
+    m1["DegreeOneModuli"]
+    m2["FromTwistedTraceFormula"]
+    m3["ReciprocityStatements"]
+    m4["Main"]
+    m5["FromComparisonTheorem"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RankinSelbergData.NonvanishingRightOfHalf](../../LFunctions/RankinSelbergData/NonvanishingRightOfHalf.lean) · [ChevalleyCongruence.DegreeOneModuli](DegreeOneModuli.lean) · [UnitarySpectralSide.FromTwistedTraceFormula](../../TraceFormula/UnitarySpectralSide/FromTwistedTraceFormula.lean) · [ArtinMap.ReciprocityStatements](../ArtinMap/ReciprocityStatements.lean) · [DegreeShiftingUnramified.Main](../../HeckeAlgebras/DegreeShiftingUnramified/Main.lean) · [CMFields.FromComparisonTheorem](../../Assembly/CMFields/FromComparisonTheorem.lean)
 
 ## Files here
 
@@ -50,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 2 | [ChevalleyCongruence/DegreeOneModuli](DegreeOneModuli.lean) → [CMFields/FromComparisonTheorem](../../Assembly/CMFields/FromComparisonTheorem.lean) |
 | HeckeAlgebras | 1 | [ChevalleyCongruence/DegreeOneModuli](DegreeOneModuli.lean) → [DegreeShiftingUnramified/Main](../../HeckeAlgebras/DegreeShiftingUnramified/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

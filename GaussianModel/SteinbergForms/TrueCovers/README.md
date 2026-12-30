@@ -16,17 +16,49 @@ One exit from this directory is [Patching/Main](Patching/Main.lean), imported by
 
 [Patching/Main](Patching/Main.lean) → [RationalField/StronglyIrreducibleParameters](../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/RationalField/StronglyIrreducibleParameters.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Patching/Main.lean](Patching/Main.lean#L158) at line 158
+## Statement of `lattice_congr`
 
-~~~lean
-theorem exists_rational [Integers.Large L] [HasCovers] [NoExceptions] (transfer : Transfer) (world : Equipped L) (abs : IsAbsolute N) (Λ : Labels N ℚ) (three : 3 ≤ n)
-~~~
+In this subtree, [StandardLFunction.TestFunctions](StandardLFunction/TestFunctions.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Theorems.lean](Theorems.lean#L20) at line 20
+- $( h : \forall v \thinspace i \thinspace j , \mathsf{ev} \thinspace v \thinspace ( x \thinspace i \thinspace j ) = \mathsf{ev} \thinspace v \thinspace ( y \thinspace i \thinspace j ) )$
 
-~~~lean
-theorem trueRationalCovers : Statement.TrueRationalCovers := Actual.trueRationalCovers
-~~~
+The conclusion is
+
+$$
+x \in \mathsf{lattice} \thinspace S \thinspace N \leftrightarrow y \in \mathsf{lattice} \thinspace S \thinspace N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lattice_congr
+    (h : ∀ v i j, ev v (x i j) = ev v (y i j)) :
+    x ∈ lattice S N ↔ y ∈ lattice S N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EulerProducts"]
+    m1["TestFunctions"]
+    m2["BasicFunctions"]
+    m3["Gaussians"]
+    m4["Growth"]
+    m5["Entire"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[StandardLFunction.EulerProducts](StandardLFunction/EulerProducts.lean) · [StandardLFunction.TestFunctions](StandardLFunction/TestFunctions.lean) · [Poisson.BasicFunctions](../../RankTwo/Automorphic/Measure/Poisson/BasicFunctions.lean) · [StandardLFunction.Gaussians](../Automorphic/StandardLFunction/Gaussians.lean) · [StandardLFunction.Growth](StandardLFunction/Growth.lean) · [StandardLFunction.Entire](StandardLFunction/Entire.lean)
 
 ## Subdirectories
 
@@ -71,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AutomorphicForms | 4 | [Patching/Main](Patching/Main.lean) → [RationalField/StronglyIrreducibleParameters](../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/RationalField/StronglyIrreducibleParameters.lean) |
 | Definite | 2 | [RamifiedCharacter/HeckeAction](RamifiedCharacter/HeckeAction.lean) → [Forms/StrongForm](../Definite/WangSpecialCase/Forms/StrongForm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

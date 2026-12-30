@@ -16,17 +16,54 @@ One exit from this directory is [BijectivityAndNormBoundKey](BijectivityAndNormB
 
 [RestrictionSections/BijectivityAndNormBoundKey](BijectivityAndNormBoundKey.lean) → [LeafWitness/MinimalHypotheses](../LeafWitness/MinimalHypotheses.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BijectivityAndNormBoundKey.lean](BijectivityAndNormBoundKey.lean#L21) at line 21
+## Statement of `integralPowerSeries_mem_tateAlgebra_levelRadius`
 
-~~~lean
-theorem levelRestrictionNormLower_thm (hp3 : 3 ≤ p) : levelRestrictionNormLower P :=
-~~~
+In this directory, [RestrictionSections.Basic](Basic.lean#L192) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L251) at line 251
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem integralRestrictionSection_ev (hI : levelRestrictionInjective P) (hO : levelRestrictionSurjective P) (n : ℕ) (f : (rankOneBase P).integralPowerSeries) :
-~~~
+- $( f : ( \mathsf{rankOneBase} \thinspace P ) . \mathbf{N1} )$
+
+Here $\mathbf{N1}$ denotes `integralPowerSeries`, $\mathbf{N2}$ denotes `tateAlgebraEqualRadius`.
+
+The conclusion is
+
+$$
+f . 1 \in \mathbf{N2} \thinspace \mathsf{Cp} \thinspace 1 \thinspace ( \mathsf{levelRadius} \thinspace p \thinspace n )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem integralPowerSeries_mem_tateAlgebra_levelRadius
+    (n : ℕ)
+    (f : (rankOneBase P).integralPowerSeries) :
+    f.1 ∈ tateAlgebraEqualRadius Cp 1 (levelRadius p n)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["Restriction<br/>Sections.Basic"]
+    m2["TateAlgebra.Basic"]
+    m3["Derivation"]
+    m4["BijectivityAnd<br/>NormBoundKey"]
+    m5["WitnessFromTaylorMapsKey"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [RestrictionSections.Basic](Basic.lean) · [TateAlgebra.Basic](../../PadicPeriodAnalysis/TateAlgebra/Basic.lean) · [RestrictionIdentities.Derivation](../RestrictionIdentities/Derivation.lean) · [RestrictionSections.BijectivityAndNormBoundKey](BijectivityAndNormBoundKey.lean) · [LeafWitness.WitnessFromTaylorMapsKey](../LeafWitness/WitnessFromTaylorMapsKey.lean)
 
 ## Files here
 
@@ -56,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LeafWitness | 2 | [RestrictionSections/BijectivityAndNormBoundKey](BijectivityAndNormBoundKey.lean) → [LeafWitness/MinimalHypotheses](../LeafWitness/MinimalHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

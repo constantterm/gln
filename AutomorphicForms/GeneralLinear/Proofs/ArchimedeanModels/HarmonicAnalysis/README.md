@@ -16,17 +16,46 @@ One exit from this directory is [ApproximateIdentity/Main](ApproximateIdentity/M
 
 [ApproximateIdentity/Main](ApproximateIdentity/Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ApproximateIdentity/Main.lean](ApproximateIdentity/Main.lean#L6) at line 6
+## Statement of `tsupport_subset_of_eq_zero`
 
-~~~lean
-theorem main : NormalisedApproximateUnits → KernelUniformApproximation := by
-~~~
+In this subtree, [MatrixFourierTransform.SchwartzConjugation](MatrixFourierTransform/SchwartzConjugation.lean#L65) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ApproximateIdentity/Pointwise.lean](ApproximateIdentity/Pointwise.lean#L79) at line 79
+- $\lbrace \Theta \thinspace \Theta^{\prime} : E \to \mathbb{C} \rbrace$
 
-~~~lean
-theorem main : InvariantBumpExists → BumpProductPointwiseApproximation := by
-~~~
+- $( h : \forall x , x \notin \mathsf{tsupport} \thinspace \Theta \to \Theta^{\prime} \thinspace x = 0 )$
+
+The conclusion is
+
+$$
+\mathsf{tsupport} \thinspace \Theta^{\prime} \subseteq \mathsf{tsupport} \thinspace \Theta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tsupport_subset_of_eq_zero
+    {Θ Θ' : E → ℂ}
+    (h : ∀ x, x ∉ tsupport Θ → Θ' x = 0) :
+    tsupport Θ' ⊆ tsupport Θ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SchwartzConjugation"]
+    m1["PartialDerivative"]
+    m2["DeterminantOperator"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[MatrixFourierTransform.SchwartzConjugation](MatrixFourierTransform/SchwartzConjugation.lean) · [MatrixFourierTransform.PartialDerivative](MatrixFourierTransform/PartialDerivative.lean) · [MatrixFourierTransform.DeterminantOperator](MatrixFourierTransform/DeterminantOperator.lean)
 
 ## Subdirectories
 
@@ -56,5 +85,3 @@ theorem main : InvariantBumpExists → BumpProductPointwiseApproximation := by
 | --- | ---: | --- |
 | EveryPlace | 9 | [ApproximateIdentity/Main](ApproximateIdentity/Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | DeterminantOperators | 1 | [MatrixFourierTransform/DeterminantOperator](MatrixFourierTransform/DeterminantOperator.lean) → [DeterminantOperators/Part02](../../DeterminantOperators/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

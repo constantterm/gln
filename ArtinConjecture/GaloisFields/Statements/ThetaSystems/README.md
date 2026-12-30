@@ -16,17 +16,52 @@ One exit from this directory is [FiniteCentralCharacter](FiniteCentralCharacter.
 
 [ThetaSystems/FiniteCentralCharacter](FiniteCentralCharacter.lean) → [RankinSelberg/CentralCharacter](../../../SolubleLayers/AutomorphicForms/RankinSelberg/CentralCharacter.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteCentralCharacter.lean](FiniteCentralCharacter.lean#L5) at line 5
+## Statement of `le_one_iff_log`
 
-~~~lean
-def FiniteCentralCharacterProperty : Prop := ∀ (k : DworkFamily.St.Fld) [NumberField k] [NumberField.IsCMField k] (c : RamanujanSelberg.Ad k ≃+* RamanujanSelberg.Ad k) (f : RamanujanSelberg.Form k), Art…
-~~~
+In a related module on the import path, [ThetaConvergence.ClassGroupRepresentatives](../../AutomorphicForms/ThetaConvergence/ClassGroupRepresentatives.lean#L105) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StandardConjugation.lean](StandardConjugation.lean#L4) at line 4
+- $\lbrace y : \mathsf{WithZero} \thinspace ( \mathsf{Multiplicative} \thinspace \mathbb{Z} ) \rbrace$
 
-~~~lean
-def ConjStd : Prop := ∀ (k : DworkFamily.St.Fld) [NumberField k] [NumberField.IsCMField k] (c : RamanujanSelberg.Ad k ≃+* RamanujanSelberg.Ad k), ArtinGalois.AutomorphicAnalyticInputs.IsConj c →
-~~~
+- $( \mathsf{hy} : y \ne 0 )$
+
+The conclusion is
+
+$$
+y \le 1 \leftrightarrow \mathsf{WithZero} . \mathsf{log} \thinspace y \le 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_one_iff_log
+    {y : WithZero (Multiplicative ℤ)}
+    (hy : y ≠ 0) :
+    y ≤ 1 ↔ WithZero.log y ≤ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ArchimedeanRegularity"]
+    m1["ClassGroup<br/>Representatives"]
+    m2["StandardConjugation"]
+    m3["UniformThetaBounds"]
+    m4["LocalConstancy"]
+    m5["CommonDenominator"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[ThetaSystems.ArchimedeanRegularity](ArchimedeanRegularity.lean) · [ThetaConvergence.ClassGroupRepresentatives](../../AutomorphicForms/ThetaConvergence/ClassGroupRepresentatives.lean) · [ThetaSystems.StandardConjugation](StandardConjugation.lean) · [ThetaSystems.UniformThetaBounds](UniformThetaBounds.lean) · [ThetaConvergence.LocalConstancy](../../AutomorphicForms/ThetaConvergence/LocalConstancy.lean) · [ThetaConvergence.CommonDenominator](../../AutomorphicForms/ThetaConvergence/CommonDenominator.lean)
 
 ## Files here
 
@@ -70,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 6 | [ThetaSystems/FiniteCentralCharacter](FiniteCentralCharacter.lean) → [RankinSelberg/CentralCharacter](../../../SolubleLayers/AutomorphicForms/RankinSelberg/CentralCharacter.lean) |
 | SpectralMembers | 5 | [ThetaSystems/EllipticParameterShape](EllipticParameterShape.lean) → [SpectralMembers/PeriodImpliesMember](../SpectralMembers/PeriodImpliesMember.lean) |
 | TestFunctions | 5 | [ThetaSystems/StandardConjugation](StandardConjugation.lean) → [TestFunctions/SystemPieces](../TestFunctions/SystemPieces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

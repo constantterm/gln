@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [Analysis/LinearF
 
 [TrivialZeros/Main](Main.lean) → [LinearForm/Zeros](../LinearForm/Zeros.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L192) at line 192
+## Statement of `tt_zero`
 
-~~~lean
-theorem eig_companion (ho : P.o = false) (h0 : algebraMap (NormalClosureIntegers K)[X] B .X = 0) (hϖ : IsUnif ϖ q) (hn : n ≠ 0)
-~~~
+In this directory, [TrivialZeros.Coordinates](Coordinates.lean#L59) gives the following theorem. Section variables and instances remain in scope.
 
-From [HeckeMonoid.lean](HeckeMonoid.lean#L82) at line 82
+The conclusion is
 
-~~~lean
-theorem tt_dilate {𝔈 : Curve p} (F : Model 𝔈 K) {V : Type} [NormedAddCommGroup V] [NormedSpace ℂ_[p] V] [CompleteSpace V] [IsUltrametricDist V] {f : GL (Fin N) K → V} {s h c}
-~~~
+$$
+\mathsf{tt} \thinspace F \thinspace s \thinspace ( 0 : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace K \to V ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tt_zero :
+    tt F s (0 : GL (Fin N) K → V) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OrthonormalBases"]
+    m1["Coordinates"]
+    m2["Evaluation"]
+    m3["Basic"]
+    m4["Hecke"]
+    m5["Measures"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TrivialZeros.OrthonormalBases](OrthonormalBases.lean) · [TrivialZeros.Coordinates](Coordinates.lean) · [BoundaryRing.Evaluation](../../../../SolubleLayers/LinearMethod/BoundaryRing/Evaluation.lean) · [WeightCharacter.Basic](../WeightCharacter/Basic.lean) · [TrivialZeros.Hecke](Hecke.lean) · [TrivialZeros.Measures](Measures.lean)
 
 ## Files here
 
@@ -62,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LinearForm | 1 | [TrivialZeros/Main](Main.lean) → [LinearForm/Zeros](../LinearForm/Zeros.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

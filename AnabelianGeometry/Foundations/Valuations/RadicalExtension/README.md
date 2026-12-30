@@ -16,17 +16,54 @@ One exit from this directory is [UniquePlace](UniquePlace.lean), imported by [Va
 
 [RadicalExtension/UniquePlace](UniquePlace.lean) → [TameGenerator/FromConjugacy](../TameGenerator/FromConjugacy.lean) → … 20 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UniquePlace.lean](UniquePlace.lean#L9) at line 9
+## Statement of `div_mem_and_div_mem_iff_valuation_eq`
 
-~~~lean
-theorem placeUniqueOverRadicalField_holds : PlaceUniqueOverRadicalField p ka E A := by
-~~~
+In this directory, [RadicalExtension.SumMembership](SumMembership.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DirectedUnion.lean](DirectedUnion.lean#L8) at line 8
+- $( V : \mathbf{N1} \thinspace A )$
 
-~~~lean
-theorem exists_root_mem_adjoin_of_mem_radicalField {p : ℕ} (hp : p.Prime) [IsAlgClosed A] (F : IntermediateField E A)
-~~~
+- $\lbrace a \thinspace b : A \rbrace$
+
+- $( \mathsf{ha} : a \ne 0 )$
+
+- $( \mathsf{hb} : b \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+( a / b \in V \land b / a \in V ) \leftrightarrow V . \mathsf{valuation} \thinspace a = V . \mathsf{valuation} \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem div_mem_and_div_mem_iff_valuation_eq
+    (V : ValuationSubring A)
+    {a b : A}
+    (ha : a ≠ 0)
+    (hb : b ≠ 0) :
+    (a / b ∈ V ∧ b / a ∈ V) ↔ V.valuation a = V.valuation b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SumMembership"]
+    m1["DistinctValuations"]
+    m2["SimpleRadical"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[RadicalExtension.SumMembership](SumMembership.lean) · [RadicalExtension.DistinctValuations](DistinctValuations.lean) · [RadicalExtension.SimpleRadical](SimpleRadical.lean)
 
 ## Files here
 
@@ -57,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TameGenerator | 1 | [RadicalExtension/UniquePlace](UniquePlace.lean) → [TameGenerator/FromConjugacy](../TameGenerator/FromConjugacy.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

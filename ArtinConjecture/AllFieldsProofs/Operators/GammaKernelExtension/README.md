@@ -16,17 +16,48 @@ One exit from this directory is [Extension](Extension.lean), imported by [Operat
 
 [GammaKernelExtension/Extension](Extension.lean) → [GammaKernelAssembly/Main](../GammaKernelAssembly/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Extension.lean](Extension.lean#L15) at line 15
+## Statement of `mem_cLat`
 
-~~~lean
-theorem nodeExt : ArtinAllFieldsProofs.GammaKernelAssembly.NodeExt := by
-~~~
+In this directory, [GammaKernelExtension.IntegralMatrixLattice](IntegralMatrixLattice.lean#L100) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConstantTermCount.lean](ConstantTermCount.lean#L115) at line 115
+- $\lbrace M : \iota \to \mathsf{AddSubgroup} \thinspace k \rbrace$
 
-~~~lean
-theorem ratTerm_eq {L : IntermediateField ℚ ArtinSoluble.Qb} [NumberField L] {a b p : ℕ} [Fact p.Prime] {n : ℕ} (hn : ¬ p ∣ n)
-~~~
+- $\lbrace x : V \rbrace$
+
+The conclusion is
+
+$$
+x \in \mathsf{cLat} \thinspace e \thinspace M \leftrightarrow \forall i , e . \mathsf{repr} \thinspace x \thinspace i \in M \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_cLat
+    {M : ι → AddSubgroup k}
+    {x : V} :
+    x ∈ cLat e M ↔ ∀ i, e.repr x i ∈ M i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProductFunctions"]
+    m1["IntegralMatrixLattice"]
+    m2["LatticeIndicatorProduct"]
+    m3["ConstantTermCount"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[GammaKernel.ProductFunctions](../GammaKernel/ProductFunctions.lean) · [GammaKernelExtension.IntegralMatrixLattice](IntegralMatrixLattice.lean) · [GammaKernelExtension.LatticeIndicatorProduct](LatticeIndicatorProduct.lean) · [GammaKernelExtension.ConstantTermCount](ConstantTermCount.lean)
 
 ## Files here
 
@@ -56,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GammaKernelAssembly | 1 | [GammaKernelExtension/Extension](Extension.lean) → [GammaKernelAssembly/Main](../GammaKernelAssembly/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

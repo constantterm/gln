@@ -16,17 +16,61 @@ One exit from this directory is [CanonicalClassFixed](CanonicalClassFixed.lean),
 
 [AutomorphismsTrivialOnTorsion/CanonicalClassFixed](CanonicalClassFixed.lean) → [TowerRigidity/Main](../../FundamentalGroups/TowerRigidity/Main.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CanonicalClassFixed.lean](CanonicalClassFixed.lean#L13) at line 13
+## Statement of `picZeroRepresentative_deg`
 
-~~~lean
-theorem genRigOneF1 : AutPreservesCanonicalClass := by
-~~~
+In this directory, [AutomorphismsTrivialOnTorsion.InfiniteTorsionClasses](InfiniteTorsionClasses.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteOrder.lean](FiniteOrder.lean#L16) at line 16
+- $\lbrace K \thinspace F : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem genRigOneF2 : AutFiniteOrderOfCanonicalClass := by
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $[ \mathsf{Algebra} \thinspace K \thinspace F ]$
+
+- $( y : \mathsf{PicardZero} \thinspace K \thinspace F )$
+
+Here $\mathbf{N1}$ denotes `picZeroRepresentative`.
+
+The conclusion is
+
+$$
+\mathsf{HDiv} . \mathsf{deg} \thinspace ( \mathbf{N1} \thinspace y ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem picZeroRepresentative_deg
+    {K F : Type}
+    [Field K]
+    [Field F]
+    [Algebra K F]
+    (y : PicardZero K F) :
+    HDiv.deg (picZeroRepresentative y) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Reduction"]
+    m1["InfiniteTorsionClasses"]
+    m2["FiniteOrder"]
+    m3["Main"]
+    m4["CanonicalClassFixed"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[AutomorphismsTrivialOnTorsion.Reduction](Reduction.lean) · [AutomorphismsTrivialOnTorsion.InfiniteTorsionClasses](InfiniteTorsionClasses.lean) · [AutomorphismsTrivialOnTorsion.FiniteOrder](FiniteOrder.lean) · [TowerRigidity.Main](../../FundamentalGroups/TowerRigidity/Main.lean) · [AutomorphismsTrivialOnTorsion.CanonicalClassFixed](CanonicalClassFixed.lean)
 
 ## Files here
 
@@ -63,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FundamentalGroups | 3 | [AutomorphismsTrivialOnTorsion/CanonicalClassFixed](CanonicalClassFixed.lean) → [TowerRigidity/Main](../../FundamentalGroups/TowerRigidity/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

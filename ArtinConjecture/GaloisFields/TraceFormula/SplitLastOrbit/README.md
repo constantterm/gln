@@ -16,17 +16,54 @@ One exit from this directory is [Iteration](Iteration.lean), imported by [Automo
 
 [SplitLastOrbit/Iteration](Iteration.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Iteration.lean](Iteration.lean#L219) at line 219
+## Statement of `val_unitriangularUnit`
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.xS1iter2_holds : ArtinGalois.EllipticWhittakerLocal.SplitIterationOfFactoredSteps := by
-~~~
+In this directory, [SplitLastOrbit.UnipotentUnfolding](UnipotentUnfolding.lean#L122) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ZetaComparison.lean](ZetaComparison.lean#L82) at line 82
+- $\lbrace r : \mathbb{N} \rbrace$
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.splitUnfoldingQuadraticGrowthOfParts_holds : ArtinGalois.EllipticWhittakerLocal.SplitUnfoldingQuadraticGrowthOfParts := by
-~~~
+- $( b : \mathsf{QL} . \mathsf{Tri} \thinspace r \to Q . x . K )$
+
+Here $\mathbf{N1}$ denotes `unitriangularUnit`.
+
+The conclusion is
+
+$$
+( \mathbf{N1} \thinspace Q \thinspace b ) . \mathsf{val} = Q . \mathsf{uT} \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem val_unitriangularUnit
+    {r : ℕ}
+    (b : QL.Tri r → Q.x.K) :
+    (unitriangularUnit Q b).val = Q.uT b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TestFunctionAverage"]
+    m1["UnipotentUnfolding"]
+    m2["LatticeLimit"]
+    m3["Section"]
+    m4["ZetaComparison"]
+    m5["SliceSum"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RankinSelbergSmoothing.TestFunctionAverage](../../LFunctions/RankinSelbergSmoothing/TestFunctionAverage.lean) · [SplitLastOrbit.UnipotentUnfolding](UnipotentUnfolding.lean) · [OrbitalIntegralUnfolding.LatticeLimit](../../PadicGroups/OrbitalIntegralUnfolding/LatticeLimit.lean) · [SplitOrbitalIntegrals.Section](../SplitOrbitalIntegrals/Section.lean) · [SplitLastOrbit.ZetaComparison](ZetaComparison.lean) · [SplitUnfolding.SliceSum](../SplitUnfolding/SliceSum.lean)
 
 ## Files here
 
@@ -57,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SolubleLayers | 2 | [SplitLastOrbit/Iteration](Iteration.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) |
 | SplitUnfolding | 1 | [SplitLastOrbit/UnipotentUnfolding](UnipotentUnfolding.lean) → [SplitUnfolding/SliceSum](../SplitUnfolding/SliceSum.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

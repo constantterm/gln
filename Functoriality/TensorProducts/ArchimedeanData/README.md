@@ -16,17 +16,53 @@ One exit from this directory is [Complex](Complex.lean), imported by [TensorProd
 
 [ArchimedeanData/Complex](Complex.lean) → [GlobalIntegral/Reduction](../GlobalIntegral/Reduction.lean) → … 10 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Complex.lean](Complex.lean#L98) at line 98
+## Statement of `inv_realCharacter`
 
-~~~lean
-theorem complexLocalData_holds : ComplexBlockData := by
-~~~
+In this directory, [ArchimedeanData.RealCharacterFactors](RealCharacterFactors.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Real.lean](Real.lean#L203) at line 203
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem realLocalData_holds : RealBlockData := by
-~~~
+- $( u : \mathbb{C} )$
+
+- $( x : \mathbb{R} )$
+
+The conclusion is
+
+$$
+( \mathsf{chR} \thinspace n \thinspace u \thinspace x )^{-1} = \mathsf{chR} \thinspace n \thinspace ( - u ) \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inv_realCharacter
+    (n : ℕ)
+    (u : ℂ)
+    (x : ℝ) :
+    (chR n u x)⁻¹ = chR n (-u) x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GammaBounds"]
+    m1["RealCharacterFactors"]
+    m2["Telescoping"]
+    m3["Statement"]
+    m4["RealBlocks"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[VerticalStrips.GammaBounds](../../SmallRank/Analysis/VerticalStrips/GammaBounds.lean) · [ArchimedeanData.RealCharacterFactors](RealCharacterFactors.lean) · [GammaFactors.Telescoping](../../SmallRank/LFunctions/GammaFactors/Telescoping.lean) · [CyclicBaseChange.Statement](../../SmallRank/AutomorphicForms/CyclicBaseChange/Statement.lean) · [ArchimedeanData.RealBlocks](RealBlocks.lean)
 
 ## Files here
 
@@ -56,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GlobalIntegral | 2 | [ArchimedeanData/Complex](Complex.lean) → [GlobalIntegral/Reduction](../GlobalIntegral/Reduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

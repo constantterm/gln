@@ -16,17 +16,48 @@ One exit from this directory is [FinitePlace](FinitePlace.lean), imported by [Ge
 
 [HarishChandraFunction/FinitePlace](FinitePlace.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FinitePlace.lean](FinitePlace.lean#L10) at line 10
+## Statement of `dec`
 
-~~~lean
-theorem main : ReductionTheory.St_mat → GodementJacquet.St_nu → GodementJacquet.AdicCompletionProperMeasure → GodementJacquet.St_lcF2 → GodementJacquet.St_lc2 → GodementJacquet.St_lin → ConverseTheoremP…
-~~~
+In this directory, [HarishChandraFunction.TorusBound](TorusBound.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Existence.lean](Existence.lean#L103) at line 103
+- $( L : \mathsf{LF} \thinspace \mu \thinspace d \thinspace \mathsf{Kp} )$
 
-~~~lean
-theorem xi (hmat : ReductionTheory.St_mat) (hnu : St_nu) (L : LF μ d Kp) (m : ℕ) : ∃ Ξ : GL (Fin (m + 1)) K → ℝ, HarishChandraFunctionProperties d Ξ := by
-~~~
+- $( g : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace K )$
+
+The conclusion is
+
+$$
+\exists y \thinspace t \thinspace \kappa , \mathsf{Uni} \thinspace y \land \kappa \in \mathsf{Kp} \thinspace n \land g = y \cdot \mathsf{dg} \thinspace t \cdot \kappa
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dec
+    (L : LF μ d Kp)
+    (g : GL (Fin n) K) :
+    ∃ y t κ, Uni y ∧ κ ∈ Kp n ∧ g = y * dg t * κ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InterpolationInequality"]
+    m1["TorusBound"]
+    m2["CompactGroupIntegral"]
+    m3["Majorization"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[HarishChandraFunction.InterpolationInequality](InterpolationInequality.lean) · [HarishChandraFunction.TorusBound](TorusBound.lean) · [HarishChandraFunction.CompactGroupIntegral](CompactGroupIntegral.lean) · [HarishChandraFunction.Majorization](Majorization.lean)
 
 ## Files here
 
@@ -70,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryPlace | 1 | [HarishChandraFunction/FinitePlace](FinitePlace.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) |
 | FiniteTemperedness | 1 | [HarishChandraFunction/CartanSizeBound](CartanSizeBound.lean) → [Coefficients/SmallCongruenceSubgroups](../FiniteTemperedness/Coefficients/SmallCongruenceSubgroups.lean) |
 | TemperedSphericalParameters | 1 | [HarishChandraFunction/RealPlace](RealPlace.lean) → [Integrability/DeterminantShell](../TemperedSphericalParameters/Integrability/DeterminantShell.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

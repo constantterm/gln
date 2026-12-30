@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [ConstantClasses/
 
 [LineRestriction/Main](Main.lean) → [Nonpersistence/NoPersistentClass](../Nonpersistence/NoPersistentClass.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `valueAtOrigin_bracket_atEveryPrime`
 
-~~~lean
-theorem lineBounds_of_almostOrthonormalBasis_atEveryPrime (p : ℕ) [Fact p.Prime] : Gfx_Cut → TateAlgebraModuleAlmostOrthonormalBasisLattice → Line_Cut_atEveryPrime p := by
-~~~
+In this directory, [LineRestriction.CycleValueAtOrigin](CycleValueAtOrigin.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DivisibleCombination.lean](DivisibleCombination.lean#L17) at line 17
+- $( D : \mathsf{PBAtEveryPrime} \thinspace p \thinspace h )$
 
-~~~lean
-theorem combination_low_coeff_eq_sum_components_atEveryPrime (D : PBAtEveryPrime p h) {n : ℕ} {Ξ : Finset (Fin h → ℤ_[p])}
-~~~
+- $( a : \mathsf{Fin} \thinspace h \to \mathbb{Z} \mathbf{N1} [ p ] )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\mathsf{valueAtOrigin} \thinspace ( D . \mathsf{br} \thinspace a ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valueAtOrigin_bracket_atEveryPrime
+    (D : PBAtEveryPrime p h)
+    (a : Fin h → ℤ_[p]) :
+    valueAtOrigin (D.br a) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GroupLikeElements"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>ConstantClasses.LineRestriction.CycleValueAtOrigin"]
+    m2["Representatives"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>ConstantClasses.LineRestriction.CycleValueAtOrigin"]
+    m4["LowCoefficients"]
+    m5["QuadraticMoments"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LevelRings.GroupLikeElements](../LevelRings/GroupLikeElements.lean) · [LineRestriction.CycleValueAtOrigin](CycleValueAtOrigin.lean) · [LevelRings.Representatives](../LevelRings/Representatives.lean) · [LineRestriction.CycleValueAtOrigin](../../../../AbsoluteGrothendieckConjecture/ConstantClasses/LineRestriction/CycleValueAtOrigin.lean) · [LineRestriction.LowCoefficients](LowCoefficients.lean) · [OriginBounds.QuadraticMoments](../../CompleteCurvesLocalTheorem/LagrangianKernel/OriginBounds/QuadraticMoments.lean)
 
 ## Files here
 
@@ -58,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CompleteCurvesLocalTheorem | 2 | [LineRestriction/DivisibleCombination](DivisibleCombination.lean) → [OriginBounds/LineCoefficients](../../CompleteCurvesLocalTheorem/LagrangianKernel/OriginBounds/LineCoefficients.lean) |
 | ClosedSurfaceGroups | 1 | [LineRestriction/CycleValueAtOrigin](CycleValueAtOrigin.lean) → [Line/LowCoefficients](../../ClosedSurfaceGroups/OneCuspVector/Line/LowCoefficients.lean) |
 | Nonpersistence | 1 | [LineRestriction/Main](Main.lean) → [Nonpersistence/NoPersistentClass](../Nonpersistence/NoPersistentClass.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

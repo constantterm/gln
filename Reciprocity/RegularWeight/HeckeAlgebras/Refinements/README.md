@@ -16,17 +16,60 @@ One exit from this directory is [InducedFunctionInclusion](InducedFunctionInclus
 
 [Refinements/InducedFunctionInclusion](InducedFunctionInclusion.lean) → [Reciprocity/ParahoricLifting](../../Assembly/Reciprocity/ParahoricLifting.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InducedFunctionInclusion.lean](InducedFunctionInclusion.lean#L960) at line 960
+## Statement of `pos_iff`
 
-~~~lean
-theorem extendedKernel_biinvariant (hI : 𝔇.IwG.map ι.toMonoidHom = (iwahoriSubgroup L m).prod IwG') (κ : GL (Fin m) K → A)
-~~~
+In this directory, [Refinements.Intertwiner](Intertwiner.lean#L246) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Intertwiner.lean](Intertwiner.lean#L481) at line 481
+- $\lbrace m : \mathbb{N} \rbrace$
 
-~~~lean
-theorem betaEq (hH : W.Hyp δ c₀ hc a ε₀) {ξ : OPt W.𝓔} {B : CompleteNoetherianLocalAlgebra E} {cB : W.PP →+* B.R} {z₀ : OPt B}
-~~~
+- $\lbrace e : \mathsf{Fin} \thinspace m \to \mathbb{N} \rbrace$
+
+- $( \mathsf{he} : \mathsf{Antitone} \thinspace e )$
+
+- $( a : \mathsf{Fin} \thinspace m )$
+
+Here $\mathbf{N1}$ denotes `positiveEntryCount`.
+
+The conclusion is
+
+$$
+0 \lt e \thinspace a \leftrightarrow ( a : \mathbb{N} ) \lt \mathbf{N1} \thinspace e
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pos_iff
+    {m : ℕ}
+    {e : Fin m → ℕ}
+    (he : Antitone e)
+    (a : Fin m) :
+    0 < e a ↔ (a : ℕ) < positiveEntryCount e
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DepthIdeals"]
+    m1["Intertwiner"]
+    m2["KonigLemma"]
+    m3["FullComponents"]
+    m4["WeightStatements"]
+    m5["PrimeUniqueness"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GaloisDeformations.DepthIdeals](../../Families/GaloisDeformations/DepthIdeals.lean) · [Refinements.Intertwiner](Intertwiner.lean) · [Patching.KonigLemma](../../Families/Patching/KonigLemma.lean) · [WeightChange.FullComponents](../../Statements/WeightChange/FullComponents.lean) · [Reciprocity.WeightStatements](../../Assembly/Reciprocity/WeightStatements.lean) · [Patching.PrimeUniqueness](../../Families/Patching/PrimeUniqueness.lean)
 
 ## Files here
 
@@ -67,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 2 | [Refinements/SatakeParametersFromU](SatakeParametersFromU.lean) → [IwahoriCompatibility/ProductGroupAlgebras](../../AutomorphicForms/IwahoriCompatibility/ProductGroupAlgebras.lean) |
 | ParahoricLevel | 2 | [Refinements/InducedFunctionInclusion](InducedFunctionInclusion.lean) → [ParahoricLevel/BlockIdempotentChain](../ParahoricLevel/BlockIdempotentChain.lean) |
 | GaloisRepresentations | 1 | [Refinements/SatakeParametersFromU](SatakeParametersFromU.lean) → [WeightChains/DoubleCosetFields](../../GaloisRepresentations/WeightChains/DoubleCosetFields.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

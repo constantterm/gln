@@ -16,17 +16,49 @@ One exit from this directory is [Line/DiagonalMultiples](Line/DiagonalMultiples.
 
 [Line/DiagonalMultiples](Line/DiagonalMultiples.lean) → [Places/DiagonalIdealPowers](../../../../Arakelov/Places/DiagonalIdealPowers.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Line/DiagonalMultiples.lean](Line/DiagonalMultiples.lean#L168) at line 168
+## Statement of `exists_mem_logs`
 
-~~~lean
-theorem exists_diagonal [Nonempty κ] [Nonempty κ'] {d α β} {T : ℕ} (r : Q.Ratio d α) (r' : Q'.Ratio d β) (c : T * α < Nat.card κ) (c' : T * β < Nat.card κ') :
-~~~
+In this directory, [Matching.UniformTests](UniformTests.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Line/Main.lean](Line/Main.lean#L67) at line 67
+- $( l : a \lt a^{\prime} )$
 
-~~~lean
-theorem isLine [Sheaves L] [Places L] (D : PrimeDivisors L RayPrime) (same : ∀ p, D.div p = W.primes.div p) : IsLine W D where
-~~~
+The conclusion is
+
+$$
+\exists t \in \mathsf{logs} , a \lt t \land t \lt a^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_logs
+    (l : a < a') :
+    ∃ t ∈ logs, a < t ∧ t < a'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Congruences"]
+    m1["UniformTests"]
+    m2["Main"]
+    m3["ConstantMaps"]
+    m4["Liouville"]
+    m5["TermRank"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Matching.Congruences](Congruences.lean) · [Matching.UniformTests](UniformTests.lean) · [Reductions.Main](../../../../Foundations/Motives/Reductions/Main.lean) · [Reductions.ConstantMaps](../../../../Foundations/Motives/Reductions/ConstantMaps.lean) · [Matching.Liouville](Liouville.lean) · [Matching.TermRank](TermRank.lean)
 
 ## Subdirectories
 
@@ -70,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Varieties | 2 | [Line/Main](Line/Main.lean) → [Pascal/Tripods](../../../../Varieties/Pascal/Tripods.lean) |
 | Arakelov | 1 | [Line/DiagonalMultiples](Line/DiagonalMultiples.lean) → [Places/DiagonalIdealPowers](../../../../Arakelov/Places/DiagonalIdealPowers.lean) |
 | ThreePoints.lean | 1 | [Matching/Main](Main.lean) → [PascalLine/ThreePoints](../ThreePoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Derivation](Derivation.lean), imported by [Cons
 
 [Pullback/Derivation](Derivation.lean) → [PlaneSplitting/LeafPullback](../../../ConstantClasses/PlaneSplitting/LeafPullback.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Derivation.lean](Derivation.lean#L58) at line 58
+## Statement of `groupElementSeries_const`
 
-~~~lean
-theorem iwasawaPullbackCp_derivation (hHT : openActionHodgeTateData p d e act c up) (O : openImageBaseOver d e act c up S) (Y : leafFunctionData S L)
-~~~
+In this directory, [Pullback.Equivariance](Equivariance.lean#L75) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CocycleContinuity.lean](CocycleContinuity.lean#L65) at line 65
+- $( a : \mathbf{N1} \thinspace p \thinspace S . h )$
 
-~~~lean
-theorem pulledCocycleContinuous_holds₂ : pulledCocycleContinuous₂ := by
-~~~
+Here $\mathbf{N1}$ denotes `padicRationalSpace`, $\mathbf{N2}$ denotes `groupElementSeries`.
+
+The conclusion is
+
+$$
+\mathsf{constantCoeff} \thinspace ( \mathbf{N2} \thinspace O \thinspace Y \thinspace a ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem groupElementSeries_const
+    (a : padicRationalSpace p S.h) :
+    constantCoeff (groupElementSeries O Y a) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Equivariance"]
+    m2["OpenAction"]
+    m3["ActionCommutes"]
+    m4["Derivation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Pullback.Basic](Basic.lean) · [Pullback.Equivariance](Equivariance.lean) · [OpenGroupSplitting.OpenAction](../../OpenAction.lean) · [LeafPullback.ActionCommutes](../../../SenTheoryFullRank/GaussPoints/LeafPullback/ActionCommutes.lean) · [Pullback.Derivation](Derivation.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly.lean | 3 | [Pullback/CocycleContinuity](CocycleContinuity.lean) → [SenOperator/Assembly](../Assembly.lean) |
 | PullbackJets | 2 | [Pullback/Derivation](Derivation.lean) → [PullbackJets/Main](../PullbackJets/Main.lean) |
 | ConstantClasses | 1 | [Pullback/Derivation](Derivation.lean) → [PlaneSplitting/LeafPullback](../../../ConstantClasses/PlaneSplitting/LeafPullback.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

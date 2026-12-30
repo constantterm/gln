@@ -16,17 +16,51 @@ One exit from this directory is [TwoCuspCharacters](TwoCuspCharacters.lean), imp
 
 [Cocycles/TwoCuspCharacters](TwoCuspCharacters.lean) → [Assembly/Reduction](../Assembly/Reduction.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TwoCuspCharacters.lean](TwoCuspCharacters.lean#L133) at line 133
+## Statement of `apply_eq_zero_of_isLocallyConstant`
 
-~~~lean
-theorem twoCuspCharacters_of_extensionByZero : LogarithmConvergenceBounds₂ → FamilyOperatorExists → LayerCohomologyBasis → AV → ScalarCommutantLevelExists → I0 → I1 → IntegralWeightsOfTraceVanishing := by
-~~~
+In this directory, [Cocycles.LocallyPolynomialDerivation](LocallyPolynomialDerivation.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExtensionByZero.lean](ExtensionByZero.lean#L118) at line 118
+- $\lbrace f \rbrace$
 
-~~~lean
-theorem extensionByZero_of_closedSurfaceFunctions : LogarithmConvergenceBounds₂ → FamilyOperatorExists → LayerCohomologyBasis → StableFunctionSpaceDescent → UniversalCharacterExists₂ → IZ → I0 → I1 := by
-~~~
+Here $\mathbf{N1}$ denotes `locallyPolynomialFunctions`, $\mathbf{N2}$ denotes `IsLocallyConstant`.
+
+The conclusion is
+
+$$
+f \in \mathbf{N1} \thinspace X \to \mathbf{N2} \thinspace f \to T \thinspace f = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem apply_eq_zero_of_isLocallyConstant
+    {f} :
+    f ∈ locallyPolynomialFunctions X → IsLocallyConstant f → T f = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OperatorMatrix"]
+    m1["LocallyPolynomial<br/>Derivation"]
+    m2["Decomposition"]
+    m3["ExtendedHomomorphisms"]
+    m4["Reduction"]
+    m5["PrimitiveLoops"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Cocycles.OperatorMatrix](OperatorMatrix.lean) · [Cocycles.LocallyPolynomialDerivation](LocallyPolynomialDerivation.lean) · [UnipotentFunctions.Decomposition](../../UnipotentFunctions/Decomposition.lean) · [UnipotentFunctions.ExtendedHomomorphisms](../../UnipotentFunctions/ExtendedHomomorphisms.lean) · [Assembly.Reduction](../Assembly/Reduction.lean) · [Cusps.PrimitiveLoops](../../GenusOneOnePuncture/Cusps/PrimitiveLoops.lean)
 
 ## Files here
 
@@ -61,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GenusOneOnePuncture | 5 | [Cocycles/ExtensionByZero](ExtensionByZero.lean) → [Cusps/PrimitiveLoops](../../GenusOneOnePuncture/Cusps/PrimitiveLoops.lean) |
 | Assembly | 4 | [Cocycles/ClosedSurfaceFunctions](ClosedSurfaceFunctions.lean) → [Assembly/Reduction](../Assembly/Reduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

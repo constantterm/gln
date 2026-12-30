@@ -16,17 +16,52 @@ One exit from this directory is [Fibres](Fibres.lean), imported by [GeneralLinea
 
 [PlacesAndEmbeddings/Fibres](Fibres.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Fibres.lean](Fibres.lean#L28) at line 28
+## Statement of `gal_res`
 
-~~~lean
-theorem main : Hk.St_gal → FrobeniusUnramifiedDecompositionGroupCyclic → PlacesAlongEmbeddingTower → PlacesFromEmbeddingsSurjective → St_fix → St_fib := by
-~~~
+In this directory, [PlacesAndEmbeddings.FixedEmbeddings](FixedEmbeddings.lean#L47) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FixedEmbeddings.lean](FixedEmbeddings.lean#L76) at line 76
+- $( \tau : \mathsf{Gal} ( L / E ) )$
 
-~~~lean
-theorem main : Hk.St_gal → FrobeniusUnramifiedDecompositionGroupCyclic → PlacesAlongEmbeddingTower → St_fix := by
-~~~
+- $( P : \mathsf{Pl} \thinspace L )$
+
+Here $\mathbf{N1}$ denotes `restrictScalarsHom`.
+
+The conclusion is
+
+$$
+\mathsf{Hk} . \mathsf{gal} \thinspace ( \mathsf{AlgEquiv} . \mathbf{N1} \thinspace k \thinspace \tau ) \thinspace P = \mathsf{Hk} . \mathsf{gal} \thinspace \tau \thinspace P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma gal_res
+    (τ : Gal(L/E))
+    (P : Pl L) :
+    Hk.gal (AlgEquiv.restrictScalarsHom k τ) P = Hk.gal τ P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["FixedEmbeddings"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m4["Towers"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[PlacesAndEmbeddings.Statement](../../PlacesAndEmbeddings/Statement.lean) · [PlacesAndEmbeddings.FixedEmbeddings](FixedEmbeddings.lean) · [EveryPlace.Assembly](../../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean) · [PlacesAndEmbeddings.Towers](Towers.lean)
 
 ## Files here
 
@@ -56,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 5 | [PlacesAndEmbeddings/Fibres](Fibres.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

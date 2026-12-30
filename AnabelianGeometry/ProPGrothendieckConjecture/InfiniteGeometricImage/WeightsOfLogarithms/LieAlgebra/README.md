@@ -16,17 +16,54 @@ One exit from this directory is [Rational](Rational.lean), imported by [ProPGrot
 
 [LieAlgebra/Rational](Rational.lean) → [InfiniteGeometricImage/Main](../../Main.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Rational.lean](Rational.lean#L41) at line 41
+## Statement of `gm_lm`
 
-~~~lean
-theorem gm_holds : LogsModBracketsAndInner := by
-~~~
+In this directory, [LieAlgebra.Rational](Rational.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Inner.lean](Inner.lean#L110) at line 110
+- $\lbrace e \thinspace A \rbrace$
 
-~~~lean
-theorem in_of (_ : VirtuallySolubleAction.LogarithmsOnPolynomialFunctions) : InnerOverFieldAtAllDepths := in_holds
-~~~
+- $( h : \mathbf{N1} \thinspace \rho \thinspace e \thinspace A )$
+
+Here $\mathbf{N1}$ denotes `isMatrixLogarithm`.
+
+The conclusion is
+
+$$
+\mathsf{lm} \thinspace p \thinspace ( \mathsf{bc} \thinspace ( \rho \thinspace e ) ) = \mathsf{bc} \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gm_lm
+    {e A}
+    (h : isMatrixLogarithm ρ e A) :
+    lm p (bc (ρ e)) = bc A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdjointSubquotient"]
+    m1["Rational"]
+    m2["Conjugation"]
+    m3["Main"]
+    m4["NonemptyWords"]
+    m5["InvariantFormVanishing"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[LieAlgebra.AdjointSubquotient](AdjointSubquotient.lean) · [LieAlgebra.Rational](Rational.lean) · [LieAlgebra.Conjugation](Conjugation.lean) · [InfiniteGeometricImage.Main](../../Main.lean) · [InnerKernel.NonemptyWords](../../AffineAction/Unipotent/InnerKernel/NonemptyWords.lean) · [CyclotomicWeights.InvariantFormVanishing](../../CyclotomicWeights/InvariantFormVanishing.lean)
 
 ## Files here
 
@@ -62,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 2 | [LieAlgebra/Inner](Inner.lean) → [InfiniteGeometricImage/Main](../../Main.lean) |
 | AffineAction | 1 | [LieAlgebra/Rational](Rational.lean) → [InnerKernel/NonemptyWords](../../AffineAction/Unipotent/InnerKernel/NonemptyWords.lean) |
 | CyclotomicWeights | 1 | [LieAlgebra/Rational](Rational.lean) → [CyclotomicWeights/InvariantFormVanishing](../../CyclotomicWeights/InvariantFormVanishing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

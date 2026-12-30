@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [Sheaf/Pigeonhole
 
 [ZeroEstimate/Main](Main.lean) → [Pigeonhole/Rays](../Pigeonhole/Rays.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L94) at line 94
+## Statement of `exists_points`
 
-~~~lean
-theorem exists_sees (s : ℕ) {ε : ℝ} (pos : 0 < ε) : ∃ c : ℕ, ∀ {K F : Type} [OpField K] [OpField F] [Consts K F] (P : Points K F)
-~~~
+In this directory, [ZeroEstimate.GenericPoints](GenericPoints.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FactorEntropy.lean](FactorEntropy.lean#L75) at line 75
+- $\lbrace I : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem exists_steady (T : ℕ → Set F) {L k : ℕ} (pos : 0 < ε) (z : 0 < μ) (long : 8 * (L + 3) < ε * k) (fin : ∀ j ≤ k, (T j).Finite ∧ 1 ∈ T j)
-~~~
+- $\lbrace V : \mathsf{Ultrafilter} \thinspace I \rbrace$
+
+- $\lbrace p : I \to F \to K \rbrace$
+
+- $( h : \mathsf{IsPoints} \thinspace V \thinspace p )$
+
+The conclusion is
+
+$$
+\exists P : \mathsf{Points} \thinspace K \thinspace F , \forall v \thinspace \omega , P . \mathsf{val} \thinspace v \thinspace \omega \in \mathsf{range} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_points
+    {I : Type}
+    {V : Ultrafilter I}
+    {p : I → F → K}
+    (h : IsPoints V p) :
+    ∃ P : Points K F, ∀ v ω, P.val v ω ∈ range p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["GenericPoints"]
+    m2["Main"]
+    m3["Rays"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ZeroEstimate.Defs](Defs.lean) · [ZeroEstimate.GenericPoints](GenericPoints.lean) · [ZeroEstimate.Main](Main.lean) · [Pigeonhole.Rays](../Pigeonhole/Rays.lean)
 
 ## Files here
 
@@ -55,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Pigeonhole | 1 | [ZeroEstimate/Main](Main.lean) → [Pigeonhole/Rays](../Pigeonhole/Rays.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

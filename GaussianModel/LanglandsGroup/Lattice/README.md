@@ -16,17 +16,53 @@ One exit from this directory is [Cover](Cover.lean), imported by [Algebraicity/S
 
 [Lattice/Cover](Cover.lean) → [Surface/TranslationLengths](../../FiniteCovers/Algebraicity/Surface/TranslationLengths.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Cover.lean](Cover.lean#L36) at line 36
+## Statement of `nearIdeal_iff`
 
-~~~lean
-theorem latStep_act (y : ∀ k, Neutral (Y k)) (s : Separate J) (s' : Separate J') (h : ∀ k, DivMap (N.act u) (J k) (J' k)) (a : ℝ) :
-~~~
+In this directory, [Lattice.SheafApproximation](SheafApproximation.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L24) at line 24
+- $\lbrace f : \mathsf{Mat} \thinspace \kappa \thinspace \mathsf{Unit} \rbrace$
 
-~~~lean
-structure NearIdeal (V : L.Div) (ε : ℝ) (f : Mat κ Unit) (B : L.Sub κ) : Prop where
-~~~
+- $( p : 0 \le V )$
+
+- $( b : \mathsf{Bdl} \thinspace B )$
+
+The conclusion is
+
+$$
+\mathsf{NearIdeal} \thinspace V \thinspace \varepsilon \thinspace f \thinspace B \leftrightarrow \mathsf{Near} \thinspace V \thinspace \varepsilon \thinspace ( ( \mathsf{sheaf} \thinspace B ) . \mathsf{map} \thinspace f )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nearIdeal_iff
+    {f : Mat κ Unit}
+    (p : 0 ≤ V)
+    (b : Bdl B) :
+    NearIdeal V ε f B ↔ Near V ε ((sheaf B).map f)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Steps"]
+    m1["SheafApproximation"]
+    m2["Maps"]
+    m3["LatticeSteps"]
+    m4["RegularDivisors"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Lattice.Steps](Steps.lean) · [Lattice.SheafApproximation](SheafApproximation.lean) · [Lattice.Maps](Maps.lean) · [Degrees.LatticeSteps](../../FiniteCovers/Shadows/Degrees/LatticeSteps.lean) · [StageProbes.RegularDivisors](../../FiniteCovers/Shadows/StageProbes/RegularDivisors.lean)
 
 ## Files here
 
@@ -64,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Merit | 3 | [Lattice/Main](Main.lean) → [Merit/EquationTable](../Merit/EquationTable.lean) |
 | SplitPrimes | 2 | [Lattice/Main](Main.lean) → [SplitPrimes/SheetAction](../SplitPrimes/SheetAction.lean) |
 | FormsAsCovers | 1 | [Lattice/Cover](Cover.lean) → [TameField/Main](../../FormsAsCovers/MainTheorem/PiecesTheorem/AlgebraicClosure/TameField/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

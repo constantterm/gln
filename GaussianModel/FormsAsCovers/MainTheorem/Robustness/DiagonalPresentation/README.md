@@ -16,17 +16,48 @@ One exit from this directory is [MixedRelation](MixedRelation.lean), imported by
 
 [DiagonalPresentation/MixedRelation](MixedRelation.lean) → [LatticeQuotients/IntervalSum](../LatticeQuotients/IntervalSum.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [MixedRelation.lean](MixedRelation.lean#L138) at line 138
+## Statement of `move_bare`
 
-~~~lean
-theorem Scheme.Input.Charted.mixes (h : I.Charted G G' w τ 𝓑 δ m S μ C) (s : C.Shared X F) {a ν δ'} {N : ℕ} (le : I.Rel ≤ A.Γ) (ma : a ∈ 𝓑) (high : ∀ t ∈ 𝓓, t + a ≤ τ)
-~~~
+In this directory, [DiagonalPresentation.ShiftInvariance](ShiftInvariance.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JointPresentationBounds.lean](JointPresentationBounds.lean#L218) at line 218
+- $( J )$
 
-~~~lean
-theorem rest_le (i) {B} (thick : A.IsThick G c.Y {0} m B) (ma : a ∈ 𝓑) (mt : t ∈ 𝓓) (p : w ≤ t) (l : t + a ≤ τ) :
-~~~
+- $\lbrace s \rbrace$
+
+The conclusion is
+
+$$
+s \in \mathsf{bare} \thinspace M \to \mathsf{move} \thinspace J \thinspace s \in \mathsf{bare} \thinspace M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem move_bare
+    (J)
+    {s} :
+    s ∈ bare M → move J s ∈ bare M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LongShifts"]
+    m1["ShiftInvariance"]
+    m2["MovingRows"]
+    m3["ScalarsToMatrices"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[DiagonalPresentation.LongShifts](LongShifts.lean) · [DiagonalPresentation.ShiftInvariance](ShiftInvariance.lean) · [Graded.MovingRows](../FormalSheaves/Graded/MovingRows.lean) · [DiagonalPresentation.ScalarsToMatrices](ScalarsToMatrices.lean)
 
 ## Files here
 
@@ -80,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DoubleAveraging | 2 | [DiagonalPresentation/PolynomialApproximateEquationsSample](PolynomialApproximateEquationsSample.lean) → [Stencil/IdealSpanningSample](../DoubleAveraging/Stencil/IdealSpanningSample.lean) |
 | LatticeQuotients | 2 | [DiagonalPresentation/MixedRelation](MixedRelation.lean) → [LatticeQuotients/IntervalSum](../LatticeQuotients/IntervalSum.lean) |
 | FarBound | 1 | [DiagonalPresentation/Defs](Defs.lean) → [TestProducts/CommonDenominator](../../FarBound/Wild/Square/TestProducts/CommonDenominator.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

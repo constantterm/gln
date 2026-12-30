@@ -16,17 +16,46 @@ One exit from this directory is [ContourShift](ContourShift.lean), imported by [
 
 [EntireFunctions/ContourShift](ContourShift.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ContourShift.lean](ContourShift.lean#L43) at line 43
+## Statement of `exT`
 
-~~~lean
-theorem main : GeneralLinearForms.ArchimedeanWhittakerIntegrals.St_sh := by
-~~~
+In this directory, [EntireFunctions.PeriodicExtension](PeriodicExtension.lean#L7) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Limit.lean](Limit.lean#L16) at line 16
+- $( A : \mathsf{Multiset} \thinspace \mathbb{C} )$
 
-~~~lean
-theorem main : PhragmenLindelofStrip₂ → St_lim := by
-~~~
+- $( f : \mathbb{C} \to \mathbb{R} )$
+
+The conclusion is
+
+$$
+\exists T : \mathbb{R} , \forall a \in A , f \thinspace a \le T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma exT
+    (A : Multiset ℂ)
+    (f : ℂ → ℝ) :
+    ∃ T : ℝ, ∀ a ∈ A, f a ≤ T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PeriodicExtension"]
+    m1["ProductDifferentiability"]
+    m2["StripProductBound"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[EntireFunctions.PeriodicExtension](PeriodicExtension.lean) · [EntireFunctions.ProductDifferentiability](ProductDifferentiability.lean) · [EntireFunctions.StripProductBound](StripProductBound.lean)
 
 ## Files here
 
@@ -63,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanRankinSelberg | 1 | [EntireFunctions/AffineSubstitution](AffineSubstitution.lean) → [JacquetIntegrals/MeasurePreservingShear](../../ArchimedeanRankinSelberg/JacquetIntegrals/MeasurePreservingShear.lean) |
 | JacquetFunctionals | 1 | [EntireFunctions/AffineSubstitution](AffineSubstitution.lean) → [BolIdentity/WeylConjugation](../../JacquetFunctionals/BolIdentity/WeylConjugation.lean) |
 | PartialFourier | 1 | [EntireFunctions/AffineSubstitution](AffineSubstitution.lean) → [PartialFourier/TriangularIntegrability](../PartialFourier/TriangularIntegrability.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

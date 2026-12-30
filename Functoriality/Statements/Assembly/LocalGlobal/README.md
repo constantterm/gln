@@ -16,17 +16,49 @@ One exit from this directory is [SymmetricPowerTwists](SymmetricPowerTwists.lean
 
 [LocalGlobal/SymmetricPowerTwists](SymmetricPowerTwists.lean) → [ReciprocityModels/CuspForms](../../../../Results/Clauses/NumberFields/ReciprocityModels/CuspForms.lean) → [ReciprocityModels/Main](../../../../Results/Clauses/NumberFields/ReciprocityModels/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SymmetricPowerTwists.lean](SymmetricPowerTwists.lean#L169) at line 169
+## Statement of `tensor_comm_locOf`
 
-~~~lean
-theorem gN0 : AutomorphicRepComparison.MonodromyZeroOnModel := fun k _ K _ _ σ v n V φ H h => by
-~~~
+In this directory, [LocalGlobal.RegularParameters](RegularParameters.lean#L320) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RegularParameters.lean](RegularParameters.lean#L483) at line 483
+- $( a \thinspace b : \mathsf{IrrF} \thinspace x )$
 
-~~~lean
-theorem checksS (S : AutomorphicRepresentationsGL.SupercuspidalCorrespondenceExists) : Checks := fun a ε r h => ⟨((main_of_supercuspidalCorrespondence S).2 a ε r h).1, ((main_of_supercuspidalCorresponde…
-~~~
+The conclusion is
+
+$$
+( \mathsf{locOf} \thinspace x ) . \mathsf{ten} \thinspace a \thinspace b = ( \mathsf{locOf} \thinspace x ) . \mathsf{ten} \thinspace b \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tensor_comm_locOf
+    (a b : IrrF x) :
+    (locOf x).ten a b = (locOf x).ten b a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SymmetricPowerTwists"]
+    m1["RegularParameters"]
+    m2["WeilDeligneOperations"]
+    m3["Lemmas"]
+    m4["Main"]
+    m5["IwahoriFixedVectors"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalGlobal.SymmetricPowerTwists](SymmetricPowerTwists.lean) · [LocalGlobal.RegularParameters](RegularParameters.lean) · [LocalGlobal.WeilDeligneOperations](WeilDeligneOperations.lean) · [RankOne.Lemmas](../../../SmallRank/AutomorphicForms/RankOne/Lemmas.lean) · [LocalGlobal.Main](Main.lean) · [NonSemisimple.IwahoriFixedVectors](../../../../Results/AllFields/NonSemisimple/IwahoriFixedVectors.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 7 | [LocalGlobal/InductionUniqueness](InductionUniqueness.lean) → [AdjointLift/FrobeniusEigenvalues](../../AutomorphicForms/AdjointLift/FrobeniusEigenvalues.lean) |
 | AdmissibleClasses | 4 | [LocalGlobal/RegularParameters](RegularParameters.lean) → [MainClauses/Statement](../../../AdmissibleClasses/MainClauses/Statement.lean) |
 | AutomorphicRepresentations | 4 | [LocalGlobal/InductionUniqueness](InductionUniqueness.lean) → [AutomorphicRepresentations/CuspidalityCriteria](../AutomorphicRepresentations/CuspidalityCriteria.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

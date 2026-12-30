@@ -16,17 +16,50 @@ One exit from this directory is [ResidueExtensionDegree](ResidueExtensionDegree.
 
 [SpecializationMap/ResidueExtensionDegree](ResidueExtensionDegree.lean) → [ResidueFixedField/GenusPreserved](../../Valuations/ResidueFixedField/GenusPreserved.lean) → … 21 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ResidueExtensionDegree.lean](ResidueExtensionDegree.lean#L41) at line 41
+## Statement of `red_add`
 
-~~~lean
-theorem layer_residue_extension_galois_and_degree_prime_pow : LayerResidueGaloisAndLayerDegree := by
-~~~
+In this directory, [SpecializationMap.ActionOnReductions](ActionOnReductions.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GroupIsoStatements.lean](GroupIsoStatements.lean#L12) at line 12
+- $( W : \mathbf{N1} \thinspace ( \mathsf{twT} \thinspace k_{1} \thinspace L \thinspace A \thinspace l \thinspace ( \mathsf{Set} . \mathsf{range} \thinspace S ) ) )$
 
-~~~lean
-def LayerGaloisReductionIso : Prop :=
-~~~
+- $( a \thinspace b : W )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+\mathsf{grdOneRed} \thinspace W \thinspace ( a + b ) = \mathsf{grdOneRed} \thinspace W \thinspace a + \mathsf{grdOneRed} \thinspace W \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem red_add
+    (W : ValuationSubring (twT k₁ L A l (Set.range S)))
+    (a b : W) :
+    grdOneRed W (a + b) = grdOneRed W a + grdOneRed W b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["ActionOnReductions"]
+    m2["ReducedTowerStatements"]
+    m3["Assembly"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SeparatingFunction.Lemmas](../../Curves/SeparatingFunction/Lemmas.lean) · [SpecializationMap.ActionOnReductions](ActionOnReductions.lean) · [GoodReductionRankOne.ReducedTowerStatements](../../Curves/GoodReductionRankOne/ReducedTowerStatements.lean) · [SpecializationMap.Assembly](Assembly.lean)
 
 ## Files here
 
@@ -73,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 3 | [SpecializationMap/LayerResidueGalois](LayerResidueGalois.lean) → [GoodReductionRankOne/Part04](../../Assembly/GoodReductionRankOne/Part04.lean) |
 | Valuations | 3 | [SpecializationMap/ResidueExtensionDegree](ResidueExtensionDegree.lean) → [ResidueFixedField/GenusPreserved](../../Valuations/ResidueFixedField/GenusPreserved.lean) |
 | AutomorphismLift | 1 | [SpecializationMap/Defs](Defs.lean) → [AutomorphismLift/Main](../AutomorphismLift/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

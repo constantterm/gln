@@ -16,17 +16,45 @@ One exit from this directory is [LevelPointValues](LevelPointValues.lean), impor
 
 [Determinant/LevelPointValues](LevelPointValues.lean) → [Assembly/Main](../Assembly/Main.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LevelPointValues.lean](LevelPointValues.lean#L249) at line 249
+## Statement of `exists_universalCharacter_eq_one_add_X`
 
-~~~lean
-theorem auxiliary_lemma_of (r0 : R0) (ev : SubstitutionsAndPoints) (ob : LayerOrbitStatement) : LL := by
-~~~
+In this directory, [Determinant.Translation](Translation.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConstantTerms.lean](ConstantTerms.lean#L192) at line 192
+- $( i )$
 
-~~~lean
-theorem determinantOfComplex_of (r0 : R0) (ev : SubstitutionsAndPoints) (zv : CocyclesFromValues) (bc : UniversalCharacterBaseChange) (_hs : HS) : DeterminantOfComplex := by
-~~~
+The conclusion is
+
+$$
+\exists x , \Phi . \theta \thinspace x = 1 + X \thinspace i \land L . l \thinspace x = \mathsf{ofAdd} \thinspace ( \mathsf{Pi} . \mathsf{single} \thinspace i \thinspace 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_universalCharacter_eq_one_add_X
+    (i) :
+    ∃ x, Φ.θ x = 1 + X i ∧ L.l x = ofAdd (Pi.single i 1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RelationRow"]
+    m1["Translation"]
+    m2["Main"]
+    m3["Part03"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Cocycles.RelationRow](../Cocycles/RelationRow.lean) · [Determinant.Translation](Translation.lean) · [Assembly.Main](../Assembly/Main.lean) · [MainResults.Part03](../../../LemmasTwo/Part26/Part11/MainResults/Part03.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 4 | [Determinant/ConstantTerms](ConstantTerms.lean) → [Assembly/Main](../Assembly/Main.lean) |
 | Cocycles | 1 | [Determinant/LevelPointValues](LevelPointValues.lean) → [Cocycles/Corestriction](../Cocycles/Corestriction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

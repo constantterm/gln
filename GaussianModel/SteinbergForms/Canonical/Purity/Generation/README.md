@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Canonical/Purity
 
 [Generation/Main](Main.lean) → [Purity/Main](../Main.lean) → … 15 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L165) at line 165
+## Statement of `excess_span_le_gens`
 
-~~~lean
-theorem broad (packs : X.Packs s.div) (values : Values X s) (deep : Deep X s) (arrays : Arrays X s) (powers : Powers X s) : Broad X s := fun k pk ε pε => by
-~~~
+In this directory, [Generation.FrameForms](FrameForms.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Lines.lean](Lines.lean#L86) at line 86
+- $( i : M \le \mathsf{ball} \thinspace 0 )$
 
-~~~lean
-theorem excess_frame_level_sec_le_size (packs : X.Packs s.div) (ℓ : Line X U B (fun _ => u) b τ) (far : Disjoint Y.sites U) (p : 0 < t) (q : 0 ≤ u) (l : τ ≤ t) :
-~~~
+- $( N )$
+
+The conclusion is
+
+$$
+\mathsf{exc} \thinspace ( \mathsf{span} \thinspace M ) \thinspace ( \mathsf{span} \thinspace N ) \le \mathsf{gens} \thinspace M \thinspace N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem excess_span_le_gens
+    (i : M ≤ ball 0)
+    (N) :
+    exc (span M) (span N) ≤ gens M N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ApproximateInclusions"]
+    m1["FrameForms"]
+    m2["ValueLengths"]
+    m3["SpannedFamilies"]
+    m4["Corners"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LimitLinearSeries.ApproximateInclusions](../../../../RankTwo/Heights/LimitLinearSeries/ApproximateInclusions.lean) · [Generation.FrameForms](FrameForms.lean) · [Tube.ValueLengths](../../../../RankTwo/Leaf/Tube/ValueLengths.lean) · [CoveringMap.SpannedFamilies](../../CoveringMap/SpannedFamilies.lean) · [Generation.Corners](Corners.lean)
 
 ## Files here
 
@@ -65,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Cores | 5 | [Generation/IdealTransfer](IdealTransfer.lean) → [Cores/LineBasis](../Cores/LineBasis.lean) |
 | FlatLines | 2 | [Generation/Lines](Lines.lean) → [FlatLines/Lines](../FlatLines/Lines.lean) |
 | Main.lean | 1 | [Generation/Main](Main.lean) → [Purity/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Definite/WangSpe
 
 [Traces/Main](Main.lean) → [WangSpecialCase/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L76) at line 76
+## Statement of `dot_op`
 
-~~~lean
-theorem Turns.finrank_le (Q : Turns U) (t : IsTest U e) (zero : ∫ u, e u = 0) (comm : Q.Commutes e) : Module.finrank ℝ (Q.steinberg e) ≤ Module.finrank ℂ (Q.image e) := by
-~~~
+In this directory, [Traces.TwistedTraceFormula](TwistedTraceFormula.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwistingAutomorphism.lean](TwistingAutomorphism.lean#L119) at line 119
+- $( \varphi \thinspace \psi )$
 
-~~~lean
-theorem turned' (x) : Turned' h x (L.twist'.τ x) := ⟨(L.pick D').1, (congrArg _ (mul_assoc ..)).trans (mul_inv_cancel_left ..), fun i =>
-~~~
+The conclusion is
+
+$$
+\mathsf{dot} \thinspace d \thinspace ( T . \mathsf{op} \thinspace \varphi ) \thinspace ( T . \mathsf{op} \thinspace \psi ) = \mathsf{dot} \thinspace d \thinspace \varphi \thinspace \psi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dot_op
+    (φ ψ) :
+    dot d (T.op φ) (T.op ψ) = dot d φ ψ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PartitionOfUnity"]
+    m1["TwistedTraceFormula"]
+    m2["RegularFunctions"]
+    m3["TwistingAutomorphism"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[OrbitalIntegralsBits.PartitionOfUnity](../../OrbitalIntegralsBits/PartitionOfUnity.lean) · [Traces.TwistedTraceFormula](TwistedTraceFormula.lean) · [Traces.RegularFunctions](../../Traces/RegularFunctions.lean) · [Traces.TwistingAutomorphism](TwistingAutomorphism.lean)
 
 ## Files here
 
@@ -60,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ClassCount | 1 | [Traces/TwistingAutomorphism](TwistingAutomorphism.lean) → [ClassCount/KernelInvariance](../ClassCount/KernelInvariance.lean) |
 | Main.lean | 1 | [Traces/Main](Main.lean) → [WangSpecialCase/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

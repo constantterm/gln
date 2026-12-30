@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [Galois/Main](Main.lean) → [LanglandsGroupIsogeny/ArtinHeckeCharacters](../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/LanglandsGroupIsogeny/ArtinHeckeCharacters.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `Occurs.absolute`
 
-~~~lean
-theorem exists_galois (h : Equipped L) (a : IsAbsolute K) (Λ : Labels K E) (M : Type) [Field M] [NumberField M] [Algebra E M] [IsGalois E M] :
-~~~
+In this directory, [Galois.Transfer](Transfer.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrobeniusElements.lean](FrobeniusElements.lean#L24) at line 24
+- $( h : \mathsf{Occurs} \thinspace \Theta \thinspace P )$
 
-~~~lean
-theorem occurs_of_ground [HasReadings L] (G : RayClassTheory.Ground W) : Occurs G.Θ (IsArtin (E := E) (M := M)) := by
-~~~
+- $( a : \mathsf{IsAbsolute} \thinspace N )$
+
+The conclusion is
+
+$$
+\exists \Lambda : \mathsf{Labels} \thinspace N \thinspace E , \mathsf{Carries} \thinspace \Lambda \thinspace P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Occurs.absolute
+    (h : Occurs Θ P)
+    (a : IsAbsolute N) :
+    ∃ Λ : Labels N E, Carries Λ P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PrimeLabels.Transfer"]
+    m1["Galois.Transfer"]
+    m2["FrobeniusElements"]
+    m3["Main"]
+    m4["Irreducible"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[PrimeLabels.Transfer](../../LanglandsGroup/PrimeLabels/Transfer.lean) · [Galois.Transfer](Transfer.lean) · [Galois.FrobeniusElements](FrobeniusElements.lean) · [Galois.Main](Main.lean) · [Correspondence.Irreducible](../../FormsAsCovers/Correspondence/Irreducible.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AutomorphicForms | 1 | [Galois/Main](Main.lean) → [LanglandsGroupIsogeny/ArtinHeckeCharacters](../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/LanglandsGroupIsogeny/ArtinHeckeCharacters.lean) |
 | RepresentationTheorems.lean | 1 | [Galois/Main](Main.lean) → [Corollaries/RepresentationTheorems](../RepresentationTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

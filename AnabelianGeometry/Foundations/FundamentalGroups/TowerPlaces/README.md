@@ -16,17 +16,60 @@ One exit from this directory is [Statement](Statement.lean), imported by [Fundam
 
 [TowerPlaces/Statement](Statement.lean) → [TowerFrobenius/Iterates](../TowerFrobenius/Iterates.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L198) at line 198
+## Statement of `ptAvgRes_mem`
 
-~~~lean
-structure PtLeaves : Prop where
-~~~
+In this directory, [TowerPlaces.Restriction](Restriction.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ValuationExtension.lean](ValuationExtension.lean#L37) at line 37
+$$
+\lbrace H \thinspace N : \mathsf{Subgroup} \thinspace ( \mathbf{N1}_{2} \thinspace k \thinspace L \thinspace A \thinspace l \thinspace S ) \rbrace
+$$
 
-~~~lean
-theorem ptAvgVal_top {F E : Type} [Field F] [Field E] [Algebra F E] [Algebra.IsAlgebraic F E]
-~~~
+- $( \mathsf{hNH} : N \le H )$
+
+- $( V : \mathsf{layerPlaces} \thinspace N )$
+
+- $( x : \mathbf{N2} \thinspace H )$
+
+Here $\mathbf{N1}$ denotes `towerGaloisGroup`, $\mathbf{N2}$ denotes `towerLayerField`.
+
+The conclusion is
+
+$$
+x \in ( \mathsf{ptAvgRes} \thinspace \mathsf{hNH} \thinspace V ) . 1 \leftrightarrow \mathsf{ptAvgIncl} \thinspace \mathsf{hNH} \thinspace x \in V . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ptAvgRes_mem
+    {H N : Subgroup (towerGaloisGroup₂ k L A l S)}
+    (hNH : N ≤ H)
+    (V : layerPlaces N)
+    (x : towerLayerField H) :
+    x ∈ (ptAvgRes hNH V).1 ↔ ptAvgIncl hNH x ∈ V.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Restriction"]
+    m2["ValuationExtension"]
+    m3["Action"]
+    m4["PairingDefsKey"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TowerPlaces.Statement](Statement.lean) · [TowerPlaces.Restriction](Restriction.lean) · [TowerPlaces.ValuationExtension](ValuationExtension.lean) · [TowerPlaces.Action](Action.lean) · [KummerTransfer.PairingDefsKey](../KummerTransfer/PairingDefsKey.lean)
 
 ## Files here
 
@@ -71,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TowerFrobenius | 5 | [TowerPlaces/Statement](Statement.lean) → [TowerFrobenius/Iterates](../TowerFrobenius/Iterates.lean) |
 | GaloisCohomology | 2 | [TowerPlaces/ValuationExtension](ValuationExtension.lean) → [KummerUnits/DivisorClassFiniteness](../../GaloisCohomology/KummerUnits/DivisorClassFiniteness.lean) |
 | OpenSubgroup | 2 | [TowerPlaces/LayerFunctionField](LayerFunctionField.lean) → [OpenSubgroup/Main](../OpenSubgroup/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

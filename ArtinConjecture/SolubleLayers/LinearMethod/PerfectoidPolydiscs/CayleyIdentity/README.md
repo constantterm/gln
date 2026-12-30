@@ -16,17 +16,48 @@ One exit from this directory is [HighestWeight](HighestWeight.lean), imported by
 
 [CayleyIdentity/HighestWeight](HighestWeight.lean) → [PerfectoidPolydiscs/Capelli](../Capelli.lean) → … 21 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [HighestWeight.lean](HighestWeight.lean#L139) at line 139
+## Statement of `ev_tr`
 
-~~~lean
-theorem smul_op_pderiv_det_ker (i : Fin N × Fin N) (m : ℕ) : (m : K) • op (pderiv i (Matrix.det 𝕏)) (ker K N (m + 1)) = X i * ker K N m := by
-~~~
+In this directory, [CayleyIdentity.Minors](Minors.lean#L172) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Minors.lean](Minors.lean#L192) at line 192
+- $( g \thinspace h \thinspace x : \mathsf{Matrix} \thinspace n \thinspace n \thinspace K )$
 
-~~~lean
-theorem tr_mem_eig {r s : ℕ} {c : K} {P : Pol} (hP : P ∈ eig n r s c) {g h : Matrix n n K} (hg : g.det ≠ 0) (hh : h.det ≠ 0) :
-~~~
+- $( P : \mathsf{Pol} )$
+
+The conclusion is
+
+$$
+\mathsf{ev} \thinspace x \thinspace ( \mathsf{tr} \thinspace g \thinspace h \thinspace P ) = \mathsf{ev} \thinspace ( g \cdot x \cdot h ) \thinspace P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ev_tr
+    (g h x : Matrix n n K)
+    (P : Pol) :
+    ev x (tr g h P) = ev (g * x * h) P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DifferentialOperators"]
+    m1["Minors"]
+    m2["HighestWeight"]
+    m3["Capelli"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[CayleyIdentity.DifferentialOperators](DifferentialOperators.lean) · [CayleyIdentity.Minors](Minors.lean) · [CayleyIdentity.HighestWeight](HighestWeight.lean) · [PerfectoidPolydiscs.Capelli](../Capelli.lean)
 
 ## Files here
 
@@ -54,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Capelli.lean | 1 | [CayleyIdentity/HighestWeight](HighestWeight.lean) → [PerfectoidPolydiscs/Capelli](../Capelli.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

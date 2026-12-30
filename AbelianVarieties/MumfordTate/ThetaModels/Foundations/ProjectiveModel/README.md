@@ -16,17 +16,58 @@ One exit from this directory is [Basic](Basic.lean), imported by [Foundations/Th
 
 [ProjectiveModel/Basic](Basic.lean) → [ThetaFunction/AdditionLaw](../ThetaFunction/AdditionLaw.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L358) at line 358
+## Statement of `homogeneousComponent_mem_coneIdeal`
 
-~~~lean
-theorem embeddedTorus_segre (h : IsAlgebraicTorus e Λ f) :
-~~~
+In this directory, [ProjectiveModel.ClosedField](ClosedField.lean#L143) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Morphism.lean](Morphism.lean#L382) at line 382
+- $[ \mathsf{Infinite} \thinspace \Omega ]$
 
-~~~lean
-theorem exists_hom_of_sections [IsReduced T.left] [IsSeparated X.hom] {ι : Type}
-~~~
+- $\lbrace p : \mathsf{MvPolynomial} \thinspace \iota \thinspace k \rbrace$
+
+- $( h : p \in \mathsf{coneIdeal} \thinspace k \thinspace x )$
+
+- $( n : \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `homogeneousComponent`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace n \thinspace p \in \mathsf{coneIdeal} \thinspace k \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem homogeneousComponent_mem_coneIdeal
+    [Infinite Ω]
+    {p : MvPolynomial ι k}
+    (h : p ∈ coneIdeal k x)
+    (n : ℕ) :
+    homogeneousComponent n p ∈ coneIdeal k x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Regular"]
+    m1["ClosedField"]
+    m2["Spectrum"]
+    m3["Osgood"]
+    m4["ConjugateExistence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ProjectiveModel.Regular](Regular.lean) · [ProjectiveModel.ClosedField](ClosedField.lean) · [ProjectiveModel.Spectrum](Spectrum.lean) · [Holomorphic.Osgood](../Holomorphic/Osgood.lean) · [ThetaFunction.ConjugateExistence](../ThetaFunction/ConjugateExistence.lean)
 
 ## Files here
 
@@ -61,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ThetaFunction | 3 | [ProjectiveModel/Basic](Basic.lean) → [ThetaFunction/AdditionLaw](../ThetaFunction/AdditionLaw.lean) |
 | ComplexTorus | 1 | [ProjectiveModel/Morphism](Morphism.lean) → [ComplexTorus/RiemannForm](../ComplexTorus/RiemannForm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

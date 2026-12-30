@@ -16,17 +16,51 @@ One exit from this directory is [CharacterOnS](CharacterOnS.lean), imported by [
 
 [KernelsHeckeCharacters/CharacterOnS](CharacterOnS.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CharacterOnS.lean](CharacterOnS.lean#L11) at line 11
+## Statement of `pt_ne`
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → GodementJacquet.AdicCompletionProperMeasure → GodementJacquet.St_lcF2 → ConverseTheoremPreliminaries.IdeleClassCharacterIsCuspForm → HeckeC…
-~~~
+In this directory, [KernelsHeckeCharacters.KernelSumOfSquares](KernelSumOfSquares.lean#L95) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ChevalleyLocalCharacterConductor.lean](ChevalleyLocalCharacterConductor.lean#L40) at line 40
+- $\lbrace r : \mathbb{R} \rbrace$
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.SUnitsModPowersFinite → ConverseTheoremPreliminaries.PowerInExtensionOfPowerModAlmostAll → ChevalleyCongruencePrime := by
-~~~
+- $\lbrace Z : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace m ) \thinspace ( \mathsf{EE} \thinspace k ) \rbrace$
+
+- $( h : \mathsf{pt} \thinspace r \thinspace Z \ne 0 )$
+
+The conclusion is
+
+$$
+T \thinspace ( Z . \mathsf{val} - 1 ) \lt r \land T \thinspace ( ( Z^{-1} : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace m ) \thinspace ( \mathsf{EE} \thinspace k ) ) . \mathsf{val} - 1 ) \lt r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pt_ne
+    {r : ℝ}
+    {Z : GL (Fin m) (EE k)}
+    (h : pt r Z ≠ 0) :
+    T (Z.val - 1) < r ∧ T ((Z⁻¹ : GL (Fin m) (EE k)).val - 1) < r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmoothingKernels"]
+    m1["KernelSumOfSquares"]
+    m2["FinitePart"]
+    m3["Kernel"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[KernelsHeckeCharacters.SmoothingKernels](../../KernelsHeckeCharacters/SmoothingKernels.lean) · [KernelsHeckeCharacters.KernelSumOfSquares](KernelSumOfSquares.lean) · [Kernels.FinitePart](../ConverseTheoremPreliminaries/Kernels/FinitePart.lean) · [KernelsHeckeCharacters.Kernel](Kernel.lean)
 
 ## Files here
 
@@ -75,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryPlace | 12 | [KernelsHeckeCharacters/CharacterOnS](CharacterOnS.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) |
 | ArchimedeanModels | 2 | [KernelsHeckeCharacters/Kernel](Kernel.lean) → [Kernels/AdelicKernel](../ArchimedeanModels/RealGroups/Kernels/AdelicKernel.lean) |
 | ClassicalMaassForms | 1 | [KernelsHeckeCharacters/KernelNonvanishing](KernelNonvanishing.lean) → [ClassicalMaassForms/LevelGroupLemmas](../ClassicalMaassForms/LevelGroupLemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

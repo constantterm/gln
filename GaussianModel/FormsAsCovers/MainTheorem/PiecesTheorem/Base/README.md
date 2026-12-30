@@ -16,17 +16,47 @@ One exit from this directory is [UnitsOnBand/Main](UnitsOnBand/Main.lean), impor
 
 [UnitsOnBand/Main](UnitsOnBand/Main.lean) → [PiecesTheorem/BandCoverGroups](../BandCoverGroups.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [UnitsOnBand/Main.lean](UnitsOnBand/Main.lean#L105) at line 105
+## Statement of `level_spec`
 
-~~~lean
-theorem Doubled.exists_terms {Ω : Lin} [Tensor Ω] [Complete Ω] [Products Ω] {c : GaussianFoundations.Curve L₁ Z} (D : Doubled Ω c) [Exact D.k] {G : Type} [Group G] [TopologicalSpace G]
-~~~
+In this directory, [Base.InvariantProfile](InvariantProfile.lean#L123) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SurfaceModel.lean](SurfaceModel.lean#L117) at line 117
+- $( t )$
 
-~~~lean
-theorem exists_bestSize : letI ball (v : T.P → ℝ) := ∃ k C, ∀ f p, |(T.place p).1.det.G f| ≤ f.gauge k * (C * v p)
-~~~
+The conclusion is
+
+$$
+\mathsf{IsProfile} \thinspace ( \mathsf{level} \thinspace b \thinspace t ) \land \mathsf{level} \thinspace b \thinspace t \le b . \psi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem level_spec
+    (t) :
+    IsProfile (level b t) ∧ level b t ≤ b.ψ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["InvariantProfile"]
+    m2["LocalEquations"]
+    m3["IntersectionValue"]
+    m4["DeepBoxRanks"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Base.Defs](Defs.lean) · [Base.InvariantProfile](InvariantProfile.lean) · [Base.LocalEquations](LocalEquations.lean) · [UnitsOnBand.IntersectionValue](UnitsOnBand/IntersectionValue.lean) · [Base.DeepBoxRanks](DeepBoxRanks.lean)
 
 ## Subdirectories
 
@@ -85,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Diagonal | 3 | [Base/Compositum](Compositum.lean) → [ShtukaModels/ShtukaTotalSpace](../../Diagonal/ShtukaModels/ShtukaTotalSpace.lean) |
 | FarBound | 3 | [Base/SurfaceModel](SurfaceModel.lean) → [HalvesExistence/BigPolytope](../../FarBound/Wild/Square/HalvesExistence/BigPolytope.lean) |
 | AlgebraicClosure | 2 | [Base/Main](Main.lean) → [TameField/BandTameField](../AlgebraicClosure/TameField/BandTameField.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

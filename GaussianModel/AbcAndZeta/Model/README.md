@@ -16,17 +16,47 @@ One exit from this directory is [Adelic/SlopeInequalityForBoxes](Adelic/SlopeIne
 
 [Adelic/SlopeInequalityForBoxes](Adelic/SlopeInequalityForBoxes.lean) → [Model/Places](../../../Reciprocity/FontaineMazur/Model/Places.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Adelic/SlopeInequalityForBoxes.lean](Adelic/SlopeInequalityForBoxes.lean#L64) at line 64
+## Statement of `forall_site`
 
-~~~lean
-theorem approx_supermodular_deg_add_sum_degreeChange (x : _ → M.Filtration) :
-~~~
+In this subtree, [Profile.Copies](Gaussian/Profile/Copies.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Gaussian/Model/Laws.lean](Gaussian/Model/Laws.lean#L95) at line 95
+- $\lbrace p : \mathsf{Site} \to \mathsf{Prop} \rbrace$
 
-~~~lean
-theorem smul_mem_definableSubspaces {S : G.M.Sub ι} (g : LocalPerm)
-~~~
+The conclusion is
+
+$$
+( \forall n , p \thinspace n ) \leftrightarrow \forall a \thinspace m , p \thinspace ( \mathsf{siteCopy} \thinspace a \thinspace m )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem forall_site
+    {p : Site → Prop} :
+    (∀ n, p n) ↔ ∀ a m, p (siteCopy a m)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Profile.Basic"]
+    m1["Copies"]
+    m2["Model.Basic"]
+    m3["ConditionalProjection"]
+    m4["Frame"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Profile.Basic](Gaussian/Profile/Basic.lean) · [Profile.Copies](Gaussian/Profile/Copies.lean) · [Model.Basic](Gaussian/Model/Basic.lean) · [Model.ConditionalProjection](Gaussian/Model/ConditionalProjection.lean) · [Profile.Frame](Gaussian/Profile/Frame.lean)
 
 ## Subdirectories
 
@@ -57,5 +87,3 @@ theorem smul_mem_definableSubspaces {S : G.M.Sub ι} (g : LocalPerm)
 | Reciprocity | 6 | [Adelic/SlopeInequalityForBoxes](Adelic/SlopeInequalityForBoxes.lean) → [Model/Places](../../../Reciprocity/FontaineMazur/Model/Places.lean) |
 | ModuloPrime | 3 | [Model/ConditionalProjection](Gaussian/Model/ConditionalProjection.lean) → [Family/EntropyCone](../ModuloPrime/Family/EntropyCone.lean) |
 | WittVanishing | 2 | [Pencil/LocalTerms](Adelic/Pencil/LocalTerms.lean) → [DigitHeight/LargeDenominatorHeight](../WittVanishing/DigitHeight/LargeDenominatorHeight.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

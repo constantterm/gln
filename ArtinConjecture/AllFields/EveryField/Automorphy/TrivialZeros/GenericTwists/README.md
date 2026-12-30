@@ -16,17 +16,52 @@ One exit from this directory is [Vanishing](Vanishing.lean), imported by [Trivia
 
 [GenericTwists/Vanishing](Vanishing.lean) → [MeasureRatio/TaylorIntegrals](../MeasureRatio/TaylorIntegrals.lean) → … 8 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Vanishing.lean](Vanishing.lean#L115) at line 115
+## Statement of `riemannSum_sub_mem₂`
 
-~~~lean
-theorem ratio_spread {a b a' b' : Meas R H} (ma : IsMeas a) (mb : IsMeas b) (ma' : IsMeas a') (mb' : IsMeas b') {η : H →* R} (c : IsCont E.Λ η)
-~~~
+In this directory, [GenericTwists.RiemannIntegral](RiemannIntegral.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Line.lean](Line.lean#L74) at line 74
+- $\lbrace I : \mathsf{Ideal} \thinspace A \rbrace$
 
-~~~lean
-theorem isMeas_Xi {E : Scal O} {R : ArtinLocalAlgebra E.κ} {T} {x : D.K.G → Mat n R} {B : Type} [CommRing B] [CA.IsCNL B] [PComplete p B] [Algebra E.Λ B] [fin : Module.Finite E.Λ B]
-~~~
+- $( h : \forall g , f \thinspace g - f^{\prime} \thinspace g \in I )$
+
+The conclusion is
+
+$$
+\mathsf{rs} \thinspace \mu \thinspace U \thinspace f - \mathsf{rs} \thinspace \mu \thinspace U \thinspace f^{\prime} \in I
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem riemannSum_sub_mem₂
+    {I : Ideal A}
+    (h : ∀ g, f g - f' g ∈ I) :
+    rs μ U f - rs μ U f' ∈ I
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["RiemannIntegral"]
+    m2["PointsAndMoments"]
+    m3["Continuity"]
+    m4["IntegralCoordinates"]
+    m5["UniversalRoot"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../../../ForMathlib/Compatibility/MemLp.lean) · [GenericTwists.RiemannIntegral](RiemannIntegral.lean) · [Monodromy.PointsAndMoments](../../../../Monodromy/PointsAndMoments.lean) · [Cochains.Continuity](../../../../../SolubleLayers/SelmerGroups/Cochains/Continuity.lean) · [GenericTwists.IntegralCoordinates](IntegralCoordinates.lean) · [Faces.UniversalRoot](../../../Compressions/Faces/UniversalRoot.lean)
 
 ## Files here
 
@@ -62,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Compressions | 1 | [GenericTwists/RiemannIntegral](RiemannIntegral.lean) → [Faces/UniversalRoot](../../../Compressions/Faces/UniversalRoot.lean) |
 | LineChoice | 1 | [GenericTwists/Vanishing](Vanishing.lean) → [LineChoice/GenericUnit](../LineChoice/GenericUnit.lean) |
 | Span.lean | 1 | [GenericTwists/Line](Line.lean) → [TrivialZeros/Span](../Span.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

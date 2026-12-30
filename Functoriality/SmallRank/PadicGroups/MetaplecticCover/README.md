@@ -16,17 +16,49 @@ One exit from this directory is [ParabolicSubgroups](ParabolicSubgroups.lean), i
 
 [MetaplecticCover/ParabolicSubgroups](ParabolicSubgroups.lean) → [AdelicGroups/CompactQuotient](../../Adeles/AdelicGroups/CompactQuotient.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ParabolicSubgroups.lean](ParabolicSubgroups.lean#L70) at line 70
+## Statement of `r2`
 
-~~~lean
-theorem torusElement_val_eq_diagonal_unif_zpow (μ : Fin n → ℤ) :
-~~~
+In this directory, [MetaplecticCover.ModulusCharacter](ModulusCharacter.lean#L459) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SiegelCharacter.lean](SiegelCharacter.lean#L270) at line 270
+- $( a \thinspace b )$
 
-~~~lean
-theorem can_s (h : OddUnram v ψ) (k : M.K') (hk : IsNilpotent (k.1.val - 1)) : Can M (M.s k) := by
-~~~
+The conclusion is
+
+$$
+\mathsf{R2} \thinspace \mathsf{lam} \thinspace l_{1} \thinspace l_{2} \thinspace s ( a , b . \mathsf{swap} ) \leftrightarrow \mathsf{R1} \thinspace \mathsf{lam} \thinspace l_{1} \thinspace l_{2} \thinspace a \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem r2
+    (a b) :
+    R2 lam l₁ l₂ s(a, b.swap) ↔ R1 lam l₁ l₂ a b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ParabolicSubgroups"]
+    m1["ModulusCharacter"]
+    m2["ProductMeasures"]
+    m3["MetaplecticCover.Main"]
+    m4["GelfandKazhdan.Main"]
+    m5["CommutingNilpotents"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[MetaplecticCover.ParabolicSubgroups](ParabolicSubgroups.lean) · [MetaplecticCover.ModulusCharacter](ModulusCharacter.lean) · [AdelicGroups.ProductMeasures](../../Adeles/AdelicGroups/ProductMeasures.lean) · [MetaplecticCover.Main](Main.lean) · [GelfandKazhdan.Main](../GelfandKazhdan/Main.lean) · [BernsteinBlocks.CommutingNilpotents](../BernsteinBlocks/CommutingNilpotents.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [MetaplecticCover/Topology](Topology.lean) → [AnalyticHypotheses/FourierJacobiUniqueness](../../Assembly/AnalyticHypotheses/FourierJacobiUniqueness.lean) |
 | AutomorphicForms | 2 | [MetaplecticCover/UnipotentSquareRoots](UnipotentSquareRoots.lean) → [EisensteinContinuation/CanonicalLifts](../../AutomorphicForms/EisensteinContinuation/CanonicalLifts.lean) |
 | GelfandKazhdan | 2 | [MetaplecticCover/SiegelCharacter](SiegelCharacter.lean) → [GelfandKazhdan/BesselSupport](../GelfandKazhdan/BesselSupport.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [Node](Node.lean), imported by [NearSheaf/Nodes/
 
 [CrossingNumbers/Node](Node.lean) → [Nodes/FarBandNodes](../../MainTheorem/NearSheaf/Nodes/FarBandNodes.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Node.lean](Node.lean#L90) at line 90
+## Statement of `leg_or_pole`
 
-~~~lean
-theorem formally_of_deep (dA : A ∈ Y.Div) (nA : 0 ≤ A) (d : z ∈ Y.Div) (n : 0 ≤ z) {B'} (b : B ∈ Y.small .univ Ω) (b' : B' ∈ Y.small .univ Ω)
-~~~
+In this directory, [CrossingNumbers.GenericFibre](GenericFibre.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FibreComplexes.lean](FibreComplexes.lean#L12) at line 12
+- $( v )$
 
-~~~lean
-theorem restricts_strict (dU : U ∈ Y.Div) (dW : W ∈ Y.Div) (dz : z ∈ Y.Div) (nU : 0 ≤ U) (nW : 0 ≤ W) (flat : X U ∈ Y.null U) (band : X W ∈ Y.null W)
-~~~
+- $( p : P )$
+
+The conclusion is
+
+$$
+\mathsf{leg} \thinspace v \thinspace p = 0 \lor \mathsf{pole} \thinspace p = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem leg_or_pole
+    (v)
+    (p : P) :
+    leg v p = 0 ∨ pole p = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Volume"]
+    m1["GenericFibre"]
+    m2["Main"]
+    m3["NumberFieldShtukas"]
+    m4["LatticeMeasure"]
+    m5["ReductionToFinitePlaces"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CrossingNumbers.Volume](Volume.lean) · [CrossingNumbers.GenericFibre](GenericFibre.lean) · [Limit.Main](../../../AllRanks/Limit/Main.lean) · [ModeratePlaces.NumberFieldShtukas](../../../AllRanks/ModeratePlaces/NumberFieldShtukas.lean) · [CrossingNumbers.LatticeMeasure](LatticeMeasure.lean) · [Phase.ReductionToFinitePlaces](../../FormsAtInfinity/Phase/ReductionToFinitePlaces.lean)
 
 ## Files here
 
@@ -66,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CycleDegrees | 1 | [CrossingNumbers/FibreComplexes](FibreComplexes.lean) → [CycleDegrees/Cycles](../CycleDegrees/Cycles.lean) |
 | Examples | 1 | [CrossingNumbers/Main](Main.lean) → [Examples/StructureSheaf](../../Examples/StructureSheaf.lean) |
 | RealPlaces | 1 | [CrossingNumbers/Node](Node.lean) → [RealPlaces/FinitePlaces](../RealPlaces/FinitePlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

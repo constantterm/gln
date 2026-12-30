@@ -16,11 +16,50 @@ One exit from this directory is [GroupAlgebraCoordinates](GroupAlgebraCoordinate
 
 [MagnusExpansion/GroupAlgebraCoordinates](GroupAlgebraCoordinates.lean) → [Assembly/Part01](../Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [GroupAlgebraCoordinates.lean](GroupAlgebraCoordinates.lean#L12) at line 12
+## Statement of `cosetMagnusCoordinate_of_atEveryPrime`
 
-~~~lean
-theorem cosetMagnusCoordinate_of_atEveryPrime (hM : MagnusExpansion p) (hR : InertiaRepresentingMatricesExist p) : CompletedGroupRingCoordinatesAtEveryPrime p := by
-~~~
+In this directory, [MagnusExpansion.GroupAlgebraCoordinates](GroupAlgebraCoordinates.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{hM} : \mathbf{N1} \thinspace p )$
+
+- $( \mathsf{hR} : \mathbf{N2} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `MagnusExpansion`, $\mathbf{N2}$ denotes `InertiaRepresentingMatricesExist`, $\mathbf{N3}$ denotes `CompletedGroupRingCoordinatesAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N3} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cosetMagnusCoordinate_of_atEveryPrime
+    (hM : MagnusExpansion p)
+    (hR : InertiaRepresentingMatricesExist p) :
+    CompletedGroupRingCoordinatesAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.Sen<br/>OperatorOnFunctions.MagnusExpansion.GroupAlgebraCoordinates"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.SenOperator<br/>OnFunctions.MagnusExpansion.GroupAlgebraCoordinates"]
+    m2["DerivativeOnFunctions"]
+    m3["Part01"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[MagnusExpansion.GroupAlgebraCoordinates](../../../../AbsoluteGrothendieckConjecture/SenOperatorOnFunctions/MagnusExpansion/GroupAlgebraCoordinates.lean) · [MagnusExpansion.GroupAlgebraCoordinates](GroupAlgebraCoordinates.lean) · [SenOperatorOnFunctions.DerivativeOnFunctions](../DerivativeOnFunctions.lean) · [Assembly.Part01](../Assembly/Part01.lean)
 
 ## Files here
 
@@ -46,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [MagnusExpansion/GroupAlgebraCoordinates](GroupAlgebraCoordinates.lean) → [Assembly/Part01](../Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [AbsorptionInvariance](AbsorptionInvariance.lean
 
 [NearScales/AbsorptionInvariance](AbsorptionInvariance.lean) → [Fibre/FarSubsystems](../../../Congruence/Fibre/FarSubsystems.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AbsorptionInvariance.lean](AbsorptionInvariance.lean#L77) at line 77
+## Statement of `member_turn`
 
-~~~lean
-theorem AbsorbsBoth.turn (h : 𝓕.AbsorbsBoth Q) (F : 𝓢.Fits Q) (t) : 𝓕.AbsorbsBoth (Q.turn t) := fun a b Λ ε Z Y p q l e z y => by
-~~~
+In this directory, [NearScales.AbsorptionInvariance](AbsorptionInvariance.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TypicalPlace.lean](TypicalPlace.lean#L30) at line 30
+- $( m : \mathsf{Member} )$
 
-~~~lean
-theorem typical_rules {Θ : Integers.Theta L} (Q : Square Θ) [Q.Crossings] [Q.Taylor] [Q.HasMembers Y] (same : ∀ p, Θ.primes.div p = W.primes.div p) :
-~~~
+- $( u )$
+
+The conclusion is
+
+$$
+( Q . \mathsf{turn} \thinspace t ) . \mathsf{member} \thinspace ( m . \mathsf{turn} \thinspace u ) = Q . \mathsf{member} \thinspace ( m . \mathsf{turn} \thinspace ( u + t ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem member_turn
+    (m : Member)
+    (u) :
+    (Q.turn t).member (m.turn u) = Q.member (m.turn (u + t))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FineBox"]
+    m1["AbsorptionInvariance"]
+    m2["GenericHullInvariance"]
+    m3["NearLegRotation"]
+    m4["FarSubsystems"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[NearScales.FineBox](FineBox.lean) · [NearScales.AbsorptionInvariance](AbsorptionInvariance.lean) · [CompleteSystems.GenericHullInvariance](../GenericHullInvariance.lean) · [CompleteSystems.NearLegRotation](../NearLegRotation.lean) · [Fibre.FarSubsystems](../../../Congruence/Fibre/FarSubsystems.lean) · [Twist.Main](../../../SignComparison/Twist/Main.lean)
 
 ## Files here
 
@@ -67,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Frames | 2 | [NearScales/Defs](Defs.lean) → [Filters/ExactFrames](../../Frames/Exact/Filters/ExactFrames.lean) |
 | Modules | 2 | [NearScales/CastelnuovoBound](CastelnuovoBound.lean) → [Modules/SmallBaseBoxes](../Modules/SmallBaseBoxes.lean) |
 | Points | 1 | [NearScales/TypicalPlace](TypicalPlace.lean) → [Points/Consequences](../../../Points/Consequences.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

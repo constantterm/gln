@@ -16,17 +16,48 @@ One exit from this directory is [LocalIwahoriData](LocalIwahoriData.lean), impor
 
 [LimitPoints/LocalIwahoriData](LocalIwahoriData.lean) → [Reciprocity/ParahoricLifting](../../Assembly/Reciprocity/ParahoricLifting.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalIwahoriData.lean](LocalIwahoriData.lean#L613) at line 613
+## Statement of `odd_out`
 
-~~~lean
-theorem killingIwahoriToHyperspecial_holds : KillingIwahoriToHyperspecial := by
-~~~
+In this directory, [LimitPoints.Endpoint](Endpoint.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClearingDenominators.lean](ClearingDenominators.lean#L423) at line 423
+- $( Z : \mathsf{Finset} \thinspace \mathbb{Z} )$
 
-~~~lean
-theorem powerSeriesGenerated_holds : PowerSeriesGenerated := by
-~~~
+- $( C : \mathbb{Z} )$
+
+The conclusion is
+
+$$
+\exists j : \mathbb{Z} , j \le C \land 2 \cdot j + 1 \notin Z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem odd_out
+    (Z : Finset ℤ)
+    (C : ℤ) :
+    ∃ j : ℤ, j ≤ C ∧ 2 * j + 1 ∉ Z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EndpointStatement"]
+    m1["Endpoint"]
+    m2["WeightStatements"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[LimitPoints.EndpointStatement](EndpointStatement.lean) · [LimitPoints.Endpoint](Endpoint.lean) · [Reciprocity.WeightStatements](../../Assembly/Reciprocity/WeightStatements.lean) · [Reciprocity.Main](../../Assembly/Reciprocity/Main.lean)
 
 ## Files here
 
@@ -66,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 5 | [LimitPoints/EndpointStatement](EndpointStatement.lean) → [CohomologyVanishing/HeckeNilpotence](../../AutomorphicForms/CohomologyVanishing/HeckeNilpotence.lean) |
 | HeckeAlgebras | 4 | [LimitPoints/ClearingDenominators](ClearingDenominators.lean) → [ParahoricLevel/EndpointStatements](../../HeckeAlgebras/ParahoricLevel/EndpointStatements.lean) |
 | MonomialModules | 3 | [LimitPoints/EndpointStatement](EndpointStatement.lean) → [MonomialModules/LimitsUnderConjugation](../MonomialModules/LimitsUnderConjugation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

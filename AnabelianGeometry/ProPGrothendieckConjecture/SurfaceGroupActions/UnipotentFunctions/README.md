@@ -16,17 +16,51 @@ One exit from this directory is [UniformNeighbourhoods](UniformNeighbourhoods.le
 
 [UnipotentFunctions/UniformNeighbourhoods](UniformNeighbourhoods.lean) → [GenusZero/WeightSpan](../GenusZero/WeightSpan.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UniformNeighbourhoods.lean](UniformNeighbourhoods.lean#L26) at line 26
+## Statement of `k0_ac_iff`
 
-~~~lean
-lemma eventually_rel_action_inv_of_diagonal {R : X.Q → X.Q → Prop} (hR : ∀ q, ∀ᶠ x in nhds (q, q), R x.1 x.2) : ∀ᶠ e in nhds (1 : X.E), ∀ q, R q (X.κ e⁻¹ q) := by
-~~~
+In this directory, [UnipotentFunctions.AnalyticClosure](AnalyticClosure.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeightEigenfunctions.lean](WeightEigenfunctions.lean#L47) at line 47
+- $\lbrace f : X . F \rbrace$
 
-~~~lean
-theorem sa_eq_cyclotomic_zpow_smul {H : Subgroup (padicInertiaSubgroup p)} (s : H →* X.E) (V : Subgroup X.Q) (H' : Subgroup (padicInertiaSubgroup p))
-~~~
+Here $\mathbf{N1}$ denotes `HasGeometricDecay`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace f \leftrightarrow f \in \mathsf{evS} \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem k0_ac_iff
+    {f : X.F} :
+    HasGeometricDecay f ↔ f ∈ evS X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FreeProPEvaluation"]
+    m1["AnalyticClosure"]
+    m2["OperatorProperties"]
+    m3["DerivationOperators"]
+    m4["CornerCocycle"]
+    m5["WordRelation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[UnipotentFunctions.FreeProPEvaluation](FreeProPEvaluation.lean) · [UnipotentFunctions.AnalyticClosure](AnalyticClosure.lean) · [Derivations.OperatorProperties](../RepresentationDeformations/Derivations/OperatorProperties.lean) · [UnipotentFunctions.DerivationOperators](DerivationOperators.lean) · [ScalarCommutant.CornerCocycle](../ScalarCommutant/CornerCocycle.lean) · [ScalarCommutant.WordRelation](../ScalarCommutant/WordRelation.lean)
 
 ## Subdirectories
 
@@ -100,5 +134,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenusOneOnePuncture | 20 | [UnipotentFunctions/Analyticity](Analyticity.lean) → [GeneralPosition/GoodDeformation](../GenusOneOnePuncture/GeneralPosition/GoodDeformation.lean) |
 | MarkedGroups | 16 | [UnipotentFunctions/Main](Main.lean) → [MarkedCurveFamilies/PowersTendToOne](../../MarkedGroups/MarkedCurveFamilies/PowersTendToOne.lean) |
 | ScalarCommutant | 11 | [UnipotentFunctions/AnalyticClosure](AnalyticClosure.lean) → [ScalarCommutant/CornerCocycle](../ScalarCommutant/CornerCocycle.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

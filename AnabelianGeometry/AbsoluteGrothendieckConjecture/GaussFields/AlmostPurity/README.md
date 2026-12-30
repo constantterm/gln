@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [SenTheory/Almost
 
 [AlmostPurity/Main](Main.lean) → [AlmostPurity/ApproximatePowers](../../../ProPGrothendieckConjecture/SurfaceGroupActions/SenTheory/AlmostPurity/ApproximatePowers.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `exists_real_addValuation_of_ne_zero`
 
-~~~lean
-theorem almostPurity_holds : almostPurityLemma := almostPurity_of_kummer_step almostPurity_kummer_step_holds
-~~~
+In this subtree, [Kummer.ValuationEstimates](Kummer/ValuationEstimates.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L7) at line 7
+- $\lbrace x : N \rbrace$
 
-~~~lean
-noncomputable def dividedPolynomial {K N : Type*} [Field K] [CommRing N] [Algebra K N]
-~~~
+- $( \mathsf{hx} : x \ne 0 )$
+
+The conclusion is
+
+$$
+\exists r : \mathbb{R} , v \thinspace x = ( r : \mathsf{WithTop} \thinspace \mathbb{R} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_real_addValuation_of_ne_zero
+    {x : N}
+    (hx : x ≠ 0) :
+    ∃ r : ℝ, v x = (r : WithTop ℝ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ValuationEstimates"]
+    m1["ValueGroup"]
+    m2["Interpolation"]
+    m3["MinimalPolynomial"]
+    m4["GeneratorImprovement"]
+    m0 --> m1
+    m0 --> m2
+    m2 --> m3
+    m1 --> m4
+```
+
+[Kummer.ValuationEstimates](Kummer/ValuationEstimates.lean) · [Kummer.ValueGroup](Kummer/ValueGroup.lean) · [Kummer.Interpolation](Kummer/Interpolation.lean) · [Kummer.MinimalPolynomial](Kummer/MinimalPolynomial.lean) · [Kummer.GeneratorImprovement](Kummer/GeneratorImprovement.lean)
 
 ## Subdirectories
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | HyodoTheorem | 5 | [AlmostPurity/Main](Main.lean) → [HyodoTheorem/Main](../HyodoTheorem/Main.lean) |
 | ProPGrothendieckConjecture | 1 | [AlmostPurity/Main](Main.lean) → [AlmostPurity/ApproximatePowers](../../../ProPGrothendieckConjecture/SurfaceGroupActions/SenTheory/AlmostPurity/ApproximatePowers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

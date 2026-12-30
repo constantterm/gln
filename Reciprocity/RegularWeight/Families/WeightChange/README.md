@@ -16,17 +16,49 @@ One exit from this directory is [FramedBlocks](FramedBlocks.lean), imported by [
 
 [WeightChange/FramedBlocks](FramedBlocks.lean) → [Statements/UniversalRing](../../../../ArtinConjecture/AllFieldsProofs/DeformationComponents/Statements/UniversalRing.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FramedBlocks.lean](FramedBlocks.lean#L659) at line 659
+## Statement of `expUnit_add₂`
 
-~~~lean
-theorem algHom_ext_of_map_family_eq {D : FramedDeformation.GlobalLiftingData p E m} (hOk : D.Ok) (polarization_condition : ¬ D.pol) {A : LocalLiftingRing.CompleteNoetherianLocalAlgebra E} (f f' : D.R₀.R…
-~~~
+In this directory, [WeightChange.DiscDensity](DiscDensity.lean#L296) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DilatedPowerSeries.lean](DilatedPowerSeries.lean#L1150) at line 1150
+- $( u \thinspace v : A . R )$
 
-~~~lean
-theorem univ {A Rt : LocalLiftingRing.CompleteNoetherianLocalAlgebra E} {𝒮 : Set A.R} {κ V : Type} {m : ℕ} {ι : A.R →ₐ[LocalLiftingRing.OE E] Rt.R}
-~~~
+The conclusion is
+
+$$
+\mathsf{eU} \thinspace A \thinspace ( u + v ) = \mathsf{eU} \thinspace A \thinspace u \cdot \mathsf{eU} \thinspace A \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem expUnit_add₂
+    (u v : A.R) :
+    eU A (u + v) = eU A u * eU A v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PowerSeriesZeros"]
+    m1["DiscDensity"]
+    m2["WeightCombinatorics"]
+    m3["Statement"]
+    m4["StepRing"]
+    m5["StepRingGenerators"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[WeightChange.PowerSeriesZeros](PowerSeriesZeros.lean) · [WeightChange.DiscDensity](DiscDensity.lean) · [WeightChange.WeightCombinatorics](WeightCombinatorics.lean) · [LocalLiftingRings.Statement](../../../../Functoriality/SmallRank/GaloisRepresentations/LocalLiftingRings/Statement.lean) · [WeightChange.StepRing](StepRing.lean) · [GaloisDeformations.StepRingGenerators](../GaloisDeformations/StepRingGenerators.lean)
 
 ## Files here
 
@@ -70,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 5 | [WeightChange/StepData](StepData.lean) → [Reciprocity/ParahoricLifting](../../Assembly/Reciprocity/ParahoricLifting.lean) |
 | WeightSteps | 5 | [WeightChange/StepData](StepData.lean) → [WeightSteps/StepRing](../WeightSteps/StepRing.lean) |
 | InitialPoint | 4 | [WeightChange/LocalDatum](LocalDatum.lean) → [InitialPoint/IntegralHeckeOperators](../InitialPoint/IntegralHeckeOperators.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,55 @@ One exit from this directory is [PrescribedNorm](PrescribedNorm.lean), imported 
 
 [CMHeckeCharacters/PrescribedNorm](PrescribedNorm.lean) → [Polarisable/Main](../../GaloisRepresentations/Polarisable/Main.lean) → [Conclusions/Automorphy](../../../../Reciprocity/FontaineMazur/Conclusions/Automorphy.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PrescribedNorm.lean](PrescribedNorm.lean#L112) at line 112
+## Statement of `finsetPart_mem_unitIdeles`
 
-~~~lean
-theorem theta {F k : Fld} [NumberField F] [NumberField k] [IsTotallyReal F] [IsCMField k] (h : F ≤ k)
-~~~
+In this directory, [CMHeckeCharacters.NormOneCorrection](NormOneCorrection.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnramifiedExtension.lean](UnramifiedExtension.lean#L604) at line 604
+$$
+\lbrace x : \mathsf{IdeleGroup}_{3} \thinspace E \rbrace
+$$
 
-~~~lean
-theorem ex_ne {A : Type} [CommGroup A] (H : Subgroup A) {y : A} (hy : y ∉ H) :
-~~~
+- $( h : x \in \mathsf{BB} \thinspace E )$
+
+- $( T : \mathsf{Finset} \thinspace ( \mathsf{Pl} \thinspace E ) )$
+
+The conclusion is
+
+$$
+\mathsf{pT} \thinspace T \thinspace x \in \mathsf{BB} \thinspace E \land ( \mathsf{pT} \thinspace T \thinspace x ) . 1 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem finsetPart_mem_unitIdeles
+    {x : IdeleGroup₃ E}
+    (h : x ∈ BB E)
+    (T : Finset (Pl E)) :
+    pT T x ∈ BB E ∧ (pT T x).1 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InfinityType"]
+    m1["NormOneCorrection"]
+    m2["NonvanishingTestFunction"]
+    m3["PrescribedNorm"]
+    m4["RankOneForms"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[CMHeckeCharacters.InfinityType](InfinityType.lean) · [CMHeckeCharacters.NormOneCorrection](NormOneCorrection.lean) · [NonSolubleDescent.NonvanishingTestFunction](../../AutomorphicForms/NonSolubleDescent/NonvanishingTestFunction.lean) · [CMHeckeCharacters.PrescribedNorm](PrescribedNorm.lean) · [UnitaryEndoscopy.RankOneForms](../../AutomorphicForms/UnitaryEndoscopy/RankOneForms.lean)
 
 ## Files here
 
@@ -66,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinConjecture | 3 | [CMHeckeCharacters/UnramifiedExtension](UnramifiedExtension.lean) → [RankinSelberg/NonemptyTowers](../../../../ArtinConjecture/SolubleLayers/AutomorphicForms/RankinSelberg/NonemptyTowers.lean) |
 | Assembly | 2 | [CMHeckeCharacters/SplitPairRamification](SplitPairRamification.lean) → [UnitaryGroups/GeometricSide](../../Assembly/UnitaryGroups/GeometricSide.lean) |
 | Reciprocity | 2 | [CMHeckeCharacters/IdeleCharacter](IdeleCharacter.lean) → [TwistingCharacter/RayClassCharacter](../../../../Reciprocity/RegularWeight/ClassFieldTheory/TwistingCharacter/RayClassCharacter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

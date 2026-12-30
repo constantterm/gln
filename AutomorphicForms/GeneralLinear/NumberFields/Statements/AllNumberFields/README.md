@@ -16,17 +16,47 @@ One exit from this directory is [FromTransfers](FromTransfers.lean), imported by
 
 [AllNumberFields/FromTransfers](FromTransfers.lean) → [Clauses/MainTheorems](../../../../../Results/Clauses/MainTheorems.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FromTransfers.lean](FromTransfers.lean#L4) at line 4
+## Statement of `B_mul`
 
-~~~lean
-theorem GeneralLinearForms.MainTheorems₃.all_number_fields_of_transfers : GeneralLinearForms.AdelicTransferComparison.Transfers → GeneralLinearForms.MainTheorems₃.Result := fun t => GeneralLinearForms.M…
-~~~
+In this directory, [AllNumberFields.LocalInduction](LocalInduction.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PartialFromTransfers.lean](PartialFromTransfers.lean#L6) at line 6
+- $( G \thinspace H : W \thinspace \Gamma \thinspace X \thinspace n )$
 
-~~~lean
-theorem GeneralLinearForms.MainTheorems₃.partial_all_number_fields_of_transfers : GeneralLinearForms.AdelicTransferComparison.Transfers → GeneralLinearForms.MainTheorems₃.PartialAllNumberFieldsTheorem :…
-~~~
+The conclusion is
+
+$$
+B \thinspace ( G \cdot H ) = B \thinspace G \cdot B \thinspace H
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem B_mul
+    (G H : W Γ X n) :
+    B (G * H) = B G * B H
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Composition"]
+    m1["LocalInduction"]
+    m2["Statement"]
+    m3["FromLocalConstants"]
+    m4["AutomorphicInduction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[AllNumberFields.Composition](Composition.lean) · [AllNumberFields.LocalInduction](LocalInduction.lean) · [AllNumberFields.Statement](Statement.lean) · [AllNumberFields.FromLocalConstants](FromLocalConstants.lean) · [GoodFieldLifts.AutomorphicInduction](../../AutomorphicForms/GoodFieldLifts/AutomorphicInduction.lean)
 
 ## Files here
 
@@ -74,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunctions | 7 | [AllNumberFields/FromPotentialAutomorphy](FromPotentialAutomorphy.lean) → [GodementJacquet/Theorem](../../LFunctions/GodementJacquet/Theorem.lean) |
 | ClassFieldTheory | 2 | [AllNumberFields/LocalBaseChange](LocalBaseChange.lean) → [WeilForms/ArtinReciprocityTransfer](../../ClassFieldTheory/WeilForms/ArtinReciprocityTransfer.lean) |
 | Motives | 2 | [AllNumberFields/FromTransfers](FromTransfers.lean) → [BettiHodgeNumbers/Conclusion](../../Motives/BettiHodgeNumbers/Conclusion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

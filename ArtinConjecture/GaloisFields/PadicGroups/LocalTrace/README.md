@@ -16,17 +16,45 @@ One exit from this directory is [EvenGap](EvenGap.lean), imported by [LinearMeth
 
 [LocalTrace/EvenGap](EvenGap.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EvenGap.lean](EvenGap.lean#L48) at line 48
+## Statement of `valuationPower_le_iff`
 
-~~~lean
-theorem localTraceOfPrincipalSeries_holds : ArtinGalois.Fam.LocalTraceOfPrincipalSeries := by
-~~~
+In this directory, [LocalTrace.CongruenceSubgroups](CongruenceSubgroups.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L77) at line 77
+- $\lbrace a \thinspace b : \mathbb{Z} \rbrace$
 
-~~~lean
-theorem locTrInN_holds : LocTrInN := by
-~~~
+The conclusion is
+
+$$
+\mathsf{ee} \thinspace a \le \mathsf{ee} \thinspace b \leftrightarrow b \le a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuationPower_le_iff
+    {a b : ℤ} :
+    ee a ≤ ee b ↔ b ≤ a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IwasawaDecomposition"]
+    m1["CongruenceSubgroups"]
+    m2["DoubleCosetFiniteness"]
+    m3["ClearingEntries"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[AdelicGroups.IwasawaDecomposition](../../../../Functoriality/SmallRank/Adeles/AdelicGroups/IwasawaDecomposition.lean) · [LocalTrace.CongruenceSubgroups](CongruenceSubgroups.lean) · [OrdinaryPart.DoubleCosetFiniteness](../../HeckeAlgebras/OrdinaryPart/DoubleCosetFiniteness.lean) · [LocalTrace.ClearingEntries](ClearingEntries.lean)
 
 ## Files here
 
@@ -67,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 3 | [LocalTrace/Main](Main.lean) → [Assembly/AuxiliaryHeckeAlgebra](../../../SolubleLayers/LinearMethod/Assembly/AuxiliaryHeckeAlgebra.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

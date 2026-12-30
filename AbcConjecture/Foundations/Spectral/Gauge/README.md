@@ -16,17 +16,50 @@ One exit from this directory is [BlockProductOrdering](BlockProductOrdering.lean
 
 [Gauge/BlockProductOrdering](BlockProductOrdering.lean) → [Spectral/Gauge](../Gauge.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BlockProductOrdering.lean](BlockProductOrdering.lean#L58) at line 58
+## Statement of `entries`
 
-~~~lean
-theorem SumRes.lanes {B : ι → (∀ v, X v) → ℚ} {S : (∀ v, Y v) → ℚ} {T : (∀ v, Z v) → ℚ}
-~~~
+In this directory, [Gauge.RestrictionSums](RestrictionSums.lean#L93) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WireCoding.lean](WireCoding.lean#L71) at line 71
+- $( S : ( \forall v , X \thinspace v ) \to \mathbb{Q} )$
 
-~~~lean
-theorem sum_nonLoopWires_le (en : W → Bool → V) (E : Finset (V × V)) {f : W → ℝ} (hf : ∀ w, 0 ≤ f w) :
-~~~
+- $( \mathsf{hT} : T \ne 0 )$
+
+The conclusion is
+
+$$
+\exists H , 1 \le H \land \mathsf{SumRes} \thinspace ( \mathsf{Fintype} . \mathsf{card} \thinspace ( \forall v , X \thinspace v ) ) \thinspace H \thinspace S \thinspace T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem entries
+    (S : (∀ v, X v) → ℚ)
+    (hT : T ≠ 0) :
+    ∃ H, 1 ≤ H ∧ SumRes (Fintype.card (∀ v, X v)) H S T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Preorder"]
+    m1["RestrictionSums"]
+    m2["BlockProductOrdering"]
+    m3["Gauge"]
+    m4["WireImages"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Spectral.Preorder](../Preorder.lean) · [Gauge.RestrictionSums](RestrictionSums.lean) · [Gauge.BlockProductOrdering](BlockProductOrdering.lean) · [Spectral.Gauge](../Gauge.lean) · [Spectral.WireImages](../WireImages.lean)
 
 ## Files here
 
@@ -54,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Gauge.lean | 2 | [Gauge/BlockProductOrdering](BlockProductOrdering.lean) → [Spectral/Gauge](../Gauge.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

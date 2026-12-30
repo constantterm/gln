@@ -16,17 +16,47 @@ One exit from this directory is [Twists](Twists.lean), imported by [AllFields/Ga
 
 [Derivations/Twists](Twists.lean) → [GaloisPoints/RepresentationLemmas](../RepresentationLemmas.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Twists.lean](Twists.lean#L44) at line 44
+## Statement of `exists_gamma`
 
-~~~lean
-theorem exists_twist (hp : (p : A) ∈ nonunits A) (Q : Finset F.Prime) (hQ : ∀ w ∈ Q, Fresh w S) (x : F.Prime → k)
-~~~
+In this directory, [Derivations.ThetaNonvanishing](ThetaNonvanishing.lean#L81) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ThetaNonvanishing.lean](ThetaNonvanishing.lean#L152) at line 152
+- $( N : \mathsf{OpenSubgroup} \thinspace F . G )$
 
-~~~lean
-theorem mem_cobd (hM : M.IsRep A S.set)
-~~~
+The conclusion is
+
+$$
+\exists \gamma \in N , F . \varepsilon \thinspace \gamma = 1 \land \mathsf{Contr} \thinspace ( \rho \thinspace \gamma )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_gamma
+    (N : OpenSubgroup F.G) :
+    ∃ γ ∈ N, F.ε γ = 1 ∧ Contr (ρ γ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConstantTerm"]
+    m1["ThetaNonvanishing"]
+    m2["Basic"]
+    m3["TripleProductDefs"]
+    m4["RepresentationLemmas"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Derivations.ConstantTerm](ConstantTerm.lean) · [Derivations.ThetaNonvanishing](ThetaNonvanishing.lean) · [Representations.Basic](../../../SolubleLayers/SelmerGroups/Representations/Basic.lean) · [GaloisPoints.TripleProductDefs](../TripleProductDefs.lean) · [GaloisPoints.RepresentationLemmas](../RepresentationLemmas.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EisensteinDivisor | 2 | [Derivations/KernelSquare](KernelSquare.lean) → [Jet/GeneralPoint](../../EisensteinDivisor/Continuation/WildCollision/Jet/GeneralPoint.lean) |
 | EveryField | 2 | [Derivations/KernelSquare](KernelSquare.lean) → [RegularPoints/Square](../../EveryField/PatchedComplexes/RegularPoints/Square.lean) |
 | RepresentationLemmas.lean | 2 | [Derivations/ThetaNonvanishing](ThetaNonvanishing.lean) → [GaloisPoints/RepresentationLemmas](../RepresentationLemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

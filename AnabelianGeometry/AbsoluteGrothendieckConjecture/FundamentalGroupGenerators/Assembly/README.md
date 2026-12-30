@@ -16,17 +16,52 @@ One exit from this directory is [Cardinality](Cardinality.lean), imported by [Cu
 
 [Assembly/Cardinality](Cardinality.lean) → [SurfaceGroupStructure/ArithmeticGroup](../../CurveGroupPresentation/SurfaceGroupStructure/ArithmeticGroup.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Cardinality.lean](Cardinality.lean#L12) at line 12
+## Statement of `cardinalMk_padic_le_continuum`
 
-~~~lean
-theorem as_card : PadicAlgClCardContinuum := by
-~~~
+In this directory, [Assembly.Cardinality](Cardinality.lean#L6) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Existence.lean](Existence.lean#L31) at line 31
+- $( p : \mathbb{N} )$
 
-~~~lean
-theorem as_ex : FundamentalGroupExists := by
-~~~
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\mathsf{Cardinal} . \mathsf{mk} \thinspace \mathbb{Q} \mathbf{N1} [ p ] \le \mathsf{continuum}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cardinalMk_padic_le_continuum
+    (p : ℕ)
+    [Fact p.Prime] :
+    Cardinal.mk ℚ_[p] ≤ continuum
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Cardinality"]
+    m2["ArithmeticGroup"]
+    m3["Main"]
+    m4["PadicRestriction"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[FundamentalGroupGenerators.Statement](../Statement.lean) · [Assembly.Cardinality](Cardinality.lean) · [SurfaceGroupStructure.ArithmeticGroup](../../CurveGroupPresentation/SurfaceGroupStructure/ArithmeticGroup.lean) · [FundamentalGroupGenerators.Main](../Main.lean) · [FundamentalGroup.PadicRestriction](../../PuncturedLine/FundamentalGroup/PadicRestriction.lean)
 
 ## Files here
 
@@ -61,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Foundations | 1 | [Assembly/Existence](Existence.lean) → [PicardTorsionCharZero/FunctionsWithDivisibleOrders](../../../Foundations/Curves/Curves/PicardTorsionCharZero/FunctionsWithDivisibleOrders.lean) |
 | GoodReduction | 1 | [Assembly/Existence](Existence.lean) → [GoodReduction/DivisibleOrders](../../GoodReduction/DivisibleOrders.lean) |
 | PuncturedLine | 1 | [Assembly/Cardinality](Cardinality.lean) → [FundamentalGroup/PadicRestriction](../../PuncturedLine/FundamentalGroup/PadicRestriction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

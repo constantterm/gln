@@ -16,17 +16,59 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Implica
 
 [CoverEigenforms/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L24) at line 24
+## Statement of `iterate_mem_of_mapsTo`
 
-~~~lean
-theorem fMo_of (hSp4 : BicanonicalAuxiliaryB) (hY1 : Y1) (hOrY : OrY) (hRy : NoExactFormProperty) (hRd1 : CurvePairFirstProperty) (hPair0 : Pair0)
-~~~
+In this directory, [CoverEigenforms.CartierIterates](CartierIterates.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EigenspaceCorrespondence.lean](EigenspaceCorrespondence.lean#L17) at line 17
+- $\lbrace \alpha : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem dict_of_kd1_ca0 (hKd1 : CoverDifferentialsSecondProperty) (hCa0 : CartierOperatorStatement) : CoverEigenDictionary := by
-~~~
+- $( f : \alpha \to \alpha )$
+
+- $( S : \mathsf{Set} \thinspace \alpha )$
+
+- $( \mathsf{hS} : \forall x \in S , f \thinspace x \in S )$
+
+- $( e : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\forall x \in S , f^{[} e ] \thinspace x \in S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem iterate_mem_of_mapsTo
+    {α : Type}
+    (f : α → α)
+    (S : Set α)
+    (hS : ∀ x ∈ S, f x ∈ S)
+    (e : ℕ) :
+    ∀ x ∈ S, f^[e] x ∈ S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EigenfunctionDivisors"]
+    m1["CartierIterates"]
+    m2["EigenvectorReduction"]
+    m3["CharacterPartsStatement"]
+    m4["EigenformProjection"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[NonIsotrivialCurves.EigenfunctionDivisors](../../Statements/NonIsotrivialCurves/EigenfunctionDivisors.lean) · [CoverEigenforms.CartierIterates](CartierIterates.lean) · [CoverEigenforms.EigenvectorReduction](EigenvectorReduction.lean) · [CoverOrdinarity.CharacterPartsStatement](../CoverOrdinarity/CharacterPartsStatement.lean) · [CoverPairing.EigenformProjection](../CoverPairing/EigenformProjection.lean)
 
 ## Files here
 
@@ -78,5 +120,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [CoverEigenforms/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) |
 | IsotypicPicard | 1 | [CoverEigenforms/PullbackMultiples](PullbackMultiples.lean) → [IsotypicPicard/CartierInjectiveEigenforms](../IsotypicPicard/CartierInjectiveEigenforms.lean) |
 | TameCoverForms | 1 | [CoverEigenforms/Part02](Part02.lean) → [TameCoverForms/Main](../TameCoverForms/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Average](Average.lean), imported by [Family/Spe
 
 [TestFunction/Average](Average.lean) → [SpectralSide/TestFunction](../TestFunction.lean) → … 12 modules … → [Results/Main](../../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../../Results/All.lean)
 
-From [Average.lean](Average.lean#L110) at line 110
+## Statement of `isRealMod_translate`
 
-~~~lean
-theorem IsRealReps.flicker_eq (hs : IsRealReps p₀ 1 s) (h : IsTest p₀ ψ 0 (φ * simpleSum ψ p₀ 1 s)) :
-~~~
+In this directory, [TestFunction.RealMatrices](RealMatrices.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Iwahori.lean](Iwahori.lean#L182) at line 182
+- $( c : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace \mathbb{C} )$
 
-~~~lean
-theorem simple_Uni_mul (hψ : IsChar p₀ ψ) (hn : 3 ≤ n) (hu : u ∈ Uni k n) (hu' : infPart u = 1) (g : G k n) :
-~~~
+- $( \mathsf{hu} : u \in \mathsf{Uni} \thinspace k \thinspace n )$
+
+The conclusion is
+
+$$
+\mathsf{IsRealMod} \thinspace q \thinspace ( \mathsf{atInfinity} \thinspace c \cdot ( u \cdot \kappa ) ) \leftrightarrow \mathsf{IsRealMod} \thinspace q \thinspace \kappa
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isRealMod_translate
+    (c : GL (Fin n) ℂ)
+    (hu : u ∈ Uni k n) :
+    IsRealMod q (atInfinity c * (u * κ)) ↔ IsRealMod q κ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Iwahori"]
+    m1["RealMatrices"]
+    m2["Average"]
+    m3["TestFunction"]
+    m4["FiniteTestFunction"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[TestFunction.Iwahori](Iwahori.lean) · [TestFunction.RealMatrices](RealMatrices.lean) · [TestFunction.Average](Average.lean) · [SpectralSide.TestFunction](../TestFunction.lean) · [SpectralSide.FiniteTestFunction](../FiniteTestFunction.lean)
 
 ## Files here
 
@@ -56,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FiniteTestFunction.lean | 1 | [TestFunction/Iwahori](Iwahori.lean) → [SpectralSide/FiniteTestFunction](../FiniteTestFunction.lean) |
 | TestFunction.lean | 1 | [TestFunction/Average](Average.lean) → [SpectralSide/TestFunction](../TestFunction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

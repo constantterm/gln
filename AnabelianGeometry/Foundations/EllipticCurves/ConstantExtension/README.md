@@ -16,17 +16,56 @@ One exit from this directory is [DualBases](DualBases.lean), imported by [Assemb
 
 [ConstantExtension/DualBases](DualBases.lean) → [CurveModels/Part02](../../Assembly/CurveModels/Part02.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DualBases.lean](DualBases.lean#L131) at line 131
+## Statement of `algebraMap_mem_iff_of_comap_eq₂`
 
-~~~lean
-theorem X2_of (hT0 : T0) (hT1 : T1) (hX1 : X1) (hE2 : E2) (hE3 : E3) : X2 := ConstantExtensionPoints.x2e_X2 hT0 hT1 hX1 hE2 hE3
-~~~
+In this directory, [ConstantExtension.Pushforward](Pushforward.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Pullback.lean](Pullback.lean#L119) at line 119
+- $\lbrace W : \mathsf{HPlace} \thinspace \kappa \thinspace F \rbrace$
 
-~~~lean
-theorem pullback_class_constantExtension (hE3 : E3) [IsAlgClosed κ] [IsAlgClosed K] (hF : IsFunField κ F) (hL : IsFunField K L)
-~~~
+- $\lbrace W^{\prime} : \mathsf{HPlace} \thinspace K \thinspace L \rbrace$
+
+- $( \mathsf{hW} : W^{\prime} . 1 . \mathsf{comap} \thinspace ( \mathsf{algebraMap} \thinspace F \thinspace L ) = W . 1 )$
+
+- $\lbrace z : F \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{algebraMap} \thinspace F \thinspace L \thinspace z \in W^{\prime} . 1 \leftrightarrow z \in W . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem algebraMap_mem_iff_of_comap_eq₂
+    {W : HPlace κ F}
+    {W' : HPlace K L}
+    (hW : W'.1.comap (algebraMap F L) = W.1)
+    {z : F} :
+    algebraMap F L z ∈ W'.1 ↔ z ∈ W.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NoPrimePowerTorsion"]
+    m1["Pushforward"]
+    m2["Pullback"]
+    m3["ConstantFieldMaps"]
+    m4["IteratesLieOver"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ConstantExtension.NoPrimePowerTorsion](NoPrimePowerTorsion.lean) · [ConstantExtension.Pushforward](Pushforward.lean) · [ConstantExtension.Pullback](Pullback.lean) · [QuaternionEndomorphisms.ConstantFieldMaps](../QuaternionEndomorphisms/ConstantFieldMaps.lean) · [PicardFrobenius.IteratesLieOver](../../Curves/PicardFrobenius/IteratesLieOver.lean)
 
 ## Files here
 
@@ -61,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [ConstantExtension/DualBases](DualBases.lean) → [CurveModels/Part02](../../Assembly/CurveModels/Part02.lean) |
 | DualSystems | 1 | [ConstantExtension/DualBases](DualBases.lean) → [DualSystems/TorsionPoints](../DualSystems/TorsionPoints.lean) |
 | ProPGrothendieckConjecture | 1 | [ConstantExtension/DualBases](DualBases.lean) → [SectionEight/Part10](../../../ProPGrothendieckConjecture/LemmasOne/SectionEight/Part10.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

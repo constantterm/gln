@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [InducedTrace/Main](Main.lean) → [AutomorphicFamilies/WeilTraceSum](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/WeilTraceSum.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `parameterCharacter_zero`
 
-~~~lean
-theorem ArtinGalois.InducedFamilyCharacter.nIndTr_holds : ArtinGalois.InducedFamilyCharacter.NIndTr := by
-~~~
+In this directory, [InducedTrace.InducedCharacterFormula](InducedCharacterFormula.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Splitting.lean](Splitting.lean#L94) at line 94
+- $( p : \mathbf{N1} . \mathsf{Pt} )$
 
-~~~lean
-theorem nIndSplit_holds : ArtinGalois.InducedDeterminant.NIndSplit := by
-~~~
+Here $\mathbf{N1}$ denotes `WeilDeligneTheory`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathsf{chP} \thinspace p \thinspace 0 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem parameterCharacter_zero
+    (p : WeilDeligneTheory.Pt) :
+    WeilDeligneTheory.chP p 0 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeilGroupFixer"]
+    m1["InducedCharacterFormula"]
+    m2["EmbeddingInjective"]
+    m3["EmbeddingBijective"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[InducedTrace.WeilGroupFixer](WeilGroupFixer.lean) · [InducedTrace.InducedCharacterFormula](InducedCharacterFormula.lean) · [InducedTrace.EmbeddingInjective](EmbeddingInjective.lean) · [InducedTrace.EmbeddingBijective](EmbeddingBijective.lean)
 
 ## Files here
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [InducedTrace/Main](Main.lean) → [InductionBaseChange/Main](../../Assembly/InductionBaseChange/Main.lean) |
 | LFunctions | 2 | [InducedTrace/Main](Main.lean) → [ArchimedeanParameters/Hypotheses](../../LFunctions/ArchimedeanParameters/Hypotheses.lean) |
 | LocalFields | 2 | [InducedTrace/Main](Main.lean) → [KrasnerGlobalization/WeilGroupDegrees](../../LocalFields/KrasnerGlobalization/WeilGroupDegrees.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Limit](Limit.lean), imported by [JetTheory/Grad
 
 [LevelLimit/Limit](Limit.lean) → [GradedStructure/FiberFormula](../../JetTheory/GradedStructure/FiberFormula.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Limit.lean](Limit.lean#L106) at line 106
+## Statement of `norm_wHat`
 
-~~~lean
-theorem hInf_eq_of_bdd : hInf p (C.map (rat p)) (fun v => w v • S.wh v ⊞₂ y v) (rat p s) =
-~~~
+In this directory, [LevelLimit.OneLevel](OneLevel.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OneLevel.lean](OneLevel.lean#L60) at line 60
+- $( S : \mathsf{SL2Structure} \thinspace M )$
 
-~~~lean
-theorem hInf_level {S : SL2Structure M} {m : ℕ} (hS : S.toIntGrading.Bdd m) (C : Finset (OnePoint (ZMod p)))
-~~~
+- $( l : \mathsf{OnePoint} \thinspace K )$
+
+The conclusion is
+
+$$
+\mathsf{nrm} \thinspace ( S . \mathsf{wh} \thinspace l ) = \mathsf{nrm} \thinspace S . \mathsf{toIntGrading} . w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem norm_wHat
+    (S : SL2Structure M)
+    (l : OnePoint K) :
+    nrm (S.wh l) = nrm S.toIntGrading.w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DestabilizingLine"]
+    m1["OneLevel"]
+    m2["Bundle"]
+    m3["Tripod"]
+    m4["Limit"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LevelLimit.DestabilizingLine](DestabilizingLine.lean) · [LevelLimit.OneLevel](OneLevel.lean) · [GradedStructure.Bundle](../../JetTheory/GradedStructure/Bundle.lean) · [GradedStructure.Tripod](../../JetTheory/GradedStructure/Tripod.lean) · [LevelLimit.Limit](Limit.lean)
 
 ## Files here
 
@@ -53,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | JetTheory | 1 | [LevelLimit/Limit](Limit.lean) → [GradedStructure/FiberFormula](../../JetTheory/GradedStructure/FiberFormula.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

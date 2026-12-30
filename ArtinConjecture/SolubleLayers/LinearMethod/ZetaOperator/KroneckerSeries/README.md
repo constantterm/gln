@@ -16,17 +16,45 @@ One exit from this directory is [QuadraticLattices](QuadraticLattices.lean), imp
 
 [KroneckerSeries/QuadraticLattices](QuadraticLattices.lean) → [EllipticFunctions/SeriesRepresentation](../EllipticFunctions/SeriesRepresentation.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [QuadraticLattices.lean](QuadraticLattices.lean#L174) at line 174
+## Statement of `ser_zero`
 
-~~~lean
-theorem finite_dilates (h : IsTame p φ) : (Set.range fun (n : ℕ) l => φ (p ^ n * l)).Finite := by
-~~~
+In this directory, [KroneckerSeries.Series](Series.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Jets.lean](Jets.lean#L62) at line 62
+- $( w \thinspace r )$
 
-~~~lean
-theorem Jet.mul (v : Conv g) (v' : Conv g') (h : Jet 𝔈 s ι c z a f g) (h' : Jet 𝔈 s ι c z a f' g') : Jet 𝔈 s ι c z a (f * f') (g * g') := by
-~~~
+The conclusion is
+
+$$
+D . \mathsf{ser} \thinspace w \thinspace 0 \thinspace r = D . \mathsf{ser} \thinspace 0 \thinspace 0 \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ser_zero
+    (w r) :
+    D.ser w 0 r = D.ser 0 0 r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Regularisation"]
+    m1["Series"]
+    m2["QuadraticLattices"]
+    m3["SeriesRepresentation"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[KroneckerSeries.Regularisation](Regularisation.lean) · [KroneckerSeries.Series](Series.lean) · [KroneckerSeries.QuadraticLattices](QuadraticLattices.lean) · [EllipticFunctions.SeriesRepresentation](../EllipticFunctions/SeriesRepresentation.lean)
 
 ## Files here
 
@@ -62,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EllipticFunctions | 2 | [KroneckerSeries/Jets](Jets.lean) → [EllipticFunctions/SeriesRepresentation](../EllipticFunctions/SeriesRepresentation.lean) |
 | AllFields | 1 | [KroneckerSeries/QuadraticLattices](QuadraticLattices.lean) → [TameConstantTerm/ClassicalVector](../../../../AllFields/EveryField/Operators/TameConstantTerm/ClassicalVector.lean) |
 | EisensteinKronecker.lean | 1 | [KroneckerSeries/HondaDisc](HondaDisc.lean) → [ZetaOperator/EisensteinKronecker](../EisensteinKronecker.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

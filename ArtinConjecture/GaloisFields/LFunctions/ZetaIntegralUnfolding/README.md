@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/ZetaCoc
 
 [ZetaIntegralUnfolding/Main](Main.lean) → [ZetaCocycle/Conclusion](../../Assembly/ZetaCocycle/Conclusion.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L72) at line 72
+## Statement of `hermitianMatrix_zero₄`
 
-~~~lean
-theorem ArtinGalois.Z.s2N_holds : ArtinGalois.Z.S2N := ArtinGaloisProofs.ThetaIntegralUnfolding.s2N_of_latP ArtinGaloisProofs.ThetaIntegralUnfolding.latticeSumPointwiseBound_holds
-~~~
+In this directory, [ZetaIntegralUnfolding.FormContinuity](FormContinuity.lean#L13) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LatticeSumBound.lean](LatticeSumBound.lean#L12) at line 12
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem latticeSumPointwiseBound_holds : LatticeSumPointwiseBound := by
-~~~
+The conclusion is
+
+$$
+\mathsf{hm} \thinspace ( 0 : \mathsf{Fin} \thinspace n \to \mathsf{Fin} \thinspace n \to \mathbb{R} ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma hermitianMatrix_zero₄
+    {n : ℕ} :
+    hm (0 : Fin n → Fin n → ℝ) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LatticeSumIntegrable"]
+    m1["FormContinuity"]
+    m2["LatticeSumDecay"]
+    m3["KernelBound"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ZetaIntegralUnfolding.LatticeSumIntegrable](LatticeSumIntegrable.lean) · [ZetaIntegralUnfolding.FormContinuity](FormContinuity.lean) · [ZetaIntegralUnfolding.LatticeSumDecay](LatticeSumDecay.lean) · [ZetaIntegralUnfolding.KernelBound](KernelBound.lean)
 
 ## Files here
 
@@ -75,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [ZetaIntegralUnfolding/Main](Main.lean) → [ZetaCocycle/Conclusion](../../Assembly/ZetaCocycle/Conclusion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

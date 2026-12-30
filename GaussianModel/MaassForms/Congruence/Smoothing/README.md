@@ -16,17 +16,50 @@ One exit from this directory is [CountableSites](CountableSites.lean), imported 
 
 [Smoothing/CountableSites](CountableSites.lean) → [LosTheorem/SubsheafTerms](../../../RankTwo/HybridCorrelationCriterion/EigenvalueCorrelation/LosTheorem/SubsheafTerms.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CountableSites.lean](CountableSites.lean#L71) at line 71
+## Statement of `exists_spread`
 
-~~~lean
-theorem exists_cancel_in [Complete Ω] {F : SubField Ω} (r : F.Rich) (u : F U) (c : S.Countable) (o : On S U) (l : 1 ≤ n * rk U)
-~~~
+In this directory, [Smoothing.CountableSites](CountableSites.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConstantAutomorphisms.lean](ConstantAutomorphisms.lean#L133) at line 133
+- $\lbrace V \rbrace$
 
-~~~lean
-theorem into_down (c : Cancel S ⊥ U) (c' : Cancel S' ⊥ U') (cR : R.Countable) (s : S ∪ S' ∪ R₀ ⊆ R) (u : F U) (q : F Q) (q' : F Q') (o : On Rᶜ Q)
-~~~
+- $( h : \mathsf{GraphIso} \thinspace \Theta \thinspace \bot \thinspace \top \thinspace \bot \thinspace V )$
+
+The conclusion is
+
+$$
+\exists f : \Omega . \mathsf{Map} \thinspace \iota \thinspace ( \iota \times \kappa ) , f . \mathsf{graph} = \mathsf{spread} \thinspace \iota \thinspace \Theta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_spread
+    {V}
+    (h : GraphIso Θ ⊥ ⊤ ⊥ V) :
+    ∃ f : Ω.Map ι (ι × κ), f.graph = spread ι Θ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConstantAutomorphisms"]
+    m1["CountableSites"]
+    m2["Ultraproduct<br/>Representatives"]
+    m3["SubsheafTerms"]
+    m4["BoundedBasisChange"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Smoothing.ConstantAutomorphisms](ConstantAutomorphisms.lean) · [Smoothing.CountableSites](CountableSites.lean) · [RichFields.UltraproductRepresentatives](../../RichFields/UltraproductRepresentatives.lean) · [LosTheorem.SubsheafTerms](../../../RankTwo/HybridCorrelationCriterion/EigenvalueCorrelation/LosTheorem/SubsheafTerms.lean) · [Limits.BoundedBasisChange](../../../RankTwo/Leaf/ColumnBlocks/Limits/BoundedBasisChange.lean)
 
 ## Files here
 
@@ -54,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankTwo | 2 | [Smoothing/CountableSites](CountableSites.lean) → [LosTheorem/SubsheafTerms](../../../RankTwo/HybridCorrelationCriterion/EigenvalueCorrelation/LosTheorem/SubsheafTerms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

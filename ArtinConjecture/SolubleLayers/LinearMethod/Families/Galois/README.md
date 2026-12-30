@@ -16,17 +16,51 @@ One exit from this directory is [SelmerDeterminants](SelmerDeterminants.lean), i
 
 [Galois/SelmerDeterminants](SelmerDeterminants.lean) → [Assembly/Main](../../GaloisRepresentations/Assembly/Main.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SelmerDeterminants.lean](SelmerDeterminants.lean#L9) at line 9
+## Statement of `γ_eq`
 
-~~~lean
-theorem Fam.GalAux.spec_centre {p : ℕ} [Fact p.Prime] {D : Setting p} {Λ A : Type} [CommRing Λ] [CA.IsCNL Λ] [PComplete p Λ] [Algebra ℤ_[p] Λ]
-~~~
+In this directory, [Galois.Induction](Induction.lean#L87) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RankOneDefs.lean](RankOneDefs.lean#L9) at line 9
+- $( v \thinspace s )$
 
-~~~lean
-structure Values.IsStd (V : Values B .one) : Prop where
-~~~
+Here $\mathbf{N1}$ denotes `RotationKernelField`.
+
+The conclusion is
+
+$$
+( \mathsf{sites} \thinspace D ) . \gamma \thinspace v \thinspace s = D . B . \mathsf{loc} \thinspace ( \mathbf{N1} \thinspace D ) \thinspace v . \mathsf{emb} \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem γ_eq
+    (v s) :
+    (sites D).γ v s = D.B.loc (RotationKernelField D) v.emb s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UniformBoundaryCondition"]
+    m1["Induction"]
+    m2["Cycles"]
+    m3["ShearAlgebra"]
+    m4["SelmerDeterminants"]
+    m5["GaloisSystemExistence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Galois.UniformBoundaryCondition](UniformBoundaryCondition.lean) · [Galois.Induction](Induction.lean) · [Galois.Cycles](Cycles.lean) · [Systems.ShearAlgebra](../../GaloisRepresentations/Systems/ShearAlgebra.lean) · [Galois.SelmerDeterminants](SelmerDeterminants.lean) · [Families.GaloisSystemExistence](../../../Complements/LinearMethod/Families/GaloisSystemExistence.lean)
 
 ## Files here
 
@@ -66,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 2 | [Galois/SelmerDeterminants](SelmerDeterminants.lean) → [Assembly/Main](../../GaloisRepresentations/Assembly/Main.lean) |
 | Slice | 2 | [Galois/Defs](Defs.lean) → [Slice/GaloisForm](../../Slice/GaloisForm.lean) |
 | Bundles | 1 | [Galois/Cycles](Cycles.lean) → [Residual/GaussPoint](../../Bundles/Residual/GaussPoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

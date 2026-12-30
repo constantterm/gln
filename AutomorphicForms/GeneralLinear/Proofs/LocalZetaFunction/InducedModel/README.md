@@ -16,17 +16,58 @@ One exit from this directory is [EisensteinCoefficient](EisensteinCoefficient.le
 
 [InducedModel/EisensteinCoefficient](EisensteinCoefficient.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [EisensteinCoefficient.lean](EisensteinCoefficient.lean#L29) at line 29
+## Statement of `component_blockDiagonal`
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → MirabolicExpansion.St_co1 → EisensteinSums.MirabolicCoefficientProperties → EisensteinSums.St_sh → WhittakerRays.St_expand → IwahoriForms.FunctionalInTranslateSpan…
-~~~
+In this directory, [InducedModel.CellDecomposition](CellDecomposition.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EisensteinInduction.lean](EisensteinInduction.lean#L10) at line 10
+- $\lbrace l : \mathbb{N} \rbrace$
 
-~~~lean
-theorem main : EisensteinSums.RightLineEisensteinSumExists → EisensteinSums.EisensteinSumMajorant → GLOneCharacterIsAutomorphic → EisensteinSeriesIsModel → AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp …
-~~~
+- $( w : \mathsf{Pl} \thinspace k )$
+
+- $( a : G \thinspace k \thinspace i )$
+
+- $( d : G \thinspace k \thinspace l )$
+
+The conclusion is
+
+$$
+\mathsf{gv} \thinspace w \thinspace ( \mathsf{bl} \thinspace a \thinspace d ) = \mathsf{bl} \thinspace ( \mathsf{gv} \thinspace w \thinspace a ) \thinspace ( \mathsf{gv} \thinspace w \thinspace d )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem component_blockDiagonal
+    {l : ℕ}
+    (w : Pl k)
+    (a : G k i)
+    (d : G k l) :
+    gv w (bl a d) = bl (gv w a) (gv w d)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InducedModel.<br/>LocalSection"]
+    m1["CellDecomposition"]
+    m2["LocalZetaFunction.<br/>LocalSection"]
+    m3["LogDeterminant"]
+    m4["SectionAtTranslate"]
+    m5["BlockDecomposition"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[InducedModel.LocalSection](LocalSection.lean) · [InducedModel.CellDecomposition](CellDecomposition.lean) · [LocalZetaFunction.LocalSection](../../../LocalZetaFunction/LocalSection.lean) · [BandIdentity.LogDeterminant](../../EigenvectorFromZeros/BandIdentity/LogDeterminant.lean) · [InducedModel.SectionAtTranslate](SectionAtTranslate.lean) · [LocalSections.BlockDecomposition](../LocalSections/BlockDecomposition.lean)
 
 ## Files here
 
@@ -72,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LocalSections | 2 | [InducedModel/LocalSection](LocalSection.lean) → [LocalSections/LocalConstancy](../LocalSections/LocalConstancy.lean) |
 | Admissibility | 1 | [InducedModel/LevelOfTranslates](LevelOfTranslates.lean) → [Admissibility/SatakeOfTranslates](../Admissibility/SatakeOfTranslates.lean) |
 | Classes | 1 | [InducedModel/LevelOfTranslates](LevelOfTranslates.lean) → [Classes/UnipotentCoefficients](../Classes/UnipotentCoefficients.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

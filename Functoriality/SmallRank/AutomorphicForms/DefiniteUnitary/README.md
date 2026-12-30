@@ -16,17 +16,52 @@ One exit from this directory is [SplitPlaceLevels](SplitPlaceLevels.lean), impor
 
 [DefiniteUnitary/SplitPlaceLevels](SplitPlaceLevels.lean) → [SupercuspidalCongruences/PadicWeight](../../PadicGroups/SupercuspidalCongruences/PadicWeight.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SplitPlaceLevels.lean](SplitPlaceLevels.lean#L473) at line 473
+## Statement of `dec`
 
-~~~lean
-theorem exists_eigenvector_of_level (hs : LocA.Spl j1 p) (hM : IsSmoothAdmissibleUnitarisable M) (hN : IsIrreducibleSubrepresentation M N) {K : Subgroup G1} (cK : IsCompact (K : Set G1))
-~~~
+In this directory, [DefiniteUnitary.SplitPlaceLevels](SplitPlaceLevels.lean#L398) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RationalHighestWeightModel.lean](RationalHighestWeightModel.lean#L221) at line 221
+- $( \mathsf{hs} : \mathsf{LocA} . \mathsf{Spl} \thinspace \mathsf{j1} \thinspace p )$
 
-~~~lean
-theorem model {a : Fin n → ℤ} {ξ : GL (Fin n) ℂ →* Mat d ℂ} (h : DefiniteUnitaryGroup.IsHighestWeightRep a ξ) : ∃ A Ai : Mat d ℂ, A * Ai = 1 ∧ Ai * A = 1 ∧
-~~~
+- $( g : H )$
+
+The conclusion is
+
+$$
+\exists a \thinspace b , p \thinspace b = 1 \land g = \mathsf{j1} \thinspace a \cdot b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dec
+    (hs : LocA.Spl j1 p)
+    (g : H) :
+    ∃ a b, p b = 1 ∧ g = j1 a * b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SplitPlaceSequence"]
+    m1["SplitPlaceLevels"]
+    m2["RestrictedProduct"]
+    m3["SingleCosetForms"]
+    m4["SupercuspidalComponent"]
+    m5["EllAdicCoefficients"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[UnitaryComparison.SplitPlaceSequence](../../TraceFormula/UnitaryComparison/SplitPlaceSequence.lean) · [DefiniteUnitary.SplitPlaceLevels](SplitPlaceLevels.lean) · [GeneralLinearGroup.RestrictedProduct](../../Adeles/GeneralLinearGroup/RestrictedProduct.lean) · [CocompactLattices.SingleCosetForms](../CocompactLattices/SingleCosetForms.lean) · [DefiniteUnitary.SupercuspidalComponent](SupercuspidalComponent.lean) · [DefiniteUnitary.EllAdicCoefficients](EllAdicCoefficients.lean)
 
 ## Files here
 
@@ -86,5 +121,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DefiniteUnitaryEveryRank | 7 | [DefiniteUnitary/Congruences](Congruences.lean) → [DefiniteUnitaryEveryRank/Congruences](../DefiniteUnitaryEveryRank/Congruences.lean) |
 | ArtinConjecture | 5 | [DefiniteUnitary/HyperspecialSubgroup](HyperspecialSubgroup.lean) → [BaseChangeMultiplicity/LocalComponentIso](../../../../ArtinConjecture/GaloisFields/AutomorphicForms/BaseChangeMultiplicity/LocalComponentIso.lean) |
 | TraceFormula | 4 | [DefiniteUnitary/StandardFrame](StandardFrame.lean) → [UnitaryGeometricSide/StandardAlgebra](../../TraceFormula/UnitaryGeometricSide/StandardAlgebra.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

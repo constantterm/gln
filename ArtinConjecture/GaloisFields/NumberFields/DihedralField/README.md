@@ -16,17 +16,50 @@ One exit from this directory is [Properties](Properties.lean), imported by [Line
 
 [DihedralField/Properties](Properties.lean) → [Assembly/Part03](../../../SolubleLayers/LinearMethod/Assembly/Part03.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Properties.lean](Properties.lean#L6) at line 6
+## Statement of `mem_iff_fix`
 
-~~~lean
-theorem ArtinGalois.BNodes2.dihedralStepTotallyRealClaims_holds : ArtinGalois.BNodes2.DihedralStepTotallyRealClaims := by
-~~~
+In this directory, [DihedralField.CyclicExtension](CyclicExtension.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Existence.lean](Existence.lean#L6) at line 6
+- $( L : \mathsf{Fld} )$
 
-~~~lean
-theorem ArtinGalois.BNodes13.dihedralClassExists_holds : ArtinGalois.BNodes13.DihedralClassExists := by
-~~~
+- $( x : \mathsf{Qb} )$
+
+The conclusion is
+
+$$
+x \in L \leftrightarrow \forall h \in \mathsf{Gal} \thinspace L , h \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_iff_fix
+    (L : Fld)
+    (x : Qb) :
+    x ∈ L ↔ ∀ h ∈ Gal L, h x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cosets"]
+    m1["CyclicExtension"]
+    m2["Decomposition<br/>OnSquareRoots"]
+    m3["FrobeniusSquares"]
+    m4["CyclicChain"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[DihedralField.Cosets](Cosets.lean) · [DihedralField.CyclicExtension](CyclicExtension.lean) · [DihedralField.DecompositionOnSquareRoots](DecompositionOnSquareRoots.lean) · [DihedralField.FrobeniusSquares](FrobeniusSquares.lean) · [LinkSpecialisation.CyclicChain](../../Families/LinkSpecialisation/CyclicChain.lean)
 
 ## Files here
 
@@ -77,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 3 | [DihedralField/SplitTotallyReal](SplitTotallyReal.lean) → [DistinctConjugates/RealSubfield](../../GaloisRepresentations/DistinctConjugates/RealSubfield.lean) |
 | Assembly | 2 | [DihedralField/ComplexConjugation](ComplexConjugation.lean) → [PartnerRepresentation/Existence](../../Assembly/PartnerRepresentation/Existence.lean) |
 | Families | 2 | [DihedralField/Properties](Properties.lean) → [DatumExistence/Main](../../Families/DatumExistence/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

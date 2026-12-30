@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [PCurvature/Trace
 
 [FrobeniusPowers/Main](Main.lean) → [TraceFormula/RankinPurity](../RankinPurity.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L54) at line 54
+## Statement of `frobAt_zero`
 
-~~~lean
-theorem exists_poles_tensor {J : Type} [Fintype J] [DecidableEq J] [Nonempty J] {q : K[X]} {S : J → Sys K ι} {g : J → Matrix ι ι K⟦X⟧}
-~~~
+In this directory, [FrobeniusPowers.Iterates](Iterates.lean#L42) gives the following theorem. Section variables and instances remain in scope.
 
-From [TensorProduct.lean](TensorProduct.lean#L187) at line 187
+The conclusion is
 
-~~~lean
-theorem solvable_tensorSys {K J ι : Type*} [NormedField K] [IsUltrametricDist K] [CharZero K] [Fintype J] [DecidableEq J] [Nonempty J] [Fintype ι]
-~~~
+$$
+\mathsf{frobAt} \thinspace q \thinspace Q \thinspace g \thinspace \alpha \thinspace 0 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem frobAt_zero :
+    frobAt q Q g α 0 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TensorProduct"]
+    m1["Iterates"]
+    m2["Formal"]
+    m3["Overconvergent<br/>Series.Main"]
+    m4["FrobeniusPowers.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FrobeniusPowers.TensorProduct](TensorProduct.lean) · [FrobeniusPowers.Iterates](Iterates.lean) · [Nuclear.Formal](../Nuclear/Formal.lean) · [OverconvergentSeries.Main](../OverconvergentSeries/Main.lean) · [FrobeniusPowers.Main](Main.lean)
 
 ## Files here
 
@@ -58,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | DeterminantalWeights | 1 | [FrobeniusPowers/TensorProduct](TensorProduct.lean) → [DeterminantalWeights/JordanDecomposition](../DeterminantalWeights/JordanDecomposition.lean) |
 | RankinPurity.lean | 1 | [FrobeniusPowers/Main](Main.lean) → [TraceFormula/RankinPurity](../RankinPurity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

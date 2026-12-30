@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [TestPolynomial/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `isFiniteMeasure_and_measureReal_univ_le_one`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.xMem_holds : ArtinGalois.AutomorphicHeckeAnalysis.TestPolynomialLengthInput := ArtinGaloisProofs.a12_s12.testPolynomial_mem
-~~~
+In this directory, [TestPolynomial.NormBound](NormBound.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HighRankTerms.lean](HighRankTerms.lean#L20) at line 20
+- $\lbrace \mathsf{Bs} : \mathsf{Base} \rbrace$
 
-~~~lean
-theorem highRank_bound : TestPolynomialHighRankTerms := by
-~~~
+- $( W : \mathbf{N1} \thinspace \mathsf{Bs} )$
+
+Here $\mathbf{N1}$ denotes `TowerWithFamilies`, $\mathbf{N2}$ denotes `IsFiniteMeasure`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace W . \mu K \land W . \mu K . \mathsf{real} \thinspace \mathsf{Set} . \mathsf{univ} \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isFiniteMeasure_and_measureReal_univ_le_one
+    {Bs : Base}
+    (W : TowerWithFamilies Bs) :
+    IsFiniteMeasure W.μK ∧ W.μK.real Set.univ ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TruncationBound"]
+    m1["NormBound"]
+    m2["WeightBound"]
+    m3["SupremumBound"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[TestPolynomial.TruncationBound](TruncationBound.lean) · [TestPolynomial.NormBound](NormBound.lean) · [TestPolynomial.WeightBound](WeightBound.lean) · [TestPolynomial.SupremumBound](SupremumBound.lean)
 
 ## Files here
 
@@ -71,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [TestPolynomial/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

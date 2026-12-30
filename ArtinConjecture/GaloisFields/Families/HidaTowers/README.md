@@ -16,17 +16,54 @@ One exit from this directory is [Joint](Joint.lean), imported by [LinearMethod/A
 
 [HidaTowers/Joint](Joint.lean) → [Assembly/Tower](../../../SolubleLayers/LinearMethod/Assembly/Tower.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Joint.lean](Joint.lean#L6) at line 6
+## Statement of `reach_chain`
 
-~~~lean
-theorem ArtinGalois.ZV.jointTower_holds : ArtinGalois.ZV.SliceTowerReduction := by
-~~~
+In this directory, [HidaTowers.DatumOverExtension](DatumOverExtension.lean#L59) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Zeta.lean](Zeta.lean#L5) at line 5
+- $( F : \mathbb{N} \to \mathsf{Fld} )$
 
-~~~lean
-theorem ArtinGalois.SlicedFamiliesZeta.slicedFamiliesZeta_holds : ArtinGalois.SlicedFamiliesZeta.CentralCharacterCongruenceOfFamily := by
-~~~
+- $( e : \mathbb{N} \to \mathbb{N} )$
+
+- $( m : \mathbb{N} )$
+
+- $( h : \forall i \lt m , \mathsf{ArtinGalois} . \mathsf{Data} . \mathsf{CycExt} \thinspace ( e \thinspace i ) \thinspace ( F \thinspace i ) \thinspace ( F \thinspace ( i + 1 ) ) )$
+
+The conclusion is
+
+$$
+\forall i \le m , \mathsf{Reach} \thinspace ( F \thinspace 0 ) \thinspace ( F \thinspace i )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem reach_chain
+    (F : ℕ → Fld)
+    (e : ℕ → ℕ)
+    (m : ℕ)
+    (h : ∀ i < m, ArtinGalois.Data.CycExt (e i) (F i) (F (i + 1))) :
+    ∀ i ≤ m, Reach (F 0) (F i)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TwoAlteredData"]
+    m1["DatumOverExtension"]
+    m2["ChainData"]
+    m3["Ordinary"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ChangeOfDatum.TwoAlteredData](../ChangeOfDatum/TwoAlteredData.lean) · [HidaTowers.DatumOverExtension](DatumOverExtension.lean) · [HidaSlices.ChainData](../../Statements/HidaSlices/ChainData.lean) · [BaseChangeOfForms.Ordinary](../../../SolubleLayers/AutomorphicForms/ChainsOfForms/BaseChangeOfForms/Ordinary.lean)
 
 ## Files here
 
@@ -65,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 6 | [HidaTowers/ImageFinite](ImageFinite.lean) → [Assembly/HidaTower](../../../SolubleLayers/LinearMethod/Assembly/HidaTower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

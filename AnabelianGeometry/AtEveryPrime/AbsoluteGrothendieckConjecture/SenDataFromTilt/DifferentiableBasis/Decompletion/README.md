@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [SenDataFromTilt/
 
 [Decompletion/Main](Main.lean) → [DifferentiableBasis/Theorem](../Theorem.lean) → … 8 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `decompletionProductFamily_of_two_le_atEveryPrime`
 
-~~~lean
-theorem decompletionProductFamily_of_two_le_atEveryPrime (hp3 : 2 ≤ p) : decompletionProductFamilyAtEveryPrime p := by
-~~~
+In this directory, [Decompletion.Main](Main.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L10) at line 10
+- $( \mathsf{hp3} : 2 \le p )$
 
-~~~lean
-def decompletionProductFamilyAtEveryPrime : Prop :=
-~~~
+Here $\mathbf{N1}$ denotes `decompletionProductFamilyAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem decompletionProductFamily_of_two_le_atEveryPrime
+    (hp3 : 2 ≤ p) :
+    decompletionProductFamilyAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MatrixNearOne"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Sen<br/>DataFromTilt.DifferentiableBasis.Decompletion.Main"]
+    m2["Statement"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.Sen<br/>DataFromTilt.DifferentiableBasis.Decompletion.Main"]
+    m4["Theorem"]
+    m5["Frames"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Decompletion.MatrixNearOne](MatrixNearOne.lean) · [Decompletion.Main](Main.lean) · [Decompletion.Statement](Statement.lean) · [Decompletion.Main](../../../../../AbsoluteGrothendieckConjecture/SenDataFromTilt/DifferentiableBasis/Decompletion/Main.lean) · [DifferentiableBasis.Theorem](../Theorem.lean) · [TateBound.Frames](../../../SingleWeightOne/TateBound/Frames.lean)
 
 ## Files here
 
@@ -57,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Frame | 1 | [Decompletion/Statement](Statement.lean) → [Frame/Main](../Frame/Main.lean) |
 | SingleWeightOne | 1 | [Decompletion/Main](Main.lean) → [TateBound/Frames](../../../SingleWeightOne/TateBound/Frames.lean) |
 | Theorem.lean | 1 | [Decompletion/Main](Main.lean) → [DifferentiableBasis/Theorem](../Theorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

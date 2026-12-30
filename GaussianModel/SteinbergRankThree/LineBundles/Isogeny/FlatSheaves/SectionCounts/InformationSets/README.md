@@ -16,11 +16,48 @@ One exit from this directory is [Grid](Grid.lean), imported by [FlatSheaves/Sect
 
 [InformationSets/Grid](Grid.lean) → [SectionCounts/InformationSets](../InformationSets.lean) → … 13 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [Grid.lean](Grid.lean#L97) at line 97
+## Statement of `quad_pos`
 
-~~~lean
-theorem exists_information {β : ℕ → Type*} (Z : ∀ b, β b → Set (ι → ℂ)) (h : P.PosDef) (l : P.det < r)
-~~~
+In this directory, [InformationSets.Grid](Grid.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( h : P . \mathsf{PosDef} )$
+
+- $( z : s \ne 0 )$
+
+The conclusion is
+
+$$
+0 \lt \mathsf{quad} \thinspace P \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem quad_pos
+    (h : P.PosDef)
+    (z : s ≠ 0) :
+    0 < quad P s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EntireFunctions"]
+    m1["Grid"]
+    m2["TwistLemmas"]
+    m3["InformationSets"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ThetaFunctions.EntireFunctions](../../../ThetaFunctions/EntireFunctions.lean) · [InformationSets.Grid](Grid.lean) · [ThetaFunctions.TwistLemmas](../../../ThetaFunctions/TwistLemmas.lean) · [SectionCounts.InformationSets](../InformationSets.lean)
 
 ## Files here
 
@@ -45,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | InformationSets.lean | 1 | [InformationSets/Grid](Grid.lean) → [SectionCounts/InformationSets](../InformationSets.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

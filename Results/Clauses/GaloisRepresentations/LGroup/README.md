@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Results/Main](..
 
 [LGroup/Main](Main.lean) → [Results/Main](../../../Main.lean) → [Results/All](../../../All.lean)
 
-From [Main.lean](Main.lean#L16) at line 16
+## Statement of `invariant`
 
-~~~lean
-theorem MainClauses.ArithmeticGeometry.lGroups : Words ∧ LGroupGaloisRepresentationsTheorem :=
-~~~
+In this directory, [LGroup.CliffordTheory](CliffordTheory.lean#L126) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DescentMain.lean](DescentMain.lean#L9) at line 9
+- $( a : \mathsf{IsBaseChange} \thinspace h \thinspace A \thinspace B )$
 
-~~~lean
-theorem MainClauses.ArithmeticGeometry.descents : Words ∧ Descents :=
-~~~
+The conclusion is
+
+$$
+\forall \sigma \in \mathsf{aut} \thinspace h , \mathsf{cjI} \thinspace \sigma . \mathsf{toRingEquiv} \thinspace B = B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem invariant
+    (a : IsBaseChange h A B) :
+    ∀ σ ∈ aut h, cjI σ.toRingEquiv B = B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DescentStatement"]
+    m1["CliffordTheory"]
+    m2["FormalProperties"]
+    m3["GaloisExtensions"]
+    m4["DescentMain"]
+    m5["Powers"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LGroup.DescentStatement](DescentStatement.lean) · [LGroup.CliffordTheory](CliffordTheory.lean) · [Transfer.FormalProperties](../../AutomorphicForms/Transfer/FormalProperties.lean) · [Transfer.GaloisExtensions](../../AutomorphicForms/Transfer/GaloisExtensions.lean) · [LGroup.DescentMain](DescentMain.lean) · [LawsOfLifts.Powers](../../../AllFields/LawsOfLifts/Powers.lean)
 
 ## Files here
 
@@ -78,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 2 | [LGroup/DescentMain](DescentMain.lean) → [Results/Main](../../../Main.lean) |
 | SatoTateConjugacy | 2 | [LGroup/ShapiroLemma](ShapiroLemma.lean) → [SatoTateConjugacy/HilbertNinetyIdeleClasses](../SatoTateConjugacy/HilbertNinetyIdeleClasses.lean) |
 | SatoTateGroups | 2 | [LGroup/ShapiroLemma](ShapiroLemma.lean) → [SatoTateGroups/FrobeniusDensity](../SatoTateGroups/FrobeniusDensity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

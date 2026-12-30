@@ -16,17 +16,46 @@ One exit from this directory is [Finiteness](Finiteness.lean), imported by [Adel
 
 [FunctionFieldStatements/Finiteness](Finiteness.lean) → [RayClassFiniteness/RationalPlaceQuotient](../../Adeles/RayClassFiniteness/RationalPlaceQuotient.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Finiteness.lean](Finiteness.lean#L25) at line 25
+## Statement of `whittakerSum_idele_invariance`
 
-~~~lean
-theorem ideleClassQuotient_finite : RayClassQuotientFinite := by
-~~~
+In this directory, [FunctionFieldStatements.Inverse](Inverse.lean#L105) gives the following theorem. Section variables and instances remain in scope.
 
-From [Divisor.lean](Divisor.lean#L25) at line 25
+Here $\mathbf{N1}$ denotes `IdeleBallFunctionInvariant`.
 
-~~~lean
-theorem ideleDivisor₂_holds : IdeleDivisorProperties := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem whittakerSum_idele_invariance :
+    IdeleBallFunctionInvariant
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DivisorInverseFiniteness"]
+    m1["Inverse"]
+    m2["Statement"]
+    m3["UnitInvariance"]
+    m4["Invariance"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FunctionFieldStatements.DivisorInverseFiniteness](DivisorInverseFiniteness.lean) · [FunctionFieldStatements.Inverse](Inverse.lean) · [FunctionFieldStatements.Statement](Statement.lean) · [WhittakerZetaSums.UnitInvariance](../../AutomorphicForms/WhittakerZetaSums/UnitInvariance.lean) · [RayClassFiniteness.Invariance](../../Adeles/RayClassFiniteness/Invariance.lean)
 
 ## Files here
 
@@ -56,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Adeles | 4 | [FunctionFieldStatements/Finiteness](Finiteness.lean) → [RayClassFiniteness/RationalPlaceQuotient](../../Adeles/RayClassFiniteness/RationalPlaceQuotient.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

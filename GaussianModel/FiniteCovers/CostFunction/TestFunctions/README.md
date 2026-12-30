@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [FiniteCovers/Cos
 
 [TestFunctions/Main](Main.lean) → [CostFunction/Main](../Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L105) at line 105
+## Statement of `big`
 
-~~~lean
-theorem _root_.FiniteCoverTheory.Cost.Target.testsFit_holds : T.TestFunctionCompatibility G a := fun D => by
-~~~
+In this directory, [TestFunctions.LevelCells](LevelCells.lean#L70) gives the following theorem. Section variables and instances remain in scope.
 
-From [Transfer.lean](Transfer.lean#L107) at line 107
+The conclusion is
 
-~~~lean
-theorem transfer [Linear Z] [P.HasInfinity] (T : Target P) (a : ℕ) : ∃ C > 0, ∀ {D N : ℕ} [NeZero N] {Ω A I : Type} [Finite Ω] [Nonempty Ω] [Nonempty A] [Fintype I] {M : Model G Ω}
-~~~
+$$
+( 50 : \mathbb{R} ) \le Q \land ( 4 \cdot Q : \mathbb{R} ) \le E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem big :
+    (50 : ℝ) ≤ Q ∧ (4 * Q : ℝ) ≤ E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GeneralInductionStep"]
+    m1["LevelCells"]
+    m2["Sums"]
+    m3["GaussianFlagLines"]
+    m4["InductionStep"]
+    m5["TopBox"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TestFunctions.GeneralInductionStep](GeneralInductionStep.lean) · [TestFunctions.LevelCells](LevelCells.lean) · [TestFunctions.Sums](Sums.lean) · [FlagCalculus.GaussianFlagLines](../../Entropy/FlagCalculus/GaussianFlagLines.lean) · [TestFunctions.InductionStep](InductionStep.lean) · [TwistedTests.TopBox](../../GenericPrime/TwistedTests/TopBox.lean)
 
 ## Files here
 
@@ -70,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GenericPrime | 10 | [TestFunctions/Main](Main.lean) → [TwistedTests/LevelChoice](../../GenericPrime/TwistedTests/LevelChoice.lean) |
 | Main.lean | 1 | [TestFunctions/Main](Main.lean) → [CostFunction/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

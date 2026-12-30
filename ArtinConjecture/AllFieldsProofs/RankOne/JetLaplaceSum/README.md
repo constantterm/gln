@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [RankOne/Continua
 
 [JetLaplaceSum/Main](Main.lean) → [ContinuationAlongCurve/JetLaplaceSum](../ContinuationAlongCurve/JetLaplaceSum.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L30) at line 30
+## Statement of `card_half_eq`
 
-~~~lean
-theorem jet_xi_eq_laplaceSum_jets (x : MatRep F.G Unit R) (r : Retr 𝒯 X T) {ι : 𝕆 R →+* C} (pt : IsPoint ι) {m : Emb p u.K → ℤ} (γ : Path 𝒯 t C m)
-~~~
+In a related module on the import path, [ContinuationAlongCurve.Defs](../ContinuationAlongCurve/Defs.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TaylorPoint.lean](TaylorPoint.lean#L31) at line 31
+- $[ \mathsf{HasQuad} \thinspace u . K ]$
 
-~~~lean
-theorem tay_eq (γ : Path 𝒯 t C m) : γ.tay pt = (γ.jetHom C).toRingHom.comp (evH t pt m) := RingHom.ext fun _ => rfl
-~~~
+The conclusion is
+
+$$
+\mathsf{Fintype} . \mathsf{card} \thinspace ( \mathsf{Half} \thinspace u ) = \mathsf{Fintype} . \mathsf{card} \thinspace ( \mathsf{cmType} \thinspace u . K \thinspace t )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem card_half_eq
+    [HasQuad u.K] :
+    Fintype.card (Half u) = Fintype.card (cmType u.K t)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["LaplaceSumNaturality"]
+    m2["Retractions"]
+    m3["TaylorPoint"]
+    m4["GlobalTwistDefs"]
+    m5["HyperplaneJets"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m4 --> m0
+    m5 --> m0
+```
+
+[ContinuationAlongCurve.Defs](../ContinuationAlongCurve/Defs.lean) · [JetLaplaceSum.LaplaceSumNaturality](LaplaceSumNaturality.lean) · [Companions.Retractions](../../../AllFields/EveryField/Companions/Retractions.lean) · [JetLaplaceSum.TaylorPoint](TaylorPoint.lean) · [Companions.GlobalTwistDefs](../../../AllFields/EveryField/Companions/GlobalTwistDefs.lean) · [Companions.HyperplaneJets](../../../AllFields/EveryField/Companions/HyperplaneJets.lean)
 
 ## Files here
 
@@ -54,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ContinuationAlongCurve | 1 | [JetLaplaceSum/Main](Main.lean) → [ContinuationAlongCurve/JetLaplaceSum](../ContinuationAlongCurve/JetLaplaceSum.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

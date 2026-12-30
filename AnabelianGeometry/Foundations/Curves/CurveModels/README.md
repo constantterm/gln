@@ -16,11 +16,61 @@ One exit from this directory is [DivisorReplacement](DivisorReplacement.lean), i
 
 [CurveModels/DivisorReplacement](DivisorReplacement.lean) → [FormChainPoints/PrimeToPTorsion](../FormChainPoints/PrimeToPTorsion.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DivisorReplacement.lean](DivisorReplacement.lean#L16) at line 16
+## Statement of `divisorReplacement_of_specialisation`
 
-~~~lean
-theorem divisorReplacement_of_specialisation (hKp : PlaceDivisorFunctionFieldClause) (hSp0 : RingHomExtendsToSpecialization) (hJR : CurveWithFormFifthStatement) (hJ8 : J8) (hJ8L : J8L) : MdK := by
-~~~
+In this directory, [CurveModels.DivisorReplacement](DivisorReplacement.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{hKp} : \mathbf{N1} )$
+
+- $( \mathsf{hSp0} : \mathbf{N2} )$
+
+- $( \mathsf{hJR} : \mathbf{N3} )$
+
+- $( \mathsf{hJ8} : \mathsf{J8} )$
+
+- $( \mathsf{hJ8L} : \mathsf{J8L} )$
+
+Here $\mathbf{N1}$ denotes `PlaceDivisorFunctionFieldClause`, $\mathbf{N2}$ denotes `RingHomExtendsToSpecialization`, $\mathbf{N3}$ denotes `CurveWithFormFifthStatement`.
+
+The conclusion is
+
+$$
+\mathsf{MdK}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem divisorReplacement_of_specialisation
+    (hKp : PlaceDivisorFunctionFieldClause)
+    (hSp0 : RingHomExtendsToSpecialization)
+    (hJR : CurveWithFormFifthStatement)
+    (hJ8 : J8)
+    (hJ8L : J8L) :
+    MdK
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TwistedModel02"]
+    m1["DivisorReplacement"]
+    m2["PrimeToPTorsion"]
+    m3["Main"]
+    m4["Part07"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[FrobeniusTwist.TwistedModel02](../FrobeniusTwist/TwistedModel02.lean) · [CurveModels.DivisorReplacement](DivisorReplacement.lean) · [FormChainPoints.PrimeToPTorsion](../FormChainPoints/PrimeToPTorsion.lean) · [FormChainPoints.Main](../FormChainPoints/Main.lean) · [Implications.Part07](../../Assembly/Implications/Part07.lean)
 
 ## Files here
 
@@ -45,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FormChainPoints | 1 | [CurveModels/DivisorReplacement](DivisorReplacement.lean) → [FormChainPoints/PrimeToPTorsion](../FormChainPoints/PrimeToPTorsion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

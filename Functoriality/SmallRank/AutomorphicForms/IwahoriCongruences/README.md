@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [GaloisRepresenta
 
 [IwahoriCongruences/Main](Main.lean) → [IwahoriInertia/Main](../../GaloisRepresentations/IwahoriInertia/Main.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L30) at line 30
+## Statement of `rootOfUnity_ne_one`
 
-~~~lean
-theorem fsI (I : SpectralInputs) (car : SupercuspidalForcingCharacters) (hU : Up) (hD : Down) : LocalGlobalTorsion.T.FsI := by
-~~~
+In this directory, [IwahoriCongruences.AbstractCongruence](AbstractCongruence.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CharacterVectors.lean](CharacterVectors.lean#L122) at line 122
+- $\lbrace \psi : \mathsf{AddChar} \thinspace ( \mathsf{ZMod} \thinspace l ) \thinspace \mathbb{C} \rbrace$
 
-~~~lean
-theorem lev (os : LocalOrbitalIntegralBasics) (hl : HeckePreservesSpherical) (lr : LocalTraceProperties) (car : SupercuspidalForcingCharacters) (SA : SoftAt A) (hs : ∀ i a, A.sg i a = 1)
-~~~
+- $( h : \psi \ne 1 )$
+
+The conclusion is
+
+$$
+\mathsf{rt} \thinspace \iota \thinspace \psi \ne 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rootOfUnity_ne_one
+    {ψ : AddChar (ZMod l) ℂ}
+    (h : ψ ≠ 1) :
+    rt ι ψ ≠ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FourierInversion"]
+    m1["AbstractCongruence"]
+    m2["IwahoriCongruences.Main"]
+    m3["IwahoriInertia.Main"]
+    m4["PadicWeight"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[SupercuspidalCongruences.FourierInversion](../../PadicGroups/SupercuspidalCongruences/FourierInversion.lean) · [IwahoriCongruences.AbstractCongruence](AbstractCongruence.lean) · [IwahoriCongruences.Main](Main.lean) · [IwahoriInertia.Main](../../GaloisRepresentations/IwahoriInertia/Main.lean) · [SupercuspidalCongruences.PadicWeight](../../PadicGroups/SupercuspidalCongruences/PadicWeight.lean)
 
 ## Files here
 
@@ -55,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GaloisRepresentations | 1 | [IwahoriCongruences/Main](Main.lean) → [IwahoriInertia/Main](../../GaloisRepresentations/IwahoriInertia/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

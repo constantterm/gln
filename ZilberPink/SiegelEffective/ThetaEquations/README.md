@@ -16,17 +16,57 @@ One exit from this directory is [BoundedDegree](BoundedDegree.lean), imported by
 
 [ThetaEquations/BoundedDegree](BoundedDegree.lean) → [UniformBounds/ConeIdealTree](../UniformBounds/ConeIdealTree.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [BoundedDegree.lean](BoundedDegree.lean#L295) at line 295
+## Statement of `nzd`
 
-~~~lean
-theorem thetaQuotientAlgebraicityOfInputs₂_of : ThetaQuotientAlgebraicityOfInputs := by
-~~~
+In this directory, [ThetaEquations.BoundedDegree](BoundedDegree.lean#L83) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CuttingOutMain.lean](CuttingOutMain.lean#L11) at line 11
+- $\lbrace X : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem cut_closed : SmallRelationsSuffice :=
-~~~
+- $\lbrace f : X \to \mathbb{C} \rbrace$
+
+- $( h : \forall x , f \thinspace x \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `nonZeroDivisors`.
+
+The conclusion is
+
+$$
+f \in \mathbf{N1} \thinspace ( X \to \mathbb{C} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nzd
+    {X : Type}
+    {f : X → ℂ}
+    (h : ∀ x, f x ≠ 0) :
+    f ∈ nonZeroDivisors (X → ℂ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PolynomialGrowth"]
+    m1["BoundedDegree"]
+    m2["ScaleArithmetic"]
+    m3["ZariskiDenseImage"]
+    m4["ConeIdealTree"]
+    m5["EffectiveBound"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ThetaEquations.PolynomialGrowth](PolynomialGrowth.lean) · [ThetaEquations.BoundedDegree](BoundedDegree.lean) · [SiegelEffective.ScaleArithmetic](../ScaleArithmetic.lean) · [WeaklySpecial.ZariskiDenseImage](../../Siegel/WeaklySpecial/ZariskiDenseImage.lean) · [UniformBounds.ConeIdealTree](../UniformBounds/ConeIdealTree.lean) · [SiegelEffective.EffectiveBound](../EffectiveBound.lean)
 
 ## Files here
 
@@ -63,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [ThetaEquations/Statement](Statement.lean) → [Assembly/ConditionalBound](../Assembly/ConditionalBound.lean) |
 | AtypicalForm | 1 | [ThetaEquations/PolynomialGrowth](PolynomialGrowth.lean) → [AtypicalForm/BoundedDegreeForms](../AtypicalForm/BoundedDegreeForms.lean) |
 | UniformBounds | 1 | [ThetaEquations/BoundedDegree](BoundedDegree.lean) → [UniformBounds/ConeIdealTree](../UniformBounds/ConeIdealTree.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

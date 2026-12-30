@@ -16,17 +16,52 @@ One exit from this directory is [PolynomialRoots](PolynomialRoots.lean), importe
 
 [JacquetExponents/PolynomialRoots](PolynomialRoots.lean) → [CuspForms/Main](../../Assembly/CuspForms/Main.lean) → [Conclusions/Automorphy](../../../../Reciprocity/FontaineMazur/Conclusions/Automorphy.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PolynomialRoots.lean](PolynomialRoots.lean#L197) at line 197
+## Statement of `aeval_mem_of_invariant`
 
-~~~lean
-theorem dnF_of (c : QuotientMeasurePeterssonProduct) (l : L2I) : DnF :=
-~~~
+In this directory, [JacquetExponents.PolynomialRoots](PolynomialRoots.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Converse.lean](Converse.lean#L29) at line 29
+- $( h : \forall w \in W , T \thinspace w \in W )$
 
-~~~lean
-theorem jacquetTemperedOfCasselmanBound_holds : JacquetTemperedOfCasselmanBound := ⟨SegmentExponentVanishing.jac, fun K _ _ π v h s => by
-~~~
+- $( p : \mathsf{Polynomial} \thinspace \mathbb{C} )$
+
+The conclusion is
+
+$$
+\forall w \in W , \mathsf{Polynomial} . \mathsf{aeval} \thinspace T \thinspace p \thinspace w \in W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem aeval_mem_of_invariant
+    (h : ∀ w ∈ W, T w ∈ W)
+    (p : Polynomial ℂ) :
+    ∀ w ∈ W, Polynomial.aeval T p w ∈ W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ContractingOperator"]
+    m1["PolynomialRoots"]
+    m2["FunctionsAnd<br/>Representations"]
+    m3["FiniteVectors"]
+    m4["Main"]
+    m5["BoundedVectors"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[JacquetExponents.ContractingOperator](ContractingOperator.lean) · [JacquetExponents.PolynomialRoots](PolynomialRoots.lean) · [CuspForms.FunctionsAndRepresentations](../../Assembly/CuspForms/FunctionsAndRepresentations.lean) · [CuspFormVectors.FiniteVectors](../../AutomorphicForms/CuspFormVectors/FiniteVectors.lean) · [CuspForms.Main](../../Assembly/CuspForms/Main.lean) · [CuspFormCorrespondence.BoundedVectors](../../../../Results/Clauses/AutomorphicForms/CuspFormCorrespondence/BoundedVectors.lean)
 
 ## Files here
 
@@ -65,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 14 | [JacquetExponents/PolynomialRoots](PolynomialRoots.lean) → [Temperedness/GlobalConverse](../../AutomorphicForms/Temperedness/GlobalConverse.lean) |
 | Reciprocity | 9 | [JacquetExponents/Converse](Converse.lean) → [LocalGlobal/WeilDeligneTwists](../../../../Reciprocity/RegularWeight/GaloisRepresentations/LocalGlobal/WeilDeligneTwists.lean) |
 | Results | 8 | [JacquetExponents/PolynomialRoots](PolynomialRoots.lean) → [CuspFormCorrespondence/BoundedVectors](../../../../Results/Clauses/AutomorphicForms/CuspFormCorrespondence/BoundedVectors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

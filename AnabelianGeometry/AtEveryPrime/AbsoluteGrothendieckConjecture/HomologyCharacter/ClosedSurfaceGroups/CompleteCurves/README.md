@@ -16,17 +16,50 @@ One exit from this directory is [LocalTheoremFromWeights](LocalTheoremFromWeight
 
 [CompleteCurves/LocalTheoremFromWeights](LocalTheoremFromWeights.lean) → [InertiaLocalTheorem/SectionOverOpenSubgroup](../../InertiaLocalTheorem/SectionOverOpenSubgroup.lean) → … 4 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [LocalTheoremFromWeights.lean](LocalTheoremFromWeights.lean#L16) at line 16
+## Statement of `towerAction_one₂_atEveryPrime`
 
-~~~lean
-theorem wf_In_atEveryPrime : InAtEveryPrime p :=
-~~~
+In this directory, [CompleteCurves.TowerEmbedding](TowerEmbedding.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L38) at line 38
+- $( T : \mathbf{N1} \thinspace A )$
 
-~~~lean
-theorem closedSurfaceTowers_End_atEveryPrime : CurveOfOpenAndPointsAtEveryPrime p := CompleteCurveConclusion.as_end_atEveryPrime (closedSurfaceTowers_Same_atEveryPrime p) (closedSurfaceTowers_Fix_atEver…
-~~~
+- $( z : T . \mathsf{KK} )$
+
+Here $\mathbf{N1}$ denotes `Pre0AtEveryPrime`.
+
+The conclusion is
+
+$$
+T . a \thinspace 1 \thinspace z = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem towerAction_one₂_atEveryPrime
+    (T : Pre0AtEveryPrime A)
+    (z : T.KK) :
+    T.a 1 z = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Homology<br/>Character.ClosedSurfaceGroups.CompleteCurves.TowerEmbedding"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.Homology<br/>Character.ClosedSurfaceGroups.CompleteCurves.TowerEmbedding"]
+    m3["UnramifiedSection"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CompleteCurves.Statement](Statement.lean) · [CompleteCurves.TowerEmbedding](TowerEmbedding.lean) · [CompleteCurves.TowerEmbedding](../../../../../AbsoluteGrothendieckConjecture/HomologyCharacter/ClosedSurfaceGroups/CompleteCurves/TowerEmbedding.lean) · [CompleteCurves.UnramifiedSection](UnramifiedSection.lean)
 
 ## Files here
 
@@ -77,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CrossedProducts | 2 | [CompleteCurves/Conclusion](Conclusion.lean) → [CrossedProducts/SetSection](../CrossedProducts/SetSection.lean) |
 | InertiaLocalTheorem | 2 | [CompleteCurves/LocalTheoremFromWeights](LocalTheoremFromWeights.lean) → [InertiaLocalTheorem/SectionOverOpenSubgroup](../../InertiaLocalTheorem/SectionOverOpenSubgroup.lean) |
 | SplitTowers | 1 | [CompleteCurves/Statement](Statement.lean) → [SplitTowers/Openness](../SplitTowers/Openness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

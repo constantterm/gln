@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [DihedralAutomorphy/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L27) at line 27
+## Statement of `nrm_zero`
 
-~~~lean
-theorem ArtinGalois.AutomorphyLiftingGlobalData.dihedralAutomorphyOfInduced_holds : ArtinGalois.AutomorphyLiftingGlobalData.DihedralAutomorphyOfInduced := by
-~~~
+In this directory, [DihedralAutomorphy.UnramifiedParameter](UnramifiedParameter.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IrreducibleParameter.lean](IrreducibleParameter.lean#L43) at line 43
+- $\lbrace x : \mathbf{N1} . \mathsf{LF} \rbrace$
 
-~~~lean
-theorem irr_of {F : Fld} [NumberField F] {p n : ℕ} [Fact p.Prime] (ι : Ql p ≃+* ℂ) (ρ : Rep p n)
-~~~
+- $( w : x . W )$
+
+Here $\mathbf{N1}$ denotes `LocalCorrespondence`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathsf{LF} . \mathsf{nrm} \thinspace 0 \thinspace w = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nrm_zero
+    {x : LocalCorrespondence.LF}
+    (w : x.W) :
+    LocalCorrespondence.LF.nrm 0 w = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HodgeTateWeights"]
+    m1["UnramifiedParameter"]
+    m2["WittIdempotents"]
+    m3["WeilDeligneTwists"]
+    m4["WeilGroupDensity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AdmissibleRepresentations.HodgeTateWeights](../../../../Functoriality/SmallRank/PadicHodgeTheory/AdmissibleRepresentations/HodgeTateWeights.lean) · [DihedralAutomorphy.UnramifiedParameter](UnramifiedParameter.lean) · [AdmissibleRepresentations.WittIdempotents](../../../../Functoriality/SmallRank/PadicHodgeTheory/AdmissibleRepresentations/WittIdempotents.lean) · [LocalGlobal.WeilDeligneTwists](../../../../Reciprocity/RegularWeight/GaloisRepresentations/LocalGlobal/WeilDeligneTwists.lean) · [DihedralAutomorphy.WeilGroupDensity](WeilGroupDensity.lean)
 
 ## Files here
 
@@ -59,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [DihedralAutomorphy/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

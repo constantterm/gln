@@ -16,17 +16,47 @@ One exit from this directory is [GoodSubsheaves](GoodSubsheaves.lean), imported 
 
 [Charts/GoodSubsheaves](GoodSubsheaves.lean) → [RationalSubmodules/InvariantFormulas](../RationalSubmodules/InvariantFormulas.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GoodSubsheaves.lean](GoodSubsheaves.lean#L223) at line 223
+## Statement of `IsClosure.made`
 
-~~~lean
-theorem cogen_space : ∃ s : ∀ a, Fin (size (margin β)) → (W.T a ⟶ W.T W.last), (∀ a n, s a n ∈ W.sec _ _) ∧
-~~~
+In this directory, [Charts.GoodSubsheaves](GoodSubsheaves.lean#L84) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HomologicalFunctor.lean](HomologicalFunctor.lean#L48) at line 48
+- $\lbrace C : W . \mathsf{Good} \thinspace M \rbrace$
 
-~~~lean
-theorem accurate_of_dim {L : Lin} [Ranked L] {Φ : ℕ → Chart N L} {F : ℕ → RankFn D} (pos : 0 < σ.rk 0 N)
-~~~
+The conclusion is
+
+$$
+\mathsf{IsClosure} \thinspace ( W . \mathsf{formulas} \thinspace S \thinspace G ) \thinspace C \to C \in W . \mathsf{made} \thinspace S \thinspace G
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsClosure.made
+    {C : W.Good M} :
+    IsClosure (W.formulas S G) C → C ∈ W.made S G
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DefinableApproximation"]
+    m1["GoodSubsheaves"]
+    m2["Defs"]
+    m3["InvariantPairs"]
+    m4["InvariantFormulas"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Charts.DefinableApproximation](DefinableApproximation.lean) · [Charts.GoodSubsheaves](GoodSubsheaves.lean) · [Charts.Defs](Defs.lean) · [Heart.InvariantPairs](../Heart/InvariantPairs.lean) · [RationalSubmodules.InvariantFormulas](../RationalSubmodules/InvariantFormulas.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GenericFibre | 1 | [Charts/HomologicalFunctor](HomologicalFunctor.lean) → [RationalModel/Main](../../GenericFibre/RationalModel/Main.lean) |
 | RationalSubmodules | 1 | [Charts/GoodSubsheaves](GoodSubsheaves.lean) → [RationalSubmodules/InvariantFormulas](../RationalSubmodules/InvariantFormulas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

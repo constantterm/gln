@@ -16,17 +16,46 @@ One exit from this directory is [TensorPowerVanishing](TensorPowerVanishing.lean
 
 [Polarisation/TensorPowerVanishing](TensorPowerVanishing.lean) → [GroupSchemes/LineBundleSections](../../../../../Results/Clauses/AbelianVarieties/GroupSchemes/LineBundleSections.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TensorPowerVanishing.lean](TensorPowerVanishing.lean#L446) at line 446
+## Statement of `pt_left`
 
-~~~lean
-theorem AlgebraicGeometry.Polarisation.subsingleton_HSucc_of_iso_tensorPow_of_finite_kernelPts_of_finrank_pos
-~~~
+In this directory, [Polarisation.BirigidifiedAdditive](BirigidifiedAdditive.lean#L68) gives the following theorem. Section variables and instances remain in scope.
 
-From [TensorPowerVanishingAndRank.lean](TensorPowerVanishingAndRank.lean#L116) at line 116
+The conclusion is
 
-~~~lean
-theorem AlgebraicGeometry.Polarisation.subsingleton_HSucc_and_finrank_eq_pow_mul_of_iso_tensorPow
-~~~
+$$
+( \mathsf{pt} \thinspace f \thinspace x_{0} ) . \mathsf{left} = x_{0} . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pt_left :
+    (pt f x₀).left = x₀.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RelativePicardZero"]
+    m1["BirigidifiedAdditive"]
+    m2["Functor"]
+    m3["OpenCommand"]
+    m4["Birigidified<br/>MultiplicationPullback"]
+    m5["BirigidifiedTorsionFree"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GoodReductionJacobian.RelativePicardZero](../../../Definitions/GoodReductionJacobian/RelativePicardZero.lean) · [Polarisation.BirigidifiedAdditive](BirigidifiedAdditive.lean) · [RelativePicard.Functor](../../../Definitions/RelativePicard/Functor.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [Polarisation.BirigidifiedMultiplicationPullback](BirigidifiedMultiplicationPullback.lean) · [Polarisation.BirigidifiedTorsionFree](BirigidifiedTorsionFree.lean)
 
 ## Files here
 
@@ -84,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PicZero | 9 | [Polarisation/PicZeroNoSections](PicZeroNoSections.lean) → [PicZero/TorsionNontrivialOnSubvariety](../PicZero/TorsionNontrivialOnSubvariety.lean) |
 | MumfordBundle | 8 | [Polarisation/BirigidifiedAdditive](BirigidifiedAdditive.lean) → [MumfordBundle/SymmetricBirigidified](../MumfordBundle/SymmetricBirigidified.lean) |
 | LineBundleCohomology | 6 | [Polarisation/SymmetricTensorPowerVanishing](SymmetricTensorPowerVanishing.lean) → [LineBundleCohomology/PicardH0PositiveOfTensorPower](../LineBundleCohomology/PicardH0PositiveOfTensorPower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [BaseChange](BaseChange.lean), imported by [Stat
 
 [AbelianSchemes/BaseChange](BaseChange.lean) → [UnitaryShimuraVariety/ShimuraDatum](../../Statements/UnitaryShimuraVariety/ShimuraDatum.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BaseChange.lean](BaseChange.lean#L96) at line 96
+## Statement of `trivOn_iff`
 
-~~~lean
-theorem factor_holds : Factor := by
-~~~
+In this directory, [AbelianSchemes.BirigidifiedClasses](BirigidifiedClasses.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrobeniusSymmetricTensors.lean](FrobeniusSymmetricTensors.lean#L355) at line 355
+- $( Q : \mathsf{Pic} \thinspace ( \mathsf{pullback} \thinspace X . f \thinspace X . f ) )$
 
-~~~lean
-theorem frob_holds : Frob := FiniteSubgroupOrder.Frob_of isogOf_holds FrobeniusSymmetricTensors.frobV_holds FrobeniusSymmetricTensors.frobeniusPullbackPower_holds
-~~~
+The conclusion is
+
+$$
+\mathsf{TrivOn} \thinspace Q \thinspace \varphi \leftrightarrow \mathsf{pbc} \thinspace ( \mathsf{g2} \thinspace \mathsf{hb} ) \thinspace Q = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem trivOn_iff
+    (Q : Pic (pullback X.f X.f)) :
+    TrivOn Q φ ↔ pbc (g2 hb) Q = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DescentAlongInjective"]
+    m1["BirigidifiedClasses"]
+    m2["AbelianSchemes"]
+    m3["JacobianIsomorphism<br/>LocusClosed"]
+    m4["GoodReduction"]
+    m5["IsogenyRelation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocallyIsomorphicOnBase.DescentAlongInjective](../../../../AlgebraicGeometry/CurvesAndAbelianSchemes/Theorems/Schemes/LocallyIsomorphicOnBase/DescentAlongInjective.lean) · [AbelianSchemes.BirigidifiedClasses](BirigidifiedClasses.lean) · [UnitaryShimuraVariety.AbelianSchemes](../../Statements/UnitaryShimuraVariety/AbelianSchemes.lean) · [LineBundles.JacobianIsomorphismLocusClosed](../../../../AlgebraicGeometry/CurvesAndAbelianSchemes/Theorems/AbelianVarieties/LineBundles/JacobianIsomorphismLocusClosed.lean) · [AbelianSchemes.GoodReduction](GoodReduction.lean) · [AbelianSchemes.IsogenyRelation](IsogenyRelation.lean)
 
 ## Files here
 
@@ -85,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 16 | [AbelianSchemes/BaseChange](BaseChange.lean) → [UnitaryShimuraVariety/DiscreteValuationCompletion](../../Assembly/UnitaryShimuraVariety/DiscreteValuationCompletion.lean) |
 | ComplexUniformization | 12 | [AbelianSchemes/BaseChange](BaseChange.lean) → [ComplexUniformization/ContinuousFamiliesWeilPairing](../ComplexUniformization/ContinuousFamiliesWeilPairing.lean) |
 | EllipticCurves | 6 | [AbelianSchemes/Isogenies](Isogenies.lean) → [OverCMFields/QuadraticOrderIsogeny](../../EllipticCurves/OverCMFields/QuadraticOrderIsogeny.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

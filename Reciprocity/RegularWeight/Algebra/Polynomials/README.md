@@ -16,17 +16,46 @@ One exit from this directory is [IntegralExtensionHomomorphism](IntegralExtensio
 
 [Polynomials/IntegralExtensionHomomorphism](IntegralExtensionHomomorphism.lean) → [GaloisPoints/PointIdeals](../../GaloisRepresentations/GaloisPoints/PointIdeals.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IntegralExtensionHomomorphism.lean](IntegralExtensionHomomorphism.lean#L1403) at line 1403
+## Statement of `offDiagonal_blocks_mul_eq_one`
 
-~~~lean
-theorem map_eq_of_near {M : ℕ} (P Q : Matrix (Fin m) (Fin m) (OE E'))
-~~~
+In this directory, [Polynomials.IntegralExtensionHomomorphism](IntegralExtensionHomomorphism.lean#L956) gives the following theorem. Section variables and instances remain in scope.
 
-From [TracesOfPowers.lean](TracesOfPowers.lean#L160) at line 160
+The conclusion is
 
-~~~lean
-theorem alg_all : ∀ (m : ℕ) (F : Type) [Field F] [CharZero F] (M : Matrix (Fin m) (Fin m) F) (a : Fin m → F),
-~~~
+$$
+\mathsf{X0} \thinspace D \cdot \mathsf{Y0} \thinspace D = 1 \land \mathsf{Y0} \thinspace D \cdot \mathsf{X0} \thinspace D = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem offDiagonal_blocks_mul_eq_one :
+    X0 D * Y0 D = 1 ∧ Y0 D * X0 D = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["IntegralExtension<br/>Homomorphism"]
+    m2["Statement"]
+    m3["CMFields"]
+    m4["PointIdeals"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [Polynomials.IntegralExtensionHomomorphism](IntegralExtensionHomomorphism.lean) · [LocalLiftingRings.Statement](../../../../Functoriality/SmallRank/GaloisRepresentations/LocalLiftingRings/Statement.lean) · [Towers.CMFields](../../../../Functoriality/SmallRank/NumberFields/Towers/CMFields.lean) · [GaloisPoints.PointIdeals](../../GaloisRepresentations/GaloisPoints/PointIdeals.lean) · [IwahoriPatching.Main](../../GaloisRepresentations/IwahoriPatching/Main.lean)
 
 ## Files here
 
@@ -60,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 17 | [Polynomials/IntegralExtensionHomomorphism](IntegralExtensionHomomorphism.lean) → [GaloisPoints/PointIdeals](../../GaloisRepresentations/GaloisPoints/PointIdeals.lean) |
 | HeckeAlgebras | 1 | [Polynomials/PseudoDivision](PseudoDivision.lean) → [TaylorWilesLevel/FreeModule](../../HeckeAlgebras/TaylorWilesLevel/FreeModule.lean) |
 | LinearAlgebra | 1 | [Polynomials/Discriminants](Discriminants.lean) → [Minors/JordanBases](../../LinearAlgebra/Minors/JordanBases.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,58 @@ One exit from this directory is [EtaleChart](EtaleChart.lean), imported by [Etal
 
 [SmoothSchemes/EtaleChart](EtaleChart.lean) → [MiddleDegreeVanishing/FunctionalSymmetry](../../EtaleCohomology/MiddleDegreeVanishing/FunctionalSymmetry.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EtaleChart.lean](EtaleChart.lean#L459) at line 459
+## Statement of `mem_prime_dual`
 
-~~~lean
-theorem loSq (hP : PieceCalculus Λ) {X' X : SmallScheme₂} {p' : TruncationPiece X'} {g : X' ⟶ X} {p : TruncationPiece X} {K' : D Λ X'} {K : D Λ X} (φ : DerivedArrowOver g 0 K' K)
-~~~
+In this directory, [SmoothSchemes.EtaleChart](EtaleChart.lean#L207) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TorsionFreeChart.lean](TorsionFreeChart.lean#L787) at line 787
+- $\lbrace \kappa : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem kzEof (Λ : Type) [CommRing Λ] {l : ℕ} (hM : ModelProperties Λ l) : ChartSystemAssembly Λ l := by
-~~~
+- $[ \mathsf{Field} \thinspace \kappa ]$
+
+- $( p : \mathsf{PrimeSpectrum} \thinspace ( \mathsf{DualNumber} \thinspace \kappa ) )$
+
+- $( a : \mathsf{DualNumber} \thinspace \kappa )$
+
+The conclusion is
+
+$$
+a \in p . \mathsf{asIdeal} \leftrightarrow a . \mathsf{fst} = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_prime_dual
+    {κ : Type}
+    [Field κ]
+    (p : PrimeSpectrum (DualNumber κ))
+    (a : DualNumber κ) :
+    a ∈ p.asIdeal ↔ a.fst = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EtaleSheaves"]
+    m1["EtaleChart"]
+    m2["AffineSpace"]
+    m3["ModelsAndPoints"]
+    m4["TorsionFreeChart"]
+    m5["FunctionalSymmetry"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Foundations.EtaleSheaves](../../../../Functoriality/SmallRank/EtaleCohomology/Foundations/EtaleSheaves.lean) · [SmoothSchemes.EtaleChart](EtaleChart.lean) · [ProperBaseChange.AffineSpace](../../../../Functoriality/SmallRank/EtaleCohomology/ProperBaseChange/AffineSpace.lean) · [NearbyCycleOperators.ModelsAndPoints](../../EtaleCohomology/NearbyCycleOperators/ModelsAndPoints.lean) · [SmoothSchemes.TorsionFreeChart](TorsionFreeChart.lean) · [MiddleDegreeVanishing.FunctionalSymmetry](../../EtaleCohomology/MiddleDegreeVanishing/FunctionalSymmetry.lean)
 
 ## Files here
 
@@ -56,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EtaleCohomology | 3 | [SmoothSchemes/EtaleChart](EtaleChart.lean) → [MiddleDegreeVanishing/FunctionalSymmetry](../../EtaleCohomology/MiddleDegreeVanishing/FunctionalSymmetry.lean) |
 | ModuliSpaces | 1 | [SmoothSchemes/GenericResidueField](GenericResidueField.lean) → [IwahoriModels/Main](../../ModuliSpaces/IwahoriModels/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

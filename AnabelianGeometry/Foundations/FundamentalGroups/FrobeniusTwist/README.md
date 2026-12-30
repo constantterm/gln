@@ -16,17 +16,51 @@ One exit from this directory is [FrobeniusPower](FrobeniusPower.lean), imported 
 
 [FrobeniusTwist/FrobeniusPower](FrobeniusPower.lean) → [CompositeValuation/Frobenius](../CompositeValuation/Frobenius.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FrobeniusPower.lean](FrobeniusPower.lean#L86) at line 86
+## Statement of `towerIsConj_inner`
 
-~~~lean
-theorem liesOverSet_comap_galois_iff (ga : towerGaloisGroup₂ k L A l S) (W : ValuationSubring (twT k L A l S)) :
-~~~
+In this directory, [FrobeniusTwist.Conjugation](Conjugation.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L11) at line 11
+$$
+( \mathsf{ga} \thinspace g : \mathbf{N1}_{2} \thinspace k \thinspace L \thinspace A \thinspace l \thinspace S )
+$$
 
-~~~lean
-theorem tower_match_symm : matchSymmetric := by
-~~~
+Here $\mathbf{N1}$ denotes `towerGaloisGroup`.
+
+The conclusion is
+
+$$
+\mathsf{twIsConj} \thinspace \mathsf{ga} . \mathsf{toRingEquiv} \thinspace g \thinspace ( \mathsf{ga} \cdot g \cdot \mathsf{ga}^{-1} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem towerIsConj_inner
+    (ga g : towerGaloisGroup₂ k L A l S) :
+    twIsConj ga.toRingEquiv g (ga * g * ga⁻¹)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Conjugation"]
+    m2["TwistSymmetry"]
+    m3["Main"]
+    m4["Statement"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[GenericTower.Basic](../GenericTower/Basic.lean) · [FrobeniusTwist.Conjugation](Conjugation.lean) · [FrobeniusTwist.TwistSymmetry](TwistSymmetry.lean) · [FrobeniusTwist.Main](Main.lean) · [CurveTraceFormula.Statement](../../TraceFormula/CurveTraceFormula/Statement.lean)
 
 ## Files here
 
@@ -58,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CompositeValuation | 1 | [FrobeniusTwist/FrobeniusPower](FrobeniusPower.lean) → [CompositeValuation/Frobenius](../CompositeValuation/Frobenius.lean) |
 | FrobeniusEigenvectors | 1 | [FrobeniusTwist/FrobeniusPowerOnTower](FrobeniusPowerOnTower.lean) → [FrobeniusEigenvectors/LayerReduction](../FrobeniusEigenvectors/LayerReduction.lean) |
 | GenericTower | 1 | [FrobeniusTwist/Main](Main.lean) → [GenericTower/Reduction](../GenericTower/Reduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

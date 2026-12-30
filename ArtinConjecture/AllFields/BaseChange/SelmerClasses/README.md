@@ -16,17 +16,45 @@ One exit from this directory is [Links](Links.lean), imported by [BaseChange/For
 
 [SelmerClasses/Links](Links.lean) → [FormalExpansion/Main](../FormalExpansion/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Links.lean](Links.lean#L213) at line 213
+## Statement of `AuxiliaryPrimeTowers.toCl_eq_one`
 
-~~~lean
-theorem exists_level_isLink_above (hS : S.Full) (h : F.IsStep F' ψ) (hψ : ψ ∈ S.homs (ZMod p)) (h𝔭 : S.IsZero 𝔭) (ht : S.zetaDifferential ψ ∉ 𝔭) :
-~~~
+In this directory, [SelmerClasses.PairExistence](PairExistence.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CorankOne.lean](CorankOne.lean#L177) at line 177
+- $\lbrace g \rbrace$
 
-~~~lean
-theorem det_of_collision {ρ : MatRep F.G Unit Ω} (r : ρ.IsRep A S.set) {ℓ : F.G →* Ω} (e : ∀ g, ρ g () () = ℓ g) (hZ : IsPrimeSet F.G Z) (hw : w ∈ Z)
-~~~
+The conclusion is
+
+$$
+S . \mathsf{toCl} \thinspace g = 1 \leftrightarrow g \in \mathsf{clKer} \thinspace F . G \thinspace S . \mathsf{set}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem AuxiliaryPrimeTowers.toCl_eq_one
+    {g} :
+    S.toCl g = 1 ↔ g ∈ clKer F.G S.set
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnitsKummerClasses"]
+    m1["PairExistence"]
+    m2["ZetaChangeOfLevel"]
+    m3["ThetaValue"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Towers.UnitsKummerClasses](../Towers/UnitsKummerClasses.lean) · [SelmerClasses.PairExistence](PairExistence.lean) · [Towers.ZetaChangeOfLevel](../Towers/ZetaChangeOfLevel.lean) · [SelmerClasses.ThetaValue](ThetaValue.lean)
 
 ## Files here
 
@@ -68,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisPoints | 3 | [SelmerClasses/Links](Links.lean) → [GaloisPoints/SpecialLemmas](../../GaloisPoints/SpecialLemmas.lean) |
 | Artin | 1 | [SelmerClasses/Links](Links.lean) → [Artin/Step](../Artin/Step.lean) |
 | ConicCount | 1 | [SelmerClasses/Main](Main.lean) → [ConicCount/ThetaDivisibility](../ConicCount/ThetaDivisibility.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [SenDataSplitting
 
 [TorsionPullback/Main](Main.lean) → [TorsionTranslateSplitting/QuotientLeafSplitting](../QuotientLeafSplitting.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L15) at line 15
+## Statement of `torsionPointRadius_mem_admissibleNormRadii_atEveryPrime`
 
-~~~lean
-theorem torsionCosetPullback_properties_atEveryPrime {p : ℕ} [Fact p.Prime] (hp3 : 2 ≤ p) (F : completeAlgClosedFieldWithAction p) (S : W4Base p F.Cp F.G)
-~~~
+In a related module on the import path, [MultiplicativeLeafOperator.SpectralNormBound](../../../SingleWeightOne/MultiplicativeLeafOperator/SpectralNormBound.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PullbackEulerOperator.lean](PullbackEulerOperator.lean#L99) at line 99
+- $( \mathsf{hp3} : 2 \le p )$
 
-~~~lean
-theorem torsionCosetPullback_eulerOperator_atEveryPrime (hp3 : 2 ≤ p) (hHT : openActionHodgeTateData p dA eA actA cA upA) (hq : preservesLattice q) {m : ℕ}
-~~~
+- $( m : \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `torsionPointRadius`, $\mathbf{N2}$ denotes `admissibleNormRadii`, $\mathbf{N3}$ denotes `_`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p \thinspace m \in \mathbf{N2} \thinspace \mathbb{C} \mathbf{N3} [ p ] \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem torsionPointRadius_mem_admissibleNormRadii_atEveryPrime
+    (hp3 : 2 ≤ p)
+    (m : ℕ) :
+    torsionPointRadius p m ∈ admissibleNormRadii ℂ_[p] p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SpectralNormBound"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.SenDataSplitting.<br/>TorsionTranslateSplitting.TorsionPullback.SectionGaussBound"]
+    m2["Monomials"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.SenDataSplitting.<br/>TorsionTranslateSplitting.TorsionPullback.SectionGaussBound"]
+    m4["SectionBound"]
+    m5["Theorems"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[MultiplicativeLeafOperator.SpectralNormBound](../../../SingleWeightOne/MultiplicativeLeafOperator/SpectralNormBound.lean) · [TorsionPullback.SectionGaussBound](SectionGaussBound.lean) · [TorsionPullback.Monomials](Monomials.lean) · [TorsionPullback.SectionGaussBound](../../../../../AbsoluteGrothendieckConjecture/SenDataSplitting/TorsionTranslateSplitting/TorsionPullback/SectionGaussBound.lean) · [TorsionPullback.SectionBound](SectionBound.lean) · [SenDataFromTilt.Theorems](../../../SenDataFromTilt/Theorems.lean)
 
 ## Files here
 
@@ -60,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | QuotientLeafSplitting.lean | 1 | [TorsionPullback/Main](Main.lean) → [TorsionTranslateSplitting/QuotientLeafSplitting](../QuotientLeafSplitting.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

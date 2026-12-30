@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Series/Sheaves/M
 
 [Minkowski/Main](Main.lean) → [Sheaves/Main](../Sheaves/Main.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L97) at line 97
+## Statement of `exists_π`
 
-~~~lean
-theorem hasPoles_infty : HasPoles W.infty := by
-~~~
+In this directory, [Minkowski.InfiniteProduct](InfiniteProduct.lean#L88) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FactorExchange.lean](FactorExchange.lean#L48) at line 48
+- $( Y : E . \mathsf{Direct} . \mathsf{Sub} \thinspace \iota )$
 
-~~~lean
-theorem exactSwaps : (Neutral : Class L).ExactSwaps := fun g R r f ι _ X => by
-~~~
+The conclusion is
+
+$$
+\exists F \thinspace X , \mathsf{On} \thinspace ( \mathsf{dom} \thinspace F ) \thinspace X \land E . \pi \thinspace X = Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_π
+    (Y : E.Direct.Sub ι) :
+    ∃ F X, On (dom F) X ∧ E.π X = Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Semistable"]
+    m1["InfiniteProduct"]
+    m2["DirectLimitSwaps"]
+    m3["DirectLimitDegrees"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Minkowski.Semistable](Semistable.lean) · [Minkowski.InfiniteProduct](InfiniteProduct.lean) · [Limit.DirectLimitSwaps](../../../../Foundations/Limit/DirectLimitSwaps.lean) · [Minkowski.DirectLimitDegrees](DirectLimitDegrees.lean)
 
 ## Files here
 
@@ -70,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Sheaves | 3 | [Minkowski/Main](Main.lean) → [Sheaves/Main](../Sheaves/Main.lean) |
 | CountableCopies | 1 | [Minkowski/FactorExchange](FactorExchange.lean) → [CountableCopies/Constants](../CountableCopies/Constants.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

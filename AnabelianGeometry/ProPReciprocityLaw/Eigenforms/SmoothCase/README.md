@@ -16,17 +16,44 @@ One exit from this directory is [Completion](Completion.lean), imported by [Reci
 
 [SmoothCase/Completion](Completion.lean) → [ExtensionsWithoutNodes/CurveFromOuterModel](../../ReciprocityAtEveryPrime/ExtensionsWithoutNodes/CurveFromOuterModel.lean) → [ReciprocityAtEveryPrime/ProPReciprocityAtEveryPrime](../../ReciprocityAtEveryPrime/ProPReciprocityAtEveryPrime.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Completion.lean](Completion.lean#L17) at line 17
+## Statement of `ker_le_geometric`
 
-~~~lean
-theorem exists_completion {p : ℕ} [Fact p.Prime] {K : Type} [Field K] [NumberField K] (f : K →+* PadicAlgCl p) :
-~~~
+In this directory, [SmoothCase.MapsOfFunctionFields](MapsOfFunctionFields.lean#L43) gives the following theorem. Section variables and instances remain in scope.
 
-From [LocalLaw.lean](LocalLaw.lean#L100) at line 100
+The conclusion is
 
-~~~lean
-theorem modelOfNoNode (framed : Weights.WeilIsFramed p) : ModelOfNoNode p := by
-~~~
+$$
+M . f . \mathsf{ker} \le M . C . \mathsf{geometric}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ker_le_geometric :
+    M.f.ker ≤ M.C.geometric
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UniquenessMaps"]
+    m1["MapsOfFunctionFields"]
+    m2["Steps"]
+    m3["Uniqueness"]
+    m4["PuncturedModels"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Complements.UniquenessMaps](../../../ReciprocityLaw/Complements/UniquenessMaps.lean) · [SmoothCase.MapsOfFunctionFields](MapsOfFunctionFields.lean) · [Descent.Steps](../../Descent/Steps.lean) · [SmoothCase.Uniqueness](Uniqueness.lean) · [PuncturedCurves.PuncturedModels](../../PuncturedCurves/PuncturedModels.lean)
 
 ## Files here
 
@@ -64,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProPReciprocityTheorem.lean | 3 | [SmoothCase/CurvesFromFunctionFields](CurvesFromFunctionFields.lean) → [Eigenforms/ProPReciprocityTheorem](../ProPReciprocityTheorem.lean) |
 | PuncturedCurves | 3 | [SmoothCase/GeometricallyProPModels](GeometricallyProPModels.lean) → [PuncturedCurves/CurvesOfGivenType](../../PuncturedCurves/CurvesOfGivenType.lean) |
 | ReciprocityAtEveryPrime | 2 | [SmoothCase/Completion](Completion.lean) → [ExtensionsWithoutNodes/CurveFromOuterModel](../../ReciprocityAtEveryPrime/ExtensionsWithoutNodes/CurveFromOuterModel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

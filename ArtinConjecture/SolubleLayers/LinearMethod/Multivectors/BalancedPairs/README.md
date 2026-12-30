@@ -16,17 +16,50 @@ One exit from this directory is [Basic](Basic.lean), imported by [Analysis/Conti
 
 [BalancedPairs/Basic](Basic.lean) → [ContinuationTwist/TwistFarCharacters](../../../../AllFieldsProofs/Analysis/ContinuationTwist/TwistFarCharacters.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L159) at line 159
+## Statement of `of_high`
 
-~~~lean
-theorem far_level : ∀ᶠ x in Vec.far 𝔈 K, p ≠ 2 → Blk.Level x.n x.χ := by
-~~~
+In this directory, [BalancedPairs.Main](Main.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BlochKatoExponential.lean](BlochKatoExponential.lean#L180) at line 180
+- $\lbrace k : \mathbb{N} \rbrace$
 
-~~~lean
-theorem scales [HasQuad K] (h7 : 7 ≤ p) (D : Blk.Bd Fr) (mu : ∃ ζ : K, IsPrimitiveRoot ζ p) : CharacterCase.Scales Fr 𝔈.toRoots 1 := by
-~~~
+- $( h : \mathsf{High} \thinspace k \thinspace \chi )$
+
+The conclusion is
+
+$$
+\mathsf{IsAlg} \thinspace \chi \land \forall \sigma , k \lt \mathsf{integerWeights} \thinspace \chi \thinspace \sigma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem of_high
+    {k : ℕ}
+    (h : High k χ) :
+    IsAlg χ ∧ ∀ σ, k < integerWeights χ σ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OneBlock"]
+    m1["Main"]
+    m2["WeightRepresentation<br/>Properties"]
+    m3["Analytic"]
+    m4["LocalCompatibility"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[BalancedPairs.OneBlock](OneBlock.lean) · [BalancedPairs.Main](Main.lean) · [LocalModel.WeightRepresentationProperties](../../LocalModel/WeightRepresentationProperties.lean) · [Boundary.Analytic](../Boundary/Analytic.lean) · [Construction.LocalCompatibility](../Construction/LocalCompatibility.lean)
 
 ## Files here
 
@@ -62,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Construction | 4 | [BalancedPairs/Basic](Basic.lean) → [Construction/ProductFormula](../Construction/ProductFormula.lean) |
 | AllFieldsProofs | 3 | [BalancedPairs/Basic](Basic.lean) → [ContinuationTwist/TwistFarCharacters](../../../../AllFieldsProofs/Analysis/ContinuationTwist/TwistFarCharacters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

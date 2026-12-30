@@ -16,17 +16,47 @@ One exit from this directory is [PadicSpan/ShortVectorInBox](PadicSpan/ShortVect
 
 [PadicSpan/ShortVectorInBox](PadicSpan/ShortVectorInBox.lean) → [HodgeTensors/HodgeFormCriterion](../Motives/HodgeTensors/HodgeFormCriterion.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PadicSpan/ShortVectorInBox.lean](PadicSpan/ShortVectorInBox.lean#L114) at line 114
+## Statement of `intToRatMatrix_mul₂`
 
-~~~lean
-theorem finrank_padicSpan {J : Type} [Fintype J] (l : ℕ) [Fact l.Prime] (W : Submodule ℚ (J → ℚ)) :
-~~~
+In this subtree, [IntegralFrames.LatticeBasisTensors](IntegralFrames/LatticeBasisTensors.lean#L68) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteIndex/KernelLattice.lean](FiniteIndex/KernelLattice.lean#L136) at line 136
+- $( A \thinspace B : \mathsf{Mat} \thinspace \mathbb{Z} \thinspace n )$
 
-~~~lean
-theorem lattice {ι G : Type*} [Fintype ι] [AddCommGroup G] [Finite G] (a : (ι → ℤ) →+ G) :
-~~~
+The conclusion is
+
+$$
+\mathsf{zq} \thinspace ( A \cdot B ) = \mathsf{zq} \thinspace A \cdot \mathsf{zq} \thinspace B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem intToRatMatrix_mul₂
+    (A B : Mat ℤ n) :
+    zq (A * B) = zq A * zq B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SymplecticBasis"]
+    m1["LatticeBasisTensors"]
+    m2["ConjugateLatticeForm"]
+    m3["ConjugateTensors"]
+    m4["RationalReductionCred"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[IntegralFrames.SymplecticBasis](IntegralFrames/SymplecticBasis.lean) · [IntegralFrames.LatticeBasisTensors](IntegralFrames/LatticeBasisTensors.lean) · [IntegralFrames.ConjugateLatticeForm](IntegralFrames/ConjugateLatticeForm.lean) · [TateTensors.ConjugateTensors](../GaloisRepresentations/TateTensors/ConjugateTensors.lean) · [SiegelSpace.RationalReductionCred](../ModuliSpaces/SiegelSpace/RationalReductionCred.lean)
 
 ## Subdirectories
 
@@ -55,5 +85,3 @@ theorem lattice {ι G : Type*} [Fintype ι] [AddCommGroup G] [Finite G] (a : (ι
 | GaloisRepresentations | 2 | [IntegralFrames/ConjugateLatticeForm](IntegralFrames/ConjugateLatticeForm.lean) → [TateTensors/ConjugateTensors](../GaloisRepresentations/TateTensors/ConjugateTensors.lean) |
 | Motives | 1 | [PadicSpan/ShortVectorInBox](PadicSpan/ShortVectorInBox.lean) → [HodgeTensors/HodgeFormCriterion](../Motives/HodgeTensors/HodgeFormCriterion.lean) |
 | PadicPeriodBound | 1 | [FiniteIndex/KernelLattice](FiniteIndex/KernelLattice.lean) → [LengthsOfValues/CongruenceLatticeShortVectors](../../../PadicPeriodBound/TranscendenceDegreeOne/Lattices/LengthsOfValues/CongruenceLatticeShortVectors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

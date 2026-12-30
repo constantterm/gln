@@ -16,17 +16,49 @@ One exit from this directory is [Order](Order.lean), imported by [Degenerations/
 
 [Classes/Order](Order.lean) → [Projections/Main](../../HybridCorrelationCriterion/Degenerations/Projections/Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Order.lean](Order.lean#L164) at line 164
+## Statement of `isTrue_iff`
 
-~~~lean
-theorem isTrue_iff {D : S.Prim} : IsTrue (h.prim D) ↔ IsTrue D := by simp [IsTrue, ← h.nef_iff, cl]
-~~~
+In this directory, [Classes.Order](Order.lean#L164) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Roofs.lean](Roofs.lean#L76) at line 76
+- $\lbrace D : S . \mathsf{Prim} \rbrace$
 
-~~~lean
-theorem divides_of_precedes (e : Change V₀ V) (e' : Change V₀ V') (x : Point Ω Ω') (into : ∀ K : Ω.Sub Unit, V.const K → V'.const (x K))
-~~~
+The conclusion is
+
+$$
+\mathsf{IsTrue} \thinspace ( h . \mathsf{prim} \thinspace D ) \leftrightarrow \mathsf{IsTrue} \thinspace D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isTrue_iff
+    {D : S.Prim} :
+    IsTrue (h.prim D) ↔ IsTrue D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DegreeSemicontinuity"]
+    m1["Order"]
+    m2["Roofs"]
+    m3["Rulings"]
+    m4["Specialisation"]
+    m5["OppositeVolume"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Classes.DegreeSemicontinuity](DegreeSemicontinuity.lean) · [Classes.Order](Order.lean) · [Classes.Roofs](Roofs.lean) · [ClassCalculus.Rulings](../../BaseChange/ClassCalculus/Rulings.lean) · [Classes.Specialisation](Specialisation.lean) · [Classes.OppositeVolume](OppositeVolume.lean)
 
 ## Files here
 
@@ -70,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Sides | 4 | [Classes/Values](Values.lean) → [NearClasses/ShallowField](../Sides/NearClasses/ShallowField.lean) |
 | DirectImage | 1 | [Classes/Specialisation](Specialisation.lean) → [DirectImage/ModelSpecialisation](../DirectImage/ModelSpecialisation.lean) |
 | FarModuleProducts.lean | 1 | [Classes/Length](Length.lean) → [Descent/FarModuleProducts](../FarModuleProducts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

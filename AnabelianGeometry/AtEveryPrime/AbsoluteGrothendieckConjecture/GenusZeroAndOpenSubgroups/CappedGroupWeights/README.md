@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [ClosedGroupsModu
 
 [CappedGroupWeights/Main](Main.lean) → [CuspClasses/CuspCocycles](../../ClosedGroupsModuloCusps/CuspClasses/CuspCocycles.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L15) at line 15
+## Statement of `cuspSection_two_le_prime_atEveryPrime`
 
-~~~lean
-theorem cusps_malnormal_openSubgroup_atEveryPrime (hp : 2 ≤ p) (hP : ProP p F) (W : Subgroup F) (hW : IsOpen (W : Set F))
-~~~
+In a related module on the import path, [CuspSections.CuspCocycles](../../ClosedSurfaceGroups/CuspSections/CuspCocycles.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Multiplicities.lean](Multiplicities.lean#L16) at line 16
+- $( X : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem eigen_hom_kills_cusp_of_weight_ne_one_atEveryPrime (hyp : MarkedGaloisHypothesesAtEveryPrime p H0 F ρ α β x) (N : Subgroup F) (hN : IsOpen (N : Set F))
-~~~
+Here $\mathbf{N1}$ denotes `CtxAtEveryPrime`.
+
+The conclusion is
+
+$$
+2 \le p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cuspSection_two_le_prime_atEveryPrime
+    (X : CtxAtEveryPrime p) :
+    2 ≤ p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>GenusZeroAndOpenSubgroups.CappedGroupWeights.Main"]
+    m1["CuspSections.<br/>CuspCocycles"]
+    m2["PuncturedSurface<br/>Weights.Main"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>GenusZeroAndOpenSubgroups.CappedGroupWeights.Main"]
+    m4["CuspClasses.CuspCocycles"]
+    m5["PreimageMarking"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[CappedGroupWeights.Main](Main.lean) · [CuspSections.CuspCocycles](../../ClosedSurfaceGroups/CuspSections/CuspCocycles.lean) · [PuncturedSurfaceWeights.Main](../../PuncturedSurfaceWeights/Main.lean) · [CappedGroupWeights.Main](../../../../AbsoluteGrothendieckConjecture/GenusZeroAndOpenSubgroups/CappedGroupWeights/Main.lean) · [CuspClasses.CuspCocycles](../../ClosedGroupsModuloCusps/CuspClasses/CuspCocycles.lean) · [CuspSections.PreimageMarking](../../ClosedSurfaceGroups/CuspSections/PreimageMarking.lean)
 
 ## Files here
 
@@ -55,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedSurfaceGroups | 2 | [CappedGroupWeights/Main](Main.lean) → [CuspSections/PreimageMarking](../../ClosedSurfaceGroups/CuspSections/PreimageMarking.lean) |
 | ClosedGroupsModuloCusps | 1 | [CappedGroupWeights/Main](Main.lean) → [CuspClasses/CuspCocycles](../../ClosedGroupsModuloCusps/CuspClasses/CuspCocycles.lean) |
 | DeterminantFactorization | 1 | [CappedGroupWeights/Multiplicities](Multiplicities.lean) → [SurfaceGroups/CappedPairing](../../DeterminantFactorization/SurfaceGroups/CappedPairing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

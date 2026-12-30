@@ -16,11 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [WeightIdentity/Main](Main.lean) → [SenOperatorSurfaceGroup/ConditionalTheorem](../ConditionalTheorem.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `id_main_atEveryPrime`
 
-~~~lean
-theorem id_main_atEveryPrime : AbsoluteGrothendieck.SenOperatorClosedSurface.SurfaceTraceIdentityAtEveryPrime p := by
-~~~
+In this directory, [WeightIdentity.Main](Main.lean#L11) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `AbsoluteGrothendieck`, $\mathbf{N2}$ denotes `SenOperatorClosedSurface`, $\mathbf{N3}$ denotes `SurfaceTraceIdentityAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathbf{N2} . \mathbf{N3} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem id_main_atEveryPrime :
+    AbsoluteGrothendieck.SenOperatorClosedSurface.SurfaceTraceIdentityAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>SenOperatorSurfaceGroup.WeightIdentity.Main"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>SenOperatorSurfaceGroup.WeightIdentity.Main"]
+    m2["Statement"]
+    m3["OperatorExistence.Main"]
+    m4["ConditionalTheorem"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[WeightIdentity.Main](../../../../AbsoluteGrothendieckConjecture/SenOperatorSurfaceGroup/WeightIdentity/Main.lean) · [WeightIdentity.Main](Main.lean) · [FreeCover.Statement](../FreeCover/Statement.lean) · [OperatorExistence.Main](../OperatorExistence/Main.lean) · [SenOperatorSurfaceGroup.ConditionalTheorem](../ConditionalTheorem.lean)
 
 ## Files here
 
@@ -47,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ConditionalTheorem.lean | 1 | [WeightIdentity/Main](Main.lean) → [SenOperatorSurfaceGroup/ConditionalTheorem](../ConditionalTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [IdentityTheorem](IdentityTheorem.lean), importe
 
 [TateSeries/IdentityTheorem](IdentityTheorem.lean) → [ClassicalModules/ComparisonEquivariance](../../Families/ClassicalModules/ComparisonEquivariance.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IdentityTheorem.lean](IdentityTheorem.lean#L55) at line 55
+## Statement of `mem_restrictedSeriesSubalgebra`
 
-~~~lean
-theorem ev_ext {R : Type*} [CommRing R] [IsLocalRing R] [IsDomain R]
-~~~
+In this directory, [TateSeries.RestrictedSeries](RestrictedSeries.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PolydiscDifferentialForms.lean](PolydiscDifferentialForms.lean#L1291) at line 1291
+- $\lbrace f : \mathsf{MvPowerSeries} \thinspace \iota \thinspace A \rbrace$
 
-~~~lean
-theorem shift_neg (a : σ → O) (ha : ∀ s, IsTopologicallyNilpotent (a s))
-~~~
+Here $\mathbf{N1}$ denotes `RestrictedSeriesSubalgebra`.
+
+The conclusion is
+
+$$
+f \in \mathbf{N1} \thinspace I \thinspace \iota \leftrightarrow \mathsf{IsRes} \thinspace I \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_restrictedSeriesSubalgebra
+    {f : MvPowerSeries ι A} :
+    f ∈ RestrictedSeriesSubalgebra I ι ↔ IsRes I f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdicSum"]
+    m1["RestrictedSeries"]
+    m2["Units"]
+    m3["PoincareLemma"]
+    m4["Evaluation"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[TateSeries.AdicSum](AdicSum.lean) · [TateSeries.RestrictedSeries](RestrictedSeries.lean) · [TateSeries.Units](Units.lean) · [TateSeries.PoincareLemma](PoincareLemma.lean) · [TateSeries.Evaluation](Evaluation.lean)
 
 ## Files here
 
@@ -69,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Algebra | 1 | [TateSeries/PolydiscDifferentialForms](PolydiscDifferentialForms.lean) → [PowerSeriesVariables/NilpotentEvaluation](../../Algebra/PowerSeriesVariables/NilpotentEvaluation.lean) |
 | HeckeAlgebras | 1 | [TateSeries/AdicSum](AdicSum.lean) → [PatchedPoints/TwistFactor](../../HeckeAlgebras/PatchedPoints/TwistFactor.lean) |
 | Statements | 1 | [TateSeries/IdentityTheorem](IdentityTheorem.lean) → [WeightChange/WeightedSubstitution](../../Statements/WeightChange/WeightedSubstitution.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

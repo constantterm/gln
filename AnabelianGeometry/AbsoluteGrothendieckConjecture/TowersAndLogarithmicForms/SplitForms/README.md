@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [SplitForms/Main](Main.lean) → [TowersAndLogarithmicForms/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `ne_zero_of_linProd_ne_zero₂`
 
-~~~lean
-theorem chowForm_and_generation_and_limitSet_statements : ChowFormSupportEq p ∧ ChowFormHyperplanePoints p ∧ ChowFormSupportDimLeOne p ∧ GenericPointStatement₅ p ∧ BoundedFamilyUltralimitExists p ∧ Limi…
-~~~
+In this directory, [SplitForms.Basic](Basic.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Descent.lean](Descent.lean#L57) at line 57
+- $\lbrace \delta : \mathbb{N} \rbrace$
 
-~~~lean
-theorem linProd_rescale [Infinite Ω] {δ : ℕ} (c : Ω) (y : Fin δ → Fin n → Ω) (β : Fin δ → Ω) (hβ : ∀ i, β i ≠ 0) :
-~~~
+- $\lbrace c : \Omega \rbrace$
+
+- $\lbrace y : \mathsf{Fin} \thinspace \delta \to \mathsf{Fin} \thinspace n \to \Omega \rbrace$
+
+- $( h : \mathsf{linProd} \thinspace c \thinspace y \ne 0 )$
+
+The conclusion is
+
+$$
+c \ne 0 \land \forall i , y \thinspace i \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ne_zero_of_linProd_ne_zero₂
+    {δ : ℕ}
+    {c : Ω}
+    {y : Fin δ → Fin n → Ω}
+    (h : linProd c y ≠ 0) :
+    c ≠ 0 ∧ ∀ i, y i ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PencilStatements"]
+    m1["Basic"]
+    m2["FormOfPoints"]
+    m3["UltrafilterLimits"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[TowersAndLogarithmicForms.PencilStatements](../PencilStatements.lean) · [SplitForms.Basic](Basic.lean) · [SplitForms.FormOfPoints](FormOfPoints.lean) · [LimitsOfForms.UltrafilterLimits](../LimitsOfForms/UltrafilterLimits.lean)
 
 ## Files here
 
@@ -65,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LimitsOfForms | 3 | [SplitForms/Descent](Descent.lean) → [LimitsOfForms/Symmetry](../LimitsOfForms/Symmetry.lean) |
 | Main.lean | 1 | [SplitForms/Main](Main.lean) → [TowersAndLogarithmicForms/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

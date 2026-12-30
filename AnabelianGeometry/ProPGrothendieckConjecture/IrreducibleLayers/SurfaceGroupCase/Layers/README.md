@@ -16,17 +16,47 @@ One exit from this directory is [Frame](Frame.lean), imported by [InfiniteGeomet
 
 [Layers/Frame](Frame.lean) → [OuterAutomorphisms/Main](../../../InfiniteGeometricImage/OuterAutomorphisms/Main.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Frame.lean](Frame.lean#L111) at line 111
+## Statement of `coe_image_map_kappa_eq_ka`
 
-~~~lean
-theorem noFixedClassAndWeightAtPoint_of (uf : ProPGrothendieck.IR.UniversalFrameExists) (fi : ProPGrothendieck.IR.IrreducibleLayersFiniteIndex) (nf : ProPGrothendieck.IR.NoCyclicClassFixedByOpen) (ww : …
-~~~
+In this directory, [Layers.GoodLayers](GoodLayers.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Weights.lean](Weights.lean#L104) at line 104
+- $( G : \mathsf{Subgroup} \thinspace X . E )$
 
-~~~lean
-theorem layer_cyclotomic_weights_le_one (ww : IR.WW) (G : Subgroup X.E) (hG : ∀ x ∈ G, ∃ e, pr e = x ∧ r (π e) = 1) (g1 : IsClosed (G : Set X.E)) (g2 : X.j.range ≤ G) (g3 : G ≤ X.χ.ker) (g4 : Irreducibl…
-~~~
+The conclusion is
+
+$$
+( ( \uparrow ) \thinspace^{\prime \prime} \thinspace ( G . \mathsf{map} \thinspace X . \kappa : \mathsf{Set} \thinspace ( \mathsf{MulAut} \thinspace X . Q ) ) : \mathsf{Set} \thinspace ( X . Q \to X . Q ) ) = \mathsf{ka} \thinspace G
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coe_image_map_kappa_eq_ka
+    (G : Subgroup X.E) :
+    ((↑) '' (G.map X.κ : Set (MulAut X.Q)) : Set (X.Q → X.Q)) = ka G
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FoxMatrixStatements"]
+    m1["GoodLayers"]
+    m2["DeepPowers"]
+    m3["DirectionVanishing"]
+    m4["FiniteOrbitOfLines"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[IrreducibleLayers.FoxMatrixStatements](../../FoxMatrixStatements.lean) · [Layers.GoodLayers](GoodLayers.lean) · [Layers.DeepPowers](DeepPowers.lean) · [Layers.DirectionVanishing](DirectionVanishing.lean) · [Layers.FiniteOrbitOfLines](FiniteOrbitOfLines.lean)
 
 ## Files here
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InertiaAction | 3 | [Layers/DeepPowers](DeepPowers.lean) → [Lemmas/Part06](../../InertiaAction/Lemmas/Part06.lean) |
 | Homomorphisms | 2 | [Layers/GoodLayers](GoodLayers.lean) → [Homomorphisms/DirectionVanishing](../Homomorphisms/DirectionVanishing.lean) |
 | Lemmas | 2 | [Layers/GoodLayers](GoodLayers.lean) → [Lemmas/Part01](../Lemmas/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [TorsionDefs](TorsionDefs.lean), imported by [Th
 
 [Galois/TorsionDefs](TorsionDefs.lean) → [AlgebraicTheta/Part01](../AlgebraicTheta/Part01.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [TorsionDefs.lean](TorsionDefs.lean#L9) at line 9
+## Statement of `exists_generators`
 
-~~~lean
-def Fix (S : Set Ω) : Subgroup (RingAut Ω) where
-~~~
+In this directory, [Galois.Generators](Generators.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PowerFixes.lean](PowerFixes.lean#L26) at line 26
+- $( M : \mathsf{Fld} )$
 
-~~~lean
-theorem exists_pow_fix (S : Finset Qb) (g : RingAut Qb) :
-~~~
+- $[ \mathsf{NumberField} \thinspace M ]$
+
+The conclusion is
+
+$$
+\exists S : \mathsf{Finset} \thinspace \mathsf{Qb} , \forall g : \mathsf{RingAut} \thinspace \mathsf{Qb} , ( \forall a \in S , g \thinspace a = a ) \to g \in \mathsf{Gal} \thinspace M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_generators
+    (M : Fld)
+    [NumberField M] :
+    ∃ S : Finset Qb, ∀ g : RingAut Qb, (∀ a ∈ S, g a = a) → g ∈ Gal M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AbelianVarietyDefs"]
+    m1["Generators"]
+    m2["All"]
+    m3["UnramifiedTwoTorsion"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Reduction.AbelianVarietyDefs](../Reduction/AbelianVarietyDefs.lean) · [Galois.Generators](Generators.lean) · [Assembly.All](../Assembly/All.lean) · [Uniformization.UnramifiedTwoTorsion](../Uniformization/UnramifiedTwoTorsion.lean)
 
 ## Files here
 
@@ -70,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Algebraization | 3 | [Galois/FixedField](FixedField.lean) → [Algebraization/LawPart02](../Algebraization/LawPart02.lean) |
 | FieldEmbeddings | 3 | [Galois/TorsionDefs](TorsionDefs.lean) → [FieldEmbeddings/AlgebraicRange](../FieldEmbeddings/AlgebraicRange.lean) |
 | Ramification | 3 | [Galois/TorsionDefs](TorsionDefs.lean) → [Ramification/InertiaFieldStatement](../Ramification/InertiaFieldStatement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

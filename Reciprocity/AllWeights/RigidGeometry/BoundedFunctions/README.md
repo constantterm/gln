@@ -16,17 +16,47 @@ One exit from this directory is [MeromorphicLemmas](MeromorphicLemmas.lean), imp
 
 [BoundedFunctions/MeromorphicLemmas](MeromorphicLemmas.lean) → [DiscCover/AlgebraicFunctionExpansion](../DiscCover/AlgebraicFunctionExpansion.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MeromorphicLemmas.lean](MeromorphicLemmas.lean#L132) at line 132
+## Statement of `exists_simple_root`
 
-~~~lean
-theorem exists_rat (τ₀ : ℚ_[p]) (m : ℕ) : ∃ (q : ℚ) (c : ℚ_[p]), ‖c‖ < 1 ∧ (q : ℚ_[p]) = τ₀ + (p : ℚ_[p]) ^ m * c := by
-~~~
+In this directory, [BoundedFunctions.TaylorExpansion](TaylorExpansion.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MeromorphicAlgebraicFunctions.lean](MeromorphicAlgebraicFunctions.lean#L18) at line 18
+- $( x : \Omega )$
 
-~~~lean
-theorem exists_disc {ℓ : ℕ} (prime : ℓ.Prime) (ne : ℓ ≠ p) (ι : Ω →+* 𝕂) {τ : Ω} {τ₀ : ℚ_[p]} (rational : ι τ = algebraMap ℚ_[p] 𝕂 τ₀)
-~~~
+The conclusion is
+
+$$
+\exists Q : \mathsf{Polynomial} \thinspace R , \mathsf{Polynomial} . \mathsf{aeval} \thinspace x \thinspace Q = 0 \land \mathsf{Polynomial} . \mathsf{aeval} \thinspace x \thinspace ( \mathsf{Polynomial} . \mathsf{derivative} \thinspace Q ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_simple_root
+    (x : Ω) :
+    ∃ Q : Polynomial R, Polynomial.aeval x Q = 0 ∧ Polynomial.aeval x (Polynomial.derivative Q) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TaylorExpansion"]
+    m1["MeromorphicLemmas"]
+    m2["Meromorphic<br/>AlgebraicFunctions"]
+    m3["VariableElimination"]
+    m4["Algebraic<br/>FunctionExpansion"]
+    m0 --> m1
+    m0 --> m2
+    m2 --> m3
+    m1 --> m4
+```
+
+[BoundedFunctions.TaylorExpansion](TaylorExpansion.lean) · [BoundedFunctions.MeromorphicLemmas](MeromorphicLemmas.lean) · [BoundedFunctions.MeromorphicAlgebraicFunctions](MeromorphicAlgebraicFunctions.lean) · [KisinLocalConstancy.VariableElimination](../../EtaleCohomology/KisinLocalConstancy/VariableElimination.lean) · [DiscCover.AlgebraicFunctionExpansion](../DiscCover/AlgebraicFunctionExpansion.lean)
 
 ## Files here
 
@@ -50,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | DiscCover | 1 | [BoundedFunctions/MeromorphicLemmas](MeromorphicLemmas.lean) → [DiscCover/AlgebraicFunctionExpansion](../DiscCover/AlgebraicFunctionExpansion.lean) |
 | EtaleCohomology | 1 | [BoundedFunctions/MeromorphicAlgebraicFunctions](MeromorphicAlgebraicFunctions.lean) → [KisinLocalConstancy/VariableElimination](../../EtaleCohomology/KisinLocalConstancy/VariableElimination.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

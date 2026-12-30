@@ -16,17 +16,54 @@ One exit from this directory is [CyclotomicRadii](CyclotomicRadii.lean), importe
 
 [FormalGroupOperator/CyclotomicRadii](CyclotomicRadii.lean) → [SenMatrix/PolydiscOperator](../../HodgeTateWeightsFreeProP/SenMatrix/PolydiscOperator.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CyclotomicRadii.lean](CyclotomicRadii.lean#L32) at line 32
+## Statement of `prime_rpow_neg_half_le_torsionPointRadius_atEveryPrime`
 
-~~~lean
-theorem tiltRadiiCofinal_holds_atEveryPrime : tiltRadiiCofinalAtEveryPrime := by
-~~~
+In this directory, [FormalGroupOperator.CyclotomicRadii](CyclotomicRadii.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L9) at line 9
+- $( \mathsf{hp3} : 2 \le p )$
 
-~~~lean
-def tiltRadiiCofinalAtEveryPrime : Prop :=
-~~~
+- $( n : \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `torsionPointRadius`.
+
+The conclusion is
+
+$$
+( p : \mathbb{R} )^{( - ( 1 / 2 : \mathbb{R} ) )} \le \mathbf{N1} \thinspace p \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem prime_rpow_neg_half_le_torsionPointRadius_atEveryPrime
+    (hp3 : 2 ≤ p)
+    (n : ℕ) :
+    (p : ℝ) ^ (-(1 / 2 : ℝ)) ≤ torsionPointRadius p n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Sen<br/>DataFromTilt.FormalGroupOperator.CyclotomicRadii"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>SenDataFromTilt.FormalGroupOperator.CyclotomicRadii"]
+    m3["PolydiscOperator"]
+    m4["TiltComparison"]
+    m5["PowerSeriesOperator"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[FormalGroupOperator.Statement](Statement.lean) · [FormalGroupOperator.CyclotomicRadii](CyclotomicRadii.lean) · [FormalGroupOperator.CyclotomicRadii](../../../../AbsoluteGrothendieckConjecture/SenDataFromTilt/FormalGroupOperator/CyclotomicRadii.lean) · [SenMatrix.PolydiscOperator](../../HodgeTateWeightsFreeProP/SenMatrix/PolydiscOperator.lean) · [Cocycle.TiltComparison](../../SenOperatorBound/Cocycle/TiltComparison.lean) · [SenOperator.PowerSeriesOperator](../../HodgeTateWeights/SenOperator/PowerSeriesOperator.lean)
 
 ## Files here
 
@@ -56,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedGroupsModuloCusps | 1 | [FormalGroupOperator/CyclotomicRadii](CyclotomicRadii.lean) → [SenOperator/PowerSeriesOperator](../../ClosedGroupsModuloCusps/SenOperator/PowerSeriesOperator.lean) |
 | CompleteCurvesLocalTheorem | 1 | [FormalGroupOperator/CyclotomicRadii](CyclotomicRadii.lean) → [DualityAndTransport/SenMatrixOfCocycle](../../CompleteCurvesLocalTheorem/FreeCover/DualityAndTransport/SenMatrixOfCocycle.lean) |
 | HodgeTateWeights | 1 | [FormalGroupOperator/CyclotomicRadii](CyclotomicRadii.lean) → [SenOperator/PowerSeriesOperator](../../HodgeTateWeights/SenOperator/PowerSeriesOperator.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

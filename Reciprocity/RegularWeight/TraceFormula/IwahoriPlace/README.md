@@ -16,17 +16,45 @@ One exit from this directory is [LocalTraces](LocalTraces.lean), imported by [Ga
 
 [IwahoriPlace/LocalTraces](LocalTraces.lean) → [IwahoriCongruence/PolarisedCase](../../GaloisRepresentations/IwahoriCongruence/PolarisedCase.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalTraces.lean](LocalTraces.lean#L1435) at line 1435
+## Statement of `nn_le`
 
-~~~lean
-theorem cPol_HP_of_spherical {w : Pl k} {μ χ : Hecke k} {ν : G → (Ol p)ˣ} {rj : Rep (n + 1) (Ol p)} {c' : Rep 1 (Ol p)}
-~~~
+In this directory, [IwahoriPlace.TestFunctions](TestFunctions.lean#L163) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TestFunctions.lean](TestFunctions.lean#L753) at line 753
+- $\lbrace i \thinspace j : \mathsf{Fin} \thinspace b \rbrace$
 
-~~~lean
-theorem induced_hasIwahoriEigenvector_concat (hO : UnitaryTraceFormula.LocalOrbitalIntegralBasics) {μ : AutomorphicRepresentationsGL.Hecke E} (hμ : ∀ x : (Fv E w)ˣ, ‖x.val‖ = 1 → μ.loc w x = 1) (g : ρ.G…
-~~~
+The conclusion is
+
+$$
+\mathsf{Fin} . \mathsf{natAdd} \thinspace a \thinspace i \le \mathsf{Fin} . \mathsf{natAdd} \thinspace a \thinspace j \leftrightarrow i \le j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nn_le
+    {i j : Fin b} :
+    Fin.natAdd a i ≤ Fin.natAdd a j ↔ i ≤ j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IwahoriTestFunctions"]
+    m1["TestFunctions"]
+    m2["DoubleCosetComposition"]
+    m3["LocalTraces"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CharacterTraces.IwahoriTestFunctions](../../../../Functoriality/SmallRank/PadicGroups/CharacterTraces/IwahoriTestFunctions.lean) · [IwahoriPlace.TestFunctions](TestFunctions.lean) · [DefiniteUnitary.DoubleCosetComposition](../../AutomorphicForms/DefiniteUnitary/DoubleCosetComposition.lean) · [IwahoriPlace.LocalTraces](LocalTraces.lean)
 
 ## Files here
 
@@ -54,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GaloisRepresentations | 3 | [IwahoriPlace/LocalTraces](LocalTraces.lean) → [IwahoriCongruence/PolarisedCase](../../GaloisRepresentations/IwahoriCongruence/PolarisedCase.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

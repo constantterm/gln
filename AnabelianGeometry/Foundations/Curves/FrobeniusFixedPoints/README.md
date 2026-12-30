@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CurveMo
 
 [FrobeniusFixedPoints/Main](Main.lean) → [CurveModels/Part11](../../Assembly/CurveModels/Part11.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L19) at line 19
+## Statement of `Z1_of`
 
-~~~lean
-theorem Z1_of (hW1 : PadicSections.G.HR.WeilSchmidtFrobenius) : PadicSections.G.LocalCurveModels.Z1 := by
-~~~
+In this directory, [FrobeniusFixedPoints.Main](Main.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IndexPrimeToL.lean](IndexPrimeToL.lean#L27) at line 27
+- $( \mathsf{hW1} : \mathsf{PadicSections} . G . \mathsf{HR} . \mathbf{N1} )$
 
-~~~lean
-theorem exists_not_dvd_prod_geom_sum_roots (l : ℕ) (hl : l.Prime) (P : Polynomial ℤ) (hP : P.Monic) :
-~~~
+Here $\mathbf{N1}$ denotes `WeilSchmidtFrobenius`, $\mathbf{N2}$ denotes `LocalCurveModels`.
+
+The conclusion is
+
+$$
+\mathsf{PadicSections} . G . \mathbf{N2} . \mathsf{Z1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Z1_of
+    (hW1 : PadicSections.G.HR.WeilSchmidtFrobenius) :
+    PadicSections.G.LocalCurveModels.Z1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FixedSubgroups"]
+    m1["Main"]
+    m2["ImageOfSubgroup"]
+    m3["IndexPrimeToL"]
+    m4["Part11"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FrobeniusFixedPoints.FixedSubgroups](FixedSubgroups.lean) · [FrobeniusFixedPoints.Main](Main.lean) · [FrobeniusFixedPoints.ImageOfSubgroup](ImageOfSubgroup.lean) · [FrobeniusFixedPoints.IndexPrimeToL](IndexPrimeToL.lean) · [CurveModels.Part11](../../Assembly/CurveModels/Part11.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [FrobeniusFixedPoints/Main](Main.lean) → [CurveModels/Part11](../../Assembly/CurveModels/Part11.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

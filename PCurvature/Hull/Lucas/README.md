@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [PCurvature/Hull/
 
 [Lucas/Main](Main.lean) → [Hull/Main](../Main.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L48) at line 48
+## Statement of `range_dilate`
 
-~~~lean
-theorem wordsThree [Nonempty σ] {𝒰 : Ultrafilter ℕ} {n : τ → ℕ} (lim : Tendsto n τ.𝒰 𝒰) (r : (Width.N τ).Ratio n 1) : WordsThree F m σ 𝒰 := by
-~~~
+In this directory, [Lucas.Digits](Digits.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Digits.lean](Digits.lean#L77) at line 77
+- $( G : \mathsf{Matrix} \thinspace ( m \times ( \sigma \to \mathsf{Fin} \thinspace M ) ) \thinspace ( m \times ( \sigma \to \mathsf{Fin} \thinspace M ) ) \thinspace F )$
 
-~~~lean
-theorem exists_coarser (pos : 0 < Q.scale) (p : ℕ+) (pos' : 0 < (Q.times p).scale) (G : σ → Frame matrices (Q.times p)) (d) :
-~~~
+The conclusion is
+
+$$
+\mathsf{LinearMap} . \mathsf{range} \thinspace ( \mathsf{dilate} \thinspace p \thinspace G ) . \mathsf{mulVecLin} = \mathsf{lucas} \thinspace p \thinspace 1 \thinspace ( \mathsf{LinearMap} . \mathsf{range} \thinspace G . \mathsf{mulVecLin} ) \thinspace ( p \cdot M )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem range_dilate
+    (G : Matrix (m × (σ → Fin M)) (m × (σ → Fin M)) F) :
+    LinearMap.range (dilate p G).mulVecLin = lucas p 1 (LinearMap.range G.mulVecLin) (p * M)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Descent.Main"]
+    m1["Digits"]
+    m2["Defs"]
+    m3["Lucas.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Descent.Main](../Descent/Main.lean) · [Lucas.Digits](Digits.lean) · [Steps.Defs](../Steps/Defs.lean) · [Lucas.Main](Main.lean)
 
 ## Files here
 
@@ -61,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Lucas/Main](Main.lean) → [Hull/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

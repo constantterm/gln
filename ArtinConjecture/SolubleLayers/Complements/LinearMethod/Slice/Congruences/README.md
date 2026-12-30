@@ -16,11 +16,49 @@ One exit from this directory is [Tower](Tower.lean), imported by [LinearMethod/S
 
 [Congruences/Tower](Tower.lean) → [Slice/MeasureOfLayers](../MeasureOfLayers.lean) → … 13 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Tower.lean](Tower.lean#L78) at line 78
+## Statement of `Forms.Euler.coeff_zero`
 
-~~~lean
-theorem cong (g : IsGalPExt p L.toSubgroup L₁) : Cong p Λ (𝒯.Θ (z h) V false S)
-~~~
+In a related module on the import path, [Families.Norm](../../Families/Norm.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( h : X . \mathsf{Euler} \thinspace \nu \thinspace w \thinspace P )$
+
+The conclusion is
+
+$$
+P . \mathsf{coeff} \thinspace 0 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Forms.Euler.coeff_zero
+    (h : X.Euler ν w P) :
+    P.coeff 0 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Norm"]
+    m1["Congruences.Tower"]
+    m2["PrimitiveLevel"]
+    m3["Families.Tower"]
+    m4["MeasureOfLayers"]
+    m5["AutomorphicTwists"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[Families.Norm](../../Families/Norm.lean) · [Congruences.Tower](Tower.lean) · [TowerLaws.PrimitiveLevel](../../../../LinearMethod/Slice/TowerLaws/PrimitiveLevel.lean) · [Families.Tower](../../Families/Tower.lean) · [Slice.MeasureOfLayers](../MeasureOfLayers.lean) · [Families.AutomorphicTwists](../../Families/AutomorphicTwists.lean)
 
 ## Files here
 
@@ -46,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MeasureOfLayers.lean | 1 | [Congruences/Tower](Tower.lean) → [Slice/MeasureOfLayers](../MeasureOfLayers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

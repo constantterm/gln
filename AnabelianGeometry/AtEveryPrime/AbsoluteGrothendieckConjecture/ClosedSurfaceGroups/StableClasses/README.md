@@ -16,17 +16,60 @@ One exit from this directory is [ConjugatorsNearOne](ConjugatorsNearOne.lean), i
 
 [StableClasses/ConjugatorsNearOne](ConjugatorsNearOne.lean) → [InertiaLocalTheorem/InertiaHypotheses](../../HomologyCharacter/InertiaLocalTheorem/InertiaHypotheses.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ConjugatorsNearOne.lean](ConjugatorsNearOne.lean#L30) at line 30
+## Statement of `cs_weight_atEveryPrime`
 
-~~~lean
-theorem cyclotomicActionWeightOne_holds₂_atEveryPrime : CyclotomicActionWeightOneAtEveryPrime p := by
-~~~
+In this directory, [StableClasses.Weights](Weights.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Finiteness.lean](Finiteness.lean#L14) at line 14
+- $( \mathsf{hG} : \mathbf{N1} \thinspace p \thinspace \mathsf{H0} \thinspace F \thinspace \rho )$
 
-~~~lean
-theorem finitelyManyStableClasses_holds_atEveryPrime : FinitelyManyStableClassesAtEveryPrime p := by
-~~~
+- $\lbrace d : F \rbrace$
+
+- $( \mathsf{hd} : d \in \mathbf{N2} \thinspace p \thinspace \rho )$
+
+- $( \mathsf{hd1} : d \ne 1 )$
+
+Here $\mathbf{N1}$ denotes `SurfaceGroupGaloisHypothesesAtEveryPrime`, $\mathbf{N2}$ denotes `GaloisEigenclassElements`.
+
+The conclusion is
+
+$$
+\exists w : \mathbb{Z} , \forall c , d \in \mathsf{Cyc} \thinspace c \to \mathsf{WtC} \thinspace p \thinspace \rho \thinspace c \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cs_weight_atEveryPrime
+    (hG : SurfaceGroupGaloisHypothesesAtEveryPrime p H0 F ρ)
+    {d : F}
+    (hd : d ∈ GaloisEigenclassElements p ρ)
+    (hd1 : d ≠ 1) :
+    ∃ w : ℤ, ∀ c, d ∈ Cyc c → WtC p ρ c w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Transfer"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>ClosedSurfaceGroups.StableClasses.Weights"]
+    m2["IntermediateStatements"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>ClosedSurfaceGroups.StableClasses.Weights"]
+    m4["Finiteness"]
+    m5["GraphOfGroupsReduction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[StableClasses.Transfer](Transfer.lean) · [StableClasses.Weights](Weights.lean) · [ClosedSurfaceGroups.IntermediateStatements](../IntermediateStatements.lean) · [StableClasses.Weights](../../../../AbsoluteGrothendieckConjecture/ClosedSurfaceGroups/StableClasses/Weights.lean) · [StableClasses.Finiteness](Finiteness.lean) · [ClosedSurfaceGroups.GraphOfGroupsReduction](../GraphOfGroupsReduction.lean)
 
 ## Files here
 
@@ -61,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GraphOfGroupsReduction.lean | 3 | [StableClasses/ConjugatorsNearOne](ConjugatorsNearOne.lean) → [ClosedSurfaceGroups/GraphOfGroupsReduction](../GraphOfGroupsReduction.lean) |
 | HomologyCharacter | 2 | [StableClasses/ConjugatorsNearOne](ConjugatorsNearOne.lean) → [InertiaLocalTheorem/InertiaHypotheses](../../HomologyCharacter/InertiaLocalTheorem/InertiaHypotheses.lean) |
 | InertiaReduction.lean | 2 | [StableClasses/ConjugatorsNearOne](ConjugatorsNearOne.lean) → [ClosedSurfaceGroups/InertiaReduction](../InertiaReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

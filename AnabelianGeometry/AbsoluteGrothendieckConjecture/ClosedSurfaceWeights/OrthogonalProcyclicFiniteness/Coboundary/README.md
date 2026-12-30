@@ -16,17 +16,61 @@ One exit from this directory is [TransferModP](TransferModP.lean), imported by [
 
 [Coboundary/TransferModP](TransferModP.lean) → [SurfaceGroupHomomorphisms/Main](../../../DeterminantFactorization/SurfaceGroupHomomorphisms/Main.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TransferModP.lean](TransferModP.lean#L74) at line 74
+## Statement of `inv_mul_mul_mem_iff_of_normal`
 
-~~~lean
-theorem transferModP_holds : coboundaryModPLemma p := by
-~~~
+In this directory, [Coboundary.PadicPairingVanishing](PadicPairingVanishing.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L8) at line 8
+- $\lbrace F : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem pairwiseCoboundary_holds : pairwiseRestrictionH1Zero p := pairwiseCoboundary_of_lin_orbit_ind p (crossedMapsOnProcyclic_holds p) (invariantFunctionsKilled_holds p) (openSubgroupIndicators_holds p)
-~~~
+- $[ \mathsf{Group} \thinspace F ]$
+
+- $\lbrace W : \mathsf{Subgroup} \thinspace F \rbrace$
+
+- $( \mathsf{hW} : W . \mathsf{Normal} )$
+
+- $( s \thinspace x : F )$
+
+The conclusion is
+
+$$
+s^{-1} \cdot x \cdot s \in W \leftrightarrow x \in W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inv_mul_mul_mem_iff_of_normal
+    {F : Type}
+    [Group F]
+    {W : Subgroup F}
+    (hW : W.Normal)
+    (s x : F) :
+    s⁻¹ * x * s ∈ W ↔ x ∈ W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProcyclicOpen<br/>Intersection"]
+    m1["PadicPairingVanishing"]
+    m2["OpenSubgroups.Main"]
+    m3["TransferModP"]
+    m4["ProcyclicSubgroups.Main"]
+    m5["Descent"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Coboundary.ProcyclicOpenIntersection](ProcyclicOpenIntersection.lean) · [Coboundary.PadicPairingVanishing](PadicPairingVanishing.lean) · [OpenSubgroups.Main](../../../OpenSubgroups/Main.lean) · [Coboundary.TransferModP](TransferModP.lean) · [ProcyclicSubgroups.Main](../../../DepthsAndLogarithms/ProcyclicSubgroups/Main.lean) · [CuspOrthogonality.Descent](../../../ProPTrees/CuspOrthogonality/Descent.lean)
 
 ## Files here
 
@@ -66,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DepthsAndLogarithms | 3 | [Coboundary/PadicPairingVanishing](PadicPairingVanishing.lean) → [ProcyclicSubgroups/Main](../../../DepthsAndLogarithms/ProcyclicSubgroups/Main.lean) |
 | ProPTrees | 3 | [Coboundary/TransferModP](TransferModP.lean) → [InfiniteIndexFreeness/FrattiniSeries](../../../ProPTrees/InfiniteIndexFreeness/FrattiniSeries.lean) |
 | ProPGrothendieckConjecture | 2 | [Coboundary/ProcyclicOpenIntersection](ProcyclicOpenIntersection.lean) → [LevelQuotients/GluingToPairing](../../../../ProPGrothendieckConjecture/InfiniteGeometricImage/LevelQuotients/GluingToPairing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

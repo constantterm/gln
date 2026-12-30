@@ -16,17 +16,58 @@ One exit from this directory is [QuotientIsomorphism](QuotientIsomorphism.lean),
 
 [RestrictionKernel/QuotientIsomorphism](QuotientIsomorphism.lean) → [GenericTower/Reduction](../GenericTower/Reduction.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [QuotientIsomorphism.lean](QuotientIsomorphism.lean#L17) at line 17
+## Statement of `conjTowerPlace_mem`
 
-~~~lean
-theorem tower_quotient_by_inertia_of_canonicalGenerator (hC : CanonicalGeneratorExistsUnique) : TowerQuotientByInertia := by
-~~~
+In this directory, [RestrictionKernel.StabilizerSubgroupNormal](StabilizerSubgroupNormal.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L17) at line 17
+- $\lbrace S^{\prime} : \mathsf{Set} \thinspace ( \mathsf{HPlace} \thinspace k \thinspace L ) \rbrace$
 
-~~~lean
-theorem tower_restriction_kernel_of_unramified (hU : TowerUnramifiedOutside) : TowerRestrictionKernel₂ := by
-~~~
+$$
+( g : \mathbf{N1}_{2} \thinspace k \thinspace L \thinspace A \thinspace l \thinspace S^{\prime} )
+$$
+
+- $( W : \mathsf{towerPlace} \thinspace k \thinspace L \thinspace A \thinspace l \thinspace S^{\prime} )$
+
+- $( b : \mathsf{twT} \thinspace k \thinspace L \thinspace A \thinspace l \thinspace S^{\prime} )$
+
+Here $\mathbf{N1}$ denotes `towerGaloisGroup`.
+
+The conclusion is
+
+$$
+b \in ( \mathsf{conjTowerPlace} \thinspace g \thinspace W ) . 1 \leftrightarrow g . \mathsf{symm} \thinspace b \in W . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conjTowerPlace_mem
+    {S' : Set (HPlace k L)}
+    (g : towerGaloisGroup₂ k L A l S')
+    (W : towerPlace k L A l S')
+    (b : twT k L A l S') :
+    b ∈ (conjTowerPlace g W).1 ↔ g.symm b ∈ W.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisStatements"]
+    m1["StabilizerSubgroupNormal"]
+    m2["Main"]
+    m3["SinglePlace"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[GenericTower.GaloisStatements](../GenericTower/GaloisStatements.lean) · [RestrictionKernel.StabilizerSubgroupNormal](StabilizerSubgroupNormal.lean) · [RestrictionKernel.Main](Main.lean) · [RestrictionKernel.SinglePlace](SinglePlace.lean)
 
 ## Files here
 
@@ -72,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LayerRestriction | 1 | [RestrictionKernel/QuotientIsomorphism](QuotientIsomorphism.lean) → [LayerRestriction/Kernel](../LayerRestriction/Kernel.lean) |
 | MarkedGroups | 1 | [RestrictionKernel/QuotientIsomorphism](QuotientIsomorphism.lean) → [MarkedGroups/Main](../MarkedGroups/Main.lean) |
 | OuterActionFactoring | 1 | [RestrictionKernel/QuotientIsomorphism](QuotientIsomorphism.lean) → [OuterActionFactoring/FrattiniGenericInertia](../OuterActionFactoring/FrattiniGenericInertia.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

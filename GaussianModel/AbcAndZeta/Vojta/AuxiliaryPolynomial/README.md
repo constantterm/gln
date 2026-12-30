@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Vojta/Abc/Auxili
 
 [AuxiliaryPolynomial/Main](Main.lean) → [Abc/AuxiliaryPolynomial](../Abc/AuxiliaryPolynomial.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L273) at line 273
+## Statement of `gibbsMean_mono`
 
-~~~lean
-theorem exists_isAuxiliary {ψ : σ → ι → MvPolynomial ι (WittVector p K)} {D M' n : σ → ℕ}
-~~~
+In this directory, [AuxiliaryPolynomial.GibbsWeight](GibbsWeight.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Poles.lean](Poles.lean#L316) at line 316
+- $( \mathsf{le} : \forall n , f \thinspace n \le g \thinspace n )$
 
-~~~lean
-theorem cost_few_conditions_hasPoleOrderLE [CharP K p] (hm : m ≠ 0) (hr : r < p) (he : ∀ l, (e l).natAbs ≤ r)
-~~~
+The conclusion is
+
+$$
+\mathsf{gibbsMean} \thinspace p \thinspace m \thinspace \beta \thinspace f \le \mathsf{gibbsMean} \thinspace p \thinspace m \thinspace \beta \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gibbsMean_mono
+    (le : ∀ n, f n ≤ g n) :
+    gibbsMean p m β f ≤ gibbsMean p m β g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LemmasPart03"]
+    m1["GibbsWeight"]
+    m2["Tonelli"]
+    m3["SiegelLemma"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Compatibility02.LemmasPart03](../../../../ForMathlib/Compatibility02/LemmasPart03.lean) · [AuxiliaryPolynomial.GibbsWeight](GibbsWeight.lean) · [Integral.Tonelli](../../../../ForMathlib/Analysis/Integral/Tonelli.lean) · [AuxiliaryPolynomial.SiegelLemma](SiegelLemma.lean)
 
 ## Files here
 
@@ -55,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Abc | 2 | [AuxiliaryPolynomial/Main](Main.lean) → [Abc/AuxiliaryPolynomial](../Abc/AuxiliaryPolynomial.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

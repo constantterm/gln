@@ -16,11 +16,48 @@ One exit from this directory is [Assembly/Main](Assembly/Main.lean), imported by
 
 [Assembly/Main](Assembly/Main.lean) → [Assembly/Main](../PotentialAutomorphy/Assembly/Main.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Assembly/Main.lean](Assembly/Main.lean#L33) at line 33
+## Statement of `exists_off`
 
-~~~lean
-theorem s_rigid : Rigid := fun U =>
-~~~
+In this subtree, [ZetaIntegrals.KernelIntegrability](ZetaIntegrals/KernelIntegrability.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( S : \mathsf{Finset} \thinspace ( \mathsf{Pl} \thinspace \mathbb{Q} ) )$
+
+- $( h : G \thinspace \mathbb{Q} \thinspace r )$
+
+The conclusion is
+
+$$
+\exists T , h \in \mathsf{unitsOff} \thinspace r \thinspace T \land S \subseteq T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_off
+    (S : Finset (Pl ℚ))
+    (h : G ℚ r) :
+    ∃ T, h ∈ unitsOff r T ∧ S ⊆ T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GodementJacquetKernels"]
+    m1["KernelIntegrability"]
+    m2["KernelBounds"]
+    m3["PowerSeries"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ZetaIntegrals.GodementJacquetKernels](ZetaIntegrals/GodementJacquetKernels.lean) · [ZetaIntegrals.KernelIntegrability](ZetaIntegrals/KernelIntegrability.lean) · [CircleMethodConverse.KernelBounds](../../GeneralLinear/NumberFields/LFunctions/CircleMethodConverse/KernelBounds.lean) · [ZetaIntegrals.PowerSeries](ZetaIntegrals/PowerSeries.lean)
 
 ## Subdirectories
 
@@ -56,5 +93,3 @@ theorem s_rigid : Rigid := fun U =>
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PotentialAutomorphy | 1 | [Assembly/Main](Assembly/Main.lean) → [Assembly/Main](../PotentialAutomorphy/Assembly/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

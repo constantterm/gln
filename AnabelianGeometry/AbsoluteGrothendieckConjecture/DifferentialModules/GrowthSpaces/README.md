@@ -16,17 +16,48 @@ One exit from this directory is [Transport](Transport.lean), imported by [Absolu
 
 [GrowthSpaces/Transport](Transport.lean) → [DifferentialModules/PointFamily](../PointFamily.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Transport.lean](Transport.lean#L7) at line 7
+## Statement of `gr_aeval_eq_taylor`
 
-~~~lean
-theorem gr_link (CC : Type) [NontriviallyNormedField CC] [IsUltrametricDist CC] [CompleteSpace CC]
-~~~
+In this directory, [GrowthSpaces.TaylorExpansions](TaylorExpansions.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ModelIterates.lean](ModelIterates.lean#L64) at line 64
+- $( x : \mathsf{CC} )$
 
-~~~lean
-theorem gr_model_le (y y' : Point CC μ0 r) {R : Type} [CommRing R] (ι : R →+* y.Ψ) (φ : R →+* y'.Ψ)
-~~~
+- $( P : \mathsf{CC} [ X ] )$
+
+The conclusion is
+
+$$
+\mathsf{aeval} \thinspace y . \mathsf{na} \thinspace P = \mathsf{aeval} \thinspace ( y . \mathsf{sh} \thinspace x ) \thinspace ( \mathsf{taylor} \thinspace x \thinspace P )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gr_aeval_eq_taylor
+    (x : CC)
+    (P : CC[X]) :
+    aeval y.na P = aeval (y.sh x) (taylor x P)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LeibnizRules"]
+    m1["TaylorExpansions"]
+    m2["Disjointness"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[GrowthSpaces.LeibnizRules](LeibnizRules.lean) · [GrowthSpaces.TaylorExpansions](TaylorExpansions.lean) · [GrowthSpaces.Disjointness](Disjointness.lean) · [GrowthSpaces.Main](Main.lean)
 
 ## Files here
 
@@ -57,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PointFamily.lean | 1 | [GrowthSpaces/Transport](Transport.lean) → [DifferentialModules/PointFamily](../PointFamily.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

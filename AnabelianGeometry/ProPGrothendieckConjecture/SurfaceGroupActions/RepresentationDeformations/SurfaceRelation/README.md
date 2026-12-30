@@ -16,17 +16,48 @@ One exit from this directory is [RingFiltration](RingFiltration.lean), imported 
 
 [SurfaceRelation/RingFiltration](RingFiltration.lean) → [Eigenfunctions/ClassTwoFunctions](../Eigenfunctions/ClassTwoFunctions.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [RingFiltration.lean](RingFiltration.lean#L152) at line 152
+## Statement of `adjoint_apply_add`
 
-~~~lean
-theorem ring_filtration_property : M.FamiliesFromGenerators := by
-~~~
+In this directory, [SurfaceRelation.LinearisationNaturality](LinearisationNaturality.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RegularRepresentation.lean](RegularRepresentation.lean#L170) at line 170
+- $( u : \mathsf{GL} \thinspace n \thinspace A )$
 
-~~~lean
-theorem families_from_generators_of_bounds (an : LogarithmConvergenceBounds) (r1 : R1) : FamiliesDerivationsFromGenerators :=
-~~~
+- $( x \thinspace y : \mathsf{Matrix} \thinspace n \thinspace n \thinspace A )$
+
+The conclusion is
+
+$$
+\mathsf{ad} \thinspace u \thinspace ( x + y ) = \mathsf{ad} \thinspace u \thinspace x + \mathsf{ad} \thinspace u \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem adjoint_apply_add
+    (u : GL n A)
+    (x y : Matrix n n A) :
+    ad u (x + y) = ad u x + ad u y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StableLevelsDefs"]
+    m1["LinearisationNaturality"]
+    m2["SquareZeroExpansion"]
+    m3["Part04"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[CupProduct.StableLevelsDefs](../CupProduct/StableLevelsDefs.lean) · [SurfaceRelation.LinearisationNaturality](LinearisationNaturality.lean) · [SurfaceRelation.SquareZeroExpansion](SquareZeroExpansion.lean) · [Families.Part04](../../OnePuncture/Families/Part04.lean)
 
 ## Files here
 
@@ -66,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | UnipotentFunctions | 3 | [SurfaceRelation/RegularRepresentation](RegularRepresentation.lean) → [Steps/Part06](../../UnipotentFunctions/Steps/Part06.lean) |
 | AtEveryPrime | 2 | [SurfaceRelation/RegularRepresentation](RegularRepresentation.lean) → [SurfaceRelation/RegularRepresentation](../../../../AtEveryPrime/ProPGrothendieckConjecture/SurfaceGroupActions/RepresentationDeformations/SurfaceRelation/RegularRepresentation.lean) |
 | Eigenfunctions | 1 | [SurfaceRelation/RingFiltration](RingFiltration.lean) → [Eigenfunctions/ClassTwoFunctions](../Eigenfunctions/ClassTwoFunctions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

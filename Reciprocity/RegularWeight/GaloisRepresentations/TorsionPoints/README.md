@@ -16,17 +16,60 @@ One exit from this directory is [GramDeterminant](GramDeterminant.lean), importe
 
 [TorsionPoints/GramDeterminant](GramDeterminant.lean) → [WeightedPoints/Main](../WeightedPoints/Main.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GramDeterminant.lean](GramDeterminant.lean#L181) at line 181
+## Statement of `evG_tw`
 
-~~~lean
-theorem unrTr_holds : UnrTr := by
-~~~
+In this directory, [TorsionPoints.CharacterTwist](CharacterTwist.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CharacterTwist.lean](CharacterTwist.lean#L233) at line 233
+- $( S^{\prime} : \mathsf{Finset} \thinspace ( \mathsf{Pl} \thinspace L ) )$
 
-~~~lean
-theorem torsionBoxOf_of_twistedTorsionCondition {m l : ℕ} [Fact l.Prime] (C : FramedDeformation.LocalRepCondition l (2 * m)) (Bx : ∀ n, Fld → Ideal Zb → Rep n (Ol l) → Prop)
-~~~
+- $( f : \mathsf{Pl} \thinspace L \to \mathbb{N} \to \mathsf{Bool} \to \mathsf{Ql} \thinspace l )$
+
+- $( j : \mathbb{Z} )$
+
+- $( t : \mathbf{N1} \thinspace l \thinspace m \thinspace S^{\prime} )$
+
+Here $\mathbf{N1}$ denotes `HeckeRingGLAwayS`.
+
+The conclusion is
+
+$$
+\mathsf{evG} \thinspace m \thinspace S^{\prime} \thinspace f \thinspace ( \mathsf{tw} \thinspace l \thinspace m \thinspace S^{\prime} \thinspace j \thinspace t ) = \mathsf{evG} \thinspace m \thinspace S^{\prime} \thinspace ( \mathsf{fj} \thinspace f \thinspace j ) \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem evG_tw
+    (S' : Finset (Pl L))
+    (f : Pl L → ℕ → Bool → Ql l)
+    (j : ℤ)
+    (t : HeckeRingGLAwayS l m S') :
+    evG m S' f (tw l m S' j t) = evG m S' (fj f j) t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisStatements"]
+    m1["CharacterTwist"]
+    m2["RingComparison"]
+    m3["GramDeterminant"]
+    m4["PurityBound"]
+    m5["LocalisationDivisibility"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[IwahoriLevel.GaloisStatements](../../AutomorphicForms/IwahoriLevel/GaloisStatements.lean) · [TorsionPoints.CharacterTwist](CharacterTwist.lean) · [AllWeights.RingComparison](../AllWeights/RingComparison.lean) · [TorsionPoints.GramDeterminant](GramDeterminant.lean) · [WeightedPoints.PurityBound](../WeightedPoints/PurityBound.lean) · [WeightedPoints.LocalisationDivisibility](../WeightedPoints/LocalisationDivisibility.lean)
 
 ## Files here
 
@@ -57,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | WeightedPoints | 4 | [TorsionPoints/GramDeterminant](GramDeterminant.lean) → [WeightedPoints/Main](../WeightedPoints/Main.lean) |
 | NumberFields | 1 | [TorsionPoints/CharacterTwist](CharacterTwist.lean) → [Places/ComplexConjugation](../../NumberFields/Places/ComplexConjugation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

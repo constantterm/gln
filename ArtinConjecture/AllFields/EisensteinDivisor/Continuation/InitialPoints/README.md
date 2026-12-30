@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Continuation/Glu
 
 [InitialPoints/Main](Main.lean) → [Gluing/Main](../Gluing/Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L204) at line 204
+## Statement of `InitialPoints₂.cmp_p`
 
-~~~lean
-theorem law_mod_p {a : S.H} (ha : a ∈ S.U₀) : (p : Γ.C) ∣ Γ.lead 1 (Γ.u a) - Γ.diamondElement₂ a := by
-~~~
+In this directory, [InitialPoints.Main](Main.lean#L93) gives the following theorem. Section variables and instances remain in scope.
 
-From [BaseRing.lean](BaseRing.lean#L157) at line 157
+Here $\mathbf{N1}$ denotes `nonZeroDivisors`.
 
-~~~lean
-theorem existsUnique_flagDer (𝒜 : Base O (n + 1) b S) (α : Root F (n + 1)) : ∃! d, 𝒜.IsFlagDer α d := by
-~~~
+The conclusion is
+
+$$
+\mathsf{Prime} \thinspace ( p : C ) \land ( p : C ) \in \mathbf{N1} \thinspace C
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem InitialPoints₂.cmp_p :
+    Prime (p : C) ∧ (p : C) ∈ nonZeroDivisors C
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompletedLocalRing"]
+    m1["InitialPoints.Main"]
+    m2["MapToDivisor"]
+    m3["Sheet"]
+    m4["Gluing.Main"]
+    m5["SiteGalois"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[InitialPoints.CompletedLocalRing](CompletedLocalRing.lean) · [InitialPoints.Main](Main.lean) · [InitialPoints.MapToDivisor](MapToDivisor.lean) · [InitialPoints.Sheet](Sheet.lean) · [Gluing.Main](../Gluing/Main.lean) · [Ladder.SiteGalois](../../Ladder/SiteGalois.lean)
 
 ## Files here
 
@@ -66,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Gluing | 2 | [InitialPoints/Main](Main.lean) → [Gluing/Main](../Gluing/Main.lean) |
 | SectionFive | 2 | [InitialPoints/Main](Main.lean) → [SectionFive/SpecialPoint](../SectionFive/SpecialPoint.lean) |
 | AllFieldsProofs | 1 | [InitialPoints/Main](Main.lean) → [CyclicInduction/BaseCase](../../../../AllFieldsProofs/BaseChange/CyclicInduction/BaseCase.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

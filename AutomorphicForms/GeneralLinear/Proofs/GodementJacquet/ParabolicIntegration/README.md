@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [ParabolicIntegration/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `mem_blockParabolicSubgroup_iff`
 
-~~~lean
-theorem main : ReductionTheory.St_mat → AllBlockMatrixIdentities → St_lin → MatrixIwasawaMeasureFormula → ParabolicIwasawaIntegration := by
-~~~
+In this directory, [ParabolicIntegration.ParabolicSubgroup](ParabolicSubgroup.lean#L89) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProductMeasures.lean](ProductMeasures.lean#L53) at line 53
+- $\lbrace i \thinspace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem map_prod_prod_eq_smul_of_map_eq_smul {α β γ : Type} [MeasurableSpace α] [MeasurableSpace β] [MeasurableSpace γ]
-~~~
+- $\lbrace g : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace K \rbrace$
+
+Here $\mathbf{N1}$ denotes `BlockParabolicSubgroup`, $\mathbf{N2}$ denotes `BlockTriangular`.
+
+The conclusion is
+
+$$
+g \in \mathbf{N1}_{2} \thinspace K \thinspace i \thinspace n \leftrightarrow \mathbf{N2} \thinspace g . \mathsf{val} \thinspace ( \beta b \thinspace i \thinspace n )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_blockParabolicSubgroup_iff
+    {i n : ℕ}
+    {g : GL (Fin n) K} :
+    g ∈ BlockParabolicSubgroup₂ K i n ↔ BlockTriangular g.val (βb i n)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IwasawaIntegration<br/>Matrices"]
+    m1["ParabolicSubgroup"]
+    m2["NonzeroMeasure"]
+    m3["CompactSubgroupHaar"]
+    m4["WeightedBlockMeasure"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[GodementJacquet.IwasawaIntegrationMatrices](../../../GodementJacquet/IwasawaIntegrationMatrices.lean) · [ParabolicIntegration.ParabolicSubgroup](ParabolicSubgroup.lean) · [ParabolicIntegration.NonzeroMeasure](NonzeroMeasure.lean) · [MatrixMeasures.CompactSubgroupHaar](../MatrixMeasures/CompactSubgroupHaar.lean) · [ParabolicIntegration.WeightedBlockMeasure](WeightedBlockMeasure.lean)
 
 ## Files here
 
@@ -57,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 1 | [ParabolicIntegration/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | IdeleNorms | 1 | [ParabolicIntegration/ProductMeasures](ProductMeasures.lean) → [IdeleNorms/SpecialLinearClosed](../IdeleNorms/SpecialLinearClosed.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

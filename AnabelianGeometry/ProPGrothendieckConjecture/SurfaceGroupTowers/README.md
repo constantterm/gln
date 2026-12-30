@@ -16,17 +16,56 @@ One exit from this directory is [Inertia](Inertia.lean), imported by [SurfaceGro
 
 [SurfaceGroupTowers/Inertia](Inertia.lean) → [WeightCriterion/TateWeights](../SurfaceGroupActions/WeightCriterion/TateWeights.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Inertia.lean](Inertia.lean#L85) at line 85
+## Statement of `fixed_iff_mem_base_range`
 
-~~~lean
-theorem ine_holds_inertia : PadicInertiaDescription p := by
-~~~
+In this directory, [SurfaceGroupTowers.AutomorphismLifting](AutomorphismLifting.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AutomorphismLifting.lean](AutomorphismLifting.lean#L53) at line 53
+$$
+( R : \mathbf{N1}_{2} \thinspace T )
+$$
 
-~~~lean
-theorem towerMapsRestrictExtend_holds : towerMapsRestrictExtend k Q := fun T T' R R' => by
-~~~
+- $( z : T . \mathsf{KK} )$
+
+Here $\mathbf{N1}$ denotes `TowerInAlgebraicClosure`, $\mathbf{N2}$ denotes `AlgebraicClosure`.
+
+The conclusion is
+
+$$
+( \forall d , T . \mathsf{af} \thinspace d \thinspace z = z ) \leftrightarrow R . \iota \thinspace z \in ( \mathsf{algebraMap} \thinspace R . M \thinspace ( \mathbf{N2} \thinspace R . M ) ) . \mathsf{range}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fixed_iff_mem_base_range
+    (R : TowerInAlgebraicClosure₂ T)
+    (z : T.KK) :
+    (∀ d, T.af d z = z) ↔ R.ι z ∈ (algebraMap R.M (AlgebraicClosure R.M)).range
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["AutomorphismLifting"]
+    m2["FaithfulCompactAction"]
+    m3["Section"]
+    m4["BaseChange"]
+    m5["ProfiniteExtensionGroup"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[SurfaceGroupTowers.Defs](Defs.lean) · [SurfaceGroupTowers.AutomorphismLifting](AutomorphismLifting.lean) · [FunctionFieldTowers.FaithfulCompactAction](../FunctionFieldTowers/FaithfulCompactAction.lean) · [SurfaceGroupTowers.Section](Section.lean) · [Levels.BaseChange](../IrreducibleLayers/Levels/BaseChange.lean) · [OpenImageFamilies.ProfiniteExtensionGroup](../SurfaceGroupActions/OpenImageFamilies/ProfiniteExtensionGroup.lean)
 
 ## Files here
 
@@ -91,5 +130,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CurveGroupHomomorphisms | 3 | [SurfaceGroupTowers/MainFromForms](MainFromForms.lean) → [Assembly/Part02](../CurveGroupHomomorphisms/Assembly/Part02.lean) |
 | FreeGroupTowers | 3 | [SurfaceGroupTowers/Section](Section.lean) → [FreeGroupTowers/Section](../FreeGroupTowers/Section.lean) |
 | LemmasTwo | 3 | [SurfaceGroupTowers/Inertia](Inertia.lean) → [Part24/Part04](../LemmasTwo/Part24/Part04.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

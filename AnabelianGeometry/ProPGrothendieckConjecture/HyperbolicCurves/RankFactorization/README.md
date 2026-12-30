@@ -16,11 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [HyperbolicCurves
 
 [RankFactorization/Main](Main.lean) → [HomTheorem/Statement](../HomTheorem/Statement.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L125) at line 125
+## Statement of `trivial_cocycle_map_one`
 
-~~~lean
-theorem aux_statement_of_hypotheses (co : ProPGrothendieck.HyperbolicCurves.RestrictionCompositionFormRules) (zz : ProPGrothendieck.HyperbolicCurves.InfiniteZerosVanishing) (vg : ProPGrothendieck.Hyperb…
-~~~
+In this directory, [RankFactorization.Main](Main.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( z : \mathbf{N1} . \mathbf{N2} \thinspace A \thinspace 1 \thinspace l )$
+
+Here $\mathbf{N1}$ denotes `NodalCurveWithGroup`, $\mathbf{N2}$ denotes `IsCharacterCocyclePair`.
+
+The conclusion is
+
+$$
+l \thinspace 1 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem trivial_cocycle_map_one
+    (z : NodalCurveWithGroup.IsCharacterCocyclePair A 1 l) :
+    l 1 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AffineCocycle"]
+    m1["RankFactorization.Main"]
+    m2["UnramifiedMap"]
+    m3["Statement"]
+    m4["Part05"]
+    m5["LinearCoefficient.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[WeightCriterion.AffineCocycle](../../SurfaceGroupActions/WeightCriterion/AffineCocycle.lean) · [RankFactorization.Main](Main.lean) · [Reductions.UnramifiedMap](../Reductions/UnramifiedMap.lean) · [HomTheorem.Statement](../HomTheorem/Statement.lean) · [Lemmas.Part05](../FieldMaps/Lemmas/Part05.lean) · [LinearCoefficient.Main](../FieldMaps/LinearCoefficient/Main.lean)
 
 ## Files here
 
@@ -48,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FieldMaps | 2 | [RankFactorization/Main](Main.lean) → [Lemmas/Part05](../FieldMaps/Lemmas/Part05.lean) |
 | AffineCurves | 1 | [RankFactorization/Main](Main.lean) → [Forms/ZerosAtConjugatePlaces](../AffineCurves/Forms/ZerosAtConjugatePlaces.lean) |
 | HomTheorem | 1 | [RankFactorization/Main](Main.lean) → [HomTheorem/Statement](../HomTheorem/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

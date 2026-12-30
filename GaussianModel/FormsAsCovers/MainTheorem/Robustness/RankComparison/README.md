@@ -16,17 +16,45 @@ One exit from this directory is [UniformFamilyLetters](UniformFamilyLetters.lean
 
 [RankComparison/UniformFamilyLetters](UniformFamilyLetters.lean) → [TotalSpace/ExactSections](../Assembly/TotalSpace/ExactSections.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [UniformFamilyLetters.lean](UniformFamilyLetters.lean#L70) at line 70
+## Statement of `IsPair.all`
 
-~~~lean
-theorem eventually_base {b : ℝ≥0} (up : ∀ i, 0 ≤ E i) (le : ∀ D, B D ⊆ X.self.secs D) (bound : ∀ᶠ i in l, 𝔤 (Z i (τ, τ)) ⊥ ≤ b) : ∀ᶠ i in l, ∀ ⦃𝓕 e g θ⦄, AreCleared B (E i) 𝓕 → 0 ≤ e → 0 < g → 0 < θ →
-~~~
+In this directory, [RankComparison.LatticeQuotientPair](LatticeQuotientPair.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L17) at line 17
+- $( k : \mathsf{IsPair} \thinspace l \thinspace H \thinspace A \thinspace \Gamma \thinspace N \thinspace \eta \thinspace w \thinspace \tau )$
 
-~~~lean
-structure Level (U : P → ℝ) where
-~~~
+The conclusion is
+
+$$
+\forall L \in \mathsf{insert} \thinspace \Gamma \thinspace ( \mathsf{Set} . \mathsf{range} \thinspace N ) , \mathsf{IsRay} \thinspace l \thinspace H \thinspace A \thinspace L
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsPair.all
+    (k : IsPair l H A Γ N η w τ) :
+    ∀ L ∈ insert Γ (Set.range N), IsRay l H A L
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnipotentConjugation"]
+    m1["LatticeQuotientPair"]
+    m2["UniformFamilyLetters"]
+    m3["LatticeIntersection<br/>Estimates"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[RankComparison.UnipotentConjugation](UnipotentConjugation.lean) · [RankComparison.LatticeQuotientPair](LatticeQuotientPair.lean) · [RankComparison.UniformFamilyLetters](UniformFamilyLetters.lean) · [SideComparison.LatticeIntersectionEstimates](../SideComparison/LatticeIntersectionEstimates.lean)
 
 ## Files here
 
@@ -88,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RegularPairs | 4 | [RankComparison/Defs](Defs.lean) → [RegularPairs/SmoothComplexModule](../RegularPairs/SmoothComplexModule.lean) |
 | ExactRegularisation | 3 | [RankComparison/Defs](Defs.lean) → [ExactRegularisation/FixedMatrices](../ExactRegularisation/FixedMatrices.lean) |
 | PiecesTheorem | 3 | [RankComparison/SubspaceFamilyImage](SubspaceFamilyImage.lean) → [Labels/ThickRounding](../../PiecesTheorem/StrongRank/Labels/ThickRounding.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

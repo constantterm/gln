@@ -16,17 +16,52 @@ One exit from this directory is [AllData](AllData.lean), imported by [LinearMeth
 
 [ParahoricEigenline/AllData](AllData.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AllData.lean](AllData.lean#L9) at line 9
+## Statement of `lev_iff`
 
-~~~lean
-theorem ArtinGalois.ConsequencesOfLocalLanglands.twoBlockLineOfLocalLanglands_holds : ArtinGalois.ConsequencesOfLocalLanglands.TwoBlockLineOfLocalLanglands := by
-~~~
+In this directory, [ParahoricEigenline.BlockMatrices](BlockMatrices.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L8) at line 8
+- $\lbrace i : \mathbb{N} \rbrace$
 
-~~~lean
-theorem twoBlockEigenspaceLineOfJacquet_holds : TwoBlockEigenspaceLineOfJacquet := by
-~~~
+- $\lbrace g : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace x . K \rbrace$
+
+Here $\mathbf{N1}$ denotes `FirstBlockProjection`.
+
+The conclusion is
+
+$$
+\mathsf{IsLev} \thinspace i \thinspace g \leftrightarrow \mathsf{Commute} \thinspace ( \mathbf{N1} \thinspace i ) \thinspace g . \mathsf{val}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lev_iff
+    {i : ℕ}
+    {g : GL (Fin n) x.K} :
+    IsLev i g ↔ Commute (FirstBlockProjection i) g.val
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["JacquetModules"]
+    m1["BlockMatrices"]
+    m2["CongruenceSubgroup"]
+    m3["FixedVectors"]
+    m4["WeightAndFixedVector"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[LocalLemmas.JacquetModules](../../Statements/LocalLemmas/JacquetModules.lean) · [ParahoricEigenline.BlockMatrices](BlockMatrices.lean) · [ParahoricEigenline.CongruenceSubgroup](CongruenceSubgroup.lean) · [Doubling.FixedVectors](../../LFunctions/Doubling/FixedVectors.lean) · [DescendedForm.WeightAndFixedVector](../../Families/DescendedForm/WeightAndFixedVector.lean)
 
 ## Files here
 
@@ -70,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PadicGroups | 10 | [ParahoricEigenline/UnramifiedCharacters](UnramifiedCharacters.lean) → [ToralDimension/CommutativeImageCharacters](../../PadicGroups/ToralDimension/CommutativeImageCharacters.lean) |
 | SolubleLayers | 3 | [ParahoricEigenline/AllData](AllData.lean) → [Assembly/AuxiliaryHeckeAlgebra](../../../SolubleLayers/LinearMethod/Assembly/AuxiliaryHeckeAlgebra.lean) |
 | LFunctions | 2 | [ParahoricEigenline/BlockMatrices](BlockMatrices.lean) → [Doubling/FixedVectors](../../LFunctions/Doubling/FixedVectors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

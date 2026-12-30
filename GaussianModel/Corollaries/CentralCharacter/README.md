@@ -16,17 +16,44 @@ One exit from this directory is [Character](Character.lean), imported by [Automo
 
 [CentralCharacter/Character](Character.lean) → [LanglandsGroupIsogeny/ArtinHeckeCharacters](../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/LanglandsGroupIsogeny/ArtinHeckeCharacters.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Character.lean](Character.lean#L41) at line 41
+## Statement of `cls_flow`
 
-~~~lean
-theorem ModelCorollaries.Statement.notEmpty (E : Type) [Field E] [NumberField E] : NotEmpty E where
-~~~
+In this directory, [CentralCharacter.Flow](Flow.lean#L99) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L31) at line 31
+The conclusion is
 
-~~~lean
-theorem lemma42 (Λ : Labels K E) : Lemma42 Λ := fun _ _ h => h.normalised_iff
-~~~
+$$
+\forall t , \Lambda . \mathsf{cls} \thinspace ( \mathsf{flow} \thinspace \Lambda \thinspace t ) = \mathsf{Ideles} . \mathsf{real} \thinspace E \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cls_flow :
+    ∀ t, Λ.cls (flow Λ t) = Ideles.real E t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Flow"]
+    m2["Main"]
+    m3["InvariantCentral<br/>Characters"]
+    m4["RepresentationTheorems"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Corollaries.Basic](../Basic.lean) · [CentralCharacter.Flow](Flow.lean) · [CentralCharacter.Main](Main.lean) · [LanglandsGroupIsogeny.InvariantCentralCharacters](../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/LanglandsGroupIsogeny/InvariantCentralCharacters.lean) · [Corollaries.RepresentationTheorems](../RepresentationTheorems.lean)
 
 ## Files here
 
@@ -56,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AutomorphicForms | 1 | [CentralCharacter/Character](Character.lean) → [LanglandsGroupIsogeny/ArtinHeckeCharacters](../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/LanglandsGroupIsogeny/ArtinHeckeCharacters.lean) |
 | RepresentationTheorems.lean | 1 | [CentralCharacter/Main](Main.lean) → [Corollaries/RepresentationTheorems](../RepresentationTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

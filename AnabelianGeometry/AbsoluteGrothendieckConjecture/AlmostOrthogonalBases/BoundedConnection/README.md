@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [AlmostOrthogonal
 
 [BoundedConnection/Main](Main.lean) → [ConnectionBounds/Bounded](../ConnectionBounds/Bounded.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `connection_bounded_on_leaf_bundle`
 
-~~~lean
-theorem connection_bounded_on_leaf_bundle : connectionUniformlyBounded := by
-~~~
+In this directory, [BoundedConnection.Main](Main.lean#L10) gives the following theorem. Section variables and instances remain in scope.
 
-From [IdempotentAlgebra.lean](IdempotentAlgebra.lean#L30) at line 30
+Here $\mathbf{N1}$ denotes `connectionUniformlyBounded`.
 
-~~~lean
-theorem top_connection_of_fixed (d : Derivation K A A) {s : A} {T C C' : Matrix (Fin R) (Fin R) A}
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem connection_bounded_on_leaf_bundle :
+    connectionUniformlyBounded
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IdempotentAlgebra"]
+    m1["Main"]
+    m2["Connection"]
+    m3["Part02"]
+    m4["Bounded"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[BoundedConnection.IdempotentAlgebra](IdempotentAlgebra.lean) · [BoundedConnection.Main](Main.lean) · [LeafBundleTheorem.Connection](../../PadicPeriodAnalysis/LeafBundleTheorem/Connection.lean) · [ConnectionBounds.Part02](../ConnectionBounds/Part02.lean) · [ConnectionBounds.Bounded](../ConnectionBounds/Bounded.lean)
 
 ## Files here
 
@@ -54,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ConnectionBounds | 1 | [BoundedConnection/Main](Main.lean) → [ConnectionBounds/Bounded](../ConnectionBounds/Bounded.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

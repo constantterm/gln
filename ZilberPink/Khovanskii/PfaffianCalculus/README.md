@@ -16,11 +16,47 @@ One exit from this directory is [FunctionSpaces](FunctionSpaces.lean), imported 
 
 [PfaffianCalculus/FunctionSpaces](FunctionSpaces.lean) → [PointCount/Count](../../SiegelEffective/PointCount/Count.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [FunctionSpaces.lean](FunctionSpaces.lean#L97) at line 97
+## Statement of `l_mem`
 
-~~~lean
-theorem alg_holds : PfaffianCalculusFacts := by
-~~~
+In this directory, [PfaffianCalculus.FunctionSpaces](FunctionSpaces.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( h : f \in L )$
+
+The conclusion is
+
+$$
+f \in W \thinspace L
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem l_mem
+    (h : f ∈ L) :
+    f ∈ W L
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IndexedPointStatements"]
+    m1["FunctionSpaces"]
+    m2["Count"]
+    m3["Main"]
+    m4["PfaffianChart"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Khovanskii.IndexedPointStatements](../IndexedPointStatements.lean) · [PfaffianCalculus.FunctionSpaces](FunctionSpaces.lean) · [PointCount.Count](../../SiegelEffective/PointCount/Count.lean) · [Khovanskii.Main](../Main.lean) · [ThetaConstantsClass.PfaffianChart](../../SiegelEffective/ThetaConstantsClass/PfaffianChart.lean)
 
 ## Files here
 
@@ -46,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SiegelEffective | 2 | [PfaffianCalculus/FunctionSpaces](FunctionSpaces.lean) → [PointCount/Count](../../SiegelEffective/PointCount/Count.lean) |
 | Main.lean | 1 | [PfaffianCalculus/FunctionSpaces](FunctionSpaces.lean) → [Khovanskii/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

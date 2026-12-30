@@ -16,17 +16,49 @@ One exit from this directory is [DeepReduction](DeepReduction.lean), imported by
 
 [Adic/DeepReduction](DeepReduction.lean) → [Labels/GroundFields](../Labels/GroundFields.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [DeepReduction.lean](DeepReduction.lean#L13) at line 13
+## Statement of `exists_countable`
 
-~~~lean
-structure Deep where
-~~~
+In this directory, [Adic.BoundedOperators](BoundedOperators.lean#L103) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L28) at line 28
+- $( h : a . \mathsf{On} \thinspace S )$
 
-~~~lean
-theorem Ordinary.of_bounded {𝕜 : Coef} {a : ∀ i, Matrix (ι i) (κ i) 𝕜.field} (h : Adic.Bounded a) :
-~~~
+The conclusion is
+
+$$
+\exists T \subseteq S , T . \mathsf{Countable} \land a . \mathsf{On} \thinspace T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_countable
+    (h : a.On S) :
+    ∃ T ⊆ S, T.Countable ∧ a.On T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OperatorNorm"]
+    m1["BoundedOperators"]
+    m2["BoundedMatrices"]
+    m3["ReducedTests"]
+    m4["Douglas"]
+    m5["OrdinaryOperatorLaws"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Adic.OperatorNorm](OperatorNorm.lean) · [Adic.BoundedOperators](BoundedOperators.lean) · [AdicConstants.BoundedMatrices](../../MaassForms/AdicConstants/BoundedMatrices.lean) · [ValuedLimits.ReducedTests](../../RankTwo/Foundations/ValuedLimits/ReducedTests.lean) · [Adic.Douglas](Douglas.lean) · [Adic.OrdinaryOperatorLaws](OrdinaryOperatorLaws.lean)
 
 ## Subdirectories
 
@@ -78,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Lamination | 17 | [Adic/BoundedOperators](BoundedOperators.lean) → [Dimension/Subspaces](../Lamination/Dimension/Subspaces.lean) |
 | Coordinates | 13 | [Adic/Douglas](Douglas.lean) → [ThetaForms/NestedKernels](../Coordinates/Algebraic/ThetaForms/NestedKernels.lean) |
 | LineBundles | 7 | [Adic/OperatorNorm](OperatorNorm.lean) → [Realisation/Extensions](../LineBundles/Isogeny/Realisation/Extensions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,59 @@ One exit from this directory is [Defs](Defs.lean), imported by [Parameters/AtEll
 
 [WeilDeligne/Defs](Defs.lean) → [AtEll/Basis](../AtEll/Basis.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L12) at line 12
+## Statement of `exists_exp_eq`
 
-~~~lean
-structure WeilDeligne where
-~~~
+In this directory, [WeilDeligne.GaloisAwayFromEll](GaloisAwayFromEll.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaloisAwayFromEll.lean](GaloisAwayFromEll.lean#L98) at line 98
+- $\lbrace A : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem IsComplete.matchesAt [IsAlgClosed Ω] [Inputs.EllipticCurves] {𝔔 : ∀ p, PrimeAbove Ω p} {σ : PadicAlgCl ℓ →+* ℂ}
-~~~
+- $[ \mathsf{Ring} \thinspace A ]$
+
+- $[ \mathsf{Algebra} \thinspace \mathbb{Q} \thinspace A ]$
+
+- $\lbrace M : A \rbrace$
+
+- $( h : \mathsf{IsNilpotent} \thinspace M )$
+
+The conclusion is
+
+$$
+\exists Y , \mathsf{IsUnit} \thinspace Y \land \mathsf{Commute} \thinspace Y \thinspace M \land \mathsf{exp} \thinspace M = 1 + Y \cdot M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_exp_eq
+    {A : Type}
+    [Ring A]
+    [Algebra ℚ A]
+    {M : A}
+    (h : IsNilpotent M) :
+    ∃ Y, IsUnit Y ∧ Commute Y M ∧ exp M = 1 + Y * M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeilDeligne.Main"]
+    m1["GaloisAwayFromEll"]
+    m2["Decomposition"]
+    m3["Parameters.Main"]
+    m4["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[WeilDeligne.Main](Main.lean) · [WeilDeligne.GaloisAwayFromEll](GaloisAwayFromEll.lean) · [AtEll.Decomposition](../AtEll/Decomposition.lean) · [Parameters.Main](../Main.lean) · [FrobeniusSemisimplicity.Defs](../../../../AllWeights/GaloisRepresentations/FrobeniusSemisimplicity/Defs.lean)
 
 ## Files here
 
@@ -64,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEll | 3 | [WeilDeligne/Defs](Defs.lean) → [AtEll/Basis](../AtEll/Basis.lean) |
 | AllWeights | 1 | [WeilDeligne/GaloisAwayFromEll](GaloisAwayFromEll.lean) → [FrobeniusSemisimplicity/Defs](../../../../AllWeights/GaloisRepresentations/FrobeniusSemisimplicity/Defs.lean) |
 | Main.lean | 1 | [WeilDeligne/GaloisAwayFromEll](GaloisAwayFromEll.lean) → [Parameters/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

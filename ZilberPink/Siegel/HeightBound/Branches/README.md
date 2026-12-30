@@ -16,17 +16,51 @@ One exit from this directory is [FunctionsAlongBranch](FunctionsAlongBranch.lean
 
 [Branches/FunctionsAlongBranch](FunctionsAlongBranch.lean) → [EffectiveHeightBound/Part01](../../../SiegelEffective/EffectiveHeightBound/Part01.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FunctionsAlongBranch.lean](FunctionsAlongBranch.lean#L97) at line 97
+## Statement of `coord_sym`
 
-~~~lean
-theorem hsu (H : SiegelNullsSystem) : ThetaSystemHouseBound := by
-~~~
+In this directory, [Branches.Basic](Basic.lean#L137) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RationalPoints.lean](RationalPoints.lean#L48) at line 48
+- $( v : \mathbf{N1} \thinspace g )$
 
-~~~lean
-theorem ari (l2 : L2) (p1 : ScaleAuxiliaryFunction.P1) (h3 : ScaleAuxiliaryFunction.H3) (g4 : MumfordTateComplexityBound.G4) (g5 : MumfordTateComplexityBound.G5) : ArithmeticSizeEstimate := by
-~~~
+Here $\mathbf{N1}$ denotes `SymmetricCoordinateSpace`, $\mathbf{N2}$ denotes `upperTriangleCoords`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace ( \mathsf{sym} \thinspace v ) = v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coord_sym
+    (v : SymmetricCoordinateSpace g) :
+    upperTriangleCoords (sym v) = v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ThetaMonodromy"]
+    m1["Basic"]
+    m2["GeneratorValues"]
+    m3["LargestNull"]
+    m4["RationalPoints"]
+    m5["BranchPlace"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Branches.ThetaMonodromy](ThetaMonodromy.lean) · [Branches.Basic](Basic.lean) · [Classes.GeneratorValues](../Classes/GeneratorValues.lean) · [Valuation.LargestNull](../../ThetaNullArithmetic/Valuation/LargestNull.lean) · [Branches.RationalPoints](RationalPoints.lean) · [Branches.BranchPlace](BranchPlace.lean)
 
 ## Files here
 
@@ -61,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 4 | [Branches/BranchPlace](BranchPlace.lean) → [Assembly/Main](../../Assembly/Main.lean) |
 | SiegelEffective | 2 | [Branches/FunctionsAlongBranch](FunctionsAlongBranch.lean) → [EffectiveHeightBound/Part01](../../../SiegelEffective/EffectiveHeightBound/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

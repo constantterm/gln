@@ -16,17 +16,47 @@ One exit from this directory is [Defs](Defs.lean), imported by [QuaternionForms/
 
 [PowerSeries/Defs](Defs.lean) → [Completion/Defs](../../Completion/Defs.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L10) at line 10
+## Statement of `frames_inj`
 
-~~~lean
-def LevelLE (I J : RIdeal (MvPowerSeries ι (𝒪 E))) : Prop := ∀ (N : ℕ) (s : ℝ), SLen I (J ⊔ deep s ⊔ ⨆ i, img (MvPowerSeries.X i ^ N)) = 0
-~~~
+In this directory, [PowerSeries.Frames](Frames.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SubstitutionCalculus.lean](SubstitutionCalculus.lean#L220) at line 220
+- $\lbrace i \thinspace j \thinspace k \thinspace l : \mathbb{N} \rbrace$
 
-~~~lean
-@[simp] theorem ideal_top (i : Fin n) (y : Arg n c) : T.ideal ⊤ i y = ⊤ := RIdeal.eq_top_iff.2 (Submodule.subset_span ⟨1, by simp, by simp⟩)
-~~~
+The conclusion is
+
+$$
+T . \mathsf{frames} \thinspace i \thinspace k = T . \mathsf{frames} \thinspace j \thinspace l \leftrightarrow i = j \land k = l
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem frames_inj
+    {i j k l : ℕ} :
+    T.frames i k = T.frames j l ↔ i = j ∧ k = l
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Substitution"]
+    m1["Frames"]
+    m2["BaseChange"]
+    m3["SubstitutionCalculus"]
+    m4["Action"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[PowerSeries.Substitution](Substitution.lean) · [PowerSeries.Frames](Frames.lean) · [OneVariable.BaseChange](OneVariable/BaseChange.lean) · [PowerSeries.SubstitutionCalculus](SubstitutionCalculus.lean) · [Order.Action](Order/Action.lean)
 
 ## Subdirectories
 
@@ -73,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Kernel | 3 | [PowerSeries/SubstitutionCalculus02](SubstitutionCalculus02.lean) → [Kernel/ConstantReduction](../Kernel/ConstantReduction.lean) |
 | Comparison | 2 | [PowerSeries/Theorems](Theorems.lean) → [Comparison/Charts](../Comparison/Charts.lean) |
 | ChangeOfGroup | 1 | [PowerSeries/SubstitutionCalculus02](SubstitutionCalculus02.lean) → [ChangeOfGroup/Descent](../ChangeOfGroup/Descent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

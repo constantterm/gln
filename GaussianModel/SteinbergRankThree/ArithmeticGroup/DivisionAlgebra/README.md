@@ -16,11 +16,53 @@ One exit from this directory is [CyclicAlgebra](CyclicAlgebra.lean), imported by
 
 [DivisionAlgebra/CyclicAlgebra](CyclicAlgebra.lean) → [Adic/Prime](../../../SteinbergForms/Adic/Prime.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CyclicAlgebra.lean](CyclicAlgebra.lean#L134) at line 134
+## Statement of `exists_rootless`
 
-~~~lean
-theorem exists_algebra {E : Type} [Field E] [NumberField E] {ℓ : ℕ} [P : Fact ℓ.Prime] (e : E →+* ℚ_[ℓ]) :
-~~~
+In this directory, [DivisionAlgebra.CyclicAlgebra](CyclicAlgebra.lean#L108) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( F : \mathsf{Type} )$
+
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $[ \mathsf{Finite} \thinspace F ]$
+
+The conclusion is
+
+$$
+\exists t : F , \forall x , \mathsf{shanksCubic} \thinspace t \thinspace x \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_rootless
+    (F : Type)
+    [Field F]
+    [Finite F] :
+    ∃ t : F, ∀ x, shanksCubic t x ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CyclicAlgebra"]
+    m1["Prime"]
+    m2["Weak"]
+    m3["CyclicPresentation"]
+    m4["Strong"]
+    m0 --> m1
+    m0 --> m2
+    m1 --> m3
+    m2 --> m4
+```
+
+[DivisionAlgebra.CyclicAlgebra](CyclicAlgebra.lean) · [Adic.Prime](../../../SteinbergForms/Adic/Prime.lean) · [Approximation.Weak](../../../SteinbergForms/ArithmeticGroups/Approximation/Weak.lean) · [AdmissibleAlgebras.CyclicPresentation](../../../SteinbergForms/ArithmeticGroups/AdmissibleAlgebras/CyclicPresentation.lean) · [Approximation.Strong](../../../SteinbergForms/ArithmeticGroups/Approximation/Strong.lean)
 
 ## Files here
 
@@ -37,5 +79,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SteinbergForms | 2 | [DivisionAlgebra/CyclicAlgebra](CyclicAlgebra.lean) → [Adic/Prime](../../../SteinbergForms/Adic/Prime.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

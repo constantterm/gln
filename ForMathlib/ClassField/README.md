@@ -16,11 +16,46 @@ One exit from this directory is [RayClassGroup](RayClassGroup.lean), imported by
 
 [ClassField/RayClassGroup](RayClassGroup.lean) → [Hecke/Series](../LFunction/Hecke/Series.lean) → … 9 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [RayClassGroup.lean](RayClassGroup.lean#L426) at line 426
+## Statement of `mem_supportedOn`
 
-~~~lean
-theorem finite_and_finrank_sUnits [Fintype S] :
-~~~
+In this directory, [ClassField.RayClassGroup](RayClassGroup.lean#L226) gives the following theorem. Section variables and instances remain in scope.
+
+The conclusion is
+
+$$
+a \in \mathsf{supportedOn} \thinspace T \leftrightarrow \forall v \notin T , a \thinspace v = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_supportedOn :
+    a ∈ supportedOn T ↔ ∀ v ∉ T, a v = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Order"]
+    m1["RayClassGroup"]
+    m2["Zeta"]
+    m3["AbsoluteValue"]
+    m4["Series"]
+    m5["ArakelovClassGroup"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[NumberField.Order](../NumberField/Order.lean) · [ClassField.RayClassGroup](RayClassGroup.lean) · [Compatibility02.Zeta](../Compatibility02/Zeta.lean) · [Place.AbsoluteValue](../NumberField/Place/AbsoluteValue.lean) · [Hecke.Series](../LFunction/Hecke/Series.lean) · [Hecke.ArakelovClassGroup](../LFunction/Hecke/ArakelovClassGroup.lean)
 
 ## Files here
 
@@ -48,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LFunction | 2 | [ClassField/RayClassGroup](RayClassGroup.lean) → [Hecke/Series](../LFunction/Hecke/Series.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

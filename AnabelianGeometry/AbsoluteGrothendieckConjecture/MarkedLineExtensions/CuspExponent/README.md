@@ -16,17 +16,50 @@ One exit from this directory is [RegularFormKummerElement](RegularFormKummerElem
 
 [CuspExponent/RegularFormKummerElement](RegularFormKummerElement.lean) → [WeightOneCharacters/KummerCoverFormDegree](../../PuncturedLine/WeightOneCharacters/KummerCoverFormDegree.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RegularFormKummerElement.lean](RegularFormKummerElement.lean#L25) at line 25
+## Statement of `exists_ratFunc_eq_of_geometric_fixed`
 
-~~~lean
-theorem lt_sum_exponents_of_geometric_fixed {n : ℕ} (y : Fin n → K) (M : ℕ+) (e : Fin n → ℕ) {g R : Ω} (hg0 : g ≠ 0) (hReg : Reg K g)
-~~~
+In this directory, [CuspExponent.PolynomialInvariants](PolynomialInvariants.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RootAction.lean](RootAction.lean#L33) at line 33
+- $\lbrace z : \Omega \rbrace$
 
-~~~lean
-theorem root_X_sub_eq_inv_mul_at_infinity {O : ValuationSubring Ω} (hO : AtI K O) {M : ℕ+} {ζ : Ω} (hζ : IsPrimitiveRoot ζ (M : ℕ))
-~~~
+- $( \mathsf{hz} : \forall \gamma \in \mathsf{Geo} \thinspace K \thinspace \Omega , \gamma \thinspace z = z )$
+
+The conclusion is
+
+$$
+\exists F : \mathsf{RatFunc} \thinspace ( \mathsf{AA} \thinspace K \thinspace \Omega ) , \mathsf{algebraMap} \thinspace ( \mathsf{RatFunc} \thinspace ( \mathsf{AA} \thinspace K \thinspace \Omega ) ) \thinspace \Omega \thinspace F = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ratFunc_eq_of_geometric_fixed
+    {z : Ω}
+    (hz : ∀ γ ∈ Geo K Ω, γ z = z) :
+    ∃ F : RatFunc (AA K Ω), algebraMap (RatFunc (AA K Ω)) Ω F = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RootAction"]
+    m1["PolynomialInvariants"]
+    m2["GroupComparison"]
+    m3["TranscendentalValuations"]
+    m4["ExponentSumAtInfinity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CuspExponent.RootAction](RootAction.lean) · [CuspExponent.PolynomialInvariants](PolynomialInvariants.lean) · [LineInertia.GroupComparison](../LineInertia/GroupComparison.lean) · [PointSeparation.TranscendentalValuations](../../HodgeTateWeights/PointSeparation/TranscendentalValuations.lean) · [CuspExponent.ExponentSumAtInfinity](ExponentSumAtInfinity.lean)
 
 ## Files here
 
@@ -69,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | KummerTheory | 1 | [CuspExponent/RootAction](RootAction.lean) → [KummerTheory/RootsOfUnitsInertia](../KummerTheory/RootsOfUnitsInertia.lean) |
 | LocalStep.lean | 1 | [CuspExponent/Main](Main.lean) → [MarkedLineExtensions/LocalStep](../LocalStep.lean) |
 | PuncturedLine | 1 | [CuspExponent/RegularFormKummerElement](RegularFormKummerElement.lean) → [WeightOneCharacters/KummerCoverFormDegree](../../PuncturedLine/WeightOneCharacters/KummerCoverFormDegree.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

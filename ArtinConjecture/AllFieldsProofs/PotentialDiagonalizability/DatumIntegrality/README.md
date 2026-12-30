@@ -16,17 +16,49 @@ One exit from this directory is [IntegralityKey](IntegralityKey.lean), imported 
 
 [DatumIntegrality/IntegralityKey](IntegralityKey.lean) → [Perturbation/Integrality](../../RankInduction/PotentialDiagonalizability/Perturbation/Integrality.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IntegralityKey.lean](IntegralityKey.lean#L55) at line 55
+## Statement of `φ_mem`
 
-~~~lean
-theorem integral {h c₀ : ℕ}
-~~~
+In this directory, [DatumIntegrality.Smallness](Smallness.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Lemmas.lean](Lemmas.lean#L52) at line 52
+- $( a : A )$
 
-~~~lean
-theorem map_rel {B : Type} [CommRing B] (f : B →+* B) (T : B) (X P P' : Matrix (Fin n) (Fin n) B)
-~~~
+Here $\mathbf{N1}$ denotes `AmaxWithCoefficients`, $\mathbf{N2}$ denotes `BmaxPlusWithCoefficients`.
+
+The conclusion is
+
+$$
+\exists w : \mathbf{N1} \thinspace p \thinspace A , \mathsf{rB} \thinspace p \thinspace A \thinspace ( \mathsf{aR} \thinspace p \thinspace A \thinspace a ) = \mathsf{algebraMap} \thinspace ( \mathbf{N1} \thinspace p \thinspace A ) \thinspace ( \mathbf{N2} \thinspace p \thinspace A ) \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem φ_mem
+    (a : A) :
+    ∃ w : AmaxWithCoefficients p A, rB p A (aR p A a) = algebraMap (AmaxWithCoefficients p A) (BmaxPlusWithCoefficients p A) w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SpecialFibre"]
+    m1["Smallness"]
+    m2["IntegralityKey"]
+    m3["Integrality"]
+    m4["AinfCompleteness"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[PotentialDiagonalisability.SpecialFibre](../../../../Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/SpecialFibre.lean) · [DatumIntegrality.Smallness](Smallness.lean) · [DatumIntegrality.IntegralityKey](IntegralityKey.lean) · [Perturbation.Integrality](../../RankInduction/PotentialDiagonalizability/Perturbation/Integrality.lean) · [PeriodRings.AinfCompleteness](../../../../Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/AinfCompleteness.lean)
 
 ## Files here
 
@@ -54,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 3 | [DatumIntegrality/IntegralityKey](IntegralityKey.lean) → [Perturbation/Integrality](../../RankInduction/PotentialDiagonalizability/Perturbation/Integrality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [AdjointCompatibility](AdjointCompatibility.lean
 
 [HighestWeight/AdjointCompatibility](AdjointCompatibility.lean) → [GeneralLinearCohomology/Statements](../../AutomorphicForms/GeneralLinearCohomology/Statements.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AdjointCompatibility.lean](AdjointCompatibility.lean#L995) at line 995
+## Statement of `exists_imag`
 
-~~~lean
-theorem highestWeightTensorSummand_holds : HighestWeightTensorSummand := by
-~~~
+In this directory, [HighestWeight.Factorisation](Factorisation.lean#L987) gives the following theorem. Section variables and instances remain in scope.
 
-From [UnitaryTrick.lean](UnitaryTrick.lean#L368) at line 368
+The conclusion is
 
-~~~lean
-theorem sh_map {p r : Type} [Fintype p] [DecidableEq p] [Fintype r] [DecidableEq r] (f : Matrix p p ℂ →+* Matrix r r ℂ) (hf : ∀ (c : ℂ) x, f (c • x) = c • f x)
-~~~
+$$
+\exists \theta : F , \theta \ne 0 \land \mathsf{star} \thinspace \theta = - \theta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_imag :
+    ∃ θ : F, θ ≠ 0 ∧ star θ = -θ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdjointCompatibility"]
+    m1["Factorisation"]
+    m2["LatticeFiltration"]
+    m3["Statements"]
+    m4["BlockCalculus"]
+    m5["IntegralEntries"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[HighestWeight.AdjointCompatibility](AdjointCompatibility.lean) · [HighestWeight.Factorisation](Factorisation.lean) · [SupercuspidalTypes.LatticeFiltration](../../PadicGroups/SupercuspidalTypes/LatticeFiltration.lean) · [SupercuspidalTypes.Statements](../../PadicGroups/SupercuspidalTypes/Statements.lean) · [SiegelParabolic.BlockCalculus](../../HeckeAlgebras/SiegelParabolic/BlockCalculus.lean) · [WeightedShifting.IntegralEntries](../../HomologicalAlgebra/WeightedShifting/IntegralEntries.lean)
 
 ## Files here
 
@@ -63,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeckeAlgebras | 1 | [HighestWeight/Factorisation](Factorisation.lean) → [SiegelParabolic/BlockCalculus](../../HeckeAlgebras/SiegelParabolic/BlockCalculus.lean) |
 | LinearAlgebra | 1 | [HighestWeight/Factorisation](Factorisation.lean) → [Matrices/SkewHermitianDeterminant](../../LinearAlgebra/Matrices/SkewHermitianDeterminant.lean) |
 | RealGroups | 1 | [HighestWeight/UnitaryTrick](UnitaryTrick.lean) → [ComplexPlace/MatrixCoefficients](../../RealGroups/ComplexPlace/MatrixCoefficients.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

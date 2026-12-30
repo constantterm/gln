@@ -16,17 +16,52 @@ One exit from this directory is [SenPolynomial](SenPolynomial.lean), imported by
 
 [SenTheory/SenPolynomial](SenPolynomial.lean) → [TateSenTheory/IntervalRingWeights](../../../Reciprocity/AllWeights/PadicHodgeTheory/TateSenTheory/IntervalRingWeights.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [SenPolynomial.lean](SenPolynomial.lean#L161) at line 161
+## Statement of `IsNabla.stable`
 
-~~~lean
-theorem IsNabla.hasWeightsIn (h : IsNabla ρ N δ) {y : span n Q} (inv : Q * y.1 = 1) {a w : ℕ}
-~~~
+In this directory, [SenTheory.SenPolynomial](SenPolynomial.lean#L112) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HighOrderPole.lean](HighOrderPole.lean#L20) at line 20
+- $( h : \mathsf{IsNabla} \thinspace \rho \thinspace N \thinspace \delta )$
 
-~~~lean
-theorem Transport.exists_series (T : Transport ρ) (cont : Continuous ρ) (h : ¬ IsDeRhamRepresentation ρ) (Δ₀ : ℕ) :
-~~~
+- $( k : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\forall v \in \mathsf{fil} \thinspace n \thinspace Q \thinspace k , N \thinspace v \in \mathsf{fil} \thinspace n \thinspace Q \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsNabla.stable
+    (h : IsNabla ρ N δ)
+    (k : ℕ) :
+    ∀ v ∈ fil n Q k, N v ∈ fil n Q k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BinomialProjectors"]
+    m1["SenPolynomial"]
+    m2["Statement"]
+    m3["Descent"]
+    m4["HighOrderPole"]
+    m5["IntervalRingWeights"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SenTheory.BinomialProjectors](BinomialProjectors.lean) · [SenTheory.SenPolynomial](SenPolynomial.lean) · [LocalIdentity.Statement](../LocalIdentity/Statement.lean) · [PeriodRings.Descent](../PeriodRings/Descent.lean) · [SenTheory.HighOrderPole](HighOrderPole.lean) · [TateSenTheory.IntervalRingWeights](../../../Reciprocity/AllWeights/PadicHodgeTheory/TateSenTheory/IntervalRingWeights.lean)
 
 ## Files here
 
@@ -60,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LocalIdentity | 1 | [SenTheory/HighOrderPole](HighOrderPole.lean) → [LocalIdentity/Identity](../LocalIdentity/Identity.lean) |
 | Reciprocity | 1 | [SenTheory/SenPolynomial](SenPolynomial.lean) → [TateSenTheory/IntervalRingWeights](../../../Reciprocity/AllWeights/PadicHodgeTheory/TateSenTheory/IntervalRingWeights.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

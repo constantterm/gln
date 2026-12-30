@@ -16,17 +16,62 @@ One exit from this directory is [Independence](Independence.lean), imported by [
 
 [CyclicCover/Independence](Independence.lean) → [PRank/ConditionalMain](../PRank/ConditionalMain.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Independence.lean](Independence.lean#L96) at line 96
+## Statement of `BSplitB_idx`
 
-~~~lean
-theorem BSplitI_main : BSplitA_Indep := by
-~~~
+In this directory, [CyclicCover.CartierNewForms](CartierNewForms.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Splitting.lean](Splitting.lean#L8) at line 8
+- $\lbrace p \thinspace l \thinspace j : \mathbb{N} \rbrace$
 
-~~~lean
-theorem BSplitE5_main : BSplitA_Eigen := by
-~~~
+- $( \mathsf{hp} : p . \mathsf{Prime} )$
+
+- $( \mathsf{hl} : l . \mathsf{Prime} )$
+
+- $( \mathsf{hlp} : l \ne p )$
+
+- $( \mathsf{hj0} : 0 \lt j )$
+
+- $( \mathsf{hjl} : j \lt l )$
+
+The conclusion is
+
+$$
+\exists j^{\prime} \thinspace a : \mathbb{N} , 0 \lt j^{\prime} \land j^{\prime} \lt l \land p \cdot j^{\prime} = j + l \cdot a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem BSplitB_idx
+    {p l j : ℕ}
+    (hp : p.Prime)
+    (hl : l.Prime)
+    (hlp : l ≠ p)
+    (hj0 : 0 < j)
+    (hjl : j < l) :
+    ∃ j' a : ℕ, 0 < j' ∧ j' < l ∧ p * j' = j + l * a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CartierFixedForms"]
+    m1["CartierNewForms"]
+    m2["CartierStable"]
+    m3["SplittingReduction"]
+    m4["HalfCanonicalDivisor"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[PRank.CartierFixedForms](../PRank/CartierFixedForms.lean) · [CyclicCover.CartierNewForms](CartierNewForms.lean) · [CyclicCover.CartierStable](CartierStable.lean) · [CyclicCover.SplittingReduction](SplittingReduction.lean) · [LinearEquivalence.HalfCanonicalDivisor](../LinearEquivalence/HalfCanonicalDivisor.lean)
 
 ## Files here
 
@@ -66,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PRank | 3 | [CyclicCover/Independence](Independence.lean) → [PRank/ConditionalMain](../PRank/ConditionalMain.lean) |
 | CartierInjectivity | 1 | [CyclicCover/Independence](Independence.lean) → [CartierInjectivity/NewRegularForms](../CartierInjectivity/NewRegularForms.lean) |
 | RegularForms | 1 | [CyclicCover/Statement](Statement.lean) → [RegularForms/PullbackSpan](../RegularForms/PullbackSpan.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

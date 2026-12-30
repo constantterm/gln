@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CurveMo
 
 [PadicComplex/Main](Main.lean) → [CurveModels/Main](../../Assembly/CurveModels/Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `G0_C_range`
 
-~~~lean
-theorem G0_holds : G0 := by
-~~~
+In this directory, [PadicComplex.AlgebraicClosureIsometry](AlgebraicClosureIsometry.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CyclotomicAction.lean](CyclotomicAction.lean#L35) at line 35
+- $\lbrace l : \mathbb{N} \rbrace$
 
-~~~lean
-theorem G0_A_chi {l : ℕ} [Fact l.Prime] (σ : Au l) (m n : ℕ) (z : ℂ_[l]) (hz : z ^ l ^ m = 1)
-~~~
+- $[ \mathsf{Fact} \thinspace l . \mathsf{Prime} ]$
+
+- $( x : \mathbb{C} \mathbf{N1} [ l ] )$
+
+- $( \mathsf{hx} : \mathsf{IsIntegral} \thinspace \mathbb{Q} \mathbf{N1} [ l ] \thinspace x )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\exists y : \mathsf{PadicAlgCl} \thinspace l , \mathsf{algebraMap} \thinspace ( \mathsf{PadicAlgCl} \thinspace l ) \thinspace \mathbb{C} \mathbf{N1} [ l ] \thinspace y = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem G0_C_range
+    {l : ℕ}
+    [Fact l.Prime]
+    (x : ℂ_[l])
+    (hx : IsIntegral ℚ_[l] x) :
+    ∃ y : PadicAlgCl l, algebraMap (PadicAlgCl l) ℂ_[l] y = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["AlgebraicClosureIsometry"]
+    m2["IsometricExtension"]
+    m3["NormalClosure"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[PadicComplex.Lemmas](Lemmas.lean) · [PadicComplex.AlgebraicClosureIsometry](AlgebraicClosureIsometry.lean) · [PadicComplex.IsometricExtension](IsometricExtension.lean) · [PadicComplex.NormalClosure](NormalClosure.lean)
 
 ## Files here
 
@@ -65,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [PadicComplex/Main](Main.lean) → [CurveModels/Main](../../Assembly/CurveModels/Main.lean) |
 | Curves | 1 | [PadicComplex/Main](Main.lean) → [UltrafilterLimits/ValuesUnderAction](../../Curves/UltrafilterLimits/ValuesUnderAction.lean) |
 | GaloisRepresentations | 1 | [PadicComplex/AlgebraicNumbersDense](AlgebraicNumbersDense.lean) → [VirtualRepresentations/StableLattice](../../GaloisRepresentations/VirtualRepresentations/StableLattice.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

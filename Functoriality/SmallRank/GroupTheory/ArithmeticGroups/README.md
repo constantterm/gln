@@ -16,17 +16,49 @@ One exit from this directory is [ReductionTheoryPGL2](ReductionTheoryPGL2.lean),
 
 [ArithmeticGroups/ReductionTheoryPGL2](ReductionTheoryPGL2.lean) → [CohomologyLattice/OpenCompactLevel](../../../../ArtinConjecture/GaloisFields/Families/CohomologyLattice/OpenCompactLevel.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ReductionTheoryPGL2.lean](ReductionTheoryPGL2.lean#L965) at line 965
+## Statement of `upperUnipotent_sub`
 
-~~~lean
-theorem prodGL_cpt {J : ∀ w : Pl E, Subgroup (GL (Fin 2) (Fv E w))} (hJ : ArithmeticGroupCohomology.IsLev J) :
-~~~
+In this directory, [ArithmeticGroups.ReductionTheoryPGL2](ReductionTheoryPGL2.lean#L928) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NeatCongruenceSubgroups.lean](NeatCongruenceSubgroups.lean#L411) at line 411
+- $( a \thinspace b : R )$
 
-~~~lean
-theorem neatLevelPGL₂ : ArithmeticGroupCohomology.NeatLevelPGL := ModularityOverCMFields.CongruenceSubgroupTorsion.neatLevelPGL_holds
-~~~
+The conclusion is
+
+$$
+\mathsf{un} \thinspace ( a - b ) = \mathsf{un} \thinspace a \cdot ( \mathsf{un} \thinspace b )^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem upperUnipotent_sub
+    (a b : R) :
+    un (a - b) = un a * (un b)⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdelicGroup"]
+    m1["ReductionTheoryPGL2"]
+    m2["ShortNames"]
+    m3["ClassGroupAndUnits"]
+    m4["OpenCompactLevel"]
+    m5["Contraction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CuspidalBasics.AdelicGroup](../../AutomorphicForms/CuspidalBasics/AdelicGroup.lean) · [ArithmeticGroups.ReductionTheoryPGL2](ReductionTheoryPGL2.lean) · [Compatibility.ShortNames](../../../../ForMathlib/Compatibility/ShortNames.lean) · [ReductionTheory.ClassGroupAndUnits](../../Adeles/ReductionTheory/ClassGroupAndUnits.lean) · [CohomologyLattice.OpenCompactLevel](../../../../ArtinConjecture/GaloisFields/Families/CohomologyLattice/OpenCompactLevel.lean) · [TriangularLevelData.Contraction](../../../../ArtinConjecture/AllFieldsProofs/PadicGroups/TriangularLevelData/Contraction.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 3 | [ArithmeticGroups/ReductionTheoryPGL2](ReductionTheoryPGL2.lean) → [GL2Eisenstein/RationalPointsUnipotent](../../AutomorphicForms/GL2Eisenstein/RationalPointsUnipotent.lean) |
 | Reciprocity | 3 | [ArithmeticGroups/ReductionTheoryPGL2](ReductionTheoryPGL2.lean) → [UnitaryReduction/CellsAndHeights](../../../../Reciprocity/RegularWeight/Heights/UnitaryReduction/CellsAndHeights.lean) |
 | ClassFieldTheory | 1 | [ArithmeticGroups/NeatCongruenceSubgroups](NeatCongruenceSubgroups.lean) → [ChevalleyCongruence/DegreeOneModuli](../../ClassFieldTheory/ChevalleyCongruence/DegreeOneModuli.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

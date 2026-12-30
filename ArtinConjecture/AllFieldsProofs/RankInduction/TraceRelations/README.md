@@ -16,17 +16,68 @@ One exit from this directory is [Conjugacy](Conjugacy.lean), imported by [EveryF
 
 [TraceRelations/Conjugacy](Conjugacy.lean) → [RankInduction/GaloisDerivations](../../../AllFields/EveryField/RankInduction/GaloisDerivations.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Conjugacy.lean](Conjugacy.lean#L9) at line 9
+## Statement of `conj_trans`
 
-~~~lean
-theorem conj_trans {p : ℕ} [Fact p.Prime] {E : ImagQuad p} {F : Fld E} {S : F.Lev} {g a b x y : F.G}
-~~~
+In this directory, [TraceRelations.Conjugacy](Conjugacy.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrobeniusSum.lean](FrobeniusSum.lean#L74) at line 74
+- $\lbrace p : \mathbb{N} \rbrace$
 
-~~~lean
-theorem torsion_step {G H R : Type} [Mul G] [Group H] [CommRing R] {n : ℕ} (T : G → R) (f : H → G)
-~~~
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+- $\lbrace E : \mathsf{ImagQuad} \thinspace p \rbrace$
+
+- $\lbrace F : \mathsf{Fld} \thinspace E \rbrace$
+
+- $\lbrace S : F . \mathsf{Lev} \rbrace$
+
+- $\lbrace g \thinspace a \thinspace b \thinspace x \thinspace y : F . G \rbrace$
+
+- $( \mathsf{hx} : \uparrow ( g^{-1} \cdot ( x \cdot a \cdot x^{-1} ) ) \in \mathbf{N1} . \mathsf{pKer} \thinspace S )$
+
+- $( \mathsf{hy} : \uparrow ( g^{-1} \cdot ( y \cdot b \cdot y^{-1} ) ) \in \mathbf{N1} . \mathsf{pKer} \thinspace S )$
+
+Here $\mathbf{N1}$ denotes `EisensteinLadder`.
+
+The conclusion is
+
+$$
+\uparrow ( b^{-1} \cdot ( y^{-1} \cdot x \cdot a \cdot ( y^{-1} \cdot x )^{-1} ) ) \in \mathbf{N1} . \mathsf{pKer} \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_trans
+    {p : ℕ}
+    [Fact p.Prime]
+    {E : ImagQuad p}
+    {F : Fld E}
+    {S : F.Lev}
+    {g a b x y : F.G}
+    (hx : ↑(g⁻¹ * (x * a * x⁻¹)) ∈ EisensteinLadder.pKer S)
+    (hy : ↑(g⁻¹ * (y * b * y⁻¹)) ∈ EisensteinLadder.pKer S) :
+    ↑(b⁻¹ * (y⁻¹ * x * a * (y⁻¹ * x)⁻¹)) ∈ EisensteinLadder.pKer S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProPGroup"]
+    m1["Conjugacy"]
+    m2["InductionDefs"]
+    m3["GaloisDerivations"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Ladder.ProPGroup](../../../AllFields/EisensteinDivisor/Ladder/ProPGroup.lean) · [TraceRelations.Conjugacy](Conjugacy.lean) · [RankInduction.InductionDefs](../../../AllFields/EveryField/RankInduction/InductionDefs.lean) · [RankInduction.GaloisDerivations](../../../AllFields/EveryField/RankInduction/GaloisDerivations.lean)
 
 ## Files here
 
@@ -55,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 4 | [TraceRelations/Conjugacy](Conjugacy.lean) → [RankInduction/GaloisDerivations](../../../AllFields/EveryField/RankInduction/GaloisDerivations.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

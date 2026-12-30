@@ -16,11 +16,52 @@ One exit from this directory is [Defs](Defs.lean), imported by [NumberTheory/Bui
 
 [Proof/Defs](Defs.lean) → [Buildings/Norm](../Norm.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L14) at line 14
+## Statement of `sub_le_max`
 
-~~~lean
-def restrict (x : UltraNorm K V) (H : Submodule K V) : UltraNorm K H :=
-~~~
+In a related module on the import path, [Buildings.Norm](../Norm.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( x : \mathsf{UltraNorm} \thinspace K \thinspace V )$
+
+- $( v \thinspace w : V )$
+
+The conclusion is
+
+$$
+x \thinspace ( v - w ) \le \mathsf{max} \thinspace ( x \thinspace v ) \thinspace ( x \thinspace w )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sub_le_max
+    (x : UltraNorm K V)
+    (v w : V) :
+    x (v - w) ≤ max (x v) (x w)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Proof.Defs"]
+    m1["Norm"]
+    m2["Buildings.Defs"]
+    m3["Uniformizer.Defs"]
+    m4["Lemmas"]
+    m5["MoyPrasad"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m1
+    m1 --> m5
+```
+
+[Proof.Defs](Defs.lean) · [Buildings.Norm](../Norm.lean) · [Buildings.Defs](../Defs.lean) · [Uniformizer.Defs](../Uniformizer/Defs.lean) · [Compatibility.Lemmas](../../../Compatibility/Lemmas.lean) · [Buildings.MoyPrasad](../MoyPrasad.lean)
 
 ## Files here
 
@@ -46,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Norm.lean | 1 | [Proof/Defs](Defs.lean) → [Buildings/Norm](../Norm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

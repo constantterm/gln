@@ -16,17 +16,48 @@ One exit from this directory is [PartsOfProduct](PartsOfProduct.lean), imported 
 
 [ProfinitePowers/PartsOfProduct](PartsOfProduct.lean) → [FrobeniusStabilizer/Main](../../Valuations/FrobeniusStabilizer/Main.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PartsOfProduct.lean](PartsOfProduct.lean#L52) at line 52
+## Statement of `index_pos`
 
-~~~lean
-theorem primaryPartsOfCommutingProduct_holds : PrimaryPartsOfCommutingProduct := by
-~~~
+In this directory, [ProfinitePowers.Existence](Existence.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Uniqueness.lean](Uniqueness.lean#L54) at line 54
+- $( N : \mathsf{Subgroup} \thinspace G )$
 
-~~~lean
-theorem proROfOpenNormal_holds : ProROfOpenNormal := by
-~~~
+- $( \mathsf{hN} : \mathsf{IsOpen} \thinspace ( N : \mathsf{Set} \thinspace G ) )$
+
+The conclusion is
+
+$$
+0 \lt N . \mathsf{index}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem index_pos
+    (N : Subgroup G)
+    (hN : IsOpen (N : Set G)) :
+    0 < N.index
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProfinitePowers"]
+    m1["Existence"]
+    m2["Main"]
+    m3["ActiveCase"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ProfiniteIntegers.ProfinitePowers](../ProfiniteIntegers/ProfinitePowers.lean) · [ProfinitePowers.Existence](Existence.lean) · [SamePlace.Main](../../Valuations/SamePlace/Main.lean) · [InertiaKummerVanishing.ActiveCase](../../Valuations/InertiaKummerVanishing/ActiveCase.lean)
 
 ## Files here
 
@@ -62,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Valuations | 15 | [ProfinitePowers/AdicProjectionProL](AdicProjectionProL.lean) → [SamePlace/Main](../../Valuations/SamePlace/Main.lean) |
 | FundamentalGroups | 1 | [ProfinitePowers/AdicProjection](AdicProjection.lean) → [RepresentationPullback/ProfiniteExponents](../../FundamentalGroups/RepresentationPullback/ProfiniteExponents.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

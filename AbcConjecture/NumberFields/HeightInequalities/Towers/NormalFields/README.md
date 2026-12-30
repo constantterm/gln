@@ -16,17 +16,56 @@ One exit from this directory is [Chevalley/EffectiveNullstellensatz](Chevalley/E
 
 [Chevalley/EffectiveNullstellensatz](Chevalley/EffectiveNullstellensatz.lean) → [AlgebraicPoints/Assembly](../../../AlgebraicPoints/Assembly.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Chevalley/EffectiveNullstellensatz.lean](Chevalley/EffectiveNullstellensatz.lean#L274) at line 274
+## Statement of `le_and_mul_self_le_of_fair`
 
-~~~lean
-theorem nullstellensatzOf : NullstellensatzOf := by
-~~~
+In this directory, [NormalFields.IntegralDirections](IntegralDirections.lean#L83) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Chevalley/GenericTransfer.lean](Chevalley/GenericTransfer.lean#L109) at line 109
+- $\lbrace a : \mathbb{N} \rbrace$
 
-~~~lean
-theorem transferOf : TransferOf := by
-~~~
+- $\lbrace G : \mathbb{N} \to \mathbb{N} \rbrace$
+
+- $( \mathsf{hG} : \mathbf{N1} \thinspace a \thinspace G )$
+
+- $( b : \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `IsMonotoneDominating`.
+
+The conclusion is
+
+$$
+b \le G \thinspace b \land b \cdot b \le G \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_and_mul_self_le_of_fair
+    {a : ℕ}
+    {G : ℕ → ℕ}
+    (hG : IsMonotoneDominating a G)
+    (b : ℕ) :
+    b ≤ G b ∧ b * b ≤ G b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Degrees"]
+    m1["IntegralDirections"]
+    m2["Generic"]
+    m3["GenericWitness"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[IntegralDirections.Degrees](IntegralDirections/Degrees.lean) · [NormalFields.IntegralDirections](IntegralDirections.lean) · [IntegralDirections.Generic](IntegralDirections/Generic.lean) · [NormalFields.GenericWitness](GenericWitness.lean)
 
 ## Subdirectories
 
@@ -84,5 +123,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Points | 19 | [NormalFields/MonomialCount](MonomialCount.lean) → [WitnessTraces/ScaledEquation](../../Points/WitnessTraces/ScaledEquation.lean) |
 | AlgebraicPoints | 9 | [Chevalley/EffectiveNullstellensatz](Chevalley/EffectiveNullstellensatz.lean) → [AlgebraicPoints/Assembly](../../../AlgebraicPoints/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

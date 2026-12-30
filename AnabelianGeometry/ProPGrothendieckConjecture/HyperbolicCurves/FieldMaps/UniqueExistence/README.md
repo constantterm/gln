@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [HyperbolicCurves
 
 [UniqueExistence/Main](Main.lean) → [Assembly/Part01](../../Assembly/Part01.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L101) at line 101
+## Statement of `nr_eq`
 
-~~~lean
-theorem nr_of (hY : ProPGrothendieck.HyperbolicCurves.CharacterDiscOfFreeGroup ∧ ProPGrothendieck.HyperbolicCurves.ProperRingLawsAndGerms ∧ ProPGrothendieck.HyperbolicCurves.ProperSmallGrowthVanishing ∧…
-~~~
+In this directory, [UniqueExistence.DecompositionGroup](DecompositionGroup.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Induction.lean](Induction.lean#L189) at line 189
+- $\lbrace a \thinspace b \rbrace$
 
-~~~lean
-theorem nr_ind (gs : SubPadicGaloisFieldClass) (nug : NN) {p : ℕ} [Fact p.Prime] {K Ω' E : Type} [Field K] [CharZero K]
-~~~
+- $( h : \mathbf{N1} \thinspace v \thinspace a \thinspace b )$
+
+Here $\mathbf{N1}$ denotes `SameLeadingTerm`.
+
+The conclusion is
+
+$$
+v \thinspace a = v \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nr_eq
+    {a b}
+    (h : SameLeadingTerm v a b) :
+    v a = v b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part02"]
+    m1["DecompositionGroup"]
+    m2["OuterImage"]
+    m3["Induction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Part07.Part02](../../../Part07/Part02.lean) · [UniqueExistence.DecompositionGroup](DecompositionGroup.lean) · [TranscendenceInduction.OuterImage](../../SubPadicFields/TranscendenceInduction/OuterImage.lean) · [UniqueExistence.Induction](Induction.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [UniqueExistence/Main](Main.lean) → [Assembly/Part01](../../Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

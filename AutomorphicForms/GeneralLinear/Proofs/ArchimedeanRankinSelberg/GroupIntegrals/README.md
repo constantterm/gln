@@ -16,17 +16,50 @@ One exit from this directory is [BigCellIntegral](BigCellIntegral.lean), importe
 
 [GroupIntegrals/BigCellIntegral](BigCellIntegral.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BigCellIntegral.lean](BigCellIntegral.lean#L65) at line 65
+## Statement of `mp_add`
 
-~~~lean
-theorem main : St_lin → OpenCellBlockIdentities → St_cell → GroupIntegralOpenCellFormula := by
-~~~
+In this directory, [GroupIntegrals.InversionJacobian](InversionJacobian.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Invariance.lean](Invariance.lean#L10) at line 10
+- $( t : \mathbb{R} )$
 
-~~~lean
-theorem main : ArchimedeanWhittakerIntegrals.St_hg → GroupIntegralTranslationInvariant := by
-~~~
+- $( s \thinspace s^{\prime} : \mathbb{C} )$
+
+The conclusion is
+
+$$
+\mathsf{mp} \thinspace t \thinspace ( s + s^{\prime} ) = \mathsf{mp} \thinspace t \thinspace s \cdot \mathsf{mp} \thinspace t \thinspace s^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mp_add
+    (t : ℝ)
+    (s s' : ℂ) :
+    mp t (s + s') = mp t s * mp t s'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CoordinateInversion"]
+    m1["InversionJacobian"]
+    m2["CharacterNorm"]
+    m3["CapelliTransposeInverse"]
+    m4["TransposeInverse"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[GroupIntegrals.CoordinateInversion](CoordinateInversion.lean) · [GroupIntegrals.InversionJacobian](InversionJacobian.lean) · [UnipotentIntegralBound.CharacterNorm](../UnipotentIntegralBound/CharacterNorm.lean) · [LocalParameter.CapelliTransposeInverse](../../ArchimedeanParameters/LocalParameter/CapelliTransposeInverse.lean) · [GroupIntegrals.TransposeInverse](TransposeInverse.lean)
 
 ## Files here
 
@@ -67,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanParameters | 1 | [GroupIntegrals/QuotientIntegralHolomorphy](QuotientIntegralHolomorphy.lean) → [WhittakerConvergence/ScaledIntegrand](../../ArchimedeanParameters/WhittakerConvergence/ScaledIntegrand.lean) |
 | HaarMeasures | 1 | [GroupIntegrals/QuotientIntegralHolomorphy](QuotientIntegralHolomorphy.lean) → [HaarMeasures/IwasawaCoordinates](../HaarMeasures/IwasawaCoordinates.lean) |
 | ZetaIntegrals | 1 | [GroupIntegrals/QuotientIntegralHolomorphy](QuotientIntegralHolomorphy.lean) → [ZetaIntegrals/HalfPlaneIntegrands](../ZetaIntegrals/HalfPlaneIntegrands.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

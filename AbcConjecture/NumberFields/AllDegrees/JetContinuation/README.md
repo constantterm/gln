@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [NumberFields/Rel
 
 [JetContinuation/Main](Main.lean) → [RelativeDiscriminant/Calculus](../../RelativeDiscriminant/Calculus.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L30) at line 30
+## Statement of `swap_eq_zero_iff`
 
-~~~lean
-theorem existsContinued : ExistsContinued := existsContinuedOf systemContinued
-~~~
+In this directory, [JetContinuation.OrbitCongruence](OrbitCongruence.lean#L133) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CurveLaw.lean](CurveLaw.lean#L13) at line 13
+- $( l : \mathbb{N} )$
 
-~~~lean
-theorem curveLawOf : CurveLawOf :=
-~~~
+The conclusion is
+
+$$
+\mathsf{Equiv} . \mathsf{swap} \thinspace a \thinspace b \thinspace l = 0 \leftrightarrow l = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem swap_eq_zero_iff
+    (l : ℕ) :
+    Equiv.swap a b l = 0 ↔ l = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["OrbitCongruence"]
+    m2["Main"]
+    m3["CurveLaw"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[JetContinuation.Statement](Statement.lean) · [JetContinuation.OrbitCongruence](OrbitCongruence.lean) · [JetContinuation.Main](Main.lean) · [JetContinuation.CurveLaw](CurveLaw.lean)
 
 ## Subdirectories
 
@@ -86,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RelativeDiscriminant | 1 | [JetContinuation/Main](Main.lean) → [RelativeDiscriminant/Calculus](../../RelativeDiscriminant/Calculus.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

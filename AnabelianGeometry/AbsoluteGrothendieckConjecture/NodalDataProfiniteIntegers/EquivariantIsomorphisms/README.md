@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [EquivariantIsomorphisms/Main](Main.lean) → [NodalDataProfiniteIntegers/Main](../Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L19) at line 19
+## Statement of `chF_eq`
 
-~~~lean
-theorem nodalIsomTheorem_of_parts (hIs : ExtensionIsoFromTowers p) (hLf : CurveIsoLiftsToExtensions p) (hF : FunAuxiliaryStatement p) (hK : KummerCocycleProperties p) (hT : EdgeThicknessClass₂ p)
-~~~
+In this directory, [EquivariantIsomorphisms.Stabilisers](Stabilisers.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Surjectivity.lean](Surjectivity.lean#L24) at line 24
+- $\lbrace \gamma \thinspace \gamma^{\prime} : E \rbrace$
 
-~~~lean
-theorem equivariant_dataIso_induced (hIs : ExtensionIsoFromTowers p) (hLf : CurveIsoLiftsToExtensions p) (hK : KummerCocycleProperties p) (hT : EdgeThicknessClass₂ p) (hX : StabilizerIsosGlue p)
-~~~
+- $( h : \pi \thinspace \gamma^{\prime} = \pi \thinspace \gamma )$
+
+The conclusion is
+
+$$
+\mathsf{chF} \thinspace \pi \thinspace \gamma^{\prime} = \mathsf{chF} \thinspace \pi \thinspace \gamma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem chF_eq
+    {γ γ' : E}
+    (h : π γ' = π γ) :
+    chF π γ' = chF π γ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CyclotomicCharacter"]
+    m1["Stabilisers"]
+    m2["IntermediateStatements"]
+    m3["Main"]
+    m4["ExtensionToWholeGroup"]
+    m5["FlagGroups"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[NodalDataProfiniteIntegers.CyclotomicCharacter](../CyclotomicCharacter.lean) · [EquivariantIsomorphisms.Stabilisers](Stabilisers.lean) · [NodalDataProfiniteIntegers.IntermediateStatements](../IntermediateStatements.lean) · [EquivariantIsomorphisms.Main](../../NodalCurves/EquivariantIsomorphisms/Main.lean) · [EquivariantIsomorphisms.ExtensionToWholeGroup](ExtensionToWholeGroup.lean) · [EquivariantIsomorphisms.FlagGroups](FlagGroups.lean)
 
 ## Files here
 
@@ -69,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ClosedProfiniteNodal | 16 | [EquivariantIsomorphisms/Main](Main.lean) → [EquivariantIsomorphisms/Main](../../ClosedProfiniteNodal/EquivariantIsomorphisms/Main.lean) |
 | Main.lean | 1 | [EquivariantIsomorphisms/Main](Main.lean) → [NodalDataProfiniteIntegers/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

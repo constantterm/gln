@@ -16,17 +16,49 @@ One exit from this directory is [MagnusExpansion/MagnusSeries](MagnusExpansion/M
 
 [MagnusExpansion/MagnusSeries](MagnusExpansion/MagnusSeries.lean) → [FreeBasis/Part01](../MarkedGroupsManyCusps/MagnusSeriesIdentities/FreeBasis/Part01.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [MagnusExpansion/MagnusSeries.lean](MagnusExpansion/MagnusSeries.lean#L328) at line 328
+## Statement of `wordOfLetter_inj`
 
-~~~lean
-theorem existsMagnusSeries_holds : existsMagnusSeries p := by
-~~~
+In this subtree, [MagnusExpansion.DerivativeDerivation](MagnusExpansion/DerivativeDerivation.lean#L251) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MagnusExpansion/DerivativeExists.lean](MagnusExpansion/DerivativeExists.lean#L129) at line 129
+- $( i \thinspace j : \mathsf{Fin} \thinspace h )$
 
-~~~lean
-theorem continuousRep_has_derivative : continuousRepHasDerivative p := by
-~~~
+The conclusion is
+
+$$
+\mathsf{wordOfLetter} \thinspace i = \mathsf{wordOfLetter} \thinspace j \leftrightarrow i = j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wordOfLetter_inj
+    (i j : Fin h) :
+    wordOfLetter i = wordOfLetter j ↔ i = j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DerivativeExists"]
+    m1["DerivativeDerivation"]
+    m2["Statement"]
+    m3["RelatorFixed"]
+    m4["Main"]
+    m5["LengthTwoBlock"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[MagnusExpansion.DerivativeExists](MagnusExpansion/DerivativeExists.lean) · [MagnusExpansion.DerivativeDerivation](MagnusExpansion/DerivativeDerivation.lean) · [MagnusExpansion.Statement](MagnusExpansion/Statement.lean) · [MagnusExpansion.RelatorFixed](MagnusExpansion/RelatorFixed.lean) · [MagnusExpansion.Main](MagnusExpansion/Main.lean) · [MagnusExpansion.LengthTwoBlock](MagnusExpansion/LengthTwoBlock.lean)
 
 ## Subdirectories
 
@@ -69,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 22 | [MagnusExpansion/DerivativeExists](MagnusExpansion/DerivativeExists.lean) → [MagnusExpansion/DerivativeExists](../../AtEveryPrime/AbsoluteGrothendieckConjecture/DepthTwo/MagnusExpansion/DerivativeExists.lean) |
 | SenOperatorOnFunctions | 14 | [MagnusExpansion/DerivativeExists](MagnusExpansion/DerivativeExists.lean) → [FiniteFunctions/Basic](../SenOperatorOnFunctions/FiniteFunctions/Basic.lean) |
 | AllJets | 6 | [MagnusExpansion/DerivativeExists](MagnusExpansion/DerivativeExists.lean) → [JetCoordinates/Main](../AllJets/JetCoordinates/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

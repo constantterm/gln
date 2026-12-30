@@ -16,11 +16,58 @@ One exit from this directory is [LocalTorsion](LocalTorsion.lean), imported by [
 
 [Tori/LocalTorsion](LocalTorsion.lean) → [Induction/Shrinking](../../EveryField/MainConjecture/Induction/Shrinking.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalTorsion.lean](LocalTorsion.lean#L130) at line 130
+## Statement of `tor_tau`
 
-~~~lean
-theorem unit_eq_one (hS : S.Ample) (f1 : F.F1) {a} (ha : a ∈ S.U) (o : IsOfFinOrder a) (z : ∀ v : S.primes, v.1.place ∈ pPlaces p → S.proj v a = 1) :
-~~~
+In this directory, [Tori.LocalTorsion](LocalTorsion.lean#L116) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{hw} : w \in S )$
+
+- $( t : w \notin \mathsf{pPlaces} \thinspace p )$
+
+- $( d : \neg w . \mathsf{IsDeep} \thinspace F . G )$
+
+- $( h : w . \mathsf{IsTau} \thinspace F . G \thinspace \tau )$
+
+The conclusion is
+
+$$
+\mathsf{tor} \thinspace S \thinspace w = \mathsf{zpowers} \thinspace ( S . \mathsf{loc} \thinspace w \thinspace \tau )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tor_tau
+    (hw : w ∈ S)
+    (t : w ∉ pPlaces p)
+    (d : ¬ w.IsDeep F.G)
+    (h : w.IsTau F.G τ) :
+    tor S w = zpowers (S.loc w τ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FullLevel"]
+    m1["LocalTorsion"]
+    m2["AmpleLevels"]
+    m3["Shrinking"]
+    m4["Tower02"]
+    m5["WildPart"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Units.FullLevel](../../BaseChange/Units/FullLevel.lean) · [Tori.LocalTorsion](LocalTorsion.lean) · [Monodromy.AmpleLevels](../../Monodromy/AmpleLevels.lean) · [Induction.Shrinking](../../EveryField/MainConjecture/Induction/Shrinking.lean) · [Descent.Tower02](../../EveryField/MainConjecture/Descent/Tower02.lean) · [TameSplitting.WildPart](../../../AllFieldsProofs/EveryField/TwistedOrder/TameSplitting/WildPart.lean)
 
 ## Files here
 
@@ -49,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFieldsProofs | 1 | [Tori/LocalTorsion](LocalTorsion.lean) → [TameSplitting/WildPart](../../../AllFieldsProofs/EveryField/TwistedOrder/TameSplitting/WildPart.lean) |
 | LiftingRing | 1 | [Tori/LocalTorsion](LocalTorsion.lean) → [LocalLifts/DecompositionGroup](../LiftingRing/LocalLifts/DecompositionGroup.lean) |
 | Twists | 1 | [Tori/LocalTorsion](LocalTorsion.lean) → [Twists/TameSymbol](../Twists/TameSymbol.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

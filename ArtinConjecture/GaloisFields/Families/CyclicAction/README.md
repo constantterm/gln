@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [CyclicAction/Main](Main.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L45) at line 45
+## Statement of `mem_gal`
 
-~~~lean
-theorem ArtinGalois.Fam.F12_zero.n_join_holds : ArtinGalois.Fam.F12_zero.N_join := by
-~~~
+In this directory, [CyclicAction.ActionOnPlaces](ActionOnPlaces.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CompletionMaps.lean](CompletionMaps.lean#L146) at line 146
+- $\lbrace k : \mathsf{Fld} \rbrace$
 
-~~~lean
-theorem coe_umap_eq_algebraMap (hv : ∀ x, v'.valuation K (g x) = v.valuation K x) (u : (v.adicCompletionIntegers K)ˣ) (x : K)
-~~~
+- $\lbrace g : \mathsf{AbsGaloisRat} \rbrace$
+
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace k \leftrightarrow \forall x \in k , g \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_gal
+    {k : Fld}
+    {g : AbsGaloisRat} :
+    g ∈ Gal k ↔ ∀ x ∈ k, g x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["ActionOnPlaces"]
+    m2["PlacesAbove"]
+    m3["PlacesBelow"]
+    m4["ActionOnLevels"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [CyclicAction.ActionOnPlaces](ActionOnPlaces.lean) · [CyclicDescent.PlacesAbove](../../AutomorphicForms/CyclicDescent/PlacesAbove.lean) · [GaloisAction.PlacesBelow](../GaloisAction/PlacesBelow.lean) · [CyclicAction.ActionOnLevels](ActionOnLevels.lean)
 
 ## Files here
 
@@ -71,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [CyclicAction/Main](Main.lean) → [HidaFamilies/SecondConclusion](../../Assembly/HidaFamilies/SecondConclusion.lean) |
 | AutomorphicForms | 1 | [CyclicAction/CompletionMaps](CompletionMaps.lean) → [SpectralIdentity/ConjugateCompletions](../../AutomorphicForms/SpectralIdentity/ConjugateCompletions.lean) |
 | CyclicDescent | 1 | [CyclicAction/Main02](Main02.lean) → [CyclicDescent/Main](../CyclicDescent/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

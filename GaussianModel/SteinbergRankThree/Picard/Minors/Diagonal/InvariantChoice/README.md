@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Minors/Diagonal/
 
 [InvariantChoice/Main](Main.lean) → [Diagonal/Main](../Main.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L141) at line 141
+## Statement of `pull_pull`
 
-~~~lean
-theorem exists_choice : ∃ D : Diagonal, (∀ v, (fun z => D.Θ v (pos ∘ z) (pos ∘ z)) - euler ∈ v.nulls) ∧
-~~~
+In this directory, [InvariantChoice.PiecewiseLinearTensors](PiecewiseLinearTensors.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PiecewiseLinearTensors.lean](PiecewiseLinearTensors.lean#L124) at line 124
+- $( \gamma \thinspace \delta : \Gamma )$
 
-~~~lean
-theorem exists_bilinear [Finite ι] [Finite ι'] {S : Set (Pt ι' → Pt ι' → ℝ)} (s : S.Finite) :
-~~~
+The conclusion is
+
+$$
+\mathsf{pull} \thinspace \delta \thinspace ( \mathsf{pull} \thinspace \gamma \thinspace F ) = \mathsf{pull} \thinspace ( \gamma \cdot \delta ) \thinspace F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pull_pull
+    (γ δ : Γ) :
+    pull δ (pull γ F) = pull (γ * δ) F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Triangulation.Main"]
+    m1["PiecewiseLinearTensors"]
+    m2["InvariantChoice.Main"]
+    m3["Diagonal.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Triangulation.Main](../../Triangulation/Main.lean) · [InvariantChoice.PiecewiseLinearTensors](PiecewiseLinearTensors.lean) · [InvariantChoice.Main](Main.lean) · [Diagonal.Main](../Main.lean)
 
 ## Files here
 
@@ -55,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [InvariantChoice/Main](Main.lean) → [Diagonal/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

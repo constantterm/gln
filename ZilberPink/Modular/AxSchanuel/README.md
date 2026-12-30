@@ -16,17 +16,44 @@ One exit from this directory is [Rank](Rank.lean), imported by [ZilberPink/Modul
 
 [AxSchanuel/Rank](Rank.lean) → [ModularTori/RanksUltrapowersLatticesArcs](../../ModularTori/RanksUltrapowersLatticesArcs.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Rank.lean](Rank.lean#L133) at line 133
+## Statement of `e0_ne`
 
-~~~lean
-theorem R1f_holds : ZilberPinkModular.S.R1f := by
-~~~
+In this directory, [AxSchanuel.Algebra](Algebra.lean#L742) gives the following theorem. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L263) at line 263
+The conclusion is
 
-~~~lean
-theorem bracket_basis_relations : br (![1, 0, 0] : Fin 3 → ℚ) ![0, 1, 0] = ![1, 0, 0] ∧
-~~~
+$$
+( \mathsf{Pi} . \mathsf{single} \thinspace 0 \thinspace ( 1 : C ) : \mathsf{Fin} \thinspace 3 \to C ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem e0_ne :
+    (Pi.single 0 (1 : C) : Fin 3 → C) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Algebra"]
+    m2["DeterminantNonvanishing"]
+    m3["Global"]
+    m4["AxSchanuel"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AxSchanuel.Statement](Statement.lean) · [AxSchanuel.Algebra](Algebra.lean) · [Multiplicity.DeterminantNonvanishing](../../../AbelianVarieties/IsogenyEstimate/Multiplicity/DeterminantNonvanishing.lean) · [Multiplicity.Global](../../../AbelianVarieties/IsogenyEstimate/Multiplicity/Global.lean) · [MainTheorems.AxSchanuel](../MainTheorems/AxSchanuel.lean)
 
 ## Files here
 
@@ -62,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ModularEffective | 2 | [AxSchanuel/Rank](Rank.lean) → [Geometric/GenericPoint](../../ModularEffective/Geometric/GenericPoint.lean) |
 | ModularTori | 2 | [AxSchanuel/Rank](Rank.lean) → [ModularTori/RanksUltrapowersLatticesArcs](../../ModularTori/RanksUltrapowersLatticesArcs.lean) |
 | EllipticPowers | 1 | [AxSchanuel/Rank](Rank.lean) → [EllipticPowers/TranscendenceDegreeRank](../../EllipticPowers/TranscendenceDegreeRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [SliceSum/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L44) at line 44
+## Statement of `unit_comp`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.Sv.sliceSum_convergence_holds : ArtinGalois.AutomorphicHeckeAnalysis.Sv.SliceSumOfContinuity := by
-~~~
+In this directory, [SliceSum.ProductFormulaCover](ProductFormulaCover.lean#L94) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProductFormulaCover.lean](ProductFormulaCover.lean#L133) at line 133
+- $\lbrace y : \mathbf{N1} . \mathsf{Ad} \thinspace k \rbrace$
 
-~~~lean
-theorem cover (hCS : ArtinGalois.BaseChangeLemmaOfInputs.ConjStd) (g : GlobalChoices k) (x : RamanujanSelberg.G k r) : ∃ t : ValuationSlice k, ∀ v, avF x v = RamanujanSelberg.q v.1 ^ (-t v) := by
-~~~
+- $( \mathsf{hy} : \mathsf{IsUnit} \thinspace y )$
+
+- $( w : \mathbf{N1} . \mathsf{Pl} \thinspace k )$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+\exists z : w . \mathsf{adicCompletion} \thinspace k , y . 2 \thinspace w \cdot z = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unit_comp
+    {y : RamanujanSelberg.Ad k}
+    (hy : IsUnit y)
+    (w : RamanujanSelberg.Pl k) :
+    ∃ z : w.adicCompletion k, y.2 w * z = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MeasureTheory"]
+    m1["ProductFormulaCover"]
+    m2["DyadicConvergence"]
+    m3["AbsoluteValueOnSlice"]
+    m4["FiniteAbsoluteValue"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[SliceSum.MeasureTheory](MeasureTheory.lean) · [SliceSum.ProductFormulaCover](ProductFormulaCover.lean) · [SliceSum.DyadicConvergence](DyadicConvergence.lean) · [SliceIntegrand.AbsoluteValueOnSlice](../../TraceFormula/SliceIntegrand/AbsoluteValueOnSlice.lean) · [DeterminantTopology.FiniteAbsoluteValue](../../Adeles/DeterminantTopology/FiniteAbsoluteValue.lean)
 
 ## Files here
 
@@ -60,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TraceFormula | 2 | [SliceSum/ProductFormulaCover](ProductFormulaCover.lean) → [SliceIntegrand/AbsoluteValueOnSlice](../../TraceFormula/SliceIntegrand/AbsoluteValueOnSlice.lean) |
 | Adeles | 1 | [SliceSum/ProductFormulaCover](ProductFormulaCover.lean) → [DeterminantTopology/FiniteAbsoluteValue](../../Adeles/DeterminantTopology/FiniteAbsoluteValue.lean) |
 | SolubleLayers | 1 | [SliceSum/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

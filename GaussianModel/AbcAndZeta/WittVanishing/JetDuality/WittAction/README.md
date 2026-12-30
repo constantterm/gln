@@ -16,17 +16,47 @@ One exit from this directory is [BlockSplitting](BlockSplitting.lean), imported 
 
 [WittAction/BlockSplitting](BlockSplitting.lean) → [JetDuality/Main](../Main.lean) → … 15 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BlockSplitting.lean](BlockSplitting.lean#L110) at line 110
+## Statement of `taylor_mem_raising`
 
-~~~lean
-theorem exists_distributionModel {ι : Type} [Fintype ι] [DecidableEq ι] {dep : ι → ℕ}
-~~~
+In this directory, [WittAction.Translation](Translation.lean#L211) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Translation.lean](Translation.lean#L211) at line 211
+- $\lbrace I \rbrace$
 
-~~~lean
-theorem taylor_mem_raising {I} : X.taylor β w I ∈ X.raising β (w β.1) (lastPoint p β) S.Δ I :=
-~~~
+The conclusion is
+
+$$
+X . \mathsf{taylor} \thinspace \beta \thinspace w \thinspace I \in X . \mathsf{raising} \thinspace \beta \thinspace ( w \thinspace \beta . 1 ) \thinspace ( \mathsf{lastPoint} \thinspace p \thinspace \beta ) \thinspace S . \Delta \thinspace I
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem taylor_mem_raising
+    {I} :
+    X.taylor β w I ∈ X.raising β (w β.1) (lastPoint p β) S.Δ I
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LemmasPart03"]
+    m1["Translation"]
+    m2["Teichmuller"]
+    m3["HomotheticSplittings"]
+    m4["Interpolation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Compatibility02.LemmasPart03](../../../../../ForMathlib/Compatibility02/LemmasPart03.lean) · [WittAction.Translation](Translation.lean) · [WittJet.Teichmuller](../../../../../ForMathlib/WittJet/Teichmuller.lean) · [JetDuality.HomotheticSplittings](../HomotheticSplittings.lean) · [JetDuality.Interpolation](../Interpolation.lean)
 
 ## Files here
 
@@ -55,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Interpolation.lean | 1 | [WittAction/Translation](Translation.lean) → [JetDuality/Interpolation](../Interpolation.lean) |
 | Main.lean | 1 | [WittAction/BlockSplitting](BlockSplitting.lean) → [JetDuality/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

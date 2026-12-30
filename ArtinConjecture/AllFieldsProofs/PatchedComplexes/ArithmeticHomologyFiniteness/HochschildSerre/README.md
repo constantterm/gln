@@ -16,17 +16,47 @@ One exit from this directory is [Extensions](Extensions.lean), imported by [Arit
 
 [HochschildSerre/Extensions](Extensions.lean) → [Parabolic/Finiteness](../Parabolic/Finiteness.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Extensions.lean](Extensions.lean#L15) at line 15
+## Statement of `e1_mul_self`
 
-~~~lean
-theorem finHom_of_ext {R G Q : Type} [CommRing R] [IsNoetherianRing R] [Group G] [Group Q] (f : G →* Q)
-~~~
+In this directory, [HochschildSerre.TotalComplexFiltration](TotalComplexFiltration.lean#L56) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DoubleComplex.lean](DoubleComplex.lean#L14) at line 14
+- $( a \thinspace b : \mathbb{N} )$
 
-~~~lean
-theorem exists_hs_double {R G Q : Type} [CommRing R] [IsNoetherianRing R] [Group G] [Group Q] (f : G →* Q)
-~~~
+The conclusion is
+
+$$
+\mathsf{e1} \thinspace a \thinspace b \cdot \mathsf{e1} \thinspace a \thinspace b = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma e1_mul_self
+    (a b : ℕ) :
+    e1 a b * e1 a b = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["TotalComplexFiltration"]
+    m2["SecondPageFiniteness"]
+    m3["Finiteness"]
+    m4["ColumnGroupHomology"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Parabolic.Defs](../Parabolic/Defs.lean) · [HochschildSerre.TotalComplexFiltration](TotalComplexFiltration.lean) · [HochschildSerre.SecondPageFiniteness](SecondPageFiniteness.lean) · [Parabolic.Finiteness](../Parabolic/Finiteness.lean) · [Parabolic.ColumnGroupHomology](../Parabolic/ColumnGroupHomology.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Parabolic | 4 | [HochschildSerre/DoubleComplex](DoubleComplex.lean) → [Parabolic/Finiteness](../Parabolic/Finiteness.lean) |
 | Levi | 1 | [HochschildSerre/Extensions](Extensions.lean) → [Levi/ArithmeticProducts](../Levi/ArithmeticProducts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

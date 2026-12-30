@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [SphereSpectrum/P
 
 [ConeGeometry/Main](Main.lean) → [PoincareDuality/BorelSerreDuality](../BorelSerreDuality.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L165) at line 165
+## Statement of `IsCar.exists_op`
 
-~~~lean
-theorem exists_representation_equivariant [MulAction (GeneralLinearOver K N) X] {q} (h : IsForms X ev q) (hb : IsIdeal ev b) (neat : IsNeat Δ) (lat : IsLat Δ Λ)
-~~~
+In this directory, [ConeGeometry.AcyclicCarriers](AcyclicCarriers.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ReductionTheory.lean](ReductionTheory.lean#L210) at line 210
+- $( h : \mathsf{IsCar} \thinspace \Gamma \thinspace C )$
 
-~~~lean
-theorem Ctx.cover [NeZero N] : ∃ B ⊆ X, IsCompact B ∧ ∀ S ⊆ semi ev Λ, S.Finite → ∀ Q ∈ convexHull ℝ S,
-~~~
+- $( \mathsf{nil} : C \thinspace [ ] \thinspace [ ] )$
+
+The conclusion is
+
+$$
+\exists S , \mathsf{IsOp} \thinspace \Gamma \thinspace S \land \forall s \thinspace t , S \thinspace s \thinspace t \ne 0 \to C \thinspace s \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsCar.exists_op
+    (h : IsCar Γ C)
+    (nil : C [] []) :
+    ∃ S, IsOp Γ S ∧ ∀ s t, S s t ≠ 0 → C s t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Pairing"]
+    m1["AcyclicCarriers"]
+    m2["FiniteRankHomotopy"]
+    m3["ReductionTheory"]
+    m4["LocalCohomology"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[PoincareDuality.Pairing](../../../Chains/PoincareDuality/Pairing.lean) · [ConeGeometry.AcyclicCarriers](AcyclicCarriers.lean) · [PoincareDuality.FiniteRankHomotopy](../../../Chains/PoincareDuality/FiniteRankHomotopy.lean) · [ConeGeometry.ReductionTheory](ReductionTheory.lean) · [ConeGeometry.LocalCohomology](LocalCohomology.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | BorelSerreDuality.lean | 1 | [ConeGeometry/Main](Main.lean) → [PoincareDuality/BorelSerreDuality](../BorelSerreDuality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

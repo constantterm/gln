@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [QuadraticWordNormalForm/Main](Main.lean) → [CurveGroupPresentation/Theorems](../Theorems.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L42) at line 42
+## Statement of `nf_conj_iff`
 
-~~~lean
-theorem nf_main : QuadraticWordNormalForm := by
-~~~
+In this directory, [QuadraticWordNormalForm.FamilyNormalForms](FamilyNormalForms.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BoundarySplitting.lean](BoundarySplitting.lean#L16) at line 16
+- $\lbrace K : \mathsf{Subgroup} \thinspace G \rbrace$
 
-~~~lean
-theorem normalForm_succ_of_boundary_split {H H' : Subgroup G} {n : ℕ} {A1 A2 B1 B2 t : G} {L1 L2 : List G}
-~~~
+- $\lbrace c \thinspace x : G \rbrace$
+
+- $( \mathsf{hc} : c \in K )$
+
+The conclusion is
+
+$$
+c \cdot x \cdot c^{-1} \in K \leftrightarrow x \in K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nf_conj_iff
+    {K : Subgroup G}
+    {c x : G}
+    (hc : c ∈ K) :
+    c * x * c⁻¹ ∈ K ↔ x ∈ K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["FamilyNormalForms"]
+    m2["BoundarySplitting"]
+    m3["SingleWord"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[CurveGroupPresentation.Statement](../Statement.lean) · [QuadraticWordNormalForm.FamilyNormalForms](FamilyNormalForms.lean) · [QuadraticWordNormalForm.BoundarySplitting](BoundarySplitting.lean) · [QuadraticWordNormalForm.SingleWord](SingleWord.lean)
 
 ## Files here
 
@@ -59,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | VertexKernelTriviality | 2 | [QuadraticWordNormalForm/Main](Main.lean) → [Centralisers/OpenSubgroups](../../VertexKernelTriviality/Centralisers/OpenSubgroups.lean) |
 | Foundations | 1 | [QuadraticWordNormalForm/Main](Main.lean) → [PicardTorsionCharZero/FunctionsWithDivisibleOrders](../../../Foundations/Curves/Curves/PicardTorsionCharZero/FunctionsWithDivisibleOrders.lean) |
 | Theorems.lean | 1 | [QuadraticWordNormalForm/Main](Main.lean) → [CurveGroupPresentation/Theorems](../Theorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

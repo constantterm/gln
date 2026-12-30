@@ -16,17 +16,55 @@ One exit from this directory is [RationalPresentationsProportional](RationalPres
 
 [LineBundles/RationalPresentationsProportional](RationalPresentationsProportional.lean) → [Jacobians/IdealSheafIsomorphisms](../../../../../AnabelianGeometry/SectionConjecture/Jacobians/IdealSheafIsomorphisms.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [RationalPresentationsProportional.lean](RationalPresentationsProportional.lean#L193) at line 193
+## Statement of `ψ_ψinv`
 
-~~~lean
-theorem AlgebraicGeometry.Scheme.Modules.exists_forall_eq_mul_of_presentations
-~~~
+In this directory, [LineBundles.FiniteAffineSections](FiniteAffineSections.lean#L149) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteAffineSections.lean](FiniteAffineSections.lean#L328) at line 328
+- $\lbrace W : X . \mathsf{Opens} \rbrace$
 
-~~~lean
-theorem AlgebraicGeometry.Scheme.Modules.finite_sections_of_locallyTrivial
-~~~
+- $( \mathsf{hWV} : W \le V )$
+
+- $( a : \Gamma ( X , W ) )$
+
+The conclusion is
+
+$$
+\psi \thinspace M \thinspace V \thinspace e \thinspace \mathsf{hWV} \thinspace ( \psi \mathsf{inv} \thinspace M \thinspace V \thinspace e \thinspace \mathsf{hWV} \thinspace a ) = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ψ_ψinv
+    {W : X.Opens}
+    (hWV : W ≤ V)
+    (a : Γ(X, W)) :
+    ψ M V e hWV (ψinv M V e hWV a) = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["FiniteAffineSections"]
+    m2["BasicOpenLocalization"]
+    m3["FibreRankOne"]
+    m4["LocallyTrivialCoherent"]
+    m5["ProjectiveSections"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [LineBundles.FiniteAffineSections](FiniteAffineSections.lean) · [QuasiCoherent.BasicOpenLocalization](../QuasiCoherent/BasicOpenLocalization.lean) · [LineBundles.FibreRankOne](FibreRankOne.lean) · [CoherentSheaves.LocallyTrivialCoherent](../CoherentSheaves/LocallyTrivialCoherent.lean) · [LocallyFree.ProjectiveSections](../LocallyFree/ProjectiveSections.lean)
 
 ## Files here
 
@@ -62,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InvertibleSheafDescent | 2 | [LineBundles/FibreRankOne](FibreRankOne.lean) → [InvertibleSheafDescent/EffectiveOverAffine](../InvertibleSheafDescent/EffectiveOverAffine.lean) |
 | TwoAffineOpenCover | 2 | [LineBundles/FibreRankOne](FibreRankOne.lean) → [TwoAffineOpenCover/InvertibleSectionsProjective](../TwoAffineOpenCover/InvertibleSectionsProjective.lean) |
 | AnabelianGeometry | 1 | [LineBundles/RationalPresentationsProportional](RationalPresentationsProportional.lean) → [Jacobians/IdealSheafIsomorphisms](../../../../../AnabelianGeometry/SectionConjecture/Jacobians/IdealSheafIsomorphisms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Assembly/ComparisonOfStatements](Assembly/Compa
 
 [Assembly/ComparisonOfStatements](Assembly/ComparisonOfStatements.lean) → [Results/Main](../../Main.lean) → [Results/All](../../All.lean)
 
-From [Assembly/ComparisonOfStatements.lean](Assembly/ComparisonOfStatements.lean#L59) at line 59
+## Statement of `Along.exists_symm`
 
-~~~lean
-theorem of_known : ShtukaTheory.Abelian.AbelianVarietyHypotheses → (ShtukaTheory.Abelian.AbelianVarietyHypotheses → ShtukaTheory.Abelian.TheoremB 2) →
-~~~
+In this subtree, [AbstractNumberField.TateModuleTransport](AbstractNumberField/TateModuleTransport.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AbstractNumberField/Main.lean](AbstractNumberField/Main.lean#L10) at line 10
+- $( a : \mathsf{Along} \thinspace \sigma . \mathsf{symm} \thinspace X \thinspace X^{\prime} )$
 
-~~~lean
-theorem abelianVarieties : AbelianVarieties ∧ (Faltings → CitedAbelianVarietyFacts ∧ (TheoremB 2 → WeightsZeroOneIffAbelianVarieties)) :=
-~~~
+The conclusion is
+
+$$
+\exists b : \mathsf{Along} \thinspace \sigma \thinspace X^{\prime} \thinspace X , a = b . \mathsf{symm}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Along.exists_symm
+    (a : Along σ.symm X X') :
+    ∃ b : Along σ X' X, a = b.symm
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["TateModuleTransport"]
+    m2["AdicTransport"]
+    m3["GaloisFormTransport"]
+    m4["GaloisInertia<br/>InExtensions"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Statements.Defs](Statements/Defs.lean) · [AbstractNumberField.TateModuleTransport](AbstractNumberField/TateModuleTransport.lean) · [ReciprocityModels.AdicTransport](../NumberFields/ReciprocityModels/AdicTransport.lean) · [AbstractNumberField.GaloisFormTransport](AbstractNumberField/GaloisFormTransport.lean) · [AbelianVarieties.GaloisInertiaInExtensions](../../AllFields/AbelianVarieties/GaloisInertiaInExtensions.lean)
 
 ## Subdirectories
 
@@ -68,5 +98,3 @@ theorem abelianVarieties : AbelianVarieties ∧ (Faltings → CitedAbelianVariet
 | AllFields | 21 | [Assembly/ComparisonOfStatements](Assembly/ComparisonOfStatements.lean) → [AbelianVarieties/Main](../../AllFields/AbelianVarieties/Main.lean) |
 | GaussianModel | 3 | [Assembly/GeometricTheorems](Assembly/GeometricTheorems.lean) → [RankTwo/CombinedTheorems](../../../GaussianModel/RankTwo/CombinedTheorems.lean) |
 | Main.lean | 2 | [AbstractNumberField/Main](AbstractNumberField/Main.lean) → [Results/Main](../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

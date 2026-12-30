@@ -16,17 +16,49 @@ One exit from this directory is [PlaceComparison](PlaceComparison.lean), importe
 
 [SolubleTransfers/PlaceComparison](PlaceComparison.lean) → [SolubleTransfers/SolubleRadical](../../Assembly/SolubleTransfers/SolubleRadical.lean) → [Conclusions/Automorphy](../../../../Reciprocity/FontaineMazur/Conclusions/Automorphy.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PlaceComparison.lean](PlaceComparison.lean#L111) at line 111
+## Statement of `out_iff`
 
-~~~lean
-theorem aIt (A : CyclicInductionAndBaseChange) (IA : CyclicTransferInfinitesimalCharacters) (F : TwF) : AIt := fun n k K _ _ h ad t B u => InductionAlongTowers.go A IA F n k K t h ad B u
-~~~
+In this directory, [SolubleTransfers.TwoCharacterSums](TwoCharacterSums.lean#L130) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TowerTransfers.lean](TowerTransfers.lean#L518) at line 518
+- $( i : Q \thinspace k \thinspace K )$
 
-~~~lean
-theorem e2 (T : AutomorphicTransferInputs) (I : AutomorphicTensorProduct.In) (m : ModelsInAlgClosure) (hP : PlaceDictionary₃) (hC : CyclicInductionAndBaseChange) : E2 := by
-~~~
+The conclusion is
+
+$$
+( i . \mathsf{out} : G ) \in \mathsf{Gal} \thinspace K \leftrightarrow i = \mathsf{oo} \thinspace k \thinspace K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem out_iff
+    (i : Q k K) :
+    (i.out : G) ∈ Gal K ↔ i = oo k K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CyclicChains"]
+    m1["TwoCharacterSums"]
+    m2["CosetProjectors"]
+    m3["MatrixAveraging"]
+    m4["TopFieldTensorProducts"]
+    m5["Conductor"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CMBaseChange.CyclicChains](../CMBaseChange/CyclicChains.lean) · [SolubleTransfers.TwoCharacterSums](TwoCharacterSums.lean) · [SystemsOfForms.CosetProjectors](../SystemsOfForms/CosetProjectors.lean) · [SystemsOfForms.MatrixAveraging](../SystemsOfForms/MatrixAveraging.lean) · [SolubleTransfers.TopFieldTensorProducts](TopFieldTensorProducts.lean) · [SerreFactors.Conductor](../../../../Results/Clauses/LFunctions/SerreFactors/Conductor.lean)
 
 ## Files here
 
@@ -85,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SystemsOfForms | 19 | [SolubleTransfers/GroupRingCancellation](GroupRingCancellation.lean) → [SystemsOfForms/CosetProjectors](../SystemsOfForms/CosetProjectors.lean) |
 | Reciprocity | 11 | [SolubleTransfers/SolubleSteps](SolubleSteps.lean) → [BaseChange/PoleCounts](../../../../Reciprocity/RegularWeight/AutomorphicForms/BaseChange/PoleCounts.lean) |
 | GaloisRepresentations | 10 | [SolubleTransfers/GroupRingCancellation](GroupRingCancellation.lean) → [SolubleArtin/StrongArtin](../../GaloisRepresentations/SolubleArtin/StrongArtin.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

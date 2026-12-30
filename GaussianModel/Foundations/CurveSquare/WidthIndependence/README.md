@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Curv
 
 [WidthIndependence/Main](Main.lean) → [CurveSquare/Main](../Main.lean) → … 3 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L123) at line 123
+## Statement of `Ample.sat`
 
-~~~lean
-theorem tangent_nonpos (f : C.Fin ψ) (p : 0 < a) (T : Tangent (energy C ψ) a d) : d ≤ 0 := by
-~~~
+In this directory, [WidthIndependence.Ideal](Ideal.lean#L104) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Ideal.lean](Ideal.lean#L117) at line 117
+- $( h : \mathsf{Ample} \thinspace G \thinspace S \thinspace P \thinspace N \thinspace A \thinspace \eta )$
 
-~~~lean
-theorem Ample.colength (h : Ample G S P N A η) (h' : Ample G S' P N' A' η) (p : On G.sites P) (d : Disjoint S S') (d₁ : Disjoint G.sites S)
-~~~
+The conclusion is
+
+$$
+\mathsf{sat} \thinspace ( \mathsf{lat} \thinspace N \thinspace A ) = \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Ample.sat
+    (h : Ample G S P N A η) :
+    sat (lat N A) = ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Factor"]
+    m1["Ideal"]
+    m2["Defs"]
+    m3["Places"]
+    m4["Points"]
+    m5["Null"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[CurveSquare.Factor](../Factor.lean) · [WidthIndependence.Ideal](Ideal.lean) · [Slopes.Defs](../../Sheaves/Slopes/Defs.lean) · [WidthIndependence.Places](Places.lean) · [WidthIndependence.Points](Points.lean) · [Bands.Null](../../../FormsAsCovers/FibrePowers/Bands/Null.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FormsAsCovers | 1 | [WidthIndependence/Ideal](Ideal.lean) → [Bands/Null](../../../FormsAsCovers/FibrePowers/Bands/Null.lean) |
 | Main.lean | 1 | [WidthIndependence/Main](Main.lean) → [CurveSquare/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

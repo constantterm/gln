@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [BellInequality/G
 
 [Product/Main](Main.lean) → [GradedSheaves/MeanValue](../MeanValue.lean) → … 2 modules … → [Results/Definitions](../../../../../../Results/Definitions.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L31) at line 31
+## Statement of `times_mono`
 
-~~~lean
-theorem Link.exists_prod [Complete K] {R₀ : W₀.Marked k 𝒰} {R₁ : W₁.Marked k 𝒰} {R' : W'.Marked k 𝒰} {x₁ v₁ e} (A : Link R₀ R₁ x₁ v₁ e) (B : Regrading R₁ R')
-~~~
+In this directory, [Product.Stages](Stages.lean#L63) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Limit.lean](Limit.lean#L102) at line 102
+- $( l : X \le Y )$
 
-~~~lean
-theorem Multiplies.commute {e' : W'.sites = M.first} {φ'} {Λ₁' : W'.Limit 𝒰 k K₁'} {Λ' : (M.lex e' φ').Limit 𝒰 k K'} {l' r'} (h' : M.Multiplies Λ₁' Λ₂ Λ' l' r')
-~~~
+The conclusion is
+
+$$
+M . \mathsf{times} \thinspace V \thinspace i \thinspace X \le M . \mathsf{times} \thinspace V \thinspace i \thinspace Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem times_mono
+    (l : X ≤ Y) :
+    M.times V i X ≤ M.times V i Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Stages"]
+    m2["Refinement"]
+    m3["Frame"]
+    m4["Limit"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[BellInequality.Defs](../../Defs.lean) · [Product.Stages](Stages.lean) · [GradedSheaves.Refinement](../Refinement.lean) · [Product.Frame](../../../FlatSheaf/Product/Frame.lean) · [Product.Limit](Limit.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MeanValue.lean | 1 | [Product/Main](Main.lean) → [GradedSheaves/MeanValue](../MeanValue.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

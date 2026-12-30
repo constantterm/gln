@@ -16,17 +16,51 @@ One exit from this directory is [TopForms/Statement](TopForms/Statement.lean), i
 
 [TopForms/Statement](TopForms/Statement.lean) → [ProperCorrespondences/HironakaChowLemma](../../../Results/AllFields/ProperCorrespondences/HironakaChowLemma.lean) → [ProperCorrespondences/Main](../../../Results/AllFields/ProperCorrespondences/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [TopForms/Statement.lean](TopForms/Statement.lean#L516) at line 516
+## Statement of `mem_invariantSubring`
 
-~~~lean
-theorem denseRange_baseChange_of_smooth {R Ω : Type} [CommRing R] [IsDomain R] [Field Ω] {X Y : SmallScheme₃} (f : X ⟶ Sp R) [Smooth f]
-~~~
+In this subtree, [GeometricFibreCompactification.Statement](GeometricFibreCompactification/Statement.lean#L451) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProjectiveSpace/StandardCharts.lean](ProjectiveSpace/StandardCharts.lean#L50) at line 50
+- $\lbrace x : E \rbrace$
 
-~~~lean
-theorem exists_chart_mem (R : Type) [CommRing R] (N : ℕ) (x : PP R N) :
-~~~
+Here $\mathbf{N1}$ denotes `invariantSubring`.
+
+The conclusion is
+
+$$
+x \in \mathbf{N1}_{2} \thinspace H \thinspace a \leftrightarrow \forall \delta \in H , a \thinspace \delta \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_invariantSubring
+    {x : E} :
+    x ∈ invariantSubring₂ H a ↔ ∀ δ ∈ H, a δ x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["QuasiProjective<br/>FromCocycle"]
+    m1["Statement"]
+    m2["Basic"]
+    m3["Hypothesis"]
+    m4["GaloisCovers"]
+    m5["QuasiAffineCharts"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Immersions.QuasiProjectiveFromCocycle](../../../AlgebraicGeometry/CurvesAndAbelianSchemes/Theorems/Schemes/Immersions/QuasiProjectiveFromCocycle.lean) · [GeometricFibreCompactification.Statement](GeometricFibreCompactification/Statement.lean) · [ProjectiveSpace.Basic](../../../AlgebraicGeometry/CurvesAndAbelianSchemes/Definitions/ProjectiveSpace/Basic.lean) · [BlowupTowers.Hypothesis](../EtaleCohomology/BlowupTowers/Hypothesis.lean) · [GeometricFibreCompactification.GaloisCovers](GeometricFibreCompactification/GaloisCovers.lean) · [GeometricFibreCompactification.QuasiAffineCharts](GeometricFibreCompactification/QuasiAffineCharts.lean)
 
 ## Subdirectories
 
@@ -61,5 +95,3 @@ theorem exists_chart_mem (R : Type) [CommRing R] (N : ℕ) (x : PP R N) :
 | PadicHodgeTheory | 12 | [TopForms/Statement](TopForms/Statement.lean) → [CrystallineComparison/Statement](../PadicHodgeTheory/CrystallineComparison/Statement.lean) |
 | EtaleCohomology | 9 | [ProjectiveSpace/StandardCharts](ProjectiveSpace/StandardCharts.lean) → [Duality/AffineSpaceOverLine](../EtaleCohomology/Duality/AffineSpaceOverLine.lean) |
 | Results | 6 | [TopForms/Statement](TopForms/Statement.lean) → [ProperCorrespondences/HironakaChowLemma](../../../Results/AllFields/ProperCorrespondences/HironakaChowLemma.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

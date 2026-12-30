@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/HidaFam
 
 [LimitPoints/Main](Main.lean) → [HidaFamilies/FirstConclusion](../../Assembly/HidaFamilies/FirstConclusion.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `pt_apply`
 
-~~~lean
-theorem ArtinGalois.Fam.limitEigensystemImplication_holds : ArtinGalois.Fam.LimitEigensystemImplication := by
-~~~
+In this directory, [LimitPoints.CharpolyRoots](CharpolyRoots.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntegralValues.lean](IntegralValues.lean#L112) at line 112
+- $( t : \mathsf{bT} \thinspace D \thinspace c )$
 
-~~~lean
-theorem levelEvaluation_mem_cyclotomicIntegers {χ : Arith D} {N : ℕ} (hN : 0 < N) (hμ : ∀ g, ((χ.μ g : (Ql B.p)ˣ) : Ql B.p) ^ N = 1)
-~~~
+The conclusion is
+
+$$
+( f . \mathsf{comp} \thinspace ( \mathsf{evN} \thinspace n ) ) \thinspace t = f \thinspace ( t \thinspace n )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pt_apply
+    (t : bT D c) :
+    (f.comp (evN n)) t = f (t n)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements.Defs"]
+    m1["CharpolyRoots"]
+    m2["Main"]
+    m3["FirstConclusion"]
+    m4["TowerBaseChange.Defs"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Statements.Defs](../Statements/Defs.lean) · [LimitPoints.CharpolyRoots](CharpolyRoots.lean) · [LimitPoints.Main](Main.lean) · [HidaFamilies.FirstConclusion](../../Assembly/HidaFamilies/FirstConclusion.lean) · [TowerBaseChange.Defs](../TowerBaseChange/Defs.lean)
 
 ## Files here
 
@@ -55,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 2 | [LimitPoints/Main](Main.lean) → [HidaFamilies/FirstConclusion](../../Assembly/HidaFamilies/FirstConclusion.lean) |
 | SolubleLayers | 1 | [LimitPoints/Main](Main.lean) → [Assembly/FixedPrimesPreliminaries](../../../SolubleLayers/LinearMethod/Assembly/FixedPrimesPreliminaries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [PatchedComplexes
 
 [BruhatCochains/Main](Main.lean) → [PatchedChains/Bruhat](../PatchedChains/Bruhat.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L45) at line 45
+## Statement of `Good.uncurry_mem_coef`
 
-~~~lean
-theorem exists_bruhat (p f : ℕ) [Fact p.Prime] : ∃ k : ℕ, ∀ {K R : Type} [Field K] [NumberField K] [CommRing R] [Algebra ℤ_[p] R] (X : Side p K)
-~~~
+In this directory, [BruhatCochains.StandardResolution](StandardResolution.lean#L121) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Semilinear.lean](Semilinear.lean#L118) at line 118
+- $( h : \mathsf{Good} \thinspace S \thinspace ( \mathsf{coef} \thinspace S \thinspace U \thinspace \pi ) \thinspace k \thinspace \Phi )$
 
-~~~lean
-theorem limit (h : IsLim 𝒰 x) (e : ∀ a, (x fun i => s i (a i)) = σ (x a)) {𝔞 𝔟} (le : Into x 𝔞 𝔟) {f c : ℕ} (a : ∀ i, Fin (f + 1) → A i)
-~~~
+The conclusion is
+
+$$
+\mathsf{un} \thinspace \Phi \in \mathsf{coef} \thinspace S \thinspace U \thinspace ( \mathsf{res} \thinspace S \thinspace \pi \thinspace k )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Good.uncurry_mem_coef
+    (h : Good S (coef S U π) k Φ) :
+    un Φ ∈ coef S U (res S π k)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Local"]
+    m1["BruhatCochains.<br/>StandardResolution"]
+    m2["Naturality"]
+    m3["UnipotentRadical.<br/>StandardResolution"]
+    m4["LatticeDilation"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[OrdinaryChains.Local](../../Complexes/OrdinaryChains/Local.lean) · [BruhatCochains.StandardResolution](StandardResolution.lean) · [BruhatCochains.Naturality](Naturality.lean) · [UnipotentRadical.StandardResolution](../../EveryField/RankInduction/Exchange/UnipotentRadical/StandardResolution.lean) · [Annihilation.LatticeDilation](../../EveryField/RankInduction/Exchange/UnipotentRadical/Annihilation/LatticeDilation.lean)
 
 ## Files here
 
@@ -70,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PatchedChains | 2 | [BruhatCochains/Main](Main.lean) → [PatchedChains/Bruhat](../PatchedChains/Bruhat.lean) |
 | Intertwining | 1 | [BruhatCochains/SimpleRoot](SimpleRoot.lean) → [Intertwining/Main](../Intertwining/Main.lean) |
 | TameLevel | 1 | [BruhatCochains/SimpleRoot](SimpleRoot.lean) → [TameLevel/DirectSum](../TameLevel/DirectSum.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

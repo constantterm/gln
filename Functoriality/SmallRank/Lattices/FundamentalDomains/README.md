@@ -16,11 +16,66 @@ One exit from this directory is [ShortVectorsLatticeDual](ShortVectorsLatticeDua
 
 [FundamentalDomains/ShortVectorsLatticeDual](ShortVectorsLatticeDual.lean) → [GeneralLinearGroup/EllipticCentraliserCocompact](../../Adeles/GeneralLinearGroup/EllipticCentraliserCocompact.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ShortVectorsLatticeDual.lean](ShortVectorsLatticeDual.lean#L136) at line 136
+## Statement of `exists_fd`
 
-~~~lean
-theorem map_anti (μ : Measure U) [μ.IsHaarMeasure] [μ.IsMulRightInvariant] {d : U → U} (hc : Continuous d)
-~~~
+In this directory, [FundamentalDomains.ShortVectorsLatticeDual](ShortVectorsLatticeDual.lean#L91) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \Gamma^{\prime} : \mathsf{Subgroup} \thinspace U )$
+
+- $[ \mathsf{Countable} \thinspace \Gamma^{\prime} ]$
+
+- $[ \mathbf{N1} \thinspace \Gamma^{\prime} ]$
+
+- $\lbrace Q : \mathsf{Set} \thinspace U \rbrace$
+
+- $( \mathsf{hQ} : \mathsf{MeasurableSet} \thinspace Q )$
+
+- $( \mathsf{hc} : \forall u , \exists \gamma \in \Gamma^{\prime} , \gamma \cdot u \in Q )$
+
+Here $\mathbf{N1}$ denotes `DiscreteTopology`, $\mathbf{N2}$ denotes `IsFundamentalDomain`.
+
+The conclusion is
+
+$$
+\exists E : \mathsf{Set} \thinspace U , \mathsf{MeasurableSet} \thinspace E \land E \subseteq Q \land \forall \mu : \mathsf{Measure} \thinspace U , \mathbf{N2} \thinspace \Gamma^{\prime} \thinspace E \thinspace \mu
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_fd
+    (Γ' : Subgroup U)
+    [Countable Γ']
+    [DiscreteTopology Γ']
+    {Q : Set U}
+    (hQ : MeasurableSet Q)
+    (hc : ∀ u, ∃ γ ∈ Γ', γ * u ∈ Q) :
+    ∃ E : Set U, MeasurableSet E ∧ E ⊆ Q ∧ ∀ μ : Measure U, IsFundamentalDomain Γ' E μ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompactQuotient"]
+    m1["ShortVectorsLatticeDual"]
+    m2["Statements"]
+    m3["ShortVectorsInLattices"]
+    m4["EllipticCentraliser<br/>Cocompact"]
+    m5["LocalAlgebras"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AdelicGroups.CompactQuotient](../../Adeles/AdelicGroups/CompactQuotient.lean) · [FundamentalDomains.ShortVectorsLatticeDual](ShortVectorsLatticeDual.lean) · [Compatibility.Statements](../../../../ForMathlib/Compatibility/Statements.lean) · [ClassNumberFiniteness.ShortVectorsInLattices](../ClassNumberFiniteness/ShortVectorsInLattices.lean) · [GeneralLinearGroup.EllipticCentraliserCocompact](../../Adeles/GeneralLinearGroup/EllipticCentraliserCocompact.lean) · [DivisionAlgebra.LocalAlgebras](../../Adeles/DivisionAlgebra/LocalAlgebras.lean)
 
 ## Files here
 
@@ -49,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Adeles | 3 | [FundamentalDomains/ShortVectorsLatticeDual](ShortVectorsLatticeDual.lean) → [DivisionAlgebra/LocalAlgebras](../../Adeles/DivisionAlgebra/LocalAlgebras.lean) |
 | AutomorphicForms | 2 | [FundamentalDomains/ShortVectorsLatticeDual](ShortVectorsLatticeDual.lean) → [DefiniteQuaternionAlgebras/ClassSet](../../AutomorphicForms/DefiniteQuaternionAlgebras/ClassSet.lean) |
 | TraceFormula | 2 | [FundamentalDomains/ShortVectorsLatticeDual](ShortVectorsLatticeDual.lean) → [JacquetLanglandsGeometric/Statement](../../TraceFormula/JacquetLanglandsGeometric/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

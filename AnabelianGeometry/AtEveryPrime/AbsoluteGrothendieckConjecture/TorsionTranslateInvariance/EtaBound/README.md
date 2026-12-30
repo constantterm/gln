@@ -16,17 +16,49 @@ One exit from this directory is [StabiliserIndex](StabiliserIndex.lean), importe
 
 [EtaBound/StabiliserIndex](StabiliserIndex.lean) → [Pairs/ActionOnEigenvalues](../../VisiblePoints/Pairs/ActionOnEigenvalues.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [StabiliserIndex.lean](StabiliserIndex.lean#L72) at line 72
+## Statement of `et_add_atEveryPrime`
 
-~~~lean
-theorem et_orbit_atEveryPrime (hC : ClassesOfPointAtEveryPrime p) {x : z.G.CC} (hx : z.Cl x) :
-~~~
+In this directory, [EtaBound.StabiliserIndex](StabiliserIndex.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L47) at line 47
+- $( a \thinspace b : M . B )$
 
-~~~lean
-theorem eta_main_atEveryPrime (p : ℕ) [Fact p.Prime] : EtaBoundReductionAtEveryPrime p := by
-~~~
+The conclusion is
+
+$$
+z . \beta \thinspace ( a + b ) = z . \beta \thinspace a + z . \beta \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem et_add_atEveryPrime
+    (a b : M.B) :
+    z.β (a + b) = z.β a + z.β b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>TorsionTranslateInvariance.EtaBound.StabiliserIndex"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>TorsionTranslateInvariance.EtaBound.StabiliserIndex"]
+    m3["Main"]
+    m4["ActionOnEigenvalues"]
+    m5["ClassCount"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[GenusZero.Statements](../../GenusZero/Statements.lean) · [EtaBound.StabiliserIndex](StabiliserIndex.lean) · [EtaBound.StabiliserIndex](../../../../AbsoluteGrothendieckConjecture/TorsionTranslateInvariance/EtaBound/StabiliserIndex.lean) · [EtaBound.Main](Main.lean) · [Pairs.ActionOnEigenvalues](../../VisiblePoints/Pairs/ActionOnEigenvalues.lean) · [Multiplicities.ClassCount](../../TowerBranchPoint/Multiplicities/ClassCount.lean)
 
 ## Files here
 
@@ -57,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NearPoints | 2 | [EtaBound/Main](Main.lean) → [NearPoints/ClassClusters](../NearPoints/ClassClusters.lean) |
 | TowerBranchPoint | 2 | [EtaBound/StabiliserIndex](StabiliserIndex.lean) → [Multiplicities/ClassCount](../../TowerBranchPoint/Multiplicities/ClassCount.lean) |
 | GenusBound | 1 | [EtaBound/StabiliserIndex](StabiliserIndex.lean) → [TransferAndWeights/WeightAtPoint](../../GenusBound/TransferAndWeights/WeightAtPoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Curves/ConstantExtension](Curves/ConstantExtens
 
 [Curves/ConstantExtension](Curves/ConstantExtension.lean) → [Layers/BaseChange](../../ReciprocityLaw/Layers/BaseChange.lean) → [ReciprocityLaw/Main](../../ReciprocityLaw/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Curves/ConstantExtension.lean](Curves/ConstantExtension.lean#L86) at line 86
+## Statement of `cyc_le_cyc_iff_mem`
 
-~~~lean
-theorem algebraicallyClosed_in_constantExtension {Ω Ω' : Type} [Field Ω] [Algebra M Ω] [Algebra.IsAlgebraic M Ω] [Field Ω'] (u : Ω →+* Ω') (j : AdjoinRoot (constExtMinpoly k k' M) →+* Ω')
-~~~
+In this subtree, [CuspidalInertia.OpenStabilizerOfCusps](CuspidalInertia/OpenStabilizerOfCusps.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Assembly/FiniteOrderExponent.lean](Assembly/FiniteOrderExponent.lean#L44) at line 44
+- $\lbrace a \thinspace b : F \rbrace$
 
-~~~lean
-theorem finiteOrderExponent_MemL_holds : ThreeCuspExponentNegOneExample := threeCuspExponentNegOneExample_of_everyTypeOccurs surfaceGroupBasicProperties_holds everyTypeOccurs_holds
-~~~
+The conclusion is
+
+$$
+\mathsf{Cyc} \thinspace a \le \mathsf{Cyc} \thinspace b \leftrightarrow a \in \mathsf{Cyc} \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cyc_le_cyc_iff_mem
+    {a b : F} :
+    Cyc a ≤ Cyc b ↔ a ∈ Cyc b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FunctionFields"]
+    m1["OpenStabilizerOfCusps"]
+    m2["PadicContinuity"]
+    m3["FibreProduct"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Statements.FunctionFields](Statements/FunctionFields.lean) · [CuspidalInertia.OpenStabilizerOfCusps](CuspidalInertia/OpenStabilizerOfCusps.lean) · [Measures.PadicContinuity](../MeasureValuedCocycles/Measures/PadicContinuity.lean) · [Extensions.FibreProduct](Extensions/FibreProduct.lean)
 
 ## Subdirectories
 
@@ -72,5 +100,3 @@ theorem finiteOrderExponent_MemL_holds : ThreeCuspExponentNegOneExample := three
 | Curves | 22 | [Assembly/AddedCuspUniqueness](Assembly/AddedCuspUniqueness.lean) → [Section01/Part14](../Curves/LemmasTwentyTwo/Section01/Part14.lean) |
 | MarkedExtensions | 22 | [PuncturedLine/FillingCusp](PuncturedLine/FillingCusp.lean) → [AffineModels/Part01](../MarkedExtensions/AffineModels/Part01.lean) |
 | IrreducibleLayers | 21 | [SurfaceGroups/LiftingFiniteQuotients](SurfaceGroups/LiftingFiniteQuotients.lean) → [IrreducibleLayer/InertiaAtPlace](../IrreducibleLayers/IrreducibleLayer/InertiaAtPlace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

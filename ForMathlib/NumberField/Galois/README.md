@@ -16,17 +16,56 @@ One exit from this directory is [RootsOfUnity](RootsOfUnity.lean), imported by [
 
 [Galois/RootsOfUnity](RootsOfUnity.lean) → [Galois/TorsionRepresentation](../../Modular/Galois/TorsionRepresentation.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [RootsOfUnity.lean](RootsOfUnity.lean#L24) at line 24
+## Statement of `exists_valuation_eq_of_mem_inertiaField`
 
-~~~lean
-theorem NumberField.irreducible_cyclotomic_of_not_dvd_discr {K : Type} [Field K] [NumberField K]
-~~~
+In this directory, [Galois.Inertia](Inertia.lean#L162) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConjugatePrimes.lean](ConjugatePrimes.lean#L38) at line 38
+- $[ \mathsf{Algebra} \thinspace F \thinspace L ]$
 
-~~~lean
-theorem _root_.IsDedekindDomain.HeightOneSpectrum.valuation_smul (σ : G) (x : L) :
-~~~
+- $[ \mathsf{IsGalois} \thinspace F \thinspace L ]$
+
+- $\lbrace a : L \rbrace$
+
+- $( \mathsf{mem} : a \in w . \mathsf{inertiaField} \thinspace F )$
+
+The conclusion is
+
+$$
+\exists c : F , w . \mathsf{valuation} \thinspace L \thinspace ( \mathsf{algebraMap} \thinspace F \thinspace L \thinspace c ) = w . \mathsf{valuation} \thinspace L \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_valuation_eq_of_mem_inertiaField
+    [Algebra F L]
+    [IsGalois F L]
+    {a : L}
+    (mem : a ∈ w.inertiaField F) :
+    ∃ c : F, w.valuation L (algebraMap F L c) = w.valuation L a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Zeta"]
+    m1["Inertia"]
+    m2["Different"]
+    m3["Field"]
+    m4["Frobenius"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Compatibility02.Zeta](../../Compatibility02/Zeta.lean) · [Galois.Inertia](Inertia.lean) · [Discriminant.Different](../Discriminant/Different.lean) · [Inertia.Field](../../Valuation/Inertia/Field.lean) · [Artin.Frobenius](../../LFunction/Artin/Frobenius.lean)
 
 ## Files here
 
@@ -62,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Elimination | 1 | [Galois/AdjoinDegree](AdjoinDegree.lean) → [Arithmetic/Height](../../Elimination/Arithmetic/Height.lean) |
 | LFunction | 1 | [Galois/Inertia](Inertia.lean) → [Artin/Frobenius](../../LFunction/Artin/Frobenius.lean) |
 | Place | 1 | [Galois/ConjugatePrimes](ConjugatePrimes.lean) → [Place/ValuationRing](../Place/ValuationRing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

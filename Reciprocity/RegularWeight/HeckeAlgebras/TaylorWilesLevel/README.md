@@ -16,17 +16,49 @@ One exit from this directory is [TameSums](TameSums.lean), imported by [Classica
 
 [TaylorWilesLevel/TameSums](TameSums.lean) → [ClassFieldTheory/ZpExtensions](../../../../ArtinConjecture/SolubleLayers/ClassicalTheorems/ClassFieldTheory/ZpExtensions.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TameSums.lean](TameSums.lean#L734) at line 734
+## Statement of `sAlg_comm`
 
-~~~lean
-theorem polyOp_commutator_single_mem_ideal {Ks Kb : Subgroup 𝒢} {I : Type} (o : I → MonoidAlgebra S 𝒢) (h : ∀ i, o i ∈ commutingOperatorAlgebra Ks Kb)
-~~~
+In this directory, [TaylorWilesLevel.SphericalEigenvalues](SphericalEigenvalues.lean#L1063) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PatchedHeckeAlgebra.lean](PatchedHeckeAlgebra.lean#L1348) at line 1348
+- $( h : \forall i \thinspace j , g \thinspace i \cdot g \thinspace j = g \thinspace j \cdot g \thinspace i )$
 
-~~~lean
-theorem rightTranslationRep_val {I : Type} {X : I → Multiset 𝒢} (a : (Level.triv S (D.lev ⊥)).Act (MvPolynomial I S))
-~~~
+The conclusion is
+
+$$
+\forall a \thinspace b : \mathsf{sAlg} \thinspace R \thinspace g , a \cdot b = b \cdot a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sAlg_comm
+    (h : ∀ i j, g i * g j = g j * g i) :
+    ∀ a b : sAlg R g, a * b = b * a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BlockPath"]
+    m1["SphericalEigenvalues"]
+    m2["FreeModule"]
+    m3["GoodPlaces"]
+    m4["IwahoriPatching.Main"]
+    m5["DefiniteUnitary.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TaylorWilesLevel.BlockPath](BlockPath.lean) · [TaylorWilesLevel.SphericalEigenvalues](SphericalEigenvalues.lean) · [TaylorWilesLevel.FreeModule](FreeModule.lean) · [TaylorWilesLevel.GoodPlaces](GoodPlaces.lean) · [IwahoriPatching.Main](../../GaloisRepresentations/IwahoriPatching/Main.lean) · [DefiniteUnitary.Main](../../AutomorphicForms/DefiniteUnitary/Main.lean)
 
 ## Files here
 
@@ -85,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TraceRelations | 16 | [TaylorWilesLevel/ConjugatePlacesInclusion](ConjugatePlacesInclusion.lean) → [TraceRelations/Preservation](../TraceRelations/Preservation.lean) |
 | HomologicalAlgebra | 13 | [TaylorWilesLevel/PatchedHeckeAlgebra](PatchedHeckeAlgebra.lean) → [LevelCochains/InvariantsModuloIdeals](../../HomologicalAlgebra/LevelCochains/InvariantsModuloIdeals.lean) |
 | Algebra | 8 | [TaylorWilesLevel/PatchedHeckeAlgebra](PatchedHeckeAlgebra.lean) → [Patching/UltrafilterPoints](../../Algebra/Patching/UltrafilterPoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

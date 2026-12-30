@@ -16,17 +16,45 @@ One exit from this directory is [Recursion](Recursion.lean), imported by [Diagon
 
 [ThinConsistency/Recursion](Recursion.lean) → [Boxes/ThinConsistency](../ThinConsistency.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Recursion.lean](Recursion.lean#L109) at line 109
+## Statement of `one_le_logBound`
 
-~~~lean
-lemma lg_le_of_le_two_pow {y g l : ℕ} (l1 : 1 ≤ l) (h : y ≤ 2 ^ (g * l)) : lg y ≤ (g + 1) ^ 3 * l ^ 3 := by
-~~~
+In this directory, [ThinConsistency.RadixSortReductionsCost](RadixSortReductionsCost.lean#L35) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OneLevel.lean](OneLevel.lean#L57) at line 57
+- $( a : \mathbb{N} )$
 
-~~~lean
-lemma level (H : BatchInductiveStep x c c₂ C) (H' : Thick x C C') (E : BoxEnv V Fr x C T h i₀ i₁ v₀ K n) (c1 : 1 ≤ c) (cx : c ≤ x)
-~~~
+The conclusion is
+
+$$
+1 \le \mathsf{lg} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma one_le_logBound
+    (a : ℕ) :
+    1 ≤ lg a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RadixSort"]
+    m1["RadixSortReductionsCost"]
+    m2["ThickPairConditions"]
+    m3["Iteration"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Boxes.RadixSort](../RadixSort.lean) · [ThinConsistency.RadixSortReductionsCost](RadixSortReductionsCost.lean) · [Boxes.ThickPairConditions](../ThickPairConditions.lean) · [ThinConsistency.Iteration](Iteration.lean)
 
 ## Files here
 
@@ -55,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ThinConsistency.lean | 1 | [ThinConsistency/Recursion](Recursion.lean) → [Boxes/ThinConsistency](../ThinConsistency.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

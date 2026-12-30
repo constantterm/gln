@@ -16,17 +16,48 @@ One exit from this directory is [EigenvalueEquation](EigenvalueEquation.lean), i
 
 [HodgeTateJets/EigenvalueEquation](EigenvalueEquation.lean) → [Weights/TateVanishing](../../HodgeTateWeightsFreeProP/Weights/TateVanishing.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EigenvalueEquation.lean](EigenvalueEquation.lean#L47) at line 47
+## Statement of `matrix_conj_mul_mul`
 
-~~~lean
-theorem eigenvalue_equation_of_hodgeTate (hD0 : diffQuotientLimitZero p) (hHz : IsOpen (Hz : Set (padicInertiaSubgroup p)))
-~~~
+In this directory, [HodgeTateJets.LinearAlgebra](LinearAlgebra.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L11) at line 11
+- $( g \thinspace A \thinspace Z : \mathsf{Matrix} \thinspace n \thinspace n \thinspace K )$
 
-~~~lean
-theorem jet_condition_of_diff_quotient_zero : jetConditionOfDiffQuotient := by
-~~~
+- $( \mathsf{hg} : \mathsf{IsUnit} \thinspace g )$
+
+The conclusion is
+
+$$
+g \cdot A \cdot g^{-1} \cdot ( g \cdot Z ) = g \cdot ( A \cdot Z )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem matrix_conj_mul_mul
+    (g A Z : Matrix n n K)
+    (hg : IsUnit g) :
+    g * A * g⁻¹ * (g * Z) = g * (A * Z)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["LinearAlgebra"]
+    m2["ValueAndJet"]
+    m3["TorsionPointRelations"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[HodgeTateJets.Statement](Statement.lean) · [HodgeTateJets.LinearAlgebra](LinearAlgebra.lean) · [HodgeTateJets.ValueAndJet](ValueAndJet.lean) · [HodgeTateJets.TorsionPointRelations](TorsionPointRelations.lean)
 
 ## Files here
 
@@ -69,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SingleWeightOne | 2 | [HodgeTateJets/TorsionPointRelations](TorsionPointRelations.lean) → [Jets/RadiiAndCharacters](../../SingleWeightOne/Jets/RadiiAndCharacters.lean) |
 | DepthTwo | 1 | [HodgeTateJets/EigenvalueEquation](EigenvalueEquation.lean) → [CuspRelations/LeibnizRule](../../DepthTwo/CuspRelations/LeibnizRule.lean) |
 | DeterminantFactorization | 1 | [HodgeTateJets/EigenvalueEquation](EigenvalueEquation.lean) → [SenWeights/Uniqueness](../../DeterminantFactorization/SenWeights/Uniqueness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Basic](Basic.lean), imported by [ForMathlib/Eli
 
 [BaseChange/Basic](Basic.lean) → [Elimination/SameSmallRelations](../../Elimination/SameSmallRelations.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L217) at line 217
+## Statement of `realSpan_le`
 
-~~~lean
-theorem ringEquiv_comp_mem_complexSpan [Fintype ι] {U : Submodule ℚ (ι → ℚ)} {a : ι → ℂ}
-~~~
+In this directory, [BaseChange.RealSpan](RealSpan.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MatrixSpan.lean](MatrixSpan.lean#L60) at line 60
+- $\lbrace W : \mathsf{Submodule} \thinspace \mathbb{R} \thinspace ( \iota \to \mathbb{R} ) \rbrace$
 
-~~~lean
-theorem map_num_eq_den_smul_map {κ κ' A : Type} [Fintype κ] [Fintype κ'] [Ring A] (π : ℚ →+* A)
-~~~
+The conclusion is
+
+$$
+U . \mathsf{realSpan} \le W \leftrightarrow \forall a \in U , ( ( \uparrow ) \thinspace \circ a : \iota \to \mathbb{R} ) \in W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem realSpan_le
+    {W : Submodule ℝ (ι → ℝ)} :
+    U.realSpan ≤ W ↔ ∀ a ∈ U, ((↑) ∘ a : ι → ℝ) ∈ W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["RealSpan"]
+    m2["MatrixSpan"]
+    m3["Span"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[BaseChange.Basic](Basic.lean) · [BaseChange.RealSpan](RealSpan.lean) · [BaseChange.MatrixSpan](MatrixSpan.lean) · [SmallEntries.Span](../SmallEntries/Span.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Field | 1 | [BaseChange/Basic](Basic.lean) → [Transcendence/Derivation](../../Field/Transcendence/Derivation.lean) |
 | GaussianModel | 1 | [BaseChange/RationalRelation](RationalRelation.lean) → [AbelProblem/HeckeRelation](../../../GaussianModel/AbcAndZeta/Corollaries/SerreUniformity/AbelProblem/HeckeRelation.lean) |
 | NumberField | 1 | [BaseChange/Basic](Basic.lean) → [Galois/Complex](../../NumberField/Galois/Complex.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [HyperbolicCurves
 
 [GaloisModel/Main](Main.lean) → [Assembly/Part01](../../Assembly/Part01.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L82) at line 82
+## Statement of `exists_witness_of_AN2`
 
-~~~lean
-theorem infiniteImageExamples_holds : InfiniteImageExamples := by
-~~~
+In this directory, [GaloisModel.Nonabelian](Nonabelian.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Nonabelian.lean](Nonabelian.lean#L58) at line 58
+- $\lbrace T \rbrace$
 
-~~~lean
-theorem not_AV_of_nonabelian (cv : Cv L ∅) (na : ∃ x y : ProPGrothendieck.Ge L, x * y * x⁻¹ * y⁻¹ ∉ MaxProPUnramifiedKernel L ∅ p) (mi : MissesAlgebraicNumber K) : ¬ AV' fun _ P _ c _ i m _ => P = Set.u…
-~~~
+- $( H : \mathbf{N1} \thinspace T )$
+
+Here $\mathbf{N1}$ denotes `ForAllEquivariantMaps`, $\mathbf{N2}$ denotes `MaxProPUnramifiedKernel`.
+
+The conclusion is
+
+$$
+\exists u \thinspace i \thinspace g , T \thinspace u \thinspace ( \mathbf{N2} \thinspace L \thinspace C \thinspace p \ne \mathbf{N2} \thinspace L \thinspace \varnothing \thinspace p ) \thinspace i \thinspace g \land i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_witness_of_AN2
+    {T}
+    (H : ForAllEquivariantMaps T) :
+    ∃ u i g, T u (MaxProPUnramifiedKernel L C p ≠ MaxProPUnramifiedKernel L ∅ p) i g ∧ i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KernelAndConstants"]
+    m1["Nonabelian"]
+    m2["AlgebraicNumbersDense"]
+    m3["CompleteTower"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ProSigmaHomConjecture.KernelAndConstants](../../../ProSigmaHomConjecture/KernelAndConstants.lean) · [GaloisModel.Nonabelian](Nonabelian.lean) · [SubPadicFields.AlgebraicNumbersDense](../../SubPadicFields/AlgebraicNumbersDense.lean) · [GeometricAutomorphisms.CompleteTower](../../GeometricAutomorphisms/CompleteTower.lean) · [GaloisModel.Main](Main.lean)
 
 ## Files here
 
@@ -58,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [GaloisModel/Main](Main.lean) → [Assembly/Part01](../../Assembly/Part01.lean) |
 | MetabelianUnipotent | 1 | [GaloisModel/Main](Main.lean) → [CompleteCurvesBijective/TwistExample](../../MetabelianUnipotent/CompleteCurvesBijective/TwistExample.lean) |
 | TripodGaloisAction | 1 | [GaloisModel/Main](Main.lean) → [TripodGaloisAction/InducedAutomorphisms](../../TripodGaloisAction/InducedAutomorphisms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

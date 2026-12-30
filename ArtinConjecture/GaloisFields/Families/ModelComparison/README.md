@@ -16,17 +16,59 @@ One exit from this directory is [LevelLowering](LevelLowering.lean), imported by
 
 [ModelComparison/LevelLowering](LevelLowering.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LevelLowering.lean](LevelLowering.lean#L12) at line 12
+## Statement of `desc`
 
-~~~lean
-theorem core (hLD : LevDownM2) (hOU : OpUnifF) : UniformLevelOperators := by
-~~~
+In this directory, [ModelComparison.OpenIdealMatching](OpenIdealMatching.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LevelZeroImageRing.lean](LevelZeroImageRing.lean#L4) at line 4
+- $\lbrace P : \mathbb{N} \to \mathsf{Prop} \rbrace$
 
-~~~lean
-theorem ArtinGalois.Fam.finiteModelOfEmbedding_holds : ArtinGalois.Fam.FiniteModelOfEmbedding := by
-~~~
+- $\lbrace \mathsf{c1} : \mathbb{N} \rbrace$
+
+- $( h : \forall \mathsf{cc} , \mathsf{c1} \le \mathsf{cc} \to P \thinspace ( \mathsf{cc} + 1 ) \to P \thinspace \mathsf{cc} )$
+
+- $( K : \mathbb{N} )$
+
+- $( \mathsf{hK} : \forall \mathsf{cc} , K \le \mathsf{cc} \to P \thinspace \mathsf{cc} )$
+
+The conclusion is
+
+$$
+\forall \mathsf{cc} , \mathsf{c1} \le \mathsf{cc} \to P \thinspace \mathsf{cc}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem desc
+    {P : ℕ → Prop}
+    {c1 : ℕ}
+    (h : ∀ cc, c1 ≤ cc → P (cc + 1) → P cc)
+    (K : ℕ)
+    (hK : ∀ cc, K ≤ cc → P cc) :
+    ∀ cc, c1 ≤ cc → P cc
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UniformLevel"]
+    m1["OpenIdealMatching"]
+    m2["LevelLowering"]
+    m3["LevelZero"]
+    m4["OpennessUniformLevel"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[FiniteModel.UniformLevel](../../Statements/FiniteModel/UniformLevel.lean) · [ModelComparison.OpenIdealMatching](OpenIdealMatching.lean) · [ModelComparison.LevelLowering](LevelLowering.lean) · [ModelComparison.LevelZero](LevelZero.lean) · [FiniteModel.OpennessUniformLevel](../FiniteModel/OpennessUniformLevel.lean)
 
 ## Files here
 
@@ -64,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FiniteModel | 2 | [ModelComparison/OpenIdealMatching](OpenIdealMatching.lean) → [FiniteModel/OpennessUniformLevel](../FiniteModel/OpennessUniformLevel.lean) |
 | LevelZeroModel | 1 | [ModelComparison/LevelZero](LevelZero.lean) → [LevelZeroModel/Main](../LevelZeroModel/Main.lean) |
 | Matching | 1 | [ModelComparison/OpenIdealMatching](OpenIdealMatching.lean) → [Matching/HeckeMatching](../Matching/HeckeMatching.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

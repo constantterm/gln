@@ -16,17 +16,52 @@ One exit from this directory is [SimpleSupercuspidals](SimpleSupercuspidals.lean
 
 [Iwahori/SimpleSupercuspidals](SimpleSupercuspidals.lean) → [AdelicDefinitionsGL2/EigenvectorExistence](../../AutomorphicForms/AdelicDefinitionsGL2/EigenvectorExistence.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SimpleSupercuspidals.lean](SimpleSupercuspidals.lean#L58) at line 58
+## Statement of `col_ne`
 
-~~~lean
-theorem simpleSupercuspidal_types : SimpleSupercuspidalProperties := simpleSupercuspidal_of_iwahoriDecomp iwahoriBruhat
-~~~
+In this directory, [Iwahori.Decomposition](Decomposition.lean#L63) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Decomposition.lean](Decomposition.lean#L124) at line 124
+- $( y : \mathsf{GLv} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace v )$
 
-~~~lean
-theorem iwahoriBruhat : IwahoriBruhatDecomposition := fun F _ _ v n ϖ hϖ => ⟨I_open, I_cpt, fun _ => mem_I, fun x => by
-~~~
+- $( j )$
+
+The conclusion is
+
+$$
+\exists i , y . \mathsf{val} \thinspace i \thinspace j \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem col_ne
+    (y : GLv (Fin n) v)
+    (j) :
+    ∃ i, y.val i j ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InducedEmbeddings"]
+    m1["Decomposition"]
+    m2["SmoothRepresentations"]
+    m3["SimpleSupercuspidals"]
+    m4["UnlinkedPrincipalSeries"]
+    m5["MinusculeOperators"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalLanglands.InducedEmbeddings](../LocalLanglands/InducedEmbeddings.lean) · [Iwahori.Decomposition](Decomposition.lean) · [SimpleTraceFormula.SmoothRepresentations](../../Statements/SimpleTraceFormula/SmoothRepresentations.lean) · [Iwahori.SimpleSupercuspidals](SimpleSupercuspidals.lean) · [Iwahori.UnlinkedPrincipalSeries](UnlinkedPrincipalSeries.lean) · [Iwahori.MinusculeOperators](MinusculeOperators.lean)
 
 ## Files here
 
@@ -63,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 10 | [Iwahori/SimpleSupercuspidals](SimpleSupercuspidals.lean) → [AdelicDefinitionsGL2/EigenvectorExistence](../../AutomorphicForms/AdelicDefinitionsGL2/EigenvectorExistence.lean) |
 | LFunctions | 6 | [Iwahori/Decomposition](Decomposition.lean) → [DedekindConjecture/SimpleSupercuspidalType](../../LFunctions/DedekindConjecture/SimpleSupercuspidalType.lean) |
 | Assembly | 2 | [Iwahori/SimpleSupercuspidals](SimpleSupercuspidals.lean) → [SimpleTraceFormula/BaseChangeIdentity](../../Assembly/SimpleTraceFormula/BaseChangeIdentity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [PairingPeriodic](PairingPeriodic.lean), importe
 
 [FixedPrime/PairingPeriodic](PairingPeriodic.lean) → [Windows/Sheets](../../../../Reciprocity/FontaineMazur/Marks/Windows/Sheets.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PairingPeriodic.lean](PairingPeriodic.lean#L183) at line 183
+## Statement of `stairs_apply`
 
-~~~lean
-theorem samePairing_weightedDigits (card_eq : K'.card = K.card) (small : ∀ k, ∀ μ > t, γ k μ ≤ μ) :
-~~~
+In this directory, [FixedPrime.DigitExchange](DigitExchange.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DigitExchange.lean](DigitExchange.lean#L155) at line 155
+- $( \mathsf{above} : 0 \notin A )$
 
-~~~lean
-theorem mul_lebesgueWeight_le_pairing_info {a : κ → DigitProfile} {t' : ℝ≥0}
-~~~
+- $( \mathsf{mem} : \mu \in \mathsf{period} \thinspace p \thinspace t \thinspace 0 )$
+
+The conclusion is
+
+$$
+\varphi . \mathsf{stairs} \thinspace \mathsf{ht} \thinspace \gamma \thinspace r \thinspace ( . \mathsf{replicate} \thinspace n \thinspace 0 + + A ) \thinspace k \thinspace j \thinspace \mu = \mathsf{min} \thinspace r \thinspace ( n - j ) \cdot \gamma \thinspace k \thinspace \mu
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem stairs_apply
+    (above : 0 ∉ A)
+    (mem : μ ∈ period p t 0) :
+    φ.stairs ht γ r (.replicate n 0 ++ A) k j μ = min r (n - j) * γ k μ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PairingPeriodic"]
+    m1["DigitExchange"]
+    m2["Main"]
+    m3["DiscPairing"]
+    m4["Residue"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[FixedPrime.PairingPeriodic](PairingPeriodic.lean) · [FixedPrime.DigitExchange](DigitExchange.lean) · [FixedPrime.Main](Main.lean) · [Gaussian.DiscPairing](../../../../Reciprocity/FontaineMazur/Gaussian/DiscPairing.lean) · [Sizes.Residue](../../../../Reciprocity/FontaineMazur/Heights/Sizes/Residue.lean)
 
 ## Files here
 
@@ -60,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reciprocity | 4 | [FixedPrime/PairingPeriodic](PairingPeriodic.lean) → [Windows/Sheets](../../../../Reciprocity/FontaineMazur/Marks/Windows/Sheets.lean) |
 | HeightLowerBound | 1 | [FixedPrime/Main](Main.lean) → [HeightLowerBound/RandomVector](../HeightLowerBound/RandomVector.lean) |
 | HeightUpperBound | 1 | [FixedPrime/DigitExchange](DigitExchange.lean) → [HeightUpperBound/MainTerm](../HeightUpperBound/MainTerm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

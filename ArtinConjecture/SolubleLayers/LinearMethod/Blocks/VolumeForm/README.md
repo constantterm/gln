@@ -16,17 +16,45 @@ One exit from this directory is [IwasawaVolume](IwasawaVolume.lean), imported by
 
 [VolumeForm/IwasawaVolume](IwasawaVolume.lean) → [Characters/Halves](../../Characters/Halves.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [IwasawaVolume.lean](IwasawaVolume.lean#L76) at line 76
+## Statement of `mem_reg`
 
-~~~lean
-theorem noEps_of_noH2 [NormedCommRing R] [NormedAlgebra (PadicAlgCl p) R] [NormOneClass R] [IsUltrametricDist R] [CompleteSpace R]
-~~~
+In this directory, [VolumeForm.CircleDiscRings](CircleDiscRings.lean#L156) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L27) at line 27
+- $\lbrace f : \mathsf{Circ} \thinspace R \rbrace$
 
-~~~lean
-theorem map_det {f : R →+* S} {η} (k : Spec f δ η) (n' : Near B.c η) (x) : B.det η (k.map ∘ x) = f (B.det δ x) := by
-~~~
+The conclusion is
+
+$$
+f \in \mathsf{reg} \thinspace R \leftrightarrow \forall a \lt 0 , \mathsf{coeff} \thinspace a \thinspace f = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_reg
+    {f : Circ R} :
+    f ∈ reg R ↔ ∀ a < 0, coeff a f = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CircleDiscRings"]
+    m1["DiscIdentityTheorem"]
+    m2["MaximumPrinciple"]
+    m3["Liouville"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[VolumeForm.CircleDiscRings](CircleDiscRings.lean) · [VolumeForm.DiscIdentityTheorem](DiscIdentityTheorem.lean) · [Integrality.MaximumPrinciple](Integrality/MaximumPrinciple.lean) · [VolumeForm.Liouville](Liouville.lean)
 
 ## Subdirectories
 
@@ -76,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFieldsProofs | 1 | [VolumeForm/DiscIdentityTheorem](DiscIdentityTheorem.lean) → [Torus/Characters](../../../../AllFieldsProofs/EveryField/Torus/Characters.lean) |
 | Multivectors | 1 | [VolumeForm/DiscIdentityTheorem](DiscIdentityTheorem.lean) → [Extension/HartogsCodimension](../../Multivectors/Extension/HartogsCodimension.lean) |
 | VolumeFormExistence.lean | 1 | [VolumeForm/Main](Main.lean) → [Blocks/VolumeFormExistence](../VolumeFormExistence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

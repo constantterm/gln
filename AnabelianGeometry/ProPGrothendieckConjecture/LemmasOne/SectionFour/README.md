@@ -16,17 +16,48 @@ One exit from this directory is [Part01](Part01.lean), imported by [LemmasOne/Se
 
 [SectionFour/Part01](Part01.lean) → [SectionFive/Part05](../SectionFive/Part05.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L8) at line 8
+## Statement of `p0_e0`
 
-~~~lean
-theorem p0_of (nl : TorsionRankAndQuaternionAction) (up : PullbacksCommuteWithFrobenius) : P0 := by
-~~~
+In this directory, [SectionFour.Part05](Part05.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part07.lean](Part07.lean#L9) at line 9
+- $\lbrace e \rbrace$
 
-~~~lean
-theorem p0_core (n1 : ∀ e : Fin 3 → E.toSv.Z, (∀ i, lg0 _ (e i) = 0) → ¬ LinearIndependent ℚ_[l] e) (n2 : ∃ e ≠ 0, lg0 E.toSv e = 0) {W : E.toSv.Z →+ R} (hW : p0U E W) (i : Fin 2)
-~~~
+- $( h : \mathsf{p0L} \thinspace E \thinspace e = 0 )$
+
+The conclusion is
+
+$$
+\mathsf{lg0} \thinspace E . \mathsf{toSv} \thinspace e = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem p0_e0
+    {e}
+    (h : p0L E e = 0) :
+    lg0 E.toSv e = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part04"]
+    m1["Part05"]
+    m2["Part06"]
+    m3["Part07"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SectionFour.Part04](Part04.lean) · [SectionFour.Part05](Part05.lean) · [SectionFour.Part06](Part06.lean) · [SectionFour.Part07](Part07.lean)
 
 ## Files here
 
@@ -59,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SectionFive | 1 | [SectionFour/Part01](Part01.lean) → [SectionFive/Part05](../SectionFive/Part05.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

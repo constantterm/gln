@@ -16,17 +16,47 @@ One exit from this directory is [BaseLevel](BaseLevel.lean), imported by [Galois
 
 [UnramifiedLiftingCM/BaseLevel](BaseLevel.lean) → [LiftingOverCMFields/LevelCommutativeAlgebra](../LiftingOverCMFields/LevelCommutativeAlgebra.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BaseLevel.lean](BaseLevel.lean#L254) at line 254
+## Statement of `unramified_cohomologicalCondition_implication`
 
-~~~lean
-theorem A.baseLevel_of_pglTwoSystemExists (hU : DerivedPatching.G.Univ) (hD : DerivedPatching.G.Dens) (hB : DerivedPatching.B.BCh) (hS : DerivedPatching.PGLTwoSystemExists) : A.Bas := UnramifiedDegreeSu…
-~~~
+In this directory, [UnramifiedLiftingCM.CohomologicalCondition](CohomologicalCondition.lean#L131) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CohomologicalCondition.lean](CohomologicalCondition.lean#L186) at line 186
+- $( h : \mathsf{A1h} )$
 
-~~~lean
-theorem a1l : A1l := unramified_iwahori_to_spherical_level a1f
-~~~
+The conclusion is
+
+$$
+\mathsf{A1b}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unramified_cohomologicalCondition_implication
+    (h : A1h) :
+    A1b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CocyclesAsFunctions"]
+    m1["CohomologicalCondition"]
+    m2["ReductionTheoryPGL2"]
+    m3["HermitianMatrixCells"]
+    m4["LevelCommutativeAlgebra"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ArithmeticGroupCohomology.CocyclesAsFunctions](../../HomologicalAlgebra/ArithmeticGroupCohomology/CocyclesAsFunctions.lean) · [UnramifiedLiftingCM.CohomologicalCondition](CohomologicalCondition.lean) · [ArithmeticGroups.ReductionTheoryPGL2](../../GroupTheory/ArithmeticGroups/ReductionTheoryPGL2.lean) · [SymmetricSpaces.HermitianMatrixCells](../../RealGroups/SymmetricSpaces/HermitianMatrixCells.lean) · [LiftingOverCMFields.LevelCommutativeAlgebra](../LiftingOverCMFields/LevelCommutativeAlgebra.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LiftingOverCMFields | 5 | [UnramifiedLiftingCM/BaseLevel](BaseLevel.lean) → [LiftingOverCMFields/LevelCommutativeAlgebra](../LiftingOverCMFields/LevelCommutativeAlgebra.lean) |
 | Assembly | 1 | [UnramifiedLiftingCM/LocalGlobalCompatibility](LocalGlobalCompatibility.lean) → [LiftingOverCMFields/FromDegreeShifting](../../Assembly/LiftingOverCMFields/FromDegreeShifting.lean) |
 | LocalGlobalUnramified | 1 | [UnramifiedLiftingCM/LocalGlobalCompatibility](LocalGlobalCompatibility.lean) → [LocalGlobalUnramified/Main](../LocalGlobalUnramified/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

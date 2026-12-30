@@ -16,17 +16,59 @@ One exit from this directory is [Basic](Basic.lean), imported by [ForMathlib/Val
 
 [Polynomial/Basic](Basic.lean) → [Valuation/Basic](../Basic.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L71) at line 71
+## Statement of `map_aeval_le`
 
-~~~lean
-theorem mem_of_isAlgebraic {E : Type*} [Field E] [Algebra E K] {O : ValuationSubring K}
-~~~
+In this directory, [Polynomial.Basic](Basic.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Symmetric.lean](Symmetric.lean#L105) at line 105
+- $\lbrace P : \mathsf{MvPolynomial} \thinspace \sigma \thinspace R \rbrace$
 
-~~~lean
-theorem IsLeast.mul_sup_prod {Γ ι : Type*} [LinearOrderedCommGroupWithZero Γ] {s : Finset ι}
-~~~
+- $\lbrace M : \Gamma \rbrace$
+
+- $( \mathsf{bound} : \forall d , v \thinspace ( \mathsf{algebraMap} \thinspace R \thinspace A \thinspace ( P . \mathsf{coeff} \thinspace d ) ) \le M )$
+
+- $\lbrace x : \sigma \to A \rbrace$
+
+- $( \mathsf{hx} : \forall i , v \thinspace ( x \thinspace i ) \le 1 )$
+
+The conclusion is
+
+$$
+v \thinspace ( \mathsf{MvPolynomial} . \mathsf{aeval} \thinspace x \thinspace P ) \le M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem map_aeval_le
+    {P : MvPolynomial σ R}
+    {M : Γ}
+    (bound : ∀ d, v (algebraMap R A (P.coeff d)) ≤ M)
+    {x : σ → A}
+    (hx : ∀ i, v (x i) ≤ 1) :
+    v (MvPolynomial.aeval x P) ≤ M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Congruence"]
+    m1["Polynomial.Basic"]
+    m2["Symmetric"]
+    m3["Valuation.Basic"]
+    m4["Specialization"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Valuation.Congruence](../Congruence.lean) · [Polynomial.Basic](Basic.lean) · [Polynomial.Symmetric](Symmetric.lean) · [Valuation.Basic](../Basic.lean) · [Place.Specialization](../Place/Specialization.lean)
 
 ## Files here
 
@@ -56,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Modular | 2 | [Polynomial/Basic](Basic.lean) → [Functions/Basic](../../Modular/Functions/Basic.lean) |
 | Basic.lean | 1 | [Polynomial/Basic](Basic.lean) → [Valuation/Basic](../Basic.lean) |
 | Place | 1 | [Polynomial/Basic](Basic.lean) → [Place/Specialization](../Place/Specialization.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

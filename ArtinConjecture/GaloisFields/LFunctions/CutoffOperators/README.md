@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/MeanV
 
 [CutoffOperators/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L32) at line 32
+## Statement of `eps_bounds`
 
-~~~lean
-theorem cutoffPropositionReduction_holds : CutoffPropositionReduction := by
-~~~
+In this directory, [CutoffOperators.Main](Main.lean#L19) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalBound.lean](LocalBound.lean#L36) at line 36
+- $( B : \mathsf{Base} )$
 
-~~~lean
-theorem local_bound (c : Consts) (e₂ e₄ C'' : ℝ) (vdm : Bool) {h : ℕ} (ψ : Fin h → Option B.Form)
-~~~
+The conclusion is
+
+$$
+0 \lt \varepsilon_{1} \thinspace B \land \varepsilon_{1} \thinspace B \le 1 / 60
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma eps_bounds
+    (B : Base) :
+    0 < ε₁ B ∧ ε₁ B ≤ 1 / 60
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EventualInequalities"]
+    m1["Main"]
+    m2["LocalBound"]
+    m3["BasicEstimates"]
+    m4["ReductionToHighRank"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CutoffOperators.EventualInequalities](EventualInequalities.lean) · [CutoffOperators.Main](Main.lean) · [CutoffOperators.LocalBound](LocalBound.lean) · [MeanValueTheory.BasicEstimates](../../Statements/MeanValueTheory/BasicEstimates.lean) · [MeanValueAssembly.ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean)
 
 ## Files here
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MeanValueAssembly | 1 | [CutoffOperators/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

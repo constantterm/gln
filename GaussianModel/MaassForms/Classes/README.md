@@ -16,17 +16,42 @@ One exit from this directory is [Invariance/EffectiveClasses](Invariance/Effecti
 
 [Invariance/EffectiveClasses](Invariance/EffectiveClasses.lean) → [ProductOfSurfaces/FamilyMaps](../../RankTwo/HybridCorrelationCriterion/ProductOfSurfaces/FamilyMaps.lean) → … 12 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Invariance/EffectiveClasses.lean](Invariance/EffectiveClasses.lean#L113) at line 113
+## Statement of `zero`
 
-~~~lean
-theorem eventually_effective (ξ : 𝓕.Cl) : ∀ᶠ t : ℝ in atTop, Effective (t • 𝓕.rulings - ξ) := by
-~~~
+In this directory, [Classes.FixedCorrespondences](FixedCorrespondences.lean#L65) gives the following theorem. Section variables and instances remain in scope.
 
-From [HallLemma.lean](HallLemma.lean#L136) at line 136
+The conclusion is
 
-~~~lean
-theorem exists_good (F : Conditions α) [Nonempty F.U] (w : F.Weighs μ) (one : 1 ≤ μ 1) (d : 0 < δ) : ∃ F : Conditions α, Nonempty F.U ∧ F.Good μ δ := by
-~~~
+$$
+0 \le a \to 0 \le b \to \mathsf{Nef} \thinspace a \thinspace b \thinspace ( 0 : \mathsf{Corr} \thinspace C \thinspace C^{\prime} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem zero :
+    0 ≤ a → 0 ≤ b → Nef a b (0 : Corr C C')
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["FixedCorrespondences"]
+    m2["Defs"]
+    m3["Product"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RichFields.Basic](../RichFields/Basic.lean) · [Classes.FixedCorrespondences](FixedCorrespondences.lean) · [Curve.Defs](../Curve/Defs.lean) · [Classes.Product](Product.lean)
 
 ## Subdirectories
 
@@ -70,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | RankTwo | 4 | [Invariance/EffectiveClasses](Invariance/EffectiveClasses.lean) → [ProductOfSurfaces/FamilyMaps](../../RankTwo/HybridCorrelationCriterion/ProductOfSurfaces/FamilyMaps.lean) |
 | FormsAsCovers | 1 | [Product/Basic](Product/Basic.lean) → [GaussPoints/Constants](../../FormsAsCovers/ShtukaSquare/GaussPoints/Constants.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

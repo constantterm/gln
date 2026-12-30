@@ -16,17 +16,47 @@ One exit from this directory is [Reflection](Reflection.lean), imported by [Patc
 
 [WildCollision/Reflection](Reflection.lean) → [TangentVariation/Main](../../../PatchedComplexes/TangentVariation/Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Reflection.lean](Reflection.lean#L77) at line 77
+## Statement of `Two.map_L_eq_zero_and_map_dL_eq_zero`
 
-~~~lean
-theorem sub_mem_coll (x) : s x - x ∈ σ.coll v j.castSucc := by
-~~~
+In this directory, [WildCollision.JetMatrices](JetMatrices.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DualBases.lean](DualBases.lean#L57) at line 57
+- $( T : \mathsf{Two} \thinspace S \thinspace C \thinspace C^{\prime} )$
 
-~~~lean
-theorem Bases.kum_eq_sum_dual_bases (β : Bases v) (hU : S.HasSplitArtinAndInjectiveUnits) {a} (ha : a ∈ S.U₀) {x} (hx : x ∈ Dec v.1) : S.kummerClass a x = ∑ i, S.kummerClass a (β.g i) * S.kummerClass (β…
-~~~
+The conclusion is
+
+$$
+z \thinspace S . L = 0 \land \forall a , z \thinspace ( S . \mathsf{dL} \thinspace a ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Two.map_L_eq_zero_and_map_dL_eq_zero
+    (T : Two S C C') :
+    z S.L = 0 ∧ ∀ a, z (S.dL a) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Parameters"]
+    m1["JetMatrices"]
+    m2["Main"]
+    m3["IdealGenerator"]
+    m4["SchurNormalForm"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Flag.Parameters](../Flag/Parameters.lean) · [WildCollision.JetMatrices](JetMatrices.lean) · [Cone.Main](../Cone/Main.lean) · [WildCollision.IdealGenerator](IdealGenerator.lean) · [WildCollision.SchurNormalForm](SchurNormalForm.lean)
 
 ## Subdirectories
 
@@ -79,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | PatchedComplexes | 4 | [WildCollision/Reflection](Reflection.lean) → [TangentVariation/Main](../../../PatchedComplexes/TangentVariation/Main.lean) |
 | WildCollision.lean | 2 | [WildCollision/CharacterJet](CharacterJet.lean) → [Continuation/WildCollision](../WildCollision.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

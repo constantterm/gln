@@ -16,17 +16,49 @@ One exit from this directory is [SerreVanishing](SerreVanishing.lean), imported 
 
 [ProjectiveSpaceCech/SerreVanishing](SerreVanishing.lean) → [ProjectiveSpace/SerreVanishing](../ProjectiveSpace/SerreVanishing.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SerreVanishing.lean](SerreVanishing.lean#L1931) at line 1931
+## Statement of `GradedModule.Kgr_xMul_stable`
 
-~~~lean
-theorem ProjSpaceCech.GradedModule.subsingleton_cohomology_shift_of_isFG {R : Type u} [CommRing R] [IsNoetherianRing R] {n : ℕ}
-~~~
+In this directory, [ProjectiveSpaceCech.PresentationKernelFinite](PresentationKernelFinite.lean#L67) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CohomologyOfSaturatedMap.lean](CohomologyOfSaturatedMap.lean#L231) at line 231
+- $( j : \mathsf{Fin} \thinspace ( n + 1 ) )$
 
-~~~lean
-theorem ProjSpaceCech.GradedModule.Hom.cohomologyMap_bijective_of_saturated {R : Type u} [CommRing R] {n : ℕ} {D₁ D₂ : ProjSpaceCech.GradedModule R n} (φ : ProjSpaceCech.GradedModule.Hom D₁ D₂)
-~~~
+The conclusion is
+
+$$
+\forall m \in \mathsf{GradedModule} . \mathsf{Kgr} \thinspace \sigma , \sigma . F . \mathsf{xMul} \thinspace j \thinspace m \in \mathsf{GradedModule} . \mathsf{Kgr} \thinspace \sigma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem GradedModule.Kgr_xMul_stable
+    (j : Fin (n + 1)) :
+    ∀ m ∈ GradedModule.Kgr σ, σ.F.xMul j m ∈ GradedModule.Kgr σ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["PresentationKernelFinite"]
+    m2["CechGradedModule"]
+    m3["CechTwist"]
+    m4["SerreVanishing"]
+    m5["StructureSheafProjective"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [ProjectiveSpaceCech.PresentationKernelFinite](PresentationKernelFinite.lean) · [ProjectiveSpace.CechGradedModule](../../../Definitions/ProjectiveSpace/CechGradedModule.lean) · [ProjectiveSpace.CechTwist](../../../Definitions/ProjectiveSpace/CechTwist.lean) · [ProjectiveSpaceCech.SerreVanishing](SerreVanishing.lean) · [CechFiniteness.StructureSheafProjective](../CechFiniteness/StructureSheafProjective.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CoherentCohomology | 1 | [ProjectiveSpaceCech/SerreVanishingSaturated](SerreVanishingSaturated.lean) → [CoherentCohomology/SerreVanishing](../CoherentCohomology/SerreVanishing.lean) |
 | FormalFunctions | 1 | [ProjectiveSpaceCech/SerreVanishingSaturated](SerreVanishingSaturated.lean) → [FormalFunctions/GrothendieckExistenceProjective](../FormalFunctions/GrothendieckExistenceProjective.lean) |
 | Functoriality | 1 | [ProjectiveSpaceCech/TwistCohomologyFinite](TwistCohomologyFinite.lean) → [AlmostFiniteness/Statement](../../../../../Functoriality/SmallRank/PadicHodgeTheory/AlmostFiniteness/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

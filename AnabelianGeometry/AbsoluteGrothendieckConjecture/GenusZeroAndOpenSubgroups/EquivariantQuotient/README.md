@@ -16,17 +16,55 @@ One exit from this directory is [MarkedSystems](MarkedSystems.lean), imported by
 
 [EquivariantQuotient/MarkedSystems](MarkedSystems.lean) → [Restriction/Main](../Restriction/Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MarkedSystems.lean](MarkedSystems.lean#L77) at line 77
+## Statement of `quo_N_mem`
 
-~~~lean
-theorem quo_free {g m : ℕ} (α β : Fin g → F) (x : Fin (m + 1) → F) (h : MarkSys p α β x) :
-~~~
+In this directory, [EquivariantQuotient.FillingCusps](FillingCusps.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L156) at line 156
+- $( x : \mathsf{Fin} \thinspace n \to F )$
 
-~~~lean
-theorem exists_isHom_descend_of_vanishes_on_ker (π : F →* E) (hπ : Continuous π) (hs : Function.Surjective π)
-~~~
+- $( S : \mathsf{Set} \thinspace ( \mathsf{Fin} \thinspace n ) )$
+
+- $( z : F )$
+
+Here $\mathbf{N1}$ denotes `quo_N`.
+
+The conclusion is
+
+$$
+z \in \mathbf{N1} \thinspace x \thinspace S \leftrightarrow \forall W : \mathsf{Subgroup} \thinspace F , \mathsf{IsOpen} \thinspace ( W : \mathsf{Set} \thinspace F ) \to W . \mathsf{Normal} \to ( \forall b \in S , x \thinspace b \in W ) \to z \in W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem quo_N_mem
+    (x : Fin n → F)
+    (S : Set (Fin n))
+    (z : F) :
+    z ∈ quo_N x S ↔ ∀ W : Subgroup F, IsOpen (W : Set F) → W.Normal → (∀ b ∈ S, x b ∈ W) → z ∈ W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FillingHypotheses"]
+    m1["FillingCusps"]
+    m2["ProcyclicSubgroups"]
+    m3["GenusZeroAssembly"]
+    m4["GenusZeroStructure"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[EquivariantQuotient.FillingHypotheses](FillingHypotheses.lean) · [EquivariantQuotient.FillingCusps](FillingCusps.lean) · [CappedGroup.ProcyclicSubgroups](../../TowersAndLogarithmicForms/CappedGroup/ProcyclicSubgroups.lean) · [GenusZeroAndOpenSubgroups.GenusZeroAssembly](../GenusZeroAssembly.lean) · [GenusZeroStructure.GenusZeroStructure](../GenusZeroStructure/GenusZeroStructure.lean)
 
 ## Files here
 
@@ -60,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 3 | [EquivariantQuotient/FillingCusps](FillingCusps.lean) → [EquivariantQuotient/FillingCusps](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/GenusZeroAndOpenSubgroups/EquivariantQuotient/FillingCusps.lean) |
 | ClosedSurfaceGroups | 3 | [EquivariantQuotient/Basic](Basic.lean) → [InertiaExtension/EigenfunctionRelations](../../ClosedSurfaceGroups/InertiaExtension/EigenfunctionRelations.lean) |
 | GenusZeroAssembly.lean | 2 | [EquivariantQuotient/FillingCusps](FillingCusps.lean) → [GenusZeroAndOpenSubgroups/GenusZeroAssembly](../GenusZeroAssembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

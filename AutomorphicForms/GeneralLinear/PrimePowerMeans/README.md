@@ -16,17 +16,48 @@ One exit from this directory is [Means](Means.lean), imported by [PrimePowerMean
 
 [PrimePowerMeans/Means](Means.lean) → [MeanValue/Part01](../Proofs/PrimePowerMeans/MeanValue/Part01.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Means.lean](Means.lean#L13) at line 13
+## Statement of `main`
 
-~~~lean
-def M1 (S : Finset (Pl F)) (g : PlaceExponentPair F → ℝ≥0) : ℝ≥0∞ := mean Qp fun p => ‖lw S (fun _ => 1) p‖₊ * g p
-~~~
+In a related module on the import path, [PrimePowerMeans.HeckeOrbits](../Proofs/PrimePowerMeans/HeckeOrbits.lean#L19) gives the following theorem. Section variables and instances remain in scope.
 
-From [HeckeLinearity.lean](HeckeLinearity.lean#L10) at line 10
+Here $\mathbf{N1}$ denotes `SymmetricFunctions`, $\mathbf{N2}$ denotes `St_cos`, $\mathbf{N3}$ denotes `HeckeOperatorLinearity`.
 
-~~~lean
-def HeckeOperatorLinearity : Prop := ∀ (F : Type) [Field F] [NumberField F] (v : Pl F) (n i : ℕ) (ϖ : (v.adicCompletion F)ˣ), Unif v ϖ → i ≤ n →
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} . \mathbf{N2} \to \mathbf{N3}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem main :
+    SymmetricFunctions.St_cos → HeckeOperatorLinearity
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HeckeLinearity"]
+    m1["HeckeOrbits"]
+    m2["NearlyEquivalentForms"]
+    m3["PowerSumIndependence"]
+    m4["NormSquareExpansion"]
+    m5["Statement"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m5 --> m1
+```
+
+[PrimePowerMeans.HeckeLinearity](HeckeLinearity.lean) · [PrimePowerMeans.HeckeOrbits](../Proofs/PrimePowerMeans/HeckeOrbits.lean) · [Background.NearlyEquivalentForms](../Background/NearlyEquivalentForms.lean) · [EisensteinSums.PowerSumIndependence](../EisensteinSums/PowerSumIndependence.lean) · [PrimePowerMeans.NormSquareExpansion](../Proofs/PrimePowerMeans/NormSquareExpansion.lean) · [SymmetricFunctions.Statement](../SymmetricFunctions/Statement.lean)
 
 ## Files here
 
@@ -56,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | StandardFunctionalEquation | 2 | [PrimePowerMeans/HeckeLinearity](HeckeLinearity.lean) → [StandardFunctionalEquation/Statement](../StandardFunctionalEquation/Statement.lean) |
 | EisensteinSums | 1 | [PrimePowerMeans/HeckeLinearity](HeckeLinearity.lean) → [EisensteinSums/PowerSumIndependence](../EisensteinSums/PowerSumIndependence.lean) |
 | PrimePowerSums | 1 | [PrimePowerMeans/Means](Means.lean) → [PrimePowerSums/Statement](../PrimePowerSums/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

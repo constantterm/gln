@@ -16,17 +16,48 @@ One exit from this directory is [Theorem](Theorem.lean), imported by [Rigidity/T
 
 [TestVectors/Theorem](Theorem.lean) → [TestVectors/AnalyticNewvectors](../../../../UnramifiedPlaces/Rigidity/TestVectors/AnalyticNewvectors.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Theorem.lean](Theorem.lean#L22) at line 22
+## Statement of `support_localWhittaker`
 
-~~~lean
-theorem main (k : Type) [Field k] [NumberField k] [AdeleTopologyProperties k] : TestVectorTheorem k := by
-~~~
+In this directory, [TestVectors.LocalFunctions](LocalFunctions.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Omega.lean](Omega.lean#L179) at line 179
+- $\lbrace x \rbrace$
 
-~~~lean
-theorem s_omega (li : St_lie k) (nb : SobolevNormRules k) (ct : St_count k) : St_omega k := by
-~~~
+- $( h : \mathsf{lw} \thinspace D \thinspace v \thinspace x \ne 0 )$
+
+The conclusion is
+
+$$
+\exists y , \mathsf{Uni} \thinspace y \land \exists \kappa \in \mathsf{KO} \thinspace v \thinspace m , x = y \cdot \mathsf{cj} \thinspace D \thinspace v \thinspace \kappa
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem support_localWhittaker
+    {x}
+    (h : lw D v x ≠ 0) :
+    ∃ y, Uni y ∧ ∃ κ ∈ KO v m, x = y * cj D v κ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Space"]
+    m1["LocalFunctions"]
+    m2["Statement"]
+    m3["WhittakerFunction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[TestVectors.Space](Space.lean) · [TestVectors.LocalFunctions](LocalFunctions.lean) · [TestVectors.Statement](Statement.lean) · [TestVectors.WhittakerFunction](WhittakerFunction.lean)
 
 ## Files here
 
@@ -60,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | UnramifiedPlaces | 1 | [TestVectors/Theorem](Theorem.lean) → [TestVectors/AnalyticNewvectors](../../../../UnramifiedPlaces/Rigidity/TestVectors/AnalyticNewvectors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [MarkedCurve](MarkedCurve.lean), imported by [Fu
 
 [GenusOne/MarkedCurve](MarkedCurve.lean) → [FrobeniusCocycles/PermutationZetaFunctions](../FrobeniusCocycles/PermutationZetaFunctions.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MarkedCurve.lean](MarkedCurve.lean#L23) at line 23
+## Statement of `action_one_apply_of_mul`
 
-~~~lean
-structure Tri (A : Type) [AddCommGroup A] where
-~~~
+In this directory, [GenusOne.GroupOfLifts](GroupOfLifts.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TorsionMarkings.lean](TorsionMarkings.lean#L18) at line 18
+$$
+( \mathsf{hm} : \forall g_{1} \thinspace g_{2} \thinspace x , \mathsf{mA} \thinspace ( g_{1} \cdot g_{2} ) \thinspace x = \mathsf{mA} \thinspace g_{1} \thinspace ( \mathsf{mA} \thinspace g_{2} \thinspace x ) )
+$$
 
-~~~lean
-def laM (la : F →* Multiplicative (Fin 2 → ℤ_[l])) (b : ℕ) : F →* Multiplicative (Fin 2 → ZMod (l ^ b)) :=
-~~~
+- $( y : L )$
+
+The conclusion is
+
+$$
+\mathsf{mA} \thinspace 1 \thinspace y = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem action_one_apply_of_mul
+    (hm : ∀ g₁ g₂ x, mA (g₁ * g₂) x = mA g₁ (mA g₂ x))
+    (y : L) :
+    mA 1 y = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConjugacyClassStatement"]
+    m1["GroupOfLifts"]
+    m2["QuotientDatum"]
+    m3["FreeBasis"]
+    m4["CuspPairs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[GenusOne.ConjugacyClassStatement](ConjugacyClassStatement.lean) · [GenusOne.GroupOfLifts](GroupOfLifts.lean) · [GenusOne.QuotientDatum](QuotientDatum.lean) · [GenusOne.FreeBasis](FreeBasis.lean) · [GenusOne.CuspPairs](CuspPairs.lean)
 
 ## Files here
 
@@ -76,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CyclicCoverFiniteness | 1 | [GenusOne/MarkedCurve](MarkedCurve.lean) → [CyclicCoverFiniteness/Statement](../CyclicCoverFiniteness/Statement.lean) |
 | FrobeniusCocycles | 1 | [GenusOne/MarkedCurve](MarkedCurve.lean) → [FrobeniusCocycles/PermutationZetaFunctions](../FrobeniusCocycles/PermutationZetaFunctions.lean) |
 | ProfiniteGroups | 1 | [GenusOne/ActionStatements](ActionStatements.lean) → [DeterminantLaw/Statement](../../ProfiniteGroups/DeterminantLaw/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

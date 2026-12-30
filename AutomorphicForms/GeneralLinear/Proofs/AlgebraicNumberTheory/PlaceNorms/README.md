@@ -16,17 +16,47 @@ One exit from this directory is [Part01](Part01.lean), imported by [ConverseTheo
 
 [PlaceNorms/Part01](Part01.lean) → [SpectralTheory/Simplicity](../../ConverseTheoremPreliminaries/SpectralTheory/Simplicity.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L9) at line 9
+## Statement of `one_lt_norm`
 
-~~~lean
-theorem main : St_q1 := by
-~~~
+In this directory, [PlaceNorms.PrimePower](PrimePower.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PrimePower.lean](PrimePower.lean#L78) at line 78
+- $( v : \mathsf{Pl} \thinspace k )$
 
-~~~lean
-theorem norm_pow (p : ℕ) (hp : p.Prime) (v : Pl k) (hv : (p : 𝓞 k) ∈ v.asIdeal) :
-~~~
+The conclusion is
+
+$$
+1 \lt \mathsf{Ideal} . \mathsf{absNorm} \thinspace v . \mathsf{asIdeal}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_lt_norm
+    (v : Pl k) :
+    1 < Ideal.absNorm v.asIdeal
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["PrimePower"]
+    m2["Part01"]
+    m3["PrimesDividing<br/>PolynomialValues"]
+    m4["LogarithmPowerSums"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[NumberFieldPlaces.Statement](../../../NumberFieldPlaces/Statement.lean) · [PlaceNorms.PrimePower](PrimePower.lean) · [PlaceNorms.Part01](Part01.lean) · [Approximation.PrimesDividingPolynomialValues](../../EigenvectorFromZeros/Approximation/PrimesDividingPolynomialValues.lean) · [EulerProducts.LogarithmPowerSums](../../RankinSelbergIntegrals/EulerProducts/LogarithmPowerSums.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InducedSystems | 3 | [PlaceNorms/Part01](Part01.lean) → [InducedSystems/Main](../../../InducedSystems/Main.lean) |
 | GammaMultiplicativity | 2 | [PlaceNorms/Part01](Part01.lean) → [LocalModels/Main](../../GammaMultiplicativity/LocalModels/Main.lean) |
 | SphericalVectors | 2 | [PlaceNorms/Part01](Part01.lean) → [SphericalVectors/Constants](../../SphericalVectors/Constants.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

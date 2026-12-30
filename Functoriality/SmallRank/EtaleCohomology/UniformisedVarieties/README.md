@@ -16,17 +16,48 @@ One exit from this directory is [Statement](Statement.lean), imported by [EtaleC
 
 [UniformisedVarieties/Statement](Statement.lean) → [UnitaryVanishing/GroupCohomologyStatement](../../../../Reciprocity/RegularWeight/EtaleCohomology/UnitaryVanishing/GroupCohomologyStatement.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L17) at line 17
+## Statement of `exists_cycle`
 
-~~~lean
-structure Unif {X : SmallScheme₂} (f : X ⟶ Sp ℂ) (G D S : Type) [Group G] [TopologicalSpace D] [MulAction G D] [MulAction G S]
-~~~
+In this directory, [UniformisedVarieties.ShortComplexDuality](ShortComplexDuality.lean#L14) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ShortComplexDuality.lean](ShortComplexDuality.lean#L632) at line 632
+- $( x : T . X_{2} )$
 
-~~~lean
-theorem Cx.cokerEquivHomologyZero_naturality (x : X.V 0) :
-~~~
+- $( h : T . g \thinspace x = 0 )$
+
+The conclusion is
+
+$$
+\exists z : T . \mathsf{cycles} , T . \mathsf{iCycles} \thinspace z = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma exists_cycle
+    (x : T.X₂)
+    (h : T.g x = 0) :
+    ∃ z : T.cycles, T.iCycles z = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ShortComplexDuality"]
+    m1["BarComplex"]
+    m2["InhomogeneousCochains"]
+    m3["CocyclesAsFunctions"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[UniformisedVarieties.ShortComplexDuality](ShortComplexDuality.lean) · [UniformisedVarieties.BarComplex](BarComplex.lean) · [UniformisedVarieties.InhomogeneousCochains](InhomogeneousCochains.lean) · [ArithmeticGroupCohomology.CocyclesAsFunctions](../../HomologicalAlgebra/ArithmeticGroupCohomology/CocyclesAsFunctions.lean)
 
 ## Files here
 
@@ -75,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 3 | [UniformisedVarieties/ShortComplexDuality](ShortComplexDuality.lean) → [VanishingBelowMiddleDegree/DoubleCosetFunctions](../../Assembly/VanishingBelowMiddleDegree/DoubleCosetFunctions.lean) |
 | HomologicalAlgebra | 2 | [UniformisedVarieties/ShortComplexDuality](ShortComplexDuality.lean) → [ArithmeticGroupCohomology/CocyclesAsFunctions](../../HomologicalAlgebra/ArithmeticGroupCohomology/CocyclesAsFunctions.lean) |
 | ModuliSpaces | 2 | [UniformisedVarieties/Statement](Statement.lean) → [ComplexUniformisation/Defs](../../ModuliSpaces/ComplexUniformisation/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

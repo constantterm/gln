@@ -16,17 +16,47 @@ One exit from this directory is [EffectiveComplexity/RationalMatrixSpaces](Effec
 
 [EffectiveComplexity/RationalMatrixSpaces](EffectiveComplexity/RationalMatrixSpaces.lean) → [MumfordTate/Algebra](../../AbelianVarieties/UniformBounds/MumfordTate/Algebra.lean) → … 2 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [EffectiveComplexity/RationalMatrixSpaces.lean](EffectiveComplexity/RationalMatrixSpaces.lean#L117) at line 117
+## Statement of `tw_le_ack`
 
-~~~lean
-theorem z2n (r : R1) : Z2n := fun ι _ _ R₀ hR hκ => by
-~~~
+In this directory, [SiegelEffective.Monotonicity](Monotonicity.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Monotonicity.lean](Monotonicity.lean#L68) at line 68
+- $( k \thinspace x : \mathbb{N} )$
 
-~~~lean
-theorem top (hq : ∀ g M, 0 < M → ∀ T, T ∈ QuarterTransversals g M ↔ SiegelHeightBound.Qtr T) : EffectiveTheoremFromIntermediates := by
-~~~
+The conclusion is
+
+$$
+\mathsf{powerTower} \thinspace k \thinspace x \le \mathsf{ack} \thinspace 4 \thinspace ( x + k )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tw_le_ack
+    (k x : ℕ) :
+    powerTower k x ≤ ack 4 (x + k)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PowerBounds"]
+    m1["Monotonicity"]
+    m2["EffectiveBound"]
+    m3["Main"]
+    m4["ThetaLevelCount"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[EffectiveHeightBound.PowerBounds](EffectiveHeightBound/PowerBounds.lean) · [SiegelEffective.Monotonicity](Monotonicity.lean) · [SiegelEffective.EffectiveBound](EffectiveBound.lean) · [UniformBounds.Main](UniformBounds/Main.lean) · [UniformBounds.ThetaLevelCount](UniformBounds/ThetaLevelCount.lean)
 
 ## Subdirectories
 
@@ -87,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelianVarieties | 35 | [Assembly/EffectiveBound](Assembly/EffectiveBound.lean) → [MumfordTate/SmallAdmissibleAlgebra](../../AbelianVarieties/UniformBounds/MumfordTate/SmallAdmissibleAlgebra.lean) |
 | UniversalFamilyEffective | 3 | [UniformBounds/ConeIdealTree](UniformBounds/ConeIdealTree.lean) → [UniversalFamilyEffective/ComponentsDegreeBounds](../UniversalFamilyEffective/ComponentsDegreeBounds.lean) |
 | ShimuraEffective | 2 | [EffectiveComplexity/RationalMatrixSpaces](EffectiveComplexity/RationalMatrixSpaces.lean) → [GaloisOrbits/RationalSubspaceSize](../ShimuraEffective/GaloisOrbits/RationalSubspaceSize.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

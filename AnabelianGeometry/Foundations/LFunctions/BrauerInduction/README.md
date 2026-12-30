@@ -16,17 +16,50 @@ One exit from this directory is [LocalFrobenius](LocalFrobenius.lean), imported 
 
 [BrauerInduction/LocalFrobenius](LocalFrobenius.lean) → [CocycleTrace/Corestriction](../../TraceFormula/CocycleTrace/Corestriction.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalFrobenius.lean](LocalFrobenius.lean#L102) at line 102
+## Statement of `o1_one`
 
-~~~lean
-theorem lf (h : IsOpenGaloisSubgroup₂ H) (h' : IsOpenGaloisSubgroup₂ H') (hl : H' ≤ H) (hs : s ≠ ⊤) {g : GK K} (hg : g ∈ H) : dg p H s ∣ dg p H' (act g s) ∧
-~~~
+In this directory, [BrauerInduction.TensorProduct](TensorProduct.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwistingFormula.lean](TwistingFormula.lean#L67) at line 67
+- $\lbrace \mu : G \to R \rbrace$
 
-~~~lean
-theorem lt [Algebra (PadicAlgClosureIntegers₅ l) R] (L : EulerProductFacts p K R) (hN : IsOpenGaloisSubgroup₂ N) (hl : N ≤ H) (hz : H.carrier ∩ InertiaOff₂ Z ⊆ N) (hS : S ⊆ Z) (hf : IsRepresentationTriv…
-~~~
+- $\lbrace g : G \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{o1} \thinspace \mu \thinspace g = 1 \leftrightarrow \mu \thinspace g = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem o1_one
+    {μ : G → R}
+    {g : G} :
+    o1 μ g = 1 ↔ μ g = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InductionInGroup"]
+    m1["TensorProduct"]
+    m2["CyclicInduction"]
+    m3["InductiveInvariant"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[BrauerInduction.InductionInGroup](InductionInGroup.lean) · [BrauerInduction.TensorProduct](TensorProduct.lean) · [BrauerInduction.CyclicInduction](CyclicInduction.lean) · [BrauerInduction.InductiveInvariant](InductiveInvariant.lean) · [GroupRingDeterminant.Main](../GroupRingDeterminant/Main.lean)
 
 ## Files here
 
@@ -70,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Duality | 2 | [BrauerInduction/TwistingFormula](TwistingFormula.lean) → [Duality/Part01](../Duality/Part01.lean) |
 | InducedEulerProduct | 2 | [BrauerInduction/InductiveInvariant](InductiveInvariant.lean) → [InducedEulerProduct/TopTerm](../InducedEulerProduct/TopTerm.lean) |
 | ClassFieldTheory | 1 | [BrauerInduction/TwistingFormula](TwistingFormula.lean) → [ConductorInCovers/NormOfDivisor](../../ClassFieldTheory/ConductorInCovers/NormOfDivisor.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

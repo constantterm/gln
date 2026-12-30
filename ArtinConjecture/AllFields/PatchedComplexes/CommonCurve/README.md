@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [PatchedComplexes
 
 [CommonCurve/Main](Main.lean) → [Cyclicity/Curve](../Cyclicity/Curve.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L53) at line 53
+## Statement of `reg_snoc`
 
-~~~lean
-theorem inter_zero {X Y : Cx A} (n) (m : Mat X Y) : Inter ⊥ n m 0 0 := fun i j _ => ⟨0, 0, by simp [comp, mat]⟩
-~~~
+In this directory, [CommonCurve.Depth](Depth.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Depth.lean](Depth.lean#L108) at line 108
+- $\lbrace l : \mathsf{List} \thinspace A \rbrace$
 
-~~~lean
-theorem vector {s : A →+* A} {𝔓 𝔠 : Ideal A} [𝔓.IsPrime] [𝔠.IsPrime] (le : 𝔠 ≤ 𝔓) (fix : ∀ x, s x - x ∈ 𝔓) (off : ∃ x, s x - x ∉ 𝔠) :
-~~~
+- $\lbrace y : A \rbrace$
+
+Here $\mathbf{N1}$ denotes `IsWeaklyRegular`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace A \thinspace ( l + + [ y ] ) \leftrightarrow \mathbf{N1} \thinspace A \thinspace l \land \mathsf{Reg} \thinspace ( \mathsf{ofList} \thinspace l ) \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem reg_snoc
+    {l : List A}
+    {y : A} :
+    IsWeaklyRegular A (l ++ [y]) ↔ IsWeaklyRegular A l ∧ Reg (ofList l) y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CohenMacaulay"]
+    m1["Depth"]
+    m2["IdealDefs"]
+    m3["Main"]
+    m4["RegularSequences"]
+    m5["ExactPairs"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[RigidSpaces.CohenMacaulay](../../RigidSpaces/CohenMacaulay.lean) · [CommonCurve.Depth](Depth.lean) · [Cyclicity.IdealDefs](../Cyclicity/IdealDefs.lean) · [CommonCurve.Main](Main.lean) · [SiteLemmas.RegularSequences](../../EveryField/RankInduction/Purity/ArcLemmas/SiteLemmas/RegularSequences.lean) · [RingTheory.ExactPairs](../RingTheory/ExactPairs.lean)
 
 ## Files here
 
@@ -58,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CurveWithParameters | 1 | [CommonCurve/Main](Main.lean) → [CurveWithParameters/RankStep](../CurveWithParameters/RankStep.lean) |
 | Cyclicity | 1 | [CommonCurve/Main](Main.lean) → [Cyclicity/Curve](../Cyclicity/Curve.lean) |
 | RingTheory | 1 | [CommonCurve/Depth](Depth.lean) → [RingTheory/ExactPairs](../RingTheory/ExactPairs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

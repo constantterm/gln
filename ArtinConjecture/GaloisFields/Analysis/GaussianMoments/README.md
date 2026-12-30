@@ -16,17 +16,49 @@ One exit from this directory is [VanishingDerivatives](VanishingDerivatives.lean
 
 [GaussianMoments/VanishingDerivatives](VanishingDerivatives.lean) → [GaussianMoments/DiaconisShahshahani](../../../SolubleLayers/AutomorphicForms/GaussianMoments/DiaconisShahshahani.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [VanishingDerivatives.lean](VanishingDerivatives.lean#L8) at line 8
+## Statement of `bar_spec`
 
-~~~lean
-def LocalMeanDerivativesVanish : Prop := ∀ (k k' L K : Fld) [NumberField k] [IsCMField k] [NumberField K] [NumberField L]
-~~~
+In a related module on the import path, [GaussianMoments.LocalBoundFromMoments](../../../SolubleLayers/AutomorphicForms/GaussianMoments/LocalBoundFromMoments.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Assembly.lean](Assembly.lean#L8) at line 8
+- $( p : B . P )$
 
-~~~lean
-def CompactGroupLemmaOfMoments : Prop := LocalMeanDerivativesVanish → LocalMomentBound → ArtinGalois.PW.CompactGroupMomentBounds
-~~~
+The conclusion is
+
+$$
+\mathsf{pl} \thinspace ( \mathsf{bar} \thinspace p ) = \mathsf{pl} \thinspace p \land \mathsf{deg} \thinspace ( \mathsf{bar} \thinspace p ) = \mathsf{deg} \thinspace p \land \mathsf{bar} \thinspace ( \mathsf{bar} \thinspace p ) = p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bar_spec
+    (p : B.P) :
+    pl (bar p) = pl p ∧ deg (bar p) = deg p ∧ bar (bar p) = p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalBound"]
+    m1["LocalBoundFromMoments"]
+    m2["CauchySchwarzConclusion"]
+    m3["Assembly"]
+    m4["VanishingDerivatives"]
+    m5["MemLp"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m5 --> m1
+```
+
+[GaussianMoments.LocalBound](LocalBound.lean) · [GaussianMoments.LocalBoundFromMoments](../../../SolubleLayers/AutomorphicForms/GaussianMoments/LocalBoundFromMoments.lean) · [GaussianMoments.CauchySchwarzConclusion](CauchySchwarzConclusion.lean) · [GaussianMoments.Assembly](Assembly.lean) · [GaussianMoments.VanishingDerivatives](VanishingDerivatives.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 2 | [GaussianMoments/VanishingDerivatives](VanishingDerivatives.lean) → [GaussianMoments/DiaconisShahshahani](../../../SolubleLayers/AutomorphicForms/GaussianMoments/DiaconisShahshahani.lean) |
 | ClassFieldTheory | 1 | [GaussianMoments/CauchySchwarzConclusion](CauchySchwarzConclusion.lean) → [GrunwaldWang/SolvableStatement](../../ClassFieldTheory/GrunwaldWang/SolvableStatement.lean) |
 | LFunctions | 1 | [GaussianMoments/Assembly](Assembly.lean) → [VerticalStripBounds/SideConditions](../../LFunctions/VerticalStripBounds/SideConditions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

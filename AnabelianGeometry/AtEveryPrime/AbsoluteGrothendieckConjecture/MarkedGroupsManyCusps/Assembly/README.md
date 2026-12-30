@@ -16,17 +16,48 @@ One exit from this directory is [FreeBasisStatements](FreeBasisStatements.lean),
 
 [Assembly/FreeBasisStatements](FreeBasisStatements.lean) → [HomologyCharacter/SplitCase](../../HomologyCharacter/SplitCase.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FreeBasisStatements.lean](FreeBasisStatements.lean#L11) at line 11
+## Statement of `action_eigenvectors_of_operator_eigenvectors_atEveryPrime`
 
-~~~lean
-def IsFreeProPContinuousActionAtEveryPrime (H0 : Subgroup (padicInertiaSubgroup p)) (V : Type) [Group V] [TopologicalSpace V]
-~~~
+In this directory, [Assembly.Reduction](Reduction.lean#L41) gives the following theorem. Section variables and instances remain in scope.
 
-From [Reduction.lean](Reduction.lean#L41) at line 41
+Here $\mathbf{N1}$ denotes `senConverseIntWeightsAtEveryPrime`.
 
-~~~lean
-theorem action_eigenvectors_of_operator_eigenvectors_atEveryPrime : senConverseIntWeightsAtEveryPrime p :=
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem action_eigenvectors_of_operator_eigenvectors_atEveryPrime :
+    senConverseIntWeightsAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FreeBasisStatements"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>MarkedGroupsManyCusps.Assembly.Reduction"]
+    m2["DerivativeExists"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>MarkedGroupsManyCusps.Assembly.Reduction"]
+    m4["ProvedStatements"]
+    m5["LengthTwoTensors"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Assembly.FreeBasisStatements](FreeBasisStatements.lean) · [Assembly.Reduction](Reduction.lean) · [MagnusExpansion.DerivativeExists](../../DepthTwo/MagnusExpansion/DerivativeExists.lean) · [Assembly.Reduction](../../../../AbsoluteGrothendieckConjecture/MarkedGroupsManyCusps/Assembly/Reduction.lean) · [Assembly.ProvedStatements](ProvedStatements.lean) · [Assembly.LengthTwoTensors](../../CuspSections/Assembly/LengthTwoTensors.lean)
 
 ## Files here
 
@@ -61,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SenOperatorBound | 2 | [Assembly/FreeBasisStatements](FreeBasisStatements.lean) → [SenOperatorBound/Statement](../../SenOperatorBound/Statement.lean) |
 | FirstOrderJets | 1 | [Assembly/FreeBasisStatements](FreeBasisStatements.lean) → [FirstOrderJets/PolynomialDifferenceStatements](../../FirstOrderJets/PolynomialDifferenceStatements.lean) |
 | HomologyCharacter | 1 | [Assembly/FreeBasisStatements](FreeBasisStatements.lean) → [HomologyCharacter/SplitCase](../../HomologyCharacter/SplitCase.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

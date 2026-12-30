@@ -16,17 +16,48 @@ One exit from this directory is [ValuationsAtPlace](ValuationsAtPlace.lean), imp
 
 [HyperellipticDivisors/ValuationsAtPlace](ValuationsAtPlace.lean) → [WeilPairing/LevelCompatibility](../../../CurvesGoodReduction/WeilPairing/LevelCompatibility.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ValuationsAtPlace.lean](ValuationsAtPlace.lean#L47) at line 47
+## Statement of `repSet_alg`
 
-~~~lean
-theorem val_aeval (V : B.HPlace K F) {z : F} {a : K}
-~~~
+In this directory, [HyperellipticDivisors.FunctionRepresentation](FunctionRepresentation.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DegreesAndAutomorphisms.lean](DegreesAndAutomorphisms.lean#L44) at line 44
+- $( C : \mathsf{KCurve} \thinspace K \thinspace F \thinspace f )$
 
-~~~lean
-theorem sigma_aeval (σ : F ≃+* F) (hK : ∀ c : K, σ (algebraMap K F c) = algebraMap K F c)
-~~~
+- $( c : K )$
+
+The conclusion is
+
+$$
+\mathsf{algebraMap} \thinspace K \thinspace F \thinspace c \in \mathsf{repSet} \thinspace C
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem repSet_alg
+    (C : KCurve K F f)
+    (c : K) :
+    algebraMap K F c ∈ repSet C
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Norm"]
+    m1["FunctionRepresentation"]
+    m2["ExistenceUniqueness"]
+    m3["PrincipalDegreeZero"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[HyperellipticDivisors.Norm](Norm.lean) · [HyperellipticDivisors.FunctionRepresentation](FunctionRepresentation.lean) · [HyperellipticDivisors.ExistenceUniqueness](ExistenceUniqueness.lean) · [HyperellipticDivisors.PrincipalDegreeZero](PrincipalDegreeZero.lean)
 
 ## Files here
 
@@ -75,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FunctionsOfBoundedDegree | 3 | [HyperellipticDivisors/ValuationsAtPlace](ValuationsAtPlace.lean) → [FunctionsOfBoundedDegree/DegreeTwoFunctions](../../FunctionsOfBoundedDegree/DegreeTwoFunctions.lean) |
 | ConstantExtension | 2 | [HyperellipticDivisors/DivisorFromOrders](DivisorFromOrders.lean) → [ConstantExtension/CocycleDescent](../../ConstantExtension/CocycleDescent.lean) |
 | CurvesGoodReduction | 1 | [HyperellipticDivisors/ValuationsAtPlace](ValuationsAtPlace.lean) → [WeilPairing/LevelCompatibility](../../../CurvesGoodReduction/WeilPairing/LevelCompatibility.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

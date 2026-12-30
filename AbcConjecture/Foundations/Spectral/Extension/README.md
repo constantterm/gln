@@ -16,17 +16,55 @@ One exit from this directory is [Duality](Duality.lean), imported by [Foundation
 
 [Extension/Duality](Duality.lean) → [Spectral/Extension](../Extension.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Duality.lean](Duality.lean#L110) at line 110
+## Statement of `mul_log_toSpectralPoint`
 
-~~~lean
-theorem cov_of_points [Nonempty V] {S : (∀ v, X v) → ℚ} {T : (∀ v, Y v) → ℚ} (h0 : T ≠ 0)
-~~~
+In this directory, [Extension.RandomPoints](RandomPoints.lean#L75) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RandomPoints.lean](RandomPoints.lean#L173) at line 173
+- $\lbrace G : \mathbb{R} \rbrace$
 
-~~~lean
-theorem ext_empty [IsEmpty P] (hw1 : ∑ ω, w ω = 1) :
-~~~
+- $( \mathsf{hG} : 0 \lt G )$
+
+- $( x : \mathsf{Placed} \thinspace P )$
+
+Here $\mathbf{N1}$ denotes `toSpectralPoint`.
+
+The conclusion is
+
+$$
+G \cdot \mathsf{Real} . \mathsf{log} \thinspace ( F . \mathbf{N1} \thinspace \mathsf{id} \thinspace G \thinspace ( \mathsf{SpectralPoints} . \mathsf{tn} \thinspace ( \mathsf{push} \thinspace x . y \thinspace x . T ) ) ) = F . \mathsf{val} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mul_log_toSpectralPoint
+    {G : ℝ}
+    (hG : 0 < G)
+    (x : Placed P) :
+    G * Real.log (F.toSpectralPoint id G (SpectralPoints.tn (push x.y x.T))) = F.val x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SpectralPoint"]
+    m1["RandomPoints"]
+    m2["PlacedFunctional"]
+    m3["Extension"]
+    m4["Cover"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Extension.SpectralPoint](SpectralPoint.lean) · [Extension.RandomPoints](RandomPoints.lean) · [Spectral.PlacedFunctional](../PlacedFunctional.lean) · [Spectral.Extension](../Extension.lean) · [ExtensionModOne.Cover](../ExtensionModOne/Cover.lean)
 
 ## Files here
 
@@ -56,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Extension.lean | 2 | [Extension/Duality](Duality.lean) → [Spectral/Extension](../Extension.lean) |
 | ExtensionModOne | 1 | [Extension/RandomPoints](RandomPoints.lean) → [ExtensionModOne/Cover](../ExtensionModOne/Cover.lean) |
 | PreorderDuality | 1 | [Extension/Duality](Duality.lean) → [PreorderDuality/Duality](../PreorderDuality/Duality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

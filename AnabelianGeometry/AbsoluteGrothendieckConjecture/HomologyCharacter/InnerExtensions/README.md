@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [InnerExtensions/Main](Main.lean) → [HomologyCharacter/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L54) at line 54
+## Statement of `is_eq`
 
-~~~lean
-theorem is_main (h1 : InertiaChiOnH2Iff p) (h2 : CircleGivesWeightCondition p) : WeightedExtensionsExist p := by
-~~~
+In this directory, [InnerExtensions.InnerAutomorphismAction](InnerAutomorphismAction.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InnerAutomorphismAction.lean](InnerAutomorphismAction.lean#L48) at line 48
+- $( h \tau : \forall ( e : E ) \thinspace ( z : \pi . \mathsf{ker} ) , e \cdot ( z : E ) \cdot e^{-1} = ( ( \tau \thinspace e \cdot z \cdot ( \tau \thinspace e )^{-1} : \pi . \mathsf{ker} ) : E ) )$
 
-~~~lean
-theorem is_not (hp : p ≠ 2) (hΓ : IsOpen (Γ : Set (padicAbsGaloisGroup p))) (hs : Function.Surjective π)
-~~~
+- $\lbrace e : E \rbrace$
+
+- $\lbrace z \thinspace y : \pi . \mathsf{ker} \rbrace$
+
+- $( h : ( y : E ) = e \cdot ( z : E ) \cdot e^{-1} )$
+
+The conclusion is
+
+$$
+y = \tau \thinspace e \cdot z \cdot ( \tau \thinspace e )^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem is_eq
+    (hτ : ∀ (e : E) (z : π.ker), e * (z : E) * e⁻¹ = ((τ e * z * (τ e)⁻¹ : π.ker) : E))
+    {e : E}
+    {z y : π.ker}
+    (h : (y : E) = e * (z : E) * e⁻¹) :
+    y = τ e * z * (τ e)⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeightOrthogonality"]
+    m1["InnerAutomorphismAction"]
+    m2["OpenSubgroups.Main"]
+    m3["Transport"]
+    m4["InnerExtensions.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[UniformWeights.WeightOrthogonality](../../ClosedSurfaceWeights/UniformWeights/WeightOrthogonality.lean) · [InnerExtensions.InnerAutomorphismAction](InnerAutomorphismAction.lean) · [OpenSubgroups.Main](../../OpenSubgroups/Main.lean) · [CircleWithSection.Transport](../../NodalSurfaceGroups/CircleWithSection/Transport.lean) · [InnerExtensions.Main](Main.lean)
 
 ## Files here
 
@@ -56,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [InnerExtensions/Main](Main.lean) → [HomologyCharacter/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,57 @@ One exit from this directory is [GroupEigenspaces](GroupEigenspaces.lean), impor
 
 [PowerCompatibility/GroupEigenspaces](GroupEigenspaces.lean) → [TraceDistribution/Assembly](../Assembly.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GroupEigenspaces.lean](GroupEigenspaces.lean#L175) at line 175
+## Statement of `continuousPadicHoms_apply_inv`
 
-~~~lean
-theorem traceDistribution_pow_compatible_of_operators (hD1 : D1_Cut p) (hC1 : C1_Cut p) (hHQ1 : PadicHomsFiniteDimensional p) (firstDescentImplication : TracePowCoprimeEqTrace p) :
-~~~
+In this directory, [PowerCompatibility.GroupEigenspaces](GroupEigenspaces.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DiagonalizableTraces.lean](DiagonalizableTraces.lean#L61) at line 61
+- $\lbrace N : \mathsf{Subgroup} \thinspace F \rbrace$
 
-~~~lean
-theorem traceDiagonalizableCommutingPow_of_tracePowCoprime (firstDescentImplication : TracePowCoprimeEqTrace p) : traceDiagonalizableCommutingPow p := by
-~~~
+- $( \mathsf{lam} : \mathbf{N1} \thinspace p \thinspace N )$
+
+- $( a : N )$
+
+Here $\mathbf{N1}$ denotes `ContinuousPadicHoms`, $\mathbf{N2}$ denotes `_`.
+
+The conclusion is
+
+$$
+( \mathsf{lam} : N \to \mathbb{Q} \mathbf{N2} [ p ] ) \thinspace a^{-1} = - ( \mathsf{lam} : N \to \mathbb{Q} \mathbf{N2} [ p ] ) \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem continuousPadicHoms_apply_inv
+    {N : Subgroup F}
+    (lam : ContinuousPadicHoms p N)
+    (a : N) :
+    (lam : N → ℚ_[p]) a⁻¹ = - (lam : N → ℚ_[p]) a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DiagonalizableTraces"]
+    m1["GroupEigenspaces"]
+    m2["LargerPowers"]
+    m3["Assembly"]
+    m4["Integrality"]
+    m5["SecondOrderEstimate"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[PowerCompatibility.DiagonalizableTraces](DiagonalizableTraces.lean) · [PowerCompatibility.GroupEigenspaces](GroupEigenspaces.lean) · [WeightEndomorphism.LargerPowers](../WeightEndomorphism/LargerPowers.lean) · [TraceDistribution.Assembly](../Assembly.lean) · [GaloisTransport.Integrality](../../SenOperatorFreeGroup/GaloisTransport/Integrality.lean) · [CrossedHomomorphisms.SecondOrderEstimate](../CrossedHomomorphisms/SecondOrderEstimate.lean)
 
 ## Files here
 
@@ -58,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Existence | 2 | [PowerCompatibility/GroupEigenspaces](GroupEigenspaces.lean) → [Existence/Construction](../Existence/Construction.lean) |
 | Assembly.lean | 1 | [PowerCompatibility/GroupEigenspaces](GroupEigenspaces.lean) → [TraceDistribution/Assembly](../Assembly.lean) |
 | ClosedSurfaceWeights | 1 | [PowerCompatibility/GroupEigenspaces](GroupEigenspaces.lean) → [SenOperatorTrace/HaarOnCharacters](../../ClosedSurfaceWeights/SenOperatorTrace/HaarOnCharacters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

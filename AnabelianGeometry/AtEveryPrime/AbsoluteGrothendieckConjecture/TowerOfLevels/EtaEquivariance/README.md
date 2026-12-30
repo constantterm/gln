@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [TowerOfLevels/Et
 
 [EtaEquivariance/Main](Main.lean) → [EtaComparison/Main](../EtaComparison/Main.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L138) at line 138
+## Statement of `cj_cj_inv_apply_atEveryPrime`
 
-~~~lean
-theorem weightZeroFormsKillEta_of_limitPointProperties₂_atEveryPrime (hI : InAtEveryPrime p) (hyy : LimitPointPropertiesAtEveryPrime p) (hcnt : OrbitCountBoundAtEveryPrime p) (hqw : TowerStabiliserGroup…
-~~~
+In this directory, [EtaEquivariance.Equivariance](Equivariance.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Equivariance.lean](Equivariance.lean#L63) at line 63
+$$
+( e : \mathbf{N1}_{2} \mathsf{AtEveryPrime} \thinspace A )
+$$
 
-~~~lean
-theorem eta_cocycle_chi_equivariant_atEveryPrime (hI : InAtEveryPrime p) (hq : Φ.IsLiftingSection T τ q) {V : Subgroup X.F} {h : ℕ} {b : Fin h → V} {π : X.F → Fin h → ℤ_[p]}
-~~~
+- $( v : X . F )$
+
+Here $\mathbf{N1}$ denotes `ArithSemidirectProduct`.
+
+The conclusion is
+
+$$
+\mathsf{cjAtEveryPrime} \thinspace e \thinspace ( \mathsf{cjAtEveryPrime} \thinspace e^{-1} \thinspace v ) = v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cj_cj_inv_apply_atEveryPrime
+    (e : ArithSemidirectProduct₂AtEveryPrime A)
+    (v : X.F) :
+    cjAtEveryPrime e (cjAtEveryPrime e⁻¹ v) = v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BlockCompatibility"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>TowerOfLevels.EtaEquivariance.Equivariance"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>TowerOfLevels.EtaEquivariance.Equivariance"]
+    m3["CocycleSubgroup02"]
+    m4["EtaEquivariance.Main"]
+    m5["Coordinate<br/>LowerBound.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LevelMatrices.BlockCompatibility](../LevelMatrices/BlockCompatibility.lean) · [EtaEquivariance.Equivariance](Equivariance.lean) · [EtaEquivariance.Equivariance](../../../../AbsoluteGrothendieckConjecture/TowerOfLevels/EtaEquivariance/Equivariance.lean) · [TowerPoints.CocycleSubgroup02](../TowerPoints/CocycleSubgroup02.lean) · [EtaEquivariance.Main](Main.lean) · [CoordinateLowerBound.Main](../CoordinateLowerBound/Main.lean)
 
 ## Files here
 
@@ -58,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CoordinateLowerBound | 1 | [EtaEquivariance/Equivariance](Equivariance.lean) → [CoordinateLowerBound/Main](../CoordinateLowerBound/Main.lean) |
 | EtaComparison | 1 | [EtaEquivariance/Main](Main.lean) → [EtaComparison/Main](../EtaComparison/Main.lean) |
 | FiniteCentres | 1 | [EtaEquivariance/Main](Main.lean) → [FiniteCentres/ConjugationInvariance02](../FiniteCentres/ConjugationInvariance02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

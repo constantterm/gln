@@ -16,17 +16,46 @@ One exit from this directory is [PicardTorsion](PicardTorsion.lean), imported by
 
 [FrobeniusEigenvectors/PicardTorsion](PicardTorsion.lean) → [CoversOfLine/ResidueFrobenius](../../../ReciprocityLaw/Degeneration/CoversOfLine/ResidueFrobenius.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PicardTorsion.lean](PicardTorsion.lean#L20) at line 20
+## Statement of `exists_bezout_of_coprime`
 
-~~~lean
-theorem picZero_frobenius_eigenvector_bound : PicZeroFrobeniusEigenvectorBound := by
-~~~
+In this directory, [FrobeniusEigenvectors.FiniteGroupCokernel](FiniteGroupCokernel.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrobeniusPeriods.lean](FrobeniusPeriods.lean#L49) at line 49
+- $\lbrace r \thinspace m : \mathbb{N} \rbrace$
 
-~~~lean
-theorem constantPreservingAut_pow_apply₂ (s : ConstantPreservingAut₃ k F) (n : ℕ) (x : F) :
-~~~
+- $( h : \mathsf{Nat} . \mathsf{Coprime} \thinspace r \thinspace m )$
+
+The conclusion is
+
+$$
+\exists a \thinspace b : \mathbb{Z} , a \cdot r + b \cdot m = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_bezout_of_coprime
+    {r m : ℕ}
+    (h : Nat.Coprime r m) :
+    ∃ a b : ℤ, a * r + b * m = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteGroupCokernel"]
+    m1["PicardCokernelBound"]
+    m2["PicardTorsion"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[FrobeniusEigenvectors.FiniteGroupCokernel](FiniteGroupCokernel.lean) · [FrobeniusEigenvectors.PicardCokernelBound](PicardCokernelBound.lean) · [FrobeniusOnUnits.PicardTorsion](../../Curves/FrobeniusOnUnits/PicardTorsion.lean)
 
 ## Files here
 
@@ -79,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TraceFormula | 2 | [FrobeniusEigenvectors/FrobeniusPeriods](FrobeniusPeriods.lean) → [PicardTorsion/FromWeilPairing](../../TraceFormula/PicardTorsion/FromWeilPairing.lean) |
 | FieldTheory | 1 | [FrobeniusEigenvectors/FunctionFieldStatements](FunctionFieldStatements.lean) → [KummerLayers/FinitelyManyPlaces](../../FieldTheory/KummerLayers/FinitelyManyPlaces.lean) |
 | ReciprocityLaw | 1 | [FrobeniusEigenvectors/PicardTorsion](PicardTorsion.lean) → [CoversOfLine/ResidueFrobenius](../../../ReciprocityLaw/Degeneration/CoversOfLine/ResidueFrobenius.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Isomorphism](Isomorphism.lean), imported by [Ab
 
 [NilpotentThickenings/Isomorphism](Isomorphism.lean) → [AbelianSchemes/Defs](../../../../../Functoriality/SmallRank/AbelianVarieties/AbelianSchemes/Defs.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Isomorphism.lean](Isomorphism.lean#L550) at line 550
+## Statement of `isLift_zero_iff`
 
-~~~lean
-theorem AlgebraicGeometry.isIso_of_isPullback_of_isIso_of_isNilpotent_ker
-~~~
+In this directory, [NilpotentThickenings.Affine](Affine.lean#L95) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Affine.lean](Affine.lean#L707) at line 707
+- $\lbrace U : X . \mathsf{Opens} \rbrace$
 
-~~~lean
-theorem AlgebraicGeometry.isAffine_of_isClosedImmersion_of_isNilpotent_ker
-~~~
+- $\lbrace u : \Gamma ( X , U ) \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{IsLift} \thinspace i \thinspace U \thinspace 0 \thinspace u \leftrightarrow u \in K \thinspace i \thinspace U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isLift_zero_iff
+    {U : X.Opens}
+    {u : Γ(X, U)} :
+    IsLift i U 0 u ↔ u ∈ K i U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["Affine"]
+    m2["AbelianSchemes"]
+    m3["CurveOf<br/>AlgebraicallyClosed"]
+    m4["BaseChange"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [NilpotentThickenings.Affine](Affine.lean) · [UnitaryShimuraVariety.AbelianSchemes](../../../../../Functoriality/SmallRank/Statements/UnitaryShimuraVariety/AbelianSchemes.lean) · [FunctionFields.CurveOfAlgebraicallyClosed](../../Curves/FunctionFields/CurveOfAlgebraicallyClosed.lean) · [AbelianSchemes.BaseChange](../../../../../Functoriality/SmallRank/AbelianVarieties/AbelianSchemes/BaseChange.lean)
 
 ## Files here
 
@@ -61,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Functoriality | 2 | [NilpotentThickenings/Affine](Affine.lean) → [UnitaryShimuraVariety/AbelianSchemes](../../../../../Functoriality/SmallRank/Statements/UnitaryShimuraVariety/AbelianSchemes.lean) |
 | GeometricProperties | 1 | [NilpotentThickenings/Homeomorphism](Homeomorphism.lean) → [GeometricProperties/ConnectedOfSectionArtinian](../GeometricProperties/ConnectedOfSectionArtinian.lean) |
 | RelativeTangentPoints | 1 | [NilpotentThickenings/Homeomorphism](Homeomorphism.lean) → [RelativeTangentPoints/ZeroSectionRigidity](../RelativeTangentPoints/ZeroSectionRigidity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

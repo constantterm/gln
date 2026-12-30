@@ -16,17 +16,47 @@ One exit from this directory is [Substitution](Substitution.lean), imported by [
 
 [RationalFunctionField/Substitution](Substitution.lean) → [Spreading/GenericDoubleCover](../../Spreading/GenericDoubleCover.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Substitution.lean](Substitution.lean#L72) at line 72
+## Statement of `wt_add_le`
 
-~~~lean
-theorem isRational_ratFn [Algebra k (RatFn R)] [Algebra K (RatFn R)] (i : R →ₒ[k] RatFn R) (e : i.toOpHom = RatFn.C) (σ : K →+* LaurentSeries k)
-~~~
+In this directory, [RationalFunctionField.ApproximateLocalisation](ApproximateLocalisation.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ApproximateLocalisation.lean](ApproximateLocalisation.lean#L107) at line 107
+- $( m \thinspace n : M )$
 
-~~~lean
-theorem nearFrac_evAt (h : IsRational K i) (v : Variables k t) : NearFrac (evAt i t) := by
-~~~
+The conclusion is
+
+$$
+\mathsf{wt} \thinspace R \thinspace ( m + n ) \le \mathsf{wt} \thinspace R \thinspace m + \mathsf{wt} \thinspace R \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wt_add_le
+    (m n : M) :
+    wt R (m + n) ≤ wt R m + wt R n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Fractions"]
+    m1["ApproximateLocalisation"]
+    m2["Defs"]
+    m3["FreeResolution"]
+    m4["Module"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[RationalFunctionField.Fractions](Fractions.lean) · [RationalFunctionField.ApproximateLocalisation](ApproximateLocalisation.lean) · [GenericFibre.Defs](../Defs.lean) · [GenericFibre.FreeResolution](../FreeResolution.lean) · [GenericFibre.Module](../Module.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FreeResolution.lean | 1 | [RationalFunctionField/ApproximateLocalisation](ApproximateLocalisation.lean) → [GenericFibre/FreeResolution](../FreeResolution.lean) |
 | Module.lean | 1 | [RationalFunctionField/ApproximateLocalisation](ApproximateLocalisation.lean) → [GenericFibre/Module](../Module.lean) |
 | Spreading | 1 | [RationalFunctionField/Substitution](Substitution.lean) → [Spreading/GenericDoubleCover](../../Spreading/GenericDoubleCover.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

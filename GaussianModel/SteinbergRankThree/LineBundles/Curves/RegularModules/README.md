@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Curves/RankFunct
 
 [RegularModules/Main](Main.lean) → [RankFunctions/Main](../RankFunctions/Main.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `exists_sub_eq`
 
-~~~lean
-theorem NefGradedModule.Flat.prod (h : P.Flat) (k : Q.Flat) : (P.prod Q).Flat := by
-~~~
+In this directory, [RegularModules.FlatQuotients](FlatQuotients.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HilbertPolynomial.lean](HilbertPolynomial.lean#L42) at line 42
+- $( \mu : M . \Lambda )$
 
-~~~lean
-theorem Good.prod (h : P.Good) (k : Q.Good) : (P.prod Q).Good := by
-~~~
+The conclusion is
+
+$$
+\exists a \thinspace b : M . \mathsf{nef} , b - a = \mu
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_sub_eq
+    (μ : M.Λ) :
+    ∃ a b : M.nef, b - a = μ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["FlatQuotients"]
+    m2["RegularModules.Main"]
+    m3["HilbertPolynomial"]
+    m4["RankFunctions.Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[RegularModules.Basic](Basic.lean) · [RegularModules.FlatQuotients](FlatQuotients.lean) · [RegularModules.Main](Main.lean) · [RegularModules.HilbertPolynomial](HilbertPolynomial.lean) · [RankFunctions.Main](../RankFunctions/Main.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TopIntersection | 3 | [RegularModules/Basic](Basic.lean) → [TopIntersection/EulerKoszulExactness](../TopIntersection/EulerKoszulExactness.lean) |
 | RankFunctions | 2 | [RegularModules/Main](Main.lean) → [RankFunctions/Main](../RankFunctions/Main.lean) |
 | Formulas.lean | 1 | [RegularModules/Main](Main.lean) → [Curves/Formulas](../Formulas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

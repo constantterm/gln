@@ -16,17 +16,43 @@ One exit from this directory is [Main](Main.lean), imported by [ArthurParameters
 
 [HardFields/Main](Main.lean) → [SquareIntegrable/Main](../../ArthurParameters/SquareIntegrable/Main.lean) → … 2 modules … → [Results/Beyond](../../../Results/Beyond.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L14) at line 14
+## Statement of `ind_and`
 
-~~~lean
-theorem exists_isHard (p : ℕ) [Fact p.Prime] : ∃ F : Fld p, IsHard F.L := (HardFields.witnesses p).exists_isHard
-~~~
+In this subtree, [FarMatrices.Tensor](FarMatrices/Tensor.lean#L15) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Flags.lean](Flags.lean#L52) at line 52
+- $( p \thinspace q : \mathsf{Prop} )$
 
-~~~lean
-theorem Witnesses.exists_isHard {p : ℕ} (H : Witnesses p) : ∃ F : Fld p, IsHard F.L := by
-~~~
+The conclusion is
+
+$$
+( \mathsf{ind} \thinspace ( p \land q ) : K ) = \mathsf{ind} \thinspace p \cdot \mathsf{ind} \thinspace q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma ind_and
+    (p q : Prop) :
+    (ind (p ∧ q) : K) = ind p * ind q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Tensor"]
+    m1["Wires"]
+    m2["NetworkComplexity"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[FarMatrices.Tensor](FarMatrices/Tensor.lean) · [FarMatrices.Wires](FarMatrices/Wires.lean) · [FarMatrices.NetworkComplexity](FarMatrices/NetworkComplexity.lean)
 
 ## Subdirectories
 
@@ -76,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Averaging | 1 | [HardFields/Main](Main.lean) → [Averaging/Main](../Averaging/Main.lean) |
 | Cohomology | 1 | [HardFields/Main](Main.lean) → [Field/HardPositiveCharacteristic](../../Cohomology/Field/HardPositiveCharacteristic.lean) |
 | FormsAsCovers | 1 | [HardFields/Main](Main.lean) → [SheavesAsTuples/ClosedExtension](../../FormsAsCovers/SheavesAsTuples/ClosedExtension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

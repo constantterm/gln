@@ -16,17 +16,54 @@ One exit from this directory is [ConjugateLevel](ConjugateLevel.lean), imported 
 
 [TwistedChains/ConjugateLevel](ConjugateLevel.lean) → [RelativeChains/Covering](../RelativeChains/Covering.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConjugateLevel.lean](ConjugateLevel.lean#L250) at line 250
+## Statement of `mem_conjugateLevel_iff`
 
-~~~lean
-theorem fundExT_of (hSF : ArtinGalois.FundamentalChainRealization.SmallFund) (hLE : ArtinGalois.FundamentalChainRealization.ShortestVectorLabellingExists) : FundExT := by
-~~~
+In this directory, [TwistedChains.ConjugateLevel](ConjugateLevel.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SmallCovering.lean](SmallCovering.lean#L4) at line 4
+- $( X : \mathsf{Setup} \thinspace K \thinspace N )$
 
-~~~lean
-theorem ArtinGalois.TwistedCoverLabelReduction.smallTwistedCoverOfRelZero_holds : ArtinGalois.TwistedCoverLabelReduction.SmallTwistedCoverOfRelZero := fun h =>
-~~~
+$$
+( b \thinspace u : \mathbf{N1}_{2} \thinspace K \thinspace N )
+$$
+
+Here $\mathbf{N1}$ denotes `FiniteAdelicGeneralLinear`.
+
+The conclusion is
+
+$$
+u \in \mathsf{cU} \thinspace X \thinspace b \leftrightarrow b \cdot u \cdot b^{-1} \in X . U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_conjugateLevel_iff
+    (X : Setup K N)
+    (b u : FiniteAdelicGeneralLinear₂ K N) :
+    u ∈ cU X b ↔ b * u * b⁻¹ ∈ X.U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TwistedChains.Covering"]
+    m1["ConjugateLevel"]
+    m2["MemLp"]
+    m3["LabelledIntegral"]
+    m4["RelativeChains.Covering"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TwistedChains.Covering](Covering.lean) · [TwistedChains.ConjugateLevel](ConjugateLevel.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [RightTranslation.LabelledIntegral](../RightTranslation/LabelledIntegral.lean) · [RelativeChains.Covering](../RelativeChains/Covering.lean)
 
 ## Files here
 
@@ -67,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RelativeChains | 2 | [TwistedChains/ConjugateLevel](ConjugateLevel.lean) → [RelativeChains/Covering](../RelativeChains/Covering.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

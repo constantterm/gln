@@ -16,17 +16,51 @@ One exit from this directory is [CartanDecomposition](CartanDecomposition.lean),
 
 [Model/CartanDecomposition](CartanDecomposition.lean) → [BumpFunctions/Centre](../Canonical/Atoms/BumpFunctions/Centre.lean) → … 10 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [CartanDecomposition.lean](CartanDecomposition.lean#L189) at line 189
+## Statement of `mem_specialUnitary`
 
-~~~lean
-theorem le_realFactor_U {H : Subgroup realFactor.R} (l : realFactor.U ≤ H) {K} (c : IsCompact K) (b : (H : Set realFactor.R) ⊆ K) : H ≤ realFactor.U := by
-~~~
+In this directory, [Model.CartanDecomposition](CartanDecomposition.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FixingAdeles.lean](FixingAdeles.lean#L60) at line 60
+- $\lbrace g : \mathbf{N1} \thinspace \iota \thinspace \mathbb{C} \rbrace$
 
-~~~lean
-theorem farValue_unseen (l : p.AtLevel) {h : NormOneGroup D FullAdeleRing} (e : Full.toGc h = 1) (g t) : C.farValue p (h.1 * g, t) = C.farValue p (g, t) := by
-~~~
+Here $\mathbf{N1}$ denotes `SpecialLinearGroup`.
+
+The conclusion is
+
+$$
+g \in \mathsf{SU} \thinspace \iota \leftrightarrow g . 1 \in \mathsf{unitaryGroup} \thinspace \iota \thinspace \mathbb{C}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_specialUnitary
+    {g : SpecialLinearGroup ι ℂ} :
+    g ∈ SU ι ↔ g.1 ∈ unitaryGroup ι ℂ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Group"]
+    m1["CartanDecomposition"]
+    m2["RealFactorGroup"]
+    m3["FixingAdeles"]
+    m4["GeneratorLabels"]
+    m5["LaminationLimit"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Model.Group](Group.lean) · [Model.CartanDecomposition](CartanDecomposition.lean) · [Model.RealFactorGroup](RealFactorGroup.lean) · [Model.FixingAdeles](FixingAdeles.lean) · [Model.GeneratorLabels](GeneratorLabels.lean) · [Model.LaminationLimit](LaminationLimit.lean)
 
 ## Subdirectories
 
@@ -93,5 +127,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Definite | 6 | [Model/Main](Main.lean) → [Model/Main](../Definite/WangSpecialCase/Model/Main.lean) |
 | Frames | 6 | [Restriction/OpenSubgroupCells](Restriction/OpenSubgroupCells.lean) → [ScalarSections/GroupBalls](../Frames/ScalarSections/GroupBalls.lean) |
 | Local | 5 | [Reduction/GroundFieldPoints](Reduction/GroundFieldPoints.lean) → [SpecialPoints/GroundFieldCounts](../Local/SpecialPoints/GroundFieldCounts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

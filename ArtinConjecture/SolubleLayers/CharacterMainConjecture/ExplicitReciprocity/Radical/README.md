@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [ExplicitReciproc
 
 [Radical/Main](Main.lean) → [PolarParts/ResidueFormula](../PolarParts/ResidueFormula.lean) → … 15 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L24) at line 24
+## Statement of `Tower.isShift`
 
-~~~lean
-theorem Tower.rad_unit (T : Tower U N) {u : K} (hu : ‖u‖ = 1) (x) :
-~~~
+In this directory, [Radical.Main](Main.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MonomialTimesUnit.lean](MonomialTimesUnit.lean#L180) at line 180
+- $( T : \mathsf{Tower} \thinspace U \thinspace N )$
 
-~~~lean
-theorem rad_unit (h : L.IsShift U) {u : K} (hu : ‖u‖ = 1) (x) : L.D.rad (u • x) = L.D.rad x := by
-~~~
+- $( h : j \lt N )$
+
+The conclusion is
+
+$$
+( T . G \thinspace j \thinspace h . \mathsf{le} ) . \mathsf{IsShift} \thinspace U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Tower.isShift
+    (T : Tower U N)
+    (h : j < N) :
+    (T.G j h.le).IsShift U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MonomialTimesUnit"]
+    m1["Radical.Main"]
+    m2["Fractions.Main"]
+    m3["TateModules"]
+    m4["ResidueFormula"]
+    m5["Continuity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Radical.MonomialTimesUnit](MonomialTimesUnit.lean) · [Radical.Main](Main.lean) · [Fractions.Main](../Fractions/Main.lean) · [Covers.TateModules](../Covers/TateModules.lean) · [PolarParts.ResidueFormula](../PolarParts/ResidueFormula.lean) · [Covers.Continuity](../../../LinearMethod/PerfectoidPolydiscs/Covers/Continuity.lean)
 
 ## Files here
 
@@ -58,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LinearMethod | 3 | [Radical/Main](Main.lean) → [Covers/Continuity](../../../LinearMethod/PerfectoidPolydiscs/Covers/Continuity.lean) |
 | PolarParts | 1 | [Radical/Main](Main.lean) → [PolarParts/ResidueFormula](../PolarParts/ResidueFormula.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

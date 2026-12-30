@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [PCurvature/Monod
 
 [VersalFamily/Main](Main.lean) → [Monodromy/UniversalBoxes](../UniversalBoxes.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L16) at line 16
+## Statement of `IsDer.const`
 
-~~~lean
-theorem exists_versal (ι : F →+* ℂ) (hι : DenseRange ι) (S : Sys F r) (tame : (S.map ι).Tame) (hP : ∀ z, (S.map ι).q.eval z = 0 ↔ z ∈ P) :
-~~~
+In this directory, [VersalFamily.InverseFunctionTheorem](InverseFunctionTheorem.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Gauge.lean](Gauge.lean#L22) at line 22
+- $( h : \mathsf{IsDer} \thinspace \rho \thinspace \varphi )$
 
-~~~lean
-theorem exists_gauge [FiniteDimensional ℂ T] {ρ : T →ₐ[ℂ] ℂ} {k : ℕ} (nil : RingHom.ker ρ ^ k = ⊥) (h₀ : 0 ∉ P)
-~~~
+- $( c : K )$
+
+The conclusion is
+
+$$
+\varphi \thinspace ( \mathsf{algebraMap} \thinspace K \thinspace R \thinspace c ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsDer.const
+    (h : IsDer ρ φ)
+    (c : K) :
+    φ (algebraMap K R c) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["InverseFunctionTheorem"]
+    m2["Family"]
+    m3["JetAlgebras"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Monodromy.Defs](../Defs.lean) · [VersalFamily.InverseFunctionTheorem](InverseFunctionTheorem.lean) · [VersalFamily.Family](Family.lean) · [VersalFamily.JetAlgebras](JetAlgebras.lean)
 
 ## Files here
 
@@ -58,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | UniversalBoxes.lean | 1 | [VersalFamily/Main](Main.lean) → [Monodromy/UniversalBoxes](../UniversalBoxes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

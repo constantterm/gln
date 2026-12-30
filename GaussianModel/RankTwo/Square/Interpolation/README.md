@@ -16,17 +16,57 @@ One exit from this directory is [Main](Main.lean), imported by [Arithmetic/Stepa
 
 [Interpolation/Main](Main.lean) → [Stepanov/Main](../../Arithmetic/Stepanov/Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L57) at line 57
+## Statement of `excTo_le_mul_excess`
 
-~~~lean
-theorem IsFn.interpolate : ∃ U, P U ∧ Bdl U ∧ ht U ≤ (1 + ε) * H ∧ grk A - ε ≤ rk U ∧ F.Uniform (ε ^ 9 * F.width) ε (grk A) U ∧ F.Follows ε U A := by
-~~~
+In this directory, [Interpolation.Congruences](Congruences.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MarkedPolynomials.lean](MarkedPolynomials.lean#L46) at line 46
+- $( X \thinspace Y : L . \mathsf{Sub} \thinspace \iota )$
 
-~~~lean
-theorem IsFn.exists_marks [Q.Crossings] [Q.Division] (f : Q.IsFn P A) (F : Q.Factor) (o : ∀ t, On F.sitesᶜ (A t)) (e : 0 < ε) (e₁ : ε ≤ 1)
-~~~
+- $( v )$
+
+- $( p : 0 \le a )$
+
+Here $\mathbf{N1}$ denotes `excessUpToDepth`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace X \thinspace Y \thinspace v \thinspace a \le a \cdot \mathsf{exc} \thinspace X \thinspace Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem excTo_le_mul_excess
+    (X Y : L.Sub ι)
+    (v)
+    (p : 0 ≤ a) :
+    excessUpToDepth X Y v a ≤ a * exc X Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CrossingPrimes"]
+    m1["Congruences"]
+    m2["Factor"]
+    m3["SharpLiouville"]
+    m4["ZeroCount"]
+    m5["StaircaseGenerators"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Interpolation.CrossingPrimes](CrossingPrimes.lean) · [Interpolation.Congruences](Congruences.lean) · [Kernels.Factor](../Kernels/Factor.lean) · [Kernels.SharpLiouville](../Kernels/SharpLiouville.lean) · [Interpolation.ZeroCount](ZeroCount.lean) · [Sheaves.StaircaseGenerators](../../SecondReduction/Series/Sheaves/StaircaseGenerators.lean)
 
 ## Subdirectories
 
@@ -71,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ModerateSize | 2 | [HeightBoundsCost/TiltedHeights](HeightBoundsCost/TiltedHeights.lean) → [ModerateSize/Defs](../ModerateSize/Defs.lean) |
 | Arithmetic | 1 | [Interpolation/Main](Main.lean) → [Stepanov/Main](../../Arithmetic/Stepanov/Main.lean) |
 | FarImages | 1 | [HeightBoundsCost/Basic](HeightBoundsCost/Basic.lean) → [FarImages/PrimePowerScalar](../FarImages/PrimePowerScalar.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

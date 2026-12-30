@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Purity/FlatLines
 
 [TightSplitting/Main](Main.lean) → [FlatLines/Main](../FlatLines/Main.lean) → … 16 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L58) at line 58
+## Statement of `const`
 
-~~~lean
-theorem tight {N} (mem : N ∈ 𝓜.v.frames) (big : 1 ≤ N.width) : Tight 𝓜 L.𝒰 (L.coverings s).map (fun i => L.c * A.M (L.π i)) (A.widths s) N Folding.scales := fun Z c compl ε p => by
-~~~
+In this directory, [TightSplitting.ApproximateGeneration](ApproximateGeneration.lean#L141) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LatticeInclusions.lean](LatticeInclusions.lean#L265) at line 265
+- $( m : v . \mathsf{const} \thinspace A )$
 
-~~~lean
-theorem exists_firm_common_denominator {x : ι → Germs l Y} {D : ι → _} (h : ∀ i, (x i).Has (D i)) (o : ∀ i, (x i).Avoids U ∨ U = ∅) (count : U.Countable) (one : ∀ i, 1 ≤ M i) :
-~~~
+The conclusion is
+
+$$
+\exists X , \forall y , C . \mathsf{point} \thinspace y \thinspace A = X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem const
+    (m : v.const A) :
+    ∃ X, ∀ y, C.point y A = X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WidthPullback"]
+    m1["ApproximateGeneration"]
+    m2["StretchedReading"]
+    m3["CountableGauge"]
+    m4["InverseSection"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CoveringMap.WidthPullback](../../CoveringMap/WidthPullback.lean) · [TightSplitting.ApproximateGeneration](ApproximateGeneration.lean) · [CoveringMap.StretchedReading](../../CoveringMap/StretchedReading.lean) · [Sections.CountableGauge](../../../Crossing/Sections/CountableGauge.lean) · [TightSplitting.InverseSection](InverseSection.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Cores | 1 | [TightSplitting/LatticeInclusions](LatticeInclusions.lean) → [Cores/Germs](../Cores/Germs.lean) |
 | FlatLines | 1 | [TightSplitting/Main](Main.lean) → [FlatLines/Main](../FlatLines/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

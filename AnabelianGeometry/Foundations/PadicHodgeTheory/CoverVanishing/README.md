@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CurveMo
 
 [CoverVanishing/Main](Main.lean) → [CurveModels/Part04](../../Assembly/CurveModels/Part04.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `ce_filtration_mono`
 
-~~~lean
-theorem C2_of (hN1 : N1) (hN2 : N2) (hN3 : N3) (hL2 : L2) (hL3 : L3) (hW2 : W2) (hAx : PadicSections.G.SectionDatumSenTheory.AxLemma₄) (hAxV : AxV) : C2 := by
-~~~
+In this directory, [CoverVanishing.LevelTransport](LevelTransport.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InertiaInvariants.lean](InertiaInvariants.lean#L38) at line 38
+- $( C : \mathsf{Ce} \thinspace K )$
 
-~~~lean
-theorem eq_zero_of_inertia_invariant (hN1 : N1) (hN2 : N2) (hAx : PadicSections.G.SectionDatumSenTheory.AxLemma₄) (hAxV : AxV) {ρ : ℝ} {f : ℕ} {R : Type} [NormedCommRing R]
-~~~
+- $\lbrace a \thinspace b : \mathbb{R} \rbrace$
+
+- $( h : a \le b )$
+
+The conclusion is
+
+$$
+C . G \thinspace a \le C . G \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ce_filtration_mono
+    (C : Ce K)
+    {a b : ℝ}
+    (h : a ≤ b) :
+    C.G a ≤ C.G b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NormalForms"]
+    m1["LevelTransport"]
+    m2["CoefficientSubring"]
+    m3["GaloisAction"]
+    m4["LevelVanishing"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CoverVanishing.NormalForms](NormalForms.lean) · [CoverVanishing.LevelTransport](LevelTransport.lean) · [LaurentSeries.CoefficientSubring](../../RigidGeometry/LaurentSeries/CoefficientSubring.lean) · [CoverConstruction.GaloisAction](../CoverConstruction/GaloisAction.lean) · [CoverVanishing.LevelVanishing](LevelVanishing.lean)
 
 ## Files here
 
@@ -64,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RigidGeometry | 2 | [CoverVanishing/InertiaInvariants](InertiaInvariants.lean) → [SubstitutionOnClasses/InducedMap](../../RigidGeometry/SubstitutionOnClasses/InducedMap.lean) |
 | Assembly | 1 | [CoverVanishing/Main](Main.lean) → [CurveModels/Part04](../../Assembly/CurveModels/Part04.lean) |
 | EllipticCurves | 1 | [CoverVanishing/InertiaInvariants](InertiaInvariants.lean) → [ChangeOfModel/PointTransport](../../EllipticCurves/ChangeOfModel/PointTransport.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

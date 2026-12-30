@@ -16,17 +16,54 @@ One exit from this directory is [Frames](Frames.lean), imported by [EveryField/N
 
 [NewtonStep/Frames](Frames.lean) → [NewtonLemma/NewtonStep](../NewtonLemma/NewtonStep.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Frames.lean](Frames.lean#L44) at line 44
+## Statement of `red_eq_iff`
 
-~~~lean
-theorem exists_wild {I I₀ : Ideal R} {v : F.Prime} {x : F.G → Mat n R} {δ : F.G → R} {j : Mat n R} (hj : IsResiduallyTrivial j) {c : Dec v → Mat n R}
-~~~
+In this directory, [NewtonStep.Obstruction](Obstruction.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ChartExpansion.lean](ChartExpansion.lean#L43) at line 43
+- $\lbrace I : \mathsf{Ideal} \thinspace R \rbrace$
 
-~~~lean
-theorem exists_exact {J 𝔟 : Ideal R} (hJ : J ≤ 𝔟) {T : Set (Place p)} {k : F.G → Mat n R} (hk : ∀ g, MIn 𝔟 (k g))
-~~~
+- $\lbrace a \thinspace b : \mathsf{Mat} \thinspace n \thinspace R \rbrace$
+
+Here $\mathbf{N1}$ denotes `MatrixCongruent`.
+
+The conclusion is
+
+$$
+\mathsf{red} \thinspace I \thinspace a = \mathsf{red} \thinspace I \thinspace b \leftrightarrow \mathbf{N1} \thinspace I \thinspace a \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem red_eq_iff
+    {I : Ideal R}
+    {a b : Mat n R} :
+    red I a = red I b ↔ MatrixCongruent I a b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ErrorQuotients"]
+    m1["Obstruction"]
+    m2["ExactComponents"]
+    m3["Defs"]
+    m4["Frames"]
+    m5["ChartExpansion"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[NewtonStep.ErrorQuotients](ErrorQuotients.lean) · [NewtonStep.Obstruction](Obstruction.lean) · [NewtonStep.ExactComponents](ExactComponents.lean) · [NewtonLemma.Defs](../NewtonLemma/Defs.lean) · [NewtonStep.Frames](Frames.lean) · [NewtonStep.ChartExpansion](ChartExpansion.lean)
 
 ## Files here
 
@@ -61,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | NewtonLemma | 1 | [NewtonStep/Frames](Frames.lean) → [NewtonLemma/NewtonStep](../NewtonLemma/NewtonStep.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

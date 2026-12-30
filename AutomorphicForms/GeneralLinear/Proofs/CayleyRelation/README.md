@@ -16,17 +16,50 @@ One exit from this directory is [ArchimedeanTestFunction](ArchimedeanTestFunctio
 
 [CayleyRelation/ArchimedeanTestFunction](ArchimedeanTestFunction.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ArchimedeanTestFunction.lean](ArchimedeanTestFunction.lean#L11) at line 11
+## Statement of `fin`
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → AdelicAnalysis.AllIdeleLogNormProperties → MatrixZetaIntegrals.St_mc → MatrixZetaIntegrals.St_arch → MatrixZetaIntegrals.St_A → ReductionTh…
-~~~
+In this directory, [CayleyRelation.CharacterShift](CharacterShift.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ChainRule.lean](ChainRule.lean#L43) at line 43
+- $( E \thinspace X \thinspace P \thinspace q \thinspace U \thinspace V : \mathbb{C} )$
 
-~~~lean
-theorem main : DeterminantOperators.EmbeddingRingMapSection → St_ch1 := by
-~~~
+- $( K : U \cdot V = 1 / q )$
+
+The conclusion is
+
+$$
+E \cdot X / ( P \cdot q ) = E / P \cdot ( U \cdot ( X \cdot V ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fin
+    (E X P q U V : ℂ)
+    (K : U * V = 1 / q) :
+    E * X / (P * q) = E / P * (U * (X * V))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CharacterShiftLemmas"]
+    m1["CharacterShift"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m4["InfinitePlace"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[CayleyRelation.CharacterShiftLemmas](CharacterShiftLemmas.lean) · [CayleyRelation.CharacterShift](CharacterShift.lean) · [EveryPlace.Assembly](../../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean) · [PlaceComponent.InfinitePlace](../PoincareParseval/PlaceComponent/InfinitePlace.lean)
 
 ## Files here
 
@@ -93,5 +126,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [CayleyRelation/ShiftUniquenessKey](ShiftUniquenessKey.lean) → [EulerProducts/EntireCancellation](../../Assembly/EulerProducts/EntireCancellation.lean) |
 | ExactTransfers | 1 | [CayleyRelation/CharacterShiftLemmas](CharacterShiftLemmas.lean) → [ExactTransfers/HeckeCharacterLemmas](../ExactTransfers/HeckeCharacterLemmas.lean) |
 | GlobalArchimedeanVectors | 1 | [CayleyRelation/EulerProducts](EulerProducts.lean) → [GlobalArchimedeanVectors/EulerSums](../GlobalArchimedeanVectors/EulerSums.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

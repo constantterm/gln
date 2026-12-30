@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [FiniteCovers/Cos
 
 [BaseFibreExchange/Main](Main.lean) → [CostFunction/UnitStrip](../UnitStrip.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L152) at line 152
+## Statement of `exists_multiple`
 
-~~~lean
-theorem nearBoundedHeightFlag_thick : ∃ C : ℕ, ∀ ε ∈ Ioc (0 : ℝ) (1 / 2), ∀ ℓ ∈ Icc ε (1 / 2), ∀ R ≥ 1, ∀ (ξ) (y : Z → L.SubspaceFlag), CellIn P.ConstW y → (∀ z, ‖y z‖ ≤ ε⁻¹) →
-~~~
+In this directory, [BaseFibreExchange.DoubleTransposition](DoubleTransposition.lean#L7) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L12) at line 12
+- $\lbrace d \thinspace y : \mathbb{R} \rbrace$
 
-~~~lean
-structure Sloped (s : ℝ) (A : L.Sub Unit) : Prop where
-~~~
+- $( p : 0 \lt d )$
+
+- $( q : 0 \lt y )$
+
+The conclusion is
+
+$$
+\exists n : \mathbb{N} , 0 \lt n \land y \le d \cdot n \land d \cdot n \le y + d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_multiple
+    {d y : ℝ}
+    (p : 0 < d)
+    (q : 0 < y) :
+    ∃ n : ℕ, 0 < n ∧ y ≤ d * n ∧ d * n ≤ y + d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Strips"]
+    m1["DoubleTransposition"]
+    m2["Main"]
+    m3["UnitStrip"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[BaseFibreExchange.Strips](Strips.lean) · [BaseFibreExchange.DoubleTransposition](DoubleTransposition.lean) · [BaseFibreExchange.Main](Main.lean) · [CostFunction.UnitStrip](../UnitStrip.lean)
 
 ## Files here
 
@@ -66,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenericPrime | 2 | [BaseFibreExchange/Defs](Defs.lean) → [Fibre/Defs](../../GenericPrime/Fibre/Defs.lean) |
 | Strip.lean | 1 | [BaseFibreExchange/Defs](Defs.lean) → [CostFunction/Strip](../Strip.lean) |
 | UnitStrip.lean | 1 | [BaseFibreExchange/Main](Main.lean) → [CostFunction/UnitStrip](../UnitStrip.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

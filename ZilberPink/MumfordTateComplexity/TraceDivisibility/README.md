@@ -16,17 +16,51 @@ One exit from this directory is [Conclusion](Conclusion.lean), imported by [Mumf
 
 [TraceDivisibility/Conclusion](Conclusion.lean) → [PeriodTheorem/Assembly](../PeriodTheorem/Assembly.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Conclusion.lean](Conclusion.lean#L8) at line 8
+## Statement of `clear`
 
-~~~lean
-theorem traceDivisibilityBound_holds : TraceDivisibilityBound := fun ι _ _ => by
-~~~
+In this directory, [TraceDivisibility.Main](Main.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L162) at line 162
+- $\lbrace \kappa : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem main : ∃ c : ℕ, ∀ (W : Submodule ℚ (Matrix n n ℚ)) U δ q x, Hyp W U δ q → q ≠ 0 → cq x ∈ W →
-~~~
+- $[ \mathsf{Fintype} \thinspace \kappa ]$
+
+- $( f : \kappa \to \mathbb{Q} )$
+
+The conclusion is
+
+$$
+\exists ( m : \mathbb{Z} ) \thinspace ( c : \kappa \to \mathbb{Z} ) , m \ne 0 \land \forall k , ( c \thinspace k : \mathbb{Q} ) = m \cdot f \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem clear
+    {κ : Type}
+    [Fintype κ]
+    (f : κ → ℚ) :
+    ∃ (m : ℤ) (c : κ → ℤ), m ≠ 0 ∧ ∀ k, (c k : ℚ) = m * f k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MumfordTateComplexity.<br/>TraceDivisibility.OverField"]
+    m1["Main"]
+    m2["Conclusion"]
+    m3["SiegelEffective.Trace<br/>Divisibility.OverField"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[TraceDivisibility.OverField](OverField.lean) · [TraceDivisibility.Main](Main.lean) · [TraceDivisibility.Conclusion](Conclusion.lean) · [TraceDivisibility.OverField](../../SiegelEffective/TraceDivisibility/OverField.lean)
 
 ## Files here
 
@@ -54,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | PeriodTheorem | 1 | [TraceDivisibility/Conclusion](Conclusion.lean) → [PeriodTheorem/Assembly](../PeriodTheorem/Assembly.lean) |
 | SiegelEffective | 1 | [TraceDivisibility/Main](Main.lean) → [TraceDivisibility/OverField](../../SiegelEffective/TraceDivisibility/OverField.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

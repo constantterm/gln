@@ -16,17 +16,47 @@ One exit from this directory is [Part02](Part02.lean), imported by [Assembly/Cus
 
 [Unfolding/Part02](Part02.lean) → [CuspFormsGLn/Part04](../../Assembly/CuspFormsGLn/Part04.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part02.lean](Part02.lean#L122) at line 122
+## Statement of `upperUnipotent_iff_sub_one`
 
-~~~lean
-theorem unipotent_volume_of_parts : DoubleCosetMass.M0 → G0 → G1 → UnipotentGroupFacts → DoubleCosetMass.MassOrbitDecomposition → DoubleCosetMass.MassLevelChange → T0 → T3 → UnipotentQuotientVolume := by
-~~~
+In this directory, [Unfolding.IndexCount](IndexCount.lean#L7) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IndexCount.lean](IndexCount.lean#L141) at line 141
+- $\lbrace n : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace k ) \thinspace K \rbrace$
 
-~~~lean
-theorem card_upperRightBlockIndex (k j : ℕ) : (Nat.card (UpperRightBlockIndex (k + 1) j) : ℤ) =
-~~~
+The conclusion is
+
+$$
+\mathsf{Lo} . \mathsf{Up} \thinspace n \leftrightarrow \forall a \thinspace b , b \le a \to ( n . \mathsf{val} - 1 ) \thinspace a \thinspace b = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem upperUnipotent_iff_sub_one
+    {n : GL (Fin k) K} :
+    Lo.Up n ↔ ∀ a b, b ≤ a → (n.val - 1) a b = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part03"]
+    m1["IndexCount"]
+    m2["Unfolding.Part02"]
+    m3["UnipotentCommutation"]
+    m4["CuspFormsGLn.Part02"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[RankinSelberg.Part03](../../LFunctions/RankinSelberg/Part03.lean) · [Unfolding.IndexCount](IndexCount.lean) · [Unfolding.Part02](Part02.lean) · [ConstantTerm.UnipotentCommutation](../ConstantTerm/UnipotentCommutation.lean) · [CuspFormsGLn.Part02](../CuspFormsGLn/Part02.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 3 | [Unfolding/Part02](Part02.lean) → [CuspFormsGLn/Part04](../../Assembly/CuspFormsGLn/Part04.lean) |
 | ConstantTerm | 1 | [Unfolding/IndexCount](IndexCount.lean) → [ConstantTerm/UnipotentCommutation](../ConstantTerm/UnipotentCommutation.lean) |
 | ConverseTheorem | 1 | [Unfolding/Main](Main.lean) → [ConverseTheorem/PoincareSeriesEigenvalues](../ConverseTheorem/PoincareSeriesEigenvalues.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

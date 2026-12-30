@@ -16,17 +16,51 @@ One exit from this directory is [Defs](Defs.lean), imported by [Curves/Shafarevi
 
 [Ultraproduct/Defs](Defs.lean) → [Shafarevich/IsomorphicReductions](../../Curves/Shafarevich/IsomorphicReductions.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L55) at line 55
+## Statement of `ultraproduct_exists_mk_eq`
 
-~~~lean
-theorem piMap_null : eventuallyZeroIdeal U k ≤ (eventuallyZeroIdeal U L).comap (piMap (k := k) (L := L)) := by
-~~~
+In this directory, [Ultraproduct.ClassRules](ClassRules.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BoundedDegreeSubfield.lean](BoundedDegreeSubfield.lean#L38) at line 38
+- $\lbrace R : \mathbb{N} \to \mathsf{Type} \rbrace$
 
-~~~lean
-theorem bounded_degree_sequences_subfield {g : ℤ}
-~~~
+- $[ \forall i , \mathsf{CommRing} \thinspace ( R \thinspace i ) ]$
+
+- $( x : \mathsf{UP} \thinspace U \thinspace R )$
+
+The conclusion is
+
+$$
+\exists f : \forall i , R \thinspace i , \mathsf{mk} \thinspace U \thinspace f = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ultraproduct_exists_mk_eq
+    {R : ℕ → Type}
+    [∀ i, CommRing (R i)]
+    (x : UP U R) :
+    ∃ f : ∀ i, R i, mk U f = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["ClassRules"]
+    m2["Uniformizers"]
+    m3["LimitCores"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Ultraproduct.Defs](Defs.lean) · [Ultraproduct.ClassRules](ClassRules.lean) · [UltraproductRiemannRoch.Uniformizers](../../Curves/UltraproductRiemannRoch/Uniformizers.lean) · [CountableModels.LimitCores](../CountableModels/LimitCores.lean)
 
 ## Files here
 
@@ -59,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Ultralimit | 4 | [Ultraproduct/Statement](Statement.lean) → [Ultralimit/Closed](../Ultralimit/Closed.lean) |
 | ModuliSpaces | 3 | [Ultraproduct/Defs](Defs.lean) → [LimitsOfCurves/UltraproductAutomorphism](../../ModuliSpaces/LimitsOfCurves/UltraproductAutomorphism.lean) |
 | Assembly | 1 | [Ultraproduct/BoundedDegreeSubfield](BoundedDegreeSubfield.lean) → [Ultraproduct/LimitFunctionField](../../Assembly/Ultraproduct/LimitFunctionField.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

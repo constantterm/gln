@@ -16,17 +16,47 @@ One exit from this directory is [FreeLevels](FreeLevels.lean), imported by [Solu
 
 [Kurihara/FreeLevels](FreeLevels.lean) → [LinearMethod/LimitFieldLemmas](../../LinearMethod/LimitFieldLemmas.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FreeLevels.lean](FreeLevels.lean#L160) at line 160
+## Statement of `Through.kurihara_empty`
 
-~~~lean
-theorem NormRel.exists_form [Fintype ι] [DecidableEq ι] (hθ : θ.NormRel S) (hT : IsLevel K T) (h : S ⊆ T)
-~~~
+In this directory, [Kurihara.Congruences](Congruences.lean#L72) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaloisNumbers.lean](GaloisNumbers.lean#L223) at line 223
+- $( t : \theta . \mathsf{Through} \thinspace S \thinspace Q \thinspace f )$
 
-~~~lean
-theorem Through.kurihara_eq_galVec (t : θ.Through S Q f) (hV : V.IsRep A S) (hW : (univRep V S).map f = W)
-~~~
+The conclusion is
+
+$$
+\theta . \mathsf{kurihara} \thinspace S \thinspace Q \thinspace f \thinspace \varnothing = f \thinspace ( \theta . \mathsf{meas} \thinspace S )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Through.kurihara_empty
+    (t : θ.Through S Q f) :
+    θ.kurihara S Q f ∅ = f (θ.meas S)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["Congruences"]
+    m2["KuriharaNumbers"]
+    m3["Units"]
+    m4["KuriharaUnit"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Kurihara.Main](Main.lean) · [Kurihara.Congruences](Congruences.lean) · [SliceData.KuriharaNumbers](../../FittingIdeals/SliceData/KuriharaNumbers.lean) · [Cube.Units](../../FittingIdeals/Cube/Units.lean) · [Divisibility.KuriharaUnit](../../FittingIdeals/Divisibility/KuriharaUnit.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TwistPolynomials | 7 | [Kurihara/Main](Main.lean) → [CanonicalMatrices/Rescaling](../../TwistPolynomials/CanonicalMatrices/Rescaling.lean) |
 | AllFieldsProofs | 4 | [Kurihara/GaloisNumbers](GaloisNumbers.lean) → [RetractionNonvanishing/UniversalTwist](../../../AllFieldsProofs/EveryField/RetractionNonvanishing/UniversalTwist.lean) |
 | CharacterMainConjecture | 3 | [Kurihara/GaloisNumbers](GaloisNumbers.lean) → [CharacterMainConjecture/SelmerDeterminant](../../CharacterMainConjecture/SelmerDeterminant.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

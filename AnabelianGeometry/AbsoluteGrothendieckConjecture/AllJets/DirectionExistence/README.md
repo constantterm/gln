@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [DirectionExistence/Main](Main.lean) → [AllJets/AuxiliaryTheorems](../AuxiliaryTheorems.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `mem_monomials_zero_zero_iff`
 
-~~~lean
-theorem directionExistsInnerModSquare_of_senOperatorWeightFacts (p : ℕ) [Fact p.Prime] (hS : SemisimplePartExists) (hT : SenOperatorWeightFacts p) : DirectionExistsInnerModSquare p := by
-~~~
+In this directory, [DirectionExistence.SubgroupDirection](SubgroupDirection.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SubgroupDirection.lean](SubgroupDirection.lean#L115) at line 115
+- $\lbrace \varphi : V \to \mathbb{C} \mathbf{N1} [ p ] \rbrace$
 
-~~~lean
-theorem exists_direction_supportedInBidegrees_one_zero {T : Module.End ℂ_[p] (F → ℂ_[p])} (h : TlA p ρ T V) (lV : V →₀ ℂ_[p])
-~~~
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\varphi \in \mathsf{Mon} \thinspace p \thinspace \rho \thinspace V \thinspace ( 0 , 0 ) \leftrightarrow \varphi = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_monomials_zero_zero_iff
+    {φ : V → ℂ_[p]} :
+    φ ∈ Mon p ρ V (0, 0) ↔ φ = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AbelianisationKernel"]
+    m1["SubgroupDirection"]
+    m2["Restriction"]
+    m3["Gluing"]
+    m4["AnalyticBounds"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[AllJets.AbelianisationKernel](../AbelianisationKernel.lean) · [DirectionExistence.SubgroupDirection](SubgroupDirection.lean) · [Polynomial.Restriction](../../FirstOrderJets/PolynomialDifferences/Polynomial/Restriction.lean) · [DirectionExistence.Gluing](Gluing.lean) · [CommutatorFunctionals.AnalyticBounds](../CommutatorFunctionals/AnalyticBounds.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 1 | [DirectionExistence/Main](Main.lean) → [DirectionExistence/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/AllJets/DirectionExistence/Main.lean) |
 | AuxiliaryTheorems.lean | 1 | [DirectionExistence/Main](Main.lean) → [AllJets/AuxiliaryTheorems](../AuxiliaryTheorems.lean) |
 | CommutatorFunctionals | 1 | [DirectionExistence/SubgroupDirection](SubgroupDirection.lean) → [CommutatorFunctionals/AnalyticBounds](../CommutatorFunctionals/AnalyticBounds.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

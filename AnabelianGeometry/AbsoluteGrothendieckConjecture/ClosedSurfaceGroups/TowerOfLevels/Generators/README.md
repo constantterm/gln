@@ -16,17 +16,55 @@ One exit from this directory is [OpenStabiliser](OpenStabiliser.lean), imported 
 
 [Generators/OpenStabiliser](OpenStabiliser.lean) → [ClosedSurfaceGroups/TowerAssembly](../../TowerAssembly.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [OpenStabiliser.lean](OpenStabiliser.lean#L10) at line 10
+## Statement of `exists_mem_ab_eq`
 
-~~~lean
-theorem pt_Gens (p : ℕ) [Fact p.Prime] (h : In p) : GeneratorsOpenStabiliser p := by
-~~~
+In this directory, [Generators.Lattice](Lattice.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Lattice.lean](Lattice.lean#L147) at line 147
+- $\lbrace X : \mathsf{Ctx} \thinspace p \rbrace$
 
-~~~lean
-theorem algebraicFormsSpan_holds₃ (p : ℕ) [Fact p.Prime] (h : In p) : AlgebraicFormsSpan p := by
-~~~
+- $( M : \mathsf{Mod} \thinspace X )$
+
+- $( a : \mathsf{Fin} \thinspace M . h \to \mathbb{Z} \mathbf{N1} [ p ] )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\exists v \in M . V , M . \mathsf{ab} \thinspace v = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_ab_eq
+    {X : Ctx p}
+    (M : Mod X)
+    (a : Fin M.h → ℤ_[p]) :
+    ∃ v ∈ M.V, M.ab v = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TowerStatements"]
+    m1["Lattice"]
+    m2["TowerAssembly"]
+    m3["Results"]
+    m4["LevelData"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Definitions.TowerStatements](../Definitions/TowerStatements.lean) · [Generators.Lattice](Lattice.lean) · [ClosedSurfaceGroups.TowerAssembly](../../TowerAssembly.lean) · [ClosedSurfaceGroups.Results](../../Results.lean) · [AbelConverse.LevelData](../AbelConverse/LevelData.lean)
 
 ## Files here
 
@@ -57,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | TowerAssembly.lean | 3 | [Generators/Lattice](Lattice.lean) → [ClosedSurfaceGroups/TowerAssembly](../../TowerAssembly.lean) |
 | Towers | 1 | [Generators/PullbackOfForms](PullbackOfForms.lean) → [Towers/ClassFromTower](../Towers/ClassFromTower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

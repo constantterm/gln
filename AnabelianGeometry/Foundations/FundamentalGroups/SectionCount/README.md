@@ -16,17 +16,56 @@ One exit from this directory is [TameResidueStatement](TameResidueStatement.lean
 
 [SectionCount/TameResidueStatement](TameResidueStatement.lean) → [GenericPointLifts/Statement](../GenericPointLifts/Statement.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TameResidueStatement.lean](TameResidueStatement.lean#L14) at line 14
+## Statement of `map_one_eq_zero_of_isInvariantAdditiveResidue`
 
-~~~lean
-def cntRes {S : Set (HPlace k L)} (si : A ≃ₐ[L] A) (g : towerGaloisGroup₂ k L A l S) : Prop :=
-~~~
+In this directory, [SectionCount.InvariantCharacter](InvariantCharacter.lean#L90) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Conjugation.lean](Conjugation.lean#L12) at line 12
+- $( D : \mathsf{SdDatum} \thinspace l )$
 
-~~~lean
-theorem stepgluConj_holds : PadicSections.G.frobeniusConjIsHomeomorph := by
-~~~
+- $\lbrace n : \mathbb{N} \rbrace$
+
+- $( \mathsf{ep} : D . E \to \mathsf{ZMod} \thinspace n )$
+
+- $( \mathsf{hep} : \mathbf{N1} \thinspace D \thinspace \mathsf{ep} )$
+
+Here $\mathbf{N1}$ denotes `isInvariantAdditiveResidue`.
+
+The conclusion is
+
+$$
+\mathsf{ep} \thinspace 1 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem map_one_eq_zero_of_isInvariantAdditiveResidue
+    (D : SdDatum l)
+    {n : ℕ}
+    (ep : D.E → ZMod n)
+    (hep : isInvariantAdditiveResidue D ep) :
+    ep 1 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FieldStatement"]
+    m1["InvariantCharacter"]
+    m2["MemLp"]
+    m3["ProL"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SectionCount.FieldStatement](FieldStatement.lean) · [SectionCount.InvariantCharacter](InvariantCharacter.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [InertiaDichotomy.ProL](../../Valuations/InertiaDichotomy/ProL.lean)
 
 ## Files here
 
@@ -65,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 1 | [SectionCount/SuccessiveRoots](SuccessiveRoots.lean) → [GoodReductionRankOne/GoodRingBelow](../../Curves/GoodReductionRankOne/GoodRingBelow.lean) |
 | FieldTheory | 1 | [SectionCount/FieldStatement](FieldStatement.lean) → [KummerTower/Statement](../../FieldTheory/KummerTower/Statement.lean) |
 | FrobeniusEigenvectors | 1 | [SectionCount/SuccessiveRoots](SuccessiveRoots.lean) → [FrobeniusEigenvectors/LayerReduction](../FrobeniusEigenvectors/LayerReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

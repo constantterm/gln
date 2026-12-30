@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Families/CyclicD
 
 [LargeCoefficients/Main](Main.lean) → [CyclicDescent/FamilyDescent](../CyclicDescent/FamilyDescent.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L47) at line 47
+## Statement of `reciprocalRootPolynomial_coeff_zero`
 
-~~~lean
-theorem ArtinGaloisProofs.rk5_d.n_LargeO_holds : ArtinGaloisProofs.rk5_d.N_LargeO :=
-~~~
+In this directory, [LargeCoefficients.RootsOfPowers](RootsOfPowers.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statements.lean](Statements.lean#L11) at line 11
+- $( s : \mathsf{Multiset} \thinspace ( \mathsf{DworkFamily} . \mathsf{St} . \mathsf{Ql} \thinspace p ) )$
 
-~~~lean
-abbrev bcT {B : ArtinGalois.Fam.Base} {Δ : FamilySystemData B} {D₀ : ArtinGalois.Fam.Datum B} {𝓦 : FamilySystem B.p} (hW : IsPadicFamilySystem Δ D₀ 𝓦) {i' i : 𝓦.I}
-~~~
+Here $\mathbf{N1}$ denotes `ReciprocalRootPolynomial`.
+
+The conclusion is
+
+$$
+( \mathbf{N1} \thinspace s ) . \mathsf{coeff} \thinspace 0 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem reciprocalRootPolynomial_coeff_zero
+    (s : Multiset (DworkFamily.St.Ql p)) :
+    (ReciprocalRootPolynomial s).coeff 0 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["RootsOfPowers"]
+    m2["Loci"]
+    m3["SatakeBoundOfFiniteness"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [LargeCoefficients.RootsOfPowers](RootsOfPowers.lean) · [HidaFamilies.Loci](../../Statements/HidaFamilies/Loci.lean) · [LargeCoefficients.SatakeBoundOfFiniteness](SatakeBoundOfFiniteness.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | PointLifting | 2 | [LargeCoefficients/FiniteSubfield](FiniteSubfield.lean) → [PointLifting/BaseChangeCommutes](../PointLifting/BaseChangeCommutes.lean) |
 | CyclicDescent | 1 | [LargeCoefficients/Main](Main.lean) → [CyclicDescent/FamilyDescent](../CyclicDescent/FamilyDescent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

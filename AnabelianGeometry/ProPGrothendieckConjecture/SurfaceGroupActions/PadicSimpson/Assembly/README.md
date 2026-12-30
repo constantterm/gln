@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [ProPGrothendieck
 
 [Assembly/Main](Main.lean) → [SurfaceGroupActions/Main](../../Main.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L38) at line 38
+## Statement of `lp_mv`
 
-~~~lean
-theorem p_head : CornerIsLinearForm ∧ CornerUniformBound ∧ CocycleSpanRankAndBound ∧ R1 ∧ R2 := ⟨padicSimpson_ht, ub_holds, fb_holds₃, padicSimpson_r1, padicSimpson_r2⟩
-~~~
+In this directory, [Assembly.Part02](Part02.lean#L42) gives the following theorem. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L26) at line 26
+Here $\mathbf{N1}$ denotes `CocyclesWithGivenValues`, $\mathbf{N2}$ denotes `SecondAuxiliaryReduction`.
 
-~~~lean
-theorem rz_holds₂ : SumOfResidues₃ := weighted_gluing_of_base padicSimpson_w0
-~~~
+The conclusion is
+
+$$
+\mathsf{W0} \to \mathbf{N1} \to \mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lp_mv :
+    W0 → CocyclesWithGivenValues → SecondAuxiliaryReduction
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AffineMaps"]
+    m1["Part02"]
+    m2["GraphOfGroups"]
+    m3["PlaceConjugacy"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SeriesCocycles.AffineMaps](../SeriesCocycles/AffineMaps.lean) · [Assembly.Part02](Part02.lean) · [WeightCriterion.GraphOfGroups](../../WeightCriterion/GraphOfGroups.lean) · [WeightCriterion.PlaceConjugacy](../../WeightCriterion/PlaceConjugacy.lean) · [Assembly.Main](Main.lean)
 
 ## Files here
 
@@ -65,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Homomorphisms | 5 | [Assembly/ChartSolutionStatements](ChartSolutionStatements.lean) → [Homomorphisms/VertexCoboundary](../Homomorphisms/VertexCoboundary.lean) |
 | Charts | 4 | [Assembly/ChartSolutionStatements](ChartSolutionStatements.lean) → [Charts/Derivation](../Charts/Derivation.lean) |
 | Inertia | 4 | [Assembly/NormStatements](NormStatements.lean) → [Inertia/KummerRoots](../Inertia/KummerRoots.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

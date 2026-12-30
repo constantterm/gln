@@ -16,17 +16,46 @@ One exit from this directory is [PeriodVanishing/Eigenvector](PeriodVanishing/Ei
 
 [PeriodVanishing/Eigenvector](PeriodVanishing/Eigenvector.lean) → [CyclotomicCharacter/FullSpaceImage](../../ProPGrothendieckConjecture/AbsoluteGenusZero/CyclotomicCharacter/FullSpaceImage.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [PeriodVanishing/Eigenvector.lean](PeriodVanishing/Eigenvector.lean#L45) at line 45
+## Statement of `E_neg_iff`
 
-~~~lean
-theorem period_frobenius_eigenvector (hC3 : C3) (hBd : Bd) (hG4 : G4) {l f : ℕ} [Fact l.Prime] {k : FinitePadicSubfield l} {ρ : ℝ} {R Ω κ B : Type}
-~~~
+In this subtree, [PeriodRingExistence.AdicExponents](PeriodRingExistence/AdicExponents.lean#L123) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AxSenTate/Main.lean](AxSenTate/Main.lean#L8) at line 8
+- $\lbrace y : R \rbrace$
 
-~~~lean
-theorem axLemma_of_G0 (hG0 : G0) : AxLemma₄ := by
-~~~
+- $\lbrace z : \mathbb{Z} \rbrace$
+
+The conclusion is
+
+$$
+z \in E \thinspace A \thinspace I \thinspace \pi A \thinspace ( - y ) \leftrightarrow z \in E \thinspace A \thinspace I \thinspace \pi A \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem E_neg_iff
+    {y : R}
+    {z : ℤ} :
+    z ∈ E A I πA (-y) ↔ z ∈ E A I πA y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdicExponents"]
+    m1["AdicNorm"]
+    m2["ThetaBounded"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[PeriodRingExistence.AdicExponents](PeriodRingExistence/AdicExponents.lean) · [PeriodRingExistence.AdicNorm](PeriodRingExistence/AdicNorm.lean) · [PeriodRingExistence.ThetaBounded](PeriodRingExistence/ThetaBounded.lean)
 
 ## Subdirectories
 
@@ -85,5 +114,3 @@ theorem axLemma_of_G0 (hG0 : G0) : AxLemma₄ := by
 | ProPGrothendieckConjecture | 13 | [PeriodVanishing/Eigenvector](PeriodVanishing/Eigenvector.lean) → [CyclotomicCharacter/FullSpaceImage](../../ProPGrothendieckConjecture/AbsoluteGenusZero/CyclotomicCharacter/FullSpaceImage.lean) |
 | Statements | 13 | [PeriodRing/Statements](PeriodRing/Statements.lean) → [CurveModels/HeightTwoPeriods](../Statements/CurveModels/HeightTwoPeriods.lean) |
 | LocalFields | 9 | [AxSenTate/FiniteOrbit](AxSenTate/FiniteOrbit.lean) → [FiniteExtensions/Compositum](../LocalFields/FiniteExtensions/Compositum.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

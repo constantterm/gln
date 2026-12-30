@@ -16,17 +16,47 @@ One exit from this directory is [ShrinkingWidth](ShrinkingWidth.lean), imported 
 
 [Whittaker/ShrinkingWidth](ShrinkingWidth.lean) → [Boundary/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ShrinkingWidth.lean](ShrinkingWidth.lean#L51) at line 51
+## Statement of `cut_eq_iff`
 
-~~~lean
-theorem eq_zero_of_group (L : (GA (frank n) (Fld n) → ℝ) →ₗ[ℝ] E) (bound : ∀ F, IsLow (r + 1) A 1 F → |L F| ≤ C)
-~~~
+In this directory, [Whittaker.PluckerCoordinates](PluckerCoordinates.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L109) at line 109
+- $\lbrace v \thinspace w : \mathsf{Fin} \thinspace n \to R \rbrace$
 
-~~~lean
-theorem _root_.FormsAsCovers.Boundary.exists_whittaker [NeZero n] {f : GA n E → ℂ} {a : E} (c : IsCusp f) (d : Decays f) (ne : a ≠ 0) {t : Fin n → Adele E}
-~~~
+The conclusion is
+
+$$
+\mathsf{cut} \thinspace k \thinspace v = \mathsf{cut} \thinspace k \thinspace w \leftrightarrow \forall i \lt k , v \thinspace i = w \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cut_eq_iff
+    {v w : Fin n → R} :
+    cut k v = cut k w ↔ ∀ i < k, v i = w i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BlockSubgroups"]
+    m1["PluckerCoordinates"]
+    m2["UnipotentGroup"]
+    m3["WeightSums"]
+    m4["PartialFlags"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Whittaker.BlockSubgroups](../../../AllRanks/CuspForms/Whittaker/BlockSubgroups.lean) · [Whittaker.PluckerCoordinates](PluckerCoordinates.lean) · [PoincareSeries.UnipotentGroup](../../../Ramanujan/BaseChange/PoincareSeries/UnipotentGroup.lean) · [Whittaker.WeightSums](WeightSums.lean) · [Whittaker.PartialFlags](PartialFlags.lean)
 
 ## Files here
 
@@ -71,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FinitePlaceVanishing | 1 | [Whittaker/ShrinkingWidth](ShrinkingWidth.lean) → [FinitePlaceVanishing/Unfolding](../FinitePlaceVanishing/Unfolding.lean) |
 | Main.lean | 1 | [Whittaker/ShrinkingWidth](ShrinkingWidth.lean) → [Boundary/Main](../Main.lean) |
 | TensorProducts | 1 | [Whittaker/Main](Main.lean) → [CuspForms/Shalika](../../../TensorProducts/CuspForms/Shalika.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

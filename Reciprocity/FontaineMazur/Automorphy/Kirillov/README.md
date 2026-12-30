@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [FontaineMazur/Au
 
 [Kirillov/Main](Main.lean) → [Automorphy/ConverseTheorem](../ConverseTheorem.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L78) at line 78
+## Statement of `unip_mul_mem_tube`
 
-~~~lean
-theorem SmallSeries.smallPairing (h : SmallSeries a j θ) (ha : IsUnitary a) (hj : 0 < j) (hθ : 0 < θ) :
-~~~
+In this directory, [Kirillov.AdelicChain](AdelicChain.lean#L117) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Global.lean](Global.lean#L151) at line 151
+- $( \mathsf{hp} : p \in \mathsf{unip} \thinspace K \thinspace n )$
 
-~~~lean
-theorem exists_norm_pairing_le {l : ℕ} {a : Place K → Fin l → ℂ} (ha : IsUnitary a) (hn : 0 < n) :
-~~~
+The conclusion is
+
+$$
+p \cdot y \in \mathsf{tube} \thinspace s \leftrightarrow y \in \mathsf{tube} \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unip_mul_mem_tube
+    (hp : p ∈ unip K n) :
+    p * y ∈ tube s ↔ y ∈ tube s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PeakFunction"]
+    m1["AdelicChain"]
+    m2["SubgroupChain"]
+    m3["InductiveStep"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Kirillov.PeakFunction](PeakFunction.lean) · [Kirillov.AdelicChain](AdelicChain.lean) · [Kirillov.SubgroupChain](SubgroupChain.lean) · [Kirillov.InductiveStep](InductiveStep.lean)
 
 ## Files here
 
@@ -65,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ConverseTheorem.lean | 1 | [Kirillov/Main](Main.lean) → [Automorphy/ConverseTheorem](../ConverseTheorem.lean) |
 | CuspForms.lean | 1 | [Kirillov/Main](Main.lean) → [Automorphy/CuspForms](../CuspForms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

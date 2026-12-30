@@ -16,17 +16,50 @@ One exit from this directory is [NeatQuotient](NeatQuotient.lean), imported by [
 
 [Tori/NeatQuotient](NeatQuotient.lean) → [SphereSpectrum/Tori](../Tori.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NeatQuotient.lean](NeatQuotient.lean#L127) at line 127
+## Statement of `zero_iff`
 
-~~~lean
-theorem exists_of_subgroup : ∃ Q : Tori T.le S N n, Q.c = c ∧ (∀ t, Q.q n (torMap N T.act t) = Q.g (Q.q n t)) ∧
-~~~
+In this directory, [Tori.NonsplitSubmodule](NonsplitSubmodule.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NonsplitSubmodule.lean](NonsplitSubmodule.lean#L196) at line 196
+- $( l : \mathsf{IsLayer} \thinspace \psi \thinspace k \thinspace \psi^{\prime} )$
 
-~~~lean
-theorem basis (m : F.prime w₀ ∈ inert S ψ) : ∃ (u : Option (Fin (N + 1) × inert S ψ) → S.Tor (N + 1)) (χ : _ → S.Tor (N + 1) →ₜ* Multiplicative ℤ_[p]),
-~~~
+- $\lbrace g \rbrace$
+
+The conclusion is
+
+$$
+\psi \thinspace ( \mathsf{Fld} . \mathsf{res} \thinspace l . \mathsf{le} \thinspace g ) = 0 \leftrightarrow \psi^{\prime} \thinspace g = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem zero_iff
+    (l : IsLayer ψ k ψ')
+    {g} :
+    ψ (Fld.res l.le g) = 0 ↔ ψ' g = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DeepPrimes"]
+    m1["NonsplitSubmodule"]
+    m2["Congruence"]
+    m3["CyclicStep"]
+    m4["Tori"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Tori.DeepPrimes](DeepPrimes.lean) · [Tori.NonsplitSubmodule](NonsplitSubmodule.lean) · [Main.Congruence](../../BaseChange/Main/Congruence.lean) · [Stages.CyclicStep](../../Complexes/OrdinaryChains/Stages/CyclicStep.lean) · [SphereSpectrum.Tori](../Tori.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Tori.lean | 2 | [Tori/NeatQuotient](NeatQuotient.lean) → [SphereSpectrum/Tori](../Tori.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

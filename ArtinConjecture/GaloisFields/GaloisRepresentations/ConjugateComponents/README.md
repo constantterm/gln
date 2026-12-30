@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [ConjugateComponents/Main](Main.lean) → [ConductorBounds/StepBound](../../../SolubleLayers/AutomorphicForms/ConductorBounds/StepBound.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `gl_cancel`
 
-~~~lean
-theorem ArtinGalois.AbelianExtensionCharacters.nConj_holds : ArtinGalois.AbelianExtensionCharacters.GaloisInvarianceReduction := by
-~~~
+In this directory, [ConjugateComponents.HomOfRestrictions](HomOfRestrictions.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConjugateExtension.lean](ConjugateExtension.lean#L40) at line 40
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem conj_ext (hL : LocalCorrespondence.LLC) (hG : IsGalois F K) {v : RamanujanSelberg.Pl F} {w w' : RamanujanSelberg.Pl K} (e : LocalCorrespondence.Ext (lf v) (lf w))
-~~~
+- $( X : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace \mathbb{C} )$
+
+- $\lbrace k : \mathbb{N} \rbrace$
+
+- $( A : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fin} \thinspace k ) \thinspace \mathbb{C} )$
+
+The conclusion is
+
+$$
+X . \mathsf{val} \cdot ( X . \mathsf{inv} \cdot A ) = A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gl_cancel
+    {n : ℕ}
+    (X : GL (Fin n) ℂ)
+    {k : ℕ}
+    (A : Matrix (Fin n) (Fin k) ℂ) :
+    X.val * (X.inv * A) = A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AbelianCharacters"]
+    m1["HomOfRestrictions"]
+    m2["Completions"]
+    m3["FixedCompletion"]
+    m4["LocalTheory"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[BaseChange.AbelianCharacters](../../Statements/BaseChange/AbelianCharacters.lean) · [ConjugateComponents.HomOfRestrictions](HomOfRestrictions.lean) · [ConjugateComponents.Completions](Completions.lean) · [Completions.FixedCompletion](../../LocalFields/Completions/FixedCompletion.lean) · [ConditionalStatements.LocalTheory](../../Statements/ConditionalStatements/LocalTheory.lean)
 
 ## Files here
 
@@ -63,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 1 | [ConjugateComponents/ConjugateExtension](ConjugateExtension.lean) → [ConjugateMultiplicity/LocalSteps](../../AutomorphicForms/ConjugateMultiplicity/LocalSteps.lean) |
 | LFunctions | 1 | [ConjugateComponents/Main](Main.lean) → [VerticalStripBounds/RamifiedPlacesConclusion](../../LFunctions/VerticalStripBounds/RamifiedPlacesConclusion.lean) |
 | LocalFields | 1 | [ConjugateComponents/Completions](Completions.lean) → [Completions/FixedCompletion](../../LocalFields/Completions/FixedCompletion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

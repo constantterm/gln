@@ -16,11 +16,47 @@ One exit from this directory is [LogarithmInjective](LogarithmInjective.lean), i
 
 [PadicAnalysis/LogarithmInjective](LogarithmInjective.lean) → [CyclotomicDescent/BinomialCongruences](../../PadicHodgeTheory/CyclotomicDescent/BinomialCongruences.lean) → … 25 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LogarithmInjective.lean](LogarithmInjective.lean#L95) at line 95
+## Statement of `nat_le_two_pow`
 
-~~~lean
-lemma eq_one_of_plog_eq_zero (x : ℚ_[p]) (hr : 2 * p * ‖x - 1‖ < 1) (h : ArtinSoluble.P.padicLogarithm x = 0) : x = 1 := by
-~~~
+In this directory, [PadicAnalysis.LogarithmInjective](LogarithmInjective.lean#L9) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( i : \mathbb{N} )$
+
+The conclusion is
+
+$$
+i + 2 \le 2 \cdot p^{i}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma nat_le_two_pow
+    (i : ℕ) :
+    i + 2 ≤ 2 * p ^ i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Polydisc"]
+    m1["LogarithmInjective"]
+    m2["BinomialCongruences"]
+    m3["Theta"]
+    m4["Twists"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[PadicPeriods.Polydisc](../../../SolubleLayers/PadicPeriods/Polydisc.lean) · [PadicAnalysis.LogarithmInjective](LogarithmInjective.lean) · [CyclotomicDescent.BinomialCongruences](../../PadicHodgeTheory/CyclotomicDescent/BinomialCongruences.lean) · [CyclotomicDescent.Theta](../../PadicHodgeTheory/CyclotomicDescent/Theta.lean) · [LinearMethod.Twists](../../../SolubleLayers/LinearMethod/Twists.lean)
 
 ## Files here
 
@@ -45,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PadicHodgeTheory | 1 | [PadicAnalysis/LogarithmInjective](LogarithmInjective.lean) → [CyclotomicDescent/BinomialCongruences](../../PadicHodgeTheory/CyclotomicDescent/BinomialCongruences.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [ClosedSubgroupFixing](ClosedSubgroupFixing.lean
 
 [PlacesAndClosedSubgroups/ClosedSubgroupFixing](ClosedSubgroupFixing.lean) → [OpenSubgroupField/Density](../FundamentalGroups/OpenSubgroupField/Density.lean) → … 11 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ClosedSubgroupFixing.lean](ClosedSubgroupFixing.lean#L28) at line 28
+## Statement of `fixingSubgroup_normal_of_normal`
 
-~~~lean
-theorem mem_of_isClosed (H : Subgroup (HE.GK K)) (hC : IsClosed (H : Set (HE.GK K))) (σ : HE.GK K)
-~~~
+In this directory, [PlacesAndClosedSubgroups.ClosedSubgroupFixing](ClosedSubgroupFixing.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PlaceExtensionality.lean](PlaceExtensionality.lean#L97) at line 97
+- $( E : \mathbf{N1} \thinspace K \thinspace ( \mathsf{HE} . \mathsf{Cl} \thinspace K ) )$
 
-~~~lean
-theorem place_ext_on_integralClosure (K L Ω : Type*) [Field K] [Field L] [Algebra K L] [Algebra.IsAlgebraic K L]
-~~~
+- $( \mathsf{hE} : \mathsf{Normal} \thinspace K \thinspace E )$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`.
+
+The conclusion is
+
+$$
+( E . \mathsf{fixingSubgroup} : \mathsf{Subgroup} \thinspace ( \mathsf{HE} . \mathsf{GK} \thinspace K ) ) . \mathsf{Normal}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fixingSubgroup_normal_of_normal
+    (E : IntermediateField K (HE.Cl K))
+    (hE : Normal K E) :
+    (E.fixingSubgroup : Subgroup (HE.GK K)).Normal
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AbsoluteGaloisGroup"]
+    m1["ClosedSubgroupFixing"]
+    m2["FixedFieldFixing"]
+    m3["Density"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ProLReconstruction.AbsoluteGaloisGroup](../Statements/ProLReconstruction/AbsoluteGaloisGroup.lean) · [PlacesAndClosedSubgroups.ClosedSubgroupFixing](ClosedSubgroupFixing.lean) · [OuterActionFactoring.FixedFieldFixing](../FundamentalGroups/OuterActionFactoring/FixedFieldFixing.lean) · [OpenSubgroupField.Density](../FundamentalGroups/OpenSubgroupField/Density.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Valuations | 2 | [PlacesAndClosedSubgroups/PlaceExtensionality](PlaceExtensionality.lean) → [ConjugatePlaces/SameValuationRing](../Valuations/ConjugatePlaces/SameValuationRing.lean) |
 | FundamentalGroups | 1 | [PlacesAndClosedSubgroups/ClosedSubgroupFixing](ClosedSubgroupFixing.lean) → [OpenSubgroupField/Density](../FundamentalGroups/OpenSubgroupField/Density.lean) |
 | LFunctions | 1 | [PlacesAndClosedSubgroups/NonUnits](NonUnits.lean) → [UnitRootZeta/RootMultisets](../LFunctions/UnitRootZeta/RootMultisets.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [WeightOrthogonality](WeightOrthogonality.lean),
 
 [DemushkinWeights/WeightOrthogonality](WeightOrthogonality.lean) → [MarkedCuspVector/Orthogonality](../../CompleteCurvesLocalTheorem/MarkedCuspVector/Orthogonality.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WeightOrthogonality.lean](WeightOrthogonality.lean#L85) at line 85
+## Statement of `senWeightsExistOfParts_of_finalReductionOfTower`
 
-~~~lean
-theorem form_eq_zero_of_weight_add_ne_one {ρ : H0 →* MulAut F} (hp : p ≠ 2) {V : Subgroup F} (hV : IsOpen (V : Set F))
-~~~
+In this directory, [DemushkinWeights.Conclusion](Conclusion.lean#L42) gives the following theorem. Section variables and instances remain in scope.
 
-From [Conclusion.lean](Conclusion.lean#L42) at line 42
+Here $\mathbf{N1}$ denotes `FinalReductionOfTower`, $\mathbf{N2}$ denotes `SenWeightsExistOfParts`.
 
-~~~lean
-theorem senWeightsExistOfParts_of_finalReductionOfTower : FinalReductionOfTower p → SenWeightsExistOfParts p := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p \to \mathbf{N2} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem senWeightsExistOfParts_of_finalReductionOfTower :
+    FinalReductionOfTower p → SenWeightsExistOfParts p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CappingStatements"]
+    m1["Conclusion"]
+    m2["WeightZero"]
+    m3["GenusStatements"]
+    m4["GenusAndWeights"]
+    m5["TensorInductionCapping"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[UniformWeights.CappingStatements](../CappingStatements.lean) · [DemushkinWeights.Conclusion](Conclusion.lean) · [Assembly.WeightZero](../../WeightMultiplicities/Assembly/WeightZero.lean) · [UniformWeights.GenusStatements](../GenusStatements.lean) · [DemushkinWeights.GenusAndWeights](GenusAndWeights.lean) · [UniformWeights.TensorInductionCapping](../TensorInductionCapping.lean)
 
 ## Files here
 
@@ -65,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 1 | [DemushkinWeights/WeightOrthogonality](WeightOrthogonality.lean) → [DemushkinWeights/WeightOrthogonality](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/UniformWeights/DemushkinWeights/WeightOrthogonality.lean) |
 | ClosedSurfaceGroups | 1 | [DemushkinWeights/WeightOrthogonality](WeightOrthogonality.lean) → [AbelRelation/CrossedHomomorphismCount](../../ClosedSurfaceGroups/AbelRelation/CrossedHomomorphismCount.lean) |
 | FirstOrderJets | 1 | [DemushkinWeights/WeightOrthogonality](WeightOrthogonality.lean) → [CuspidalHomomorphisms/GenusCount](../../FirstOrderJets/CuspidalHomomorphisms/GenusCount.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

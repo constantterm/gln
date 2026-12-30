@@ -16,17 +16,63 @@ One exit from this directory is [InertiaInvariants](InertiaInvariants.lean), imp
 
 [HasseWeilCM/InertiaInvariants](InertiaInvariants.lean) → [ModularityOverCMFields/FieldExtensionData](../ModularityOverCMFields/FieldExtensionData.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InertiaInvariants.lean](InertiaInvariants.lean#L102) at line 102
+## Statement of `spherical_and_satake_eq_of_good`
 
-~~~lean
-theorem locZcOf (I : AutomorphicTensorProduct.In) (S : AutomorphicRepresentationsGL.SupercuspidalCorrespondenceExists) (T : LocalLanglandsCorrespondence.ReciprocityTransport) (X2 : TotallyRealFunctorial…
-~~~
+In this directory, [HasseWeilCM.ParameterBaseChange](ParameterBaseChange.lean#L78) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ParameterBaseChange.lean](ParameterBaseChange.lean#L92) at line 92
+- $\lbrace W : \mathbf{N1} \thinspace K \rbrace$
 
-~~~lean
-theorem generalLinearAtP₂ (mf : IsobaricModularityOverCMFields) (I : AutomorphicTensorProduct.In) (S : AutomorphicRepresentationsGL.SupercuspidalCorrespondenceExists) (T : LocalLanglandsCorrespondence.R…
-~~~
+- $\lbrace A : \mathbf{N2} . \mathsf{Isob} \thinspace K \rbrace$
+
+- $( M : \mathbf{N3} \thinspace K \thinspace W \thinspace A )$
+
+- $( v : \mathbf{N2} . \mathsf{Pl} \thinspace K )$
+
+- $( g : \mathsf{Good} \thinspace W \thinspace v )$
+
+Here $\mathbf{N1}$ denotes `WeierstrassCurve`, $\mathbf{N2}$ denotes `AutomorphicTensorProduct`, $\mathbf{N3}$ denotes `IsIsobaricModular`.
+
+The conclusion is
+
+$$
+\mathbf{N2} . \mathsf{SphI} \thinspace A \thinspace v \land \mathbf{N2} . \mathsf{satI} \thinspace A \thinspace v = \mathsf{sE} \thinspace W \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem spherical_and_satake_eq_of_good
+    {W : WeierstrassCurve K}
+    {A : AutomorphicTensorProduct.Isob K}
+    (M : IsIsobaricModular K W A)
+    (v : AutomorphicTensorProduct.Pl K)
+    (g : Good W v) :
+    AutomorphicTensorProduct.SphI A v ∧ AutomorphicTensorProduct.satI A v = sE W v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SegmentParameters"]
+    m1["ParameterBaseChange"]
+    m2["Defs"]
+    m3["ConstantTraceCosets"]
+    m4["InertiaInvariants"]
+    m5["UnitarySum"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TotallyRealFunctoriality.SegmentParameters](../../AutomorphicForms/TotallyRealFunctoriality/SegmentParameters.lean) · [HasseWeilCM.ParameterBaseChange](ParameterBaseChange.lean) · [GaloisImage.Defs](../GaloisImage/Defs.lean) · [LocalGlobalCompatibility.ConstantTraceCosets](../LocalGlobalCompatibility/ConstantTraceCosets.lean) · [HasseWeilCM.InertiaInvariants](InertiaInvariants.lean) · [LocalParameters.UnitarySum](../../../../ArtinConjecture/GaloisFields/GaloisRepresentations/LocalParameters/UnitarySum.lean)
 
 ## Files here
 
@@ -60,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ModularityOverCMFields | 2 | [HasseWeilCM/InertiaInvariants](InertiaInvariants.lean) → [ModularityOverCMFields/FieldExtensionData](../ModularityOverCMFields/FieldExtensionData.lean) |
 | ArtinConjecture | 1 | [HasseWeilCM/ParameterBaseChange](ParameterBaseChange.lean) → [LocalParameters/UnitarySum](../../../../ArtinConjecture/GaloisFields/GaloisRepresentations/LocalParameters/UnitarySum.lean) |
 | GaloisRepresentations | 1 | [HasseWeilCM/ParameterBaseChange](ParameterBaseChange.lean) → [FontaineMazurCM/PotentialModularity](../../GaloisRepresentations/FontaineMazurCM/PotentialModularity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

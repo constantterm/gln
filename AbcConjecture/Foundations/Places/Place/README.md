@@ -16,17 +16,48 @@ One exit from this directory is [RayIntegralFormula](RayIntegralFormula.lean), i
 
 [Place/RayIntegralFormula](RayIntegralFormula.lean) → [Places/Places](../Places.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RayIntegralFormula.lean](RayIntegralFormula.lean#L221) at line 221
+## Statement of `IsJoin.exists_point`
 
-~~~lean
-theorem busemann_eq_integral (hy : (range y.step).Finite) (h : ∀ ξ, P.IsJoin (ξ • y).step (γ ξ).pt.1)
-~~~
+In this directory, [Place.Join](Join.lean#L107) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Join.lean](Join.lean#L161) at line 161
+- $( h : P . \mathsf{IsJoin} \thinspace s \thinspace n )$
 
-~~~lean
-theorem exists_lipschitz_nuTilde : ∃ joinMap : Fil 𝔏 → T.toNormSys.X, Continuous joinMap ∧
-~~~
+- $( \mathsf{hs} : \mathsf{Stair} \thinspace s )$
+
+The conclusion is
+
+$$
+\exists F : T . \mathsf{toNormSys} . X , F . \mathsf{pt} . 1 = n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsJoin.exists_point
+    (h : P.IsJoin s n)
+    (hs : Stair s) :
+    ∃ F : T.toNormSys.X, F.pt.1 = n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PureIndexFunction"]
+    m1["Join"]
+    m2["AntitoneFamilies"]
+    m3["RayIntegralFormula"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Places.PureIndexFunction](../PureIndexFunction.lean) · [Place.Join](Join.lean) · [Filtrations.AntitoneFamilies](../../Preliminaries/Filtrations/AntitoneFamilies.lean) · [Place.RayIntegralFormula](RayIntegralFormula.lean)
 
 ## Files here
 
@@ -55,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NumberFields | 1 | [Place/RayIntegralFormula](RayIntegralFormula.lean) → [Exact/TwistBounds](../../../NumberFields/Effective/Exact/TwistBounds.lean) |
 | Places.lean | 1 | [Place/RayIntegralFormula](RayIntegralFormula.lean) → [Places/Places](../Places.lean) |
 | WittJets | 1 | [Place/RayIntegralFormula](RayIntegralFormula.lean) → [PrimeCongruence/OnePrime](../../WittJets/LiouvillePoints/PrimeCongruence/OnePrime.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [Part01](Part01.lean), imported by [Assembly/Clo
 
 [EndTheorems/Part01](Part01.lean) → [ClosedImplications/Part01](../ClosedImplications/Part01.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L25) at line 25
+## Statement of `hilbertGalois`
 
-~~~lean
-theorem moretBailly : MoretBaillyTheory.MoretBaillyPop := MoretBaillyTheory.mb
-~~~
+In this directory, [EndTheorems.Part01](Part01.lean#L24) gives the following theorem. Section variables and instances remain in scope.
 
-From [ImplicationsPart03.lean](ImplicationsPart03.lean#L127) at line 127
+Here $\mathbf{N1}$ denotes `HilbertGaloisRepresentation`.
 
-~~~lean
-theorem fontaineMazur_compatible_system₂ : _root_.DworkFamily.X.FontaineMazurSystemOddPrimeRank :=
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} . \mathsf{Main}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hilbertGalois :
+    HilbertGaloisRepresentation.Main
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HilbertModularForms.Main"]
+    m1["EndTheorems.Part01"]
+    m2["JacquetLanglands.Main"]
+    m3["TotallyReal<br/>Modularity.Main"]
+    m4["ImplicationsPart01"]
+    m5["Closed<br/>Implications.Part01"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[HilbertModularForms.Main](../../GaloisRepresentations/HilbertModularForms/Main.lean) · [EndTheorems.Part01](Part01.lean) · [JacquetLanglands.Main](../../AutomorphicForms/JacquetLanglands/Main.lean) · [TotallyRealModularity.Main](../../EllipticCurves/TotallyRealModularity/Main.lean) · [EndTheorems.ImplicationsPart01](ImplicationsPart01.lean) · [ClosedImplications.Part01](../ClosedImplications/Part01.lean)
 
 ## Files here
 
@@ -62,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedImplications | 38 | [EndTheorems/Part01](Part01.lean) → [ClosedImplications/Part01](../ClosedImplications/Part01.lean) |
 | ArtinConjecture | 5 | [EndTheorems/ImplicationsPart03](ImplicationsPart03.lean) → [Zeta/InertiaExpansion](../../../../ArtinConjecture/SolubleLayers/CharacterMainConjecture/Zeta/InertiaExpansion.lean) |
 | BundledImplications | 2 | [EndTheorems/ImplicationsPart02](ImplicationsPart02.lean) → [BundledImplications/Part02](../BundledImplications/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

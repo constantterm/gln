@@ -16,17 +16,47 @@ One exit from this directory is [CoefficientFields](CoefficientFields.lean), imp
 
 [PadicHalfSpace/CoefficientFields](CoefficientFields.lean) → [Adic/Defs](../Adic/Defs.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [CoefficientFields.lean](CoefficientFields.lean#L72) at line 72
+## Statement of `exists_region`
 
-~~~lean
-theorem mem_int : c ∈ 𝕜.int ↔ c ∈ 𝕜 ∧ ‖c‖₊ ≤ 1 := .rfl
-~~~
+In this directory, [PadicHalfSpace.Functions](Functions.lean#L196) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Functions.lean](Functions.lean#L226) at line 226
+- $( z : P )$
 
-~~~lean
-theorem Integral_anti (s : Y' ⊆ Y) : Integral 𝕜 Y ≤ Integral 𝕜 Y' := fun _ h => ⟨h.1, fun z m => h.2 z (s m)⟩
-~~~
+The conclusion is
+
+$$
+\exists R , z \in \mathsf{region} \thinspace P \thinspace R
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_region
+    (z : P) :
+    ∃ R, z ∈ region P R
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Functions"]
+    m2["Polydiscs"]
+    m3["NefWeights"]
+    m4["KoszulComplex"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[PadicHalfSpace.Defs](Defs.lean) · [PadicHalfSpace.Functions](Functions.lean) · [Analytic.Polydiscs](Analytic/Polydiscs.lean) · [PadicHalfSpace.NefWeights](NefWeights.lean) · [Finiteness.KoszulComplex](Finiteness/KoszulComplex.lean)
 
 ## Subdirectories
 
@@ -77,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Coordinates | 13 | [Building/Chamber](Building/Chamber.lean) → [Separation/Basic](../Coordinates/Separation/Basic.lean) |
 | Generation | 11 | [PadicHalfSpace/Weights](Weights.lean) → [Generation/LeafTests](../Generation/LeafTests.lean) |
 | LineBundles | 11 | [PadicHalfSpace/Functions](Functions.lean) → [TateCurve/RationalUniformisation](../LineBundles/Isogeny/TateCurve/RationalUniformisation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Statement](Statement.lean), imported by [Statem
 
 [Corollaries/Statement](Statement.lean) → [AllNumberFields/Statement](../AllNumberFields/Statement.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L8) at line 8
+## Statement of `AllFieldCorollaries.corollaryC`
 
-~~~lean
-structure Corollaries (E : Type) [Field E] [NumberField E] : Prop where
-~~~
+In this directory, [Corollaries.EveryNumberField](EveryNumberField.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EveryNumberField.lean](EveryNumberField.lean#L50) at line 50
+- $( \mathsf{forward} : \mathsf{Forward} \thinspace E )$
 
-~~~lean
-theorem bestCorollaries_of (H : BestEnd) : BestCorollaries := fun t Q F hK hC K _ _ =>
-~~~
+Here $\mathbf{N1}$ denotes `SatoTateLawCuspForms`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem AllFieldCorollaries.corollaryC
+    (forward : Forward E) :
+    SatoTateLawCuspForms E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["EveryNumberField"]
+    m2["MainTheoremPart01"]
+    m3["Main"]
+    m4["Composition"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Corollaries.Statement](Statement.lean) · [Corollaries.EveryNumberField](EveryNumberField.lean) · [FiniteCovers.MainTheoremPart01](../../../../../GaussianModel/FiniteCovers/MainTheoremPart01.lean) · [Ramanujan.Main](../../../../../GaussianModel/Ramanujan/Main.lean) · [AllNumberFields.Composition](../AllNumberFields/Composition.lean)
 
 ## Files here
 
@@ -55,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllNumberFields | 2 | [Corollaries/EveryNumberField](EveryNumberField.lean) → [AllNumberFields/Composition](../AllNumberFields/Composition.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

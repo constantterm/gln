@@ -16,17 +16,56 @@ One exit from this directory is [BihomogeneousPrime](BihomogeneousPrime.lean), i
 
 [PlaneNets/BihomogeneousPrime](BihomogeneousPrime.lean) → [Nets/Members](../Nets/Members.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BihomogeneousPrime.lean](BihomogeneousPrime.lean#L104) at line 104
+## Statement of `linearFormOfDual_eval`
 
-~~~lean
-theorem no_prime_bihomog_on_reduced_pairs {k : Type} [Field k] (hL : G.BihomogFormFacts k) (hS : G.HomogeneousEvalSmul k) (N : VectorNetData k)
-~~~
+In this directory, [PlaneNets.LinearForm](LinearForm.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L25) at line 25
+- $\lbrace k : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem lemmaN {k : Type} [Field k] [IsAlgClosed k] (N : VectorNetData k)
-~~~
+- $[ \mathsf{Field} \thinspace k ]$
+
+- $( l : \mathsf{Module} . \mathsf{Dual} \thinspace k \thinspace ( \mathsf{Fin} \thinspace 3 \to k ) )$
+
+- $( w : \mathsf{Fin} \thinspace 3 \to k )$
+
+Here $\mathbf{N1}$ denotes `linearFormOfDual`.
+
+The conclusion is
+
+$$
+\mathsf{MvPolynomial} . \mathsf{eval} \thinspace w \thinspace ( \mathbf{N1} \thinspace l ) = l \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem linearFormOfDual_eval
+    {k : Type}
+    [Field k]
+    (l : Module.Dual k (Fin 3 → k))
+    (w : Fin 3 → k) :
+    MvPolynomial.eval w (linearFormOfDual l) = l w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LinesInfinite"]
+    m1["LinearForm"]
+    m2["Main"]
+    m3["Net"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[PlaneNets.LinesInfinite](LinesInfinite.lean) · [PlaneNets.LinearForm](LinearForm.lean) · [PlaneNets.Main](Main.lean) · [FibreDifference.Net](../FibreDifference/Net.lean)
 
 ## Files here
 
@@ -74,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FibreDifference | 5 | [PlaneNets/BihomogeneousPrime](BihomogeneousPrime.lean) → [FibreDifference/NetStatement](../FibreDifference/NetStatement.lean) |
 | MovingDivisor | 3 | [PlaneNets/BihomogeneousPrime](BihomogeneousPrime.lean) → [MovingDivisor/NetClosedness](../MovingDivisor/NetClosedness.lean) |
 | Nets | 1 | [PlaneNets/BihomogeneousPrime](BihomogeneousPrime.lean) → [Nets/Members](../Nets/Members.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [DualWeight](DualWeight.lean), imported by [Gene
 
 [InfinitesimalCharacter/DualWeight](DualWeight.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [DualWeight.lean](DualWeight.lean#L7) at line 7
+## Statement of `rA_add_zero_pair`
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.InverseTransposeLongWeylRules → DualWhittakerFunctionGrowth := fun _ _ _ _ _ _ h => GeneralLinearForms.Proofs₂.TransposeInverseDuality.wt_dual h
-~~~
+In this directory, [InfinitesimalCharacter.ShiftedRoots](ShiftedRoots.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Lemmas.lean](Lemmas.lean#L12) at line 12
+- $( y : \mathsf{CharacterEntry} )$
 
-~~~lean
-theorem main : St_c2 := by
-~~~
+- $( c : \mathbb{C} )$
+
+The conclusion is
+
+$$
+\mathsf{rA} \thinspace \mathbb{C} \thinspace ( y + ( 0 , c ) ) = \mathsf{rA} \thinspace \mathbb{C} \thinspace y + c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rA_add_zero_pair
+    (y : CharacterEntry)
+    (c : ℂ) :
+    rA ℂ (y + (0, c)) = rA ℂ y + c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GlobalFactorisation"]
+    m1["ShiftedRoots"]
+    m2["Main"]
+    m3["Assembly"]
+    m4["SumOfParameters"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[QuadraticInduction.GlobalFactorisation](../QuadraticInduction/GlobalFactorisation.lean) · [InfinitesimalCharacter.ShiftedRoots](ShiftedRoots.lean) · [InfinitesimalCharacter.Main](Main.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean) · [QuadraticInduction.SumOfParameters](../QuadraticInduction/SumOfParameters.lean)
 
 ## Files here
 
@@ -66,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryPlace | 7 | [InfinitesimalCharacter/DualWeight](DualWeight.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | ComplexPlaces | 1 | [InfinitesimalCharacter/Uniqueness](Uniqueness.lean) → [ComplexPlaces/NonzeroSmoothVector](../../ComplexPlaces/NonzeroSmoothVector.lean) |
 | ExactTransfers | 1 | [InfinitesimalCharacter/CapelliTwist](CapelliTwist.lean) → [ExactTransfers/TwistAtInfinity](../../ExactTransfers/TwistAtInfinity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,58 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/Ranki
 
 [LocalBaseChange/Main](Main.lean) → [RankinSelbergData/NonvanishingRightOfHalf](../../LFunctions/RankinSelbergData/NonvanishingRightOfHalf.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L45) at line 45
+## Statement of `far`
 
-~~~lean
-theorem localBaseChange_of_gammaComparison (LG : GammaComparisonOverExtensions) (hgl : Glob) (WO : WeakLiftFormalProperties) (hP : P1) (P : AutomorphicTensorProduct.Places) (hG : SupercuspidalGlobalisat…
-~~~
+In this directory, [LocalBaseChange.IteratedInduction](IteratedInduction.lean#L514) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IteratedInduction.lean](IteratedInduction.lean#L741) at line 741
+- $\lbrace \alpha : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem par_ind (L : IndexedModuleFamily E ex ε₀) (H : ArchimedeanLanglandsClassification₃ 𝕜) (U : U4 𝕜) (S : Md 𝕜 → Prop) (hS : ∀ x, S x → IsIrreducibleAdmissibleLieKModule x.2)
-~~~
+- $( s : \mathsf{Multiset} \thinspace \alpha )$
+
+- $( f : \mathbb{Z} \to \alpha )$
+
+- $( h : \mathsf{Function} . \mathsf{Injective} \thinspace f )$
+
+The conclusion is
+
+$$
+\exists N , f \thinspace N \notin s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem far
+    {α : Type}
+    (s : Multiset α)
+    (f : ℤ → α)
+    (h : Function.Injective f) :
+    ∃ N, f N ∉ s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["IteratedInduction"]
+    m2["RealStandardModules"]
+    m3["LocalNonvanishing"]
+    m4["UnitaryInduction"]
+    m5["CyclicCompletions"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalBaseChange.Statement](Statement.lean) · [LocalBaseChange.IteratedInduction](IteratedInduction.lean) · [LocalComponents.RealStandardModules](../LocalComponents/RealStandardModules.lean) · [AutomorphicComparison.LocalNonvanishing](../../Assembly/AutomorphicComparison/LocalNonvanishing.lean) · [LocalBaseChange.UnitaryInduction](UnitaryInduction.lean) · [LocalBaseChange.CyclicCompletions](CyclicCompletions.lean)
 
 ## Files here
 
@@ -67,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinConjecture | 4 | [LocalBaseChange/CharacterClauses](CharacterClauses.lean) → [SplitPlaceSupport/OrbitSum](../../../../ArtinConjecture/GaloisFields/AutomorphicForms/SplitPlaceSupport/OrbitSum.lean) |
 | ArthurClozel | 3 | [LocalBaseChange/Statement](Statement.lean) → [ArthurClozel/InfinitesimalCharacters](../ArthurClozel/InfinitesimalCharacters.lean) |
 | CMBaseChange | 3 | [LocalBaseChange/Main](Main.lean) → [CMBaseChange/UnramifiedEpsilonFactor](../CMBaseChange/UnramifiedEpsilonFactor.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

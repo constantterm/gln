@@ -16,17 +16,49 @@ One exit from this directory is [StandardBoundary](StandardBoundary.lean), impor
 
 [Primitives/StandardBoundary](StandardBoundary.lean) → [PerfectRings/AbsoluteClass](../AbsoluteClass.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [StandardBoundary.lean](StandardBoundary.lean#L163) at line 163
+## Statement of `killed_iff`
 
-~~~lean
-theorem top_eq [Nonempty J] (h : IsTop D F) (l : M ∈ locals k J P) {u : k} (u0 : u ≠ 0)
-~~~
+In this directory, [Primitives.GeneralPosition](GeneralPosition.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Uniqueness.lean](Uniqueness.lean#L122) at line 122
+- $\lbrace v : J \to E \rbrace$
 
-~~~lean
-theorem IsDbl.exact (h : IsDbl g P χ a) (o : Fin g ≃ J)
-~~~
+The conclusion is
+
+$$
+v \in \mathsf{killed} \thinspace P \thinspace y \leftrightarrow \mathsf{form} \thinspace ( \mathsf{half} \thinspace P ) \thinspace v \thinspace ( \mathsf{halves} \thinspace P \thinspace y ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem killed_iff
+    {v : J → E} :
+    v ∈ killed P y ↔ form (half P) v (halves P y) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AcyclicCarriers"]
+    m1["GeneralPosition"]
+    m2["SubspaceLattice"]
+    m3["AbsoluteClassDefs"]
+    m4["IteratedPrisms"]
+    m5["Uniqueness"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Primitives.AcyclicCarriers](AcyclicCarriers.lean) · [Primitives.GeneralPosition](GeneralPosition.lean) · [Linear.SubspaceLattice](../../../Complexes/KroneckerClass/Linear/SubspaceLattice.lean) · [PerfectRings.AbsoluteClassDefs](../AbsoluteClassDefs.lean) · [Primitives.IteratedPrisms](IteratedPrisms.lean) · [Primitives.Uniqueness](Uniqueness.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AbsoluteClass.lean | 1 | [Primitives/StandardBoundary](StandardBoundary.lean) → [PerfectRings/AbsoluteClass](../AbsoluteClass.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

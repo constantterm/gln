@@ -16,17 +16,47 @@ One exit from this directory is [AdditiveBounds](AdditiveBounds.lean), imported 
 
 [GoodSheaves/AdditiveBounds](AdditiveBounds.lean) → [TestFunctions/NearlyExactCohomology](../../GenericFibre/TestFunctions/NearlyExactCohomology.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AdditiveBounds.lean](AdditiveBounds.lean#L175) at line 175
+## Statement of `Short.add`
 
-~~~lean
-theorem Floor.copies (add : IsAdditive δ) (h : Floor δ b X) : ∀ l, Floor δ (2 ^ l * b) (copies X l)
-~~~
+In this directory, [GoodSheaves.AdditiveBounds](AdditiveBounds.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Pencil.lean](Pencil.lean#L35) at line 35
+- $( \mathsf{add} : \mathsf{IsAdditive} \thinspace \delta )$
 
-~~~lean
-theorem isPencil_sec : IsPencil (tw 𝔸 R L.deg) (sec L.x L.deg) (sec L.y L.deg) := by
-~~~
+The conclusion is
+
+$$
+\mathsf{Short} \thinspace X \thinspace Y \thinspace Z \to \delta \thinspace Y = \delta \thinspace X + \delta \thinspace Z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Short.add
+    (add : IsAdditive δ) :
+    Short X Y Z → δ Y = δ X + δ Z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["AdditiveBounds"]
+    m2["PencilLayers"]
+    m3["RoofChoice"]
+    m4["NearlyExactCohomology"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[LengthCategory.Basic](../../../Ramanujan/LengthCategory/Basic.lean) · [GoodSheaves.AdditiveBounds](AdditiveBounds.lean) · [GoodSheaves.PencilLayers](PencilLayers.lean) · [GoodSheaves.RoofChoice](RoofChoice.lean) · [TestFunctions.NearlyExactCohomology](../../GenericFibre/TestFunctions/NearlyExactCohomology.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GenericFibre | 4 | [GoodSheaves/AdditiveBounds](AdditiveBounds.lean) → [TestFunctions/NearlyExactCohomology](../../GenericFibre/TestFunctions/NearlyExactCohomology.lean) |
 | MainTheorem | 1 | [GoodSheaves/Pencil](Pencil.lean) → [Ranks/ClosureProperties](../../MainTheorem/Robustness/Ranks/ClosureProperties.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

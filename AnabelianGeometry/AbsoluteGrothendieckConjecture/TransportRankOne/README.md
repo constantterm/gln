@@ -16,17 +16,49 @@ One exit from this directory is [Cofinality/Heis](Cofinality/Heis.lean), importe
 
 [Cofinality/Heis](Cofinality/Heis.lean) → [RootsOfUnityAtCusps/InertiaGenerators](../ProfiniteSurfaceGroup/RootsOfUnityAtCusps/InertiaGenerators.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Cofinality/Heis.lean](Cofinality/Heis.lean#L62) at line 62
+## Statement of `bounded_iff_exists_hasWeightedCoeffBound`
 
-~~~lean
-theorem cofinality_lemma5 (p k : ℕ) (g : cf_H (p ^ k)) : g ^ (p ^ (3 * k)) = 1 := by
-~~~
+In this subtree, [GrowthAndVanishing.Uniqueness](GrowthAndVanishing/Uniqueness.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PartStatements.lean](PartStatements.lean#L16) at line 16
+- $\lbrace f : \mathbf{N1} \thinspace p \thinspace h \rbrace$
 
-~~~lean
-def Data {X : Ctx p} (M : Mod X) (act : OpenInertiaAction p M.h) (c : Fin (M.d + 1) → (padicRationalSpace p M.h →+ ℂ_[p]))
-~~~
+Here $\mathbf{N1}$ denotes `padicComplexPowerSeries`, $\mathbf{N2}$ denotes `hasWeightedCoeffBound`.
+
+The conclusion is
+
+$$
+\mathsf{Bd} \thinspace p \thinspace f \leftrightarrow \exists c , \mathbf{N2}_{2} \thinspace 1 \thinspace c \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bounded_iff_exists_hasWeightedCoeffBound
+    {f : padicComplexPowerSeries p h} :
+    Bd p f ↔ ∃ c, hasWeightedCoeffBound₂ 1 c f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LogarithmEstimates"]
+    m1["Uniqueness"]
+    m2["TorsionPoint<br/>Interpolation"]
+    m3["AbsoluteGrothendieckConjecture.Closed<br/>SurfaceGroups.ConstantTrace.ClosedForm"]
+    m4["CompleteCurvesLocalTheorem.Closed<br/>SurfaceGroups.ConstantTrace.ClosedForm"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[GrowthAndVanishing.LogarithmEstimates](GrowthAndVanishing/LogarithmEstimates.lean) · [GrowthAndVanishing.Uniqueness](GrowthAndVanishing/Uniqueness.lean) · [GrowthAndVanishing.TorsionPointInterpolation](GrowthAndVanishing/TorsionPointInterpolation.lean) · [ConstantTrace.ClosedForm](../ClosedSurfaceGroups/ConstantTrace/ClosedForm.lean) · [ConstantTrace.ClosedForm](../CompleteCurvesLocalTheorem/ClosedSurfaceGroups/ConstantTrace/ClosedForm.lean)
 
 ## Subdirectories
 
@@ -81,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedSurfaceGroups | 28 | [TransportRankOne/Main](Main.lean) → [ConstantTrace/Main](../ClosedSurfaceGroups/ConstantTrace/Main.lean) |
 | ClosedGroupsModuloCusps | 6 | [HeisenbergCoverOperators/SubfieldSeriesRestriction](HeisenbergCoverOperators/SubfieldSeriesRestriction.lean) → [Projectors/Main](../ClosedGroupsModuloCusps/Projectors/Main.lean) |
 | SenOperatorWeights | 6 | [FoxKernel/TorsionEvaluation](Cofinality/FoxKernel/TorsionEvaluation.lean) → [KoszulLine/TorsionTranslation](../SenOperatorWeights/KoszulLine/TorsionTranslation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Frame](Frame.lean), imported by [WildClass/Tree
 
 [Cells/Frame](Frame.lean) → [Trees/FullFrames](../../Picard/WildClass/Trees/FullFrames.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Frame.lean](Frame.lean#L87) at line 87
+## Statement of `exists_toGt_mul`
 
-~~~lean
-theorem Label.exists_frame (L : Label K Hs Γ G) {w : ℝ} (p : 0 < w) : ∃ T ∈ frames K, T.width = w :=
-~~~
+In this directory, [Cells.Points](Points.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Grids.lean](Grids.lean#L80) at line 80
+- $( u : \mathsf{Gt} )$
 
-~~~lean
-theorem Label.connected (L : Label K Hs Γ G) {ψ : Profile 𝔾} (n : ψ ≠ 0) :
-~~~
+The conclusion is
+
+$$
+\exists \delta \thinspace g , \mathsf{toGt} \thinspace \delta \cdot G . \mathsf{toGt} \thinspace g = u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_toGt_mul
+    (u : Gt) :
+    ∃ δ g, toGt δ * G.toGt g = u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Profiles"]
+    m1["Points"]
+    m2["Space"]
+    m3["Rees"]
+    m4["Defs"]
+    m5["Weight"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Cells.Profiles](Profiles.lean) · [Cells.Points](Points.lean) · [Lamination.Space](../Space.lean) · [PadicHalfSpace.Rees](../../PadicHalfSpace/Rees.lean) · [Cells.Defs](Defs.lean) · [Cells.Weight](Weight.lean)
 
 ## Files here
 
@@ -72,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Diagonals | 4 | [Cells/Frame](Frame.lean) → [Diagonals/Frame](../Diagonals/Frame.lean) |
 | Frames | 4 | [Cells/Grids](Grids.lean) → [ReaderField/Connected](../../Frames/ReaderField/Connected.lean) |
 | Picard | 4 | [Cells/Frame](Frame.lean) → [Trees/FullFrames](../../Picard/WildClass/Trees/FullFrames.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

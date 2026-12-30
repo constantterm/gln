@@ -16,17 +16,54 @@ One exit from this directory is [Assembly](Assembly.lean), imported by [LinearMe
 
 [RelativeChains/Assembly](Assembly.lean) → [Assembly/Automorphic](../../../SolubleLayers/LinearMethod/Assembly/Automorphic.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Assembly.lean](Assembly.lean#L37) at line 37
+## Statement of `short_below`
 
-~~~lean
-theorem ArtinGalois.SmallRelativeCycleSubdivision.relativeChainAssembly_holds : ArtinGalois.SmallRelativeCycleSubdivision.IndependenceOfFanRays := by
-~~~
+In this directory, [RelativeChains.TwistedComparisonShortVertices](TwistedComparisonShortVertices.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Covering.lean](Covering.lean#L13) at line 13
+- $( X : \mathsf{Setup} \thinspace K \thinspace N )$
 
-~~~lean
-theorem ArtinGalois.SmallRelativeCycleSubdivision.cover6J_holds : ArtinGalois.SmallRelativeCycleSubdivision.Cover6J := by
-~~~
+- $\lbrace B : \mathbb{R} \rbrace$
+
+- $\lbrace z : X . Z \rbrace$
+
+- $( h : X . \mathsf{Short} \thinspace B \thinspace z )$
+
+The conclusion is
+
+$$
+\exists c_{1} , c_{1} \lt B \land X . \mathsf{Short} \thinspace c_{1} \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem short_below
+    (X : Setup K N)
+    {B : ℝ}
+    {z : X.Z}
+    (h : X.Short B z) :
+    ∃ c₁, c₁ < B ∧ X.Short c₁ z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WithoutConnectedness"]
+    m1["TwistedComparison<br/>ShortVertices"]
+    m2["SmallCovering"]
+    m3["Covering"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RelativeHomology.WithoutConnectedness](../../Statements/RelativeHomology/WithoutConnectedness.lean) · [RelativeChains.TwistedComparisonShortVertices](TwistedComparisonShortVertices.lean) · [TwistedChains.SmallCovering](../TwistedChains/SmallCovering.lean) · [RelativeChains.Covering](Covering.lean)
 
 ## Files here
 
@@ -73,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [RelativeChains/Assembly](Assembly.lean) → [Assembly/Automorphic](../../../SolubleLayers/LinearMethod/Assembly/Automorphic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

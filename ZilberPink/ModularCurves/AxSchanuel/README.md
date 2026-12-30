@@ -16,17 +16,49 @@ One exit from this directory is [Statements](Statements.lean), imported by [Modu
 
 [AxSchanuel/Statements](Statements.lean) → [AxSchanuel/Statement](../../Modular/AxSchanuel/Statement.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L296) at line 296
+## Statement of `der_zero`
 
-~~~lean
-theorem setup_nonempty : Nonempty (Setup 1) := ⟨exSetup⟩
-~~~
+In this directory, [AxSchanuel.LieSubalgebra](LieSubalgebra.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GoodArcs.lean](GoodArcs.lean#L207) at line 207
+- $\lbrace \sigma : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem I1e_holds : I1e := by
-~~~
+Here $\mathbf{N1}$ denotes `ZilberPinkModularCurves`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . I . \mathsf{der} \thinspace ( 0 : \sigma \to \mathsf{Fin} \thinspace 3 \to \mathbb{Q} ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem der_zero
+    {σ : Type} :
+    ZilberPinkModularCurves.I.der (0 : σ → Fin 3 → ℚ) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["LieSubalgebra"]
+    m2["Main"]
+    m3["ArcVectorField"]
+    m4["Subalgebras"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[AxSchanuel.Statements](Statements.lean) · [AxSchanuel.LieSubalgebra](LieSubalgebra.lean) · [AxSchanuel.Main](Main.lean) · [AxSchanuel.ArcVectorField](ArcVectorField.lean) · [AxSchanuel.Subalgebras](Subalgebras.lean)
 
 ## Files here
 
@@ -73,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Modular | 3 | [AxSchanuel/Statements](Statements.lean) → [AxSchanuel/Statement](../../Modular/AxSchanuel/Statement.lean) |
 | Counting | 2 | [AxSchanuel/Statements](Statements.lean) → [Counting/Statements](../Counting/Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

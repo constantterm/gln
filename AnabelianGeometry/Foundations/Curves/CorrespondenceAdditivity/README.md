@@ -16,17 +16,63 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Implica
 
 [CorrespondenceAdditivity/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L20) at line 20
+## Statement of `gl_mono`
 
-~~~lean
-theorem correspondenceAdditivity_of_localEquations (hKa0 : KodairaSpencerStatement) (hAv0 : LocalEquationProperties) (hLeR : LocalEquationAuxiliaryC) (hRs : ResidueStatement) : SrD :=
-~~~
+In this directory, [CorrespondenceAdditivity.DivisorDescentStatement](DivisorDescentStatement.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConstantDivisorPairing.lean](ConstantDivisorPairing.lean#L12) at line 12
+- $\lbrace C : \mathsf{Cv} \thinspace K \thinspace \Omega \rbrace$
 
-~~~lean
-theorem rationalDivisorPairsToZero_of_premises (hDe : DerivationStatementTwo) (hCa : CartierOperatorStatement) (hLeR : LocalEquationAuxiliaryC) (hRs : ResidueStatement) : RationalDivisorPairsToZero := by
-~~~
+- $\lbrace L \thinspace L^{\prime} : \mathbf{N1} \thinspace K \thinspace \Omega \rbrace$
+
+- $( h : L \le L^{\prime} )$
+
+- $\lbrace X : C . \mathsf{Dv} \rbrace$
+
+- $( \mathsf{hX} : X \in \mathbf{N2} \thinspace C \thinspace L )$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`, $\mathbf{N2}$ denotes `RationallySpannedDivisors`.
+
+The conclusion is
+
+$$
+X \in \mathbf{N2} \thinspace C \thinspace L^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gl_mono
+    {C : Cv K Ω}
+    {L L' : IntermediateField K Ω}
+    (h : L ≤ L')
+    {X : C.Dv}
+    (hX : X ∈ RationallySpannedDivisors C L) :
+    X ∈ RationallySpannedDivisors C L'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["VanishingOnForms"]
+    m1["DivisorDescentStatement"]
+    m2["Difference"]
+    m3["Subgroup"]
+    m4["DivisorDescent"]
+    m5["RationalDivisor<br/>Difference"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CorrespondenceAdditivity.VanishingOnForms](VanishingOnForms.lean) · [CorrespondenceAdditivity.DivisorDescentStatement](DivisorDescentStatement.lean) · [RationalDivisors.Difference](../RationalDivisors/Difference.lean) · [RationalDivisors.Subgroup](../RationalDivisors/Subgroup.lean) · [CorrespondenceAdditivity.DivisorDescent](DivisorDescent.lean) · [DivisorSpecialization.RationalDivisorDifference](../DivisorSpecialization/RationalDivisorDifference.lean)
 
 ## Files here
 
@@ -71,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AdeleCorrespondence | 1 | [CorrespondenceAdditivity/ConstantDivisorPairing](ConstantDivisorPairing.lean) → [AdeleCorrespondence/OrthogonalImage](../AdeleCorrespondence/OrthogonalImage.lean) |
 | Assembly | 1 | [CorrespondenceAdditivity/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) |
 | DivisorSpecialization | 1 | [CorrespondenceAdditivity/DivisorDescentStatement](DivisorDescentStatement.lean) → [DivisorSpecialization/RationalDivisorDifference](../DivisorSpecialization/RationalDivisorDifference.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

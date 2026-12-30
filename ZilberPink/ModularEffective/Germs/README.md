@@ -16,17 +16,46 @@ One exit from this directory is [Rational](Rational.lean), imported by [ModularE
 
 [Germs/Rational](Rational.lean) → [Assembly/Reduction](../Assembly/Reduction.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Rational.lean](Rational.lean#L228) at line 228
+## Statement of `ModularEffective.rat_holds`
 
-~~~lean
-theorem ModularEffective.rat_holds : ModularEffective.TaylorExpansionProperty → ModularEffective.RationalStatement := by
-~~~
+In this directory, [Germs.Rational](Rational.lean#L228) gives the following theorem. Section variables and instances remain in scope.
 
-From [Germ.lean](Germ.lean#L134) at line 134
+Here $\mathbf{N1}$ denotes `ModularEffective`, $\mathbf{N2}$ denotes `TaylorExpansionProperty`, $\mathbf{N3}$ denotes `RationalStatement`.
 
-~~~lean
-theorem yv_discriminant_ne_zero_and_j_eq {z : ℂ} (hz : 0 < z.im) :
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} . \mathbf{N2} \to \mathbf{N1} . \mathbf{N3}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ModularEffective.rat_holds :
+    ModularEffective.TaylorExpansionProperty → ModularEffective.RationalStatement
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Germ"]
+    m1["Rational"]
+    m2["Taylor"]
+    m3["Defs"]
+    m4["Reduction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Germs.Germ](Germ.lean) · [Germs.Rational](Rational.lean) · [Germs.Taylor](Taylor.lean) · [ModularEffective.Defs](../Defs.lean) · [Assembly.Reduction](../Assembly/Reduction.lean)
 
 ## Files here
 
@@ -58,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [Germs/Rational](Rational.lean) → [Assembly/Reduction](../Assembly/Reduction.lean) |
 | Differential | 1 | [Germs/Germ](Germ.lean) → [Differential/RamanujanDerivatives](../Differential/RamanujanDerivatives.lean) |
 | Logarithms | 1 | [Germs/Germ](Germ.lean) → [Logarithms/Arcs](../Logarithms/Arcs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

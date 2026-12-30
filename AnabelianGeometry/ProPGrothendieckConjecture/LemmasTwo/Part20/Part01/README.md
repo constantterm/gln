@@ -16,17 +16,44 @@ One exit from this directory is [Lemmas/Part07](Lemmas/Part07.lean), imported by
 
 [Lemmas/Part07](Lemmas/Part07.lean) → [Nodes/Graph](../../../../ProPReciprocityLaw/Eigenforms/Nodes/Graph.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Lemmas/Part07.lean](Lemmas/Part07.lean#L81) at line 81
+## Statement of `mem_newForms_iff`
 
-~~~lean
-theorem j0_holds : J0 := by
-~~~
+In this subtree, [Lemmas.Part20](Lemmas/Part20.lean#L9) gives the following theorem. Section variables and instances remain in scope.
 
-From [Lemmas/Part26.lean](Lemmas/Part26.lean#L55) at line 55
+The conclusion is
 
-~~~lean
-theorem edge_group_mem_vertex_group_of_meet (s : G.Str p y) (rg : G.Rig) {i v} {h g x c : F} (x1 : x ≠ 1) (hx : h * x * h⁻¹ ∈ Cyc (G.c i)) (xv : g⁻¹ * x * g ∈ G.D v) (hc : h * c * h⁻¹ ∈ Cyc (G.c i)) : g…
-~~~
+$$
+f \in \mathsf{NewForms}_{2} \thinspace p \thinspace N \thinspace z \leftrightarrow \mathsf{IsNewForm} \thinspace N \thinspace z \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_newForms_iff :
+    f ∈ NewForms₂ p N z ↔ IsNewForm N z f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part03"]
+    m1["Part20"]
+    m2["Part30"]
+    m3["Part19"]
+    m4["Part09"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Reduction.Part03](../Reduction/Part03.lean) · [Lemmas.Part20](Lemmas/Part20.lean) · [Lemmas.Part30](Lemmas/Part30.lean) · [Lemmas.Part19](Lemmas/Part19.lean) · [Lemmas.Part09](Lemmas/Part09.lean)
 
 ## Subdirectories
 
@@ -57,5 +84,3 @@ theorem edge_group_mem_vertex_group_of_meet (s : G.Str p y) (rg : G.Rig) {i v} {
 | Part23 | 6 | [Lemmas/Part14](Lemmas/Part14.lean) → [Lemmas/Part16](../../Part23/Lemmas/Part16.lean) |
 | ProPReciprocityLaw | 3 | [Lemmas/Part07](Lemmas/Part07.lean) → [Nodes/Graph](../../../../ProPReciprocityLaw/Eigenforms/Nodes/Graph.lean) |
 | Main.lean | 1 | [Lemmas/Part11](Lemmas/Part11.lean) → [Part20/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

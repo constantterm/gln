@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [RootChain/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L117) at line 117
+## Statement of `cN_congr_of_wall_lt_iff`
 
-~~~lean
-theorem main : GeneralLinearForms.NumberFieldPlaces.St_q1 → GeneralLinearForms.SpinorGroup.AllLeviEmbeddingProperties → GeneralLinearForms.SpinorGroup.St_nn → GeneralLinearForms.SpinorGroup.St_rot → Gen…
-~~~
+In this directory, [RootChain.Congruence](Congruence.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IteratedIntegral.lean](IteratedIntegral.lean#L61) at line 61
+- $\lbrace \tau \thinspace \tau^{\prime} : \mathbb{Z} \rbrace$
 
-~~~lean
-theorem split (hmuv : LocalHaarMeasureProperties) (hnn : GeneralLinearForms.SpinorGroup.St_nn) (hcont : GeneralLinearForms.SpinorGroup.St_cont) {m : ℕ} (L : Fin (m + 1) → RadicalRoot d n)
-~~~
+- $( h : \forall \beta : \mathsf{RadicalRoot} \thinspace d \thinspace n , \mathsf{wall} \thinspace \beta \lt \tau \leftrightarrow \mathsf{wall} \thinspace \beta \lt \tau^{\prime} )$
+
+The conclusion is
+
+$$
+( \mathsf{cN} \thinspace d \thinspace \tau : \mathsf{Fin} \thinspace n \to \mathbb{N} ) = \mathsf{cN} \thinspace d \thinspace \tau^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cN_congr_of_wall_lt_iff
+    {τ τ' : ℤ}
+    (h : ∀ β : RadicalRoot d n, wall β < τ ↔ wall β < τ') :
+    (cN d τ : Fin n → ℕ) = cN d τ'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Congruence"]
+    m2["IteratedIntegral"]
+    m3["Sections"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[LocalSphericalIntegrals.Statement](../../../LocalSphericalIntegrals/Statement.lean) · [RootChain.Congruence](Congruence.lean) · [RootChain.IteratedIntegral](IteratedIntegral.lean) · [LocalSphericalIntegrals.Sections](../Sections.lean) · [RootChain.Main](Main.lean)
 
 ## Files here
 
@@ -54,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 1 | [RootChain/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

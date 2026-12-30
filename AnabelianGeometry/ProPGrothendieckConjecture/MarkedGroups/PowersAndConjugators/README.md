@@ -16,11 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [MarkedGroups/Fra
 
 [PowersAndConjugators/Main](Main.lean) → [FramesAndDerivations/Main](../FramesAndDerivations/Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L58) at line 58
+## Statement of `double_map_unique`
 
-~~~lean
-theorem doubleOfExtension_of_proTwoSections (cn : DoubleOfMapProperties) : DoubleOfExtension := by
-~~~
+In this directory, [PowersAndConjugators.Main](Main.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace k \thinspace v \thinspace v^{\prime} \thinspace \varphi \thinspace \varphi^{\prime} \rbrace$
+
+- $( h : M . \mathsf{IsDoubleOfAut} \thinspace k \thinspace v \thinspace \varphi )$
+
+- $( h^{\prime} : M . \mathsf{IsDoubleOfAut} \thinspace k \thinspace v^{\prime} \thinspace \varphi^{\prime} )$
+
+The conclusion is
+
+$$
+\varphi = \varphi^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem double_map_unique
+    {k v v' φ φ'}
+    (h : M.IsDoubleOfAut k v φ)
+    (h' : M.IsDoubleOfAut k v' φ') :
+    φ = φ'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MaximalProcyclic<br/>Subgroups"]
+    m1["PowersAnd<br/>Conjugators.Main"]
+    m2["DoubleDefs"]
+    m3["UnitAutomorphism"]
+    m4["FramesAnd<br/>Derivations.Main"]
+    m5["FiniteOrbitsDouble"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[NodalSurfaceGroups.MaximalProcyclicSubgroups](../../../AbsoluteGrothendieckConjecture/NodalSurfaceGroups/MaximalProcyclicSubgroups.lean) · [PowersAndConjugators.Main](Main.lean) · [MarkedGroups.DoubleDefs](../DoubleDefs.lean) · [SurfaceGroups.UnitAutomorphism](../../SurfaceGroupActions/RepresentationDeformations/SurfaceGroups/UnitAutomorphism.lean) · [FramesAndDerivations.Main](../FramesAndDerivations/Main.lean) · [InertiaAndFiniteOrbits.FiniteOrbitsDouble](../InertiaAndFiniteOrbits/FiniteOrbitsDouble.lean)
 
 ## Files here
 
@@ -49,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FramesAndDerivations | 1 | [PowersAndConjugators/Main](Main.lean) → [FramesAndDerivations/Main](../FramesAndDerivations/Main.lean) |
 | InertiaAndFiniteOrbits | 1 | [PowersAndConjugators/Main](Main.lean) → [InertiaAndFiniteOrbits/FiniteOrbitsDouble](../InertiaAndFiniteOrbits/FiniteOrbitsDouble.lean) |
 | InfiniteGeometricImage | 1 | [PowersAndConjugators/Main](Main.lean) → [LevelQuotients/FrattiniCriterion](../../InfiniteGeometricImage/LevelQuotients/FrattiniCriterion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

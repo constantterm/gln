@@ -16,17 +16,55 @@ One exit from this directory is [RationalCoordinates](RationalCoordinates.lean),
 
 [WeightsOfDouble/RationalCoordinates](RationalCoordinates.lean) → [InertiaAndFiniteOrbits/ClosureOfConstants](../InertiaAndFiniteOrbits/ClosureOfConstants.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RationalCoordinates.lean](RationalCoordinates.lean#L104) at line 104
+## Statement of `wd_id`
 
-~~~lean
-theorem wd_ext {p : ℕ} [Fact p.Prime] {Q D : Type} [Group Q] [TopologicalSpace Q] [Group D] [TopologicalSpace D] (r : D →* Q) (c : Continuous r) (O : Subgroup Q) (ψ : O → ℂ_[p])
-~~~
+In this directory, [WeightsOfDouble.RationalCoordinates](RationalCoordinates.lean#L64) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L97) at line 97
+- $( h : \mathsf{wdCo} \thinspace O \thinspace x \thinspace n )$
 
-~~~lean
-theorem wd_of (cn : DoubleOfMapProperties) (ht : SelfDualExtensionByTrivialPart) (ng : DoubleActsTriviallyOnLevelGraph) : WeightsOfDouble := by
-~~~
+- $\lbrace \alpha : D \to D \rbrace$
+
+- $( e : \forall i , n \thinspace ( \alpha \thinspace ( x \thinspace i ) ) = n \thinspace ( x \thinspace i ) )$
+
+The conclusion is
+
+$$
+\mathsf{wdM} \thinspace x \thinspace n \thinspace \alpha = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wd_id
+    (h : wdCo O x n)
+    {α : D → D}
+    (e : ∀ i, n (α (x i)) = n (x i)) :
+    wdM x n α = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AffineCocycle"]
+    m1["RationalCoordinates"]
+    m2["ShapiroIsomorphism"]
+    m3["TateWeights"]
+    m4["WeightsOfSubgroup"]
+    m5["ClosureOfConstants"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[WeightCriterion.AffineCocycle](../../SurfaceGroupActions/WeightCriterion/AffineCocycle.lean) · [WeightsOfDouble.RationalCoordinates](RationalCoordinates.lean) · [WeightCriterion.ShapiroIsomorphism](../../SurfaceGroupActions/WeightCriterion/ShapiroIsomorphism.lean) · [WeightCriterion.TateWeights](../../SurfaceGroupActions/WeightCriterion/TateWeights.lean) · [WeightsOfDouble.WeightsOfSubgroup](WeightsOfSubgroup.lean) · [InertiaAndFiniteOrbits.ClosureOfConstants](../InertiaAndFiniteOrbits/ClosureOfConstants.lean)
 
 ## Files here
 
@@ -56,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InertiaAndFiniteOrbits | 3 | [WeightsOfDouble/RationalCoordinates](RationalCoordinates.lean) → [InertiaAndFiniteOrbits/ClosureOfConstants](../InertiaAndFiniteOrbits/ClosureOfConstants.lean) |
 | FramesAndDerivations | 1 | [WeightsOfDouble/Main](Main.lean) → [FramesAndDerivations/Main](../FramesAndDerivations/Main.lean) |
 | GraphsOfGroups | 1 | [WeightsOfDouble/RationalCoordinates](RationalCoordinates.lean) → [GraphsOfGroups/VertexGroupNormalizer](../GraphsOfGroups/VertexGroupNormalizer.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

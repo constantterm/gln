@@ -16,17 +16,45 @@ One exit from this directory is [Consequences](Consequences.lean), imported by [
 
 [DiagonalCondition/Consequences](Consequences.lean) → [RankInduction/LocalSpaces](../../../AllFields/EveryField/RankInduction/LocalSpaces.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Consequences.lean](Consequences.lean#L45) at line 45
+## Statement of `across_univ`
 
-~~~lean
-theorem pairwise_exists_delta_sub_notMem_Ld (hV : 𝔠.Valid n) (f1 : F.F1) (v : WildPrime F) :
-~~~
+In this directory, [DiagonalCondition.Points](Points.lean#L67) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Polydisc.lean](Polydisc.lean#L341) at line 341
+- $\lbrace i \thinspace k : \mathbb{N} \rbrace$
 
-~~~lean
-theorem avoids_ne (hV : 𝔠.Valid n) (f1 : F.F1) (v : WildPrime F) {i k : Fin (n + 1)} (ne : rep 𝔠 v i ≠ rep 𝔠 v k) :
-~~~
+The conclusion is
+
+$$
+\mathsf{Across} . \mathsf{univ} \thinspace i \thinspace k \leftrightarrow i \ne k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem across_univ
+    {i k : ℕ} :
+    Across .univ i k ↔ i ≠ k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FormalGroupCharacters"]
+    m1["Points"]
+    m2["Polydisc"]
+    m3["Consequences"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[DiagonalCondition.FormalGroupCharacters](FormalGroupCharacters.lean) · [DiagonalCondition.Points](Points.lean) · [DiagonalCondition.Polydisc](Polydisc.lean) · [DiagonalCondition.Consequences](Consequences.lean)
 
 ## Files here
 
@@ -56,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllFields | 1 | [DiagonalCondition/Consequences](Consequences.lean) → [RankInduction/LocalSpaces](../../../AllFields/EveryField/RankInduction/LocalSpaces.lean) |
 | BlockDiagonalSmooth | 1 | [DiagonalCondition/Consequences](Consequences.lean) → [BlockDiagonalSmooth/Continuity](../BlockDiagonalSmooth/Continuity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

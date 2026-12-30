@@ -16,17 +16,52 @@ One exit from this directory is [StrictConstants](StrictConstants.lean), importe
 
 [Limit/StrictConstants](StrictConstants.lean) → [Duality/Uniqueness](../../RationalPoints/Duality/Uniqueness.lean) → [Covers/ExistenceOfData](../../../Results/AllFields/Covers/ExistenceOfData.lean) → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [StrictConstants.lean](StrictConstants.lean#L157) at line 157
+## Statement of `le_iff`
 
-~~~lean
-theorem EquivariantLimit.ample_strict {L : I → Lin} {L' : Lin} [∀ n, World (L n)] [World L'] (Λ : EquivariantLimit 𝒰 L c L') [Λ.Diagonal] : Λ.Strict.Ample :=
-~~~
+In this directory, [Limit.SubquotientEmbeddings](SubquotientEmbeddings.lean#L109) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L12) at line 12
+- $( x : P \thinspace X )$
 
-~~~lean
-structure Limit (𝒰 : Ultrafilter I) (L : I → Lin) (c : I → ℝ) (L' : Lin)
-~~~
+- $( y : P \thinspace Y )$
+
+The conclusion is
+
+$$
+\pi \thinspace X \le \pi \thinspace Y \leftrightarrow \mathsf{ind} \thinspace B \thinspace T \thinspace X \le \mathsf{ind} \thinspace B \thinspace T \thinspace Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_iff
+    (x : P X)
+    (y : P Y) :
+    π X ≤ π Y ↔ ind B T X ≤ ind B T Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Metric"]
+    m1["SubquotientEmbeddings"]
+    m2["Degree"]
+    m3["SubquotientRank"]
+    m4["Conditioning"]
+    m5["TensorFactor"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Classes.Metric](../Classes/Metric.lean) · [Limit.SubquotientEmbeddings](SubquotientEmbeddings.lean) · [Slopes.Degree](../Slopes/Degree.lean) · [Ultralimits.SubquotientRank](../Ultralimits/SubquotientRank.lean) · [Limit.Conditioning](Conditioning.lean) · [Completion.TensorFactor](../Categories/Completion/TensorFactor.lean)
 
 ## Files here
 
@@ -81,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RankTwo | 10 | [Limit/Main](Main.lean) → [Planes/FactorExchange](../../RankTwo/Planes/FactorExchange.lean) |
 | RationalPoints | 10 | [Limit/StrictConstants](StrictConstants.lean) → [Duality/Uniqueness](../../RationalPoints/Duality/Uniqueness.lean) |
 | CodesAndCurves | 8 | [Limit/Main](Main.lean) → [CodesAndCurves/Main](../CodesAndCurves/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

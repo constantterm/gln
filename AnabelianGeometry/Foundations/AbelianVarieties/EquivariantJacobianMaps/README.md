@@ -16,17 +16,60 @@ One exit from this directory is [ComposedMorphism](ComposedMorphism.lean), impor
 
 [EquivariantJacobianMaps/ComposedMorphism](ComposedMorphism.lean) → [EquivariantFrame/IsotypicPartNonzero](../../Curves/EquivariantFrame/IsotypicPartNonzero.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ComposedMorphism.lean](ComposedMorphism.lean#L39) at line 39
+## Statement of `divisor_push_mem_degreeZero`
 
-~~~lean
-theorem mor_jacobianPushHom_comp (hAu0 : CurveAutomorphismProperties) (hDe : DerivationStatement) {p : ℕ} (hp : p.Prime) (hU : IsUniversalDomain p k k Ω) {C C' : Cv k Ω}
-~~~
+In this directory, [EquivariantJacobianMaps.InducedAutomorphism](InducedAutomorphism.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ThetaDivisorPush.lean](ThetaDivisorPush.lean#L68) at line 68
+- $\lbrace C : \mathsf{Cv} \thinspace k \thinspace \Omega \rbrace$
 
-~~~lean
-theorem kc_comp_push (hKth : Kth) {p : ℕ} (hp : p.Prime) (hU : IsUniversalDomain p k k Ω) {C : Cv k Ω}
-~~~
+$$
+( s : B . \mathbf{N1}_{3} \thinspace \Omega \thinspace C . F )
+$$
+
+- $( D : C . \mathsf{Dv} )$
+
+- $( \mathsf{hD} : D \in B . \mathbf{N2} \thinspace \Omega \thinspace C . F )$
+
+Here $\mathbf{N1}$ denotes `ConstantPreservingAut`, $\mathbf{N2}$ denotes `DegreeZeroDivisors`.
+
+The conclusion is
+
+$$
+B . \mathsf{HDiv} . \mathsf{push} \thinspace s \thinspace D \in B . \mathbf{N2} \thinspace \Omega \thinspace C . F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem divisor_push_mem_degreeZero
+    {C : Cv k Ω}
+    (s : B.ConstantPreservingAut₃ Ω C.F)
+    (D : C.Dv)
+    (hD : D ∈ B.DegreeZeroDivisors Ω C.F) :
+    B.HDiv.push s D ∈ B.DegreeZeroDivisors Ω C.F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CurveMapReduction"]
+    m1["InducedAutomorphism"]
+    m2["PushforwardDimension"]
+    m3["MorphismUniqueness"]
+    m4["InvolutionStatement"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[EquivariantJacobianMaps.CurveMapReduction](CurveMapReduction.lean) · [EquivariantJacobianMaps.InducedAutomorphism](InducedAutomorphism.lean) · [AutomorphismAction.PushforwardDimension](../../Curves/AutomorphismAction/PushforwardDimension.lean) · [EquivariantJacobianMaps.MorphismUniqueness](MorphismUniqueness.lean) · [NoInvolution.InvolutionStatement](../../Curves/NoInvolution/InvolutionStatement.lean)
 
 ## Files here
 
@@ -68,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Curves | 13 | [EquivariantJacobianMaps/ComposedMorphism](ComposedMorphism.lean) → [EquivariantFrame/IsotypicPartNonzero](../../Curves/EquivariantFrame/IsotypicPartNonzero.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

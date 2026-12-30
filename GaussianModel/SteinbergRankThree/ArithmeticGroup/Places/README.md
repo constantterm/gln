@@ -16,17 +16,47 @@ One exit from this directory is [PadicCompletion](PadicCompletion.lean), importe
 
 [Places/PadicCompletion](PadicCompletion.lean) → [Ideles/LocalIdeles](../../Shimura/Ideles/LocalIdeles.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PadicCompletion.lean](PadicCompletion.lean#L41) at line 41
+## Statement of `val_eq_zero`
 
-~~~lean
-theorem exists_padicEquiv {p : ℕ} [P : Fact p.Prime] (e : pnorm v = p) (n : ‖(p : v.adicCompletion K)‖ = (p : ℝ)⁻¹) :
-~~~
+In this directory, [Places.CommutingPlaces](CommutingPlaces.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CubicForm.lean](CubicForm.lean#L137) at line 137
+- $\lbrace r \rbrace$
 
-~~~lean
-theorem exists_zero {f : (ι → K) → K} (h : IsCubic f) (c : Continuous f) (n : 9 < Fintype.card ι) {π : K} (p : π ≠ 0)
-~~~
+The conclusion is
+
+$$
+s . \mathsf{val} \thinspace r = 0 \leftrightarrow s . \mathsf{idem} \cdot r = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem val_eq_zero
+    {r} :
+    s.val r = 0 ↔ s.idem * r = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["CommutingPlaces"]
+    m2["Main"]
+    m3["LocalPlaces"]
+    m4["SteinbergFormLemmas"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Places.Basic](Basic.lean) · [Places.CommutingPlaces](CommutingPlaces.lean) · [Radius.Main](../../Frobenius/Radius/Main.lean) · [ArithmeticGroup.LocalPlaces](../LocalPlaces.lean) · [ArithmeticGroup.SteinbergFormLemmas](../SteinbergFormLemmas.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Automorphic | 2 | [Places/Basic](Basic.lean) → [GodementJacquet/LocalKernels](../../Automorphic/GodementJacquet/LocalKernels.lean) |
 | LocalPlaces.lean | 2 | [Places/CommutingPlaces](CommutingPlaces.lean) → [ArithmeticGroup/LocalPlaces](../LocalPlaces.lean) |
 | Approximation | 1 | [Places/Basic](Basic.lean) → [Approximation/StrongApproximation](../Approximation/StrongApproximation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

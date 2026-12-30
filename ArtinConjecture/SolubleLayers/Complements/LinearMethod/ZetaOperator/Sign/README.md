@@ -16,11 +16,44 @@ One exit from this directory is [Twist](Twist.lean), imported by [LinearMethod/F
 
 [Sign/Twist](Twist.lean) → [Families/OneForm](../../Families/OneForm.lean) → … 12 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Twist.lean](Twist.lean#L41) at line 41
+## Statement of `isBasic_twist`
 
-~~~lean
-theorem ae_twist {R : Subring ℂ_[p]} (m : ∀ g ∈ π.G, ν g ∈ R) {S : Set QPlace} (fin : (QPlace.char '' S).Finite)
-~~~
+In this directory, [Sign.Twist](Twist.lean#L27) gives the following theorem. Section variables and instances remain in scope.
+
+The conclusion is
+
+$$
+\mathsf{IsBasic} \thinspace B \thinspace W \thinspace ( \mathsf{twist} \thinspace B \thinspace \pi \thinspace \nu )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isBasic_twist :
+    IsBasic B W (twist B π ν)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AutomorphicTwists"]
+    m1["Sign.Twist"]
+    m2["TameLocalExistence"]
+    m3["SingleForm.Twist"]
+    m4["OneForm"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Families.AutomorphicTwists](../../Families/AutomorphicTwists.lean) · [Sign.Twist](Twist.lean) · [Families.TameLocalExistence](../../Families/TameLocalExistence.lean) · [SingleForm.Twist](../../../../LinearMethod/ZetaOperator/SingleForm/Twist.lean) · [Families.OneForm](../../Families/OneForm.lean)
 
 ## Files here
 
@@ -46,5 +79,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Families | 1 | [Sign/Twist](Twist.lean) → [Families/OneForm](../../Families/OneForm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

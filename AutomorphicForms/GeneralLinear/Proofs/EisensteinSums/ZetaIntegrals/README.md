@@ -16,17 +16,53 @@ One exit from this directory is [DividedDifferenceBound](DividedDifferenceBound.
 
 [ZetaIntegrals/DividedDifferenceBound](DividedDifferenceBound.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [DividedDifferenceBound.lean](DividedDifferenceBound.lean#L39) at line 39
+## Statement of `rightGammaFactor_ne_zero`
 
-~~~lean
-theorem main : RealGammaFactorsNoZerosFar := by
-~~~
+In this directory, [ZetaIntegrals.DividedDifferenceBound](DividedDifferenceBound.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GlobalZetaBound.lean](GlobalZetaBound.lean#L11) at line 11
+- $( i : \mathbb{Z} )$
 
-~~~lean
-theorem main : GeneralLinearForms.EisensteinSums.St_P1 → ArchimedeanModels.DualLaplaceIntegralsEntire → MatrixZetaIntegrals.St_mc → ReductionTheory.ReductionTheoryDef5 → AdelicAnalysis.St_bas → AdelicAn…
-~~~
+- $( w : \mathbb{C} )$
+
+- $( h : w . \mathsf{re} \lt 1 )$
+
+The conclusion is
+
+$$
+\mathsf{iR} \thinspace \mathbb{R} \thinspace ( i , w ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rightGammaFactor_ne_zero
+    (i : ℤ)
+    (w : ℂ)
+    (h : w.re < 1) :
+    iR ℝ (i, w) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GodementJacquetLevelOne"]
+    m1["DividedDifferenceBound"]
+    m2["Assembly"]
+    m3["LogarithmicBound"]
+    m4["Dihedral"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[EisensteinSums.GodementJacquetLevelOne](../../../EisensteinSums/GodementJacquetLevelOne.lean) · [ZetaIntegrals.DividedDifferenceBound](DividedDifferenceBound.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean) · [Estimates.LogarithmicBound](../Estimates/LogarithmicBound.lean) · [EigenvalueQuarter.Dihedral](../../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean)
 
 ## Files here
 
@@ -63,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 6 | [ZetaIntegrals/DividedDifferenceBound](DividedDifferenceBound.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | FunctionalEquationLevel | 2 | [ZetaIntegrals/TrivialCharacter](TrivialCharacter.lean) → [FunctionalEquationLevel/RightZetaIntegral](../../FunctionalEquationLevel/RightZetaIntegral.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

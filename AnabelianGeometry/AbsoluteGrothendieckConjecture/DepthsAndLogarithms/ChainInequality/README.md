@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [ChainInequality/Main](Main.lean) → [DepthsAndLogarithms/DepthTheorems](../DepthTheorems.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `hh_eq_one_sub_L`
 
-~~~lean
-theorem chain_inequality_holds : ChainTestVectorExists := by
-~~~
+In this directory, [ChainInequality.Main](Main.lean#L6) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ChainInduction.lean](ChainInduction.lean#L7) at line 7
+- $( N : \mathbb{N} )$
 
-~~~lean
-theorem exists_weights_along_chain (n : ℝ) (s : Finset (Finset Y)) :
-~~~
+- $( \mathsf{hn} : ( 4 : \mathbb{R} ) \le N )$
+
+The conclusion is
+
+$$
+\mathsf{hh} \thinspace N = 1 - \mathsf{quarterLogOdds} \thinspace N \thinspace 2
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hh_eq_one_sub_L
+    (N : ℕ)
+    (hn : (4 : ℝ) ≤ N) :
+    hh N = 1 - quarterLogOdds N 2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ChainInduction"]
+    m1["Main"]
+    m2["IntermediateStatements"]
+    m3["DepthTheorems"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ChainInequality.ChainInduction](ChainInduction.lean) · [ChainInequality.Main](Main.lean) · [DepthsAndLogarithms.IntermediateStatements](../IntermediateStatements.lean) · [DepthsAndLogarithms.DepthTheorems](../DepthTheorems.lean)
 
 ## Files here
 
@@ -55,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DepthTheorems.lean | 1 | [ChainInequality/Main](Main.lean) → [DepthsAndLogarithms/DepthTheorems](../DepthTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

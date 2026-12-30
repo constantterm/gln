@@ -16,17 +16,50 @@ One exit from this directory is [Assembly](Assembly.lean), imported by [Assembly
 
 [ResidueDescent/Assembly](Assembly.lean) → [Germs/ContinuousJetModels](../../Assembly/Germs/ContinuousJetModels.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Assembly.lean](Assembly.lean#L7) at line 7
+## Statement of `gal_le`
 
-~~~lean
-theorem ArtinGalois.JetResidueLattice.resAsm_holds : ArtinGalois.JetResidueLattice.ResAsm := by
-~~~
+In this directory, [ResidueDescent.UltrafilterLimit](UltrafilterLimit.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConjugateToLimit.lean](ConjugateToLimit.lean#L10) at line 10
+- $\lbrace K \thinspace L : \mathsf{Fld} \rbrace$
 
-~~~lean
-theorem ArtinGalois.JetResidueLattice.residueQ_holds : ArtinGalois.JetResidueLattice.ResidueQ := by
-~~~
+- $( h : K \le L )$
+
+The conclusion is
+
+$$
+\mathsf{Gal} \thinspace L \le \mathsf{Gal} \thinspace K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gal_le
+    {K L : Fld}
+    (h : K ≤ L) :
+    Gal L ≤ Gal K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LatticeResidue"]
+    m1["UltrafilterLimit"]
+    m2["ConjugateToLimit"]
+    m3["ContinuousJetModels"]
+    m4["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Germs.LatticeResidue](../../Statements/Germs/LatticeResidue.lean) · [ResidueDescent.UltrafilterLimit](UltrafilterLimit.lean) · [ResidueDescent.ConjugateToLimit](ConjugateToLimit.lean) · [Germs.ContinuousJetModels](../../Assembly/Germs/ContinuousJetModels.lean) · [ResidueDescent.Assembly](Assembly.lean)
 
 ## Files here
 
@@ -64,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 3 | [ResidueDescent/Assembly](Assembly.lean) → [Germs/ContinuousJetModels](../../Assembly/Germs/ContinuousJetModels.lean) |
 | JetLattices | 1 | [ResidueDescent/IntegerApproximation](IntegerApproximation.lean) → [JetLattices/ResidueScaling](../JetLattices/ResidueScaling.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

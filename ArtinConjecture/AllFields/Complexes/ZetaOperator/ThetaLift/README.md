@@ -16,17 +16,50 @@ One exit from this directory is [FaceKernel/LastColumn](FaceKernel/LastColumn.le
 
 [FaceKernel/LastColumn](FaceKernel/LastColumn.lean) → [ThetaKappaNaturality/ProductDistributions](../../../../AllFieldsProofs/Operators/ThetaKappaNaturality/ProductDistributions.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FaceKernel/LastColumn.lean](FaceKernel/LastColumn.lean#L170) at line 170
+## Statement of `pb_inv`
 
-~~~lean
-theorem integ_ker (ch : (p : R) = 0) (sm : IsLastVectorLevel X S χ O) (mem : φ ∈ schwartzOnQuotient (big n X S O).V (coef S (cong p K n) π)) (s : List I) (y m) :
-~~~
+In this directory, [ThetaLift.CorrespondenceFormula](CorrespondenceFormula.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FaceKernelTrace.lean](FaceKernelTrace.lean#L9) at line 9
+- $( w : \mathsf{Fin} \thinspace n \to \mathsf{Af} \thinspace K )$
 
-~~~lean
-theorem exists_radTr (κ : X.KroneckerData R) (h : H.Ok χ) (ch : (p : R) = 0) (sm : IsLastVectorLevel X S χ O) (b : Bool) : ∃ tr, IsRadTr b tr ∧ Htpy R (-(deg K * (n + 2) * n : ℕ))
-~~~
+- $( m )$
+
+The conclusion is
+
+$$
+\exists u , ( \mathsf{pb} \thinspace S \thinspace w \thinspace m )^{-1} = \mathsf{pb} \thinspace S \thinspace u \thinspace m^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pb_inv
+    (w : Fin n → Af K)
+    (m) :
+    ∃ u, (pb S w m)⁻¹ = pb S u m⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["CorrespondenceFormula"]
+    m2["CompactInduction"]
+    m3["ZetaLattices"]
+    m4["KernelEquivariance"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ThetaLift.Defs](Defs.lean) · [ThetaLift.CorrespondenceFormula](CorrespondenceFormula.lean) · [Basic.CompactInduction](../../OrdinaryChains/Basic/CompactInduction.lean) · [OrdinaryChains.ZetaLattices](../../OrdinaryChains/ZetaLattices.lean) · [ThetaLift.KernelEquivariance](KernelEquivariance.lean)
 
 ## Subdirectories
 
@@ -80,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ThetaLiftMain.lean | 5 | [ThetaLift/FaceKernelTrace](FaceKernelTrace.lean) → [ZetaOperator/ThetaLiftMain](../ThetaLiftMain.lean) |
 | EveryField | 2 | [RankOneTorus/Main](RankOneTorus/Main.lean) → [EisensteinClass/CharacterProduct](../../../EveryField/Compressions/Rigidity/EisensteinClass/CharacterProduct.lean) |
 | AllFieldsProofs | 1 | [FaceKernel/LastColumn](FaceKernel/LastColumn.lean) → [ThetaKappaNaturality/ProductDistributions](../../../../AllFieldsProofs/Operators/ThetaKappaNaturality/ProductDistributions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

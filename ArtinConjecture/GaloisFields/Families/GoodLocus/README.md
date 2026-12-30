@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [GoodLocus/Main](Main.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L25) at line 25
+## Statement of `levelwiseAlgebraMap_indS_eq_ind`
 
-~~~lean
-theorem goodPointFamilyImplication_holds : ArtinGalois.Fam.GoodPointFamilyImplication := by
-~~~
+In this directory, [GoodLocus.Chart](Chart.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IdempotentConstant.lean](IdempotentConstant.lean#L104) at line 104
+- $( X : \mathsf{Set} \thinspace \mathbb{N} )$
 
-~~~lean
-theorem pred_const [IsDomain A] (h62 : SimplePointLifting) (hC : C.FamilyComplexHypotheses) (hJ : Gd C πA J) {h : H} {k : ℕ}
-~~~
+Here $\mathbf{N1}$ denotes `levelwiseAlgebraMap`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace D \thinspace c \thinspace ( \mathsf{levelIndicator} \thinspace X ) = \mathsf{ind} \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem levelwiseAlgebraMap_indS_eq_ind
+    (X : Set ℕ) :
+    levelwiseAlgebraMap D c (levelIndicator X) = ind X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PaddedMatrices"]
+    m1["Chart"]
+    m2["IdempotentConstant"]
+    m3["ResidualSpanning"]
+    m4["ChartAtPoint"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[GoodLocus.PaddedMatrices](PaddedMatrices.lean) · [GoodLocus.Chart](Chart.lean) · [GoodLocus.IdempotentConstant](IdempotentConstant.lean) · [ScalarAction.ResidualSpanning](../ScalarAction/ResidualSpanning.lean) · [GenericTrace.ChartAtPoint](../GenericTrace/ChartAtPoint.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenericTrace | 2 | [GoodLocus/Chart](Chart.lean) → [GenericTrace/ChartAtPoint](../GenericTrace/ChartAtPoint.lean) |
 | ScalarAction | 2 | [GoodLocus/Chart](Chart.lean) → [ScalarAction/ResidualSpanning](../ScalarAction/ResidualSpanning.lean) |
 | ClassicalPointTrace | 1 | [GoodLocus/PaddedMatrices](PaddedMatrices.lean) → [ClassicalPointTrace/MatricesAtLevelPoints](../ClassicalPointTrace/MatricesAtLevelPoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

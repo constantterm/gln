@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/Local
 
 [CharacterTwists/Main](Main.lean) → [LocalGammaFactor/Reduction](../LocalGammaFactor/Reduction.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L123) at line 123
+## Statement of `Ld_ne_zero`
 
-~~~lean
-theorem j4a_holds : J4a := by
-~~~
+In this directory, [CharacterTwists.Part02](Part02.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ChangeOfChart.lean](ChangeOfChart.lean#L40) at line 40
+- $\lbrace d : \mathbb{N} \rbrace$
 
-~~~lean
-theorem fin_range {G : Type} [Group G] {d n : ℕ} (hd : d = 1) (hn : n ≠ 0) (ρ : G →* GL (Fin d) (PadicAlgCl l)) (h : ∀ g, ρ g ^ n = 1) : (Set.range ρ).Finite := by
-~~~
+- $( \mathsf{hd} : d \ne 0 )$
+
+- $( A : \mathsf{Multiset} \thinspace \mathsf{Om} )$
+
+Here $\mathbf{N1}$ denotes `PowerEulerPolynomial`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace d \thinspace A \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Ld_ne_zero
+    {d : ℕ}
+    (hd : d ≠ 0)
+    (A : Multiset Om) :
+    PowerEulerPolynomial d A ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Nonvanishing"]
+    m1["Part02"]
+    m2["Main"]
+    m3["InvertedRoots"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[GodementJacquet.Nonvanishing](../GodementJacquet/Nonvanishing.lean) · [CharacterTwists.Part02](Part02.lean) · [CharacterTwists.Main](Main.lean) · [LocalGammaFactor.InvertedRoots](../LocalGammaFactor/InvertedRoots.lean)
 
 ## Files here
 
@@ -59,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LocalGammaFactor | 3 | [CharacterTwists/Main](Main.lean) → [LocalGammaFactor/Reduction](../LocalGammaFactor/Reduction.lean) |
 | LocalFactorComparison | 2 | [CharacterTwists/ChangeOfChart](ChangeOfChart.lean) → [LocalFactorComparison/DeterminantHeckeCharacter](../LocalFactorComparison/DeterminantHeckeCharacter.lean) |
 | Assembly | 1 | [CharacterTwists/Main](Main.lean) → [UnramifiedCorrespondence/Conjunctions](../../Assembly/UnramifiedCorrespondence/Conjunctions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

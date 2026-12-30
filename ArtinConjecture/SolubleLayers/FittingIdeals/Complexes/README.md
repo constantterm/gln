@@ -16,17 +16,46 @@ One exit from this directory is [Axis](Axis.lean), imported by [FittingIdeals/Ba
 
 [Complexes/Axis](Axis.lean) → [BasicData/LocalRank](../BasicData/LocalRank.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Axis.lean](Axis.lean#L29) at line 29
+## Statement of `u_ne_zero`
 
-~~~lean
-theorem θ₀_single (i : Fin D.d) :
-~~~
+In this directory, [Complexes.CohenMacaulayCoefficients](CohenMacaulayCoefficients.lean#L64) gives the following theorem. Section variables and instances remain in scope.
 
-From [CohenMacaulayCoefficients.lean](CohenMacaulayCoefficients.lean#L74) at line 74
+The conclusion is
 
-~~~lean
-theorem base (K : D.Cover X 5) : ModelComparison₂.Base (algebraMap (Iwasawa X.Λ D.Γ) ℭ (algebraMap X.Λ _ X.u))
-~~~
+$$
+( X . \mathsf{reduction} \thinspace D . \Gamma ) . u \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem u_ne_zero :
+    (X.reduction D.Γ).u ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Completeness"]
+    m1["CohenMacaulay<br/>Coefficients"]
+    m2["BigCohenMacaulay"]
+    m3["BundleFamily"]
+    m4["Main"]
+    m5["Existence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CompleteLocalRings.Completeness](../../Algebra/CompleteLocalRings/Completeness.lean) · [Complexes.CohenMacaulayCoefficients](CohenMacaulayCoefficients.lean) · [CohenMacaulay.BigCohenMacaulay](../../Algebra/CohenMacaulay/BigCohenMacaulay.lean) · [CechComplexes.BundleFamily](../CechComplexes/BundleFamily.lean) · [Complexes.Main](Main.lean) · [MainRepresentation.Existence](../MainRepresentation/Existence.lean)
 
 ## Files here
 
@@ -63,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MainRepresentation | 3 | [Complexes/CohenMacaulayCoefficients](CohenMacaulayCoefficients.lean) → [MainRepresentation/Existence](../MainRepresentation/Existence.lean) |
 | GaloisFields | 2 | [Complexes/Axis](Axis.lean) → [GaloisFamilies/LimitFieldTheorems](../../../GaloisFields/Statements/GaloisFamilies/LimitFieldTheorems.lean) |
 | StrictSystems | 2 | [Complexes/Defs](Defs.lean) → [StrictSystems/ComplexPair](../StrictSystems/ComplexPair.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

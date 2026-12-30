@@ -16,17 +16,48 @@ One exit from this directory is [SupNormConvergence](SupNormConvergence.lean), i
 
 [Cocycle/SupNormConvergence](SupNormConvergence.lean) → [FormalGroupOperator/OperatorFromTilt](../OperatorFromTilt.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SupNormConvergence.lean](SupNormConvergence.lean#L73) at line 73
+## Statement of `tilt_sharp_inv`
 
-~~~lean
-theorem cocycles_tendsto_one_sup_norm : cocyclesTendToOneSupNorm := by
-~~~
+In this directory, [Cocycle.SharpReduction](SharpReduction.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Matrices.lean](Matrices.lean#L56) at line 56
+- $\lbrace x : \mathsf{Cb} \rbrace$
 
-~~~lean
-theorem untiltCocycle_mul {Cb : Type} [NontriviallyNormedField Cb] [IsUltrametricDist Cb]
-~~~
+- $( \mathsf{hx} : x \ne 0 )$
+
+The conclusion is
+
+$$
+\mathsf{TD} . \mathsf{sharp} \thinspace x^{-1} = ( \mathsf{TD} . \mathsf{sharp} \thinspace x )^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tilt_sharp_inv
+    {x : Cb}
+    (hx : x ≠ 0) :
+    TD.sharp x⁻¹ = (TD.sharp x)⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MatrixIntegrality"]
+    m1["SharpReduction"]
+    m2["Identity"]
+    m3["Frames"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Cocycle.MatrixIntegrality](MatrixIntegrality.lean) · [Cocycle.SharpReduction](SharpReduction.lean) · [Cocycle.Identity](Identity.lean) · [MagnusExpansion.Frames](../../../DepthTwo/MagnusExpansion/Frames.lean)
 
 ## Files here
 
@@ -67,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | OperatorFromContinuity.lean | 1 | [Cocycle/Hypotheses](Hypotheses.lean) → [FormalGroupOperator/OperatorFromContinuity](../OperatorFromContinuity.lean) |
 | OperatorFromTilt.lean | 1 | [Cocycle/SupNormConvergence](SupNormConvergence.lean) → [FormalGroupOperator/OperatorFromTilt](../OperatorFromTilt.lean) |
 | SingleWeightOne | 1 | [Cocycle/Matrices](Matrices.lean) → [MultiplicativeLeafOperator/TiltCocycles](../../../SingleWeightOne/MultiplicativeLeafOperator/TiltCocycles.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

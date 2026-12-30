@@ -16,17 +16,51 @@ One exit from this directory is [BaseChange](BaseChange.lean), imported by [Asse
 
 [Untwisting/BaseChange](BaseChange.lean) → [MainTheorems/OfFirstHypotheses](../../Assembly/MainTheorems/OfFirstHypotheses.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BaseChange.lean](BaseChange.lean#L101) at line 101
+## Statement of `Piece.mul_inv`
 
-~~~lean
-theorem u1c : U1c ℓ := by
-~~~
+In this directory, [Untwisting.Pigeonhole](Pigeonhole.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L40) at line 40
+- $( h : \mathsf{Piece} \thinspace H \thinspace X )$
 
-~~~lean
-theorem abelianVarieties (K : Known') : TheoremB 2 ∧ RationalSystemQuaternionicRealization ∧ NewformOccurs ∧ NewformQuaternion :=
-~~~
+- $\lbrace \sigma \rbrace$
+
+- $( k : \sigma \in H )$
+
+The conclusion is
+
+$$
+X \thinspace \sigma \cdot X \thinspace \sigma^{-1} = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Piece.mul_inv
+    (h : Piece H X)
+    {σ}
+    (k : σ ∈ H) :
+    X σ * X σ⁻¹ = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Pigeonhole"]
+    m2["WeilNumbers"]
+    m3["Untwisting"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Untwisting.Defs](Defs.lean) · [Untwisting.Pigeonhole](Pigeonhole.lean) · [Untwisting.WeilNumbers](WeilNumbers.lean) · [MainTheorems.Untwisting](../../Assembly/MainTheorems/Untwisting.lean)
 
 ## Files here
 
@@ -73,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 10 | [Untwisting/BaseChange](BaseChange.lean) → [MainTheorems/OfFirstHypotheses](../../Assembly/MainTheorems/OfFirstHypotheses.lean) |
 | HalfTwist | 1 | [Untwisting/HalfTwistStatement](HalfTwistStatement.lean) → [HalfTwist/SchemeStatements](../HalfTwist/SchemeStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

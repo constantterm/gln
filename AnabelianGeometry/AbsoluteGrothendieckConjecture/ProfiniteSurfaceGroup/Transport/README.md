@@ -16,17 +16,50 @@ One exit from this directory is [Conclusion](Conclusion.lean), imported by [Abso
 
 [Transport/Conclusion](Conclusion.lean) → [ProfiniteSurfaceGroup/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Conclusion.lean](Conclusion.lean#L10) at line 10
+## Statement of `extensionAction_mul_apply`
 
-~~~lean
-theorem tr_end (hCur : Cur_Cut) (hNu : Nu_Cut) : End_Cut p := by
-~~~
+In this directory, [Transport.CuspPlacesPreserved](CuspPlacesPreserved.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L10) at line 10
+- $( e \thinspace g : E )$
 
-~~~lean
-theorem tr_tr (hCur : Cur_Cut) (hGE : CurveSurfaceGroup.CurveGroupExists p) (hSec : CurveSurfaceGroup.Sec_Cut p) (hRho : CurveSurfaceGroup.Rho_Cut p)
-~~~
+- $( w : \mathsf{KK} )$
+
+The conclusion is
+
+$$
+\mathsf{ac} \thinspace ( e \cdot g ) \thinspace w = \mathsf{ac} \thinspace e \thinspace ( \mathsf{ac} \thinspace g \thinspace w )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem extensionAction_mul_apply
+    (e g : E)
+    (w : KK) :
+    ac (e * g) w = ac e (ac g w)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["QuotientAction"]
+    m1["CuspPlacesPreserved"]
+    m2["Chain"]
+    m3["CurveGroupQuotient"]
+    m4["ExtensionAction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Transport.QuotientAction](QuotientAction.lean) · [Transport.CuspPlacesPreserved](CuspPlacesPreserved.lean) · [TowerChain.Chain](../TowerChain/Chain.lean) · [CompactGroupGalois.CurveGroupQuotient](../CompactGroupGalois/CurveGroupQuotient.lean) · [Transport.ExtensionAction](ExtensionAction.lean)
 
 ## Files here
 
@@ -70,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 1 | [Transport/SurfaceGroupCusps](SurfaceGroupCusps.lean) → [Transport/SurfaceGroupCusps](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ProfiniteSurfaceGroup/Transport/SurfaceGroupCusps.lean) |
 | DensityOnePlaces | 1 | [Transport/TowerComparison](TowerComparison.lean) → [WeightOneForms/FormOnCurve](../../DensityOnePlaces/WeightOneForms/FormOnCurve.lean) |
 | IntermediateTheorems.lean | 1 | [Transport/Main](Main.lean) → [ProfiniteSurfaceGroup/IntermediateTheorems](../IntermediateTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

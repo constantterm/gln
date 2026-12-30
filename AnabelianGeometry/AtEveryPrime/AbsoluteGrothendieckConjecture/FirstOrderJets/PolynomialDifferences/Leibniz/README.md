@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [FirstOrderJets/P
 
 [Leibniz/Main](Main.lean) → [PolynomialDifferences/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L14) at line 14
+## Statement of `galois_stableUnderOpenSubgroup_holds_atEveryPrime`
 
-~~~lean
-theorem directional_leibniz_rule_of_atEveryPrime (hEXT : SenOperatorOnFunctionsExistsAtEveryPrime p) (hALG : SenOperatorDerivationOfFiniteFunctionsAtEveryPrime p) (hWT : WeightVectorIsEigenvectorAtEvery…
-~~~
+In a related module on the import path, [PolynomialDifferences.Main](../Main.lean#L27) gives the following theorem. Section variables and instances remain in scope.
 
-From [OperatorStability.lean](OperatorStability.lean#L19) at line 19
+Here $\mathbf{N1}$ denotes `GaloisActionStepAtEveryPrime`.
 
-~~~lean
-theorem senOperator_stable_of_leibniz_atEveryPrime (hFr : Frame p ρ V H x w) (j : ℕ) (c : (Fin R →₀ ℕ) → V →₀ ℂ_[p])
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem galois_stableUnderOpenSubgroup_holds_atEveryPrime :
+    GaloisActionStepAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>FirstOrderJets.PolynomialDifferences.Leibniz.Main"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>FirstOrderJets.PolynomialDifferences.Main"]
+    m2["OperatorStability"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>FirstOrderJets.PolynomialDifferences.Leibniz.Main"]
+    m4["Polynomial<br/>DifferenceStatements"]
+    m5["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>FirstOrderJets.PolynomialDifferences.Main"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m5 --> m1
+```
+
+[Leibniz.Main](Main.lean) · [PolynomialDifferences.Main](../Main.lean) · [Leibniz.OperatorStability](OperatorStability.lean) · [Leibniz.Main](../../../../../AbsoluteGrothendieckConjecture/FirstOrderJets/PolynomialDifferences/Leibniz/Main.lean) · [FirstOrderJets.PolynomialDifferenceStatements](../../PolynomialDifferenceStatements.lean) · [PolynomialDifferences.Main](../../../../../AbsoluteGrothendieckConjecture/FirstOrderJets/PolynomialDifferences/Main.lean)
 
 ## Files here
 
@@ -54,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Leibniz/Main](Main.lean) → [PolynomialDifferences/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

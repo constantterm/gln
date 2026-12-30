@@ -16,17 +16,45 @@ One exit from this directory is [Conclusion](Conclusion.lean), imported by [Main
 
 [Marking/Conclusion](Conclusion.lean) → [Density/Marking](../Marking.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Conclusion.lean](Conclusion.lean#L72) at line 72
+## Statement of `ofQ_mem_pPlaces_iff`
 
-~~~lean
-theorem exists_units (D : Setting p) {w : Place p} (hw : w ∈ pPlaces p) :
-~~~
+In this directory, [Marking.Levels](Levels.lean#L59) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Levels.lean](Levels.lean#L103) at line 103
+- $( v : \mathsf{QPlace} )$
 
-~~~lean
-theorem exists_tame (D : Setting p) {A : D.Cls} {S : D.K.Lev} (lev : D.IsLevel A.set S) :
-~~~
+The conclusion is
+
+$$
+\mathsf{Place} . \mathsf{ofQ} \thinspace p \thinspace v \in \mathsf{pPlaces} \thinspace p \leftrightarrow v . \mathsf{char} = p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ofQ_mem_pPlaces_iff
+    (v : QPlace) :
+    Place.ofQ p v ∈ pPlaces p ↔ v.char = p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Tame"]
+    m1["Levels"]
+    m2["Marking"]
+    m3["Dense"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Marking.Tame](Tame.lean) · [Marking.Levels](Levels.lean) · [Density.Marking](../Marking.lean) · [MainConjecture.Dense](../../Dense.lean)
 
 ## Files here
 
@@ -61,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Marking.lean | 2 | [Marking/Conclusion](Conclusion.lean) → [Density/Marking](../Marking.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

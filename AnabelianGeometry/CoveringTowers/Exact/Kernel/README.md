@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Exact/Span/Main]
 
 [Kernel/Main](Main.lean) → [Span/Main](../Span/Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `map_inv_of`
 
-~~~lean
-theorem kernelStep (h : Setting ρ Φ) : KernelStep Φ := by
-~~~
+In this directory, [Kernel.Eichler](Eichler.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Nonvanishing.lean](Nonvanishing.lean#L134) at line 134
+- $( x : T )$
 
-~~~lean
-theorem infinite_range_johnson (hg : 2 ≤ g) {c : Φ.group} (hc : c ∈ magnusKernel Φ (derived Φ.kernel 1))
-~~~
+The conclusion is
+
+$$
+\mathsf{map} \thinspace p \thinspace ( . \mathsf{inv} \thinspace T ) \thinspace ( \mathsf{of} \thinspace p \thinspace x ) = \mathsf{of} \thinspace p \thinspace x^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem map_inv_of
+    (x : T) :
+    map p (.inv T) (of p x) = of p x⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Depth"]
+    m1["Eichler"]
+    m2["Transvections"]
+    m3["Main"]
+    m4["Nonvanishing"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Kernel.Depth](Depth.lean) · [Kernel.Eichler](Eichler.lean) · [Image.Transvections](../Image/Transvections.lean) · [Pairing.Main](../Pairing/Main.lean) · [Kernel.Nonvanishing](Nonvanishing.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Span | 1 | [Kernel/Main](Main.lean) → [Span/Main](../Span/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [SteinbergRankThr
 
 [Orbits/Main](Main.lean) → [ArithmeticGroup/PairOrbits](../PairOrbits.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L52) at line 52
+## Statement of `of_mem_tube`
 
-~~~lean
-theorem NearlyCentral.mem_closure (h : NearlyCentral g) (m) : (g, m) ∈ closure (range fun δ : Γ => (toG δ * g * (toG δ)⁻¹, toSL δ)) := by
-~~~
+In this directory, [Orbits.Mixing](Mixing.lean#L96) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalGlobalCubes.lean](LocalGlobalCubes.lean#L57) at line 57
+- $\lbrace x \rbrace$
 
-~~~lean
-theorem exists_pow_of_local (p : n.Prime) {a : K} (h : ∀ᶠ v : Place K in cofinite, ∃ b : v.adicCompletion K, b ^ n = algebraMap K _ a) :
-~~~
+- $( h : x \in \mathsf{tube} \thinspace K \thinspace W )$
+
+- $( k : x . 2 \in K )$
+
+The conclusion is
+
+$$
+\exists \gamma \in \Lambda \thinspace K , \gamma \cdot x . 1 \in W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem of_mem_tube
+    {x}
+    (h : x ∈ tube K W)
+    (k : x.2 ∈ K) :
+    ∃ γ ∈ Λ K, γ * x.1 ∈ W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HorosphericalGroup"]
+    m1["Mixing"]
+    m2["StrongApproximation"]
+    m3["HoweMoore"]
+    m4["ClosedDoubleCosets"]
+    m5["SparseDoubleCosets"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Orbits.HorosphericalGroup](HorosphericalGroup.lean) · [Orbits.Mixing](Mixing.lean) · [ArithmeticGroup.StrongApproximation](../StrongApproximation.lean) · [ArithmeticGroup.HoweMoore](../HoweMoore.lean) · [Orbits.ClosedDoubleCosets](ClosedDoubleCosets.lean) · [Orbits.SparseDoubleCosets](SparseDoubleCosets.lean)
 
 ## Files here
 
@@ -61,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SteinbergForms | 2 | [Orbits/LocalGlobalCubes](LocalGlobalCubes.lean) → [GrunwaldWang/Global](../../../SteinbergForms/ArithmeticGroups/GrunwaldWang/Global.lean) |
 | PairOrbits.lean | 1 | [Orbits/Main](Main.lean) → [ArithmeticGroup/PairOrbits](../PairOrbits.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

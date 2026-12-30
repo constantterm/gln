@@ -16,17 +16,53 @@ One exit from this directory is [ExponentialIndependence/FactorialNorms](Exponen
 
 [ExponentialIndependence/FactorialNorms](ExponentialIndependence/FactorialNorms.lean) → [TwistedRankOneModule/GaussNorms](../../HodgeTateRankTwoLattice/TwistedRankOneModule/GaussNorms.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ExponentialIndependence/FactorialNorms.lean](ExponentialIndependence/FactorialNorms.lean#L127) at line 127
+## Statement of `exists_lt_and_forall_lt_finset`
 
-~~~lean
-theorem exists_last_max_of_tendsto_zero (u : ℕ → ℝ) (h0 : ∀ j, 0 ≤ u j) (ht : Filter.Tendsto u Filter.atTop (nhds 0))
-~~~
+In this subtree, [ClassSums.Uniqueness](ClassSums/Uniqueness.lean#L65) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExponentialIndependence/RadiusOfConvergence.lean](ExponentialIndependence/RadiusOfConvergence.lean#L75) at line 75
+- $( D : \mathsf{Finset} \thinspace \mathbb{R} )$
 
-~~~lean
-theorem eq_zero_of_restricted_exp_mul {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CharZero K] {p : ℕ}
-~~~
+- $\lbrace \mu : \mathbb{R} \rbrace$
+
+- $( h : \forall d \in D , \mu \lt d )$
+
+The conclusion is
+
+$$
+\exists t : \mathbb{R} , \mu \lt t \land \forall d \in D , t \lt d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_lt_and_forall_lt_finset
+    (D : Finset ℝ)
+    {μ : ℝ}
+    (h : ∀ d ∈ D, μ < d) :
+    ∃ t : ℝ, μ < t ∧ ∀ d ∈ D, t < d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PolynomialDensity"]
+    m1["Uniqueness"]
+    m2["VectorIndependence"]
+    m3["SectionIndependence"]
+    m4["GaussNormBounds"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[RungeTheorem.PolynomialDensity](../../PadicPeriodAnalysis/RungeTheorem/PolynomialDensity.lean) · [ClassSums.Uniqueness](ClassSums/Uniqueness.lean) · [ClassSums.VectorIndependence](ClassSums/VectorIndependence.lean) · [ClassSums.SectionIndependence](ClassSums/SectionIndependence.lean) · [ApproximateIndicators.GaussNormBounds](../../DiscClasses/ApproximateIndicators/GaussNormBounds.lean)
 
 ## Subdirectories
 
@@ -66,5 +102,3 @@ theorem eq_zero_of_restricted_exp_mul {K : Type*} [NontriviallyNormedField K] [I
 | MultiplicativeFormalGroupLeaf | 2 | [ClassProjectors/DirectImageSplitting](ClassProjectors/DirectImageSplitting.lean) → [LeafTheorem/ClassDecompositionTower](../../MultiplicativeFormalGroupLeaf/LeafTheorem/ClassDecompositionTower.lean) |
 | LeafConnection | 1 | [ExponentialIndependence/FactorialNorms](ExponentialIndependence/FactorialNorms.lean) → [ClosedDisc/ExponentialIndependence](../../LeafConnection/ClosedDisc/ExponentialIndependence.lean) |
 | SenModuleBundle | 1 | [Injectivity/TateDivision](Injectivity/TateDivision.lean) → [TaylorExpansion/TorsionPointDivisibility](../../SenModuleBundle/TaylorExpansion/TorsionPointDivisibility.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Hamming](Hamming.lean), imported by [Tower/Ball
 
 [Divisor/Hamming](Hamming.lean) → [Balls/HammingSubspaces](../../../HybridCorrelationCriterion/Tower/Balls/HammingSubspaces.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Hamming.lean](Hamming.lean#L161) at line 161
+## Statement of `weight_map`
 
-~~~lean
-theorem Over.covers_hamming [Complete Ω] (x : X.Over k F) (r : k.Rich) (p : 0 < X.share) (p' : 0 < (X.hamming q s).share) :
-~~~
+In this directory, [Divisor.Main](Main.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L91) at line 91
+- $( f : K . \mathsf{Hom} \thinspace K^{\prime} )$
 
-~~~lean
-theorem exists_dot_le (O : Origin K) (s) : ∃ (C : ℕ) (α : K.S.SystemClass₂), ∀ B, O.Proper B → B.members = s →
-~~~
+The conclusion is
+
+$$
+( O . \mathsf{map} \thinspace f ) . \mathsf{weight} \thinspace B = O . \mathsf{weight} \thinspace B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem weight_map
+    (f : K.Hom K') :
+    (O.map f).weight B = O.weight B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HammingSections"]
+    m1["Main"]
+    m2["Centre"]
+    m3["ExactPoints"]
+    m4["Curves"]
+    m5["ErrorRules"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Divisor.HammingSections](HammingSections.lean) · [Divisor.Main](Main.lean) · [Balls.Centre](../Centre.lean) · [Divisor.ExactPoints](ExactPoints.lean) · [Generic.Curves](../Generic/Curves.lean) · [Balls.ErrorRules](../ErrorRules.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ErrorRules.lean | 1 | [Divisor/Main](Main.lean) → [Balls/ErrorRules](../ErrorRules.lean) |
 | Gauss | 1 | [Divisor/ExactPoints](ExactPoints.lean) → [Gauss/NefClasses](../Gauss/NefClasses.lean) |
 | Generic | 1 | [Divisor/Main](Main.lean) → [Generic/Curves](../Generic/Curves.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

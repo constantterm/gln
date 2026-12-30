@@ -16,17 +16,49 @@ One exit from this directory is [AbsoluteGaloisGroup](AbsoluteGaloisGroup.lean),
 
 [ProLReconstruction/AbsoluteGaloisGroup](AbsoluteGaloisGroup.lean) → [KummerReduction/Statements](../../Assembly/KummerReduction/Statements.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AbsoluteGaloisGroup.lean](AbsoluteGaloisGroup.lean#L49) at line 49
+## Statement of `mem_cSub`
 
-~~~lean
-structure Datum (K : Type) [Field K] where
-~~~
+In a related module on the import path, [ConstantField.FrobeniusFixedSubfield](../../Curves/ConstantField/FrobeniusFixedSubfield.lean#L83) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CharTwo.lean](CharTwo.lean#L7) at line 7
+- $( x : \mathsf{Om} )$
 
-~~~lean
-def constSet (ka Om : Type) [Finite ka] [Field Om] : Set Om :=
-~~~
+The conclusion is
+
+$$
+x \in \mathsf{cSub} \thinspace \mathsf{ka} \thinspace \mathsf{Om} \leftrightarrow x \in \mathsf{constSet} \thinspace \mathsf{ka} \thinspace \mathsf{Om}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_cSub
+    (x : Om) :
+    x ∈ cSub ka Om ↔ x ∈ constSet ka Om
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CharTwo"]
+    m1["FrobeniusFixedSubfield"]
+    m2["FunctionFieldStatement"]
+    m3["AbsoluteGaloisGroup"]
+    m4["HyperbolicCurves"]
+    m5["OddCharacteristic"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[ProLReconstruction.CharTwo](CharTwo.lean) · [ConstantField.FrobeniusFixedSubfield](../../Curves/ConstantField/FrobeniusFixedSubfield.lean) · [MainTheorem.FunctionFieldStatement](../../FinitenessOfRationalPoints/MainTheorem/FunctionFieldStatement.lean) · [ProLReconstruction.AbsoluteGaloisGroup](AbsoluteGaloisGroup.lean) · [ProLReconstruction.HyperbolicCurves](HyperbolicCurves.lean) · [ProLReconstruction.OddCharacteristic](OddCharacteristic.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FundamentalGroups | 18 | [ProLReconstruction/AbsoluteGaloisGroup](AbsoluteGaloisGroup.lean) → [CyclicCoverFiniteness/Statement](../../FundamentalGroups/CyclicCoverFiniteness/Statement.lean) |
 | Valuations | 13 | [ProLReconstruction/AbsoluteGaloisGroup](AbsoluteGaloisGroup.lean) → [FrobeniusExistence/AlgebraicClosure](../../Valuations/FrobeniusExistence/AlgebraicClosure.lean) |
 | Curves | 11 | [ProLReconstruction/AbsoluteGaloisGroup](AbsoluteGaloisGroup.lean) → [ConverseTheorem/SUnits](../../Curves/ConverseTheorem/SUnits.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

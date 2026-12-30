@@ -4,6 +4,27 @@ This project connects questions about Galois representations, automorphic forms,
 
 **Start with the claim you want to understand.** [Challenge.lean](Challenge.lean) gives the target environment. [Results/All.lean](Results/All.lean) imports the proposed solution. [comparator.json](comparator.json) specifies what to compare. These three files play different roles. The maps below describe the supplied source. They do not certify a resolution of the named conjectures.
 
+## How the solution is assembled
+
+Each arrow points from a direct import to the module that imports it. [Results/All.lean](Results/All.lean) is the entry point for the solution environment.
+
+```mermaid
+flowchart LR
+    m0["Results.Main"]
+    m1["Results.All"]
+    m2["Results.Definitions"]
+    m3["Results.Beyond"]
+    m4["Results.Clauses.Defs.Statement"]
+    m5["Results.Clauses.Defs.Shtuka"]
+    m6["Results.Clauses.Defs.Lefschetz"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m4 --> m1
+    m5 --> m1
+    m6 --> m1
+```
+
 ## Pick a route
 
 | Starting question | Read first | Follow next |
@@ -29,9 +50,39 @@ For example, [the standard and pair bundle](Results/Main.lean#L132) starts with 
 
 In [Compatibility.Interface](Reciprocity/LocalLanglands/Compatibility/Interface.lean#L65), `Unr` compares traces to sums of powers of a multiset at a place. `Attached` requires unitarity, a representation condition and agreement outside finitely many places. [Laws](Reciprocity/LocalLanglands/Compatibility/Interface.lean#L75) collects further requirements. The quantifier in [IsLanglands](Reciprocity/LocalLanglands/Compatibility/Interface.lean#L89) then ranges over fields and embeddings. Passing from almost every place to every place, or from matching observations to an identification of the objects, requires additional clauses.
 
+#### What does the trace see?
+
+Write $L = D.\mathrm{loc}(p,x,\sigma,c)$. For a place $v$ and a multiset $a$ of complex parameters, the [unramified condition](Reciprocity/LocalLanglands/Compatibility/Interface.lean#L65) asks for the following implication for every choice of $p,x,\sigma,c$ and $m\in\mathbb N$.
+
+$$
+D.\mathrm{Weil}(\varepsilon,v,p,x,\sigma,-m)
+\quad\Longrightarrow\quad
+\mathrm{tr}(\rho(L))=\sum_{\alpha\in a}\alpha^m.
+$$
+
+Multiplicity matters. For $a$ consisting of two copies of $u$ and one of $v'$, the sum is $2u^m+(v')^m$. The case $m=0$ counts parameters. In `Attached`, after unitarity and the representation conditions, the choice of $a$ may depend on the place. It must work for all the tests there, outside a finite set of places.
+
 ### 2. From a zero statement back to a model
 
-The following is a short path through explicit proof expressions. There are additional obligations in the instances Lean supplies implicitly.
+Here the arrows follow proof expressions. Each label identifies a declaration or a projection. The first step also requires the `CodesGiveWeil` instance.
+
+```mermaid
+flowchart TD
+    A["Theta.weilBound"] --> B["Join.weilBound"]
+    B --> C["Specialize to the rationals"]
+    C --> D["Project the zeta component"]
+    D --> E["GaussianFoundations.Main.riemann"]
+    E --> F["Final conjunct in Results.Main"]
+```
+
+For orientation, in the open critical strip the familiar zero statement reads
+
+$$
+0 \lt \Re(s) \lt 1 \quad\land\quad \zeta(s)=0
+\quad\Longrightarrow\quad \Re(s)=\tfrac12.
+$$
+
+The final projection below uses Mathlib's full `RiemannHypothesis` predicate. The strip formula shows its consequence for those zeros.
 
 1. The final component of [the proof in Main](Results/Main.lean#L137) uses `GaussianFoundations.Main.riemann`.
 2. [That declaration](GaussianModel/Foundations/RiemannHypothesisAndCodes.lean#L9) takes the zeta component of `Join.weilBound` at the rationals.
@@ -41,15 +92,49 @@ The following is a short path through explicit proof expressions. There are addi
 
 The [grand L-function assembly](Results/Clauses/LFunctions/GrandRiemannHypothesis/Main.lean#L12) follows another route through Euler products, order, poles, pair and lift results. The name of the surrounding bundle hides this division of labor.
 
+#### What must a code control?
+
+In [Code.congruent](GaussianModel/Foundations/Defs/Code.lean#L30), write $c_p$ for the prime class, $D_p$ for its divisor and $d_D$ for `distAt`. Given $\varepsilon\gt 0$, one must choose $h\gt 0$ so that for all but finitely many primes $p$ and **every** $z$, the following bound holds.
+
+$$
+d_{h\thinspace \mathrm{exp}(z)\thinspace \mathrm{pos}(c_p)D_p}
+\bigl(A(zc_p),A(z)\bigr)\le\varepsilon.
+$$
+
+The exceptional set may depend on the tolerance and the chosen scale. Allowing a different exceptional set at every $z$ would weaken the requirement. The same family $A$ must be nonconstant, uniformly continuous and satisfy a height bound $\mathrm{ht}(A(z))\le C\mathrm{exp}(z)$ with one constant $C$.
+
 ### 3. From circuit assignments to a geometric count
 
 [HasCode](ForMathlib/Circuit/Code.lean#L64) asks for injectivity and a separate realization law for compatible pairs of bits. The latter can fail for a perfectly injective code. For example every bit pair occurs in the three-bit even-parity code, yet the triple 111 is excluded.
 
 [WitnessCounting](ForMathlib/Circuit/WitnessCounting.lean#L11) retains input holders and gate observations. It reconstructs a common input and uses induction over computations to identify all observed values. The [counting result](ForMathlib/Circuit/WitnessCounting.lean#L34) controls the number of auxiliary variables. In [NodeSurface](GaussianModel/AbcAndZeta/NonTreeFunctional/Diagonalization/NodeSurface.lean#L180), look for the consecutive uses of `exists_solutionCount_eq` and `exists_isPlanarCount_solutionCount`. The common quantity is the solution count. This is a concrete way for a circuit construction to participate in a geometric argument.
 
+#### Can pairwise witnesses be joined?
+
+For the [encoding](ForMathlib/Circuit/Code.lean#L64) $c\colon A\to\mathrm{Bool}^{I}$, a candidate string $u$ passes every pair test precisely when the premise below holds. The realization field requires the implication for every $u$.
+
+$$
+\left(\forall i,j\in I,\quad \exists a\in A,\quad (u_i,u_j)=(c(a)_i,c(a)_j)\right)
+\Longrightarrow \exists b\in A,\quad c(b)=u.
+$$
+
+For the even-parity example, $110$, $101$ and $011$ supply the three witnesses for $u=111$. None works for all coordinates. This is why a counting proof must establish a common assignment before it identifies the two solution sets.
+
 ### 4. From counting rearrangements to a growth estimate
 
 [MethodOfTypes](ForMathlib/Entropy/MethodOfTypes.lean#L23) bounds the number of values of a statistic invariant under permuting a word. The letter counts determine the permutation class. For an alphabet of size d, words of length n have at most (n + 1)^d count profiles. [Layout.Size](GaussianModel/AbcAndZeta/Model/Gaussian/Layout/Size.lean#L45) uses the bound in `size_le_of_types`. The gain requires a uniform estimate within each fiber. A statistic that remembers order needs a different argument.
+
+#### How much information survives a permutation?
+
+For a finite alphabet $\Omega$ and a word $w$ of length $n$, let $N_a(w)$ count the occurrences of $a$. Equal counts let us match the positions of each letter by a bijection. Combining these bijections gives one permutation of all positions. Consequently [a permutation-invariant statistic](ForMathlib/Entropy/MethodOfTypes.lean#L23) satisfies
+
+$$
+\bigl(\forall w,\sigma,\quad \tau(w\circ\sigma)=\tau(w)\bigr)
+\quad\Longrightarrow\quad
+|\mathrm{im}(\tau)|\le (n+1)^{|\Omega|}.
+$$
+
+Each count lies between zero and $n$. Their sum is $n$, so counting the full box deliberately overestimates the number of possible profiles.
 
 ## Directory map
 
@@ -77,7 +162,7 @@ Each directory has a guide to its immediate children, local files, example decla
 
 * A reading path follows **imported module → importer** toward `Results.All`. Paths were chosen by a breadth-first walk from that root. Ellipses skip intermediate modules. To see the immediate use, open the next source and inspect the import and declaration body.
 * Import order is acyclic at file level. Grouping files into whole branches can hide this. For example, files in Reciprocity import files in Functoriality and other files in Functoriality import files in Reciprocity. Treat the individual module as the dependency unit.
-* Local file tables give selected heading lines and one prerequisite per file when available. A dash means the heading scan found no example for that column. Several files supply instances, syntax or re-exports. Source excerpts can be incomplete and may depend on surrounding variables, a namespace or private declarations.
+* Local file tables give selected heading lines and one prerequisite per file when available. A dash means the heading scan found no example for that column. Several files supply instances, syntax or re-exports. Each directory shows a selected declaration in mathematical notation alongside its Lean signature. These are generated readings of source headers. Section variables, open namespaces and instances still come from the linked file. Braces mark implicit arguments, brackets mark instances and a thin space denotes application. Expand the signature to check local notation.
 * The boundary tables group crossing imports by the first named path component reached outside the directory. They omit external packages. An import shows availability. Establish actual use from proof terms, including implicit arguments.
 
 ## Snapshot and verification

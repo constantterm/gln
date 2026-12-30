@@ -16,17 +16,51 @@ One exit from this directory is [Twist](Twist.lean), imported by [Heights/LimitS
 
 [TwistBlocks/Twist](Twist.lean) → [LimitSpace/LowerBound](../LimitSpace/LowerBound.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Twist.lean](Twist.lean#L75) at line 75
+## Statement of `exists_count`
 
-~~~lean
-theorem exists_twist (W : LimitHeightInequalities R a b c) (d : LimitHeightInequalities.Datum R) {N : ℕ → ℕ} (hN : R.Exp (cst N))
-~~~
+In this directory, [TwistBlocks.Blocks](Blocks.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Blocks.lean](Blocks.lean#L74) at line 74
+- $\lbrace t \thinspace v : \mathbb{R} \rbrace$
 
-~~~lean
-theorem exists_point (W : LimData R) {𝔖 : Set (ℕ → ℝ)} {Ps : ℕ → Finset ℕ} (hwin : ∀ i, Ps i ⊆ R.win i)
-~~~
+- $( \mathsf{ht} : 0 \lt t )$
+
+- $( \mathsf{hv} : 0 \lt v )$
+
+The conclusion is
+
+$$
+\exists B : \mathbb{N} , B \cdot v \lt t \land t \le B \cdot v + v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_count
+    {t v : ℝ}
+    (ht : 0 < t)
+    (hv : 0 < v) :
+    ∃ B : ℕ, B * v < t ∧ t ≤ B * v + v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CongruentVariables"]
+    m1["Blocks"]
+    m2["Sizes"]
+    m3["Twist"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LimitSpace.CongruentVariables](../LimitSpace/CongruentVariables.lean) · [TwistBlocks.Blocks](Blocks.lean) · [Variables.Sizes](../Variables/Sizes.lean) · [TwistBlocks.Twist](Twist.lean)
 
 ## Files here
 
@@ -54,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LimitSpace | 1 | [TwistBlocks/Twist](Twist.lean) → [LimitSpace/LowerBound](../LimitSpace/LowerBound.lean) |
 | WittJets | 1 | [TwistBlocks/Twist](Twist.lean) → [OrderTwist/Places](../../WittJets/LiouvillePoints/OrderTwist/Places.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

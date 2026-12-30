@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [ColumnFourierInversion/Main](Main.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L76) at line 76
+## Statement of `det_cMat`
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.xFour_holds : ArtinGalois.EllipticWhittakerLocal.XFour := ArtinGaloisProofs.a5x_four.four
-~~~
+In this directory, [ColumnFourierInversion.Splitting](Splitting.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeightFourierTransform.lean](WeightFourierTransform.lean#L17) at line 17
+- $\lbrace a \thinspace r : \mathbb{N} \rbrace$
 
-~~~lean
-theorem point {a b r : ℕ} (h : a + b = r) (ha : 0 < a) {c0 : ℤ} (hC : Cond (v := Q.w) Q.D.ψ c0)
-~~~
+- $( c : \mathsf{Fin} \thinspace a \to Q . x . K )$
+
+The conclusion is
+
+$$
+( \mathsf{cMat} \thinspace Q \thinspace r \thinspace c ) . \mathsf{det} = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem det_cMat
+    {a r : ℕ}
+    (c : Fin a → Q.x.K) :
+    (cMat Q r c).det = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SelfDualMeasure"]
+    m1["Splitting"]
+    m2["ChangeOfVariables"]
+    m3["SchwartzBruhatWeight"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ColumnFourierInversion.SelfDualMeasure](SelfDualMeasure.lean) · [ColumnFourierInversion.Splitting](Splitting.lean) · [ColumnFourierInversion.ChangeOfVariables](ChangeOfVariables.lean) · [ColumnFourierInversion.SchwartzBruhatWeight](SchwartzBruhatWeight.lean)
 
 ## Files here
 
@@ -58,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [ColumnFourierInversion/Main](Main.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

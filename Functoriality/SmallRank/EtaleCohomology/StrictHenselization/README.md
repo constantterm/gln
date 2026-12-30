@@ -16,17 +16,43 @@ One exit from this directory is [Cohomology](Cohomology.lean), imported by [Etal
 
 [StrictHenselization/Cohomology](Cohomology.lean) → [Lefschetz/TraceFormula](../Lefschetz/TraceFormula.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Cohomology.lean](Cohomology.lean#L280) at line 280
+## Statement of `isUnit_iff`
 
-~~~lean
-theorem acycMap_sh (A : Type) [CommRing A] [SH A] {Ω : Type} [Field Ω] [IsSepClosed Ω]
-~~~
+In this directory, [StrictHenselization.EtaleNeighbourhoods](EtaleNeighbourhoods.lean#L151) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PointsOfSites.lean](PointsOfSites.lean#L148) at line 148
+- $( x : A \thinspace R \thinspace \Omega )$
 
-~~~lean
-theorem bijective_globalSections_closedResiduePoint {A : Type} [CommRing A] [SH A] (F : Sh Λ (Sp A)) :
-~~~
+The conclusion is
+
+$$
+\mathsf{IsUnit} \thinspace x \leftrightarrow \mathsf{r0} \thinspace R \thinspace \Omega \thinspace x \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isUnit_iff
+    (x : A R Ω) :
+    IsUnit x ↔ r0 R Ω x ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EtaleNeighbourhoods"]
+    m1["Cohomology"]
+    m2["TraceFormula"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[StrictHenselization.EtaleNeighbourhoods](EtaleNeighbourhoods.lean) · [StrictHenselization.Cohomology](Cohomology.lean) · [Lefschetz.TraceFormula](../Lefschetz/TraceFormula.lean)
 
 ## Files here
 
@@ -62,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BlowupTowers | 2 | [StrictHenselization/ProetalePresentation](ProetalePresentation.lean) → [BlowupTowers/CountingDivisibility](../BlowupTowers/CountingDivisibility.lean) |
 | ArtinVanishing | 1 | [StrictHenselization/Cohomology](Cohomology.lean) → [ArtinVanishing/Stalks](../ArtinVanishing/Stalks.lean) |
 | CompactHausdorffSpaces | 1 | [StrictHenselization/Cohomology](Cohomology.lean) → [CompactHausdorffSpaces/GermSpectrum](../CompactHausdorffSpaces/GermSpectrum.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

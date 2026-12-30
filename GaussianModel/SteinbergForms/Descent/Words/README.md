@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Descent/Classes/
 
 [Words/Main](Main.lean) → [Classes/WildGenericLimit](../Classes/WildGenericLimit.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L179) at line 179
+## Statement of `mem_total`
 
-~~~lean
-theorem _root_.SteinbergForms.Cyc.FlatRankLe.wild [S.Smooth] (h : FlatRankLe j e r) (t : F.Tame) (n : Integrable e) {i : SitedFieldEmbedding K K'} (l : Descent.Langton i) :
-~~~
+In this directory, [Words.WordComplex](WordComplex.lean#L115) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UniformFlatLimits.lean](UniformFlatLimits.lean#L19) at line 19
+- $\lbrace A \rbrace$
 
-~~~lean
-theorem exists_cross {e r} {Flat : S.Ground → Prop} (std : π.Standard) (dim : π.d = 2 * G.m) (le : k.GroundFieldLe F) {Y : Bool → β → Sheaf Ω G P Unit} {U O : Bool → Set Site}
-~~~
+The conclusion is
+
+$$
+x \in \mathsf{total} \thinspace A \leftrightarrow \forall w , \mathsf{fill} \thinspace x \thinspace w \in \mathsf{els} \thinspace ( A \thinspace w )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_total
+    {A} :
+    x ∈ total A ↔ ∀ w, fill x w ∈ els (A w)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InjectiveWords"]
+    m1["WordComplex"]
+    m2["UniformBounds"]
+    m3["RegularModules"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Words.InjectiveWords](InjectiveWords.lean) · [Words.WordComplex](WordComplex.lean) · [Words.UniformBounds](UniformBounds.lean) · [Words.RegularModules](RegularModules.lean)
 
 ## Files here
 
@@ -94,5 +122,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Classes | 1 | [Words/Main](Main.lean) → [Classes/WildGenericLimit](../Classes/WildGenericLimit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

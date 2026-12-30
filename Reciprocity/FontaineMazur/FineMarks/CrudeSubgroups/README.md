@@ -16,17 +16,49 @@ One exit from this directory is [Existence](Existence.lean), imported by [Algebr
 
 [CrudeSubgroups/Existence](Existence.lean) → [Boxes/ExceptionalPrimes](../../DeRham/Algebraic/Boxes/ExceptionalPrimes.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L37) at line 37
+## Statement of `Ruler.exists_elements`
 
-~~~lean
-theorem exists_elements_littleO (U : Ultrafilter I) (t : I → ℝ) (h k) :
-~~~
+In this directory, [CrudeSubgroups.Existence](Existence.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Group.lean](Group.lean#L124) at line 124
+- $( r : S . \mathsf{Ruler} )$
 
-~~~lean
-theorem group_subgroupPointNoise_ker [S.Moderate C] (f : ∀ i, A i →+ C i) :
-~~~
+The conclusion is
+
+$$
+\exists E : \mathsf{Elements} \thinspace S \thinspace \beta , E . \mathsf{toRuler} = r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Ruler.exists_elements
+    (r : S.Ruler) :
+    ∃ E : Elements S β, E.toRuler = r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Existence"]
+    m2["ImagesOfDomains"]
+    m3["ExceptionalPrimes"]
+    m4["Hypotheses"]
+    m5["RelativeDimension"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[CrudeSubgroups.Defs](Defs.lean) · [CrudeSubgroups.Existence](Existence.lean) · [CrudeSubgroups.ImagesOfDomains](ImagesOfDomains.lean) · [Boxes.ExceptionalPrimes](../../DeRham/Algebraic/Boxes/ExceptionalPrimes.lean) · [Transport.Hypotheses](../../Local/Transport/Hypotheses.lean) · [Boxes.RelativeDimension](../../DeRham/Algebraic/Boxes/RelativeDimension.lean)
 
 ## Files here
 
@@ -68,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Trace | 4 | [CrudeSubgroups/Existence](Existence.lean) → [Trace/SeedComplexAction](../Trace/SeedComplexAction.lean) |
 | ApproximateSubgroup | 3 | [CrudeSubgroups/Group](Group.lean) → [ApproximateSubgroup/SharpApproximateSubgroup](../ApproximateSubgroup/SharpApproximateSubgroup.lean) |
 | DeRham | 3 | [CrudeSubgroups/Existence](Existence.lean) → [Boxes/ExceptionalPrimes](../../DeRham/Algebraic/Boxes/ExceptionalPrimes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

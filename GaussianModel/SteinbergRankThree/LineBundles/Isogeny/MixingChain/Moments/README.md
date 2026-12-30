@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Isogeny/MixingCh
 
 [Moments/Main](Main.lean) → [MixingChain/FiltrationWindows](../FiltrationWindows.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L72) at line 72
+## Statement of `mem_summand`
 
-~~~lean
-theorem exists_moments : ∃ C, ∀ κ > (0 : ℝ), ∀ ε > (0 : ℝ), ∃ R : ℝ, ∀ {b Λ : ℕ}, R ≤ b → R * √b ≤ Λ → ∀ {ι : Type} [Fintype ι] [Nonempty ι]
-~~~
+In this directory, [Moments.GradingOverlap](GradingOverlap.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GradingOverlap.lean](GradingOverlap.lean#L132) at line 132
+- $\lbrace x \rbrace$
 
-~~~lean
-theorem overlap_eq : overlap c S = (∑ i, (rk (c.top i) - rk (c.gr i (summand S) ⊔ c.gr i (summand Sᶜ)))) / Fintype.card ι := by
-~~~
+The conclusion is
+
+$$
+x \in ( \mathsf{summand} \thinspace S : L . \mathsf{Sub} \thinspace \iota ) \leftrightarrow \forall i \notin S , x \thinspace i = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_summand
+    {x} :
+    x ∈ (summand S : L.Sub ι) ↔ ∀ i ∉ S, x i = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["GradingOverlap"]
+    m2["Chain"]
+    m3["KhintchineInequality"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LovaszExtension.Defs](../LovaszExtension/Defs.lean) · [Moments.GradingOverlap](GradingOverlap.lean) · [Sheaves.Chain](../../Sheaves/Chain.lean) · [LovaszExtension.KhintchineInequality](../LovaszExtension/KhintchineInequality.lean) · [Moments.Main](Main.lean)
 
 ## Files here
 
@@ -55,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FiltrationWindows.lean | 1 | [Moments/Main](Main.lean) → [MixingChain/FiltrationWindows](../FiltrationWindows.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

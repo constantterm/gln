@@ -16,17 +16,45 @@ One exit from this directory is [LocalTheorems](LocalTheorems.lean), imported by
 
 [Statements/LocalTheorems](LocalTheorems.lean) → [LocalParameters/MapsToGaloisGroup](../../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/LocalParameters/MapsToGaloisGroup.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalTheorems.lean](LocalTheorems.lean#L111) at line 111
+## Statement of `integrable_law`
 
-~~~lean
-theorem Hypothesis.theorems (H : α.Hypothesis) {X : α.Extension Z} (lie : GaussianFoundations.Lie.IsLie Z.ker) {z : X.β.Place} {B : z.Completion} (Q : Compositum C B) {Y}
-~~~
+In this directory, [Statements.WeilExplicitFormula](WeilExplicitFormula.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeilExplicitFormula.lean](WeilExplicitFormula.lean#L256) at line 256
+- $( m : \mathsf{Measurable} \thinspace F )$
 
-~~~lean
-theorem theorem222 (H : α.Hypothesis) (spin : ∀ p : Nat.Primes, α.HasSpin p) : α.TestFunctionDecomposition := fun L G _ _ _ _ _ _ β i x => by
-~~~
+The conclusion is
+
+$$
+\mathsf{Integrable} \thinspace \mathsf{id} \thinspace ( \mathsf{law} \thinspace \mu \thinspace F ) \leftrightarrow \mathsf{Integrable} \thinspace F \thinspace \mu
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem integrable_law
+    (m : Measurable F) :
+    Integrable id (law μ F) ↔ Integrable F μ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalTheorems"]
+    m1["WeilExplicitFormula"]
+    m2["ExplicitFormula"]
+    m3["Signature"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Statements.LocalTheorems](LocalTheorems.lean) · [Statements.WeilExplicitFormula](WeilExplicitFormula.lean) · [Places.ExplicitFormula](../../Complements/Places/ExplicitFormula.lean) · [GaussianModel.Signature](../../../Signature.lean)
 
 ## Files here
 
@@ -57,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Arakelov | 1 | [Statements/LocalTheorems](LocalTheorems.lean) → [Places/Classification](../../../Arakelov/Places/Classification.lean) |
 | AutomorphicForms | 1 | [Statements/LocalTheorems](LocalTheorems.lean) → [LocalParameters/MapsToGaloisGroup](../../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/LocalParameters/MapsToGaloisGroup.lean) |
 | Signature.lean | 1 | [Statements/WeilExplicitFormula](WeilExplicitFormula.lean) → [GaussianModel/Signature](../../../Signature.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

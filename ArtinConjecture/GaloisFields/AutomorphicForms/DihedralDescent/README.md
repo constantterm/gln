@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/HidaFam
 
 [DihedralDescent/Main](Main.lean) → [HidaFamilies/HypothesisFreePart](../../Assembly/HidaFamilies/HypothesisFreePart.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L23) at line 23
+## Statement of `omegaCharacter_eq_one`
 
-~~~lean
-theorem n_all_holds : N_all := by
-~~~
+In this directory, [DihedralDescent.QuadraticStep](QuadraticStep.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PlacesAndFrobenius.lean](PlacesAndFrobenius.lean#L102) at line 102
+- $\lbrace K : \mathsf{Fld} \rbrace$
 
-~~~lean
-theorem ev_off (p : ℕ) (hp : p ≠ 0) : ∀ᶠ w : RamanujanSelberg.Pl K in cofinite, (p : 𝓞 K) ∉ w.asIdeal := by
-~~~
+- $( \mathsf{hK} : A . \mathsf{Mid} \thinspace K )$
+
+- $( g : \mathsf{Gal} \thinspace K )$
+
+The conclusion is
+
+$$
+\mathsf{omegaCharacter} \thinspace A \thinspace \mathsf{hK} \thinspace g = 1 \leftrightarrow A . \omega \thinspace g . 1 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem omegaCharacter_eq_one
+    {K : Fld}
+    (hK : A.Mid K)
+    (g : Gal K) :
+    omegaCharacter A hK g = 1 ↔ A.ω g.1 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlacesAndFrobenius"]
+    m1["QuadraticStep"]
+    m2["QuadraticSteps"]
+    m3["Uniqueness"]
+    m4["TwistedSum"]
+    m5["ConjugateWeights"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[DihedralDescent.PlacesAndFrobenius](PlacesAndFrobenius.lean) · [DihedralDescent.QuadraticStep](QuadraticStep.lean) · [TotallyRealBaseChange.QuadraticSteps](../../../../Functoriality/SmallRank/AutomorphicForms/TotallyRealBaseChange/QuadraticSteps.lean) · [DihedralDescent.Uniqueness](Uniqueness.lean) · [ArithmeticPoints.TwistedSum](../../Families/ArithmeticPoints/TwistedSum.lean) · [DescendedForm.ConjugateWeights](../DescendedForm/ConjugateWeights.lean)
 
 ## Files here
 
@@ -65,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 4 | [DihedralDescent/DeterminantStatement](DeterminantStatement.lean) → [InducedDeterminant/Statement](../../GaloisRepresentations/InducedDeterminant/Statement.lean) |
 | QuadraticDescent | 4 | [DihedralDescent/DeterminantStatement](DeterminantStatement.lean) → [QuadraticDescent/CentralCharacter](../QuadraticDescent/CentralCharacter.lean) |
 | ParametersAboveP | 3 | [DihedralDescent/PlacesAndFrobenius](PlacesAndFrobenius.lean) → [ParametersAboveP/PlacesOverP](../ParametersAboveP/PlacesOverP.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

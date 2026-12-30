@@ -16,17 +16,45 @@ One exit from this directory is [EulerPolynomials](EulerPolynomials.lean), impor
 
 [Polarization/EulerPolynomials](EulerPolynomials.lean) → [PatchedEigenspace/HeckeEigenvalue](../PatchedEigenspace/HeckeEigenvalue.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EulerPolynomials.lean](EulerPolynomials.lean#L139) at line 139
+## Statement of `reached_le`
 
-~~~lean
-theorem coeff_ofRoots {a : Multiset ℂ} {N : ℕ} (h : a.card = N) (hN : Odd N) (hp : a.prod = 1) :
-~~~
+In this directory, [Polarization.Families](Families.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Families.lean](Families.lean#L76) at line 76
+- $( R : \mathsf{Reached} \thinspace D \thinspace A )$
 
-~~~lean
-theorem ArtinGalois.ZV.polarN_holds : ArtinGalois.ZV.PolarN := by
-~~~
+The conclusion is
+
+$$
+R . L \le \mathsf{LimitField} . \mathsf{ofField} \thinspace J . p \thinspace D . K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem reached_le
+    (R : Reached D A) :
+    R.L ≤ LimitField.ofField J.p D.K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SingleForm"]
+    m1["Families"]
+    m2["Tower"]
+    m3["TowerHypothesis"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Polarization.SingleForm](SingleForm.lean) · [Polarization.Families](Families.lean) · [Assembly.Tower](../../../SolubleLayers/LinearMethod/Assembly/Tower.lean) · [Assembly.TowerHypothesis](../../../SolubleLayers/Complements/LinearMethod/Assembly/TowerHypothesis.lean)
 
 ## Files here
 
@@ -60,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CentralCharacterAvatars | 1 | [Polarization/EulerPolynomials](EulerPolynomials.lean) → [CentralCharacterAvatars/ConjugationAndBaseChange](../CentralCharacterAvatars/ConjugationAndBaseChange.lean) |
 | PatchedEigenspace | 1 | [Polarization/EulerPolynomials](EulerPolynomials.lean) → [PatchedEigenspace/HeckeEigenvalue](../PatchedEigenspace/HeckeEigenvalue.lean) |
 | SolubleLayers | 1 | [Polarization/Families](Families.lean) → [Assembly/Tower](../../../SolubleLayers/LinearMethod/Assembly/Tower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

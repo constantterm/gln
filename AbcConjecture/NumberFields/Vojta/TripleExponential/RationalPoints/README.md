@@ -16,17 +16,45 @@ One exit from this directory is [CoverQuotientBounds](CoverQuotientBounds.lean),
 
 [RationalPoints/CoverQuotientBounds](CoverQuotientBounds.lean) → [AlgebraicPoints/Assembly](../../../AlgebraicPoints/Assembly.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CoverQuotientBounds.lean](CoverQuotientBounds.lean#L287) at line 287
+## Statement of `coeffNorm_add_le`
 
-~~~lean
-theorem boundsOfCoverQuotOf_holds : BoundsOfCoverQuotOf := by
-~~~
+In this directory, [RationalPoints.QuotientCalculus](QuotientCalculus.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FunctionFieldPoint.lean](FunctionFieldPoint.lean#L313) at line 313
+- $( P \thinspace Q : \mathsf{MvPolynomial} \thinspace \sigma \thinspace \mathbb{Z} )$
 
-~~~lean
-theorem pairPointOf_holds : PairPointOf := by
-~~~
+The conclusion is
+
+$$
+\mathsf{coeffNorm} \thinspace ( P + Q ) \le \mathsf{coeffNorm} \thinspace P + \mathsf{coeffNorm} \thinspace Q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coeffNorm_add_le
+    (P Q : MvPolynomial σ ℤ) :
+    coeffNorm (P + Q) ≤ coeffNorm P + coeffNorm Q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PolynomialSize"]
+    m1["QuotientCalculus"]
+    m2["RationalPoints"]
+    m3["Assembly"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Polynomials.PolynomialSize](../../Effective/Polynomials/PolynomialSize.lean) · [RationalPoints.QuotientCalculus](QuotientCalculus.lean) · [TripleExponential.RationalPoints](../RationalPoints.lean) · [AlgebraicPoints.Assembly](../../../AlgebraicPoints/Assembly.lean)
 
 ## Subdirectories
 
@@ -66,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AlgebraicPoints | 6 | [RationalPoints/CoverQuotientBounds](CoverQuotientBounds.lean) → [AlgebraicPoints/Assembly](../../../AlgebraicPoints/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

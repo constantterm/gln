@@ -16,17 +16,51 @@ One exit from this directory is [BoundedElements](BoundedElements.lean), importe
 
 [Constituents/BoundedElements](BoundedElements.lean) → [VirtuallySolubleAction/Main](../../Main.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BoundedElements.lean](BoundedElements.lean#L15) at line 15
+## Statement of `imageSpanOrderHom_le_iff_mem_annihilator`
 
-~~~lean
-theorem c0_core (un : SpansStabiliseUniformly) (ks : SaturatedFamilies₂) (cs : c0S) : C0 := by
-~~~
+In this directory, [Constituents.ImagesSpannedBySections](ImagesSpannedBySections.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L99) at line 99
+- $( a : \mathbf{N1} \thinspace N \thinspace \psi \thinspace Y )$
 
-~~~lean
-theorem c0_of (_ : BoundedFunctionRingProperties) (un : SpansStabiliseUniformly) : C0 := c0_core un (saturatedFamilies_of_boundedRingNoetherianFactorial boundedRingNoetherianFactorial_holds primitivesFr…
-~~~
+Here $\mathbf{N1}$ denotes `IsStableCocycleSubmodule`, $\mathbf{N2}$ denotes `imageSpanOrderHom`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace N \thinspace \psi \thinspace \beta \thinspace X \le Y \leftrightarrow \forall j , \beta \thinspace j \in \mathsf{an} \thinspace N \thinspace Y \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem imageSpanOrderHom_le_iff_mem_annihilator
+    (a : IsStableCocycleSubmodule N ψ Y) :
+    imageSpanOrderHom N ψ β X ≤ Y ↔ ∀ j, β j ∈ an N Y X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ChainRule"]
+    m1["ImagesSpannedBySections"]
+    m2["CocycleRank"]
+    m3["SaturatedIdeal"]
+    m4["BoundedElements"]
+    m5["TraceForm"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Jets.ChainRule](../../../IrreducibleLayers/SurfaceGroupCase/Jets/ChainRule.lean) · [Constituents.ImagesSpannedBySections](ImagesSpannedBySections.lean) · [FiniteOrbits.CocycleRank](../../FiniteOrbits/CocycleRank.lean) · [Splittings.SaturatedIdeal](../../Splittings/SaturatedIdeal.lean) · [Constituents.BoundedElements](BoundedElements.lean) · [Constituents.TraceForm](TraceForm.lean)
 
 ## Files here
 
@@ -65,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 2 | [Constituents/BoundedElements](BoundedElements.lean) → [VirtuallySolubleAction/Main](../../Main.lean) |
 | CompositionFactors | 1 | [Constituents/MatrixRingKernel](MatrixRingKernel.lean) → [Trace/Derivative](../../CompositionFactors/Trace/Derivative.lean) |
 | MovingPart | 1 | [Constituents/ImagesSpannedBySections](ImagesSpannedBySections.lean) → [MovingPart/PointDuality](../MovingPart/PointDuality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

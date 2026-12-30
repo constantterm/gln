@@ -16,17 +16,57 @@ One exit from this directory is [Eigenvalues](Eigenvalues.lean), imported by [Fu
 
 [FrobeniusOnUnits/Eigenvalues](Eigenvalues.lean) → [GenericTower/Eigenvalues](../../FundamentalGroups/GenericTower/Eigenvalues.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Eigenvalues.lean](Eigenvalues.lean#L12) at line 12
+## Statement of `iterate_push_mem_iff`
 
-~~~lean
-theorem frobenius_units_eigenvalue_holds : FrobeniusUnitCokernelBounded := by
-~~~
+In this directory, [FrobeniusOnUnits.PeriodOnPlaces](PeriodOnPlaces.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnramifiedKummerCharacter.lean](UnramifiedKummerCharacter.lean#L15) at line 15
+$$
+( s : \mathbf{N1}_{3} \thinspace k \thinspace F )
+$$
 
-~~~lean
-theorem kummerCharacter_unramified_iff : KummerUnramifiedIffDivisorDivisible := by
-~~~
+- $( S^{\prime} : \mathsf{Set} \thinspace ( \mathsf{HPlace} \thinspace k \thinspace F ) )$
+
+- $( \mathsf{hS}^{\prime} : \forall V , \mathsf{HPlace} . \mathsf{push} \thinspace s \thinspace V \in S^{\prime} \leftrightarrow V \in S^{\prime} )$
+
+Here $\mathbf{N1}$ denotes `ConstantPreservingAut`.
+
+The conclusion is
+
+$$
+\forall ( m : \mathbb{N} ) \thinspace ( V : \mathsf{HPlace} \thinspace k \thinspace F ) , ( \mathsf{HPlace} . \mathsf{push} \thinspace s )^{[} m ] \thinspace V \in S^{\prime} \leftrightarrow V \in S^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem iterate_push_mem_iff
+    (s : ConstantPreservingAut₃ k F)
+    (S' : Set (HPlace k F))
+    (hS' : ∀ V, HPlace.push s V ∈ S' ↔ V ∈ S') :
+    ∀ (m : ℕ) (V : HPlace k F), (HPlace.push s)^[m] V ∈ S' ↔ V ∈ S'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnitGroupAction"]
+    m1["PeriodOnPlaces"]
+    m2["DivisibleDivisor"]
+    m3["Eigenvalues"]
+    m4["PicardTorsion"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[FrobeniusEigenvectors.UnitGroupAction](../../FundamentalGroups/FrobeniusEigenvectors/UnitGroupAction.lean) · [FrobeniusOnUnits.PeriodOnPlaces](PeriodOnPlaces.lean) · [FrobeniusOnUnits.DivisibleDivisor](DivisibleDivisor.lean) · [FrobeniusOnUnits.Eigenvalues](Eigenvalues.lean) · [FrobeniusOnUnits.PicardTorsion](PicardTorsion.lean)
 
 ## Files here
 
@@ -60,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FundamentalGroups | 2 | [FrobeniusOnUnits/Eigenvalues](Eigenvalues.lean) → [GenericTower/Eigenvalues](../../FundamentalGroups/GenericTower/Eigenvalues.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

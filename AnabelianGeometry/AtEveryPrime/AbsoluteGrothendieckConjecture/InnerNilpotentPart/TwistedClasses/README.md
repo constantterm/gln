@@ -16,17 +16,47 @@ One exit from this directory is [WholeGroupCase](WholeGroupCase.lean), imported 
 
 [TwistedClasses/WholeGroupCase](WholeGroupCase.lean) → [InnerNilpotentPart/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [WholeGroupCase.lean](WholeGroupCase.lean#L12) at line 12
+## Statement of `cusp_generator_mem_rad_atEveryPrime`
 
-~~~lean
-theorem whole_group_case_of_openSubgroupsAreSurfaceGroups_atEveryPrime (hBAS : BasicProperties₂AtEveryPrime p) (hsurfaceSubgroups : OpenSubgroupSurfaceQuotientAtEveryPrime p) (hCYC : SenOperatorCyclicRe…
-~~~
+In this directory, [TwistedClasses.CuspidalClassCount](CuspidalClassCount.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NilpotentBilinearMap.lean](NilpotentBilinearMap.lean#L10) at line 10
+- $( i : \mathsf{Fin} \thinspace c . n )$
 
-~~~lean
-theorem exists_bilinear_nilpotent_part_atEveryPrime {B : ClosedSurfaceGroupGalois.L0.BaseAtEveryPrime p} (c : ClosedSurfaceGroupGalois.L0.CapAtEveryPrime p B) {T : Module.End ℂ_[p] (c.F → ℂ_[p])}
-~~~
+Here $\mathbf{N1}$ denotes `ClosedSurfaceGroupGalois`.
+
+The conclusion is
+
+$$
+c . x \thinspace i \in \mathbf{N1} . \mathsf{Up} . \mathsf{L0} . \mathsf{Rad} \thinspace c . x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cusp_generator_mem_rad_atEveryPrime
+    (i : Fin c.n) :
+    c.x i ∈ ClosedSurfaceGroupGalois.Up.L0.Rad c.x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>InnerNilpotentPart.TwistedClasses.CuspidalClassCount"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Inner<br/>NilpotentPart.TwistedClasses.CuspidalClassCount"]
+    m2["DualityStatements"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[TwistedClasses.CuspidalClassCount](../../../../AbsoluteGrothendieckConjecture/InnerNilpotentPart/TwistedClasses/CuspidalClassCount.lean) · [TwistedClasses.CuspidalClassCount](CuspidalClassCount.lean) · [FirstOrderJets.DualityStatements](../../FirstOrderJets/DualityStatements.lean) · [TwistedClasses.Main](Main.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | KoszulAlgebra | 1 | [TwistedClasses/NilpotentBilinearMap](NilpotentBilinearMap.lean) → [KoszulAlgebra/NilpotentPartTensor](../KoszulAlgebra/NilpotentPartTensor.lean) |
 | Main.lean | 1 | [TwistedClasses/WholeGroupCase](WholeGroupCase.lean) → [InnerNilpotentPart/Main](../Main.lean) |
 | RankBound | 1 | [TwistedClasses/TorsionFibres](TorsionFibres.lean) → [RankBound/Main](../RankBound/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

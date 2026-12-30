@@ -16,17 +16,52 @@ One exit from this directory is [Characters](Characters.lean), imported by [Patc
 
 [Stages/Characters](Characters.lean) → [PatchedChains/Bruhat](../PatchedChains/Bruhat.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Characters.lean](Characters.lean#L215) at line 215
+## Statement of `lower_limCl`
 
-~~~lean
-theorem Approx.down (h : Approx l la) (hl : IsLetter l) (le : S ≤ T) (χ : S.LevelClassGroup →ₜ* Γ) :
-~~~
+In this directory, [Stages.Characters](Characters.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Units.lean](Units.lean#L52) at line 52
+- $( h : S \le T )$
 
-~~~lean
-theorem real_katz_mem (g h : S.LevelClassGroup) :
-~~~
+- $( x : \forall i , \mathsf{StageIdeles} \thinspace F \thinspace i )$
+
+The conclusion is
+
+$$
+\mathsf{lower} \thinspace h \thinspace ( \mathsf{limCl} \thinspace T \thinspace x ) = \mathsf{limCl} \thinspace S \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lower_limCl
+    (h : S ≤ T)
+    (x : ∀ i, StageIdeles F i) :
+    lower h (limCl T x) = limCl S x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Supports"]
+    m1["Characters"]
+    m2["ClassFunctions"]
+    m3["Stage"]
+    m4["Operators"]
+    m5["Units"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Stages.Supports](Supports.lean) · [Stages.Characters](Characters.lean) · [Stages.ClassFunctions](ClassFunctions.lean) · [OrdinaryChains.Stage](../../Complexes/OrdinaryChains/Stage.lean) · [Stages.Operators](Operators.lean) · [Stages.Units](Units.lean)
 
 ## Files here
 
@@ -68,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFieldsProofs | 4 | [Stages/Characters](Characters.lean) → [LetterZeta/Lemmas](../../../AllFieldsProofs/BlockStep/LetterZeta/Lemmas.lean) |
 | EveryField | 3 | [Stages/Basic](Basic.lean) → [Projectors/Supports](../../EveryField/PatchedComplexes/Projectors/Supports.lean) |
 | Assembly | 1 | [Stages/Supports](Supports.lean) → [Assembly/Patching](../../Assembly/Patching.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

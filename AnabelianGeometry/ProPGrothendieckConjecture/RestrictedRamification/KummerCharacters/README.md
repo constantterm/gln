@@ -16,17 +16,50 @@ One exit from this directory is [ProPNormalizer](ProPNormalizer.lean), imported 
 
 [KummerCharacters/ProPNormalizer](ProPNormalizer.lean) → [ProcyclicSubgroups/ProcyclicCriterion](../ProcyclicSubgroups/ProcyclicCriterion.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ProPNormalizer.lean](ProPNormalizer.lean#L22) at line 22
+## Statement of `cl_k`
 
-~~~lean
-theorem normalisersSmall_holds : NormalisersSmall := by
-~~~
+In this directory, [KummerCharacters.FixedField](FixedField.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProPSylow.lean](ProPSylow.lean#L94) at line 94
+- $\lbrace s \rbrace$
 
-~~~lean
-theorem sylow_exists_proP_subgroup_le_with_same_image {Q : Type} [Group Q] [Finite Q] (hQ : IsPGroup p Q) (ρ : G →* Q) (hρ : IsOpen (ρ.ker : Set G)) (C : Subgroup G) (hC : IsClosed (C : Set G))
-~~~
+- $( o : \rho \thinspace s = 1 )$
+
+The conclusion is
+
+$$
+\exists t , \mathsf{clI} \thinspace h \thinspace t = s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cl_k
+    {s}
+    (o : ρ s = 1) :
+    ∃ t, clI h t = s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrobeniusPower"]
+    m1["FixedField"]
+    m2["Part01"]
+    m3["MemLp"]
+    m4["LocalSymbols"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[KummerCharacters.FrobeniusPower](FrobeniusPower.lean) · [KummerCharacters.FixedField](FixedField.lean) · [KummerCharacters.Part01](Part01.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [DecompositionGroups.LocalSymbols](../DecompositionGroups/LocalSymbols.lean)
 
 ## Files here
 
@@ -71,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FourPuncturedLine | 1 | [KummerCharacters/KummerMap](KummerMap.lean) → [FourPuncturedLine/SubgroupSection](../../FourPuncturedLine/SubgroupSection.lean) |
 | ProcyclicSubgroups | 1 | [KummerCharacters/ProPNormalizer](ProPNormalizer.lean) → [ProcyclicSubgroups/ProcyclicCriterion](../ProcyclicSubgroups/ProcyclicCriterion.lean) |
 | TransferCharacters | 1 | [KummerCharacters/Part02](Part02.lean) → [TransferCharacters/Statement](../TransferCharacters/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Measure](Measure.lean), imported by [EveryField
 
 [BoundaryMeasure/Measure](Measure.lean) → [Operators/SemilocalMeasure](../../../AllFields/EveryField/Operators/SemilocalMeasure.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Measure.lean](Measure.lean#L124) at line 124
+## Statement of `exists_fg_sumIn_mem_of_formalSum`
 
-~~~lean
-theorem tends0_mu {χ : Lˣ →* Aˣ} (hχ : ∀ u : Lˣ, ‖u.val‖ = 1 → χ u = 𝔟.char u) {f : GL (Fin N) L → A} (hf : ArtinSoluble.L.Loc.IsCc f) :
-~~~
+In this directory, [BoundaryMeasure.FormalSumRules](FormalSumRules.lean#L131) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FormalSumRules.lean](FormalSumRules.lean#L341) at line 341
+- $( h : \mathsf{FSum} \thinspace \Lambda \thinspace x \thinspace y )$
 
-~~~lean
-theorem formalSum_map_of_wSum (𝔟 : Bd Λ A L) {x : ι → 𝔟.E.𝔸 𝔟.Λ₀} {y : 𝔟.E.𝔸 𝔟.Λ₀} (h : HasAdicSumModPowers x y) :
-~~~
+The conclusion is
+
+$$
+\exists B : \mathsf{Submodule} \thinspace \Lambda \thinspace M , B . \mathsf{FG} \land \mathsf{SumIn} \thinspace B \thinspace x \thinspace y \land y \in B \land \forall i , x \thinspace i \in B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_fg_sumIn_mem_of_formalSum
+    (h : FSum Λ x y) :
+    ∃ B : Submodule Λ M, B.FG ∧ SumIn B x y ∧ y ∈ B ∧ ∀ i, x i ∈ B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MatrixCocycleDefs"]
+    m1["FormalSumRules"]
+    m2["Measure"]
+    m3["Basic"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Operators.MatrixCocycleDefs](../../../AllFields/EveryField/Operators/MatrixCocycleDefs.lean) · [BoundaryMeasure.FormalSumRules](FormalSumRules.lean) · [BoundaryMeasure.Measure](Measure.lean) · [WildBoundarySums.Basic](../WildBoundarySums/Basic.lean)
 
 ## Files here
 
@@ -53,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | WildBoundarySums | 2 | [BoundaryMeasure/FormalSumRules](FormalSumRules.lean) → [WildBoundarySums/Basic](../WildBoundarySums/Basic.lean) |
 | AllFields | 1 | [BoundaryMeasure/Measure](Measure.lean) → [Operators/SemilocalMeasure](../../../AllFields/EveryField/Operators/SemilocalMeasure.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

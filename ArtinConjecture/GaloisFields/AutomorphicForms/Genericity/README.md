@@ -16,17 +16,49 @@ One exit from this directory is [TwistedCharacter](TwistedCharacter.lean), impor
 
 [Genericity/TwistedCharacter](TwistedCharacter.lean) → [EpsilonFactors/WhittakerModels](../../LFunctions/EpsilonFactors/WhittakerModels.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TwistedCharacter.lean](TwistedCharacter.lean#L51) at line 51
+## Statement of `evw_iw_cancel`
 
-~~~lean
-theorem ArtinGalois.F3G.genTwist_holds : ArtinGalois.F3G.GenTwist := ArtinGaloisProofs.GenericLocalComponent.genTwist
-~~~
+In this directory, [Genericity.LocalComponent](LocalComponent.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GlobalWhittakerFunctional.lean](GlobalWhittakerFunctional.lean#L109) at line 109
+- $( x : w . \mathsf{adicCompletion} \thinspace K )$
 
-~~~lean
-theorem ArtinGalois.GlobalWhittakerIntegral.globalWhittakerOfFourier_holds : ArtinGalois.GlobalWhittakerIntegral.GlobalWhittakerOfFourier := by
-~~~
+Here $\mathbf{N1}$ denotes `adeleComponentAt`, $\mathbf{N2}$ denotes `localToAdeleAddHom`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace w \thinspace ( \mathbf{N2} \thinspace w \thinspace x ) = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem evw_iw_cancel
+    (x : w.adicCompletion K) :
+    adeleComponentAt w (localToAdeleAddHom w x) = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Shalika"]
+    m1["LocalComponent"]
+    m2["TwistLocal"]
+    m3["HidaTower"]
+    m4["Ordinary"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Whittaker.Shalika](../../Statements/Whittaker/Shalika.lean) · [Genericity.LocalComponent](LocalComponent.lean) · [Genericity.TwistLocal](TwistLocal.lean) · [Assembly.HidaTower](../../../SolubleLayers/LinearMethod/Assembly/HidaTower.lean) · [Assembly.Ordinary](../../../SolubleLayers/LinearMethod/Assembly/Ordinary.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunctions | 1 | [Genericity/TwistedCharacter](TwistedCharacter.lean) → [EpsilonFactors/WhittakerModels](../../LFunctions/EpsilonFactors/WhittakerModels.lean) |
 | PadicGroups | 1 | [Genericity/TwistedCharacter](TwistedCharacter.lean) → [FormalDegreeBounds/SupercuspidalComponents](../../PadicGroups/FormalDegreeBounds/SupercuspidalComponents.lean) |
 | SupercuspidalWeights | 1 | [Genericity/TwistedCharacter](TwistedCharacter.lean) → [SupercuspidalWeights/KirillovProducts](../SupercuspidalWeights/KirillovProducts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

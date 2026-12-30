@@ -16,17 +16,58 @@ One exit from this directory is [TowerLiftsInductions](TowerLiftsInductions.lean
 
 [FieldFamilies/TowerLiftsInductions](TowerLiftsInductions.lean) → [FieldFamilies/BaseField](../Proofs/FieldFamilies/BaseField.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [TowerLiftsInductions.lean](TowerLiftsInductions.lean#L14) at line 14
+## Statement of `placeProduct_ne_zero`
 
-~~~lean
-def St_base : Prop := (LiftsAndProducts → FieldClass.LiftsAndProducts) ∧ IsSolubleClosedTransferClass FieldClass.Reach ∧ (∀ (F : Type) [Field F] [NumberField F], FieldClass.Reach F → ProdCof F) ∧ (LastE…
-~~~
+In a related module on the import path, [FieldFamilies.TwoPlaces](../Proofs/FieldFamilies/TwoPlaces.lean#L11) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TotallyRealAndCM.lean](TotallyRealAndCM.lean#L9) at line 9
+- $\lbrace k : \mathsf{Type} \rbrace$
 
-~~~lean
-def ConjugationIffTotallyRealOrCM : Prop := ∀ (k : Type) [Field k] [NumberField k], HasUniformConjugation k ↔ TotallyRealOrCM k
-~~~
+- $[ \mathsf{Field} \thinspace k ]$
+
+- $[ \mathsf{NumberField} \thinspace k ]$
+
+- $( B : \mathsf{Finset} \thinspace ( \mathsf{Pl} \thinspace k ) )$
+
+The conclusion is
+
+$$
+\mathsf{pr} \thinspace B \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma placeProduct_ne_zero
+    {k : Type}
+    [Field k]
+    [NumberField k]
+    (B : Finset (Pl k)) :
+    pr B ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TowerLiftsInductions"]
+    m1["TwoPlaces"]
+    m2["ProjectionFormula"]
+    m3["CompositumGaloisClosure"]
+    m4["TrivialCharacters"]
+    m5["TotallyRealAndCM"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[FieldFamilies.TowerLiftsInductions](TowerLiftsInductions.lean) · [FieldFamilies.TwoPlaces](../Proofs/FieldFamilies/TwoPlaces.lean) · [ArchimedeanConverse.ProjectionFormula](../ArchimedeanConverse/ProjectionFormula.lean) · [EisensteinSums.CompositumGaloisClosure](../EisensteinSums/CompositumGaloisClosure.lean) · [IwahoriForms.TrivialCharacters](../IwahoriForms/TrivialCharacters.lean) · [FieldFamilies.TotallyRealAndCM](TotallyRealAndCM.lean)
 
 ## Files here
 
@@ -56,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Proofs | 12 | [FieldFamilies/TotallyRealAndCM](TotallyRealAndCM.lean) → [FieldFamilies/AbelianStep](../Proofs/FieldFamilies/AbelianStep.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

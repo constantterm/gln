@@ -16,17 +16,52 @@ One exit from this directory is [Theorem](Theorem.lean), imported by [Statements
 
 [Conductor/Theorem](Theorem.lean) → [AllNumberFields/FromLocalConstants](../../Statements/AllNumberFields/FromLocalConstants.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Theorem.lean](Theorem.lean#L24) at line 24
+## Statement of `pole_refl`
 
-~~~lean
-theorem joinCond_of (H : FormsAsCovers.Summit.Tempered.KnownAtInfinity → FormsAsCovers.Statement.Gaussian ∧ FormsAsCovers.Statement.Rational) : JoinCond :=
-~~~
+In this directory, [Conductor.FunctionalEquationUniqueness](FunctionalEquationUniqueness.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FunctionalEquationUniqueness.lean](FunctionalEquationUniqueness.lean#L145) at line 145
+- $( T : \mathsf{Multiset} \thinspace \mathbb{R} )$
 
-~~~lean
-theorem s_eqn : St_eqn := fun c => ⟨eqn.uniq c, ⟨⟨0, by simp⟩, by simp, one_pos, norm_one, 0, 1, differentiable_const _, by simp, by simp [eulerFactorPolynomial, ig]⟩, eqn.add, eqn.twist, eqn.star, eqn.…
-~~~
+- $( s : \mathbb{C} )$
+
+The conclusion is
+
+$$
+\mathsf{conj} \thinspace ( \mathsf{pole} \thinspace T \thinspace ( 1 - \mathsf{conj} \thinspace s ) ) = \mathsf{pole} \thinspace T \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pole_refl
+    (T : Multiset ℝ)
+    (s : ℂ) :
+    conj (pole T (1 - conj s)) = pole T s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalFactorsAgree"]
+    m1["Functional<br/>EquationUniqueness"]
+    m2["ContinuationSizes"]
+    m3["Theorem"]
+    m4["Conductor.DedekindZeta"]
+    m5["RootNumber.DedekindZeta"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Conductor.LocalFactorsAgree](LocalFactorsAgree.lean) · [Conductor.FunctionalEquationUniqueness](FunctionalEquationUniqueness.lean) · [ParameterConductorBound.ContinuationSizes](../ParameterConductorBound/ContinuationSizes.lean) · [Conductor.Theorem](Theorem.lean) · [Conductor.DedekindZeta](DedekindZeta.lean) · [RootNumber.DedekindZeta](../RootNumber/DedekindZeta.lean)
 
 ## Files here
 
@@ -77,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClassicalConverseTheorem | 4 | [Conductor/Theorem](Theorem.lean) → [ClassicalConverseTheorem/IntegerExponents](../ClassicalConverseTheorem/IntegerExponents.lean) |
 | Statements | 2 | [Conductor/Theorem](Theorem.lean) → [AllNumberFields/FromLocalConstants](../../Statements/AllNumberFields/FromLocalConstants.lean) |
 | RankinSelbergPairs | 1 | [Conductor/WeilMeasureMass](WeilMeasureMass.lean) → [RankinSelbergPairs/InverseRootsUnique](../RankinSelbergPairs/InverseRootsUnique.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

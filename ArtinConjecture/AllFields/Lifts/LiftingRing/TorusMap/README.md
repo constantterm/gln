@@ -16,17 +16,45 @@ One exit from this directory is [FiniteAlgebraCharacters](FiniteAlgebraCharacter
 
 [TorusMap/FiniteAlgebraCharacters](FiniteAlgebraCharacters.lean) → [LiftingRing/TorusMap](../TorusMap.lean) → … 16 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FiniteAlgebraCharacters.lean](FiniteAlgebraCharacters.lean#L70) at line 70
+## Statement of `mat_apply`
 
-~~~lean
-theorem exists_fin (δ : Γ →* Rˣ) (B : Subalgebra A R) (h : B.toSubmodule.FG) (m : ∀ g, (δ g).1 ∈ B) :
-~~~
+In this directory, [TorusMap.ProPImage](ProPImage.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalCharacters.lean](LocalCharacters.lean#L177) at line 177
+- $( g )$
 
-~~~lean
-theorem small_div (i j) : T.Has (χ i / χ j : F.G →* Rˣ) ∧ Pt.Small p (T.desc (χ i / χ j)) := by
-~~~
+The conclusion is
+
+$$
+\mathsf{mat} \thinspace f \thinspace g = ( \mathsf{pt} \thinspace f ) . \mathsf{mat} \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mat_apply
+    (g) :
+    mat f g = (pt f).mat g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Representability"]
+    m1["ProPImage"]
+    m2["Inertia"]
+    m3["LocalCharacters"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LiftingRing.Representability](../Representability.lean) · [TorusMap.ProPImage](ProPImage.lean) · [TameInertia.Inertia](../../TameInertia/Inertia.lean) · [TorusMap.LocalCharacters](LocalCharacters.lean)
 
 ## Files here
 
@@ -58,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TorusMap.lean | 2 | [TorusMap/FiniteAlgebraCharacters](FiniteAlgebraCharacters.lean) → [LiftingRing/TorusMap](../TorusMap.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,52 @@ One exit from this directory is [Local](Local.lean), imported by [Valuation/Iner
 
 [Smooth/Local](Local.lean) → [Inertia/Field](../../Valuation/Inertia/Field.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Local.lean](Local.lean#L41) at line 41
+## Statement of `Algebra.exists_smooth_subalgebra`
 
-~~~lean
-theorem Algebra.exists_smooth_subalgebra [IsNoetherianRing R] (S : Finset B) :
-~~~
+In this directory, [Smooth.Local](Local.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $[ \mathbf{N1} \thinspace R ]$
+
+- $( S : \mathsf{Finset} \thinspace B )$
+
+Here $\mathbf{N1}$ denotes `IsNoetherianRing`.
+
+The conclusion is
+
+$$
+\exists A : \mathsf{Subalgebra} \thinspace R \thinspace B , \mathsf{Smooth} \thinspace R \thinspace A \land \forall x \in S , x \in A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Algebra.exists_smooth_subalgebra
+    [IsNoetherianRing R]
+    (S : Finset B) :
+    ∃ A : Subalgebra R B, Smooth R A ∧ ∀ x ∈ S, x ∈ A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Generators"]
+    m1["Local"]
+    m2["Lifting"]
+    m3["Coordinates"]
+    m4["Field"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Derivation.Generators](../../Derivation/Generators.lean) · [Smooth.Local](Local.lean) · [Complete.Lifting](../Complete/Lifting.lean) · [Etale.Coordinates](../Etale/Coordinates.lean) · [Inertia.Field](../../Valuation/Inertia/Field.lean)
 
 ## Files here
 
@@ -47,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Valuation | 1 | [Smooth/Local](Local.lean) → [Inertia/Field](../../Valuation/Inertia/Field.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

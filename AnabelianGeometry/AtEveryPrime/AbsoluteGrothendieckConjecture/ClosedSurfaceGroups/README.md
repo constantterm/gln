@@ -16,17 +16,51 @@ One exit from this directory is [Assembly](Assembly.lean), imported by [NodalSur
 
 [ClosedSurfaceGroups/Assembly](Assembly.lean) → [GraphOfGroups/Nodes](../NodalSurfaceGroups/GraphOfGroups/Nodes.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Assembly.lean](Assembly.lean#L13) at line 13
+## Statement of `exists_ne_zero_mem_Hw_top_one_atEveryPrime`
 
-~~~lean
-theorem conditionDAtCuspsGaloisExtension_holds_atEveryPrime : ConditionDOfWAtCuspsGaloisGroupExtensionAtEveryPrime p := conditionDAtCuspsGaloisExtension_of_vertexGroups_atEveryPrime p (AbsoluteGrothendi…
-~~~
+In this subtree, [Existence.WeightOneOccurs](Existence/WeightOneOccurs.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntermediateStatements.lean](IntermediateStatements.lean#L17) at line 17
+- $( B : \mathbf{N1} \thinspace p )$
 
-~~~lean
-def ClosedSurfaceGroupHypothesesAtEveryPrime (ρ : H0 →* MulAut F) {g : ℕ} (a b : Fin g → (⊤ : Subgroup F)) : Prop :=
-~~~
+Here $\mathbf{N1}$ denotes `BaseAtEveryPrime`.
+
+The conclusion is
+
+$$
+\exists \varphi \in \mathsf{HomsOfWeight}_{2} \thinspace p \thinspace B . \rho \thinspace \top \thinspace 1 , \varphi \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ne_zero_mem_Hw_top_one_atEveryPrime
+    (B : BaseAtEveryPrime p) :
+    ∃ φ ∈ HomsOfWeight₂ p B.ρ ⊤ 1, φ ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["JetStatements"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>ClosedSurfaceGroups.Existence.WeightOneOccurs"]
+    m2["TateVanishing"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>ClosedSurfaceGroups.Existence.WeightOneOccurs"]
+    m4["Existence.FullModule"]
+    m5["SenOperator.FullModule"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ClosedSurfaceGroups.JetStatements](JetStatements.lean) · [Existence.WeightOneOccurs](Existence/WeightOneOccurs.lean) · [WeightOneOccurrence.TateVanishing](../OpenGroupSplitting/WeightOneOccurrence/TateVanishing.lean) · [Existence.WeightOneOccurs](../../../AbsoluteGrothendieckConjecture/ClosedSurfaceGroups/Existence/WeightOneOccurs.lean) · [Existence.FullModule](Existence/FullModule.lean) · [SenOperator.FullModule](../ClosedGroupsModuloCusps/SenOperator/FullModule.lean)
 
 ## Subdirectories
 
@@ -101,5 +135,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedGroupsModuloCusps | 11 | [ClosedSurfaceGroups/Classes](Classes.lean) → [InductiveStep/ClassKernel](../ClosedGroupsModuloCusps/InductiveStep/ClassKernel.lean) |
 | CompleteCurvesLocalTheorem | 9 | [ClosedSurfaceGroups/Classes](Classes.lean) → [ConstantClasses/OneCuspDefs](../CompleteCurvesLocalTheorem/ConstantClasses/OneCuspDefs.lean) |
 | CompleteCurvesLocal | 4 | [ClosedSurfaceGroups/Statement](Statement.lean) → [TowerPoints/Statement](../CompleteCurvesLocal/TowerPoints/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

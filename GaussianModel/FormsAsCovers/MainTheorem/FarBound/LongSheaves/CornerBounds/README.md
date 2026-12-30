@@ -16,17 +16,53 @@ One exit from this directory is [TwoSidedWordBound](TwoSidedWordBound.lean), imp
 
 [CornerBounds/TwoSidedWordBound](TwoSidedWordBound.lean) → [SheafSequences/StripBound](../SheafSequences/StripBound.lean) → … 7 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [TwoSidedWordBound.lean](TwoSidedWordBound.lean#L62) at line 62
+## Statement of `exists_spare`
 
-~~~lean
-theorem exists_hasFamilyTestBound₂ {V} (counts : Counts U k₁ k₂ N' C₁ C₂ G') (wide : U.IsWide) (card : (ρ.lineTestList pick).length = Fintype.card ι)
-~~~
+In this directory, [CornerBounds.ConeErrorBound](ConeErrorBound.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiltrationHypotheses.lean](FiltrationHypotheses.lean#L26) at line 26
+- $( \mathsf{pos} : 0 \lt p )$
 
-~~~lean
-def Delivers [Algebra ℚ (Fn x.S.upon.base)] {cell} {T : x.R.Thin cell} {t : ℚ} {p : 0 < t} {β : Type} [Fintype β] [DecidableEq β] {list : Option β → Subquotient₃.Terms X₀ X}
-~~~
+- $( \mathsf{narrow} : p \cdot ( ( c + 1 ) \cdot u ) \le w + 1 )$
+
+- $( i : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\exists T \le w + 1 , \mathsf{letI} \thinspace D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_spare
+    (pos : 0 < p)
+    (narrow : p * ((c + 1) * u) ≤ w + 1)
+    (i : ℕ) :
+    ∃ T ≤ w + 1, letI D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClosedLatticeFamily"]
+    m1["ConeErrorBound"]
+    m2["ConeLattice"]
+    m3["WordSpanning"]
+    m4["StableFamilyData"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CornerBounds.ClosedLatticeFamily](ClosedLatticeFamily.lean) · [CornerBounds.ConeErrorBound](ConeErrorBound.lean) · [Lattice.ConeLattice](../Lattice/ConeLattice.lean) · [Lattice.WordSpanning](../Lattice/WordSpanning.lean) · [CornerBounds.StableFamilyData](StableFamilyData.lean)
 
 ## Files here
 
@@ -76,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Cone | 5 | [CornerBounds/FiltrationHypotheses](FiltrationHypotheses.lean) → [Cone/TwoFiltrations](../Cone/TwoFiltrations.lean) |
 | StableLattices | 2 | [CornerBounds/PairedTopParts](PairedTopParts.lean) → [TopClass/FamilyHypotheses](../../StableLattices/TopClass/FamilyHypotheses.lean) |
 | SheafSequences | 1 | [CornerBounds/TwoSidedWordBound](TwoSidedWordBound.lean) → [SheafSequences/StripBound](../SheafSequences/StripBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

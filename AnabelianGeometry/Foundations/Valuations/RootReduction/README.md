@@ -16,17 +16,50 @@ One exit from this directory is [Congruences](Congruences.lean), imported by [Cu
 
 [RootReduction/Congruences](Congruences.lean) → [ResiduePairingSpecialization/GaloisStableSets](../../Curves/ResiduePairingSpecialization/GaloisStableSets.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Congruences.lean](Congruences.lean#L78) at line 78
+## Statement of `lift_of`
 
-~~~lean
-theorem cl_eval (P Q : E[X]) (hP : ∀ k, P.coeff k ∈ W)
-~~~
+In this directory, [RootReduction.Congruences](Congruences.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L12) at line 12
+- $( F : E [ X ] )$
 
-~~~lean
-theorem rc2RedA2_holds : PadicSections.G.Rc2RedA2 := by
-~~~
+- $( \mathsf{hc} : \forall k , F . \mathsf{coeff} \thinspace k \in W )$
+
+The conclusion is
+
+$$
+F \in \mathsf{Polynomial} . \mathsf{lifts} \thinspace ( \mathsf{algebraMap} \thinspace W \thinspace E )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lift_of
+    (F : E[X])
+    (hc : ∀ k, F.coeff k ∈ W) :
+    F ∈ Polynomial.lifts (algebraMap W E)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConstantsRing"]
+    m1["Congruences"]
+    m2["ConstantLemmas"]
+    m3["TaylorExpansion"]
+    m4["GaloisStableSets"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[FixedRootCount.ConstantsRing](../../FieldTheory/FixedRootCount/ConstantsRing.lean) · [RootReduction.Congruences](Congruences.lean) · [FrobeniusDegree.ConstantLemmas](../FrobeniusDegree/ConstantLemmas.lean) · [RootReduction.TaylorExpansion](TaylorExpansion.lean) · [ResiduePairingSpecialization.GaloisStableSets](../../Curves/ResiduePairingSpecialization/GaloisStableSets.lean)
 
 ## Files here
 
@@ -69,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FieldTheory | 5 | [RootReduction/Main](Main.lean) → [RootCharacterSum/Main](../../FieldTheory/RootCharacterSum/Main.lean) |
 | Curves | 1 | [RootReduction/Congruences](Congruences.lean) → [ResiduePairingSpecialization/GaloisStableSets](../../Curves/ResiduePairingSpecialization/GaloisStableSets.lean) |
 | FundamentalGroups | 1 | [RootReduction/Subgroup](Subgroup.lean) → [FrobeniusCorrespondenceEvaluation/Part01](../../FundamentalGroups/FrobeniusCorrespondenceEvaluation/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [FilledFibre/Ultr
 
 [Lists/Main](Main.lean) → [Ultralimit/DiscFrames](../../FilledFibre/Ultralimit/DiscFrames.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L21) at line 21
+## Statement of `inr_mem_sides`
 
-~~~lean
-theorem exists_listing (two : 2 ≤ m) : ∃ κ > 0, ∀ (v : Vertex m) (V : Finset Rim), (V : Set Rim).Pairwise Rim.Apart → ∀ O ⊆ L.window, IsOpen O → O.Nonempty →
-~~~
+In this directory, [Lists.GridPoints](GridPoints.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L22) at line 22
+- $\lbrace c \rbrace$
 
-~~~lean
-@[ext] structure Rim where
-~~~
+The conclusion is
+
+$$
+. \mathsf{inr} \thinspace c \in \mathsf{sides} \thinspace V \leftrightarrow c \in V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inr_mem_sides
+    {c} :
+    .inr c ∈ sides V ↔ c ∈ V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GeneralHyperplanes"]
+    m1["GridPoints"]
+    m2["GenericGrids"]
+    m3["PolynomialsNearVertex"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Lists.GeneralHyperplanes](GeneralHyperplanes.lean) · [Lists.GridPoints](GridPoints.lean) · [Lists.GenericGrids](GenericGrids.lean) · [Lists.PolynomialsNearVertex](PolynomialsNearVertex.lean)
 
 ## Files here
 
@@ -80,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FilledFibre | 13 | [Lists/Defs](Defs.lean) → [Stokes/AffinoidData](../../FilledFibre/Stokes/AffinoidData.lean) |
 | Canonical | 1 | [Lists/OrbitTubes](OrbitTubes.lean) → [Tubes/Regions](../../Canonical/Atoms/Tubes/Regions.lean) |
 | Hartogs | 1 | [Lists/Main](Main.lean) → [Hartogs/NarrowFrame](../Hartogs/NarrowFrame.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

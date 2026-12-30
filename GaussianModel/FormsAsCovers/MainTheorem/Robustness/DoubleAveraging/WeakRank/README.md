@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Robustness/Doubl
 
 [WeakRank/Main](Main.lean) → [DoubleAveraging/Main](../Main.lean) → … 12 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L107) at line 107
+## Statement of `image_translate`
 
-~~~lean
-theorem gradesMoved : GradesMoved c := (graded_sum c).mono fun _ => .imp fun _ => .imp_right fun h ε pε => (h ε pε).imp fun _ => .imp_right fun h k₁ pk => (h k₁ pk).imp fun _ =>
-~~~
+In this directory, [WeakRank.Main](Main.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Calculus.lean](Calculus.lean#L99) at line 99
+- $( M : \mathsf{Presentation} \thinspace c . R \thinspace \Lambda \thinspace k )$
 
-~~~lean
-theorem move_le {J J' : Site ↪ Site} (j : ∀ s, J (even s) = even s) (j' : ∀ s, J' (even s) = even s) (p : P.Fits (sections _) w) :
-~~~
+- $( a \thinspace g \thinspace \theta )$
+
+The conclusion is
+
+$$
+\mathsf{Formal} . \mathsf{image} \thinspace ( \mathsf{translate} \thinspace c \thinspace M \thinspace g ) \thinspace a \thinspace ( c . \mathsf{act} \thinspace g \thinspace \theta ) = ( \mathsf{Formal} . \mathsf{image} \thinspace M \thinspace a \thinspace \theta ) . \mathsf{along} \thinspace ( c . \mathsf{act} \thinspace g )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem image_translate
+    (M : Presentation c.R Λ k)
+    (a g θ) :
+    Formal.image (translate c M g) a (c.act g θ) = (Formal.image M a θ).along (c.act g)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GenericFibre"]
+    m1["WeakRank.Main"]
+    m2["DoubleAveraging.Main"]
+    m3["LargeScale"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[WeakRank.GenericFibre](GenericFibre.lean) · [WeakRank.Main](Main.lean) · [DoubleAveraging.Main](../Main.lean) · [FirstAveraging.LargeScale](../FirstAveraging/LargeScale.lean)
 
 ## Files here
 
@@ -58,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FirstAveraging | 2 | [WeakRank/Main](Main.lean) → [FirstAveraging/LargeScale](../FirstAveraging/LargeScale.lean) |
 | Main.lean | 1 | [WeakRank/Main](Main.lean) → [DoubleAveraging/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

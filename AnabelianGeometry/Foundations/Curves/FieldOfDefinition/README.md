@@ -16,17 +16,58 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/ThetaFu
 
 [FieldOfDefinition/Main](Main.lean) → [ThetaFunctions/Jacobian](../../Assembly/ThetaFunctions/Jacobian.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L14) at line 14
+## Statement of `add_mem_FbG`
 
-~~~lean
-theorem curveWithFormSixthStatement_holds : CurveWithFormSixthStatement := by
-~~~
+In this directory, [FieldOfDefinition.Coordinates](Coordinates.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basis.lean](Basis.lean#L55) at line 55
+- $\lbrace L : \mathbf{N1} \thinspace K \thinspace \Omega \rbrace$
 
-~~~lean
-theorem UX_le_riemannRochSpace (X : C.Dv) : C.RiemannRochProductSpace X ≤ B.LSp (C.nInf (3 * C.g)) := by
-~~~
+- $\lbrace x \thinspace y : M \rbrace$
+
+- $( \mathsf{hx} : x \in \mathsf{FbG} \thinspace \mathsf{hb} \thinspace L )$
+
+- $( \mathsf{hy} : y \in \mathsf{FbG} \thinspace \mathsf{hb} \thinspace L )$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`.
+
+The conclusion is
+
+$$
+x + y \in \mathsf{FbG} \thinspace \mathsf{hb} \thinspace L
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem add_mem_FbG
+    {L : IntermediateField K Ω}
+    {x y : M}
+    (hx : x ∈ FbG hb L)
+    (hy : y ∈ FbG hb L) :
+    x + y ∈ FbG hb L
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Coordinates"]
+    m1["Basis"]
+    m2["SubspaceDescent"]
+    m3["JacobianData"]
+    m4["Main"]
+    m0 --> m1
+    m0 --> m2
+    m1 --> m3
+    m2 --> m4
+```
+
+[FieldOfDefinition.Coordinates](Coordinates.lean) · [FieldOfDefinition.Basis](Basis.lean) · [FieldOfDefinition.SubspaceDescent](SubspaceDescent.lean) · [ConstantExtension.JacobianData](../ConstantExtension/JacobianData.lean) · [FieldOfDefinition.Main](Main.lean)
 
 ## Files here
 
@@ -61,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CartierDescent | 1 | [FieldOfDefinition/Main](Main.lean) → [CartierDescent/Main](../CartierDescent/Main.lean) |
 | ConstantExtension | 1 | [FieldOfDefinition/Basis](Basis.lean) → [ConstantExtension/JacobianData](../ConstantExtension/JacobianData.lean) |
 | DerivationExtension | 1 | [FieldOfDefinition/Main](Main.lean) → [DerivationExtension/RationalCoordinates](../DerivationExtension/RationalCoordinates.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

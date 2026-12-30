@@ -16,17 +16,45 @@ One exit from this directory is [Action](Action.lean), imported by [Automorphy/A
 
 [IwahoriHecke/Action](Action.lean) → [AlgebraicModule/IwahoriAction](../../../../AllFieldsProofs/EveryField/Automorphy/AlgebraicModule/IwahoriAction.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Action.lean](Action.lean#L165) at line 165
+## Statement of `Good.reps`
 
-~~~lean
-theorem U_mem [NeZero N] (hz : ‖(z : K)‖ ≤ 1) : U N z j ∈ ring (mon K N) := Subring.subset_closure ⟨_, stepDiagonal_mem_monoid hz, rfl⟩
-~~~
+In this directory, [IwahoriHecke.HeckeRepresentatives](HeckeRepresentatives.lean#L59) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BernsteinRelations.lean](BernsteinRelations.lean#L37) at line 37
+- $( h : \mathsf{Good} \thinspace J \thinspace B \thinspace x )$
 
-~~~lean
-theorem exists_perm_mon (π : Equiv.Perm (Fin N)) (h0 : π 0 = 0) : ∃ τ ∈ ring (mon K N), ∃ τ' ∈ ring (mon K N), Commute τ τ' ∧
-~~~
+The conclusion is
+
+$$
+\exists ( n : \mathbb{N} ) \thinspace ( r : \mathsf{Fin} \thinspace n \to J ) , \mathsf{Reps} \thinspace x \thinspace r \land \forall i , ( r \thinspace i ) . 1 \in B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Good.reps
+    (h : Good J B x) :
+    ∃ (n : ℕ) (r : Fin n → J), Reps x r ∧ ∀ i, (r i).1 ∈ B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PermutationModules"]
+    m1["HeckeRepresentatives"]
+    m2["CosetEvaluation"]
+    m3["PositiveDoubleCosets"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[IwahoriLevel.PermutationModules](../../../IwahoriLevel/PermutationModules.lean) · [IwahoriHecke.HeckeRepresentatives](HeckeRepresentatives.lean) · [IwahoriHecke.CosetEvaluation](CosetEvaluation.lean) · [OrdinaryResolution.PositiveDoubleCosets](../OrdinaryResolution/PositiveDoubleCosets.lean)
 
 ## Files here
 
@@ -61,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | OrdinaryResolution | 2 | [IwahoriHecke/Action](Action.lean) → [OrdinaryResolution/ContractingDiagonal](../OrdinaryResolution/ContractingDiagonal.lean) |
 | TestComplex | 2 | [IwahoriHecke/BernsteinRelations](BernsteinRelations.lean) → [TestComplex/RootPermutation](../TestComplex/RootPermutation.lean) |
 | CriticalModule | 1 | [IwahoriHecke/Defs](Defs.lean) → [CriticalModule/Defs](../CriticalModule/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

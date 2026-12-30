@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [FontaineMazur/Gr
 
 [MatrixIndices/Main](Main.lean) → [GrowingRank/GroundExistence](../GroundExistence.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L97) at line 97
+## Statement of `Has.le_deg`
 
-~~~lean
-theorem nonempty_beside : Nonempty ((formats R Q).Beside ((realises Q).families R) p) := by
-~~~
+In this directory, [MatrixIndices.LimitSystem](LimitSystem.lean#L144) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SubspacesReadInLimit.lean](SubspacesReadInLimit.lean#L151) at line 151
+- $\lbrace S : V . W . \mathsf{Sub} \thinspace \iota \rbrace$
 
-~~~lean
-theorem tendsto_lengthMod (𝔭) {S U : ∀ k, X.M.Sub (α k)} {d : ℝ} (hS : V.system.FinDeg (V.read R p S))
-~~~
+- $\lbrace a \rbrace$
+
+- $( h : V . \mathsf{Has} \thinspace S \thinspace a )$
+
+The conclusion is
+
+$$
+V . \mathsf{system} . \mathsf{FinDeg} \thinspace S \land a \le V . \mathsf{system} . \mathsf{deg} \thinspace 0 \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Has.le_deg
+    {S : V.W.Sub ι}
+    {a}
+    (h : V.Has S a) :
+    V.system.FinDeg S ∧ a ≤ V.system.deg 0 S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Volume"]
+    m1["LimitSystem"]
+    m2["System"]
+    m3["SubspacesReadInLimit"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[MatrixIndices.Volume](Volume.lean) · [MatrixIndices.LimitSystem](LimitSystem.lean) · [Model.System](../../Model/System.lean) · [MatrixIndices.SubspacesReadInLimit](SubspacesReadInLimit.lean)
 
 ## Files here
 
@@ -61,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GroundExistence.lean | 1 | [MatrixIndices/Main](Main.lean) → [GrowingRank/GroundExistence](../GroundExistence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

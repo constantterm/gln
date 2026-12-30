@@ -16,17 +16,49 @@ One exit from this directory is [RightInvariance](RightInvariance.lean), importe
 
 [SphericalCommutativity/RightInvariance](RightInvariance.lean) → [RetractData/CochainProjection](../../HomologicalAlgebra/RetractData/CochainProjection.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RightInvariance.lean](RightInvariance.lean#L70) at line 70
+## Statement of `go_iff`
 
-~~~lean
-lemma f_inv (c : Coef B) (W0 : BasicWeightData D) (𝔞 : Ideal (LevelWeightDiamondAlgebra D c n)) (f : Fu D (LevelSubgroup D n cc) (coefficientModuleRep D c W0 n 𝔞 cc))
-~~~
+In this directory, [SphericalCommutativity.LeviSpherical](LeviSpherical.lean#L14) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GlobalRepresentatives.lean](GlobalRepresentatives.lean#L178) at line 178
+- $\lbrace g : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace D . N ) \thinspace ( w . \mathsf{adicCompletion} \thinspace D . K ) \rbrace$
 
-~~~lean
-theorem doubleCosetOperator_apply_eq_sum_of_trivial_action {U : Subgroup (FiniteAdelicGL₁₁ D)} {ρ : Representation R U M} {t : FiniteAdelicGL₁₁ D} {ψ : FuR D U ρ ⟶ FuR D U ρ}
-~~~
+Here $\mathbf{N1}$ denotes `IntegralGeneralLinear`.
+
+The conclusion is
+
+$$
+g \in \mathbf{N1}_{3} \thinspace D \thinspace w \leftrightarrow g \in \mathbf{N1}_{4} \thinspace w \thinspace D . N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma go_iff
+    {g : GL (Fin D.N) (w.adicCompletion D.K)} :
+    g ∈ IntegralGeneralLinear₃ D w ↔ g ∈ IntegralGeneralLinear₄ w D.N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AntiInvolution"]
+    m1["LeviSpherical"]
+    m2["BlockCartanDecomposition"]
+    m3["DoubleCoset<br/>Representatives"]
+    m4["Part01"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SphericalCommutativity.AntiInvolution](AntiInvolution.lean) · [SphericalCommutativity.LeviSpherical](LeviSpherical.lean) · [SphericalCommutativity.BlockCartanDecomposition](BlockCartanDecomposition.lean) · [CochainOperators.DoubleCosetRepresentatives](../../Statements/CochainOperators/DoubleCosetRepresentatives.lean) · [CohomologyComparison.Part01](../../Families/CohomologyComparison/Part01.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PositiveSymmetry | 2 | [SphericalCommutativity/GlobalRepresentatives](GlobalRepresentatives.lean) → [PositiveSymmetry/BlockSide](../PositiveSymmetry/BlockSide.lean) |
 | SolubleLayers | 2 | [SphericalCommutativity/Main](Main.lean) → [Assembly/HidaTower](../../../SolubleLayers/LinearMethod/Assembly/HidaTower.lean) |
 | DisjointSupport | 1 | [SphericalCommutativity/RightInvariance](RightInvariance.lean) → [DisjointSupport/SupportedElements](../DisjointSupport/SupportedElements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

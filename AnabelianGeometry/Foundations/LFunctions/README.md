@@ -16,17 +16,45 @@ One exit from this directory is [LPolynomialDegree/DegreeOfPlaces](LPolynomialDe
 
 [LPolynomialDegree/DegreeOfPlaces](LPolynomialDegree/DegreeOfPlaces.lean) → [ProjectiveLine/LinearPrimes](../Curves/ProjectiveLine/LinearPrimes.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [LPolynomialDegree/DegreeOfPlaces.lean](LPolynomialDegree/DegreeOfPlaces.lean#L46) at line 46
+## Statement of `unit_iff`
 
-~~~lean
-theorem lineLPolynomialDegreeLeTwo_of (hg : RamifiedSUnitLPolynomialBound) (hl : ProjectiveLineFourPlaces) : SUnitExceptionalSet.LineLPolynomialDegreeLeTwo := by
-~~~
+In this subtree, [GeometricTower.IntegerRing](GeometricTower/IntegerRing.lean#L79) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LPolynomialDivisibility/ExceptionalSet.lean](LPolynomialDivisibility/ExceptionalSet.lean#L65) at line 65
+- $( o : \mathsf{OO} )$
 
-~~~lean
-theorem reductionHypothesisOfKummer_of (h0 : ExceptionalSetUniformlyBounded) (h1 : SourceLPolynomialDegreeBound) (h1v : LineLPolynomialDegreeLeTwo) (hu : SourceMonomialIsSUnit) (hq : TeichmullerRingFini…
-~~~
+The conclusion is
+
+$$
+\mathsf{IsUnit} \thinspace o \leftrightarrow \mathsf{NN} \thinspace ( o : E ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unit_iff
+    (o : OO) :
+    IsUnit o ↔ NN (o : E) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["IntegerRing"]
+    m2["IntegerEmbedding"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[GeometricTower.Defs](GeometricTower/Defs.lean) · [GeometricTower.IntegerRing](GeometricTower/IntegerRing.lean) · [StableLattice.IntegerEmbedding](../Lattices/StableLattice/IntegerEmbedding.lean) · [SquareRoots.Main](../LocalFields/SquareRoots/Main.lean)
 
 ## Subdirectories
 
@@ -110,5 +138,3 @@ theorem reductionHypothesisOfKummer_of (h0 : ExceptionalSetUniformlyBounded) (h1
 | Assembly | 51 | [ArtinInduction/ConstantField](ArtinInduction/ConstantField.lean) → [FunctionalEquation/Part04](../Assembly/FunctionalEquation/Part04.lean) |
 | ClassFieldTheory | 41 | [FunctionalEquation/Defs](FunctionalEquation/Defs.lean) → [Reciprocity/PrincipalDivisorDegree](../ClassFieldTheory/Reciprocity/PrincipalDivisorDegree.lean) |
 | TraceFormula | 25 | [BrauerInduction/LocalFrobenius](BrauerInduction/LocalFrobenius.lean) → [CocycleTrace/Corestriction](../TraceFormula/CocycleTrace/Corestriction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

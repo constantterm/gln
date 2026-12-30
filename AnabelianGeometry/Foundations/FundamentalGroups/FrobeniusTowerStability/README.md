@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/GoodRed
 
 [FrobeniusTowerStability/Main](Main.lean) → [GoodReduction/PointPushing](../../Assembly/GoodReduction/PointPushing.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `valuation_lt_one_iff_mem_and_inv_notMem₄`
 
-~~~lean
-theorem frobenius_keeps_lower_tower_holds : FrobeniusPreservesTower := by
-~~~
+In this directory, [FrobeniusTowerStability.InertiaTransport](InertiaTransport.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TowerPreserved.lean](TowerPreserved.lean#L22) at line 22
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem ringEquiv_mem_twT_of_placeSet_stable (l : ℕ) (S : Set (HPlace k L)) (x : HPlace k L)
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $( V : \mathbf{N1} \thinspace K )$
+
+- $( b : K )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+V . \mathsf{valuation} \thinspace b \lt 1 \leftrightarrow b \in V \land ( b = 0 \lor b^{-1} \notin V )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_lt_one_iff_mem_and_inv_notMem₄
+    {K : Type}
+    [Field K]
+    (V : ValuationSubring K)
+    (b : K) :
+    V.valuation b < 1 ↔ b ∈ V ∧ (b = 0 ∨ b⁻¹ ∉ V)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SemilinearTransport"]
+    m1["InertiaTransport"]
+    m2["LayerImage"]
+    m3["TowerPreserved"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[FrobeniusTowerStability.SemilinearTransport](SemilinearTransport.lean) · [FrobeniusTowerStability.InertiaTransport](InertiaTransport.lean) · [FrobeniusTowerStability.LayerImage](LayerImage.lean) · [FrobeniusTowerStability.TowerPreserved](TowerPreserved.lean)
 
 ## Files here
 
@@ -60,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [FrobeniusTowerStability/Main](Main.lean) → [GoodReduction/PointPushing](../../Assembly/GoodReduction/PointPushing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

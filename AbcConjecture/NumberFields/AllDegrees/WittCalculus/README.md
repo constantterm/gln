@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [AllDegrees/TwoPa
 
 [WittCalculus/Main](Main.lean) → [TwoParameters/AdicCalculus](../TwoParameters/AdicCalculus.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L28) at line 28
+## Statement of `mem_wordSpace`
 
-~~~lean
-theorem calcAdicOf (hT : ThresholdLaws) : CalcAdicOf :=
-~~~
+In this directory, [WittCalculus.StageInduction](StageInduction.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RelationProducts.lean](RelationProducts.lean#L463) at line 463
+- $\lbrace w : \mathsf{LatticeWord} \thinspace ( \mathsf{Letter} \thinspace L \thinspace V ) \rbrace$
 
-~~~lean
-theorem relStage : RelStage := by
-~~~
+- $\lbrace Q : O \thinspace ( \mathsf{JetTheory} . \mathsf{Kb} \thinspace p ) \thinspace \mathsf{dep} \rbrace$
+
+The conclusion is
+
+$$
+Q \in \mathsf{wordSpace} \thinspace p \thinspace \mathsf{dep} \thinspace N \thinspace y \thinspace w \leftrightarrow \mathsf{InWord} \thinspace p \thinspace \mathsf{dep} \thinspace N \thinspace y \thinspace w \thinspace Q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_wordSpace
+    {w : LatticeWord (Letter L V)}
+    {Q : O (JetTheory.Kb p) dep} :
+    Q ∈ wordSpace p dep N y w ↔ InWord p dep N y w Q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalAlgebraStatements"]
+    m1["StageInduction"]
+    m2["SubmoduleDegrees"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[WittCalculus.LocalAlgebraStatements](LocalAlgebraStatements.lean) · [WittCalculus.StageInduction](StageInduction.lean) · [Calculus.SubmoduleDegrees](../../Calculus/SubmoduleDegrees.lean) · [WittCalculus.Main](Main.lean)
 
 ## Subdirectories
 
@@ -82,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TwoParameters | 5 | [WittCalculus/Main](Main.lean) → [TwoParameters/AdicCalculus](../TwoParameters/AdicCalculus.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

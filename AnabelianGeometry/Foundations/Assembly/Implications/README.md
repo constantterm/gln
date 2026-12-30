@@ -16,17 +16,44 @@ One exit from this directory is [Part07](Part07.lean), imported by [Assembly/Cur
 
 [Implications/Part07](Part07.lean) → [CurveModels/Main](../CurveModels/Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part07.lean](Part07.lean#L534) at line 534
+## Statement of `chain_holds`
 
-~~~lean
-theorem holds : PadicSections.G.AssembledHypothesisBundle.P where
-~~~
+In this directory, [Implications.Chain](Chain.lean#L21) gives the following theorem. Section variables and instances remain in scope.
 
-From [Chain.lean](Chain.lean#L21) at line 21
+Here $\mathbf{N1}$ denotes `StableImageTrace`.
 
-~~~lean
-theorem chain_holds : PadicSections.G.StableImageTrace.Chain := by
-~~~
+The conclusion is
+
+$$
+\mathsf{PadicSections} . G . \mathbf{N1} . \mathsf{Chain}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem chain_holds :
+    PadicSections.G.StableImageTrace.Chain
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TraceAlongChain"]
+    m1["Chain"]
+    m2["Reduction"]
+    m3["FromHypotheses"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[FrobeniusModels.TraceAlongChain](../../Algebra/FrobeniusModels/TraceAlongChain.lean) · [Implications.Chain](Chain.lean) · [WittLiftTrace.Reduction](../../FormalGeometry/WittLiftTrace/Reduction.lean) · [FrobeniusModels.FromHypotheses](../FrobeniusModels/FromHypotheses.lean)
 
 ## Files here
 
@@ -63,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | CurveModels | 1 | [Implications/Part07](Part07.lean) → [CurveModels/Main](../CurveModels/Main.lean) |
 | FormalGeometry | 1 | [Implications/Chain](Chain.lean) → [WittLiftTrace/Reduction](../../FormalGeometry/WittLiftTrace/Reduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Balls/Local/Loca
 
 [ExactPoints/Main](Main.lean) → [Local/LocalProportions](../Local/LocalProportions.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L58) at line 58
+## Statement of `pow_le_of_forall`
 
-~~~lean
-theorem Ideal.exists_images (h : S.Ideal (subsystemClassMk C N A)) (n : Nef ξ) : ∃ (p : S.AnySpot) (im : (Fun k).Sub Unit → p.L.Sub Unit),
-~~~
+In this directory, [ExactPoints.IdealModule](IdealModule.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FunctionValues.lean](FunctionValues.lean#L38) at line 38
+- $( h : \forall f : \mathsf{Mat} \thinspace \mathsf{Unit} \thinspace \iota , X \le Y . \mathsf{comap} \thinspace f )$
 
-~~~lean
-theorem exists_spot : ∃ ψ : Spot S.V.const S.V.field (FieldUltrapower m.𝒰 (Fun k)), ψ.sites = m.sites ∧ ψ.base = (udiag _ _).toPartialFieldEmb _ ∧
-~~~
+The conclusion is
+
+$$
+X . \mathsf{pow} \thinspace \iota \le Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pow_le_of_forall
+    (h : ∀ f : Mat Unit ι, X ≤ Y.comap f) :
+    X.pow ι ≤ Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SubsheafSections"]
+    m1["IdealModule"]
+    m2["FunctionValues"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ExactPoints.SubsheafSections](SubsheafSections.lean) · [ExactPoints.IdealModule](IdealModule.lean) · [ExactPoints.FunctionValues](FunctionValues.lean) · [ExactPoints.Main](Main.lean)
 
 ## Files here
 
@@ -65,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Local | 1 | [ExactPoints/Main](Main.lean) → [Local/LocalProportions](../Local/LocalProportions.lean) |
 | Matrix | 1 | [ExactPoints/Main](Main.lean) → [Matrix/HammingWords](../Matrix/HammingWords.lean) |
 | SteinbergRankThree | 1 | [ExactPoints/Main](Main.lean) → [GaussianFlags/NefClasses](../../../../SteinbergRankThree/Descent/Tower/Construction/Balls/GaussianFlags/NefClasses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

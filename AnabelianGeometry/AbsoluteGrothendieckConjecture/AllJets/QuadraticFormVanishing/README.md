@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [QuadraticFormVanishing/Main](Main.lean) → [AllJets/AuxiliaryTheorems](../AuxiliaryTheorems.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L17) at line 17
+## Statement of `relatorPrefix_mem_abelianisationKernel`
 
-~~~lean
-theorem degreeTwoFormVanishes_of_generatorsExist (hTA : SenOperatorBasicFacts p) (hGEN : GenericOrGeneratorStatement p) (hNRM : FunctionNormBound p) (weaklySpecialConjugate₂ : ConjugationShiftsByDirecti…
-~~~
+In this directory, [QuadraticFormVanishing.FamilyExistence](FamilyExistence.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LevelForm.lean](LevelForm.lean#L86) at line 86
+- $( i : \mathbb{N} )$
 
-~~~lean
-theorem exists_weightZero_bounded_trace_eq (hV : V.Normal) (hB : Bas p ρ T V) {n : ℕ} (t : Fin n → F)
-~~~
+Here $\mathbf{N1}$ denotes `AbelianisationKernel`.
+
+The conclusion is
+
+$$
+\mathsf{pf} \thinspace \alpha \thinspace \beta \thinspace i \in \mathbf{N1} \thinspace p \thinspace V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem relatorPrefix_mem_abelianisationKernel
+    (i : ℕ) :
+    pf α β i ∈ AbelianisationKernel p V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FunctionalFamilies"]
+    m1["FamilyExistence"]
+    m2["CycleUniqueness"]
+    m3["PrescribedDifferences"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[QuadraticFormVanishing.FunctionalFamilies](FunctionalFamilies.lean) · [QuadraticFormVanishing.FamilyExistence](FamilyExistence.lean) · [QuadraticFormVanishing.CycleUniqueness](CycleUniqueness.lean) · [FiniteOrderOperators.PrescribedDifferences](../FiniteOrderOperators/PrescribedDifferences.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 5 | [QuadraticFormVanishing/CycleUniqueness](CycleUniqueness.lean) → [QuadraticFormVanishing/CycleUniqueness](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/AllJets/QuadraticFormVanishing/CycleUniqueness.lean) |
 | AuxiliaryTheorems.lean | 1 | [QuadraticFormVanishing/Main](Main.lean) → [AllJets/AuxiliaryTheorems](../AuxiliaryTheorems.lean) |
 | FiniteOrderOperators | 1 | [QuadraticFormVanishing/FamilyExistence](FamilyExistence.lean) → [FiniteOrderOperators/PrescribedDifferences](../FiniteOrderOperators/PrescribedDifferences.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

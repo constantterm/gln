@@ -16,17 +16,60 @@ One exit from this directory is [PicardTorsionCount](PicardTorsionCount.lean), i
 
 [TowerKummerTheory/PicardTorsionCount](PicardTorsionCount.lean) → [LocalPowerRoots/FiniteRepresentatives](../../Curves/LocalPowerRoots/FiniteRepresentatives.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PicardTorsionCount.lean](PicardTorsionCount.lean#L74) at line 74
+## Statement of `exists_const_of_isDivOf_zero`
 
-~~~lean
-theorem card_divisibleDivisorUnits_quot_eq_picTorsion (hB : PadicSections.V.CurveBasicProperties.{0}) (hD : PadicSections.V.PrincipalDivisorDegreeZero₄.{0}) (hF : IsFunField k F)
-~~~
+In this directory, [TowerKummerTheory.PicardTorsion](PicardTorsion.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PicardTorsion.lean](PicardTorsion.lean#L45) at line 45
+- $( \mathsf{hB} : \mathsf{PadicSections} . V . \mathbf{N1} . \lbrace 0 \rbrace )$
 
-~~~lean
-theorem exists_const_of_isDivOf_zero (hB : PadicSections.V.CurveBasicProperties.{0}) (hF : IsFunField k F) {f : F}
-~~~
+- $( \mathsf{hF} : \mathsf{IsFunField} \thinspace k \thinspace F )$
+
+- $\lbrace f : F \rbrace$
+
+- $( \mathsf{hf} : \mathsf{IsDivOf} \thinspace k \thinspace F \thinspace f \thinspace 0 )$
+
+Here $\mathbf{N1}$ denotes `CurveBasicProperties`.
+
+The conclusion is
+
+$$
+\exists c : k , \mathsf{algebraMap} \thinspace k \thinspace F \thinspace c = f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_const_of_isDivOf_zero
+    (hB : PadicSections.V.CurveBasicProperties.{0})
+    (hF : IsFunField k F)
+    {f : F}
+    (hf : IsDivOf k F f 0) :
+    ∃ c : k, algebraMap k F c = f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DegreeZeroClasses"]
+    m1["PicardTorsion"]
+    m2["BasicProperties"]
+    m3["ClassicalTheorems"]
+    m4["ClassMap"]
+    m5["KummerCharacter"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[DivisorClasses.DegreeZeroClasses](../../FinitenessOfRationalPoints/DivisorClasses/DegreeZeroClasses.lean) · [TowerKummerTheory.PicardTorsion](PicardTorsion.lean) · [CurveStatements.BasicProperties](../../CurvesGoodReduction/CurveStatements/BasicProperties.lean) · [CurveStatements.ClassicalTheorems](../../CurvesGoodReduction/CurveStatements/ClassicalTheorems.lean) · [TowerKummerTheory.ClassMap](ClassMap.lean) · [TowerKummerTheory.KummerCharacter](KummerCharacter.lean)
 
 ## Files here
 
@@ -71,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FieldTheory | 3 | [TowerKummerTheory/RootsOfUnity](RootsOfUnity.lean) → [KummerOnChains/OrderDivisibility](../../FieldTheory/KummerOnChains/OrderDivisibility.lean) |
 | KummerCharacters | 3 | [TowerKummerTheory/RootsOfUnity](RootsOfUnity.lean) → [KummerCharacters/RootsInTower](../KummerCharacters/RootsInTower.lean) |
 | GenusZeroUniqueness | 2 | [TowerKummerTheory/LayerLemmas](LayerLemmas.lean) → [GenusZeroUniqueness/CuspStabilizers](../GenusZeroUniqueness/CuspStabilizers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

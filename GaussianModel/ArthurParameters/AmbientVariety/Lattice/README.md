@@ -16,17 +16,42 @@ One exit from this directory is [ProjectiveQuotient](ProjectiveQuotient.lean), i
 
 [Lattice/ProjectiveQuotient](ProjectiveQuotient.lean) → [AmbientVariety/Main](../Main.lean) → … 4 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ProjectiveQuotient.lean](ProjectiveQuotient.lean#L138) at line 138
+## Statement of `between_iff`
 
-~~~lean
-theorem Locus.nonempty [IsSmallLattice Γ] (l : a < b) (l' : b < F.q * a) : Nonempty (Locus 𝒯 Γ a b) :=
-~~~
+In this directory, [Lattice.Components](Components.lean#L29) gives the following theorem. Section variables and instances remain in scope.
 
-From [InvariantForms.lean](InvariantForms.lean#L95) at line 95
+The conclusion is
 
-~~~lean
-theorem IsForm.exists_modular (h : IsForm U a b f) (l : a < b) (l' : b < F.q * a) (u : Closed U)
-~~~
+$$
+z . \mathsf{Between} \thinspace A \thinspace B \leftrightarrow A \le z . \mathsf{bot} \land z . \mathsf{top} \le B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem between_iff :
+    z.Between A B ↔ A ≤ z.bot ∧ z.top ≤ B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Components"]
+    m2["Forms"]
+    m3["Locus"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Lattice.Defs](Defs.lean) · [Lattice.Components](Components.lean) · [Lattice.Forms](Forms.lean) · [Lattice.Locus](Locus.lean)
 
 ## Files here
 
@@ -64,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FormalScheme | 5 | [Lattice/Charts](Charts.lean) → [FormalScheme/SmallSheets](../FormalScheme/SmallSheets.lean) |
 | Main.lean | 1 | [Lattice/ProjectiveQuotient](ProjectiveQuotient.lean) → [AmbientVariety/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

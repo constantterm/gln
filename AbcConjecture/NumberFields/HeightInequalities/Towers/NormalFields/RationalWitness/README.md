@@ -16,11 +16,59 @@ One exit from this directory is [TraceDual](TraceDual.lean), imported by [Points
 
 [RationalWitness/TraceDual](TraceDual.lean) → [WitnessTraces/CommonDenominator](../../../Points/WitnessTraces/CommonDenominator.lean) → … 5 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [TraceDual.lean](TraceDual.lean#L343) at line 343
+## Statement of `exists_int_trace`
 
-~~~lean
-theorem trace_natCast_mul {E : Type} [Field E] [NumberField E] (m : ℕ) (x : E) :
-~~~
+In this directory, [RationalWitness.TraceDual](TraceDual.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace E : \mathsf{Type} \rbrace$
+
+- $[ \mathsf{Field} \thinspace E ]$
+
+- $[ \mathsf{NumberField} \thinspace E ]$
+
+- $\lbrace x : E \rbrace$
+
+- $( \mathsf{hx} : \mathsf{IsIntegral} \thinspace \mathbb{Z} \thinspace x )$
+
+The conclusion is
+
+$$
+\exists m : \mathbb{Z} , ( m : \mathbb{Q} ) = \mathsf{Algebra} . \mathsf{trace} \thinspace \mathbb{Q} \thinspace E \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_int_trace
+    {E : Type}
+    [Field E]
+    [NumberField E]
+    {x : E}
+    (hx : IsIntegral ℤ x) :
+    ∃ m : ℤ, (m : ℚ) = Algebra.trace ℚ E x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NormalFields"]
+    m1["TraceDual"]
+    m2["CommonDenominator"]
+    m3["Main"]
+    m4["IntegralDegree"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[TripleExponential.NormalFields](../../../../Vojta/TripleExponential/NormalFields.lean) · [RationalWitness.TraceDual](TraceDual.lean) · [WitnessTraces.CommonDenominator](../../../Points/WitnessTraces/CommonDenominator.lean) · [WitnessTraces.Main](../../../Points/WitnessTraces/Main.lean) · [NormalFields.IntegralDegree](../IntegralDegree.lean)
 
 ## Files here
 
@@ -45,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Points | 1 | [RationalWitness/TraceDual](TraceDual.lean) → [WitnessTraces/CommonDenominator](../../../Points/WitnessTraces/CommonDenominator.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

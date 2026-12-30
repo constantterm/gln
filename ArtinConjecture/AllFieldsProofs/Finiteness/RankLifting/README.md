@@ -16,11 +16,62 @@ One exit from this directory is [OneDegree](OneDegree.lean), imported by [Patche
 
 [RankLifting/OneDegree](OneDegree.lean) → [ChartFiniteness/RankLifting](../../PatchedComplexes/ChartFiniteness/RankLifting.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OneDegree.lean](OneDegree.lean#L120) at line 120
+## Statement of `isUnit_of_isUnit_mod_of_isNilpotent`
 
-~~~lean
-theorem rankAt_lift' (q : A) (nil : IsNilpotent q) (Y : ArtinAllFields.OperatorCalculus.Cx A) (e b : ℕ) (hb : 2 * e < b)
-~~~
+In this directory, [RankLifting.OneDegree](OneDegree.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace q : A \rbrace$
+
+- $( \mathsf{nil} : \mathsf{IsNilpotent} \thinspace q )$
+
+- $\lbrace b : \mathbb{N} \rbrace$
+
+- $( \mathsf{hb} : 0 \lt b )$
+
+- $\lbrace h : A \rbrace$
+
+- $( u : \mathsf{IsUnit} \thinspace ( \mathbf{N1} . \mathbf{N2} . \mathbf{N3} \thinspace A \thinspace q \thinspace b \thinspace h ) )$
+
+Here $\mathbf{N1}$ denotes `ArtinAllFieldsProofs`, $\mathbf{N2}$ denotes `BlockStagewiseFiniteness`, $\mathbf{N3}$ denotes `quotientSpanPowMk`.
+
+The conclusion is
+
+$$
+\mathsf{IsUnit} \thinspace h
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isUnit_of_isUnit_mod_of_isNilpotent
+    {q : A}
+    (nil : IsNilpotent q)
+    {b : ℕ}
+    (hb : 0 < b)
+    {h : A}
+    (u : IsUnit (ArtinAllFieldsProofs.BlockStagewiseFiniteness.quotientSpanPowMk A q b h)) :
+    IsUnit h
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RankModuloIdeal"]
+    m1["OneDegree"]
+    m2["BlockDefs"]
+    m3["RankLifting"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Riesz.RankModuloIdeal](../../../AllFields/RigidSpaces/Riesz/RankModuloIdeal.lean) · [RankLifting.OneDegree](OneDegree.lean) · [ChartFiniteness.BlockDefs](../../PatchedComplexes/ChartFiniteness/BlockDefs.lean) · [ChartFiniteness.RankLifting](../../PatchedComplexes/ChartFiniteness/RankLifting.lean)
 
 ## Files here
 
@@ -46,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PatchedComplexes | 1 | [RankLifting/OneDegree](OneDegree.lean) → [ChartFiniteness/RankLifting](../../PatchedComplexes/ChartFiniteness/RankLifting.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

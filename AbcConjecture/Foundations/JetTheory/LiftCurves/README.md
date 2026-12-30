@@ -16,17 +16,47 @@ One exit from this directory is [CurveBounds](CurveBounds.lean), imported by [Fo
 
 [LiftCurves/CurveBounds](CurveBounds.lean) → [JetTheory/LiftLabels](../LiftLabels.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CurveBounds.lean](CurveBounds.lean#L164) at line 164
+## Statement of `lines_of_zero`
 
-~~~lean
-theorem six_b {q : UniformVariablePoint W (j + 1)} (hq : O.Lift (WindowUpperEndNNReal η l) (psi η l) q) (g : FinitaryGLZModPow p j) (C : Finset (OnePoint (ZMod p))) (s) :
-~~~
+In this directory, [LiftCurves.Profiles](Profiles.lean#L77) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwoGradings.lean](TwoGradings.lean#L117) at line 117
+- $( h : \gamma \thinspace \mu = 0 )$
 
-~~~lean
-theorem dist_plane (hd : LinearIndependent (ZMod p) ![d, d']) (ha : IsBoundedBorelProfile p a) (hb : IsBoundedBorelProfile p b)
-~~~
+The conclusion is
+
+$$
+\mathsf{onLine} \thinspace k \thinspace \gamma \thinspace \mu = 0 \land \mathsf{offLine} \thinspace \gamma \thinspace \mu = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lines_of_zero
+    (h : γ μ = 0) :
+    onLine k γ μ = 0 ∧ offLine γ μ = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TwoGradings"]
+    m1["Profiles"]
+    m2["CurveBounds"]
+    m3["LiftLabels"]
+    m4["Plane"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[LiftCurves.TwoGradings](TwoGradings.lean) · [LiftCurves.Profiles](Profiles.lean) · [LiftCurves.CurveBounds](CurveBounds.lean) · [JetTheory.LiftLabels](../LiftLabels.lean) · [TileCurves.Plane](../../WittJets/ExactJets/TileCurves/Plane.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | WittJets | 3 | [LiftCurves/CurveBounds](CurveBounds.lean) → [TileCurves/Plane](../../WittJets/ExactJets/TileCurves/Plane.lean) |
 | LiftLabels.lean | 1 | [LiftCurves/CurveBounds](CurveBounds.lean) → [JetTheory/LiftLabels](../LiftLabels.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

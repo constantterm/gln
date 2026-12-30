@@ -16,11 +16,49 @@ One exit from this directory is [Statement](Statement.lean), imported by [Proofs
 
 [LiftsWithoutProducts/Statement](Statement.lean) → [LiftsWithoutProducts/Main](../Proofs/LiftsWithoutProducts/Main.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L12) at line 12
+## Statement of `inverseSystem_add`
 
-~~~lean
-def PoleOrderSumOfProducts : Prop := ∀ (k : Type) [Field k] [NumberField k] [AdeleTopologyProperties k] (v : Pl k) (r : ℕ) (c : Fin r → Form k) (d : Form k) (W : RealIsobaricSum k) (β : List ℂ) (o : Fin…
-~~~
+In a related module on the import path, [LiftsWithoutProducts.BoundedParameters](../Proofs/LiftsWithoutProducts/BoundedParameters.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( a \thinspace b : \mathsf{Sys} \thinspace k )$
+
+The conclusion is
+
+$$
+\mathsf{iv} \thinspace ( a + b ) = \mathsf{iv} \thinspace a + \mathsf{iv} \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inverseSystem_add
+    (a b : Sys k) :
+    iv (a + b) = iv a + iv b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LiftsWithout<br/>Products.Statement"]
+    m1["BoundedParameters"]
+    m2["OneFinitePlace"]
+    m3["ExactTransfers.Statement"]
+    m4["WeakLiftConsequences"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[LiftsWithoutProducts.Statement](Statement.lean) · [LiftsWithoutProducts.BoundedParameters](../Proofs/LiftsWithoutProducts/BoundedParameters.lean) · [BoundedCoefficients.OneFinitePlace](../BoundedCoefficients/OneFinitePlace.lean) · [ExactTransfers.Statement](../ExactTransfers/Statement.lean) · [Background.WeakLiftConsequences](../Background/WeakLiftConsequences.lean) · [LiftsWithoutProducts.Main](../Proofs/LiftsWithoutProducts/Main.lean)
 
 ## Files here
 
@@ -48,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Proofs | 4 | [LiftsWithoutProducts/Statement](Statement.lean) → [LiftsWithoutProducts/Main](../Proofs/LiftsWithoutProducts/Main.lean) |
 | SelbergClass | 1 | [LiftsWithoutProducts/Statement](Statement.lean) → [SelbergClass/Statement](../SelbergClass/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

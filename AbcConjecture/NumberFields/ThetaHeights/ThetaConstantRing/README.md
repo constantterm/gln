@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [ThetaHeights/Lev
 
 [ThetaConstantRing/Main](Main.lean) → [Level/ThetaCone](../Level/ThetaCone.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L87) at line 87
+## Statement of `eval_one_weightedLift`
 
-~~~lean
-theorem frameAlgebraicOut (h : FrameJacobianIntegral) : AbcNumberFields.ThetaHeights.FrameAlgebraicOut :=
-~~~
+In this directory, [ThetaConstantRing.GradedNormalisation](GradedNormalisation.lean#L43) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrameJacobianAlgebraicValues.lean](FrameJacobianAlgebraicValues.lean#L102) at line 102
+- $( W : \tau \to \mathbb{N} )$
 
-~~~lean
-theorem frame_algebraic_out_of_holds : FrameAlgebraicOutOf := by
-~~~
+- $( P : \mathsf{MvPolynomial} \thinspace \tau \thinspace \mathbb{Q} )$
+
+The conclusion is
+
+$$
+( \mathsf{weightedLift} \thinspace W \thinspace P ) . \mathsf{eval} \thinspace 1 = P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma eval_one_weightedLift
+    (W : τ → ℕ)
+    (P : MvPolynomial τ ℚ) :
+    (weightedLift W P).eval 1 = P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Normalisation"]
+    m1["GradedNormalisation"]
+    m2["Main"]
+    m3["ThetaCone"]
+    m4["ThetaRealisation"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[ThetaConstantRing.Normalisation](Normalisation.lean) · [ThetaConstantRing.GradedNormalisation](GradedNormalisation.lean) · [ThetaConstantRing.Main](Main.lean) · [Level.ThetaCone](../Level/ThetaCone.lean) · [ThetaConstantRing.ThetaRealisation](ThetaRealisation.lean)
 
 ## Files here
 
@@ -86,5 +119,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ThetaCone | 5 | [ThetaConstantRing/FrameJacobianAlgebraicValues](FrameJacobianAlgebraicValues.lean) → [ThetaCone/FrameJacobianAlgebraic](../ThetaCone/FrameJacobianAlgebraic.lean) |
 | Level | 1 | [ThetaConstantRing/Main](Main.lean) → [Level/ThetaCone](../Level/ThetaCone.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [DiagonalLemma](DiagonalLemma.lean), imported by
 
 [Simplicial/DiagonalLemma](DiagonalLemma.lean) → [CellAttachment/MayerVietoris](../CellAttachment/MayerVietoris.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DiagonalLemma.lean](DiagonalLemma.lean#L323) at line 323
+## Statement of `good_diag`
 
-~~~lean
-lemma quasiIso_f_iff : QuasiIso S.f ↔ ∀ i, IsZero (S.X₃.homology i) :=
-~~~
+In this directory, [Simplicial.EilenbergZilber](EilenbergZilber.lean#L99) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Moore.lean](Moore.lean#L57) at line 57
+- $\lbrace x \rbrace$
 
-~~~lean
-theorem quasiIso_of_lift (R : Type) [CommRing R] {X Y : SSet.{0}} {f : X ⟶ Y} (h : ∀ n, HasLiftingProperty (SSet.boundary.{0} n).ι f) :
-~~~
+The conclusion is
+
+$$
+\mathsf{Good} \thinspace ( \mathsf{diag} \thinspace \mathbb{N} \thinspace \mathbb{N} ) \thinspace x \leftrightarrow \mathsf{Inc} \thinspace x . l
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem good_diag
+    {x} :
+    Good (diag ℕ ℕ) x ↔ Inc x.l
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ShuffleProduct"]
+    m1["EilenbergZilber"]
+    m2["TensorProduct"]
+    m3["KunnethModels"]
+    m4["DayConvolution"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Simplicial.ShuffleProduct](ShuffleProduct.lean) · [Simplicial.EilenbergZilber](EilenbergZilber.lean) · [Chains.TensorProduct](../../Chains/TensorProduct.lean) · [Chains.KunnethModels](../../Chains/KunnethModels.lean) · [TensorProduct.DayConvolution](../TensorProduct/DayConvolution.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CellAttachment | 2 | [Simplicial/DiagonalLemma](DiagonalLemma.lean) → [CellAttachment/MayerVietoris](../CellAttachment/MayerVietoris.lean) |
 | Duality | 1 | [Simplicial/DiagonalLemma](DiagonalLemma.lean) → [Duality/PerfectSimplicialModules](../Duality/PerfectSimplicialModules.lean) |
 | EilenbergMacLane | 1 | [Simplicial/DiagonalLemma](DiagonalLemma.lean) → [EilenbergMacLane/SimplicialHomotopyEquivalence](../EilenbergMacLane/SimplicialHomotopyEquivalence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

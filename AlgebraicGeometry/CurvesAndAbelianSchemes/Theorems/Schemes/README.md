@@ -16,17 +16,49 @@ One exit from this directory is [ProjectiveSpace/BaseChange](ProjectiveSpace/Bas
 
 [ProjectiveSpace/BaseChange](ProjectiveSpace/BaseChange.lean) → [TopForms/Statement](../../../../Functoriality/SmallRank/Schemes/TopForms/Statement.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ProjectiveSpace/BaseChange.lean](ProjectiveSpace/BaseChange.lean#L556) at line 556
+## Statement of `exists_inv`
 
-~~~lean
-theorem AlgebraicGeometry.ProjSpace.isPullback_map (R A : Type u) [CommRing R] [CommRing A] [Algebra R A] (n : ℕ) :
-~~~
+In this subtree, [Quotients.FiniteFlatEquivalenceRelation](Quotients/FiniteFlatEquivalenceRelation.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InvertibleSheafTensor/Tensor.lean](InvertibleSheafTensor/Tensor.lean#L58) at line 58
+- $( r : R )$
 
-~~~lean
-theorem AlgebraicGeometry.Scheme.Modules.IsInvertible.tensor {X : AlgebraicGeometry.Scheme.{u}}
-~~~
+The conclusion is
+
+$$
+\exists r^{\prime} : R , s \thinspace r^{\prime} = t \thinspace r \land t \thinspace r^{\prime} = s \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_inv
+    (r : R) :
+    ∃ r' : R, s r' = t r ∧ t r' = s r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteLocallyFree<br/>QuotientBaseChange"]
+    m1["FiniteFlat<br/>EquivalenceRelation"]
+    m2["AffineFiniteFlat<br/>EquivalenceRelation"]
+    m3["OpenCommand"]
+    m4["JacobianAbelianScheme<br/>ByFiniteFlatSubgroup"]
+    m5["JacobianSmoothQuotient<br/>ByNormalSubgroup"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Morphisms.FiniteLocallyFreeQuotientBaseChange](Morphisms/FiniteLocallyFreeQuotientBaseChange.lean) · [Quotients.FiniteFlatEquivalenceRelation](Quotients/FiniteFlatEquivalenceRelation.lean) · [Quotients.AffineFiniteFlatEquivalenceRelation](Quotients/AffineFiniteFlatEquivalenceRelation.lean) · [Proofs.OpenCommand](../../Proofs/OpenCommand.lean) · [GroupSchemeQuotients.JacobianAbelianSchemeByFiniteFlatSubgroup](GroupSchemeQuotients/JacobianAbelianSchemeByFiniteFlatSubgroup.lean) · [GroupSchemeQuotients.JacobianSmoothQuotientByNormalSubgroup](GroupSchemeQuotients/JacobianSmoothQuotientByNormalSubgroup.lean)
 
 ## Subdirectories
 
@@ -135,5 +167,3 @@ theorem AlgebraicGeometry.Scheme.Modules.IsInvertible.tensor {X : AlgebraicGeome
 | Functoriality | 207 | [ProjectiveSpace/BaseChange](ProjectiveSpace/BaseChange.lean) → [TopForms/Statement](../../../../Functoriality/SmallRank/Schemes/TopForms/Statement.lean) |
 | Motives | 111 | [CoherentCohomology/GlobalSectionsBaseChange](CoherentCohomology/GlobalSectionsBaseChange.lean) → [NeronOggShafarevich/GlobalGeneration](../../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/NeronOggShafarevich/GlobalGeneration.lean) |
 | ModuliSpaces | 81 | [GeometricProperties/SmoothIrreducibleFibresOpen](GeometricProperties/SmoothIrreducibleFibresOpen.lean) → [PolarisedAbelianSchemes/ThetaModuliQuasiProjective](../ModuliSpaces/PolarisedAbelianSchemes/ThetaModuliQuasiProjective.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

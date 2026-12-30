@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Curves/Correspon
 
 [PointPairField/Main](Main.lean) → [Correspondences/ReductionToMultiplicities](../Correspondences/ReductionToMultiplicities.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `orbitReductionCorrespondence_of`
 
-~~~lean
-theorem orbitReductionCorrespondence_of (hN : OrbitReductionPushPull) : OrbitReductionCorrespondence :=
-~~~
+In this directory, [PointPairField.Main](Main.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Evaluation.lean](Evaluation.lean#L30) at line 30
+- $( \mathsf{hN} : \mathbf{N1} )$
 
-~~~lean
-theorem mem_of_not_pt {L0 : IntermediateField K Ω} {g : ℕ} (j : Fk →+* C.F) (e : HPlace k Fk → C.CurvePlace₂)
-~~~
+Here $\mathbf{N1}$ denotes `OrbitReductionPushPull`, $\mathbf{N2}$ denotes `OrbitReductionCorrespondence`.
+
+The conclusion is
+
+$$
+\mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem orbitReductionCorrespondence_of
+    (hN : OrbitReductionPushPull) :
+    OrbitReductionCorrespondence
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Assembly"]
+    m1["Main"]
+    m2["Existence"]
+    m3["ReductionTo<br/>Multiplicities"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[PointPairField.Assembly](Assembly.lean) · [PointPairField.Main](Main.lean) · [PointPairField.Existence](Existence.lean) · [Correspondences.ReductionToMultiplicities](../Correspondences/ReductionToMultiplicities.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Correspondences | 1 | [PointPairField/Main](Main.lean) → [Correspondences/ReductionToMultiplicities](../Correspondences/ReductionToMultiplicities.lean) |
 | EmbeddingCount | 1 | [PointPairField/Evaluation](Evaluation.lean) → [EmbeddingCount/OrbitComparison](../EmbeddingCount/OrbitComparison.lean) |
 | OrbitReduction | 1 | [PointPairField/Statements](Statements.lean) → [OrbitReduction/SingleReductionStatement](../OrbitReduction/SingleReductionStatement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

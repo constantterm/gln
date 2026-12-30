@@ -16,17 +16,51 @@ One exit from this directory is [Semilinear](Semilinear.lean), imported by [Hodg
 
 [Action/Semilinear](Semilinear.lean) → [TwistedRankOneModule/BinomialSeries](../../../HodgeTateRankTwoLattice/TwistedRankOneModule/BinomialSeries.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Semilinear.lean](Semilinear.lean#L76) at line 76
+## Statement of `cm_act_one`
 
-~~~lean
-theorem cm_act_D (σ : padicInertiaSubgroup p) (f : (rankOneBaseCp p).PS) :
-~~~
+In this directory, [Action.Semilinear](Semilinear.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OperatorCommutes.lean](OperatorCommutes.lean#L62) at line 62
+- $( \sigma : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem pinnedOperatorCommutes_holds : pinnedOperatorCommutes := by
-~~~
+Here $\mathbf{N1}$ denotes `padicInertiaSubgroup`, $\mathbf{N2}$ denotes `multFormalGroupFunctions`.
+
+The conclusion is
+
+$$
+( \mathbf{N2} \thinspace p \thinspace \mathsf{hp3} ) . \mathsf{act} \thinspace \sigma \thinspace 1 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cm_act_one
+    (σ : padicInertiaSubgroup p) :
+    (multFormalGroupFunctions p hp3).act σ 1 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Semilinear"]
+    m2["Operators"]
+    m3["VectorNorms"]
+    m4["NormBound"]
+    m5["BinomialSeries"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SenData.Defs](../../SenData/Defs.lean) · [Action.Semilinear](Semilinear.lean) · [DifferenceQuotients.Operators](../../../SenOperatorRankOne/DifferenceQuotients/Operators.lean) · [DifferenceQuotients.VectorNorms](../../../SenOperatorRankOne/DifferenceQuotients/VectorNorms.lean) · [Action.NormBound](NormBound.lean) · [TwistedRankOneModule.BinomialSeries](../../../HodgeTateRankTwoLattice/TwistedRankOneModule/BinomialSeries.lean)
 
 ## Files here
 
@@ -58,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | HodgeTateRankTwoLattice | 1 | [Action/Semilinear](Semilinear.lean) → [TwistedRankOneModule/BinomialSeries](../../../HodgeTateRankTwoLattice/TwistedRankOneModule/BinomialSeries.lean) |
 | OperatorConditional.lean | 1 | [Action/OperatorCommutes](OperatorCommutes.lean) → [FormalGroupOperator/OperatorConditional](../OperatorConditional.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

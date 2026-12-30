@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [ResidualEigenfor
 
 [CoefficientSystem/Main](Main.lean) → [Model/Existence](../Existence.lean) → … 12 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L52) at line 52
+## Statement of `MemLp.and`
 
-~~~lean
-theorem modelExplicitCoefficientSystem_spec (unr : UnitaryLift.Unr k) (so : SimpleTraceFormula.Soft k (2 * n + 1)) (ι : Ql p ≃+* ℂ) (κ : ℕ)
-~~~
+In a related module on the import path, [Compatibility.MemLp](../../../../../../ForMathlib/Compatibility/MemLp.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConjugateEmbedding.lean](ConjugateEmbedding.lean#L84) at line 84
+- $( h : \mathsf{MemLp} \thinspace f \thinspace p \thinspace \mu )$
 
-~~~lean
-theorem Gm_conj (τ : k →+* Ql p) (g : FiniteAdelicUnitaryGroup₃ k (MatrixAlgebraWithInvolution₂ n k)) : ModelMatrixAtEmbedding (τ.comp (modelComplexConjRingHom k)) g = ArtinGaloisProofs.CoefficientPlace…
-~~~
+Here $\mathbf{N1}$ denotes `AEStronglyMeasurable`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace f \thinspace \mu \land \mathsf{eLpNorm} \thinspace f \thinspace p \thinspace \mu \lt \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem MemLp.and
+    (h : MemLp f p μ) :
+    AEStronglyMeasurable f μ ∧ eLpNorm f p μ < ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["CoefficientSystem.Main"]
+    m2["Bound"]
+    m3["Continuity"]
+    m4["Existence"]
+    m5["Character<br/>Rationality.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../../../ForMathlib/Compatibility/MemLp.lean) · [CoefficientSystem.Main](Main.lean) · [CoefficientSystem.Bound](Bound.lean) · [CoefficientSystem.Continuity](Continuity.lean) · [Model.Existence](../Existence.lean) · [CharacterRationality.Main](../../../CharacterRationality/Main.lean)
 
 ## Files here
 
@@ -62,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CharacterRationality | 1 | [CoefficientSystem/Main](Main.lean) → [CharacterRationality/Main](../../../CharacterRationality/Main.lean) |
 | Existence.lean | 1 | [CoefficientSystem/Main](Main.lean) → [Model/Existence](../Existence.lean) |
 | Factor.lean | 1 | [CoefficientSystem/Defs](Defs.lean) → [Model/Factor](../Factor.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

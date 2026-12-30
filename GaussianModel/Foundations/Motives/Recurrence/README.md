@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [SlidingFunctions
 
 [Recurrence/Main](Main.lean) → [Recurrence/Main](../../SlidingFunctions/Recurrence/Main.lean) → … 4 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L134) at line 134
+## Statement of `exists_ball`
 
-~~~lean
-theorem exists_tower {F : Frobenii Θ.primes} {Ω : SubField L} (cl : IsClosure Θ.field Ω)
-~~~
+In this directory, [Recurrence.Conjugates](Conjugates.lean#L120) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Frames.lean](Frames.lean#L147) at line 147
+- $( \mathsf{small} : r \le \mathsf{rk} \thinspace A )$
 
-~~~lean
-theorem Bound.inf {θ m' : ℝ} (p : 0 < θ) (p' : θ < 1) (pos : 0 < τ) (og : On Wᶜ G) (b : Bound K G (θ * τ) m) (b' : Bound K G (θ * (2 * τ)) m') :
-~~~
+The conclusion is
+
+$$
+\exists I \thinspace O , \mathsf{Ball} \thinspace S \thinspace ( e \thinspace A ) \thinspace A \thinspace r \thinspace I \thinspace O \land 0 \lt \mathsf{rk} \thinspace I
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ball
+    (small : r ≤ rk A) :
+    ∃ I O, Ball S (e A) A r I O ∧ 0 < rk I
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Balls"]
+    m1["Recurrence.Conjugates"]
+    m2["Finiteness<br/>Criterion.Conjugates"]
+    m3["Specialisation"]
+    m4["Roots"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Recurrence.Balls](Balls.lean) · [Recurrence.Conjugates](Conjugates.lean) · [FinitenessCriterion.Conjugates](../../Integers/FinitenessCriterion/Conjugates.lean) · [Roots.Specialisation](../../Galois/Roots/Specialisation.lean) · [Recurrence.Roots](Roots.lean)
 
 ## Files here
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SlidingFunctions | 2 | [Recurrence/Main](Main.lean) → [Recurrence/Main](../../SlidingFunctions/Recurrence/Main.lean) |
 | Assembly | 1 | [Recurrence/Main](Main.lean) → [Assembly/GaloisExtensions](../Assembly/GaloisExtensions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

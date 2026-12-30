@@ -16,17 +16,47 @@ One exit from this directory is [SpanningIrreducible](SpanningIrreducible.lean),
 
 [PolarisedExtension/SpanningIrreducible](SpanningIrreducible.lean) → [FixedPrimes/FamilyTheorems](../../../SolubleLayers/LinearMethod/FixedPrimes/FamilyTheorems.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SpanningIrreducible.lean](SpanningIrreducible.lean#L65) at line 65
+## Statement of `rho_coe`
 
-~~~lean
-theorem r14_2alg_holds : FiniteOrderMatrixSum := by
-~~~
+In this directory, [PolarisedExtension.CyclicExtension](CyclicExtension.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L83) at line 83
+- $( k : \pi . \mathsf{ker} )$
 
-~~~lean
-theorem r14_1_holds : ArtinGalois.ReciprocityTheoremAssembly.AbstractGroupExtensionLemma := by
-~~~
+The conclusion is
+
+$$
+\mathsf{rho} \thinspace \pi \thinspace r^{\prime} \thinspace k = r^{\prime} \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rho_coe
+    (k : π.ker) :
+    rho π r' k = r' k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SquareRoots"]
+    m1["CyclicExtension"]
+    m2["FormPreserved"]
+    m3["InvariantForm"]
+    m4["PushRepresentation"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[PolarisedExtension.SquareRoots](SquareRoots.lean) · [PolarisedExtension.CyclicExtension](CyclicExtension.lean) · [PolarisedExtension.FormPreserved](FormPreserved.lean) · [PolarisedExtension.InvariantForm](InvariantForm.lean) · [CyclicExtension.PushRepresentation](../../GaloisRepresentations/CyclicExtension/PushRepresentation.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GaloisRepresentations | 3 | [PolarisedExtension/Main](Main.lean) → [CyclicExtension/Assembly](../../GaloisRepresentations/CyclicExtension/Assembly.lean) |
 | SolubleLayers | 1 | [PolarisedExtension/SpanningIrreducible](SpanningIrreducible.lean) → [FixedPrimes/FamilyTheorems](../../../SolubleLayers/LinearMethod/FixedPrimes/FamilyTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Abelian/Referenc
 
 [Ordinary/Main](Main.lean) → [ReferenceVariety/Main](../Main.lean) → … 4 modules … → [Results/Definitions](../../../../../../Results/Definitions.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `exists_generator`
 
-~~~lean
-theorem ordinaryTheorem (ℓ : ℕ) [Fact ℓ.Prime] : OrdinaryTheorem ℓ := Ordinary.of_theoremA (Weights.mostPrimesBoundEveryPrime_five ℓ)
-~~~
+In this directory, [Ordinary.DegreeOne](DegreeOne.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeilPolynomialSlopes.lean](WeilPolynomialSlopes.lean#L159) at line 159
+- $\lbrace H : \mathsf{Subgroup} \thinspace \mathsf{GalQ} \rbrace$
 
-~~~lean
-theorem even_dim : Even V.d := by
-~~~
+- $( o : \mathsf{IsOpen} \thinspace ( H : \mathsf{Set} \thinspace \mathsf{GalQ} ) )$
+
+The conclusion is
+
+$$
+\exists a : \mathsf{Qbar} , \mathsf{IsIntegral} \thinspace \mathbb{Z} \thinspace a \land \forall \sigma : \mathsf{GalQ} , \sigma \thinspace a = a \to \sigma \in H
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_generator
+    {H : Subgroup GalQ}
+    (o : IsOpen (H : Set GalQ)) :
+    ∃ a : Qbar, IsIntegral ℤ a ∧ ∀ σ : GalQ, σ a = a → σ ∈ H
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Prime"]
+    m1["DegreeOne"]
+    m2["WeilPolynomialSlopes"]
+    m3["DedekindDiscriminant"]
+    m4["Density"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Abelian.Prime](../../Prime.lean) · [Ordinary.DegreeOne](DegreeOne.lean) · [Ordinary.WeilPolynomialSlopes](WeilPolynomialSlopes.lean) · [CanonicalLifts.DedekindDiscriminant](../../../../ClassicalResults/Heights/CanonicalLifts/DedekindDiscriminant.lean) · [Ordinary.Density](Density.lean)
 
 ## Files here
 
@@ -61,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 1 | [Ordinary/Main](Main.lean) → [ReferenceVariety/Main](../Main.lean) |
 | TracesAndWeights.lean | 1 | [Ordinary/WeilPolynomialSlopes](WeilPolynomialSlopes.lean) → [ReferenceVariety/TracesAndWeights](../TracesAndWeights.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

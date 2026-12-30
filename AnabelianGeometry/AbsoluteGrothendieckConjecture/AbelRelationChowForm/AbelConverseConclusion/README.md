@@ -16,17 +16,53 @@ One exit from this directory is [ComponentDifferentials](ComponentDifferentials.
 
 [AbelConverseConclusion/ComponentDifferentials](ComponentDifferentials.lean) → [AbelConverse/Main](../../TowerOfLevels/AbelConverse/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ComponentDifferentials.lean](ComponentDifferentials.lean#L22) at line 22
+## Statement of `lr_card_one`
 
-~~~lean
-theorem lr_last {X : Ctx p} {M : Mod X} (z : Pt M) (XX : Finset z.G.CC) (w : z.G.CC → Fin (M.d + 1) → z.G.CC)
-~~~
+In this directory, [AbelConverseConclusion.RatioField](RatioField.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EtaAtVector.lean](EtaAtVector.lean#L63) at line 63
+- $\lbrace c : \mathsf{Cardinal} \rbrace$
 
-~~~lean
-theorem vis_iff_ne_zero_and_sum_ne_zero (hC : InC p) {X : Ctx p} {M : Mod X} (z : Pt M) (hL : z.Level) (XX : Finset z.G.CC)
-~~~
+- $( \mathsf{h1} : c \le 1 )$
+
+- $( \mathsf{h0} : c \ne 0 )$
+
+The conclusion is
+
+$$
+c = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lr_card_one
+    {c : Cardinal}
+    (h1 : c ≤ 1)
+    (h0 : c ≠ 0) :
+    c = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["RatioField"]
+    m2["CurveDatum"]
+    m3["Main"]
+    m4["CappedGroupStatements"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[GenusZero.Statements](../../GenusZero/Statements.lean) · [AbelConverseConclusion.RatioField](RatioField.lean) · [AbelConverseConclusion.CurveDatum](CurveDatum.lean) · [AbelConverse.Main](../../TowerOfLevels/AbelConverse/Main.lean) · [TowersAndLogarithmicForms.CappedGroupStatements](../../TowersAndLogarithmicForms/CappedGroupStatements.lean)
 
 ## Files here
 
@@ -68,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 6 | [AbelConverseConclusion/ConclusionAtPoint](ConclusionAtPoint.lean) → [AbelConverseConclusion/ConclusionAtPoint](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/AbelRelationChowForm/AbelConverseConclusion/ConclusionAtPoint.lean) |
 | TowerOfLevels | 3 | [AbelConverseConclusion/ComponentDifferentials](ComponentDifferentials.lean) → [AbelConverse/Main](../../TowerOfLevels/AbelConverse/Main.lean) |
 | Reductions.lean | 2 | [AbelConverseConclusion/ConclusionAtPoint](ConclusionAtPoint.lean) → [AbelRelationChowForm/Reductions](../Reductions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [Basic](Basic.lean), imported by [TorsionTransla
 
 [JetEigenvectors/Basic](Basic.lean) → [TorsionPullback/JetsCore](../../../../SenDataSplitting/TorsionTranslateSplitting/TorsionPullback/JetsCore.lean) → … 14 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L20) at line 20
+## Statement of `torsionPullbackCp_one`
 
-~~~lean
-theorem jet_condition_of_eigenvectors (hA : torsionJetEigenvectors) (hp3 : 3 ≤ p) {d e : ℕ}
-~~~
+In a related module on the import path, [TorsionCoset.Pullback](../Pullback.lean#L131) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TaylorPullback.lean](TaylorPullback.lean#L59) at line 59
+- $( \mathsf{hq} : \mathbf{N1} \thinspace q )$
 
-~~~lean
-theorem exists_torsion_point_taylorJetComp (hq : preservesLattice q) (hze : ∀ i, ze i ^ (p ^ mz) = 1)
-~~~
+Here $\mathbf{N1}$ denotes `preservesLattice`, $\mathbf{N2}$ denotes `torsionPullbackCp`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace O \thinspace Y \thinspace q \thinspace \mathsf{ze} \thinspace 1 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem torsionPullbackCp_one
+    (hq : preservesLattice q) :
+    torsionPullbackCp O Y q ze 1 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Pullback"]
+    m1["TaylorPullback"]
+    m2["Basic"]
+    m3["JetEigenvectors"]
+    m4["TorsionPointExistence"]
+    m5["TaylorSeries"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m5 --> m0
+```
+
+[TorsionCoset.Pullback](../Pullback.lean) · [JetEigenvectors.TaylorPullback](TaylorPullback.lean) · [JetEigenvectors.Basic](Basic.lean) · [TorsionCoset.JetEigenvectors](../JetEigenvectors.lean) · [TorsionPullback.TorsionPointExistence](../../../../SenDataSplitting/TorsionTranslateSplitting/TorsionPullback/TorsionPointExistence.lean) · [TorsionCoset.TaylorSeries](../TaylorSeries.lean)
 
 ## Files here
 
@@ -54,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SenDataSplitting | 2 | [JetEigenvectors/Basic](Basic.lean) → [TorsionPullback/JetsCore](../../../../SenDataSplitting/TorsionTranslateSplitting/TorsionPullback/JetsCore.lean) |
 | JetEigenvectors.lean | 1 | [JetEigenvectors/TaylorPullback](TaylorPullback.lean) → [TorsionCoset/JetEigenvectors](../JetEigenvectors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

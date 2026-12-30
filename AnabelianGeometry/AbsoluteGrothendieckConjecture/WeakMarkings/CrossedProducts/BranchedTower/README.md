@@ -16,11 +16,48 @@ One exit from this directory is [Existence](Existence.lean), imported by [Absolu
 
 [BranchedTower/Existence](Existence.lean) → [WeakMarkings/Main](../../Main.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L42) at line 42
+## Statement of `crossedProduct_existence_holds`
 
-~~~lean
-theorem towerHasBranchPoint_holds₄ : L1.TowerHasBranchPoint p := W82.picardReductionImplication_holds₅ p (branchPoint_in_holds p) (visibleClassFromTower_holds₁₁ p)
-~~~
+In this directory, [BranchedTower.Existence](Existence.lean#L15) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `GaussFieldDataExistence`.
+
+The conclusion is
+
+$$
+\mathsf{L0} . \mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem crossedProduct_existence_holds :
+    L0.GaussFieldDataExistence p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Corollaries"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>WeakMarkings.CrossedProducts.BranchedTower.Existence"]
+    m2["BranchPoint.Theorems"]
+    m3["CappedGroups.Theorems"]
+    m4["Main"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.Weak<br/>Markings.CrossedProducts.BranchedTower.Existence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[BranchPoint.Corollaries](../Towers/BranchPoint/Corollaries.lean) · [BranchedTower.Existence](Existence.lean) · [BranchPoint.Theorems](../Towers/BranchPoint/Theorems.lean) · [CappedGroups.Theorems](../Towers/CappedGroups/Theorems.lean) · [WeakMarkings.Main](../../Main.lean) · [BranchedTower.Existence](../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/WeakMarkings/CrossedProducts/BranchedTower/Existence.lean)
 
 ## Files here
 
@@ -46,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 1 | [BranchedTower/Existence](Existence.lean) → [BranchedTower/Existence](../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/WeakMarkings/CrossedProducts/BranchedTower/Existence.lean) |
 | Main.lean | 1 | [BranchedTower/Existence](Existence.lean) → [WeakMarkings/Main](../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

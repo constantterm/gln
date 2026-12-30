@@ -16,17 +16,64 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [ModelReduction/Main](Main.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `bound_fin`
 
-~~~lean
-theorem fMModN2_holds : FiniteModelOfNaturalOperators := fun h1 h2 => ArtinGaloisProofs.NaturalFiniteModelGluing.glue h1 h2
-~~~
+In this directory, [ModelReduction.AugmentationIdeal](AugmentationIdeal.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LeviOperators.lean](LeviOperators.lean#L149) at line 149
+- $\lbrace \iota : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem ArtinGalois.Fam.fMModL_holds : ArtinGalois.Fam.NaturalFiniteModelLeviOperators := ArtinGaloisProofs.FiniteModelIndexing.main
-~~~
+- $[ \mathsf{Finite} \thinspace \iota ]$
+
+- $( a : \iota \to \mathbb{R} )$
+
+- $( h : \forall i , a \thinspace i \lt 1 )$
+
+- $( b : \mathbb{R} )$
+
+- $( \mathsf{hb} : b \lt 1 )$
+
+The conclusion is
+
+$$
+\exists \theta , b \le \theta \land \theta \lt 1 \land \forall i , a \thinspace i \le \theta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bound_fin
+    {ι : Type}
+    [Finite ι]
+    (a : ι → ℝ)
+    (h : ∀ i, a i < 1)
+    (b : ℝ)
+    (hb : b < 1) :
+    ∃ θ, b ≤ θ ∧ θ < 1 ∧ ∀ i, a i ≤ θ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GroupRingAugmentation"]
+    m1["AugmentationIdeal"]
+    m2["OpenLevel"]
+    m3["LevelZero"]
+    m4["OpenPreimages"]
+    m5["OpennessUniformLevel"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[CoefficientRings.GroupRingAugmentation](../CoefficientRings/GroupRingAugmentation.lean) · [ModelReduction.AugmentationIdeal](AugmentationIdeal.lean) · [FiniteModel.OpenLevel](../../Statements/FiniteModel/OpenLevel.lean) · [ModelComparison.LevelZero](../ModelComparison/LevelZero.lean) · [FibreComparison.OpenPreimages](../FibreComparison/OpenPreimages.lean) · [FiniteModel.OpennessUniformLevel](../FiniteModel/OpennessUniformLevel.lean)
 
 ## Files here
 
@@ -64,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FiniteModel | 1 | [ModelReduction/AugmentationIdeal](AugmentationIdeal.lean) → [FiniteModel/OpennessUniformLevel](../FiniteModel/OpennessUniformLevel.lean) |
 | ModelComparison | 1 | [ModelReduction/AugmentationIdeal](AugmentationIdeal.lean) → [ModelComparison/LevelZero](../ModelComparison/LevelZero.lean) |
 | NaturalModel | 1 | [ModelReduction/Gluing](Gluing.lean) → [NaturalModel/CohomologyIsomorphism](../NaturalModel/CohomologyIsomorphism.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

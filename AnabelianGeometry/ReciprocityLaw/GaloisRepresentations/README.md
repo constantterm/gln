@@ -16,17 +16,52 @@ One exit from this directory is [ModularityHypotheses](ModularityHypotheses.lean
 
 [GaloisRepresentations/ModularityHypotheses](ModularityHypotheses.lean) → [Forms/Conclusion](../../CoveringTowers/Forms/Conclusion.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ModularityHypotheses.lean](ModularityHypotheses.lean#L13) at line 13
+## Statement of `isFrobenius_iff`
 
-~~~lean
-theorem weights_zero_one_iff_abelian_varieties : AbelianCuspForms.WeightsZeroOneIffAbelianVarieties :=
-~~~
+In this directory, [GaloisRepresentations.Chebotarev](Chebotarev.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InductionPlaces.lean](InductionPlaces.lean#L167) at line 167
+- $\lbrace v : \mathsf{Place} \thinspace K \rbrace$
 
-~~~lean
-theorem eventually_isFrobenius {S : Place L → Prop} (hS : ∀ᶠ w in cofinite, S w) :
-~~~
+- $\lbrace \sigma : \mathsf{GaloisGroup} \thinspace K \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{IntegralRep} . \mathsf{IsFrobenius} \thinspace v \thinspace \sigma \leftrightarrow \mathsf{IsFrobenius} \thinspace v \thinspace \sigma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isFrobenius_iff
+    {v : Place K}
+    {σ : GaloisGroup K} :
+    IntegralRep.IsFrobenius v σ ↔ IsFrobenius v σ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrobeniusDense"]
+    m1["Chebotarev"]
+    m2["JordanHolder"]
+    m3["PrimeSums"]
+    m4["Main"]
+    m5["Correspondence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GaloisRepresentations.FrobeniusDense](FrobeniusDense.lean) · [GaloisRepresentations.Chebotarev](Chebotarev.lean) · [GaloisRepresentations.JordanHolder](JordanHolder.lean) · [GaloisRepresentations.PrimeSums](PrimeSums.lean) · [GaloisRepresentations.Main](Main.lean) · [Weil.Correspondence](../../CoveringTowers/Forms/Weil/Correspondence.lean)
 
 ## Files here
 
@@ -84,5 +119,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DeRham | 8 | [GaloisRepresentations/ModularityHypotheses](ModularityHypotheses.lean) → [DeRham/HypothesesProved](../DeRham/HypothesesProved.lean) |
 | Prym | 5 | [GaloisRepresentations/FrobeniusDense](FrobeniusDense.lean) → [Prym/JoinLayers](../Prym/JoinLayers.lean) |
 | ProPReciprocityLaw | 4 | [GaloisRepresentations/Statements](Statements.lean) → [Weights/WeilLayersPureHodgeTate](../../ProPReciprocityLaw/Eigenforms/Weights/WeilLayersPureHodgeTate.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [LocalToGlobal](LocalToGlobal.lean), imported by
 
 [ZetaForm/LocalToGlobal](LocalToGlobal.lean) → [Characters/ZetaForm](../ZetaForm.lean) → … 16 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LocalToGlobal.lean](LocalToGlobal.lean#L83) at line 83
+## Statement of `omega_loc`
 
-~~~lean
-theorem exists_form {σ : Type} [Fintype σ] (θ : σ → Iwasawa W (Cl K.toSubgroup T)) (h : σ → ∀ v, Fin (P.a v) → P.G v → Iwasawa W (Cl K.toSubgroup T))
-~~~
+In this directory, [ZetaForm.Measure](Measure.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Measure.lean](Measure.lean#L141) at line 141
+- $( h \omega : \mathsf{IsBranch} \thinspace \omega )$
 
-~~~lean
-theorem exists_theta (h : L.HasVectors z u E) (hK : Ground B K) (hW : Big E W) (le : ∀ v, Rec.CompletedUnramifiedIntegers p (P.F v) ≤ Rec.CompletedUnramifiedIntegers p E) (hω : IsBranch ω) (hT : IsLevel…
-~~~
+- $( v \thinspace s )$
+
+The conclusion is
+
+$$
+\omega \thinspace ( P . \mathsf{loc} \thinspace v \thinspace s ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem omega_loc
+    (hω : IsBranch ω)
+    (v s) :
+    ω (P.loc v s) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LimitFieldLemmas"]
+    m1["Characters.Zeta<br/>Form.Measure"]
+    m2["FlippedTypes.<br/>ZetaForm.Measure"]
+    m3["CriticalPoints"]
+    m4["ZetaForm"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LinearMethod.LimitFieldLemmas](../../LimitFieldLemmas.lean) · [ZetaForm.Measure](Measure.lean) · [ZetaForm.Measure](../../../CharacterMainConjecture/Zeta/FlippedTypes/ZetaForm/Measure.lean) · [Characters.CriticalPoints](../CriticalPoints.lean) · [Characters.ZetaForm](../ZetaForm.lean)
 
 ## Files here
 
@@ -56,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ZetaForm.lean | 2 | [ZetaForm/LocalToGlobal](LocalToGlobal.lean) → [Characters/ZetaForm](../ZetaForm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

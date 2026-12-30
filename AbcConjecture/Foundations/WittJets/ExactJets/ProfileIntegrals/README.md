@@ -16,17 +16,56 @@ One exit from this directory is [RefinementLimit](RefinementLimit.lean), importe
 
 [ProfileIntegrals/RefinementLimit](RefinementLimit.lean) → [ExactJets/ProfileIntegrals](../ProfileIntegrals.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [RefinementLimit.lean](RefinementLimit.lean#L123) at line 123
+## Statement of `exists_fam`
 
-~~~lean
-theorem eq_fam {X : ∀ j, UniformVariablePoint W j} (F : Fam D γ X) {E : NameSampleSpace → ZMod (p ^ j)} (hE : Unif E) : A.Z j E = X j E := by
-~~~
+In this directory, [ProfileIntegrals.StepFunctionJets](StepFunctionJets.lean#L148) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StepFunctionJets.lean](StepFunctionJets.lean#L148) at line 148
+- $( \mathsf{hp} : 7 \le p )$
 
-~~~lean
-theorem exists_fam (hp : 7 ≤ p) (h : IsWindowProfile p γ) {ε : ℝ} (hε : 0 < ε) : ∃ γ' X, Fam D γ' X ∧ profileLogSqDist p γ γ' < ε := by
-~~~
+- $( h : \mathbf{N1} \thinspace p \thinspace \gamma )$
+
+- $\lbrace \varepsilon : \mathbb{R} \rbrace$
+
+- $( h \varepsilon : 0 \lt \varepsilon )$
+
+Here $\mathbf{N1}$ denotes `IsWindowProfile`, $\mathbf{N2}$ denotes `profileLogSqDist`.
+
+The conclusion is
+
+$$
+\exists \gamma^{\prime} \thinspace X , \mathsf{Fam} \thinspace D \thinspace \gamma^{\prime} \thinspace X \land \mathbf{N2} \thinspace p \thinspace \gamma \thinspace \gamma^{\prime} \lt \varepsilon
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_fam
+    (hp : 7 ≤ p)
+    (h : IsWindowProfile p γ)
+    {ε : ℝ}
+    (hε : 0 < ε) :
+    ∃ γ' X, Fam D γ' X ∧ profileLogSqDist p γ γ' < ε
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["JetProductsDigitSums"]
+    m1["StepFunctionJets"]
+    m2["RaisingLevel"]
+    m3["RefinementLimit"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ProfileIntegrals.JetProductsDigitSums](JetProductsDigitSums.lean) · [ProfileIntegrals.StepFunctionJets](StepFunctionJets.lean) · [WindowStep.RaisingLevel](../../../JetTheory/WindowStep/RaisingLevel.lean) · [ProfileIntegrals.RefinementLimit](RefinementLimit.lean)
 
 ## Files here
 
@@ -55,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ProfileIntegrals.lean | 1 | [ProfileIntegrals/RefinementLimit](RefinementLimit.lean) → [ExactJets/ProfileIntegrals](../ProfileIntegrals.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

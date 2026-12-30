@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [DeterminantFacto
 
 [GaussCompletionMoments/Main](Main.lean) → [AssociativityEquation/Main](../DeterminantFactorization/AssociativityEquation/Main.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L28) at line 28
+## Statement of `coeff_one_mem_subfield`
 
-~~~lean
-theorem momentsRationality_thm : momentsRationality := by
-~~~
+In this directory, [GaussCompletionMoments.ClosedSubfields](ClosedSubfields.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Derivations.lean](Derivations.lean#L317) at line 317
+- $( S : \mathsf{Subfield} \thinspace F )$
 
-~~~lean
-theorem norm_iterate_D_le (j : Fin (d + 1)) (n : ℕ) (x : GaussCompletion K d) :
-~~~
+The conclusion is
+
+$$
+\forall i , ( 1 : \mathsf{Polynomial} \thinspace F ) . \mathsf{coeff} \thinspace i \in S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coeff_one_mem_subfield
+    (S : Subfield F) :
+    ∀ i, (1 : Polynomial F).coeff i ∈ S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Derivations"]
+    m1["ClosedSubfields"]
+    m2["MomentData"]
+    m3["GaussProperty"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[GaussCompletionMoments.Derivations](Derivations.lean) · [GaussCompletionMoments.ClosedSubfields](ClosedSubfields.lean) · [GaussCompletionMoments.MomentData](MomentData.lean) · [GaussCompletionMoments.GaussProperty](GaussProperty.lean)
 
 ## Files here
 
@@ -79,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CurveAndResidues | 4 | [GaussCompletionMoments/DerivationExtension](DerivationExtension.lean) → [CurveAndResidues/Example](../CurveAndResidues/Example.lean) |
 | GaussFieldsAbelConverse | 4 | [GaussCompletionMoments/CompletedField](CompletedField.lean) → [TwistedCohomology/Setting](../GaussFieldsAbelConverse/TwistedCohomology/Setting.lean) |
 | GaussFields | 3 | [GaussCompletionMoments/PartialDerivatives](PartialDerivatives.lean) → [Existence/GaussFieldDerivations](../GaussFields/LogDerivativeLimits/Existence/GaussFieldDerivations.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

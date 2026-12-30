@@ -16,17 +16,45 @@ One exit from this directory is [Main03](Main03.lean), imported by [Assembly/The
 
 [LinearDisjointness/Main03](Main03.lean) → [ThetaFunctions/Jacobian](../../Assembly/ThetaFunctions/Jacobian.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main03.lean](Main03.lean#L9) at line 9
+## Statement of `exists_nonconstant`
 
-~~~lean
-theorem placeDivisorFirstStatement_holds : PlaceDivisorFirstStatement := by
-~~~
+In this directory, [LinearDisjointness.AlgebraicTransfer](AlgebraicTransfer.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IndependentFamilies.lean](IndependentFamilies.lean#L58) at line 58
+- $( h : C . \mathsf{IsCurveModel} )$
 
-~~~lean
-theorem li (E1 E2 : IntermediateField L0 Ω) (hF : Fr E1 E2) {n : ℕ} (a b : Fin n → Ω)
-~~~
+The conclusion is
+
+$$
+\exists u \in C . F_{0} , u \notin \mathsf{Set} . \mathsf{range} \thinspace ( \mathsf{algebraMap} \thinspace \Omega \thinspace C . F )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_nonconstant
+    (h : C.IsCurveModel) :
+    ∃ u ∈ C.F₀, u ∉ Set.range (algebraMap Ω C.F)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TwoFields"]
+    m1["AlgebraicTransfer"]
+    m2["Main"]
+    m3["LinearDisjointness"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LinearDisjointness.TwoFields](TwoFields.lean) · [LinearDisjointness.AlgebraicTransfer](AlgebraicTransfer.lean) · [GenericValues.Main](../../Curves/GenericValues/Main.lean) · [ConstantModel.LinearDisjointness](../../Curves/ConstantModel/LinearDisjointness.lean)
 
 ## Files here
 
@@ -72,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelianVarieties | 5 | [LinearDisjointness/Main03](Main03.lean) → [CartierGenerators/Roots](../../AbelianVarieties/CartierGenerators/Roots.lean) |
 | FundamentalGroups | 2 | [LinearDisjointness/Main](Main.lean) → [FrobeniusUniqueness/LinearDisjointness](../../FundamentalGroups/FrobeniusUniqueness/LinearDisjointness.lean) |
 | Assembly | 1 | [LinearDisjointness/Main03](Main03.lean) → [ThetaFunctions/Jacobian](../../Assembly/ThetaFunctions/Jacobian.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

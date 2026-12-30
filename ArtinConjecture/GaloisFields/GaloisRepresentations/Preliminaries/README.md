@@ -16,17 +16,50 @@ One exit from this directory is [PowerLemma](PowerLemma.lean), imported by [Line
 
 [Preliminaries/PowerLemma](PowerLemma.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PowerLemma.lean](PowerLemma.lean#L21) at line 21
+## Statement of `gal_mem`
 
-~~~lean
-theorem lemmaB1_3_holds : LemmaB1_3 := by
-~~~
+In this directory, [Preliminaries.InvariantHomomorphism](InvariantHomomorphism.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InvariantHomomorphism.lean](InvariantHomomorphism.lean#L240) at line 240
+- $\lbrace k : \mathsf{Fld} \rbrace$
 
-~~~lean
-theorem globalDataAuxiliaryProperty_holds : GlobalDataAuxiliaryProperty := by
-~~~
+- $\lbrace g : \mathsf{AbsGaloisRat} \rbrace$
+
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace k \leftrightarrow \forall x \in k , g \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gal_mem
+    {k : Fld}
+    {g : AbsGaloisRat} :
+    g ∈ Gal k ↔ ∀ x ∈ k, g x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DataProperties"]
+    m1["InvariantHomomorphism"]
+    m2["Gluing"]
+    m3["Properties"]
+    m4["BasePointCharacters"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[GlobalData.DataProperties](../../Statements/GlobalData/DataProperties.lean) · [Preliminaries.InvariantHomomorphism](InvariantHomomorphism.lean) · [AutomorphicFamilies.Gluing](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/Gluing.lean) · [PartnerRepresentation.Properties](../../Assembly/PartnerRepresentation/Properties.lean) · [DistinctConjugates.BasePointCharacters](../DistinctConjugates/BasePointCharacters.lean)
 
 ## Files here
 
@@ -56,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [Preliminaries/InvariantHomomorphism](InvariantHomomorphism.lean) → [PartnerRepresentation/Properties](../../Assembly/PartnerRepresentation/Properties.lean) |
 | InducedIrreducibility | 1 | [Preliminaries/InvariantHomomorphism](InvariantHomomorphism.lean) → [InducedIrreducibility/CosetTransitivity](../InducedIrreducibility/CosetTransitivity.lean) |
 | Reflections | 1 | [Preliminaries/InvariantHomomorphism](InvariantHomomorphism.lean) → [Reflections/Existence](../Reflections/Existence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

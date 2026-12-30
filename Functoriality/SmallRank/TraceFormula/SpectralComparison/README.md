@@ -16,17 +16,52 @@ One exit from this directory is [BaseFieldSide](BaseFieldSide.lean), imported by
 
 [SpectralComparison/BaseFieldSide](BaseFieldSide.lean) → [SimpleTraceFormula/BaseChangeIdentity](../../Assembly/SimpleTraceFormula/BaseChangeIdentity.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BaseFieldSide.lean](BaseFieldSide.lean#L444) at line 444
+## Statement of `mem_placesOutside`
 
-~~~lean
-theorem i1_of (hS : ProductOperatorOnCuspForm) (hF : FinitenessAtFixedLevel) (hP : BaseFieldPositivity) (hB : UpperFieldSpectralFiniteness) (hA : ArchimedeanTestFunctions₂) (lt : LocalFieldTransport₂) (…
-~~~
+In this directory, [SpectralComparison.BaseFieldSide](BaseFieldSide.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConeCombinatorics.lean](ConeCombinatorics.lean#L393) at line 393
+- $\lbrace S : \mathsf{Finset} \thinspace ( \mathsf{Pl} \thinspace F ) \rbrace$
 
-~~~lean
-theorem archimedeanTest_iterConvolution {h : ArchimedeanGL₄ K n → ℂ} (x : T4 m h) : ∀ k, T4 m (cvF m k fun _ => h)
-~~~
+- $\lbrace u : N \rbrace$
+
+The conclusion is
+
+$$
+u \in \mathsf{PlacesOutside} \thinspace N \thinspace S \leftrightarrow u . 1 \notin S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_placesOutside
+    {S : Finset (Pl F)}
+    {u : N} :
+    u ∈ PlacesOutside N S ↔ u.1 ∉ S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConeCombinatorics"]
+    m1["BaseFieldSide"]
+    m2["Main"]
+    m3["SiegelSets"]
+    m4["TraceIdentity"]
+    m5["BaseChangeIdentity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SpectralComparison.ConeCombinatorics](ConeCombinatorics.lean) · [SpectralComparison.BaseFieldSide](BaseFieldSide.lean) · [CuspidalSpectrum.Main](../../AutomorphicForms/CuspidalSpectrum/Main.lean) · [CuspidalSpectrum.SiegelSets](../../AutomorphicForms/CuspidalSpectrum/SiegelSets.lean) · [SpectralComparison.TraceIdentity](TraceIdentity.lean) · [SimpleTraceFormula.BaseChangeIdentity](../../Assembly/SimpleTraceFormula/BaseChangeIdentity.lean)
 
 ## Files here
 
@@ -68,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 8 | [SpectralComparison/ArchimedeanFunctions](ArchimedeanFunctions.lean) → [SimpleTraceFormula/BaseChangeIdentity](../../Assembly/SimpleTraceFormula/BaseChangeIdentity.lean) |
 | QuadraticBaseChange | 7 | [SpectralComparison/Places](Places.lean) → [QuadraticBaseChange/PlaceCorrespondence](../QuadraticBaseChange/PlaceCorrespondence.lean) |
 | ArtinConjecture | 3 | [SpectralComparison/Statement](Statement.lean) → [LocalIntegrals/SplitCoordinates](../../../../ArtinConjecture/SolubleLayers/AutomorphicForms/RankinSelberg/LocalIntegrals/SplitCoordinates.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

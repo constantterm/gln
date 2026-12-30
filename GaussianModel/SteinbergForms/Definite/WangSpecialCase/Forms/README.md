@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Definite/WangSpe
 
 [Forms/Main](Main.lean) → [WangSpecialCase/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L44) at line 44
+## Statement of `exists_near`
 
-~~~lean
-theorem exists_family {f : Statement.Eigenform n F D} (_ : Statement.Admissible n F D) (st : f.IsSteinberg) (ramanujan : f.Ramanujan) :
-~~~
+In this directory, [Forms.Conjugates](Conjugates.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SignProjector.lean](SignProjector.lean#L103) at line 103
+- $( s : \mathsf{LocalSL} )$
 
-~~~lean
-theorem exists_isSignSelectingTest (s : k ∈ quiet) (square : ∀ φ : auto, Fixed φ.1 → shift k (shift k φ) = φ) (sign : ∀ φ, shift k φ = φ → Unsigned φ.1) {f}
-~~~
+The conclusion is
+
+$$
+\exists \gamma , \Gamma . \mathsf{toSL} \thinspace \gamma \cdot s^{-1} \in \mathsf{deep}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_near
+    (s : LocalSL) :
+    ∃ γ, Γ.toSL γ * s⁻¹ ∈ deep
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ChamberStabiliser"]
+    m1["Conjugates"]
+    m2["FullGroupAction"]
+    m3["NormEnlargement"]
+    m4["Averaging"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Forms.ChamberStabiliser](ChamberStabiliser.lean) · [Forms.Conjugates](Conjugates.lean) · [Forms.FullGroupAction](FullGroupAction.lean) · [TestFunctions.NormEnlargement](../../TestFunctions/NormEnlargement.lean) · [Forms.Averaging](Averaging.lean)
 
 ## Files here
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Forms/Main](Main.lean) → [WangSpecialCase/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

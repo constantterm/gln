@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [MeanValueAssembly/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `card_int`
 
-~~~lean
-theorem ArtinGalois.MonomialIntegralShift.final_holds : ArtinGalois.MonomialIntegralShift.Final := by
-~~~
+In this directory, [MeanValueAssembly.CombiningBounds](CombiningBounds.lean#L145) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ReductionToHighRank.lean](ReductionToHighRank.lean#L126) at line 126
+- $\lbrace \theta \thinspace T : \mathbb{R} \rbrace$
 
-~~~lean
-theorem final_of_high (high : ArtinGalois.MeanValueTheory.High) : ArtinGalois.HankelTransformContinuation.PairContinuationOfOftenGood :=
-~~~
+- $( \mathsf{hT} : 1 \le T )$
+
+- $( J : \mathsf{Finset} \thinspace \mathbb{Z} )$
+
+- $( \mathsf{hJ} : \forall t \in J , T / 2 \le t + \theta \land t + \theta \le 3 \cdot T )$
+
+The conclusion is
+
+$$
+( J . \mathsf{card} : \mathbb{R} ) \le 6 \cdot T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem card_int
+    {θ T : ℝ}
+    (hT : 1 ≤ T)
+    (J : Finset ℤ)
+    (hJ : ∀ t ∈ J, T / 2 ≤ t + θ ∧ t + θ ≤ 3 * T) :
+    (J.card : ℝ) ≤ 6 * T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BasicEstimates"]
+    m1["CombiningBounds"]
+    m2["ReductionToHighRank"]
+    m3["Main"]
+    m4["Monomials"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[MeanValueTheory.BasicEstimates](../../Statements/MeanValueTheory/BasicEstimates.lean) · [MeanValueAssembly.CombiningBounds](CombiningBounds.lean) · [MeanValueAssembly.ReductionToHighRank](ReductionToHighRank.lean) · [MeanValueAssembly.Main](Main.lean) · [ExponentialSeries.Monomials](../ExponentialSeries/Monomials.lean)
 
 ## Files here
 
@@ -57,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [MeanValueAssembly/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

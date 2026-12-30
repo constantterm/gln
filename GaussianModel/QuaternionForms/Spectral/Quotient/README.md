@@ -16,17 +16,50 @@ One exit from this directory is [Lengths](Lengths.lean), imported by [Cover/Refi
 
 [Quotient/Lengths](Lengths.lean) → [Refinement/KernelLattice](../../Cover/Refinement/KernelLattice.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Lengths.lean](Lengths.lean#L135) at line 135
+## Statement of `Model.mem_part`
 
-~~~lean
-theorem Symm.mem_part {φ t} (s : Symm θ φ t) {I J : Sub ι E} (h : Lat θ I) (k : Lat θ J) (l : ∀ f ∈ I, f.map φ.toRingHom ∈ J) {V W}
-~~~
+In this directory, [Quotient.SpectralParts](SpectralParts.lean#L59) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PowerSeriesLattices.lean](PowerSeriesLattices.lean#L116) at line 116
+- $( m : \mathsf{Model} \thinspace \theta \thinspace I )$
 
-~~~lean
-theorem of_le [θ.Unital] (h : Lat θ I) (l : I ≤ J) (s : Saturated J) (z : γ) (t : ∀ a, a ⫫ z → ∀ f ∈ J, θ a * f ∈ J) : Lat θ J := by
-~~~
+- $( v : \mathsf{MeasurableSet} \thinspace V )$
+
+The conclusion is
+
+$$
+f \in \mathsf{part} \thinspace \theta \thinspace V \thinspace I \leftrightarrow \forall k , m . \rho . \mathsf{proj} \thinspace V \cdot m . j \thinspace f \thinspace k = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Model.mem_part
+    (m : Model θ I)
+    (v : MeasurableSet V) :
+    f ∈ part θ V I ↔ ∀ k, m.ρ.proj V * m.j f k = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PowerSeriesLattices"]
+    m1["SpectralParts"]
+    m2["Lengths"]
+    m3["KernelLattice"]
+    m4["Reduction"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Quotient.PowerSeriesLattices](PowerSeriesLattices.lean) · [Quotient.SpectralParts](SpectralParts.lean) · [Quotient.Lengths](Lengths.lean) · [Refinement.KernelLattice](../../Cover/Refinement/KernelLattice.lean) · [Measure.Reduction](../../Disc/PowerSeries/Measure/Reduction.lean)
 
 ## Files here
 
@@ -56,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Disc | 2 | [Quotient/Lengths](Lengths.lean) → [Measure/Lattice](../../Disc/PowerSeries/Measure/Lattice.lean) |
 | Cover | 1 | [Quotient/Lengths](Lengths.lean) → [Refinement/KernelLattice](../../Cover/Refinement/KernelLattice.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

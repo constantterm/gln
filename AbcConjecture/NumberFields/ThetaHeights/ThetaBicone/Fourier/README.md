@@ -16,17 +16,50 @@ One exit from this directory is [MonomialFrequencyFinite](MonomialFrequencyFinit
 
 [Fourier/MonomialFrequencyFinite](MonomialFrequencyFinite.lean) → [Torus/BiconeFourierCoefficients](../../Torus/BiconeFourierCoefficients.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [MonomialFrequencyFinite.lean](MonomialFrequencyFinite.lean#L54) at line 54
+## Statement of `jetVariableInZ_perm`
 
-~~~lean
-theorem monomialFourierFinite_holds : MonomialFourierFinite g M := by
-~~~
+In this directory, [Fourier.TwistedJetExpansion](TwistedJetExpansion.lean#L24) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MonomialThetaExpansion.lean](MonomialThetaExpansion.lean#L253) at line 253
+- $( \sigma : \mathsf{Characteristic} \thinspace g \thinspace M \simeq \mathsf{Characteristic} \thinspace g \thinspace M )$
 
-~~~lean
-theorem monomialThetaExpansion_holds (g M : ℕ) : MonomialThetaExpansion g M := by
-~~~
+- $( x : \mathbf{N1} \thinspace g \thinspace M )$
+
+Here $\mathbf{N1}$ denotes `ThetaJetVariable`, $\mathbf{N2}$ denotes `jetVariablePerm`.
+
+The conclusion is
+
+$$
+\mathsf{jetVariableInZ} \thinspace ( \mathbf{N2} \thinspace \sigma \thinspace x ) = \mathsf{jetVariableInZ} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma jetVariableInZ_perm
+    (σ : Characteristic g M ≃ Characteristic g M)
+    (x : ThetaJetVariable g M) :
+    jetVariableInZ (jetVariablePerm σ x) = jetVariableInZ x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["JetExpansion"]
+    m1["TwistedJetExpansion"]
+    m2["ThetaJet"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Fourier.JetExpansion](JetExpansion.lean) · [Fourier.TwistedJetExpansion](TwistedJetExpansion.lean) · [Presentations.ThetaJet](../../FaltingsThetaComparison/Presentations/ThetaJet.lean) · [Presentations.Main](../../FaltingsThetaComparison/Presentations/Main.lean)
 
 ## Files here
 
@@ -60,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FaltingsThetaComparison | 8 | [Fourier/JetExpansion](JetExpansion.lean) → [Presentations/Main](../../FaltingsThetaComparison/Presentations/Main.lean) |
 | Torus | 2 | [Fourier/MonomialFrequencyFinite](MonomialFrequencyFinite.lean) → [Torus/BiconeFourierCoefficients](../../Torus/BiconeFourierCoefficients.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

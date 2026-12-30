@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Functio
 
 [LocalNorms/Main](Main.lean) → [FunctionalEquation/Part04](../../Assembly/FunctionalEquation/Part04.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L18) at line 18
+## Statement of `artin_unramifiedHeckeCharOfGaloisChar_of`
 
-~~~lean
-theorem conductorOfNormPullback_of (hNm : NormResidueCongruence) : ConductorOfNormPullback := by
-~~~
+In this directory, [LocalNorms.UnramifiedCharacter](UnramifiedCharacter.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnramifiedCharacter.lean](UnramifiedCharacter.lean#L15) at line 15
+- $( \mathsf{hR} : \mathbf{N1} )$
 
-~~~lean
-theorem artin_unramifiedHeckeCharOfGaloisChar_of (hR : ArtinReciprocityCharacters) : UnramifiedHeckeCharOfGaloisChar := by
-~~~
+Here $\mathbf{N1}$ denotes `ArtinReciprocityCharacters`, $\mathbf{N2}$ denotes `UnramifiedHeckeCharOfGaloisChar`.
+
+The conclusion is
+
+$$
+\mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem artin_unramifiedHeckeCharOfGaloisChar_of
+    (hR : ArtinReciprocityCharacters) :
+    UnramifiedHeckeCharOfGaloisChar
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PrincipalDivisorDegree"]
+    m1["UnramifiedCharacter"]
+    m2["AlgebraicClosure"]
+    m3["CharacterFactorisation"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Reciprocity.PrincipalDivisorDegree](../Reciprocity/PrincipalDivisorDegree.lean) · [LocalNorms.UnramifiedCharacter](UnramifiedCharacter.lean) · [OpenSubgroupField.AlgebraicClosure](../../FundamentalGroups/OpenSubgroupField/AlgebraicClosure.lean) · [ArtinInduction.CharacterFactorisation](../../LFunctions/ArtinInduction/CharacterFactorisation.lean) · [ArtinInduction.Main](../../LFunctions/ArtinInduction/Main.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [LocalNorms/Main](Main.lean) → [FunctionalEquation/Part04](../../Assembly/FunctionalEquation/Part04.lean) |
 | LFunctions | 1 | [LocalNorms/UnramifiedCharacter](UnramifiedCharacter.lean) → [ArtinInduction/Main](../../LFunctions/ArtinInduction/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

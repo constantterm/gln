@@ -16,11 +16,52 @@ One exit from this directory is [Basic](Basic.lean), imported by [WittJets/Level
 
 [CoordinateModules/Basic](Basic.lean) → [LevelOperators/WeightedLevels](../WeightedLevels.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L76) at line 76
+## Statement of `mem_hyp_one`
 
-~~~lean
-theorem split_of_homog {k : ℕ →₀ ℤ} {N : Sm p m} (e : N = ⨆ c, N ⊓ co p m {l | k l = c}) (c : ℤ) :
-~~~
+In this directory, [CoordinateModules.Basic](Basic.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace a : \mathbb{N} \rbrace$
+
+- $\lbrace v : \mathsf{AA} \thinspace p \thinspace m \rbrace$
+
+Here $\mathbf{N1}$ denotes `FinitaryGLZModPow`.
+
+The conclusion is
+
+$$
+v \in \mathsf{hyp} \thinspace ( 1 : \mathbf{N1} \thinspace p \thinspace m ) \thinspace a \leftrightarrow v \thinspace a = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_hyp_one
+    {a : ℕ}
+    {v : AA p m} :
+    v ∈ hyp (1 : FinitaryGLZModPow p m) a ↔ v a = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExactModules"]
+    m1["Basic"]
+    m2["WeightedLevels"]
+    m3["WittAction"]
+    m4["Modularity"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Definitions.ExactModules](../../Definitions/ExactModules.lean) · [CoordinateModules.Basic](Basic.lean) · [LevelOperators.WeightedLevels](../WeightedLevels.lean) · [Definitions.WittAction](../../Definitions/WittAction.lean) · [JointLaw.Modularity](../../LengthDimension/JointLaw/Modularity.lean)
 
 ## Files here
 
@@ -47,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Definitions | 1 | [CoordinateModules/Basic](Basic.lean) → [Definitions/WittAction](../../Definitions/WittAction.lean) |
 | LengthDimension | 1 | [CoordinateModules/Basic](Basic.lean) → [JointLaw/Modularity](../../LengthDimension/JointLaw/Modularity.lean) |
 | WeightedLevels.lean | 1 | [CoordinateModules/Basic](Basic.lean) → [LevelOperators/WeightedLevels](../WeightedLevels.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

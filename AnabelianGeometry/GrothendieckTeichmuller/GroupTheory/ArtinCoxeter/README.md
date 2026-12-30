@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Grothen
 
 [ArtinCoxeter/Main](Main.lean) → [GrothendieckTeichmuller/Main](../../Assembly/GrothendieckTeichmuller/Main.lean) → [Ihara/IharaIsomorphism](../../../TeichmullerForms/Ihara/IharaIsomorphism.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `yy_sd_eq_dn_mul_up`
 
-~~~lean
-theorem LvC_holds : ArtinCoxeterFacts := ⟨artinCoxeter_hopfOf, artinCoxeter_centerOf, groupUniquenessImplication_holds, artinCoxeter_cos, coxeterOf_holds, firstProfiniteImplication_holds, secondProfinit…
-~~~
+In this directory, [ArtinCoxeter.ArtinPart02](ArtinPart02.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part03.lean](Part03.lean#L103) at line 103
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem STOf_holds : BraidConfigurationImplication := by
-~~~
+The conclusion is
+
+$$
+\forall j , \mathsf{yy} \thinspace ( \mathsf{sd} \thinspace n ) \thinspace j = T . \mathsf{dn} \thinspace n \thinspace 0 \thinspace j \cdot T . \mathsf{up} \thinspace n \thinspace 0 \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem yy_sd_eq_dn_mul_up
+    (n : ℕ) :
+    ∀ j, yy (sd n) j = T.dn n 0 j * T.up n 0 j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Kernel"]
+    m1["ArtinPart02"]
+    m2["Part03"]
+    m3["Lemmas"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[BraidRelations.Kernel](../BraidRelations/Kernel.lean) · [ArtinCoxeter.ArtinPart02](ArtinPart02.lean) · [GrothendieckTeichmuller.Part03](../../ProfiniteGroups/GrothendieckTeichmuller/Part03.lean) · [GrothendieckTeichmuller.Lemmas](../../FundamentalGroups/GrothendieckTeichmuller/Lemmas.lean) · [ArtinCoxeter.Main](Main.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FundamentalGroups | 3 | [ArtinCoxeter/Part03](Part03.lean) → [Marking/UniqueUpToInner](../../FundamentalGroups/Marking/UniqueUpToInner.lean) |
 | Assembly | 1 | [ArtinCoxeter/Main](Main.lean) → [GrothendieckTeichmuller/Main](../../Assembly/GrothendieckTeichmuller/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

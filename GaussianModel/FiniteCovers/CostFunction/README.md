@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Purity/
 
 [CostFunction/Main](Main.lean) → [Purity/WeilNumbers](../Assembly/Purity/WeilNumbers.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `mem_lattice`
 
-~~~lean
-theorem legsAreBounded_of_hasRate {L : Lin} [World L] [Sheaves L] [Places L] {Z : Flow} [Linear Z] {P : Plane L Z} [P.HasInfinity] (χ : P.Gauss)
-~~~
+In this directory, [CostFunction.Arrays](Arrays.lean#L86) gives the following theorem. Section variables and instances remain in scope.
 
-From [TestFunctions/Main.lean](TestFunctions/Main.lean#L105) at line 105
+The conclusion is
 
-~~~lean
-theorem _root_.FiniteCoverTheory.Cost.Target.testsFit_holds : T.TestFunctionCompatibility G a := fun D => by
-~~~
+$$
+\omega \in \mathsf{lattice} \thinspace a \leftrightarrow \exists m , \omega = \mathsf{ofInt} \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_lattice :
+    ω ∈ lattice a ↔ ∃ m, ω = ofInt m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Arrays"]
+    m2["DigitLevels"]
+    m3["Boxes"]
+    m4["WordsUpToCarry"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[CostFunction.Defs](Defs.lean) · [CostFunction.Arrays](Arrays.lean) · [Markings.DigitLevels](Markings/DigitLevels.lean) · [TestFunctions.Boxes](TestFunctions/Boxes.lean) · [Marks.WordsUpToCarry](../GenericPrime/Marks/WordsUpToCarry.lean)
 
 ## Subdirectories
 
@@ -80,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GenericPrime | 37 | [CostFunction/Main](Main.lean) → [GenericPrime/Main](../GenericPrime/Main.lean) |
 | Assembly | 2 | [CostFunction/Main](Main.lean) → [Purity/AllPrimes](../Assembly/Purity/AllPrimes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

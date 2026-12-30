@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Construction/Tra
 
 [Fourier/Main](Main.lean) → [Transport/MatrixRounding](../Transport/MatrixRounding.lean) → … 3 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L119) at line 119
+## Statement of `exists_herm`
 
-~~~lean
-theorem eventually_bundles {t ρ₀ n₀ Q₀ c} (s : Scaled t ρ₀ n₀ Q₀) (b : Between t c) : ∀ᶠ h : ℕ in atTop, ∀ (n : ℕ) [NeZero n], Even n → n = h * n₀ →
-~~~
+In this directory, [Fourier.HermitianMatrices](HermitianMatrices.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L30) at line 30
+- $( Q : \mathsf{Herm} \thinspace ( \mathsf{Fin} \thinspace 2 ) )$
 
-~~~lean
-theorem deg_column {Q} (h : ξ.HasMatrix Q) (a) : (column a ξ).deg = 2 * (Q 1 1).re := (h.deg_line _ ![a, 0] ![0, 1] (by simp)).trans (by simp)
-~~~
+The conclusion is
+
+$$
+\exists a \thinspace b \thinspace \theta , Q = \mathsf{herm} \thinspace a \thinspace b \thinspace \theta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_herm
+    (Q : Herm (Fin 2)) :
+    ∃ a b θ, Q = herm a b θ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExtensionOfSections"]
+    m1["HermitianMatrices"]
+    m2["AmpleSections"]
+    m3["Translates"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Fourier.ExtensionOfSections](ExtensionOfSections.lean) · [Fourier.HermitianMatrices](HermitianMatrices.lean) · [Fourier.AmpleSections](AmpleSections.lean) · [Fourier.Translates](Translates.lean)
 
 ## Files here
 
@@ -70,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Transport | 6 | [Fourier/Main](Main.lean) → [Transport/MatrixRounding](../Transport/MatrixRounding.lean) |
 | Family | 1 | [Fourier/Degree](Degree.lean) → [Curve/VectorDivision](../Family/Curve/VectorDivision.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

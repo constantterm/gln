@@ -16,17 +16,49 @@ One exit from this directory is [ConverseTheorem/Statement/Main](ConverseTheorem
 
 [Statement/Main](ConverseTheorem/Statement/Main.lean) → [FormsAsCovers/Statement](../../../FormsAsCovers/Statement.lean) → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConverseTheorem/Statement/Main.lean](ConverseTheorem/Statement/Main.lean#L6) at line 6
+## Statement of `mem_placesOver`
 
-~~~lean
-def Forms.SatisfiesClassicalTheorems {k : Type} [Field k] [NumberField k] (F : Forms k) : Prop :=
-~~~
+In this subtree, [ExplicitFormula.QuadraticInduction](ConverseTheorem/ExplicitFormula/QuadraticInduction.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConverseTheorem/Statement/LFunctionHypotheses.lean](ConverseTheorem/Statement/LFunctionHypotheses.lean#L15) at line 15
+- $\lbrace v : \mathsf{Place} \thinspace k \rbrace$
 
-~~~lean
-structure IsRankinSelberg (σ τ : F.Form) (θ : ℝ) (β : Place k → Multiset ℂ) (L : ℂ → ℂ) : Prop where
-~~~
+The conclusion is
+
+$$
+v \in \mathsf{placesOver} \thinspace k \thinspace p \leftrightarrow \mathsf{below} \thinspace v = p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_placesOver
+    {v : Place k} :
+    v ∈ placesOver k p ↔ below v = p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Places"]
+    m1["QuadraticInduction"]
+    m2["Formula"]
+    m3["FactorLogarithms"]
+    m4["SplitQuadraticFields"]
+    m5["RegularFormLFunctions"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[NumberField.Places](ConverseTheorem/Weights/NumberField/Places.lean) · [ExplicitFormula.QuadraticInduction](ConverseTheorem/ExplicitFormula/QuadraticInduction.lean) · [ExplicitFormula.Formula](ConverseTheorem/ExplicitFormula/Formula.lean) · [EulerProduct.FactorLogarithms](../../../Foundations/Zeros/EulerProduct/FactorLogarithms.lean) · [OverRationals.SplitQuadraticFields](ConverseTheorem/OverRationals/SplitQuadraticFields.lean) · [WeilGroupCharacters.RegularFormLFunctions](WeilGroupCharacters/RegularFormLFunctions.lean)
 
 ## Subdirectories
 
@@ -68,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 6 | [ZeroRepulsion/ZeroDetectingPairing](ConverseTheorem/ZeroRepulsion/ZeroDetectingPairing.lean) → [GaussianField/FejerKernel](../../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/GaussianField/FejerKernel.lean) |
 | Congruence | 4 | [Motives/Congruence](Motives/Congruence.lean) → [Congruence/AlgebraicClasses](../../Congruence/AlgebraicClasses.lean) |
 | Corollaries | 4 | [WeilGroupCharacters/InvariantMean](WeilGroupCharacters/InvariantMean.lean) → [SatoTate/CompactGroups](../../../Corollaries/SatoTate/CompactGroups.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

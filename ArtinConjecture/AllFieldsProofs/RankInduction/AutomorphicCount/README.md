@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [EveryField/Autom
 
 [AutomorphicCount/Main](Main.lean) → [Automorphy/Count](../../../AllFields/EveryField/Automorphy/Count.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `definiteUnitaryFormCount_of_dimBound_of_indexBound`
 
-~~~lean
-theorem count_top {C : Const p} {k : DworkFamily.St.Fld} [NumberField k] [IsCMField k] {w : ℕ} (hk : IsGround C k)
-~~~
+In this subtree, [Count.DimensionSum](Count/DimensionSum.lean#L7) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L92) at line 92
+- $( \mathsf{hD} : \mathbf{N1} )$
 
-~~~lean
-theorem count_of_parts {C : Const p} {k : DworkFamily.St.Fld} [NumberField k] [IsCMField k] {w : ℕ} (ι : PadicAlgCl p ≃+* ℂ)
-~~~
+- $( \mathsf{hC} : \mathbf{N2} )$
+
+Here $\mathbf{N1}$ denotes `ConstituentDimBound`, $\mathbf{N2}$ denotes `IndexLeLevelDimension`, $\mathbf{N3}$ denotes `DefiniteUnitaryFormCount`.
+
+The conclusion is
+
+$$
+\mathbf{N3}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem definiteUnitaryFormCount_of_dimBound_of_indexBound
+    (hD : ConstituentDimBound)
+    (hC : IndexLeLevelDimension) :
+    DefiniteUnitaryFormCount
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnitaryStatements"]
+    m1["DimensionSum"]
+    m2["DimensionCount"]
+    m3["Main"]
+    m4["CoefficientLattice"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Count.UnitaryStatements](Count/UnitaryStatements.lean) · [Count.DimensionSum](Count/DimensionSum.lean) · [Count.DimensionCount](Count/DimensionCount.lean) · [Count.Main](Count/Main.lean) · [Count.CoefficientLattice](Count/CoefficientLattice.lean)
 
 ## Subdirectories
 
@@ -76,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AdelicLevels | 58 | [AutomorphicCount/Statement](Statement.lean) → [Isoclinic/WeilDeligneFrobenius](../../AdelicLevels/Isoclinic/WeilDeligneFrobenius.lean) |
 | EveryField | 4 | [AutomorphicCount/Statement](Statement.lean) → [PrimeDegreeWeilDeligne/Limit](../../EveryField/PrimeDegreeWeilDeligne/Limit.lean) |
 | AllFields | 1 | [AutomorphicCount/Main](Main.lean) → [Automorphy/Count](../../../AllFields/EveryField/Automorphy/Count.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

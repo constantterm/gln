@@ -16,17 +16,50 @@ One exit from this directory is [ConstantCochains](ConstantCochains.lean), impor
 
 [Galois/ConstantCochains](ConstantCochains.lean) → [Blocks/Galois](../Galois.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ConstantCochains.lean](ConstantCochains.lean#L191) at line 191
+## Statement of `exists_solve`
 
-~~~lean
-theorem main (h : ∀ w, r (weilToGalois w) = ρ w) {c : weil K → n → Per p R} (hc : Continuous c)
-~~~
+In this directory, [Galois.FrobeniusSurjective](FrobeniusSurjective.lean#L209) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrobeniusSurjective.lean](FrobeniusSurjective.lean#L209) at line 209
+- $( h \Phi : 0 \lt \mathsf{deg} \thinspace \Phi . 1 )$
 
-~~~lean
-theorem exists_solve (hΦ : 0 < deg Φ.1) (b : n → Per p R) : ∃ x v, b - (tw ρ Φ x - x) = cst p v :=
-~~~
+- $( b : n \to \mathsf{Per} \thinspace p \thinspace R )$
+
+The conclusion is
+
+$$
+\exists x \thinspace v , b - ( \mathsf{tw} \thinspace \rho \thinspace \Phi \thinspace x - x ) = \mathsf{cst} \thinspace p \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_solve
+    (hΦ : 0 < deg Φ.1)
+    (b : n → Per p R) :
+    ∃ x v, b - (tw ρ Φ x - x) = cst p v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeilReciprocity"]
+    m1["FrobeniusSurjective"]
+    m2["AnnulusSheaf"]
+    m3["Basic"]
+    m4["ConstantCochains"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Blocks.WeilReciprocity](../WeilReciprocity.lean) · [Galois.FrobeniusSurjective](FrobeniusSurjective.lean) · [Blocks.AnnulusSheaf](../AnnulusSheaf.lean) · [Blocks.Basic](../Basic.lean) · [Galois.ConstantCochains](ConstantCochains.lean)
 
 ## Files here
 
@@ -55,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Galois.lean | 1 | [Galois/ConstantCochains](ConstantCochains.lean) → [Blocks/Galois](../Galois.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

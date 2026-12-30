@@ -16,17 +16,51 @@ One exit from this directory is [Lemmas](Lemmas.lean), imported by [Part11/Lemma
 
 [AffineCurveAndLocalFields/Lemmas](Lemmas.lean) → [Lemmas/Part03](../../LemmasTwo/Part26/Part11/Lemmas/Part03.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Lemmas.lean](Lemmas.lean#L109) at line 109
+## Statement of `commutator_mem_padicInertiaSubgroup`
 
-~~~lean
-theorem tameGroupProperty_of_kummerExponents (_ : KummerExponentsExist) (wi : WildInertiaAndTameGroup) : TM := by
-~~~
+In this directory, [AffineCurveAndLocalFields.Lemmas](Lemmas.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KummerExponents.lean](KummerExponents.lean#L53) at line 53
+- $( \sigma \thinspace \tau : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem kummerExponentsExist_holds : KummerExponentsExist := by
-~~~
+Here $\mathbf{N1}$ denotes `padicAbsGaloisGroup`, $\mathbf{N2}$ denotes `padicInertiaSubgroup`.
+
+The conclusion is
+
+$$
+\sigma \cdot \tau \cdot \sigma^{-1} \cdot \tau^{-1} \in \mathbf{N2} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem commutator_mem_padicInertiaSubgroup
+    (σ τ : padicAbsGaloisGroup p) :
+    σ * τ * σ⁻¹ * τ⁻¹ ∈ padicInertiaSubgroup p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IrreducibleReduction"]
+    m1["Lemmas"]
+    m2["PrincipalIdeals"]
+    m3["FiniteOrbitCyclicClasses"]
+    m4["Part03"]
+    m5["Reduction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CyclotomicReduction.IrreducibleReduction](../../../AbsoluteGrothendieckConjecture/PadicGaloisTowers/CyclotomicReduction/IrreducibleReduction.lean) · [AffineCurveAndLocalFields.Lemmas](Lemmas.lean) · [Statements.PrincipalIdeals](../Statements/PrincipalIdeals.lean) · [InertiaAndFiniteOrbits.FiniteOrbitCyclicClasses](../../MarkedGroups/InertiaAndFiniteOrbits/FiniteOrbitCyclicClasses.lean) · [Lemmas.Part03](../../LemmasTwo/Part26/Part11/Lemmas/Part03.lean) · [MainTheorems.Reduction](../MainTheorems/Reduction.lean)
 
 ## Subdirectories
 
@@ -73,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MainTheorems | 9 | [AffineCurve/Extension](AffineCurve/Extension.lean) → [MainTheorems/Reduction](../MainTheorems/Reduction.lean) |
 | LemmasTwo | 4 | [AffineCurveAndLocalFields/Lemmas](Lemmas.lean) → [Lemmas/Part03](../../LemmasTwo/Part26/Part11/Lemmas/Part03.lean) |
 | SheetsAndReduction | 3 | [AffineCurveAndLocalFields/KummerExponents](KummerExponents.lean) → [SheetsAndReduction/SplitCovering](../SheetsAndReduction/SplitCovering.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

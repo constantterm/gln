@@ -16,17 +16,62 @@ One exit from this directory is [FiberAtSix](FiberAtSix.lean), imported by [Effe
 
 [Lift/FiberAtSix](FiberAtSix.lean) → [Lifts/Lift](../Lift.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FiberAtSix.lean](FiberAtSix.lean#L27) at line 27
+## Statement of `three_mul_div_le`
 
-~~~lean
-theorem _root_.AbcNumberFields.Lifts.op_six (hA : HeightLaws d C) (h₀ : 10 ≤ C₀) (c : ℕ)
-~~~
+In this directory, [Lift.GroupAverage](GroupAverage.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GroupAverage.lean](GroupAverage.lean#L28) at line 28
+- $\lbrace l \thinspace R \thinspace N : \mathbb{R} \rbrace$
 
-~~~lean
-theorem _root_.AbcNumberFields.Lifts.op_mean (hA : HeightLaws d C) (h₀ : 10 ≤ C₀) (c : ℕ)
-~~~
+- $\lbrace c : \mathbb{N} \rbrace$
+
+- $( \mathsf{hl} : 3 \le l )$
+
+- $( \mathsf{h0} : 0 \le R )$
+
+- $( \mathsf{hR} : R \le l^{c} )$
+
+- $( \mathsf{hN} : l^{( 5 \cdot c + 1 )} \le N )$
+
+The conclusion is
+
+$$
+3 \cdot ( R^{2} / N ) / ( l^{-1} )^{c} \le ( ( l^{-1} )^{c} )^{2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem three_mul_div_le
+    {l R N : ℝ}
+    {c : ℕ}
+    (hl : 3 ≤ l)
+    (h0 : 0 ≤ R)
+    (hR : R ≤ l ^ c)
+    (hN : l ^ (5 * c + 1) ≤ N) :
+    3 * (R ^ 2 / N) / l⁻¹ ^ c ≤ (l⁻¹ ^ c) ^ 2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RationalFiltrations"]
+    m1["GroupAverage"]
+    m2["RandomTranslates"]
+    m3["Operations"]
+    m4["Lift"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Lifts.RationalFiltrations](../../../../Foundations/JetTheory/Lifts/RationalFiltrations.lean) · [Lift.GroupAverage](GroupAverage.lean) · [Averaging.RandomTranslates](../../../../Foundations/JetTheory/Lifts/Averaging/RandomTranslates.lean) · [Lifts.Operations](../Operations.lean) · [Lifts.Lift](../Lift.lean)
 
 ## Files here
 
@@ -55,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Lift.lean | 3 | [Lift/FiberAtSix](FiberAtSix.lean) → [Lifts/Lift](../Lift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,61 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/Local
 
 [CharacterSums/Main](Main.lean) → [LocalGammaFactor/Main](../LocalGammaFactor/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `orderGe_inv_of_not_orderGe`
 
-~~~lean
-theorem characterSum_lemma_holds : PadicSections.G.FunctionFieldLanglands.ProductFormulaTraceTheory.G5 := by
-~~~
+In this directory, [CharacterSums.DifferentialNondegenerate](DifferentialNondegenerate.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Gauss.lean](Gauss.lean#L8) at line 8
+- $( \mathsf{hW} : \mathbf{N1} \thinspace \mathsf{ka} \thinspace K \thinspace g \thinspace \mathsf{K0} \thinspace \mathsf{om} )$
 
-~~~lean
-def Adm {I : Type} (dg : I → ℕ) : Prop := (∀ i, 1 ≤ dg i) ∧ ∀ n : ℕ, {i | dg i = n}.Finite
-~~~
+- $\lbrace w : B . \mathsf{HPlace} \thinspace \mathsf{ka} \thinspace K \rbrace$
+
+- $\lbrace x : K \rbrace$
+
+- $\lbrace k : \mathbb{Z} \rbrace$
+
+- $( \mathsf{hw} : \neg \mathsf{Og} \thinspace w \thinspace x \thinspace k )$
+
+Here $\mathbf{N1}$ denotes `WeilDifferentialData`.
+
+The conclusion is
+
+$$
+x \ne 0 \land \mathsf{Og} \thinspace w \thinspace x^{-1} \thinspace ( 1 - k )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem orderGe_inv_of_not_orderGe
+    (hW : WeilDifferentialData ka K g K0 om)
+    {w : B.HPlace ka K}
+    {x : K}
+    {k : ℤ}
+    (hw : ¬ Og w x k) :
+    x ≠ 0 ∧ Og w x⁻¹ (1 - k)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Primitive<br/>AdditiveCharacter"]
+    m1["Differential<br/>Nondegenerate"]
+    m2["CharacterSums.Main"]
+    m3["LocalGammaFactor.Main"]
+    m4["GaussSums.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[GaussSums.PrimitiveAdditiveCharacter](../GaussSums/PrimitiveAdditiveCharacter.lean) · [CharacterSums.DifferentialNondegenerate](DifferentialNondegenerate.lean) · [CharacterSums.Main](Main.lean) · [LocalGammaFactor.Main](../LocalGammaFactor/Main.lean) · [GaussSums.Main](../GaussSums/Main.lean)
 
 ## Files here
 
@@ -76,5 +120,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FundamentalGroups | 2 | [CharacterSums/FrobeniusUnitRoots](FrobeniusUnitRoots.lean) → [Correspondences/Restriction](../../FundamentalGroups/Correspondences/Restriction.lean) |
 | GaloisRepresentations | 2 | [CharacterSums/FrobeniusUnitRoots](FrobeniusUnitRoots.lean) → [UnitRoots/Part02](../../GaloisRepresentations/UnitRoots/Part02.lean) |
 | LogarithmicDerivative | 2 | [CharacterSums/Gauss](Gauss.lean) → [LogarithmicDerivative/Main](../LogarithmicDerivative/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

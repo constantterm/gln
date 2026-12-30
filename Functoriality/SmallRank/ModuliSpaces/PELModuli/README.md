@@ -16,17 +16,44 @@ One exit from this directory is [LocalData](LocalData.lean), imported by [Statem
 
 [PELModuli/LocalData](LocalData.lean) → [UnitaryShimuraVariety/ShimuraDatum](../../Statements/UnitaryShimuraVariety/ShimuraDatum.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalData.lean](LocalData.lean#L1572) at line 1572
+## Statement of `pi_mul_dvd`
 
-~~~lean
-theorem triangular_of_inN {δ : D.G} (h : l.InMirabolicUnitSubgroup δ) : Tri (l.cw δ) := fun i hi j => by
-~~~
+In this directory, [PELModuli.LocalData](LocalData.lean#L570) gives the following theorem. Section variables and instances remain in scope.
 
-From [NoetherianSpectrum.lean](NoetherianSpectrum.lean#L904) at line 904
+The conclusion is
 
-~~~lean
-theorem T1_div (l : ℕ) (hl : l.Prime) (c : D.Z) (hfin : Finite {x : D.V ⧸ D.Λ // l • x = 0}) (m : ℕ) (hm : 0 < m)
-~~~
+$$
+\exists s : D . Z , l . \pi \cdot l . \pi^{\prime} = ( l . p : D . Z ) \cdot s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pi_mul_dvd :
+    ∃ s : D.Z, l.π * l.π' = (l.p : D.Z) * s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["LocalData"]
+    m2["KottwitzConditionDescent"]
+    m3["LieAlgebraStatements"]
+    m4["ShimuraDatum"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[PELModuli.Defs](Defs.lean) · [PELModuli.LocalData](LocalData.lean) · [PELModuli.KottwitzConditionDescent](KottwitzConditionDescent.lean) · [PELModuli.LieAlgebraStatements](LieAlgebraStatements.lean) · [UnitaryShimuraVariety.ShimuraDatum](../../Statements/UnitaryShimuraVariety/ShimuraDatum.lean)
 
 ## Files here
 
@@ -84,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | IntegralModels | 14 | [PELModuli/LocalData](LocalData.lean) → [IntegralModels/Correspondences](../IntegralModels/Correspondences.lean) |
 | AbelianVarieties | 12 | [PELModuli/LocalData](LocalData.lean) → [AbelianSchemes/KernelOrderDegree](../../AbelianVarieties/AbelianSchemes/KernelOrderDegree.lean) |
 | ComplexUniformisation | 10 | [PELModuli/AdmissibleLocusClopen](AdmissibleLocusClopen.lean) → [ComplexUniformisation/CMPointFrame](../ComplexUniformisation/CMPointFrame.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

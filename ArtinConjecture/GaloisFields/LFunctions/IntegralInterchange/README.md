@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/MeanV
 
 [IntegralInterchange/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L5) at line 5
+## Statement of `supp_part`
 
-~~~lean
-theorem ArtinGalois.AuxiliaryFactorMean.swap_holds : ArtinGalois.AuxiliaryFactorMean.Swap := ArtinGaloisProofs.A6Swap.swap_of_basicEstimates ArtinGalois.MeanValueTheory.basicEstimates_holds
-~~~
+In this directory, [IntegralInterchange.WeightIntegrable](WeightIntegrable.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Reduction.lean](Reduction.lean#L10) at line 10
+- $( \mathsf{lo} \thinspace \mathsf{hi} : \mathbb{R} )$
 
-~~~lean
-theorem swap_of_basicEstimates (hT : MeanValueTheory.BasicEstimatesConjunction) : ArtinGalois.AuxiliaryFactorMean.Swap := by
-~~~
+- $( a : B . P \to \mathbb{C} )$
+
+- $( p : B . P )$
+
+- $( h : \mathsf{part} \thinspace \mathsf{lo} \thinspace \mathsf{hi} \thinspace a \thinspace p \ne 0 )$
+
+The conclusion is
+
+$$
+\mathsf{lo} \lt \mathsf{nm} \thinspace p \land ( \mathsf{nm} \thinspace p : \mathbb{R} ) \le \mathsf{hi}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem supp_part
+    (lo hi : ℝ)
+    (a : B.P → ℂ)
+    (p : B.P)
+    (h : part lo hi a p ≠ 0) :
+    lo < nm p ∧ (nm p : ℝ) ≤ hi
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ShiftedIntegrand"]
+    m1["WeightIntegrable"]
+    m2["UniformNormBound"]
+    m3["Reduction"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[IntegralInterchange.ShiftedIntegrand](ShiftedIntegrand.lean) · [IntegralInterchange.WeightIntegrable](WeightIntegrable.lean) · [IntegralInterchange.UniformNormBound](UniformNormBound.lean) · [IntegralInterchange.Reduction](Reduction.lean)
 
 ## Files here
 
@@ -63,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MeanValueAssembly | 1 | [IntegralInterchange/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

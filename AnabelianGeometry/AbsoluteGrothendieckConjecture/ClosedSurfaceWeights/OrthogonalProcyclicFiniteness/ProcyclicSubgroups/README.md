@@ -16,17 +16,49 @@ One exit from this directory is [MaximalExistence](MaximalExistence.lean), impor
 
 [ProcyclicSubgroups/MaximalExistence](MaximalExistence.lean) → [CuspGroups/ProcyclicSubgroups](../../../PuncturedSurfaceWeights/CuspGroups/ProcyclicSubgroups.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [MaximalExistence.lean](MaximalExistence.lean#L113) at line 113
+## Statement of `cyc_le_cyc_iff_mem₂`
 
-~~~lean
-theorem procyclicSubgroupProperties_holds : procyclicSubgroupProperties p :=
-~~~
+In this directory, [ProcyclicSubgroups.FiniteLevels](FiniteLevels.lean#L133) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L63) at line 63
+- $\lbrace x \thinspace y : F \rbrace$
 
-~~~lean
-theorem surfaceGroupTorsionFree_holds : surfaceGroupTorsionFree p := by
-~~~
+The conclusion is
+
+$$
+\mathsf{Cyc} \thinspace x \le \mathsf{Cyc} \thinspace y \leftrightarrow x \in \mathsf{Cyc} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cyc_le_cyc_iff_mem₂
+    {x y : F} :
+    Cyc x ≤ Cyc y ↔ x ∈ Cyc y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["FiniteLevels"]
+    m2["ProcyclicCosets"]
+    m3["FrattiniAutomorphisms"]
+    m4["DescentKey"]
+    m5["SurfaceGroup<br/>Homomorphisms"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ProcyclicSubgroups.Basic](Basic.lean) · [ProcyclicSubgroups.FiniteLevels](FiniteLevels.lean) · [SupportOnEigenvectors.ProcyclicCosets](../../../SecondMomentCircles/SupportOnEigenvectors/ProcyclicCosets.lean) · [ProPAutomorphisms.FrattiniAutomorphisms](../../../SenOperatorSurfaceGroup/ProPAutomorphisms/FrattiniAutomorphisms.lean) · [ProcyclicSubgroups.DescentKey](DescentKey.lean) · [SharpCount.SurfaceGroupHomomorphisms](../../../PuncturedSurfaceWeights/SharpCount/SurfaceGroupHomomorphisms.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PuncturedSurfaceWeights | 4 | [ProcyclicSubgroups/Basic](Basic.lean) → [WeightOfLifts/Main](../../../PuncturedSurfaceWeights/WeightOfLifts/Main.lean) |
 | UniformWeights | 3 | [ProcyclicSubgroups/Basic](Basic.lean) → [UniformWeights/PadicPowers](../../UniformWeights/PadicPowers.lean) |
 | DepthsAndLogarithms | 2 | [ProcyclicSubgroups/MaximalExistence](MaximalExistence.lean) → [ProcyclicSubgroups/Main](../../../DepthsAndLogarithms/ProcyclicSubgroups/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

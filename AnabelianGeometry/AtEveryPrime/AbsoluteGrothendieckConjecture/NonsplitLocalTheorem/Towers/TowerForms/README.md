@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [NonsplitLocalThe
 
 [TowerForms/Main](Main.lean) → [CrossedProductTower/BranchPoint](../../CrossedProductTower/BranchPoint.lean) → … 6 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L33) at line 33
+## Statement of `mem_conjSubgroup_iff₄_atEveryPrime`
 
-~~~lean
-theorem gaussPointLambdaExists_holds₂_atEveryPrime : GaussPointLambdaExistsAtEveryPrime p := LA.lam_main_atEveryPrime p (galoisTheoryStatement_holds₄_atEveryPrime p) (homomorphismFormsExist_holds_atEver…
-~~~
+In this directory, [TowerForms.CoordinateChange](CoordinateChange.lean#L224) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConjugationAndRatios.lean](ConjugationAndRatios.lean#L400) at line 400
+- $( x : \mathbf{N1} \thinspace A )$
 
-~~~lean
-theorem exists_open_crossedConjSubgroup_eq_and_eqOn_atEveryPrime {V : Subgroup X.F} (hV : IsOpen (V : Set X.F)) {w : X.F → ℂ_[p]} (hw : w ∈ WeightOneHoms₄AtEveryPrime A V) :
-~~~
+Here $\mathbf{N1}$ denotes `GroupCrossedProductAtEveryPrime`, $\mathbf{N2}$ denotes `omEAtEveryPrime`.
+
+The conclusion is
+
+$$
+x \in \mathbf{N2} \thinspace T \thinspace f \leftrightarrow f^{-1} \cdot x \cdot f \in T . E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_conjSubgroup_iff₄_atEveryPrime
+    (x : GroupCrossedProductAtEveryPrime A) :
+    x ∈ omEAtEveryPrime T f ↔ f⁻¹ * x * f ∈ T.E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>NonsplitLocalTheorem.Towers.TowerForms.CoordinateChange"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Nonsplit<br/>LocalTheorem.Towers.TowerForms.CoordinateChange"]
+    m2["GaussPointClasses"]
+    m3["ConjugateTower"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[TowerForms.CoordinateChange](../../../../../AbsoluteGrothendieckConjecture/NonsplitLocalTheorem/Towers/TowerForms/CoordinateChange.lean) · [TowerForms.CoordinateChange](CoordinateChange.lean) · [GaussFields.GaussPointClasses](../GaussFields/GaussPointClasses.lean) · [TowerForms.ConjugateTower](ConjugateTower.lean)
 
 ## Files here
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | BranchPoint | 2 | [TowerForms/ConjugationAndRatios](ConjugationAndRatios.lean) → [BranchPoint/LeadingVector](../BranchPoint/LeadingVector.lean) |
 | CrossedProductTower | 1 | [TowerForms/Main](Main.lean) → [CrossedProductTower/BranchPoint](../../CrossedProductTower/BranchPoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

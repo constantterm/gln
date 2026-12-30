@@ -16,17 +16,45 @@ One exit from this directory is [MatrixMultiplicationMap](MatrixMultiplicationMa
 
 [Minors/MatrixMultiplicationMap](MatrixMultiplicationMap.lean) → [SelectedVectors/GenericComponents](../../HeckeAlgebras/SelectedVectors/GenericComponents.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MatrixMultiplicationMap.lean](MatrixMultiplicationMap.lean#L111) at line 111
+## Statement of `prL_xE`
 
-~~~lean
-theorem ArtinGalois.GlobalWhittakerIntegral.linI_holds : ArtinGalois.GlobalWhittakerIntegral.AdelicIntegralLinearInvariance₂ := by
-~~~
+In this directory, [Minors.HermitianBasis](HermitianBasis.lean#L117) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AlternatingExpansion.lean](AlternatingExpansion.lean#L37) at line 37
+- $( q : \mathsf{xIx} \thinspace D \thinspace j )$
 
-~~~lean
-theorem ArtinGalois.HarmonicFormComparison.linAlgP_holds : ArtinGalois.HarmonicFormComparison.LinAlgP := by
-~~~
+The conclusion is
+
+$$
+\mathsf{prL} \thinspace D \thinspace j \thinspace ( \mathsf{xE} \thinspace D \thinspace j \thinspace q ) = \mathsf{bv} \thinspace q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem prL_xE
+    (q : xIx D j) :
+    prL D j (xE D j q) = bv q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Coordinates"]
+    m1["HermitianBasis"]
+    m2["CoordinatePermutation"]
+    m3["AlternatingExpansion"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Minors.Coordinates](Coordinates.lean) · [Minors.HermitianBasis](HermitianBasis.lean) · [GaloisChainMap.CoordinatePermutation](../../AutomorphicForms/GaloisChainMap/CoordinatePermutation.lean) · [Minors.AlternatingExpansion](AlternatingExpansion.lean)
 
 ## Files here
 
@@ -57,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 3 | [Minors/AlternatingExpansion](AlternatingExpansion.lean) → [SignLemma/FromHypotheses](../../AutomorphicForms/SignLemma/FromHypotheses.lean) |
 | HeckeAlgebras | 1 | [Minors/MatrixMultiplicationMap](MatrixMultiplicationMap.lean) → [SelectedVectors/GenericComponents](../../HeckeAlgebras/SelectedVectors/GenericComponents.lean) |
 | MeasureTheory | 1 | [Minors/MatrixMultiplicationMap](MatrixMultiplicationMap.lean) → [ProductMeasures/SumIndexEquivalence](../../MeasureTheory/ProductMeasures/SumIndexEquivalence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

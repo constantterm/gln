@@ -16,17 +16,47 @@ One exit from this directory is [LinkedSegments](LinkedSegments.lean), imported 
 
 [ParabolicInduction/LinkedSegments](LinkedSegments.lean) → [LocalLanglandsCorollaries/Main](../LocalLanglandsCorollaries/Main.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LinkedSegments.lean](LinkedSegments.lean#L171) at line 171
+## Statement of `Good.irred`
 
-~~~lean
-theorem c_linked (H : Ctx L R a ε par) (F : St_factors v t ε) (P : St_parts t) (M : St_flat v t ε) (W : St_weight t) : St_linked v t ε := by
-~~~
+In this directory, [ParabolicInduction.LinkedSegments](LinkedSegments.lean#L89) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CuspidalSupports.lean](CuspidalSupports.lean#L32) at line 32
+- $( h : \mathsf{Good} \thinspace m )$
 
-~~~lean
-theorem c_supports (H : Ctx L R a ε par) (P : St_parts t) (J : St_induce v) (C : St_cuspidal v) (M : St_mackey v) (S : KeepsSupports par) : KeepsAllSupports par := fun n π σ hσ => by
-~~~
+The conclusion is
+
+$$
+\forall y \in m . \mathsf{bind} \thinspace \mathsf{Seg} . \mathsf{pts} , \mathsf{Irred} \thinspace y . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Good.irred
+    (h : Good m) :
+    ∀ y ∈ m.bind Seg.pts, Irred y.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SegmentFamilies"]
+    m1["LinkedSegments"]
+    m2["SymmetricPowerFactors"]
+    m3["Main"]
+    m4["ExistenceAndUniqueness"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[ParabolicInduction.SegmentFamilies](SegmentFamilies.lean) · [ParabolicInduction.LinkedSegments](LinkedSegments.lean) · [WeilDeligne.SymmetricPowerFactors](../../GaloisRepresentations/WeilDeligne/SymmetricPowerFactors.lean) · [LocalLanglandsCorollaries.Main](../LocalLanglandsCorollaries/Main.lean) · [LocalLanglandsCorollaries.ExistenceAndUniqueness](../LocalLanglandsCorollaries/ExistenceAndUniqueness.lean)
 
 ## Files here
 
@@ -70,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LocalLanglandsCorollaries | 10 | [ParabolicInduction/CuspidalSupports](CuspidalSupports.lean) → [LocalLanglandsCorollaries/Main](../LocalLanglandsCorollaries/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

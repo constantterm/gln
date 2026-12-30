@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [ZetaOperator/Dua
 
 [RationalPoints/Main](Main.lean) → [DualThetaLift/RationalClass](../RationalClass.lean) → … 15 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L273) at line 273
+## Statement of `cap_off`
 
-~~~lean
-theorem desc_vl_of_isExact_sub {c'} (h : (kroneckerSite n R X).IsCochain c) (h' : (kroneckerSite n R X).IsCochain c') (ex : (kroneckerSite n R X).IsExact fun s U => c s U - c' s U)
-~~~
+In this directory, [RationalPoints.CapProduct](CapProduct.lean#L89) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Density.lean](Density.lean#L212) at line 212
+- $\lbrace z \rbrace$
 
-~~~lean
-theorem isMap_rat [Algebra ℤ_[p] R] : (schwartzZetaFibre n R X S).IsMap (boundedZetaFibre n R X S) id id (ratPts n X S).indicator := by
-~~~
+- $( h : z \notin \mathsf{ratPts} \thinspace n \thinspace X \thinspace S )$
+
+The conclusion is
+
+$$
+\mathsf{cap} \thinspace X \thinspace S \thinspace c \thinspace r \thinspace f \thinspace z = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cap_off
+    {z}
+    (h : z ∉ ratPts n X S) :
+    cap X S c r f z = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Density"]
+    m1["CapProduct"]
+    m2["Main"]
+    m3["RationalClass"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[RationalPoints.Density](Density.lean) · [RationalPoints.CapProduct](CapProduct.lean) · [RationalPoints.Main](Main.lean) · [DualThetaLift.RationalClass](../RationalClass.lean)
 
 ## Files here
 
@@ -58,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | RationalClass.lean | 1 | [RationalPoints/Main](Main.lean) → [DualThetaLift/RationalClass](../RationalClass.lean) |
 | TopClassSign.lean | 1 | [RationalPoints/Density](Density.lean) → [DualThetaLift/TopClassSign](../TopClassSign.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Model/Gradings/R
 
 [Correspondences/Main](Main.lean) → [Gradings/Roofs](../../Model/Gradings/Roofs.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L150) at line 150
+## Statement of `part_other`
 
-~~~lean
-theorem eventually_hasRoofs {P : Type} [Graph.Meets d P] (W : Counted P) :
-~~~
+In this directory, [Correspondences.RowDiagrams](RowDiagrams.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RegularModuleRows.lean](RegularModuleRows.lean#L136) at line 136
+- $( h : q . 1 \ne i^{\prime} )$
 
-~~~lean
-theorem _root_.FormsAsCovers.Summit.Products.IsSlim.like [∀ a, IsLat Y.C (M.obj a)] {M' : Y'.Mod H} [∀ a, IsLat Y'.C (M'.obj a)] (k : IsSlim M h θ m ω)
-~~~
+- $( m )$
+
+The conclusion is
+
+$$
+B . Z . \mathsf{part} \thinspace q \thinspace m \thinspace ( g . \mathsf{op} \thinspace B \cdot x ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem part_other
+    (h : q.1 ≠ i')
+    (m) :
+    B.Z.part q m (g.op B * x) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SumToRows"]
+    m1["RowDiagrams"]
+    m2["DiagramMatching"]
+    m3["SingleRow"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ThinSheafRoofs.SumToRows](../../Transport/ThinSheafRoofs/SumToRows.lean) · [Correspondences.RowDiagrams](RowDiagrams.lean) · [Correspondences.DiagramMatching](DiagramMatching.lean) · [Correspondences.SingleRow](SingleRow.lean)
 
 ## Files here
 
@@ -65,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NearSheaf | 2 | [Correspondences/Defs](Defs.lean) → [SecondLift/Defs](../../NearSheaf/SecondLift/Defs.lean) |
 | NearlyRegular | 2 | [Correspondences/TwistedExtension](TwistedExtension.lean) → [NearlyRegular/PreparationStep](../NearlyRegular/PreparationStep.lean) |
 | Model | 1 | [Correspondences/Main](Main.lean) → [Gradings/Roofs](../../Model/Gradings/Roofs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

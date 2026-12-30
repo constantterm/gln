@@ -16,17 +16,44 @@ One exit from this directory is [BorelVector](BorelVector.lean), imported by [Ge
 
 [GindikinKarpelevich/BorelVector](BorelVector.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BorelVector.lean](BorelVector.lean#L24) at line 24
+## Statement of `sh_zero`
 
-~~~lean
-theorem main : GeneralLinearForms.NumberFieldPlaces.St_q1 → GeneralLinearForms.TwistsAndConjugates.UniformiserAndDetCompatibility → GeneralLinearForms.ReductionTheory.St_mat → SpinorGroup.AllLeviEmbeddi…
-~~~
+In this directory, [GindikinKarpelevich.RootCoordinates](RootCoordinates.lean#L34) gives the following theorem. Section variables and instances remain in scope.
 
-From [ZonalFunction.lean](ZonalFunction.lean#L53) at line 53
+The conclusion is
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → AdelicAnalysis.St_cmp → SpinorGroup.AllLeviEmbeddingProperties → SpinorGroup.AllWeylElementProperties → SpinorGroup.St_nn → SpinorGroup.St_act → SpinorGroup.AllP…
-~~~
+$$
+\mathsf{sh} \thinspace ( 0 : \mathsf{RadicalRoot} \thinspace d \thinspace n \to R ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sh_zero :
+    sh (0 : RadicalRoot d n → R) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["RootCoordinates"]
+    m2["ChangeOfVariables"]
+    m3["Sections"]
+    m4["WeylElementValue"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[LocalSphericalIntegrals.Statement](../../../LocalSphericalIntegrals/Statement.lean) · [GindikinKarpelevich.RootCoordinates](RootCoordinates.lean) · [GindikinKarpelevich.ChangeOfVariables](ChangeOfVariables.lean) · [LocalSphericalIntegrals.Sections](../Sections.lean) · [GindikinKarpelevich.WeylElementValue](WeylElementValue.lean)
 
 ## Files here
 
@@ -59,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 2 | [GindikinKarpelevich/BorelVector](BorelVector.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | MatrixZetaIntegrals | 1 | [GindikinKarpelevich/Fubini](Fubini.lean) → [Tamagawa/IntegralMatrices](../../MatrixZetaIntegrals/Tamagawa/IntegralMatrices.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

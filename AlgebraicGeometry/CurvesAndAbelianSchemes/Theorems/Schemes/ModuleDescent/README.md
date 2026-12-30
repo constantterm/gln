@@ -16,17 +16,50 @@ One exit from this directory is [OpenCoverFullyFaithful](OpenCoverFullyFaithful.
 
 [ModuleDescent/OpenCoverFullyFaithful](OpenCoverFullyFaithful.lean) → [RiemannForm/LevelPairingKernel](../../AbelianVarieties/RiemannForm/LevelPairingKernel.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [OpenCoverFullyFaithful.lean](OpenCoverFullyFaithful.lean#L684) at line 684
+## Statement of `glueHom_app`
 
-~~~lean
-theorem AlgebraicGeometry.Scheme.Modules.toDescentData_map_bijective_of_openCover
-~~~
+In this directory, [ModuleDescent.OpenCoverFullyFaithful](OpenCoverFullyFaithful.lean#L521) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OpenCoverEssentiallySurjective.lean](OpenCoverEssentiallySurjective.lean#L1189) at line 1189
+- $( W : Y . \mathsf{Opens} )$
 
-~~~lean
-theorem AlgebraicGeometry.Scheme.Modules.toDescentData_essSurj_of_openCover
-~~~
+- $( s : \Gamma ( L_{1} , W ) )$
+
+The conclusion is
+
+$$
+( \mathsf{glueHom} \thinspace \psi \thinspace h \psi \thinspace \mathsf{hf} ) . \mathsf{app} \thinspace W \thinspace s = \mathsf{glue} \thinspace \psi \thinspace h \psi \thinspace \mathsf{hf} \thinspace W \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem glueHom_app
+    (W : Y.Opens)
+    (s : Γ(L₁, W)) :
+    (glueHom ψ hψ hf).app W s = glue ψ hψ hf W s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["OpenCoverFullyFaithful"]
+    m2["LevelPairingKernel"]
+    m3["FullyFaithful"]
+    m4["PicardIsomorphism<br/>FromOpenCover"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [ModuleDescent.OpenCoverFullyFaithful](OpenCoverFullyFaithful.lean) · [RiemannForm.LevelPairingKernel](../../AbelianVarieties/RiemannForm/LevelPairingKernel.lean) · [InvertibleSheafDescent.FullyFaithful](../InvertibleSheafDescent/FullyFaithful.lean) · [RigidifiedLineBundles.PicardIsomorphismFromOpenCover](../RigidifiedLineBundles/PicardIsomorphismFromOpenCover.lean)
 
 ## Files here
 
@@ -56,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Descent | 1 | [ModuleDescent/OpenCoverFullyFaithful](OpenCoverFullyFaithful.lean) → [Descent/FreeActionDescentData](../Descent/FreeActionDescentData.lean) |
 | RigidifiedLineBundles | 1 | [ModuleDescent/OpenCoverFullyFaithful](OpenCoverFullyFaithful.lean) → [RigidifiedLineBundles/PicardIsomorphismFromOpenCover](../RigidifiedLineBundles/PicardIsomorphismFromOpenCover.lean) |
 | SheavesOfModules | 1 | [ModuleDescent/OpenCoverFullyFaithful](OpenCoverFullyFaithful.lean) → [SheavesOfModules/DisjointMorphismGluing](../SheavesOfModules/DisjointMorphismGluing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

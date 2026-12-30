@@ -16,17 +16,53 @@ One exit from this directory is [BigCell](BigCell.lean), imported by [GeneralLin
 
 [BlockDecomposition/BigCell](BigCell.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BigCell.lean](BigCell.lean#L31) at line 31
+## Statement of `app_r`
 
-~~~lean
-theorem main : ArchimedeanRankinSelberg.St_lin → ArchimedeanRankinSelberg.FourBlockAssemblyMeasure → ArchimedeanRankinSelberg.OpenCellBlockIdentities → ArchimedeanRankinSelberg.St_cell := by
-~~~
+In this directory, [BlockDecomposition.Gluing](Gluing.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BlockAlgebra.lean](BlockAlgebra.lean#L26) at line 26
+- $\lbrace X : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem main : OpenCellBlockIdentities := by
-~~~
+- $( p : ( \mathsf{Fin} \thinspace i \to X ) \times ( \mathsf{Fin} \thinspace l \to X ) )$
+
+- $( r : \mathsf{Fin} \thinspace l )$
+
+The conclusion is
+
+$$
+\mathsf{app} \thinspace i \thinspace l \thinspace p \thinspace ( \mathsf{Fin} . \mathsf{natAdd} \thinspace i \thinspace r ) = p . 2 \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem app_r
+    {X : Type}
+    (p : (Fin i → X) × (Fin l → X))
+    (r : Fin l) :
+    app i l p (Fin.natAdd i r) = p.2 r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BlockMeasures"]
+    m1["Gluing"]
+    m2["Assembly"]
+    m3["BlockAlgebra"]
+    m4["Dihedral"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ArchimedeanRankinSelberg.BlockMeasures](../../../ArchimedeanRankinSelberg/BlockMeasures.lean) · [BlockDecomposition.Gluing](Gluing.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean) · [BlockDecomposition.BlockAlgebra](BlockAlgebra.lean) · [EigenvalueQuarter.Dihedral](../../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean)
 
 ## Files here
 
@@ -62,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryPlace | 4 | [BlockDecomposition/BigCell](BigCell.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | IwasawaBounds | 1 | [BlockDecomposition/SingleBlock](SingleBlock.lean) → [IwasawaBounds/HeightInequalities](../IwasawaBounds/HeightInequalities.lean) |
 | JacquetFunctionals | 1 | [BlockDecomposition/GramMatrix](GramMatrix.lean) → [SmoothFunctions/IwasawaGramDeterminant](../../JacquetFunctionals/SmoothFunctions/IwasawaGramDeterminant.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

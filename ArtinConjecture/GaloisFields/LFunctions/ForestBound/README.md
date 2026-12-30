@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/MeanV
 
 [ForestBound/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `mem_comp`
 
-~~~lean
-theorem rest_holds : ArtinGalois.MeanValueTheory.Rest := fun hT =>
-~~~
+In this directory, [ForestBound.RootedForest](RootedForest.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PowerCount.lean](PowerCount.lean#L45) at line 45
+- $\lbrace a \thinspace b : \mathsf{Fin} \thinspace m \rbrace$
 
-~~~lean
-theorem rest_main (hFR : ArtinGalois.FactorConvergenceClaims.IntegrandFactorsEntire) (hFL : ArtinGalois.FactorConvergenceClaims.LegSizeBounds) (hFM : ArtinGalois.FactorConvergenceClaims.IntegrandMeasura…
-~~~
+The conclusion is
+
+$$
+b \in d . \mathsf{comp} \thinspace a \leftrightarrow ( \mathsf{gr} \thinspace d ) . \mathsf{Reachable} \thinspace a \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_comp
+    {a b : Fin m} :
+    b ∈ d.comp a ↔ (gr d).Reachable a b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BasicEstimates"]
+    m1["RootedForest"]
+    m2["TwoLegSplit"]
+    m3["ForestFactors"]
+    m4["Monomials"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[MeanValueTheory.BasicEstimates](../../Statements/MeanValueTheory/BasicEstimates.lean) · [ForestBound.RootedForest](RootedForest.lean) · [ForestBound.TwoLegSplit](TwoLegSplit.lean) · [ForestBound.ForestFactors](ForestFactors.lean) · [ExponentialSeries.Monomials](../ExponentialSeries/Monomials.lean)
 
 ## Files here
 
@@ -69,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MeanValueAssembly | 1 | [ForestBound/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

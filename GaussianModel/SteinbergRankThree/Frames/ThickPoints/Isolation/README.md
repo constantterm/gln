@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [ThickPoints/Rati
 
 [Isolation/Main](Main.lean) → [RationalApproximation/WideProduct](../RationalApproximation/WideProduct.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L51) at line 51
+## Statement of `excess_top_perm`
 
-~~~lean
-theorem Setting.hasIsolation (R : v.Setting Φ) (e : R.HasEquations) (f : R.HasFractions) : R.HasIsolation := fun s t p δ d => by
-~~~
+In this directory, [Isolation.Basic](Basic.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Sum.lean](Sum.lean#L117) at line 117
+- $( g )$
 
-~~~lean
-theorem acts_sum (e : S.IsCell ψ) (a₁ : v.field A₁) (a₂ : v.field A₂) (o₁ : On Uᶜ A₁) (o₂ : On U A₂) (oY : On U Y) :
-~~~
+- $( A : \Omega . \mathsf{Sub} \thinspace \mathsf{Unit} )$
+
+The conclusion is
+
+$$
+\mathsf{exc} \thinspace \top \thinspace ( \mathsf{perm} \thinspace g \thinspace A ) = \mathsf{exc} \thinspace \top \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem excess_top_perm
+    (g)
+    (A : Ω.Sub Unit) :
+    exc ⊤ (perm g A) = exc ⊤ A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CellDependence"]
+    m1["Basic"]
+    m2["Defs"]
+    m3["CoarseEquations"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[JetShadows.CellDependence](../../JetShadows/CellDependence.lean) · [Isolation.Basic](Basic.lean) · [ThickPoints.Defs](../Defs.lean) · [Isolation.CoarseEquations](CoarseEquations.lean)
 
 ## Files here
 
@@ -58,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RationalApproximation | 1 | [Isolation/Main](Main.lean) → [RationalApproximation/WideProduct](../RationalApproximation/WideProduct.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

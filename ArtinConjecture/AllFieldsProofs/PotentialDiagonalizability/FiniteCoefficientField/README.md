@@ -16,11 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [PotentialDiagona
 
 [FiniteCoefficientField/Main](Main.lean) → [AuxiliaryFields/FiniteFieldOfEntries](../../RankInduction/PotentialDiagonalizability/AuxiliaryFields/FiniteFieldOfEntries.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `res_mem_inertia_iff_degree_zero`
 
-~~~lean
-theorem entriesFin' (𝒦 : PadicCoeffField p) [FiniteDimensional ℚ_[p] 𝒦] (V : LRep p n)
-~~~
+In a related module on the import path, [AdmissibleRepresentations.DecompositionGroup](../../../../Functoriality/SmallRank/PadicHodgeTheory/AdmissibleRepresentations/DecompositionGroup.lean#L110) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( h : \mathsf{Ind} \thinspace j \thinspace P )$
+
+- $( g : \Gamma \thinspace p )$
+
+The conclusion is
+
+$$
+\mathsf{res} \thinspace j \thinspace g \in \mathsf{Ine} \thinspace P \leftrightarrow \mathsf{Deg} \thinspace g \thinspace 0 \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem res_mem_inertia_iff_degree_zero
+    (h : Ind j P)
+    (g : Γ p) :
+    res j g ∈ Ine P ↔ Deg g 0 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DecompositionGroup"]
+    m1["Main"]
+    m2["FiniteFieldOfEntries"]
+    m3["EmbeddingsKrasner"]
+    m4["Statements"]
+    m5["TateTheorem"]
+    m0 --> m1
+    m1 --> m2
+    m3 --> m0
+    m4 --> m0
+    m5 --> m0
+```
+
+[AdmissibleRepresentations.DecompositionGroup](../../../../Functoriality/SmallRank/PadicHodgeTheory/AdmissibleRepresentations/DecompositionGroup.lean) · [FiniteCoefficientField.Main](Main.lean) · [AuxiliaryFields.FiniteFieldOfEntries](../../RankInduction/PotentialDiagonalizability/AuxiliaryFields/FiniteFieldOfEntries.lean) · [TameInertiaWeights.EmbeddingsKrasner](../../../../Functoriality/SmallRank/PadicHodgeTheory/TameInertiaWeights/EmbeddingsKrasner.lean) · [AdmissibleRepresentations.Statements](../../../../Functoriality/SmallRank/PadicHodgeTheory/AdmissibleRepresentations/Statements.lean) · [PeriodRings.TateTheorem](../../../../Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/TateTheorem.lean)
 
 ## Files here
 
@@ -45,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 1 | [FiniteCoefficientField/Main](Main.lean) → [AuxiliaryFields/FiniteFieldOfEntries](../../RankInduction/PotentialDiagonalizability/AuxiliaryFields/FiniteFieldOfEntries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

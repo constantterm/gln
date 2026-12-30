@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [PadicHodgeTheory
 
 [PrimitiveComparison/Main](Main.lean) → [CrystallineComparison/Main](../CrystallineComparison/Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `mem_tiltMaximalIdeal`
 
-~~~lean
-theorem pc3 (h : T.CohomologyAlmostFiniteness p) : T.ComparisonDataExists p := Q.primitiveComparison_of_modP p h (Q.primitiveComparisonModP_holds p) (Q.acts p)
-~~~
+In this directory, [PrimitiveComparison.TiltMaximalIdeal](TiltMaximalIdeal.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TiltMaximalIdeal.lean](TiltMaximalIdeal.lean#L516) at line 516
+- $( x : \mathsf{Fl} \thinspace p )$
 
-~~~lean
-theorem Mqr_uc_eq_uc_map_redP (n m : ℕ) (φ : LocallyConstant (PrimeSpectrum c.A) (ZMod (p ^ (n + m)))) :
-~~~
+The conclusion is
+
+$$
+x \in \mathsf{mF} \thinspace p \leftrightarrow \mathsf{nF} \thinspace x \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_tiltMaximalIdeal
+    (x : Fl p) :
+    x ∈ mF p ↔ nF x < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BarComplex"]
+    m1["TiltMaximalIdeal"]
+    m2["AdicCompletion"]
+    m3["SplitCovers"]
+    m4["ReductionModP"]
+    m5["GaloisAction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PrimitiveComparison.BarComplex](BarComplex.lean) · [PrimitiveComparison.TiltMaximalIdeal](TiltMaximalIdeal.lean) · [PerfectRings.AdicCompletion](../PerfectRings/AdicCompletion.lean) · [PerfectRings.SplitCovers](../PerfectRings/SplitCovers.lean) · [PrimitiveComparison.ReductionModP](ReductionModP.lean) · [PrimitiveComparison.GaloisAction](GaloisAction.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Reciprocity | 3 | [PrimitiveComparison/Main](Main.lean) → [PrimitiveComparison/PeriodSheaf](../../../../Reciprocity/AllWeights/PadicHodgeTheory/PrimitiveComparison/PeriodSheaf.lean) |
 | CrystallineComparison | 1 | [PrimitiveComparison/Main](Main.lean) → [CrystallineComparison/Main](../CrystallineComparison/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

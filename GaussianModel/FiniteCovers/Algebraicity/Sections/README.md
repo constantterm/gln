@@ -16,17 +16,45 @@ One exit from this directory is [Multiples](Multiples.lean), imported by [Algebr
 
 [Sections/Multiples](Multiples.lean) → [NeutralBundle/SquareLaws](../NeutralBundle/SquareLaws.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Multiples.lean](Multiples.lean#L164) at line 164
+## Statement of `exists_good`
 
-~~~lean
-theorem hasSpans (Q : Surface K) : Q.HasSpans where
-~~~
+In this directory, [Sections.StripJets](StripJets.lean#L71) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L76) at line 76
+- $( S : \mathsf{Finset} \thinspace \mathbb{N} )$
 
-~~~lean
-theorem scaling (Q : Surface K) : Q.Scaling where
-~~~
+The conclusion is
+
+$$
+\exists p , Q . \mathsf{Good} \thinspace p \land p \notin S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_good
+    (S : Finset ℕ) :
+    ∃ p, Q.Good p ∧ p ∉ S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["StripJets"]
+    m2["StripValues"]
+    m3["PolynomialAction"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Sections.Defs](Defs.lean) · [Sections.StripJets](StripJets.lean) · [Sections.StripValues](StripValues.lean) · [SeesawBundles.PolynomialAction](../SeesawBundles/PolynomialAction.lean)
 
 ## Files here
 
@@ -67,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | NeutralBundle | 3 | [Sections/Main](Main.lean) → [NeutralBundle/SquareLaws](../NeutralBundle/SquareLaws.lean) |
 | SeesawBundles | 1 | [Sections/StripJets](StripJets.lean) → [SeesawBundles/PolynomialAction](../SeesawBundles/PolynomialAction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Product/Main](Product/Main.lean), imported by [
 
 [Product/Main](Product/Main.lean) → [SquareIntegrable/Main](../../ArthurParameters/SquareIntegrable/Main.lean) → … 2 modules … → [Results/Beyond](../../../Results/Beyond.lean) → [Results/All](../../../Results/All.lean)
 
-From [Product/Main.lean](Product/Main.lean#L38) at line 38
+## Statement of `mk_eq_zero`
 
-~~~lean
-theorem IsLamination.comap [C.IsLamination 𝒞] [Y.Projective] [Y.Integral] (f : Map Y X) [f.Linear] (h : Function.Surjective f.pt) :
-~~~
+In this subtree, [Symbols.MatrixLimit](Symbols/MatrixLimit.lean#L111) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L91) at line 91
+- $\lbrace x : \mathsf{Mats} \thinspace \Lambda \thinspace I \rbrace$
 
-~~~lean
-theorem IsLamination.out [self : C.IsLamination 𝒞] [Fact p.Prime] [CharP k p] (F : Fld p) [IsHard F.L] : ∃ F' ≥ F, Nonempty (C.Lamination 𝒞 F') :=
-~~~
+The conclusion is
+
+$$
+\mathsf{mk} \thinspace I \thinspace x = 0 \leftrightarrow \mathsf{Thin} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mk_eq_zero
+    {x : Mats Λ I} :
+    mk I x = 0 ↔ Thin x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LengthCategories"]
+    m1["MatrixLimit"]
+    m2["Ultraproduct"]
+    m3["Division"]
+    m4["Construction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Field.LengthCategories](../Field/LengthCategories.lean) · [Symbols.MatrixLimit](Symbols/MatrixLimit.lean) · [LengthCategory.Ultraproduct](../LengthCategory/Ultraproduct.lean) · [Symbols.Division](Symbols/Division.lean) · [Symbols.Construction](Symbols/Construction.lean)
 
 ## Subdirectories
 
@@ -72,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Lifting | 4 | [ColouredModule/Defs](ColouredModule/Defs.lean) → [Lifting/Defs](../Lifting/Defs.lean) |
 | FormalSchemes | 3 | [Symbols/Defs](Symbols/Defs.lean) → [Coverings/Main](../FormalSchemes/Coverings/Main.lean) |
 | Pairing | 3 | [Operators/Pullback](Operators/Pullback.lean) → [TorsionFunctor/Defs](../Pairing/TorsionFunctor/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

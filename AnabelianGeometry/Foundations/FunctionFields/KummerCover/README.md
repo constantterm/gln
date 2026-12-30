@@ -16,17 +16,61 @@ One exit from this directory is [HurwitzGenus](HurwitzGenus.lean), imported by [
 
 [KummerCover/HurwitzGenus](HurwitzGenus.lean) → [KummerCoverReduction/Genus](../../Curves/KummerCoverReduction/Genus.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HurwitzGenus.lean](HurwitzGenus.lean#L27) at line 27
+## Statement of `valuation_lt_one_iff_inv_notMem₁₂`
 
-~~~lean
-theorem hurwitzUnramifiedKummerAlgClosed_of (hurwitzStatement : PadicSections.V.HurwitzUnramified.{0}) (hB : PadicSections.V.CurveBasicProperties.{0})
-~~~
+In this directory, [KummerCover.ValuationLemmas](ValuationLemmas.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UniformizerValue.lean](UniformizerValue.lean#L21) at line 21
+- $\lbrace L : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem exists_base_valuation_eq_uniformizer (P' : HPlace k F') (hdeg : P'.deg = 1)
-~~~
+- $[ \mathsf{Field} \thinspace L ]$
+
+- $( B : \mathbf{N1} \thinspace L )$
+
+- $\lbrace y : L \rbrace$
+
+- $( \mathsf{hy} : y \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+B . \mathsf{valuation} \thinspace y \lt 1 \leftrightarrow y^{-1} \notin B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_lt_one_iff_inv_notMem₁₂
+    {L : Type}
+    [Field L]
+    (B : ValuationSubring L)
+    {y : L}
+    (hy : y ≠ 0) :
+    B.valuation y < 1 ↔ y⁻¹ ∉ B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FunctionFieldStatement"]
+    m1["ValuationLemmas"]
+    m2["NewtonMethod"]
+    m3["PlaceTrace"]
+    m4["Divisors"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[MainTheorem.FunctionFieldStatement](../../FinitenessOfRationalPoints/MainTheorem/FunctionFieldStatement.lean) · [KummerCover.ValuationLemmas](ValuationLemmas.lean) · [KummerCover.NewtonMethod](NewtonMethod.lean) · [KummerCover.PlaceTrace](PlaceTrace.lean) · [KummerCoverFibres.Divisors](../../Curves/KummerCoverFibres/Divisors.lean)
 
 ## Files here
 
@@ -68,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 17 | [KummerCover/HurwitzGenus](HurwitzGenus.lean) → [KummerCoverReduction/Genus](../../Curves/KummerCoverReduction/Genus.lean) |
 | Places | 2 | [KummerCover/PointStatements](PointStatements.lean) → [Places/ValuesAndDivisors](../Places/ValuesAndDivisors.lean) |
 | Valuations | 1 | [KummerCover/PlaceTrace](PlaceTrace.lean) → [GaloisTransitivity/IntegralQuotient](../../Valuations/GaloisTransitivity/IntegralQuotient.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

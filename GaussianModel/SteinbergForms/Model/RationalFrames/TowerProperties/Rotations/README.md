@@ -16,17 +16,44 @@ One exit from this directory is [Isotropy](Isotropy.lean), imported by [Model/Ra
 
 [Rotations/Isotropy](Isotropy.lean) → [RationalFrames/TowerProperties](../../TowerProperties.lean) → … 13 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Isotropy.lean](Isotropy.lean#L122) at line 122
+## Statement of `sizeOn_nonneg`
 
-~~~lean
-theorem Rotates.isotropic (h : Rotates v H) (one : 1 ∈ H) : v.Isotropic H := fun {i s t τ} pτ ps st lt => by
-~~~
+In this directory, [Rotations.JetRanks](JetRanks.lean#L30) gives the following theorem. Section variables and instances remain in scope.
 
-From [Limits.lean](Limits.lean#L65) at line 65
+The conclusion is
 
-~~~lean
-theorem _root_.SteinbergForms.Model.Tower.rotates [Datum] {σ : Scale} {K : Lin} [Tensor K] [ValuedField K] [AdicField σ K] [HasLabels K] {X : Variety K 𝔾 Lam.Point}
-~~~
+$$
+0 \le v . \mathsf{sizeOn} \thinspace E \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sizeOn_nonneg :
+    0 ≤ v.sizeOn E p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProductErrors"]
+    m1["JetRanks"]
+    m2["Actions"]
+    m3["EquationPresentation"]
+    m4["SizeFormulation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Rotations.ProductErrors](../../../../../SteinbergRankThree/Frames/ThickPoints/Rotations/ProductErrors.lean) · [Rotations.JetRanks](JetRanks.lean) · [Shadows.Actions](../../../../Frames/Shadows/Actions.lean) · [Rotations.EquationPresentation](EquationPresentation.lean) · [Rotations.SizeFormulation](SizeFormulation.lean)
 
 ## Files here
 
@@ -61,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TowerProperties.lean | 2 | [Rotations/Isotropy](Isotropy.lean) → [RationalFrames/TowerProperties](../../TowerProperties.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

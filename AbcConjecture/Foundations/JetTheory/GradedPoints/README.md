@@ -16,17 +16,50 @@ One exit from this directory is [Words](Words.lean), imported by [WittJets/Exact
 
 [GradedPoints/Words](Words.lean) → [ExactJets/Words](../../WittJets/ExactJets/Words.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Words.lean](Words.lean#L109) at line 109
+## Statement of `mem_Ad`
 
-~~~lean
-theorem PreMember.exists_bands {N : FiniteLengthSystem.{0} (Kb p)} (hN : N.mass = 1) {F : Vec p → N.F} {H : Form p → N.F}
-~~~
+In this directory, [GradedPoints.TwoStages](TwoStages.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Invariant.lean](Invariant.lean#L134) at line 134
+- $\lbrace d : \mathbb{N} \rbrace$
 
-~~~lean
-theorem preMember : PreMember (fun d => centeredGradedPoint T (span (ZMod p) {d})) fun φ => T.gr.fil (yH D η l G φ) := by
-~~~
+- $\lbrace v : \mathsf{Vec} \thinspace p \rbrace$
+
+Here $\mathbf{N1}$ denotes `SubspaceAtIndex`.
+
+The conclusion is
+
+$$
+v \in \mathbf{N1} \thinspace p \thinspace d \leftrightarrow v . \mathsf{support} \subseteq \mathsf{Finset} . \mathsf{range} \thinspace d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_Ad
+    {d : ℕ}
+    {v : Vec p} :
+    v ∈ SubspaceAtIndex p d ↔ v.support ⊆ Finset.range d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HyperplanePoints"]
+    m1["TwoStages"]
+    m2["Member"]
+    m3["Invariant"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[JetTheory.HyperplanePoints](../HyperplanePoints.lean) · [GradedPoints.TwoStages](TwoStages.lean) · [GradedPoints.Member](Member.lean) · [GradedPoints.Invariant](Invariant.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | WittJets | 3 | [GradedPoints/Invariant](Invariant.lean) → [ExactJets/FrameLaws](../../WittJets/ExactJets/FrameLaws.lean) |
 | InvariantMember.lean | 1 | [GradedPoints/Invariant](Invariant.lean) → [JetTheory/InvariantMember](../InvariantMember.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

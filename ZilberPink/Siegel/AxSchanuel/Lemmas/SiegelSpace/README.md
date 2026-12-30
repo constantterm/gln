@@ -16,17 +16,50 @@ One exit from this directory is [ComplexStructure](ComplexStructure.lean), impor
 
 [SiegelSpace/ComplexStructure](ComplexStructure.lean) → [PointCount/Main](../../../../SiegelEffective/PointCount/Main.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ComplexStructure.lean](ComplexStructure.lean#L117) at line 117
+## Statement of `im_sym_posDef_iff`
 
-~~~lean
-theorem J1_holds : J1 := by
-~~~
+In this directory, [SiegelSpace.Equivariance](Equivariance.lean#L87) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Equivariance.lean](Equivariance.lean#L108) at line 108
+- $( \mathsf{hJ2} : \mathsf{J2} )$
 
-~~~lean
-theorem J3_of_holds : J3_of := by
-~~~
+- $( v : \mathbf{N1} \thinspace g )$
+
+Here $\mathbf{N1}$ denotes `SymmetricCoordinateSpace`.
+
+The conclusion is
+
+$$
+v \in \mathsf{HS} \thinspace g \leftrightarrow ( ( \mathsf{sym} \thinspace v ) . \mathsf{map} \thinspace \mathsf{im} ) . \mathsf{PosDef}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma im_sym_posDef_iff
+    (hJ2 : J2)
+    (v : SymmetricCoordinateSpace g) :
+    v ∈ HS g ↔ ((sym v).map im).PosDef
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["Equivariance"]
+    m2["PointCount.Main"]
+    m3["Assembly.Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Statements.Part01](../../Statements/Part01.lean) · [SiegelSpace.Equivariance](Equivariance.lean) · [PointCount.Main](../../../../SiegelEffective/PointCount/Main.lean) · [Assembly.Main](../../../Assembly/Main.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 7 | [SiegelSpace/ActionOnSymmetricMatrices](ActionOnSymmetricMatrices.lean) → [Assembly/Main](../../../Assembly/Main.lean) |
 | SiegelEffective | 3 | [SiegelSpace/ComplexStructure](ComplexStructure.lean) → [PointCount/Main](../../../../SiegelEffective/PointCount/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

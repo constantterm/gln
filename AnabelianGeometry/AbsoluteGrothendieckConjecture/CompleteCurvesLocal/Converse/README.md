@@ -16,17 +16,51 @@ One exit from this directory is [UnramifiedSurfaceGroups](UnramifiedSurfaceGroup
 
 [Converse/UnramifiedSurfaceGroups](UnramifiedSurfaceGroups.lean) → [MaximalProPQuotient/SurfaceGroupQuotient](../../ProfiniteSurfaceGroupLocalTheorem/MaximalProPQuotient/SurfaceGroupQuotient.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UnramifiedSurfaceGroups.lean](UnramifiedSurfaceGroups.lean#L93) at line 93
+## Statement of `exists_place_map_ringAut`
 
-~~~lean
-theorem unramifiedQuotientGenusBound_holds : QuotientBoundByGenus p := by
-~~~
+In this directory, [Converse.InertiaTransport](InertiaTransport.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ActionOnForm.lean](ActionOnForm.lean#L96) at line 96
+- $( a : \mathsf{RingAut} \thinspace M )$
 
-~~~lean
-theorem existsCompleteCurveInstance_holds : ExistsCompleteCurveInstance p := existsCompleteCurveInstance_of_H2 p (unramifiedSurfaceGroup_h2 p)
-~~~
+- $( h : \forall c : k , \exists c^{\prime} : k , a \thinspace ( \mathsf{algebraMap} \thinspace k \thinspace M \thinspace c^{\prime} ) = \mathsf{algebraMap} \thinspace k \thinspace M \thinspace c )$
+
+- $( W : \mathsf{Place} \thinspace k \thinspace M )$
+
+The conclusion is
+
+$$
+\exists W^{\prime} : \mathsf{Place} \thinspace k \thinspace M , \forall z : M , z \in W . 1 \leftrightarrow a \thinspace z \in W^{\prime} . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_place_map_ringAut
+    (a : RingAut M)
+    (h : ∀ c : k, ∃ c' : k, a (algebraMap k M c') = algebraMap k M c)
+    (W : Place k M) :
+    ∃ W' : Place k M, ∀ z : M, z ∈ W.1 ↔ a z ∈ W'.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SurfaceSystem<br/>Independence"]
+    m1["InertiaTransport"]
+    m2["FormModuloPrimePower"]
+    m3["ActionOnForm"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Converse.SurfaceSystemIndependence](SurfaceSystemIndependence.lean) · [Converse.InertiaTransport](InertiaTransport.lean) · [Converse.FormModuloPrimePower](FormModuloPrimePower.lean) · [Converse.ActionOnForm](ActionOnForm.lean)
 
 ## Files here
 
@@ -65,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProfiniteSurfaceGroupLocalTheorem | 3 | [Converse/ActionOnForm](ActionOnForm.lean) → [Converse/SemilinearActionOnForm](../../ProfiniteSurfaceGroupLocalTheorem/Converse/SemilinearActionOnForm.lean) |
 | CurveGroupIsomorphisms | 1 | [Converse/SectionAtPoint](SectionAtPoint.lean) → [CompleteCurves/ContinuousSection](../../CurveGroupIsomorphisms/CompleteCurves/ContinuousSection.lean) |
 | CurveTower | 1 | [Converse/ActionOnForm](ActionOnForm.lean) → [CurveTower/Main](../CurveTower/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

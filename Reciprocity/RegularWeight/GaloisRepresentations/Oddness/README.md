@@ -16,17 +16,52 @@ One exit from this directory is [AutomorphicHypotheses](AutomorphicHypotheses.le
 
 [Oddness/AutomorphicHypotheses](AutomorphicHypotheses.lean) → [RegularAlgebraic/Irreducibility](../../Assembly/RegularAlgebraic/Irreducibility.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AutomorphicHypotheses.lean](AutomorphicHypotheses.lean#L1362) at line 1362
+## Statement of `exp_id`
 
-~~~lean
-theorem ihEvN_of (hC : PolarisedCharacterGaloisData) (hB : EvenRankTransferForm) (hS : HeckeEigenvalueInterpolation.SplitP) : IhEvN := by
-~~~
+In this directory, [Oddness.AutomorphicHypotheses](AutomorphicHypotheses.lean#L1258) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L58) at line 58
+- $( n \thinspace k : \mathbb{N} )$
 
-~~~lean
-theorem heckeEigenvalueFamily_holds : HeckeFamilyApproximation.HeckeEigenvalueFamily :=
-~~~
+- $( \mathsf{hk} : k \le n + 1 )$
+
+The conclusion is
+
+$$
+2 \cdot ( k \cdot ( k - 1 ) / 2 ) + k \cdot ( n + 1 - k ) = k \cdot n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exp_id
+    (n k : ℕ)
+    (hk : k ≤ n + 1) :
+    2 * (k * (k - 1) / 2) + k * (n + 1 - k) = k * n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Rationality"]
+    m1["AutomorphicHypotheses"]
+    m2["Defs"]
+    m3["Statements"]
+    m4["DeterminantSign"]
+    m5["FiniteSlopeLimits"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[UnitaryDefinitions.Rationality](../../../../Functoriality/SmallRank/AutomorphicForms/UnitaryDefinitions/Rationality.lean) · [Oddness.AutomorphicHypotheses](AutomorphicHypotheses.lean) · [BaseChange.Defs](../../AutomorphicForms/BaseChange/Defs.lean) · [LocalGlobal.Statements](../LocalGlobal/Statements.lean) · [Oddness.DeterminantSign](DeterminantSign.lean) · [Oddness.FiniteSlopeLimits](FiniteSlopeLimits.lean)
 
 ## Files here
 
@@ -60,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 9 | [Oddness/AutomorphicHypotheses](AutomorphicHypotheses.lean) → [RegularAlgebraic/Irreducibility](../../Assembly/RegularAlgebraic/Irreducibility.lean) |
 | Automorphy | 1 | [Oddness/DeterminantSign](DeterminantSign.lean) → [Automorphy/RankTwoIdentities](../Automorphy/RankTwoIdentities.lean) |
 | RegularElements | 1 | [Oddness/AutomorphicHypotheses](AutomorphicHypotheses.lean) → [RegularElements/BigImageBaseChange](../RegularElements/BigImageBaseChange.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

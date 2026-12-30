@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [TraceFormula/Orb
 
 [OrbitConvergence/Main](Main.lean) → [OrbitalTerms/Part01](../OrbitalTerms/Part01.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L46) at line 46
+## Statement of `bar_mul`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.Sq.xConv_holds : ArtinGalois.AutomorphicHeckeAnalysis.Sq.ThetaConvergenceOfInputs := by
-~~~
+In this directory, [OrbitConvergence.RationalInvariance](RationalInvariance.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HeckeWordIntegrable.lean](HeckeWordIntegrable.lean#L34) at line 34
+- $( x \thinspace y : \mathbf{N1} . G \thinspace k \thinspace N )$
 
-~~~lean
-theorem orbitSum_converges (H : Hyp g N Φ) : ArtinGalois.AutomorphicHeckeAnalysis.OrbitSumPieces.OrbitSumAbsolutelyConverges g Φ := by
-~~~
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+g . \mathsf{bar} \thinspace ( x \cdot y ) = g . \mathsf{bar} \thinspace x \cdot g . \mathsf{bar} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bar_mul
+    (x y : RamanujanSelberg.G k N) :
+    g.bar (x * y) = g.bar x * g.bar y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GeometricSide"]
+    m1["RationalInvariance"]
+    m2["ThetaIntegrable"]
+    m3["HeckeWordIntegrable"]
+    m4["FamilyCount"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[RelativeTraceFormula.GeometricSide](../RelativeTraceFormula/GeometricSide.lean) · [OrbitConvergence.RationalInvariance](RationalInvariance.lean) · [OrbitConvergence.ThetaIntegrable](ThetaIntegrable.lean) · [OrbitConvergence.HeckeWordIntegrable](HeckeWordIntegrable.lean) · [ConverseTheorem.FamilyCount](../../Statements/ConverseTheorem/FamilyCount.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | OrbitalTerms | 1 | [OrbitConvergence/Main](Main.lean) → [OrbitalTerms/Part01](../OrbitalTerms/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

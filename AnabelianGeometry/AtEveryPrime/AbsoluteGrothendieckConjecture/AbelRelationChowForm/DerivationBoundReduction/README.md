@@ -16,17 +16,50 @@ One exit from this directory is [IndexInduction](IndexInduction.lean), imported 
 
 [DerivationBoundReduction/IndexInduction](IndexInduction.lean) → [AbelRelationChowForm/Reductions](../Reductions.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [IndexInduction.lean](IndexInduction.lean#L120) at line 120
+## Statement of `etaComponentsExtensionBound_of_singleField_atEveryPrime`
 
-~~~lean
-theorem etaComponentsGrowthBound_of_extensionBound₃_atEveryPrime (hC : InCAtEveryPrime p) (hS : StepPropertiesAtEveryPrime p) (hX : OldEtaComponentsExtensionBound p) : OldEtaComponentsGrowthBoundAtEvery…
-~~~
+In this directory, [DerivationBoundReduction.Orbits](Orbits.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L11) at line 11
+- $( \mathsf{hC} : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem etaComponentsExtensionBound_of_reductions_atEveryPrime (hC : InCAtEveryPrime p) (hG : GaussFieldCocycleHypothesesAtEveryPrime p) (hDU : DerivationAgreementNormBound p) : OldEtaComponentsExtensio…
-~~~
+- $( \mathsf{h2} : \mathbf{N2} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `InCAtEveryPrime`, $\mathbf{N2}$ denotes `singleFieldEtaBound`, $\mathbf{N3}$ denotes `OldEtaComponentsExtensionBound`.
+
+The conclusion is
+
+$$
+\mathbf{N3} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem etaComponentsExtensionBound_of_singleField_atEveryPrime
+    (hC : InCAtEveryPrime p)
+    (h2 : singleFieldEtaBound p) :
+    OldEtaComponentsExtensionBound p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Abel<br/>RelationChowForm.DerivationBoundReduction.Orbits"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>AbelRelationChowForm.DerivationBoundReduction.Orbits"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[AbelRelationChowForm.Statement](../Statement.lean) · [DerivationBoundReduction.Orbits](Orbits.lean) · [DerivationBoundReduction.Orbits](../../../../AbsoluteGrothendieckConjecture/AbelRelationChowForm/DerivationBoundReduction/Orbits.lean) · [DerivationBoundReduction.Main](Main.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Reductions.lean | 2 | [DerivationBoundReduction/IndexInduction](IndexInduction.lean) → [AbelRelationChowForm/Reductions](../Reductions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

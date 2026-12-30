@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [AbelianPlaceComparison/Main](Main.lean) → [ConductorBounds/StepBound](../../../SolubleLayers/AutomorphicForms/ConductorBounds/StepBound.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L15) at line 15
+## Statement of `tr_one`
 
-~~~lean
-theorem ArtinGalois.ConditionalReductions.abelian_place_comparison_reduction_holds : ArtinGalois.ConditionalReductions.AuxiliaryLemmaOfWeilDeligne := ArtinGaloisProofs.e_l2c.abelian_place_comparison_of_…
-~~~
+In this directory, [AbelianPlaceComparison.WeilGroupMap](WeilGroupMap.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Reduction.lean](Reduction.lean#L13) at line 13
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem main (hM : Main) (hO : Ops) (hFG : FunGam) (hFS : FunSum) (h22 : ParameterEqOfGammaFactorEq)
-~~~
+- $( V : \mathsf{WD} \thinspace x \thinspace n )$
+
+The conclusion is
+
+$$
+V . \mathsf{tr} \thinspace 1 = n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tr_one
+    {n : ℕ}
+    (V : WD x n) :
+    V.tr 1 = n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlacesAbovePrime"]
+    m1["WeilGroupMap"]
+    m2["InducedCharacter<br/>Statements"]
+    m3["AbelianCharacters"]
+    m4["TrivialCharacter"]
+    m5["LocalFrobenius<br/>Reciprocity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[InductionLocalGlobal.PlacesAbovePrime](../../AutomorphicForms/InductionLocalGlobal/PlacesAbovePrime.lean) · [AbelianPlaceComparison.WeilGroupMap](WeilGroupMap.lean) · [LocalConstants.InducedCharacterStatements](../../Statements/LocalConstants/InducedCharacterStatements.lean) · [BaseChange.AbelianCharacters](../../Statements/BaseChange/AbelianCharacters.lean) · [AbelianPlaceComparison.TrivialCharacter](TrivialCharacter.lean) · [CyclicBaseChange.LocalFrobeniusReciprocity](../../AutomorphicForms/CyclicBaseChange/LocalFrobeniusReciprocity.lean)
 
 ## Files here
 
@@ -60,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 2 | [AbelianPlaceComparison/Reduction](Reduction.lean) → [CyclicBaseChange/Multiplicities](../../AutomorphicForms/CyclicBaseChange/Multiplicities.lean) |
 | SolubleLayers | 2 | [AbelianPlaceComparison/Main](Main.lean) → [ConductorBounds/StepBound](../../../SolubleLayers/AutomorphicForms/ConductorBounds/StepBound.lean) |
 | Assembly | 1 | [AbelianPlaceComparison/Main](Main.lean) → [InductionBaseChange/Main](../../Assembly/InductionBaseChange/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

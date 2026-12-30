@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Diagonal/ShtukaM
 
 [Layers/Main](Main.lean) → [ShtukaModels/Main](../ShtukaModels/Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L233) at line 233
+## Statement of `image`
 
-~~~lean
-theorem Layered.eventually_carries (h : Layered 𝓖) {P₀ : Type} [FormsAsCovers.Graph.Meets d P₀] {W : Counted P₀} (H : W.Fibres 𝓖 ι) (i)
-~~~
+In this directory, [Layers.Basic](Basic.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FactorSections.lean](FactorSections.lean#L171) at line 171
+- $( \mathsf{ne} : k \ne 0 )$
 
-~~~lean
-theorem eventually_below (dim : (W.𝓕 j).d ≠ 0) (const : ∀ c, factorHom W j (emb (Op (W.𝓕 j).k.lin) _ c) ∈ range (emb W.K W.F)) {Q₀} (q₀ : IsPolytope Q₀) :
-~~~
+The conclusion is
+
+$$
+\mathsf{root} \thinspace k \thinspace^{\prime \prime} \thinspace Z \subseteq A \thinspace t \leftrightarrow Z \subseteq A \thinspace ( k \cdot t )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem image
+    (ne : k ≠ 0) :
+    root k '' Z ⊆ A t ↔ Z ⊆ A (k * t)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AffineCoordinates"]
+    m1["Basic"]
+    m2["FrameChange"]
+    m3["BoundedHeightRelations"]
+    m4["Volumes"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Layers.AffineCoordinates](AffineCoordinates.lean) · [Layers.Basic](Basic.lean) · [Layers.FrameChange](FrameChange.lean) · [Layers.BoundedHeightRelations](BoundedHeightRelations.lean) · [Layers.Volumes](Volumes.lean)
 
 ## Files here
 
@@ -82,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LatticeTranslates | 1 | [Layers/FactorSections](FactorSections.lean) → [LatticeTranslates/NoCommonZero](../LatticeTranslates/NoCommonZero.lean) |
 | Robustness | 1 | [Layers/FrameChange](FrameChange.lean) → [Stencil/LargeDegreePoints](../../Robustness/DoubleAveraging/Stencil/LargeDegreePoints.lean) |
 | ShtukaModels | 1 | [Layers/Main](Main.lean) → [ShtukaModels/Main](../ShtukaModels/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

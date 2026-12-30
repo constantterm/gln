@@ -16,11 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [AffineCurves/Aut
 
 [CommutingAutomorphisms/Main](Main.lean) → [Automorphisms/FixedTower](../AffineCurves/Automorphisms/FixedTower.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L66) at line 66
+## Statement of `inducingIsomorphismUnique_holds`
 
-~~~lean
-theorem inducingIsomorphismUnique_holds : InducingIsomorphismUnique := by
-~~~
+In this directory, [CommutingAutomorphisms.Main](Main.lean#L66) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `InducingIsomorphismUnique`.
+
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inducingIsomorphismUnique_holds :
+    InducingIsomorphismUnique
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProPGrothendieck<br/>Conjecture.Main"]
+    m1["Commuting<br/>Automorphisms.Main"]
+    m2["DecompositionGroups.Main"]
+    m3["FixedTower"]
+    m4["Statement"]
+    m5["CommutingModuloNormal"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[ProPGrothendieckConjecture.Main](../../Main.lean) · [CommutingAutomorphisms.Main](Main.lean) · [DecompositionGroups.Main](../DecompositionGroups/Main.lean) · [Automorphisms.FixedTower](../AffineCurves/Automorphisms/FixedTower.lean) · [HomTheorem.Statement](../HomTheorem/Statement.lean) · [Automorphisms.CommutingModuloNormal](../AffineCurves/Automorphisms/CommutingModuloNormal.lean)
 
 ## Files here
 
@@ -47,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AffineCurves | 2 | [CommutingAutomorphisms/Main](Main.lean) → [Automorphisms/FixedTower](../AffineCurves/Automorphisms/FixedTower.lean) |
 | HomTheorem | 1 | [CommutingAutomorphisms/Main](Main.lean) → [HomTheorem/Statement](../HomTheorem/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

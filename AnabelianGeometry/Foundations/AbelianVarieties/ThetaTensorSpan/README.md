@@ -16,17 +16,69 @@ One exit from this directory is [Part01](Part01.lean), imported by [Curves/Effec
 
 [ThetaTensorSpan/Part01](Part01.lean) → [EffectiveDivisors/Part04](../../Curves/EffectiveDivisors/Part04.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L89) at line 89
+## Statement of `valuation_eq_one_at_genericPoint`
 
-~~~lean
-theorem theta_section_evaluation_holds : ThetaSectionEvaluation.EvK := by
-~~~
+In this directory, [ThetaTensorSpan.Part01](Part01.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SpanFromBasis.lean](SpanFromBasis.lean#L70) at line 70
+- $\lbrace C : \mathsf{Cv} \thinspace K \thinspace \Omega \rbrace$
 
-~~~lean
-theorem thetaSectionEvaluation_of_basis (hB : Bas) (hZ : ThetaZeroPlacesFinite) : ThetaSectionEvaluation.TensorExpansion :=
-~~~
+- $\lbrace L^{\prime} : \mathbf{N1} \thinspace K \thinspace \Omega \rbrace$
+
+$$
+\lbrace V : C . \mathsf{CurvePlace}_{2} \rbrace
+$$
+
+- $( \mathsf{hV} : C . \mathbf{N2} \thinspace L^{\prime} \thinspace V )$
+
+- $\lbrace f : C . F \rbrace$
+
+- $( \mathsf{hf} : f \in C . \mathbf{N3} \thinspace L^{\prime} )$
+
+- $( \mathsf{hf0} : f \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`, $\mathbf{N2}$ denotes `IsGenericPointOver`, $\mathbf{N3}$ denotes `FunctionSubfieldOver`.
+
+The conclusion is
+
+$$
+V . 1 . \mathsf{valuation} \thinspace f = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_eq_one_at_genericPoint
+    {C : Cv K Ω}
+    {L' : IntermediateField K Ω}
+    {V : C.CurvePlace₂}
+    (hV : C.IsGenericPointOver L' V)
+    {f : C.F}
+    (hf : f ∈ C.FunctionSubfieldOver L')
+    (hf0 : f ≠ 0) :
+    V.1.valuation f = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SpanFromBasis"]
+    m1["Part01"]
+    m2["TensorEvaluation"]
+    m3["Part04"]
+    m4["Part05"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[ThetaTensorSpan.SpanFromBasis](SpanFromBasis.lean) · [ThetaTensorSpan.Part01](Part01.lean) · [CartierOnProduct.TensorEvaluation](../../Curves/CartierOnProduct/TensorEvaluation.lean) · [EffectiveDivisors.Part04](../../Curves/EffectiveDivisors/Part04.lean) · [EffectiveDivisors.Part05](../../Curves/EffectiveDivisors/Part05.lean)
 
 ## Files here
 
@@ -62,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Curves | 2 | [ThetaTensorSpan/Part01](Part01.lean) → [EffectiveDivisors/Part04](../../Curves/EffectiveDivisors/Part04.lean) |
 | ThetaTensorBasis | 1 | [ThetaTensorSpan/SpanFromBasis](SpanFromBasis.lean) → [ThetaTensorBasis/EpsilonFunction](../ThetaTensorBasis/EpsilonFunction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

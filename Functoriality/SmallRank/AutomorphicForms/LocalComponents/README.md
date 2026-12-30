@@ -16,17 +16,49 @@ One exit from this directory is [Basic](Basic.lean), imported by [AutomorphicFor
 
 [LocalComponents/Basic](Basic.lean) → [Newforms/LevelArtinConductor](../../../../Results/Clauses/AutomorphicForms/Newforms/LevelArtinConductor.lean) → [Newforms/Main](../../../../Results/Clauses/AutomorphicForms/Newforms/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L41) at line 41
+## Statement of `mem_normOneSubgroup₂`
 
-~~~lean
-theorem generic_localComponent (hS : RankinSelbergTheory.Sha) (π : Cusp k (Fin n)) (v : AutomorphicTensorProduct.Pl k) (hn : 0 < n) : IsGenericClass (ψv v) (localComponentClass π v) :=
-~~~
+In this directory, [LocalComponents.AdelicTopology](AdelicTopology.lean#L219) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IsotypicModules.lean](IsotypicModules.lean#L1097) at line 1097
+- $\lbrace g : \mathsf{GA} \thinspace K \thinspace \iota \rbrace$
 
-~~~lean
-theorem centralCharacter_eq_of_complexParameter (om : ℂˣ →* ℂ) (hV : ∀ φ ∈ V, ∀ z g, φ (g * j (GeneralLinearGroup.scalar _ z)) = om z * φ g)
-~~~
+The conclusion is
+
+$$
+g \in \mathsf{G1} \thinspace K \thinspace \iota \leftrightarrow \mathsf{abI} \thinspace ( \mathsf{adelicDet} \thinspace g ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_normOneSubgroup₂
+    {g : GA K ι} :
+    g ∈ G1 K ι ↔ abI (adelicDet g) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompactQuotient"]
+    m1["AdelicTopology"]
+    m2["L2Derivatives"]
+    m3["MinkowskiPairingBruhat"]
+    m4["IsotypicModules"]
+    m5["RealStandardModules"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AdelicGroups.CompactQuotient](../../Adeles/AdelicGroups/CompactQuotient.lean) · [LocalComponents.AdelicTopology](AdelicTopology.lean) · [ModelComparison.L2Derivatives](../ModelComparison/L2Derivatives.lean) · [PoincareSeries.MinkowskiPairingBruhat](../PoincareSeries/MinkowskiPairingBruhat.lean) · [LocalComponents.IsotypicModules](IsotypicModules.lean) · [LocalComponents.RealStandardModules](RealStandardModules.lean)
 
 ## Files here
 
@@ -80,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunctions | 28 | [LocalComponents/EulerProduct](EulerProduct.lean) → [RankinSelbergData/NonvanishingRightOfHalf](../../LFunctions/RankinSelbergData/NonvanishingRightOfHalf.lean) |
 | ArtinConjecture | 23 | [LocalComponents/IsotypicModules](IsotypicModules.lean) → [InfinitesimalCharacterStep/ArchimedeanParameter](../../../../ArtinConjecture/GaloisFields/RealGroups/InfinitesimalCharacterStep/ArchimedeanParameter.lean) |
 | PadicGroups | 21 | [LocalComponents/Basic](Basic.lean) → [DepthZeroTypes/ConjugateUnramifiedTwist](../../PadicGroups/DepthZeroTypes/ConjugateUnramifiedTwist.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

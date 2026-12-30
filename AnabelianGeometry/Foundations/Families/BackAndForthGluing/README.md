@@ -16,17 +16,57 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/FiniteC
 
 [BackAndForthGluing/Main](Main.lean) → [FiniteClasses/BackAndForth](../../Assembly/FiniteClasses/BackAndForth.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L28) at line 28
+## Statement of `sequenceLabelPlace_isSome`
 
-~~~lean
-theorem placeGroupsOverClosure_of_countableModelAscent (hLim : LimitIsomorphismProperties.LimitDataExist) (hC : CountableModels.MarkedPlacesAuxiliaryStatement) (hG2 : BackAndForthGame.SecondAuxiliarySta…
-~~~
+In a related module on the import path, [StabiliserMatching.Inertia](../../FundamentalGroups/StabiliserMatching/Inertia.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L20) at line 20
+- $( c : \mathsf{Curve} \thinspace p \thinspace l \thinspace m \thinspace b \thinspace n \thinspace s \thinspace Q )$
 
-~~~lean
-structure Curve (p l m b n s : ℕ) (Q : Type) [Group Q] where
-~~~
+- $( z : \mathbb{N} \to \mathsf{HPlace} \thinspace c . k \thinspace c . L )$
+
+- $( N \thinspace i : \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `sequenceLabelPlace`.
+
+The conclusion is
+
+$$
+( \mathbf{N1} \thinspace c \thinspace z \thinspace N \thinspace i ) . \mathsf{isSome} \leftrightarrow i \lt n + ( s + N )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sequenceLabelPlace_isSome
+    (c : Curve p l m b n s Q)
+    (z : ℕ → HPlace c.k c.L)
+    (N i : ℕ) :
+    (sequenceLabelPlace c z N i).isSome ↔ i < n + (s + N)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BackAndForthGluing.Defs"]
+    m1["Inertia"]
+    m2["LimitLayers.Defs"]
+    m3["Statement"]
+    m4["Statements"]
+    m5["AddedPoints"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[BackAndForthGluing.Defs](Defs.lean) · [StabiliserMatching.Inertia](../../FundamentalGroups/StabiliserMatching/Inertia.lean) · [LimitLayers.Defs](../../FundamentalGroups/LimitLayers/Defs.lean) · [GeometricReconstruction.Statement](../../FundamentalGroups/GeometricReconstruction/Statement.lean) · [InverseLimit.Statements](../../FundamentalGroups/InverseLimit/Statements.lean) · [BackAndForthGluing.AddedPoints](AddedPoints.lean)
 
 ## Files here
 
@@ -63,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BackAndForthArgument | 2 | [BackAndForthGluing/Defs](Defs.lean) → [BackAndForthArgument/Statement](../BackAndForthArgument/Statement.lean) |
 | Assembly | 1 | [BackAndForthGluing/Main](Main.lean) → [FiniteClasses/BackAndForth](../../Assembly/FiniteClasses/BackAndForth.lean) |
 | ProfiniteGroups | 1 | [BackAndForthGluing/Defs](Defs.lean) → [FrattiniSeries/FiniteRamification](../../ProfiniteGroups/FrattiniSeries/FiniteRamification.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

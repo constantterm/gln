@@ -16,17 +16,49 @@ One exit from this directory is [Basic](Basic.lean), imported by [TraceFormula/T
 
 [UnitaryGroups/Basic](Basic.lean) → [TwistedUnfolding/HeightBound](../../TraceFormula/TwistedUnfolding/HeightBound.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L1722) at line 1722
+## Statement of `exists_m`
 
-~~~lean
-theorem hH_weyl_inv_mul_mul_hH_le_one (hI : HasIwasawaDecomposition₂ (unitaryDatumH E n)) {u : AdelicUnitaryNN E n} (hu : u ∈ SiegelUnipotentRadical n (AdeleRingProduct E)) (g : AdelicUnitaryNN E n) :
-~~~
+In this directory, [UnitaryGroups.UnimodularityFromLattice](UnimodularityFromLattice.lean#L365) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalEmbeddings.lean](LocalEmbeddings.lean#L877) at line 877
+- $( \mathsf{wt} : \iota \to \mathbb{Z} )$
 
-~~~lean
-theorem tPl : TPl := by
-~~~
+The conclusion is
+
+$$
+\exists m : \mathbb{N} , \forall a \thinspace c , \mathsf{wt} \thinspace a - \mathsf{wt} \thinspace c \lt m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_m
+    (wt : ι → ℤ) :
+    ∃ m : ℕ, ∀ a c, wt a - wt c < m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["UnimodularityFromLattice"]
+    m2["ProductMeasures"]
+    m3["ProductFormulaRings"]
+    m4["SiegelSets"]
+    m5["FundamentalDomain"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[UnitaryGroups.Basic](Basic.lean) · [UnitaryGroups.UnimodularityFromLattice](UnimodularityFromLattice.lean) · [AdelicGroups.ProductMeasures](../AdelicGroups/ProductMeasures.lean) · [ReductionTheory.ProductFormulaRings](../ReductionTheory/ProductFormulaRings.lean) · [UnitaryGroups.SiegelSets](SiegelSets.lean) · [UnitaryGroups.FundamentalDomain](FundamentalDomain.lean)
 
 ## Files here
 
@@ -71,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reciprocity | 9 | [UnitaryGroups/LocalEmbeddings](LocalEmbeddings.lean) → [Spectral/ShintaniProduct](../../../../Reciprocity/FontaineMazur/Automorphy/Twists/Spectral/ShintaniProduct.lean) |
 | TraceFormula | 6 | [UnitaryGroups/Basic](Basic.lean) → [TwistedTruncation/AdelicInvolution](../../TraceFormula/TwistedTruncation/AdelicInvolution.lean) |
 | Assembly | 4 | [UnitaryGroups/FundamentalDomain](FundamentalDomain.lean) → [UnitaryBaseChange/ConditionalZetaIntegralTheorems](../../Assembly/UnitaryBaseChange/ConditionalZetaIntegralTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

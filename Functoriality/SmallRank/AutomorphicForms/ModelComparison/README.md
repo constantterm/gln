@@ -16,17 +16,52 @@ One exit from this directory is [L2Derivatives](L2Derivatives.lean), imported by
 
 [ModelComparison/L2Derivatives](L2Derivatives.lean) → [CuspForms/FunctionsAndRepresentations](../../Assembly/CuspForms/FunctionsAndRepresentations.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [L2Derivatives.lean](L2Derivatives.lean#L58) at line 58
+## Statement of `mem_pull`
 
-~~~lean
-theorem Der.lin {ψ₀ ψ₁ ψ₂} (h : Der y ψ₀ ψ₁) (h' : Der y ψ₁ ψ₂) (c₁ : Continuous ψ₁) (c₂ : Continuous ψ₂)
-~~~
+In this directory, [ModelComparison.CuspidalTransport](CuspidalTransport.lean#L73) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CasimirLaplacian.lean](CasimirLaplacian.lean#L550) at line 550
+- $\lbrace \sigma : \mathsf{Submodule} \thinspace \mathbb{C} \thinspace ( H^{\prime} \to \mathbb{C} ) \rbrace$
 
-~~~lean
-theorem realVec' (hF : FlathTheorem) (hC : T.Cusps) (hA : T.HeckeAbs) (hH : LocalLanglandsGL) (hL : T.LocalComponentsAdmissible) (hI : T.LocInf)
-~~~
+- $\lbrace \varphi \rbrace$
+
+The conclusion is
+
+$$
+\varphi \thinspace \circ e \in \sigma . \mathsf{map} \thinspace ( \mathsf{pull} \thinspace e ) . \mathsf{toLinearMap} \leftrightarrow \varphi \in \sigma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_pull
+    {σ : Submodule ℂ (H' → ℂ)}
+    {φ} :
+    φ ∘ e ∈ σ.map (pull e).toLinearMap ↔ φ ∈ σ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdelicIsomorphism"]
+    m1["CuspidalTransport"]
+    m2["ProductMeasures"]
+    m3["AdelicTopology"]
+    m4["CasimirLaplacian"]
+    m5["ZelevinskyTheorems"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ModelComparison.AdelicIsomorphism](AdelicIsomorphism.lean) · [ModelComparison.CuspidalTransport](CuspidalTransport.lean) · [AdelicGroups.ProductMeasures](../../Adeles/AdelicGroups/ProductMeasures.lean) · [LocalComponents.AdelicTopology](../LocalComponents/AdelicTopology.lean) · [ModelComparison.CasimirLaplacian](CasimirLaplacian.lean) · [GeneralLinearGroups.ZelevinskyTheorems](../GeneralLinearGroups/ZelevinskyTheorems.lean)
 
 ## Files here
 
@@ -63,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RamanujanSelbergGL2 | 2 | [ModelComparison/L2Derivatives](L2Derivatives.lean) → [RamanujanSelbergGL2/PeterssonProduct](../RamanujanSelbergGL2/PeterssonProduct.lean) |
 | AdelicDefinitionsGL2 | 1 | [ModelComparison/AdelicIsomorphism](AdelicIsomorphism.lean) → [AdelicDefinitionsGL2/ClassicalMaassForms](../AdelicDefinitionsGL2/ClassicalMaassForms.lean) |
 | LFunctions | 1 | [ModelComparison/CuspidalTransport](CuspidalTransport.lean) → [AutomorphicLFunctions/SymmetricSquareIsobaric](../../LFunctions/AutomorphicLFunctions/SymmetricSquareIsobaric.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

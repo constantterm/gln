@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/ZetaCoc
 
 [ZetaIntegralEulerProduct/Main](Main.lean) → [ZetaCocycle/Conclusion](../../Assembly/ZetaCocycle/Conclusion.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L3) at line 3
+## Statement of `component_localInclusion_same`
 
-~~~lean
-theorem ArtinGalois.HeckeEigenStandardLevel.s4J_holds : ArtinGalois.HeckeEigenStandardLevel.S4J := by
-~~~
+In this directory, [ZetaIntegralEulerProduct.Lemmas](Lemmas.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Reduction.lean](Reduction.lean#L44) at line 44
+- $( w : \mathbf{N1} . \mathsf{Pl} \thinspace K )$
 
-~~~lean
-theorem red (hD : StandardCharacterSelfDualMeasure) (hE : DoubleCosetEulerProduct) (hLv : LvlFacts) (hC : SphSer) (hU : LocUnr) (hT : LocalSeriesFunctionalEquation) : S4N := by
-~~~
+- $( h : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace ( w . \mathsf{adicCompletion} \thinspace K ) )$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`, $\mathbf{N2}$ denotes `finitePlaceInclusion`.
+
+The conclusion is
+
+$$
+\mathsf{cpt} \thinspace w \thinspace ( \mathbf{N2}_{2} \thinspace w \thinspace h ) = h
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem component_localInclusion_same
+    (w : RamanujanSelberg.Pl K)
+    (h : GL (Fin N) (w.adicCompletion K)) :
+    cpt w (finitePlaceInclusion₂ w h) = h
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalSeries"]
+    m1["Lemmas"]
+    m2["LevelIndexProduct"]
+    m3["FiniteLocalSeries"]
+    m4["OpenLevels"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ZetaCocycle.LocalSeries](../../Statements/ZetaCocycle/LocalSeries.lean) · [ZetaIntegralEulerProduct.Lemmas](Lemmas.lean) · [ZetaIntegralEulerProduct.LevelIndexProduct](LevelIndexProduct.lean) · [ZetaIntegralEulerProduct.FiniteLocalSeries](FiniteLocalSeries.lean) · [ZetaIntegralEulerProduct.OpenLevels](OpenLevels.lean)
 
 ## Files here
 
@@ -58,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [ZetaIntegralEulerProduct/Main](Main.lean) → [ZetaCocycle/Conclusion](../../Assembly/ZetaCocycle/Conclusion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

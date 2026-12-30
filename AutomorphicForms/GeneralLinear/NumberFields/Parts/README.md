@@ -16,17 +16,51 @@ One exit from this directory is [Footing](Footing.lean), imported by [Statements
 
 [Parts/Footing](Footing.lean) → [Complements/Theorem](../Statements/Complements/Theorem.lean) → [Newforms/Main](../../../../Results/Clauses/AutomorphicForms/Newforms/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Footing.lean](Footing.lean#L19) at line 19
+## Statement of `Core.cover`
 
-~~~lean
-theorem two [Footing] (K : Type) [Field K] [NumberField K] : St_two K := two_of aut (low K) (s_curve K) (s_artin K)
-~~~
+In this directory, [Parts.Glue](Glue.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Glue.lean](Glue.lean#L129) at line 129
+- $( C : \mathsf{Core} )$
 
-~~~lean
-theorem endT_of_core (H : RationalInductionAndBaseChange → Geo → Potential → Core) (hG : A.Geo) : ConclusionsOfTransfersAndPotential := by
-~~~
+Here $\mathbf{N1}$ denotes `FormsOfAllRanks`.
+
+The conclusion is
+
+$$
+\forall n \ge 1 , \forall f : \mathbf{N1} . \mathsf{Statement} . \mathsf{Eigenform} \thinspace n \thinspace \mathbb{Q} , \mathsf{FormsAsCovers} . \mathsf{Statement} . \mathsf{IsCover} \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Core.cover
+    (C : Core) :
+    ∀ n ≥ 1, ∀ f : FormsOfAllRanks.Statement.Eigenform n ℚ, FormsAsCovers.Statement.IsCover f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Glue"]
+    m2["AllNumberFields.<br/>FromGeometry"]
+    m3["Statement"]
+    m4["UnconditionalSteps"]
+    m5["PotentialAutomorphy.<br/>FromGeometry"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[PotentialAutomorphy.Basic](../AutomorphicForms/PotentialAutomorphy/Basic.lean) · [Parts.Glue](Glue.lean) · [AllNumberFields.FromGeometry](../Statements/AllNumberFields/FromGeometry.lean) · [GoodFieldLocal.Statement](../AutomorphicForms/GoodFieldLocal/Statement.lean) · [GaussianField.UnconditionalSteps](../Assembly/GaussianField/UnconditionalSteps.lean) · [PotentialAutomorphy.FromGeometry](../AutomorphicForms/PotentialAutomorphy/FromGeometry.lean)
 
 ## Files here
 
@@ -57,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 16 | [Parts/Footing](Footing.lean) → [SatoTateUniqueness/ModuloCentre](../AutomorphicForms/SatoTateUniqueness/ModuloCentre.lean) |
 | LFunctions | 12 | [Parts/Footing](Footing.lean) → [GodementJacquetLocalEquation/StandardFactors](../LFunctions/GodementJacquetLocalEquation/StandardFactors.lean) |
 | ClassFieldTheory | 4 | [Parts/Footing](Footing.lean) → [LocalArtinMap/ReciprocityLaws](../ClassFieldTheory/LocalArtinMap/ReciprocityLaws.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

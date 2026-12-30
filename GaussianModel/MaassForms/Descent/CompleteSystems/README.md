@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [MaassForms/Desce
 
 [CompleteSystems/Main](Main.lean) → [Descent/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L32) at line 32
+## Statement of `ht_eq_degree`
 
-~~~lean
-theorem counts (h : IsTame c φ ρ) {Y : Set (Ω.Sub Unit)} (fin : Y.Finite) (t : ∀ V ∈ Y, (⊤ : Class R).image ρ.toHom V) (ne : ⊤ ∉ Y) {M η : ℝ}
-~~~
+In this directory, [CompleteSystems.Powers](Powers.lean#L74) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Orders.lean](Orders.lean#L121) at line 121
+- $( n : E \ne \top )$
 
-~~~lean
-theorem van_power_le {I : Ω.Sheaf Unit} {J : Ω.Place → ℝ} {θ β R : ℝ} {d} (h : IsIdeal J) (c : Copies ∅ S g) (oC : On S C) (oV : On S V)
-~~~
+The conclusion is
+
+$$
+\mathsf{ht} \thinspace E = \mathsf{degree} \thinspace E \cdot ( 1 - \mathsf{rk} \thinspace E )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ht_eq_degree
+    (n : E ≠ ⊤) :
+    ht E = degree E * (1 - rk E)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LargeNumbers"]
+    m1["Powers"]
+    m2["Basic"]
+    m3["Orders"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Stage.LargeNumbers](../../../Foundations/RiemannRoch/Stage/LargeNumbers.lean) · [CompleteSystems.Powers](Powers.lean) · [Descent.Basic](../Basic.lean) · [CompleteSystems.Orders](Orders.lean)
 
 ## Files here
 
@@ -62,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllRanks | 1 | [CompleteSystems/Orders](Orders.lean) → [Sections/ResultantOrders](../../../AllRanks/Weight/Sections/ResultantOrders.lean) |
 | Counting | 1 | [CompleteSystems/FactorRemoval](FactorRemoval.lean) → [Counting/LinearGrowth](../Counting/LinearGrowth.lean) |
 | Main.lean | 1 | [CompleteSystems/Main](Main.lean) → [Descent/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

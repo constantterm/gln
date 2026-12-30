@@ -16,17 +16,47 @@ One exit from this directory is [Words](Words.lean), imported by [Places/DegreeE
 
 [Preparation/Words](Words.lean) → [DegreeExistence/Preparation](../Preparation.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Words.lean](Words.lean#L116) at line 116
+## Statement of `mem_bot`
 
-~~~lean
-theorem eTotalTorsion_le_cut_graph [DecidableEq ι] (t : Matrix κ ι ℤ) (S : A.M.Sub ι) :
-~~~
+In this directory, [Preparation.Elements](Elements.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Elements.lean](Elements.lean#L184) at line 184
+- $\lbrace x : \iota \to A . M . W \rbrace$
 
-~~~lean
-theorem fstProjMatrix_mul_graph [DecidableEq ι] (t : Matrix κ ι ℤ) :
-~~~
+The conclusion is
+
+$$
+x \in ( \bot : A . M . \mathsf{Sub} \thinspace \iota ) . 1 \leftrightarrow x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_bot
+    {x : ι → A.M.W} :
+    x ∈ (⊥ : A.M.Sub ι).1 ↔ x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Degree"]
+    m1["Elements"]
+    m2["InitialPieces"]
+    m3["Local"]
+    m4["RealPlace"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Places.Degree](../../Degree.lean) · [Preparation.Elements](Elements.lean) · [Preparation.InitialPieces](InitialPieces.lean) · [FiltrationHeights.Local](../../FiltrationHeights/Local.lean) · [AbcPointBound.RealPlace](../../FiberBounds/AbcPointBound/RealPlace.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FiltrationHeights | 1 | [Preparation/Elements](Elements.lean) → [FiltrationHeights/Local](../../FiltrationHeights/Local.lean) |
 | Preparation.lean | 1 | [Preparation/Words](Words.lean) → [DegreeExistence/Preparation](../Preparation.lean) |
 | Real | 1 | [Preparation/Elements](Elements.lean) → [Limits/TowerTag](../../Real/Limits/TowerTag.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

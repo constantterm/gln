@@ -16,17 +16,53 @@ One exit from this directory is [Statement](Statement.lean), imported by [Number
 
 [LinearLifts/Statement](Statement.lean) → [OneSidedEstimates/Main](../../OneSidedEstimates/Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L161) at line 161
+## Statement of `width_bounds`
 
-~~~lean
-theorem allSizes_of (num : LiftsP.PrimeNumbers) (zero : LiftsP.RoundZero) (succ : LiftsP.RoundSucc)
-~~~
+In this directory, [LinearLifts.SlopeBound](SlopeBound.lean#L131) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L46) at line 46
+- $\lbrace \eta : \mathbb{R} \rbrace$
 
-~~~lean
-theorem linearLifts : LinearLifts := @linearLiftsOf @allSizes
-~~~
+- $( \mathsf{h0} : 0 \lt \eta )$
+
+- $( \mathsf{h1} : \eta \lt 1 / 4 )$
+
+The conclusion is
+
+$$
+3 \cdot \eta / 4 \le \mathsf{wd} \thinspace \eta \cdot ( 1 + \eta / 2 ) \land \mathsf{wd} \thinspace \eta \le \eta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem width_bounds
+    {η : ℝ}
+    (h0 : 0 < η)
+    (h1 : η < 1 / 4) :
+    3 * η / 4 ≤ wd η * (1 + η / 2) ∧ wd η ≤ η
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["SlopeBound"]
+    m2["LinearLifts.Main"]
+    m3["Level.Main"]
+    m4["OneSidedEstimates.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[LinearLifts.Statement](Statement.lean) · [LinearLifts.SlopeBound](SlopeBound.lean) · [LinearLifts.Main](Main.lean) · [Level.Main](../../AllDegrees/ScaleSystems/Level/Main.lean) · [OneSidedEstimates.Main](../../OneSidedEstimates/Main.lean)
 
 ## Files here
 
@@ -74,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllDegrees | 2 | [LinearLifts/Main](Main.lean) → [Level/Main](../../AllDegrees/ScaleSystems/Level/Main.lean) |
 | OneSidedEstimates | 1 | [LinearLifts/Statement](Statement.lean) → [OneSidedEstimates/Main](../../OneSidedEstimates/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

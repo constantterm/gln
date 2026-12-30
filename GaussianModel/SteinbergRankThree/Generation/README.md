@@ -16,17 +16,47 @@ One exit from this directory is [Transfer/Points](Transfer/Points.lean), importe
 
 [Transfer/Points](Transfer/Points.lean) → [Orbit/Lamination](../Separation/Orbit/Lamination.lean) → … 9 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Transfer/Points.lean](Transfer/Points.lean#L67) at line 67
+## Statement of `mult_mul`
 
-~~~lean
-theorem exists_isolates (R W) : ∃ (m : ℕ) (t : Fin m → Test 𝔾) (E : Profile 𝔾), (∀ i, (t i).IsLarge (Set.range G.toGt) W) ∧
-~~~
+In this directory, [Generation.LagrangeGrid](LagrangeGrid.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L28) at line 28
+- $( m \thinspace n )$
 
-~~~lean
-theorem generates : R.symmetries.Generates := by
-~~~
+The conclusion is
+
+$$
+\mathsf{mult} \thinspace R \thinspace B \thinspace ( m \cdot n ) = \mathsf{mult} \thinspace R \thinspace B \thinspace m \cdot \mathsf{mult} \thinspace R \thinspace B \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mult_mul
+    (m n) :
+    mult R B (m * n) = mult R B m * mult R B n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LagrangeGrid"]
+    m1["LeafTests"]
+    m2["Lagrange"]
+    m3["Translation"]
+    m4["NeumannSeries"]
+    m0 --> m1
+    m0 --> m2
+    m1 --> m3
+    m2 --> m4
+```
+
+[Generation.LagrangeGrid](LagrangeGrid.lean) · [Generation.LeafTests](LeafTests.lean) · [Cells.Lagrange](../Lamination/Cells/Lagrange.lean) · [Transfer.Translation](Transfer/Translation.lean) · [Cells.NeumannSeries](../Lamination/Cells/NeumannSeries.lean)
 
 ## Subdirectories
 
@@ -73,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Frames | 4 | [Generation/Main](Main.lean) → [Frames/ApproximateRationality](../Frames/ApproximateRationality.lean) |
 | SteinbergForms | 3 | [Modules/FailingTests](Modules/FailingTests.lean) → [FactorTheorem/ChainOfForms](../../SteinbergForms/FactorTheorem/FactorTheorem/ChainOfForms.lean) |
 | Lamination | 1 | [Generation/LagrangeGrid](LagrangeGrid.lean) → [Cells/Lagrange](../Lamination/Cells/Lagrange.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

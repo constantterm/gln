@@ -16,17 +16,48 @@ One exit from this directory is [NumberFields/Heights/HeightExtension](NumberFie
 
 [Heights/HeightExtension](NumberFields/Heights/HeightExtension.lean) → [Chevalley/SmallSolutionNumberField](../HeightInequalities/Towers/NormalFields/Chevalley/SmallSolutionNumberField.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [NumberFields/Heights/HeightExtension.lean](NumberFields/Heights/HeightExtension.lean#L193) at line 193
+## Statement of `exists_finitePlace_lt_one`
 
-~~~lean
-theorem ht_le_of_aeval_eq_zero {F L : Type} [Field F] [NumberField F] [Field L] [NumberField L]
-~~~
+In this subtree, [Heights.AbsoluteHeight](NumberFields/Heights/AbsoluteHeight.lean#L117) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PolarisedMaps/AbsoluteSiegelLemma.lean](PolarisedMaps/AbsoluteSiegelLemma.lean#L14) at line 14
+- $( p : \mathbb{N} )$
 
-~~~lean
-structure Gauge (K : Type) [Field K] [NumberField K] (n : ℕ) where
-~~~
+- $( \mathsf{hp} : 2 \le p )$
+
+The conclusion is
+
+$$
+\exists w : \mathsf{FinitePlace} \thinspace F , w \thinspace ( p : F ) \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma exists_finitePlace_lt_one
+    (p : ℕ)
+    (hp : 2 ≤ p) :
+    ∃ w : FinitePlace F, w (p : F) < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["AbsoluteHeight"]
+    m2["HeightExtension"]
+    m3["SmallSolutionNumberField"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[NumberFields.Statement](NumberFields/Statement.lean) · [Heights.AbsoluteHeight](NumberFields/Heights/AbsoluteHeight.lean) · [Heights.HeightExtension](NumberFields/Heights/HeightExtension.lean) · [Chevalley.SmallSolutionNumberField](../HeightInequalities/Towers/NormalFields/Chevalley/SmallSolutionNumberField.lean)
 
 ## Subdirectories
 
@@ -53,5 +84,3 @@ structure Gauge (K : Type) [Field K] [NumberField K] (n : ℕ) where
 | --- | ---: | --- |
 | HeightInequalities | 1 | [Heights/HeightExtension](NumberFields/Heights/HeightExtension.lean) → [Chevalley/SmallSolutionNumberField](../HeightInequalities/Towers/NormalFields/Chevalley/SmallSolutionNumberField.lean) |
 | Polarised | 1 | [PolarisedMaps/AbsoluteSiegelLemma](PolarisedMaps/AbsoluteSiegelLemma.lean) → [Minkowski/Statements](../Polarised/Hull/Minkowski/Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

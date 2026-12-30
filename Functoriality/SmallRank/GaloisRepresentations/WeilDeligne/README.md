@@ -16,17 +16,49 @@ One exit from this directory is [Statement](Statement.lean), imported by [Automo
 
 [WeilDeligne/Statement](Statement.lean) → [IsobaricReciprocity/BrauerNesbitt](../../../../Results/Clauses/AutomorphicForms/IsobaricReciprocity/BrauerNesbitt.lean) → [IsobaricReciprocity/Main](../../../../Results/Clauses/AutomorphicForms/IsobaricReciprocity/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L1123) at line 1123
+## Statement of `wt_neg`
 
-~~~lean
-lemma grunwald_real_places (hC : Chebotarev) (hG : GlobRec) (hH : T.Hecke) (hW : T.Weil)
-~~~
+In this directory, [WeilDeligne.Statement](Statement.lean#L298) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CharacterDecomposition.lean](CharacterDecomposition.lean#L1405) at line 1405
+- $\lbrace m \thinspace v \rbrace$
 
-~~~lean
-theorem laws_real : locR.Laws where
-~~~
+The conclusion is
+
+$$
+v \in \mathsf{wt} \thinspace ( - h ) \thinspace m \leftrightarrow v \in \mathsf{wt} \thinspace h \thinspace ( - m )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wt_neg
+    {m v} :
+    v ∈ wt (-h) m ↔ v ∈ wt h (-m)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalStatement"]
+    m1["Statement"]
+    m2["ReciprocityStatements"]
+    m3["DoubleCosetCount"]
+    m4["CharacterDecomposition"]
+    m5["PrimitiveTraces"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AutomorphicComparison.LocalStatement](../../Assembly/AutomorphicComparison/LocalStatement.lean) · [WeilDeligne.Statement](Statement.lean) · [ArtinMap.ReciprocityStatements](../../ClassFieldTheory/ArtinMap/ReciprocityStatements.lean) · [AutomorphyLifting.DoubleCosetCount](../AutomorphyLifting/DoubleCosetCount.lean) · [WeilDeligne.CharacterDecomposition](CharacterDecomposition.lean) · [WeilDeligne.PrimitiveTraces](PrimitiveTraces.lean)
 
 ## Files here
 
@@ -68,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PadicGroups | 16 | [WeilDeligne/CharacterDecomposition](CharacterDecomposition.lean) → [DivisionAlgebraRepresentations/SupercuspidalConjugation](../../PadicGroups/DivisionAlgebraRepresentations/SupercuspidalConjugation.lean) |
 | LFunctions | 14 | [WeilDeligne/Main](Main.lean) → [ArtinConjecture/ArtinDedekind](../../LFunctions/ArtinConjecture/ArtinDedekind.lean) |
 | AutomorphicForms | 13 | [WeilDeligne/InductionMackey](InductionMackey.lean) → [CMFields/GlobalInduction](../../AutomorphicForms/CMFields/GlobalInduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [ReadingsTheorem](ReadingsTheorem.lean), importe
 
 [Stokes/ReadingsTheorem](ReadingsTheorem.lean) → [Potential/SuperharmonicLimits](../../HodgeMetric/GaussUnits/Potential/SuperharmonicLimits.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ReadingsTheorem.lean](ReadingsTheorem.lean#L134) at line 134
+## Statement of `exists_margin`
 
-~~~lean
-theorem stokes_of_readings {G : Matrix (Fin 2) (Fin 2) ℝ} (inv : H * G = 1) (sym : G 1 0 = G 0 1) (ne : G 0 1 ≠ 0) {C : ℝ} {E : A.Matrix → ℝ → ℝ}
-~~~
+In this directory, [Stokes.DivisorWeights](DivisorWeights.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JoiningAffinoidNetwork.lean](JoiningAffinoidNetwork.lean#L102) at line 102
+- $( p : 0 \lt \mu )$
 
-~~~lean
-theorem exists_network {c : Fin 2 → Disc} {a b : ℚ} (p : 0 < a) (out : ∀ i, a < (c i).2 ∧ ‖(c i).1‖₊ < pw a)
-~~~
+The conclusion is
+
+$$
+\exists \nu : \mathbb{Q} \ge 0 , ( 0 : \mathbb{R} ) \lt \nu \land \nu + \nu \le \mu
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_margin
+    (p : 0 < μ) :
+    ∃ ν : ℚ≥0, (0 : ℝ) < ν ∧ ν + ν ≤ μ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AffinoidData"]
+    m1["DivisorWeights"]
+    m2["ZoneEdges"]
+    m3["BerkovichTopology"]
+    m4["SectionBounds"]
+    m5["GreenWeights"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Stokes.AffinoidData](AffinoidData.lean) · [Stokes.DivisorWeights](DivisorWeights.lean) · [Hartogs.ZoneEdges](../../Leaf/Hartogs/ZoneEdges.lean) · [PotentialTheory.BerkovichTopology](../../Leaf/PotentialTheory/BerkovichTopology.lean) · [Stokes.SectionBounds](SectionBounds.lean) · [Stokes.GreenWeights](GreenWeights.lean)
 
 ## Files here
 
@@ -102,5 +134,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Chow | 3 | [Stokes/AffinoidData](AffinoidData.lean) → [Chow/Defs](../Chow/Defs.lean) |
 | Crossing | 3 | [Stokes/Defs](Defs.lean) → [Stokes/Defs](../../Crossing/Stokes/Defs.lean) |
 | Discs | 3 | [Stokes/Main](Main.lean) → [Discs/Units](../Discs/Units.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

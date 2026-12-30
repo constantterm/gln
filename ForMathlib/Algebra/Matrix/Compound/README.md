@@ -16,17 +16,46 @@ One exit from this directory is [Basic](Basic.lean), imported by [Traces/Purity/
 
 [Compound/Basic](Basic.lean) → [Purity/Lattice](../../../../Reciprocity/FontaineMazur/Traces/Purity/Lattice.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L63) at line 63
+## Statement of `add_one`
 
-~~~lean
-theorem compound_map {n : ℕ} {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (p : ℕ)
-~~~
+In a related module on the import path, [Purity.Lattice](../../../../Reciprocity/FontaineMazur/Traces/Purity/Lattice.lean#L46) gives the following theorem. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L6) at line 6
+The conclusion is
 
-~~~lean
-noncomputable def compound {n : ℕ} {R : Type*} [CommRing R] (p : ℕ) (A : Matrix (Fin n) (Fin n) R) :
-~~~
+$$
+\mathsf{IsLattice} \thinspace N \thinspace ( t + 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem add_one :
+    IsLattice N (t + 1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Lattice"]
+    m2["Defs"]
+    m3["Exterior"]
+    m4["Galois"]
+    m5["LargestExponent"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m4 --> m1
+    m1 --> m5
+```
+
+[Compound.Basic](Basic.lean) · [Purity.Lattice](../../../../Reciprocity/FontaineMazur/Traces/Purity/Lattice.lean) · [Compound.Defs](Defs.lean) · [Ordinary.Exterior](../../../../Motives/AbelianVarieties/Shtukas/Abelian/ReferenceVariety/Ordinary/Exterior.lean) · [Character.Galois](../../../../Reciprocity/FontaineMazur/Character/Galois.lean) · [Purity.LargestExponent](../../../../Reciprocity/FontaineMazur/Traces/Purity/LargestExponent.lean)
 
 ## Files here
 
@@ -45,5 +74,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Motives | 1 | [Compound/Basic](Basic.lean) → [Ordinary/Exterior](../../../../Motives/AbelianVarieties/Shtukas/Abelian/ReferenceVariety/Ordinary/Exterior.lean) |
 | Reciprocity | 1 | [Compound/Basic](Basic.lean) → [Purity/Lattice](../../../../Reciprocity/FontaineMazur/Traces/Purity/Lattice.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Matrix/Main](Matrix/Main.lean), imported by [Ab
 
 [Matrix/Main](Matrix/Main.lean) → [Model/Main](../../Model/Main.lean) → … 3 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Matrix/Main.lean](Matrix/Main.lean#L35) at line 35
+## Statement of `worse_pos`
 
-~~~lean
-theorem hasCounts (I : 𝒲.In S) (M : ModelOverPrimes.Mx Z) : HasCounts 𝒲 :=
-~~~
+In this subtree, [Sections.ValuesDetermineAverage](Sections/ValuesDetermineAverage.lean#L163) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Homomorphisms/Main.lean](Homomorphisms/Main.lean#L114) at line 114
+- $( \mathsf{hf} : \forall \rho \gt 0 , 0 \lt f \thinspace \rho )$
 
-~~~lean
-theorem bdd_of_into (into : ∀ᶠ i in I.𝒰, ∀ (v : AlgebraicPrime) (A : κ → _), v.p = 0 → (∀ q, X.HasMatrix X' (x i) (x' i) v (f q i) (A q)) →
-~~~
+The conclusion is
+
+$$
+\forall \rho \gt 0 , 0 \lt \mathsf{worse} \thinspace f \thinspace \rho
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem worse_pos
+    (hf : ∀ ρ > 0, 0 < f ρ) :
+    ∀ ρ > 0, 0 < worse f ρ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Heights"]
+    m1["ValuesDetermineAverage"]
+    m2["PointValues"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Sections.Heights](Sections/Heights.lean) · [Sections.ValuesDetermineAverage](Sections/ValuesDetermineAverage.lean) · [Sections.PointValues](Sections/PointValues.lean) · [Sections.Main](Sections/Main.lean)
 
 ## Subdirectories
 
@@ -76,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Gluing | 2 | [Homomorphisms/Main](Homomorphisms/Main.lean) → [Gluing/Main](../Gluing/Main.lean) |
 | Model | 2 | [Matrix/Main](Matrix/Main.lean) → [Model/Main](../../Model/Main.lean) |
 | Main.lean | 1 | [Theta/Main](Main.lean) → [Shtukas/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

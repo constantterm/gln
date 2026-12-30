@@ -16,17 +16,44 @@ One exit from this directory is [Existence](Existence.lean), imported by [Absolu
 
 [Converse/Existence](Existence.lean) → [NodalDataProfiniteIntegers/Main](../Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L15) at line 15
+## Statement of `h0_main`
 
-~~~lean
-theorem as_ex (hF : ProfiniteFundamentalGroupExists) (hL : FundamentalGroupProfiniteUniversal) (hT : Type_Cut) (hI : VertexGroupsInject) (hG : ImageGraphOfGroups) (hA : AmalgamationOfVertexExtensions p)
-~~~
+In this directory, [Converse.RootsOfUnityFinite](RootsOfUnityFinite.lean#L70) gives the following theorem. Section variables and instances remain in scope.
 
-From [GluedExtensionDatum.lean](GluedExtensionDatum.lean#L27) at line 27
+Here $\mathbf{N1}$ denotes `H0_Cut`.
 
-~~~lean
-theorem re_main (hIs : ExtensionIsoFromTowers p) (hV : Crv_Cut p) (hB : SpecialCaseStatement p) : Re_Cut p := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem h0_main :
+    H0_Cut p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CyclotomicCharacter"]
+    m1["RootsOfUnityFinite"]
+    m2["IntermediateStatements"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[NodalDataProfiniteIntegers.CyclotomicCharacter](../CyclotomicCharacter.lean) · [Converse.RootsOfUnityFinite](RootsOfUnityFinite.lean) · [NodalDataProfiniteIntegers.IntermediateStatements](../IntermediateStatements.lean) · [NodalDataProfiniteIntegers.Main](../Main.lean)
 
 ## Files here
 
@@ -59,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 4 | [Converse/Existence](Existence.lean) → [NodalDataProfiniteIntegers/Main](../Main.lean) |
 | ClosedProfiniteNodal | 3 | [Converse/Existence](Existence.lean) → [Existence/Main](../../ClosedProfiniteNodal/Existence/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

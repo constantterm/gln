@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Construction/Bal
 
 [Divisor/Main](Main.lean) → [Balls/ErrorCalculus](../ErrorCalculus.lean) → … 17 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L77) at line 77
+## Statement of `weight_map`
 
-~~~lean
-theorem divisor_le_add (m : B'.members = B.members) (l : B'.radius ≤ B.radius) :
-~~~
+In this directory, [Divisor.Main](Main.lean#L67) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExactPoints.lean](ExactPoints.lean#L91) at line 91
+- $( f : K . \mathsf{Hom} \thinspace K^{\prime} )$
 
-~~~lean
-theorem Proper.localShare_ideal_ham (h : O.Proper B) (z : Centre K L) (m : B'.members ≤ B.members) (l : B.radius < B'.radius) (e : 0 < ε) :
-~~~
+The conclusion is
+
+$$
+( O . \mathsf{map} \thinspace f ) . \mathsf{weight} \thinspace B = O . \mathsf{weight} \thinspace B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem weight_map
+    (f : K.Hom K') :
+    (O.map f).weight B = O.weight B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Centre"]
+    m1["Main"]
+    m2["HammingSections"]
+    m3["VanishingAtCentre"]
+    m4["ExactPoints"]
+    m5["ErrorCalculus"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Balls.Centre](../../../../../../RankTwo/Multipliers/Balls/Centre.lean) · [Divisor.Main](Main.lean) · [Divisor.HammingSections](../../../../../../RankTwo/Multipliers/Balls/Divisor/HammingSections.lean) · [Balls.VanishingAtCentre](../VanishingAtCentre.lean) · [Divisor.ExactPoints](ExactPoints.lean) · [Balls.ErrorCalculus](../ErrorCalculus.lean)
 
 ## Files here
 
@@ -55,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SmallBalls | 2 | [Divisor/ExactPoints](ExactPoints.lean) → [SmallBalls/RadiusContinuity](../SmallBalls/RadiusContinuity.lean) |
 | ErrorCalculus.lean | 1 | [Divisor/Main](Main.lean) → [Balls/ErrorCalculus](../ErrorCalculus.lean) |
 | GaussianFlags | 1 | [Divisor/ExactPoints](ExactPoints.lean) → [GaussianFlags/NefClasses](../GaussianFlags/NefClasses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

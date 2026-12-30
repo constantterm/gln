@@ -16,17 +16,49 @@ One exit from this directory is [Part01](Part01.lean), imported by [Reductions/G
 
 [Statements/Part01](Part01.lean) → [Group01/Part01](../../Group01/Part01.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L9) at line 9
+## Statement of `sy0_of_sy1`
 
-~~~lean
-def SY0 : Prop := ∀ (p : ℕ) [Fact p.Prime] [Fact (¬ IsUnit (p : 𝓞_ℂ_[p]))] (K : Subfield (PadicAlgCl p)) [NumberField K] [IsTotallyReal K] r (κ : ℂ ≃+* PadicAlgCl p)
-~~~
+In a related module on the import path, [Part05.Main](../Main.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L4) at line 4
+- $( h : \mathsf{SY1} )$
 
-~~~lean
-def SY1 : Prop := FE → CY → NI → TR → RW → IS → SY0
-~~~
+The conclusion is
+
+$$
+\mathsf{SY0}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sy0_of_sy1
+    (h : SY1) :
+    SY0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements.Part02"]
+    m1["Main"]
+    m2["Statements.Part01"]
+    m3["Part02.Part01"]
+    m4["Part02.Part02"]
+    m5["Lemmas"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m1
+    m4 --> m1
+    m1 --> m5
+```
+
+[Statements.Part02](Part02.lean) · [Part05.Main](../Main.lean) · [Statements.Part01](Part01.lean) · [Part02.Part01](../../Part02/Part01.lean) · [Part02.Part02](../../Part02/Part02.lean) · [Part01.Lemmas](../../Part01/Lemmas.lean)
 
 ## Files here
 
@@ -55,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Group01 | 1 | [Statements/Part01](Part01.lean) → [Group01/Part01](../../Group01/Part01.lean) |
 | Lemmas | 1 | [Statements/Part01](Part01.lean) → [Lemmas/Part11](../Lemmas/Part11.lean) |
 | Main.lean | 1 | [Statements/Part02](Part02.lean) → [Part05/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

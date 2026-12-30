@@ -16,17 +16,49 @@ One exit from this directory is [ExtendedKummerOperator](ExtendedKummerOperator.
 
 [Kummer/ExtendedKummerOperator](ExtendedKummerOperator.lean) → [Lefschetz/Defs](../Lefschetz/Defs.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ExtendedKummerOperator.lean](ExtendedKummerOperator.lean#L647) at line 647
+## Statement of `h1b_nat`
 
-~~~lean
-theorem norm_comp_actL {n : ℕ} [Tor Λ n] {κ' : Type} [Field κ'] {ζ : κ'} (hζ : Prim n ζ) (f : X ⟶ Sp κ')
-~~~
+In this directory, [Kummer.MultiplicativeGroup](MultiplicativeGroup.lean#L138) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ArrowLemmas.lean](ArrowLemmas.lean#L203) at line 203
+- $( r : \Lambda )$
 
-~~~lean
-theorem h1_inj_step (q : ℤ) (hq : 0 < q) :
-~~~
+The conclusion is
+
+$$
+\exists m : \mathbb{N} , ( m : \Lambda ) = r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem h1b_nat
+    (r : Λ) :
+    ∃ m : ℕ, (m : Λ) = r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AffineKummerCovers"]
+    m1["MultiplicativeGroup"]
+    m2["EtaleSheaves"]
+    m3["AffineSpace"]
+    m4["ProjectiveLine"]
+    m5["IntegralPoints"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Kummer.AffineKummerCovers](AffineKummerCovers.lean) · [Kummer.MultiplicativeGroup](MultiplicativeGroup.lean) · [Foundations.EtaleSheaves](../Foundations/EtaleSheaves.lean) · [ProperBaseChange.AffineSpace](../ProperBaseChange/AffineSpace.lean) · [AffineLine.ProjectiveLine](../AffineLine/ProjectiveLine.lean) · [Correspondences.IntegralPoints](../../../../Reciprocity/RegularWeight/EtaleCohomology/Correspondences/IntegralPoints.lean)
 
 ## Files here
 
@@ -68,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CohomologicalDimension | 4 | [Kummer/ConnectingMaps](ConnectingMaps.lean) → [CohomologicalDimension/Fields](../CohomologicalDimension/Fields.lean) |
 | PoincareDuality | 4 | [Kummer/ExtendedKummerOperator](ExtendedKummerOperator.lean) → [PoincareDuality/EtaleTransfer](../PoincareDuality/EtaleTransfer.lean) |
 | HeckeOperatorsOnStrata | 2 | [Kummer/ExtendedKummerOperator](ExtendedKummerOperator.lean) → [HeckeOperatorsOnStrata/FrobeniusPolynomialIdentity](../HeckeOperatorsOnStrata/FrobeniusPolynomialIdentity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

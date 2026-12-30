@@ -16,17 +16,49 @@ One exit from this directory is [ChebotarevDegreeOne](ChebotarevDegreeOne.lean),
 
 [TotallyRealModularity/ChebotarevDegreeOne](ChebotarevDegreeOne.lean) → [ConjugateSelfDual/FrobeniusElements](../../GaloisRepresentations/ConjugateSelfDual/FrobeniusElements.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ChebotarevDegreeOne.lean](ChebotarevDegreeOne.lean#L511) at line 511
+## Statement of `exists_nthRoots_two_eq_pair`
 
-~~~lean
-theorem place_data (hBr : EllipticTateModule.T.MinimalModelComparison) (hG : EllipticTateModule.T.GoodReductionBasics) (W : WeierstrassCurve K) (hΔ : W.Δ ≠ 0) (σ : K ≃+* k) {A : Isob k}
-~~~
+In this directory, [TotallyRealModularity.QuadraticExtensionPlaces](QuadraticExtensionPlaces.lean#L231) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GoodModelTransport.lean](GoodModelTransport.lean#L1350) at line 1350
+- $( b : \mathbb{C} )$
 
-~~~lean
-theorem std_ev (β : SymplecticTransfer.Blocks 2) (a : Fin β.r → SymmetricPowerDeduction.RI × ℝ) (ε : Fin β.r → ℕ)
-~~~
+The conclusion is
+
+$$
+\exists r , r \cdot r = b \land \mathsf{nthRoots} \thinspace 2 \thinspace b = \lbrace r , - r \rbrace
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma exists_nthRoots_two_eq_pair
+    (b : ℂ) :
+    ∃ r, r * r = b ∧ nthRoots 2 b = {r, -r}
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["QuadraticExtensionPlaces"]
+    m2["FunctionsAnd<br/>Representations"]
+    m3["FiniteVectors"]
+    m4["SingleMember"]
+    m5["CyclicDescent"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TotallyRealModularity.IntermediateStatements](IntermediateStatements.lean) · [TotallyRealModularity.QuadraticExtensionPlaces](QuadraticExtensionPlaces.lean) · [CuspForms.FunctionsAndRepresentations](../../Assembly/CuspForms/FunctionsAndRepresentations.lean) · [CuspFormVectors.FiniteVectors](../../AutomorphicForms/CuspFormVectors/FiniteVectors.lean) · [PrimeRankBaseChange.SingleMember](../../AutomorphicForms/PrimeRankBaseChange/SingleMember.lean) · [ModularityWeightTwo.CyclicDescent](../../GaloisRepresentations/ModularityWeightTwo/CyclicDescent.lean)
 
 ## Files here
 
@@ -84,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reciprocity | 17 | [TotallyRealModularity/Statement](Statement.lean) → [EllipticTwists/Statement](../../../../Reciprocity/FontaineMazur/Automorphy/EllipticTwists/Statement.lean) |
 | RealJInvariant | 16 | [TotallyRealModularity/QuadraticHeckeCharacter](QuadraticHeckeCharacter.lean) → [RealJInvariant/QuadraticCharacter](../RealJInvariant/QuadraticCharacter.lean) |
 | LocalGlobalCompatibility | 14 | [TotallyRealModularity/ExactBaseChange](ExactBaseChange.lean) → [LocalGlobalCompatibility/ConstantTraceCosets](../LocalGlobalCompatibility/ConstantTraceCosets.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

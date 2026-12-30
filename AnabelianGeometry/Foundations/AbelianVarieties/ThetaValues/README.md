@@ -16,17 +16,58 @@ One exit from this directory is [ClosedFieldGenericPoint](ClosedFieldGenericPoin
 
 [ThetaValues/ClosedFieldGenericPoint](ClosedFieldGenericPoint.lean) → [LogarithmicDifferentialPTorsion/SumOfPoints](../LogarithmicDifferentialPTorsion/SumOfPoints.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ClosedFieldGenericPoint.lean](ClosedFieldGenericPoint.lean#L35) at line 35
+## Statement of `cl_join`
 
-~~~lean
-theorem exists_closed_field_generic_of_other_points_rational (hGn : PlaceDivisorTowerClause) (hGv : GenericValuesStatement) (hPv : PlaceDivisorSecondStatement) {p : ℕ} {K k Ω : Type} [Field K] [Field k]…
-~~~
+In this directory, [ThetaValues.CommonClosedField](CommonClosedField.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CommonClosedField.lean](CommonClosedField.lean#L35) at line 35
+- $( h \Omega : \mathsf{IsAlgClosed} \thinspace \Omega )$
 
-~~~lean
-theorem cl_fix (hΩ : IsAlgClosed Ω) (T : ThetaVarietyData K Ω) (h : ∀ X : T.M, ∃ L, IsAlgClosedFiniteTrdeg L ∧ T.IsFixedOverSubfield L X) (s : Finset T.M) :
-~~~
+- $\lbrace L \thinspace L^{\prime} : \mathbf{N1} \thinspace K \thinspace \Omega \rbrace$
+
+- $( \mathsf{hL} : \mathbf{N2} \thinspace L )$
+
+- $( \mathsf{hL}^{\prime} : \mathbf{N2} \thinspace L^{\prime} )$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`, $\mathbf{N2}$ denotes `IsAlgClosedFiniteTrdeg`.
+
+The conclusion is
+
+$$
+\exists L^{\prime \prime} : \mathbf{N1} \thinspace K \thinspace \Omega , \mathbf{N2} \thinspace L^{\prime \prime} \land L \le L^{\prime \prime} \land L^{\prime} \le L^{\prime \prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cl_join
+    (hΩ : IsAlgClosed Ω)
+    {L L' : IntermediateField K Ω}
+    (hL : IsAlgClosedFiniteTrdeg L)
+    (hL' : IsAlgClosedFiniteTrdeg L') :
+    ∃ L'' : IntermediateField K Ω, IsAlgClosedFiniteTrdeg L'' ∧ L ≤ L'' ∧ L' ≤ L''
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part13"]
+    m1["CommonClosedField"]
+    m2["ClosedExtension"]
+    m3["ClosedFieldGenericPoint"]
+    m4["SumOfPoints"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[CurvesAndJacobians.Part13](../../Statements/CurvesAndJacobians/Part13.lean) · [ThetaValues.CommonClosedField](CommonClosedField.lean) · [BaseChange.ClosedExtension](../BaseChange/ClosedExtension.lean) · [ThetaValues.ClosedFieldGenericPoint](ClosedFieldGenericPoint.lean) · [LogarithmicDifferentialPTorsion.SumOfPoints](../LogarithmicDifferentialPTorsion/SumOfPoints.lean)
 
 ## Files here
 
@@ -64,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LogarithmicDifferentialPTorsion | 7 | [ThetaValues/ClosedFieldGenericPoint](ClosedFieldGenericPoint.lean) → [LogarithmicDifferentialPTorsion/SumOfPoints](../LogarithmicDifferentialPTorsion/SumOfPoints.lean) |
 | Curves | 1 | [ThetaValues/Statement](Statement.lean) → [DivisorSpecialization/ResidueFieldValues](../../Curves/DivisorSpecialization/ResidueFieldValues.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

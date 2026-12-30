@@ -16,17 +16,62 @@ One exit from this directory is [Main](Main.lean), imported by [SectionConjectur
 
 [CuspInertia/Main](Main.lean) → [CompletionReduction/GoodReduction](../CompletionReduction/GoodReduction.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L205) at line 205
+## Statement of `unit_of_value`
 
-~~~lean
-theorem cu (h3 : R3) (hG : G) (hU : U) (hC : ConstExt) (h0 : I0) (h1 : I1) : InertiaActsInnerly := by
-~~~
+In this directory, [CuspInertia.PrimeToPCover](PrimeToPCover.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PrimeToPCover.lean](PrimeToPCover.lean#L199) at line 199
+- $\lbrace v : \mathbf{N1} \thinspace F_{1} \rbrace$
 
-~~~lean
-theorem innerOff_of (γ : L ≃ₐ[F] L) (δ : tame Δ hΔ hp ≃ₐ[F₁] tame Δ hΔ hp)
-~~~
+- $( \mathsf{hv} : \mathsf{IsPlace} \thinspace \Omega \thinspace v )$
+
+- $\lbrace y : F_{1} \rbrace$
+
+- $\lbrace a : \Omega \rbrace$
+
+- $( \mathsf{ha} : a \ne 0 )$
+
+- $( h : y - \mathsf{algebraMap} \thinspace \Omega \thinspace F_{1} \thinspace a \in v . \mathsf{nonunits} )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+y \in v \land y \ne 0 \land y^{-1} \in v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unit_of_value
+    {v : ValuationSubring F₁}
+    (hv : IsPlace Ω v)
+    {y : F₁}
+    {a : Ω}
+    (ha : a ≠ 0)
+    (h : y - algebraMap Ω F₁ a ∈ v.nonunits) :
+    y ∈ v ∧ y ≠ 0 ∧ y⁻¹ ∈ v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InertialAutomorphisms"]
+    m1["PrimeToPCover"]
+    m2["Main"]
+    m3["GoodReduction"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[CuspInertia.InertialAutomorphisms](InertialAutomorphisms.lean) · [CuspInertia.PrimeToPCover](PrimeToPCover.lean) · [CuspInertia.Main](Main.lean) · [CompletionReduction.GoodReduction](../CompletionReduction/GoodReduction.lean)
 
 ## Files here
 
@@ -54,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | CompletionReduction | 1 | [CuspInertia/Main](Main.lean) → [CompletionReduction/GoodReduction](../CompletionReduction/GoodReduction.lean) |
 | Statement | 1 | [CuspInertia/Main](Main.lean) → [Statement/Composition](../Statement/Composition.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [EisensteinDiviso
 
 [ProPGroups/Main](Main.lean) → [Ladder/ProPGroup](../../../AllFields/EisensteinDivisor/Ladder/ProPGroup.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L231) at line 231
+## Statement of `exists_member_le_of_open`
 
-~~~lean
-theorem eq_one (hp : (p : A) ∈ maximalIdeal A) (x : F.G →* B) (hc : IsCont A x)
-~~~
+In this directory, [ProPGroups.Main](Main.lean#L64) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SerreLemma.lean](SerreLemma.lean#L295) at line 295
+- $\lbrace U : \mathsf{Subgroup} \thinspace F . G \rbrace$
 
-~~~lean
-theorem isOpen_step (hP : IsClosed (P : Set G)) (hp : IsProP p P)
-~~~
+- $( \mathsf{hU} : \mathsf{IsOpen} \thinspace ( U : \mathsf{Set} \thinspace F . G ) )$
+
+- $( h : ( \mathsf{pKer} \thinspace S ) . \mathsf{subgroupOf} \thinspace F . G \le U )$
+
+The conclusion is
+
+$$
+\exists L , \mathsf{IsMember} \thinspace S \thinspace L \land L . \mathsf{subgroupOf} \thinspace F . G \le U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_member_le_of_open
+    {U : Subgroup F.G}
+    (hU : IsOpen (U : Set F.G))
+    (h : (pKer S).subgroupOf F.G ≤ U) :
+    ∃ L, IsMember S L ∧ L.subgroupOf F.G ≤ U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CentralFiltration"]
+    m1["Main"]
+    m2["SerreLemma"]
+    m3["TowerDefs"]
+    m4["ProPGroup"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ProPGroups.CentralFiltration](CentralFiltration.lean) · [ProPGroups.Main](Main.lean) · [ProPGroups.SerreLemma](SerreLemma.lean) · [Ladder.TowerDefs](../../../AllFields/EisensteinDivisor/Ladder/TowerDefs.lean) · [Ladder.ProPGroup](../../../AllFields/EisensteinDivisor/Ladder/ProPGroup.lean)
 
 ## Files here
 
@@ -54,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [ProPGroups/Main](Main.lean) → [Ladder/ProPGroup](../../../AllFields/EisensteinDivisor/Ladder/ProPGroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

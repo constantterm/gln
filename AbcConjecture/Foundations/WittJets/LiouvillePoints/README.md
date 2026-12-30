@@ -16,17 +16,51 @@ One exit from this directory is [FiltrationEmbedding](FiltrationEmbedding.lean),
 
 [LiouvillePoints/FiltrationEmbedding](FiltrationEmbedding.lean) → [Words/IndexBound](../../../NumberFields/RootDiscriminantBound/Words/IndexBound.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiltrationEmbedding.lean](FiltrationEmbedding.lean#L284) at line 284
+## Statement of `framePoint_eq_zero`
 
-~~~lean
-theorem Tm.cl_box (h : S.Tm T) (h' : S.Tm T') :
-~~~
+In this directory, [LiouvillePoints.Frame](Frame.lean#L74) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Locality.lean](Locality.lean#L128) at line 128
+$$
+\lbrace s \thinspace t : \mathsf{Blk} \thinspace R . n \to \mathbb{R}_{\ge 0} \rbrace
+$$
 
-~~~lean
-theorem dist_ν_update [DecidableEq σ] {𝔭 : LimitPlaceIndex} (h𝔭 : 𝔭.IsAdmissiblePlace R) {𝔖} (hc : W.SClean 𝔭 𝔖) {Z : σ → IntVariableSeq} {z}
-~~~
+The conclusion is
+
+$$
+\mathsf{pnt} \thinspace W \thinspace Z \thinspace y \thinspace s \thinspace t = 0 \leftrightarrow s = 0 \land t = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem framePoint_eq_zero
+    {s t : Blk R.n → ℝ≥0} :
+    pnt W Z y s t = 0 ↔ s = 0 ∧ t = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BlockFrames.Basic"]
+    m1["LiouvillePoints.Frame"]
+    m2["LiouvillePoints.Basic"]
+    m3["LimitStructures"]
+    m4["LimitStructure"]
+    m5["LiouvilleRule.Frame"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[BlockFrames.Basic](BlockFrames/Basic.lean) · [LiouvillePoints.Frame](Frame.lean) · [LiouvillePoints.Basic](Basic.lean) · [Definitions.LimitStructures](../Definitions/LimitStructures.lean) · [LiouvillePoints.LimitStructure](LimitStructure.lean) · [LiouvilleRule.Frame](../../../NumberFields/LiouvilleRule/Frame.lean)
 
 ## Subdirectories
 
@@ -84,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | NumberFields | 25 | [ChainSums/Chain](ChainSums/Chain.lean) → [UpperBounds/FiltrationRay](../../../NumberFields/RootDiscriminantBound/UpperBounds/FiltrationRay.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

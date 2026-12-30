@@ -16,17 +16,54 @@ One exit from this directory is [MarkedLineGroup](MarkedLineGroup.lean), importe
 
 [FermatCovers/MarkedLineGroup](MarkedLineGroup.lean) → [MarkedLines/FiveMarkedPoints](../MarkedLines/FiveMarkedPoints.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MarkedLineGroup.lean](MarkedLineGroup.lean#L13) at line 13
+## Statement of `den_iff_isDensePlaceSet`
 
-~~~lean
-def PgF : Prop := (∀ i, l ∣ D.o i) ∧ ∃ (A : Type) (_ : Group A) (_ : TopologicalSpace A) (_ : IsTopologicalGroup A) (_ : CompactSpace A) (_ : T2Space A) (_ : TotallyDisconnectedSpace A)
-~~~
+In a related module on the import path, [MarkedCurves.GenusZero](../MarkedCurves/GenusZero.lean#L76) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnramifiedCovers.lean](UnramifiedCovers.lean#L11) at line 11
+- $( p : \mathbb{N} )$
 
-~~~lean
-def TowerCorrespondenceIsGeometric : Prop := HPr fun p _ N => ∀ F C, Cro p N F C → ∃ π : Ω0 p →+* Ω0 p, ∀ q ∈ C, ∀ x ∈ OrbifoldTowerField p N, π (q.2 x) = q.1 (π x)
-~~~
+- $( D : \mathsf{HE} . \mathsf{Datum} \thinspace K )$
+
+Here $\mathbf{N1}$ denotes `IsDensePlaceSet`.
+
+The conclusion is
+
+$$
+\mathsf{HE} . \mathsf{Den} \thinspace p \thinspace D \leftrightarrow \mathbf{N1} \thinspace p \thinspace D . \mathsf{PL}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem den_iff_isDensePlaceSet
+    (p : ℕ)
+    (D : HE.Datum K) :
+    HE.Den p D ↔ IsDensePlaceSet p D.PL
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GenusZero"]
+    m1["PlaceReduction"]
+    m2["UnramifiedCovers"]
+    m3["Part02"]
+    m4["AbsoluteGaloisGroup"]
+    m5["Basic"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m2
+    m4 --> m0
+    m5 --> m0
+```
+
+[MarkedCurves.GenusZero](../MarkedCurves/GenusZero.lean) · [MarkedLines.PlaceReduction](../MarkedLines/PlaceReduction.lean) · [FermatCovers.UnramifiedCovers](UnramifiedCovers.lean) · [FermatCovers.Part02](Part02.lean) · [ProLReconstruction.AbsoluteGaloisGroup](../ProLReconstruction/AbsoluteGaloisGroup.lean) · [GenericTower.Basic](../../FundamentalGroups/GenericTower/Basic.lean)
 
 ## Files here
 
@@ -68,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MarkedLines | 2 | [FermatCovers/MarkedLineGroup](MarkedLineGroup.lean) → [MarkedLines/FiveMarkedPoints](../MarkedLines/FiveMarkedPoints.lean) |
 | ProLTower | 2 | [FermatCovers/Part02](Part02.lean) → [ProLTower/GenusAtLeastTwo](../ProLTower/GenusAtLeastTwo.lean) |
 | FundamentalGroups | 1 | [FermatCovers/OpenGraph](OpenGraph.lean) → [MarkedLines/Defs](../../FundamentalGroups/MarkedLines/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

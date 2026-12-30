@@ -16,17 +16,49 @@ One exit from this directory is [PrimeFieldTame](PrimeFieldTame.lean), imported 
 
 [SerreConjecture/PrimeFieldTame](PrimeFieldTame.lean) → [SerreConjecture/PotentiallyCrystallineLift](../../GaloisRepresentations/SerreConjecture/PotentiallyCrystallineLift.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PrimeFieldTame.lean](PrimeFieldTame.lean#L5) at line 5
+## Statement of `lift_GL`
 
-~~~lean
-def TameAt {F : Type} [Field F] [NumberField F] {p : ℕ} (r : Γ F →* GL (Fin 2) (ZMod p))
-~~~
+In a related module on the import path, [SerreConjecture.PotentiallyCrystallineLift](../../GaloisRepresentations/SerreConjecture/PotentiallyCrystallineLift.lean#L1032) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteFlat.lean](FiniteFlat.lean#L35) at line 35
+- $( D : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace 2 ) \thinspace ( \mathsf{kl} \thinspace l ) )$
 
-~~~lean
-theorem peuRamifiee_of_split (r : Gal(L/F) →* GL (Fin 2) (ZMod p)) (P : Ideal (𝓞 L))
-~~~
+The conclusion is
+
+$$
+\exists C : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace 2 ) \thinspace ( \mathsf{Ol} \thinspace l ) , \mathsf{map} \thinspace ( \mathsf{residue} \thinspace ( \mathsf{Ol} \thinspace l ) ) \thinspace C = D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lift_GL
+    (D : GL (Fin 2) (kl l)) :
+    ∃ C : GL (Fin 2) (Ol l), map (residue (Ol l)) C = D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PrimeFieldTame"]
+    m1["Potentially<br/>CrystallineLift"]
+    m2["OddDeterminant"]
+    m3["HilbertFormStatement"]
+    m4["Defs"]
+    m5["RegularFunctions"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m4 --> m1
+    m5 --> m1
+```
+
+[SerreConjecture.PrimeFieldTame](PrimeFieldTame.lean) · [SerreConjecture.PotentiallyCrystallineLift](../../GaloisRepresentations/SerreConjecture/PotentiallyCrystallineLift.lean) · [SerreFontaineMazur.OddDeterminant](../SerreFontaineMazur/OddDeterminant.lean) · [SerreConjecture.HilbertFormStatement](../../GaloisRepresentations/SerreConjecture/HilbertFormStatement.lean) · [GaloisImage.Defs](../../EllipticCurves/GaloisImage/Defs.lean) · [LocalLiftingRings.RegularFunctions](../../GaloisRepresentations/LocalLiftingRings/RegularFunctions.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GaloisRepresentations | 17 | [SerreConjecture/FiniteFlat](FiniteFlat.lean) → [SerreFontaineMazur/TracesAndEigenvalues](../../GaloisRepresentations/SerreFontaineMazur/TracesAndEigenvalues.lean) |
 | SerreFontaineMazur | 3 | [SerreConjecture/AlgebraicClosureLargePrimes](AlgebraicClosureLargePrimes.lean) → [SerreFontaineMazur/ResiduallyIrreducible](../SerreFontaineMazur/ResiduallyIrreducible.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

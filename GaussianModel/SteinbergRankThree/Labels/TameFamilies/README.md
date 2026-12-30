@@ -16,17 +16,44 @@ One exit from this directory is [ClosedSpans](ClosedSpans.lean), imported by [St
 
 [TameFamilies/ClosedSpans](ClosedSpans.lean) → [Lamination/Defs](../../Lamination/Defs.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ClosedSpans.lean](ClosedSpans.lean#L94) at line 94
+## Statement of `zero`
 
-~~~lean
-theorem norm_le (h : Spanned R Λ s) {A : Finset α} {q : α → ∀ i, Matrix (ι i) (ι i) Cl} (o : ∀ a ∈ A, Ordinary (q a)) {r : ℝ} (p : 0 ≤ r)
-~~~
+In this directory, [TameFamilies.ClosedSpans](ClosedSpans.lean#L22) gives the following theorem. Section variables and instances remain in scope.
 
-From [Bipolar.lean](Bipolar.lean#L181) at line 181
+The conclusion is
 
-~~~lean
-theorem exists_generators [∀ i, DecidableEq (ι i)] [Finite α] [Finite β] (o : ordOp K R (fun _ => 1) = 1)
-~~~
+$$
+\mathsf{Spanned} \thinspace R \thinspace \Lambda \thinspace ( 0 : \alpha \to \mathsf{Bop} \thinspace K )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem zero :
+    Spanned R Λ (0 : α → Bop K)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Labels.Defs"]
+    m1["ClosedSpans"]
+    m2["SupportDisjointness"]
+    m3["Bipolar"]
+    m4["Lamination.Defs"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Labels.Defs](../Defs.lean) · [TameFamilies.ClosedSpans](ClosedSpans.lean) · [Adic.SupportDisjointness](../../Adic/SupportDisjointness.lean) · [TameFamilies.Bipolar](Bipolar.lean) · [Lamination.Defs](../../Lamination/Defs.lean)
 
 ## Files here
 
@@ -60,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LineBundles | 1 | [TameFamilies/Basic](Basic.lean) → [Odometer/TorusLabel](../../LineBundles/Product/Odometer/TorusLabel.lean) |
 | RescaledLimit | 1 | [TameFamilies/Basic](Basic.lean) → [RescaledLimit/TameLimit](../RescaledLimit/TameLimit.lean) |
 | SteinbergForms | 1 | [TameFamilies/Basic](Basic.lean) → [Lamination/Labels](../../../SteinbergForms/Lamination/Labels.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [NormalForm](NormalForm.lean), imported by [Witt
 
 [FrameLaws/NormalForm](NormalForm.lean) → [ExactJets/FrameLaws](../FrameLaws.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [NormalForm.lean](NormalForm.lean#L95) at line 95
+## Statement of `name_mem_others`
 
-~~~lean
-theorem cone_mem_forms {y : W.M.F} (h : Cone (S.zM γ lam ι '' {N | Split g N}) y) :
-~~~
+In this directory, [FrameLaws.GradingEnds](GradingEnds.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GradingEnds.lean](GradingEnds.lean#L179) at line 179
+- $\lbrace k : \mathbb{N} \rbrace$
 
-~~~lean
-theorem livesOn_of_livesOffFrameVector (h : LivesOffFrameVector 1 l N) : ∃ d, LivesOn (others p m ι l d) (S.zM γ lam ι N) := by
-~~~
+- $( \mathsf{hk} : k \lt d )$
+
+- $( \mathsf{ne} : k \ne l )$
+
+The conclusion is
+
+$$
+\mathsf{nam} \thinspace p \thinspace m \thinspace \iota \thinspace k \in \mathsf{others} \thinspace p \thinspace m \thinspace \iota \thinspace l \thinspace d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem name_mem_others
+    {k : ℕ}
+    (hk : k < d)
+    (ne : k ≠ l) :
+    nam p m ι k ∈ others p m ι l d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NormalForm"]
+    m1["GradingEnds"]
+    m2["IndexSets"]
+    m3["Level"]
+    m4["FrameLaws"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FrameLaws.NormalForm](NormalForm.lean) · [FrameLaws.GradingEnds](GradingEnds.lean) · [CutMap.IndexSets](../../../JetTheory/CutMap/IndexSets.lean) · [ExactJets.Level](../Level.lean) · [ExactJets.FrameLaws](../FrameLaws.lean)
 
 ## Files here
 
@@ -55,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FrameLaws.lean | 2 | [FrameLaws/GradingEnds](GradingEnds.lean) → [ExactJets/FrameLaws](../FrameLaws.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

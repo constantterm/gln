@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [PCurvature/Conju
 
 [Relations/Main](Main.lean) → [ConjugateConnections/ConjugateMonodromy](../ConjugateMonodromy.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L54) at line 54
+## Statement of `mul_mem_level`
 
-~~~lean
-theorem Framed.exists_system {q₀ : ℂ[X]} (h : Framed e q₀ y) (hq : q₀.eval 0 ≠ 0) (hR : Rigid y) (S : Sys ℂ μ)
-~~~
+In this directory, [Relations.BoundedCombinations](BoundedCombinations.lean#L76) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LimitSystem.lean](LimitSystem.lean#L54) at line 54
+- $\lbrace p : K [ X ] \rbrace$
 
-~~~lean
-theorem Tower.galochkin (hR : Rigid T.y) (d : ℕ) :
-~~~
+- $( \mathsf{hp} : p . \mathsf{natDegree} \le c^{\prime} )$
+
+The conclusion is
+
+$$
+f \in T . \mathsf{level} \thinspace c \thinspace n \to p \cdot f \in T . \mathsf{level} \thinspace ( c^{\prime} + c ) \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mul_mem_level
+    {p : K[X]}
+    (hp : p.natDegree ≤ c') :
+    f ∈ T.level c n → p * f ∈ T.level (c' + c) n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["BoundedCombinations"]
+    m2["SmallIntegerPolynomials"]
+    m3["SiegelLemma"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[GaussLemma.Main](../GaussLemma/Main.lean) · [Relations.BoundedCombinations](BoundedCombinations.lean) · [Relations.SmallIntegerPolynomials](SmallIntegerPolynomials.lean) · [Relations.SiegelLemma](SiegelLemma.lean)
 
 ## Files here
 
@@ -59,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ConjugateMonodromy.lean | 1 | [Relations/Main](Main.lean) → [ConjugateConnections/ConjugateMonodromy](../ConjugateMonodromy.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

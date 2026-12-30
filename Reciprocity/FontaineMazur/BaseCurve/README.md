@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [Reciprocity/Font
 
 [BaseCurve/Main](Main.lean) → [FontaineMazur/CurvesAndFibres](../CurvesAndFibres.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L15) at line 15
+## Statement of `Apart.disjoint`
 
-~~~lean
-theorem Ground.ReceivesAll.exists_baseCurve {V : Places Λ} (h : G.ReceivesAll V) :
-~~~
+In this directory, [BaseCurve.Basic](Basic.lean#L80) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Limit.lean](Limit.lean#L60) at line 60
+- $\lbrace p : \mathbb{N} \rbrace$
 
-~~~lean
-theorem Ground.HasBaseCurve.hasBaseCurve_of_isIteratedLimit (h : G.HasBaseCurve P) (later : G.IsIteratedLimit G' φ) :
-~~~
+- $( h : \mathsf{Apart} \thinspace p \thinspace D \thinspace D^{\prime} )$
+
+- $( u : \mathbb{R} )$
+
+The conclusion is
+
+$$
+D \thinspace u = 0 \lor D^{\prime} \thinspace u = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Apart.disjoint
+    {p : ℕ}
+    (h : Apart p D D')
+    (u : ℝ) :
+    D u = 0 ∨ D' u = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["BaseCurve.Basic"]
+    m2["SmoothFunctions.Basic"]
+    m3["Density"]
+    m4["Translation"]
+    m5["LoweringDivisor"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[BaseCurve.Defs](Defs.lean) · [BaseCurve.Basic](Basic.lean) · [SmoothFunctions.Basic](../WeilPairing/SmoothFunctions/Basic.lean) · [Construction.Density](Construction/Density.lean) · [Construction.Translation](Construction/Translation.lean) · [Degree.LoweringDivisor](Degree/LoweringDivisor.lean)
 
 ## Subdirectories
 
@@ -85,5 +123,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CurvesAndFibres.lean | 1 | [BaseCurve/Main](Main.lean) → [FontaineMazur/CurvesAndFibres](../CurvesAndFibres.lean) |
 | Extension | 1 | [BaseCurve/Limit](Limit.lean) → [BaseChange/Curve](../Extension/BaseChange/Curve.lean) |
 | Fibres | 1 | [BaseCurve/ExactHeights](ExactHeights.lean) → [Curve/ScaledCurve](../Fibres/Curve/ScaledCurve.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

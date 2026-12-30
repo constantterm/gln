@@ -16,17 +16,47 @@ One exit from this directory is [Jacobian/Main](Jacobian/Main.lean), imported by
 
 [Jacobian/Main](Jacobian/Main.lean) → [Prym/TorsionClasses](../../../AnabelianGeometry/TeichmullerForms/Prym/TorsionClasses.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Jacobian/Main.lean](Jacobian/Main.lean#L27) at line 27
+## Statement of `dz_dzBar_eq_of_fderiv`
 
-~~~lean
-theorem Abel.done [UptoEnergy] : Abel.Stages where
-~~~
+In this subtree, [Plane.Wirtinger](Curve/Plane/Wirtinger.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Curve/Main.lean](Curve/Main.lean#L68) at line 68
+- $( h : \forall v , \mathsf{fderiv} \thinspace \mathbb{R} \thinspace f \thinspace z \thinspace v = p \cdot v + q \cdot \mathsf{conj} \thinspace v )$
 
-~~~lean
-theorem curveStages : CurveStages :=
-~~~
+The conclusion is
+
+$$
+\mathsf{dz} \thinspace f \thinspace z = p \land \mathsf{dzBar} \thinspace f \thinspace z = q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dz_dzBar_eq_of_fderiv
+    (h : ∀ v, fderiv ℝ f z v = p * v + q * conj v) :
+    dz f z = p ∧ dzBar f z = q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Wirtinger"]
+    m2["Laplacian"]
+    m3["Plane"]
+    m4["DerivativeIntegrals"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Curve.Defs](Curve/Defs.lean) · [Plane.Wirtinger](Curve/Plane/Wirtinger.lean) · [Plane.Laplacian](Curve/Plane/Laplacian.lean) · [Curve.Plane](Curve/Plane.lean) · [Plane.DerivativeIntegrals](Curve/Plane/DerivativeIntegrals.lean)
 
 ## Subdirectories
 
@@ -51,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AnabelianGeometry | 19 | [Jacobian/Main](Jacobian/Main.lean) → [Prym/TorsionClasses](../../../AnabelianGeometry/TeichmullerForms/Prym/TorsionClasses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

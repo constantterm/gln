@@ -16,17 +16,53 @@ One exit from this directory is [RationalUniformisation](RationalUniformisation.
 
 [TateCurve/RationalUniformisation](RationalUniformisation.lean) → [Isogeny/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [RationalUniformisation.lean](RationalUniformisation.lean#L146) at line 146
+## Statement of `exists_parameter`
 
-~~~lean
-theorem exists_parameter {ρ : ℝ} (p : 0 < ρ) (h : ρ < 1) : ∃ τ, parameter τ = ofRoot ((root ρ : ℝ) : ℂ) := by
-~~~
+In this directory, [TateCurve.RationalUniformisation](RationalUniformisation.lean#L146) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L16) at line 16
+- $\lbrace \rho : \mathbb{R} \rbrace$
 
-~~~lean
-theorem Tate.sq_ne [Datum] [Tate] : Tate.t ^ 2 ≠ 1 := fun h => parameter_sq_ne Tate.τ (by rw [parameter_eq]; exact mod_cast h)
-~~~
+- $( p : 0 \lt \rho )$
+
+- $( h : \rho \lt 1 )$
+
+The conclusion is
+
+$$
+\exists \tau , \mathsf{parameter} \thinspace \tau = \mathsf{ofRoot} \thinspace ( ( \mathsf{root} \thinspace \rho : \mathbb{R} ) : \mathbb{C} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_parameter
+    {ρ : ℝ}
+    (p : 0 < ρ)
+    (h : ρ < 1) :
+    ∃ τ, parameter τ = ofRoot ((root ρ : ℝ) : ℂ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["RationalUniformisation"]
+    m2["Nome"]
+    m3["Functions"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TateCurve.Defs](Defs.lean) · [TateCurve.RationalUniformisation](RationalUniformisation.lean) · [TateCurve.Nome](Nome.lean) · [PadicHalfSpace.Functions](../../../PadicHalfSpace/Functions.lean) · [Isogeny.Main](../Main.lean)
 
 ## Files here
 
@@ -63,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MixingChain | 2 | [TateCurve/ComplexPoints](ComplexPoints.lean) → [SmallDegreeSubsheaf/PencilTwists](../MixingChain/SmallDegreeSubsheaf/PencilTwists.lean) |
 | Twist | 2 | [TateCurve/Defs](Defs.lean) → [Twist/Defs](../Twist/Defs.lean) |
 | Main.lean | 1 | [TateCurve/RationalUniformisation](RationalUniformisation.lean) → [Isogeny/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

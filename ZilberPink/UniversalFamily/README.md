@@ -16,17 +16,45 @@ One exit from this directory is [ArithmeticHypotheses/Part01](ArithmeticHypothes
 
 [ArithmeticHypotheses/Part01](ArithmeticHypotheses/Part01.lean) → [UniversalFamilyEffective/Words](../UniversalFamilyEffective/Words.lean) → … 8 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [ArithmeticHypotheses/Part01.lean](ArithmeticHypotheses/Part01.lean#L11) at line 11
+## Statement of `hypotheses_lemma1`
 
-~~~lean
-structure Sq0 where
-~~~
+In this subtree, [Hypotheses.Part03](Hypotheses/Part03.lean#L163) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CoversAndMonodromy/Connectedness.lean](CoversAndMonodromy/Connectedness.lean#L18) at line 18
+- $( h : \mathsf{ZPth} \thinspace \mathsf{All} )$
 
-~~~lean
-structure MU (U : Unif (g + r) m) : Prop where
-~~~
+The conclusion is
+
+$$
+\mathsf{ZPth} \thinspace \mathsf{Kuga}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hypotheses_lemma1
+    (h : ZPth All) :
+    ZPth Kuga
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["Part03"]
+    m2["Statement"]
+    m3["Words"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Hypotheses.Part01](Hypotheses/Part01.lean) · [Hypotheses.Part03](Hypotheses/Part03.lean) · [PointCounting.Statement](../Siegel/PointCounting/Statement.lean) · [UniversalFamilyEffective.Words](../UniversalFamilyEffective/Words.lean)
 
 ## Subdirectories
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Shimura | 2 | [CoversAndMonodromy/Connectedness](CoversAndMonodromy/Connectedness.lean) → [Transport/Iface](../Shimura/Transport/Iface.lean) |
 | UniversalFamilyEffective | 2 | [ArithmeticHypotheses/Part01](ArithmeticHypotheses/Part01.lean) → [UniversalFamilyEffective/Words](../UniversalFamilyEffective/Words.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

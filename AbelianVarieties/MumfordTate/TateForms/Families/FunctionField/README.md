@@ -16,17 +16,45 @@ One exit from this directory is [FlatSections](FlatSections.lean), imported by [
 
 [FunctionField/FlatSections](FlatSections.lean) → [Discs/FrameCocycle](../../../../PadicPeriodBound/SiegelFamilies/Discs/FrameCocycle.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FlatSections.lean](FlatSections.lean#L42) at line 42
+## Statement of `add_mul_le_mul_succ_linear`
 
-~~~lean
-theorem flatFrameAtMovingPoint_holds : FlatFrameAtMovingPoint := by
-~~~
+In this directory, [FunctionField.Base](Base.lean#L88) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PowerBasisCoordinates.lean](PowerBasisCoordinates.lean#L86) at line 86
+- $( A \thinspace B \thinspace \mathsf{M0} \thinspace Q \thinspace s : \mathbb{N} )$
 
-~~~lean
-theorem coord [IsIntegrallyClosed R] [CharZero R] {θ : S} (hθ : IsIntegral R θ) : ∃ c : Fin (minpoly R θ).natDegree → S,
-~~~
+The conclusion is
+
+$$
+\mathsf{M0} + Q \cdot s \le ( A + B + 2 \cdot \mathsf{M0} + 2 \cdot Q ) \cdot ( s + 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem add_mul_le_mul_succ_linear
+    (A B M0 Q s : ℕ) :
+    M0 + Q * s ≤ (A + B + 2 * M0 + 2 * Q) * (s + 1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PrimitiveElement"]
+    m1["Base"]
+    m2["Main"]
+    m3["CoordinateBounds"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[FunctionField.PrimitiveElement](PrimitiveElement.lean) · [FunctionField.Base](Base.lean) · [TorsionTower.Main](../../GaloisRepresentations/TorsionTower/Main.lean) · [Coordinates.CoordinateBounds](../Coordinates/CoordinateBounds.lean)
 
 ## Files here
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AnabelianGeometry | 2 | [FunctionField/GenericEvaluation](GenericEvaluation.lean) → [Nearby/Cover](../../../../../AnabelianGeometry/ProPReciprocityLaw/Bound/Nearby/Cover.lean) |
 | Coordinates | 1 | [FunctionField/Base](Base.lean) → [Coordinates/CoordinateBounds](../Coordinates/CoordinateBounds.lean) |
 | Curves | 1 | [FunctionField/Curve](Curve.lean) → [Sheets/PrimitiveElement](../../Curves/Sheets/PrimitiveElement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

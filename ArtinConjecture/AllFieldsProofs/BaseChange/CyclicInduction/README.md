@@ -16,17 +16,47 @@ One exit from this directory is [PowerSums](PowerSums.lean), imported by [Eisens
 
 [CyclicInduction/PowerSums](PowerSums.lean) → [Ladder/CyclicErrors](../../../AllFields/EisensteinDivisor/Ladder/CyclicErrors.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PowerSums.lean](PowerSums.lean#L40) at line 40
+## Statement of `ev_add`
 
-~~~lean
-theorem newton_inj [IsDomain R] [CharZero R] {N : ℕ} {a b : ℕ → R} (h0 : a 0 = b 0)
-~~~
+In this directory, [CyclicInduction.SingleEffacement](SingleEffacement.lean#L65) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BaseCase.lean](BaseCase.lean#L88) at line 88
+- $( h \thinspace h^{\prime} : \mathsf{Poly} \thinspace p \thinspace n )$
 
-~~~lean
-theorem cycAt_one : CycAt Th σ.Γ.x (σ.t ^ 1) := by
-~~~
+The conclusion is
+
+$$
+\mathsf{ev} \thinspace \sigma \thinspace ( h + h^{\prime} ) = \mathsf{ev} \thinspace \sigma \thinspace h + \mathsf{ev} \thinspace \sigma \thinspace h^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ev_add
+    (h h' : Poly p n) :
+    ev σ (h + h') = ev σ h + ev σ h'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PowerSums"]
+    m1["SingleEffacement"]
+    m2["AnnihilatingField"]
+    m3["Effacement"]
+    m4["LocalDivisibility"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CyclicInduction.PowerSums](PowerSums.lean) · [CyclicInduction.SingleEffacement](SingleEffacement.lean) · [CyclicInduction.AnnihilatingField](AnnihilatingField.lean) · [Ladder.Effacement](../../../AllFields/EisensteinDivisor/Ladder/Effacement.lean) · [CyclicInduction.LocalDivisibility](LocalDivisibility.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 4 | [CyclicInduction/BaseCase](BaseCase.lean) → [Ladder/CyclicErrors](../../../AllFields/EisensteinDivisor/Ladder/CyclicErrors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

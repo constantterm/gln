@@ -16,17 +16,57 @@ One exit from this directory is [FreeProPGroups](FreeProPGroups.lean), imported 
 
 [SurfaceAndFreeGroups/FreeProPGroups](FreeProPGroups.lean) → [OpenMaps/TargetCurve](../CurvesOverTowers/OpenMaps/TargetCurve.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [FreeProPGroups.lean](FreeProPGroups.lean#L31) at line 31
+## Statement of `exists_isSurfaceOrFreeGroup_proP`
 
-~~~lean
-theorem exists_isSurfaceOrFreeGroup_proP (p : ℕ) [Fact p.Prime] (hp : p ≠ 2) : ∃ Y : ClosedProPSurfaceGroup p, IsSurfaceOrFreeGroup p Y.Q ∧ ∀ U : OpenSubgroup Y.Q, ∃ e, U.toSubgroup.index = p ^ e :=
-~~~
+In this directory, [SurfaceAndFreeGroups.FreeProPGroups](FreeProPGroups.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InertiaImageStatements.lean](InertiaImageStatements.lean#L10) at line 10
+- $( p : \mathbb{N} )$
 
-~~~lean
-def InertiaImages : Set Q := {u | ∃ V : X.ValuationRings, IsPlaceTrivialOnConstants ℚ_[p] V ∧ ∃ s ∈ A.LayerAutomorphismSet O, s • V = V ∧ A.π s = u}
-~~~
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+- $( \mathsf{hp} : p \ne 2 )$
+
+Here $\mathbf{N1}$ denotes `ClosedProPSurfaceGroup`, $\mathbf{N2}$ denotes `IsSurfaceOrFreeGroup`.
+
+The conclusion is
+
+$$
+\exists Y : \mathbf{N1} \thinspace p , \mathbf{N2} \thinspace p \thinspace Y . Q \land \forall U : \mathsf{OpenSubgroup} \thinspace Y . Q , \exists e , U . \mathsf{toSubgroup} . \mathsf{index} = p^{e}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_isSurfaceOrFreeGroup_proP
+    (p : ℕ)
+    [Fact p.Prime]
+    (hp : p ≠ 2) :
+    ∃ Y : ClosedProPSurfaceGroup p, IsSurfaceOrFreeGroup p Y.Q ∧ ∀ U : OpenSubgroup Y.Q, ∃ e, U.toSubgroup.index = p ^ e
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InertiaImageStatements"]
+    m1["FreeProPGroups"]
+    m2["ReductionToCurves"]
+    m3["Main"]
+    m4["TargetCurve"]
+    m5["Part07"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SurfaceAndFreeGroups.InertiaImageStatements](InertiaImageStatements.lean) · [SurfaceAndFreeGroups.FreeProPGroups](FreeProPGroups.lean) · [HigherDimensionalSources.ReductionToCurves](../HigherDimensionalSources/ReductionToCurves.lean) · [SmoothStructures.Main](../HyperbolicCurves/SmoothStructures/Main.lean) · [OpenMaps.TargetCurve](../CurvesOverTowers/OpenMaps/TargetCurve.lean) · [Lemmas.Part07](../LemmasTwo/Part20/Part03/Lemmas/Part07.lean)
 
 ## Files here
 
@@ -57,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | CurvesOverTowers | 2 | [SurfaceAndFreeGroups/FreeProPGroups](FreeProPGroups.lean) → [OpenMaps/TargetCurve](../CurvesOverTowers/OpenMaps/TargetCurve.lean) |
 | LemmasTwo | 2 | [SurfaceAndFreeGroups/FreeProPGroups](FreeProPGroups.lean) → [Lemmas/Part07](../LemmasTwo/Part20/Part03/Lemmas/Part07.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

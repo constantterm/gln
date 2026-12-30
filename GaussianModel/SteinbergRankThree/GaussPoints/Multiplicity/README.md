@@ -16,17 +16,49 @@ One exit from this directory is [Ideals/SurfaceMultiplicities](Ideals/SurfaceMul
 
 [Ideals/SurfaceMultiplicities](Ideals/SurfaceMultiplicities.lean) → [Congruence/AlgebraicClasses](../../Congruence/AlgebraicClasses.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Ideals/SurfaceMultiplicities.lean](Ideals/SurfaceMultiplicities.lean#L12) at line 12
+## Statement of `exists_rep`
 
-~~~lean
-theorem nonempty_multiplicity (top : v.field = ⊤) : Nonempty (Multiplicity v.variety) := ⟨(v.whole top).multiplicity⟩
-~~~
+In this directory, [Multiplicity.Lattices](Lattices.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L39) at line 39
+- $( X : \mathsf{LatticeSystem} \thinspace F \thinspace E )$
 
-~~~lean
-theorem Term.mult_le (fin : a.Finite V) (W : Whole V) (u : t.Uses V.const a) (v : t.Valid B y) (v' : t.Valid B' y') (c : ∀ p, (S p).Countable)
-~~~
+Here $\mathbf{N1}$ denotes `latticeSystemMk`.
+
+The conclusion is
+
+$$
+\exists N \thinspace A \thinspace M , \mathbf{N1} \thinspace N \thinspace A \thinspace M = X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_rep
+    (X : LatticeSystem F E) :
+    ∃ N A M, latticeSystemMk N A M = X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Multiplicity.Defs"]
+    m1["Lattices"]
+    m2["Monoid"]
+    m3["LatticeProductWords"]
+    m4["Eigenvalues.Defs"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Multiplicity.Defs](Defs.lean) · [Multiplicity.Lattices](Lattices.lean) · [TensorProducts.Monoid](../../../RankTwo/Foundations/TensorProducts/Monoid.lean) · [Multiplicity.LatticeProductWords](LatticeProductWords.lean) · [Eigenvalues.Defs](Eigenvalues/Defs.lean)
 
 ## Subdirectories
 
@@ -80,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Cells | 1 | [Ideals/CellIdeals](Ideals/CellIdeals.lean) → [Cells/Main](../Cells/Main.lean) |
 | Main.lean | 1 | [Multiplicity/PartialPointExtension](PartialPointExtension.lean) → [GaussPoints/Main](../Main.lean) |
 | MultiplicityLaws.lean | 1 | [Ideals/Defs](Ideals/Defs.lean) → [GaussPoints/MultiplicityLaws](../MultiplicityLaws.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

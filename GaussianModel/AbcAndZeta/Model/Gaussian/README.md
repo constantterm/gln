@@ -16,17 +16,47 @@ One exit from this directory is [Model/Laws](Model/Laws.lean), imported by [Mode
 
 [Model/Laws](Model/Laws.lean) → [Adelic/SlopeInequalityForBoxes](../Adelic/SlopeInequalityForBoxes.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Model/Laws.lean](Model/Laws.lean#L95) at line 95
+## Statement of `forall_site`
 
-~~~lean
-theorem smul_mem_definableSubspaces {S : G.M.Sub ι} (g : LocalPerm)
-~~~
+In this subtree, [Profile.Copies](Profile/Copies.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Profile/Copies.lean](Profile/Copies.lean#L298) at line 298
+- $\lbrace p : \mathsf{Site} \to \mathsf{Prop} \rbrace$
 
-~~~lean
-@[elab_as_elim] theorem Symmetry.induction_on {P : Symmetry → Prop} (φ)
-~~~
+The conclusion is
+
+$$
+( \forall n , p \thinspace n ) \leftrightarrow \forall a \thinspace m , p \thinspace ( \mathsf{siteCopy} \thinspace a \thinspace m )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem forall_site
+    {p : Site → Prop} :
+    (∀ n, p n) ↔ ∀ a m, p (siteCopy a m)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Profile.Basic"]
+    m1["Copies"]
+    m2["Model.Basic"]
+    m3["ConditionalProjection"]
+    m4["Frame"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Profile.Basic](Profile/Basic.lean) · [Profile.Copies](Profile/Copies.lean) · [Model.Basic](Model/Basic.lean) · [Model.ConditionalProjection](Model/ConditionalProjection.lean) · [Profile.Frame](Profile/Frame.lean)
 
 ## Subdirectories
 
@@ -69,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 3 | [Degree/Realization](Degree/Realization.lean) → [Rotation/UpperBound](../../../../AutomorphicForms/EigenvalueOneQuarter/ExactProducts/Rotation/UpperBound.lean) |
 | Lift | 3 | [Model/ConditionalProjection](Model/ConditionalProjection.lean) → [Height/Limit](../../Lift/Height/Limit.lean) |
 | ModuloPrime | 3 | [Model/ConditionalProjection](Model/ConditionalProjection.lean) → [Family/EntropyCone](../../ModuloPrime/Family/EntropyCone.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

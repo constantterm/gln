@@ -16,17 +16,45 @@ One exit from this directory is [SourceFactor](SourceFactor.lean), imported by [
 
 [FactorApproximation/SourceFactor](SourceFactor.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SourceFactor.lean](SourceFactor.lean#L202) at line 202
+## Statement of `mem_iff_norm_le_cutoff`
 
-~~~lean
-theorem sourceFactorApproximation_holds : ArtinGalois.MeanValueTheory.SourceFactorReduction := by
-~~~
+In this directory, [FactorApproximation.DuhamelFormula](DuhamelFormula.lean#L50) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Denominator.lean](Denominator.lean#L11) at line 11
+- $\lbrace p : B . P \rbrace$
 
-~~~lean
-theorem denominatorApproximation_holds : DenominatorFactorReduction := by
-~~~
+The conclusion is
+
+$$
+p \in E . P \leftrightarrow ( \mathsf{nm} \thinspace p : \mathbb{R} ) \le E . Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mem_iff_norm_le_cutoff
+    {p : B.P} :
+    p ∈ E.P ↔ (nm p : ℝ) ≤ E.Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SeriesProperties"]
+    m1["DuhamelFormula"]
+    m2["MassAndRank"]
+    m3["TailPolynomial"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[MeanValueTheory.SeriesProperties](../../Statements/MeanValueTheory/SeriesProperties.lean) · [FactorApproximation.DuhamelFormula](DuhamelFormula.lean) · [MeanValueStatements.MassAndRank](../MeanValueStatements/MassAndRank.lean) · [FactorApproximation.TailPolynomial](TailPolynomial.lean)
 
 ## Files here
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | RegularSingularParts | 8 | [FactorApproximation/InverseApproximation](InverseApproximation.lean) → [RegularSingularParts/FourProducts](../RegularSingularParts/FourProducts.lean) |
 | MeanValueAssembly | 3 | [FactorApproximation/Denominator](Denominator.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

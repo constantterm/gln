@@ -16,17 +16,49 @@ One exit from this directory is [Theta](Theta.lean), imported by [Propagation/Th
 
 [Boundary/Theta](Theta.lean) → [Theta/FaceUnit](../../MainConjecture/Propagation/Theta/FaceUnit.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Theta.lean](Theta.lean#L113) at line 113
+## Statement of `cell_inj`
 
-~~~lean
-theorem hasBdry_theta : ∃ (w : (Witt p)ˣ) (u : Bool → ℤ_[p]ˣ), ∀ (Λ A : Type) [CommRing Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [IsAdicComplete (maximalIdeal Λ) Λ]
-~~~
+In this directory, [Boundary.AdelicParabolic](AdelicParabolic.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Coefficients.lean](Coefficients.lean#L81) at line 81
+- $( h : \mathsf{cell} \thinspace X \thinspace b \thinspace w \thinspace m = \mathsf{cell} \thinspace X \thinspace b \thinspace w^{\prime} \thinspace m^{\prime} )$
 
-~~~lean
-theorem Pack.Natural.boundary {𝒯} (nat : P.Natural 𝒯) (b : Bool) {S'} (lev : IsLev p S') (le : S ⊆ S') {χ : Kˣ →* B} {c : ∀ N, [NeZero N] → Ker N N K B} {κ}
-~~~
+The conclusion is
+
+$$
+w = w^{\prime} \land m = m^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cell_inj
+    (h : cell X b w m = cell X b w' m') :
+    w = w' ∧ m = m'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Operators.Boundary.<br/>AdelicParabolic"]
+    m2["Complexes.Boundary.<br/>AdelicParabolic"]
+    m3["RelativePositions"]
+    m4["PeriodAtPoint"]
+    m5["HaarIntegral"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Boundary.Defs](Defs.lean) · [Boundary.AdelicParabolic](AdelicParabolic.lean) · [Boundary.AdelicParabolic](../../../Complexes/Boundary/AdelicParabolic.lean) · [OpenFace.RelativePositions](../../PatchedComplexes/OpenFace/RelativePositions.lean) · [LatticeCount.PeriodAtPoint](LatticeCount/PeriodAtPoint.lean) · [LatticeCount.HaarIntegral](LatticeCount/HaarIntegral.lean)
 
 ## Subdirectories
 
@@ -98,5 +130,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PatchedComplexes | 2 | [Boundary/Theta](Theta.lean) → [Kunneth/BoundaryTheta](../../PatchedComplexes/Kunneth/BoundaryTheta.lean) |
 | RankInduction | 2 | [Boundary/CentralCharacter](CentralCharacter.lean) → [FaceLemmas/CentralUnits](../../RankInduction/Purity/FaceLemmas/CentralUnits.lean) |
 | RankOneMainConjecture | 2 | [Boundary/UnitDistributions](UnitDistributions.lean) → [RankOneMainConjecture/EigenvalueSystem](../RankOneMainConjecture/EigenvalueSystem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

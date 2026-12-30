@@ -16,17 +16,50 @@ One exit from this directory is [GaloisExtension](GaloisExtension.lean), importe
 
 [InertialTypes/GaloisExtension](GaloisExtension.lean) → [VerticalStripBounds/RamifiedPlacesSupport](../../LFunctions/VerticalStripBounds/RamifiedPlacesSupport.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GaloisExtension.lean](GaloisExtension.lean#L4) at line 4
+## Statement of `img_fin`
 
-~~~lean
-theorem ArtinGalois.InertialFinitenessGaloisExt.galExt_holds : ArtinGalois.InertialFinitenessGaloisExt.GalExt := by
-~~~
+In this directory, [InertialTypes.WeilGroupLift](WeilGroupLift.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L5) at line 5
+- $( x \thinspace y : \mathsf{LF} )$
 
-~~~lean
-theorem ArtinGalois.InertialFinitenessGaloisExt.finiteInertialTypesOfGaloisExt_holds : ArtinGalois.InertialFinitenessGaloisExt.FiniteInertialTypesOfGaloisExt := by
-~~~
+- $( e : \mathsf{Ext} \thinspace x \thinspace y )$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`, $\mathbf{N2}$ denotes `FiniteDimensional`.
+
+The conclusion is
+
+$$
+\exists C : \mathbf{N1} \thinspace x . K \thinspace x . \mathsf{Kb} , \mathbf{N2} \thinspace x . K \thinspace C \land \forall a : y . K , e . b . \mathsf{symm} \thinspace ( \mathsf{algebraMap} \thinspace y . K \thinspace y . \mathsf{Kb} \thinspace a ) \in C
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem img_fin
+    (x y : LF)
+    (e : Ext x y) :
+    ∃ C : IntermediateField x.K x.Kb, FiniteDimensional x.K C ∧ ∀ a : y.K, e.b.symm (algebraMap y.K y.Kb a) ∈ C
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteExtensions"]
+    m1["WeilGroupLift"]
+    m2["InertialTypes"]
+    m3["NormalExtension"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LocalLanglands.FiniteExtensions](../../../../Reciprocity/RegularWeight/PadicGroups/LocalLanglands/FiniteExtensions.lean) · [InertialTypes.WeilGroupLift](WeilGroupLift.lean) · [RamifiedPlaces.InertialTypes](../../Statements/RamifiedPlaces/InertialTypes.lean) · [InertialTypes.NormalExtension](NormalExtension.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LFunctions | 2 | [InertialTypes/GaloisExtension](GaloisExtension.lean) → [VerticalStripBounds/RamifiedPlacesSupport](../../LFunctions/VerticalStripBounds/RamifiedPlacesSupport.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -18,17 +18,57 @@ One exit from this directory is [AbelianVarieties/ClassicalResults/Assembly/Main
 
 [MainTheorems/Main](AbelianVarieties/ClassicalResults/Assembly/MainTheorems/Main.lean) → [Results/Main](../Results/Main.lean) → [Results/All](../Results/All.lean)
 
-From [AbelianVarieties/ClassicalResults/Assembly/MainTheorems/Main.lean](AbelianVarieties/ClassicalResults/Assembly/MainTheorems/Main.lean#L13) at line 13
+### What is counted by multiplicity?
 
-~~~lean
-theorem theorem1_of_transfers (t : GeneralLinearForms.AdelicTransferComparison.Transfers) : MainClauses.AbelianCuspForms.CorrespondenceAllNumberFields := theorem1_of_transfers₂ t known₂
-~~~
+The [multiplicity definition](Weights/Statement.lean#L12) uses a chain of pairs of subrepresentations. For length $n$, the conditions are
 
-From [AbelianVarieties/ClassicalResults/GaloisRepresentations/WeightOneSystems/Main.lean](AbelianVarieties/ClassicalResults/GaloisRepresentations/WeightOneSystems/Main.lean#L16) at line 16
+$$
+A_i\subsetneq B_i,\qquad i\lt j\Longrightarrow B_i\subseteq A_j,
+\qquad
+\rho(\sigma)v-\psi(\sigma)v\in A_i\quad(v\in B_i).
+$$
 
-~~~lean
-theorem result : MainClauses.ArithmeticGeometry.Words ∧ Result ∧ (Faltings → EveryPlace ∧ (TheoremB 2 → ∀ (k : CharactersWithLocalConditions.Fld) [NumberField k], FontaineMazurWeightsZeroOne k)) :=
-~~~
+On each quotient $B_i/A_i$ the last condition makes the action scalar. The definition takes the supremum of admissible lengths in the natural numbers. Using it as a maximum requires checking boundedness and attainment.
+
+## Statement of `mem_iff_q`
+
+In this subtree, [HermitianDomain.HarishChandraRealisation](AbelianVarieties/ClassicalResults/ModuliSpaces/HermitianDomain/HarishChandraRealisation.lean#L129) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace \tau : \mathsf{sym} \thinspace g \rbrace$
+
+The conclusion is
+
+$$
+\tau \in \mathsf{siegel} \thinspace g \leftrightarrow \forall w , w \ne 0 \to 0 \lt q \thinspace \tau \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_iff_q
+    {τ : sym g} :
+    τ ∈ siegel g ↔ ∀ w, w ≠ 0 → 0 < q τ w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ThetaSeriesConvergence"]
+    m1["HarishChandraRealisation"]
+    m2["Defs"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SiegelFamily.ThetaSeriesConvergence](AbelianVarieties/ClassicalResults/ModuliSpaces/SiegelFamily/ThetaSeriesConvergence.lean) · [HermitianDomain.HarishChandraRealisation](AbelianVarieties/ClassicalResults/ModuliSpaces/HermitianDomain/HarishChandraRealisation.lean) · [HalfTwist.Defs](AbelianVarieties/ClassicalResults/Motives/HalfTwist/Defs.lean) · [HalfTwist.Main](AbelianVarieties/ClassicalResults/Motives/HalfTwist/Main.lean)
 
 ## Subdirectories
 
@@ -61,5 +101,3 @@ theorem result : MainClauses.ArithmeticGeometry.Words ∧ Result ∧ (Faltings �
 | AnabelianGeometry | 14 | [HilbertIrreducibility/OneParameter](AbelianVarieties/HilbertIrreducibility/OneParameter.lean) → [Example/Conclusion](../AnabelianGeometry/CoveringTowers/Example/Conclusion.lean) |
 | Results | 14 | [MainTheorems/Main](AbelianVarieties/ClassicalResults/Assembly/MainTheorems/Main.lean) → [Results/Main](../Results/Main.lean) |
 | Reciprocity | 5 | [Cohomology/WeilNumbers](WeilConjectures/Cohomology/WeilNumbers.lean) → [DelignePurity/ZetaRiemannHypothesis](../Reciprocity/AllWeights/EtaleCohomology/DelignePurity/ZetaRiemannHypothesis.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

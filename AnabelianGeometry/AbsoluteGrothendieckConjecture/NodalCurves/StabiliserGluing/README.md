@@ -16,17 +16,47 @@ One exit from this directory is [StabiliserData](StabiliserData.lean), imported 
 
 [StabiliserGluing/StabiliserData](StabiliserData.lean) → [InducedIsomorphisms/GluingStabiliserIsomorphisms](../../NodalDataProfiniteIntegers/InducedIsomorphisms/GluingStabiliserIsomorphisms.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [StabiliserData.lean](StabiliserData.lean#L39) at line 39
+## Statement of `graphFlag_flip_flip`
 
-~~~lean
-theorem ex_dat (hS : Stab_Cut p) (hp : p ≠ 2) (hH : Hyp p π α β x) (hG : G.Good p x g) (hN : Nodes π x G.c)
-~~~
+In this directory, [StabiliserGluing.Uniqueness](Uniqueness.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Uniqueness.lean](Uniqueness.lean#L64) at line 64
+- $( b : \mathsf{GraphFlag} \thinspace k \thinspace n )$
 
-~~~lean
-theorem ex_leg {F' : Type} [Group F'] [TopologicalSpace F'] [IsTopologicalGroup F'] {k' : ℕ} {G : CuspidalGraphOfGroups F k n}
-~~~
+The conclusion is
+
+$$
+\mathsf{flip} \thinspace ( \mathsf{flip} \thinspace b ) = b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem graphFlag_flip_flip
+    (b : GraphFlag k n) :
+    flip (flip b) = b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Uniqueness"]
+    m2["CompatibleMapsKey"]
+    m3["EdgeDoubleCosets"]
+    m4["InverseMap"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[NodalCurves.Defs](../Defs.lean) · [StabiliserGluing.Uniqueness](Uniqueness.lean) · [StabiliserGluing.CompatibleMapsKey](CompatibleMapsKey.lean) · [StabiliserGluing.EdgeDoubleCosets](EdgeDoubleCosets.lean) · [StabiliserGluing.InverseMap](InverseMap.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NodalDataProfiniteIntegers | 5 | [StabiliserGluing/StabiliserData](StabiliserData.lean) → [InducedIsomorphisms/GluingStabiliserIsomorphisms](../../NodalDataProfiniteIntegers/InducedIsomorphisms/GluingStabiliserIsomorphisms.lean) |
 | NodalSurfaceGroups | 4 | [StabiliserGluing/Main](Main.lean) → [StabiliserGluing/Main](../../NodalSurfaceGroups/StabiliserGluing/Main.lean) |
 | MarkedIsomorphisms.lean | 1 | [StabiliserGluing/Main](Main.lean) → [NodalCurves/MarkedIsomorphisms](../MarkedIsomorphisms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

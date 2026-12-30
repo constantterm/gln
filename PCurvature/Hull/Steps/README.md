@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Hull/Lengths/Mai
 
 [Steps/Main](Main.lean) → [Lengths/Main](../Lengths/Main.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L70) at line 70
+## Statement of `finrank_extend`
 
-~~~lean
-theorem spans_step (h : Tendsto (fun i => s i / τ.N i) τ.𝒰 (𝓝 a)) (n : a ∉ jumps (Φ.op A B fun i => (T i).map e).graph) :
-~~~
+In this directory, [Steps.Linear](Linear.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Spans.lean](Spans.lean#L66) at line 66
+- $( Z : \mathsf{Submodule} \thinspace F \thinspace ( \iota \to F ) )$
 
-~~~lean
-theorem image (h : Spans Φ e A Z X) (B : Space Q ι' κ') (k : Entries Adm fun i => (T i).map e) :
-~~~
+The conclusion is
+
+$$
+\mathsf{finrank} \thinspace K \thinspace ( \mathsf{extend} \thinspace e \thinspace Z ) = \mathsf{finrank} \thinspace F \thinspace Z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem finrank_extend
+    (Z : Submodule F (ι → F)) :
+    finrank K (extend e Z) = finrank F Z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Words.Defs"]
+    m1["Linear"]
+    m2["Steps.Defs"]
+    m3["Forms"]
+    m4["Split"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Words.Defs](../Words/Defs.lean) · [Steps.Linear](Linear.lean) · [Steps.Defs](Defs.lean) · [Steps.Forms](Forms.lean) · [Compare.Split](../Infinity/Compare/Split.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Lengths | 2 | [Steps/Main](Main.lean) → [Lengths/Main](../Lengths/Main.lean) |
 | Lucas | 2 | [Steps/Main](Main.lean) → [Lucas/Main](../Lucas/Main.lean) |
 | Monodromy | 1 | [Steps/Forms](Forms.lean) → [SiegelLemma/PigeonholeCount](../../Monodromy/SiegelLemma/PigeonholeCount.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

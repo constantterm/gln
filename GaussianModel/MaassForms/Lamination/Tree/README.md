@@ -16,17 +16,44 @@ One exit from this directory is [Divisors](Divisors.lean), imported by [Modular/
 
 [Tree/Divisors](Divisors.lean) → [Surface/Defs](../../Modular/Surface/Defs.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Divisors.lean](Divisors.lean#L191) at line 191
+## Statement of `lin_pos_iff`
 
-~~~lean
-theorem bounded_fixed {C : Set (G ℓ)} (c : IsCompact C) (h : ∀ u ∈ C, ¬Triangular u) : ∀ᶠ x in far (𝔾 ℓ) Z.Pt, ∀ u ∈ C, u • x ≠ x :=
-~~~
+In this directory, [Tree.LinearForms](LinearForms.lean#L18) gives the following theorem. Section variables and instances remain in scope.
 
-From [FixedPoints.lean](FixedPoints.lean#L199) at line 199
+The conclusion is
 
-~~~lean
-theorem fixed_points (n : rat α ≠ 1) (p γ) : ∑ x ∈ (finite_fixed n).toFinset, share x p γ + lap (depth α) p γ =
-~~~
+$$
+0 \lt \mathsf{lin} \thinspace p \thinspace \gamma \thinspace a \thinspace b \leftrightarrow a \ne 0 \lor b \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lin_pos_iff :
+    0 < lin p γ a b ↔ a ≠ 0 ∨ b ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["LinearForms"]
+    m2["FixedPoints"]
+    m3["ModularCurvePoints"]
+    m4["Divisors"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Tree.Basic](Basic.lean) · [Tree.LinearForms](LinearForms.lean) · [Tree.FixedPoints](FixedPoints.lean) · [Tree.ModularCurvePoints](ModularCurvePoints.lean) · [Tree.Divisors](Divisors.lean)
 
 ## Files here
 
@@ -58,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Modular | 1 | [Tree/Divisors](Divisors.lean) → [Surface/Defs](../../Modular/Surface/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

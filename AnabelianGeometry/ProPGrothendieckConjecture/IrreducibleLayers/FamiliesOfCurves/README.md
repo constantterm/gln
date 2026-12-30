@@ -16,17 +16,46 @@ One exit from this directory is [ConstantField](ConstantField.lean), imported by
 
 [FamiliesOfCurves/ConstantField](ConstantField.lean) → [Family/Part01](../IrreducibleLayer/Family/Part01.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConstantField.lean](ConstantField.lean#L11) at line 11
+## Statement of `finitelyFixedComplexBases_and_example`
 
-~~~lean
-theorem finitelyFixedComplexBases_of (sk : SubPadicSubfieldExists) (ca : AlgClosedBaseCase) (fb1 : ArithmeticActionOneLayer) : FinitelyFixedComplexBases := by
-~~~
+In this directory, [FamiliesOfCurves.Main](Main.lean#L9) gives the following theorem. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L10) at line 10
+Here $\mathbf{N1}$ denotes `FinitelyFixedComplexBases`, $\mathbf{N2}$ denotes `FinitelyFixedExample`.
 
-~~~lean
-theorem sk_holds : SubPadicSubfieldExists := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \land \mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem finitelyFixedComplexBases_and_example :
+    FinitelyFixedComplexBases ∧ FinitelyFixedExample
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConstantField"]
+    m1["FamiliesOfCurves.Main"]
+    m2["Part01"]
+    m3["GeometricPart"]
+    m4["Towers.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FamiliesOfCurves.ConstantField](ConstantField.lean) · [FamiliesOfCurves.Main](Main.lean) · [FamiliesOfCurves.Part01](Part01.lean) · [FamiliesOfCurves.GeometricPart](GeometricPart.lean) · [Towers.Main](../Towers/Main.lean)
 
 ## Files here
 
@@ -59,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InfiniteGeometricImage | 6 | [FamiliesOfCurves/ConstantField](ConstantField.lean) → [Layers/FixedField](../../InfiniteGeometricImage/AffineAction/Unipotent/Layers/FixedField.lean) |
 | IrreducibleLayer | 5 | [FamiliesOfCurves/ConstantField](ConstantField.lean) → [Family/Part01](../IrreducibleLayer/Family/Part01.lean) |
 | Towers | 2 | [FamiliesOfCurves/ConstantField](ConstantField.lean) → [Towers/Level](../Towers/Level.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

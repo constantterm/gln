@@ -16,17 +16,49 @@ One exit from this directory is [OperationsPreservation/InducedTraces](Operation
 
 [OperationsPreservation/InducedTraces](OperationsPreservation/InducedTraces.lean) → [Assembly/VaryingPrime](../../AllFields/EveryField/Assembly/VaryingPrime.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [OperationsPreservation/InducedTraces.lean](OperationsPreservation/InducedTraces.lean#L91) at line 91
+## Statement of `exists_neg`
 
-~~~lean
-theorem ind_trace (h : LocalCorrespondence.LLC) {ι : Type} [Fintype ι] {y : ι → LF} (e : ∀ i, Ext x (y i)) {m n : ℕ}
-~~~
+In this subtree, [InitialLift.Projectors](InitialLift/Projectors.lean#L286) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeilDeligne/HomSpaces.lean](WeilDeligne/HomSpaces.lean#L72) at line 72
+- $( h : \mathsf{Ok} \thinspace \delta \thinspace s \thinspace F )$
 
-~~~lean
-theorem weilRepFirstReduction_holds : ArtinGalois.EL.NWDa := fun _ => ArtinGaloisProofs.WeilDeligneDecomposition.main
-~~~
+The conclusion is
+
+$$
+\exists g \in \mathsf{Gal} \thinspace ( \mathsf{kF} \thinspace \delta \thinspace F ) , g \thinspace s \ne s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_neg
+    (h : Ok δ s F) :
+    ∃ g ∈ Gal (kF δ F), g s ≠ s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Projectors"]
+    m2["IntermediateStatements"]
+    m3["Main"]
+    m4["Restriction"]
+    m5["ProjectorCondition"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalLiftingRings.Statement](../../../Functoriality/SmallRank/GaloisRepresentations/LocalLiftingRings/Statement.lean) · [InitialLift.Projectors](InitialLift/Projectors.lean) · [Automorphy.IntermediateStatements](../Statements/Automorphy/IntermediateStatements.lean) · [InitialLift.Main](InitialLift/Main.lean) · [LiftingTower.Restriction](LiftingTower/Restriction.lean) · [DualSelmerBound.ProjectorCondition](../GaloisCohomology/DualSelmerBound/ProjectorCondition.lean)
 
 ## Subdirectories
 
@@ -137,5 +169,3 @@ theorem weilRepFirstReduction_holds : ArtinGalois.EL.NWDa := fun _ => ArtinGaloi
 | LFunctions | 108 | [RanksAndTraces/Main](RanksAndTraces/Main.lean) → [ArtinDedekind/Main](../LFunctions/ArtinDedekind/Main.lean) |
 | AutomorphicForms | 76 | [WeilDeligne/HomSpaces](WeilDeligne/HomSpaces.lean) → [AbelianTwists/FromStepCharacters](../AutomorphicForms/AbelianTwists/FromStepCharacters.lean) |
 | Families | 72 | [AuxiliaryPrimes/Main](AuxiliaryPrimes/Main.lean) → [DatumExistence/Main](../Families/DatumExistence/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

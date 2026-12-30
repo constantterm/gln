@@ -16,11 +16,53 @@ One exit from this directory is [NegatedShifts](NegatedShifts.lean), imported by
 
 [ShiftBounds/NegatedShifts](NegatedShifts.lean) → [TemperedProducts/Main](../TemperedProducts/Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NegatedShifts.lean](NegatedShifts.lean#L31) at line 31
+## Statement of `map_tensor_of_map_mul`
 
-~~~lean
-theorem neg (Θ : CuspFormTheory) (api : Θ.CuspClosureRules k) (hq : ∀ v : Pl k, 2 ≤ q v) (S : Finset (Pl k)) (a b : Sys k) m (ha : Θ.Cusp S a) (hb : Θ.Cusp S b) (hm : Tm Θ S a b m) :
-~~~
+In this directory, [ShiftBounds.NegatedShifts](NegatedShifts.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( f : \mathbb{C} \to \mathbb{C} )$
+
+- $( \mathsf{hf} : \forall x \thinspace y , f \thinspace ( x \cdot y ) = f \thinspace x \cdot f \thinspace y )$
+
+- $( a \thinspace b : \mathsf{Multiset} \thinspace \mathbb{C} )$
+
+The conclusion is
+
+$$
+( \mathsf{ten} \thinspace a \thinspace b ) . \mathsf{map} \thinspace f = \mathsf{ten} \thinspace ( a . \mathsf{map} \thinspace f ) \thinspace ( b . \mathsf{map} \thinspace f )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem map_tensor_of_map_mul
+    (f : ℂ → ℂ)
+    (hf : ∀ x y, f (x * y) = f x * f y)
+    (a b : Multiset ℂ) :
+    (ten a b).map f = ten (a.map f) (b.map f)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["NegatedShifts"]
+    m2["SatakeHeights"]
+    m3["Statement"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Group01.Part01](../../Group01/Part01.lean) · [ShiftBounds.NegatedShifts](NegatedShifts.lean) · [SatakeSystems.SatakeHeights](../../SatakeSystems/SatakeHeights.lean) · [SatakeUniqueness.Statement](../../SatakeUniqueness/Statement.lean) · [TemperedProducts.Main](../TemperedProducts/Main.lean)
 
 ## Files here
 
@@ -49,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TemperedProducts | 1 | [ShiftBounds/NegatedShifts](NegatedShifts.lean) → [TemperedProducts/Main](../TemperedProducts/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [AllIsomorphisms/
 
 [FiniteKernel/Main](Main.lean) → [Frobenius/Main](../../AllIsomorphisms/Frobenius/Main.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L101) at line 101
+## Statement of `exists_principalDivisor_degree_eq_prime`
 
-~~~lean
-theorem smallTowerFirstLemma_of_hypothesis (u3 : U3) : SmallTowerFirstLemma := by
-~~~
+In this directory, [FiniteKernel.PrincipalDivisorDegree](PrincipalDivisorDegree.lean#L120) gives the following theorem. Section variables and instances remain in scope.
 
-From [ReducedCurve.lean](ReducedCurve.lean#L8) at line 8
+Here $\mathbf{N1}$ denotes `PrincipalDivisors`.
 
-~~~lean
-theorem u3_of : U3 := by
-~~~
+The conclusion is
+
+$$
+\exists E \in \mathbf{N1}_{3} \thinspace p , E . \mathsf{degree} = p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_principalDivisor_degree_eq_prime :
+    ∃ E ∈ PrincipalDivisors₃ p, E.degree = p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["PrincipalDivisorDegree"]
+    m2["SimplePoleForms"]
+    m3["Reduction"]
+    m4["ReducedCurve"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../../ForMathlib/Compatibility/MemLp.lean) · [FiniteKernel.PrincipalDivisorDegree](PrincipalDivisorDegree.lean) · [Homomorphisms.SimplePoleForms](../../../SurfaceGroupActions/PadicSimpson/Homomorphisms/SimplePoleForms.lean) · [MainTheorems.Reduction](../../MainTheorems/Reduction.lean) · [FiniteKernel.ReducedCurve](ReducedCurve.lean) · [PoleOrders.Main](../../AllIsomorphisms/PoleOrders/Main.lean)
 
 ## Files here
 
@@ -61,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllIsomorphisms | 3 | [FiniteKernel/Main](Main.lean) → [Frobenius/Main](../../AllIsomorphisms/Frobenius/Main.lean) |
 | MainTheorems | 3 | [FiniteKernel/Main](Main.lean) → [MainTheorems/BoundedCharacters](../../MainTheorems/BoundedCharacters.lean) |
 | ArtinSchreierCurves | 2 | [FiniteKernel/Main](Main.lean) → [ArtinSchreierCurves/FunctionReductions](../../ArtinSchreierCurves/FunctionReductions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

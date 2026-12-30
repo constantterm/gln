@@ -16,17 +16,51 @@ One exit from this directory is [Coefficients](Coefficients.lean), imported by [
 
 [LastRow/Coefficients](Coefficients.lean) → [Assembly/Main](../Assembly/Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Coefficients.lean](Coefficients.lean#L128) at line 128
+## Statement of `mem_maximalCompact_iff_ordDet`
 
-~~~lean
-theorem s_row (L : St_local) (H : HilbertPeterssonConvolutionStatement) (Cl : St_class) (K : GodementJacquetKernelStatement) : St_row := by
-~~~
+In this directory, [LastRow.Kernels](Kernels.lean#L83) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SphericalOperator.lean](SphericalOperator.lean#L143) at line 143
+- $\lbrace x : \mathbf{N1} \thinspace v \thinspace n \rbrace$
 
-~~~lean
-theorem ker_left (L : St_local) {m j : ℕ} {k : AdicGeneralLinear v (r + 1)} (hk : k ∈ lastRowCongruence v (r + 1) m) (x : AdicGeneralLinear v (r + 1)) : rowKer v m j (k * x) = rowKer v m j x := by
-~~~
+Here $\mathbf{N1}$ denotes `AdicGeneralLinear`.
+
+The conclusion is
+
+$$
+x \in \mathsf{KO} \thinspace v \thinspace n \leftrightarrow \mathsf{IsIntegralAt}_{2} \thinspace x \land \mathsf{ordDet} \thinspace x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_maximalCompact_iff_ordDet
+    {x : AdicGeneralLinear v n} :
+    x ∈ KO v n ↔ IsIntegralAt₂ x ∧ ordDet x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Recurrences"]
+    m1["Kernels"]
+    m2["UnconditionalLemmas"]
+    m3["Statements"]
+    m4["OperatorNorm"]
+    m5["SphericalOperator"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LastRow.Recurrences](Recurrences.lean) · [LastRow.Kernels](Kernels.lean) · [CircleMethodConverse.UnconditionalLemmas](../../../GeneralLinear/NumberFields/LFunctions/CircleMethodConverse/UnconditionalLemmas.lean) · [Assembly.Statements](../Assembly/Statements.lean) · [LastRow.OperatorNorm](OperatorNorm.lean) · [LastRow.SphericalOperator](SphericalOperator.lean)
 
 ## Files here
 
@@ -56,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [LastRow/Coefficients](Coefficients.lean) → [Assembly/Main](../Assembly/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

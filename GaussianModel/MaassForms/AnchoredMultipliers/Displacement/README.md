@@ -16,17 +16,49 @@ One exit from this directory is [Basic](Basic.lean), imported by [LanglandsGroup
 
 [Displacement/Basic](Basic.lean) → [HardSubspaces/Subspace](../../../LanglandsGroup/HardSubspaces/Subspace.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L109) at line 109
+## Statement of `exists_emb`
 
-~~~lean
-theorem displacement_tables {S : Set Site} {P : Fin R → Set Site} {T : Fin R → Partition Ω α} {Θ : Fin R → Graph Ω}
-~~~
+In this directory, [Displacement.Basic](Basic.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L98) at line 98
+- $( h : \mathsf{IsPacking} \thinspace \Theta )$
 
-~~~lean
-theorem smallDisplacement : SmallDisplacement := by
-~~~
+The conclusion is
+
+$$
+\exists \varphi : \mathsf{Emb} \thinspace \Omega \thinspace \Omega , \forall ( \iota : \mathsf{Type} ) \thinspace [ \mathsf{Finite} \thinspace \iota ] \thinspace ( X : \Omega . \mathsf{Sub} \thinspace \iota ) , \varphi \thinspace X = \mathsf{turn} \thinspace \Theta \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_emb
+    (h : IsPacking Θ) :
+    ∃ φ : Emb Ω Ω, ∀ (ι : Type) [Finite ι] (X : Ω.Sub ι), φ X = turn Θ X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Operator<br/>Correspondence.Basic"]
+    m1["Displacement.Basic"]
+    m2["Defs"]
+    m3["Charts"]
+    m4["Main"]
+    m5["Subspace"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[OperatorCorrespondence.Basic](../../../Foundations/Laurent/OperatorCorrespondence/Basic.lean) · [Displacement.Basic](Basic.lean) · [HardSubspace.Defs](../../HardSubspace/Defs.lean) · [AnchoredMultipliers.Charts](../Charts.lean) · [Displacement.Main](Main.lean) · [HardSubspaces.Subspace](../../../LanglandsGroup/HardSubspaces/Subspace.lean)
 
 ## Files here
 
@@ -57,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LanglandsGroup | 3 | [Displacement/Basic](Basic.lean) → [HardSubspaces/Subspace](../../../LanglandsGroup/HardSubspaces/Subspace.lean) |
 | RankTwo | 3 | [Displacement/Basic](Basic.lean) → [Skew/Irreducible](../../../RankTwo/Points/Skew/Irreducible.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

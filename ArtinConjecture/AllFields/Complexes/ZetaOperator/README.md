@@ -16,17 +16,52 @@ One exit from this directory is [KatzMeasure/SelmerDeterminant](KatzMeasure/Selm
 
 [KatzMeasure/SelmerDeterminant](KatzMeasure/SelmerDeterminant.lean) → [ParallelLoci/Ordinary](../../EveryField/ParallelLoci/Ordinary.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [KatzMeasure/SelmerDeterminant.lean](KatzMeasure/SelmerDeterminant.lean#L169) at line 169
+## Statement of `fixes_one`
 
-~~~lean
-theorem katz_zeta (I : ∀ B : Base p, B.IsStd → Inputs B) [Algebra ℤ_[p] W] {κ : KroneckerClassFamily E W} (s : κ.Std) :
-~~~
+In this directory, [ZetaOperator.AmalgamTraceSection](AmalgamTraceSection.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KatzMeasure/BaseField.lean](KatzMeasure/BaseField.lean#L133) at line 133
+- $\lbrace x : \mathsf{GA} \thinspace K \thinspace 1 \rbrace$
 
-~~~lean
-theorem fits (h : ∀ u, Place.ofQ p u ∈ E.P → u ∈ B.P star) : C.Fits B star E := by
-~~~
+- $\lbrace u \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{Fixes} \thinspace X \thinspace S \thinspace x \thinspace u \leftrightarrow u \in \mathsf{units} \thinspace X \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fixes_one
+    {x : GA K 1}
+    {u} :
+    Fixes X S x u ↔ u ∈ units X S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Shapiro"]
+    m1["AmalgamTraceSection"]
+    m2["EquivariantRecursion"]
+    m3["CoveringCupProduct"]
+    m4["DualThetaLiftBoundary"]
+    m5["SlantProduct"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ZetaOperator.Shapiro](Shapiro.lean) · [ZetaOperator.AmalgamTraceSection](AmalgamTraceSection.lean) · [AmalgamCycle.EquivariantRecursion](AmalgamCycle/EquivariantRecursion.lean) · [AmalgamCycle.CoveringCupProduct](AmalgamCycle/CoveringCupProduct.lean) · [ZetaOperator.DualThetaLiftBoundary](DualThetaLiftBoundary.lean) · [AmalgamCycle.SlantProduct](AmalgamCycle/SlantProduct.lean)
 
 ## Subdirectories
 
@@ -106,5 +141,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PatchedComplexes | 14 | [ZetaOperator/KroneckerKernel](KroneckerKernel.lean) → [PatchedChains/Defs](../../PatchedComplexes/PatchedChains/Defs.lean) |
 | Boundary | 5 | [ZetaOperator/Defs](Defs.lean) → [Boundary/Defs](../Boundary/Defs.lean) |
 | SphereSpectrum | 2 | [RankOneMeasure/KroneckerKernel](RankOneMeasure/KroneckerKernel.lean) → [EquivariantOperator/KroneckerKernel](../../SphereSpectrum/EquivariantOperator/KroneckerKernel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [ShtukaModuli/Ext
 
 [Symbols/Main](Main.lean) → [Extension/Main](../../../ArthurParameters/ShtukaModuli/Extension/Main.lean) → … 3 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `mk_eq_zero`
 
-~~~lean
-theorem isLamination_of_adelic {k : Type} [Field k] [IsAlgClosed k] (p : ℕ) [Fact p.Prime] [CharP k p] [Formal.IsLocallyFinite k p]
-~~~
+In this directory, [Symbols.MatrixLimit](MatrixLimit.lean#L111) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FreeEmbedding.lean](FreeEmbedding.lean#L119) at line 119
+- $\lbrace x : \mathsf{Mats} \thinspace \Lambda \thinspace I \rbrace$
 
-~~~lean
-theorem subst_toMatrix (x) : subst (ofMatrix F) (toMatrix F x) = C.toGerms ((c.val ^ 2) ⊗ₜ x) := by
-~~~
+The conclusion is
+
+$$
+\mathsf{mk} \thinspace I \thinspace x = 0 \leftrightarrow \mathsf{Thin} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mk_eq_zero
+    {x : Mats Λ I} :
+    mk I x = 0 ↔ Thin x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LengthCategories"]
+    m1["MatrixLimit"]
+    m2["Ultraproduct"]
+    m3["Division"]
+    m4["Construction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Field.LengthCategories](../../Field/LengthCategories.lean) · [Symbols.MatrixLimit](MatrixLimit.lean) · [LengthCategory.Ultraproduct](../../LengthCategory/Ultraproduct.lean) · [Symbols.Division](Division.lean) · [Symbols.Construction](Construction.lean)
 
 ## Files here
 
@@ -73,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FormalSchemes | 1 | [Symbols/Defs](Defs.lean) → [Coverings/Main](../../FormalSchemes/Coverings/Main.lean) |
 | HodgeSign | 1 | [Symbols/Main](Main.lean) → [HodgeSign/AdelicAction](../../HodgeSign/AdelicAction.lean) |
 | Tube | 1 | [Symbols/Defs](Defs.lean) → [Tube/Carrier](../../Tube/Carrier.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

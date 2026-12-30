@@ -16,17 +16,56 @@ One exit from this directory is [Separability](Separability.lean), imported by [
 
 [PBasisExpansion/Separability](Separability.lean) → [CartierGenerators/Part01](../../AbelianVarieties/CartierGenerators/Part01.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Separability.lean](Separability.lean#L37) at line 37
+## Statement of `glue`
 
-~~~lean
-theorem sep_holds : PadicSections.G.PBasisExpansionReduction.Sep := by
-~~~
+In this directory, [PBasisExpansion.Statement](Statement.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BaseField.lean](BaseField.lean#L42) at line 42
+- $( \mathsf{hP} : P )$
 
-~~~lean
-theorem monomials_pBasis_of_separable_of_transcendental (hSp : SeparableOverRationalFunctions) (hIn : SuccessivelyTranscendental) (hRf : MonomialsPBasis) (hR : PadicSections.G.PBasisExpansionStatement.R) :
-~~~
+- $( \mathsf{hU} : U )$
+
+- $( \mathsf{hQ} : Q )$
+
+- $( \mathsf{hR} : R )$
+
+The conclusion is
+
+$$
+\mathsf{CEx}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem glue
+    (hP : P)
+    (hU : U)
+    (hQ : Q)
+    (hR : R) :
+    CEx
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part10"]
+    m1["Statement"]
+    m2["Part02"]
+    m3["Reduction"]
+    m4["Part11"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[CurvesAndJacobians.Part10](../../Statements/CurvesAndJacobians/Part10.lean) · [PBasisExpansion.Statement](Statement.lean) · [PBasisExpansion.Part02](Part02.lean) · [PBasisExpansion.Reduction](Reduction.lean) · [CurvesAndJacobians.Part11](../../Statements/CurvesAndJacobians/Part11.lean)
 
 ## Files here
 
@@ -61,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AbelianVarieties | 2 | [PBasisExpansion/Separability](Separability.lean) → [CartierGenerators/Part01](../../AbelianVarieties/CartierGenerators/Part01.lean) |
 | Curves | 2 | [PBasisExpansion/BaseField](BaseField.lean) → [CartierProductFamily/PurelyInseparableField](../../Curves/CartierProductFamily/PurelyInseparableField.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

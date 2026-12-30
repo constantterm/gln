@@ -16,17 +16,47 @@ One exit from this directory is [Conjugates/Basic](Conjugates/Basic.lean), impor
 
 [Conjugates/Basic](Conjugates/Basic.lean) → [Closure/ClosedFields](../../RankTwo/Arithmetic/Closure/ClosedFields.lean) → … 7 modules … → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [Conjugates/Basic.lean](Conjugates/Basic.lean#L45) at line 45
+## Statement of `window_eq_iff_mem_primesIn`
 
-~~~lean
-theorem exists_amalgam (h : FlatExt f) (s : HasNoNewConstants f) (e : SitedFieldEmbedding K E) :
-~~~
+In this subtree, [Field.Basic](Field/Basic.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Field/FactorExchange.lean](Field/FactorExchange.lean#L12) at line 12
+- $\lbrace y : \mathsf{PrimePlace} \thinspace L \rbrace$
 
-~~~lean
-theorem exists_exact_swap (g : Equiv.Perm Site) {R : Set Site} (r : R.Countable) (f : ∀ s ∈ R, g s = s) {σ : ℕ → Type} [∀ n, Finite (σ n)]
-~~~
+The conclusion is
+
+$$
+\mathsf{win} \thinspace y = n \leftrightarrow y . 1 \in \mathsf{primesIn} \thinspace 1 \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem window_eq_iff_mem_primesIn
+    {y : PrimePlace L} :
+    win y = n ↔ y.1 ∈ primesIn 1 n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Basic"]
+    m2["ConstantsAsLimits"]
+    m3["Degeneration"]
+    m4["LiouvilleEmbedding"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[RemoteFields.Defs](Defs.lean) · [Field.Basic](Field/Basic.lean) · [Field.ConstantsAsLimits](Field/ConstantsAsLimits.lean) · [RemoteFields.Degeneration](Degeneration.lean) · [Field.LiouvilleEmbedding](Field/LiouvilleEmbedding.lean)
 
 ## Subdirectories
 
@@ -70,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SteinbergForms | 4 | [Conjugates/Basic](Conjugates/Basic.lean) → [PairingRank/ClassCountBound](../../SteinbergForms/Minors/PairingRank/ClassCountBound.lean) |
 | SteinbergRankThree | 2 | [Conjugates/Basic](Conjugates/Basic.lean) → [AlgebraicClasses/FlatExtensions](../../SteinbergRankThree/Descent/AlgebraicClasses/FlatExtensions.lean) |
 | AdicConstants | 1 | [Depth/Basic](Depth/Basic.lean) → [Completion/GeneralPlace](../AdicConstants/Completion/GeneralPlace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

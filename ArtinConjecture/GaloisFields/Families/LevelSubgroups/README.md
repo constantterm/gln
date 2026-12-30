@@ -16,17 +16,50 @@ One exit from this directory is [CongruenceSubgroup](CongruenceSubgroup.lean), i
 
 [LevelSubgroups/CongruenceSubgroup](CongruenceSubgroup.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CongruenceSubgroup.lean](CongruenceSubgroup.lean#L5) at line 5
+## Statement of `map_localMatrixEmbedding_self`
 
-~~~lean
-theorem levelHasTorsionFreeFactorAllBases_holds : LevelHasTorsionFreeFactorAllBases := fun B => @levelHasTorsionFreeFactor_holds B
-~~~
+In this directory, [LevelSubgroups.LocalEmbedding](LocalEmbedding.lean#L39) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OpenCompact.lean](OpenCompact.lean#L246) at line 246
+- $( w : \mathbf{N1} \thinspace R )$
 
-~~~lean
-theorem levelSubgroupOpenCompactAllBases_holds : LevelSubgroupOpenCompactAllBases := fun B => levelSubgroupOpenCompact_holds (B := B)
-~~~
+- $( m : \mathsf{Matrix} \thinspace n \thinspace n \thinspace ( w . \mathsf{adicCompletion} \thinspace K ) )$
+
+Here $\mathbf{N1}$ denotes `HeightOneSpectrum`, $\mathbf{N2}$ denotes `localMatrixEmbedding`.
+
+The conclusion is
+
+$$
+( \mathbf{N2}_{2} \thinspace w \thinspace m ) . \mathsf{map} \thinspace ( \mathsf{ev} \thinspace w ) = m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma map_localMatrixEmbedding_self
+    (w : HeightOneSpectrum R)
+    (m : Matrix n n (w.adicCompletion K)) :
+    (localMatrixEmbedding₂ w m).map (ev w) = m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MonoidAction"]
+    m1["LocalEmbedding"]
+    m2["LocalElements"]
+    m3["EigenvalueBound"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[CochainOperators.MonoidAction](../../Statements/CochainOperators/MonoidAction.lean) · [LevelSubgroups.LocalEmbedding](LocalEmbedding.lean) · [LevelSubgroups.LocalElements](LocalElements.lean) · [EigenvalueIntegrality.EigenvalueBound](../EigenvalueIntegrality/EigenvalueBound.lean)
 
 ## Files here
 
@@ -62,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 5 | [LevelSubgroups/ClosedSubmonoid](ClosedSubmonoid.lean) → [ApproximateIdentity/LevelSubgroupTopology](../../AutomorphicForms/ApproximateIdentity/LevelSubgroupTopology.lean) |
 | CohomologyComparison | 5 | [LevelSubgroups/OpenCompact](OpenCompact.lean) → [CohomologyComparison/LocalHeckeTrace](../CohomologyComparison/LocalHeckeTrace.lean) |
 | ComparisonMap | 4 | [LevelSubgroups/OpenCompact](OpenCompact.lean) → [ComparisonMap/HeckeOperators](../ComparisonMap/HeckeOperators.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [Summable](Summable.lean), imported by [Siegel/T
 
 [ThetaSeries/Summable](Summable.lean) → [ThetaHeightComparison/ProjectiveNormality](../../../../ZilberPink/Siegel/ThetaHeightComparison/ProjectiveNormality.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Summable.lean](Summable.lean#L183) at line 183
+## Statement of `exists_siegelMatrix_eq`
 
-~~~lean
-theorem summable_norm_classMoment (s : Multiset (Fin g)) {M : ℕ} (hM : 0 < M) {τ : Matrix (Fin g) (Fin g) ℂ}
-~~~
+In this directory, [ThetaSeries.Holomorphic](Holomorphic.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Holomorphic.lean](Holomorphic.lean#L319) at line 319
+- $\lbrace \tau : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace g ) \thinspace ( \mathsf{Fin} \thinspace g ) \thinspace \mathbb{C} \rbrace$
 
-~~~lean
-theorem contDiffOn_thetaMoment (s : Multiset (Fin g)) (a : Fin g → ℝ) :
-~~~
+- $( h \tau : \tau . \mathsf{IsSymm} )$
+
+The conclusion is
+
+$$
+\exists t , \mathsf{siegelMatrix} \thinspace t = \tau
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_siegelMatrix_eq
+    {τ : Matrix (Fin g) (Fin g) ℂ}
+    (hτ : τ.IsSymm) :
+    ∃ t, siegelMatrix t = τ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Derivatives"]
+    m1["Holomorphic"]
+    m2["SiegelCone"]
+    m3["Defs"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ThetaSeries.Derivatives](Derivatives.lean) · [ThetaSeries.Holomorphic](Holomorphic.lean) · [ThetaForms.SiegelCone](../ThetaForms/SiegelCone.lean) · [SiegelReduction.Defs](../SiegelReduction/Defs.lean)
 
 ## Files here
 
@@ -75,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ThetaFamily | 5 | [ThetaSeries/Nonvanishing](Nonvanishing.lean) → [ThetaFamily/Sections](../ThetaFamily/Sections.lean) |
 | ThetaRing | 5 | [ThetaSeries/Derivatives](Derivatives.lean) → [Growth/Dominant](../ThetaRing/Growth/Dominant.lean) |
 | ThetaRelations | 3 | [ThetaSeries/Derivatives](Derivatives.lean) → [Degeneration/CuspLimits](../ThetaRelations/Degeneration/CuspLimits.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

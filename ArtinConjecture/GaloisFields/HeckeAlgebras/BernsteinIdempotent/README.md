@@ -16,17 +16,55 @@ One exit from this directory is [LocalBlock](LocalBlock.lean), imported by [Line
 
 [BernsteinIdempotent/LocalBlock](LocalBlock.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalBlock.lean](LocalBlock.lean#L96) at line 96
+## Statement of `ok_inv_mul_iff`
 
-~~~lean
-theorem ArtinGalois.Fam.bernsteinLocalOfIdempotent_holds : ArtinGalois.Fam.BernsteinLocalOfIdempotent := by
-~~~
+In this directory, [BernsteinIdempotent.GlobalFunction](GlobalFunction.lean#L46) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L12) at line 12
+- $\lbrace w : \mathbf{N1} . \mathsf{Pl} \thinspace D . K \rbrace$
 
-~~~lean
-theorem ArtinGalois.Fam.bernLocInN_holds : ArtinGalois.Fam.BernLocInN := fun h =>
-~~~
+$$
+\lbrace x \thinspace y : \mathsf{FiniteAdelicGL}_{11} \thinspace D \rbrace
+$$
+
+- $( \mathsf{hx} : \mathsf{Ok} \thinspace w \thinspace x )$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+\mathsf{Ok} \thinspace w \thinspace ( x^{-1} \cdot y ) \leftrightarrow \mathsf{Ok} \thinspace w \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma ok_inv_mul_iff
+    {w : RamanujanSelberg.Pl D.K}
+    {x y : FiniteAdelicGL₁₁ D}
+    (hx : Ok w x) :
+    Ok w (x⁻¹ * y) ↔ Ok w y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalEmbedding"]
+    m1["GlobalFunction"]
+    m2["CosetRepresentatives"]
+    m3["LocalToGlobal"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[BernsteinIdempotent.LocalEmbedding](LocalEmbedding.lean) · [BernsteinIdempotent.GlobalFunction](GlobalFunction.lean) · [BernsteinIdempotent.CosetRepresentatives](CosetRepresentatives.lean) · [BernsteinIdempotent.LocalToGlobal](LocalToGlobal.lean)
 
 ## Files here
 
@@ -59,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 6 | [BernsteinIdempotent/LocalBlock](LocalBlock.lean) → [Assembly/AuxiliaryHeckeAlgebra](../../../SolubleLayers/LinearMethod/Assembly/AuxiliaryHeckeAlgebra.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [OrthogonalCycles/Main](Main.lean) → [UnramifiedTowers/Openness](../Openness.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `orthogonal_annihilator_cycles`
 
-~~~lean
-theorem orthogonal_annihilator_cycles : AbsoluteGrothendieck.UnramifiedTowerOpen.Alg_Cut := by
-~~~
+In this directory, [OrthogonalCycles.Main](Main.lean#L8) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `AbsoluteGrothendieck`, $\mathbf{N2}$ denotes `UnramifiedTowerOpen`, $\mathbf{N3}$ denotes `Alg_Cut`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathbf{N2} . \mathbf{N3}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem orthogonal_annihilator_cycles :
+    AbsoluteGrothendieck.UnramifiedTowerOpen.Alg_Cut
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SurfaceGroupDuality.Main"]
+    m1["OrthogonalCycles.Main"]
+    m2["FreeQuotientStatements"]
+    m3["Openness"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SurfaceGroupDuality.Main](../../SurfaceGroupDuality/Main.lean) · [OrthogonalCycles.Main](Main.lean) · [UnramifiedTowers.FreeQuotientStatements](../FreeQuotientStatements.lean) · [UnramifiedTowers.Openness](../Openness.lean)
 
 ## Files here
 
@@ -46,5 +79,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Openness.lean | 1 | [OrthogonalCycles/Main](Main.lean) → [UnramifiedTowers/Openness](../Openness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

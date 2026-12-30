@@ -16,17 +16,55 @@ One exit from this directory is [StabiliserImages](StabiliserImages.lean), impor
 
 [DoubleFunctoriality/StabiliserImages](StabiliserImages.lean) → [NodalCurves/TreeAndVertexCurves](../TreeAndVertexCurves.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [StabiliserImages.lean](StabiliserImages.lean#L17) at line 17
+## Statement of `fn_flag_at`
 
-~~~lean
-theorem mv2_main : EdgeClassIsoMapsStabilisers p := by
-~~~
+In this directory, [DoubleFunctoriality.DoubleVertexEdges](DoubleVertexEdges.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GroupFunctoriality.lean](GroupFunctoriality.lean#L9) at line 9
+- $( \mathsf{hC} : G . \mathsf{Conn} \thinspace p )$
 
-~~~lean
-theorem graphOfGroupsFunctoriality_of_graphBijection (hPT : PT_Cut p) (hRN : RN_Cut p) (hR : Rig_Cut p) (hC : InducedGraphBijection p) : GraphOfGroupsFunctoriality p := by
-~~~
+- $( \mathsf{hn} : 1 \le n )$
+
+- $( a : \mathsf{Fin} \thinspace ( G . r + 1 ) )$
+
+The conclusion is
+
+$$
+\exists b , G . \mathsf{vx} \thinspace b = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fn_flag_at
+    (hC : G.Conn p)
+    (hn : 1 ≤ n)
+    (a : Fin (G.r + 1)) :
+    ∃ b, G.vx b = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DoubleGraphOfGroups"]
+    m1["DoubleVertexEdges"]
+    m2["DoubleGenerators"]
+    m3["FlagExponent"]
+    m4["DoubleTree"]
+    m5["CurveTransport"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[DoubleFunctoriality.DoubleGraphOfGroups](DoubleGraphOfGroups.lean) · [DoubleFunctoriality.DoubleVertexEdges](DoubleVertexEdges.lean) · [DoubleFunctoriality.DoubleGenerators](DoubleGenerators.lean) · [DoubleFunctoriality.FlagExponent](FlagExponent.lean) · [DoubleFunctoriality.DoubleTree](DoubleTree.lean) · [EquivariantIsomorphisms.CurveTransport](../EquivariantIsomorphisms/CurveTransport.lean)
 
 ## Files here
 
@@ -78,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NodalDataConverse | 3 | [DoubleFunctoriality/VertexGroupConjugates](VertexGroupConjugates.lean) → [NodeExhaustion/VertexGroupInclusion](../../NodalDataConverse/NodeExhaustion/VertexGroupInclusion.lean) |
 | LevelComparison | 2 | [DoubleFunctoriality/StabiliserImages](StabiliserImages.lean) → [GraphContraction/LargerStabilisers](../../LevelComparison/GraphContraction/LargerStabilisers.lean) |
 | TreeAndVertexCurves.lean | 2 | [DoubleFunctoriality/GroupFunctoriality](GroupFunctoriality.lean) → [NodalCurves/TreeAndVertexCurves](../TreeAndVertexCurves.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

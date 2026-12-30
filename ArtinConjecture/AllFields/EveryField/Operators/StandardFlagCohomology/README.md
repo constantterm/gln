@@ -16,17 +16,43 @@ One exit from this directory is [TopDegree](TopDegree.lean), imported by [EveryF
 
 [StandardFlagCohomology/TopDegree](TopDegree.lean) → [Operators/SupportLifting](../SupportLifting.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TopDegree.lean](TopDegree.lean#L114) at line 114
+## Statement of `aug_le_iff`
 
-~~~lean
-theorem of_liftable {c} (hc : (std p j N k χ 0 ∅ ∅).IsCocycle (dimX K N) c) (l : Liftable p j c) (a) (le : a ≤ N) : (std p j N k χ 0 (insert a ∅) ∅).IsExact c := by
-~~~
+In this directory, [StandardFlagCohomology.Koszul](Koszul.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [VanishingBelowDimension.lean](VanishingBelowDimension.lean#L131) at line 131
+- $\lbrace Q : \mathsf{Submodule} \thinspace R \thinspace C \rbrace$
 
-~~~lean
-theorem lift {a} (ha : a ≤ N + 1) {c} (hc : (std p j N k χ a₀ ∅ ∅).IsCocycle (dimX K N) c) (ex : ∀ a ≤ N, (std p j N k χ a₀ (insert a ∅) ∅).IsExact c) :
-~~~
+The conclusion is
+
+$$
+\mathsf{aug} \thinspace \rho \thinspace T \le Q \leftrightarrow \forall t \in T , \forall x , \rho \thinspace t \thinspace x - x \in Q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem aug_le_iff
+    {Q : Submodule R C} :
+    aug ρ T ≤ Q ↔ ∀ t ∈ T, ∀ x, ρ t x - x ∈ Q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Koszul"]
+    m1["ClosedSupportChains"]
+    m2["LowestDegree"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[StandardFlagCohomology.Koszul](Koszul.lean) · [StandardFlagCohomology.ClosedSupportChains](ClosedSupportChains.lean) · [StandardFlagCohomology.LowestDegree](LowestDegree.lean)
 
 ## Files here
 
@@ -66,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SupportLifting.lean | 1 | [StandardFlagCohomology/TopDegree](TopDegree.lean) → [Operators/SupportLifting](../SupportLifting.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

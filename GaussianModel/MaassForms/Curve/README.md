@@ -16,17 +16,47 @@ One exit from this directory is [Extension](Extension.lean), imported by [Line/V
 
 [Curve/Extension](Extension.lean) → [Values/Count](../Line/Values/Count.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Extension.lean](Extension.lean#L313) at line 313
+## Statement of `exists_about`
 
-~~~lean
-theorem Curve.exists_var [Complete k] [IsRich k] (C : Curve k G P) (x : P) : ∃ (Ω : Lin) (_ : Tensor Ω) (_ : Complete Ω) (_ : IsRich Ω)
-~~~
+In this directory, [Curve.Divisor](Divisor.lean#L231) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MarkedSections.lean](MarkedSections.lean#L124) at line 124
+- $( h : \mathsf{support} \thinspace E \subseteq \mathsf{orbit} \thinspace G \thinspace x )$
 
-~~~lean
-theorem cost_markedHeight_union_sub_h0m_mem_Icc (a : v.Subbundle₃ A) (w) : v.htm (M ∪ N) A - v.htm M A - (v.h0m M A w - v.h0m (M ∪ N) A w) ∈
-~~~
+The conclusion is
+
+$$
+\exists \psi : \mathsf{Profile} \thinspace G , \psi . \mathsf{about} \thinspace x = E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_about
+    (h : support E ⊆ orbit G x) :
+    ∃ ψ : Profile G, ψ.about x = E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Group"]
+    m1["Divisor"]
+    m2["Defs"]
+    m3["Haar"]
+    m4["Measure"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Curve.Group](Group.lean) · [Curve.Divisor](Divisor.lean) · [Curve.Defs](Defs.lean) · [Hom.Haar](Hom/Haar.lean) · [Curve.Measure](Measure.lean)
 
 ## Subdirectories
 
@@ -89,5 +119,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Descent | 15 | [Curve/Defs](Defs.lean) → [Descent/AlgebraicFamilies](../Descent/AlgebraicFamilies.lean) |
 | Line | 12 | [Curve/Extension](Extension.lean) → [Values/Count](../Line/Values/Count.lean) |
 | Classes | 6 | [Curve/Ideals](Ideals.lean) → [Invariance/CellImages](../Classes/Invariance/CellImages.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

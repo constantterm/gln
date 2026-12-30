@@ -16,17 +16,50 @@ One exit from this directory is [Entropy](Entropy.lean), imported by [Places/Var
 
 [VariableCalculus/Entropy](Entropy.lean) → [VariableEntropy/Basic](../VariableEntropy/Basic.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Entropy.lean](Entropy.lean#L122) at line 122
+## Statement of `div_nonpos_iff_of_pos`
 
-~~~lean
-theorem ent_of_subset (h : I ⊆ I') (hY : Y.IsVariableOn I) : ent I' Y = ent I Y := by
-~~~
+In this directory, [VariableCalculus.Reading](Reading.lean#L161) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Reading.lean](Reading.lean#L193) at line 193
+- $\lbrace \xi \thinspace t : \mathbb{R} \rbrace$
 
-~~~lean
-theorem isOn_inter (h : x.IsOn I) (h' : x.IsOn I') : x.IsOn (I ∩ I') := by
-~~~
+- $( h \xi : 0 \lt \xi )$
+
+The conclusion is
+
+$$
+t / \xi \le 0 \leftrightarrow t \le 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem div_nonpos_iff_of_pos
+    {ξ t : ℝ}
+    (hξ : 0 < ξ) :
+    t / ξ ≤ 0 ↔ t ≤ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Variables"]
+    m1["Reading"]
+    m2["Basic"]
+    m3["Entropy"]
+    m4["EvenCover"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[VariableCalculus.Variables](Variables.lean) · [VariableCalculus.Reading](Reading.lean) · [VariableEntropy.Basic](../VariableEntropy/Basic.lean) · [VariableCalculus.Entropy](Entropy.lean) · [Tiling.EvenCover](../../Tiling/EvenCover.lean)
 
 ## Files here
 
@@ -55,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | VariableEntropy | 2 | [VariableCalculus/Entropy](Entropy.lean) → [VariableEntropy/Basic](../VariableEntropy/Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

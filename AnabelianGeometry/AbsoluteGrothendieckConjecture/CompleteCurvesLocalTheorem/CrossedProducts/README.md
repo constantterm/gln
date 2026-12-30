@@ -16,17 +16,46 @@ One exit from this directory is [LocalTheorem/NonsplitExtension](LocalTheorem/No
 
 [LocalTheorem/NonsplitExtension](LocalTheorem/NonsplitExtension.lean) → [CompleteCurvesLocalTheorem/NonsplitExtension](../NonsplitExtension.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalTheorem/NonsplitExtension.lean](LocalTheorem/NonsplitExtension.lean#L12) at line 12
+## Statement of `levelSubgroup_add_le₂`
 
-~~~lean
-theorem localTheoremClosedSurfaceGroup_holds₂ : LocalTheoremClosedSurfaceGroup p := localTheoremClosedSurfaceGroup_of_tower h (x_Out h)
-~~~
+In this subtree, [Stabilisers.CongruentCosets](Stabilisers/CongruentCosets.lean#L53) gives the following theorem. Section variables and instances remain in scope.
 
-From [LocalTheorem/CrossedProductTower.lean](LocalTheorem/CrossedProductTower.lean#L60) at line 60
+The conclusion is
 
-~~~lean
-theorem localTheoremClosedSurfaceGroup_of_tower : LocalTheoremClosedSurfaceGroup p := localTheoremClosedSurfaceGroup_of_nonsplit (localTheoremForExtension_of_towers I O)
-~~~
+$$
+\forall ( e \thinspace j : \mathbb{N} ) , \Phi . V \thinspace ( j + e ) \le \Phi . V \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem levelSubgroup_add_le₂ :
+    ∀ (e j : ℕ), Φ.V (j + e) ≤ Φ.V j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["CongruentCosets"]
+    m2["Part02"]
+    m3["Tower"]
+    m4["FreeChainStabiliser"]
+    m5["CongruentImages"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Classes.Statements](Classes/Statements.lean) · [Stabilisers.CongruentCosets](Stabilisers/CongruentCosets.lean) · [Notation.Part02](Notation/Part02.lean) · [Statements.Tower](Statements/Tower.lean) · [Stabilisers.FreeChainStabiliser](Stabilisers/FreeChainStabiliser.lean) · [ChainStabilisers.CongruentImages](../../HomologyCharacter/ClosedSurfaceGroups/ChainStabilisers/CongruentImages.lean)
 
 ## Subdirectories
 
@@ -67,5 +96,3 @@ theorem localTheoremClosedSurfaceGroup_of_tower : LocalTheoremClosedSurfaceGroup
 | AtEveryPrime | 63 | [LocalTheorem/CrossedProductTower](LocalTheorem/CrossedProductTower.lean) → [LocalTheorem/CrossedProductTower](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/CrossedProducts/LocalTheorem/CrossedProductTower.lean) |
 | HomologyCharacter | 61 | [LocalTheorem/CrossedProductTower](LocalTheorem/CrossedProductTower.lean) → [NonsplitClasses/TowerAndPoints](../../HomologyCharacter/ClosedSurfaceGroups/NonsplitClasses/TowerAndPoints.lean) |
 | NonsplitExtension.lean | 1 | [LocalTheorem/NonsplitExtension](LocalTheorem/NonsplitExtension.lean) → [CompleteCurvesLocalTheorem/NonsplitExtension](../NonsplitExtension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

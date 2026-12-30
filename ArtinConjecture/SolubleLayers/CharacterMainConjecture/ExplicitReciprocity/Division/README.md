@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [ExplicitReciproc
 
 [Division/Main](Main.lean) → [Fractions/Zeros](../Fractions/Zeros.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L45) at line 45
+## Statement of `exists_cut`
 
-~~~lean
-theorem IsRes.prod {E : Disc p κ Y} {f' : κ → Y → ℂ_[p]} {g' : Y → ℂ_[p]} {β : M p κ} (h : D.IsRes f g α)
-~~~
+In this directory, [Division.Residue](Residue.lean#L81) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Wiebe.lean](Wiebe.lean#L121) at line 121
+- $( h : D . \mathsf{IsRes} \thinspace f \thinspace g \thinspace \alpha )$
 
-~~~lean
-theorem res_unique {Q f : ι → S} {A A' : Matrix ι ι S} {g h h' : S} (hA : A.mulVec f = h • Q) (hA' : A'.mulVec f = h' • Q)
-~~~
+The conclusion is
+
+$$
+\exists P \thinspace k \thinspace A , \mathsf{Cut} \thinspace D \thinspace f \thinspace P \thinspace k \thinspace A \land g \cdot ( k - 1 ) \in D . \mathsf{ideal} \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_cut
+    (h : D.IsRes f g α) :
+    ∃ P k A, Cut D f P k A ∧ g * (k - 1) ∈ D.ideal f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GeometricDecay"]
+    m1["Residue"]
+    m2["Wiebe"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Division.GeometricDecay](GeometricDecay.lean) · [Division.Residue](Residue.lean) · [Division.Wiebe](Wiebe.lean) · [Division.Main](Main.lean)
 
 ## Files here
 
@@ -60,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Fractions | 1 | [Division/Main](Main.lean) → [Fractions/Zeros](../Fractions/Zeros.lean) |
 | LinearMethod | 1 | [Division/Remainder](Remainder.lean) → [BoundaryVectors/Cofactor](../../../LinearMethod/BoundaryVectors/Cofactor.lean) |
 | MultiplicativeGroup | 1 | [Division/Main](Main.lean) → [MultiplicativeGroup/Generator](../MultiplicativeGroup/Generator.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

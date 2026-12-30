@@ -16,17 +16,47 @@ One exit from this directory is [OverlapLabel](OverlapLabel.lean), imported by [
 
 [Rigidity/OverlapLabel](OverlapLabel.lean) → [SoundFrames/InvertibleSections](../SoundFrames/InvertibleSections.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OverlapLabel.lean](OverlapLabel.lean#L85) at line 85
+## Statement of `sub_le`
 
-~~~lean
-theorem exists_label (cont : ∀ a : K, Continuous fun g : 𝔾 => g • a) (cpt : IsCompact β) (y x : K →ᵣ 𝒪 E) (o : 𝒪 E →+* R) (z : K →+* R)
-~~~
+In this directory, [Rigidity.OperatorSize](OperatorSize.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OperatorSize.lean](OperatorSize.lean#L127) at line 127
+- $( a \thinspace b : R )$
 
-~~~lean
-theorem le_both_add : G (⊤ : Submodule Λ M) ⊥ ≤ A.m * (B.m * G ⊤ (a • ⊤ : Submodule Λ M)) + A.both G B a := by
-~~~
+The conclusion is
+
+$$
+r \thinspace ( a - b ) \le r \thinspace a + r \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sub_le
+    (a b : R) :
+    r (a - b) ≤ r a + r b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Gauge"]
+    m1["OperatorSize"]
+    m2["OverlapLabel"]
+    m3["InvertibleSections"]
+    m4["GaugeConstruction"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Length.Gauge](../../../QuaternionForms/Length/Gauge.lean) · [Rigidity.OperatorSize](OperatorSize.lean) · [Rigidity.OverlapLabel](OverlapLabel.lean) · [SoundFrames.InvertibleSections](../SoundFrames/InvertibleSections.lean) · [Length.GaugeConstruction](../../../QuaternionForms/Length/GaugeConstruction.lean)
 
 ## Files here
 
@@ -52,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SoundFrames | 1 | [Rigidity/OverlapLabel](OverlapLabel.lean) → [SoundFrames/InvertibleSections](../SoundFrames/InvertibleSections.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

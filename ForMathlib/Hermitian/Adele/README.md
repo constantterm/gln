@@ -16,11 +16,45 @@ One exit from this directory is [ProfiniteIntegers](ProfiniteIntegers.lean), imp
 
 [Adele/ProfiniteIntegers](ProfiniteIntegers.lean) → [Galois/Complex](../../NumberField/Galois/Complex.lean) → … 9 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ProfiniteIntegers.lean](ProfiniteIntegers.lean#L111) at line 111
+## Statement of `ext_reduce`
 
-~~~lean
-theorem continuous_reduce (N : ℕ) [NeZero N] : Continuous (reduce N) := by
-~~~
+In this directory, [Adele.ProfiniteIntegers](ProfiniteIntegers.lean#L107) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( h : \forall ( N : \mathbb{N} ) \thinspace [ \mathsf{NeZero} \thinspace N ] , \mathsf{reduce} \thinspace N \thinspace x = \mathsf{reduce} \thinspace N \thinspace y )$
+
+The conclusion is
+
+$$
+x = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ext_reduce
+    (h : ∀ (N : ℕ) [NeZero N], reduce N x = reduce N y) :
+    x = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["ProfiniteIntegers"]
+    m2["LemmasPart02"]
+    m3["Complex"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Compatibility02.Lemmas](../../Compatibility02/Lemmas.lean) · [Adele.ProfiniteIntegers](ProfiniteIntegers.lean) · [Compatibility02.LemmasPart02](../../Compatibility02/LemmasPart02.lean) · [Galois.Complex](../../NumberField/Galois/Complex.lean)
 
 ## Files here
 
@@ -45,5 +79,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | NumberField | 1 | [Adele/ProfiniteIntegers](ProfiniteIntegers.lean) → [Galois/Complex](../../NumberField/Galois/Complex.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

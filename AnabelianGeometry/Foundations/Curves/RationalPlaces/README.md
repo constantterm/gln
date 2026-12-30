@@ -16,17 +16,49 @@ One exit from this directory is [Values](Values.lean), imported by [AbelianVarie
 
 [RationalPlaces/Values](Values.lean) → [TorsionZeroCount/AbelJacobi](../../AbelianVarieties/TorsionZeroCount/AbelJacobi.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Values.lean](Values.lean#L10) at line 10
+## Statement of `exists_dual_apply_one_eq_one`
 
-~~~lean
-theorem placeDivisorSecondStatement_holds : PlaceDivisorSecondStatement := by
-~~~
+In this directory, [RationalPlaces.ConstantProjection](ConstantProjection.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalRingMain.lean](LocalRingMain.lean#L12) at line 12
+- $( L : \mathbf{N1} \thinspace K \thinspace \Omega )$
 
-~~~lean
-theorem rationalPointOfUniformizer_of (hGn : PlaceDivisorTowerClause) : RationalPointOfUniformizer := by
-~~~
+Here $\mathbf{N1}$ denotes `IntermediateField`.
+
+The conclusion is
+
+$$
+\exists \pi : \mathsf{Module} . \mathsf{Dual} \thinspace L \thinspace \Omega , \pi \thinspace 1 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_dual_apply_one_eq_one
+    (L : IntermediateField K Ω) :
+    ∃ π : Module.Dual L Ω, π 1 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnitOfPlace"]
+    m1["ConstantProjection"]
+    m2["MaximalIdeal"]
+    m3["AlgebraicDependence"]
+    m4["LocalRingMain"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[GenericValues.UnitOfPlace](../GenericValues/UnitOfPlace.lean) · [RationalPlaces.ConstantProjection](ConstantProjection.lean) · [RationalPlaces.MaximalIdeal](MaximalIdeal.lean) · [GenericValues.AlgebraicDependence](../GenericValues/AlgebraicDependence.lean) · [RationalPlaces.LocalRingMain](LocalRingMain.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EffectiveDivisors | 3 | [RationalPlaces/Values](Values.lean) → [EffectiveDivisors/Part03](../EffectiveDivisors/Part03.lean) |
 | Correspondences | 2 | [RationalPlaces/Values](Values.lean) → [Correspondences/EffectivePart](../Correspondences/EffectivePart.lean) |
 | DifferentialsAlongCorrespondence | 2 | [RationalPlaces/Values](Values.lean) → [DifferentialsAlongCorrespondence/UniformizerExistence](../DifferentialsAlongCorrespondence/UniformizerExistence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

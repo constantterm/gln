@@ -16,17 +16,47 @@ One exit from this directory is [ConcaveApproximation](ConcaveApproximation.lean
 
 [BoundaryContraction/ConcaveApproximation](ConcaveApproximation.lean) → [SheafSequences/ComparisonHypotheses](../../LongSheaves/SheafSequences/ComparisonHypotheses.lean) → … 8 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [ConcaveApproximation.lean](ConcaveApproximation.lean#L38) at line 38
+## Statement of `weigh_sides`
 
-~~~lean
-theorem weak_mid (G : Given) : OnFour G fun _ _ _ _ _ X _ mid => X.NearlyContainsPolytopes ∧ ∀ p, X.weak (mid p) ≤ X.weak p := (inscribed G).mono fun C one _ =>
-~~~
+In this directory, [BoundaryContraction.LargePolarisationBound](LargePolarisationBound.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L19) at line 19
+- $( w )$
 
-~~~lean
-theorem IsWhole.exists_cases (whole : IsWhole w mid) (raws : HasUnnormalisedClasses C) (good : g.v ∉ G.bad) (inscribes : X.NearlyContainsPolytopes) (less : ∀ p, X.weak (mid p) ≤ X.weak p) :
-~~~
+The conclusion is
+
+$$
+\forall i , \mathsf{weigh} \thinspace \pi . \mathsf{label} \thinspace w \thinspace ( \pi . \mathsf{sides} \thinspace i ) \in Y . \mathsf{Div}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem weigh_sides
+    (w) :
+    ∀ i, weigh π.label w (π.sides i) ∈ Y.Div
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClippedTests"]
+    m1["LargePolarisationBound"]
+    m2["FibreRecurrence"]
+    m3["FibreTestBound"]
+    m4["RoundLatticeTruncation"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[TotalSpace.ClippedTests](../../../../SheafTests/TotalSpace/ClippedTests.lean) · [BoundaryContraction.LargePolarisationBound](LargePolarisationBound.lean) · [BoundaryContraction.FibreRecurrence](FibreRecurrence.lean) · [BoundaryContraction.FibreTestBound](FibreTestBound.lean) · [Boundary.RoundLatticeTruncation](../../../Boundary/RoundLatticeTruncation.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LongSheaves | 1 | [BoundaryContraction/ConcaveApproximation](ConcaveApproximation.lean) → [SheafSequences/ComparisonHypotheses](../../LongSheaves/SheafSequences/ComparisonHypotheses.lean) |
 | PartsToScales.lean | 1 | [BoundaryContraction/TrivialTwist](TrivialTwist.lean) → [TorsionSheavesShort/PartsToScales](../PartsToScales.lean) |
 | SequenceReduction.lean | 1 | [BoundaryContraction/Defs](Defs.lean) → [TorsionSheavesShort/SequenceReduction](../SequenceReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

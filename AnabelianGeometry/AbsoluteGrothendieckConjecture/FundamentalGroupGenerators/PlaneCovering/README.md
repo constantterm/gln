@@ -16,17 +16,52 @@ One exit from this directory is [SectionUniqueness](SectionUniqueness.lean), imp
 
 [PlaneCovering/SectionUniqueness](SectionUniqueness.lean) → [AnalyticContinuation/Gluing](../../PuncturedLine/AnalyticContinuation/Gluing.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SectionUniqueness.lean](SectionUniqueness.lean#L47) at line 47
+## Statement of `ext'`
 
-~~~lean
-theorem section_unique_on_preconnected : Uniq_Cut := by
-~~~
+In this directory, [PlaneCovering.Covering](Covering.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConvexSections.lean](ConvexSections.lean#L27) at line 27
+$$
+\lbrace P \thinspace Q : \mathsf{ComplexPoints}_{2} \thinspace R \rbrace
+$$
 
-~~~lean
-theorem exists_section_over_convex_open : Conv_Cut := by
-~~~
+- $( h : \forall f : R , P . \mathsf{toA} \thinspace f = Q . \mathsf{toA} \thinspace f )$
+
+The conclusion is
+
+$$
+P = Q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ext'
+    {P Q : ComplexPoints₂ R}
+    (h : ∀ f : R, P.toA f = Q.toA f) :
+    P = Q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Covering"]
+    m2["ConvexSections"]
+    m3["SpanningTree"]
+    m4["Gluing"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[FundamentalGroupGenerators.Defs](../Defs.lean) · [PlaneCovering.Covering](Covering.lean) · [PlaneCovering.ConvexSections](ConvexSections.lean) · [Schreier.SpanningTree](../Schreier/SpanningTree.lean) · [AnalyticContinuation.Gluing](../../PuncturedLine/AnalyticContinuation/Gluing.lean)
 
 ## Files here
 
@@ -54,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 2 | [PlaneCovering/ConvexSections](ConvexSections.lean) → [FundamentalGroupGenerators/Main](../Main.lean) |
 | PuncturedLine | 2 | [PlaneCovering/ConvexSections](ConvexSections.lean) → [AnalyticContinuation/Gluing](../../PuncturedLine/AnalyticContinuation/Gluing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

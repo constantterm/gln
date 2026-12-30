@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Main/Layers/Asse
 
 [ConverseTransport/Main](Main.lean) → [Layers/Assembly](../../../SolubleLayers/Main/Layers/Assembly.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `q_eq`
 
-~~~lean
-theorem ArtinGalois.ConverseCentralCharacter.back_holds : ArtinGalois.ConverseCentralCharacter.Back := by
-~~~
+In this directory, [ConverseTransport.UnramifiedFrobenius](UnramifiedFrobenius.lean#L79) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IsobaricSum.lean](IsobaricSum.lean#L26) at line 26
+- $( x : \mathbf{N1} . \mathsf{Pt} )$
 
-~~~lean
-theorem exists_isobaric_sum_satake_eq_below {k : Fld} [NumberField k] {F : Type} [Field F] [NumberField F] (σ : k ≃+* F) (A : AutomorphicTensorProduct.Isob k) :
-~~~
+Here $\mathbf{N1}$ denotes `WeilDeligneTheory`, $\mathbf{N2}$ denotes `SymplecticTransfer`.
+
+The conclusion is
+
+$$
+( \mathbf{N2} . \mathsf{qv} \thinspace x . v : \mathbb{C} ) = ( x . q : \mathbb{C} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem q_eq
+    (x : WeilDeligneTheory.Pt) :
+    (SymplecticTransfer.qv x.v : ℂ) = (x.q : ℂ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Completions"]
+    m1["UnramifiedFrobenius"]
+    m2["SplitExactness"]
+    m3["SupportCounts"]
+    m4["SatakeMultiset"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FieldTransport.Completions](../../../../Functoriality/SmallRank/AutomorphicForms/FieldTransport/Completions.lean) · [ConverseTransport.UnramifiedFrobenius](UnramifiedFrobenius.lean) · [CyclicBaseChange.SplitExactness](../../../../Functoriality/SmallRank/AutomorphicForms/CyclicBaseChange/SplitExactness.lean) · [TotallyRealBaseChange.SupportCounts](../../../../Functoriality/SmallRank/AutomorphicForms/TotallyRealBaseChange/SupportCounts.lean) · [ConverseTransport.SatakeMultiset](SatakeMultiset.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [ConverseTransport/Main](Main.lean) → [InductionBaseChange/Main](../../Assembly/InductionBaseChange/Main.lean) |
 | SolubleLayers | 1 | [ConverseTransport/Main](Main.lean) → [Layers/Assembly](../../../SolubleLayers/Main/Layers/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

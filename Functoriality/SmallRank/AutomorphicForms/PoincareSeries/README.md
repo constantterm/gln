@@ -16,17 +16,52 @@ One exit from this directory is [MinkowskiPairingBruhat](MinkowskiPairingBruhat.
 
 [PoincareSeries/MinkowskiPairingBruhat](MinkowskiPairingBruhat.lean) → [UnitaryRepresentations/HilbertStatement](../../RepresentationTheory/UnitaryRepresentations/HilbertStatement.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MinkowskiPairingBruhat.lean](MinkowskiPairingBruhat.lean#L1335) at line 1335
+## Statement of `mem_conjSubmodule₃`
 
-~~~lean
-theorem whittakerBounded_holds : SymplecticTransfer.WhittakerBoundedObligation := WhittakerL2Bounds.whittakerBounded
-~~~
+In this directory, [PoincareSeries.Main](Main.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaussIntegral.lean](GaussIntegral.lean#L156) at line 156
+- $\lbrace \sigma : \mathsf{Submodule} \thinspace \mathbb{C} \thinspace ( H \to \mathbb{C} ) \rbrace$
 
-~~~lean
-theorem lemma43_of {𝓕 : Frames F S0 n} {b0 b1 ς κ : ℝ} (𝒟 : Data 𝓕 b0 b1 ς κ)
-~~~
+- $\lbrace \varphi \rbrace$
+
+The conclusion is
+
+$$
+\varphi \in \mathsf{cj} \thinspace \sigma \leftrightarrow \mathsf{star} \thinspace \varphi \in \sigma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_conjSubmodule₃
+    {σ : Submodule ℂ (H → ℂ)}
+    {φ} :
+    φ ∈ cj σ ↔ star φ ∈ σ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PureTensorContourShift"]
+    m1["Main"]
+    m2["UnipotentHaarMeasure"]
+    m3["DualConjugateTwist"]
+    m4["CanonicalLifts"]
+    m5["ConstantTerms"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[PoincareSeries.PureTensorContourShift](PureTensorContourShift.lean) · [PoincareSeries.Main](Main.lean) · [PoincareSeries.UnipotentHaarMeasure](UnipotentHaarMeasure.lean) · [CuspidalBasics.DualConjugateTwist](../CuspidalBasics/DualConjugateTwist.lean) · [EisensteinContinuation.CanonicalLifts](../EisensteinContinuation/CanonicalLifts.lean) · [EisensteinContinuation.ConstantTerms](../EisensteinContinuation/ConstantTerms.lean)
 
 ## Files here
 
@@ -84,5 +119,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Adeles | 7 | [PoincareSeries/FiniteIwasawaMinors](FiniteIwasawaMinors.lean) → [AdelicGroups/ProductMeasures](../../Adeles/AdelicGroups/ProductMeasures.lean) |
 | EisensteinContinuation | 6 | [PoincareSeries/MinkowskiPairingBruhat](MinkowskiPairingBruhat.lean) → [EisensteinContinuation/CuspidalUnitaryRepresentation](../EisensteinContinuation/CuspidalUnitaryRepresentation.lean) |
 | ArtinConjecture | 5 | [PoincareSeries/GaussIntegral](GaussIntegral.lean) → [BasicWeight/CentralCharacterFiniteOrder](../../../../ArtinConjecture/GaloisFields/AutomorphicForms/BasicWeight/CentralCharacterFiniteOrder.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

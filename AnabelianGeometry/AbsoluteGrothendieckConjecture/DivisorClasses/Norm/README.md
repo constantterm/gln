@@ -16,17 +16,45 @@ One exit from this directory is [NormConorm](NormConorm.lean), imported by [Abso
 
 [Norm/NormConorm](NormConorm.lean) → [PicardTorsionPairing/FunctionValues](../../PicardTorsionPairing/FunctionValues.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NormConorm.lean](NormConorm.lean#L105) at line 105
+## Statement of `ps_pole`
 
-~~~lean
-theorem ps_pull_push (a : X.F →ₐ[k] Z.F) (H : Type) [Group H] [Fintype H] (s : H →* RingAut Z.F)
-~~~
+In this directory, [Norm.RamificationSum](RamificationSum.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Pushforward.lean](Pushforward.lean#L124) at line 124
+- $( V : \mathsf{Place} \thinspace k \thinspace F )$
 
-~~~lean
-theorem ps_rep_eq {x y : J X} {D E : Dv k X.F} (hx : Rep x D) (hy : Rep y E) (e : D = E) : x = y := by
-~~~
+The conclusion is
+
+$$
+\exists f : F , \mathsf{ord} \thinspace V \thinspace f \lt 0 \land \forall W : \mathsf{Place} \thinspace k \thinspace F , W \ne V \to 0 \le \mathsf{ord} \thinspace W \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ps_pole
+    (V : Place k F) :
+    ∃ f : F, ord V f < 0 ∧ ∀ W : Place k F, W ≠ V → 0 ≤ ord W f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Orders"]
+    m1["RamificationSum"]
+    m2["NormOrder"]
+    m3["Pushforward"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Norm.Orders](Orders.lean) · [Norm.RamificationSum](RamificationSum.lean) · [Norm.NormOrder](NormOrder.lean) · [Norm.Pushforward](Pushforward.lean)
 
 ## Files here
 
@@ -56,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PicardTorsionPairing | 1 | [Norm/NormConorm](NormConorm.lean) → [PicardTorsionPairing/FunctionValues](../../PicardTorsionPairing/FunctionValues.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

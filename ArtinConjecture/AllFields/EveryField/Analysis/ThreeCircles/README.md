@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [EveryField/Conti
 
 [ThreeCircles/Main](Main.lean) → [ContinuationAlongMaps/ReferenceMeasureUnit](../../../../AllFieldsProofs/EveryField/ContinuationAlongMaps/ReferenceMeasureUnit.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L279) at line 279
+## Statement of `mats_mul`
 
-~~~lean
-theorem Par.holder (hp : 2 < p) (P : Par N) : ∃ h a, P.Holds F h a := have := Circ.hasQuad F; Circ.holder F hp P
-~~~
+In this directory, [ThreeCircles.AnalyticAlongPolydiscs](AnalyticAlongPolydiscs.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RationalConjugates.lean](RationalConjugates.lean#L214) at line 214
+- $( a \thinspace b : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace K )$
 
-~~~lean
-theorem steps : ∃ h₀ a, ∀ h ≥ h₀, ∀ e w (X : Type) (T : Finset X) φ (u : X → Mats K N), ‖w‖ ≤ 1 → Hyp s 𝒱 h (a * e) w T φ u → ∀ y, InIdentityComponent y →
-~~~
+The conclusion is
+
+$$
+\mathsf{mats} \thinspace ( a \cdot b ) = \mathsf{mats} \thinspace a \cdot \mathsf{mats} \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mats_mul
+    (a b : Matrix (Fin N) (Fin N) K) :
+    mats (a * b) = mats a * mats b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LUDecomposition"]
+    m1["AnalyticAlongPolydiscs"]
+    m2["MemLp"]
+    m3["FarTwists"]
+    m4["RationalConjugates"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ThreeCircles.LUDecomposition](LUDecomposition.lean) · [ThreeCircles.AnalyticAlongPolydiscs](AnalyticAlongPolydiscs.lean) · [Compatibility.MemLp](../../../../../ForMathlib/Compatibility/MemLp.lean) · [BoundaryVectors.FarTwists](../../../../SolubleLayers/LinearMethod/BoundaryVectors/FarTwists.lean) · [ThreeCircles.RationalConjugates](RationalConjugates.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Classical | 1 | [ThreeCircles/Main](Main.lean) → [Classical/CentralActionLattice](../Classical/CentralActionLattice.lean) |
 | CriticalModule | 1 | [ThreeCircles/Main](Main.lean) → [CriticalModule/IntegralBase](../CriticalModule/IntegralBase.lean) |
 | MatrixCoefficients | 1 | [ThreeCircles/Main](Main.lean) → [BoundedChains/TestVector](../MatrixCoefficients/BoundedChains/TestVector.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

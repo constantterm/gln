@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [NewformSatoTate/Main](Main.lean) → [JointSatoTate/Main](../JointSatoTate/Main.lean) → [Results/Main](../../../Main.lean) → [Results/All](../../../All.lean)
 
-From [Main.lean](Main.lean#L16) at line 16
+## Statement of `hasMean_iff`
 
-~~~lean
-theorem newforms : Newforms := newforms_of (GeneralLinearForms.MainStatements₂.theorem_and_complements_of_transfers Collection.Top.transfers).2
-~~~
+In this directory, [NewformSatoTate.EquidistributedClasses](EquidistributedClasses.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EquidistributedClasses.lean](EquidistributedClasses.lean#L107) at line 107
+- $\lbrace a : \mathbf{N1} . \mathsf{Pl} \thinspace K \to \mathbb{C} \rbrace$
 
-~~~lean
-theorem integral_finite [Fintype Γ] [DiscreteTopology Γ] (F : Γ → ℂ) : ∫ y, F y ∂ν = (∑ y, F y) / Fintype.card Γ := by
-~~~
+- $\lbrace m : \mathbb{C} \rbrace$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+\mathsf{HasMean} \thinspace a \thinspace m \leftrightarrow \mathsf{HasNaturalMean} \thinspace a \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hasMean_iff
+    {a : RamanujanSelberg.Pl K → ℂ}
+    {m : ℂ} :
+    HasMean a m ↔ HasNaturalMean a m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["EquidistributedClasses"]
+    m2["ThreeLaws"]
+    m3["RationalNewform"]
+    m4["ChebotarevDirichlet"]
+    m5["HeckeLaw"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[NewformSatoTate.Statement](Statement.lean) · [NewformSatoTate.EquidistributedClasses](EquidistributedClasses.lean) · [SatoTate.ThreeLaws](../../EllipticCurves/SatoTate/ThreeLaws.lean) · [Modularity.RationalNewform](../../EllipticCurves/Modularity/RationalNewform.lean) · [NewformSatoTate.ChebotarevDirichlet](ChebotarevDirichlet.lean) · [NewformSatoTate.HeckeLaw](HeckeLaw.lean)
 
 ## Files here
 
@@ -61,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | JointSatoTate | 8 | [NewformSatoTate/Main](Main.lean) → [JointSatoTate/Main](../JointSatoTate/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

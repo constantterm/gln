@@ -16,17 +16,45 @@ One exit from this directory is [TaylorMaps](TaylorMaps.lean), imported by [Abso
 
 [TaylorCoefficients/TaylorMaps](TaylorMaps.lean) → [LeafFromCurves/LeafFromCurvesAndDiscs](../LeafFromCurvesAndDiscs.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TaylorMaps.lean](TaylorMaps.lean#L163) at line 163
+## Statement of `algebraMap_ainf_eq_mono_zero`
 
-~~~lean
-theorem curveLevelTaylorProperty_holds (p : ℕ) [Fact p.Prime] : CurveLevelTaylorProperty p :=
-~~~
+In this directory, [TaylorCoefficients.TaylorMaps](TaylorMaps.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MultiplicationIterates.lean](MultiplicationIterates.lean#L76) at line 76
+- $( c : \mathsf{Cp} )$
 
-~~~lean
-theorem currySeries_subst_powerSeriesFamilyIterate (hC : CurveStatement) (hDe : D.PDe) (m : ℕ) (f : S.PS) :
-~~~
+The conclusion is
+
+$$
+\mathsf{algebraMap} \thinspace \mathsf{Cp} \thinspace S . \mathsf{Ainf} \thinspace c = S . \mathsf{mono} \thinspace 0 \thinspace ( C \thinspace c )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem algebraMap_ainf_eq_mono_zero
+    (c : Cp) :
+    algebraMap Cp S.Ainf c = S.mono 0 (C c)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MultiplicationIterates"]
+    m1["TaylorMaps"]
+    m2["LeafFromCurvesAndDiscs"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[TaylorCoefficients.MultiplicationIterates](MultiplicationIterates.lean) · [TaylorCoefficients.TaylorMaps](TaylorMaps.lean) · [LeafFromCurves.LeafFromCurvesAndDiscs](../LeafFromCurvesAndDiscs.lean) · [LeafFromCurves.Main](../Main.lean)
 
 ## Files here
 
@@ -58,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LeafFromCurvesAndDiscs.lean | 1 | [TaylorCoefficients/TaylorMaps](TaylorMaps.lean) → [LeafFromCurves/LeafFromCurvesAndDiscs](../LeafFromCurvesAndDiscs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

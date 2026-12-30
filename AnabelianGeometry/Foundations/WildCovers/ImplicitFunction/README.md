@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [WildCovers/Chart
 
 [ImplicitFunction/Main](Main.lean) → [Chart/Existence](../Chart/Existence.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L14) at line 14
+## Statement of `padicSeriesTruncation_ne`
 
-~~~lean
-theorem branch_implicit_function_on_disc : BranchImplicitFunctionOnDisc := branch_implicit_function_of_tateSeries powerSeries_isTateSeries_on_polydisc
-~~~
+In this directory, [ImplicitFunction.ZeroOnDisc](ZeroOnDisc.lean#L67) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Branches.lean](Branches.lean#L137) at line 137
+- $\lbrace g : \mathbb{N} \to \mathbb{C} \mathbf{N1} [ q ] \rbrace$
 
-~~~lean
-theorem branch_implicit_function_of_tateSeries (hT : PowerSeriesIsTateSeriesOnPolydisc) : BranchImplicitFunctionOnDisc := by
-~~~
+- $( \mathsf{h0} : g \thinspace 0 \ne 0 )$
+
+- $( m : \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `_`, $\mathbf{N2}$ denotes `PadicSeriesTruncation`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace g \thinspace m \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem padicSeriesTruncation_ne
+    {g : ℕ → ℂ_[q]}
+    (h0 : g 0 ≠ 0)
+    (m : ℕ) :
+    PadicSeriesTruncation g m ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RootInDisc"]
+    m1["ZeroOnDisc"]
+    m2["DominantLinearTerm"]
+    m3["VectorSeries"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ImplicitFunction.RootInDisc](RootInDisc.lean) · [ImplicitFunction.ZeroOnDisc](ZeroOnDisc.lean) · [ImplicitFunction.DominantLinearTerm](DominantLinearTerm.lean) · [ImplicitFunction.VectorSeries](VectorSeries.lean)
 
 ## Files here
 
@@ -64,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Chart | 1 | [ImplicitFunction/Main](Main.lean) → [Chart/Existence](../Chart/Existence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

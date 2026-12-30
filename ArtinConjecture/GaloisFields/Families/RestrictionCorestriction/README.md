@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [RestrictionCorestriction/Main](Main.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `up_inv`
 
-~~~lean
-theorem ArtinGalois.Fam.resCorOfGaloisPermutation_holds : ArtinGalois.Fam.ResCorOfGaloisPermutation := by
-~~~
+In this directory, [RestrictionCorestriction.LevelAction](LevelAction.lean#L33) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OpenIdealHigherLevel.lean](OpenIdealHigherLevel.lean#L13) at line 13
+- $( u : \mathsf{LevelSubgroup} \thinspace D \thinspace n \thinspace \mathsf{cc} )$
 
-~~~lean
-lemma open_baseChange_ideal {n : ℕ} {𝔞 : Ideal (LevelWeightDiamondAlgebra D c 0)} (h : OpenId 𝔞) : OpenId (bI D c n 𝔞) := by
-~~~
+The conclusion is
+
+$$
+\mathsf{up} \thinspace ( u^{-1} ) = ( \mathsf{up} \thinspace u )^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma up_inv
+    (u : LevelSubgroup D n cc) :
+    up (u⁻¹) = (up u)⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CoefficientComparison"]
+    m1["LevelAction"]
+    m2["CosetRepresentatives"]
+    m3["SemilinearCochains"]
+    m4["MapsOnFunctions"]
+    m5["LocalElements"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RestrictionCorestriction.CoefficientComparison](CoefficientComparison.lean) · [RestrictionCorestriction.LevelAction](LevelAction.lean) · [RestrictionCorestriction.CosetRepresentatives](CosetRepresentatives.lean) · [RestrictionCorestriction.SemilinearCochains](SemilinearCochains.lean) · [RestrictionCorestriction.MapsOnFunctions](MapsOnFunctions.lean) · [ConvolutionOperators.LocalElements](../../HeckeAlgebras/ConvolutionOperators/LocalElements.lean)
 
 ## Files here
 
@@ -73,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 3 | [RestrictionCorestriction/Main](Main.lean) → [Assembly/AuxiliaryHeckeAlgebra](../../../SolubleLayers/LinearMethod/Assembly/AuxiliaryHeckeAlgebra.lean) |
 | FiniteModel | 2 | [RestrictionCorestriction/DoubleCosetOperators](DoubleCosetOperators.lean) → [FiniteModel/OperatorNaturality](../FiniteModel/OperatorNaturality.lean) |
 | HeckeActionOnComplexes | 1 | [RestrictionCorestriction/OpenIdealHigherLevel](OpenIdealHigherLevel.lean) → [HeckeActionOnComplexes/HeckeHomomorphism](../HeckeActionOnComplexes/HeckeHomomorphism.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

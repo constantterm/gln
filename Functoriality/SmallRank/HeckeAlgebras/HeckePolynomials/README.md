@@ -16,17 +16,55 @@ One exit from this directory is [DoubleCosets](DoubleCosets.lean), imported by [
 
 [HeckePolynomials/DoubleCosets](DoubleCosets.lean) → [ConjugateSelfDual/HeckePolynomialLimits](../../GaloisRepresentations/ConjugateSelfDual/HeckePolynomialLimits.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DoubleCosets.lean](DoubleCosets.lean#L272) at line 272
+## Statement of `unitriangular_mul_torus_apply_of_lt`
 
-~~~lean
-theorem hpoly_uniq (H : DefiniteUnitaryGroup.FrameFacts F) (hπ : DefiniteUnitaryGroup.Irr (DefiniteUnitaryGroup.act (1 : DefiniteUnitaryGroup.FiniteAdelicUnitaryGroup₄ B C →* Matrix κ κ ℂ)) π)
-~~~
+In this directory, [HeckePolynomials.HeckeSumIntegral](HeckeSumIntegral.lean#L135) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HeckeSumIntegral.lean](HeckeSumIntegral.lean#L358) at line 358
+- $\lbrace u : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fv} \thinspace F \thinspace v ) \rbrace$
 
-~~~lean
-theorem sat_rep {σ : AutomorphicComparison.Rp (AutomorphicComparison.GLv (Fin n) v)} {α : Fin n → ℂ} (hσ : AutomorphicRepresentationsGL.HeckeM σ α) {j : ℕ} (hj : j ≤ n)
-~~~
+- $( \mathsf{hu} : \mathsf{UniT} \thinspace u )$
+
+- $( \mu : \mathsf{Fin} \thinspace n \to \mathbb{Z} )$
+
+The conclusion is
+
+$$
+\forall a \thinspace b , b \lt a \to ( u \cdot t \mu \thinspace n \thinspace v \thinspace \mu ) . \mathsf{val} \thinspace a \thinspace b = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unitriangular_mul_torus_apply_of_lt
+    {u : GL (Fin n) (Fv F v)}
+    (hu : UniT u)
+    (μ : Fin n → ℤ) :
+    ∀ a b, b < a → (u * tμ n v μ).val a b = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalNonvanishing"]
+    m1["HeckeSumIntegral"]
+    m2["IntermediateStatements"]
+    m3["GlobalStatements"]
+    m4["FromEigenvalues"]
+    m5["LocalHeckeOperators"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AutomorphicComparison.LocalNonvanishing](../../Assembly/AutomorphicComparison/LocalNonvanishing.lean) · [HeckePolynomials.HeckeSumIntegral](HeckeSumIntegral.lean) · [DefiniteUnitaryGroups.IntermediateStatements](../../AutomorphicForms/DefiniteUnitaryGroups/IntermediateStatements.lean) · [GeneralLinearGroups.GlobalStatements](../../AutomorphicForms/GeneralLinearGroups/GlobalStatements.lean) · [HeckePolynomials.FromEigenvalues](FromEigenvalues.lean) · [CuspFormVectors.LocalHeckeOperators](../../AutomorphicForms/CuspFormVectors/LocalHeckeOperators.lean)
 
 ## Files here
 
@@ -62,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 4 | [HeckePolynomials/DoubleCosets](DoubleCosets.lean) → [ConjugateSelfDual/HeckePolynomialLimits](../../GaloisRepresentations/ConjugateSelfDual/HeckePolynomialLimits.lean) |
 | PadicGroups | 4 | [HeckePolynomials/DoubleCosets](DoubleCosets.lean) → [JacquetExponents/TemperedBound](../../PadicGroups/JacquetExponents/TemperedBound.lean) |
 | Reciprocity | 2 | [HeckePolynomials/EigenvalueUniqueness](EigenvalueUniqueness.lean) → [CongruenceRelation/WeightZeroStatement](../../../../Reciprocity/RegularWeight/GaloisRepresentations/CongruenceRelation/WeightZeroStatement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

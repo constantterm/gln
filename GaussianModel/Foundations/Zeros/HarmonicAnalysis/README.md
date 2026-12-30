@@ -16,17 +16,50 @@ One exit from this directory is [PeterWeyl](PeterWeyl.lean), imported by [Motive
 
 [HarmonicAnalysis/PeterWeyl](PeterWeyl.lean) → [ArtinInduction/Characters](../../Motives/ArtinInduction/Characters.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PeterWeyl.lean](PeterWeyl.lean#L113) at line 113
+## Statement of `polys.separates`
 
-~~~lean
-theorem Irr.countable : (Irr Z).Countable := by
-~~~
+In this directory, [HarmonicAnalysis.PeterWeyl](PeterWeyl.lean#L70) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Haar.lean](Haar.lean#L80) at line 80
+- $\lbrace g \thinspace h : Z . \mathsf{ker} \rbrace$
 
-~~~lean
-theorem continuous_mean {X : Type*} [TopologicalSpace X] {f : X → Z.ker → E} (h : Continuous fun p : X × Z.ker => f p.1 p.2) :
-~~~
+- $( n : g \ne h )$
+
+The conclusion is
+
+$$
+\exists p \in \mathsf{polys} \thinspace Z , p \thinspace g \ne p \thinspace h
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem polys.separates
+    {g h : Z.ker}
+    (n : g ≠ h) :
+    ∃ p ∈ polys Z, p g ≠ p h
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompleteReducibility"]
+    m1["PeterWeyl"]
+    m2["TestFunctions"]
+    m3["Characters"]
+    m4["UnitaryRepresentations"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[HarmonicAnalysis.CompleteReducibility](CompleteReducibility.lean) · [HarmonicAnalysis.PeterWeyl](PeterWeyl.lean) · [HarmonicAnalysis.TestFunctions](TestFunctions.lean) · [ArtinInduction.Characters](../../Motives/ArtinInduction/Characters.lean) · [Uniqueness.UnitaryRepresentations](../../../FiniteCovers/InfinitePlace/Uniqueness/UnitaryRepresentations.lean)
 
 ## Files here
 
@@ -63,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FormsAsCovers | 3 | [HarmonicAnalysis/TestFunctions](TestFunctions.lean) → [Correspondence/CharacterMeans](../../../FormsAsCovers/Correspondence/CharacterMeans.lean) |
 | FiniteCovers | 2 | [HarmonicAnalysis/PeterWeyl](PeterWeyl.lean) → [Uniqueness/UnitaryRepresentations](../../../FiniteCovers/InfinitePlace/Uniqueness/UnitaryRepresentations.lean) |
 | LanglandsGroup | 2 | [HarmonicAnalysis/FourierTransform](FourierTransform.lean) → [Profiles/CompactGroupLength](../../../LanglandsGroup/Profiles/CompactGroupLength.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

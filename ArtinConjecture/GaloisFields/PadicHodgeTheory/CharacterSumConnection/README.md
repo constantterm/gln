@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [CharacterSumConnection/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `card_stepWeights₂`
 
-~~~lean
-theorem characterSumsConnectedOfBreaks_holds : ArtinGalois.BNodes4.CharacterSumsConnectedOfBreaks := by
-~~~
+In this directory, [CharacterSumConnection.Reachability](Reachability.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SameBreaks.lean](SameBreaks.lean#L49) at line 49
+- $( b \thinspace \kappa : \mathbb{N} )$
 
-~~~lean
-theorem main (hB : ArtinGalois.Data.B1_1) {b κ : ℕ} {k : Fld} {P : Ideal Zb} {χ χ' : Fin (2 * b + 1) → G → (Ql p)ˣ}
-~~~
+The conclusion is
+
+$$
+\mathsf{Multiset} . \mathsf{card} \thinspace ( \mathsf{ArtinGalois} . \mathsf{Data} . \mathsf{stepWeights} \thinspace b \thinspace \kappa ) = 2 \cdot b + 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem card_stepWeights₂
+    (b κ : ℕ) :
+    Multiset.card (ArtinGalois.Data.stepWeights b κ) = 2 * b + 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["Reachability"]
+    m2["LocalToGlobal"]
+    m3["UnitMoves"]
+    m4["LabelledWeights"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[BreuilKisinModules.Main](../../../../Functoriality/SmallRank/PadicHodgeTheory/BreuilKisinModules/Main.lean) · [CharacterSumConnection.Reachability](Reachability.lean) · [PotentialDiagonalisability.LocalToGlobal](../../../../Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/LocalToGlobal.lean) · [Polytope.UnitMoves](../../../../Reciprocity/RegularWeight/PadicHodgeTheory/Polytope/UnitMoves.lean) · [CharacterSumConnection.LabelledWeights](LabelledWeights.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFieldsProofs | 1 | [CharacterSumConnection/Main](Main.lean) → [DeRhamFamilies/ClosedCriterion](../../../AllFieldsProofs/PotentialDiagonalizability/DeRhamFamilies/ClosedCriterion.lean) |
 | SameBreaks | 1 | [CharacterSumConnection/SameBreaks](SameBreaks.lean) → [SameBreaks/PotentiallyCrystalline](../SameBreaks/PotentiallyCrystalline.lean) |
 | SolubleLayers | 1 | [CharacterSumConnection/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

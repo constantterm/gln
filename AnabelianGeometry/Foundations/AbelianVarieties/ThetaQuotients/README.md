@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [AbelianVarieties
 
 [ThetaQuotients/Main](Main.lean) → [LevelImages/Main](../LevelImages/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `eid`
 
-~~~lean
-theorem thetaFunctionFirstStatement_of_quadraticProductRelation : QuadraticProductRelation → C0 → ThetaFunctionFirstStatement := fun hQz hC0 =>
-~~~
+In this directory, [ThetaQuotients.Part02](Part02.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SpecializationOfProducts.lean](SpecializationOfProducts.lean#L93) at line 93
+- $( n : \mathbb{Z} )$
 
-~~~lean
-theorem to_self (s : Sp Ω) (L : IntermediateField K Ω) (hs : s.IsSpecializationOver L) {a : Ω} (ha : a ∈ L) :
-~~~
+The conclusion is
+
+$$
+( n + 1 ) \cdot ( n + 1 - 1 ) / 2 = n \cdot ( n - 1 ) / 2 + n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eid
+    (n : ℤ) :
+    (n + 1) * (n + 1 - 1) / 2 = n * (n - 1) / 2 + n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RationalityOfProducts"]
+    m1["Part02"]
+    m2["Main"]
+    m3["ThetaQuotientBasePoint"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ThetaQuotients.RationalityOfProducts](RationalityOfProducts.lean) · [ThetaQuotients.Part02](Part02.lean) · [ThetaQuotients.Main](Main.lean) · [MultiplicationByP.ThetaQuotientBasePoint](../MultiplicationByP/ThetaQuotientBasePoint.lean)
 
 ## Files here
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LevelImages | 2 | [ThetaQuotients/Main](Main.lean) → [LevelImages/Main](../LevelImages/Main.lean) |
 | NormalisedValues | 2 | [ThetaQuotients/Main](Main.lean) → [NormalisedValues/GaloisBehaviour](../NormalisedValues/GaloisBehaviour.lean) |
 | Assembly | 1 | [ThetaQuotients/Main](Main.lean) → [ThetaFunctions/Products](../../Assembly/ThetaFunctions/Products.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

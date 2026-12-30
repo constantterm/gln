@@ -16,17 +16,49 @@ One exit from this directory is [UniformisedVarieties](UniformisedVarieties.lean
 
 [BailyBorel/UniformisedVarieties](UniformisedVarieties.lean) → [MiddleDegreeVanishing/EndStatementAssembly](../../../../Reciprocity/RegularWeight/EtaleCohomology/MiddleDegreeVanishing/EndStatementAssembly.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UniformisedVarieties.lean](UniformisedVarieties.lean#L1380) at line 1380
+## Statement of `degB`
 
-~~~lean
-theorem tVal : IdealIntegralDependenceProperties := by
-~~~
+In this directory, [BailyBorel.ReversedPolynomial](ReversedPolynomial.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ReversedPolynomial.lean](ReversedPolynomial.lean#L665) at line 665
+- $( \mu : \mathsf{MvPolynomial} \thinspace ( \mathsf{Fin} \thinspace ( n + 1 ) ) \thinspace \mathbb{C} )$
 
-~~~lean
-theorem adapted {D : Type} [CommRing D] [IsDomain D] [Algebra ℂ D] {M : ℕ}
-~~~
+The conclusion is
+
+$$
+\forall d \in \mu . \mathsf{support} , d \thinspace 0 \le \mathsf{degreeOf} \thinspace 0 \thinspace \mu
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem degB
+    (μ : MvPolynomial (Fin (n + 1)) ℂ) :
+    ∀ d ∈ μ.support, d 0 ≤ degreeOf 0 μ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["ReversedPolynomial"]
+    m2["HolomorphicIsSmooth"]
+    m3["Koecher"]
+    m4["NoetherNormalisation"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.Statements](../../../../ForMathlib/Compatibility/Statements.lean) · [BailyBorel.ReversedPolynomial](ReversedPolynomial.lean) · [SeveralComplexVariables.HolomorphicIsSmooth](../../../../AlgebraicGeometry/CurvesAndAbelianSchemes/Theorems/Analysis/SeveralComplexVariables/HolomorphicIsSmooth.lean) · [BailyBorel.Koecher](Koecher.lean) · [BailyBorel.NoetherNormalisation](NoetherNormalisation.lean) · [BailyBorel.Main](Main.lean)
 
 ## Files here
 
@@ -69,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 4 | [BailyBorel/EisensteinExtension](EisensteinExtension.lean) → [HermitianDomainU22/MonodromySquareZero](../../AutomorphicForms/HermitianDomainU22/MonodromySquareZero.lean) |
 | IntegralModels | 4 | [BailyBorel/Koecher](Koecher.lean) → [IntegralModels/TorusHomomorphismLift](../IntegralModels/TorusHomomorphismLift.lean) |
 | ComplexUniformisation | 2 | [BailyBorel/HolomorphicSections](HolomorphicSections.lean) → [ComplexUniformisation/CMPointFrame](../ComplexUniformisation/CMPointFrame.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

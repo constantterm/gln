@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Inducti
 
 [LayerMultiplicity/Main](Main.lean) → [InductionBaseChange/Main](../../Assembly/InductionBaseChange/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L17) at line 17
+## Statement of `ArtinGalois.CyclicLayerMultiplicity.nLayerMult_holds`
 
-~~~lean
-theorem ArtinGalois.CyclicLayerMultiplicity.nLayerMult_holds : ArtinGalois.CyclicLayerMultiplicity.NLayerMult := by
-~~~
+In this directory, [LayerMultiplicity.Main](Main.lean#L17) gives the following theorem. Section variables and instances remain in scope.
 
-From [Gluing.lean](Gluing.lean#L12) at line 12
+Here $\mathbf{N1}$ denotes `CyclicLayerMultiplicity`.
 
-~~~lean
-theorem glue' (hEM : ArtinGalois.CharacterRestrictionTraces.ExtMid) (hD1 : ArtinGalois.CharacterRestrictionTraces.ParameterTransportDegreeOne) (hDec : ArtinGalois.CharacterRestrictionTraces.DecLayer) (h…
-~~~
+The conclusion is
+
+$$
+\mathsf{ArtinGalois} . \mathbf{N1} . \mathsf{NLayerMult}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ArtinGalois.CyclicLayerMultiplicity.nLayerMult_holds :
+    ArtinGalois.CyclicLayerMultiplicity.NLayerMult
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Gluing"]
+    m1["LayerMultiplicity.Main"]
+    m2["Conjugate<br/>Multiplicity.Main"]
+    m3["Families"]
+    m4["InductionBaseChange.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LayerMultiplicity.Gluing](Gluing.lean) · [LayerMultiplicity.Main](Main.lean) · [ConjugateMultiplicity.Main](../ConjugateMultiplicity/Main.lean) · [StrongMultiplicityOne.Families](../StrongMultiplicityOne/Families.lean) · [InductionBaseChange.Main](../../Assembly/InductionBaseChange/Main.lean)
 
 ## Files here
 
@@ -57,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [LayerMultiplicity/Main](Main.lean) → [InductionBaseChange/Main](../../Assembly/InductionBaseChange/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [EveryField/Block
 
 [TriangularIdempotent/Main](Main.lean) → [BlockStep/Idempotent](../../../AllFields/EveryField/BlockStep/Idempotent.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L139) at line 139
+## Statement of `wordProd_append₂`
 
-~~~lean
-theorem exists_isIdem (ch : (p : k) = 0) (v : ι → Matrix (Fin h) (Fin h) k) (θ : ι → k) (𝒯 : Set ι) :
-~~~
+In this directory, [TriangularIdempotent.EvenIdempotent](EvenIdempotent.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EvenIdempotent.lean](EvenIdempotent.lean#L155) at line 155
+- $( w_{1} \thinspace w_{2} : \mathsf{List} \thinspace \iota )$
 
-~~~lean
-theorem step_dichotomy {W W' : Submodule k (Fin h → k)} (hW : Inv v 𝒯 W) (hW' : Inv v 𝒯 W') (le : W ≤ W')
-~~~
+The conclusion is
+
+$$
+\mathsf{pr} \thinspace v \thinspace \theta \thinspace ( w_{1} + + w_{2} ) = \mathsf{pr} \thinspace v \thinspace \theta \thinspace w_{1} \cdot \mathsf{pr} \thinspace v \thinspace \theta \thinspace w_{2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wordProd_append₂
+    (w₁ w₂ : List ι) :
+    pr v θ (w₁ ++ w₂) = pr v θ w₁ * pr v θ w₂
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InvariantFlagStep"]
+    m1["EvenIdempotent"]
+    m2["LetterPolynomialDefs"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[TriangularIdempotent.InvariantFlagStep](InvariantFlagStep.lean) · [TriangularIdempotent.EvenIdempotent](EvenIdempotent.lean) · [BlockStep.LetterPolynomialDefs](../../../AllFields/EveryField/BlockStep/LetterPolynomialDefs.lean) · [TriangularIdempotent.Main](Main.lean)
 
 ## Files here
 
@@ -53,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [TriangularIdempotent/Main](Main.lean) → [BlockStep/Idempotent](../../../AllFields/EveryField/BlockStep/Idempotent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

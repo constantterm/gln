@@ -16,17 +16,51 @@ One exit from this directory is [PowerSeries](PowerSeries.lean), imported by [So
 
 [Residues/PowerSeries](PowerSeries.lean) → [PadicPeriods/Holomorphic](../Holomorphic.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PowerSeries.lean](PowerSeries.lean#L189) at line 189
+## Statement of `Close.ne`
 
-~~~lean
-theorem tsum_monomial_eq_prod_inv (h : ‖z‖ ≤ 2⁻¹) : ∑' m, mo z m = ∏ i, (1 - z i)⁻¹ := by
-~~~
+In this directory, [Residues.Torus](Torus.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ResidueSum.lean](ResidueSum.lean#L188) at line 188
+- $( h : \mathsf{Close} \thinspace U \thinspace F \thinspace G )$
 
-~~~lean
-theorem Ana.testVector_extension_comp_affine (h3 : 2 < p) (H : Ana L n Ψ) (S : Finset d) (g : Matrix d d 𝕠) (c : d → 𝕠) (h1 : ∀ i, IsUnit (g i i))
-~~~
+- $\lbrace x \rbrace$
+
+- $( \mathsf{hx} : x \in U )$
+
+The conclusion is
+
+$$
+F \thinspace x \ne 0 \land G \thinspace x \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Close.ne
+    (h : Close U F G)
+    {x}
+    (hx : x ∈ U) :
+    F x ≠ 0 ∧ G x ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Logarithm"]
+    m1["Torus"]
+    m2["TransformationLaw"]
+    m3["CosetResidue"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Residues.Logarithm](Logarithm.lean) · [Residues.Torus](Torus.lean) · [Residues.TransformationLaw](TransformationLaw.lean) · [Residues.CosetResidue](CosetResidue.lean)
 
 ## Files here
 
@@ -64,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisFields | 1 | [Residues/PowerSeries](PowerSeries.lean) → [WeightSpace/FiniteOrderCountable](../../../GaloisFields/PadicHodgeTheory/WeightSpace/FiniteOrderCountable.lean) |
 | Holomorphic.lean | 1 | [Residues/PowerSeries](PowerSeries.lean) → [PadicPeriods/Holomorphic](../Holomorphic.lean) |
 | StationaryPhase | 1 | [Residues/ResidueSum](ResidueSum.lean) → [StationaryPhase/ClassicalVectors](../StationaryPhase/ClassicalVectors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

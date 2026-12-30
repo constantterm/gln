@@ -16,11 +16,45 @@ One exit from this directory is [Coranks](Coranks.lean), imported by [ThickPoint
 
 [NodeRank/Coranks](Coranks.lean) → [Rotations/NodeRank](../NodeRank.lean) → … 12 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Coranks.lean](Coranks.lean#L88) at line 88
+## Statement of `const_D_about`
 
-~~~lean
-theorem D_about_le_jets (e : S.Fits T E) (g : G) : T.D T' (α.about g) ≤ v.jets T E (T'.K (g • v.pt) α) := by
-~~~
+In this directory, [NodeRank.Coranks](Coranks.lean#L85) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( g : G )$
+
+The conclusion is
+
+$$
+v . \mathsf{const} \thinspace ( T . D \thinspace T^{\prime} \thinspace ( \alpha . \mathsf{about} \thinspace g ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem const_D_about
+    (g : G) :
+    v.const (T.D T' (α.about g))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CellDependence"]
+    m1["Coranks"]
+    m2["Sections"]
+    m3["NodeRank"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[JetShadows.CellDependence](../../../JetShadows/CellDependence.lean) · [NodeRank.Coranks](Coranks.lean) · [Surface.Sections](../../../../Surface/Sections.lean) · [Rotations.NodeRank](../NodeRank.lean)
 
 ## Files here
 
@@ -46,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | NodeRank.lean | 1 | [NodeRank/Coranks](Coranks.lean) → [Rotations/NodeRank](../NodeRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

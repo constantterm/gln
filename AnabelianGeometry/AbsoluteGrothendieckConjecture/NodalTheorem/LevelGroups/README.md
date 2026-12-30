@@ -16,17 +16,53 @@ One exit from this directory is [LevelGroups](LevelGroups.lean), imported by [No
 
 [LevelGroups/LevelGroups](LevelGroups.lean) → [LevelChain/Main](../LevelChain/Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LevelGroups.lean](LevelGroups.lean#L74) at line 74
+## Statement of `eq_and_mem_normalizer_of_vertex_conj_eq`
 
-~~~lean
-theorem levelGroups_statement (p : ℕ) [Fact p.Prime] : LevelGroupsStatement p := by
-~~~
+In this directory, [LevelGroups.TreeConnected](TreeConnected.lean#L74) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TreeConnected.lean](TreeConnected.lean#L89) at line 89
+- $\lbrace v \thinspace w : \mathsf{Fin} \thinspace ( r + 1 ) \rbrace$
 
-~~~lean
-theorem permutes_vertex_and_flag_normalizers : Perm π vx (fun v : Fin (r + 1) => nz (V v)) fun b : GraphFlag k n => nz (X b) := fun e b => by
-~~~
+- $\lbrace f \thinspace f^{\prime} : \pi . \mathsf{ker} \rbrace$
+
+- $( e : \mathsf{cj} \thinspace f \thinspace ( V \thinspace v ) = \mathsf{cj} \thinspace f^{\prime} \thinspace ( V \thinspace w ) )$
+
+The conclusion is
+
+$$
+v = w \land f^{\prime -1} \cdot f \in \mathsf{nz} \thinspace ( V \thinspace w )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_and_mem_normalizer_of_vertex_conj_eq
+    {v w : Fin (r + 1)}
+    {f f' : π.ker}
+    (e : cj f (V v) = cj f' (V w)) :
+    v = w ∧ f'⁻¹ * f ∈ nz (V w)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["VerticesOverVertices"]
+    m1["TreeConnected"]
+    m2["LevelGroups"]
+    m3["LevelFields"]
+    m4["Normalisers"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[LevelChain.VerticesOverVertices](../LevelChain/VerticesOverVertices.lean) · [LevelGroups.TreeConnected](TreeConnected.lean) · [LevelGroups.LevelGroups](LevelGroups.lean) · [LevelChain.LevelFields](../LevelChain/LevelFields.lean) · [LevelChain.Normalisers](../../ClosedProfiniteNodal/LevelChain/Normalisers.lean)
 
 ## Files here
 
@@ -53,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ClosedProfiniteNodal | 2 | [LevelGroups/LevelGroups](LevelGroups.lean) → [LevelChain/LevelGroups](../../ClosedProfiniteNodal/LevelChain/LevelGroups.lean) |
 | LevelChain | 2 | [LevelGroups/LevelGroups](LevelGroups.lean) → [LevelChain/Main](../LevelChain/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

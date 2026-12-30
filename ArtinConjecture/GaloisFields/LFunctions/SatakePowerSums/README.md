@@ -16,17 +16,54 @@ One exit from this directory is [ConjugatePlaces](ConjugatePlaces.lean), importe
 
 [SatakePowerSums/ConjugatePlaces](ConjugatePlaces.lean) → [RankinSelberg/AsaiTwist](../../../SolubleLayers/AutomorphicForms/RankinSelberg/AsaiTwist.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConjugatePlaces.lean](ConjugatePlaces.lean#L110) at line 110
+## Statement of `conjOf_mem_iff`
 
-~~~lean
-theorem tsum_pairs (Tw : Tower2 k) (f : {w : RamanujanSelberg.Pl k // w ∉ Tw.S} × ℕ → ℂ) :
-~~~
+In this directory, [SatakePowerSums.ConjugatePlaces](ConjugatePlaces.lean#L87) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L141) at line 141
+- $( \mathsf{Tw} : \mathsf{Tower2} \thinspace k )$
 
-~~~lean
-theorem g1trueF_holds : G1trueF := by
-~~~
+- $( w : \mathbf{N1} . \mathsf{Pl} \thinspace k )$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+\mathsf{conjOf} \thinspace w \in \mathsf{Tw} . S \leftrightarrow w \in \mathsf{Tw} . S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conjOf_mem_iff
+    (Tw : Tower2 k)
+    (w : RamanujanSelberg.Pl k) :
+    conjOf w ∈ Tw.S ↔ w ∈ Tw.S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GrunwaldPrimeDegree"]
+    m1["ConjugatePlaces"]
+    m2["GammaData"]
+    m3["PowerSums"]
+    m4["AsaiTwist"]
+    m5["Involution"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[CyclicExtensions.GrunwaldPrimeDegree](../../../../Functoriality/SmallRank/ClassFieldTheory/CyclicExtensions/GrunwaldPrimeDegree.lean) · [SatakePowerSums.ConjugatePlaces](ConjugatePlaces.lean) · [PrimeRankTowers.GammaData](../../Assembly/PrimeRankTowers/GammaData.lean) · [SatakePowerSums.PowerSums](PowerSums.lean) · [RankinSelberg.AsaiTwist](../../../SolubleLayers/AutomorphicForms/RankinSelberg/AsaiTwist.lean) · [Conjugation.Involution](../../Adeles/Conjugation/Involution.lean)
 
 ## Files here
 
@@ -59,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 5 | [SatakePowerSums/ConjugatePlaces](ConjugatePlaces.lean) → [RankinSelberg/AsaiTwist](../../../SolubleLayers/AutomorphicForms/RankinSelberg/AsaiTwist.lean) |
 | Adeles | 3 | [SatakePowerSums/ConjugatePlaces](ConjugatePlaces.lean) → [Conjugation/Involution](../../Adeles/Conjugation/Involution.lean) |
 | AsaiGrowth | 2 | [SatakePowerSums/ConjugatePlaces](ConjugatePlaces.lean) → [AsaiGrowth/PlacesOfCMField](../AsaiGrowth/PlacesOfCMField.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

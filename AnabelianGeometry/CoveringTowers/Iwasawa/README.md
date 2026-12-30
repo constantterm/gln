@@ -16,17 +16,47 @@ One exit from this directory is [Basic](Basic.lean), imported by [Exact/Example/
 
 [Iwasawa/Basic](Basic.lean) → [Example/Laurent](../Exact/Example/Laurent.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L385) at line 385
+## Statement of `of_eq_zero`
 
-~~~lean
-theorem hasBasis_nhds_zero : (𝓝 (0 : Iwasawa p H)).HasBasis (fun _ : OpenNormalSubgroup H × ℕ => True)
-~~~
+In this directory, [Iwasawa.FreeModule](FreeModule.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Cotangent.lean](Cotangent.lean#L125) at line 125
+- $\lbrace t : T \rbrace$
 
-~~~lean
-theorem barycentre_map (f : T →ₜ* T') (a : Iwasawa p T) : barycentre (map p f a) = f (barycentre a) := by
-~~~
+The conclusion is
+
+$$
+\mathsf{of} \thinspace p \thinspace t = 0 \leftrightarrow t = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem of_eq_zero
+    {t : T} :
+    of p t = 0 ↔ t = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Free"]
+    m1["FreeModule"]
+    m2["Cotangent"]
+    m3["DehnTwist"]
+    m4["LevelIdeal"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Iwasawa.Free](Free.lean) · [Iwasawa.FreeModule](FreeModule.lean) · [Iwasawa.Cotangent](Cotangent.lean) · [Exponent.DehnTwist](../Exponent/DehnTwist.lean) · [Operators.LevelIdeal](../Exact/Operators/LevelIdeal.lean)
 
 ## Files here
 
@@ -73,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Cyclic | 6 | [Iwasawa/Logarithm](Logarithm.lean) → [Cyclic/Persistence](../Cyclic/Persistence.lean) |
 | Action | 5 | [Iwasawa/Cosets](Cosets.lean) → [Action/GenericFibre](../Action/GenericFibre.lean) |
 | Surface | 5 | [Iwasawa/Integral](Integral.lean) → [Surface/Lyndon](../Surface/Lyndon.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

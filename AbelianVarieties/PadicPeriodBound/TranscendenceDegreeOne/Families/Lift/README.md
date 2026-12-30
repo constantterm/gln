@@ -16,17 +16,54 @@ One exit from this directory is [OnCover](OnCover.lean), imported by [Heights/Eq
 
 [Lift/OnCover](OnCover.lean) → [EqualityCaseOverField/TwoSidesTestPoints](../../Heights/EqualityCaseOverField/TwoSidesTestPoints.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [OnCover.lean](OnCover.lean#L60) at line 60
+## Statement of `fix_le`
 
-~~~lean
-theorem lift (h : IsPowerMultipleOfSide v a a₀ q) : Lift v a a₀ q := by
-~~~
+In this directory, [Lift.SingleMatrix](SingleMatrix.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ValuesOnModules.lean](ValuesOnModules.lean#L176) at line 176
+- $\lbrace t : \mathsf{Mat} \thinspace R \thinspace \iota \thinspace \iota \rbrace$
 
-~~~lean
-theorem mod_gen (H : Tendsto b.H₀ b.U atTop) {ψ : PolynomialModuleFamily R V ν'} {w₀ : Mat R ν' μ} {i : Mat R ν ν'} {E : Mat R ν (β.mul ν')} {E' : Mat R (β.mul ν') ν} (qE : S.AsymptoticMatrixCondition E…
-~~~
+- $( q : S . \mathbf{N1} \thinspace t )$
+
+Here $\mathbf{N1}$ denotes `AsymptoticMatrixCondition`, $\mathbf{N2}$ denotes `MatrixCarriesInto`.
+
+The conclusion is
+
+$$
+S . \mathsf{op} \thinspace t \thinspace x = x \leftrightarrow S . \mathbf{N2} \thinspace t \thinspace x \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fix_le
+    {t : Mat R ι ι}
+    (q : S.AsymptoticMatrixCondition t) :
+    S.op t x = x ↔ S.MatrixCarriesInto t x x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["SingleMatrix"]
+    m2["CoefficientGrid"]
+    m3["MatrixBlocks"]
+    m4["CyclicModules"]
+    m5["ScalingComplement"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ModuleSystems.Main](../../../JetModuleSystems/ModuleSystems/Main.lean) · [Lift.SingleMatrix](SingleMatrix.lean) · [Levels.CoefficientGrid](../../../JetModuleSystems/Levels/CoefficientGrid.lean) · [Levels.MatrixBlocks](../../../JetModuleSystems/Levels/MatrixBlocks.lean) · [Lift.CyclicModules](CyclicModules.lean) · [NodeJets.ScalingComplement](../../FormalGeometry/NodeJets/ScalingComplement.lean)
 
 ## Files here
 
@@ -68,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | StablePoints | 3 | [Lift/IntegralCoordinates](IntegralCoordinates.lean) → [StablePoints/FrameCoordinates](../StablePoints/FrameCoordinates.lean) |
 | Assembly | 1 | [Lift/Main](Main.lean) → [PeriodBound/AllStatements](../../Assembly/PeriodBound/AllStatements.lean) |
 | FormalGeometry | 1 | [Lift/SingleMatrix](SingleMatrix.lean) → [NodeJets/ScalingComplement](../../FormalGeometry/NodeJets/ScalingComplement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

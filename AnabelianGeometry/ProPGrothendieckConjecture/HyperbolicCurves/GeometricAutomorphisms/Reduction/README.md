@@ -16,17 +16,61 @@ One exit from this directory is [Part01](Part01.lean), imported by [HyperbolicCu
 
 [Reduction/Part01](Part01.lean) → [Assembly/InnerElements](../../Assembly/InnerElements.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L5) at line 5
+## Statement of `geometricAutomorphismReduction_of_parts`
 
-~~~lean
-theorem geometricAutomorphismReduction_of_parts (gs : SubPadicGaloisFieldClass) (sm : TrivialCentraliserInfiniteImageUp) (x0 : X0) (x1 : X1) (x2 : X2) : XPg := fun p _ K Ω _ _ _ _ _ L C a b c d h =>
-~~~
+In this directory, [Reduction.Part01](Part01.lean#L5) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L4) at line 4
+- $( \mathsf{gs} : \mathbf{N1} )$
 
-~~~lean
-theorem outerActionKernelProperty_of_trivialCentraliser (_gs : ProPGrothendieck.HyperbolicCurves.SubPadicGaloisFieldClass) (_sm : ProPGrothendieck.HyperbolicCurves.TrivialCentraliserInfiniteImageUp) (n0…
-~~~
+- $( \mathsf{sm} : \mathbf{N2} )$
+
+- $( \mathsf{x0} : \mathsf{X0} )$
+
+- $( \mathsf{x1} : \mathsf{X1} )$
+
+- $( \mathsf{x2} : \mathsf{X2} )$
+
+Here $\mathbf{N1}$ denotes `SubPadicGaloisFieldClass`, $\mathbf{N2}$ denotes `TrivialCentraliserInfiniteImageUp`.
+
+The conclusion is
+
+$$
+\mathsf{XPg}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem geometricAutomorphismReduction_of_parts
+    (gs : SubPadicGaloisFieldClass)
+    (sm : TrivialCentraliserInfiniteImageUp)
+    (x0 : X0)
+    (x1 : X1)
+    (x2 : X2) :
+    XPg
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LinearMapsModInner"]
+    m1["Part01"]
+    m2["InnerElements"]
+    m3["HyperellipticFibres"]
+    m4["Part02"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Reductions.LinearMapsModInner](../../Reductions/LinearMapsModInner.lean) · [Reduction.Part01](Part01.lean) · [Assembly.InnerElements](../../Assembly/InnerElements.lean) · [Forms.HyperellipticFibres](../../MetabelianUnipotent/Forms/HyperellipticFibres.lean) · [Reduction.Part02](Part02.lean)
 
 ## Files here
 
@@ -52,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 2 | [Reduction/Part01](Part01.lean) → [Assembly/InnerElements](../../Assembly/InnerElements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,56 @@ One exit from this directory is [JacobianRelativeDimensionOverLocalRing](Jacobia
 
 [RelativeGroupLaw/JacobianRelativeDimensionOverLocalRing](JacobianRelativeDimensionOverLocalRing.lean) → [GroupSchemes/NeronModel](../../../../../Results/Clauses/AbelianVarieties/GroupSchemes/NeronModel.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [JacobianRelativeDimensionOverLocalRing.lean](JacobianRelativeDimensionOverLocalRing.lean#L345) at line 345
+## Statement of `exists_affineOpen_le`
 
-~~~lean
-theorem GoodReductionJacobian.RelativeGroupLaw.exists_smoothOfRelativeDimension_of_smooth_of_isLocalRing
-~~~
+In this directory, [RelativeGroupLaw.JacobianInvariantTopForm](JacobianInvariantTopForm.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JacobianRelativeDimensionOverField.lean](JacobianRelativeDimensionOverField.lean#L190) at line 190
+- $\lbrace X : \mathsf{Scheme} . \lbrace u \rbrace \rbrace$
 
-~~~lean
-theorem GoodReductionJacobian.RelativeGroupLaw.exists_smoothOfRelativeDimension_of_smooth
-~~~
+- $( O : X . \mathsf{Opens} )$
+
+- $( x : X )$
+
+- $( \mathsf{hx} : x \in O )$
+
+The conclusion is
+
+$$
+\exists W : X . \mathsf{Opens} , \mathsf{IsAffineOpen} \thinspace W \land x \in W \land W \le O
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_affineOpen_le
+    {X : Scheme.{u}}
+    (O : X.Opens)
+    (x : X)
+    (hx : x ∈ O) :
+    ∃ W : X.Opens, IsAffineOpen W ∧ x ∈ W ∧ W ≤ O
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["JacobianInvariant<br/>TopFormOnOpens"]
+    m1["JacobianInvariantTopForm"]
+    m2["RelativeGroupLaw"]
+    m3["SectionsTensor"]
+    m4["ModelWith<br/>TranslationExtension"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[RelativeGroupLaw.JacobianInvariantTopFormOnOpens](JacobianInvariantTopFormOnOpens.lean) · [RelativeGroupLaw.JacobianInvariantTopForm](JacobianInvariantTopForm.lean) · [AbelianSchemes.RelativeGroupLaw](../../../Definitions/AbelianSchemes/RelativeGroupLaw.lean) · [SheavesOfModules.SectionsTensor](../../../Definitions/SheavesOfModules/SectionsTensor.lean) · [NeronModels.ModelWithTranslationExtension](../../AbelianVarieties/NeronModels/ModelWithTranslationExtension.lean)
 
 ## Files here
 
@@ -71,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AlgebraicGroupStructure | 4 | [RelativeGroupLaw/JacobianRelativeDimensionOverLocalRing](JacobianRelativeDimensionOverLocalRing.lean) → [AlgebraicGroupStructure/JacobianQuasiRetractionOntoProperSubgroup](../AlgebraicGroupStructure/JacobianQuasiRetractionOntoProperSubgroup.lean) |
 | Results | 3 | [RelativeGroupLaw/JacobianRelativeDimensionOverField](JacobianRelativeDimensionOverField.lean) → [GroupSchemes/GroupLaws](../../../../../Results/Clauses/AbelianVarieties/GroupSchemes/GroupLaws.lean) |
 | Motives | 2 | [RelativeGroupLaw/JacobianRelativeDimensionOverLocalRing](JacobianRelativeDimensionOverLocalRing.lean) → [Specialisation/TwoPowerTorsion](../../../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/Specialisation/TwoPowerTorsion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

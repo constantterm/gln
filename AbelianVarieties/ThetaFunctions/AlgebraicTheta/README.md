@@ -16,17 +16,54 @@ One exit from this directory is [Part01](Part01.lean), imported by [ThetaFunctio
 
 [AlgebraicTheta/Part01](Part01.lean) → [Polarisation/Law](../Polarisation/Law.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L69) at line 69
+## Statement of `re_rat`
 
-~~~lean
-theorem exists_int_sy_and_dotProduct {a b : RationalVectorPair n} (ha : a ∈ IntegralVectors₂ n) (hb : b ∈ IntegralVectors₂ n) :
-~~~
+In this directory, [AlgebraicTheta.Part01](Part01.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RiemannRelations.lean](RiemannRelations.lean#L232) at line 232
+- $\lbrace x : V \thinspace n \rbrace$
 
-~~~lean
-theorem ThetaRelations₂.of_map {R k k' : Type} [CommRing R] [Field k] [Field k'] {f : R →+* k}
-~~~
+- $( h : \mathsf{IsRat} \thinspace x )$
+
+Here $\mathbf{N1}$ denotes `ThetaAlgebraization`.
+
+The conclusion is
+
+$$
+\exists a , \mathbf{N1} . \mathsf{re} \thinspace a = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem re_rat
+    {x : V n}
+    (h : IsRat x) :
+    ∃ a, ThetaAlgebraization.re a = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["AlgebraicTheta.Part01"]
+    m2["TorsionDefs"]
+    m3["Ramification.Part01"]
+    m4["Law"]
+    m5["All"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AlgebraicTheta.Defs](Defs.lean) · [AlgebraicTheta.Part01](Part01.lean) · [Galois.TorsionDefs](../Galois/TorsionDefs.lean) · [Ramification.Part01](../Ramification/Part01.lean) · [Polarisation.Law](../Polarisation/Law.lean) · [Assembly.All](../Assembly/All.lean)
 
 ## Files here
 
@@ -66,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Polarisation | 6 | [AlgebraicTheta/AdditionLaw](AdditionLaw.lean) → [Polarisation/Law](../Polarisation/Law.lean) |
 | Uniformization | 2 | [AlgebraicTheta/Defs](Defs.lean) → [Uniformization/ThetaConstantFormula](../Uniformization/ThetaConstantFormula.lean) |
 | Algebraization | 1 | [AlgebraicTheta/GaloisEigenspaces](GaloisEigenspaces.lean) → [Algebraization/Lemmas](../Algebraization/Lemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

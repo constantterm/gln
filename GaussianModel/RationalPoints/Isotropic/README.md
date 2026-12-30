@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [GaussianModel/Ra
 
 [Isotropic/Main](Main.lean) → [RationalPoints/Main](../Main.lean) → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `frame_inj`
 
-~~~lean
-theorem zerosArePoints_of (iso : ZerosAreIsotropic) : ZerosArePoints := by
-~~~
+In this directory, [Isotropic.SymmetryBreaking](SymmetryBreaking.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Powers/Main.lean](Powers/Main.lean#L38) at line 38
+- $\lbrace j \thinspace l \thinspace p \thinspace q \rbrace$
 
-~~~lean
-theorem theorem12_4_of_sources (h : ∀ {π} {e : c.spectrum.N}, e.Minimal π → ∃ (I : Type) (𝒰 : Ultrafilter I) (_ : Unbounded (𝒰 : Filter I))
-~~~
+The conclusion is
+
+$$
+\mathsf{frame} \thinspace d \thinspace j \thinspace p = \mathsf{frame} \thinspace d \thinspace l \thinspace q \leftrightarrow j = l \land p = q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem frame_inj
+    {j l p q} :
+    frame d j p = frame d l q ↔ j = l ∧ p = q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Frames"]
+    m1["SymmetryBreaking"]
+    m2["Labels"]
+    m3["Defs"]
+    m4["IndependentClasses"]
+    m5["LabelledReadings"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Isotropic.Frames](Frames.lean) · [Isotropic.SymmetryBreaking](SymmetryBreaking.lean) · [Isotropic.Labels](Labels.lean) · [Curves.Defs](../Curves/Defs.lean) · [Isotropic.IndependentClasses](IndependentClasses.lean) · [Powers.LabelledReadings](Powers/LabelledReadings.lean)
 
 ## Subdirectories
 
@@ -81,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Construction | 6 | [Isotropic/Main](Main.lean) → [Construction/Main](../Construction/Main.lean) |
 | Arakelov | 1 | [Isotropic/GenericConstantMaps](GenericConstantMaps.lean) → [Lattices/Subbundles](../../Arakelov/Lattices/Subbundles.lean) |
 | Main.lean | 1 | [Isotropic/Main](Main.lean) → [RationalPoints/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

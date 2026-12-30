@@ -16,17 +16,55 @@ One exit from this directory is [Basic](Basic.lean), imported by [CodesAndCurves
 
 [Smoothing/Basic](Basic.lean) → [Rigidity/Defs](../../CodesAndCurves/Rigidity/Defs.lean) → … 4 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L181) at line 181
+## Statement of `exists_hp_le`
 
-~~~lean
-theorem SmoothingHypothesisPrice.h0_le (p : SmoothingHypothesisPrice L) {Y' Y A X : L.Sub Unit} (h : IsSubbundlePair Y' Y) (i' : Indep Y' A) (i : Indep Y A) (l' : Y' ≤ X) (l : X ≤ Y)
-~~~
+In this directory, [Smoothing.Basic](Basic.lean#L140) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SlopeAdditivityPrice.lean](SlopeAdditivityPrice.lean#L96) at line 96
+- $( A : L . \mathsf{Sub} \thinspace \iota )$
 
-~~~lean
-theorem HasManyDisjointDivisors.smoothing {P : Class L} (s : HasManyDisjointDivisors (images P)) (c : P.IsCopyClosedClass) (steps : P.HasSteps)
-~~~
+- $( w : \mathbb{R} )$
+
+- $( h \varepsilon : 0 \lt \varepsilon )$
+
+The conclusion is
+
+$$
+\exists b , \mathsf{hp} \thinspace b \thinspace A \thinspace w \le \mathsf{h0} \thinspace \bot \thinspace A \thinspace w + \varepsilon
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_hp_le
+    (A : L.Sub ι)
+    (w : ℝ)
+    (hε : 0 < ε) :
+    ∃ b, hp b A w ≤ h0 ⊥ A w + ε
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SupermodularMaxima"]
+    m1["Basic"]
+    m2["Independence"]
+    m3["SubquotientSlopes"]
+    m4["ImposingZeros"]
+    m5["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Smoothing.SupermodularMaxima](SupermodularMaxima.lean) · [Smoothing.Basic](Basic.lean) · [Sites.Independence](../../Sites/Independence.lean) · [Slopes.SubquotientSlopes](../../Slopes/SubquotientSlopes.lean) · [Smoothing.ImposingZeros](ImposingZeros.lean) · [Rigidity.Defs](../../CodesAndCurves/Rigidity/Defs.lean)
 
 ## Files here
 
@@ -62,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curve | 3 | [Smoothing/SlopeAdditivityPrice](SlopeAdditivityPrice.lean) → [Curve/RegularSections](../Curve/RegularSections.lean) |
 | FiniteCovers | 3 | [Smoothing/SupermodularMaxima](SupermodularMaxima.lean) → [Marginals/RankDegreeBound](../../../FiniteCovers/Diffusion/Marginals/RankDegreeBound.lean) |
 | SteinbergRankThree | 3 | [Smoothing/SupermodularMaxima](SupermodularMaxima.lean) → [Sheaves/OptimalSubsheaf](../../../SteinbergRankThree/LineBundles/Isogeny/Sheaves/OptimalSubsheaf.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

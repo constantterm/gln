@@ -16,17 +16,50 @@ One exit from this directory is [RootProduct](RootProduct.lean), imported by [Co
 
 [TorusIntegral/RootProduct](RootProduct.lean) → [Unfolding/TorusIntegral](../../ConverseTheoremPreliminaries/Unfolding/TorusIntegral.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [RootProduct.lean](RootProduct.lean#L34) at line 34
+## Statement of `T_mul`
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.AllIdeleLogNormProperties → AdelicAnalysis.St_z1 → St_tor0 := by
-~~~
+In this directory, [TorusIntegral.RootCoordinates](RootCoordinates.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RootCoordinates.lean](RootCoordinates.lean#L70) at line 70
+- $( s \thinspace t : \mathsf{Fin} \thinspace n \to H )$
 
-~~~lean
-theorem core [TopologicalSpace H] [IsTopologicalGroup H] [LocallyCompactSpace H] [SecondCountableTopology H]
-~~~
+- $( m : \mathbb{N} )$
+
+The conclusion is
+
+$$
+T \thinspace ( s \cdot t ) \thinspace m = T \thinspace s \thinspace m \cdot T \thinspace t \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem T_mul
+    (s t : Fin n → H)
+    (m : ℕ) :
+    T (s * t) m = T s m * T t m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["RootCoordinates"]
+    m2["RootProduct"]
+    m3["TorusUnits"]
+    m4["AlmostEverywhereNonzero"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ReductionTheory.Part01](../../../ReductionTheory/Part01.lean) · [TorusIntegral.RootCoordinates](RootCoordinates.lean) · [TorusIntegral.RootProduct](RootProduct.lean) · [Factorization.TorusUnits](../../MirabolicExpansion/Factorization/TorusUnits.lean) · [InvariantMeasure.AlmostEverywhereNonzero](../../ArchimedeanParameters/InvariantMeasure/AlmostEverywhereNonzero.lean)
 
 ## Files here
 
@@ -67,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HarishChandraFunction | 1 | [TorusIntegral/RootCoordinates](RootCoordinates.lean) → [HarishChandraFunction/LastRowIntegral](../../HarishChandraFunction/LastRowIntegral.lean) |
 | InducedSystems | 1 | [TorusIntegral/Main](Main.lean) → [InducedSystems/Main](../../../InducedSystems/Main.lean) |
 | MatrixZetaIntegrals | 1 | [TorusIntegral/BoxBound](BoxBound.lean) → [Convergence/AdelicDecayIntegral](../../MatrixZetaIntegrals/Convergence/AdelicDecayIntegral.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

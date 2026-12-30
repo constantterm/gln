@@ -16,17 +16,69 @@ One exit from this directory is [ConjugationWeight](ConjugationWeight.lean), imp
 
 [StabilizerIndex/ConjugationWeight](ConjugationWeight.lean) → [StabilizerIndex/ConjugationWeight](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TowerOfLevels/StabilizerIndex/ConjugationWeight.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConjugationWeight.lean](ConjugationWeight.lean#L10) at line 10
+## Statement of `card_le_relIndex_of_injective`
 
-~~~lean
-theorem conj_mem_weight (X : Ctx p) {V : Subgroup X.F} (hV : IsOpen (V : Set X.F)) (s : X.F)
-~~~
+In this directory, [StabilizerIndex.IndependentFunctions](IndependentFunctions.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FormBound.lean](FormBound.lean#L44) at line 44
+- $\lbrace G : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem norm_apply_form_le_div_relIndex₃ (hI : In p) (M : L0.Mod X) : ∃ c : ℝ, M.IsFull → ∀ (k : ℕ) (M' : L0.Mod X), M'.IsFull →
-~~~
+- $[ \mathsf{Group} \thinspace G ]$
+
+- $( V \thinspace S : \mathsf{Subgroup} \thinspace G )$
+
+- $( \mathsf{h0} : V . \mathsf{relIndex} \thinspace S \ne 0 )$
+
+- $\lbrace \iota : \mathsf{Type} \rbrace$
+
+- $[ \mathsf{Fintype} \thinspace \iota ]$
+
+- $( g : \iota \to G )$
+
+- $( \mathsf{hg} : \forall m , g \thinspace m \in S )$
+
+- $( \mathsf{hi} : \forall m \thinspace m^{\prime} , ( g \thinspace m )^{-1} \cdot g \thinspace m^{\prime} \in V \to m = m^{\prime} )$
+
+The conclusion is
+
+$$
+\mathsf{Fintype} . \mathsf{card} \thinspace \iota \le V . \mathsf{relIndex} \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem card_le_relIndex_of_injective
+    {G : Type}
+    [Group G]
+    (V S : Subgroup G)
+    (h0 : V.relIndex S ≠ 0)
+    {ι : Type}
+    [Fintype ι]
+    (g : ι → G)
+    (hg : ∀ m, g m ∈ S)
+    (hi : ∀ m m', (g m)⁻¹ * g m' ∈ V → m = m') :
+    Fintype.card ι ≤ V.relIndex S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Saturation"]
+    m1["IndependentFunctions"]
+    m2["Statement"]
+    m3["WeightOneDivisibility"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[WeightDecompositionBounds.Saturation](../../DeterminantFactorization/WeightDecompositionBounds/Saturation.lean) · [StabilizerIndex.IndependentFunctions](IndependentFunctions.lean) · [TowerOfLevels.Statement](../Statement.lean) · [StabilizerIndex.WeightOneDivisibility](WeightOneDivisibility.lean)
 
 ## Files here
 
@@ -62,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 6 | [StabilizerIndex/ConjugationWeight](ConjugationWeight.lean) → [StabilizerIndex/ConjugationWeight](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TowerOfLevels/StabilizerIndex/ConjugationWeight.lean) |
 | Results.lean | 1 | [StabilizerIndex/Main](Main.lean) → [TowerOfLevels/Results](../Results.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [FontaineMazur/Ga
 
 [Heights/Main](Main.lean) → [Gaussian/Main](../Gaussian/Main.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L16) at line 16
+## Statement of `exists_of_ofLog_ne_zero`
 
-~~~lean
-theorem sharpHeights {I : 𝓞 F} (sq : (I : F) ^ 2 = -1) : Gaussian.SharpHeights X := by
-~~~
+In this directory, [Heights.LogFrequency](LogFrequency.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DigitPointLaws.lean](DigitPointLaws.lean#L252) at line 252
+- $( h : \mathsf{ofLog} \thinspace D \thinspace \mu \ne 0 )$
 
-~~~lean
-theorem full_of_isBalanced {n : κ → ℕ} (fits : ∀ k, Fits (n k) (α k))
-~~~
+The conclusion is
+
+$$
+\exists u , \mu = \mathsf{exp} \thinspace u \land D \thinspace u \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_of_ofLog_ne_zero
+    (h : ofLog D μ ≠ 0) :
+    ∃ u, μ = exp u ∧ D u ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Divisor"]
+    m1["LogFrequency"]
+    m2["Defs"]
+    m3["ContactSum"]
+    m4["GapFunction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Heights.Divisor](Divisor.lean) · [Heights.LogFrequency](LogFrequency.lean) · [WeilPairing.Defs](../WeilPairing/Defs.lean) · [WeilFormBound.ContactSum](WeilFormBound/ContactSum.lean) · [Heights.GapFunction](GapFunction.lean)
 
 ## Subdirectories
 
@@ -100,5 +130,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Gaussian | 1 | [Heights/Main](Main.lean) → [Gaussian/Main](../Gaussian/Main.lean) |
 | JetTransfer | 1 | [Heights/DigitPointLaws](DigitPointLaws.lean) → [Line/MovingFiltration](../JetTransfer/Line/MovingFiltration.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

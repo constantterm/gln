@@ -16,17 +16,47 @@ One exit from this directory is [Forms/Statement](Forms/Statement.lean), importe
 
 [Forms/Statement](Forms/Statement.lean) → [Results/Definitions](../../Results/Definitions.lean) → [Results/All](../../Results/All.lean)
 
-From [Forms/Statement.lean](Forms/Statement.lean#L43) at line 43
+## Statement of `sign_eq_one`
 
-~~~lean
-structure Form (X : Level p g k (galoisGroup K)) where
-~~~
+In this subtree, [Example.Burau](Example/Burau.lean#L168) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Exact/Forms/Statement.lean](Exact/Forms/Statement.lean#L8) at line 8
+- $\lbrace x \rbrace$
 
-~~~lean
-def FormTower.IsAsymmetric {K : Type} [Field K] [NumberField K] {p g : ℕ} [Fact p.Prime]
-~~~
+The conclusion is
+
+$$
+( \mathsf{colouring} \thinspace p \thinspace x ) . \mathsf{sign} = 1 \leftrightarrow x \in N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sign_eq_one
+    {x} :
+    (colouring p x).sign = 1 ↔ x ∈ N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LineSteps"]
+    m1["Burau"]
+    m2["Birman"]
+    m3["Conclusion"]
+    m4["TripleCover"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Example.LineSteps](Example/LineSteps.lean) · [Example.Burau](Example/Burau.lean) · [LGroup.Birman](../TeichmullerForms/LGroup/Birman.lean) · [Example.Conclusion](Example/Conclusion.lean) · [AsymmetricCurves.TripleCover](Exact/AsymmetricCurves/TripleCover.lean)
 
 ## Subdirectories
 
@@ -82,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ProPReciprocityLaw | 14 | [Forms/Conclusion](Exact/Forms/Conclusion.lean) → [Eigenforms/AsymmetricTowersAreCurves](../ProPReciprocityLaw/Eigenforms/AsymmetricTowersAreCurves.lean) |
 | Results | 13 | [AsymmetricCurves/Existence](Exact/AsymmetricCurves/Existence.lean) → [Results/Main](../../Results/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [Basic](Basic.lean), imported by [Statements/Fam
 
 [AutomorphicHypotheses/Basic](Basic.lean) → [Families/GoodPoints](../Families/GoodPoints.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L16) at line 16
+## Statement of `mem_gal`
 
-~~~lean
-def IsAlmostSphericalCuspForm (φ : RamanujanSelberg.G K n → ℂ) : Prop := RamanujanSelberg.IsCuspForm φ ∧ ArtinGalois.Aut.Sph φ
-~~~
+In a related module on the import path, [ToralBaseChange.ComplexParameters](../../AutomorphicForms/ToralBaseChange/ComplexParameters.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RankOneClassFieldTheory.lean](RankOneClassFieldTheory.lean#L15) at line 15
+- $\lbrace A : \mathsf{Fld} \rbrace$
 
-~~~lean
-def HeckeCharOfDeRhamCharacter : Prop := ∀ (B : Base) (K : Fld) [NumberField K] [IsCMField K],
-~~~
+- $\lbrace g : \mathsf{AbsGaloisRat} \rbrace$
+
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace A \leftrightarrow \forall x \in A , g \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_gal
+    {A : Fld}
+    {g : AbsGaloisRat} :
+    g ∈ Gal A ↔ ∀ x ∈ A, g x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["ComplexParameters"]
+    m2["Loci"]
+    m3["RankOneClassFieldTheory"]
+    m4["Multiplicity<br/>OneBaseChange"]
+    m5["GoodPoints"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[AutomorphicHypotheses.Basic](Basic.lean) · [ToralBaseChange.ComplexParameters](../../AutomorphicForms/ToralBaseChange/ComplexParameters.lean) · [HidaFamilies.Loci](../HidaFamilies/Loci.lean) · [AutomorphicHypotheses.RankOneClassFieldTheory](RankOneClassFieldTheory.lean) · [AutomorphicHypotheses.MultiplicityOneBaseChange](MultiplicityOneBaseChange.lean) · [Families.GoodPoints](../Families/GoodPoints.lean)
 
 ## Files here
 
@@ -61,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 4 | [AutomorphicHypotheses/Basic](Basic.lean) → [Families/GoodPoints](../Families/GoodPoints.lean) |
 | Assembly | 1 | [AutomorphicHypotheses/MultiplicityOneBaseChange](MultiplicityOneBaseChange.lean) → [HidaFamilies/HypothesisFreeStatement](../../Assembly/HidaFamilies/HypothesisFreeStatement.lean) |
 | CochainModel | 1 | [AutomorphicHypotheses/Basic](Basic.lean) → [CochainModel/SatakeUniqueness](../CochainModel/SatakeUniqueness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

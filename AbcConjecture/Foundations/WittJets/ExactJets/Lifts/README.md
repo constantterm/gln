@@ -16,11 +16,62 @@ One exit from this directory is [LevelFiltration](LevelFiltration.lean), importe
 
 [Lifts/LevelFiltration](LevelFiltration.lean) → [JetGap/Part02](../../../../../AbelianVarieties/PadicPeriodBound/JetGap/Part02.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LevelFiltration.lean](LevelFiltration.lean#L15) at line 15
+## Statement of `exists_window`
 
-~~~lean
-theorem exists_window [W.IsDense] {D : Digits W} {η l : ℝ} (h : JetTheory.Par p η l) (T : Levels D η l) (n : ℕ) :
-~~~
+In this directory, [Lifts.LevelFiltration](LevelFiltration.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $[ W . \mathsf{IsDense} ]$
+
+- $\lbrace D : \mathsf{Digits} \thinspace W \rbrace$
+
+- $\lbrace \eta \thinspace l : \mathbb{R} \rbrace$
+
+- $( h : \mathsf{JetTheory} . \mathsf{Par} \thinspace p \thinspace \eta \thinspace l )$
+
+- $( T : \mathsf{Levels} \thinspace D \thinspace \eta \thinspace l )$
+
+- $( n : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\exists T^{\prime} : \mathsf{Window} \thinspace D \thinspace n \thinspace \eta \thinspace l , \forall j , T^{\prime} . G \thinspace j = ( T . G \thinspace j ) . \mathsf{up} \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_window
+    [W.IsDense]
+    {D : Digits W}
+    {η l : ℝ}
+    (h : JetTheory.Par p η l)
+    (T : Levels D η l)
+    (n : ℕ) :
+    ∃ T' : Window D n η l, ∀ j, T'.G j = (T.G j).up n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WindowJets"]
+    m1["LevelFiltration"]
+    m2["WindowStep.Lifts"]
+    m3["Part02"]
+    m4["ExactJets.Lifts"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[JetTheory.WindowJets](../../../JetTheory/WindowJets.lean) · [Lifts.LevelFiltration](LevelFiltration.lean) · [WindowStep.Lifts](../../../JetTheory/WindowStep/Lifts.lean) · [JetGap.Part02](../../../../../AbelianVarieties/PadicPeriodBound/JetGap/Part02.lean) · [ExactJets.Lifts](../Lifts.lean)
 
 ## Files here
 
@@ -46,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AbelianVarieties | 1 | [Lifts/LevelFiltration](LevelFiltration.lean) → [JetGap/Part02](../../../../../AbelianVarieties/PadicPeriodBound/JetGap/Part02.lean) |
 | Lifts.lean | 1 | [Lifts/LevelFiltration](LevelFiltration.lean) → [ExactJets/Lifts](../Lifts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

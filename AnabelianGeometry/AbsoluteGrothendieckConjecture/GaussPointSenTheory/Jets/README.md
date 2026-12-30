@@ -16,17 +16,51 @@ One exit from this directory is [TaylorCoefficients](TaylorCoefficients.lean), i
 
 [Jets/TaylorCoefficients](TaylorCoefficients.lean) → [TorsionCoset/TaylorSeries](../../SenTheoryFullRank/CleanQuotient/TorsionCoset/TaylorSeries.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TaylorCoefficients.lean](TaylorCoefficients.lean#L176) at line 176
+## Statement of `a_box_zero`
 
-~~~lean
-theorem a_jet_poly (hr0 : 0 < r) (hr1 : r < 1) (hz : ∀ i, ‖z i‖ ≤ r) {R k : ℕ}
-~~~
+In this directory, [Jets.TorsionPointJets](TorsionPointJets.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TorsionPointJets.lean](TorsionPointJets.lean#L184) at line 184
+- $\lbrace g : \mathbb{N} \rbrace$
 
-~~~lean
-theorem a_jet_lin {h R k : ℕ} {r : ℝ} (hr0 : 0 < r) {z : Fin h → ℂ_[p]}
-~~~
+Here $\mathbf{N1}$ denotes `multiIndicesDegreeLe`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace g \thinspace 0 = \lbrace 0 \rbrace
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem a_box_zero
+    {g : ℕ} :
+    multiIndicesDegreeLe g 0 = {0}
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TaylorCoefficientAction"]
+    m1["TorsionPointJets"]
+    m2["LogarithmicCoordinates"]
+    m3["OperatorOnJets"]
+    m4["SubstitutionBaseChange"]
+    m5["ActionCommutes"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Jets.TaylorCoefficientAction](TaylorCoefficientAction.lean) · [Jets.TorsionPointJets](TorsionPointJets.lean) · [SenOperator.LogarithmicCoordinates](../SenOperator/LogarithmicCoordinates.lean) · [Jets.OperatorOnJets](OperatorOnJets.lean) · [Jets.SubstitutionBaseChange](../../OpenGroupSplitting/SenOperator/Jets/SubstitutionBaseChange.lean) · [TorsionCoset.ActionCommutes](../../SenTheoryFullRank/CleanQuotient/TorsionCoset/ActionCommutes.lean)
 
 ## Files here
 
@@ -73,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelRelationChowForm | 1 | [Jets/TaylorCoefficients](TaylorCoefficients.lean) → [FormalCoordinates/Holomorphy](../../AbelRelationChowForm/FormalCoordinates/Holomorphy.lean) |
 | TorsionTranslateInvariance | 1 | [Jets/TaylorCoefficients](TaylorCoefficients.lean) → [TorsionTranslation/PolydiscTranslation](../../TorsionTranslateInvariance/TorsionTranslation/PolydiscTranslation.lean) |
 | TransportRankOne | 1 | [Jets/Eigenvectors](Eigenvectors.lean) → [TorsionPointFibre/WeightVectors](../../TransportRankOne/TorsionPointFibre/WeightVectors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

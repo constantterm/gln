@@ -16,17 +16,47 @@ One exit from this directory is [IndependentCopies](IndependentCopies.lean), imp
 
 [Rings/IndependentCopies](IndependentCopies.lean) → [GaloisCovers/InfiniteProducts](../GlobalCurve/GaloisCovers/InfiniteProducts.lean) → [Pascal/Field](../../Varieties/Pascal/Field.lean) → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [IndependentCopies.lean](IndependentCopies.lean#L115) at line 115
+## Statement of `fresh_inj`
 
-~~~lean
-theorem NHom.apart_iff {φ : A →ᵣ B} (i : Injective φ) : φ a ⫫ z ↔ a ⫫ z := by simp only [Apart, NHom.lies_iff i]
-~~~
+In this directory, [Rings.TensorPowers](TensorPowers.lean#L117) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PowerSeries/Main.lean](PowerSeries/Main.lean#L179) at line 179
+- $\lbrace x \thinspace y : \alpha \rbrace$
 
-~~~lean
-@[simp] theorem series_inVar (i : σ) : ρ.series (inVar i p) = inVar i (ρ.series p) := series_rename _ _
-~~~
+The conclusion is
+
+$$
+\mathsf{fresh} \thinspace f \thinspace n \thinspace x = \mathsf{fresh} \thinspace f \thinspace n \thinspace y \leftrightarrow x = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fresh_inj
+    {x y : α} :
+    fresh f n x = fresh f n y ↔ x = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IndependentCopies"]
+    m1["TensorPowers"]
+    m2["Main"]
+    m3["GeneratedField"]
+    m4["OddSubmodule"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Rings.IndependentCopies](IndependentCopies.lean) · [Rings.TensorPowers](TensorPowers.lean) · [Rings.Main](Main.lean) · [Subfield.GeneratedField](../Specialisation/Subfield/GeneratedField.lean) · [Functor.OddSubmodule](../../FormsAsCovers/MainTheorem/PiecesTheorem/Lift/Functor/OddSubmodule.lean)
 
 ## Subdirectories
 
@@ -69,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllRanks | 9 | [Action/CommutingActions](Action/CommutingActions.lean) → [Variety/SystemProducts](../../AllRanks/Variety/SystemProducts.lean) |
 | Zeros | 8 | [Action/Defs](Action/Defs.lean) → [Zeros/Defs](../Zeros/Defs.lean) |
 | Specialisation | 5 | [Rings/Main](Main.lean) → [Place/Compactness](../Specialisation/Place/Compactness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

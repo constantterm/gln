@@ -16,17 +16,47 @@ One exit from this directory is [Defs](Defs.lean), imported by [BaseField/Existe
 
 [RayClass/Defs](Defs.lean) → [Existence/NumberFieldCodesDefs](../Existence/NumberFieldCodesDefs.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L14) at line 14
+## Statement of `surjective`
 
-~~~lean
-structure IdeleCode (div : Place F → L.Div) (N : ℕ) where
-~~~
+In this directory, [RayClass.ArtinMap](ArtinMap.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LargerCovers.lean](LargerCovers.lean#L123) at line 123
+- $( w )$
 
-~~~lean
-theorem le_of_most {T : Subgroup Z} (o : IsOpen (T : Set Z)) (h : ∀ᶠ x in most Θ.primes, ∀ 𝔭 : DegOne F, Selects Θ.primes div x.1 x.2 𝔭 →
-~~~
+The conclusion is
+
+$$
+\exists u , Y . \mathsf{pos} \thinspace w = Z . \mathsf{pos} \thinspace u \land \forall y , N . \mathsf{act} \thinspace u \thinspace ( A \thinspace y ) = A \thinspace ( y \cdot w )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem surjective
+    (w) :
+    ∃ u, Y.pos w = Z.pos u ∧ ∀ y, N.act u (A y) = A (y * w)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Codes"]
+    m1["ArtinMap"]
+    m2["ArtinThetaCodes"]
+    m3["Existence"]
+    m4["Extension"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[RayClass.Codes](Codes.lean) · [RayClass.ArtinMap](ArtinMap.lean) · [Square.ArtinThetaCodes](../../../MaassForms/TwoLegs/Square/ArtinThetaCodes.lean) · [RayClass.Existence](Existence.lean) · [RayClass.Extension](Extension.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Codes.lean | 2 | [RayClass/Codes](Codes.lean) → [BaseField/Codes](../Codes.lean) |
 | Covers | 2 | [RayClass/LargerCovers](LargerCovers.lean) → [Covers/CoverOfIntegers](../Covers/CoverOfIntegers.lean) |
 | Existence | 1 | [RayClass/Defs](Defs.lean) → [Existence/NumberFieldCodesDefs](../Existence/NumberFieldCodesDefs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

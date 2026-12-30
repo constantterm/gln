@@ -16,17 +16,49 @@ One exit from this directory is [KuriharaNumbers](KuriharaNumbers.lean), importe
 
 [FittingIdeals/KuriharaNumbers](KuriharaNumbers.lean) → [FixedPrimes/KolyvaginKuriharaRelation](../../FixedPrimes/KolyvaginKuriharaRelation.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [KuriharaNumbers.lean](KuriharaNumbers.lean#L89) at line 89
+## Statement of `Through.toLead_H`
 
-~~~lean
-theorem Through.shrink {κ : Type} [Fintype κ] [DecidableEq κ] (e : κ ↪ ι) (h : θ.IsKurihara₂ x Q d) {d'} (h' : θ.IsKurihara₂ x (Q ∘ e) d')
-~~~
+In this directory, [FittingIdeals.KuriharaNumbers](KuriharaNumbers.lean#L73) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LeadingForm.lean](LeadingForm.lean#L146) at line 146
+- $( i )$
 
-~~~lean
-theorem Divides.mem_forms [Nonempty ν] {Θ : R} (h : Divides A W (S ∪ primes K Q) (half K ν) Θ) (hW : W.IsRep A (S ∪ primes K Q))
-~~~
+The conclusion is
+
+$$
+\theta . \mathsf{toLead} . H \thinspace ( Q \thinspace i ) . w = \theta . H \thinspace ( Q \thinspace i ) . w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Through.toLead_H
+    (i) :
+    θ.toLead.H (Q i).w = θ.H (Q i).w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["KuriharaNumbers"]
+    m2["KuriharaFormsDefs"]
+    m3["AuxiliaryPrimes"]
+    m4["Kolyvagin<br/>KuriharaRelation"]
+    m5["WideLevel"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FixedPrimes.Basic](../../FixedPrimes/Basic.lean) · [FittingIdeals.KuriharaNumbers](KuriharaNumbers.lean) · [Systems.KuriharaFormsDefs](../Systems/KuriharaFormsDefs.lean) · [WideTori.AuxiliaryPrimes](../WideTori/AuxiliaryPrimes.lean) · [FixedPrimes.KolyvaginKuriharaRelation](../../FixedPrimes/KolyvaginKuriharaRelation.lean) · [PluckerCone.WideLevel](../PluckerCone/WideLevel.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SelmerLift | 2 | [FittingIdeals/ProductModules](ProductModules.lean) → [SelmerLift/Comparison](../SelmerLift/Comparison.lean) |
 | Crystalline | 1 | [FittingIdeals/KuriharaNumbers](KuriharaNumbers.lean) → [Kurihara/GenericPoint](../../Crystalline/Kurihara/GenericPoint.lean) |
 | Deformation | 1 | [FittingIdeals/LeadingForm](LeadingForm.lean) → [Deformation/LeadingForm](../Deformation/LeadingForm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

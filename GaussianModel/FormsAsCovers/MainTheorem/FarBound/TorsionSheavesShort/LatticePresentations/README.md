@@ -16,17 +16,58 @@ One exit from this directory is [RegularLatticeQuotient](RegularLatticeQuotient.
 
 [LatticePresentations/RegularLatticeQuotient](RegularLatticeQuotient.lean) → [TorsionSheavesShort/AveragingHypotheses](../AveragingHypotheses.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [RegularLatticeQuotient.lean](RegularLatticeQuotient.lean#L279) at line 279
+## Statement of `Native.Lattice.hasRows`
 
-~~~lean
-theorem exists_fine_covered [Nonempty P] (N : ℕ) (late : 1 ≤ t) : ∃ C > (0 : ℝ≥0), ∀ᶠ K : ℝ in atTop, ∀ {ω}, Tendsto ω (𝓝[>] 0) (𝓝 0) → ∀ m : ℝ≥0, ∃ ω' : ℝ → ℝ,
-~~~
+In this directory, [LatticePresentations.RegularLatticeQuotient](RegularLatticeQuotient.lean#L131) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LatticeTestExistence.lean](LatticeTestExistence.lean#L108) at line 108
+- $\lbrace A : \mathsf{Native} \thinspace X \rbrace$
 
-~~~lean
-theorem exists_has_sub (b : ℕ) : ∃ (N : ℕ) (C : ℝ≥0), ∀ {l : Stage r} {T : Test l.𝔸} {V : Type} [AddCommGroup V] [Module l.c.R V] {ρ : l.B →+* Module.End l.c.R V} {Γ Z : Sub l.𝒜 ρ}
-~~~
+- $\lbrace Z : \mathsf{Deg} \thinspace H \to A . \mathsf{Sub} \rbrace$
+
+- $( k : A . \mathsf{Lattice} \thinspace Z )$
+
+- $( C )$
+
+The conclusion is
+
+$$
+\mathsf{Rate} . \mathsf{Fast} . \mathsf{HasRows} \thinspace ( k . \mathsf{toSub} . \mathsf{mod} \thinspace C )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Native.Lattice.hasRows
+    {A : Native X}
+    {Z : Deg H → A.Sub}
+    (k : A.Lattice Z)
+    (C) :
+    Rate.Fast.HasRows (k.toSub.mod C)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LatticeTestExistence"]
+    m1["RegularLatticeQuotient"]
+    m2["FineSheafDeepModule"]
+    m3["LatticeCover"]
+    m4["AveragingHypotheses"]
+    m5["FreeCoverStability"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LatticePresentations.LatticeTestExistence](LatticeTestExistence.lean) · [LatticePresentations.RegularLatticeQuotient](RegularLatticeQuotient.lean) · [Covers.FineSheafDeepModule](../../../Robustness/Covers/FineSheafDeepModule.lean) · [Sheaves.LatticeCover](../../../Diagonal/Sheaves/LatticeCover.lean) · [TorsionSheavesShort.AveragingHypotheses](../AveragingHypotheses.lean) · [MultipleCovers.FreeCoverStability](../../LongSheaves/MultipleCovers/FreeCoverStability.lean)
 
 ## Files here
 
@@ -54,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AveragingHypotheses.lean | 1 | [LatticePresentations/RegularLatticeQuotient](RegularLatticeQuotient.lean) → [TorsionSheavesShort/AveragingHypotheses](../AveragingHypotheses.lean) |
 | LongSheaves | 1 | [LatticePresentations/RegularLatticeQuotient](RegularLatticeQuotient.lean) → [MultipleCovers/FreeCoverStability](../../LongSheaves/MultipleCovers/FreeCoverStability.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

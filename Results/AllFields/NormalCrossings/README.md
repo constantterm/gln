@@ -16,17 +16,56 @@ One exit from this directory is [Resolution](Resolution.lean), imported by [AllF
 
 [NormalCrossings/Resolution](Resolution.lean) → [DeRham/Kisin](../DeRham/Kisin.lean) → [OpenVarieties/Main](../OpenVarieties/Main.lean) → [Results/Main](../../Main.lean) → [Results/All](../../All.lean)
 
-From [Resolution.lean](Resolution.lean#L53) at line 53
+## Statement of `incl_apply`
 
-~~~lean
-theorem crossing : SchemeModifications.St_chart → St_Crossing := by
-~~~
+In this directory, [NormalCrossings.Strata](Strata.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L11) at line 11
+- $\lbrace Y : \mathsf{Scheme} . \lbrace 0 \rbrace \rbrace$
 
-~~~lean
-def IsSimpleNormalCrossings (d : ℕ) {Y S : Scheme.{0}} (g : Y ⟶ S) {n : ℕ} (D : Fin n → Y.IdealSheafData) : Prop :=
-~~~
+- $\lbrace I \thinspace J : Y . \mathsf{IdealSheafData} \rbrace$
+
+- $( h : I \le J )$
+
+- $( x : J . \mathsf{subscheme} )$
+
+The conclusion is
+
+$$
+I . \mathsf{subscheme} \iota \thinspace ( \mathsf{inclusion} \thinspace h \thinspace x ) = J . \mathsf{subscheme} \iota \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem incl_apply
+    {Y : Scheme.{0}}
+    {I J : Y.IdealSheafData}
+    (h : I ≤ J)
+    (x : J.subscheme) :
+    I.subschemeι (inclusion h x) = J.subschemeι x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Strata"]
+    m2["Assembly"]
+    m3["CohomologyOfPairs"]
+    m4["Kisin"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[NormalCrossings.Statement](Statement.lean) · [NormalCrossings.Strata](Strata.lean) · [WeightFiltration.Assembly](../WeightFiltration/Assembly.lean) · [DeRham.CohomologyOfPairs](../DeRham/CohomologyOfPairs.lean) · [DeRham.Kisin](../DeRham/Kisin.lean)
 
 ## Files here
 
@@ -63,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | WeightFiltration | 5 | [NormalCrossings/Configurations](Configurations.lean) → [WeightFiltration/Assembly](../WeightFiltration/Assembly.lean) |
 | DeRham | 2 | [NormalCrossings/Resolution](Resolution.lean) → [DeRham/Kisin](../DeRham/Kisin.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

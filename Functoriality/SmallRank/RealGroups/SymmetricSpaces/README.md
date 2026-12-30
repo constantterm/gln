@@ -16,17 +16,45 @@ One exit from this directory is [CayleyTransform](CayleyTransform.lean), importe
 
 [SymmetricSpaces/CayleyTransform](CayleyTransform.lean) → [UnitaryCohomology/CompactInvariance](../UnitaryCohomology/CompactInvariance.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CayleyTransform.lean](CayleyTransform.lean#L909) at line 909
+## Statement of `signBool_eq_iff`
 
-~~~lean
-theorem comm_poly {k B : M n} (hs : k.charpoly.Separable) (hB : B * k = k * B) : ∃ p : ℂ[X], aeval k p = B := by
-~~~
+In this directory, [SymmetricSpaces.UnitaryCasimir](UnitaryCasimir.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Products.lean](Products.lean#L1130) at line 1130
+- $( a \thinspace b : \mathsf{Fin} \thinspace N )$
 
-~~~lean
-theorem Sym.CoefficientSystem.pi_Co_ne_bot_of (𝒞 : Set (Submodule ℂ (Finset (Σₗ i, ι i) × (∀ i, δ i) → π.E)))
-~~~
+The conclusion is
+
+$$
+\mathsf{sb} \thinspace \mathsf{sg} \thinspace a = \mathsf{sb} \thinspace \mathsf{sg} \thinspace b \leftrightarrow \mathsf{sg} \thinspace a = \mathsf{sg} \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem signBool_eq_iff
+    (a b : Fin N) :
+    sb sg a = sb sg b ↔ sg a = sg b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnitaryCartanBases"]
+    m1["UnitaryCasimir"]
+    m2["Statement"]
+    m3["ProductAtInfinity"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SymmetricSpaces.UnitaryCartanBases](UnitaryCartanBases.lean) · [SymmetricSpaces.UnitaryCasimir](UnitaryCasimir.lean) · [UnitaryCohomology.Statement](../../LieTheory/UnitaryCohomology/Statement.lean) · [UnitaryLatticeDatum.ProductAtInfinity](../../TraceFormula/UnitaryLatticeDatum/ProductAtInfinity.lean)
 
 ## Files here
 
@@ -68,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinConjecture | 6 | [SymmetricSpaces/GroupActions](GroupActions.lean) → [WellRoundedCells/HeightsAndCountability](../../../../ArtinConjecture/GaloisFields/Heights/WellRoundedCells/HeightsAndCountability.lean) |
 | UnitaryCohomology | 3 | [SymmetricSpaces/CayleyTransform](CayleyTransform.lean) → [UnitaryCohomology/CompactInvariance](../UnitaryCohomology/CompactInvariance.lean) |
 | ChainMapKernels | 2 | [SymmetricSpaces/HermitianBases](HermitianBases.lean) → [ChainMapKernels/FrobeniusNorm](../ChainMapKernels/FrobeniusNorm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

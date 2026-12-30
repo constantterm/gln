@@ -16,17 +16,50 @@ One exit from this directory is [PrimaryTorsionStatement](PrimaryTorsionStatemen
 
 [JacobianHomomorphisms/PrimaryTorsionStatement](PrimaryTorsionStatement.lean) → [CurveModels/Part11](../../Assembly/CurveModels/Part11.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PrimaryTorsionStatement.lean](PrimaryTorsionStatement.lean#L21) at line 21
+## Statement of `val_fun`
 
-~~~lean
-theorem int_of_sum {w : ℕ} (r : Fin w → ℤ_[p]) (v : Fin w → ℚ_[p]) (hv : ∀ i, ‖v i‖ ≤ 1) :
-~~~
+In this directory, [JacobianHomomorphisms.TwistedConstants](TwistedConstants.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PrimaryTorsion.lean](PrimaryTorsion.lean#L163) at line 163
+- $( V : \mathsf{HPlace} \thinspace \kappa \thinspace L )$
 
-~~~lean
-theorem EQ_of (hKE : H.GenericPointStatement₄) (hE2 : E2) (hE3 : E3) (hTB : PadicSections.G.ArtinSchreierPicard.PicardTorsionBasisExists) (hCnt : PadicSections.V.PicTorsionCardCharZeroOrAlgOverFinite)
-~~~
+- $( f : L )$
+
+The conclusion is
+
+$$
+\forall \mathsf{c1} \thinspace \mathsf{c2} : \kappa , \mathsf{Val} \thinspace V \thinspace f \thinspace \mathsf{c1} \to \mathsf{Val} \thinspace V \thinspace f \thinspace \mathsf{c2} \to \mathsf{c1} = \mathsf{c2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem val_fun
+    (V : HPlace κ L)
+    (f : L) :
+    ∀ c1 c2 : κ, Val V f c1 → Val V f c2 → c1 = c2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FinitelyManyConstants"]
+    m1["TwistedConstants"]
+    m2["AutomorphismOnPoints"]
+    m3["GenericPoint"]
+    m4["FiniteFieldReduction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[JacobianHomomorphisms.FinitelyManyConstants](FinitelyManyConstants.lean) · [JacobianHomomorphisms.TwistedConstants](TwistedConstants.lean) · [JacobianHomomorphisms.AutomorphismOnPoints](AutomorphismOnPoints.lean) · [CurveModels.GenericPoint](../../Statements/CurveModels/GenericPoint.lean) · [JacobianHomomorphisms.FiniteFieldReduction](FiniteFieldReduction.lean)
 
 ## Files here
 
@@ -70,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DualSystems | 1 | [JacobianHomomorphisms/PrimaryTorsionStatement](PrimaryTorsionStatement.lean) → [DualSystems/RankBound](../DualSystems/RankBound.lean) |
 | ProPGrothendieckConjecture | 1 | [JacobianHomomorphisms/PrimaryTorsion](PrimaryTorsion.lean) → [SectionThree/Part04](../../../ProPGrothendieckConjecture/LemmasOne/SectionThree/Part04.lean) |
 | QuaternionEndomorphisms | 1 | [JacobianHomomorphisms/FrobeniusFixedField](FrobeniusFixedField.lean) → [QuaternionEndomorphisms/MatrixUnit](../QuaternionEndomorphisms/MatrixUnit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

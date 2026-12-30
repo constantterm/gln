@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [Results/Main](..
 
 [WeightOneSystems/Main](Main.lean) → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L16) at line 16
+## Statement of `unr_sup`
 
-~~~lean
-theorem result : MainClauses.ArithmeticGeometry.Words ∧ Result ∧ (Faltings → EveryPlace ∧ (TheoremB 2 → ∀ (k : CharactersWithLocalConditions.Fld) [NumberField k], FontaineMazurWeightsZeroOne k)) :=
-~~~
+In this directory, [WeightOneSystems.WeilDeligneParameters](WeilDeligneParameters.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeilDeligneParameters.lean](WeilDeligneParameters.lean#L86) at line 86
+- $( \varphi : \mathbf{N1} . \mathsf{Par} \thinspace x )$
 
-~~~lean
-theorem l_local : LLocal where
-~~~
+Here $\mathbf{N1}$ denotes `WeilDeligneTheory`, $\mathbf{N2}$ denotes `IsUnramifiedIrreducible`.
+
+The conclusion is
+
+$$
+\mathsf{Unr} \thinspace ( \mathsf{sup} \thinspace \varphi ) \leftrightarrow \forall a \in \varphi , \mathbf{N1} . \mathbf{N2} \thinspace a . 1 . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unr_sup
+    (φ : WeilDeligneTheory.Par x) :
+    Unr (sup φ) ↔ ∀ a ∈ φ, WeilDeligneTheory.IsUnramifiedIrreducible a.1.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalStatements"]
+    m1["WeilDeligneParameters"]
+    m2["MainTheorems"]
+    m3["SemisimpleMatrices"]
+    m4["Main"]
+    m5["InertiaAndWeights"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[WeightOneSystems.LocalStatements](LocalStatements.lean) · [WeightOneSystems.WeilDeligneParameters](WeilDeligneParameters.lean) · [LocalLanglands.MainTheorems](../../../../../Functoriality/SmallRank/PadicGroups/LocalLanglands/MainTheorems.lean) · [FrobeniusSemisimplicity.SemisimpleMatrices](../../../../../Reciprocity/AllWeights/GaloisRepresentations/FrobeniusSemisimplicity/SemisimpleMatrices.lean) · [WeightOneSystems.Main](Main.lean) · [AbelianVarieties.InertiaAndWeights](../../../../../Results/AllFields/AbelianVarieties/InertiaAndWeights.lean)
 
 ## Files here
 
@@ -66,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Results | 4 | [WeightOneSystems/Main](Main.lean) → [Results/Main](../../../../../Results/Main.lean) |
 | AnabelianGeometry | 2 | [WeightOneSystems/Main](Main.lean) → [DeRham/HypothesesProved](../../../../../AnabelianGeometry/ReciprocityLaw/DeRham/HypothesesProved.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

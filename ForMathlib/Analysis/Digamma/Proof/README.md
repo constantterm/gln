@@ -16,11 +16,48 @@ One exit from this directory is [Defs](Defs.lean), imported by [Analysis/Digamma
 
 [Proof/Defs](Defs.lean) → [Digamma/Kernel](../Kernel.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L5) at line 5
+## Statement of `inv_one_sub_exp_le`
 
-~~~lean
-noncomputable def majorant (δ u : ℝ) : ℝ := √u * (1 + u⁻¹) * Real.exp (-δ * u)
-~~~
+In a related module on the import path, [Digamma.Kernel](../Kernel.lean#L45) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace u : \mathbb{R} \rbrace$
+
+- $( \mathsf{hu} : 0 \lt u )$
+
+The conclusion is
+
+$$
+( 1 - \mathsf{Real} . \mathsf{exp} \thinspace ( - u ) )^{-1} \le 1 + u^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma inv_one_sub_exp_le
+    {u : ℝ}
+    (hu : 0 < u) :
+    (1 - Real.exp (-u))⁻¹ ≤ 1 + u⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Kernel"]
+    m2["Complements"]
+    m3["Gauss"]
+    m0 --> m1
+    m2 --> m0
+    m1 --> m3
+```
+
+[Proof.Defs](Defs.lean) · [Digamma.Kernel](../Kernel.lean) · [ForMathlib.Complements](../../../Complements.lean) · [Digamma.Gauss](../Gauss.lean)
 
 ## Files here
 
@@ -45,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Kernel.lean | 1 | [Proof/Defs](Defs.lean) → [Digamma/Kernel](../Kernel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

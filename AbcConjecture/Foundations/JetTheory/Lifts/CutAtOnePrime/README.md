@@ -16,17 +16,47 @@ One exit from this directory is [FirstShadow](FirstShadow.lean), imported by [Je
 
 [CutAtOnePrime/FirstShadow](FirstShadow.lean) → [Lifts/CutAtOnePrime](../CutAtOnePrime.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FirstShadow.lean](FirstShadow.lean#L127) at line 127
+## Statement of `mem_nodes`
 
-~~~lean
-theorem one_core : ∃ z : W.M.F, Fix (pair B.X B.Y) z ∧
-~~~
+In this directory, [CutAtOnePrime.IntegerNodes](IntegerNodes.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwoSidedOrder.lean](TwoSidedOrder.lean#L116) at line 116
+- $\lbrace v : \mathsf{OnePoint} \thinspace K \rbrace$
 
-~~~lean
-theorem four_core : ∃ z : W.M.F, Fix (pair B.X B.Y) z ∧
-~~~
+The conclusion is
+
+$$
+v \in \mathsf{nodes} \thinspace K \thinspace c \leftrightarrow \exists i , ( ( c \thinspace i : K ) : \mathsf{OnePoint} \thinspace K ) = v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_nodes
+    {v : OnePoint K} :
+    v ∈ nodes K c ↔ ∃ i, ((c i : K) : OnePoint K) = v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Tower"]
+    m1["IntegerNodes"]
+    m2["FiberContinuity"]
+    m3["Stability"]
+    m4["TestCurve"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Lifts.Tower](../Tower.lean) · [CutAtOnePrime.IntegerNodes](IntegerNodes.lean) · [HarderNarasimhan.FiberContinuity](../../../HarderNarasimhan/FiberContinuity.lean) · [CutAtOnePrime.Stability](Stability.lean) · [LinearLifts.TestCurve](../../../../NumberFields/Effective/LinearLifts/TestCurve.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | NumberFields | 15 | [CutAtOnePrime/IntegerNodes](IntegerNodes.lean) → [LinearLifts/TestCurve](../../../../NumberFields/Effective/LinearLifts/TestCurve.lean) |
 | CutAtOnePrime.lean | 2 | [CutAtOnePrime/FirstShadow](FirstShadow.lean) → [Lifts/CutAtOnePrime](../CutAtOnePrime.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

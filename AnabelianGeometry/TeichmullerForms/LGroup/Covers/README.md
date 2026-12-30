@@ -16,17 +16,45 @@ One exit from this directory is [Classification](Classification.lean), imported 
 
 [Covers/Classification](Classification.lean) → [LGroup/Section](../Section.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Classification.lean](Classification.lean#L204) at line 204
+## Statement of `fill_mem_dom`
 
-~~~lean
-theorem exists_hyperelliptic (g : ℕ) : ∃ (s : ℕ) (R : Subgroup (SurfaceGroup 0 (s + 1) × SurfaceGroup g (0 + 1))),
-~~~
+In this directory, [Covers.LiftToCover](LiftToCover.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Transfer.lean](Transfer.lean#L68) at line 68
+- $\lbrace x \rbrace$
 
-~~~lean
-theorem extends_of_induces : Extends α φ := by
-~~~
+The conclusion is
+
+$$
+\mathsf{fillLast} \thinspace x \in \mathsf{dom} \thinspace ( \mathsf{base} \thinspace R ) \leftrightarrow x \in \mathsf{dom} \thinspace R
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fill_mem_dom
+    {x} :
+    fillLast x ∈ dom (base R) ↔ x ∈ dom R
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FramedPointPushes"]
+    m1["LiftToCover"]
+    m2["Transfer"]
+    m3["Section"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Covers.FramedPointPushes](FramedPointPushes.lean) · [Covers.LiftToCover](LiftToCover.lean) · [Covers.Transfer](Transfer.lean) · [LGroup.Section](../Section.lean)
 
 ## Files here
 
@@ -65,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Covers.lean | 2 | [Covers/Classification](Classification.lean) → [LGroup/Covers](../Covers.lean) |
 | Section.lean | 2 | [Covers/Classification](Classification.lean) → [LGroup/Section](../Section.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

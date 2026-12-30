@@ -16,17 +16,45 @@ One exit from this directory is [ClassicalPointLoci](ClassicalPointLoci.lean), i
 
 [CuspForms/ClassicalPointLoci](ClassicalPointLoci.lean) → [PatchedComplexes/ClassicalPoints](../ClassicalPoints.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ClassicalPointLoci.lean](ClassicalPointLoci.lean#L18) at line 18
+## Statement of `mem_fn`
 
-~~~lean
-theorem isBalancedThrough_of_isIrr (inj : Function.Injective j) (irr : e.IsIrr) : e.IsBalancedThrough 𝔫 (toC ι j) := FixedLevelGaloisRepresentation.bal 𝔫 ι inj irr
-~~~
+In this subtree, [RegularSequence.IwahoriCell](RegularSequence/IwahoriCell.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HeckeRoots.lean](HeckeRoots.lean#L28) at line 28
+- $\lbrace f : G \to \mathbb{C} \rbrace$
 
-~~~lean
-theorem balW_eigv_of_roots {w c} {Q : AdelicSymplecticBasics.Pl K → ℂ[X]} (bal : ArtinAllFieldsProofs.P3_11.IsBalancedOfWeight w (n + 1) c) (h : ∀ᶠ v in Filter.cofinite, ∃ A : Multiset ℂ, A.card = n + 1 ∧
-~~~
+The conclusion is
+
+$$
+f \in \mathsf{Fn} \thinspace J \leftrightarrow \forall g , \forall j \in J , f \thinspace ( g \cdot j ) = f \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_fn
+    {f : G → ℂ} :
+    f ∈ Fn J ↔ ∀ g, ∀ j ∈ J, f (g * j) = f g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["IwahoriCell"]
+    m2["AdelicCell"]
+    m3["EigenfunctionSpan"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ArithmeticGroupCohomology.Defs](../../../../../Functoriality/SmallRank/HomologicalAlgebra/ArithmeticGroupCohomology/Defs.lean) · [RegularSequence.IwahoriCell](RegularSequence/IwahoriCell.lean) · [RegularSequence.AdelicCell](RegularSequence/AdelicCell.lean) · [RegularSequence.EigenfunctionSpan](RegularSequence/EigenfunctionSpan.lean)
 
 ## Subdirectories
 
@@ -88,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MainConjecture | 6 | [CuspForms/CuspidalityCriterion](CuspidalityCriterion.lean) → [Descent/Main](../../MainConjecture/Descent/Main.lean) |
 | ClassicalPoints.lean | 2 | [CuspForms/ClassicalPointLoci](ClassicalPointLoci.lean) → [PatchedComplexes/ClassicalPoints](../ClassicalPoints.lean) |
 | Scalar.lean | 1 | [CuspForms/Weights](Weights.lean) → [PatchedComplexes/Scalar](../Scalar.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [PadicHodgeTheory
 
 [FrobeniusOnClasses/Main](Main.lean) → [FrobeniusLifts/Main](../FrobeniusLifts/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `coefficientwiseMap_one`
 
-~~~lean
-theorem frobeniusOnClasses_of_frobeniusOnKernel (hN : N1) (hW2 : W2) (hK : FrobeniusOnKernel) : Y1K := y1k_of_parts (tilt_class_frobenius_holds hN hW2) hK
-~~~
+In this directory, [FrobeniusOnClasses.CoefficientwiseMap](CoefficientwiseMap.lean#L64) gives the following theorem. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L34) at line 34
+Here $\mathbf{N1}$ denotes `CoefficientwiseMap`.
 
-~~~lean
-theorem y1k_of_parts (hF : TiltClassFrobenius) (hK : FrobeniusOnKernel) : Y1K := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace \varphi \thinspace C \thinspace 1 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coefficientwiseMap_one :
+    CoefficientwiseMap φ C 1 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["CoefficientwiseMap"]
+    m2["ComparisonBijective"]
+    m3["PrincipalUnits"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[FrobeniusOnClasses.Statement](Statement.lean) · [FrobeniusOnClasses.CoefficientwiseMap](CoefficientwiseMap.lean) · [TiltedCover.ComparisonBijective](../TiltedCover/ComparisonBijective.lean) · [FrobeniusOnClasses.PrincipalUnits](PrincipalUnits.lean)
 
 ## Files here
 
@@ -67,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FrobeniusLifts | 2 | [FrobeniusOnClasses/Main](Main.lean) → [FrobeniusLifts/Main](../FrobeniusLifts/Main.lean) |
 | RigidGeometry | 2 | [FrobeniusOnClasses/Statement](Statement.lean) → [LimitDifferential/LevelData](../../RigidGeometry/LimitDifferential/LevelData.lean) |
 | FrobeniusKernel | 1 | [FrobeniusOnClasses/Main](Main.lean) → [FrobeniusKernel/PointSums](../FrobeniusKernel/PointSums.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

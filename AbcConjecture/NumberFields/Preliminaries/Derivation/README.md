@@ -16,11 +16,50 @@ One exit from this directory is [FractionRing](FractionRing.lean), imported by [
 
 [Derivation/FractionRing](FractionRing.lean) → [ThetaCone/FractionField](../../ThetaHeights/ThetaCone/FractionField.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FractionRing.lean](FractionRing.lean#L66) at line 66
+## Statement of `chiCombinationForm_mem_modularRing`
 
-~~~lean
-theorem Derivation.toFractionRing_algebraMap (D : Derivation R A A) (a : A) :
-~~~
+In a related module on the import path, [ThetaCone.FractionField](../../ThetaHeights/ThetaCone/FractionField.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( M : \mathbb{N} )$
+
+- $( n : ( \mathsf{Characteristic} \thinspace g \thinspace 2 \to \mathsf{Characteristic} \thinspace g \thinspace M ) \to \mathbb{Z} )$
+
+Here $\mathbf{N1}$ denotes `chiCombinationForm`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace M \thinspace n \in \mathsf{modularRing} \thinspace g \thinspace M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem chiCombinationForm_mem_modularRing
+    (M : ℕ)
+    (n : (Characteristic g 2 → Characteristic g M) → ℤ) :
+    chiCombinationForm M n ∈ modularRing g M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FractionRing"]
+    m1["FractionField"]
+    m2["Defs"]
+    m3["Degree"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Derivation.FractionRing](FractionRing.lean) · [ThetaCone.FractionField](../../ThetaHeights/ThetaCone/FractionField.lean) · [ThetaCone.Defs](../../ThetaHeights/ThetaCone/Defs.lean) · [ThetaCone.Degree](../../ThetaHeights/ThetaCone/Degree.lean)
 
 ## Files here
 
@@ -37,5 +76,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ThetaHeights | 1 | [Derivation/FractionRing](FractionRing.lean) → [ThetaCone/FractionField](../../ThetaHeights/ThetaCone/FractionField.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

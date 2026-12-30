@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [EisensteinDiviso
 
 [TriplePole/Main](Main.lean) → [Ladder/TriplePole](../TriplePole.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L42) at line 42
+## Statement of `jet_fst`
 
-~~~lean
-theorem dvd_val (hθ : Reduces θ) (le : S.DeepLE T) (hx : S.Over 𝔰 x) (hγ : Axis T γ) (hΞ : Reduces Ξ) [IsLocalRing R] [IsNoetherianRing R]
-~~~
+In this directory, [TriplePole.TangentVector](TangentVector.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeierstrassAtTangent.lean](WeierstrassAtTangent.lean#L99) at line 99
+- $( \mu )$
 
-~~~lean
-theorem snd_psum_weier_jet_eq [IsLocalRing R] [IsNoetherianRing R] (ax : AxisBy T γ c) (hΞ : Reduces Ξ) (h : IsNilpotentEisensteinPoint 𝔰 x) {d : R} (pd : p * d = 0) (ag : AgreeMod T θ Ξ x d)
-~~~
+The conclusion is
+
+$$
+( \mathsf{jet} \thinspace y \thinspace c \thinspace \mu ) . \mathsf{fst} = y \thinspace \mu
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem jet_fst
+    (μ) :
+    (jet y c μ).fst = y μ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PointsAndMoments"]
+    m1["TangentVector"]
+    m2["MassDefs"]
+    m3["WeierstrassAtTangent"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Monodromy.PointsAndMoments](../../../Monodromy/PointsAndMoments.lean) · [TriplePole.TangentVector](TangentVector.lean) · [Ladder.MassDefs](../MassDefs.lean) · [TriplePole.WeierstrassAtTangent](WeierstrassAtTangent.lean)
 
 ## Files here
 
@@ -58,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TriplePole.lean | 1 | [TriplePole/Main](Main.lean) → [Ladder/TriplePole](../TriplePole.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

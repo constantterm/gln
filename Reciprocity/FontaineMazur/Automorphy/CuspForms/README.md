@@ -16,17 +16,53 @@ One exit from this directory is [AdelicModels](AdelicModels.lean), imported by [
 
 [CuspForms/AdelicModels](AdelicModels.lean) → [FunctionalEquations/UnramifiedPrime](../FunctionalEquations/UnramifiedPrime.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AdelicModels.lean](AdelicModels.lean#L132) at line 132
+## Statement of `exists_emb`
 
-~~~lean
-theorem exists_eq_of_multiset_eq {α γ : Fin n → ℂ} (h : AutomorphicRepresentationsGL.ms α = AutomorphicRepresentationsGL.ms γ) (i : Fin n) : ∃ j, α j = γ i := by
-~~~
+In this directory, [CuspForms.FourierCoefficient](FourierCoefficient.lean#L73) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RankinSelbergBounds.lean](RankinSelbergBounds.lean#L113) at line 113
+- $( \mathsf{le} : k \le n )$
 
-~~~lean
-theorem HasComplexity.prod_norm_eq_one (h : HasComplexity N m β) (hv : ¬Divides v N) : ∏ i, ‖β v i‖ = 1 :=
-~~~
+- $\lbrace p : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace R \rbrace$
+
+- $( \mathsf{hp} : p \in \mathsf{rowGrp} \thinspace n \thinspace k \thinspace R )$
+
+The conclusion is
+
+$$
+\exists g , p \cdot \mathsf{emb} \thinspace \mathsf{le} \thinspace g \in \mathsf{rowGrp} \thinspace n \thinspace 0 \thinspace R
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_emb
+    (le : k ≤ n)
+    {p : GL (Fin n) R}
+    (hp : p ∈ rowGrp n k R) :
+    ∃ g, p * emb le g ∈ rowGrp n 0 R
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BoundedOscillation"]
+    m1["FourierCoefficient"]
+    m2["KirillovVector"]
+    m3["RankinSelbergBounds"]
+    m4["Restricted<br/>WhittakerFunction"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[CuspForms.BoundedOscillation](BoundedOscillation.lean) · [CuspForms.FourierCoefficient](FourierCoefficient.lean) · [CuspForms.KirillovVector](KirillovVector.lean) · [CuspForms.RankinSelbergBounds](RankinSelbergBounds.lean) · [CuspForms.RestrictedWhittakerFunction](RestrictedWhittakerFunction.lean)
 
 ## Files here
 
@@ -67,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Eisenstein | 1 | [CuspForms/RankinSelbergBounds](RankinSelbergBounds.lean) → [Eisenstein/Main](../Eisenstein/Main.lean) |
 | FunctionalEquations | 1 | [CuspForms/AdelicModels](AdelicModels.lean) → [FunctionalEquations/UnramifiedPrime](../FunctionalEquations/UnramifiedPrime.lean) |
 | Kirillov | 1 | [CuspForms/NearIdentity](NearIdentity.lean) → [Kirillov/Main](../Kirillov/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

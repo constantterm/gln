@@ -16,17 +16,52 @@ One exit from this directory is [HilbertNinety](HilbertNinety.lean), imported by
 
 [CupProductNonvanishing/HilbertNinety](HilbertNinety.lean) → [Index/HilbertTame](../../../PadicSection/Index/HilbertTame.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HilbertNinety.lean](HilbertNinety.lean#L20) at line 20
+## Statement of `nz_A_one`
 
-~~~lean
-theorem hilbertNinetyOpenSubgroups_holds : HilbertNinetyOpenSubgroups p := by
-~~~
+In this directory, [CupProductNonvanishing.Main](Main.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L43) at line 43
+- $( \mathsf{hA} : \mathbf{N1} \thinspace p \thinspace E \thinspace m \thinspace \zeta \thinspace A )$
 
-~~~lean
-theorem nz_of (hK : KummerCharacters p) : CupProductNonzero p := by
-~~~
+- $( x : \mathsf{UnitsModPowers} \thinspace E \thinspace m )$
+
+Here $\mathbf{N1}$ denotes `IsKummerCharacterMod`.
+
+The conclusion is
+
+$$
+A \thinspace x \thinspace 1 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nz_A_one
+    (hA : IsKummerCharacterMod p E m ζ A)
+    (x : UnitsModPowers E m) :
+    A x 1 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HilbertNinety"]
+    m1["Main"]
+    m2["KummerDegree"]
+    m3["Orthogonality"]
+    m4["HilbertWild"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CupProductNonvanishing.HilbertNinety](HilbertNinety.lean) · [CupProductNonvanishing.Main](Main.lean) · [CupProductNonvanishing.KummerDegree](KummerDegree.lean) · [CupProductNonvanishing.Orthogonality](Orthogonality.lean) · [Index.HilbertWild](../../../PadicSection/Index/HilbertWild.lean)
 
 ## Files here
 
@@ -57,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PadicSection | 2 | [CupProductNonvanishing/HilbertNinety](HilbertNinety.lean) → [Index/HilbertTame](../../../PadicSection/Index/HilbertTame.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

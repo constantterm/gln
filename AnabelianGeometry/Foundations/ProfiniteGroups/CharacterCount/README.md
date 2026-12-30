@@ -16,17 +16,54 @@ One exit from this directory is [Lifting](Lifting.lean), imported by [Fundamenta
 
 [CharacterCount/Lifting](Lifting.lean) → [MarkedGroups/RankFormula](../../FundamentalGroups/MarkedGroups/RankFormula.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Lifting.lean](Lifting.lean#L8) at line 8
+## Statement of `CgLiftESubD_map`
 
-~~~lean
-theorem cgLiftE_holds (l : ℕ) : CharacterLiftingOfFree l := by
-~~~
+In this directory, [CharacterCount.Isomorphism](Isomorphism.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L14) at line 14
+- $\lbrace l : \mathbb{N} \rbrace$
 
-~~~lean
-theorem characterCount_prime_pow_of_lifting (l : ℕ) : CharacterCountPrimePowOfLifting l := by
-~~~
+- $( H : \mathsf{Subgroup} \thinspace G )$
+
+- $( K : \mathsf{Subgroup} \thinspace H )$
+
+- $( n : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\mathsf{CgD} \thinspace l \thinspace K \thinspace n \leftrightarrow \mathsf{CgD} \thinspace l \thinspace ( K . \mathsf{map} \thinspace H . \mathsf{subtype} ) \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem CgLiftESubD_map
+    {l : ℕ}
+    (H : Subgroup G)
+    (K : Subgroup H)
+    (n : ℕ) :
+    CgD l K n ↔ CgD l (K.map H.subtype) n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenSubgroups"]
+    m1["Isomorphism"]
+    m2["Lifting"]
+    m3["RankFormula"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[CharacterCount.OpenSubgroups](OpenSubgroups.lean) · [CharacterCount.Isomorphism](Isomorphism.lean) · [CharacterCount.Lifting](Lifting.lean) · [MarkedGroups.RankFormula](../../FundamentalGroups/MarkedGroups/RankFormula.lean)
 
 ## Files here
 
@@ -59,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FundamentalGroups | 1 | [CharacterCount/Lifting](Lifting.lean) → [MarkedGroups/RankFormula](../../FundamentalGroups/MarkedGroups/RankFormula.lean) |
 | ProLGroups | 1 | [CharacterCount/Main](Main.lean) → [ProLGroups/Main](../ProLGroups/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

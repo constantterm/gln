@@ -16,17 +16,49 @@ One exit from this directory is [LimitAtOne](LimitAtOne.lean), imported by [Clas
 
 [RayLSeries/LimitAtOne](LimitAtOne.lean) → [Density/Equidistribution](../Density/Equidistribution.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LimitAtOne.lean](LimitAtOne.lean#L287) at line 287
+## Statement of `realCoordsPos_mixedEmbedding_iff`
 
-~~~lean
-theorem exists_tendsto_rayLSeries (m : Ideal (𝓞 K)) (hm : m ≠ ⊥) (χ : NonzeroPrime K → ℂˣ) (h : IsRayCharacter m χ) (hne : ¬ coprimeIdeals m ≤ (idealLift χ).ker) :
-~~~
+In this directory, [RayLSeries.UnitPartition](UnitPartition.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EulerProduct.lean](EulerProduct.lean#L134) at line 134
+- $( a : K )$
 
-~~~lean
-theorem exists_log_rayLSeries (m : Ideal (𝓞 K)) (χ : NonzeroPrime K → ℂˣ) (hχ : ∀ v : NonzeroPrime K, ¬ v.asIdeal ∣ m → ‖(χ v : ℂ)‖ = 1) :
-~~~
+Here $\mathbf{N1}$ denotes `IsTotallyPositive`.
+
+The conclusion is
+
+$$
+\mathsf{RealCoordsPos} \thinspace ( \mathsf{mixedEmbedding} \thinspace K \thinspace a ) \leftrightarrow \mathbf{N1} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem realCoordsPos_mixedEmbedding_iff
+    (a : K) :
+    RealCoordsPos (mixedEmbedding K a) ↔ IsTotallyPositive a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RayGroups"]
+    m1["UnitPartition"]
+    m2["InfinitePlaces"]
+    m3["HomogeneousLatticeSum"]
+    m4["LimitAtOne"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ClassFieldTheory.RayGroups](../RayGroups.lean) · [RayLSeries.UnitPartition](UnitPartition.lean) · [NumberField.InfinitePlaces](../../NumberField/InfinitePlaces.lean) · [Analysis.HomogeneousLatticeSum](../../../Analysis/HomogeneousLatticeSum.lean) · [RayLSeries.LimitAtOne](LimitAtOne.lean)
 
 ## Files here
 
@@ -57,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Density | 2 | [RayLSeries/LimitAtOne](LimitAtOne.lean) → [Density/Equidistribution](../Density/Equidistribution.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,48 @@ One exit from this directory is [Basic](Basic.lean), imported by [AllFields/Galo
 
 [ChevalleyCount/Basic](Basic.lean) → [GaloisPoints/ThinPoints](../../../AllFields/GaloisPoints/ThinPoints.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L186) at line 186
+## Statement of `sigma_eq`
 
-~~~lean
-theorem sigma_eq {g h : F.G} (e : F.ε g = F.ε h) : F.σ g = F.σ h := by
-~~~
+In this directory, [ChevalleyCount.Basic](Basic.lean#L186) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace g \thinspace h : F . G \rbrace$
+
+- $( e : F . \varepsilon \thinspace g = F . \varepsilon \thinspace h )$
+
+The conclusion is
+
+$$
+F . \sigma \thinspace g = F . \sigma \thinspace h
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sigma_eq
+    {g h : F.G}
+    (e : F.ε g = F.ε h) :
+    F.σ g = F.σ h
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["Basic"]
+    m2["NormalityAndFlatness"]
+    m3["ThinPoints"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [ChevalleyCount.Basic](Basic.lean) · [GaloisPoints.NormalityAndFlatness](../../../AllFields/GaloisPoints/NormalityAndFlatness.lean) · [GaloisPoints.ThinPoints](../../../AllFields/GaloisPoints/ThinPoints.lean)
 
 ## Files here
 
@@ -46,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [ChevalleyCount/Basic](Basic.lean) → [GaloisPoints/ThinPoints](../../../AllFields/GaloisPoints/ThinPoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

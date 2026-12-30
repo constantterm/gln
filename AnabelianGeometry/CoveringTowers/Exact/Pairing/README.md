@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Exact/Translatio
 
 [Pairing/Main](Main.lean) → [Translation/Algebra](../Translation/Algebra.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L166) at line 166
+## Statement of `mem_cocycleSpace`
 
-~~~lean
-theorem pairingStep (h : Setting ρ Φ) : PairingStep ρ Φ := by
-~~~
+In this directory, [Pairing.Duality](Duality.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Duality.lean](Duality.lean#L213) at line 213
+- $\lbrace z : Q \to \mathsf{Fin} \thinspace n \to \mathsf{PadicAlgCl} \thinspace p \rbrace$
 
-~~~lean
-theorem IsStableSpace.exists_contragredient {σ : L →* Matrix (Fin n) (Fin n) (PadicAlgCl p)}
-~~~
+The conclusion is
+
+$$
+z \in \mathsf{cocycleSpace} \thinspace \sigma \leftrightarrow \mathsf{IsCocycle} \thinspace \sigma \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_cocycleSpace
+    {z : Q → Fin n → PadicAlgCl p} :
+    z ∈ cocycleSpace σ ↔ IsCocycle σ z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cap"]
+    m1["Duality"]
+    m2["Level"]
+    m3["Characters"]
+    m4["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Pairing.Cap](Cap.lean) · [Pairing.Duality](Duality.lean) · [Profinite.Level](../../Profinite/Level.lean) · [Iwasawa.Characters](../../Iwasawa/Characters.lean) · [Irreducible.Defs](../Irreducible/Defs.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Kernel | 1 | [Pairing/Main](Main.lean) → [Kernel/Eichler](../Kernel/Eichler.lean) |
 | Span | 1 | [Pairing/Main](Main.lean) → [Span/Transvections](../Span/Transvections.lean) |
 | Translation | 1 | [Pairing/Main](Main.lean) → [Translation/Algebra](../Translation/Algebra.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

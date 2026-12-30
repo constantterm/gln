@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [BruhatCell/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L34) at line 34
+## Statement of `exists_eq_uni_mul_dg_of_mem_UT`
 
-~~~lean
-theorem main : ReductionTheory.St_mat → ConverseTheoremPreliminaries.InverseTransposeLongWeylRules → BigCellOpenSmoothComponents := by
-~~~
+In this directory, [BruhatCell.TriangularFactorization](TriangularFactorization.lean#L63) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MinorBound.lean](MinorBound.lean#L102) at line 102
+- $\lbrace b : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace F \rbrace$
 
-~~~lean
-theorem bound (J : Subgroup (GL (Fin n) K)) (D : GL (Fin n) K → ℝ) (hD : IsIwasawaHalfModulus J D) (y κ : GL (Fin n) K) (t : Fin n → Kˣ) (hy : Uni y)
-~~~
+$$
+( \mathsf{hb} : b \in ( \mathbf{N1}_{2} : \mathsf{Subgroup} \thinspace ( \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace F ) ) )
+$$
+
+Here $\mathbf{N1}$ denotes `UpperTriangularGL`.
+
+The conclusion is
+
+$$
+\exists y \thinspace t , \mathsf{Uni} \thinspace y \land ( \forall i , ( t \thinspace i : F ) = b . \mathsf{val} \thinspace i \thinspace i ) \land b = y \cdot \mathsf{dg} \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eq_uni_mul_dg_of_mem_UT
+    {b : GL (Fin n) F}
+    (hb : b ∈ (UpperTriangularGL₂ : Subgroup (GL (Fin n) F))) :
+    ∃ y t, Uni y ∧ (∀ i, (t i : F) = b.val i i) ∧ b = y * dg t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LongElementIntegral"]
+    m1["TriangularFactorization"]
+    m2["BigBruhatCell"]
+    m3["Uniqueness"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Matrices.LongElementIntegral](../../ConverseTheoremPreliminaries/Matrices/LongElementIntegral.lean) · [BruhatCell.TriangularFactorization](TriangularFactorization.lean) · [GodementJacquet.BigBruhatCell](../../../GodementJacquet/BigBruhatCell.lean) · [BruhatCell.Uniqueness](Uniqueness.lean)
 
 ## Files here
 
@@ -59,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | HarishChandraFunction | 4 | [BruhatCell/MinorBound](MinorBound.lean) → [HarishChandraFunction/InterpolationInequality](../../HarishChandraFunction/InterpolationInequality.lean) |
 | EveryPlace | 1 | [BruhatCell/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

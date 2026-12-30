@@ -16,17 +16,53 @@ One exit from this directory is [AlgebraicPoints/ProductFormula/GaussMap](Algebr
 
 [ProductFormula/GaussMap](AlgebraicPoints/ProductFormula/GaussMap.lean) → [ThetaHeight/GaussMapHeight](../../../AbelianVarieties/ThetaHeight/GaussMapHeight.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [AlgebraicPoints/ProductFormula/GaussMap.lean](AlgebraicPoints/ProductFormula/GaussMap.lean#L127) at line 127
+## Statement of `add_le_of_good`
 
-~~~lean
-theorem gaussWithOf : GaussWithOf := by
-~~~
+In this subtree, [VojtaInequality.GaussMapBound](Effective/VojtaInequality/GaussMapBound.lean#L247) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AlgebraicPoints/ProductFormula/NormalisedBound.lean](AlgebraicPoints/ProductFormula/NormalisedBound.lean#L36) at line 36
+- $\lbrace G : \mathbb{N} \to \mathbb{N} \rbrace$
 
-~~~lean
-theorem normalBoundWithOf : NormalBoundWithOf := by
-~~~
+- $( \mathsf{hG} : \mathsf{Good} \thinspace G )$
+
+- $( b : \mathbb{N} )$
+
+The conclusion is
+
+$$
+b + b \le G \thinspace b \land b \cdot b \le G \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem add_le_of_good
+    {G : ℕ → ℕ}
+    (hG : Good G)
+    (b : ℕ) :
+    b + b ≤ G b ∧ b * b ≤ G b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["GaussMapBound"]
+    m2["ChainRule"]
+    m3["PolynomialSize"]
+    m4["NormalisedBound"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FrameInequality.Statement](../Vojta/Effective/FrameInequality/Statement.lean) · [VojtaInequality.GaussMapBound](Effective/VojtaInequality/GaussMapBound.lean) · [StateDescent.ChainRule](../SharpDiscriminant/StateDescent/ChainRule.lean) · [StateDescent.PolynomialSize](../SharpDiscriminant/StateDescent/PolynomialSize.lean) · [ProductFormula.NormalisedBound](AlgebraicPoints/ProductFormula/NormalisedBound.lean)
 
 ## Subdirectories
 
@@ -64,5 +100,3 @@ theorem normalBoundWithOf : NormalBoundWithOf := by
 | AlgebraicPoints | 31 | [NormalFields/Main](Points/NormalFields/Main.lean) → [AlgebraicPoints/Main](../AlgebraicPoints/Main.lean) |
 | AbelianVarieties | 4 | [ProductFormula/GaussMap](AlgebraicPoints/ProductFormula/GaussMap.lean) → [ThetaHeight/GaussMapHeight](../../../AbelianVarieties/ThetaHeight/GaussMapHeight.lean) |
 | Effective | 1 | [Lifts/PolynomialLifts](Lifts/PolynomialLifts.lean) → [LinearLifts/Main](../Effective/LinearLifts/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

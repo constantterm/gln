@@ -16,17 +16,45 @@ One exit from this directory is [BlockDecomposition/BigCell](BlockDecomposition/
 
 [BlockDecomposition/BigCell](BlockDecomposition/BigCell.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BlockDecomposition/BigCell.lean](BlockDecomposition/BigCell.lean#L31) at line 31
+## Statement of `shift_pair_zero`
 
-~~~lean
-theorem main : ArchimedeanRankinSelberg.St_lin → ArchimedeanRankinSelberg.FourBlockAssemblyMeasure → ArchimedeanRankinSelberg.OpenCellBlockIdentities → ArchimedeanRankinSelberg.St_cell := by
-~~~
+In this subtree, [WhittakerBounds.RankTwoCentralCharacter](WhittakerBounds/RankTwoCentralCharacter.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BlockDecomposition/BlockAlgebra.lean](BlockDecomposition/BlockAlgebra.lean#L26) at line 26
+- $( x : \mathbb{Z} \times \mathbb{C} )$
 
-~~~lean
-theorem main : OpenCellBlockIdentities := by
-~~~
+The conclusion is
+
+$$
+\mathsf{auxiliaryItem}_{4} \thinspace ( \mathsf{pr} \thinspace x ) \thinspace ( 0 : \mathsf{Fin} \thinspace 2 \to \mathbb{C} ) = \mathsf{pr} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem shift_pair_zero
+    (x : ℤ × ℂ) :
+    auxiliaryItem₄ (pr x) (0 : Fin 2 → ℂ) = pr x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RankTwoNearZero"]
+    m1["RankTwoCentralCharacter"]
+    m2["RankTwo"]
+    m3["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[WhittakerBounds.RankTwoNearZero](WhittakerBounds/RankTwoNearZero.lean) · [WhittakerBounds.RankTwoCentralCharacter](WhittakerBounds/RankTwoCentralCharacter.lean) · [WhittakerBounds.RankTwo](WhittakerBounds/RankTwo.lean) · [EveryPlace.Assembly](../../EveryPlace/Assembly.lean)
 
 ## Subdirectories
 
@@ -81,5 +109,3 @@ theorem main : OpenCellBlockIdentities := by
 | ArchimedeanParameters | 5 | [Majorants/TorusIntegrability](Majorants/TorusIntegrability.lean) → [WhittakerConvergence/Main](../ArchimedeanParameters/WhittakerConvergence/Main.lean) |
 | JacquetFunctionals | 5 | [BlockDecomposition/GramMatrix](BlockDecomposition/GramMatrix.lean) → [SmoothFunctions/IwasawaGramDeterminant](../JacquetFunctionals/SmoothFunctions/IwasawaGramDeterminant.lean) |
 | ArchimedeanConverse | 2 | [FourierTransform/Translation](FourierTransform/Translation.lean) → [LocalZetaIntegrals/Nonvanishing](../ArchimedeanConverse/LocalZetaIntegrals/Nonvanishing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

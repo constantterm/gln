@@ -16,17 +16,49 @@ One exit from this directory is [MeasureTransport](MeasureTransport.lean), impor
 
 [CrossedMapsCoboundaries/MeasureTransport](MeasureTransport.lean) → [DoubleFunctoriality/StabiliserImages](../../NodalCurves/DoubleFunctoriality/StabiliserImages.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MeasureTransport.lean](MeasureTransport.lean#L63) at line 63
+## Statement of `mem_cyc_conj_iff₂`
 
-~~~lean
-theorem measureTransport_coboundary (η : X ≃ₜ Y) (θ : G → G') (h : ∀ g x, η (g • x) = θ g • η x) (g : G)
-~~~
+In this directory, [CrossedMapsCoboundaries.InducedEdgeMap](InducedEdgeMap.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InducedEdgeMap.lean](InducedEdgeMap.lean#L69) at line 69
+- $( t \thinspace c \thinspace d : F )$
 
-~~~lean
-theorem edgeMapOfHom_edgeMapOfHom (φ ψ : F →* F) (hψ : ∀ x, ψ (φ x) = x) (g g' : Fin k → F)
-~~~
+The conclusion is
+
+$$
+d \in \mathsf{Cyc} \thinspace ( t \cdot c \cdot t^{-1} ) \leftrightarrow t^{-1} \cdot d \cdot t \in \mathsf{Cyc} \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_cyc_conj_iff₂
+    (t c d : F) :
+    d ∈ Cyc (t * c * t⁻¹) ↔ t⁻¹ * d * t ∈ Cyc c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MeasureParts"]
+    m1["InducedEdgeMap"]
+    m2["ProcyclicSubgroups"]
+    m3["StabiliserTransport"]
+    m4["InvariantMeasuresVanish"]
+    m5["InducedClassMap"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[CrossedMapsCoboundaries.MeasureParts](MeasureParts.lean) · [CrossedMapsCoboundaries.InducedEdgeMap](InducedEdgeMap.lean) · [CuspGroups.ProcyclicSubgroups](../../PuncturedSurfaceWeights/CuspGroups/ProcyclicSubgroups.lean) · [CrossedMapsCoboundaries.StabiliserTransport](StabiliserTransport.lean) · [CrossedMapsCoboundaries.InvariantMeasuresVanish](InvariantMeasuresVanish.lean) · [DoubleFunctoriality.InducedClassMap](../../NodalCurves/DoubleFunctoriality/InducedClassMap.lean)
 
 ## Files here
 
@@ -69,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NodalCurves | 4 | [CrossedMapsCoboundaries/MeasureTransport](MeasureTransport.lean) → [DoubleFunctoriality/StabiliserImages](../../NodalCurves/DoubleFunctoriality/StabiliserImages.lean) |
 | GenusBound | 1 | [CrossedMapsCoboundaries/InducedEdgeMap](InducedEdgeMap.lean) → [RiemannHurwitz/PlacesUnderCusps](../../GenusBound/RiemannHurwitz/PlacesUnderCusps.lean) |
 | OpenSubgroupClasses | 1 | [CrossedMapsCoboundaries/OpenNormalStatements](OpenNormalStatements.lean) → [OpenSubgroupClasses/Main](../OpenSubgroupClasses/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,64 @@ One exit from this directory is [Statements](Statements.lean), imported by [Asse
 
 [ThetaFunctions/Statements](Statements.lean) → [Hypotheses/Conjunction](../../Assembly/Hypotheses/Conjunction.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L16) at line 16
+## Statement of `span_ratio`
 
-~~~lean
-def χx (y X : T.M) : Ω := if hy : y ∈ T.Λ then T.χv ⟨y, hy⟩ X else 1
-~~~
+In this directory, [ThetaFunctions.RationalTorsionLifts](RationalTorsionLifts.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [QuadraticAndSpecializationDefs.lean](QuadraticAndSpecializationDefs.lean#L11) at line 11
+- $\lbrace \iota : \mathsf{Type} \rbrace$
 
-~~~lean
-structure Sp (Ω : Type) [Field Ω] where
-~~~
+- $( L : \mathbf{N1} \thinspace K \thinspace \Omega )$
+
+- $( \varphi : \iota \to T . M \to \Omega )$
+
+- $( X \thinspace Y : T . M )$
+
+- $( a : \Omega )$
+
+- $( h : \forall i , \varphi \thinspace i \thinspace Y = a \cdot \varphi \thinspace i \thinspace X )$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`.
+
+The conclusion is
+
+$$
+\forall f \in \mathsf{Submodule} . \mathsf{span} \thinspace L \thinspace ( \mathsf{Set} . \mathsf{range} \thinspace \varphi ) , f \thinspace Y = a \cdot f \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem span_ratio
+    {ι : Type}
+    (L : IntermediateField K Ω)
+    (φ : ι → T.M → Ω)
+    (X Y : T.M)
+    (a : Ω)
+    (h : ∀ i, φ i Y = a * φ i X) :
+    ∀ f ∈ Submodule.span L (Set.range φ), f Y = a * f X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["RationalTorsionLifts"]
+    m2["AutomorphyFactorRational"]
+    m3["PairingOrthogonality"]
+    m4["Part01"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[UniversalDomain.Main](../../FieldTheory/UniversalDomain/Main.lean) · [ThetaFunctions.RationalTorsionLifts](RationalTorsionLifts.lean) · [ThetaBasis.AutomorphyFactorRational](../ThetaBasis/AutomorphyFactorRational.lean) · [ThetaBasis.PairingOrthogonality](../ThetaBasis/PairingOrthogonality.lean) · [ThetaFunctions.Part01](Part01.lean)
 
 ## Files here
 
@@ -60,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 5 | [ThetaFunctions/QuadraticAndSpecializationDefs](QuadraticAndSpecializationDefs.lean) → [Hypotheses/Bundle](../../Assembly/Hypotheses/Bundle.lean) |
 | Valuations | 5 | [ThetaFunctions/QuadraticAndSpecializationDefs](QuadraticAndSpecializationDefs.lean) → [BoundedElements/ReductionToRationalFunctionField](../../Valuations/BoundedElements/ReductionToRationalFunctionField.lean) |
 | ThetaProduct | 4 | [ThetaFunctions/Statements](Statements.lean) → [ThetaProduct/GaloisEquivariance](../ThetaProduct/GaloisEquivariance.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

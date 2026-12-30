@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Results/Main](..
 
 [WeilForm/Main](Main.lean) → [Results/Main](../../Main.lean) → [Results/All](../../All.lean)
 
-From [Main.lean](Main.lean#L29) at line 29
+## Statement of `mem_weil`
 
-~~~lean
-theorem result : Result :=
-~~~
+In this directory, [WeilForm.ContinuousRepresentations](ContinuousRepresentations.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConjugateCharacters.lean](ConjugateCharacters.lean#L90) at line 90
+- $\lbrace w : F . W \rbrace$
 
-~~~lean
-theorem s_conj (_ : Inputs) : St_conj := fun F h k _ s E _ n m r c a w w' S => by
-~~~
+The conclusion is
+
+$$
+w \in F . \mathsf{pre} . H \thinspace ( \mathsf{inc} \thinspace k ) \leftrightarrow F . \mathsf{gal} \thinspace w \in \mathsf{Gal} \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_weil
+    {w : F.W} :
+    w ∈ F.pre.H (inc k) ↔ F.gal w ∈ Gal k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompactModuloCentre"]
+    m1["Continuous<br/>Representations"]
+    m2["Reduction"]
+    m3["StatementComparison"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[WeilForm.CompactModuloCentre](CompactModuloCentre.lean) · [WeilForm.ContinuousRepresentations](ContinuousRepresentations.lean) · [WeilForm.Reduction](Reduction.lean) · [WeilGroup.StatementComparison](../../../AutomorphicForms/GeneralLinear/NumberFields/Statements/WeilGroup/StatementComparison.lean) · [WeilForm.Main](Main.lean)
 
 ## Files here
 
@@ -74,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LanglandsGroupUniqueness | 4 | [WeilForm/Main](Main.lean) → [LanglandsGroupUniqueness/FrobeniusClassesCriterion](../LanglandsGroupUniqueness/FrobeniusClassesCriterion.lean) |
 | WeilFormGalois | 3 | [WeilForm/Main](Main.lean) → [WeilFormGalois/WeilGroupKernel](../WeilFormGalois/WeilGroupKernel.lean) |
 | Main.lean | 1 | [WeilForm/Main](Main.lean) → [Results/Main](../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

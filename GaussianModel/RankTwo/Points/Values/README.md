@@ -16,17 +16,49 @@ One exit from this directory is [SystemLattices](SystemLattices.lean), imported 
 
 [Values/SystemLattices](SystemLattices.lean) → [Limits/Main](../../Leaf/ColumnBlocks/Limits/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SystemLattices.lean](SystemLattices.lean#L232) at line 232
+## Statement of `fnEmb_apply`
 
-~~~lean
-theorem hull_fibre_sysOver_le {X : Sys Ω} (l : Q.IsLattice w (sysOver S f X) M) (x : X.Over S.const ⊤) (p : 0 ≤ Λ := by positivity) :
-~~~
+In this directory, [Values.Basic](Basic.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L148) at line 148
+- $( X : \Omega . \mathsf{Sub} \thinspace \iota )$
 
-~~~lean
-theorem loss (p : α → Perm Site) (m : α → Member) (C) :
-~~~
+The conclusion is
+
+$$
+\mathsf{fnEmb} \thinspace S \thinspace f \thinspace X = \mathsf{fnOver} \thinspace S \thinspace f \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fnEmb_apply
+    (X : Ω.Sub ι) :
+    fnEmb S f X = fnOver S f X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExistenceUniqueness"]
+    m1["Basic"]
+    m2["VanishingMeanDefect"]
+    m3["RandomPointsSample"]
+    m4["SystemLattices"]
+    m5["CountableTests"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Values.ExistenceUniqueness](ExistenceUniqueness.lean) · [Values.Basic](Basic.lean) · [Values.VanishingMeanDefect](VanishingMeanDefect.lean) · [Points.RandomPointsSample](../RandomPointsSample.lean) · [Values.SystemLattices](SystemLattices.lean) · [Values.CountableTests](CountableTests.lean)
 
 ## Files here
 
@@ -73,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Congruence | 6 | [Values/CountableTests](CountableTests.lean) → [HullPreservation/CountableDensity](../../Congruence/Fibre/GaussFibre/HullPreservation/CountableDensity.lean) |
 | Lift | 6 | [Values/ExistenceUniqueness](ExistenceUniqueness.lean) → [Countable/Conditions](../../Lift/NearModule/Ruzsa/Countable/Conditions.lean) |
 | Leaf | 5 | [Values/LangtonTheorem](LangtonTheorem.lean) → [Frames/CellLattice](../../Leaf/ColumnBlocks/Frames/CellLattice.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

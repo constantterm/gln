@@ -16,17 +16,72 @@ One exit from this directory is [Main](Main.lean), imported by [ProPGrothendieck
 
 [HomConjecture/Main](Main.lean) → [ProSigmaHomConjecture/Main](../ProSigmaHomConjecture/Main.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L5) at line 5
+## Statement of `mvN`
 
-~~~lean
-theorem hv_holds : UnramifiedOnModelStatement := homConjecture_of_padicConstants (padicConstantsStatements_of_form_statements fun p _ => let ⟨u, _, v, w, x, y⟩ := differential_forms_all_statements p; ⟨u…
-~~~
+In this directory, [HomConjecture.Example](Example.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AlgebraicSubextensionFinite.lean](AlgebraicSubextensionFinite.lean#L67) at line 67
+- $\lbrace p : \mathbb{N} \rbrace$
 
-~~~lean
-theorem vs_holds₂ : SubPadicOfFinitelyGenerated := by
-~~~
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+- $\lbrace Q : \mathsf{Type} \rbrace$
+
+- $[ \mathsf{Group} \thinspace Q ]$
+
+- $[ \mathbf{N1} \thinspace Q ]$
+
+- $\lbrace g : \mathbb{N} \rbrace$
+
+- $\lbrace a \thinspace b : \mathsf{Fin} \thinspace g \to Q \rbrace$
+
+- $( h : \mathbf{N2} \thinspace p \thinspace a \thinspace b )$
+
+Here $\mathbf{N1}$ denotes `TopologicalSpace`, $\mathbf{N2}$ denotes `IsProPSurfaceGroup`.
+
+The conclusion is
+
+$$
+\exists x \thinspace y : Q , x \cdot y \ne y \cdot x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mvN
+    {p : ℕ}
+    [Fact p.Prime]
+    {Q : Type}
+    [Group Q]
+    [TopologicalSpace Q]
+    {g : ℕ}
+    {a b : Fin g → Q}
+    (h : IsProPSurfaceGroup p a b) :
+    ∃ x y : Q, x * y ≠ y * x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PurelyTranscendental<br/>Sources"]
+    m1["Example"]
+    m2["UnramifiedModelStatement"]
+    m3["NonabelianProPQuotient"]
+    m4["MaximalCyclicOrbits"]
+    m5["NonabelianOpenSubgroups"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[HomConjecture.PurelyTranscendentalSources](PurelyTranscendentalSources.lean) · [HomConjecture.Example](Example.lean) · [ProPGrothendieckConjecture.UnramifiedModelStatement](../UnramifiedModelStatement.lean) · [CurveGroupHomomorphisms.NonabelianProPQuotient](../CurveGroupHomomorphisms/NonabelianProPQuotient.lean) · [InertiaAndFiniteOrbits.MaximalCyclicOrbits](../MarkedGroups/InertiaAndFiniteOrbits/MaximalCyclicOrbits.lean) · [ProSigmaHomConjecture.NonabelianOpenSubgroups](../ProSigmaHomConjecture/NonabelianOpenSubgroups.lean)
 
 ## Files here
 
@@ -74,5 +129,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MarkedGroups | 3 | [HomConjecture/Example](Example.lean) → [InertiaAndFiniteOrbits/MaximalCyclicOrbits](../MarkedGroups/InertiaAndFiniteOrbits/MaximalCyclicOrbits.lean) |
 | Curves | 2 | [HomConjecture/Example](Example.lean) → [Part03/Part06](../Curves/Part03/Part06.lean) |
 | FreeGroupTowers | 2 | [HomConjecture/CurveOpenSubgroups](CurveOpenSubgroups.lean) → [FreeGroupTowers/BranchPointsConstantExtension](../FreeGroupTowers/BranchPointsConstantExtension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

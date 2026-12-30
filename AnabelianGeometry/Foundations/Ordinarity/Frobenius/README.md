@@ -16,17 +16,54 @@ One exit from this directory is [AlgebraicOverPrimeField](AlgebraicOverPrimeFiel
 
 [Frobenius/AlgebraicOverPrimeField](AlgebraicOverPrimeField.lean) → [FrobeniusEigenvectors/PicardTorsion](../../FundamentalGroups/FrobeniusEigenvectors/PicardTorsion.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AlgebraicOverPrimeField.lean](AlgebraicOverPrimeField.lean#L21) at line 21
+## Statement of `ConstantPreservingAutPowers.pow_zero_apply`
 
-~~~lean
-theorem isCharZeroOrAlgOverFinite_of_pow_eq_self {k : Type} [Field k] (q : ℕ) (hq : q.Prime)
-~~~
+In this directory, [Frobenius.ModelPowers](ModelPowers.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PlacesFixedByPower.lean](PlacesFixedByPower.lean#L73) at line 73
+$$
+( s : \mathbf{N1}_{3} \thinspace k \thinspace F )
+$$
 
-~~~lean
-theorem placeFixedByFrobeniusPow_of_zerosFinite (q : ℕ) (hZ : NonzeroFunctionZerosFinite.{u}) : PlaceFixedByFrobeniusPow.{u} q := by
-~~~
+- $( x : F )$
+
+Here $\mathbf{N1}$ denotes `ConstantPreservingAut`, $\mathbf{N2}$ denotes `ConstantPreservingAutPowers`.
+
+The conclusion is
+
+$$
+( \mathbf{N2} . \mathsf{pow} \thinspace s \thinspace 0 ) . \sigma \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ConstantPreservingAutPowers.pow_zero_apply
+    (s : ConstantPreservingAut₃ k F)
+    (x : F) :
+    (ConstantPreservingAutPowers.pow s 0).σ x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Model"]
+    m1["ModelPowers"]
+    m2["AutomorphismPowers"]
+    m3["Effective<br/>InvariantDivisors"]
+    m4["CanonicalClass"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Frobenius.Model](Model.lean) · [Frobenius.ModelPowers](ModelPowers.lean) · [Existence.AutomorphismPowers](../Existence/AutomorphismPowers.lean) · [PicardTorsionFiniteField.EffectiveInvariantDivisors](../../Curves/Curves/PicardTorsionFiniteField/EffectiveInvariantDivisors.lean) · [FiniteFieldCounts.CanonicalClass](../../Curves/Curves/FiniteFieldCounts/CanonicalClass.lean)
 
 ## Files here
 
@@ -68,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Characters | 7 | [Frobenius/Model](Model.lean) → [Characters/WeilPairingCharacters](../Characters/WeilPairingCharacters.lean) |
 | OrdinaryCover | 6 | [Frobenius/DescentToFiniteField](DescentToFiniteField.lean) → [OrdinaryCover/Main](../OrdinaryCover/Main.lean) |
 | FundamentalGroups | 4 | [Frobenius/AlgebraicOverPrimeField](AlgebraicOverPrimeField.lean) → [FrobeniusEigenvectors/PicardTorsion](../../FundamentalGroups/FrobeniusEigenvectors/PicardTorsion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

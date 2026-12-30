@@ -16,11 +16,48 @@ One exit from this directory is [IntegerFiltrations](IntegerFiltrations.lean), i
 
 [IntegerSteps/IntegerFiltrations](IntegerFiltrations.lean) → [HarderNarasimhan/DirectSum](../DirectSum.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IntegerFiltrations.lean](IntegerFiltrations.lean#L130) at line 130
+## Statement of `IntStep.addConst`
 
-~~~lean
-theorem IntStep.nrm_sq (h : IntStep z) {R : ℕ} (hR : Within z R) :
-~~~
+In this directory, [IntegerSteps.IntegerFiltrations](IntegerFiltrations.lean#L78) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( h : \mathsf{IntStep} \thinspace z )$
+
+- $( q : \mathbb{Z} )$
+
+The conclusion is
+
+$$
+\mathsf{IntStep} \thinspace ( z . \mathsf{addConst} \thinspace q )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IntStep.addConst
+    (h : IntStep z)
+    (q : ℤ) :
+    IntStep (z.addConst q)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Associativity"]
+    m1["IntegerFiltrations"]
+    m2["DirectSum"]
+    m3["ShiftsTriangularCounts"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Filtrations.Associativity](../../Preliminaries/Filtrations/Associativity.lean) · [IntegerSteps.IntegerFiltrations](IntegerFiltrations.lean) · [HarderNarasimhan.DirectSum](../DirectSum.lean) · [Gap.ShiftsTriangularCounts](../../../../AbelianVarieties/PadicPeriodBound/JetGap/Gap/ShiftsTriangularCounts.lean)
 
 ## Files here
 
@@ -46,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AbelianVarieties | 1 | [IntegerSteps/IntegerFiltrations](IntegerFiltrations.lean) → [Gap/ShiftsTriangularCounts](../../../../AbelianVarieties/PadicPeriodBound/JetGap/Gap/ShiftsTriangularCounts.lean) |
 | DirectSum.lean | 1 | [IntegerSteps/IntegerFiltrations](IntegerFiltrations.lean) → [HarderNarasimhan/DirectSum](../DirectSum.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [ModuleTopology](ModuleTopology.lean), imported 
 
 [TopologicalAlgebra/ModuleTopology](ModuleTopology.lean) → [DedekindDomain/CompletionBaseChange](../DedekindDomain/CompletionBaseChange.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ModuleTopology.lean](ModuleTopology.lean#L497) at line 497
+## Statement of `continuousSMulDiscrete_iff`
 
-~~~lean
-lemma _root_.Module.Finite.secondCountableTopology_of_finite (R M : Type*)
-~~~
+In this directory, [TopologicalAlgebra.ContinuousDiscreteAction](ContinuousDiscreteAction.lean#L10) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UniformRingCompletion.lean](UniformRingCompletion.lean#L32) at line 32
+- $[ \mathbf{N1} \thinspace M ]$
 
-~~~lean
-theorem mapSemialgHom_coe {α : Type*} [CommRing α] [UniformSpace α]
-~~~
+- $[ \mathbf{N2} \thinspace M ]$
+
+Here $\mathbf{N1}$ denotes `TopologicalSpace`, $\mathbf{N2}$ denotes `DiscreteTopology`, $\mathbf{N3}$ denotes `ContinuousSMulDiscrete`.
+
+The conclusion is
+
+$$
+\mathbf{N3} \thinspace G \thinspace M \leftrightarrow \mathsf{ContinuousSMul} \thinspace G \thinspace M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma continuousSMulDiscrete_iff
+    [TopologicalSpace M]
+    [DiscreteTopology M] :
+    ContinuousSMulDiscrete G M ↔ ContinuousSMul G M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ContinuousDiscreteAction"]
+    m1["SmoothVectors"]
+    m2["SmoothAutomorphic<br/>Function"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[TopologicalAlgebra.ContinuousDiscreteAction](ContinuousDiscreteAction.lean) · [LocalHecke.SmoothVectors](../LocalHecke/SmoothVectors.lean) · [AutomorphicForm.SmoothAutomorphicFunction](../AutomorphicForm/SmoothAutomorphicFunction.lean)
 
 ## Files here
 
@@ -54,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | DedekindDomain | 2 | [TopologicalAlgebra/ModuleTopology](ModuleTopology.lean) → [DedekindDomain/CompletionBaseChange](../DedekindDomain/CompletionBaseChange.lean) |
 | LocalHecke | 1 | [TopologicalAlgebra/ContinuousDiscreteAction](ContinuousDiscreteAction.lean) → [LocalHecke/SmoothVectors](../LocalHecke/SmoothVectors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,55 @@ One exit from this directory is [MaximalUnramifiedExtension](MaximalUnramifiedEx
 
 [UnramifiedTowers/MaximalUnramifiedExtension](MaximalUnramifiedExtension.lean) → [GaussValuation/Statements](../../Valuations/GaussValuation/Statements.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MaximalUnramifiedExtension.lean](MaximalUnramifiedExtension.lean#L10) at line 10
+## Statement of `mem_act`
 
-~~~lean
-def Mx (Ω L A : Type) [Field Ω] [Field L] [Field A] [Algebra Ω L] [Algebra L A] : IntermediateField L A :=
-~~~
+In this directory, [UnramifiedTowers.Conjugation](Conjugation.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statements.lean](Statements.lean#L12) at line 12
+- $( g : \mathsf{GK} \thinspace K )$
 
-~~~lean
-def L0 : Prop := ForallOpenSubgroupPlaceData fun K _ _ S W => ∀ (W' : Subgroup (HE.GK K)) (δ : HE.Cl K)
-~~~
+- $( u : \mathbf{N1} \thinspace ( \mathsf{Cl} \thinspace K ) )$
+
+- $( x : \mathsf{Cl} \thinspace K )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+x \in \mathsf{act} \thinspace g \thinspace u \leftrightarrow g . \mathsf{symm} \thinspace x \in u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_act
+    (g : GK K)
+    (u : ValuationSubring (Cl K))
+    (x : Cl K) :
+    x ∈ act g u ↔ g.symm x ∈ u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlacesOffS"]
+    m1["Conjugation"]
+    m2["DegreeOneElement"]
+    m3["GeneralBase"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[UnramifiedTowers.PlacesOffS](PlacesOffS.lean) · [UnramifiedTowers.Conjugation](Conjugation.lean) · [VirtualRepresentations.DegreeOneElement](../../GaloisRepresentations/VirtualRepresentations/DegreeOneElement.lean) · [OuterAction.GeneralBase](../../GaloisRepresentations/OuterAction/GeneralBase.lean) · [VirtualRepresentations.Main](../../GaloisRepresentations/VirtualRepresentations/Main.lean)
 
 ## Files here
 
@@ -62,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Statements | 5 | [UnramifiedTowers/Statements](Statements.lean) → [PointsAtInertPlaces/UniformiserRootInertia](../../Statements/PointsAtInertPlaces/UniformiserRootInertia.lean) |
 | GaloisRepresentations | 3 | [UnramifiedTowers/Conjugation](Conjugation.lean) → [VirtualRepresentations/DegreeOneElement](../../GaloisRepresentations/VirtualRepresentations/DegreeOneElement.lean) |
 | Valuations | 1 | [UnramifiedTowers/MaximalUnramifiedExtension](MaximalUnramifiedExtension.lean) → [GaussValuation/Statements](../../Valuations/GaussValuation/Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [GrowthSpaceSplitting/Main](Main.lean) → [DifferentialModules/PointFamily](../PointFamily.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `spl_Φ_zero`
 
-~~~lean
-theorem spl_main (CC : Type) [NontriviallyNormedField CC] [IsUltrametricDist CC] [CompleteSpace CC]
-~~~
+In this directory, [GrowthSpaceSplitting.Intertwining](Intertwining.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Intertwining.lean](Intertwining.lean#L126) at line 126
+- $( b : \mathsf{Fin} \thinspace m \to \mathsf{Fin} \thinspace r \to \Psi )$
 
-~~~lean
-theorem spl_slow_gr (α : CC) (ρ q : ℝ) (hρ : ρ ≤ q) (c : Fin m → y.Ψ)
-~~~
+Here $\mathbf{N1}$ denotes `spl_`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \Phi \thinspace b \thinspace 0 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem spl_Φ_zero
+    (b : Fin m → Fin r → Ψ) :
+    spl_Φ b 0 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CoordinateOperator"]
+    m1["Intertwining"]
+    m2["PolynomialValueNorms"]
+    m3["RootCluster<br/>Splitting.Main"]
+    m4["GrowthSpace<br/>Splitting.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[GrowthSpaceSplitting.CoordinateOperator](CoordinateOperator.lean) · [GrowthSpaceSplitting.Intertwining](Intertwining.lean) · [SchwarzLemma.PolynomialValueNorms](../../SchwarzLemma/PolynomialValueNorms.lean) · [RootClusterSplitting.Main](../../RootClusterSplitting/Main.lean) · [GrowthSpaceSplitting.Main](Main.lean)
 
 ## Files here
 
@@ -56,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PointFamily.lean | 1 | [GrowthSpaceSplitting/Main](Main.lean) → [DifferentialModules/PointFamily](../PointFamily.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [SteinbergRankThr
 
 [Modules/Main](Main.lean) → [Picard/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L71) at line 71
+## Statement of `term`
 
-~~~lean
-theorem Windows.exists_limits (leafy : W.HasExactLeafNets 𝓛) (rules : HasRules v.frames) {y : ι → v.variety.Cl} (prim : ∀ i, v.H ⬝ y i = 0)
-~~~
+In this directory, [Modules.FlatRoots](FlatRoots.lean#L138) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RescalingLimit.lean](RescalingLimit.lean#L51) at line 51
+- $\lbrace e \rbrace$
 
-~~~lean
-theorem hasRules : HasRules v.frames := by
-~~~
+- $( l : e \le g )$
+
+The conclusion is
+
+$$
+\exists a \le h , d \thinspace e = X . d \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem term
+    {e}
+    (l : e ≤ g) :
+    ∃ a ≤ h, d e = X.d a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SingleFactor"]
+    m1["FlatRoots"]
+    m2["Factors"]
+    m3["TwoFactors"]
+    m4["PairProduct"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Modules.SingleFactor](SingleFactor.lean) · [Modules.FlatRoots](FlatRoots.lean) · [Cancellation.Factors](IntersectionNumbers/Cancellation/Factors.lean) · [IntersectionNumbers.TwoFactors](IntersectionNumbers/TwoFactors.lean) · [Modules.PairProduct](PairProduct.lean)
 
 ## Subdirectories
 
@@ -79,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Nets | 6 | [Modules/BranchesRoots](BranchesRoots.lean) → [Nets/IntegralOperators](../Nets/IntegralOperators.lean) |
 | Main.lean | 2 | [Modules/Main](Main.lean) → [Picard/Main](../Main.lean) |
 | TorsionQuotient.lean | 2 | [Modules/BranchesRoots](BranchesRoots.lean) → [Picard/TorsionQuotient](../TorsionQuotient.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

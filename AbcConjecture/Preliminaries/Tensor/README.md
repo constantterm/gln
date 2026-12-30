@@ -16,17 +16,47 @@ One exit from this directory is [SpectralPoints/Identities](SpectralPoints/Ident
 
 [SpectralPoints/Identities](SpectralPoints/Identities.lean) → [Routing/TreeMetricCuts](../../Foundations/Spectral/Routing/TreeMetricCuts.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [SpectralPoints/Identities.lean](SpectralPoints/Identities.lean#L139) at line 139
+## Statement of `ind_mul`
 
-~~~lean
-lemma Res.name {τ : Type} [Fintype τ] {Z : τ → Type} [∀ t, Fintype (Z t)] {S : τ → (V → X) → K}
-~~~
+In this subtree, [SpectralPoints.Gauges](SpectralPoints/Gauges.lean#L92) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SpectralPoints/RoutingNetwork.lean](SpectralPoints/RoutingNetwork.lean#L34) at line 34
+- $( p \thinspace q : \mathsf{Prop} )$
 
-~~~lean
-lemma gens (a : ℕ) (h : k ≤ a * a) : ∃ g : Fin (4 ^ a) → Bits k, ∀ ξ ≠ 0,
-~~~
+The conclusion is
+
+$$
+( \mathsf{ind} \thinspace p \cdot \mathsf{ind} \thinspace q : K ) = \mathsf{ind} \thinspace ( p \land q )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma ind_mul
+    (p q : Prop) :
+    (ind p * ind q : K) = ind (p ∧ q)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Gauges"]
+    m2["ConeDuality"]
+    m3["Metric"]
+    m4["WeightedConstraints"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[SpectralPoints.Defs](SpectralPoints/Defs.lean) · [SpectralPoints.Gauges](SpectralPoints/Gauges.lean) · [SpectralPoints.ConeDuality](SpectralPoints/ConeDuality.lean) · [SpectralPoints.Metric](SpectralPoints/Metric.lean) · [SortingNetworks.WeightedConstraints](SortingNetworks/WeightedConstraints.lean)
 
 ## Subdirectories
 
@@ -48,5 +78,3 @@ lemma gens (a : ℕ) (h : k ≤ a * a) : ∃ g : Fin (4 ^ a) → Bits k, ∀ ξ 
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Foundations | 12 | [SpectralPoints/Identities](SpectralPoints/Identities.lean) → [Routing/TreeMetricCuts](../../Foundations/Spectral/Routing/TreeMetricCuts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [WeightOneHomomorphisms](WeightOneHomomorphisms.
 
 [SemidirectProductTransfer/WeightOneHomomorphisms](WeightOneHomomorphisms.lean) → [CrossedProducts/ToSemidirect](../../HomologyCharacter/ClosedSurfaceGroups/CrossedProducts/ToSemidirect.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [WeightOneHomomorphisms.lean](WeightOneHomomorphisms.lean#L38) at line 38
+## Statement of `towers_points_pass_to_semidirect_atEveryPrime`
 
-~~~lean
-theorem weightOneForm_transfer_of_mulEquiv_atEveryPrime {KK : Type} [Field KK] [Algebra (Qb p) KK] {x : KK} {a : X.F → KK → KK} {a' : X'.F → KK → KK}
-~~~
+In this directory, [SemidirectProductTransfer.Main](Main.lean#L14) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L14) at line 14
+Here $\mathbf{N1}$ denotes `Trf_Cut_atEveryPrime`.
 
-~~~lean
-theorem towers_points_pass_to_semidirect_atEveryPrime : Trf_Cut_atEveryPrime p := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem towers_points_pass_to_semidirect_atEveryPrime :
+    Trf_Cut_atEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SemidirectToCrossed"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Nonsplit<br/>CompleteCurves.SemidirectProductTransfer.Main"]
+    m2["TowerTransport.Main"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>NonsplitCompleteCurves.SemidirectProductTransfer.Main"]
+    m4["LocalTheorem"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SemidirectProductTransfer.SemidirectToCrossed](SemidirectToCrossed.lean) · [SemidirectProductTransfer.Main](Main.lean) · [TowerTransport.Main](../../CompleteCurvesLocal/TowerTransport/Main.lean) · [SemidirectProductTransfer.Main](../../../../AbsoluteGrothendieckConjecture/NonsplitCompleteCurves/SemidirectProductTransfer/Main.lean) · [NonsplitCompleteCurves.LocalTheorem](../LocalTheorem.lean)
 
 ## Files here
 
@@ -58,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | HomologyCharacter | 1 | [SemidirectProductTransfer/WeightOneHomomorphisms](WeightOneHomomorphisms.lean) → [CrossedProducts/ToSemidirect](../../HomologyCharacter/ClosedSurfaceGroups/CrossedProducts/ToSemidirect.lean) |
 | LocalTheorem.lean | 1 | [SemidirectProductTransfer/Main](Main.lean) → [NonsplitCompleteCurves/LocalTheorem](../LocalTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

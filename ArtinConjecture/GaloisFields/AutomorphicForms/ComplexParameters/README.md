@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [ComplexParameters/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L14) at line 14
+## Statement of `conjParameter_conjParameter₃`
 
-~~~lean
-theorem baseChangeAtInfinityOfMultOne_holds₂ : ArtinGalois.Fam.BaseChangeAtInfinityOfMultOne := by
-~~~
+In this directory, [ComplexParameters.Defs](Defs.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L160) at line 160
+- $( P : \mathsf{Multiset} \thinspace ( \mathbb{Z} \times \mathbb{C} ) )$
 
-~~~lean
-theorem parameterAtEmbedding_zero (e : k →+* ℂ) : pE (fun _ _ => 0 : ∀ w : InfinitePlace k, w.IsComplex → Multiset (ℤ × ℂ)) e = 0 := by
-~~~
+The conclusion is
+
+$$
+\mathsf{ng} \thinspace ( \mathsf{ng} \thinspace P ) = P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conjParameter_conjParameter₃
+    (P : Multiset (ℤ × ℂ)) :
+    ng (ng P) = P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Existence"]
+    m1["Defs"]
+    m2["Main"]
+    m3["CuspidalRepresentation"]
+    m4["Infinitesimal<br/>CharacterBaseChange"]
+    m5["ComplexParameter"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ArchimedeanParameter.Existence](../../RealGroups/ArchimedeanParameter/Existence.lean) · [ComplexParameters.Defs](Defs.lean) · [InfinitesimalCharacter.Main](../InfinitesimalCharacter/Main.lean) · [SpanOfForm.CuspidalRepresentation](../SpanOfForm/CuspidalRepresentation.lean) · [ComplexParameters.InfinitesimalCharacterBaseChange](InfinitesimalCharacterBaseChange.lean) · [CyclicBaseChange.ComplexParameter](../../../SolubleLayers/AutomorphicForms/CyclicBaseChange/ComplexParameter.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 6 | [ComplexParameters/Main](Main.lean) → [AutomorphicFamilies/TowerOfLevels](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/TowerOfLevels.lean) |
 | AllFieldsProofs | 1 | [ComplexParameters/Main](Main.lean) → [Descent/CyclicBaseChange](../../../AllFieldsProofs/AutomorphicForms/Descent/CyclicBaseChange.lean) |
 | Assembly | 1 | [ComplexParameters/Main](Main.lean) → [HidaFamilies/AutomorphicHypotheses](../../Assembly/HidaFamilies/AutomorphicHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

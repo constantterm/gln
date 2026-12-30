@@ -16,17 +16,56 @@ One exit from this directory is [GaussRing](GaussRing.lean), imported by [Recipr
 
 [KummerCover/GaussRing](GaussRing.lean) → [Prym/SpecialiseKummer](../../../ReciprocityLaw/Prym/SpecialiseKummer.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GaussRing.lean](GaussRing.lean#L15) at line 15
+## Statement of `goodReduction_red_add₂`
 
-~~~lean
-theorem kummer_gauss_ring_exists : GaussRingOfKummerExtension.{u} := by
-~~~
+In this directory, [KummerCover.ReductionOfPlaces](ReductionOfPlaces.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statements.lean](Statements.lean#L14) at line 14
+- $( G : \mathsf{GoodRed} \thinspace E \thinspace O \thinspace F \thinspace \mathsf{Fb} )$
 
-~~~lean
-def GaussRingOfKummerExtension : Prop :=
-~~~
+- $\lbrace a \thinspace b : F \rbrace$
+
+- $( \mathsf{ha} : a \in G . A )$
+
+- $( \mathsf{hb} : b \in G . A )$
+
+The conclusion is
+
+$$
+G . \mathsf{red} \thinspace ( a + b ) = G . \mathsf{red} \thinspace a + G . \mathsf{red} \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem goodReduction_red_add₂
+    (G : GoodRed E O F Fb)
+    {a b : F}
+    (ha : a ∈ G.A)
+    (hb : b ∈ G.A) :
+    G.red (a + b) = G.red a + G.red b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["ReductionOfPlaces"]
+    m2["GaloisExtension"]
+    m3["RankOne"]
+    m4["PlaceReduction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[KummerCover.Statements](Statements.lean) · [KummerCover.ReductionOfPlaces](ReductionOfPlaces.lean) · [KummerCover.GaloisExtension](GaloisExtension.lean) · [GoodReduction.RankOne](../../Curves/Curves/GoodReduction/RankOne.lean) · [KummerReduction.PlaceReduction](../../Curves/KummerReduction/PlaceReduction.lean)
 
 ## Files here
 
@@ -65,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CurvesGoodReduction | 3 | [KummerCover/Statements](Statements.lean) → [FunctionFields/DegreeOverSimpleSubfield](../../CurvesGoodReduction/FunctionFields/DegreeOverSimpleSubfield.lean) |
 | ReciprocityLaw | 2 | [KummerCover/GaussRing](GaussRing.lean) → [Prym/SpecialiseKummer](../../../ReciprocityLaw/Prym/SpecialiseKummer.lean) |
 | Valuations | 2 | [KummerCover/ValuationRingExtension](ValuationRingExtension.lean) → [GaussPoints/CompositeExtension](../../Valuations/GaussPoints/CompositeExtension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

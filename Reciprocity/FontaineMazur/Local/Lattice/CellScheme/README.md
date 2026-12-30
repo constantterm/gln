@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Lattice/Shape/To
 
 [CellScheme/Main](Main.lean) → [Shape/TowerRepresentation](../Shape/TowerRepresentation.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L151) at line 151
+## Statement of `exists_cell`
 
-~~~lean
-theorem Probe.Fits.coarser {T : Sites K Λ} {V : Type} [Fintype V] {C : Probe T V} {bad bad' g g' j top} (h : C.Fits bad g j top)
-~~~
+In this directory, [CellScheme.Tiling](Tiling.lean#L142) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SmallDefects.lean](SmallDefects.lean#L113) at line 113
+- $\lbrace w \rbrace$
 
-~~~lean
-theorem isFibre_of_agreesOn (C : Probe T V) {h : Point G A} {F : T.Place → Point G A} {F' : T.Place → RealFiltration G.Sub}
-~~~
+- $( h : \tau . \mathsf{marking} \thinspace y \thinspace z \thinspace w \ne 0 )$
+
+The conclusion is
+
+$$
+\exists k , \tau . \mathsf{cell} \thinspace ( y^{-1} \cdot w ) = \mathsf{some} \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_cell
+    {w}
+    (h : τ.marking y z w ≠ 0) :
+    ∃ k, τ.cell (y⁻¹ * w) = some k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmallDefects"]
+    m1["Tiling"]
+    m2["Cells"]
+    m3["Barycentre"]
+    m4["BalancedWeights"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CellScheme.SmallDefects](SmallDefects.lean) · [CellScheme.Tiling](Tiling.lean) · [Fibres.Cells](../../Fibres/Cells.lean) · [SharpCells.Barycentre](../../Fibres/SharpCells/Barycentre.lean) · [CellScheme.BalancedWeights](BalancedWeights.lean)
 
 ## Files here
 
@@ -61,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | DiagonalCongruence.lean | 1 | [CellScheme/SmallDefects](SmallDefects.lean) → [Lattice/DiagonalCongruence](../DiagonalCongruence.lean) |
 | Shape | 1 | [CellScheme/Main](Main.lean) → [Shape/TowerRepresentation](../Shape/TowerRepresentation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

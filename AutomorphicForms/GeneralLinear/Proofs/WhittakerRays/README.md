@@ -16,17 +16,47 @@ One exit from this directory is [IwahoriExponentProducts](IwahoriExponentProduct
 
 [WhittakerRays/IwahoriExponentProducts](IwahoriExponentProducts.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IwahoriExponentProducts.lean](IwahoriExponentProducts.lean#L9) at line 9
+## Statement of `card_tensor_eq_mul₃`
 
-~~~lean
-theorem main : GeneralLinearForms.AdelicAnalysis.AdelesLocallyCompact → St_o0 → St_o3 → St_o4 → St_mul → IwahoriExponentsMultiply := by
-~~~
+In this directory, [WhittakerRays.MultisetCounts](MultisetCounts.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ResidueCardinality.lean](ResidueCardinality.lean#L10) at line 10
+- $( A \thinspace B : \mathsf{Multiset} \thinspace \mathbb{C} )$
 
-~~~lean
-theorem one_lt_q {k : Type} [Field k] [NumberField k] (v : Pl k) : 1 < q v := by
-~~~
+The conclusion is
+
+$$
+( \mathsf{ten} \thinspace A \thinspace B ) . \mathsf{card} = A . \mathsf{card} \cdot B . \mathsf{card}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem card_tensor_eq_mul₃
+    (A B : Multiset ℂ) :
+    (ten A B).card = A.card * B.card
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["MultisetCounts"]
+    m2["IwahoriExponentProducts"]
+    m3["IwahoriFixedVectors"]
+    m4["PrincipalSeries"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[WhittakerRays.Statement](../../WhittakerRays/Statement.lean) · [WhittakerRays.MultisetCounts](MultisetCounts.lean) · [WhittakerRays.IwahoriExponentProducts](IwahoriExponentProducts.lean) · [GammaFactorSteps.IwahoriFixedVectors](../GammaMultiplicativity/GammaFactorSteps/IwahoriFixedVectors.lean) · [GammaFactorSteps.PrincipalSeries](../GammaMultiplicativity/GammaFactorSteps/PrincipalSeries.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanConverse | 2 | [WhittakerRays/ResidueCardinality](ResidueCardinality.lean) → [GlobalZetaIntegrals/Duals](../ArchimedeanConverse/GlobalZetaIntegrals/Duals.lean) |
 | EveryPlace | 1 | [WhittakerRays/IwahoriExponentProducts](IwahoriExponentProducts.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) |
 | GammaPoleCount | 1 | [WhittakerRays/ResidueCardinality](ResidueCardinality.lean) → [GammaPoleCount/DualFunctions](../GammaPoleCount/DualFunctions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

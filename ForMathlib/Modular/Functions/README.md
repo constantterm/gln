@@ -16,17 +16,49 @@ One exit from this directory is [Basic](Basic.lean), imported by [Modular/Forms/
 
 [Functions/Basic](Basic.lean) → [Forms/Arithmetic](../Forms/Arithmetic.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L228) at line 228
+## Statement of `exists_coe_eq`
 
-~~~lean
-theorem exists_sheet_map_apply_eq_of_isConjugate [Fintype ι] (hj : σ (jInvariant τ) = jInvariant τ')
-~~~
+In this directory, [Functions.Basic](Basic.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalIntersection.lean](LocalIntersection.lean#L152) at line 152
+- $( g : \mathsf{SL} ( 2 , \mathsf{ZMod} \thinspace N ) )$
 
-~~~lean
-theorem valuation_taylorCoeff_le (nonCM : HasNoComplexMultiplication P) {μ : ℕ} (hμ : μ ≤ orderAt f P)
-~~~
+The conclusion is
+
+$$
+\exists \gamma : \mathsf{SL} ( 2 , \mathbb{Z} ) , \gamma = g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_coe_eq
+    (g : SL(2, ZMod N)) :
+    ∃ γ : SL(2, ℤ), γ = g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LemmasPart03"]
+    m1["Functions.Basic"]
+    m2["Valuation.Basic"]
+    m3["JInvariantExpansion"]
+    m4["InvariantDerivative"]
+    m5["Arithmetic"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility02.LemmasPart03](../../Compatibility02/LemmasPart03.lean) · [Functions.Basic](Basic.lean) · [Valuation.Basic](../../Valuation/Basic.lean) · [Expansions.JInvariantExpansion](../Expansions/JInvariantExpansion.lean) · [Functions.InvariantDerivative](InvariantDerivative.lean) · [Forms.Arithmetic](../Forms/Arithmetic.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaussianModel | 3 | [Functions/LocalIntersection](LocalIntersection.lean) → [SerreUniformity/LeadingCoefficient](../../../GaussianModel/AbcAndZeta/Corollaries/SerreUniformity/LeadingCoefficient.lean) |
 | Galois | 1 | [Functions/LocalIntersection](LocalIntersection.lean) → [Galois/JInvariantPoles](../Galois/JInvariantPoles.lean) |
 | Hecke | 1 | [Functions/LineUnit](LineUnit.lean) → [Hecke/Height](../Hecke/Height.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

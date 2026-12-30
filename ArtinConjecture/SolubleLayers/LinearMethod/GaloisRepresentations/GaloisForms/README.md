@@ -16,17 +16,52 @@ One exit from this directory is [Family](Family.lean), imported by [GaloisRepres
 
 [GaloisForms/Family](Family.lean) → [Assembly/Main](../Assembly/Main.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Family.lean](Family.lean#L52) at line 52
+## Statement of `GaloisFormIrreducibility.of_commutator`
 
-~~~lean
-theorem Sys.genericKuriharaRelation_of_slices [IsDomain Λ] {θ : Sys D Λ} {ρ} (hρ : IsDet ρ θ.H)
-~~~
+In this directory, [GaloisForms.Irreducibility](Irreducibility.lean#L137) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L15) at line 15
+- $\lbrace g : D . \mathsf{GK} \rbrace$
 
-~~~lean
-structure IsCycle (v : Place p) (c : Chain K R ν) : Prop where
-~~~
+- $( h : g \in \mathsf{commutator} \thinspace D . \mathsf{GK} )$
+
+The conclusion is
+
+$$
+\mathsf{eps} \thinspace p \thinspace g = 1 \land D . B . \mathsf{ell} \thinspace g = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem GaloisFormIrreducibility.of_commutator
+    {g : D.GK}
+    (h : g ∈ commutator D.GK) :
+    eps p g = 1 ∧ D.B.ell g = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Axis"]
+    m1["Irreducibility"]
+    m2["RepresentationDefs"]
+    m3["FrobeniusPolynomials"]
+    m4["Deformation"]
+    m5["Descent"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Slice.Axis](../../../FittingIdeals/Slice/Axis.lean) · [GaloisForms.Irreducibility](Irreducibility.lean) · [Patching.RepresentationDefs](../Patching/RepresentationDefs.lean) · [Slice.FrobeniusPolynomials](../../../FittingIdeals/Slice/FrobeniusPolynomials.lean) · [GaloisRepresentations.Deformation](../Deformation.lean) · [BoundaryRing.Descent](../BoundaryRing/Descent.lean)
 
 ## Files here
 
@@ -63,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BoundaryRing | 1 | [GaloisForms/Irreducibility](Irreducibility.lean) → [BoundaryRing/Descent](../BoundaryRing/Descent.lean) |
 | Crystalline | 1 | [GaloisForms/Defs](Defs.lean) → [Crystalline/GlobalDefs](../../Crystalline/GlobalDefs.lean) |
 | Deformation.lean | 1 | [GaloisForms/Irreducibility](Irreducibility.lean) → [GaloisRepresentations/Deformation](../Deformation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

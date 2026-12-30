@@ -16,11 +16,50 @@ One exit from this directory is [OnePrime](OnePrime.lean), imported by [WittJets
 
 [PrimeCongruence/OnePrime](OnePrime.lean) → [LiouvillePoints/Congruence](../Congruence.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [OnePrime.lean](OnePrime.lean#L56) at line 56
+## Statement of `bar_step_le`
 
-~~~lean
-theorem rel_step_window_le_dist (hz : (range z.step).Finite) (hz' : (range z'.step).Finite) (c : ℝ) {φ : ℝ} (hφ : 0 ≤ φ) :
-~~~
+In this directory, [PrimeCongruence.OnePrime](OnePrime.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{hz} : ( \mathsf{range} \thinspace z . \mathsf{step} ) . \mathsf{Finite} )$
+
+- $( c : \mathbb{R} )$
+
+The conclusion is
+
+$$
+v . \mathsf{bar} \thinspace ( z . \mathsf{step} \thinspace c ) \le v . T . \mathsf{pw} \thinspace c \thinspace ( v . \mathsf{joinMap} \thinspace z ) . \mathsf{pt} . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bar_step_le
+    (hz : (range z.step).Finite)
+    (c : ℝ) :
+    v.bar (z.step c) ≤ v.T.pw c (v.joinMap z).pt.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Places"]
+    m1["OnePrime"]
+    m2["RayIntegralFormula"]
+    m3["RelativeLengthPower"]
+    m4["Congruence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Places.Places](../../../Places/Places.lean) · [PrimeCongruence.OnePrime](OnePrime.lean) · [Place.RayIntegralFormula](../../../Places/Place/RayIntegralFormula.lean) · [DefinableSubmodules.RelativeLengthPower](../../../Preliminaries/DefinableSubmodules/RelativeLengthPower.lean) · [LiouvillePoints.Congruence](../Congruence.lean)
 
 ## Files here
 
@@ -46,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Congruence.lean | 1 | [PrimeCongruence/OnePrime](OnePrime.lean) → [LiouvillePoints/Congruence](../Congruence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [TraceFormWeight/Main](Main.lean) → [Splitting/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L103) at line 103
+## Statement of `traceFormSemiInvariantWeight_of_factorial_of_koszul`
 
-~~~lean
-theorem traceFormSemiInvariantWeight_of_factorial_of_koszul (p : ℕ) [Fact p.Prime] : Fact_Cut p → Kos_Cut p → Dp_Cut p → TraceFormSemiInvariantWeight p := by
-~~~
+In this directory, [TraceFormWeight.Main](Main.lean#L103) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SemiInvariance.lean](SemiInvariance.lean#L80) at line 80
+- $( p : \mathbb{N} )$
 
-~~~lean
-theorem traceForm_semiInvariant (hF : UniqueFactorizationMonoid (padicIntMvPowerSeries p A.h)) (hA : A.Ok) (hA0 : A.Act0 act U N T) {r : ℕ}
-~~~
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+Here $\mathbf{N1}$ denotes `Fact_Cut`, $\mathbf{N2}$ denotes `Kos_Cut`, $\mathbf{N3}$ denotes `Dp_Cut`, $\mathbf{N4}$ denotes `TraceFormSemiInvariantWeight`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p \to \mathbf{N2} \thinspace p \to \mathbf{N3} \thinspace p \to \mathbf{N4} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem traceFormSemiInvariantWeight_of_factorial_of_koszul
+    (p : ℕ)
+    [Fact p.Prime] :
+    Fact_Cut p → Kos_Cut p → Dp_Cut p → TraceFormSemiInvariantWeight p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SemiInvariance"]
+    m1["TraceFormWeight.Main"]
+    m2["Determinant<br/>WeightStatement"]
+    m3["Splitting.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[TraceFormWeight.SemiInvariance](SemiInvariance.lean) · [TraceFormWeight.Main](Main.lean) · [Splitting.DeterminantWeightStatement](../DeterminantWeightStatement.lean) · [Splitting.Main](../Main.lean)
 
 ## Files here
 
@@ -55,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [TraceFormWeight/Main](Main.lean) → [Splitting/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

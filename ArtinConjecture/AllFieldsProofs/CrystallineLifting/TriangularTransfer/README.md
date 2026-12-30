@@ -16,17 +16,47 @@ One exit from this directory is [Trans](Trans.lean), imported by [DeformationCom
 
 [TriangularTransfer/Trans](Trans.lean) → [Families/Passage](../../DeformationComponents/Families/Passage.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Trans.lean](Trans.lean#L84) at line 84
+## Statement of `periodAlgebraMap_padicInt`
 
-~~~lean
-theorem exists_period {𝒦 : PField p} [FiniteDimensional ℚ_[p] 𝒦] (p2 : p ≠ 2) (hA : FF p A)
-~~~
+In this directory, [TriangularTransfer.Trans](Trans.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Core.lean](Core.lean#L63) at line 63
+- $( z : \mathbb{Z} \mathbf{N1} [ p ] )$
 
-~~~lean
-theorem vanish {K : PField p} [FiniteDimensional ℚ_[p] K] (F : Blk.Frame K) (p2 : p ≠ 2) {E' : PadicHodge.PadicCoeffField p}
-~~~
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\mathsf{aB} \thinspace A \thinspace ( \mathsf{algebraMap} \thinspace \mathbb{Z} \mathbf{N1} [ p ] \thinspace A \thinspace z ) = \mathsf{zB} \thinspace p \thinspace A \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem periodAlgebraMap_padicInt
+    (z : ℤ_[p]) :
+    aB A (algebraMap ℤ_[p] A z) = zB p A z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Core"]
+    m1["Trans"]
+    m2["Defs"]
+    m3["Passage"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[TriangularTransfer.Core](Core.lean) · [TriangularTransfer.Trans](Trans.lean) · [PeriodModules.Defs](../../../../Reciprocity/RegularWeight/PadicHodgeTheory/PeriodModules/Defs.lean) · [Families.Passage](../../DeformationComponents/Families/Passage.lean)
 
 ## Files here
 
@@ -54,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 1 | [TriangularTransfer/Trans](Trans.lean) → [Families/Passage](../../DeformationComponents/Families/Passage.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

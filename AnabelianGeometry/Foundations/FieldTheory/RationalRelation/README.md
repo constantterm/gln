@@ -16,17 +16,59 @@ One exit from this directory is [RootOfUnityRatio](RootOfUnityRatio.lean), impor
 
 [RationalRelation/RootOfUnityRatio](RootOfUnityRatio.lean) → [ConstantCusps/ConjugateFrobeniusPowers](../../FundamentalGroups/ConstantCusps/ConjugateFrobeniusPowers.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RootOfUnityRatio.lean](RootOfUnityRatio.lean#L41) at line 41
+## Statement of `pow_pow_mul_eq_self_of_pow_pow_eq_self₆`
 
-~~~lean
-theorem galois_div_root_mem_kSet {K : Type} [Field K] {p : ℕ} [Fact p.Prime] [CharP (HE.Cl K) p]
-~~~
+In this directory, [RationalRelation.Statements](Statements.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Closed.lean](Closed.lean#L47) at line 47
+- $\lbrace M : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem geometric_identity_set_isClosed : GeometricIdentitySetClosed := by
-~~~
+- $[ \mathsf{Monoid} \thinspace M ]$
+
+- $\lbrace p \thinspace n : \mathbb{N} \rbrace$
+
+- $\lbrace x : M \rbrace$
+
+- $( h : x^{( p^{n} )} = x )$
+
+The conclusion is
+
+$$
+\forall k , x^{( p^{( n \cdot k )} )} = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pow_pow_mul_eq_self_of_pow_pow_eq_self₆
+    {M : Type}
+    [Monoid M]
+    {p n : ℕ}
+    {x : M}
+    (h : x ^ (p ^ n) = x) :
+    ∀ k, x ^ (p ^ (n * k)) = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConstantAutomorphism<br/>Limits.Statements"]
+    m1["RationalRelation.<br/>Statements"]
+    m2["Algebraic"]
+    m3["Domain"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ConstantAutomorphismLimits.Statements](../ConstantAutomorphismLimits/Statements.lean) · [RationalRelation.Statements](Statements.lean) · [RationalRelation.Algebraic](Algebraic.lean) · [RationalRelation.Domain](Domain.lean) · [RationalRelation.Main](Main.lean)
 
 ## Files here
 
@@ -63,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FundamentalGroups | 2 | [RationalRelation/RootOfUnityRatio](RootOfUnityRatio.lean) → [ConstantCusps/ConjugateFrobeniusPowers](../../FundamentalGroups/ConstantCusps/ConjugateFrobeniusPowers.lean) |
 | Assembly | 1 | [RationalRelation/Main](Main.lean) → [FunctionFieldHomomorphisms/GlobalFromParts](../../Assembly/FunctionFieldHomomorphisms/GlobalFromParts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

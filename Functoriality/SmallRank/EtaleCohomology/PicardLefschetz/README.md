@@ -16,17 +16,49 @@ One exit from this directory is [QuadricCharts](QuadricCharts.lean), imported by
 
 [PicardLefschetz/QuadricCharts](QuadricCharts.lean) → [FontaineMazurSmallPrimes/Main](../../GaloisRepresentations/FontaineMazurSmallPrimes/Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [QuadricCharts.lean](QuadricCharts.lean#L1627) at line 1627
+## Statement of `idx_cases`
 
-~~~lean
-theorem doublePointInertiaCharZeroOdd_holds : DoublePointInertiaCharZeroOdd := doublePointInertiaCharZeroOdd_of_totalSpaceVanishing DworkFamily.DworkPicardLefschetz.QuadricOverTrait.quadricTotalVanishin…
-~~~
+In this directory, [PicardLefschetz.QuadricGenericFibre](QuadricGenericFibre.lean#L685) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SpecialisationOverTrait.lean](SpecialisationOverTrait.lean#L1296) at line 1296
+- $( i : \mathsf{Fin} \thinspace ( 2 \cdot ( m + 1 ) ) )$
 
-~~~lean
-theorem puncturedQuadricSmooth_holds : PuncturedQuadricSmooth := fun O _ π m _ h2 => ⟨smooth_puncturedQuadric O π m h2, qs_quadU_toScheme O π m⟩
-~~~
+The conclusion is
+
+$$
+i = \mathsf{i0} \thinspace m \lor i = \mathsf{i1} \thinspace m \lor \exists j : \mathsf{Fin} \thinspace ( 2 \cdot m ) , i = \mathsf{sh} \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem idx_cases
+    (i : Fin (2 * (m + 1))) :
+    i = i0 m ∨ i = i1 m ∨ ∃ j : Fin (2 * m), i = sh j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SpecialisationOverTrait"]
+    m1["QuadricGenericFibre"]
+    m2["Kunneth"]
+    m3["Main"]
+    m4["QuadricCharts"]
+    m5["AffineLineHomotopy"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PicardLefschetz.SpecialisationOverTrait](SpecialisationOverTrait.lean) · [PicardLefschetz.QuadricGenericFibre](QuadricGenericFibre.lean) · [Lefschetz.Kunneth](../Lefschetz/Kunneth.lean) · [ProperBaseChange.Main](../ProperBaseChange/Main.lean) · [PicardLefschetz.QuadricCharts](QuadricCharts.lean) · [PicardLefschetz.AffineLineHomotopy](AffineLineHomotopy.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 5 | [PicardLefschetz/QuadricCharts](QuadricCharts.lean) → [FontaineMazurSmallPrimes/Main](../../GaloisRepresentations/FontaineMazurSmallPrimes/Main.lean) |
 | Reciprocity | 2 | [PicardLefschetz/QuadricCharts](QuadricCharts.lean) → [Monodromy/PicardLefschetzUnipotence](../../../../Reciprocity/RegularWeight/Families/Monodromy/PicardLefschetzUnipotence.lean) |
 | HeckeOperatorsOnStrata | 1 | [PicardLefschetz/SpecialisationOverTrait](SpecialisationOverTrait.lean) → [HeckeOperatorsOnStrata/FrobeniusPolynomialIdentity](../HeckeOperatorsOnStrata/FrobeniusPolynomialIdentity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

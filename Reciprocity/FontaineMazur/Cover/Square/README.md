@@ -16,17 +16,46 @@ One exit from this directory is [Dimension](Dimension.lean), imported by [Cover/
 
 [Square/Dimension](Dimension.lean) → [Quadratic/Heights](../Quadratic/Heights.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Dimension.lean](Dimension.lean#L97) at line 97
+## Statement of `fits_reflect`
 
-~~~lean
-theorem degGE_square (ge : SlopesGE Bundle.Sub.deg ⊥ (X.farSections S' F) (-d))
-~~~
+In this directory, [Square.Defs](Defs.lean#L15) gives the following theorem. Section variables and instances remain in scope.
 
-From [LeadingTerms.lean](LeadingTerms.lean#L95) at line 95
+The conclusion is
 
-~~~lean
-theorem val_square_inf_le (hF : IsBump F) (hL : IsDivisor L) (hL' : IsDivisor L') :
-~~~
+$$
+\mathsf{Fits} \thinspace ( \mathsf{reflect} \thinspace F ) \thinspace D^{\prime} \thinspace D \leftrightarrow \mathsf{Fits} \thinspace F \thinspace D \thinspace D^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fits_reflect :
+    Fits (reflect F) D' D ↔ Fits F D D'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Divisor.Defs"]
+    m1["Square.Defs"]
+    m2["Subspaces"]
+    m3["LeadingTerms"]
+    m4["FittingPairs"]
+    m5["PairComparison"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Divisor.Defs](../Divisor/Defs.lean) · [Square.Defs](Defs.lean) · [Product.Subspaces](../../Ground/Product/Subspaces.lean) · [Square.LeadingTerms](LeadingTerms.lean) · [Square.FittingPairs](FittingPairs.lean) · [Kernel.PairComparison](../../Local/Kernel/PairComparison.lean)
 
 ## Files here
 
@@ -63,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Local | 2 | [Square/Dimension](Dimension.lean) → [Kernel/Square](../../Local/Kernel/Square.lean) |
 | Quadratic | 2 | [Square/Dimension](Dimension.lean) → [Quadratic/Heights](../Quadratic/Heights.lean) |
 | Zeros | 1 | [Square/LeadingTerms](LeadingTerms.lean) → [FarGround/Basic](../../Zeros/FarGround/Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

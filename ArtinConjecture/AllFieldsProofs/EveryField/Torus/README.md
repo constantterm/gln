@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [EveryField/Compa
 
 [Torus/Main](Main.lean) → [Companions/LocalTorus](../../../AllFields/EveryField/Companions/LocalTorus.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L55) at line 55
+## Statement of `deg_gal`
 
-~~~lean
-theorem exists_comp (mu : ∃ ζ : K, IsPrimitiveRoot ζ p) {V : MatRep K.fixingSubgroup (Fin N) C} {w} (o : IsOrd V w) (one : ∀ g, ‖V g ⊤ ⊤ - 1‖ < 1)
-~~~
+In this directory, [Torus.CompanionMonomials](CompanionMonomials.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CompanionMonomials.lean](CompanionMonomials.lean#L96) at line 96
+- $( w : \mathsf{Weil} \thinspace p )$
 
-~~~lean
-theorem exists_mu (a a' : Emb p K) (g : Weil p) (ne : a' ≠ a)
-~~~
+- $( x : \mathsf{PadicAlgCl} \thinspace p )$
+
+The conclusion is
+
+$$
+\mathsf{gal} \thinspace w^{-1} \thinspace ( \mathsf{gal} \thinspace w \thinspace x ) = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deg_gal
+    (w : Weil p)
+    (x : PadicAlgCl p) :
+    gal w⁻¹ (gal w x) = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MonomialTwists"]
+    m1["CompanionMonomials"]
+    m2["WeilReciprocity"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Torus.MonomialTwists](MonomialTwists.lean) · [Torus.CompanionMonomials](CompanionMonomials.lean) · [Blocks.WeilReciprocity](../../../SolubleLayers/LinearMethod/Blocks/WeilReciprocity.lean) · [Torus.Main](Main.lean)
 
 ## Files here
 
@@ -57,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [Torus/Main](Main.lean) → [Companions/LocalTorus](../../../AllFields/EveryField/Companions/LocalTorus.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

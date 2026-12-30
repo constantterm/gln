@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AllFields/Galois
 
 [DeepPrimeRoots/Main](Main.lean) → [GaloisPoints/DeepPrimes](../../../AllFields/GaloisPoints/DeepPrimes.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L90) at line 90
+## Statement of `der_cst`
 
-~~~lean
-theorem deep_root (ok : Ok n b S) (h : IsFree J z) (h0 : I0 n b S ≤ z.ker) (α : Root F n)
-~~~
+In this directory, [DeepPrimeRoots.Basic](Basic.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TameRelation.lean](TameRelation.lean#L116) at line 116
+- $( i \thinspace a \thinspace l : \mathsf{Fin} \thinspace ( n + 1 ) )$
 
-~~~lean
-theorem cut_rel (hp : (p : Y n b S) ∈ z.ker) (ht : z.pt.t = 0) (hw : ¬ Wild w) (hv : Deep w) (hr : ¬ z.pt.Indep w) :
-~~~
+The conclusion is
+
+$$
+d \thinspace ( \mathsf{cst} \thinspace T \thinspace i \thinspace a \thinspace l ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem der_cst
+    (i a l : Fin (n + 1)) :
+    d (cst T i a l) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NonSpanningLocus"]
+    m1["Basic"]
+    m2["TangentDimension"]
+    m3["RootLocusDimension"]
+    m4["TameRelation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[GaloisPoints.NonSpanningLocus](../../../AllFields/GaloisPoints/NonSpanningLocus.lean) · [DeepPrimeRoots.Basic](Basic.lean) · [GaloisPoints.TangentDimension](../../../AllFields/GaloisPoints/TangentDimension.lean) · [DeepPrimeRoots.RootLocusDimension](RootLocusDimension.lean) · [DeepPrimeRoots.TameRelation](TameRelation.lean)
 
 ## Files here
 
@@ -55,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [DeepPrimeRoots/Main](Main.lean) → [GaloisPoints/DeepPrimes](../../../AllFields/GaloisPoints/DeepPrimes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [FiniteExtensionFunctionField](FiniteExtensionFu
 
 [GaussRing/FiniteExtensionFunctionField](FiniteExtensionFunctionField.lean) → [FundamentalIdentity/Main](../../Valuations/FundamentalIdentity/Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteExtensionFunctionField.lean](FiniteExtensionFunctionField.lean#L88) at line 88
+## Statement of `mem_range_algebraMap_of_isAlgClosed`
 
-~~~lean
-theorem isFunField_of_finiteDimensional₇ [IsAlgClosed k] [FiniteDimensional F F'] (hF : B.IsFunField k F) :
-~~~
+In this directory, [GaussRing.FiniteExtensionFunctionField](FiniteExtensionFunctionField.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExtensionClosedConstants.lean](ExtensionClosedConstants.lean#L74) at line 74
+- $[ \mathsf{IsAlgClosed} \thinspace k ]$
 
-~~~lean
-theorem geometricTowerValuationRingExists_of_gaussRing (hE : GeometricGaussRingStable) (hU : GeometricGaussExtensionUnique) (hF : GeometricGaussResidueFaithful)
-~~~
+- $( a : F^{\prime} )$
+
+- $( \mathsf{ha} : \mathsf{IsAlgebraic} \thinspace k \thinspace a )$
+
+The conclusion is
+
+$$
+a \in \mathsf{Set} . \mathsf{range} \thinspace ( \mathsf{algebraMap} \thinspace k \thinspace F^{\prime} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_range_algebraMap_of_isAlgClosed
+    [IsAlgClosed k]
+    (a : F')
+    (ha : IsAlgebraic k a) :
+    a ∈ Set.range (algebraMap k F')
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FunctionFieldStatement"]
+    m1["FiniteExtension<br/>FunctionField"]
+    m2["Main"]
+    m3["PrincipalReduction"]
+    m4["DivisorOfNorm"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[MainTheorem.FunctionFieldStatement](../../FinitenessOfRationalPoints/MainTheorem/FunctionFieldStatement.lean) · [GaussRing.FiniteExtensionFunctionField](FiniteExtensionFunctionField.lean) · [FundamentalIdentity.Main](../../Valuations/FundamentalIdentity/Main.lean) · [DivisorPullbackPushforward.PrincipalReduction](../../Curves/DivisorPullbackPushforward/PrincipalReduction.lean) · [DivisorPullbackPushforward.DivisorOfNorm](../../Curves/DivisorPullbackPushforward/DivisorOfNorm.lean)
 
 ## Files here
 
@@ -66,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Parts | 1 | [GaussRing/Scaling](Scaling.lean) → [Parts/Part01](../Parts/Part01.lean) |
 | ResidueAction | 1 | [GaussRing/ExtensionClosedConstants](ExtensionClosedConstants.lean) → [ResidueAction/ContactClosedConstants](../ResidueAction/ContactClosedConstants.lean) |
 | Valuations | 1 | [GaussRing/FiniteExtensionFunctionField](FiniteExtensionFunctionField.lean) → [FundamentalIdentity/Main](../../Valuations/FundamentalIdentity/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

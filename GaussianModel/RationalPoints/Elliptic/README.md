@@ -16,17 +16,49 @@ One exit from this directory is [Sites/Independence](Sites/Independence.lean), i
 
 [Sites/Independence](Sites/Independence.lean) → [Covers/ExistenceOfData](../../../Results/AllFields/Covers/ExistenceOfData.lean) → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [Sites/Independence.lean](Sites/Independence.lean#L146) at line 146
+## Statement of `isBundle_iff`
 
-~~~lean
-theorem separate_pi [Finite τ] {P : σ → Point k L} {Q : τ → Point k L} (p : Joint P) (q : Joint Q) (h : ∀ j l, Indep (P j line) (Q l line)) :
-~~~
+In this directory, [Elliptic.Subbundles](Subbundles.lean#L174) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Sites/Sums.lean](Sites/Sums.lean#L251) at line 251
+- $\lbrace E : M \thinspace k \to \mathsf{Submodule} \thinspace k \thinspace ( \iota \to k ) \rbrace$
 
-~~~lean
-theorem comb_comb [Fintype τ] (c) (B : Matrix τ σ GaussianInt) : comb c (fun l => comb (B l) P) = comb (B.vecMul c) P := by
-~~~
+The conclusion is
+
+$$
+\mathsf{IsBundle} \thinspace E \leftrightarrow \mathsf{Subbundle} \thinspace E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isBundle_iff
+    {E : M k → Submodule k (ι → k)} :
+    IsBundle E ↔ Subbundle E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalSplitting"]
+    m1["Subbundles"]
+    m2["Nullstellensatz"]
+    m3["Defs"]
+    m4["Point"]
+    m5["DiagonalBundleMaps"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Algebra.LocalSplitting](Algebra/LocalSplitting.lean) · [Elliptic.Subbundles](Subbundles.lean) · [Algebra.Nullstellensatz](Algebra/Nullstellensatz.lean) · [GroupLaw.Defs](GroupLaw/Defs.lean) · [Elliptic.Point](Point.lean) · [Pencils.DiagonalBundleMaps](Pencils/DiagonalBundleMaps.lean)
 
 ## Subdirectories
 
@@ -76,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SquareVolumes | 5 | [LineBundles/Defs](LineBundles/Defs.lean) → [SquareVolumes/DeterminantalPolynomial](../SquareVolumes/DeterminantalPolynomial.lean) |
 | SharpPoints | 4 | [CommutingPairs/Defs](CommutingPairs/Defs.lean) → [SharpPoints/MainTheorem](../SharpPoints/MainTheorem.lean) |
 | Smearing | 4 | [CommutingPairs/Defs](CommutingPairs/Defs.lean) → [Smearing/Main](../Smearing/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [Combinatorics/Di
 
 [DigitUnionBound/Main](Main.lean) → [DigitPatterns/Main](../DigitPatterns/Main.lean) → … 21 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L50) at line 50
+## Statement of `apply_lt_of_mem_backgroundLetters`
 
-~~~lean
-theorem digit_union_bound_holds {K : Type} [Field K] : Un (K := K) := by
-~~~
+In this directory, [DigitUnionBound.BlockEntries](BlockEntries.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExceptionalFraction.lean](ExceptionalFraction.lean#L64) at line 64
+- $\lbrace q : \mathbb{N} \rbrace$
 
-~~~lean
-theorem eventually (X : Src K) (hq : 2 < qq X) (hR : Rot (K := K)) (wep : List (Idx X.J X.t → ℕ))
-~~~
+- $\lbrace l : \mathsf{Fin} \thinspace 3 \to \mathbb{N} \rbrace$
+
+- $( h : l \in \mathbf{N1} \thinspace q )$
+
+Here $\mathbf{N1}$ denotes `backgroundLetters`.
+
+The conclusion is
+
+$$
+\forall w , l \thinspace w \lt q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem apply_lt_of_mem_backgroundLetters
+    {q : ℕ}
+    {l : Fin 3 → ℕ}
+    (h : l ∈ backgroundLetters q) :
+    ∀ w, l w < q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CyclicMatching"]
+    m1["BlockEntries"]
+    m2["Reduction"]
+    m3["DigitWordBound"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[DigitUnionBound.CyclicMatching](CyclicMatching.lean) · [DigitUnionBound.BlockEntries](BlockEntries.lean) · [DigitPatterns.Reduction](../DigitPatterns/Reduction.lean) · [DigitUnionBound.DigitWordBound](DigitWordBound.lean)
 
 ## Files here
 
@@ -61,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DigitPatterns | 1 | [DigitUnionBound/Main](Main.lean) → [DigitPatterns/Main](../DigitPatterns/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

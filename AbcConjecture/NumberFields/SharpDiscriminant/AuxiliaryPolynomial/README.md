@@ -16,17 +16,54 @@ One exit from this directory is [Statements](Statements.lean), imported by [Vojt
 
 [AuxiliaryPolynomial/Statements](Statements.lean) → [TripleExponential/Jets](../../Vojta/TripleExponential/Jets.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L13) at line 13
+## Statement of `mem_weightLe_iff_wLe`
 
-~~~lean
-def InBall {S : Type} [CommRing S] (Φ : Fil S) (α : ℕ) (γ : ℤ) (m : ℕ) (a : WittVector p S) : Prop :=
-~~~
+In this directory, [AuxiliaryPolynomial.JetCharts](JetCharts.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JetCharts.lean](JetCharts.lean#L214) at line 214
+- $\lbrace N : \mathbb{N} \rbrace$
 
-~~~lean
-theorem AbcNumberFields.SharpDiscriminant.Aux.chartSubst : ∀ (p : ℕ) [Fact p.Prime] (K : Type) [Field K] [CharP K p],
-~~~
+- $\lbrace P : \mathsf{MvPolynomial} \thinspace \sigma \thinspace R \rbrace$
+
+Here $\mathbf{N1}$ denotes `WeightedDegreeLe`.
+
+The conclusion is
+
+$$
+P \in \mathsf{weightLe} \thinspace w \thinspace ( N : \mathbb{Z} ) \leftrightarrow \mathbf{N1} \thinspace w \thinspace N \thinspace P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_weightLe_iff_wLe
+    {N : ℕ}
+    {P : MvPolynomial σ R} :
+    P ∈ weightLe w (N : ℤ) ↔ WeightedDegreeLe w N P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["JetCharts"]
+    m2["Truncation"]
+    m3["Main"]
+    m4["AlgebraicLemmas"]
+    m5["FineForm"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[AuxiliaryPolynomial.Statements](Statements.lean) · [AuxiliaryPolynomial.JetCharts](JetCharts.lean) · [WittJets.Truncation](../../../Preliminaries/WittJets/Truncation.lean) · [Jets.Main](../../Vojta/TripleExponential/Jets/Main.lean) · [Vojta.AlgebraicLemmas](../../Vojta/AlgebraicLemmas.lean) · [LocalForms.FineForm](../LocalForms/FineForm.lean)
 
 ## Files here
 
@@ -72,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Vojta | 34 | [AuxiliaryPolynomial/Assembly](Assembly.lean) → [Vojta/AlgebraicLemmas](../../Vojta/AlgebraicLemmas.lean) |
 | LocalForms | 2 | [AuxiliaryPolynomial/JetCharts](JetCharts.lean) → [LocalForms/FineForm](../LocalForms/FineForm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

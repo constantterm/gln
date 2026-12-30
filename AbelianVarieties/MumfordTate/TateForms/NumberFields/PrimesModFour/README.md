@@ -16,17 +16,43 @@ One exit from this directory is [ResiduesModPrimePowers](ResiduesModPrimePowers.
 
 [PrimesModFour/ResiduesModPrimePowers](ResiduesModPrimePowers.lean) → [Levels/SlowlyGrowingDepths](../../../../PadicPeriodBound/JetModuleSystems/Levels/SlowlyGrowingDepths.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ResiduesModPrimePowers.lean](ResiduesModPrimePowers.lean#L281) at line 281
+## Statement of `chiFourReal_cases`
 
-~~~lean
-theorem res_int_pow {I : Ideal O} (m : I.IsMaximal) (e : (p : O) ∈ I) (d : ℕ) (x : O) : ∃ a : ℤ, x - a ∈ I ^ d := by
-~~~
+In this directory, [PrimesModFour.CharacterModFour](CharacterModFour.lean#L20) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CountBounds.lean](CountBounds.lean#L14) at line 14
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem primes4' (X : ℕ) : Real.log X * (((Finset.Icc X (2 * X)).filter (· % 4 = 1)).filter Nat.Prime).card ≤ 4 * X := by
-~~~
+The conclusion is
+
+$$
+\mathsf{chiFourReal} \thinspace n = 1 \lor \mathsf{chiFourReal} \thinspace n = 0 \lor \mathsf{chiFourReal} \thinspace n = - 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma chiFourReal_cases
+    (n : ℕ) :
+    chiFourReal n = 1 ∨ chiFourReal n = 0 ∨ chiFourReal n = -1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CharacterModFour"]
+    m1["CharacterSumBound"]
+    m2["VonMangoldtSums"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[PrimesModFour.CharacterModFour](CharacterModFour.lean) · [PrimesModFour.CharacterSumBound](CharacterSumBound.lean) · [PrimesModFour.VonMangoldtSums](VonMangoldtSums.lean)
 
 ## Files here
 
@@ -48,5 +74,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PadicPeriodBound | 3 | [PrimesModFour/ResiduesModPrimePowers](ResiduesModPrimePowers.lean) → [Levels/SlowlyGrowingDepths](../../../../PadicPeriodBound/JetModuleSystems/Levels/SlowlyGrowingDepths.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

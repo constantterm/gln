@@ -16,17 +16,49 @@ One exit from this directory is [DifferenceOperator](DifferenceOperator.lean), i
 
 [HarmonicForms/DifferenceOperator](DifferenceOperator.lean) → [DeRhamCohomology/Smoothing](../DeRhamCohomology/Smoothing.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DifferenceOperator.lean](DifferenceOperator.lean#L626) at line 626
+## Statement of `heights_uniformly_bddAbove_on_lattice`
 
-~~~lean
-theorem lvl_kill (lg : HasCompactOpenSubgroupBasis Gf) (hCalc : Calc) (hF : Flat) (hD : DeRhamIsomorphism) (star : IsStarShapedChart S) {Δ : Subgroup (G × Gf)} (disc : Disc Δ)
-~~~
+In this directory, [HarmonicForms.CasimirOperator](CasimirOperator.lean#L407) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TorusWeights.lean](TorusWeights.lean#L367) at line 367
+- $( C : \mathsf{Cusps} \thinspace S \thinspace \Gamma \thinspace \mathsf{Kf} \thinspace m )$
 
-~~~lean
-theorem gelfand_invariants_casimir_eigenspace (hc : w.cas = c) (hL : IsRealLieHom (A := Matrix _ _ ℂ) dW) (lam lam' : Fin N → ℂ)
-~~~
+The conclusion is
+
+$$
+\exists B , \forall j , \forall \gamma \in \Gamma , C . b \thinspace j \thinspace \gamma \le B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem heights_uniformly_bddAbove_on_lattice
+    (C : Cusps S Γ Kf m) :
+    ∃ B, ∀ j, ∀ γ ∈ Γ, C.b j γ ≤ B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExteriorAlgebraWeights"]
+    m1["CasimirOperator"]
+    m2["CasimirTensors"]
+    m3["LocalCalculus"]
+    m4["TorusWeights"]
+    m5["MatrixCoefficients"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ComplexGLnCohomology.ExteriorAlgebraWeights](../../../../Functoriality/SmallRank/RealGroups/ComplexGLnCohomology/ExteriorAlgebraWeights.lean) · [HarmonicForms.CasimirOperator](CasimirOperator.lean) · [ComplexGLnCohomology.CasimirTensors](../../../../Functoriality/SmallRank/RealGroups/ComplexGLnCohomology/CasimirTensors.lean) · [EulerPoincareKernels.LocalCalculus](../../../../Functoriality/SmallRank/RealGroups/EulerPoincareKernels/LocalCalculus.lean) · [HarmonicForms.TorusWeights](TorusWeights.lean) · [ComplexPlace.MatrixCoefficients](../../RealGroups/ComplexPlace/MatrixCoefficients.lean)
 
 ## Files here
 
@@ -68,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RealGroups | 2 | [HarmonicForms/CasimirOperator](CasimirOperator.lean) → [ComplexPlace/MatrixCoefficients](../../RealGroups/ComplexPlace/MatrixCoefficients.lean) |
 | DeRhamCohomology | 1 | [HarmonicForms/DifferenceOperator](DifferenceOperator.lean) → [DeRhamCohomology/Smoothing](../DeRhamCohomology/Smoothing.lean) |
 | QuasiSplitUnitary | 1 | [HarmonicForms/TorusWeights](TorusWeights.lean) → [QuasiSplitUnitary/ParabolicSubgroups](../QuasiSplitUnitary/ParabolicSubgroups.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

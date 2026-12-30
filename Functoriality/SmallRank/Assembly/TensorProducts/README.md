@@ -16,17 +16,60 @@ One exit from this directory is [ExactTypes](ExactTypes.lean), imported by [Padi
 
 [TensorProducts/ExactTypes](ExactTypes.lean) → [LocalLanglands/MainTheorems](../../PadicGroups/LocalLanglands/MainTheorems.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ExactTypes.lean](ExactTypes.lean#L9) at line 9
+## Statement of `dm_eq_one_of_mem_segI`
 
-~~~lean
-theorem tt2Main (S : IsobaricInputs) (R : InR) (g : UnitarySimilitudeShimura.GaloisRepOfCuspidalGL) (c : UnitaryBaseChange.ClozelU) (a : AutomorphicTensorProduct.GammaComparisonOfEqualSatake) (a' : Auto…
-~~~
+In this directory, [TensorProducts.SymmetricPowers](SymmetricPowers.lean#L710) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RankThreeRamanujan.lean](RankThreeRamanujan.lean#L17) at line 17
+- $( I : \mathsf{In} )$
 
-~~~lean
-theorem e1 : TensorProductLocalParameters.E1 := fun C _ => e1' C
-~~~
+- $\lbrace A : \mathsf{Isob} \thinspace k \rbrace$
+
+- $\lbrace v : \mathbf{N1} . \mathsf{Pl} \thinspace k \rbrace$
+
+- $( h : \mathsf{PS} \thinspace ( \mathbf{N2} \thinspace A \thinspace v ) )$
+
+Here $\mathbf{N1}$ denotes `AutomorphicTensorProduct`, $\mathbf{N2}$ denotes `isobaricSupport`, $\mathbf{N3}$ denotes `isobaricSegments`.
+
+The conclusion is
+
+$$
+\forall p \in \mathbf{N3} \thinspace A \thinspace v , \mathsf{dm} \thinspace p . 1 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dm_eq_one_of_mem_segI
+    (I : In)
+    {A : Isob k}
+    {v : AutomorphicTensorProduct.Pl k}
+    (h : PS (isobaricSupport A v)) :
+    ∀ p ∈ isobaricSegments A v, dm p.1 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RankThreeRamanujan"]
+    m1["SymmetricPowers"]
+    m2["LocalFactorsOnClasses"]
+    m3["UnitaryIsobaricSums"]
+    m4["UnitaryComponents"]
+    m5["RankFive"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TensorProducts.RankThreeRamanujan](RankThreeRamanujan.lean) · [TensorProducts.SymmetricPowers](SymmetricPowers.lean) · [TensorProduct.LocalFactorsOnClasses](../../AutomorphicForms/TensorProduct/LocalFactorsOnClasses.lean) · [TensorProduct.UnitaryIsobaricSums](../../AutomorphicForms/TensorProduct/UnitaryIsobaricSums.lean) · [LocalLanglands.UnitaryComponents](../../PadicGroups/LocalLanglands/UnitaryComponents.lean) · [Temperedness.RankFive](../../AutomorphicForms/Temperedness/RankFive.lean)
 
 ## Files here
 
@@ -57,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 2 | [TensorProducts/RankThreeRamanujan](RankThreeRamanujan.lean) → [Temperedness/WeightZero](../../AutomorphicForms/Temperedness/WeightZero.lean) |
 | PadicGroups | 2 | [TensorProducts/ExactTypes](ExactTypes.lean) → [LocalLanglands/MainTheorems](../../PadicGroups/LocalLanglands/MainTheorems.lean) |
 | RealGroups | 1 | [TensorProducts/RankThreeRamanujan](RankThreeRamanujan.lean) → [ArchimedeanTemperedness/TateFactorOrders](../../RealGroups/ArchimedeanTemperedness/TateFactorOrders.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

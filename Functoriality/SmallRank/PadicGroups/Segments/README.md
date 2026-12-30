@@ -16,11 +16,47 @@ One exit from this directory is [ExponentBound](ExponentBound.lean), imported by
 
 [Segments/ExponentBound](ExponentBound.lean) → [Ramanujan/TemperedLifts](../../AutomorphicForms/Ramanujan/TemperedLifts.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ExponentBound.lean](ExponentBound.lean#L26) at line 26
+## Statement of `unlinkedSegmentExponentBound_of_segments`
 
-~~~lean
-theorem tFam (hE : UnlinkedSegmentExponentBound) (hS : RankinSelbergTheory.Sha) : UnitaryLift.UnitaryCuspFamilyBoundExists := by
-~~~
+In this directory, [Segments.ExponentBound](ExponentBound.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( G : \mathbf{N1} . \mathbf{N2} )$
+
+Here $\mathbf{N1}$ denotes `AutomorphicTensorProduct`, $\mathbf{N2}$ denotes `UnitaryCuspSmallCentres`, $\mathbf{N3}$ denotes `UnlinkedSegmentExponentBound`.
+
+The conclusion is
+
+$$
+\mathbf{N3}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unlinkedSegmentExponentBound_of_segments
+    (G : AutomorphicTensorProduct.UnitaryCuspSmallCentres) :
+    UnlinkedSegmentExponentBound
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LiftStatements"]
+    m1["ExponentBound"]
+    m2["IrreducibleProducts"]
+    m3["TemperedLifts"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[UnitaryLift.LiftStatements](../../AutomorphicForms/UnitaryLift/LiftStatements.lean) · [Segments.ExponentBound](ExponentBound.lean) · [IwahoriSegments.IrreducibleProducts](../IwahoriSegments/IrreducibleProducts.lean) · [Ramanujan.TemperedLifts](../../AutomorphicForms/Ramanujan/TemperedLifts.lean)
 
 ## Files here
 
@@ -46,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AutomorphicForms | 1 | [Segments/ExponentBound](ExponentBound.lean) → [Ramanujan/TemperedLifts](../../AutomorphicForms/Ramanujan/TemperedLifts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

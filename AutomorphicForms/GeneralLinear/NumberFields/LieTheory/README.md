@@ -16,17 +16,45 @@ One exit from this directory is [CompactLieGroups/ActionOnSimpleRoots](CompactLi
 
 [CompactLieGroups/ActionOnSimpleRoots](CompactLieGroups/ActionOnSimpleRoots.lean) → [LanglandsGroupIsogeny/Main](../AutomorphicForms/LanglandsGroupIsogeny/Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CompactLieGroups/ActionOnSimpleRoots.lean](CompactLieGroups/ActionOnSimpleRoots.lean#L106) at line 106
+## Statement of `mem_gen`
 
-~~~lean
-theorem s_chamber (h16 : St_indep) (h19 : St_roots) (h22 : St_ext) (h24 : St_inner) : St_chamber := by
-~~~
+In this subtree, [CompactLieGroups.Words](CompactLieGroups/Words.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CompactLieGroups/CartanHighestWeightTheorem.lean](CompactLieGroups/CartanHighestWeightTheorem.lean#L118) at line 118
+- $\lbrace x \rbrace$
 
-~~~lean
-theorem s_cartan (h17 : St_words) (h21 : St_top) : St_cartan := by
-~~~
+The conclusion is
+
+$$
+x \in \mathsf{gen} \thinspace e \thinspace v \leftrightarrow \exists y , ( x , y ) \in \mathsf{both} \thinspace e \thinspace e^{\prime} \thinspace v \thinspace v^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_gen
+    {x} :
+    x ∈ gen e v ↔ ∃ y, (x, y) ∈ both e e' v v'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SimpleRoots"]
+    m1["Words"]
+    m2["TopWeight"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[CompactLieGroups.SimpleRoots](CompactLieGroups/SimpleRoots.lean) · [CompactLieGroups.Words](CompactLieGroups/Words.lean) · [CompactLieGroups.TopWeight](CompactLieGroups/TopWeight.lean) · [LanglandsGroupUniqueness.Main](../AutomorphicForms/LanglandsGroupUniqueness/Main.lean)
 
 ## Subdirectories
 
@@ -50,5 +78,3 @@ theorem s_cartan (h17 : St_words) (h21 : St_top) : St_cartan := by
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AutomorphicForms | 29 | [CompactLieGroups/ActionOnSimpleRoots](CompactLieGroups/ActionOnSimpleRoots.lean) → [LanglandsGroupIsogeny/Main](../AutomorphicForms/LanglandsGroupIsogeny/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

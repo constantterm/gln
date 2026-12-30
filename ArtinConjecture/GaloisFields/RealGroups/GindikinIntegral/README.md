@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/ZetaCoc
 
 [GindikinIntegral/Main](Main.lean) → [ZetaCocycle/Conclusion](../../Assembly/ZetaCocycle/Conclusion.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `hermitianMatrix_zero₃`
 
-~~~lean
-theorem ArtinGalois.Z.gindikinIntegral_holds : ArtinGalois.Z.SchurLemmaGindikinIntegral :=
-~~~
+In this directory, [GindikinIntegral.KernelEntries](KernelEntries.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CoefficientAtIdentity.lean](CoefficientAtIdentity.lean#L33) at line 33
+- $( N : \mathbb{N} )$
 
-~~~lean
-theorem coefOne_of (hK : HermitianCoordJacobian) (hW : HighestWeightCoefficient) : CoefOne := by
-~~~
+The conclusion is
+
+$$
+\mathsf{hm} \thinspace ( 0 : \mathsf{Fin} \thinspace N \to \mathsf{Fin} \thinspace N \to \mathbb{R} ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hermitianMatrix_zero₃
+    (N : ℕ) :
+    hm (0 : Fin N → Fin N → ℝ) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PositiveDefiniteCone"]
+    m1["KernelEntries"]
+    m2["FactorAtEmbedding"]
+    m3["KernelExponent"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[GindikinIntegral.PositiveDefiniteCone](PositiveDefiniteCone.lean) · [GindikinIntegral.KernelEntries](KernelEntries.lean) · [GindikinIntegral.FactorAtEmbedding](FactorAtEmbedding.lean) · [HermitianConeKernel.KernelExponent](../../Analysis/HermitianConeKernel/KernelExponent.lean)
 
 ## Files here
 
@@ -72,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Analysis | 2 | [GindikinIntegral/IntegrandDecay](IntegrandDecay.lean) → [HermitianConeKernel/KernelExponent](../../Analysis/HermitianConeKernel/KernelExponent.lean) |
 | Assembly | 1 | [GindikinIntegral/Main](Main.lean) → [ZetaCocycle/Conclusion](../../Assembly/ZetaCocycle/Conclusion.lean) |
 | LFunctions | 1 | [GindikinIntegral/CoefficientAtIdentity](CoefficientAtIdentity.lean) → [ArchimedeanFibreIntegral/Measurability](../../LFunctions/ArchimedeanFibreIntegral/Measurability.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

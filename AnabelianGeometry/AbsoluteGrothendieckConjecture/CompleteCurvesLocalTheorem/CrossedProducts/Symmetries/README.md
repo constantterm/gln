@@ -16,17 +16,58 @@ One exit from this directory is [ArithmeticSymmetries](ArithmeticSymmetries.lean
 
 [Symmetries/ArithmeticSymmetries](ArithmeticSymmetries.lean) → [LocalTheorem/CrossedProductTower](../LocalTheorem/CrossedProductTower.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ArithmeticSymmetries.lean](ArithmeticSymmetries.lean#L74) at line 74
+## Statement of `conjTwist_one`
 
-~~~lean
-theorem exists_arithmetic_symmetry₂ (X : Ctx p) (M : Mod X) (A : Arith X.toBase) (v : X.F) (σ : A.G1) (hF : M.IsFull)
-~~~
+In this directory, [Symmetries.GaloisConjugationTwist](GaloisConjugationTwist.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StepExistence.lean](StepExistence.lean#L10) at line 10
+- $\lbrace X : \mathsf{Ctx} \thinspace p \rbrace$
 
-~~~lean
-theorem stepsExist_of_transportsAndPairsExist₃ (hE : CrossedGroupDataExist p) (hM : EmbeddingStatement p) (hP : TransportsAndPairsExist p) : StepsExist p :=
-~~~
+- $( A : \mathsf{Arith} \thinspace X . \mathsf{toBase} )$
+
+- $( \sigma : A . \mathsf{G1} )$
+
+- $( v : X . F )$
+
+The conclusion is
+
+$$
+\mathsf{conjTwist} \thinspace A \thinspace \sigma \thinspace v \thinspace 1 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conjTwist_one
+    {X : Ctx p}
+    (A : Arith X.toBase)
+    (σ : A.G1)
+    (v : X.F) :
+    conjTwist A σ v 1 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SplittingComparison"]
+    m1["GaloisConjugationTwist"]
+    m2["Statements"]
+    m3["Part01"]
+    m4["ArithmeticSymmetries"]
+    m5["GaloisTwist"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Symmetries.SplittingComparison](SplittingComparison.lean) · [Symmetries.GaloisConjugationTwist](GaloisConjugationTwist.lean) · [Classes.Statements](../Classes/Statements.lean) · [Notation.Part01](../Notation/Part01.lean) · [Symmetries.ArithmeticSymmetries](ArithmeticSymmetries.lean) · [NonsplitClasses.GaloisTwist](../../../HomologyCharacter/ClosedSurfaceGroups/NonsplitClasses/GaloisTwist.lean)
 
 ## Files here
 
@@ -59,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 6 | [Symmetries/ArithmeticSymmetries](ArithmeticSymmetries.lean) → [Symmetries/ArithmeticSymmetries](../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/CrossedProducts/Symmetries/ArithmeticSymmetries.lean) |
 | HomologyCharacter | 6 | [Symmetries/ArithmeticSymmetries](ArithmeticSymmetries.lean) → [NonsplitClasses/ArithmeticSymmetries](../../../HomologyCharacter/ClosedSurfaceGroups/NonsplitClasses/ArithmeticSymmetries.lean) |
 | LocalTheorem | 2 | [Symmetries/ArithmeticSymmetries](ArithmeticSymmetries.lean) → [LocalTheorem/CrossedProductTower](../LocalTheorem/CrossedProductTower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [AcyclicHomotopy](AcyclicHomotopy.lean), importe
 
 [ListCochains/AcyclicHomotopy](AcyclicHomotopy.lean) → [CompactSupportClasses/Whitney](../../../SolubleLayers/AutomorphicForms/CompactSupportClasses/Whitney.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AcyclicHomotopy.lean](AcyclicHomotopy.lean#L291) at line 291
+## Statement of `prism_zero`
 
-~~~lean
-theorem ArtinGalois.WhitneyFormsOnLists.htpyAlg_holds : ArtinGalois.WhitneyFormsOnLists.HtpyAlg := by
-~~~
+In this directory, [ListCochains.PrismHomotopy](PrismHomotopy.lean#L81) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PrismHomotopy.lean](PrismHomotopy.lean#L131) at line 131
+- $( f : I \to I )$
 
-~~~lean
-theorem prism_hom {A' : Type*} [AddCommGroup A'] (T : A →+ A') (f : I → I) (s : List I) :
-~~~
+- $( s : \mathsf{List} \thinspace I )$
+
+The conclusion is
+
+$$
+\mathsf{prism} \thinspace f \thinspace ( 0 : \mathsf{List} \thinspace I \to A ) \thinspace s = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem prism_zero
+    (f : I → I)
+    (s : List I) :
+    prism f (0 : List I → A) s = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussThetaCocycle"]
+    m1["PrismHomotopy"]
+    m2["CochainPairing"]
+    m3["LabelPairing"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[KroneckerCocycle.GaussThetaCocycle](../../../SolubleLayers/ZetaCocycles/KroneckerCocycle/GaussThetaCocycle.lean) · [ListCochains.PrismHomotopy](PrismHomotopy.lean) · [CyclesOfLists.CochainPairing](../../Topology/CyclesOfLists/CochainPairing.lean) · [CyclesOfLists.LabelPairing](../../Topology/CyclesOfLists/LabelPairing.lean)
 
 ## Files here
 
@@ -58,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Analysis | 1 | [ListCochains/PrismIdentity](PrismIdentity.lean) → [RelativeWhitneyForms/CochainHomotopy](../../Analysis/RelativeWhitneyForms/CochainHomotopy.lean) |
 | Assembly | 1 | [ListCochains/PrismIdentity](PrismIdentity.lean) → [LocallySymmetricSpaces/ComparisonHomotopy](../../Assembly/LocallySymmetricSpaces/ComparisonHomotopy.lean) |
 | SolubleLayers | 1 | [ListCochains/AcyclicHomotopy](AcyclicHomotopy.lean) → [CompactSupportClasses/Whitney](../../../SolubleLayers/AutomorphicForms/CompactSupportClasses/Whitney.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

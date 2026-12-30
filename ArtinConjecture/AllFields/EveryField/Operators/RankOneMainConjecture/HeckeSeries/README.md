@@ -16,17 +16,47 @@ One exit from this directory is [Unfolding](Unfolding.lean), imported by [Operat
 
 [HeckeSeries/Unfolding](Unfolding.lean) → [RankOneMainConjecture/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Unfolding.lean](Unfolding.lean#L37) at line 37
+## Statement of `heckeNorm_mul`
 
-~~~lean
-theorem exists_unfold (md : Mod 𝔬.X S) (big : 20 ≤ k) : ∃ (T : _) (c : Wˣ), IsCocycleOnClassicalVectors k 𝔬 S T ∧ ∀ (x : OneSidedWeightCharacter k 𝔨 S W) n ζ χ, x.IsAt n ζ χ → ∀ a : (Af 𝔫.fld)ˣ,
-~~~
+In this directory, [HeckeSeries.GaussianTerm](GaussianTerm.lean#L113) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TestFunction.lean](TestFunction.lean#L52) at line 52
+- $( x \thinspace y )$
 
-~~~lean
-theorem test_smul (f : S.LevelClassGroup → ℂ_[p]) {g : (𝔫.fld)ˣ} (m : g ∈ ArtinSoluble.C.Zeta.MixedLevelCochains.GlobalUnits 𝔫.fld) (y) : test f a ((princ g).1 • y) = test f a y := by
-~~~
+The conclusion is
+
+$$
+C . \mathsf{nm} \thinspace ( x \cdot y ) = C . \mathsf{nm} \thinspace x \cdot C . \mathsf{nm} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem heckeNorm_mul
+    (x y) :
+    C.nm (x * y) = C.nm x * C.nm y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RayClassCharacter"]
+    m1["GaussianTerm"]
+    m2["UnitCube"]
+    m3["ThetaCocycle"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[KatzMeasure.RayClassCharacter](../../../../Complexes/ZetaOperator/KatzMeasure/RayClassCharacter.lean) · [HeckeSeries.GaussianTerm](GaussianTerm.lean) · [KatzMeasure.UnitCube](../../../../Complexes/KroneckerClass/KatzMeasure/UnitCube.lean) · [ZetaOperator.ThetaCocycle](../../../../../SolubleLayers/LinearMethod/ZetaOperator/ThetaCocycle.lean) · [HeckeSeries.Main](Main.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [HeckeSeries/Unfolding](Unfolding.lean) → [RankOneMainConjecture/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

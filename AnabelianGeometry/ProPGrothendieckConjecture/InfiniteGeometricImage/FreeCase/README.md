@@ -16,17 +16,46 @@ One exit from this directory is [Membership](Membership.lean), imported by [Infi
 
 [FreeCase/Membership](Membership.lean) → [CyclotomicWeights/Main](../CyclotomicWeights/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Membership.lean](Membership.lean#L7) at line 7
+## Statement of `mv_free`
 
-~~~lean
-theorem cor_mem : GeometricOrbitPadicMembers ∧ GeometricOrbitMarkedMembers ∧ M0M ∧ GeometricOrbitComplexMembers := ⟨geometricOrbitPadicMembers_of lp_cor.1 IR.if_head.1 IR.if_head.2, geometricOrbitMarked…
-~~~
+In this directory, [FreeCase.Free](Free.lean#L15) gives the following theorem. Section variables and instances remain in scope.
 
-From [Free.lean](Free.lean#L15) at line 15
+Here $\mathbf{N1}$ denotes `GeometricOrbitsComplexBase`.
 
-~~~lean
-theorem mv_free : M0 ∧ GeometricOrbitsComplexBase :=
-~~~
+The conclusion is
+
+$$
+\mathsf{M0} \land \mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mv_free :
+    M0 ∧ GeometricOrbitsComplexBase
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["VirtuallySoluble<br/>Action.Main"]
+    m1["Free"]
+    m2["ScalarOnLayer"]
+    m3["Congruence.Main"]
+    m4["Membership"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[VirtuallySolubleAction.Main](../../VirtuallySolubleAction/Main.lean) · [FreeCase.Free](Free.lean) · [FiniteOrbits.ScalarOnLayer](../../VirtuallySolubleAction/FiniteOrbits/ScalarOnLayer.lean) · [Congruence.Main](../../VirtuallySolubleAction/GroupAlgebraFiltration/Congruence/Main.lean) · [FreeCase.Membership](Membership.lean)
 
 ## Files here
 
@@ -57,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AffineAction | 1 | [FreeCase/Membership](Membership.lean) → [Assembly/Main](../AffineAction/Unipotent/Assembly/Main.lean) |
 | CyclotomicWeights | 1 | [FreeCase/Membership](Membership.lean) → [CyclotomicWeights/Main](../CyclotomicWeights/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

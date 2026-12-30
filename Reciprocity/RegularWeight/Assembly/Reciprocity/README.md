@@ -16,17 +16,47 @@ One exit from this directory is [GaloisRepresentations](GaloisRepresentations.le
 
 [Reciprocity/GaloisRepresentations](GaloisRepresentations.lean) → [LocalGlobal/WeilDeligneTwists](../../GaloisRepresentations/LocalGlobal/WeilDeligneTwists.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GaloisRepresentations.lean](GaloisRepresentations.lean#L323) at line 323
+## Statement of `fin2_cases`
 
-~~~lean
-theorem top (l3 : GaloisRepExistsAlmostEverywhere) (pa : W0.PotentialAutomorphyAll .pst) (g : W0.GeoC .dR False) :
-~~~
+In this directory, [Reciprocity.ConstantLabelWeights](ConstantLabelWeights.lean#L1367) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TotallyRealCharacters.lean](TotallyRealCharacters.lean#L714) at line 714
+- $( h : \mathsf{Fin} \thinspace 2 )$
 
-~~~lean
-theorem clsUp0 : World.ClsUp := clsUp basic
-~~~
+The conclusion is
+
+$$
+h = 0 \lor h = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fin2_cases
+    (h : Fin 2) :
+    h = 0 ∨ h = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["ConstantLabelWeights"]
+    m2["DeRhamLaws"]
+    m3["LiftingTheorems"]
+    m4["DeRhamPurity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [Reciprocity.ConstantLabelWeights](ConstantLabelWeights.lean) · [AdmissibleRepresentations.DeRhamLaws](../../../../Functoriality/SmallRank/PadicHodgeTheory/AdmissibleRepresentations/DeRhamLaws.lean) · [AutomorphyLifting.LiftingTheorems](../../../../Functoriality/SmallRank/GaloisRepresentations/AutomorphyLifting/LiftingTheorems.lean) · [Reciprocity.DeRhamPurity](DeRhamPurity.lean)
 
 ## Files here
 
@@ -94,5 +124,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EllipticCurves | 4 | [Reciprocity/LiftingTheorems](LiftingTheorems.lean) → [MonodromyOverP/PolarisedBlocks](../../EllipticCurves/MonodromyOverP/PolarisedBlocks.lean) |
 | RegularAlgebraic | 4 | [Reciprocity/TotallyRealCharacters](TotallyRealCharacters.lean) → [RegularAlgebraic/Irreducibility](../RegularAlgebraic/Irreducibility.lean) |
 | NumberFields | 2 | [Reciprocity/LiftingTheorems](LiftingTheorems.lean) → [CMFields/Compositum](../../NumberFields/CMFields/Compositum.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

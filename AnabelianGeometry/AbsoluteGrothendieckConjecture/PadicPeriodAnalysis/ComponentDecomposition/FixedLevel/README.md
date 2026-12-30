@@ -16,17 +16,49 @@ One exit from this directory is [CharacterTwist](CharacterTwist.lean), imported 
 
 [FixedLevel/CharacterTwist](CharacterTwist.lean) → [ConnectionBound/RestrictedConnection](../../../SenModuleBundle/ConnectionBound/RestrictedConnection.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CharacterTwist.lean](CharacterTwist.lean#L244) at line 244
+## Statement of `levelQuotientSeminorm_one`
 
-~~~lean
-theorem snorm_twQ (ζ : padicRationalSpace p S.h →+ Additive Cpˣ) (hζ : ∀ t ∈ S.T, ζ t = 0)
-~~~
+In this directory, [FixedLevel.SpectralNormProperties](SpectralNormProperties.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SpectralNormProperties.lean](SpectralNormProperties.lean#L104) at line 104
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem spectralNormBasicProps_holds : AbsoluteGrothendieck.PadicPeriodAnalysis.ComponentDecomposition.spectralNormBasicProps S := by
-~~~
+Here $\mathbf{N1}$ denotes `levelQuotientSeminorm`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace S \thinspace n \thinspace 1 \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem levelQuotientSeminorm_one
+    (n : ℕ) :
+    levelQuotientSeminorm S n 1 ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SpectralNorm"]
+    m1["SpectralNormProperties"]
+    m2["CharacterTwist"]
+    m3["IdempotentColumns"]
+    m4["FiniteExtension"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[FixedLevel.SpectralNorm](SpectralNorm.lean) · [FixedLevel.SpectralNormProperties](SpectralNormProperties.lean) · [FixedLevel.CharacterTwist](CharacterTwist.lean) · [PlaneSplitting.IdempotentColumns](../../../ConstantClasses/PlaneSplitting/IdempotentColumns.lean) · [BaseChange.FiniteExtension](../BaseChange/FiniteExtension.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LeafBundleTheorem | 3 | [FixedLevel/CharacterTwist](CharacterTwist.lean) → [LeafBundleTheorem/ScalarReduction](../../LeafBundleTheorem/ScalarReduction.lean) |
 | SenTheoryFullRank | 3 | [FixedLevel/CharacterExtension](CharacterExtension.lean) → [Eigenvalue/Characters](../../../SenTheoryFullRank/LogarithmicDerivative/Eigenvalue/Characters.lean) |
 | BaseChange | 2 | [FixedLevel/SpectralNormProperties](SpectralNormProperties.lean) → [BaseChange/FiniteExtension](../BaseChange/FiniteExtension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [CutPreservesThickness](CutPreservesThickness.le
 
 [ThickComplexes/CutPreservesThickness](CutPreservesThickness.lean) → [ThickComplexes/Cuts](../../../PresentedModules/ThickComplexes/Cuts.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CutPreservesThickness.lean](CutPreservesThickness.lean#L212) at line 212
+## Statement of `cos_maximalWidth`
 
-~~~lean
-theorem layers (l : List (Form 𝒜)) (n : ∀ z ∈ l, z.g = K.g ∧ ∃ b : ℕ, z ^ b ∈ Z) (x : Q X) (q : Within K Z X) :
-~~~
+In this directory, [ThickComplexes.CutPreservesThickness](CutPreservesThickness.lean#L99) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L116) at line 116
+The conclusion is
 
-~~~lean
-theorem thickAlong (pos : 0 ≤ K.ord γ) : Norm.ThickAlong (K.ord γ) (subtheory R K reg γ).sheaves := by
-~~~
+$$
+0 \lt \mathsf{cos} \thinspace ( 23 \cdot \pi / 48 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cos_maximalWidth :
+    0 < cos (23 * π / 48)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["CutPreservesThickness"]
+    m2["CutContinuity"]
+    m3["LineDescent"]
+    m4["ThickPieces"]
+    m5["Cuts"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Complexes.Main](../../../SheafTests/Complexes/Main.lean) · [ThickComplexes.CutPreservesThickness](CutPreservesThickness.lean) · [Descent.CutContinuity](../../../../Ramanujan/Descent/CutContinuity.lean) · [Descent.LineDescent](../../../../Ramanujan/Descent/LineDescent.lean) · [ThickComplexes.ThickPieces](ThickPieces.lean) · [ThickComplexes.Cuts](../../../PresentedModules/ThickComplexes/Cuts.lean)
 
 ## Files here
 
@@ -58,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MainTheorem | 1 | [ThickComplexes/Main](Main.lean) → [ExactTests/Defs](../../../MainTheorem/ExactTests/Defs.lean) |
 | NearClass | 1 | [ThickComplexes/Main](Main.lean) → [Thick/Images](../../../NearClass/Thick/Images.lean) |
 | PresentedModules | 1 | [ThickComplexes/CutPreservesThickness](CutPreservesThickness.lean) → [ThickComplexes/Cuts](../../../PresentedModules/ThickComplexes/Cuts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

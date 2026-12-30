@@ -16,17 +16,49 @@ One exit from this directory is [Subquotient/JetAction](Subquotient/JetAction.le
 
 [Subquotient/JetAction](Subquotient/JetAction.lean) → [Divisors/DeterminantDivisors](../../PiecesTheorem/Comparison/Divisors/DeterminantDivisors.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Subquotient/JetAction.lean](Subquotient/JetAction.lean#L56) at line 56
+## Statement of `fast_eq`
 
-~~~lean
-theorem Stage.exists_subquotient [NeZero d] (S : Stage (β.finerBaseComparison h Λ dom')) {E : Y₀.Sheaf K} (tidy : E.IsTidy (CategoryTheory.CategoryStruct.id E.M)) (big : X₀.IsBig K)
-~~~
+In this directory, [Refinement.BandProperties](BandProperties.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Subquotient/Main.lean](Subquotient/Main.lean#L98) at line 98
+- $\lbrace p \rbrace$
 
-~~~lean
-theorem eventually_jets [Closed.IsCover S₀.F] (onto : ∀ A : (T₀.toBase a).counted.Ω.Sub (Unit ⊕ Unit), ∃ X, H.emb X = A) {𝓤 : Set ((chained T₀ a).Place → ℝ)}
-~~~
+The conclusion is
+
+$$
+\mathsf{fast} \thinspace c \thinspace p = 0 \leftrightarrow ( c \thinspace p ) . z = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fast_eq
+    {p} :
+    fast c p = 0 ↔ (c p).z = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CoverEquations"]
+    m1["BandProperties"]
+    m2["FlatPrimes"]
+    m3["CoarseDensity"]
+    m4["TwoVarietyAlgebra"]
+    m5["TightEquations"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Refinement.CoverEquations](CoverEquations.lean) · [Refinement.BandProperties](BandProperties.lean) · [Refinement.FlatPrimes](FlatPrimes.lean) · [Refinement.CoarseDensity](CoarseDensity.lean) · [Refinement.TwoVarietyAlgebra](TwoVarietyAlgebra.lean) · [Tilings.TightEquations](../../PiecesTheorem/Comparison/Tilings/TightEquations.lean)
 
 ## Subdirectories
 
@@ -110,5 +142,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PiecesTheorem | 49 | [Subquotient/JetAction](Subquotient/JetAction.lean) → [Divisors/DeterminantDivisors](../../PiecesTheorem/Comparison/Divisors/DeterminantDivisors.lean) |
 | FarBound | 2 | [Refinement/Skoda](Skoda.lean) → [Base/FreeModuleGrid](../../FarBound/Wild/Base/FreeModuleGrid.lean) |
 | Robustness | 1 | [Refinement/Skoda](Skoda.lean) → [Assembly/MonomialGenerators](../../Robustness/Assembly/MonomialGenerators.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

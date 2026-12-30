@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [FundamentalGroup
 
 [UnramifiedTransfer/Main](Main.lean) → [GenericTower/Main](../GenericTower/Main.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `zpow_split`
 
-~~~lean
-theorem norm_of_universalTransfer (hK : NormCorestrictionKeyStatement) : TowerGroupNormProperty := by
-~~~
+In this directory, [UnramifiedTransfer.ProcyclicClosure](ProcyclicClosure.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Reduction.lean](Reduction.lean#L37) at line 37
+- $( y : G )$
 
-~~~lean
-theorem norm_of_commonKernel_of_transfer (hF : CharactersCommonOpenKernel) (hK : NormCorestrictionKeyStatement) : TowerGroupNormProperty := by
-~~~
+- $( e : \mathbb{N} )$
+
+- $( \mathsf{he1} : 1 \le e )$
+
+- $( m : \mathbb{Z} )$
+
+The conclusion is
+
+$$
+\exists j \lt e , \exists q : \mathbb{Z} , y^{m} = y^{j} \cdot ( y^{e} )^{q}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem zpow_split
+    (y : G)
+    (e : ℕ)
+    (he1 : 1 ≤ e)
+    (m : ℤ) :
+    ∃ j < e, ∃ q : ℤ, y ^ m = y ^ j * (y ^ e) ^ q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProcyclicClosure"]
+    m1["InertiaKilled"]
+    m2["CommonOpenKernel"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[UnramifiedTransfer.ProcyclicClosure](ProcyclicClosure.lean) · [UnramifiedTransfer.InertiaKilled](InertiaKilled.lean) · [UnramifiedTransfer.CommonOpenKernel](CommonOpenKernel.lean)
 
 ## Files here
 
@@ -63,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenericTower | 1 | [UnramifiedTransfer/Main](Main.lean) → [GenericTower/Main](../GenericTower/Main.lean) |
 | KummerTransfer | 1 | [UnramifiedTransfer/Reduction](Reduction.lean) → [KummerTransfer/DefsKey](../KummerTransfer/DefsKey.lean) |
 | Valuations | 1 | [UnramifiedTransfer/InertiaKilled](InertiaKilled.lean) → [InertiaDichotomy/Level](../../Valuations/InertiaDichotomy/Level.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

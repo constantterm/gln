@@ -16,17 +16,48 @@ One exit from this directory is [Semicontinuity](Semicontinuity.lean), imported 
 
 [Multiplicities/Semicontinuity](Semicontinuity.lean) → [Slope/Eigenvalues](../../Analysis/Slope/Eigenvalues.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Semicontinuity.lean](Semicontinuity.lean#L139) at line 139
+## Statement of `above_kos`
 
-~~~lean
-theorem muAt_le {K : Type} [Field K] {u r} (h : Betti u Y r) (bd : ∃ b, ∀ i > b, Subsingleton (Y.X i)) (c : Comm fun i => ho.map (T i)) (t : κ → A)
-~~~
+In this directory, [Multiplicities.HomotopyOperators](HomotopyOperators.lean#L98) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GeneralisedEigenspace.lean](GeneralisedEigenspace.lean#L114) at line 114
+- $\lbrace b : \mathbb{Z} \rbrace$
 
-~~~lean
-theorem ker_blk_le [Module A X] [Module A Y] [Module A Z] [Free A X] [Free A Y] [Free A Z] [Module.Finite A X] [Module.Finite A Y] [Module.Finite A Z]
-~~~
+- $( h : \forall i \gt b , \mathsf{Subsingleton} \thinspace ( K . C . X \thinspace i ) )$
+
+The conclusion is
+
+$$
+\forall i \gt b , \mathsf{Subsingleton} \thinspace ( ( \mathsf{kos} . \mathsf{obj} \thinspace K ) . X \thinspace i )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem above_kos
+    {b : ℤ}
+    (h : ∀ i > b, Subsingleton (K.C.X i)) :
+    ∀ i > b, Subsingleton ((kos.obj K).X i)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Patching"]
+    m1["HomotopyOperators"]
+    m2["Semicontinuity"]
+    m3["PolynomialAction"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[PatchedComplexes.Patching](../Patching.lean) · [Multiplicities.HomotopyOperators](HomotopyOperators.lean) · [Multiplicities.Semicontinuity](Semicontinuity.lean) · [Projectors.PolynomialAction](../Projectors/PolynomialAction.lean)
 
 ## Files here
 
@@ -62,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | UniversalComplex.lean | 2 | [Multiplicities/Semicontinuity](Semicontinuity.lean) → [PatchedComplexes/UniversalComplex](../UniversalComplex.lean) |
 | AllFieldsProofs | 1 | [Multiplicities/Semicontinuity](Semicontinuity.lean) → [BlockTrivialCoefficients/HomologyBound](../../../../AllFieldsProofs/Finiteness/BlockTrivialCoefficients/HomologyBound.lean) |
 | Analysis | 1 | [Multiplicities/Semicontinuity](Semicontinuity.lean) → [Slope/Eigenvalues](../../Analysis/Slope/Eigenvalues.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

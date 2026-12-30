@@ -16,17 +16,59 @@ One exit from this directory is [AutomorphismGroupCompact](AutomorphismGroupComp
 
 [LevelZeroDatum/AutomorphismGroupCompact](AutomorphismGroupCompact.lean) → [CocycleTrace/Corestriction](../../TraceFormula/CocycleTrace/Corestriction.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AutomorphismGroupCompact.lean](AutomorphismGroupCompact.lean#L17) at line 17
+## Statement of `apply_eq_self_of_mem_perfectClosure`
 
-~~~lean
-theorem absoluteGaloisCompact_holds : PadicSections.G.AbsoluteGaloisCompact := by
-~~~
+In this directory, [LevelZeroDatum.AutomorphismGroupCompact](AutomorphismGroupCompact.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L9) at line 9
+- $( E : \mathsf{Type} )$
 
-~~~lean
-def levelZeroPartners {p : ℕ} [Fact p.Prime] {K : Type} [Field K] (D : HE.Datum K) (e1 : D.Om → HE.RatFuncZModClosure p)
-~~~
+- $[ \mathsf{Field} \thinspace E ]$
+
+- $( \tau : \mathsf{HE} . \mathsf{GK} \thinspace E )$
+
+- $( x : \mathsf{HE} . \mathsf{Cl} \thinspace E )$
+
+- $( \mathsf{hx} : x \in \mathsf{perfectClosure} \thinspace E \thinspace ( \mathsf{HE} . \mathsf{Cl} \thinspace E ) )$
+
+The conclusion is
+
+$$
+\tau \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem apply_eq_self_of_mem_perfectClosure
+    (E : Type)
+    [Field E]
+    (τ : HE.GK E)
+    (x : HE.Cl E)
+    (hx : x ∈ perfectClosure E (HE.Cl E)) :
+    τ x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["AutomorphismGroupCompact"]
+    m2["Corestriction"]
+    m3["Main"]
+    m4["CoprimePart"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[LevelZeroDatum.Statement](Statement.lean) · [LevelZeroDatum.AutomorphismGroupCompact](AutomorphismGroupCompact.lean) · [CocycleTrace.Corestriction](../../TraceFormula/CocycleTrace/Corestriction.lean) · [CompactMatrixGroups.Main](../../GaloisRepresentations/CompactMatrixGroups/Main.lean) · [Powers.CoprimePart](../../Algebra/Powers/CoprimePart.lean)
 
 ## Files here
 
@@ -67,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 7 | [LevelZeroDatum/AutomorphismGroupCompact](AutomorphismGroupCompact.lean) → [ReconstructionThirdStep/ConditionalMain](../../Assembly/ReconstructionThirdStep/ConditionalMain.lean) |
 | Curves | 6 | [LevelZeroDatum/AutomorphismGroupCompact](AutomorphismGroupCompact.lean) → [GoodReduction/Lemmas](../../Curves/GoodReduction/Lemmas.lean) |
 | GaloisRepresentations | 5 | [LevelZeroDatum/AutomorphismGroupCompact](AutomorphismGroupCompact.lean) → [CompactMatrixGroups/Main](../../GaloisRepresentations/CompactMatrixGroups/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

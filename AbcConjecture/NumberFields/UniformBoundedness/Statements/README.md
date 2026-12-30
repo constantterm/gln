@@ -16,17 +16,48 @@ One exit from this directory is [Basic](Basic.lean), imported by [Reduction/Stat
 
 [Statements/Basic](Basic.lean) → [Statements/RestrictionToSubfield](../Reduction/Statements/RestrictionToSubfield.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L12) at line 12
+## Statement of `nonarchHeightMap`
 
-~~~lean
-def LiftSmul : Prop :=
-~~~
+In a related module on the import path, [Reduction.FiniteHeightExtension](../Reduction/FiniteHeightExtension.lean#L105) gives the following theorem. Section variables and instances remain in scope.
 
-From [BraidArrangement.lean](BraidArrangement.lean#L12) at line 12
+Here $\mathbf{N1}$ denotes `NonarchHeightMap`.
 
-~~~lean
-def Braid : Prop :=
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nonarchHeightMap :
+    NonarchHeightMap
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RestrictionToSubfield"]
+    m1["FiniteHeightExtension"]
+    m2["Basic"]
+    m3["Defs"]
+    m4["FixedNumberField"]
+    m5["Conjugation"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m2
+    m2 --> m4
+    m2 --> m5
+```
+
+[Statements.RestrictionToSubfield](../Reduction/Statements/RestrictionToSubfield.lean) · [Reduction.FiniteHeightExtension](../Reduction/FiniteHeightExtension.lean) · [Statements.Basic](Basic.lean) · [UniformBoundedness.Defs](../Defs.lean) · [Statements.FixedNumberField](FixedNumberField.lean) · [Statements.Conjugation](../Reduction/Statements/Conjugation.lean)
 
 ## Files here
 
@@ -60,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ExplicitConstants | 6 | [Statements/BraidArrangement](BraidArrangement.lean) → [ExplicitConstants/Statements](../ExplicitConstants/Statements.lean) |
 | Reduction | 6 | [Statements/Basic](Basic.lean) → [Statements/RestrictionToSubfield](../Reduction/Statements/RestrictionToSubfield.lean) |
 | HallLangStark | 1 | [Statements/BraidArrangement](BraidArrangement.lean) → [HallLangStark/Defs](../../HallLangStark/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

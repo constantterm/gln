@@ -16,17 +16,50 @@ One exit from this directory is [CharacterTwist](CharacterTwist.lean), imported 
 
 [Twists/CharacterTwist](CharacterTwist.lean) → [CuspFormsGLn/Part04](../../Assembly/CuspFormsGLn/Part04.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CharacterTwist.lean](CharacterTwist.lean#L36) at line 36
+## Statement of `val_mem_sS_iff_mem`
 
-~~~lean
-theorem characterTwist_of_irreducibility_of_iwasawa : Irr → Lo.IwasawaCartanDecomposition → DoubleCosetMass.M0 → G0 → G1 → CuspFormTwistsAndAdjoints → R0 → RayCharacterTwistNoSelfTwist := by
-~~~
+In this directory, [Twists.CharacterTwist](CharacterTwist.lean#L7) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L117) at line 117
+- $\lbrace S : \mathsf{Finset} \thinspace ( P \thinspace \mathsf{ka} \thinspace K ) \rbrace$
 
-~~~lean
-theorem eigenvalue_eq_one_of_ms_ne_zero (hM : DoubleCosetMass.M0) {G : Type} [Group G] [CharZero Om] (Γ J : Subgroup G) (f : G → Om) (y : G) (a : Om) (hi : DoubleCosetMass.IsBiInvariant₂ Γ J f)
-~~~
+- $\lbrace V : P \thinspace \mathsf{ka} \thinspace K \rbrace$
+
+The conclusion is
+
+$$
+V . 1 \in \mathsf{sS} \thinspace S \leftrightarrow V \in S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem val_mem_sS_iff_mem
+    {S : Finset (P ka K)}
+    {V : P ka K} :
+    V.1 ∈ sS S ↔ V ∈ S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["CharacterTwist"]
+    m2["Part04"]
+    m3["Conclusion"]
+    m4["Part06"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Twists.Part01](Part01.lean) · [Twists.CharacterTwist](CharacterTwist.lean) · [CuspFormsGLn.Part04](../../Assembly/CuspFormsGLn/Part04.lean) · [Eigenforms.Conclusion](../../HeckeAlgebras/Eigenforms/Conclusion.lean) · [LocalFactorComparison.Part06](../../LFunctions/LocalFactorComparison/Part06.lean)
 
 ## Files here
 
@@ -63,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConverseTheorem | 3 | [Twists/Part01](Part01.lean) → [ConverseTheorem/CuspFormsGL1](../ConverseTheorem/CuspFormsGL1.lean) |
 | HeckeAlgebras | 3 | [Twists/CharacterTwist](CharacterTwist.lean) → [Eigenforms/Conclusion](../../HeckeAlgebras/Eigenforms/Conclusion.lean) |
 | Assembly | 2 | [Twists/CharacterTwist](CharacterTwist.lean) → [CuspFormsGLn/Part04](../../Assembly/CuspFormsGLn/Part04.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [FaithfulCoordinate](FaithfulCoordinate.lean), i
 
 [States/FaithfulCoordinate](FaithfulCoordinate.lean) → [Planes/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FaithfulCoordinate.lean](FaithfulCoordinate.lean#L83) at line 83
+## Statement of `drop_nonneg`
 
-~~~lean
-theorem exists_faithful [SymmetricWordsExist] [Alphabets] (marks : Letters.HasMarks L) (site : Site) : ∃ Y : Rules W, Y.Faithful ∧ Y.sites = {site} := by
-~~~
+In this directory, [States.ApproximateCorrelations](ApproximateCorrelations.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SeparatingSubspace.lean](SeparatingSubspace.lean#L25) at line 25
+- $( p \thinspace Y \thinspace E \thinspace v )$
 
-~~~lean
-theorem nonempty_test (Λ : Pair (X := X) ρ c g) (p : 0 < c) (a : 1 ≤ A) (f : ρ.Symmetric (State d) (Stage d) A c) :
-~~~
+The conclusion is
+
+$$
+0 \le \mathsf{drop} \thinspace W \thinspace p \thinspace Y \thinspace E \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem drop_nonneg
+    (p Y E v) :
+    0 ≤ drop W p Y E v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GenericFibreProperties"]
+    m1["ApproximateCorrelations"]
+    m2["Main"]
+    m3["SeparatingSubspace"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[States.GenericFibreProperties](GenericFibreProperties.lean) · [States.ApproximateCorrelations](ApproximateCorrelations.lean) · [Lines.Main](../Lines/Main.lean) · [States.SeparatingSubspace](SeparatingSubspace.lean)
 
 ## Files here
 
@@ -61,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [States/FaithfulCoordinate](FaithfulCoordinate.lean) → [Planes/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

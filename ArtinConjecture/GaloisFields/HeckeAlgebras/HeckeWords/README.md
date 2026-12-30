@@ -16,17 +16,55 @@ One exit from this directory is [Assembly](Assembly.lean), imported by [LinearMe
 
 [HeckeWords/Assembly](Assembly.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Assembly.lean](Assembly.lean#L9) at line 9
+## Statement of `invWord_not_mem`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.SpectralMeasureComparison.xBr_holds : ArtinGalois.AutomorphicHeckeAnalysis.SpectralMeasureComparison.XBr := by
-~~~
+In this directory, [HeckeWords.SquareIntegrable](SquareIntegrable.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CommutingOperators.lean](CommutingOperators.lean#L90) at line 90
+- $\lbrace \mathsf{Sg} : \mathsf{Finset} \thinspace ( \mathbf{N1} . \mathsf{Pl} \thinspace k ) \rbrace$
 
-~~~lean
-theorem comm (v v' : RamanujanSelberg.Pl k) (t : GL (Fin r) (v.adicCompletion k)) (t' : GL (Fin r) (v'.adicCompletion k))
-~~~
+- $\lbrace l : \mathbf{N2} \thinspace k \thinspace r \rbrace$
+
+- $( h : \forall p \in l , p . 1 \notin \mathsf{Sg} )$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`, $\mathbf{N2}$ denotes `LocalElementWord`.
+
+The conclusion is
+
+$$
+\forall p \in \mathsf{inverseWord} \thinspace l , p . 1 \notin \mathsf{Sg}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem invWord_not_mem
+    {Sg : Finset (RamanujanSelberg.Pl k)}
+    {l : LocalElementWord k r}
+    (h : ∀ p ∈ l, p.1 ∉ Sg) :
+    ∀ p ∈ inverseWord l, p.1 ∉ Sg
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HeckeOperatorsL2"]
+    m1["SquareIntegrable"]
+    m2["SmoothingCommutes"]
+    m3["HeckeWords.Main"]
+    m4["CapelliOperator.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[SpectralDecomposition.HeckeOperatorsL2](../../Statements/SpectralDecomposition/HeckeOperatorsL2.lean) · [HeckeWords.SquareIntegrable](SquareIntegrable.lean) · [HeckeWords.SmoothingCommutes](SmoothingCommutes.lean) · [HeckeWords.Main](Main.lean) · [CapelliOperator.Main](../../RealGroups/CapelliOperator/Main.lean)
 
 ## Files here
 
@@ -63,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SolubleLayers | 2 | [HeckeWords/CommutingOperators](CommutingOperators.lean) → [SphericalSpectralMeasures/JointSpectrum](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/SphericalSpectralMeasures/JointSpectrum.lean) |
 | CochainOperators | 1 | [HeckeWords/CommutingOperators](CommutingOperators.lean) → [CochainOperators/SphericalSumsCommute](../CochainOperators/SphericalSumsCommute.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

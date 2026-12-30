@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Algebraic/ThetaF
 
 [LowerBound/Main](Main.lean) → [ThetaForms/Main](../ThetaForms/Main.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L106) at line 106
+## Statement of `lift_apply`
 
-~~~lean
-theorem lower (t : ∀ a, IsThickness (A a)) (p : 0 < w) (e : 0 < ε) : OnThinCells (K := K) fun s g z Z η L => ∀ Y : J → K.Sub Unit,
-~~~
+In this directory, [LowerBound.LabelledFunctions](LabelledFunctions.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MainTerms.lean](MainTerms.lean#L21) at line 21
+- $( z )$
 
-~~~lean
-theorem exists_functions (J : Type) (ρ : ℕ) : ∃ V ∈ 𝓝 (1 : G), ∃ η₀ > 0, ∀ s > 0, ∀ (g : G), ∀ z ∈ region Hs ρ, ∀ η ∈ Set.Ioc 0 (s * η₀),
-~~~
+The conclusion is
+
+$$
+h . \mathsf{lift} \thinspace z = \mathsf{ordOp} \thinspace K \thinspace J . \mathsf{chart} \thinspace ( \mathsf{jetMat} \thinspace J \thinspace F \thinspace z )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lift_apply
+    (z) :
+    h.lift z = ordOp K J.chart (jetMat J F z)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NormDetection"]
+    m1["LabelledFunctions"]
+    m2["FiniteTests"]
+    m3["Approximation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Jets.NormDetection](../../../Lamination/Dimension/Jets/NormDetection.lean) · [LowerBound.LabelledFunctions](LabelledFunctions.lean) · [Jets.FiniteTests](../../../Lamination/Dimension/Jets/FiniteTests.lean) · [LowerBound.Approximation](Approximation.lean)
 
 ## Subdirectories
 
@@ -68,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ThetaForms | 1 | [LowerBound/Main](Main.lean) → [ThetaForms/Main](../ThetaForms/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

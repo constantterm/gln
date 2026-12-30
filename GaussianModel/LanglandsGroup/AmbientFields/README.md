@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [GaussianModel/La
 
 [AmbientFields/Main](Main.lean) → [LanglandsGroup/TransferCountabilityGerms](../TransferCountabilityGerms.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L29) at line 29
+## Statement of `total_pos`
 
-~~~lean
-theorem frequently_exists_hostField_of_enlargement (N : Cover Θ Z) (theta : ∀ t, finitary (Θ.A t)) :
-~~~
+In a related module on the import path, [Codes.PrimeCongruences](../../SteinbergRankThree/ConstantExtension/Codes/PrimeCongruences.lean#L52) gives the following theorem. Section variables and instances remain in scope.
 
-From [RationalPoint.lean](RationalPoint.lean#L30) at line 30
+The conclusion is
 
-~~~lean
-theorem exists_point {N : Cover Θ Z} (𝔽 : SmallField N) :
-~~~
+$$
+0 \lt \mathsf{total} \thinspace F \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem total_pos :
+    0 < total F p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PrimeCongruences"]
+    m1["ImagesOfPrimes"]
+    m2["DivisorImages.Main"]
+    m3["AmbientFields.Main"]
+    m4["Statement"]
+    m5["MeanDistance"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m4 --> m0
+    m0 --> m5
+```
+
+[Codes.PrimeCongruences](../../SteinbergRankThree/ConstantExtension/Codes/PrimeCongruences.lean) · [AmbientFields.ImagesOfPrimes](ImagesOfPrimes.lean) · [DivisorImages.Main](../../SteinbergRankThree/ConstantExtension/DivisorImages/Main.lean) · [AmbientFields.Main](Main.lean) · [ConstantExtension.Statement](../../SteinbergRankThree/ConstantExtension/Statement.lean) · [Codes.MeanDistance](../../SteinbergRankThree/ConstantExtension/SmallField/Codes/MeanDistance.lean)
 
 ## Files here
 
@@ -57,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Germs | 2 | [AmbientFields/Main](Main.lean) → [Germs/Main](../Germs/Main.lean) |
 | Constants | 1 | [AmbientFields/RationalPoint](RationalPoint.lean) → [Constants/Main](../Constants/Main.lean) |
 | TransferCountabilityGerms.lean | 1 | [AmbientFields/Main](Main.lean) → [LanglandsGroup/TransferCountabilityGerms](../TransferCountabilityGerms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Clipping](Clipping.lean), imported by [JetTheor
 
 [MinimizerSplitting/Clipping](Clipping.lean) → [Lifts/LocalStep](../LocalStep.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Clipping.lean](Clipping.lean#L118) at line 118
+## Statement of `rootMeanSquare_nonneg`
 
-~~~lean
-theorem chain {p : ℕ} [Fact p.Prime] [NeZero p] {Wb : ResData p} {n : ℕ} {lam η : ℝ} (S : Site Wb n lam η)
-~~~
+In this directory, [MinimizerSplitting.RootMeanSquare](RootMeanSquare.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LabelCurve.lean](LabelCurve.lean#L66) at line 66
+- $( f : \iota \to \mathbb{R} )$
 
-~~~lean
-theorem exists_curve_near_family {K : Type} [Field K] [Infinite K] {M : FiniteLengthSystem.{0} K} {hM : M.mass = 1} (L : CurveLat M hM) (p : ℕ)
-~~~
+The conclusion is
+
+$$
+0 \le \mathsf{rootMeanSquare} \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rootMeanSquare_nonneg
+    (f : ι → ℝ) :
+    0 ≤ rootMeanSquare f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HadamardValuedLattices"]
+    m1["RootMeanSquare"]
+    m2["UpperBound"]
+    m3["FiltrationModel"]
+    m4["LabelCurve"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Foundations.HadamardValuedLattices](../../../HadamardValuedLattices.lean) · [MinimizerSplitting.RootMeanSquare](RootMeanSquare.lean) · [MinimizerSplitting.UpperBound](UpperBound.lean) · [Models.FiltrationModel](../../../Models/FiltrationModel.lean) · [MinimizerSplitting.LabelCurve](LabelCurve.lean)
 
 ## Files here
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LocalStep.lean | 2 | [MinimizerSplitting/Clipping](Clipping.lean) → [Lifts/LocalStep](../LocalStep.lean) |
 | MinimizerSplitting.lean | 1 | [MinimizerSplitting/TwoSidedBounds](TwoSidedBounds.lean) → [Lifts/MinimizerSplitting](../MinimizerSplitting.lean) |
 | WittJets | 1 | [MinimizerSplitting/IndependentCopies](IndependentCopies.lean) → [JetProjection/TopDigitCopies](../../../WittJets/ExactJets/JetProjection/TopDigitCopies.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

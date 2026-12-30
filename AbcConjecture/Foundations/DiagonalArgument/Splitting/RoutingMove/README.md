@@ -16,17 +16,51 @@ One exit from this directory is [CloudWires](CloudWires.lean), imported by [Diag
 
 [RoutingMove/CloudWires](CloudWires.lean) → [Splitting/RoutingMove](../RoutingMove.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CloudWires.lean](CloudWires.lean#L121) at line 121
+## Statement of `edge_inc`
 
-~~~lean
-lemma exists_rewriting_all_clouds {P₀ : Type} [Fintype P₀] {en₀ : P₀ → Bool → H} {C : ℕ} {rf : (P₀ → ℕ) → ℕ}
-~~~
+In this directory, [RoutingMove.RouterUses](RouterUses.lean#L79) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EdgeConcentration.lean](EdgeConcentration.lean#L53) at line 53
+- $( \mathsf{fl} : G \to \mathsf{Equiv} . \mathsf{Perm} \thinspace H )$
 
-~~~lean
-lemma ports (port : D × Bool ↪ H) {𝒜 : SplittingSetting} {R Λ : Type} [Fintype R] [Fintype Λ] {π : D → Equiv.Perm X}
-~~~
+- $( v : H )$
+
+- $( q : \mathsf{Bool} \times G )$
+
+The conclusion is
+
+$$
+\exists b , \mathsf{edgeEndpoint} \thinspace \mathsf{fl} \thinspace ( \mathsf{edge} \thinspace \mathsf{fl} \thinspace v \thinspace q ) \thinspace b = v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma edge_inc
+    (fl : G → Equiv.Perm H)
+    (v : H)
+    (q : Bool × G) :
+    ∃ b, edgeEndpoint fl (edge fl v q) b = v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Packing"]
+    m1["RouterUses"]
+    m2["IterationStep"]
+    m3["CloudWires"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[RoutingMove.Packing](Packing.lean) · [RoutingMove.RouterUses](RouterUses.lean) · [RoutingMove.IterationStep](IterationStep.lean) · [RoutingMove.CloudWires](CloudWires.lean)
 
 ## Files here
 
@@ -57,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RoutingMove.lean | 3 | [RoutingMove/CloudWires](CloudWires.lean) → [Splitting/RoutingMove](../RoutingMove.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

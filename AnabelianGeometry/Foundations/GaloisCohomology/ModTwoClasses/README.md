@@ -16,17 +16,58 @@ One exit from this directory is [CocycleDescent](CocycleDescent.lean), imported 
 
 [ModTwoClasses/CocycleDescent](CocycleDescent.lean) → [DeterminantCongruence/KroneckerDeterminants](../../RepresentationTheory/DeterminantCongruence/KroneckerDeterminants.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CocycleDescent.lean](CocycleDescent.lean#L68) at line 68
+## Statement of `mem_hc_iff`
 
-~~~lean
-theorem exists_cocycle_descent {A B : Type} [Group A] [TopologicalSpace A] [Group B] [TopologicalSpace B]
-~~~
+In this directory, [ModTwoClasses.Coboundaries](Coboundaries.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnramifiedCharacters.lean](UnramifiedCharacters.lean#L15) at line 15
+- $\lbrace T : \mathsf{Type} \rbrace$
 
-~~~lean
-def CharactersUnramifiedOffOrbits : Prop := ∀ (W : Subgroup (HE.GK ℚ)) [NumberField (RealQuadraticModularity.Fx W)], IsOpen (W : Set (HE.GK ℚ)) →
-~~~
+- $[ \mathsf{Group} \thinspace T ]$
+
+- $[ \mathbf{N1} \thinspace T ]$
+
+- $( \alpha : T \to \mathsf{Z2} )$
+
+Here $\mathbf{N1}$ denotes `TopologicalSpace`, $\mathbf{N2}$ denotes `ModTwoCharacters`, $\mathbf{N3}$ denotes `IsLocallyConstant`.
+
+The conclusion is
+
+$$
+\alpha \in \mathbf{N2} \thinspace T \leftrightarrow \mathbf{N3} \thinspace \alpha \land \forall g \thinspace h , \alpha \thinspace ( g \cdot h ) = \alpha \thinspace g + \alpha \thinspace h
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_hc_iff
+    {T : Type}
+    [Group T]
+    [TopologicalSpace T]
+    (α : T → Z2) :
+    α ∈ ModTwoCharacters T ↔ IsLocallyConstant α ∧ ∀ g h, α (g * h) = α g + α h
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Coboundaries"]
+    m2["CocycleDescent"]
+    m3["KroneckerDeterminants"]
+    m4["WeightPolynomials"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[ReesIzumi.Statement](../../Valuations/ReesIzumi/Statement.lean) · [ModTwoClasses.Coboundaries](Coboundaries.lean) · [ModTwoClasses.CocycleDescent](CocycleDescent.lean) · [DeterminantCongruence.KroneckerDeterminants](../../RepresentationTheory/DeterminantCongruence/KroneckerDeterminants.lean) · [WeightTwo.WeightPolynomials](../../AutomorphicForms/WeightTwo/WeightPolynomials.lean)
 
 ## Files here
 
@@ -60,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 1 | [ModTwoClasses/UnramifiedCharacters](UnramifiedCharacters.lean) → [CompatibleSystems/ElementsOfGivenNorm](../../GaloisRepresentations/CompatibleSystems/ElementsOfGivenNorm.lean) |
 | RepresentationTheory | 1 | [ModTwoClasses/CocycleDescent](CocycleDescent.lean) → [DeterminantCongruence/KroneckerDeterminants](../../RepresentationTheory/DeterminantCongruence/KroneckerDeterminants.lean) |
 | Statements | 1 | [ModTwoClasses/UnramifiedCharacters](UnramifiedCharacters.lean) → [CanonicalModel/OpenStabilizerQuotients](../../Statements/CanonicalModel/OpenStabilizerQuotients.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [DerivationBound](DerivationBound.lean), importe
 
 [Leibniz/DerivationBound](DerivationBound.lean) → [TwistedRankOneModule/GaussNorms](../../../HodgeTateRankTwoLattice/TwistedRankOneModule/GaussNorms.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [DerivationBound.lean](DerivationBound.lean#L64) at line 64
+## Statement of `lb_X_mem`
 
-~~~lean
-theorem logEulerDeriv_bounded : logEulerDerivBounded := by
-~~~
+In this directory, [Leibniz.DerivationBound](DerivationBound.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BinomialQuotient.lean](BinomialQuotient.lean#L165) at line 165
+- $( r : \mathbb{R} )$
 
-~~~lean
-theorem binomialDiffQuotientLimit_holds : binomialDiffQuotientLimit := by
-~~~
+Here $\mathbf{N1}$ denotes `_`, $\mathbf{N2}$ denotes `tateAlgebraEqualRadius`.
+
+The conclusion is
+
+$$
+( X \thinspace 0 : \mathsf{MvPowerSeries} \thinspace ( \mathsf{Fin} \thinspace 1 ) \thinspace \mathbb{C} \mathbf{N1} [ p ] ) \in \mathbf{N2} \thinspace \mathbb{C} \mathbf{N1} [ p ] \thinspace 1 \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lb_X_mem
+    (r : ℝ) :
+    (X 0 : MvPowerSeries (Fin 1) ℂ_[p]) ∈ tateAlgebraEqualRadius ℂ_[p] 1 r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["DerivationBound"]
+    m2["GaussNorm"]
+    m3["Statement"]
+    m4["BinomialQuotient"]
+    m5["GaussNorms"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[MultiplicativeFormalGroup.Basic](../../../MultiplicativeFormalGroupLeaf/MultiplicativeFormalGroup/Basic.lean) · [Leibniz.DerivationBound](DerivationBound.lean) · [TateAlgebra.GaussNorm](../../../PadicPeriodAnalysis/TateAlgebra/GaussNorm.lean) · [Operator.Statement](../Operator/Statement.lean) · [Leibniz.BinomialQuotient](BinomialQuotient.lean) · [TwistedRankOneModule.GaussNorms](../../../HodgeTateRankTwoLattice/TwistedRankOneModule/GaussNorms.lean)
 
 ## Files here
 
@@ -60,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | OperatorConditional.lean | 2 | [Leibniz/Coordinate](Coordinate.lean) → [FormalGroupOperator/OperatorConditional](../OperatorConditional.lean) |
 | Cocycle | 1 | [Leibniz/BinomialQuotient](BinomialQuotient.lean) → [Cocycle/LowCoefficients](../Cocycle/LowCoefficients.lean) |
 | GaussPointSenTheory | 1 | [Leibniz/DerivationBound](DerivationBound.lean) → [SenOperator/LogarithmMatrix](../../../GaussPointSenTheory/SenOperator/LogarithmMatrix.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

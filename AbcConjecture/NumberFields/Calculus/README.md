@@ -16,17 +16,46 @@ One exit from this directory is [Defs](Defs.lean), imported by [NumberFields/One
 
 [Calculus/Defs](Defs.lean) → [OneSidedEstimates/Calculus](../OneSidedEstimates/Calculus.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L9) at line 9
+## Statement of `templateDepth_le_succ`
 
-~~~lean
-def szC (k : ℕ) : ℕ := 2 ^ 2 ^ 2 ^ (k + 4)
-~~~
+In this directory, [Calculus.TaylorExpansionModuloGrid](TaylorExpansionModuloGrid.lean#L120) gives the following theorem. Section variables and instances remain in scope.
 
-From [PlaceFormDegrees.lean](PlaceFormDegrees.lean#L61) at line 61
+The conclusion is
 
-~~~lean
-theorem c9d : C9d := by
-~~~
+$$
+\forall t , \mathsf{templateDepth} \thinspace \iota \thinspace \kappa \thinspace \varphi \thinspace ( m + 1 ) \thinspace s \thinspace t \le m + 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem templateDepth_le_succ :
+    ∀ t, templateDepth ι κ φ (m + 1) s t ≤ m + 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalAlgebraStatements"]
+    m1["Calculus.Taylor<br/>ExpansionModuloGrid"]
+    m2["Filtrations"]
+    m3["IsobaricDegrees"]
+    m4["Main"]
+    m5["WittCalculus.Taylor<br/>ExpansionModuloGrid"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Calculus.LocalAlgebraStatements](LocalAlgebraStatements.lean) · [Calculus.TaylorExpansionModuloGrid](TaylorExpansionModuloGrid.lean) · [WittPolynomials.Filtrations](../../Foundations/WittJets/WittPolynomials/Filtrations.lean) · [DiagonalLocus.IsobaricDegrees](../../Foundations/WittJets/WittPolynomials/DiagonalLocus/IsobaricDegrees.lean) · [Calculus.Main](Main.lean) · [WittCalculus.TaylorExpansionModuloGrid](../AllDegrees/WittCalculus/TaylorExpansionModuloGrid.lean)
 
 ## Files here
 
@@ -85,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Effective | 6 | [Calculus/TemplateAdmissibleValues](TemplateAdmissibleValues.lean) → [Homogenization/AdmissibleValues](../Effective/Homogenization/AdmissibleValues.lean) |
 | SizeFunction | 6 | [Calculus/LastStageVanishing](LastStageVanishing.lean) → [SizeFunction/LargeSize](../SizeFunction/LargeSize.lean) |
 | Main.lean | 1 | [Calculus/Main](Main.lean) → [NumberFields/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

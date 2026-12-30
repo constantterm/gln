@@ -16,17 +16,53 @@ One exit from this directory is [BigCellSections](BigCellSections.lean), importe
 
 [InductionInStages/BigCellSections](BigCellSections.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BigCellSections.lean](BigCellSections.lean#L67) at line 67
+## Statement of `lift`
 
-~~~lean
-theorem main : JacquetFunctionals.St_k1 → ArchimedeanWhittakerIntegrals.ModulusCharacterKernelRules → OpenCellBlockIdentities → ExistsInducedFunctionOnOpenCell := by
-~~~
+In this directory, [InductionInStages.Determinants](Determinants.lean#L62) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LeviFunctionalBound.lean](LeviFunctionalBound.lean#L53) at line 53
+- $\lbrace k : \mathbb{N} \rbrace$
 
-~~~lean
-theorem main : ArchimedeanWhittaker.St_lam → JacquetFunctionals.LieDerivativeRules → JacquetFunctionals.ChainRuleAlongCurve → JacquetFunctionals.InducedSpaceStability → JacquetFunctionals.St_k2 → Jacque…
-~~~
+- $( X : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace k ) \thinspace ( \mathsf{Fin} \thinspace k ) \thinspace \mathbb{R} )$
+
+- $( h : X . \mathsf{det} \ne 0 )$
+
+The conclusion is
+
+$$
+\exists m : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace k ) \thinspace \mathbb{R} , m . \mathsf{val} = X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma lift
+    {k : ℕ}
+    (X : Matrix (Fin k) (Fin k) ℝ)
+    (h : X.det ≠ 0) :
+    ∃ m : GL (Fin k) ℝ, m.val = X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BigCellCoordinates"]
+    m1["Determinants"]
+    m2["UnipotentBlock<br/>Decomposition"]
+    m3["OppositeCell"]
+    m4["BigCellSections"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[InductionInStages.BigCellCoordinates](BigCellCoordinates.lean) · [InductionInStages.Determinants](Determinants.lean) · [JacquetIntegrals.UnipotentBlockDecomposition](../JacquetIntegrals/UnipotentBlockDecomposition.lean) · [BigCell.OppositeCell](../../JacquetFunctionals/BigCell/OppositeCell.lean) · [InductionInStages.BigCellSections](BigCellSections.lean)
 
 ## Files here
 
@@ -68,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 4 | [InductionInStages/BigCellSections](BigCellSections.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | RankTwo | 2 | [InductionInStages/PartialSeminormBound](PartialSeminormBound.lean) → [RankTwo/BruhatDecomposition](../RankTwo/BruhatDecomposition.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

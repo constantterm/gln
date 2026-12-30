@@ -16,17 +16,61 @@ One exit from this directory is [PadicLogarithmUnipotents](PadicLogarithmUnipote
 
 [MultiplicityOne/PadicLogarithmUnipotents](PadicLogarithmUnipotents.lean) → [BigImage/ScalarNearOneByLogarithms](../BigImage/ScalarNearOneByLogarithms.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [PadicLogarithmUnipotents.lean](PadicLogarithmUnipotents.lean#L84) at line 84
+## Statement of `strongMultiplicityOne_and_frobenius_of_premises`
 
-~~~lean
-theorem eq_zero_on_unipotents_of_span_logarithms {H : Type} [Group H] [TopologicalSpace H] [MeasureValuedCocycles.Pf H] (R : H →* Aˣ) {P} (m : P ∈ MatrixCoefficientAlgebra p A) (z : ∀ᶠ h in 𝓝 1, P (R h)…
-~~~
+In this directory, [MultiplicityOne.TraceMatchingStatements](TraceMatchingStatements.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MultiplierStatements.lean](MultiplierStatements.lean#L8) at line 8
+- $( \mathsf{nr} : \mathbf{N1} )$
 
-~~~lean
-def HasMultiplierOfInfiniteOrder {p : ℕ} [Fact p.Prime] {Y : ClosedProPSurfaceGroup p} (k : MulAut Y.Q) : Prop := ∃ u : ℤ_[p]ˣ, ActsOnSecondHomologyBy p (tp Y.a) (tp Y.b) k u ∧ ¬ IsOfFinOrder u
-~~~
+- $( \mathsf{ds} : \mathbf{N2} )$
+
+- $( \mathsf{co} : \mathbf{N3} )$
+
+- $( \mathsf{eb} : \mathbf{N4} )$
+
+- $( \mathsf{fr} : \mathbf{N5} )$
+
+Here $\mathbf{N1}$ denotes `ConjugateNearOneOfDenselyConjugate`, $\mathbf{N2}$ denotes `FormOfConjugateNearOne`, $\mathbf{N3}$ denotes `ConjugateNearOneOfForm`, $\mathbf{N4}$ denotes `EmbedsInPadicFieldOfFinitelyGenerated`, $\mathbf{N5}$ denotes `DenselyConjugateOfFrobeniusConjugate`, $\mathbf{N6}$ denotes `StrongMultiplicityOne`, $\mathbf{N7}$ denotes `MultiplicityOneAtFrobenius`.
+
+The conclusion is
+
+$$
+\mathbf{N6}_{5} \land \mathbf{N7}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem strongMultiplicityOne_and_frobenius_of_premises
+    (nr : ConjugateNearOneOfDenselyConjugate)
+    (ds : FormOfConjugateNearOne)
+    (co : ConjugateNearOneOfForm)
+    (eb : EmbedsInPadicFieldOfFinitelyGenerated)
+    (fr : DenselyConjugateOfFrobeniusConjugate) :
+    StrongMultiplicityOne₅ ∧ MultiplicityOneAtFrobenius
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StrongMultiplicityOne"]
+    m1["TraceMatchingStatements"]
+    m2["Part04"]
+    m3["TraceStatements"]
+    m4["MultiplierStatements"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[MultiplicityOne.StrongMultiplicityOne](StrongMultiplicityOne.lean) · [MultiplicityOne.TraceMatchingStatements](TraceMatchingStatements.lean) · [Part03.Part04](../Curves/Part03/Part04.lean) · [PrymTorelli.TraceStatements](../HyperbolicCurves/MetabelianUnipotent/PrymTorelli/TraceStatements.lean) · [MultiplicityOne.MultiplierStatements](MultiplierStatements.lean)
 
 ## Files here
 
@@ -58,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | BigImage | 2 | [MultiplicityOne/PadicLogarithmUnipotents](PadicLogarithmUnipotents.lean) → [BigImage/ScalarNearOneByLogarithms](../BigImage/ScalarNearOneByLogarithms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

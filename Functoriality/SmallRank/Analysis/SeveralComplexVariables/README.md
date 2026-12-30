@@ -16,17 +16,55 @@ One exit from this directory is [BoundedHolomorphicLimits](BoundedHolomorphicLim
 
 [SeveralComplexVariables/BoundedHolomorphicLimits](BoundedHolomorphicLimits.lean) → [Uniformisation/MarkingRealMap](../../../../Reciprocity/RegularWeight/ModuliSpaces/Uniformisation/MarkingRealMap.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BoundedHolomorphicLimits.lean](BoundedHolomorphicLimits.lean#L1587) at line 1587
+## Statement of `exists_entry`
 
-~~~lean
-theorem klingen_boundaryValue_holomorphic : BoundaryValueHolomorphic F := boundaryValueHolomorphic_of termGeGramDeterminant_holds epsteinOrbitSummability_holds term_domination
-~~~
+In this directory, [SeveralComplexVariables.Osgood](Osgood.lean#L403) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Osgood.lean](Osgood.lean#L692) at line 692
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem osgood_open {n : ℕ} {U : Set (Fin n → ℂ)} {g : (Fin n → ℂ) → Fin n → ℂ} (hU : IsOpen U)
-~~~
+- $\lbrace A : ( \mathsf{Fin} \thinspace n \to \mathbb{C} ) \to L [ \mathbb{C} ] \thinspace \mathsf{Fin} \thinspace n \to \mathbb{C} \rbrace$
+
+- $( \mathsf{hA} : A \ne 0 )$
+
+The conclusion is
+
+$$
+\exists i \thinspace j , A \thinspace ( \mathsf{Pi} . \mathsf{single} \thinspace j \thinspace 1 ) \thinspace i \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_entry
+    {n : ℕ}
+    {A : (Fin n → ℂ) →L[ℂ] Fin n → ℂ}
+    (hA : A ≠ 0) :
+    ∃ i j, A (Pi.single j 1) i ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Osgood"]
+    m2["HolomorphicIntegrals"]
+    m3["AlgebraicityStatements"]
+    m4["Main"]
+    m5["HolomorphicSections"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CompactHausdorffSpaces.Defs](../../EtaleCohomology/CompactHausdorffSpaces/Defs.lean) · [SeveralComplexVariables.Osgood](Osgood.lean) · [PeriodMap.HolomorphicIntegrals](../../ModuliSpaces/PeriodMap/HolomorphicIntegrals.lean) · [BailyBorel.AlgebraicityStatements](../../ModuliSpaces/BailyBorel/AlgebraicityStatements.lean) · [BailyBorel.Main](../../ModuliSpaces/BailyBorel/Main.lean) · [BailyBorel.HolomorphicSections](../../ModuliSpaces/BailyBorel/HolomorphicSections.lean)
 
 ## Files here
 
@@ -58,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 5 | [SeveralComplexVariables/BoundedHolomorphicLimits](BoundedHolomorphicLimits.lean) → [HermitianDomainU22/MonodromySquareZero](../../AutomorphicForms/HermitianDomainU22/MonodromySquareZero.lean) |
 | ModuliSpaces | 5 | [SeveralComplexVariables/BoundedHolomorphicLimits](BoundedHolomorphicLimits.lean) → [ComplexUniformisation/CMPointFrame](../../ModuliSpaces/ComplexUniformisation/CMPointFrame.lean) |
 | Reciprocity | 5 | [SeveralComplexVariables/BoundedHolomorphicLimits](BoundedHolomorphicLimits.lean) → [Uniformisation/MarkingRealMap](../../../../Reciprocity/RegularWeight/ModuliSpaces/Uniformisation/MarkingRealMap.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

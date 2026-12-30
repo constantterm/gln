@@ -16,17 +16,45 @@ One exit from this directory is [Quotients](Quotients.lean), imported by [Points
 
 [NormalFields/Quotients](Quotients.lean) → [NormalFields/LogarithmicSlopeTimesCoordinate](../../../Points/NormalFields/LogarithmicSlopeTimesCoordinate.lean) → … 5 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Quotients.lean](Quotients.lean#L166) at line 166
+## Statement of `absAt_zero`
 
-~~~lean
-theorem quotOfSize_mul_logSlope {τ : Type} (𝒮 : Sheet γ s (σ ⊕ Fin r)) (c : γ → ℚ) (t : Fin s → ℚ) (ϑ : ℚ)
-~~~
+In this directory, [NormalFields.Directions](Directions.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Directions.lean](Directions.lean#L49) at line 49
+- $( w : \mathsf{Option} \thinspace \mathsf{Nat} . \mathsf{Primes} )$
 
-~~~lean
-theorem normal_of_directions (𝓛 : Locus σ r) (x : σ ⊕ Fin r → ℚ) (V : Matrix σ (σ ⊕ Fin r) ℚ)
-~~~
+The conclusion is
+
+$$
+\mathsf{absAt} \thinspace w \thinspace 0 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem absAt_zero
+    (w : Option Nat.Primes) :
+    absAt w 0 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PolynomialSizes"]
+    m1["Directions"]
+    m2["TripleExponential.<br/>NormalFields"]
+    m3["NormalFields.<br/>NormalFields"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[PolynomialBounds.PolynomialSizes](../../../Effective/PolynomialBounds/PolynomialSizes.lean) · [NormalFields.Directions](Directions.lean) · [TripleExponential.NormalFields](../../../../Vojta/TripleExponential/NormalFields.lean) · [NormalFields.NormalFields](../NormalFields.lean)
 
 ## Files here
 
@@ -54,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | NormalFields.lean | 2 | [NormalFields/Directions](Directions.lean) → [NormalFields/NormalFields](../NormalFields.lean) |
 | Points | 1 | [NormalFields/Quotients](Quotients.lean) → [NormalFields/LogarithmicSlopeTimesCoordinate](../../../Points/NormalFields/LogarithmicSlopeTimesCoordinate.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

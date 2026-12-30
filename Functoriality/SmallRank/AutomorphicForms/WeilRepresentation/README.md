@@ -16,17 +16,49 @@ One exit from this directory is [HeisenbergAction](HeisenbergAction.lean), impor
 
 [WeilRepresentation/HeisenbergAction](HeisenbergAction.lean) → [SmoothRepresentations/SchurLemmaHeisenberg](../../PadicGroups/SmoothRepresentations/SchurLemmaHeisenberg.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HeisenbergAction.lean](HeisenbergAction.lean#L178) at line 178
+## Statement of `wt_s`
 
-~~~lean
-theorem weilWeylElement_heisenberg [MeasurableSpace (Fin n → A)] [MeasurableAdd (Fin n → A)]
-~~~
+In this directory, [WeilRepresentation.FinitePlace](FinitePlace.lean#L108) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FinitePlace.lean](FinitePlace.lean#L182) at line 182
+- $( h : \mathsf{OddUnram} \thinspace v \thinspace \chi )$
 
-~~~lean
-theorem weil_cosetIndicator_iwasawa_support_and_norm_le (M : Mp n v χ) (hc : Continuous χ) (h1 : ∀ x, ‖x‖ ≤ 1 → χ x = 1)
-~~~
+The conclusion is
+
+$$
+\exists k , M . \mathsf{wt} = M . s \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wt_s
+    (h : OddUnram v χ) :
+    ∃ k, M.wt = M.s k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HeisenbergAction"]
+    m1["FinitePlace"]
+    m2["MatrixGroups"]
+    m3["IwasawaDecomposition"]
+    m4["PureTensorIntegrals"]
+    m5["SchurLemmaHeisenberg"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[WeilRepresentation.HeisenbergAction](HeisenbergAction.lean) · [WeilRepresentation.FinitePlace](FinitePlace.lean) · [AdelicGroups.MatrixGroups](../../Adeles/AdelicGroups/MatrixGroups.lean) · [AdelicGroups.IwasawaDecomposition](../../Adeles/AdelicGroups/IwasawaDecomposition.lean) · [WeilRepresentation.PureTensorIntegrals](PureTensorIntegrals.lean) · [SmoothRepresentations.SchurLemmaHeisenberg](../../PadicGroups/SmoothRepresentations/SchurLemmaHeisenberg.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CellEstimates | 2 | [WeilRepresentation/AdelicModel](AdelicModel.lean) → [CellEstimates/Main](../CellEstimates/Main.lean) |
 | PadicGroups | 2 | [WeilRepresentation/FinitePlace](FinitePlace.lean) → [SmoothRepresentations/SchurLemmaHeisenberg](../../PadicGroups/SmoothRepresentations/SchurLemmaHeisenberg.lean) |
 | FlathSymplectic | 1 | [WeilRepresentation/PureTensorIntegrals](PureTensorIntegrals.lean) → [FlathSymplectic/WhittakerFunctional](../FlathSymplectic/WhittakerFunctional.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

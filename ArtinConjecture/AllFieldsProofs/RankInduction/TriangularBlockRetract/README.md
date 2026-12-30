@@ -16,17 +16,47 @@ One exit from this directory is [ScaledPoint](ScaledPoint.lean), imported by [Ev
 
 [TriangularBlockRetract/ScaledPoint](ScaledPoint.lean) → [RankInduction/BlockSpace](../../../AllFields/EveryField/RankInduction/BlockSpace.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ScaledPoint.lean](ScaledPoint.lean#L159) at line 159
+## Statement of `sub_ext`
 
-~~~lean
-theorem sat_triangularBlocks_eq_ordinaryBlocks {𝔩 : Ideal (𝔹 O D)} (q : 𝔩.IsPrime) (l : ordinaryBlockIdeal O D ≤ 𝔩) (h0 : (p : 𝔹 O D) ∉ 𝔩) : sat (ordinaryBlockIdeal O D) 𝔩 = ordinaryBlockComponent O D :…
-~~~
+In this directory, [TriangularBlockRetract.TriangularLocus](TriangularLocus.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TriangularLocus.lean](TriangularLocus.lean#L271) at line 271
+- $( P : \mathsf{Blk} \thinspace D \thinspace R )$
 
-~~~lean
-theorem p_notMem : (p : 𝔹 O D) ∉ diagonalBlockIdeal O D := fun m => by
-~~~
+The conclusion is
+
+$$
+\mathsf{sub} \thinspace ( \mathsf{ext} \thinspace P ) = P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sub_ext
+    (P : Blk D R) :
+    sub (ext P) = P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Retract"]
+    m1["TriangularLocus"]
+    m2["Flag"]
+    m3["Loci"]
+    m4["ScaledPoint"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TriangularBlockRetract.Retract](Retract.lean) · [TriangularBlockRetract.TriangularLocus](TriangularLocus.lean) · [ParallelLoci.Flag](../../../AllFields/EveryField/LocalAtP/ParallelLoci/Flag.lean) · [RankInduction.Loci](../../../AllFields/EveryField/RankInduction/Loci.lean) · [TriangularBlockRetract.ScaledPoint](ScaledPoint.lean)
 
 ## Files here
 
@@ -54,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [TriangularBlockRetract/ScaledPoint](ScaledPoint.lean) → [RankInduction/BlockSpace](../../../AllFields/EveryField/RankInduction/BlockSpace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

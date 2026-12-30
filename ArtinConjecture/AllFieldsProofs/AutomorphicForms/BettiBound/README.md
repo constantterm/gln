@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [CuspForms/Princi
 
 [BettiBound/Main](Main.lean) → [PrincipalSeriesHomology/PrincipalLevel](../../../AllFields/EveryField/PatchedComplexes/CuspForms/PrincipalSeriesHomology/PrincipalLevel.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L18) at line 18
+## Statement of `exists_esymm`
 
-~~~lean
-theorem betti_holds : Betti :=
-~~~
+In this directory, [BettiBound.ClosedFormsClassMaps](ClosedFormsClassMaps.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Lemmas.lean](Lemmas.lean#L43) at line 43
+- $( N : \mathbb{N} )$
 
-~~~lean
-structure BettiBoundHypotheses {E : CharactersWithLocalConditions.Fld} [NumberField E] [IsTotallyComplex E] {n : ℕ} (wt : (E →+* ℂ) → Fin (n + 1) → ℤ) {V : Type}
-~~~
+- $( c : \mathsf{Fin} \thinspace N \to \mathbb{C} )$
+
+The conclusion is
+
+$$
+\exists A : \mathsf{Multiset} \thinspace \mathbb{C} , \forall j : \mathsf{Fin} \thinspace N , A . \mathsf{esymm} \thinspace ( j . \mathsf{val} + 1 ) = c \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_esymm
+    (N : ℕ)
+    (c : Fin N → ℂ) :
+    ∃ A : Multiset ℂ, ∀ j : Fin N, A.esymm (j.val + 1) = c j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["ClosedFormsClassMaps"]
+    m2["DifferenceOperator"]
+    m3["DeRhamClass"]
+    m4["SphericalModelTransfer"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[BettiBound.Lemmas](Lemmas.lean) · [BettiBound.ClosedFormsClassMaps](ClosedFormsClassMaps.lean) · [HarmonicForms.DifferenceOperator](../../../../Reciprocity/RegularWeight/AutomorphicForms/HarmonicForms/DifferenceOperator.lean) · [HarmonicCochains.DeRhamClass](../../../GaloisFields/AutomorphicForms/HarmonicCochains/DeRhamClass.lean) · [BettiBound.SphericalModelTransfer](SphericalModelTransfer.lean)
 
 ## Files here
 
@@ -68,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFields | 1 | [BettiBound/Main](Main.lean) → [PrincipalSeriesHomology/PrincipalLevel](../../../AllFields/EveryField/PatchedComplexes/CuspForms/PrincipalSeriesHomology/PrincipalLevel.lean) |
 | HeckeAlgebras | 1 | [BettiBound/Statement](Statement.lean) → [OrdinaryLine/Lemmas](../../HeckeAlgebras/OrdinaryLine/Lemmas.lean) |
 | MatchingEigensystems | 1 | [BettiBound/Defs](Defs.lean) → [MatchingEigensystems/Defs](../../MatchingEigensystems/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

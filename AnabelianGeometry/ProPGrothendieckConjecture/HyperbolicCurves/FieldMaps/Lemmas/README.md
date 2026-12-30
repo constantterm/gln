@@ -16,17 +16,46 @@ One exit from this directory is [Part01](Part01.lean), imported by [HyperbolicCu
 
 [Lemmas/Part01](Part01.lean) → [Assembly/Part01](../../Assembly/Part01.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L7) at line 7
+## Statement of `isometry_padicInt_coe_padicComplex`
 
-~~~lean
-theorem axSenTateInvariants_holds : AxSenTateInvariants := by
-~~~
+In this directory, [Lemmas.Part05](Part05.lean#L15) gives the following theorem. Section variables and instances remain in scope.
 
-From [Part05.lean](Part05.lean#L44) at line 44
+The conclusion is
 
-~~~lean
-theorem vanishingOnSubdisc_of_kernelValuesFinrank (hY : ProPGrothendieck.HyperbolicCurves.CharacterDiscOfFreeGroup ∧ ProPGrothendieck.HyperbolicCurves.ProperRingLawsAndGerms ∧ ProPGrothendieck.Hyperboli…
-~~~
+$$
+\mathsf{Isometry} \thinspace ( \mathsf{zC} \thinspace p )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isometry_padicInt_coe_padicComplex :
+    Isometry (zC p)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KernelLemma.Main"]
+    m1["Part05"]
+    m2["GrowthBounds.Main"]
+    m3["RankFactorization.Main"]
+    m4["Part01"]
+    m5["RationalRelations"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[KernelLemma.Main](../../KernelLemma/Main.lean) · [Lemmas.Part05](Part05.lean) · [GrowthBounds.Main](../../GrowthBounds/Main.lean) · [RankFactorization.Main](../../RankFactorization/Main.lean) · [Assembly.Part01](../../Assembly/Part01.lean) · [CharacterDisc.RationalRelations](../../MetabelianUnipotent/CharacterDisc/RationalRelations.lean)
 
 ## Files here
 
@@ -61,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 5 | [Lemmas/Part01](Part01.lean) → [Assembly/Part01](../../Assembly/Part01.lean) |
 | MetabelianUnipotent | 4 | [Lemmas/Part01](Part01.lean) → [CurveMaps/InducedGroupMap](../../MetabelianUnipotent/CurveMaps/InducedGroupMap.lean) |
 | Birational | 1 | [Lemmas/Part03](Part03.lean) → [Transcendence/ClosedSubfieldMap](../../../Birational/Transcendence/ClosedSubfieldMap.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

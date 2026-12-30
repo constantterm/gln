@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/TateZ
 
 [LocalFourierInversion/Main](Main.lean) → [TateZetaComparison/FourierTransform](../../LFunctions/TateZetaComparison/FourierTransform.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L103) at line 103
+## Statement of `mem_ball`
 
-~~~lean
-theorem ArtinAllFieldsProofs.Z.X.headFourierInv_holds : ArtinAllFieldsProofs.Z.X.HeadFourierInv := by
-~~~
+In this directory, [LocalFourierInversion.InvariantIntegral](InvariantIntegral.lean#L69) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InvariantIntegral.lean](InvariantIntegral.lean#L220) at line 220
+- $\lbrace a \thinspace x : \mathsf{Kw} \rbrace$
 
-~~~lean
-theorem key {D : Kw} (hD : ∀ u : Kw, (∀ x : Kw, Valued.v x ≤ 1 → chi w (u * x) = 1) ↔ Valued.v (u * D) ≤ 1)
-~~~
+The conclusion is
+
+$$
+x \in \mathsf{ball} \thinspace w \thinspace a \leftrightarrow \mathsf{Valued} . v \thinspace ( a^{-1} \cdot x ) \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_ball
+    {a x : Kw} :
+    x ∈ ball w a ↔ Valued.v (a⁻¹ * x) ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdditiveCharacter"]
+    m1["InvariantIntegral"]
+    m2["Main"]
+    m3["FourierTransform"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[LocalFourierInversion.AdditiveCharacter](AdditiveCharacter.lean) · [LocalFourierInversion.InvariantIntegral](InvariantIntegral.lean) · [LocalFourierInversion.Main](Main.lean) · [TateZetaComparison.FourierTransform](../../LFunctions/TateZetaComparison/FourierTransform.lean)
 
 ## Files here
 
@@ -55,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LFunctions | 4 | [LocalFourierInversion/Main](Main.lean) → [TateZetaComparison/FourierTransform](../../LFunctions/TateZetaComparison/FourierTransform.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

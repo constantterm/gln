@@ -16,17 +16,49 @@ One exit from this directory is [Abstract](Abstract.lean), imported by [Automorp
 
 [CuspFormDecay/Abstract](Abstract.lean) → [FlathNumberField/AdeleRing](../FlathNumberField/AdeleRing.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Abstract.lean](Abstract.lean#L851) at line 851
+## Statement of `wc_lt_wc_iff`
 
-~~~lean
-theorem superdiagonalSum_eq_entry_of_mem_radical (hbc : (c : ℕ) = b + 1) {u : GG F S0 n} (hu : u ∈ adelicUnipotentRadicalGL F S0 (Fin n) (CuspFormDecay.wc b)) : sA u = en u b c := by
-~~~
+In this directory, [CuspFormDecay.Abstract](Abstract.lean#L228) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Symplectic.lean](Symplectic.lean#L181) at line 181
+- $\lbrace a \thinspace b : \iota \rbrace$
 
-~~~lean
-theorem smG (m : SymplecticMeasureData F S0 n) (hn : 1 ≤ n) (hs : SymplecticReductionTheory (F := F) S0 n) : SmG m := by
-~~~
+The conclusion is
+
+$$
+\mathsf{wc} \thinspace c \thinspace b \lt \mathsf{wc} \thinspace c \thinspace a \leftrightarrow a \le c \land c \lt b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wc_lt_wc_iff
+    {a b : ι} :
+    wc c b < wc c a ↔ a ≤ c ∧ c < b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompactQuotient"]
+    m1["Abstract"]
+    m2["IwasawaDecomposition"]
+    m3["FiniteDifferences"]
+    m4["Symplectic"]
+    m5["GeneralLinear"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AdelicGroups.CompactQuotient](../../Adeles/AdelicGroups/CompactQuotient.lean) · [CuspFormDecay.Abstract](Abstract.lean) · [ReductionTheory.IwasawaDecomposition](../../Adeles/ReductionTheory/IwasawaDecomposition.lean) · [ConstantTerms.FiniteDifferences](../ConstantTerms/FiniteDifferences.lean) · [CuspFormDecay.Symplectic](Symplectic.lean) · [CuspFormDecay.GeneralLinear](GeneralLinear.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [CuspFormDecay/GeneralLinear](GeneralLinear.lean) → [AnalyticHypotheses/FourierJacobiUniqueness](../../Assembly/AnalyticHypotheses/FourierJacobiUniqueness.lean) |
 | FlathGeneralLinear | 1 | [CuspFormDecay/GeneralLinear](GeneralLinear.lean) → [FlathGeneralLinear/FinitePart](../FlathGeneralLinear/FinitePart.lean) |
 | FlathSymplectic | 1 | [CuspFormDecay/GeneralLinear](GeneralLinear.lean) → [FlathSymplectic/KFiniteCuspForms](../FlathSymplectic/KFiniteCuspForms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

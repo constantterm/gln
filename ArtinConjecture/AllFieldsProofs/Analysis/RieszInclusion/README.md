@@ -16,11 +16,49 @@ One exit from this directory is [NullHomotopy](NullHomotopy.lean), imported by [
 
 [RieszInclusion/NullHomotopy](NullHomotopy.lean) → [PatchedHomology/Riesz](../../../AllFields/EveryField/Analysis/MatrixCoefficients/PatchedHomology/Riesz.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NullHomotopy.lean](NullHomotopy.lean#L185) at line 185
+## Statement of `IsRieszModule.isTower`
 
-~~~lean
-theorem cx_map_nullHomotopic_of_forall (V : ArtinAllFields.EF.An.Places p D.K) (y : Datum N (StageRingProduct R) S) (x : StageRingProduct R →+* A) {X Y : Tower N D.K R} (f : X ⟶ Y)
-~~~
+In a related module on the import path, [PatchedHomology.Riesz](../../../AllFields/EveryField/Analysis/MatrixCoefficients/PatchedHomology/Riesz.lean#L71) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( h : \mathsf{IsRieszModule} \thinspace V \thinspace M )$
+
+The conclusion is
+
+$$
+\mathsf{IsTower} \thinspace V . \mathsf{set} \thinspace ( \mathsf{ind} \thinspace M )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsRieszModule.isTower
+    (h : IsRieszModule V M) :
+    IsTower V.set (ind M)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NullHomotopy"]
+    m1["Riesz"]
+    m2["TotalComplexLimit"]
+    m3["Defs"]
+    m4["Main"]
+    m5["ChartFiniteness"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m5 --> m1
+```
+
+[RieszInclusion.NullHomotopy](NullHomotopy.lean) · [PatchedHomology.Riesz](../../../AllFields/EveryField/Analysis/MatrixCoefficients/PatchedHomology/Riesz.lean) · [PatchedComplexes.TotalComplexLimit](../../../AllFields/EveryField/PatchedComplexes/TotalComplexLimit.lean) · [PatchedHomology.Defs](../../../AllFields/EveryField/Analysis/MatrixCoefficients/PatchedHomology/Defs.lean) · [Riesz.Main](../../../AllFields/EveryField/Analysis/Riesz/Main.lean) · [PatchedComplexes.ChartFiniteness](../../../AllFields/EveryField/PatchedComplexes/ChartFiniteness.lean)
 
 ## Files here
 
@@ -45,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 2 | [RieszInclusion/NullHomotopy](NullHomotopy.lean) → [PatchedHomology/Riesz](../../../AllFields/EveryField/Analysis/MatrixCoefficients/PatchedHomology/Riesz.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

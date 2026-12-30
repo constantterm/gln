@@ -16,11 +16,50 @@ One exit from this directory is [Pairing](Pairing.lean), imported by [Teichmulle
 
 [KodairaSpencer/Pairing](Pairing.lean) → [Moduli/KodairaSpencer](../KodairaSpencer.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Pairing.lean](Pairing.lean#L234) at line 234
+## Statement of `KodairaSpencer.derivative_ringEquiv`
 
-~~~lean
-theorem kodairaSpencer_ringEquiv {δ' : Derivation k' K' K'} (hδ : ∀ c, δ' (σ c) = σ (δ c)) (hx : Transcendental K x)
-~~~
+In this directory, [KodairaSpencer.Pairing](Pairing.lean#L218) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{hx} : \mathsf{Transcendental} \thinspace K \thinspace x )$
+
+- $( f : F )$
+
+The conclusion is
+
+$$
+\mathsf{derivative} \thinspace K^{\prime} \thinspace ( \varepsilon \thinspace x ) \thinspace ( \varepsilon \thinspace f ) = \varepsilon \thinspace ( \mathsf{derivative} \thinspace K \thinspace x \thinspace f )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem KodairaSpencer.derivative_ringEquiv
+    (hx : Transcendental K x)
+    (f : F) :
+    derivative K' (ε x) (ε f) = ε (derivative K x f)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Derivations"]
+    m1["Pairing"]
+    m2["KodairaSpencer"]
+    m3["MarkedCurves"]
+    m4["CompactLevel"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Moduli.Derivations](../Derivations.lean) · [KodairaSpencer.Pairing](Pairing.lean) · [Moduli.KodairaSpencer](../KodairaSpencer.lean) · [Moduli.MarkedCurves](../MarkedCurves.lean) · [Moduli.CompactLevel](../CompactLevel.lean)
 
 ## Files here
 
@@ -45,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | KodairaSpencer.lean | 1 | [KodairaSpencer/Pairing](Pairing.lean) → [Moduli/KodairaSpencer](../KodairaSpencer.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

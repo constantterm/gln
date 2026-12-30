@@ -16,17 +16,53 @@ One exit from this directory is [DivisorConductor](DivisorConductor.lean), impor
 
 [PoissonSummation/DivisorConductor](DivisorConductor.lean) → [Purity/MainTheorems](../../GaloisRepresentations/Purity/MainTheorems.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DivisorConductor.lean](DivisorConductor.lean#L19) at line 19
+## Statement of `valuation_liftModDivisor_le_one`
 
-~~~lean
-theorem heckeReciprocalRootsReduction_holds : HeckeReciprocalRootsReduction := by
-~~~
+In this directory, [PoissonSummation.Repartitions](Repartitions.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L15) at line 15
+- $( f : B . \mathsf{HDiv} \thinspace \mathsf{ka} \thinspace K )$
 
-~~~lean
-theorem heckeFunctionalEquation_holds : HeckeFunctionalEquation := by
-~~~
+- $( u : \mathbf{N1} \thinspace f )$
+
+- $( V : B . \mathsf{HPlace} \thinspace \mathsf{ka} \thinspace K )$
+
+Here $\mathbf{N1}$ denotes `divisorQuotientRing`.
+
+The conclusion is
+
+$$
+V . 1 . \mathsf{valuation} \thinspace ( \mathsf{liftModDivisor} \thinspace f \thinspace u \thinspace V ) \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_liftModDivisor_le_one
+    (f : B.HDiv ka K)
+    (u : divisorQuotientRing f)
+    (V : B.HPlace ka K) :
+    V.1.valuation (liftModDivisor f u V) ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Characters"]
+    m1["Repartitions"]
+    m2["AdditiveCharacterSums"]
+    m3["RiemannRochSpace"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[GaussSums.Characters](../GaussSums/Characters.lean) · [PoissonSummation.Repartitions](Repartitions.lean) · [HeckeFunctionalEquation.AdditiveCharacterSums](../HeckeFunctionalEquation/AdditiveCharacterSums.lean) · [PoissonSummation.RiemannRochSpace](RiemannRochSpace.lean)
 
 ## Files here
 
@@ -63,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 4 | [PoissonSummation/DivisorConductor](DivisorConductor.lean) → [Purity/MainTheorems](../../GaloisRepresentations/Purity/MainTheorems.lean) |
 | LocalGammaFactor | 2 | [PoissonSummation/DivisorConductor](DivisorConductor.lean) → [LocalGammaFactor/Main](../LocalGammaFactor/Main.lean) |
 | ProductFormula | 2 | [PoissonSummation/DivisorConductor](DivisorConductor.lean) → [ProductFormula/Assembly](../ProductFormula/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

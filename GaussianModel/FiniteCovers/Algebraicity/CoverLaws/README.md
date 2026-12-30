@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [FiniteCovers/Alg
 
 [CoverLaws/Main](Main.lean) → [Algebraicity/Main](../Main.lean) → [FiniteCovers/MainTheoremPart03](../../MainTheoremPart03.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L44) at line 44
+## Statement of `split_ground`
 
-~~~lean
-theorem split_ground [Finite G] : (ground Γ K).Split = K.Split := rfl
-~~~
+In this directory, [CoverLaws.Main](Main.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Subsystem.lean](Subsystem.lean#L112) at line 112
+- $[ \mathsf{Finite} \thinspace G ]$
 
-~~~lean
-theorem average_map_embedding (h : IsEmb φ) {C : ℕ × G → GaussianFoundations.Flag (W.Sub Unit)} (k : IsMarking K.Split C) : av (fun v => GaussianFoundations.Flag.map (C v) φ) = GaussianFoundations.Flag.…
-~~~
+The conclusion is
+
+$$
+( \mathsf{ground} \thinspace \Gamma \thinspace K ) . \mathsf{Split} = K . \mathsf{Split}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem split_ground
+    [Finite G] :
+    (ground Γ K).Split = K.Split
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SurfaceToSystem"]
+    m1["CoverLaws.Main"]
+    m2["MarkedSystem"]
+    m3["Algebraicity.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CoverLaws.SurfaceToSystem](SurfaceToSystem.lean) · [CoverLaws.Main](Main.lean) · [Systems.MarkedSystem](../Systems/MarkedSystem.lean) · [Algebraicity.Main](../Main.lean)
 
 ## Files here
 
@@ -65,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 1 | [CoverLaws/Main](Main.lean) → [Algebraicity/Main](../Main.lean) |
 | Noise | 1 | [CoverLaws/Defs](Defs.lean) → [Noise/Shear](../Noise/Shear.lean) |
 | Systems | 1 | [CoverLaws/Subsystem](Subsystem.lean) → [Systems/MarkedSystem](../Systems/MarkedSystem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

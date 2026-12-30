@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [FormalSchemes/Fr
 
 [Periodic/Main](Main.lean) → [FrobeniusRoots/Main](../FrobeniusRoots/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L65) at line 65
+## Statement of `mem_box`
 
-~~~lean
-theorem exists_inner_inverse (k : Type) {R O ι κ : Type} [Field k] {p d : ℕ} [Fact p.Prime] [CharP k p] [IsLocallyFinite k p] [Ring R] [IsRankRing R]
-~~~
+In this directory, [Periodic.Laurent](Laurent.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TameFrobenius.lean](TameFrobenius.lean#L111) at line 111
+- $\lbrace a \thinspace b : \mathbb{Z} \rbrace$
 
-~~~lean
-theorem tame : Tame (frob p R K) := fun w a b h => by
-~~~
+The conclusion is
+
+$$
+\alpha \in \mathsf{box} \thinspace d \thinspace a \thinspace b \leftrightarrow \forall i , a \le \alpha \thinspace i \land \alpha \thinspace i \lt b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_box
+    {a b : ℤ} :
+    α ∈ box d a b ↔ ∀ i, a ≤ α i ∧ α i < b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Laurent"]
+    m1["LinearMultipliers"]
+    m2["Density"]
+    m3["NearbyMultiplier"]
+    m4["TameFrobenius"]
+    m0 --> m1
+    m0 --> m2
+    m2 --> m3
+    m1 --> m4
+```
+
+[Periodic.Laurent](Laurent.lean) · [Periodic.LinearMultipliers](LinearMultipliers.lean) · [Periodic.Density](Density.lean) · [Periodic.NearbyMultiplier](NearbyMultiplier.lean) · [Periodic.TameFrobenius](TameFrobenius.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FrobeniusRoots | 1 | [Periodic/Main](Main.lean) → [FrobeniusRoots/Main](../FrobeniusRoots/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

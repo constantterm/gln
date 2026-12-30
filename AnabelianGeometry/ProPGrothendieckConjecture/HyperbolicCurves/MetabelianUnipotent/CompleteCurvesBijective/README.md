@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [HyperbolicCurves
 
 [CompleteCurvesBijective/Main](Main.lean) → [Assembly/Descent](../../Assembly/Descent.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L84) at line 84
+## Statement of `isomorphismGeometricOverBase_holds`
 
-~~~lean
-theorem isomorphismGeometricOverBase_holds : IsomorphismGeometricOverBase := by
-~~~
+In this directory, [CompleteCurvesBijective.Main](Main.lean#L84) gives the following theorem. Section variables and instances remain in scope.
 
-From [TwistExample.lean](TwistExample.lean#L115) at line 115
+Here $\mathbf{N1}$ denotes `IsomorphismGeometricOverBase`.
 
-~~~lean
-theorem completeBijectiveExamples_holds : CompleteBijectiveExamples := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isomorphismGeometricOverBase_holds :
+    IsomorphismGeometricOverBase
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConstantDescent"]
+    m1["Main"]
+    m2["DegreeTwoDescent"]
+    m3["Part04"]
+    m4["Descent"]
+    m5["Part03"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CompleteCurvesBijective.ConstantDescent](ConstantDescent.lean) · [CompleteCurvesBijective.Main](Main.lean) · [CompleteCurvesBijective.DegreeTwoDescent](DegreeTwoDescent.lean) · [Assembly.Part04](../../Assembly/Part04.lean) · [Assembly.Descent](../../Assembly/Descent.lean) · [Homomorphisms.Part03](../../Assembly/Homomorphisms/Part03.lean)
 
 ## Files here
 
@@ -60,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 4 | [CompleteCurvesBijective/Main](Main.lean) → [Assembly/Descent](../../Assembly/Descent.lean) |
 | GenusZeroBijective | 2 | [CompleteCurvesBijective/TwistExample](TwistExample.lean) → [GenusZeroBijective/Examples](../GenusZeroBijective/Examples.lean) |
 | CompleteCurvesSurjective | 1 | [CompleteCurvesBijective/TwistExample](TwistExample.lean) → [CompleteCurvesSurjective/InvariantCovering](../CompleteCurvesSurjective/InvariantCovering.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

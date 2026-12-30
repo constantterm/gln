@@ -16,17 +16,62 @@ One exit from this directory is [Counting](Counting.lean), imported by [Absolute
 
 [Chains/Counting](Counting.lean) → [ClosedSurfaceLevels/Main](../Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Counting.lean](Counting.lean#L39) at line 39
+## Statement of `exists_conj_swap_ends_of_inverted`
 
-~~~lean
-theorem compatibleCharacterCountEq_of_hypotheses (hL : LevelTrees p) (hE : LevelNodeIffTree p) (hO : OneCaseStatement p) (hT : TwistedConjugationAction p) (hD : InvertedEdgeVanishes p) (hA : A_Cut p)
-~~~
+In this directory, [Chains.CardinalityBound](CardinalityBound.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Genus.lean](Genus.lean#L34) at line 34
+$$
+( c : \mathbf{N1}_{2} \thinspace \pi \thinspace x \thinspace N \thinspace N^{\prime} )
+$$
 
-~~~lean
-theorem generationStatement_of_hypotheses (hL : LevelTrees p) (hE : LevelNodeIffTree p) (hO : OneCaseStatement p) (hT : TwistedConjugationAction p) (hD : InvertedEdgeVanishes p) (hA : A_Cut p)
-~~~
+- $\lbrace C \thinspace \mathsf{V1} \thinspace \mathsf{V2} : \mathsf{Subgroup} \thinspace \pi . \mathsf{ker} \rbrace$
+
+- $( h : \mathsf{Inv} \thinspace \pi \thinspace x \thinspace N \thinspace N^{\prime} \thinspace C )$
+
+- $( e : \mathsf{Ends} \thinspace \pi \thinspace x \thinspace N^{\prime} \thinspace C \thinspace \mathsf{V1} \thinspace \mathsf{V2} )$
+
+Here $\mathbf{N1}$ denotes `TwoLevelCombinatorics`.
+
+The conclusion is
+
+$$
+\exists o \in \mathsf{Op} \thinspace p \thinspace N , \mathsf{cj} \thinspace o \thinspace C = C \land \mathsf{cj} \thinspace o \thinspace \mathsf{V1} = \mathsf{V2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_conj_swap_ends_of_inverted
+    (c : TwoLevelCombinatorics₂ π x N N')
+    {C V1 V2 : Subgroup π.ker}
+    (h : Inv π x N N' C)
+    (e : Ends π x N' C V1 V2) :
+    ∃ o ∈ Op p N, cj o C = C ∧ cj o V1 = V2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TwoLevelCombinatorics"]
+    m1["ClosedSurfaceLevels.<br/>Chains.CardinalityBound"]
+    m2["IntermediateStatements"]
+    m3["LevelComparison.<br/>Chains.CardinalityBound"]
+    m4["Connectedness"]
+    m5["FlagsOverFlag"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Chains.TwoLevelCombinatorics](TwoLevelCombinatorics.lean) · [Chains.CardinalityBound](CardinalityBound.lean) · [ClosedSurfaceLevels.IntermediateStatements](../IntermediateStatements.lean) · [Chains.CardinalityBound](../../LevelComparison/Chains/CardinalityBound.lean) · [Chains.Connectedness](Connectedness.lean) · [Chains.FlagsOverFlag](FlagsOverFlag.lean)
 
 ## Files here
 
@@ -67,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 3 | [Chains/Counting](Counting.lean) → [ClosedSurfaceLevels/Main](../Main.lean) |
 | Dichotomy | 1 | [Chains/CardinalityBound](CardinalityBound.lean) → [Dichotomy/LowerLevelCombinatorics](../Dichotomy/LowerLevelCombinatorics.lean) |
 | Unramified | 1 | [Chains/CardinalityBound](CardinalityBound.lean) → [Unramified/Main](../Unramified/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

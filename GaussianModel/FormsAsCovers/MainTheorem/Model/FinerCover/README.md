@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [MainTheorem/Exac
 
 [FinerCover/Main](Main.lean) → [ExactTests/TotalSpace](../../ExactTests/TotalSpace.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L156) at line 156
+## Statement of `le_iff`
 
-~~~lean
-theorem finer_nonvacuous {i : 𝓞 (Fld n)} (hi : i * i = -1) (two : fdeg n = 2) (rank : 2 ≤ frank n) :
-~~~
+In this directory, [FinerCover.InducedModels](InducedModels.lean#L78) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CompositumMaps.lean](CompositumMaps.lean#L120) at line 120
+- $( a : \mathsf{IsConvex} \thinspace u )$
 
-~~~lean
-theorem power_emb (same : T₀.ground = T.ground) (a b) (e : N = 2 + (u + 1) * (2 * frank n - 2)) (i) (X : Lin.Sub _ ι) :
-~~~
+- $( b : \mathsf{IsConvex} \thinspace v )$
+
+The conclusion is
+
+$$
+u \thinspace \circ j \le v \thinspace \circ j \leftrightarrow u \le v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_iff
+    (a : IsConvex u)
+    (b : IsConvex v) :
+    u ∘ j ≤ v ∘ j ↔ u ≤ v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["InducedModels"]
+    m2["IntersectionNumbers"]
+    m3["DensePlaces"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Model.Defs](../Defs.lean) · [FinerCover.InducedModels](InducedModels.lean) · [ShtukaGraph.IntersectionNumbers](../../../ShtukaGraph/IntersectionNumbers.lean) · [FinerCover.DensePlaces](DensePlaces.lean)
 
 ## Files here
 
@@ -64,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Diagonal | 1 | [FinerCover/CompositumMaps](CompositumMaps.lean) → [ShtukaModels/ModelLabels](../../Diagonal/ShtukaModels/ModelLabels.lean) |
 | ExactTests | 1 | [FinerCover/Main](Main.lean) → [ExactTests/TotalSpace](../../ExactTests/TotalSpace.lean) |
 | Fibres | 1 | [FinerCover/Main](Main.lean) → [Subquotient/BaseMap](../../Fibres/Refinement/Subquotient/BaseMap.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

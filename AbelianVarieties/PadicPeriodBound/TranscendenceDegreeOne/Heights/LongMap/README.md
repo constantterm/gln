@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Legendr
 
 [LongMap/Main](Main.lean) → [LegendreFamily/LevelThree](../../Assembly/LegendreFamily/LevelThree.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `hi_inj`
 
-~~~lean
-theorem map3Stmt (T : BasicLawsStatement) (U : MovesAndCarriersStatement) (R : PartsDef34) (M : CarrierOrthogonalityProperty) (O : CarrierOrthogonality) (J : JetProperty) (C : CarrierStatement) (S : Ind…
-~~~
+In this directory, [LongMap.NilpotentPart](NilpotentPart.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BaseCase.lean](BaseCase.lean#L5) at line 5
+- $\lbrace \tau \thinspace \tau^{\prime} : \mathsf{Fin} \thinspace ( 2 \cdot \delta ) \to \mathsf{Fin} \thinspace ( g + g ) \rbrace$
 
-~~~lean
-theorem longMap_baseCase : LongMapBaseCase := fun _ _ _ _ _ => .of_forall fun _ _ _ _ _ _ _ _ δ _ _ _ _ _ _ _ _ _ _ _ z J d _ pk zc H =>
-~~~
+- $\lbrace o \thinspace o^{\prime} \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{hi} \thinspace \tau \thinspace o = \mathsf{hi} \thinspace \tau^{\prime} \thinspace o^{\prime} \leftrightarrow o = o^{\prime} \land \tau = \tau^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hi_inj
+    {τ τ' : Fin (2 * δ) → Fin (g + g)}
+    {o o'} :
+    hi τ o = hi τ' o' ↔ o = o' ∧ τ = τ'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RiseAndFall"]
+    m1["NilpotentPart"]
+    m2["IndexMap"]
+    m3["Patterns"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Carriers.RiseAndFall](../../Analysis/Carriers/RiseAndFall.lean) · [LongMap.NilpotentPart](NilpotentPart.lean) · [PeriodBound.IndexMap](../../Statements/PeriodBound/IndexMap.lean) · [LongMap.Patterns](Patterns.lean)
 
 ## Files here
 
@@ -79,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [LongMap/Main](Main.lean) → [LegendreFamily/LevelThree](../../Assembly/LegendreFamily/LevelThree.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

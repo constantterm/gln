@@ -16,17 +16,47 @@ One exit from this directory is [DeFinetti/Defs](DeFinetti/Defs.lean), imported 
 
 [DeFinetti/Defs](DeFinetti/Defs.lean) → [HybridCorrelationCriterion/Defs](../HybridCorrelationCriterion/Defs.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [DeFinetti/Defs.lean](DeFinetti/Defs.lean#L14) at line 14
+## Statement of `ext_coord`
 
-~~~lean
-theorem Residue.comm_apply (Q : Residue e) {ι : Type} [Finite ι] (X : K.k.Sub ι) : Q.near.emb (Q.base.emb X) = Q.far.emb (e.emb X) :=
-~~~
+In this subtree, [Gauss.PolynomialNodes](Gauss/PolynomialNodes.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Gauss/Products.lean](Gauss/Products.lean#L54) at line 54
+- $\lbrace p \thinspace q : \kappa \times \mu \to M \rbrace$
 
-~~~lean
-theorem blind_inner_eq_zero_ultraproduct (t : IsTrue (Δ + g.prim D)) {I : Type} (𝒰 : Ultrafilter I) {B : I → Ground} {i : ∀ a, L.Hom (B a)} (q : ∀ a, Pair (i a) g)
-~~~
+The conclusion is
+
+$$
+p = q \leftrightarrow \forall j , ( \mathsf{coord} \thinspace j ) . \mathsf{app} \thinspace p = ( \mathsf{coord} \thinspace j ) . \mathsf{app} \thinspace q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ext_coord
+    {p q : κ × μ → M} :
+    p = q ↔ ∀ j, (coord j).app p = (coord j).app q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Homomorphisms"]
+    m1["PolynomialNodes"]
+    m2["HullAsTestLimit"]
+    m3["TensorSubobjectAxioms"]
+    m4["Hull"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[LinearAlgebra.Homomorphisms](../../Foundations/LinearAlgebra/Homomorphisms.lean) · [Gauss.PolynomialNodes](Gauss/PolynomialNodes.lean) · [Gauss.HullAsTestLimit](Gauss/HullAsTestLimit.lean) · [Defs.TensorSubobjectAxioms](../../Foundations/Defs/TensorSubobjectAxioms.lean) · [Gauss.Hull](Gauss/Hull.lean)
 
 ## Subdirectories
 
@@ -72,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SecondReduction | 4 | [Gauss/HeightMonotonicity](Gauss/HeightMonotonicity.lean) → [RetractionInequality/QuotientClass](../SecondReduction/TwoPrimes/ValuationExtension/RetractionInequality/QuotientClass.lean) |
 | Arithmetic | 3 | [Algebraicity/Defs](Defs.lean) → [Assembly/GaloisClasses](../Arithmetic/Assembly/GaloisClasses.lean) |
 | Multipliers | 3 | [Algebraicity/LabelsAndBlindings](LabelsAndBlindings.lean) → [Multipliers/Defs](../Multipliers/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

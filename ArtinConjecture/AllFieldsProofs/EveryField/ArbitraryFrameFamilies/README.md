@@ -16,17 +16,50 @@ One exit from this directory is [Families](Families.lean), imported by [PatchedC
 
 [ArbitraryFrameFamilies/Families](Families.lean) → [RegularPoints/RegularPoint](../../../AllFields/EveryField/PatchedComplexes/RegularPoints/RegularPoint.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Families.lean](Families.lean#L59) at line 59
+## Statement of `exists_side`
 
-~~~lean
-theorem eq_on_ker (hL : S.L1) {f f' : F.G →* z.k} (a : IsCont (Y n b S) fun g => f g)
-~~~
+In this directory, [ArbitraryFrameFamilies.SpanningPoints](SpanningPoints.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SpanningPoints.lean](SpanningPoints.lean#L493) at line 493
+- $( F : \mathsf{Fld} \thinspace E )$
 
-~~~lean
-theorem zeta'_spots (h0 : I0 n b S ≤ z.ker) (dp : S.IsDeep) (hF : F.F1) (hS : S.Full) (hs : z.pt.Spans) (j : Fin n)
-~~~
+- $( \mathsf{side} : \mathsf{Bool} )$
+
+The conclusion is
+
+$$
+\exists v : F . \mathsf{Prime} , \mathsf{Wild} \thinspace v \land \mathsf{up} \thinspace v = \mathsf{side}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_side
+    (F : Fld E)
+    (side : Bool) :
+    ∃ v : F.Prime, Wild v ∧ up v = side
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PointsAndPrimes"]
+    m1["SpanningPoints"]
+    m2["RegularPoint"]
+    m3["Dictionary"]
+    m4["InitialPoints"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[GaloisPoints.PointsAndPrimes](../../../AllFields/GaloisPoints/PointsAndPrimes.lean) · [ArbitraryFrameFamilies.SpanningPoints](SpanningPoints.lean) · [RegularPoints.RegularPoint](../../../AllFields/EveryField/PatchedComplexes/RegularPoints/RegularPoint.lean) · [RegularPoints.Dictionary](../../../AllFields/EveryField/PatchedComplexes/RegularPoints/Dictionary.lean) · [GaloisPoints.InitialPoints](../../../AllFields/GaloisPoints/InitialPoints.lean)
 
 ## Files here
 
@@ -52,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 2 | [ArbitraryFrameFamilies/Families](Families.lean) → [RegularPoints/RegularPoint](../../../AllFields/EveryField/PatchedComplexes/RegularPoints/RegularPoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [AbelianVarieties
 
 [SatoTate/Main](Main.lean) → [Weights/Main](../Main.lean) → … 5 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L185) at line 185
+## Statement of `mem_conjSubgroup₃`
 
-~~~lean
-theorem satoTateTheorem (T : TraceSumTheorem ℓ) : SatoTateTheorem ℓ := by
-~~~
+In this directory, [SatoTate.MaximalCompact](MaximalCompact.lean#L205) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BaseChange.lean](BaseChange.lean#L75) at line 75
+- $\lbrace u \thinspace g : \mathsf{GL} \thinspace n \thinspace \mathbb{C} \rbrace$
 
-~~~lean
-theorem complement_along [IsAlgClosed k] [CharZero k] (j : k →+* L) {ρ : Representation k Γ (n → k)}
-~~~
+The conclusion is
+
+$$
+g \in \mathsf{cj} \thinspace u \thinspace H \leftrightarrow u \cdot g \cdot u^{-1} \in H
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_conjSubgroup₃
+    {u g : GL n ℂ} :
+    g ∈ cj u H ↔ u * g * u⁻¹ ∈ H
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PolarDecomposition"]
+    m1["MaximalCompact"]
+    m2["ZariskiClosureKernel"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[AbelianVarieties.PolarDecomposition](../../PolarDecomposition.lean) · [SatoTate.MaximalCompact](MaximalCompact.lean) · [SatoTate.ZariskiClosureKernel](ZariskiClosureKernel.lean) · [SatoTate.Main](Main.lean)
 
 ## Files here
 
@@ -62,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Shtukas | 4 | [SatoTate/Main](Main.lean) → [SeparatedEigenvalues/Density](../../Shtukas/Abelian/ReferenceVariety/SeparatedEigenvalues/Density.lean) |
 | Main.lean | 1 | [SatoTate/Main](Main.lean) → [Weights/Main](../Main.lean) |
 | Representations | 1 | [SatoTate/BaseChange](BaseChange.lean) → [Factors/Semisimple](../../Representations/Factors/Semisimple.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

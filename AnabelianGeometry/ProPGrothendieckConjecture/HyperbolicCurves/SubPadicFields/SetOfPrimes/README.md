@@ -16,17 +16,55 @@ One exit from this directory is [Corollaries](Corollaries.lean), imported by [Hy
 
 [SetOfPrimes/Corollaries](Corollaries.lean) → [Assembly/Unit](../../Assembly/Unit.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Corollaries.lean](Corollaries.lean#L9) at line 9
+## Statement of `subPadic_prime_set_corollary_one`
 
-~~~lean
-theorem subPadic_prime_set_corollary_two (_gs : SubPadicGaloisFieldClass) (npg : NPg) (n0p : N0p) : NPn := av_mono₂ (fun _ _ _ _ _ _ _ _ h => h (.inr (.inr n0p))) npg
-~~~
+In this directory, [SetOfPrimes.Corollaries](Corollaries.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L7) at line 7
+- $( \mathbf{N1} : \mathbf{N2} )$
 
-~~~lean
-theorem subPadic_prime_set_of_lemmas (gs : ProPGrothendieck.HyperbolicCurves.SubPadicGaloisFieldClass) (sm : ProPGrothendieck.HyperbolicCurves.TrivialCentraliserInfiniteImageUp) (ilp : ProPGrothendieck.…
-~~~
+- $( \mathsf{npg} : \mathsf{NPg} )$
+
+- $( \mathsf{n0a} : \mathsf{N0a} )$
+
+Here $\mathbf{N1}$ denotes `_gs`, $\mathbf{N2}$ denotes `SubPadicGaloisFieldClass`.
+
+The conclusion is
+
+$$
+\mathsf{NPa}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem subPadic_prime_set_corollary_one
+    (_gs : SubPadicGaloisFieldClass)
+    (npg : NPg)
+    (n0a : N0a) :
+    NPa
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FieldClass"]
+    m1["Corollaries"]
+    m2["Unit"]
+    m3["Part01"]
+    m4["CommutingLinearMap"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Reductions.FieldClass](../../Reductions/FieldClass.lean) · [SetOfPrimes.Corollaries](Corollaries.lean) · [Assembly.Unit](../../Assembly/Unit.lean) · [Open.Part01](../../Assembly/Open/Part01.lean) · [SubPadicFields.CommutingLinearMap](../CommutingLinearMap.lean)
 
 ## Files here
 
@@ -56,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 2 | [SetOfPrimes/Corollaries](Corollaries.lean) → [Assembly/Unit](../../Assembly/Unit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

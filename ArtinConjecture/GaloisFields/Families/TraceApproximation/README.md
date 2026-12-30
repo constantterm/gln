@@ -16,17 +16,52 @@ One exit from this directory is [RationalLimit](RationalLimit.lean), imported by
 
 [TraceApproximation/RationalLimit](RationalLimit.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RationalLimit.lean](RationalLimit.lean#L14) at line 14
+## Statement of `val_mul`
 
-~~~lean
-theorem ArtinGalois.Fam.TwistedEulerPolynomialsAnalytic.pTr_holds : ArtinGalois.Fam.TwistedEulerPolynomialsAnalytic.PTr := by
-~~~
+In this directory, [TraceApproximation.CharacterSums](CharacterSums.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrobeniusBounds.lean](FrobeniusBounds.lean#L15) at line 15
+- $( U : \mathsf{WD} \thinspace x \thinspace 1 )$
 
-~~~lean
-theorem ArtinGalois.Fam.TwistedEulerPolynomialsAnalytic.pBd_holds : ArtinGalois.Fam.TwistedEulerPolynomialsAnalytic.PBd := by
-~~~
+- $( g \thinspace h : x . W )$
+
+The conclusion is
+
+$$
+U . \rho \thinspace ( g \cdot h ) \thinspace 0 \thinspace 0 = U . \rho \thinspace g \thinspace 0 \thinspace 0 \cdot U . \rho \thinspace h \thinspace 0 \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem val_mul
+    (U : WD x 1)
+    (g h : x.W) :
+    U.ρ (g * h) 0 0 = U.ρ g 0 0 * U.ρ h 0 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["CharacterSums"]
+    m2["FiniteComponents"]
+    m3["CharacterSumTransport"]
+    m4["LocalParameters"]
+    m5["ConjugationLemmas"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TraceApproximation.Statement](Statement.lean) · [TraceApproximation.CharacterSums](CharacterSums.lean) · [StrongMultiplicityOne.FiniteComponents](../../AutomorphicForms/StrongMultiplicityOne/FiniteComponents.lean) · [FormBaseChange.CharacterSumTransport](../FormBaseChange/CharacterSumTransport.lean) · [TraceApproximation.LocalParameters](LocalParameters.lean) · [RamificationAndTwists.ConjugationLemmas](../RamificationAndTwists/ConjugationLemmas.lean)
 
 ## Files here
 
@@ -69,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EulerFactors | 2 | [TraceApproximation/Statement](Statement.lean) → [EulerFactors/Main](../EulerFactors/Main.lean) |
 | RamificationAndTwists | 2 | [TraceApproximation/CharacterSums](CharacterSums.lean) → [RamificationAndTwists/ConjugationLemmas](../RamificationAndTwists/ConjugationLemmas.lean) |
 | Statements | 1 | [TraceApproximation/Statement](Statement.lean) → [FamilyAssembly/SecondHypotheses](../../Statements/FamilyAssembly/SecondHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

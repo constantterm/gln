@@ -16,17 +16,46 @@ One exit from this directory is [FunctionFields](FunctionFields.lean), imported 
 
 [Statements/FunctionFields](FunctionFields.lean) → [SurfaceGroups/Part02](../SurfaceGroups/Part02.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FunctionFields.lean](FunctionFields.lean#L11) at line 11
+## Statement of `leadingTerms_FJ_of_parts`
 
-~~~lean
-structure FunctionFieldGaloisData where
-~~~
+In this directory, [Statements.LeadingTerms](LeadingTerms.lean#L27) gives the following theorem. Section variables and instances remain in scope.
 
-From [FilledCusp.lean](FilledCusp.lean#L6) at line 6
+Here $\mathbf{N1}$ denotes `FiltrationBracketsExactImage`.
 
-~~~lean
-structure FilledCuspSurfaceGroup (p : ℕ) [Fact p.Prime] (g n : ℕ) (P F : Type) [Group P] [TopologicalSpace P] [Group F] [TopologicalSpace F] where
-~~~
+The conclusion is
+
+$$
+\mathsf{FJa} \to \mathsf{FJb} \to \mathsf{FJc} \to \mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem leadingTerms_FJ_of_parts :
+    FJa → FJb → FJc → FiltrationBracketsExactImage
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Shuffles"]
+    m1["LeadingTerms"]
+    m2["TopDifferenceOfProduct"]
+    m3["LinearFormOnWords"]
+    m4["ConjugationOf<br/>TestFunctions"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Statements.Shuffles](Shuffles.lean) · [Statements.LeadingTerms](LeadingTerms.lean) · [Filtration.TopDifferenceOfProduct](../Filtration/TopDifferenceOfProduct.lean) · [Filtration.LinearFormOnWords](../Filtration/LinearFormOnWords.lean) · [Pairing.ConjugationOfTestFunctions](../Pairing/ConjugationOfTestFunctions.lean)
 
 ## Files here
 
@@ -67,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Extensions | 10 | [Statements/Cocycles](Cocycles.lean) → [Extensions/Part01](../Extensions/Part01.lean) |
 | Curves | 8 | [Statements/FunctionFields](FunctionFields.lean) → [Curves/MarkedExtensionOfPuncturedCurve](../Curves/MarkedExtensionOfPuncturedCurve.lean) |
 | Filtration | 7 | [Statements/FilledCusp](FilledCusp.lean) → [Filtration/LevelOfFunction](../Filtration/LevelOfFunction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

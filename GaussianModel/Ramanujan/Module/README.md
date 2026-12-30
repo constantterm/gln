@@ -16,17 +16,49 @@ One exit from this directory is [LargeCoefficients](LargeCoefficients.lean), imp
 
 [Module/LargeCoefficients](LargeCoefficients.lean) → [LengthCategory/ModuleLength](../LengthCategory/ModuleLength.lean) → … 4 modules … → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [LargeCoefficients.lean](LargeCoefficients.lean#L9) at line 9
+## Statement of `elementary_mem`
 
-~~~lean
-class BigLength (R : Type) [Ring R] where
-~~~
+In this directory, [Module.ProjectiveSpace](ProjectiveSpace.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Large/OrdinaryCohomology.lean](Large/OrdinaryCohomology.lean#L105) at line 105
+- $( j : \mathbb{N} )$
 
-~~~lean
-theorem cohomologyLength_of_good_degree (h : M.Good g) (j) : ((𝔸.of R).obj N).hl (d g) j = if j = 0 then elen (N.obj (d g)) else 0 := Large.cohomologyLength_of_good₂ ((E.good_iff g).2 h) j
-~~~
+The conclusion is
+
+$$
+\mathsf{elementary} \thinspace r \thinspace j \in \mathsf{linesDeg} \thinspace r \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem elementary_mem
+    (j : ℕ) :
+    elementary r j ∈ linesDeg r 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["ProjectiveSpace"]
+    m2["Constructions"]
+    m3["DirectImageOfTwist"]
+    m4["TotalModule"]
+    m5["Basic"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Large.Defs](Large/Defs.lean) · [Module.ProjectiveSpace](ProjectiveSpace.lean) · [Variety.Constructions](../Variety/Constructions.lean) · [Large.DirectImageOfTwist](Large/DirectImageOfTwist.lean) · [Free.TotalModule](Free/TotalModule.lean) · [ProductOfLines.Basic](ProductOfLines/Basic.lean)
 
 ## Subdirectories
 
@@ -73,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Pairing | 9 | [Large/OrdinaryCohomology](Large/OrdinaryCohomology.lean) → [FlatModules/FlatExtension](../Pairing/FlatModules/FlatExtension.lean) |
 | Descent | 5 | [Large/OrdinaryCohomology](Large/OrdinaryCohomology.lean) → [Descent/Main](../Descent/Main.lean) |
 | AllRanks | 3 | [Large/OrdinaryCohomology](Large/OrdinaryCohomology.lean) → [Complexes/StabilityConditions](../../AllRanks/Complexes/StabilityConditions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

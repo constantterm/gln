@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [ProPGrothendieck
 
 [SeriesGrowth/Main](Main.lean) → [SurfaceGroupActions/Main](../Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L29) at line 29
+## Statement of `lim_one_mem`
 
-~~~lean
-theorem t_head : GrowthClosure ∧ RowsFullRank ∧ DoubleZeroExcludesGoodForm ∧ LimitsOfRows ∧ StandardPartFieldExists ∧ UltrafilterLimitEmbedding ∧ GenericTangentDeterminesPoint ∧ CurvesDeterminedBySubspa…
-~~~
+In this directory, [SeriesGrowth.SeriesLimit](SeriesLimit.lean#L107) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Growth.lean](Growth.lean#L73) at line 73
+- $( p \thinspace h \thinspace m : \mathbb{N} )$
 
-~~~lean
-theorem growthClosure_holds : GrowthClosure := by
-~~~
+Here $\mathbf{N1}$ denotes `PrimePowerTorsionTuples`.
+
+The conclusion is
+
+$$
+( 1 : \mathsf{Ix} \thinspace h \to \mathsf{Ab} ) \in \mathbf{N1} \thinspace p \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lim_one_mem
+    (p h m : ℕ) :
+    (1 : Ix h → Ab) ∈ PrimePowerTorsionTuples p m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BoundedFamilies"]
+    m1["SeriesLimit"]
+    m2["Main"]
+    m3["Part04"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[SeriesGrowth.BoundedFamilies](BoundedFamilies.lean) · [SeriesGrowth.SeriesLimit](SeriesLimit.lean) · [SeriesGrowth.Main](Main.lean) · [Genericity.Part04](../NodalCurves/Genericity/Part04.lean)
 
 ## Subdirectories
 
@@ -80,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PadicSimpson | 5 | [SeriesGrowth/DominantCoefficient](DominantCoefficient.lean) → [Rows/SeriesValues](../PadicSimpson/Rows/SeriesValues.lean) |
 | CoverCurves | 1 | [SeriesGrowth/Main](Main.lean) → [CoverCurves/Main](../CoverCurves/Main.lean) |
 | Main.lean | 1 | [SeriesGrowth/Main](Main.lean) → [SurfaceGroupActions/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

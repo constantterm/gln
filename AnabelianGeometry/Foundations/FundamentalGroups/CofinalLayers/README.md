@@ -16,17 +16,50 @@ One exit from this directory is [GenusZeroCase](GenusZeroCase.lean), imported by
 
 [CofinalLayers/GenusZeroCase](GenusZeroCase.lean) → [RigidLayers/LargeLevel](../RigidLayers/LargeLevel.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GenusZeroCase.lean](GenusZeroCase.lean#L103) at line 103
+## Statement of `genRigCofG_two_ne`
 
-~~~lean
-theorem genRigCof_top (hK : TowerKummerTheory) {S : Set (HPlace k L)} (hT : genRigCofHyp k L A l S) :
-~~~
+In this directory, [CofinalLayers.PrescribedRamification](PrescribedRamification.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PicardDivisibility.lean](PicardDivisibility.lean#L123) at line 123
+- $\lbrace l : \mathbb{N} \rbrace$
 
-~~~lean
-theorem genRigCofF_unr [IsAlgClosed k] (hFb : genRigCofPic k) (hF : IsFunField k F) {l : ℕ}
-~~~
+- $( \mathsf{hl} : 2 \le l )$
+
+The conclusion is
+
+$$
+( 1 : \mathsf{ZMod} \thinspace l ) \ne 0 \land ( - 1 : \mathsf{ZMod} \thinspace l ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem genRigCofG_two_ne
+    {l : ℕ}
+    (hl : 2 ≤ l) :
+    (1 : ZMod l) ≠ 0 ∧ (-1 : ZMod l) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PicardDivisibility"]
+    m1["PrescribedRamification"]
+    m2["TowerHypotheses"]
+    m3["LargeLevel"]
+    m4["GenusOneCase"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[CofinalLayers.PicardDivisibility](PicardDivisibility.lean) · [CofinalLayers.PrescribedRamification](PrescribedRamification.lean) · [CofinalLayers.TowerHypotheses](TowerHypotheses.lean) · [RigidLayers.LargeLevel](../RigidLayers/LargeLevel.lean) · [CofinalLayers.GenusOneCase](GenusOneCase.lean)
 
 ## Files here
 
@@ -63,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RigidLayers | 2 | [CofinalLayers/GenusZeroCase](GenusZeroCase.lean) → [RigidLayers/LargeLevel](../RigidLayers/LargeLevel.lean) |
 | Curves | 1 | [CofinalLayers/WithoutAutomorphism](WithoutAutomorphism.lean) → [GoodReductionRankOne/CofinalLayers](../../Curves/GoodReductionRankOne/CofinalLayers.lean) |
 | TowerRigidity | 1 | [CofinalLayers/Main](Main.lean) → [TowerRigidity/Main](../TowerRigidity/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

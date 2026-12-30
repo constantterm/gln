@@ -16,17 +16,45 @@ One exit from this directory is [Part15](Part15.lean), imported by [Curves/Part0
 
 [Section22/Part15](Part15.lean) → [Part06/Part07](../../Part06/Part07.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part15.lean](Part15.lean#L178) at line 178
+## Statement of `wt_cl`
 
-~~~lean
-theorem t1_holds : T1 := by
-~~~
+In this directory, [Section22.Part21](Part21.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part14.lean](Part14.lean#L201) at line 201
+- $( h : a \in \mathsf{Subring} . \mathsf{closure} \thinspace \lbrace b \rbrace )$
 
-~~~lean
-theorem t0_holds : T0 := by
-~~~
+The conclusion is
+
+$$
+\exists m , a \in \mathsf{SumsOfProducts}_{2} \thinspace \lbrace 1 , b \rbrace \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wt_cl
+    (h : a ∈ Subring.closure {b}) :
+    ∃ m, a ∈ SumsOfProducts₂ {1, b} m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["Part21"]
+    m2["Part05"]
+    m3["Part07"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Compatibility.MemLp](../../../../../ForMathlib/Compatibility/MemLp.lean) · [Section22.Part21](Part21.lean) · [LemmasTwentyOne.Part05](../Part05.lean) · [Part06.Part07](../../Part06/Part07.lean)
 
 ## Files here
 
@@ -73,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Part06 | 14 | [Section22/Part01](Part01.lean) → [Part06/Part07](../../Part06/Part07.lean) |
 | Section13 | 6 | [Section22/Part10](Part10.lean) → [Section13/Part06](../Section13/Part06.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

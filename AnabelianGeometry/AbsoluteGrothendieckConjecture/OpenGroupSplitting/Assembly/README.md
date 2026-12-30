@@ -16,17 +16,50 @@ One exit from this directory is [DeterminantOperator](DeterminantOperator.lean),
 
 [Assembly/DeterminantOperator](DeterminantOperator.lean) → [PointExistence/Main](../../SenDataSplitting/PointExistence/Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DeterminantOperator.lean](DeterminantOperator.lean#L11) at line 11
+## Statement of `topP_of`
 
-~~~lean
-theorem senOperator_determinant : DeterminantStatement p := SenDeterminant.polynomial_family_determinant p
-~~~
+In this directory, [Assembly.Reductions](Reductions.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Splitting.lean](Splitting.lean#L35) at line 35
+- $( \mathsf{hO} : \mathbf{N1} )$
 
-~~~lean
-theorem splitting_for_all_open_subgroups : OpenPairDataExist p := Top.picardReductionImplication_of_cleanPairs p (cleanPairExists_holds p) (splittingForCleanPairs_holds p)
-~~~
+- $( \mathsf{hL} : \mathsf{LinkStatement} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `OpenGroupStatement`, $\mathbf{N2}$ denotes `SplittingForCleanPairs`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem topP_of
+    (hO : OpenGroupStatement)
+    (hL : LinkStatement p) :
+    SplittingForCleanPairs p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HodgeTateStatements"]
+    m1["Reductions"]
+    m2["OpenAction"]
+    m3["Splitting"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[OpenGroupSplitting.HodgeTateStatements](../HodgeTateStatements.lean) · [Assembly.Reductions](Reductions.lean) · [OpenGroupSplitting.OpenAction](../OpenAction.lean) · [Assembly.Splitting](Splitting.lean)
 
 ## Files here
 
@@ -62,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedSurfaceGroups | 2 | [Assembly/LinkingStatement](LinkingStatement.lean) → [OneCuspCover/Main](../../ClosedSurfaceGroups/OneCuspCover/Main.lean) |
 | OpenGroupSplitting.lean | 2 | [Assembly/DeterminantOperator](DeterminantOperator.lean) → [AbsoluteGrothendieckConjecture/OpenGroupSplitting](../../OpenGroupSplitting.lean) |
 | TransportRankOne | 2 | [Assembly/DeterminantOperator](DeterminantOperator.lean) → [TransportRankOne/Main](../../TransportRankOne/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

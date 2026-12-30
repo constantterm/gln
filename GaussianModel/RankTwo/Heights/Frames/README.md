@@ -16,17 +16,53 @@ One exit from this directory is [Exact/LatticeBases](Exact/LatticeBases.lean), i
 
 [Exact/LatticeBases](Exact/LatticeBases.lean) → [BoundedDegreeSystems/Main](../../Lift/BoundedDegreeSystems/Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Exact/LatticeBases.lean](Exact/LatticeBases.lean#L112) at line 112
+## Statement of `skew_blocks`
 
-~~~lean
-theorem Legs.hasExactFrames [Complete E] [IsRich E] {𝓛 : Legs S j} {𝓢} (F : 𝓛.Fits 𝓢) : 𝓛.HasExactFrames 𝓢 := fun P h z p => by
-~~~
+In this directory, [Frames.ProductExistence](ProductExistence.lean#L94) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L18) at line 18
+- $\lbrace n \thinspace n^{\prime} \rbrace$
 
-~~~lean
-theorem hasSpectators : 𝓛.HasSpectators := (hasFrames F B).hasSpectators B (seesPoints F) fun _ => tendsto_unit S j
-~~~
+- $( d : 0 \lt \delta )$
+
+- $( o : 1 \le r )$
+
+The conclusion is
+
+$$
+\forall m \in \mathsf{blocks} \thinspace \delta \thinspace r \thinspace n \thinspace n^{\prime} , m . \mathsf{skew} = \mathsf{log} \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem skew_blocks
+    {n n'}
+    (d : 0 < δ)
+    (o : 1 ≤ r) :
+    ∀ m ∈ blocks δ r n n', m.skew = log r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["ProductExistence"]
+    m2["Links.Main"]
+    m3["Exact.Main"]
+    m4["BalancedSystems"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Frames.Defs](Defs.lean) · [Frames.ProductExistence](ProductExistence.lean) · [Links.Main](Links/Main.lean) · [Exact.Main](Exact/Main.lean) · [Frames.BalancedSystems](BalancedSystems.lean)
 
 ## Subdirectories
 
@@ -85,5 +121,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LimitLinearSeries | 9 | [Exact/Defs](Exact/Defs.lean) → [LimitLinearSeries/Main](../LimitLinearSeries/Main.lean) |
 | CompleteSystems | 7 | [Frames/BalancedLatticeSections](BalancedLatticeSections.lean) → [CompleteSystems/Basic](../CompleteSystems/Basic.lean) |
 | Poles | 7 | [Frames/Degrees](Degrees.lean) → [Poles/SubspacePresentation](../Poles/SubspacePresentation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

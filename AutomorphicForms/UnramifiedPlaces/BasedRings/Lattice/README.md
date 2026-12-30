@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [UnramifiedPlaces
 
 [Lattice/Main](Main.lean) → [BasedRings/VandermondeDivisibility](../VandermondeDivisibility.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L33) at line 33
+## Statement of `op_eq_shiftAction`
 
-~~~lean
-theorem _root_.UnramifiedPlaces.BasedRingRigidity.lat (hd : BasedRingDeepChamberStatement) (ta : BasedRingLatticeTheorem₂) (gg : GG) : BasedRingLatticeStatement := fun n B Φ g => by
-~~~
+In this directory, [Lattice.Main](Main.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Lemmas.lean](Lemmas.lean#L90) at line 90
+- $( F )$
 
-~~~lean
-theorem IsGenericMap₂.dx : B.d B.x = n := by have := g.2.2.2 B.x; rw [g.1, es1] at this; simp [eval_monomial_circle, mon] at this; exact_mod_cast this.symm
-~~~
+- $( a : \mathsf{WeightLattice} \thinspace n )$
+
+The conclusion is
+
+$$
+\forall g , \mathsf{op} \thinspace ( \mathsf{sg} \thinspace g ) \thinspace F \thinspace a = \mathsf{shA} \thinspace F \thinspace a \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem op_eq_shiftAction
+    (F)
+    (a : WeightLattice n) :
+    ∀ g, op (sg g) F a = shA F a g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BlockMap"]
+    m1["Main"]
+    m2["SpanOverInvariants"]
+    m3["VandermondeDivisibility"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Lattice.BlockMap](BlockMap.lean) · [Lattice.Main](Main.lean) · [Lattice.SpanOverInvariants](SpanOverInvariants.lean) · [BasedRings.VandermondeDivisibility](../VandermondeDivisibility.lean)
 
 ## Files here
 
@@ -61,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Characters | 1 | [Lattice/Lemmas](Lemmas.lean) → [Characters/Homogeneous](../Characters/Homogeneous.lean) |
 | Density | 1 | [Lattice/Lemmas](Lemmas.lean) → [Density/FourierCoefficients](../Density/FourierCoefficients.lean) |
 | VandermondeDivisibility.lean | 1 | [Lattice/Main](Main.lean) → [BasedRings/VandermondeDivisibility](../VandermondeDivisibility.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

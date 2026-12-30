@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [WittVanishing/Fi
 
 [FractionHeight/Main](Main.lean) → [FiltrationLiouville/Fractions](../FiltrationLiouville/Fractions.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L169) at line 169
+## Statement of `point_flagWeight`
 
-~~~lean
-theorem _root_.DigitHeight.HeightScales.ht_sub_pair_le_of_interpolates
-~~~
+In this directory, [FractionHeight.Jets](Jets.lean#L219) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TaylorCoefficients.lean](TaylorCoefficients.lean#L82) at line 82
+- $( g )$
 
-~~~lean
-theorem det_lowJets_ne_zero [IsDomain R] [CharZero R] (pos : ∀ i, 0 < q i) :
-~~~
+The conclusion is
+
+$$
+( E \thinspace g ) . \mathsf{point} \thinspace C = \omega
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem point_flagWeight
+    (g) :
+    (E g).point C = ω
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TaylorCoefficients"]
+    m1["Jets"]
+    m2["FarFibre"]
+    m3["SaturatingWeights"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FractionHeight.TaylorCoefficients](TaylorCoefficients.lean) · [FractionHeight.Jets](Jets.lean) · [FractionHeight.FarFibre](FarFibre.lean) · [FractionHeight.SaturatingWeights](SaturatingWeights.lean) · [FractionHeight.Main](Main.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FiltrationLiouville | 2 | [FractionHeight/Main](Main.lean) → [FiltrationLiouville/Fractions](../FiltrationLiouville/Fractions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

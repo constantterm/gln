@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [PadicHodgeTheory
 
 [ToricTower/Main](Main.lean) → [CrystallineComparison/TopClass](../CrystallineComparison/TopClass.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L891) at line 891
+## Statement of `Np_nonneg_or_eq_zero`
 
-~~~lean
-theorem chartComparisonNaturality_holds : ChartComparisonNaturality p := chartComparisonNaturality_of p ac torAll nvRep' lcF
-~~~
+In this directory, [ToricTower.Main](Main.lean#L111) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FractionalPowers.lean](FractionalPowers.lean#L285) at line 285
+- $( a : \mathsf{NatAwayP} \thinspace p )$
 
-~~~lean
-theorem pow_dvd_dv_eps_sub {τ : c.T} (hτ : IsUnit τ) (a : ℤ_[p]) (n : ℕ) : (p : c.A) ^ n ∣
-~~~
+The conclusion is
+
+$$
+0 \le ( a : \mathbb{Q} ) \lor p = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Np_nonneg_or_eq_zero
+    (a : NatAwayP p) :
+    0 ≤ (a : ℚ) ∨ p = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NerveCorepresentable"]
+    m1["Main"]
+    m2["RootSystems"]
+    m3["AdicCompletion"]
+    m4["PullbackCalculus"]
+    m5["TopClass"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ToricTower.NerveCorepresentable](NerveCorepresentable.lean) · [ToricTower.Main](Main.lean) · [ToricTower.RootSystems](RootSystems.lean) · [PerfectRings.AdicCompletion](../PerfectRings/AdicCompletion.lean) · [ToricTower.PullbackCalculus](PullbackCalculus.lean) · [CrystallineComparison.TopClass](../CrystallineComparison/TopClass.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TopClass | 3 | [ToricTower/FractionalPowers](FractionalPowers.lean) → [TopClass/AlternatingForms](../TopClass/AlternatingForms.lean) |
 | AlmostFiniteness | 1 | [ToricTower/PullbackCalculus](PullbackCalculus.lean) → [AlmostFiniteness/Main](../AlmostFiniteness/Main.lean) |
 | CrystallineComparison | 1 | [ToricTower/Main](Main.lean) → [CrystallineComparison/TopClass](../CrystallineComparison/TopClass.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

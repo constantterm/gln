@@ -16,17 +16,52 @@ One exit from this directory is [DerivedGroupClosure](DerivedGroupClosure.lean),
 
 [InvariantSurjection/DerivedGroupClosure](DerivedGroupClosure.lean) → [Density/Background](../../../../ProPReciprocityLaw/Density/Background.lean) → [ProPReciprocityLaw/Main](../../../../ProPReciprocityLaw/Main.lean) → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [DerivedGroupClosure.lean](DerivedGroupClosure.lean#L58) at line 58
+## Statement of `exists_const_mul_eq_of_unit`
 
-~~~lean
-theorem nonhyperellipticGaloisAction_of_bigGroupZariskiDense (zd : BigGroupZariskiDense) : NonhyperellipticGaloisAction := by
-~~~
+In this directory, [InvariantSurjection.DeterminedByHomomorphisms](DeterminedByHomomorphisms.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LineGerms.lean](LineGerms.lean#L97) at line 97
+- $\lbrace u : X . \Omega \rbrace$
 
-~~~lean
-theorem line_germs_det_ne_zero {H : Type} [Group H] (s : H → X.Au) (κ : H →* MulAut Q) (G : ∀ g, A.IsCompatibleAutomorphismPair (s g) (κ g))
-~~~
+- $( h : A . \mathsf{IsUnitFunction} \thinspace \top \thinspace u )$
+
+The conclusion is
+
+$$
+\exists c , \theta \thinspace u = X . c \thinspace c \cdot \theta^{\prime} \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_const_mul_eq_of_unit
+    {u : X.Ω}
+    (h : A.IsUnitFunction ⊤ u) :
+    ∃ c, θ u = X.c c * θ' u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MapOnFunctions"]
+    m1["DeterminedBy<br/>Homomorphisms"]
+    m2["MemLp"]
+    m3["Part01"]
+    m4["GroupMapContinuity"]
+    m5["Uniqueness"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[InvariantSurjection.MapOnFunctions](MapOnFunctions.lean) · [InvariantSurjection.DeterminedByHomomorphisms](DeterminedByHomomorphisms.lean) · [Compatibility.MemLp](../../../../../ForMathlib/Compatibility/MemLp.lean) · [Linear.Part01](../../Assembly/Linear/Part01.lean) · [OpenCurves.GroupMapContinuity](../OpenCurves/GroupMapContinuity.lean) · [GenusZeroBijective.Uniqueness](../GenusZeroBijective/Uniqueness.lean)
 
 ## Subdirectories
 
@@ -92,5 +127,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenusZeroBijective | 2 | [InvariantSurjection/GenusZeroExamples](GenusZeroExamples.lean) → [GenusZeroBijective/Examples](../GenusZeroBijective/Examples.lean) |
 | ProPReciprocityLaw | 2 | [InvariantSurjection/DerivedGroupClosure](DerivedGroupClosure.lean) → [Density/Background](../../../../ProPReciprocityLaw/Density/Background.lean) |
 | Propositions | 1 | [WeightOneClasses/Defs](WeightOneClasses/Defs.lean) → [Propositions/CohomologyCoordinates](../Propositions/CohomologyCoordinates.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

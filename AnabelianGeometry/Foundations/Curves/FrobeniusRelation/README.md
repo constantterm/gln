@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [Curves/ThetaSetP
 
 [FrobeniusRelation/Main](Main.lean) → [ThetaSetProper/Main](../ThetaSetProper/Main.lean) → … 27 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L14) at line 14
+## Statement of `derivation_pow_char_eq_zero₂`
 
-~~~lean
-theorem hFrob_holds : FrobeniusJacobsonCartierSpan := by
-~~~
+In this directory, [FrobeniusRelation.IteratedDerivation](IteratedDerivation.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PowerIndependence.lean](PowerIndependence.lean#L12) at line 12
+- $( p : \mathbb{N} )$
 
-~~~lean
-theorem linearIndependent_pow_char_of_perfect {k F : Type} [Field k] [Field F] [Algebra k F] (p : ℕ) [Fact p.Prime]
-~~~
+- $[ \mathsf{CharP} \thinspace F \thinspace p ]$
+
+- $( D : \mathsf{Derivation} \thinspace k \thinspace F \thinspace F )$
+
+- $( u : F )$
+
+The conclusion is
+
+$$
+D \thinspace ( u^{p} ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem derivation_pow_char_eq_zero₂
+    (p : ℕ)
+    [CharP F p]
+    (D : Derivation k F F)
+    (u : F) :
+    D (u ^ p) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PBasisJets"]
+    m1["IteratedDerivation"]
+    m2["TopCoefficient"]
+    m3["Main"]
+    m4["LocalData"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[LogarithmicForms.PBasisJets](../LogarithmicForms/PBasisJets.lean) · [FrobeniusRelation.IteratedDerivation](IteratedDerivation.lean) · [FrobeniusRelation.TopCoefficient](TopCoefficient.lean) · [FrobeniusRelation.Main](Main.lean) · [NonspecialDivisorExpansions.LocalData](../NonspecialDivisorExpansions/LocalData.lean)
 
 ## Files here
 
@@ -62,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ThetaSetProper | 1 | [FrobeniusRelation/Main](Main.lean) → [ThetaSetProper/Main](../ThetaSetProper/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

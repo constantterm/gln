@@ -16,17 +16,53 @@ One exit from this directory is [Conclusion](Conclusion.lean), imported by [ProP
 
 [ConnectingMap/Conclusion](Conclusion.lean) → [Assembly/Main](../Assembly/Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Conclusion.lean](Conclusion.lean#L10) at line 10
+## Statement of `eq_zero_of_jumps_eq_zero_of_apply_eq_zero`
 
-~~~lean
-theorem connectingMapJumps_holds₂ : AbsoluteGrothendieck.ProPTreeDecomposition.ConnectingMapJumps p :=
-~~~
+In this directory, [ConnectingMap.NormalisedLifts](NormalisedLifts.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L11) at line 11
+- $( A : \mathbf{N1} \thinspace V \thinspace R )$
 
-~~~lean
-def twistedMul₂ (β : F → F → A) (x y : F × A) : F × A := (x.1 * y.1, x.2 + y.2 + β x.1 y.1)
-~~~
+- $( \mathsf{hA} : \forall e , A \thinspace ( t \thinspace e ) - A \thinspace ( o \thinspace e ) = 0 )$
+
+- $( \mathsf{h0} : A \thinspace \mathsf{v0} = 0 )$
+
+Here $\mathbf{N1}$ denotes `LocallyConstant`.
+
+The conclusion is
+
+$$
+\forall v , A \thinspace v = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_zero_of_jumps_eq_zero_of_apply_eq_zero
+    (A : LocallyConstant V R)
+    (hA : ∀ e, A (t e) - A (o e) = 0)
+    (h0 : A v0 = 0) :
+    ∀ v, A v = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EdgeCocycle"]
+    m1["NormalisedLifts"]
+    m2["JumpRelation"]
+    m3["DefectCoboundary"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ConnectingMap.EdgeCocycle](EdgeCocycle.lean) · [ConnectingMap.NormalisedLifts](NormalisedLifts.lean) · [ConnectingMap.JumpRelation](JumpRelation.lean) · [ConnectingMap.DefectCoboundary](DefectCoboundary.lean)
 
 ## Files here
 
@@ -71,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [ConnectingMap/Conclusion](Conclusion.lean) → [Assembly/Main](../Assembly/Main.lean) |
 | AtEveryPrime | 1 | [ConnectingMap/Conclusion](Conclusion.lean) → [VertexRelation/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ProPTrees/VertexRelation/Main.lean) |
 | ClosedSurfaceGroups | 1 | [ConnectingMap/TopologicalLemmas](TopologicalLemmas.lean) → [EdgeClassDual/IndicatorPrimitive](../../ClosedSurfaceGroups/EdgeClassDual/IndicatorPrimitive.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

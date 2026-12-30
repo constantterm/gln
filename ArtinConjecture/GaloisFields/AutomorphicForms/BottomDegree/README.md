@@ -16,17 +16,45 @@ One exit from this directory is [CochainMap](CochainMap.lean), imported by [Line
 
 [BottomDegree/CochainMap](CochainMap.lean) → [Assembly/FixedPrimesPreliminaries](../../../SolubleLayers/LinearMethod/Assembly/FixedPrimesPreliminaries.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CochainMap.lean](CochainMap.lean#L5) at line 5
+## Statement of `torusDiagonal_add`
 
-~~~lean
-theorem ArtinGalois.HarmonicFormComparison.cochainModelOfHeckeStable_holds : ArtinGalois.HarmonicFormComparison.CochainModelOfHeckeStable := by
-~~~
+In this directory, [BottomDegree.Restriction](Restriction.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L9) at line 9
+- $( t \thinspace s : \mathsf{T0} \thinspace D )$
 
-~~~lean
-theorem cochainBasisOfTorusAndRootParts_holds : ArtinGalois.HarmonicFormComparison.CochainBasisOfTorusAndRootParts := by
-~~~
+The conclusion is
+
+$$
+\mathsf{dg} \thinspace D \thinspace ( t + s ) = \mathsf{dg} \thinspace D \thinspace t + \mathsf{dg} \thinspace D \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem torusDiagonal_add
+    (t s : T0 D) :
+    dg D (t + s) = dg D t + dg D s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CharacterisingProperty"]
+    m1["Restriction"]
+    m2["ClassMap"]
+    m3["Bijection"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[BottomDegree.CharacterisingProperty](CharacterisingProperty.lean) · [BottomDegree.Restriction](Restriction.lean) · [CochainModel.ClassMap](../../Statements/CochainModel/ClassMap.lean) · [BottomDegree.Bijection](Bijection.lean)
 
 ## Files here
 
@@ -57,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SignLemma | 3 | [BottomDegree/CochainMap](CochainMap.lean) → [SignLemma/FromHypotheses](../SignLemma/FromHypotheses.lean) |
 | SolubleLayers | 3 | [BottomDegree/CochainMap](CochainMap.lean) → [Assembly/FixedPrimesPreliminaries](../../../SolubleLayers/LinearMethod/Assembly/FixedPrimesPreliminaries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

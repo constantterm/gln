@@ -16,17 +16,43 @@ One exit from this directory is [DiaconisShahshahani](DiaconisShahshahani.lean),
 
 [GaussianMoments/DiaconisShahshahani](DiaconisShahshahani.lean) → [Assembly/Part01](../../LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DiaconisShahshahani.lean](DiaconisShahshahani.lean#L64) at line 64
+## Statement of `mem_T`
 
-~~~lean
-theorem localMeanDerivativesVanish_holds : ArtinGalois.GaussianLocalMoments.LocalMeanDerivativesVanish := by
-~~~
+In this directory, [GaussianMoments.Hermite](Hermite.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalEstimate.lean](LocalEstimate.lean#L7) at line 7
+- $\lbrace N \thinspace p \rbrace$
 
-~~~lean
-theorem gaussianMoments_local_estimate : ArtinGalois.GaussianLocalMoments.LocalMomentBound := Herm.hLoc_of ArtinGalois.PW.placeNormCount_holds (ArtinGalois.GaussianLocalMoments.gaussianMomentsOfDerivati…
-~~~
+The conclusion is
+
+$$
+p \in S . T \thinspace N \leftrightarrow S . \mathsf{deg} \thinspace p \le N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_T
+    {N p} :
+    p ∈ S.T N ↔ S.deg p ≤ N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Hermite"]
+    m1["Bessel"]
+    m2["LocalBoundFromMoments"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[GaussianMoments.Hermite](Hermite.lean) · [GaussianMoments.Bessel](Bessel.lean) · [GaussianMoments.LocalBoundFromMoments](LocalBoundFromMoments.lean)
 
 ## Subdirectories
 
@@ -63,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LinearMethod | 2 | [GaussianMoments/DiaconisShahshahani](DiaconisShahshahani.lean) → [Assembly/Part01](../../LinearMethod/Assembly/Part01.lean) |
 | AutomorphicFamilies | 1 | [LoopEquations/ClassicalGroups](LoopEquations/ClassicalGroups.lean) → [LocalMean/EntireFunction](../AutomorphicFamilies/LocalMean/EntireFunction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

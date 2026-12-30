@@ -16,17 +16,61 @@ One exit from this directory is [Part01](Part01.lean), imported by [SurfaceGroup
 
 [Lemmas/Part01](Part01.lean) → [CurveTowers/DeepLevelGenus](../../SurfaceGroupActions/CurveTowers/DeepLevelGenus.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L209) at line 209
+## Statement of `two_le_genus_of_riemannHurwitz_of_two_le`
 
-~~~lean
-theorem nonabelianTowerGenusGrowth_of (F : InF) (hk : allMaximalProPQuotientType) : NonabelianTowerGenusGrowth := by
-~~~
+In this directory, [Lemmas.Part01](Part01.lean#L143) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L6) at line 6
+- $\lbrace g \thinspace n \thinspace m \thinspace s \thinspace d : \mathbb{N} \rbrace$
 
-~~~lean
-theorem is_of (H : ConstantDescentStatements) (b0 : SurfaceQuotientIsProfinite) (b1 : SurfaceQuotientTowerComparison) (b3 : SurfaceQuotientCurveDescent) (hl : RestrictionToConstantsOpenSurjective) (ht :…
-~~~
+- $( \mathsf{hm} : m \ne 0 )$
+
+- $( h : 2 \cdot ( g : \mathbb{Z} ) - 2 + s = m \cdot ( 2 \cdot ( n : \mathbb{Z} ) - 2 + d ) )$
+
+- $( \mathsf{h4} : s \cdot ( 0 + 1 ) \le d \cdot m )$
+
+- $( \mathsf{hn} : 2 \le n )$
+
+The conclusion is
+
+$$
+2 \le g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem two_le_genus_of_riemannHurwitz_of_two_le
+    {g n m s d : ℕ}
+    (hm : m ≠ 0)
+    (h : 2 * (g : ℤ) - 2 + s = m * (2 * (n : ℤ) - 2 + d))
+    (h4 : s * (0 + 1) ≤ d * m)
+    (hn : 2 ≤ n) :
+    2 ≤ g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["Part01"]
+    m2["UnramifiedSurfaceGroups"]
+    m3["Defs"]
+    m4["DeepLevelGenus"]
+    m5["CurveOpenSubgroups"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ProPCurveGroup.Main](../../../AbsoluteGrothendieckConjecture/ProPCurveGroup/Main.lean) · [Lemmas.Part01](Part01.lean) · [Converse.UnramifiedSurfaceGroups](../../../AbsoluteGrothendieckConjecture/CompleteCurvesLocal/Converse/UnramifiedSurfaceGroups.lean) · [CurveGroupHomomorphisms.Defs](../Defs.lean) · [CurveTowers.DeepLevelGenus](../../SurfaceGroupActions/CurveTowers/DeepLevelGenus.lean) · [HomConjecture.CurveOpenSubgroups](../../HomConjecture/CurveOpenSubgroups.lean)
 
 ## Files here
 
@@ -60,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 1 | [Lemmas/Part01](Part01.lean) → [Part03/Part02](../../Curves/Part01/Part03/Part02.lean) |
 | HomConjecture | 1 | [Lemmas/Part01](Part01.lean) → [HomConjecture/CurveOpenSubgroups](../../HomConjecture/CurveOpenSubgroups.lean) |
 | InfiniteGeometricImage | 1 | [Lemmas/Part01](Part01.lean) → [UnramifiedExtensions/FiniteGeneration](../../InfiniteGeometricImage/UnramifiedExtensions/FiniteGeneration.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,54 @@ One exit from this directory is [Nonvanishing](Nonvanishing.lean), imported by [
 
 [Convolution/Nonvanishing](Nonvanishing.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Nonvanishing.lean](Nonvanishing.lean#L52) at line 52
+## Statement of `exG`
 
-~~~lean
-theorem main : GeneralLinearForms.ConverseTheoremPreliminaries.St_base → GeneralLinearForms.ConverseTheoremPreliminaries.St_nz := by
-~~~
+In this directory, [Convolution.GodementBound](GodementBound.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SelfAdjoint.lean](SelfAdjoint.lean#L11) at line 11
+- $( E \thinspace c \thinspace d \thinspace \delta : \mathbb{R} )$
 
-~~~lean
-theorem main : St_base → SliceMeasureIntegration → ReductionTheory.St_sl → ConvolutionPairingAdjoint := by
-~~~
+- $( \mathsf{d0} : 0 \lt d )$
+
+- $( \mathsf{E0} : 0 \le E )$
+
+- $( \delta 0 : 0 \lt \delta )$
+
+The conclusion is
+
+$$
+\exists \mathsf{G0} : \mathbb{R} , 0 \le \mathsf{G0} \land \forall G , \mathsf{G0} \le G \to E \cdot \mathsf{Real} . \mathsf{exp} \thinspace ( ( 2 \cdot c - G ) / d ) \le \delta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exG
+    (E c d δ : ℝ)
+    (d0 : 0 < d)
+    (E0 : 0 ≤ E)
+    (δ0 : 0 < δ) :
+    ∃ G0 : ℝ, 0 ≤ G0 ∧ ∀ G, G0 ≤ G → E * Real.exp ((2 * c - G) / d) ≤ δ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnipotentMeans"]
+    m1["GodementBound"]
+    m2["CompactIntegral"]
+    m3["ComplexAdelicKernels"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Convolution.UnipotentMeans](UnipotentMeans.lean) · [Convolution.GodementBound](GodementBound.lean) · [GrowthBounds.CompactIntegral](../../GodementJacquet/GrowthBounds/CompactIntegral.lean) · [CuspFormConvolution.ComplexAdelicKernels](../../ArchimedeanModels/AutomorphicForms/CuspFormConvolution/ComplexAdelicKernels.lean)
 
 ## Files here
 
@@ -65,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanModels | 2 | [Convolution/ProductIntegrability](ProductIntegrability.lean) → [OrthogonalComplement/Part04](../../ArchimedeanModels/AutomorphicForms/OrthogonalComplement/Part04.lean) |
 | EveryPlace | 2 | [Convolution/Nonvanishing](Nonvanishing.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | ArchimedeanConverse | 1 | [Convolution/KernelIntegrals](KernelIntegrals.lean) → [GluingTwoPlaces/HeckeEigenvalues](../../ArchimedeanConverse/GluingTwoPlaces/HeckeEigenvalues.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

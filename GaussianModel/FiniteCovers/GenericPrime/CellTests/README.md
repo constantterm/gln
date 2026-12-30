@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [GenericPrime/Twi
 
 [CellTests/Main](Main.lean) → [TwistedFlags/Main](../TwistedFlags/Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L53) at line 53
+## Statement of `sh_eq`
 
-~~~lean
-theorem strength_le_add_of_isTest [Linear Z] (d : HasNoDiffusionPart P.energy P.ι) (rate : HasRate P.D P.θ) {η : ℝ} (e : 0 < η) :
-~~~
+In this directory, [CellTests.Cells](Cells.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L10) at line 10
+- $( z \thinspace t )$
 
-~~~lean
-structure IsMark (R ε : ℝ) (m : Mark P) : Prop where
-~~~
+The conclusion is
+
+$$
+\mathsf{sh} \thinspace ( P . K \thinspace w \thinspace \psi ) \thinspace ( P . \Gamma \thinspace w \thinspace ( \tau \thinspace z \thinspace t ) ) = \mathsf{rk} \thinspace ( \tau \thinspace z \thinspace t )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sh_eq
+    (z t) :
+    sh (P.K w ψ) (P.Γ w (τ z t)) = rk (τ z t)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CellwiseFlags"]
+    m1["Cells"]
+    m2["Basic"]
+    m3["GateReduction"]
+    m4["TwistedTest"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[CellTests.CellwiseFlags](CellwiseFlags.lean) · [CellTests.Cells](Cells.lean) · [Fibre.Basic](../Fibre/Basic.lean) · [CellTests.GateReduction](GateReduction.lean) · [CellTests.TwistedTest](TwistedTest.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TwistedFlags | 2 | [CellTests/Main](Main.lean) → [TwistedFlags/Main](../TwistedFlags/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

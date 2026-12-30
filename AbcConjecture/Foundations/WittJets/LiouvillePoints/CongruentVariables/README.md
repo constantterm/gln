@@ -16,17 +16,44 @@ One exit from this directory is [CongruentConfigurations](CongruentConfiguration
 
 [CongruentVariables/CongruentConfigurations](CongruentConfigurations.lean) → [LiouvillePoints/CongruentConfigurations](../CongruentConfigurations.lean) → … 18 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CongruentConfigurations.lean](CongruentConfigurations.lean#L72) at line 72
+## Statement of `z2_nonneg`
 
-~~~lean
-theorem eventually_small_steps (c c' : ℝ) {M η : ℝ} (hM : 0 ≤ M) (hη : 0 < η) :
-~~~
+In this directory, [CongruentVariables.NearbyPoints](NearbyPoints.lean#L42) gives the following theorem. Section variables and instances remain in scope.
 
-From [HybridOneVariableExchange.lean](HybridOneVariableExchange.lean#L118) at line 118
+The conclusion is
 
-~~~lean
-theorem exists_hybrid_on {Z Z₂ : σ → IntVariableSeq} {z} (h : R.Config Z z) (h₂ : R.Config Z₂ z) (Q : σ → ℕ → ℕ)
-~~~
+$$
+0 \le W . \mathsf{z2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem z2_nonneg :
+    0 ≤ W.z2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Locality"]
+    m1["NearbyPoints"]
+    m2["Estimate"]
+    m3["CongruentVariables"]
+    m4["CongruentConfigurations"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LiouvillePoints.Locality](../Locality.lean) · [CongruentVariables.NearbyPoints](NearbyPoints.lean) · [AlmostIsometry.Estimate](../../../Heights/AlmostIsometry/Estimate.lean) · [LimitSpace.CongruentVariables](../../../Heights/LimitSpace/CongruentVariables.lean) · [CongruentVariables.CongruentConfigurations](CongruentConfigurations.lean)
 
 ## Files here
 
@@ -54,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | CongruentConfigurations.lean | 2 | [CongruentVariables/CongruentConfigurations](CongruentConfigurations.lean) → [LiouvillePoints/CongruentConfigurations](../CongruentConfigurations.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

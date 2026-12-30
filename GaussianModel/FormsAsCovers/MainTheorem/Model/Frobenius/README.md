@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [LongSheaves/Glob
 
 [Frobenius/Main](Main.lean) → [GlobalPolarisation/CornerRegularity](../../FarBound/LongSheaves/GlobalPolarisation/CornerRegularity.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L79) at line 79
+## Statement of `fst_stretch`
 
-~~~lean
-theorem isNear {E Q h h' η} (n : IsNear M.ground E h' η (X'.self.all.rich H')) (k : F.self.IsDirect dom E Q) (le : Grand.Limit.IsConvex (h'.1 - h.1 ∘ f.stretch r)) :
-~~~
+In this directory, [Frobenius.Defs](Defs.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DirectImage.lean](DirectImage.lean#L108) at line 108
+- $( p )$
 
-~~~lean
-theorem _root_.FormsAsCovers.Summit.Model.Over.exists_again {Y : X.Over} {H' : (Summit.convex P).Convex} (dom : H.1 ∈ Deg H') (E : Y.Cx H') :
-~~~
+The conclusion is
+
+$$
+f . \mathsf{fst} \thinspace ( f . \mathsf{stretch} \thinspace r \thinspace p ) = f . \mathsf{fst} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fst_stretch
+    (p) :
+    f.fst (f.stretch r p) = f.fst p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Product"]
+    m1["Defs"]
+    m2["Main"]
+    m3["WallTestNorms"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Shifts.Product](../../FarBound/Local/Line/Shifts/Product.lean) · [Frobenius.Defs](Defs.lean) · [Frobenius.Main](Main.lean) · [GlobalPolarisation.WallTestNorms](../../FarBound/LongSheaves/GlobalPolarisation/WallTestNorms.lean)
 
 ## Files here
 
@@ -56,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FarBound | 8 | [Frobenius/Main](Main.lean) → [GlobalPolarisation/CornerRegularity](../../FarBound/LongSheaves/GlobalPolarisation/CornerRegularity.lean) |
 | Diagonal | 1 | [Frobenius/DirectImage](DirectImage.lean) → [Diagonal/ExactForm](../../Diagonal/ExactForm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Bounded](Bounded.lean), imported by [SteinbergF
 
 [Eigenform/Bounded](Bounded.lean) → [Crossing/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Bounded.lean](Bounded.lean#L18) at line 18
+## Statement of `toPlace_mem`
 
-~~~lean
-theorem exists_ne {b} (bound : ∀ h ∈ CM.units, ∀ x : NormOneGroup D FullAdeleRing, ‖φ (x * h)‖ ≤ b) (ne : φ 1 ≠ 0) {p} [Fact p.Prime] {P : SplitPrime D p} {t} (trace : HasTrace P t φ)
-~~~
+In this directory, [Eigenform.Defs](Defs.lean#L83) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteTestFunction.lean](FiniteTestFunction.lean#L99) at line 99
+- $\lbrace k \rbrace$
 
-~~~lean
-theorem IsForm.exists_smoothing (f : IsForm a φ) (pos : N ≠ 0) (level : ∀ g, ∀ k ∈ Adelic.level D ∅ N, φ (g * k) = φ g) {α : realFactor.R ≃ₜ* realFactor.R}
-~~~
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\mathsf{toPlace} \thinspace P \thinspace k \in \mathsf{maximalCompact} \thinspace n \thinspace P . \mathsf{place} \leftrightarrow k \in \mathsf{integralGL} \thinspace \mathbb{Q} \mathbf{N1} [ p ]
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem toPlace_mem
+    {k} :
+    toPlace P k ∈ maximalCompact n P.place ↔ k ∈ integralGL ℚ_[p]
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HeckeOperator"]
+    m1["Defs"]
+    m2["Chambers"]
+    m3["Algebra"]
+    m4["MeanProduct"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Eigenform.HeckeOperator](HeckeOperator.lean) · [Eigenform.Defs](Defs.lean) · [Eigenforms.Chambers](../../../SteinbergRankThree/ArithmeticGroup/Eigenforms/Chambers.lean) · [Statement.Algebra](../../Statement/Algebra.lean) · [Eigenform.MeanProduct](MeanProduct.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Diagonal | 1 | [Eigenform/FiniteTestFunction](FiniteTestFunction.lean) → [Diagonal/LevelSetApproximation](../Diagonal/LevelSetApproximation.lean) |
 | FarClassesAgree.lean | 1 | [Eigenform/TracePreservingTranslate](TracePreservingTranslate.lean) → [Crossing/FarClassesAgree](../FarClassesAgree.lean) |
 | GramMatrix.lean | 1 | [Eigenform/FiniteTestFunction](FiniteTestFunction.lean) → [Crossing/GramMatrix](../GramMatrix.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

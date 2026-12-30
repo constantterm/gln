@@ -16,17 +16,43 @@ One exit from this directory is [Main](Main.lean), imported by [SteinbergRankThr
 
 [Blocks/Main](Main.lean) → [Automorphic/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L17) at line 17
+## Statement of `conj_additiveCharacter`
 
-~~~lean
-theorem centre_near (A : Series S) (B) {η : ℝ} (p : 0 < η) : ∀ᶠ Q in atTop, ∀ ψ, InFamily S B Q ψ → |A.κ ψ / log Q - 3 / 2 - 3 / 2| ≤ η := by
-~~~
+In this directory, [Blocks.TestFunction](TestFunction.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FunctionalEquation.lean](FunctionalEquation.lean#L88) at line 88
+- $( x )$
 
-~~~lean
-theorem Window.equation [HasSieve F] [HasFormula F] (W : Window w f) (b : 0 ≤ B) (s : Slow (sums A) m) (l : x + 4 * w ≤ 2) (p : 0 < η) :
-~~~
+The conclusion is
+
+$$
+\mathsf{conj} \thinspace ( \mathsf{expMulI}_{2} \thinspace x ) = \mathsf{expMulI}_{2} \thinspace ( - x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_additiveCharacter
+    (x) :
+    conj (expMulI₂ x) = expMulI₂ (-x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TestFunction"]
+    m1["LogarithmIncrements"]
+    m2["BlockIntegrals"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[Blocks.TestFunction](TestFunction.lean) · [Blocks.LogarithmIncrements](LogarithmIncrements.lean) · [Blocks.BlockIntegrals](BlockIntegrals.lean)
 
 ## Files here
 
@@ -62,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Blocks/Main](Main.lean) → [Automorphic/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

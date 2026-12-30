@@ -16,17 +16,50 @@ One exit from this directory is [EulerOperator/LeafForms](EulerOperator/LeafForm
 
 [EulerOperator/LeafForms](EulerOperator/LeafForms.lean) → [RadialSplitting/GaussPointLine](../ClosedGroupsModuloCusps/RadialSplitting/GaussPointLine.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [EulerOperator/LeafForms.lean](EulerOperator/LeafForms.lean#L86) at line 86
+## Statement of `koszul_syzygy_two_variables`
 
-~~~lean
-theorem pt_tan : M.Tan G.io (M.bt G c b) (Fin.cons 1 w) := by
-~~~
+In this subtree, [KoszulPlane.RegularPairs](KoszulPlane/RegularPairs.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EulerOperator/TorsionLeafModule.lean](EulerOperator/TorsionLeafModule.lean#L115) at line 115
+- $( a \thinspace b : \mathsf{PS} \thinspace 1 \thinspace \mathsf{CC} )$
 
-~~~lean
-theorem finrank_leafModule_W1 : Module.finrank (LeafSeriesFractionField m CC) (M.lf io β w).W1 = M.n + 1 :=
-~~~
+- $( h : a \cdot X \thinspace 0 + b \cdot X \thinspace 1 = 0 )$
+
+The conclusion is
+
+$$
+\exists t , a = t \cdot X \thinspace 1 \land b = - ( t \cdot X \thinspace 0 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem koszul_syzygy_two_variables
+    (a b : PS 1 CC)
+    (h : a * X 0 + b * X 1 = 0) :
+    ∃ t, a = t * X 1 ∧ b = -(t * X 0)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GradedKernel"]
+    m1["RegularPairs"]
+    m2["KoszulSteps"]
+    m3["RowsAndColumns"]
+    m4["CoverThroughIdentity"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[KoszulPlane.GradedKernel](KoszulPlane/GradedKernel.lean) · [KoszulPlane.RegularPairs](KoszulPlane/RegularPairs.lean) · [KoszulPlane.KoszulSteps](KoszulPlane/KoszulSteps.lean) · [KoszulPlane.RowsAndColumns](KoszulPlane/RowsAndColumns.lean) · [KoszulPlane.CoverThroughIdentity](KoszulPlane/CoverThroughIdentity.lean)
 
 ## Subdirectories
 
@@ -81,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedGroupsModuloCusps | 36 | [EulerOperator/LeafForms](EulerOperator/LeafForms.lean) → [RadialSplitting/GaussPointLine](../ClosedGroupsModuloCusps/RadialSplitting/GaussPointLine.lean) |
 | AtEveryPrime | 25 | [EulerOperator/LeafForms](EulerOperator/LeafForms.lean) → [EulerOperator/LeafForms](../../AtEveryPrime/AbsoluteGrothendieckConjecture/SenOperatorWeights/EulerOperator/LeafForms.lean) |
 | MetabelianJets | 25 | [SenOperatorWeights/Main](Main.lean) → [MetabelianJets/SenOperatorTheorems](../MetabelianJets/SenOperatorTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

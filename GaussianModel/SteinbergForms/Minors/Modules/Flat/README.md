@@ -16,17 +16,52 @@ One exit from this directory is [StarFrame](StarFrame.lean), imported by [Minors
 
 [Flat/StarFrame](StarFrame.lean) → [Modules/LaminationExtensions](../LaminationExtensions.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [StarFrame.lean](StarFrame.lean#L148) at line 148
+## Statement of `on_prod`
 
-~~~lean
-theorem isCopy (m : M ∈ S.frames) (n : T ∈ S.frames) (w : T.width = M.width) : M.IsCopy T := by
-~~~
+In this directory, [Flat.SplittingOperator](SplittingOperator.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DiagonalSums.lean](DiagonalSums.lean#L153) at line 153
+- $\lbrace X : \Omega . \mathsf{Sub} \thinspace \kappa \rbrace$
 
-~~~lean
-theorem exists_small_boxes {T Z : Frame Ω G P} (d : Disjoint Z.sites T.sites) (ψ : Cell G) {V} (v : V ∈ 𝓝 1) (e : 0 < ε) :
-~~~
+- $\lbrace Z : \Omega . \mathsf{Sub} \thinspace \kappa^{\prime} \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{On} \thinspace R \thinspace ( X . \mathsf{prod} \thinspace Z ) \leftrightarrow \mathsf{On} \thinspace R \thinspace X \land \mathsf{On} \thinspace R \thinspace Z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem on_prod
+    {X : Ω.Sub κ}
+    {Z : Ω.Sub κ'} :
+    On R (X.prod Z) ↔ On R X ∧ On R Z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrameDiagonals"]
+    m1["SplittingOperator"]
+    m2["LinearSections"]
+    m3["SplittingTransport"]
+    m4["Defs"]
+    m5["PairMerging"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Flat.FrameDiagonals](FrameDiagonals.lean) · [Flat.SplittingOperator](SplittingOperator.lean) · [Algebra.LinearSections](../../../../SteinbergRankThree/Picard/Modules/Flat/Algebra/LinearSections.lean) · [Cycles.SplittingTransport](../../../Cycles/SplittingTransport.lean) · [Flat.Defs](Defs.lean) · [Modules.PairMerging](../PairMerging.lean)
 
 ## Files here
 
@@ -69,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PairMerging.lean | 2 | [Flat/NarrowLeaf](NarrowLeaf.lean) → [Modules/PairMerging](../PairMerging.lean) |
 | BundleFromSections.lean | 1 | [Flat/Main](Main.lean) → [Modules/BundleFromSections](../BundleFromSections.lean) |
 | Crossing | 1 | [Flat/RanksOnThinStars](RanksOnThinStars.lean) → [Sections/ThinEdgeRanks](../../../Crossing/Sections/ThinEdgeRanks.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

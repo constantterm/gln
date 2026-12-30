@@ -16,17 +16,49 @@ One exit from this directory is [InertiaSection](InertiaSection.lean), imported 
 
 [InertiaExtension/InertiaSection](InertiaSection.lean) → [CyclotomicCharacter/CurveGroup](../../WeakMarkings/CyclotomicCharacter/CurveGroup.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InertiaSection.lean](InertiaSection.lean#L38) at line 38
+## Statement of `inertiaConj_one`
 
-~~~lean
-theorem exists_section_galois_extension : ExistsSectionGaloisGroupExtension p := by
-~~~
+In this directory, [InertiaExtension.Conjugation](Conjugation.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteOrbit.lean](FiniteOrbit.lean#L83) at line 83
+- $( \tau : \Gamma )$
 
-~~~lean
-theorem finite_conjCyc_orbit_of_maximal (π : E →* Γ) (hΓ : IsOpen (Γ : Set (padicAbsGaloisGroup p)))
-~~~
+The conclusion is
+
+$$
+\mathsf{inertiaConj} \thinspace p \thinspace \tau \thinspace 1 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inertiaConj_one
+    (τ : Γ) :
+    inertiaConj p τ 1 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InertiaSection"]
+    m1["Conjugation"]
+    m2["ProcyclicUnder<br/>Automorphisms"]
+    m3["FiniteOrbit"]
+    m4["CyclotomicCharacter"]
+    m5["ExtensionFunctoriality"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[InertiaExtension.InertiaSection](InertiaSection.lean) · [InertiaExtension.Conjugation](Conjugation.lean) · [UniformWeights.ProcyclicUnderAutomorphisms](../../ClosedSurfaceWeights/UniformWeights/ProcyclicUnderAutomorphisms.lean) · [InertiaExtension.FiniteOrbit](FiniteOrbit.lean) · [CuspidalSection.CyclotomicCharacter](../../NonsplitLocalTheorem/CuspidalSection/CyclotomicCharacter.lean) · [InducedIsomorphisms.ExtensionFunctoriality](../../NodalCurves/InducedIsomorphisms/ExtensionFunctoriality.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InertiaReduction.lean | 2 | [InertiaExtension/Descent](Descent.lean) → [ClosedSurfaceGroups/InertiaReduction](../InertiaReduction.lean) |
 | AtEveryPrime | 1 | [InertiaExtension/Main](Main.lean) → [InertiaExtension/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ClosedSurfaceGroups/InertiaExtension/Main.lean) |
 | NonsplitCompleteCurves | 1 | [InertiaExtension/InertiaSection](InertiaSection.lean) → [Descent/Main](../../NonsplitCompleteCurves/Descent/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

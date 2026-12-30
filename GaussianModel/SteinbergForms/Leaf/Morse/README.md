@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Leaf/Hartogs/Wei
 
 [Morse/Main](Main.lean) → [Hartogs/WeightReduction](../Hartogs/WeightReduction.lean) → … 20 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `wt_le`
 
-~~~lean
-theorem bump (three : 3 ≤ n) {u : Pt n → ℝ≥0} (hu : Vertical u) (one : 1 ≤ u) (hb : Bounded {z | 1 < u z}) {ρ : Fin 4 → Pt n → ℝ≥0} (hρ : ∀ k, Vertical (ρ k))
-~~~
+In this directory, [Morse.PositiveNefWeights](PositiveNefWeights.lean#L104) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RowsOnCharts.lean](RowsOnCharts.lean#L82) at line 82
+- $( d : W \to \mathbb{Z} )$
 
-~~~lean
-theorem near_chart [NeZero n] (h : φ.LocallyNear .univ w) (aff : Affinoid Y) (fix : ∀ᶠ s in atTop, FixesOn Y s w) (p : Above Y w) {D} (l : ∀ z ∈ Y, w z ≤ D) (o : 1 < q)
-~~~
+The conclusion is
+
+$$
+\exists C \gt 0 , \forall z \in Y , \mathsf{wt} \thinspace d \thinspace z \le C
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wt_le
+    (d : W → ℤ) :
+    ∃ C > 0, ∀ z ∈ Y, wt d z ≤ C
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["PositiveNefWeights"]
+    m2["ProjectiveModel"]
+    m3["Data"]
+    m4["BumpSupport"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Affinoid.Basic](../Affinoid/Basic.lean) · [Morse.PositiveNefWeights](PositiveNefWeights.lean) · [Morse.ProjectiveModel](ProjectiveModel.lean) · [LabelledFunctions.Data](../LabelledFunctions/Data.lean) · [Morse.BumpSupport](BumpSupport.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Hartogs | 1 | [Morse/Main](Main.lean) → [Hartogs/WeightReduction](../Hartogs/WeightReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

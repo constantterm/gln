@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [Rigidity/Purity/
 
 [Superrigidity/Main](Main.lean) → [Purity/AdditiveLimits](../Purity/AdditiveLimits.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `exists_least`
 
-~~~lean
-theorem superrigid {M : Frame Z} (h : M.Integral S.T) {𝕜 : Type} [NontriviallyNormedField 𝕜] [ProperSpace 𝕜] [MeasurableSpace 𝕜] [BorelSpace 𝕜]
-~~~
+In this directory, [Superrigidity.MarkChoice](MarkChoice.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PossibleValues.lean](PossibleValues.lean#L11) at line 11
+- $[ \mathsf{Nonempty} \thinspace F ]$
 
-~~~lean
-structure Possible (z : ℕ → Z) (ψ : ℕ → Z → 𝕜) (φ : Z → 𝕜) : Prop where
-~~~
+- $\lbrace g : F \to X \to \mathbb{R} \rbrace$
+
+- $( h : \forall t , \mathsf{Measurable} \thinspace ( g \thinspace t ) )$
+
+The conclusion is
+
+$$
+\exists \tau : X \to F , \mathsf{Measurable} \thinspace \tau \land \forall t \thinspace x , g \thinspace ( \tau \thinspace x ) \thinspace x \le g \thinspace t \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_least
+    [Nonempty F]
+    {g : F → X → ℝ}
+    (h : ∀ t, Measurable (g t)) :
+    ∃ τ : X → F, Measurable τ ∧ ∀ t x, g (τ x) x ≤ g t x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PossibleValues"]
+    m1["MarkChoice"]
+    m2["Calculus"]
+    m3["Defs"]
+    m4["SlidingValues"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Superrigidity.PossibleValues](PossibleValues.lean) · [Superrigidity.MarkChoice](MarkChoice.lean) · [Averages.Calculus](../../Averages/Calculus.lean) · [Shadows.Defs](../../Shadows/Defs.lean) · [Superrigidity.SlidingValues](SlidingValues.lean)
 
 ## Files here
 
@@ -63,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Companions | 1 | [Superrigidity/Main](Main.lean) → [Residues/Main](../../Companions/Residues/Main.lean) |
 | Purity | 1 | [Superrigidity/Main](Main.lean) → [Purity/AdditiveLimits](../Purity/AdditiveLimits.lean) |
 | YoungMeasures | 1 | [Superrigidity/PossibleValues](PossibleValues.lean) → [YoungMeasures/LimitLaws](../YoungMeasures/LimitLaws.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

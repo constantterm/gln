@@ -16,17 +16,55 @@ One exit from this directory is [LipschitzModuloKernel](LipschitzModuloKernel.le
 
 [CartanClosedSubgroup/LipschitzModuloKernel](LipschitzModuloKernel.lean) → [LocalBigMonodromy/CartanClosedSubgroup](../CartanClosedSubgroup.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LipschitzModuloKernel.lean](LipschitzModuloKernel.lean#L89) at line 89
+## Statement of `mem_of_log_mem`
 
-~~~lean
-theorem map_sum_eq_zero {ι : Type} [Fintype ι] {g : ι → ℕ → G} {x : ι → A} {y : ι → B}
-~~~
+In this directory, [CartanClosedSubgroup.PadicLogarithm](PadicLogarithm.lean#L179) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PadicLogarithm.lean](PadicLogarithm.lean#L179) at line 179
+- $\lbrace S : \mathsf{Subalgebra} \thinspace \mathbb{Q} \mathbf{N1} [ p ] \thinspace A \rbrace$
 
-~~~lean
-theorem mem_of_log_mem {S : Subalgebra ℚ_[p] A} (hS : IsClosed (S : Set A)) (h : log p a ∈ S) : a ∈ S := by
-~~~
+- $( \mathsf{hS} : \mathsf{IsClosed} \thinspace ( S : \mathsf{Set} \thinspace A ) )$
+
+- $( h : \mathsf{log} \thinspace p \thinspace a \in S )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+a \in S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_of_log_mem
+    {S : Subalgebra ℚ_[p] A}
+    (hS : IsClosed (S : Set A))
+    (h : log p a ∈ S) :
+    a ∈ S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PadicLogarithm"]
+    m1["LipschitzModuloKernel"]
+    m2["PeriodsOfCharacters"]
+    m3["CartanClosedSubgroup"]
+    m4["HodgeTateWeightZero<br/>Subrepresentations"]
+    m0 --> m1
+    m0 --> m2
+    m1 --> m3
+    m2 --> m4
+```
+
+[CartanClosedSubgroup.PadicLogarithm](PadicLogarithm.lean) · [CartanClosedSubgroup.LipschitzModuloKernel](LipschitzModuloKernel.lean) · [Torelli.PeriodsOfCharacters](../Torelli/PeriodsOfCharacters.lean) · [LocalBigMonodromy.CartanClosedSubgroup](../CartanClosedSubgroup.lean) · [Torelli.HodgeTateWeightZeroSubrepresentations](../Torelli/HodgeTateWeightZeroSubrepresentations.lean)
 
 ## Files here
 
@@ -45,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | CartanClosedSubgroup.lean | 1 | [CartanClosedSubgroup/LipschitzModuloKernel](LipschitzModuloKernel.lean) → [LocalBigMonodromy/CartanClosedSubgroup](../CartanClosedSubgroup.lean) |
 | Torelli | 1 | [CartanClosedSubgroup/PadicLogarithm](PadicLogarithm.lean) → [Torelli/PeriodsOfCharacters](../Torelli/PeriodsOfCharacters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

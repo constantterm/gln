@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [LocalisedRelation/Main](Main.lean) → [Splitting/TransferStatements](../TransferStatements.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L54) at line 54
+## Statement of `orderAtLeast_one_iff`
 
-~~~lean
-theorem localisedRelation_of_pointWeights (p : ℕ) [Fact p.Prime] : Pt_Cut p → R1_Cut p := by
-~~~
+In this directory, [LocalisedRelation.OrderFiltration](OrderFiltration.lean#L85) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TrivialCharacterWeights.lean](TrivialCharacterWeights.lean#L38) at line 38
+- $\lbrace f : \mathsf{MvPowerSeries} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace K \rbrace$
 
-~~~lean
-theorem mem_weightJetSpan_sup_complexSpan_sup_order_one (hPt : Pt_Cut p) (hG : A.Gal act U N T s) (v : Fin A.R → padicComplexPowerSeries p A.h) :
-~~~
+The conclusion is
+
+$$
+\mathsf{OrderAtLeast}_{2} \thinspace 1 \thinspace f \leftrightarrow \mathsf{constantCoeff} \thinspace f = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem orderAtLeast_one_iff
+    {f : MvPowerSeries (Fin n) K} :
+    OrderAtLeast₂ 1 f ↔ constantCoeff f = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OrderFiltration"]
+    m1["FixedVector"]
+    m2["Descent"]
+    m3["StableJets"]
+    m4["TrivialCharacterWeights"]
+    m0 --> m1
+    m0 --> m2
+    m2 --> m3
+    m1 --> m4
+```
+
+[LocalisedRelation.OrderFiltration](OrderFiltration.lean) · [LocalisedRelation.FixedVector](FixedVector.lean) · [LocalisedRelation.Descent](Descent.lean) · [LocalisedRelation.StableJets](StableJets.lean) · [LocalisedRelation.TrivialCharacterWeights](TrivialCharacterWeights.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TransferStatements.lean | 1 | [LocalisedRelation/Main](Main.lean) → [Splitting/TransferStatements](../TransferStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

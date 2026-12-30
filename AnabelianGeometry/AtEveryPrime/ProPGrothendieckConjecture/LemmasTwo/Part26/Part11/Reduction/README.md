@@ -16,11 +16,54 @@ One exit from this directory is [Part01](Part01.lean), imported by [Part11/Lemma
 
 [Reduction/Part01](Part01.lean) → [Lemmas/Part30](../Lemmas/Part30.lean) → … 2 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L13) at line 13
+## Statement of `dx_x_sub_const`
 
-~~~lean
-def CurveUnramifiedAlmostEverywhereAtEveryPrime : Prop := ∀ (q : ℕ) [Fact q.Prime] (K κ F : Type) [Field K] [NumberField K] [Field κ] [Algebra K κ] [IsAlgClosure K κ] [Field F] [Algebra κ F] [IsAlgClose…
-~~~
+In a related module on the import path, [SmoothFibreTowers.CanonicalFormsSeparatePoints](../../../../../../ProPGrothendieckConjecture/SurfaceGroupActions/SmoothFibreTowers/CanonicalFormsSeparatePoints.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( M : \mathbf{N1} \thinspace k )$
+
+- $( c : k )$
+
+Here $\mathbf{N1}$ denotes `CoordinatisedFunctionField`.
+
+The conclusion is
+
+$$
+\mathsf{dx} \thinspace k \thinspace M . F \thinspace ( M . x - M . \kappa \thinspace c ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dx_x_sub_const
+    (M : CoordinatisedFunctionField k)
+    (c : k) :
+    dx k M.F (M.x - M.κ c) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CanonicalForms<br/>SeparatePoints"]
+    m1["AtEveryPrime.ProPGrothendieckConjecture.<br/>LemmasTwo.Part26.Part11.Reduction.Part01"]
+    m2["AnabelianGeometry.ProPGrothendieckConjecture.<br/>LemmasTwo.Part26.Part11.Reduction.Part01"]
+    m3["Part30"]
+    m4["Part11"]
+    m5["Clifford"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m5 --> m0
+```
+
+[SmoothFibreTowers.CanonicalFormsSeparatePoints](../../../../../../ProPGrothendieckConjecture/SurfaceGroupActions/SmoothFibreTowers/CanonicalFormsSeparatePoints.lean) · [Reduction.Part01](Part01.lean) · [Reduction.Part01](../../../../../../ProPGrothendieckConjecture/LemmasTwo/Part26/Part11/Reduction/Part01.lean) · [Lemmas.Part30](../Lemmas/Part30.lean) · [LemmasPart03.Part11](../../../../Monodromy/LemmasPart03/Part11.lean) · [FunctionFields.Clifford](../../../../../../AbsoluteGrothendieckConjecture/FunctionFields/Clifford.lean)
 
 ## Files here
 
@@ -46,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Lemmas | 1 | [Reduction/Part01](Part01.lean) → [Lemmas/Part30](../Lemmas/Part30.lean) |
 | Monodromy | 1 | [Reduction/Part01](Part01.lean) → [LemmasPart03/Part11](../../../../Monodromy/LemmasPart03/Part11.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

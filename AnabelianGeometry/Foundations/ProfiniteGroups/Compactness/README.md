@@ -16,11 +16,54 @@ One exit from this directory is [FramesAndMarkings](FramesAndMarkings.lean), imp
 
 [Compactness/FramesAndMarkings](FramesAndMarkings.lean) → [FixedFieldModel/MarkedCurve](../../Curves/FixedFieldModel/MarkedCurve.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FramesAndMarkings.lean](FramesAndMarkings.lean#L12) at line 12
+## Statement of `frame_extSz`
 
-~~~lean
-def LrFg (G : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] (l : ℕ) : Prop :=
-~~~
+In a related module on the import path, [FrattiniSeries.Basic](../FrattiniSeries/Basic.lean#L131) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{IsoL} : ( \mathbb{N} \to \mathbf{N1} \thinspace F ) \to ( \mathbb{N} \to \mathbf{N1} \thinspace F ) \to \mathsf{Prop} )$
+
+- $( U : \mathsf{Ultrafilter} \thinspace \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `MarkedFamilyMember`.
+
+The conclusion is
+
+$$
+\forall o \thinspace x , ( \mathsf{frame} \thinspace F \thinspace \mathsf{IsoL} \thinspace U ) . \mathsf{Ext} \thinspace o \thinspace x \to ( \mathsf{frame} \thinspace F \thinspace \mathsf{IsoL} \thinspace U ) . \mathsf{sz} \thinspace x = ( \mathsf{frame} \thinspace F \thinspace \mathsf{IsoL} \thinspace U ) . \mathsf{sz} \thinspace o + 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem frame_extSz
+    (IsoL : (ℕ → MarkedFamilyMember F) → (ℕ → MarkedFamilyMember F) → Prop)
+    (U : Ultrafilter ℕ) :
+    ∀ o x, (frame F IsoL U).Ext o x → (frame F IsoL U).sz x = (frame F IsoL U).sz o + 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrattiniSeries.Basic"]
+    m1["FramesAndMarkings"]
+    m2["MarkedCurve"]
+    m3["Statements"]
+    m4["DegreeZeroClasses"]
+    m5["GenericTower.Basic"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m4 --> m0
+    m5 --> m0
+```
+
+[FrattiniSeries.Basic](../FrattiniSeries/Basic.lean) · [Compactness.FramesAndMarkings](FramesAndMarkings.lean) · [FixedFieldModel.MarkedCurve](../../Curves/FixedFieldModel/MarkedCurve.lean) · [RigidLayers.Statements](../../FundamentalGroups/RigidLayers/Statements.lean) · [DivisorClasses.DegreeZeroClasses](../../FinitenessOfRationalPoints/DivisorClasses/DegreeZeroClasses.lean) · [GenericTower.Basic](../../FundamentalGroups/GenericTower/Basic.lean)
 
 ## Files here
 
@@ -46,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Curves | 1 | [Compactness/FramesAndMarkings](FramesAndMarkings.lean) → [FixedFieldModel/MarkedCurve](../../Curves/FixedFieldModel/MarkedCurve.lean) |
 | FundamentalGroups | 1 | [Compactness/FramesAndMarkings](FramesAndMarkings.lean) → [RigidLayers/Statements](../../FundamentalGroups/RigidLayers/Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

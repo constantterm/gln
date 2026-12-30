@@ -16,17 +16,45 @@ One exit from this directory is [Shift](Shift.lean), imported by [ArthurParamete
 
 [KatoIdentity/Shift](Shift.lean) → [BaseChange/AdelicLevels](../AdelicLevels.lean) → … 3 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Shift.lean](Shift.lean#L190) at line 190
+## Statement of `exists_turn`
 
-~~~lean
-theorem shift_add (π : G.points K →* H ≃ₗᵢ[ℂ] H) (p : C.IsDominant μ) (q : C.IsDominant ν) : shift G ℓ π (μ + ν) = shift G ℓ π μ * shift G ℓ π ν := by
-~~~
+In this directory, [KatoIdentity.Spherical](Spherical.lean#L187) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Spectrum.lean](Spectrum.lean#L180) at line 180
+- $( e : L . \omega \thinspace \chi = L . \omega \thinspace g )$
 
-~~~lean
-theorem inSpectrum_of_outer (a) (m : (setting G v).ω g ∈ joint (coset ((localRep G v).comp (outer G (global v).τ a)) (G.integral v))) : G.InSpectrum v g := by
-~~~
+The conclusion is
+
+$$
+\exists w : C . \mathsf{Weyl} , \chi = \mathsf{turn} \thinspace g \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_turn
+    (e : L.ω χ = L.ω g) :
+    ∃ w : C.Weyl, χ = turn g w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BernsteinLattice"]
+    m1["Spherical"]
+    m2["Spectrum"]
+    m3["IwahoriHecke"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[KatoIdentity.BernsteinLattice](BernsteinLattice.lean) · [KatoIdentity.Spherical](Spherical.lean) · [KatoIdentity.Spectrum](Spectrum.lean) · [Steinberg.IwahoriHecke](../../Ramified/Steinberg/IwahoriHecke.lean)
 
 ## Files here
 
@@ -71,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AdelicLevels.lean | 1 | [KatoIdentity/Shift](Shift.lean) → [BaseChange/AdelicLevels](../AdelicLevels.lean) |
 | FiniteRankProjection.lean | 1 | [KatoIdentity/Main](Main.lean) → [BaseChange/FiniteRankProjection](../FiniteRankProjection.lean) |
 | Norm | 1 | [KatoIdentity/Shift](Shift.lean) → [Norm/ContractingCoset](../Norm/ContractingCoset.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

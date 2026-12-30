@@ -16,17 +16,49 @@ One exit from this directory is [BasicEstimates](BasicEstimates.lean), imported 
 
 [MeanValueTheory/BasicEstimates](BasicEstimates.lean) → [ExponentialSeries/Monomials](../../LFunctions/ExponentialSeries/Monomials.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BasicEstimates.lean](BasicEstimates.lean#L5) at line 5
+## Statement of `one_mem_polynomialSpace`
 
-~~~lean
-def BasicEstimatesConjunction : Prop := MeanValueSeriesProperties.MeanValueBasicProperties ∧ LabelledConfigurationBounds.ExponentialFiniteSumIdentity ∧ LabelledConfigurationBounds.CutInt ∧ A6.VShift ∧ A…
-~~~
+In a related module on the import path, [CompactGroupPolynomials.CoordinateMonomials](../../HarmonicAnalysis/CompactGroupPolynomials/CoordinateMonomials.lean#L26) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AbstractAxioms.lean](AbstractAxioms.lean#L8) at line 8
+- $( j : \mathbb{N} )$
 
-~~~lean
-structure Places where
-~~~
+The conclusion is
+
+$$
+( 1 : \mathsf{grp} \thinspace n \thinspace \mathsf{sp} \to \mathbb{C} ) \in \mathsf{PS} \thinspace n \thinspace \mathsf{sp} \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma one_mem_polynomialSpace
+    (j : ℕ) :
+    (1 : grp n sp → ℂ) ∈ PS n sp j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Balance"]
+    m1["CoordinateMonomials"]
+    m2["AbstractAxioms"]
+    m3["CutoffOperators"]
+    m4["TensorProjector"]
+    m5["BoundedLengthFunctions"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[MeanValueTheory.Balance](Balance.lean) · [CompactGroupPolynomials.CoordinateMonomials](../../HarmonicAnalysis/CompactGroupPolynomials/CoordinateMonomials.lean) · [MeanValueTheory.AbstractAxioms](AbstractAxioms.lean) · [MeanValueTheory.CutoffOperators](CutoffOperators.lean) · [BoundedLengthProjection.TensorProjector](../../RepresentationTheory/BoundedLengthProjection/TensorProjector.lean) · [BoundedLengthProjection.BoundedLengthFunctions](../../RepresentationTheory/BoundedLengthProjection/BoundedLengthFunctions.lean)
 
 ## Files here
 
@@ -71,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Analysis | 8 | [MeanValueTheory/BasicEstimates](BasicEstimates.lean) → [ContourShifts/CutoffContourIntegral](../../Analysis/ContourShifts/CutoffContourIntegral.lean) |
 | RepresentationTheory | 6 | [MeanValueTheory/BasicEstimates](BasicEstimates.lean) → [BoundedLengthProjection/Main](../../RepresentationTheory/BoundedLengthProjection/Main.lean) |
 | LieTheory | 4 | [MeanValueTheory/BasicEstimates](BasicEstimates.lean) → [CompactSymplecticTorus/Main](../../LieTheory/CompactSymplecticTorus/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,43 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [CoefficientRings/Main](Main.lean) → [AutomorphicFamilies/CuspidalAlongTower](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/CuspidalAlongTower.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `Good.ne`
 
-~~~lean
-theorem coefficientRingProperties_holds : CoefficientRingProperties := by
-~~~
+In this directory, [CoefficientRings.TeichmuellerRepresentatives](TeichmuellerRepresentatives.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteExtensionIntegers.lean](FiniteExtensionIntegers.lean#L100) at line 100
+- $( h : \mathsf{Good} \thinspace R \thinspace \pi )$
 
-~~~lean
-theorem ball_teich {z : ℂ_[B.p]} (hz : ‖z‖ ≤ 1) : ∃ t, IsTeichmuellerElement B.p t ∧ ‖z - t‖ < 1 := by
-~~~
+The conclusion is
+
+$$
+\pi \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Good.ne
+    (h : Good R π) :
+    π ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Teichmueller<br/>Representatives"]
+    m1["FiniteExtensionIntegers"]
+    m2["SmallValueIdeal"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[CoefficientRings.TeichmuellerRepresentatives](TeichmuellerRepresentatives.lean) · [CoefficientRings.FiniteExtensionIntegers](FiniteExtensionIntegers.lean) · [FamilyThroughPoint.SmallValueIdeal](../../Families/FamilyThroughPoint/SmallValueIdeal.lean)
 
 ## Files here
 
@@ -60,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [CoefficientRings/Main](Main.lean) → [HidaFamilies/HypothesisFreePart](../../Assembly/HidaFamilies/HypothesisFreePart.lean) |
 | GaloisRepresentations | 1 | [CoefficientRings/Main](Main.lean) → [JetLattices/ResidueScaling](../../GaloisRepresentations/JetLattices/ResidueScaling.lean) |
 | Parts | 1 | [CoefficientRings/FiniteExtensionIntegers](FiniteExtensionIntegers.lean) → [Parts/Part11](../../Parts/Part11.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

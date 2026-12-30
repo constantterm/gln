@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [CuspidalExtensio
 
 [MovingCusp/Main](Main.lean) → [Assembly/MovingCuspExistence](../Assembly/MovingCuspExistence.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L81) at line 81
+## Statement of `valuation_apply_eq_of_stabilizes`
 
-~~~lean
-theorem movingCusp_MB_of_FC_DS_KI_everyTypeOccurs_CU : FixedCuspFilling → CuspDescentAlongSurjection → KernelActsThroughProPGroup → EveryTypeOccurs → HyperbolicSurfaceCuspLemma → ExistsExtensionWithMovi…
-~~~
+In this directory, [MovingCusp.TameInertia](TameInertia.lean#L7) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L9) at line 9
+- $( h : \forall z , x \thinspace z \in V \leftrightarrow z \in V )$
 
-~~~lean
-theorem movingCusp_DS_of_CU : HyperbolicSurfaceCuspLemma → CuspDescentAlongSurjection := by
-~~~
+- $( r : \Omega )$
+
+The conclusion is
+
+$$
+V . \mathsf{valuation} \thinspace ( x \thinspace r ) = V . \mathsf{valuation} \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_apply_eq_of_stabilizes
+    (h : ∀ z, x z ∈ V ↔ z ∈ V)
+    (r : Ω) :
+    V.valuation (x r) = V.valuation r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MarkedLineExtension"]
+    m1["TameInertia"]
+    m2["SurjectivityAndKernel"]
+    m3["Main"]
+    m4["CyclotomicActionOnCusps"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[MarkedLine.MarkedLineExtension](../../MarkedLine/MarkedLineExtension.lean) · [MovingCusp.TameInertia](TameInertia.lean) · [Extensions.SurjectivityAndKernel](../Extensions/SurjectivityAndKernel.lean) · [MovingCusp.Main](Main.lean) · [PuncturedLine.CyclotomicActionOnCusps](../PuncturedLine/CyclotomicActionOnCusps.lean)
 
 ## Files here
 
@@ -62,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 4 | [MovingCusp/Main](Main.lean) → [Assembly/MovingCuspExistence](../Assembly/MovingCuspExistence.lean) |
 | Extensions | 2 | [MovingCusp/ChangeOfMarking](ChangeOfMarking.lean) → [Extensions/SurjectivityAndKernel](../Extensions/SurjectivityAndKernel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [SteinbergForms/C
 
 [Vectors/Main](Main.lean) → [Crossing/FarClassesAtPrime](../FarClassesAtPrime.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L124) at line 124
+## Statement of `fix_line`
 
-~~~lean
-theorem Middle.exists_vectors (M : W.Middle Y) (h : W.Holds S) (off : S ⊆ Y.sitesᶜ) (f : IsForm a φ)
-~~~
+In this directory, [Vectors.PairingLimit](PairingLimit.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ZeroBundle.lean](ZeroBundle.lean#L37) at line 37
+- $( c )$
 
-~~~lean
-theorem Crossing.coords_zero [Datum] {O : SteinbergRankThree.Origin} [Sheaves O.L] [Places O.L] {C : TrueCover O} [C.Large] {E : Lin} [Tensor E] [Complete E] [IsRich E] {𝔰 : Scope C E}
-~~~
+The conclusion is
+
+$$
+\forall s \in p . W \thinspace c , \mathsf{cond} \thinspace c \thinspace 1 \thinspace p . \pi \thinspace s = s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fix_line
+    (c) :
+    ∀ s ∈ p.W c, cond c 1 p.π s = s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["PairingLimit"]
+    m2["ExternalProduct"]
+    m3["TwoEdgeBounds"]
+    m4["NullSetChange"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Vectors.Defs](Defs.lean) · [Vectors.PairingLimit](PairingLimit.lean) · [Vectors.ExternalProduct](ExternalProduct.lean) · [Vectors.TwoEdgeBounds](TwoEdgeBounds.lean) · [Vectors.NullSetChange](NullSetChange.lean)
 
 ## Files here
 
@@ -78,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FarClassesAtPrime.lean | 2 | [Vectors/Main](Main.lean) → [Crossing/FarClassesAtPrime](../FarClassesAtPrime.lean) |
 | Averaging | 1 | [Vectors/ZeroBundle](ZeroBundle.lean) → [Averaging/Main](../Averaging/Main.lean) |
 | Canonical | 1 | [Vectors/RationalModels](RationalModels.lean) → [RationalModel/Paths](../../Canonical/RationalModel/Paths.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

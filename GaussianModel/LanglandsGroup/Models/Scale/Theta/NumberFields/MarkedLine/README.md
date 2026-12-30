@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Models/Scale/Cod
 
 [MarkedLine/Main](Main.lean) → [Scale/CodesOfRescaling](../../../CodesOfRescaling.lean) → … 5 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L74) at line 74
+## Statement of `le_val`
 
-~~~lean
-theorem exists_fieldCode {C} (charges : Marks.HasCharges L C) (hc : ∀ n, ∃ k : ℕ, c n = (n + 1)! * k) {g : K ≃ₐ[ℚ] K} (ne : g ≠ 1) :
-~~~
+In this directory, [MarkedLine.Count](Count.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Stack.lean](Stack.lean#L68) at line 68
+- $( l : D \le \alpha \cdot m )$
 
-~~~lean
-theorem exists_bundle_near_pile (r : 0 ∈ X.unmarkedPoints₃) : ∃ C C' : ℝ, ∀ q > 0, ∀ w > 0, ∃ Y, Bdl Y ∧ dist Y (valueStack₂ X q w) ≤ C / q ∧ ht Y ≤ C' * (q * w) := by
-~~~
+The conclusion is
+
+$$
+X . \mathsf{step} \thinspace m \thinspace 0 \thinspace D \le \mathsf{val} \thinspace X \thinspace m \thinspace \alpha
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_val
+    (l : D ≤ α * m) :
+    X.step m 0 D ≤ val X m α
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Congruence"]
+    m1["Count"]
+    m2["SectionCount"]
+    m3["FaithfulCode"]
+    m4["Stack"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[MarkedLine.Congruence](Congruence.lean) · [MarkedLine.Count](Count.lean) · [MarkedLine.SectionCount](../../../../../../Foundations/Motives/NumberFields/MarkedLine/SectionCount.lean) · [Theta.FaithfulCode](../../FaithfulCode.lean) · [MarkedLine.Stack](Stack.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | CodesOfRescaling.lean | 1 | [MarkedLine/Main](Main.lean) → [Scale/CodesOfRescaling](../../../CodesOfRescaling.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

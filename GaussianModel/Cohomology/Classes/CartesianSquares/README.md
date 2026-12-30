@@ -16,17 +16,47 @@ One exit from this directory is [PullbackPushforward](PullbackPushforward.lean),
 
 [CartesianSquares/PullbackPushforward](PullbackPushforward.lean) → [Variety/SubschemeClass](../../Variety/SubschemeClass.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PullbackPushforward.lean](PullbackPushforward.lean#L95) at line 95
+## Statement of `Mod.disjoint_univ_supp`
 
-~~~lean
-theorem push_pull_regularSeq {l : List X.Form} (c : f.Cuts (.ofList (l.map Form.val))) (r : X.RegularSeq X.A (l.map Form.val)) (x : ClassSpace X R) :
-~~~
+In this directory, [CartesianSquares.DimensionShifting](DimensionShifting.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L15) at line 15
+- $( V : X . \mathsf{Mod} )$
 
-~~~lean
-structure Cartesian (f : Map Y X) (g : Map X' X) (f' : Map Y' X') (g' : Map Y' Y) : Prop where
-~~~
+The conclusion is
+
+$$
+\mathsf{Disjoint} . \mathsf{univ} \thinspace ( X . \mathsf{supp} \thinspace V ) \leftrightarrow X . \mathsf{Null} \thinspace V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Mod.disjoint_univ_supp
+    (V : X.Mod) :
+    Disjoint .univ (X.supp V) ↔ X.Null V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FlatMaps"]
+    m1["DimensionShifting"]
+    m2["RegularAlong"]
+    m3["Acyclic"]
+    m4["TorIndependence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Dimension.FlatMaps](../../../Ramanujan/Variety/Dimension/FlatMaps.lean) · [CartesianSquares.DimensionShifting](DimensionShifting.lean) · [Smooth.RegularAlong](../../../Ramanujan/Variety/Smooth/RegularAlong.lean) · [Tor.Acyclic](../../../Ramanujan/Cycles/Tor/Acyclic.lean) · [CartesianSquares.TorIndependence](TorIndependence.lean)
 
 ## Files here
 
@@ -69,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Spreading | 2 | [CartesianSquares/Defs](Defs.lean) → [Spreading/Equations](../../Spreading/Equations.lean) |
 | Variety | 2 | [CartesianSquares/PullbackPushforward](PullbackPushforward.lean) → [Variety/SubschemeClass](../../Variety/SubschemeClass.lean) |
 | Divisor.lean | 1 | [CartesianSquares/RegularSequence](RegularSequence.lean) → [Classes/Divisor](../Divisor.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [CauchySchwarz](CauchySchwarz.lean), imported by
 
 [LargeSieve/CauchySchwarz](CauchySchwarz.lean) → [AutomorphicFamilies/LargeSieveInequality](../LargeSieveInequality.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CauchySchwarz.lean](CauchySchwarz.lean#L39) at line 39
+## Statement of `mem_adelicUnipotent_iff₂`
 
-~~~lean
-theorem sieve (fd : IsFundamentalDomain Γ D μ) (ν : Measure U) [IsFiniteMeasure ν] {j : U → G} (mj : Measurable j) {χ : U → ℂ} (mχ : Measurable χ)
-~~~
+In this directory, [LargeSieve.Shintani](Shintani.lean#L15) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Norm.lean](Norm.lean#L8) at line 8
+- $\lbrace u : \mathbf{N1} . G \thinspace k \thinspace r \rbrace$
 
-~~~lean
-theorem norm_le (Z : Fix k r) {Sg : Finset (RamanujanSelberg.Pl k)} {h : RamanujanSelberg.G k r → ℂ} (hh : IsTest Sg h) : ∃ C : ℝ, 0 ≤ C ∧
-~~~
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`, $\mathbf{N2}$ denotes `AdelicUpperUnipotent`, $\mathbf{N3}$ denotes `SymplecticTransfer`.
+
+The conclusion is
+
+$$
+u \in \mathbf{N2} \thinspace k \thinspace r \leftrightarrow \mathbf{N3} . \mathsf{UniT} \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mem_adelicUnipotent_iff₂
+    {u : RamanujanSelberg.G k r} :
+    u ∈ AdelicUpperUnipotent k r ↔ SymplecticTransfer.UniT u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Shintani"]
+    m2["ShintaniLocal"]
+    m3["ApproximateIdentities"]
+    m4["LargeSieveInequality"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LargeSieve.Defs](Defs.lean) · [LargeSieve.Shintani](Shintani.lean) · [LargeSieve.ShintaniLocal](ShintaniLocal.lean) · [SpectralTheory.ApproximateIdentities](../../RankinSelberg/SpectralTheory/ApproximateIdentities.lean) · [AutomorphicFamilies.LargeSieveInequality](../LargeSieveInequality.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LargeSieveInequality.lean | 5 | [LargeSieve/CauchySchwarz](CauchySchwarz.lean) → [AutomorphicFamilies/LargeSieveInequality](../LargeSieveInequality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

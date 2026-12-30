@@ -16,17 +16,45 @@ One exit from this directory is [Ramification](Ramification.lean), imported by [
 
 [FreyCurve/Ramification](Ramification.lean) → [DecompositionInertia/InertiaFromPrimeIdeal](../../Theorems/Valuations/DecompositionInertia/InertiaFromPrimeIdeal.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Ramification.lean](Ramification.lean#L16) at line 16
+## Statement of `mul_abc_ne_zero`
 
-~~~lean
-def LiesOverPrime (A : ValuationSubring L) (q : ℕ) : Prop :=
-~~~
+In this directory, [FreyCurve.FreyData](FreyData.lean#L70) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TorsionGaloisIrreducibility.lean](TorsionGaloisIrreducibility.lean#L37) at line 37
+- $( P : \mathsf{FreyPackage} )$
 
-~~~lean
-lemma smul_mem_torsionBy {n : ℕ} (σ : K ≃ₐ[S] K) {P : (W'⁄K).Point}
-~~~
+The conclusion is
+
+$$
+P . a \cdot P . b \cdot P . c \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mul_abc_ne_zero
+    (P : FreyPackage) :
+    P.a * P.b * P.c ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FreyData"]
+    m1["Ramification"]
+    m2["GaloisRepresentation"]
+    m3["WeierstrassGalois<br/>UnramifiedOfGoodReduction"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[FreyCurve.FreyData](FreyData.lean) · [FreyCurve.Ramification](Ramification.lean) · [FreyCurve.GaloisRepresentation](GaloisRepresentation.lean) · [Reduction.WeierstrassGaloisUnramifiedOfGoodReduction](../../Theorems/EllipticCurves/Reduction/WeierstrassGaloisUnramifiedOfGoodReduction.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EllipticCurve | 4 | [FreyCurve/Ramification](Ramification.lean) → [EllipticCurve/FrobeniusTrace](../EllipticCurve/FrobeniusTrace.lean) |
 | WeierstrassCurve | 2 | [FreyCurve/GaloisRepresentation](GaloisRepresentation.lean) → [WeierstrassCurve/ReductionMap](../WeierstrassCurve/ReductionMap.lean) |
 | GaloisRepresentation | 1 | [FreyCurve/Modularity](Modularity.lean) → [GaloisRepresentation/Residual](../GaloisRepresentation/Residual.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

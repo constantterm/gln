@@ -16,17 +16,55 @@ One exit from this directory is [Step](Step.lean), imported by [LFunctions/MeanV
 
 [Matchings/Step](Step.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Step.lean](Step.lean#L90) at line 90
+## Statement of `couple_of_right`
 
-~~~lean
-theorem kAsm_holds : LineShiftStepAssembly := by
-~~~
+In this directory, [Matchings.DoubleCounting](DoubleCounting.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StripContinuity.lean](StripContinuity.lean#L96) at line 96
+- $\lbrace \kappa : \mathsf{Kind} \thinspace B \rbrace$
 
-~~~lean
-theorem kCont_holds : SymmetricJointContinuity := by
-~~~
+- $( h : \mathbf{N1} \thinspace W \thinspace c \thinspace i \thinspace M \thinspace \kappa )$
+
+- $( \mathsf{hr} : \kappa . \mathsf{isRight} = \mathsf{true} )$
+
+Here $\mathbf{N1}$ denotes `IsAdmissibleKind`.
+
+The conclusion is
+
+$$
+\mathsf{part} \thinspace \kappa \in M \land \exists z , \mathsf{Couple} \thinspace W \thinspace c \thinspace i \thinspace ( \mathsf{lead} \thinspace \kappa ) \thinspace ( \mathsf{part} \thinspace \kappa ) \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem couple_of_right
+    {κ : Kind B}
+    (h : IsAdmissibleKind W c i M κ)
+    (hr : κ.isRight = true) :
+    part κ ∈ M ∧ ∃ z, Couple W c i (lead κ) (part κ) z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BasicEstimates"]
+    m1["DoubleCounting"]
+    m2["FactorialCount"]
+    m3["ReductionToHighRank"]
+    m4["Monomials"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[MeanValueTheory.BasicEstimates](../../Statements/MeanValueTheory/BasicEstimates.lean) · [Matchings.DoubleCounting](DoubleCounting.lean) · [Matchings.FactorialCount](FactorialCount.lean) · [MeanValueAssembly.ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) · [ExponentialSeries.Monomials](../ExponentialSeries/Monomials.lean)
 
 ## Files here
 
@@ -70,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HorizontalSegments | 2 | [Matchings/Integrability](Integrability.lean) → [HorizontalSegments/Measurability](../HorizontalSegments/Measurability.lean) |
 | ConfigurationMeasure | 1 | [Matchings/ChangeOfVariables](ChangeOfVariables.lean) → [ConfigurationMeasure/PermutationInvariance](../ConfigurationMeasure/PermutationInvariance.lean) |
 | LineShift | 1 | [Matchings/StepStatement](StepStatement.lean) → [LineShift/PairDenominators](../LineShift/PairDenominators.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [AffineAction/Uni
 
 [WordNorms/Main](Main.lean) → [UniversalNorms/Nondegeneracy](../Nondegeneracy.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L24) at line 24
+## Statement of `logWordSpan_antitone`
 
-~~~lean
-theorem logWords_universalNorm_of_placeModelReduction (t1 : U.T1) : L1' := by
-~~~
+In this directory, [WordNorms.LogarithmApproximation](LogarithmApproximation.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Cocycle.lean](Cocycle.lean#L75) at line 75
+- $\lbrace n \thinspace n^{\prime} : \mathbb{N} \rbrace$
 
-~~~lean
-theorem universalNorm_pairing_of_cocycle {I : Subgroup Y.Q → Y.Q → Y.Q → ℤ_[p]} (hI : U.IsIntersectionPairingFamily I) {O H : Subgroup Y.Q} {V : ℕ → Subgroup Y.Q} (cr : IsOpenCharacteristicSubgroup O) (…
-~~~
+- $( h : n \le n^{\prime} )$
+
+The conclusion is
+
+$$
+\mathsf{logWordSpan} \thinspace D \thinspace V \thinspace n^{\prime} \le \mathsf{logWordSpan} \thinspace D \thinspace V \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem logWordSpan_antitone
+    {n n' : ℕ}
+    (h : n ≤ n') :
+    logWordSpan D V n' ≤ logWordSpan D V n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TransferStatements"]
+    m1["LogarithmApproximation"]
+    m2["Part09"]
+    m3["OrthogonalWeightZero"]
+    m4["Cocycle"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AffineAction.TransferStatements](../../TransferStatements.lean) · [WordNorms.LogarithmApproximation](LogarithmApproximation.lean) · [Steps.Part09](../../../LogarithmWeights/Steps/Part09.lean) · [Roots.OrthogonalWeightZero](../../../WeightsOfLogarithms/Roots/OrthogonalWeightZero.lean) · [WordNorms.Cocycle](Cocycle.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Nondegeneracy.lean | 1 | [WordNorms/Main](Main.lean) → [UniversalNorms/Nondegeneracy](../Nondegeneracy.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

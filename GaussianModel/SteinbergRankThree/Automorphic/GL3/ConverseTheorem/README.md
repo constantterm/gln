@@ -16,17 +16,52 @@ One exit from this directory is [Statement/Main](Statement/Main.lean), imported 
 
 [Statement/Main](Statement/Main.lean) → [FormsAsCovers/Statement](../../../../FormsAsCovers/Statement.lean) → [Results/Definitions](../../../../../Results/Definitions.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Statement/Main.lean](Statement/Main.lean#L6) at line 6
+## Statement of `mem_upTo`
 
-~~~lean
-def Forms.SatisfiesClassicalTheorems {k : Type} [Field k] [NumberField k] (F : Forms k) : Prop :=
-~~~
+In this directory, [ConverseTheorem.PrimePowers](PrimePowers.lean#L68) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement/ConverseTheorem.lean](Statement/ConverseTheorem.lean#L10) at line 10
+- $\lbrace x : \mathbb{R} \rbrace$
 
-~~~lean
-def twists (N : ℕ) (bad : Finset ℕ) : Set F.Form :=
-~~~
+- $\lbrace n : \mathsf{Power} \thinspace k \rbrace$
+
+The conclusion is
+
+$$
+n \in \mathsf{upTo} \thinspace k \thinspace x \leftrightarrow \mathsf{deg} \thinspace n \le x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_upTo
+    {x : ℝ}
+    {n : Power k} :
+    n ∈ upTo k x ↔ deg n ≤ x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Places"]
+    m1["PrimePowers"]
+    m2["Defs"]
+    m3["Basic"]
+    m4["RightTranslations"]
+    m5["Global"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[NumberField.Places](Weights/NumberField/Places.lean) · [ConverseTheorem.PrimePowers](PrimePowers.lean) · [ConverseTheorem.Defs](Defs.lean) · [ConverseTheorem.Basic](Basic.lean) · [Hecke.RightTranslations](Family/Hecke/RightTranslations.lean) · [Iwasawa.Global](Family/Haar/Iwasawa/Global.lean)
 
 ## Subdirectories
 
@@ -82,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Motives | 4 | [Weights/Statement](Weights/Statement.lean) → [Weights/Statement](../../../../../Motives/Weights/Statement.lean) |
 | AutomorphicForms | 3 | [ZeroRepulsion/ZeroDetectingPairing](ZeroRepulsion/ZeroDetectingPairing.lean) → [GaussianField/FejerKernel](../../../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/GaussianField/FejerKernel.lean) |
 | CaseAnalysis | 1 | [OverRationals/RankinSelbergPoles](OverRationals/RankinSelbergPoles.lean) → [CaseAnalysis/DirichletDensity](../CaseAnalysis/DirichletDensity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

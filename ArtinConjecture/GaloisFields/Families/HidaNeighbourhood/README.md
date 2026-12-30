@@ -16,17 +16,53 @@ One exit from this directory is [Existence](Existence.lean), imported by [Linear
 
 [HidaNeighbourhood/Existence](Existence.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L14) at line 14
+## Statement of `xi_reduced`
 
-~~~lean
-theorem ArtinGalois.Fam.NearbyPoints.nearEx_holds : ArtinGalois.Fam.NearbyPoints.NearEx := by
-~~~
+In this directory, [HidaNeighbourhood.Separation](Separation.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L9) at line 9
+- $( \mathsf{bb} : \mathsf{Bse} \thinspace D \thinspace c )$
 
-~~~lean
-theorem ArtinGalois.Fam.NearbyPoints.n_join_holds : ArtinGalois.Fam.NearbyPoints.N_join := by
-~~~
+- $\lbrace H : \mathsf{Type} \rbrace$
+
+- $( C : \mathsf{Cx} \thinspace D \thinspace c \thinspace H )$
+
+The conclusion is
+
+$$
+\mathsf{IsReduced} \thinspace ( \mathsf{bb} . X \thinspace C )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem xi_reduced
+    (bb : Bse D c)
+    {H : Type}
+    (C : Cx D c H) :
+    IsReduced (bb.X C)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["Separation"]
+    m2["AbstractSeparation"]
+    m3["LimitFormula"]
+    m4["SeparationMain"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[HidaNeighbourhood.Statements](Statements.lean) · [HidaNeighbourhood.Separation](Separation.lean) · [HidaNeighbourhood.AbstractSeparation](AbstractSeparation.lean) · [HidaLimit.LimitFormula](../HidaLimit/LimitFormula.lean) · [HidaNeighbourhood.SeparationMain](SeparationMain.lean)
 
 ## Files here
 
@@ -64,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 3 | [HidaNeighbourhood/Existence](Existence.lean) → [HidaFamilies/SecondConclusion](../../Assembly/HidaFamilies/SecondConclusion.lean) |
 | SolubleLayers | 3 | [HidaNeighbourhood/Existence](Existence.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) |
 | Statements | 1 | [HidaNeighbourhood/Statements](Statements.lean) → [FamilyAssembly/SecondHypotheses](../../Statements/FamilyAssembly/SecondHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

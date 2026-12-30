@@ -16,17 +16,45 @@ One exit from this directory is [Nodes](Nodes.lean), imported by [BasePointConst
 
 [Cocycles/Nodes](Nodes.lean) → [Induction/Part03](../BasePointConstruction/Induction/Part03.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Nodes.lean](Nodes.lean#L122) at line 122
+## Statement of `k_le`
 
-~~~lean
-theorem step2 {ι ν : Type} (s : Seeds D) (h : ∀ v : D.K.Prime, v.place ∈ A.set → s.γ (frob v) ≠ 0 ∧ s.γ' (frob v) ≠ 0 ∧ s.γ₁ (frob v) ≠ 0)
-~~~
+In this directory, [Cocycles.Class](Class.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Class.lean](Class.lean#L133) at line 133
+- $( s : \mathsf{Seeds} \thinspace D )$
 
-~~~lean
-theorem exists_class (f : R →+* κ) (hf : ∀ r, f r = 0 ↔ r ∈ 𝔮) (ne : ∃ g ∈ D.Γ, ψ₁ g - ψ₂ g ∉ 𝔮) {P P' : D.K.Prime → Prop}
-~~~
+The conclusion is
+
+$$
+D . k \le \mathsf{kp} \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem k_le
+    (s : Seeds D) :
+    D.k ≤ kp s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Count"]
+    m1["Class"]
+    m2["InitialPoints"]
+    m3["Nodes"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Cocycles.Count](Count.lean) · [Cocycles.Class](Class.lean) · [AnticyclotomicBase.InitialPoints](../AnticyclotomicBase/InitialPoints.lean) · [Cocycles.Nodes](Nodes.lean)
 
 ## Files here
 
@@ -54,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | BasePointConstruction | 3 | [Cocycles/Nodes](Nodes.lean) → [Induction/Part03](../BasePointConstruction/Induction/Part03.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

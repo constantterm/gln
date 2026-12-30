@@ -16,17 +16,45 @@ One exit from this directory is [CharacterTwist](CharacterTwist.lean), imported 
 
 [Duality/CharacterTwist](CharacterTwist.lean) → [MainConjecture/DualDefs](../../MainConjecture/DualDefs.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CharacterTwist.lean](CharacterTwist.lean#L245) at line 245
+## Statement of `mem_co`
 
-~~~lean
-theorem flip_hecke (v) {i} (le : i ≤ N) : (Oper.hecke X S v i : Oper N R X S).flip * Oper.hecke X S v N = Oper.hecke X S v (N - i) := by
-~~~
+In this directory, [Duality.Group](Group.lean#L81) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Boundary.lean](Boundary.lean#L206) at line 206
+- $\lbrace I \thinspace i \rbrace$
 
-~~~lean
-theorem _root_.ArtinAllFields.EF.Sh.Oper.HasBd.flip {𝒵₁ 𝒵₂} (H : T'.HasBd b (flipCen p n' S '' 𝒵₂) (flipCen p n S '' 𝒵₁) len T₂ T₁) (nil : IsNilpotent (p : R)) (eq : HEq T T') :
-~~~
+The conclusion is
+
+$$
+i \in \mathsf{co} \thinspace N \thinspace I \leftrightarrow i \lt N \land N - ( i + 1 ) \notin I
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_co
+    {I i} :
+    i ∈ co N I ↔ i < N ∧ N - (i + 1) ∉ I
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Components"]
+    m1["Group"]
+    m2["Combinatorics"]
+    m3["Chains"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Local.Components](../../../Complexes/OrdinaryChains/Local/Components.lean) · [Duality.Group](Group.lean) · [Positions.Combinatorics](../../../Complexes/OrdinaryChains/Positions/Combinatorics.lean) · [Duality.Chains](Chains.lean)
 
 ## Files here
 
@@ -64,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MainConjecture | 3 | [Duality/CharacterTwist](CharacterTwist.lean) → [MainConjecture/DualDefs](../../MainConjecture/DualDefs.lean) |
 | BlockStep | 2 | [Duality/BlockFaces](BlockFaces.lean) → [BlockStep/DualEnd](../../BlockStep/DualEnd.lean) |
 | Boundary | 2 | [Duality/Boundary](Boundary.lean) → [Boundary/CoefficientsOrder](../Boundary/CoefficientsOrder.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

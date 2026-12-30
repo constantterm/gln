@@ -16,17 +16,49 @@ One exit from this directory is [Cochains](Cochains.lean), imported by [Ordinary
 
 [Affine/Cochains](Cochains.lean) → [Conjugation/KernelClass](../../OrdinaryChains/Conjugation/KernelClass.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Cochains.lean](Cochains.lean#L99) at line 99
+## Statement of `exists_sumVec`
 
-~~~lean
-theorem coh_drift {p : ℕ} [Fact p.Prime] {S : Site V X (Witt p)} {S' : Site V' X (Witt p)} {c} (h : S'.IsCochain c) (cl : Closed S' c) (d : S.dom ⊆ S'.dom)
-~~~
+In this directory, [Affine.DirectSum](DirectSum.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Monic/TorusCycle.lean](Monic/TorusCycle.lean#L79) at line 79
+- $( z : J \to R )$
 
-~~~lean
-theorem tor_cup {c : List G → R} {c' : List G' → R} (z : c [0, 0] = 0) (inv : ∀ g s, c' (s.map (g + ·)) = c' s) (g : G) (t : Fin n → G') :
-~~~
+The conclusion is
+
+$$
+\exists x \thinspace y , \mathsf{sumVec} \thinspace e \thinspace ( x , y ) = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_sumVec
+    (z : J → R) :
+    ∃ x y, sumVec e (x, y) = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cochains"]
+    m1["Affine.DirectSum"]
+    m2["Basic"]
+    m3["AuxiliaryLines"]
+    m4["KroneckerLocalityDefs"]
+    m5["Linear.DirectSum"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Affine.Cochains](Cochains.lean) · [Affine.DirectSum](DirectSum.lean) · [KroneckerClass.Basic](../Basic.lean) · [Affine.AuxiliaryLines](AuxiliaryLines.lean) · [Boundary.KroneckerLocalityDefs](../../Boundary/KroneckerLocalityDefs.lean) · [Linear.DirectSum](../Linear/DirectSum.lean)
 
 ## Subdirectories
 
@@ -74,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Affine.lean | 2 | [Affine/Existence](Existence.lean) → [KroneckerClass/Affine](../Affine.lean) |
 | ZetaOperator | 2 | [Affine/DirectSum](DirectSum.lean) → [RationalPoints/Main](../../ZetaOperator/DualThetaLift/RationalPoints/Main.lean) |
 | KatzMeasure | 1 | [Monic/TorusCycle](Monic/TorusCycle.lean) → [KatzMeasure/UnitCube](../KatzMeasure/UnitCube.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

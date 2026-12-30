@@ -16,17 +16,58 @@ One exit from this directory is [LevelChangedAtSplitPlaces](LevelChangedAtSplitP
 
 [InducedModules/LevelChangedAtSplitPlaces](LevelChangedAtSplitPlaces.lean) → [Reciprocity/WeightStatements](../../Assembly/Reciprocity/WeightStatements.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LevelChangedAtSplitPlaces.lean](LevelChangedAtSplitPlaces.lean#L800) at line 800
+## Statement of `e_K`
 
-~~~lean
-theorem induced_cohomology_unitary_level {τ : Type} {ix : ∀ n, 𝒬.I n → Pl L × ℕ} (Q : HeckeMonoidDatum (UUq L) 𝒢 τ) (jp : UUa L →* 𝒢) (hd : UnitaryGlobalData 𝒬 ix)
-~~~
+In this directory, [InducedModules.LevelChangedAtSplitPlaces](LevelChangedAtSplitPlaces.lean#L167) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnitaryInduction.lean](UnitaryInduction.lean#L52) at line 52
+- $( \mathsf{he} : \mathsf{FnId} \thinspace P \thinspace F \thinspace a \thinspace \iota \thinspace K^{\prime} \thinspace e )$
 
-~~~lean
-theorem unitary_level_induced : Classicality.T.LevelIsInducedModule := indU_of_unitaryLevelSPartGeometry IntegralDuality.packU
-~~~
+- $( v : \mathsf{FX} \thinspace P \thinspace F \thinspace a )$
+
+- $( z \thinspace k : G )$
+
+- $( \mathsf{hk} : k \in K^{\prime} )$
+
+The conclusion is
+
+$$
+e \thinspace v \thinspace ( z \cdot k ) = e \thinspace v \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem e_K
+    (he : FnId P F a ι K' e)
+    (v : FX P F a)
+    (z k : G)
+    (hk : k ∈ K') :
+    e v (z * k) = e v z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Topology"]
+    m1["LevelChanged<br/>AtSplitPlaces"]
+    m2["Statements"]
+    m3["LatticeStatements"]
+    m4["UnitaryInduction"]
+    m5["Compatibility<br/>FromGenerators"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[QuasiSplitUnitaryGroups.Topology](../../../../Functoriality/SmallRank/PadicGroups/QuasiSplitUnitaryGroups/Topology.lean) · [InducedModules.LevelChangedAtSplitPlaces](LevelChangedAtSplitPlaces.lean) · [RayClassCharacters.Statements](../../ClassFieldTheory/RayClassCharacters/Statements.lean) · [CharacteristicZeroLift.LatticeStatements](../../AutomorphicForms/CharacteristicZeroLift/LatticeStatements.lean) · [InducedModules.UnitaryInduction](UnitaryInduction.lean) · [InducedModules.CompatibilityFromGenerators](CompatibilityFromGenerators.lean)
 
 ## Files here
 
@@ -64,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 4 | [InducedModules/GeneralLinearInduction](GeneralLinearInduction.lean) → [Reciprocity/WeightStatements](../../Assembly/Reciprocity/WeightStatements.lean) |
 | PatchedCohomology | 3 | [InducedModules/CompatibilityFromGenerators](CompatibilityFromGenerators.lean) → [PatchedCohomology/InvariantRingAction](../PatchedCohomology/InvariantRingAction.lean) |
 | IwahoriBruhat | 1 | [InducedModules/LevelChangedAtSplitPlaces](LevelChangedAtSplitPlaces.lean) → [IwahoriBruhat/LeviWeylGroup](../IwahoriBruhat/LeviWeylGroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [PCurvature/Frobe
 
 [Primes/Main](Main.lean) → [Frobenius/UnitRoots](../UnitRoots.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L31) at line 31
+## Statement of `flat_iff`
 
-~~~lean
-theorem exists_wide [Finite Γ] {T : Γ → Sys (away F M) ι} (h : ∀ σ, ((T σ).map (away F M).subtype).IsG) (hM : 0 < M) (hE : 0 < E)
-~~~
+In a related module on the import path, [Basic.ZeroCurvature](../../Basic/ZeroCurvature.lean#L213) gives the following theorem. Section variables and instances remain in scope.
 
-From [DegreeOneDensity.lean](DegreeOneDensity.lean#L32) at line 32
+The conclusion is
 
-~~~lean
-theorem exists_factorization_le {s : Finset ℕ} {D : ℕ} {x : ℝ} (h : Real.log D < x * ∑ p ∈ s, Real.log p / p) : ∃ p ∈ s, D.factorization p ≤ x / p := by
-~~~
+$$
+S . \mathsf{Flat} \leftrightarrow S . \mathsf{Arithmetic} \land \forall i \thinspace j , \mathsf{AlmostIntegral} \thinspace ( S . \mathsf{fund} \thinspace i \thinspace j )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem flat_iff :
+    S.Flat ↔ S.Arithmetic ∧ ∀ i j, AlmostIntegral (S.fund i j)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ZeroCurvature"]
+    m1["Main"]
+    m2["DegreeOneDensity"]
+    m3["GenericRadius"]
+    m4["Places"]
+    m5["UnitRoots"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m4 --> m1
+    m1 --> m5
+```
+
+[Basic.ZeroCurvature](../../Basic/ZeroCurvature.lean) · [Primes.Main](Main.lean) · [Primes.DegreeOneDensity](DegreeOneDensity.lean) · [Primes.GenericRadius](GenericRadius.lean) · [Primes.Places](Places.lean) · [Frobenius.UnitRoots](../UnitRoots.lean)
 
 ## Files here
 
@@ -57,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | UnitRoots.lean | 1 | [Primes/Main](Main.lean) → [Frobenius/UnitRoots](../UnitRoots.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

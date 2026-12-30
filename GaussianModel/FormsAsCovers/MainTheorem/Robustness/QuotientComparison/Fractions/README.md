@@ -16,17 +16,50 @@ One exit from this directory is [NumeratorDenominator](NumeratorDenominator.lean
 
 [Fractions/NumeratorDenominator](NumeratorDenominator.lean) → [UniformModulus/ClearingPoles](../UniformModulus/ClearingPoles.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [NumeratorDenominator.lean](NumeratorDenominator.lean#L39) at line 39
+## Statement of `lim_one`
 
-~~~lean
-theorem _root_.FormsAsCovers.Summit.Prime.Decide.fractions (splits : B.SplitsAt tripleUltrafilter) {V : ν → Tuple A} {t k s} {a : ν → ι → Op A.L} {b : ν → ι' → Op A.L} (h : Decide A V t a (2 * η) α k s …
-~~~
+In this directory, [Fractions.NumeratorDenominator](NumeratorDenominator.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LeftFraction.lean](LeftFraction.lean#L62) at line 62
+- $( h : B . \mathsf{SplitsAt} \thinspace \mathbf{N1} )$
 
-~~~lean
-theorem obeys_of_left : ∀ᶠ θ in 𝓝[>] 0, ∀ {Y : X.Over} {H} {p a b e : Deg H} {τ β f δ} {N : Y.Mod H} {R : ∀ a, Submodule Y.Cᵐᵒᵖ (N.obj a)}, X.IsBig H → IsAmple (Y.all.rich H) p →
-~~~
+- $( c : B . \mathsf{Cell} \thinspace \mathbf{N1} )$
+
+Here $\mathbf{N1}$ denotes `tripleUltrafilter`.
+
+The conclusion is
+
+$$
+c . \mathsf{lim} \thinspace A \thinspace 1 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lim_one
+    (h : B.SplitsAt tripleUltrafilter)
+    (c : B.Cell tripleUltrafilter) :
+    c.lim A 1 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Relation"]
+    m1["NumeratorDenominator"]
+    m2["ClearingPoles"]
+    m3["ExactEventualTerms"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Pairs.Relation](../../../PiecesTheorem/StrongRank/Pairs/Relation.lean) · [Fractions.NumeratorDenominator](NumeratorDenominator.lean) · [UniformModulus.ClearingPoles](../UniformModulus/ClearingPoles.lean) · [UniformModulus.ExactEventualTerms](../UniformModulus/ExactEventualTerms.lean)
 
 ## Files here
 
@@ -63,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LineProduct | 1 | [Fractions/LimitsOfLeftFractions](LimitsOfLeftFractions.lean) → [LineProduct/ConstantShift](../LineProduct/ConstantShift.lean) |
 | Relations | 1 | [Fractions/LeftFraction](LeftFraction.lean) → [Relations/SmallDegree](../Relations/SmallDegree.lean) |
 | Summands | 1 | [Fractions/TupleGenerators](TupleGenerators.lean) → [Summands/Defs](../Summands/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

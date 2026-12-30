@@ -16,11 +16,52 @@ One exit from this directory is [Defs](Defs.lean), imported by [Algebra/Campbell
 
 [Proof/Defs](Defs.lean) → [CampbellHausdorff/DExp](../DExp.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L18) at line 18
+## Statement of `blocks_eq_empty`
 
-~~~lean
-noncomputable def expProdSubOne (x y : B) : PowerSeries B :=
-~~~
+In a related module on the import path, [CampbellHausdorff.Blocks](../Blocks.lean#L80) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace n \thinspace m : \mathbb{N} \rbrace$
+
+- $( h : m \lt n )$
+
+The conclusion is
+
+$$
+\mathsf{blocks} \thinspace n \thinspace m = \varnothing
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem blocks_eq_empty
+    {n m : ℕ}
+    (h : m < n) :
+    blocks n m = ∅
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Proof.Defs"]
+    m1["Blocks"]
+    m2["CampbellHausdorff.Defs"]
+    m3["DExp"]
+    m4["Algebraic"]
+    m5["Series"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Proof.Defs](Defs.lean) · [CampbellHausdorff.Blocks](../Blocks.lean) · [CampbellHausdorff.Defs](../Defs.lean) · [CampbellHausdorff.DExp](../DExp.lean) · [CampbellHausdorff.Algebraic](../Algebraic.lean) · [CampbellHausdorff.Series](../Series.lean)
 
 ## Files here
 
@@ -46,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Blocks.lean | 1 | [Proof/Defs](Defs.lean) → [CampbellHausdorff/Blocks](../Blocks.lean) |
 | DExp.lean | 1 | [Proof/Defs](Defs.lean) → [CampbellHausdorff/DExp](../DExp.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

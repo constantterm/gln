@@ -16,17 +16,50 @@ One exit from this directory is [Joint](Joint.lean), imported by [LinearMethod/A
 
 [Slices/Joint](Joint.lean) → [Assembly/Tower](../../../SolubleLayers/LinearMethod/Assembly/Tower.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Joint.lean](Joint.lean#L6) at line 6
+## Statement of `same_symm`
 
-~~~lean
-theorem ArtinGalois.SlicedFamiliesZeta.slicedOfBaseAndExtension_holds : ArtinGalois.SlicedFamiliesZeta.SlicedOfBaseAndExtension := by
-~~~
+In this directory, [Slices.ProductFactorization](ProductFactorization.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BaseFieldAssembly.lean](BaseFieldAssembly.lean#L9) at line 9
+- $\lbrace \pi \thinspace \pi^{\prime} : \mathsf{Form} \rbrace$
 
-~~~lean
-theorem assemble {p : ℕ} [Fact p.Prime] {B : Base p} {L : LimitField p} {A : Type} [CommRing A]
-~~~
+- $( h : \mathsf{ArtinGalois} . \mathsf{ZZ} . \mathsf{Same} \thinspace \pi \thinspace \pi^{\prime} )$
+
+The conclusion is
+
+$$
+\mathsf{ArtinGalois} . \mathsf{ZZ} . \mathsf{Same} \thinspace \pi^{\prime} \thinspace \pi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem same_symm
+    {π π' : Form}
+    (h : ArtinGalois.ZZ.Same π π') :
+    ArtinGalois.ZZ.Same π' π
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CriticalForms"]
+    m1["ProductFactorization"]
+    m2["LimitRingAlgebra"]
+    m3["BaseFieldAssembly"]
+    m4["CuspForms"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[ZetaTower.CriticalForms](../../Statements/ZetaTower/CriticalForms.lean) · [Slices.ProductFactorization](ProductFactorization.lean) · [Slices.LimitRingAlgebra](LimitRingAlgebra.lean) · [Slices.BaseFieldAssembly](BaseFieldAssembly.lean) · [Hypotheses.CuspForms](../../../SolubleLayers/LinearMethod/Families/Hypotheses/CuspForms.lean)
 
 ## Files here
 
@@ -61,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | HidaSlices | 3 | [Slices/BaseFieldAssembly](BaseFieldAssembly.lean) → [HidaSlices/SlicePoints](../HidaSlices/SlicePoints.lean) |
 | SolubleLayers | 1 | [Slices/Joint](Joint.lean) → [Assembly/Tower](../../../SolubleLayers/LinearMethod/Assembly/Tower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

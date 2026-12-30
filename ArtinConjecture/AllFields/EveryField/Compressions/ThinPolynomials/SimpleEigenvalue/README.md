@@ -16,17 +16,45 @@ One exit from this directory is [Finiteness](Finiteness.lean), imported by [Comp
 
 [SimpleEigenvalue/Finiteness](Finiteness.lean) → [ThinPolynomials/SimpleEigenvalue](../SimpleEigenvalue.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Finiteness.lean](Finiteness.lean#L67) at line 67
+## Statement of `sub_mem_ann`
 
-~~~lean
-theorem exists_sub {w : T} {G Y m} (rb : IsRibbon w G Y) [IsNoetherianRing (T ⧸ G m)] {x : T →+* R} (c : (maximalIdeal R).comap x = Y) (k : RingHom.ker x = G m) :
-~~~
+In this directory, [SimpleEigenvalue.ComplementaryConstituents](ComplementaryConstituents.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L113) at line 113
+- $\lbrace a \thinspace b : B \rbrace$
 
-~~~lean
-theorem Rest.exists_word (su : ∀ t, ∃ a b, IsUnit (y b) ∧ y b * t = y a) (int : ∀ f : P, ∃ Q : T[X], Q.Monic ∧ aeval (single f 1) (Q.map y) ∈ SimpleEigenvalueOperator.ann (ev v))
-~~~
+The conclusion is
+
+$$
+a - b \in \mathsf{ann} \thinspace v \leftrightarrow \forall x \thinspace y , v \thinspace ( x \cdot a \cdot y ) = v \thinspace ( x \cdot b \cdot y )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sub_mem_ann
+    {a b : B} :
+    a - b ∈ ann v ↔ ∀ x y, v (x * a * y) = v (x * b * y)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RankOneElements"]
+    m1["Complementary<br/>Constituents"]
+    m2["Main"]
+    m3["Finiteness"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ThinPolynomials.RankOneElements](../RankOneElements.lean) · [SimpleEigenvalue.ComplementaryConstituents](ComplementaryConstituents.lean) · [SimpleEigenvalue.Main](Main.lean) · [SimpleEigenvalue.Finiteness](Finiteness.lean)
 
 ## Files here
 
@@ -57,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SimpleEigenvalue.lean | 2 | [SimpleEigenvalue/Finiteness](Finiteness.lean) → [ThinPolynomials/SimpleEigenvalue](../SimpleEigenvalue.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

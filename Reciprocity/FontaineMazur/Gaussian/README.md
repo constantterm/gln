@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [FontaineMazur/Ba
 
 [Gaussian/Main](Main.lean) → [BaseCurve/Main](../BaseCurve/Main.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L106) at line 106
+## Statement of `Under.bounded`
 
-~~~lean
-theorem exists_stairs {G : Ground Λ} {V : Places Λ} (h : G.ReceivesAll V) :
-~~~
+In this directory, [Gaussian.ProfileDigitReading](ProfileDigitReading.lean#L72) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L17) at line 17
+- $( \mathsf{ha} : \mathsf{Under} \thinspace D \thinspace a )$
 
-~~~lean
-structure Under (D : ℝ → ℝ) (a : ℝ → ℝ → ℝ) : Prop where
-~~~
+The conclusion is
+
+$$
+\exists C \ge 0 , \forall j \gt 0 , \forall u , a \thinspace j \thinspace u \le C
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Under.bounded
+    (ha : Under D a) :
+    ∃ C ≥ 0, ∀ j > 0, ∀ u, a j u ≤ C
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["ProfileDigitReading"]
+    m2["StepFunctions"]
+    m3["BoxCarries"]
+    m4["Full"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Gaussian.Defs](Defs.lean) · [Gaussian.ProfileDigitReading](ProfileDigitReading.lean) · [WeilPairing.StepFunctions](../WeilPairing/StepFunctions.lean) · [Gaussian.BoxCarries](BoxCarries.lean) · [Gaussian.Full](Full.lean)
 
 ## Subdirectories
 
@@ -77,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BaseCurve | 1 | [Gaussian/Main](Main.lean) → [BaseCurve/Main](../BaseCurve/Main.lean) |
 | Ground | 1 | [Ground/Laws](Ground/Laws.lean) → [WeightLaw/CentralLimit](../Ground/Product/WeightLaw/CentralLimit.lean) |
 | WittVectors | 1 | [Gaussian/DigitPointCongruences](DigitPointCongruences.lean) → [WittVectors/SchwarzLemma](../WittVectors/SchwarzLemma.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

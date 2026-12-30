@@ -16,17 +16,67 @@ One exit from this directory is [Part01](Part01.lean), imported by [Assembly/Imp
 
 [TowerLevels/Part01](Part01.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L13) at line 13
+## Statement of `isGenus_unique₆`
 
-~~~lean
-theorem universalDomainExists_holds : UniversalDomainExists := by
-~~~
+In a related module on the import path, [Isotriviality.FiniteAutomorphismGroup](../Isotriviality/FiniteAutomorphismGroup.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LevelStatements.lean](LevelStatements.lean#L24) at line 24
+- $\lbrace k \thinspace E : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem se_iff_nhk_and_exists_isLevelFrobeniusMap (𝒯 : T2 K k) (p l : ℕ) (N : Subgroup 𝒯.Pg) :
-~~~
+- $[ \mathsf{Field} \thinspace k ]$
+
+- $[ \mathsf{Field} \thinspace E ]$
+
+- $[ \mathsf{Algebra} \thinspace k \thinspace E ]$
+
+- $\lbrace a \thinspace b : \mathbb{Z} \rbrace$
+
+- $( \mathsf{ha} : \mathsf{IsGenus} \thinspace k \thinspace E \thinspace a )$
+
+- $( \mathsf{hb} : \mathsf{IsGenus} \thinspace k \thinspace E \thinspace b )$
+
+The conclusion is
+
+$$
+a = b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isGenus_unique₆
+    {k E : Type}
+    [Field k]
+    [Field E]
+    [Algebra k E]
+    {a b : ℤ}
+    (ha : IsGenus k E a)
+    (hb : IsGenus k E b) :
+    a = b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LevelStatements"]
+    m1["FiniteAutomorphismGroup"]
+    m2["Models"]
+    m3["Part01"]
+    m4["AscentStatements"]
+    m5["GenusStatements"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m4 --> m1
+    m5 --> m1
+```
+
+[TowerLevels.LevelStatements](LevelStatements.lean) · [Isotriviality.FiniteAutomorphismGroup](../Isotriviality/FiniteAutomorphismGroup.lean) · [CurvesAndJacobians.Models](../../Statements/CurvesAndJacobians/Models.lean) · [TowerLevels.Part01](Part01.lean) · [Isotriviality.AscentStatements](../Isotriviality/AscentStatements.lean) · [Models.GenusStatements](../Models/GenusStatements.lean)
 
 ## Files here
 
@@ -54,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [TowerLevels/Part01](Part01.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) |
 | Isotriviality | 1 | [TowerLevels/LevelStatements](LevelStatements.lean) → [Isotriviality/FiniteAutomorphismGroup](../Isotriviality/FiniteAutomorphismGroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

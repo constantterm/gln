@@ -16,17 +16,49 @@ One exit from this directory is [FramesAndColumns](FramesAndColumns.lean), impor
 
 [InertiaConjugates/FramesAndColumns](FramesAndColumns.lean) → [TranscendenceDegreeCount/LocalMapsAreGlobalAtTwo](../LocalMapsAreGlobalAtTwo.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FramesAndColumns.lean](FramesAndColumns.lean#L177) at line 177
+## Statement of `exists_symplectic`
 
-~~~lean
-theorem conjugatesHaveColumns_of (hl : l ≠ 2) (rotations : HeckeTranslatesByRotationsExist ι l (IsCrystalline ι))
-~~~
+In this directory, [InertiaConjugates.FramesAndColumns](FramesAndColumns.lean#L59) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FittingDecomposition.lean](FittingDecomposition.lean#L8) at line 8
+- $( \mathsf{hB} : \mathsf{Intertwines} \thinspace \Omega \thinspace \Omega^{\prime} \thinspace t \thinspace B )$
 
-~~~lean
-theorem exists_isUnit_mul_eq {n K : Type} [Fintype n] [DecidableEq n] [Field K] (x : Matrix n n K) :
-~~~
+Here $\mathbf{N1}$ denotes `CommutesWithEnd`.
+
+The conclusion is
+
+$$
+\exists h \thinspace x , \mathsf{HasMultiplier} \thinspace h \thinspace 1 \land \mathsf{Intertwines} \thinspace \Omega \thinspace \Omega^{\prime} \thinspace t \thinspace h \land \mathbf{N1} \thinspace \Omega \thinspace x \land B = h \cdot x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_symplectic
+    (hB : Intertwines Ω Ω' t B) :
+    ∃ h x, HasMultiplier h 1 ∧ Intertwines Ω Ω' t h ∧ CommutesWithEnd Ω x ∧ B = h * x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FittingDecomposition"]
+    m1["FramesAndColumns"]
+    m2["Frames"]
+    m3["ChartStatements"]
+    m4["LocalMapsAreGlobalAtTwo"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[InertiaConjugates.FittingDecomposition](FittingDecomposition.lean) · [InertiaConjugates.FramesAndColumns](FramesAndColumns.lean) · [Varieties.Frames](../../../Family/Varieties/Frames.lean) · [PeriodBound.ChartStatements](../../PeriodBound/ChartStatements.lean) · [TranscendenceDegreeCount.LocalMapsAreGlobalAtTwo](../LocalMapsAreGlobalAtTwo.lean)
 
 ## Files here
 
@@ -56,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LocalMapsAreGlobalAtTwo.lean | 1 | [InertiaConjugates/FramesAndColumns](FramesAndColumns.lean) → [TranscendenceDegreeCount/LocalMapsAreGlobalAtTwo](../LocalMapsAreGlobalAtTwo.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

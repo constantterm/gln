@@ -16,17 +16,49 @@ One exit from this directory is [UnitPartRelation](UnitPartRelation.lean), impor
 
 [AlmostInvariantBound/UnitPartRelation](UnitPartRelation.lean) → [AlmostInvariantSmall/FirstCoefficient](../../ConstantClasses/AlmostInvariantSmall/FirstCoefficient.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UnitPartRelation.lean](UnitPartRelation.lean#L306) at line 306
+## Statement of `expSeriesOneVar_eq`
 
-~~~lean
-theorem unitRatioExpCoeff_fix {g0 k0 : MvPowerSeries (Fin 1) L}
-~~~
+In this directory, [AlmostInvariantBound.Main](Main.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FactorialNorms.lean](FactorialNorms.lean#L54) at line 54
+- $( b : \mathsf{Cp} )$
 
-~~~lean
-theorem expSeriesOneVar_big (S : W4Base p Cp G) {b : Cp} (hb : expConvergenceRadius p < ‖b‖) :
-~~~
+Here $\mathbf{N1}$ denotes `expOneVarSeries`, $\mathbf{N2}$ denotes `expSeriesOneVar`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace b = \mathbf{N2} \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem expSeriesOneVar_eq
+    (b : Cp) :
+    expOneVarSeries b = expSeriesOneVar b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FactorialNorms"]
+    m1["Main"]
+    m2["UnitPartRelation"]
+    m3["TateBoundFixedField"]
+    m4["Part02"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AlmostInvariantBound.FactorialNorms](FactorialNorms.lean) · [AlmostInvariantBound.Main](Main.lean) · [AlmostInvariantBound.UnitPartRelation](UnitPartRelation.lean) · [AlmostInvariantBound.TateBoundFixedField](TateBoundFixedField.lean) · [AlmostInvariantSteps.Part02](../AlmostInvariantSteps/Part02.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ConstantClasses | 4 | [AlmostInvariantBound/FactorialNorms](FactorialNorms.lean) → [AlmostInvariantSmall/FactorialNorms](../../ConstantClasses/AlmostInvariantSmall/FactorialNorms.lean) |
 | AlmostInvariantSteps | 1 | [AlmostInvariantBound/Main](Main.lean) → [AlmostInvariantSteps/Part02](../AlmostInvariantSteps/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

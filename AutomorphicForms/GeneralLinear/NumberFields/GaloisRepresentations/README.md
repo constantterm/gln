@@ -16,17 +16,50 @@ One exit from this directory is [LanglandsGroupCovers/EmbeddingsTheorem](Langlan
 
 [LanglandsGroupCovers/EmbeddingsTheorem](LanglandsGroupCovers/EmbeddingsTheorem.lean) → [Covers/EveryPlaceMain](../../../../Results/Clauses/GaloisRepresentations/Covers/EveryPlaceMain.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LanglandsGroupCovers/EmbeddingsTheorem.lean](LanglandsGroupCovers/EmbeddingsTheorem.lean#L15) at line 15
+## Statement of `lacunary_tw`
 
-~~~lean
-theorem oneGroup₂ : AdelicTransferComparison.Transfers → CoverGroupIdentification := fun t =>
-~~~
+In this subtree, [SatoTateComponents.AllRanks](SatoTateComponents/AllRanks.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LanglandsGroupCovers/EmbeddingsStatement.lean](LanglandsGroupCovers/EmbeddingsStatement.lean#L9) at line 9
+- $( a : \mathsf{Sys} \thinspace K )$
 
-~~~lean
-def CoversHaveRealPlace : Prop := ∀ (L : Lin) [World L] [Integers.Large L] (Θ : Integers.Theta L) (Z : Flow) (N : Integers.Cover Θ Z), Equipped L → IsAbsolute N → ∃ ι : RealWeilGroup →ₜ* Z, FiniteCoverT…
-~~~
+- $( t : \mathbb{R} )$
+
+The conclusion is
+
+$$
+\mathsf{Lacunary} \thinspace ( \mathsf{ST} . \mathsf{tw} \thinspace a \thinspace t ) \leftrightarrow \mathsf{Lacunary} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lacunary_tw
+    (a : Sys K)
+    (t : ℝ) :
+    Lacunary (ST.tw a t) ↔ Lacunary a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ComponentAverages"]
+    m1["AllRanks"]
+    m2["FromTransfers"]
+    m3["NumberFields"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SatoTateComponents.ComponentAverages](SatoTateComponents/ComponentAverages.lean) · [SatoTateComponents.AllRanks](SatoTateComponents/AllRanks.lean) · [AllNumberFields.FromTransfers](../Statements/AllNumberFields/FromTransfers.lean) · [SatoTateVarieties.NumberFields](../Motives/SatoTateVarieties/NumberFields.lean) · [SatoTateComponents.Main](SatoTateComponents/Main.lean)
 
 ## Subdirectories
 
@@ -64,5 +97,3 @@ def CoversHaveRealPlace : Prop := ∀ (L : Lin) [World L] [Integers.Large L] (Θ
 | EllipticCurves | 6 | [ArithmeticRepresentations/Main](ArithmeticRepresentations/Main.lean) → [Modularity/Theorem](../EllipticCurves/Modularity/Theorem.lean) |
 | AutomorphicForms | 5 | [Reciprocity/Main](Reciprocity/Main.lean) → [GoodField/ReciprocitySteps](../AutomorphicForms/GoodField/ReciprocitySteps.lean) |
 | Results | 5 | [LanglandsGroupCovers/EmbeddingsTheorem](LanglandsGroupCovers/EmbeddingsTheorem.lean) → [Covers/EveryPlaceMain](../../../../Results/Clauses/GaloisRepresentations/Covers/EveryPlaceMain.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

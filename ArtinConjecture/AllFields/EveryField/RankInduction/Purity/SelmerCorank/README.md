@@ -16,17 +16,48 @@ One exit from this directory is [GenericRank](GenericRank.lean), imported by [Ra
 
 [SelmerCorank/GenericRank](GenericRank.lean) → [Purity/VersalPoints](../VersalPoints.lean) → … 13 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [GenericRank.lean](GenericRank.lean#L71) at line 71
+## Statement of `Up.rank`
 
-~~~lean
-theorem transverse [AddCommGroup V] [Module k V] (C : (σ → k) →ₗ[k] V) (N : Matrix a σ k) {Φ : V → Prop} (h : ∀ c, Φ (C c) ↔ N *ᵥ c = 0) (n : ℕ) :
-~~~
+In this directory, [SelmerCorank.LevelChange](LevelChange.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LevelChange.lean](LevelChange.lean#L49) at line 49
+- $( h : \mathsf{Up} \thinspace B \thinspace S \thinspace T \thinspace \rho )$
 
-~~~lean
-theorem no_inv {v : F.Prime} (h : (ρ (frob v) - 1).det ≠ 0) : localInv ρ.lin v.place = ⊥ ∧ localInv ρ.dual.lin v.place = ⊥ := by
-~~~
+- $( \mathsf{le} : S \le T )$
+
+The conclusion is
+
+$$
+\mathsf{selmerCorank} \thinspace B \thinspace T \thinspace \rho = \mathsf{selmerCorank} \thinspace B \thinspace S \thinspace \rho
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Up.rank
+    (h : Up B S T ρ)
+    (le : S ≤ T) :
+    selmerCorank B T ρ = selmerCorank B S ρ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SelmerMatrix"]
+    m1["LevelChange"]
+    m2["VersalityProof"]
+    m3["VersalPoints"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[GaloisPoints.SelmerMatrix](../../../../GaloisPoints/SelmerMatrix.lean) · [SelmerCorank.LevelChange](LevelChange.lean) · [GaloisPoints.VersalityProof](../../../../GaloisPoints/VersalityProof.lean) · [Purity.VersalPoints](../VersalPoints.lean)
 
 ## Files here
 
@@ -53,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | VersalPoints.lean | 3 | [SelmerCorank/GenericRank](GenericRank.lean) → [Purity/VersalPoints](../VersalPoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

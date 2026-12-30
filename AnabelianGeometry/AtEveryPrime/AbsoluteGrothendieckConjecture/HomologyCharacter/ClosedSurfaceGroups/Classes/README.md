@@ -16,17 +16,49 @@ One exit from this directory is [LocalTheorem](LocalTheorem.lean), imported by [
 
 [Classes/LocalTheorem](LocalTheorem.lean) → [CompleteCurves/LocalTheoremFromWeights](../CompleteCurves/LocalTheoremFromWeights.lean) → … 5 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [LocalTheorem.lean](LocalTheorem.lean#L277) at line 277
+## Statement of `inertiaPartOfInf_le_atEveryPrime`
 
-~~~lean
-theorem completeCurveLocalTheorem₂_Inp_atEveryPrime : Q.AbelRelationHypotheses₂AtEveryPrime p :=
-~~~
+In this directory, [Classes.WeightOneForms](WeightOneForms.lean#L178) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L18) at line 18
+- $( H : \mathsf{Subgroup} \thinspace ( \mathbf{N1} \thinspace p ) )$
 
-~~~lean
-theorem closedModCusps_Ex_atEveryPrime : L0.BasicObjectsExist₂AtEveryPrime p := closedSurfaceClasses_Ex_atEveryPrime p (AbsoluteGrothendieck.DepthThreeToAllJets.oneCuspSectionProperties_holds_atEveryPri…
-~~~
+Here $\mathbf{N1}$ denotes `padicAbsGaloisGroup`, $\mathbf{N2}$ denotes `inertiaPartOfInfAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace A \thinspace H \le X . \mathsf{H0}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inertiaPartOfInf_le_atEveryPrime
+    (H : Subgroup (padicAbsGaloisGroup p)) :
+    inertiaPartOfInfAtEveryPrime A H ≤ X.H0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Homology<br/>Character.ClosedSurfaceGroups.Classes.WeightOneForms"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.Homology<br/>Character.ClosedSurfaceGroups.Classes.WeightOneForms"]
+    m3["OpenSubgroupForms"]
+    m4["AlgebraicPoints"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Classes.Statement](Statement.lean) · [Classes.WeightOneForms](WeightOneForms.lean) · [Classes.WeightOneForms](../../../../../AbsoluteGrothendieckConjecture/HomologyCharacter/ClosedSurfaceGroups/Classes/WeightOneForms.lean) · [SenOperator.OpenSubgroupForms](../../../ClosedGroupsModuloCusps/SenOperator/OpenSubgroupForms.lean) · [Classes.AlgebraicPoints](AlgebraicPoints.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Transports | 2 | [Classes/Statement](Statement.lean) → [Transports/SenOperators](../Transports/SenOperators.lean) |
 | AbelConverse | 1 | [Classes/Statement](Statement.lean) → [AbelConverse/Statement](../AbelConverse/Statement.lean) |
 | NonsplitClasses | 1 | [Classes/Defs](Defs.lean) → [NonsplitClasses/LocalTheorem](../NonsplitClasses/LocalTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,55 @@ One exit from this directory is [FromAbel](FromAbel.lean), imported by [PadicHod
 
 [FrobeniusKernel/FromAbel](FromAbel.lean) → [FrobeniusLifts/Main](../FrobeniusLifts/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FromAbel.lean](FromAbel.lean#L8) at line 8
+## Statement of `valuation_inv_lt_one_of_not_mem₂`
 
-~~~lean
-theorem y1k_of_ab (hW1 : W1) (hN : N1) (hW2 : W2) (hX1 : X1) (hM1 : M1) (hAb : AbelForDiscDivisors) : Y1K :=
-~~~
+In this directory, [FrobeniusKernel.OffBadPlaces](OffBadPlaces.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OffBadPlaces.lean](OffBadPlaces.lean#L75) at line 75
+- $\lbrace V : \mathsf{HPlace} \thinspace k \thinspace F \rbrace$
 
-~~~lean
-theorem disc_point_not_over_bad_holds : DiscPointNotOverBad := by
-~~~
+- $\lbrace y : F \rbrace$
+
+- $( \mathsf{hy} : y \notin V . 1 )$
+
+The conclusion is
+
+$$
+V . 1 . \mathsf{valuation} \thinspace y^{-1} \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_inv_lt_one_of_not_mem₂
+    {V : HPlace k F}
+    {y : F}
+    (hy : y ∉ V.1) :
+    V.1.valuation y⁻¹ < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["OffBadPlaces"]
+    m2["BasicProperties"]
+    m3["PlacesDegreeOne"]
+    m4["FromAbel"]
+    m5["PlaceOverCentre"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FrobeniusKernel.Statement](Statement.lean) · [FrobeniusKernel.OffBadPlaces](OffBadPlaces.lean) · [Curves.BasicProperties](../../CurvesGoodReduction/Curves/BasicProperties.lean) · [Curves.PlacesDegreeOne](../../CurvesGoodReduction/Curves/PlacesDegreeOne.lean) · [FrobeniusKernel.FromAbel](FromAbel.lean) · [DiscPoints.PlaceOverCentre](../../RigidGeometry/DiscPoints/PlaceOverCentre.lean)
 
 ## Files here
 
@@ -65,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | RigidGeometry | 3 | [FrobeniusKernel/OffBadPlaces](OffBadPlaces.lean) → [DiscPoints/PlaceOverCentre](../../RigidGeometry/DiscPoints/PlaceOverCentre.lean) |
 | FrobeniusLifts | 1 | [FrobeniusKernel/FromAbel](FromAbel.lean) → [FrobeniusLifts/Main](../FrobeniusLifts/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

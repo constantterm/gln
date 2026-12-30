@@ -16,17 +16,75 @@ One exit from this directory is [Duality](Duality.lean), imported by [AbsoluteGr
 
 [EigensectionDuality/Duality](Duality.lean) → [SenDataSplitting/Duality](../Duality.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Duality.lean](Duality.lean#L32) at line 32
+## Statement of `ab_cusp_ne_zero_atEveryPrime`
 
-~~~lean
-theorem classDuality_of_classesOfPoint_atEveryPrime (hDA : DualityThetaCompatibilityAtEveryPrime p) (hL : ProPSurfaceGroupDuality.LinkStatement p) (hF : ProPSurfaceGroupDuality.FormStatement) (hB : ProP…
-~~~
+In this directory, [EigensectionDuality.Duality](Duality.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DifferentialEquation.lean](DifferentialEquation.lean#L10) at line 10
+- $\lbrace X : \mathbf{N1} \thinspace p \rbrace$
 
-~~~lean
-theorem eigensectionForm_differential_equation_atEveryPrime (hDA : DualityThetaCompatibilityAtEveryPrime p) (hEx : GenusZeroDataExistAtEveryPrime p) (hO : RestrictionToSigmaRingHom p) (hFun : FunAuxilia…
-~~~
+- $\lbrace M : \mathbf{N2} \thinspace X \rbrace$
+
+- $\lbrace g \thinspace n : \mathbb{N} \rbrace$
+
+- $\lbrace \alpha \thinspace \beta : \mathsf{Fin} \thinspace g \to M . V \rbrace$
+
+- $\lbrace y : \mathsf{Fin} \thinspace n \to M . V \rbrace$
+
+- $( \mathsf{hM} : \mathsf{MarkSys} \thinspace p \thinspace \alpha \thinspace \beta \thinspace y )$
+
+- $( \mathsf{hCu} : \mathbf{N3} . \mathbf{N4} . \mathsf{CuspsOf} \thinspace X . x \thinspace M . V \thinspace y )$
+
+- $( \mathsf{hP} : M . \mathsf{Perfect} )$
+
+- $( c : \mathsf{Fin} \thinspace n )$
+
+Here $\mathbf{N1}$ denotes `CtxAtEveryPrime`, $\mathbf{N2}$ denotes `ModAtEveryPrime`, $\mathbf{N3}$ denotes `AbsoluteGrothendieck`, $\mathbf{N4}$ denotes `GenusZeroAndOpenSubgroups`.
+
+The conclusion is
+
+$$
+M . \mathsf{ab} \thinspace ( y \thinspace c ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ab_cusp_ne_zero_atEveryPrime
+    {X : CtxAtEveryPrime p}
+    {M : ModAtEveryPrime X}
+    {g n : ℕ}
+    {α β : Fin g → M.V}
+    {y : Fin n → M.V}
+    (hM : MarkSys p α β y)
+    (hCu : AbsoluteGrothendieck.GenusZeroAndOpenSubgroups.CuspsOf X.x M.V y)
+    (hP : M.Perfect)
+    (c : Fin n) :
+    M.ab (y c) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DifferentialEquation"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>SenDataSplitting.EigensectionDuality.Duality"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>SenDataSplitting.EigensectionDuality.Duality"]
+    m3["Relator"]
+    m4["SenDataSplitting.Duality"]
+    m5["Vanishing"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[EigensectionDuality.DifferentialEquation](DifferentialEquation.lean) · [EigensectionDuality.Duality](Duality.lean) · [EigensectionDuality.Duality](../../../../AbsoluteGrothendieckConjecture/SenDataSplitting/EigensectionDuality/Duality.lean) · [DualityForm.Relator](../DualityForm/Relator.lean) · [SenDataSplitting.Duality](../Duality.lean) · [NonFreeness.Vanishing](../../UnramifiedTowers/NonFreeness/Vanishing.lean)
 
 ## Files here
 
@@ -54,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Duality.lean | 1 | [EigensectionDuality/Duality](Duality.lean) → [SenDataSplitting/Duality](../Duality.lean) |
 | UnramifiedTowers | 1 | [EigensectionDuality/Duality](Duality.lean) → [NonFreeness/Vanishing](../../UnramifiedTowers/NonFreeness/Vanishing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Finiteness](Finiteness.lean), imported by [Arit
 
 [Levi/Finiteness](Finiteness.lean) → [Parabolic/Finiteness](../Parabolic/Finiteness.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Finiteness.lean](Finiteness.lean#L15) at line 15
+## Statement of `iota_mem_blockUpperTriangular`
 
-~~~lean
-theorem finHom_levi {R : Type} [CommRing R] [IsNoetherianRing R] {S : Set (Pl K)} (lev : IsLev p S)
-~~~
+In this directory, [Levi.BlockTriangularMatrices](BlockTriangularMatrices.lean#L102) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AdaptedQuotient.lean](AdaptedQuotient.lean#L37) at line 37
+- $( y : \forall c , \mathsf{GL} \thinspace ( \mathsf{blk} \thinspace b \thinspace c ) \thinspace A )$
 
-~~~lean
-theorem finHom_levi_of_adapted (X : Side p K) {R : Type} [CommRing R] [IsNoetherianRing R] {S : Set (Pl K)}
-~~~
+The conclusion is
+
+$$
+\mathsf{iota} \thinspace b \thinspace A \thinspace y \in \mathsf{BU} \thinspace b \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem iota_mem_blockUpperTriangular
+    (y : ∀ c, GL (blk b c) A) :
+    iota b A y ∈ BU b A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["BlockTriangularMatrices"]
+    m2["AdelicBlocks"]
+    m3["AdaptedQuotient"]
+    m4["ColumnGroupHomology"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Parabolic.Defs](../Parabolic/Defs.lean) · [Levi.BlockTriangularMatrices](BlockTriangularMatrices.lean) · [Levi.AdelicBlocks](AdelicBlocks.lean) · [Levi.AdaptedQuotient](AdaptedQuotient.lean) · [Parabolic.ColumnGroupHomology](../Parabolic/ColumnGroupHomology.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Parabolic | 1 | [Levi/Finiteness](Finiteness.lean) → [Parabolic/Finiteness](../Parabolic/Finiteness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

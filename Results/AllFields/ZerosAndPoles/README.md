@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Results/Main](..
 
 [ZerosAndPoles/Main](Main.lean) → [Results/Main](../../Main.lean) → [Results/All](../../All.lean)
 
-From [Main.lean](Main.lean#L76) at line 76
+## Statement of `polesAt_pos`
 
-~~~lean
-theorem result : Result := ⟨Growth.result, transfers_holds, grand_riemann_langlands_lFunctions_holds, exactLifts.2.2.2.2.2.2.1, orders s_zeros, lifts s_zeros, complexLifts⟩
-~~~
+In this directory, [ZerosAndPoles.CompletedOrders](CompletedOrders.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CompletedOrders.lean](CompletedOrders.lean#L203) at line 203
+- $( h : 0 \lt \mathsf{polesAt} \thinspace A \thinspace s )$
 
-~~~lean
-theorem orders (Z : St_zeros) : Orders := fun k _ => ⟨⟨_, isOrder Z, fun o h => funext₂ fun A s => by
-~~~
+The conclusion is
+
+$$
+- s . \mathsf{re} \in \mathsf{exponents} \thinspace A \lor 1 - s . \mathsf{re} \in \mathsf{exponents} \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem polesAt_pos
+    (h : 0 < polesAt A s) :
+    -s.re ∈ exponents A ∨ 1 - s.re ∈ exponents A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MeromorphicOrders"]
+    m1["CompletedOrders"]
+    m2["Statement"]
+    m3["Growth.Main"]
+    m4["UnitaryLifts"]
+    m5["NonUnitaryPairs.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ZerosAndPoles.MeromorphicOrders](MeromorphicOrders.lean) · [ZerosAndPoles.CompletedOrders](CompletedOrders.lean) · [ZerosAndPoles.Statement](Statement.lean) · [Growth.Main](../../Clauses/LFunctions/Growth/Main.lean) · [ZerosAndPoles.UnitaryLifts](UnitaryLifts.lean) · [NonUnitaryPairs.Main](../NonUnitaryPairs/Main.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NonUnitaryPairs | 2 | [ZerosAndPoles/CompletedOrders](CompletedOrders.lean) → [NonUnitaryPairs/Main](../NonUnitaryPairs/Main.lean) |
 | MackeyObstruction | 1 | [ZerosAndPoles/CompletedOrders](CompletedOrders.lean) → [MackeyObstruction/PoleAtOne](../MackeyObstruction/PoleAtOne.lean) |
 | Main.lean | 1 | [ZerosAndPoles/Main](Main.lean) → [Results/Main](../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [AuxiliaryFamilyLevel/Main](Main.lean) → [AutomorphicFamilies/HeckeFamily](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/HeckeFamily.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L49) at line 49
+## Statement of `pPlaces_subset_levelPlaces`
 
-~~~lean
-theorem ArtinGalois.FamilyRingLevelEuler.pLevel_holds : ArtinGalois.FamilyRingLevelEuler.PLevel := by
-~~~
+In this directory, [AuxiliaryFamilyLevel.IsLevel](IsLevel.lean#L11) gives the following theorem. Section variables and instances remain in scope.
 
-From [IsLevel.lean](IsLevel.lean#L60) at line 60
+Here $\mathbf{N1}$ denotes `FamilyThroughAnchor`.
 
-~~~lean
-theorem levelPlaces_isLevel (L : ArtinSoluble.LimitField J.p) (hL : ∀ g, g ∈ L ↔ ArtinSoluble.toAbsoluteGalois J.p g ∈ D.K.fixingSubgroup) :
-~~~
+The conclusion is
+
+$$
+\mathsf{ArtinSoluble} . \mathsf{pPlaces} \thinspace J . p \subseteq \mathbf{N1} . \mathsf{SR} \thinspace D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pPlaces_subset_levelPlaces :
+    ArtinSoluble.pPlaces J.p ⊆ FamilyThroughAnchor.SR D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LevelPlaces"]
+    m1["IsLevel"]
+    m2["Main"]
+    m3["HeckeFamily"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[AuxiliaryFamilyLevel.LevelPlaces](LevelPlaces.lean) · [AuxiliaryFamilyLevel.IsLevel](IsLevel.lean) · [AuxiliaryFamilyLevel.Main](Main.lean) · [AutomorphicFamilies.HeckeFamily](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/HeckeFamily.lean)
 
 ## Files here
 
@@ -55,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [AuxiliaryFamilyLevel/Main](Main.lean) → [AutomorphicFamilies/HeckeFamily](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/HeckeFamily.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

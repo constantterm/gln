@@ -16,17 +16,46 @@ One exit from this directory is [Part01](Part01.lean), imported by [Reductions/P
 
 [Part02/Part01](Part01.lean) → [Part05/Main](../Part05/Main.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L14) at line 14
+## Statement of `additiveDifferentiableLiftLinear_holds`
 
-~~~lean
-theorem torusEmbeddingLifting_holds : TorusEmbeddingLifting := by
-~~~
+In this directory, [Part02.Part02](Part02.lean#L7) gives the following theorem. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L7) at line 7
+Here $\mathbf{N1}$ denotes `AdditiveDifferentiableLiftLinear`.
 
-~~~lean
-theorem additiveDifferentiableLiftLinear_holds : AdditiveDifferentiableLiftLinear := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem additiveDifferentiableLiftLinear_holds :
+    AdditiveDifferentiableLiftLinear
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part05"]
+    m1["Part02"]
+    m2["Main"]
+    m3["Lemmas"]
+    m4["Part03"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Statements.Part05](../Statements/Part05.lean) · [Part02.Part02](Part02.lean) · [Part05.Main](../Part05/Main.lean) · [Part01.Lemmas](../Part01/Lemmas.lean) · [Part02.Part03](Part03.lean)
 
 ## Files here
 
@@ -53,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Part05 | 3 | [Part02/Part01](Part01.lean) → [Part05/Main](../Part05/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

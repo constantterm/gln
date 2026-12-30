@@ -16,17 +16,60 @@ One exit from this directory is [FrobeniusLaw](FrobeniusLaw.lean), imported by [
 
 [Marks/FrobeniusLaw](FrobeniusLaw.lean) → [Zeros/Conductor](../Zeros/Conductor.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [FrobeniusLaw.lean](FrobeniusLaw.lean#L98) at line 98
+## Statement of `exists_stack`
 
-~~~lean
-theorem toPlaces_map (φ : DepthHom Λ Λ') : (V.map φ).toPlaces = V.toPlaces.map φ := by
-~~~
+In this directory, [Marks.FiltrationSubspaces](FiltrationSubspaces.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiltrationSubspaces.lean](FiltrationSubspaces.lean#L119) at line 119
+$$
+\lbrace R : \mathbb{R}_{\ge 0} \rbrace
+$$
 
-~~~lean
-theorem IsFamily.exists_coarse {x : ℝ → K → RealFiltration G.Sub} (hx : IsFamily P V s x) (hP : ∀ p, 0 ≤ P p)
-~~~
+- $( \mathsf{hR} : 0 \lt R )$
+
+- $\lbrace \eta : \mathbb{R} \rbrace$
+
+- $( h \eta : 0 \lt \eta )$
+
+The conclusion is
+
+$$
+\exists m \gt 0 , \exists A : \mathsf{RealFiltration} \thinspace G . \mathsf{Sub} \to G . \mathsf{Sub} , \mathsf{IsStack} \thinspace R \thinspace m \thinspace \eta \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_stack
+    {R : ℝ≥0}
+    (hR : 0 < R)
+    {η : ℝ}
+    (hη : 0 < η) :
+    ∃ m > 0, ∃ A : RealFiltration G.Sub → G.Sub, IsStack R m η A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BundleWindows"]
+    m1["FiltrationSubspaces"]
+    m2["Degree"]
+    m3["AbstractPairings"]
+    m4["QuotientMarks"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Marks.BundleWindows](BundleWindows.lean) · [Marks.FiltrationSubspaces](FiltrationSubspaces.lean) · [Lattice.Degree](../Ground/Lattice/Degree.lean) · [Pairing.AbstractPairings](../Ground/Pairing/AbstractPairings.lean) · [Marks.QuotientMarks](QuotientMarks.lean) · [Cancellation.Main](../DeRham/FiniteGeneration/Cancellation/Main.lean)
 
 ## Subdirectories
 
@@ -74,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FineMarks | 2 | [Marks/FrobeniusLaw](FrobeniusLaw.lean) → [Limit/CompactGroup](../FineMarks/Limit/CompactGroup.lean) |
 | Local | 2 | [Marks/FrobeniusLaw](FrobeniusLaw.lean) → [Local/Tower](../Local/Tower.lean) |
 | MonodromyGroup | 2 | [Marks/Limit](Limit.lean) → [MonodromyGroup/Main](../MonodromyGroup/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

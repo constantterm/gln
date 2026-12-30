@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [FiniteDimensionality/Main](Main.lean) → [Assembly/FixedPrimesPreliminaries](../../../SolubleLayers/LinearMethod/Assembly/FixedPrimesPreliminaries.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L42) at line 42
+## Statement of `avg_incl`
 
-~~~lean
-theorem modelPart_finiteDimensional_holds : ArtinGalois.HarmonicCochainModel.CuspidalPartFiniteDimensional := by
-~~~
+In this directory, [FiniteDimensionality.FiniteIndexLevel](FiniteIndexLevel.lean#L102) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProductLevel.lean](ProductLevel.lean#L106) at line 106
+- $( h \chi : L . \chi = 1 )$
 
-~~~lean
-theorem finitelySpanned_cohomology_productLevel {l : ArtinGalois.RCt.WeightWithModels E (n + 1)} [LG (ArtinGalois.ArchimedeanStandardDatum.GiN E n)] [LG (AutomorphicCohomology.GfN E n)] (u : ArtinGalois…
-~~~
+- $( h \chi^{\prime} : L^{\prime} . \chi = 1 )$
+
+- $( \mathsf{hle} : L^{\prime} . K \le L . K )$
+
+- $( f : \mathsf{Fn} \thinspace a \thinspace N )$
+
+The conclusion is
+
+$$
+\mathsf{avg} \thinspace L \thinspace L^{\prime} \thinspace a \thinspace h \chi \thinspace h \chi^{\prime} \thinspace ( \mathsf{incl} \thinspace L \thinspace L^{\prime} \thinspace a \thinspace h \chi \thinspace h \chi^{\prime} \thinspace \mathsf{hle} \thinspace f ) = f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem avg_incl
+    (hχ : L.χ = 1)
+    (hχ' : L'.χ = 1)
+    (hle : L'.K ≤ L.K)
+    (f : Fn a N) :
+    avg L L' a hχ hχ' (incl L L' a hχ hχ' hle f) = f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HeckeSystem"]
+    m1["FiniteIndexLevel"]
+    m2["DoubleCosetPushforward"]
+    m3["Main"]
+    m4["ProductLevel"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[UnitaryU22.HeckeSystem](../../../../Functoriality/SmallRank/AutomorphicForms/UnitaryU22/HeckeSystem.lean) · [FiniteDimensionality.FiniteIndexLevel](FiniteIndexLevel.lean) · [Eigensystems.DoubleCosetPushforward](../../../../Reciprocity/RegularWeight/AutomorphicForms/Eigensystems/DoubleCosetPushforward.lean) · [GeneralLinearCohomology.Main](../../../../Reciprocity/RegularWeight/AutomorphicForms/GeneralLinearCohomology/Main.lean) · [FiniteDimensionality.ProductLevel](ProductLevel.lean)
 
 ## Files here
 
@@ -60,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFields | 1 | [FiniteDimensionality/ProductLevel](ProductLevel.lean) → [PrincipalSeriesHomology/PrincipalLevel](../../../AllFields/EveryField/PatchedComplexes/CuspForms/PrincipalSeriesHomology/PrincipalLevel.lean) |
 | AllFieldsProofs | 1 | [FiniteDimensionality/ProductLevel](ProductLevel.lean) → [HarmonicEigenclasses/FiniteDimensionality](../../../AllFieldsProofs/AutomorphicForms/HarmonicEigenclasses/FiniteDimensionality.lean) |
 | SignLemma | 1 | [FiniteDimensionality/Main](Main.lean) → [SignLemma/FromHypotheses](../SignLemma/FromHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

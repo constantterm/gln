@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Gal
 
 [Frobenius/Main](Main.lean) → [GaloisRepresentations/Frobenius](../Frobenius.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L116) at line 116
+## Statement of `notMem_wall`
 
-~~~lean
-theorem frob {X : Slice D.toR} [X.Principal] {Y : SelmerModules X} {θ} (P : Split Y θ) (hX : HeckeLaws X) (M : Y.Lift) (hk : ∀ b, Kills (θ true b)) :
-~~~
+In this directory, [Frobenius.CommutativeAlgebra](CommutativeAlgebra.lean#L80) gives the following theorem. Section variables and instances remain in scope.
 
-From [EulerFactorDivides.lean](EulerFactorDivides.lean#L94) at line 94
+The conclusion is
 
-~~~lean
-theorem euler_dvd : (X.H w).eval₂ ((algebraMap (Iwasawa X.Λ D.Γ) _).comp (algebraMap _ _))
-~~~
+$$
+z \notin \mathsf{wall} \thinspace A \thinspace \varphi \leftrightarrow \mathsf{Iwasawa} . \mathsf{IsPrimitive} \thinspace ( \mathsf{push} \thinspace A \thinspace ( \mathsf{modOut} \thinspace \varphi ) \thinspace z )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem notMem_wall :
+    z ∉ wall A φ ↔ Iwasawa.IsPrimitive (push A (modOut φ) z)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ArithmeticReduction"]
+    m1["CommutativeAlgebra"]
+    m2["EulerFactorDivides"]
+    m3["Divisibility.Main"]
+    m4["Frobenius.Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Divisibility.ArithmeticReduction](../../../FittingIdeals/Divisibility/ArithmeticReduction.lean) · [Frobenius.CommutativeAlgebra](CommutativeAlgebra.lean) · [Frobenius.EulerFactorDivides](EulerFactorDivides.lean) · [Divisibility.Main](../../../FittingIdeals/Divisibility/Main.lean) · [Frobenius.Main](Main.lean)
 
 ## Files here
 
@@ -57,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Frobenius.lean | 1 | [Frobenius/Main](Main.lean) → [GaloisRepresentations/Frobenius](../Frobenius.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

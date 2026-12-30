@@ -16,17 +16,45 @@ One exit from this directory is [HeckeTranslatesByRotations](HeckeTranslatesByRo
 
 [HeckeTranslates/HeckeTranslatesByRotations](HeckeTranslatesByRotations.lean) → [PrimeTwo/ConditionalLawAtEveryPrime](../ConditionalLawAtEveryPrime.lean) → [PrimeTwo/Main](../Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HeckeTranslatesByRotations.lean](HeckeTranslatesByRotations.lean#L16) at line 16
+## Statement of `isHom_iff`
 
-~~~lean
-theorem heckeTranslatesByRotationsExist₂ {ι : ℂ ≃+* ℂ_[2]} (exist : TransportsExist ι) (regular : TransportsAreRegular ι)
-~~~
+In this directory, [HeckeTranslates.UnitaryEndomorphisms](UnitaryEndomorphisms.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ThetaRecurrenceStatements.lean](ThetaRecurrenceStatements.lean#L17) at line 17
+- $( \mathsf{hD} : D \ne 0 )$
 
-~~~lean
-structure IsOddOrthogonal (U : Mat g ℚ) : Prop where
-~~~
+The conclusion is
+
+$$
+\mathsf{IsHom} \thinspace \Omega^{\prime} \thinspace \Omega \thinspace M \leftrightarrow \exists A : \mathsf{Mat} \thinspace g \thinspace \mathbb{C} , \mathsf{periods} \thinspace \Omega \cdot \mathsf{quotient} \thinspace M \thinspace D = A \cdot \mathsf{periods} \thinspace \Omega^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isHom_iff
+    (hD : D ≠ 0) :
+    IsHom Ω' Ω M ↔ ∃ A : Mat g ℂ, periods Ω * quotient M D = A * periods Ω'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ThetaJets"]
+    m1["UnitaryEndomorphisms"]
+    m2["ThetaRecurrence<br/>Statements"]
+    m3["HeckeTranslates<br/>ByRotations"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[HeckeTranslates.ThetaJets](ThetaJets.lean) · [HeckeTranslates.UnitaryEndomorphisms](UnitaryEndomorphisms.lean) · [HeckeTranslates.ThetaRecurrenceStatements](ThetaRecurrenceStatements.lean) · [HeckeTranslates.HeckeTranslatesByRotations](HeckeTranslatesByRotations.lean)
 
 ## Subdirectories
 
@@ -76,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PeriodBound | 2 | [HeckeTranslates/ThetaRecurrenceStatements](ThetaRecurrenceStatements.lean) → [SmallTransports/HeatEquation](../PeriodBound/SmallTransports/HeatEquation.lean) |
 | ConditionalLawAtEveryPrime.lean | 1 | [HeckeTranslates/HeckeTranslatesByRotations](HeckeTranslatesByRotations.lean) → [PrimeTwo/ConditionalLawAtEveryPrime](../ConditionalLawAtEveryPrime.lean) |
 | TranscendenceDegreeCount | 1 | [HeckeTranslates/TaylorSums](TaylorSums.lean) → [Products/Basic](../TranscendenceDegreeCount/Products/Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

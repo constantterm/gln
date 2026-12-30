@@ -16,17 +16,47 @@ One exit from this directory is [GaloisCharacters](GaloisCharacters.lean), impor
 
 [CharacterFamily/GaloisCharacters](GaloisCharacters.lean) → [Compatibility/FromPrerequisites](../Compatibility/FromPrerequisites.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [GaloisCharacters.lean](GaloisCharacters.lean#L65) at line 65
+## Statement of `ev_mul`
 
-~~~lean
-theorem s_family : St_family := fun ev inner indRep ind D B k _ =>
-~~~
+In this directory, [CharacterFamily.LaurentPolynomials](LaurentPolynomials.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Laws.lean](Laws.lean#L94) at line 94
+- $( L \thinspace L^{\prime} : \mathsf{Multiset} \thinspace ( \mathbb{C} \times \mathbb{Z} ) )$
 
-~~~lean
-theorem l_sph (i) (u : AutomorphicTensorProduct.Unit A) (sp : SphI A ((fam D B.weil).pt k i).v) (σ) (s : σ ∈ ((fam D B.weil).pt k i).W) :
-~~~
+The conclusion is
+
+$$
+\exists N , \forall t , t \ne 0 \to \mathsf{ev} \thinspace N \thinspace t = \mathsf{ev} \thinspace L \thinspace t \cdot \mathsf{ev} \thinspace L^{\prime} \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ev_mul
+    (L L' : Multiset (ℂ × ℤ)) :
+    ∃ N, ∀ t, t ≠ 0 → ev N t = ev L t * ev L' t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GroupPropositions"]
+    m1["LaurentPolynomials"]
+    m2["Evaluation"]
+    m3["Laws"]
+    m4["FrobeniusElements"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Compatibility.GroupPropositions](../Compatibility/GroupPropositions.lean) · [CharacterFamily.LaurentPolynomials](LaurentPolynomials.lean) · [CharacterFamily.Evaluation](Evaluation.lean) · [CharacterFamily.Laws](Laws.lean) · [WeilGroups.FrobeniusElements](../WeilGroups/FrobeniusElements.lean)
 
 ## Files here
 
@@ -54,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Compatibility | 1 | [CharacterFamily/GaloisCharacters](GaloisCharacters.lean) → [Compatibility/FromPrerequisites](../Compatibility/FromPrerequisites.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

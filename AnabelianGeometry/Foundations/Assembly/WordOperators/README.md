@@ -16,17 +16,46 @@ One exit from this directory is [CornerMonoidTheorem](CornerMonoidTheorem.lean),
 
 [WordOperators/CornerMonoidTheorem](CornerMonoidTheorem.lean) → [KummerReduction/Main](../KummerReduction/Main.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CornerMonoidTheorem.lean](CornerMonoidTheorem.lean#L18) at line 18
+## Statement of `galoisModelSubmoduleStatement_holds`
 
-~~~lean
-theorem LemK2_holds : DigitWordLemmaGaloisCover :=
-~~~
+In this directory, [WordOperators.GaloisModelTheorem](GaloisModelTheorem.lean#L13) gives the following theorem. Section variables and instances remain in scope.
 
-From [TargetExistence.lean](TargetExistence.lean#L14) at line 14
+Here $\mathbf{N1}$ denotes `GaloisModelSubmoduleStatement`.
 
-~~~lean
-theorem TgtEx_holds : KummerReductionSourceData.TgtEx := tgtEx_of TgtW_holds TgtAx2_holds TgtTr_holds TgtFacts_holds
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem galoisModelSubmoduleStatement_holds :
+    GaloisModelSubmoduleStatement
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Completeness"]
+    m1["GaloisModelTheorem"]
+    m2["PsiTorsion.Main"]
+    m3["SaturatedModules.Main"]
+    m4["GaloisSymmetry.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[WittRing.Completeness](../../LocalFields/WittRing/Completeness.lean) · [WordOperators.GaloisModelTheorem](GaloisModelTheorem.lean) · [PsiTorsion.Main](../../Algebra/PsiTorsion/Main.lean) · [SaturatedModules.Main](../../Algebra/SaturatedModules/Main.lean) · [GaloisSymmetry.Main](../../Curves/GaloisSymmetry/Main.lean)
 
 ## Files here
 
@@ -63,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Combinatorics | 1 | [WordOperators/FixedFromSourceMatrices](FixedFromSourceMatrices.lean) → [DigitSums/FromSourceMatrices](../../Combinatorics/DigitSums/FromSourceMatrices.lean) |
 | Curves | 1 | [WordOperators/GaloisModelTheorem](GaloisModelTheorem.lean) → [GaloisSymmetry/Main](../../Curves/GaloisSymmetry/Main.lean) |
 | Lattices | 1 | [WordOperators/FixedFromValuationBound](FixedFromValuationBound.lean) → [WordOperators/TraceBound](../../Lattices/WordOperators/TraceBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

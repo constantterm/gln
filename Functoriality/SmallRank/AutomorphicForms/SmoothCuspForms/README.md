@@ -16,17 +16,49 @@ One exit from this directory is [RadialAverage](RadialAverage.lean), imported by
 
 [SmoothCuspForms/RadialAverage](RadialAverage.lean) → [RankinSelberg/DensityTheorem](../../LFunctions/RankinSelberg/DensityTheorem.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RadialAverage.lean](RadialAverage.lean#L387) at line 387
+## Statement of `vol_Icc`
 
-~~~lean
-theorem scOf : ∀ (K : Type) [Field K] [NumberField K] (n : ℕ) (π : Cusp K (Fin n)), 0 < n → π.Unitary →
-~~~
+In this directory, [SmoothCuspForms.PeriodicMeanZeroBound](PeriodicMeanZeroBound.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RapidDecay.lean](RapidDecay.lean#L36) at line 36
+- $\lbrace r : \mathbb{N} \rbrace$
 
-~~~lean
-theorem decay : Decay := fun K _ _ m U N hm hU => by
-~~~
+The conclusion is
+
+$$
+\mathsf{volume} \thinspace ( \mathsf{Icc} \thinspace ( 0 : \mathsf{Fin} \thinspace r \to \mathbb{R} ) \thinspace 1 ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem vol_Icc
+    {r : ℕ} :
+    volume (Icc (0 : Fin r → ℝ) 1) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdeleRing"]
+    m1["PeriodicMeanZeroBound"]
+    m2["CentralCharacter"]
+    m3["WhittakerCoefficients"]
+    m4["Defs"]
+    m5["AdelicVectors"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[FlathNumberField.AdeleRing](../FlathNumberField/AdeleRing.lean) · [SmoothCuspForms.PeriodicMeanZeroBound](PeriodicMeanZeroBound.lean) · [CuspidalBasics.CentralCharacter](../CuspidalBasics/CentralCharacter.lean) · [RankinSelbergUnfolding.WhittakerCoefficients](../../LFunctions/RankinSelbergUnfolding/WhittakerCoefficients.lean) · [RankinSelberg.Defs](../../LFunctions/RankinSelberg/Defs.lean) · [ThetaSums.AdelicVectors](../../Adeles/ThetaSums/AdelicVectors.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RealGroups | 5 | [SmoothCuspForms/CuspidalPairing](CuspidalPairing.lean) → [UnitaryExponents/Main](../../RealGroups/UnitaryExponents/Main.lean) |
 | ModerateGrowthGL2 | 4 | [SmoothCuspForms/RadialAverage](RadialAverage.lean) → [ModerateGrowthGL2/BoundedAndSmooth](../ModerateGrowthGL2/BoundedAndSmooth.lean) |
 | ArtinConjecture | 2 | [SmoothCuspForms/RadialAverage](RadialAverage.lean) → [FlickerPeriods/SmoothApproximation](../../../../ArtinConjecture/GaloisFields/AutomorphicForms/FlickerPeriods/SmoothApproximation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

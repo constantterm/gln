@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [DeformationCompo
 
 [TriangularCrystalline/Main](Main.lean) → [CrystallineLift/Crystalline](../../DeformationComponents/CrystallineLift/Crystalline.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L17) at line 17
+## Statement of `h_sub`
 
-~~~lean
-theorem l8crys : ArtinAllFieldsProofs.CrystallinePath.ST.l8crys (p := p) := by
-~~~
+In this directory, [TriangularCrystalline.Main](Main.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DiagonalAtPoint.lean](DiagonalAtPoint.lean#L17) at line 17
+- $( C : \mathsf{Const} \thinspace p )$
 
-~~~lean
-theorem good_of {H : Subgroup (Γ p)} {f : ℕ} {χ : LRep p 1} (rep : IsRepL H χ) (hf : EichlerShimuraIwahori.ResidueFieldDegreeDivides H f) {h : ℤ} {ζ : Qp p}
-~~~
+- $\lbrace i \thinspace j : \mathsf{Fin} \thinspace C . N \rbrace$
+
+- $( \mathsf{hij} : i \lt j )$
+
+The conclusion is
+
+$$
+2 \le C . h \thinspace i - C . h \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem h_sub
+    (C : Const p)
+    {i j : Fin C.N}
+    (hij : i < j) :
+    2 ≤ C.h i - C.h j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DiagonalAtPoint"]
+    m1["Triangular<br/>Crystalline.Main"]
+    m2["Crystalline"]
+    m3["CrystallineLift.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[TriangularCrystalline.DiagonalAtPoint](DiagonalAtPoint.lean) · [TriangularCrystalline.Main](Main.lean) · [CrystallineLift.Crystalline](../../DeformationComponents/CrystallineLift/Crystalline.lean) · [CrystallineLift.Main](../../DeformationComponents/CrystallineLift/Main.lean)
 
 ## Files here
 
@@ -58,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 1 | [TriangularCrystalline/Main](Main.lean) → [CrystallineLift/Crystalline](../../DeformationComponents/CrystallineLift/Crystalline.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

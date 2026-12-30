@@ -16,17 +16,50 @@ One exit from this directory is [Plane](Plane.lean), imported by [WittJets/Exact
 
 [TileCurves/Plane](Plane.lean) → [ExactJets/TileCurves](../TileCurves.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Plane.lean](Plane.lean#L111) at line 111
+## Statement of `mem_fiberCone_plane_iff`
 
-~~~lean
-theorem dist_tileFiber (hq : O.Lift (lo η l).toNNReal ((lo η l).toNNReal • windowIndicator η l) q) (s : ZMod p) :
-~~~
+In this directory, [TileCurves.Curve](Curve.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Curve.lean](Curve.lean#L84) at line 84
+- $( \mathsf{hg} : \mathsf{Plane} \thinspace g )$
 
-~~~lean
-theorem curve (hγ : IsBoundedBorelProfile p γ) (hg : Plane g) {a₀ a₁ a₂ b₀ b₁ b₂ e : ℝ≥0} {u₀ u₁ u₂ : W.M.F}
-~~~
+- $\lbrace u : W . M . F \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{InFrameCone} \thinspace G \thinspace g \thinspace ( \beta P \thinspace c ) \thinspace u \leftrightarrow \mathsf{InFrameCone} \thinspace G \thinspace 1 \thinspace ( \beta P \thinspace c ) \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_fiberCone_plane_iff
+    (hg : Plane g)
+    {u : W.M.F} :
+    InFrameCone G g (βP c) u ↔ InFrameCone G 1 (βP c) u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Fiber"]
+    m1["TileCurves.Curve"]
+    m2["ExactModules"]
+    m3["LiftCurves.Curve"]
+    m4["Plane"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TileCurves.Fiber](Fiber.lean) · [TileCurves.Curve](Curve.lean) · [Definitions.ExactModules](../../Definitions/ExactModules.lean) · [LiftCurves.Curve](../../../JetTheory/LiftCurves/Curve.lean) · [TileCurves.Plane](Plane.lean)
 
 ## Files here
 
@@ -56,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TileCurves.lean | 1 | [TileCurves/Plane](Plane.lean) → [ExactJets/TileCurves](../TileCurves.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

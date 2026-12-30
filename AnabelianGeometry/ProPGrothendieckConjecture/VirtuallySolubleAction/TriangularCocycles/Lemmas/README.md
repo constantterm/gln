@@ -16,17 +16,60 @@ One exit from this directory is [Part04](Part04.lean), imported by [VirtuallySol
 
 [Lemmas/Part04](Part04.lean) → [TriangularCocycles/Main](../Main.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part04.lean](Part04.lean#L73) at line 73
+## Statement of `comp_eq_self_of_mem_saturation`
 
-~~~lean
-theorem aux_of_tensorExtensionFoxMatrices : SectionsFoxVectorsFibres ∧ PrimitivesFromValuesAndPairing ∧ SaturatedFamilies₂ ∧ DeepGroupProperties ∧ BoundedFunctionRingProperties ∧ SpansStabiliseUniformly…
-~~~
+In this directory, [Lemmas.Part07](Part07.lean#L64) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L24) at line 24
+- $\lbrace k : U \to U \rbrace$
 
-~~~lean
-theorem triangular_cocycle_lemma_holds : AV' := by
-~~~
+- $( P : \forall \omega : \mathsf{Pt} \thinspace p \thinspace U , \mathsf{Continuous} \thinspace \omega \to \forall c \in Y \thinspace \omega , c \thinspace \circ k = c )$
+
+- $( \Psi : \mathbf{N1} \thinspace p \thinspace U )$
+
+- $( f : \forall y , \Psi . 1 \thinspace ( k \thinspace y ) = \Psi . 1 \thinspace y )$
+
+Here $\mathbf{N1}$ denotes `ContinuousCharacterPoint`.
+
+The conclusion is
+
+$$
+\forall v \in \mathsf{sat} \thinspace Y \thinspace \Psi . 1 , v \thinspace \circ k = v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem comp_eq_self_of_mem_saturation
+    {k : U → U}
+    (P : ∀ ω : Pt p U, Continuous ω → ∀ c ∈ Y ω, c ∘ k = c)
+    (Ψ : ContinuousCharacterPoint p U)
+    (f : ∀ y, Ψ.1 (k y) = Ψ.1 y) :
+    ∀ v ∈ sat Y Ψ.1, v ∘ k = v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part02"]
+    m1["Part07"]
+    m2["CharacteristicSubgroup"]
+    m3["Sections"]
+    m4["Main"]
+    m5["TrivialOnHomology"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Cocycles.Part02](../../BoundedFunctions/Cocycles/Part02.lean) · [Lemmas.Part07](Part07.lean) · [StableFamilies.CharacteristicSubgroup](../../BoundedFunctions/StableFamilies/CharacteristicSubgroup.lean) · [UniversalCharacter.Sections](../../UniversalCharacter/Sections.lean) · [TriangularCocycles.Main](../Main.lean) · [Layers.TrivialOnHomology](../Layers/TrivialOnHomology.lean)
 
 ## Files here
 
@@ -63,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 7 | [Lemmas/Part01](Part01.lean) → [TriangularCocycles/Main](../Main.lean) |
 | InfiniteGeometricImage | 3 | [Lemmas/Part01](Part01.lean) → [CommutatorCocycles/FormArrayDescent](../../../InfiniteGeometricImage/CommutatorCocycles/FormArrayDescent.lean) |
 | Layers | 1 | [Lemmas/Part07](Part07.lean) → [Layers/TrivialOnHomology](../Layers/TrivialOnHomology.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

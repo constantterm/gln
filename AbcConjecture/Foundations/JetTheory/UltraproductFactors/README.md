@@ -16,17 +16,47 @@ One exit from this directory is [UltraproductDegenerations](UltraproductDegenera
 
 [UltraproductFactors/UltraproductDegenerations](UltraproductDegenerations.lean) → [JetTheory/GradedUltraproduct](../GradedUltraproduct.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UltraproductDegenerations.lean](UltraproductDegenerations.lean#L36) at line 36
+## Statement of `dRay_self_right`
 
-~~~lean
-theorem bot_degen {I : Type} {𝒰 : Ultrafilter I} {P : I → FiniteLengthSystem.{0} (Kb p)} {N : FiniteLengthSystem.{0} (Kb p)}
-~~~
+In this directory, [UltraproductFactors.SquareIntegrableDifferences](SquareIntegrableDifferences.lean#L78) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Tower.lean](Tower.lean#L44) at line 44
+- $( V \thinspace x : M . F )$
 
-~~~lean
-theorem exists_act_germ {I : Type} {𝒰 : Ultrafilter I} {P : I → FiniteLengthSystem.{0} K} (U : FiniteLengthSystem.IsUltra 𝒰 P N)
-~~~
+The conclusion is
+
+$$
+\mathsf{dRay} \thinspace V \thinspace x \thinspace V = \mathsf{dist} \thinspace x \thinspace V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dRay_self_right
+    (V x : M.F) :
+    dRay V x V = dist x V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Rigidity"]
+    m1["SquareIntegrable<br/>Differences"]
+    m2["Tower"]
+    m3["Regrouping"]
+    m4["GradedUltraproduct"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[JetTheory.Rigidity](../Rigidity.lean) · [UltraproductFactors.SquareIntegrableDifferences](SquareIntegrableDifferences.lean) · [UltraproductFactors.Tower](Tower.lean) · [ConeSums.Regrouping](../../Preliminaries/ConeSums/Regrouping.lean) · [JetTheory.GradedUltraproduct](../GradedUltraproduct.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GradedUltraproduct.lean | 2 | [UltraproductFactors/Tower](Tower.lean) → [JetTheory/GradedUltraproduct](../GradedUltraproduct.lean) |
 | GradedAlongPoint.lean | 1 | [UltraproductFactors/UltraproductDegenerations](UltraproductDegenerations.lean) → [JetTheory/GradedAlongPoint](../GradedAlongPoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

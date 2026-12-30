@@ -16,17 +16,53 @@ One exit from this directory is [Statement](Statement.lean), imported by [RigidG
 
 [LaurentSubstitution/Statement](Statement.lean) → [DiscAutomorphisms/Statement](../DiscAutomorphisms/Statement.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L8) at line 8
+## Statement of `discCoeffAddHom_apply`
 
-~~~lean
-def IsCoeffwiseContinuous (ψ : K → K) : Prop := ∀ (x : ℕ → K) (y : K) (M : ℝ), (∀ k, ‖x k‖ ≤ M) →
-~~~
+In this directory, [LaurentSubstitution.WeightedUnits](WeightedUnits.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Coefficients.lean](Coefficients.lean#L41) at line 41
+- $( j : \mathsf{Fin} \thinspace ( r + 1 ) )$
 
-~~~lean
-theorem exists_bound_of_laurentCoeff_eq (f : LaurentCoefficientFamily r S) (x : K) (h : L.co x = f) : ∃ M : ℝ, ∀ j i, ‖f j i‖ ≤ M :=
-~~~
+- $( m : \mathbb{Z} )$
+
+- $( x : K )$
+
+Here $\mathbf{N1}$ denotes `DiscCoeffAddHom`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace L \thinspace j \thinspace m \thinspace x = L . \mathsf{co} \thinspace x \thinspace j \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem discCoeffAddHom_apply
+    (j : Fin (r + 1))
+    (m : ℤ)
+    (x : K) :
+    DiscCoeffAddHom L j m x = L.co x j m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ParameterInverse"]
+    m1["WeightedUnits"]
+    m2["Defs"]
+    m3["DifferenceQuotient"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[LaurentSubstitution.ParameterInverse](ParameterInverse.lean) · [LaurentSubstitution.WeightedUnits](WeightedUnits.lean) · [LaurentSubstitution.Defs](Defs.lean) · [SubstitutionOnClasses.DifferenceQuotient](../SubstitutionOnClasses/DifferenceQuotient.lean)
 
 ## Files here
 
@@ -59,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DiscAutomorphisms | 3 | [LaurentSubstitution/Statement](Statement.lean) → [DiscAutomorphisms/Statement](../DiscAutomorphisms/Statement.lean) |
 | SubstitutionOnClasses | 1 | [LaurentSubstitution/WeightedUnits](WeightedUnits.lean) → [SubstitutionOnClasses/DifferenceQuotient](../SubstitutionOnClasses/DifferenceQuotient.lean) |
 | SubstitutionOnTerms | 1 | [LaurentSubstitution/Coefficients](Coefficients.lean) → [SubstitutionOnTerms/CoefficientMap](../SubstitutionOnTerms/CoefficientMap.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

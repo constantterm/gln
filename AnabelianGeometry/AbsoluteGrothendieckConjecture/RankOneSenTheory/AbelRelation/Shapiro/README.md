@@ -16,17 +16,46 @@ One exit from this directory is [IdentityTheorem](IdentityTheorem.lean), importe
 
 [Shapiro/IdentityTheorem](IdentityTheorem.lean) → [IntegralLogarithm/EvaluationRules](../../../DeterminantFactorization/IntegralLogarithm/EvaluationRules.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [IdentityTheorem.lean](IdentityTheorem.lean#L113) at line 113
+## Statement of `actionMatrixModPow_one`
 
-~~~lean
-theorem torsionIdentityTheorem_holds : torsionIdentityTheorem p := by
-~~~
+In this directory, [Shapiro.Action](Action.lean#L31) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L75) at line 75
+Here $\mathbf{N1}$ denotes `actionMatrixModPow`.
 
-~~~lean
-theorem shapiro_additiveCocycleTorsionConstantForm_of_identity (hId : torsionIdentityTheorem p) : ShapiroTorsionConstantCocycleForm p := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace n \thinspace \mathsf{act} \thinspace 1 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem actionMatrixModPow_one :
+    actionMatrixModPow n act 1 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegralCoefficients"]
+    m1["Action"]
+    m2["TaylorCoefficientAction"]
+    m3["LatticeActionMatrix"]
+    m4["FiniteLevel"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Shapiro.IntegralCoefficients](IntegralCoefficients.lean) · [Shapiro.Action](Action.lean) · [FreeRankOneModule.TaylorCoefficientAction](../../../HodgeTateRankTwoLattice/FreeRankOneModule/TaylorCoefficientAction.lean) · [MultiplicativeLeafOperator.LatticeActionMatrix](../../../SingleWeightOne/MultiplicativeLeafOperator/LatticeActionMatrix.lean) · [Shapiro.FiniteLevel](FiniteLevel.lean)
 
 ## Files here
 
@@ -69,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Examples | 1 | [Shapiro/Main](Main.lean) → [Examples/Cocycles](../Examples/Cocycles.lean) |
 | HodgeTateWeightsFreeProP | 1 | [Shapiro/TorsionPoints](TorsionPoints.lean) → [SenMatrix/TorsionPointEvaluation](../../../HodgeTateWeightsFreeProP/SenMatrix/TorsionPointEvaluation.lean) |
 | InnerNilpotentPart | 1 | [Shapiro/IdentityTheorem](IdentityTheorem.lean) → [RankBound/AnalyticHypotheses](../../../InnerNilpotentPart/RankBound/AnalyticHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

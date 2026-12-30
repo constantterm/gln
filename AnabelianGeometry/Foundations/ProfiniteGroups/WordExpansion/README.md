@@ -16,17 +16,50 @@ One exit from this directory is [Expansion](Expansion.lean), imported by [Profin
 
 [WordExpansion/Expansion](Expansion.lean) → [DeterminantLaw/TwoLetters](../DeterminantLaw/TwoLetters.lean) → … 20 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Expansion.lean](Expansion.lean#L87) at line 87
+## Statement of `length_le_wordWeight`
 
-~~~lean
-theorem word_expansion_holds : AuxiliaryStatementTwentyNine := by
-~~~
+In this directory, [WordExpansion.WeightedSumEmptyWord](WeightedSumEmptyWord.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeightedSumContinuity.lean](WeightedSumContinuity.lean#L23) at line 23
+- $\lbrace d : \mathbb{N} \rbrace$
 
-~~~lean
-theorem continuous_sumOverWordsWeightLe (l : ℕ) [Fact l.Prime] {F : Type} [Group F] [TopologicalSpace F] {d : ℕ}
-~~~
+- $( w : \mathsf{List} \thinspace ( \mathsf{Fin} \thinspace d ) )$
+
+The conclusion is
+
+$$
+w . \mathsf{length} \le \mathsf{wordWeight}_{2} \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem length_le_wordWeight
+    {d : ℕ}
+    (w : List (Fin d)) :
+    w.length ≤ wordWeight₂ w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WordWeights"]
+    m1["WeightedSumEmptyWord"]
+    m2["WeightedSumCons"]
+    m3["Statement"]
+    m4["WeightedSumContinuity"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[WeightFiltration.WordWeights](../WeightFiltration/WordWeights.lean) · [WordExpansion.WeightedSumEmptyWord](WeightedSumEmptyWord.lean) · [WordExpansion.WeightedSumCons](WeightedSumCons.lean) · [DeterminantLaw.Statement](../DeterminantLaw/Statement.lean) · [WordExpansion.WeightedSumContinuity](WeightedSumContinuity.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeterminantLaw | 1 | [WordExpansion/Expansion](Expansion.lean) → [DeterminantLaw/TwoLetters](../DeterminantLaw/TwoLetters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

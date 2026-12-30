@@ -16,17 +16,47 @@ One exit from this directory is [BlockRenaming](BlockRenaming.lean), imported by
 
 [Words/BlockRenaming](BlockRenaming.lean) → [ExactJets/Exactness](../Exactness.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BlockRenaming.lean](BlockRenaming.lean#L60) at line 60
+## Statement of `normal_mapFiltration_iff`
 
-~~~lean
-theorem isUnimodularVector_eA_one : IsUnimodularVector (eA 1 : AA p m) := isUnimodularVector_of_coord_eq_one (l := 1) (by simp)
-~~~
+In this directory, [Words.Pullback](Pullback.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Pullback.lean](Pullback.lean#L62) at line 62
+- $\lbrace x : \Omega . F \rbrace$
 
-~~~lean
-theorem ExactModuleLaws.pull (mass : Ω.mass = M.mass) (z : ExactModuleLaws m κ ζ) : ExactModuleLaws m κ ζ₀ where
-~~~
+The conclusion is
+
+$$
+\mathsf{Normal} \thinspace ( \mathsf{mapFiltration}_{2} \thinspace \varphi \thinspace h \thinspace x ) \leftrightarrow \mathsf{Normal} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem normal_mapFiltration_iff
+    {x : Ω.F} :
+    Normal (mapFiltration₂ φ h x) ↔ Normal x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LengthPreservingMaps"]
+    m1["Pullback"]
+    m2["Gradings"]
+    m3["Normality"]
+    m4["Words"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[DefinableSubmodules.LengthPreservingMaps](../../../Preliminaries/DefinableSubmodules/LengthPreservingMaps.lean) · [Words.Pullback](Pullback.lean) · [ExactJets.Gradings](../Gradings.lean) · [Frames.Normality](../../../../NumberFields/AllDegrees/JetContinuation/Frames/Normality.lean) · [ExactJets.Words](../Words.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Exactness.lean | 1 | [Words/BlockRenaming](BlockRenaming.lean) → [ExactJets/Exactness](../Exactness.lean) |
 | NumberFields | 1 | [Words/Pullback](Pullback.lean) → [Frames/Normality](../../../../NumberFields/AllDegrees/JetContinuation/Frames/Normality.lean) |
 | Words.lean | 1 | [Words/Pullback](Pullback.lean) → [ExactJets/Words](../Words.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

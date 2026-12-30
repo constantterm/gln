@@ -16,17 +16,55 @@ One exit from this directory is [ValuationExtension/RetractionInequality/Main](V
 
 [RetractionInequality/Main](ValuationExtension/RetractionInequality/Main.lean) → [Congruence/Main](../../Congruence/Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ValuationExtension/RetractionInequality/Main.lean](ValuationExtension/RetractionInequality/Main.lean#L98) at line 98
+## Statement of `minimiser`
 
-~~~lean
-theorem dot_le_of_true (r : On Rᶜ Y) (y : A.S.V.Subsheaf Y) {α a} (n : Nef α) (n' : Nef ((a, 0) - α)) :
-~~~
+In this directory, [TwoPrimes.ProportionsAndHulls](ProportionsAndHulls.lean#L157) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenericPlaces/Main.lean](GenericPlaces/Main.lean#L41) at line 41
+- $( Z )$
 
-~~~lean
-theorem typical_columns_piece : ∀ᶠ F in typicalFar W, ∀ N : Piece S, 0 < N.sys.rank → Levels.ColumnsFromRows (Grid.levels W) R F N.sys :=
-~~~
+- $( l : 0 \le \Lambda )$
+
+- $( e : 0 \lt \varepsilon )$
+
+The conclusion is
+
+$$
+\exists J \le Z , \mathsf{exc} \thinspace Z \thinspace J + \Lambda \cdot w . \mathsf{share} \thinspace A \thinspace ( \mathsf{up} \thinspace J ) \le w . \mathsf{hull} \thinspace \Lambda \thinspace ( \mathsf{up} \thinspace Z ) \thinspace A + \varepsilon
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem minimiser
+    (Z)
+    (l : 0 ≤ Λ)
+    (e : 0 < ε) :
+    ∃ J ≤ Z, exc Z J + Λ * w.share A (up J) ≤ w.hull Λ (up Z) A + ε
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["ProportionsAndHulls"]
+    m2["Embedding"]
+    m3["Basic"]
+    m4["Pencil"]
+    m5["UniformProportion"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SecondReduction.Defs](../Defs.lean) · [TwoPrimes.ProportionsAndHulls](ProportionsAndHulls.lean) · [SampledSystems.Embedding](../../Foundations/SampledSystems/Embedding.lean) · [Heights.Basic](../../Leaf/Heights/Basic.lean) · [TwoPrimes.Pencil](Pencil.lean) · [Fibre.UniformProportion](../../Congruence/Fibre/UniformProportion.lean)
 
 ## Subdirectories
 
@@ -76,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SteinbergForms | 2 | [GenericPlaces/Main](GenericPlaces/Main.lean) → [Local/Main](../../../SteinbergForms/Local/Main.lean) |
 | Defs.lean | 1 | [ValuationExtension/Retraction](ValuationExtension/Retraction.lean) → [SecondReduction/Defs](../Defs.lean) |
 | Frames | 1 | [TwoPrimes/Ultrapower](Ultrapower.lean) → [LargePrime/BoundedPencils](../Frames/LargePrime/BoundedPencils.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

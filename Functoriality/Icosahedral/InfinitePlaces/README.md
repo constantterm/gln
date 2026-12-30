@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [Functoriality/Ic
 
 [InfinitePlaces/Main](Main.lean) → [Icosahedral/InfinitesimalCharacterZero](../InfinitesimalCharacterZero.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `satNe`
 
-~~~lean
-theorem exactnessAtInfinitePlaces₂ : ExactnessAtInfinitePlaces := by
-~~~
+In this directory, [InfinitePlaces.EulerFactors](EulerFactors.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GammaSeparation.lean](GammaSeparation.lean#L77) at line 77
+- $\lbrace Z : \mathsf{Isob} \thinspace k \rbrace$
 
-~~~lean
-theorem gx (h : ArchimedeanGammaRegrouping) : GammaFactorExactness := by
-~~~
+- $\lbrace v : \mathbf{N1} . \mathsf{Pl} \thinspace k \rbrace$
+
+- $( \mathsf{hs} : \mathsf{SphI} \thinspace Z \thinspace v )$
+
+Here $\mathbf{N1}$ denotes `AutomorphicTensorProduct`.
+
+The conclusion is
+
+$$
+\forall a \in \mathsf{satI} \thinspace Z \thinspace v , a \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem satNe
+    {Z : Isob k}
+    {v : AutomorphicTensorProduct.Pl k}
+    (hs : SphI Z v) :
+    ∀ a ∈ satI Z v, a ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["EulerFactors"]
+    m2["NonvanishingRightOfHalf"]
+    m3["SatakeBounds"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[InfinitePlaces.Defs](Defs.lean) · [InfinitePlaces.EulerFactors](EulerFactors.lean) · [RankinSelbergData.NonvanishingRightOfHalf](../../SmallRank/LFunctions/RankinSelbergData/NonvanishingRightOfHalf.lean) · [Temperedness.SatakeBounds](../../SmallRank/AutomorphicForms/Temperedness/SatakeBounds.lean) · [InfinitePlaces.Main](Main.lean)
 
 ## Files here
 
@@ -61,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | InfinitesimalCharacterZero.lean | 1 | [InfinitePlaces/Main](Main.lean) → [Icosahedral/InfinitesimalCharacterZero](../InfinitesimalCharacterZero.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

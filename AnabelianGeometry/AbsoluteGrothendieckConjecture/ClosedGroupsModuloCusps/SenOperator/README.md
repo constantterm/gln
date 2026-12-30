@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [SenOperator/Main](Main.lean) → [ClosedGroupsModuloCusps/ClassTheorems](../ClassTheorems.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `exists_isFull_module_of_isOpen`
 
-~~~lean
-theorem b0_all : SenEigenvalueOnJetsAtOne p ∧ SenEigenvalueOfCoboundaryTwist p ∧ Sec0 p ∧ SenSectionChangeOnKoszulVectors p ∧ EquivariantMapCommutesSenOperator p ∧ SenOperatorOnJetEigenvectors p ∧ JetsO…
-~~~
+In this directory, [SenOperator.FullModule](FullModule.lean#L86) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LatticeMatrix.lean](LatticeMatrix.lean#L97) at line 97
+- $( V : \mathsf{Subgroup} \thinspace X . F )$
 
-~~~lean
-theorem b0_lat (hp : 3 ≤ p) (hHT : openActionHodgeTateData p d e act c up) :
-~~~
+- $( \mathsf{hV} : \mathsf{IsOpen} \thinspace ( V : \mathsf{Set} \thinspace X . F ) )$
+
+The conclusion is
+
+$$
+\exists M : \mathsf{Mod} \thinspace X , M . V = V \land M . \mathsf{IsFull}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_isFull_module_of_isOpen
+    (V : Subgroup X.F)
+    (hV : IsOpen (V : Set X.F)) :
+    ∃ M : Mod X, M.V = V ∧ M.IsFull
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MarkedModuleExistence"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>ClosedGroupsModuloCusps.SenOperator.FullModule"]
+    m2["OpenSubgroupPreimage"]
+    m3["Main"]
+    m4["Existence"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>ClosedGroupsModuloCusps.SenOperator.FullModule"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SenOperator.MarkedModuleExistence](MarkedModuleExistence.lean) · [SenOperator.FullModule](FullModule.lean) · [SenOperator.OpenSubgroupPreimage](OpenSubgroupPreimage.lean) · [GenusZeroAndOpenSubgroups.Main](../../GenusZeroAndOpenSubgroups/Main.lean) · [SenOperator.Existence](Existence.lean) · [SenOperator.FullModule](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ClosedGroupsModuloCusps/SenOperator/FullModule.lean)
 
 ## Files here
 
@@ -75,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CuspClasses | 3 | [SenOperator/Main](Main.lean) → [CuspClasses/Main](../CuspClasses/Main.lean) |
 | HomologyCharacter | 3 | [SenOperator/Existence](Existence.lean) → [Classes/Existence](../../HomologyCharacter/ClosedSurfaceGroups/Classes/Existence.lean) |
 | AllJets | 2 | [SenOperator/SenMatrix](SenMatrix.lean) → [JetCoordinates/Main](../../AllJets/JetCoordinates/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

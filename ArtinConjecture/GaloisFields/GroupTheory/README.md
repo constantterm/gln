@@ -16,11 +16,49 @@ One exit from this directory is [JordanTheorem/Main](JordanTheorem/Main.lean), i
 
 [JordanTheorem/Main](JordanTheorem/Main.lean) → [EpsilonStability/Main](../LFunctions/EpsilonStability/Main.lean) → … 11 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [JordanTheorem/Main.lean](JordanTheorem/Main.lean#L7) at line 7
+## Statement of `exists_conj_mem_unitary_of_finite`
 
-~~~lean
-theorem ArtinGalois.WeilRepBoundedConductorFiniteness.jordan_holds : ArtinGalois.WeilRepBoundedConductorFiniteness.Jordan := by
-~~~
+In this subtree, [JordanTheorem.Unitarization](JordanTheorem/Unitarization.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( n : \mathbb{N} )$
+
+- $( G : \mathsf{Subgroup} \thinspace ( \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace \mathbb{C} ) )$
+
+- $( \mathsf{hG} : \mathsf{Finite} \thinspace G )$
+
+The conclusion is
+
+$$
+\exists X : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace \mathbb{C} , \forall g \in G , ( ( X \cdot g \cdot X^{-1} : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace \mathbb{C} ) : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace \mathbb{C} ) \in \mathsf{unitary} \thinspace ( \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace \mathbb{C} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_conj_mem_unitary_of_finite
+    (n : ℕ)
+    (G : Subgroup (GL (Fin n) ℂ))
+    (hG : Finite G) :
+    ∃ X : GL (Fin n) ℂ, ∀ g ∈ G, ((X * g * X⁻¹ : GL (Fin n) ℂ) : Matrix (Fin n) (Fin n) ℂ) ∈ unitary (Matrix (Fin n) (Fin n) ℂ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Unitarization"]
+    m1["JordanTheorem.Main"]
+    m2["EpsilonStability.Main"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[JordanTheorem.Unitarization](JordanTheorem/Unitarization.lean) · [JordanTheorem.Main](JordanTheorem/Main.lean) · [EpsilonStability.Main](../LFunctions/EpsilonStability/Main.lean)
 
 ## Subdirectories
 
@@ -43,5 +81,3 @@ theorem ArtinGalois.WeilRepBoundedConductorFiniteness.jordan_holds : ArtinGalois
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LFunctions | 1 | [JordanTheorem/Main](JordanTheorem/Main.lean) → [EpsilonStability/Main](../LFunctions/EpsilonStability/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [BundleForm](BundleForm.lean), imported by [Line
 
 [SliceTransfer/BundleForm](BundleForm.lean) → [Purity/Statement](../Statement.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BundleForm.lean](BundleForm.lean#L12) at line 12
+## Statement of `ramifiedPlaces_subset_modulus`
 
-~~~lean
-theorem IsMax.lift {S n γ} (m : IsMax (D := D) (S := S) (n := n) Q γ) {G : Type} [CommGroup G] [TopologicalSpace G] [IsFiniteZpModule p G] [IsMulTorsionFree G]
-~~~
+In this directory, [SliceTransfer.ClassicalPoint](ClassicalPoint.lean#L64) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LeadingCoefficients.lean](LeadingCoefficients.lean#L125) at line 125
+- $( T : \mathsf{SliceModulus} \thinspace D )$
 
-~~~lean
-theorem val_form {A : Type} [NormedField C] [NormedAlgebra ℚ_[p] C] [IsUltrametricDist C] [NormedCommRing A] [NormedAlgebra C A] [CompleteSpace A]
-~~~
+The conclusion is
+
+$$
+D . \mathsf{pR} \subseteq T . S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ramifiedPlaces_subset_modulus
+    (T : SliceModulus D) :
+    D.pR ⊆ T.S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BoundaryLeadingForms"]
+    m1["ClassicalPoint"]
+    m2["LeadingForms"]
+    m3["Descent"]
+    m4["Purity"]
+    m5["Point"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SliceTransfer.BoundaryLeadingForms](BoundaryLeadingForms.lean) · [SliceTransfer.ClassicalPoint](ClassicalPoint.lean) · [SliceTransfer.LeadingForms](LeadingForms.lean) · [Overconvergence.Descent](../../Families/Overconvergence/Descent.lean) · [Slice.Purity](../../Slice/Purity.lean) · [Transfer.Point](../../../Complements/LinearMethod/Purity/Transfer/Point.lean)
 
 ## Files here
 
@@ -68,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Slice | 2 | [SliceTransfer/ClassicalPoint](ClassicalPoint.lean) → [Slice/Purity](../../Slice/Purity.lean) |
 | Bundles | 1 | [SliceTransfer/LeadingCoefficients](LeadingCoefficients.lean) → [Bundles/TameArcLimits](../../Bundles/TameArcLimits.lean) |
 | Statement.lean | 1 | [SliceTransfer/BundleForm](BundleForm.lean) → [Purity/Statement](../Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

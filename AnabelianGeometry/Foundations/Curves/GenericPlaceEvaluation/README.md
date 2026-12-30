@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [TraceFormula/Pic
 
 [GenericPlaceEvaluation/Main](Main.lean) → [PicardTorsion/ReductionPart01](../../TraceFormula/PicardTorsion/ReductionPart01.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L78) at line 78
+## Statement of `lt_one_iff`
 
-~~~lean
-theorem e_of_con2 (hCon : ConstantPlacesFixed) : DivisorExistence := by
-~~~
+In this directory, [GenericPlaceEvaluation.ValueRatio](ValueRatio.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DivisorClassDivisible.lean](DivisorClassDivisible.lean#L30) at line 30
+- $( A : \mathbf{N1} \thinspace F )$
 
-~~~lean
-theorem div_xi {k K Om F : Type} [Field k] [Field K] [Algebra k K] [Field Om] [Algebra K Om]
-~~~
+- $( x : F )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+A . \mathsf{valuation} \thinspace x \lt 1 \leftrightarrow x = 0 \lor x^{-1} \notin A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lt_one_iff
+    (A : ValuationSubring F)
+    (x : F) :
+    A.valuation x < 1 ↔ x = 0 ∨ x⁻¹ ∉ A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisEquivariance"]
+    m1["ValueRatio"]
+    m2["KummerPairingStatements"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[WeilPairing.GaloisEquivariance](../../CurvesGoodReduction/WeilPairing/GaloisEquivariance.lean) · [GenericPlaceEvaluation.ValueRatio](ValueRatio.lean) · [PicardTorsion.KummerPairingStatements](../../TraceFormula/PicardTorsion/KummerPairingStatements.lean) · [GenericPlaceEvaluation.Main](Main.lean)
 
 ## Files here
 
@@ -61,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TraceFormula | 1 | [GenericPlaceEvaluation/Main](Main.lean) → [PicardTorsion/ReductionPart01](../../TraceFormula/PicardTorsion/ReductionPart01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

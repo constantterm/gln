@@ -16,17 +16,47 @@ One exit from this directory is [RegularKernel](RegularKernel.lean), imported by
 
 [SecondLift/RegularKernel](RegularKernel.lean) → [Products/Main](../../Products/Main.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [RegularKernel.lean](RegularKernel.lean#L77) at line 77
+## Statement of `Second.mem_incl`
 
-~~~lean
-theorem Kernels.exists_columns (odd : ∀ {x}, Lies (.range GaussianFoundations.TestsBoundedBy.odd) x → Lies (.range GaussianFoundations.TestsBoundedBy.odd) (T x)) (a) :
-~~~
+In this directory, [SecondLift.MatrixSheafQuotient](MatrixSheafQuotient.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OddLift.lean](OddLift.lean#L138) at line 138
+- $\lbrace v \rbrace$
 
-~~~lean
-theorem exists_kernels [Algebra ℚ L] {ℓ} (small : HasNorm Y γ ℓ (slack d)) (pos : 0 ≤ γ.1) {M : Y.Mod H} (tidy : Tidy M) (A : Shown M) (T : Y.C →+* L)
-~~~
+The conclusion is
+
+$$
+v \in ( ( \mathsf{incl} \thinspace R \thinspace Z ) . \mathsf{app} \thinspace a ) . \mathsf{hom} . \mathsf{range} \leftrightarrow v . 1 \in \mathsf{full} \thinspace R \thinspace Z \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Second.mem_incl
+    {v} :
+    v ∈ ((incl R Z).app a).hom.range ↔ v.1 ∈ full R Z a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BlockMatrices"]
+    m1["MatrixSheafQuotient"]
+    m2["RegularSubspaces"]
+    m3["AmpleDegreeAxes"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SecondLift.BlockMatrices](BlockMatrices.lean) · [SecondLift.MatrixSheafQuotient](MatrixSheafQuotient.lean) · [ConstantExtension.RegularSubspaces](../Lift/ConstantExtension/RegularSubspaces.lean) · [Modules.AmpleDegreeAxes](../../Transport/Modules/AmpleDegreeAxes.lean) · [SecondLift.Main](Main.lean)
 
 ## Files here
 
@@ -76,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Products | 5 | [SecondLift/RegularKernel](RegularKernel.lean) → [Products/Main](../../Products/Main.lean) |
 | FirstMoment | 2 | [SecondLift/Defs](Defs.lean) → [FirstMoment/LiftedNorm](../FirstMoment/LiftedNorm.lean) |
 | Frame | 1 | [SecondLift/TameSequence](TameSequence.lean) → [Frame/SecondFactor](../Frame/SecondFactor.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

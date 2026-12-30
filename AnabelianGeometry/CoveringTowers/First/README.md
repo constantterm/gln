@@ -16,17 +16,49 @@ One exit from this directory is [Symplectic](Symplectic.lean), imported by [Cove
 
 [First/Symplectic](Symplectic.lean) → [Example/Multiplier](../Example/Multiplier.lean) → [Example/Conclusion](../Example/Conclusion.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Symplectic.lean](Symplectic.lean#L268) at line 268
+## Statement of `IsNonscalar.exists_level`
 
-~~~lean
-theorem eq_zero_of_transvection_eq_smul {v : l ⊕ l → F} {c : F} (h : transvection v 1 = c • 1) :
-~~~
+In this directory, [First.ScalarLevel](ScalarLevel.lean#L140) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L80) at line 80
+- $( \mathsf{hD} : \mathsf{IsNonscalar} \thinspace \sigma \thinspace D )$
 
-~~~lean
-theorem firstLayerStep : FirstLayerStep := by
-~~~
+The conclusion is
+
+$$
+\exists a \ne 0 , D \le \mathsf{level} \thinspace \sigma \thinspace a \land \neg D \le \mathsf{level} \thinspace \sigma \thinspace ( a + 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsNonscalar.exists_level
+    (hD : IsNonscalar σ D) :
+    ∃ a ≠ 0, D ≤ level σ a ∧ ¬D ≤ level σ (a + 1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Symplectic"]
+    m1["ScalarLevel"]
+    m2["Powerful"]
+    m3["Analytic"]
+    m4["LeadingTermsOfTraces"]
+    m5["Tangent"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[First.Symplectic](Symplectic.lean) · [First.ScalarLevel](ScalarLevel.lean) · [First.Powerful](Powerful.lean) · [First.Analytic](Analytic.lean) · [AsymmetricCurves.LeadingTermsOfTraces](../Exact/AsymmetricCurves/LeadingTermsOfTraces.lean) · [Image.Tangent](../Exact/Image/Tangent.lean)
 
 ## Files here
 
@@ -74,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Example | 3 | [First/Symplectic](Symplectic.lean) → [Example/Multiplier](../Example/Multiplier.lean) |
 | Forms | 1 | [First/Symplectic](Symplectic.lean) → [Unimodular/Similitude](../Forms/Unimodular/Similitude.lean) |
 | Generic | 1 | [First/Main](Main.lean) → [Generic/Realization](../Generic/Realization.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

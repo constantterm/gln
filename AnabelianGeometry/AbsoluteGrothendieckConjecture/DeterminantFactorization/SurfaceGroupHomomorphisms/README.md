@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [SurfaceGroupHomomorphisms/Main](Main.lean) → [DeterminantFactorization/AssociativityTheorem](../AssociativityTheorem.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L81) at line 81
+## Statement of `centralZModHom_mul_right_comm`
 
-~~~lean
-theorem freeRankTwoQuotient_holds₂ : SurfaceGroupFreeRankTwoCase p := by
-~~~
+In this directory, [SurfaceGroupHomomorphisms.Basic](Basic.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SplitLifting.lean](SplitLifting.lean#L31) at line 31
+- $( Z : \mathsf{centralZModHom} \thinspace p \thinspace P )$
 
-~~~lean
-theorem exists_open_isLocallyConstantHomOn_lift {U : Subgroup D} (hU : IsOpen (U : Set D)) (hS : Surf p U) {y y' : D} (hy : y ∈ U) (hy' : y' ∈ U)
-~~~
+- $( x \thinspace y : P )$
+
+- $( a : \mathsf{ZMod} \thinspace p )$
+
+The conclusion is
+
+$$
+x \cdot Z . z \thinspace a \cdot y = x \cdot y \cdot Z . z \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem centralZModHom_mul_right_comm
+    (Z : centralZModHom p P)
+    (x y : P)
+    (a : ZMod p) :
+    x * Z.z a * y = x * y * Z.z a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["SplitLifting"]
+    m2["Main"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[SurfaceGroupHomomorphisms.Basic](Basic.lean) · [SurfaceGroupHomomorphisms.SplitLifting](SplitLifting.lean) · [SurfaceGroupHomomorphisms.Main](Main.lean)
 
 ## Files here
 
@@ -56,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AssociativityTheorem.lean | 1 | [SurfaceGroupHomomorphisms/Main](Main.lean) → [DeterminantFactorization/AssociativityTheorem](../AssociativityTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [WhittakerNonvanishing/Main](Main.lean) → [WhittakerCoefficients/ColumnIntegralsVanish](../WhittakerCoefficients/ColumnIntegralsVanish.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L72) at line 72
+## Statement of `blockMatrix_add₃`
 
-~~~lean
-theorem ArtinGalois.GlobalWhittakerIntegral.whittakerNeZeroOfFourierUniqueness_holds : ArtinGalois.GlobalWhittakerIntegral.WhittakerNeZeroOfFourierUniqueness := by
-~~~
+In this directory, [WhittakerNonvanishing.ColumnVectors](ColumnVectors.lean#L115) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Invariance.lean](Invariance.lean#L132) at line 132
+- $\lbrace i \thinspace k : \mathbb{N} \rbrace$
 
-~~~lean
-theorem partialWhittaker_rational_mul (hΨ : ArtinGalois.F3G.IsAdeleClassAddChar Ψ) (hφ : Continuous φ)
-~~~
+- $( x \thinspace y : E \thinspace n \thinspace i \thinspace k \to A )$
+
+The conclusion is
+
+$$
+\mathsf{bE} \thinspace ( x + y ) = \mathsf{bE} \thinspace x + \mathsf{bE} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem blockMatrix_add₃
+    {i k : ℕ}
+    (x y : E n i k → A) :
+    bE (x + y) = bE x + bE y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GlobalIntegrals"]
+    m1["ColumnVectors"]
+    m2["Invariance"]
+    m3["BlockPositions"]
+    m4["ShearInvariance"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Whittaker.GlobalIntegrals](../../Statements/Whittaker/GlobalIntegrals.lean) · [WhittakerNonvanishing.ColumnVectors](ColumnVectors.lean) · [WhittakerNonvanishing.Invariance](Invariance.lean) · [WhittakerNonvanishing.BlockPositions](BlockPositions.lean) · [ProductMeasures.ShearInvariance](../../MeasureTheory/ProductMeasures/ShearInvariance.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 2 | [WhittakerNonvanishing/Main](Main.lean) → [Assembly/HidaTower](../../../SolubleLayers/LinearMethod/Assembly/HidaTower.lean) |
 | WhittakerCoefficients | 2 | [WhittakerNonvanishing/Main](Main.lean) → [WhittakerCoefficients/ColumnIntegralsVanish](../WhittakerCoefficients/ColumnIntegralsVanish.lean) |
 | HeckeAlgebras | 1 | [WhittakerNonvanishing/Main](Main.lean) → [SelectedVectors/GenericComponents](../../HeckeAlgebras/SelectedVectors/GenericComponents.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

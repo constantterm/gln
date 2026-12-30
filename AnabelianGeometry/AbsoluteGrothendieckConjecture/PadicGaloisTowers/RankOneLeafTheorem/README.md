@@ -16,17 +16,54 @@ One exit from this directory is [GaloisPreliminaries](GaloisPreliminaries.lean),
 
 [RankOneLeafTheorem/GaloisPreliminaries](GaloisPreliminaries.lean) → [CyclotomicKernelFixedField/FixedElements](../../SenDataFromTilt/CyclotomicKernelFixedField/FixedElements.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GaloisPreliminaries.lean](GaloisPreliminaries.lean#L14) at line 14
+## Statement of `unramifiedDiscreteProps_holds`
 
-~~~lean
-theorem unramifiedDiscreteProps_holds (p : ℕ) [Fact p.Prime] : unramifiedDiscreteProps p := (unramified_galois_inputs_hold p).toTail2
-~~~
+In this directory, [RankOneLeafTheorem.GaloisPreliminaries](GaloisPreliminaries.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L23) at line 23
+- $( p : \mathbb{N} )$
 
-~~~lean
-theorem exists_rank_two_leafBundleDecomposes₂ (p : ℕ) [Fact p.Prime] (hp3 : 3 ≤ p) :
-~~~
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+Here $\mathbf{N1}$ denotes `unramifiedDiscreteProps`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unramifiedDiscreteProps_holds
+    (p : ℕ)
+    [Fact p.Prime] :
+    unramifiedDiscreteProps p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IrreducibleReduction"]
+    m1["GaloisPreliminaries"]
+    m2["FiniteExtension<br/>Automorphisms"]
+    m3["GaloisHypotheses"]
+    m4["Main"]
+    m5["FixedElements"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CyclotomicReduction.IrreducibleReduction](../CyclotomicReduction/IrreducibleReduction.lean) · [RankOneLeafTheorem.GaloisPreliminaries](GaloisPreliminaries.lean) · [GaloisAutomorphisms.FiniteExtensionAutomorphisms](../GaloisAutomorphisms/FiniteExtensionAutomorphisms.lean) · [LeafTheoremInstance.GaloisHypotheses](../../MultiplicativeFormalGroupLeaf/LeafTheoremInstance/GaloisHypotheses.lean) · [RankOneLeafTheorem.Main](Main.lean) · [CyclotomicKernelFixedField.FixedElements](../../SenDataFromTilt/CyclotomicKernelFixedField/FixedElements.lean)
 
 ## Files here
 
@@ -61,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 1 | [RankOneLeafTheorem/Main](Main.lean) → [RankOneLeafTheorem/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/PadicGaloisTowers/RankOneLeafTheorem/Main.lean) |
 | GaussFieldsAbelConverse | 1 | [RankOneLeafTheorem/GaloisPreliminaries](GaloisPreliminaries.lean) → [TwistedCohomology/OrthonormalBasis](../../GaussFieldsAbelConverse/TwistedCohomology/OrthonormalBasis.lean) |
 | HodgeTateRankTwoLattice | 1 | [RankOneLeafTheorem/Main](Main.lean) → [FontaineTheta/NormOfPeriod](../../HodgeTateRankTwoLattice/FontaineTheta/NormOfPeriod.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

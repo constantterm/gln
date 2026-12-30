@@ -16,17 +16,57 @@ One exit from this directory is [PowerSeries](PowerSeries.lean), imported by [Cl
 
 [SpectralNormBound/PowerSeries](PowerSeries.lean) → [TorsionCoset/SpectralNormBound](../SpectralNormBound.lean) → … 14 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [PowerSeries.lean](PowerSeries.lean#L20) at line 20
+## Statement of `torsionSubstVar_mem_tateAlgebraEqualRadius`
 
-~~~lean
-theorem snorm_jet_torsionPullbackCp_le (hp3 : 3 ≤ p) (O : baseLyingOverHodgeTateDatum d' e' act' c' up' S) (Y : leafFunctionData S L)
-~~~
+In this directory, [SpectralNormBound.Generators](Generators.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Generators.lean](Generators.lean#L61) at line 61
+- $( \mathsf{hq} : \mathbf{N1} \thinspace q )$
 
-~~~lean
-theorem subst_torsionSubstVar_monomial (hq : preservesLattice q) (I : Fin h →₀ ℕ) (a : ℂ_[p]) :
-~~~
+- $( n : \mathbb{N} )$
+
+- $( i : \mathsf{Fin} \thinspace h )$
+
+Here $\mathbf{N1}$ denotes `preservesLattice`, $\mathbf{N2}$ denotes `torsionSubstVar`, $\mathbf{N3}$ denotes `tateAlgebraEqualRadius`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace O \thinspace Y \thinspace q \thinspace \mathsf{ze} \thinspace i \in \mathbf{N3} \thinspace \mathsf{Cp} \thinspace S . g \thinspace ( Y . \mathsf{rho} \thinspace n )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem torsionSubstVar_mem_tateAlgebraEqualRadius
+    (hq : preservesLattice q)
+    (n : ℕ)
+    (i : Fin h) :
+    torsionSubstVar O Y q ze i ∈ tateAlgebraEqualRadius Cp S.g (Y.rho n)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CyclotomicRadii"]
+    m1["Generators"]
+    m2["IsogenyComponents"]
+    m3["Pullback"]
+    m4["PowerSeries"]
+    m5["Monomials"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FormalGroupOperator.CyclotomicRadii](../../../../SenDataFromTilt/FormalGroupOperator/CyclotomicRadii.lean) · [SpectralNormBound.Generators](Generators.lean) · [LeafBundleTheorem.IsogenyComponents](../../../../PadicPeriodAnalysis/LeafBundleTheorem/IsogenyComponents.lean) · [TorsionCoset.Pullback](../Pullback.lean) · [SpectralNormBound.PowerSeries](PowerSeries.lean) · [TorsionPullback.Monomials](../../../../SenDataSplitting/TorsionTranslateSplitting/TorsionPullback/Monomials.lean)
 
 ## Files here
 
@@ -56,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SenDataSplitting | 2 | [SpectralNormBound/PowerSeries](PowerSeries.lean) → [TorsionPullback/SectionGaussBound](../../../../SenDataSplitting/TorsionTranslateSplitting/TorsionPullback/SectionGaussBound.lean) |
 | SpectralNormBound.lean | 1 | [SpectralNormBound/PowerSeries](PowerSeries.lean) → [TorsionCoset/SpectralNormBound](../SpectralNormBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

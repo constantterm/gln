@@ -16,17 +16,52 @@ One exit from this directory is [FrobeniusPowerSums](FrobeniusPowerSums.lean), i
 
 [AbelianSurfaceModularity/FrobeniusPowerSums](FrobeniusPowerSums.lean) → [BaseChange/EulerPolynomials](../../../../Reciprocity/RegularWeight/AutomorphicForms/BaseChange/EulerPolynomials.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FrobeniusPowerSums.lean](FrobeniusPowerSums.lean#L166) at line 166
+## Statement of `map_mem_primeTransport_iff`
 
-~~~lean
-theorem tr_formula (ι : Ql l ≃+* ℂ) {r : Rep n (Ql l)} {r' : Rep n' (Ql l)} (hr : IsHom (Gal k') r') {d : ℕ} {σ : Fin d → G}
-~~~
+In this directory, [AbelianSurfaceModularity.TensorProduct](TensorProduct.lean#L155) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AuxiliaryCurve.lean](AuxiliaryCurve.lean#L148) at line 148
+- $( P : \mathsf{Ideal} \thinspace \mathsf{Zb} )$
 
-~~~lean
-theorem curveP : CurveP := by
-~~~
+- $( x : \mathsf{Zb} )$
+
+The conclusion is
+
+$$
+\mathsf{th} \thinspace k \thinspace x \in \mathsf{pP} \thinspace k \thinspace P \leftrightarrow x \in P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem map_mem_primeTransport_iff
+    (P : Ideal Zb)
+    (x : Zb) :
+    th k x ∈ pP k P ↔ x ∈ P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SolubleRadical"]
+    m1["TensorProduct"]
+    m2["StatementComparison"]
+    m3["ReciprocityStatements"]
+    m4["InfinitesimalCharacters"]
+    m5["PotentiallyAbelian"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SolubleTransfers.SolubleRadical](../../Assembly/SolubleTransfers/SolubleRadical.lean) · [AbelianSurfaceModularity.TensorProduct](TensorProduct.lean) · [SolubleTransfers.StatementComparison](../../Assembly/SolubleTransfers/StatementComparison.lean) · [ArtinMap.ReciprocityStatements](../../ClassFieldTheory/ArtinMap/ReciprocityStatements.lean) · [AbelianSurfaceModularity.InfinitesimalCharacters](InfinitesimalCharacters.lean) · [AbelianSurfaces.PotentiallyAbelian](../../Assembly/AbelianSurfaces/PotentiallyAbelian.lean)
 
 ## Files here
 
@@ -74,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinConjecture | 3 | [AbelianSurfaceModularity/FrobeniusPowerSums](FrobeniusPowerSums.lean) → [CentralCharacterLaws/Uniformizer](../../../../ArtinConjecture/GaloisFields/AutomorphicForms/CentralCharacterLaws/Uniformizer.lean) |
 | EllipticCurves | 2 | [AbelianSurfaceModularity/AuxiliaryCurve](AuxiliaryCurve.lean) → [AuxiliaryCurves/TwoTorsionFamily](../../EllipticCurves/AuxiliaryCurves/TwoTorsionFamily.lean) |
 | Reciprocity | 1 | [AbelianSurfaceModularity/FrobeniusPowerSums](FrobeniusPowerSums.lean) → [BaseChange/EulerPolynomials](../../../../Reciprocity/RegularWeight/AutomorphicForms/BaseChange/EulerPolynomials.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

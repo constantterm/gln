@@ -16,17 +16,49 @@ One exit from this directory is [RankOneCharacter](RankOneCharacter.lean), impor
 
 [InductionSupport/RankOneCharacter](RankOneCharacter.lean) → [LocalComponents/LocalData](../LocalComponents/LocalData.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RankOneCharacter.lean](RankOneCharacter.lean#L71) at line 71
+## Statement of `tens_one`
 
-~~~lean
-theorem isSum_of_reindex {x : LocalCorrespondence.LF} {n : ℕ} {ι κ : Type} [Fintype ι] [Fintype κ] {U : ι → LocalCorrespondence.WD x 1} {V : LocalCorrespondence.WD x n}
-~~~
+In this directory, [InductionSupport.CharacterMultiplicities](CharacterMultiplicities.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L88) at line 88
+- $( s : \mathsf{Multiset} \thinspace \mathbb{C} )$
 
-~~~lean
-theorem ArtinGalois.Fam.l3b_holds : ArtinGalois.Fam.L3b := by
-~~~
+The conclusion is
+
+$$
+\mathsf{tens} \thinspace s \thinspace \lbrace 1 \rbrace = s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tens_one
+    (s : Multiset ℂ) :
+    tens s {1} = s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DualConjugateTwist"]
+    m1["CharacterMultiplicities"]
+    m2["EulerPolynomials"]
+    m3["CoreHypotheses"]
+    m4["EulerFactors"]
+    m5["SupportComparison"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CuspidalBasics.DualConjugateTwist](../../../../Functoriality/SmallRank/AutomorphicForms/CuspidalBasics/DualConjugateTwist.lean) · [InductionSupport.CharacterMultiplicities](CharacterMultiplicities.lean) · [WeakLifts.EulerPolynomials](../../../../Functoriality/SmallRank/AutomorphicForms/WeakLifts/EulerPolynomials.lean) · [TensorProduct.CoreHypotheses](../../../../Functoriality/SmallRank/Assembly/TensorProduct/CoreHypotheses.lean) · [InductionSupport.EulerFactors](EulerFactors.lean) · [InductionSupport.SupportComparison](SupportComparison.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClassFieldTheory | 2 | [InductionSupport/RankOneCharacter](RankOneCharacter.lean) → [UnramifiedCharacters/TrivialOnNorms](../../ClassFieldTheory/UnramifiedCharacters/TrivialOnNorms.lean) |
 | PadicGroups | 2 | [InductionSupport/Main](Main.lean) → [TorusSupport/Main](../../PadicGroups/TorusSupport/Main.lean) |
 | AllFieldsProofs | 1 | [InductionSupport/RankOneCharacter](RankOneCharacter.lean) → [DeterminantChebotarev/Main](../../../AllFieldsProofs/AdelicLevels/DeterminantChebotarev/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

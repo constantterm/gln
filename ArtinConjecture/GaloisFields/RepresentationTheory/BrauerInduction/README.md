@@ -16,17 +16,57 @@ One exit from this directory is [InducedHeckeCharacters](InducedHeckeCharacters.
 
 [BrauerInduction/InducedHeckeCharacters](InducedHeckeCharacters.lean) → [OperationsPreservation/InducedTraces](../../GaloisRepresentations/OperationsPreservation/InducedTraces.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InducedHeckeCharacters.lean](InducedHeckeCharacters.lean#L47) at line 47
+## Statement of `ex_deg`
 
-~~~lean
-theorem piece (hM : Main) (hO : Ops) (hA : ArtinGalois.ArtinFamilyInduction.ArtinInductionCompatibility) {a : LocalCorrespondence.ArtinMapFamily} {ε : LocalCorrespondence.EpsilonFactorFunction} {r : Loc…
-~~~
+In this directory, [BrauerInduction.InducedHeckeCharacters](InducedHeckeCharacters.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IdentityOfFamilies.lean](IdentityOfFamilies.lean#L38) at line 38
+- $( h : \mathbf{N1} . \mathsf{LLC} )$
 
-~~~lean
-theorem ArtinGalois.ConditionalReductions.nBrauerD_holds : ArtinGalois.ConditionalReductions.NBrauerD := by
-~~~
+- $( x : \mathbf{N1} . \mathsf{LF} )$
+
+- $( m : \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `LocalCorrespondence`.
+
+The conclusion is
+
+$$
+\exists w : x . W , \mathbf{N1} . \mathsf{LF} . \mathsf{deg} \thinspace w = - ( m : \mathbb{Z} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex_deg
+    (h : LocalCorrespondence.LLC)
+    (x : LocalCorrespondence.LF)
+    (m : ℕ) :
+    ∃ w : x.W, LocalCorrespondence.LF.deg w = -(m : ℤ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FixedFieldsAndAverages"]
+    m1["InducedHeckeCharacters"]
+    m2["ArtinRestriction"]
+    m3["ArtinInduction"]
+    m4["IdentityOfFamilies"]
+    m5["InducedTraces"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[BrauerInduction.FixedFieldsAndAverages](FixedFieldsAndAverages.lean) · [BrauerInduction.InducedHeckeCharacters](InducedHeckeCharacters.lean) · [LocalConstants.ArtinRestriction](../../LFunctions/LocalConstants/ArtinRestriction.lean) · [BaseChange.ArtinInduction](../../Statements/BaseChange/ArtinInduction.lean) · [BrauerInduction.IdentityOfFamilies](IdentityOfFamilies.lean) · [OperationsPreservation.InducedTraces](../../GaloisRepresentations/OperationsPreservation/InducedTraces.lean)
 
 ## Files here
 
@@ -59,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [BrauerInduction/BrauerTheorem](BrauerTheorem.lean) → [InductionBaseChange/Main](../../Assembly/InductionBaseChange/Main.lean) |
 | GaloisRepresentations | 2 | [BrauerInduction/InducedHeckeCharacters](InducedHeckeCharacters.lean) → [OperationsPreservation/InducedTraces](../../GaloisRepresentations/OperationsPreservation/InducedTraces.lean) |
 | SolubleLayers | 2 | [BrauerInduction/IdentityOfFamilies](IdentityOfFamilies.lean) → [Layers/Assembly](../../../SolubleLayers/Main/Layers/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

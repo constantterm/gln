@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [SteinbergRankThr
 
 [Diagonals/Main](Main.lean) → [Shimura/SpecialPointLines](../../Shimura/SpecialPointLines.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L25) at line 25
+## Statement of `isBox_extend`
 
-~~~lean
-theorem IsLine.exists_special (l : IsLine F 𝒜 m C) :
-~~~
+In this directory, [Diagonals.FrameGroups](FrameGroups.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CurveStructure.lean](CurveStructure.lean#L140) at line 140
+- $\lbrace A \thinspace B \rbrace$
 
-~~~lean
-theorem IsLine.full (l : IsLine F 𝒜 m C) : IsLine F 𝒜 m C.full := ⟨l.level, l.full_frames ▸ (isLine_line F 𝒜 l.level).frame⟩
-~~~
+The conclusion is
+
+$$
+\mathsf{IsBox} \thinspace ( \mathsf{extend} \thinspace 1 \thinspace \alpha ) \thinspace A \thinspace B \leftrightarrow \mathsf{IsBox} \thinspace \alpha \thinspace ( F . \mathsf{toDiv} \thinspace A ) \thinspace ( F . \mathsf{toDiv} \thinspace B )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isBox_extend
+    {A B} :
+    IsBox (extend 1 α) A B ↔ IsBox α (F.toDiv A) (F.toDiv B)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Frames"]
+    m1["FrameGroups"]
+    m2["AffineGroup"]
+    m3["ProfilePolynomial"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Curve.Frames](../../../MaassForms/Curve/Frames.lean) · [Diagonals.FrameGroups](FrameGroups.lean) · [Sites.AffineGroup](../Sites/AffineGroup.lean) · [Diagonals.ProfilePolynomial](ProfilePolynomial.lean)
 
 ## Files here
 
@@ -65,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Rationality | 1 | [Diagonals/Main](Main.lean) → [Rationality/Descent](../Rationality/Descent.lean) |
 | Shimura | 1 | [Diagonals/Main](Main.lean) → [Shimura/SpecialPointLines](../../Shimura/SpecialPointLines.lean) |
 | SmallSubfields | 1 | [Diagonals/Main](Main.lean) → [SmallSubfields/Compactness](../SmallSubfields/Compactness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

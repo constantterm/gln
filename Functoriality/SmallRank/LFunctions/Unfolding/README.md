@@ -16,17 +16,49 @@ One exit from this directory is [ContragredientInvolution](ContragredientInvolut
 
 [Unfolding/ContragredientInvolution](ContragredientInvolution.lean) → [CuspidalBasics/DualConjugateTwist](../../AutomorphicForms/CuspidalBasics/DualConjugateTwist.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ContragredientInvolution.lean](ContragredientInvolution.lean#L256) at line 256
+## Statement of `sec_star_iff`
 
-~~~lean
-theorem sec_false (hn : 1 ≤ n) (hρ : l.Cusp ρ) {du : Bool} (h : Sec C M ρ du f) :
-~~~
+In this directory, [Unfolding.ContragredientInvolution](ContragredientInvolution.lean#L250) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AbstractUnfolding.lean](AbstractUnfolding.lean#L33) at line 33
+- $( \mathsf{hn} : 1 \le n )$
 
-~~~lean
-theorem zero_term [ν.IsMulRightInvariant] {κ : Type} [Group κ] (a : κ →* H)
-~~~
+The conclusion is
+
+$$
+\mathsf{Sec} \thinspace C \thinspace M \thinspace \rho \thinspace \mathsf{true} \thinspace f \leftrightarrow \mathsf{Sec} \thinspace C \thinspace M \thinspace ( \mathsf{star} \rho \thinspace \rho ) \thinspace \mathsf{false} \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sec_star_iff
+    (hn : 1 ≤ n) :
+    Sec C M ρ true f ↔ Sec C M (starρ ρ) false f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProductMeasures"]
+    m1["ContragredientInvolution"]
+    m2["StrongApproximation"]
+    m3["ThetaEisenstein<br/>Statements"]
+    m4["FourierExpansion"]
+    m5["DualConjugateTwist"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AdelicGroups.ProductMeasures](../../Adeles/AdelicGroups/ProductMeasures.lean) · [Unfolding.ContragredientInvolution](ContragredientInvolution.lean) · [AdelicGroups.StrongApproximation](../../Adeles/AdelicGroups/StrongApproximation.lean) · [SymplecticTransfer.ThetaEisensteinStatements](../../Statements/SymplecticTransfer/ThetaEisensteinStatements.lean) · [Unfolding.FourierExpansion](FourierExpansion.lean) · [CuspidalBasics.DualConjugateTwist](../../AutomorphicForms/CuspidalBasics/DualConjugateTwist.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 14 | [Unfolding/ContragredientInvolution](ContragredientInvolution.lean) → [CuspidalBasics/DualConjugateTwist](../../AutomorphicForms/CuspidalBasics/DualConjugateTwist.lean) |
 | Assembly | 2 | [Unfolding/FunctionalEquation](FunctionalEquation.lean) → [SymplecticTransfer/ReducedHypotheses](../../Assembly/SymplecticTransfer/ReducedHypotheses.lean) |
 | UnitaryZetaIntegrals | 1 | [Unfolding/FunctionalEquationOnLine](FunctionalEquationOnLine.lean) → [UnitaryZetaIntegrals/FunctionalEquation](../UnitaryZetaIntegrals/FunctionalEquation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

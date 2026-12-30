@@ -16,17 +16,57 @@ One exit from this directory is [Statement](Statement.lean), imported by [Residu
 
 [SubspaceCounting/Statement](Statement.lean) → [Foundations/Statements](../Statements.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L9) at line 9
+## Statement of `exists_mem_forall_notMem_of_finite`
 
-~~~lean
-noncomputable def memCount {ι : Type*} (B : ι → Submodule K V) (x : V) : ℕ :=
-~~~
+In this directory, [SubspaceCounting.Main](Main.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L294) at line 294
+- $[ \mathsf{Infinite} \thinspace K ]$
 
-~~~lean
-theorem witness_thm :
-~~~
+- $( W : \mathsf{Submodule} \thinspace K \thinspace V )$
+
+- $( S : \mathsf{Set} \thinspace ( \mathsf{Submodule} \thinspace K \thinspace V ) )$
+
+- $( \mathsf{hS} : S . \mathsf{Finite} )$
+
+- $( h : \forall p \in S , \neg W \le p )$
+
+The conclusion is
+
+$$
+\exists x \in W , \forall p \in S , x \notin p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_forall_notMem_of_finite
+    [Infinite K]
+    (W : Submodule K V)
+    (S : Set (Submodule K V))
+    (hS : S.Finite)
+    (h : ∀ p ∈ S, ¬ W ≤ p) :
+    ∃ x ∈ W, ∀ p ∈ S, x ∉ p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Main"]
+    m2["Statements"]
+    m3["RootCongruence"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SubspaceCounting.Statement](Statement.lean) · [SubspaceCounting.Main](Main.lean) · [Foundations.Statements](../Statements.lean) · [FixedFieldTower.RootCongruence](../../../HodgeTateWeights/FixedFieldTower/RootCongruence.lean)
 
 ## Files here
 
@@ -44,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Statements.lean | 2 | [SubspaceCounting/Main](Main.lean) → [Foundations/Statements](../Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

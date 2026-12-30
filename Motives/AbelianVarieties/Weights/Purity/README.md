@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [AbelianVarieties
 
 [Purity/Main](Main.lean) → [Weights/Main](../Main.lean) → … 5 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L72) at line 72
+## Statement of `card`
 
-~~~lean
-theorem weightDecomposition (H : SystemPurity ℓ) : WeightDecomposition ℓ := by
-~~~
+In this directory, [Purity.EigenvalueMultisets](EigenvalueMultisets.lean#L126) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L8) at line 8
+- $( h : \mathsf{IsSpec} \thinspace m )$
 
-~~~lean
-def weightPart {M : Type} [Field M] (Q : M[X]) (r : ℝ) : M[X] :=
-~~~
+The conclusion is
+
+$$
+\exists d , \forall \sigma , ( m \thinspace \sigma ) . \mathsf{card} = d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem card
+    (h : IsSpec m) :
+    ∃ d, ∀ σ, (m σ).card = d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Semisimple"]
+    m1["EigenvalueMultisets"]
+    m2["PureParts"]
+    m3["ExteriorPowers"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Representation.Semisimple](../Representation/Semisimple.lean) · [Purity.EigenvalueMultisets](EigenvalueMultisets.lean) · [Purity.PureParts](PureParts.lean) · [Purity.ExteriorPowers](ExteriorPowers.lean)
 
 ## Files here
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunction | 1 | [Purity/Defs](Defs.lean) → [LFunction/Main](../LFunction/Main.lean) |
 | Main.lean | 1 | [Purity/Main](Main.lean) → [Weights/Main](../Main.lean) |
 | Representation | 1 | [Purity/Defs](Defs.lean) → [Representation/IndependenceOfEll](../Representation/IndependenceOfEll.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

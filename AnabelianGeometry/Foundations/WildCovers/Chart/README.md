@@ -16,17 +16,44 @@ One exit from this directory is [UnitConditionGeometric](UnitConditionGeometric.
 
 [Chart/UnitConditionGeometric](UnitConditionGeometric.lean) → [CartierOperator/ComponentRegularity](../../Curves/CartierOperator/ComponentRegularity.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UnitConditionGeometric.lean](UnitConditionGeometric.lean#L70) at line 70
+## Statement of `thirtyFive_le_pred_mul_pred`
 
-~~~lean
-theorem exists_unif_form_expansion_unit_coeff (hBa : ReducedFormsAreBasis) {K F : Type} [Field K] [NumberField K]
-~~~
+In this directory, [Chart.NumericalBounds](NumericalBounds.lean#L77) gives the following theorem. Section variables and instances remain in scope.
 
-From [PicardFrobeniusFixedClasses.lean](PicardFrobeniusFixedClasses.lean#L159) at line 159
+The conclusion is
 
-~~~lean
-theorem frobenius_fixed_picZero_finite : FrobeniusFixedPicZeroFinite := by
-~~~
+$$
+\forall l \thinspace g : \mathbb{N} , 37 \le l \to 2 \le g \to 35 \le ( l - 1 ) \cdot ( g - 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem thirtyFive_le_pred_mul_pred :
+    ∀ l g : ℕ, 37 ≤ l → 2 ≤ g → 35 ≤ (l - 1) * (g - 1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GeometricData"]
+    m1["NumericalBounds"]
+    m2["Existence"]
+    m3["Assembly"]
+    m4["KummerData"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Chart.GeometricData](GeometricData.lean) · [Chart.NumericalBounds](NumericalBounds.lean) · [Chart.Existence](Existence.lean) · [Chart.Assembly](Assembly.lean) · [Chart.KummerData](KummerData.lean)
 
 ## Files here
 
@@ -85,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FundamentalGroups | 1 | [Chart/PicardFrobeniusFixedClasses](PicardFrobeniusFixedClasses.lean) → [FrobeniusEigenvectors/FrobeniusPeriods](../../FundamentalGroups/FrobeniusEigenvectors/FrobeniusPeriods.lean) |
 | ImplicitFunction | 1 | [Chart/GeometricData](GeometricData.lean) → [ImplicitFunction/Reexpansion](../ImplicitFunction/Reexpansion.lean) |
 | WildGroup | 1 | [Chart/KummerData](KummerData.lean) → [WildGroup/CurveLevel](../WildGroup/CurveLevel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

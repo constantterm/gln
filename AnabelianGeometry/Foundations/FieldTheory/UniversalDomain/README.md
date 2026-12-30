@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AbelianVarieties
 
 [UniversalDomain/Main](Main.lean) → [LevelImages/Main](../../AbelianVarieties/LevelImages/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `trdeg_mono`
 
-~~~lean
-theorem c0_of : C0 := by
-~~~
+In this directory, [UniversalDomain.TranscendenceDegreeCompositum](TranscendenceDegreeCompositum.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConstantField.lean](ConstantField.lean#L61) at line 61
+- $\lbrace E \thinspace E^{\prime} : \mathbf{N1} \thinspace K \thinspace \Omega \rbrace$
 
-~~~lean
-theorem k0_cl {K k Ω : Type} [Field K] [Field k] [Field Ω] [Algebra K k] [Algebra k Ω] [Algebra K Ω]
-~~~
+- $( h : E \le E^{\prime} )$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`.
+
+The conclusion is
+
+$$
+\mathsf{Algebra} . \mathsf{trdeg} \thinspace K \thinspace E \le \mathsf{Algebra} . \mathsf{trdeg} \thinspace K \thinspace E^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem trdeg_mono
+    {E E' : IntermediateField K Ω}
+    (h : E ≤ E') :
+    Algebra.trdeg K E ≤ Algebra.trdeg K E'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClosureOfCompositum"]
+    m1["Transcendence<br/>DegreeCompositum"]
+    m2["ResidueFieldEquality"]
+    m3["HeightDenominator"]
+    m4["TranscendenceDegree"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[UniversalDomain.ClosureOfCompositum](ClosureOfCompositum.lean) · [UniversalDomain.TranscendenceDegreeCompositum](TranscendenceDegreeCompositum.lean) · [GenericPointPairs.ResidueFieldEquality](../../Curves/GenericPointPairs/ResidueFieldEquality.lean) · [Annihilator.HeightDenominator](../../AbelianVarieties/Annihilator/HeightDenominator.lean) · [Annihilator.TranscendenceDegree](../../AbelianVarieties/Annihilator/TranscendenceDegree.lean)
 
 ## Files here
 
@@ -62,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 37 | [UniversalDomain/Main](Main.lean) → [DerivationReduction/SecondHalf](../../Curves/DerivationReduction/SecondHalf.lean) |
 | Assembly | 2 | [UniversalDomain/Main](Main.lean) → [ThetaFunctions/Jacobian](../../Assembly/ThetaFunctions/Jacobian.lean) |
 | FixedFields | 2 | [UniversalDomain/ClosureOfCompositum](ClosureOfCompositum.lean) → [FixedFields/TranscendentalElementMoved](../FixedFields/TranscendentalElementMoved.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

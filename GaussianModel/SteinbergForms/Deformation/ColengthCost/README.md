@@ -16,17 +16,45 @@ One exit from this directory is [Corank](Corank.lean), imported by [Deformation/
 
 [ColengthCost/Corank](Corank.lean) → [Generic/TensorProduct](../Generic/TensorProduct.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Corank.lean](Corank.lean#L140) at line 140
+## Statement of `sum_mono`
 
-~~~lean
-theorem ThetaConfigurationLe.square (h : p.ThetaConfigurationLe K p' θ ε) (e : 0 ≤ ε) : (p.tens p).ThetaConfigurationLe K (p'.tens p') θ ((p.size + p'.size) * ε) :=
-~~~
+In this directory, [ColengthCost.Basic](Basic.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L187) at line 187
+- $( l : \forall a , Y \thinspace a \le Y^{\prime} \thinspace a )$
 
-~~~lean
-theorem le_of_onto (t : Tendsto (fun i => (card (q.Row i) / card (p.Row i) : ℝ)) σ.𝒰 (𝓝 (q.size / p.size)))
-~~~
+The conclusion is
+
+$$
+p . \mathsf{sum} \thinspace R \thinspace Y \le p . \mathsf{sum} \thinspace R \thinspace Y^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sum_mono
+    (l : ∀ a, Y a ≤ Y' a) :
+    p.sum R Y ≤ p.sum R Y'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OperatorLatticeLengths"]
+    m1["Basic"]
+    m2["Corank"]
+    m3["ShortCokernel"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ColengthCost.OperatorLatticeLengths](OperatorLatticeLengths.lean) · [ColengthCost.Basic](Basic.lean) · [ColengthCost.Corank](Corank.lean) · [Tubes.ShortCokernel](../Tubes/ShortCokernel.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Chow | 1 | [ColengthCost/OperatorLatticeLengths](OperatorLatticeLengths.lean) → [Chow/LowJets](../Chow/LowJets.lean) |
 | FactorTheorem | 1 | [ColengthCost/Corank](Corank.lean) → [Length/CokernelLength](../../FactorTheorem/Length/CokernelLength.lean) |
 | Kernel | 1 | [ColengthCost/Corank](Corank.lean) → [Kernel/HasseJets](../Kernel/HasseJets.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

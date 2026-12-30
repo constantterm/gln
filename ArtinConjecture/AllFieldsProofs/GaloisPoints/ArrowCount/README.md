@@ -16,17 +16,48 @@ One exit from this directory is [ArrowsAtPoint](ArrowsAtPoint.lean), imported by
 
 [ArrowCount/ArrowsAtPoint](ArrowsAtPoint.lean) → [GaloisPoints/ArrowsWithCharts](../../../AllFields/GaloisPoints/ArrowsWithCharts.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ArrowsAtPoint.lean](ArrowsAtPoint.lean#L194) at line 194
+## Statement of `ratio_eq_one_iff`
 
-~~~lean
-theorem collides {v : F.Prime} (hv : Deep v) (h : z.pt.χ i (frob v) = z.pt.χ l (frob v)) :
-~~~
+In this directory, [ArrowCount.PointAtZero](PointAtZero.lean#L98) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PointAtZero.lean](PointAtZero.lean#L161) at line 161
+- $( i \thinspace l : \mathsf{Fin} \thinspace ( n + 1 ) )$
 
-~~~lean
-theorem loc_adj {i l : Fin (n + 1)} (hil : i.1 + 1 = l.1 ∨ l.1 + 1 = i.1) (v : F.Prime) (g : F.G) :
-~~~
+- $( g : F . G )$
+
+The conclusion is
+
+$$
+P . \mathsf{ratio} \thinspace i \thinspace l \thinspace g = 1 \leftrightarrow P . \chi \thinspace i \thinspace g = P . \chi \thinspace l \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ratio_eq_one_iff
+    (i l : Fin (n + 1))
+    (g : F.G) :
+    P.ratio i l g = 1 ↔ P.χ i g = P.χ l g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Continuity"]
+    m1["PointAtZero"]
+    m2["FreePoints"]
+    m3["ArrowsAtPoint"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Cochains.Continuity](../../../SolubleLayers/SelmerGroups/Cochains/Continuity.lean) · [ArrowCount.PointAtZero](PointAtZero.lean) · [GaloisPoints.FreePoints](../../../AllFields/GaloisPoints/FreePoints.lean) · [ArrowCount.ArrowsAtPoint](ArrowsAtPoint.lean)
 
 ## Files here
 
@@ -56,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [ArrowCount/ArrowsAtPoint](ArrowsAtPoint.lean) → [GaloisPoints/ArrowsWithCharts](../../../AllFields/GaloisPoints/ArrowsWithCharts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

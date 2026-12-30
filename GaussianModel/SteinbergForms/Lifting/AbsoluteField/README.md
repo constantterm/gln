@@ -16,17 +16,50 @@ One exit from this directory is [BundleCombinations](BundleCombinations.lean), i
 
 [AbsoluteField/BundleCombinations](BundleCombinations.lean) → [Embeddings/Pairing](../../Definite/WangSpecialCase/Embeddings/Pairing.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BundleCombinations.lean](BundleCombinations.lean#L211) at line 211
+## Statement of `RepHom.mem`
 
-~~~lean
-theorem exists_parts (c : W.Countable) (f : ∀ M, Cyc.Wide F (M.frame ()) w W → a.Flat M (j ·) ⊤ ⊥) (r : V.Countable) (d : Disjoint (U ∪ a.sites) V) :
-~~~
+In this directory, [AbsoluteField.Criterion](Criterion.lean#L144) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KunnethForFibres.lean](KunnethForFibres.lean#L122) at line 122
+- $( f : \mathsf{RepHom} \thinspace Q \thinspace Q^{\prime} )$
 
-~~~lean
-theorem Copies.kunneth [𝓜.S.Smooth] [IsRich N] (q : ℚ →+* IntegralOperators W.K) (int : Integrable e) (symm : ∀ g, e g⁻¹ = e g) {X : Bool → Frames W.K n} {U : Bool → Set Site}
-~~~
+- $\lbrace r \rbrace$
+
+The conclusion is
+
+$$
+r \in \mathsf{loc} \thinspace Q \to f . \mathsf{hom} \thinspace r \in \mathsf{loc} \thinspace Q^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem RepHom.mem
+    (f : RepHom Q Q')
+    {r} :
+    r ∈ loc Q → f.hom r ∈ loc Q'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Complement"]
+    m1["Criterion"]
+    m2["OverField"]
+    m3["Limit"]
+    m4["DeFinetti"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[RichFields.Complement](../../../MaassForms/RichFields/Complement.lean) · [AbsoluteField.Criterion](Criterion.lean) · [DeFinetti.OverField](../../../Ramanujan/Field/DeFinetti/OverField.lean) · [ConstantLabels.Limit](../../ConstantLabels/Limit.lean) · [AbsoluteField.DeFinetti](DeFinetti.lean)
 
 ## Files here
 
@@ -91,5 +124,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Crossing | 6 | [AbsoluteField/ExternalProducts](ExternalProducts.lean) → [Vectors/ExternalProduct](../../Crossing/Vectors/ExternalProduct.lean) |
 | Canonical | 4 | [AbsoluteField/KunnethForFibres](KunnethForFibres.lean) → [FlatField/GridSubfield](../../Canonical/RationalModel/FlatField/GridSubfield.lean) |
 | Definite | 1 | [AbsoluteField/BundleCombinations](BundleCombinations.lean) → [Embeddings/Pairing](../../Definite/WangSpecialCase/Embeddings/Pairing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Prolongation](Prolongation.lean), imported by [
 
 [GaussValuation/Prolongation](Prolongation.lean) → [SurfaceGroupActions/Main](../../Main.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Prolongation.lean](Prolongation.lean#L223) at line 223
+## Statement of `exists_rd_eq`
 
-~~~lean
-theorem gb3_of_ga1 : GaussValueGroupApproximation → DegreesAndIntegralBasis := by
-~~~
+In this directory, [GaussValuation.ResidueMap](ResidueMap.lean#L100) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ResidueFunctionField.lean](ResidueFunctionField.lean#L143) at line 143
+- $( w : \mathsf{Option} \thinspace ( T . I \times k ) )$
 
-~~~lean
-theorem ga0_of_gb1_gb2 : GaussValueGroup → GaussValuationApproximation → GaussFamilyFirstStatement := by
-~~~
+The conclusion is
+
+$$
+\exists j \thinspace \xi , \mathsf{rd} \thinspace \pi \thinspace T \thinspace j \thinspace \xi = w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_rd_eq
+    (w : Option (T.I × k)) :
+    ∃ j ξ, rd π T j ξ = w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RiemannRoch"]
+    m1["ResidueMap"]
+    m2["Reduction<br/>StatementsPart02"]
+    m3["Basis"]
+    m4["Prolongation"]
+    m5["Separation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[FunctionFields.RiemannRoch](../../../../AbsoluteGrothendieckConjecture/FunctionFields/RiemannRoch.lean) · [GaussValuation.ResidueMap](ResidueMap.lean) · [SurfaceGroupActions.ReductionStatementsPart02](../../ReductionStatementsPart02.lean) · [GaussValuation.Basis](Basis.lean) · [GaussValuation.Prolongation](Prolongation.lean) · [GaussValuation.Separation](Separation.lean)
 
 ## Files here
 
@@ -68,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 8 | [GaussValuation/Basis](Basis.lean) → [Assembly/Part01](../Assembly/Part01.lean) |
 | Main.lean | 8 | [GaussValuation/Basis](Basis.lean) → [SurfaceGroupActions/Main](../../Main.lean) |
 | Counting | 4 | [GaussValuation/ResidueMap](ResidueMap.lean) → [Counting/CharacterSeparation](../Counting/CharacterSeparation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

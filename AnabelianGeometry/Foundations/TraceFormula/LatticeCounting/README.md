@@ -16,17 +16,44 @@ One exit from this directory is [LatticeSum](LatticeSum.lean), imported by [Trac
 
 [LatticeCounting/LatticeSum](LatticeSum.lean) → [OrbitalIntegrals/BoundedFamily](../OrbitalIntegrals/BoundedFamily.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LatticeSum.lean](LatticeSum.lean#L30) at line 30
+## Statement of `tg_mem_kx_iff`
 
-~~~lean
-theorem latticeSum_of_moebius_inversion : E0 → ClosureApproximationDescent → TwistedClassNorms → SymmetricFunctionAlgebra.PosetMoebiusVanishing → MoebiusInversionSemilinear → OnePlaceLegFormula → LF := by
-~~~
+In this directory, [LatticeCounting.PlaceCycle](PlaceCycle.lean#L62) gives the following theorem. Section variables and instances remain in scope.
 
-From [PlaceCycle.lean](PlaceCycle.lean#L135) at line 135
+The conclusion is
 
-~~~lean
-theorem valuation_det_twistedConj_eq_zpow (h : IsUnitAwayFromPlace X x δ V c) {γ} {j j₀ : ℤ} (hP : IsEllipticNormPair X γ δ) (hd : HasIntegralCharpolyDetValuation x γ j₀) (hj : j₀ * x.deg = j * X.n * V.…
-~~~
+$$
+\mathsf{tg} \thinspace X \thinspace u \in \mathsf{Kx} \thinspace k \thinspace W \leftrightarrow u \in \mathsf{Kx} \thinspace k \thinspace ( \mathsf{pl} \thinspace X \thinspace W )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tg_mem_kx_iff :
+    tg X u ∈ Kx k W ↔ u ∈ Kx k (pl X W)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Colength"]
+    m1["PlaceCycle"]
+    m2["Part02"]
+    m3["Part03"]
+    m4["DegreeOfRationalElements"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[LatticeCounting.Colength](Colength.lean) · [LatticeCounting.PlaceCycle](PlaceCycle.lean) · [LatticeCounting.Part02](Part02.lean) · [GeometricSide.Part03](../GeometricSide/Part03.lean) · [ModuleCounting.DegreeOfRationalElements](../ModuleCounting/DegreeOfRationalElements.lean)
 
 ## Files here
 
@@ -68,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeckeRelations | 2 | [LatticeCounting/MobiusSum](MobiusSum.lean) → [HeckeRelations/LocalWeights](../HeckeRelations/LocalWeights.lean) |
 | GeometricSide | 1 | [LatticeCounting/PlaceCycle](PlaceCycle.lean) → [GeometricSide/Part03](../GeometricSide/Part03.lean) |
 | LiftedWeights | 1 | [LatticeCounting/PlaceCycle](PlaceCycle.lean) → [LiftedWeights/Part02](../LiftedWeights/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

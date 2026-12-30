@@ -16,17 +16,55 @@ One exit from this directory is [AlgebraicFunctionRings](AlgebraicFunctionRings.
 
 [Syzygy/AlgebraicFunctionRings](AlgebraicFunctionRings.lean) → [ThetaCone/Statement](../ThetaHeights/ThetaCone/Statement.lean) → … 12 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [AlgebraicFunctionRings.lean](AlgebraicFunctionRings.lean#L23) at line 23
+## Statement of `le_apply`
 
-~~~lean
-structure Model (g : ℕ) (w : ι → K) where
-~~~
+In a related module on the import path, [Size.Cramer](../HeightInequalities/Effective/Size/Cramer.lean#L72) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LinearSystems.lean](LinearSystems.lean#L11) at line 11
+- $\lbrace G : \mathbb{N} \to \mathbb{N} \rbrace$
 
-~~~lean
-def Solved {k σ μ ι : Type} [Field k] [Fintype ι] (A : Matrix μ ι (MvPolynomial σ k)) (β : ℕ) : Prop :=
-~~~
+- $( \mathsf{hG} : \mathsf{Good} \thinspace G )$
+
+- $( b : \mathbb{N} )$
+
+The conclusion is
+
+$$
+b \le G \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_apply
+    {G : ℕ → ℕ}
+    (hG : Good G)
+    (b : ℕ) :
+    b ≤ G b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Cramer"]
+    m2["LinearSystems"]
+    m3["AlgebraicFunctionRings"]
+    m4["KernelMinor"]
+    m5["KernelVectorMinors"]
+    m0 --> m1
+    m0 --> m2
+    m2 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Size.Statement](../Vojta/Effective/Size/Statement.lean) · [Size.Cramer](../HeightInequalities/Effective/Size/Cramer.lean) · [Syzygy.LinearSystems](LinearSystems.lean) · [Syzygy.AlgebraicFunctionRings](AlgebraicFunctionRings.lean) · [Fibre.KernelMinor](../HeightInequalities/Towers/Fibre/KernelMinor.lean) · [GenericPoint.KernelVectorMinors](../HeightInequalities/Effective/GenericPoint/KernelVectorMinors.lean)
 
 ## Files here
 
@@ -52,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ThetaHeights | 1 | [Syzygy/AlgebraicFunctionRings](AlgebraicFunctionRings.lean) → [ThetaCone/Statement](../ThetaHeights/ThetaCone/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

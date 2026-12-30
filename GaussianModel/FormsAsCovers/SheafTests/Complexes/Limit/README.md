@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [NearClass/Lift/T
 
 [Limit/Main](Main.lean) → [Lift/TowerRegularity](../../../NearClass/Lift/TowerRegularity.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L136) at line 136
+## Statement of `sym_add`
 
-~~~lean
-theorem IsPiecewise.agrees {T : Test 𝔸} (h : IsPiecewise T.t Y) (mem : Y ∈ T.nil) (e : ∀ C : LenCat ℚ, Enlargement C) : T.Agrees e T 0 := by
-~~~
+In this directory, [Limit.InjectiveHull](InjectiveHull.lean#L107) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ModuleFamilyLimits.lean](ModuleFamilyLimits.lean#L122) at line 122
+- $( x \thinspace y : F . \mathsf{obj} \thinspace c )$
 
-~~~lean
-theorem exists_lims (same : ∀ {A B} (f : A ⟶ B), ∃ x ≠ ∞, ∀ k, Tendsto (fun i => c k i * erank ((F k).map f i)) U (𝓝 x))
-~~~
+The conclusion is
+
+$$
+H . \mathsf{sym} \thinspace ( x + y ) = H . \mathsf{sym} \thinspace x + H . \mathsf{sym} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sym_add
+    (x y : F.obj c) :
+    H.sym (x + y) = H.sym x + H.sym y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InjectiveHull"]
+    m1["CompactFunctor"]
+    m2["ExactFunctorExtension"]
+    m3["GluingCategories"]
+    m0 --> m1
+    m0 --> m2
+    m1 --> m3
+```
+
+[Limit.InjectiveHull](InjectiveHull.lean) · [Limit.CompactFunctor](CompactFunctor.lean) · [Limit.ExactFunctorExtension](ExactFunctorExtension.lean) · [Limit.GluingCategories](GluingCategories.lean)
 
 ## Files here
 
@@ -67,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MainTheorem | 4 | [Limit/FarTestNaturality](FarTestNaturality.lean) → [TestFunctionals/FiniteTestThickComplexes](../../../MainTheorem/PiecesTheorem/TestFunctionals/FiniteTestThickComplexes.lean) |
 | NearClass | 3 | [Limit/Main](Main.lean) → [Lift/TowerRegularity](../../../NearClass/Lift/TowerRegularity.lean) |
 | Boundary | 2 | [Limit/FarTestNaturality](FarTestNaturality.lean) → [NearlyFlatSheaves/Convergence](../../../Boundary/NearlyFlatSheaves/Convergence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

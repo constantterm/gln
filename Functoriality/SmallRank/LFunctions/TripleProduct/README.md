@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [TraceFormula/GL2
 
 [TripleProduct/Main](Main.lean) → [GL2BaseChangeSpectral/Main](../../TraceFormula/GL2BaseChangeSpectral/Main.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `eq_at`
 
-~~~lean
-theorem tri : TripleProductLFunction₂ := TripleLFunctionLocal.tri inn o2.sch o2.t3F o2.toOp1.T1c (CMBaseChange.uni inn) o2.mb RankinSelbergTheory.Main.ms CyclicBaseChange.C.pQ
-~~~
+In this directory, [TripleProduct.AnalyticLemmas](AnalyticLemmas.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FunctionalEquation.lean](FunctionalEquation.lean#L93) at line 93
+- $( e : \mathsf{MeromorphicEq} \thinspace f \thinspace g )$
 
-~~~lean
-theorem tri (I : AutomorphicTensorProduct.In) (Z : SupercuspidalCorrespondenceExists) (t3 : TotallyRealFunctoriality.T3F) (t1 : TotallyRealFunctoriality.SatakeTensorOverCMFields) (un : CMBaseChange.Uni)…
-~~~
+- $\lbrace s : \mathbb{C} \rbrace$
+
+- $( c : \mathsf{ContinuousAt} \thinspace f \thinspace s )$
+
+- $( c^{\prime} : \mathsf{ContinuousAt} \thinspace g \thinspace s )$
+
+The conclusion is
+
+$$
+f \thinspace s = g \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_at
+    (e : MeromorphicEq f g)
+    {s : ℂ}
+    (c : ContinuousAt f s)
+    (c' : ContinuousAt g s) :
+    f s = g s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GlobalStatement"]
+    m1["AnalyticLemmas"]
+    m2["PrimeNumberTheorems"]
+    m3["Statement"]
+    m4["IsobaricSums"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LandauSiegelZeros.GlobalStatement](../LandauSiegelZeros/GlobalStatement.lean) · [TripleProduct.AnalyticLemmas](AnalyticLemmas.lean) · [SatoTate.PrimeNumberTheorems](../../AutomorphicForms/SatoTate/PrimeNumberTheorems.lean) · [GL2BaseChangeSpectral.Statement](../../TraceFormula/GL2BaseChangeSpectral/Statement.lean) · [TripleProduct.IsobaricSums](IsobaricSums.lean)
 
 ## Files here
 
@@ -60,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TraceFormula | 1 | [TripleProduct/Main](Main.lean) → [GL2BaseChangeSpectral/Main](../../TraceFormula/GL2BaseChangeSpectral/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

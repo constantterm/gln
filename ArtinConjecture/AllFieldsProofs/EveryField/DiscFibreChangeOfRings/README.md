@@ -16,17 +16,47 @@ One exit from this directory is [OneTrait](OneTrait.lean), imported by [EveryFie
 
 [DiscFibreChangeOfRings/OneTrait](OneTrait.lean) → [BlockStep/TraitCorollary](../../../AllFields/EveryField/BlockStep/TraitCorollary.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OneTrait.lean](OneTrait.lean#L24) at line 24
+## Statement of `aug_of`
 
-~~~lean
-theorem on_trait (P : Step C 𝔯 n M) (𝔡 : Disc C 𝔯 𝔒) (clear : P.Clear ((residue 𝔒).comp 𝔡.f)) (𝕄 : Tail 𝔒) {ϖ : 𝔒} (irr : Irreducible ϖ) (z : List (DeepModulusLetter C.S 𝔡.w.rings.Λ) →₀ 𝔒)
-~~~
+In this directory, [DiscFibreChangeOfRings.Augmentation](Augmentation.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SplitPairs.lean](SplitPairs.lean#L87) at line 87
+- $( h : H )$
 
-~~~lean
-theorem nilpotent_smul {Y : ArtinAllFields.OperatorCalculus.Cx A} {u : A} (hu : IsUnit u) (f : Y ⟶ Y) (k : ℤ) (h : IsNilpotent (homologyMap (u • f) k).hom) :
-~~~
+The conclusion is
+
+$$
+\mathsf{aug} \thinspace R \thinspace H \thinspace ( \mathsf{MonoidAlgebra} . \mathsf{of} \thinspace R \thinspace H \thinspace h ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem aug_of
+    (h : H) :
+    aug R H (MonoidAlgebra.of R H h) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProductBaseChange"]
+    m1["Augmentation"]
+    m2["LimitDefs"]
+    m3["Defs"]
+    m4["DiscFibre"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[DiscFibreChangeOfRings.ProductBaseChange](ProductBaseChange.lean) · [DiscFibreChangeOfRings.Augmentation](Augmentation.lean) · [Patching.LimitDefs](../../../AllFields/PatchedComplexes/Patching/LimitDefs.lean) · [BlockStep.Defs](../../../AllFields/EveryField/BlockStep/Defs.lean) · [DiscFibreChangeOfRings.DiscFibre](DiscFibre.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [DiscFibreChangeOfRings/OneTrait](OneTrait.lean) → [BlockStep/TraitCorollary](../../../AllFields/EveryField/BlockStep/TraitCorollary.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

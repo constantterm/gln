@@ -16,17 +16,51 @@ One exit from this directory is [LocalPower](LocalPower.lean), imported by [Part
 
 [PrimePowerClasses/LocalPower](LocalPower.lean) → [Sublemmas/Part10](../../../ProPGrothendieckConjecture/PartOne/Sublemmas/Part10.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalPower.lean](LocalPower.lean#L155) at line 155
+## Statement of `mem_and_red_eq_one_of_valuation_sub_one_lt`
 
-~~~lean
-theorem componentPicTorsionClass_holds : ComponentPicTorsionClass := by
-~~~
+In this directory, [PrimePowerClasses.RootIntegrality](RootIntegrality.lean#L120) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part07.lean](Part07.lean#L31) at line 31
+- $\lbrace i : \mathsf{Fin} \thinspace M . n \rbrace$
 
-~~~lean
-theorem scaledResidueOrderFlow_of (hM1 : M1) (hM2 : M2) (hCn : ModelConstantsStatement) : ScaledResidueOrderFlow := by
-~~~
+- $\lbrace a : F \rbrace$
+
+- $( h : ( M . V \thinspace i ) . \mathsf{valuation} \thinspace ( a - 1 ) \lt 1 )$
+
+The conclusion is
+
+$$
+a \in M . V \thinspace i \land M . \mathsf{red} \thinspace i \thinspace a = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_and_red_eq_one_of_valuation_sub_one_lt
+    {i : Fin M.n}
+    {a : F}
+    (h : (M.V i).valuation (a - 1) < 1) :
+    a ∈ M.V i ∧ M.red i a = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["RootIntegrality"]
+    m2["Part02"]
+    m3["Part03"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[PrimePowerClasses.Statement](Statement.lean) · [PrimePowerClasses.RootIntegrality](RootIntegrality.lean) · [PrimePowerClasses.Part02](Part02.lean) · [PrimePowerClasses.Part03](Part03.lean)
 
 ## Files here
 
@@ -68,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProPGrothendieckConjecture | 3 | [PrimePowerClasses/LocalPower](LocalPower.lean) → [Sublemmas/Part10](../../../ProPGrothendieckConjecture/PartOne/Sublemmas/Part10.lean) |
 | Assembly | 1 | [PrimePowerClasses/Main](Main.lean) → [CurveModels/Part18](../../Assembly/CurveModels/Part18.lean) |
 | KummerCover | 1 | [PrimePowerClasses/Statement](Statement.lean) → [KummerCover/RootOfUnity](../KummerCover/RootOfUnity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

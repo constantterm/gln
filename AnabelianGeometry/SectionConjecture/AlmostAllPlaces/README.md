@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [SectionConjectur
 
 [AlmostAllPlaces/Main](Main.lean) → [CompletionReduction/Main](../CompletionReduction/Main.lean) → [Statement/Main](../Statement/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L55) at line 55
+## Statement of `pAe_of_p`
 
-~~~lean
-theorem SectionsAndComplements.sectionConjecture_ae (hLib : FunctionField₂.RiemannRochCurve.RiemannRochHypotheses) (hRE : FunctionField₂.RiemannExistenceStatement) (hH : FunctionField₂.MochizukiHomTheor…
-~~~
+In this directory, [AlmostAllPlaces.LocalPointsAndRamification](LocalPointsAndRamification.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalPointsAndRamification.lean](LocalPointsAndRamification.lean#L107) at line 107
+- $( \mathsf{hP} : P )$
 
-~~~lean
-theorem end_ae (hL : OncePuncturedCaseAlmostEverywhere) (hH : MochizukiHomTheorem) (hE : E) (hPt : PtAe) (hFR : ExtensionFinitelyRamified) (hM : M) (hQ : Q) (hD : D) (hC : ConstExt) : FieldForm := by
-~~~
+The conclusion is
+
+$$
+\mathsf{PAe}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pAe_of_p
+    (hP : P) :
+    PAe
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["LocalPointsAnd<br/>Ramification"]
+    m2["DecompositionAndInertia"]
+    m3["LocalPoints"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AlmostAllPlaces.Defs](Defs.lean) · [AlmostAllPlaces.LocalPointsAndRamification](LocalPointsAndRamification.lean) · [Completions.DecompositionAndInertia](../Completions/DecompositionAndInertia.lean) · [FundamentalGroups.LocalPoints](../FundamentalGroups/LocalPoints.lean) · [AlmostAllPlaces.Main](Main.lean)
 
 ## Files here
 
@@ -55,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | CompletionReduction | 1 | [AlmostAllPlaces/Main](Main.lean) → [CompletionReduction/Main](../CompletionReduction/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

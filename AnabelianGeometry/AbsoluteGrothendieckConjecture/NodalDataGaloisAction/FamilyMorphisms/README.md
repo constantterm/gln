@@ -16,17 +16,50 @@ One exit from this directory is [Core](Core.lean), imported by [AbsoluteGrothend
 
 [FamilyMorphisms/Core](Core.lean) → [ClosedProPNodal/CoreOfDatum](../../ClosedProPNodal/CoreOfDatum.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Core.lean](Core.lean#L62) at line 62
+## Statement of `core_conj`
 
-~~~lean
-theorem datum_act_vertexPerm_eq_refl_of_mem_core (hS : S.IsStableConnectedWithLeg) {γ : Γ} (hγ : γ ∈ δ.core) : (δ.act γ).σ = Equiv.refl _ :=
-~~~
+In this directory, [FamilyMorphisms.Core](Core.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Groupoid.lean](Groupoid.lean#L53) at line 53
+- $( \mathsf{hO} : \delta . \mathbf{N1} \thinspace \varepsilon )$
 
-~~~lean
-theorem familyHomInv_familyHomInv (μ : Mor X X') : familyHomInv (familyHomInv μ) = μ :=
-~~~
+- $( s \thinspace \gamma : \Gamma )$
+
+Here $\mathbf{N1}$ denotes `IsTwistedLogPoint`.
+
+The conclusion is
+
+$$
+s \cdot \gamma \cdot s^{-1} \in \delta . \mathsf{core} \leftrightarrow \gamma \in \delta . \mathsf{core}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem core_conj
+    (hO : δ.IsTwistedLogPoint ε)
+    (s γ : Γ) :
+    s * γ * s⁻¹ ∈ δ.core ↔ γ ∈ δ.core
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Groupoid"]
+    m1["Core"]
+    m2["CoreOfDatum"]
+    m3["Converse"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[FamilyMorphisms.Groupoid](Groupoid.lean) · [FamilyMorphisms.Core](Core.lean) · [ClosedProPNodal.CoreOfDatum](../../ClosedProPNodal/CoreOfDatum.lean) · [GluedExtension.Converse](../../ClosedProPNodal/GluedExtension/Converse.lean)
 
 ## Files here
 
@@ -52,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ClosedProPNodal | 1 | [FamilyMorphisms/Core](Core.lean) → [ClosedProPNodal/CoreOfDatum](../../ClosedProPNodal/CoreOfDatum.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,60 @@ One exit from this directory is [ConePoints](ConePoints.lean), imported by [Link
 
 [Theta/ConePoints](ConePoints.lean) → [RigidFaces/KatzMeasure](../KatzMeasure.lean) → … 13 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [ConePoints.lean](ConePoints.lean#L80) at line 80
+## Statement of `eq_one`
 
-~~~lean
-theorem times_val {u : 𝔷.Units n S} (hu : ZetaOperatorFamily.IsUnits u C 𝔶 b) (e : C.k' = 0) (r : Ready 𝔱 A (summand 𝔶 C.c' C.k') S) (N : Nice (Cond.locus { zero := {C.edge} } 𝔶 S) x 𝔶)
-~~~
+In this directory, [Theta.MeasureConvolution](MeasureConvolution.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KatzMeasure.lean](KatzMeasure.lean#L86) at line 86
+- $[ \mathsf{IsDomain} \thinspace O ]$
 
-~~~lean
-theorem exists_zeta (e : C.k' = 0) (ku : ZetaOperatorFamily.KatzConst u) (le : (zer D b {C.edge}).all (OO W) n S ≤ RingHom.ker g) (s : Bool) : ∃ (w : OO W) (χ : T.LevelClassGroup →* Bˣ),
-~~~
+- $[ \mathsf{IsLocalRing} \thinspace O ]$
+
+- $( \mathsf{ch} : ( p : O ) = 0 )$
+
+- $\lbrace x : O \rbrace$
+
+- $( \mathsf{sm} : x - 1 \in \mathsf{maximalIdeal} \thinspace O )$
+
+- $( h : \mathsf{IsOfFinOrder} \thinspace x )$
+
+The conclusion is
+
+$$
+x = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_one
+    [IsDomain O]
+    [IsLocalRing O]
+    (ch : (p : O) = 0)
+    {x : O}
+    (sm : x - 1 ∈ maximalIdeal O)
+    (h : IsOfFinOrder x) :
+    x = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MassesMeasures"]
+    m1["MeasureConvolution"]
+    m2["ZetaOrders"]
+    m3["KatzMeasure"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RigidFaces.MassesMeasures](../MassesMeasures.lean) · [Theta.MeasureConvolution](MeasureConvolution.lean) · [RigidFaces.ZetaOrders](../ZetaOrders.lean) · [Theta.KatzMeasure](KatzMeasure.lean)
 
 ## Files here
 
@@ -58,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | KatzMeasure.lean | 1 | [Theta/ConePoints](ConePoints.lean) → [RigidFaces/KatzMeasure](../KatzMeasure.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

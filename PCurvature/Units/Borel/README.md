@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Units/Eigenvalue
 
 [Borel/Main](Main.lean) → [Eigenvalues/Main](../Eigenvalues/Main.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L43) at line 43
+## Statement of `exists_word`
 
-~~~lean
-theorem Geo.integral {f : ℕ → ℂ_[p]} (hf : Geo f) {n : ℕ} (hn : 0 < n) {α β : ℂ_[p]} (hα : α ^ p ^ n = α) (hβ : ‖β‖ = 1)
-~~~
+In a related module on the import path, [Automata.Words](../Automata/Words.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Digits.lean](Digits.lean#L28) at line 28
+- $[ \mathsf{Fintype} \thinspace \sigma ]$
 
-~~~lean
-theorem sum_words {n B : ℕ} {F : List (Unit → Fin p) → ℂ_[p]} (h : IsSum n B F) (hn : 0 < n) {α : ℂ_[p]} (hα : α ^ p ^ n = α) :
-~~~
+- $( N : \sigma \to \mathbb{N} )$
+
+The conclusion is
+
+$$
+\exists w : \mathsf{List} \thinspace ( \sigma \to \mathsf{Fin} \thinspace p ) , \mathsf{val} \thinspace w = N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_word
+    [Fintype σ]
+    (N : σ → ℕ) :
+    ∃ w : List (σ → Fin p), val w = N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Words"]
+    m1["Digits"]
+    m2["Borel.Main"]
+    m3["InfiniteMatrices"]
+    m4["Defs"]
+    m5["Automata.Main"]
+    m0 --> m1
+    m1 --> m2
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[Automata.Words](../Automata/Words.lean) · [Borel.Digits](Digits.lean) · [Borel.Main](Main.lean) · [Automata.InfiniteMatrices](../Automata/InfiniteMatrices.lean) · [Units.Defs](../Defs.lean) · [Automata.Main](../Automata/Main.lean)
 
 ## Files here
 
@@ -55,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Eigenvalues | 1 | [Borel/Main](Main.lean) → [Eigenvalues/Main](../Eigenvalues/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [GroundState](GroundState.lean), imported by [Co
 
 [ArchimedeanTestFunction/GroundState](GroundState.lean) → [Family/ArchimedeanTestFunction](../ArchimedeanTestFunction.lean) → … 14 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [GroundState.lean](GroundState.lean#L179) at line 179
+## Statement of `exists_boxLinearExtension`
 
-~~~lean
-theorem _root_.AutomorphicGLn.Family.exists_ground {p₀ : ℕ} {ψ : AddChar (Adele k) Circle} (hψ : IsChar p₀ ψ) (n d : ℕ) :
-~~~
+In this directory, [ArchimedeanTestFunction.Perturbation](Perturbation.lean#L74) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Induced.lean](Induced.lean#L89) at line 89
+- $( H : \mathbb{N} )$
 
-~~~lean
-theorem eq_zero_of_omits (h : IsInduced χ Φ) (om : Omits (fun i => (χ i).1) Φ) : Φ = 0 := by
-~~~
+The conclusion is
+
+$$
+\exists B : \mathsf{Module} . \mathsf{End} \thinspace \mathbb{C} \thinspace ( G \thinspace k \thinspace n \to \mathbb{C} ) , \forall f , \mathsf{IsSmooth} \thinspace f \to B \thinspace f = \mathsf{box} \thinspace H \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_boxLinearExtension
+    (H : ℕ) :
+    ∃ B : Module.End ℂ (G k n → ℂ), ∀ f, IsSmooth f → B f = box H f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CasimirWhittaker"]
+    m1["Perturbation"]
+    m2["GroundState"]
+    m3["ArchimedeanTestFunction"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ArchimedeanTestFunction.CasimirWhittaker](CasimirWhittaker.lean) · [ArchimedeanTestFunction.Perturbation](Perturbation.lean) · [ArchimedeanTestFunction.GroundState](GroundState.lean) · [Family.ArchimedeanTestFunction](../ArchimedeanTestFunction.lean)
 
 ## Files here
 
@@ -64,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ArchimedeanTestFunction.lean | 2 | [ArchimedeanTestFunction/GroundState](GroundState.lean) → [Family/ArchimedeanTestFunction](../ArchimedeanTestFunction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

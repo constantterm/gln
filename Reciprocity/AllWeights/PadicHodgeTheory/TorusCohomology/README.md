@@ -16,17 +16,46 @@ One exit from this directory is [KoszulComplex](KoszulComplex.lean), imported by
 
 [TorusCohomology/KoszulComplex](KoszulComplex.lean) → [ToricChart/ExponentSplitting](../ToricChart/ExponentSplitting.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [KoszulComplex.lean](KoszulComplex.lean#L103) at line 103
+## Statement of `dprod_zero`
 
-~~~lean
-theorem Splitting.exists_isoUp (z : ℤ_[p] →+* S) {N : Sm.{0} S (Fin d → ℤ_[p])} {N₀ : Type} [AddCommGroup N₀] [Module S N₀]
-~~~
+In this directory, [TorusCohomology.CocycleIdentity](CocycleIdentity.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KummerClassTwist.lean](KummerClassTwist.lean#L33) at line 33
+- $( J : \mathsf{Fin} \thinspace 0 \to \iota )$
 
-~~~lean
-theorem ev_twist (unit : ∀ j, IsUnit (T j)) {n q : ℕ} {j} (hj : (toricTowerModPowData (io p) T n).IsEvaluationCochainMap j) (x : (ToricTowerModPow.sm (io p) T n).HomogeneousLocallyConstantCochains q)
-~~~
+- $( \gamma : \mathsf{Fin} \thinspace 1 \to \iota \to R )$
+
+The conclusion is
+
+$$
+\mathsf{dprod} \thinspace J \thinspace \gamma = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dprod_zero
+    (J : Fin 0 → ι)
+    (γ : Fin 1 → ι → R) :
+    dprod J γ = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CocycleIdentity"]
+    m1["CoordinateCupProducts"]
+    m2["KoszulComplex"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[TorusCohomology.CocycleIdentity](CocycleIdentity.lean) · [TorusCohomology.CoordinateCupProducts](CoordinateCupProducts.lean) · [TorusCohomology.KoszulComplex](KoszulComplex.lean)
 
 ## Files here
 
@@ -56,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ToricChart | 2 | [TorusCohomology/KoszulComplex](KoszulComplex.lean) → [ToricChart/ExponentSplitting](../ToricChart/ExponentSplitting.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

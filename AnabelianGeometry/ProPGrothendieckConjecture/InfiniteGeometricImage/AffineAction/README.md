@@ -16,17 +16,45 @@ One exit from this directory is [UniversalNorms/RootsOnCover/Main](UniversalNorm
 
 [RootsOnCover/Main](UniversalNorms/RootsOnCover/Main.lean) → [Nodes/Curves](../../../ProPReciprocityLaw/Eigenforms/Nodes/Curves.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UniversalNorms/RootsOnCover/Main.lean](UniversalNorms/RootsOnCover/Main.lean#L9) at line 9
+## Statement of `shift_commute_and_fix_X`
 
-~~~lean
-theorem rk_holds : BoundedRankOnLayersAbelian := by
-~~~
+In this subtree, [PowerSeries.Shift](Unipotent/PowerSeries/Shift.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TransferStatements.lean](TransferStatements.lean#L12) at line 12
+- $( f )$
 
-~~~lean
-def VirtuallyFreeTransfers : Prop := V.ForallOpenNormalSubgroups fun p _ B _ _ _ => ∀ (V : Subgroup B) [V.FiniteIndex] (t : V →* Multiplicative ℤ_[p]) m, V.Normal → IsOpen (V : Set B) → Continuous t →
-~~~
+The conclusion is
+
+$$
+\sigma \thinspace ( \mathsf{aw} \thinspace f ) = \mathsf{aw} \thinspace ( \sigma \thinspace f ) \land \sigma \thinspace X = X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem shift_commute_and_fix_X
+    (f) :
+    σ (aw f) = aw (σ f) ∧ σ X = X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TopologicalNilpotence"]
+    m1["Shift"]
+    m2["Polynomial<br/>FunctionOperators"]
+    m3["SubalgebraCoefficients"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[PowerSeries.TopologicalNilpotence](Unipotent/PowerSeries/TopologicalNilpotence.lean) · [PowerSeries.Shift](Unipotent/PowerSeries/Shift.lean) · [LogarithmWeights.PolynomialFunctionOperators](../LogarithmWeights/PolynomialFunctionOperators.lean) · [PowerSeries.SubalgebraCoefficients](Unipotent/PowerSeries/SubalgebraCoefficients.lean)
 
 ## Subdirectories
 
@@ -95,5 +123,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CharacterVarieties | 1 | [AffineAction/RootMultiplicityStatements](RootMultiplicityStatements.lean) → [CharacterVarieties/Defs](../CharacterVarieties/Defs.lean) |
 | CurveTowers | 1 | [AffineAction/Statement](Statement.lean) → [CurveTowers/Statement](../CurveTowers/Statement.lean) |
 | FiniteOrbits | 1 | [AffineAction/TowerAssembly](TowerAssembly.lean) → [Steps/Part09](../FiniteOrbits/Steps/Part09.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

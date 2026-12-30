@@ -16,17 +16,53 @@ One exit from this directory is [HypothesesHold](HypothesesHold.lean), imported 
 
 [ShortLattice/HypothesesHold](HypothesesHold.lean) → [RankReadings/OddModuleShortness](../../../FarBound/Wild/Square/RankReadings/OddModuleShortness.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [HypothesesHold.lean](HypothesesHold.lean#L148) at line 148
+## Statement of `IsShort.hasSize`
 
-~~~lean
-theorem clears (pos : 0 < k) (long : k + 2 * D.footed.e + 3 ≤ R) (lt : R < N) (i) (comes : ∀ᶠ q in levels, D.footed.Comes (S.N q • p.Z - W.z i q).1) :
-~~~
+In this directory, [ShortLattice.RowLengths](RowLengths.lean#L109) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L82) at line 82
+- $\lbrace M \thinspace a \thinspace w \thinspace \tau \thinspace \delta \thinspace x \rbrace$
 
-~~~lean
-theorem isTame [Finite ι] {g : ι → Level → Deg H} (mesh : θ ∈ Icc 0 (1 / 32)) (lt : Join.Short.slope (2 * frank n - 2) r K m Λ * θ < δ) (row : l < N) (pη : 0 < η)
-~~~
+- $( h : S . \mathsf{IsShort} \thinspace M \thinspace \nu \thinspace a \thinspace w \thinspace \tau \thinspace \delta \thinspace K \thinspace x )$
+
+- $( \mathsf{one} : 1 \in \mathsf{Icc} \thinspace w \thinspace \tau )$
+
+The conclusion is
+
+$$
+\exists \kappa \le K , S . \mathsf{HasSize} \thinspace x . \mathsf{src} \thinspace \nu \thinspace \kappa
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsShort.hasSize
+    {M a w τ δ x}
+    (h : S.IsShort M ν a w τ δ K x)
+    (one : 1 ∈ Icc w τ) :
+    ∃ κ ≤ K, S.HasSize x.src ν κ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["RowLengths"]
+    m2["BaseChange"]
+    m3["ApproximateAnnihilation"]
+    m4["FreeCover"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ShortLattice.Defs](Defs.lean) · [ShortLattice.RowLengths](RowLengths.lean) · [Sheaves.BaseChange](../../../Diagonal/Sheaves/BaseChange.lean) · [Assembly.ApproximateAnnihilation](../../Assembly/ApproximateAnnihilation.lean) · [ShortLattice.FreeCover](FreeCover.lean)
 
 ## Files here
 
@@ -66,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FarBound | 1 | [ShortLattice/HypothesesHold](HypothesesHold.lean) → [RankReadings/OddModuleShortness](../../../FarBound/Wild/Square/RankReadings/OddModuleShortness.lean) |
 | Lemmas.lean | 1 | [ShortLattice/HypothesesHold](HypothesesHold.lean) → [SideComparison/Lemmas](../Lemmas.lean) |
 | SheetRelation.lean | 1 | [ShortLattice/Defs](Defs.lean) → [SideComparison/SheetRelation](../SheetRelation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

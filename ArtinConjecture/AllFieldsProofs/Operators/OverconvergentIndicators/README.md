@@ -16,11 +16,54 @@ One exit from this directory is [Lemmas](Lemmas.lean), imported by [Operators/Me
 
 [OverconvergentIndicators/Lemmas](Lemmas.lean) → [MeasureTwist/OverconvergentIndicators](../MeasureTwist/OverconvergentIndicators.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Lemmas.lean](Lemmas.lean#L88) at line 88
+## Statement of `natCast_p_mem`
 
-~~~lean
-theorem isOver_mu_schwartz {f : GL (Fin N) K → O} (hf : ArtinAllFields.Cx.Lc.IsSch .univ f) (α : Pole p (F.Idx N)) :
-~~~
+In this directory, [OverconvergentIndicators.Lemmas](Lemmas.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( O : \mathsf{Type} )$
+
+- $[ \mathsf{CommRing} \thinspace O ]$
+
+- $[ \mathsf{IsLocalRing} \thinspace O ]$
+
+- $[ \mathsf{PComplete} \thinspace p \thinspace O ]$
+
+The conclusion is
+
+$$
+( p : O ) \in \mathsf{maximalIdeal} \thinspace O
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem natCast_p_mem
+    (O : Type)
+    [CommRing O]
+    [IsLocalRing O]
+    [PComplete p O] :
+    (p : O) ∈ maximalIdeal O
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Measure"]
+    m1["Lemmas"]
+    m2["OverconvergentIndicators"]
+    m3["SchwartzValues"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Operators.Measure](../../../AllFields/EveryField/Operators/Measure.lean) · [OverconvergentIndicators.Lemmas](Lemmas.lean) · [MeasureTwist.OverconvergentIndicators](../MeasureTwist/OverconvergentIndicators.lean) · [TestSetExtension.SchwartzValues](../TestSetExtension/SchwartzValues.lean)
 
 ## Files here
 
@@ -46,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | MeasureTwist | 1 | [OverconvergentIndicators/Lemmas](Lemmas.lean) → [MeasureTwist/OverconvergentIndicators](../MeasureTwist/OverconvergentIndicators.lean) |
 | TestSetExtension | 1 | [OverconvergentIndicators/Lemmas](Lemmas.lean) → [TestSetExtension/SchwartzValues](../TestSetExtension/SchwartzValues.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

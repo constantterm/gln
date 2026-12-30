@@ -16,17 +16,56 @@ One exit from this directory is [SubgroupsAndLogarithm](SubgroupsAndLogarithm.le
 
 [DepthsAndLogarithms/SubgroupsAndLogarithm](SubgroupsAndLogarithm.lean) → [SurfaceGroups/WeightOneClosed](../DeterminantFactorization/SurfaceGroups/WeightOneClosed.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [SubgroupsAndLogarithm.lean](SubgroupsAndLogarithm.lean#L11) at line 11
+## Statement of `depth_exists_ne_eq_zero`
 
-~~~lean
-theorem frobeniusLogBijective_holds : FrobeniusLogBijective p := LogarithmOperator.frobeniusLogBijective_of_integrality p (IntegralLogarithm₂.lm_main p) (IntegralLogarithm₂.formalLogarithmIntegrality_ho…
-~~~
+In this subtree, [FewDepths.Restriction](FewDepths/Restriction.lean#L6) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DepthTheorems.lean](DepthTheorems.lean#L10) at line 10
+- $\lbrace m : \mathbb{N} \rbrace$
 
-~~~lean
-theorem configurationProductFiniteFibres_holds : ConfigurationProductFiniteFibres := A.a_main_of depthSumLemma_holds
-~~~
+- $\lbrace g : \mathsf{Fin} \thinspace m \to \mathsf{Fin} \thinspace m \to \mathbb{R} \rbrace$
+
+- $( h : \mathsf{Depth} \thinspace g )$
+
+- $( i : \mathsf{Fin} \thinspace m )$
+
+The conclusion is
+
+$$
+\exists k , i \ne k \land g \thinspace i \thinspace k = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem depth_exists_ne_eq_zero
+    {m : ℕ}
+    {g : Fin m → Fin m → ℝ}
+    (h : Depth g)
+    (i : Fin m) :
+    ∃ k, i ≠ k ∧ g i k = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["Restriction"]
+    m2["ThreeDepths"]
+    m3["FewDepths.Main"]
+    m4["IntegralLogarithm.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[DepthsAndLogarithms.IntermediateStatements](IntermediateStatements.lean) · [FewDepths.Restriction](FewDepths/Restriction.lean) · [FewDepths.ThreeDepths](FewDepths/ThreeDepths.lean) · [FewDepths.Main](FewDepths/Main.lean) · [IntegralLogarithm.Main](IntegralLogarithm/Main.lean)
 
 ## Subdirectories
 
@@ -71,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DeterminantFactorization | 11 | [DepthsAndLogarithms/SubgroupsAndLogarithm](SubgroupsAndLogarithm.lean) → [SurfaceGroups/WeightOneClosed](../DeterminantFactorization/SurfaceGroups/WeightOneClosed.lean) |
 | KummerClasses | 2 | [DepthsAndLogarithms/DepthTheorems](DepthTheorems.lean) → [KummerClasses/Main](../KummerClasses/Main.lean) |
 | AbelRelationChowForm | 1 | [DepthsAndLogarithms/Statement](Statement.lean) → [FormalCoordinates/FrobeniusLogarithm](../AbelRelationChowForm/FormalCoordinates/FrobeniusLogarithm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

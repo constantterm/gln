@@ -16,17 +16,45 @@ One exit from this directory is [Defs](Defs.lean), imported by [ArthurParameters
 
 [RankRings/Defs](Defs.lean) → [TraceBound/GroundFields](../../../ArthurParameters/TraceBound/GroundFields.lean) → … 3 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L29) at line 29
+## Statement of `dim_eq_zero_iff`
 
-~~~lean
-@[simp] theorem frob_tmul (p : ℕ) {R O : Type*} [Ring R] [CommRing O] [ExpChar O p] (r : R) (f : O) : frob p R O (r ⊗ₜ f) = r ⊗ₜ (f ^ p) := rfl
-~~~
+In this directory, [RankRings.Dimension](Dimension.lean#L87) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Frobenius.lean](Frobenius.lean#L164) at line 164
+- $[ \mathsf{Coherent} \thinspace R \thinspace M ]$
 
-~~~lean
-@[simp] theorem rk_frob [RankRing R] (a : R ⊗[ℤ] k) : rk (frob p R k a) = rk a := exists_rankRing.choose_spec a
-~~~
+The conclusion is
+
+$$
+\mathsf{dim} \thinspace R \thinspace M = 0 \leftrightarrow \mathsf{Subsingleton} \thinspace M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dim_eq_zero_iff
+    [Coherent R M] :
+    dim R M = 0 ↔ Subsingleton M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Coherent"]
+    m1["Dimension"]
+    m2["Dimension<br/>ConstructionCost"]
+    m3["ScalarExtension"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RankRings.Coherent](Coherent.lean) · [RankRings.Dimension](Dimension.lean) · [RankRings.DimensionConstructionCost](DimensionConstructionCost.lean) · [RankRings.ScalarExtension](ScalarExtension.lean)
 
 ## Files here
 
@@ -54,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Periodic | 3 | [RankRings/Main](Main.lean) → [Periodic/ChangeOfCoefficients](../Periodic/ChangeOfCoefficients.lean) |
 | Laminations | 2 | [RankRings/Defs](Defs.lean) → [Symbols/Defs](../../Laminations/Symbols/Defs.lean) |
 | LocalSystems.lean | 1 | [RankRings/Defs](Defs.lean) → [FormalSchemes/LocalSystems](../LocalSystems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

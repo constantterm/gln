@@ -16,17 +16,56 @@ One exit from this directory is [Bound](Bound.lean), imported by [GeneralLinear/
 
 [Counting/Bound](Bound.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Bound.lean](Bound.lean#L15) at line 15
+## Statement of `q_pos`
 
-~~~lean
-theorem main : TorusPointEntrySumSplit := by
-~~~
+In this directory, [Counting.Bound](Bound.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExtendedBound.lean](ExtendedBound.lean#L8) at line 8
+- $\lbrace k : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem main : TorusPointIndexedSumSplit := by
-~~~
+- $[ \mathsf{Field} \thinspace k ]$
+
+- $[ \mathsf{NumberField} \thinspace k ]$
+
+- $( v : \mathsf{Pl} \thinspace k )$
+
+The conclusion is
+
+$$
+0 \lt q \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem q_pos
+    {k : Type}
+    [Field k]
+    [NumberField k]
+    (v : Pl k) :
+    0 < q v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LevelsIsobaricSums"]
+    m1["Bound"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m4["AdditiveCharacter"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[GammaMultiplicativity.LevelsIsobaricSums](../../../GammaMultiplicativity/LevelsIsobaricSums.lean) · [Counting.Bound](Bound.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean) · [WhittakerSupport.AdditiveCharacter](../WhittakerSupport/AdditiveCharacter.lean)
 
 ## Files here
 
@@ -55,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 5 | [Counting/Bound](Bound.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

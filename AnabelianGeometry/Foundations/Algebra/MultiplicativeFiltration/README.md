@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [FormalGeometry/W
 
 [MultiplicativeFiltration/Main](Main.lean) → [WittLiftAxioms/Main](../../FormalGeometry/WittLiftAxioms/Main.lean) → … 22 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `exists_mem_filtration_FN`
 
-~~~lean
-theorem filtration_mul_shift_holds : PadicSections.G.GeoOfAxPl.MulShiftsFiltration := by
-~~~
+In this directory, [MultiplicativeFiltration.Exhaustive](Exhaustive.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Exhaustive.lean](Exhaustive.lean#L31) at line 31
+- $( z : \mathsf{A0} \thinspace R \thinspace Y )$
 
-~~~lean
-theorem exists_mem_filtration_FN (z : A0 R Y) : ∃ N, z ∈ PoleOrderFiltrationStep R Y N := by
-~~~
+Here $\mathbf{N1}$ denotes `PoleOrderFiltrationStep`.
+
+The conclusion is
+
+$$
+\exists N , z \in \mathbf{N1} \thinspace R \thinspace Y \thinspace N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_filtration_FN
+    (z : A0 R Y) :
+    ∃ N, z ∈ PoleOrderFiltrationStep R Y N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiltrationStability"]
+    m1["Exhaustive"]
+    m2["BoundedShift"]
+    m3["IteratedFiltration"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[PsiOperatorTrace.FiltrationStability](../../TraceFormula/PsiOperatorTrace/FiltrationStability.lean) · [MultiplicativeFiltration.Exhaustive](Exhaustive.lean) · [MultiplicativeFiltration.BoundedShift](BoundedShift.lean) · [DworkTrace.IteratedFiltration](../../RigidGeometry/DworkTrace/IteratedFiltration.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FormalGeometry | 1 | [MultiplicativeFiltration/Main](Main.lean) → [WittLiftAxioms/Main](../../FormalGeometry/WittLiftAxioms/Main.lean) |
 | RigidGeometry | 1 | [MultiplicativeFiltration/Exhaustive](Exhaustive.lean) → [DworkTrace/IteratedFiltration](../../RigidGeometry/DworkTrace/IteratedFiltration.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

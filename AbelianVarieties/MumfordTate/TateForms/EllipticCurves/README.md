@@ -16,17 +16,49 @@ One exit from this directory is [Frobenius/LegendreStatements](Frobenius/Legendr
 
 [Frobenius/LegendreStatements](Frobenius/LegendreStatements.lean) → [PeriodBound/Statement](../../../PadicPeriodBound/TranscendenceDegreeOne/Statements/PeriodBound/Statement.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Frobenius/LegendreStatements.lean](Frobenius/LegendreStatements.lean#L7) at line 7
+## Statement of `exists_kedlaya_binomialSeriesReduction`
 
-~~~lean
-abbrev M2 (S : Type) := Matrix (Fin 2) (Fin 2) S
-~~~
+In this subtree, [Frobenius.KedlayaMatrix](Frobenius/KedlayaMatrix.lean#L325) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Frobenius/CubicBezout.lean](Frobenius/CubicBezout.lean#L241) at line 241
+- $( h : \mathsf{Good} \thinspace a \thinspace b \thinspace p )$
 
-~~~lean
-theorem cubic_derivative_bezout_discriminant {O : Type} [CommRing O] (a b : ℤ) (x : O) :
-~~~
+Here $\mathbf{N1}$ denotes `BinomialSeriesReduction`.
+
+The conclusion is
+
+$$
+\exists K : \mathbf{N1} \thinspace a \thinspace b \thinspace p , \forall T , \mathsf{IsFr} \thinspace ( \mathsf{cq} \thinspace a \thinspace b \thinspace X ) \thinspace p \thinspace T \leftrightarrow T = K . T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_kedlaya_binomialSeriesReduction
+    (h : Good a b p) :
+    ∃ K : BinomialSeriesReduction a b p, ∀ T, IsFr (cq a b X) p T ↔ T = K.T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CubicBezout"]
+    m1["KedlayaMatrix"]
+    m2["ReductionAtInfinity"]
+    m3["IntegralCubic"]
+    m4["ClassCoordinates"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Frobenius.CubicBezout](Frobenius/CubicBezout.lean) · [Frobenius.KedlayaMatrix](Frobenius/KedlayaMatrix.lean) · [Frobenius.ReductionAtInfinity](Frobenius/ReductionAtInfinity.lean) · [LegendreFrobenius.IntegralCubic](../../../PadicPeriodBound/TranscendenceDegreeOne/PadicHodgeTheory/LegendreFrobenius/IntegralCubic.lean) · [KedlayaFrobenius.ClassCoordinates](../../../PadicPeriodBound/TranscendenceDegreeOne/EllipticCurves/KedlayaFrobenius/ClassCoordinates.lean)
 
 ## Subdirectories
 
@@ -49,5 +81,3 @@ theorem cubic_derivative_bezout_discriminant {O : Type} [CommRing O] (a b : ℤ)
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PadicPeriodBound | 6 | [Frobenius/LegendreStatements](Frobenius/LegendreStatements.lean) → [PeriodBound/Statement](../../../PadicPeriodBound/TranscendenceDegreeOne/Statements/PeriodBound/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

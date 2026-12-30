@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Functio
 
 [ValuationFromCharacter/Main](Main.lean) → [FunctionFieldHomomorphisms/Part01](../../Assembly/FunctionFieldHomomorphisms/Part01.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L82) at line 82
+## Statement of `aeval_ne_zero_of_notMem_constants`
 
-~~~lean
-theorem freeP3_holds : FreeP3 := by
-~~~
+In this directory, [ValuationFromCharacter.RationalFunctionShift](RationalFunctionShift.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L5) at line 5
+- $\lbrace y : D . A \rbrace$
 
-~~~lean
-structure FreeP3Datum where
-~~~
+- $( \mathsf{hy} : y \notin D . k )$
+
+The conclusion is
+
+$$
+\forall p : D . k [ X ] , p \ne 0 \to \mathsf{aeval} \thinspace y \thinspace p \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem aeval_ne_zero_of_notMem_constants
+    {y : D.A}
+    (hy : y ∉ D.k) :
+    ∀ p : D.k[X], p ≠ 0 → aeval y p ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Evaluation"]
+    m1["RationalFunctionShift"]
+    m2["GenericShift"]
+    m3["AdditiveSubset"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ValuationFromCharacter.Evaluation](Evaluation.lean) · [ValuationFromCharacter.RationalFunctionShift](RationalFunctionShift.lean) · [ValuationFromCharacter.GenericShift](GenericShift.lean) · [ValuationFromCharacter.AdditiveSubset](AdditiveSubset.lean)
 
 ## Files here
 
@@ -54,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [ValuationFromCharacter/Main](Main.lean) → [FunctionFieldHomomorphisms/Part01](../../Assembly/FunctionFieldHomomorphisms/Part01.lean) |
 | FieldTheory | 1 | [ValuationFromCharacter/Statement](Statement.lean) → [TwistedCharacterData/Statement](../../FieldTheory/TwistedCharacterData/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

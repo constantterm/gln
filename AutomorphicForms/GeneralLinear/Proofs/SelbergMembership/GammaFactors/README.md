@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [GammaFactors/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L88) at line 88
+## Statement of `G_conj`
 
-~~~lean
-theorem main : SelbergMembership.St_gam := by
-~~~
+In this directory, [GammaFactors.Cancellation](Cancellation.lean#L30) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Reduction.lean](Reduction.lean#L96) at line 96
+- $( u : \mathbb{C} )$
 
-~~~lean
-theorem core (N : ℕ) : ∀ A C : Multiset ℂ, M A + M C < N → (∀ s, n A s + n A (1 - conj s) = n C s + n C (1 - conj s)) →
-~~~
+The conclusion is
+
+$$
+\mathsf{Gamma} \mathbb{R} \thinspace ( \mathsf{conj} \thinspace u ) = \mathsf{conj} \thinspace ( \mathsf{Gamma} \mathbb{R} \thinspace u )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma G_conj
+    (u : ℂ) :
+    Gammaℝ (conj u) = conj (Gammaℝ u)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteOrderLemmas"]
+    m1["Cancellation"]
+    m2["Statement"]
+    m3["Reduction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ComplexAnalysis.FiniteOrderLemmas](../../ConverseTheoremPreliminaries/ComplexAnalysis/FiniteOrderLemmas.lean) · [GammaFactors.Cancellation](Cancellation.lean) · [SelbergClass.Statement](../../../SelbergClass/Statement.lean) · [GammaFactors.Reduction](Reduction.lean)
 
 ## Files here
 
@@ -54,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 1 | [GammaFactors/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

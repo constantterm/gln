@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [PCurvature/Monod
 
 [Scales/Main](Main.lean) → [Monodromy/TranscendenceCriterion](../TranscendenceCriterion.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `nonneg`
 
-~~~lean
-theorem exists_scale (z : ξ → ℂ) (hz : ∃ i, Transcendental ℚ (z i)) : ∃ d > 0, ∃ ν B : ℕ,
-~~~
+In a related module on the import path, [Use.Combo](../../Hull/Use/Combo.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L9) at line 9
+- $( h : \mathsf{Combo} \thinspace S \thinspace r \thinspace x )$
 
-~~~lean
-def FromFamily (p : X → MvPolynomial ξ ℂ) (rel : Set (MvPolynomial ξ ℂ)) (d ν B : ℕ) (β : ℝ) (Q : Λ → X → ℂ) : Prop :=
-~~~
+The conclusion is
+
+$$
+0 \le r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nonneg
+    (h : Combo S r x) :
+    0 ≤ r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Combo"]
+    m1["PolynomialFamily"]
+    m2["Scales.Defs"]
+    m3["Field"]
+    m4["Closure"]
+    m5["Use.Defs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[Use.Combo](../../Hull/Use/Combo.lean) · [Scales.PolynomialFamily](PolynomialFamily.lean) · [Scales.Defs](Defs.lean) · [Use.Field](../../Hull/Use/Field.lean) · [Scales.Closure](Closure.lean) · [Use.Defs](../../Hull/Use/Defs.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | PolynomialBodies.lean | 1 | [Scales/Defs](Defs.lean) → [Monodromy/PolynomialBodies](../PolynomialBodies.lean) |
 | TranscendenceCriterion.lean | 1 | [Scales/Main](Main.lean) → [Monodromy/TranscendenceCriterion](../TranscendenceCriterion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

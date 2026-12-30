@@ -16,11 +16,44 @@ One exit from this directory is [Existence](Existence.lean), imported by [Genera
 
 [SaturatedPlaceSets/Existence](Existence.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L23) at line 23
+## Statement of `main`
 
-~~~lean
-theorem main : SaturatedPlaceSets.SaturatedPlaceSetsImplication := fun _ _ _ _ _ S => exists_levelPlaces_superset S
-~~~
+In this directory, [SaturatedPlaceSets.Existence](Existence.lean#L23) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `SaturatedPlaceSets`, $\mathbf{N2}$ denotes `SaturatedPlaceSetsImplication`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem main :
+    SaturatedPlaceSets.SaturatedPlaceSetsImplication
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Implication"]
+    m1["Existence"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SaturatedPlaceSets.Implication](../../SaturatedPlaceSets/Implication.lean) · [SaturatedPlaceSets.Existence](Existence.lean) · [EveryPlace.Assembly](../../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean)
 
 ## Files here
 
@@ -45,5 +78,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 1 | [SaturatedPlaceSets/Existence](Existence.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

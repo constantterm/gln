@@ -16,17 +16,47 @@ One exit from this directory is [GelfandKazhdanDual](GelfandKazhdanDual.lean), i
 
 [LocalLanglands/GelfandKazhdanDual](GelfandKazhdanDual.lean) → [LocalLanglands/TransposeInverse](../../Assembly/LocalLanglands/TransposeInverse.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GelfandKazhdanDual.lean](GelfandKazhdanDual.lean#L140) at line 140
+## Statement of `ev_zero`
 
-~~~lean
-theorem dualOf (I : GenericInducedData) : DualWhittakerAndFourierClosed := fun x => by
-~~~
+In this directory, [LocalLanglands.IntegralConvergence](IntegralConvergence.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HenniartConverse.lean](HenniartConverse.lean#L99) at line 99
+- $( M )$
 
-~~~lean
-theorem converse (I : GenericInducedData) (h0 : ModelNonempty) (h8 : JPt) (h9 : JPa) (h10 : FEu) : Converse := by
-~~~
+The conclusion is
+
+$$
+\mathsf{ev} \thinspace ( 0 : x . G \thinspace n \to \mathbb{C} ) \thinspace M = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ev_zero
+    (M) :
+    ev (0 : x.G n → ℂ) M = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteExtensions"]
+    m1["IntegralConvergence"]
+    m2["QuotientIntegral"]
+    m3["Statements.Local<br/>Langlands.Consistency"]
+    m4["Assembly.Local<br/>Langlands.Consistency"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LocalLanglands.FiniteExtensions](../../../../Reciprocity/RegularWeight/PadicGroups/LocalLanglands/FiniteExtensions.lean) · [LocalLanglands.IntegralConvergence](IntegralConvergence.lean) · [LocalRankinSelberg.QuotientIntegral](../../../SmallRank/LFunctions/LocalRankinSelberg/QuotientIntegral.lean) · [LocalLanglands.Consistency](../../Statements/LocalLanglands/Consistency.lean) · [LocalLanglands.Consistency](../../Assembly/LocalLanglands/Consistency.lean)
 
 ## Files here
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 10 | [LocalLanglands/GelfandKazhdanDual](GelfandKazhdanDual.lean) → [LocalLanglands/TransposeInverse](../../Assembly/LocalLanglands/TransposeInverse.lean) |
 | TensorProducts | 4 | [LocalLanglands/EssentiallySquareIntegrable](EssentiallySquareIntegrable.lean) → [Assembly/TensorRigidity](../../../TensorProducts/Assembly/TensorRigidity.lean) |
 | AdmissibleClasses | 2 | [LocalLanglands/EssentiallySquareIntegrable](EssentiallySquareIntegrable.lean) → [MainClauses/Clauses](../../../AdmissibleClasses/MainClauses/Clauses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

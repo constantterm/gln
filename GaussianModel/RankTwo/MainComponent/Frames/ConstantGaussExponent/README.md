@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Points/Skew/Main
 
 [ConstantGaussExponent/Main](Main.lean) → [Skew/Main](../../../Points/Skew/Main.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L132) at line 132
+## Statement of `bdd_excess`
 
-~~~lean
-theorem exists_tendsto_len (col : F.grids.swap.RowBound ((F.sample R f).plain s) a) : ∀ k ≥ 0, ∀ Y ≤ ball 0, ball k ≤ Y →
-~~~
+In this directory, [ConstantGaussExponent.RowsAgree](RowsAgree.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HeckeEquidistribution.lean](HeckeEquidistribution.lean#L75) at line 75
+- $\lbrace f : \mathsf{Row} \thinspace K \thinspace P \to \mathbb{R} \rbrace$
 
-~~~lean
-theorem Uniform.exists_tendsto (b : ∀ g, |Φ g| ≤ C) : ∃ c, Tendsto (fun l => F.slope fun y => Φ fun i => basis (line F l y i)) F.lattice.ae (𝓝 c) := by
-~~~
+- $( d : \mathsf{Bdd} \thinspace f )$
+
+The conclusion is
+
+$$
+\mathsf{Bdd} \thinspace ( \mathsf{excess} \thinspace f )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bdd_excess
+    {f : Row K P → ℝ}
+    (d : Bdd f) :
+    Bdd (excess f)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussExponent"]
+    m1["RowsAgree"]
+    m2["GaussPointsAgree"]
+    m3["Main"]
+    m4["Balanced"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Balance.GaussExponent](../../../Points/Balance/GaussExponent.lean) · [ConstantGaussExponent.RowsAgree](RowsAgree.lean) · [ConstantGaussExponent.GaussPointsAgree](GaussPointsAgree.lean) · [ConstantGaussExponent.Main](Main.lean) · [Frames.Balanced](../../../Points/Balance/Frames/Balanced.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FarSurface.lean | 1 | [ConstantGaussExponent/Main](Main.lean) → [Frames/FarSurface](../FarSurface.lean) |
 | Points | 1 | [ConstantGaussExponent/Main](Main.lean) → [Skew/Main](../../../Points/Skew/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

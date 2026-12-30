@@ -16,17 +16,59 @@ One exit from this directory is [GoingUp](GoingUp.lean), imported by [AbsoluteGr
 
 [Unramified/GoingUp](GoingUp.lean) → [ClosedSurfaceLevels/Main](../Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GoingUp.lean](GoingUp.lean#L10) at line 10
+## Statement of `riemannHurwitzFormula_of_levelTrees₂`
 
-~~~lean
-theorem nodeAboveLevel_of_dichotomy (hL : LevelTrees p) (hO : OneCaseStatement p) (hK : LevelKernelGroupsStatement p) (hT : TwistedConjugationAction p) (hTo : NormalizerModResidualNoPTorsion p) (hNe : L…
-~~~
+In this directory, [Unramified.RiemannHurwitz](RiemannHurwitz.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RiemannHurwitz.lean](RiemannHurwitz.lean#L24) at line 24
+- $( \mathsf{hL} : \mathsf{LevelTrees} \thinspace p )$
 
-~~~lean
-theorem riemannHurwitzFormula_of_levelTrees₂ (hL : LevelTrees p) (hO : OneCaseStatement p) (hT : TwistedConjugationAction p) (hF : Fld_Cut p) (hE : Eq_Cut p) : RiemannHurwitzFormula p := by
-~~~
+- $( \mathsf{hO} : \mathbf{N1} \thinspace p )$
+
+- $( \mathsf{hT} : \mathbf{N2} \thinspace p )$
+
+- $( \mathsf{hF} : \mathbf{N3} \thinspace p )$
+
+- $( \mathsf{hE} : \mathbf{N4} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `OneCaseStatement`, $\mathbf{N2}$ denotes `TwistedConjugationAction`, $\mathbf{N3}$ denotes `Fld_Cut`, $\mathbf{N4}$ denotes `Eq_Cut`, $\mathbf{N5}$ denotes `RiemannHurwitzFormula`.
+
+The conclusion is
+
+$$
+\mathbf{N5} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem riemannHurwitzFormula_of_levelTrees₂
+    (hL : LevelTrees p)
+    (hO : OneCaseStatement p)
+    (hT : TwistedConjugationAction p)
+    (hF : Fld_Cut p)
+    (hE : Eq_Cut p) :
+    RiemannHurwitzFormula p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["ClosedSurfaceLevels.<br/>Unramified.RiemannHurwitz"]
+    m2["LevelComparison.<br/>Unramified.RiemannHurwitz"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ClosedSurfaceLevels.IntermediateStatements](../IntermediateStatements.lean) · [Unramified.RiemannHurwitz](RiemannHurwitz.lean) · [Unramified.RiemannHurwitz](../../LevelComparison/Unramified/RiemannHurwitz.lean) · [ClosedSurfaceLevels.Main](../Main.lean)
 
 ## Files here
 
@@ -56,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 2 | [Unramified/GoingUp](GoingUp.lean) → [ClosedSurfaceLevels/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

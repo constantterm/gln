@@ -16,17 +16,50 @@ One exit from this directory is [PolarPart](PolarPart.lean), imported by [Linear
 
 [PeriodRings/PolarPart](PolarPart.lean) → [Characters/BlochKatoComparison](../BlochKatoComparison.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PolarPart.lean](PolarPart.lean#L152) at line 152
+## Statement of `act_fr`
 
-~~~lean
-theorem wt_of_polar {S c} (h : F.IsPolar δ σ (k + 1) S c) (n : fontaineMap (F.pt σ • S) ≠ 0) : wt δ σ = (k + 1 : ℕ) := by
-~~~
+In this directory, [PeriodRings.AnnulusMaps](AnnulusMaps.lean#L99) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Correspondence.lean](Correspondence.lean#L196) at line 196
+- $( w : \mathsf{Weil} \thinspace p )$
 
-~~~lean
-theorem transfer {b} (m : b ∈ ee p) (h : ∀ t, cp t b ∈ Fil p (-k)) :
-~~~
+- $( a )$
+
+The conclusion is
+
+$$
+\mathsf{actInf} \thinspace w \thinspace a = \mathsf{fr} \thinspace ( \mathsf{gal} \thinspace w ) \thinspace ( \mathsf{deg} \thinspace w ) \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem act_fr
+    (w : Weil p)
+    (a) :
+    actInf w a = fr (gal w) (deg w) a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeilReciprocity"]
+    m1["AnnulusMaps"]
+    m2["AnnulusSheaf"]
+    m3["PartialExponential"]
+    m4["Correspondence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Blocks.WeilReciprocity](../../Blocks/WeilReciprocity.lean) · [PeriodRings.AnnulusMaps](AnnulusMaps.lean) · [Blocks.AnnulusSheaf](../../Blocks/AnnulusSheaf.lean) · [PeriodRings.PartialExponential](../../../PadicPeriods/PeriodRings/PartialExponential.lean) · [PeriodRings.Correspondence](Correspondence.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFieldsProofs | 1 | [PeriodRings/PolarPart](PolarPart.lean) → [TriangularTransfer/Core](../../../../AllFieldsProofs/CrystallineLifting/TriangularTransfer/Core.lean) |
 | BlochKatoComparison.lean | 1 | [PeriodRings/PolarPart](PolarPart.lean) → [Characters/BlochKatoComparison](../BlochKatoComparison.lean) |
 | Crystalline | 1 | [PeriodRings/PolarPart](PolarPart.lean) → [CrystallineLifts/PolarParts](../../Crystalline/CrystallineLifts/PolarParts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

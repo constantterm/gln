@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [HyperbolicCurves
 
 [CornerRepresentations/Main](Main.lean) → [HomTheorem/Statement](../HomTheorem/Statement.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `layerRepresentationCorner_of_hypothesis`
 
-~~~lean
-theorem rw_of (co : ProPGrothendieck.HyperbolicCurves.RestrictionCompositionFormRules) (ra : ProPGrothendieck.HyperbolicCurves.PullbackFamilyExists) : ProPGrothendieck.HyperbolicCurves.UnramifiedMapRows…
-~~~
+In this directory, [CornerRepresentations.CornerAlongLine](CornerAlongLine.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CornerAlongLine.lean](CornerAlongLine.lean#L14) at line 14
+- $( \mathsf{co} : \mathbf{N1} )$
 
-~~~lean
-theorem layerRepresentationCorner_of_hypothesis (co : RestrictionCompositionFormRules) : layerRepresentationCorner := by
-~~~
+Here $\mathbf{N1}$ denotes `RestrictionCompositionFormRules`, $\mathbf{N2}$ denotes `layerRepresentationCorner`.
+
+The conclusion is
+
+$$
+\mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem layerRepresentationCorner_of_hypothesis
+    (co : RestrictionCompositionFormRules) :
+    layerRepresentationCorner
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AffineCocycle"]
+    m1["CornerAlongLine"]
+    m2["Assembly.Main"]
+    m3["UnramifiedMap"]
+    m4["Corner<br/>Representations.Main"]
+    m5["UniversalCocycle"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[WeightCriterion.AffineCocycle](../../SurfaceGroupActions/WeightCriterion/AffineCocycle.lean) · [CornerRepresentations.CornerAlongLine](CornerAlongLine.lean) · [Assembly.Main](../../SurfaceGroupActions/PadicSimpson/Assembly/Main.lean) · [Reductions.UnramifiedMap](../Reductions/UnramifiedMap.lean) · [CornerRepresentations.Main](Main.lean) · [ProperCurves.UniversalCocycle](../ProperCurves/UniversalCocycle.lean)
 
 ## Files here
 
@@ -54,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | HomTheorem | 1 | [CornerRepresentations/Main](Main.lean) → [HomTheorem/Statement](../HomTheorem/Statement.lean) |
 | ProperCurves | 1 | [CornerRepresentations/CornerAlongLine](CornerAlongLine.lean) → [ProperCurves/UniversalCocycle](../ProperCurves/UniversalCocycle.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

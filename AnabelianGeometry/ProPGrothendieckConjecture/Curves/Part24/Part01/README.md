@@ -16,17 +16,50 @@ One exit from this directory is [Part05](Part05.lean), imported by [Curves/Part0
 
 [Part01/Part05](Part05.lean) → [Part06/Part05](../../Part06/Part05.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part05.lean](Part05.lean#L38) at line 38
+## Statement of `af_mem_regularAtPlacesSubring`
 
-~~~lean
-theorem gr_of (fi : FreeClassesOnHighLevels) : CompleteLayerLemma := by
-~~~
+In this directory, [Part01.Part10](Part10.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part15.lean](Part15.lean#L240) at line 240
+- $( m : a \in \mathbf{N1} \thinspace P )$
 
-~~~lean
-theorem passageToBoundary_of_generalDiscFirstLemma (lu : K.SmoothLayersFormModPower) (c1 : GeneralDiscFirstLemma) : CurveTowers.X.CompleteCurveBoundary := by
-~~~
+- $( d : Y . Q )$
+
+Here $\mathbf{N1}$ denotes `regularAtPlacesSubring`.
+
+The conclusion is
+
+$$
+T . \mathsf{af} \thinspace d \thinspace a \in \mathbf{N1} \thinspace P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem af_mem_regularAtPlacesSubring
+    (m : a ∈ regularAtPlacesSubring P)
+    (d : Y.Q) :
+    T.af d a ∈ regularAtPlacesSubring P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["Part10"]
+    m2["Part35"]
+    m3["Part11"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Compatibility.MemLp](../../../../../ForMathlib/Compatibility/MemLp.lean) · [Part01.Part10](Part10.lean) · [Section12.Part35](../../LemmasTwenty/Section12/Part35.lean) · [Part01.Part11](Part11.lean)
 
 ## Files here
 
@@ -71,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Part06 | 10 | [Part01/Part05](Part05.lean) → [Part06/Part05](../../Part06/Part05.lean) |
 | LemmasTwo | 7 | [Part01/Part15](Part15.lean) → [Lemmas/Part27](../../../LemmasTwo/Part26/Part02/Lemmas/Part27.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

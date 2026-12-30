@@ -16,17 +16,45 @@ One exit from this directory is [GenericCells](GenericCells.lean), imported by [
 
 [Jets/GenericCells](GenericCells.lean) → [RationalFrames/Generation](../RationalFrames/Generation.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GenericCells.lean](GenericCells.lean#L115) at line 115
+## Statement of `mark_mono`
 
-~~~lean
-theorem exists_le_excess_grid (s : tsupport E ⊆ S.nhd) : ∃ C > 0, ∃ w, ∀ T ∈ v.frames, w ≤ T.width → S.Fits T E ∧
-~~~
+In this directory, [Jets.ConstantJets](ConstantJets.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FatThinCells.lean](FatThinCells.lean#L109) at line 109
+- $( l : A \le B )$
 
-~~~lean
-theorem fixed_dist_jets (m : T ∈ v.frames) (u : S.nhd ∈ 𝓝ˢ (U : Set G)) (a : v.dom T A) (x : ∀ g ∈ U, v.act g A = A) (p : 0 < ε) :
-~~~
+The conclusion is
+
+$$
+T . \mathsf{mark} \thinspace x \thinspace E \thinspace A \le T . \mathsf{mark} \thinspace x \thinspace E \thinspace B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mark_mono
+    (l : A ≤ B) :
+    T.mark x E A ≤ T.mark x E B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["ConstantJets"]
+    m2["GenericCells"]
+    m3["Generation"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Jets.Defs](Defs.lean) · [Jets.ConstantJets](ConstantJets.lean) · [Jets.GenericCells](GenericCells.lean) · [RationalFrames.Generation](../RationalFrames/Generation.lean)
 
 ## Files here
 
@@ -61,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Jets.lean | 1 | [Jets/FatThinCells](FatThinCells.lean) → [Surface/Jets](../Jets.lean) |
 | RationalFrames | 1 | [Jets/GenericCells](GenericCells.lean) → [RationalFrames/Generation](../RationalFrames/Generation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

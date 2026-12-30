@@ -16,17 +16,60 @@ One exit from this directory is [EtaGrowth](EtaGrowth.lean), imported by [Crosse
 
 [ClosedGroupSteps/EtaGrowth](EtaGrowth.lean) → [Notation/Part01](../../NonsplitCompleteCurves/CrossedProductTowers/Notation/Part01.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [EtaGrowth.lean](EtaGrowth.lean#L44) at line 44
+## Statement of `sc_pt_atEveryPrime`
 
-~~~lean
-theorem sc_HI_atEveryPrime (p : ℕ) [Fact p.Prime] (hU : Up.L0.OldEtaComponentsGrowthBoundAtEveryPrime p) : OldEtaComponentsGrowthBoundAtEveryPrime p := by
-~~~
+In this directory, [ClosedGroupSteps.EtaGrowth](EtaGrowth.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CuspKernelMatrix.lean](CuspKernelMatrix.lean#L31) at line 31
+- $\lbrace z : \mathsf{PtAtEveryPrime} \thinspace M \rbrace$
 
-~~~lean
-theorem cusp_values_eq_matrix_kernel_atEveryPrime : ExistsCuspKernelMatrix₂AtEveryPrime p := cusp_values_eq_matrix_kernel_of_classes_atEveryPrime p (AbsoluteGrothendieck.W71.discFunctionProperties_holds…
-~~~
+- $\lbrace z^{\prime} : \mathsf{PtAtEveryPrime} \thinspace M^{\prime} \rbrace$
+
+- $( s : \mathbf{N1} \thinspace z \thinspace z^{\prime} )$
+
+- $( N : \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `StepAtEveryPrime`, $\mathbf{N2}$ denotes `sc_up_atEveryPrime`.
+
+The conclusion is
+
+$$
+( \mathbf{N2} \thinspace s ) . \mathsf{pt} \thinspace N = ( s . \mathsf{pt} \thinspace N ) . \mathsf{up}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sc_pt_atEveryPrime
+    {z : PtAtEveryPrime M}
+    {z' : PtAtEveryPrime M'}
+    (s : StepAtEveryPrime z z')
+    (N : ℕ) :
+    (sc_up_atEveryPrime s).pt N = (s.pt N).up
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>ClosedSurfaceGroups.ClosedGroupSteps.EtaGrowth"]
+    m2["MarkedGroupStatements"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>ClosedSurfaceGroups.ClosedGroupSteps.EtaGrowth"]
+    m4["EtaGrowthBound"]
+    m5["Part01"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ClosedSurfaceGroups.Statement](../Statement.lean) · [ClosedGroupSteps.EtaGrowth](EtaGrowth.lean) · [FreeModules.MarkedGroupStatements](../FreeModules/MarkedGroupStatements.lean) · [ClosedGroupSteps.EtaGrowth](../../../../AbsoluteGrothendieckConjecture/ClosedSurfaceGroups/ClosedGroupSteps/EtaGrowth.lean) · [ClosedGroupSteps.EtaGrowthBound](EtaGrowthBound.lean) · [Notation.Part01](../../NonsplitCompleteCurves/CrossedProductTowers/Notation/Part01.lean)
 
 ## Files here
 
@@ -58,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FromExistence.lean | 2 | [ClosedGroupSteps/CuspKernelMatrix](CuspKernelMatrix.lean) → [ClosedSurfaceGroups/FromExistence](../FromExistence.lean) |
 | Clusters | 1 | [ClosedGroupSteps/EtaGrowth](EtaGrowth.lean) → [Clusters/FineStep](../Clusters/FineStep.lean) |
 | NonsplitCompleteCurves | 1 | [ClosedGroupSteps/EtaGrowth](EtaGrowth.lean) → [Notation/Part01](../../NonsplitCompleteCurves/CrossedProductTowers/Notation/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

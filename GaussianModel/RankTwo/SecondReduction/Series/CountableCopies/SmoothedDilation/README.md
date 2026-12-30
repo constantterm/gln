@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [SecondReduction/
 
 [SmoothedDilation/Main](Main.lean) → [Series/Main](../../Main.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L73) at line 73
+## Statement of `exists_prime`
 
-~~~lean
-theorem smooths [Q.Saturated] [Q.Interpolation] [HasCopies L] [Φ.Bounds] (h : ∀ D, Nonempty (Plain Φ D)) : HasSmoothedDerivatives Φ where
-~~~
+In this directory, [SmoothedDilation.Transport](Transport.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L14) at line 14
+- $( a : \mathsf{Fld} )$
 
-~~~lean
-structure Scene.Lift (p : RayPrime) (V : x.F.K.Map Unit Unit) : Prop where
-~~~
+The conclusion is
+
+$$
+\exists p : \mathsf{RayPrime} , p . \mathsf{abv} \thinspace a \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_prime
+    (a : Fld) :
+    ∃ p : RayPrime, p.abv a ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OperatorRing"]
+    m1["Transport"]
+    m2["ShiftSubstitution"]
+    m3["DerivativeBound"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SmoothedDilation.OperatorRing](OperatorRing.lean) · [SmoothedDilation.Transport](Transport.lean) · [Frobenius.ShiftSubstitution](../../../Frobenius/ShiftSubstitution.lean) · [SmoothedDilation.DerivativeBound](DerivativeBound.lean)
 
 ## Files here
 
@@ -70,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Derivatives.lean | 1 | [SmoothedDilation/Defs](Defs.lean) → [CountableCopies/Derivatives](../Derivatives.lean) |
 | Main.lean | 1 | [SmoothedDilation/Main](Main.lean) → [Series/Main](../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,47 @@ One exit from this directory is [Swap](Swap.lean), imported by [Foundations/Plac
 
 [FixedSets/Swap](Swap.lean) → [Places/FixedSets](../FixedSets.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Swap.lean](Swap.lean#L69) at line 69
+## Statement of `keep_le`
 
-~~~lean
-theorem exists_swap_conj (S : Finset Name) {g : GG Name} (hg : g ∈ stab (fine (I ∩ I'))) :
-~~~
+In this directory, [FixedSets.Swap](Swap.lean#L63) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( S : \mathsf{Finset} \thinspace \mathsf{Name} )$
+
+The conclusion is
+
+$$
+\mathsf{keep} \thinspace I \thinspace I^{\prime} \thinspace S \le \mathsf{stab} \thinspace ( \mathsf{fine} \thinspace I )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem keep_le
+    (S : Finset Name) :
+    keep I I' S ≤ stab (fine I)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Groups"]
+    m1["Swap"]
+    m2["FixedSets"]
+    m3["VariableFiltration<br/>PartyModel"]
+    m4["InequalitySystem"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Places.Groups](../Groups.lean) · [FixedSets.Swap](Swap.lean) · [Places.FixedSets](../FixedSets.lean) · [Places.VariableFiltrationPartyModel](../VariableFiltrationPartyModel.lean) · [InvariantDegree.InequalitySystem](../DegreeExistence/InvariantDegree/InequalitySystem.lean)
 
 ## Files here
 
@@ -45,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FixedSets.lean | 1 | [FixedSets/Swap](Swap.lean) → [Places/FixedSets](../FixedSets.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,44 @@ One exit from this directory is [Height](Height.lean), imported by [JetTransfer/
 
 [Windows/Height](Height.lean) → [Line/LimitOfGrounds](../JetTransfer/Line/LimitOfGrounds.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Height.lean](Height.lean#L162) at line 162
+## Statement of `isGaussian_of_mem`
 
-~~~lean
-theorem AlwaysFull.isTame (h : AlwaysFull X a U) : IsTame (path X a U) := by
-~~~
+In this directory, [Windows.Gaussian](Gaussian.lean#L133) gives the following theorem. Section variables and instances remain in scope.
 
-From [LimitsAndExtensions.lean](LimitsAndExtensions.lean#L158) at line 158
+The conclusion is
 
-~~~lean
-theorem exists_hasWindows : ∃ (Λ : DepthSpace) (G : Ground Λ) (V : Places Λ) (_ : Registers G) (M : Models),
-~~~
+$$
+\forall x \in W . \mathsf{windowCone} \thinspace a \thinspace U , x . \mathsf{IsGaussian}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isGaussian_of_mem :
+    ∀ x ∈ W.windowCone a U, x.IsGaussian
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Laws"]
+    m1["Gaussian"]
+    m2["InfinitelyDivisible"]
+    m3["Basic"]
+    m4["RegularFamilies"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Windows.Laws](Laws.lean) · [Windows.Gaussian](Gaussian.lean) · [Windows.InfinitelyDivisible](InfinitelyDivisible.lean) · [Pencil.Basic](../JetTransfer/Pencil/Basic.lean) · [WittVectors.RegularFamilies](../WittVectors/RegularFamilies.lean)
 
 ## Subdirectories
 
@@ -78,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | JetTransfer | 7 | [Windows/Height](Height.lean) → [Line/LimitOfGrounds](../JetTransfer/Line/LimitOfGrounds.lean) |
 | Local | 7 | [Windows/LimitsAndExtensions](LimitsAndExtensions.lean) → [Towers/Windows](../Local/Towers/Windows.lean) |
 | WittVectors | 5 | [Windows/Laws](Laws.lean) → [WittVectors/Ground](../WittVectors/Ground.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

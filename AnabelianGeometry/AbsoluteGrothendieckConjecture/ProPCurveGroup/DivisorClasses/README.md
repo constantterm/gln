@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [ReciprocityAtEve
 
 [DivisorClasses/Main](Main.lean) → [GluingOfFilledLevels/DivisibilityOfJacobians](../../../ProPReciprocityLaw/ReciprocityAtEveryPrime/GluingOfFilledLevels/DivisibilityOfJacobians.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L84) at line 84
+## Statement of `exists_effective_of_deg_eq_genus`
 
-~~~lean
-theorem degree_zero_divisible_of_large_constants (p : ℕ) [Fact p.Prime] (h : Big_Cut) : DivisibilityStatement p := by
-~~~
+In this directory, [DivisorClasses.GeneralPosition](GeneralPosition.lean#L86) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OrdersDivisible.lean](OrdersDivisible.lean#L19) at line 19
+- $\lbrace D : \mathsf{Dv} \thinspace k^{\prime} \thinspace M^{\prime} \rbrace$
 
-~~~lean
-theorem exists_eq_prod_pow_mul_pow_prime (p : ℕ) [Fact p.Prime] {K : Type} [Field K] {r : ℕ} (f : Fin r → K) (hf : AbsoluteGrothendieck.ClassGroupPTorsion.Ind p f)
-~~~
+- $( h : \mathsf{deg} \thinspace D = \mathsf{gen} \thinspace k^{\prime} \thinspace M^{\prime} )$
+
+The conclusion is
+
+$$
+\exists u : M^{\prime} , u \ne 0 \land 0 \le D + \mathsf{dv} \thinspace k^{\prime} \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_effective_of_deg_eq_genus
+    {D : Dv k' M'}
+    (h : deg D = gen k' M') :
+    ∃ u : M', u ≠ 0 ∧ 0 ≤ D + dv k' u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GenericDivisorRigid"]
+    m1["GeneralPosition"]
+    m2["FiniteOrbits"]
+    m3["PointDifferences<br/>Divisible"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[DivisorClasses.GenericDivisorRigid](GenericDivisorRigid.lean) · [DivisorClasses.GeneralPosition](GeneralPosition.lean) · [DivisorClasses.FiniteOrbits](FiniteOrbits.lean) · [DivisorClasses.PointDifferencesDivisible](PointDifferencesDivisible.lean)
 
 ## Files here
 
@@ -70,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 1 | [DivisorClasses/Main](Main.lean) → [ProPCurveGroup/Main](../Main.lean) |
 | PicardTorsionPairing | 1 | [DivisorClasses/OrdersDivisible](OrdersDivisible.lean) → [TorsionPoints/PrimeOrderPoints](../../PicardTorsionPairing/TorsionPoints/PrimeOrderPoints.lean) |
 | ProPReciprocityLaw | 1 | [DivisorClasses/Main](Main.lean) → [GluingOfFilledLevels/DivisibilityOfJacobians](../../../ProPReciprocityLaw/ReciprocityAtEveryPrime/GluingOfFilledLevels/DivisibilityOfJacobians.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

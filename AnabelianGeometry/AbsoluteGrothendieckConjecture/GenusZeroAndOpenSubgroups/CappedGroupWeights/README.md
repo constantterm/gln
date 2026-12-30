@@ -16,17 +16,49 @@ One exit from this directory is [CuspClassCount](CuspClassCount.lean), imported 
 
 [CappedGroupWeights/CuspClassCount](CuspClassCount.lean) → [Reduction/Lemmas](../../TowersAndLogarithmicForms/Reduction/Lemmas.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CuspClassCount.lean](CuspClassCount.lean#L25) at line 25
+## Statement of `mem_cyc_conj_iff_conj_mem`
 
-~~~lean
-theorem card_cusp_classes_eq_relIndex_mul {V N : Subgroup F} {nV nN : ℕ} (yV : Fin nV → F) (yN : Fin nN → F)
-~~~
+In this directory, [CappedGroupWeights.CuspClassCount](CuspClassCount.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L38) at line 38
+- $( t \thinspace c \thinspace d : F )$
 
-~~~lean
-theorem uniformWeightsCappedGroups_of_openSubgroupType (hSch : OpenSubgroupTypeWithCusps p) : UniformWeightsCappedGroups p := by
-~~~
+The conclusion is
+
+$$
+d \in \mathsf{Cyc} \thinspace ( t \cdot c \cdot t^{-1} ) \leftrightarrow t^{-1} \cdot d \cdot t \in \mathsf{Cyc} \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_cyc_conj_iff_conj_mem
+    (t c d : F) :
+    d ∈ Cyc (t * c * t⁻¹) ↔ t⁻¹ * d * t ∈ Cyc c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Restriction.Main"]
+    m1["CuspClassCount"]
+    m2["Statement"]
+    m3["PuncturedSurface<br/>Weights.Main"]
+    m4["CappedGroupWeights.Main"]
+    m5["Lemmas"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Restriction.Main](../Restriction/Main.lean) · [CappedGroupWeights.CuspClassCount](CuspClassCount.lean) · [GenusZeroAndOpenSubgroups.Statement](../Statement.lean) · [PuncturedSurfaceWeights.Main](../../PuncturedSurfaceWeights/Main.lean) · [CappedGroupWeights.Main](Main.lean) · [Reduction.Lemmas](../../TowersAndLogarithmicForms/Reduction/Lemmas.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 2 | [CappedGroupWeights/Main](Main.lean) → [CappedGroupWeights/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/GenusZeroAndOpenSubgroups/CappedGroupWeights/Main.lean) |
 | DeterminantFactorization | 2 | [CappedGroupWeights/Dimension](Dimension.lean) → [SurfaceGroups/CappedPairing](../../DeterminantFactorization/SurfaceGroups/CappedPairing.lean) |
 | ClosedSurfaceGroups | 1 | [CappedGroupWeights/Main](Main.lean) → [CuspSections/PreimageMarking](../../ClosedSurfaceGroups/CuspSections/PreimageMarking.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

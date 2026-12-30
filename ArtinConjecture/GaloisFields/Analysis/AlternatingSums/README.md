@@ -16,11 +16,52 @@ One exit from this directory is [LeibnizRule](LeibnizRule.lean), imported by [Au
 
 [AlternatingSums/LeibnizRule](LeibnizRule.lean) → [FibreIntegralDerivative/HolomorphicTopFormClosed](../../AutomorphicForms/FibreIntegralDerivative/HolomorphicTopFormClosed.lean) → … 36 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LeibnizRule.lean](LeibnizRule.lean#L181) at line 181
+## Statement of `extendPermLeft_natAdd`
 
-~~~lean
-theorem leibniz {i j : ℕ} (P : F →L[ℝ] G →L[ℝ] ℂ) {f : E → E [⋀^Fin i]→L[ℝ] F} {g : E → E [⋀^Fin j]→L[ℝ] G}
-~~~
+In this directory, [AlternatingSums.LeibnizRule](LeibnizRule.lean#L83) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace a : \mathbb{N} \rbrace$
+
+- $( \tau : \mathsf{Equiv} . \mathsf{Perm} \thinspace ( \mathsf{Fin} \thinspace a ) )$
+
+- $( b : \mathbb{N} )$
+
+- $( k : \mathsf{Fin} \thinspace b )$
+
+The conclusion is
+
+$$
+\mathsf{extendPermLeft} \thinspace \tau \thinspace b \thinspace ( \mathsf{Fin} . \mathsf{natAdd} \thinspace a \thinspace k ) = \mathsf{Fin} . \mathsf{natAdd} \thinspace a \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem extendPermLeft_natAdd
+    {a : ℕ}
+    (τ : Equiv.Perm (Fin a))
+    (b : ℕ)
+    (k : Fin b) :
+    extendPermLeft τ b (Fin.natAdd a k) = Fin.natAdd a k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LeibnizRule"]
+    m1["HolomorphicTopFormClosed"]
+    m2["OpenDomain"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[AlternatingSums.LeibnizRule](LeibnizRule.lean) · [FibreIntegralDerivative.HolomorphicTopFormClosed](../../AutomorphicForms/FibreIntegralDerivative/HolomorphicTopFormClosed.lean) · [FibreIntegralDerivative.OpenDomain](../../AutomorphicForms/FibreIntegralDerivative/OpenDomain.lean)
 
 ## Files here
 
@@ -37,5 +78,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AutomorphicForms | 1 | [AlternatingSums/LeibnizRule](LeibnizRule.lean) → [FibreIntegralDerivative/HolomorphicTopFormClosed](../../AutomorphicForms/FibreIntegralDerivative/HolomorphicTopFormClosed.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

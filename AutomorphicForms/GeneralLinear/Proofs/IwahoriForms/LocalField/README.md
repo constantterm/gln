@@ -16,17 +16,50 @@ One exit from this directory is [ResidueRepresentatives](ResidueRepresentatives.
 
 [LocalField/ResidueRepresentatives](ResidueRepresentatives.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ResidueRepresentatives.lean](ResidueRepresentatives.lean#L34) at line 34
+## Statement of `le_exp_neg_one`
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → NumberFieldPlaces.St_q3 → SatakeUniqueness.SatakeParametersUnique₂ → AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → AdelicAnalysis.St_psi → AdelicAnalysis.St_cu…
-~~~
+In this directory, [LocalField.ResidueRepresentatives](ResidueRepresentatives.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ValuationNorm.lean](ValuationNorm.lean#L12) at line 12
+- $( y : \mathsf{WithZero} \thinspace ( \mathsf{Multiplicative} \thinspace \mathbb{Z} ) )$
 
-~~~lean
-theorem vlt (Bs : AdeleComponentProperties k) (x : v.adicCompletion k) : Valued.v x < 1 ↔ ‖x‖ < 1 := by
-~~~
+- $( h : y \lt 1 )$
+
+The conclusion is
+
+$$
+y \le \mathsf{WithZero} . \mathsf{exp} \thinspace ( - 1 : \mathbb{Z} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_exp_neg_one
+    (y : WithZero (Multiplicative ℤ))
+    (h : y < 1) :
+    y ≤ WithZero.exp (-1 : ℤ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SeriesConvergence"]
+    m1["ResidueRepresentatives"]
+    m2["ResidueField"]
+    m3["Estimates"]
+    m4["Assembly"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[EigenvectorFromZeros.SeriesConvergence](../../../EigenvectorFromZeros/SeriesConvergence.lean) · [LocalField.ResidueRepresentatives](ResidueRepresentatives.lean) · [IwahoriForms.ResidueField](../../../IwahoriForms/ResidueField.lean) · [JacquetShalikaBound.Estimates](../../../JacquetShalikaBound/Estimates.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -63,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InnerProducts | 1 | [LocalField/UltrametricBounds](UltrametricBounds.lean) → [InnerProducts/IwahoriInvarianceKey](../InnerProducts/IwahoriInvarianceKey.lean) |
 | LocalZetaFunction | 1 | [LocalField/BallVolume](BallVolume.lean) → [RayIntegrals/DomainCompactOpen](../../LocalZetaFunction/RayIntegrals/DomainCompactOpen.lean) |
 | PrincipalSeriesEmbedding | 1 | [LocalField/UniformiserNorm](UniformiserNorm.lean) → [PrincipalSeriesEmbedding/DiagonalUnits](../PrincipalSeriesEmbedding/DiagonalUnits.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

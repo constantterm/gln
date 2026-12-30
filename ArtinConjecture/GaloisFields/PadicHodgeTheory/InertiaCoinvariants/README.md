@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Automor
 
 [InertiaCoinvariants/Main](Main.lean) → [AutomorphyLifting/Part01](../../Assembly/AutomorphyLifting/Part01.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `socle`
 
-~~~lean
-theorem ArtinGalois.AutomorphyLiftingGlobalData.coinvariantsFreeOfSlopesAdditive_holds : ArtinGalois.AutomorphyLiftingGlobalData.CoinvariantsFreeOfSlopesAdditive := by
-~~~
+In this directory, [InertiaCoinvariants.SocleAdaptedBasis](SocleAdaptedBasis.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DimensionBound.lean](DimensionBound.lean#L14) at line 14
+- $[ \mathbf{N1} \thinspace F \thinspace A ]$
 
-~~~lean
-theorem unr_bound {k : LocalLiftingRing.Cf p} {A : Type} [CommRing A] [Algebra k A] {m ℓk : ℕ} (bk : Basis (Fin ℓk) k A)
-~~~
+- $( h : \mathsf{maximalIdeal} \thinspace A \ne \bot )$
+
+Here $\mathbf{N1}$ denotes `FiniteDimensional`.
+
+The conclusion is
+
+$$
+\exists \varepsilon : A , \varepsilon \ne 0 \land \varepsilon \in \mathsf{maximalIdeal} \thinspace A \land \forall x \in \mathsf{maximalIdeal} \thinspace A , x \cdot \varepsilon = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem socle
+    [FiniteDimensional F A]
+    (h : maximalIdeal A ≠ ⊥) :
+    ∃ ε : A, ε ≠ 0 ∧ ε ∈ maximalIdeal A ∧ ∀ x ∈ maximalIdeal A, x * ε = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RestrictionOfScalars"]
+    m1["SocleAdaptedBasis"]
+    m2["SuccessiveExtension"]
+    m3["BlockDecomposition"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[InertiaCoinvariants.RestrictionOfScalars](RestrictionOfScalars.lean) · [InertiaCoinvariants.SocleAdaptedBasis](SocleAdaptedBasis.lean) · [InertiaCoinvariants.SuccessiveExtension](SuccessiveExtension.lean) · [InertiaCoinvariants.BlockDecomposition](BlockDecomposition.lean)
 
 ## Files here
 
@@ -64,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [InertiaCoinvariants/Main](Main.lean) → [AutomorphyLifting/Part01](../../Assembly/AutomorphyLifting/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

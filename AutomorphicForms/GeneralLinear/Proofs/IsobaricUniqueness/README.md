@@ -16,17 +16,48 @@ One exit from this directory is [Uniqueness](Uniqueness.lean), imported by [Gene
 
 [IsobaricUniqueness/Uniqueness](Uniqueness.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Uniqueness.lean](Uniqueness.lean#L10) at line 10
+## Statement of `le_one_iff`
 
-~~~lean
-theorem main : DirichletAnalysis.St_pole → NumberFieldPlaces.St_q1 → EulerProductPoles.St_pair → EulerProductPoles.StrongMultiplicityOneParameters → St_uniq := by
-~~~
+In this directory, [IsobaricUniqueness.FinitePartOrder](FinitePartOrder.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MaximalExponentMatching.lean](MaximalExponentMatching.lean#L31) at line 31
+- $\lbrace z : \mathsf{WithZero} \thinspace ( \mathsf{Multiplicative} \thinspace \mathbb{Z} ) \rbrace$
 
-~~~lean
-theorem core (hpo : DirichletAnalysis.St_pole) (hq : NumberFieldPlaces.St_q1) (hpair : EulerProductPoles.St_pair) (Θ : CuspFormTheory) (hΘ : Θ.Ok)
-~~~
+- $( \mathsf{hz} : z \ne 0 )$
+
+The conclusion is
+
+$$
+z \le 1 \leftrightarrow \mathsf{WithZero} . \mathsf{log} \thinspace z \le 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_one_iff
+    {z : WithZero (Multiplicative ℤ)}
+    (hz : z ≠ 0) :
+    z ≤ 1 ↔ WithZero.log z ≤ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalComponent"]
+    m1["FinitePartOrder"]
+    m2["IdeleOrder"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[IsobaricUniqueness.LocalComponent](LocalComponent.lean) · [IsobaricUniqueness.FinitePartOrder](FinitePartOrder.lean) · [IsobaricUniqueness.IdeleOrder](IdeleOrder.lean) · [InducedSystems.Main](../../InducedSystems/Main.lean)
 
 ## Files here
 
@@ -66,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConverseTheoremPreliminaries | 1 | [IsobaricUniqueness/IdeleOrder](IdeleOrder.lean) → [CharacterExtension/IdeleLemmas](../ConverseTheoremPreliminaries/CharacterExtension/IdeleLemmas.lean) |
 | EveryPlace | 1 | [IsobaricUniqueness/Uniqueness](Uniqueness.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) |
 | GodementJacquet | 1 | [IsobaricUniqueness/MaximalExponentMatching](MaximalExponentMatching.lean) → [IsobaricShifts/NoShift](../GodementJacquet/IsobaricShifts/NoShift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

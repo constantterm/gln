@@ -16,17 +16,52 @@ One exit from this directory is [InertiaImage](InertiaImage.lean), imported by [
 
 [UnitImage/InertiaImage](InertiaImage.lean) → [HidaFamilies/HypothesisFreePart](../../Assembly/HidaFamilies/HypothesisFreePart.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InertiaImage.lean](InertiaImage.lean#L4) at line 4
+## Statement of `phi_inf`
 
-~~~lean
-theorem ArtinGalois.Fam.InertiaFiniteIndex.inertiaImageSmallPlace_holds : ArtinGalois.Fam.InertiaFiniteIndex.InertiaImageSmallPlace := by
-~~~
+In this directory, [UnitImage.ClassNumberPower](ClassNumberPower.lean#L56) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L36) at line 36
+- $[ \mathbf{N1} \thinspace k ]$
 
-~~~lean
-theorem ArtinGalois.Fam.InertiaFiniteIndex.n_ClosedS_holds : ArtinGalois.Fam.InertiaFiniteIndex.N_ClosedS := by
-~~~
+- $( x )$
+
+Here $\mathbf{N1}$ denotes `IsTotallyComplex`.
+
+The conclusion is
+
+$$
+\mathsf{globalArtinMap}_{2} \thinspace k \thinspace ( x , 1 ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma phi_inf
+    [IsTotallyComplex k]
+    (x) :
+    globalArtinMap₂ k (x, 1) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GlobalArtinMap"]
+    m1["ClassNumberPower"]
+    m2["Unramified<br/>CharacterVanishes"]
+    m3["CentralEigenvalues"]
+    m4["GeneratorValuations"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[UnitImage.GlobalArtinMap](GlobalArtinMap.lean) · [UnitImage.ClassNumberPower](ClassNumberPower.lean) · [UnitImage.UnramifiedCharacterVanishes](UnramifiedCharacterVanishes.lean) · [Occurrence.CentralEigenvalues](../../Families/Occurrence/CentralEigenvalues.lean) · [AxisFrobenius.GeneratorValuations](../../Families/AxisFrobenius/GeneratorValuations.lean)
 
 ## Files here
 
@@ -69,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 3 | [UnitImage/TotallyComplexComposite](TotallyComplexComposite.lean) → [CyclicInduction/CyclicExtension](../../AutomorphicForms/CyclicInduction/CyclicExtension.lean) |
 | GaloisRepresentations | 2 | [UnitImage/TotallyComplexComposite](TotallyComplexComposite.lean) → [LocalGlobalCompatibility/HeckeCharacterExists](../../GaloisRepresentations/LocalGlobalCompatibility/HeckeCharacterExists.lean) |
 | AxisInjectivity | 1 | [UnitImage/Statements](Statements.lean) → [AxisInjectivity/Statements](../AxisInjectivity/Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

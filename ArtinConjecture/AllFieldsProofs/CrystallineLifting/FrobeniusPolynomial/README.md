@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [DeformationCompo
 
 [FrobeniusPolynomial/Main](Main.lean) → [Components/Part01](../../DeformationComponents/Components/Part01.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L64) at line 64
+## Statement of `glue`
 
-~~~lean
-theorem frobPoly (C : Const p) (w : ℕ) (𝒦 : PField p) [FiniteDimensional ℚ_[p] 𝒦] {E : PField p} (X : Dom E)
-~~~
+In this directory, [FrobeniusPolynomial.Compactness](Compactness.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BoundedCoefficients.lean](BoundedCoefficients.lean#L9) at line 9
+- $( t : X . \mathsf{Pt} \to \mathsf{PadicAlgCl} \thinspace p )$
 
-~~~lean
-theorem finite_bd (K : PadicCoeffField p) [FiniteDimensional ℚ_[p] K] {f : ℕ} (hr : EichlerShimuraIwahori.ResidueFieldDegreeDivides K.fixingSubgroup f)
-~~~
+- $( h : \forall F : \mathsf{Finset} \thinspace X . \mathsf{Pt} , \exists r : X , \forall x \in F , x . f \thinspace r = t \thinspace x )$
+
+The conclusion is
+
+$$
+\exists r : X , \forall x : X . \mathsf{Pt} , x . f \thinspace r = t \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem glue
+    (t : X.Pt → PadicAlgCl p)
+    (h : ∀ F : Finset X.Pt, ∃ r : X, ∀ x ∈ F, x.f r = t x) :
+    ∃ r : X, ∀ x : X.Pt, x.f r = t x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Component"]
+    m1["Compactness"]
+    m2["Main"]
+    m3["Part01"]
+    m4["Corollary"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Statements.Component](../../DeformationComponents/Statements/Component.lean) · [FrobeniusPolynomial.Compactness](Compactness.lean) · [FrobeniusPolynomial.Main](Main.lean) · [Components.Part01](../../DeformationComponents/Components/Part01.lean) · [Statements.Corollary](../../DeformationComponents/Statements/Corollary.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 1 | [FrobeniusPolynomial/Main](Main.lean) → [Components/Part01](../../DeformationComponents/Components/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [ApproximationStatement](ApproximationStatement.
 
 [KummerTransfer/ApproximationStatement](ApproximationStatement.lean) → [Approximation/ValuationSubrings](../../Valuations/Approximation/ValuationSubrings.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ApproximationStatement.lean](ApproximationStatement.lean#L7) at line 7
+## Statement of `lt_one_iff`
 
-~~~lean
-def FixedFieldApproximation : Prop :=
-~~~
+In this directory, [KummerTransfer.ValuationsOnClosure](ValuationsOnClosure.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FromApproximation.lean](FromApproximation.lean#L8) at line 8
+- $( V : \mathbf{N1} \thinspace ( \mathsf{HE} . \mathsf{Cl} \thinspace E ) )$
 
-~~~lean
-theorem proRWitnessOverFields_of_ap (h : FixedFieldApproximation) : ProRWitnessOverFields := proRWitnessOverFields_of_kummerChar (kummerCharOnCyclotomicSubgroup_of_approximation h)
-~~~
+- $( x : \mathsf{HE} . \mathsf{Cl} \thinspace E )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+V . \mathsf{valuation} \thinspace x \lt 1 \leftrightarrow x \in V \land ( x \ne 0 \to x^{-1} \notin V )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lt_one_iff
+    (V : ValuationSubring (HE.Cl E))
+    (x : HE.Cl E) :
+    V.valuation x < 1 ↔ x ∈ V ∧ (x ≠ 0 → x⁻¹ ∉ V)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FieldStatements"]
+    m1["ValuationsOnClosure"]
+    m2["ConstantRoots"]
+    m3["FrobeniusPower"]
+    m4["RootsFieldCardinality"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[ClosedRelations.FieldStatements](../../ProfiniteGroups/ClosedRelations/FieldStatements.lean) · [KummerTransfer.ValuationsOnClosure](ValuationsOnClosure.lean) · [KummerTransfer.ConstantRoots](ConstantRoots.lean) · [KummerTransfer.FrobeniusPower](FrobeniusPower.lean) · [KummerReadings.RootsFieldCardinality](../KummerReadings/RootsFieldCardinality.lean)
 
 ## Files here
 
@@ -78,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Valuations | 4 | [KummerTransfer/ApproximationStatement](ApproximationStatement.lean) → [Approximation/ValuationSubrings](../../Valuations/Approximation/ValuationSubrings.lean) |
 | Assembly | 1 | [KummerTransfer/FromApproximation](FromApproximation.lean) → [PlacesAndCharacters/Part01](../../Assembly/PlacesAndCharacters/Part01.lean) |
 | FundamentalGroups | 1 | [KummerTransfer/ProfinitePowers](ProfinitePowers.lean) → [RepresentationPullback/DegreePower](../../FundamentalGroups/RepresentationPullback/DegreePower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

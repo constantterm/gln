@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Implica
 
 [ConstantModel/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L189) at line 189
+## Statement of `single_of_deg_one`
 
-~~~lean
-theorem cst_of (hKsE : KsE) (hKa0 : KodairaSpencerStatement) : Cst :=
-~~~
+In this directory, [ConstantModel.GenusZero](GenusZero.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LiftFixesFunctions.lean](LiftFixesFunctions.lean#L68) at line 68
+- $( E : B . \mathsf{HDiv} \thinspace K \thinspace F )$
 
-~~~lean
-theorem lift_fix (C : Cv k Ω) (hC : C.IsCurveModel) (σ : Ω ≃ₐ[k] Ω) (f : C.F)
-~~~
+- $( \mathsf{h0} : \forall V , 0 \le E \thinspace V )$
+
+- $( \mathsf{hd} : \forall V : B . \mathsf{HPlace} \thinspace K \thinspace F , V . \mathsf{deg} = 1 )$
+
+- $( \mathsf{hE} : B . \mathsf{HDiv} . \mathsf{deg} \thinspace E = 1 )$
+
+The conclusion is
+
+$$
+\exists V , E = \mathsf{Finsupp} . \mathsf{single} \thinspace V \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem single_of_deg_one
+    (E : B.HDiv K F)
+    (h0 : ∀ V, 0 ≤ E V)
+    (hd : ∀ V : B.HPlace K F, V.deg = 1)
+    (hE : B.HDiv.deg E = 1) :
+    ∃ V, E = Finsupp.single V 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SubfieldFunctionField"]
+    m1["GenusZero"]
+    m2["PoleDegree"]
+    m3["RationalPoles"]
+    m4["LocalQuotient"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ConstantModel.SubfieldFunctionField](SubfieldFunctionField.lean) · [ConstantModel.GenusZero](GenusZero.lean) · [RiemannRoch.PoleDegree](../Curves/RiemannRoch/PoleDegree.lean) · [FormChains.RationalPoles](../FormChains/RationalPoles.lean) · [ConstantModel.LocalQuotient](LocalQuotient.lean)
 
 ## Files here
 
@@ -81,5 +120,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [ConstantModel/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) |
 | FormChainPoints | 1 | [ConstantModel/FixedConstants](FixedConstants.lean) → [FormChainPoints/ClassFieldDescent](../FormChainPoints/ClassFieldDescent.lean) |
 | FunctionFieldMaps | 1 | [ConstantModel/FixedSpan](FixedSpan.lean) → [FunctionFieldMaps/FixedElementsSpan](../FunctionFieldMaps/FixedElementsSpan.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

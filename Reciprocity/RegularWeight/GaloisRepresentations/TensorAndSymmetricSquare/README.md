@@ -16,17 +16,51 @@ One exit from this directory is [GrothendieckMonodromy](GrothendieckMonodromy.le
 
 [TensorAndSymmetricSquare/GrothendieckMonodromy](GrothendieckMonodromy.lean) → [DefiniteUnitary/UniformiserEmbeddings](../../AutomorphicForms/DefiniteUnitary/UniformiserEmbeddings.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GrothendieckMonodromy.lean](GrothendieckMonodromy.lean#L179) at line 179
+## Statement of `exists_out`
 
-~~~lean
-theorem mem_of_mem_span_baseChange (T : Submodule (Qp p) (Matrix (Fin n) (Fin m) (Qp p))) (Y : Matrix (Fin n) (Fin m) (Qp p))
-~~~
+In this directory, [TensorAndSymmetricSquare.SymmetricSquareMatrix](SymmetricSquareMatrix.lean#L441) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RankTwoDeterminant.lean](RankTwoDeterminant.lean#L1148) at line 1148
+- $( \mathsf{hP} : P . \mathsf{det} \ne 0 )$
 
-~~~lean
-theorem sig_eq (he : ∀ g ∈ Gal L, ∀ v i, e ((ρ g).val *ᵥ v) i = (σ i g).val *ᵥ e v i) (hρ : IsRep F ρ) {g : AbsGaloisRat}
-~~~
+- $( \mathsf{hm} : \forall g \in \mathsf{Gal} \thinspace F , \mathsf{Mono} \thinspace ( \mathsf{mm} \thinspace \rho \thinspace P \thinspace g ) )$
+
+- $( \mathsf{hirr} : \mathsf{St} . \mathsf{Irr} \thinspace F \thinspace \rho )$
+
+The conclusion is
+
+$$
+\exists h \in \mathsf{Gal} \thinspace F , \mathsf{mm} \thinspace \rho \thinspace P \thinspace h \thinspace 0 \thinspace 0 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_out
+    (hP : P.det ≠ 0)
+    (hm : ∀ g ∈ Gal F, Mono (mm ρ P g))
+    (hirr : St.Irr F ρ) :
+    ∃ h ∈ Gal F, mm ρ P h 0 0 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisDefinitions"]
+    m1["SymmetricSquareMatrix"]
+    m2["QuadraticExtensions"]
+    m3["SymmetricSquareAlgebra"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[EndStatements.GaloisDefinitions](../../Statements/EndStatements/GaloisDefinitions.lean) · [TensorAndSymmetricSquare.SymmetricSquareMatrix](SymmetricSquareMatrix.lean) · [Places.QuadraticExtensions](../../NumberFields/Places/QuadraticExtensions.lean) · [TensorAndSymmetricSquare.SymmetricSquareAlgebra](SymmetricSquareAlgebra.lean)
 
 ## Files here
 
@@ -66,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 2 | [TensorAndSymmetricSquare/GrothendieckMonodromy](GrothendieckMonodromy.lean) → [DefiniteUnitary/UniformiserEmbeddings](../../AutomorphicForms/DefiniteUnitary/UniformiserEmbeddings.lean) |
 | Assembly | 1 | [TensorAndSymmetricSquare/TensorIrreducible](TensorIrreducible.lean) → [RegularAlgebraic/PolarisedTwist](../../Assembly/RegularAlgebraic/PolarisedTwist.lean) |
 | Semisimple | 1 | [TensorAndSymmetricSquare/RankTwoDeterminant](RankTwoDeterminant.lean) → [Semisimple/GeometricPieces](../Semisimple/GeometricPieces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

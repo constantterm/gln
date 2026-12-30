@@ -16,17 +16,49 @@ One exit from this directory is [Covers/PlacesOverPrimes](Covers/PlacesOverPrime
 
 [Covers/PlacesOverPrimes](Covers/PlacesOverPrimes.lean) → [PrimeLabels/Defs](../../LanglandsGroup/PrimeLabels/Defs.lean) → [FormsAsCovers/Statement](../../FormsAsCovers/Statement.lean) → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [Covers/PlacesOverPrimes.lean](Covers/PlacesOverPrimes.lean#L192) at line 192
+## Statement of `mem_units`
 
-~~~lean
-theorem Factors.exists_selects (h : Factors D div) {Q : PrimePlace L → Prop} (q : ∀ᶠ x in likely D, Q x) : ∀ᶠ p in cofinite, ∀ 𝔭 ∈ primesAbove F p,
-~~~
+In this subtree, [Frobenius.IdeleClassCharacters](Frobenius/IdeleClassCharacters.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FixedLeg/Defs.lean](FixedLeg/Defs.lean#L69) at line 69
+- $\lbrace c : \mathsf{Cl} \thinspace F \rbrace$
 
-~~~lean
-theorem exists_conj (x' : CoverPoint N Ω') (l : Z.HasLength x.periods ℓ) (n : x.Unramified) (l' : Z.HasLength x'.periods ℓ) :
-~~~
+The conclusion is
+
+$$
+c \in \mathsf{units} \thinspace F \thinspace p \leftrightarrow c \in \mathsf{unitsAt} \thinspace F \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_units
+    {c : Cl F} :
+    c ∈ units F p ↔ c ∈ unitsAt F p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["IdeleClassCharacters"]
+    m2["Main"]
+    m3["CompactDual"]
+    m4["InducedRepresentation"]
+    m5["IdeleClasses"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Covers.Defs](Covers/Defs.lean) · [Frobenius.IdeleClassCharacters](Frobenius/IdeleClassCharacters.lean) · [Ideles.Main](../../Foundations/Ideles/Main.lean) · [Hecke.CompactDual](../../Foundations/Hecke/CompactDual.lean) · [Frobenius.InducedRepresentation](Frobenius/InducedRepresentation.lean) · [Ideles.IdeleClasses](Ideles/IdeleClasses.lean)
 
 ## Subdirectories
 
@@ -75,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RankTwo | 14 | [ExactSolutions/CoordinateRanks](ExactSolutions/CoordinateRanks.lean) → [Matrices/Frame](../../RankTwo/Planes/Matrices/Frame.lean) |
 | FormsAsCovers | 11 | [Covers/LargeCovers](Covers/LargeCovers.lean) → [CoverTower/Subcurve](../../FormsAsCovers/MainTheorem/Model/CoverTower/Subcurve.lean) |
 | LanglandsGroup | 7 | [Covers/PlacesOverPrimes](Covers/PlacesOverPrimes.lean) → [PrimeLabels/Defs](../../LanglandsGroup/PrimeLabels/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

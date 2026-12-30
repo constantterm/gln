@@ -16,17 +16,44 @@ One exit from this directory is [ProPPresentation](ProPPresentation.lean), impor
 
 [SurfaceGroup/ProPPresentation](ProPPresentation.lean) → [Tower/Presentation](../Tower/Presentation.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ProPPresentation.lean](ProPPresentation.lean#L43) at line 43
+## Statement of `ProPQuotientPresentation.main`
 
-~~~lean
-theorem ProPQuotientPresentation.main : ProPSurfaceGroupPresentation₂ := by
-~~~
+In this directory, [SurfaceGroup.ProPPresentation](ProPPresentation.lean#L43) gives the following theorem. Section variables and instances remain in scope.
 
-From [DenseGenerators.lean](DenseGenerators.lean#L43) at line 43
+Here $\mathbf{N1}$ denotes `ProPSurfaceGroupPresentation`.
 
-~~~lean
-theorem SurfaceGeneratorsDense.dense {Γ P : Type} [Group Γ] [TopologicalSpace Γ] [IsTopologicalGroup Γ]
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}_{2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ProPQuotientPresentation.main :
+    ProPSurfaceGroupPresentation₂
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DenseGenerators"]
+    m1["ProPPresentation"]
+    m2["Presentation"]
+    m3["CoordinateAndGenus"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SurfaceGroup.DenseGenerators](DenseGenerators.lean) · [SurfaceGroup.ProPPresentation](ProPPresentation.lean) · [Tower.Presentation](../Tower/Presentation.lean) · [Tower.CoordinateAndGenus](../Tower/CoordinateAndGenus.lean)
 
 ## Files here
 
@@ -55,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Tower | 1 | [SurfaceGroup/ProPPresentation](ProPPresentation.lean) → [Tower/Presentation](../Tower/Presentation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

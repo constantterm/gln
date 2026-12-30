@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AllRanks/Units/F
 
 [Descent/Main](Main.lean) → [Units/FirstLegDensity](../Units/FirstLegDensity.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L70) at line 70
+## Statement of `mem_cube`
 
-~~~lean
-theorem Sht.exists_flow_ne (z : ξ ≠ 0) : ∃ X : (Sht W n).Sub Unit, flow W n ξ X ≠ X := by
-~~~
+In this directory, [Descent.ShortDirectionSolutions](ShortDirectionSolutions.lean#L94) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwistedLine.lean](TwistedLine.lean#L137) at line 137
+- $\lbrace n \thinspace X \thinspace t \rbrace$
 
-~~~lean
-theorem vote_exists_coordInvariant_not_tendsto [HasCopies L] : ∃ (e : TwistFormula L n) (u : _) (S R : _), IsUniformDisjointLabel u S R ∧ On S e.rel ∧
-~~~
+The conclusion is
+
+$$
+t \in \mathsf{cube} \thinspace n \thinspace X \leftrightarrow \forall i , 0 \le t \thinspace i \land t \thinspace i \lt X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_cube
+    {n X t} :
+    t ∈ cube n X ↔ ∀ i, 0 ≤ t i ∧ t i < X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussianMarks"]
+    m1["ShortDirectionSolutions"]
+    m2["ResidueClassProgression"]
+    m3["ResidueClassSolutions"]
+    m4["GenericSolutionCount"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Descent.GaussianMarks](GaussianMarks.lean) · [Descent.ShortDirectionSolutions](ShortDirectionSolutions.lean) · [Descent.ResidueClassProgression](ResidueClassProgression.lean) · [Descent.ResidueClassSolutions](ResidueClassSolutions.lean) · [Descent.GenericSolutionCount](GenericSolutionCount.lean)
 
 ## Files here
 
@@ -80,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Base | 2 | [Descent/Flow](Flow.lean) → [Base/Kernels](../Base/Kernels.lean) |
 | ShtukaField | 2 | [Descent/Main](Main.lean) → [Cone/ShtukaLeg](../ShtukaField/Cone/ShtukaLeg.lean) |
 | FormsAsCovers | 1 | [Descent/GenericLine](GenericLine.lean) → [FunctionFields/Countable](../../FormsAsCovers/FibrePowers/FunctionFields/Countable.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

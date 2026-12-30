@@ -16,17 +16,48 @@ One exit from this directory is [CuspFormStatement](CuspFormStatement.lean), imp
 
 [RamanujanGL6GL7/CuspFormStatement](CuspFormStatement.lean) → [Patching/RamifiedCharacter](../../GaloisRepresentations/Patching/RamifiedCharacter.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CuspFormStatement.lean](CuspFormStatement.lean#L472) at line 472
+## Statement of `powerSum_eq_zero_of_defect_eq_zero`
 
-~~~lean
-theorem exists_tensor_shift_bound₂ (I : AutomorphicTensorProduct.In) (t : GoodPlacesWithTensor g) (s0 : CyclicBaseChange.ExtremalShiftBound) (sh : CyclicBaseChange.Sh) {p : AutomorphicTensorProduct.Pl k…
-~~~
+In this directory, [RamanujanGL6GL7.AbstractStatement](AbstractStatement.lean#L1467) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AbstractStatement.lean](AbstractStatement.lean#L1866) at line 1866
+- $\lbrace V : \mathsf{Multiset} \thinspace \mathbb{C} \rbrace$
 
-~~~lean
-theorem p5' : P5 := by
-~~~
+- $( h : \mathsf{dd} \thinspace V = 0 )$
+
+The conclusion is
+
+$$
+\mathsf{pw} \thinspace V \thinspace 1 = 0 \land \mathsf{pw} \thinspace V \thinspace 2 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem powerSum_eq_zero_of_defect_eq_zero
+    {V : Multiset ℂ}
+    (h : dd V = 0) :
+    pw V 1 = 0 ∧ pw V 2 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AbstractStatement"]
+    m1["CuspFormStatement"]
+    m2["Main"]
+    m3["PowerSumInequality"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[RamanujanGL6GL7.AbstractStatement](AbstractStatement.lean) · [RamanujanGL6GL7.CuspFormStatement](CuspFormStatement.lean) · [RamanujanGL6GL7.Main](Main.lean) · [RamanujanGL6GL7.PowerSumInequality](PowerSumInequality.lean)
 
 ## Files here
 
@@ -67,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunctions | 3 | [RamanujanGL6GL7/AbstractStatement](AbstractStatement.lean) → [Asai/Statement02](../../LFunctions/Asai/Statement02.lean) |
 | AdmissibleClasses | 1 | [RamanujanGL6GL7/Main](Main.lean) → [IteratedClass/TemperedSmallRank](../../../AdmissibleClasses/IteratedClass/TemperedSmallRank.lean) |
 | AllFields | 1 | [RamanujanGL6GL7/Main](Main.lean) → [AllFields/RankAtMostSix](../../../AllFields/RankAtMostSix.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

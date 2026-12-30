@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [FontaineMazur/Co
 
 [Weights/Main](Main.lean) → [Conclusions/EveryField](../../Conclusions/EveryField.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `conj_mem_iff`
 
-~~~lean
-theorem hodgeTateWeightsDescend [Borrowed] [Inputs.EllipticCurves] [Correspondence] [Modularity] : HodgeTateWeightsDescend :=
-~~~
+In this directory, [Weights.ExteriorPowers](ExteriorPowers.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SignedWeights.lean](SignedWeights.lean#L70) at line 70
+- $[ n : H . \mathsf{Normal} ]$
 
-~~~lean
-theorem exists_signedWeights {Ω : Type} [Field Ω] [CharZero Ω] [IsGalois ℚ Ω] [IsAlgClosed Ω] [Algebra F Ω] (deRham : IsDeRham ρ)
-~~~
+- $( \gamma \thinspace g : G )$
+
+The conclusion is
+
+$$
+\gamma^{-1} \cdot g \cdot \gamma \in H \leftrightarrow g \in H
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_mem_iff
+    [n : H.Normal]
+    (γ g : G) :
+    γ⁻¹ * g * γ ∈ H ↔ g ∈ H
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExteriorPowerTraces"]
+    m1["ExteriorPowers"]
+    m2["FrobeniusDivisibility"]
+    m3["DeRhamTraces"]
+    m4["ArchimedeanAngles"]
+    m5["HeckeCharacter"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[HodgeTate.ExteriorPowerTraces](../../Local/HodgeTate/ExteriorPowerTraces.lean) · [Weights.ExteriorPowers](ExteriorPowers.lean) · [HodgeTate.FrobeniusDivisibility](../../Local/HodgeTate/FrobeniusDivisibility.lean) · [Weights.DeRhamTraces](DeRhamTraces.lean) · [Weights.ArchimedeanAngles](ArchimedeanAngles.lean) · [Weights.HeckeCharacter](HeckeCharacter.lean)
 
 ## Files here
 
@@ -69,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NumberFields | 2 | [Weights/Descent](Descent.lean) → [NumberFields/Weights](../NumberFields/Weights.lean) |
 | Results | 2 | [Weights/SignedWeights](SignedWeights.lean) → [DeligneNewforms/IntegralFrobenius](../../../../Results/Clauses/GaloisRepresentations/DeligneNewforms/IntegralFrobenius.lean) |
 | Conclusions | 1 | [Weights/Main](Main.lean) → [Conclusions/EveryField](../../Conclusions/EveryField.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

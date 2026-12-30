@@ -16,17 +16,56 @@ One exit from this directory is [Defs](Defs.lean), imported by [FundamentalGroup
 
 [WildInertia/Defs](Defs.lean) → [TameAffineLine/HurwitzStatementAlgebraic](../../FundamentalGroups/TameAffineLine/HurwitzStatementAlgebraic.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L9) at line 9
+## Statement of `galois_inv_apply_apply`
 
-~~~lean
-def IsWildInertia {C : Type} [Field C] (g : HE.GK C) (w : ValuationSubring (HE.Cl C)) : Prop :=
-~~~
+In this directory, [WildInertia.Subgroup](Subgroup.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteImage.lean](FiniteImage.lean#L18) at line 18
+- $\lbrace C : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem wildInertia_finite_image : WildInertiaFiniteImage := by
-~~~
+- $[ \mathsf{Field} \thinspace C ]$
+
+- $( g : \mathsf{HE} . \mathsf{GK} \thinspace C )$
+
+- $( a : \mathsf{HE} . \mathsf{Cl} \thinspace C )$
+
+The conclusion is
+
+$$
+g^{-1} \thinspace ( g \thinspace a ) = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem galois_inv_apply_apply
+    {C : Type}
+    [Field C]
+    (g : HE.GK C)
+    (a : HE.Cl C) :
+    g⁻¹ (g a) = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Subgroup"]
+    m2["Frobenius<br/>ExistenceStatement"]
+    m3["ValuationInvariant"]
+    m4["FiniteImage"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[WildInertia.Defs](Defs.lean) · [WildInertia.Subgroup](Subgroup.lean) · [FiniteFibres.FrobeniusExistenceStatement](../../Valuations/FiniteFibres/FrobeniusExistenceStatement.lean) · [TameInertia.ValuationInvariant](../../Valuations/TameInertia/ValuationInvariant.lean) · [WildInertia.FiniteImage](FiniteImage.lean)
 
 ## Files here
 
@@ -65,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 1 | [WildInertia/FiniteImage](FiniteImage.lean) → [ArtinSchreierCharTwo/FiniteInertiaImage](../../Families/ArtinSchreierCharTwo/FiniteInertiaImage.lean) |
 | Parts | 1 | [WildInertia/Defs](Defs.lean) → [Parts/Part01](../../Parts/Part01.lean) |
 | Valuations | 1 | [WildInertia/Defs](Defs.lean) → [TameInertia/FrobeniusRelation](../../Valuations/TameInertia/FrobeniusRelation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

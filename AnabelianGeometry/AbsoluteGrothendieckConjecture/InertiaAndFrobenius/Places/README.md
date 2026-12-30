@@ -16,17 +16,46 @@ One exit from this directory is [IntegralAtPlace](IntegralAtPlace.lean), importe
 
 [Places/IntegralAtPlace](IntegralAtPlace.lean) → [Lemmas/Part21](../../../ProPGrothendieckConjecture/Reductions/Part05/Lemmas/Part21.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IntegralAtPlace.lean](IntegralAtPlace.lean#L67) at line 67
+## Statement of `placeRestrictsToPrime_holds`
 
-~~~lean
-theorem place_place [IsGalois ℚ A] [IsAlgClosed Ω] [CharZero Ω] {p : ℕ} (h0 : p.Prime)
-~~~
+In this directory, [Places.PrimeOfEmbedding](PrimeOfEmbedding.lean#L56) gives the following theorem. Section variables and instances remain in scope.
 
-From [FrobeniusLift.lean](FrobeniusLift.lean#L48) at line 48
+Here $\mathbf{N1}$ denotes `PlaceRestrictsToPrime`.
 
-~~~lean
-theorem frobeniusPowerExtends_holds : FrobeniusPowerExtends := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem placeRestrictsToPrime_holds :
+    PlaceRestrictsToPrime
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Places.Statement"]
+    m1["PrimeOfEmbedding"]
+    m2["IntegralAtPlace"]
+    m3["Part21"]
+    m4["AbsoluteGalois<br/>Group.Statement"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Places.Statement](Statement.lean) · [Places.PrimeOfEmbedding](PrimeOfEmbedding.lean) · [Places.IntegralAtPlace](IntegralAtPlace.lean) · [Lemmas.Part21](../../../ProPGrothendieckConjecture/Reductions/Part05/Lemmas/Part21.lean) · [AbsoluteGaloisGroup.Statement](../AbsoluteGaloisGroup/Statement.lean)
 
 ## Files here
 
@@ -50,5 +79,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbsoluteGaloisGroup | 2 | [Places/Statement](Statement.lean) → [AbsoluteGaloisGroup/Statement](../AbsoluteGaloisGroup/Statement.lean) |
 | Cyclotomic | 1 | [Places/FrobeniusLift](FrobeniusLift.lean) → [Cyclotomic/InertiaAtPrime](../Cyclotomic/InertiaAtPrime.lean) |
 | ProPGrothendieckConjecture | 1 | [Places/IntegralAtPlace](IntegralAtPlace.lean) → [Lemmas/Part21](../../../ProPGrothendieckConjecture/Reductions/Part05/Lemmas/Part21.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

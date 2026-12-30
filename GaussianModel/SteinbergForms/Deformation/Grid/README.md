@@ -16,17 +16,44 @@ One exit from this directory is [VertexCover](VertexCover.lean), imported by [De
 
 [Grid/VertexCover](VertexCover.lean) → [Chow/VertexRestriction](../Chow/VertexRestriction.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [VertexCover.lean](VertexCover.lean#L90) at line 90
+## Statement of `bar_one`
 
-~~~lean
-theorem onChambers_pole (c d : ℝ) : Length.OnChambers fun z => c - d * Real.log (pole z) := fun γ => by
-~~~
+In this directory, [Grid.IntegralFunctions](IntegralFunctions.lean#L134) gives the following theorem. Section variables and instances remain in scope.
 
-From [EtaleCover.lean](EtaleCover.lean#L111) at line 111
+The conclusion is
 
-~~~lean
-theorem Generates.exists_cover (m : z ∈ region P 0) {W} {ω : P → ℝ≥0} (h : Generates W ω) (c : ∀ i, bar (coord · i) ∈ W) (l : ∀ z, height z ≤ ω z) {E : ℝ}
-~~~
+$$
+\mathsf{bar} \thinspace ( 1 : P \to \mathsf{Cl} ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bar_one :
+    bar (1 : P → Cl) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["VertexSections"]
+    m1["IntegralFunctions"]
+    m2["EtaleCover"]
+    m3["SchwarzLemma"]
+    m4["JetInterpolation"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[HalfSpace.VertexSections](../../HalfSpace/VertexSections.lean) · [Grid.IntegralFunctions](IntegralFunctions.lean) · [Grid.EtaleCover](EtaleCover.lean) · [Length.SchwarzLemma](../../FactorTheorem/Length/SchwarzLemma.lean) · [Lists.JetInterpolation](../../Lamination/Lists/JetInterpolation.lean)
 
 ## Files here
 
@@ -58,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Chow | 1 | [Grid/VertexCover](VertexCover.lean) → [Chow/VertexRestriction](../Chow/VertexRestriction.lean) |
 | FactorTheorem | 1 | [Grid/EtaleCover](EtaleCover.lean) → [Length/SchwarzLemma](../../FactorTheorem/Length/SchwarzLemma.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

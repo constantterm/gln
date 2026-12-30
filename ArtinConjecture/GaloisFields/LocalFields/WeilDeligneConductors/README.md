@@ -16,17 +16,53 @@ One exit from this directory is [WeilGroupImage](WeilGroupImage.lean), imported 
 
 [WeilDeligneConductors/WeilGroupImage](WeilGroupImage.lean) → [BaseChange/TowerStep](../../Assembly/BaseChange/TowerStep.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WeilGroupImage.lean](WeilGroupImage.lean#L6) at line 6
+## Statement of `nrm_zero_deg`
 
-~~~lean
-theorem imSurj_holds : ArtinGalois.BrauerLocalParameter.ImSurj := by
-~~~
+In this directory, [WeilDeligneConductors.UnramifiedTwists](UnramifiedTwists.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteInertialTypes.lean](FiniteInertialTypes.lean#L28) at line 28
+- $( z : \mathbb{C} )$
 
-~~~lean
-theorem ArtinGalois.InertialTypesFiniteConductor.inertFinC_holds : ArtinGalois.InertialTypesFiniteConductor.InertFinC := by
-~~~
+- $\lbrace w : x . W \rbrace$
+
+- $( \mathsf{hw} : \mathsf{deg} \thinspace w = 0 )$
+
+The conclusion is
+
+$$
+\mathsf{nrm} \thinspace z \thinspace w = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nrm_zero_deg
+    (z : ℂ)
+    {w : x.W}
+    (hw : deg w = 0) :
+    nrm z w = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DeligneHenniart"]
+    m1["UnramifiedTwists"]
+    m2["Unramified<br/>AdditiveCharacter"]
+    m3["InertialFiniteness"]
+    m4["LevelZeroCharacter"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[EpsilonStability.DeligneHenniart](../../LFunctions/EpsilonStability/DeligneHenniart.lean) · [WeilDeligneConductors.UnramifiedTwists](UnramifiedTwists.lean) · [UnramifiedExtensions.UnramifiedAdditiveCharacter](../UnramifiedExtensions/UnramifiedAdditiveCharacter.lean) · [RamifiedPlaces.InertialFiniteness](../../Statements/RamifiedPlaces/InertialFiniteness.lean) · [WeilDeligneConductors.LevelZeroCharacter](LevelZeroCharacter.lean)
 
 ## Files here
 
@@ -63,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [WeilDeligneConductors/WeilGroupImage](WeilGroupImage.lean) → [BaseChange/TowerStep](../../Assembly/BaseChange/TowerStep.lean) |
 | AutomorphicForms | 1 | [WeilDeligneConductors/WeilGroupImage](WeilGroupImage.lean) → [ParametersAboveP/ConjugatePlaces](../../AutomorphicForms/ParametersAboveP/ConjugatePlaces.lean) |
 | WeilParameters | 1 | [WeilDeligneConductors/WeilGroupImage](WeilGroupImage.lean) → [WeilParameters/CharacterSumRestriction](../WeilParameters/CharacterSumRestriction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

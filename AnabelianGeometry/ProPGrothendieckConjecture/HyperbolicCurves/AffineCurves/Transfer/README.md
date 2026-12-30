@@ -16,17 +16,49 @@ One exit from this directory is [TwistedTransfer](TwistedTransfer.lean), importe
 
 [Transfer/TwistedTransfer](TwistedTransfer.lean) → [InertiaAndFiniteOrbits/CharacteristicLevelsCofinal](../../../MarkedGroups/InertiaAndFiniteOrbits/CharacteristicLevelsCofinal.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TwistedTransfer.lean](TwistedTransfer.lean#L68) at line 68
+## Statement of `mem_iff_ord_nonneg₂`
 
-~~~lean
-theorem exists_cocycle_twisted_transfer [IsTopologicalGroup Q] (N : OpenNormalSubgroup Q) {ψ l : Q → ℂ_[p]} (z : NodalCurveWithGroup.IsCharacterCocyclePair O ψ 0) (hN : ∀ u ∈ N, u ∈ O ∧ ψ u = 1) {ι : Ty…
-~~~
+In this directory, [Transfer.SimplePolesAtCusps](SimplePolesAtCusps.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L8) at line 8
+- $( x : L )$
 
-~~~lean
-theorem kernelDimension_of (hP : ProPGrothendieck.HyperbolicCurves.CharactersCocyclesFromValues ∧ ProPGrothendieck.HyperbolicCurves.RingLawsAndGerms ∧ ProPGrothendieck.HyperbolicCurves.FX ∧ ProPGrothend…
-~~~
+The conclusion is
+
+$$
+x . 1 \in W \leftrightarrow 0 \le \mathsf{ord} \thinspace P \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_iff_ord_nonneg₂
+    (x : L) :
+    x.1 ∈ W ↔ 0 ≤ ord P x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TwistedTransfer"]
+    m1["SimplePolesAtCusps"]
+    m2["PlaceConjugacy"]
+    m3["Main"]
+    m4["SumOfConjugates"]
+    m5["EigenspaceDimension"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Transfer.TwistedTransfer](TwistedTransfer.lean) · [Transfer.SimplePolesAtCusps](SimplePolesAtCusps.lean) · [WeightCriterion.PlaceConjugacy](../../../SurfaceGroupActions/WeightCriterion/PlaceConjugacy.lean) · [OpenSubgroupRestriction.Main](../../OpenSubgroupRestriction/Main.lean) · [Transfer.SumOfConjugates](SumOfConjugates.lean) · [Transfer.EigenspaceDimension](EigenspaceDimension.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [Transfer/Main](Main.lean) → [Assembly/Part02](../../Assembly/Part02.lean) |
 | DiscBounds | 1 | [Transfer/TwistedTransfer](TwistedTransfer.lean) → [DiscBounds/ClearingPolesOffSheet](../../DiscBounds/ClearingPolesOffSheet.lean) |
 | MarkedGroups | 1 | [Transfer/TwistedTransfer](TwistedTransfer.lean) → [InertiaAndFiniteOrbits/CharacteristicLevelsCofinal](../../../MarkedGroups/InertiaAndFiniteOrbits/CharacteristicLevelsCofinal.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

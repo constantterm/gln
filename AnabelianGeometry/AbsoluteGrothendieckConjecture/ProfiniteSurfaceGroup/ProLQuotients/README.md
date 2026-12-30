@@ -16,17 +16,45 @@ One exit from this directory is [Freeness](Freeness.lean), imported by [CurveGro
 
 [ProLQuotients/Freeness](Freeness.lean) → [SurfaceGroupStructure/BasesAndQuotients](../../CurveGroupPresentation/SurfaceGroupStructure/BasesAndQuotients.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Freeness.lean](Freeness.lean#L59) at line 59
+## Statement of `gr_card_A`
 
-~~~lean
-theorem gr_fr : Fr_Cut := by
-~~~
+In this directory, [ProLQuotients.CocycleCount](CocycleCount.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SchreierFormula.lean](SchreierFormula.lean#L8) at line 8
+- $( l : \mathbb{N} )$
 
-~~~lean
-theorem gr_rank (hW : ∀ (l : ℕ) [Fact l.Prime], PuncturedLineInertia.FreenessStatement l) : Rank_Cut := by
-~~~
+The conclusion is
+
+$$
+\mathsf{Nat} . \mathsf{card} \thinspace ( \mathsf{Multiplicative} \thinspace ( \mathsf{ZMod} \thinspace l ) ) = l
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gr_card_A
+    (l : ℕ) :
+    Nat.card (Multiplicative (ZMod l)) = l
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Projectivity"]
+    m1["CocycleCount"]
+    m2["OpenSubgroup<br/>CharacterCount"]
+    m3["HomomorphismLifts"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ProLQuotients.Projectivity](Projectivity.lean) · [ProLQuotients.CocycleCount](CocycleCount.lean) · [ProLQuotients.OpenSubgroupCharacterCount](OpenSubgroupCharacterCount.lean) · [TwistedCocycles.HomomorphismLifts](../../VertexKernelTriviality/TwistedCocycles/HomomorphismLifts.lean)
 
 ## Files here
 
@@ -68,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | VertexKernelTriviality | 4 | [ProLQuotients/Projectivity](Projectivity.lean) → [Centralisers/CharacterLifting](../../VertexKernelTriviality/Centralisers/CharacterLifting.lean) |
 | PuncturedLine | 3 | [ProLQuotients/CompactGroupQuotient](CompactGroupQuotient.lean) → [Curves/Quotient](../../PuncturedLine/Curves/Quotient.lean) |
 | ClosedSurfaceLevels | 2 | [ProLQuotients/OpenSubgroupQuotient](OpenSubgroupQuotient.lean) → [NoNode/SurvivingVertex](../../ClosedSurfaceLevels/NoNode/SurvivingVertex.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

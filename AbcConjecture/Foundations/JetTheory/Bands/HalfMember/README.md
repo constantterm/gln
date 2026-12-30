@@ -16,17 +16,51 @@ One exit from this directory is [Half](Half.lean), imported by [JetTheory/Bands/
 
 [HalfMember/Half](Half.lean) → [Bands/Enlargement](../Enlargement.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Half.lean](Half.lean#L97) at line 97
+## Statement of `exists_e_toForm`
 
-~~~lean
-theorem exists_half : ∃ (T : Stage K (FinitaryGL p)) (E : Ext (σ.S.res (reidx p shE)) T) (Q : Half T.src.a),
-~~~
+In this directory, [HalfMember.Positivity](Positivity.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Positivity.lean](Positivity.lean#L63) at line 63
+- $\lbrace v : \mathsf{Vec} \thinspace p \rbrace$
 
-~~~lean
-theorem inner_planeBarycenter_nonneg : 0 ≤ ip (i.fil z) Φ.bl := by
-~~~
+- $( \mathsf{hv} : v \ne 0 )$
+
+- $( h : \mathsf{eStar} \thinspace p \thinspace 2 \thinspace v = 0 )$
+
+The conclusion is
+
+$$
+\exists j , \mathsf{eStar} \thinspace p \thinspace 2 \thinspace ( e \thinspace p \thinspace j ) = 0 \land \mathsf{toForm} \thinspace v \thinspace ( e \thinspace p \thinspace j ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_e_toForm
+    {v : Vec p}
+    (hv : v ≠ 0)
+    (h : eStar p 2 v = 0) :
+    ∃ j, eStar p 2 (e p j) = 0 ∧ toForm v (e p j) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmallFrames"]
+    m1["Positivity"]
+    m2["Plane"]
+    m3["Enlargement"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[FlatFamily.SmallFrames](../FlatFamily/SmallFrames.lean) · [HalfMember.Positivity](Positivity.lean) · [Bands.Plane](../Plane.lean) · [Bands.Enlargement](../Enlargement.lean)
 
 ## Files here
 
@@ -54,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Enlargement.lean | 2 | [HalfMember/Half](Half.lean) → [Bands/Enlargement](../Enlargement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

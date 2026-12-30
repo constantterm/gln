@@ -16,17 +16,47 @@ One exit from this directory is [Positivity](Positivity.lean), imported by [Teic
 
 [Boundary/Positivity](Positivity.lean) → [Moduli/Boundary](../Boundary.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Positivity.lean](Positivity.lean#L120) at line 120
+## Statement of `derivation_mem_iff`
 
-~~~lean
-theorem eventually_add_logCanonical_mem_generated {D : BDivisor 𝒳.K} (hD : D ∈ cartier (A.X.map 𝒳.val) (𝒳.val '' A.t)) :
-~~~
+In this directory, [Boundary.Etale](Etale.lean#L78) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Etale.lean](Etale.lean#L154) at line 154
+- $( D : \mathsf{Derivation} \thinspace \mathsf{Qbar} \thinspace F \thinspace F )$
 
-~~~lean
-theorem exists_substitution [IsAlgClosed F] [IsAlgClosed K] {x : Fin d → F} {y : Fin d → K} {w : Point K}
-~~~
+The conclusion is
+
+$$
+( \forall r , D \thinspace ( \eta \thinspace r ) \in z . \mathsf{ring} ) \leftrightarrow \forall a , D \thinspace ( \iota \thinspace a ) \in z . \mathsf{ring}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem derivation_mem_iff
+    (D : Derivation Qbar F F) :
+    (∀ r, D (η r) ∈ z.ring) ↔ ∀ a, D (ι a) ∈ z.ring
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Stalks"]
+    m1["Etale"]
+    m2["TopForms"]
+    m3["CompactLevel"]
+    m4["Values"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Boundary.Stalks](Stalks.lean) · [Boundary.Etale](Etale.lean) · [Transfer.TopForms](../../Transfer/TopForms.lean) · [Moduli.CompactLevel](../CompactLevel.lean) · [PluricanonicalForms.Values](../PluricanonicalForms/Values.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Boundary.lean | 1 | [Boundary/Positivity](Positivity.lean) → [Moduli/Boundary](../Boundary.lean) |
 | CompactLevel.lean | 1 | [Boundary/Etale](Etale.lean) → [Moduli/CompactLevel](../CompactLevel.lean) |
 | PluricanonicalForms | 1 | [Boundary/Etale](Etale.lean) → [PluricanonicalForms/Values](../PluricanonicalForms/Values.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

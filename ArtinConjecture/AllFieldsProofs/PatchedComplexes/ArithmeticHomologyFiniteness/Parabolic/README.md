@@ -16,17 +16,48 @@ One exit from this directory is [Finiteness](Finiteness.lean), imported by [Arit
 
 [Parabolic/Finiteness](Finiteness.lean) → [EmptySupport/Finiteness](../EmptySupport/Finiteness.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Finiteness.lean](Finiteness.lean#L34) at line 34
+## Statement of `π_surj`
 
-~~~lean
-theorem finite_parab {R : Type} [CommRing R] [IsNoetherianRing R] {S : Set (Pl K)} (lev : IsLev p S) {J : Subgroup (GA K N)}
-~~~
+In this directory, [Parabolic.ColumnRetract](ColumnRetract.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L13) at line 13
+- $( j : \iota )$
 
-~~~lean
-def FinHom (R G : Type) [CommRing R] [Group G] : Prop :=
-~~~
+- $( x : K . \mathsf{homology} \thinspace j )$
+
+The conclusion is
+
+$$
+\exists z , K . \mathsf{homology} \pi \thinspace j \thinspace z = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem π_surj
+    (j : ι)
+    (x : K.homology j) :
+    ∃ z, K.homologyπ j z = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ToCochainComplex"]
+    m1["ColumnRetract"]
+    m2["BarComparison"]
+    m3["ColumnFiniteness"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Chains.ToCochainComplex](../../../../AllFields/Chains/ToCochainComplex.lean) · [Parabolic.ColumnRetract](ColumnRetract.lean) · [Chains.BarComparison](../../../../AllFields/Chains/BarComparison.lean) · [Parabolic.ColumnFiniteness](ColumnFiniteness.lean)
 
 ## Files here
 
@@ -66,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HochschildSerre | 4 | [Parabolic/Defs](Defs.lean) → [HochschildSerre/DoubleComplex](../HochschildSerre/DoubleComplex.lean) |
 | Levi | 3 | [Parabolic/Defs](Defs.lean) → [Levi/Finiteness](../Levi/Finiteness.lean) |
 | Shapiro | 2 | [Parabolic/Defs](Defs.lean) → [Shapiro/DoubleCosets](../Shapiro/DoubleCosets.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

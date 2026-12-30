@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [GaussFields/Tors
 
 [OneFormCoordinates/Main](Main.lean) → [TorsorsToCurve/Main](../TorsorsToCurve/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L67) at line 67
+## Statement of `closedFormRankOneTheorem_thm`
 
-~~~lean
-theorem rankOneDataOfClosedForms_thm : rankOneDataOfClosedForms := by
-~~~
+In this directory, [OneFormCoordinates.Main](Main.lean#L30) gives the following theorem. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L9) at line 9
+Here $\mathbf{N1}$ denotes `closedFormRankOneTheorem`.
 
-~~~lean
-def closedFormMatrixHypotheses {HH : Type} [Field HH] {d : ℕ} (D : Fin (d + 1) → Derivation ℤ HH HH)
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem closedFormRankOneTheorem_thm :
+    closedFormRankOneTheorem
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["OneFormCoordinates.Main"]
+    m2["Derivations"]
+    m3["TorsorsToCurve.Main"]
+    m4["Reductions"]
+    m5["ClosedForm"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[OneFormCoordinates.Statement](Statement.lean) · [OneFormCoordinates.Main](Main.lean) · [GaussCompletionMoments.Derivations](../../GaussCompletionMoments/Derivations.lean) · [TorsorsToCurve.Main](../TorsorsToCurve/Main.lean) · [AbelConverseData.Reductions](../../AbelRelationChowForm/AbelConverseData/Reductions.lean) · [LogDerivativeLimits.ClosedForm](../LogDerivativeLimits/ClosedForm.lean)
 
 ## Files here
 
@@ -55,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LogDerivativeLimits | 2 | [OneFormCoordinates/Statement](Statement.lean) → [LogDerivativeLimits/Statement](../LogDerivativeLimits/Statement.lean) |
 | AbelRelationChowForm | 1 | [OneFormCoordinates/Main](Main.lean) → [AbelConverseData/Reductions](../../AbelRelationChowForm/AbelConverseData/Reductions.lean) |
 | TorsorsToCurve | 1 | [OneFormCoordinates/Main](Main.lean) → [TorsorsToCurve/Main](../TorsorsToCurve/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

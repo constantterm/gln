@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/MeanV
 
 [Residues/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `kind_a`
 
-~~~lean
-theorem kRes_holds : PoleResidueDoubleState := by
-~~~
+In this directory, [Residues.KindExtension](KindExtension.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntegratedResidue.lean](IntegratedResidue.lean#L45) at line 45
+- $( a : \mathsf{Fr} \thinspace \mathsf{mt} )$
 
-~~~lean
-theorem one {Φ : List (Ptc B) → ℂ} {b : ℝ} (hΦ : IsSymmetricBoundedOnStrip W c i Φ b)
-~~~
+- $( \mathsf{ha} : \forall b^{\prime} , \mathsf{mt} \thinspace b^{\prime} \ne \mathsf{some} \thinspace a . 1 )$
+
+The conclusion is
+
+$$
+\mathsf{kindOf} \thinspace W \thinspace c \thinspace i \thinspace \pi \thinspace \mathsf{mt} \thinspace a = . \mathsf{inl} \thinspace ( \pi \thinspace a . 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem kind_a
+    (a : Fr mt)
+    (ha : ∀ b', mt b' ≠ some a.1) :
+    kindOf W c i π mt a = .inl (π a.1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FamilyData"]
+    m1["KindExtension"]
+    m2["NullSets"]
+    m3["PairSymmetry"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Residues.FamilyData](FamilyData.lean) · [Residues.KindExtension](KindExtension.lean) · [Residues.NullSets](NullSets.lean) · [Residues.PairSymmetry](PairSymmetry.lean)
 
 ## Files here
 
@@ -66,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MeanValueAssembly | 1 | [Residues/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

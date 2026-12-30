@@ -16,17 +16,50 @@ One exit from this directory is [LyndonSpan](LyndonSpan.lean), imported by [Fund
 
 [GradedLieRing/LyndonSpan](LyndonSpan.lean) → [MarkedElements/DualCharactersStatement](../../FundamentalGroups/MarkedElements/DualCharactersStatement.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LyndonSpan.lean](LyndonSpan.lean#L112) at line 112
+## Statement of `lcsClass_surj`
 
-~~~lean
-theorem standardCommutatorsSpanGraded_holds : StandardCommutatorsSpanGraded := by
-~~~
+In this directory, [GradedLieRing.LowerCentralQuotients](LowerCentralQuotients.lean#L67) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StandardBrackets.lean](StandardBrackets.lean#L135) at line 135
+- $( k : \mathbb{N} )$
 
-~~~lean
-theorem single_lcsClass_mem_degree_span_of_generates (hx : Subgroup.closure (Set.range x) = ⊤) :
-~~~
+- $( m : \mathsf{lcsQuotientAdd} \thinspace E \thinspace k )$
+
+The conclusion is
+
+$$
+\exists g \in \mathsf{lcsTerm} \thinspace E \thinspace k , \mathsf{lcsClass} \thinspace E \thinspace k \thinspace g = m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lcsClass_surj
+    (k : ℕ)
+    (m : lcsQuotientAdd E k) :
+    ∃ g ∈ lcsTerm E k, lcsClass E k g = m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Commutators"]
+    m1["LowerCentralQuotients"]
+    m2["BracketJacobi"]
+    m3["LieRing"]
+    m4["GradedAction"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[LowerCentralSeries.Commutators](../LowerCentralSeries/Commutators.lean) · [GradedLieRing.LowerCentralQuotients](LowerCentralQuotients.lean) · [GradedLieRing.BracketJacobi](BracketJacobi.lean) · [GradedLieRing.LieRing](LieRing.lean) · [LowerCentralSeries.GradedAction](../../ProfiniteGroups/LowerCentralSeries/GradedAction.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FundamentalGroups | 1 | [GradedLieRing/LyndonSpan](LyndonSpan.lean) → [MarkedElements/DualCharactersStatement](../../FundamentalGroups/MarkedElements/DualCharactersStatement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

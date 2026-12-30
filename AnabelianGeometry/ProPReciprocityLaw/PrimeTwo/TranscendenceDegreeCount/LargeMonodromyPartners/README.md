@@ -16,17 +16,47 @@ One exit from this directory is [PartnerVarieties](PartnerVarieties.lean), impor
 
 [LargeMonodromyPartners/PartnerVarieties](PartnerVarieties.lean) → [HilbertIrreducibility/PadicApproximation](../HilbertIrreducibility/PadicApproximation.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PartnerVarieties.lean](PartnerVarieties.lean#L12) at line 12
+## Statement of `mem_level`
 
-~~~lean
-def HilbertApproximates : Prop :=
-~~~
+In this directory, [LargeMonodromyPartners.LazardFiltration](LazardFiltration.lean#L104) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Existence.lean](Existence.lean#L179) at line 179
+- $\lbrace \sigma : \Gamma \rbrace$
 
-~~~lean
-theorem nearbyPartnersExist_of_hilbertApproximates {p : ℕ} [Fact p.Prime] {ι : ℂ ≃+* ℂ_[p]} (hilbert : HilbertApproximates ι) :
-~~~
+The conclusion is
+
+$$
+\sigma \in \mathsf{level} \thinspace \pi \thinspace N \leftrightarrow \forall k , ( \pi \thinspace \sigma \thinspace k ) . \mathsf{map} \thinspace ( \mathsf{toZModPow} \thinspace N ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_level
+    {σ : Γ} :
+    σ ∈ level π N ↔ ∀ k, (π σ k).map (toZModPow N) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["LazardFiltration"]
+    m2["GoursatWithBounds"]
+    m3["Independence"]
+    m4["FramesAndColumns"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Symplectic.Basic](../Symplectic/Basic.lean) · [LargeMonodromyPartners.LazardFiltration](LazardFiltration.lean) · [LargeMonodromyPartners.GoursatWithBounds](GoursatWithBounds.lean) · [LargeMonodromyPartners.Independence](Independence.lean) · [InertiaConjugates.FramesAndColumns](../InertiaConjugates/FramesAndColumns.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Periods | 2 | [LargeMonodromyPartners/Independence](Independence.lean) → [Periods/Monodromy](../Periods/Monodromy.lean) |
 | HilbertIrreducibility | 1 | [LargeMonodromyPartners/PartnerVarieties](PartnerVarieties.lean) → [HilbertIrreducibility/PadicApproximation](../HilbertIrreducibility/PadicApproximation.lean) |
 | LocalMapsAreGlobalAtTwo.lean | 1 | [LargeMonodromyPartners/Existence](Existence.lean) → [TranscendenceDegreeCount/LocalMapsAreGlobalAtTwo](../LocalMapsAreGlobalAtTwo.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

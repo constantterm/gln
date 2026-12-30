@@ -16,17 +16,51 @@ One exit from this directory is [Convexity](Convexity.lean), imported by [Model/
 
 [Degree/Convexity](Convexity.lean) → [Adelic/Reduction](../../Adelic/Reduction.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Convexity.lean](Convexity.lean#L48) at line 48
+## Statement of `Label.le_iff`
 
-~~~lean
-theorem inf_le_inf_sup_inf_of_concaveOn
-~~~
+In this directory, [Degree.Basic](Basic.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Realization.lean](Realization.lean#L154) at line 154
+- $\lbrace a \thinspace a^{\prime} : \mathbf{N1} \times \mathbb{R} \rbrace$
 
-~~~lean
-theorem smul_mem_hom {a e} (order : HasOrderGE f a e) :
-~~~
+Here $\mathbf{N1}$ denotes `PartitionProfile`.
+
+The conclusion is
+
+$$
+a \le a^{\prime} \leftrightarrow a . 1 = a^{\prime} . 1 \land a . 2 \le a^{\prime} . 2
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Label.le_iff
+    {a a' : PartitionProfile × ℝ} :
+    a ≤ a' ↔ a.1 = a'.1 ∧ a.2 ≤ a'.2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Bounded"]
+    m1["Basic"]
+    m2["FractionField"]
+    m3["LogVolume"]
+    m4["Realization"]
+    m5["BlockMatrices"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Convex.Bounded](../../../../../ForMathlib/Convex/Bounded.lean) · [Degree.Basic](Basic.lean) · [Denominator.FractionField](../../../../../ForMathlib/LinearAlgebra/Denominator/FractionField.lean) · [RankModule.LogVolume](../../../Foundations/RankModule/LogVolume.lean) · [Degree.Realization](Realization.lean) · [Twists.BlockMatrices](../../../../../AutomorphicForms/EigenvalueOneQuarter/ExactProducts/Twists/BlockMatrices.lean)
 
 ## Files here
 
@@ -58,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Adelic | 1 | [Degree/Convexity](Convexity.lean) → [Adelic/Reduction](../../Adelic/Reduction.lean) |
 | Model | 1 | [Degree/Realization](Realization.lean) → [Model/Steps](../Model/Steps.lean) |
 | Rank | 1 | [Degree/Basic](Basic.lean) → [Rank/Defs](../Rank/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

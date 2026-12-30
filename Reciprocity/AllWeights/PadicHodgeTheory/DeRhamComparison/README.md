@@ -16,17 +16,44 @@ One exit from this directory is [BergerMonodromy](BergerMonodromy.lean), importe
 
 [DeRhamComparison/BergerMonodromy](BergerMonodromy.lean) → [PeriodRings/MonodromyTheorem](../../../../Results/Clauses/PadicHodgeTheory/PeriodRings/MonodromyTheorem.lean) → [PeriodRings/Main](../../../../Results/Clauses/PadicHodgeTheory/PeriodRings/Main.lean) → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BergerMonodromy.lean](BergerMonodromy.lean#L16) at line 16
+## Statement of `faltingsDeRham_iff`
 
-~~~lean
-theorem Summand.sst (h : Summand (action (ℓ := p)) (H : Set (PadicHodge.Γ p)) L) (op : IsOpen (H : Set (PadicHodge.Γ p))) : ∃ H' ≤ H, PadicHodge.SSt H' L :=
-~~~
+In this directory, [DeRhamComparison.FaltingsStatementEquivalence](FaltingsStatementEquivalence.lean#L6) gives the following theorem. Section variables and instances remain in scope.
 
-From [FaltingsPadicFields.lean](FaltingsPadicFields.lean#L25) at line 25
+Here $\mathbf{N1}$ denotes `DeRhamOverPAdicFields`.
 
-~~~lean
-theorem faltingsDeRham : FaltingsDeRham := fun p _ F _ _ _ _ hf i =>
-~~~
+The conclusion is
+
+$$
+\mathsf{FaltingsDeRham} \leftrightarrow \mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem faltingsDeRham_iff :
+    FaltingsDeRham ↔ DeRhamOverPAdicFields
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FaltingsStatement"]
+    m1["FaltingsStatement<br/>Equivalence"]
+    m2["Statement"]
+    m3["AllTheorems<br/>AndComplements"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[DeRhamComparison.FaltingsStatement](FaltingsStatement.lean) · [DeRhamComparison.FaltingsStatementEquivalence](FaltingsStatementEquivalence.lean) · [DeRhamComparison.Statement](Statement.lean) · [MainTheorems.AllTheoremsAndComplements](../../Assembly/MainTheorems/AllTheoremsAndComplements.lean)
 
 ## Files here
 
@@ -88,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | JannsenWeightMonodromy | 2 | [DeRhamComparison/Main](Main.lean) → [JannsenWeightMonodromy/Main](../JannsenWeightMonodromy/Main.lean) |
 | GaloisRepresentations | 1 | [DeRhamComparison/Statement](Statement.lean) → [WeightMonodromy/PurityFromDeRham](../../GaloisRepresentations/WeightMonodromy/PurityFromDeRham.lean) |
 | HodgeTateWeights | 1 | [DeRhamComparison/HodgeTateAffinoid](HodgeTateAffinoid.lean) → [HodgeTateWeights/PeriodSheafCohomology](../HodgeTateWeights/PeriodSheafCohomology.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

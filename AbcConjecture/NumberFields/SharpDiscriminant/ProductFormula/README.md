@@ -16,17 +16,44 @@ One exit from this directory is [CommonDenominator](CommonDenominator.lean), imp
 
 [ProductFormula/CommonDenominator](CommonDenominator.lean) → [TorusDescent/Pivots](../../TorusDescent/Pivots.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CommonDenominator.lean](CommonDenominator.lean#L65) at line 65
+## Statement of `places_one_some`
 
-~~~lean
-theorem commonDen : CommonDen := by
-~~~
+In this directory, [ProductFormula.ThreeStepElimination](ThreeStepElimination.lean#L70) gives the following theorem. Section variables and instances remain in scope.
 
-From [Statements.lean](Statements.lean#L11) at line 11
+The conclusion is
 
-~~~lean
-def Cancel : Prop := RationalSystemLocalFacts → ∀ (p : ℕ) [Fact p.Prime] (K : Type) [Field K] [CharP K p] (n : ℕ) (α β : Type) [Fintype α] [Fintype β]
-~~~
+$$
+\mathsf{places} \thinspace v \thinspace u \thinspace 1 \thinspace ( \mathsf{some} \thinspace f ) = u \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem places_one_some :
+    places v u 1 (some f) = u f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["ThreeStepElimination"]
+    m2["WittTowerAlgebra"]
+    m3["CommonDenominator"]
+    m4["StagesAlgebraExplicit"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ProductFormula.Statements](Statements.lean) · [ProductFormula.ThreeStepElimination](ThreeStepElimination.lean) · [RationalFunctions.WittTowerAlgebra](../../Vojta/RationalFunctions/WittTowerAlgebra.lean) · [ProductFormula.CommonDenominator](CommonDenominator.lean) · [AlgebraicPoints.StagesAlgebraExplicit](../../HeightInequalities/AlgebraicPoints/StagesAlgebraExplicit.lean)
 
 ## Files here
 
@@ -55,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RationalSystems | 1 | [ProductFormula/Statements](Statements.lean) → [RationalSystems/TaylorSpanStatements](../RationalSystems/TaylorSpanStatements.lean) |
 | TorusDescent | 1 | [ProductFormula/CommonDenominator](CommonDenominator.lean) → [TorusDescent/Pivots](../../TorusDescent/Pivots.lean) |
 | Vojta | 1 | [ProductFormula/ThreeStepElimination](ThreeStepElimination.lean) → [RationalFunctions/WittTowerAlgebra](../../Vojta/RationalFunctions/WittTowerAlgebra.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,42 @@ One exit from this directory is [PowerTimesUnits](PowerTimesUnits.lean), importe
 
 [Coordinates/PowerTimesUnits](PowerTimesUnits.lean) → [TriangularTateAlgebras/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PowerTimesUnits.lean](PowerTimesUnits.lean#L130) at line 130
+## Statement of `exists_subst_eq_X`
 
-~~~lean
-theorem co_B : ScaledPthPowerStep p := by
-~~~
+In this directory, [Coordinates.SubstitutionLeftInverse](SubstitutionLeftInverse.lean#L104) gives the following theorem. Section variables and instances remain in scope.
 
-From [Laws.lean](Laws.lean#L63) at line 63
+The conclusion is
 
-~~~lean
-theorem co_law_unit {Z : Fin g → MvPowerSeries (Fin g) K}
-~~~
+$$
+\exists W : \sigma \to \mathsf{MvPowerSeries} \thinspace \sigma \thinspace R , ( \forall i , \mathsf{constantCoeff} \thinspace ( W \thinspace i ) = 0 ) \land \forall i , \mathsf{subst} \thinspace Z \thinspace ( W \thinspace i ) = X \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_subst_eq_X :
+    ∃ W : σ → MvPowerSeries σ R, (∀ i, constantCoeff (W i) = 0) ∧ ∀ i, subst Z (W i) = X i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SubstitutionOrder"]
+    m1["SubstitutionLeftInverse"]
+    m2["LinearParts"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Coordinates.SubstitutionOrder](SubstitutionOrder.lean) · [Coordinates.SubstitutionLeftInverse](SubstitutionLeftInverse.lean) · [Coordinates.LinearParts](LinearParts.lean) · [Coordinates.Main](Main.lean)
 
 ## Files here
 
@@ -60,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | CoordinatesAndLaws.lean | 1 | [Coordinates/Laws](Laws.lean) → [TriangularTateAlgebras/CoordinatesAndLaws](../CoordinatesAndLaws.lean) |
 | Main.lean | 1 | [Coordinates/PowerTimesUnits](PowerTimesUnits.lean) → [TriangularTateAlgebras/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

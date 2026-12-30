@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [SteinbergForms/H
 
 [Purity/Main](Main.lean) → [HodgeMetric/Main](../Main.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L136) at line 136
+## Statement of `deep_iff`
 
-~~~lean
-theorem generated (c : φ.Cornered h f u) (o : Laurent.Lies Y.sitesᶜ f) : Rational.Generated φ f := fun ε ⟨p, l⟩ => by
-~~~
+In this directory, [Purity.Main](Main.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L16) at line 16
+- $\lbrace a : \mathsf{Bop} \thinspace K \rbrace$
 
-~~~lean
-structure Generates (Q : K.Sub Unit) (A : P → K.Sub Unit) (μ : ℝ) (M : P → K.Mod Unit) (B : K.Mod Unit) (C ε δ η : ℝ) : Prop where
-~~~
+The conclusion is
+
+$$
+a . \mathsf{Deep} \thinspace s \leftrightarrow a . \mathsf{lattice} \le \mathsf{ball} \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deep_iff
+    {a : Bop K} :
+    a.Deep s ↔ a.lattice ≤ ball s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FibresToLists"]
+    m1["Purity.Main"]
+    m2["RowRelations"]
+    m3["RationalSections.Main"]
+    m4["HodgeMetric.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Purity.FibresToLists](FibresToLists.lean) · [Purity.Main](Main.lean) · [Lengths.RowRelations](../Lengths/RowRelations.lean) · [RationalSections.Main](../RationalSections/Main.lean) · [HodgeMetric.Main](../Main.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaussUnits | 2 | [Purity/Defs](Defs.lean) → [GaussUnits/Defs02](../GaussUnits/Defs02.lean) |
 | RationalSections | 2 | [Purity/Defs](Defs.lean) → [RationalSections/NearlyRationalLattices](../RationalSections/NearlyRationalLattices.lean) |
 | Main.lean | 1 | [Purity/Main](Main.lean) → [HodgeMetric/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

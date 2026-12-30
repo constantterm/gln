@@ -16,17 +16,54 @@ One exit from this directory is [PlacesPointsBijection](PlacesPointsBijection.le
 
 [LegendreCurve/PlacesPointsBijection](PlacesPointsBijection.lean) → [PicardFrobeniusEigenpart/InfinitelyManyValues](../../Curves/PicardFrobeniusEigenpart/InfinitelyManyValues.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PlacesPointsBijection.lean](PlacesPointsBijection.lean#L42) at line 42
+## Statement of `lt_one_iff`
 
-~~~lean
-theorem valueAtPlace_bijective_of_generic [IsAlgClosed K] (hSP : ArtinSchreierPicard.SmoothPlanePointProposition) {a : K} (ha : IsLegendreParameter a) {u : PtL a L} (hG : PadicSections.G.LocalCurveModel…
-~~~
+In this directory, [LegendreCurve.SpecializationFunctorial](SpecializationFunctorial.lean#L91) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Negation.lean](Negation.lean#L148) at line 148
+- $( V : \mathbf{N1} \thinspace F )$
 
-~~~lean
-theorem _root_.PadicSections.G.LocalCurveModels.H.Cl_holds : PadicSections.G.LocalCurveModels.H.CollinearPoints := by
-~~~
+- $( w : F )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+V . \mathsf{valuation} \thinspace w \lt 1 \leftrightarrow w = 0 \lor w^{-1} \notin V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lt_one_iff
+    (V : ValuationSubring F)
+    (w : F) :
+    V.valuation w < 1 ↔ w = 0 ∨ w⁻¹ ∉ V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Reduction"]
+    m1["SpecializationFunctorial"]
+    m2["OrderBound"]
+    m3["Evaluation"]
+    m4["FinitelyManyZeros"]
+    m5["ResidueMap"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LegendreCurve.Reduction](Reduction.lean) · [LegendreCurve.SpecializationFunctorial](SpecializationFunctorial.lean) · [SpecialFibreConductor.OrderBound](../../Curves/SpecialFibreConductor/OrderBound.lean) · [ApproximateAddition.Evaluation](../ApproximateAddition/Evaluation.lean) · [LegendreCurve.FinitelyManyZeros](FinitelyManyZeros.lean) · [PicardFrobeniusEigenpart.ResidueMap](../../Curves/PicardFrobeniusEigenpart/ResidueMap.lean)
 
 ## Files here
 
@@ -73,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 4 | [LegendreCurve/Main](Main.lean) → [CurveModels/Part02](../../Assembly/CurveModels/Part02.lean) |
 | JacobianHomomorphisms | 2 | [LegendreCurve/Negation](Negation.lean) → [JacobianHomomorphisms/PrimaryTorsion](../JacobianHomomorphisms/PrimaryTorsion.lean) |
 | DivisorPushforward | 1 | [LegendreCurve/Negation](Negation.lean) → [DivisorPushforward/LegendreEquation](../DivisorPushforward/LegendreEquation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

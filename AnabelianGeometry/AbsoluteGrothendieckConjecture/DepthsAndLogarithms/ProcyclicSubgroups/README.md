@@ -16,11 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [DepthsAndLogarit
 
 [ProcyclicSubgroups/Main](Main.lean) → [CharactersModPrime/Main](../CharactersModPrime/Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L76) at line 76
+## Statement of `exists_pow_mem_Cyc_of_proP`
 
-~~~lean
-theorem infinitelyManyProcyclicClasses_holds : InfinitelyManyProcyclicClasses p := by
-~~~
+In this directory, [ProcyclicSubgroups.Main](Main.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{hP} : \mathsf{ProP} \thinspace p \thinspace F )$
+
+- $\lbrace c \thinspace d : F \rbrace$
+
+- $( h : d \in \mathsf{Cyc} \thinspace c )$
+
+- $( \mathsf{hd} : d \ne 1 )$
+
+The conclusion is
+
+$$
+\exists M , 0 \lt M \land c^{M} \in \mathsf{Cyc} \thinspace d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_pow_mem_Cyc_of_proP
+    (hP : ProP p F)
+    {c d : F}
+    (h : d ∈ Cyc c)
+    (hd : d ≠ 1) :
+    ∃ M, 0 < M ∧ c ^ M ∈ Cyc d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MaximalExistence"]
+    m1["ProcyclicSubgroups.Main"]
+    m2["ProcyclicUnder<br/>Automorphisms"]
+    m3["PadicPairingVanishing"]
+    m4["CharactersModPrime.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ProcyclicSubgroups.MaximalExistence](../../ClosedSurfaceWeights/OrthogonalProcyclicFiniteness/ProcyclicSubgroups/MaximalExistence.lean) · [ProcyclicSubgroups.Main](Main.lean) · [UniformWeights.ProcyclicUnderAutomorphisms](../../ClosedSurfaceWeights/UniformWeights/ProcyclicUnderAutomorphisms.lean) · [Coboundary.PadicPairingVanishing](../../ClosedSurfaceWeights/OrthogonalProcyclicFiniteness/Coboundary/PadicPairingVanishing.lean) · [CharactersModPrime.Main](../CharactersModPrime/Main.lean)
 
 ## Files here
 
@@ -46,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | CharactersModPrime | 1 | [ProcyclicSubgroups/Main](Main.lean) → [CharactersModPrime/Main](../CharactersModPrime/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

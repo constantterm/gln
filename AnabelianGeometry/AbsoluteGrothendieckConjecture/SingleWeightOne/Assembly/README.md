@@ -16,17 +16,51 @@ One exit from this directory is [MultiplicativeLeafAction](MultiplicativeLeafAct
 
 [Assembly/MultiplicativeLeafAction](MultiplicativeLeafAction.lean) → [SectionToBlock/RestrictionEquivariance](../../SenDataSplitting/SectionToBlock/RestrictionEquivariance.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MultiplicativeLeafAction.lean](MultiplicativeLeafAction.lean#L303) at line 303
+## Statement of `padicBinomialPow_one`
 
-~~~lean
-theorem act_iwasawaEmbedding_eq_embedding_subst {e : ℕ} (hg : S.g = 1 + e)
-~~~
+In this directory, [Assembly.MultiplicativeLeafAction](MultiplicativeLeafAction.lean#L81) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MaximalIdealGaussNorms.lean](MaximalIdealGaussNorms.lean#L117) at line 117
+- $( j : \mathsf{Fin} \thinspace h )$
 
-~~~lean
-theorem gaussNorm_le_max_pow_of_mem_maxIdeal_pow₂ {S : W4Base p ℂ_[p] (padicInertiaSubgroup p)} {h : ℕ} (hg : S.g = h) {k : ℕ}
-~~~
+Here $\mathbf{N1}$ denotes `onePlusXPadicPow`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p \thinspace j \thinspace 1 = 1 + X \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem padicBinomialPow_one
+    (j : Fin h) :
+    onePlusXPadicPow p j 1 = 1 + X j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InfinitelyDivisibleUnits"]
+    m1["MultiplicativeLeafAction"]
+    m2["MaximalIdealGaussNorms"]
+    m3["RestrictionEquivariance"]
+    m4["Defs"]
+    m5["MultiplicativeLeaf"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Assembly.InfinitelyDivisibleUnits](InfinitelyDivisibleUnits.lean) · [Assembly.MultiplicativeLeafAction](MultiplicativeLeafAction.lean) · [Assembly.MaximalIdealGaussNorms](MaximalIdealGaussNorms.lean) · [SectionToBlock.RestrictionEquivariance](../../SenDataSplitting/SectionToBlock/RestrictionEquivariance.lean) · [Logarithm.Defs](../../RankOneSenTheory/AbelRelation/Logarithm/Defs.lean) · [MultiplicativeLeafOperator.MultiplicativeLeaf](../MultiplicativeLeafOperator/MultiplicativeLeaf.lean)
 
 ## Files here
 
@@ -58,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SenDataSplitting | 2 | [Assembly/MultiplicativeLeafAction](MultiplicativeLeafAction.lean) → [SectionToBlock/RestrictionEquivariance](../../SenDataSplitting/SectionToBlock/RestrictionEquivariance.lean) |
 | SenTheoryFullRank | 2 | [Assembly/MaximalIdealGaussNorms](MaximalIdealGaussNorms.lean) → [LeafPullback/Cocycle](../../SenTheoryFullRank/GaussPoints/LeafPullback/Cocycle.lean) |
 | TaylorSeries | 2 | [Assembly/MultiplicativeLeafAction](MultiplicativeLeafAction.lean) → [TaylorSeries/Evaluation](../../TaylorSeries/Evaluation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

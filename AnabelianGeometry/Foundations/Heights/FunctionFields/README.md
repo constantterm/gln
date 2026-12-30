@@ -16,17 +16,48 @@ One exit from this directory is [BezoutCount](BezoutCount.lean), imported by [El
 
 [FunctionFields/BezoutCount](BezoutCount.lean) → [DivisorPushforward/Main](../../EllipticCurves/DivisorPushforward/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BezoutCount.lean](BezoutCount.lean#L52) at line 52
+## Statement of `place_valuation_lt_one_iff_inv_notMem`
 
-~~~lean
-theorem card_le_height_add_height {p : ℕ} [CharP k p] (hp : p.Prime) (hp2 : p ≠ 2) [IsAlgClosed k] (hH : PrincipalDivisorDegreeZero₇)
-~~~
+In this directory, [FunctionFields.RationalResidues](RationalResidues.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L13) at line 13
+- $( V : \mathsf{HPlace} \thinspace k \thinspace F )$
 
-~~~lean
-def placeOrder₅ (V : HPlace k F) (f : F) : ℤ := if h : f ≠ 0 ∧ ∃ D, IsDivOf k F f D then h.2.choose V else 0
-~~~
+- $( y : F )$
+
+The conclusion is
+
+$$
+V . 1 . \mathsf{valuation} \thinspace y \lt 1 \leftrightarrow y = 0 \lor y^{-1} \notin V . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem place_valuation_lt_one_iff_inv_notMem
+    (V : HPlace k F)
+    (y : F) :
+    V.1.valuation y < 1 ↔ y = 0 ∨ y⁻¹ ∉ V.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HeightZero"]
+    m1["RationalResidues"]
+    m2["Ultrametric"]
+    m3["ExistenceOfZeros"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[FunctionFields.HeightZero](HeightZero.lean) · [FunctionFields.RationalResidues](RationalResidues.lean) · [FunctionFields.Ultrametric](Ultrametric.lean) · [FunctionFields.ExistenceOfZeros](ExistenceOfZeros.lean)
 
 ## Files here
 
@@ -72,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FunctionFieldHeight | 3 | [FunctionFields/AutomorphismDegree](AutomorphismDegree.lean) → [FunctionFieldHeight/FieldOfDefinition](../FunctionFieldHeight/FieldOfDefinition.lean) |
 | Statements | 2 | [FunctionFields/Defs](Defs.lean) → [MarkedLines/PlaceReduction](../../Statements/MarkedLines/PlaceReduction.lean) |
 | EllipticCurves | 1 | [FunctionFields/BezoutCount](BezoutCount.lean) → [DivisorPushforward/Main](../../EllipticCurves/DivisorPushforward/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

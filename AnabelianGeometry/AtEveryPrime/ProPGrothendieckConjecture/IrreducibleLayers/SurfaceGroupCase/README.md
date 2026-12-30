@@ -16,17 +16,44 @@ One exit from this directory is [Jets/DualBasis](Jets/DualBasis.lean), imported 
 
 [Jets/DualBasis](Jets/DualBasis.lean) → [LemmasPart07/Part02](../../Monodromy/LemmasPart07/Part02.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Jets/DualBasis.lean](Jets/DualBasis.lean#L61) at line 61
+## Statement of `abelianTowerOverLayer_holds_atEveryPrime`
 
-~~~lean
-theorem bd_bas_atEveryPrime {N : Subgroup X.Q} (st : IsOpenActionStableSubgroupAtEveryPrime N) (c : ℕ) : ∃ (d : ℕ) (ρ : _) (φ : Fin d → _) (x : Fin d → X.Q), TransformsByAtEveryPrime ρ φ ∧ (∀ i j, φ i (…
-~~~
+In this subtree, [Jets.PolynomialDegree](Jets/PolynomialDegree.lean#L12) gives the following theorem. Section variables and instances remain in scope.
 
-From [Jets/PolynomialDegree.lean](Jets/PolynomialDegree.lean#L12) at line 12
+Here $\mathbf{N1}$ denotes `AbelianTowerOverLayerAtEveryPrime`.
 
-~~~lean
-theorem abelianTowerOverLayer_holds_atEveryPrime : AbelianTowerOverLayerAtEveryPrime := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem abelianTowerOverLayer_holds_atEveryPrime :
+    AbelianTowerOverLayerAtEveryPrime
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Normalised<br/>GroupStatements"]
+    m1["AtEveryPrime.ProPGrothendieckConjecture.Irreducible<br/>Layers.SurfaceGroupCase.Jets.PolynomialDegree"]
+    m2["AnabelianGeometry.ProPGrothendieckConjecture.<br/>IrreducibleLayers.SurfaceGroupCase.Jets.PolynomialDegree"]
+    m3["Part02"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[IrreducibleLayers.NormalisedGroupStatements](../NormalisedGroupStatements.lean) · [Jets.PolynomialDegree](Jets/PolynomialDegree.lean) · [Jets.PolynomialDegree](../../../../ProPGrothendieckConjecture/IrreducibleLayers/SurfaceGroupCase/Jets/PolynomialDegree.lean) · [LemmasPart07.Part02](../../Monodromy/LemmasPart07/Part02.lean)
 
 ## Subdirectories
 
@@ -55,5 +82,3 @@ theorem abelianTowerOverLayer_holds_atEveryPrime : AbelianTowerOverLayerAtEveryP
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Monodromy | 6 | [Jets/DualBasis](Jets/DualBasis.lean) → [LemmasPart07/Part02](../../Monodromy/LemmasPart07/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [RankTwo/MainComp
 
 [Local/Main](Main.lean) → [MainComponent/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L29) at line 29
+## Statement of `mem_opImage`
 
-~~~lean
-theorem Grids.Determined.share_eq_zero {G : Grids K 𝓢.w} (h : G.Determined 𝒰 N Y Θ 0) (n : 𝓢.Even N.familySample) (l : Y ≤ N.lat) : 𝓢.share 𝒰 N Y Θ = 0 := by
-~~~
+In this directory, [Local.Operators](Operators.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Jensen.lean](Jensen.lean#L197) at line 197
+- $\lbrace y \rbrace$
 
-~~~lean
-theorem divisible {S : R.RowSet} (g : G.swap.Alike) (s : G.Seen 𝒰 N Y k) (p : 0 ≤ k) (i : k ≤ Θ) (m : AtLeast R.l S (Θ + a - k)) (m' : AtLeast R.l T (Θ + b - k))
-~~~
+The conclusion is
+
+$$
+y \in \mathsf{opImage} \thinspace f \thinspace Y \leftrightarrow \exists x \in Y , \mathsf{app} \thinspace f \thinspace x = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_opImage
+    {y} :
+    y ∈ opImage f Y ↔ ∃ x ∈ Y, app f x = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Length"]
+    m1["Operators"]
+    m2["ExplicitRing"]
+    m3["NewtonInterpolation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[TensorProducts.Length](../../Foundations/TensorProducts/Length.lean) · [Local.Operators](Operators.lean) · [Grid.ExplicitRing](../Grid/ExplicitRing.lean) · [Local.NewtonInterpolation](NewtonInterpolation.lean)
 
 ## Files here
 
@@ -66,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Basic | 2 | [Local/RowBoundLattices](RowBoundLattices.lean) → [Basic/TensorFactor](../Basic/TensorFactor.lean) |
 | Lines | 1 | [Local/HilbertFunction](HilbertFunction.lean) → [Lines/RowOrder](../Lines/RowOrder.lean) |
 | Main.lean | 1 | [Local/Main](Main.lean) → [MainComponent/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

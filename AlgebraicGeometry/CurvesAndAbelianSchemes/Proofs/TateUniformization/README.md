@@ -16,17 +16,45 @@ One exit from this directory is [WeierstrassPointsSignTwist](WeierstrassPointsSi
 
 [TateUniformization/WeierstrassPointsSignTwist](WeierstrassPointsSignTwist.lean) → [TateCurve/WeierstrassGaloisPointsEquivSignTwist](../../Theorems/EllipticCurves/TateCurve/WeierstrassGaloisPointsEquivSignTwist.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WeierstrassPointsSignTwist.lean](WeierstrassPointsSignTwist.lean#L45) at line 45
+## Statement of `vcInvFun_add'`
 
-~~~lean
-theorem solution
-~~~
+In this directory, [TateUniformization.WeierstrassVariableChangeAdditive](WeierstrassVariableChangeAdditive.lean#L175) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeierstrassTateParameter.lean](WeierstrassTateParameter.lean#L112) at line 112
+- $( P \thinspace Q : W . \mathsf{Point} )$
 
-~~~lean
-theorem solution (W : WeierstrassCurve ℤ) (ℓ : ℕ) [Fact ℓ.Prime]
-~~~
+The conclusion is
+
+$$
+\mathsf{vcInvFun} \thinspace C \thinspace W \thinspace ( P + Q ) = \mathsf{vcInvFun} \thinspace C \thinspace W \thinspace P + \mathsf{vcInvFun} \thinspace C \thinspace W \thinspace Q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem vcInvFun_add'
+    (P Q : W.Point) :
+    vcInvFun C W (P + Q) = vcInvFun C W P + vcInvFun C W Q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["WeierstrassVariable<br/>ChangeAdditive"]
+    m2["VariableChangePointEquiv"]
+    m3["Weierstrass<br/>InverseAdditive"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Proofs.OpenCommand](../OpenCommand.lean) · [TateUniformization.WeierstrassVariableChangeAdditive](WeierstrassVariableChangeAdditive.lean) · [WeierstrassCurve.VariableChangePointEquiv](../../Definitions/WeierstrassCurve/VariableChangePointEquiv.lean) · [VariableChange.WeierstrassInverseAdditive](../../Theorems/EllipticCurves/VariableChange/WeierstrassInverseAdditive.lean)
 
 ## Files here
 
@@ -58,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Theorems | 6 | [TateUniformization/WeierstrassPointsSignTwist](WeierstrassPointsSignTwist.lean) → [TateCurve/WeierstrassGaloisPointsEquivSignTwist](../../Theorems/EllipticCurves/TateCurve/WeierstrassGaloisPointsEquivSignTwist.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

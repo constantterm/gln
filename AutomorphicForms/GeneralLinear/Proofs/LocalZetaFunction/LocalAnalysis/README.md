@@ -16,17 +16,47 @@ One exit from this directory is [AnalyticContinuation](AnalyticContinuation.lean
 
 [LocalAnalysis/AnalyticContinuation](AnalyticContinuation.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AnalyticContinuation.lean](AnalyticContinuation.lean#L18) at line 18
+## Statement of `ent`
 
-~~~lean
-theorem main : GeneralLinearForms.LocalZetaFunction.ZerosPolesFromFunctionalEquations := by
-~~~
+In this directory, [LocalAnalysis.Conjugation](Conjugation.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Conjugation.lean](Conjugation.lean#L52) at line 52
+- $( g : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( v . \mathsf{adicCompletion} \thinspace k ) )$
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → GodementJacquet.St_lcF2 → GodementJacquet.St_lin → St_stab → AdelicAnalysis.St_cmp → NumberFieldPlaces.St_q1 → GodementJacquet.AdicCompletionProperMeasure → Godeme…
-~~~
+The conclusion is
+
+$$
+\exists A : \mathbb{R} , 0 \le A \land \mathsf{eb} \thinspace g . \mathsf{val} \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ent
+    (g : GL (Fin n) (v.adicCompletion k)) :
+    ∃ A : ℝ, 0 ≤ A ∧ eb g.val A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Balls"]
+    m1["Conjugation"]
+    m2["Conjugation<br/>MeasurePreserving"]
+    m3["Truncation"]
+    m4["Assembly"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LocalAnalysis.Balls](Balls.lean) · [LocalAnalysis.Conjugation](Conjugation.lean) · [LocalAnalysis.ConjugationMeasurePreserving](ConjugationMeasurePreserving.lean) · [InductiveStep.Truncation](../../GammaMultiplicativity/InductiveStep/Truncation.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 3 | [LocalAnalysis/AnalyticContinuation](AnalyticContinuation.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

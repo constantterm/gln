@@ -16,17 +16,47 @@ One exit from this directory is [Hartogs](Hartogs.lean), imported by [FittingIde
 
 [Cech/Hartogs](Hartogs.lean) → [Comparison/Hartogs](../../FittingIdeals/Comparison/Hartogs.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Hartogs.lean](Hartogs.lean#L164) at line 164
+## Statement of `mem_B`
 
-~~~lean
-theorem hartogs_lift {K : Cx R} {X : Cube R Face} (κ : Map (const K) X) (hK : ∀ n, Deep f (K.X n))
-~~~
+In this directory, [Cech.HomotopyPullback](HomotopyPullback.lean#L137) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwoTermComplexes.lean](TwoTermComplexes.lean#L87) at line 87
+- $\lbrace x : C . X \thinspace n \rbrace$
 
-~~~lean
-theorem bijAt_locRes (h : I ≤ J) (hK : J ≤ I ⊔ K) : BijAt (mon f K) (locRes A f h) := by
-~~~
+The conclusion is
+
+$$
+x \in C . B \thinspace n \leftrightarrow \exists y , \mathsf{dPrev} \thinspace C \thinspace n \thinspace y = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_B
+    {x : C.X n} :
+    x ∈ C.B n ↔ ∃ y, dPrev C n y = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CochainComplexes"]
+    m1["HomotopyPullback"]
+    m2["CechComplex"]
+    m3["Truncation"]
+    m4["HomogeneousCochains"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Presentations.CochainComplexes](../Presentations/CochainComplexes.lean) · [Cech.HomotopyPullback](HomotopyPullback.lean) · [Cech.CechComplex](CechComplex.lean) · [CechComplexes.Truncation](../../FittingIdeals/CechComplexes/Truncation.lean) · [Cochains.HomogeneousCochains](../../SelmerGroups/Cochains/HomogeneousCochains.lean)
 
 ## Files here
 
@@ -54,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FittingIdeals | 4 | [Cech/Hartogs](Hartogs.lean) → [Comparison/Hartogs](../../FittingIdeals/Comparison/Hartogs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [Valuation](Valuation.lean), imported by [Surfac
 
 [GramMatrix/Valuation](Valuation.lean) → [LevelRaising/Valuation](../LevelRaising/Valuation.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Valuation.lean](Valuation.lean#L8) at line 8
+## Statement of `gr_th_zero`
 
-~~~lean
-theorem gr_val {h : ℕ} (x : padicIntMvPowerSeries p h) (hx : x ≠ 0) :
-~~~
+In this directory, [GramMatrix.IntersectionForm](IntersectionForm.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L8) at line 8
+- $\lbrace h : \mathbb{N} \rbrace$
 
-~~~lean
-theorem first_gram_matrix : FirstGramMatrixNonorthogonalForms p := by
-~~~
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\mathsf{th} \thinspace p \thinspace ( 0 : \mathsf{Fin} \thinspace h \to \mathbb{Z} \mathbf{N1} [ p ] ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gr_th_zero
+    {h : ℕ} :
+    th p (0 : Fin h → ℤ_[p]) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SurfaceGroupDuality.Main"]
+    m1["IntersectionForm"]
+    m2["GroupElements"]
+    m3["Equivariant<br/>Extension.Main"]
+    m4["Existence"]
+    m5["Pairing"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SurfaceGroupDuality.Main](../../SurfaceGroupDuality/Main.lean) · [GramMatrix.IntersectionForm](IntersectionForm.lean) · [IntegralLogarithm.GroupElements](../../DeterminantFactorization/IntegralLogarithm/GroupElements.lean) · [EquivariantExtension.Main](../EquivariantExtension/Main.lean) · [GramMatrix.Existence](Existence.lean) · [GramMatrix.Pairing](Pairing.lean)
 
 ## Files here
 
@@ -60,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LevelRaising | 1 | [GramMatrix/Valuation](Valuation.lean) → [LevelRaising/Valuation](../LevelRaising/Valuation.lean) |
 | Main.lean | 1 | [GramMatrix/Main](Main.lean) → [SurfaceQuotient/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [JetTransfer/Exac
 
 [Curve/Main](Main.lean) → [ExactContact/Subfield](../ExactContact/Subfield.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L85) at line 85
+## Statement of `half`
 
-~~~lean
-theorem Plane.onCurve (Q : Cover.Form Gal(F/ℚ)) (z : 𝓞 F) {δ₀ : Λ} {p : ℕ} {b : ℝ} (pos : 0 < δ₀) (le : δ₀ ≤ b • P p) :
-~~~
+In this directory, [Curve.MovingFiltrations](MovingFiltrations.lean#L106) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L33) at line 33
+- $( x )$
 
-~~~lean
-theorem eventually_iff {p : Short G K → Prop} :
-~~~
+The conclusion is
+
+$$
+\mathsf{val} \thinspace ( ( w \thinspace x ) . \mathsf{step} \thinspace 0 ) = 1 / 2
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem half
+    (x) :
+    val ((w x).step 0) = 1 / 2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["MovingFiltrations"]
+    m2["Fermat"]
+    m3["Liouville"]
+    m4["HarderNarasimhanLattice"]
+    m5["FarPointFamily"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Curve.Defs](Defs.lean) · [Curve.MovingFiltrations](MovingFiltrations.lean) · [WeakCurve.Fermat](../../Cover/WeakCurve/Fermat.lean) · [Pairing.Liouville](../../Ground/Pairing/Liouville.lean) · [Curve.HarderNarasimhanLattice](HarderNarasimhanLattice.lean) · [Curve.FarPointFamily](FarPointFamily.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ExactContact | 2 | [Curve/Main](Main.lean) → [ExactContact/Subfield](../ExactContact/Subfield.lean) |
 | DeRham | 1 | [Curve/HarderNarasimhanLattice](HarderNarasimhanLattice.lean) → [RiemannRoch/Dimension](../../DeRham/Sections/RiemannRoch/Dimension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

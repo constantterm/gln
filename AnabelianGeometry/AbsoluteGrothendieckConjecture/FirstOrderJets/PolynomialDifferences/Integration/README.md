@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [FirstOrderJets/P
 
 [Integration/Main](Main.lean) → [PolynomialDifferences/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L17) at line 17
+## Statement of `int_of`
 
-~~~lean
-theorem int_of (hMAG : SenOperatorOnFunctions.MagnusExpansion p) (hQF : BidegreeSpanBasicFacts p) : FreeOnDifferentials p := by
-~~~
+In this directory, [Integration.Main](Main.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Membership.lean](Membership.lean#L16) at line 16
+- $( \mathsf{hMAG} : \mathbf{N1} . \mathbf{N2} \thinspace p )$
 
-~~~lean
-theorem int_first (H0 : Subgroup (padicInertiaSubgroup p)) (F : Type) [Group F] [TopologicalSpace F] [ClosedNormalSubgroupData F] [IsTopologicalGroup F]
-~~~
+- $( \mathsf{hQF} : \mathbf{N3} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `SenOperatorOnFunctions`, $\mathbf{N2}$ denotes `MagnusExpansion`, $\mathbf{N3}$ denotes `BidegreeSpanBasicFacts`, $\mathbf{N4}$ denotes `FreeOnDifferentials`.
+
+The conclusion is
+
+$$
+\mathbf{N4} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem int_of
+    (hMAG : SenOperatorOnFunctions.MagnusExpansion p)
+    (hQF : BidegreeSpanBasicFacts p) :
+    FreeOnDifferentials p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BoundedPrimitive"]
+    m1["Integration.Main"]
+    m2["Extension"]
+    m3["Polynomial<br/>DifferenceStatements"]
+    m4["Polynomial<br/>Differences.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Integration.BoundedPrimitive](BoundedPrimitive.lean) · [Integration.Main](Main.lean) · [Integration.Extension](Extension.lean) · [FirstOrderJets.PolynomialDifferenceStatements](../../PolynomialDifferenceStatements.lean) · [PolynomialDifferences.Main](../Main.lean)
 
 ## Files here
 
@@ -56,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Integration/Main](Main.lean) → [PolynomialDifferences/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

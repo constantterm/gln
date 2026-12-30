@@ -16,17 +16,48 @@ One exit from this directory is [Coefficients](Coefficients.lean), imported by [
 
 [RecognisingDeterminants/Coefficients](Coefficients.lean) → [TwistPolynomials/RecognisingDeterminants](../RecognisingDeterminants.lean) → … 24 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Coefficients.lean](Coefficients.lean#L186) at line 186
+## Statement of `exists_deg`
 
-~~~lean
-theorem principalMinor_eq_of_dvd_det (ha : a ∅ = 1) (pd : ∀ i, pderiv i (der a ∅) ≠ 0) {G : Matrix ι ι K}
-~~~
+In this directory, [RecognisingDeterminants.MultiAffinePolynomials](MultiAffinePolynomials.lean#L107) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MatrixConstruction.lean](MatrixConstruction.lean#L233) at line 233
+- $( \mathsf{h0} : A \ne 0 )$
 
-~~~lean
-theorem Adj.exists_dvd [Fintype ι] [DecidableEq ι] (T : Adj A φ .univ) (H : Hyper A φ) (hA : constantCoeff A = 1) (o : ι) :
-~~~
+- $( h : \neg \mathsf{IsUnit} \thinspace A )$
+
+The conclusion is
+
+$$
+\exists i , \mathsf{degreeOf} \thinspace i \thinspace A \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_deg
+    (h0 : A ≠ 0)
+    (h : ¬ IsUnit A) :
+    ∃ i, degreeOf i A ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["MultiAffinePolynomials"]
+    m2["MatrixConstruction"]
+    m3["Factorisation"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [RecognisingDeterminants.MultiAffinePolynomials](MultiAffinePolynomials.lean) · [RecognisingDeterminants.MatrixConstruction](MatrixConstruction.lean) · [RecognisingDeterminants.Factorisation](Factorisation.lean)
 
 ## Files here
 
@@ -55,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RecognisingDeterminants.lean | 1 | [RecognisingDeterminants/Coefficients](Coefficients.lean) → [TwistPolynomials/RecognisingDeterminants](../RecognisingDeterminants.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

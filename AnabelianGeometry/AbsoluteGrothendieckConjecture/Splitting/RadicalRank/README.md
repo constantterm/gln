@@ -16,17 +16,47 @@ One exit from this directory is [RankBoundMatrix](RankBoundMatrix.lean), importe
 
 [RadicalRank/RankBoundMatrix](RankBoundMatrix.lean) → [Splitting/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RankBoundMatrix.lean](RankBoundMatrix.lean#L15) at line 15
+## Statement of `finrank_add_finrank_rowAnnihilator`
 
-~~~lean
-theorem radicalRankPowerStep_of_rank_bounds (hPt : Pt_Cut p) (hR1 : R1_Cut p) (hCo : Cons.co_Cut p) (hGram : PointGramRankLeGenericRank p) (hBd : SenOperatorGaussNormBound p) :
-~~~
+In this directory, [RadicalRank.Annihilators](Annihilators.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L34) at line 34
+- $( W : \mathsf{Submodule} \thinspace K \thinspace ( \mathsf{Fin} \thinspace R \to K ) )$
 
-~~~lean
-theorem radicalRank_of_localisedRelation_of_generic (_hGb : GroupBasisCoefficientBound p) (hPt : Pt_Cut p) (hR1 : R1_Cut p) (hGen : Gen_Cut p) : R_Cut p :=
-~~~
+The conclusion is
+
+$$
+\mathsf{Module} . \mathsf{finrank} \thinspace K \thinspace W + \mathsf{Module} . \mathsf{finrank} \thinspace K \thinspace ( \mathsf{rowAnnihilator}_{2} \thinspace W ) = R
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem finrank_add_finrank_rowAnnihilator
+    (W : Submodule K (Fin R → K)) :
+    Module.finrank K W + Module.finrank K (rowAnnihilator₂ W) = R
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Annihilators"]
+    m1["SpanDimension"]
+    m2["FormAtTorsionPoint"]
+    m3["Main"]
+    m4["Rank"]
+    m0 --> m1
+    m0 --> m2
+    m2 --> m3
+    m1 --> m4
+```
+
+[RadicalRank.Annihilators](Annihilators.lean) · [RadicalRank.SpanDimension](SpanDimension.lean) · [RadicalRank.FormAtTorsionPoint](FormAtTorsionPoint.lean) · [DeterminantWeight.Main](../DeterminantWeight/Main.lean) · [RadicalRank.Rank](Rank.lean)
 
 ## Files here
 
@@ -73,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DeterminantWeight | 2 | [RadicalRank/FormAtTorsionPoint](FormAtTorsionPoint.lean) → [DeterminantWeight/Main](../DeterminantWeight/Main.lean) |
 | Assembly | 1 | [RadicalRank/PartStatements](PartStatements.lean) → [Assembly/Gram](../Assembly/Gram.lean) |
 | GaussNorms | 1 | [RadicalRank/PartStatements](PartStatements.lean) → [GaussNorms/TorsionValues](../GaussNorms/TorsionValues.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [DeformationCompo
 
 [CharacterPole/Main](Main.lean) → [Statements/LeavingOrdinaryComponent](../../DeformationComponents/Statements/LeavingOrdinaryComponent.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L33) at line 33
+## Statement of `coefficientTwist_galois_comm`
 
-~~~lean
-theorem pole_class (K : IntermediateField ℚ_[p] (Qp p)) [FiniteDimensional ℚ_[p] K] (hH : H = K.fixingSubgroup)
-~~~
+In this directory, [CharacterPole.Descent](Descent.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrobeniusRoot.lean](FrobeniusRoot.lean#L95) at line 95
+- $( \gamma \thinspace g : \Gamma \thinspace p )$
 
-~~~lean
-theorem HasFrobeniusRootPeriod.eq_one (h : HasFrobeniusRootPeriod H μ (f * 2) c) (ho : IsOpen (H : Set (Γ p))) (rd : EichlerShimuraIwahori.ResidueFieldDegreeDivides H f)
-~~~
+- $( x : \mathbf{N1} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `BdRScalarExtension`.
+
+The conclusion is
+
+$$
+\mathsf{tw} \thinspace \gamma \thinspace ( \mathsf{ga} \thinspace g \thinspace x ) = \mathsf{ga} \thinspace g \thinspace ( \mathsf{tw} \thinspace \gamma \thinspace x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coefficientTwist_galois_comm
+    (γ g : Γ p)
+    (x : BdRScalarExtension p) :
+    tw γ (ga g x) = ga g (tw γ x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PartialExponential"]
+    m1["Descent"]
+    m2["Main"]
+    m3["LeavingOrdinaryComponent"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[PeriodRings.PartialExponential](../../../SolubleLayers/PadicPeriods/PeriodRings/PartialExponential.lean) · [CharacterPole.Descent](Descent.lean) · [CharacterPole.Main](Main.lean) · [Statements.LeavingOrdinaryComponent](../../DeformationComponents/Statements/LeavingOrdinaryComponent.lean)
 
 ## Files here
 
@@ -55,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 1 | [CharacterPole/Main](Main.lean) → [Statements/LeavingOrdinaryComponent](../../DeformationComponents/Statements/LeavingOrdinaryComponent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

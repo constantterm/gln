@@ -16,17 +16,50 @@ One exit from this directory is [BoxDensity](BoxDensity.lean), imported by [LFun
 
 [ConfigurationMeasure/BoxDensity](BoxDensity.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BoxDensity.lean](BoxDensity.lean#L269) at line 269
+## Statement of `chi_conj`
 
-~~~lean
-theorem ArtinGalois.MeanValueTheory.nu_holds : ArtinGalois.MeanValueTheory.NuPropertiesClaim := by
-~~~
+In this directory, [ConfigurationMeasure.BoxDensity](BoxDensity.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ContourMove.lean](ContourMove.lean#L237) at line 237
+- $( i : W . \mathsf{Fam} )$
 
-~~~lean
-theorem ArtinGalois.MeanValueTheory.move_holds : ArtinGalois.MeanValueTheory.Move := by
-~~~
+- $( s : \mathbb{C} )$
+
+The conclusion is
+
+$$
+W . \chi \thinspace c \thinspace i \thinspace ( \mathsf{conj} \thinspace s ) = \mathsf{conj} \thinspace ( W . \chi \thinspace c \thinspace i \thinspace s )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem chi_conj
+    (i : W.Fam)
+    (s : ℂ) :
+    W.χ c i (conj s) = conj (W.χ c i s)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MeanValueTheory.<br/>BasicEstimates"]
+    m1["BoxDensity"]
+    m2["GaussianDecay"]
+    m3["ReductionToHighRank"]
+    m4["MeanValues.<br/>BasicEstimates"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[MeanValueTheory.BasicEstimates](../../Statements/MeanValueTheory/BasicEstimates.lean) · [ConfigurationMeasure.BoxDensity](BoxDensity.lean) · [ConfigurationMeasure.GaussianDecay](GaussianDecay.lean) · [MeanValueAssembly.ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) · [MeanValues.BasicEstimates](../MeanValues/BasicEstimates.lean)
 
 ## Files here
 
@@ -62,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BiasBounds | 1 | [ConfigurationMeasure/BoxDensity](BoxDensity.lean) → [BiasBounds/Involution](../BiasBounds/Involution.lean) |
 | Families | 1 | [ConfigurationMeasure/ContourMove](ContourMove.lean) → [WeightEstimate/PolynomialMajorant](../../Families/WeightEstimate/PolynomialMajorant.lean) |
 | IntegralInterchange | 1 | [ConfigurationMeasure/BoxDensity](BoxDensity.lean) → [IntegralInterchange/AbstractInterchange](../IntegralInterchange/AbstractInterchange.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

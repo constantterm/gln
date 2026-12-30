@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/MeanV
 
 [ConfigurationMean/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L4) at line 4
+## Statement of `J_nil`
 
-~~~lean
-theorem ArtinGalois.BadPairingLineShift.dAsm_holds : ArtinGalois.BadPairingLineShift.ConfigBoundOfTwoBlockShift := by
-~~~
+In this directory, [ConfigurationMean.SquareSummability](SquareSummability.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SquareSummability.lean](SquareSummability.lean#L20) at line 20
+- $\lbrace B : \mathsf{Base} \rbrace$
 
-~~~lean
-theorem configuration_data_bound_and_summable {B : Base} {c : Consts} {W : TowerWithFamilies B} (hW : W.Ax c) (hM : ArtinGalois.MeanValueSeriesProperties.Mono) :
-~~~
+- $( W : \mathbf{N1} \thinspace B )$
+
+Here $\mathbf{N1}$ denotes `TowerWithFamilies`.
+
+The conclusion is
+
+$$
+W . J \thinspace [ ] = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem J_nil
+    {B : Base}
+    (W : TowerWithFamilies B) :
+    W.J [] = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OuterIntegral"]
+    m1["SquareSummability"]
+    m2["ExponentBounds"]
+    m3["MonomialIntegral"]
+    m4["SeriesBound"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ConfigurationMean.OuterIntegral](OuterIntegral.lean) · [ConfigurationMean.SquareSummability](SquareSummability.lean) · [ConfigurationMean.ExponentBounds](ExponentBounds.lean) · [KernelProducts.MonomialIntegral](../KernelProducts/MonomialIntegral.lean) · [KernelProducts.SeriesBound](../KernelProducts/SeriesBound.lean)
 
 ## Files here
 
@@ -66,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | KernelProducts | 2 | [ConfigurationMean/SquareSummability](SquareSummability.lean) → [KernelProducts/MonomialIntegral](../KernelProducts/MonomialIntegral.lean) |
 | MeanValueAssembly | 1 | [ConfigurationMean/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

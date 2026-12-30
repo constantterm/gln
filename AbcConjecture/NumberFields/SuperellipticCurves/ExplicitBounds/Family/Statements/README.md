@@ -16,11 +16,48 @@ One exit from this directory is [System](System.lean), imported by [ExplicitBoun
 
 [Statements/System](System.lean) → [Family/SystemSize](../SystemSize.lean) → … 7 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [System.lean](System.lean#L12) at line 12
+## Statement of `card_coord_le`
 
-~~~lean
-def SystemSize : Prop :=
-~~~
+In a related module on the import path, [Family.SystemSize](../SystemSize.lean#L88) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( k \thinspace n : \mathbb{N} )$
+
+- $( T : \mathsf{Finset} \thinspace ( \mathsf{Fin} \thinspace ( k + 1 ) ) )$
+
+The conclusion is
+
+$$
+\mathsf{Fintype} . \mathsf{card} \thinspace ( \mathsf{Coord} \thinspace k \thinspace n \thinspace T ) \le ( k + 3 ) \cdot ( n + 2 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem card_coord_le
+    (k n : ℕ)
+    (T : Finset (Fin (k + 1))) :
+    Fintype.card (Coord k n T) ≤ (k + 3) * (n + 2)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["System"]
+    m1["SystemSize"]
+    m2["Defs"]
+    m3["RootEquations"]
+    m0 --> m1
+    m2 --> m0
+    m1 --> m3
+```
+
+[Statements.System](System.lean) · [Family.SystemSize](../SystemSize.lean) · [Family.Defs](../Defs.lean) · [Systems.RootEquations](../../../../HeightInequalities/Towers/NormalFields/Systems/RootEquations.lean)
 
 ## Files here
 
@@ -45,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SystemSize.lean | 1 | [Statements/System](System.lean) → [Family/SystemSize](../SystemSize.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

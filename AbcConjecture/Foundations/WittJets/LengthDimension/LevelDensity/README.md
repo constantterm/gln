@@ -16,11 +16,56 @@ One exit from this directory is [Density](Density.lean), imported by [WittJets/L
 
 [LevelDensity/Density](Density.lean) → [LengthDimension/CornerNormalLaw](../CornerNormalLaw.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Density.lean](Density.lean#L138) at line 138
+## Statement of `dens₁_pos`
 
-~~~lean
-theorem gl_tail (j : B → ℕ) {κ R : ℝ} (hκ : 0 < κ) (hR : 0 < R) :
-~~~
+In this directory, [LevelDensity.Density](Density.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( i : \mathbb{N} )$
+
+- $\lbrace \kappa : \mathbb{R} \rbrace$
+
+- $( h \kappa : 0 \lt \kappa )$
+
+- $( u : \mathbb{R} \times \mathbb{R} )$
+
+The conclusion is
+
+$$
+0 \lt \mathsf{dens}_{1} \thinspace i \thinspace \kappa \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dens₁_pos
+    (i : ℕ)
+    {κ : ℝ}
+    (hκ : 0 < κ)
+    (u : ℝ × ℝ) :
+    0 < dens₁ i κ u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Density"]
+    m2["CornerNormalLaw"]
+    m3["Constants"]
+    m4["BlockMonomialAction"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[LengthDimension.Defs](../Defs.lean) · [LevelDensity.Density](Density.lean) · [LengthDimension.CornerNormalLaw](../CornerNormalLaw.lean) · [Correspondence.Constants](../../../../NumberFields/Effective/Correspondence/Constants.lean) · [LengthDimension.BlockMonomialAction](../BlockMonomialAction.lean)
 
 ## Files here
 
@@ -45,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | CornerNormalLaw.lean | 1 | [LevelDensity/Density](Density.lean) → [LengthDimension/CornerNormalLaw](../CornerNormalLaw.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

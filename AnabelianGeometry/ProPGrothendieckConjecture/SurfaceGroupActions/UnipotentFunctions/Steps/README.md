@@ -16,17 +16,63 @@ One exit from this directory is [Part06](Part06.lean), imported by [SurfaceGroup
 
 [Steps/Part06](Part06.lean) → [UnipotentFunctions/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part06.lean](Part06.lean#L73) at line 73
+## Statement of `iteratedDifference_eq_zero_of_notMem₃`
 
-~~~lean
-theorem unipotentFunctions_RP_of_AN (an : LogarithmConvergenceBounds₂) : FamiliesFromGenerators₂ :=
-~~~
+In this directory, [Steps.Part11](Part11.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part05.lean](Part05.lean#L110) at line 110
+- $\lbrace V : \mathsf{Subgroup} \thinspace X . Q \rbrace$
 
-~~~lean
-theorem familiesFromGenerators_holds : familiesFromGeneratorsStatement := by
-~~~
+- $\lbrace f : X . F \rbrace$
+
+- $( h : \forall x \notin V , f \thinspace x = 0 )$
+
+- $( l : \mathsf{List} \thinspace X . Q )$
+
+- $( v : \forall x \in l , x \in V )$
+
+Here $\mathbf{N1}$ denotes `IteratedDifference`.
+
+The conclusion is
+
+$$
+\forall x \notin V , \mathbf{N1}_{2} \thinspace l \thinspace f \thinspace x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem iteratedDifference_eq_zero_of_notMem₃
+    {V : Subgroup X.Q}
+    {f : X.F}
+    (h : ∀ x ∉ V, f x = 0)
+    (l : List X.Q)
+    (v : ∀ x ∈ l, x ∈ V) :
+    ∀ x ∉ V, IteratedDifference₂ l f x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part08"]
+    m1["Part11"]
+    m2["ZeroWeight"]
+    m3["FreeProPEvaluation"]
+    m4["Main"]
+    m5["ExtensionByZero"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Steps.Part08](Part08.lean) · [Steps.Part11](Part11.lean) · [Eigenfunctions.ZeroWeight](../../RepresentationDeformations/Eigenfunctions/ZeroWeight.lean) · [UnipotentFunctions.FreeProPEvaluation](../FreeProPEvaluation.lean) · [UnipotentFunctions.Main](../Main.lean) · [Cocycles.ExtensionByZero](../../OnePuncture/Cocycles/ExtensionByZero.lean)
 
 ## Files here
 
@@ -69,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenusOneOnePuncture | 2 | [Steps/Part06](Part06.lean) → [GeneralPosition/GoodDeformation](../../GenusOneOnePuncture/GeneralPosition/GoodDeformation.lean) |
 | JetNilpotent.lean | 2 | [Steps/Part05](Part05.lean) → [UnipotentFunctions/JetNilpotent](../JetNilpotent.lean) |
 | MarkedGroups | 2 | [Steps/Part04](Part04.lean) → [FramesAndDerivations/InverseCharacterLaw](../../../MarkedGroups/FramesAndDerivations/InverseCharacterLaw.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

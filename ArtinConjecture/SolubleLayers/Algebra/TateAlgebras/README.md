@@ -16,17 +16,49 @@ One exit from this directory is [WeierstrassPreparation](WeierstrassPreparation.
 
 [TateAlgebras/WeierstrassPreparation](WeierstrassPreparation.lean) → [BoundaryRing/TateBall](../../LinearMethod/BoundaryRing/TateBall.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WeierstrassPreparation.lean](WeierstrassPreparation.lean#L157) at line 157
+## Statement of `Good.exists_point`
 
-~~~lean
-theorem main [CommRing A] [Algebra K A] (e : Z → A →ₐ[K] K) (x : Fin n → A) (ext : ∀ f, (∀ z, e z f = 0) → f = 0)
-~~~
+In this directory, [TateAlgebras.Rueckert](Rueckert.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaussMaximumPrinciple.lean](GaussMaximumPrinciple.lean#L130) at line 130
+- $( h : \mathsf{Good} \thinspace e )$
 
-~~~lean
-theorem lipschitz (f : A) {z w : Z} {δ : ℝ} (hδ : 0 < δ) (k : ∀ i, ‖e z (x i) - e w (x i)‖ ≤ δ) : ‖e z f - e w f‖ ≤ ‖f‖ * δ := by
-~~~
+- $\lbrace I : \mathsf{Ideal} \thinspace A \rbrace$
+
+- $( k : I \ne \top )$
+
+The conclusion is
+
+$$
+\exists z , \forall a \in I , e \thinspace z \thinspace a = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Good.exists_point
+    (h : Good e)
+    {I : Ideal A}
+    (k : I ≠ ⊤) :
+    ∃ z, ∀ a ∈ I, e z a = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Rueckert"]
+    m1["WeierstrassPreparation"]
+    m2["TateBall"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[TateAlgebras.Rueckert](Rueckert.lean) · [TateAlgebras.WeierstrassPreparation](WeierstrassPreparation.lean) · [BoundaryRing.TateBall](../../LinearMethod/BoundaryRing/TateBall.lean)
 
 ## Files here
 
@@ -53,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LinearMethod | 3 | [TateAlgebras/WeierstrassPreparation](WeierstrassPreparation.lean) → [BoundaryRing/TateBall](../../LinearMethod/BoundaryRing/TateBall.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

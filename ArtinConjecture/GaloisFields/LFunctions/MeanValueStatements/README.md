@@ -16,17 +16,49 @@ One exit from this directory is [MainProposition](MainProposition.lean), importe
 
 [MeanValueStatements/MainProposition](MainProposition.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MainProposition.lean](MainProposition.lean#L4) at line 4
+## Statement of `mem_iff_norm_le_cutoff`
 
-~~~lean
-def FlatAsm : Prop := SelectionFamilyTruncation.WeightFamilyLengthBound → SelectionFamilyTruncation.TotalWeightIntegralIdentity → MonomialIntegralLineShift → Low → CoefficientwiseIntegralClaims.FlatRepN
-~~~
+In a related module on the import path, [FactorApproximation.DuhamelFormula](../FactorApproximation/DuhamelFormula.lean#L50) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ContinuationHypothesis.lean](ContinuationHypothesis.lean#L9) at line 9
+- $\lbrace p : B . P \rbrace$
 
-~~~lean
-def Moves {h : ℕ} (a b Bd C : ℝ) (p p' : ℂ[X]) (F : (Fin h → ℂ) → (Fin h → ℂ) → ℂ) : Prop :=
-~~~
+The conclusion is
+
+$$
+p \in E . P \leftrightarrow ( \mathsf{nm} \thinspace p : \mathbb{R} ) \le E . Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mem_iff_norm_le_cutoff
+    {p : B.P} :
+    p ∈ E.P ↔ (nm p : ℝ) ≤ E.Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MassAndRank"]
+    m1["DuhamelFormula"]
+    m2["AbstractAxioms"]
+    m3["Couples"]
+    m4["Bias"]
+    m5["SeriesProperties"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m5 --> m1
+```
+
+[MeanValueStatements.MassAndRank](MassAndRank.lean) · [FactorApproximation.DuhamelFormula](../FactorApproximation/DuhamelFormula.lean) · [MeanValueTheory.AbstractAxioms](../../Statements/MeanValueTheory/AbstractAxioms.lean) · [ContourWeights.Couples](../ContourWeights/Couples.lean) · [MeanValueTheory.Bias](../../Statements/MeanValueTheory/Bias.lean) · [MeanValueTheory.SeriesProperties](../../Statements/MeanValueTheory/SeriesProperties.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | JointContinuation | 2 | [MeanValueStatements/HolomorphyStrip](HolomorphyStrip.lean) → [JointContinuation/ProductBounds](../JointContinuation/ProductBounds.lean) |
 | PoleClearing | 2 | [MeanValueStatements/ContinuationHypothesis](ContinuationHypothesis.lean) → [PoleClearing/BadPairing](../PoleClearing/BadPairing.lean) |
 | Analysis | 1 | [MeanValueStatements/ContourRegion](ContourRegion.lean) → [ContourShifts/KernelOnLine](../../Analysis/ContourShifts/KernelOnLine.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

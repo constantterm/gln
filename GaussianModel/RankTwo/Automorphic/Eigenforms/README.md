@@ -16,17 +16,47 @@ One exit from this directory is [NormalisedTranslate](NormalisedTranslate.lean),
 
 [Eigenforms/NormalisedTranslate](NormalisedTranslate.lean) → [Automorphic/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NormalisedTranslate.lean](NormalisedTranslate.lean#L46) at line 46
+## Statement of `exists_basis`
 
-~~~lean
-theorem exists_normalised : ∃ g : Eigenform F, Normalised g ∧ g.α + g.β = f.α + f.β := by
-~~~
+In this directory, [Eigenforms.Main](Main.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L26) at line 26
+- $( \Lambda : \mathsf{Lattices} . \mathsf{Lat} )$
 
-~~~lean
-theorem exists_denom (g : GL (Fin 2) (Adele F)) : ∃ d : ℕ, d ≠ 0 ∧ ∀ v : Place F,
-~~~
+Here $\mathbf{N1}$ denotes `IdentityComponent`.
+
+The conclusion is
+
+$$
+\exists g \in \mathbf{N1} , g = \Lambda
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_basis
+    (Λ : Lattices.Lat) :
+    ∃ g ∈ IdentityComponent, g = Λ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RationalMatrices"]
+    m1["Main"]
+    m2["Smoothing"]
+    m3["GeometricDatum"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Eigenforms.RationalMatrices](RationalMatrices.lean) · [Eigenforms.Main](Main.lean) · [Eigenforms.Smoothing](Smoothing.lean) · [Automorphic.GeometricDatum](../GeometricDatum.lean)
 
 ## Files here
 
@@ -67,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GeometricDatum.lean | 1 | [Eigenforms/Main](Main.lean) → [Automorphic/GeometricDatum](../GeometricDatum.lean) |
 | GeometricHypotheses.lean | 1 | [Eigenforms/NormalisedForms](NormalisedForms.lean) → [Automorphic/GeometricHypotheses](../GeometricHypotheses.lean) |
 | Main.lean | 1 | [Eigenforms/NormalisedTranslate](NormalisedTranslate.lean) → [Automorphic/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

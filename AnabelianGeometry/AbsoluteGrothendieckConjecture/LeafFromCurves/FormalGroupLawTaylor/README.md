@@ -16,17 +16,48 @@ One exit from this directory is [Currying](Currying.lean), imported by [Absolute
 
 [FormalGroupLawTaylor/Currying](Currying.lean) → [LeafFromCurves/LeafFromCurvesAndDiscs](../LeafFromCurvesAndDiscs.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Currying.lean](Currying.lean#L69) at line 69
+## Statement of `exp_cc`
 
-~~~lean
-theorem curveGivesTower_holds₃ : CurveStatement := by
-~~~
+In this directory, [FormalGroupLawTaylor.GroupLaw](GroupLaw.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L7) at line 7
+- $( S : \mathsf{W4Base} \thinspace p \thinspace \mathsf{Cp} \thinspace G )$
 
-~~~lean
-theorem curveTaylorMapProperty_holds (p : ℕ) [Fact p.Prime] : CurveTaylorMapProperty p := by
-~~~
+- $( \mathsf{lam} : \mathsf{Fin} \thinspace S . g \to \mathsf{Cp} )$
+
+The conclusion is
+
+$$
+\mathsf{constantCoeff} \thinspace ( S . \mathsf{expLin} \thinspace \mathsf{lam} ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exp_cc
+    (S : W4Base p Cp G)
+    (lam : Fin S.g → Cp) :
+    constantCoeff (S.expLin lam) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SubstitutionLemmas"]
+    m1["GroupLaw"]
+    m2["GroupLawIntegrality"]
+    m3["TaylorCoefficients"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[FormalGroupLawTaylor.SubstitutionLemmas](SubstitutionLemmas.lean) · [FormalGroupLawTaylor.GroupLaw](GroupLaw.lean) · [FormalGroupLawTaylor.GroupLawIntegrality](GroupLawIntegrality.lean) · [FormalGroupLawTaylor.TaylorCoefficients](TaylorCoefficients.lean)
 
 ## Files here
 
@@ -65,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LeafFromCurvesAndDiscs.lean | 2 | [FormalGroupLawTaylor/Currying](Currying.lean) → [LeafFromCurves/LeafFromCurvesAndDiscs](../LeafFromCurvesAndDiscs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

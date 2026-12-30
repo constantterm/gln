@@ -16,17 +16,49 @@ One exit from this directory is [BaseChange](BaseChange.lean), imported by [Sche
 
 [ProjectiveSpace/BaseChange](BaseChange.lean) → [TopForms/Statement](../../../../../Functoriality/SmallRank/Schemes/TopForms/Statement.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BaseChange.lean](BaseChange.lean#L556) at line 556
+## Statement of `exists_mem_U`
 
-~~~lean
-theorem AlgebraicGeometry.ProjSpace.isPullback_map (R A : Type u) [CommRing R] [CommRing A] [Algebra R A] (n : ℕ) :
-~~~
+In this directory, [ProjectiveSpace.LineBundleOfMorphism](LineBundleOfMorphism.lean#L90) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ChartAlgHom.lean](ChartAlgHom.lean#L77) at line 77
+- $( x : X )$
 
-~~~lean
-theorem AlgebraicGeometry.ProjSpace.exists_algHom_away_apply_ratio_eq
-~~~
+The conclusion is
+
+$$
+\exists i , x \in U \thinspace \varphi \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_U
+    (x : X) :
+    ∃ i, x ∈ U φ i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProjPresentation"]
+    m1["LineBundleOfMorphism"]
+    m2["TwistingSheaf"]
+    m3["OpenCommand"]
+    m4["HilbertPolynomial"]
+    m5["FramedAbelianVariety"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ProjectiveSpace.ProjPresentation](../../../Definitions/ProjectiveSpace/ProjPresentation.lean) · [ProjectiveSpace.LineBundleOfMorphism](LineBundleOfMorphism.lean) · [ProjectiveSpace.TwistingSheaf](../../../Definitions/ProjectiveSpace/TwistingSheaf.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [ProjectiveSpace.HilbertPolynomial](HilbertPolynomial.lean) · [Algebraisation.FramedAbelianVariety](../../../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/Algebraisation/FramedAbelianVariety.lean)
 
 ## Files here
 
@@ -91,5 +123,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Functoriality | 20 | [ProjectiveSpace/BaseChange](BaseChange.lean) → [TopForms/Statement](../../../../../Functoriality/SmallRank/Schemes/TopForms/Statement.lean) |
 | ProjPresentation | 9 | [ProjectiveSpace/BaseChange](BaseChange.lean) → [ProjPresentation/BaseChange](../ProjPresentation/BaseChange.lean) |
 | Motives | 6 | [ProjectiveSpace/BaseChange](BaseChange.lean) → [NeronOggShafarevich/UnramifiedImpliesGood](../../../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/NeronOggShafarevich/UnramifiedImpliesGood.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

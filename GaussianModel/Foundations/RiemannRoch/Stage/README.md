@@ -16,17 +16,58 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Riem
 
 [Stage/Main](Main.lean) → [RiemannRoch/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L111) at line 111
+## Statement of `exists_minimiser`
 
-~~~lean
-theorem exists_stages [HasLimits] {Z : Flow} {F : Family Z} (h : F.Linear) :
-~~~
+In this directory, [Stage.Hull](Hull.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RobustPositions.lean](RobustPositions.lean#L93) at line 93
+- $\lbrace R : L . \mathsf{Sub} \thinspace \iota \rbrace$
 
-~~~lean
-theorem exists_derived_robust (h : F.Obeys B) :
-~~~
+- $\lbrace H : \mathbb{R} \rbrace$
+
+- $( p : 0 \le a )$
+
+- $( h : \mathsf{hull} \thinspace a \thinspace R \lt H )$
+
+The conclusion is
+
+$$
+\exists K , \mathsf{Neutral} \thinspace K \land \mathsf{Nat} . \mathsf{card} \thinspace \iota - \mathsf{rk} \thinspace K \le H \land a \cdot \mathsf{exc} \thinspace K \thinspace R \le H
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_minimiser
+    {R : L.Sub ι}
+    {H : ℝ}
+    (p : 0 ≤ a)
+    (h : hull a R < H) :
+    ∃ K, Neutral K ∧ Nat.card ι - rk K ≤ H ∧ a * exc K R ≤ H
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Hull"]
+    m2["Packing"]
+    m3["Words"]
+    m4["Multiplicity<br/>Stabilisation"]
+    m5["Values"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Stage.Defs](Defs.lean) · [Stage.Hull](Hull.lean) · [Sites.Packing](../../Sites/Packing.lean) · [Sites.Words](../../Sites/Words.lean) · [Stage.MultiplicityStabilisation](MultiplicityStabilisation.lean) · [RiemannRoch.Values](../Values.lean)
 
 ## Files here
 
@@ -63,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 1 | [Stage/Main](Main.lean) → [RiemannRoch/Main](../Main.lean) |
 | Tower.lean | 1 | [Stage/Defs](Defs.lean) → [RiemannRoch/Tower](../Tower.lean) |
 | Values.lean | 1 | [Stage/Hull](Hull.lean) → [RiemannRoch/Values](../Values.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,43 @@ One exit from this directory is [AcyclicResolutions](AcyclicResolutions.lean), i
 
 [LatticePoset/AcyclicResolutions](AcyclicResolutions.lean) → [SmithTheory/Building](../Building.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AcyclicResolutions.lean](AcyclicResolutions.lean#L178) at line 178
+## Statement of `rank_act`
 
-~~~lean
-theorem Res.isEquiv (π : I → J) (act : ∀ γ i, π (Φ.act γ i) = Ψ.act γ (π i)) (o : ∀ s, ok s → ok' (s.map π)) : IsEquiv R 0 (Φ.map Ψ π id) := by
-~~~
+In this directory, [LatticePoset.LatticeIntervals](LatticeIntervals.lean#L81) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LatticeIntervals.lean](LatticeIntervals.lean#L166) at line 166
+- $( g \thinspace x )$
 
-~~~lean
-theorem abs_gal {G : Type} [Group G] [MulSemiringAction G K] (τ : G) : Abs n (τ • std K N n) (std K N n) := .of_le <| by
-~~~
+The conclusion is
+
+$$
+\mathsf{rank} \thinspace ( \mathsf{act} \thinspace h \thinspace g \thinspace x ) = \mathsf{rank} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rank_act
+    (g x) :
+    rank (act h g x) = rank x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LatticeIntervals"]
+    m1["Building"]
+    m2["LayerComparison"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[LatticePoset.LatticeIntervals](LatticeIntervals.lean) · [SmithTheory.Building](../Building.lean) · [SmithTheory.LayerComparison](../LayerComparison.lean)
 
 ## Files here
 
@@ -53,5 +79,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Building.lean | 2 | [LatticePoset/AcyclicResolutions](AcyclicResolutions.lean) → [SmithTheory/Building](../Building.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

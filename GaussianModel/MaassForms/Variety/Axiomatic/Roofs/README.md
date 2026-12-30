@@ -16,17 +16,46 @@ One exit from this directory is [IndependentSums](IndependentSums.lean), importe
 
 [Roofs/IndependentSums](IndependentSums.lean) → [Ideals/Quotients](../../../../RankTwo/HybridCorrelationCriterion/Tower/Ideals/Quotients.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [IndependentSums.lean](IndependentSums.lean#L221) at line 221
+## Statement of `lies_sys`
 
-~~~lean
-theorem roof_of_isSum (u : 𝓕.Over U) (x : 𝓕.Rational X) (h : ∀ᶠ n in 𝓕.𝒰, IsSum (𝓕.const n) (𝓕.field n) (U n) (X n)) : 𝓕.Roof 0 U X := by
-~~~
+In this directory, [Roofs.IndependentSums](IndependentSums.lean#L25) gives the following theorem. Section variables and instances remain in scope.
 
-From [SummableErrors.lean](SummableErrors.lean#L96) at line 96
+The conclusion is
 
-~~~lean
-theorem exists_long (t : 𝓕.Timed V j τ) (o : 𝓕.Over W) (cuts : ∀ i, 𝓕.IsCut V j ((1 - θ i) * exp (-τ)) (C i) (X * W ^ i)) (sum : HasSum θ c) (lt : θ 0 < 1) :
-~~~
+$$
+\mathsf{Lies} \thinspace k \thinspace F \thinspace ( \mathsf{sys} \thinspace N \thinspace A ) \leftrightarrow k \thinspace N \land F \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lies_sys :
+    Lies k F (sys N A) ↔ k N ∧ F A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExactIsomorphism"]
+    m1["IndependentSums"]
+    m2["SubfieldConstants"]
+    m3["Basic"]
+    m4["ChebyshevBound"]
+    m5["Quotients"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RichFields.ExactIsomorphism](../../../RichFields/ExactIsomorphism.lean) · [Roofs.IndependentSums](IndependentSums.lean) · [RichFields.SubfieldConstants](../../../RichFields/SubfieldConstants.lean) · [Cut.Basic](../../Cut/Basic.lean) · [Roofs.ChebyshevBound](ChebyshevBound.lean) · [Ideals.Quotients](../../../../RankTwo/HybridCorrelationCriterion/Tower/Ideals/Quotients.lean)
 
 ## Files here
 
@@ -56,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | RankTwo | 2 | [Roofs/IndependentSums](IndependentSums.lean) → [Ideals/Quotients](../../../../RankTwo/HybridCorrelationCriterion/Tower/Ideals/Quotients.lean) |
 | SteinbergRankThree | 1 | [Roofs/IndependentSums](IndependentSums.lean) → [AbsorbingSystems/SmallEntropy](../../../../SteinbergRankThree/Frames/ThickPoints/AbsorbingSystems/SmallEntropy.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

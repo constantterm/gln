@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [InvariantFamily/Main](Main.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L16) at line 16
+## Statement of `mem_lev`
 
-~~~lean
-theorem ArtinGalois.Fam.nonAbelianPointTheoremReduction_holds : ArtinGalois.Fam.NonAbelianPointTheoremReduction := by
-~~~
+In this directory, [InvariantFamily.LimitSurjective](LimitSurjective.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntegralityCongruence.lean](IntegralityCongruence.lean#L173) at line 173
+- $\lbrace V : \mathsf{OpenSubgroup} \thinspace ( \mathsf{WeightGroup} \thinspace D ) \rbrace$
 
-~~~lean
-theorem limOf_const {χ : Arith D} {y : bT D c →+* Ql B.p} {Fs : ℕ → RamanujanSelberg.G D.K D.N → ℂ} (h : LimOf χ y Fs) (o : c.O) :
-~~~
+- $\lbrace n : \mathbb{N} \rbrace$
+
+- $\lbrace g : \mathsf{WeightGroup} \thinspace D \times \mathsf{Dg} \thinspace D \rbrace$
+
+The conclusion is
+
+$$
+g \in \mathsf{lev} \thinspace D \thinspace V \thinspace n \leftrightarrow g . 1 \in V \land \mathsf{red} \thinspace D \thinspace n \thinspace g . 2 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_lev
+    {V : OpenSubgroup (WeightGroup D)}
+    {n : ℕ}
+    {g : WeightGroup D × Dg D} :
+    g ∈ lev D V n ↔ g.1 ∈ V ∧ red D n g.2 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegralityCongruence"]
+    m1["LimitSurjective"]
+    m2["LimitBase"]
+    m3["GoodPointImplications"]
+    m4["ComponentThroughPoint"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[InvariantFamily.IntegralityCongruence](IntegralityCongruence.lean) · [InvariantFamily.LimitSurjective](LimitSurjective.lean) · [InvariantFamily.LimitBase](LimitBase.lean) · [Families.GoodPointImplications](../../Statements/Families/GoodPointImplications.lean) · [InvariantFamily.ComponentThroughPoint](ComponentThroughPoint.lean)
 
 ## Files here
 
@@ -67,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ModelHeckeData | 2 | [InvariantFamily/GaloisActionPlaces](GaloisActionPlaces.lean) → [ModelHeckeData/GaloisInvariance](../ModelHeckeData/GaloisInvariance.lean) |
 | BaseChangeMap | 1 | [InvariantFamily/InvariantCuspForm](InvariantCuspForm.lean) → [BaseChangeMap/SatakeComparison](../BaseChangeMap/SatakeComparison.lean) |
 | ClassicalPointSelection | 1 | [InvariantFamily/LimitBase](LimitBase.lean) → [ClassicalPointSelection/LocalContinuity](../ClassicalPointSelection/LocalContinuity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

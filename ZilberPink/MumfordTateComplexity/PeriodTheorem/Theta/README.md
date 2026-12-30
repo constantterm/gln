@@ -16,17 +16,47 @@ One exit from this directory is [Series](Series.lean), imported by [MumfordTateC
 
 [Theta/Series](Series.lean) → [PeriodTheorem/Assembly](../Assembly.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Series.lean](Series.lean#L142) at line 142
+## Statement of `ex_half`
 
-~~~lean
-theorem d2 : D2 := by
-~~~
+In this directory, [Theta.Series](Series.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ColumnBounds.lean](ColumnBounds.lean#L77) at line 77
+- $( n : \mathbb{Z} )$
 
-~~~lean
-theorem d5 : D5 := by
-~~~
+The conclusion is
+
+$$
+\mathsf{ex} \thinspace ( n / 2 ) = 1 \lor \mathsf{ex} \thinspace ( n / 2 ) = - 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex_half
+    (n : ℤ) :
+    ex (n / 2) = 1 ∨ ex (n / 2) = -1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ThetaSeries"]
+    m1["Series"]
+    m2["DescentStatements"]
+    m3["Assembly"]
+    m4["QuarticRelation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[GaloisAction.ThetaSeries](../../../Siegel/GaloisAction/ThetaSeries.lean) · [Theta.Series](Series.lean) · [MumfordTateComplexity.DescentStatements](../../DescentStatements.lean) · [PeriodTheorem.Assembly](../Assembly.lean) · [ThetaDerivatives.QuarticRelation](../../../SiegelEffective/ThetaDerivatives/QuarticRelation.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly.lean | 3 | [Theta/ColumnBounds](ColumnBounds.lean) → [PeriodTheorem/Assembly](../Assembly.lean) |
 | SiegelEffective | 1 | [Theta/Series](Series.lean) → [ThetaDerivatives/QuarticRelation](../../../SiegelEffective/ThetaDerivatives/QuarticRelation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

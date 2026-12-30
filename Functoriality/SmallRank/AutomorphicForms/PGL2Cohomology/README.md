@@ -16,17 +16,52 @@ One exit from this directory is [Defs](Defs.lean), imported by [GaloisRepresenta
 
 [PGL2Cohomology/Defs](Defs.lean) → [LocalGlobalTorsion/DegreeShiftingStatements](../../GaloisRepresentations/LocalGlobalTorsion/DegreeShiftingStatements.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L609) at line 609
+## Statement of `steinbergMk_surjective`
 
-~~~lean
-theorem ker_inv [Finite R] (e : R →+* κ) (v : I → R) (s : MvPolynomial I R)
-~~~
+In this directory, [PGL2Cohomology.DualSteinbergSequences](DualSteinbergSequences.lean#L176) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AuxiliaryLevel.lean](AuxiliaryLevel.lean#L83) at line 83
+- $( M : \mathsf{Rep} \thinspace T \thinspace \Gamma )$
 
-~~~lean
-theorem idx_aux {l : ℕ} (hl : l.Prime) {K : Subgroup (ArithmeticGroupCohomology.PGa F)} (hK : K ≤ prodSubgroupPGL fun u => SymplecticTransfer.IntegralGLSubgroup u (Fin 2)) {w : TameTaylorWilesSystems.Pl F}
-~~~
+- $( q : ( X . \mathsf{stein} \thinspace M ) . V )$
+
+The conclusion is
+
+$$
+\exists f , \mathsf{mkS} \thinspace X \thinspace M \thinspace f = q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem steinbergMk_surjective
+    (M : Rep T Γ)
+    (q : (X.stein M).V) :
+    ∃ f, mkS X M f = q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["DualSteinbergSequences"]
+    m2["IdempotentFactorisation"]
+    m3["Defs"]
+    m4["IwahoriCharacter"]
+    m5["AnnihilatorsIdempotents"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.Statements](../../../../ForMathlib/Compatibility/Statements.lean) · [PGL2Cohomology.DualSteinbergSequences](DualSteinbergSequences.lean) · [TaylorWilesSystems.IdempotentFactorisation](../../HeckeAlgebras/TaylorWilesSystems/IdempotentFactorisation.lean) · [ArithmeticGroupCohomology.Defs](../../HomologicalAlgebra/ArithmeticGroupCohomology/Defs.lean) · [PGL2Cohomology.IwahoriCharacter](IwahoriCharacter.lean) · [FiniteAlgebras.AnnihilatorsIdempotents](../../Algebra/FiniteAlgebras/AnnihilatorsIdempotents.lean)
 
 ## Files here
 
@@ -72,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Topology | 3 | [PGL2Cohomology/CompactCochains](CompactCochains.lean) → [AlexanderSpanier/Main](../../Topology/AlexanderSpanier/Main.lean) |
 | ClassFieldTheory | 2 | [PGL2Cohomology/FinitenessAnyLevel](FinitenessAnyLevel.lean) → [ChevalleyCongruence/DegreeOneModuli](../../ClassFieldTheory/ChevalleyCongruence/DegreeOneModuli.lean) |
 | Reciprocity | 2 | [PGL2Cohomology/AuxiliaryLevel](AuxiliaryLevel.lean) → [PreliminaryField/QuadraticStep](../../../../Reciprocity/RegularWeight/GaloisRepresentations/PreliminaryField/QuadraticStep.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

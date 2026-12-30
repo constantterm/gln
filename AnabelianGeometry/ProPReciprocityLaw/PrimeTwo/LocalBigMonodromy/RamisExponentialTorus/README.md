@@ -16,17 +16,44 @@ One exit from this directory is [Basic](Basic.lean), imported by [LocalBigMonodr
 
 [RamisExponentialTorus/Basic](Basic.lean) → [GaloisLogarithm/ActionOnLeafCohomology](../GaloisLogarithm/ActionOnLeafCohomology.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L74) at line 74
+## Statement of `exists_constantCoeff_ne_zero`
 
-~~~lean
-theorem mem_range [CompactSpace P] {f : L.K⟦X⟧} {b : L.K} (hf : f ∈ analytic L) (ne : f ≠ 0)
-~~~
+In this directory, [RamisExponentialTorus.EvaluationMatrix](EvaluationMatrix.lean#L194) gives the following theorem. Section variables and instances remain in scope.
 
-From [EvaluationMatrix.lean](EvaluationMatrix.lean#L194) at line 194
+The conclusion is
 
-~~~lean
-theorem exists_constantCoeff_ne_zero : Nonempty (Fin r) ∧ ∀ i, ∃ k, constantCoeff (B.R i k) ≠ 0 := by
-~~~
+$$
+\mathsf{Nonempty} \thinspace ( \mathsf{Fin} \thinspace r ) \land \forall i , \exists k , \mathsf{constantCoeff} \thinspace ( B . R \thinspace i \thinspace k ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_constantCoeff_ne_zero :
+    Nonempty (Fin r) ∧ ∀ i, ∃ k, constantCoeff (B.R i k) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["EvaluationMatrix"]
+    m2["RamisExponentialTorus"]
+    m3["TorelliScalarOrBig"]
+    m4["ActionOnLeafCohomology"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[RamisExponentialTorus.Basic](Basic.lean) · [RamisExponentialTorus.EvaluationMatrix](EvaluationMatrix.lean) · [LocalBigMonodromy.RamisExponentialTorus](../RamisExponentialTorus.lean) · [LocalBigMonodromy.TorelliScalarOrBig](../TorelliScalarOrBig.lean) · [GaloisLogarithm.ActionOnLeafCohomology](../GaloisLogarithm/ActionOnLeafCohomology.lean)
 
 ## Files here
 
@@ -55,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GaloisLogarithm | 1 | [RamisExponentialTorus/Basic](Basic.lean) → [GaloisLogarithm/ActionOnLeafCohomology](../GaloisLogarithm/ActionOnLeafCohomology.lean) |
 | RamisExponentialTorus.lean | 1 | [RamisExponentialTorus/EvaluationMatrix](EvaluationMatrix.lean) → [LocalBigMonodromy/RamisExponentialTorus](../RamisExponentialTorus.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

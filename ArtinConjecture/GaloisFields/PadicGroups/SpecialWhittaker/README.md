@@ -16,17 +16,47 @@ One exit from this directory is [Existence](Existence.lean), imported by [LFunct
 
 [SpecialWhittaker/Existence](Existence.lean) → [LocalUniqueness/Corollary](../../LFunctions/LocalUniqueness/Corollary.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L109) at line 109
+## Statement of `d1_eq`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.SpecialWhittakerExistence.specEx_holds : ArtinGalois.AutomorphicHeckeAnalysis.SpecialWhittakerExistence.SpecEx := by
-~~~
+In this directory, [SpecialWhittaker.Mirabolic](Mirabolic.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KirillovSum.lean](KirillovSum.lean#L73) at line 73
+- $( h : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace m ) \thinspace ( \mathsf{Fin} \thinspace m ) \thinspace x . K )$
 
-~~~lean
-theorem kirillovSum_eq_measure_integralSupportPart_mul (D : LocalCorrespondence.Ms x) (l : ℕ) (F : x.G m → ℂ) (a₀ : ℂ)
-~~~
+Here $\mathbf{N1}$ denotes `mirabolicMatrix`.
+
+The conclusion is
+
+$$
+\mathsf{QL} . \mathsf{d1} \thinspace h = \mathbf{N1} \thinspace h \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem d1_eq
+    (h : Matrix (Fin m) (Fin m) x.K) :
+    QL.d1 h = mirabolicMatrix h 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Support"]
+    m1["Mirabolic"]
+    m2["IsotypicProjector"]
+    m3["KirillovSum"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SpecialWhittaker.Support](Support.lean) · [SpecialWhittaker.Mirabolic](Mirabolic.lean) · [CompactInduction.IsotypicProjector](../CompactInduction/IsotypicProjector.lean) · [SpecialWhittaker.KirillovSum](KirillovSum.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LFunctions | 1 | [SpecialWhittaker/Existence](Existence.lean) → [LocalUniqueness/Corollary](../../LFunctions/LocalUniqueness/Corollary.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [PowerSums](PowerSums.lean), imported by [Galois
 
 [Semisimple/PowerSums](PowerSums.lean) → [LocalGlobal/Levels](../LocalGlobal/Levels.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PowerSums.lean](PowerSums.lean#L183) at line 183
+## Statement of `entrywiseSupNorm_eq_zero_iff`
 
-~~~lean
-theorem aMs : AMs :=
-~~~
+In this directory, [Semisimple.FrattiniArgument](FrattiniArgument.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CliffordTheory.lean](CliffordTheory.lean#L1417) at line 1417
+- $( A : \mathsf{Matrix} \thinspace \iota \thinspace \iota \thinspace K )$
 
-~~~lean
-theorem cliffGeo' (B : Basic) (H : Hodge) (hp : GeometricSummands .pcr) {p n : ℕ} [Fact p.Prime] {F : Fld} [NumberField F]
-~~~
+The conclusion is
+
+$$
+\mathsf{mx} \thinspace A = 0 \leftrightarrow A = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem entrywiseSupNorm_eq_zero_iff
+    (A : Matrix ι ι K) :
+    mx A = 0 ↔ A = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ThorneLifting"]
+    m1["FrattiniArgument"]
+    m2["GaloisDefinitions"]
+    m3["TotallyRealCharacters"]
+    m4["LiftingTheorems"]
+    m5["SymmetricSquare<br/>Multiplicative"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[PotentialAutomorphy.ThorneLifting](../../../../Functoriality/SmallRank/GaloisRepresentations/PotentialAutomorphy/ThorneLifting.lean) · [Semisimple.FrattiniArgument](FrattiniArgument.lean) · [EndStatements.GaloisDefinitions](../../Statements/EndStatements/GaloisDefinitions.lean) · [Reciprocity.TotallyRealCharacters](../../Assembly/Reciprocity/TotallyRealCharacters.lean) · [Reciprocity.LiftingTheorems](../../Assembly/Reciprocity/LiftingTheorems.lean) · [TensorAndSymmetricSquare.SymmetricSquareMultiplicative](../TensorAndSymmetricSquare/SymmetricSquareMultiplicative.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Automorphy | 3 | [Semisimple/CliffordTheory](CliffordTheory.lean) → [Automorphy/ConjugateSums](../Automorphy/ConjugateSums.lean) |
 | ArtinConjecture | 2 | [Semisimple/PowerSums](PowerSums.lean) → [DihedralDescent/PlacesAndFrobenius](../../../../ArtinConjecture/GaloisFields/AutomorphicForms/DihedralDescent/PlacesAndFrobenius.lean) |
 | LocalGlobal | 2 | [Semisimple/PowerSums](PowerSums.lean) → [LocalGlobal/Levels](../LocalGlobal/Levels.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

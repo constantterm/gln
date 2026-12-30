@@ -16,17 +16,48 @@ One exit from this directory is [ConjugationWeight](ConjugationWeight.lean), imp
 
 [Stabilisers/ConjugationWeight](ConjugationWeight.lean) → [Notation/Part02](../../../CrossedProducts/Notation/Part02.lean) → … 10 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [ConjugationWeight.lean](ConjugationWeight.lean#L61) at line 61
+## Statement of `deck_apply_beta_eq_beta_atEveryPrime`
 
-~~~lean
-theorem comp_conj_mem_weightSpace_atEveryPrime (X : CtxAtEveryPrime p) {V : Subgroup X.F} (hV : IsOpen (V : Set X.F)) (s : X.F)
-~~~
+In this directory, [Stabilisers.StabiliserNeighbourhood](StabiliserNeighbourhood.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IndexLowerBound.lean](IndexLowerBound.lean#L27) at line 27
+- $( \sigma : z . G . \mathsf{De} )$
 
-~~~lean
-theorem weight_one_form_eq_pow_mul_of_pow_dvd_ab_atEveryPrime (M : L0.ModAtEveryPrime X) (hM : M.IsFull) {U : Subgroup X.F} (hU : M.V ≤ U) {φ : U → ℂ_[p]}
-~~~
+- $( a : M . B )$
+
+The conclusion is
+
+$$
+\sigma . 1 \thinspace ( z . \beta \thinspace a ) = z . \beta \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deck_apply_beta_eq_beta_atEveryPrime
+    (σ : z.G.De)
+    (a : M.B) :
+    σ.1 (z.β a) = z.β a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FreeChainStabiliser"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.<br/>ClosedSurfaceGroups.TowerOfLevels.Stabilisers.StabiliserNeighbourhood"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.<br/>ClosedSurfaceGroups.TowerOfLevels.Stabilisers.StabiliserNeighbourhood"]
+    m3["Part02"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Stabilisers.FreeChainStabiliser](FreeChainStabiliser.lean) · [Stabilisers.StabiliserNeighbourhood](StabiliserNeighbourhood.lean) · [Stabilisers.StabiliserNeighbourhood](../../../../../../AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/ClosedSurfaceGroups/TowerOfLevels/Stabilisers/StabiliserNeighbourhood.lean) · [Notation.Part02](../../../CrossedProducts/Notation/Part02.lean)
 
 ## Files here
 
@@ -58,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | CrossedProducts | 3 | [Stabilisers/ConjugationWeight](ConjugationWeight.lean) → [Notation/Part02](../../../CrossedProducts/Notation/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

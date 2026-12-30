@@ -16,17 +16,50 @@ One exit from this directory is [Completions](Completions.lean), imported by [Ze
 
 [MixedPlaces/Completions](Completions.lean) → [FlippedTypes/CohomologyClass](../CohomologyClass.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Completions.lean](Completions.lean#L137) at line 137
+## Statement of `mem_placesOver_iff`
 
-~~~lean
-theorem Dat.setup (gd : t.Good) (le : grp F ≤ t.k) {n : ℕ} {σ : Fin n → GQ} (hσ : t.IsEnum (grp F) σ) : ∃ w₁ w₂,
-~~~
+In this directory, [MixedPlaces.Completions](Completions.lean#L94) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FlippedDatum.lean](FlippedDatum.lean#L115) at line 115
+- $\lbrace V : \mathsf{Set} \thinspace ( \mathsf{Pl} \thinspace k ) \rbrace$
 
-~~~lean
-theorem exists_dat (h : IsFlip t star) (hk : grp k = t.k) (D : P.Boundary p ℂ_[p]) : ∃ (X : CMTypeData k p) (f : ℕ) (T : FlipDat X D f), Dat t star T := by
-~~~
+- $\lbrace v \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{pl} \thinspace F \thinspace v \in \mathsf{ov} \thinspace F \thinspace V \leftrightarrow \mathsf{pl} \thinspace k \thinspace v \in V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_placesOver_iff
+    {V : Set (Pl k)}
+    {v} :
+    pl F v ∈ ov F V ↔ pl k v ∈ V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FlippedDatum"]
+    m1["Completions"]
+    m2["TestFactorisation"]
+    m3["Exponentials"]
+    m4["CohomologyClass"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[MixedPlaces.FlippedDatum](FlippedDatum.lean) · [MixedPlaces.Completions](Completions.lean) · [MixedPlaces.TestFactorisation](TestFactorisation.lean) · [Galois.Exponentials](../../../ExplicitReciprocity/Galois/Exponentials.lean) · [FlippedTypes.CohomologyClass](../CohomologyClass.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllFieldsProofs | 1 | [MixedPlaces/FlippedDatum](FlippedDatum.lean) → [CountingPlaces/PlacesAboveP](../../../../../AllFieldsProofs/AdelicLevels/CountingPlaces/PlacesAboveP.lean) |
 | CohomologyClass.lean | 1 | [MixedPlaces/Completions](Completions.lean) → [FlippedTypes/CohomologyClass](../CohomologyClass.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

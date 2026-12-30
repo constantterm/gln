@@ -16,17 +16,49 @@ One exit from this directory is [CMNormExistence](CMNormExistence.lean), importe
 
 [TwistingCharacter/CMNormExistence](CMNormExistence.lean) → [Reciprocity/WeightStatements](../../Assembly/Reciprocity/WeightStatements.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CMNormExistence.lean](CMNormExistence.lean#L1062) at line 1062
+## Statement of `unitPart_absNorm`
 
-~~~lean
-theorem Classicality.twEx_holds : Classicality.T.TwEx :=
-~~~
+In this directory, [TwistingCharacter.CMNormExistence](CMNormExistence.lean#L619) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RayClassCharacter.lean](RayClassCharacter.lean#L950) at line 950
+- $( w : \mathsf{Pl} \thinspace L )$
 
-~~~lean
-theorem Classicality.thetaV_holds : Classicality.T.ThetaV := NonPolarizableAndCovers.LocalThetaCharacter.thetaV
-~~~
+The conclusion is
+
+$$
+\mathsf{uPart} \thinspace ( \mathsf{nq} \thinspace l \thinspace w ) = \mathsf{nuU} \thinspace l \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unitPart_absNorm
+    (w : Pl L) :
+    uPart (nq l w) = nuU l w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConjugatePlaces"]
+    m1["CMNormExistence"]
+    m2["ProductFormula"]
+    m3["LocalField"]
+    m4["WeightStatements"]
+    m5["TwistedDeterminant"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TwistingCharacter.ConjugatePlaces](ConjugatePlaces.lean) · [TwistingCharacter.CMNormExistence](CMNormExistence.lean) · [TwistingCharacter.ProductFormula](ProductFormula.lean) · [AdelicGroups.LocalField](../../../../Functoriality/SmallRank/Adeles/AdelicGroups/LocalField.lean) · [Reciprocity.WeightStatements](../../Assembly/Reciprocity/WeightStatements.lean) · [TorsionLimits.TwistedDeterminant](../../GaloisRepresentations/TorsionLimits/TwistedDeterminant.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 3 | [TwistingCharacter/CMNormExistence](CMNormExistence.lean) → [Reciprocity/WeightStatements](../../Assembly/Reciprocity/WeightStatements.lean) |
 | GaloisRepresentations | 2 | [TwistingCharacter/CMNormExistence](CMNormExistence.lean) → [TorsionLimits/TwistedDeterminant](../../GaloisRepresentations/TorsionLimits/TwistedDeterminant.lean) |
 | Families | 1 | [TwistingCharacter/ConjugatePlaces](ConjugatePlaces.lean) → [RefinedPoints/FrobeniusElements](../../Families/RefinedPoints/FrobeniusElements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,55 @@ One exit from this directory is [Defs](Defs.lean), imported by [GaussianModel/Fo
 
 [PrimeLabels/Defs](Defs.lean) → [FormsAsCovers/Statement](../../FormsAsCovers/Statement.lean) → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L17) at line 17
+## Statement of `takes_restrict`
 
-~~~lean
-structure Labels where
-~~~
+In this directory, [PrimeLabels.Transfer](Transfer.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L80) at line 80
+- $\lbrace X : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem represents_ideles (χ : Ideles.Class E →ₜ* Circle) : Represents Θ fun 𝔭 : Place E => {(χ (primeClass 𝔭) : ℂ)} := by
-~~~
+- $\lbrace \varphi : S \to X \rbrace$
+
+- $\lbrace z \thinspace c \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{Takes} \thinspace ( \varphi \thinspace \circ \mathsf{Automorphic} . \mathsf{Tower} . \mathsf{restrict} \thinspace f \thinspace S ) \thinspace z \thinspace c \leftrightarrow \mathsf{Takes} \thinspace \varphi \thinspace ( f \thinspace z ) \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem takes_restrict
+    {X : Type}
+    {φ : S → X}
+    {z c} :
+    Takes (φ ∘ Automorphic.Tower.restrict f S) z c ↔ Takes φ (f z) c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Uniqueness"]
+    m1["Transfer"]
+    m2["Tower"]
+    m3["Existence"]
+    m4["Irreducible"]
+    m5["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[PrimeLabels.Uniqueness](Uniqueness.lean) · [PrimeLabels.Transfer](Transfer.lean) · [Reductions.Tower](../../Foundations/Motives/Reductions/Tower.lean) · [PrimeLabels.Existence](Existence.lean) · [Correspondence.Irreducible](../../FormsAsCovers/Correspondence/Irreducible.lean) · [Assembly.Defs](../../FiniteCovers/Assembly/Defs.lean)
 
 ## Files here
 
@@ -64,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FormsAsCovers | 5 | [PrimeLabels/Defs](Defs.lean) → [FormsAsCovers/Statement](../../FormsAsCovers/Statement.lean) |
 | FiniteCovers | 2 | [PrimeLabels/Defs](Defs.lean) → [Statement/AlgebraicCovers](../../FiniteCovers/Statement/AlgebraicCovers.lean) |
 | Corollaries | 1 | [PrimeLabels/Transfer](Transfer.lean) → [Galois/Transfer](../../Corollaries/Galois/Transfer.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

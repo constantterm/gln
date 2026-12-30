@@ -16,17 +16,50 @@ One exit from this directory is [Arc](Arc.lean), imported by [Assembly/Grothendi
 
 [ConfigurationWinding/Arc](Arc.lean) → [GrothendieckTeichmuller/Main](../../Assembly/GrothendieckTeichmuller/Main.lean) → [Ihara/IharaIsomorphism](../../../TeichmullerForms/Ihara/IharaIsomorphism.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Arc.lean](Arc.lean#L107) at line 107
+## Statement of `gap`
 
-~~~lean
-theorem ArcTwist.main (cn : ConfigurationFact) (fr : ModuliFrameLemmas.FrameProperties₂) (ord : ModuliFrameLemmas.LaminarListsHaveOrders) (sep : ModuliFrameLemmas.SeparatedClustersFrame) : ModuliFrameLe…
-~~~
+In this directory, [ConfigurationWinding.OrderPart02](OrderPart02.lean#L104) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Assembly.lean](Assembly.lean#L10) at line 10
+- $( T : \mathsf{Finset} \thinspace \mathbb{R} )$
 
-~~~lean
-theorem ord_of (ha : WindingAndOrder.LaminarListOrders) (hb : WindingAndOrder.UltrametricHasLaminarList) : ModuliFrameLemmas.LaminarListsHaveOrders :=
-~~~
+- $( c : \mathbb{R} )$
+
+The conclusion is
+
+$$
+\exists x \lt c , \forall y \in T , y \lt c \to y \lt x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gap
+    (T : Finset ℝ)
+    (c : ℝ) :
+    ∃ x < c, ∀ y ∈ T, y < c → y < x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["OrderPart02"]
+    m2["OrderPart03"]
+    m3["Part01"]
+    m4["OrderPart01"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ConfigurationWinding.Defs](Defs.lean) · [ConfigurationWinding.OrderPart02](OrderPart02.lean) · [ConfigurationWinding.OrderPart03](OrderPart03.lean) · [ConfigurationWinding.Part01](Part01.lean) · [ConfigurationWinding.OrderPart01](OrderPart01.lean)
 
 ## Files here
 
@@ -69,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 13 | [ConfigurationWinding/Arc](Arc.lean) → [GrothendieckTeichmuller/Main](../../Assembly/GrothendieckTeichmuller/Main.lean) |
 | ConfigurationSeparation | 1 | [ConfigurationWinding/Defs](Defs.lean) → [ConfigurationSeparation/Defs](../ConfigurationSeparation/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

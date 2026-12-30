@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [DiscBasis/Main](Main.lean) → [LeafConnection/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `exists_fraction_of_mem_subringFractionField`
 
-~~~lean
-theorem latticeStatement_of_lineLatticeStatement (p : ℕ) [Fact p.Prime] (hN : LineLatticeStatement p) (hC : ComparisonStatement p) (_ : CoordinateNormProperties p) (_ : IndependenceStatement p) :
-~~~
+In this directory, [DiscBasis.LevelFractions](LevelFractions.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AlmostInvariantQuotients.lean](AlmostInvariantQuotients.lean#L51) at line 51
+- $\lbrace x : \mathbf{N1} \thinspace m \thinspace \mathsf{CC} \rbrace$
 
-~~~lean
-theorem leafAlmostInvariantFromLowLevel_holds (p : ℕ) [Fact p.Prime] (hI : AlmostInvariantFromLowLevel p) (hN : CoordinateNormProperties p) (_ : IsNormProperties p) (_ : IndependenceStatement p) :
-~~~
+- $( \mathsf{hx} : x \in \mathbf{N2} \thinspace O )$
+
+Here $\mathbf{N1}$ denotes `LeafSeriesFractionField`, $\mathbf{N2}$ denotes `subringFractionField`.
+
+The conclusion is
+
+$$
+\exists f \in O , \exists g \in O , g \ne 0 \land x \cdot \mathsf{ik} \thinspace g = \mathsf{ik} \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_fraction_of_mem_subringFractionField
+    {x : LeafSeriesFractionField m CC}
+    (hx : x ∈ subringFractionField O) :
+    ∃ f ∈ O, ∃ g ∈ O, g ≠ 0 ∧ x * ik g = ik f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DiscBasis.LineBasis"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>LeafConnection.DiscBasis.LevelFractions"]
+    m2["Substitution"]
+    m3["Main"]
+    m4["LeafLattices.LineBasis"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>LeafConnection.DiscBasis.LevelFractions"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[DiscBasis.LineBasis](LineBasis.lean) · [DiscBasis.LevelFractions](LevelFractions.lean) · [CoordinateNorm.Substitution](../CoordinateNorm/Substitution.lean) · [DiscBasis.Main](Main.lean) · [LeafLattices.LineBasis](../../ClosedGroupsModuloCusps/LeafLattices/LineBasis.lean) · [DiscBasis.LevelFractions](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/LeafConnection/DiscBasis/LevelFractions.lean)
 
 ## Files here
 
@@ -59,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedGroupsModuloCusps | 1 | [DiscBasis/LevelFractions](LevelFractions.lean) → [LeafLattices/LineBasis](../../ClosedGroupsModuloCusps/LeafLattices/LineBasis.lean) |
 | CoordinatesAndNorms.lean | 1 | [DiscBasis/AlmostInvariantQuotients](AlmostInvariantQuotients.lean) → [LeafConnection/CoordinatesAndNorms](../CoordinatesAndNorms.lean) |
 | Main.lean | 1 | [DiscBasis/Main](Main.lean) → [LeafConnection/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

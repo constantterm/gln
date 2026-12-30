@@ -16,17 +16,62 @@ One exit from this directory is [NormCount](NormCount.lean), imported by [Automo
 
 [Places/NormCount](NormCount.lean) → [GaussianMoments/LocalEstimate](../../../SolubleLayers/AutomorphicForms/GaussianMoments/LocalEstimate.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NormCount.lean](NormCount.lean#L93) at line 93
+## Statement of `count`
 
-~~~lean
-theorem ArtinGalois.PW.placeNormCount_holds : ArtinGalois.PW.PlAx := by
-~~~
+In this directory, [Places.NormCount](NormCount.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MovedFinitePlaces.lean](MovedFinitePlaces.lean#L46) at line 46
+- $\lbrace k : \mathsf{Fld} \rbrace$
 
-~~~lean
-theorem mvFn_holds : ArtinGalois.HarmonicFormComparison.MvFn := by
-~~~
+- $[ \mathsf{NumberField} \thinspace k ]$
+
+- $[ \mathsf{IsCMField} \thinspace k ]$
+
+- $( m : \mathbb{N} )$
+
+- $( s : \mathsf{Finset} \thinspace ( \mathsf{ArtinGalois} . \mathsf{PW} . \mathsf{places} \thinspace k ) . P )$
+
+- $( \mathsf{hs} : \forall p \in s , \mathsf{ArtinGalois} . \mathsf{AW} . \mathsf{Places} . \mathsf{nm} \thinspace p = m )$
+
+The conclusion is
+
+$$
+s . \mathsf{card} \le 2 \cdot \mathsf{Module} . \mathsf{finrank} \thinspace \mathbb{Q} \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem count
+    {k : Fld}
+    [NumberField k]
+    [IsCMField k]
+    (m : ℕ)
+    (s : Finset (ArtinGalois.PW.places k).P)
+    (hs : ∀ p ∈ s, ArtinGalois.AW.Places.nm p = m) :
+    s.card ≤ 2 * Module.finrank ℚ k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GammaData"]
+    m1["NormCount"]
+    m2["LocalEstimate"]
+    m3["SideConditions"]
+    m4["MeanConclusion"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[PrimeRankTowers.GammaData](../../Assembly/PrimeRankTowers/GammaData.lean) · [Places.NormCount](NormCount.lean) · [GaussianMoments.LocalEstimate](../../../SolubleLayers/AutomorphicForms/GaussianMoments/LocalEstimate.lean) · [VerticalStripBounds.SideConditions](../../LFunctions/VerticalStripBounds/SideConditions.lean) · [CompactGroupPolynomials.MeanConclusion](../../HarmonicAnalysis/CompactGroupPolynomials/MeanConclusion.lean)
 
 ## Files here
 
@@ -57,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 1 | [Places/MovedFinitePlaces](MovedFinitePlaces.lean) → [SignLemma/FromHypotheses](../../AutomorphicForms/SignLemma/FromHypotheses.lean) |
 | HarmonicAnalysis | 1 | [Places/NormCount](NormCount.lean) → [CompactGroupPolynomials/MeanConclusion](../../HarmonicAnalysis/CompactGroupPolynomials/MeanConclusion.lean) |
 | TraceFormula | 1 | [Places/NormCount](NormCount.lean) → [LocalMeans/LocalContinuation](../../TraceFormula/LocalMeans/LocalContinuation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

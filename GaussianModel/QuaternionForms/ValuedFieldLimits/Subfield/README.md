@@ -16,11 +16,49 @@ One exit from this directory is [Theorems](Theorems.lean), imported by [Cover/Va
 
 [Subfield/Theorems](Theorems.lean) → [ValuationExtension/Hensel](../../Cover/ValuationExtension/Hensel.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `v_le_map`
 
-~~~lean
-theorem exists_valuedSubfield {k E : Type} [OpField k] [VField E] (c : k →ᵣ 𝒪 E) (S : Subring E) (closed : IsClosed (S : Set E))
-~~~
+In a related module on the import path, [ValuationExtension.Hensel](../../Cover/ValuationExtension/Hensel.lean#L153) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( a : L )$
+
+The conclusion is
+
+$$
+v \thinspace a \le v \thinspace ( \tau \thinspace a )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem v_le_map
+    (a : L) :
+    v a ≤ v (τ a)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Theorems"]
+    m1["Hensel"]
+    m2["Main"]
+    m3["ConjugateSums"]
+    m4["Equicontinuity"]
+    m5["ValuationTheorems"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m1
+    m4 --> m1
+    m1 --> m5
+```
+
+[Subfield.Theorems](Theorems.lean) · [ValuationExtension.Hensel](../../Cover/ValuationExtension/Hensel.lean) · [Subfield.Main](Main.lean) · [ValuationExtension.ConjugateSums](../../Cover/ValuationExtension/ConjugateSums.lean) · [ValuationExtension.Equicontinuity](../../Cover/ValuationExtension/Equicontinuity.lean) · [ValuationExtension.ValuationTheorems](../../Cover/ValuationExtension/ValuationTheorems.lean)
 
 ## Files here
 
@@ -50,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Completion | 1 | [Subfield/Main](Main.lean) → [Completion/Main](../Completion/Main.lean) |
 | Cover | 1 | [Subfield/Theorems](Theorems.lean) → [ValuationExtension/Hensel](../../Cover/ValuationExtension/Hensel.lean) |
 | Puiseux | 1 | [Subfield/Main](Main.lean) → [Puiseux/Roots](../Puiseux/Roots.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

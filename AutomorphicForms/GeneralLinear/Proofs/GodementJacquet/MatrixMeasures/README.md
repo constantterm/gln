@@ -16,17 +16,46 @@ One exit from this directory is [CompactSubgroupHaar](CompactSubgroupHaar.lean),
 
 [MatrixMeasures/CompactSubgroupHaar](CompactSubgroupHaar.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CompactSubgroupHaar.lean](CompactSubgroupHaar.lean#L18) at line 18
+## Statement of `main`
 
-~~~lean
-theorem main : St_nu := by
-~~~
+In this directory, [MatrixMeasures.RelativeInvariance](RelativeInvariance.lean#L151) gives the following theorem. Section variables and instances remain in scope.
 
-From [DeterminantScaling.lean](DeterminantScaling.lean#L60) at line 60
+Here $\mathbf{N1}$ denotes `St_lin`, $\mathbf{N2}$ denotes `St_rel`.
 
-~~~lean
-theorem measurePreserving_uncurry_pi {α β : Type} [Fintype α] [Fintype β] (ν : Measure K) [SigmaFinite ν] :
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \to \mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem main :
+    St_lin → St_rel
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalMeasures"]
+    m1["RelativeInvariance"]
+    m2["BoundedFunctions"]
+    m3["FinitePlace"]
+    m4["LinearityAndLevel"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[GodementJacquet.LocalMeasures](../../../GodementJacquet/LocalMeasures.lean) · [MatrixMeasures.RelativeInvariance](RelativeInvariance.lean) · [ZetaConvergence.BoundedFunctions](../ZetaConvergence/BoundedFunctions.lean) · [LocalTestFunctions.FinitePlace](../LocalTestFunctions/FinitePlace.lean) · [ZetaConvergence.LinearityAndLevel](../ZetaConvergence/LinearityAndLevel.lean)
 
 ## Files here
 
@@ -61,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EigenvectorFromZeros | 1 | [MatrixMeasures/LinearChangeOfVariables](LinearChangeOfVariables.lean) → [LocalEigenvector/ZetaIntegral](../../EigenvectorFromZeros/LocalEigenvector/ZetaIntegral.lean) |
 | EveryPlace | 1 | [MatrixMeasures/CompactSubgroupHaar](CompactSubgroupHaar.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | HarishChandraFunction | 1 | [MatrixMeasures/InversionInvariance](InversionInvariance.lean) → [HarishChandraFunction/LastRowWeight](../../HarishChandraFunction/LastRowWeight.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

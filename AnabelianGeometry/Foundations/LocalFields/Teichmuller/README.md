@@ -16,17 +16,51 @@ One exit from this directory is [Lift](Lift.lean), imported by [Assembly/KummerR
 
 [Teichmuller/Lift](Lift.lean) → [KummerReduction/FromHypotheses](../../Assembly/KummerReduction/FromHypotheses.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Lift.lean](Lift.lean#L97) at line 97
+## Statement of `res_T`
 
-~~~lean
-theorem teichmuller_lift_exists_holds : PadicSections.G.KummerReductionSourceData.AdditiveTeichmullerMapExists := fun p _ k _ _ _ => ⟨OmExR.omD p k, OmExR.omD_isAdditiveModMaximalIdeal p k⟩
-~~~
+In this directory, [Teichmuller.Lift](Lift.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ResidueField.lean](ResidueField.lean#L53) at line 53
+- $( x : \mathbf{N1} \thinspace k )$
 
-~~~lean
-theorem isAlgClosed : IsAlgClosed (TeichmullerResidueField p) := by
-~~~
+Here $\mathbf{N1}$ denotes `AlgebraicClosure`.
+
+The conclusion is
+
+$$
+\mathsf{res} \thinspace ( T \thinspace p \thinspace ( \mathsf{emb} \thinspace p \thinspace k \thinspace x ) ) = \mathsf{emb} \thinspace p \thinspace k \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem res_T
+    (x : AlgebraicClosure k) :
+    res (T p (emb p k x)) = emb p k x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ResidueEmbedding"]
+    m1["Lift"]
+    m2["ResidueField"]
+    m3["Reduction"]
+    m4["FromHypotheses"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Teichmuller.ResidueEmbedding](ResidueEmbedding.lean) · [Teichmuller.Lift](Lift.lean) · [Teichmuller.ResidueField](ResidueField.lean) · [KummerReduction.Reduction](../../Assembly/KummerReduction/Reduction.lean) · [KummerReduction.FromHypotheses](../../Assembly/KummerReduction/FromHypotheses.lean) · [WittRing.Main](../WittRing/Main.lean)
 
 ## Files here
 
@@ -55,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | WittRing | 2 | [Teichmuller/Lift](Lift.lean) → [WittRing/Main](../WittRing/Main.lean) |
 | Assembly | 1 | [Teichmuller/Lift](Lift.lean) → [KummerReduction/FromHypotheses](../../Assembly/KummerReduction/FromHypotheses.lean) |
 | TeichmullerRing | 1 | [Teichmuller/ResidueField](ResidueField.lean) → [TeichmullerRing/ResiduePart01](../TeichmullerRing/ResiduePart01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

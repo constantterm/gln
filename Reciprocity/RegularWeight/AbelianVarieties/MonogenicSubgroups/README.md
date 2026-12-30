@@ -16,17 +16,50 @@ One exit from this directory is [OrderLemma](OrderLemma.lean), imported by [Modu
 
 [MonogenicSubgroups/OrderLemma](OrderLemma.lean) → [IwahoriModels/Main](../../ModuliSpaces/IwahoriModels/Main.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OrderLemma.lean](OrderLemma.lean#L965) at line 965
+## Statement of `sim_iff`
 
-~~~lean
-theorem tw_F (K : LocalIsogenyCalculus) (hl : (L.l : κ) = 0) {j k : ℕ} {X X' Y Y' Y'' : AbelianSchemeWithAction O κ g} (φ : L.FrobeniusTwistData₃ k X X') (τX : L.FrobeniusTwistData₃ j X Y)
-~~~
+In this directory, [MonogenicSubgroups.MarkedPoints](MarkedPoints.lean#L200) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [VerschiebungKernel.lean](VerschiebungKernel.lean#L364) at line 364
+- $( a : c . \iota )$
 
-~~~lean
-theorem hasMultiplicativePartAt_of_dvd (hl : (L.l : κ) = 0) {u : W} {M : ℕ} {X₀ X₀' X'' Z Y : AbelianSchemeWithAction O κ g} (τ : L.FrobeniusTwistData₃ M X₀ X₀')
-~~~
+- $( p \thinspace p^{\prime} : R . P )$
+
+The conclusion is
+
+$$
+R . \mathsf{Sim} \thinspace a \thinspace p \thinspace p^{\prime} \leftrightarrow \exists \theta , \mathsf{SimBy} \thinspace R \thinspace a \thinspace p \thinspace p^{\prime} \thinspace \theta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sim_iff
+    (a : c.ι)
+    (p p' : R.P) :
+    R.Sim a p p' ↔ ∃ θ, SimBy R a p p' θ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OrderLemma"]
+    m1["MarkedPoints"]
+    m2["KernelOrder"]
+    m3["ShimuraVariety"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[MonogenicSubgroups.OrderLemma](OrderLemma.lean) · [MonogenicSubgroups.MarkedPoints](MarkedPoints.lean) · [MonogenicSubgroups.KernelOrder](KernelOrder.lean) · [UnitaryShimura.ShimuraVariety](../../../../Functoriality/SmallRank/Statements/UnitaryShimura/ShimuraVariety.lean) · [IwahoriModels.Main](../../ModuliSpaces/IwahoriModels/Main.lean)
 
 ## Files here
 
@@ -64,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | IsogenyChains | 3 | [MonogenicSubgroups/EtaleOrMonogenic](EtaleOrMonogenic.lean) → [IsogenyChains/CompositeDeterminants](../IsogenyChains/CompositeDeterminants.lean) |
 | LevelStructures | 3 | [MonogenicSubgroups/EtaleOrMonogenic](EtaleOrMonogenic.lean) → [LevelStructures/FirstOrderPoints](../LevelStructures/FirstOrderPoints.lean) |
 | IsogenyKernels | 1 | [MonogenicSubgroups/KernelOrder](KernelOrder.lean) → [IsogenyKernels/EtaleDualExclusion](../IsogenyKernels/EtaleDualExclusion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

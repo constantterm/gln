@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Analysis/Gaussia
 
 [ThetaPullback/Main](Main.lean) → [GaussianCocycle/Convergence](../../Analysis/GaussianCocycle/Convergence.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L18) at line 18
+## Statement of `lat_span`
 
-~~~lean
-theorem ArtinGalois.Z.pullM_holds : ArtinGalois.Z.PullM := by
-~~~
+In this directory, [ThetaPullback.LatticeEmbedding](LatticeEmbedding.lean#L124) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ThetaSummand.lean](ThetaSummand.lean#L93) at line 93
+- $( D : \mathbb{N} )$
 
-~~~lean
-theorem term_eq (P : ∀ σ, Matrix (Fin N) (Fin N) ℂ → Matrix (Fin (X.d σ)) (Fin (X.d σ)) ℂ) (hP : X.IsPol P)
-~~~
+- $( \mathsf{hD} : 0 \lt D )$
+
+The conclusion is
+
+$$
+\mathsf{Submodule} . \mathsf{span} \thinspace \mathbb{R} \thinspace ( \mathsf{lat} \thinspace X \thinspace D : \mathsf{Set} \thinspace ( X . \iota \to \mathbb{C} ) ) = \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lat_span
+    (D : ℕ)
+    (hD : 0 < D) :
+    Submodule.span ℝ (lat X D : Set (X.ι → ℂ)) = ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LatticeCosets"]
+    m1["LatticeEmbedding"]
+    m2["MemLp"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ThetaPullback.LatticeCosets](LatticeCosets.lean) · [ThetaPullback.LatticeEmbedding](LatticeEmbedding.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [ThetaPullback.Main](Main.lean)
 
 ## Files here
 
@@ -66,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Analysis | 1 | [ThetaPullback/Main](Main.lean) → [GaussianCocycle/Convergence](../../Analysis/GaussianCocycle/Convergence.lean) |
 | Assembly | 1 | [ThetaPullback/Main](Main.lean) → [ZetaCocycle/Conclusion](../../Assembly/ZetaCocycle/Conclusion.lean) |
 | HomologicalAlgebra | 1 | [ThetaPullback/ThetaSummand](ThetaSummand.lean) → [ComparisonHomotopy/LabelEquivariance](../../HomologicalAlgebra/ComparisonHomotopy/LabelEquivariance.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

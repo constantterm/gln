@@ -16,11 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [HyperbolicCurves
 
 [TowerLemma/Main](Main.lean) → [HomTheorem/Statement](../HomTheorem/Statement.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `up_holds`
 
-~~~lean
-theorem up_holds : GenericPointsLieOnCurves := by
-~~~
+In this directory, [TowerLemma.Main](Main.lean#L7) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `GenericPointsLieOnCurves`.
+
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem up_holds :
+    GenericPointsLieOnCurves
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SeriesGrowth.Main"]
+    m1["TowerLemma.Main"]
+    m2["UnramifiedMap"]
+    m3["Statement"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SeriesGrowth.Main](../../SurfaceGroupActions/SeriesGrowth/Main.lean) · [TowerLemma.Main](Main.lean) · [Reductions.UnramifiedMap](../Reductions/UnramifiedMap.lean) · [HomTheorem.Statement](../HomTheorem/Statement.lean)
 
 ## Files here
 
@@ -46,5 +79,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | HomTheorem | 1 | [TowerLemma/Main](Main.lean) → [HomTheorem/Statement](../HomTheorem/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

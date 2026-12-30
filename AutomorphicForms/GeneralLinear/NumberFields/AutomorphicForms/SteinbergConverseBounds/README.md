@@ -16,17 +16,48 @@ One exit from this directory is [FirstSupremumBound](FirstSupremumBound.lean), i
 
 [SteinbergConverseBounds/FirstSupremumBound](FirstSupremumBound.lean) → [SteinbergConverse/Main](../SteinbergConverse/Main.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FirstSupremumBound.lean](FirstSupremumBound.lean#L64) at line 64
+## Statement of `K_ne`
 
-~~~lean
-theorem first_supremum_bound (k : Type) [Field k] [NumberField k] [GeneralLinearForms.RankinSelbergDefinitions.AdeleTopologyProperties k] : St_supA k := by
-~~~
+In this directory, [SteinbergConverseBounds.RepresentingKernel](RepresentingKernel.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PointwiseBound.lean](PointwiseBound.lean#L136) at line 136
+- $\lbrace x \rbrace$
 
-~~~lean
-theorem s_point (k : Type) [Field k] [NumberField k] [AdeleTopologyProperties k] : St_point k := by
-~~~
+- $( h : K \thinspace n \thinspace \nu \thinspace B \thinspace c \thinspace x \ne 0 )$
+
+The conclusion is
+
+$$
+\exists y \in B , c \thinspace ( y^{-1} \cdot x ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem K_ne
+    {x}
+    (h : K n ν B c x ≠ 0) :
+    ∃ y ∈ B, c (y⁻¹ * x) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CoefficientCellIntegral"]
+    m1["RepresentingKernel"]
+    m2["PointwiseBound"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SteinbergConverseBounds.CoefficientCellIntegral](CoefficientCellIntegral.lean) · [SteinbergConverseBounds.RepresentingKernel](RepresentingKernel.lean) · [SteinbergConverseBounds.PointwiseBound](PointwiseBound.lean) · [SteinbergConverse.Main](../SteinbergConverse/Main.lean)
 
 ## Files here
 
@@ -69,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LFunctions | 6 | [SteinbergConverseBounds/FirstSupremumBound](FirstSupremumBound.lean) → [SupercuspidalConverse/Main](../../LFunctions/SupercuspidalConverse/Main.lean) |
 | SteinbergConverse | 4 | [SteinbergConverseBounds/FirstSupremumBound](FirstSupremumBound.lean) → [SteinbergConverse/Main](../SteinbergConverse/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

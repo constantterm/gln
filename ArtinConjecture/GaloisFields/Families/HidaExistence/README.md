@@ -16,17 +16,42 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [HidaExistence/Main](Main.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `incl_ind`
 
-~~~lean
-theorem ArtinGalois.Fam.HidaExistenceSeparation.n_join_holds : ArtinGalois.Fam.HidaExistenceSeparation.N_join := by
-~~~
+In this directory, [HidaExistence.LevelBase](LevelBase.lean#L102) gives the following theorem. Section variables and instances remain in scope.
 
-From [Statements.lean](Statements.lean#L14) at line 14
+The conclusion is
 
-~~~lean
-def Cap (χ : Arith D) (y : Z.bar →+* Ql B.p) (Fs : ℕ → RamanujanSelberg.G D.K D.N → ℂ) : Prop :=
-~~~
+$$
+( \mathsf{bN} \thinspace b \thinspace \mathsf{hlev} \thinspace f \thinspace \mathsf{hn} \thinspace \mathsf{hf} ) . \mathsf{incl} \thinspace ( \mathsf{ind} \thinspace \lbrace n \rbrace ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem incl_ind :
+    (bN b hlev f hn hf).incl (ind {n}) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["LevelBase"]
+    m2["EigensystemCount"]
+    m3["ComponentFamily"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[HidaExistence.Statements](Statements.lean) · [HidaExistence.LevelBase](LevelBase.lean) · [HidaExistence.EigensystemCount](EigensystemCount.lean) · [HidaExistence.ComponentFamily](ComponentFamily.lean)
 
 ## Files here
 
@@ -69,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HidaSeparation | 1 | [HidaExistence/Statements](Statements.lean) → [HidaSeparation/PolynomialStatements](../HidaSeparation/PolynomialStatements.lean) |
 | HidaUniqueness | 1 | [HidaExistence/Statements](Statements.lean) → [HidaUniqueness/Statements](../HidaUniqueness/Statements.lean) |
 | HidaVanishing | 1 | [HidaExistence/Statements](Statements.lean) → [HidaVanishing/Statements](../HidaVanishing/Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

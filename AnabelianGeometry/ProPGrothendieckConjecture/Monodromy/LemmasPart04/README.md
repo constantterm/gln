@@ -16,17 +16,58 @@ One exit from this directory is [Part01](Part01.lean), imported by [Monodromy/Le
 
 [LemmasPart04/Part01](Part01.lean) → [LemmasPart04/Part01](../../../AtEveryPrime/ProPGrothendieckConjecture/Monodromy/LemmasPart04/Part01.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L11) at line 11
+## Statement of `h_dn`
 
-~~~lean
-theorem e8_of (th : T.WeightZeroOneKillingOperator) : E8 := by
-~~~
+In this directory, [LemmasPart04.Part02](Part02.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L49) at line 49
+- $( D : \mathsf{Subgroup} \thinspace V )$
 
-~~~lean
-theorem norm_sum_characters_le_norm_card [Fintype (A →* ℂ_[p]ˣ)] {i} {c : (A →* ℂ_[p]ˣ) → V → ℂ_[p]} (h : ∀ χ, c χ ∈ ContinuousTwistedCocycles (ch π χ) ∧ c χ ∘ x = Pi.single i 1) (S : Finset V) (q : ℕ) …
-~~~
+- $( c : \mathsf{IsClosed} \thinspace ( D : \mathsf{Set} \thinspace V ) )$
+
+- $( m : \forall i , x \thinspace i \in D )$
+
+- $( y )$
+
+The conclusion is
+
+$$
+y \in D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem h_dn
+    (D : Subgroup V)
+    (c : IsClosed (D : Set V))
+    (m : ∀ i, x i ∈ D)
+    (y) :
+    y ∈ D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part04"]
+    m1["Part02"]
+    m2["CocyclesWithGivenValues"]
+    m3["SeriesLinearity"]
+    m4["LemmasPart04.Part01"]
+    m5["LemmasPart05.Part01"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Monodromy.Part04](../Part04.lean) · [LemmasPart04.Part02](Part02.lean) · [Cohomology.CocyclesWithGivenValues](../../IrreducibleLayers/SurfaceGroupCase/Cohomology/CocyclesWithGivenValues.lean) · [IntegralFamilies.SeriesLinearity](../../SurfaceGroupActions/RepresentationDeformations/IntegralFamilies/SeriesLinearity.lean) · [LemmasPart04.Part01](Part01.lean) · [LemmasPart05.Part01](../LemmasPart05/Part01.lean)
 
 ## Files here
 
@@ -57,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LemmasPart05 | 2 | [LemmasPart04/Part02](Part02.lean) → [LemmasPart05/Part01](../LemmasPart05/Part01.lean) |
 | AtEveryPrime | 1 | [LemmasPart04/Part01](Part01.lean) → [LemmasPart04/Part01](../../../AtEveryPrime/ProPGrothendieckConjecture/Monodromy/LemmasPart04/Part01.lean) |
 | Part02.lean | 1 | [LemmasPart04/Part01](Part01.lean) → [Monodromy/Part02](../Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

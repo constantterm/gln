@@ -16,17 +16,49 @@ One exit from this directory is [SignOfPole](SignOfPole.lean), imported by [Auto
 
 [RamanujanExtensions/SignOfPole](SignOfPole.lean) → [Ramanujan/Main](../Ramanujan/Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SignOfPole.lean](SignOfPole.lean#L885) at line 885
+## Statement of `psi_mul`
 
-~~~lean
-theorem signPole (h : OrthogonalSymplecticDichotomy) (h' : FrobSchur) (e : ExtSqSharp) : SignPole := by
-~~~
+In this directory, [RamanujanExtensions.CentralCharacter](CentralCharacter.lean#L137) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SolubleExtensions.lean](SolubleExtensions.lean#L178) at line 178
+- $( g \thinspace h : G \thinspace F \thinspace 1 )$
 
-~~~lean
-theorem sol (S : AutomorphicRepresentationsGL.SupercuspidalCorrespondenceExists) (hs : TotallyRealFunctoriality.SmallExponentRigidity) (T : TemperedIffHalfIntegral)
-~~~
+The conclusion is
+
+$$
+\mathsf{psi} \thinspace c \thinspace ( g \cdot h ) = \mathsf{psi} \thinspace c \thinspace g \cdot \mathsf{psi} \thinspace c \thinspace h
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem psi_mul
+    (g h : G F 1) :
+    psi c (g * h) = psi c g * psi c h
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CuspForms.Main"]
+    m1["CentralCharacter"]
+    m2["Statement"]
+    m3["ArtinAndTensorProducts"]
+    m4["Ramanujan.Main"]
+    m5["CuspidalAlongTowers"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CuspForms.Main](../../Assembly/CuspForms/Main.lean) · [RamanujanExtensions.CentralCharacter](CentralCharacter.lean) · [CuspForms.Statement](../../Statements/CuspForms/Statement.lean) · [SolubleTransfers.ArtinAndTensorProducts](../../Assembly/SolubleTransfers/ArtinAndTensorProducts.lean) · [Ramanujan.Main](../../Assembly/Ramanujan/Main.lean) · [GL2BaseChange.CuspidalAlongTowers](../GL2BaseChange/CuspidalAlongTowers.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunctions | 2 | [RamanujanExtensions/SignOfPole](SignOfPole.lean) → [Asai/PoleTransport](../../LFunctions/Asai/PoleTransport.lean) |
 | Ramanujan | 2 | [RamanujanExtensions/SignOfPole](SignOfPole.lean) → [Ramanujan/Main](../Ramanujan/Main.lean) |
 | ClassesOfFields | 1 | [RamanujanExtensions/CentralCharacter](CentralCharacter.lean) → [ClassesOfFields/SelfTwistTempered](../../../ClassesOfFields/SelfTwistTempered.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

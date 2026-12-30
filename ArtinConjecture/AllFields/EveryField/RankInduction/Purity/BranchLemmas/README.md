@@ -16,17 +16,50 @@ One exit from this directory is [UniversalEigenline](UniversalEigenline.lean), i
 
 [BranchLemmas/UniversalEigenline](UniversalEigenline.lean) → [Purity/Branch](../Branch.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [UniversalEigenline.lean](UniversalEigenline.lean#L146) at line 146
+## Statement of `gen_zero`
 
-~~~lean
-theorem exists_branch {C : Cut n} (E : 𝔞.Edge A 𝔶 b C 𝔦) (h : 𝔞.AtEdge 𝔶 b C 𝔦) [ArtinSoluble.CA.IsCNL R] [CharZero (ResidueField R)] {s : _ →+* ResidueField R} (ks : RingHom.ker s = 𝔦) {g val}
-~~~
+In this directory, [BranchLemmas.FrameComplexes](FrameComplexes.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrameComplexes.lean](FrameComplexes.lean#L271) at line 271
+- $\lbrace J : \mathsf{Ideal} \thinspace R \rbrace$
 
-~~~lean
-theorem exists_val {L : Type} [CommRing L] [IsDomain L] {γ : 𝒰 (OO W) D.K n →+* L} (germ : LocalRingUniversalProperty.IsGerm ((blk D b).locus 𝔶 S) 𝔭 γ) (N : Nice (Cond.locus {} 𝔶 S) 𝔭 𝔶)
-~~~
+- $\lbrace a \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{gen} \thinspace J \thinspace a = 0 \leftrightarrow a \in J
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gen_zero
+    {J : Ideal R}
+    {a} :
+    gen J a = 0 ↔ a ∈ J
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EigenlineToBranch"]
+    m1["FrameComplexes"]
+    m2["SummandHeckeData"]
+    m3["UniversalDeformation"]
+    m4["UniversalEigenline"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[BranchLemmas.EigenlineToBranch](EigenlineToBranch.lean) · [BranchLemmas.FrameComplexes](FrameComplexes.lean) · [BranchLemmas.SummandHeckeData](SummandHeckeData.lean) · [BranchLemmas.UniversalDeformation](UniversalDeformation.lean) · [BranchLemmas.UniversalEigenline](UniversalEigenline.lean)
 
 ## Files here
 
@@ -63,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Branch.lean | 1 | [BranchLemmas/UniversalEigenline](UniversalEigenline.lean) → [Purity/Branch](../Branch.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [BigCell/BigCell](BigCell/BigCell.lean), importe
 
 [BigCell/BigCell](BigCell/BigCell.lean) → [GaloisPoints/GroupIdentities](../../AllFields/GaloisPoints/GroupIdentities.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [BigCell/BigCell.lean](BigCell/BigCell.lean#L278) at line 278
+## Statement of `wild_prime`
 
-~~~lean
-theorem defect_last (t : Fin (n + 1) → R) (x y : Mat (n + 1) R) : defect t (.last n) x y =
-~~~
+In this subtree, [RestrictionOfPoints.Flag](RestrictionOfPoints/Flag.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LargeLevels/Basic.lean](LargeLevels/Basic.lean#L281) at line 281
+- $( w : \mathsf{Place} \thinspace p )$
 
-~~~lean
-theorem eventually_L1 (F : Fld E) : ∀ᶠ T in big F, T.L1 := by
-~~~
+The conclusion is
+
+$$
+\mathsf{Wild} \thinspace ( F . \mathsf{prime} \thinspace w ) \leftrightarrow w \in \mathsf{pPlaces} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wild_prime
+    (w : Place p) :
+    Wild (F.prime w) ↔ w ∈ pPlaces p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GroupIdentities"]
+    m1["Flag"]
+    m2["Representability"]
+    m3["Restriction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[GaloisPoints.GroupIdentities](../../AllFields/GaloisPoints/GroupIdentities.lean) · [RestrictionOfPoints.Flag](RestrictionOfPoints/Flag.lean) · [GaloisPoints.Representability](../../AllFields/GaloisPoints/Representability.lean) · [GaloisPoints.Restriction](../../AllFields/GaloisPoints/Restriction.lean)
 
 ## Subdirectories
 
@@ -80,5 +108,3 @@ theorem eventually_L1 (F : Fld E) : ∀ᶠ T in big F, T.L1 := by
 | --- | ---: | --- |
 | AllFields | 61 | [BigCell/BigCell](BigCell/BigCell.lean) → [GaloisPoints/GroupIdentities](../../AllFields/GaloisPoints/GroupIdentities.lean) |
 | EveryField | 2 | [SpotTriples/DeterminantDerivative](SpotTriples/DeterminantDerivative.lean) → [DeepLevelPoints/TripleCondition](../EveryField/DeepLevelPoints/TripleCondition.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

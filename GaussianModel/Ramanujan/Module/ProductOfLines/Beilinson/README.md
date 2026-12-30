@@ -16,17 +16,48 @@ One exit from this directory is [Defs](Defs.lean), imported by [Ramanujan/Descen
 
 [Beilinson/Defs](Defs.lean) → [Descent/GhostMap](../../../Descent/GhostMap.lean) → … 9 modules … → [Results/Beyond](../../../../../Results/Beyond.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Koszul.lean](Koszul.lean#L127) at line 127
+## Statement of `Has.add_iff`
 
-~~~lean
-theorem Box.isZero (h : ∀ a ∈ box r c, ∀ n, X.hl a n = 0) : IsZero X :=
-~~~
+In this directory, [Beilinson.LaurentMonomials](LaurentMonomials.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwistedConstantComplexes.lean](TwistedConstantComplexes.lean#L115) at line 115
+- $( h : U . \mathsf{Has} \thinspace a \thinspace d )$
 
-~~~lean
-theorem exists_const {X V : (lines r).Large R} (a : Fin r → ℤ) {P : Set ℤ} (hP : IsLowerSet P) (f : X ⟶ V) (h : ∀ n ∈ P, V.hl a n = 0) :
-~~~
+- $( e )$
+
+The conclusion is
+
+$$
+U . \mathsf{Has} \thinspace b \thinspace ( e + d ) \leftrightarrow U . \mathsf{Mem} \thinspace ( e + d ) \land \mathsf{wt} \thinspace e + a = b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Has.add_iff
+    (h : U.Has a d)
+    (e) :
+    U.Has b (e + d) ↔ U.Mem (e + d) ∧ wt e + a = b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProjectiveSpace"]
+    m1["Beilinson.<br/>LaurentMonomials"]
+    m2["TwistedConstantComplexes"]
+    m3["FreeComplexes.<br/>LaurentMonomials"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Module.ProjectiveSpace](../../ProjectiveSpace.lean) · [Beilinson.LaurentMonomials](LaurentMonomials.lean) · [Beilinson.TwistedConstantComplexes](TwistedConstantComplexes.lean) · [FreeComplexes.LaurentMonomials](../../../../FormsAsCovers/HallTheorem/Angles/FreeComplexes/LaurentMonomials.lean)
 
 ## Files here
 
@@ -60,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Descent | 1 | [Beilinson/Defs](Defs.lean) → [Descent/GhostMap](../../../Descent/GhostMap.lean) |
 | Symmetric | 1 | [Beilinson/Koszul](Koszul.lean) → [Symmetric/DerivedRightAdjoint](../../Symmetric/DerivedRightAdjoint.lean) |
 | TotalSize.lean | 1 | [Beilinson/Defs](Defs.lean) → [ProductOfLines/TotalSize](../TotalSize.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

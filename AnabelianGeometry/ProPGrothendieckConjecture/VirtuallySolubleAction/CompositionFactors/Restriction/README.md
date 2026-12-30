@@ -16,17 +16,62 @@ One exit from this directory is [CommonFactor](CommonFactor.lean), imported by [
 
 [Restriction/CommonFactor](CommonFactor.lean) → [VirtuallySolubleAction/Main](../../Main.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CommonFactor.lean](CommonFactor.lean#L148) at line 148
+## Statement of `Dw_comp_of_eq`
 
-~~~lean
-theorem constituentPartsRise_holds : ConstituentPartsRise := by
-~~~
+In this directory, [Restriction.CommonFactor](CommonFactor.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L6) at line 6
+- $\lbrace l \thinspace D \rbrace$
 
-~~~lean
-def ConstituentPartsRise : Prop := ForAllGroupsAndCharacteristicLayers fun p _ Q _ _ _ G U₁ => (∀ U ≤ U₁, IsOpen (U : Set Q) → ∀ O (h : IsOpenAbelianQuotient O U) (M' M : Fa p O) (t : Prop), IsRationalS…
-~~~
+$$
+( h : \mathbf{N1}_{5} \thinspace \psi \thinspace l \thinspace D )
+$$
+
+- $( j : W \to V )$
+
+- $( e : \forall y , \omega \thinspace y = \psi \thinspace ( j \thinspace y ) )$
+
+Here $\mathbf{N1}$ denotes `IsDerivationAlong`.
+
+The conclusion is
+
+$$
+\mathbf{N1}_{5} \thinspace \omega \thinspace ( l \thinspace \circ j ) \thinspace D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Dw_comp_of_eq
+    {l D}
+    (h : IsDerivationAlong₅ ψ l D)
+    (j : W → V)
+    (e : ∀ y, ω y = ψ (j y)) :
+    IsDerivationAlong₅ ω (l ∘ j) D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["CommonFactor"]
+    m2["Part01"]
+    m3["Subquotient"]
+    m4["VirtuallySoluble<br/>Action.Main"]
+    m5["MovingPart.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Restriction.Statement](Statement.lean) · [Restriction.CommonFactor](CommonFactor.lean) · [Lemmas.Part01](../Lemmas/Part01.lean) · [Trace.Subquotient](../Trace/Subquotient.lean) · [VirtuallySolubleAction.Main](../../Main.lean) · [MovingPart.Main](../../BoundedFunctions/MovingPart/Main.lean)
 
 ## Files here
 
@@ -56,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | BoundedFunctions | 3 | [Restriction/CommonFactor](CommonFactor.lean) → [MovingPart/Main](../../BoundedFunctions/MovingPart/Main.lean) |
 | Main.lean | 1 | [Restriction/CommonFactor](CommonFactor.lean) → [VirtuallySolubleAction/Main](../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

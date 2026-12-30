@@ -16,17 +16,48 @@ One exit from this directory is [Statement](Statement.lean), imported by [Statem
 
 [Kolchin/Statement](Statement.lean) → [UnitRootCharacters/AffineHyperplaneProduct](../../Statements/UnitRootCharacters/AffineHyperplaneProduct.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L11) at line 11
+## Statement of `tr_sub`
 
-~~~lean
-def KolchinRankTwoFixedVector : Prop :=
-~~~
+In this directory, [Kolchin.CommonFixedVector](CommonFixedVector.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L111) at line 111
+- $( g : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace 2 ) \thinspace ( \mathsf{Fin} \thinspace 2 ) \thinspace E )$
 
-~~~lean
-theorem TrPow_holds : TrPow := by
-~~~
+- $( h : \mathsf{Matrix} . \mathsf{trace} \thinspace g = 2 )$
+
+The conclusion is
+
+$$
+\mathsf{Matrix} . \mathsf{trace} \thinspace ( g - 1 ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tr_sub
+    (g : Matrix (Fin 2) (Fin 2) E)
+    (h : Matrix.trace g = 2) :
+    Matrix.trace (g - 1) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["CommonFixedVector"]
+    m2["NilpotentMatrices"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Kolchin.Statement](Statement.lean) · [Kolchin.CommonFixedVector](CommonFixedVector.lean) · [Kolchin.NilpotentMatrices](NilpotentMatrices.lean) · [Kolchin.Main](Main.lean)
 
 ## Files here
 
@@ -51,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Statements | 2 | [Kolchin/Statement](Statement.lean) → [UnitRootCharacters/AffineHyperplaneProduct](../../Statements/UnitRootCharacters/AffineHyperplaneProduct.lean) |
 | Assembly | 1 | [Kolchin/Main](Main.lean) → [FunctionalEquation/Part01](../../Assembly/FunctionalEquation/Part01.lean) |
 | GaloisRepresentations | 1 | [Kolchin/Statement](Statement.lean) → [OrdinaryPlaces/Part01](../../GaloisRepresentations/OrdinaryPlaces/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

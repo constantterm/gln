@@ -16,17 +16,48 @@ One exit from this directory is [ActionCommutesWithDifferential](ActionCommutesW
 
 [ConstantClasses/ActionCommutesWithDifferential](ActionCommutesWithDifferential.lean) → [SenMatrixAtOrigin/Main](../../SenMatrixAtOrigin/Main.lean) → … 8 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [ActionCommutesWithDifferential.lean](ActionCommutesWithDifferential.lean#L44) at line 44
+## Statement of `op_neg_atEveryPrime`
 
-~~~lean
-theorem action_commutes_deriv_atEveryPrime (p : ℕ) [Fact p.Prime] (hD : ClosedSurfaceClasses.UnconditionalSenOperator.EquivariantMapCommutesSenOperatorAtEveryPrime p) : Dth_Cut_atEveryPrime p := by
-~~~
+In this directory, [ConstantClasses.PlaneRestrictionAction](PlaneRestrictionAction.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L15) at line 15
+- $( b : s . \mathsf{IsPlaneBase} \thinspace H )$
 
-~~~lean
-def BaseOverPointExistsAtEveryPrime : Prop := MarkedGroupDataExist₂AtEveryPrime p → EmbeddingStatement p → LeafBaseOverGaussFieldAtEveryPrime p → ∀ (X : CtxAtEveryPrime p) (M : ModAtEveryPrime X) (z : P…
-~~~
+- $( a : M . B )$
+
+The conclusion is
+
+$$
+s . \beta \thinspace ( - a ) = - s . \beta \thinspace a \land s . \gamma \thinspace ( - a ) = - s . \gamma \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem op_neg_atEveryPrime
+    (b : s.IsPlaneBase H)
+    (a : M.B) :
+    s.β (-a) = -s.β a ∧ s.γ (-a) = -s.γ a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.CompleteCurves<br/>LocalTheorem.FreeCover.ConstantClasses.PlaneRestrictionAction"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurves<br/>LocalTheorem.FreeCover.ConstantClasses.PlaneRestrictionAction"]
+    m3["OneCuspData"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ConstantClasses.Statement](Statement.lean) · [ConstantClasses.PlaneRestrictionAction](PlaneRestrictionAction.lean) · [ConstantClasses.PlaneRestrictionAction](../../../../../AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/FreeCover/ConstantClasses/PlaneRestrictionAction.lean) · [ConstantClasses.OneCuspData](../../ConstantClasses/OneCuspData.lean)
 
 ## Files here
 
@@ -81,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ConstantClasses | 8 | [ConstantClasses/BaseExistence](BaseExistence.lean) → [ConstantClasses/OneCuspData](../../ConstantClasses/OneCuspData.lean) |
 | SenMatrixAtOrigin | 2 | [ConstantClasses/ActionCommutesWithDifferential](ActionCommutesWithDifferential.lean) → [SenMatrixAtOrigin/Main](../../SenMatrixAtOrigin/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [ArthurParameters
 
 [Lefschetz/Main](Main.lean) → [ShtukaModuli/Lamination](../Lamination.lean) → … 3 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L39) at line 39
+## Statement of `le_iff`
 
-~~~lean
-theorem Flag.lefschetz [IsAlgClosed k] (p : ℕ) [Fact p.Prime] [CharP k p] [Formal.IsLocallyFinite k p] [X.Projective] [X.Integral] [IsDomain X.A]
-~~~
+In this directory, [Lefschetz.Veronese](Veronese.lean#L69) gives the following theorem. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L7) at line 7
+The conclusion is
 
-~~~lean
-structure Flag where
-~~~
+$$
+f . \mathsf{pt} \thinspace x \le f . \mathsf{pt} \thinspace y \leftrightarrow x \le y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_iff :
+    f.pt x ≤ f.pt y ↔ x ≤ y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GeneralPosition"]
+    m1["Veronese"]
+    m2["LargeDegrees"]
+    m3["ClosedMaps"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Dimension.GeneralPosition](../../../Ramanujan/Variety/Dimension/GeneralPosition.lean) · [Lefschetz.Veronese](Veronese.lean) · [Points.LargeDegrees](../../../Ramanujan/Variety/Points/LargeDegrees.lean) · [Dimension.ClosedMaps](../../../Ramanujan/Variety/Dimension/ClosedMaps.lean) · [Lefschetz.Main](Main.lean)
 
 ## Files here
 
@@ -57,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | HasseInvariants | 1 | [Lefschetz/Defs](Defs.lean) → [HasseInvariants/Flag](../HasseInvariants/Flag.lean) |
 | Lamination.lean | 1 | [Lefschetz/Main](Main.lean) → [ShtukaModuli/Lamination](../Lamination.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

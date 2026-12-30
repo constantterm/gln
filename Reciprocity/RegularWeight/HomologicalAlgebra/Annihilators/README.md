@@ -16,17 +16,55 @@ One exit from this directory is [TorsionCoefficients](TorsionCoefficients.lean),
 
 [Annihilators/TorsionCoefficients](TorsionCoefficients.lean) → [IntegralDuality/LevelChangeMap](../IntegralDuality/LevelChangeMap.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TorsionCoefficients.lean](TorsionCoefficients.lean#L1378) at line 1378
+## Statement of `lift`
 
-~~~lean
-theorem vanH : TorsionCoefficientVanishing₂ := by
-~~~
+In this directory, [Annihilators.QuotientOfProduct](QuotientOfProduct.lean#L63) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LevelAnnihilation.lean](LevelAnnihilation.lean#L486) at line 486
+- $\lbrace j : \mathbb{N} \rbrace$
 
-~~~lean
-theorem dsLink : ChangeOfWeight.T.ShapiroGhostComparison := IntegralDuality.linkOf IntegralDuality.LevelAnnihilation.levKill
-~~~
+- $( y : C_{2} . X \thinspace j )$
+
+- $( \mathsf{hy} : g . f \thinspace j \thinspace y \in C_{3} . B \thinspace j )$
+
+The conclusion is
+
+$$
+\exists u , \exists w \in C_{2} . B \thinspace j , y = f . f \thinspace j \thinspace u + w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lift
+    {j : ℕ}
+    (y : C₂.X j)
+    (hy : g.f j y ∈ C₃.B j) :
+    ∃ u, ∃ w ∈ C₂.B j, y = f.f j u + w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["QuotientOfProduct"]
+    m2["FiniteSlopeFunctor"]
+    m3["LevelAnnihilation"]
+    m4["GhostMapProducts"]
+    m5["AnnihilatedModules"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Towers.Defs](../Towers/Defs.lean) · [Annihilators.QuotientOfProduct](QuotientOfProduct.lean) · [Patching.FiniteSlopeFunctor](../../Families/Patching/FiniteSlopeFunctor.lean) · [Annihilators.LevelAnnihilation](LevelAnnihilation.lean) · [Annihilators.GhostMapProducts](GhostMapProducts.lean) · [UnitaryLevels.AnnihilatedModules](../../AutomorphicForms/UnitaryLevels/AnnihilatedModules.lean)
 
 ## Files here
 
@@ -63,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | IntegralDuality | 4 | [Annihilators/TorsionCoefficients](TorsionCoefficients.lean) → [IntegralDuality/LevelChangeMap](../IntegralDuality/LevelChangeMap.lean) |
 | Assembly | 3 | [Annihilators/LevelAnnihilation](LevelAnnihilation.lean) → [Reciprocity/ParahoricLifting](../../Assembly/Reciprocity/ParahoricLifting.lean) |
 | EquivariantCochains | 2 | [Annihilators/TorsionCoefficients](TorsionCoefficients.lean) → [EquivariantCochains/BijectivityViaCocycles](../EquivariantCochains/BijectivityViaCocycles.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

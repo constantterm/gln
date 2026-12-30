@@ -16,17 +16,47 @@ One exit from this directory is [AbstractCosetCount](AbstractCosetCount.lean), i
 
 [DoubleCosets/AbstractCosetCount](AbstractCosetCount.lean) → [IwahoriLevel/IntegralPoints](../../ModuliSpaces/IwahoriLevel/IntegralPoints.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AbstractCosetCount.lean](AbstractCosetCount.lean#L820) at line 820
+## Statement of `hW`
 
-~~~lean
-theorem frobA_of_cjK (cjK : CjK E₀ K ψ) : IwahoriLevelFrobenius Z KI v c := by
-~~~
+In this directory, [DoubleCosets.KernelConvolution](KernelConvolution.lean#L1001) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PatchingHypotheses.lean](PatchingHypotheses.lean#L88) at line 88
+- $( j : \mathbb{N} )$
 
-~~~lean
-theorem doubleCoset_hypotheses_hold : T.DoubleCosetHypotheses := LocalMatrixDictionary.dcOf_holds
-~~~
+The conclusion is
+
+$$
+\forall i \in \mathsf{wd} \thinspace m \thinspace j , i + 1 \lt m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hW
+    (j : ℕ) :
+    ∀ i ∈ wd m j, i + 1 < m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RelationsAndIntertwiners"]
+    m1["KernelConvolution"]
+    m2["BlockIdempotentChain"]
+    m3["RelationsFrom<br/>Invertibility"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[IwahoriHecke.RelationsAndIntertwiners](../IwahoriHecke/RelationsAndIntertwiners.lean) · [DoubleCosets.KernelConvolution](KernelConvolution.lean) · [ParahoricLevel.BlockIdempotentChain](../ParahoricLevel/BlockIdempotentChain.lean) · [IwahoriHecke.RelationsFromInvertibility](../IwahoriHecke/RelationsFromInvertibility.lean) · [IwahoriCongruence.Main](../../GaloisRepresentations/IwahoriCongruence/Main.lean)
 
 ## Files here
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 3 | [DoubleCosets/KernelConvolution](KernelConvolution.lean) → [IwahoriCongruence/Main](../../GaloisRepresentations/IwahoriCongruence/Main.lean) |
 | TaylorWilesLevel | 2 | [DoubleCosets/ProductSystems](ProductSystems.lean) → [TaylorWilesLevel/TorusGenerators](../TaylorWilesLevel/TorusGenerators.lean) |
 | AutomorphicForms | 1 | [DoubleCosets/PatchingHypotheses](PatchingHypotheses.lean) → [IwahoriCompatibility/ProductGroupAlgebras](../../AutomorphicForms/IwahoriCompatibility/ProductGroupAlgebras.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

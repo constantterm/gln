@@ -16,17 +16,54 @@ One exit from this directory is [Groups](Groups.lean), imported by [MainTheorem/
 
 [Tower/Groups](Groups.lean) → [MainTheorem/Pieces](../../../MainTheorem/Pieces.lean) → … 5 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Groups.lean](Groups.lean#L32) at line 32
+## Statement of `_root_.FormsAsCovers.Summit.Prime.Weight.level_above`
 
-~~~lean
-theorem _root_.FormsAsCovers.Summit.LieCover.Exhausts.eventually_group {U : Set p.symmetries} (o : IsOpen U) (sub : ↑((H.action p.zone).fixing (square F k σ)) ⊆ U) :
-~~~
+In this directory, [Tower.ScaleLowerBound](ScaleLowerBound.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BaseIsCover.lean](BaseIsCover.lean#L16) at line 16
+- $\lbrace \Psi \rbrace$
 
-~~~lean
-theorem Total.emb_sqMap_refl {F : CoverField L} (x : InvertibleMatrixClass F.Sq) : InvertibleMatrixClass.emb (sqMap (le_refl F.field)) x = x := by
-~~~
+- $( \mathsf{level} : p . \psi = \Psi \thinspace \circ C . q )$
+
+- $\lbrace D : \mathsf{LieCover} \thinspace X . \Lambda \rbrace$
+
+- $( l : C \le D )$
+
+The conclusion is
+
+$$
+\exists \Psi , p . \psi = \Psi \thinspace \circ D . q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem _root_.FormsAsCovers.Summit.Prime.Weight.level_above
+    {Ψ}
+    (level : p.ψ = Ψ ∘ C.q)
+    {D : LieCover X.Λ}
+    (l : C ≤ D) :
+    ∃ Ψ, p.ψ = Ψ ∘ D.q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Towers"]
+    m1["ScaleLowerBound"]
+    m2["Depth"]
+    m3["AgreementTheorem"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[FinerBases.Towers](../FinerBases/Towers.lean) · [Tower.ScaleLowerBound](ScaleLowerBound.lean) · [FinerCovers.Depth](../FinerCovers/Depth.lean) · [RoundTests.AgreementTheorem](../RoundTests/AgreementTheorem.lean)
 
 ## Files here
 
@@ -64,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllCovers | 1 | [Tower/Groups](Groups.lean) → [AllCovers/EventualLieCovers](../AllCovers/EventualLieCovers.lean) |
 | Robustness | 1 | [Tower/BaseIsCover](BaseIsCover.lean) → [Assembly/BaseInclusion](../../../Robustness/QuotientComparison/Assembly/BaseInclusion.lean) |
 | RoundTests | 1 | [Tower/ScaleLowerBound](ScaleLowerBound.lean) → [RoundTests/AgreementTheorem](../RoundTests/AgreementTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

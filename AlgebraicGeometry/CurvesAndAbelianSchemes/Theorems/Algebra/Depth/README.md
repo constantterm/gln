@@ -16,17 +16,47 @@ One exit from this directory is [KrullFreeOfMaximalDepth](KrullFreeOfMaximalDept
 
 [Depth/KrullFreeOfMaximalDepth](KrullFreeOfMaximalDepth.lean) → [RegularRings/UniqueFactorization](../RegularRings/UniqueFactorization.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [KrullFreeOfMaximalDepth.lean](KrullFreeOfMaximalDepth.lean#L2668) at line 2668
+## Statement of `Module.exists_isSMulRegular_of_depth_pos`
 
-~~~lean
-theorem Module.free_of_depth_eq_ringKrullDim_of_isRegularLocalRing
-~~~
+In this directory, [Depth.RegularElementQuotient](RegularElementQuotient.lean#L490) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RegularElementQuotient.lean](RegularElementQuotient.lean#L1686) at line 1686
+- $( h : 0 \lt \mathsf{Module} . \mathsf{depth} \thinspace R \thinspace M )$
 
-~~~lean
-theorem Module.depth_quotSMulTop_succ_eq
-~~~
+The conclusion is
+
+$$
+\exists x \in \mathsf{maximalIdeal} \thinspace R , \mathsf{IsSMulRegular} \thinspace M \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma Module.exists_isSMulRegular_of_depth_pos
+    (h : 0 < Module.depth R M) :
+    ∃ x ∈ maximalIdeal R, IsSMulRegular M x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["RegularElementQuotient"]
+    m2["PatchingSystem"]
+    m3["KrullCohenMacaulay<br/>DimensionFormula"]
+    m4["UniqueFactorization"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [Depth.RegularElementQuotient](RegularElementQuotient.lean) · [CommutativeAlgebra.PatchingSystem](../../../Definitions/CommutativeAlgebra/PatchingSystem.lean) · [Depth.KrullCohenMacaulayDimensionFormula](KrullCohenMacaulayDimensionFormula.lean) · [RegularRings.UniqueFactorization](../RegularRings/UniqueFactorization.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinConjecture | 2 | [Depth/KrullAssociatedPrimeBound](KrullAssociatedPrimeBound.lean) → [FixedPointDerivations/Syzygies](../../../../../ArtinConjecture/GaloisFields/Algebra/FixedPointDerivations/Syzygies.lean) |
 | RegularRings | 2 | [Depth/KrullFreeOfMaximalDepth](KrullFreeOfMaximalDepth.lean) → [RegularRings/UniqueFactorization](../RegularRings/UniqueFactorization.lean) |
 | Flatness | 1 | [Depth/SystemOfParametersRegular](SystemOfParametersRegular.lean) → [Flatness/KrullMiracleFlatness](../Flatness/KrullMiracleFlatness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

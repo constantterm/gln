@@ -16,17 +16,47 @@ One exit from this directory is [ExponentialIndependence](ExponentialIndependenc
 
 [ClosedDisc/ExponentialIndependence](ExponentialIndependence.lean) → [LineCoordinates/ProductCoordinates](../LineCoordinates/ProductCoordinates.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ExponentialIndependence.lean](ExponentialIndependence.lean#L105) at line 105
+## Statement of `exists_inV`
 
-~~~lean
-theorem functionsDirectSumDecomposition_holds₃ (p : ℕ) [Fact p.Prime] : IndependenceStatement p := by
-~~~
+In this directory, [ClosedDisc.Main](Main.lean#L93) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L110) at line 110
+- $( F : \mathsf{PS} \thinspace 0 \thinspace \mathsf{CC} )$
 
-~~~lean
-theorem oneVariableClosedDisc_holds (p : ℕ) [Fact p.Prime] : OneVariableClosedDisc p := by
-~~~
+The conclusion is
+
+$$
+\exists f : \mathsf{PowerSeries} \thinspace \mathsf{CC} , \mathsf{inV} \thinspace 0 \thinspace f = F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_inV
+    (F : PS 0 CC) :
+    ∃ f : PowerSeries CC, inV 0 f = F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IndexPrimeChain"]
+    m1["Main"]
+    m2["ArithmeticFormsBasic"]
+    m3["ProductCoordinates"]
+    m4["PrincipalIdealRing"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[ClosedDisc.IndexPrimeChain](IndexPrimeChain.lean) · [ClosedDisc.Main](Main.lean) · [GaloisRestriction.ArithmeticFormsBasic](../../GaussFieldsAbelConverse/GaloisRestriction/ArithmeticFormsBasic.lean) · [LineCoordinates.ProductCoordinates](../LineCoordinates/ProductCoordinates.lean) · [LineFunctions.PrincipalIdealRing](../LineFunctions/PrincipalIdealRing.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LineCoordinates | 2 | [ClosedDisc/ExponentialIndependence](ExponentialIndependence.lean) → [LineCoordinates/ProductCoordinates](../LineCoordinates/ProductCoordinates.lean) |
 | ClosedGroupsModuloCusps | 1 | [ClosedDisc/ExponentialIndependence](ExponentialIndependence.lean) → [SkewSaturation/NormalForms](../../ClosedGroupsModuloCusps/SkewSaturation/NormalForms.lean) |
 | LineFunctions | 1 | [ClosedDisc/Main](Main.lean) → [LineFunctions/PrincipalIdealRing](../LineFunctions/PrincipalIdealRing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

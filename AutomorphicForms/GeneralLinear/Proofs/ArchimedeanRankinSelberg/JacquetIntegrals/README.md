@@ -16,17 +16,45 @@ One exit from this directory is [Convergence](Convergence.lean), imported by [Ge
 
 [JacquetIntegrals/Convergence](Convergence.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Convergence.lean](Convergence.lean#L28) at line 28
+## Statement of `reindex_inl_lt_inl_iff`
 
-~~~lean
-theorem main : JacquetFunctionals.St_k2 → ArchimedeanWhittakerIntegrals.ModulusCharacterKernelRules → ArchimedeanRankinSelberg.St_sph → UnipotentRadicalCoordinates → JacquetIntegralConvergenceBound → Un…
-~~~
+In this directory, [JacquetIntegrals.UnipotentReindexing](UnipotentReindexing.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Functional.lean](Functional.lean#L49) at line 49
+- $\lbrace a \thinspace b : \mathsf{Fin} \thinspace n_{2} \rbrace$
 
-~~~lean
-theorem main : JacquetFunctionals.St_ext → JacquetFunctionals.InducedSpaceStability → JacquetFunctionals.St_k2 → ArchimedeanWhittaker.St_lam → ArchimedeanWhittakerIntegrals.UnipotentCoordinatesHaarInvar…
-~~~
+The conclusion is
+
+$$
+\varepsilon \thinspace n_{1} \thinspace n_{2} \thinspace ( \mathsf{Sum} . \mathsf{inl} \thinspace a ) \lt \varepsilon \thinspace n_{1} \thinspace n_{2} \thinspace ( \mathsf{Sum} . \mathsf{inl} \thinspace b ) \leftrightarrow a \lt b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem reindex_inl_lt_inl_iff
+    {a b : Fin n₂} :
+    ε n₁ n₂ (Sum.inl a) < ε n₁ n₂ (Sum.inl b) ↔ a < b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MeasurePreservingShear"]
+    m1["UnipotentReindexing"]
+    m2["UnipotentBlock<br/>Decomposition"]
+    m3["UnipotentFactorization"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[JacquetIntegrals.MeasurePreservingShear](MeasurePreservingShear.lean) · [JacquetIntegrals.UnipotentReindexing](UnipotentReindexing.lean) · [JacquetIntegrals.UnipotentBlockDecomposition](UnipotentBlockDecomposition.lean) · [JacquetIntegrals.UnipotentFactorization](UnipotentFactorization.lean)
 
 ## Files here
 
@@ -66,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 4 | [JacquetIntegrals/Convergence](Convergence.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | InductionInStages | 2 | [JacquetIntegrals/UnipotentBlockDecomposition](UnipotentBlockDecomposition.lean) → [InductionInStages/Determinants](../InductionInStages/Determinants.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,64 @@ One exit from this directory is [Lemmas](Lemmas.lean), imported by [Part11/MainR
 
 [Assembly/Lemmas](Lemmas.lean) → [MainResults/Part03](../../LemmasTwo/Part26/Part11/MainResults/Part03.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Lemmas.lean](Lemmas.lean#L14) at line 14
+## Statement of `count_eq_of_psm_eq`
 
-~~~lean
-theorem weightsOnCurve_of (lc : LC) (k0 : K0) (w2 : W2) (tf : ProductFormulaTraceTheory.LFunctionRationality) (tm : ProductFormulaTraceTheory.TM) (e1 : ProductFormulaTraceTheory.E1) : B.WeightsOnCurveEx…
-~~~
+In this directory, [Assembly.Lemmas](Lemmas.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L8) at line 8
+- $\lbrace l : \mathbb{N} \rbrace$
 
-~~~lean
-theorem markedExtension_head : WK ∧ MarkedExtensions₂.DenseActionsArePure := ⟨B.wk_of weightsOnCurve_holds, B.B0_and_BC_of_KW.2 weightsOnCurve_holds⟩
-~~~
+- $[ \mathsf{Fact} \thinspace l . \mathsf{Prime} ]$
+
+- $\lbrace X \thinspace Y : \mathsf{Multiset} \thinspace ( \mathsf{PadicAlgCl} \thinspace l ) \rbrace$
+
+- $( h : \forall n , 1 \le n \to \mathsf{psm} \thinspace X \thinspace n = \mathsf{psm} \thinspace Y \thinspace n )$
+
+- $\lbrace a \rbrace$
+
+- $( z : a \ne 0 )$
+
+The conclusion is
+
+$$
+X . \mathsf{count} \thinspace a = Y . \mathsf{count} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem count_eq_of_psm_eq
+    {l : ℕ}
+    [Fact l.Prime]
+    {X Y : Multiset (PadicAlgCl l)}
+    (h : ∀ n, 1 ≤ n → psm X n = psm Y n)
+    {a}
+    (z : a ≠ 0) :
+    X.count a = Y.count a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConstantFieldCardinality"]
+    m1["Lemmas"]
+    m2["Part06"]
+    m3["Part02"]
+    m4["Main"]
+    m5["Part03"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FrobeniusLifts.ConstantFieldCardinality](../FrobeniusLifts/ConstantFieldCardinality.lean) · [Assembly.Lemmas](Lemmas.lean) · [Weights.Part06](../../../Foundations/GaloisRepresentations/Weights/Part06.lean) · [FieldTheory.Part02](../FieldTheory/Part02.lean) · [Assembly.Main](Main.lean) · [MainResults.Part03](../../LemmasTwo/Part26/Part11/MainResults/Part03.lean)
 
 ## Files here
 
@@ -56,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LemmasTwo | 2 | [Assembly/Lemmas](Lemmas.lean) → [MainResults/Part03](../../LemmasTwo/Part26/Part11/MainResults/Part03.lean) |
 | IrreducibleLayers | 1 | [Assembly/Main](Main.lean) → [IrreducibleLayer/Conclusion](../../IrreducibleLayers/IrreducibleLayer/Conclusion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

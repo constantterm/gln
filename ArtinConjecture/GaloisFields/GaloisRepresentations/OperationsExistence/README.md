@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Main/Layers/Asse
 
 [OperationsExistence/Main](Main.lean) → [Layers/Assembly](../../../SolubleLayers/Main/Layers/Assembly.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `iso_iff`
 
-~~~lean
-theorem ArtinGalois.EN.nOpsEx_holds : ArtinGalois.EN.NOpsEx := by
-~~~
+In this directory, [OperationsExistence.LocalRestrictionInduction](LocalRestrictionInduction.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Uniqueness.lean](Uniqueness.lean#L165) at line 165
+- $( V \thinspace U : \mathsf{WD} \thinspace x \thinspace n )$
 
-~~~lean
-theorem uni_res {φ : Fam F} {φ' ψ' : Fam K} (h : Res φ φ') : Res φ ψ' ↔ IsLocallyIsomorphicFamily φ' ψ' := by
-~~~
+The conclusion is
+
+$$
+V . \mathsf{Iso} \thinspace U \leftrightarrow \mathsf{par} \thinspace V = \mathsf{par} \thinspace U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem iso_iff
+    (V U : WD x n) :
+    V.Iso U ↔ par V = par U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteExtensions"]
+    m1["LocalRestriction<br/>Induction"]
+    m2["InductionAndRestriction"]
+    m3["TensorDualSum"]
+    m4["ExtendCharacter"]
+    m5["InertiaSurjection"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalLanglands.FiniteExtensions](../../../../Reciprocity/RegularWeight/PadicGroups/LocalLanglands/FiniteExtensions.lean) · [OperationsExistence.LocalRestrictionInduction](LocalRestrictionInduction.lean) · [LocalLanglands.InductionAndRestriction](../../../../Reciprocity/RegularWeight/PadicGroups/LocalLanglands/InductionAndRestriction.lean) · [OperationsExistence.TensorDualSum](TensorDualSum.lean) · [DeepRamification.ExtendCharacter](../../../SolubleLayers/AutomorphicForms/RankinSelberg/DeepRamification/ExtendCharacter.lean) · [RamifiedDescent.InertiaSurjection](../../Families/RamifiedDescent/InertiaSurjection.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 8 | [OperationsExistence/Main](Main.lean) → [Layers/Assembly](../../../SolubleLayers/Main/Layers/Assembly.lean) |
 | AutomorphicForms | 6 | [OperationsExistence/Main](Main.lean) → [NearEquivalence/Hypotheses](../../AutomorphicForms/NearEquivalence/Hypotheses.lean) |
 | LocalFields | 3 | [OperationsExistence/Uniqueness](Uniqueness.lean) → [WeilGroupCharacters/InductionTwist](../../LocalFields/WeilGroupCharacters/InductionTwist.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [FinitePlaces](FinitePlaces.lean), imported by [
 
 [IdeleIntegral/FinitePlaces](FinitePlaces.lean) → [InducedSystems/Main](../../../InducedSystems/Main.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FinitePlaces.lean](FinitePlaces.lean#L69) at line 69
+## Statement of `main`
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → NumberFieldPlaces.St_q2 → FinitePlacesEulerSumConverges := by
-~~~
+In this directory, [IdeleIntegral.Summability](Summability.lean#L54) gives the following theorem. Section variables and instances remain in scope.
 
-From [InfinitePlaces.lean](InfinitePlaces.lean#L10) at line 10
+Here $\mathbf{N1}$ denotes `DyadicProductSummable`.
 
-~~~lean
-theorem main : St_bas → AllIdeleLogNormProperties → St_cpt → DyadicProductSummable → ArchimedeanDecayIntegralFinite := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem main :
+    DyadicProductSummable
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Convergence"]
+    m1["Summability"]
+    m2["Main"]
+    m3["Translates"]
+    m4["Part05"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[AdelicAnalysis.Convergence](../../../AdelicAnalysis/Convergence.lean) · [IdeleIntegral.Summability](Summability.lean) · [InducedSystems.Main](../../../InducedSystems/Main.lean) · [IdeleIntegral.Translates](Translates.lean) · [SolubleTowerLemmas.Part05](../../SolubleTowerLemmas/Part05.lean)
 
 ## Files here
 
@@ -59,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | InducedSystems | 5 | [IdeleIntegral/FinitePlaces](FinitePlaces.lean) → [InducedSystems/Main](../../../InducedSystems/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

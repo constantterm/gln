@@ -16,17 +16,49 @@ One exit from this directory is [SplitPlaces](SplitPlaces.lean), imported by [Li
 
 [UnramifiedTestFunctions/SplitPlaces](SplitPlaces.lean) → [Assembly/Part01](../../../LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SplitPlaces.lean](SplitPlaces.lean#L11) at line 11
+## Statement of `mem_maximalCompact_iff_bound`
 
-~~~lean
-theorem split_testFunctions_holds : ArtinGalois.AutomorphicHeckeAnalysis.Sx.LocalOutsideSplitNormalisedClaim :=
-~~~
+In this directory, [UnramifiedTestFunctions.WhittakerTransformUnit](WhittakerTransformUnit.lean#L73) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnramifiedFamilies.lean](UnramifiedFamilies.lean#L63) at line 63
+- $\lbrace g : x . G \thinspace n \rbrace$
 
-~~~lean
-theorem UnrFamSt_holds : ArtinGalois.AutomorphicHeckeAnalysis.UnramifiedFamilySymmMeasurable.UnrFamSt := by
-~~~
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+g \in \mathbf{N1} . \mathsf{KO} \thinspace x . v \thinspace n \leftrightarrow \mathsf{Bd} \thinspace 0 \thinspace g \land \mathsf{Bd} \thinspace 0 \thinspace g^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_maximalCompact_iff_bound
+    {g : x.G n} :
+    g ∈ RamanujanSelberg.KO x.v n ↔ Bd 0 g ∧ Bd 0 g⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ShearInvariance"]
+    m1["WhittakerTransformUnit"]
+    m2["UnitriangularIntegral"]
+    m3["SmoothingCommutesKey"]
+    m4["WhittakerMean"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[UnramifiedTestFunctions.ShearInvariance](../../../../GaloisFields/PadicGroups/UnramifiedTestFunctions/ShearInvariance.lean) · [UnramifiedTestFunctions.WhittakerTransformUnit](WhittakerTransformUnit.lean) · [UnramifiedTestFunctions.UnitriangularIntegral](../../../../GaloisFields/PadicGroups/UnramifiedTestFunctions/UnitriangularIntegral.lean) · [FunctionalCalculus.SmoothingCommutesKey](../../../../GaloisFields/HeckeAlgebras/FunctionalCalculus/SmoothingCommutesKey.lean) · [UnramifiedTestFunctions.WhittakerMean](WhittakerMean.lean)
 
 ## Files here
 
@@ -56,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LinearMethod | 1 | [UnramifiedTestFunctions/SplitPlaces](SplitPlaces.lean) → [Assembly/Part01](../../../LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

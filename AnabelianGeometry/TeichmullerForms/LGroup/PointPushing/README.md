@@ -16,17 +16,50 @@ One exit from this directory is [Injectivity](Injectivity.lean), imported by [Te
 
 [PointPushing/Injectivity](Injectivity.lean) → [LGroup/Birman](../Birman.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Injectivity.lean](Injectivity.lean#L72) at line 72
+## Statement of `exists_block`
 
-~~~lean
-theorem exists_eq_zpow {γ} (hγ : γ ∈ lastInertia g n) (h : ∀ w, ∃ w', η w' = γ * η w * γ⁻¹) :
-~~~
+In this directory, [PointPushing.Handle](Handle.lean#L70) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Loops.lean](Loops.lean#L199) at line 199
+- $( \mathsf{hyp} : 2 \lt 2 \cdot g + n )$
 
-~~~lean
-theorem mem_crossings {f} : f ∈ crossings g n ↔ ∃ γ w, f = MulAut.conj γ * pushHom w := by
-~~~
+- $( x : \mathsf{Letter} \thinspace g \thinspace n )$
+
+The conclusion is
+
+$$
+\exists z : \mathsf{Letter} \thinspace g \thinspace n , \mathsf{block} \thinspace z \ne \mathsf{block} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_block
+    (hyp : 2 < 2 * g + n)
+    (x : Letter g n) :
+    ∃ z : Letter g n, block z ≠ block x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FreeBasis"]
+    m1["Handle"]
+    m2["Profinite"]
+    m3["Centraliser"]
+    m4["Heisenberg"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[PointPushing.FreeBasis](FreeBasis.lean) · [PointPushing.Handle](Handle.lean) · [LGroup.Profinite](../Profinite.lean) · [PointPushing.Centraliser](Centraliser.lean) · [LGroup.Heisenberg](../Heisenberg.lean)
 
 ## Files here
 
@@ -60,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Zieschang | 2 | [PointPushing/Loops](Loops.lean) → [Zieschang/Main](../Zieschang/Main.lean) |
 | Birman.lean | 1 | [PointPushing/Injectivity](Injectivity.lean) → [LGroup/Birman](../Birman.lean) |
 | Heisenberg.lean | 1 | [PointPushing/Handle](Handle.lean) → [LGroup/Heisenberg](../Heisenberg.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [DerivativeExists](DerivativeExists.lean), impor
 
 [MagnusExpansion/DerivativeExists](DerivativeExists.lean) → [MagnusBasis/Main](../../HomologyCharacter/MagnusBasis/Main.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [DerivativeExists.lean](DerivativeExists.lean#L12) at line 12
+## Statement of `jetOfDerivIsDeriv_holds_atEveryPrime`
 
-~~~lean
-theorem continuousRep_has_derivative_atEveryPrime : continuousRepHasDerivativeAtEveryPrime p := by
-~~~
+In this directory, [MagnusExpansion.JetDerivative](JetDerivative.lean#L52) gives the following theorem. Section variables and instances remain in scope.
 
-From [LengthOneEigenvalues.lean](LengthOneEigenvalues.lean#L40) at line 40
+Here $\mathbf{N1}$ denotes `jetOfDerivIsDerivAtEveryPrime`.
 
-~~~lean
-theorem senDeriv_cyclotomic_eigen_sum_key_atEveryPrime (hp2 : 2 ≤ p) {I : Type} [Fintype I] (H0 HW : Subgroup (padicInertiaSubgroup p))
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem jetOfDerivIsDeriv_holds_atEveryPrime :
+    jetOfDerivIsDerivAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["JetStatement"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>DepthTwo.MagnusExpansion.JetDerivative"]
+    m2["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.DepthTwo.MagnusExpansion.JetDerivative"]
+    m3["JetDetermination"]
+    m4["Main"]
+    m5["MagnusDerivative"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[MagnusExpansion.JetStatement](JetStatement.lean) · [MagnusExpansion.JetDerivative](JetDerivative.lean) · [MagnusExpansion.JetDerivative](../../../../AbsoluteGrothendieckConjecture/DepthTwo/MagnusExpansion/JetDerivative.lean) · [CuspRelations.JetDetermination](../CuspRelations/JetDetermination.lean) · [LengthTwoWordProjection.Main](../../MarkedGroupsManyCusps/LengthTwoWordProjection/Main.lean) · [RankBound.MagnusDerivative](../../InnerNilpotentPart/RankBound/MagnusDerivative.lean)
 
 ## Files here
 
@@ -69,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllJets | 5 | [MagnusExpansion/DerivativeExists](DerivativeExists.lean) → [JetCoordinates/Main](../../AllJets/JetCoordinates/Main.lean) |
 | CuspSections | 2 | [MagnusExpansion/DerivativeExists](DerivativeExists.lean) → [Derivation/Existence](../../CuspSections/Derivation/Existence.lean) |
 | InnerNilpotentPart | 2 | [MagnusExpansion/DerivativeExists](DerivativeExists.lean) → [RankBound/MagnusDerivative](../../InnerNilpotentPart/RankBound/MagnusDerivative.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

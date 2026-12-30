@@ -16,17 +16,50 @@ One exit from this directory is [DoubleCosetMass/Part03](DoubleCosetMass/Part03.
 
 [DoubleCosetMass/Part03](DoubleCosetMass/Part03.lean) → [CuspFormsGLn/Part04](../Assembly/CuspFormsGLn/Part04.lean) → … 10 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [DoubleCosetMass/Part03.lean](DoubleCosetMass/Part03.lean#L106) at line 106
+## Statement of `lcsClass_surj`
 
-~~~lean
-theorem level_change_holds : DoubleCosetMass.MassLevelChange := by
-~~~
+In this subtree, [GradedLieRing.LowerCentralQuotients](GradedLieRing/LowerCentralQuotients.lean#L67) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DoubleCosetMass/Part04.lean](DoubleCosetMass/Part04.lean#L56) at line 56
+- $( k : \mathbb{N} )$
 
-~~~lean
-theorem orbit_decomposition_holds : DoubleCosetMass.MassOrbitDecomposition := by
-~~~
+- $( m : \mathsf{lcsQuotientAdd} \thinspace E \thinspace k )$
+
+The conclusion is
+
+$$
+\exists g \in \mathsf{lcsTerm} \thinspace E \thinspace k , \mathsf{lcsClass} \thinspace E \thinspace k \thinspace g = m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lcsClass_surj
+    (k : ℕ)
+    (m : lcsQuotientAdd E k) :
+    ∃ g ∈ lcsTerm E k, lcsClass E k g = m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Commutators"]
+    m1["LowerCentralQuotients"]
+    m2["BracketJacobi"]
+    m3["LieRing"]
+    m4["GradedAction"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[LowerCentralSeries.Commutators](LowerCentralSeries/Commutators.lean) · [GradedLieRing.LowerCentralQuotients](GradedLieRing/LowerCentralQuotients.lean) · [GradedLieRing.BracketJacobi](GradedLieRing/BracketJacobi.lean) · [GradedLieRing.LieRing](GradedLieRing/LieRing.lean) · [LowerCentralSeries.GradedAction](../ProfiniteGroups/LowerCentralSeries/GradedAction.lean)
 
 ## Subdirectories
 
@@ -80,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProfiniteGroups | 8 | [LowerCentralSeries/Commutators](LowerCentralSeries/Commutators.lean) → [LowerCentralSeries/GradedAction](../ProfiniteGroups/LowerCentralSeries/GradedAction.lean) |
 | Algebra | 4 | [SL2Generation/DeterminantOne](SL2Generation/DeterminantOne.lean) → [WordCompression/InverseGenerates](../Algebra/WordCompression/InverseGenerates.lean) |
 | Curves | 4 | [FreeTorsionModule/Main](FreeTorsionModule/Main.lean) → [CommutatorPairing/Duality](../Curves/CommutatorPairing/Duality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

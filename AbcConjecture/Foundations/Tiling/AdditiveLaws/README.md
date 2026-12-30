@@ -16,17 +16,48 @@ One exit from this directory is [AdditiveFunctions](AdditiveFunctions.lean), imp
 
 [AdditiveLaws/AdditiveFunctions](AdditiveFunctions.lean) → [Tiling/GrothendieckGroup](../GrothendieckGroup.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AdditiveFunctions.lean](AdditiveFunctions.lean#L95) at line 95
+## Statement of `exists_minimal`
 
-~~~lean
-theorem exists_additive_monoid (hw : ∀ ℓ, 0 < w ℓ) (q : L → M → ℝ) (hsub : ∀ ℓ a b, q ℓ (a + b) ≤ q ℓ a + q ℓ b)
-~~~
+In this directory, [AdditiveLaws.MazurOrlicz](MazurOrlicz.lean#L81) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Laws.lean](Laws.lean#L123) at line 123
+- $\lbrace p : A \to \mathbb{R} \rbrace$
 
-~~~lean
-theorem shared_ofCls (hq : Shared I E q J ℓ) (hsub : LawSub I E q) : Shared I E (ofCls Δ) J ℓ where
-~~~
+- $( \mathsf{hp} : \mathbf{N1} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `IsSubadditiveFun`.
+
+The conclusion is
+
+$$
+\exists f , f \le p \land \mathsf{Minimal} \thinspace \mathbf{N1} \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_minimal
+    {p : A → ℝ}
+    (hp : IsSubadditiveFun p) :
+    ∃ f, f ≤ p ∧ Minimal IsSubadditiveFun f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MazurOrlicz"]
+    m1["GrothendieckGroup"]
+    m2["AdditiveFunctions"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[AdditiveLaws.MazurOrlicz](MazurOrlicz.lean) · [AdditiveLaws.GrothendieckGroup](GrothendieckGroup.lean) · [AdditiveLaws.AdditiveFunctions](AdditiveFunctions.lean)
 
 ## Files here
 
@@ -58,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GrothendieckGroup.lean | 3 | [AdditiveLaws/AdditiveFunctions](AdditiveFunctions.lean) → [Tiling/GrothendieckGroup](../GrothendieckGroup.lean) |
 | TowerLimit | 1 | [AdditiveLaws/SystemMonoid](SystemMonoid.lean) → [TowerLimit/UltrafilterLimit](../TowerLimit/UltrafilterLimit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

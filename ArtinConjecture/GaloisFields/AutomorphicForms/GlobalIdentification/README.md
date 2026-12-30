@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [GlobalIdentification/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L3) at line 3
+## Statement of `dK_eq_finrank₂`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.LocalStrongMultiplicityOne.globId_holds : ArtinGalois.AutomorphicHeckeAnalysis.LocalStrongMultiplicityOne.GlobId := ArtinGaloisProofs.GlobalParameterIdentity…
-~~~
+In this directory, [GlobalIdentification.Exponents](Exponents.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DeterminantCharacter.lean](DeterminantCharacter.lean#L68) at line 68
+- $( K : \mathsf{Type} )$
 
-~~~lean
-theorem loc_tw_back {χ : RamanujanSelberg.G F 1 → ℂ} (hχ : RamanujanSelberg.IsCuspForm χ) (t : ℝ)
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $[ \mathsf{NumberField} \thinspace K ]$
+
+Here $\mathbf{N1}$ denotes `AutomorphicRepresentationsGL`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathsf{dK} \thinspace K = \mathsf{Module} . \mathsf{finrank} \thinspace \mathbb{Q} \thinspace K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dK_eq_finrank₂
+    (K : Type)
+    [Field K]
+    [NumberField K] :
+    AutomorphicRepresentationsGL.dK K = Module.finrank ℚ K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalStep"]
+    m1["Exponents"]
+    m2["LocalIsomorphismGlobal"]
+    m3["IsobaricData"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[GlobalIdentification.LocalStep](LocalStep.lean) · [GlobalIdentification.Exponents](Exponents.lean) · [CuspForms.LocalIsomorphismGlobal](../../Statements/CuspForms/LocalIsomorphismGlobal.lean) · [GlobalIdentification.IsobaricData](IsobaricData.lean)
 
 ## Files here
 
@@ -62,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | IsobaricSums | 1 | [GlobalIdentification/DeterminantCharacter](DeterminantCharacter.lean) → [IsobaricSums/TwistedSatakeParameters](../IsobaricSums/TwistedSatakeParameters.lean) |
 | SolubleLayers | 1 | [GlobalIdentification/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

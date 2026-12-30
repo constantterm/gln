@@ -16,17 +16,45 @@ One exit from this directory is [Basic](Basic.lean), imported by [Construction/F
 
 [LinearSystem/Basic](Basic.lean) → [Fourier/PicardGroup](../../Fourier/PicardGroup.lean) → … 7 modules … → [Results/Definitions](../../../../../Results/Definitions.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L65) at line 65
+## Statement of `determined_iff`
 
-~~~lean
-theorem theta_eq_prod (S : Finset (M k)) : theta S = ∏ p ∈ S, theta {p} := by
-~~~
+In this directory, [LinearSystem.Basic](Basic.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L131) at line 131
+- $\lbrace S \rbrace$
 
-~~~lean
-theorem exists_free_system {ι : Type} [Finite ι] {r : ι → M k → k} (h : ∀ i, ∃ u, RegularAt (r i) u) (n : ∃ᶠ p in cofinite, ∃ i, r i p ≠ 0) :
-~~~
+The conclusion is
+
+$$
+\mathsf{Determined} \thinspace U \thinspace S \leftrightarrow \mathsf{vanishing} \thinspace U \thinspace S = \bot
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem determined_iff
+    {S} :
+    Determined U S ↔ vanishing U S = ⊥
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Irreducibility"]
+    m1["Basic"]
+    m2["Local"]
+    m3["PicardGroup"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Algebra.Irreducibility](../../../Elliptic/Algebra/Irreducibility.lean) · [LinearSystem.Basic](Basic.lean) · [LinearSystem.Local](Local.lean) · [Fourier.PicardGroup](../../Fourier/PicardGroup.lean)
 
 ## Files here
 
@@ -58,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Fourier | 2 | [LinearSystem/Basic](Basic.lean) → [Fourier/PicardGroup](../../Fourier/PicardGroup.lean) |
 | Curve | 1 | [LinearSystem/Defs](Defs.lean) → [Curve/Defs](../Curve/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

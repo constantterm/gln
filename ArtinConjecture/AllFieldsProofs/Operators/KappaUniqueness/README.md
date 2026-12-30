@@ -16,17 +16,48 @@ One exit from this directory is [Naturality](Naturality.lean), imported by [Ever
 
 [KappaUniqueness/Naturality](Naturality.lean) → [Operators/MeasureConstantTerm](../../../AllFields/EveryField/Operators/MeasureConstantTerm.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Naturality.lean](Naturality.lean#L93) at line 93
+## Statement of `eps_lt`
 
-~~~lean
-theorem map_main (Q : ArtinSoluble.L.Op.Quad p k 𝔈) (hS : ∀ z : Kˣ, ‖(z : K)‖ = 1 → φ (S.π z) = S'.π z)
-~~~
+In this directory, [KappaUniqueness.CongruenceSubgroups](CongruenceSubgroups.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CyclotomicFactorContinuity.lean](CyclotomicFactorContinuity.lean#L120) at line 120
+- $\lbrace r : \mathbb{R} \rbrace$
 
-~~~lean
-theorem cz_congr_of_near_one (e : ℕ) : ∃ n₀ : ℕ, ∀ n ≥ n₀, ∀ z u : (Z2 p)ˣ, ‖ofUnramifiedQuadraticIntegers F u - 1‖ ≤ eps p n →
-~~~
+- $( \mathsf{hr} : 0 \lt r )$
+
+The conclusion is
+
+$$
+\exists n_{0} : \mathbb{N} , \forall n \ge n_{0} , \mathsf{eps} \thinspace p \thinspace n \lt r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eps_lt
+    {r : ℝ}
+    (hr : 0 < r) :
+    ∃ n₀ : ℕ, ∀ n ≥ n₀, eps p n < r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TestFunctions"]
+    m1["CongruenceSubgroups"]
+    m2["Main"]
+    m3["AllCharacters"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[KappaUniqueness.TestFunctions](TestFunctions.lean) · [KappaUniqueness.CongruenceSubgroups](CongruenceSubgroups.lean) · [KappaUniqueness.Main](Main.lean) · [ConstantTermRatio.AllCharacters](../../../AllFields/EveryField/Operators/ConstantTermRatio/AllCharacters.lean)
 
 ## Files here
 
@@ -60,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 5 | [KappaUniqueness/Naturality](Naturality.lean) → [Operators/MeasureConstantTerm](../../../AllFields/EveryField/Operators/MeasureConstantTerm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

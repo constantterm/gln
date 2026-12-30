@@ -16,17 +16,52 @@ One exit from this directory is [CharacterRing/Generators](CharacterRing/Generat
 
 [CharacterRing/Generators](CharacterRing/Generators.lean) → [StrongArtin/MatchingCuspForm](../AdmissibleClasses/StrongArtin/MatchingCuspForm.lean) → … 7 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [CharacterRing/Generators.lean](CharacterRing/Generators.lean#L57) at line 57
+## Statement of `sph_add`
 
-~~~lean
-theorem exists_good_irreducible_two (hA : SolubleTowers.MtA) (hI0 : SolubleTowers.ArtinInfinityTypeOfMatching) (hArtA : SolubleTowers.N.StrongArtinAdmissible) (hZ : InfinitesimalCharacterZero₂) (h2 : Al…
-~~~
+In this directory, [Icosahedral.IntegralExponentsTempered](IntegralExponentsTempered.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InfinitesimalCharacterZero.lean](InfinitesimalCharacterZero.lean#L29) at line 29
+- $\lbrace X \thinspace Z : \mathsf{Isob} \thinspace K \rbrace$
 
-~~~lean
-theorem admissibleInfinitesimalCharacterZero : AdmissibleInfinitesimalCharacterZero₂ := by
-~~~
+- $\lbrace v : \mathbf{N1} . \mathsf{Pl} \thinspace K \rbrace$
+
+Here $\mathbf{N1}$ denotes `AutomorphicTensorProduct`.
+
+The conclusion is
+
+$$
+\mathsf{SphI} \thinspace ( X + Z ) \thinspace v \leftrightarrow \mathsf{SphI} \thinspace X \thinspace v \land \mathsf{SphI} \thinspace Z \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sph_add
+    {X Z : Isob K}
+    {v : AutomorphicTensorProduct.Pl K} :
+    SphI (X + Z) v ↔ SphI X v ∧ SphI Z v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TotallyComplex<br/>Temperedness"]
+    m1["Integral<br/>ExponentsTempered"]
+    m2["Main"]
+    m3["TowerTensorProducts"]
+    m4["TemperedSmallRank"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Icosahedral.TotallyComplexTemperedness](TotallyComplexTemperedness.lean) · [Icosahedral.IntegralExponentsTempered](IntegralExponentsTempered.lean) · [Ramanujan.Main](../SmallRank/AutomorphicForms/Ramanujan/Main.lean) · [SolubleTransfers.TowerTensorProducts](../SmallRank/AutomorphicForms/SolubleTransfers/TowerTensorProducts.lean) · [IteratedClass.TemperedSmallRank](../AdmissibleClasses/IteratedClass/TemperedSmallRank.lean)
 
 ## Subdirectories
 
@@ -76,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AdmissibleClasses | 6 | [CharacterRing/Generators](CharacterRing/Generators.lean) → [StrongArtin/MatchingCuspForm](../AdmissibleClasses/StrongArtin/MatchingCuspForm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

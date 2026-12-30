@@ -16,17 +16,48 @@ One exit from this directory is [Conjugacy](Conjugacy.lean), imported by [Unrami
 
 [GenericMaps/Conjugacy](Conjugacy.lean) → [BasedRings/VandermondeDivisibility](../VandermondeDivisibility.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Conjugacy.lean](Conjugacy.lean#L87) at line 87
+## Statement of `ap_add`
 
-~~~lean
-theorem _root_.UnramifiedPlaces.BasedRingRigidity.gg : GG := fun _ _ _ g => ⟨(gg1 D T P S g).1, fun k => (gg1 D T P S g).2 _ fun w _ => act_es_eq_self w k⟩
-~~~
+In this directory, [GenericMaps.RecurrenceRoots](RecurrenceRoots.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AlgebraicRelations.lean](AlgebraicRelations.lean#L79) at line 79
+- $( F \thinspace Q : D [ X ] )$
 
-~~~lean
-theorem rel (k : ∀ a, Ψ a = 0 → Φ a = 0) {v : Fin n → A} (h : AlgebraicIndependent ℤ fun i => Φ (v i)) (y : WeightLaurentPolynomials n) :
-~~~
+- $( G \thinspace m )$
+
+The conclusion is
+
+$$
+\mathsf{ap} \thinspace ( F + Q ) \thinspace G \thinspace m = \mathsf{ap} \thinspace F \thinspace G \thinspace m + \mathsf{ap} \thinspace Q \thinspace G \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ap_add
+    (F Q : D[X])
+    (G m) :
+    ap (F + Q) G m = ap F G m + ap Q G m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Permutation"]
+    m1["RecurrenceRoots"]
+    m2["SubexponentialRay"]
+    m3["Conjugacy"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Kronecker.Permutation](../Kronecker/Permutation.lean) · [GenericMaps.RecurrenceRoots](RecurrenceRoots.lean) · [GenericMaps.SubexponentialRay](SubexponentialRay.lean) · [GenericMaps.Conjugacy](Conjugacy.lean)
 
 ## Files here
 
@@ -56,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | VandermondeDivisibility.lean | 1 | [GenericMaps/Conjugacy](Conjugacy.lean) → [BasedRings/VandermondeDivisibility](../VandermondeDivisibility.lean) |
 | Walls | 1 | [GenericMaps/AlgebraicRelations](AlgebraicRelations.lean) → [Walls/LinearFormDegree](../Walls/LinearFormDegree.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

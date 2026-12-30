@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [DegreeOneTransport/Main](Main.lean) → [ConductorBounds/StepBound](../../../SolubleLayers/AutomorphicForms/ConductorBounds/StepBound.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L5) at line 5
+## Statement of `eqv_apply`
 
-~~~lean
-theorem ArtinGalois.ComparisonReductions.nOne_holds : ArtinGalois.ComparisonReductions.NOne := by
-~~~
+In this directory, [DegreeOneTransport.Places](Places.lean#L72) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CuspForms.lean](CuspForms.lean#L21) at line 21
+- $( h : \mathsf{Module} . \mathsf{finrank} \thinspace F \thinspace K = 1 )$
 
-~~~lean
-theorem one (L2 : ArtinGalois.LocalGlobalInputs.Lent2) (L : ArtinGalois.AutomorphicParameterComparison.Lent) (hB : ArtinGalois.AutomorphicParameterComparison.FamilyOperationsComparison) (hC : ArtinGaloi…
-~~~
+- $( x : F )$
+
+The conclusion is
+
+$$
+\mathsf{eqv} \thinspace h \thinspace x = \mathsf{algebraMap} \thinspace F \thinspace K \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eqv_apply
+    (h : Module.finrank F K = 1)
+    (x : F) :
+    eqv h x = algebraMap F K x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BrauerOrthogonality"]
+    m1["Places"]
+    m2["ProjectionFormula"]
+    m3["Part05"]
+    m4["SatakeParameters"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LocalConstants.BrauerOrthogonality](../../Statements/LocalConstants/BrauerOrthogonality.lean) · [DegreeOneTransport.Places](Places.lean) · [InductionAdjunction.ProjectionFormula](../../LFunctions/InductionAdjunction/ProjectionFormula.lean) · [LocalGlobal.Part05](../../../../Functoriality/Statements/AutomorphicForms/LocalGlobal/Part05.lean) · [DegreeOneTransport.SatakeParameters](SatakeParameters.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [DegreeOneTransport/Main](Main.lean) → [InductionBaseChange/Main](../../Assembly/InductionBaseChange/Main.lean) |
 | SolubleLayers | 1 | [DegreeOneTransport/Main](Main.lean) → [ConductorBounds/StepBound](../../../SolubleLayers/AutomorphicForms/ConductorBounds/StepBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

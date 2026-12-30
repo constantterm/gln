@@ -16,17 +16,47 @@ One exit from this directory is [Labels/ToleranceMonotone](Labels/ToleranceMonot
 
 [Labels/ToleranceMonotone](Labels/ToleranceMonotone.lean) → [MainTheorem/FlowFixedPoints](../../MainTheorem/FlowFixedPoints.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Labels/ToleranceMonotone.lean](Labels/ToleranceMonotone.lean#L46) at line 46
+## Statement of `cls_zero`
 
-~~~lean
-theorem TestedTerm.ties_and_tops_mono_gap {x : Query.Task place} {r} (t : 𝒮.TestedTerm w count apart x r) {fixed pos j V A B} (le : A ≤ B)
-~~~
+In this subtree, [Edge.GridRegularity](Edge/GridRegularity.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GeometricRank/Existence.lean](GeometricRank/Existence.lean#L145) at line 145
+- $\lbrace z \rbrace$
 
-~~~lean
-theorem Internal.exists_decides (tailored : C.IsTailored) (S : C.Shared 𝔸) (s : ℚ) : ∃ Ψ : ℕ → C.T.P → ℝ, (∀ k, Summit.Exact.IsBase C.o (C.pr · |>.det) 0 (Ψ k)) ∧ ∀ᶠ δ in dials, ∀ a, ∀ᶠ H in polars C.Top,
-~~~
+The conclusion is
+
+$$
+\mathsf{cls} \thinspace X \thinspace Y \thinspace a \thinspace z = 0 \leftrightarrow z . 1 \in X . \mathsf{row} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cls_zero
+    {z} :
+    cls X Y a z = 0 ↔ z.1 ∈ X.row a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RayToGrid"]
+    m1["GridRegularity"]
+    m2["BlindProductSequences"]
+    m3["Main"]
+    m4["NegligibleDivisor"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Edge.RayToGrid](Edge/RayToGrid.lean) · [Edge.GridRegularity](Edge/GridRegularity.lean) · [Edge.BlindProductSequences](Edge/BlindProductSequences.lean) · [Edge.Main](Edge/Main.lean) · [Edge.NegligibleDivisor](Edge/NegligibleDivisor.lean)
 
 ## Subdirectories
 
@@ -69,5 +99,3 @@ theorem Internal.exists_decides (tailored : C.IsTailored) (S : C.Shared 𝔸) (s
 | Lift | 17 | [GeometricRank/EmptyBase](GeometricRank/EmptyBase.lean) → [LiftData/TermData](../Lift/LiftData/TermData.lean) |
 | MainTheorem | 13 | [GeometricRank/Existence](GeometricRank/Existence.lean) → [MainTheorem/TermEstimates](../../MainTheorem/TermEstimates.lean) |
 | Terms | 4 | [RankAgreement/TermRays](RankAgreement/TermRays.lean) → [Terms/TermStructure](../Terms/TermStructure.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

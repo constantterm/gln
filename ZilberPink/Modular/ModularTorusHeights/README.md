@@ -16,17 +16,49 @@ One exit from this directory is [IsogenyHeight](IsogenyHeight.lean), imported by
 
 [ModularTorusHeights/IsogenyHeight](IsogenyHeight.lean) → [ModularTori/ModularPolynomials](../../ModularTori/ModularPolynomials.lean) → … 11 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [IsogenyHeight.lean](IsogenyHeight.lean#L292) at line 292
+## Statement of `alg_mem`
 
-~~~lean
-theorem H2_holds : ZilberPinkModular.MixedModularTorusHeights.H2 := by
-~~~
+In this directory, [ModularTorusHeights.CurveHeights](CurveHeights.lean#L375) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ModularPolynomial.lean](ModularPolynomial.lean#L175) at line 175
+- $( z : \mathbb{C} )$
 
-~~~lean
-theorem H1_holds : ZilberPinkModular.MixedModularTorusHeights.H1 := by
-~~~
+Here $\mathbf{N1}$ denotes `algebraicClosure`.
+
+The conclusion is
+
+$$
+\mathsf{IsAlgebraic} \thinspace \mathbb{Q} \thinspace z \leftrightarrow z \in \mathbf{N1} \thinspace \mathbb{Q} \thinspace \mathbb{C}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem alg_mem
+    (z : ℂ) :
+    IsAlgebraic ℚ z ↔ z ∈ algebraicClosure ℚ ℂ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IsogenyHeight"]
+    m1["CurveHeights"]
+    m2["ModularPolynomial"]
+    m3["HeightLemmas"]
+    m4["ModularPolynomials"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ModularTorusHeights.IsogenyHeight](IsogenyHeight.lean) · [ModularTorusHeights.CurveHeights](CurveHeights.lean) · [ModularTorusHeights.ModularPolynomial](ModularPolynomial.lean) · [ModularTorusHeights.HeightLemmas](HeightLemmas.lean) · [ModularTori.ModularPolynomials](../../ModularTori/ModularPolynomials.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ModularTori | 3 | [ModularTorusHeights/CurveHeights](CurveHeights.lean) → [ModularTori/ModularPolynomials](../../ModularTori/ModularPolynomials.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

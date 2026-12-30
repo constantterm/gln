@@ -16,17 +16,49 @@ One exit from this directory is [Readings/Defs](Readings/Defs.lean), imported by
 
 [Readings/Defs](Readings/Defs.lean) → [Models/Defs](../../LanglandsGroup/Models/Defs.lean) → [FormsAsCovers/Statement](../../FormsAsCovers/Statement.lean) → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [Readings/Defs.lean](Readings/Defs.lean#L27) at line 27
+## Statement of `mem_fibre`
 
-~~~lean
-theorem GateOn.inv (h : GateOn T γ) : GateOn T γ⁻¹ :=
-~~~
+In this subtree, [Embedding.Matrices](NumberFields/Embedding/Matrices.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClassicalTheorems/Main.lean](ClassicalTheorems/Main.lean#L12) at line 12
+- $\lbrace u \thinspace v \rbrace$
 
-~~~lean
-instance primeWeights : PrimeWeights := Classic.primeWeights (Main.hecke ℚ 1)
-~~~
+The conclusion is
+
+$$
+v \in \mathsf{fibre} \thinspace i \thinspace n \thinspace u \leftrightarrow \mathsf{below} \thinspace i \thinspace v = u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_fibre
+    {u v} :
+    v ∈ fibre i n u ↔ below i v = u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Matrices"]
+    m2["Limit"]
+    m3["SubfieldMatrices"]
+    m4["Main"]
+    m5["SpecialPoints"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Embedding.Defs](NumberFields/Embedding/Defs.lean) · [Embedding.Matrices](NumberFields/Embedding/Matrices.lean) · [Embedding.Limit](NumberFields/Embedding/Limit.lean) · [Embedding.SubfieldMatrices](NumberFields/Embedding/SubfieldMatrices.lean) · [Embedding.Main](NumberFields/Embedding/Main.lean) · [GenericPoints.SpecialPoints](../../SteinbergRankThree/Descent/RuledSurface/Packings/GenericPoints/SpecialPoints.lean)
 
 ## Subdirectories
 
@@ -87,5 +119,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MaassForms | 45 | [Embedding/Main](NumberFields/Embedding/Main.lean) → [LargeMatrices/AllNumberFields](../../MaassForms/AdicConstants/LargeMatrices/AllNumberFields.lean) |
 | LanglandsGroup | 39 | [Readings/Defs](Readings/Defs.lean) → [Models/Defs](../../LanglandsGroup/Models/Defs.lean) |
 | RankTwo | 39 | [GaloisCurves/ArithmeticCurve](GaloisCurves/ArithmeticCurve.lean) → [Kernels/Existence](../../RankTwo/Square/Kernels/Existence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

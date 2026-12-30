@@ -16,17 +16,52 @@ One exit from this directory is [FunctionField](FunctionField.lean), imported by
 
 [FieldTransport/FunctionField](FunctionField.lean) → [FunctionField/Part01](../../GaloisRepresentations/FunctionField/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FunctionField.lean](FunctionField.lean#L66) at line 66
+## Statement of `inL_mapDomain_pmap_iff`
 
-~~~lean
-theorem isFunField_transfer (eK : K ≃+* K') (eF : F ≃+* F')
-~~~
+In this directory, [FieldTransport.RiemannRochGenus](RiemannRochGenus.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Places.lean](Places.lean#L121) at line 121
+- $( D : \mathsf{HDiv} \thinspace K \thinspace F )$
 
-~~~lean
-theorem deg_pmap (V : HPlace K F) : (pmap eK eF h V).deg = V.deg :=
-~~~
+- $( f : F^{\prime} )$
+
+The conclusion is
+
+$$
+\mathsf{InL} \thinspace ( D . \mathsf{mapDomain} \thinspace ( \mathsf{pmap} \thinspace \mathsf{eK} \thinspace \mathsf{eF} \thinspace h ) ) \thinspace f \leftrightarrow \mathsf{InL} \thinspace D \thinspace ( \mathsf{eF} . \mathsf{symm} \thinspace f )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inL_mapDomain_pmap_iff
+    (D : HDiv K F)
+    (f : F') :
+    InL (D.mapDomain (pmap eK eF h)) f ↔ InL D (eF.symm f)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Places"]
+    m1["RiemannRochGenus"]
+    m2["MemLp"]
+    m3["GenusTransport"]
+    m4["GenusTorsionTransport"]
+    m5["PicardTorsion"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[FieldTransport.Places](Places.lean) · [FieldTransport.RiemannRochGenus](RiemannRochGenus.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [ConstantReduction.GenusTransport](../../Curves/ConstantReduction/GenusTransport.lean) · [BackAndForth.GenusTorsionTransport](../../FundamentalGroups/BackAndForth/GenusTorsionTransport.lean) · [BackAndForth.PicardTorsion](../../FundamentalGroups/BackAndForth/PicardTorsion.lean)
 
 ## Files here
 
@@ -58,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FieldTheory | 2 | [FieldTransport/FunctionField](FunctionField.lean) → [ConstantFieldExtension/CompositumGenerators](../../FieldTheory/ConstantFieldExtension/CompositumGenerators.lean) |
 | Families | 1 | [FieldTransport/RiemannRochGenus](RiemannRochGenus.lean) → [MarkedCurves/TwistedConstants](../../Families/MarkedCurves/TwistedConstants.lean) |
 | GaloisRepresentations | 1 | [FieldTransport/FunctionField](FunctionField.lean) → [FunctionField/Part01](../../GaloisRepresentations/FunctionField/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

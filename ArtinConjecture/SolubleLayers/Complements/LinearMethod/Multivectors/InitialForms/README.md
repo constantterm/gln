@@ -16,17 +16,49 @@ One exit from this directory is [BaseLayer](BaseLayer.lean), imported by [Linear
 
 [InitialForms/BaseLayer](BaseLayer.lean) → [Crystalline/Main](../../Crystalline/Main.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [BaseLayer.lean](BaseLayer.lean#L17) at line 17
+## Statement of `prim`
 
-~~~lean
-theorem Floor.isTrue (F : Floor hF 𝔰 R M f) (h2 : Main.PartB2 Δ)
-~~~
+In a related module on the import path, [Families.ThetaLimits](../../Families/ThetaLimits.lean#L72) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L22) at line 22
+- $( \mathsf{hV} : \mathsf{Input} \thinspace M . \mathsf{setting} \thinspace V \thinspace V_{1} )$
 
-~~~lean
-theorem isTrue [NormedAlgebra (PadicAlgCl p) C] [Fam.IsIso D.B] {V₁ : Fam.Values D.B .one} (hV : V₁.Laws) (std : V₁.IsStd) {𝒞 : Fam.Coef p} (i : 𝒞.WW →+* A) [IsLocalHom i]
-~~~
+The conclusion is
+
+$$
+\mathsf{Prim} \thinspace M . \mathsf{setting} \thinspace V \thinspace ( M . \mathsf{lims} \thinspace \mathsf{hF} ) . \mathsf{forms}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem prim
+    (hV : Input M.setting V V₁) :
+    Prim M.setting V (M.lims hF).forms
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ThetaLimits"]
+    m1["BaseLayer"]
+    m2["InitialForms.Main"]
+    m3["LayerDefs"]
+    m4["LayerZeta"]
+    m5["Crystalline.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m4 --> m1
+    m1 --> m5
+```
+
+[Families.ThetaLimits](../../Families/ThetaLimits.lean) · [InitialForms.BaseLayer](BaseLayer.lean) · [InitialForms.Main](Main.lean) · [RootTower.LayerDefs](../../Crystalline/RootTower/LayerDefs.lean) · [RootTower.LayerZeta](../../Crystalline/RootTower/LayerZeta.lean) · [Crystalline.Main](../../Crystalline/Main.lean)
 
 ## Files here
 
@@ -55,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Crystalline | 1 | [InitialForms/BaseLayer](BaseLayer.lean) → [Crystalline/Main](../../Crystalline/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

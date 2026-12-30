@@ -16,17 +16,47 @@ One exit from this directory is [Part03](Part03.lean), imported by [ProfiniteGro
 
 [LoopRelations/Part03](Part03.lean) → [ProfiniteCompletion/AssemblyPart01](../../ProfiniteGroups/ProfiniteCompletion/AssemblyPart01.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part03.lean](Part03.lean#L88) at line 88
+## Statement of `not_mem_range_xc_iff_not_bad`
 
-~~~lean
-theorem loop_k6_holds : K6 := fun L _ b0 K _ ι d f h1 h2 h3 h4 h5 D y a ht => by
-~~~
+In this directory, [LoopRelations.Part02](Part02.lean#L83) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part06.lean](Part06.lean#L66) at line 66
+- $( t : \mathbb{C} )$
 
-~~~lean
-theorem xiClauseEight_holds : Z.xiClauseEight := fun _ fh K _ ι d f _ _ _ _ _ D z ε δ v v' x y γ γ' gb mv mv' hγ => by
-~~~
+The conclusion is
+
+$$
+t \notin \mathsf{range} \thinspace ( \mathsf{xc} \thinspace D \thinspace \iota ) . 1 \leftrightarrow \neg \mathsf{Bad} \thinspace D \thinspace \iota \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem not_mem_range_xc_iff_not_bad
+    (t : ℂ) :
+    t ∉ range (xc D ι).1 ↔ ¬ Bad D ι t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["Part02"]
+    m2["Part03"]
+    m3["Part04"]
+    m4["Part05"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[LoopRelations.Part01](Part01.lean) · [LoopRelations.Part02](Part02.lean) · [LoopRelations.Part03](Part03.lean) · [LoopRelations.Part04](Part04.lean) · [LemmasTau.Part05](../../Assembly/LemmasTau/Part05.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 13 | [LoopRelations/Part01](Part01.lean) → [LemmasPhi/Part06](../../Assembly/LemmasPhi/Part06.lean) |
 | ProfiniteGroups | 3 | [LoopRelations/Part03](Part03.lean) → [ProfiniteCompletion/AssemblyPart01](../../ProfiniteGroups/ProfiniteCompletion/AssemblyPart01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

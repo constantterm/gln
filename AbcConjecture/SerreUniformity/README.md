@@ -16,17 +16,49 @@ One exit from this directory is [Proof/SerreUniformityQuestion](Proof/SerreUnifo
 
 [Proof/SerreUniformityQuestion](Proof/SerreUniformityQuestion.lean) → [SatoTate/Main](../../Reciprocity/FontaineMazur/EllipticCurves/SatoTate/Main.lean) → … 3 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [Proof/SerreUniformityQuestion.lean](Proof/SerreUniformityQuestion.lean#L88) at line 88
+## Statement of `isSquare_iff_even_factorization`
 
-~~~lean
-theorem _root_.SerreUniformityQuestion.statement : SerreUniformityQuestion.Statement :=
-~~~
+In a related module on the import path, [Compatibility02.LemmasPart03](../../ForMathlib/Compatibility02/LemmasPart03.lean#L79) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement/SerreUniformityQuestion.lean](Statement/SerreUniformityQuestion.lean#L19) at line 19
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-abbrev Points (W : WeierstrassCurve F) := (W.baseChange (AlgebraicClosure F)).toAffine.Point
-~~~
+The conclusion is
+
+$$
+\mathsf{IsSquare} \thinspace n \leftrightarrow \forall p : \mathbb{N} , p . \mathsf{Prime} \to \mathsf{Even} \thinspace ( n . \mathsf{factorization} \thinspace p )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isSquare_iff_even_factorization
+    {n : ℕ} :
+    IsSquare n ↔ ∀ p : ℕ, p.Prime → Even (n.factorization p)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LemmasPart03"]
+    m1["SerreUniformityQuestion"]
+    m2["Uniformity"]
+    m3["SlopeTwo"]
+    m4["Main"]
+    m5["Zeta"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[Compatibility02.LemmasPart03](../../ForMathlib/Compatibility02/LemmasPart03.lean) · [Proof.SerreUniformityQuestion](Proof/SerreUniformityQuestion.lean) · [SerreUniformity.Uniformity](../../GaussianModel/AbcAndZeta/Corollaries/SerreUniformity/Uniformity.lean) · [Abc.SlopeTwo](../../GaussianModel/AbcAndZeta/Vojta/Abc/SlopeTwo.lean) · [SatoTate.Main](../../Reciprocity/FontaineMazur/EllipticCurves/SatoTate/Main.lean) · [Compatibility02.Zeta](../../ForMathlib/Compatibility02/Zeta.lean)
 
 ## Subdirectories
 
@@ -52,5 +84,3 @@ abbrev Points (W : WeierstrassCurve F) := (W.baseChange (AlgebraicClosure F)).to
 | --- | ---: | --- |
 | Reciprocity | 2 | [Proof/SerreUniformityQuestion](Proof/SerreUniformityQuestion.lean) → [SatoTate/Main](../../Reciprocity/FontaineMazur/EllipticCurves/SatoTate/Main.lean) |
 | GaussianModel | 1 | [Statement/SerreUniformityQuestion](Statement/SerreUniformityQuestion.lean) → [SerreUniformity/Reduction](../../GaussianModel/AbcAndZeta/Corollaries/SerreUniformity/Reduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

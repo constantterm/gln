@@ -16,17 +16,52 @@ One exit from this directory is [Basis](Basis.lean), imported by [BaseChange/Tow
 
 [TorusLayers/Basis](Basis.lean) → [Towers/Torus](../../../AllFields/BaseChange/Towers/Torus.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basis.lean](Basis.lean#L52) at line 52
+## Statement of `van_place_iff`
 
-~~~lean
-theorem lam_basis (h : IsTwin S ψ ξ) (w₀ : Place p) (N : ℕ) : ∃ t : Fin ((N + 1) * inertRank S ψ + 1) → S.Tor (N + 1),
-~~~
+In this directory, [TorusLayers.Components](Components.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NormKernel.lean](NormKernel.lean#L217) at line 217
+- $( h \eta : \eta \in S . \mathsf{homs} \thinspace A )$
 
-~~~lean
-theorem exists_norm_pow (hψ : ψ ∈ S.homs ℤ_[p]) (l : IsLayer ψ n ψ') (hS' : (S.above l.le).HasSplitArtinAndInjectiveUnits) {a : S.H} (ha : a ∈ S.U) :
-~~~
+- $( w : \mathsf{Place} \thinspace p )$
+
+The conclusion is
+
+$$
+\mathsf{Van} \thinspace \eta \thinspace ( F . \mathsf{prime} \thinspace w ) . \mathsf{place} \leftrightarrow \mathsf{Van} \thinspace \eta \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem van_place_iff
+    (hη : η ∈ S.homs A)
+    (w : Place p) :
+    Van η (F.prime w).place ↔ Van η w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["Components"]
+    m2["FiniteGeneration"]
+    m3["InitialPointDefs"]
+    m4["ReductionModP"]
+    m5["Conjugation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Monodromy.Lemmas](../../../AllFields/Monodromy/Lemmas.lean) · [TorusLayers.Components](Components.lean) · [Monodromy.FiniteGeneration](../../../AllFields/Monodromy/FiniteGeneration.lean) · [Main.InitialPointDefs](../../../AllFields/BaseChange/Main/InitialPointDefs.lean) · [TorusLayers.ReductionModP](ReductionModP.lean) · [TorusLayers.Conjugation](Conjugation.lean)
 
 ## Files here
 
@@ -57,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 3 | [TorusLayers/Basis](Basis.lean) → [Towers/Torus](../../../AllFields/BaseChange/Towers/Torus.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [ConstantExtensionStabilizers/MainPart02](Consta
 
 [ConstantExtensionStabilizers/MainPart02](ConstantExtensionStabilizers/MainPart02.lean) → [SectionOne/Part34](../LemmasTwo/SectionOne/Part34.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConstantExtensionStabilizers/MainPart02.lean](ConstantExtensionStabilizers/MainPart02.lean#L11) at line 11
+## Statement of `markedGroupConstantExtension_holds_atEveryPrime`
 
-~~~lean
-theorem markedGroupConstantExtension_holds_atEveryPrime : MarkedGroupConstantExtensionAtEveryPrime := by
-~~~
+In this subtree, [ConstantExtensionStabilizers.MainPart02](ConstantExtensionStabilizers/MainPart02.lean#L11) gives the following theorem. Section variables and instances remain in scope.
 
-From [CappedLevelSteps.lean](CappedLevelSteps.lean#L10) at line 10
+Here $\mathbf{N1}$ denotes `MarkedGroupConstantExtensionAtEveryPrime`.
 
-~~~lean
-def MarkedGroupConstantExtensionAtEveryPrime : Prop := ∀ (p : ℕ) [Fact p.Prime] (Ω Ω' F P : Type) [Field Ω] [IsAlgClosed Ω] [Field Ω'] [Algebra Ω Ω'] [IsAlgClosed Ω'] [Field F] [Algebra (PadicAlgCl p) F…
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem markedGroupConstantExtension_holds_atEveryPrime :
+    MarkedGroupConstantExtensionAtEveryPrime
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CappedLevelSteps"]
+    m1["MainPart02"]
+    m2["Main"]
+    m3["CurveTower"]
+    m4["Part34"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AbsoluteGenusZero.CappedLevelSteps](CappedLevelSteps.lean) · [ConstantExtensionStabilizers.MainPart02](ConstantExtensionStabilizers/MainPart02.lean) · [ConstantExtensionStabilizers.Main](ConstantExtensionStabilizers/Main.lean) · [CurveTowers.CurveTower](../SurfaceGroupActions/CurveTowers/CurveTower.lean) · [SectionOne.Part34](../LemmasTwo/SectionOne/Part34.lean)
 
 ## Subdirectories
 
@@ -58,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LemmasTwo | 1 | [ConstantExtensionStabilizers/MainPart02](ConstantExtensionStabilizers/MainPart02.lean) → [SectionOne/Part34](../LemmasTwo/SectionOne/Part34.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

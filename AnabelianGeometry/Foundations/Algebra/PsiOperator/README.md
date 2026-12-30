@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [FormalGeometry/W
 
 [PsiOperator/Main](Main.lean) → [WittLiftAxioms/Main](../../FormalGeometry/WittLiftAxioms/Main.lean) → … 22 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L18) at line 18
+## Statement of `ex_mem`
 
-~~~lean
-theorem psiOperator_statement_holds : PadicSections.G.GeoOfAxPl.PsiContractsFiltration := by
-~~~
+In this directory, [PsiOperator.Filtration](Filtration.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ThetaLinear.lean](ThetaLinear.lean#L100) at line 100
+- $( x : \mathsf{A0} \thinspace R \thinspace Y )$
 
-~~~lean
-theorem Th_i (n0 : ℕ) (x0 : Fin X.t → ℕ) (i : ℕ) (a : X.A) :
-~~~
+Here $\mathbf{N1}$ denotes `PoleOrderFiltrationStep`.
+
+The conclusion is
+
+$$
+\exists c , x \in \mathbf{N1} \thinspace R \thinspace Y \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex_mem
+    (x : A0 R Y) :
+    ∃ c, x ∈ PoleOrderFiltrationStep R Y c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrobeniusContraction.<br/>Filtration"]
+    m1["PsiOperator.Filtration"]
+    m2["MultiplicationBound"]
+    m3["PolynomialDegree"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[FrobeniusContraction.Filtration](../FrobeniusContraction/Filtration.lean) · [PsiOperator.Filtration](Filtration.lean) · [PsiOperator.MultiplicationBound](MultiplicationBound.lean) · [FrobeniusContraction.PolynomialDegree](../FrobeniusContraction/PolynomialDegree.lean) · [PsiOperator.Main](Main.lean)
 
 ## Files here
 
@@ -72,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PsiTorsion | 5 | [PsiOperator/CoefficientRingFinite](CoefficientRingFinite.lean) → [PsiTorsion/SpanReduction](../PsiTorsion/SpanReduction.lean) |
 | FormalGeometry | 1 | [PsiOperator/Main](Main.lean) → [WittLiftAxioms/Main](../../FormalGeometry/WittLiftAxioms/Main.lean) |
 | Valuations | 1 | [PsiOperator/ThetaLinear](ThetaLinear.lean) → [PsiAtPlaces/IntegralClosure](../../Valuations/PsiAtPlaces/IntegralClosure.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

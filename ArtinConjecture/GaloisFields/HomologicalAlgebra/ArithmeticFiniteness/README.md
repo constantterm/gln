@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Topology/FiniteD
 
 [ArithmeticFiniteness/Main](Main.lean) → [FiniteDimensionality/LowDegreeCohomology](../../Topology/FiniteDimensionality/LowDegreeCohomology.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L3) at line 3
+## Statement of `length_succ_of_mem_support_listBoundary`
 
-~~~lean
-theorem ArtinGalois.ArithmeticCohomologyFiniteness.arithJ_holds : ArtinGalois.ArithmeticCohomologyFiniteness.ArithJ := by
-~~~
+In this directory, [ArithmeticFiniteness.CocycleDetection](CocycleDetection.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OfResolution.lean](OfResolution.lean#L10) at line 10
+- $\lbrace I : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem arithResJ_holds : ArtinGalois.ArithmeticFiniteResolution.ArithResJ := by
-~~~
+- $( u : \mathsf{List} \thinspace I )$
+
+The conclusion is
+
+$$
+\forall v \in ( \mathsf{bdL} \thinspace u ) . \mathsf{support} , v . \mathsf{length} + 1 = u . \mathsf{length}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem length_succ_of_mem_support_listBoundary
+    {I : Type}
+    (u : List I) :
+    ∀ v ∈ (bdL u).support, v.length + 1 = u.length
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussThetaCocycle"]
+    m1["CocycleDetection"]
+    m2["FiniteFreeResolution"]
+    m3["OfResolution"]
+    m4["AnyRepresentation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[KroneckerCocycle.GaussThetaCocycle](../../../SolubleLayers/ZetaCocycles/KroneckerCocycle/GaussThetaCocycle.lean) · [ArithmeticFiniteness.CocycleDetection](CocycleDetection.lean) · [LocallySymmetricSpaces.FiniteFreeResolution](../../Statements/LocallySymmetricSpaces/FiniteFreeResolution.lean) · [ArithmeticFiniteness.OfResolution](OfResolution.lean) · [FiniteDimensionality.AnyRepresentation](../../Topology/FiniteDimensionality/AnyRepresentation.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Topology | 4 | [ArithmeticFiniteness/Main](Main.lean) → [FiniteDimensionality/LowDegreeCohomology](../../Topology/FiniteDimensionality/LowDegreeCohomology.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,54 @@ One exit from this directory is [FieldChoice](FieldChoice.lean), imported by [Cu
 
 [FiniteConstantFields/FieldChoice](FieldChoice.lean) → [ChebotarevOnLine/Main](../../Curves/ChebotarevOnLine/Main.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FieldChoice.lean](FieldChoice.lean#L41) at line 41
+## Statement of `common_per`
 
-~~~lean
-theorem fCh_holds : ChebotarevStepInputs.ExistsFiniteFieldExactPower := by
-~~~
+In this directory, [FiniteConstantFields.Basic](Basic.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MinimalPolynomialCoefficients.lean](MinimalPolynomialCoefficients.lean#L70) at line 70
+- $( S : \mathsf{Finset} \thinspace ( \mathbf{N1} \thinspace p ) )$
 
-~~~lean
-theorem existsFrobeniusLiftFixingField_holds : ChebotarevStepInputs.ExistsFrobeniusLiftFixingField := by
-~~~
+- $( \mathsf{hS} : \forall x \in S , x \in \mathsf{kA} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `RatFuncZModClosure`.
+
+The conclusion is
+
+$$
+\exists M , 1 \le M \land \forall x \in S , x^{( p^{M} )} = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem common_per
+    (S : Finset (RatFuncZModClosure p))
+    (hS : ∀ x ∈ S, x ∈ kA p) :
+    ∃ M, 1 ≤ M ∧ ∀ x ∈ S, x ^ (p ^ M) = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Frobenius<br/>PeriodicSubfield"]
+    m1["Basic"]
+    m2["ChebotarevStepStatement"]
+    m3["Constants"]
+    m4["DegreeChoice"]
+    m5["CommonGenerator"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PlacesOfLine.FrobeniusPeriodicSubfield](../../Valuations/PlacesOfLine/FrobeniusPeriodicSubfield.lean) · [FiniteConstantFields.Basic](Basic.lean) · [PlacesOfLine.ChebotarevStepStatement](../../Valuations/PlacesOfLine/ChebotarevStepStatement.lean) · [RationalFunctionFieldPlaces.Constants](../../Valuations/RationalFunctionFieldPlaces/Constants.lean) · [FiniteConstantFields.DegreeChoice](DegreeChoice.lean) · [FiniteConstantFields.CommonGenerator](CommonGenerator.lean)
 
 ## Files here
 
@@ -56,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Curves | 2 | [FiniteConstantFields/FieldChoice](FieldChoice.lean) → [ChebotarevOnLine/Main](../../Curves/ChebotarevOnLine/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

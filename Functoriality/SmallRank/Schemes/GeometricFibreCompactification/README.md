@@ -16,17 +16,51 @@ One exit from this directory is [QuasiAffineCharts](QuasiAffineCharts.lean), imp
 
 [GeometricFibreCompactification/QuasiAffineCharts](QuasiAffineCharts.lean) → [NormalisationTower/NormalSections](../../../../Reciprocity/RegularWeight/Schemes/NormalisationTower/NormalSections.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [QuasiAffineCharts.lean](QuasiAffineCharts.lean#L1330) at line 1330
+## Statement of `mem_invariantSubring`
 
-~~~lean
-theorem cmpAll : Cmp := quasiProjective_open_immersion_finite_holds
-~~~
+In this directory, [GeometricFibreCompactification.Statement](Statement.lean#L451) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaloisCovers.lean](GaloisCovers.lean#L1528) at line 1528
+- $\lbrace x : E \rbrace$
 
-~~~lean
-theorem galoisCover_auxStatement_holds : UniformisedCompactification.SAssoc := by
-~~~
+Here $\mathbf{N1}$ denotes `invariantSubring`.
+
+The conclusion is
+
+$$
+x \in \mathbf{N1}_{2} \thinspace H \thinspace a \leftrightarrow \forall \delta \in H , a \thinspace \delta \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_invariantSubring
+    {x : E} :
+    x ∈ invariantSubring₂ H a ↔ ∀ δ ∈ H, a δ x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["QuasiProjective<br/>FromCocycle"]
+    m1["Statement"]
+    m2["Basic"]
+    m3["Hypothesis"]
+    m4["GaloisCovers"]
+    m5["QuasiAffineCharts"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Immersions.QuasiProjectiveFromCocycle](../../../../AlgebraicGeometry/CurvesAndAbelianSchemes/Theorems/Schemes/Immersions/QuasiProjectiveFromCocycle.lean) · [GeometricFibreCompactification.Statement](Statement.lean) · [ProjectiveSpace.Basic](../../../../AlgebraicGeometry/CurvesAndAbelianSchemes/Definitions/ProjectiveSpace/Basic.lean) · [BlowupTowers.Hypothesis](../../EtaleCohomology/BlowupTowers/Hypothesis.lean) · [GeometricFibreCompactification.GaloisCovers](GaloisCovers.lean) · [GeometricFibreCompactification.QuasiAffineCharts](QuasiAffineCharts.lean)
 
 ## Files here
 
@@ -65,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ModuliSpaces | 9 | [GeometricFibreCompactification/IntegralityLocalisation](IntegralityLocalisation.lean) → [BailyBorel/UniformisedVarieties](../../ModuliSpaces/BailyBorel/UniformisedVarieties.lean) |
 | SmoothOverDedekind | 2 | [GeometricFibreCompactification/QuasiAffineCharts](QuasiAffineCharts.lean) → [SmoothOverDedekind/FiniteBirationalIsomorphism](../SmoothOverDedekind/FiniteBirationalIsomorphism.lean) |
 | Adeles | 1 | [GeometricFibreCompactification/Statement](Statement.lean) → [UnitarySimilitudes/PrincipalLevels](../../Adeles/UnitarySimilitudes/PrincipalLevels.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

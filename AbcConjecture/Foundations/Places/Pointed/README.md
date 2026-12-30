@@ -16,17 +16,53 @@ One exit from this directory is [ProductLaw](ProductLaw.lean), imported by [Foun
 
 [Pointed/ProductLaw](ProductLaw.lean) → [Places/Pointed](../Pointed.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ProductLaw.lean](ProductLaw.lean#L20) at line 20
+## Statement of `pointed_inner_eq_entropyInner`
 
-~~~lean
-theorem IsPointed.prod : ProductLaw LeveledPartitionParty.Plus F := hJ.productLaw h r
-~~~
+In this directory, [Pointed.Limit](Limit.lean#L111) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L15) at line 15
+- $\lbrace I : \mathsf{Finset} \thinspace \mathsf{Name} \rbrace$
 
-~~~lean
-structure PModel where
-~~~
+- $\lbrace x \thinspace x^{\prime} : \mathbf{N1} \thinspace \mathsf{Name} \rbrace$
+
+- $( \mathsf{hc} : \mathbf{N1} . \mathsf{OneChain} \thinspace I \thinspace x \thinspace x^{\prime} )$
+
+Here $\mathbf{N1}$ denotes `LeveledPartitionParty`.
+
+The conclusion is
+
+$$
+\mathsf{ip} \thinspace ( F \thinspace x ) \thinspace ( F \thinspace x^{\prime} ) = \mathbf{N1} . \mathsf{entropyInner} \thinspace I \thinspace x \thinspace x^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pointed_inner_eq_entropyInner
+    {I : Finset Name}
+    {x x' : LeveledPartitionParty Name}
+    (hc : LeveledPartitionParty.OneChain I x x') :
+    ip (F x) (F x') = LeveledPartitionParty.entropyInner I x x'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Limit"]
+    m2["MonotoneLimit"]
+    m3["ProductLaw"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Pointed.Defs](Defs.lean) · [Pointed.Limit](Limit.lean) · [LiftLimit.MonotoneLimit](../LiftLimit/MonotoneLimit.lean) · [Pointed.ProductLaw](ProductLaw.lean)
 
 ## Files here
 
@@ -57,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PointedProduct | 2 | [Pointed/Defs](Defs.lean) → [PointedProduct/Main](../PointedProduct/Main.lean) |
 | LiftLimit | 1 | [Pointed/Defs](Defs.lean) → [LiftLimit/Laws](../LiftLimit/Laws.lean) |
 | Pointed.lean | 1 | [Pointed/ProductLaw](ProductLaw.lean) → [Places/Pointed](../Pointed.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

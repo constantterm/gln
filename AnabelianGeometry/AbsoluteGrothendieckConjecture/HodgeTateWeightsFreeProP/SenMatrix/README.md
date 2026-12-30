@@ -16,17 +16,51 @@ One exit from this directory is [PolydiscOperator](PolydiscOperator.lean), impor
 
 [SenMatrix/PolydiscOperator](PolydiscOperator.lean) → [MagnusExpansion/DerivativeExists](../../DepthTwo/MagnusExpansion/DerivativeExists.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PolydiscOperator.lean](PolydiscOperator.lean#L12) at line 12
+## Statement of `torsionRadius_lt_one`
 
-~~~lean
-theorem existsBoundedActionDerivative_holds : existsBoundedActionDerivative p := by
-~~~
+In this directory, [SenMatrix.TorsionPointEvaluation](TorsionPointEvaluation.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L13) at line 13
+- $( n : \mathbb{N} )$
 
-~~~lean
-def isSemilinearModuleData {h R : ℕ} (H : Subgroup (padicInertiaSubgroup p)) (a : padicInertiaSubgroup p → Matrix (Fin h) (Fin h) ℤ_[p])
-~~~
+Here $\mathbf{N1}$ denotes `torsionPointRadius`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p \thinspace n \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem torsionRadius_lt_one
+    (n : ℕ) :
+    torsionPointRadius p n < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EvaluationLinear"]
+    m1["TorsionPointEvaluation"]
+    m2["GaussNormBound"]
+    m3["TorsionPoints"]
+    m4["EvaluationSummable"]
+    m5["LevelCoefficients"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SenMatrix.EvaluationLinear](EvaluationLinear.lean) · [SenMatrix.TorsionPointEvaluation](TorsionPointEvaluation.lean) · [SenMatrix.GaussNormBound](GaussNormBound.lean) · [Shapiro.TorsionPoints](../../RankOneSenTheory/AbelRelation/Shapiro/TorsionPoints.lean) · [SenMatrix.EvaluationSummable](EvaluationSummable.lean) · [CocycleSupports.LevelCoefficients](../../DeterminantFactorization/CocycleSupports/LevelCoefficients.lean)
 
 ## Files here
 
@@ -71,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SecondMoment | 7 | [SenMatrix/GaussNormBound](GaussNormBound.lean) → [SecondMoment/SenMatrixBound](../SecondMoment/SenMatrixBound.lean) |
 | DeterminantFactorization | 2 | [SenMatrix/Statement](Statement.lean) → [DeterminantFactorization/CocycleStatements](../../DeterminantFactorization/CocycleStatements.lean) |
 | FreeProPGroups | 2 | [SenMatrix/Statement](Statement.lean) → [FreeProPGroups/Statement](../FreeProPGroups/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

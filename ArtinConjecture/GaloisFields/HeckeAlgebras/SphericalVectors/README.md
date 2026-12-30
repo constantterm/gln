@@ -16,17 +16,51 @@ One exit from this directory is [InverseRootsEigenvalue](InverseRootsEigenvalue.
 
 [SphericalVectors/InverseRootsEigenvalue](InverseRootsEigenvalue.lean) → [EigenfunctionModule/EigenvalueTransfer](../../AutomorphicForms/EigenfunctionModule/EigenvalueTransfer.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InverseRootsEigenvalue.lean](InverseRootsEigenvalue.lean#L23) at line 23
+## Statement of `exists_esymm`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.CapelliGelfandInvariants.sphericalEigenvalue_inverseRoots_holds : ArtinGalois.AutomorphicHeckeAnalysis.CapelliGelfandInvariants.SphericalEigenvalueInverseRoo…
-~~~
+In this directory, [SphericalVectors.PowerSumRootBound](PowerSumRootBound.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TransposeInverse.lean](TransposeInverse.lean#L176) at line 176
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem sphericalEigenvalue_inv_inv {t : Fin n → ℂ} (ht : NZt t) (g : GL (Fin n) (w.adicCompletion k)) :
-~~~
+- $( e : \mathbb{N} \to \mathbb{C} )$
+
+- $( \mathsf{h0} : e \thinspace 0 = 1 )$
+
+The conclusion is
+
+$$
+\exists \alpha : \mathsf{Multiset} \thinspace \mathbb{C} , \alpha . \mathsf{card} = n \land \forall i \le n , \alpha . \mathsf{esymm} \thinspace i = e \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_esymm
+    (n : ℕ)
+    (e : ℕ → ℂ)
+    (h0 : e 0 = 1) :
+    ∃ α : Multiset ℂ, α.card = n ∧ ∀ i ≤ n, α.esymm i = e i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EulerProductConvergence"]
+    m1["PowerSumRootBound"]
+    m2["PowerSums"]
+    m3["SatakeExistence"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[InducedFunctionalEquation.EulerProductConvergence](../../LFunctions/InducedFunctionalEquation/EulerProductConvergence.lean) · [SphericalVectors.PowerSumRootBound](PowerSumRootBound.lean) · [RankinSelbergPairing.PowerSums](../../LFunctions/RankinSelbergPairing/PowerSums.lean) · [SphericalVectors.SatakeExistence](SatakeExistence.lean)
 
 ## Files here
 
@@ -65,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 7 | [SphericalVectors/InverseRootsEigenvalue](InverseRootsEigenvalue.lean) → [WhittakerMeasure/Unique](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/WhittakerMeasure/Unique.lean) |
 | AutomorphicForms | 1 | [SphericalVectors/InverseRootsEigenvalue](InverseRootsEigenvalue.lean) → [EigenfunctionModule/EigenvalueTransfer](../../AutomorphicForms/EigenfunctionModule/EigenvalueTransfer.lean) |
 | SatakeParameters | 1 | [SphericalVectors/TransposeInverse](TransposeInverse.lean) → [SatakeParameters/Conjugation](../SatakeParameters/Conjugation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

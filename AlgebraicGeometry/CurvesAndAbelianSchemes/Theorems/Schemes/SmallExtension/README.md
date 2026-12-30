@@ -16,17 +16,49 @@ One exit from this directory is [FibreReadingOperations](FibreReadingOperations.
 
 [SmallExtension/FibreReadingOperations](FibreReadingOperations.lean) → [LineBundles/JacobianIsomorphismOverSquareZeroExtension](../../AbelianVarieties/LineBundles/JacobianIsomorphismOverSquareZeroExtension.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FibreReadingOperations.lean](FibreReadingOperations.lean#L144) at line 144
+## Statement of `mem_pairRing_zero_iff`
 
-~~~lean
-theorem AlgebraicGeometry.SmallExtension.isFibreReading_operations_and_exists
-~~~
+In this directory, [SmallExtension.TangentOfPairUnique](TangentOfPairUnique.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FibreReadingUnique.lean](FibreReadingUnique.lean#L140) at line 140
+- $( d : C )$
 
-~~~lean
-theorem AlgebraicGeometry.SmallExtension.IsFibreReading.eq_of_isFibreReading_of_flat
-~~~
+The conclusion is
+
+$$
+( ( 0 : C ) , d ) \in \mathsf{pairRing} \thinspace I \thinspace C \leftrightarrow d \in I . \mathsf{map} \thinspace ( \mathsf{algebraMap} \thinspace T^{\prime} \thinspace C )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_pairRing_zero_iff
+    (d : C) :
+    ((0 : C), d) ∈ pairRing I C ↔ d ∈ I.map (algebraMap T' C)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["TangentOfPairUnique"]
+    m2["SmallExtensionPairRing"]
+    m3["SquareZeroDeformation"]
+    m4["TangentCoordinatesAdd"]
+    m5["TangentCoordinatesExist"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [SmallExtension.TangentOfPairUnique](TangentOfPairUnique.lean) · [Deformations.SmallExtensionPairRing](../../../Definitions/Deformations/SmallExtensionPairRing.lean) · [Deformations.SquareZeroDeformation](../../../Definitions/Deformations/SquareZeroDeformation.lean) · [SmallExtension.TangentCoordinatesAdd](TangentCoordinatesAdd.lean) · [SmallExtension.TangentCoordinatesExist](TangentCoordinatesExist.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AbelianVarieties | 18 | [SmallExtension/FibreReadingOperations](FibreReadingOperations.lean) → [LineBundles/JacobianIsomorphismOverSquareZeroExtension](../../AbelianVarieties/LineBundles/JacobianIsomorphismOverSquareZeroExtension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

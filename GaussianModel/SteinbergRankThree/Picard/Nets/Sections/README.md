@@ -16,17 +16,50 @@ One exit from this directory is [PoincareSeries](PoincareSeries.lean), imported 
 
 [Sections/PoincareSeries](PoincareSeries.lean) → [Relations/GlobalSections](../Relations/GlobalSections.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PoincareSeries.lean](PoincareSeries.lean#L87) at line 87
+## Statement of `exists_le`
 
-~~~lean
-theorem Line.exists_series (o : 0 < w) (t : IsTimes fun i g => φ g i) (c : IsCompact C) (supp : ∀ g ∉ C, φ g = 0) {d : P → ℝ≥0} (one : ∀ z, d z ≤ 1)
-~~~
+In this directory, [Sections.SectionRing](SectionRing.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SectionRing.lean](SectionRing.lean#L241) at line 241
+- $( h : \mathsf{IsSemiample} \thinspace \rho )$
 
-~~~lean
-theorem Line.exists_isNet {A : κ → Set (H × P)} (h : ∀ c, Line.Unit σ 0 μ (A c)) (k : ∀ x, ∃ c, x ∈ A c) (o : 0 < w) :
-~~~
+- $( R )$
+
+The conclusion is
+
+$$
+\exists c , \forall z \in \mathsf{region} \thinspace P \thinspace R , \rho \thinspace z \le c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_le
+    (h : IsSemiample ρ)
+    (R) :
+    ∃ c, ∀ z ∈ region P R, ρ z ≤ c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LeafPointFunctions"]
+    m1["SectionRing"]
+    m2["PoincareSeries"]
+    m3["Pullback"]
+    m4["LeafExtension"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Sections.LeafPointFunctions](LeafPointFunctions.lean) · [Sections.SectionRing](SectionRing.lean) · [Sections.PoincareSeries](PoincareSeries.lean) · [Sections.Pullback](Pullback.lean) · [Sections.LeafExtension](LeafExtension.lean)
 
 ## Files here
 
@@ -67,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Stars | 2 | [Sections/WideLineNets](WideLineNets.lean) → [Exactness/Defs](../Stars/Exactness/Defs.lean) |
 | CoxRing.lean | 1 | [Sections/Main](Main.lean) → [Nets/CoxRing](../CoxRing.lean) |
 | Limit | 1 | [Sections/Main](Main.lean) → [Limit/ThinLayers](../Limit/ThinLayers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

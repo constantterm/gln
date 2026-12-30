@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [CurvesOverTowers
 
 [TrivialInertia/Main](Main.lean) → [MainTheorems/Main](../../MainTheorems/Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L244) at line 244
+## Statement of `t1_K`
 
-~~~lean
-theorem t1_cl (_ : LevelsRanksParameters ∧ EulerRankExistsUnique ∧ SheetFunctionsSeriesZerosUnits ∧ SheetWeierstrassFactorization ∧ KummerExponentsExist ∧ KummerClosedFieldProperty ∧ WildInertiaAndTameG…
-~~~
+In this directory, [TrivialInertia.RootsOfUnity](RootsOfUnity.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RootsOfUnity.lean](RootsOfUnity.lean#L147) at line 147
+- $( h : A . \mathsf{IsPadicClass} \thinspace p \thinspace e )$
 
-~~~lean
-theorem t1_n0 (kr : KummerClosedFieldProperty) (l1 : L1) (l2 : L2) (ba : ClassBasesAndAction) (nd : LieExtensionStabilizerUnit) (p2 : p ≠ 2) {n : ℕ} (hV : V ∈ A.C) (c4 : A.C4) (sh : A.IsDiscSheet₂ t V ρ b)
-~~~
+The conclusion is
+
+$$
+\forall k \in A . K , e \thinspace k = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem t1_K
+    (h : A.IsPadicClass p e) :
+    ∀ k ∈ A.K, e k = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Evaluation"]
+    m1["RootsOfUnity"]
+    m2["Characters"]
+    m3["ClosedFieldFrame"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Basic.Evaluation](../../../SurfaceGroupActions/SenTheory/Basic/Evaluation.lean) · [TrivialInertia.RootsOfUnity](RootsOfUnity.lean) · [OpenKernel.Characters](../../CuspMatching/OpenKernel/Characters.lean) · [Assembly.ClosedFieldFrame](../../../SurfaceGroupActions/SenTheory/Assembly/ClosedFieldFrame.lean) · [TrivialInertia.Main](Main.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MainTheorems | 1 | [TrivialInertia/Main](Main.lean) → [MainTheorems/Main](../../MainTheorems/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

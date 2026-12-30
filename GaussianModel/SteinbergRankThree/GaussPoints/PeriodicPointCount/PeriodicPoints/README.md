@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [GaussPoints/Peri
 
 [PeriodicPoints/Main](Main.lean) → [PeriodicPointCount/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L108) at line 108
+## Statement of `domain_pos`
 
-~~~lean
-theorem tiles {V₀ : Set 𝔾} (h : V₀ ∈ 𝓝 1) : ∃ 𝒯 : Finset (Profile 𝔾), (∀ χ ∈ 𝒯, tsupport χ ⊆ V₀ ∧ 0 < χ 1 ∧ ∀ u, χ u ≤ 1) ∧
-~~~
+In this directory, [PeriodicPoints.Main](Main.lean#L15) gives the following theorem. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L11) at line 11
+The conclusion is
 
-~~~lean
-structure Periodic (ι : Qbar →+* PadicAlgCl p) (s : Split ℚ_[p]) (n : ℕ) (γ : G) (y : CMPoint) : Prop where
-~~~
+$$
+0 \lt \mathsf{volume} . \mathsf{real} \thinspace \Gamma . \mathsf{domain}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem domain_pos :
+    0 < volume.real Γ.domain
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BigCell"]
+    m1["PeriodicPoints.Main"]
+    m2["FundamentalDomain"]
+    m3["Periodic"]
+    m4["PeriodicPointCount.Main"]
+    m5["OrdinaryPoints"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PeriodicPoints.BigCell](BigCell.lean) · [PeriodicPoints.Main](Main.lean) · [PeriodicPoints.FundamentalDomain](FundamentalDomain.lean) · [PeriodicPoints.Periodic](Periodic.lean) · [PeriodicPointCount.Main](../Main.lean) · [ParabolicStabiliser.OrdinaryPoints](../../ParabolicStabiliser/OrdinaryPoints.lean)
 
 ## Files here
 
@@ -67,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CentralFrobenius.lean | 1 | [PeriodicPoints/Defs](Defs.lean) → [PeriodicPointCount/CentralFrobenius](../CentralFrobenius.lean) |
 | Main.lean | 1 | [PeriodicPoints/Main](Main.lean) → [PeriodicPointCount/Main](../Main.lean) |
 | ParabolicStabiliser | 1 | [PeriodicPoints/Main](Main.lean) → [ParabolicStabiliser/OrdinaryPoints](../../ParabolicStabiliser/OrdinaryPoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

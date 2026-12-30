@@ -16,17 +16,49 @@ One exit from this directory is [EulerFactors](EulerFactors.lean), imported by [
 
 [RankOneMeasure/EulerFactors](EulerFactors.lean) → [ZetaOperator/KroneckerKernel](../KroneckerKernel.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [EulerFactors.lean](EulerFactors.lean#L208) at line 208
+## Statement of `mem_latOne`
 
-~~~lean
-theorem const_of_unif (lev : IsLev p S) (h : IsClassFn S la) (k : ∀ v ∉ S, ∀ x, la (x * unif v) = la x) (x) : la x = la 1 := by
-~~~
+In this directory, [RankOneMeasure.TateIntegral](TateIntegral.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KroneckerKernel.lean](KroneckerKernel.lean#L97) at line 97
+- $( \mathsf{lev} : \mathsf{IsLev} \thinspace p \thinspace S )$
 
-~~~lean
-theorem kernel_cocycle (κ : X.KroneckerData R) : X.IsKernel (kernel κ N₁ N₂) := by
-~~~
+The conclusion is
+
+$$
+\mathsf{scale}_{3} \thinspace x \in \mathsf{latOne} \thinspace p \thinspace S \leftrightarrow \mathsf{IsSUnit} \thinspace S \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_latOne
+    (lev : IsLev p S) :
+    scale₃ x ∈ latOne p S ↔ IsSUnit S x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RelativeCocycle"]
+    m1["TateIntegral"]
+    m2["TopClass"]
+    m3["Epsilon"]
+    m4["EulerFactors"]
+    m5["RayClassCharacter"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RankOneMeasure.RelativeCocycle](RelativeCocycle.lean) · [RankOneMeasure.TateIntegral](TateIntegral.lean) · [RankOneMeasure.TopClass](TopClass.lean) · [OrdinaryChains.Epsilon](../../OrdinaryChains/Epsilon.lean) · [RankOneMeasure.EulerFactors](EulerFactors.lean) · [KatzMeasure.RayClassCharacter](../KatzMeasure/RayClassCharacter.lean)
 
 ## Files here
 
@@ -69,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Boundary | 1 | [RankOneMeasure/KroneckerKernel](KroneckerKernel.lean) → [Boundary/ParabolicKernel](../../Boundary/ParabolicKernel.lean) |
 | DualThetaLift | 1 | [RankOneMeasure/KroneckerKernel](KroneckerKernel.lean) → [DualThetaLift/BlockSchwartzFunctions](../DualThetaLift/BlockSchwartzFunctions.lean) |
 | FrameConstruction | 1 | [RankOneMeasure/TateIntegral](TateIntegral.lean) → [FrameConstruction/CommutingMaps](../FrameConstruction/CommutingMaps.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

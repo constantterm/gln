@@ -16,17 +16,50 @@ One exit from this directory is [BogomolovSubsystems](BogomolovSubsystems.lean),
 
 [Volume/BogomolovSubsystems](BogomolovSubsystems.lean) → [HodgeIndex/VarietyTheory](../VarietyTheory.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BogomolovSubsystems.lean](BogomolovSubsystems.lean#L26) at line 26
+## Statement of `le_mul`
 
-~~~lean
-theorem eventually_hull_le (x : V.Finite X) (n : 0 < η) (e : 0 < ε) : ∀ᶠ m : ℕ in atTop, ∀ᶠ p in V.pads (η * m), ∀ Y : Sys Ω,
-~~~
+In this directory, [Volume.HullLimitsPrice](HullLimitsPrice.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BogomolovHulls.lean](BogomolovHulls.lean#L119) at line 119
+- $( l : 0 \le \Lambda )$
 
-~~~lean
-theorem Rational.hullAt_le (x : 𝓕.Rational X) : ∃ C, ∀ᶠ j : ℕ in atTop, ∀ η ∈ Set.Ioc (0 : ℝ) 1, ∀ Λ ≥ 0, 𝓕.hullAt (X ^ j) (η * j) Λ ≤ C * j * √Λ := by
-~~~
+- $( \mathsf{t1} : 1 \le t )$
+
+The conclusion is
+
+$$
+h \thinspace ( t \cdot \Lambda ) \le t \cdot h \thinspace \Lambda
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_mul
+    (l : 0 ≤ Λ)
+    (t1 : 1 ≤ t) :
+    h (t * Λ) ≤ t * h Λ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Limits"]
+    m1["HullLimitsPrice"]
+    m2["PaddedHull"]
+    m3["StableHullLimit"]
+    m4["Ruzsa"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Volume.Limits](Limits.lean) · [Volume.HullLimitsPrice](HullLimitsPrice.lean) · [Powers.PaddedHull](Powers/PaddedHull.lean) · [Volume.StableHullLimit](StableHullLimit.lean) · [Rigidity.Ruzsa](../../Descent/Flat/Copies/Rigidity/Ruzsa.lean)
 
 ## Subdirectories
 
@@ -75,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Saturation | 4 | [Volume/Main](Main.lean) → [Saturation/NoGaps](../Saturation/NoGaps.lean) |
 | SingleScale | 4 | [Powers/Classes](Powers/Classes.lean) → [SingleScale/Main](../SingleScale/Main.lean) |
 | FixedSystems | 3 | [Powers/LawOfLargeNumbers](Powers/LawOfLargeNumbers.lean) → [FixedSystems/Mixtures](../FixedSystems/Mixtures.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

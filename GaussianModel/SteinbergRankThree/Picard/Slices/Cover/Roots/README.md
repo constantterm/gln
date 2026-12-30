@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Slices/Cover/Mai
 
 [Roots/Main](Main.lean) → [Cover/Main](../Main.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L100) at line 100
+## Statement of `mem_forms`
 
-~~~lean
-theorem Nets.nonempty_cover {κ S : Type} [Fintype κ] [DecidableEq κ] [CommRing S] {N : Nets κ S} (h : ∀ j, N.n j ≠ 0) : Nonempty N.Cover := by
-~~~
+In this directory, [Roots.Forms](Forms.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Forms.lean](Forms.lean#L65) at line 65
+- $\lbrace f \rbrace$
 
-~~~lean
-theorem finrank_forms : Module.finrank ℤ (forms k) = ∏ i, (k i + 1) :=
-~~~
+The conclusion is
+
+$$
+f \in \mathsf{forms} \thinspace k \leftrightarrow \mathsf{IsForm} \thinspace k \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_forms
+    {f} :
+    f ∈ forms k ↔ IsForm k f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GradedPolynomialRing"]
+    m1["Forms"]
+    m2["Roots.Main"]
+    m3["Cover.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Cover.GradedPolynomialRing](../GradedPolynomialRing.lean) · [Roots.Forms](Forms.lean) · [Roots.Main](Main.lean) · [Cover.Main](../Main.lean)
 
 ## Files here
 
@@ -53,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Roots/Main](Main.lean) → [Cover/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

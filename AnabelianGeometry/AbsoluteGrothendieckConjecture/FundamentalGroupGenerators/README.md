@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [ProPGrothendieck
 
 [FundamentalGroupGenerators/Main](Main.lean) → [CurvesBelowTowers/MaximalProPQuotient](../../ProPGrothendieckConjecture/CurvesBelowTowers/MaximalProPQuotient.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L41) at line 41
+## Statement of `glL_avoid`
 
-~~~lean
-theorem fundamental_group_generation_holds : PuncturedCurveGeneratorBound := GeneratorsAssembly.as_gen generatedByInertiaElements_complex w99_St finite_quotient_descends_to_galois_extension_holds w99_Fi…
-~~~
+In this subtree, [Gluing.HalfPlanes](Gluing/HalfPlanes.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Assembly/Cardinality.lean](Assembly/Cardinality.lean#L12) at line 12
+- $( D : \mathsf{Finset} \thinspace \mathbb{C} )$
 
-~~~lean
-theorem as_card : PadicAlgClCardContinuum := by
-~~~
+- $( b : \mathbb{R} )$
+
+The conclusion is
+
+$$
+\forall u \in \mathsf{glL} \thinspace D \thinspace b , u \notin D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem glL_avoid
+    (D : Finset ℂ)
+    (b : ℝ) :
+    ∀ u ∈ glL D b, u ∉ D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["HalfPlanes"]
+    m2["SectionsAroundPoint"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[FundamentalGroupGenerators.Defs](Defs.lean) · [Gluing.HalfPlanes](Gluing/HalfPlanes.lean) · [Gluing.SectionsAroundPoint](Gluing/SectionsAroundPoint.lean) · [RootMonodromy.Main](../PuncturedLine/RootMonodromy/Main.lean)
 
 ## Subdirectories
 
@@ -75,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RiemannExistence | 3 | [Gluing/AbstractCount](Gluing/AbstractCount.lean) → [FunctionRing/RingExistence](../RiemannExistence/FunctionRing/RingExistence.lean) |
 | CurveGroupIsomorphisms | 2 | [Descent/AutomorphismLifting](Descent/AutomorphismLifting.lean) → [FieldIsomorphism/PointsEquivariance](../CurveGroupIsomorphisms/FieldIsomorphism/PointsEquivariance.lean) |
 | ProPGrothendieckConjecture | 2 | [FundamentalGroupGenerators/Main](Main.lean) → [CurvesBelowTowers/MaximalProPQuotient](../../ProPGrothendieckConjecture/CurvesBelowTowers/MaximalProPQuotient.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

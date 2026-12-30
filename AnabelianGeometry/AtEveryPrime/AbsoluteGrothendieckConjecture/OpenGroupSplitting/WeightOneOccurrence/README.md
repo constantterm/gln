@@ -16,17 +16,48 @@ One exit from this directory is [TateVanishing](TateVanishing.lean), imported by
 
 [WeightOneOccurrence/TateVanishing](TateVanishing.lean) → [Classes/AlgebraicPointsKey](../../CompleteCurvesLocalTheorem/CrossedProducts/Classes/AlgebraicPointsKey.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TateVanishing.lean](TateVanishing.lean#L10) at line 10
+## Statement of `tateTwistNoInvariants_holds_atEveryPrime`
 
-~~~lean
-theorem tateTwistNoInvariants_holds_atEveryPrime : AbsoluteGrothendieck.SenSplittingMarkedGroup.TateTwistNoInvariantsAtEveryPrime p := by
-~~~
+In this directory, [WeightOneOccurrence.TateVanishing](TateVanishing.lean#L10) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L8) at line 8
+Here $\mathbf{N1}$ denotes `AbsoluteGrothendieck`, $\mathbf{N2}$ denotes `SenSplittingMarkedGroup`, $\mathbf{N3}$ denotes `TateTwistNoInvariantsAtEveryPrime`.
 
-~~~lean
-def oneCuspWeightZeroNotSpanningAtEveryPrime : Prop := AbsoluteGrothendieck.SenSplittingMarkedGroup.TateTwistNoInvariantsAtEveryPrime p → ∀ (H1 : Subgroup (padicInertiaSubgroup p)) (V : Type) [Group V]
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} . \mathbf{N2} . \mathbf{N3} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tateTwistNoInvariants_holds_atEveryPrime :
+    AbsoluteGrothendieck.SenSplittingMarkedGroup.TateTwistNoInvariantsAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Open<br/>GroupSplitting.WeightOneOccurrence.TateVanishing"]
+    m2["Theorems"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>OpenGroupSplitting.WeightOneOccurrence.TateVanishing"]
+    m4["AlgebraicPointsKey"]
+    m5["Fullness"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[NormalizedTraces.Main](../../SenDataFromTilt/NormalizedTraces/Main.lean) · [WeightOneOccurrence.TateVanishing](TateVanishing.lean) · [SenDataFromTilt.Theorems](../../SenDataFromTilt/Theorems.lean) · [WeightOneOccurrence.TateVanishing](../../../../AbsoluteGrothendieckConjecture/OpenGroupSplitting/WeightOneOccurrence/TateVanishing.lean) · [Classes.AlgebraicPointsKey](../../CompleteCurvesLocalTheorem/CrossedProducts/Classes/AlgebraicPointsKey.lean) · [PointExistence.Fullness](../../SenDataSplitting/PointExistence/Fullness.lean)
 
 ## Files here
 
@@ -59,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CompleteCurvesLocalTheorem | 2 | [WeightOneOccurrence/TateVanishing](TateVanishing.lean) → [Classes/AlgebraicPointsKey](../../CompleteCurvesLocalTheorem/CrossedProducts/Classes/AlgebraicPointsKey.lean) |
 | TowerOfLevels | 2 | [WeightOneOccurrence/TateVanishing](TateVanishing.lean) → [FormDecomposition/WeightSplitting](../../TowerOfLevels/FormDecomposition/WeightSplitting.lean) |
 | TransportRankOne | 2 | [WeightOneOccurrence/TateVanishing](TateVanishing.lean) → [TorsionPointFibre/StableSubspaceFixedVectors](../../TransportRankOne/TorsionPointFibre/StableSubspaceFixedVectors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

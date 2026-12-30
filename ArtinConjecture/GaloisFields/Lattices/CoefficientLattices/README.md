@@ -16,17 +16,53 @@ One exit from this directory is [Assembly](Assembly.lean), imported by [Assembly
 
 [CoefficientLattices/Assembly](Assembly.lean) → [ZetaTower/FamilyLattice](../../Assembly/ZetaTower/FamilyLattice.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Assembly.lean](Assembly.lean#L44) at line 44
+## Statement of `range_of_fits`
 
-~~~lean
-theorem latFM_of_highestWeight_schur_descent (hLI : LatticeBasisLinearIndependent) (hW : WeylDualHighestWeight) (hF : FacEmb) (hA : TensorLatticeShapeOfFactors) (hE : AdelicEmbeddingExtensionUnique) (hH…
-~~~
+In this directory, [CoefficientLattices.Reduction](Reduction.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LatticeIsomorphism.lean](LatticeIsomorphism.lean#L60) at line 60
+- $\lbrace J : \mathsf{ArtinGalois} . \mathsf{Fam} . \mathsf{Base} \rbrace$
 
-~~~lean
-theorem latIso_of (hE : AdelicEmbeddingExtensionUnique) (hH : HighestWeightUniquePadic) (hS : SchurU) (hD : IntertwinerIntegralDescent) : LatIso := by
-~~~
+- $\lbrace B : \mathsf{Base} \thinspace J . p \rbrace$
+
+- $( h : \mathsf{FitsZ} \thinspace B )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\forall z : \mathbb{C} \mathbf{N1} [ J . p ] , z \in B . \iota . \mathsf{range} \leftrightarrow \exists x : \mathsf{PadicAlgCl} \thinspace J . p , z = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem range_of_fits
+    {J : ArtinGalois.Fam.Base}
+    {B : Base J.p}
+    (h : FitsZ B) :
+    ∀ z : ℂ_[J.p], z ∈ B.ι.range ↔ ∃ x : PadicAlgCl J.p, z = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Weights"]
+    m1["Reduction"]
+    m2["LatticeIsomorphism"]
+    m3["StableLattice"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[AuxiliaryFamily.Weights](../../Statements/AuxiliaryFamily/Weights.lean) · [CoefficientLattices.Reduction](Reduction.lean) · [CoefficientLattices.LatticeIsomorphism](LatticeIsomorphism.lean) · [CoefficientLattices.StableLattice](StableLattice.lean)
 
 ## Files here
 
@@ -56,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | RepresentationTheory | 9 | [CoefficientLattices/Assembly](Assembly.lean) → [CoefficientLattice/SchurDescent](../../RepresentationTheory/CoefficientLattice/SchurDescent.lean) |
 | Assembly | 1 | [CoefficientLattices/Assembly](Assembly.lean) → [ZetaTower/FamilyLattice](../../Assembly/ZetaTower/FamilyLattice.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

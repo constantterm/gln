@@ -16,17 +16,56 @@ One exit from this directory is [SheetOverWeights](SheetOverWeights.lean), impor
 
 [SheetLemmas/SheetOverWeights](SheetOverWeights.lean) → [Join/Sheet](../Sheet.lean) → … 11 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [SheetOverWeights.lean](SheetOverWeights.lean#L78) at line 78
+## Statement of `IsInert.ext`
 
-~~~lean
-theorem exists_relWt_generators (_ : IsNoetherianRing (_ ⧸ hecke (Cond.locus {} 𝔶 S))) (h : Inner (Cond.locus {} 𝔶 S) 𝔭 𝔶) [IsNoetherianRing B] {κ : 𝕋 O D.K n →+* B} (s : Surjective κ)
-~~~
+In this directory, [SheetLemmas.InertiaBasis](InertiaBasis.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InertiaBasis.lean](InertiaBasis.lean#L71) at line 71
+- $\lbrace \delta \thinspace \delta^{\prime} : \mathsf{Dec} \thinspace v . 1 \to B \rbrace$
 
-~~~lean
-theorem exists_move (U : IsUnobstructed₃ 𝔶 S) (h : Cond.At {} 𝔶) (N : Nice (Cond.locus {} 𝔶 S) 𝔭 𝔶) [Algebra O B] [IsDomain B] [CharZero B] [IsCNL B] (f : 𝒰 O D.K n →ₐ[O] B) [IsLocalHom f]
-~~~
+- $( a : \mathsf{IsChar} \thinspace \delta )$
+
+- $( b : \mathsf{IsChar} \thinspace \delta^{\prime} )$
+
+- $( e : \forall i , \delta \thinspace ( \gamma \thinspace i ) = \delta^{\prime} \thinspace ( \gamma \thinspace i ) )$
+
+The conclusion is
+
+$$
+\delta \thinspace g = \delta^{\prime} \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsInert.ext
+    {δ δ' : Dec v.1 → B}
+    (a : IsChar δ)
+    (b : IsChar δ')
+    (e : ∀ i, δ (γ i) = δ' (γ i)) :
+    δ g = δ' g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WildCharacters"]
+    m1["InertiaBasis"]
+    m2["SheetOverWeights"]
+    m3["Sheet"]
+    m4["Small"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[ClearPoints.WildCharacters](../../../Purity/ClearPoints/WildCharacters.lean) · [SheetLemmas.InertiaBasis](InertiaBasis.lean) · [SheetLemmas.SheetOverWeights](SheetOverWeights.lean) · [Join.Sheet](../Sheet.lean) · [Purity.Small](../../../Purity/Small.lean)
 
 ## Files here
 
@@ -58,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Purity | 1 | [SheetLemmas/SheetOverWeights](SheetOverWeights.lean) → [SiteLemmas/WeightParameters](../../../Purity/ArcLemmas/SiteLemmas/WeightParameters.lean) |
 | Sheet.lean | 1 | [SheetLemmas/SheetOverWeights](SheetOverWeights.lean) → [Join/Sheet](../Sheet.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [MarkedGroups/Fra
 
 [WeightsOverCurve/Main](Main.lean) → [FramesAndDerivations/Main](../FramesAndDerivations/Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L49) at line 49
+## Statement of `weightsOverCurve_NC_holds`
 
-~~~lean
-theorem existsMemberOneMark_holds : ExistsMemberOneMark := fun p r d hp h2 hr hd H => by
-~~~
+In this directory, [WeightsOverCurve.NoFiniteOrbit](NoFiniteOrbit.lean#L19) gives the following theorem. Section variables and instances remain in scope.
 
-From [NoFiniteOrbit.lean](NoFiniteOrbit.lean#L57) at line 57
+Here $\mathbf{N1}$ denotes `CappedClassesNoFiniteOrbit`.
 
-~~~lean
-theorem weights_at_point_over_curve (p : ℕ) [Fact p.Prime] (K Ω Q E : Type) [NormedField K] [NormedAlgebra ℚ_[p] K] [FiniteDimensional ℚ_[p] K] [Field Ω] [Algebra K Ω] [IsAlgClosed Ω] (F : IntermediateF…
-~~~
+The conclusion is
+
+$$
+K . \mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem weightsOverCurve_NC_holds :
+    K.CappedClassesNoFiniteOrbit
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DoubleDefs"]
+    m1["NoFiniteOrbit"]
+    m2["Assembly.Main"]
+    m3["WeightsOverCurve.Main"]
+    m4["OpenImage"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[MarkedGroups.DoubleDefs](../DoubleDefs.lean) · [WeightsOverCurve.NoFiniteOrbit](NoFiniteOrbit.lean) · [Assembly.Main](../../SurfaceGroupActions/OnePuncture/Assembly/Main.lean) · [WeightsOverCurve.Main](Main.lean) · [FramesAndDerivations.OpenImage](../FramesAndDerivations/OpenImage.lean)
 
 ## Files here
 
@@ -53,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FramesAndDerivations | 2 | [WeightsOverCurve/Main](Main.lean) → [FramesAndDerivations/Main](../FramesAndDerivations/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [MonomialVolume](MonomialVolume.lean), imported 
 
 [Regular/MonomialVolume](MonomialVolume.lean) → [MonomialFiltrations/LengthContinuity](../../LongSheaves/MonomialFiltrations/LengthContinuity.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [MonomialVolume.lean](MonomialVolume.lean#L116) at line 116
+## Statement of `exists_low`
 
-~~~lean
-theorem vol_shrink {U} (c : IsConvex D) (e : IsConvex E) (u : IsConvex U) (p : 0 ≤ r) (one : r ≤ 1) (l : r • E ≤ U) : r ^ d * X.vol (D + E) ≤ X.vol (D + U) := by
-~~~
+In this directory, [Regular.SystemComparison](SystemComparison.lean#L65) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ShtukaFibrePowers.lean](ShtukaFibrePowers.lean#L22) at line 22
+- $( l : r \lt T . \mathsf{rank} \thinspace K \thinspace M \thinspace D )$
 
-~~~lean
-theorem exists_regular (Φ : B.Flows) : ∃ Z : B.Seed, ∀ {P' : Type} [Limit.Divisors P'] {d'} {X' : Model P' d'} {B' : Fibred 𝓖 X' ι} (φ : Fibred.Hom (B₀ := B) (B := B'))
-~~~
+The conclusion is
+
+$$
+\exists \delta \gt 0 , \neg T . \mathsf{Row} \thinspace K \thinspace M \thinspace \delta \thinspace r \thinspace D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_low
+    (l : r < T.rank K M D) :
+    ∃ δ > 0, ¬T.Row K M δ r D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MonomialVolume"]
+    m1["SystemComparison"]
+    m2["TrimmedRays"]
+    m3["Koszul"]
+    m4["TrimmedRay"]
+    m5["MonomialMultiples"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Regular.MonomialVolume](MonomialVolume.lean) · [Regular.SystemComparison](SystemComparison.lean) · [RelativeFreeModule.TrimmedRays](../../../Diagonal/RelativeFreeModule/TrimmedRays.lean) · [Regular.Koszul](Koszul.lean) · [Regular.TrimmedRay](TrimmedRay.lean) · [Regular.MonomialMultiples](MonomialMultiples.lean)
 
 ## Files here
 
@@ -69,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Frame | 1 | [Regular/Main](Main.lean) → [Frame/KoszulExactness](../Frame/KoszulExactness.lean) |
 | Lift | 1 | [Regular/MonomialVolume](MonomialVolume.lean) → [GlobalPairing/WideFrames](../../Lift/GlobalComparison/GlobalPairing/WideFrames.lean) |
 | TorsionSheavesShort | 1 | [Regular/ShtukaFibrePowers](ShtukaFibrePowers.lean) → [Kernels/CommonRegularSheaf](../../TorsionSheavesShort/Kernels/CommonRegularSheaf.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

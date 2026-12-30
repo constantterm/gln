@@ -16,11 +16,58 @@ One exit from this directory is [Lemmas](Lemmas.lean), imported by [AutomorphicC
 
 [SupercuspidalCrystalline/Lemmas](Lemmas.lean) → [Count/PotentiallyCrystalline](../../RankInduction/AutomorphicCount/Count/PotentiallyCrystalline.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Lemmas.lean](Lemmas.lean#L102) at line 102
+## Statement of `irr_N0`
 
-~~~lean
-theorem cast_pull {m n : ℕ} (h : m = n) (r : DworkFamily.St.Rep p n) (j : DworkFamily.St.Qb →+* DworkFamily.St.Ql p)
-~~~
+In this directory, [SupercuspidalCrystalline.Lemmas](Lemmas.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace x : \mathbf{N1} . \mathsf{LF} \rbrace$
+
+- $\lbrace n : \mathbb{N} \rbrace$
+
+- $\lbrace V : \mathbf{N1} . \mathsf{WD} \thinspace x \thinspace n \rbrace$
+
+- $( h : V . \mathsf{Irr} )$
+
+Here $\mathbf{N1}$ denotes `LocalCorrespondence`.
+
+The conclusion is
+
+$$
+V . N = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem irr_N0
+    {x : LocalCorrespondence.LF}
+    {n : ℕ}
+    {V : LocalCorrespondence.WD x n}
+    (h : V.Irr) :
+    V.N = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeilGroupEmbedding"]
+    m1["Lemmas"]
+    m2["Statement"]
+    m3["FormCusp"]
+    m4["PotentiallyCrystalline"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LocalGlobal.WeilGroupEmbedding](../../../../Reciprocity/RegularWeight/GaloisRepresentations/LocalGlobal/WeilGroupEmbedding.lean) · [SupercuspidalCrystalline.Lemmas](Lemmas.lean) · [AutomorphicCount.Statement](../../RankInduction/AutomorphicCount/Statement.lean) · [ZetaCocycles.FormCusp](../../../SolubleLayers/ZetaCocycles/FormCusp.lean) · [Count.PotentiallyCrystalline](../../RankInduction/AutomorphicCount/Count/PotentiallyCrystalline.lean)
 
 ## Files here
 
@@ -48,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 1 | [SupercuspidalCrystalline/Lemmas](Lemmas.lean) → [Count/PotentiallyCrystalline](../../RankInduction/AutomorphicCount/Count/PotentiallyCrystalline.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

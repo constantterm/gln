@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [MovingFamily/Fam
 
 [DivisionFields/Main](Main.lean) → [Family/Main](../MovingFamily/Family/Main.lean) → [DeRham/Main](../Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `not_mem_ramified`
 
-~~~lean
-theorem exists_setting {Ω m : Type} [Field Ω] [CharZero Ω] [IsGalois ℚ Ω] [IsAlgClosed Ω] [Fintype m] [DecidableEq m]
-~~~
+In this directory, [DivisionFields.Cyclotomic](Cyclotomic.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Cyclotomic.lean](Cyclotomic.lean#L120) at line 120
+- $( \mathsf{cop} : p . \mathsf{Coprime} \thinspace k )$
 
-~~~lean
-theorem exists_ground {ℓ : ℕ} (prime : ℓ.Prime) (F : ℕ → Type) [∀ n, Field (F n)] [∀ n, NumberField (F n)] [∀ n, IsGalois ℚ (F n)] :
-~~~
+The conclusion is
+
+$$
+p \notin \mathsf{Primes} . \mathsf{ramified} \thinspace F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem not_mem_ramified
+    (cop : p.Coprime k) :
+    p ∉ Primes.ramified F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Discriminants"]
+    m1["Cyclotomic"]
+    m2["Submodularity"]
+    m3["Loss.Main"]
+    m4["DivisionFields.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[DivisionFields.Discriminants](Discriminants.lean) · [DivisionFields.Cyclotomic](Cyclotomic.lean) · [Loss.Submodularity](../Loss/Submodularity.lean) · [Loss.Main](../Loss/Main.lean) · [DivisionFields.Main](Main.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FiniteGeneration | 1 | [DivisionFields/Main](Main.lean) → [FiniteGeneration/Main](../FiniteGeneration/Main.lean) |
 | MovingFamily | 1 | [DivisionFields/Main](Main.lean) → [Family/Main](../MovingFamily/Family/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

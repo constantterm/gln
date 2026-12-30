@@ -16,17 +16,42 @@ One exit from this directory is [Main](Main.lean), imported by [Varieties/Marked
 
 [Marriage/Main](Main.lean) → [MarkedSpace/HallMarriage](../../../Varieties/MarkedSpace/HallMarriage.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L48) at line 48
+## Statement of `idem_mul`
 
-~~~lean
-theorem marriage (c : S.Countable) (lies : Lies S z) {Λ : κ → Set N} (co : ∀ k, Coeffs ρ S (Λ k)) {A C : κ → Submodule N N}
-~~~
+In this directory, [Marriage.ImageAutomorphism](ImageAutomorphism.lean#L25) gives the following theorem. Section variables and instances remain in scope.
 
-From [ImageAutomorphism.lean](ImageAutomorphism.lean#L116) at line 116
+The conclusion is
 
-~~~lean
-theorem _root_.GaussianCohomology.Formula.exists_automorphism (c : S.Countable) (lies : Lies S (z, g, g')) (hom : ∀ j k, Commute (z j) (g k)) (hom' : ∀ j k, Commute (z j) (g' k))
-~~~
+$$
+e \cdot \mathsf{tri} \thinspace e \thinspace \gamma \thinspace m \thinspace m^{\prime} \thinspace n = m \cdot e
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem idem_mul :
+    e * tri e γ m m' n = m * e
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ApproximateHomomorphisms"]
+    m1["ImageAutomorphism"]
+    m2["MarriageTheorem"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Formula.ApproximateHomomorphisms](../ApproximateHomomorphisms.lean) · [Marriage.ImageAutomorphism](ImageAutomorphism.lean) · [Gluing.MarriageTheorem](../../../FormsAsCovers/HallTheorem/Gluing/MarriageTheorem.lean) · [Marriage.Main](Main.lean)
 
 ## Files here
 
@@ -59,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GenericMaps.lean | 1 | [Marriage/Main](Main.lean) → [Formula/GenericMaps](../GenericMaps.lean) |
 | Varieties | 1 | [Marriage/Main](Main.lean) → [MarkedSpace/HallMarriage](../../../Varieties/MarkedSpace/HallMarriage.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

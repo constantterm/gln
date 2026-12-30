@@ -16,17 +16,57 @@ One exit from this directory is [KummerStep](KummerStep.lean), imported by [Abel
 
 [DerivationBounds/KummerStep](KummerStep.lean) → [DerivationBoundReduction/Main](../DerivationBoundReduction/Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [KummerStep.lean](KummerStep.lean#L11) at line 11
+## Statement of `etaComponentsExtensionBound_of_reductions_atEveryPrime`
 
-~~~lean
-theorem norm_logDerivation_le_kummer_step_atEveryPrime (hC : InCAtEveryPrime p) (hG : GaussFieldCocycleHypothesesAtEveryPrime p) (hDU : DerivationAgreementNormBound p) (N k : ℕ) {g h : ℕ} (G : GaussFiel…
-~~~
+In a related module on the import path, [DerivationBoundReduction.Main](../DerivationBoundReduction/Main.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteDegree.lean](FiniteDegree.lean#L11) at line 11
+- $( \mathsf{hC} : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem x2_L0_atEveryPrime (hG : GaussFieldCocycleHypothesesAtEveryPrime p) {g : ℕ} (G : GaussField₂ p g) (L : Subfield G.CC) (x : G.CC) (F : Polynomial G.CC)
-~~~
+- $( \mathsf{hG} : \mathbf{N2} \thinspace p )$
+
+- $( \mathsf{hDU} : \mathbf{N3} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `InCAtEveryPrime`, $\mathbf{N2}$ denotes `GaussFieldCocycleHypothesesAtEveryPrime`, $\mathbf{N3}$ denotes `DerivationAgreementNormBound`, $\mathbf{N4}$ denotes `OldEtaComponentsExtensionBound`.
+
+The conclusion is
+
+$$
+\mathbf{N4} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem etaComponentsExtensionBound_of_reductions_atEveryPrime
+    (hC : InCAtEveryPrime p)
+    (hG : GaussFieldCocycleHypothesesAtEveryPrime p)
+    (hDU : DerivationAgreementNormBound p) :
+    OldEtaComponentsExtensionBound p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>AbelRelationChowForm.DerivationBounds.KummerStep"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Abel<br/>RelationChowForm.DerivationBoundReduction.Main"]
+    m2["FiniteDegree"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>AbelRelationChowForm.DerivationBounds.KummerStep"]
+    m4["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>AbelRelationChowForm.DerivationBoundReduction.Main"]
+    m5["OneStep"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m1
+    m5 --> m1
+```
+
+[DerivationBounds.KummerStep](KummerStep.lean) · [DerivationBoundReduction.Main](../DerivationBoundReduction/Main.lean) · [DerivationBounds.FiniteDegree](FiniteDegree.lean) · [DerivationBounds.KummerStep](../../../../AbsoluteGrothendieckConjecture/AbelRelationChowForm/DerivationBounds/KummerStep.lean) · [DerivationBoundReduction.Main](../../../../AbsoluteGrothendieckConjecture/AbelRelationChowForm/DerivationBoundReduction/Main.lean) · [DerivationBoundReduction.OneStep](../DerivationBoundReduction/OneStep.lean)
 
 ## Files here
 
@@ -53,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DerivationBoundReduction | 1 | [DerivationBounds/KummerStep](KummerStep.lean) → [DerivationBoundReduction/Main](../DerivationBoundReduction/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

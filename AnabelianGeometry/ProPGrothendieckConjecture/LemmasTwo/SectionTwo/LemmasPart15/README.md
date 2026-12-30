@@ -16,17 +16,47 @@ One exit from this directory is [Part05](Part05.lean), imported by [Part21/Main/
 
 [LemmasPart15/Part05](Part05.lean) → [Main/Part03](../../Part21/Main/Part03.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part05.lean](Part05.lean#L9) at line 9
+## Statement of `one_add_eval_X_eq_omega_single`
 
-~~~lean
-theorem local_curve_over_fixed_field_of : SixthTripodClaim := by
-~~~
+In this directory, [LemmasPart15.Part03](Part03.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part06.lean](Part06.lean#L10) at line 10
+- $( i : \mathsf{Fin} \thinspace h )$
 
-~~~lean
-theorem senTheoryCharts_holds₂ : FifthTripodClaim := by
-~~~
+The conclusion is
+
+$$
+1 + e \thinspace ( X \thinspace i ) = \omega \thinspace ( \mathsf{ofAdd} \thinspace ( \mathsf{Pi} . \mathsf{single} \thinspace i \thinspace 1 ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_add_eval_X_eq_omega_single
+    (i : Fin h) :
+    1 + e (X i) = ω (ofAdd (Pi.single i 1))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part02"]
+    m1["Part03"]
+    m2["Density"]
+    m3["FiniteModuleDual"]
+    m4["Part04"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LemmasPart15.Part02](Part02.lean) · [LemmasPart15.Part03](Part03.lean) · [SenTheory.Density](../../../SurfaceGroupActions/RepresentationDeformations/SenTheory/Density.lean) · [TwistedRanks.FiniteModuleDual](../../../IwasawaAlgebraRigidity/TwistedRanks/FiniteModuleDual.lean) · [LemmasPart15.Part04](Part04.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Part21 | 3 | [LemmasPart15/Part01](Part01.lean) → [Main/Part03](../../Part21/Main/Part03.lean) |
 | Part20 | 2 | [LemmasPart15/Part06](Part06.lean) → [Part20/Preliminaries](../../Part20/Preliminaries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

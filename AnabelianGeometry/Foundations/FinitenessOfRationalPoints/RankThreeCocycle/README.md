@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [FinitenessOfRati
 
 [RankThreeCocycle/Main](Main.lean) → [MainTheorem/FromStages](../MainTheorem/FromStages.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L18) at line 18
+## Statement of `test_of`
 
-~~~lean
-theorem rankThreeCocycleTheorem_holds : RankThreeCocycleTheorem :=
-~~~
+In this directory, [RankThreeCocycle.LeadingClassModP](LeadingClassModP.lean#L86) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LeadingPartWeightBound.lean](LeadingPartWeightBound.lean#L429) at line 429
+- $( s : \mathsf{PencilAction} \thinspace \Phi \thinspace \delta \thinspace v \thinspace j \thinspace G \thinspace \alpha )$
 
-~~~lean
-theorem leadingPartWeightBound_holds : TestLeadingPartWeightBound := LeadingPartWeight.cl_test_of bracketStrictness_holds weightOfMultiple_holds
-~~~
+- $( g : G )$
+
+The conclusion is
+
+$$
+s . \mathsf{Test} \thinspace g \leftrightarrow \mathsf{vectorModP} \thinspace s \thinspace g \ne 0 \land ( s . a \thinspace g \thinspace 0 : \mathsf{ZMod} \thinspace p ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem test_of
+    (s : PencilAction Φ δ v j G α)
+    (g : G) :
+    s.Test g ↔ vectorModP s g ≠ 0 ∧ (s.a g 0 : ZMod p) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NormalFormElement"]
+    m1["LeadingClassModP"]
+    m2["FirstLetterCorrection"]
+    m3["DigitInduction"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[RankThreeCocycle.NormalFormElement](NormalFormElement.lean) · [RankThreeCocycle.LeadingClassModP](LeadingClassModP.lean) · [RankThreeCocycle.FirstLetterCorrection](FirstLetterCorrection.lean) · [RankThreeCocycle.DigitInduction](DigitInduction.lean)
 
 ## Files here
 
@@ -77,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SurfaceProPGroup | 2 | [RankThreeCocycle/Statement](Statement.lean) → [SurfaceProPGroup/SurfaceWordStatements](../SurfaceProPGroup/SurfaceWordStatements.lean) |
 | MainTheorem | 1 | [RankThreeCocycle/Main](Main.lean) → [MainTheorem/FromStages](../MainTheorem/FromStages.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

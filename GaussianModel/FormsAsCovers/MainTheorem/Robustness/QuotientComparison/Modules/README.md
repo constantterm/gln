@@ -16,17 +16,49 @@ One exit from this directory is [KoszulProducts](KoszulProducts.lean), imported 
 
 [Modules/KoszulProducts](KoszulProducts.lean) → [ProductWithLine/DefectStability](../../../FarBound/TorsionSheavesShort/ProductWithLine/DefectStability.lean) → … 13 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [KoszulProducts.lean](KoszulProducts.lean#L138) at line 138
+## Statement of `part_mem`
 
-~~~lean
-theorem kos_pair {y z : Subring.center B} (dy : y.1 ∈ 𝒜 g) (dz : z.1 ∈ 𝒜 g) (ab : a + g = b) (bc : b + g = c) (low : ∀ v, M.act a b y v = 0 → v = 0)
-~~~
+In this directory, [Modules.KoszulHomology](KoszulHomology.lean#L125) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HallConvexRows.lean](HallConvexRows.lean#L89) at line 89
+- $( h : v \in \mathsf{chains} \thinspace M \thinspace e \thinspace S \thinspace a )$
 
-~~~lean
-theorem tame_of_modulus (big : X.IsBig H) (space : ∀ b, IsLat Y.C (M.obj b)) (am : Transport.IsAmple (Y.all.rich H) p) (h : ∀ K, ∃ ω, Tendsto ω (𝓝[>] 0) (𝓝 0) ∧ HasModulus M p K ω)
-~~~
+The conclusion is
+
+$$
+\mathsf{part} \thinspace M \thinspace x \thinspace S \thinspace v \in \mathsf{chains} \thinspace M \thinspace e \thinspace S \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem part_mem
+    (h : v ∈ chains M e S a) :
+    part M x S v ∈ chains M e S a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Complex"]
+    m1["KoszulHomology"]
+    m2["Gauge"]
+    m3["TotalModule"]
+    m4["KoszulProducts"]
+    m5["IntermediateRows"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Koszul.Complex](../../../../../Ramanujan/Variety/Koszul/Complex.lean) · [Modules.KoszulHomology](KoszulHomology.lean) · [Length.Gauge](../../../../../QuaternionForms/Length/Gauge.lean) · [Pairing.TotalModule](../../../../../Ramanujan/Pairing/TotalModule.lean) · [Modules.KoszulProducts](KoszulProducts.lean) · [Relations.IntermediateRows](../Relations/IntermediateRows.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Summands | 2 | [Modules/InteriorDefects](InteriorDefects.lean) → [Summands/TorsionFree](../Summands/TorsionFree.lean) |
 | Comparison | 1 | [Modules/DirectImage](DirectImage.lean) → [Comparison/TwoRowsShort](../Comparison/TwoRowsShort.lean) |
 | FarBound | 1 | [Modules/KoszulProducts](KoszulProducts.lean) → [ProductWithLine/DefectStability](../../../FarBound/TorsionSheavesShort/ProductWithLine/DefectStability.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

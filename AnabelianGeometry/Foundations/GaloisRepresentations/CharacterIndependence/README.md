@@ -16,17 +16,47 @@ One exit from this directory is [MonoidCharacters](MonoidCharacters.lean), impor
 
 [CharacterIndependence/MonoidCharacters](MonoidCharacters.lean) → [Weights/TraceLinearity](../Weights/TraceLinearity.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MonoidCharacters.lean](MonoidCharacters.lean#L33) at line 33
+## Statement of `deg_zero`
 
-~~~lean
-theorem ind [CharZero K] {W ι : Type} [Monoid W] [Fintype ι] (d : ι → ℕ) (π : (j : ι) → W →* Matrix (Fin (d j)) (Fin (d j)) K)
-~~~
+In this directory, [CharacterIndependence.GeometricSubgroup](GeometricSubgroup.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L12) at line 12
+- $\lbrace g : \mathbf{N1} \thinspace A \rbrace$
 
-~~~lean
-theorem characterIndependence_of_chebotarev : Pts → Rst → Cheb → Kep := by
-~~~
+Here $\mathbf{N1}$ denotes `FractionFieldGaloisGroup`.
+
+The conclusion is
+
+$$
+\mathsf{Deg} \thinspace \mathsf{ka} \thinspace g \thinspace 0 \leftrightarrow \mathsf{Geo} \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deg_zero
+    {g : FractionFieldGaloisGroup A} :
+    Deg ka g 0 ↔ Geo g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AutomorphismGroupCompact"]
+    m1["GeometricSubgroup"]
+    m2["DominantRestriction"]
+    m3["FrobeniusElements"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LevelZeroDatum.AutomorphismGroupCompact](../../FundamentalGroups/LevelZeroDatum/AutomorphismGroupCompact.lean) · [CharacterIndependence.GeometricSubgroup](GeometricSubgroup.lean) · [Equidistribution.DominantRestriction](../Equidistribution/DominantRestriction.lean) · [CharacterIndependence.FrobeniusElements](FrobeniusElements.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EtaleCohomology | 1 | [CharacterIndependence/FrobeniusElements](FrobeniusElements.lean) → [TraceMeans/Part02](../../EtaleCohomology/TraceMeans/Part02.lean) |
 | FundamentalGroups | 1 | [CharacterIndependence/FrobeniusElements](FrobeniusElements.lean) → [DrinfeldLemma/TensorProductLift](../../FundamentalGroups/DrinfeldLemma/TensorProductLift.lean) |
 | RepresentationTheory | 1 | [CharacterIndependence/TwistedCombinations](TwistedCombinations.lean) → [CliffordTheory/GeometricLimit](../../RepresentationTheory/CliffordTheory/GeometricLimit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

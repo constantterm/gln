@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [FontaineMazur/Tr
 
 [Integrality/Main](Main.lean) → [Traces/Main](../Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L116) at line 116
+## Statement of `exists_denominator`
 
-~~~lean
-theorem exists_integralTraces (bounded : R.BoundedConductor) (small : R.SmallTraces) :
-~~~
+In this directory, [Integrality.PowerSums](PowerSums.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PowerSums.lean](PowerSums.lean#L142) at line 142
+- $\lbrace A : \mathsf{Submodule} \thinspace \mathbb{Z} \thinspace K \rbrace$
 
-~~~lean
-theorem exists_forall_isIntegral {A : Submodule ℤ K} (fg : A.FG) :
-~~~
+- $( \mathsf{fg} : A . \mathsf{FG} )$
+
+The conclusion is
+
+$$
+\exists D : \mathbb{N} , 0 \lt D \land \forall a \in A , \mathsf{IsIntegral} \thinspace \mathbb{Q} \thinspace a \to \mathsf{IsIntegral} \thinspace \mathbb{Z} \thinspace ( D \cdot a )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_denominator
+    {A : Submodule ℤ K}
+    (fg : A.FG) :
+    ∃ D : ℕ, 0 < D ∧ ∀ a ∈ A, IsIntegral ℚ a → IsIntegral ℤ (D * a)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["PowerSums"]
+    m2["Main"]
+    m3["FewPoles"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [Integrality.PowerSums](PowerSums.lean) · [Integrality.Main](Main.lean) · [Poles.FewPoles](../../DeRham/Integrality/Poles/FewPoles.lean)
 
 ## Files here
 
@@ -58,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | DeRham | 2 | [Integrality/Main](Main.lean) → [Poles/NoPoles](../../DeRham/Integrality/Poles/NoPoles.lean) |
 | Main.lean | 1 | [Integrality/Main](Main.lean) → [Traces/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

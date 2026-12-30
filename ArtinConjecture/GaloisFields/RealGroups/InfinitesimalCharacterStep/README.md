@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [InfinitesimalCharacterStep/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L57) at line 57
+## Statement of `q_pos`
 
-~~~lean
-theorem ArtinGalois.AutomorphyLiftingGlobalData.stepInfinitesimalOfCuspidal_holds : ArtinGalois.AutomorphyLiftingGlobalData.StepInfinitesimalOfCuspidal := by
-~~~
+In this directory, [InfinitesimalCharacterStep.SatakeOfFiniteVector](SatakeOfFiniteVector.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StepFromParameters.lean](StepFromParameters.lean#L64) at line 64
+- $( v : \mathbf{N1} . \mathsf{Pl} \thinspace k )$
 
-~~~lean
-theorem qz_stepPar_eq_map_stepW (b κ : ℕ) :
-~~~
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+0 \lt \mathbf{N1} . q \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem q_pos
+    (v : RamanujanSelberg.Pl k) :
+    0 < RamanujanSelberg.q v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ArchimedeanParameter"]
+    m1["SatakeOfFiniteVector"]
+    m2["FiniteVectors"]
+    m3["LocalHeckeOperators"]
+    m4["StepFromParameters"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[InfinitesimalCharacterStep.ArchimedeanParameter](ArchimedeanParameter.lean) · [InfinitesimalCharacterStep.SatakeOfFiniteVector](SatakeOfFiniteVector.lean) · [CuspFormVectors.FiniteVectors](../../../../Functoriality/SmallRank/AutomorphicForms/CuspFormVectors/FiniteVectors.lean) · [CuspFormVectors.LocalHeckeOperators](../../../../Functoriality/SmallRank/AutomorphicForms/CuspFormVectors/LocalHeckeOperators.lean) · [InfinitesimalCharacterStep.StepFromParameters](StepFromParameters.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFieldsProofs | 1 | [InfinitesimalCharacterStep/Main](Main.lean) → [HodgeTateWeights/Main](../../../AllFieldsProofs/AdelicLevels/HodgeTateWeights/Main.lean) |
 | ArchimedeanParameter | 1 | [InfinitesimalCharacterStep/ArchimedeanParameter](ArchimedeanParameter.lean) → [ArchimedeanParameter/RealParameter](../ArchimedeanParameter/RealParameter.lean) |
 | ClassFieldTheory | 1 | [InfinitesimalCharacterStep/StepFromParameters](StepFromParameters.lean) → [SmallPlaceValues/WeightsAtInfinity](../../ClassFieldTheory/SmallPlaceValues/WeightsAtInfinity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

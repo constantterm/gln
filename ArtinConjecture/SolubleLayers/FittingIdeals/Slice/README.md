@@ -16,17 +16,43 @@ One exit from this directory is [MatrixLemmas](MatrixLemmas.lean), imported by [
 
 [Slice/MatrixLemmas](MatrixLemmas.lean) → [Divisibility/DeepPrimes](../../LinearMethod/GaloisRepresentations/Divisibility/DeepPrimes.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MatrixLemmas.lean](MatrixLemmas.lean#L85) at line 85
+## Statement of `exists_mul_mul_self`
 
-~~~lean
-theorem charpoly_eq_of_inverse [IsDomain Λ] {M N N' : Matrix ν ν Λ} (hN : N' * N = 1) {c : Λ}
-~~~
+In this directory, [Slice.Blocks](Blocks.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Axis.lean](Axis.lean#L97) at line 97
+- $( T : \mathsf{End} \thinspace \kappa \thinspace V )$
 
-~~~lean
-theorem charpolyRev_permutationModuleBar_dvd (κ : Type) [Field κ] [CharP κ p] (g : D.GK) :
-~~~
+The conclusion is
+
+$$
+\exists S : \mathsf{End} \thinspace \kappa \thinspace V , T \cdot S \cdot T = T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mul_mul_self
+    (T : End κ V) :
+    ∃ S : End κ V, T * S * T = T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Blocks"]
+    m1["TwoVariableDeformation"]
+    m2["FixedPrimes"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[Slice.Blocks](Blocks.lean) · [Slice.TwoVariableDeformation](TwoVariableDeformation.lean) · [Slice.FixedPrimes](FixedPrimes.lean)
 
 ## Files here
 
@@ -72,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFieldsProofs | 1 | [Slice/MatrixLemmas](MatrixLemmas.lean) → [SimpleZeros/FrobeniusLinearAlgebra](../../../AllFieldsProofs/BlockStep/SimpleZeros/FrobeniusLinearAlgebra.lean) |
 | HeckeFamily | 1 | [Slice/Main](Main.lean) → [HeckeFamily/Determinant](../HeckeFamily/Determinant.lean) |
 | TwistPolynomials | 1 | [Slice/FrobeniusPolynomials](FrobeniusPolynomials.lean) → [GroundField/ResidueAxis](../../TwistPolynomials/GroundField/ResidueAxis.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

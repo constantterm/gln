@@ -16,17 +16,56 @@ One exit from this directory is [Defs](Defs.lean), imported by [FontaineMazur/Ch
 
 [Cover/Defs](Defs.lean) → [Character/Continuation](../Continuation.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L13) at line 13
+## Statement of `apply_mul_eq`
 
-~~~lean
-structure IsList (bad : Finset ℕ) (q : Gal(Ω/ℚ) →* Q) (w : (Gal(Ω/ℚ) → PadicAlgCl ℓ) → ℕ)
-~~~
+In this directory, [Cover.Faithful](Faithful.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Existence.lean](Existence.lean#L6) at line 6
+- $( h \tau : \tau \in \mathsf{list} )$
 
-~~~lean
-theorem IsList.exists_isCover {Ω : Type} [Field Ω] [CharZero Ω] [IsGalois ℚ Ω] [IsAlgClosed Ω] {ℓ : ℕ} [Fact ℓ.Prime]
-~~~
+- $\lbrace \kappa : K \rbrace$
+
+- $( \mathsf{eq} : f \thinspace \tau \thinspace \kappa = f \thinspace \tau \thinspace 1 )$
+
+- $( k : K )$
+
+The conclusion is
+
+$$
+f \thinspace \tau \thinspace ( \kappa \cdot k ) = f \thinspace \tau \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem apply_mul_eq
+    (hτ : τ ∈ list)
+    {κ : K}
+    (eq : f τ κ = f τ 1)
+    (k : K) :
+    f τ (κ * k) = f τ k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LargePrimes"]
+    m1["Faithful"]
+    m2["Means"]
+    m3["CauchyEquality"]
+    m4["OnePrime"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Cover.LargePrimes](LargePrimes.lean) · [Cover.Faithful](Faithful.lean) · [Character.Means](../Means.lean) · [Compact.CauchyEquality](../Compact/CauchyEquality.lean) · [Cover.OnePrime](OnePrime.lean)
 
 ## Subdirectories
 
@@ -71,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Local | 2 | [Cover/Existence](Existence.lean) → [Towers/Sheets](../../Local/Towers/Sheets.lean) |
 | Continuation.lean | 1 | [Cover/Defs](Defs.lean) → [Character/Continuation](../Continuation.lean) |
 | Realisation.lean | 1 | [Cover/Existence](Existence.lean) → [Character/Realisation](../Realisation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

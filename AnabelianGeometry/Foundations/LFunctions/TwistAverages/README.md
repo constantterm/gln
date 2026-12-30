@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CuspFor
 
 [TwistAverages/Main](Main.lean) → [CuspFormsGLn/Part07](../../Assembly/CuspFormsGLn/Part07.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L43) at line 43
+## Statement of `val_mem_sS_iff`
 
-~~~lean
-theorem twistAverage_of_lemmas : R0 → RayCharacterTwistNoSelfTwist → ExistsAuxiliaryCommGroup → RankinSelbergZerosPolesLocation → JacquetShalikaBound₄ → R3 → CuspidalLargePrimeEstimate := by
-~~~
+In this directory, [TwistAverages.Main](Main.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L94) at line 94
+- $( S : \mathsf{Finset} \thinspace ( P \thinspace \mathsf{ka} \thinspace K ) )$
 
-~~~lean
-theorem preimage_sum_le_of_character_sums (io : Om →+* ℂ) (T : Finset X) (w : X → ℝ) (hw : ∀ x, 0 ≤ w x) (g : X → G)
-~~~
+- $( V : P \thinspace \mathsf{ka} \thinspace K )$
+
+The conclusion is
+
+$$
+V . 1 \in \mathsf{sS} \thinspace S \leftrightarrow V \in S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem val_mem_sS_iff
+    (S : Finset (P ka K))
+    (V : P ka K) :
+    V.1 ∈ sS S ↔ V ∈ S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PrimeDegreeEstimate"]
+    m1["Main"]
+    m2["HoweMean"]
+    m3["PlacesOfGivenDegree"]
+    m4["Part07"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TwistAverages.PrimeDegreeEstimate](PrimeDegreeEstimate.lean) · [TwistAverages.Main](Main.lean) · [CuspFormsGLn.HoweMean](../../Statements/CuspFormsGLn/HoweMean.lean) · [DivisorFiniteness.PlacesOfGivenDegree](../../Curves/DivisorFiniteness/PlacesOfGivenDegree.lean) · [CuspFormsGLn.Part07](../../Assembly/CuspFormsGLn/Part07.lean)
 
 ## Files here
 
@@ -56,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 3 | [TwistAverages/Part01](Part01.lean) → [CuspFormsGLn/Part10](../../AutomorphicForms/CuspFormsGLn/Part10.lean) |
 | Assembly | 1 | [TwistAverages/Main](Main.lean) → [CuspFormsGLn/Part07](../../Assembly/CuspFormsGLn/Part07.lean) |
 | RankinSelberg | 1 | [TwistAverages/Part01](Part01.lean) → [RankinSelberg/Poles](../RankinSelberg/Poles.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

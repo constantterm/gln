@@ -16,17 +16,52 @@ One exit from this directory is [CupProductNondegenerate](CupProductNondegenerat
 
 [FundamentalGroupType/CupProductNondegenerate](CupProductNondegenerate.lean) → [GraphOfGroups/ClosedSurfaceGroup](../../ClosedProPNodal/GraphOfGroups/ClosedSurfaceGroup.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CupProductNondegenerate.lean](CupProductNondegenerate.lean#L16) at line 16
+## Statement of `flagGroupGenerator_eq`
 
-~~~lean
-theorem cupProduct_nondegenerate_graph : CupProductNondegenerateOnGraph p := by
-~~~
+In this directory, [FundamentalGroupType.HomomorphismsOnGenerators](HomomorphismsOnGenerators.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L57) at line 57
+- $( v : \mathsf{Fin} \thinspace ( S . r + 1 ) )$
 
-~~~lean
-theorem graph_fundamentalGroup_type : Type_Cut p := by
-~~~
+- $( b : S . \mathsf{Fa} \thinspace v )$
+
+Here $\mathbf{N1}$ denotes `flagGroupGenerator`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace y \thinspace i \thinspace b . 1 = i \thinspace v \thinspace ( y \thinspace v \thinspace b )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem flagGroupGenerator_eq
+    (v : Fin (S.r + 1))
+    (b : S.Fa v) :
+    flagGroupGenerator y i b.1 = i v (y v b)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["Homomorphisms<br/>OnGenerators"]
+    m2["CentralCorrections"]
+    m3["HeisenbergGroupMaps"]
+    m4["ImageGraph"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[NodalDataConverse.IntermediateStatements](../IntermediateStatements.lean) · [FundamentalGroupType.HomomorphismsOnGenerators](HomomorphismsOnGenerators.lean) · [FundamentalGroupType.CentralCorrections](CentralCorrections.lean) · [FundamentalGroupType.HeisenbergGroupMaps](HeisenbergGroupMaps.lean) · [Assembly.ImageGraph](../Assembly/ImageGraph.lean)
 
 ## Files here
 
@@ -62,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ClosedProPNodal | 2 | [FundamentalGroupType/CupProductNondegenerate](CupProductNondegenerate.lean) → [GraphOfGroups/ClosedSurfaceGroup](../../ClosedProPNodal/GraphOfGroups/ClosedSurfaceGroup.lean) |
 | GraphFundamentalGroup.lean | 2 | [FundamentalGroupType/CupProductNondegenerate](CupProductNondegenerate.lean) → [NodalDataConverse/GraphFundamentalGroup](../GraphFundamentalGroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

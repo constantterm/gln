@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [PCurvature/Conju
 
 [RationalMaps/Main](Main.lean) → [ConjugateConnections/ConjugateMonodromy](../ConjugateMonodromy.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L59) at line 59
+## Statement of `eval_mul_matrix`
 
-~~~lean
-theorem Isomonodromic.equivalent (h : Isomonodromic S.q S.A q A) (hS : S.Tame) (hG : Galochkin q A) : Equivalent S.q S.A q A :=
-~~~
+In this directory, [RationalMaps.LocalMeromorphy](LocalMeromorphy.lean#L59) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PuiseuxTruncation.lean](PuiseuxTruncation.lean#L11) at line 11
+- $( M \thinspace N : \mathsf{Matrix} \thinspace \iota \thinspace \iota \thinspace \mathbb{C} [ X ] )$
 
-~~~lean
-theorem regular_of_puiseux {u : K[X]} {B : Matrix ι ι K[X]} (hu : u ≠ 0) (h : Puiseux u B) : Regular u B := by
-~~~
+- $( t : \mathbb{C} )$
+
+The conclusion is
+
+$$
+( M \cdot N ) . \mathsf{map} \thinspace ( \mathsf{eval} \thinspace t ) = M . \mathsf{map} \thinspace ( \mathsf{eval} \thinspace t ) \cdot N . \mathsf{map} \thinspace ( \mathsf{eval} \thinspace t )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eval_mul_matrix
+    (M N : Matrix ι ι ℂ[X])
+    (t : ℂ) :
+    (M * N).map (eval t) = M.map (eval t) * N.map (eval t)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["LocalMeromorphy"]
+    m2["Meromorphy"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[KatzTheorems.Defs](../../KatzTheorems/Defs.lean) · [RationalMaps.LocalMeromorphy](LocalMeromorphy.lean) · [KatzTheorems.Meromorphy](../../KatzTheorems/Meromorphy.lean) · [RationalMaps.Main](Main.lean)
 
 ## Files here
 
@@ -56,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ConjugateMonodromy.lean | 1 | [RationalMaps/Main](Main.lean) → [ConjugateConnections/ConjugateMonodromy](../ConjugateMonodromy.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

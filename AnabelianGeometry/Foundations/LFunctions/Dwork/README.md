@@ -16,17 +16,57 @@ One exit from this directory is [GroupRingTrace](GroupRingTrace.lean), imported 
 
 [Dwork/GroupRingTrace](GroupRingTrace.lean) → [ProductFormula/Assembly](../ProductFormula/Assembly.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GroupRingTrace.lean](GroupRingTrace.lean#L53) at line 53
+## Statement of `mem_Fq_iff_fx`
 
-~~~lean
-theorem groupRingSeriesDetEqOne_holds : GroupRingSeriesDetEqOne := by
-~~~
+In this directory, [Dwork.UnitRoot](UnitRoot.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ArtinHasse.lean](ArtinHasse.lean#L73) at line 73
+- $[ \mathsf{CharP} \thinspace ( \mathsf{Cl} \thinspace K ) \thinspace C . p ]$
 
-~~~lean
-theorem artinHasseSplitting_holds : ArtinHasseSplitting := by
-~~~
+- $\lbrace e : \mathbb{N} \rbrace$
+
+- $\lbrace x : \mathsf{Cl} \thinspace K \rbrace$
+
+Here $\mathbf{N1}$ denotes `FrobeniusFixedConstants`.
+
+The conclusion is
+
+$$
+x \in \mathbf{N1}_{2} \thinspace C \thinspace e \leftrightarrow \mathsf{Fx} \thinspace C \thinspace e \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_Fq_iff_fx
+    [CharP (Cl K) C.p]
+    {e : ℕ}
+    {x : Cl K} :
+    x ∈ FrobeniusFixedConstants₂ C e ↔ Fx C e x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Approximation"]
+    m1["UnitRoot"]
+    m2["FiniteExtension"]
+    m3["LangTheorem"]
+    m4["ExponentialSums"]
+    m5["Dwork"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Dwork.Approximation](Approximation.lean) · [Dwork.UnitRoot](UnitRoot.lean) · [Dwork.FiniteExtension](FiniteExtension.lean) · [Dwork.LangTheorem](LangTheorem.lean) · [Dwork.ExponentialSums](ExponentialSums.lean) · [UnramifiedCorrespondence.Dwork](../../Assembly/UnramifiedCorrespondence/Dwork.lean)
 
 ## Files here
 
@@ -84,5 +124,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 4 | [Dwork/ArtinHasse](ArtinHasse.lean) → [UnramifiedCorrespondence/CountingStatements](../../Assembly/UnramifiedCorrespondence/CountingStatements.lean) |
 | GaloisRepresentations | 1 | [Dwork/RamifiedWittVectors](RamifiedWittVectors.lean) → [SlopeDecomposition/Part01](../../GaloisRepresentations/SlopeDecomposition/Part01.lean) |
 | ProductFormula | 1 | [Dwork/GroupRingTrace](GroupRingTrace.lean) → [ProductFormula/Assembly](../ProductFormula/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

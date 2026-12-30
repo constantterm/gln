@@ -16,17 +16,48 @@ One exit from this directory is [Existence](Existence.lean), imported by [Genera
 
 [QuadraticCharacter/Existence](Existence.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L16) at line 16
+## Statement of `exists_EL_complex_ne_zero`
 
-~~~lean
-theorem main : WhittakerExponentBound.St_cS → GammaMultiplicativity.St_triv → RankinSelbergIntegrals.St_G3 → WhittakerExponentBound.St_cL → GodementJacquet.CuspidalSumHasNoShift → GodementJacquet.St_sq …
-~~~
+In this directory, [QuadraticCharacter.GammaDuplication](GammaDuplication.lean#L67) gives the following theorem. Section variables and instances remain in scope.
 
-From [RealCharacter.lean](RealCharacter.lean#L49) at line 49
+Here $\mathbf{N1}$ denotes `GaussianGammaProductLeft`.
 
-~~~lean
-theorem main : AdelicAnalysis.St_char → TotallyRealRankOneCharacter := by
-~~~
+The conclusion is
+
+$$
+\exists s , \mathbf{N1} \thinspace \mathbb{C} \thinspace \lbrace ( 0 , 0 ) \rbrace \thinspace s \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_EL_complex_ne_zero :
+    ∃ s, GaussianGammaProductLeft ℂ {(0, 0)} s ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RealGammaFactors"]
+    m1["GammaDuplication"]
+    m2["EntireQuotient"]
+    m3["ParameterAtInfinity"]
+    m4["IntegralMatrixIndicator"]
+    m5["KernelsForCoefficients"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[ArchimedeanParameters.RealGammaFactors](../../../ArchimedeanParameters/RealGammaFactors.lean) · [QuadraticCharacter.GammaDuplication](GammaDuplication.lean) · [GodementJacquet.EntireQuotient](../GodementJacquet/EntireQuotient.lean) · [QuadraticCharacter.ParameterAtInfinity](ParameterAtInfinity.lean) · [SphericalZetaIntegral.IntegralMatrixIndicator](../../SphericalZetaIntegral/IntegralMatrixIndicator.lean) · [FunctionalEquationKernels.KernelsForCoefficients](../../ArchimedeanModels/LFunctions/FunctionalEquationKernels/KernelsForCoefficients.lean)
 
 ## Files here
 
@@ -69,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanModels | 1 | [QuadraticCharacter/GammaDuplication](GammaDuplication.lean) → [FunctionalEquationKernels/KernelsForCoefficients](../../ArchimedeanModels/LFunctions/FunctionalEquationKernels/KernelsForCoefficients.lean) |
 | FunctionalEquationLevel | 1 | [QuadraticCharacter/GammaDuplication](GammaDuplication.lean) → [FunctionalEquationLevel/EntireLocalFactors](../../FunctionalEquationLevel/EntireLocalFactors.lean) |
 | SphericalZetaIntegral | 1 | [QuadraticCharacter/GammaDuplication](GammaDuplication.lean) → [SphericalZetaIntegral/IntegralMatrixIndicator](../../SphericalZetaIntegral/IntegralMatrixIndicator.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

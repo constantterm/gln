@@ -16,17 +16,49 @@ One exit from this directory is [Vertices](Vertices.lean), imported by [Deformat
 
 [Building/Vertices](Vertices.lean) → [Tubes/LimitDeformation](../../Deformation/Tubes/LimitDeformation.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Vertices.lean](Vertices.lean#L67) at line 67
+## Statement of `spread_eq_one_of_mem`
 
-~~~lean
-theorem spread_eq_one_of_iwahori (h : ∀ i j, ‖δ i j‖₊ ≤ 1 ∧ (i < j → ‖δ i j‖₊ < 1)) (M : z ∈ chamber) : spread (δ • z) z = 1 := by
-~~~
+In this directory, [Building.Vertices](Vertices.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Peaks.lean](Peaks.lean#L157) at line 157
+- $( h : y \in \mathsf{region} \thinspace ( \mathsf{Hs} \thinspace m ) \thinspace 0 )$
 
-~~~lean
-theorem exists_centre : ∃ c > (0 : ℝ), ∃ K : ℝ≥0, ∀ (n) (γ : Fin n → GL (Fin (m + 1)) ℚ_[ℓ]), ∃ x, ∀ z,
-~~~
+The conclusion is
+
+$$
+\mathsf{spread} \thinspace z \thinspace y = 1 \leftrightarrow z \in \mathsf{region} \thinspace ( \mathsf{Hs} \thinspace m ) \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem spread_eq_one_of_mem
+    (h : y ∈ region (Hs m) 0) :
+    spread z y = 1 ↔ z ∈ region (Hs m) 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MaximumPrinciple"]
+    m1["Vertices"]
+    m2["Peaks"]
+    m3["LimitDeformation"]
+    m4["CanonicalWeight"]
+    m5["PullbackJets"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Building.MaximumPrinciple](MaximumPrinciple.lean) · [Building.Vertices](Vertices.lean) · [Building.Peaks](Peaks.lean) · [Tubes.LimitDeformation](../../Deformation/Tubes/LimitDeformation.lean) · [HalfSpace.CanonicalWeight](../CanonicalWeight.lean) · [Lists.PullbackJets](../../Lamination/Lists/PullbackJets.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Vertex | 3 | [Building/MaximumPrinciple](MaximumPrinciple.lean) → [Vertex/Filtration](../Vertex/Filtration.lean) |
 | Lamination | 2 | [Building/Peaks](Peaks.lean) → [Cells/LagrangeInterpolation](../../Lamination/Cells/LagrangeInterpolation.lean) |
 | CanonicalWeight.lean | 1 | [Building/Vertices](Vertices.lean) → [HalfSpace/CanonicalWeight](../CanonicalWeight.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

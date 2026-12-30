@@ -16,17 +16,54 @@ One exit from this directory is [Homeomorphism](Homeomorphism.lean), imported by
 
 [RingAutomorphisms/Homeomorphism](Homeomorphism.lean) → [Assembly/FixedPrimesPreliminaries](../../../SolubleLayers/LinearMethod/Assembly/FixedPrimesPreliminaries.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Homeomorphism.lean](Homeomorphism.lean#L19) at line 19
+## Statement of `idem01`
 
-~~~lean
-theorem ArtinGalois.HarmonicFormComparison.adHomeo_holds : ArtinGalois.HarmonicFormComparison.AdHomeo := by
-~~~
+In this directory, [RingAutomorphisms.Idempotents](Idempotents.lean#L107) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PlacePermutation.lean](PlacePermutation.lean#L110) at line 110
+- $\lbrace R : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem ArtinGalois.HarmonicFormComparison.adPerm_holds : ArtinGalois.HarmonicFormComparison.AdPerm := by
-~~~
+- $[ \mathsf{Field} \thinspace R ]$
+
+- $\lbrace x : R \rbrace$
+
+- $( h : x \cdot x = x )$
+
+The conclusion is
+
+$$
+x = 0 \lor x = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem idem01
+    {R : Type}
+    [Field R]
+    {x : R}
+    (h : x * x = x) :
+    x = 0 ∨ x = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisAction"]
+    m1["Idempotents"]
+    m2["SatakeUniqueness"]
+    m3["PlacePermutation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[InvariantForms.GaloisAction](../../Families/InvariantForms/GaloisAction.lean) · [RingAutomorphisms.Idempotents](Idempotents.lean) · [CochainModel.SatakeUniqueness](../../Statements/CochainModel/SatakeUniqueness.lean) · [RingAutomorphisms.PlacePermutation](PlacePermutation.lean)
 
 ## Files here
 
@@ -56,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AutomorphicForms | 2 | [RingAutomorphisms/Homeomorphism](Homeomorphism.lean) → [SignLemma/FromHypotheses](../../AutomorphicForms/SignLemma/FromHypotheses.lean) |
 | SolubleLayers | 2 | [RingAutomorphisms/Homeomorphism](Homeomorphism.lean) → [Assembly/FixedPrimesPreliminaries](../../../SolubleLayers/LinearMethod/Assembly/FixedPrimesPreliminaries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

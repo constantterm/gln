@@ -16,17 +16,46 @@ One exit from this directory is [SingularTerms](SingularTerms.lean), imported by
 
 [TraceWeights/SingularTerms](SingularTerms.lean) → [CuspFormsGLn/HoweVectors](../CuspFormsGLn/HoweVectors.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SingularTerms.lean](SingularTerms.lean#L9) at line 9
+## Statement of `nm_zero`
 
-~~~lean
-abbrev PlaceIndexedVector (ka K I : Type) [Field ka] [Field K] [Algebra ka K] := I → P ka K → K
-~~~
+In a related module on the import path, [ConverseTheorem.Part05](../../AutomorphicForms/ConverseTheorem/Part05.lean#L55) gives the following theorem. Section variables and instances remain in scope.
 
-From [EventuallyPeriodicSeries.lean](EventuallyPeriodicSeries.lean#L6) at line 6
+The conclusion is
 
-~~~lean
-abbrev DoubleCosetQuotient₃ := Quot fun g g' : G => ∃ γ ∈ Γ, ∃ h ∈ J, g' = γ * g * h
-~~~
+$$
+\mathsf{Gd} \thinspace \Gamma \thinspace J_{0} \thinspace ( 0 : G \to \mathsf{Om} ) \land \mathsf{nm} \thinspace \Gamma \thinspace J_{0} \thinspace ( 0 : G \to \mathsf{Om} ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nm_zero :
+    Gd Γ J₀ (0 : G → Om) ∧ nm Γ J₀ (0 : G → Om) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EventuallyPeriodicSeries"]
+    m1["Part05"]
+    m2["SingularTerms"]
+    m3["CharacterVanishing"]
+    m4["WeightedCosetSum"]
+    m5["EigenformDecomposition"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+    m0 --> m4
+    m1 --> m5
+```
+
+[TraceWeights.EventuallyPeriodicSeries](EventuallyPeriodicSeries.lean) · [ConverseTheorem.Part05](../../AutomorphicForms/ConverseTheorem/Part05.lean) · [TraceWeights.SingularTerms](SingularTerms.lean) · [DoubleCosetMass.CharacterVanishing](../../GroupTheory/DoubleCosetMass/CharacterVanishing.lean) · [HeckeRelations.WeightedCosetSum](../../TraceFormula/HeckeRelations/WeightedCosetSum.lean) · [ConverseTheorem.EigenformDecomposition](../../AutomorphicForms/ConverseTheorem/EigenformDecomposition.lean)
 
 ## Files here
 
@@ -63,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FunctionFieldReconstruction | 1 | [TraceWeights/CuspEigenvalue](CuspEigenvalue.lean) → [FunctionFieldReconstruction/FixedFieldStatements](../FunctionFieldReconstruction/FixedFieldStatements.lean) |
 | GroupTheory | 1 | [TraceWeights/EventuallyPeriodicSeries](EventuallyPeriodicSeries.lean) → [DoubleCosetMass/CharacterVanishing](../../GroupTheory/DoubleCosetMass/CharacterVanishing.lean) |
 | TraceFormula | 1 | [TraceWeights/EventuallyPeriodicSeries](EventuallyPeriodicSeries.lean) → [HeckeRelations/WeightedCosetSum](../../TraceFormula/HeckeRelations/WeightedCosetSum.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

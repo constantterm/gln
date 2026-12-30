@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [AllDegrees/Words
 
 [Frame/Main](Main.lean) → [Words/Main](../Main.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `mul_frameShift_neg`
 
-~~~lean
-theorem frameLengths : FrameLengths :=
-~~~
+In this directory, [Frame.FrameRows](FrameRows.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WordsUnderLatticeMaps.lean](WordsUnderLatticeMaps.lean#L42) at line 42
+- $( \mathsf{dep} : \iota \to \mathbb{N} )$
 
-~~~lean
-theorem wordNearEq (h : WordLeftLimit) : WordNearEq := by
-~~~
+- $( y : \iota \to \mathsf{Witt} \thinspace p )$
+
+The conclusion is
+
+$$
+\mathsf{frameShift} \thinspace \mathsf{dep} \thinspace y \cdot \mathsf{frameShift} \thinspace \mathsf{dep} \thinspace ( - y ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mul_frameShift_neg
+    (dep : ι → ℕ)
+    (y : ι → Witt p) :
+    frameShift dep y * frameShift dep (-y) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["FrameRows"]
+    m2["Frame.Main"]
+    m3["Words.Main"]
+    m4["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Frame.Statement](Statement.lean) · [Frame.FrameRows](FrameRows.lean) · [Frame.Main](Main.lean) · [Words.Main](../Main.lean) · [Frame.Assembly](Assembly.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Frame/Main](Main.lean) → [Words/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

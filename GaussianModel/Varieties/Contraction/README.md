@@ -16,17 +16,53 @@ One exit from this directory is [IntegralPlaces/IntegralOperators](IntegralPlace
 
 [IntegralPlaces/IntegralOperators](IntegralPlaces/IntegralOperators.lean) → [Places/OperatorExponents](../../Arakelov/Places/OperatorExponents.lean) → … 10 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [IntegralPlaces/IntegralOperators.lean](IntegralPlaces/IntegralOperators.lean#L216) at line 216
+## Statement of `exists_small`
 
-~~~lean
-theorem lenTo_dom_le (a : x ∈ integralOperators₂ v) (b : Bdl y.graph) (h : Indep x.graph y.graph) (p : 0 ≤ t) (l : tail (im (asMap x)) v t = 1) :
-~~~
+In this directory, [Contraction.TestVanishing](TestVanishing.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntegralPlaces/Main.lean](IntegralPlaces/Main.lean#L130) at line 130
+- $( K : \mathbb{R} )$
 
-~~~lean
-theorem Root.exists_residue {v} (ρ : Root D v) : ∃ (N : NeumannAlg Qbar) (φ : ρ.O →ₐ[Qbar] N), φ (Hat.of ρ.π) = 0 ∧ ∀ x, ‖φ (Hat.of x)‖ = 1 - tail (im (asMap x.1)) v 0 := by
-~~~
+- $\lbrace \varepsilon : \mathbb{R} \rbrace$
+
+- $( p : 0 \lt \varepsilon )$
+
+The conclusion is
+
+$$
+\exists \delta \gt 0 , \delta \le 1 \land K \cdot \delta \lt \varepsilon
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_small
+    (K : ℝ)
+    {ε : ℝ}
+    (p : 0 < ε) :
+    ∃ δ > 0, δ ≤ 1 ∧ K * δ < ε
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ThickDiagonal"]
+    m1["TestVanishing"]
+    m2["Span"]
+    m3["SpecialCycles"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[IntersectionNumbers.ThickDiagonal](IntersectionNumbers/ThickDiagonal.lean) · [Contraction.TestVanishing](TestVanishing.lean) · [Contraction.Span](Span.lean) · [Contraction.SpecialCycles](SpecialCycles.lean) · [Contraction.Main](Main.lean)
 
 ## Subdirectories
 
@@ -96,5 +132,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Fibre | 10 | [IntegralPlaces/Main](IntegralPlaces/Main.lean) → [Fibre/Residues](../Fibre/Residues.lean) |
 | Arakelov | 2 | [IntegralPlaces/IntegralOperators](IntegralPlaces/IntegralOperators.lean) → [Places/OperatorExponents](../../Arakelov/Places/OperatorExponents.lean) |
 | Transfer | 2 | [Contraction/Kernel](Kernel.lean) → [Transfer/MatricesAtPlaces](../Transfer/MatricesAtPlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

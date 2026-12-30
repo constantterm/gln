@@ -16,17 +16,50 @@ One exit from this directory is [TwoBlockReduction](TwoBlockReduction.lean), imp
 
 [LanglandsLemma/TwoBlockReduction](TwoBlockReduction.lean) → [SimpleModules/Isotypic](../../RepresentationTheory/SimpleModules/Isotypic.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TwoBlockReduction.lean](TwoBlockReduction.lean#L325) at line 325
+## Statement of `tb0`
 
-~~~lean
-theorem InducedModule.langlands_lemma_of_two_block_reduction : InducedModule.EvOn → InducedModule.TensorUniqueMaximalStable → InducedModule.UmO → InducedModule.SubmoduleCoefficientsNoLeadingTerm := Indu…
-~~~
+In this directory, [LanglandsLemma.TwoBlockReduction](TwoBlockReduction.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AnalyticCore.lean](AnalyticCore.lean#L562) at line 562
+- $\lbrace j \thinspace l : \mathbb{N} \rbrace$
 
-~~~lean
-theorem key (hβ : ∀ a b : Fin n, β.blk b < β.blk a ↔ b.val < j ∧ j ≤ a.val) (A : Adm χ ν (InducedFromLeviSubmodule o (tn M)) S) (b : Brk ν j)
-~~~
+- $\lbrace x : \mathsf{Fin} \thinspace ( j + l ) \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{tb} \thinspace j \thinspace l \thinspace x = 0 \leftrightarrow x . \mathsf{val} \lt j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tb0
+    {j l : ℕ}
+    {x : Fin (j + l)} :
+    tb j l x = 0 ↔ x.val < j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnalyticCore"]
+    m1["TwoBlockReduction"]
+    m2["Defs"]
+    m3["ReductionDefs"]
+    m4["Isotypic"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LanglandsLemma.AnalyticCore](AnalyticCore.lean) · [LanglandsLemma.TwoBlockReduction](TwoBlockReduction.lean) · [LanglandsLemma.Defs](Defs.lean) · [LanglandsLemma.ReductionDefs](ReductionDefs.lean) · [SimpleModules.Isotypic](../../RepresentationTheory/SimpleModules/Isotypic.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RepresentationTheory | 1 | [LanglandsLemma/TwoBlockReduction](TwoBlockReduction.lean) → [SimpleModules/Isotypic](../../RepresentationTheory/SimpleModules/Isotypic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

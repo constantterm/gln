@@ -16,17 +16,49 @@ One exit from this directory is [TwoTateTwists/PowerSeriesLift/TateBound](TwoTat
 
 [PowerSeriesLift/TateBound](TwoTateTwists/PowerSeriesLift/TateBound.lean) → [TwistedCohomology/TwistedOperator](../GaussFieldsAbelConverse/TwistedCohomology/TwistedOperator.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TwoTateTwists/PowerSeriesLift/TateBound.lean](TwoTateTwists/PowerSeriesLift/TateBound.lean#L10) at line 10
+## Statement of `padicLogLimit_one_atEveryPrime`
 
-~~~lean
-theorem tate_bound_cyclotomic_twist_of_ne_zero_atEveryPrime (hp3 : 2 ≤ p) {w : ℤ} (hw : w ≠ 0) (U : Subgroup (padicInertiaSubgroup p))
-~~~
+In this subtree, [WeightZero.DiscApproximation](AbelRelation/TorsionValues/WeightZero/DiscApproximation.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AbelRelation/TorsionValues/WeightZero/Cocycles.lean](AbelRelation/TorsionValues/WeightZero/Cocycles.lean#L10) at line 10
+- $( \mathsf{hp} : 2 \le p )$
 
-~~~lean
-theorem exists_mem_norm_cyclotomicChar_sub_one_eq_atEveryPrime (H : Subgroup (padicInertiaSubgroup p)) (hH : IsOpen (H : Set (padicInertiaSubgroup p))) : ∃ (γ : padicInertiaSubgroup p) (l : ℕ), γ ∈ H ∧ …
-~~~
+The conclusion is
+
+$$
+\mathsf{padicLogLimit} \thinspace p \thinspace 1 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem padicLogLimit_one_atEveryPrime
+    (hp : 2 ≤ p) :
+    padicLogLimit p 1 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Logarithm"]
+    m1["DiscApproximation"]
+    m2["Theorem"]
+    m3["Basic"]
+    m4["CharacterLogarithm"]
+    m5["TranslationProduct"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[WeightZero.Logarithm](AbelRelation/TorsionValues/WeightZero/Logarithm.lean) · [WeightZero.DiscApproximation](AbelRelation/TorsionValues/WeightZero/DiscApproximation.lean) · [CharacteristicP.Theorem](../../../AbsoluteGrothendieckConjecture/SenDataFromTilt/CharacteristicP/Theorem.lean) · [DifferenceQuotients.Basic](../../../AbsoluteGrothendieckConjecture/SenDataFromTilt/DifferenceQuotients/Basic.lean) · [PlaneJets.CharacterLogarithm](../CompleteCurvesLocalTheorem/PlaneJets/CharacterLogarithm.lean) · [SenExponential.TranslationProduct](../AllJets/SenExponential/TranslationProduct.lean)
 
 ## Subdirectories
 
@@ -55,5 +87,3 @@ theorem exists_mem_norm_cyclotomicChar_sub_one_eq_atEveryPrime (H : Subgroup (pa
 | AllJets | 2 | [WeightZero/DiscApproximation](AbelRelation/TorsionValues/WeightZero/DiscApproximation.lean) → [SenExponential/TranslationProduct](../AllJets/SenExponential/TranslationProduct.lean) |
 | DeterminantFactorization | 2 | [Logarithm/Defs](AbelRelation/Logarithm/Defs.lean) → [IntegralLogarithm/ValueAtCharacter](../DeterminantFactorization/IntegralLogarithm/ValueAtCharacter.lean) |
 | CompleteCurvesLocalTheorem | 1 | [WeightZero/DiscApproximation](AbelRelation/TorsionValues/WeightZero/DiscApproximation.lean) → [PlaneJets/CharacterLogarithm](../CompleteCurvesLocalTheorem/PlaneJets/CharacterLogarithm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

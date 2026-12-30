@@ -16,17 +16,49 @@ One exit from this directory is [Transport](Transport.lean), imported by [Densit
 
 [Model/Transport](Transport.lean) → [Marking/Conclusion](../../../../AllFields/EveryField/MainConjecture/Density/Marking/Conclusion.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Transport.lean](Transport.lean#L149) at line 149
+## Statement of `exists_field`
 
-~~~lean
-theorem exists_isSum [B.Over L.toSubgroup] [B.Over L₁.toSubgroup] (le : L ≤ K) (h₀ : a ∈ B.E₀) : ∃ f : _ → Multivectors.Position δ₁, Multivectors.IsSum a δ f ∧
-~~~
+In this directory, [Model.ClassGroupTwists](ClassGroupTwists.lean#L107) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Positions.lean](Positions.lean#L82) at line 82
+- $( h : P . \mathsf{Ok} \thinspace M )$
 
-~~~lean
-theorem isForm (h : c.IsBlk χ δ) {z : Multivectors.Multi δ} (alt : Multivectors.Alt z) : E.pre.IsForm L.toSubgroup χ fun x => z (E.pos δ x) where
-~~~
+The conclusion is
+
+$$
+\exists L : \mathsf{LimitField} \thinspace p , L . \mathsf{toSubgroup} = M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_field
+    (h : P.Ok M) :
+    ∃ L : LimitField p, L.toSubgroup = M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Positions"]
+    m1["ClassGroupTwists"]
+    m2["Defs"]
+    m3["WeilReciprocity"]
+    m4["Gaussian"]
+    m5["ArtinFormalism"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Model.Positions](Positions.lean) · [Model.ClassGroupTwists](ClassGroupTwists.lean) · [Model.Defs](Defs.lean) · [Blocks.WeilReciprocity](../../Blocks/WeilReciprocity.lean) · [Model.Gaussian](Gaussian.lean) · [Model.ArtinFormalism](ArtinFormalism.lean)
 
 ## Subdirectories
 
@@ -95,5 +127,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Boundary | 2 | [Model/ClassGroupTwists](ClassGroupTwists.lean) → [Boundary/Model](../Boundary/Model.lean) |
 | AllFields | 1 | [Model/Transport](Transport.lean) → [Marking/Conclusion](../../../../AllFields/EveryField/MainConjecture/Density/Marking/Conclusion.lean) |
 | Slice | 1 | [Model/DensePoints](DensePoints.lean) → [Slice/Purity](../../Slice/Purity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,57 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [ProjectiveLine/Main](Main.lean) → [TowersAndLogarithmicForms/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L20) at line 20
+## Statement of `mem_fixedField_iff_lineAction_atEveryPrime`
 
-~~~lean
-theorem projectiveLine_of_galoisTheory_atEveryPrime (hG : GaloisTheoryStatementAtEveryPrime p) : Line_Cut_atEveryPrime p := by
-~~~
+In this directory, [ProjectiveLine.Embedding](Embedding.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Embedding.lean](Embedding.lean#L83) at line 83
+- $( \mathsf{hE} : T . E = \top )$
 
-~~~lean
-theorem exists_embedding_algClosure_line_atEveryPrime (hG : GaloisTheoryStatementAtEveryPrime p) (hE : T.E = ⊤) {τ : T.KK} (h1 : Transcendental (Qb p) τ)
-~~~
+- $( V : \mathsf{Subgroup} \thinspace X . F )$
+
+- $( z : T . \mathsf{KK} )$
+
+Here $\mathbf{N1}$ denotes `lnAAtEveryPrime`.
+
+The conclusion is
+
+$$
+z \in T . M \thinspace V \leftrightarrow \forall d \in V , \mathbf{N1} \thinspace T \thinspace \mathsf{hE} \thinspace d \thinspace z = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_fixedField_iff_lineAction_atEveryPrime
+    (hE : T.E = ⊤)
+    (V : Subgroup X.F)
+    (z : T.KK) :
+    z ∈ T.M V ↔ ∀ d ∈ V, lnAAtEveryPrime T hE d z = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ActionOnRoots"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>TowersAndLogarithmicForms.ProjectiveLine.Embedding"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>TowersAndLogarithmicForms.ProjectiveLine.Embedding"]
+    m3["ProjectiveLine.Main"]
+    m4["CuspStabilizers.Main"]
+    m5["PowerRootsAtPlace"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[ProjectiveLine.ActionOnRoots](ActionOnRoots.lean) · [ProjectiveLine.Embedding](Embedding.lean) · [ProjectiveLine.Embedding](../../../../AbsoluteGrothendieckConjecture/TowersAndLogarithmicForms/ProjectiveLine/Embedding.lean) · [ProjectiveLine.Main](Main.lean) · [CuspStabilizers.Main](../CuspStabilizers/Main.lean) · [Conclusion.PowerRootsAtPlace](../../GenusBound/Conclusion/PowerRootsAtPlace.lean)
 
 ## Files here
 
@@ -59,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProPIsomorphisms | 2 | [ProjectiveLine/ActionOnRoots](ActionOnRoots.lean) → [TowerRestriction/Basic](../../ProPIsomorphisms/TowerRestriction/Basic.lean) |
 | CuspStabilizers | 1 | [ProjectiveLine/Embedding](Embedding.lean) → [CuspStabilizers/Main](../CuspStabilizers/Main.lean) |
 | Main.lean | 1 | [ProjectiveLine/Main](Main.lean) → [TowersAndLogarithmicForms/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

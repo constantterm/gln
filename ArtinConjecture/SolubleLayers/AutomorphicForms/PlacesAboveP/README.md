@@ -16,11 +16,52 @@ One exit from this directory is [DoubleCosets](DoubleCosets.lean), imported by [
 
 [PlacesAboveP/DoubleCosets](DoubleCosets.lean) → [Block/Existence](../../../AllFields/EveryField/Analysis/Block/Existence.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DoubleCosets.lean](DoubleCosets.lean#L131) at line 131
+## Statement of `exists_base`
 
-~~~lean
-theorem cyc_loc {u : 𝒦ˣ} {s : 𝒦.fixingSubgroup} (h : L.artin 𝒦 u = QuotientGroup.mk s) (n : ‖u.1‖ = 1) :
-~~~
+In this directory, [PlacesAboveP.DoubleCosets](DoubleCosets.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{hB} : B . \mathsf{IsStd} )$
+
+- $( \mathsf{seven} : 7 \le p )$
+
+The conclusion is
+
+$$
+\exists A : L . \mathsf{Base} \thinspace p , A . \mathsf{toZ} = B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_base
+    (hB : B.IsStd)
+    (seven : 7 ≤ p) :
+    ∃ A : L.Base p, A.toZ = B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ArtinMap"]
+    m1["DoubleCosets"]
+    m2["Adele"]
+    m3["StandardData"]
+    m4["Existence"]
+    m5["PlacesAboveP"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ZetaOperator.ArtinMap](../../LinearMethod/ZetaOperator/ArtinMap.lean) · [PlacesAboveP.DoubleCosets](DoubleCosets.lean) · [KroneckerCocycle.Adele](../../ZetaCocycles/KroneckerCocycle/Adele.lean) · [KroneckerCocycle.StandardData](../../ZetaCocycles/KroneckerCocycle/StandardData.lean) · [Block.Existence](../../../AllFields/EveryField/Analysis/Block/Existence.lean) · [CountingPlaces.PlacesAboveP](../../../AllFieldsProofs/AdelicLevels/CountingPlaces/PlacesAboveP.lean)
 
 ## Files here
 
@@ -47,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllFields | 1 | [PlacesAboveP/DoubleCosets](DoubleCosets.lean) → [Block/Existence](../../../AllFields/EveryField/Analysis/Block/Existence.lean) |
 | AllFieldsProofs | 1 | [PlacesAboveP/DoubleCosets](DoubleCosets.lean) → [CountingPlaces/PlacesAboveP](../../../AllFieldsProofs/AdelicLevels/CountingPlaces/PlacesAboveP.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

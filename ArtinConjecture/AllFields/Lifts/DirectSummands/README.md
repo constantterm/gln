@@ -16,17 +16,45 @@ One exit from this directory is [SmoothStalks/CommutativeAlgebra](SmoothStalks/C
 
 [SmoothStalks/CommutativeAlgebra](SmoothStalks/CommutativeAlgebra.lean) → [EdgeLemmas/PurePoint](../../EveryField/RankInduction/Purity/EdgeLemmas/PurePoint.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SmoothStalks/CommutativeAlgebra.lean](SmoothStalks/CommutativeAlgebra.lean#L122) at line 122
+## Statement of `congr`
 
-~~~lean
-theorem exists_stalk [IsRegularLocalRing R] [FFinite p R] (pr : Prime (p : R)) (e : R →+* k) : ∃ (D : Type) (_ : CommRing D) (_ : IsCNL D) (_ : IsDomain D) (i : R →+* D) (r : D →+* k),
-~~~
+In this directory, [DirectSummands.WordForms](WordForms.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SheetDefs.lean](SheetDefs.lean#L12) at line 12
+- $( q : M . \mathsf{act} \thinspace f = M . \mathsf{act} \thinspace f^{\prime} )$
 
-~~~lean
-structure Sheet (δ : S.Tor N →ₜ* Γ) (x : ArtinAllFields.Pt O Γ R) (𝔞 : Ideal R) : Prop where
-~~~
+The conclusion is
+
+$$
+\mathsf{form} \thinspace \psi \thinspace u \thinspace f = \mathsf{form} \thinspace \psi \thinspace u \thinspace f^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem congr
+    (q : M.act f = M.act f') :
+    form ψ u f = form ψ u f'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Algebra"]
+    m1["WordForms"]
+    m2["Defs"]
+    m3["GaloisDefs"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[WordAlgebra.Algebra](../WordAlgebra/Algebra.lean) · [DirectSummands.WordForms](WordForms.lean) · [HeckeEigensystems.Defs](../HeckeEigensystems/Defs.lean) · [HeckeEigensystems.GaloisDefs](../HeckeEigensystems/GaloisDefs.lean)
 
 ## Subdirectories
 
@@ -66,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryField | 1 | [SmoothStalks/CommutativeAlgebra](SmoothStalks/CommutativeAlgebra.lean) → [EdgeLemmas/PurePoint](../../EveryField/RankInduction/Purity/EdgeLemmas/PurePoint.lean) |
 | HeckeEigensystems | 1 | [DirectSummands/WordForms](WordForms.lean) → [HeckeEigensystems/Defs](../HeckeEigensystems/Defs.lean) |
 | LinkedCharacters | 1 | [DirectSummands/SheetDefs](SheetDefs.lean) → [LinkedCharacters/TorusStalkExtension](../LinkedCharacters/TorusStalkExtension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

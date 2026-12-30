@@ -16,17 +16,49 @@ One exit from this directory is [Assembly](Assembly.lean), imported by [Explicit
 
 [Statements/Assembly](Assembly.lean) → [BoundedExceptionalForm/Defs](../BoundedExceptionalForm/Defs.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Assembly.lean](Assembly.lean#L14) at line 14
+## Statement of `coeffNorm_neg`
 
-~~~lean
-def LangStarkDiscWithOf : Prop :=
-~~~
+In a related module on the import path, [Polynomials.PolynomialSize](../../../Vojta/Effective/Polynomials/PolynomialSize.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Sizes.lean](Sizes.lean#L12) at line 12
+- $( P : \mathsf{MvPolynomial} \thinspace \sigma \thinspace \mathbb{Z} )$
 
-~~~lean
-def PathArchimedeanHalf : Prop :=
-~~~
+The conclusion is
+
+$$
+\mathsf{coeffNorm} \thinspace ( - P ) = \mathsf{coeffNorm} \thinspace P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coeffNorm_neg
+    (P : MvPolynomial σ ℤ) :
+    coeffNorm (-P) = coeffNorm P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Bound"]
+    m1["PolynomialSize"]
+    m2["Defs"]
+    m3["Assembly"]
+    m4["BraidInequality"]
+    m5["Sizes"]
+    m0 --> m1
+    m0 --> m2
+    m3 --> m2
+    m4 --> m3
+    m5 --> m3
+```
+
+[Effective.Bound](../../../Vojta/Effective/Bound.lean) · [Polynomials.PolynomialSize](../../../Vojta/Effective/Polynomials/PolynomialSize.lean) · [BoundedExceptionalForm.Defs](../BoundedExceptionalForm/Defs.lean) · [Statements.Assembly](Assembly.lean) · [Statements.BraidInequality](BraidInequality.lean) · [Statements.Sizes](Sizes.lean)
 
 ## Files here
 
@@ -53,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | BoundedExceptionalForm | 1 | [Statements/Assembly](Assembly.lean) → [BoundedExceptionalForm/Defs](../BoundedExceptionalForm/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

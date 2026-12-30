@@ -16,17 +16,47 @@ One exit from this directory is [RankModuloPrime](RankModuloPrime.lean), importe
 
 [LargePrime/RankModuloPrime](RankModuloPrime.lean) → [Gauss/Main](../../Series/Gauss/Main.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [RankModuloPrime.lean](RankModuloPrime.lean#L119) at line 119
+## Statement of `exists_multiple`
 
-~~~lean
-theorem faithful : (old 𝒜).res.Faithful := .mk fun {ι _ _ _ _ _ _ _} A B a k => by
-~~~
+In this directory, [LargePrime.IntegralNumbers](IntegralNumbers.lean#L88) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenericDegree/Farey.lean](GenericDegree/Farey.lean#L103) at line 103
+- $( \alpha : \mathsf{Qbar} )$
 
-~~~lean
-theorem fareyBound (Y : Rules W) : FareyBound Y := by
-~~~
+The conclusion is
+
+$$
+\exists n : \mathbb{Z} , n \ne 0 \land \mathsf{IsIntegral} \thinspace \mathbb{Z} \thinspace ( n \cdot \alpha )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_multiple
+    (α : Qbar) :
+    ∃ n : ℤ, n ≠ 0 ∧ IsIntegral ℤ (n * α)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["IntegralNumbers"]
+    m2["FrameAction"]
+    m3["SeparatedOrbits"]
+    m4["ResidueModulus"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[LargePrime.Defs](Defs.lean) · [LargePrime.IntegralNumbers](IntegralNumbers.lean) · [LargePrime.FrameAction](FrameAction.lean) · [LargePrime.SeparatedOrbits](SeparatedOrbits.lean) · [Cover.ResidueModulus](../Cover/ResidueModulus.lean)
 
 ## Subdirectories
 
@@ -79,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Frames | 4 | [Limit/AbstractLeaf](GenericDegree/Limit/AbstractLeaf.lean) → [Frames/TorsionDegree](../../Frames/TorsionDegree.lean) |
 | LeafDensity | 3 | [LargePrime/Main](Main.lean) → [LongPoints/Chart](../../LeafDensity/LongPoints/Chart.lean) |
 | TwoPrimes | 3 | [GenericDegree/Farey](GenericDegree/Farey.lean) → [TwoPrimes/Leaves](../../TwoPrimes/Leaves.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

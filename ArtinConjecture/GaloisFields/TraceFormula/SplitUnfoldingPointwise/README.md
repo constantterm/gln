@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [SplitUnfoldingPointwise/Main](Main.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L116) at line 116
+## Statement of `middleCoordsOf_zero`
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.splitPointwiseUnfoldingAllFields_holds : ArtinGalois.EllipticWhittakerLocal.SplitPointwiseUnfoldingAllFields := by
-~~~
+In this directory, [SplitUnfoldingPointwise.ArgumentsAgree](ArgumentsAgree.lean#L77) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Continuity.lean](Continuity.lean#L82) at line 82
+- $\lbrace n \thinspace r : \mathbb{N} \rbrace$
 
-~~~lean
-theorem g_cont {m r' : ℕ} (h : 2 * (r' + 1) < m + 1) {ω : Q.x.Kˣ →* ℂˣ} {Φ : Matrix (Fin (m + 1)) (Fin (m + 1)) Q.x.K → ℂ}
-~~~
+The conclusion is
+
+$$
+\mathsf{middleCoordsOf} \thinspace Q \thinspace ( 0 : \mathsf{QL} . \mathsf{TA} \thinspace n \thinspace r \to Q . x . K ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem middleCoordsOf_zero
+    {n r : ℕ} :
+    middleCoordsOf Q (0 : QL.TA n r → Q.x.K) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LowerRightBlock"]
+    m1["ArgumentsAgree"]
+    m2["Characters"]
+    m3["IndexEquivalences"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SplitUnfoldingPointwise.LowerRightBlock](LowerRightBlock.lean) · [SplitUnfoldingPointwise.ArgumentsAgree](ArgumentsAgree.lean) · [SplitUnfoldingPointwise.Characters](Characters.lean) · [SplitUnfoldingPointwise.IndexEquivalences](IndexEquivalences.lean)
 
 ## Files here
 
@@ -68,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [SplitUnfoldingPointwise/Main](Main.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

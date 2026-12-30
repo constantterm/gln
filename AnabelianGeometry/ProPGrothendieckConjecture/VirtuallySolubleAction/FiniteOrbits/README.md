@@ -16,17 +16,54 @@ One exit from this directory is [CocycleRank](CocycleRank.lean), imported by [Pr
 
 [FiniteOrbits/CocycleRank](CocycleRank.lean) → [VirtuallySolubleAction/Main](../Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CocycleRank.lean](CocycleRank.lean#L53) at line 53
+## Statement of `exists_map_subtype_eq_of_integral`
 
-~~~lean
-theorem th_of (h2 : H2) (h3 : H3) (h4 : H4') (hO : NoOrthogonalSplitting) (h6 : H6) (h7 : H7) : IrreducibleLayersOfNotSoluble := by
-~~~
+In this directory, [FiniteOrbits.DualVector](DualVector.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrattiniQuotient.lean](FrattiniQuotient.lean#L94) at line 94
+- $\lbrace b : \mathsf{Matrix} \thinspace m \thinspace n \thinspace K \rbrace$
 
-~~~lean
-theorem curvesHaveNoFiniteOrbit_of_solubleNormalSubgroupFinite (ns : SolubleNormalSubgroupFinite) (h : IrreducibleLayersCriterion) : CurvesHaveNoFiniteOrbit := by
-~~~
+$$
+( h : \mathbf{N1}_{13} \thinspace R \thinspace b )
+$$
+
+Here $\mathbf{N1}$ denotes `IsIntegralMatrix`.
+
+The conclusion is
+
+$$
+\exists c : \mathsf{Matrix} \thinspace m \thinspace n \thinspace R , c . \mathsf{map} \thinspace R . \mathsf{subtype} = b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_map_subtype_eq_of_integral
+    {b : Matrix m n K}
+    (h : IsIntegralMatrix₁₃ R b) :
+    ∃ c : Matrix m n R, c.map R.subtype = b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["DualVector"]
+    m2["NormalSubgroupScalar"]
+    m3["FiniteImageStatements"]
+    m4["ScalarOnLayer"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[PowerSeriesLayers.Statements](../../PowerSeriesLayers/Statements.lean) · [FiniteOrbits.DualVector](DualVector.lean) · [FiniteOrbits.NormalSubgroupScalar](NormalSubgroupScalar.lean) · [PowerSeriesLayers.FiniteImageStatements](../../PowerSeriesLayers/FiniteImageStatements.lean) · [FiniteOrbits.ScalarOnLayer](ScalarOnLayer.lean)
 
 ## Files here
 
@@ -65,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BoundedFunctions | 2 | [FiniteOrbits/CocycleRank](CocycleRank.lean) → [ClassRanks/PureChains](../BoundedFunctions/ClassRanks/PureChains.lean) |
 | LemmasTwo | 2 | [FiniteOrbits/CocycleRank](CocycleRank.lean) → [Lemmas/Part30](../../LemmasTwo/Part23/Lemmas/Part30.lean) |
 | Splittings | 2 | [FiniteOrbits/CocycleRank](CocycleRank.lean) → [Splittings/GenericRanks](../Splittings/GenericRanks.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

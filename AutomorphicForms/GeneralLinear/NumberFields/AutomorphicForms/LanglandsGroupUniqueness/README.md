@@ -16,17 +16,52 @@ One exit from this directory is [SchurOrthogonality](SchurOrthogonality.lean), i
 
 [LanglandsGroupUniqueness/SchurOrthogonality](SchurOrthogonality.lean) → [SatoTateConjugacy/IdentityComponentCharacters](../../../../../Results/Clauses/GaloisRepresentations/SatoTateConjugacy/IdentityComponentCharacters.lean) → [SatoTateConjugacy/Main](../../../../../Results/Clauses/GaloisRepresentations/SatoTateConjugacy/Main.lean) → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SchurOrthogonality.lean](SchurOrthogonality.lean#L136) at line 136
+## Statement of `conj_of_tr`
 
-~~~lean
-theorem s_char : St_char := fun G => by
-~~~
+In this directory, [LanglandsGroupUniqueness.SchurOrthogonality](SchurOrthogonality.lean#L97) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Lemmas.lean](Lemmas.lean#L133) at line 133
+- $( \rho \thinspace \rho^{\prime} : \mathsf{Rep} \thinspace G \thinspace d )$
 
-~~~lean
-theorem Torus.lie {r : ℕ} {j : RealCoordinateSpace₂ r →ₗ[ℝ] CompactLieAlgebra G} (h : Torus j) (Z Z') : ⁅j Z, j Z'⁆ = 0 := (h.2 _).2 ⟨Z', rfl⟩ Z
-~~~
+- $( h : \mathsf{tr} \thinspace \rho = \mathsf{tr} \thinspace \rho^{\prime} )$
+
+The conclusion is
+
+$$
+\exists B , \forall g , \rho^{\prime} \thinspace g = B \cdot \rho \thinspace g \cdot B^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_of_tr
+    (ρ ρ' : Rep G d)
+    (h : tr ρ = tr ρ') :
+    ∃ B, ∀ g, ρ' g = B * ρ g * B⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["SchurOrthogonality"]
+    m2["UnitaryRepresentations"]
+    m3["Characters"]
+    m4["CharacterOperations"]
+    m5["FirstPart"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LanglandsGroupUniqueness.Lemmas](Lemmas.lean) · [LanglandsGroupUniqueness.SchurOrthogonality](SchurOrthogonality.lean) · [Uniqueness.UnitaryRepresentations](../../../../../GaussianModel/FiniteCovers/InfinitePlace/Uniqueness/UnitaryRepresentations.lean) · [ArtinInduction.Characters](../../../../../GaussianModel/Foundations/Motives/ArtinInduction/Characters.lean) · [LanglandsGroupUniqueness.CharacterOperations](CharacterOperations.lean) · [LanglandsGroupUniqueness.FirstPart](FirstPart.lean)
 
 ## Files here
 
@@ -86,5 +121,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LieTheory | 11 | [LanglandsGroupUniqueness/SchurOrthogonality](SchurOrthogonality.lean) → [CompactLieGroups/CartanHighestWeightTheorem](../../LieTheory/CompactLieGroups/CartanHighestWeightTheorem.lean) |
 | Statements | 3 | [LanglandsGroupUniqueness/FirstPart](FirstPart.lean) → [LanglandsGroup/CharacterComparison](../../Statements/LanglandsGroup/CharacterComparison.lean) |
 | SatoTateUniqueness | 1 | [LanglandsGroupUniqueness/Lemmas](Lemmas.lean) → [SatoTateUniqueness/CliffordCentre](../SatoTateUniqueness/CliffordCentre.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

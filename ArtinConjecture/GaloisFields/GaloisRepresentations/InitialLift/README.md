@@ -16,17 +16,49 @@ One exit from this directory is [Form](Form.lean), imported by [LinearMethod/Ass
 
 [InitialLift/Form](Form.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Form.lean](Form.lean#L59) at line 59
+## Statement of `exists_neg`
 
-~~~lean
-theorem formLiftImplication_holds : FormLiftImplication := by
-~~~
+In this directory, [InitialLift.Projectors](Projectors.lean#L286) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L392) at line 392
+- $( h : \mathsf{Ok} \thinspace \delta \thinspace s \thinspace F )$
 
-~~~lean
-theorem ArtinGalois.DeformationLinkStatements.n_b43_holds : ArtinGalois.DeformationLinkStatements.N_b43 := ArtinGaloisProofs.LiftOfSeedRepresentation.b43_holds
-~~~
+The conclusion is
+
+$$
+\exists g \in \mathsf{Gal} \thinspace ( \mathsf{kF} \thinspace \delta \thinspace F ) , g \thinspace s \ne s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_neg
+    (h : Ok δ s F) :
+    ∃ g ∈ Gal (kF δ F), g s ≠ s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Projectors"]
+    m2["IntermediateStatements"]
+    m3["Main"]
+    m4["Restriction"]
+    m5["ProjectorCondition"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalLiftingRings.Statement](../../../../Functoriality/SmallRank/GaloisRepresentations/LocalLiftingRings/Statement.lean) · [InitialLift.Projectors](Projectors.lean) · [Automorphy.IntermediateStatements](../../Statements/Automorphy/IntermediateStatements.lean) · [InitialLift.Main](Main.lean) · [LiftingTower.Restriction](../LiftingTower/Restriction.lean) · [DualSelmerBound.ProjectorCondition](../../GaloisCohomology/DualSelmerBound/ProjectorCondition.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 2 | [InitialLift/Form](Form.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) |
 | JetLattices | 1 | [InitialLift/CoefficientRing](CoefficientRing.lean) → [JetLattices/CompleteLocalAlgebra](../JetLattices/CompleteLocalAlgebra.lean) |
 | LiftingTower | 1 | [InitialLift/Projectors](Projectors.lean) → [LiftingTower/Restriction](../LiftingTower/Restriction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [OnePlace](OnePlace.lean), imported by [Algebrai
 
 [ProductFormula/OnePlace](OnePlace.lean) → [ProductFormula/OnePlace](../../AlgebraicPoints/ProductFormula/OnePlace.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [OnePlace.lean](OnePlace.lean#L62) at line 62
+## Statement of `one_le_mul_min`
 
-~~~lean
-theorem masterOWithOf : MasterOWithOf := by
-~~~
+In this directory, [ProductFormula.StageCounts](StageCounts.lean#L117) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WittAssembly.lean](WittAssembly.lean#L139) at line 139
+- $\lbrace c \thinspace x \thinspace y : \mathbb{R} \rbrace$
 
-~~~lean
-theorem boundedAssemblyReduction_effective : BoundedAssemblyReduction := by
-~~~
+- $( \mathsf{hx} : 1 \le c \cdot x )$
+
+- $( \mathsf{hy} : 1 \le c \cdot y )$
+
+The conclusion is
+
+$$
+1 \le c \cdot \mathsf{min} \thinspace x \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_le_mul_min
+    {c x y : ℝ}
+    (hx : 1 ≤ c * x)
+    (hy : 1 ≤ c * y) :
+    1 ≤ c * min x y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["StageCounts"]
+    m2["Hypersurface"]
+    m3["TowerRelations"]
+    m4["LiftedRelations"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Bound.Lemmas](../../../Vojta/Effective/Bound/Lemmas.lean) · [ProductFormula.StageCounts](StageCounts.lean) · [VojtaInequality.Hypersurface](../VojtaInequality/Hypersurface.lean) · [RationalFunctions.TowerRelations](../../../Vojta/RationalFunctions/TowerRelations.lean) · [Stages.LiftedRelations](../../AlgebraicPoints/ProductFormula/Stages/LiftedRelations.lean)
 
 ## Files here
 
@@ -56,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AlgebraicPoints | 3 | [ProductFormula/OnePlace](OnePlace.lean) → [ProductFormula/OnePlace](../../AlgebraicPoints/ProductFormula/OnePlace.lean) |
 | RelativeDiscriminant | 1 | [ProductFormula/WittAssembly](WittAssembly.lean) → [RelativeDiscriminant/RationalProductFormula](../../../RelativeDiscriminant/RationalProductFormula.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

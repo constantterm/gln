@@ -16,17 +16,52 @@ One exit from this directory is [TateModuleLine](TateModuleLine.lean), imported 
 
 [BadReduction/TateModuleLine](TateModuleLine.lean) → [HasseWeil/Main](../HasseWeil/Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TateModuleLine.lean](TateModuleLine.lean#L1028) at line 1028
+## Statement of `fixed_mem`
 
-~~~lean
-theorem mulZ : TateModuleNonIntegralJ := by
-~~~
+In this directory, [BadReduction.TateModuleLine](TateModuleLine.lean#L672) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [VariableChange.lean](VariableChange.lean#L986) at line 986
+- $\lbrace x : \mathsf{Qb} \rbrace$
 
-~~~lean
-theorem torsion_exists_points_order_three (W : WeierstrassCurve Qb) (hΔ : W.Δ ≠ 0) : ∃ x₀ y₀ x₁ y₁, Q3 W x₀ y₀ ∧ Q3 W x₁ y₁ ∧ x₁ ≠ x₀ ∧
-~~~
+- $( h : \forall g \in \mathsf{Gal} \thinspace k , g \thinspace x = x )$
+
+The conclusion is
+
+$$
+\exists c : k , ( \mathsf{algebraMap} \thinspace k \thinspace \mathsf{Qb} ) \thinspace c = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma fixed_mem
+    {x : Qb}
+    (h : ∀ g ∈ Gal k, g x = x) :
+    ∃ c : k, (algebraMap k Qb) c = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FormalGroup"]
+    m1["TateModuleLine"]
+    m2["ReductionType"]
+    m3["TateModule.Main"]
+    m4["HasseWeil.Main"]
+    m5["BadReduction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[BadReduction.FormalGroup](FormalGroup.lean) · [BadReduction.TateModuleLine](TateModuleLine.lean) · [HasseWeil.ReductionType](../HasseWeil/ReductionType.lean) · [TateModule.Main](../TateModule/Main.lean) · [HasseWeil.Main](../HasseWeil/Main.lean) · [Modularity.BadReduction](../../../../Results/Clauses/EllipticCurves/Modularity/BadReduction.lean)
 
 ## Files here
 
@@ -61,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Results | 3 | [BadReduction/PotentiallyGood](PotentiallyGood.lean) → [Modularity/BadReduction](../../../../Results/Clauses/EllipticCurves/Modularity/BadReduction.lean) |
 | HasseWeil | 2 | [BadReduction/TateModuleLine](TateModuleLine.lean) → [HasseWeil/Main](../HasseWeil/Main.lean) |
 | ModularityOverCMFields | 2 | [BadReduction/TateModuleLine](TateModuleLine.lean) → [ModularityOverCMFields/FieldExtensionData](../ModularityOverCMFields/FieldExtensionData.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

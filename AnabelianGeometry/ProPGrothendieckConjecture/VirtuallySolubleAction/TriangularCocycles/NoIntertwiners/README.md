@@ -16,17 +16,56 @@ One exit from this directory is [Generic](Generic.lean), imported by [VirtuallyS
 
 [NoIntertwiners/Generic](Generic.lean) → [TriangularCocycles/Main](../Main.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Generic.lean](Generic.lean#L52) at line 52
+## Statement of `exists_finiteOrder_pow_of_generic`
 
-~~~lean
-theorem noMapsAtGeneralPairs_of (H : SectionsFoxVectorsFibres ∧ PrimitivesFromValuesAndPairing ∧ SaturatedFamilies₂ ∧ DeepGroupProperties ∧ BoundedFunctionRingProperties ∧ SpansStabiliseUniformly ∧ Comm…
-~~~
+In this directory, [NoIntertwiners.Openness](Openness.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Openness.lean](Openness.lean#L97) at line 97
+- $\lbrace R : \mathsf{Pt} \thinspace p \thinspace V \to \mathsf{Prop} \rbrace$
 
-~~~lean
-theorem noIntertwiners_of_noMapsAtGeneralPairs (H : SectionsFoxVectorsFibres ∧ PrimitivesFromValuesAndPairing ∧ SaturatedFamilies₂ ∧ DeepGroupProperties ∧ BoundedFunctionRingProperties ∧ SpansStabiliseU…
-~~~
+- $( h : \mathbf{N1} \thinspace R )$
+
+- $\lbrace M : \mathbb{N} \rbrace$
+
+- $( n : M \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `HoldsAtGeneralFiniteOrderPoints`, $\mathbf{N2}$ denotes `FiniteOrderCharacters`.
+
+The conclusion is
+
+$$
+\exists \zeta \in \mathbf{N2}_{2} \thinspace p \thinspace V , R \thinspace ( \zeta^{M} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_finiteOrder_pow_of_generic
+    {R : Pt p V → Prop}
+    (h : HoldsAtGeneralFiniteOrderPoints R)
+    {M : ℕ}
+    (n : M ≠ 0) :
+    ∃ ζ ∈ FiniteOrderCharacters₂ p V, R (ζ ^ M)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LinearSystem"]
+    m1["Openness"]
+    m2["TriangularCocycles.Main"]
+    m3["VirtuallySoluble<br/>Action.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[NoIntertwiners.LinearSystem](LinearSystem.lean) · [NoIntertwiners.Openness](Openness.lean) · [TriangularCocycles.Main](../Main.lean) · [VirtuallySolubleAction.Main](../../Main.lean)
 
 ## Files here
 
@@ -55,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 2 | [NoIntertwiners/Generic](Generic.lean) → [TriangularCocycles/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

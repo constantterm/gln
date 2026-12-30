@@ -16,17 +16,50 @@ One exit from this directory is [RootNumberVanishing](RootNumberVanishing.lean),
 
 [HermitianSpaces/RootNumberVanishing](RootNumberVanishing.lean) → [SplitLocalConstants/Polarisation](../../LFunctions/SplitLocalConstants/Polarisation.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RootNumberVanishing.lean](RootNumberVanishing.lean#L36) at line 36
+## Statement of `Invariant.stab`
 
-~~~lean
-structure Hyp (L : LL) (c : K ≃+* K) (π : Form K) (β : HeckeCharacter₂ K) : Prop where
-~~~
+In a related module on the import path, [Lagrangians.LocalisationFormula](../../../SolubleLayers/Lagrangians/LocalisationFormula.lean#L33) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GroupRingQuotient.lean](GroupRingQuotient.lean#L23) at line 23
+- $( h : \mathsf{Invariant} \thinspace S \thinspace \zeta \thinspace \Lambda )$
 
-~~~lean
-structure Dat (p : ℕ) [Fact p.Prime] (Γ : Type) [CommGroup Γ] [Fintype Γ] (J : Type) [Fintype J] (τ : J → Γ)
-~~~
+- $( y : \forall q , M \thinspace q )$
+
+The conclusion is
+
+$$
+\zeta \in \mathsf{stab} \thinspace ( \mathsf{orbit} \thinspace S \thinspace \Lambda \thinspace y )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma Invariant.stab
+    (h : Invariant S ζ Λ)
+    (y : ∀ q, M q) :
+    ζ ∈ stab (orbit S Λ y)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalisationFormula"]
+    m1["TateCohomologyCyclic"]
+    m2["FiniteHeisenbergModules"]
+    m3["Inert"]
+    m4["TateCupProduct"]
+    m0 --> m1
+    m1 --> m2
+    m3 --> m0
+    m4 --> m0
+```
+
+[Lagrangians.LocalisationFormula](../../../SolubleLayers/Lagrangians/LocalisationFormula.lean) · [HermitianSpaces.TateCohomologyCyclic](TateCohomologyCyclic.lean) · [HermitianSpaces.FiniteHeisenbergModules](FiniteHeisenbergModules.lean) · [Lagrangians.Inert](../../../SolubleLayers/Lagrangians/Inert.lean) · [Lagrangians.TateCupProduct](../../../SolubleLayers/Lagrangians/TateCupProduct.lean)
 
 ## Files here
 
@@ -63,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunctions | 4 | [HermitianSpaces/RootNumberVanishing](RootNumberVanishing.lean) → [SplitLocalConstants/Polarisation](../../LFunctions/SplitLocalConstants/Polarisation.lean) |
 | HomologicalAlgebra | 1 | [HermitianSpaces/ActionAndPairing](ActionAndPairing.lean) → [SmoothComplex/Charts](../../HomologicalAlgebra/SmoothComplex/Charts.lean) |
 | Topology | 1 | [HermitianSpaces/SchwartzFunctions](SchwartzFunctions.lean) → [MiddleSpace/KernelFactor](../../Topology/MiddleSpace/KernelFactor.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

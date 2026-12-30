@@ -16,17 +16,52 @@ One exit from this directory is [FiniteQuotient](FiniteQuotient.lean), imported 
 
 [NormOneUnits/FiniteQuotient](FiniteQuotient.lean) → [UniformizerAndResidueField/FiniteResidueField](../UniformizerAndResidueField/FiniteResidueField.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteQuotient.lean](FiniteQuotient.lean#L47) at line 47
+## Statement of `eq_of_laurent_co_eq`
 
-~~~lean
-theorem norm_pow_card_quotient_sub_one_lt {l : ℕ} [Fact l.Prime] (k : FinitePadicSubfield l) (y : ℂ_[l]) (hy : y ∈ k.1) (hn : ‖y‖ = 1) :
-~~~
+In a related module on the import path, [FiniteOverTateAlgebra.SeriesEvaluation](../../RigidGeometry/FiniteOverTateAlgebra/SeriesEvaluation.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Compact.lean](Compact.lean#L43) at line 43
+- $\lbrace x \thinspace y : K \rbrace$
 
-~~~lean
-theorem isCompact_normOne₂ {l : ℕ} [Fact l.Prime] (k : FinitePadicSubfield l) :
-~~~
+- $( h : L . \mathsf{co} \thinspace x = L . \mathsf{co} \thinspace y )$
+
+The conclusion is
+
+$$
+x = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_of_laurent_co_eq
+    {x y : K}
+    (h : L.co x = L.co y) :
+    x = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["SeriesEvaluation"]
+    m2["Compact"]
+    m3["PrincipalUnits"]
+    m4["FiniteQuotient"]
+    m5["OrthogonalDecomposition"]
+    m0 --> m1
+    m0 --> m2
+    m3 --> m2
+    m2 --> m4
+    m5 --> m1
+```
+
+[SenTheory.Defs](../../Statements/SenTheory/Defs.lean) · [FiniteOverTateAlgebra.SeriesEvaluation](../../RigidGeometry/FiniteOverTateAlgebra/SeriesEvaluation.lean) · [NormOneUnits.Compact](Compact.lean) · [NormOneUnits.PrincipalUnits](PrincipalUnits.lean) · [NormOneUnits.FiniteQuotient](FiniteQuotient.lean) · [CurveModels.OrthogonalDecomposition](../../Statements/CurveModels/OrthogonalDecomposition.lean)
 
 ## Files here
 
@@ -54,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | UniformizerAndResidueField | 1 | [NormOneUnits/FiniteQuotient](FiniteQuotient.lean) → [UniformizerAndResidueField/FiniteResidueField](../UniformizerAndResidueField/FiniteResidueField.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,60 @@ One exit from this directory is [RestrictionMembers](RestrictionMembers.lean), i
 
 [BaseChangeFibres/RestrictionMembers](RestrictionMembers.lean) → [Assembly/BoundedInduction](../../../AllFields/EveryField/Assembly/BoundedInduction.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RestrictionMembers.lean](RestrictionMembers.lean#L105) at line 105
+## Statement of `cnt_pos`
 
-~~~lean
-theorem fibre (ho : Orth) (hl : LuoRudnickSarnakExponentBound) (hone : One) (hd : WeakTransferIffDataEq)
-~~~
+In this directory, [BaseChangeFibres.CuspFormPairings](CuspFormPairings.lean#L207) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CuspFormPairings.lean](CuspFormPairings.lean#L207) at line 207
+- $\lbrace \iota : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem cnt_pos {ι : Type} [Fintype ι] {f : ι → RamanujanSelberg.Form F} {g : RamanujanSelberg.Form F} :
-~~~
+- $[ \mathsf{Fintype} \thinspace \iota ]$
+
+- $\lbrace f : \iota \to \mathbf{N1} . \mathsf{Form} \thinspace F \rbrace$
+
+- $\lbrace g : \mathbf{N1} . \mathsf{Form} \thinspace F \rbrace$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+0 \lt \mathsf{cnt} \thinspace f \thinspace g \leftrightarrow \exists i , \mathsf{Pair} . \mathsf{Near} \thinspace ( f \thinspace i ) \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cnt_pos
+    {ι : Type}
+    [Fintype ι]
+    {f : ι → RamanujanSelberg.Form F}
+    {g : RamanujanSelberg.Form F} :
+    0 < cnt f g ↔ ∃ i, Pair.Near (f i) g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["CuspFormPairings"]
+    m2["WeakTransfers"]
+    m3["Propositions"]
+    m4["RestrictionMembers"]
+    m5["GaloisConjugates"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Twists.Main](../Twists/Main.lean) · [BaseChangeFibres.CuspFormPairings](CuspFormPairings.lean) · [SatakeData.WeakTransfers](../../HeckeAlgebras/SatakeData/WeakTransfers.lean) · [LocalConstants.Propositions](../../Statements/LocalConstants/Propositions.lean) · [BaseChangeFibres.RestrictionMembers](RestrictionMembers.lean) · [BaseChangeFibres.GaloisConjugates](GaloisConjugates.lean)
 
 ## Files here
 
@@ -66,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFields | 1 | [BaseChangeFibres/RestrictionMembers](RestrictionMembers.lean) → [Assembly/BoundedInduction](../../../AllFields/EveryField/Assembly/BoundedInduction.lean) |
 | ClassFieldTheory | 1 | [BaseChangeFibres/CuspFormPairings](CuspFormPairings.lean) → [AuxiliaryCharacters/DegreeOnePlaces](../../ClassFieldTheory/AuxiliaryCharacters/DegreeOnePlaces.lean) |
 | ConjugateMultiplicity | 1 | [BaseChangeFibres/GaloisConjugates](GaloisConjugates.lean) → [ConjugateMultiplicity/LocalSteps](../ConjugateMultiplicity/LocalSteps.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [PlacesInBothCharts](PlacesInBothCharts.lean), i
 
 [SectionClasses/PlacesInBothCharts](PlacesInBothCharts.lean) → [ArtinSchreierCurve/RiemannRochLowerBound](../../../FunctionFields/ArtinSchreierCurve/RiemannRochLowerBound.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PlacesInBothCharts.lean](PlacesInBothCharts.lean#L64) at line 64
+## Statement of `hyperelliptic_x_ne_zero`
 
-~~~lean
-theorem exists_effective_divisorClass_eq (hRR : HyperellipticRiemannRochLowerBound.{u}) (hDiv : HyperellipticDivisorExistsUnique.{u}) (hPt : PlaceAtSomeChartPoint.{u})
-~~~
+In this directory, [SectionClasses.PointOnCurve](PointOnCurve.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LiftOfConstantAutomorphism.lean](LiftOfConstantAutomorphism.lean#L94) at line 94
+- $( C : \mathsf{KCurve} \thinspace \mathsf{Om} \thinspace F \thinspace f )$
 
-~~~lean
-theorem S4AlgP2_lift (C : KCurve Om F f) (hf : Squarefree f) (hd : 0 < f.natDegree)
-~~~
+The conclusion is
+
+$$
+C . x \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hyperelliptic_x_ne_zero
+    (C : KCurve Om F f) :
+    C.x ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CoordinatesOfPlace"]
+    m1["PointOnCurve"]
+    m2["Defs"]
+    m3["CoordinateDifference"]
+    m4["CongruencesAtPlace"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[SectionClasses.CoordinatesOfPlace](CoordinatesOfPlace.lean) · [SectionClasses.PointOnCurve](PointOnCurve.lean) · [HyperellipticReduction.Defs](../HyperellipticReduction/Defs.lean) · [SectionClasses.CoordinateDifference](CoordinateDifference.lean) · [HyperellipticReduction.CongruencesAtPlace](../HyperellipticReduction/CongruencesAtPlace.lean)
 
 ## Files here
 
@@ -73,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HyperellipticReduction | 3 | [SectionClasses/KernelOfReduction](KernelOfReduction.lean) → [HyperellipticReduction/PlaceReductionExists](../HyperellipticReduction/PlaceReductionExists.lean) |
 | QuarticCoverPlaces | 3 | [SectionClasses/InfinitePlaceStatement](InfinitePlaceStatement.lean) → [QuarticCoverPlaces/PlaceAtInfinity](../QuarticCoverPlaces/PlaceAtInfinity.lean) |
 | FunctionFields | 1 | [SectionClasses/PlacesInBothCharts](PlacesInBothCharts.lean) → [ArtinSchreierCurve/RiemannRochLowerBound](../../../FunctionFields/ArtinSchreierCurve/RiemannRochLowerBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

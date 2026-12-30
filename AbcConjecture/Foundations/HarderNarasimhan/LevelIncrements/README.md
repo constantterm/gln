@@ -16,17 +16,47 @@ One exit from this directory is [Increments](Increments.lean), imported by [Foun
 
 [LevelIncrements/Increments](Increments.lean) → [HarderNarasimhan/IntegerLabels](../IntegerLabels.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Increments.lean](Increments.lean#L83) at line 83
+## Statement of `row_ne_zero`
 
-~~~lean
-theorem iInf_step_le (a : Fin k → ℝ) (p : K × K) : ⨅ v, (D.z v).step (a v) ≤ (D.hn.fib p).step (∑ v, a v) := by
-~~~
+In this directory, [LevelIncrements.Increments](Increments.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StepSums.lean](StepSums.lean#L70) at line 70
+- $( v : \mathsf{Fin} \thinspace k )$
 
-~~~lean
-theorem sqrt_le_of_le_mul {x C : ℝ} (hC : 0 ≤ C) (h : x ≤ C * √x) : √x ≤ C := by
-~~~
+The conclusion is
+
+$$
+( D . g \thinspace v \thinspace 0 \thinspace 0 , D . g \thinspace v \thinspace 0 \thinspace 1 ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem row_ne_zero
+    (v : Fin k) :
+    (D.g v 0 0, D.g v 0 1) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InjectiveImageLength"]
+    m1["Increments"]
+    m2["OperatorMatrices"]
+    m3["LagrangeBound"]
+    m4["IntegerLabels"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[DefinableSubmodules.InjectiveImageLength](../../Preliminaries/DefinableSubmodules/InjectiveImageLength.lean) · [LevelIncrements.Increments](Increments.lean) · [HarderNarasimhan.OperatorMatrices](../../Preliminaries/HarderNarasimhan/OperatorMatrices.lean) · [SaturatedFamilies.LagrangeBound](../SaturatedFamilies/LagrangeBound.lean) · [HarderNarasimhan.IntegerLabels](../IntegerLabels.lean)
 
 ## Files here
 
@@ -55,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | IntegerLabels.lean | 2 | [LevelIncrements/Increments](Increments.lean) → [HarderNarasimhan/IntegerLabels](../IntegerLabels.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

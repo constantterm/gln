@@ -16,17 +16,52 @@ One exit from this directory is [GaloisIsometry](GaloisIsometry.lean), imported 
 
 [DivisibleElements/GaloisIsometry](GaloisIsometry.lean) → [Section13/Part33](../../Curves/LemmasTwentyOne/Section13/Part33.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GaloisIsometry.lean](GaloisIsometry.lean#L141) at line 141
+## Statement of `exists_rootOfUnity_moved_by_inertia`
 
-~~~lean
-theorem norm_algEquiv_apply_padicAlgCl {L : IntermediateField ℚ_[p] (PadicAlgCl p)}
-~~~
+In this directory, [DivisibleElements.Main](Main.lean#L128) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L220) at line 220
+- $( L : \mathbf{N1} \thinspace \mathbb{Q} \mathbf{N2} [ p ] \thinspace ( \mathsf{PadicAlgCl} \thinspace p ) )$
 
-~~~lean
-theorem exists_inertia_moving_root_of_prime : ∃ m₀, ∀ m ≥ m₀, ∀ r : PadicAlgCl p, r ^ p ^ m = p →
-~~~
+- $[ \mathbf{N3} \thinspace \mathbb{Q} \mathbf{N2} [ p ] \thinspace L ]$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`, $\mathbf{N2}$ denotes `_`, $\mathbf{N3}$ denotes `FiniteDimensional`, $\mathbf{N4}$ denotes `InertiaFixingSet`.
+
+The conclusion is
+
+$$
+\exists ( n : \mathbb{N} ) \thinspace ( \xi : \mathsf{PadicAlgCl} \thinspace p ) , \xi^{( p^{n} )} = 1 \land \exists \tau \in \mathbf{N4} \thinspace L \thinspace \varnothing , \tau \thinspace \xi \ne \xi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_rootOfUnity_moved_by_inertia
+    (L : IntermediateField ℚ_[p] (PadicAlgCl p))
+    [FiniteDimensional ℚ_[p] L] :
+    ∃ (n : ℕ) (ξ : PadicAlgCl p), ξ ^ p ^ n = 1 ∧ ∃ τ ∈ InertiaFixingSet L ∅, τ ξ ≠ ξ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisIsometry"]
+    m1["Main"]
+    m2["Assembly"]
+    m3["Part13"]
+    m4["Part07"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[DivisibleElements.GaloisIsometry](GaloisIsometry.lean) · [DivisibleElements.Main](Main.lean) · [AbsoluteGenusZero.Assembly](../Assembly.lean) · [LemmasPart13.Part13](../../LemmasTwo/SectionTwo/LemmasPart13/Part13.lean) · [LemmasPart14.Part07](../../LemmasTwo/SectionTwo/LemmasPart14/Part07.lean)
 
 ## Files here
 
@@ -57,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly.lean | 1 | [DivisibleElements/Main](Main.lean) → [AbsoluteGenusZero/Assembly](../Assembly.lean) |
 | CurvesOverTowers | 1 | [DivisibleElements/Main](Main.lean) → [AffineCurveAndLocalFields/ExponentLinearity](../../CurvesOverTowers/AffineCurveAndLocalFields/ExponentLinearity.lean) |
 | HyperbolicCurves | 1 | [DivisibleElements/Main](Main.lean) → [Kummer/UnramifiedClasses](../../HyperbolicCurves/AffineCurves/Kummer/UnramifiedClasses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

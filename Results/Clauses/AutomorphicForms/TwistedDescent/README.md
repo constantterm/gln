@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [Results/Main](..
 
 [TwistedDescent/Main](Main.lean) → [Results/Main](../../../Main.lean) → [Results/All](../../../All.lean)
 
-From [Main.lean](Main.lean#L15) at line 15
+## Statement of `central`
 
-~~~lean
-theorem MainClauses.ArithmeticGeometry.twistedDescent : Words ∧ Transfers ∧ Twist.Tate ∧ Twist.Descent :=
-~~~
+In this directory, [TwistedDescent.CentralExtension](CentralExtension.lean#L70) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L13) at line 13
+- $( p : \mathsf{Ext} \thinspace c )$
 
-~~~lean
-def Tate : Prop := ∀ (k : Fld) [NumberField k] (c : Gal k → Gal k → Circle), Continuous (Function.uncurry c) → (∀ x y z, c x y * c (x * y) z = c y z * c x (y * z)) →
-~~~
+- $( h : p . 2 = 1 )$
+
+The conclusion is
+
+$$
+p \in \mathsf{Subgroup} . \mathsf{center} \thinspace ( \mathsf{Ext} \thinspace c )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem central
+    (p : Ext c)
+    (h : p.2 = 1) :
+    p ∈ Subgroup.center (Ext c)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CentralExtension"]
+    m1["CocycleSplitting"]
+    m2["Main"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[TwistedDescent.CentralExtension](CentralExtension.lean) · [TwistedDescent.CocycleSplitting](CocycleSplitting.lean) · [TwistedDescent.Main](Main.lean)
 
 ## Files here
 
@@ -69,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFields | 2 | [TwistedDescent/Main](Main.lean) → [Descent/Descent](../../../AllFields/Descent/Descent.lean) |
 | AnabelianGeometry | 1 | [TwistedDescent/Main](Main.lean) → [Forms/Tate](../../../../AnabelianGeometry/CoveringTowers/Forms/Tate.lean) |
 | Main.lean | 1 | [TwistedDescent/Main](Main.lean) → [Results/Main](../../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

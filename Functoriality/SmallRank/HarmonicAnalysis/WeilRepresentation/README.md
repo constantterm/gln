@@ -16,17 +16,47 @@ One exit from this directory is [AdditiveCharacter](AdditiveCharacter.lean), imp
 
 [WeilRepresentation/AdditiveCharacter](AdditiveCharacter.lean) → [FlathNumberField/AdeleRing](../../AutomorphicForms/FlathNumberField/AdeleRing.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AdditiveCharacter.lean](AdditiveCharacter.lean#L158) at line 158
+## Statement of `pE_eq_one_iff`
 
-~~~lean
-theorem nonempty_global_additive_character (F : Type) [Field F] [NumberField F] [IsTotallyReal F] (S0 : Finset (Pl F)) :
-~~~
+In this directory, [WeilRepresentation.MetaplecticExistence](MetaplecticExistence.lean#L469) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StandardCharacter.lean](StandardCharacter.lean#L50) at line 50
+- $( x : E \thinspace \alpha \thinspace n )$
 
-~~~lean
-theorem stdPsi (K : SymmetricPowerDeduction.TotallyRealSubfield) [IsTotallyReal K.K] (S0 : Finset (SymmetricPowerDeduction.TotallyRealFieldFinitePlace K)) : ∃ ψ : SymplecticTransfer.GlobalAddCharacter K…
-~~~
+The conclusion is
+
+$$
+\mathsf{pE} \thinspace x = 1 \leftrightarrow \exists z , x = \mathsf{zE} \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pE_eq_one_iff
+    (x : E α n) :
+    pE x = 1 ↔ ∃ z, x = zE z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdditiveCharacter"]
+    m1["MetaplecticExistence"]
+    m2["GroupChunk"]
+    m3["SchwartzSpace"]
+    m4["QuadraticExtensions"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[WeilRepresentation.AdditiveCharacter](AdditiveCharacter.lean) · [WeilRepresentation.MetaplecticExistence](MetaplecticExistence.lean) · [WeilRepresentation.GroupChunk](GroupChunk.lean) · [WeilRepresentation.SchwartzSpace](SchwartzSpace.lean) · [GeneralLinearGroups.QuadraticExtensions](../../AutomorphicForms/GeneralLinearGroups/QuadraticExtensions.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinConjecture | 5 | [WeilRepresentation/AdditiveCharacter](AdditiveCharacter.lean) → [SobolevWhittaker/CongruenceSubgroupIndex](../../../../ArtinConjecture/GaloisFields/AutomorphicForms/SobolevWhittaker/CongruenceSubgroupIndex.lean) |
 | Assembly | 1 | [WeilRepresentation/StandardCharacter](StandardCharacter.lean) → [GlobalComparison/UnitaryModels](../../Assembly/GlobalComparison/UnitaryModels.lean) |
 | PadicGroups | 1 | [WeilRepresentation/StandardCharacter](StandardCharacter.lean) → [GenericRepresentations/ShalikaGenericity](../../PadicGroups/GenericRepresentations/ShalikaGenericity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

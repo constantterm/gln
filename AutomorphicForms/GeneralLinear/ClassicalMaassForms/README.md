@@ -16,17 +16,49 @@ One exit from this directory is [Adelisation](Adelisation.lean), imported by [Pr
 
 [ClassicalMaassForms/Adelisation](Adelisation.lean) → [ClassicalMaassForms/ClassicalForm](../Proofs/ClassicalMaassForms/ClassicalForm.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Adelisation.lean](Adelisation.lean#L23) at line 23
+## Statement of `smoothAt_iff_forall_translate`
 
-~~~lean
-structure IsAdelicMaassFunction (j : GL (Fin n) ℝ →* G ℚ n) [AdeleTopologyProperties ℚ] (M : (Ad ℚ)ˣ) (l : Multiset ℂ) (Φ : G ℚ n → ℂ) : Prop where
-~~~
+In a related module on the import path, [ClassicalMaassForms.TranslatePullback](../Proofs/ClassicalMaassForms/TranslatePullback.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EigenformAdelic.lean](EigenformAdelic.lean#L15) at line 15
+- $( \Phi : H \to \mathbb{C} )$
 
-~~~lean
-def tw (u : ℝ) (F : G k n → ℂ) : G k n → ℂ := fun g => F g * exp (u * lnd g * I)
-~~~
+The conclusion is
+
+$$
+\mathsf{SmoothAt} \thinspace j \thinspace \Phi \leftrightarrow \forall g , \mathsf{SmoothAt} \thinspace ( \mathsf{MonoidHom} . \mathsf{id} \thinspace ( \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace \mathbb{R} ) ) \thinspace ( T \thinspace j \thinspace g \thinspace \Phi )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem smoothAt_iff_forall_translate
+    (Φ : H → ℂ) :
+    SmoothAt j Φ ↔ ∀ g, SmoothAt (MonoidHom.id (GL (Fin n) ℝ)) (T j g Φ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GroupsHermitianForms"]
+    m1["TranslatePullback"]
+    m2["CapelliOperator"]
+    m3["ClassicalMaassForms"]
+    m4["Adelisation"]
+    m5["TraceZero"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[ClassicalMaassForms.GroupsHermitianForms](GroupsHermitianForms.lean) · [ClassicalMaassForms.TranslatePullback](../Proofs/ClassicalMaassForms/TranslatePullback.lean) · [GodementJacquet.CapelliOperator](../GodementJacquet/CapelliOperator.lean) · [Background.ClassicalMaassForms](../Background/ClassicalMaassForms.lean) · [ClassicalMaassForms.Adelisation](Adelisation.lean) · [ClassicalMaassForms.TraceZero](../Proofs/ClassicalMaassForms/TraceZero.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClassicalHecke | 1 | [ClassicalMaassForms/Adelisation](Adelisation.lean) → [ClassicalHecke/AdelicLevelFunctions](../ClassicalHecke/AdelicLevelFunctions.lean) |
 | LaplaceEigenvalues | 1 | [ClassicalMaassForms/Adelisation](Adelisation.lean) → [LaplaceEigenvalues/AdelicEigenfunctions](../LaplaceEigenvalues/AdelicEigenfunctions.lean) |
 | TemperedEverywhere | 1 | [ClassicalMaassForms/EigenformAdelic](EigenformAdelic.lean) → [TemperedEverywhere/Defs](../TemperedEverywhere/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

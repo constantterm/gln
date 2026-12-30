@@ -16,17 +16,50 @@ One exit from this directory is [Limit](Limit.lean), imported by [Heights/Transf
 
 [AddedLabels/Limit](Limit.lean) → [Transfer/LimitInequality](../Transfer/LimitInequality.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Limit.lean](Limit.lean#L74) at line 74
+## Statement of `exists_fresh_name_pair`
 
-~~~lean
-theorem Near.tendsto_nrm {S : Setup R} {w w' : S.ResidueFiltrationFamily} (h : S.Near w w') {s : ℝ}
-~~~
+In this directory, [AddedLabels.Modulus](Modulus.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiberShift.lean](FiberShift.lean#L83) at line 83
+- $( q : \mathbb{N} )$
 
-~~~lean
-theorem Mod.three (h : S.Mod q l₁ l₂ c) {y : Fin 3 → ℕ → S.A.M.F} (hy : ∀ v, S.Adm (y v)) {I : ℕ → Finset Name}
-~~~
+- $( I : \mathsf{Finset} \thinspace \mathsf{Name} )$
+
+The conclusion is
+
+$$
+\exists l_{1} \thinspace l_{2} , l_{1} \ne l_{2} \land \mathsf{Disjoint} \thinspace I \thinspace ( \mathsf{nm2} \thinspace q \thinspace l_{1} \thinspace l_{2} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_fresh_name_pair
+    (q : ℕ)
+    (I : Finset Name) :
+    ∃ l₁ l₂, l₁ ≠ l₂ ∧ Disjoint I (nm2 q l₁ l₂)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmallRanges"]
+    m1["Modulus"]
+    m2["FlatCones"]
+    m3["ResidueBound"]
+    m4["FiberShift"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AddedLabels.SmallRanges](SmallRanges.lean) · [AddedLabels.Modulus](Modulus.lean) · [Transfer.FlatCones](../Transfer/FlatCones.lean) · [Transfer.ResidueBound](../Transfer/ResidueBound.lean) · [AddedLabels.FiberShift](FiberShift.lean)
 
 ## Files here
 
@@ -56,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Transfer | 1 | [AddedLabels/Limit](Limit.lean) → [Transfer/LimitInequality](../Transfer/LimitInequality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

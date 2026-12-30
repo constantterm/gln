@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [Fubini/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `lift_mem`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.Wl.adelicFubiniClaim_holds : ArtinGalois.AutomorphicHeckeAnalysis.Wl.AdelicFubiniClaim := by
-~~~
+In this directory, [Fubini.Projection](Projection.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteComponents.lean](FiniteComponents.lean#L57) at line 57
+- $( T : \mathsf{Finset} \thinspace ( \mathbf{N1} . \mathsf{Pl} \thinspace K ) )$
 
-~~~lean
-theorem finOf_int (T : Finset (RamanujanSelberg.Pl K)) (y : ∀ w : T, w.1.adicCompletion K) (w : RamanujanSelberg.Pl K) (hw : w ∉ T) :
-~~~
+- $( y : \mathbf{N2} \thinspace K \thinspace \iota \thinspace T )$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`, $\mathbf{N2}$ denotes `PartialAdelicVectors`, $\mathbf{N3}$ denotes `IntegralOffFinset`.
+
+The conclusion is
+
+$$
+\mathsf{lift} \thinspace T \thinspace y \in \mathbf{N3} \thinspace T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lift_mem
+    (T : Finset (RamanujanSelberg.Pl K))
+    (y : PartialAdelicVectors K ι T) :
+    lift T y ∈ IntegralOffFinset T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteComponents"]
+    m1["Projection"]
+    m2["PushForward"]
+    m3["FubiniImaginaryAdeles"]
+    m4["ProductMeasure"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Fubini.FiniteComponents](FiniteComponents.lean) · [Fubini.Projection](Projection.lean) · [Fubini.PushForward](PushForward.lean) · [AutomorphicFamilies.FubiniImaginaryAdeles](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/FubiniImaginaryAdeles.lean) · [Fubini.ProductMeasure](ProductMeasure.lean)
 
 ## Files here
 
@@ -58,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 2 | [Fubini/FiniteComponents](FiniteComponents.lean) → [AutomorphicFamilies/FubiniImaginaryAdeles](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/FubiniImaginaryAdeles.lean) |
 | AutomorphicForms | 1 | [Fubini/Main](Main.lean) → [SliceSquareIntegrability/Statement](../../AutomorphicForms/SliceSquareIntegrability/Statement.lean) |
 | IntegralFactorisation | 1 | [Fubini/FiniteComponents](FiniteComponents.lean) → [IntegralFactorisation/AdelicLift](../IntegralFactorisation/AdelicLift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

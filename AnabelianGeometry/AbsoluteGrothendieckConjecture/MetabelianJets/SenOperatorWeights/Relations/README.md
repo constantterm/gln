@@ -16,17 +16,43 @@ One exit from this directory is [AugmentationIdeal](AugmentationIdeal.lean), imp
 
 [Relations/AugmentationIdeal](AugmentationIdeal.lean) → [LeafConclusion/Main](../../../UniformWeights/LeafConclusion/Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AugmentationIdeal.lean](AugmentationIdeal.lean#L73) at line 73
+## Statement of `crossedHom_act_map_inv`
 
-~~~lean
-theorem relation_module_properties_hold (p : ℕ) [Fact p.Prime] : Rel_Cut p := relations_of_augmentation_of_fibre p augmentationAnnihilatesRelationCokernel_holds relationModuleFibreAtOne_holds
-~~~
+In this directory, [Relations.CrossedHomomorphisms](CrossedHomomorphisms.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FreeBasis.lean](FreeBasis.lean#L64) at line 64
+- $( y : G )$
 
-~~~lean
-theorem card_eq_index_of_unique_coset_rep_comap_pr (X : SurfaceGroupLiftData p) (V : Subgroup X.F) {f : ℕ} (q : Fin f → X.Ph)
-~~~
+The conclusion is
+
+$$
+\rho \thinspace y \thinspace ( \Phi \thinspace y^{-1} ) = - \Phi \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem crossedHom_act_map_inv
+    (y : G) :
+    ρ y (Φ y⁻¹) = -Φ y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CrossedHomomorphisms"]
+    m1["GeneratorAction"]
+    m2["InducedModule"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[Relations.CrossedHomomorphisms](CrossedHomomorphisms.lean) · [Relations.GeneratorAction](GeneratorAction.lean) · [Relations.InducedModule](InducedModule.lean)
 
 ## Files here
 
@@ -77,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Multiplicities | 1 | [Relations/PadicPowers](PadicPowers.lean) → [Multiplicities/ModuleInequality](../Multiplicities/ModuleInequality.lean) |
 | SemisimpleJets | 1 | [Relations/Span](Span.lean) → [SemisimpleJets/Derivation](../SemisimpleJets/Derivation.lean) |
 | SenOperatorTheorems.lean | 1 | [Relations/AugmentationIdeal](AugmentationIdeal.lean) → [MetabelianJets/SenOperatorTheorems](../../SenOperatorTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

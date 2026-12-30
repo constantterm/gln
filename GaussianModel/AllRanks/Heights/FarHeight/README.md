@@ -16,17 +16,46 @@ One exit from this directory is [Dilation](Dilation.lean), imported by [AllRanks
 
 [FarHeight/Dilation](Dilation.lean) → [ModeratePlaces/ShtukaField](../../ModeratePlaces/ShtukaField.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Dilation.lean](Dilation.lean#L124) at line 124
+## Statement of `rhoHt_le_iff`
 
-~~~lean
-theorem IntPoint.size_rho (x : IntPoint W n) (big : ∀ k, x.side k ≤ exp (x.excess k)) (φ : Test (Fin n) ℝ) : (x.far.rho 0 φ).Size (5 * ∫ u, |φ u|) 0 := by
-~~~
+In this directory, [FarHeight.Scalar](Scalar.lean#L172) gives the following theorem. Section variables and instances remain in scope.
 
-From [Flow.lean](Flow.lean#L71) at line 71
+The conclusion is
 
-~~~lean
-theorem neutral_leg₂ (t : Tendsto H.excess H.𝒰 atTop) : Neutral (H.emb (Sht.leg₂ L n Z)) := by
-~~~
+$$
+H . \mathsf{rhoHt} \thinspace b \thinspace \varphi \le s \leftrightarrow ( H . \mathsf{rho} \thinspace b \thinspace \varphi ) . \mathsf{Size} \thinspace s \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rhoHt_le_iff :
+    H.rhoHt b φ ≤ s ↔ (H.rho b φ).Size s 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BoundedModel"]
+    m1["Scalar"]
+    m2["ScalarMatrices"]
+    m3["Chebyshev"]
+    m4["Dilation"]
+    m5["Liouville"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FarHeight.BoundedModel](BoundedModel.lean) · [FarHeight.Scalar](Scalar.lean) · [Heights.ScalarMatrices](../ScalarMatrices.lean) · [SmallDirections.Chebyshev](../../SmallDirections/Chebyshev.lean) · [FarHeight.Dilation](Dilation.lean) · [Exceptional.Liouville](../../ModeratePlaces/Exceptional/Liouville.lean)
 
 ## Files here
 
@@ -66,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ShtukaLowerBound | 3 | [FarHeight/Dilation](Dilation.lean) → [ShtukaLowerBound/Legs](../../ShtukaLowerBound/Legs.lean) |
 | Theta | 3 | [FarHeight/BoundedModel](BoundedModel.lean) → [Theta/Line](../../Theta/Line.lean) |
 | FormsAsCovers | 2 | [FarHeight/Dilation](Dilation.lean) → [Jets/ScalarRowHeight](../../../FormsAsCovers/ShtukaSquare/Jets/ScalarRowHeight.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

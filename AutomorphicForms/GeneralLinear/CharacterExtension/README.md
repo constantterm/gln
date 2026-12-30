@@ -16,11 +16,49 @@ One exit from this directory is [Statement](Statement.lean), imported by [Proofs
 
 [CharacterExtension/Statement](Statement.lean) → [Round/Part01](../Proofs/Round/Part01.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L10) at line 10
+## Statement of `existsT`
 
-~~~lean
-def St_gr : Prop := ∀ (G : Type) [CommGroup G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] [T2Space G] (g : G), g ≠ 1 →
-~~~
+In a related module on the import path, [CharacterExtension.IdeleClassExtension](../Proofs/CharacterExtension/IdeleClassExtension.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( u : \mathbb{R} )$
+
+The conclusion is
+
+$$
+\exists T : \mathbb{R} , 0 \lt T \land \mathsf{Complex} . \mathsf{exp} \thinspace ( - ( u \cdot T ) \cdot \mathsf{Complex} . I ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem existsT
+    (u : ℝ) :
+    ∃ T : ℝ, 0 < T ∧ Complex.exp (-(u * T) * Complex.I) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Character<br/>Extension.Statement"]
+    m1["IdeleClassExtension"]
+    m2["PartialLFunctions"]
+    m3["Round.Part01"]
+    m4["ClosedFamilies.Statement"]
+    m5["Group01.Part01"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[CharacterExtension.Statement](Statement.lean) · [CharacterExtension.IdeleClassExtension](../Proofs/CharacterExtension/IdeleClassExtension.lean) · [RankinSelbergIntegrals.PartialLFunctions](../RankinSelbergIntegrals/PartialLFunctions.lean) · [Round.Part01](../Proofs/Round/Part01.lean) · [ClosedFamilies.Statement](../ClosedFamilies/Statement.lean) · [Group01.Part01](../Group01/Part01.lean)
 
 ## Files here
 
@@ -48,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedFamilies | 1 | [CharacterExtension/Statement](Statement.lean) → [ClosedFamilies/Statement](../ClosedFamilies/Statement.lean) |
 | Group01 | 1 | [CharacterExtension/Statement](Statement.lean) → [Group01/Part01](../Group01/Part01.lean) |
 | TwistsAndSmoothing | 1 | [CharacterExtension/Statement](Statement.lean) → [TwistsAndSmoothing/ModerateGrowth](../TwistsAndSmoothing/ModerateGrowth.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

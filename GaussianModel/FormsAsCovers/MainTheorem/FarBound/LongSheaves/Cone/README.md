@@ -16,17 +16,47 @@ One exit from this directory is [SecondHullLinearGaps](SecondHullLinearGaps.lean
 
 [Cone/SecondHullLinearGaps](SecondHullLinearGaps.lean) → [IteratedAveraging/Main](../IteratedAveraging/Main.lean) → … 8 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [SecondHullLinearGaps.lean](SecondHullLinearGaps.lean#L108) at line 108
+## Statement of `close_iff`
 
-~~~lean
-theorem exists_rows (S : Diagonal.Scales J B H l) (eq : (S.E · |>.1) = E) (two : 2 ≤ α) (narrow : θ ∈ Set.Ioc 0 1) (τ : ℝ) :
-~~~
+In this directory, [Cone.RayRowControl](RayRowControl.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AnnihilatingPowers.lean](AnnihilatingPowers.lean#L61) at line 61
+- $( s : \mathsf{Sends} \thinspace P \thinspace Q \thinspace f )$
 
-~~~lean
-theorem exists_stepSystem {J : Type} {g : J → _} {𝒜 : ℕ → Set _} {v : ℕ → P → ℝ} {wall width : ℕ → ℕ} (two : 2 ≤ d) (h : Short.IsApt x.R.toFooted H.1 Z V ∅ N ρ.b g)
-~~~
+The conclusion is
+
+$$
+\mathsf{Close} \thinspace e \thinspace P \thinspace Q \thinspace f \leftrightarrow \mathsf{isoError} \thinspace ( \mathsf{onPairs} \thinspace P \thinspace Q \thinspace f ) \le e
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem close_iff
+    (s : Sends P Q f) :
+    Close e P Q f ↔ isoError (onPairs P Q f) ≤ e
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["RayRowControl"]
+    m2["Blocks"]
+    m3["FormulaModule"]
+    m4["CodingSheetsComparison"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Lifts.Main](../../Local/Subquotient/Lifts/Main.lean) · [Cone.RayRowControl](RayRowControl.lean) · [Lifts.Blocks](../../Local/Subquotient/Lifts/Blocks.lean) · [Cone.FormulaModule](FormulaModule.lean) · [MultipleCovers.CodingSheetsComparison](../MultipleCovers/CodingSheetsComparison.lean)
 
 ## Files here
 
@@ -93,5 +123,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Lift | 4 | [Cone/PolarisationPencils](PolarisationPencils.lean) → [GlobalPairing/WideFrames](../../Lift/GlobalComparison/GlobalPairing/WideFrames.lean) |
 | SheafSequences | 4 | [Cone/AnnihilatingPowers](AnnihilatingPowers.lean) → [SheafSequences/GrowthRates](../SheafSequences/GrowthRates.lean) |
 | RegularityAlongPolarisation | 3 | [Cone/CodesFromLengthsReveal](CodesFromLengthsReveal.lean) → [RegularityAlongPolarisation/CornerEstimates](../RegularityAlongPolarisation/CornerEstimates.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Reindexing](Reindexing.lean), imported by [Thet
 
 [ThetaModel/Reindexing](Reindexing.lean) → [PrincipalTorus/EighthPower](../PrincipalTorus/EighthPower.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Reindexing.lean](Reindexing.lean#L114) at line 114
+## Statement of `sym_rv_rv`
 
-~~~lean
-theorem av_of_galois_law_of_inert {c : ℂ} {θ : RationalVectorPair n → Qb} {Φ : Gal M →* AddMonoid.End (RationalVectorPair n ⧸ IntegralVectors₂ n)}
-~~~
+In this directory, [ThetaModel.Reindexing](Reindexing.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SymplecticBasis.lean](SymplecticBasis.lean#L21) at line 21
+- $( a \thinspace b : V \thinspace n^{\prime} )$
 
-~~~lean
-theorem IsStableSelfDualLattice.basis {Φ : Gal M →* AddMonoid.End (RationalVectorPair n ⧸ IntegralVectors₂ n)} {l : ℕ} {L : AddSubgroup (RationalVectorPair n)}
-~~~
+The conclusion is
+
+$$
+\mathsf{sym} \thinspace ( \mathsf{rv} \thinspace q \thinspace a ) \thinspace ( \mathsf{rv} \thinspace q \thinspace b ) = \mathsf{sym} \thinspace a \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sym_rv_rv
+    (a b : V n') :
+    sym (rv q a) (rv q b) = sym a b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConjugateTheta"]
+    m1["Reindexing"]
+    m2["AlgebraicClosure"]
+    m3["Averaging"]
+    m4["EighthPower"]
+    m5["All"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ConjugateTorus.ConjugateTheta](../ConjugateTorus/ConjugateTheta.lean) · [ThetaModel.Reindexing](Reindexing.lean) · [FieldEmbeddings.AlgebraicClosure](../FieldEmbeddings/AlgebraicClosure.lean) · [ThetaModels.Averaging](../ThetaModels/Averaging.lean) · [PrincipalTorus.EighthPower](../PrincipalTorus/EighthPower.lean) · [Assembly.All](../Assembly/All.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 6 | [ThetaModel/AlgebraicExponential](AlgebraicExponential.lean) → [Assembly/All](../Assembly/All.lean) |
 | PrincipalTorus | 5 | [ThetaModel/Reindexing](Reindexing.lean) → [PrincipalTorus/EighthPower](../PrincipalTorus/EighthPower.lean) |
 | Uniformization | 2 | [ThetaModel/ProductProjections](ProductProjections.lean) → [Uniformization/LatticeLift](../Uniformization/LatticeLift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

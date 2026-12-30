@@ -16,17 +16,51 @@ One exit from this directory is [ScalePreliminaries](ScalePreliminaries.lean), i
 
 [GenericPoint/ScalePreliminaries](ScalePreliminaries.lean) → [ThetaEquations/CuttingOutMain](../../../SiegelEffective/ThetaEquations/CuttingOutMain.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ScalePreliminaries.lean](ScalePreliminaries.lean#L186) at line 186
+## Statement of `mem_ratIntegralClosure_iff`
 
-~~~lean
-theorem all : IntegralHomExtension₂ ∧ H0 ∧ DerivationExtensionExists ∧ SmallPrimitiveElement₂ := ⟨ext, h0, aux_existence_result, prim⟩
-~~~
+In this directory, [GenericPoint.IntegralClosureSpecialisation](IntegralClosureSpecialisation.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Geometry.lean](Geometry.lean#L39) at line 39
+- $\lbrace a : L \rbrace$
 
-~~~lean
-theorem geo_open (l1 : L1) (l2 : L2) (l3 : L3) (l4 : L4) (l5 : L5) (l9 : L9) (l10 : TightHullExists) (l11 : SpecialDomainsAdmissible) (l12 : LieTransportOfStructure)
-~~~
+Here $\mathbf{N1}$ denotes `IntegralClosureRat`.
+
+The conclusion is
+
+$$
+a \in \mathbf{N1} \thinspace T \leftrightarrow ( \mathsf{jQ} \thinspace T ) . \mathsf{IsIntegralElem} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_ratIntegralClosure_iff
+    {a : L} :
+    a ∈ IntegralClosureRat T ↔ (jQ T).IsIntegralElem a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalLemmas"]
+    m1["IntegralClosure<br/>Specialisation"]
+    m2["EquationStatements"]
+    m3["Part05"]
+    m4["ConjugateSpecialisation"]
+    m5["SystemSpecialisation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ThetaHeightComparison.LocalLemmas](../../ThetaHeightComparison/LocalLemmas.lean) · [GenericPoint.IntegralClosureSpecialisation](IntegralClosureSpecialisation.lean) · [HeightBound.EquationStatements](../EquationStatements.lean) · [Steps.Part05](../../AuxiliaryFunction/Steps/Part05.lean) · [GenericPoint.ConjugateSpecialisation](ConjugateSpecialisation.lean) · [GenericPoint.SystemSpecialisation](SystemSpecialisation.lean)
 
 ## Subdirectories
 
@@ -79,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 3 | [GenericPoint/Averaging](Averaging.lean) → [Assembly/Main](../../Assembly/Main.lean) |
 | AuxiliaryFunction | 1 | [GenericPoint/ScalePreliminaries](ScalePreliminaries.lean) → [AuxiliaryFunction/Main](../../AuxiliaryFunction/Main.lean) |
 | Fractions | 1 | [GenericPoint/IntegralClosureSpecialisation](IntegralClosureSpecialisation.lean) → [Fractions/Openness](../Fractions/Openness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

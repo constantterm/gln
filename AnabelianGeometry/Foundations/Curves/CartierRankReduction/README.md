@@ -16,17 +16,56 @@ One exit from this directory is [CanonicalDivisor](CanonicalDivisor.lean), impor
 
 [CartierRankReduction/CanonicalDivisor](CanonicalDivisor.lean) → [FormChainPoints/CanonicalFamily](../FormChainPoints/CanonicalFamily.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CanonicalDivisor.lean](CanonicalDivisor.lean#L19) at line 19
+## Statement of `exists_frac_constantExtensionSubalgebra`
 
-~~~lean
-theorem canonicalDivisorReductionStable_holds : CanonicalDivisorReductionStable := by
-~~~
+In this directory, [CartierRankReduction.ConstantAlgebraFractions](ConstantAlgebraFractions.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IndependentFamily.lean](IndependentFamily.lean#L49) at line 49
+- $\lbrace F_{0} : \mathsf{Subfield} \thinspace F \rbrace$
 
-~~~lean
-theorem linearIndependent_reduction_of_family {K Ω : Type} [Field K] [Field Ω] [Algebra K Ω] {C : Cv K Ω} (hC : C.IsCurveModel)
-~~~
+- $\lbrace L : \mathbf{N1} \thinspace K \thinspace \Omega \rbrace$
+
+- $\lbrace x : F \rbrace$
+
+$$
+( \mathsf{hx} : x \in \mathsf{Subfield} . \mathsf{closure} \thinspace ( ( F_{0} : \mathsf{Set} \thinspace F ) \cup \mathsf{algebraMap} \thinspace \Omega \thinspace F \thinspace^{\prime \prime} \thinspace ( L : \mathsf{Set} \thinspace \Omega ) ) )
+$$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`, $\mathbf{N2}$ denotes `ConstantExtensionSubalgebra`.
+
+The conclusion is
+
+$$
+\exists a \in \mathbf{N2} \thinspace F_{0} \thinspace L , \exists b \in \mathbf{N2} \thinspace F_{0} \thinspace L , b \ne 0 \land x \cdot b = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_frac_constantExtensionSubalgebra
+    {F₀ : Subfield F}
+    {L : IntermediateField K Ω}
+    {x : F}
+    (hx : x ∈ Subfield.closure ((F₀ : Set F) ∪ algebraMap Ω F '' (L : Set Ω))) :
+    ∃ a ∈ ConstantExtensionSubalgebra F₀ L, ∃ b ∈ ConstantExtensionSubalgebra F₀ L, b ≠ 0 ∧ x * b = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConstantAlgebraFractions"]
+    m1["CommonIndependentFamily"]
+    m2["IndependentFamily"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[CartierRankReduction.ConstantAlgebraFractions](ConstantAlgebraFractions.lean) · [CartierRankReduction.CommonIndependentFamily](CommonIndependentFamily.lean) · [CartierRankReduction.IndependentFamily](IndependentFamily.lean)
 
 ## Files here
 
@@ -67,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DivisorSpecialization | 1 | [CartierRankReduction/IndependentReductions](IndependentReductions.lean) → [DivisorSpecialization/NormalizedCombination](../DivisorSpecialization/NormalizedCombination.lean) |
 | EffectiveDivisors | 1 | [CartierRankReduction/NoSections](NoSections.lean) → [EffectiveDivisors/EffectiveRepresentative](../EffectiveDivisors/EffectiveRepresentative.lean) |
 | InfiniteFibre | 1 | [CartierRankReduction/CommonIndependentFamily](CommonIndependentFamily.lean) → [InfiniteFibre/QuotientRepresentation](../InfiniteFibre/QuotientRepresentation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

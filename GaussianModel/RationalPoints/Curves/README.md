@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [GaussianModel/Ra
 
 [Curves/Main](Main.lean) → [RationalPoints/Theorems](../Theorems.lean) → [RationalPoints/Main](../Main.lean) → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L42) at line 42
+## Statement of `alg_iff`
 
-~~~lean
-theorem exists_curve (lie : Z.Lie) : ∃ (C : CurveOf k N) (_ : C.c.Spectral), C.c.spectrum.Orders N :=
-~~~
+In this directory, [Curves.Basic](Basic.lean#L77) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Example.lean](Example.lean#L16) at line 16
+- $[ \mathsf{Large} \thinspace L ]$
 
-~~~lean
-theorem exampleExists : ExampleExists := by
-~~~
+The conclusion is
+
+$$
+C . c . \mathsf{Alg} \thinspace ( C . \varphi \thinspace X ) \leftrightarrow N . \mathsf{field} \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem alg_iff
+    [Large L] :
+    C.c.Alg (C.φ X) ↔ N.field X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HeightPreservingCopies"]
+    m1["Curves.Basic"]
+    m2["Integers.Basic"]
+    m3["Theorems"]
+    m4["Defs"]
+    m5["MainTheorem"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Curves.HeightPreservingCopies](HeightPreservingCopies.lean) · [Curves.Basic](Basic.lean) · [Integers.Basic](../../Foundations/Integers/Basic.lean) · [Statement.Theorems](../Statement/Theorems.lean) · [Curves.Defs](Defs.lean) · [SharpPoints.MainTheorem](../SharpPoints/MainTheorem.lean)
 
 ## Subdirectories
 
@@ -72,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Theorems.lean | 2 | [Curves/Example](Example.lean) → [RationalPoints/Theorems](../Theorems.lean) |
 | Arakelov | 1 | [Curves/Example](Example.lean) → [HardSubspaces/Main](../../Arakelov/Spectrum/Points/HardSubspaces/Main.lean) |
 | SharpPoints | 1 | [Curves/Basic](Basic.lean) → [SharpPoints/MainTheorem](../SharpPoints/MainTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

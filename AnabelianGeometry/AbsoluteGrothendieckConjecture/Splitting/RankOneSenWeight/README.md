@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [RankOneSenWeight/Main](Main.lean) → [Splitting/TransferStatements](../TransferStatements.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L119) at line 119
+## Statement of `logOneAddCoeff_zero`
 
-~~~lean
-theorem rankOne_senWeight_holds : Lnk_Cut p := by
-~~~
+In this directory, [RankOneSenWeight.Logarithm](Logarithm.lean#L46) gives the following theorem. Section variables and instances remain in scope.
 
-From [LogarithmRational.lean](LogarithmRational.lean#L60) at line 60
+The conclusion is
 
-~~~lean
-theorem exists_padic_eq_padicLogSeries {c : ℤ_[p]} (hc : ‖(rankOneBaseCp p).ι c - 1‖ < 1) :
-~~~
+$$
+\mathsf{logOneAddCoeff} \thinspace p \thinspace 0 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem logOneAddCoeff_zero :
+    logOneAddCoeff p 0 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LogarithmOfFactor"]
+    m1["Logarithm"]
+    m2["Convergence"]
+    m3["PrimitiveRow"]
+    m4["LogarithmRational"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[RankOne.LogarithmOfFactor](../../HodgeTateWeightsFreeProP/RankOne/LogarithmOfFactor.lean) · [RankOneSenWeight.Logarithm](Logarithm.lean) · [PadicLogarithm.Convergence](../../HodgeTateWeightsFreeProP/PadicLogarithm/Convergence.lean) · [CocycleTwist.PrimitiveRow](../../SenOperatorWeights/CocycleTwist/PrimitiveRow.lean) · [RankOneSenWeight.LogarithmRational](LogarithmRational.lean)
 
 ## Files here
 
@@ -59,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TransferStatements.lean | 1 | [RankOneSenWeight/Main](Main.lean) → [Splitting/TransferStatements](../TransferStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

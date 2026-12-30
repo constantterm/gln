@@ -16,17 +16,55 @@ One exit from this directory is [RegularElements](RegularElements.lean), importe
 
 [GeometricComparison/RegularElements](RegularElements.lean) → [NonSolubleDescent/GeometricSideVanishing](../../AutomorphicForms/NonSolubleDescent/GeometricSideVanishing.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RegularElements.lean](RegularElements.lean#L1209) at line 1209
+## Statement of `exists_algebraMap_eq_of_generator_fixed`
 
-~~~lean
-theorem isClosedEmbedding_jt : Topology.IsClosedEmbedding (jt h hm) := by
-~~~
+In this directory, [GeometricComparison.RegularCentralisers](RegularCentralisers.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L231) at line 231
+- $( h \sigma : \forall \tau , \tau \in \mathsf{Subgroup} . \mathsf{zpowers} \thinspace \sigma )$
 
-~~~lean
-theorem ker : KernelDifferenceOperator := by
-~~~
+- $\lbrace l : L \rbrace$
+
+- $( h : \sigma \thinspace l = l )$
+
+The conclusion is
+
+$$
+\exists f : F , \mathsf{algebraMap} \thinspace F \thinspace L \thinspace f = l
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_algebraMap_eq_of_generator_fixed
+    (hσ : ∀ τ, τ ∈ Subgroup.zpowers σ)
+    {l : L}
+    (h : σ l = l) :
+    ∃ f : F, algebraMap F L f = l
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["RegularCentralisers"]
+    m2["EllipticCentraliser<br/>Cocompact"]
+    m3["CyclicAlgebraNorms"]
+    m4["Main"]
+    m5["TwistedClasses"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GeometricComparison.Statement](Statement.lean) · [GeometricComparison.RegularCentralisers](RegularCentralisers.lean) · [GeneralLinearGroup.EllipticCentraliserCocompact](../../Adeles/GeneralLinearGroup/EllipticCentraliserCocompact.lean) · [CentralSimpleAlgebras.CyclicAlgebraNorms](../../Algebra/CentralSimpleAlgebras/CyclicAlgebraNorms.lean) · [GeometricComparison.Main](Main.lean) · [GeometricComparison.TwistedClasses](TwistedClasses.lean)
 
 ## Files here
 
@@ -64,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CMBaseChange | 2 | [GeometricComparison/Statement](Statement.lean) → [CMBaseChange/BanachComplexification](../CMBaseChange/BanachComplexification.lean) |
 | JacquetLanglandsGeometric | 2 | [GeometricComparison/RegularElements](RegularElements.lean) → [JacquetLanglandsGeometric/LatticesOrbitalIntegrals](../JacquetLanglandsGeometric/LatticesOrbitalIntegrals.lean) |
 | DivisionAlgebraLattices | 1 | [GeometricComparison/RegularElements](RegularElements.lean) → [DivisionAlgebraLattices/CocompactLatticeData](../DivisionAlgebraLattices/CocompactLatticeData.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Wild/Square/Main
 
 [InductiveStep/Main](Main.lean) → [Square/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L88) at line 88
+## Statement of `grows`
 
-~~~lean
-theorem Data.HasRanks.step (reads : D.HasRanks slack) (alone : D.other ≠ 0 ∨ D.rest = 0) :
-~~~
+In this directory, [InductiveStep.DegreeChoice](DegreeChoice.lean#L150) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BothFactors.lean](BothFactors.lean#L114) at line 114
+- $( S : \mathsf{Scales} )$
 
-~~~lean
-theorem HasStep.hasSteps (step : HasStep G) : HasSteps G := by
-~~~
+The conclusion is
+
+$$
+\exists U , \mathsf{IsConvex} \thinspace U \land X . \mathsf{vol} \thinspace U \lt X . \mathsf{vol} \thinspace ( U + p . Q )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem grows
+    (S : Scales) :
+    ∃ U, IsConvex U ∧ X.vol U < X.vol (U + p.Q)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ThetaUnits"]
+    m1["DegreeChoice"]
+    m2["PlateauHypotheses"]
+    m3["ThickDegree"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[InductiveStep.ThetaUnits](ThetaUnits.lean) · [InductiveStep.DegreeChoice](DegreeChoice.lean) · [InductiveStep.PlateauHypotheses](PlateauHypotheses.lean) · [InductiveStep.ThickDegree](ThickDegree.lean)
 
 ## Files here
 
@@ -68,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | RankReadings | 6 | [InductiveStep/Defs](Defs.lean) → [RankReadings/OddModuleShortness](../RankReadings/OddModuleShortness.lean) |
 | Main.lean | 3 | [InductiveStep/BothFactors](BothFactors.lean) → [Square/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [ProductConnection](ProductConnection.lean), imp
 
 [DifferentialModules/ProductConnection](ProductConnection.lean) → [LeafConnection/Main](../LeafConnection/Main.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ProductConnection.lean](ProductConnection.lean#L18) at line 18
+## Statement of `kill_dead_zero`
 
-~~~lean
-theorem productGroupConnectionSplitting_holds (p : ℕ) [Fact p.Prime] : AbsoluteGrothendieck.LeafAlmostInvariantDescent.ProductGroupConnectionSplitting p :=
-~~~
+In this subtree, [FamilyToConnection.FaceSeries](FamilyToConnection/FaceSeries.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FamilyOfPoints.lean](FamilyOfPoints.lean#L17) at line 17
+- $( f : \mathsf{PS} \thinspace m \thinspace \mathsf{CC} )$
 
-~~~lean
-theorem adj_refl (i : Fin m) (z : Ix m) : Adj i z z := ⟨rfl, fun _ _ => rfl, le_rfl⟩
-~~~
+The conclusion is
+
+$$
+\mathsf{kill} \thinspace ( \mathsf{dead} \thinspace ( 0 : \mathsf{Fin} \thinspace m \to \mathbb{N} \infty ) ) \thinspace f = f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem kill_dead_zero
+    (f : PS m CC) :
+    kill (dead (0 : Fin m → ℕ∞)) f = f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConvergentSeries"]
+    m1["FaceSeries"]
+    m2["ConnectionInFrame"]
+    m3["SeriesQuotients"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[GaussPoints.ConvergentSeries](GaussPoints/ConvergentSeries.lean) · [FamilyToConnection.FaceSeries](FamilyToConnection/FaceSeries.lean) · [FamilyToConnection.ConnectionInFrame](FamilyToConnection/ConnectionInFrame.lean) · [FamilyToConnection.SeriesQuotients](FamilyToConnection/SeriesQuotients.lean)
 
 ## Subdirectories
 
@@ -82,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LeafConnection | 1 | [DifferentialModules/ProductConnection](ProductConnection.lean) → [LeafConnection/Main](../LeafConnection/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [DeformationCompo
 
 [BasePointPeriods/Main](Main.lean) → [Statements/UniversalRing](../../DeformationComponents/Statements/UniversalRing.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L184) at line 184
+## Statement of `mem_H0`
 
-~~~lean
-theorem main (C : Const p) (𝒦 : ArtinSoluble.L.PField p) [FiniteDimensional ℚ_[p] 𝒦] (E : ArtinSoluble.L.PField p)
-~~~
+In this directory, [BasePointPeriods.Characters](Characters.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Characters.lean](Characters.lean#L101) at line 101
+- $( C : \mathsf{Const} \thinspace p )$
 
-~~~lean
-theorem exists_pow_eq_rootPsi_chrB_psi (C : Const p) (K : ArtinSoluble.L.PField p) [FiniteDimensional ℚ_[p] K] (hK : UnramifiedQuadraticBase C ≤ K)
-~~~
+- $\lbrace \delta : \Gamma \thinspace p \rbrace$
+
+The conclusion is
+
+$$
+\delta \in \mathsf{H0} \thinspace p \leftrightarrow \delta \thinspace ( C . B . j \thinspace C . B . \mathsf{root} ) = C . B . j \thinspace C . B . \mathsf{root}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_H0
+    (C : Const p)
+    {δ : Γ p} :
+    δ ∈ H0 p ↔ δ (C.B.j C.B.root) = C.B.j C.B.root
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Characters"]
+    m2["SquareRootField"]
+    m3["CoefficientDescent"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[BasePointPeriods.Defs](Defs.lean) · [BasePointPeriods.Characters](Characters.lean) · [UnramifiedQuadraticCharacters.SquareRootField](../UnramifiedQuadraticCharacters/SquareRootField.lean) · [PeriodModules.CoefficientDescent](../../../../Reciprocity/RegularWeight/PadicHodgeTheory/PeriodModules/CoefficientDescent.lean) · [BasePointPeriods.Main](Main.lean)
 
 ## Files here
 
@@ -56,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 1 | [BasePointPeriods/Main](Main.lean) → [Statements/UniversalRing](../../DeformationComponents/Statements/UniversalRing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

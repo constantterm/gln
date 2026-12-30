@@ -16,17 +16,46 @@ One exit from this directory is [GodementJacquetGeneric](GodementJacquetGeneric.
 
 [ZetaCocycle/GodementJacquetGeneric](GodementJacquetGeneric.lean) → [Assembly/AuxiliaryHeckeAlgebra](../../../SolubleLayers/LinearMethod/Assembly/AuxiliaryHeckeAlgebra.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GodementJacquetGeneric.lean](GodementJacquetGeneric.lean#L27) at line 27
+## Statement of `firstCyclePairing_holds`
 
-~~~lean
-theorem gJGenC_holds : GodementJacquetGenericOfLLCChecks := fun hL hC =>
-~~~
+In this directory, [ZetaCocycle.FirstCyclePairing](FirstCyclePairing.lean#L10) gives the following theorem. Section variables and instances remain in scope.
 
-From [FirstCyclePairing.lean](FirstCyclePairing.lean#L10) at line 10
+Here $\mathbf{N1}$ denotes `DualCycleIntegralHypothesis`.
 
-~~~lean
-theorem firstCyclePairing_holds : DualCycleIntegralHypothesis := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem firstCyclePairing_holds :
+    DualCycleIntegralHypothesis
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KernelFormIntegral"]
+    m1["FirstCyclePairing"]
+    m2["CocycleHypotheses"]
+    m3["Assembly"]
+    m4["Automorphic"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ZetaCocycle.KernelFormIntegral](KernelFormIntegral.lean) · [ZetaCocycle.FirstCyclePairing](FirstCyclePairing.lean) · [ZetaCocycle.CocycleHypotheses](../../Statements/ZetaCocycle/CocycleHypotheses.lean) · [RayForm.Assembly](../../Analysis/RayForm/Assembly.lean) · [Assembly.Automorphic](../../../SolubleLayers/LinearMethod/Assembly/Automorphic.lean)
 
 ## Files here
 
@@ -61,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SolubleLayers | 3 | [ZetaCocycle/GodementJacquetGeneric](GodementJacquetGeneric.lean) → [Assembly/AuxiliaryHeckeAlgebra](../../../SolubleLayers/LinearMethod/Assembly/AuxiliaryHeckeAlgebra.lean) |
 | LocallySymmetricSpaces | 2 | [ZetaCocycle/KernelFormIntegral](KernelFormIntegral.lean) → [LocallySymmetricSpaces/PairingStokes](../LocallySymmetricSpaces/PairingStokes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

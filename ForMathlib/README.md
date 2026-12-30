@@ -18,17 +18,45 @@ One exit from this directory is [Compatibility/MemLp](Compatibility/MemLp.lean),
 
 [Compatibility/MemLp](Compatibility/MemLp.lean) → [Conditional/Main](../Reciprocity/FontaineMazur/Automorphy/Conditional/Main.lean) → [Conclusions/Automorphy](../Reciprocity/FontaineMazur/Conclusions/Automorphy.lean) → [Results/Main](../Results/Main.lean) → [Results/All](../Results/All.lean)
 
-From [Compatibility/MemLp.lean](Compatibility/MemLp.lean#L30) at line 30
+## Statement of `mul_iff_left`
 
-~~~lean
-theorem MemLp.and (h : MemLp f p μ) : AEStronglyMeasurable f μ ∧ eLpNorm f p μ < ⊤ :=
-~~~
+In this subtree, [Localization.UnitIn](CommutativeAlgebra/Localization/UnitIn.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Lattices/LatticeLemmas.lean](Lattices/LatticeLemmas.lean#L166) at line 166
+- $( \mathsf{hy} : \mathsf{IsUnitIn} \thinspace A \thinspace y )$
 
-~~~lean
-theorem exists_lattice {l N : ℕ} [Fact l.Prime] {G : Type} [Group G] [TopologicalSpace G]
-~~~
+The conclusion is
+
+$$
+\mathsf{IsUnitIn} \thinspace A \thinspace ( x \cdot y ) \leftrightarrow \mathsf{IsUnitIn} \thinspace A \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mul_iff_left
+    (hy : IsUnitIn A y) :
+    IsUnitIn A (x * y) ↔ IsUnitIn A x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["UnitIn"]
+    m2["LocalAt"]
+    m3["Basic"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Compatibility02.Lemmas](Compatibility02/Lemmas.lean) · [Localization.UnitIn](CommutativeAlgebra/Localization/UnitIn.lean) · [Valuation.LocalAt](Valuation/LocalAt.lean) · [Reduction.Basic](Curve/Reduction/Basic.lean)
 
 ## Subdirectories
 
@@ -116,5 +144,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Functoriality | 418 | [Compatibility/MemLp](Compatibility/MemLp.lean) → [CuspForms/Main](../Functoriality/SmallRank/Assembly/CuspForms/Main.lean) |
 | Reciprocity | 357 | [Compatibility/MemLp](Compatibility/MemLp.lean) → [Conditional/Main](../Reciprocity/FontaineMazur/Automorphy/Conditional/Main.lean) |
 | GaussianModel | 306 | [Analysis/TensorPowerTrick](Analysis/TensorPowerTrick.lean) → [Family/Entropy](../GaussianModel/AbcAndZeta/ModuloPrime/Family/Entropy.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

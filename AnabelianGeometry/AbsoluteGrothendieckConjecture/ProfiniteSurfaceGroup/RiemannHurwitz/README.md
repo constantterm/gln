@@ -16,17 +16,49 @@ One exit from this directory is [OpenSubgroup](OpenSubgroup.lean), imported by [
 
 [RiemannHurwitz/OpenSubgroup](OpenSubgroup.lean) → [ProfiniteSurfaceGroup/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OpenSubgroup.lean](OpenSubgroup.lean#L6) at line 6
+## Statement of `mem_groupFixedField_iff`
 
-~~~lean
-theorem openSubgroup_riemannHurwitz_of_place_orbits (hOrb : Orb_Cut) : Sub_Cut := by
-~~~
+In this directory, [RiemannHurwitz.FiniteGroupFixedFields](FiniteGroupFixedFields.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnramifiedOutside.lean](UnramifiedOutside.lean#L9) at line 9
+- $( z : \mathsf{Mf} )$
 
-~~~lean
-theorem riemannHurwitzOpenSubgroup_of_place_orbits (hOrb : Orb_Cut) : RiemannHurwitzOpenSubgroup := by
-~~~
+Here $\mathbf{N1}$ denotes `autSubgroupFixedField`.
+
+The conclusion is
+
+$$
+z \in \mathbf{N1} \thinspace H \thinspace \mathsf{hk} \leftrightarrow \forall h \in H , h \thinspace z = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_groupFixedField_iff
+    (z : Mf) :
+    z ∈ autSubgroupFixedField H hk ↔ ∀ h ∈ H, h z = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["FiniteGroupFixedFields"]
+    m2["FixedFieldDegree"]
+    m3["CurveGroupSignature"]
+    m4["OpenSubgroupFixedField"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ProfiniteSurfaceGroup.IntermediateStatements](../IntermediateStatements.lean) · [RiemannHurwitz.FiniteGroupFixedFields](FiniteGroupFixedFields.lean) · [RiemannHurwitz.FixedFieldDegree](FixedFieldDegree.lean) · [SurfaceGroupStructure.CurveGroupSignature](../../CurveGroupPresentation/SurfaceGroupStructure/CurveGroupSignature.lean) · [RiemannHurwitz.OpenSubgroupFixedField](OpenSubgroupFixedField.lean)
 
 ## Files here
 
@@ -68,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | IntermediateTheorems.lean | 1 | [RiemannHurwitz/UnramifiedOutside](UnramifiedOutside.lean) → [ProfiniteSurfaceGroup/IntermediateTheorems](../IntermediateTheorems.lean) |
 | Main.lean | 1 | [RiemannHurwitz/OpenSubgroup](OpenSubgroup.lean) → [ProfiniteSurfaceGroup/Main](../Main.lean) |
 | NodalTheorem | 1 | [RiemannHurwitz/SplitPlaces](SplitPlaces.lean) → [ChainLimit/TowerTransport](../../NodalTheorem/ChainLimit/TowerTransport.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

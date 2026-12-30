@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [ConverseTheorem/
 
 [ZeroDensity/Main](Main.lean) → [ZeroRepulsion/Main](../ZeroRepulsion/Main.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L90) at line 90
+## Statement of `conj_pair`
 
-~~~lean
-theorem _root_.AutomorphicGLn.Statement.Forms.ImaginaryQuadraticCuspFormHypotheses.density [IsImaginaryQuadratic k] (K : ℕ) :
-~~~
+In a related module on the import path, [ZeroRepulsion.ZeroDetectingPairing](../ZeroRepulsion/ZeroDetectingPairing.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TaylorCoefficients.lean](TaylorCoefficients.lean#L97) at line 97
+- $( a \thinspace b : \mathsf{Power} \thinspace k \to \mathbb{C} )$
 
-~~~lean
-theorem exists_model (K : ℕ) (ε0 : 0 < ε) (ε1 : ε ≤ 1) : ∃ δ₀ > 0, ∃ C > 0, ∀ᶠ Y in atTop, ∀ σ ∈ F.small K Y, ∀ τ ∈ F.small K Y,
-~~~
+- $( l : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\mathsf{conj} \thinspace ( \mathsf{pair} \thinspace a \thinspace b \thinspace l ) = \mathsf{pair} \thinspace b \thinspace a \thinspace l
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_pair
+    (a b : Power k → ℂ)
+    (l : ℕ) :
+    conj (pair a b l) = pair b a l
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ZeroDetectingPairing"]
+    m1["TaylorCoefficients"]
+    m2["MeanSquare"]
+    m3["Main"]
+    m4["FejerKernel"]
+    m5["LandauLemma"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m4 --> m0
+    m5 --> m0
+```
+
+[ZeroRepulsion.ZeroDetectingPairing](../ZeroRepulsion/ZeroDetectingPairing.lean) · [ZeroDensity.TaylorCoefficients](TaylorCoefficients.lean) · [ZeroRepulsion.MeanSquare](../ZeroRepulsion/MeanSquare.lean) · [ZeroDensity.Main](Main.lean) · [ZeroRepulsion.FejerKernel](../ZeroRepulsion/FejerKernel.lean) · [ZeroRepulsion.LandauLemma](../ZeroRepulsion/LandauLemma.lean)
 
 ## Files here
 
@@ -57,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | CuspFormIndependence | 1 | [ZeroDensity/Main](Main.lean) → [CuspFormIndependence/LogDerivativeContinuation](../CuspFormIndependence/LogDerivativeContinuation.lean) |
 | ZeroRepulsion | 1 | [ZeroDensity/Main](Main.lean) → [ZeroRepulsion/Main](../ZeroRepulsion/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

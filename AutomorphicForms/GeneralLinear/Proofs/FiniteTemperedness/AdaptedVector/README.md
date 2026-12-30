@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Proofs/BoundedCo
 
 [AdaptedVector/Main](Main.lean) → [BoundedCoefficients/GoodPlaces](../../BoundedCoefficients/GoodPlaces.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L106) at line 106
+## Statement of `off_j`
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.St_base → MirabolicExpansion.CoefficientFourierRelation → GammaMultiplicativity.LocalWhittakerFactorHasLevel → GammaMultiplicativity.GlobalIntegralFactorisati…
-~~~
+In this directory, [AdaptedVector.TermBound](TermBound.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SliceNormGrowth.lean](SliceNormGrowth.lean#L14) at line 14
+- $( x )$
 
-~~~lean
-theorem grow (B : St_base) (h4 : MirabolicExpansion.CoefficientFourierRelation) (hfkl : LocalWhittakerFactorHasLevel) (hP : GlobalIntegralFactorisation₂) (hwh : ConverseTheoremPreliminaries.WhittakerRep…
-~~~
+- $( g : G \thinspace k \thinspace m )$
+
+Here $\mathbf{N1}$ denotes `finitePlaceEmbedding`.
+
+The conclusion is
+
+$$
+P . \mathsf{off} \thinspace ( g \cdot \mathbf{N1} \thinspace v \thinspace x ) = P . \mathsf{off} \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem off_j
+    (x)
+    (g : G k m) :
+    P.off (g * finitePlaceEmbedding v x) = P.off g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SlicePairings"]
+    m1["TermBound"]
+    m2["SlabLemmas"]
+    m3["SliceNormGrowth"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[AdaptedVector.SlicePairings](SlicePairings.lean) · [AdaptedVector.TermBound](TermBound.lean) · [Translates.SlabLemmas](../../ConverseTheoremPreliminaries/Translates/SlabLemmas.lean) · [AdaptedVector.SliceNormGrowth](SliceNormGrowth.lean)
 
 ## Files here
 
@@ -61,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | BoundedCoefficients | 1 | [AdaptedVector/Main](Main.lean) → [BoundedCoefficients/GoodPlaces](../../BoundedCoefficients/GoodPlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

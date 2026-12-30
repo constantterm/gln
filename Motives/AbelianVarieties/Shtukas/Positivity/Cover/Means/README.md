@@ -16,17 +16,53 @@ One exit from this directory is [PlaceAverages](PlaceAverages.lean), imported by
 
 [Means/PlaceAverages](PlaceAverages.lean) → [Cover/Main](../Main.lean) → … 4 modules … → [Results/Definitions](../../../../../../Results/Definitions.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [PlaceAverages.lean](PlaceAverages.lean#L148) at line 148
+## Statement of `marks_indicator`
 
-~~~lean
-theorem exists_colours (F : Fit Zn c γ) (I : 𝒲.In S) [Layers S] {G : QGroup} (π₀ : Onto 𝒵 (Z.flow G)) (lie : (Z.flow G).Lie)
-~~~
+In this directory, [Means.StepFunctions](StepFunctions.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StepFunctions.lean](StepFunctions.lean#L45) at line 45
+- $( S : \mathsf{Sites} \thinspace D )$
 
-~~~lean
-theorem simple_of_step {𝒲 : HeightedPlaceSystem} {S : Sites Zn.D} (I : 𝒲.In S) {X : Colours 𝒲}
-~~~
+- $\lbrace m : \mathsf{PrimePlace} \thinspace L \to \alpha \rbrace$
+
+- $( h : \mathsf{Marks} \thinspace D \thinspace m )$
+
+The conclusion is
+
+$$
+\mathsf{Marks} \thinspace D \thinspace ( S . \mathsf{good} . \mathsf{indicator} \thinspace m )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem marks_indicator
+    (S : Sites D)
+    {m : PrimePlace L → α}
+    (h : Marks D m) :
+    Marks D (S.good.indicator m)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Model.Defs"]
+    m1["StepFunctions"]
+    m2["Frobenius"]
+    m3["Positivity.Defs"]
+    m4["PlaceAverages"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Model.Defs](../../../Model/Defs.lean) · [Means.StepFunctions](StepFunctions.lean) · [Galois.Frobenius](../../../Galois/Frobenius.lean) · [Positivity.Defs](../../Defs.lean) · [Means.PlaceAverages](PlaceAverages.lean)
 
 ## Files here
 
@@ -55,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Means/PlaceAverages](PlaceAverages.lean) → [Cover/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

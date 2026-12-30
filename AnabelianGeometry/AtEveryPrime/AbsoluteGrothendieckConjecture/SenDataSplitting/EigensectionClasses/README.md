@@ -16,17 +16,51 @@ One exit from this directory is [BasisMultiplicitiesAction](BasisMultiplicitiesA
 
 [EigensectionClasses/BasisMultiplicitiesAction](BasisMultiplicitiesAction.lean) → [EigensectionValues/ComponentsOfEta](../../VisiblePoints/EigensectionValues/ComponentsOfEta.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BasisMultiplicitiesAction.lean](BasisMultiplicitiesAction.lean#L25) at line 25
+## Statement of `two_le_prime_of_ctx_atEveryPrime`
 
-~~~lean
-theorem finrank_eig_le_finrank_eig_twist_atEveryPrime (hEx : GenusZeroDataExistAtEveryPrime p) (hF : FunAuxiliaryStatement p) (hO : RestrictionToSigmaRingHom p) (h0 : FreeModuleSplittingOnSigmaAtEveryPr…
-~~~
+In this directory, [EigensectionClasses.BasisMultiplicitiesAction](BasisMultiplicitiesAction.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ChangeOfSection.lean](ChangeOfSection.lean#L109) at line 109
+- $( X : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem twistedActionsComparison_of_discIdentity_atEveryPrime (hO : RestrictionToSigmaRingHom p) (hS : TwistedActionsDiscIdentityAtEveryPrime p) : SenOperatorChangeOfSectionAtEveryPrime p := by
-~~~
+Here $\mathbf{N1}$ denotes `CtxAtEveryPrime`.
+
+The conclusion is
+
+$$
+2 \le p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem two_le_prime_of_ctx_atEveryPrime
+    (X : CtxAtEveryPrime p) :
+    2 ≤ p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PointMapFoxDerivatives"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.SenData<br/>Splitting.EigensectionClasses.BasisMultiplicitiesAction"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.SenData<br/>Splitting.EigensectionClasses.BasisMultiplicitiesAction"]
+    m3["Statements"]
+    m4["PointEigensection"]
+    m5["ArithmeticTorsor"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[EigensectionClasses.PointMapFoxDerivatives](PointMapFoxDerivatives.lean) · [EigensectionClasses.BasisMultiplicitiesAction](BasisMultiplicitiesAction.lean) · [EigensectionClasses.BasisMultiplicitiesAction](../../../../AbsoluteGrothendieckConjecture/SenDataSplitting/EigensectionClasses/BasisMultiplicitiesAction.lean) · [GenusZero.Statements](../../GenusZero/Statements.lean) · [EigensectionClasses.PointEigensection](PointEigensection.lean) · [EigensectionClasses.ArithmeticTorsor](ArithmeticTorsor.lean)
 
 ## Files here
 
@@ -66,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConstantClasses | 2 | [EigensectionClasses/BasisMultiplicitiesAction](BasisMultiplicitiesAction.lean) → [BaseExistence/Main](../../ConstantClasses/BaseExistence/Main.lean) |
 | VisiblePoints | 2 | [EigensectionClasses/BasisMultiplicitiesAction](BasisMultiplicitiesAction.lean) → [EigensectionValues/ComponentsOfEta](../../VisiblePoints/EigensectionValues/ComponentsOfEta.lean) |
 | SectionToBlock | 1 | [EigensectionClasses/BasisMultiplicitiesAction](BasisMultiplicitiesAction.lean) → [SectionToBlock/Solution](../SectionToBlock/Solution.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

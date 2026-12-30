@@ -16,17 +16,45 @@ One exit from this directory is [WangSpecialCase/Main](WangSpecialCase/Main.lean
 
 [WangSpecialCase/Main](WangSpecialCase/Main.lean) → [TrueCovers/Theorems](../TrueCovers/Theorems.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [WangSpecialCase/Main.lean](WangSpecialCase/Main.lean#L10) at line 10
+## Statement of `exists_succ`
 
-~~~lean
-theorem rank_le [RankAtLeast] {L : Lin} [World L] [Integers.Large L] {n : ℕ} {F D : Type} [Field F] [NumberField F] [DivisionRing D] [Algebra F D] (equipped : LanglandsGroupTheory.Equipped L)
-~~~
+In this subtree, [Cells.LatticeChains](Cells/LatticeChains.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OrbitalIntegralsBits/MaximalSubfields.lean](OrbitalIntegralsBits/MaximalSubfields.lean#L102) at line 102
+- $( h : \mathsf{move} \thinspace x \thinspace ( \mathsf{std} \thinspace k ) \lt N )$
 
-~~~lean
-theorem exists_gamma_baseReducedCharpoly_eq {B' : Type} [DivisionRing B'] [Algebra F B'] [Cyclic B'] {γ : Gamma B'} (i : Irreducible (baseReducedCharpoly γ.1.1))
-~~~
+The conclusion is
+
+$$
+\exists y , \mathsf{move} \thinspace y \thinspace ( \mathsf{std} \thinspace ( k + 1 ) ) \le N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_succ
+    (h : move x (std k) < N) :
+    ∃ y, move y (std (k + 1)) ≤ N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StandardLatticeChain"]
+    m1["LatticeChains"]
+    m2["VertexInvolution"]
+    m3["StableSubspacePairing"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Cells.StandardLatticeChain](Cells/StandardLatticeChain.lean) · [Cells.LatticeChains](Cells/LatticeChains.lean) · [Cells.VertexInvolution](Cells/VertexInvolution.lean) · [Cells.StableSubspacePairing](Cells/StableSubspacePairing.lean)
 
 ## Subdirectories
 
@@ -69,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | TrueCovers | 3 | [WangSpecialCase/Main](WangSpecialCase/Main.lean) → [TrueCovers/Theorems](../TrueCovers/Theorems.lean) |
 | AutomorphicForms | 2 | [OrbitalIntegralsBits/MaximalSubfields](OrbitalIntegralsBits/MaximalSubfields.lean) → [DivisionAlgebraModel/EisensteinClasses](../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/DivisionAlgebraModel/EisensteinClasses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

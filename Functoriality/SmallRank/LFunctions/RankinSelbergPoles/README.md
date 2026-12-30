@@ -16,17 +16,49 @@ One exit from this directory is [SeparationOfVariables](SeparationOfVariables.le
 
 [RankinSelbergPoles/SeparationOfVariables](SeparationOfVariables.lean) → [ArchimedeanRankinSelberg/InductionForPairs](../ArchimedeanRankinSelberg/InductionForPairs.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SeparationOfVariables.lean](SeparationOfVariables.lean#L1803) at line 1803
+## Statement of `wt_ne`
 
-~~~lean
-theorem t3 : T3 := by
-~~~
+In this directory, [RankinSelbergPoles.SeparationOfVariables](SeparationOfVariables.lean#L1532) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ArchimedeanWhittaker.lean](ArchimedeanWhittaker.lean#L619) at line 619
+- $\lbrace h \rbrace$
 
-~~~lean
-theorem RankinSelbergTheory.PoleAnalysis.poleG2 : RankinSelbergTheory.PoleAnalysis.PoleG2 := RankinSelbergTheory.PoleAnalysis.poleG2_of RankinSelbergTheory.PoleAnalysis.PoleEstimates.t7
-~~~
+The conclusion is
+
+$$
+\mathsf{wt} \thinspace \Phi \thinspace h \ne 0 \leftrightarrow \Phi \thinspace h \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wt_ne
+    {h} :
+    wt Φ h ≠ 0 ↔ Φ h ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["SeparationOfVariables"]
+    m2["GammaBounds"]
+    m3["Seminorms"]
+    m4["ArchimedeanWhittaker"]
+    m5["ConjugateCharacters"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [RankinSelbergPoles.SeparationOfVariables](SeparationOfVariables.lean) · [LocalFactors.GammaBounds](../LocalFactors/GammaBounds.lean) · [RankinSelberg.Seminorms](../RankinSelberg/Seminorms.lean) · [RankinSelbergPoles.ArchimedeanWhittaker](ArchimedeanWhittaker.lean) · [RankinSelbergPoles.ConjugateCharacters](ConjugateCharacters.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RealGroups | 2 | [RankinSelbergPoles/ArchimedeanWhittaker](ArchimedeanWhittaker.lean) → [ArchimedeanWhittaker/WhittakerFamilies](../../RealGroups/ArchimedeanWhittaker/WhittakerFamilies.lean) |
 | AutomorphicForms | 1 | [RankinSelbergPoles/SeparationOfVariables](SeparationOfVariables.lean) → [GL2BaseChangeAutomorphy/TestFunctions](../../AutomorphicForms/GL2BaseChangeAutomorphy/TestFunctions.lean) |
 | RankinSelberg | 1 | [RankinSelbergPoles/ArchimedeanWhittaker](ArchimedeanWhittaker.lean) → [RankinSelberg/ArchimedeanTheorems](../RankinSelberg/ArchimedeanTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

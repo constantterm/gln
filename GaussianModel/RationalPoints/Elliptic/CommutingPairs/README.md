@@ -16,17 +16,52 @@ One exit from this directory is [Defs](Defs.lean), imported by [RationalPoints/S
 
 [CommutingPairs/Defs](Defs.lean) → [Smearing/Main](../../Smearing/Main.lean) → … 3 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L141) at line 141
+## Statement of `mem_pencil`
 
-~~~lean
-theorem exists_window (c : IsCompl W W') (h : (P line).SplitsOn W W') (h' : (Q line).SplitsOn W W') :
-~~~
+In this directory, [CommutingPairs.Defs](Defs.lean#L70) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OrdinaryPoints.lean](OrdinaryPoints.lean#L198) at line 198
+- $( h : P . \mathsf{HasCoords} \thinspace x \thinspace y )$
 
-~~~lean
-@[simp] theorem direct_apply (d) : P.direct Q d E = P E ⊔ Q E := rfl
-~~~
+- $\lbrace v \rbrace$
+
+The conclusion is
+
+$$
+v \in P \thinspace \mathsf{pencil} \leftrightarrow v \thinspace 1 = x \thinspace ( v \thinspace 0 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_pencil
+    (h : P.HasCoords x y)
+    {v} :
+    v ∈ P pencil ↔ v 1 = x (v 0)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OperatorRingPoints"]
+    m1["Defs"]
+    m2["PairOfPoint"]
+    m3["PointsOnPowers"]
+    m4["Main"]
+    m5["PointPairings"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CommutingPairs.OperatorRingPoints](OperatorRingPoints.lean) · [CommutingPairs.Defs](Defs.lean) · [CommutingPairs.PairOfPoint](PairOfPoint.lean) · [CommutingPairs.PointsOnPowers](PointsOnPowers.lean) · [Smearing.Main](../../Smearing/Main.lean) · [Isotropic.PointPairings](../../Isotropic/PointPairings.lean)
 
 ## Files here
 
@@ -63,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SharpPoints | 1 | [CommutingPairs/Defs](Defs.lean) → [SharpPoints/MainTheorem](../../SharpPoints/MainTheorem.lean) |
 | Sites | 1 | [CommutingPairs/OrdinaryPoints](OrdinaryPoints.lean) → [Sites/Product](../Sites/Product.lean) |
 | Smearing | 1 | [CommutingPairs/Defs](Defs.lean) → [Smearing/Main](../../Smearing/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,42 @@ One exit from this directory is [Main](Main.lean), imported by [Positivity/Perio
 
 [Means/Main](Main.lean) → [Period/Main](../Main.lean) → … 4 modules … → [Results/Definitions](../../../../../../Results/Definitions.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L142) at line 142
+## Statement of `exists_ne_zero`
 
-~~~lean
-theorem hasAverages [NoisesExist] (hM : ∀ᶠ i in I.𝒰, S.M i ≤ Real.exp (3 * I.U i)) : S.HasAverages where
-~~~
+In this directory, [Means.SimpleFunctions](SimpleFunctions.lean#L155) gives the following theorem. Section variables and instances remain in scope.
 
-From [RealDigitMarks.lean](RealDigitMarks.lean#L228) at line 228
+The conclusion is
 
-~~~lean
-theorem averages (hM : ∀ᶠ i in I.𝒰, S.M i ≤ Real.exp (3 * I.U i)) (h : (W.generic I).State y) : S.Averages e y := by
-~~~
+$$
+\exists \omega , w . d \thinspace \omega \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ne_zero :
+    ∃ ω, w.d ω ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AlmostAllPlaces"]
+    m1["SimpleFunctions"]
+    m2["Defs"]
+    m3["CoverAveragesOneIndex"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Basic.AlmostAllPlaces](../../../Basic/AlmostAllPlaces.lean) · [Means.SimpleFunctions](SimpleFunctions.lean) · [Positivity.Defs](../../Defs.lean) · [Means.CoverAveragesOneIndex](CoverAveragesOneIndex.lean)
 
 ## Files here
 
@@ -64,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Cover | 2 | [Means/CoverAveragesOneIndex](CoverAveragesOneIndex.lean) → [Cover/PrimeAverages](../../Cover/PrimeAverages.lean) |
 | Main.lean | 1 | [Means/Main](Main.lean) → [Period/Main](../Main.lean) |
 | RealDigitCount.lean | 1 | [Means/RealDigitMarks](RealDigitMarks.lean) → [Period/RealDigitCount](../RealDigitCount.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

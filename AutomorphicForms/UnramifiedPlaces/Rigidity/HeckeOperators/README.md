@@ -16,17 +16,47 @@ One exit from this directory is [UnramifiedFactor](UnramifiedFactor.lean), impor
 
 [HeckeOperators/UnramifiedFactor](UnramifiedFactor.lean) → [Assembly/Main](../Assembly/Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UnramifiedFactor.lean](UnramifiedFactor.lean#L97) at line 97
+## Statement of `mem_maximalCompact_iff_inv`
 
-~~~lean
-theorem s_hecke (L : St_local) (K : GodementJacquetKernelStatement) (N : St_wNormal) (M : St_wMain) : St_hecke := fun r hr v a c ha h1 hc ne => by
-~~~
+In this directory, [HeckeOperators.UnramifiedFactor](UnramifiedFactor.lean#L17) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Weights.lean](Weights.lean#L256) at line 256
+- $\lbrace x : \mathbf{N1} \thinspace v \thinspace n \rbrace$
 
-~~~lean
-theorem s_wMain : St_wMain := by
-~~~
+Here $\mathbf{N1}$ denotes `AdicGeneralLinear`.
+
+The conclusion is
+
+$$
+x \in \mathsf{KO} \thinspace v \thinspace n \leftrightarrow \mathsf{IsIntegralAt}_{2} \thinspace x \land \mathsf{IsIntegralAt}_{2} \thinspace x^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mem_maximalCompact_iff_inv
+    {x : AdicGeneralLinear v n} :
+    x ∈ KO v n ↔ IsIntegralAt₂ x ∧ IsIntegralAt₂ x⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BlockEstimates"]
+    m1["UnramifiedFactor"]
+    m2["ShintaniRecursion"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[HeckeOperators.BlockEstimates](BlockEstimates.lean) · [HeckeOperators.UnramifiedFactor](UnramifiedFactor.lean) · [HeckeOperators.ShintaniRecursion](ShintaniRecursion.lean) · [Assembly.Main](../Assembly/Main.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 2 | [HeckeOperators/UnramifiedFactor](UnramifiedFactor.lean) → [Assembly/Main](../Assembly/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [DefinableSubmodules](DefinableSubmodules.lean),
 
 [Rigid/DefinableSubmodules](DefinableSubmodules.lean) → [RiemannRoch/TameBasis](../../GlobalCurve/Cover/RiemannRoch/TameBasis.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DefinableSubmodules.lean](DefinableSubmodules.lean#L161) at line 161
+## Statement of `regular`
 
-~~~lean
-theorem Formula.exists_dvd (Φ : Formula R) : ∃ a b : R, ∀ {B : Type} [Ring B] (σ : R →ₙ+* B), Φ.Mem σ (σ 1) ↔ σ (a * b) ∣ σ a := by
-~~~
+In this directory, [Rigid.ValuedHull](ValuedHull.lean#L122) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L98) at line 98
+- $( a : S . F )$
 
-~~~lean
-theorem Act.exists_eigenvalues {E R : Type} [VField E] [NRing R] (ρ : Act R (𝒪 E)) {ι : 𝒪 E →ᵣ R} (h : (ι.comp (𝒪.ofConst E)).Serves) {z : Frame}
-~~~
+The conclusion is
+
+$$
+\exists b , a \cdot b \cdot a = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem regular
+    (a : S.F) :
+    ∃ b, a * b * a = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DefinableOperators"]
+    m1["ValuedHull"]
+    m2["Main"]
+    m3["Results"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Rigid.DefinableOperators](DefinableOperators.lean) · [Rigid.ValuedHull](ValuedHull.lean) · [Rigid.Main](Main.lean) · [Rigid.Results](Results.lean)
 
 ## Files here
 
@@ -67,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GlobalCurve | 1 | [Rigid/DefinableSubmodules](DefinableSubmodules.lean) → [RiemannRoch/TameBasis](../../GlobalCurve/Cover/RiemannRoch/TameBasis.lean) |
 | Lattice | 1 | [Rigid/Results](Results.lean) → [Lattice/Measure](../Lattice/Measure.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

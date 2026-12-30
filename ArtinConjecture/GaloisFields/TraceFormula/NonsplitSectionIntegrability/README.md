@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [NonsplitSectionIntegrability/Main](Main.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `U_diag`
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.yCoreInt_holds : ArtinGalois.EllipticWhittakerLocal.YCoreInt := by
-~~~
+In this directory, [NonsplitSectionIntegrability.UnipotentDeterminant](UnipotentDeterminant.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Integrability.lean](Integrability.lean#L86) at line 86
+- $( i : \mathsf{Fin} \thinspace n )$
 
-~~~lean
-theorem core_l (h2 : 2 * (r' + 1) < m + 1) (hrj : r' + 1 < j) (hjr : j + (r' + 1) ≤ m + 1) {ω : Q.x.Kˣ →* ℂˣ}
-~~~
+The conclusion is
+
+$$
+\mathsf{U0} \thinspace Q \thinspace n \thinspace r \thinspace j \thinspace X \thinspace \mathsf{yd} \thinspace \mathsf{yk} \thinspace i \thinspace i = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem U_diag
+    (i : Fin n) :
+    U0 Q n r j X yd yk i i = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BoundedFunctions"]
+    m1["UnipotentDeterminant"]
+    m2["OrbitPointEntries"]
+    m3["Triangularity"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[NonsplitSectionIntegrability.BoundedFunctions](BoundedFunctions.lean) · [NonsplitSectionIntegrability.UnipotentDeterminant](UnipotentDeterminant.lean) · [NonsplitSectionIntegrability.OrbitPointEntries](OrbitPointEntries.lean) · [NonsplitSectionIntegrability.Triangularity](Triangularity.lean)
 
 ## Files here
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | NonsplitSectionIntegrabilityPositive | 1 | [NonsplitSectionIntegrability/Integrability](Integrability.lean) → [NonsplitSectionIntegrabilityPositive/Triangularity](../NonsplitSectionIntegrabilityPositive/Triangularity.lean) |
 | SolubleLayers | 1 | [NonsplitSectionIntegrability/Main](Main.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

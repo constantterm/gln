@@ -16,17 +16,49 @@ One exit from this directory is [Defs](Defs.lean), imported by [ArthurParameters
 
 [Hypersurface/Defs](Defs.lean) → [SquareIntegrable/Defs](../../../ArthurParameters/SquareIntegrable/Defs.lean) → … 3 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L46) at line 46
+## Statement of `ideal_le`
 
-~~~lean
-theorem pull_theta [D.Smooth] (f : E.Hom D) (t : D.Test ρ) : f.pull (B.theta t) = (B.comap f.toMap).theta (f.pull t) :=
-~~~
+In this directory, [Hypersurface.Families](Families.lean#L83) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Families.lean](Families.lean#L119) at line 119
+- $\lbrace I : \mathsf{Ideal} \thinspace V . A \rbrace$
 
-~~~lean
-theorem dominant_of_point {f : Map V X} (y : V.Point)
-~~~
+The conclusion is
+
+$$
+B . \mathsf{ideal} \le I \leftrightarrow \forall v , B . \mathsf{eqn} \thinspace v \in I
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ideal_le
+    {I : Ideal V.A} :
+    B.ideal ≤ I ↔ ∀ v, B.eqn v ∈ I
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Constructions"]
+    m1["Families"]
+    m2["LocalProperties"]
+    m3["Defs"]
+    m4["Universal"]
+    m5["Special"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Variety.Constructions](../../Variety/Constructions.lean) · [Hypersurface.Families](Families.lean) · [Variety.LocalProperties](../../Variety/LocalProperties.lean) · [Hypersurface.Defs](Defs.lean) · [Hypersurface.Universal](Universal.lean) · [Hypersurface.Special](Special.lean)
 
 ## Files here
 
@@ -69,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Averaging | 3 | [Hypersurface/Defs](Defs.lean) → [Averaging/UnipotentFactors](../../Averaging/UnipotentFactors.lean) |
 | Pairing | 2 | [Hypersurface/Families](Families.lean) → [TorsionFunctor/FibreCoordinates](../../Pairing/TorsionFunctor/FibreCoordinates.lean) |
 | Cohomology | 1 | [Hypersurface/Families](Families.lean) → [GenericFibre/SizeBound](../../../Cohomology/GenericFibre/SizeBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

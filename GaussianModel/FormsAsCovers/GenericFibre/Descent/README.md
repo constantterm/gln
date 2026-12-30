@@ -16,17 +16,47 @@ One exit from this directory is [Defs](Defs.lean), imported by [GenericFibre/Ban
 
 [Descent/Defs](Defs.lean) → [Band/Nodes](../Band/Nodes.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L13) at line 13
+## Statement of `rank_le_len`
 
-~~~lean
-structure IsWild (t : M → ℝ) (L : ℝ) : Prop where
-~~~
+In this directory, [Descent.FunctorOnHeart](FunctorOnHeart.lean#L70) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SuperadditiveLowerBound.lean](SuperadditiveLowerBound.lean#L58) at line 58
+- $( h : \mathsf{InHeart} \thinspace \sigma \thinspace X )$
 
-~~~lean
-theorem floor_chain (Φ : M ⥤ M') [Φ.Additive] [PreservesFiniteLimits Φ] [PreservesFiniteColimits Φ] {ι : Type*} {G V : M} {a : ι → (G ⟶ G)} {ξ S θ}
-~~~
+The conclusion is
+
+$$
+\mathsf{Shear} . \mathsf{rank} \thinspace \sigma \thinspace X \le \mathsf{len} \thinspace ( K . \mathsf{obj} \thinspace X )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rank_le_len
+    (h : InHeart σ X) :
+    Shear.rank σ X ≤ len (K.obj X)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SuperadditiveLowerBound"]
+    m1["FunctorOnHeart"]
+    m2["SemistableFiltration"]
+    m3["RankLift"]
+    m4["ExtensionToComplexes"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Descent.SuperadditiveLowerBound](SuperadditiveLowerBound.lean) · [Descent.FunctorOnHeart](FunctorOnHeart.lean) · [Descent.SemistableFiltration](SemistableFiltration.lean) · [Gluing.RankLift](../../HallTheorem/Gluing/RankLift.lean) · [TestFunctions.ExtensionToComplexes](../TestFunctions/ExtensionToComplexes.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Band | 1 | [Descent/Defs](Defs.lean) → [Band/Nodes](../Band/Nodes.lean) |
 | PresentedModules | 1 | [Descent/SuperadditiveLowerBound](SuperadditiveLowerBound.lean) → [Model/Subquotients](../../PresentedModules/Model/Subquotients.lean) |
 | RationalHeart | 1 | [Descent/Defs](Defs.lean) → [RationalHeart/Main](../RationalHeart/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

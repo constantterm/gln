@@ -16,17 +16,47 @@ One exit from this directory is [Statement](Statement.lean), imported by [Result
 
 [LGroup/Statement](Statement.lean) → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L9) at line 9
+## Statement of `outer_eq_outer`
 
-~~~lean
-structure GroupTheory (g n : ℕ) : Prop where
-~~~
+In this directory, [LGroup.Basic](Basic.lean#L63) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SplitExtension.lean](SplitExtension.lean#L8) at line 8
+- $\lbrace \alpha \thinspace \beta : \mathsf{Aut} \thinspace P \rbrace$
 
-~~~lean
-theorem lGroupTheorem_holds : LGroupTheorem := lGroupTheorem_of_riemannLine
-~~~
+The conclusion is
+
+$$
+\mathsf{outer} \thinspace \alpha = \mathsf{outer} \thinspace \beta \leftrightarrow \exists \gamma , \alpha = \mathsf{inn} \thinspace \gamma \cdot \beta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem outer_eq_outer
+    {α β : Aut P} :
+    outer α = outer β ↔ ∃ γ, α = inn γ * β
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LGroup.Defs"]
+    m1["Basic"]
+    m2["Profinite"]
+    m3["Covers.Defs"]
+    m4["FreeGroup"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[LGroup.Defs](Defs.lean) · [LGroup.Basic](Basic.lean) · [LGroup.Profinite](Profinite.lean) · [Covers.Defs](Covers/Defs.lean) · [Cusps.FreeGroup](Cusps/FreeGroup.lean)
 
 ## Subdirectories
 
@@ -97,5 +127,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProPReciprocityLaw | 5 | [LGroup/Profinite](Profinite.lean) → [Descent/Examples](../../ProPReciprocityLaw/Descent/Examples.lean) |
 | Complements | 3 | [LGroup/Defs](Defs.lean) → [Complements/ParametersStatement](../Complements/ParametersStatement.lean) |
 | Results | 2 | [LGroup/SplitExtension](SplitExtension.lean) → [Results/Main](../../../Results/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

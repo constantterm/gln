@@ -16,17 +16,47 @@ One exit from this directory is [DegreeZero](DegreeZero.lean), imported by [Rigi
 
 [ChartReadings/DegreeZero](DegreeZero.lean) → [TiltMap/Uniqueness](../../RigidGeometry/TiltMap/Uniqueness.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DegreeZero.lean](DegreeZero.lean#L86) at line 86
+## Statement of `unitClass_one₂`
 
-~~~lean
-theorem partClass_mem_degreeZero (hW1 : W1) (hN1 : N1) (U : TiltedModelCover X Y) (z : S.Z) (n : ℕ) (i : Fin M.n) : U.mu z n i ∈ P0 B (U.L i) := by
-~~~
+In this directory, [ChartReadings.DegreeZero](DegreeZero.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Algebraicity.lean](Algebraicity.lean#L27) at line 27
+- $( C : \mathsf{Ce} \thinspace K )$
 
-~~~lean
-theorem readingQuaternionReduction_of (hT1 : T1) (hX2 : X2) (hU0 : U0) (hW1 : W1) (hN1 : N1) : ReadingQuaternionReduction := by
-~~~
+The conclusion is
+
+$$
+C . \mathsf{cl} \thinspace 1 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unitClass_one₂
+    (C : Ce K) :
+    C.cl 1 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Covers"]
+    m1["DegreeZero"]
+    m2["Algebraicity"]
+    m3["Difference"]
+    m4["Uniqueness"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[CurveModels.Covers](../../Statements/CurveModels/Covers.lean) · [ChartReadings.DegreeZero](DegreeZero.lean) · [ChartReadings.Algebraicity](Algebraicity.lean) · [ChartReadings.Difference](Difference.lean) · [TiltMap.Uniqueness](../../RigidGeometry/TiltMap/Uniqueness.lean)
 
 ## Files here
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EllipticCurves | 2 | [ChartReadings/Algebraicity](Algebraicity.lean) → [DualBases/SumDecomposition](../../EllipticCurves/DualBases/SumDecomposition.lean) |
 | CorrespondencePeriods | 1 | [ChartReadings/DegreeZero](DegreeZero.lean) → [CorrespondencePeriods/LogarithmOfPowers](../CorrespondencePeriods/LogarithmOfPowers.lean) |
 | PadicHodgeTheory | 1 | [ChartReadings/DegreeZero](DegreeZero.lean) → [CoverVanishing/NormalForms](../../PadicHodgeTheory/CoverVanishing/NormalForms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

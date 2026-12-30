@@ -16,17 +16,50 @@ One exit from this directory is [PlaceDegree](PlaceDegree.lean), imported by [Fu
 
 [ChangeOfConstants/PlaceDegree](PlaceDegree.lean) → [GeometricReconstruction/Main](../../FundamentalGroups/GeometricReconstruction/Main.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PlaceDegree.lean](PlaceDegree.lean#L64) at line 64
+## Statement of `sbLPTrEquiv_spec`
 
-~~~lean
-theorem placeDegreeConstantsChange_holds : PlaceDegreeConstantsChange := by
-~~~
+In this directory, [ChangeOfConstants.Characteristic](Characteristic.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PicZero.lean](PicZero.lean#L18) at line 18
+- $( h : \mathbf{N1} \thinspace K_{1} \thinspace K_{2} \thinspace F )$
 
-~~~lean
-theorem card_pic0Tors_eq_of_sameAlgebraMapRange (K₁ K₂ F : Type) [Field K₁] [Field K₂] [Field F] [Algebra K₁ F]
-~~~
+- $( c : K_{1} )$
+
+Here $\mathbf{N1}$ denotes `SameAlgebraMapRange`.
+
+The conclusion is
+
+$$
+\mathsf{algebraMap} \thinspace K_{2} \thinspace F \thinspace ( \mathsf{sbLPTrEquiv} \thinspace h \thinspace c ) = \mathsf{algebraMap} \thinspace K_{1} \thinspace F \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sbLPTrEquiv_spec
+    (h : SameAlgebraMapRange K₁ K₂ F)
+    (c : K₁) :
+    algebraMap K₂ F (sbLPTrEquiv h c) = algebraMap K₁ F c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CoverInvariantsReduction"]
+    m1["Characteristic"]
+    m2["CoverInvariants"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[OddCharacteristic.CoverInvariantsReduction](../../FundamentalGroups/OddCharacteristic/CoverInvariantsReduction.lean) · [ChangeOfConstants.Characteristic](Characteristic.lean) · [OddCharacteristic.CoverInvariants](../../FundamentalGroups/OddCharacteristic/CoverInvariants.lean) · [GeometricReconstruction.Main](../../FundamentalGroups/GeometricReconstruction/Main.lean)
 
 ## Files here
 
@@ -64,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FundamentalGroups | 7 | [ChangeOfConstants/PicZero](PicZero.lean) → [GeometricReconstruction/Main](../../FundamentalGroups/GeometricReconstruction/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

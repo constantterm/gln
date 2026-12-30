@@ -16,17 +16,47 @@ One exit from this directory is [Statement](Statement.lean), imported by [PadicG
 
 [LocalLanglandsCorrespondence/Statement](Statement.lean) → [LocalLanglandsCorollaries/Statement](../LocalLanglandsCorollaries/Statement.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L23) at line 23
+## Statement of `exists_sign`
 
-~~~lean
-structure IsCorrespondence (a : Weil t →ₜ* (kv v)ˣ) (ε : Constants) (par : Map v t) : Prop extends IsBijection par where
-~~~
+In this directory, [LocalLanglandsCorrespondence.EpsilonFactors](EpsilonFactors.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Uniqueness.lean](Uniqueness.lean#L89) at line 89
+- $( B : \mathsf{Space} \thinspace L \thinspace m )$
 
-~~~lean
-theorem s_unique [Footing] : St_unique := fun K _ _ _ _ v _ _ _ good hv B B' => by
-~~~
+The conclusion is
+
+$$
+\exists e \ne 0 , \mathsf{Sign} \thinspace B \thinspace e
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_sign
+    (B : Space L m) :
+    ∃ e ≠ 0, Sign B e
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalConstantsContinuity"]
+    m1["EpsilonFactors"]
+    m2["Steps"]
+    m3["Footing"]
+    m4["Independence<br/>OfNumberField"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LocalLanglandsCorrespondence.LocalConstantsContinuity](LocalConstantsContinuity.lean) · [LocalLanglandsCorrespondence.EpsilonFactors](EpsilonFactors.lean) · [LocalLanglandsCorrespondence.Steps](Steps.lean) · [Parts.Footing](../../Parts/Footing.lean) · [LocalLanglandsCorrespondence.IndependenceOfNumberField](IndependenceOfNumberField.lean)
 
 ## Files here
 
@@ -73,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LocalLanglandsBijection | 2 | [LocalLanglandsCorrespondence/Steps](Steps.lean) → [LocalLanglandsBijection/SeparatedSlopes](../LocalLanglandsBijection/SeparatedSlopes.lean) |
 | LocalLanglandsCorollaries | 2 | [LocalLanglandsCorrespondence/Statement](Statement.lean) → [LocalLanglandsCorollaries/Statement](../LocalLanglandsCorollaries/Statement.lean) |
 | WhittakerModels | 2 | [LocalLanglandsCorrespondence/Steps](Steps.lean) → [WhittakerModels/LocalConverseTheorem](../WhittakerModels/LocalConverseTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

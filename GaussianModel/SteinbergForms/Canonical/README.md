@@ -16,17 +16,47 @@ One exit from this directory is [Atoms/BumpFunctions/Centre](Atoms/BumpFunctions
 
 [BumpFunctions/Centre](Atoms/BumpFunctions/Centre.lean) → [Forms/TestFunctionAction](../Definite/Forms/TestFunctionAction.lean) → … 9 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Atoms/BumpFunctions/Centre.lean](Atoms/BumpFunctions/Centre.lean#L50) at line 50
+## Statement of `corner_le`
 
-~~~lean
-theorem null_fibre {A : Type} [Group A] [TopologicalSpace A] [IsTopologicalGroup A] [LocallyCompactSpace A] [SecondCountableTopology A] [MeasurableSpace A] [BorelSpace A]
-~~~
+In this directory, [Canonical.Macaulay](Macaulay.lean#L130) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L10) at line 10
+- $\lbrace d \rbrace$
 
-~~~lean
-theorem Aimed.proportional (P Q : Aimed X 𝒱) (ne : P.prime ≠ Q.prime) (wild : ∃ φ, P.HasForm φ ∧ Q.HasForm φ ∧ ∃ g : NormOneGroup D FullAdeleRing, φ g ≠ φ 1) :
-~~~
+The conclusion is
+
+$$
+\mathsf{corner} \thinspace m \thinspace d \le a \leftrightarrow \forall k , d \thinspace k \le a \thinspace k \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem corner_le
+    {d} :
+    corner m d ≤ a ↔ ∀ k, d k ≤ a k 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Operators"]
+    m1["Macaulay"]
+    m2["Rigidity"]
+    m3["Defs"]
+    m4["MonomialGeneration"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[LatticeBases.Operators](../../RankTwo/Foundations/LatticeBases/Operators.lean) · [Canonical.Macaulay](Macaulay.lean) · [Canonical.Rigidity](Rigidity.lean) · [Adic.Defs](../../SteinbergRankThree/Adic/Defs.lean) · [RationalModel.MonomialGeneration](RationalModel/MonomialGeneration.lean)
 
 ## Subdirectories
 
@@ -84,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Crossing | 19 | [Canonical/Main](Main.lean) → [Crossing/FarClassesAgree](../Crossing/FarClassesAgree.lean) |
 | Definite | 4 | [BumpFunctions/Centre](Atoms/BumpFunctions/Centre.lean) → [Forms/TestFunctionAction](../Definite/Forms/TestFunctionAction.lean) |
 | HodgeMetric | 2 | [Canonical/BestApproximation](BestApproximation.lean) → [RationalSections/NearlyRationalLattices](../HodgeMetric/RationalSections/NearlyRationalLattices.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

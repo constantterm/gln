@@ -16,17 +16,48 @@ One exit from this directory is [Gradings](Gradings.lean), imported by [ExactJet
 
 [SubspacePoints/Gradings](Gradings.lean) → [Level/Frame](../../WittJets/ExactJets/Level/Frame.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Gradings.lean](Gradings.lean#L108) at line 108
+## Statement of `block_names_on_iff_livesOn₂`
 
-~~~lean
-theorem Cp_keeps_subspacePoint_inner_eq_zero (g : FinitaryGLZModPow p j) (i : ℕ) :
-~~~
+In this directory, [SubspacePoints.Products](Products.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GeneralLinear.lean](GeneralLinear.lean#L160) at line 160
+- $\lbrace I : \mathsf{Finset} \thinspace \mathsf{Name} \rbrace$
 
-~~~lean
-theorem exists_adapted_field {S S' : Submodule F (ℕ →₀ F)} (h : S ≤ sp F (Finset.range d))
-~~~
+- $\lbrace y : W . M . F \rbrace$
+
+The conclusion is
+
+$$
+( \mathsf{Blk} . \mathsf{names} \thinspace I ) . \mathsf{LivesOnBlock} \thinspace y \leftrightarrow \mathsf{LivesOn} \thinspace I \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem block_names_on_iff_livesOn₂
+    {I : Finset Name}
+    {y : W.M.F} :
+    (Blk.names I).LivesOnBlock y ↔ LivesOn I y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrameIndependence"]
+    m1["Products"]
+    m2["Laws"]
+    m3["Gradings"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SubspacePoints.FrameIndependence](FrameIndependence.lean) · [SubspacePoints.Products](Products.lean) · [SubspacePoints.Laws](Laws.lean) · [SubspacePoints.Gradings](Gradings.lean)
 
 ## Files here
 
@@ -61,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | WittJets | 3 | [SubspacePoints/Gradings](Gradings.lean) → [Level/Frame](../../WittJets/ExactJets/Level/Frame.lean) |
 | HyperplanePoints.lean | 1 | [SubspacePoints/Gradings](Gradings.lean) → [JetTheory/HyperplanePoints](../HyperplanePoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

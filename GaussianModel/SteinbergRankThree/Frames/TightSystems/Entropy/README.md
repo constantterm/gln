@@ -16,17 +16,52 @@ One exit from this directory is [Symmetries](Symmetries.lean), imported by [Fram
 
 [Entropy/Symmetries](Symmetries.lean) → [TightSystems/NarrowSystems](../NarrowSystems.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Symmetries.lean](Symmetries.lean#L13) at line 13
+## Statement of `jetEnt_le_of_into`
 
-~~~lean
-theorem Symmetries.ThickPointsRational.jetEnt_conj (h : R.ThickPointsRational) (x : X.Over R.const R.field) (e : S.IsCell E) (e' : S.IsCell ((R.scaling φ).app E)) :
-~~~
+In this directory, [Entropy.HullIntegralCost](HullIntegralCost.lean#L156) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JetInclusions.lean](JetInclusions.lean#L162) at line 162
+- $( y : Y . \mathsf{Over} \thinspace v . \mathsf{const} \thinspace v . \mathsf{field} )$
 
-~~~lean
-theorem exists_exact (x : X.Over v.const v.field) (y : Y.Over v.const v.field) (z : Z.Over v.const v.field) (h : Into v.const ε X Y) (l : 2 * ε < δ) :
-~~~
+- $( h : \mathsf{Into} \thinspace v . \mathsf{const} \thinspace 0 \thinspace X \thinspace Y )$
+
+The conclusion is
+
+$$
+v . \mathsf{jetEnt} \thinspace E \thinspace X \le v . \mathsf{jetEnt} \thinspace E \thinspace Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem jetEnt_le_of_into
+    (y : Y.Over v.const v.field)
+    (h : Into v.const 0 X Y) :
+    v.jetEnt E X ≤ v.jetEnt E Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConstantMaps"]
+    m1["HullIntegralCost"]
+    m2["Defs"]
+    m3["Symmetries"]
+    m4["FrameHulls"]
+    m5["JetInclusions"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Inclusions.ConstantMaps](../../Inclusions/ConstantMaps.lean) · [Entropy.HullIntegralCost](HullIntegralCost.lean) · [TightSystems.Defs](../Defs.lean) · [Entropy.Symmetries](Symmetries.lean) · [Entropy.FrameHulls](FrameHulls.lean) · [Entropy.JetInclusions](JetInclusions.lean)
 
 ## Files here
 
@@ -59,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Entropy.lean | 2 | [Entropy/FrameHulls](FrameHulls.lean) → [TightSystems/Entropy](../Entropy.lean) |
 | NarrowSystems.lean | 1 | [Entropy/Symmetries](Symmetries.lean) → [TightSystems/NarrowSystems](../NarrowSystems.lean) |
 | ThickPoints | 1 | [Entropy/JetInclusions](JetInclusions.lean) → [RationalApproximation/FreeModule](../../ThickPoints/RationalApproximation/FreeModule.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

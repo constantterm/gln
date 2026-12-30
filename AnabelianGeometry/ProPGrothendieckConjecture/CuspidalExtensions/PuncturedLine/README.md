@@ -16,17 +16,54 @@ One exit from this directory is [CuspClassesPreserved](CuspClassesPreserved.lean
 
 [PuncturedLine/CuspClassesPreserved](CuspClassesPreserved.lean) → [MarkedLine/IntegerPoints](../../AbsoluteGenusZero/MarkedLine/IntegerPoints.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CuspClassesPreserved.lean](CuspClassesPreserved.lean#L107) at line 107
+## Statement of `relator_genus_zero_three_cusps`
 
-~~~lean
-theorem MC_holds : ExistsCurveExtension := fun p _ n =>
-~~~
+In this directory, [PuncturedLine.ThreeCusps](ThreeCusps.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ThreeCusps.lean](ThreeCusps.lean#L11) at line 11
+- $\lbrace D : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem threeCuspExponentNegOneExample_of_everyTypeOccurs : SurfaceGroupBasicProperties → EveryTypeOccurs → ThreeCuspExponentNegOneExample := by
-~~~
+- $[ \mathsf{Group} \thinspace D ]$
+
+- $( u \thinspace v : \mathsf{Fin} \thinspace 0 \to D )$
+
+- $( w : \mathsf{Fin} \thinspace 3 \to D )$
+
+The conclusion is
+
+$$
+\mathsf{rel} \thinspace u \thinspace v \thinspace w = w \thinspace 0 \cdot w \thinspace 1 \cdot w \thinspace 2
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem relator_genus_zero_three_cusps
+    {D : Type}
+    [Group D]
+    (u v : Fin 0 → D)
+    (w : Fin 3 → D) :
+    rel u v w = w 0 * w 1 * w 2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DenseGenerators"]
+    m1["ThreeCusps"]
+    m2["ProPGroups"]
+    m3["FiniteOrderExponent"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SurfaceGroups.DenseGenerators](../SurfaceGroups/DenseGenerators.lean) · [PuncturedLine.ThreeCusps](ThreeCusps.lean) · [Statements.ProPGroups](../Statements/ProPGroups.lean) · [Assembly.FiniteOrderExponent](../Assembly/FiniteOrderExponent.lean)
 
 ## Files here
 
@@ -67,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbsoluteProP | 3 | [PuncturedLine/FillingCusp](FillingCusp.lean) → [Families/Lifting](../../AbsoluteProP/Families/Lifting.lean) |
 | Extensions | 3 | [PuncturedLine/FillingCusp](FillingCusp.lean) → [Extensions/Descent](../Extensions/Descent.lean) |
 | MovingCusp | 3 | [PuncturedLine/FillingCusp](FillingCusp.lean) → [MovingCusp/Part01](../MovingCusp/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

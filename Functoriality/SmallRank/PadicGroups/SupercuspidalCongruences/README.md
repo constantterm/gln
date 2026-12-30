@@ -16,17 +16,58 @@ One exit from this directory is [PadicWeight](PadicWeight.lean), imported by [Ga
 
 [SupercuspidalCongruences/PadicWeight](PadicWeight.lean) → [Polarisable/Main](../../GaloisRepresentations/Polarisable/Main.lean) → [Conclusions/Automorphy](../../../../Reciprocity/FontaineMazur/Conclusions/Automorphy.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PadicWeight.lean](PadicWeight.lean#L799) at line 799
+## Statement of `pG_jG_eq_one_of_mem`
 
-~~~lean
-theorem fSE : CrystallineFamilyArbitraryWeight := by
-~~~
+In this directory, [SupercuspidalCongruences.PadicWeight](PadicWeight.lean#L202) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FourierInversion.lean](FourierInversion.lean#L400) at line 400
+- $\lbrace w \rbrace$
 
-~~~lean
-theorem core (hc : ∃ Q : Set G, IsCompact Q ∧ ∀ g, ∃ γ, ∃ q ∈ Q, g = j γ * q)
-~~~
+- $( h : w \notin S )$
+
+- $( \mathsf{hw} : \mathsf{cP} \thinspace w \ne w )$
+
+- $( a )$
+
+The conclusion is
+
+$$
+\forall u \in S , \mathsf{pG} \thinspace q \thinspace u \thinspace ( \mathsf{jG} \thinspace q \thinspace \mathsf{hw} \thinspace a ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pG_jG_eq_one_of_mem
+    {w}
+    (h : w ∉ S)
+    (hw : cP w ≠ w)
+    (a) :
+    ∀ u ∈ S, pG q u (jG q hw a) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FourierInversion"]
+    m1["PadicWeight"]
+    m2["BigCell"]
+    m3["FixedFieldOfComplex"]
+    m4["Main"]
+    m5["DefiniteGroup"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SupercuspidalCongruences.FourierInversion](FourierInversion.lean) · [SupercuspidalCongruences.PadicWeight](PadicWeight.lean) · [ClozelConjugation.BigCell](../../AutomorphicForms/ClozelConjugation/BigCell.lean) · [ClozelConjugation.FixedFieldOfComplex](../../AutomorphicForms/ClozelConjugation/FixedFieldOfComplex.lean) · [Polarisable.Main](../../GaloisRepresentations/Polarisable/Main.lean) · [UnitaryGroups.DefiniteGroup](../../Assembly/UnitaryGroups/DefiniteGroup.lean)
 
 ## Files here
 
@@ -60,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 6 | [SupercuspidalCongruences/IrreducibleMatrix](IrreducibleMatrix.lean) → [UnitaryDefinitions/ConjugatePlace](../../AutomorphicForms/UnitaryDefinitions/ConjugatePlace.lean) |
 | GaloisRepresentations | 3 | [SupercuspidalCongruences/PadicWeight](PadicWeight.lean) → [Polarisable/Main](../../GaloisRepresentations/Polarisable/Main.lean) |
 | Assembly | 1 | [SupercuspidalCongruences/PadicWeight](PadicWeight.lean) → [UnitaryGroups/DefiniteGroup](../../Assembly/UnitaryGroups/DefiniteGroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

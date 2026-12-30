@@ -18,17 +18,56 @@ One exit from this directory is [GeneralLinear/EveryPlace/Statement](GeneralLine
 
 [EveryPlace/Statement](GeneralLinear/EveryPlace/Statement.lean) → [HaarMeasure/Main](../Results/AllFields/HaarMeasure/Main.lean) → [Results/Main](../Results/Main.lean) → [Results/All](../Results/All.lean)
 
-From [GeneralLinear/EveryPlace/Statement.lean](GeneralLinear/EveryPlace/Statement.lean#L20) at line 20
+### Which Laplacian has eigenvalue one quarter?
 
-~~~lean
-theorem blk_mul {i : ℕ} (x y : Blk n i → A) : blk x * blk y = 0 := by
-~~~
+In [IsMaassForm](EigenvalueOneQuarter/Statement.lean#L8), write $z=x+iy$ with $y\gt 0$. The eigenvalue condition and the transformation under $\gamma\in\Gamma_0(N)$ with lower right entry $d$ read
 
-From [GeneralLinear/NumberFields/Statements/Complements/Theorem.lean](GeneralLinear/NumberFields/Statements/Complements/Theorem.lean#L35) at line 35
+$$
+-y^2\Delta f(z)=\tfrac14 f(z),
+\qquad f(\gamma z)=\chi(d) f(z).
+$$
 
-~~~lean
-theorem final₂' : (∀ (F : Type) [Field F] [NumberField F], Good F) → Result ∧ AllFieldsComplements := fun g => theorem_and_complements_of_transfers (transfers_iff.2 g)
-~~~
+Smoothness, boundedness and vanishing of the prescribed cusp integrals are separate fields. The differential equation alone does not supply them.
+
+## Statement of `hRz`
+
+In this subtree, [GammaFactors.RealDivisor](GeneralLinear/Proofs/ArchimedeanParameters/GammaFactors/RealDivisor.lean#L102) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( w : \mathbb{C} )$
+
+The conclusion is
+
+$$
+\mathsf{hR} \thinspace w = 0 \leftrightarrow \exists m : \mathbb{N} , w = - ( 2 \cdot m )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hRz
+    (w : ℂ) :
+    hR w = 0 ↔ ∃ m : ℕ, w = -(2 * m)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RealGammaFactors"]
+    m1["RealDivisor"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ArchimedeanParameters.RealGammaFactors](GeneralLinear/ArchimedeanParameters/RealGammaFactors.lean) · [GammaFactors.RealDivisor](GeneralLinear/Proofs/ArchimedeanParameters/GammaFactors/RealDivisor.lean) · [EveryPlace.Assembly](GeneralLinear/EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../Results/AllFields/EigenvalueQuarter/Dihedral.lean)
 
 ## Subdirectories
 
@@ -59,5 +98,3 @@ theorem final₂' : (∀ (F : Type) [Field F] [NumberField F], Good F) → Resul
 | Reciprocity | 49 | [BridgeTransfers/WeakTransfers](GeneralLinear/BridgeTransfers/WeakTransfers.lean) → [AdmissibleFields/ExistenceStatementOfExistence](../Reciprocity/AllWeights/AutomorphicForms/AdmissibleFields/ExistenceStatementOfExistence.lean) |
 | GaussianModel | 4 | [LanglandsGroupLocalParameters/FromTransfers](GeneralLinear/NumberFields/GaloisRepresentations/LanglandsGroupLocalParameters/FromTransfers.lean) → [RankTwo/CombinedTheorems](../GaussianModel/RankTwo/CombinedTheorems.lean) |
 | Functoriality | 1 | [EveryPlace/Statement](GeneralLinear/EveryPlace/Statement.lean) → [CuspForms/Statement](../Functoriality/SmallRank/Statements/CuspForms/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

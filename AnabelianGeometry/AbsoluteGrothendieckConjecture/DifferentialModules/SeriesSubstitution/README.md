@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [SeriesSubstitution/Main](Main.lean) → [DifferentialModules/ProductConnection](../ProductConnection.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L108) at line 108
+## Statement of `sb_hom_apply_eq_sb`
 
-~~~lean
-theorem oneVariableSubstitution_holds (CC : Type) [NontriviallyNormedField CC] [IsUltrametricDist CC] [CompleteSpace CC] (m : ℕ) :
-~~~
+In this directory, [SeriesSubstitution.Coefficients](Coefficients.lean#L101) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Coefficients.lean](Coefficients.lean#L104) at line 104
+- $( u : \mathsf{Fin} \thinspace ( m + 1 ) \to \mathsf{PowerSeries} \thinspace \mathsf{CC} )$
 
-~~~lean
-theorem sb_inV_eq_inV_subst (u : Fin (m + 1) → PowerSeries CC) (hu : ∀ i, PowerSeries.constantCoeff (u i) = 0)
-~~~
+- $( \mathsf{hu} : \forall i , \mathsf{PowerSeries} . \mathsf{constantCoeff} \thinspace ( u \thinspace i ) = 0 )$
+
+- $( f : \mathsf{PS} \thinspace m \thinspace \mathsf{CC} )$
+
+Here $\mathbf{N1}$ denotes `oneVariableSubstRingHom`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace u \thinspace \mathsf{hu} \thinspace f = \mathsf{sb} \thinspace u \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sb_hom_apply_eq_sb
+    (u : Fin (m + 1) → PowerSeries CC)
+    (hu : ∀ i, PowerSeries.constantCoeff (u i) = 0)
+    (f : PS m CC) :
+    oneVariableSubstRingHom u hu f = sb u f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UltrametricSums"]
+    m1["Coefficients"]
+    m2["Main"]
+    m3["ProductConnection"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SeriesSubstitution.UltrametricSums](UltrametricSums.lean) · [SeriesSubstitution.Coefficients](Coefficients.lean) · [SeriesSubstitution.Main](Main.lean) · [DifferentialModules.ProductConnection](../ProductConnection.lean)
 
 ## Files here
 
@@ -56,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ProductConnection.lean | 1 | [SeriesSubstitution/Main](Main.lean) → [DifferentialModules/ProductConnection](../ProductConnection.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

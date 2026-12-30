@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AnabelianGeometr
 
 [Prym/Main](Main.lean) → [TeichmullerForms/Assembly](../Assembly.lean) → [TeichmullerForms/Main](../Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `exists_sheets`
 
-~~~lean
-theorem hasPrymLevels [Rigidity.RiemannExistence] {p g : ℕ} [Fact p.Prime] {P : ProfiniteGrp.{0}} (hg : 2 ≤ g)
-~~~
+In this directory, [Prym.OpenSubgroups](OpenSubgroups.lean#L80) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Compactification.lean](Compactification.lean#L123) at line 123
+- $( a : \mathsf{Fin} \thinspace ( p \cdot n + 1 ) \to G )$
 
-~~~lean
-theorem TorelliLevels.hasPrymLevels (h : TorelliLevels g P) (h' : LargeRamification g P) : 𝒳.HasPrymLevels p where
-~~~
+The conclusion is
+
+$$
+\exists t \thinspace x , \mathsf{Fin} . \mathsf{cons} \thinspace t \thinspace ( \mathsf{sheets} \thinspace p \thinspace x ) = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_sheets
+    (a : Fin (p * n + 1) → G) :
+    ∃ t x, Fin.cons t (sheets p x) = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SurfaceGroups"]
+    m1["OpenSubgroups"]
+    m2["VanishingCycles"]
+    m3["Unitriangular"]
+    m4["FixedTorsion"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Rigidity.SurfaceGroups](../Rigidity/SurfaceGroups.lean) · [Prym.OpenSubgroups](OpenSubgroups.lean) · [Prym.VanishingCycles](VanishingCycles.lean) · [Characters.Unitriangular](Characters/Unitriangular.lean) · [Prym.FixedTorsion](FixedTorsion.lean)
 
 ## Subdirectories
 
@@ -120,5 +150,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Moduli | 3 | [Prym/ConstantExtension](ConstantExtension.lean) → [Moduli/ConstantExtension](../Moduli/ConstantExtension.lean) |
 | Assembly.lean | 1 | [Prym/Main](Main.lean) → [TeichmullerForms/Assembly](../Assembly.lean) |
 | Siegel | 1 | [Prym/Torus](Torus.lean) → [ConjugateTorus/Embedding](../Siegel/ConjugateTorus/Embedding.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

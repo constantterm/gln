@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Canonical/Atoms/
 
 [Tubes/Main](Main.lean) → [Atoms/Main](../Main.lean) → … 16 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L24) at line 24
+## Statement of `mul_mem_orbit`
 
-~~~lean
-theorem hasTubes [two : n.AtLeastTwo] (big : (10 * n) ^ 6 ≤ ℓ) (L : Embeds d.range) (j : ℕ) : HasTubes d.range j := by
-~~~
+In this directory, [Tubes.HaarMeasure](HaarMeasure.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Positions.lean](Positions.lean#L89) at line 89
+- $( \gamma )$
 
-~~~lean
-theorem exists_meets (p : 0 < c) (cpt : IsCompact Ω) (big : IsCompact W) (thick : ∀ u ∈ Ω, ∀ k : SL(m + 1, ℚ_[ℓ]), IsCongruentToOne₂ r k.1 → (1, k) * u ∈ W)
-~~~
+The conclusion is
+
+$$
+d \thinspace \gamma \cdot x \in \mathsf{orbit} \thinspace d \thinspace p \thinspace A \leftrightarrow x \in \mathsf{orbit} \thinspace d \thinspace p \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mul_mem_orbit
+    (γ) :
+    d γ * x ∈ orbit d p A ↔ x ∈ orbit d p A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Haar"]
+    m1["HaarMeasure"]
+    m2["IntegratedBernstein"]
+    m3["Positions"]
+    m4["SheetMean"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Potential.Haar](../../../HodgeMetric/GaussUnits/Potential/Haar.lean) · [Tubes.HaarMeasure](HaarMeasure.lean) · [Tubes.IntegratedBernstein](IntegratedBernstein.lean) · [Tubes.Positions](Positions.lean) · [Potential.SheetMean](../../../HodgeMetric/GaussUnits/Potential/SheetMean.lean)
 
 ## Files here
 
@@ -69,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Tubes/Main](Main.lean) → [Atoms/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

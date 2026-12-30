@@ -16,17 +16,44 @@ One exit from this directory is [HolomorphicSections](HolomorphicSections.lean),
 
 [Interpolation/HolomorphicSections](HolomorphicSections.lean) → [PerfectoidPolydiscs/DistinctLegs](../DistinctLegs.lean) → … 20 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [HolomorphicSections.lean](HolomorphicSections.lean#L71) at line 71
+## Statement of `len_zero`
 
-~~~lean
-theorem interp [NeZero a] {z : Transfer a V β} (hz : ∀ ψ Z, Clear a β ψ → Z ∈ D.forms β ψ → ∀ m, E.IsMultilinearFormOf Z (z ψ Z) m) :
-~~~
+In this directory, [Interpolation.AnnulusRing](AnnulusRing.lean#L11) gives the following theorem. Section variables and instances remain in scope.
 
-From [MultilinearForm.lean](MultilinearForm.lean#L222) at line 222
+The conclusion is
 
-~~~lean
-theorem exists_transfer (on : ∀ k, AgreesWithScalarOnUnits (D.θ k) (β k)) (χ Z) (cl : Clear a β χ) (hZ : Z ∈ D.forms β χ) : ∃ z, ∀ (E : At D β) (m : χ ∈ E.U), E.IsMultilinearFormOf Z z m := by
-~~~
+$$
+\mathsf{len} \thinspace ( 0 : J \to \mathbb{Z} ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem len_zero :
+    len (0 : J → ℤ) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HolomorphicFunctions"]
+    m1["AnnulusRing"]
+    m2["HolomorphicVectors"]
+    m3["Characters"]
+    m4["MultilinearForm"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[BoundaryRing.HolomorphicFunctions](../../BoundaryRing/HolomorphicFunctions.lean) · [Interpolation.AnnulusRing](AnnulusRing.lean) · [Interpolation.HolomorphicVectors](HolomorphicVectors.lean) · [BoundaryRing.Characters](../../BoundaryRing/Characters.lean) · [Interpolation.MultilinearForm](MultilinearForm.lean)
 
 ## Files here
 
@@ -60,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DistinctLegs.lean | 1 | [Interpolation/HolomorphicSections](HolomorphicSections.lean) → [PerfectoidPolydiscs/DistinctLegs](../DistinctLegs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

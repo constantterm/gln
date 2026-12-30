@@ -16,17 +16,47 @@ One exit from this directory is [Resultant](Resultant.lean), imported by [Disc/C
 
 [Lattice/Resultant](Resultant.lean) → [ChangeOfGroup/Zeros](../../Disc/ChangeOfGroup/Zeros.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Resultant.lean](Resultant.lean#L125) at line 125
+## Statement of `common_congr`
 
-~~~lean
-theorem Eqns.exists_res_apart [HasConst B] (h : Eqns n f ϖ a) (c : ∀ i, Commute b (a i)) (p : (ϖ, a, b) ⫫ z) :
-~~~
+In this directory, [Lattice.CommonZeros](CommonZeros.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Support.lean](Support.lean#L62) at line 62
+- $( h : \forall \mu , Z . \mathsf{IsCommon} \thinspace y \thinspace a \thinspace \mu \leftrightarrow Z^{\prime} . \mathsf{IsCommon} \thinspace y \thinspace a^{\prime} \thinspace \mu )$
 
-~~~lean
-theorem ae_walls_common (h : ∀ i, Z.Monic {y} i (n i) (a i)) {J : Type} [Fintype J] {β lo hi : J → R} (e : a i = ∑ j, β j)
-~~~
+The conclusion is
+
+$$
+Z . \mathsf{common} \thinspace y \thinspace a = Z^{\prime} . \mathsf{common} \thinspace y \thinspace a^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem common_congr
+    (h : ∀ μ, Z.IsCommon y a μ ↔ Z'.IsCommon y a' μ) :
+    Z.common y a = Z'.common y a'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LatticeAction"]
+    m1["CommonZeros"]
+    m2["Results"]
+    m3["Support"]
+    m4["Product"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Lattice.LatticeAction](LatticeAction.lean) · [Lattice.CommonZeros](CommonZeros.lean) · [Tensor.Results](../../Rings/Tensor/Results.lean) · [Lattice.Support](Support.lean) · [Lattice.Product](Product.lean)
 
 ## Files here
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Basic | 1 | [Lattice/Theorems](Theorems.lean) → [Basic/Depth](../Basic/Depth.lean) |
 | Disc | 1 | [Lattice/Resultant](Resultant.lean) → [ChangeOfGroup/Zeros](../../Disc/ChangeOfGroup/Zeros.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

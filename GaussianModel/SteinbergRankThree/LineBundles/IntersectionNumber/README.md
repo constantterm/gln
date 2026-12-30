@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [Trees/Invariants
 
 [IntersectionNumber/Main](Main.lean) → [Invariants/SignedSum](../../Picard/WildClass/Trees/Invariants/SignedSum.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L38) at line 38
+## Statement of `IsColour.exists_le`
 
-~~~lean
-theorem signedSize_eq {T : NefGradedModule (weights (Fin 2)) (UnitBallSubring₆ K)} (t : T.Flat) (d : T.HasDim 6) :
-~~~
+In this directory, [IntersectionNumber.StepCochainClass](StepCochainClass.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ThickGraph.lean](ThickGraph.lean#L52) at line 52
+- $[ \mathsf{IsLamination} \thinspace P \thinspace \Gamma \thinspace H ]$
 
-~~~lean
-theorem signedSize_le (h : T.IsTop B) (t : T.Flat) (e : b - a = (weights I).wt (weights I).unit) (n : j ≠ i)
-~~~
+- $( M : \mathsf{Mesh} \thinspace P \thinspace \Gamma \thinspace V )$
+
+- $\lbrace c : H \to V \to \mathbb{R} \rbrace$
+
+- $( h : \mathsf{IsColour} \thinspace \Gamma \thinspace c )$
+
+The conclusion is
+
+$$
+\exists N \gt 0 , \forall g \thinspace v , c \thinspace g \thinspace v \le N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsColour.exists_le
+    [IsLamination P Γ H]
+    (M : Mesh P Γ V)
+    {c : H → V → ℝ}
+    (h : IsColour Γ c) :
+    ∃ N > 0, ∀ g v, c g v ≤ N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StepCochains"]
+    m1["StepCochainClass"]
+    m2["Main"]
+    m3["ThickGraph"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[IntersectionNumber.StepCochains](StepCochains.lean) · [IntersectionNumber.StepCochainClass](StepCochainClass.lean) · [Curves.Main](../Curves/Main.lean) · [IntersectionNumber.ThickGraph](ThickGraph.lean)
 
 ## Files here
 
@@ -64,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Isogeny | 1 | [IntersectionNumber/ThickGraph](ThickGraph.lean) → [LeadingTerm/Main](../Isogeny/LeadingTerm/Main.lean) |
 | Picard | 1 | [IntersectionNumber/Main](Main.lean) → [Invariants/SignedSum](../../Picard/WildClass/Trees/Invariants/SignedSum.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [ThetaModuliQuasiProjective](ThetaModuliQuasiPro
 
 [PolarisedAbelianSchemes/ThetaModuliQuasiProjective](ThetaModuliQuasiProjective.lean) → [UnitaryShimuraModels/ModuliScheme](../../../../../Functoriality/SmallRank/ModuliSpaces/UnitaryShimuraModels/ModuliScheme.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ThetaModuliQuasiProjective.lean](ThetaModuliQuasiProjective.lean#L947) at line 947
+## Statement of `σ_mul_apply`
 
-~~~lean
-theorem AlgebraicGeometry.PolarisedAbelianScheme.Satisfying.exists_isFineModuli_thetaTypeLocally_quasiProjective
-~~~
+In this directory, [PolarisedAbelianSchemes.FineModuliFramedQuotient](FineModuliFramedQuotient.lean#L122) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ThetaModuliOfFramed.lean](ThetaModuliOfFramed.lean#L1431) at line 1431
+- $( g \thinspace h : G )$
 
-~~~lean
-theorem solution
-~~~
+- $( x : A )$
+
+The conclusion is
+
+$$
+\sigma \thinspace ( g \cdot h ) \thinspace x = \sigma \thinspace g \thinspace ( \sigma \thinspace h \thinspace x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem σ_mul_apply
+    (g h : G)
+    (x : A) :
+    σ (g * h) x = σ g (σ h x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["QuotientPointSurjective"]
+    m1["FineModuliFramedQuotient"]
+    m2["OpenCommand"]
+    m3["FramedPolarised<br/>AbelianScheme"]
+    m4["ThetaModuliOfFramedTheta"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PolarisedAbelianSchemes.QuotientPointSurjective](QuotientPointSurjective.lean) · [PolarisedAbelianSchemes.FineModuliFramedQuotient](FineModuliFramedQuotient.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [AbelianSchemes.FramedPolarisedAbelianScheme](../../../Definitions/AbelianSchemes/FramedPolarisedAbelianScheme.lean) · [PolarisedAbelianSchemes.ThetaModuliOfFramedTheta](ThetaModuliOfFramedTheta.lean)
 
 ## Files here
 
@@ -61,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Functoriality | 1 | [PolarisedAbelianSchemes/ThetaModuliQuasiProjective](ThetaModuliQuasiProjective.lean) → [UnitaryShimuraModels/ModuliScheme](../../../../../Functoriality/SmallRank/ModuliSpaces/UnitaryShimuraModels/ModuliScheme.lean) |
 | Motives | 1 | [PolarisedAbelianSchemes/ThetaModuliQuasiProjective](ThetaModuliQuasiProjective.lean) → [VersalFamily/UniversalFamily](../../../../../Motives/AbelianVarieties/ClassicalResults/Families/VersalFamily/UniversalFamily.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

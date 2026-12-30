@@ -16,17 +16,51 @@ One exit from this directory is [Part01](Part01.lean), imported by [DeformationC
 
 [Components/Part01](Part01.lean) → [Families/Main](../Families/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L9) at line 9
+## Statement of `toPoint_surjective`
 
-~~~lean
-theorem lemma4 : ST.lemma4 (p := p) := fun C w 𝒦 _ _ X ρ hX => ArtinAllFieldsProofs.BoundedPeriodFrobeniusPoly.frobPoly C w 𝒦 X ρ hX
-~~~
+In a related module on the import path, [ProductOfFamilies.Main](../../CrystallineLifting/ProductOfFamilies/Main.lean#L109) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProductFamily.lean](ProductFamily.lean#L9) at line 9
+- $( x : \mathbf{N1} . \mathsf{Pt} \thinspace ( \mathsf{cn} \thinspace X \thinspace \mathsf{hX} ) )$
 
-~~~lean
-theorem prodFam : ST.prodFam (p := p) := fun {_} X hX I _ => ArtinAllFieldsProofs.ProductOfFamilies.main X hX I
-~~~
+Here $\mathbf{N1}$ denotes `PolarisedDeformation`.
+
+The conclusion is
+
+$$
+\exists b : X . \mathsf{Pt} , \mathsf{toP} \thinspace \mathsf{hX} \thinspace b = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem toPoint_surjective
+    (x : PolarisedDeformation.Pt (cn X hX)) :
+    ∃ b : X.Pt, toP hX b = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProductOfFamilies.Main"]
+    m1["ProductFamily"]
+    m2["Component"]
+    m3["Families.Main"]
+    m4["Corollary.Main"]
+    m5["ProductOfComponents"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[ProductOfFamilies.Main](../../CrystallineLifting/ProductOfFamilies/Main.lean) · [Components.ProductFamily](ProductFamily.lean) · [Statements.Component](../Statements/Component.lean) · [Families.Main](../Families/Main.lean) · [Corollary.Main](../Corollary/Main.lean) · [CrystallineFamily.ProductOfComponents](../../CrystallineLifting/CrystallineFamily/ProductOfComponents.lean)
 
 ## Files here
 
@@ -71,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CrystallineLifting | 6 | [Components/ComponentConnects](ComponentConnects.lean) → [OrdinaryPath/LargerFields](../../CrystallineLifting/OrdinaryPath/LargerFields.lean) |
 | Families | 3 | [Components/Part01](Part01.lean) → [Families/Main](../Families/Main.lean) |
 | Corollary | 2 | [Components/Part03](Part03.lean) → [Corollary/Main](../Corollary/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

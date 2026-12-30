@@ -16,17 +16,45 @@ One exit from this directory is [RegularRepresentations](RegularRepresentations.
 
 [Limit/RegularRepresentations](RegularRepresentations.lean) → [CommutingProjectors/Main](../../CommutingProjectors/Main.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RegularRepresentations.lean](RegularRepresentations.lean#L48) at line 48
+## Statement of `mem_graph`
 
-~~~lean
-theorem exists_round {ε : ℝ} (p : 0 < ε) : ∃ s : Finset B, ∃ δ > (0 : ℝ), ∀ (R S : Type) [Ring R] [Algebra k R] [Norm R] [Neumann R] [Ring S] [Algebra k S] [Norm S]
-~~~
+In this directory, [Limit.Basic](Basic.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Rounding.lean](Rounding.lean#L94) at line 94
+- $\lbrace p \rbrace$
 
-~~~lean
-theorem exists_round : ∃ C ≥ (0 : ℝ), ∀ {ι Λ : Type} {R S : ι → Type} [∀ i, Ring (R i)] [∀ i, Algebra k (R i)] [∀ i, Norm (R i)] [∀ i, Neumann (R i)]
-~~~
+The conclusion is
+
+$$
+p \in \mathsf{graph} \thinspace U \thinspace \pi \thinspace X \leftrightarrow \mathsf{Lim} \thinspace U \thinspace \pi \thinspace p . 1 \thinspace p . 2
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_graph
+    {p} :
+    p ∈ graph U π X ↔ Lim U π p.1 p.2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Basic"]
+    m2["SheafAsLimit"]
+    m3["Functoriality"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Limit.Defs](Defs.lean) · [Limit.Basic](Basic.lean) · [Limit.SheafAsLimit](SheafAsLimit.lean) · [Limit.Functoriality](Functoriality.lean)
 
 ## Files here
 
@@ -71,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Field | 1 | [Limit/RegularRepresentations](RegularRepresentations.lean) → [Field/Continuity](../../Field/Continuity.lean) |
 | Lifting | 1 | [Limit/Main](Main.lean) → [Lifting/Main](../../Lifting/Main.lean) |
 | State | 1 | [Limit/Main](Main.lean) → [State/Duality](../../State/Duality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

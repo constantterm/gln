@@ -16,17 +16,50 @@ One exit from this directory is [DistinctPlacesCommute](DistinctPlacesCommute.le
 
 [OrdinaryOperators/DistinctPlacesCommute](DistinctPlacesCommute.lean) → [AutomorphicFamilies/LevelDescent](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LevelDescent.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DistinctPlacesCommute.lean](DistinctPlacesCommute.lean#L25) at line 25
+## Statement of `levelSubgroup_anti₂`
 
-~~~lean
-theorem ArtinGalois.Fam.uCommP_holds : ArtinGalois.Fam.UCommP := by
-~~~
+In this directory, [OrdinaryOperators.VanishingWeights](VanishingWeights.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SamePlaceCommute.lean](SamePlaceCommute.lean#L62) at line 62
+- $\lbrace n \thinspace a \thinspace b : \mathbb{N} \rbrace$
 
-~~~lean
-theorem ArtinGalois.Fam.uCommW_holds : ArtinGalois.Fam.UCommW := by
-~~~
+- $( h : a \le b )$
+
+The conclusion is
+
+$$
+\mathsf{LevelSubgroup} \thinspace D \thinspace n \thinspace b \le \mathsf{LevelSubgroup} \thinspace D \thinspace n \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem levelSubgroup_anti₂
+    {n a b : ℕ}
+    (h : a ≤ b) :
+    LevelSubgroup D n b ≤ LevelSubgroup D n a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GlobalConjugation"]
+    m1["VanishingWeights"]
+    m2["CongruenceSubgroup"]
+    m3["ProductLevelKernel"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LevelChange.GlobalConjugation](../LevelChange/GlobalConjugation.lean) · [OrdinaryOperators.VanishingWeights](VanishingWeights.lean) · [Nebentypus.CongruenceSubgroup](../Nebentypus/CongruenceSubgroup.lean) · [Nebentypus.ProductLevelKernel](../Nebentypus/ProductLevelKernel.lean) · [ChangeOfWeight.Main](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/ChangeOfWeight/Main.lean)
 
 ## Files here
 
@@ -60,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 5 | [OrdinaryOperators/DistinctPlacesCommute](DistinctPlacesCommute.lean) → [AutomorphicFamilies/LevelDescent](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LevelDescent.lean) |
 | FiniteModel | 1 | [OrdinaryOperators/DistinctPlacesCommute](DistinctPlacesCommute.lean) → [FiniteModel/LevelDescent](../FiniteModel/LevelDescent.lean) |
 | ModelComparison | 1 | [OrdinaryOperators/DistinctPlacesCommute](DistinctPlacesCommute.lean) → [ModelComparison/LevelZero](../ModelComparison/LevelZero.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

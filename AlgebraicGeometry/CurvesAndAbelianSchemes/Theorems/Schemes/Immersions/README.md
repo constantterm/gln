@@ -16,17 +16,45 @@ One exit from this directory is [QuasiProjectiveFromCocycle](QuasiProjectiveFrom
 
 [Immersions/QuasiProjectiveFromCocycle](QuasiProjectiveFromCocycle.lean) → [AbelianVarieties/FiniteOverProjectiveSpace](../../../../../Results/AllFields/AbelianVarieties/FiniteOverProjectiveSpace.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [QuasiProjectiveFromCocycle.lean](QuasiProjectiveFromCocycle.lean#L695) at line 695
+## Statement of `mem_Vopen_iff`
 
-~~~lean
-theorem AlgebraicGeometry.Scheme.exists_isImmersion_proj_of_affineCover_cocycle_basicOpen_eq_of_locallyOfFiniteType
-~~~
+In this directory, [Immersions.LocallyClosedLocus](LocallyClosedLocus.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocallyClosedLocus.lean](LocallyClosedLocus.lean#L342) at line 342
+- $( e : E )$
 
-~~~lean
-theorem AlgebraicGeometry.Scheme.exists_isOpenImmersion_isClosedImmersion_forall_exists_comp_eq_iff_of_ideal_of_isOpen
-~~~
+The conclusion is
+
+$$
+e \in ( \mathsf{Vopen} \thinspace E \thinspace U \thinspace \mathsf{hUopen} : \mathsf{Set} \thinspace E ) \leftrightarrow \exists W : E . \mathsf{affineOpens} , e \in \mathsf{chartSet} \thinspace E \thinspace U \thinspace W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_Vopen_iff
+    (e : E) :
+    e ∈ (Vopen E U hUopen : Set E) ↔ ∃ W : E.affineOpens, e ∈ chartSet E U W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClosedVanishingLocus"]
+    m1["LocallyClosedLocus"]
+    m2["OpenCommand"]
+    m3["QuasiProjective<br/>Representability"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Immersions.ClosedVanishingLocus](ClosedVanishingLocus.lean) · [Immersions.LocallyClosedLocus](LocallyClosedLocus.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [FramedPolarised.QuasiProjectiveRepresentability](../../AbelianVarieties/FramedPolarised/QuasiProjectiveRepresentability.lean)
 
 ## Files here
 
@@ -60,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ModuliSpaces | 1 | [Immersions/ClosedVanishingLocus](ClosedVanishingLocus.lean) → [HilbertFunctor/ContainmentLocusClosedFactors](../../ModuliSpaces/HilbertFunctor/ContainmentLocusClosedFactors.lean) |
 | Quotients | 1 | [Immersions/QuasiProjectiveFromCocycle](QuasiProjectiveFromCocycle.lean) → [Quotients/FiniteQuotientQuasiProjective](../Quotients/FiniteQuotientQuasiProjective.lean) |
 | Results | 1 | [Immersions/QuasiProjectiveFromCocycle](QuasiProjectiveFromCocycle.lean) → [AbelianVarieties/FiniteOverProjectiveSpace](../../../../../Results/AllFields/AbelianVarieties/FiniteOverProjectiveSpace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

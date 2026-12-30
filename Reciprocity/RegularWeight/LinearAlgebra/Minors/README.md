@@ -16,17 +16,50 @@ One exit from this directory is [OrthogonalIdempotentBasis](OrthogonalIdempotent
 
 [Minors/OrthogonalIdempotentBasis](OrthogonalIdempotentBasis.lean) → [SemistablePeriods/IntegralFrobeniusEigenvalues](../../PadicHodgeTheory/SemistablePeriods/IntegralFrobeniusEigenvalues.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OrthogonalIdempotentBasis.lean](OrthogonalIdempotentBasis.lean#L662) at line 662
+## Statement of `tensorPower_mul₅`
 
-~~~lean
-theorem exists_conj_of_minors_vanish [Algebra ℚ T] (I : Ideal T) (hI : ∀ t ∈ I, IsNilpotent t) (J : Matrix (Fin n) (Fin n) ℤ)
-~~~
+In this directory, [Minors.TensorPowers](TensorPowers.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TensorPowers.lean](TensorPowers.lean#L793) at line 793
+- $( i : \mathbb{N} )$
 
-~~~lean
-theorem wedgeFlagLinearAlgebra_holds : SemistableCompatibility.T.WedgeFlagLinearAlgebra := by
-~~~
+- $( A \thinspace B : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace F )$
+
+The conclusion is
+
+$$
+\mathsf{tpw} \thinspace i \thinspace ( A \cdot B ) = \mathsf{tpw} \thinspace i \thinspace A \cdot \mathsf{tpw} \thinspace i \thinspace B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tensorPower_mul₅
+    (i : ℕ)
+    (A B : Matrix (Fin n) (Fin n) F) :
+    tpw i (A * B) = tpw i A * tpw i B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RankFromMinors"]
+    m1["TensorPowers"]
+    m2["Defs"]
+    m3["LocalDataOverP"]
+    m4["LimitPeriods"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Minors.RankFromMinors](RankFromMinors.lean) · [Minors.TensorPowers](TensorPowers.lean) · [SemistablePeriods.Defs](../../PadicHodgeTheory/SemistablePeriods/Defs.lean) · [RefinementsAtP.LocalDataOverP](../../GaloisRepresentations/RefinementsAtP/LocalDataOverP.lean) · [RefinementsAtP.LimitPeriods](../../GaloisRepresentations/RefinementsAtP/LimitPeriods.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | PadicHodgeTheory | 7 | [Minors/OrthogonalIdempotentBasis](OrthogonalIdempotentBasis.lean) → [SemistablePeriods/IntegralFrobeniusEigenvalues](../../PadicHodgeTheory/SemistablePeriods/IntegralFrobeniusEigenvalues.lean) |
 | GaloisRepresentations | 4 | [Minors/TensorPowers](TensorPowers.lean) → [RefinementsAtP/LocalDataOverP](../../GaloisRepresentations/RefinementsAtP/LocalDataOverP.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

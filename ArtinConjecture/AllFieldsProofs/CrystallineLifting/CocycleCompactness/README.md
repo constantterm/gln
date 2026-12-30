@@ -16,11 +16,49 @@ One exit from this directory is [ConvergentSubsequence](ConvergentSubsequence.le
 
 [CocycleCompactness/ConvergentSubsequence](ConvergentSubsequence.lean) → [Statements/LeavingOrdinaryComponent](../../DeformationComponents/Statements/LeavingOrdinaryComponent.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConvergentSubsequence.lean](ConvergentSubsequence.lean#L215) at line 215
+## Statement of `exists_mem_Be_sub_mem_Fil_zero`
 
-~~~lean
-theorem char_of_rep {H : Subgroup (Γ p)} {μ : Γ p → (Qp p)ˣ} (h : IsRepL H (dgL fun _ : Fin 1 => μ)) :
-~~~
+In a related module on the import path, [PeriodRings.FrobeniusInvariants](../../../SolubleLayers/PadicPeriods/PeriodRings/FrobeniusInvariants.lean#L123) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( x : \mathsf{BdR} \thinspace p )$
+
+The conclusion is
+
+$$
+\exists b \in \mathsf{be} \thinspace p , b - x \in \mathsf{Fil} \thinspace p \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_Be_sub_mem_Fil_zero
+    (x : BdR p) :
+    ∃ b ∈ be p, b - x ∈ Fil p 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrobeniusInvariants"]
+    m1["ConvergentSubsequence"]
+    m2["Statement"]
+    m3["PartialExponential"]
+    m4["LeavingOrdinaryComponent"]
+    m5["Frobenius<br/>InvariantPeriods"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[PeriodRings.FrobeniusInvariants](../../../SolubleLayers/PadicPeriods/PeriodRings/FrobeniusInvariants.lean) · [CocycleCompactness.ConvergentSubsequence](ConvergentSubsequence.lean) · [CrystallineFrobenius.Statement](../../../../Reciprocity/RegularWeight/PadicHodgeTheory/CrystallineFrobenius/Statement.lean) · [PeriodRings.PartialExponential](../../../SolubleLayers/PadicPeriods/PeriodRings/PartialExponential.lean) · [Statements.LeavingOrdinaryComponent](../../DeformationComponents/Statements/LeavingOrdinaryComponent.lean) · [PadicPeriods.FrobeniusInvariantPeriods](../../../SolubleLayers/PadicPeriods/FrobeniusInvariantPeriods.lean)
 
 ## Files here
 
@@ -46,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 1 | [CocycleCompactness/ConvergentSubsequence](ConvergentSubsequence.lean) → [Statements/LeavingOrdinaryComponent](../../DeformationComponents/Statements/LeavingOrdinaryComponent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

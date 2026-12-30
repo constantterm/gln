@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [FontaineMazur/Ma
 
 [Model/Main](Main.lean) → [Marks/Main](../Marks/Main.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `isLocalPermOn_iff`
 
-~~~lean
-theorem exists_firstGround :
-~~~
+In this directory, [Model.LocalPermutations](LocalPermutations.lean#L68) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Places.lean](Places.lean#L13) at line 13
+- $\lbrace g : \mathsf{Equiv} . \mathsf{Perm} \thinspace \mathsf{SampleSpace} \rbrace$
 
-~~~lean
-structure FieldDepths (P : PrimeDepths Λ) (F : Type) [Field F] [NumberField F] where
-~~~
+The conclusion is
+
+$$
+\mathsf{IsLocalPermOn} \thinspace g \thinspace I \leftrightarrow \mathsf{ActsOn} \thinspace I \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isLocalPermOn_iff
+    {g : Equiv.Perm SampleSpace} :
+    IsLocalPermOn g I ↔ ActsOn I g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Copies"]
+    m1["LocalPermutations"]
+    m2["Injections"]
+    m3["Placement"]
+    m4["Module"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Profile.Copies](../../../GaussianModel/AbcAndZeta/Model/Gaussian/Profile/Copies.lean) · [Model.LocalPermutations](LocalPermutations.lean) · [Model.Injections](Injections.lean) · [Registers.Placement](../Registers/Placement.lean) · [Limit.Module](Limit/Module.lean)
 
 ## Subdirectories
 
@@ -79,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Marks | 3 | [Model/Main](Main.lean) → [Marks/Main](../Marks/Main.lean) |
 | JetTransfer | 2 | [Model/Places](Places.lean) → [ExactContact/Clusters](../JetTransfer/ExactContact/Clusters.lean) |
 | Windows | 2 | [Model/Main](Main.lean) → [Windows/FirstGround](../Windows/FirstGround.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

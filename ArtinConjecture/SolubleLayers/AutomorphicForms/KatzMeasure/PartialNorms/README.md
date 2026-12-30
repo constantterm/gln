@@ -16,11 +16,44 @@ One exit from this directory is [Padic](Padic.lean), imported by [OrdinaryChains
 
 [PartialNorms/Padic](Padic.lean) → [Epsilon/Norm](../../../../AllFields/Complexes/OrdinaryChains/Epsilon/Norm.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Padic.lean](Padic.lean#L109) at line 109
+## Statement of `denseRange`
 
-~~~lean
-theorem mem_witt : ι (∏ᶠ w ∈ T, ‖z.val w‖ : ℝ) * ∏ σ ∈ Φ, padicEmb ι σ z.val ∈ Witt p := by
-~~~
+In this directory, [PartialNorms.Padic](Padic.lean#L10) gives the following theorem. Section variables and instances remain in scope.
+
+The conclusion is
+
+$$
+\mathsf{DenseRange} \thinspace \iota
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem denseRange :
+    DenseRange ι
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PadicEmbeddings"]
+    m1["Padic"]
+    m2["Norm"]
+    m3["ImaginaryQuadraticField"]
+    m4["PlacesAbovePrime"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Adele.PadicEmbeddings](../../../ZetaCocycles/KroneckerCocycle/Adele/PadicEmbeddings.lean) · [PartialNorms.Padic](Padic.lean) · [Epsilon.Norm](../../../../AllFields/Complexes/OrdinaryChains/Epsilon/Norm.lean) · [KatzMeasure.ImaginaryQuadraticField](../../../../AllFields/Complexes/KroneckerClass/KatzMeasure/ImaginaryQuadraticField.lean) · [RestrictionOfScalars.PlacesAbovePrime](../../../../AllFields/Complexes/KroneckerClass/RestrictionOfScalars/PlacesAbovePrime.lean)
 
 ## Files here
 
@@ -45,5 +78,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 3 | [PartialNorms/Padic](Padic.lean) → [KatzMeasure/ImaginaryQuadraticField](../../../../AllFields/Complexes/KroneckerClass/KatzMeasure/ImaginaryQuadraticField.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

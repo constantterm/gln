@@ -16,17 +16,51 @@ One exit from this directory is [MapToDeRham](MapToDeRham.lean), imported by [Tw
 
 [FrobeniusAnnulus/MapToDeRham](MapToDeRham.lean) → [AnnulusCohomology/Classes](../../../SolubleLayers/AutomorphicForms/TwistFamilies/AnnulusCohomology/Classes.lean) → … 23 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MapToDeRham.lean](MapToDeRham.lean#L23) at line 23
+## Statement of `mem_kerEps`
 
-~~~lean
-structure IsLayer (f n : ℕ) (zr : Roots p) (ιO : O →+* Qp p) : Prop where
-~~~
+In this directory, [FrobeniusAnnulus.FixedFields](FixedFields.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IwasawaTwist.lean](IwasawaTwist.lean#L10) at line 10
+- $( g : \Gamma \thinspace p )$
 
-~~~lean
-def AnnulusLayerToBdRPlus : Prop :=
-~~~
+Here $\mathbf{N1}$ denotes `padicCyclotomicCharacter`.
+
+The conclusion is
+
+$$
+g \in \mathsf{kerEps} \leftrightarrow \mathbf{N1}_{4} \thinspace g = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_kerEps
+    (g : Γ p) :
+    g ∈ kerEps ↔ padicCyclotomicCharacter₄ g = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Circle"]
+    m1["FixedFields"]
+    m2["MemLp"]
+    m3["Gap"]
+    m4["MultiplierContinuity"]
+    m5["CyclotomicKernelAction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[FrobeniusAnnulus.Circle](Circle.lean) · [FrobeniusAnnulus.FixedFields](FixedFields.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [FrobeniusAnnulus.Gap](Gap.lean) · [ContinuousAction.MultiplierContinuity](../ContinuousAction/MultiplierContinuity.lean) · [CyclotomicDescent.CyclotomicKernelAction](../CyclotomicDescent/CyclotomicKernelAction.lean)
 
 ## Files here
 
@@ -78,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ContinuousAction | 4 | [FrobeniusAnnulus/Strictness](Strictness.lean) → [ContinuousAction/Main](../ContinuousAction/Main.lean) |
 | ModPIsomorphism | 4 | [FrobeniusAnnulus/MapToDeRham](MapToDeRham.lean) → [ModPIsomorphism/Main](../ModPIsomorphism/Main.lean) |
 | CyclotomicTilt | 3 | [FrobeniusAnnulus/AxSenTateParts](AxSenTateParts.lean) → [CyclotomicTilt/Surjectivity](../CyclotomicTilt/Surjectivity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

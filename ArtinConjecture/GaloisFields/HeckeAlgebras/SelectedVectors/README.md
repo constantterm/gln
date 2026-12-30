@@ -16,17 +16,54 @@ One exit from this directory is [EigenspaceSupport](EigenspaceSupport.lean), imp
 
 [SelectedVectors/EigenspaceSupport](EigenspaceSupport.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EigenspaceSupport.lean](EigenspaceSupport.lean#L142) at line 142
+## Statement of `comp_eq`
 
-~~~lean
-theorem ArtinGalois.Fam.selectedIndependentOfLLC_holds : ArtinGalois.Fam.SelectedIndependentOfLLC := by
-~~~
+In this directory, [SelectedVectors.GlobalOperatorExistence](GlobalOperatorExistence.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrobeniusRoots.lean](FrobeniusRoots.lean#L96) at line 96
+$$
+( g : \mathsf{FiniteAdelicGL}_{11} \thinspace D )
+$$
 
-~~~lean
-theorem ArtinGalois.Fam.localParameterTwoBlocks_holds : ArtinGalois.Fam.LocalParameterTwoBlocks := by
-~~~
+- $( w : \mathbf{N1} . \mathsf{Pl} \thinspace D . K )$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+\mathsf{comp} \thinspace D \thinspace g \thinspace w = ( \mathsf{atW} \thinspace D \thinspace w \thinspace g ) . \mathsf{val}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem comp_eq
+    (g : FiniteAdelicGL₁₁ D)
+    (w : RamanujanSelberg.Pl D.K) :
+    comp D g w = (atW D w g).val
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["GlobalOperatorExistence"]
+    m2["LevelConjugation"]
+    m3["IntegralLevel"]
+    m4["LocalTranslations"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Occurrence.Basic](../../Statements/Occurrence/Basic.lean) · [SelectedVectors.GlobalOperatorExistence](GlobalOperatorExistence.lean) · [CompactEigenclasses.LevelConjugation](../../AutomorphicForms/CompactEigenclasses/LevelConjugation.lean) · [DegreeDecomposition.IntegralLevel](../../AutomorphicForms/DegreeDecomposition/IntegralLevel.lean) · [CuspidalPoints.LocalTranslations](../../Families/CuspidalPoints/LocalTranslations.lean)
 
 ## Files here
 
@@ -67,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 5 | [SelectedVectors/GlobalOperatorExistence](GlobalOperatorExistence.lean) → [CuspidalPoints/LocalTranslations](../../Families/CuspidalPoints/LocalTranslations.lean) |
 | FlathDecomposition | 1 | [SelectedVectors/GlobalOperatorExistence](GlobalOperatorExistence.lean) → [FlathDecomposition/LocalHeckeOperator](../FlathDecomposition/LocalHeckeOperator.lean) |
 | LocalHeckeTrace | 1 | [SelectedVectors/GlobalOperatorExistence](GlobalOperatorExistence.lean) → [LocalHeckeTrace/LocalEndomorphisms](../LocalHeckeTrace/LocalEndomorphisms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

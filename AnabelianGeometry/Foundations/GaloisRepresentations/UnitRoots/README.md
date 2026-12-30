@@ -16,17 +16,61 @@ One exit from this directory is [Part02](Part02.lean), imported by [Statements/U
 
 [UnitRoots/Part02](Part02.lean) → [UnitRootCharacters/KummerCover](../../Statements/UnitRootCharacters/KummerCover.lean) → … 21 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part02.lean](Part02.lean#L17) at line 17
+## Statement of `fixes_subfield_closure`
 
-~~~lean
-def AreRepresentationLinkedElements (αY αX : HE.Cl K) : Prop := ∃ (a a' b x₁ x₂ : ℕ) (X' Y' : Cv K) (C' : _) (y : HE.Cl K) (ρ : Fin 1 → (Y'.G →* G2 l)) (V : Fin 1 → (X'.G →* G2 l)), IsConstantFieldExten…
-~~~
+In a related module on the import path, [ProLQuotient.KernelUnderExtension](../../FundamentalGroups/ProLQuotient/KernelUnderExtension.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part04.lean](Part04.lean#L15) at line 15
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-def UnitRootPlaceSetExists : Prop := ForallTeichmullerPlaceData fun p l _ _ K _ _ 𝒪 r₀ θ => ∀ X₀ : Cv K, FiniteDimensional K X₀.F → X₀.S.Finite → ∃ S₁ : Set (ValuationSubring X₀.F), S₁.Finite ∧ X₀.S ⊆ S₁ ∧
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $( \sigma : \mathsf{HE} . \mathsf{GK} \thinspace K )$
+
+- $( S : \mathsf{Set} \thinspace ( \mathsf{HE} . \mathsf{Cl} \thinspace K ) )$
+
+- $( h : \forall x \in S , \sigma \thinspace x = x )$
+
+The conclusion is
+
+$$
+\forall x \in \mathsf{Subfield} . \mathsf{closure} \thinspace S , \sigma \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fixes_subfield_closure
+    {K : Type}
+    [Field K]
+    (σ : HE.GK K)
+    (S : Set (HE.Cl K))
+    (h : ∀ x ∈ S, σ x = x) :
+    ∀ x ∈ Subfield.closure S, σ x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrobeniusUnitRoots"]
+    m1["KernelUnderExtension"]
+    m2["Part02"]
+    m3["KummerElement"]
+    m4["Part01"]
+    m5["Part03"]
+    m0 --> m1
+    m0 --> m2
+    m3 --> m2
+    m4 --> m2
+    m5 --> m2
+```
+
+[CharacterSums.FrobeniusUnitRoots](../../LFunctions/CharacterSums/FrobeniusUnitRoots.lean) · [ProLQuotient.KernelUnderExtension](../../FundamentalGroups/ProLQuotient/KernelUnderExtension.lean) · [UnitRoots.Part02](Part02.lean) · [UnitRoots.KummerElement](KummerElement.lean) · [UnitRoots.Part01](Part01.lean) · [UnitRoots.Part03](Part03.lean)
 
 ## Files here
 
@@ -56,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Statements | 2 | [UnitRoots/Part02](Part02.lean) → [UnitRootCharacters/KummerCover](../../Statements/UnitRootCharacters/KummerCover.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

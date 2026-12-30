@@ -16,17 +16,46 @@ One exit from this directory is [Varieties/Frames](Varieties/Frames.lean), impor
 
 [Varieties/Frames](Varieties/Frames.lean) → [ProPReciprocityLaw/Assembly](../Assembly.lean) → [ProPReciprocityLaw/Main](../Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Varieties/Frames.lean](Varieties/Frames.lean#L81) at line 81
+## Statement of `toLevel_zero`
 
-~~~lean
-theorem transportsAreFrames {p : ℕ} [Fact p.Prime] (ι : ℂ ≃+* ℂ_[p])
-~~~
+In this directory, [Family.Basic](Basic.lean#L12) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L13) at line 13
+The conclusion is
 
-~~~lean
-theorem discExists_holds : DiscExists :=
-~~~
+$$
+\mathsf{toLevel} \thinspace n \thinspace ( 0 : \mathsf{Fin} \thinspace g \to \mathbb{Z} ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem toLevel_zero :
+    toLevel n (0 : Fin g → ℤ) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Nulls"]
+    m1["Basic"]
+    m2["Analytic"]
+    m3["Relations"]
+    m4["Blocks"]
+    m5["HeatEquation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Family.Nulls](Nulls.lean) · [Family.Basic](Basic.lean) · [Theta.Analytic](../../TeichmullerForms/Siegel/Theta/Analytic.lean) · [Family.Relations](Relations.lean) · [Family.Blocks](Blocks.lean) · [CrystallineComparison.HeatEquation](../PrimeTwo/CrystallineComparison/HeatEquation.lean)
 
 ## Subdirectories
 
@@ -82,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Count | 8 | [Varieties/Conjugates](Varieties/Conjugates.lean) → [Prime/Parts](../Count/Prime/Parts.lean) |
 | Index | 7 | [Varieties/Tate](Varieties/Tate.lean) → [Specialise/Varieties](../Index/Specialise/Varieties.lean) |
 | Motives | 5 | [Family/Defs](Defs.lean) → [Motives/Defs](../Motives/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

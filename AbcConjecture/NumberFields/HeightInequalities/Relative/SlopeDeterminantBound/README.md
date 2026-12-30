@@ -16,17 +16,50 @@ One exit from this directory is [ColumnSum](ColumnSum.lean), imported by [Number
 
 [SlopeDeterminantBound/ColumnSum](ColumnSum.lean) → [RelativeDiscriminant/StageDeductions](../../../RelativeDiscriminant/StageDeductions.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ColumnSum.lean](ColumnSum.lean#L7) at line 7
+## Statement of `place_eq_one_iff`
 
-~~~lean
-theorem columnSum : ColumnSum := by
-~~~
+In this directory, [SlopeDeterminantBound.TameSum](TameSum.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ColumnTotal.lean](ColumnTotal.lean#L33) at line 33
+- $( P : \mathsf{FinitePlace} \thinspace F )$
 
-~~~lean
-theorem columnTotalOf : ColumnTotalOf := by
-~~~
+- $( x : F )$
+
+The conclusion is
+
+$$
+P \thinspace x = 1 \leftrightarrow P . \mathsf{maximalIdeal} . \mathsf{valuation} \thinspace F \thinspace x = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem place_eq_one_iff
+    (P : FinitePlace F)
+    (x : F) :
+    P x = 1 ↔ P.maximalIdeal.valuation F x = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["TameSum"]
+    m2["StageDeductions"]
+    m3["ColumnSum"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[SlopeDeterminantBound.Statements](Statements.lean) · [SlopeDeterminantBound.TameSum](TameSum.lean) · [RelativeDiscriminant.StageDeductions](../../../RelativeDiscriminant/StageDeductions.lean) · [SlopeDeterminantBound.ColumnSum](ColumnSum.lean) · [RelativeDiscriminant.Main](../../../RelativeDiscriminant/Main.lean)
 
 ## Files here
 
@@ -70,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RelativeDiscriminant | 17 | [SlopeDeterminantBound/ColumnSum](ColumnSum.lean) → [RelativeDiscriminant/StageDeductions](../../../RelativeDiscriminant/StageDeductions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

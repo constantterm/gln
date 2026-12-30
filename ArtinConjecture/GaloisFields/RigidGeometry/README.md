@@ -16,17 +16,50 @@ One exit from this directory is [PolydiscRing/Irreducibility](PolydiscRing/Irred
 
 [PolydiscRing/Irreducibility](PolydiscRing/Irreducibility.lean) → [Assembly/Part02](../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [PolydiscRing/Irreducibility.lean](PolydiscRing/Irreducibility.lean#L6) at line 6
+## Statement of `psi_X_inl`
 
-~~~lean
-theorem ArtinGalois.DeformationLinkStatements.ptIrr_holds : ArtinGalois.DeformationLinkStatements.PtIrr := by
-~~~
+In this subtree, [PolydiscRing.Substitution](PolydiscRing/Substitution.lean#L98) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PolydiscRing/Main.lean](PolydiscRing/Main.lean#L4) at line 4
+- $( \mathsf{ht} : 0 \lt t )$
 
-~~~lean
-theorem ArtinGalois.DeformationLinkStatements.ptRing_holds : ArtinGalois.DeformationLinkStatements.PtRing := by
-~~~
+- $( i : \mathsf{Fin} \thinspace d )$
+
+The conclusion is
+
+$$
+\mathsf{psi} \thinspace E \thinspace t \thinspace \mathsf{ht} \thinspace ( X \thinspace ( \mathsf{Sum} . \mathsf{inl} \thinspace i ) ) = X \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem psi_X_inl
+    (ht : 0 < t)
+    (i : Fin d) :
+    psi E t ht (X (Sum.inl i)) = X i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Ultralimits"]
+    m1["Substitution"]
+    m2["UniversalProperty"]
+    m3["IntermediateStatements"]
+    m4["SubstitutionRange"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Ultrapatching.Ultralimits](../../../Functoriality/SmallRank/Algebra/Ultrapatching/Ultralimits.lean) · [PolydiscRing.Substitution](PolydiscRing/Substitution.lean) · [LocalLiftingRings.UniversalProperty](../../../Functoriality/SmallRank/GaloisRepresentations/LocalLiftingRings/UniversalProperty.lean) · [Automorphy.IntermediateStatements](../Statements/Automorphy/IntermediateStatements.lean) · [PolydiscRing.SubstitutionRange](PolydiscRing/SubstitutionRange.lean)
 
 ## Subdirectories
 
@@ -53,5 +86,3 @@ theorem ArtinGalois.DeformationLinkStatements.ptRing_holds : ArtinGalois.Deforma
 | --- | ---: | --- |
 | SolubleLayers | 2 | [PolydiscRing/Irreducibility](PolydiscRing/Irreducibility.lean) → [Assembly/Part02](../../SolubleLayers/LinearMethod/Assembly/Part02.lean) |
 | GaloisRepresentations | 1 | [PolydiscRing/IntegersNormal](PolydiscRing/IntegersNormal.lean) → [JetLattices/LatticeBound](../GaloisRepresentations/JetLattices/LatticeBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

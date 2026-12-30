@@ -16,17 +16,55 @@ One exit from this directory is [Defs](Defs.lean), imported by [Picard/Nets/Inte
 
 [Exactness/Defs](Defs.lean) → [Nets/IntegralOperators](../../IntegralOperators.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L41) at line 41
+## Statement of `mem`
 
-~~~lean
-theorem isNet : IsNet (Line.canon ()) B.w B.net := ((exists_netSize σ).choose_spec B.w B.pos).choose_spec
-~~~
+In this directory, [Exactness.SubspaceComplexes](SubspaceComplexes.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L148) at line 148
+- $( h : \mathsf{IsExact} \thinspace d \thinspace X )$
 
-~~~lean
-theorem Suits.exact_leaf {A : R.At} (holds : A.Holds W w μ) (i j) :
-~~~
+- $\lbrace x \rbrace$
+
+- $( m : x \in X )$
+
+The conclusion is
+
+$$
+d \thinspace x \in X \land d \thinspace ( d \thinspace x ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem
+    (h : IsExact d X)
+    {x}
+    (m : x ∈ X) :
+    d x ∈ X ∧ d (d x) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Subspaces"]
+    m1["SubspaceComplexes"]
+    m2["Koszul"]
+    m3["Exactness.Product<br/>KoszulComplex"]
+    m4["LocalOperators"]
+    m5["Nets.Product<br/>KoszulComplex"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Dimension.Subspaces](../../../../Lamination/Dimension/Subspaces.lean) · [Exactness.SubspaceComplexes](SubspaceComplexes.lean) · [RegularModules.Koszul](../../../../Lamination/ExactSequences/RegularModules/Koszul.lean) · [Exactness.ProductKoszulComplex](ProductKoszulComplex.lean) · [Limit.LocalOperators](../../Limit/LocalOperators.lean) · [Nets.ProductKoszulComplex](../../../../../SteinbergForms/Minors/Nets/ProductKoszulComplex.lean)
 
 ## Files here
 
@@ -64,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SteinbergForms | 5 | [Exactness/FrameFamilies](FrameFamilies.lean) → [Modules/ForestSections](../../../../../SteinbergForms/Minors/Modules/ForestSections.lean) |
 | Limit | 4 | [Exactness/Defs](Defs.lean) → [Limit/LimitSheaves](../../Limit/LimitSheaves.lean) |
 | IntegralOperators.lean | 1 | [Exactness/Defs](Defs.lean) → [Nets/IntegralOperators](../../IntegralOperators.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

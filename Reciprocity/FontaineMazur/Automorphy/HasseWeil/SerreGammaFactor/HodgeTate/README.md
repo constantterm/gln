@@ -16,17 +16,55 @@ One exit from this directory is [Defs](Defs.lean), imported by [PadicHodgeTheory
 
 [HodgeTate/Defs](Defs.lean) → [PeriodRingComparison/NumberFieldStatement](../../../../../../Results/Clauses/PadicHodgeTheory/PeriodRingComparison/NumberFieldStatement.lean) → … 2 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L9) at line 9
+## Statement of `HasWeightsAt.unique`
 
-~~~lean
-def HasTateWeights (e : Ω →+* PadicAlgCl ℓ) (h : Multiset ℕ) : Prop :=
-~~~
+In this directory, [HodgeTate.Local](Local.lean#L102) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Local.lean](Local.lean#L116) at line 116
+- $\lbrace h \thinspace h^{\prime} \rbrace$
 
-~~~lean
-theorem exists_hasWeightsAt {F : Type} [Field F] [NumberField F] [Algebra F Ω] {ρ : Gal(AlgebraicClosure F/F) →* GL (Fin r) 𝕜} (deRham : IsDeRham ρ)
-~~~
+- $( a : \mathsf{HasWeightsAt} \thinspace \tau \thinspace e \thinspace h )$
+
+- $( b : \mathsf{HasWeightsAt} \thinspace \tau \thinspace e \thinspace h^{\prime} )$
+
+The conclusion is
+
+$$
+h = h^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem HasWeightsAt.unique
+    {h h'}
+    (a : HasWeightsAt τ e h)
+    (b : HasWeightsAt τ e h') :
+    h = h'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Local"]
+    m2["Periods"]
+    m3["TateMultiplicity"]
+    m4["Rational"]
+    m5["HodgeTateWeights"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[HodgeTate.Defs](Defs.lean) · [HodgeTate.Local](Local.lean) · [HodgeTate.Periods](Periods.lean) · [Pole.TateMultiplicity](../../../../Character/Pole/TateMultiplicity.lean) · [HodgeTate.Rational](Rational.lean) · [LocalGlobalCompatibility.HodgeTateWeights](../../../../../AllWeights/PadicHodgeTheory/LocalGlobalCompatibility/HodgeTateWeights.lean)
 
 ## Files here
 
@@ -64,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Results | 2 | [HodgeTate/Defs](Defs.lean) → [PeriodRingComparison/NumberFieldStatement](../../../../../../Results/Clauses/PadicHodgeTheory/PeriodRingComparison/NumberFieldStatement.lean) |
 | Comparison | 1 | [HodgeTate/Defs](Defs.lean) → [HasseWeil/Weights](../../../../Comparison/HasseWeil/Weights.lean) |
 | Weights | 1 | [HodgeTate/Local](Local.lean) → [Weights/SignedWeights](../../../Weights/SignedWeights.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [FrattiniSubgroup](FrattiniSubgroup.lean), impor
 
 [Vertices/FrattiniSubgroup](FrattiniSubgroup.lean) → [LevelQuotients/DeepNormalSubgroups](../../LevelQuotients/DeepNormalSubgroups.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FrattiniSubgroup.lean](FrattiniSubgroup.lean#L83) at line 83
+## Statement of `coboundaries_le_restrictionKernel_of_continuous`
 
-~~~lean
-theorem v4c_of (pa : IntersectionNumbers) : V4C := by
-~~~
+In this directory, [Vertices.OrthogonalFilling](OrthogonalFilling.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrattiniQuotient.lean](FrattiniQuotient.lean#L34) at line 34
+- $( k : \mathsf{Continuous} \thinspace \psi )$
 
-~~~lean
-theorem v4g_of (v3 : V3) : V4G := by
-~~~
+Here $\mathbf{N1}$ denotes `TwistedCoboundaries`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace \psi \le \mathsf{Kf} \thinspace F \thinspace U \thinspace \psi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coboundaries_le_restrictionKernel_of_continuous
+    (k : Continuous ψ) :
+    TwistedCoboundaries ψ ≤ Kf F U ψ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NonvanishingPairing"]
+    m1["OrthogonalFilling"]
+    m2["FormOfFamily"]
+    m3["PointDuality"]
+    m4["Main"]
+    m5["GenericRestriction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Vertices.NonvanishingPairing](NonvanishingPairing.lean) · [Vertices.OrthogonalFilling](OrthogonalFilling.lean) · [Centralizers.FormOfFamily](../../Centralizers/FormOfFamily.lean) · [MovingPart.PointDuality](../../../VirtuallySolubleAction/BoundedFunctions/MovingPart/PointDuality.lean) · [Vertices.Main](Main.lean) · [PairingFamilies.GenericRestriction](../GenericRestriction.lean)
 
 ## Files here
 
@@ -66,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CommutatorCocycles | 1 | [Vertices/NonvanishingPairing](NonvanishingPairing.lean) → [CommutatorCocycles/CommonKernel](../../CommutatorCocycles/CommonKernel.lean) |
 | FixedPoints.lean | 1 | [Vertices/Main](Main.lean) → [InfiniteGeometricImage/FixedPoints](../../FixedPoints.lean) |
 | GenericRestriction.lean | 1 | [Vertices/OrthogonalFilling](OrthogonalFilling.lean) → [PairingFamilies/GenericRestriction](../GenericRestriction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

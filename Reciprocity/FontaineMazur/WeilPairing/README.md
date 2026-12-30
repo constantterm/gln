@@ -16,17 +16,47 @@ One exit from this directory is [ExplicitFormula](ExplicitFormula.lean), importe
 
 [WeilPairing/ExplicitFormula](ExplicitFormula.lean) → [DegreeLowering/Limit](../Cover/DegreeLowering/Limit.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ExplicitFormula.lean](ExplicitFormula.lean#L268) at line 268
+## Statement of `exists_monotone`
 
-~~~lean
-theorem exists_Q_block_le : ∃ K > 0, ∀ a, ∀ h ∈ Ioc (0 : ℝ) 1,
-~~~
+In this directory, [WeilPairing.BoundedVariation](BoundedVariation.lean#L173) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Conductor/DedekindExplicitFormula.lean](Conductor/DedekindExplicitFormula.lean#L157) at line 157
+- $( \mathsf{hf} : \mathsf{VariationLE} \thinspace A \thinspace f )$
 
-~~~lean
-theorem le_fieldPairing {K M : ℝ} (hD : IsTest D) (h0 : 0 ≤ D) (hK : 1 ≤ K) (hM : D 0 ≤ M) (h : ∀ v, D 0 - D v ≤ M * (K * |v|)) :
-~~~
+The conclusion is
+
+$$
+\exists g \thinspace k : \mathbb{R} \to \mathbb{R} , \mathsf{Monotone} \thinspace g \land \mathsf{Monotone} \thinspace k \land f = g - k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_monotone
+    (hf : VariationLE A f) :
+    ∃ g k : ℝ → ℝ, Monotone g ∧ Monotone k ∧ f = g - k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeilPairing.Defs"]
+    m1["BoundedVariation"]
+    m2["RegularFunctions"]
+    m3["Automorphy.Defs"]
+    m4["PrimeTerms"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[WeilPairing.Defs](Defs.lean) · [WeilPairing.BoundedVariation](BoundedVariation.lean) · [WeilPairing.RegularFunctions](RegularFunctions.lean) · [Automorphy.Defs](../Automorphy/Defs.lean) · [WeilPairing.PrimeTerms](PrimeTerms.lean)
 
 ## Subdirectories
 
@@ -80,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Zeros | 12 | [Conductor/DedekindExplicitFormula](Conductor/DedekindExplicitFormula.lean) → [Zeros/GaloisPairingConductor](../Zeros/GaloisPairingConductor.lean) |
 | Fibres | 7 | [NullDivisors/Cutoff](NullDivisors/Cutoff.lean) → [Curve/Divisors](../Fibres/Curve/Divisors.lean) |
 | Gaussian | 6 | [WeilPairing/Fold](Fold.lean) → [Gaussian/Period](../Gaussian/Period.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

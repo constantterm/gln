@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [BasePoint/Main](Main.lean) → [Assembly/Part03](../../../SolubleLayers/LinearMethod/Assembly/Part03.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `gal_iff`
 
-~~~lean
-theorem ArtinGalois.BNodes.seed_holds : ArtinGalois.BNodes.Seed := by
-~~~
+In this directory, [BasePoint.PlacesAboveP](PlacesAboveP.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeightStep.lean](WeightStep.lean#L266) at line 266
+- $\lbrace k : \mathsf{Fld} \rbrace$
 
-~~~lean
-theorem ArtinGalois.BNodes.seedStep_holds : ArtinGalois.BNodes.SeedStep :=
-~~~
+- $\lbrace g : \mathsf{AbsGaloisRat} \rbrace$
+
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace k \leftrightarrow \forall x \in k , g \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gal_iff
+    {k : Fld}
+    {g : AbsGaloisRat} :
+    g ∈ Gal k ↔ ∀ x ∈ k, g x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SplitPrimes"]
+    m1["PlacesAboveP"]
+    m2["DataSlopesBreaks"]
+    m3["WeightStep"]
+    m4["Lemmas"]
+    m5["DataExistence"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Towers.SplitPrimes](../../../../Functoriality/SmallRank/NumberFields/Towers/SplitPrimes.lean) · [BasePoint.PlacesAboveP](PlacesAboveP.lean) · [Families.DataSlopesBreaks](../../Statements/Families/DataSlopesBreaks.lean) · [BasePoint.WeightStep](WeightStep.lean) · [SupercuspidalCrystalline.Lemmas](../../../AllFieldsProofs/AdelicLevels/SupercuspidalCrystalline/Lemmas.lean) · [LargeScalars.DataExistence](../../Assembly/LargeScalars/DataExistence.lean)
 
 ## Files here
 
@@ -68,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 6 | [BasePoint/PlacesAboveP](PlacesAboveP.lean) → [ConjugateForm/ConjugateIdeals](../../Families/ConjugateForm/ConjugateIdeals.lean) |
 | InducedRepresentation | 4 | [BasePoint/Reduction](Reduction.lean) → [InducedRepresentation/Reduction](../InducedRepresentation/Reduction.lean) |
 | NumberFields | 3 | [BasePoint/ConjugateSelfDual](ConjugateSelfDual.lean) → [AuxiliaryData/ResidueExtensionExistence](../../NumberFields/AuxiliaryData/ResidueExtensionExistence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

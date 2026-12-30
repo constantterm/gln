@@ -16,17 +16,45 @@ One exit from this directory is [Layer](Layer.lean), imported by [Valuations/Res
 
 [FrobeniusFixedPlaces/Layer](Layer.lean) → [ResidueFieldLifts/FrobeniusFixedElements](../../Valuations/ResidueFieldLifts/FrobeniusFixedElements.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Layer.lean](Layer.lean#L44) at line 44
+## Statement of `exists_over`
 
-~~~lean
-theorem ptStab_of_stable {ph : twT k L A l S ≃+* twT k L A l S}
-~~~
+In this directory, [FrobeniusFixedPlaces.FinitePlacesOverS](FinitePlacesOverS.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L59) at line 59
+- $( x : \mathsf{HPlace} \thinspace k \thinspace L )$
 
-~~~lean
-theorem layerTraceOrbitCount_holds : TraceFormulaFiniteLevelParts.LayerTraceOrbitCount :=
-~~~
+The conclusion is
+
+$$
+\exists W : \mathsf{towerPlace} \thinspace k \thinspace L \thinspace A \thinspace l \thinspace S , W . 1 . \mathsf{comap} \thinspace ( \mathsf{algebraMap} \thinspace L \thinspace ( \mathsf{twT} \thinspace k \thinspace L \thinspace A \thinspace l \thinspace S ) ) = x . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_over
+    (x : HPlace k L) :
+    ∃ W : towerPlace k L A l S, W.1.comap (algebraMap L (twT k L A l S)) = x.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StablePlacesOverS"]
+    m1["FinitePlacesOverS"]
+    m2["CountOffS"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[FrobeniusFixedPlaces.StablePlacesOverS](StablePlacesOverS.lean) · [FrobeniusFixedPlaces.FinitePlacesOverS](FinitePlacesOverS.lean) · [FrobeniusFixedPlaces.CountOffS](CountOffS.lean) · [FrobeniusFixedPlaces.Main](Main.lean)
 
 ## Files here
 
@@ -68,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FieldTheory | 1 | [FrobeniusFixedPlaces/Layer](Layer.lean) → [FiniteFields/ClosureAutomorphism](../../FieldTheory/FiniteFields/ClosureAutomorphism.lean) |
 | TraceFormula | 1 | [FrobeniusFixedPlaces/Main](Main.lean) → [CurveTraceFormula/Main](../../TraceFormula/CurveTraceFormula/Main.lean) |
 | Valuations | 1 | [FrobeniusFixedPlaces/Layer](Layer.lean) → [ResidueFieldLifts/FrobeniusFixedElements](../../Valuations/ResidueFieldLifts/FrobeniusFixedElements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

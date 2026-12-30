@@ -16,17 +16,49 @@ One exit from this directory is [Defs](Defs.lean), imported by [Curves/ConstantE
 
 [GeometricInertia/Defs](Defs.lean) → [ConstantExtension/Defs](../../Curves/ConstantExtension/Defs.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L19) at line 19
+## Statement of `glGeoA5_layer`
 
-~~~lean
-theorem glCst_le (ka K : Type) [Finite ka] [Field K] :
-~~~
+In this directory, [GeometricInertia.TrivialResidueAction](TrivialResidueAction.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteLayerSeparation.lean](FiniteLayerSeparation.lean#L19) at line 19
+- $( a : M \thinspace \mathsf{ka} \thinspace K \thinspace l )$
 
-~~~lean
-theorem glGeoA6_pow_eq_one {Γ : Type*} [LinearOrderedCommGroupWithZero Γ] {x : Γ} {n : ℕ}
-~~~
+Here $\mathbf{N1}$ denotes `FixedFieldInfDelta`.
+
+The conclusion is
+
+$$
+\exists H : \mathsf{Subgroup} \thinspace ( \mathsf{Gal} \thinspace \mathsf{ka} \thinspace K \thinspace l ) , \mathsf{IsOpenSub} \thinspace H \land a \in \mathbf{N1} \thinspace H
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem glGeoA5_layer
+    (a : M ka K l) :
+    ∃ H : Subgroup (Gal ka K l), IsOpenSub H ∧ a ∈ FixedFieldInfDelta H
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConjugateInertia"]
+    m1["TrivialResidueAction"]
+    m2["ConstantResidues"]
+    m3["RootsOfUnityConstant"]
+    m4["FiniteLayerSeparation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[GeometricInertia.ConjugateInertia](ConjugateInertia.lean) · [GeometricInertia.TrivialResidueAction](TrivialResidueAction.lean) · [KummerPlaces.ConstantResidues](../../Curves/KummerPlaces/ConstantResidues.lean) · [KummerRamification.RootsOfUnityConstant](../../Valuations/KummerRamification/RootsOfUnityConstant.lean) · [GeometricInertia.FiniteLayerSeparation](FiniteLayerSeparation.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 2 | [GeometricInertia/Defs](Defs.lean) → [ConstantExtension/Defs](../../Curves/ConstantExtension/Defs.lean) |
 | GeometricPlaceMatching | 1 | [GeometricInertia/PlacesFromInertia](PlacesFromInertia.lean) → [GeometricPlaceMatching/Statements](../GeometricPlaceMatching/Statements.lean) |
 | UniformiserRoot | 1 | [GeometricInertia/FiniteLayerSeparation](FiniteLayerSeparation.lean) → [UniformiserRoot/PositiveGenus](../UniformiserRoot/PositiveGenus.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

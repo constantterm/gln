@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [ConstantClasses/
 
 [InvariantFrame/Main](Main.lean) → [Nonpersistence/NoPersistentClass](../Nonpersistence/NoPersistentClass.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `mem_tateAlgebra_iff_converges`
 
-~~~lean
-theorem invariantFrame_of_cocycleTrivialModPow (p : ℕ) [Fact p.Prime] :
-~~~
+In this directory, [InvariantFrame.TateAlgebraMatrices](TateAlgebraMatrices.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NormalisedFrame.lean](NormalisedFrame.lean#L28) at line 28
+- $( h \rho : 0 \lt \rho )$
 
-~~~lean
-theorem exists_frame_bounded_cocycle_constantCoeff_eq_one (hO : Orth_Cut) (hL : TateAlgebraModuleAlmostOrthonormalBasisLattice) (hJ : CocycleTrivialModPow p) : ∃ M : ℝ, 1 ≤ M ∧
-~~~
+- $( f : \mathsf{PowerSeries} \thinspace K )$
+
+The conclusion is
+
+$$
+f \in \mathsf{TT} \thinspace K \thinspace \rho \leftrightarrow \mathsf{Conv} \thinspace \rho \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_tateAlgebra_iff_converges
+    (hρ : 0 < ρ)
+    (f : PowerSeries K) :
+    f ∈ TT K ρ ↔ Conv ρ f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Preliminaries"]
+    m1["TateAlgebraMatrices"]
+    m2["HorizontalCycles"]
+    m3["FrameChange"]
+    m4["PlaneLeibnizRule"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[ConstantClasses.Preliminaries](../Preliminaries.lean) · [InvariantFrame.TateAlgebraMatrices](TateAlgebraMatrices.lean) · [InvariantFrame.HorizontalCycles](HorizontalCycles.lean) · [InvariantFrame.FrameChange](FrameChange.lean) · [PlaneDuality.PlaneLeibnizRule](../PlaneDuality/PlaneLeibnizRule.lean)
 
 ## Files here
 
@@ -68,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 8 | [InvariantFrame/Main](Main.lean) → [InvariantFrame/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ConstantClasses/InvariantFrame/Main.lean) |
 | ClosedSurfaceGroups | 8 | [InvariantFrame/Main](Main.lean) → [InvariantFrame/Main](../../ClosedSurfaceGroups/OneCuspVector/InvariantFrame/Main.lean) |
 | Nonpersistence | 1 | [InvariantFrame/Main](Main.lean) → [Nonpersistence/NoPersistentClass](../Nonpersistence/NoPersistentClass.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

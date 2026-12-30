@@ -16,17 +16,49 @@ One exit from this directory is [Topology](Topology.lean), imported by [Assembly
 
 [DivisionAlgebraUnits/Topology](Topology.lean) → [TensorProduct/FromCohomology](../../Assembly/TensorProduct/FromCohomology.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Topology.lean](Topology.lean#L618) at line 618
+## Statement of `divisionNorm_mul`
 
-~~~lean
-theorem div : DivisionAlgebraUnitsProperties := by
-~~~
+In this directory, [DivisionAlgebraUnits.Norm](Norm.lean#L197) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Norm.lean](Norm.lean#L1303) at line 1303
+- $( x \thinspace y : D )$
 
-~~~lean
-theorem measureReal_Um_one_eq_card_mul {κ : Type} [Fintype κ] {t : κ → D} {m : ℕ} (hU : IsCompact (PrincipalUnitSet v m : Set D))
-~~~
+The conclusion is
+
+$$
+\mathsf{nm} \thinspace v \thinspace ( x \cdot y ) = \mathsf{nm} \thinspace v \thinspace x \cdot \mathsf{nm} \thinspace v \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem divisionNorm_mul
+    (x y : D) :
+    nm v (x * y) = nm v x * nm v y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Topology"]
+    m1["Norm"]
+    m2["Statement"]
+    m3["UnitFiltration"]
+    m4["Main"]
+    m5["OperatorIdentity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[DivisionAlgebraUnits.Topology](Topology.lean) · [DivisionAlgebraUnits.Norm](Norm.lean) · [WeilDeligne.Statement](../../GaloisRepresentations/WeilDeligne/Statement.lean) · [TameDivisionAlgebra.UnitFiltration](../TameDivisionAlgebra/UnitFiltration.lean) · [FiniteMultiplicity.Main](../../AutomorphicForms/FiniteMultiplicity/Main.lean) · [DivisionAlgebraPoisson.OperatorIdentity](../../HarmonicAnalysis/DivisionAlgebraPoisson/OperatorIdentity.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 4 | [DivisionAlgebraUnits/Topology](Topology.lean) → [TensorProduct/FromCohomology](../../Assembly/TensorProduct/FromCohomology.lean) |
 | HarmonicAnalysis | 4 | [DivisionAlgebraUnits/Norm](Norm.lean) → [DivisionAlgebraPoisson/OperatorIdentity](../../HarmonicAnalysis/DivisionAlgebraPoisson/OperatorIdentity.lean) |
 | Adeles | 1 | [DivisionAlgebraUnits/Topology](Topology.lean) → [DivisionAlgebra/LocalAlgebras](../../Adeles/DivisionAlgebra/LocalAlgebras.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Dedekind](Dedekind.lean), imported by [ForMathl
 
 [Discrete/Dedekind](Dedekind.lean) → [NumberField/Order](../../NumberField/Order.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Dedekind.lean](Dedekind.lean#L140) at line 140
+## Statement of `div_mem_iff_ordGE`
 
-~~~lean
-theorem exists_valuation_sub_le_of_finite_range {a : HeightOneSpectrum R → K}
-~~~
+In this directory, [Discrete.Order](Order.lean#L106) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L80) at line 80
+- $( \mathsf{hg} : g \ne 0 )$
 
-~~~lean
-theorem eq_of_ord_eq_one (hϖ : w.ord ϖ = 1) : v = w := by
-~~~
+The conclusion is
+
+$$
+f / g \in O \leftrightarrow \mathsf{OrdGE} \thinspace O \thinspace ( \mathsf{ord} \thinspace O \thinspace g ) \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem div_mem_iff_ordGE
+    (hg : g ≠ 0) :
+    f / g ∈ O ↔ OrdGE O (ord O g) f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Discrete.Basic"]
+    m1["Order"]
+    m2["Valuation.Basic"]
+    m3["Generators"]
+    m4["Growth"]
+    m5["Field"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Discrete.Basic](Basic.lean) · [Discrete.Order](Order.lean) · [Valuation.Basic](../Basic.lean) · [CommutativeAlgebra.Generators](../../CommutativeAlgebra/Generators.lean) · [Birational.Growth](../../Birational/Growth.lean) · [Inertia.Field](../Inertia/Field.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Birational | 1 | [Discrete/Order](Order.lean) → [Birational/Growth](../../Birational/Growth.lean) |
 | Curve | 1 | [Discrete/Basic](Basic.lean) → [Curve/Defs](../../Curve/Defs.lean) |
 | Inertia | 1 | [Discrete/Order](Order.lean) → [Inertia/Field](../Inertia/Field.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

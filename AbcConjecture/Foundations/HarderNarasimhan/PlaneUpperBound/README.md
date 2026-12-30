@@ -16,17 +16,44 @@ One exit from this directory is [OrderFiltration](OrderFiltration.lean), importe
 
 [PlaneUpperBound/OrderFiltration](OrderFiltration.lean) → [HarderNarasimhan/PlaneUpperBound](../PlaneUpperBound.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OrderFiltration.lean](OrderFiltration.lean#L129) at line 129
+## Statement of `exists_off`
 
-~~~lean
-theorem length_E_le_sum_Theta_steps (n : ℕ) : lg (P.E n) ≤ lg (chain P n (n + 1)) +
-~~~
+In this directory, [PlaneUpperBound.BinaryFormCount](BinaryFormCount.lean#L101) gives the following theorem. Section variables and instances remain in scope.
 
-From [Pencil.lean](Pencil.lean#L137) at line 137
+The conclusion is
 
-~~~lean
-theorem proj_mem_H {j : OnePoint (ZMod p)} {y : Mon n → M.W} {m : Mon n}
-~~~
+$$
+\exists s : K , \forall v , ( \mathsf{rowLinearForm} \thinspace ( D . g \thinspace v ) \thinspace 0 ) . \mathsf{eval} \thinspace s \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_off :
+    ∃ s : K, ∀ v, (rowLinearForm (D.g v) 0).eval s ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OperatorMatrices"]
+    m1["BinaryFormCount"]
+    m2["Lengths"]
+    m3["PlaneCountDefs"]
+    m4["Cells"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[HarderNarasimhan.OperatorMatrices](../../Preliminaries/HarderNarasimhan/OperatorMatrices.lean) · [PlaneUpperBound.BinaryFormCount](BinaryFormCount.lean) · [SubbundleJets.Lengths](../SubbundleJets/Lengths.lean) · [HarderNarasimhan.PlaneCountDefs](../PlaneCountDefs.lean) · [PlaneUpperBound.Cells](Cells.lean)
 
 ## Files here
 
@@ -56,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PlaneUpperBound.lean | 1 | [PlaneUpperBound/OrderFiltration](OrderFiltration.lean) → [HarderNarasimhan/PlaneUpperBound](../PlaneUpperBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

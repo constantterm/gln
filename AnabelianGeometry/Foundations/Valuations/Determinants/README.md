@@ -16,11 +16,54 @@ One exit from this directory is [Statements](Statements.lean), imported by [Auto
 
 [Determinants/Statements](Statements.lean) → [ModularFunctions/PoissonSummation](../../AutomorphicForms/ModularFunctions/PoissonSummation.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L7) at line 7
+## Statement of `exists_natCast_valuation_lt_one`
 
-~~~lean
-def spanOrders {I F : Type*} [LinearOrder I] [Field F] {M : ℕ} (h : Fin M → I → F) : Set I :=
-~~~
+In a related module on the import path, [PlacesAndPrimes.MaximalIdeal](../../NumberFields/PlacesAndPrimes/MaximalIdeal.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( u : \mathbf{N1} \thinspace ( \mathsf{HE} . \mathsf{Cl} \thinspace \mathbb{Q} ) )$
+
+- $( \mathsf{hu} : u \ne \top )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+\exists n : \mathbb{N} , n \ne 0 \land u . \mathsf{valuation} \thinspace ( ( n : \mathsf{HE} . \mathsf{Cl} \thinspace \mathbb{Q} ) ) \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_natCast_valuation_lt_one
+    (u : ValuationSubring (HE.Cl ℚ))
+    (hu : u ≠ ⊤) :
+    ∃ n : ℕ, n ≠ 0 ∧ u.valuation ((n : HE.Cl ℚ)) < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegralCoefficients"]
+    m1["MaximalIdeal"]
+    m2["Statements"]
+    m3["PoissonSummation"]
+    m4["PlaceOverPrime"]
+    m5["Localization"]
+    m0 --> m1
+    m2 --> m0
+    m2 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[WeightTwo.IntegralCoefficients](../../AutomorphicForms/WeightTwo/IntegralCoefficients.lean) · [PlacesAndPrimes.MaximalIdeal](../../NumberFields/PlacesAndPrimes/MaximalIdeal.lean) · [Determinants.Statements](Statements.lean) · [ModularFunctions.PoissonSummation](../../AutomorphicForms/ModularFunctions/PoissonSummation.lean) · [UnramifiedCharacters.PlaceOverPrime](../../NumberFields/UnramifiedCharacters/PlaceOverPrime.lean) · [PlacesAndPrimes.Localization](../../NumberFields/PlacesAndPrimes/Localization.lean)
 
 ## Files here
 
@@ -37,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AutomorphicForms | 2 | [Determinants/Statements](Statements.lean) → [ModularFunctions/PoissonSummation](../../AutomorphicForms/ModularFunctions/PoissonSummation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

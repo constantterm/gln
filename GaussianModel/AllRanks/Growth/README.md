@@ -16,17 +16,47 @@ One exit from this directory is [DensePoints](DensePoints.lean), imported by [Al
 
 [Growth/DensePoints](DensePoints.lean) → [Variety/Shtukas](../Variety/Shtukas.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [DensePoints.lean](DensePoints.lean#L61) at line 61
+## Statement of `exists_aeval_gen`
 
-~~~lean
-theorem Sht.exists_points : ∃ (I : Type) (𝒰 : Ultrafilter I) (σ : SitedFieldEmbedding (Sht W n) (FieldUltrapower 𝒰 (Const L))),
-~~~
+In this directory, [Growth.GeneratorAction](GeneratorAction.lean#L102) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Tame.lean](Tame.lean#L97) at line 97
+- $( c : \mathsf{Fld} \thinspace n )$
 
-~~~lean
-protected theorem grows : IsTame X → (scaling _ n).Grows (growthExp n) X | ⟨_, ne, a, e⟩ => e ▸ grows a.1 (finiteOnLegs a) ne
-~~~
+The conclusion is
+
+$$
+\exists f : \mathbb{Q} [ X ] , \mathsf{aeval} \thinspace ( \mathsf{gen} \thinspace n : \mathsf{Fld} \thinspace n ) \thinspace f = c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_aeval_gen
+    (c : Fld n) :
+    ∃ f : ℚ[X], aeval (gen n : Fld n) f = c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SimpleRootSublattices"]
+    m1["GeneratorAction"]
+    m2["LatticeLinearDirections"]
+    m3["Level"]
+    m4["LatticeShape"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Growth.SimpleRootSublattices](SimpleRootSublattices.lean) · [Growth.GeneratorAction](GeneratorAction.lean) · [ShtukaField.LatticeLinearDirections](../ShtukaField/LatticeLinearDirections.lean) · [Refinements.Level](../ShtukaField/Refinements/Level.lean) · [Growth.LatticeShape](LatticeShape.lean)
 
 ## Files here
 
@@ -87,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CountingFunctions | 2 | [Growth/Entropy](Entropy.lean) → [CountingFunctions/PolynomialGrowth](../CountingFunctions/PolynomialGrowth.lean) |
 | MirrorAutomorphism | 1 | [Growth/ShortDirectionModel](ShortDirectionModel.lean) → [MirrorAutomorphism/ShortDirections](../MirrorAutomorphism/ShortDirections.lean) |
 | Variety | 1 | [Growth/DensePoints](DensePoints.lean) → [Variety/Shtukas](../Variety/Shtukas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

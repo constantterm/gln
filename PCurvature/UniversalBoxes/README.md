@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [PCurvature/Monod
 
 [UniversalBoxes/Main](Main.lean) → [Monodromy/UniversalBoxes](../Monodromy/UniversalBoxes.lean) → … 3 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [Main.lean](Main.lean#L44) at line 44
+## Statement of `exists_centre`
 
-~~~lean
-theorem gain (ν D : ℕ) (ι σ τ : Type) [Fintype ι] [DecidableEq ι] [Fintype σ] [DecidableEq σ] [Nonempty σ] [Fintype τ]
-~~~
+In this directory, [UniversalBoxes.RegularRepresentation](RegularRepresentation.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FixedSystem.lean](FixedSystem.lean#L113) at line 113
+- $( \nu : \mathbb{N} )$
 
-~~~lean
-theorem germs_subset_span {S : Sys ℂ ι} {M : Cochain O.P (Matrix ι ι ℂ)} (hS : S.Tame) (h : S.HasMonodromy M) :
-~~~
+- $\lbrace c : \mathbb{C} \rbrace$
+
+- $( h : c \notin P )$
+
+The conclusion is
+
+$$
+\exists a : \mathsf{Disc} \thinspace P \thinspace \nu , a . c = c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_centre
+    (ν : ℕ)
+    {c : ℂ}
+    (h : c ∉ P) :
+    ∃ a : Disc P ν, a.c = c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Charts"]
+    m1["RegularRepresentation"]
+    m2["Statement"]
+    m3["LowerBound"]
+    m4["UpperBound"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[DifferentialEquations.Charts](../DifferentialEquations/Charts.lean) · [UniversalBoxes.RegularRepresentation](RegularRepresentation.lean) · [Hull.Statement](../Hull/Statement.lean) · [UniversalBoxes.LowerBound](LowerBound.lean) · [UniversalBoxes.UpperBound](UpperBound.lean)
 
 ## Files here
 
@@ -64,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Monodromy | 1 | [UniversalBoxes/Main](Main.lean) → [Monodromy/UniversalBoxes](../Monodromy/UniversalBoxes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Defs](Defs.lean), imported by [Shtukas/Chart/Re
 
 [Fibre/Defs](Defs.lean) → [Chart/ReadingFlags](../Chart/ReadingFlags.lean) → … 5 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L34) at line 34
+## Statement of `isUnit_iff`
 
-~~~lean
-structure Fibre (I : Index) (S : I → System) where
-~~~
+In a related module on the import path, [Basic.Adic](../Basic/Adic.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Index.lean](Index.lean#L77) at line 77
+- $\lbrace x : R \rbrace$
 
-~~~lean
-theorem mem_mults {n : ℕ} {x : M} : x ∈ mults R M n ↔ ∃ y, (Adic.L R : R) ^ n • y = x := Iff.rfl
-~~~
+The conclusion is
+
+$$
+\mathsf{IsUnit} \thinspace x \leftrightarrow \mathsf{IsUnit} \thinspace ( \mathsf{toZMod} \thinspace 1 \thinspace x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isUnit_iff
+    {x : R} :
+    IsUnit x ↔ IsUnit (toZMod 1 x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Index"]
+    m1["Adic"]
+    m2["Defs"]
+    m3["Size"]
+    m4["Nakayama"]
+    m5["GaloisLevels"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Fibre.Index](Index.lean) · [Basic.Adic](../Basic/Adic.lean) · [Fibre.Defs](Defs.lean) · [Basic.Size](../Basic/Size.lean) · [Chart.Nakayama](../Chart/Nakayama.lean) · [Shtuka.GaloisLevels](../Shtuka/GaloisLevels.lean)
 
 ## Files here
 
@@ -56,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Average | 1 | [Fibre/Defs](Defs.lean) → [Average/MarkingDefs](../Average/MarkingDefs.lean) |
 | Chart | 1 | [Fibre/Defs](Defs.lean) → [Chart/ReadingFlags](../Chart/ReadingFlags.lean) |
 | Count | 1 | [Fibre/Defs](Defs.lean) → [Count/Defs](../Count/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

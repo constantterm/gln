@@ -16,17 +16,50 @@ One exit from this directory is [LogarithmicCover](LogarithmicCover.lean), impor
 
 [Cusps/LogarithmicCover](LogarithmicCover.lean) → [TameSystems/CuspGrowth](../TameSystems/CuspGrowth.lean) → … 4 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [LogarithmicCover.lean](LogarithmicCover.lean#L227) at line 227
+## Statement of `mem_core_or`
 
-~~~lean
-theorem mono_pow (h : IsRep e M) (c : Option P) : mono M c ^ e = 1 := (mono_pow_eq_one h.toIsCocycle).2 (h.turn c)
-~~~
+In this directory, [Cusps.Defs](Defs.lean#L122) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SmoothSection.lean](SmoothSection.lean#L89) at line 89
+- $( h : z \notin P )$
 
-~~~lean
-theorem exists_smooth (P : Finset ℂ) (he : 0 < e) : ∃ K : Set ℂ, IsCompact K ∧ Disjoint K P ∧ ∃ C : ℕ,
-~~~
+- $( r )$
+
+The conclusion is
+
+$$
+z \in \mathsf{core} \thinspace P \thinspace r \lor \exists c : \mathsf{Option} \thinspace P , z \in \mathsf{disc} \thinspace c \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_core_or
+    (h : z ∉ P)
+    (r) :
+    z ∈ core P r ∨ ∃ c : Option P, z ∈ disc c r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Charts"]
+    m1["Defs"]
+    m2["LogarithmicCover"]
+    m3["CuspGrowth"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[DifferentialEquations.Charts](../DifferentialEquations/Charts.lean) · [Cusps.Defs](Defs.lean) · [Cusps.LogarithmicCover](LogarithmicCover.lean) · [TameSystems.CuspGrowth](../TameSystems/CuspGrowth.lean) · [DifferentialEquations.Main](../DifferentialEquations/Main.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | VectorBundles | 2 | [Cusps/SmoothSection](SmoothSection.lean) → [LiftingSections/SmoothSplitting](../VectorBundles/LiftingSections/SmoothSplitting.lean) |
 | RiemannHilbert | 1 | [Cusps/LogarithmicCover](LogarithmicCover.lean) → [RiemannHilbert/FuchsCriterion](../RiemannHilbert/FuchsCriterion.lean) |
 | TameSystems | 1 | [Cusps/LogarithmicCover](LogarithmicCover.lean) → [TameSystems/CuspGrowth](../TameSystems/CuspGrowth.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

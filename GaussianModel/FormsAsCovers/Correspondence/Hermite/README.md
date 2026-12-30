@@ -16,17 +16,45 @@ One exit from this directory is [FiniteCover](FiniteCover.lean), imported by [Ma
 
 [Hermite/FiniteCover](FiniteCover.lean) → [Fibres/CoverTower](../../MainTheorem/Fibres/CoverTower.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteCover.lean](FiniteCover.lean#L203) at line 203
+## Statement of `mem_kernel`
 
-~~~lean
-theorem exists_open (d : ℕ) :
-~~~
+In this directory, [Hermite.Kernel](Kernel.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L15) at line 15
+- $\lbrace g : Z \rbrace$
 
-~~~lean
-structure Carries (R : Recurrence F) (Fr : DegOne F → flow Λ) (S : Finset (Place F)) (ρ : flow Λ →ₜ* Matrix.unitaryGroup (Fin d) ℂ) : Prop where
-~~~
+The conclusion is
+
+$$
+g \in \mathsf{kernel} \thinspace f \leftrightarrow \forall a \thinspace b , f \thinspace ( a \cdot g \cdot b ) = f \thinspace ( a \cdot b )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_kernel
+    {g : Z} :
+    g ∈ kernel f ↔ ∀ a b, f (a * g * b) = f (a * b)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HaarVolume"]
+    m1["Kernel"]
+    m2["NoSmallElements"]
+    m3["Defs"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Flow.HaarVolume](../../../Foundations/Flow/HaarVolume.lean) · [Hermite.Kernel](Kernel.lean) · [Hermite.NoSmallElements](NoSmallElements.lean) · [Hermite.Defs](Defs.lean)
 
 ## Files here
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Period | 3 | [Hermite/Defs](Defs.lean) → [Places/Main](../../Period/Places/Main.lean) |
 | MainTheorem | 1 | [Hermite/FiniteCover](FiniteCover.lean) → [Fibres/CoverTower](../../MainTheorem/Fibres/CoverTower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

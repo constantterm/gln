@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [TorsionPointJets/Main](Main.lean) → [AllJets/AuxiliaryTheorems](../AuxiliaryTheorems.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L17) at line 17
+## Statement of `eq_zero_of_isJetFunctionalOnGroup`
 
-~~~lean
-theorem torsionPointJets_of_directionFixedByOpenGroup (hS : SemisimplePartExists) (hTO : SenOperatorWeightFactsAtEveryPrime p) (hG : DirectionFixedByOpenGroupAtEveryPrime p) : JetNilpotentPartFromFuncti…
-~~~
+In this directory, [TorsionPointJets.JetFunctionals](JetFunctionals.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DirectionCoordinates.lean](DirectionCoordinates.lean#L45) at line 45
+- $\lbrace f : c . F \to \mathbb{C} \mathbf{N1} [ p ] \rbrace$
 
-~~~lean
-theorem direction_condition_abelianCoordinate (hG : DirectionFixedByOpenGroupAtEveryPrime p) {T : Module.End ℂ_[p] (c.F → ℂ_[p])} (hT : IsOneCuspSenDerivativeAtEveryPrime p c T)
-~~~
+- $( \mathsf{hR} : \mathbf{N2} \thinspace M \thinspace n \thinspace \zeta \thinspace k \thinspace \varphi \thinspace f )$
+
+- $( \mathsf{h0} : \forall z \in M . V , f \thinspace z = 0 )$
+
+Here $\mathbf{N1}$ denotes `_`, $\mathbf{N2}$ denotes `IsJetFunctionalOnGroup`.
+
+The conclusion is
+
+$$
+\varphi = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_zero_of_isJetFunctionalOnGroup
+    {f : c.F → ℂ_[p]}
+    (hR : IsJetFunctionalOnGroup M n ζ k φ f)
+    (h0 : ∀ z ∈ M.V, f z = 0) :
+    φ = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TranslatedVectors"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>AllJets.TorsionPointJets.JetFunctionals"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>AllJets.TorsionPointJets.JetFunctionals"]
+    m3["IntegralWeights.<br/>JetFunctionals"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TorsionPointJets.TranslatedVectors](TranslatedVectors.lean) · [TorsionPointJets.JetFunctionals](JetFunctionals.lean) · [TorsionPointJets.JetFunctionals](../../../../AbsoluteGrothendieckConjecture/AllJets/TorsionPointJets/JetFunctionals.lean) · [IntegralWeights.JetFunctionals](../IntegralWeights/JetFunctionals.lean) · [TorsionPointJets.Main](Main.lean)
 
 ## Files here
 
@@ -59,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AuxiliaryTheorems.lean | 1 | [TorsionPointJets/Main](Main.lean) → [AllJets/AuxiliaryTheorems](../AuxiliaryTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

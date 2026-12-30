@@ -16,17 +16,61 @@ One exit from this directory is [AlgebraicIsConstant](AlgebraicIsConstant.lean),
 
 [PowerSeries/AlgebraicIsConstant](AlgebraicIsConstant.lean) → [FixedPrimes/FamilyTheorems](../../../SolubleLayers/LinearMethod/FixedPrimes/FamilyTheorems.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AlgebraicIsConstant.lean](AlgebraicIsConstant.lean#L119) at line 119
+## Statement of `eq_C_of_integral`
 
-~~~lean
-theorem r15_3alg_holds : GroupElementNotIntegral := by
-~~~
+In this directory, [PowerSeries.AlgebraicIsConstant](AlgebraicIsConstant.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AdicApproximation.lean](AdicApproximation.lean#L105) at line 105
+- $\lbrace O \thinspace \sigma : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem approx_comp {B B' : Type} [CommRing B] [CommRing B'] (I : Ideal B) (I' : Ideal B')
-~~~
+- $[ \mathsf{CommRing} \thinspace O ]$
+
+- $[ \mathsf{IsDomain} \thinspace O ]$
+
+- $\lbrace f : \mathsf{MvPowerSeries} \thinspace \sigma \thinspace O \rbrace$
+
+- $( \mathsf{hf} : \mathsf{IsIntegral} \thinspace O \thinspace f )$
+
+The conclusion is
+
+$$
+f = \mathsf{MvPowerSeries} . C \thinspace ( \mathsf{MvPowerSeries} . \mathsf{constantCoeff} \thinspace f )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_C_of_integral
+    {O σ : Type}
+    [CommRing O]
+    [IsDomain O]
+    {f : MvPowerSeries σ O}
+    (hf : IsIntegral O f) :
+    f = MvPowerSeries.C (MvPowerSeries.constantCoeff f)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["AlgebraicIsConstant"]
+    m2["CompletionDefs"]
+    m3["FamilyTheorems"]
+    m4["Assembly"]
+    m5["UniversalCharacter<br/>Coordinates"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [PowerSeries.AlgebraicIsConstant](AlgebraicIsConstant.lean) · [Excellence.CompletionDefs](../Excellence/CompletionDefs.lean) · [FixedPrimes.FamilyTheorems](../../../SolubleLayers/LinearMethod/FixedPrimes/FamilyTheorems.lean) · [CyclicExtension.Assembly](../../GaloisRepresentations/CyclicExtension/Assembly.lean) · [CoefficientEnlargement.UniversalCharacterCoordinates](../../Families/CoefficientEnlargement/UniversalCharacterCoordinates.lean)
 
 ## Files here
 
@@ -60,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 3 | [PowerSeries/AdicApproximation](AdicApproximation.lean) → [CentralCharacter/ClassicalPoints](../../Families/CentralCharacter/ClassicalPoints.lean) |
 | Excellence | 1 | [PowerSeries/CoefficientIndependence](CoefficientIndependence.lean) → [Excellence/FrameLemma](../Excellence/FrameLemma.lean) |
 | SolubleLayers | 1 | [PowerSeries/AlgebraicIsConstant](AlgebraicIsConstant.lean) → [FixedPrimes/FamilyTheorems](../../../SolubleLayers/LinearMethod/FixedPrimes/FamilyTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

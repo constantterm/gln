@@ -16,17 +16,45 @@ One exit from this directory is [Existence](Existence.lean), imported by [Automo
 
 [Model/Existence](Existence.lean) → [Count/ModularEigenform](../../../RankInduction/AutomorphicCount/Count/ModularEigenform.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L489) at line 489
+## Statement of `zm_ne_zero`
 
-~~~lean
-theorem exists_coefficient_model (unr : UnitaryLift.Unr k) (so : SimpleTraceFormula.Soft k (2 * n + 1)) (ι : AutomorphyLiftingStatement.Ql p ≃+* ℂ) (κ : ℕ)
-~~~
+In this directory, [Model.Factor](Factor.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CharacterDefs.lean](CharacterDefs.lean#L17) at line 17
+- $( m : \mathbb{N} )$
 
-~~~lean
-def cj (k : CharactersWithLocalConditions.Fld) [NumberField k] [IsCMField k] : k →+* k := ArtinAllFieldsProofs.ResidualEigenfunction.ModelCoefficientSystem.modelComplexConjRingHom k
-~~~
+The conclusion is
+
+$$
+\mathsf{zm} \thinspace m \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem zm_ne_zero
+    (m : ℕ) :
+    zm m ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Factor"]
+    m2["DominanceNormBound"]
+    m3["Existence"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CoefficientSystem.Defs](CoefficientSystem/Defs.lean) · [Model.Factor](Factor.lean) · [WeylModuleLattice.DominanceNormBound](../../../../GaloisFields/RepresentationTheory/WeylModuleLattice/DominanceNormBound.lean) · [Model.Existence](Existence.lean)
 
 ## Subdirectories
 
@@ -68,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CharacterRationality | 2 | [Model/CharacterDefs](CharacterDefs.lean) → [CharacterRationality/Main](../../CharacterRationality/Main.lean) |
 | HighestWeightCharacter | 2 | [CharacterNorm/Main](CharacterNorm/Main.lean) → [HighestWeightCharacter/Norm](../../HighestWeightCharacter/Norm.lean) |
 | RankInduction | 1 | [Model/Existence](Existence.lean) → [Count/ModularEigenform](../../../RankInduction/AutomorphicCount/Count/ModularEigenform.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

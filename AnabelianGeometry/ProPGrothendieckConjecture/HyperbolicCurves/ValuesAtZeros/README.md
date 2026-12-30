@@ -16,11 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [HyperbolicCurves
 
 [ValuesAtZeros/Main](Main.lean) → [HomTheorem/Statement](../HomTheorem/Statement.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L122) at line 122
+## Statement of `i3_two`
 
-~~~lean
-theorem i3_holds : ProPGrothendieck.HyperbolicCurves.I3 := by
-~~~
+In this directory, [ValuesAtZeros.Main](Main.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace h : \mathbb{N} \rbrace$
+
+- $\lbrace g : \mathsf{Fin} \thinspace h \to L \rbrace$
+
+- $( H : 2 \le \mathsf{Module} . \mathsf{finrank} \thinspace k \thinspace ( \mathsf{Submodule} . \mathsf{span} \thinspace k \thinspace ( \mathsf{Set} . \mathsf{range} \thinspace g ) ) )$
+
+The conclusion is
+
+$$
+\exists i \thinspace j , g \thinspace j \ne 0 \land \forall c , g \thinspace i / g \thinspace j - \mathsf{algebraMap} \thinspace k \thinspace L \thinspace c \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem i3_two
+    {h : ℕ}
+    {g : Fin h → L}
+    (H : 2 ≤ Module.finrank k (Submodule.span k (Set.range g))) :
+    ∃ i j, g j ≠ 0 ∧ ∀ c, g i / g j - algebraMap k L c ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Evaluation"]
+    m1["Main"]
+    m2["UnramifiedMap"]
+    m3["ValueHomomorphism"]
+    m4["Statement"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Basic.Evaluation](../../SurfaceGroupActions/SenTheory/Basic/Evaluation.lean) · [ValuesAtZeros.Main](Main.lean) · [Reductions.UnramifiedMap](../Reductions/UnramifiedMap.lean) · [Basic.ValueHomomorphism](../../SurfaceGroupActions/SenTheory/Basic/ValueHomomorphism.lean) · [HomTheorem.Statement](../HomTheorem/Statement.lean)
 
 ## Files here
 
@@ -46,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | HomTheorem | 1 | [ValuesAtZeros/Main](Main.lean) → [HomTheorem/Statement](../HomTheorem/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

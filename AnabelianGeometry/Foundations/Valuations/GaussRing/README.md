@@ -16,17 +16,48 @@ One exit from this directory is [ResidueRational](ResidueRational.lean), importe
 
 [GaussRing/ResidueRational](ResidueRational.lean) → [ChainLifting/Subfield](../../FundamentalGroups/ChainLifting/Subfield.lean) → … 21 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ResidueRational.lean](ResidueRational.lean#L106) at line 106
+## Statement of `lift_u`
 
-~~~lean
-theorem exists_ratFunc_eq_j_residue {K : Type} [Field K] {l n : ℕ} {a : Fin n → Option (HE.Cl K)}
-~~~
+In this directory, [GaussRing.ResidueRational](ResidueRational.lean#L98) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Existence.lean](Existence.lean#L49) at line 49
+- $( r : ( \mathsf{HE} . \mathsf{Cl} \thinspace K ) [ X ] )$
 
-~~~lean
-theorem existsGaussData_holds : ExistsGaussData := existsGaussData_of existsGaussRingWithResidueMap_holds residueMapExtendsToClosedField_holds
-~~~
+- $( h : \forall m , r . \mathsf{coeff} \thinspace m \in u )$
+
+The conclusion is
+
+$$
+\exists q : u [ X ] , q . \mathsf{map} \thinspace u . \mathsf{subtype} = r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lift_u
+    (r : (HE.Cl K)[X])
+    (h : ∀ m, r.coeff m ∈ u) :
+    ∃ q : u[X], q.map u.subtype = r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Existence"]
+    m1["ResidueRational"]
+    m2["Subfield"]
+    m3["Surjection"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Specialisation.Existence](../../FundamentalGroups/Specialisation/Existence.lean) · [GaussRing.ResidueRational](ResidueRational.lean) · [ChainLifting.Subfield](../../FundamentalGroups/ChainLifting/Subfield.lean) · [Specialisation.Surjection](../../FundamentalGroups/Specialisation/Surjection.lean)
 
 ## Files here
 
@@ -65,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FundamentalGroups | 6 | [GaussRing/Existence](Existence.lean) → [DecompositionGroup/FromKummerCharacters](../../FundamentalGroups/DecompositionGroup/FromKummerCharacters.lean) |
 | FieldTheory | 4 | [GaussRing/OfGaussData](OfGaussData.lean) → [KummerStep/ProductFormula](../../FieldTheory/KummerStep/ProductFormula.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [PrincipalUnitLogarithms](PrincipalUnitLogarithm
 
 [Factorization/PrincipalUnitLogarithms](PrincipalUnitLogarithms.lean) → [Periods/Associativity](../Periods/Associativity.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PrincipalUnitLogarithms.lean](PrincipalUnitLogarithms.lean#L95) at line 95
+## Statement of `lin_map_add`
 
-~~~lean
-theorem push_add_push_neg_one (hPU : GroupRingSubstitutionRules p) {h : ℕ} (u : Fin h → ℤ_[p]) (ν : padicIntMvPowerSeries p 1) :
-~~~
+In this directory, [Factorization.PrincipalUnitLogarithms](PrincipalUnitLogarithms.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Units.lean](Units.lean#L81) at line 81
+- $\lbrace h : \mathbb{N} \rbrace$
 
-~~~lean
-theorem isIntegralLogarithm_pow (hp : p ≠ 2) (hGR : GroupElementLinearTermRules p) (hL : IntegralLogarithmRules p) {h : ℕ} {c ν : padicIntMvPowerSeries p h}
-~~~
+- $( f \thinspace g : \mathbf{N1} \thinspace p \thinspace h )$
+
+Here $\mathbf{N1}$ denotes `padicIntMvPowerSeries`.
+
+The conclusion is
+
+$$
+\mathsf{lin} \thinspace p \thinspace ( f + g ) = \mathsf{lin} \thinspace p \thinspace f + \mathsf{lin} \thinspace p \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lin_map_add
+    {h : ℕ}
+    (f g : padicIntMvPowerSeries p h) :
+    lin p (f + g) = lin p f + lin p g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GroupRingStatements"]
+    m1["PrincipalUnitLogarithms"]
+    m2["TelescopingSum"]
+    m3["Associativity"]
+    m4["NormalizedDeterminant"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[DeterminantFactorization.GroupRingStatements](../GroupRingStatements.lean) · [Factorization.PrincipalUnitLogarithms](PrincipalUnitLogarithms.lean) · [Factorization.TelescopingSum](TelescopingSum.lean) · [Periods.Associativity](../Periods/Associativity.lean) · [Determinant.NormalizedDeterminant](../Determinant/NormalizedDeterminant.lean)
 
 ## Files here
 
@@ -60,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Determinant | 1 | [Factorization/PrincipalUnitLogarithms](PrincipalUnitLogarithms.lean) → [Determinant/NormalizedDeterminant](../Determinant/NormalizedDeterminant.lean) |
 | FactorizationTheorem.lean | 1 | [Factorization/Main](Main.lean) → [DeterminantFactorization/FactorizationTheorem](../FactorizationTheorem.lean) |
 | TorsionCocycles | 1 | [Factorization/Units](Units.lean) → [TorsionCocycles/FixedValues](../TorsionCocycles/FixedValues.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

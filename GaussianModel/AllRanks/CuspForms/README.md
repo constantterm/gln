@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AllRanks/HodgeSi
 
 [CuspForms/Main](Main.lean) → [HodgeSign/Main](../HodgeSign/Main.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L91) at line 91
+## Statement of `decays_iff`
 
-~~~lean
-theorem criticalLine_of : Statement.CriticalLine := by
-~~~
+In this directory, [CuspForms.RapidDecay](RapidDecay.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CentralCharacter.lean](CentralCharacter.lean#L111) at line 111
+- $( \mathsf{left} : \forall \gamma \thinspace g , f \thinspace ( \mathsf{global} \thinspace \gamma \cdot g ) = f \thinspace g )$
 
-~~~lean
-theorem IsForm.norm_scale (c : IsForm S α f) (t g) : ‖f (scale t * g)‖ = ‖f g‖ := by
-~~~
+The conclusion is
+
+$$
+\mathsf{Decays} \thinspace f \leftrightarrow \forall s , \mathsf{Bounded} . \mathsf{Grows} \thinspace s \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem decays_iff
+    (left : ∀ γ g, f (global γ * g) = f g) :
+    Decays f ↔ ∀ s, Bounded.Grows s f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Operations"]
+    m1["RapidDecay"]
+    m2["CuspHeight"]
+    m3["FunctionalEquation"]
+    m4["TameSmoothing"]
+    m5["ComplexPlaceConvolution"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[CuspForms.Operations](Operations.lean) · [CuspForms.RapidDecay](RapidDecay.lean) · [CuspForms.CuspHeight](CuspHeight.lean) · [Zeta.FunctionalEquation](../Zeta/FunctionalEquation.lean) · [CuspForms.TameSmoothing](../../FormsAsCovers/SheafTests/CuspForms/TameSmoothing.lean) · [Capelli.ComplexPlaceConvolution](../../FormsAsCovers/FormsAtInfinity/Capelli/ComplexPlaceConvolution.lean)
 
 ## Subdirectories
 
@@ -78,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Zeta | 10 | [CuspForms/CentralCharacter](CentralCharacter.lean) → [EulerProduct/LeadingForms](../Zeta/EulerProduct/LeadingForms.lean) |
 | TensorProducts | 9 | [CuspForms/CentralCharacter](CentralCharacter.lean) → [CuspForms/SmoothVector](../../TensorProducts/CuspForms/SmoothVector.lean) |
 | Column | 1 | [CuspForms/DeterminantCentre](DeterminantCentre.lean) → [Column/Defs](../Column/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

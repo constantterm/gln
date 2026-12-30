@@ -16,17 +16,53 @@ One exit from this directory is [ExtensionOfScalars](ExtensionOfScalars.lean), i
 
 [FrobeniusLaw/ExtensionOfScalars](ExtensionOfScalars.lean) → [FieldExtension/FrobeniusLaw](../FrobeniusLaw.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ExtensionOfScalars.lean](ExtensionOfScalars.lean#L58) at line 58
+## Statement of `restrictScalarsSystem_mem`
 
-~~~lean
-theorem exists_frobeniusReduction [Fintype K] {A : LeveledPartitionPartyModel ℚ} {T : Closed} {b : Bars A.M T} (r : Reduction A b K) :
-~~~
+In this directory, [FrobeniusLaw.RestrictionOfScalars](RestrictionOfScalars.lean#L71) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RestrictionOfScalars.lean](RestrictionOfScalars.lean#L220) at line 220
+- $\lbrace \iota : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem restrictCarrier (r : Reduction A b K') :
-~~~
+- $\lbrace A : \mathsf{Submodule} \thinspace K \thinspace ( \iota \to M . W ) \rbrace$
+
+- $( h : A \in ( \mathbf{N1} \thinspace K \thinspace M ) . D \thinspace \iota )$
+
+Here $\mathbf{N1}$ denotes `restrictScalarsSystem`, $\mathbf{N2}$ denotes `restrictScalars`.
+
+The conclusion is
+
+$$
+\exists B \in M . D \thinspace \iota , B . \mathbf{N2} \thinspace K = A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem restrictScalarsSystem_mem
+    {ι : Type}
+    {A : Submodule K (ι → M.W)}
+    (h : A ∈ (restrictScalarsSystem K M).D ι) :
+    ∃ B ∈ M.D ι, B.restrictScalars K = A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["RestrictionOfScalars"]
+    m2["Transport"]
+    m3["ExtensionOfScalars"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Reduction.Defs](../../../../Foundations/Places/Reduction/Defs.lean) · [FrobeniusLaw.RestrictionOfScalars](RestrictionOfScalars.lean) · [ReductionModPrime.Transport](../../../../Foundations/Places/ReductionModPrime/Transport.lean) · [FrobeniusLaw.ExtensionOfScalars](ExtensionOfScalars.lean)
 
 ## Files here
 
@@ -52,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FrobeniusLaw.lean | 1 | [FrobeniusLaw/ExtensionOfScalars](ExtensionOfScalars.lean) → [FieldExtension/FrobeniusLaw](../FrobeniusLaw.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

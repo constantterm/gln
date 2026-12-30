@@ -16,17 +16,52 @@ One exit from this directory is [DividedLattices](DividedLattices.lean), importe
 
 [DepthZeroSteps/DividedLattices](DividedLattices.lean) → [CrossedProducts/Notation](../../WeakMarkings/CrossedProducts/Notation.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [DividedLattices.lean](DividedLattices.lean#L68) at line 68
+## Statement of `step0_main_atEveryPrime`
 
-~~~lean
-theorem mpr_mod_atEveryPrime (hEx : GenusZeroDataExistAtEveryPrime p) (M MA M1 : ModAtEveryPrime X) {k : ℕ} (hV : MA.IsModPowerKernel k M1.V) (hle : M1.V ≤ M.V)
-~~~
+In this directory, [DepthZeroSteps.Main](Main.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L31) at line 31
+- $( p : \mathbb{N} )$
 
-~~~lean
-theorem step0_main_atEveryPrime (p : ℕ) [Fact p.Prime] : BStep0AtEveryPrime p := by
-~~~
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+Here $\mathbf{N1}$ denotes `BStep0AtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem step0_main_atEveryPrime
+    (p : ℕ)
+    [Fact p.Prime] :
+    BStep0AtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["QuotientLatticePoint"]
+    m1["Main"]
+    m2["MultiplicityStatements"]
+    m3["PulledBackForms"]
+    m4["StepsAndIndependence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[DepthZeroSteps.QuotientLatticePoint](QuotientLatticePoint.lean) · [DepthZeroSteps.Main](Main.lean) · [VisiblePoints.MultiplicityStatements](../MultiplicityStatements.lean) · [StableLattices.PulledBackForms](../../TorsionTranslateInvariance/StableLattices/PulledBackForms.lean) · [VisiblePoints.StepsAndIndependence](../StepsAndIndependence.lean)
 
 ## Files here
 
@@ -60,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | StepsAndIndependence.lean | 1 | [DepthZeroSteps/Main](Main.lean) → [VisiblePoints/StepsAndIndependence](../StepsAndIndependence.lean) |
 | UnramifiedTowers | 1 | [DepthZeroSteps/QuotientLatticePoint](QuotientLatticePoint.lean) → [FormLattice/ModuleAlgebraicPoint](../../UnramifiedTowers/FormLattice/ModuleAlgebraicPoint.lean) |
 | WeakMarkings | 1 | [DepthZeroSteps/DividedLattices](DividedLattices.lean) → [CrossedProducts/Notation](../../WeakMarkings/CrossedProducts/Notation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

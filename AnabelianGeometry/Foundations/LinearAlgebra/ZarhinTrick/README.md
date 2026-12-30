@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Implica
 
 [ZarhinTrick/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `inc_apply`
 
-~~~lean
-theorem tk2_holds : ZarhinTrickStatement := by
-~~~
+In this directory, [ZarhinTrick.Dimension](Dimension.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MatrixExists.lean](MatrixExists.lean#L8) at line 8
+- $( U : \mathsf{Submodule} \thinspace F \thinspace ( n \to F ) )$
 
-~~~lean
-theorem zarhinTrick_Tk_holds : ExistsTransposeMulEqNegOne := by
-~~~
+- $( p : \mathsf{Fin} \thinspace 4 \to U )$
+
+- $( i : \mathsf{Fin} \thinspace 4 )$
+
+The conclusion is
+
+$$
+\mathsf{inc} \thinspace U \thinspace p \thinspace i = ( p \thinspace i : n \to F )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inc_apply
+    (U : Submodule F (n → F))
+    (p : Fin 4 → U)
+    (i : Fin 4) :
+    inc U p i = (p i : n → F)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lagrangian"]
+    m1["Dimension"]
+    m2["Main"]
+    m3["Part07"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ZarhinTrick.Lagrangian](Lagrangian.lean) · [ZarhinTrick.Dimension](Dimension.lean) · [ZarhinTrick.Main](Main.lean) · [Implications.Part07](../../Assembly/Implications/Part07.lean)
 
 ## Files here
 
@@ -64,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 4 | [ZarhinTrick/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

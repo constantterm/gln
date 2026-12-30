@@ -16,17 +16,49 @@ One exit from this directory is [BasePointCharacters](BasePointCharacters.lean),
 
 [DistinctConjugates/BasePointCharacters](BasePointCharacters.lean) → [AutomorphicFamilies/Gluing](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/Gluing.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BasePointCharacters.lean](BasePointCharacters.lean#L66) at line 66
+## Statement of `F_facts`
 
-~~~lean
-theorem ArtinGalois.BNodes18.conjDistinctR0_holds : ArtinGalois.BNodes18.ConjDistinctR0 := by
-~~~
+In this directory, [DistinctConjugates.ConjugateValues](ConjugateValues.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FamilyCharacters.lean](FamilyCharacters.lean#L6) at line 6
+- $( \mathsf{d9} : \mathsf{I9} \thinspace \mathsf{d8} )$
 
-~~~lean
-theorem ArtinGalois.BNodes23.conjugatesDistinctOfInertia_holds : ArtinGalois.BNodes23.ConjugatesDistinctOfInertia := by
-~~~
+Here $\mathbf{N1}$ denotes `FiniteDimensional`.
+
+The conclusion is
+
+$$
+\mathsf{d7} . \mathsf{frakKPlus} \le \mathsf{d9} . F \land \mathbf{N1} \thinspace \mathbb{Q} \thinspace \mathsf{d9} . F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem F_facts
+    (d9 : I9 d8) :
+    d7.frakKPlus ≤ d9.F ∧ FiniteDimensional ℚ d9.F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LogarithmsAndWeights"]
+    m1["ConjugateValues"]
+    m2["RealSubfield"]
+    m3["DistinctWeights"]
+    m4["FixedIndex"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[DistinctConjugates.LogarithmsAndWeights](LogarithmsAndWeights.lean) · [DistinctConjugates.ConjugateValues](ConjugateValues.lean) · [DistinctConjugates.RealSubfield](RealSubfield.lean) · [DistinctConjugates.DistinctWeights](DistinctWeights.lean) · [Reflections.FixedIndex](../Reflections/FixedIndex.lean)
 
 ## Files here
 
@@ -68,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 3 | [DistinctConjugates/BasePointCharacters](BasePointCharacters.lean) → [PartnerRepresentation/Properties](../../Assembly/PartnerRepresentation/Properties.lean) |
 | SolubleLayers | 3 | [DistinctConjugates/BasePointCharacters](BasePointCharacters.lean) → [AutomorphicFamilies/Gluing](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/Gluing.lean) |
 | Reflections | 1 | [DistinctConjugates/ConjugateValues](ConjugateValues.lean) → [Reflections/FixedIndex](../Reflections/FixedIndex.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

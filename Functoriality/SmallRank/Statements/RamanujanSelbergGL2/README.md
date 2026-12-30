@@ -16,17 +16,46 @@ One exit from this directory is [Statement](Statement.lean), imported by [Automo
 
 [RamanujanSelbergGL2/Statement](Statement.lean) → [RamanujanSelbergGL2/Defs](../../AutomorphicForms/RamanujanSelbergGL2/Defs.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L27) at line 27
+## Statement of `sInf_spec`
 
-~~~lean
-structure IsCusp (φ : G F → ℂ) : Prop where
-~~~
+In this directory, [RamanujanSelbergGL2.AdelicForm](AdelicForm.lean#L59) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DefinitionProperties.lean](DefinitionProperties.lean#L6) at line 6
+- $( w : \mathsf{InfinitePlace} \thinspace F )$
 
-~~~lean
-def LocalEmbeddingComponents : Prop := ∀ (F : Type) [Field F] [NumberField F] (a b : Fin 2),
-~~~
+- $( x : w . \mathsf{Completion} )$
+
+The conclusion is
+
+$$
+( \mathsf{sInf} \thinspace w \thinspace x ) . 2 = 0 \land ( \mathsf{sInf} \thinspace w \thinspace x ) . 1 \thinspace w = x \land \forall u \ne w , ( \mathsf{sInf} \thinspace w \thinspace x ) . 1 \thinspace u = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sInf_spec
+    (w : InfinitePlace F)
+    (x : w.Completion) :
+    (sInf w x).2 = 0 ∧ (sInf w x).1 w = x ∧ ∀ u ≠ w, (sInf w x).1 u = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdelicForm"]
+    m1["StatementComparison"]
+    m2["HeckeOperatorsAndLevels"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[RamanujanSelbergGL2.AdelicForm](AdelicForm.lean) · [RamanujanSelbergGL2.StatementComparison](../../AutomorphicForms/RamanujanSelbergGL2/StatementComparison.lean) · [Conductor.HeckeOperatorsAndLevels](../../EllipticCurves/Conductor/HeckeOperatorsAndLevels.lean)
 
 ## Files here
 
@@ -51,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | JacquetLanglands | 2 | [RamanujanSelbergGL2/Statement](Statement.lean) → [JacquetLanglands/IndependentRestatement](../JacquetLanglands/IndependentRestatement.lean) |
 | AllFields | 1 | [RamanujanSelbergGL2/ModerateGrowth](ModerateGrowth.lean) → [AllFields/Statement](../../../AllFields/Statement.lean) |
 | CMFields | 1 | [RamanujanSelbergGL2/Statement](Statement.lean) → [CMFields/EllipticCurveModularityClassical](../CMFields/EllipticCurveModularityClassical.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

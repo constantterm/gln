@@ -16,17 +16,58 @@ One exit from this directory is [FrobeniusLift](FrobeniusLift.lean), imported by
 
 [GaloisDescent/FrobeniusLift](FrobeniusLift.lean) → [TorsionFaithful/Main](../../Curves/TorsionFaithful/Main.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FrobeniusLift.lean](FrobeniusLift.lean#L42) at line 42
+## Statement of `valuation_lt_one_iff_eq_zero_or_inv_notMem₂₀`
 
-~~~lean
-theorem descentFrobeniusLiftExists_holds : DescentFrobeniusLiftExists := by
-~~~
+In this directory, [GaloisDescent.InertiaTransport](InertiaTransport.lean#L7) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GeometricNormal.lean](GeometricNormal.lean#L7) at line 7
+- $\lbrace L : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem geometricPartConjInvariant_holds : GeometricPartConjInvariant := by
-~~~
+- $[ \mathsf{Field} \thinspace L ]$
+
+- $( W : \mathbf{N1} \thinspace L )$
+
+- $( x : L )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+W . \mathsf{valuation} \thinspace x \lt 1 \leftrightarrow x = 0 \lor x^{-1} \notin W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_lt_one_iff_eq_zero_or_inv_notMem₂₀
+    {L : Type}
+    [Field L]
+    (W : ValuationSubring L)
+    (x : L) :
+    W.valuation x < 1 ↔ x = 0 ∨ x⁻¹ ∉ W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HyperbolicCurves"]
+    m1["InertiaTransport"]
+    m2["UnramifiedStable"]
+    m3["TowerStability"]
+    m4["Frobenius"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ProLReconstruction.HyperbolicCurves](../../Statements/ProLReconstruction/HyperbolicCurves.lean) · [GaloisDescent.InertiaTransport](InertiaTransport.lean) · [GaloisDescent.UnramifiedStable](UnramifiedStable.lean) · [GeometricTower.TowerStability](../../GaloisRepresentations/GeometricTower/TowerStability.lean) · [GeometricTower.Frobenius](../../LFunctions/GeometricTower/Frobenius.lean)
 
 ## Files here
 
@@ -71,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FundamentalGroups | 1 | [GaloisDescent/Defs](Defs.lean) → [UnramifiedDescent/MaximalProLGalois](../../FundamentalGroups/UnramifiedDescent/MaximalProLGalois.lean) |
 | GaloisRepresentations | 1 | [GaloisDescent/InertiaTransport](InertiaTransport.lean) → [GeometricTower/TowerStability](../../GaloisRepresentations/GeometricTower/TowerStability.lean) |
 | LFunctions | 1 | [GaloisDescent/InertiaTransport](InertiaTransport.lean) → [GeometricTower/Frobenius](../../LFunctions/GeometricTower/Frobenius.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

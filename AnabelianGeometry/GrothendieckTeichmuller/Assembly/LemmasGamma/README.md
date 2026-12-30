@@ -16,17 +16,53 @@ One exit from this directory is [Part07](Part07.lean), imported by [ProfiniteGro
 
 [LemmasGamma/Part07](Part07.lean) → [ProfiniteCompletion/AssemblyPart01](../../ProfiniteGroups/ProfiniteCompletion/AssemblyPart01.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part07.lean](Part07.lean#L14) at line 14
+## Statement of `cl_singleton_le_iff`
 
-~~~lean
-theorem group_statements_of_topology_statements (pm : AssemblyPremises) (hkm : AssemblyAuxiliarySecond) (hme : MeridianConjugacyClass) (hme2 : MeridianSecondProperty) (hs : HS) (h3 : T3) (h4 : T4) (hxp …
-~~~
+In this directory, [LemmasGamma.Part03](Part03.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L7) at line 7
+- $( K : \mathsf{Subgroup} \thinspace P )$
 
-~~~lean
-theorem c5_of_pm_eh_hs_a4 (pm : AssemblyPremises) (heh : AssemblyAuxiliaryFirst) (hs : HS) (ha4 : ProfiniteLoopLemmas.A4) : C5 :=
-~~~
+- $( \mathsf{hK} : \mathsf{IsClosed} \thinspace ( K : \mathsf{Set} \thinspace P ) )$
+
+- $( g : P )$
+
+The conclusion is
+
+$$
+\mathsf{cl} \thinspace \lbrace g \rbrace \le K \leftrightarrow g \in K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cl_singleton_le_iff
+    (K : Subgroup P)
+    (hK : IsClosed (K : Set P))
+    (g : P) :
+    cl {g} ≤ K ↔ g ∈ K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part05"]
+    m1["Part03"]
+    m2["Part08"]
+    m3["Part02"]
+    m4["Part04"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[LemmasGamma.Part05](Part05.lean) · [LemmasGamma.Part03](Part03.lean) · [LemmasGamma.Part08](Part08.lean) · [LemmasGamma.Part02](Part02.lean) · [LemmasGamma.Part04](Part04.lean)
 
 ## Files here
 
@@ -62,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ProfiniteGroups | 1 | [LemmasGamma/Part07](Part07.lean) → [ProfiniteCompletion/AssemblyPart01](../../ProfiniteGroups/ProfiniteCompletion/AssemblyPart01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [LiftingTheorem](LiftingTheorem.lean), imported 
 
 [LiftingOverCMFields/LiftingTheorem](LiftingTheorem.lean) → [TaylorWilesLevel/ResidualCohomologyFinite](../../../../Reciprocity/RegularWeight/AutomorphicForms/TaylorWilesLevel/ResidualCohomologyFinite.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LiftingTheorem.lean](LiftingTheorem.lean#L181) at line 181
+## Statement of `augmentation_group_generator`
 
-~~~lean
-theorem DerivedPatching.A.lifting_theorem_core_of_components (hAT : C.TowerPatching₂) (hI : C.IharaCompletedTensor) (hL : G.Loc) (hU : G.Univ) (hA : G.AdEx) (hW : G.GWc)
-~~~
+In this directory, [LiftingOverCMFields.LevelCommutativeAlgebra](LevelCommutativeAlgebra.lean#L211) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LevelCommutativeAlgebra.lean](LevelCommutativeAlgebra.lean#L1845) at line 1845
+- $( i )$
 
-~~~lean
-theorem crystalline_galois_rep_of_degree_shifting (hd : LocalGlobalTorsion.DegreeShiftingUniform) (hr : ModularityOverCMFields.Q.ResidualHypothesesHold) : Q.WeightZeroCrystallineGaloisRep := crystalline…
-~~~
+The conclusion is
+
+$$
+\mathsf{aug} \thinspace E \thinspace q \thinspace N \thinspace ( \mathsf{gn} \thinspace E \thinspace q \thinspace N \thinspace i ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem augmentation_group_generator
+    (i) :
+    aug E q N (gn E q N i) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LiftingTheorem"]
+    m1["LevelCommutativeAlgebra"]
+    m2["Augmentation"]
+    m3["BaseLevel"]
+    m4["ChangeOfRing"]
+    m5["CompleteLocalDomain"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LiftingOverCMFields.LiftingTheorem](LiftingTheorem.lean) · [LiftingOverCMFields.LevelCommutativeAlgebra](LevelCommutativeAlgebra.lean) · [LiftingOverCMFields.Augmentation](Augmentation.lean) · [LiftingOverCMFields.BaseLevel](BaseLevel.lean) · [LevelCochains.ChangeOfRing](../../../../Reciprocity/RegularWeight/HomologicalAlgebra/LevelCochains/ChangeOfRing.lean) · [Patching.CompleteLocalDomain](../../../../Reciprocity/RegularWeight/Algebra/Patching/CompleteLocalDomain.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | UnramifiedLiftingCM | 5 | [LiftingOverCMFields/BaseLevel](BaseLevel.lean) → [UnramifiedLiftingCM/BaseLevel](../UnramifiedLiftingCM/BaseLevel.lean) |
 | LocalGlobalTorsion | 3 | [LiftingOverCMFields/LevelComparison](LevelComparison.lean) → [LocalGlobalTorsion/HeckeData](../LocalGlobalTorsion/HeckeData.lean) |
 | Assembly | 2 | [LiftingOverCMFields/LevelCommutativeAlgebra](LevelCommutativeAlgebra.lean) → [CMFields/FromComparisonTheorem](../../Assembly/CMFields/FromComparisonTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

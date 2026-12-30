@@ -16,17 +16,50 @@ One exit from this directory is [Ample](Ample.lean), imported by [AllRanks/Heigh
 
 [FarCycle/Ample](Ample.lean) → [Heights/FarCycle](../FarCycle.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Ample.lean](Ample.lean#L143) at line 143
+## Statement of `mem_linearAt_iff`
 
-~~~lean
-theorem ample {ψ : Fin (m + 1) → Test (Fin N) ℝ} (h : IsSimplex ψ) (le : c ≤ (m : ℝ)⁻¹) :
-~~~
+In this directory, [FarCycle.GenericDirections](GenericDirections.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LineHeights.lean](LineHeights.lean#L82) at line 82
+- $( l : g \in \mathsf{linearGL} \thinspace N )$
 
-~~~lean
-theorem imitates {x : ℕ → InvertibleMatrixClass C.Φ} {δ : ℕ → Pos} {z : ℕ → (MvRationalFunctions (Fld N) (Fin m))ˣ} {ρ : ∀ i, InvertibleMatrixClass (C.line d i).world}
-~~~
+- $\lbrace \alpha \rbrace$
+
+The conclusion is
+
+$$
+\alpha \in \mathsf{linearAt} \thinspace g \leftrightarrow \exists \beta , \mathsf{toDir} \thinspace N \thinspace m \thinspace \beta = \alpha
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_linearAt_iff
+    (l : g ∈ linearGL N)
+    {α} :
+    α ∈ linearAt g ↔ ∃ β, toDir N m β = α
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SiteForms"]
+    m1["GenericDirections"]
+    m2["LinearDirections"]
+    m3["FlowAtFarPoint"]
+    m4["InvariantValues"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FarCycle.SiteForms](SiteForms.lean) · [FarCycle.GenericDirections](GenericDirections.lean) · [RestrictionOfScalars.LinearDirections](../../RestrictionOfScalars/LinearDirections.lean) · [ShtukaField.FlowAtFarPoint](../../ShtukaField/FlowAtFarPoint.lean) · [FarCycle.InvariantValues](InvariantValues.lean)
 
 ## Files here
 
@@ -72,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FarCycle.lean | 1 | [FarCycle/Ample](Ample.lean) → [Heights/FarCycle](../FarCycle.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [CocycleLimit](CocycleLimit.lean), imported by [
 
 [BoundedCocycles/CocycleLimit](CocycleLimit.lean) → [Nonpersistence/NoPersistentClass](../Nonpersistence/NoPersistentClass.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CocycleLimit.lean](CocycleLimit.lean#L8) at line 8
+## Statement of `seriesMatrixAction_comp`
 
-~~~lean
-theorem cc_lam : Lam_Cut := by
-~~~
+In this directory, [BoundedCocycles.CoefficientCocycle](CoefficientCocycle.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L7) at line 7
+- $( \sigma \thinspace \tau : \Gamma )$
 
-~~~lean
-theorem cc_main : Coc_Cut := by
-~~~
+- $( E : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace m ) \thinspace ( \mathsf{Fin} \thinspace m ) \thinspace ( \mathsf{PowerSeries} \thinspace K ) )$
+
+The conclusion is
+
+$$
+\mathsf{ccS} \thinspace ( \sigma \cdot \tau ) \thinspace E = \mathsf{ccS} \thinspace \sigma \thinspace ( \mathsf{ccS} \thinspace \tau \thinspace E )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem seriesMatrixAction_comp
+    (σ τ : Γ)
+    (E : Matrix (Fin m) (Fin m) (PowerSeries K)) :
+    ccS (σ * τ) E = ccS σ (ccS τ E)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PowerSeriesCongruence"]
+    m1["CoefficientCocycle"]
+    m2["CoefficientBound"]
+    m3["SubgroupCoboundary"]
+    m4["SeriesCombinations"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[BoundedCocycles.PowerSeriesCongruence](PowerSeriesCongruence.lean) · [BoundedCocycles.CoefficientCocycle](CoefficientCocycle.lean) · [BoundedCocycles.CoefficientBound](CoefficientBound.lean) · [BoundedCocycles.SubgroupCoboundary](SubgroupCoboundary.lean) · [InvariantFrame.SeriesCombinations](../InvariantFrame/SeriesCombinations.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | InvariantFrame | 2 | [BoundedCocycles/CoefficientCocycle](CoefficientCocycle.lean) → [InvariantFrame/SeriesCombinations](../InvariantFrame/SeriesCombinations.lean) |
 | Nonpersistence | 2 | [BoundedCocycles/CocycleLimit](CocycleLimit.lean) → [Nonpersistence/NoPersistentClass](../Nonpersistence/NoPersistentClass.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

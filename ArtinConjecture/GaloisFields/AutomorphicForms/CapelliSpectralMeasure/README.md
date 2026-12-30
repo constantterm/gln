@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [CapelliSpectralMeasure/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L4) at line 4
+## Statement of `tsupport_der`
 
-~~~lean
-theorem ArtinGalois.ConditionalImplications.spectralComparisonOfApproxIdentity_holds : ArtinGalois.ConditionalImplications.SpectralComparisonOfApproxIdentity := by
-~~~
+In this directory, [CapelliSpectralMeasure.InversionSmoothness](InversionSmoothness.lean#L17) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DoubleConvolutionIdentity.lean](DoubleConvolutionIdentity.lean#L71) at line 71
+- $( \varphi : \mathbf{N1} . G \thinspace k \thinspace r \to \mathbb{C} )$
 
-~~~lean
-lemma spectralMeasureComparison_of_inputs (hCap : CapReg) (hSpaceStableUnderDerivatives : SpaceStableUnderDerivatives) (hAG : ApproximateIdentityWithVectors) (hKey : Key) (hAF3 : EigenfunctionInfiniteCe…
-~~~
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`, $\mathbf{N2}$ denotes `LieAlgebraBasisIndex`.
+
+The conclusion is
+
+$$
+\forall l : \mathsf{List} \thinspace ( \mathbf{N2} \thinspace k \thinspace r ) , \mathsf{tsupport} \thinspace ( \mathsf{der} \thinspace l \thinspace \varphi ) \subseteq \mathsf{tsupport} \thinspace \varphi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma tsupport_der
+    (φ : RamanujanSelberg.G k r → ℂ) :
+    ∀ l : List (LieAlgebraBasisIndex k r), tsupport (der l φ) ⊆ tsupport φ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConvolutionTestFunction"]
+    m1["InversionSmoothness"]
+    m2["FiniteArchimedeanFactors"]
+    m3["ReductionToInversion"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CapelliSpectralMeasure.ConvolutionTestFunction](ConvolutionTestFunction.lean) · [CapelliSpectralMeasure.InversionSmoothness](InversionSmoothness.lean) · [EigenfunctionModule.FiniteArchimedeanFactors](../EigenfunctionModule/FiniteArchimedeanFactors.lean) · [CapelliSpectralMeasure.ReductionToInversion](ReductionToInversion.lean)
 
 ## Files here
 
@@ -89,5 +119,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [CapelliSpectralMeasure/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

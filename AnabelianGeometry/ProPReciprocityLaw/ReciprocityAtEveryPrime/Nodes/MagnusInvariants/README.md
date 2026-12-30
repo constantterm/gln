@@ -16,17 +16,47 @@ One exit from this directory is [MagnusFixedSpaces](MagnusFixedSpaces.lean), imp
 
 [MagnusInvariants/MagnusFixedSpaces](MagnusFixedSpaces.lean) → [Nodes/MagnusInvariants](../MagnusInvariants.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [MagnusFixedSpaces.lean](MagnusFixedSpaces.lean#L118) at line 118
+## Statement of `exists_cocycle`
 
-~~~lean
-theorem hasMinor_movedCocycles :
-~~~
+In this directory, [MagnusInvariants.MagnusFixedSpaces](MagnusFixedSpaces.lean#L82) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RelationModuleHomology.lean](RelationModuleHomology.lean#L58) at line 58
+- $( v : \mathsf{Fin} \thinspace ( r + 1 ) \to \mathsf{Iwasawa} \thinspace p \thinspace T )$
 
-~~~lean
-theorem index_dvd [Fintype I] {π : U.toSubgroup →ₜ* T} (hπ : IsHomology π) {a : ℕ} (b : D → U.toSubgroup)
-~~~
+The conclusion is
+
+$$
+\exists c : \mathsf{cocycles} \thinspace p \thinspace \pi , \forall i , c . 1 \thinspace ( y \thinspace i ) = v \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_cocycle
+    (v : Fin (r + 1) → Iwasawa p T) :
+    ∃ c : cocycles p π, ∀ i, c.1 (y i) = v i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MinorsAndSemilinear<br/>Determinants"]
+    m1["MagnusFixedSpaces"]
+    m2["RelationModuleHomology"]
+    m3["Members"]
+    m4["MagnusInvariants"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[MagnusInvariants.MinorsAndSemilinearDeterminants](MinorsAndSemilinearDeterminants.lean) · [MagnusInvariants.MagnusFixedSpaces](MagnusFixedSpaces.lean) · [MagnusInvariants.RelationModuleHomology](RelationModuleHomology.lean) · [Descent.Members](../../../Descent/Members.lean) · [Nodes.MagnusInvariants](../MagnusInvariants.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MagnusInvariants.lean | 1 | [MagnusInvariants/MagnusFixedSpaces](MagnusFixedSpaces.lean) → [Nodes/MagnusInvariants](../MagnusInvariants.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

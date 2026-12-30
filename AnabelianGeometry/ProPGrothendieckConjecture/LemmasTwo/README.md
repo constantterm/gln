@@ -16,17 +16,52 @@ One exit from this directory is [SectionOne/Part24](SectionOne/Part24.lean), imp
 
 [SectionOne/Part24](SectionOne/Part24.lean) → [Complements/WeilPairingDuality](../../ReciprocityLaw/Complements/WeilPairingDuality.lean) → [ReciprocityLaw/ComplementsMain](../../ReciprocityLaw/ComplementsMain.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [SectionOne/Part24.lean](SectionOne/Part24.lean#L74) at line 74
+## Statement of `exists_galois_eq_ringAut`
 
-~~~lean
-theorem eq_one_of_bw [Pf (Multiplicative ℤ_[p])] {Γ : Subgroup (Multiplicative ℤ_[p])} {a} (h : IR.SingleIrreducibleLayer.IsWeightedBase p Γ a) : ∀ x ∈ Γ, x = 1 := by
-~~~
+In this subtree, [Lemmas.Part30](Part26/Part11/Lemmas/Part30.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statements/Part10.lean](Statements/Part10.lean#L35) at line 35
+- $( s : \mathsf{RingAut} \thinspace F )$
 
-~~~lean
-theorem n4_of {h : ℕ} (x0 : X0) (xl : FirstExponentClaim) (xh : SecondExponentClaim) (xw : ThirdExponentClaim) (xa : EtaNormClaim) (xg : ExponentDescent) (n2 : N2 h) : N4 h := by
-~~~
+- $( h : \forall z \in C , s \thinspace z = z )$
+
+The conclusion is
+
+$$
+\exists g : \mathsf{Ge} \thinspace C , \forall z , g . 1 \thinspace z = s \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_galois_eq_ringAut
+    (s : RingAut F)
+    (h : ∀ z ∈ C, s z = z) :
+    ∃ g : Ge C, ∀ z, g.1 z = s z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["AnabelianGeometry.ProPGrothendieckConjecture.<br/>LemmasTwo.Part26.Part11.Lemmas.Part30"]
+    m2["Part12"]
+    m3["KernelAndConstants"]
+    m4["Preliminaries"]
+    m5["AtEveryPrime.ProPGrothendieckConjecture.<br/>LemmasTwo.Part26.Part11.Lemmas.Part30"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Reduction.Part01](Part26/Part11/Reduction/Part01.lean) · [Lemmas.Part30](Part26/Part11/Lemmas/Part30.lean) · [SectionOne.Part12](SectionOne/Part12.lean) · [ProSigmaHomConjecture.KernelAndConstants](../ProSigmaHomConjecture/KernelAndConstants.lean) · [Part11.Preliminaries](Part26/Part11/Preliminaries.lean) · [Lemmas.Part30](../../AtEveryPrime/ProPGrothendieckConjecture/LemmasTwo/Part26/Part11/Lemmas/Part30.lean)
 
 ## Subdirectories
 
@@ -79,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PadicSection | 25 | [Divisors/AdeleMultiplication](Part26/CurvesPositiveCharacteristic/Divisors/AdeleMultiplication.lean) → [Covers/Canonical](../../PadicSection/Covers/Canonical.lean) |
 | ProPReciprocityLaw | 20 | [Lemmas/Part07](Part20/Lemmas/Part07.lean) → [Nodes/Library](../../ProPReciprocityLaw/Eigenforms/Nodes/Library.lean) |
 | AtEveryPrime | 10 | [Part24/Part03](Part24/Part03.lean) → [Part24/Part03](../../AtEveryPrime/ProPGrothendieckConjecture/LemmasTwo/Part24/Part03.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

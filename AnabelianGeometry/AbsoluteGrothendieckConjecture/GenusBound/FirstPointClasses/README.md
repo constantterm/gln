@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [FirstPointClasses/Main](Main.lean) → [GenusBound/Main](../Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `fs_le`
 
-~~~lean
-theorem fs_main (h : In p) (hT : T3_Cut p) (hFx : Fix_Cut p) (hD : Dis_Cut p) (hne : fs_NE (p := p)) :
-~~~
+In this directory, [FirstPointClasses.RestrictedForms](RestrictedForms.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CosetMembership.lean](CosetMembership.lean#L10) at line 10
+- $\lbrace z : \mathsf{Pt} \thinspace M \rbrace$
 
-~~~lean
-theorem inv_mul_mem_of_class_at_point (h : In p) (T : Pre A) (hE : T.E = ⊤) {z : Pt M} {z' : Pt M'} (s : Step z z')
-~~~
+- $\lbrace z^{\prime} : \mathsf{Pt} \thinspace M^{\prime} \rbrace$
+
+- $( s : \mathsf{Step} \thinspace z \thinspace z^{\prime} )$
+
+The conclusion is
+
+$$
+M^{\prime} . V \le M . V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fs_le
+    {z : Pt M}
+    {z' : Pt M'}
+    (s : Step z z') :
+    M'.V ≤ M.V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>GenusBound.FirstPointClasses.RestrictedForms"]
+    m2["CoordinateIndependence"]
+    m3["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>GenusBound.FirstPointClasses.RestrictedForms"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[MultiplicityOne.Main](../MultiplicityOne/Main.lean) · [FirstPointClasses.RestrictedForms](RestrictedForms.lean) · [FirstPointClasses.CoordinateIndependence](CoordinateIndependence.lean) · [FirstPointClasses.RestrictedForms](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/GenusBound/FirstPointClasses/RestrictedForms.lean)
 
 ## Files here
 
@@ -62,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 11 | [FirstPointClasses/Main](Main.lean) → [FirstPointClasses/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/GenusBound/FirstPointClasses/Main.lean) |
 | Main.lean | 1 | [FirstPointClasses/Main](Main.lean) → [GenusBound/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

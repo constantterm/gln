@@ -16,17 +16,44 @@ One exit from this directory is [LocalDegree](LocalDegree.lean), imported by [Au
 
 [Completions/LocalDegree](LocalDegree.lean) → [AutomorphicFamilies/WeilTraceSum](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/WeilTraceSum.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalDegree.lean](LocalDegree.lean#L43) at line 43
+## Statement of `ArtinGalois.CharacterRestrictionTraces.lift_holds`
 
-~~~lean
-theorem ArtinGalois.AbelianUnramifiedComparison.nDeg_holds : ArtinGalois.AbelianUnramifiedComparison.DegreeOfLocalLanglands := by
-~~~
+In this directory, [Completions.Lift](Lift.lean#L7) gives the following theorem. Section variables and instances remain in scope.
 
-From [Lift.lean](Lift.lean#L7) at line 7
+Here $\mathbf{N1}$ denotes `CharacterRestrictionTraces`.
 
-~~~lean
-theorem ArtinGalois.CharacterRestrictionTraces.lift_holds : ArtinGalois.CharacterRestrictionTraces.Lift := by
-~~~
+The conclusion is
+
+$$
+\mathsf{ArtinGalois} . \mathbf{N1} . \mathsf{Lift}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ArtinGalois.CharacterRestrictionTraces.lift_holds :
+    ArtinGalois.CharacterRestrictionTraces.Lift
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FixedCompletion"]
+    m1["Lift"]
+    m2["Main"]
+    m3["CompositeExtension"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Completions.FixedCompletion](FixedCompletion.lean) · [Completions.Lift](Lift.lean) · [LayerMultiplicity.Main](../../AutomorphicForms/LayerMultiplicity/Main.lean) · [CharacterExtension.CompositeExtension](../CharacterExtension/CompositeExtension.lean)
 
 ## Files here
 
@@ -60,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 9 | [Completions/LocalDegree](LocalDegree.lean) → [BaseChangeMap/NebentypusUniqueness](../../Families/BaseChangeMap/NebentypusUniqueness.lean) |
 | SolubleLayers | 3 | [Completions/LocalDegree](LocalDegree.lean) → [AutomorphicFamilies/WeilTraceSum](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/WeilTraceSum.lean) |
 | ClassFieldTheory | 2 | [Completions/LocalDegree](LocalDegree.lean) → [AuxiliaryCharacters/DegreeOnePlaces](../../ClassFieldTheory/AuxiliaryCharacters/DegreeOnePlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

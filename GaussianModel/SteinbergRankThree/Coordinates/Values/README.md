@@ -16,17 +16,52 @@ One exit from this directory is [Continuity](Continuity.lean), imported by [Alge
 
 [Values/Continuity](Continuity.lean) → [CoordinateFunctions/Generation](../Algebraic/CoordinateFunctions/Generation.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Continuity.lean](Continuity.lean#L104) at line 104
+## Statement of `IsBoundedThickness.exists_max`
 
-~~~lean
-theorem continuous_coord (z) : Continuous fun g => p.coord g z := p.equicontinuous_coord.continuous z
-~~~
+In this directory, [Values.InterpolationCost](InterpolationCost.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Value.lean](Value.lean#L74) at line 74
+- $\lbrace \beta \rbrace$
 
-~~~lean
-theorem coord_units (δ : Dˣ) (g) (z : Hs) : p.coord (unitAddr δ * g) (unitMat δ • z) = p.coord g z := by
-~~~
+- $( h : \mathbf{N1} \thinspace \beta )$
+
+Here $\mathbf{N1}$ denotes `IsBoundedThickness`.
+
+The conclusion is
+
+$$
+\exists v , 0 \lt \beta \thinspace v \land \forall u , \beta \thinspace u \le \beta \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsBoundedThickness.exists_max
+    {β}
+    (h : IsBoundedThickness β) :
+    ∃ v, 0 < β v ∧ ∀ u, β u ≤ β v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Pattern"]
+    m1["InterpolationCost"]
+    m2["PrescribedJets"]
+    m3["Defs"]
+    m4["LargeValues"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Values.Pattern](Pattern.lean) · [Values.InterpolationCost](InterpolationCost.lean) · [Interpolation.PrescribedJets](../Interpolation/PrescribedJets.lean) · [Values.Defs](Defs.lean) · [Separation.LargeValues](../Separation/LargeValues.lean)
 
 ## Files here
 
@@ -71,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Algebraic | 5 | [Values/Continuity](Continuity.lean) → [CoordinateFunctions/Generation](../Algebraic/CoordinateFunctions/Generation.lean) |
 | SlowVariation | 2 | [Values/Approximation](Approximation.lean) → [SlowVariation/Rescaling](../SlowVariation/Rescaling.lean) |
 | SpecialPoints | 2 | [Values/Value](Value.lean) → [SpecialPoints/Main](../SpecialPoints/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

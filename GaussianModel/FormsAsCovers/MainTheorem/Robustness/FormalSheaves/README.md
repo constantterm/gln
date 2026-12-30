@@ -16,17 +16,49 @@ One exit from this directory is [Defs](Defs.lean), imported by [Robustness/Doubl
 
 [FormalSheaves/Defs](Defs.lean) → [DoubleAveraging/Statement](../DoubleAveraging/Statement.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L13) at line 13
+## Statement of `rows_union`
 
-~~~lean
-structure Row (R : Type) (k : ℕ) (Ω : Type) where
-~~~
+In this directory, [FormalSheaves.LengthIndependence](LengthIndependence.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ThickModules.lean](ThickModules.lean#L129) at line 129
+- $\lbrace A \thinspace B : \mathsf{Set} \thinspace ( \mathsf{Row} \thinspace R \thinspace k \thinspace \Omega ) \rbrace$
 
-~~~lean
-theorem thick_of_const [Fintype Ω] {m : ℝ≥0} (fin : G (⊤ : Submodule Λ M.W) ⊥ ≠ ∞) (const : ∀ x ∈ A ∪ C₀, x.deg = 0 ∧ ∀ ω i, x.q ω i ∈ consts X.Lim) (sub : C₀ ⊆ C)
-~~~
+The conclusion is
+
+$$
+\mathsf{Rows} \thinspace ( A \cup B ) \leftrightarrow \mathsf{Rows} \thinspace A \land \mathsf{Rows} \thinspace B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rows_union
+    {A B : Set (Row R k Ω)} :
+    Rows (A ∪ B) ↔ Rows A ∧ Rows B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["LengthIndependence"]
+    m2["ApproximateIsomorphism"]
+    m3["FormalLengths"]
+    m4["DirectImagesAgree"]
+    m5["FieldActionTorsionFree"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[FormalSheaves.Defs](Defs.lean) · [FormalSheaves.LengthIndependence](LengthIndependence.lean) · [FixedSections.ApproximateIsomorphism](../../../ShtukaSquare/ModuleRanks/FixedSections/ApproximateIsomorphism.lean) · [FormalSheaves.FormalLengths](FormalLengths.lean) · [FormalSheaves.DirectImagesAgree](DirectImagesAgree.lean) · [UltralimitComparison.FieldActionTorsionFree](../UltralimitComparison/FieldActionTorsionFree.lean)
 
 ## Subdirectories
 
@@ -83,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | UltralimitComparison | 2 | [FormalSheaves/LengthIndependence](LengthIndependence.lean) → [UltralimitComparison/FieldActionTorsionFree](../UltralimitComparison/FieldActionTorsionFree.lean) |
 | FiniteLevelModule.lean | 1 | [FormalSheaves/Defs](Defs.lean) → [Robustness/FiniteLevelModule](../FiniteLevelModule.lean) |
 | LatticeQuotients | 1 | [FormalSheaves/Main](Main.lean) → [LatticeQuotients/BoundedRank](../LatticeQuotients/BoundedRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

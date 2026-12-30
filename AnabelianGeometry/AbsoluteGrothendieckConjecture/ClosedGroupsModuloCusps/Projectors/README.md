@@ -16,17 +16,53 @@ One exit from this directory is [LineFamilies](LineFamilies.lean), imported by [
 
 [Projectors/LineFamilies](LineFamilies.lean) → [GradedMatrixComparison/Main](../GradedMatrixComparison/Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LineFamilies.lean](LineFamilies.lean#L16) at line 16
+## Statement of `exists_generalized_inverse_matrix`
 
-~~~lean
-theorem graded_matrix_family_of_lines (H : IsCuspSplittingData p n act N U T δ ρ lam) {io : ℂ_[p] →+* CC} {ζ : Fin h → ℂ_[p]} (hζ : IsPrimePowerTorsionPoint p ζ) {I : Type}
-~~~
+In this directory, [Projectors.TrivialCharacterIndicator](TrivialCharacterIndicator.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L14) at line 14
+- $\lbrace F : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem cuspProjectorsExist_holds : CuspProjectorsExist p := by
-~~~
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $( W : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace R ) \thinspace ( \mathsf{Fin} \thinspace f ) \thinspace F )$
+
+The conclusion is
+
+$$
+\exists L : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace f ) \thinspace ( \mathsf{Fin} \thinspace R ) \thinspace F , W \cdot L \cdot W = W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_generalized_inverse_matrix
+    {F : Type}
+    [Field F]
+    (W : Matrix (Fin R) (Fin f) F) :
+    ∃ L : Matrix (Fin f) (Fin R) F, W * L * W = W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SplittingStatements"]
+    m1["TrivialCharacter<br/>Indicator"]
+    m2["SurfaceRelator"]
+    m3["TorsionTranslations"]
+    m4["TorsionPointFibres"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ClosedGroupsModuloCusps.SplittingStatements](../SplittingStatements.lean) · [Projectors.TrivialCharacterIndicator](TrivialCharacterIndicator.lean) · [FloorAction.SurfaceRelator](../../SurfaceQuotient/FloorAction/SurfaceRelator.lean) · [EulerOperator.TorsionTranslations](../../SenOperatorWeights/EulerOperator/TorsionTranslations.lean) · [Projectors.TorsionPointFibres](TorsionPointFibres.lean)
 
 ## Files here
 
@@ -66,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 4 | [Projectors/LineFamilies](LineFamilies.lean) → [Projectors/LineFamilies](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ClosedGroupsModuloCusps/Projectors/LineFamilies.lean) |
 | ClassTheorems.lean | 1 | [Projectors/Main](Main.lean) → [ClosedGroupsModuloCusps/ClassTheorems](../ClassTheorems.lean) |
 | GradedMatrixComparison | 1 | [Projectors/LineFamilies](LineFamilies.lean) → [GradedMatrixComparison/Main](../GradedMatrixComparison/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Equivariance](Equivariance.lean), imported by [
 
 [WhittakerFunctional/Equivariance](Equivariance.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Equivariance.lean](Equivariance.lean#L25) at line 25
+## Statement of `io_mul_uni_eq_uni_sh_mul_io`
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_psi → ReductionTheory.St_mat → GodementJacquet.St_nu → UnipotentSubgroupsCompact → AdelicAnalysis.St_cmp → NumberFieldPlaces.St_q1 → GodementJacq…
-~~~
+In this directory, [WhittakerFunctional.UnipotentProduct](UnipotentProduct.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MeanFiniteSum.lean](MeanFiniteSum.lean#L10) at line 10
+- $( a : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace i ) \thinspace R )$
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → ScaledCharacterConductor → AdelicAnalysis.St_cmp → NumberFieldPlaces.St_q1 → GodementJacquet.AdicCompletionProperMeasure → GodementJacquet.St_lcF2 → GodementJacque…
-~~~
+- $( x : \mathsf{Blk} \thinspace ( i + 1 ) \thinspace 1 \to R )$
+
+The conclusion is
+
+$$
+\mathsf{io} \thinspace a \cdot \mathsf{uni} \thinspace x = \mathsf{uni} \thinspace ( \mathsf{sh} \thinspace a^{-1} \thinspace x ) \cdot \mathsf{io} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem io_mul_uni_eq_uni_sh_mul_io
+    (a : GL (Fin i) R)
+    (x : Blk (i + 1) 1 → R) :
+    io a * uni x = uni (sh a⁻¹ x) * io a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnipotentMeansShear"]
+    m1["UnipotentProduct"]
+    m2["InvariantMeanUniqueness"]
+    m3["LocalLemmas"]
+    m4["UnipotentSubgroup"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[BigCell.UnipotentMeansShear](../BigCell/UnipotentMeansShear.lean) · [WhittakerFunctional.UnipotentProduct](UnipotentProduct.lean) · [WhittakerFunctional.InvariantMeanUniqueness](InvariantMeanUniqueness.lean) · [InductionStep.LocalLemmas](../InductionStep/LocalLemmas.lean) · [InducedSections.UnipotentSubgroup](../InducedSections/UnipotentSubgroup.lean)
 
 ## Files here
 
@@ -71,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InducedSections | 1 | [WhittakerFunctional/InvariantMeanUniqueness](InvariantMeanUniqueness.lean) → [InducedSections/UnipotentSubgroup](../InducedSections/UnipotentSubgroup.lean) |
 | LocalIntertwining | 1 | [WhittakerFunctional/StabilizationStep](StabilizationStep.lean) → [Operator/RootElementMembership](../../LocalIntertwining/Operator/RootElementMembership.lean) |
 | LocalLevelBound | 1 | [WhittakerFunctional/CompactMean](CompactMean.lean) → [LocalLevelBound/CharactersOnBoxes](../../LocalLevelBound/CharactersOnBoxes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

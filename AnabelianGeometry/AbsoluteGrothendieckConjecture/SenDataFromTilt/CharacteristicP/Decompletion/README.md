@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [SenDataFromTilt/
 
 [Decompletion/Main](Main.lean) → [CharacteristicP/Theorem](../Theorem.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L35) at line 35
+## Statement of `matrixSupNorm_zero_tilt`
 
-~~~lean
-theorem ln_lin (hp3 : 3 ≤ p) (TD : CyclotomicTiltData p Cb) (hEm : normFieldLevelProps p TD)
-~~~
+In this directory, [Decompletion.Main](Main.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Construction.lean](Construction.lean#L22) at line 22
+- $\lbrace J : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem tilt_decompletion_product_basis_construction (hp3 : 3 ≤ p) (TD : CyclotomicTiltData p Cb) (hEm : normFieldLevelProps p TD)
-~~~
+The conclusion is
+
+$$
+\mathsf{matrixSupNorm} \thinspace ( 0 : J \to J \to \mathsf{Cb} ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem matrixSupNorm_zero_tilt
+    {J : Type} :
+    matrixSupNorm (0 : J → J → Cb) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Construction"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>SenDataFromTilt.CharacteristicP.Decompletion.Main"]
+    m2["GramMatrix"]
+    m3["ZeroBlock"]
+    m4["Theorem"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.Sen<br/>DataFromTilt.CharacteristicP.Decompletion.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Decompletion.Construction](Construction.lean) · [Decompletion.Main](Main.lean) · [Decompletion.GramMatrix](GramMatrix.lean) · [Decompletion.ZeroBlock](ZeroBlock.lean) · [CharacteristicP.Theorem](../Theorem.lean) · [Decompletion.Main](../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/SenDataFromTilt/CharacteristicP/Decompletion/Main.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 3 | [Decompletion/Main](Main.lean) → [Decompletion/Main](../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/SenDataFromTilt/CharacteristicP/Decompletion/Main.lean) |
 | Theorem.lean | 1 | [Decompletion/Main](Main.lean) → [CharacteristicP/Theorem](../Theorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

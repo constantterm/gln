@@ -16,17 +16,47 @@ One exit from this directory is [Ampleness](Ampleness.lean), imported by [Moduli
 
 [ComplexUniformisation/Ampleness](Ampleness.lean) → [TwistedShimuraVariety/Main](../TwistedShimuraVariety/Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Ampleness.lean](Ampleness.lean#L1581) at line 1581
+## Statement of `pt_eq_iff`
 
-~~~lean
-theorem amp : UnitarySimilitudeShimura.PoincareSeriesOnBall → UnitaryShimuraModels.HodgeBundleAmpleAlgebraic := by
-~~~
+In this directory, [ComplexUniformisation.RatioOfSections](RatioOfSections.lean#L885) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TangentPoints.lean](TangentPoints.lean#L1442) at line 1442
+- $\lbrace v \thinspace w \rbrace$
 
-~~~lean
-theorem snd_eq_zero_of_snd_generators_eq_zero (σ₀ : T →ₐ[ℂ] ℂ) (D₀ : FibreFrameUniformisation X d b σ₀.toRingHom) {V : X.A.Opens} (hV : IsAffineOpen V)
-~~~
+The conclusion is
+
+$$
+\mathsf{pt} \thinspace e \thinspace v = \mathsf{pt} \thinspace e \thinspace w \leftrightarrow - v + w \in \Lambda
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pt_eq_iff
+    {v w} :
+    pt e v = pt e w ↔ -v + w ∈ Λ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PullbackLocalSection"]
+    m1["RatioOfSections"]
+    m2["SectionsTensorBasic"]
+    m3["TorsionTranslation<br/>Multiplication"]
+    m4["FiniteCoverings"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SheavesOfModules.PullbackLocalSection](../../../../AlgebraicGeometry/CurvesAndAbelianSchemes/Definitions/SheavesOfModules/PullbackLocalSection.lean) · [ComplexUniformisation.RatioOfSections](RatioOfSections.lean) · [SheavesOfModules.SectionsTensorBasic](../../../../AlgebraicGeometry/CurvesAndAbelianSchemes/Definitions/SheavesOfModules/SectionsTensorBasic.lean) · [RiemannForm.TorsionTranslationMultiplication](../../../../AlgebraicGeometry/CurvesAndAbelianSchemes/Theorems/AbelianVarieties/RiemannForm/TorsionTranslationMultiplication.lean) · [ComplexUniformisation.FiniteCoverings](FiniteCoverings.lean)
 
 ## Files here
 
@@ -84,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | IntegralModels | 17 | [ComplexUniformisation/CMPointFrame](CMPointFrame.lean) → [IntegralModels/TorusHomomorphismLift](../IntegralModels/TorusHomomorphismLift.lean) |
 | UnitaryUniformisation | 9 | [ComplexUniformisation/AnalyticData](AnalyticData.lean) → [UnitaryUniformisation/CoframeAction](../UnitaryUniformisation/CoframeAction.lean) |
 | BailyBorel | 8 | [ComplexUniformisation/Ampleness](Ampleness.lean) → [BailyBorel/Koecher](../BailyBorel/Koecher.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

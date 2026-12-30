@@ -16,17 +16,70 @@ One exit from this directory is [GeneratingCurves](GeneratingCurves.lean), impor
 
 [ZarhinJacobians/GeneratingCurves](GeneratingCurves.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GeneratingCurves.lean](GeneratingCurves.lean#L13) at line 13
+## Statement of `eq_zero_of_effective_of_deg_eq_zero₄`
 
-~~~lean
-theorem zKOfGc_of (hGv : GenericValuesStatement) (hJG : JacobianPointsPassToProducts) : JacobianHasGeneratingPoints := by
-~~~
+In this directory, [ZarhinJacobians.EffectiveDegreeZero](EffectiveDegreeZero.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L12) at line 12
+- $\lbrace k \thinspace F : \mathsf{Type} \rbrace$
 
-~~~lean
-def UniversalDomainFiniteExtension : Prop :=
-~~~
+- $[ \mathsf{Field} \thinspace k ]$
+
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $[ \mathsf{Algebra} \thinspace k \thinspace F ]$
+
+- $( \mathsf{h1} : \forall V : \mathsf{HPlace} \thinspace k \thinspace F , V . \mathsf{deg} = 1 )$
+
+- $( D : \mathsf{HDiv} \thinspace k \thinspace F )$
+
+- $( \mathsf{h0} : 0 \le D )$
+
+- $( \mathsf{hd} : \mathsf{HDiv} . \mathsf{deg} \thinspace D = 0 )$
+
+The conclusion is
+
+$$
+D = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_zero_of_effective_of_deg_eq_zero₄
+    {k F : Type}
+    [Field k]
+    [Field F]
+    [Algebra k F]
+    (h1 : ∀ V : HPlace k F, V.deg = 1)
+    (D : HDiv k F)
+    (h0 : 0 ≤ D)
+    (hd : HDiv.deg D = 0) :
+    D = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["EffectiveDegreeZero"]
+    m2["BasicProperties"]
+    m3["PrincipalDegreeZero"]
+    m4["PrincipalDivisorDescent"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ZarhinJacobians.Statement](Statement.lean) · [ZarhinJacobians.EffectiveDegreeZero](EffectiveDegreeZero.lean) · [Curves.BasicProperties](../../CurvesGoodReduction/Curves/BasicProperties.lean) · [Curves.PrincipalDegreeZero](../../CurvesGoodReduction/Curves/PrincipalDegreeZero.lean) · [ZarhinJacobians.PrincipalDivisorDescent](PrincipalDivisorDescent.lean) · [DivisorPushforward.Main](../../EllipticCurves/DivisorPushforward/Main.lean)
 
 ## Files here
 
@@ -75,5 +128,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [ZarhinJacobians/GeneratingCurves](GeneratingCurves.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) |
 | AdjointMaps | 1 | [ZarhinJacobians/IntegralMatrices](IntegralMatrices.lean) → [AdjointMaps/DoubleAdjoint](../AdjointMaps/DoubleAdjoint.lean) |
 | EllipticCurves | 1 | [ZarhinJacobians/EffectiveDegreeZero](EffectiveDegreeZero.lean) → [DivisorPushforward/Main](../../EllipticCurves/DivisorPushforward/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

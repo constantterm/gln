@@ -16,17 +16,42 @@ One exit from this directory is [Period/Tube](Period/Tube.lean), imported by [Cr
 
 [Period/Tube](Period/Tube.lean) → [Vectors/Incidence](../Crossing/Vectors/Incidence.lean) → … 14 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Period/Tube.lean](Period/Tube.lean#L91) at line 91
+## Statement of `exists_log`
 
-~~~lean
-theorem mem_lattice (big : (10 * n) ^ 6 ≤ ℓ) (m : z ∈ tube K n j) {s}
-~~~
+In this directory, [Leaf.Defs](Defs.lean#L22) gives the following theorem. Section variables and instances remain in scope.
 
-From [Weight/Approximation.lean](Weight/Approximation.lean#L219) at line 219
+The conclusion is
 
-~~~lean
-theorem IsPeriod.exists_rooted (h : IsPeriod U w) (s : Steady U) (p : Above U w) {η : ℝ} (e : 0 < η) : ∃ v, Rooted U v ∧ ∀ z ∈ U, w z ≤ v z ∧ pw η * v z ≤ w z := by
-~~~
+$$
+\exists \alpha \thinspace \pi : \mathsf{Fin} \thinspace n \to K , \forall i \thinspace j , \mathsf{log} \thinspace ( z . \mathsf{entry} \thinspace i \thinspace j ) = \alpha \thinspace i \cdot \pi \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_log :
+    ∃ α π : Fin n → K, ∀ i j, log (z.entry i j) = α i * π j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RootsOfUnity"]
+    m1["Leaf.Defs"]
+    m2["Base"]
+    m3["Kummer.Defs"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Leaf.RootsOfUnity](RootsOfUnity.lean) · [Leaf.Defs](Defs.lean) · [Period.Base](Period/Base.lean) · [Kummer.Defs](../Local/Kummer/Defs.lean)
 
 ## Subdirectories
 
@@ -80,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HodgeMetric | 5 | [Weight/Approximation](Weight/Approximation.lean) → [Points/IncidenceFunctions](../HodgeMetric/Points/IncidenceFunctions.lean) |
 | Local | 5 | [Leaf/Defs](Defs.lean) → [Kummer/Defs](../Local/Kummer/Defs.lean) |
 | Sheets | 2 | [Affinoid/LogarithmExponential](Affinoid/LogarithmExponential.lean) → [Sheets/GenericPointOffGraphs](../Sheets/GenericPointOffGraphs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

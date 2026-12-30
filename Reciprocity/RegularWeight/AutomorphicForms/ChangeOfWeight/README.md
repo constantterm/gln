@@ -16,17 +16,63 @@ One exit from this directory is [Statement](Statement.lean), imported by [PadicH
 
 [ChangeOfWeight/Statement](Statement.lean) → [BlockWeights/ProductInductionLaws](../../PadicHodgeTheory/BlockWeights/ProductInductionLaws.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L1354) at line 1354
+## Statement of `ex_eq_one`
 
-~~~lean
-theorem locp_holds : LocalAtPImplication := fun hF => LocalPairingExistence.locP hF
-~~~
+In this directory, [ChangeOfWeight.Statement](Statement.lean#L866) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntegralGroupAlgebra.lean](IntegralGroupAlgebra.lean#L318) at line 318
+- $\lbrace \zeta : \mathsf{Ql} \thinspace l \rbrace$
 
-~~~lean
-theorem congruenceModPowerImplication_holds : CongruenceModPowerImplication := by
-~~~
+- $\lbrace M : \mathbb{N} \rbrace$
+
+- $[ \mathsf{NeZero} \thinspace M ]$
+
+- $( h \zeta : \mathbf{N1} \thinspace \zeta \thinspace M )$
+
+- $( c : \mathsf{ZMod} \thinspace M )$
+
+Here $\mathbf{N1}$ denotes `IsPrimitiveRoot`.
+
+The conclusion is
+
+$$
+\mathsf{ex} \thinspace \zeta \thinspace M \thinspace c = 1 \leftrightarrow c = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex_eq_one
+    {ζ : Ql l}
+    {M : ℕ}
+    [NeZero M]
+    (hζ : IsPrimitiveRoot ζ M)
+    (c : ZMod M) :
+    ex ζ M c = 1 ↔ c = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AbstractDatum"]
+    m1["ChangeOfWeight.Statement"]
+    m2["SmallIwahoriLevels"]
+    m3["HarrisTrick.Statement"]
+    m4["IntegralGroupAlgebra"]
+    m5["WeightTwoCongruence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[DefiniteUnitaryGroups.AbstractDatum](../../../../Functoriality/SmallRank/AutomorphicForms/DefiniteUnitaryGroups/AbstractDatum.lean) · [ChangeOfWeight.Statement](Statement.lean) · [DefiniteUnitaryGroups.SmallIwahoriLevels](../../../../Functoriality/SmallRank/AutomorphicForms/DefiniteUnitaryGroups/SmallIwahoriLevels.lean) · [HarrisTrick.Statement](../../../../Functoriality/SmallRank/GaloisRepresentations/HarrisTrick/Statement.lean) · [ChangeOfWeight.IntegralGroupAlgebra](IntegralGroupAlgebra.lean) · [ChangeOfWeight.WeightTwoCongruence](WeightTwoCongruence.lean)
 
 ## Files here
 
@@ -56,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NumberFields | 5 | [ChangeOfWeight/IntegralGroupAlgebra](IntegralGroupAlgebra.lean) → [CyclicTowers/GrunwaldWangStep](../../NumberFields/CyclicTowers/GrunwaldWangStep.lean) |
 | HeckeAlgebras | 1 | [ChangeOfWeight/IntegralGroupAlgebra](IntegralGroupAlgebra.lean) → [TaylorWilesLevel/DiamondOperators](../../HeckeAlgebras/TaylorWilesLevel/DiamondOperators.lean) |
 | PadicHodgeTheory | 1 | [ChangeOfWeight/Statement](Statement.lean) → [BlockWeights/ProductInductionLaws](../../PadicHodgeTheory/BlockWeights/ProductInductionLaws.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

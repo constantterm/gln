@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Units/OperatorAc
 
 [WickMacMahon/Main](Main.lean) → [OperatorAction/Main](../OperatorAction/Main.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L44) at line 44
+## Statement of `rem_small`
 
-~~~lean
-theorem geo_top (γ : Fin s → ℤ_[p]) {B : Matrix (Fin s) (Fin s) ℤ_[p]} (hB : IsUnit B.det) :
-~~~
+In this directory, [WickMacMahon.NewtonIdentities](NewtonIdentities.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WickSeries.lean](WickSeries.lean#L42) at line 42
+- $( h : N \le k )$
 
-~~~lean
-theorem geo_wick (μ : J → κ ⊕ κ →₀ ℕ) (m : J → ι ⊕ ι →₀ ℕ) (r : J → PowerSeries ℂ_[p]) (hr : ∀ j, Tame (ι := Unit) (r j))
-~~~
+The conclusion is
+
+$$
+\mathsf{rem} \thinspace L \thinspace N = X^{N} \land \mathsf{grad} \thinspace L \thinspace N = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rem_small
+    (h : N ≤ k) :
+    rem L N = X ^ N ∧ grad L N = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["NewtonIdentities"]
+    m2["MasterTheorem"]
+    m3["NormalOrdering"]
+    m4["WickSeries"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[OperatorAction.Defs](../OperatorAction/Defs.lean) · [WickMacMahon.NewtonIdentities](NewtonIdentities.lean) · [WickMacMahon.MasterTheorem](MasterTheorem.lean) · [OperatorAction.NormalOrdering](../OperatorAction/NormalOrdering.lean) · [WickMacMahon.WickSeries](WickSeries.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | OperatorAction | 1 | [WickMacMahon/Main](Main.lean) → [OperatorAction/Main](../OperatorAction/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,56 @@ One exit from this directory is [Ball](Ball.lean), imported by [AutomorphicForms
 
 [HaarMeasure/Ball](Ball.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Ball.lean](Ball.lean#L21) at line 21
+## Statement of `inv_eq`
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.haarBall_holds : ArtinGalois.EllipticWhittakerLocal.HaarBall := by
-~~~
+In this directory, [HaarMeasure.CompactSubgroupProbability](CompactSubgroupProbability.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CompactSubgroupProbability.lean](CompactSubgroupProbability.lean#L53) at line 53
+- $[ \mathsf{CompactSpace} \thinspace G ]$
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.DensityOnCountableFamily.haarPEx_holds : ArtinGalois.AutomorphicHeckeAnalysis.DensityOnCountableFamily.HaarPEx := by
-~~~
+- $( \mu : \mathsf{Measure} \thinspace G )$
+
+- $[ \mathsf{IsHaarMeasure} \thinspace \mu ]$
+
+- $[ \mathbf{N1} \thinspace \mu ]$
+
+Here $\mathbf{N1}$ denotes `IsProbabilityMeasure`.
+
+The conclusion is
+
+$$
+\mu . \mathsf{inv} = \mu
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inv_eq
+    [CompactSpace G]
+    (μ : Measure G)
+    [IsHaarMeasure μ]
+    [IsProbabilityMeasure μ] :
+    μ.inv = μ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SpectralKernel"]
+    m1["CompactSubgroup<br/>Probability"]
+    m2["SpecialVector"]
+    m3["Part01"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[LocalKernels.SpectralKernel](../../Statements/LocalKernels/SpectralKernel.lean) · [HaarMeasure.CompactSubgroupProbability](CompactSubgroupProbability.lean) · [KirillovModel.SpecialVector](../../PadicGroups/KirillovModel/SpecialVector.lean) · [Assembly.Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean)
 
 ## Files here
 
@@ -59,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [HaarMeasure/UnitaryGroup](UnitaryGroup.lean) → [LocalTheory/InfinitePlace](../../Assembly/LocalTheory/InfinitePlace.lean) |
 | PadicGroups | 1 | [HaarMeasure/CompactSubgroupProbability](CompactSubgroupProbability.lean) → [KirillovModel/SpecialVector](../../PadicGroups/KirillovModel/SpecialVector.lean) |
 | SolubleLayers | 1 | [HaarMeasure/Ball](Ball.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

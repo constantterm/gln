@@ -16,17 +16,74 @@ One exit from this directory is [Eigenvector](Eigenvector.lean), imported by [Ab
 
 [PeriodVanishing/Eigenvector](Eigenvector.lean) → [CyclotomicCharacter/FullSpaceImage](../../../ProPGrothendieckConjecture/AbsoluteGenusZero/CyclotomicCharacter/FullSpaceImage.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Eigenvector.lean](Eigenvector.lean#L45) at line 45
+## Statement of `transferLiftPeriodsVanish_holds`
 
-~~~lean
-theorem period_frobenius_eigenvector (hC3 : C3) (hBd : Bd) (hG4 : G4) {l f : ℕ} [Fact l.Prime] {k : FinitePadicSubfield l} {ρ : ℝ} {R Ω κ B : Type}
-~~~
+In this directory, [PeriodVanishing.PeriodsOfLift](PeriodsOfLift.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L22) at line 22
+$$
+( \mathsf{hCT} : \mathsf{DimensionCount}_{3} )
+$$
 
-~~~lean
-theorem equivariantMapCount_of_statements (hG0 : PadicSections.G.SectionDatumSenTheory.G0) (hG4 : G4) (hN1 : N1) (hW2 : W2) (hU4 : U4)
-~~~
+- $( \mathsf{hDa} : \mathbf{N1} )$
+
+$$
+( \mathsf{hFu} : \mathsf{SizeBounds}_{2} )
+$$
+
+- $( \mathsf{hC3} : \mathsf{C3} )$
+
+- $( \mathsf{hBd} : \mathsf{Bd} )$
+
+- $( \mathsf{hG4} : \mathsf{G4} )$
+
+- $( \mathsf{hU4} : \mathsf{U4} )$
+
+- $( \mathsf{hK1} : \mathsf{K1} )$
+
+Here $\mathbf{N1}$ denotes `EquivariantMapCountData`, $\mathbf{N2}$ denotes `TransferLiftPeriodsVanish`.
+
+The conclusion is
+
+$$
+\mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem transferLiftPeriodsVanish_holds
+    (hCT : DimensionCount₃)
+    (hDa : EquivariantMapCountData)
+    (hFu : SizeBounds₂)
+    (hC3 : C3)
+    (hBd : Bd)
+    (hG4 : G4)
+    (hU4 : U4)
+    (hK1 : K1) :
+    TransferLiftPeriodsVanish
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Eigenvector"]
+    m1["PeriodsOfLift"]
+    m2["LiftExistence"]
+    m3["PullbackInSpan"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PeriodVanishing.Eigenvector](Eigenvector.lean) · [PeriodVanishing.PeriodsOfLift](PeriodsOfLift.lean) · [LatticeTransfer.LiftExistence](../../GaloisRepresentations/LatticeTransfer/LiftExistence.lean) · [LatticeTransfer.PullbackInSpan](../../GaloisRepresentations/LatticeTransfer/PullbackInSpan.lean) · [PeriodVanishing.Main](Main.lean)
 
 ## Files here
 
@@ -54,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [PeriodVanishing/Main](Main.lean) → [CurveModels/Part05](../../Assembly/CurveModels/Part05.lean) |
 | ProPGrothendieckConjecture | 1 | [PeriodVanishing/Eigenvector](Eigenvector.lean) → [CyclotomicCharacter/FullSpaceImage](../../../ProPGrothendieckConjecture/AbsoluteGenusZero/CyclotomicCharacter/FullSpaceImage.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

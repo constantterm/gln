@@ -16,17 +16,49 @@ One exit from this directory is [Defs](Defs.lean), imported by [ModuliSpaces/Iwa
 
 [IsogenyChains/Defs](Defs.lean) → [IwahoriModels/Main](../../ModuliSpaces/IwahoriModels/Main.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L1287) at line 1287
+## Statement of `cond_iff`
 
-~~~lean
-theorem inv_der {G : PointSubfunctor Y} (hG : G.IsGrp) (u : Y.P B)
-~~~
+In this directory, [IsogenyChains.Defs](Defs.lean#L1036) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InfiniteLevelSubspaces.lean](InfiniteLevelSubspaces.lean#L411) at line 411
+- $( x_{1} : D . X_{0}^{\prime} . X . P \thinspace ( \mathsf{DualNumber} \thinspace \kappa ) )$
 
-~~~lean
-theorem chain_step_isogeny_degree (K : IwahoriModel.LocalIsogenyCalculus) (C : IsogenyChainAtPlace L w t X c J) {a a' : ℕ} (b : O) (ρ : Hom (C.y a).Y.X (C.y a').Y.X)
-~~~
+The conclusion is
+
+$$
+\mathsf{Cond} \thinspace D \thinspace I \thinspace x_{1} \leftrightarrow \mathsf{Gd} \thinspace D \thinspace I \thinspace x_{1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cond_iff
+    (x₁ : D.X₀'.X.P (DualNumber κ)) :
+    Cond D I x₁ ↔ Gd D I x₁
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SchemeCriteria"]
+    m1["Defs"]
+    m2["MemLp"]
+    m3["BaseChange"]
+    m4["CompositeDeterminants"]
+    m5["FiniteAlgebra<br/>Localisation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[IsogenyChains.SchemeCriteria](SchemeCriteria.lean) · [IsogenyChains.Defs](Defs.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [AbelianSchemes.BaseChange](../../../../Functoriality/SmallRank/AbelianVarieties/AbelianSchemes/BaseChange.lean) · [IsogenyChains.CompositeDeterminants](CompositeDeterminants.lean) · [IsogenyChains.FiniteAlgebraLocalisation](FiniteAlgebraLocalisation.lean)
 
 ## Files here
 
@@ -68,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MonogenicSubgroups | 5 | [IsogenyChains/Defs](Defs.lean) → [MonogenicSubgroups/MarkedPoints](../MonogenicSubgroups/MarkedPoints.lean) |
 | HeckeAlgebras | 2 | [IsogenyChains/Defs](Defs.lean) → [OrdinaryCount/Degrees](../../HeckeAlgebras/OrdinaryCount/Degrees.lean) |
 | Lattices | 2 | [IsogenyChains/Defs](Defs.lean) → [Flags/FlagAdaptedLatticeBasis](../../Lattices/Flags/FlagAdaptedLatticeBasis.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,44 @@ One exit from this directory is [MeasurableFamilies](MeasurableFamilies.lean), i
 
 [Flags/MeasurableFamilies](MeasurableFamilies.lean) → [Systems/Completeness](../../../FiniteCovers/Algebraicity/Systems/Completeness.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MeasurableFamilies.lean](MeasurableFamilies.lean#L84) at line 84
+## Statement of `le_const_iff`
 
-~~~lean
-theorem integrates_integral_pair {y z : Ω → Flag α} {a' b'} (h : ∀ ω, (y ω).LawSupportedIn (Icc a b)) (k : ∀ ω, (z ω).LawSupportedIn (Icc a' b'))
-~~~
+In this directory, [Flags.Basic](Basic.lean#L12) gives the following theorem. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L258) at line 258
+The conclusion is
 
-~~~lean
-theorem Bdd.jensen (h : Bdd y) (l : c * rk A ≤ y.meanOn A) : rk A * exp c ≤ (flagExp y).mean := by
-~~~
+$$
+y \le \mathsf{const} \thinspace b \leftrightarrow \forall t \gt b , y \thinspace t = \bot
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_const_iff :
+    y ≤ const b ↔ ∀ t > b, y t = ⊥
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Basic"]
+    m2["MeasurableFamilies"]
+    m3["SupermodularFlag"]
+    m4["FiniteSums"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Flags.Defs](Defs.lean) · [Flags.Basic](Basic.lean) · [Flags.MeasurableFamilies](MeasurableFamilies.lean) · [Flags.SupermodularFlag](SupermodularFlag.lean) · [Flags.FiniteSums](FiniteSums.lean)
 
 ## Files here
 
@@ -64,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MaassForms | 2 | [Flags/Basic](Basic.lean) → [LargeNumbers/Event](../../../MaassForms/RemoteFields/LargeNumbers/Event.lean) |
 | RankTwo | 2 | [Flags/FiniteSums](FiniteSums.lean) → [Shadows/SupermodularFlags](../../../RankTwo/Planes/Shadows/SupermodularFlags.lean) |
 | SteinbergRankThree | 2 | [Flags/MeasurableFamilies](MeasurableFamilies.lean) → [ReaderField/ExchangeAutomorphism](../../../SteinbergRankThree/Frames/ReaderField/ExchangeAutomorphism.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

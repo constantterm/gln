@@ -16,17 +16,45 @@ One exit from this directory is [ExponentialEntryBound](ExponentialEntryBound.le
 
 [SymmetricSpaceMinors/ExponentialEntryBound](ExponentialEntryBound.lean) → [AutomorphicFamilies/MostowDecomposition](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/MostowDecomposition.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ExponentialEntryBound.lean](ExponentialEntryBound.lean#L233) at line 233
+## Statement of `map_conj_aY_eq_neg`
 
-~~~lean
-theorem boundAtPolarPoints_holds : BoundAtPolarPoints := by
-~~~
+In this directory, [SymmetricSpaceMinors.DeterminantOfExponential](DeterminantOfExponential.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CornerMinors.lean](CornerMinors.lean#L123) at line 123
+- $( Y : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace \mathbb{R} )$
 
-~~~lean
-theorem relevantOrbitMinorIndex_holds : RelevantOrbitMinorIndex := by
-~~~
+The conclusion is
+
+$$
+( \mathsf{aY} \thinspace Y ) . \mathsf{map} \thinspace ( \mathsf{starRingEnd} \thinspace \mathbb{C} ) = - \mathsf{aY} \thinspace Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem map_conj_aY_eq_neg
+    (Y : Matrix (Fin N) (Fin N) ℝ) :
+    (aY Y).map (starRingEnd ℂ) = -aY Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EntryBoundByMinors"]
+    m1["DeterminantOfExponential"]
+    m2["MinorProduct<br/>Differentiable"]
+    m3["UnitaryConjugationNorm"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SymmetricSpaceMinors.EntryBoundByMinors](EntryBoundByMinors.lean) · [SymmetricSpaceMinors.DeterminantOfExponential](DeterminantOfExponential.lean) · [SymmetricSpaceMinors.MinorProductDifferentiable](MinorProductDifferentiable.lean) · [SymmetricSpaceMinors.UnitaryConjugationNorm](UnitaryConjugationNorm.lean)
 
 ## Files here
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TraceFormula | 4 | [SymmetricSpaceMinors/CornerMinors](CornerMinors.lean) → [IrrelevantOrbits/Stability](../../TraceFormula/IrrelevantOrbits/Stability.lean) |
 | AutomorphicForms | 2 | [SymmetricSpaceMinors/DeterminantBound](DeterminantBound.lean) → [SystemExistence/ArchimedeanPiece](../../AutomorphicForms/SystemExistence/ArchimedeanPiece.lean) |
 | SolubleLayers | 1 | [SymmetricSpaceMinors/ExponentialEntryBound](ExponentialEntryBound.lean) → [AutomorphicFamilies/MostowDecomposition](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/MostowDecomposition.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

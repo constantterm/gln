@@ -16,17 +16,48 @@ One exit from this directory is [Blocks](Blocks.lean), imported by [Boundary/Lat
 
 [Ends/Blocks](Blocks.lean) → [LatticeCount/BlockTriangular](../../Boundary/LatticeCount/BlockTriangular.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Blocks.lean](Blocks.lean#L120) at line 120
+## Statement of `conj_rad`
 
-~~~lean
-theorem denseRange_toPl_algebraMap [Fintype J] : DenseRange fun w : J → K => toSupportedOnPlaces T (algebraMap K _ ∘ w) :=
-~~~
+In this directory, [Ends.BigCell](BigCell.lean#L111) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CellTrace.lean](CellTrace.lean#L155) at line 155
+- $( m : \mathsf{LeviBlockGroup} \thinspace n \thinspace ( \mathsf{Af} \thinspace K ) )$
 
-~~~lean
-theorem Side.isCellTrace (lev : IsLev p S) : X.IsCellTrace S b (X.cellTr n R S b) := by
-~~~
+- $( w )$
+
+The conclusion is
+
+$$
+\exists z , \mathsf{rad} \thinspace b \thinspace z = ( \mathsf{levi} \thinspace m )^{-1} \cdot \mathsf{rad} \thinspace b \thinspace w \cdot \mathsf{levi} \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_rad
+    (m : LeviBlockGroup n (Af K))
+    (w) :
+    ∃ z, rad b z = (levi m)⁻¹ * rad b w * levi m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LeviCoefficients"]
+    m1["BigCell"]
+    m2["Functions"]
+    m3["Block"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Ends.LeviCoefficients](LeviCoefficients.lean) · [Ends.BigCell](BigCell.lean) · [Ends.Functions](Functions.lean) · [OpenFace.Block](../../../EveryField/PatchedComplexes/OpenFace/Block.lean)
 
 ## Files here
 
@@ -71,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryField | 6 | [Ends/AffineBundle](AffineBundle.lean) → [Duality/TraceUniqueness](../../../EveryField/Operators/Duality/TraceUniqueness.lean) |
 | AllFieldsProofs | 1 | [Ends/Shapiro](Shapiro.lean) → [EmptySupport/FlagTransitivity](../../../../AllFieldsProofs/PatchedComplexes/ArithmeticHomologyFiniteness/EmptySupport/FlagTransitivity.lean) |
 | Control | 1 | [Ends/PartitionsOfUnity](PartitionsOfUnity.lean) → [Control/InducedFibre](../Control/InducedFibre.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

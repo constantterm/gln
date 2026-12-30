@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Heights/Complete
 
 [Filters/Main](Main.lean) → [CompleteSystems/Main](../../../CompleteSystems/Main.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L25) at line 25
+## Statement of `mul_rev`
 
-~~~lean
-theorem Legs.hasExactBlocks {𝓛 : Legs S j} {𝓢 : Surface 𝓛.K 𝓛.Q.toSample.P} (F : 𝓛.Fits 𝓢) (h : 𝓛.HasFrames) : 𝓛.HasExactBlocks F.frames :=
-~~~
+In this directory, [Filters.FlatFibreFrames](FlatFibreFrames.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Generic/BoxCovers.lean](Generic/BoxCovers.lean#L133) at line 133
+- $( a : \mathsf{Fin} \thinspace 2 \to \mathbb{R} )$
 
-~~~lean
-theorem absorbed_of_pows {𝓕 : Varieties (fun _ : ℕ => Ω) (Fin 2)} {B T κ} {a : Fin 2 → ℝ} (b : 𝓕.Box B a) (a0 : ∀ i, 0 < a i) (t : 𝓕.Over T) (p : ∀ n, 0 < κ n)
-~~~
+- $( i )$
+
+The conclusion is
+
+$$
+a \thinspace i \cdot a \thinspace i . \mathsf{rev} = a \thinspace 0 \cdot a \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mul_rev
+    (a : Fin 2 → ℝ)
+    (i) :
+    a i * a i.rev = a 0 * a 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Filters.Basic"]
+    m1["FlatFibreFrames"]
+    m2["AlgebraicLattices"]
+    m3["Cuts.Basic"]
+    m4["FlatProducts"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Filters.Basic](Basic.lean) · [Filters.FlatFibreFrames](FlatFibreFrames.lean) · [Generic.AlgebraicLattices](Generic/AlgebraicLattices.lean) · [Cuts.Basic](../../../../Foundations/Cuts/Basic.lean) · [Filters.FlatProducts](FlatProducts.lean)
 
 ## Subdirectories
 
@@ -78,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SignComparison | 5 | [Generic/CuttingBlocks](Generic/CuttingBlocks.lean) → [Width/RotationInvariance](../../../../SignComparison/Twist/Width/RotationInvariance.lean) |
 | CompleteSystems | 2 | [Filters/Main](Main.lean) → [CompleteSystems/Main](../../../CompleteSystems/Main.lean) |
 | MainComponent | 1 | [Filters/Main](Main.lean) → [Ruzsa/ExactFrames](../../../../MainComponent/Ruzsa/ExactFrames.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

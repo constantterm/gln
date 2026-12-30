@@ -16,17 +16,49 @@ One exit from this directory is [Descent](Descent.lean), imported by [AbsoluteGr
 
 [FormDescent/Descent](Descent.lean) → [TransportRankOne/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Descent.lean](Descent.lean#L16) at line 16
+## Statement of `h2_Desc_atEveryPrime`
 
-~~~lean
-theorem h2_Desc_atEveryPrime (hEx : GenusZeroDataExistAtEveryPrime p) : weightFormsDescendAtEveryPrime p := by
-~~~
+In this directory, [FormDescent.Descent](Descent.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EigensectionsInKernel.lean](EigensectionsInKernel.lean#L13) at line 13
+- $( \mathsf{hEx} : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem eigensectionMemKerOnTranslate_holds_atEveryPrime (hEx : GenusZeroDataExistAtEveryPrime p) (hFun : FunAuxiliaryStatement p) (hO : RestrictionToSigmaRingHom p) (hCL : ClassesOfPointAtEveryPrime p)
-~~~
+Here $\mathbf{N1}$ denotes `GenusZeroDataExistAtEveryPrime`, $\mathbf{N2}$ denotes `weightFormsDescendAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem h2_Desc_atEveryPrime
+    (hEx : GenusZeroDataExistAtEveryPrime p) :
+    weightFormsDescendAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntertwiningActions"]
+    m1["Descent"]
+    m2["PullbackOfForm"]
+    m3["WeightOneCombinations"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FormDescent.IntertwiningActions](IntertwiningActions.lean) · [FormDescent.Descent](Descent.lean) · [FormDescent.PullbackOfForm](PullbackOfForm.lean) · [FormDescent.WeightOneCombinations](WeightOneCombinations.lean) · [TransportRankOne.Main](../Main.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 2 | [FormDescent/Descent](Descent.lean) → [TransportRankOne/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [Algebraicity/Fun
 
 [DivisibilityMarkings/Main](Main.lean) → [FunctionWithPoles/Main](../FunctionWithPoles/Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L110) at line 110
+## Statement of `of_mem_window`
 
-~~~lean
-theorem legsTheorem : DivisibilityMarkingTheorem := fun X A n n₀ => by
-~~~
+In this directory, [DivisibilityMarkings.PrimaryQuotientAscent](PrimaryQuotientAscent.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L9) at line 9
+- $\lbrace L : \mathbb{R} \rbrace$
 
-~~~lean
-structure MarkedPrimeParameters (I : Index) (X : Primes) where
-~~~
+- $\lbrace p : \mathbb{N} \rbrace$
+
+- $( h : p \in \mathsf{window} \thinspace L )$
+
+The conclusion is
+
+$$
+p . \mathsf{Prime} \land L \le p \land \mathsf{Real} . \mathsf{log} \thinspace p \le L + 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem of_mem_window
+    {L : ℝ}
+    {p : ℕ}
+    (h : p ∈ window L) :
+    p.Prime ∧ L ≤ p ∧ Real.log p ≤ L + 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RandomSamples"]
+    m1["PrimaryQuotientAscent"]
+    m2["ScaleSequence"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[DivisibilityMarkings.RandomSamples](RandomSamples.lean) · [DivisibilityMarkings.PrimaryQuotientAscent](PrimaryQuotientAscent.lean) · [DivisibilityMarkings.ScaleSequence](ScaleSequence.lean) · [DivisibilityMarkings.Main](Main.lean)
 
 ## Files here
 
@@ -74,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FunctionWithPoles | 2 | [DivisibilityMarkings/Main](Main.lean) → [FunctionWithPoles/Main](../FunctionWithPoles/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

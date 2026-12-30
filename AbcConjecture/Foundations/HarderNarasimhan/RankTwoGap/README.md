@@ -16,17 +16,47 @@ One exit from this directory is [Limit](Limit.lean), imported by [JetTheory/Rank
 
 [RankTwoGap/Limit](Limit.lean) → [RankTwo/Frobenius](../../JetTheory/RankTwo/Frobenius.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Limit.lean](Limit.lean#L174) at line 174
+## Statement of `topGap_eq`
 
-~~~lean
-theorem exists_best_seq (N : Finset (OnePoint (ZMod p))) :
-~~~
+In this directory, [RankTwoGap.FrobeniusSubstitution](FrobeniusSubstitution.lean#L59) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrobeniusSubstitution.lean](FrobeniusSubstitution.lean#L171) at line 171
+- $( h : \mathsf{IsBest} \thinspace a \thinspace N \thinspace f \thinspace g )$
 
-~~~lean
-theorem isBest_expand {a : OnePoint (ZMod p) → ℕ} (ha : ∀ v, Even (a v)) {N : Finset (OnePoint (ZMod p))}
-~~~
+The conclusion is
+
+$$
+\mathsf{topGap} \thinspace a \thinspace N = \mathsf{lineGap} \thinspace a \thinspace N \thinspace f \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem topGap_eq
+    (h : IsBest a N f g) :
+    topGap a N = lineGap a N f g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Splitting"]
+    m1["FrobeniusSubstitution"]
+    m2["Limit"]
+    m3["Frobenius"]
+    m4["Bundle"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[RankTwo.Splitting](../../JetTheory/RankTwo/Splitting.lean) · [RankTwoGap.FrobeniusSubstitution](FrobeniusSubstitution.lean) · [RankTwoGap.Limit](Limit.lean) · [RankTwo.Frobenius](../../JetTheory/RankTwo/Frobenius.lean) · [GradedStructure.Bundle](../../JetTheory/GradedStructure/Bundle.lean)
 
 ## Files here
 
@@ -52,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | JetTheory | 1 | [RankTwoGap/Limit](Limit.lean) → [RankTwo/Frobenius](../../JetTheory/RankTwo/Frobenius.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

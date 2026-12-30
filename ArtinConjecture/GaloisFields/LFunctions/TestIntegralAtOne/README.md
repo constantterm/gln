@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [TestIntegralAtOne/Main](Main.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L137) at line 137
+## Statement of `mirab_eq`
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.x4one_holds : ArtinGalois.EllipticWhittakerLocal.X4one := by
-~~~
+In this directory, [TestIntegralAtOne.MirabolicElements](MirabolicElements.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PointwiseIdentity.lean](PointwiseIdentity.lean#L123) at line 123
+- $( h : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace m ) \thinspace ( \mathsf{Fin} \thinspace m ) \thinspace x . K )$
 
-~~~lean
-theorem pointwise (D : LocalCorrespondence.Ms x) {V : Set (Matrix (Fin (m + 1)) (Fin (m + 1)) x.K)} (hc : IsCompact V)
-~~~
+- $( c : \mathsf{Fin} \thinspace m \to x . K )$
+
+Here $\mathbf{N1}$ denotes `mirabolicMatrix`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace h \thinspace c = \mathsf{B4} \thinspace h \thinspace c \thinspace 0 \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mirab_eq
+    (h : Matrix (Fin m) (Fin m) x.K)
+    (c : Fin m → x.K) :
+    mirabolicMatrix h c = B4 h c 0 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ColumnSupport"]
+    m1["MirabolicElements"]
+    m2["InertMean"]
+    m3["MeasureTransport"]
+    m4["LastRowSlice"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[DeepLevelTestFunctions.ColumnSupport](../../PadicGroups/DeepLevelTestFunctions/ColumnSupport.lean) · [TestIntegralAtOne.MirabolicElements](MirabolicElements.lean) · [LocalIdentity.InertMean](../../PadicGroups/LocalIdentity/InertMean.lean) · [WhittakerInversion.MeasureTransport](../../PadicGroups/WhittakerInversion/MeasureTransport.lean) · [TestIntegralAtOne.LastRowSlice](LastRowSlice.lean)
 
 ## Files here
 
@@ -58,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NonsplitZetaConvergence | 1 | [TestIntegralAtOne/UnitDeterminant](UnitDeterminant.lean) → [NonsplitZetaConvergence/BoxMeasure](../NonsplitZetaConvergence/BoxMeasure.lean) |
 | PadicGroups | 1 | [TestIntegralAtOne/PointwiseIdentity](PointwiseIdentity.lean) → [WhittakerAverage/KirillovInjectivity](../../PadicGroups/WhittakerAverage/KirillovInjectivity.lean) |
 | SolubleLayers | 1 | [TestIntegralAtOne/Main](Main.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

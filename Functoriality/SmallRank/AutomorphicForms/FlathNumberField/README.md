@@ -16,17 +16,49 @@ One exit from this directory is [AdeleRing](AdeleRing.lean), imported by [AllFie
 
 [FlathNumberField/AdeleRing](AdeleRing.lean) → [Rationality/RestrictedProductExistence](../../../../Results/AllFields/Rationality/RestrictedProductExistence.lean) → [Rationality/Main](../../../../Results/AllFields/Rationality/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AdeleRing.lean](AdeleRing.lean#L1067) at line 1067
+## Statement of `mem_ΓL`
 
-~~~lean
-theorem continuous_complexPlaceEmbedding (w : CP K) : Continuous (jC (ι := Fin n) w) := by
-~~~
+In this directory, [FlathNumberField.AdeleRing](AdeleRing.lean#L683) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L317) at line 317
+- $\lbrace g : \mathsf{GG} \thinspace F \thinspace n \rbrace$
 
-~~~lean
-theorem flC (π : Cusp K (Fin n)) (w) : ∃ M, Tw M ∧ IsIrreducibleAdmissibleLieKModule M ∧ π.fin ⊆ Submodule.span ℂ {φ | ∃ T, IsGKModuleMap (jC w) M π.1 T ∧
-~~~
+The conclusion is
+
+$$
+g \in \Gamma 1 \thinspace F \thinspace ( \mathsf{Fin} \thinspace n ) \leftrightarrow \exists \gamma , \mathsf{rG} \thinspace \gamma = g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_ΓL
+    {g : GG F n} :
+    g ∈ Γ1 F (Fin n) ↔ ∃ γ, rG γ = g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HilbertSpace"]
+    m1["AdeleRing"]
+    m2["Statement"]
+    m3["TestFunctions"]
+    m4["Main"]
+    m5["Restricted<br/>ProductExistence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FlathNumberField.HilbertSpace](HilbertSpace.lean) · [FlathNumberField.AdeleRing](AdeleRing.lean) · [FlathNumberField.Statement](Statement.lean) · [FlathNumberField.TestFunctions](TestFunctions.lean) · [FlathNumberField.Main](Main.lean) · [Rationality.RestrictedProductExistence](../../../../Results/AllFields/Rationality/RestrictedProductExistence.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TraceFormula | 14 | [FlathNumberField/AdeleRing](AdeleRing.lean) → [GeneralisedEigenfunctions/PointwiseOperators](../../TraceFormula/GeneralisedEigenfunctions/PointwiseOperators.lean) |
 | ArtinConjecture | 12 | [FlathNumberField/AdeleRing](AdeleRing.lean) → [RankinSelberg/FiniteCovolume](../../../../ArtinConjecture/SolubleLayers/AutomorphicForms/RankinSelberg/FiniteCovolume.lean) |
 | RealGroups | 9 | [FlathNumberField/CasimirOperator](CasimirOperator.lean) → [LanglandsClassification/Statement](../../RealGroups/LanglandsClassification/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

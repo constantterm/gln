@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [TopDegree/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `diagonalTranslateEntry_ne_zero`
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.St_base → GodementJacquet.AdicCompletionProperMeasure → GodementJacquet.St_lcF2 → GodementJacquet.St_lin → LocalZetaFunction.TruncatedOperatorFiniteSum → Loca…
-~~~
+In this directory, [TopDegree.DiagonalTranslate](DiagonalTranslate.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PairingOfSums.lean](PairingOfSums.lean#L37) at line 37
+- $\lbrace t \thinspace \delta : v . \mathsf{adicCompletion} \thinspace k \rbrace$
 
-~~~lean
-theorem pairing_sum_translates [AdeleTopologyProperties k] (hpi : LocalZetaFunction.St_pi) (C : AdelicGLComponentProperties k n) (hn : 0 < n) (ω : (Ad k)ˣ → ℂ) (hω : ∀ z, ‖ω z‖ = 1) (φ : G k n → ℂ) (hV …
-~~~
+- $( \mathsf{ht} : t \ne 0 )$
+
+- $( h \delta : \delta \ne 0 )$
+
+- $( b : \mathsf{Fin} \thinspace ( m + 1 ) )$
+
+The conclusion is
+
+$$
+\mathsf{dd} \thinspace t \thinspace \delta \thinspace b \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem diagonalTranslateEntry_ne_zero
+    {t δ : v.adicCompletion k}
+    (ht : t ≠ 0)
+    (hδ : δ ≠ 0)
+    (b : Fin (m + 1)) :
+    dd t δ b ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegralAsSum"]
+    m1["DiagonalTranslate"]
+    m2["PairingOfSums"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[TopDegree.IntegralAsSum](IntegralAsSum.lean) · [TopDegree.DiagonalTranslate](DiagonalTranslate.lean) · [TopDegree.PairingOfSums](PairingOfSums.lean) · [TopDegree.Main](Main.lean)
 
 ## Files here
 
@@ -57,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 1 | [TopDegree/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

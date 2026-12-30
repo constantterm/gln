@@ -16,17 +16,45 @@ One exit from this directory is [GaloisInvariance](GaloisInvariance.lean), impor
 
 [DescendedForm/GaloisInvariance](GaloisInvariance.lean) → [HidaFamilies/HypothesisFreePart](../../Assembly/HidaFamilies/HypothesisFreePart.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GaloisInvariance.lean](GaloisInvariance.lean#L51) at line 51
+## Statement of `mem_gal_kF_iff`
 
-~~~lean
-theorem ArtinGalois.Fam.DescentsToralLevelZero.pInv_holds : ArtinGalois.Fam.DescentsToralLevelZero.DescentGaloisInvariant := by
-~~~
+In this directory, [DescendedForm.ConjugateInverse](ConjugateInverse.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L38) at line 38
+- $\lbrace g : \mathsf{AbsGaloisRat} \rbrace$
 
-~~~lean
-theorem datumHasNeatLevel_holds : DatumHasNeatLevel := fun B D A hOK hS0 K1 _ h => ArtinGaloisProofs.DescentsToralLevelZero.neat_datum_of_intermediate_field B D A hOK hS0 K1 h
-~~~
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace D . \mathsf{kF} \leftrightarrow g \in \mathsf{Gal} \thinspace B . E \land g \in \mathsf{Gal} \thinspace D . F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_gal_kF_iff
+    {g : AbsGaloisRat} :
+    g ∈ Gal D.kF ↔ g ∈ Gal B.E ∧ g ∈ Gal D.F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Uniqueness"]
+    m1["ConjugateInverse"]
+    m2["CoordinateImage"]
+    m3["AutomorphismOnPlaces"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[DihedralDescent.Uniqueness](../DihedralDescent/Uniqueness.lean) · [DescendedForm.ConjugateInverse](ConjugateInverse.lean) · [OpenImage.CoordinateImage](../../GaloisRepresentations/OpenImage/CoordinateImage.lean) · [DescendedForm.AutomorphismOnPlaces](AutomorphismOnPlaces.lean)
 
 ## Files here
 
@@ -70,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClassFieldTheory | 2 | [DescendedForm/ConjugateWeights](ConjugateWeights.lean) → [SmallPlaceValues/WeightsAtInfinity](../../ClassFieldTheory/SmallPlaceValues/WeightsAtInfinity.lean) |
 | ParametersAboveP | 2 | [DescendedForm/GaloisInvariance](GaloisInvariance.lean) → [ParametersAboveP/Anticyclotomic](../ParametersAboveP/Anticyclotomic.lean) |
 | CyclicDescent | 1 | [DescendedForm/AutomorphismOnPlaces](AutomorphismOnPlaces.lean) → [CyclicDescent/SatakeParameters](../CyclicDescent/SatakeParameters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

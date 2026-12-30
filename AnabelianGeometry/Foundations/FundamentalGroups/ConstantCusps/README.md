@@ -16,17 +16,52 @@ One exit from this directory is [GroupStatements](GroupStatements.lean), importe
 
 [ConstantCusps/GroupStatements](GroupStatements.lean) → [TowerMatching/Statement](../TowerMatching/Statement.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GroupStatements.lean](GroupStatements.lean#L10) at line 10
+## Statement of `mem_projLinePlace_iff_valuation_le_one`
 
-~~~lean
-def actsInnerOn {E : Type} [Group E] (F : Subgroup E) (e : E) : Prop :=
-~~~
+In this directory, [ConstantCusps.ThreeCusps](ThreeCusps.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DegreeStatements.lean](DegreeStatements.lean#L10) at line 10
+- $( o : \mathsf{Option} \thinspace ( \mathbf{N1} \thinspace k [ X ] ) )$
 
-~~~lean
-def OpenSubgroupActsOnConstants : Prop := ∀ (p : ℕ) (ka K : Type) [Field ka] [Finite ka] [CharP ka p] [Field K]
-~~~
+- $( x : \mathsf{RatFunc} \thinspace k )$
+
+Here $\mathbf{N1}$ denotes `HeightOneSpectrum`.
+
+The conclusion is
+
+$$
+x \in ( \mathsf{pl} \thinspace o ) . 1 \leftrightarrow \mathsf{wv} \thinspace o \thinspace x \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_projLinePlace_iff_valuation_le_one
+    (o : Option (HeightOneSpectrum k[X]))
+    (x : RatFunc k) :
+    x ∈ (pl o).1 ↔ wv o x ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Hyperbolicity"]
+    m1["ThreeCusps"]
+    m2["TowerMatchGenusZero"]
+    m3["CuspClassInvariance"]
+    m4["CuspsOfLine"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[ProLSurjection.Hyperbolicity](../ProLSurjection/Hyperbolicity.lean) · [ConstantCusps.ThreeCusps](ThreeCusps.lean) · [ConstantCusps.TowerMatchGenusZero](TowerMatchGenusZero.lean) · [ConstantCusps.CuspClassInvariance](CuspClassInvariance.lean) · [GroupOfPairs.CuspsOfLine](../GroupOfPairs/CuspsOfLine.lean)
 
 ## Files here
 
@@ -74,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Markings | 2 | [ConstantCusps/OuterFrobenius](OuterFrobenius.lean) → [Markings/Main](../Markings/Main.lean) |
 | Families | 1 | [ConstantCusps/FrattiniSeries](FrattiniSeries.lean) → [MarkedCurves/InnerActionSubgroup](../../Families/MarkedCurves/InnerActionSubgroup.lean) |
 | TowerMatching | 1 | [ConstantCusps/GroupStatements](GroupStatements.lean) → [TowerMatching/Statement](../TowerMatching/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

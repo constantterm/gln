@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [Cycles/Degree/Po
 
 [Jacobian/Main](Main.lean) → [Degree/Points](../Degree/Points.lean) → … 4 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `exists_divisor`
 
-~~~lean
-theorem IsAdditive.point_eq (hk : ∀ u : kˣ, IsOfFinOrder u) {x y y' : X.Point} {l : X.Mod → B} (hl : IsAdditive (Set.Ici x) l)
-~~~
+In this directory, [Jacobian.ConnectingSubvarieties](ConnectingSubvarieties.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HyperplaneClass.lean](HyperplaneClass.lean#L183) at line 183
+- $( d : 2 \le x . \mathsf{dim} )$
 
-~~~lean
-theorem curve {y' : X.Point} (xy' : x ≤ y') (my' : IsMax y') : l y.sheaf = l y'.sheaf := by
-~~~
+- $( l : x \le y )$
+
+- $( \mathsf{my} : \mathsf{IsMax} \thinspace y )$
+
+- $( \mathsf{ax} : a \notin x . \mathsf{ideal} )$
+
+The conclusion is
+
+$$
+\exists z , x \lt z \land z \le y \land a \notin z . \mathsf{ideal}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_divisor
+    (d : 2 ≤ x.dim)
+    (l : x ≤ y)
+    (my : IsMax y)
+    (ax : a ∉ x.ideal) :
+    ∃ z, x < z ∧ z ≤ y ∧ a ∉ z.ideal
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LargeDegrees"]
+    m1["ConnectingSubvarieties"]
+    m2["Basic"]
+    m3["EulerCharacteristic"]
+    m4["HyperplaneClass"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Points.LargeDegrees](../../Variety/Points/LargeDegrees.lean) · [Jacobian.ConnectingSubvarieties](ConnectingSubvarieties.lean) · [Dimension.Basic](../../Variety/Dimension/Basic.lean) · [CechCohomology.EulerCharacteristic](../../Variety/CechCohomology/EulerCharacteristic.lean) · [Jacobian.HyperplaneClass](HyperplaneClass.lean)
 
 ## Files here
 
@@ -59,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BlowUp | 1 | [Jacobian/HyperplaneClass](HyperplaneClass.lean) → [BlowUp/FibreDegree](../BlowUp/FibreDegree.lean) |
 | Degree | 1 | [Jacobian/Main](Main.lean) → [Degree/Points](../Degree/Points.lean) |
 | GramIntersectionMatrix | 1 | [Jacobian/HyperplaneClass](HyperplaneClass.lean) → [Excess/Zeros](../../GramIntersectionMatrix/Excess/Zeros.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

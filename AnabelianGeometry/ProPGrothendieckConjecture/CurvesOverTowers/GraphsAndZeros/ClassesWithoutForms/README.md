@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [CurvesOverTowers
 
 [ClassesWithoutForms/Main](Main.lean) → [MainTheorems/GeometricRank](../../MainTheorems/GeometricRank.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L48) at line 48
+## Statement of `inertiaFixesClassesWithoutForm_holds`
 
-~~~lean
-theorem inertiaFixesClassesWithoutForm_holds : InertiaFixesClassesWithoutForm := by
-~~~
+In this directory, [ClassesWithoutForms.Main](Main.lean#L48) gives the following theorem. Section variables and instances remain in scope.
 
-From [WeightZeroSpan.lean](WeightZeroSpan.lean#L58) at line 58
+Here $\mathbf{N1}$ denotes `InertiaFixesClassesWithoutForm`.
 
-~~~lean
-theorem class_without_form_mem_span_weight_zero {t V ρ b} (sh : U.IsDiscSheet₂ t V ρ b) : ∃ (n : ℕ) (f : Fin n → X.Au → ℂ_[p]), (∀ i, (HyperbolicCurves.HoldsNearIdentity₃ X fun g => ∀ s ∈ U.J, f i (g * …
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inertiaFixesClassesWithoutForm_holds :
+    InertiaFixesClassesWithoutForm
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["Main"]
+    m2["WeightZeroSpan"]
+    m3["CharacterAnd<br/>Representation"]
+    m4["GeometricRank"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ClassesWithoutForms.Lemmas](Lemmas.lean) · [ClassesWithoutForms.Main](Main.lean) · [ClassesWithoutForms.WeightZeroSpan](WeightZeroSpan.lean) · [PadicSeriesOnSheets.CharacterAndRepresentation](../../PadicSeriesOnSheets/CharacterAndRepresentation.lean) · [MainTheorems.GeometricRank](../../MainTheorems/GeometricRank.lean)
 
 ## Files here
 
@@ -56,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MainTheorems | 1 | [ClassesWithoutForms/Main](Main.lean) → [MainTheorems/GeometricRank](../../MainTheorems/GeometricRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

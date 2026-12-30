@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Exchange/Unipote
 
 [BigCell/Main](Main.lean) → [UnipotentRadical/BigCellTrace](../BigCellTrace.lean) → … 14 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L100) at line 100
+## Statement of `mem_up`
 
-~~~lean
-theorem main (sw : IsSwap p B B' δ δ') {c} (hc : radDim p B = c) :
-~~~
+In this directory, [BigCell.JacquetModule](JacquetModule.lean#L140) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrobeniusReciprocity.lean](FrobeniusReciprocity.lean#L99) at line 99
+- $\lbrace a \rbrace$
 
-~~~lean
-theorem exists_retr (Q : Subgroup (GA K N)) (cl : IsClosed (Q : Set (GA K N))) : ∃ r : C(GA K N, Q), ∀ (q : Q) a, r (q * a) = q * r a := by
-~~~
+The conclusion is
+
+$$
+a \in \mathsf{up} \thinspace N \thinspace M \thinspace T \leftrightarrow \mathsf{IsUp} \thinspace N \thinspace M \thinspace T \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_up
+    {a} :
+    a ∈ up N M T ↔ IsUp N M T a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrobeniusReciprocity"]
+    m1["JacquetModule"]
+    m2["InducedModules"]
+    m3["PeriodChart"]
+    m4["ParabolicGroup"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[BigCell.FrobeniusReciprocity](FrobeniusReciprocity.lean) · [BigCell.JacquetModule](JacquetModule.lean) · [PatchedComplexes.InducedModules](../../../../PatchedComplexes/InducedModules.lean) · [BruhatCochains.PeriodChart](../../../../../PatchedComplexes/BruhatCochains/PeriodChart.lean) · [BigCell.ParabolicGroup](ParabolicGroup.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Annihilation | 1 | [BigCell/FrobeniusReciprocity](FrobeniusReciprocity.lean) → [Annihilation/Main](../Annihilation/Main.lean) |
 | BigCellTrace.lean | 1 | [BigCell/Main](Main.lean) → [UnipotentRadical/BigCellTrace](../BigCellTrace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

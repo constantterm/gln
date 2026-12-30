@@ -16,17 +16,52 @@ One exit from this directory is [ValuesAndClasses](ValuesAndClasses.lean), impor
 
 [MattuckTheorem/ValuesAndClasses](ValuesAndClasses.lean) → [Index/Action](../../PadicSection/Index/Action.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ValuesAndClasses.lean](ValuesAndClasses.lean#L101) at line 101
+## Statement of `ne_zero_and_ord_eq_zero_of_val_ne_zero`
 
-~~~lean
-theorem placeValuesAndClasses_holds : BasicStatement X :=
-~~~
+In this directory, [MattuckTheorem.ValuesAndClasses](ValuesAndClasses.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FromDivisibility.lean](FromDivisibility.lean#L24) at line 24
+- $( \mathsf{ha} : \mathsf{Val} \thinspace W \thinspace f \thinspace a )$
 
-~~~lean
-theorem mattuck_of_divisible_of_torsionCard (hV : JacobianDivisibleCharZero) (hD : TorsionCardCharZero) : Mat := mattuck_numberField_of_descentTheorem (descentTheorem_of_divisible_of_torsionCard hV hD)
-~~~
+- $( \mathsf{h0} : a \ne 0 )$
+
+The conclusion is
+
+$$
+f \ne 0 \land \mathsf{ord} \thinspace W \thinspace f = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ne_zero_and_ord_eq_zero_of_val_ne_zero
+    (ha : Val W f a)
+    (h0 : a ≠ 0) :
+    f ≠ 0 ∧ ord W f = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["ValuesAndClasses"]
+    m2["RiemannRoch"]
+    m3["Pullback"]
+    m4["ConstantFieldExtension"]
+    m5["ClassAsSumOfPoints"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[MattuckTheorem.Statement](Statement.lean) · [MattuckTheorem.ValuesAndClasses](ValuesAndClasses.lean) · [FunctionFields.RiemannRoch](../FunctionFields/RiemannRoch.lean) · [Conorm.Pullback](../DivisorClasses/Conorm/Pullback.lean) · [MattuckTheorem.ConstantFieldExtension](ConstantFieldExtension.lean) · [Divisors.ClassAsSumOfPoints](Divisors/ClassAsSumOfPoints.lean)
 
 ## Subdirectories
 
@@ -75,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PadicSection | 5 | [MattuckTheorem/FromDivisibility](FromDivisibility.lean) → [Index/MattuckArcs](../../PadicSection/Index/MattuckArcs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

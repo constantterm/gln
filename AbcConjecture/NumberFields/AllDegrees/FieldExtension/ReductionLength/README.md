@@ -16,17 +16,46 @@ One exit from this directory is [CharacterBlocks](CharacterBlocks.lean), importe
 
 [ReductionLength/CharacterBlocks](CharacterBlocks.lean) → [FieldExtension/ReductionLength](../ReductionLength.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CharacterBlocks.lean](CharacterBlocks.lean#L158) at line 158
+## Statement of `redLengthOf`
 
-~~~lean
-theorem length_map_kronecker_le {κ : Type} [Fintype κ] (X : M.Sub (ι × n)) {B : Matrix n n K} (C : Matrix n κ K)
-~~~
+In a related module on the import path, [FieldExtension.ReductionLength](../ReductionLength.lean#L53) gives the following theorem. Section variables and instances remain in scope.
 
-From [RegularMatrixFactor.lean](RegularMatrixFactor.lean#L8) at line 8
+The conclusion is
 
-~~~lean
-theorem exists_rhoBar_eq_mul (ω : Basis (Fin (finrank ℚ 𝔽)) ℤ (𝓞 𝔽)) (τ : 𝓞 𝔽 →+* K) {f : ℕ}
-~~~
+$$
+\mathsf{RedLengthOf}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem redLengthOf :
+    RedLengthOf
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CharacterBlocks"]
+    m1["ReductionLength"]
+    m2["ScalarExtension"]
+    m3["RegularMatrixFactor"]
+    m4["UnramifiedElements"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m1
+    m4 --> m1
+    m1 --> m5
+```
+
+[ReductionLength.CharacterBlocks](CharacterBlocks.lean) · [FieldExtension.ReductionLength](../ReductionLength.lean) · [AllDegrees.ScalarExtension](../../ScalarExtension.lean) · [ReductionLength.RegularMatrixFactor](RegularMatrixFactor.lean) · [ReductionLength.UnramifiedElements](UnramifiedElements.lean) · [FieldExtension.Main](../Main.lean)
 
 ## Files here
 
@@ -54,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ReductionLength.lean | 3 | [ReductionLength/CharacterBlocks](CharacterBlocks.lean) → [FieldExtension/ReductionLength](../ReductionLength.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [ConnectionBound](ConnectionBound.lean), importe
 
 [LevelZeroModule/ConnectionBound](ConnectionBound.lean) → [LeafSplitting/ConnectionMatrixBound](../../ClosedGroupsModuloCusps/LeafSplitting/ConnectionMatrixBound.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ConnectionBound.lean](ConnectionBound.lean#L56) at line 56
+## Statement of `m0_add_atEveryPrime`
 
-~~~lean
-theorem m0_ν_s_atEveryPrime (n : ℕ) : (p : ℝ) ^ n * Z.R ≤ m0_ν_atEveryPrime Z n (MvPowerSeries.X 0) := by
-~~~
+In this directory, [LevelZeroModule.Defs](Defs.lean#L32) gives the following theorem. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L94) at line 94
+The conclusion is
 
-~~~lean
-theorem m0_q_mem_atEveryPrime : Z.q ∈ m0_S_atEveryPrime Z := m0_q_eq_atEveryPrime Z ▸ mul_mem (m0_c_mem_atEveryPrime Z) (m0_D_mem_atEveryPrime Z)
-~~~
+$$
+\forall i \thinspace a \thinspace b , Z . \beta \thinspace i \thinspace ( a + b ) = Z . \beta \thinspace i \thinspace a + Z . \beta \thinspace i \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem m0_add_atEveryPrime :
+    ∀ i a b, Z.β i (a + b) = Z.β i a + Z.β i b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TorsionLeafModule"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>LeafConnection.LevelZeroModule.Defs"]
+    m2["LeafModuleStatements"]
+    m3["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.LeafConnection.LevelZeroModule.Defs"]
+    m4["ConnectionBound"]
+    m5["FractionField"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[EulerOperator.TorsionLeafModule](../../SenOperatorWeights/EulerOperator/TorsionLeafModule.lean) · [LevelZeroModule.Defs](Defs.lean) · [LeafConnection.LeafModuleStatements](../LeafModuleStatements.lean) · [LevelZeroModule.Defs](../../../../AbsoluteGrothendieckConjecture/LeafConnection/LevelZeroModule/Defs.lean) · [LevelZeroModule.ConnectionBound](ConnectionBound.lean) · [LevelZeroModule.FractionField](FractionField.lean)
 
 ## Files here
 
@@ -56,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ClosedGroupsModuloCusps | 4 | [LevelZeroModule/ConnectionBound](ConnectionBound.lean) → [LeafSplitting/ConnectionMatrixBound](../../ClosedGroupsModuloCusps/LeafSplitting/ConnectionMatrixBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

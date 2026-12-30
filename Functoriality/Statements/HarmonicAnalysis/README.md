@@ -16,17 +16,54 @@ One exit from this directory is [CompactAveraging/CharacterProjections](CompactA
 
 [CompactAveraging/CharacterProjections](CompactAveraging/CharacterProjections.lean) → [ConstantTerm/Admissibility](../AutomorphicForms/ConstantTerm/Admissibility.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [CompactAveraging/CharacterProjections.lean](CompactAveraging/CharacterProjections.lean#L258) at line 258
+## Statement of `onto`
 
-~~~lean
-theorem exists_chi {f : H → ℂ} (hf : Continuous f) (hF : AutomorphicRepresentationsGL.IsRightTranslationFinite C f) :
-~~~
+In this subtree, [CompactAveraging.PolynomialDensity](CompactAveraging/PolynomialDensity.lean#L418) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CompactAveraging/Main.lean](CompactAveraging/Main.lean#L334) at line 334
+- $( \mathsf{hP} : \forall i , \mathsf{IsGK} \thinspace ( P \thinspace i ) )$
 
-~~~lean
-theorem averagingImplication_holds : AveragingImplication := by
-~~~
+- $( \mathsf{hu} : u \in \mathsf{tn} \thinspace P )$
+
+Here $\mathbf{N1}$ denotes `InducedFromLeviSubmodule`.
+
+The conclusion is
+
+$$
+\exists F \in \mathbf{N1} \thinspace o \thinspace ( \mathsf{tn} \thinspace P ) , E \thinspace o \thinspace F = u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem onto
+    (hP : ∀ i, IsGK (P i))
+    (hu : u ∈ tn P) :
+    ∃ F ∈ InducedFromLeviSubmodule o (tn P), E o F = u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StandardModule<br/>Coefficients"]
+    m1["PolynomialDensity"]
+    m2["KSections"]
+    m3["RealQuotients"]
+    m4["Isotypic"]
+    m5["DualCoefficients"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LanglandsClassification.StandardModuleCoefficients](../../SmallRank/RealGroups/LanglandsClassification/StandardModuleCoefficients.lean) · [CompactAveraging.PolynomialDensity](CompactAveraging/PolynomialDensity.lean) · [LanglandsClassification.KSections](../../SmallRank/RealGroups/LanglandsClassification/KSections.lean) · [LanglandsQuotients.RealQuotients](../Statements/LanglandsQuotients/RealQuotients.lean) · [SimpleModules.Isotypic](../RepresentationTheory/SimpleModules/Isotypic.lean) · [LanglandsQuotients.DualCoefficients](../RealGroups/LanglandsQuotients/DualCoefficients.lean)
 
 ## Subdirectories
 
@@ -54,5 +91,3 @@ theorem averagingImplication_holds : AveragingImplication := by
 | RealGroups | 2 | [CompactAveraging/HaarProbability](CompactAveraging/HaarProbability.lean) → [InvariantForm/SesquilinearAveraging](../RealGroups/InvariantForm/SesquilinearAveraging.lean) |
 | AutomorphicRepresentations | 1 | [CompactAveraging/Main](CompactAveraging/Main.lean) → [AutomorphicRepresentations/StableSumOfImages](../AutomorphicRepresentations/StableSumOfImages.lean) |
 | RepresentationTheory | 1 | [CompactAveraging/PolynomialDensity](CompactAveraging/PolynomialDensity.lean) → [SimpleModules/Isotypic](../RepresentationTheory/SimpleModules/Isotypic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [ProPGrothendieck
 
 [Steps/Main](Main.lean) → [VirtuallySolubleAction/Main](../../Main.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L106) at line 106
+## Statement of `list_prod_apply_mem`
 
-~~~lean
-theorem g7_of (h : BoundedFunctionRingProperties ∧ SpansStabiliseUniformly ∧ CommonConstituentsAreRare ∧ RisingFamiliesPersist ∧ SplittingSymmetries ∧ YK' ∧ StableFamilyInclusion) : TorsionBasesOffWalls…
-~~~
+In this directory, [Steps.SingleStep](SingleStep.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InverseCharacter.lean](InverseCharacter.lean#L138) at line 138
+- $( h : \forall a , \forall c \in Z , w \thinspace a \thinspace c \in Z )$
 
-~~~lean
-theorem coboundaryDefiningForm_mem_boundedFunctions {χ : Pt p V → Pt p A} (h : ∀ y, (χ · y) ∈ BoundedCharacterFunctions p V) {c : Pt p V → A → ℂ_[p]} (m : ∀ y, (c · y) ∈ BoundedCharacterFunctions p V) (…
-~~~
+- $( L : \mathsf{List} \thinspace A )$
+
+The conclusion is
+
+$$
+\forall c \in Z , ( L . \mathsf{map} \thinspace w ) . \mathsf{prod} \thinspace c \in Z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem list_prod_apply_mem
+    (h : ∀ a, ∀ c ∈ Z, w a c ∈ Z)
+    (L : List A) :
+    ∀ c ∈ Z, (L.map w).prod c ∈ Z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["SingleStep"]
+    m2["SplittingSwapLemmas"]
+    m3["ParametricLinearSystems"]
+    m4["InverseCharacter"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Lemmas.Part01](../Lemmas/Part01.lean) · [Steps.SingleStep](SingleStep.lean) · [Cocycles.SplittingSwapLemmas](../../BoundedFunctions/Cocycles/SplittingSwapLemmas.lean) · [StableFamilies.ParametricLinearSystems](../../BoundedFunctions/StableFamilies/ParametricLinearSystems.lean) · [Steps.InverseCharacter](InverseCharacter.lean)
 
 ## Files here
 
@@ -60,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | InfiniteGeometricImage | 2 | [Steps/InverseCharacter](InverseCharacter.lean) → [LogarithmWeights/LogarithmMatrix](../../../InfiniteGeometricImage/LogarithmWeights/LogarithmMatrix.lean) |
 | Main.lean | 1 | [Steps/Main](Main.lean) → [VirtuallySolubleAction/Main](../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

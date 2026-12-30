@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Positivity/Cover
 
 [Sheaves/Main](Main.lean) → [Cover/RestrictionTheorem](../RestrictionTheorem.lean) → … 3 modules … → [Results/Definitions](../../../../../../Results/Definitions.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L74) at line 74
+## Statement of `exists_mesh`
 
-~~~lean
-theorem horizontalSheaves (k) : HorizontalSheaves X k := by
-~~~
+In this directory, [Sheaves.Main](Main.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HorizontalMarks.lean](HorizontalMarks.lean#L37) at line 37
+- $\lbrace \varepsilon : \mathbb{R} \rbrace$
 
-~~~lean
-theorem horizontal_setup (M : StageLattice S Ω) {C : ℝ → X.Γ → 𝒲.Flag Ω} {δ c x ε' : ℝ} {n : ℕ} {A : Fin n → Set (Z S.L.G)}
-~~~
+- $( h : 0 \lt \varepsilon )$
+
+The conclusion is
+
+$$
+\exists ( m : \mathbb{N} ) \thinspace ( \delta : \mathbb{R} ) , 0 \lt \delta \land m \cdot \delta = 1 \land 100 \cdot \delta \le \varepsilon
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mesh
+    {ε : ℝ}
+    (h : 0 < ε) :
+    ∃ (m : ℕ) (δ : ℝ), 0 < δ ∧ m * δ = 1 ∧ 100 * δ ≤ ε
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GraphMarks"]
+    m1["Main"]
+    m2["HorizontalMarks"]
+    m3["RestrictionTheorem"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Sheaves.GraphMarks](GraphMarks.lean) · [Sheaves.Main](Main.lean) · [Sheaves.HorizontalMarks](HorizontalMarks.lean) · [Cover.RestrictionTheorem](../RestrictionTheorem.lean)
 
 ## Files here
 
@@ -61,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RestrictionTheorem.lean | 1 | [Sheaves/Main](Main.lean) → [Cover/RestrictionTheorem](../RestrictionTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

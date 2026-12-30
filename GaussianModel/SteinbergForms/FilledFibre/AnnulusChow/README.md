@@ -16,17 +16,49 @@ One exit from this directory is [BaseFunctions/Main](BaseFunctions/Main.lean), i
 
 [BaseFunctions/Main](BaseFunctions/Main.lean) → [Fibres/FibresAtPrime](../../Crossing/Fibres/FibresAtPrime.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BaseFunctions/Main.lean](BaseFunctions/Main.lean#L69) at line 69
+## Statement of `_root_.SteinbergForms.Filling.Stokes.Passage.exists_holds`
 
-~~~lean
-theorem _root_.SteinbergForms.Filling.Stokes.Passage.exists_sliced_of {J : ∀ n, SteinbergForms.Filling.Indexed (F n)} {V : ∀ n, SteinbergForms.Filling.Limit.Levels S.toCommon (uiter X.𝒦 (J n).power.inne…
-~~~
+In this directory, [AnnulusChow.Main](Main.lean#L67) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Theta/GeneralGroundField.lean](Theta/GeneralGroundField.lean#L59) at line 59
+- $( n )$
 
-~~~lean
-theorem General.shares (P : Passage B X) (gen : ∀ i, (B i).IsGeneric (r i)) (small : ∀ i, ‖(r i).centre‖ ^ 2 ≤ (ℓ : ℝ)⁻¹) (stocks : Chow.Stocks S.back X)
-~~~
+The conclusion is
+
+$$
+\exists \mu \gt 0 , X . A . \mathsf{Holds} \thinspace \mu \thinspace ( r \thinspace n )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem _root_.SteinbergForms.Filling.Stokes.Passage.exists_holds
+    (n) :
+    ∃ μ > 0, X.A.Holds μ (r n)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegralForm"]
+    m1["Main"]
+    m2["AnnulusSubspaces"]
+    m3["HalfGraph"]
+    m4["PatternValues"]
+    m5["Circles"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[AnnulusChow.IntegralForm](IntegralForm.lean) · [AnnulusChow.Main](Main.lean) · [Fibres.AnnulusSubspaces](../../Crossing/Fibres/AnnulusSubspaces.lean) · [BaseFunctions.HalfGraph](BaseFunctions/HalfGraph.lean) · [Theta.PatternValues](Theta/PatternValues.lean) · [AnnulusComparison.Circles](../AnnulusComparison/Circles.lean)
 
 ## Subdirectories
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AnnulusComparison | 2 | [BaseFunctions/ColumnsNearGraph](BaseFunctions/ColumnsNearGraph.lean) → [AnnulusComparison/Circles](../AnnulusComparison/Circles.lean) |
 | Crossing | 2 | [BaseFunctions/Main](BaseFunctions/Main.lean) → [Fibres/FibresAtPrime](../../Crossing/Fibres/FibresAtPrime.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

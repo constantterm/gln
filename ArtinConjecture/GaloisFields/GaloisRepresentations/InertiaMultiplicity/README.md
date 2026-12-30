@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [Main/Layers/Asse
 
 [InertiaMultiplicity/Main](Main.lean) → [Layers/Assembly](../../../SolubleLayers/Main/Layers/Assembly.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L127) at line 127
+## Statement of `famDual`
 
-~~~lean
-theorem ArtinGalois.EN.inertia_multiplicity_reduction_holds : ArtinGalois.EN.UnramifiedConstituentsReduction := fun hm hB ho hmf had h51 => ArtinGaloisProofs.e_e53.e53 hm hB ho hmf had h51
-~~~
+In this directory, [InertiaMultiplicity.BijectiveInduction](BijectiveInduction.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BijectiveExtension.lean](BijectiveExtension.lean#L81) at line 81
+- $\lbrace \varphi \thinspace \psi : \mathsf{Fam} \thinspace F \rbrace$
 
-~~~lean
-theorem bijSymm (hs : LocalCorrespondence.LocalDataNonempty) (hb : Function.Bijective (algebraMap F K)) {v : RamanujanSelberg.Pl F} {w : RamanujanSelberg.Pl K}
-~~~
+- $( \mathsf{hn} : \varphi . n = 1 )$
+
+- $( h : \mathsf{Dual} \thinspace \varphi \thinspace \psi )$
+
+The conclusion is
+
+$$
+\psi . n = 1 \land \forall v \thinspace w , \mathsf{chr} \thinspace ( \psi . \mathsf{fin} \thinspace v ) \thinspace w = ( \mathsf{chr} \thinspace ( \varphi . \mathsf{fin} \thinspace v ) \thinspace w )^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem famDual
+    {φ ψ : Fam F}
+    (hn : φ.n = 1)
+    (h : Dual φ ψ) :
+    ψ.n = 1 ∧ ∀ v w, chr (ψ.fin v) w = (chr (φ.fin v) w)⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BijectiveExtension"]
+    m1["BijectiveInduction"]
+    m2["DualCharacter"]
+    m3["MackeyDecomposition"]
+    m4["Parameters"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[InertiaMultiplicity.BijectiveExtension](BijectiveExtension.lean) · [InertiaMultiplicity.BijectiveInduction](BijectiveInduction.lean) · [InertiaMultiplicity.DualCharacter](DualCharacter.lean) · [InertiaMultiplicity.MackeyDecomposition](MackeyDecomposition.lean) · [NormCharacter.Parameters](../../ClassFieldTheory/NormCharacter/Parameters.lean)
 
 ## Files here
 
@@ -72,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [InertiaMultiplicity/Main](Main.lean) → [InductionBaseChange/Main](../../Assembly/InductionBaseChange/Main.lean) |
 | Families | 1 | [InertiaMultiplicity/BijectiveExtension](BijectiveExtension.lean) → [AxisInduction/DiagonalCharacterSum](../../Families/AxisInduction/DiagonalCharacterSum.lean) |
 | PadicGroups | 1 | [InertiaMultiplicity/UnramifiedCriterion](UnramifiedCriterion.lean) → [UnramifiedInduction/UnramifiedCharacterValues](../../PadicGroups/UnramifiedInduction/UnramifiedCharacterValues.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

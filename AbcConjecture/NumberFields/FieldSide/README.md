@@ -16,17 +16,52 @@ One exit from this directory is [HouseCalculus](HouseCalculus.lean), imported by
 
 [FieldSide/HouseCalculus](HouseCalculus.lean) → [RationalFunctions/Houses](../Vojta/RationalFunctions/Houses.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [HouseCalculus.lean](HouseCalculus.lean#L155) at line 155
+## Statement of `ne_zero_one_neg_one_of_five_le_height`
 
-~~~lean
-theorem houseCalculus : HouseCalculus := by
-~~~
+In this directory, [FieldSide.BoundedHouseOrbit](BoundedHouseOrbit.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FractionHeight.lean](FractionHeight.lean#L141) at line 141
+- $( X : F )$
 
-~~~lean
-theorem heightFraction : HeightFraction := by
-~~~
+- $( h : 5 \le \mathbf{N1} . \mathsf{ht} \thinspace X )$
+
+Here $\mathbf{N1}$ denotes `AbcVojtaHyperbolicity`.
+
+The conclusion is
+
+$$
+X \ne 0 \land X \ne 1 \land X \ne - 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ne_zero_one_neg_one_of_five_le_height
+    (X : F)
+    (h : 5 ≤ AbcVojtaHyperbolicity.ht X) :
+    X ≠ 0 ∧ X ≠ 1 ∧ X ≠ -1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["BoundedHouseOrbit"]
+    m2["FieldSide.Main"]
+    m3["NumberFields.Main"]
+    m4["HouseCalculus"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[FieldSide.Statements](Statements.lean) · [FieldSide.BoundedHouseOrbit](BoundedHouseOrbit.lean) · [FieldSide.Main](Main.lean) · [NumberFields.Main](../Main.lean) · [FieldSide.HouseCalculus](HouseCalculus.lean)
 
 ## Files here
 
@@ -77,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Vojta | 4 | [FieldSide/ApproximateUnit](ApproximateUnit.lean) → [RationalFunctions/Houses](../Vojta/RationalFunctions/Houses.lean) |
 | BinaryForm | 3 | [FieldSide/ApproximateUnit](ApproximateUnit.lean) → [NumberField/BasicSizes](../BinaryForm/NumberField/BasicSizes.lean) |
 | Effective | 1 | [FieldSide/Statements](Statements.lean) → [Bounds/StatementComputable](../Effective/Bounds/StatementComputable.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

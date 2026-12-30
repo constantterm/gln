@@ -16,17 +16,46 @@ One exit from this directory is [TheoryDefs](TheoryDefs.lean), imported by [Gamm
 
 [StableHomology/TheoryDefs](TheoryDefs.lean) → [Delooping/StableRange](../Delooping/StableRange.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TheoryDefs.lean](TheoryDefs.lean#L6) at line 6
+## Statement of `isEqv_iff`
 
-~~~lean
-structure StableTheory (p : ℕ) [Fact p.Prime] where
-~~~
+In this directory, [StableHomology.LongExactSequence](LongExactSequence.lean#L79) gives the following theorem. Section variables and instances remain in scope.
 
-From [Properties.lean](Properties.lean#L80) at line 80
+The conclusion is
 
-~~~lean
-theorem exists_steenrod (p : ℕ) [Fact p.Prime] (i : ℕ) : ∃ a : ℕ, (i = 0 → a = 1) ∧
-~~~
+$$
+\mathsf{IsEqv} \thinspace R \thinspace f \leftrightarrow \mathsf{Acyclic} \thinspace R \thinspace ( \mathsf{collapse} . \mathsf{obj} \thinspace ( . \mathsf{mk} \thinspace f ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isEqv_iff :
+    IsEqv R f ↔ Acyclic R (collapse.obj (.mk f))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Comparison"]
+    m1["LongExactSequence"]
+    m2["BarContractions"]
+    m3["SimplicialModules"]
+    m4["Basic"]
+    m5["BarKanExtension"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GammaTor.Comparison](../GammaTor/Comparison.lean) · [StableHomology.LongExactSequence](LongExactSequence.lean) · [StableChains.BarContractions](../StableChains/BarContractions.lean) · [StableChains.SimplicialModules](../StableChains/SimplicialModules.lean) · [StableHomology.Basic](Basic.lean) · [SphericalLifts.BarKanExtension](../SphericalLifts/BarKanExtension.lean)
 
 ## Files here
 
@@ -63,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | StableRange | 4 | [StableHomology/TheoryDefs](TheoryDefs.lean) → [StableRange/HomologyTheory](../StableRange/HomologyTheory.lean) |
 | TwistedChains | 4 | [StableHomology/Properties](Properties.lean) → [TwistedChains/Induction](../TwistedChains/Induction.lean) |
 | AllFieldsProofs | 3 | [StableHomology/Properties](Properties.lean) → [BrownLocalization/GammaSpacePushout](../../../AllFieldsProofs/GammaSpaces/BrownLocalization/GammaSpacePushout.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

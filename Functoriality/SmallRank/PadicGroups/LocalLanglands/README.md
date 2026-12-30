@@ -16,17 +16,49 @@ One exit from this directory is [MainTheorems](MainTheorems.lean), imported by [
 
 [LocalLanglands/MainTheorems](MainTheorems.lean) → [Conjugates/Henniart](../../../../Reciprocity/LocalLanglands/Conjugates/Henniart.lean) → [RankTwo/ClozelConjugation](../../../../GaussianModel/RankTwo/ClozelConjugation.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MainTheorems.lean](MainTheorems.lean#L42) at line 42
+## Statement of `paramChar_eq_iff_support_eq`
 
-~~~lean
-theorem theoremC : TotallyRealAndCMFunctoriality.FunctorialityTheorems := LocalLanglandsCorrespondence.LocalLanglandsMain.thmC coh
-~~~
+In this directory, [LocalLanglands.GlobalInducedFamily](GlobalInducedFamily.lean#L1339) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Twists.lean](Twists.lean#L935) at line 935
+- $( \varphi \thinspace \varphi^{\prime} : \mathsf{Par} \thinspace x )$
 
-~~~lean
-theorem sph_sq (β : Blocks n) (z) : ∃ ρ : Rp (GLv (Fin n) v), ρ.Good ∧ ρ.Sph ∧ IsSubquotientRep (ParabolicInducedSpace β (fun _ => triv _) z) ρ := by
-~~~
+The conclusion is
+
+$$
+\mathsf{chP} \thinspace x \thinspace \varphi = \mathsf{chP} \thinspace x \thinspace \varphi^{\prime} \leftrightarrow \mathsf{sup} \thinspace \varphi = \mathsf{sup} \thinspace \varphi^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem paramChar_eq_iff_support_eq
+    (φ φ' : Par x) :
+    chP x φ = chP x φ' ↔ sup φ = sup φ'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Twists"]
+    m1["GlobalInducedFamily"]
+    m2["LocalBrauerTheorem"]
+    m3["Lemmas"]
+    m4["ExactParameters"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalLanglands.Twists](Twists.lean) · [LocalLanglands.GlobalInducedFamily](GlobalInducedFamily.lean) · [LocalLanglands.LocalBrauerTheorem](LocalBrauerTheorem.lean) · [RankOne.Lemmas](../../AutomorphicForms/RankOne/Lemmas.lean) · [LocalLanglands.ExactParameters](ExactParameters.lean) · [LocalLanglands.Main](Main.lean)
 
 ## Files here
 
@@ -98,5 +130,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinConjecture | 60 | [LocalLanglands/InducedEmbeddings](InducedEmbeddings.lean) → [SatakeParameters/Twist](../../../../ArtinConjecture/AllFieldsProofs/EveryField/Automorphy/SatakeParameters/Twist.lean) |
 | GaloisRepresentations | 41 | [LocalLanglands/PrescribedCompletion](PrescribedCompletion.lean) → [Patching/QuadraticFields](../../GaloisRepresentations/Patching/QuadraticFields.lean) |
 | LFunctions | 41 | [LocalLanglands/MainTheorems](MainTheorems.lean) → [ArtinConjecture/ArtinDedekind](../../LFunctions/ArtinConjecture/ArtinDedekind.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [AlgebraicClosure](AlgebraicClosure.lean), impor
 
 [Homomorphisms/AlgebraicClosure](AlgebraicClosure.lean) → [UniformBounds/Main](../Main.lean) → [TeichmullerForms/Main](../../../AnabelianGeometry/TeichmullerForms/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [AlgebraicClosure.lean](AlgebraicClosure.lean#L93) at line 93
+## Statement of `pointPullback_add`
 
-~~~lean
-theorem AbelianUniformBounds.P.homOverClosureDual_holds₂ (lin : AbelianUniformBounds.ComplexLinearityOfHoms) : AbelianUniformBounds.HomOverClosureDual := by
-~~~
+In this directory, [Homomorphisms.AlgebraicClosure](AlgebraicClosure.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Conjugates.lean](Conjugates.lean#L64) at line 64
+- $( P \thinspace Q : \mathbf{N1} . \mathsf{Geo} \thinspace ( \mathsf{av} \thinspace A ) )$
 
-~~~lean
-theorem AbelianUniformBounds.P.normalityOfFrameSystems_holds₂ (_ : AbelianUniformBounds.CoherentResidueProperties) (lin : AbelianUniformBounds.ComplexLinearityOfHoms) : AbelianUniformBounds.NormalityOfF…
-~~~
+Here $\mathbf{N1}$ denotes `AbelianVarietyPoints`.
+
+The conclusion is
+
+$$
+\mathsf{pu} \thinspace u \thinspace ( P + Q ) = \mathsf{pu} \thinspace u \thinspace P \cdot \mathsf{pu} \thinspace u \thinspace Q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pointPullback_add
+    (P Q : AbelianVarietyPoints.Geo (av A)) :
+    pu u (P + Q) = pu u P * pu u Q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GroupObjects"]
+    m1["AlgebraicClosure"]
+    m2["VarietiesToLattices"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Homomorphisms.GroupObjects](GroupObjects.lean) · [Homomorphisms.AlgebraicClosure](AlgebraicClosure.lean) · [UniformBounds.VarietiesToLattices](../VarietiesToLattices.lean) · [UniformBounds.Main](../Main.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 3 | [Homomorphisms/AlgebraicClosure](AlgebraicClosure.lean) → [UniformBounds/Main](../Main.lean) |
 | GaloisAction | 1 | [Homomorphisms/GroupObjects](GroupObjects.lean) → [GaloisAction/BaseChangePoints](../GaloisAction/BaseChangePoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

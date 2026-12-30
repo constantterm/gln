@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/ZetaCoc
 
 [LocalConvergence/Main](Main.lean) → [ZetaCocycle/GodementJacquetGeneric](../../Assembly/ZetaCocycle/GodementJacquetGeneric.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L60) at line 60
+## Statement of `per_supp`
 
-~~~lean
-theorem ArtinGalois.Z.conv_holds : ArtinGalois.Z.Conv := by
-~~~
+In this directory, [LocalConvergence.FourierTransformSchwartz](FourierTransformSchwartz.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FourierTransformSchwartz.lean](FourierTransformSchwartz.lean#L56) at line 56
+- $\lbrace \varphi : P \thinspace x \thinspace n \to \mathbb{C} \rbrace$
 
-~~~lean
-theorem isSchwartzVanishing_godementJacquetFourier (D : Ms x) {φ : Fn x n} (hφ : IsSchwartzVanishingIf false φ) : IsSchwartzVanishingIf false (godementJacquetFourier D φ) := by
-~~~
+- $( \mathsf{h1} : \mathbf{N1} \thinspace \varphi )$
+
+- $( \mathsf{h2} : \mathbf{N2} \thinspace \varphi )$
+
+Here $\mathbf{N1}$ denotes `IsLocallyConstant`, $\mathbf{N2}$ denotes `HasCompactSupport`.
+
+The conclusion is
+
+$$
+\exists r \thinspace R : \mathbb{R} , 0 \lt r \land 1 \le R \land ( \forall l , \forall h \in \mathsf{box} \thinspace x \thinspace n \thinspace r , \varphi \thinspace ( l + h ) = \varphi \thinspace l ) \land \forall l , \varphi \thinspace l \ne 0 \to l \in \mathsf{box} \thinspace x \thinspace n \thinspace R
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem per_supp
+    {φ : P x n → ℂ}
+    (h1 : IsLocallyConstant φ)
+    (h2 : HasCompactSupport φ) :
+    ∃ r R : ℝ, 0 < r ∧ 1 ≤ R ∧ (∀ l, ∀ h ∈ box x n r, φ (l + h) = φ l) ∧ ∀ l, φ l ≠ 0 → l ∈ box x n R
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AbsoluteConvergence"]
+    m1["FourierTransformSchwartz"]
+    m2["GodementJacquet"]
+    m3["Main"]
+    m4["MatrixFourierInversion"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[GodementJacquetLocal.AbsoluteConvergence](../GodementJacquetLocal/AbsoluteConvergence.lean) · [LocalConvergence.FourierTransformSchwartz](FourierTransformSchwartz.lean) · [LocalZetaIntegrals.GodementJacquet](../../Statements/LocalZetaIntegrals/GodementJacquet.lean) · [LocalConvergence.Main](Main.lean) · [LocalDuality.MatrixFourierInversion](../LocalDuality/MatrixFourierInversion.lean)
 
 ## Files here
 
@@ -58,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GodementJacquetLocal | 1 | [LocalConvergence/Main](Main.lean) → [GodementJacquetLocal/LocalTerm](../GodementJacquetLocal/LocalTerm.lean) |
 | LocalDuality | 1 | [LocalConvergence/FourierTransformSchwartz](FourierTransformSchwartz.lean) → [LocalDuality/MatrixFourierInversion](../LocalDuality/MatrixFourierInversion.lean) |
 | SolubleLayers | 1 | [LocalConvergence/Main](Main.lean) → [Assembly/GodementJacquet](../../../SolubleLayers/LinearMethod/Assembly/GodementJacquet.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

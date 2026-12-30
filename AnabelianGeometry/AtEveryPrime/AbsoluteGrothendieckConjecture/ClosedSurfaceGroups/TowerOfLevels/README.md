@@ -16,17 +16,49 @@ One exit from this directory is [Definitions/Notation](Definitions/Notation.lean
 
 [Definitions/Notation](Definitions/Notation.lean) → [Classes/LocalTheorem](../../HomologyCharacter/ClosedSurfaceGroups/Classes/LocalTheorem.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Definitions/GaussPointStatements.lean](Definitions/GaussPointStatements.lean#L14) at line 14
+## Statement of `two_le_prime_of_towerOfLevels_atEveryPrime`
 
-~~~lean
-def SectionGivesBlockAtEveryPrime : Prop := ∀ (X : CtxAtEveryPrime p) (M : ModAtEveryPrime X) (z : PtAtEveryPrime M) (L : Subfield z.G.CC) (x0 : z.G.CC)
-~~~
+In this subtree, [Classes.ClassesOfPoint](Classes/ClassesOfPoint.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Classes/ClassesOfPoint.lean](Classes/ClassesOfPoint.lean#L13) at line 13
+- $( X : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem two_le_prime_of_towerOfLevels_atEveryPrime (X : CtxAtEveryPrime p) : 2 ≤ p := by
-~~~
+Here $\mathbf{N1}$ denotes `CtxAtEveryPrime`.
+
+The conclusion is
+
+$$
+2 \le p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem two_le_prime_of_towerOfLevels_atEveryPrime
+    (X : CtxAtEveryPrime p) :
+    2 ≤ p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Notation"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Closed<br/>SurfaceGroups.TowerOfLevels.Classes.ClassesOfPoint"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.Closed<br/>SurfaceGroups.TowerOfLevels.Classes.ClassesOfPoint"]
+    m3["SolutionAndEigensection"]
+    m4["WeightedForms"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Definitions.Notation](Definitions/Notation.lean) · [Classes.ClassesOfPoint](Classes/ClassesOfPoint.lean) · [Classes.ClassesOfPoint](../../../../AbsoluteGrothendieckConjecture/ClosedSurfaceGroups/TowerOfLevels/Classes/ClassesOfPoint.lean) · [PointBlocks.SolutionAndEigensection](../PointBlocks/SolutionAndEigensection.lean) · [PointBlocks.WeightedForms](../PointBlocks/WeightedForms.lean)
 
 ## Subdirectories
 
@@ -58,5 +90,3 @@ theorem two_le_prime_of_towerOfLevels_atEveryPrime (X : CtxAtEveryPrime p) : 2 �
 | CompleteCurvesLocalTheorem | 1 | [Definitions/Notation](Definitions/Notation.lean) → [Notation/Part02](../../CompleteCurvesLocalTheorem/CrossedProducts/Notation/Part02.lean) |
 | NonsplitCompleteCurves | 1 | [Definitions/GaussPointStatements](Definitions/GaussPointStatements.lean) → [Notation/Part02](../../NonsplitCompleteCurves/CrossedProductTowers/Notation/Part02.lean) |
 | SurfaceGroupStatements.lean | 1 | [Definitions/GaussPointStatements](Definitions/GaussPointStatements.lean) → [ClosedSurfaceGroups/SurfaceGroupStatements](../SurfaceGroupStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

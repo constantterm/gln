@@ -16,17 +16,47 @@ One exit from this directory is [Defs](Defs.lean), imported by [Motives/HodgeTen
 
 [ThetaSystems/Defs](Defs.lean) → [HodgeTensors/Defs](../../Motives/HodgeTensors/Defs.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L18) at line 18
+## Statement of `rationalVector_zero`
 
-~~~lean
-structure ThetaSystem₂ {K : IntermediateField ℚ ℂ} (X : GalRep K n) (g : ℕ) (ι : Type) [Fintype ι] where
-~~~
+In this directory, [ThetaSystems.TorsionValueSize](TorsionValueSize.lean#L154) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KernelModuloLevel.lean](KernelModuloLevel.lean#L255) at line 255
+- $( N : \mathbb{N} )$
 
-~~~lean
-theorem ThetaSystem₂.ker_of_fixed (T : ThetaSystem₂ X g ι) (γ : ℂ ≃ₐ[K] ℂ) {N : ℕ} (hN : N ≠ 0)
-~~~
+The conclusion is
+
+$$
+\mathsf{rq} \thinspace N \thinspace ( 0 : \mathsf{Fin} \thinspace n \to \mathbb{Z} ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rationalVector_zero
+    (N : ℕ) :
+    rq N (0 : Fin n → ℤ) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KernelModuloLevel"]
+    m1["TorsionValueSize"]
+    m2["ValuationBounds"]
+    m3["TaylorSize"]
+    m4["PrimePowerTorsionField"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[ThetaSystems.KernelModuloLevel](KernelModuloLevel.lean) · [ThetaSystems.TorsionValueSize](TorsionValueSize.lean) · [AdditionLawBounds.ValuationBounds](../../Valuations/AdditionLawBounds/ValuationBounds.lean) · [ThetaSystems.TaylorSize](TaylorSize.lean) · [ThetaSystems.PrimePowerTorsionField](PrimePowerTorsionField.lean)
 
 ## Files here
 
@@ -71,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 2 | [ThetaSystems/TorsionData](TorsionData.lean) → [TateForms/Rational](../../GaloisRepresentations/TateForms/Rational.lean) |
 | PadicHodgeTheory | 2 | [ThetaSystems/KernelModuloLevel](KernelModuloLevel.lean) → [HodgeTate/Defs](../../PadicHodgeTheory/HodgeTate/Defs.lean) |
 | Heights | 1 | [ThetaSystems/Defs](Defs.lean) → [SmallAlgebraicIntegers/FiniteFamilies](../../Heights/SmallAlgebraicIntegers/FiniteFamilies.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

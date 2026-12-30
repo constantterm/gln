@@ -18,17 +18,59 @@ One exit from this directory is [UniformBounds/Main](UniformBounds/Main.lean), i
 
 [UniformBounds/Main](UniformBounds/Main.lean) → [TeichmullerForms/Main](../AnabelianGeometry/TeichmullerForms/Main.lean) → [Results/Main](../Results/Main.lean) → [Results/All](../Results/All.lean)
 
-From [UniformBounds/Main.lean](UniformBounds/Main.lean#L117) at line 117
+### How does a ring act by endomorphisms?
 
-~~~lean
-theorem occurs (g : ℕ) : AbelianTheorem.Occurs g fun _ => True :=
-~~~
+[IsEnd](UniformBounds/Statement.lean#L15) asks for a bijection $\varphi$ from a ring $R$ to the endomorphisms of $G$. In ordinary function composition order its laws read
 
-From [PadicPeriodBound/HeightLimitLattices/TorsionCongruence/General.lean](PadicPeriodBound/HeightLimitLattices/TorsionCongruence/General.lean#L7) at line 7
+$$
+\varphi(ab)=\varphi(a)\circ\varphi(b),
+\qquad
+\varphi(a+b)(x)=\varphi(a)(x)\thinspace \varphi(b)(x).
+$$
 
-~~~lean
-theorem coreGen : MumfordTateTateForms.CoreGen := by
-~~~
+The second formula uses pointwise multiplication in the group, shown here on points. The source states it on the underlying morphisms. In the first law Lean writes the morphism applied first on the left of its composition symbol.
+
+## Statement of `exists_form_le_mul_euclideanForm`
+
+In this subtree, [ComplexReduction.PositiveForms](PadicPeriodBound/HeightLimitLattices/ComplexReduction/PositiveForms.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( F : \mathsf{Form} \thinspace \iota )$
+
+The conclusion is
+
+$$
+\exists C \gt 0 , \forall x , F \thinspace x \le C \cdot \mathsf{euc} \thinspace \iota \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_form_le_mul_euclideanForm
+    (F : Form ι) :
+    ∃ C > 0, ∀ x, F x ≤ C * euc ι x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["PositiveForms"]
+    m2["Main"]
+    m3["FamiliesFiniteLevel"]
+    m4["OperatorsAtPlaces"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ComplexReduction.Basic](PadicPeriodBound/HeightLimitLattices/ComplexReduction/Basic.lean) · [ComplexReduction.PositiveForms](PadicPeriodBound/HeightLimitLattices/ComplexReduction/PositiveForms.lean) · [ComplexReduction.Main](PadicPeriodBound/HeightLimitLattices/ComplexReduction/Main.lean) · [LimitCones.FamiliesFiniteLevel](PadicPeriodBound/HeightLimitLattices/LimitCones/FamiliesFiniteLevel.lean) · [LimitCones.OperatorsAtPlaces](PadicPeriodBound/HeightLimitLattices/LimitCones/OperatorsAtPlaces.lean)
 
 ## Subdirectories
 
@@ -65,5 +107,3 @@ theorem coreGen : MumfordTateTateForms.CoreGen := by
 | Reciprocity | 8 | [EllipticCurves/DivisionField](EllipticCurves/DivisionField.lean) → [EllipticCurves/TateModule](../Reciprocity/FontaineMazur/EllipticCurves/TateModule.lean) |
 | AbcConjecture | 6 | [ThetaHeight/JacobiReduction](ThetaHeight/JacobiReduction.lean) → [Reduction/MinkowskiReduction](../AbcConjecture/NumberFields/ThetaHeights/ThetaImage/Reduction/MinkowskiReduction.lean) |
 | Motives | 3 | [ThetaHeight/GaussMapHeight](ThetaHeight/GaussMapHeight.lean) → [CanonicalLifts/Main](../Motives/AbelianVarieties/ClassicalResults/Heights/CanonicalLifts/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

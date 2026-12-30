@@ -16,17 +16,49 @@ One exit from this directory is [FilteredWittModules/Main](FilteredWittModules/M
 
 [FilteredWittModules/Main](FilteredWittModules/Main.lean) → [WordOperators/CornerMonoidTheorem](../Assembly/WordOperators/CornerMonoidTheorem.lean) → … 19 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [FilteredWittModules/Main.lean](FilteredWittModules/Main.lean#L11) at line 11
+## Statement of `wordDigitValue_nil`
 
-~~~lean
-theorem geoax_holds : PadicSections.G.HzMdG.GeoAx := by
-~~~
+In this subtree, [WittLiftTrace.RepeatedWords](WittLiftTrace/RepeatedWords.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LiftedGaloisAction/Existence.lean](LiftedGaloisAction/Existence.lean#L23) at line 23
+- $( i : I )$
 
-~~~lean
-theorem action_exists : PadicSections.G.GeoOfGalS.ActEx := by
-~~~
+Here $\mathbf{N1}$ denotes `ModelConstruction`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathsf{xw} \thinspace ( [ ] : \mathsf{List} \thinspace ( I \to \mathsf{Fin} \thinspace q ) ) \thinspace i = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wordDigitValue_nil
+    (i : I) :
+    ModelConstruction.xw ([] : List (I → Fin q)) i = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["RepeatedWords"]
+    m2["ResidueSums"]
+    m3["Reduction"]
+    m4["TraceOverPoints"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[WittLiftTrace.Statements](WittLiftTrace/Statements.lean) · [WittLiftTrace.RepeatedWords](WittLiftTrace/RepeatedWords.lean) · [WittLiftTrace.ResidueSums](WittLiftTrace/ResidueSums.lean) · [WittLiftTrace.Reduction](WittLiftTrace/Reduction.lean) · [WittLiftTrace.TraceOverPoints](WittLiftTrace/TraceOverPoints.lean)
 
 ## Subdirectories
 
@@ -61,5 +93,3 @@ theorem action_exists : PadicSections.G.GeoOfGalS.ActEx := by
 | RigidGeometry | 6 | [WittLiftAxioms/FrobeniusLiftPower](WittLiftAxioms/FrobeniusLiftPower.lean) → [DworkTrace/ConditionalMain](../RigidGeometry/DworkTrace/ConditionalMain.lean) |
 | LocalFields | 4 | [WittLiftFunctoriality/GaloisActionStatements](WittLiftFunctoriality/GaloisActionStatements.lean) → [TeichmullerRing/Extension](../LocalFields/TeichmullerRing/Extension.lean) |
 | Curves | 1 | [LiftedGaloisAction/Extensionality](LiftedGaloisAction/Extensionality.lean) → [AffinePoints/Homomorphisms](../Curves/AffinePoints/Homomorphisms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

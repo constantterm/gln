@@ -16,17 +16,45 @@ One exit from this directory is [CauchyKernel](CauchyKernel.lean), imported by [
 
 [WeylLemma/CauchyKernel](CauchyKernel.lean) → [Jacobian/WeylLemma](../WeylLemma.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CauchyKernel.lean](CauchyKernel.lean#L36) at line 36
+## Statement of `kernel_sub_swap`
 
-~~~lean
-theorem dzBar_integral_cauchyKernel_mul {ψ : ℂ → ℂ} (h : ContDiff ℝ ∞ ψ) (hc : HasCompactSupport ψ) (w : ℂ) :
-~~~
+In this directory, [WeylLemma.KernelIntegral](KernelIntegral.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Gluing.lean](Gluing.lean#L24) at line 24
+- $( w \thinspace z : \mathbb{C} )$
 
-~~~lean
-theorem exists_smooth_of_locally {U : Set ℂ} (hU : IsOpen U) {f g : ℂ → ℂ}
-~~~
+The conclusion is
+
+$$
+\mathsf{PlaneK} \thinspace ( w - z ) = - \mathsf{PlaneK} \thinspace ( z - w )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem kernel_sub_swap
+    (w z : ℂ) :
+    PlaneK (w - z) = -PlaneK (z - w)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Corollaries"]
+    m1["KernelIntegral"]
+    m2["WeylLemma"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+```
+
+[Curve.Corollaries](../../Curve/Corollaries.lean) · [WeylLemma.KernelIntegral](KernelIntegral.lean) · [Jacobian.WeylLemma](../WeylLemma.lean) · [Jacobian.Main](../Main.lean)
 
 ## Files here
 
@@ -54,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | WeylLemma.lean | 3 | [WeylLemma/CauchyKernel](CauchyKernel.lean) → [Jacobian/WeylLemma](../WeylLemma.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

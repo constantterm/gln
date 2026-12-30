@@ -16,17 +16,49 @@ One exit from this directory is [ApproximatingUnits](ApproximatingUnits.lean), i
 
 [Periods/ApproximatingUnits](ApproximatingUnits.lean) → [Factors/Boundary](../../MainTheorem/Boundary/Factors/Boundary.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ApproximatingUnits.lean](ApproximatingUnits.lean#L130) at line 130
+## Statement of `of_mem_group`
 
-~~~lean
-theorem exists_approx [NeZero n] (good : (latticeDenominator n : 𝓞 (Fld n)) ∉ v.asIdeal) (small : ‖FinitePlace.embedding v a.1‖ < 1) (l : IsStable L) (p : 0 < ρ) {ξ} (z : ξ ≠ 0) :
-~~~
+In this directory, [Periods.ChainHypotheses](ChainHypotheses.lean#L72) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ChainHypotheses.lean](ChainHypotheses.lean#L224) at line 224
+- $( m : g \in \mathsf{group} \thinspace v \thinspace v^{\prime} )$
 
-~~~lean
-theorem eventually_error_le (ne : v ≠ v') (g : group v v') {C : ℕ} (pos : 0 < C) {δ : ℝ} (pδ : 0 < δ) : ∀ᶠ ρ in 𝓝[>] 0, ∀ c : (point p p').C,
-~~~
+The conclusion is
+
+$$
+g \in \mathsf{linearGL} \thinspace n \land \mathsf{absDet} \thinspace g = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem of_mem_group
+    (m : g ∈ group v v') :
+    g ∈ linearGL n ∧ absDet g = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Generation"]
+    m1["ChainHypotheses"]
+    m2["PolydiscGrid"]
+    m3["FundamentalDomain"]
+    m4["ThetaDegrees"]
+    m5["HalfBallGeometry"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Periods.Generation](Generation.lean) · [Periods.ChainHypotheses](ChainHypotheses.lean) · [Periods.PolydiscGrid](PolydiscGrid.lean) · [Automorphic.FundamentalDomain](../../../Ramanujan/Automorphic/FundamentalDomain.lean) · [Periods.ThetaDegrees](ThetaDegrees.lean) · [LocalComparison.HalfBallGeometry](../../MainTheorem/FarBound/TorsionSheavesShort/LocalComparison/HalfBallGeometry.lean)
 
 ## Files here
 
@@ -71,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | MainTheorem | 3 | [Periods/ApproximatingUnits](ApproximatingUnits.lean) → [Factors/Boundary](../../MainTheorem/Boundary/Factors/Boundary.lean) |
 | GenericFibre | 1 | [Periods/Main](Main.lean) → [GenericFibre/TotalSpace](../GenericFibre/TotalSpace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

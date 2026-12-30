@@ -16,17 +16,45 @@ One exit from this directory is [Model](Model.lean), imported by [Automorphy/Tri
 
 [GreenLemma/Model](Model.lean) → [TrivialZeros/Span](../Span.lean) → … 8 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Model.lean](Model.lean#L144) at line 144
+## Statement of `mem_sat`
 
-~~~lean
-theorem cycles (m : M.Pos) : MC.IsCycles (An.Two.of _ _) M.ρ m.conds := fun v i => by
-~~~
+In this directory, [GreenLemma.DualClassPairing](DualClassPairing.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AlgebraicForm.lean](AlgebraicForm.lean#L101) at line 101
+- $\lbrace h \rbrace$
 
-~~~lean
-theorem Centre.span [CharZero k] [Algebra A Q] {f : Λ →+* A} {π : A →+* k} {c : Conds B F ι A} (h : Centre ρ S T g (π.comp f) (c.map π))
-~~~
+The conclusion is
+
+$$
+h \in \mathsf{Annihilation} . \mathsf{sat} \thinspace c \leftrightarrow \forall i , ( c . \mathsf{glue} \thinspace i ) . \mathsf{val} \thinspace h = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_sat
+    {h} :
+    h ∈ Annihilation.sat c ↔ ∀ i, (c.glue i).val h = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LargeLevels"]
+    m1["DualClassPairing"]
+    m2["WildBalancedCondition"]
+    m3["ChebotarevFieldCase"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[GaloisPoints.LargeLevels](../../../../GaloisPoints/LargeLevels.lean) · [GreenLemma.DualClassPairing](DualClassPairing.lean) · [Annihilation.WildBalancedCondition](../../../MainConjecture/Annihilation/WildBalancedCondition.lean) · [GreenLemma.ChebotarevFieldCase](ChebotarevFieldCase.lean)
 
 ## Subdirectories
 
@@ -86,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MeasureRatio | 5 | [GreenLemma/Cancellation](Cancellation.lean) → [MeasureRatio/GermSubalgebra](../MeasureRatio/GermSubalgebra.lean) |
 | GreenLemma.lean | 3 | [GreenLemma/AlgebraicForm](AlgebraicForm.lean) → [TrivialZeros/GreenLemma](../GreenLemma.lean) |
 | Span.lean | 1 | [GreenLemma/Model](Model.lean) → [TrivialZeros/Span](../Span.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

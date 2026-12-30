@@ -16,17 +16,51 @@ One exit from this directory is [DualCocycleStabilization/Main](DualCocycleStabi
 
 [DualCocycleStabilization/Main](DualCocycleStabilization/Main.lean) → [VersalDeformation/DualClassVanishing](../RankInduction/VersalDeformation/DualClassVanishing.lean) → … 10 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [DualCocycleStabilization/Main.lean](DualCocycleStabilization/Main.lean#L28) at line 28
+## Statement of `mem_mul_left`
 
-~~~lean
-theorem good_of {A : D.Cls} (hN : ¬ p ∣ n + 1) (S₀ S₁ S : A.Level) (hy : IsFirstOrderSurjectiveSolution D S₀.1.set j ⊥ y) (h01 : S₀ ≤ S₁)
-~~~
+In this subtree, [ObstructionCocycle.DefectObstruction](ObstructionCocycle/DefectObstruction.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JacobianCriterion/ObstructionVanishing.lean](JacobianCriterion/ObstructionVanishing.lean#L17) at line 17
+- $\lbrace M : \mathsf{Mat} \thinspace n \thinspace R \rbrace$
 
-~~~lean
-theorem obstruction {D : Setting p} {j : ℕ} {y : Arc p n} {A : D.Cls} (S₀ : A.Level) {S : D.K.Lev} (hN : ¬ p ∣ n + 1)
-~~~
+- $( N : \mathsf{Mat} \thinspace n \thinspace R )$
+
+- $( \mathsf{hM} : \forall i \thinspace k , M \thinspace i \thinspace k \in K )$
+
+The conclusion is
+
+$$
+\forall i \thinspace k , ( M \cdot N ) \thinspace i \thinspace k \in K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_mul_left
+    {M : Mat n R}
+    (N : Mat n R)
+    (hM : ∀ i k, M i k ∈ K) :
+    ∀ i k, (M * N) i k ∈ K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TameTriviality"]
+    m1["DefectObstruction"]
+    m2["DefectOfLift"]
+    m3["ScalarParts"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ObstructionCocycle.TameTriviality](ObstructionCocycle/TameTriviality.lean) · [ObstructionCocycle.DefectObstruction](ObstructionCocycle/DefectObstruction.lean) · [LiftingObstruction.DefectOfLift](LiftingObstruction/DefectOfLift.lean) · [ObstructionCocycle.ScalarParts](ObstructionCocycle/ScalarParts.lean)
 
 ## Subdirectories
 
@@ -70,5 +104,3 @@ theorem obstruction {D : Setting p} {j : ℕ} {y : Arc p n} {A : D.Cls} (S₀ : 
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 5 | [DualCocycleStabilization/Main](DualCocycleStabilization/Main.lean) → [VersalDeformation/DualClassVanishing](../RankInduction/VersalDeformation/DualClassVanishing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

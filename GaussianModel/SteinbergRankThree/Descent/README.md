@@ -16,17 +16,49 @@ One exit from this directory is [RuledSurface/Packings/GenericPoints/SpecialPoin
 
 [GenericPoints/SpecialPoints](RuledSurface/Packings/GenericPoints/SpecialPoints.lean) → [LanglandsGroupIsogeny/WeilTotallyComplexCharacters](../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/LanglandsGroupIsogeny/WeilTotallyComplexCharacters.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [RuledSurface/Packings/GenericPoints/SpecialPoints.lean](RuledSurface/Packings/GenericPoints/SpecialPoints.lean#L67) at line 67
+## Statement of `gentle_perm`
 
-~~~lean
-theorem Weil.exists_real_moves (x : Special) (s) :
-~~~
+In this subtree, [Pieces.Slopes](RationalApproximation/Pieces/Slopes.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L14) at line 14
+- $( g )$
 
-~~~lean
-theorem Model.descended (𝓜 : Model W 𝔽.action) (flat : IsFlat 𝔽) (hard : RankTwoForms.Hybrid.Strong 𝔽.field.lin)
-~~~
+The conclusion is
+
+$$
+\mathsf{Gentle} \thinspace S \thinspace ( \mathsf{perm} \thinspace g \thinspace A ) \thinspace \mu \leftrightarrow \mathsf{Gentle} \thinspace S \thinspace A \thinspace \mu
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gentle_perm
+    (g) :
+    Gentle S (perm g A) μ ↔ Gentle S A μ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Product.Main"]
+    m1["Slopes"]
+    m2["Slopes.Main"]
+    m3["UniformlyTameTerms"]
+    m4["Chain"]
+    m5["PositiveWidthHull"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Product.Main](Walls/Product/Main.lean) · [Pieces.Slopes](RationalApproximation/Pieces/Slopes.lean) · [Slopes.Main](Walls/Slopes/Main.lean) · [Limit.UniformlyTameTerms](../../RankTwo/TameSystems/Limit/UniformlyTameTerms.lean) · [Pieces.Chain](RationalApproximation/Pieces/Chain.lean) · [Pieces.PositiveWidthHull](RationalApproximation/Pieces/PositiveWidthHull.lean)
 
 ## Subdirectories
 
@@ -72,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Congruence | 2 | [Descent/Main](Main.lean) → [Congruence/SteinbergForms](../Congruence/SteinbergForms.lean) |
 | AutomorphicForms | 1 | [GenericPoints/SpecialPoints](RuledSurface/Packings/GenericPoints/SpecialPoints.lean) → [LanglandsGroupIsogeny/WeilTotallyComplexCharacters](../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/LanglandsGroupIsogeny/WeilTotallyComplexCharacters.lean) |
 | ConstantExtension | 1 | [Walls/IndependentCopies](Walls/IndependentCopies.lean) → [SmallField/IndependentCopies](../ConstantExtension/SmallField/IndependentCopies.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

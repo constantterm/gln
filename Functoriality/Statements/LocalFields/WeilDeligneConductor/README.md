@@ -16,17 +16,52 @@ One exit from this directory is [Defs](Defs.lean), imported by [Statements/Compl
 
 [WeilDeligneConductor/Defs](Defs.lean) → [CompletedLFunctions/RootNumberStatements](../../Statements/CompletedLFunctions/RootNumberStatements.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L10) at line 10
+## Statement of `inv_stable`
 
-~~~lean
-structure Glue (M : LocalFieldModel x) (N : Fld) (L : IntermediateField x.K x.Kb) : Prop where
-~~~
+In this directory, [WeilDeligneConductor.InertiaField](InertiaField.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InertiaField.lean](InertiaField.lean#L134) at line 134
+- $( V : \mathsf{WD} \thinspace x \thinspace n )$
 
-~~~lean
-theorem kLev : AdditiveCharacterLevelComparison := by
-~~~
+- $( \Phi : x . W )$
+
+The conclusion is
+
+$$
+\forall a \in V . \mathsf{inv} , ( V . \rho \thinspace \Phi ) . \mathsf{mulVecLin} \thinspace a \in V . \mathsf{inv}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inv_stable
+    (V : WD x n)
+    (Φ : x.W) :
+    ∀ a ∈ V.inv, (V.ρ Φ).mulVecLin a ∈ V.inv
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["InertiaField"]
+    m2["TateZetaIntegrals"]
+    m3["StandardAdditive<br/>Character"]
+    m4["LocalConductor"]
+    m5["Conductors"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[WeilDeligneConductor.Defs](Defs.lean) · [WeilDeligneConductor.InertiaField](InertiaField.lean) · [LocalLanglandsRankOne.TateZetaIntegrals](../../../SmallRank/PadicGroups/LocalLanglandsRankOne/TateZetaIntegrals.lean) · [ArtinMap.StandardAdditiveCharacter](../../../SmallRank/ClassFieldTheory/ArtinMap/StandardAdditiveCharacter.lean) · [CompletedLFunctions.LocalConductor](../../LFunctions/CompletedLFunctions/LocalConductor.lean) · [LocalGlobal.Conductors](../../Assembly/LocalGlobal/Conductors.lean)
 
 ## Files here
 
@@ -64,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 1 | [WeilDeligneConductor/Defs](Defs.lean) → [Level/Defs](../../AutomorphicForms/Level/Defs.lean) |
 | LFunctions | 1 | [WeilDeligneConductor/InertiaField](InertiaField.lean) → [CompletedLFunctions/LocalConductor](../../LFunctions/CompletedLFunctions/LocalConductor.lean) |
 | Statements | 1 | [WeilDeligneConductor/Defs](Defs.lean) → [CompletedLFunctions/RootNumberStatements](../../Statements/CompletedLFunctions/RootNumberStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

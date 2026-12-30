@@ -16,17 +16,47 @@ One exit from this directory is [NumberField/RationalPrimes](NumberField/Rationa
 
 [NumberField/RationalPrimes](NumberField/RationalPrimes.lean) → [Parameters/PolynomialHypotheses](../../Reciprocity/FontaineMazur/Local/Parameters/PolynomialHypotheses.lean) → … 4 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [NumberField/RationalPrimes.lean](NumberField/RationalPrimes.lean#L81) at line 81
+## Statement of `exists_shift`
 
-~~~lean
-theorem not_dvd_natAbs_discr_of_isUnramifiedIn (p : ℕ) (hp : p.Prime) (v : NonzeroPrime ℚ) (h : (p : 𝓞 ℚ) ∈ v.asIdeal) (hu : Algebra.IsUnramifiedIn (𝓞 K) v.asIdeal) :
-~~~
+In this subtree, [SphericalFunctions.Laurent](SphericalFunctions/Laurent.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RayClassElements/Signs.lean](RayClassElements/Signs.lean#L49) at line 49
+- $( m : \mathsf{Fin} \thinspace n \to \mathbb{Z} )$
 
-~~~lean
-theorem exists_integer_neg_iff_mem (S : Set (K →+* ℝ)) :
-~~~
+The conclusion is
+
+$$
+\exists N : \mathbb{Z} , \forall i , 0 \le m \thinspace i + N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_shift
+    (m : Fin n → ℤ) :
+    ∃ N : ℤ, ∀ i, 0 ≤ m i + N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HallLittlewood"]
+    m1["Laurent"]
+    m2["Defs"]
+    m3["Eigen"]
+    m4["LaurentBasis"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[SphericalFunctions.HallLittlewood](SphericalFunctions/HallLittlewood.lean) · [SphericalFunctions.Laurent](SphericalFunctions/Laurent.lean) · [WeylIntegration.Defs](../Analysis/WeylIntegration/Defs.lean) · [SphericalFunctions.Eigen](SphericalFunctions/Eigen.lean) · [SphericalFunctions.LaurentBasis](SphericalFunctions/LaurentBasis.lean)
 
 ## Subdirectories
 
@@ -82,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Reciprocity | 11 | [NumberField/RationalPrimes](NumberField/RationalPrimes.lean) → [Parameters/PolynomialHypotheses](../../Reciprocity/FontaineMazur/Local/Parameters/PolynomialHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

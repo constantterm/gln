@@ -16,11 +16,52 @@ One exit from this directory is [Unrestricted](Unrestricted.lean), imported by [
 
 [Statement/Unrestricted](Unrestricted.lean) → [Resolution/StrongResolution](../Resolution/StrongResolution.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Unrestricted.lean](Unrestricted.lean#L33) at line 33
+## Statement of `isSmoothOfRelDimFunctorial_of_isSmoothFunctorial`
 
-~~~lean
-theorem strongResolutionOfSingularitiesCharZeroRelDim_of_strong
-~~~
+In this directory, [Statement.Unrestricted](Unrestricted.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace R : \mathsf{ResolutionRule} . \lbrace u \rbrace \rbrace$
+
+- $( h : \mathbf{N1} \thinspace R )$
+
+Here $\mathbf{N1}$ denotes `IsSmoothFunctorial`, $\mathbf{N2}$ denotes `IsSmoothOfRelDimFunctorial`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace R
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isSmoothOfRelDimFunctorial_of_isSmoothFunctorial
+    {R : ResolutionRule.{u}}
+    (h : IsSmoothFunctorial R) :
+    IsSmoothOfRelDimFunctorial R
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Unrestricted"]
+    m2["StrongResolution"]
+    m3["KollarPrincipalization"]
+    m4["PullbackCompare"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Resolution.Statement](../Statement.lean) · [Statement.Unrestricted](Unrestricted.lean) · [Resolution.StrongResolution](../Resolution/StrongResolution.lean) · [Resolution.KollarPrincipalization](../Resolution/KollarPrincipalization.lean) · [MarkedOrderReduction.PullbackCompare](../Principalization/MarkedOrderReduction/PullbackCompare.lean)
 
 ## Files here
 
@@ -45,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Resolution | 1 | [Statement/Unrestricted](Unrestricted.lean) → [Resolution/StrongResolution](../Resolution/StrongResolution.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

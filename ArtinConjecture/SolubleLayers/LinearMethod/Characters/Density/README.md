@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Cha
 
 [Density/Main](Main.lean) → [Characters/Density](../Density.lean) → … 15 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L103) at line 103
+## Statement of `MemLp.and`
 
-~~~lean
-theorem dense (h : P.Van z t d F Φ) (c : P.Cond ℤ) (hc : ∀ v i, ∀ g ∈ (c v i).support, g ∈ commutator (P.G v)) :
-~~~
+In a related module on the import path, [Compatibility.MemLp](../../../../../ForMathlib/Compatibility/MemLp.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AnnihilatingForms.lean](AnnihilatingForms.lean#L90) at line 90
+- $( h : \mathsf{MemLp} \thinspace f \thinspace p \thinspace \mu )$
 
-~~~lean
-theorem exists_torus [IsFiniteZpModule p 𝒢] (hT : Wide (halfSystemType B t) K T) (A : Rec.Ab (P.F v) 𝒢) : ∃ (n : ℕ) (q : Cl K.toSubgroup T →ₜ* Multiplicative (Fin n → ℤ_[p])),
-~~~
+Here $\mathbf{N1}$ denotes `AEStronglyMeasurable`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace f \thinspace \mu \land \mathsf{eLpNorm} \thinspace f \thinspace p \thinspace \mu \lt \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem MemLp.and
+    (h : MemLp f p μ) :
+    AEStronglyMeasurable f μ ∧ eLpNorm f p μ < ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["Coefficients"]
+    m2["Evaluation"]
+    m3["Points"]
+    m4["Subtorus"]
+    m5["Lemmas"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[Compatibility.MemLp](../../../../../ForMathlib/Compatibility/MemLp.lean) · [Density.Coefficients](Coefficients.lean) · [BoundaryRing.Evaluation](../../BoundaryRing/Evaluation.lean) · [MixedTypes.Points](../../../CharacterMainConjecture/MixedTypes/Points.lean) · [Density.Subtorus](Subtorus.lean) · [Compatibility.Lemmas](../../../../../ForMathlib/Compatibility/Lemmas.lean)
 
 ## Files here
 
@@ -59,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Density.lean | 1 | [Density/Main](Main.lean) → [Characters/Density](../Density.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [Interpolant](Interpolant.lean), imported by [Co
 
 [Traces/Interpolant](Interpolant.lean) → [Lefschetz/Member](../Lefschetz/Member.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Interpolant.lean](Interpolant.lean#L92) at line 92
+## Statement of `Traces.le_map_ker_iff`
 
-~~~lean
-theorem isPseudocharacter_interpolant (U : Cover X) {C : Subgroup X.group}
-~~~
+In this directory, [Traces.Member](Member.lean#L21) gives the following theorem. Section variables and instances remain in scope.
 
-From [Reidemeister.lean](Reidemeister.lean#L124) at line 124
+The conclusion is
 
-~~~lean
-theorem IsIntegralFamily.exists_interpolates (hV : IsIntegralFamily ρ X V) {U : Subgroup X.group}
-~~~
+$$
+N \le \chi . \mathsf{ker} . \mathsf{map} \thinspace U . \mathsf{subtype} \leftrightarrow N \le U \land N . \mathsf{subgroupOf} \thinspace U \le \chi . \mathsf{ker}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Traces.le_map_ker_iff :
+    N ≤ χ.ker.map U.subtype ↔ N ≤ U ∧ N.subgroupOf U ≤ χ.ker
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Eigenspace"]
+    m1["Member"]
+    m2["Level"]
+    m3["Characters"]
+    m4["Reidemeister"]
+    m5["Families"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Traces.Eigenspace](Eigenspace.lean) · [Traces.Member](Member.lean) · [Profinite.Level](../Profinite/Level.lean) · [Iwasawa.Characters](../Iwasawa/Characters.lean) · [Traces.Reidemeister](Reidemeister.lean) · [Forms.Families](../Forms/Families.lean)
 
 ## Files here
 
@@ -67,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Generic | 2 | [Traces/Congruence](Congruence.lean) → [Generic/Realization](../Generic/Realization.lean) |
 | Lefschetz | 2 | [Traces/Interpolant](Interpolant.lean) → [Lefschetz/Member](../Lefschetz/Member.lean) |
 | Metabelian | 2 | [Traces/Reidemeister](Reidemeister.lean) → [Metabelian/Family](../Metabelian/Family.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

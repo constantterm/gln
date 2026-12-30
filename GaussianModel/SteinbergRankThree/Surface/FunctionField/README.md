@@ -16,17 +16,42 @@ One exit from this directory is [Embedding](Embedding.lean), imported by [Steinb
 
 [FunctionField/Embedding](Embedding.lean) → [Surface/RigidPoints](../RigidPoints.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Embedding.lean](Embedding.lean#L37) at line 37
+## Statement of `adjoin_le`
 
-~~~lean
-theorem Var.exists_hom (v : S.Var) (v' : S'.Var) {τ} (f : v.toGround.Hom v'.toGround τ) : ∃ σ : PartialFieldEmb v.field Ω',
-~~~
+In this directory, [FunctionField.Basic](Basic.lean#L29) gives the following theorem. Section variables and instances remain in scope.
 
-From [ConstantApproximation.lean](ConstantApproximation.lean#L172) at line 172
+The conclusion is
 
-~~~lean
-theorem generic_symm {y} (h : (v.enlarge v.field v.const_le v.rich_field).Generic y) :
-~~~
+$$
+F . \mathsf{adjoin} \thinspace x \le N \leftrightarrow F . \mathsf{const} \le N \land \forall T \in F . \mathsf{frames} , \forall \psi , N \thinspace ( T . K \thinspace x \thinspace \psi )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem adjoin_le :
+    F.adjoin x ≤ N ↔ F.const ≤ N ∧ ∀ T ∈ F.frames, ∀ ψ, N (T.K x ψ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Frames"]
+    m1["Basic"]
+    m2["LimitsOfTypes"]
+    m3["ThickKernels"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Surface.Frames](../Frames.lean) · [FunctionField.Basic](Basic.lean) · [RichFields.LimitsOfTypes](../../../MaassForms/RichFields/LimitsOfTypes.lean) · [FunctionField.ThickKernels](ThickKernels.lean)
 
 ## Files here
 
@@ -62,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Descent | 2 | [FunctionField/ConstantApproximation](ConstantApproximation.lean) → [Ultrapower/ConstantExtension](../../Descent/AlgebraicClasses/Ultrapower/ConstantExtension.lean) |
 | FunctionField.lean | 2 | [FunctionField/ConstantApproximation](ConstantApproximation.lean) → [Surface/FunctionField](../FunctionField.lean) |
 | RigidPoints.lean | 1 | [FunctionField/Embedding](Embedding.lean) → [Surface/RigidPoints](../RigidPoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

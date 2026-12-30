@@ -16,17 +16,51 @@ One exit from this directory is [GammaBounds](GammaBounds.lean), imported by [Re
 
 [VerticalStrips/GammaBounds](GammaBounds.lean) → [ArchimedeanZetaIntegrals/Main](../../RealGroups/ArchimedeanZetaIntegrals/Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GammaBounds.lean](GammaBounds.lean#L769) at line 769
+## Statement of `exists_iC_eq_At_one`
 
-~~~lean
-theorem trueLFactor_holds : ArchimedeanWhittakerTheory.R.BlockParameterLFactors := by
-~~~
+In this directory, [VerticalStrips.GammaBounds](GammaBounds.lean#L317) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CauchyContinuation.lean](CauchyContinuation.lean#L8) at line 8
+- $( l : \mathbb{Z} )$
 
-~~~lean
-theorem continuation_link_holds : ArchimedeanWhittakerTheory.R.Link := by
-~~~
+Here $\mathbf{N1}$ denotes `RankinSelbergTheory`.
+
+The conclusion is
+
+$$
+\exists ( a : \mathbb{C} ) \thinspace ( \beta \thinspace \kappa : \mathbb{R} ) , a \ne 0 \land 0 \le \kappa \land \mathbf{N1} . \mathsf{iC} \thinspace l = \mathsf{At} \thinspace a \thinspace \beta \thinspace 1 \thinspace \kappa
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_iC_eq_At_one
+    (l : ℤ) :
+    ∃ (a : ℂ) (β κ : ℝ), a ≠ 0 ∧ 0 ≤ κ ∧ RankinSelbergTheory.iC l = At a β 1 κ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["VerticalStrips.<br/>GammaBounds"]
+    m2["ArchimedeanData"]
+    m3["LocalFactors.GammaBounds"]
+    m4["Main"]
+    m5["Statement"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RankinSelberg.Statements](../../LFunctions/RankinSelberg/Statements.lean) · [VerticalStrips.GammaBounds](GammaBounds.lean) · [TotallyRealBaseChange.ArchimedeanData](../../AutomorphicForms/TotallyRealBaseChange/ArchimedeanData.lean) · [LocalFactors.GammaBounds](../../LFunctions/LocalFactors/GammaBounds.lean) · [ArchimedeanZetaIntegrals.Main](../../RealGroups/ArchimedeanZetaIntegrals/Main.lean) · [CyclicBaseChange.Statement](../../AutomorphicForms/CyclicBaseChange/Statement.lean)
 
 ## Files here
 
@@ -58,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TensorProducts | 4 | [VerticalStrips/GammaBounds](GammaBounds.lean) → [ArchimedeanData/Complex](../../../TensorProducts/ArchimedeanData/Complex.lean) |
 | RealGroups | 3 | [VerticalStrips/CauchyContinuation](CauchyContinuation.lean) → [ArchimedeanZetaIntegrals/Main](../../RealGroups/ArchimedeanZetaIntegrals/Main.lean) |
 | AutomorphicForms | 1 | [VerticalStrips/GammaBounds](GammaBounds.lean) → [CyclicBaseChange/Statement](../../AutomorphicForms/CyclicBaseChange/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

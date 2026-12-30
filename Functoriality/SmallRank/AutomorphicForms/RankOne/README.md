@@ -16,17 +16,48 @@ One exit from this directory is [Lemmas](Lemmas.lean), imported by [AllFields/Co
 
 [RankOne/Lemmas](Lemmas.lean) → [Constituents/ZelevinskyOrder](../../../../Results/AllFields/Constituents/ZelevinskyOrder.lean) → [NonSemisimple/Main](../../../../Results/AllFields/NonSemisimple/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Lemmas.lean](Lemmas.lean#L35) at line 35
+## Statement of `nN_range`
 
-~~~lean
-theorem recs (S : SupercuspidalCorrespondenceExists) : IsRecs rec' := Classical.epsilon_spec (ht S)
-~~~
+In this directory, [RankOne.CyclicDescent](CyclicDescent.lean#L63) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L206) at line 206
+- $( G : \mathsf{GalOver} \thinspace k \thinspace k^{\prime} )$
 
-~~~lean
-theorem partialSymExtSquareNonvanishing_iff : PartialSymExtSquareNonvanishing ↔ ∀ n, ShahidiNonvanishingRank n := ⟨fun h n K => h K n, fun h K n => h n K⟩
-~~~
+- $( a )$
+
+The conclusion is
+
+$$
+a \in \mathsf{NmI} \thinspace k \thinspace k^{\prime} \leftrightarrow a \in ( \mathsf{nN} \thinspace G . 1 ) . \mathsf{range}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nN_range
+    (G : GalOver k k')
+    (a) :
+    a ∈ NmI k k' ↔ a ∈ (nN G.1).range
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NormLift"]
+    m1["CyclicDescent"]
+    m2["GeometricSideVanishing"]
+    m3["BiquadraticNormGroups"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[BaseChangeGL1.NormLift](../BaseChangeGL1/NormLift.lean) · [RankOne.CyclicDescent](CyclicDescent.lean) · [NonSolubleDescent.GeometricSideVanishing](../NonSolubleDescent/GeometricSideVanishing.lean) · [NormCharacter.BiquadraticNormGroups](../../../../ArtinConjecture/GaloisFields/ClassFieldTheory/NormCharacter/BiquadraticNormGroups.lean)
 
 ## Files here
 
@@ -61,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinConjecture | 20 | [RankOne/Lemmas](Lemmas.lean) → [SatakeParameters/Twist](../../../../ArtinConjecture/AllFieldsProofs/EveryField/Automorphy/SatakeParameters/Twist.lean) |
 | PadicGroups | 12 | [RankOne/Defs](Defs.lean) → [LocalLanglandsRankOne/GaloisSide](../../PadicGroups/LocalLanglandsRankOne/GaloisSide.lean) |
 | LFunctions | 9 | [RankOne/Lemmas](Lemmas.lean) → [ArtinConjecture/GodementJacquet](../../LFunctions/ArtinConjecture/GodementJacquet.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

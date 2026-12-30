@@ -16,17 +16,48 @@ One exit from this directory is [TransportStatement](TransportStatement.lean), i
 
 [SystemOverGroundFields/TransportStatement](TransportStatement.lean) → [DatumExtension/Statements](../DatumExtension/Statements.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TransportStatement.lean](TransportStatement.lean#L7) at line 7
+## Statement of `reach_le`
 
-~~~lean
-def Transport : Prop := ∀ (B : Base) (Δ : ArtinGalois.ReciprocityTheoremAssembly.FamilySystemData B) (D₀ : Datum B) (A₀ : F0 D₀), ArtinGalois.ReciprocityTheoremAssembly.BelongsToGroundField Δ A₀ → D₀.F …
-~~~
+In this directory, [SystemOverGroundFields.Transport](Transport.lean#L7) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CoherentFamilies.lean](CoherentFamilies.lean#L9) at line 9
+- $\lbrace F \thinspace F^{\prime} : \mathsf{DworkFamily} . \mathsf{St} . \mathsf{Fld} \rbrace$
 
-~~~lean
-theorem ArtinGalois.ReciprocityTheoremAssembly.n_K_sk_holds : ArtinGalois.ReciprocityTheoremAssembly.N_K_sk :=
-~~~
+- $( h : \mathsf{Reach} \thinspace F \thinspace F^{\prime} )$
+
+The conclusion is
+
+$$
+F \le F^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem reach_le
+    {F F' : DworkFamily.St.Fld}
+    (h : Reach F F') :
+    F ≤ F'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FamiliesOfTransport"]
+    m1["Transport"]
+    m2["CoherentFamilies"]
+    m3["FamilyHypothesis"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SystemOverGroundFields.FamiliesOfTransport](FamiliesOfTransport.lean) · [SystemOverGroundFields.Transport](Transport.lean) · [SystemOverGroundFields.CoherentFamilies](CoherentFamilies.lean) · [FamilyReciprocity.FamilyHypothesis](../../GaloisRepresentations/FamilyReciprocity/FamilyHypothesis.lean)
 
 ## Files here
 
@@ -68,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 3 | [SystemOverGroundFields/CoherentFamilies](CoherentFamilies.lean) → [FamilyReciprocity/FamilyHypothesis](../../GaloisRepresentations/FamilyReciprocity/FamilyHypothesis.lean) |
 | DatumExtension | 2 | [SystemOverGroundFields/TransportStatement](TransportStatement.lean) → [DatumExtension/Statements](../DatumExtension/Statements.lean) |
 | SolubleLayers | 1 | [SystemOverGroundFields/CoherentFamilies](CoherentFamilies.lean) → [LayerFamilies/Layers](../../../SolubleLayers/Main/LayerFamilies/Layers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

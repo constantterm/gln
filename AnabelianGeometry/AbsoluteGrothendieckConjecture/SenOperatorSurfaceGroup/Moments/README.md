@@ -16,17 +16,58 @@ One exit from this directory is [Distribution](Distribution.lean), imported by [
 
 [Moments/Distribution](Distribution.lean) → [SenOperatorSurfaceGroup/ConditionalTheorem](../ConditionalTheorem.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Distribution.lean](Distribution.lean#L186) at line 186
+## Statement of `map_one_eq_zero_of_map_mul_eq_add₄`
 
-~~~lean
-theorem momentDistributionExists_of_senOperator (hTH : SurfaceSenOperatorExists p) : SurfaceMomentDistributionExists p := by
-~~~
+In this directory, [Moments.Restriction](Restriction.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConjugationInvariance.lean](ConjugationInvariance.lean#L45) at line 45
+- $\lbrace G : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem inv_main (hTH : SurfaceSenOperatorExists p) : SurfaceMomentInvariance p := by
-~~~
+- $[ \mathsf{Group} \thinspace G ]$
+
+- $( f : G \to \mathbb{C} \mathbf{N1} [ p ] )$
+
+- $( \mathsf{hf} : \forall x \thinspace y , f \thinspace ( x \cdot y ) = f \thinspace x + f \thinspace y )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+f \thinspace 1 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem map_one_eq_zero_of_map_mul_eq_add₄
+    {G : Type}
+    [Group G]
+    (f : G → ℂ_[p])
+    (hf : ∀ x y, f (x * y) = f x + f y) :
+    f 1 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SenOperatorFreeGroup.<br/>IntermediateStatements"]
+    m1["Moments.Restriction"]
+    m2["SenOperatorSurfaceGroup.<br/>IntermediateStatements"]
+    m3["Existence.Restriction"]
+    m4["CosetTraceSum"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SenOperatorFreeGroup.IntermediateStatements](../../SenOperatorFreeGroup/IntermediateStatements.lean) · [Moments.Restriction](Restriction.lean) · [SenOperatorSurfaceGroup.IntermediateStatements](../IntermediateStatements.lean) · [Existence.Restriction](../../TraceDistribution/Existence/Restriction.lean) · [Moments.CosetTraceSum](CosetTraceSum.lean)
 
 ## Files here
 
@@ -58,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 2 | [Moments/ConjugationInvariance](ConjugationInvariance.lean) → [Moments/ConjugationInvariance](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/SenOperatorSurfaceGroup/Moments/ConjugationInvariance.lean) |
 | ConditionalTheorem.lean | 2 | [Moments/ConjugationInvariance](ConjugationInvariance.lean) → [SenOperatorSurfaceGroup/ConditionalTheorem](../ConditionalTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

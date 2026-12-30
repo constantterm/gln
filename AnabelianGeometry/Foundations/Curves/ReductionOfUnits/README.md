@@ -16,17 +16,51 @@ One exit from this directory is [FromSinglePole](FromSinglePole.lean), imported 
 
 [ReductionOfUnits/FromSinglePole](FromSinglePole.lean) → [GoodReduction/Unconditional](../GoodReduction/Unconditional.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FromSinglePole.lean](FromSinglePole.lean#L83) at line 83
+## Statement of `reductionOfUnits_and_principal_of_riemannRoch`
 
-~~~lean
-theorem reductionOfUnits_and_principal_of_singlePole (hS : RUnitCut_SingleG) (hP : RUnitCut_SplitG) :
-~~~
+In this directory, [ReductionOfUnits.Main](Main.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SinglePoleStatements.lean](SinglePoleStatements.lean#L15) at line 15
+- $( \mathsf{hR} : \mathbf{N1} . \lbrace 0 \rbrace )$
 
-~~~lean
-def SinglePoleReductionBound : Prop :=
-~~~
+Here $\mathbf{N1}$ denotes `RiemannRochAlgClosed`, $\mathbf{N2}$ denotes `Api_RedUnit5G`, $\mathbf{N3}$ denotes `ReductionKeepsPrincipal`.
+
+The conclusion is
+
+$$
+\mathbf{N2} . \lbrace 0 \rbrace \land \mathbf{N3} . \lbrace 0 \rbrace
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem reductionOfUnits_and_principal_of_riemannRoch
+    (hR : RiemannRochAlgClosed.{0}) :
+    Api_RedUnit5G.{0} ∧ ReductionKeepsPrincipal.{0}
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExactPoleOrder"]
+    m1["Main"]
+    m2["FromSinglePole"]
+    m3["PoleBound"]
+    m4["Unconditional"]
+    m5["TorsionKummerForms"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ReductionOfUnits.ExactPoleOrder](ExactPoleOrder.lean) · [ReductionOfUnits.Main](Main.lean) · [ReductionOfUnits.FromSinglePole](FromSinglePole.lean) · [ReductionOfUnits.PoleBound](PoleBound.lean) · [GoodReduction.Unconditional](../GoodReduction/Unconditional.lean) · [GoodReduction.TorsionKummerForms](../GoodReduction/TorsionKummerForms.lean)
 
 ## Files here
 
@@ -63,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LiftingForms | 21 | [ReductionOfUnits/ExactPoleOrder](ExactPoleOrder.lean) → [LiftingForms/FromDerivative](../LiftingForms/FromDerivative.lean) |
 | TorsionInjectivity | 21 | [ReductionOfUnits/ExactPoleOrder](ExactPoleOrder.lean) → [TorsionInjectivity/DiscParameter](../TorsionInjectivity/DiscParameter.lean) |
 | KummerCoverReduction | 8 | [ReductionOfUnits/ExactPoleOrder](ExactPoleOrder.lean) → [KummerCoverReduction/Places](../KummerCoverReduction/Places.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,47 @@ One exit from this directory is [Basic](Basic.lean), imported by [PotentialDiago
 
 [TiltRoots/Basic](Basic.lean) → [KummerTowerLayer/TiltRoots](../KummerTowerLayer/TiltRoots.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L63) at line 63
+## Statement of `tiltRoot_zero₂`
 
-~~~lean
-theorem ext_untilt (a b : PadicHodge.Fl p) (h : ∀ n, PreTilt.untilt (rt a n) = PreTilt.untilt (rt b n)) : a = b := by
-~~~
+In this directory, [TiltRoots.Basic](Basic.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( x : \mathsf{PadicHodge} . \mathsf{Fl} \thinspace p )$
+
+The conclusion is
+
+$$
+\mathsf{rt} \thinspace x \thinspace 0 = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tiltRoot_zero₂
+    (x : PadicHodge.Fl p) :
+    rt x 0 = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Basic"]
+    m2["TiltRoots"]
+    m3["TameInertiaFixed"]
+    m4["Density"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[AuxiliaryFieldConstruction.Defs](../../RankInduction/AuxiliaryFieldConstruction/Defs.lean) · [TiltRoots.Basic](Basic.lean) · [KummerTowerLayer.TiltRoots](../KummerTowerLayer/TiltRoots.lean) · [KummerTowerLayer.TameInertiaFixed](../KummerTowerLayer/TameInertiaFixed.lean) · [AuxiliaryFieldConstruction.Density](../../RankInduction/AuxiliaryFieldConstruction/Density.lean)
 
 ## Files here
 
@@ -45,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | KummerTowerLayer | 1 | [TiltRoots/Basic](Basic.lean) → [KummerTowerLayer/TiltRoots](../KummerTowerLayer/TiltRoots.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

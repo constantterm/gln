@@ -16,17 +16,50 @@ One exit from this directory is [Classes/PairingContinuity](Classes/PairingConti
 
 [Classes/PairingContinuity](Classes/PairingContinuity.lean) → [Embeddings/LaminationComparison](../Definite/WangSpecialCase/Embeddings/LaminationComparison.lean) → … 13 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Classes/PairingContinuity.lean](Classes/PairingContinuity.lean#L180) at line 180
+## Statement of `add`
 
-~~~lean
-theorem tendsto_pair_one {k : Lin} [Tensor k] [Complete k] [IsRich k] {j : PartialFieldEmb 𝓜.v.const k} {r} (rank : FlatRankLe j e r) (symm : ∀ g, e g⁻¹ = e g) (n : Integrable e)
-~~~
+In this subtree, [Angles.BogomolovInequality](Angles/BogomolovInequality.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Classes/Representation.lean](Classes/Representation.lean#L117) at line 117
+- $\lbrace A \thinspace E \thinspace Q \rbrace$
 
-~~~lean
-theorem exists_represents {φ : H →* 𝔰.Sym} (c : Continuous φ) (fst : ∀ s, (φ s).1.1.1 = 1) (keeps : ∀ s g, e ((𝔰.functions.scaling (φ s)).aut g) = e g)
-~~~
+- $( T : \mathsf{Tri} \thinspace A \thinspace E \thinspace Q )$
+
+The conclusion is
+
+$$
+b \thinspace E = b \thinspace A + b \thinspace Q \land a \thinspace E = a \thinspace A + a \thinspace Q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem add
+    {A E Q}
+    (T : Tri A E Q) :
+    b E = b A + b Q ∧ a E = a A + a Q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NarrowObjects"]
+    m1["BogomolovInequality"]
+    m2["Pencil"]
+    m3["Gaps"]
+    m4["GoodForms"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Angles.NarrowObjects](Angles/NarrowObjects.lean) · [Angles.BogomolovInequality](Angles/BogomolovInequality.lean) · [Angles.Pencil](Angles/Pencil.lean) · [Angles.Gaps](Angles/Gaps.lean) · [Angles.GoodForms](Angles/GoodForms.lean)
 
 ## Subdirectories
 
@@ -75,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Definite | 2 | [Classes/PairingContinuity](Classes/PairingContinuity.lean) → [Embeddings/LaminationComparison](../Definite/WangSpecialCase/Embeddings/LaminationComparison.lean) |
 | Lifting | 2 | [Classes/CommonFramePairing](Classes/CommonFramePairing.lean) → [AbsoluteField/BundleCombinations](../Lifting/AbsoluteField/BundleCombinations.lean) |
 | Cycles | 1 | [Classes/CountableSplittings](Classes/CountableSplittings.lean) → [LineBundles/LocalMaps](../Cycles/LineBundles/LocalMaps.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

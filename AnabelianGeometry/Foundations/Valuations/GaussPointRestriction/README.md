@@ -16,17 +16,73 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CurveMo
 
 [GaussPointRestriction/Main](Main.lean) → [CurveModels/Part01](../../Assembly/CurveModels/Part01.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L72) at line 72
+## Statement of `mem_valuationSubring_of_isAlgebraic_subfield`
 
-~~~lean
-theorem gaussPointRestriction_holds (h1 : M1) (h2 : M2) (h3 : M3) : M7 :=
-~~~
+In this directory, [GaussPointRestriction.FiniteFibresOfPlaces](FiniteFibresOfPlaces.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteFibresOfPlaces.lean](FiniteFibresOfPlaces.lean#L59) at line 59
+- $\lbrace K \thinspace L : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem finite_places_comap_eq {κ k' k : Type} [Field κ] [Field k'] [Field k] [Algebra κ k'] [Algebra κ k]
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $[ \mathsf{Field} \thinspace L ]$
+
+- $[ \mathsf{Algebra} \thinspace K \thinspace L ]$
+
+- $( E : \mathbf{N1} \thinspace K \thinspace L )$
+
+- $( W : \mathbf{N2} \thinspace L )$
+
+- $( \mathsf{hE} : \forall a : E , ( a : L ) \in W )$
+
+- $( x : L )$
+
+- $( \mathsf{hx} : \mathsf{IsAlgebraic} \thinspace E \thinspace x )$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`, $\mathbf{N2}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+x \in W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_valuationSubring_of_isAlgebraic_subfield
+    {K L : Type}
+    [Field K]
+    [Field L]
+    [Algebra K L]
+    (E : IntermediateField K L)
+    (W : ValuationSubring L)
+    (hE : ∀ a : E, (a : L) ∈ W)
+    (x : L)
+    (hx : IsAlgebraic E x) :
+    x ∈ W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["FiniteFibresOfPlaces"]
+    m2["OrderBound"]
+    m3["FunctionFieldFinite"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[GaussPointRestriction.Statement](Statement.lean) · [GaussPointRestriction.FiniteFibresOfPlaces](FiniteFibresOfPlaces.lean) · [SpecialFibreConductor.OrderBound](../../Curves/SpecialFibreConductor/OrderBound.lean) · [Specialization.FunctionFieldFinite](../../FundamentalGroups/Specialization/FunctionFieldFinite.lean) · [GaussPointRestriction.Main](Main.lean)
 
 ## Files here
 
@@ -59,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [GaussPointRestriction/Main](Main.lean) → [CurveModels/Part01](../../Assembly/CurveModels/Part01.lean) |
 | Curves | 1 | [GaussPointRestriction/Main](Main.lean) → [MovingDivisors/Main](../../Curves/MovingDivisors/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

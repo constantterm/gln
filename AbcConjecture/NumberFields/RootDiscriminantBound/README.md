@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [NumberFields/Rel
 
 [RootDiscriminantBound/Main](Main.lean) → [RelativeDiscriminant/Calculus](../RelativeDiscriminant/Calculus.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L134) at line 134
+## Statement of `sig_bounds`
 
-~~~lean
-theorem stages : Stages where
-~~~
+In this directory, [RootDiscriminantBound.UnitArithmetic](UnitArithmetic.lean#L74) gives the following theorem. Section variables and instances remain in scope.
 
-From [RemovalExistence.lean](RemovalExistence.lean#L78) at line 78
+The conclusion is
 
-~~~lean
-theorem existsRemovalData : ExistsRemovalData := existsRemovalData_of removalStages
-~~~
+$$
+57 / 100 \cdot K . \mathsf{lam} \le K . \mathsf{sig} \land K . \mathsf{sig} \le 64 / 100 \cdot K . \mathsf{lam}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sig_bounds :
+    57 / 100 * K.lam ≤ K.sig ∧ K.sig ≤ 64 / 100 * K.lam
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Scale"]
+    m1["UnitArithmetic"]
+    m2["Rounding"]
+    m3["AdmissibleMoves"]
+    m4["AuxiliaryPrimeLattice"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[RootDiscriminantBound.Scale](Scale.lean) · [RootDiscriminantBound.UnitArithmetic](UnitArithmetic.lean) · [Representatives.Rounding](Representatives/Rounding.lean) · [BasePoint.AdmissibleMoves](BasePoint/AdmissibleMoves.lean) · [BasePoint.AuxiliaryPrimeLattice](BasePoint/AuxiliaryPrimeLattice.lean)
 
 ## Subdirectories
 
@@ -93,5 +120,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllDegrees | 15 | [RootDiscriminantBound/TwistedFibreInequality](TwistedFibreInequality.lean) → [Fibre/ComonotoneBound](../AllDegrees/Additive/Fibre/ComonotoneBound.lean) |
 | RelativeDiscriminant | 3 | [RootDiscriminantBound/Main](Main.lean) → [RelativeDiscriminant/Calculus](../RelativeDiscriminant/Calculus.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

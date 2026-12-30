@@ -16,17 +16,53 @@ One exit from this directory is [LimitAtInfinity](LimitAtInfinity.lean), importe
 
 [Points/LimitAtInfinity](LimitAtInfinity.lean) → [Points/LimitAtInfinity](../SmallField/Points/LimitAtInfinity.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LimitAtInfinity.lean](LimitAtInfinity.lean#L67) at line 67
+## Statement of `exists_dist_le`
 
-~~~lean
-theorem definedOver_const_range_of_isRich [IsRich k] (a : N.field A) : Maass.old 𝓔.const.range (𝓔.old A) := by
-~~~
+In this directory, [Points.DirectSums](DirectSums.lean#L104) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Flatness.lean](Flatness.lean#L95) at line 95
+- $[ \mathsf{Nonempty} \thinspace \alpha ]$
 
-~~~lean
-theorem exists_presents (a : N.field A) (s : S.Countable) (e : 0 < ε) :
-~~~
+- $( h^{\prime} : \mathsf{Presents} \thinspace T \thinspace m \thinspace \varepsilon \thinspace \Gamma^{\prime} \thinspace K \thinspace B )$
+
+- $( d : \mathsf{dist} \thinspace \Gamma \thinspace \Gamma^{\prime} \le \varepsilon \cdot \mathsf{Nat} . \mathsf{card} \thinspace \kappa )$
+
+The conclusion is
+
+$$
+\exists a , \mathsf{dist} \thinspace ( A \thinspace a ) \thinspace ( B \thinspace a ) \le 3 \cdot \varepsilon
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_dist_le
+    [Nonempty α]
+    (h' : Presents T m ε Γ' K B)
+    (d : dist Γ Γ' ≤ ε * Nat.card κ) :
+    ∃ a, dist (A a) (B a) ≤ 3 * ε
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Subfield"]
+    m1["DirectSums"]
+    m2["SubfieldConstants"]
+    m3["Flatness"]
+    m4["DirectSum"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[RichFields.Subfield](../../../MaassForms/RichFields/Subfield.lean) · [Points.DirectSums](DirectSums.lean) · [RichFields.SubfieldConstants](../../../MaassForms/RichFields/SubfieldConstants.lean) · [Points.Flatness](Flatness.lean) · [Points.DirectSum](../SmallField/Points/DirectSum.lean)
 
 ## Files here
 
@@ -58,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SmallField | 3 | [Points/LimitAtInfinity](LimitAtInfinity.lean) → [Points/LimitAtInfinity](../SmallField/Points/LimitAtInfinity.lean) |
 | SteinbergForms | 3 | [Points/LimitAtInfinity](LimitAtInfinity.lean) → [GroundFields/EnlargementRanks](../../../SteinbergForms/AbsoluteConstants/GroundFields/EnlargementRanks.lean) |
 | Points.lean | 1 | [Points/RationalPoints](RationalPoints.lean) → [ConstantExtension/Points](../Points.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

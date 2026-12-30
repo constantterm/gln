@@ -16,17 +16,47 @@ One exit from this directory is [Support](Support.lean), imported by [Foundation
 
 [ProbabilityLemmas/Support](Support.lean) → [Tiling/EvenCover](../../Tiling/EvenCover.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Support.lean](Support.lean#L125) at line 125
+## Statement of `off_iff`
 
-~~~lean
-theorem isOn_zero : (LeveledPartitionParty.zero : LeveledPartitionParty N).IsOn ∅ where
-~~~
+In this directory, [ProbabilityLemmas.Support](Support.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NormalExcess.lean](NormalExcess.lean#L26) at line 26
+- $\lbrace \omega \thinspace \omega^{\prime} : \mathsf{Omega} \thinspace N \rbrace$
 
-~~~lean
-theorem integrableOn_of_le_normalExcess {g : ℝ → ℝ} (anti : Antitone g) (h₀ : ∀ r, 0 ≤ g r) {d : ℝ}
-~~~
+The conclusion is
+
+$$
+\mathsf{off} \thinspace I \thinspace \omega \thinspace \omega^{\prime} \leftrightarrow \forall n \notin I , \omega \thinspace n = \omega^{\prime} \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem off_iff
+    {ω ω' : Omega N} :
+    off I ω ω' ↔ ∀ n ∉ I, ω n = ω' n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiltrationModel"]
+    m1["Support"]
+    m2["EvenCover"]
+    m3["Bits"]
+    m4["Splitting"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Models.FiltrationModel](../../Models/FiltrationModel.lean) · [ProbabilityLemmas.Support](Support.lean) · [Tiling.EvenCover](../../Tiling/EvenCover.lean) · [BinaryApproximation.Bits](../../Places/BinaryApproximation/Bits.lean) · [IndexPermutations.Splitting](../../Places/IndexPermutations/Splitting.lean)
 
 ## Files here
 
@@ -55,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | JetTheory | 8 | [ProbabilityLemmas/Support](Support.lean) → [FiniteVariables/Blocks](../../JetTheory/FiniteVariables/Blocks.lean) |
 | Tiling | 6 | [ProbabilityLemmas/Support](Support.lean) → [Tiling/EvenCover](../../Tiling/EvenCover.lean) |
 | NumberFields | 1 | [ProbabilityLemmas/Support](Support.lean) → [SymmetryLemma/DisjointTranslate](../../../NumberFields/Effective/SymmetryLemma/DisjointTranslate.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

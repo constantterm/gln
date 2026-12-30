@@ -16,17 +16,45 @@ One exit from this directory is [Results](Results.lean), imported by [Quaternion
 
 [Tensor/Results](Results.lean) → [Disc/Defs](../../Disc/Defs.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L137) at line 137
+## Statement of `serves_iff`
 
-~~~lean
-theorem Act.exists_algebra [HasConst Q] (ρ : Act A Q) (h : ρ ⫫ z) :
-~~~
+In this directory, [Tensor.Main](Main.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L115) at line 115
+- $[ \mathsf{HasConst} \thinspace A ]$
 
-~~~lean
-@[ext high] theorem hom_ext {ψ χ : ScalarPolynomialRing σ A →ᵣ D} (c : ∀ a, ψ (C a) = χ (C a)) (x : ∀ i, ψ (X i) = χ (X i)) : ψ = χ :=
-~~~
+The conclusion is
+
+$$
+\varphi . \mathsf{Serves} \leftrightarrow \forall x , \varphi . \mathsf{Moves} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem serves_iff
+    [HasConst A] :
+    φ.Serves ↔ ∀ x, φ.Moves x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Main"]
+    m2["CommutingActions"]
+    m3["Results"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Tensor.Defs](Defs.lean) · [Tensor.Main](Main.lean) · [Action.CommutingActions](../Action/CommutingActions.lean) · [Tensor.Results](Results.lean)
 
 ## Files here
 
@@ -57,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Zeros | 3 | [Tensor/Results](Results.lean) → [Basic/Depth](../../Zeros/Basic/Depth.lean) |
 | Disc | 1 | [Tensor/Results](Results.lean) → [Disc/Defs](../../Disc/Defs.lean) |
 | Spectral | 1 | [Tensor/Results](Results.lean) → [Lattice/Algebra](../../Spectral/Lattice/Algebra.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

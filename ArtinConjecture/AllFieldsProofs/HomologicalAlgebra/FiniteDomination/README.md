@@ -16,17 +16,50 @@ One exit from this directory is [Assembly](Assembly.lean), imported by [Homologi
 
 [FiniteDomination/Assembly](Assembly.lean) → [HomologicalDimension/Main](../HomologicalDimension/Main.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Assembly.lean](Assembly.lean#L25) at line 25
+## Statement of `lift_apply`
 
-~~~lean
-theorem Dom3Join_holds : Dom3Join := by
-~~~
+In this directory, [FiniteDomination.StandardResolutionEndomorphism](StandardResolutionEndomorphism.lean#L98) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HomologyBound.lean](HomologyBound.lean#L33) at line 33
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem resBound_holds : ArtinAllFieldsProofs.Dim.ResBound := by
-~~~
+- $( x : \mathbb{Z} [ \mathsf{Fin} \thinspace ( n + 1 ) \to \Gamma ] )$
+
+The conclusion is
+
+$$
+( \mathsf{lift} \thinspace \mathsf{hF} \thinspace n ) . \mathsf{hom} \thinspace x = \mathsf{res} \thinspace n \thinspace ( F \thinspace ( \mathsf{inc} \thinspace n \thinspace x ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lift_apply
+    (n : ℕ)
+    (x : ℤ[Fin (n + 1) → Γ]) :
+    (lift hF n).hom x = res n (F (inc n x))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["StandardResolution<br/>Endomorphism"]
+    m2["Main"]
+    m3["Assembly"]
+    m4["HomologicalDimension"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[FiniteDomination.Statements](Statements.lean) · [FiniteDomination.StandardResolutionEndomorphism](StandardResolutionEndomorphism.lean) · [HomologicalDimension.Main](../HomologicalDimension/Main.lean) · [FiniteDomination.Assembly](Assembly.lean) · [Chains.HomologicalDimension](../../../AllFields/Chains/HomologicalDimension.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Adeles | 5 | [FiniteDomination/Statements](Statements.lean) → [LevelThreeSubgroup/Compact](../../Adeles/LevelThreeSubgroup/Compact.lean) |
 | HomologicalDimension | 4 | [FiniteDomination/Assembly](Assembly.lean) → [HomologicalDimension/Main](../HomologicalDimension/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [CharpolyRoots](CharpolyRoots.lean), imported by
 
 [CoefficientHeight/CharpolyRoots](CharpolyRoots.lean) → [RelativeDiscriminant/CoefficientHeight](../CoefficientHeight.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CharpolyRoots.lean](CharpolyRoots.lean#L10) at line 10
+## Statement of `abv_intCast_le`
 
-~~~lean
-theorem isRoot_minpoly_of_isRoot_charpoly {k F L : Type} [Field k] [Field F] [Algebra k F] [FiniteDimensional k F]
-~~~
+In this directory, [CoefficientHeight.LocalBounds](LocalBounds.lean#L34) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Invariance.lean](Invariance.lean#L20) at line 20
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem ht_eq_of_isRoot_minpoly {k F L : Type} [Field k] [NumberField k] [Field F] [NumberField F] [Algebra k F]
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $( v : \mathsf{AbsoluteValue} \thinspace K \thinspace \mathbb{R} )$
+
+- $( z : \mathbb{Z} )$
+
+The conclusion is
+
+$$
+v \thinspace ( z : K ) \le ( z . \mathsf{natAbs} : \mathbb{R} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma abv_intCast_le
+    {K : Type}
+    [Field K]
+    (v : AbsoluteValue K ℝ)
+    (z : ℤ) :
+    v (z : K) ≤ (z.natAbs : ℝ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalBounds"]
+    m1["CoefficientHeight"]
+    m2["Main"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[CoefficientHeight.LocalBounds](LocalBounds.lean) · [RelativeDiscriminant.CoefficientHeight](../CoefficientHeight.lean) · [RelativeDiscriminant.Main](../Main.lean)
 
 ## Files here
 
@@ -55,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | CoefficientHeight.lean | 4 | [CoefficientHeight/CharpolyRoots](CharpolyRoots.lean) → [RelativeDiscriminant/CoefficientHeight](../CoefficientHeight.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

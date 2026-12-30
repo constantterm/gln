@@ -16,17 +16,45 @@ One exit from this directory is [Statement](Statement.lean), imported by [Variet
 
 [Weil/Statement](Statement.lean) → [Statement/Classical](../../Varieties/Statement/Classical.lean) → [Varieties/Statement](../../Varieties/Statement.lean) → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L15) at line 15
+## Statement of `map_fil`
 
-~~~lean
-structure SmoothEquations (S : Set (MvPolynomial ι k)) (c : ℕ) : Prop where
-~~~
+In this directory, [Weil.Weights](Weights.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Examples.lean](Examples.lean#L16) at line 16
+- $( m : \mathbb{Z} )$
 
-~~~lean
-theorem smoothEquations_fermat [Fintype ι] (h : (n : k) ≠ 0) : SmoothEquations {(∑ i, X i ^ n : MvPolynomial ι k)} 1 := by
-~~~
+The conclusion is
+
+$$
+\forall x \in \mathsf{fil} \thinspace \omega \thinspace m , \Phi \thinspace x \in \mathsf{fil} \thinspace \omega \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem map_fil
+    (m : ℤ) :
+    ∀ x ∈ fil ω m, Φ x ∈ fil ω m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LefschetzStrings"]
+    m1["Weights"]
+    m2["Spectrum"]
+    m3["Cohomology"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Weil.LefschetzStrings](LefschetzStrings.lean) · [Weil.Weights](Weights.lean) · [Weil.Spectrum](Spectrum.lean) · [Weil.Cohomology](Cohomology.lean)
 
 ## Files here
 
@@ -76,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Varieties | 14 | [Weil/Statement](Statement.lean) → [Varieties/Defs](../../Varieties/Defs.lean) |
 | AutomorphicForms | 5 | [Weil/Examples](Examples.lean) → [Examples/WeierstrassCubic](../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/Examples/WeierstrassCubic.lean) |
 | Arakelov | 2 | [Weil/Examples](Examples.lean) → [Places/EllipticCurveRepresentation](../../Arakelov/Places/EllipticCurveRepresentation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

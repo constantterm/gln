@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [TraceFormula/Pic
 
 [KummerPairing/Main](Main.lean) → [PicardTorsion/ReductionPart01](../../TraceFormula/PicardTorsion/ReductionPart01.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L15) at line 15
+## Statement of `adjoin_preimage_top`
 
-~~~lean
-theorem t0_holds : KummerPairing := by
-~~~
+In this directory, [KummerPairing.SplittingField](SplittingField.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Values.lean](Values.lean#L68) at line 68
+- $( s : \mathsf{Set} \thinspace \mathsf{Om} )$
 
-~~~lean
-theorem val_unique {n : ℕ} [NeZero n] {ζ : k} (hζ : IsPrimitiveRoot ζ n) {r : Om} (hr0 : r ≠ 0)
-~~~
+Here $\mathbf{N1}$ denotes `IntermediateField`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathsf{adjoin} \thinspace F \thinspace ( ( ( \mathbf{N1} . \mathsf{adjoin} \thinspace F \thinspace s ) . \mathsf{val} ) \thinspace^{-1\prime} \thinspace s ) = \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem adjoin_preimage_top
+    (s : Set Om) :
+    IntermediateField.adjoin F (((IntermediateField.adjoin F s).val) ⁻¹' s) = ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SplittingField"]
+    m1["Nondegeneracy"]
+    m2["Surjectivity"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[KummerPairing.SplittingField](SplittingField.lean) · [KummerPairing.Nondegeneracy](Nondegeneracy.lean) · [KummerPairing.Surjectivity](Surjectivity.lean)
 
 ## Files here
 
@@ -60,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TraceFormula | 2 | [KummerPairing/Main](Main.lean) → [PicardTorsion/ReductionPart01](../../TraceFormula/PicardTorsion/ReductionPart01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

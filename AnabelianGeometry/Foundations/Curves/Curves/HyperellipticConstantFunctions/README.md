@@ -16,17 +16,56 @@ One exit from this directory is [Basic](Basic.lean), imported by [Curves/Lifting
 
 [HyperellipticConstantFunctions/Basic](Basic.lean) → [LiftingForms/DiscUniformizers](../../LiftingForms/DiscUniformizers.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L35) at line 35
+## Statement of `exists_const_congr_of_mem_place`
 
-~~~lean
-theorem exists_const_congr_of_mem_place (V : B.HPlace K F) (hd : V.deg = 1) {z : F} (hz : z ∈ V.1) :
-~~~
+In this directory, [HyperellipticConstantFunctions.Basic](Basic.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InvolutionAction.lean](InvolutionAction.lean#L56) at line 56
+- $( V : B . \mathsf{HPlace} \thinspace K \thinspace F )$
 
-~~~lean
-theorem valuation_lt_one_of_odd_of_fixed_place (s : B.ConstantPreservingAut₃ K F) (hs2 : ∀ z, s.σ (s.σ z) = z)
-~~~
+- $( \mathsf{hd} : V . \mathsf{deg} = 1 )$
+
+- $\lbrace z : F \rbrace$
+
+- $( \mathsf{hz} : z \in V . 1 )$
+
+The conclusion is
+
+$$
+\exists c : K , V . 1 . \mathsf{valuation} \thinspace ( z - \mathsf{algebraMap} \thinspace K \thinspace F \thinspace c ) \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_const_congr_of_mem_place
+    (V : B.HPlace K F)
+    (hd : V.deg = 1)
+    {z : F}
+    (hz : z ∈ V.1) :
+    ∃ c : K, V.1.valuation (z - algebraMap K F c) < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DegreeZeroClasses"]
+    m1["Basic"]
+    m2["InvolutionAction"]
+    m3["BranchPlaces"]
+    m4["DiscUniformizers"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[DivisorClasses.DegreeZeroClasses](../../../FinitenessOfRationalPoints/DivisorClasses/DegreeZeroClasses.lean) · [HyperellipticConstantFunctions.Basic](Basic.lean) · [HyperellipticConstantFunctions.InvolutionAction](InvolutionAction.lean) · [HyperellipticConstantFunctions.BranchPlaces](BranchPlaces.lean) · [LiftingForms.DiscUniformizers](../../LiftingForms/DiscUniformizers.lean)
 
 ## Files here
 
@@ -68,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Ordinarity | 2 | [HyperellipticConstantFunctions/Basic](Basic.lean) → [RationalClasses/RiemannRochSpaces](../../../Ordinarity/RationalClasses/RiemannRochSpaces.lean) |
 | HyperellipticDivisors | 1 | [HyperellipticConstantFunctions/Involution](Involution.lean) → [HyperellipticDivisors/PrincipalDegreeZero](../HyperellipticDivisors/PrincipalDegreeZero.lean) |
 | LiftingForms | 1 | [HyperellipticConstantFunctions/Basic](Basic.lean) → [LiftingForms/DiscUniformizers](../../LiftingForms/DiscUniformizers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

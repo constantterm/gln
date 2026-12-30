@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Curves/Chebotare
 
 [KummerAutomorphism/Main](Main.lean) → [ChebotarevOnLine/Main](../../Curves/ChebotarevOnLine/Main.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L84) at line 84
+## Statement of `ev_ne`
 
-~~~lean
-theorem tau_holds : ChebotarevStepInputs.ExistsAutomorphismMovingRadical := by
-~~~
+In this directory, [KummerAutomorphism.Constants](Constants.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Degree.lean](Degree.lean#L33) at line 33
+- $\lbrace P : \mathsf{Polynomial} \thinspace ( \mathsf{kF} \thinspace p ) \rbrace$
 
-~~~lean
-theorem finrank_eq (n : ℕ) (hn : 0 < n) (P Q : Polynomial (kF p)) (w₀ : kF p)
-~~~
+- $( \mathsf{hP} : P \ne 0 )$
+
+The conclusion is
+
+$$
+P . \mathsf{eval}_{2} \thinspace ( \mathsf{kF} \thinspace p ) . \mathsf{subtype} \thinspace ( \mathsf{cX} \thinspace p ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ev_ne
+    {P : Polynomial (kF p)}
+    (hP : P ≠ 0) :
+    P.eval₂ (kF p).subtype (cX p) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RationalFunction<br/>FieldPlaces.Constants"]
+    m1["KummerAutomorphism.<br/>Constants"]
+    m2["Degree"]
+    m3["Main"]
+    m4["Statements"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[RationalFunctionFieldPlaces.Constants](../../Valuations/RationalFunctionFieldPlaces/Constants.lean) · [KummerAutomorphism.Constants](Constants.lean) · [KummerAutomorphism.Degree](Degree.lean) · [KummerAutomorphism.Main](Main.lean) · [RationalFunctionFieldPlaces.Statements](../../Valuations/RationalFunctionFieldPlaces/Statements.lean)
 
 ## Files here
 
@@ -55,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Curves | 1 | [KummerAutomorphism/Main](Main.lean) → [ChebotarevOnLine/Main](../../Curves/ChebotarevOnLine/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

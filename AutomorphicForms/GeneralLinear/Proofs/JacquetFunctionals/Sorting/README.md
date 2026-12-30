@@ -16,17 +16,47 @@ One exit from this directory is [IntertwinerKillsDerivative](IntertwinerKillsDer
 
 [Sorting/IntertwinerKillsDerivative](IntertwinerKillsDerivative.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [IntertwinerKillsDerivative.lean](IntertwinerKillsDerivative.lean#L11) at line 11
+## Statement of `int_cases`
 
-~~~lean
-theorem main : St_k1 → ChainRuleAlongCurve → InducedSpaceStability → St_k2 → ElementaryMatricesGenerateUnipotent → St_D → BolLemma → BorelFunctionalIntertwiningMap → SimpleRootIntertwiningIntegral → Sim…
-~~~
+In this directory, [Sorting.Unlinked](Unlinked.lean#L58) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L32) at line 32
+- $( j : \mathbb{Z} )$
 
-~~~lean
-theorem main : WhittakerPermutationUnlinked → ExponentSortingStep → ArchimedeanWhittaker.St_sort := by
-~~~
+Here $\mathbf{N1}$ denotes `IsPositiveNatCast`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace ( j : \mathbb{C} ) \lor j = 0 \lor \mathbf{N1} \thinspace ( - ( j : \mathbb{C} ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma int_cases
+    (j : ℤ) :
+    IsPositiveNatCast (j : ℂ) ∨ j = 0 ∨ IsPositiveNatCast (-(j : ℂ))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Unlinked"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ArchimedeanWhittaker.Statement](../../../ArchimedeanWhittaker/Statement.lean) · [Sorting.Unlinked](Unlinked.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean)
 
 ## Files here
 
@@ -67,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 5 | [Sorting/IntertwinerKillsDerivative](IntertwinerKillsDerivative.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | BolIdentity | 1 | [Sorting/BruhatDecay](BruhatDecay.lean) → [BolIdentity/WeylConjugation](../BolIdentity/WeylConjugation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,43 @@ One exit from this directory is [Main](Main.lean), imported by [Automorphic/Newf
 
 [SpectralGap/Main](Main.lean) → [NewformExistence/HarmonicFlow](../NewformExistence/HarmonicFlow.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L69) at line 69
+## Statement of `phase_eq_one`
 
-~~~lean
-theorem exists_vector {F : L2 ℓ} (z : ∫ x, F x = 0) (n : F ≠ 0) : ∃ M p f K, ∃ C ≥ 0, ¬ℓ ∣ M ∧ ⟪p, F⟫ ≠ 0 ∧ Represents M p f ∧
-~~~
+In this directory, [SpectralGap.MeanValue](MeanValue.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HilbertMatrixCoefficients.lean](HilbertMatrixCoefficients.lean#L31) at line 31
+- $\lbrace x \rbrace$
 
-~~~lean
-theorem norm_le_of_total (s : IsSelfAdjoint B) (p : 0 < ρ) (l : ρ < 1) {e} (f : B e = e)
-~~~
+The conclusion is
+
+$$
+\mathsf{phase} \thinspace x = 1 \leftrightarrow \exists n : \mathbb{Z} , x = n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem phase_eq_one
+    {x} :
+    phase x = 1 ↔ ∃ n : ℤ, x = n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MeanValue"]
+    m1["Horocycle"]
+    m2["TreeWalk"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[SpectralGap.MeanValue](MeanValue.lean) · [SpectralGap.Horocycle](Horocycle.lean) · [SpectralGap.TreeWalk](TreeWalk.lean)
 
 ## Files here
 
@@ -59,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | NewformExistence | 1 | [SpectralGap/Main](Main.lean) → [NewformExistence/HarmonicFlow](../NewformExistence/HarmonicFlow.lean) |
 | RankTwo | 1 | [SpectralGap/HilbertMatrixCoefficients](HilbertMatrixCoefficients.lean) → [Spectral/HilbertOperatorNorm](../../../RankTwo/Lattices/Spectral/HilbertOperatorNorm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

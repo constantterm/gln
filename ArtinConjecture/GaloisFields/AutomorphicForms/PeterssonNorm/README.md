@@ -16,17 +16,50 @@ One exit from this directory is [FiniteVolume](FiniteVolume.lean), imported by [
 
 [PeterssonNorm/FiniteVolume](FiniteVolume.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteVolume.lean](FiniteVolume.lean#L7) at line 7
+## Statement of `good_of_mem`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.PiB.finVolB_holds : ArtinGalois.AutomorphicHeckeAnalysis.PiB.FinVolB := by
-~~~
+In this directory, [PeterssonNorm.CuspFormSpan](CuspFormSpan.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Positivity.lean](Positivity.lean#L96) at line 96
+- $\lbrace f \thinspace \varphi : \mathbf{N1} . G \thinspace k \thinspace N \to \mathbb{C} \rbrace$
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.PiB.peterssonNormDefinite_holds₂ : ArtinGalois.AutomorphicHeckeAnalysis.PiB.PeterssonNormDefinite := by
-~~~
+- $( h : \varphi \in \mathsf{ArtinGalois} . \mathsf{Aut} . \mathsf{SatakeSpan} \thinspace f )$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+\mathsf{Good} \thinspace \varphi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem good_of_mem
+    {f φ : RamanujanSelberg.G k N → ℂ}
+    (h : φ ∈ ArtinGalois.Aut.SatakeSpan f) :
+    Good φ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PeterssonProduct.<br/>Positivity"]
+    m1["CuspFormSpan"]
+    m2["CentralCharacter"]
+    m3["PeterssonNorm.Positivity"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[PeterssonProduct.Positivity](../PeterssonProduct/Positivity.lean) · [PeterssonNorm.CuspFormSpan](CuspFormSpan.lean) · [LocalComponents.CentralCharacter](../LocalComponents/CentralCharacter.lean) · [PeterssonNorm.Positivity](Positivity.lean)
 
 ## Files here
 
@@ -55,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 2 | [PeterssonNorm/FiniteVolume](FiniteVolume.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,47 @@ One exit from this directory is [Basic](Basic.lean), imported by [DeformationCom
 
 [ExtensionBasis/Basic](Basic.lean) → [Statements/LeavingOrdinaryComponent](../../DeformationComponents/Statements/LeavingOrdinaryComponent.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L197) at line 197
+## Statement of `fil_tt`
 
-~~~lean
-theorem exists_basis (hroot : ∀ x : Qp p, x ^ (p ^ 2 - 1) = 1 → x ∈ K)
-~~~
+In this directory, [ExtensionBasis.Basic](Basic.lean#L131) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( n : \mathbb{Z} )$
+
+The conclusion is
+
+$$
+\mathsf{tt} \thinspace p \thinspace n \in \mathsf{Fil} \thinspace p \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fil_tt
+    (n : ℤ) :
+    tt p n ∈ Fil p n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SpecialFibre"]
+    m1["Basic"]
+    m2["Weights"]
+    m3["Statement"]
+    m4["LeavingOrdinaryComponent"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PotentialDiagonalisability.SpecialFibre](../../../../Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/SpecialFibre.lean) · [ExtensionBasis.Basic](Basic.lean) · [LinearMethod.Weights](../../../SolubleLayers/LinearMethod/Weights.lean) · [CrystallineFrobenius.Statement](../../../../Reciprocity/RegularWeight/PadicHodgeTheory/CrystallineFrobenius/Statement.lean) · [Statements.LeavingOrdinaryComponent](../../DeformationComponents/Statements/LeavingOrdinaryComponent.lean)
 
 ## Files here
 
@@ -47,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 1 | [ExtensionBasis/Basic](Basic.lean) → [Statements/LeavingOrdinaryComponent](../../DeformationComponents/Statements/LeavingOrdinaryComponent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

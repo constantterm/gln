@@ -16,17 +16,45 @@ One exit from this directory is [ContinuationContinuity](ContinuationContinuity.
 
 [ZetaIntegrals/ContinuationContinuity](ContinuationContinuity.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ContinuationContinuity.lean](ContinuationContinuity.lean#L10) at line 10
+## Statement of `mu0`
 
-~~~lean
-theorem main : ArchimedeanWhittakerIntegrals.WhittakerTypeRightTranslate → JacquetFunctionals.InducedSpaceStability → ArchimedeanWhittaker.St_wf → ArchimedeanWhittakerIntegrals.GammaFactorsEntireGaussia…
-~~~
+In this directory, [ZetaIntegrals.EntireContinuation](EntireContinuation.lean#L94) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Convergence.lean](Convergence.lean#L10) at line 10
+- $( k : \mathbb{N} )$
 
-~~~lean
-theorem main : ArchimedeanWhittakerIntegrals.ModulusCharacterKernelRules → ArchimedeanRankinSelberg.IwasawaDecompositionBounds₂ → ArchimedeanRankinSelberg.St_hg → ArchimedeanRankinSelberg.St_inf → Archi…
-~~~
+The conclusion is
+
+$$
+\mathsf{muM} \thinspace \mu \thinspace 0 \thinspace k = \mathsf{Measure} . \mathsf{dirac} \thinspace \mathsf{default}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mu0
+    (k : ℕ) :
+    muM μ 0 k = Measure.dirac default
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussianQuotient"]
+    m1["EntireContinuation"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ZetaIntegrals.GaussianQuotient](GaussianQuotient.lean) · [ZetaIntegrals.EntireContinuation](EntireContinuation.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean)
 
 ## Files here
 
@@ -73,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 8 | [ZetaIntegrals/ContinuationContinuity](ContinuationContinuity.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | UnipotentIntegralBound | 2 | [ZetaIntegrals/IntegrandBound](IntegrandBound.lean) → [UnipotentIntegralBound/RestrictionNorm](../UnipotentIntegralBound/RestrictionNorm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

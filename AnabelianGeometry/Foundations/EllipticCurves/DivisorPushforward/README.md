@@ -16,17 +16,59 @@ One exit from this directory is [LegendreEquation](LegendreEquation.lean), impor
 
 [DivisorPushforward/LegendreEquation](LegendreEquation.lean) → [PicardFrobeniusEigenpart/InfinitelyManyValues](../../Curves/PicardFrobeniusEigenpart/InfinitelyManyValues.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LegendreEquation.lean](LegendreEquation.lean#L96) at line 96
+## Statement of `lt_one_iff`
 
-~~~lean
-theorem legendre_equation_of_nonsingular₂ {M : Type} [Field M] {b x y : M} (h : (LegendreAffineCurve b).Nonsingular x y) : y ^ 2 = x * (x - 1) * (x - b) :=
-~~~
+In this directory, [DivisorPushforward.PlaceBelow](PlaceBelow.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L127) at line 127
+- $\lbrace M : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem E2_of (hE1 : E1) (hFi : H.FibreEqSumConjugates) (hIz : H.PointMapFibreStatement) : E2 := by
-~~~
+- $[ \mathsf{Field} \thinspace M ]$
+
+- $( A : \mathbf{N1} \thinspace M )$
+
+- $\lbrace x : M \rbrace$
+
+- $( \mathsf{hx} : x \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+A . \mathsf{valuation} \thinspace x \lt 1 \leftrightarrow x^{-1} \notin A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lt_one_iff
+    {M : Type}
+    [Field M]
+    (A : ValuationSubring M)
+    {x : M}
+    (hx : x ≠ 0) :
+    A.valuation x < 1 ↔ x⁻¹ ∉ A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SumOverDivisor"]
+    m1["PlaceBelow"]
+    m2["FibreSum"]
+    m3["LegendreEquation"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[DivisorPushforward.SumOverDivisor](SumOverDivisor.lean) · [DivisorPushforward.PlaceBelow](PlaceBelow.lean) · [DivisorPushforward.FibreSum](FibreSum.lean) · [DivisorPushforward.LegendreEquation](LegendreEquation.lean)
 
 ## Files here
 
@@ -65,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SupersingularFrobenius | 2 | [DivisorPushforward/ValueAtPlace](ValueAtPlace.lean) → [SupersingularFrobenius/Specialization](../SupersingularFrobenius/Specialization.lean) |
 | Assembly | 1 | [DivisorPushforward/Main](Main.lean) → [CurveModels/Part02](../../Assembly/CurveModels/Part02.lean) |
 | DivisorPullback | 1 | [DivisorPushforward/Main](Main.lean) → [DivisorPullback/ValueZeroIffPole](../DivisorPullback/ValueZeroIffPole.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

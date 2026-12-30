@@ -16,17 +16,49 @@ One exit from this directory is [Basic](Basic.lean), imported by [RankModules/Ga
 
 [DefinableSubspaces/Basic](Basic.lean) → [Galois/Mean](../Galois/Mean.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L126) at line 126
+## Statement of `keeps_up`
 
-~~~lean
-theorem rk_img_mul {a e : Op k} (l : Lies T a) (l' : Lies Tᶜ e) (o : On T X) : rk (img (a * e) X) = rk (img a X) * ‖e‖ := by
-~~~
+In this directory, [DefinableSubspaces.Basic](Basic.lean#L111) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L58) at line 58
+- $\lbrace a : \mathsf{Op} \thinspace k \rbrace$
 
-~~~lean
-theorem Kron.Shadows.exists_haveIsomorphicGradings_of_semistable [Fintype ι] [RamanujanBound.IsHard k] (closed : SeparablyClosed k) (s : M.Shadows j W P Y) (h : M.IsSub j P)
-~~~
+The conclusion is
+
+$$
+\mathsf{Keeps} \thinspace ( \mathsf{up} \thinspace j \thinspace a ) \thinspace ( j \thinspace X ) \leftrightarrow \mathsf{Keeps} \thinspace a \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem keeps_up
+    {a : Op k} :
+    Keeps (up j a) (j X) ↔ Keeps a X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ImageRanks"]
+    m1["Basic"]
+    m2["Defs"]
+    m3["HallLemma"]
+    m4["Shadow"]
+    m5["MatrixInverse"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[StableRanks.ImageRanks](../../SheavesAsTuples/StableRanks/ImageRanks.lean) · [DefinableSubspaces.Basic](Basic.lean) · [RankModules.Defs](../Defs.lean) · [DefinableSubspaces.HallLemma](HallLemma.lean) · [DefinableSubspaces.Shadow](Shadow.lean) · [DefinableSubspaces.MatrixInverse](MatrixInverse.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Galois | 1 | [DefinableSubspaces/Basic](Basic.lean) → [Galois/Mean](../Galois/Mean.lean) |
 | Ultraproducts | 1 | [DefinableSubspaces/Main](Main.lean) → [Ultraproducts/Limit](../Ultraproducts/Limit.lean) |
 | WildModules | 1 | [DefinableSubspaces/Main](Main.lean) → [WildModules/Regularity](../WildModules/Regularity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

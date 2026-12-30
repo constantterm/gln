@@ -16,17 +16,45 @@ One exit from this directory is [Conjugation](Conjugation.lean), imported by [Al
 
 [PointSymmetries/Conjugation](Conjugation.lean) → [GaloisPoints/Symmetries](../../../AllFields/GaloisPoints/Symmetries.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Conjugation.lean](Conjugation.lean#L252) at line 252
+## Statement of `snd_inl_map`
 
-~~~lean
-theorem exists_loc_conj [IsCNL R] (h : IsLocPt b S P) {u : Mat n R} (hu : ∀ i l, (u - 1) i l ∈ maximalIdeal R) :
-~~~
+In this directory, [PointSymmetries.Duality](Duality.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Duality.lean](Duality.lean#L250) at line 250
+- $( X : \mathsf{Mat} \thinspace n \thinspace R )$
 
-~~~lean
-theorem exists_flagVec (α : Root F n) (f : Y n b S →+* R) (hf : (upt n b S).rootIdeal α ≤ RingHom.ker f) :
-~~~
+The conclusion is
+
+$$
+( X . \mathsf{map} \thinspace ( \mathsf{inl} : R \to \mathsf{TrivSqZeroExt} \thinspace R \thinspace R ) ) . \mathsf{map} \thinspace \mathsf{snd} = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem snd_inl_map
+    (X : Mat n R) :
+    (X.map (inl : R → TrivSqZeroExt R R)).map snd = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Conjugation"]
+    m1["Duality"]
+    m2["FreePoints"]
+    m3["Symmetries"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[PointSymmetries.Conjugation](Conjugation.lean) · [PointSymmetries.Duality](Duality.lean) · [GaloisPoints.FreePoints](../../../AllFields/GaloisPoints/FreePoints.lean) · [GaloisPoints.Symmetries](../../../AllFields/GaloisPoints/Symmetries.lean)
 
 ## Files here
 
@@ -53,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 3 | [PointSymmetries/Conjugation](Conjugation.lean) → [GaloisPoints/Symmetries](../../../AllFields/GaloisPoints/Symmetries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

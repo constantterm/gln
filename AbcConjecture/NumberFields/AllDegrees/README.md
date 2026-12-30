@@ -16,17 +16,45 @@ One exit from this directory is [Vojta/ExplicitBounds/Statement](Vojta/ExplicitB
 
 [ExplicitBounds/Statement](Vojta/ExplicitBounds/Statement.lean) → [CanonicalLifts/VojtaGaussMap](../../../Motives/AbelianVarieties/ClassicalResults/Heights/CanonicalLifts/VojtaGaussMap.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Vojta/ExplicitBounds/Statement.lean](Vojta/ExplicitBounds/Statement.lean#L11) at line 11
+## Statement of `swap_eq_zero_iff`
 
-~~~lean
-def FramesWith : Prop :=
-~~~
+In this subtree, [JetContinuation.OrbitCongruence](JetContinuation/OrbitCongruence.lean#L133) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Vojta/ExplicitBounds/Descent.lean](Vojta/ExplicitBounds/Descent.lean#L19) at line 19
+- $( l : \mathbb{N} )$
 
-~~~lean
-def FrameBoundWith : Prop := ∀ (g : ℕ) (X : Fibration) (τ γ ι : Type) [Fintype τ] [Fintype γ] [Fintype ι]
-~~~
+The conclusion is
+
+$$
+\mathsf{Equiv} . \mathsf{swap} \thinspace a \thinspace b \thinspace l = 0 \leftrightarrow l = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem swap_eq_zero_iff
+    (l : ℕ) :
+    Equiv.swap a b l = 0 ↔ l = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["OrbitCongruence"]
+    m2["Main"]
+    m3["CurveLaw"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[JetContinuation.Statement](JetContinuation/Statement.lean) · [JetContinuation.OrbitCongruence](JetContinuation/OrbitCongruence.lean) · [JetContinuation.Main](JetContinuation/Main.lean) · [JetContinuation.CurveLaw](JetContinuation/CurveLaw.lean)
 
 ## Subdirectories
 
@@ -91,5 +119,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RelativeDiscriminant | 17 | [ElementaryBounds/ThresholdLaws](ElementaryBounds/ThresholdLaws.lean) → [RelativeDiscriminant/ChartChoice](../RelativeDiscriminant/ChartChoice.lean) |
 | AlgebraicPoints | 2 | [ExplicitBounds/Descent](Vojta/ExplicitBounds/Descent.lean) → [AlgebraicPoints/PairStatements](../AlgebraicPoints/PairStatements.lean) |
 | Motives | 1 | [ExplicitBounds/Statement](Vojta/ExplicitBounds/Statement.lean) → [CanonicalLifts/VojtaGaussMap](../../../Motives/AbelianVarieties/ClassicalResults/Heights/CanonicalLifts/VojtaGaussMap.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

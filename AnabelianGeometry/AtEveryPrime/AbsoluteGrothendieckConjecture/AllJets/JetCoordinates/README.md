@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [AllJets/TorsionP
 
 [JetCoordinates/Main](Main.lean) → [TorsionPointJets/Main](../TorsionPointJets/Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L15) at line 15
+## Statement of `coordinatesExist_holds_atEveryPrime`
 
-~~~lean
-theorem coordinatesExist_holds_atEveryPrime : MatrixCoordinatesExistAtEveryPrime p := by
-~~~
+In this directory, [JetCoordinates.Main](Main.lean#L15) gives the following theorem. Section variables and instances remain in scope.
 
-From [Naturality.lean](Naturality.lean#L11) at line 11
+Here $\mathbf{N1}$ denotes `MatrixCoordinatesExistAtEveryPrime`.
 
-~~~lean
-theorem jetMap_derivative_eq_jetMap_senOperator_atEveryPrime (hS : SenAtEveryPrime p act N U T) {n m m' : ℕ} {z : Fin h → ℂ_[p]} (hz : ∀ i, (1 + z i) ^ p ^ n = 1)
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coordinatesExist_holds_atEveryPrime :
+    MatrixCoordinatesExistAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Naturality"]
+    m1["AtEveryPrime.AbsoluteGrothendieck<br/>Conjecture.AllJets.JetCoordinates.Main"]
+    m2["DerivativeExists"]
+    m3["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.AllJets.JetCoordinates.Main"]
+    m4["TorsionPointJets.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[JetCoordinates.Naturality](Naturality.lean) · [JetCoordinates.Main](Main.lean) · [MagnusExpansion.DerivativeExists](../../DepthTwo/MagnusExpansion/DerivativeExists.lean) · [JetCoordinates.Main](../../../../AbsoluteGrothendieckConjecture/AllJets/JetCoordinates/Main.lean) · [TorsionPointJets.Main](../TorsionPointJets/Main.lean)
 
 ## Files here
 
@@ -57,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TorsionPointJets | 1 | [JetCoordinates/Main](Main.lean) → [TorsionPointJets/Main](../TorsionPointJets/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [SubmoduleLattice](SubmoduleLattice.lean), impor
 
 [Matrix/SubmoduleLattice](SubmoduleLattice.lean) → [BallMass/HammingFlagAtPoint](../../../../SteinbergRankThree/Descent/Tower/BallMass/HammingFlagAtPoint.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SubmoduleLattice.lean](SubmoduleLattice.lean#L87) at line 87
+## Statement of `motion_perm`
 
-~~~lean
-theorem isClosed_keeps : IsClosed {Z | ψ.Keeps U Z} := IsSeqClosed.isClosed fun Z _ h t =>
-~~~
+In this directory, [Matrix.FunctionVariation](FunctionVariation.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FunctionVariation.lean](FunctionVariation.lean#L143) at line 143
+- $( y : F_{0} \thinspace Y )$
 
-~~~lean
-theorem le_slowVariation_class (h : k₀ ≤ F₀) : k₀ ≤ vanishingVariationField l := fun _ _ Y y => ⟨h y, tendsto_const_nhds.congr fun p => by
-~~~
+- $( g )$
+
+The conclusion is
+
+$$
+p . \mathsf{motion} \thinspace ( \mathsf{perm} \thinspace g \thinspace Y ) = p . \mathsf{motion} \thinspace Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem motion_perm
+    (y : F₀ Y)
+    (g) :
+    p.motion (perm g Y) = p.motion Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Layers"]
+    m1["FunctionVariation"]
+    m2["Drift"]
+    m3["PointwiseVariation"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Matrix.Layers](Layers.lean) · [Matrix.FunctionVariation](FunctionVariation.lean) · [Gauss.Drift](../Gauss/Drift.lean) · [Gauss.PointwiseVariation](../Gauss/PointwiseVariation.lean)
 
 ## Files here
 
@@ -63,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Generic | 1 | [Matrix/SubmoduleLattice](SubmoduleLattice.lean) → [Generic/HybridLevel](../Generic/HybridLevel.lean) |
 | Jets | 1 | [Matrix/SubmoduleLattice](SubmoduleLattice.lean) → [Taylor/BinomialAtPoint](../../Jets/Taylor/BinomialAtPoint.lean) |
 | SteinbergRankThree | 1 | [Matrix/SubmoduleLattice](SubmoduleLattice.lean) → [BallMass/HammingFlagAtPoint](../../../../SteinbergRankThree/Descent/Tower/BallMass/HammingFlagAtPoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

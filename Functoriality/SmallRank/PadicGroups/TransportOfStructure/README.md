@@ -16,17 +16,54 @@ One exit from this directory is [TwistsAndDuals](TwistsAndDuals.lean), imported 
 
 [TransportOfStructure/TwistsAndDuals](TwistsAndDuals.lean) → [TowerBaseChange/PrincipalSeriesQuadraticStep](../../AutomorphicForms/TowerBaseChange/PrincipalSeriesQuadraticStep.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TwistsAndDuals.lean](TwistsAndDuals.lean#L66) at line 66
+## Statement of `cuspidal_pull_class_iff`
 
-~~~lean
-theorem twistDualCount_map_pull (h : IsNormPreservingLocalIso c) {S T : Multiset (Cl x)} (s : ℂ) : FF (S.map (pull c.toRingHom)) (T.map (pull c.toRingHom)) s = FF S T s := by
-~~~
+In this directory, [TransportOfStructure.Classes](Classes.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WhittakerModels.lean](WhittakerModels.lean#L172) at line 172
+- $( h : \mathbf{N1} \thinspace c )$
 
-~~~lean
-theorem addChar_isSplitCompletionIso_aut {σ : k ≃+* k} {u v : AutomorphicTensorProduct.Pl k} {e : (ptV k u).K ≃+* (ptV k v).K} (hs : IsSplitCompletionIso σ.toRingHom u v e)
-~~~
+- $\lbrace a : \mathsf{Cl} \thinspace x \rbrace$
+
+Here $\mathbf{N1}$ denotes `IsNormPreservingLocalIso`.
+
+The conclusion is
+
+$$
+\mathsf{Cu} \thinspace ( \mathsf{pull} \thinspace c . \mathsf{toRingHom} \thinspace a ) \leftrightarrow \mathsf{Cu} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cuspidal_pull_class_iff
+    (h : IsNormPreservingLocalIso c)
+    {a : Cl x} :
+    Cu (pull c.toRingHom a) ↔ Cu a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Formal"]
+    m1["Classes"]
+    m2["GaloisTransport"]
+    m3["TwistsAndDuals"]
+    m4["Contragredient"]
+    m5["GenericClasses"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[TransportOfStructure.Formal](Formal.lean) · [TransportOfStructure.Classes](Classes.lean) · [LocalLanglands.GaloisTransport](../LocalLanglands/GaloisTransport.lean) · [TransportOfStructure.TwistsAndDuals](TwistsAndDuals.lean) · [HilbertModularForms.Contragredient](../../GaloisRepresentations/HilbertModularForms/Contragredient.lean) · [AutomorphicInduction.GenericClasses](../../AutomorphicForms/AutomorphicInduction/GenericClasses.lean)
 
 ## Files here
 
@@ -62,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LocalLanglands | 4 | [TransportOfStructure/WhittakerModels](WhittakerModels.lean) → [LocalLanglands/ExactParameters](../LocalLanglands/ExactParameters.lean) |
 | EllipticCurves | 2 | [TransportOfStructure/WhittakerModels](WhittakerModels.lean) → [TotallyRealModularity/TwistAndSplitting](../../EllipticCurves/TotallyRealModularity/TwistAndSplitting.lean) |
 | RealGroups | 2 | [TransportOfStructure/TwistsAndDuals](TwistsAndDuals.lean) → [ArchimedeanTransfer/TwoTwists](../../RealGroups/ArchimedeanTransfer/TwoTwists.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

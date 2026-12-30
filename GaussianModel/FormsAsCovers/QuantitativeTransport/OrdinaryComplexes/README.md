@@ -16,17 +16,56 @@ One exit from this directory is [ConeProduct](ConeProduct.lean), imported by [Tr
 
 [OrdinaryComplexes/ConeProduct](ConeProduct.lean) → [StabilityConditions/ChangeOfAxes](../../MainTheorem/Transport/StabilityConditions/ChangeOfAxes.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConeProduct.lean](ConeProduct.lean#L219) at line 219
+## Statement of `real`
 
-~~~lean
-theorem IsFineUpToError.within (x : IsFineUpToError W φ X) (y : IsFineUpToError W φ Y) (t : IsExt X Y Z) (V : Ordinary 𝒜) (j) :
-~~~
+In this directory, [OrdinaryComplexes.ApproximateModules](ApproximateModules.lean#L127) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MatrixSectionCone.lean](MatrixSectionCone.lean#L156) at line 156
+- $\lbrace x \thinspace y : \mathsf{ENNReal} \rbrace$
 
-~~~lean
-theorem homologyLength_cone_eq_coker_add_ker (a j) : ((cone (M.mul b s X)).obj.hl a j).toReal =
-~~~
+- $\lbrace z : \mathsf{NNReal} \rbrace$
+
+- $( h : x \le y + z )$
+
+- $( n : y \ne \top )$
+
+The conclusion is
+
+$$
+x \ne \top \land x . \mathsf{toReal} \le y . \mathsf{toReal} + z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem real
+    {x y : ENNReal}
+    {z : NNReal}
+    (h : x ≤ y + z)
+    (n : y ≠ ⊤) :
+    x ≠ ⊤ ∧ x.toReal ≤ y.toReal + z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Complex"]
+    m1["ApproximateModules"]
+    m2["Defs"]
+    m3["ConeProduct"]
+    m4["GaugedSpaces"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[ThickComplexes.Complex](../../PresentedModules/ThickComplexes/Complex.lean) · [OrdinaryComplexes.ApproximateModules](ApproximateModules.lean) · [QuantitativeTransport.Defs](../Defs.lean) · [OrdinaryComplexes.ConeProduct](ConeProduct.lean) · [Robustness.GaugedSpaces](../../MainTheorem/Robustness/GaugedSpaces.lean)
 
 ## Files here
 
@@ -60,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MainTheorem | 6 | [OrdinaryComplexes/ConeProduct](ConeProduct.lean) → [StabilityConditions/ChangeOfAxes](../../MainTheorem/Transport/StabilityConditions/ChangeOfAxes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

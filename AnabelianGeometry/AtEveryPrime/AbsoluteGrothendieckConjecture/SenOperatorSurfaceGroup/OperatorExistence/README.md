@@ -16,17 +16,48 @@ One exit from this directory is [FiniteDimension](FiniteDimension.lean), importe
 
 [OperatorExistence/FiniteDimension](FiniteDimension.lean) → [DemushkinWeights/WeightOrthogonality](../../UniformWeights/DemushkinWeights/WeightOrthogonality.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FiniteDimension.lean](FiniteDimension.lean#L10) at line 10
+## Statement of `u0_h2_dualCut_atEveryPrime`
 
-~~~lean
-theorem th_fd_atEveryPrime {H0 : Subgroup (padicInertiaSubgroup p)} {F : Type} [Group F] [TopologicalSpace F]
-~~~
+In a related module on the import path, [UniformWeights.WeightDuality](../../ClosedSurfaceWeights/UniformWeights/WeightDuality.lean#L12) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L12) at line 12
+Here $\mathbf{N1}$ denotes `weightMultiplicityDualityAtEveryPrime`.
 
-~~~lean
-theorem th_main_atEveryPrime : AbsoluteGrothendieck.SenOperatorClosedSurface.SurfaceSenOperatorExistsAtEveryPrime p := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem u0_h2_dualCut_atEveryPrime :
+    weightMultiplicityDualityAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AtEveryPrime.AbsoluteGrothendieckConjecture.Sen<br/>OperatorSurfaceGroup.OperatorExistence.FiniteDimension"]
+    m1["WeightDuality"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.Sen<br/>OperatorSurfaceGroup.OperatorExistence.FiniteDimension"]
+    m3["Statement"]
+    m4["Main"]
+    m5["WeightOrthogonality"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[OperatorExistence.FiniteDimension](FiniteDimension.lean) · [UniformWeights.WeightDuality](../../ClosedSurfaceWeights/UniformWeights/WeightDuality.lean) · [OperatorExistence.FiniteDimension](../../../../AbsoluteGrothendieckConjecture/SenOperatorSurfaceGroup/OperatorExistence/FiniteDimension.lean) · [SenOperatorSurfaceGroup.Statement](../Statement.lean) · [OperatorExistence.Main](Main.lean) · [DemushkinWeights.WeightOrthogonality](../../UniformWeights/DemushkinWeights/WeightOrthogonality.lean)
 
 ## Files here
 
@@ -58,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | UniformWeights | 1 | [OperatorExistence/FiniteDimension](FiniteDimension.lean) → [DemushkinWeights/WeightOrthogonality](../../UniformWeights/DemushkinWeights/WeightOrthogonality.lean) |
 | WeightIdentity | 1 | [OperatorExistence/Main](Main.lean) → [WeightIdentity/Main](../WeightIdentity/Main.lean) |
 | Weights | 1 | [OperatorExistence/FiniteDimension](FiniteDimension.lean) → [Weights/WeightsExistence](../Weights/WeightsExistence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

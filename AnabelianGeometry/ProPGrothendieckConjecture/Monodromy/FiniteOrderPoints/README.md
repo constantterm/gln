@@ -16,17 +16,52 @@ One exit from this directory is [Nilpotence](Nilpotence.lean), imported by [ProP
 
 [FiniteOrderPoints/Nilpotence](Nilpotence.lean) → [BigImage/BigImageTheorems](../../BigImage/BigImageTheorems.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Nilpotence.lean](Nilpotence.lean#L99) at line 99
+## Statement of `mem_iff_wedge_eq_zero`
 
-~~~lean
-theorem s2_holds : S2 := s2_of single_level_statement_holds closedMatrixGroupDescendingChain_holds
-~~~
+In this directory, [FiniteOrderPoints.Part01](Part01.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L18) at line 18
+- $\lbrace \delta : ( \mathsf{Fin} \thinspace r \to n ) \to k \rbrace$
 
-~~~lean
-theorem decomposableVectorStatement_holds : DecomposableVectorStatement := by
-~~~
+- $\lbrace w \rbrace$
+
+Here $\mathbf{N1}$ denotes `DecomposableVectorSpace`.
+
+The conclusion is
+
+$$
+w \in \mathbf{N1} \thinspace \delta \leftrightarrow \mathsf{We} \thinspace \delta \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_iff_wedge_eq_zero
+    {δ : (Fin r → n) → k}
+    {w} :
+    w ∈ DecomposableVectorSpace δ ↔ We δ w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DecomposableVector"]
+    m1["Part01"]
+    m2["TangentFormSimilitude"]
+    m3["BigImageOfMagnus<br/>Representation"]
+    m4["BigImageOnProperLayers"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[FiniteOrderPoints.DecomposableVector](DecomposableVector.lean) · [FiniteOrderPoints.Part01](Part01.lean) · [FiniteOrderPoints.TangentFormSimilitude](TangentFormSimilitude.lean) · [BigMonodromy.BigImageOfMagnusRepresentation](../../../ProPReciprocityLaw/ReciprocityAtEveryPrime/BigMonodromy/BigImageOfMagnusRepresentation.lean) · [BigImage.BigImageOnProperLayers](../../BigImage/BigImageOnProperLayers.lean)
 
 ## Files here
 
@@ -65,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LemmasPart06 | 3 | [FiniteOrderPoints/Part01](Part01.lean) → [LemmasPart06/Main](../LemmasPart06/Main.lean) |
 | ProPReciprocityLaw | 3 | [FiniteOrderPoints/Nilpotence](Nilpotence.lean) → [BigMonodromy/BigImageOfMagnusRepresentation](../../../ProPReciprocityLaw/ReciprocityAtEveryPrime/BigMonodromy/BigImageOfMagnusRepresentation.lean) |
 | LemmasPart05 | 2 | [FiniteOrderPoints/Nilpotence](Nilpotence.lean) → [LemmasPart05/Main](../LemmasPart05/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

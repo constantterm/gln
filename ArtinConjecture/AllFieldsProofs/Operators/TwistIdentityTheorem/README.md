@@ -16,17 +16,46 @@ One exit from this directory is [EmbeddingSeparation](EmbeddingSeparation.lean),
 
 [TwistIdentityTheorem/EmbeddingSeparation](EmbeddingSeparation.lean) → [MeasureTwist/IdentityTheorem](../MeasureTwist/IdentityTheorem.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EmbeddingSeparation.lean](EmbeddingSeparation.lean#L16) at line 16
+## Statement of `inc_injective`
 
-~~~lean
-theorem sep_emb {O : Type} [CommRing O] [IsDomain O] [Algebra (Z2 p) O] [Module.Finite (Z2 p) O]
-~~~
+In this directory, [TwistIdentityTheorem.EmbeddingSeparation](EmbeddingSeparation.lean#L13) gives the following theorem. Section variables and instances remain in scope.
 
-From [FrequentTwists.lean](FrequentTwists.lean#L15) at line 15
+Here $\mathbf{N1}$ denotes `_`.
 
-~~~lean
-theorem frequently_along_finiteOrder_twist (hS : S.IsUniv) (F : Model 𝔈 K) (s : Bool) (N : ℕ) [NeZero N] :
-~~~
+The conclusion is
+
+$$
+\mathsf{Function} . \mathsf{Injective} \thinspace ( \mathsf{algebraMap} \thinspace ( \mathsf{Z2} \thinspace p ) \thinspace \mathbb{C} \mathbf{N1} [ p ] )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inc_injective :
+    Function.Injective (algebraMap (Z2 p) ℂ_[p])
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PrincipalUnitsSite"]
+    m1["EmbeddingSeparation"]
+    m2["IdentityTheorem"]
+    m3["MinorVanishing"]
+    m4["LocalKappa"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[BoundaryVectors.PrincipalUnitsSite](../../../SolubleLayers/LinearMethod/BoundaryVectors/PrincipalUnitsSite.lean) · [TwistIdentityTheorem.EmbeddingSeparation](EmbeddingSeparation.lean) · [MeasureTwist.IdentityTheorem](../MeasureTwist/IdentityTheorem.lean) · [MeasureTwist.MinorVanishing](../MeasureTwist/MinorVanishing.lean) · [ThetaKappaNaturality.LocalKappa](../ThetaKappaNaturality/LocalKappa.lean)
 
 ## Files here
 
@@ -54,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MeasureTwist | 3 | [TwistIdentityTheorem/EmbeddingSeparation](EmbeddingSeparation.lean) → [MeasureTwist/IdentityTheorem](../MeasureTwist/IdentityTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

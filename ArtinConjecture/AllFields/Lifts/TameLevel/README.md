@@ -16,17 +16,44 @@ One exit from this directory is [Control/Hecke](Control/Hecke.lean), imported by
 
 [Control/Hecke](Control/Hecke.lean) → [CuspForms/IwahoriFactorization](../../EveryField/PatchedComplexes/CuspForms/IwahoriFactorization.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Control/Hecke.lean](Control/Hecke.lean#L185) at line 185
+## Statement of `it_mem_big`
 
-~~~lean
-theorem exists_stands : ∃ op : MvPolynomial (Var K p N) O →ₗ[O] MonoidAlgebra O (GLa K N), ∀ T, Rep' ι a σ τ ell T (op T) := by
-~~~
+In this subtree, [Control.ContractingElements](Control/ContractingElements.lean#L16) gives the following theorem. Section variables and instances remain in scope.
 
-From [LocalParameters/CharactersAndRanks.lean](LocalParameters/CharactersAndRanks.lean#L87) at line 87
+The conclusion is
 
-~~~lean
-theorem unlinked_rec_and_rkP_le_sum (good : ρ.Good) {M} (s : AutomorphicTensorProduct.IsUnlinkedSegmentProduct (cl ρ) M) (card : (supp (cl ρ)).card = n) :
-~~~
+$$
+x \in \mathsf{big} \thinspace N \thinspace b \thinspace v \to \mathsf{it} \thinspace x \in \mathsf{big} \thinspace N \thinspace b \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem it_mem_big :
+    x ∈ big N b v → it x ∈ big N b v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Contracting<br/>HeckeOperators"]
+    m1["ContractingElements"]
+    m2["Levels"]
+    m3["OrdinaryHomologyDefs"]
+    m4["Hecke"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Control.ContractingHeckeOperators](Control/ContractingHeckeOperators.lean) · [Control.ContractingElements](Control/ContractingElements.lean) · [Control.Levels](Control/Levels.lean) · [TameLevel.OrdinaryHomologyDefs](OrdinaryHomologyDefs.lean) · [Control.Hecke](Control/Hecke.lean)
 
 ## Subdirectories
 
@@ -63,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryField | 2 | [Control/Hecke](Control/Hecke.lean) → [CuspForms/IwahoriFactorization](../../EveryField/PatchedComplexes/CuspForms/IwahoriFactorization.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,65 @@ One exit from this directory is [Level](Level.lean), imported by [LocalZetaFunct
 
 [LocalZetaOperator/Level](Level.lean) → [Stability/CharacterBallIntegral](../Stability/CharacterBallIntegral.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Level.lean](Level.lean#L37) at line 37
+## Statement of `valued_det_maximalCompact_le_one`
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → GodementJacquet.St_lcF2 → GodementJacquet.St_lin → AdelicAnalysis.St_cmp → NumberFieldPlaces.St_q1 → GodementJacquet.AdicCompletionProperMeasure → GodementJacquet.…
-~~~
+In this directory, [LocalZetaOperator.Level](Level.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteSum.lean](FiniteSum.lean#L26) at line 26
+- $\lbrace k : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → GodementJacquet.St_lcF2 → GodementJacquet.St_lin → AdelicAnalysis.St_cmp → NumberFieldPlaces.St_q1 → GodementJacquet.AdicCompletionProperMeasure → GodementJacquet.…
-~~~
+- $[ \mathsf{Field} \thinspace k ]$
+
+- $[ \mathsf{NumberField} \thinspace k ]$
+
+- $( v : \mathsf{Pl} \thinspace k )$
+
+- $\lbrace n : \mathbb{N} \rbrace$
+
+- $( x : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( v . \mathsf{adicCompletion} \thinspace k ) )$
+
+- $( \mathsf{hx} : x \in \mathsf{KO} \thinspace v \thinspace n )$
+
+The conclusion is
+
+$$
+\mathsf{Valued} . v \thinspace x . \mathsf{val} . \mathsf{det} \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valued_det_maximalCompact_le_one
+    {k : Type}
+    [Field k]
+    [NumberField k]
+    (v : Pl k)
+    {n : ℕ}
+    (x : GL (Fin n) (v.adicCompletion k))
+    (hx : x ∈ KO v n) :
+    Valued.v x.val.det ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TruncatedZetaOperators"]
+    m1["Level"]
+    m2["CharacterBallIntegral"]
+    m3["BoxCharacter"]
+    m4["Dominance"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[LocalZetaFunction.TruncatedZetaOperators](../../../LocalZetaFunction/TruncatedZetaOperators.lean) · [LocalZetaOperator.Level](Level.lean) · [Stability.CharacterBallIntegral](../Stability/CharacterBallIntegral.lean) · [TopDegree.BoxCharacter](../../LocalLevelBound/TopDegree/BoxCharacter.lean) · [HeckeOperator.Dominance](../../LocalLevelBound/HeckeOperator/Dominance.lean)
 
 ## Files here
 
@@ -57,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LocalLevelBound | 3 | [LocalZetaOperator/FiniteSum](FiniteSum.lean) → [HeckeOperator/Invariance](../../LocalLevelBound/HeckeOperator/Invariance.lean) |
 | Stability | 1 | [LocalZetaOperator/Level](Level.lean) → [Stability/CharacterBallIntegral](../Stability/CharacterBallIntegral.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

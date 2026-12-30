@@ -16,17 +16,49 @@ One exit from this directory is [Katz](Katz.lean), imported by [CharacterSpaces/
 
 [Limit/Katz](Katz.lean) → [Ends/ModulesToSheet](../Ends/ModulesToSheet.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Katz.lean](Katz.lean#L202) at line 202
+## Statement of `T_le_sheet`
 
-~~~lean
-theorem IsAut.nearby {g : 𝔾 p} (G : IsAut S g) (h𝔰 : S.IsSeedPt 𝔰) (h𝔰' : S.IsSeedPt (𝔰.comap (push O (torMap _ G.onH))))
-~~~
+In this directory, [Limit.Basic](Basic.lean#L78) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Stalk.lean](Stalk.lean#L164) at line 164
+- $( \mathsf{hx} : S . \mathsf{Near} \thinspace x )$
 
-~~~lean
-theorem sheet_trunc_le {x : Pt O (S.Tor (n + 1 + 1)) R} (hx : D.theory.IsPointOfSheet x) : D.theory.sheet (x.pull (S.trunc _)) ≤ (S.GlobalCharacterIdeal O (Fin.last _)).map x := by
-~~~
+The conclusion is
+
+$$
+D . \mathsf{theory} . T \thinspace x \le D . \mathsf{theory} . \mathsf{sheet} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem T_le_sheet
+    (hx : S.Near x) :
+    D.theory.T x ≤ D.theory.sheet x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Completion"]
+    m1["Basic"]
+    m2["SerreNormality"]
+    m3["Stalk"]
+    m4["Part01"]
+    m5["ModuloTorusTorsion"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[CharacterSpaces.Completion](../Completion.lean) · [Limit.Basic](Basic.lean) · [Stalk.SerreNormality](../../RigidSpaces/Stalk/SerreNormality.lean) · [Limit.Stalk](Stalk.lean) · [Limit.Part01](Part01.lean) · [SpecialPointModules.ModuloTorusTorsion](../../../AllFieldsProofs/PatchedComplexes/SpecialPointModules/ModuloTorusTorsion.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFieldsProofs | 1 | [Limit/Basic](Basic.lean) → [SpecialPointModules/ModuloTorusTorsion](../../../AllFieldsProofs/PatchedComplexes/SpecialPointModules/ModuloTorusTorsion.lean) |
 | Ends | 1 | [Limit/Katz](Katz.lean) → [Ends/ModulesToSheet](../Ends/ModulesToSheet.lean) |
 | EveryField | 1 | [Limit/Stalk](Stalk.lean) → [Crossing/Main](../../EveryField/PatchedComplexes/Crossing/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

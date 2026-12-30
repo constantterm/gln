@@ -16,17 +16,50 @@ One exit from this directory is [Statement](Statement.lean), imported by [Statem
 
 [RepresentationsGoodField/Statement](Statement.lean) → [Complements/GoodFieldStatement](../Complements/GoodFieldStatement.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L13) at line 13
+## Statement of `aut`
 
-~~~lean
-structure GoodTransfers : Prop where
-~~~
+In this directory, [RepresentationsGoodField.CharactersAndSystems](CharactersAndSystems.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Theorem.lean](Theorem.lean#L15) at line 15
+- $( g : \mathsf{Good} \thinspace K )$
 
-~~~lean
-theorem GeneralLinearForms.MainStatements₂.good : GeneralLinearForms.MainStatements₂.GoodResult := @GeneralLinearForms.MainStatements₂.goodOf GeneralLinearForms.Footing.free
-~~~
+- $( \gamma : \mathsf{Sys} \thinspace K )$
+
+Here $\mathbf{N1}$ denotes `IsWeaklyAutomorphic`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace \gamma \leftrightarrow \exists \varphi , M . \mathsf{Tr} \thinspace \varphi \thinspace \gamma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem aut
+    (g : Good K)
+    (γ : Sys K) :
+    IsWeaklyAutomorphic γ ↔ ∃ φ, M.Tr φ γ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Steps"]
+    m1["CharactersAndSystems"]
+    m2["Main"]
+    m3["SymmetricExteriorPowers"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RepresentationsGoodField.Steps](Steps.lean) · [RepresentationsGoodField.CharactersAndSystems](CharactersAndSystems.lean) · [Cuspidality.Main](../../AutomorphicForms/Cuspidality/Main.lean) · [RepresentationsGoodField.SymmetricExteriorPowers](SymmetricExteriorPowers.lean)
 
 ## Files here
 
@@ -67,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AnalyticProperties | 2 | [RepresentationsGoodField/Composition](Composition.lean) → [AnalyticProperties/Poles](../AnalyticProperties/Poles.lean) |
 | Complements | 2 | [RepresentationsGoodField/Statement](Statement.lean) → [Complements/GoodFieldStatement](../Complements/GoodFieldStatement.lean) |
 | Parameters | 2 | [RepresentationsGoodField/Theorem](Theorem.lean) → [Parameters/Reciprocity](../Parameters/Reciprocity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

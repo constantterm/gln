@@ -16,17 +16,60 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [EigensystemFiniteness/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L148) at line 148
+## Statement of `mem_integral_of_congruent_one`
 
-~~~lean
-theorem ArtinGalois.AutomorphyLiftingGlobalData.floorFin_holds : ArtinGalois.AutomorphyLiftingGlobalData.FloorFin := by
-~~~
+In this directory, [EigensystemFiniteness.FixedVectors](FixedVectors.lean#L148) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FixedVectors.lean](FixedVectors.lean#L148) at line 148
+- $\lbrace v : \mathbf{N1} . \mathsf{Pl} \thinspace F \rbrace$
 
-~~~lean
-theorem mem_integral_of_congruent_one {v : RamanujanSelberg.Pl F} {l : ℕ} {g : GL (Fin n) (v.adicCompletion F)}
-~~~
+- $\lbrace l : \mathbb{N} \rbrace$
+
+- $\lbrace g : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( v . \mathsf{adicCompletion} \thinspace F ) \rbrace$
+
+- $( \mathsf{hg} : \forall i \thinspace j , \mathsf{Valued} . v \thinspace ( ( g . \mathsf{val} - 1 ) \thinspace i \thinspace j ) \le \mathsf{WithZero} . \mathsf{exp} \thinspace ( - ( l + 1 : \mathbb{Z} ) ) )$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+g \in \mathbf{N1} . \mathsf{KO} \thinspace v \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_integral_of_congruent_one
+    {v : RamanujanSelberg.Pl F}
+    {l : ℕ}
+    {g : GL (Fin n) (v.adicCompletion F)}
+    (hg : ∀ i j, Valued.v ((g.val - 1) i j) ≤ WithZero.exp (-(l + 1 : ℤ))) :
+    g ∈ RamanujanSelberg.KO v n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FunctionsAnd<br/>Representations"]
+    m1["FixedVectors"]
+    m2["Converse"]
+    m3["PolynomialRoots"]
+    m4["Main"]
+    m5["IrreducibleTensor"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CuspForms.FunctionsAndRepresentations](../../../../Functoriality/SmallRank/Assembly/CuspForms/FunctionsAndRepresentations.lean) · [EigensystemFiniteness.FixedVectors](FixedVectors.lean) · [JacquetExponents.Converse](../../../../Functoriality/SmallRank/PadicGroups/JacquetExponents/Converse.lean) · [JacquetExponents.PolynomialRoots](../../../../Functoriality/SmallRank/PadicGroups/JacquetExponents/PolynomialRoots.lean) · [EigensystemFiniteness.Main](Main.lean) · [LocalParameters.IrreducibleTensor](../../GaloisRepresentations/LocalParameters/IrreducibleTensor.lean)
 
 ## Files here
 
@@ -62,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 1 | [EigensystemFiniteness/FixedVectors](FixedVectors.lean) → [LocalParameters/IrreducibleTensor](../../GaloisRepresentations/LocalParameters/IrreducibleTensor.lean) |
 | LFunctions | 1 | [EigensystemFiniteness/Main](Main.lean) → [VerticalStripBounds/SideConditions](../../LFunctions/VerticalStripBounds/SideConditions.lean) |
 | SolubleLayers | 1 | [EigensystemFiniteness/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

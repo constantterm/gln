@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [ProPGrothendieck
 
 [Transitivity/Main](Main.lean) → [VirtuallySolubleAction/Main](../../Main.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L118) at line 118
+## Statement of `ps_to`
 
-~~~lean
-theorem psp_of (h : BoundedFunctionRingProperties ∧ SpansStabiliseUniformly ∧ CommonConstituentsAreRare ∧ RisingFamiliesPersist ∧ SplittingSymmetries ∧ YK' ∧ StableFamilyInclusion) (cy : BoundedStepsSpa…
-~~~
+In this directory, [Transitivity.AffineFamilies](AffineFamilies.lean#L96) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CoveringSteps.lean](CoveringSteps.lean#L117) at line 117
+- $( \mathsf{bf} : \mathbf{N1} )$
 
-~~~lean
-theorem ps_pa' {x : J → U} (H : psH (Set.range fun k => ⇑(r k)) x (psU j o κ t φ) (j o)) {ζ : Pt p U} (a : χ ∈ FiniteOrderCharacters₂ p U) (b : ω ∈ FiniteOrderCharacters₂ p U) (f : ζ ∈ FiniteOrderCharac…
-~~~
+- $( h : \mathbf{N2} \thinspace R )$
+
+Here $\mathbf{N1}$ denotes `BoundedFunctionRingProperties`, $\mathbf{N2}$ denotes `HoldsOffThinSet`, $\mathbf{N3}$ denotes `FiniteOrderCharacters`.
+
+The conclusion is
+
+$$
+\exists \psi \in \mathbf{N3}_{2} \thinspace p \thinspace V , R \thinspace \psi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ps_to
+    (bf : BoundedFunctionRingProperties)
+    (h : HoldsOffThinSet R) :
+    ∃ ψ ∈ FiniteOrderCharacters₂ p V, R ψ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DeckGroupFaithful"]
+    m1["AffineFamilies"]
+    m2["Walls"]
+    m3["HomologyLemmas"]
+    m4["LongPaths"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[UniversalCharacter.DeckGroupFaithful](../../UniversalCharacter/DeckGroupFaithful.lean) · [Transitivity.AffineFamilies](AffineFamilies.lean) · [JumpDivisors.Walls](../../JumpDivisors/Walls.lean) · [UniversalCharacter.HomologyLemmas](../../UniversalCharacter/HomologyLemmas.lean) · [Transitivity.LongPaths](LongPaths.lean)
 
 ## Files here
 
@@ -59,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Transitivity/Main](Main.lean) → [VirtuallySolubleAction/Main](../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [Comparison](Comparison.lean), imported by [Gamm
 
 [GammaTor/Comparison](Comparison.lean) → [FibrantReplacement/FreeGroup](../FibrantReplacement/FreeGroup.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Comparison.lean](Comparison.lean#L87) at line 87
+## Statement of `freeModuleLift_generator`
 
-~~~lean
-lemma toBarModule_naturality {Y : GammaSet₂} (φ : X ⟶ Y) :
-~~~
+In this directory, [GammaTor.Defs](Defs.lean#L211) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CrossTerms.lean](CrossTerms.lean#L103) at line 103
+- $( f : X . \mathsf{obj} \thinspace K \to V )$
 
-~~~lean
-theorem isEqv_sum_prod {X Y : GSp} (hX : Reduced X) (hY : Reduced Y) (x : 𝟙_ GSp ⟶ X) (y : 𝟙_ GSp ⟶ Y) :
-~~~
+- $( x )$
+
+The conclusion is
+
+$$
+\mathsf{freeModuleLift} \thinspace f \thinspace ( \mathsf{fm} \thinspace R \thinspace x ) = f \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma freeModuleLift_generator
+    (f : X.obj K → V)
+    (x) :
+    freeModuleLift f (fm R x) = f x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Flat"]
+    m1["Defs"]
+    m2["Comparison"]
+    m3["FoldMap"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Foundations.Flat](../Foundations/Flat.lean) · [GammaTor.Defs](Defs.lean) · [GammaTor.Comparison](Comparison.lean) · [GammaTor.FoldMap](FoldMap.lean)
 
 ## Files here
 
@@ -60,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | StableRange | 2 | [GammaTor/CrossTerms](CrossTerms.lean) → [StableRange/LinearRange](../StableRange/LinearRange.lean) |
 | FibrantReplacement | 1 | [GammaTor/Comparison](Comparison.lean) → [FibrantReplacement/FreeGroup](../FibrantReplacement/FreeGroup.lean) |
 | StableChains | 1 | [GammaTor/CorepresentableBar](CorepresentableBar.lean) → [StableChains/Flat](../StableChains/Flat.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

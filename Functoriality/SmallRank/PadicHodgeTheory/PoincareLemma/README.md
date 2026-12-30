@@ -16,17 +16,49 @@ One exit from this directory is [ChangeOfCategory](ChangeOfCategory.lean), impor
 
 [PoincareLemma/ChangeOfCategory](ChangeOfCategory.lean) → [CrystallineComparison/TopClass](../CrystallineComparison/TopClass.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ChangeOfCategory.lean](ChangeOfCategory.lean#L480) at line 480
+## Statement of `unit_iff`
 
-~~~lean
-theorem glob : T.Glob p := fun g1 rs fr loc {R₀} _ ι X f d hb sp i => by
-~~~
+In this directory, [PoincareLemma.AmaxThickening](AmaxThickening.lean#L210) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L1485) at line 1485
+- $( x : \mathsf{Fl} \thinspace p )$
 
-~~~lean
-theorem cr : PerfectRingCohomology.T.SmoothProperCrystallineComparison p := crystallinePoincareLemma_of (good_coef E.good_modT_finsupp).2.2.2.1 glob
-~~~
+The conclusion is
+
+$$
+\mathsf{IsUnit} \thinspace x \leftrightarrow 1 \le \mathsf{nF} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unit_iff
+    (x : Fl p) :
+    IsUnit x ↔ 1 ≤ nF x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CoproductBases"]
+    m1["AmaxThickening"]
+    m2["Crystalline<br/>Comparison.Statement"]
+    m3["FunctorCohomology.<br/>Statement"]
+    m4["Main"]
+    m5["PullbackCalculus"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PoincareLemma.CoproductBases](CoproductBases.lean) · [PoincareLemma.AmaxThickening](AmaxThickening.lean) · [CrystallineComparison.Statement](../CrystallineComparison/Statement.lean) · [FunctorCohomology.Statement](../../HomologicalAlgebra/FunctorCohomology/Statement.lean) · [PoincareLemma.Main](Main.lean) · [ToricTower.PullbackCalculus](../ToricTower/PullbackCalculus.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reciprocity | 8 | [PoincareLemma/ChangeOfCategory](ChangeOfCategory.lean) → [CohomologyWithOperators/Functoriality](../../../../Reciprocity/AllWeights/HomologicalAlgebra/CohomologyWithOperators/Functoriality.lean) |
 | CrystallineComparison | 2 | [PoincareLemma/ChangeOfCategory](ChangeOfCategory.lean) → [CrystallineComparison/TopClass](../CrystallineComparison/TopClass.lean) |
 | ToricTower | 2 | [PoincareLemma/AmaxThickening](AmaxThickening.lean) → [ToricTower/PullbackCalculus](../ToricTower/PullbackCalculus.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

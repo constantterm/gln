@@ -16,17 +16,50 @@ One exit from this directory is [Uniformisation/Existence](Uniformisation/Existe
 
 [Uniformisation/Existence](Uniformisation/Existence.lean) → [JInvariant/Surjectivity](../../../ZilberPink/ModularCurves/JInvariant/Surjectivity.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Uniformisation/Existence.lean](Uniformisation/Existence.lean#L422) at line 422
+## Statement of `l_ne`
 
-~~~lean
-theorem legendreUniformisation_holds : IsogenyEstimate.TranscendenceArgument.U.LegendreUniformisation₂ := legendreUniformisation_aux
-~~~
+In this directory, [IsogenyEstimate.RootHeightsReduction](RootHeightsReduction.lean#L34) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L159) at line 159
+- $\lbrace l : \mathbb{C} \rbrace$
 
-~~~lean
-theorem varpi_mem_Lam {l : ℂ} (Λ : Lat l) : Λ.varpi ∈ Λ.Lam := by
-~~~
+- $( \Lambda : \mathsf{Lat} \thinspace l )$
+
+The conclusion is
+
+$$
+l \ne 0 \land l \ne 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma l_ne
+    {l : ℂ}
+    (Λ : Lat l) :
+    l ≠ 0 ∧ l ≠ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["RootHeightsReduction"]
+    m2["Weierstrass<br/>Parametrisation"]
+    m3["Assembly"]
+    m4["RootHeights"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Uniformisation.Part01](Uniformisation/Part01.lean) · [IsogenyEstimate.RootHeightsReduction](RootHeightsReduction.lean) · [Uniformisation.WeierstrassParametrisation](Uniformisation/WeierstrassParametrisation.lean) · [IsogenyEstimate.Assembly](Assembly.lean) · [IsogenyEstimate.RootHeights](RootHeights.lean)
 
 ## Subdirectories
 
@@ -76,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ZilberPink | 35 | [Uniformisation/Existence](Uniformisation/Existence.lean) → [JInvariant/Surjectivity](../../../ZilberPink/ModularCurves/JInvariant/Surjectivity.lean) |
 | MainTheorems | 9 | [IsogenyEstimate/Assembly](Assembly.lean) → [MainTheorems/IsogenyEstimate](../MainTheorems/IsogenyEstimate.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

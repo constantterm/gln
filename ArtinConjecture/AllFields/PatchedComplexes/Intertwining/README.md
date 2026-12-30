@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [PatchedComplexes
 
 [Intertwining/Main](Main.lean) → [Stages/TamePrime](../Stages/TamePrime.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L187) at line 187
+## Statement of `op_op`
 
-~~~lean
-theorem main (n a : ℕ) : StageSwap p (n + 1) a (a + a) := by
-~~~
+In this directory, [Intertwining.Main](Main.lean#L101) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PrincipalValue.lean](PrincipalValue.lean#L154) at line 154
+- $( \mathsf{hf} : f \in X . \mathsf{ps} \thinspace R \thinspace S \thinspace \delta )$
 
-~~~lean
-theorem invol (tame : ∀ z : Fˣ, ‖(z : F) + 1‖ < 1 → β z = 1) {H : F → F → R} (h0 : ∀ x, H x 0 = c)
-~~~
+The conclusion is
+
+$$
+\mathsf{op} \thinspace \mathsf{ne} \thinspace v \thinspace ( \mathsf{op} \thinspace \mathsf{ne} \thinspace v \thinspace f ) = f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem op_op
+    (hf : f ∈ X.ps R S δ) :
+    op ne v (op ne v f) = f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PrincipalValue"]
+    m1["Main"]
+    m2["Zeta"]
+    m3["Completions"]
+    m4["TamePrime"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Intertwining.PrincipalValue](PrincipalValue.lean) · [Intertwining.Main](Main.lean) · [OrdinaryChains.Zeta](../../Complexes/OrdinaryChains/Zeta.lean) · [IwahoriLevel.Completions](../../IwahoriLevel/Completions.lean) · [Stages.TamePrime](../Stages/TamePrime.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Stages | 1 | [Intertwining/Main](Main.lean) → [Stages/TamePrime](../Stages/TamePrime.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

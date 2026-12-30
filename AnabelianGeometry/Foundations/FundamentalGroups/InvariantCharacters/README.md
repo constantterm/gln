@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [GaloisRepresenta
 
 [InvariantCharacters/Main](Main.lean) → [Purity/MainTheorems](../../GaloisRepresentations/Purity/MainTheorems.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `ob`
 
-~~~lean
-theorem invariantCharacters_of_frobeniusOnTower (h0 : T0) : CuspInertiaGeneratorsBasis := by
-~~~
+In this directory, [InvariantCharacters.Part03](Part03.lean#L69) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Vanishing.lean](Vanishing.lean#L84) at line 84
+- $( s : \mathbf{N1} \thinspace K )$
 
-~~~lean
-theorem eig (h0 : T0) (hB : IsFunctionFieldCharPrimeToEll l p ka K) (hH : IsOpenGaloisSubgroup₂ H) (hZ : Z.Finite) (χ : GeometricGaloisSubgroup₇ p H →* Multiplicative ℤ_[l]) (hc : Continuous χ)
-~~~
+Here $\mathbf{N1}$ denotes `ClosureValuationSubring`.
+
+The conclusion is
+
+$$
+\mathsf{below} \thinspace ( \mathsf{mk} \thinspace H \thinspace s ) . \mathsf{out} = \mathsf{below} \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ob
+    (s : ClosureValuationSubring K) :
+    below (mk H s).out = below s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DatumAxioms"]
+    m1["Part03"]
+    m2["Invariants"]
+    m3["Conjugacy"]
+    m4["Vanishing"]
+    m5["NormalSubgroupQuotient"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GenericTower.DatumAxioms](../GenericTower/DatumAxioms.lean) · [InvariantCharacters.Part03](Part03.lean) · [ProductFormula.Invariants](../../LFunctions/ProductFormula/Invariants.lean) · [PlacesAboveCount.Conjugacy](../../Valuations/PlacesAboveCount/Conjugacy.lean) · [InvariantCharacters.Vanishing](Vanishing.lean) · [FreeProL.NormalSubgroupQuotient](../../ProfiniteGroups/FreeProL/NormalSubgroupQuotient.lean)
 
 ## Files here
 
@@ -62,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunctions | 2 | [InvariantCharacters/Main](Main.lean) → [LocalGammaFactor/Main](../../LFunctions/LocalGammaFactor/Main.lean) |
 | ProfiniteGroups | 2 | [InvariantCharacters/Vanishing](Vanishing.lean) → [FreeProL/GeometricGroup](../../ProfiniteGroups/FreeProL/GeometricGroup.lean) |
 | TraceFormula | 1 | [InvariantCharacters/Main](Main.lean) → [CocycleTrace/Main](../../TraceFormula/CocycleTrace/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

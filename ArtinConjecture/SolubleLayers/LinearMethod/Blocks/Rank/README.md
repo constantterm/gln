@@ -16,17 +16,49 @@ One exit from this directory is [Characters](Characters.lean), imported by [Auto
 
 [Rank/Characters](Characters.lean) → [TrivialZeros/WeightSum](../../../../AllFields/EveryField/Automorphy/TrivialZeros/WeightSum.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Characters.lean](Characters.lean#L158) at line 158
+## Statement of `exists_two`
 
-~~~lean
-theorem exists_two [HasQuad K] : ∃ σ τ : Emb p K, τ ≠ σ := by
-~~~
+In this directory, [Rank.Characters](Characters.lean#L158) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DimensionOverField.lean](DimensionOverField.lean#L245) at line 245
+- $[ \mathsf{HasQuad} \thinspace K ]$
 
-~~~lean
-theorem finrank_H (δ : Kˣ →ₜ* Cˣ) : finrank C (H δ) = finrank ℚ_[p] K + h0 δ + (if AvoidsH2Collisions δ then 0 else 1) ∧ (AvoidsH0Collisions δ ∨ AvoidsH2Collisions δ) := by
-~~~
+The conclusion is
+
+$$
+\exists \sigma \thinspace \tau : \mathsf{Emb} \thinspace p \thinspace K , \tau \ne \sigma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_two
+    [HasQuad K] :
+    ∃ σ τ : Emb p K, τ ≠ σ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IdentityTheorem"]
+    m1["Characters"]
+    m2["WeilReciprocity"]
+    m3["WeightLemmas"]
+    m4["DimensionOverField"]
+    m5["WeightSum"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Rank.IdentityTheorem](IdentityTheorem.lean) · [Rank.Characters](Characters.lean) · [Blocks.WeilReciprocity](../WeilReciprocity.lean) · [LinearMethod.WeightLemmas](../../WeightLemmas.lean) · [Rank.DimensionOverField](DimensionOverField.lean) · [TrivialZeros.WeightSum](../../../../AllFields/EveryField/Automorphy/TrivialZeros/WeightSum.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFields | 3 | [Rank/Characters](Characters.lean) → [TrivialZeros/WeightSum](../../../../AllFields/EveryField/Automorphy/TrivialZeros/WeightSum.lean) |
 | Crystalline | 2 | [Rank/EulerCharacteristicTateDuality](EulerCharacteristicTateDuality.lean) → [CrystallineLifts/TatePairingAnnihilator](../../Crystalline/CrystallineLifts/TatePairingAnnihilator.lean) |
 | AutomorphicForms | 1 | [Rank/DemushkinPresentation](DemushkinPresentation.lean) → [TwistFamilies/FiniteComplex](../../../AutomorphicForms/TwistFamilies/FiniteComplex.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [RegularRing](RegularRing.lean), imported by [Ar
 
 [RootRings/RegularRing](RegularRing.lean) → [InfinitePlaces/PureClosure](../InfinitePlaces/PureClosure.lean) → … 12 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [RegularRing.lean](RegularRing.lean#L203) at line 203
+## Statement of `single_mem`
 
-~~~lean
-theorem solves (e : t.moving k) (pos : 0 < t.rate a k) : 𝓧.C.Solves (fun j i => var (t.pick k j) ^ ⌊(ε * τ.N i : ℚ)⌋₊) (a + #· • u) := by
-~~~
+In this directory, [RootRings.RegularRing](RegularRing.lean#L94) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ToricVarieties.lean](ToricVarieties.lean#L63) at line 63
+- $( h : f \in \mathsf{piece} \thinspace a \thinspace m )$
 
-~~~lean
-theorem Splits.right {δ u} {x : Fin n → X.A} (h : Splits X δ u x) {d} (F : Frame Y d) : Splits (Y.prod X) (δ ·.2) (0, u) ((Y.snd X).ring <| x ·) := by
-~~~
+The conclusion is
+
+$$
+\mathsf{single} \thinspace m \thinspace f \in \mathsf{forms} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem single_mem
+    (h : f ∈ piece a m) :
+    single m f ∈ forms a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ToricVarieties"]
+    m1["RegularRing"]
+    m2["SegreProducts"]
+    m3["NarrowPresentations"]
+    m4["PureClosure"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[RootRings.ToricVarieties](ToricVarieties.lean) · [RootRings.RegularRing](RegularRing.lean) · [GradedModules.SegreProducts](../GradedModules/SegreProducts.lean) · [KanExtension.NarrowPresentations](../ThetaMultipliers/KanExtension/NarrowPresentations.lean) · [InfinitePlaces.PureClosure](../InfinitePlaces/PureClosure.lean)
 
 ## Files here
 
@@ -55,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | InfinitePlaces | 1 | [RootRings/RegularRing](RegularRing.lean) → [InfinitePlaces/PureClosure](../InfinitePlaces/PureClosure.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

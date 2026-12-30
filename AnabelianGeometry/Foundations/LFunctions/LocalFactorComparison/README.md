@@ -16,17 +16,52 @@ One exit from this directory is [Part06](Part06.lean), imported by [Assembly/Unr
 
 [LocalFactorComparison/Part06](Part06.lean) → [UnramifiedCorrespondence/ConditionalUnramified](../../Assembly/UnramifiedCorrespondence/ConditionalUnramified.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part06.lean](Part06.lean#L46) at line 46
+## Statement of `satake_trivial_system_eq_singleton_one`
 
-~~~lean
-theorem j6e_holds : J6e := by
-~~~
+In this directory, [LocalFactorComparison.DeterminantHeckeCharacter](DeterminantHeckeCharacter.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L13) at line 13
+- $( \mathsf{ok} : \mathbf{N1} \thinspace C \thinspace \mathsf{ka} \thinspace S )$
 
-~~~lean
-theorem functionalEquationFrameImplication_holds : FunctionalEquationFrameImplication := by
-~~~
+- $( V : P \thinspace \mathsf{ka} \thinspace K )$
+
+Here $\mathbf{N1}$ denotes `IsAdmissibleCurveCoordinates`.
+
+The conclusion is
+
+$$
+( \mathsf{tr0} \thinspace l \thinspace C \thinspace S ) . \mathsf{sat} \thinspace \mathsf{ka} \thinspace V = \lbrace 1 \rbrace
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem satake_trivial_system_eq_singleton_one
+    (ok : IsAdmissibleCurveCoordinates C ka S)
+    (V : P ka K) :
+    (tr0 l C S).sat ka V = {1}
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part06"]
+    m1["Determinant<br/>HeckeCharacter"]
+    m2["ChangeOfChart"]
+    m3["FrobeniusEigenvalues"]
+    m4["GaloisCharacter"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LocalFactorComparison.Part06](Part06.lean) · [LocalFactorComparison.DeterminantHeckeCharacter](DeterminantHeckeCharacter.lean) · [CharacterTwists.ChangeOfChart](../CharacterTwists/ChangeOfChart.lean) · [SatakeMatching.FrobeniusEigenvalues](../../TraceFormula/SatakeMatching/FrobeniusEigenvalues.lean) · [LocalFactorComparison.GaloisCharacter](GaloisCharacter.lean)
 
 ## Files here
 
@@ -60,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 2 | [LocalFactorComparison/Main](Main.lean) → [UnramifiedCorrespondence/ConditionalUnramified](../../Assembly/UnramifiedCorrespondence/ConditionalUnramified.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

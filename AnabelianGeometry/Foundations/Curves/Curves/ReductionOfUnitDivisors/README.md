@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [Curves/GoodReduc
 
 [ReductionOfUnitDivisors/Main](Main.lean) → [GoodReduction/RankOneFromRiemannRoch](../GoodReduction/RankOneFromRiemannRoch.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L22) at line 22
+## Statement of `divisor_eq_zero_of_nonneg_of_deg_eq_zero₆`
 
-~~~lean
-theorem reductionKeepsPrincipalRankOne_of_riemannRoch (hR : RiemannRochAlgClosed.{0}) : ReductionKeepsPrincipalRankOne.{0} := (RUnitTop_main hR).2
-~~~
+In this directory, [ReductionOfUnitDivisors.Orders](Orders.lean#L64) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Orders.lean](Orders.lean#L84) at line 84
+- $( \mathsf{hdeg} : \forall W : \mathsf{HPlace} \thinspace K \thinspace L , W . \mathsf{deg} = 1 )$
 
-~~~lean
-theorem redDiv_apply_eq_sum_support₃ (G : GoodRed E O F Fb) (h : G.DegreeOnePlaceReductionUnique)
-~~~
+- $\lbrace X : \mathsf{HDiv} \thinspace K \thinspace L \rbrace$
+
+- $( \mathsf{hX} : \forall W , 0 \le X \thinspace W )$
+
+- $( \mathsf{h0} : \mathsf{HDiv} . \mathsf{deg} \thinspace X = 0 )$
+
+The conclusion is
+
+$$
+X = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem divisor_eq_zero_of_nonneg_of_deg_eq_zero₆
+    (hdeg : ∀ W : HPlace K L, W.deg = 1)
+    {X : HDiv K L}
+    (hX : ∀ W, 0 ≤ X W)
+    (h0 : HDiv.deg X = 0) :
+    X = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RankOneStatements"]
+    m1["Orders"]
+    m2["ReductionOfUnit<br/>Divisors.SinglePole"]
+    m3["ReductionOf<br/>Units.SinglePole"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[GoodReduction.RankOneStatements](../../../CurvesGoodReduction/GoodReduction/RankOneStatements.lean) · [ReductionOfUnitDivisors.Orders](Orders.lean) · [ReductionOfUnitDivisors.SinglePole](SinglePole.lean) · [ReductionOfUnits.SinglePole](../../ReductionOfUnits/SinglePole.lean)
 
 ## Files here
 
@@ -63,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GoodReduction | 1 | [ReductionOfUnitDivisors/Main](Main.lean) → [GoodReduction/RankOneFromRiemannRoch](../GoodReduction/RankOneFromRiemannRoch.lean) |
 | ReductionOfUnits | 1 | [ReductionOfUnitDivisors/Orders](Orders.lean) → [ReductionOfUnits/SinglePole](../../ReductionOfUnits/SinglePole.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

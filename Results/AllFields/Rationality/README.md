@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Results/Main](..
 
 [Rationality/Main](Main.lean) → [Results/Main](../../Main.lean) → [Results/All](../../All.lean)
 
-From [Main.lean](Main.lean#L19) at line 19
+## Statement of `component_iff`
 
-~~~lean
-theorem result : Result :=
-~~~
+In this directory, [Rationality.ComponentsAndFinitePart](ComponentsAndFinitePart.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UniqueModelsMain.lean](UniqueModelsMain.lean#L12) at line 12
+- $( h : \mathsf{IsComponent} \thinspace A \thinspace v \thinspace \sigma )$
 
-~~~lean
-theorem more : UniqueModelsAndConverse :=
-~~~
+- $( \sigma^{\prime} )$
+
+Here $\mathbf{N1}$ denotes `IsIsomorphicRep`.
+
+The conclusion is
+
+$$
+\mathsf{IsComponent} \thinspace A \thinspace v \thinspace \sigma^{\prime} \leftrightarrow \mathbf{N1} \thinspace \sigma \thinspace \sigma^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem component_iff
+    (h : IsComponent A v σ)
+    (σ') :
+    IsComponent A v σ' ↔ IsIsomorphicRep σ σ'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IdentityConjugation"]
+    m1["ComponentsAndFinitePart"]
+    m2["Steps"]
+    m3["ChosenObjects"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Rationality.IdentityConjugation](IdentityConjugation.lean) · [Rationality.ComponentsAndFinitePart](ComponentsAndFinitePart.lean) · [Rationality.Steps](Steps.lean) · [Conjugates.ChosenObjects](../../../Reciprocity/LocalLanglands/Conjugates/ChosenObjects.lean) · [Rationality.Main](Main.lean)
 
 ## Files here
 
@@ -75,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 2 | [Rationality/Main](Main.lean) → [Results/Main](../../Main.lean) |
 | NonSemisimple | 2 | [Rationality/Main](Main.lean) → [NonSemisimple/FieldOfRationality](../NonSemisimple/FieldOfRationality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

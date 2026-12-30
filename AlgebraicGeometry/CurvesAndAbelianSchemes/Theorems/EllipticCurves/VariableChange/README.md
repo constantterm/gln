@@ -16,17 +16,51 @@ One exit from this directory is [WeierstrassInverseAdditive](WeierstrassInverseA
 
 [VariableChange/WeierstrassInverseAdditive](WeierstrassInverseAdditive.lean) → [TateUniformization/WeierstrassPointsSignTwist](../../../Proofs/TateUniformization/WeierstrassPointsSignTwist.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [WeierstrassInverseAdditive.lean](WeierstrassInverseAdditive.lean#L6) at line 6
+## Statement of `variableChangeX_vcXInv`
 
-~~~lean
-theorem WeierstrassCurve.Affine.Point.vcInvFun_add {K : Type*} [Field K] [DecidableEq K]
-~~~
+In a related module on the import path, [WeierstrassCurve.VariableChangePointEquiv](../../../Definitions/WeierstrassCurve/VariableChangePointEquiv.lean#L27) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeierstrassTateNormalFormStabilizer.lean](WeierstrassTateNormalFormStabilizer.lean#L7) at line 7
+- $( x : K )$
 
-~~~lean
-theorem WeierstrassCurve.variableChange_smul_eq_self_iff_of_tateNormalForm
-~~~
+Here $\mathbf{N1}$ denotes `variableChangeX`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace C \thinspace ( \mathsf{vcXInv} \thinspace C \thinspace x ) = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma variableChangeX_vcXInv
+    (x : K) :
+    variableChangeX C (vcXInv C x) = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["VariableChangePointEquiv"]
+    m1["Weierstrass<br/>InverseAdditive"]
+    m2["OpenCommand"]
+    m3["WeierstrassVariable<br/>ChangeAdditive"]
+    m4["Weierstrass<br/>PointsSignTwist"]
+    m5["GoodModels"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m0 --> m5
+```
+
+[WeierstrassCurve.VariableChangePointEquiv](../../../Definitions/WeierstrassCurve/VariableChangePointEquiv.lean) · [VariableChange.WeierstrassInverseAdditive](WeierstrassInverseAdditive.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [TateUniformization.WeierstrassVariableChangeAdditive](../../../Proofs/TateUniformization/WeierstrassVariableChangeAdditive.lean) · [TateUniformization.WeierstrassPointsSignTwist](../../../Proofs/TateUniformization/WeierstrassPointsSignTwist.lean) · [TotallyRealModularity.GoodModels](../../../../../Functoriality/SmallRank/EllipticCurves/TotallyRealModularity/GoodModels.lean)
 
 ## Files here
 
@@ -54,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Proofs | 3 | [VariableChange/WeierstrassInverseAdditive](WeierstrassInverseAdditive.lean) → [TateUniformization/WeierstrassPointsSignTwist](../../../Proofs/TateUniformization/WeierstrassPointsSignTwist.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [Lemmas](Lemmas.lean), imported by [TorsionTrans
 
 [TateAlgebras/Lemmas](Lemmas.lean) → [Translation/TaylorSeries](../../../TransportRankOne/TorsionTranslates/Translation/TaylorSeries.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Lemmas.lean](Lemmas.lean#L110) at line 110
+## Statement of `tateAlgebras_lemma24`
 
-~~~lean
-theorem hypII_uniq {Cp : Type} [NontriviallyNormedField Cp] [IsUltrametricDist Cp] [CompleteSpace Cp]
-~~~
+In this directory, [TateAlgebras.Exponential](Exponential.lean#L63) gives the following theorem. Section variables and instances remain in scope.
 
-From [Evaluation.lean](Evaluation.lean#L313) at line 313
+Here $\mathbf{N1}$ denotes `tateAlgebrasDef3`.
 
-~~~lean
-theorem convergesOnOpenPolydisc_tr {f : padicComplexPowerSeries p h} (hf : convergesOnOpenPolydisc f) (z : Fin h → ℂ_[p]) (hz : ∀ i, ‖z i‖ < 1) :
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace ( 0 : \sigma \to K ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tateAlgebras_lemma24 :
+    tateAlgebrasDef3 (0 : σ → K) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TateAlgebra"]
+    m1["Exponential"]
+    m2["MemLp"]
+    m3["BaseData"]
+    m4["TwistedTateRingLattice"]
+    m5["Basic"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TateAlgebras.TateAlgebra](TateAlgebra.lean) · [TateAlgebras.Exponential](Exponential.lean) · [Compatibility.MemLp](../../../../../ForMathlib/Compatibility/MemLp.lean) · [Defs.BaseData](../../../PadicPeriodAnalysis/Defs/BaseData.lean) · [TateAlgebras.TwistedTateRingLattice](TwistedTateRingLattice.lean) · [LevelRings.Basic](../../../ConstantClasses/LevelRings/Basic.lean)
 
 ## Files here
 
@@ -67,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SenDataSplitting | 1 | [TateAlgebras/Lemmas](Lemmas.lean) → [HolomorphicFunctions/RestrictionHolomorphic](../../../SenDataSplitting/HolomorphicFunctions/RestrictionHolomorphic.lean) |
 | TorsionTranslateInvariance | 1 | [TateAlgebras/Lemmas](Lemmas.lean) → [TorsionTranslation/PolydiscTranslation](../../../TorsionTranslateInvariance/TorsionTranslation/PolydiscTranslation.lean) |
 | TransportRankOne | 1 | [TateAlgebras/Lemmas](Lemmas.lean) → [Translation/TaylorSeries](../../../TransportRankOne/TorsionTranslates/Translation/TaylorSeries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

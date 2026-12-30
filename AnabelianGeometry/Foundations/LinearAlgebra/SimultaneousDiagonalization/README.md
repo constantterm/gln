@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CuspFor
 
 [SimultaneousDiagonalization/Main](Main.lean) → [CuspFormsGLn/Part02](../../Assembly/CuspFormsGLn/Part02.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `weightedBilinForm_comm`
 
-~~~lean
-theorem normal_diagonalizable_holds : DoubleCosetMass.CommutingNormalRationalMatrices := by
-~~~
+In this directory, [SimultaneousDiagonalization.EigenvalueField](EigenvalueField.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SquarefreeAnnihilator.lean](SquarefreeAnnihilator.lean#L48) at line 48
+- $( u \thinspace v : X \to K )$
 
-~~~lean
-theorem exists_simultaneous_eigenbasis_of_squarefree [FiniteDimensional Om W] {J : Type} (φ : V →+ W)
-~~~
+Here $\mathbf{N1}$ denotes `WeightedBilinForm`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace K \thinspace w \thinspace u \thinspace v = \mathbf{N1} \thinspace K \thinspace w \thinspace v \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem weightedBilinForm_comm
+    (u v : X → K) :
+    WeightedBilinForm K w u v = WeightedBilinForm K w v u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EigenvalueField"]
+    m1["Main"]
+    m2["Part02"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[SimultaneousDiagonalization.EigenvalueField](EigenvalueField.lean) · [SimultaneousDiagonalization.Main](Main.lean) · [CuspFormsGLn.Part02](../../Assembly/CuspFormsGLn/Part02.lean)
 
 ## Files here
 
@@ -53,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [SimultaneousDiagonalization/Main](Main.lean) → [CuspFormsGLn/Part02](../../Assembly/CuspFormsGLn/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

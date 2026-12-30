@@ -16,17 +16,52 @@ One exit from this directory is [Main02](Main02.lean), imported by [GaloisRepres
 
 [Chebotarev/Main02](Main02.lean) → [Purity/MainTheorems](../Purity/MainTheorems.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main02.lean](Main02.lean#L42) at line 42
+## Statement of `per`
 
-~~~lean
-theorem PadicSections.G.FunctionFieldLanglands.hCh_holds : PadicSections.G.FunctionFieldLanglands.HCh := by
-~~~
+In this directory, [Chebotarev.NonprimitivePoints](NonprimitivePoints.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Average.lean](Average.lean#L62) at line 62
+- $\lbrace z : \mathbf{N1} \thinspace C \rbrace$
 
-~~~lean
-theorem PadicSections.G.FunctionFieldLanglands.hAv_holds : PadicSections.G.FunctionFieldLanglands.HAv := fun _ _ _ _ _ _ _ _ _ _ _ _ h hl _ => TraceAveraging.av h hl
-~~~
+- $\lbrace b : \mathbb{N} \rbrace$
+
+Here $\mathbf{N1}$ denotes `ClosureCoordinateTuple`.
+
+The conclusion is
+
+$$
+\mathsf{th} \thinspace C \thinspace b \thinspace z = z \leftrightarrow \mathsf{Function} . \mathsf{IsPeriodicPt} \thinspace ( \mathsf{th} \thinspace C \thinspace 1 ) \thinspace b \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem per
+    {z : ClosureCoordinateTuple C}
+    {b : ℕ} :
+    th C b z = z ↔ Function.IsPeriodicPt (th C 1) b z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GeometricSubgroup"]
+    m1["NonprimitivePoints"]
+    m2["Average"]
+    m3["MainTheorems"]
+    m4["GeometricTransitivity"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Descent.GeometricSubgroup](../Descent/GeometricSubgroup.lean) · [Chebotarev.NonprimitivePoints](NonprimitivePoints.lean) · [Chebotarev.Average](Average.lean) · [Purity.MainTheorems](../Purity/MainTheorems.lean) · [Chebotarev.GeometricTransitivity](GeometricTransitivity.lean)
 
 ## Files here
 
@@ -66,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 1 | [Chebotarev/Average](Average.lean) → [CuspFormsGLn/Part14](../../AutomorphicForms/CuspFormsGLn/Part14.lean) |
 | FiniteDeterminantTwist | 1 | [Chebotarev/Main02](Main02.lean) → [FiniteDeterminantTwist/Main](../FiniteDeterminantTwist/Main.lean) |
 | FunctionField | 1 | [Chebotarev/Main02](Main02.lean) → [FunctionField/Part01](../FunctionField/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

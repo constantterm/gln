@@ -16,11 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [GaussianModel/Ra
 
 [Projections/Main](Main.lean) → [RankTwo/Geometry](../../../Geometry.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L15) at line 15
+## Statement of `isTrue_iff`
 
-~~~lean
-theorem inner_ultrapower_prim_eq_zero {F Ω : Ground} {f : F.Hom Ω} {D} (t : IsTrue D) (h : ∀ V, ⟪f.prim V, D⟫ = 0) {I : Type} (𝒰 : Ultrafilter I) (V) :
-~~~
+In a related module on the import path, [Classes.Order](../../../Descent/Classes/Order.lean#L164) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace D : S . \mathsf{Prim} \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{IsTrue} \thinspace ( h . \mathsf{prim} \thinspace D ) \leftrightarrow \mathsf{IsTrue} \thinspace D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isTrue_iff
+    {D : S.Prim} :
+    IsTrue (h.prim D) ↔ IsTrue D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Order"]
+    m1["Main"]
+    m2["Defs"]
+    m3["Products"]
+    m4["Geometry"]
+    m5["RestrictionToSurface"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Classes.Order](../../../Descent/Classes/Order.lean) · [Projections.Main](Main.lean) · [HybridCorrelationCriterion.Defs](../../Defs.lean) · [Gauss.Products](../../../Algebraicity/Gauss/Products.lean) · [RankTwo.Geometry](../../../Geometry.lean) · [Degenerations.RestrictionToSurface](../RestrictionToSurface.lean)
 
 ## Files here
 
@@ -48,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Geometry.lean | 1 | [Projections/Main](Main.lean) → [RankTwo/Geometry](../../../Geometry.lean) |
 | RestrictionToSurface.lean | 1 | [Projections/Main](Main.lean) → [Degenerations/RestrictionToSurface](../RestrictionToSurface.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

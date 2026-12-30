@@ -16,17 +16,48 @@ One exit from this directory is [Defs](Defs.lean), imported by [GammaSpaces/Delo
 
 [HomologyTheories/Defs](Defs.lean) → [Delooping/StableRange](../../../GammaSpaces/Delooping/StableRange.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L8) at line 8
+## Statement of `exists_finite`
 
-~~~lean
-structure HomologyTheory where
-~~~
+In this directory, [HomologyTheories.ModPIsomorphisms](ModPIsomorphisms.lean#L7) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ModPIsomorphisms.lean](ModPIsomorphisms.lean#L41) at line 41
+- $( i : \mathbb{Z} )$
 
-~~~lean
-theorem isIso_map (f : X ⟶ Y) (hf : ∀ j, IsIso (SSet.homologyMap f (ModuleCat.of (ZMod p) (ZMod p)) j)) (i : ℤ) :
-~~~
+- $( x : ( h . H \thinspace i ) . \mathsf{obj} \thinspace X )$
+
+The conclusion is
+
+$$
+\exists A : X . \mathsf{Subcomplex} , \mathsf{SSet} . \mathsf{Finite} \thinspace A . \mathsf{toSSet} \land \exists y , ( h . H \thinspace i ) . \mathsf{map} \thinspace A . \iota \thinspace y = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_finite
+    (i : ℤ)
+    (x : (h.H i).obj X) :
+    ∃ A : X.Subcomplex, SSet.Finite A.toSSet ∧ ∃ y, (h.H i).map A.ι y = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DeformationRetraction"]
+    m1["ModPIsomorphisms"]
+    m2["Stabilization"]
+    m3["HomologyTheory"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[HomologyTheory.DeformationRetraction](../HomologyTheory/DeformationRetraction.lean) · [HomologyTheories.ModPIsomorphisms](ModPIsomorphisms.lean) · [StableRange.Stabilization](../../../GammaSpaces/StableRange/Stabilization.lean) · [StableRange.HomologyTheory](../../../GammaSpaces/StableRange/HomologyTheory.lean)
 
 ## Files here
 
@@ -56,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HomologyTheory | 1 | [HomologyTheories/Defs](Defs.lean) → [HomologyTheory/RelativeGroups](../HomologyTheory/RelativeGroups.lean) |
 | IndexCongruence | 1 | [HomologyTheories/Defs](Defs.lean) → [IndexCongruence/FreeActionCover](../IndexCongruence/FreeActionCover.lean) |
 | Lefschetz | 1 | [HomologyTheories/Defs](Defs.lean) → [Lefschetz/RootOfOperator](../Lefschetz/RootOfOperator.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

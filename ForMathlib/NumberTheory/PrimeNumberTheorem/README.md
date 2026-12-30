@@ -16,17 +16,45 @@ One exit from this directory is [Theorems](Theorems.lean), imported by [Fontaine
 
 [PrimeNumberTheorem/Theorems](Theorems.lean) → [SatoTate/Density](../../../Reciprocity/FontaineMazur/SatoTate/Density.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Theorems.lean](Theorems.lean#L34) at line 34
+## Statement of `fejerKernel_nonneg`
 
-~~~lean
-theorem primeCounting_mul_log_div_tendsto_one :
-~~~
+In a related module on the import path, [Proof.FejerKernel](../../Probability/Edgeworth/Proof/FejerKernel.lean#L10) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WienerIkehara.lean](WienerIkehara.lean#L7) at line 7
+- $( u : \mathbb{R} )$
 
-~~~lean
-theorem wiener_ikehara {f : ℕ → ℝ} {A C : ℝ} {G : ℂ → ℂ} (hf : ∀ n, 0 ≤ f n) (hC : 0 < C)
-~~~
+The conclusion is
+
+$$
+0 \le \mathsf{fejerKernel} \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma fejerKernel_nonneg
+    (u : ℝ) :
+    0 ≤ fejerKernel u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FejerKernel"]
+    m1["Tauberian"]
+    m2["WienerIkehara"]
+    m3["Basic"]
+    m0 --> m1
+    m1 --> m2
+    m3 --> m0
+```
+
+[Proof.FejerKernel](../../Probability/Edgeworth/Proof/FejerKernel.lean) · [PrimeNumberTheorem.Tauberian](Tauberian.lean) · [PrimeNumberTheorem.WienerIkehara](WienerIkehara.lean) · [Proof.Basic](../../Probability/Edgeworth/Proof/Basic.lean)
 
 ## Files here
 
@@ -53,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Reciprocity | 2 | [PrimeNumberTheorem/Theorems](Theorems.lean) → [SatoTate/Density](../../../Reciprocity/FontaineMazur/SatoTate/Density.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

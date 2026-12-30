@@ -16,17 +16,53 @@ One exit from this directory is [PoleNumberCount](PoleNumberCount.lean), importe
 
 [PoleNumbers/PoleNumberCount](PoleNumberCount.lean) → [LabelledCurves/PoleNumbers](../../ModuliSpaces/LabelledCurves/PoleNumbers.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PoleNumberCount.lean](PoleNumberCount.lean#L108) at line 108
+## Statement of `const_of_mem_zero`
 
-~~~lean
-theorem card_filter_isPoleNumber (hF : IsFunField k F) {g : ℕ} (hg : IsGenus k F (g : ℤ)) (c : HPlace k F) :
-~~~
+In this directory, [PoleNumbers.PoleOrderDivisors](PoleOrderDivisors.lean#L107) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PoleOrderDivisors.lean](PoleOrderDivisors.lean#L117) at line 117
+- $( \mathsf{hF} : \mathsf{IsFunField} \thinspace k \thinspace F )$
 
-~~~lean
-theorem riemannRochSpace_neg_one (hF : IsFunField k F) (c : HPlace k F) {f : F} (hf : f ∈ LSp (PlaceMultipleDivisor₄ c (-1))) : f = 0 := by
-~~~
+- $\lbrace f : F \rbrace$
+
+- $( \mathsf{hf} : f \in \mathsf{LSp} \thinspace ( 0 : \mathsf{HDiv} \thinspace k \thinspace F ) )$
+
+The conclusion is
+
+$$
+\exists a : k , f = \mathsf{algebraMap} \thinspace k \thinspace F \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem const_of_mem_zero
+    (hF : IsFunField k F)
+    {f : F}
+    (hf : f ∈ LSp (0 : HDiv k F)) :
+    ∃ a : k, f = algebraMap k F a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PoleOrders"]
+    m1["PoleOrderDivisors"]
+    m2["WeierstrassGapCount"]
+    m3["DivisorValuation"]
+    m4["EtaleCoordinate"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[PoleNumbers.PoleOrders](PoleOrders.lean) · [PoleNumbers.PoleOrderDivisors](PoleOrderDivisors.lean) · [PoleNumbers.WeierstrassGapCount](WeierstrassGapCount.lean) · [FixedPlaces.DivisorValuation](../FixedPlaces/DivisorValuation.lean) · [InfinitelyManyCentres.EtaleCoordinate](../InfinitelyManyCentres/EtaleCoordinate.lean)
 
 ## Files here
 
@@ -60,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FixedPlaces | 1 | [PoleNumbers/PoleOrderDivisors](PoleOrderDivisors.lean) → [FixedPlaces/DivisorValuation](../FixedPlaces/DivisorValuation.lean) |
 | FunctionsOfBoundedDegree | 1 | [PoleNumbers/WeierstrassGapCount](WeierstrassGapCount.lean) → [FunctionsOfBoundedDegree/PrincipalMultiple](../FunctionsOfBoundedDegree/PrincipalMultiple.lean) |
 | InfinitelyManyCentres | 1 | [PoleNumbers/PoleOrderDivisors](PoleOrderDivisors.lean) → [InfinitelyManyCentres/EtaleCoordinate](../InfinitelyManyCentres/EtaleCoordinate.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

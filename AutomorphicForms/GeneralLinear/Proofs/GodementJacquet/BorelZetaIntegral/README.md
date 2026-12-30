@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [BorelZetaIntegral/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `tri_dec`
 
-~~~lean
-theorem main : St_lin → ZetaIntegrandIntegrable → BorelIwasawaIntegration → PrincipalSeriesModerateGrowth₂ := by
-~~~
+In this directory, [BorelZetaIntegral.TriangularDiagonal](TriangularDiagonal.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TriangularDiagonal.lean](TriangularDiagonal.lean#L59) at line 59
+- $( b : \mathsf{Tri} \thinspace n \to K )$
 
-~~~lean
-theorem tri_of_diag_zero (b : Tri n → K) (hb : ¬ ∀ i, b (dgT i) ≠ 0) (κ : GL (Fin n) K) :
-~~~
+- $( \mathsf{hb} : \forall i , b \thinspace ( \mathsf{dgT} \thinspace i ) \ne 0 )$
+
+The conclusion is
+
+$$
+\exists y : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace K , \mathsf{Uni} \thinspace y \land ( y \cdot \mathsf{dg} \thinspace ( \mathsf{tu} \thinspace b \thinspace \mathsf{hb} ) ) . \mathsf{val} = \mathsf{tri} \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tri_dec
+    (b : Tri n → K)
+    (hb : ∀ i, b (dgT i) ≠ 0) :
+    ∃ y : GL (Fin n) K, Uni y ∧ (y * dg (tu b hb)).val = tri b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InducedGrowth"]
+    m1["TriangularDiagonal"]
+    m2["Integrand"]
+    m3["TriangularElements"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[BorelZetaIntegral.InducedGrowth](InducedGrowth.lean) · [BorelZetaIntegral.TriangularDiagonal](TriangularDiagonal.lean) · [BorelZetaIntegral.Integrand](Integrand.lean) · [InvariantIntegral.TriangularElements](../InvariantIntegral/TriangularElements.lean)
 
 ## Files here
 
@@ -61,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 1 | [BorelZetaIntegral/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | InvariantIntegral | 1 | [BorelZetaIntegral/TriangularDiagonal](TriangularDiagonal.lean) → [InvariantIntegral/TriangularElements](../InvariantIntegral/TriangularElements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

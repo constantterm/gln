@@ -16,17 +16,53 @@ One exit from this directory is [FiniteInfiniteSplitting](FiniteInfiniteSplittin
 
 [Archimedean/FiniteInfiniteSplitting](FiniteInfiniteSplitting.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FiniteInfiniteSplitting.lean](FiniteInfiniteSplitting.lean#L11) at line 11
+## Statement of `vec_idx`
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → ReductionTheory.ReductionTheoryDef3 → ReductionTheory.ReductionTheoryDef5 → St_arch := by
-~~~
+In this directory, [Archimedean.BumpIntegral](BumpIntegral.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BumpIntegral.lean](BumpIntegral.lean#L43) at line 43
+- $\lbrace R : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem main : GeneralLinearForms.AdelicAnalysis.St_bas → GeneralLinearForms.AdelicAnalysis.St_cmp → GeneralLinearForms.ReductionTheory.ReductionTheoryDef3 → St_A := by
-~~~
+- $( x : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace R )$
+
+- $( i \thinspace j : \mathsf{Fin} \thinspace n )$
+
+Here $\mathbf{N1}$ denotes `MatrixZetaIntegrals`, $\mathbf{N2}$ denotes `finProdFinEquiv`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathsf{vec} \thinspace x \thinspace ( \mathbf{N2} \thinspace ( i , j ) ) = x \thinspace i \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem vec_idx
+    {R : Type}
+    (x : Matrix (Fin n) (Fin n) R)
+    (i j : Fin n) :
+    MatrixZetaIntegrals.vec x (finProdFinEquiv (i, j)) = x i j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EntireNonvanishing"]
+    m1["BumpIntegral"]
+    m2["BumpExistence"]
+    m3["BumpTestFunction"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Archimedean.EntireNonvanishing](EntireNonvanishing.lean) · [Archimedean.BumpIntegral](BumpIntegral.lean) · [Classes.BumpExistence](../../LocalZetaFunction/Classes/BumpExistence.lean) · [Classes.BumpTestFunction](../../LocalZetaFunction/Classes/BumpTestFunction.lean)
 
 ## Files here
 
@@ -56,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 1 | [Archimedean/FiniteInfiniteSplitting](FiniteInfiniteSplitting.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | LocalZetaFunction | 1 | [Archimedean/BumpIntegral](BumpIntegral.lean) → [Classes/BumpExistence](../../LocalZetaFunction/Classes/BumpExistence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Basic](Basic.lean), imported by [RankInduction/
 
 [DerivationCorrespondence/Basic](Basic.lean) → [Linking/TangentTriples](../Linking/TangentTriples.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L126) at line 126
+## Statement of `isUnit_dual_iff`
 
-~~~lean
-theorem isCNL_quotient_of_isPrime_of_sols_le : ∀ 𝔭 : Ideal (𝒰 O F n), 𝔭.IsPrime → sols O n S ≤ 𝔭 → IsCNL (𝒰 O F n ⧸ 𝔭) := by
-~~~
+In this directory, [DerivationCorrespondence.Coordinates](Coordinates.lean#L67) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Coordinates.lean](Coordinates.lean#L113) at line 113
+- $\lbrace x : \mathsf{DualNumber} \thinspace B \rbrace$
 
-~~~lean
-theorem dualHom_apply {A : Type} [CommRing A] [Algebra O A] (f : A →ₐ[O] B) (d : A →ₗ[O] B)
-~~~
+The conclusion is
+
+$$
+\mathsf{IsUnit} \thinspace x \leftrightarrow \mathsf{IsUnit} \thinspace x . \mathsf{fst}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isUnit_dual_iff
+    {x : DualNumber B} :
+    IsUnit x ↔ IsUnit x.fst
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Completeness"]
+    m1["Coordinates"]
+    m2["Representability"]
+    m3["Basic"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CompleteLocalRings.Completeness](../../../SolubleLayers/Algebra/CompleteLocalRings/Completeness.lean) · [DerivationCorrespondence.Coordinates](Coordinates.lean) · [RankInduction.Representability](../../../AllFields/EveryField/RankInduction/Representability.lean) · [DerivationCorrespondence.Basic](Basic.lean)
 
 ## Files here
 
@@ -54,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | CocycleExtension | 1 | [DerivationCorrespondence/Basic](Basic.lean) → [CocycleExtension/Basic](../CocycleExtension/Basic.lean) |
 | Linking | 1 | [DerivationCorrespondence/Basic](Basic.lean) → [Linking/TangentTriples](../Linking/TangentTriples.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

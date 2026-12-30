@@ -16,17 +16,43 @@ One exit from this directory is [Spectrum/Points/HardSubspaces/Main](Spectrum/Po
 
 [HardSubspaces/Main](Spectrum/Points/HardSubspaces/Main.lean) → [HardConstants/Main](../RationalPoints/HardConstants/Main.lean) → [RationalPoints/Main](../RationalPoints/Main.lean) → [Results/Definitions](../../Results/Definitions.lean) → [Results/All](../../Results/All.lean)
 
-From [Spectrum/Points/HardSubspaces/Main.lean](Spectrum/Points/HardSubspaces/Main.lean#L17) at line 17
+## Statement of `mul_null`
 
-~~~lean
-theorem hardExampleExists : HardExampleExists :=
-~~~
+In this subtree, [DifferentialForms.ExteriorAlgebra](Hodge/DifferentialForms/ExteriorAlgebra.lean#L129) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Places/Main.lean](Places/Main.lean#L40) at line 40
+- $( h : a \in \mathsf{null} \thinspace T )$
 
-~~~lean
-theorem ae_finite (s) : ∀ᵐ v : L.Place, 0 < order (spot s) v → ∀ {ι κ : Type} [Finite ι] [Finite κ] (f : Mat ι κ) {X : L.Sub ι}, Kbar X →
-~~~
+The conclusion is
+
+$$
+a \cdot b \in \mathsf{null} \thinspace T \land b \cdot a \in \mathsf{null} \thinspace T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mul_null
+    (h : a ∈ null T) :
+    a * b ∈ null T ∧ b * a ∈ null T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExteriorAlgebra"]
+    m1["ExteriorDerivative"]
+    m2["AlternatingMaps"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[DifferentialForms.ExteriorAlgebra](Hodge/DifferentialForms/ExteriorAlgebra.lean) · [DifferentialForms.ExteriorDerivative](Hodge/DifferentialForms/ExteriorDerivative.lean) · [DifferentialForms.AlternatingMaps](Hodge/DifferentialForms/AlternatingMaps.lean)
 
 ## Subdirectories
 
@@ -76,5 +102,3 @@ theorem ae_finite (s) : ∀ᵐ v : L.Place, 0 < order (spot s) v → ∀ {ι κ 
 | AutomorphicForms | 8 | [Hodge/Main](Hodge/Main.lean) → [GammaFactors/Main](../../AutomorphicForms/GeneralLinear/NumberFields/Motives/GammaFactors/Main.lean) |
 | Motives | 2 | [Places/Main](Places/Main.lean) → [BaseExistence/ClosedOrbits](../../Motives/AbelianVarieties/BaseExistence/ClosedOrbits.lean) |
 | RationalPoints | 1 | [HardSubspaces/Main](Spectrum/Points/HardSubspaces/Main.lean) → [HardConstants/Main](../RationalPoints/HardConstants/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

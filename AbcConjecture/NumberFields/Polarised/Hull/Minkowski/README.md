@@ -16,17 +16,45 @@ One exit from this directory is [IdealOfExponents](IdealOfExponents.lean), impor
 
 [Minkowski/IdealOfExponents](IdealOfExponents.lean) → [AlgebraicPoints/Denominators](../../../HeightInequalities/AlgebraicPoints/Denominators.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [IdealOfExponents.lean](IdealOfExponents.lean#L107) at line 107
+## Statement of `one_lt_placeNorm`
 
-~~~lean
-theorem idealOfExponents : IdealOfExponents := by
-~~~
+In this directory, [Minkowski.IdealOfExponents](IdealOfExponents.lean#L100) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statements.lean](Statements.lean#L13) at line 13
+- $( w : \mathsf{FinitePlace} \thinspace K )$
 
-~~~lean
-def placeNorm {K : Type} [Field K] [NumberField K] (w : FinitePlace K) : ℝ :=
-~~~
+The conclusion is
+
+$$
+1 \lt \mathsf{placeNorm} \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_lt_placeNorm
+    (w : FinitePlace K) :
+    1 < placeNorm w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["IdealOfExponents"]
+    m2["Denominators"]
+    m3["PolynomialConstants"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Minkowski.Statements](Statements.lean) · [Minkowski.IdealOfExponents](IdealOfExponents.lean) · [AlgebraicPoints.Denominators](../../../HeightInequalities/AlgebraicPoints/Denominators.lean) · [RelativeDiscriminant.PolynomialConstants](../../../RelativeDiscriminant/PolynomialConstants.lean)
 
 ## Files here
 
@@ -52,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | HeightInequalities | 1 | [Minkowski/IdealOfExponents](IdealOfExponents.lean) → [AlgebraicPoints/Denominators](../../../HeightInequalities/AlgebraicPoints/Denominators.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

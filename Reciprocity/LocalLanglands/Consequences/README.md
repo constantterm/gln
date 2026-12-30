@@ -16,17 +16,48 @@ One exit from this directory is [GlobalCorrespondence](GlobalCorrespondence.lean
 
 [Consequences/GlobalCorrespondence](GlobalCorrespondence.lean) → [Artin/Conductor](../../../Results/Clauses/GaloisRepresentations/Artin/Conductor.lean) → [Artin/Main](../../../Results/Clauses/GaloisRepresentations/Artin/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [GlobalCorrespondence.lean](GlobalCorrespondence.lean#L125) at line 125
+## Statement of `rank_pos`
 
-~~~lean
-theorem correspondenceOfCompatibility_holds : CorrespondenceOfCompatibility := fun small D B cA => by
-~~~
+In this directory, [Consequences.GlobalCorrespondence](GlobalCorrespondence.lean#L24) gives the following theorem. Section variables and instances remain in scope.
 
-From [ShapiroParameter.lean](ShapiroParameter.lean#L66) at line 66
+Here $\mathbf{N1}$ denotes `AutomorphicTensorProduct`.
 
-~~~lean
-theorem conj_eq (D : Datum) (x : D.Z) (c : GQ) (hc : ∀ a, (D.e.comp (D.gal x : Qb →+* Qb)) (c a) = conj ((D.e.comp (D.gal x : Qb →+* Qb)) a)) :
-~~~
+The conclusion is
+
+$$
+0 \lt \mathbf{N1} . \mathsf{rank} \thinspace A \leftrightarrow A \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rank_pos :
+    0 < AutomorphicTensorProduct.rank A ↔ A ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IdentityTheorem"]
+    m1["GlobalCorrespondence"]
+    m2["Propositions"]
+    m3["Conductor"]
+    m4["ArtinFactor"]
+    m5["TensorCharacter"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Consequences.IdentityTheorem](IdentityTheorem.lean) · [Consequences.GlobalCorrespondence](GlobalCorrespondence.lean) · [Compatibility.Propositions](../Compatibility/Propositions.lean) · [Artin.Conductor](../../../Results/Clauses/GaloisRepresentations/Artin/Conductor.lean) · [LanglandsLifts.ArtinFactor](../../../Results/Clauses/LFunctions/LanglandsLifts/ArtinFactor.lean) · [GodementJacquet.TensorCharacter](../GodementJacquet/TensorCharacter.lean)
 
 ## Files here
 
@@ -61,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Results | 10 | [Consequences/BaseChange](BaseChange.lean) → [Transfer/InfinitePlaces](../../../Results/Clauses/AutomorphicForms/Transfer/InfinitePlaces.lean) |
 | Compatibility | 4 | [Consequences/Functoriality](Functoriality.lean) → [Compatibility/FromPrerequisites](../Compatibility/FromPrerequisites.lean) |
 | GodementJacquet | 1 | [Consequences/GlobalCorrespondence](GlobalCorrespondence.lean) → [GodementJacquet/TensorCharacter](../GodementJacquet/TensorCharacter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

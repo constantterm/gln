@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [RankTwo/Planes/M
 
 [BoundedLines/Main](Main.lean) → [Planes/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L21) at line 21
+## Statement of `exists_const_le`
 
-~~~lean
-theorem exists_uniform (R C : ℝ) : ∃ l > 0, ∀ (s : Leg) z B, ‖s‖ ≤ R → size B ≤ R → (Board.free B s z).Bound l ∧ C * (s.skew * (s * Real.log (size B))) ≤ l := by
-~~~
+In this directory, [BoundedLines.SmallIntegers](SmallIntegers.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ReductionFamily.lean](ReductionFamily.lean#L7) at line 7
+- $( c : \mathbb{R} )$
 
-~~~lean
-structure Liouville (S : Finset J) (Δ : J → ℝ) (φ : ∀ j, Spec L (Λ j)) : Prop where
-~~~
+The conclusion is
+
+$$
+\exists C \gt 0 , \forall i : \tau , c \le \mathsf{exp} \thinspace ( C \cdot \tau . N \thinspace i )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_const_le
+    (c : ℝ) :
+    ∃ C > 0, ∀ i : τ, c ≤ exp (C * τ.N i)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Rank"]
+    m1["SmallIntegers"]
+    m2["Adele"]
+    m3["Solutions"]
+    m4["ReductionModInteger"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Matrices.Rank](../Matrices/Rank.lean) · [BoundedLines.SmallIntegers](SmallIntegers.lean) · [Lattices.Adele](../../Lattices/Adele.lean) · [BoundedLines.Solutions](Solutions.lean) · [BoundedLines.ReductionModInteger](ReductionModInteger.lean)
 
 ## Files here
 
@@ -72,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 1 | [BoundedLines/Main](Main.lean) → [Planes/Main](../Main.lean) |
 | Shadows | 1 | [BoundedLines/ReductionFamily](ReductionFamily.lean) → [Shadows/Defs](../Shadows/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

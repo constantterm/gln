@@ -16,11 +16,44 @@ One exit from this directory is [RationalRank](RationalRank.lean), imported by [
 
 [Sheaf/RationalRank](RationalRank.lean) → [Flows/Units](../../../FormsAsCovers/ShtukaSquare/Flows/Units.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RationalRank.lean](RationalRank.lean#L110) at line 110
+## Statement of `form_zero`
 
-~~~lean
-theorem generic_complement {a e : E} {γ : Const E} (g : IsGeneric (Const.incl E).toNHom {a, e} γ) (r : ‖e‖ = 1 - ‖a‖) :
-~~~
+In this directory, [Sheaf.RationalRank](RationalRank.lean#L20) gives the following theorem. Section variables and instances remain in scope.
+
+The conclusion is
+
+$$
+\mathsf{form} \thinspace ( 0 : \kappa \to R ) \thinspace z \thinspace u = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem form_zero :
+    form (0 : κ → R) z u = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IndependentCopies"]
+    m1["RationalRank"]
+    m2["Theorems"]
+    m3["Results"]
+    m4["Units"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Rings.IndependentCopies](../../Rings/IndependentCopies.lean) · [Sheaf.RationalRank](RationalRank.lean) · [Length.Theorems](../../Length/Theorems.lean) · [GenericMaps.Results](../../ValuedField/GenericMaps/Results.lean) · [Flows.Units](../../../FormsAsCovers/ShtukaSquare/Flows/Units.lean)
 
 ## Files here
 
@@ -47,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FormsAsCovers | 1 | [Sheaf/RationalRank](RationalRank.lean) → [Flows/Units](../../../FormsAsCovers/ShtukaSquare/Flows/Units.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

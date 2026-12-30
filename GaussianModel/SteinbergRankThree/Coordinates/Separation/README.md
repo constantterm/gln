@@ -16,17 +16,55 @@ One exit from this directory is [Basic](Basic.lean), imported by [Frames/ReaderF
 
 [Separation/Basic](Basic.lean) → [ReaderField/Basic](../../Frames/ReaderField/Basic.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L96) at line 96
+## Statement of `exists_slow_step`
 
-~~~lean
-theorem ManySolutions.exists_basic [IsRich K] [AdicAction σ K] {k : SubField K} (h : ManySolutions k.toClass) (pack : k.HasPackings) :
-~~~
+In this directory, [Separation.Basic](Basic.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L77) at line 77
+- $\lbrace f : \mathbb{N} \to \mathbb{R} \rbrace$
 
-~~~lean
-theorem separated_aff : Separated AffineLeaf K Aff AffineTransversal := fun (g, u) (g', u') n => by
-~~~
+- $\lbrace n : \mathbb{N} \rbrace$
+
+- $( h : f \thinspace n - f \thinspace 0 \lt n \cdot \varepsilon )$
+
+The conclusion is
+
+$$
+\exists k \lt n , f \thinspace ( k + 1 ) - f \thinspace k \lt \varepsilon
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_slow_step
+    {f : ℕ → ℝ}
+    {n : ℕ}
+    (h : f n - f 0 < n * ε) :
+    ∃ k < n, f (k + 1) - f k < ε
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Separation.Basic"]
+    m2["LargeValues"]
+    m3["SubspaceSolutions"]
+    m4["Main"]
+    m5["ReaderField.Basic"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Separation.Defs](Defs.lean) · [Separation.Basic](Basic.lean) · [Separation.LargeValues](LargeValues.lean) · [Separation.SubspaceSolutions](SubspaceSolutions.lean) · [Separation.Main](Main.lean) · [ReaderField.Basic](../../Frames/ReaderField/Basic.lean)
 
 ## Files here
 
@@ -64,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Algebraic | 1 | [Separation/Main](Main.lean) → [CoordinateFunctions/Separation](../Algebraic/CoordinateFunctions/Separation.lean) |
 | Frames | 1 | [Separation/Basic](Basic.lean) → [ReaderField/Basic](../../Frames/ReaderField/Basic.lean) |
 | Labels.lean | 1 | [Separation/Main](Main.lean) → [Coordinates/Labels](../Labels.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

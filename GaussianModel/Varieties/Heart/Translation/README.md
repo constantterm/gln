@@ -16,17 +16,44 @@ One exit from this directory is [BoundedFormulas](BoundedFormulas.lean), importe
 
 [Translation/BoundedFormulas](BoundedFormulas.lean) → [Sheaf/Formula](../Sheaf/Formula.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BoundedFormulas.lean](BoundedFormulas.lean#L83) at line 83
+## Statement of `val`
 
-~~~lean
-theorem Spread.close {s d} (h : Steady X R u s j (K.b + g) d δ) (le : ∀ i, k + L.ht i ≤ d) {T : Marked.Formula S.Spot R α} (uses : T.conds.Uses s) :
-~~~
+In this directory, [Translation.Defs](Defs.lean#L55) gives the following theorem. Section variables and instances remain in scope.
 
-From [TranslatedBundle.lean](TranslatedBundle.lean#L194) at line 194
+The conclusion is
 
-~~~lean
-theorem iso_shear (h : Moves ht τ) (k : Moves ht θ) (inv : ∀ v, shear τ (shear θ v) = v ∧ shear θ (shear τ v) = v) :
-~~~
+$$
+\forall z \thinspace i , J . M \thinspace z \thinspace i = J . \mathsf{basis} . \mathsf{repr} \thinspace ( z \cdot J . \mathsf{basis} \thinspace i )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem val :
+    ∀ z i, J.M z i = J.basis.repr (z * J.basis i)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FormalFlow"]
+    m1["Defs"]
+    m2["FinitelyManyPoints"]
+    m3["TaylorCoefficients"]
+    m4["TranslatedBundle"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Translation.FormalFlow](FormalFlow.lean) · [Translation.Defs](Defs.lean) · [Jets.FinitelyManyPoints](../../Jets/FinitelyManyPoints.lean) · [Jets.TaylorCoefficients](../../Jets/TaylorCoefficients.lean) · [Translation.TranslatedBundle](TranslatedBundle.lean)
 
 ## Files here
 
@@ -65,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Sheaf | 3 | [Translation/BoundedFormulas](BoundedFormulas.lean) → [Sheaf/Formula](../Sheaf/Formula.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

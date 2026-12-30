@@ -16,17 +16,47 @@ One exit from this directory is [LegendreRelation](LegendreRelation.lean), impor
 
 [WeilPairing/LegendreRelation](LegendreRelation.lean) → [KroneckerCocycle/WeilPairing](../WeilPairing.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LegendreRelation.lean](LegendreRelation.lean#L106) at line 106
+## Statement of `ex_eq_one`
 
-~~~lean
-theorem legendre (hL : tors L = X.M n) (c : Chart X.ι L) (v : n × X.Φ → ℂ) {ε : ℝ} (hε : 0 < ε) :
-~~~
+In this directory, [WeilPairing.ThetaDerivatives](ThetaDerivatives.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NonvanishingPeriods.lean](NonvanishingPeriods.lean#L84) at line 84
+- $\lbrace x : \mathbb{C} \rbrace$
 
-~~~lean
-theorem Ω_ne_zero (σ : X.Φ) : X.Ω σ ≠ 0 := fun h0 => by
-~~~
+The conclusion is
+
+$$
+\mathsf{ex} \thinspace x = 1 \leftrightarrow \exists m : \mathbb{Z} , x = m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex_eq_one
+    {x : ℂ} :
+    ex x = 1 ↔ ∃ m : ℤ, x = m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["ThetaDerivatives"]
+    m2["Pairing"]
+    m3["Charts"]
+    m4["DivisibleDifferential"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[KroneckerCocycle.Basic](../Basic.lean) · [WeilPairing.ThetaDerivatives](ThetaDerivatives.lean) · [WeilPairing.Pairing](Pairing.lean) · [KroneckerCocycle.Charts](../Charts.lean) · [WeilPairing.DivisibleDifferential](DivisibleDifferential.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | KatzMeasures | 4 | [WeilPairing/DivisibleDifferential](DivisibleDifferential.lean) → [KatzMeasures/Defs](../KatzMeasures/Defs.lean) |
 | WeilPairing.lean | 2 | [WeilPairing/LegendreRelation](LegendreRelation.lean) → [KroneckerCocycle/WeilPairing](../WeilPairing.lean) |
 | CharacterMainConjecture | 1 | [WeilPairing/LegendreRelation](LegendreRelation.lean) → [Evaluation/Connection](../../../CharacterMainConjecture/Zeta/EisensteinKronecker/Evaluation/Connection.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

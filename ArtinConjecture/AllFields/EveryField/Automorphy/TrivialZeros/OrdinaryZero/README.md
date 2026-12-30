@@ -16,17 +16,45 @@ One exit from this directory is [Characters](Characters.lean), imported by [Auto
 
 [OrdinaryZero/Characters](Characters.lean) → [TrivialZeros/OrdinaryZero](../OrdinaryZero.lean) → … 7 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Characters.lean](Characters.lean#L179) at line 179
+## Statement of `unit_iff`
 
-~~~lean
-theorem consts [Algebra (L.Loc.Z2 p) R] (z2 : ∀ z : L.Loc.Z2 p, algebraMap _ R z = MC.const W R (algebraMap (L.Op.Witt p) W (algebraMap _ _ z))) : An.Consts g.toRingHom MC.Ints.e where
-~~~
+In this directory, [OrdinaryZero.Branch](Branch.lean#L75) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Denominator.lean](Denominator.lean#L46) at line 46
+- $\lbrace a \rbrace$
 
-~~~lean
-theorem drop {N} [NeZero N] {𝔈} {K : PField p} [FiniteDimensional ℚ_[p] K] {𝒯 : An.Torus K} {F : L.Loc.Model 𝔈 K} {s b ω Θ} {h : Fin N → ℤ} (anti : StrictAnti h)
-~~~
+The conclusion is
+
+$$
+\mathsf{IsUnit} \thinspace ( x . f \thinspace a ) \leftrightarrow a \notin x . \mathsf{prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unit_iff
+    {a} :
+    IsUnit (x.f a) ↔ a ∉ x.prime
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Normalisation"]
+    m1["Branch"]
+    m2["JetLifting"]
+    m3["Rings"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Lifting.Normalisation](../../../LocalAtP/Lifting/Normalisation.lean) · [OrdinaryZero.Branch](Branch.lean) · [ParallelSolutions.JetLifting](../../../LocalAtP/ParallelSolutions/JetLifting.lean) · [OrdinaryZero.Rings](Rings.lean)
 
 ## Files here
 
@@ -61,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | OrdinaryZero.lean | 3 | [OrdinaryZero/Characters](Characters.lean) → [TrivialZeros/OrdinaryZero](../OrdinaryZero.lean) |
 | CentreOrder | 1 | [OrdinaryZero/Characters](Characters.lean) → [CentreOrder/ThetaValue](../CentreOrder/ThetaValue.lean) |
 | CriticalZero | 1 | [OrdinaryZero/Characters](Characters.lean) → [CriticalZero/Model](../CriticalZero/Model.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

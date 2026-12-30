@@ -16,17 +16,45 @@ One exit from this directory is [Defs](Defs.lean), imported by [AutomorphicForms
 
 [Ideles/Defs](Defs.lean) → [LanglandsGroupIsogeny/Steps](../../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/LanglandsGroupIsogeny/Steps.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L206) at line 206
+## Statement of `adele_ext_iff`
 
-~~~lean
-theorem isClosedEmbedding_padicIdele : IsClosedEmbedding fun x => (padicIdele j x : GaussianFoundations.Ideles.Class F) :=
-~~~
+In this directory, [Ideles.AdelicBasis](AdelicBasis.lean#L83) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalIdeles.lean](LocalIdeles.lean#L69) at line 69
+- $\lbrace x \thinspace y : \mathsf{Adele} \thinspace K \rbrace$
 
-~~~lean
-theorem exists_atFin_eq_pow {a : (v.adicCompletion K)ˣ} {n : ℕ} (h : ‖a.1‖ = (pnorm v : ℝ)⁻¹ ^ n) :
-~~~
+The conclusion is
+
+$$
+x = y \leftrightarrow \mathsf{arch} \thinspace x = \mathsf{arch} \thinspace y \land \forall v , \mathsf{ev} \thinspace v \thinspace x = \mathsf{ev} \thinspace v \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem adele_ext_iff
+    {x y : Adele K} :
+    x = y ↔ arch x = arch y ∧ ∀ v, ev v x = ev v y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Adeles"]
+    m1["AdelicBasis"]
+    m2["AdelesAwayFromPrime"]
+    m3["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ClassField.Adeles](../../../MaassForms/TwoLegs/Reciprocity/ClassField/Adeles.lean) · [Ideles.AdelicBasis](AdelicBasis.lean) · [ArithmeticGroup.AdelesAwayFromPrime](../../ArithmeticGroup/AdelesAwayFromPrime.lean) · [Ideles.Defs](Defs.lean)
 
 ## Files here
 
@@ -60,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | WeilGroup | 2 | [Ideles/Defs](Defs.lean) → [WeilGroup/Defs](../WeilGroup/Defs.lean) |
 | SpecialPoints | 1 | [Ideles/Defs](Defs.lean) → [SpecialPoints/UniquePrime](../SpecialPoints/UniquePrime.lean) |
 | SteinbergForms | 1 | [Ideles/Defs](Defs.lean) → [Points/Adeles](../../../SteinbergForms/Legs/Points/Adeles.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [AdmissibleClasse
 
 [GlobalIntegral/Main](Main.lean) → [IteratedClass/CyclicLifts](../../AdmissibleClasses/IteratedClass/CyclicLifts.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L4) at line 4
+## Statement of `one_le_P`
 
-~~~lean
-theorem FontaineMazurTheory.towerPoleOrdersAllFields_holds : FontaineMazurTheory.TowerPoleOrdersAllFields := FontaineMazurTheory.Z.towerPoleOrdersAllFields_of_local FontaineMazurTheory.Z.leftKFiniteKern…
-~~~
+In this directory, [GlobalIntegral.Integrand](Integrand.lean#L141) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Integrand.lean](Integrand.lean#L277) at line 277
+$$
+( x : \mathsf{ArchimedeanGL}_{3} \thinspace K \thinspace m )
+$$
 
-~~~lean
-theorem FontaineMazurTheory.Z.globalIntegral_holds : FontaineMazurTheory.Z.GlobalIntegralTranslates := FontaineMazurTheory.Z.GlobalIntegrand.globalIntegral_of_iwasawa (by open ArchimedeanWhittakerTheory…
-~~~
+The conclusion is
+
+$$
+1 \le \mathsf{hP} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_le_P
+    (x : ArchimedeanGL₃ K m) :
+    1 ≤ hP x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalIntegralHolomorphy"]
+    m1["Integrand"]
+    m2["JacquetIntegralsInCone"]
+    m3["Main"]
+    m4["Reduction"]
+    m5["Coefficients"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ArchimedeanRankinSelberg.LocalIntegralHolomorphy](../../SmallRank/LFunctions/ArchimedeanRankinSelberg/LocalIntegralHolomorphy.lean) · [GlobalIntegral.Integrand](Integrand.lean) · [GodementSections.JacquetIntegralsInCone](../../SmallRank/RealGroups/GodementSections/JacquetIntegralsInCone.lean) · [Padding.Main](../Padding/Main.lean) · [GlobalIntegral.Reduction](Reduction.lean) · [RelationToCuspForms.Coefficients](../RelationToCuspForms/Coefficients.lean)
 
 ## Files here
 
@@ -63,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AdmissibleClasses | 1 | [GlobalIntegral/Main](Main.lean) → [IteratedClass/CyclicLifts](../../AdmissibleClasses/IteratedClass/CyclicLifts.lean) |
 | Assembly | 1 | [GlobalIntegral/Main](Main.lean) → [Assembly/Main](../Assembly/Main.lean) |
 | RelationToCuspForms | 1 | [GlobalIntegral/Integrand](Integrand.lean) → [RelationToCuspForms/Coefficients](../RelationToCuspForms/Coefficients.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

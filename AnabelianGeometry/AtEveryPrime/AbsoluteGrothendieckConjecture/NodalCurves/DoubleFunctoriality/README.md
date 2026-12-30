@@ -16,17 +16,66 @@ One exit from this directory is [DoubleVertexGroups](DoubleVertexGroups.lean), i
 
 [DoubleFunctoriality/DoubleVertexGroups](DoubleVertexGroups.lean) → [Functoriality/VertexGroups](../../NodalSurfaceGroups/Functoriality/VertexGroups.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [DoubleVertexGroups.lean](DoubleVertexGroups.lean#L59) at line 59
+## Statement of `double_vertex_group_not_le_procyclic_atEveryPrime`
 
-~~~lean
-theorem maxCyc_doubleGraphTargetGenerator_atEveryPrime (hD : Dbl p x A B i i' r t c0) (hp : 2 ≤ p) (hP : ProP p F) {g : ℕ} {α β : Fin g → F}
-~~~
+In this directory, [DoubleFunctoriality.DoubleVertexGroups](DoubleVertexGroups.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GroupFunctoriality.lean](GroupFunctoriality.lean#L11) at line 11
+- $( \mathsf{hD} : \mathsf{Dbl} \thinspace p \thinspace x \thinspace A \thinspace B \thinspace i \thinspace i^{\prime} \thinspace r \thinspace t \thinspace \mathsf{c0} )$
 
-~~~lean
-theorem graphOfGroupsFunctoriality_of_graphBijection_atEveryPrime (hPT : PT_Cut p) (hRN : RN_Cut p) (hR : GraphOfGroupsRigidityAtEveryPrime p) (hC : InducedGraphBijectionAtEveryPrime p) : GraphOfGroupsF…
-~~~
+- $( \mathsf{hp} : 2 \le p )$
+
+- $( \mathsf{hP} : \mathsf{ProP} \thinspace p \thinspace F )$
+
+- $( \mathsf{hS} : G . \mathsf{Str} \thinspace p \thinspace x )$
+
+- $( v : \mathsf{Fin} \thinspace ( G . r + 1 + ( G . r + 1 ) ) )$
+
+- $( w : D )$
+
+Here $\mathbf{N1}$ denotes `doubleVertexGroup`.
+
+The conclusion is
+
+$$
+\neg \forall d \in \mathbf{N1} \thinspace G \thinspace i \thinspace i^{\prime} \thinspace v , d \in \mathsf{Cyc} \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem double_vertex_group_not_le_procyclic_atEveryPrime
+    (hD : Dbl p x A B i i' r t c0)
+    (hp : 2 ≤ p)
+    (hP : ProP p F)
+    (hS : G.Str p x)
+    (v : Fin (G.r + 1 + (G.r + 1)))
+    (w : D) :
+    ¬ ∀ d ∈ doubleVertexGroup G i i' v, d ∈ Cyc w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NormalisersFlags"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Nodal<br/>Curves.DoubleFunctoriality.DoubleVertexGroups"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>NodalCurves.DoubleFunctoriality.DoubleVertexGroups"]
+    m3["VertexGroupConjugates"]
+    m4["VertexGroups"]
+    m5["InnerAutomorphisms"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[InducedIsomorphisms.NormalisersFlags](../InducedIsomorphisms/NormalisersFlags.lean) · [DoubleFunctoriality.DoubleVertexGroups](DoubleVertexGroups.lean) · [DoubleFunctoriality.DoubleVertexGroups](../../../../AbsoluteGrothendieckConjecture/NodalCurves/DoubleFunctoriality/DoubleVertexGroups.lean) · [DoubleFunctoriality.VertexGroupConjugates](VertexGroupConjugates.lean) · [Functoriality.VertexGroups](../../NodalSurfaceGroups/Functoriality/VertexGroups.lean) · [InducedIsomorphisms.InnerAutomorphisms](../InducedIsomorphisms/InnerAutomorphisms.lean)
 
 ## Files here
 
@@ -59,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InducedIsomorphisms | 1 | [DoubleFunctoriality/DoubleVertexGroups](DoubleVertexGroups.lean) → [InducedIsomorphisms/InnerAutomorphisms](../InducedIsomorphisms/InnerAutomorphisms.lean) |
 | NodalSurfaceGroups | 1 | [DoubleFunctoriality/DoubleVertexGroups](DoubleVertexGroups.lean) → [Functoriality/VertexGroups](../../NodalSurfaceGroups/Functoriality/VertexGroups.lean) |
 | TreeAndVertexCurves.lean | 1 | [DoubleFunctoriality/GroupFunctoriality](GroupFunctoriality.lean) → [NodalCurves/TreeAndVertexCurves](../TreeAndVertexCurves.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [CodesAnyClasses](CodesAnyClasses.lean), importe
 
 [CodesAndCurves/CodesAnyClasses](CodesAnyClasses.lean) → [Assembly/HypothesisComparison](../Assembly/HypothesisComparison.lean) → [Foundations/RiemannHypothesisAndCodes](../RiemannHypothesisAndCodes.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [CodesAnyClasses.lean](CodesAnyClasses.lean#L165) at line 165
+## Statement of `exists_le_exp`
 
-~~~lean
-theorem linear : Family.Linear ⟨L', A⟩ := by
-~~~
+In this directory, [CodesAndCurves.RichnessConsequences](RichnessConsequences.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PurePlaces.lean](PurePlaces.lean#L45) at line 45
+- $[ \mathsf{Finite} \thinspace \alpha ]$
 
-~~~lean
-theorem ae_pure (cont : Continuous A) :
-~~~
+- $( z : \alpha \to Z )$
+
+The conclusion is
+
+$$
+\exists t \gt 0 , \forall a , t \le Z . \mathsf{exp} \thinspace ( z \thinspace a )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_le_exp
+    [Finite α]
+    (z : α → Z) :
+    ∃ t > 0, ∀ a, t ≤ Z.exp (z a)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CellsAndCentres"]
+    m1["RichnessConsequences"]
+    m2["Metric"]
+    m3["Points"]
+    m4["Descent"]
+    m5["OpenSets"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[CodesAndCurves.CellsAndCentres](CellsAndCentres.lean) · [CodesAndCurves.RichnessConsequences](RichnessConsequences.lean) · [Classes.Metric](../Classes/Metric.lean) · [CodesAndCurves.Points](Points.lean) · [CodesAndCurves.Descent](Descent.lean) · [Interpolation.OpenSets](../Integers/Interpolation/OpenSets.lean)
 
 ## Subdirectories
 
@@ -86,5 +121,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SteinbergRankThree | 5 | [Divisors/Length](Divisors/Length.lean) → [Twists/FunctionsOnPlaces](../../SteinbergRankThree/ConstantExtension/Twists/FunctionsOnPlaces.lean) |
 | FiniteCovers | 3 | [CodesAndCurves/PurePlaces](PurePlaces.lean) → [GaloisMarkings/WindowDivisors](../../FiniteCovers/Shadows/GaloisMarkings/WindowDivisors.lean) |
 | Motives | 3 | [CodesAndCurves/PurePlaces](PurePlaces.lean) → [Cover/FrobeniusClasses](../Motives/NumberFields/Cover/FrobeniusClasses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [QuotientWeights](QuotientWeights.lean), importe
 
 [EquivariantQuotient/QuotientWeights](QuotientWeights.lean) → [GenusZeroStructure/GenusZeroStructure](../GenusZeroStructure/GenusZeroStructure.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [QuotientWeights.lean](QuotientWeights.lean#L96) at line 96
+## Statement of `quo_main_atEveryPrime`
 
-~~~lean
-theorem g1q_main_atEveryPrime : AbsoluteGrothendieck.GenusZeroAndOpenSubgroups.G1Q_Cut_atEveryPrime p := by
-~~~
+In this directory, [EquivariantQuotient.FillingCusps](FillingCusps.lean#L11) gives the following theorem. Section variables and instances remain in scope.
 
-From [FillingCusps.lean](FillingCusps.lean#L11) at line 11
+Here $\mathbf{N1}$ denotes `AbsoluteGrothendieck`, $\mathbf{N2}$ denotes `GenusZeroAndOpenSubgroups`, $\mathbf{N3}$ denotes `CuspFillingAtEveryPrime`.
 
-~~~lean
-theorem quo_main_atEveryPrime : AbsoluteGrothendieck.GenusZeroAndOpenSubgroups.CuspFillingAtEveryPrime p := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} . \mathbf{N2} . \mathbf{N3} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem quo_main_atEveryPrime :
+    AbsoluteGrothendieck.GenusZeroAndOpenSubgroups.CuspFillingAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FillingHypotheses"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Genus<br/>ZeroAndOpenSubgroups.EquivariantQuotient.FillingCusps"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.Genus<br/>ZeroAndOpenSubgroups.EquivariantQuotient.FillingCusps"]
+    m3["IntermediateStatements"]
+    m4["GenusZeroStructure"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[EquivariantQuotient.FillingHypotheses](FillingHypotheses.lean) · [EquivariantQuotient.FillingCusps](FillingCusps.lean) · [EquivariantQuotient.FillingCusps](../../../../AbsoluteGrothendieckConjecture/GenusZeroAndOpenSubgroups/EquivariantQuotient/FillingCusps.lean) · [GenusZeroAndOpenSubgroups.IntermediateStatements](../IntermediateStatements.lean) · [GenusZeroStructure.GenusZeroStructure](../GenusZeroStructure/GenusZeroStructure.lean)
 
 ## Files here
 
@@ -57,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GenusZeroStructure | 2 | [EquivariantQuotient/FillingCusps](FillingCusps.lean) → [GenusZeroStructure/GenusZeroStructure](../GenusZeroStructure/GenusZeroStructure.lean) |
 | TowersAndLogarithmicForms | 2 | [EquivariantQuotient/FillingHypotheses](FillingHypotheses.lean) → [CappedGroup/MarkedGroup](../../TowersAndLogarithmicForms/CappedGroup/MarkedGroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

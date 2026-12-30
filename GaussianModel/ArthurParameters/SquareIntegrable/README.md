@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Degeneration/Orb
 
 [SquareIntegrable/Main](Main.lean) → [Orbifold/SquareAveraging](../Degeneration/Orbifold/SquareAveraging.lean) → [ArthurParameters/Main](../Main.lean) → [Results/Beyond](../../../Results/Beyond.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L27) at line 27
+## Statement of `free_single`
 
-~~~lean
-theorem averages_of_weak {k : Type} [Field k] [IsAlgClosed k] [Countable k] (p : ℕ) [Fact p.Prime] [CharP k p] [Formal.IsLocallyFinite k p] {X : Variety k} {Γ Ω H : Type} [Group Γ]
-~~~
+In this directory, [SquareIntegrable.MeanSquare](MeanSquare.lean#L67) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L13) at line 13
+- $( \gamma \thinspace x \thinspace a )$
 
-~~~lean
-structure IsL2LimitOfStepFunctions (f : Ω → ℂ) : Prop where
-~~~
+The conclusion is
+
+$$
+\mathsf{free} \thinspace \Gamma \thinspace \iota \thinspace \gamma \thinspace ( \mathsf{single} \thinspace x \thinspace a ) = \mathsf{single} \thinspace ( \gamma \cdot x . 1 , x . 2 ) \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem free_single
+    (γ x a) :
+    free Γ ι γ (single x a) = single (γ * x.1, x.2) a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Translates"]
+    m1["MeanSquare"]
+    m2["ClassMatrices"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SquareIntegrable.Translates](Translates.lean) · [SquareIntegrable.MeanSquare](MeanSquare.lean) · [SquareIntegrable.ClassMatrices](ClassMatrices.lean) · [SquareIntegrable.Main](Main.lean)
 
 ## Subdirectories
 
@@ -67,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Tower | 5 | [Lamination/Pullback](Lamination/Pullback.lean) → [Tower/Main](../Tower/Main.lean) |
 | Degeneration | 4 | [SquareIntegrable/Main](Main.lean) → [Orbifold/SquareAveraging](../Degeneration/Orbifold/SquareAveraging.lean) |
 | Arithmetic | 1 | [SquareIntegrable/Defs](Defs.lean) → [Arithmetic/Translations](../Arithmetic/Translations.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

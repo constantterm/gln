@@ -16,17 +16,66 @@ One exit from this directory is [Main](Main.lean), imported by [ClassFieldTheory
 
 [TameConductor/Main](Main.lean) → [FunctionFieldReciprocity/Ramification](../FunctionFieldReciprocity/Ramification.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L39) at line 39
+## Statement of `ne_top_of_below_ne_top₂`
 
-~~~lean
-theorem tameCharacterConductor_of_noRationalPlace (hN : TameConductorNoRationalPlace) : TameCharacterConductor :=
-~~~
+In this directory, [TameConductor.NoRationalPlace](NoRationalPlace.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DegreeOnePlace.lean](DegreeOnePlace.lean#L51) at line 51
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem primNDeg1_holds : ConstantExtensionPlaceDegreeOne := by
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $\lbrace w : \mathbf{N1} \thinspace ( \mathsf{HE} . \mathsf{Cl} \thinspace K ) \rbrace$
+
+- $\lbrace s : \mathbf{N1} \thinspace K \rbrace$
+
+- $( \mathsf{hw} : \mathsf{HE} . \mathsf{below} \thinspace w = s )$
+
+- $( \mathsf{hs} : s \ne \top )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+w \ne \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ne_top_of_below_ne_top₂
+    {K : Type}
+    [Field K]
+    {w : ValuationSubring (HE.Cl K)}
+    {s : ValuationSubring K}
+    (hw : HE.below w = s)
+    (hs : s ≠ ⊤) :
+    w ≠ ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["NoRationalPlace"]
+    m2["InfinitelyManyPlaces"]
+    m3["TransportStatements"]
+    m4["DegreeOnePlace"]
+    m5["InertiaFrobenius"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TameConductor.Defs](Defs.lean) · [TameConductor.NoRationalPlace](NoRationalPlace.lean) · [FunctionFieldPlaces.InfinitelyManyPlaces](../../Valuations/FunctionFieldPlaces/InfinitelyManyPlaces.lean) · [TameDescent.TransportStatements](../TameDescent/TransportStatements.lean) · [TameConductor.DegreeOnePlace](DegreeOnePlace.lean) · [TameConductor.InertiaFrobenius](InertiaFrobenius.lean)
 
 ## Files here
 
@@ -64,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FunctionFieldReciprocity | 3 | [TameConductor/DegreeOnePlace](DegreeOnePlace.lean) → [FunctionFieldReciprocity/Ramification](../FunctionFieldReciprocity/Ramification.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [EulerProduct](EulerProduct.lean), imported by [
 
 [DivisorCounting/EulerProduct](EulerProduct.lean) → [Affinoids/CountableDescent](../../../ProPGrothendieckConjecture/Affinoids/CountableDescent.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EulerProduct.lean](EulerProduct.lean#L89) at line 89
+## Statement of `orbitSums_degree_single`
 
-~~~lean
-theorem zn : NewtonEulerProductLogDeriv := by
-~~~
+In this directory, [DivisorCounting.OrbitSums](OrbitSums.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClassNumber.lean](ClassNumber.lean#L73) at line 73
+- $( x : X )$
 
-~~~lean
-theorem zc : ClassesStatement := by
-~~~
+- $( n : \mathbb{Z} )$
+
+The conclusion is
+
+$$
+\mathsf{dg} \thinspace ( \mathsf{Finsupp} . \mathsf{single} \thinspace x \thinspace n ) = n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem orbitSums_degree_single
+    (x : X)
+    (n : ℤ) :
+    dg (Finsupp.single x n) = n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["OrbitSums"]
+    m2["EulerProduct"]
+    m3["ClassNumber"]
+    m4["FixedPeriodicPlaces"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ClassGroupTorsion.IntermediateStatements](../IntermediateStatements.lean) · [DivisorCounting.OrbitSums](OrbitSums.lean) · [DivisorCounting.EulerProduct](EulerProduct.lean) · [DivisorCounting.ClassNumber](ClassNumber.lean) · [FrobeniusPlaces.FixedPeriodicPlaces](../FrobeniusPlaces/FixedPeriodicPlaces.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClassGroupPTorsion.lean | 1 | [DivisorCounting/Main](Main.lean) → [AbsoluteGrothendieckConjecture/ClassGroupPTorsion](../../ClassGroupPTorsion.lean) |
 | FrobeniusPlaces | 1 | [DivisorCounting/OrbitSums](OrbitSums.lean) → [FrobeniusPlaces/FixedPeriodicPlaces](../FrobeniusPlaces/FixedPeriodicPlaces.lean) |
 | PadicSection | 1 | [DivisorCounting/EulerProduct](EulerProduct.lean) → [Excision/ClassNumber](../../../PadicSection/Excision/ClassNumber.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Convolution](Convolution.lean), imported by [Ge
 
 [ArchimedeanKernel/Convolution](Convolution.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Convolution.lean](Convolution.lean#L43) at line 43
+## Statement of `nm1`
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → SymmetricFunctions.St_cos → AdelicAnalysis.St_bas → AdelicAnalysis.St_box → AdelicAnalysis.St_cmp → AdelicAnalysis.St_psi → AdelicAnalysis.St_avg → ReductionTheo…
-~~~
+In this directory, [ArchimedeanKernel.IntegrationFunctional](IntegrationFunctional.lean#L16) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteDifferenceBound.lean](FiniteDifferenceBound.lean#L33) at line 33
+- $( y : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace ( m + 1 ) ) \thinspace ( \mathsf{EE} \thinspace k ) )$
 
-~~~lean
-theorem main : SmoothVectorFiniteDifferenceBound := by
-~~~
+The conclusion is
+
+$$
+1 \le \mathsf{nm} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma nm1
+    (y : GL (Fin (m + 1)) (EE k)) :
+    1 ≤ nm y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ThreeLinesBanach<br/>Representations"]
+    m1["IntegrationFunctional"]
+    m2["NormLowerBound"]
+    m3["Positivity"]
+    m4["CoefficientGrowth"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[EisensteinSums.ThreeLinesBanachRepresentations](../../../EisensteinSums/ThreeLinesBanachRepresentations.lean) · [ArchimedeanKernel.IntegrationFunctional](IntegrationFunctional.lean) · [Gauges.NormLowerBound](../../ConverseTheoremPreliminaries/Gauges/NormLowerBound.lean) · [ArchimedeanKernel.Positivity](Positivity.lean) · [TranslateSums.CoefficientGrowth](../TranslateSums/CoefficientGrowth.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 4 | [ArchimedeanKernel/Convolution](Convolution.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | TranslateSums | 1 | [ArchimedeanKernel/IntegrationFunctional](IntegrationFunctional.lean) → [TranslateSums/CoefficientGrowth](../TranslateSums/CoefficientGrowth.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

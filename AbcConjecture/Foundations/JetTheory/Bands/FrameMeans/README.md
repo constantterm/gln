@@ -16,17 +16,47 @@ One exit from this directory is [Frame](Frame.lean), imported by [JetTheory/Band
 
 [FrameMeans/Frame](Frame.lean) → [Bands/Member](../Member.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Frame.lean](Frame.lean#L156) at line 156
+## Statement of `exists_vec_ne`
 
-~~~lean
-theorem exists_far {χ : Form p} (hχ : χ = 0 ∨ FinForm p χ) (hψ : FinForm p ψ) (h : ψ v ≠ 0) :
-~~~
+In this directory, [FrameMeans.Frame](Frame.lean#L137) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Mean.lean](Mean.lean#L52) at line 52
+- $( h \varphi : \mathsf{FinForm} \thinspace p \thinspace \varphi )$
 
-~~~lean
-theorem tendsto_indMean_box (o : n ⊞₂ n' = 0) (h : ∀ i, Par n n' (x i)) {C : ℝ}
-~~~
+The conclusion is
+
+$$
+\exists u , \varphi \thinspace u \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_vec_ne
+    (hφ : FinForm p φ) :
+    ∃ u, φ u ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FinitaryGroup"]
+    m1["Frame"]
+    m2["Member"]
+    m3["DiagonalAction"]
+    m4["MemberOperations"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Bands.FinitaryGroup](../FinitaryGroup.lean) · [FrameMeans.Frame](Frame.lean) · [Bands.Member](../Member.lean) · [PowerMap.DiagonalAction](../../PowerMap/DiagonalAction.lean) · [Bands.MemberOperations](../MemberOperations.lean)
 
 ## Files here
 
@@ -54,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Member.lean | 2 | [FrameMeans/Frame](Frame.lean) → [Bands/Member](../Member.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

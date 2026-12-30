@@ -16,17 +16,48 @@ One exit from this directory is [Soluble/Obstruction/AuxiliaryPrimes](Soluble/Ob
 
 [Obstruction/AuxiliaryPrimes](Soluble/Obstruction/AuxiliaryPrimes.lean) → [CoefficientSubring/Existence](../../AllFieldsProofs/RankInduction/CoefficientSubring/Existence.lean) → … 10 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Soluble/Obstruction/AuxiliaryPrimes.lean](Soluble/Obstruction/AuxiliaryPrimes.lean#L167) at line 167
+## Statement of `Aux.exists_zero`
 
-~~~lean
-theorem eventually_aux : ∀ᶠ V in big F, Detects ι S V.set := by
-~~~
+In this subtree, [GenericFibre.Nullstellensatz](GenericFibre/Nullstellensatz.lean#L182) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Soluble/Obstruction/LocalHomomorphisms.lean](Soluble/Obstruction/LocalHomomorphisms.lean#L78) at line 78
+- $\lbrace I : \mathsf{Ideal} \thinspace ( \mathsf{Fn} \thinspace E \thinspace A ) \rbrace$
 
-~~~lean
-theorem exists_deep (d : Deep v) {a b : H} (c : Commute a b) {k l : ℕ} (ha : a ^ p ^ k = 1) (hb : b ^ p ^ l = 1) :
-~~~
+- $( \mathsf{ne} : I \ne \top )$
+
+The conclusion is
+
+$$
+\exists x : \mathsf{Pts} \thinspace E \thinspace A , \forall c \in I , \mathsf{ev} \thinspace x \thinspace c = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Aux.exists_zero
+    {I : Ideal (Fn E A)}
+    (ne : I ≠ ⊤) :
+    ∃ x : Pts E A, ∀ c ∈ I, ev x c = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Points"]
+    m1["Nullstellensatz"]
+    m2["NoetherNormalization"]
+    m3["Noetherian"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[GenericFibre.Points](GenericFibre/Points.lean) · [GenericFibre.Nullstellensatz](GenericFibre/Nullstellensatz.lean) · [GenericFibre.NoetherNormalization](GenericFibre/NoetherNormalization.lean) · [GenericFibre.Noetherian](GenericFibre/Noetherian.lean)
 
 ## Subdirectories
 
@@ -56,5 +87,3 @@ theorem exists_deep (d : Deep v) {a b : H} (c : Commute a b) {k l : ℕ} (ha : a
 | --- | ---: | --- |
 | AllFieldsProofs | 6 | [Obstruction/AuxiliaryPrimes](Soluble/Obstruction/AuxiliaryPrimes.lean) → [CoefficientSubring/Existence](../../AllFieldsProofs/RankInduction/CoefficientSubring/Existence.lean) |
 | EveryField | 1 | [Obstruction/LocalHomomorphisms](Soluble/Obstruction/LocalHomomorphisms.lean) → [Marking/Units](../EveryField/MainConjecture/Density/Marking/Units.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Galois/BaseField](Galois/BaseField.lean), impor
 
 [Galois/BaseField](Galois/BaseField.lean) → [Descent/PlacesAwayFromEll](../../../Results/AllFields/Descent/PlacesAwayFromEll.lean) → [Descent/Main](../../../Results/AllFields/Descent/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Galois/BaseField.lean](Galois/BaseField.lean#L68) at line 68
+## Statement of `isUniform_congr`
 
-~~~lean
-theorem finiteInertia_inducedKernel {p : ℕ} (finite : ∀ 𝔓 : Ideal (𝓞 Ω), 𝔓.IsMaximal →
-~~~
+In this directory, [Traces.Uniform](Uniform.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L15) at line 15
+- $( h : \forall x \thinspace y , Z \thinspace x = Z \thinspace y \leftrightarrow W \thinspace x = W \thinspace y )$
 
-~~~lean
-theorem UPlus.weightZeroImpliesFiniteImage (h : UPlus) : WeightZeroImpliesFiniteImage :=
-~~~
+The conclusion is
+
+$$
+\mathsf{IsUniform} \thinspace Z \leftrightarrow \mathsf{IsUniform} \thinspace W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isUniform_congr
+    (h : ∀ x y, Z x = Z y ↔ W x = W y) :
+    IsUniform Z ↔ IsUniform W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Balanced"]
+    m1["Uniform"]
+    m2["Information"]
+    m3["Levels"]
+    m4["AlmostHomomorphisms"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Probability.Balanced](../../../ForMathlib/Probability/Balanced.lean) · [Traces.Uniform](Uniform.lean) · [Traces.Information](Information.lean) · [Digits.Levels](../Boxes/Digits/Levels.lean) · [ApproximateSubgroup.AlmostHomomorphisms](../FineMarks/ApproximateSubgroup/AlmostHomomorphisms.lean)
 
 ## Subdirectories
 
@@ -89,5 +119,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Boxes | 11 | [Traces/Information](Information.lean) → [Reading/Defs](../Boxes/Reading/Defs.lean) |
 | Character | 6 | [Galois/BaseField](Galois/BaseField.lean) → [Reduction/Frobenius](../Character/Reduction/Frobenius.lean) |
 | Local | 4 | [Galois/BoundedConductor](Galois/BoundedConductor.lean) → [Windows/ProgressionBarycentres](../Local/Infinity/Windows/ProgressionBarycentres.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

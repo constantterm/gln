@@ -16,17 +16,57 @@ One exit from this directory is [Statement](Statement.lean), imported by [Automo
 
 [CompletedRiemannHypothesis/Statement](Statement.lean) → [ArchimedeanParameters/Steps](../../AutomorphicForms/ArchimedeanParameters/Steps.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L16) at line 16
+## Statement of `n_rec`
 
-~~~lean
-def Whole {k : Type} [Field k] [NumberField k] (γ : Sys k) (l : Multiset ℂ) (T : Multiset ℝ) : Prop := (∀ v, ∀ z ∈ lr γ v, ‖z‖ ≤ 1) ∧
-~~~
+In this directory, [CompletedRiemannHypothesis.ShiftsExponents](ShiftsExponents.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InductionToNumberField.lean](InductionToNumberField.lean#L13) at line 13
+- $( A : \mathsf{Multiset} \thinspace \mathbb{C} )$
 
-~~~lean
-theorem s_wholeK : St_wholeK := fun w K _ _ wi api li γ L wa hL => by
-~~~
+- $\lbrace s \thinspace s^{\prime} \thinspace t : \mathbb{C} \rbrace$
+
+- $\lbrace h : \mathbb{C} \to \mathbb{C} \rbrace$
+
+- $( e : s^{\prime} = s + 2 )$
+
+- $( H : \forall a , s + a = 0 \leftrightarrow t = h \thinspace a )$
+
+The conclusion is
+
+$$
+n \thinspace A \thinspace s = n \thinspace A \thinspace s^{\prime} + ( A . \mathsf{map} \thinspace h ) . \mathsf{count} \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem n_rec
+    (A : Multiset ℂ)
+    {s s' t : ℂ}
+    {h : ℂ → ℂ}
+    (e : s' = s + 2)
+    (H : ∀ a, s + a = 0 ↔ t = h a) :
+    n A s = n A s' + (A.map h).count t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StepStatements"]
+    m1["ShiftsExponents"]
+    m2["Theorem"]
+    m3["ArchimedeanConstant"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[CompletedRiemannHypothesis.StepStatements](StepStatements.lean) · [CompletedRiemannHypothesis.ShiftsExponents](ShiftsExponents.lean) · [CompletedRiemannHypothesis.Theorem](Theorem.lean) · [Conductor.ArchimedeanConstant](../Conductor/ArchimedeanConstant.lean)
 
 ## Files here
 
@@ -66,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RootNumber | 3 | [CompletedRiemannHypothesis/InductionToNumberField](InductionToNumberField.lean) → [RootNumber/ProductFormula](../RootNumber/ProductFormula.lean) |
 | Conductor | 2 | [CompletedRiemannHypothesis/ShiftsExponents](ShiftsExponents.lean) → [Conductor/ArchimedeanConstant](../Conductor/ArchimedeanConstant.lean) |
 | Statements | 2 | [CompletedRiemannHypothesis/Statement](Statement.lean) → [AllNumberFields/TransferStatement](../../Statements/AllNumberFields/TransferStatement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

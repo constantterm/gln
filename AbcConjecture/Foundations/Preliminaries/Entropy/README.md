@@ -16,11 +16,50 @@ One exit from this directory is [Independence](Independence.lean), imported by [
 
 [Entropy/Independence](Independence.lean) → [VariableConjugacy/Conjugacy](../../Places/VariableConjugacy/Conjugacy.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Independence.lean](Independence.lean#L61) at line 61
+## Statement of `prob_congr₆`
 
-~~~lean
-theorem indep_of_H_pair {Y : Ω → α} {Z : Ω → β} (h : H (fun ω => (Y ω, Z ω)) = H Y + H Z) (a : α) (b : β) :
-~~~
+In this directory, [Entropy.Independence](Independence.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace p \thinspace q : \Omega \to \mathsf{Prop} \rbrace$
+
+- $( h : \forall \omega , p \thinspace \omega \leftrightarrow q \thinspace \omega )$
+
+The conclusion is
+
+$$
+\mathsf{pr} \thinspace p = \mathsf{pr} \thinspace q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem prob_congr₆
+    {p q : Ω → Prop}
+    (h : ∀ ω, p ω ↔ q ω) :
+    pr p = pr q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HadamardValued<br/>Lattices.Entropy"]
+    m1["Independence"]
+    m2["Conjugacy"]
+    m3["Partitions.Entropy"]
+    m4["VariableFiltration<br/>PartyModel"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[HadamardValuedLattices.Entropy](../../HadamardValuedLattices/Entropy.lean) · [Entropy.Independence](Independence.lean) · [VariableConjugacy.Conjugacy](../../Places/VariableConjugacy/Conjugacy.lean) · [Partitions.Entropy](../../../../AbelianVarieties/PadicPeriodBound/HeightLimitLattices/Partitions/Entropy.lean) · [Places.VariableFiltrationPartyModel](../../Places/VariableFiltrationPartyModel.lean)
 
 ## Files here
 
@@ -45,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Places | 1 | [Entropy/Independence](Independence.lean) → [VariableConjugacy/Conjugacy](../../Places/VariableConjugacy/Conjugacy.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

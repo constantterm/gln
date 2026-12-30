@@ -16,17 +16,44 @@ One exit from this directory is [IrreducibleLayer/BaseWeights](IrreducibleLayer/
 
 [IrreducibleLayer/BaseWeights](IrreducibleLayer/BaseWeights.lean) → [Part24/Part03](../LemmasTwo/Part24/Part03.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IrreducibleLayer/BaseWeights.lean](IrreducibleLayer/BaseWeights.lean#L13) at line 13
+## Statement of `abelianTowerOverLayer_holds_atEveryPrime`
 
-~~~lean
-theorem torsion_padicUnits_isOfFinOrder_iff_pow_mul_pred_eq_one_atEveryPrime (p2 : 2 ≤ p) (u : ℤ_[p]ˣ) : IsOfFinOrder u ↔ u ^ (p * (p - 1)) = 1 := isOfFinOrder_padicUnit_iff_pow_prime_mul_pred_eq_one u
-~~~
+In this subtree, [Jets.PolynomialDegree](SurfaceGroupCase/Jets/PolynomialDegree.lean#L12) gives the following theorem. Section variables and instances remain in scope.
 
-From [SurfaceGroupCase/Jets/DualBasis.lean](SurfaceGroupCase/Jets/DualBasis.lean#L61) at line 61
+Here $\mathbf{N1}$ denotes `AbelianTowerOverLayerAtEveryPrime`.
 
-~~~lean
-theorem bd_bas_atEveryPrime {N : Subgroup X.Q} (st : IsOpenActionStableSubgroupAtEveryPrime N) (c : ℕ) : ∃ (d : ℕ) (ρ : _) (φ : Fin d → _) (x : Fin d → X.Q), TransformsByAtEveryPrime ρ φ ∧ (∀ i j, φ i (…
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem abelianTowerOverLayer_holds_atEveryPrime :
+    AbelianTowerOverLayerAtEveryPrime
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Normalised<br/>GroupStatements"]
+    m1["AtEveryPrime.ProPGrothendieckConjecture.Irreducible<br/>Layers.SurfaceGroupCase.Jets.PolynomialDegree"]
+    m2["AnabelianGeometry.ProPGrothendieckConjecture.<br/>IrreducibleLayers.SurfaceGroupCase.Jets.PolynomialDegree"]
+    m3["Part02"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[IrreducibleLayers.NormalisedGroupStatements](NormalisedGroupStatements.lean) · [Jets.PolynomialDegree](SurfaceGroupCase/Jets/PolynomialDegree.lean) · [Jets.PolynomialDegree](../../../ProPGrothendieckConjecture/IrreducibleLayers/SurfaceGroupCase/Jets/PolynomialDegree.lean) · [LemmasPart07.Part02](../Monodromy/LemmasPart07/Part02.lean)
 
 ## Subdirectories
 
@@ -63,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Monodromy | 6 | [Jets/DualBasis](SurfaceGroupCase/Jets/DualBasis.lean) → [LemmasPart07/Part02](../Monodromy/LemmasPart07/Part02.lean) |
 | LemmasTwo | 1 | [IrreducibleLayer/BaseWeights](IrreducibleLayer/BaseWeights.lean) → [Part24/Part03](../LemmasTwo/Part24/Part03.lean) |
 | VirtuallySolubleAction | 1 | [IrreducibleLayers/CohomologyStatements](CohomologyStatements.lean) → [UniversalCharacter/Basic](../VirtuallySolubleAction/UniversalCharacter/Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

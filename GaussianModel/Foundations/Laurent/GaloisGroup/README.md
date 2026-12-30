@@ -16,17 +16,49 @@ One exit from this directory is [Basic](Basic.lean), imported by [Cohomology/Fie
 
 [GaloisGroup/Basic](Basic.lean) → [Field/Defs](../../../Cohomology/Field/Defs.lean) → … 2 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L192) at line 192
+## Statement of `HasHom.connected_iff`
 
-~~~lean
-theorem isIso_unique (h : Y.Connected) (z : Subgroup.center G = ⊥) {m n} (i : Y.IsIso Y' m) (j : Y.IsIso Y' n) : m = n :=
-~~~
+In this directory, [GaloisGroup.Basic](Basic.lean#L169) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OperatorGaloisTheory.lean](OperatorGaloisTheory.lean#L194) at line 194
+- $( h : Y . \mathsf{HasHom} \thinspace f )$
 
-~~~lean
-theorem OpAction.Over.mem_of_conjugates [IsTopologicalGroup Δ] [CompactSpace Δ] [AlgClosed F] {ρ : OpAction Δ L} (h : ρ.Over φ) {S : Set L}
-~~~
+The conclusion is
+
+$$
+Y . \mathsf{Connected} \leftrightarrow \mathsf{Surjective} \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem HasHom.connected_iff
+    (h : Y.HasHom f) :
+    Y.Connected ↔ Surjective f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Monodromy"]
+    m1["Basic"]
+    m2["OperatorGaloisTheory"]
+    m3["HaarInequality"]
+    m4["PairOfCovers"]
+    m5["Reduction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[GaloisGroup.Monodromy](Monodromy.lean) · [GaloisGroup.Basic](Basic.lean) · [GaloisGroup.OperatorGaloisTheory](OperatorGaloisTheory.lean) · [GaloisGroup.HaarInequality](HaarInequality.lean) · [GaloisGroup.PairOfCovers](PairOfCovers.lean) · [GaloisGroup.Reduction](Reduction.lean)
 
 ## Files here
 
@@ -72,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Cohomology | 2 | [GaloisGroup/Basic](Basic.lean) → [Field/Defs](../../../Cohomology/Field/Defs.lean) |
 | Limits | 2 | [GaloisGroup/OperatorGaloisTheory](OperatorGaloisTheory.lean) → [Limits/Descent](../Limits/Descent.lean) |
 | Varieties | 2 | [GaloisGroup/OperatorGaloisTheory](OperatorGaloisTheory.lean) → [WeilCohomology/ClosedFields](../../../Varieties/WeilCohomology/ClosedFields.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

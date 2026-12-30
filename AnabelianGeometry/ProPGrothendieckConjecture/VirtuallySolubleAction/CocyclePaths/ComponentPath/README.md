@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [ProPGrothendieck
 
 [ComponentPath/Main](Main.lean) → [VirtuallySolubleAction/Main](../../Main.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L136) at line 136
+## Statement of `composedPathOperator_apply_mem`
 
-~~~lean
-theorem componentPath_of_separatingElement (h : BoundedFunctionRingProperties ∧ SpansStabiliseUniformly ∧ CommonConstituentsAreRare ∧ RisingFamiliesPersist ∧ SplittingSymmetries ∧ YK' ∧ StableFamilyIncl…
-~~~
+In this directory, [ComponentPath.Construction](Construction.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Construction.lean](Construction.lean#L162) at line 162
+- $( Z : \mathbb{N} \to \mathsf{Submodule} \thinspace C \thinspace W )$
 
-~~~lean
-theorem exists_continuous_paP_eq {k : ℕ} (π : ℕ → Pt p U) (c : ∀ i < k + 3, Continuous (π i)) : ∃ Ξ : Pt p (Fin (k + 2) → U), Continuous Ξ ∧ ∀ i ≤ k + 3, paP (π 0) (π (k + 3)) Ξ i = π i := by
-~~~
+- $( h : \forall i \lt m , \forall c \in Z \thinspace i , t \thinspace i \thinspace c \in Z \thinspace ( i + 1 ) )$
+
+Here $\mathbf{N1}$ denotes `composedPathOperator`.
+
+The conclusion is
+
+$$
+\forall c \in Z \thinspace 0 , \mathbf{N1} \thinspace t \thinspace m \thinspace c \in Z \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem composedPathOperator_apply_mem
+    (Z : ℕ → Submodule C W)
+    (h : ∀ i < m, ∀ c ∈ Z i, t i c ∈ Z (i + 1)) :
+    ∀ c ∈ Z 0, composedPathOperator t m c ∈ Z m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrattiniOpen"]
+    m1["Construction"]
+    m2["Part05"]
+    m3["Part02"]
+    m4["ComponentPath.Main"]
+    m5["Steps.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CommutingPowers.FrattiniOpen](../../../IrreducibleLayers/CommutingPowers/FrattiniOpen.lean) · [ComponentPath.Construction](Construction.lean) · [Part07.Part05](../../../Part07/Part05.lean) · [Cocycles.Part02](../../BoundedFunctions/Cocycles/Part02.lean) · [ComponentPath.Main](Main.lean) · [Steps.Main](../Steps/Main.lean)
 
 ## Files here
 
@@ -58,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CharacterExtension | 1 | [ComponentPath/Main](Main.lean) → [CharacterExtension/PathsPreserveCocycles](../CharacterExtension/PathsPreserveCocycles.lean) |
 | Main.lean | 1 | [ComponentPath/Main](Main.lean) → [VirtuallySolubleAction/Main](../../Main.lean) |
 | Steps | 1 | [ComponentPath/Construction](Construction.lean) → [Steps/Main](../Steps/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

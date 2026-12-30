@@ -16,17 +16,52 @@ One exit from this directory is [Dimension](Dimension.lean), imported by [Ladder
 
 [IwasawaHeights/Dimension](Dimension.lean) → [Links/RanksAndHeights](../../../AllFields/EisensteinDivisor/Ladder/Links/RanksAndHeights.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Dimension.lean](Dimension.lean#L214) at line 214
+## Statement of `sub_one_mem_nonZeroDivisors`
 
-~~~lean
-theorem isPlain_of_height {A : Set (Place p)} (hF : F.IsBase (n + 1) A) (hS : S.IsDeep) (hf : S.Full) (l : U ≤ S)
-~~~
+In this directory, [IwasawaHeights.DualClasses](DualClasses.lean#L67) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DualClasses.lean](DualClasses.lean#L122) at line 122
+- $\lbrace c : U . \mathbf{N1} \rbrace$
 
-~~~lean
-theorem exists_infinite_order (hS : S.IsDeep) (h1 : Gal.HomsTrivialOffAreMultiples (S ⊔ U) S.primes) {w : Place p}
-~~~
+- $( h : \neg \mathsf{IsOfFinOrder} \thinspace c )$
+
+Here $\mathbf{N1}$ denotes `LevelClassGroup`, $\mathbf{N2}$ denotes `_`, $\mathbf{N3}$ denotes `nonZeroDivisors`.
+
+The conclusion is
+
+$$
+\mathsf{of} \thinspace \mathbb{Z} \mathbf{N2} [ p ] \thinspace c - 1 \in \mathbf{N3} \thinspace U . \Lambda
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sub_one_mem_nonZeroDivisors
+    {c : U.LevelClassGroup}
+    (h : ¬ IsOfFinOrder c) :
+    of ℤ_[p] c - 1 ∈ nonZeroDivisors U.Λ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["DualClasses"]
+    m2["UnitsKummerClasses"]
+    m3["Main"]
+    m4["RanksAndHeights"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Monodromy.Lemmas](../../../AllFields/Monodromy/Lemmas.lean) · [IwasawaHeights.DualClasses](DualClasses.lean) · [Towers.UnitsKummerClasses](../../../AllFields/BaseChange/Towers/UnitsKummerClasses.lean) · [IwasawaAlgebra.Main](../../../SolubleLayers/Algebra/IwasawaAlgebra/Main.lean) · [Links.RanksAndHeights](../../../AllFields/EisensteinDivisor/Ladder/Links/RanksAndHeights.lean)
 
 ## Files here
 
@@ -53,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 2 | [IwasawaHeights/Dimension](Dimension.lean) → [Links/RanksAndHeights](../../../AllFields/EisensteinDivisor/Ladder/Links/RanksAndHeights.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Action](Action.lean), imported by [HeightBound/
 
 [Endomorphisms/Action](Action.lean) → [GenericPoint/Geometry](../GenericPoint/Geometry.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Action.lean](Action.lean#L149) at line 149
+## Statement of `bd_ofReal`
 
-~~~lean
-theorem oneBranchFirstTypeOfParts_holds : OneBranchFirstTypeOfParts := fun l2 l11 eq1 _ spn t3 gp fc r1 en gn gmv g c₀ => by
-~~~
+In this directory, [Endomorphisms.TensorBounds](TensorBounds.lean#L194) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EndomorphismAlgebra.lean](EndomorphismAlgebra.lean#L105) at line 105
+- $\lbrace x : \mathsf{Matrix} \thinspace m \thinspace n \thinspace \mathbb{R} \rbrace$
 
-~~~lean
-theorem end_of : NormaliserIdealBoundOfParts := fun l1 l2 l3 l4 _ l9 l10 l11 l12 idl => end_main l1 l2 l3 l4 l9 l10 l11 l12 idl
-~~~
+The conclusion is
+
+$$
+\mathsf{Bd} \thinspace a \thinspace ( x . \mathsf{map} \thinspace \mathsf{ofReal} ) \leftrightarrow \mathsf{Bd} \thinspace a \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bd_ofReal
+    {x : Matrix m n ℝ} :
+    Bd a (x.map ofReal) ↔ Bd a x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Admissible<br/>AlgebraStatements"]
+    m1["TensorBounds"]
+    m2["TensorTrace"]
+    m3["AdmissibleAlgebra"]
+    m4["Part01"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[HeightBound.AdmissibleAlgebraStatements](../AdmissibleAlgebraStatements.lean) · [Endomorphisms.TensorBounds](TensorBounds.lean) · [Endomorphisms.TensorTrace](TensorTrace.lean) · [HodgeTensors.AdmissibleAlgebra](../HodgeTensors/AdmissibleAlgebra.lean) · [Generation.Part01](../Generation/Part01.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HodgeTensors | 3 | [Endomorphisms/TensorBounds](TensorBounds.lean) → [HodgeTensors/AdmissibleAlgebra](../HodgeTensors/AdmissibleAlgebra.lean) |
 | Generation | 2 | [Endomorphisms/TensorBounds](TensorBounds.lean) → [Generation/Part01](../Generation/Part01.lean) |
 | GenericPoint | 2 | [Endomorphisms/Action](Action.lean) → [GenericPoint/Geometry](../GenericPoint/Geometry.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

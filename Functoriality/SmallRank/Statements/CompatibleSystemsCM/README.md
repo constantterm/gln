@@ -16,17 +16,63 @@ One exit from this directory is [NonInducedModularity](NonInducedModularity.lean
 
 [CompatibleSystemsCM/NonInducedModularity](NonInducedModularity.lean) → [CompatibleSystemsCM/Defs](../../GaloisRepresentations/CompatibleSystemsCM/Defs.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NonInducedModularity.lean](NonInducedModularity.lean#L7) at line 7
+## Statement of `q_spl`
 
-~~~lean
-def CuspFor : Prop := ∃ φ : RamanujanSelberg.G F 2 → ℂ, RamanujanSelberg.IsCuspForm φ ∧ (∀ τ : F →+* ℂ, RamanujanSelberg.HasInfinitesimalCharacter τ φ {1 / 2, -1 / 2}) ∧
-~~~
+In a related module on the import path, [CompatibleSystemsCM.Defs](../../GaloisRepresentations/CompatibleSystemsCM/Defs.lean#L95) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PureModularity.lean](PureModularity.lean#L6) at line 6
+- $( \mathsf{fk} : \mathbf{N1} \thinspace \mathbb{Q} \thinspace k )$
 
-~~~lean
-def SysAll : Prop := ∀ (F M N : Fld) [NumberField F] [IsCMField F] [NumberField M] [NumberField N]
-~~~
+- $( q : \mathbf{N2} \thinspace k \thinspace K )$
+
+- $( \mathsf{hP} : P . \mathsf{IsMaximal} )$
+
+- $( h : \mathsf{IsFrob} \thinspace k \thinspace P \thinspace \psi )$
+
+- $( m : \psi \in \mathsf{Gal} \thinspace K )$
+
+Here $\mathbf{N1}$ denotes `FiniteDimensional`, $\mathbf{N2}$ denotes `IsQuadraticExtensionFld`.
+
+The conclusion is
+
+$$
+\mathsf{qq} \thinspace K \thinspace P = \mathsf{qq} \thinspace k \thinspace P \land \mathsf{IsFrob} \thinspace K \thinspace P \thinspace \psi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem q_spl
+    (fk : FiniteDimensional ℚ k)
+    (q : IsQuadraticExtensionFld k K)
+    (hP : P.IsMaximal)
+    (h : IsFrob k P ψ)
+    (m : ψ ∈ Gal K) :
+    qq K P = qq k P ∧ IsFrob K P ψ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NonInducedModularity"]
+    m1["Defs"]
+    m2["Crystalline<br/>CompatibleSystems"]
+    m3["PureModularity"]
+    m4["ChangeOfField"]
+    m5["ResidualReducibility"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m4 --> m1
+    m1 --> m5
+```
+
+[CompatibleSystemsCM.NonInducedModularity](NonInducedModularity.lean) · [CompatibleSystemsCM.Defs](../../GaloisRepresentations/CompatibleSystemsCM/Defs.lean) · [FontaineMazur.CrystallineCompatibleSystems](../FontaineMazur/CrystallineCompatibleSystems.lean) · [CompatibleSystemsCM.PureModularity](PureModularity.lean) · [WeilGroup.ChangeOfField](../../LocalFields/WeilGroup/ChangeOfField.lean) · [CompatibleSystemsCM.ResidualReducibility](../../GaloisRepresentations/CompatibleSystemsCM/ResidualReducibility.lean)
 
 ## Files here
 
@@ -52,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GaloisRepresentations | 2 | [CompatibleSystemsCM/NonInducedModularity](NonInducedModularity.lean) → [CompatibleSystemsCM/Defs](../../GaloisRepresentations/CompatibleSystemsCM/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,56 @@ One exit from this directory is [CoefficientInvariance](CoefficientInvariance.le
 
 [Multiplicativity/CoefficientInvariance](CoefficientInvariance.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CoefficientInvariance.lean](CoefficientInvariance.lean#L24) at line 24
+## Statement of `q_gt`
 
-~~~lean
-theorem main : AdelicAnalysis.St_psi → ReductionTheory.ReductionTheoryDef3 → AdelicAnalysis.AllIdeleLogNormProperties → ReductionTheory.St_mat → ReductionTheory.St_right → ReductionTheory.St_trans → Rec…
-~~~
+In this directory, [Multiplicativity.IdentityExtensionRamified](IdentityExtensionRamified.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IdentityExtensionRamified.lean](IdentityExtensionRamified.lean#L52) at line 52
+- $\lbrace k : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem main : LocalWhittakerFactorHasLevel → ZariskiDenseDiffZeroLocus → InvolutionPreservesLocalWhittaker → TranslatesPreserveLocalWhittaker → LocalOperatorUniformLevel → LocalWhittakerFactorModerateG…
-~~~
+- $[ \mathsf{Field} \thinspace k ]$
+
+- $[ \mathsf{NumberField} \thinspace k ]$
+
+- $( v : \mathsf{Pl} \thinspace k )$
+
+The conclusion is
+
+$$
+1 \lt q \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem q_gt
+    {k : Type}
+    [Field k]
+    [NumberField k]
+    (v : Pl k) :
+    1 < q v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RamifiedMultiplicativity"]
+    m1["Identity<br/>ExtensionRamified"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m4["CharacterFormGL1"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[GammaMultiplicativity.RamifiedMultiplicativity](../../../GammaMultiplicativity/RamifiedMultiplicativity.lean) · [Multiplicativity.IdentityExtensionRamified](IdentityExtensionRamified.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean) · [Twists.CharacterFormGL1](../Twists/CharacterFormGL1.lean)
 
 ## Files here
 
@@ -62,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LocalIntertwining | 2 | [Multiplicativity/IdentityExtension](IdentityExtension.lean) → [LocalIntertwining/WhittakerLaurentDependence](../../LocalIntertwining/WhittakerLaurentDependence.lean) |
 | Evaluation | 1 | [Multiplicativity/Pair](Pair.lean) → [Evaluation/HalfPlaneBound](../Evaluation/HalfPlaneBound.lean) |
 | FiniteTemperedness | 1 | [Multiplicativity/Pair](Pair.lean) → [AdaptedVector/LevelFunctions](../../FiniteTemperedness/AdaptedVector/LevelFunctions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [RuleProperties](RuleProperties.lean), imported 
 
 [Words/RuleProperties](RuleProperties.lean) → [Lifts/PolynomialsAndScalars](../Local/Subquotient/Lifts/PolynomialsAndScalars.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [RuleProperties.lean](RuleProperties.lean#L101) at line 101
+## Statement of `within_arr_iff_mem`
 
-~~~lean
-theorem excess_eq (y : Bool → FreeRing (J ⊕ I ⊕ E)) (p) : X.excess part o ((Orders.Formula.map ⊤ (y false)).comap (y true)) p = ∑ k, weight w part k p *
-~~~
+In this directory, [Words.PartialSpanTower](PartialSpanTower.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Lattices.lean](Lattices.lean#L242) at line 242
+- $\lbrace s \thinspace a \rbrace$
 
-~~~lean
-theorem tight (m : A ∈ 𝓐) (p : 0 < η) : ∀ᶠ i in l, (P i).Tight A η := by
-~~~
+The conclusion is
+
+$$
+L . \mathsf{Within} \thinspace s \thinspace ( L . \mathsf{arr} \thinspace m \thinspace a ) \leftrightarrow m \in s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem within_arr_iff_mem
+    {s a} :
+    L.Within s (L.arr m a) ↔ m ∈ s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LiftContinuity"]
+    m1["PartialSpanTower"]
+    m2["Main"]
+    m3["SingleLiftTerms"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Words.LiftContinuity](LiftContinuity.lean) · [Words.PartialSpanTower](PartialSpanTower.lean) · [Words.Main](Main.lean) · [Words.SingleLiftTerms](SingleLiftTerms.lean)
 
 ## Files here
 
@@ -85,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Lift | 7 | [Words/RelatedWords](RelatedWords.lean) → [GlobalComparison/RepeatedPencils](../Lift/GlobalComparison/RepeatedPencils.lean) |
 | Cone | 3 | [Words/LatticeMeans](LatticeMeans.lean) → [Cone/SubquotientBound](../Cone/SubquotientBound.lean) |
 | LongSheaves | 2 | [Words/Sites](Sites.lean) → [Cone/FrameScalarExtension](../LongSheaves/Cone/FrameScalarExtension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

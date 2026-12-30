@@ -16,17 +16,49 @@ One exit from this directory is [ConjugateDual](ConjugateDual.lean), imported by
 
 [AllWeights/ConjugateDual](ConjugateDual.lean) → [FrobeniusCongruences/InverseCyclotomicCharacter](../FrobeniusCongruences/InverseCyclotomicCharacter.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConjugateDual.lean](ConjugateDual.lean#L196) at line 196
+## Statement of `ex_bd`
 
-~~~lean
-theorem R2_tr (hc : AutomorphicRepresentationsGL.IsCx c) {S : Finset (TameTaylorWilesSystems.Pl L)} (hS : WeightedShifting.OkS l S) {R' : Rep m (Ol l)}
-~~~
+In this directory, [AllWeights.RingComparison](RingComparison.lean#L472) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RingComparison.lean](RingComparison.lean#L955) at line 955
+- $( m \thinspace A \thinspace B^{\prime} : \mathbb{N} )$
 
-~~~lean
-theorem nz_holds : GenericElementStatements.GenericElementNonvanishing₃ := by
-~~~
+The conclusion is
+
+$$
+\forall e \in \mathsf{TwistExponents} \thinspace m \thinspace A \thinspace B^{\prime} , e \le - 2 \cdot ( A : \mathbb{Z} ) \lor 2 \cdot ( ( m : \mathbb{Z} ) + A ) - 2 \le e
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex_bd
+    (m A B' : ℕ) :
+    ∀ e ∈ TwistExponents m A B', e ≤ -2 * (A : ℤ) ∨ 2 * ((m : ℤ) + A) - 2 ≤ e
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PairSeparation"]
+    m1["RingComparison"]
+    m2["ShimuraVariety"]
+    m3["Defs"]
+    m4["LocalConditions"]
+    m5["CentralSphericalOperator"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AllWeights.PairSeparation](PairSeparation.lean) · [AllWeights.RingComparison](RingComparison.lean) · [UnitaryShimura.ShimuraVariety](../../../../Functoriality/SmallRank/Statements/UnitaryShimura/ShimuraVariety.lean) · [DeRhamCohomology.Defs](../../AutomorphicForms/DeRhamCohomology/Defs.lean) · [AllWeights.LocalConditions](LocalConditions.lean) · [TaylorWilesLevel.CentralSphericalOperator](../../AutomorphicForms/TaylorWilesLevel/CentralSphericalOperator.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 4 | [AllWeights/RingComparison](RingComparison.lean) → [TaylorWilesLevel/CentralSphericalOperator](../../AutomorphicForms/TaylorWilesLevel/CentralSphericalOperator.lean) |
 | HeckeAlgebras | 2 | [AllWeights/RingComparison](RingComparison.lean) → [Satake/HeckeEigenvalues](../../HeckeAlgebras/Satake/HeckeEigenvalues.lean) |
 | DegreeShifting | 1 | [AllWeights/RingComparison](RingComparison.lean) → [DegreeShifting/GenericElement](../DegreeShifting/GenericElement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

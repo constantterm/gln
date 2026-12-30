@@ -16,17 +16,47 @@ One exit from this directory is [PolesAndEquations](PolesAndEquations.lean), imp
 
 [ExactSubmodules/PolesAndEquations](PolesAndEquations.lean) → [UniformModulus/ExactEventualTerms](../../UniformModulus/ExactEventualTerms.lean) → … 9 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [PolesAndEquations.lean](PolesAndEquations.lean#L95) at line 95
+## Statement of `part_mem`
 
-~~~lean
-theorem kills {Ω} (fading : Generic.HasNarrowDenominators X a.Θ.z.1 Ω) (large : ∃ δ > (0 : ℝ), δ • Limit.majorant ≤ H.1) (on : Robustness.Link.Wide.OnBase 𝓑 Z) (cZ : Cvx Z.1) {g : Deg H} (dom : Cvx (Z +…
-~~~
+In this directory, [ExactSubmodules.QuotientRows](QuotientRows.lean#L167) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BaseHypotheses.lean](BaseHypotheses.lean#L71) at line 71
+- $( \mathsf{low} \thinspace l )$
 
-~~~lean
-theorem AbsorbsExponent.eventually_isBase : ∀ᶠ H : (convex _).Convex in Fibres.polars C.Top, (∃ δ > (0 : ℝ), δ • majorant ≤ H.1) → ∀ {u} {a : ℝ} {Z : Deg H}, IsSolid C u → 0 < a → tameSize C ≤ a • u →
-~~~
+The conclusion is
+
+$$
+\mathsf{part} \thinspace T \thinspace \mathsf{low} \thinspace l \in [ ( T \thinspace l ) . X , ( T \thinspace l ) . Y ] \land \mathsf{part} \thinspace T \thinspace \mathsf{low} \thinspace l \le ( T \thinspace l ) . Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem part_mem
+    (low l) :
+    part T low l ∈ [(T l).X, (T l).Y] ∧ part T low l ≤ (T l).Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BasePreservesSubmodules"]
+    m1["QuotientRows"]
+    m2["Existence"]
+    m3["RowImages"]
+    m4["ScalarTransport"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[ExactSubmodules.BasePreservesSubmodules](BasePreservesSubmodules.lean) · [ExactSubmodules.QuotientRows](QuotientRows.lean) · [BaseTransport.Existence](../Existence.lean) · [ExactSubmodules.RowImages](RowImages.lean) · [ExactSubmodules.ScalarTransport](ScalarTransport.lean)
 
 ## Files here
 
@@ -78,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | UniformModulus | 4 | [ExactSubmodules/PolesAndEquations](PolesAndEquations.lean) → [UniformModulus/ExactEventualTerms](../../UniformModulus/ExactEventualTerms.lean) |
 | Assembly | 1 | [ExactSubmodules/BaseHypotheses](BaseHypotheses.lean) → [Assembly/BaseInclusion](../../Assembly/BaseInclusion.lean) |
 | Decision | 1 | [ExactSubmodules/Main](Main.lean) → [Decision/TwistedSummands](../../Decision/TwistedSummands.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

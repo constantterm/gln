@@ -16,17 +16,50 @@ One exit from this directory is [Filtration](Filtration.lean), imported by [Numb
 
 [MonicRelation/Filtration](Filtration.lean) → [Elimination/MonicRelation](../MonicRelation.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Filtration.lean](Filtration.lean#L232) at line 232
+## Statement of `exists_mem_fibreFiltration`
 
-~~~lean
-theorem exists_monic_mem_of_fibreFiltration [Fintype φ] (a : φ → ℕ) (s : ℕ)
-~~~
+In this directory, [MonicRelation.Filtration](Filtration.lean#L181) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Normalisation.lean](Normalisation.lean#L59) at line 59
+$$
+( \mathsf{hz} : \exists y , ( C \thinspace \mathsf{Polynomial} . X : \mathsf{MvPolynomial} \thinspace \varphi \thinspace ( \mathsf{Polynomial} \thinspace O ) ) \in \mathbf{N1} \thinspace u \thinspace g \thinspace Z \thinspace y )
+$$
 
-~~~lean
-theorem exists_relationSpace_pow_le [Infinite K] [Fintype φ] (hdep : PolynomialDependent)
-~~~
+- $( r : \mathsf{MvPolynomial} \thinspace \varphi \thinspace ( \mathsf{Polynomial} \thinspace O ) )$
+
+Here $\mathbf{N1}$ denotes `fibreFiltration`.
+
+The conclusion is
+
+$$
+\exists y , r \in \mathbf{N1} \thinspace u \thinspace g \thinspace Z \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_fibreFiltration
+    (hz : ∃ y, (C Polynomial.X : MvPolynomial φ (Polynomial O)) ∈ fibreFiltration u g Z y)
+    (r : MvPolynomial φ (Polynomial O)) :
+    ∃ y, r ∈ fibreFiltration u g Z y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Filtration"]
+    m1["MonicRelation"]
+    m2["Main"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[MonicRelation.Filtration](Filtration.lean) · [Elimination.MonicRelation](../MonicRelation.lean) · [Elimination.Main](../Main.lean)
 
 ## Files here
 
@@ -53,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MonicRelation.lean | 3 | [MonicRelation/Filtration](Filtration.lean) → [Elimination/MonicRelation](../MonicRelation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [Subsystems](Subsystems.lean), imported by [Fibr
 
 [Sheaves/Subsystems](Subsystems.lean) → [MultiplicitySpread/Main](../../../RankTwo/Congruence/FibreToQuadrics/MultiplicitySpread/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Subsystems.lean](Subsystems.lean#L208) at line 208
+## Statement of `nonneg`
 
-~~~lean
-theorem pulled (h : IsPower B j A) (rich : k.Rich) (b : old k B) (l : rk B < 1) (e : 0 < ε) : Pulled k B ((1 - rk A) / (1 - rk B)) ε A := by
-~~~
+In this directory, [Sheaves.Subsystems](Subsystems.lean#L76) gives the following theorem. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L16) at line 16
+The conclusion is
 
-~~~lean
-theorem trace_apply (q : Form V) : trace q = ∑ v, q (axis v) := rfl
-~~~
+$$
+\mathsf{Pulled} \thinspace k \thinspace B \thinspace q \thinspace \varepsilon \thinspace A \to 0 \le q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nonneg :
+    Pulled k B q ε A → 0 ≤ q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Subsystems"]
+    m2["SubfieldConstants"]
+    m3["SiteRelations"]
+    m4["Main"]
+    m5["Irreducible"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Sheaves.Defs](Defs.lean) · [Sheaves.Subsystems](Subsystems.lean) · [RichFields.SubfieldConstants](../../RichFields/SubfieldConstants.lean) · [RichFields.SiteRelations](../../RichFields/SiteRelations.lean) · [MultiplicitySpread.Main](../../../RankTwo/Congruence/FibreToQuadrics/MultiplicitySpread/Main.lean) · [Skew.Irreducible](../../../RankTwo/Points/Skew/Irreducible.lean)
 
 ## Files here
 
@@ -55,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | RankTwo | 7 | [Sheaves/Subsystems](Subsystems.lean) → [MultiplicitySpread/Main](../../../RankTwo/Congruence/FibreToQuadrics/MultiplicitySpread/Main.lean) |
 | SteinbergRankThree | 1 | [Sheaves/Subsystems](Subsystems.lean) → [Relations/KernelApproximation](../../../SteinbergRankThree/Descent/Flat/Jets/Relations/KernelApproximation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

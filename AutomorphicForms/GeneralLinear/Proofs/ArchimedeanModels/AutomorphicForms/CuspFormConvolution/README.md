@@ -16,17 +16,46 @@ One exit from this directory is [CentralActionAtInfinity](CentralActionAtInfinit
 
 [CuspFormConvolution/CentralActionAtInfinity](CentralActionAtInfinity.lean) → [EveryPlace/Assembly](../../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [CentralActionAtInfinity.lean](CentralActionAtInfinity.lean#L6) at line 6
+## Statement of `main`
 
-~~~lean
-theorem main : GeneralLinearForms.AdelicAnalysis.St_cusp → GeneralLinearForms.AdelicAnalysis.St_cmp → GeneralLinearForms.SmoothVectors₃.LevelEigenspaceClosed → GeneralLinearForms.ArchimedeanModels.Least…
-~~~
+In this directory, [CuspFormConvolution.GodementProduct](GodementProduct.lean#L8) gives the following theorem. Section variables and instances remain in scope.
 
-From [CentralCharacter.lean](CentralCharacter.lean#L10) at line 10
+Here $\mathbf{N1}$ denotes `BumpIsDifferentiableKernel`, $\mathbf{N2}$ denotes `GodementBoundForComplexKernels`, $\mathbf{N3}$ denotes `GodementBoundForBumps`.
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → AdelicAnalysis.St_avg → AdelicAnalysis.St_psi → AdelicAnalysis.AllIdeleLogNormProperties → AdelicAnalysis.St_char → AdelicAnalysis.St_cusp …
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \to \mathbf{N2} \to \mathbf{N3}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem main :
+    BumpIsDifferentiableKernel → GodementBoundForComplexKernels → GodementBoundForBumps
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BumpKernels"]
+    m1["GodementProduct"]
+    m2["Assembly"]
+    m3["CompactSupport"]
+    m4["Dihedral"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ArchimedeanModels.BumpKernels](../../../../ArchimedeanModels/BumpKernels.lean) · [CuspFormConvolution.GodementProduct](GodementProduct.lean) · [EveryPlace.Assembly](../../../../EveryPlace/Assembly.lean) · [Kernels.CompactSupport](../../RealGroups/Kernels/CompactSupport.lean) · [EigenvalueQuarter.Dihedral](../../../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean)
 
 ## Files here
 
@@ -67,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryPlace | 7 | [CuspFormConvolution/CentralActionAtInfinity](CentralActionAtInfinity.lean) → [EveryPlace/Assembly](../../../../EveryPlace/Assembly.lean) |
 | LFunctions | 1 | [CuspFormConvolution/InnerProduct](InnerProduct.lean) → [FunctionalEquationKernels/TransferPart02](../../LFunctions/FunctionalEquationKernels/TransferPart02.lean) |
 | RepresentationTheory | 1 | [CuspFormConvolution/InnerProduct](InnerProduct.lean) → [SchurLemma/ConvolutionOrthogonality](../../RepresentationTheory/SchurLemma/ConvolutionOrthogonality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

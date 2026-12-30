@@ -16,17 +16,50 @@ One exit from this directory is [Defs](Defs.lean), imported by [Local/Towers/Uni
 
 [Marks/Defs](Defs.lean) → [Towers/Unitary](../../Local/Towers/Unitary.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L126) at line 126
+## Statement of `relVal_le_of_dist_le`
 
-~~~lean
-theorem IsExactCover.isCover {𝓠} (h : V.IsExactCover G 𝓠) : V.IsCover G 𝓠 :=
-~~~
+In this directory, [Marks.MarksNearFrobenius](MarksNearFrobenius.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MarksNearFrobenius.lean](MarksNearFrobenius.lean#L141) at line 141
+- $\lbrace S \thinspace T : G . \mathsf{Sub} \rbrace$
 
-~~~lean
-theorem congruent_of_modSame [F.NeBot] (continuous : UniformEquicontinuous fun u x => y x u)
-~~~
+- $( h : \mathsf{dist} \thinspace S \thinspace T \le \varepsilon )$
+
+The conclusion is
+
+$$
+\mathsf{relVal} \thinspace S \thinspace T \le \varepsilon \land \mathsf{relVal} \thinspace T \thinspace S \le \varepsilon
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem relVal_le_of_dist_le
+    {S T : G.Sub}
+    (h : dist S T ≤ ε) :
+    relVal S T ≤ ε ∧ relVal T S ≤ ε
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrobeniusFilter"]
+    m1["MarksNearFrobenius"]
+    m2["RationalIntegral"]
+    m3["NegligibleChanges"]
+    m4["Marks"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Marks.FrobeniusFilter](FrobeniusFilter.lean) · [Marks.MarksNearFrobenius](MarksNearFrobenius.lean) · [Marks.RationalIntegral](RationalIntegral.lean) · [Marks.NegligibleChanges](NegligibleChanges.lean) · [JointGroup.Marks](../JointGroup/Marks.lean)
 
 ## Files here
 
@@ -65,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Separation | 3 | [Marks/Defs](Defs.lean) → [Separation/Main](../Separation/Main.lean) |
 | Branches | 2 | [Marks/Defs](Defs.lean) → [Branches/Main](../Branches/Main.lean) |
 | Character | 2 | [Marks/Defs](Defs.lean) → [Cover/MatrixGroup](../../Character/Cover/MatrixGroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

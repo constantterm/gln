@@ -16,17 +16,45 @@ One exit from this directory is [Local](Local.lean), imported by [Family/Haar/Iw
 
 [Iwasawa/Local](Local.lean) → [Haar/Iwasawa](../Iwasawa.lean) → … 9 modules … → [Results/Main](../../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../../Results/All.lean)
 
-From [Local.lean](Local.lean#L177) at line 177
+## Statement of `toCorner_mem_atPlaces`
 
-~~~lean
-theorem unimodular_local : Unimodular (real k n ∩ atPlaces n {v | under v = p} : Set (G k n)) := by
-~~~
+In this directory, [Iwasawa.Local](Local.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Global.lean](Global.lean#L138) at line 138
+- $( g : G \thinspace k \thinspace n )$
 
-~~~lean
-theorem isCoordinates_univ {s : Divisor k →* (Adele k)ˣ} (fst : ∀ d, (s d).1.1 = 1) (bij : Bijective fun d => ideleOrd (s d)) :
-~~~
+The conclusion is
+
+$$
+\mathsf{toCorner} \thinspace g \in \mathsf{atPlaces} \thinspace ( n + 1 ) \thinspace T \leftrightarrow g \in \mathsf{atPlaces} \thinspace n \thinspace T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem toCorner_mem_atPlaces
+    (g : G k n) :
+    toCorner g ∈ atPlaces (n + 1) T ↔ g ∈ atPlaces n T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Global"]
+    m1["Local"]
+    m2["Iwasawa"]
+    m3["BlockIwasawa"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Iwasawa.Global](Global.lean) · [Iwasawa.Local](Local.lean) · [Haar.Iwasawa](../Iwasawa.lean) · [Haar.BlockIwasawa](../BlockIwasawa.lean)
 
 ## Files here
 
@@ -58,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Iwasawa.lean | 1 | [Iwasawa/Local](Local.lean) → [Haar/Iwasawa](../Iwasawa.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

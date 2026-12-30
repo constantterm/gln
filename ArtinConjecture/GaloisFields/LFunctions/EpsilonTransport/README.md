@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [EpsilonTransport/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `mG_apply_symm_apply`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.EpsilonContinuityPieces.epsilon_transport_conjugatePlace_holds : ArtinGalois.AutomorphicHeckeAnalysis.EpsilonContinuityPieces.EpsilonFactorConjugateTransport…
-~~~
+In this directory, [EpsilonTransport.GeneralLinearMaps](GeneralLinearMaps.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TransportUniqueness.lean](TransportUniqueness.lean#L5) at line 5
+- $( g : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace B )$
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.EpsilonParameterInputs.transport_unique_up_to_iso_holds : ArtinGalois.AutomorphicHeckeAnalysis.EpsilonParameterInputs.EpsilonFactorTransportUnique := by
-~~~
+The conclusion is
+
+$$
+\mathsf{mG} \thinspace e \thinspace n \thinspace ( \mathsf{mG} \thinspace e . \mathsf{symm} \thinspace n \thinspace g ) = g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mG_apply_symm_apply
+    (g : GL (Fin n) B) :
+    mG e n (mG e.symm n g) = g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WhittakerModels"]
+    m1["GeneralLinearMaps"]
+    m2["ContinuityPieces"]
+    m3["Measures"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ConjugateTransport.WhittakerModels](../../PadicGroups/ConjugateTransport/WhittakerModels.lean) · [EpsilonTransport.GeneralLinearMaps](GeneralLinearMaps.lean) · [EpsilonFactors.ContinuityPieces](../../Statements/EpsilonFactors/ContinuityPieces.lean) · [EpsilonTransport.Measures](Measures.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 2 | [EpsilonTransport/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [SmoothCochains](SmoothCochains.lean), imported 
 
 [Tower/SmoothCochains](SmoothCochains.lean) → [ConditionAtP/LocalCharacters](../ConditionAtP/LocalCharacters.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SmoothCochains.lean](SmoothCochains.lean#L90) at line 90
+## Statement of `exists_level`
 
-~~~lean
-theorem LocCond.exists_finite [IsTopologicalGroup G] {X : Type} [MulAction G X] {𝒟 : X → Subgroup G}
-~~~
+In this directory, [Tower.AnticyclotomicLayers](AnticyclotomicLayers.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AnticyclotomicLayers.lean](AnticyclotomicLayers.lean#L174) at line 174
+- $( h : ( \mathsf{Place} . \mathsf{char} \thinspace^{\prime \prime} \thinspace S ) . \mathsf{Finite} )$
 
-~~~lean
-theorem exists_absorb_abelian (hZ : IsPrimeSet D.Kc Z) {L : D.Layer} (hL : L.Abelian) :
-~~~
+The conclusion is
+
+$$
+\exists T , \mathsf{IsLevel} \thinspace \top \thinspace T \land S \subseteq T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_level
+    (h : (Place.char '' S).Finite) :
+    ∃ T, IsLevel ⊤ T ∧ S ⊆ T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["AnticyclotomicLayers"]
+    m2["AuxiliaryPrimes"]
+    m3["BasicData"]
+    m4["BaseLayers"]
+    m5["LocalInvariants"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Tower.Defs](Defs.lean) · [Tower.AnticyclotomicLayers](AnticyclotomicLayers.lean) · [SelmerGroups.AuxiliaryPrimes](../../SelmerGroups/AuxiliaryPrimes.lean) · [FittingIdeals.BasicData](../BasicData.lean) · [Tower.BaseLayers](BaseLayers.lean) · [Tower.LocalInvariants](LocalInvariants.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Inflation | 1 | [Tower/Defs](Defs.lean) → [Inflation/CocycleRelation](../Inflation/CocycleRelation.lean) |
 | Tower.lean | 1 | [Tower/CohomologyClasses](CohomologyClasses.lean) → [FittingIdeals/Tower](../Tower.lean) |
 | TwistPolynomials | 1 | [Tower/AnticyclotomicLayers](AnticyclotomicLayers.lean) → [AbelianLayers/AuxiliaryCharacter](../../TwistPolynomials/CanonicalMatrices/AbelianLayers/AuxiliaryCharacter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

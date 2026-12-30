@@ -16,11 +16,48 @@ One exit from this directory is [PeriodicDivisibility](PeriodicDivisibility.lean
 
 [FiniteDifferences/PeriodicDivisibility](PeriodicDivisibility.lean) → [ComponentDecomposition/ExponentialSumProjectorModule](../PadicPeriodAnalysis/ComponentDecomposition/ExponentialSumProjectorModule.lean) → … 11 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [PeriodicDivisibility.lean](PeriodicDivisibility.lean#L15) at line 15
+## Statement of `classProjectorBoundModule_thm`
 
-~~~lean
-theorem key_pow_div_dvd_fwdDiff_iterate_of_periodic {R : Type*} [CommRing R] (p : R) (q : ℕ) (hq : 0 < q)
-~~~
+In a related module on the import path, [ComponentDecomposition.ExponentialSumProjectorModule](../PadicPeriodAnalysis/ComponentDecomposition/ExponentialSumProjectorModule.lean#L269) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `classProjectorBoundModule`.
+
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem classProjectorBoundModule_thm :
+    classProjectorBoundModule
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PeriodicDivisibility"]
+    m1["ExponentialSum<br/>ProjectorModule"]
+    m2["AlgebraLatticeStatements"]
+    m3["ExponentialSumProjector"]
+    m4["MahlerCoefficients"]
+    m5["GaussNormSupremum"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m5 --> m1
+```
+
+[FiniteDifferences.PeriodicDivisibility](PeriodicDivisibility.lean) · [ComponentDecomposition.ExponentialSumProjectorModule](../PadicPeriodAnalysis/ComponentDecomposition/ExponentialSumProjectorModule.lean) · [AbsoluteGrothendieckConjecture.AlgebraLatticeStatements](../AlgebraLatticeStatements.lean) · [ComponentDecomposition.ExponentialSumProjector](../PadicPeriodAnalysis/ComponentDecomposition/ExponentialSumProjector.lean) · [ComponentDecomposition.MahlerCoefficients](../PadicPeriodAnalysis/ComponentDecomposition/MahlerCoefficients.lean) · [ComponentDecomposition.GaussNormSupremum](../PadicPeriodAnalysis/ComponentDecomposition/GaussNormSupremum.lean)
 
 ## Files here
 
@@ -45,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PadicPeriodAnalysis | 3 | [FiniteDifferences/PeriodicDivisibility](PeriodicDivisibility.lean) → [ComponentDecomposition/ExponentialSumProjectorModule](../PadicPeriodAnalysis/ComponentDecomposition/ExponentialSumProjectorModule.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

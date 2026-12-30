@@ -16,17 +16,46 @@ One exit from this directory is [CoefficientRingFinite](CoefficientRingFinite.le
 
 [HidaSlices/CoefficientRingFinite](CoefficientRingFinite.lean) → [AutomorphicFamilies/TowerOfLevels](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/TowerOfLevels.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CoefficientRingFinite.lean](CoefficientRingFinite.lean#L8) at line 8
+## Statement of `exists_open`
 
-~~~lean
-def CoefficientExtensionFiniteSpan : Prop := ∀ (B : ArtinGalois.Fam.Base) (c c' : ArtinGalois.Fam.Coef B), c.Ep ≤ c'.Ep → ∃ s : Finset ℂ_[B.p],
-~~~
+In a related module on the import path, [BaseFamily.FiniteOrderNorms](../../Families/BaseFamily/FiniteOrderNorms.lean#L76) gives the following theorem. Section variables and instances remain in scope.
 
-From [BaseChangeFamilies.lean](BaseChangeFamilies.lean#L25) at line 25
+The conclusion is
 
-~~~lean
-structure PolarisedSliceFamilyTower (Bz : ArtinSoluble.Z.Base J.p) (Sl : Slice a b) where
-~~~
+$$
+\exists U : \mathsf{OpenSubgroup} \thinspace G , \forall g \in U , f \thinspace ( \mathsf{of} \thinspace A \thinspace g ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_open :
+    ∃ U : OpenSubgroup G, ∀ g ∈ U, f (of A g) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BaseChangeFamilies"]
+    m1["FiniteOrderNorms"]
+    m2["SliceTheoremFamilies"]
+    m3["IntermediateStatements"]
+    m4["SliceTheorem"]
+    m5["CharactersToralPlaces"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[HidaSlices.BaseChangeFamilies](BaseChangeFamilies.lean) · [BaseFamily.FiniteOrderNorms](../../Families/BaseFamily/FiniteOrderNorms.lean) · [HidaSlices.SliceTheoremFamilies](SliceTheoremFamilies.lean) · [Statements.IntermediateStatements](../../Families/Statements/IntermediateStatements.lean) · [HidaSlices.SliceTheorem](SliceTheorem.lean) · [HidaSlices.CharactersToralPlaces](CharactersToralPlaces.lean)
 
 ## Files here
 
@@ -92,5 +121,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 5 | [HidaSlices/ApproximantHypotheses](ApproximantHypotheses.lean) → [CyclicBaseChange/BaseChangeForm](../../AutomorphicForms/CyclicBaseChange/BaseChangeForm.lean) |
 | FieldTheory | 2 | [HidaSlices/BaseChangeFamilies](BaseChangeFamilies.lean) → [LimitFields/ConstantSequence](../../FieldTheory/LimitFields/ConstantSequence.lean) |
 | LFunctions | 2 | [HidaSlices/BaseChangeFamilies](BaseChangeFamilies.lean) → [EulerPolynomials/SatakeParameters](../../LFunctions/EulerPolynomials/SatakeParameters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

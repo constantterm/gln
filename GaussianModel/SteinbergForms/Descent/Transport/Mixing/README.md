@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Descent/Transpor
 
 [Mixing/Main](Main.lean) → [Transport/LegTransport](../LegTransport.lean) → … 17 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L115) at line 115
+## Statement of `excess_relImage₂`
 
-~~~lean
-theorem mixing (cS : S.Countable) (d : Disjoint P S) : Nonempty (Mixing 𝓔.const e (𝓔.old B) S P) := by
-~~~
+In this directory, [Mixing.FrameValues](FrameValues.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrameValues.lean](FrameValues.lean#L60) at line 60
+- $( x : \mathsf{Op} \thinspace L )$
 
-~~~lean
-theorem shared_stage {b N : α → L.Sub Unit} {T : ℕ → L.Sub Unit} {q} (s : Finset α) (cZ : Z.Countable) (cP : P.Countable) (sub : S ⊆ Z) (d : Disjoint P Z)
-~~~
+- $( X \thinspace Y : L . \mathsf{Sub} \thinspace \mathsf{Unit} )$
+
+The conclusion is
+
+$$
+\mathsf{exc} \thinspace ( x . \mathsf{graph} . \mathsf{relImage} \thinspace X ) \thinspace Y = \mathsf{exc} \thinspace X \thinspace ( \mathsf{pre} \thinspace x \thinspace Y )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem excess_relImage₂
+    (x : Op L)
+    (X Y : L.Sub Unit) :
+    exc (x.graph.relImage X) Y = exc X (pre x Y)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StagePieces"]
+    m1["FrameValues"]
+    m2["Defs"]
+    m3["Main"]
+    m4["Degeneration"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Mixing.StagePieces](StagePieces.lean) · [Mixing.FrameValues](FrameValues.lean) · [Transport.Defs](../Defs.lean) · [Mixing.Main](Main.lean) · [NarrowComplexes.Degeneration](../NarrowComplexes/Degeneration.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LegTransport.lean | 1 | [Mixing/Main](Main.lean) → [Transport/LegTransport](../LegTransport.lean) |
 | NarrowComplexes | 1 | [Mixing/FrameValues](FrameValues.lean) → [NarrowComplexes/Degeneration](../NarrowComplexes/Degeneration.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

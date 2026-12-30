@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Abelian/Referenc
 
 [SeparatedEigenvalues/Main](Main.lean) → [ReferenceVariety/Main](../Main.lean) → … 4 modules … → [Results/Definitions](../../../../../../Results/Definitions.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L4) at line 4
+## Statement of `isRoot_int`
 
-~~~lean
-theorem ShtukaTheory.Abelian.Reference.Separated.separatedTheorem (ℓ : ℕ) [Fact ℓ.Prime] : SeparatedTheorem ℓ :=
-~~~
+In this directory, [SeparatedEigenvalues.Density](Density.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Density.lean](Density.lean#L135) at line 135
+- $\lbrace P : \mathbb{Z} [ X ] \rbrace$
 
-~~~lean
-theorem of_satoTate (T : Weights.Statement.SatoTateTheorem ℓ) : SeparatedTheorem ℓ := by
-~~~
+- $\lbrace z : \mathbb{C} \rbrace$
+
+The conclusion is
+
+$$
+( P . \mathsf{map} \thinspace ( \mathsf{Int} . \mathsf{castRingHom} \thinspace \mathbb{C} ) ) . \mathsf{IsRoot} \thinspace z \leftrightarrow \mathsf{aeval} \thinspace z \thinspace P = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isRoot_int
+    {P : ℤ[X]}
+    {z : ℂ} :
+    (P.map (Int.castRingHom ℂ)).IsRoot z ↔ aeval z P = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NullVanishingLocus"]
+    m1["Density"]
+    m2["NumberField<br/>Representation"]
+    m3["Semisimple"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SeparatedEigenvalues.NullVanishingLocus](NullVanishingLocus.lean) · [SeparatedEigenvalues.Density](Density.lean) · [SeparatedEigenvalues.NumberFieldRepresentation](NumberFieldRepresentation.lean) · [SeparatedEigenvalues.Semisimple](Semisimple.lean) · [SeparatedEigenvalues.Main](Main.lean)
 
 ## Files here
 
@@ -60,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [SeparatedEigenvalues/Main](Main.lean) → [ReferenceVariety/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

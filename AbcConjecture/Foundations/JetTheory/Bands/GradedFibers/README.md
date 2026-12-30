@@ -16,17 +16,47 @@ One exit from this directory is [CommonCut](CommonCut.lean), imported by [JetThe
 
 [GradedFibers/CommonCut](CommonCut.lean) → [Bands/FiberComparisons](../FiberComparisons.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CommonCut.lean](CommonCut.lean#L127) at line 127
+## Statement of `exists_three`
 
-~~~lean
-theorem eventually_le {E : ℝ → ℝ} (hE : Continuous E) (h0 : E 0 = 0) {ε : ℝ} (hε : 0 < ε) :
-~~~
+In this directory, [GradedFibers.Frame](Frame.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Curve.lean](Curve.lean#L149) at line 149
+- $( s : \mathsf{OnePoint} \thinspace ( \mathsf{ZMod} \thinspace p ) )$
 
-~~~lean
-theorem gradedFiber_rationalCurve_box_level (hn : Fil.Opp n n') (hk : ∀ s, Fil.Keeps n n' (z s)) (h₁ : Fil.Keeps c.z c.z' n)
-~~~
+The conclusion is
+
+$$
+\exists t \thinspace u , s \ne t \land s \ne u \land t \ne u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_three
+    (s : OnePoint (ZMod p)) :
+    ∃ t u, s ≠ t ∧ s ≠ u ∧ t ≠ u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Frame"]
+    m2["CommonCut"]
+    m3["StarFibers"]
+    m4["PreservingGradings"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[FiniteLevelFibers.Defs](../FiniteLevelFibers/Defs.lean) · [GradedFibers.Frame](Frame.lean) · [GradedFibers.CommonCut](CommonCut.lean) · [GradedFibers.StarFibers](StarFibers.lean) · [FiberCuts.PreservingGradings](../FiberCuts/PreservingGradings.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FiberCuts | 4 | [GradedFibers/CommonCut](CommonCut.lean) → [FiberCuts/Cuts](../FiberCuts/Cuts.lean) |
 | FiniteLevelFibers.lean | 2 | [GradedFibers/CommonCut](CommonCut.lean) → [Bands/FiniteLevelFibers](../FiniteLevelFibers.lean) |
 | FiberComparisons.lean | 1 | [GradedFibers/CommonCut](CommonCut.lean) → [Bands/FiberComparisons](../FiberComparisons.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

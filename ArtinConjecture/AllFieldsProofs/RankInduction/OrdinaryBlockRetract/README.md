@@ -16,11 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [EveryField/RankI
 
 [OrdinaryBlockRetract/Main](Main.lean) → [RankInduction/BlockSpace](../../../AllFields/EveryField/RankInduction/BlockSpace.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L283) at line 283
+## Statement of `toBlock_toLocal`
 
-~~~lean
-theorem uniserial : Uniserial (ordinaryBlockComponent O D) := by
-~~~
+In this directory, [OrdinaryBlockRetract.Main](Main.lean#L64) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( r )$
+
+The conclusion is
+
+$$
+\mathsf{toB} \thinspace O \thinspace D \thinspace ( \mathsf{toL} \thinspace O \thinspace D \thinspace r ) = r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem toBlock_toLocal
+    (r) :
+    toB O D (toL O D r) = r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Loci"]
+    m1["Main"]
+    m2["TangentVectors"]
+    m3["BlockSpace"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RankInduction.Loci](../../../AllFields/EveryField/RankInduction/Loci.lean) · [OrdinaryBlockRetract.Main](Main.lean) · [RankInduction.TangentVectors](../../../AllFields/EveryField/RankInduction/TangentVectors.lean) · [RankInduction.BlockSpace](../../../AllFields/EveryField/RankInduction/BlockSpace.lean)
 
 ## Files here
 
@@ -45,5 +79,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [OrdinaryBlockRetract/Main](Main.lean) → [RankInduction/BlockSpace](../../../AllFields/EveryField/RankInduction/BlockSpace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

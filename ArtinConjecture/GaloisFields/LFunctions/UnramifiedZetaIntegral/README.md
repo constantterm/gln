@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/ZetaCoc
 
 [UnramifiedZetaIntegral/Main](Main.lean) → [ZetaCocycle/Conclusion](../../Assembly/ZetaCocycle/Conclusion.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `mem_maximalCompact_iff₆`
 
-~~~lean
-theorem ArtinGalois.HeckeEigenStandardLevel.locUnr_holds : ArtinGalois.HeckeEigenStandardLevel.LocUnr := ArtinGaloisProofs.z6sph.locUnr_aux
-~~~
+In this directory, [UnramifiedZetaIntegral.SphericalIntegralSeries](SphericalIntegralSeries.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalLFactor.lean](LocalLFactor.lean#L9) at line 9
+- $\lbrace k : x . G \thinspace n \rbrace$
 
-~~~lean
-theorem locUnr_aux : ArtinGalois.HeckeEigenStandardLevel.LocUnr := by
-~~~
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`, $\mathbf{N2}$ denotes `IntegralGLSubgroup`.
+
+The conclusion is
+
+$$
+k \in \mathbf{N1} . \mathsf{KO} \thinspace x . v \thinspace n \leftrightarrow k \in \mathbf{N2} \thinspace x . v \thinspace ( \mathsf{Fin} \thinspace n )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_maximalCompact_iff₆
+    {k : x.G n} :
+    k ∈ RamanujanSelberg.KO x.v n ↔ k ∈ IntegralGLSubgroup x.v (Fin n)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SeriesConvergence"]
+    m1["SphericalIntegralSeries"]
+    m2["SphericalCosetSum"]
+    m3["PowerSeries"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[UnramifiedZetaIntegral.SeriesConvergence](SeriesConvergence.lean) · [UnramifiedZetaIntegral.SphericalIntegralSeries](SphericalIntegralSeries.lean) · [GodementJacquet.SphericalCosetSum](../GodementJacquet/SphericalCosetSum.lean) · [UnramifiedZetaIntegral.PowerSeries](PowerSeries.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [UnramifiedZetaIntegral/Main](Main.lean) → [ZetaCocycle/Conclusion](../../Assembly/ZetaCocycle/Conclusion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

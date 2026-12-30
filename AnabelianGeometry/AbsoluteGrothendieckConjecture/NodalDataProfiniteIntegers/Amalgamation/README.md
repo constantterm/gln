@@ -16,17 +16,48 @@ One exit from this directory is [FundamentalGroupExistence](FundamentalGroupExis
 
 [Amalgamation/FundamentalGroupExistence](FundamentalGroupExistence.lean) → [NodalDataProfiniteIntegers/Main](../Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FundamentalGroupExistence.lean](FundamentalGroupExistence.lean#L29) at line 29
+## Statement of `am_onto`
 
-~~~lean
-theorem profiniteFundamentalGroupExists_holds : ProfiniteFundamentalGroupExists := by
-~~~
+In this directory, [Amalgamation.Stabilisers](Stabilisers.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GraphFixed.lean](GraphFixed.lean#L15) at line 15
+- $\lbrace e \thinspace a : E \rbrace$
 
-~~~lean
-theorem am_fix (hCu : Cusp_Cut p) (hCo : Con_Cut) (hCv : Cov_Cut) (hCp : Cpl_Cut p) : Fix_Cut p := by
-~~~
+- $( h : \pi \thinspace a = \pi \thinspace e )$
+
+The conclusion is
+
+$$
+\exists f : \pi . \mathsf{ker} , ( f : E ) \cdot a = e \land \forall d : \pi . \mathsf{ker} , f^{-1} \cdot \mathsf{MulAut} . \mathsf{conjNormal} \thinspace e \thinspace d \cdot f = \mathsf{MulAut} . \mathsf{conjNormal} \thinspace a \thinspace d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem am_onto
+    {e a : E}
+    (h : π a = π e) :
+    ∃ f : π.ker, (f : E) * a = e ∧ ∀ d : π.ker, f⁻¹ * MulAut.conjNormal e d * f = MulAut.conjNormal a d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MarkingsAsPowers"]
+    m1["Stabilisers"]
+    m2["ExtensionTransport"]
+    m3["GraphFixed"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Amalgamation.MarkingsAsPowers](MarkingsAsPowers.lean) · [Amalgamation.Stabilisers](Stabilisers.lean) · [EdgelessCase.ExtensionTransport](../../NodalTheorem/EdgelessCase/ExtensionTransport.lean) · [Amalgamation.GraphFixed](GraphFixed.lean)
 
 ## Files here
 
@@ -64,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 4 | [Amalgamation/AmalgamatedExtension](AmalgamatedExtension.lean) → [NodalDataProfiniteIntegers/Main](../Main.lean) |
 | ClosedProfiniteNodal | 3 | [Amalgamation/GraphFixed](GraphFixed.lean) → [Existence/FixedGraph](../../ClosedProfiniteNodal/Existence/FixedGraph.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

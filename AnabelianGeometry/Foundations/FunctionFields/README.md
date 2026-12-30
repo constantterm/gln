@@ -16,17 +16,47 @@ One exit from this directory is [DivisorNorm/Restriction](DivisorNorm/Restrictio
 
 [DivisorNorm/Restriction](DivisorNorm/Restriction.lean) → [CoversOfLine/ResidueOrders](../../ReciprocityLaw/Degeneration/CoversOfLine/ResidueOrders.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [DivisorNorm/Restriction.lean](DivisorNorm/Restriction.lean#L79) at line 79
+## Statement of `exists_ne_zero_valuation_lt_one`
 
-~~~lean
-theorem LNormA_exists_above (P : HPlace K F') : ∃ Q : HPlace K F, LNormA_res Q = P := by
-~~~
+In this subtree, [ZeroBound.Incomparable](ZeroBound/Incomparable.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KummerCover/HurwitzGenus.lean](KummerCover/HurwitzGenus.lean#L27) at line 27
+- $( V : \mathsf{HPlace} \thinspace K \thinspace F )$
 
-~~~lean
-theorem hurwitzUnramifiedKummerAlgClosed_of (hurwitzStatement : PadicSections.V.HurwitzUnramified.{0}) (hB : PadicSections.V.CurveBasicProperties.{0})
-~~~
+The conclusion is
+
+$$
+\exists b : F , b \ne 0 \land V . 1 . \mathsf{valuation} \thinspace b \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ne_zero_valuation_lt_one
+    (V : HPlace K F) :
+    ∃ b : F, b ≠ 0 ∧ V.1.valuation b < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DegreeZeroClasses"]
+    m1["Incomparable"]
+    m2["Separation"]
+    m3["DivisorOfProduct"]
+    m4["WeakApproximation"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[DivisorClasses.DegreeZeroClasses](../FinitenessOfRationalPoints/DivisorClasses/DegreeZeroClasses.lean) · [ZeroBound.Incomparable](ZeroBound/Incomparable.lean) · [ZeroBound.Separation](ZeroBound/Separation.lean) · [DivisorClasses.DivisorOfProduct](../FinitenessOfRationalPoints/DivisorClasses/DivisorOfProduct.lean) · [FunctionFieldPlaces.WeakApproximation](../Curves/FunctionFieldPlaces/WeakApproximation.lean)
 
 ## Subdirectories
 
@@ -65,5 +95,3 @@ theorem hurwitzUnramifiedKummerAlgClosed_of (hurwitzStatement : PadicSections.V.
 | FundamentalGroups | 5 | [DivisorNorm/DiscreteValuationRing](DivisorNorm/DiscreteValuationRing.lean) → [InertiaGenerator/Uniformizer](../FundamentalGroups/InertiaGenerator/Uniformizer.lean) |
 | Valuations | 5 | [DivisorNorm/Restriction](DivisorNorm/Restriction.lean) → [FunctionFieldPlaces/ComapNeTop](../Valuations/FunctionFieldPlaces/ComapNeTop.lean) |
 | HyperellipticJacobian | 2 | [LocalDisc/BasePointExistence](LocalDisc/BasePointExistence.lean) → [KernelPoints/Existence](../HyperellipticJacobian/KernelPoints/Existence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

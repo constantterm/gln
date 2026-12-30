@@ -16,17 +16,40 @@ One exit from this directory is [RegularFunctions](RegularFunctions.lean), impor
 
 [BorelWeil/RegularFunctions](RegularFunctions.lean) → [Control/BorelWeil](../BorelWeil.lean) → … 13 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [RegularFunctions.lean](RegularFunctions.lean#L125) at line 125
+## Statement of `IsCoef.herm`
 
-~~~lean
-theorem mem_translateSpan_of_borel_equivariant (h : f ∈ reg N m) (k : w ∈ reg N m) (ne : w ≠ 0) {χ : ComplexGLProduct₃ N m → ℂ}
-~~~
+In this directory, [BorelWeil.HermitianFunctions](HermitianFunctions.lean#L56) gives the following theorem. Section variables and instances remain in scope.
 
-From [HermitianFunctions.lean](HermitianFunctions.lean#L61) at line 61
+The conclusion is
 
-~~~lean
-theorem eq_zero_of_emb {K k T σ : Type} [Field K] [Field k] [CharZero k] [Fintype T] [Fintype σ] {τ : T → K →+* k} (inj : Function.Injective τ)
-~~~
+$$
+\mathsf{IsCoef} \thinspace f \to \exists h \in \mathsf{sp} \thinspace f , f \in \mathsf{sp} \thinspace h \land \forall x , h \thinspace ( \mathsf{star} \thinspace x ) = \mathsf{conj} \thinspace ( h \thinspace x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsCoef.herm :
+    IsCoef f → ∃ h ∈ sp f, f ∈ sp h ∧ ∀ x, h (star x) = conj (h x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HermitianFunctions"]
+    m1["RegularFunctions"]
+    m2["BorelWeil"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[BorelWeil.HermitianFunctions](HermitianFunctions.lean) · [BorelWeil.RegularFunctions](RegularFunctions.lean) · [Control.BorelWeil](../BorelWeil.lean)
 
 ## Files here
 
@@ -52,5 +75,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | BorelWeil.lean | 1 | [BorelWeil/RegularFunctions](RegularFunctions.lean) → [Control/BorelWeil](../BorelWeil.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

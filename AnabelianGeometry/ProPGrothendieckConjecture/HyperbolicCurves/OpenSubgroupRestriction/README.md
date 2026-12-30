@@ -16,11 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [HyperbolicCurves
 
 [OpenSubgroupRestriction/Main](Main.lean) → [HomTheorem/Statement](../HomTheorem/Statement.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L66) at line 66
+## Statement of `co_one`
 
-~~~lean
-theorem co_holds : RestrictionCompositionFormRules := by
-~~~
+In this directory, [OpenSubgroupRestriction.Main](Main.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( h : \mathbf{N1} \thinspace X \thinspace t \thinspace B \thinspace J \thinspace \pi )$
+
+Here $\mathbf{N1}$ denotes `IsUnramifiedContinuousMap`.
+
+The conclusion is
+
+$$
+\pi \thinspace 1 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem co_one
+    (h : IsUnramifiedContinuousMap X t B J π) :
+    π 1 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Assembly.Main"]
+    m1["OpenSubgroup<br/>Restriction.Main"]
+    m2["UnramifiedMap"]
+    m3["GermFilter"]
+    m4["Statement"]
+    m5["GenericForm"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Assembly.Main](../../SurfaceGroupActions/PadicSimpson/Assembly/Main.lean) · [OpenSubgroupRestriction.Main](Main.lean) · [Reductions.UnramifiedMap](../Reductions/UnramifiedMap.lean) · [CocycleTraces.GermFilter](../../SurfaceGroupActions/PadicSimpson/CocycleTraces/GermFilter.lean) · [HomTheorem.Statement](../HomTheorem/Statement.lean) · [DoubleZero.GenericForm](../MetabelianUnipotent/DoubleZero/GenericForm.lean)
 
 ## Files here
 
@@ -50,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DiscBounds | 5 | [OpenSubgroupRestriction/Main](Main.lean) → [DiscBounds/Continuity](../DiscBounds/Continuity.lean) |
 | MetabelianUnipotent | 3 | [OpenSubgroupRestriction/Main](Main.lean) → [DoubleZero/GenericForm](../MetabelianUnipotent/DoubleZero/GenericForm.lean) |
 | HomTheorem | 1 | [OpenSubgroupRestriction/Main](Main.lean) → [HomTheorem/Statement](../HomTheorem/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

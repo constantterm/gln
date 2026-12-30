@@ -16,17 +16,44 @@ One exit from this directory is [RadialClass](RadialClass.lean), imported by [Li
 
 [Sheets/RadialClass](RadialClass.lean) → [PerfectoidPolydiscs/Pushforward](../Pushforward.lean) → … 23 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [RadialClass.lean](RadialClass.lean#L151) at line 151
+## Statement of `openIn_le`
 
-~~~lean
-theorem isLegSheet : ∀ᶠ t in 𝓝[>] (0 : ℝ), IsEigenclassSheet (box Λ σ u fun j => .Ioo (t ^ (o j + 1) / 2) (2 * t ^ (o j + 1)))
-~~~
+In this directory, [Sheets.SheetCover](SheetCover.lean#L11) gives the following theorem. Section variables and instances remain in scope.
 
-From [Descent.lean](Descent.lean#L153) at line 153
+The conclusion is
 
-~~~lean
-theorem exists_one (H : 𝔅.IsPush U .univ ϑ β e h) (unit : deRhamComplex.Exact (𝔅.X {ν | ‖(ν : K)‖ ≠ 1} V) (dimSubLegCount F N) e) :
-~~~
+$$
+\mathsf{OpenIn} \thinspace U \thinspace Z \to U \subseteq Z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem openIn_le :
+    OpenIn U Z → U ⊆ Z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BerkovichPoints"]
+    m1["SheetCover"]
+    m2["DeRhamCohomology"]
+    m3["Sheets"]
+    m4["Descent"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PerfectoidPolydiscs.BerkovichPoints](../BerkovichPoints.lean) · [Sheets.SheetCover](SheetCover.lean) · [PerfectoidPolydiscs.DeRhamCohomology](../DeRhamCohomology.lean) · [PerfectoidPolydiscs.Sheets](../Sheets.lean) · [Sheets.Descent](Descent.lean)
 
 ## Files here
 
@@ -61,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Pushforward.lean | 2 | [Sheets/Descent](Descent.lean) → [PerfectoidPolydiscs/Pushforward](../Pushforward.lean) |
 | TraceEstimate | 2 | [Sheets/Descent](Descent.lean) → [TraceEstimate/Main](../TraceEstimate/Main.lean) |
 | ContourIntegrals | 1 | [Sheets/ThinTubes](ThinTubes.lean) → [ContourIntegrals/Ends](../ContourIntegrals/Ends.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

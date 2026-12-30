@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [MainTheorem/Main
 
 [Factors/Main](Main.lean) → [MainTheorem/TorsionBound](../../MainTheorem/TorsionBound.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `dominated`
 
-~~~lean
-theorem isDeep {G : Main.Given} (far : EventuallyOnAllWings G fun _ _ _ _ _ _ w => HasFarBound w) (torsion : EventuallyOnAllWings G fun _ _ _ _ _ _ w => HasTorsionBound w) :
-~~~
+In this directory, [Factors.DivisorScales](DivisorScales.lean#L48) gives the following theorem. Section variables and instances remain in scope.
 
-From [Boundary.lean](Boundary.lean#L242) at line 242
+The conclusion is
 
-~~~lean
-theorem eventuallyOnAllWings_hasBoundary : EventuallyOnAllWings G fun _ _ _ _ _ _ w => HasTorsionBound w → HasBoundary w := by
-~~~
+$$
+X . \mathsf{IsLow} \thinspace Z \thinspace u \to \exists G \in X . \mathsf{lows} \thinspace Z , ( \mathsf{convex} \thinspace P ) . \mathsf{Dominates} \thinspace G \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dominated :
+    X.IsLow Z u → ∃ G ∈ X.lows Z, (convex P).Dominates G u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Walls.Defs"]
+    m1["DivisorScales"]
+    m2["GenericPencils"]
+    m3["Factors.Defs"]
+    m4["WallBounds"]
+    m5["ProductWithLines"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Walls.Defs](../../Fibres/Walls/Defs.lean) · [Factors.DivisorScales](DivisorScales.lean) · [Boundary.GenericPencils](../GenericPencils.lean) · [Factors.Defs](Defs.lean) · [Factors.WallBounds](WallBounds.lean) · [LongSheaves.ProductWithLines](../../FarBound/LongSheaves/ProductWithLines.lean)
 
 ## Files here
 
@@ -64,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FarBound | 10 | [Factors/Basic](Basic.lean) → [TorsionSheavesShort/Defs](../../FarBound/TorsionSheavesShort/Defs.lean) |
 | MainTheorem | 1 | [Factors/Main](Main.lean) → [MainTheorem/TorsionBound](../../MainTheorem/TorsionBound.lean) |
 | Robustness | 1 | [Factors/Defs](Defs.lean) → [GoodTest/WallDivisor](../../Robustness/GoodTest/WallDivisor.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

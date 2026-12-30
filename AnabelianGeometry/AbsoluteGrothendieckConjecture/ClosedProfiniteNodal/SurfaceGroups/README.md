@@ -16,17 +16,46 @@ One exit from this directory is [ProfiniteMaps](ProfiniteMaps.lean), imported by
 
 [SurfaceGroups/ProfiniteMaps](ProfiniteMaps.lean) → [Layers/DirectProduct](../../../ReciprocityLaw/Layers/DirectProduct.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ProfiniteMaps.lean](ProfiniteMaps.lean#L67) at line 67
+## Statement of `flagGenerators_mrk_holds`
 
-~~~lean
-theorem exists_gens_pwA_conj {α β α' β' : Fin g → F} {x x' : Fin n → F} (h : PreAll α β x) (h' : PreAll α' β' x') {u : ProfiniteInt₂}
-~~~
+In this directory, [SurfaceGroups.FlagGenerators](FlagGenerators.lean#L47) gives the following theorem. Section variables and instances remain in scope.
 
-From [FlagGenerators.lean](FlagGenerators.lean#L47) at line 47
+Here $\mathbf{N1}$ denotes `Mrk_Cut`.
 
-~~~lean
-theorem flagGenerators_mrk_holds : Mrk_Cut p := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem flagGenerators_mrk_holds :
+    Mrk_Cut p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NodalIntermediate<br/>Statements"]
+    m1["FlagGenerators"]
+    m2["ProfinitePowers"]
+    m3["ProcyclicSubgroups"]
+    m4["NodalTheorem"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ClosedProfiniteNodal.NodalIntermediateStatements](../NodalIntermediateStatements.lean) · [SurfaceGroups.FlagGenerators](FlagGenerators.lean) · [NodalDataProfiniteIntegers.ProfinitePowers](../../NodalDataProfiniteIntegers/ProfinitePowers.lean) · [TreeMatching.ProcyclicSubgroups](../../NodalTheorem/TreeMatching/ProcyclicSubgroups.lean) · [ClosedProfiniteNodal.NodalTheorem](../NodalTheorem.lean)
 
 ## Files here
 
@@ -59,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ReciprocityLaw | 5 | [SurfaceGroups/ProfiniteMaps](ProfiniteMaps.lean) → [Layers/DirectProduct](../../../ReciprocityLaw/Layers/DirectProduct.lean) |
 | NodalTheorem.lean | 3 | [SurfaceGroups/FlagGenerators](FlagGenerators.lean) → [ClosedProfiniteNodal/NodalTheorem](../NodalTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

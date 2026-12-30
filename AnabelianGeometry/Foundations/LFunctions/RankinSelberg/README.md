@@ -16,17 +16,50 @@ One exit from this directory is [InverseTwist](InverseTwist.lean), imported by [
 
 [RankinSelberg/InverseTwist](InverseTwist.lean) → [TraceUniqueness/Part03](../../GaloisRepresentations/TraceUniqueness/Part03.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InverseTwist.lean](InverseTwist.lean#L52) at line 52
+## Statement of `place_mem_valuationSubring_set_iff_mem`
 
-~~~lean
-theorem map_inv_map_inv_pow_mul (A : Multiset Om) (c : Om) (n : ℕ) : (A.map (·⁻¹)).map (c⁻¹ ^ n * ·) = (A.map (c ^ n * ·)).map (·⁻¹) := by
-~~~
+In this directory, [RankinSelberg.Poles](Poles.lean#L126) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HoweDegreeTwist.lean](HoweDegreeTwist.lean#L30) at line 30
+- $( S : \mathsf{Finset} \thinspace ( P \thinspace \mathsf{ka} \thinspace K ) )$
 
-~~~lean
-theorem howe_vector_unramified_twist {om : (P ka K → K) →ₗ[ka] ka} {ψ : AddChar ka Om} {pi : P ka K → Kˣ} {S : Finset (P ka K)} {m : ℕ}
-~~~
+- $( V : P \thinspace \mathsf{ka} \thinspace K )$
+
+The conclusion is
+
+$$
+V . 1 \in \mathsf{sS} \thinspace S \leftrightarrow V \in S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem place_mem_valuationSubring_set_iff_mem
+    (S : Finset (P ka K))
+    (V : P ka K) :
+    V.1 ∈ sS S ↔ V ∈ S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HoweMean"]
+    m1["Poles"]
+    m2["PlacesOfGivenDegree"]
+    m3["InfinitelyManyPlaces"]
+    m4["Part07"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CuspFormsGLn.HoweMean](../../Statements/CuspFormsGLn/HoweMean.lean) · [RankinSelberg.Poles](Poles.lean) · [DivisorFiniteness.PlacesOfGivenDegree](../../Curves/DivisorFiniteness/PlacesOfGivenDegree.lean) · [FunctionFieldPlaces.InfinitelyManyPlaces](../../Valuations/FunctionFieldPlaces/InfinitelyManyPlaces.lean) · [CuspFormsGLn.Part07](../../Assembly/CuspFormsGLn/Part07.lean)
 
 ## Files here
 
@@ -78,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 3 | [RankinSelberg/HoweDegreeTwist](HoweDegreeTwist.lean) → [Purity/Part08](../../GaloisRepresentations/Purity/Part08.lean) |
 | HeckeAlgebras | 2 | [RankinSelberg/HoweDegreeTwist](HoweDegreeTwist.lean) → [Eigenforms/Conclusion](../../HeckeAlgebras/Eigenforms/Conclusion.lean) |
 | TraceFormula | 1 | [RankinSelberg/Part03](Part03.lean) → [ModuleCounting/ColengthOne](../../TraceFormula/ModuleCounting/ColengthOne.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

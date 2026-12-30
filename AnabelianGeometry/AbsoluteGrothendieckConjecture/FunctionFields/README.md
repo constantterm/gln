@@ -16,17 +16,52 @@ One exit from this directory is [RiemannRoch](RiemannRoch.lean), imported by [Te
 
 [FunctionFields/RiemannRoch](RiemannRoch.lean) → [Rigidity/GenusComparison](../../TeichmullerForms/Rigidity/GenusComparison.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [RiemannRoch.lean](RiemannRoch.lean#L64) at line 64
+## Statement of `exists_ord_eq`
 
-~~~lean
-theorem isRiemannGenus_genus : IsRiemannGenus k F (gen k F) := by
-~~~
+In this directory, [FunctionFields.OrderAtPlace](OrderAtPlace.lean#L187) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConstantFieldExtension.lean](ConstantFieldExtension.lean#L12) at line 12
+- $( V : \mathsf{Place} \thinspace k \thinspace F )$
 
-~~~lean
-theorem ext : ExtensionStatement k F := ex_ext
-~~~
+- $( n : \mathbb{Z} )$
+
+The conclusion is
+
+$$
+\exists f : F , f \ne 0 \land \mathsf{ord} \thinspace V \thinspace f = n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ord_eq
+    (V : Place k F)
+    (n : ℤ) :
+    ∃ f : F, f ≠ 0 ∧ ord V f = n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["OrderAtPlace"]
+    m2["DerivativeIntegrality"]
+    m3["LogarithmicResiduesDlog"]
+    m4["ExpansionAtPlace"]
+    m5["PlaceBelow"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FunctionFields.Statement](Statement.lean) · [FunctionFields.OrderAtPlace](OrderAtPlace.lean) · [Residues.DerivativeIntegrality](../ResiduesAndForms/Foundations/Residues/DerivativeIntegrality.lean) · [Residues.LogarithmicResiduesDlog](../ResiduesAndForms/Foundations/Residues/LogarithmicResiduesDlog.lean) · [PowerSeriesExpansion.ExpansionAtPlace](PowerSeriesExpansion/ExpansionAtPlace.lean) · [FundamentalEquality.PlaceBelow](FundamentalEquality/PlaceBelow.lean)
 
 ## Subdirectories
 
@@ -109,5 +144,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TowersAndLogarithmicForms | 14 | [FunctionFields/PlaceStabilizer](PlaceStabilizer.lean) → [ProjectiveLine/UnramifiedRoots](../TowersAndLogarithmicForms/ProjectiveLine/UnramifiedRoots.lean) |
 | ClassGroupTorsion | 11 | [KummerExtensions/ConjugateValuationRings](KummerExtensions/ConjugateValuationRings.lean) → [UnramifiedProPExtension/ValuationRings](../ClassGroupTorsion/UnramifiedProPExtension/ValuationRings.lean) |
 | Foundations | 9 | [FunctionFields/AdeleDefs](AdeleDefs.lean) → [RiemannRoch/ComparisonOfDefinitions](../../Foundations/Curves/Curves/RiemannRoch/ComparisonOfDefinitions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

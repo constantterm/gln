@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AllDegrees/TwoPa
 
 [SharpBound/Main](Main.lean) → [TwoParameters/Defs](../AllDegrees/TwoParameters/Defs.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L74) at line 74
+## Statement of `radicalAbove_of`
 
-~~~lean
-theorem deficiencyLe_of (rad : ∀ j, 2 ≤ j → RadicalAbove j (heightBound calcBound j)) (tower : TowerBound)
-~~~
+In this directory, [SharpBound.Main](Main.lean#L65) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalizedCalculus.lean](LocalizedCalculus.lean#L178) at line 178
+- $( j : \mathbb{N} )$
 
-~~~lean
-theorem localOf : LocalOf := by
-~~~
+- $( \mathsf{hj} : 2 \le j )$
+
+The conclusion is
+
+$$
+\mathsf{RadicalAbove} \thinspace j \thinspace ( \mathsf{heightBound} \thinspace \mathsf{calcBound} \thinspace j )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem radicalAbove_of
+    (j : ℕ)
+    (hj : 2 ≤ j) :
+    RadicalAbove j (heightBound calcBound j)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AbcInequality"]
+    m1["SharpBound.Main"]
+    m2["TripleExponential.Main"]
+    m3["LocalizedCalculus"]
+    m4["Defs"]
+    m5["Calculus"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[SharpBound.AbcInequality](AbcInequality.lean) · [SharpBound.Main](Main.lean) · [TripleExponential.Main](../TripleExponential/Main.lean) · [SharpBound.LocalizedCalculus](LocalizedCalculus.lean) · [TwoParameters.Defs](../AllDegrees/TwoParameters/Defs.lean) · [OneSidedEstimates.Calculus](../OneSidedEstimates/Calculus.lean)
 
 ## Files here
 
@@ -58,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllDegrees | 2 | [SharpBound/Main](Main.lean) → [TwoParameters/Defs](../AllDegrees/TwoParameters/Defs.lean) |
 | OneSidedEstimates | 1 | [SharpBound/Main](Main.lean) → [OneSidedEstimates/Calculus](../OneSidedEstimates/Calculus.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

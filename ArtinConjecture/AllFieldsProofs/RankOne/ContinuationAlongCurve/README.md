@@ -16,17 +16,48 @@ One exit from this directory is [JetContinuation](JetContinuation.lean), importe
 
 [ContinuationAlongCurve/JetContinuation](JetContinuation.lean) → [Companions/CharacterCase](../../../AllFields/EveryField/Companions/CharacterCase.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [JetContinuation.lean](JetContinuation.lean#L28) at line 28
+## Statement of `mem_cmType_iff`
 
-~~~lean
-theorem _root_.ArtinAllFieldsProofs.RankOneLaplace.cont_jet {χ : F.G →* Rˣ} (h : Good X S (.ofChar χ)) {δ : 𝒯.G →* (𝕆 R)ˣ}
-~~~
+In this directory, [ContinuationAlongCurve.HalvesAtPoint](HalvesAtPoint.lean#L99) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L36) at line 36
+- $\lbrace \sigma : \mathsf{Emb} \thinspace p \thinspace u . K \rbrace$
 
-~~~lean
-theorem card_half_eq [HasQuad u.K] : Fintype.card (Half u) = Fintype.card (cmType u.K t) := by
-~~~
+- $\lbrace b : \mathsf{Bool} \rbrace$
+
+The conclusion is
+
+$$
+\sigma \in \mathsf{cmType} \thinspace u . K \thinspace b \leftrightarrow \mathsf{side} \thinspace \sigma = b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_cmType_iff
+    {σ : Emb p u.K}
+    {b : Bool} :
+    σ ∈ cmType u.K b ↔ side σ = b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HalvesDefs"]
+    m1["HalvesAtPoint"]
+    m2["LocalBases"]
+    m3["HalvesCoordinates"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ContinuationAlongCurve.HalvesDefs](HalvesDefs.lean) · [ContinuationAlongCurve.HalvesAtPoint](HalvesAtPoint.lean) · [Induction.LocalBases](../../../SolubleLayers/LinearMethod/GaloisRepresentations/Induction/LocalBases.lean) · [ContinuationAlongCurve.HalvesCoordinates](HalvesCoordinates.lean)
 
 ## Files here
 
@@ -95,5 +126,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ElementaryDivisors | 2 | [ContinuationAlongCurve/Defs](Defs.lean) → [ElementaryDivisors/JetDecomposition](../ElementaryDivisors/JetDecomposition.lean) |
 | LaplaceSumSmithForm | 2 | [ContinuationAlongCurve/Defs](Defs.lean) → [LaplaceSumSmithForm/XiMultilinear](../LaplaceSumSmithForm/XiMultilinear.lean) |
 | AllFields | 1 | [ContinuationAlongCurve/JetContinuation](JetContinuation.lean) → [Companions/CharacterCase](../../../AllFields/EveryField/Companions/CharacterCase.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

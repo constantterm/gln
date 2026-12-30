@@ -16,17 +16,42 @@ One exit from this directory is [OperatorLimit](OperatorLimit.lean), imported by
 
 [LetterLimits/OperatorLimit](OperatorLimit.lean) → [BlockStep/Letters](../../../AllFields/EveryField/BlockStep/Letters.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OperatorLimit.lean](OperatorLimit.lean#L83) at line 83
+## Statement of `val_zero`
 
-~~~lean
-theorem katz_near [NeZero N] (l : Pat.IsLim StageUltrafilter₃ x) {la la' : ∀ i : StageIndex₂, (Af D.K)ˣ → R i.1}
-~~~
+In this directory, [LetterLimits.MeasureLimit](MeasureLimit.lean#L74) gives the following theorem. Section variables and instances remain in scope.
 
-From [MeasureLimit.lean](MeasureLimit.lean#L119) at line 119
+The conclusion is
 
-~~~lean
-theorem exists_measure : ∃ m : Iwasawa A G, ∀ (R' : ℕ → Type) [∀ j, CommRing (R' j)] [∀ j, Algebra ℤ_[p] (R' j)] [∀ j, IsSt p (R' j)] (A' : Type) [CommRing A'] [ArtinSoluble.CA.IsCNL A']
-~~~
+$$
+\mathsf{val} \thinspace D \thinspace x \thinspace \pi \thinspace \mu \thinspace ( 0 : G \to A ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem val_zero :
+    val D x π μ (0 : G → A) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OperatorLimit"]
+    m1["MeasureLimit"]
+    m2["Letters"]
+    m3["NumberedFrameModel"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[LetterLimits.OperatorLimit](OperatorLimit.lean) · [LetterLimits.MeasureLimit](MeasureLimit.lean) · [BlockStep.Letters](../../../AllFields/EveryField/BlockStep/Letters.lean) · [Constituents.NumberedFrameModel](../../../AllFields/EveryField/BlockStep/Constituents/NumberedFrameModel.lean)
 
 ## Files here
 
@@ -52,5 +77,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 2 | [LetterLimits/MeasureLimit](MeasureLimit.lean) → [BlockStep/Letters](../../../AllFields/EveryField/BlockStep/Letters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Part01](Part01.lean), imported by [GeneralLinea
 
 [Addition/Part01](Part01.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L11) at line 11
+## Statement of `placeUnder_id`
 
-~~~lean
-theorem main : ExactTransfers.IsobaricParameterRules → ExactTransfers.St_hlP → ExactTransfers.InfinitesimalAdditivityDescent := by
-~~~
+In this directory, [Addition.Part02](Part02.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L54) at line 54
+- $( \mathsf{twr} : \mathbf{N1} . \mathbf{N2} )$
 
-~~~lean
-theorem main : ProductsFromTransfers.MultisetSeparationByShifts → ArchimedeanConverse.InducedParameterProjectionFormula → PlacesAndEmbeddings.PlacesAlongEmbeddingTower → PlacesAndEmbeddings.PlacesFromEm…
-~~~
+- $( P : \mathsf{Pl} \thinspace M )$
+
+Here $\mathbf{N1}$ denotes `PlacesAndEmbeddings`, $\mathbf{N2}$ denotes `PlacesAlongEmbeddingTower`, $\mathbf{N3}$ denotes `RecurrencesAndSeparation`.
+
+The conclusion is
+
+$$
+\mathbf{N3} . \mathsf{gU} \thinspace ( \mathsf{AlgHom} . \mathsf{id} \thinspace F \thinspace M ) \thinspace P = P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem placeUnder_id
+    (twr : PlacesAndEmbeddings.PlacesAlongEmbeddingTower)
+    (P : Pl M) :
+    RecurrencesAndSeparation.gU (AlgHom.id F M) P = P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["Part02"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Addition.Lemmas](Lemmas.lean) · [Addition.Part02](Part02.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 3 | [Addition/Part01](Part01.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | IsobaricSums | 1 | [Addition/Lemmas](Lemmas.lean) → [IsobaricSums/Combined](../IsobaricSums/Combined.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

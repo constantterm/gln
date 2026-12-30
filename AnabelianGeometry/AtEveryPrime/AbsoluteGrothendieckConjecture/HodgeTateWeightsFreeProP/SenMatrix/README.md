@@ -16,17 +16,48 @@ One exit from this directory is [PolydiscOperator](PolydiscOperator.lean), impor
 
 [SenMatrix/PolydiscOperator](PolydiscOperator.lean) → [MagnusExpansion/DerivativeExists](../../DepthTwo/MagnusExpansion/DerivativeExists.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PolydiscOperator.lean](PolydiscOperator.lean#L15) at line 15
+## Statement of `finite_rank_sen_holds_atEveryPrime`
 
-~~~lean
-theorem existsBoundedActionDerivative_holds_atEveryPrime : existsBoundedActionDerivativeAtEveryPrime p := by
-~~~
+In this directory, [SenMatrix.Main](Main.lean#L13) gives the following theorem. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L11) at line 11
+Here $\mathbf{N1}$ denotes `finiteRankSenDerivativeAtEveryPrime`.
 
-~~~lean
-abbrev cpTiltDataAtEveryPrime (hp2 : 2 ≤ p) : CyclotomicTiltData p (AbsoluteGrothendieck.SenDataFromTilt.T1.TiltField p) :=
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem finite_rank_sen_holds_atEveryPrime :
+    finiteRankSenDerivativeAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EvaluationEquivariant"]
+    m1["Main"]
+    m2["FibreDerivative"]
+    m3["FiniteRankSen"]
+    m4["EigenvectorRelation"]
+    m5["TorsionPointValues"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SenMatrix.EvaluationEquivariant](EvaluationEquivariant.lean) · [SenMatrix.Main](Main.lean) · [SenMatrix.FibreDerivative](FibreDerivative.lean) · [SenMatrix.FiniteRankSen](FiniteRankSen.lean) · [CuspEigenvectors.EigenvectorRelation](../../MarkedGroupsManyCusps/CuspEigenvectors/EigenvectorRelation.lean) · [CuspEigenvectors.TorsionPointValues](../../MarkedGroupsManyCusps/CuspEigenvectors/TorsionPointValues.lean)
 
 ## Files here
 
@@ -63,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SenOperatorSurfaceGroup | 4 | [SenMatrix/GaussNormBound](GaussNormBound.lean) → [FreeCover/InterpolatingSeries](../../SenOperatorSurfaceGroup/FreeCover/InterpolatingSeries.lean) |
 | InnerNilpotentPart | 2 | [SenMatrix/Statement](Statement.lean) → [RankBound/FoxModule](../../InnerNilpotentPart/RankBound/FoxModule.lean) |
 | ClosedSurfaceWeights | 1 | [SenMatrix/PolydiscOperator](PolydiscOperator.lean) → [SenOperatorTrace/Interpolation](../../ClosedSurfaceWeights/SenOperatorTrace/Interpolation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

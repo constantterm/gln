@@ -16,17 +16,50 @@ One exit from this directory is [RationalPrimes](RationalPrimes.lean), imported 
 
 [NumberField/RationalPrimes](RationalPrimes.lean) → [Parameters/PolynomialHypotheses](../../../Reciprocity/FontaineMazur/Local/Parameters/PolynomialHypotheses.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [RationalPrimes.lean](RationalPrimes.lean#L81) at line 81
+## Statement of `exists_trace_eq_int_of_mem_inverseDifferent`
 
-~~~lean
-theorem not_dvd_natAbs_discr_of_isUnramifiedIn (p : ℕ) (hp : p.Prime) (v : NonzeroPrime ℚ) (h : (p : 𝓞 ℚ) ∈ v.asIdeal) (hu : Algebra.IsUnramifiedIn (𝓞 K) v.asIdeal) :
-~~~
+In this directory, [NumberField.InverseDifferent](InverseDifferent.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PrimesAbove.lean](PrimesAbove.lean#L100) at line 100
+- $\lbrace x : K \rbrace$
 
-~~~lean
-theorem natCast_notMem_of_not_under_dvd (k : ℕ) (w : NonzeroPrime L) (hv : ¬ (w.under (𝓞 K)).asIdeal ∣ Ideal.span {(k : 𝓞 K)}) :
-~~~
+- $( \mathsf{hx} : x \in \mathbf{N1} \thinspace K )$
+
+Here $\mathbf{N1}$ denotes `inverseDifferent`.
+
+The conclusion is
+
+$$
+\exists n : \mathbb{Z} , \mathsf{Algebra} . \mathsf{trace} \thinspace \mathbb{Q} \thinspace K \thinspace x = n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_trace_eq_int_of_mem_inverseDifferent
+    {x : K}
+    (hx : x ∈ inverseDifferent K) :
+    ∃ n : ℤ, Algebra.trace ℚ K x = n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExpTwoPiI"]
+    m1["InverseDifferent"]
+    m2["RootNumber"]
+    m3["Statement"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SpecialFunctions.ExpTwoPiI](../../Analysis/SpecialFunctions/ExpTwoPiI.lean) · [NumberField.InverseDifferent](InverseDifferent.lean) · [HeckeCharacter.RootNumber](../HeckeCharacter/RootNumber.lean) · [HeckeLFunction.Statement](../HeckeLFunction/Statement.lean)
 
 ## Files here
 
@@ -74,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeckeCharacter | 4 | [NumberField/Ideals](Ideals.lean) → [HeckeCharacter/Defs](../HeckeCharacter/Defs.lean) |
 | RayClassFields | 1 | [NumberField/Ideals](Ideals.lean) → [RayClassFields/Ideals](../RayClassFields/Ideals.lean) |
 | Reciprocity | 1 | [NumberField/RationalPrimes](RationalPrimes.lean) → [Parameters/PolynomialHypotheses](../../../Reciprocity/FontaineMazur/Local/Parameters/PolynomialHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

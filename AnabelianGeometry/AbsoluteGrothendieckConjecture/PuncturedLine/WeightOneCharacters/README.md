@@ -16,17 +16,45 @@ One exit from this directory is [KummerCoverFormDegree](KummerCoverFormDegree.le
 
 [WeightOneCharacters/KummerCoverFormDegree](KummerCoverFormDegree.lean) → [PuncturedLine/Main](../Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [KummerCoverFormDegree.lean](KummerCoverFormDegree.lean#L25) at line 25
+## Statement of `tw_mul_z`
 
-~~~lean
-theorem tw_nf : Nf_Cut := by
-~~~
+In this directory, [WeightOneCharacters.ShiftFunctions](ShiftFunctions.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ThreeCuspCrossedHomomorphism.lean](ThreeCuspCrossedHomomorphism.lean#L59) at line 59
+- $( u \thinspace v : \mathbf{N1} \thinspace M \thinspace A )$
 
-~~~lean
-theorem tw_eig (p : ℕ) [Fact p.Prime] : Eig_Cut p := by
-~~~
+Here $\mathbf{N1}$ denotes `ShiftSemidirectProduct`.
+
+The conclusion is
+
+$$
+( u \cdot v ) . z = u . z + v . z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tw_mul_z
+    (u v : ShiftSemidirectProduct M A) :
+    (u * v).z = u.z + v.z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ShiftFunctions"]
+    m1["ThreeCuspCrossed<br/>Homomorphism"]
+    m2["Main"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[WeightOneCharacters.ShiftFunctions](ShiftFunctions.lean) · [WeightOneCharacters.ThreeCuspCrossedHomomorphism](ThreeCuspCrossedHomomorphism.lean) · [PuncturedLine.Main](../Main.lean)
 
 ## Files here
 
@@ -58,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 3 | [WeightOneCharacters/KummerCoverFormDegree](KummerCoverFormDegree.lean) → [PuncturedLine/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

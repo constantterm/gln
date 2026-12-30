@@ -16,17 +16,47 @@ One exit from this directory is [FromTransfers](FromTransfers.lean), imported by
 
 [Newforms/FromTransfers](FromTransfers.lean) → [Representations/Steps](../../Statements/Representations/Steps.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FromTransfers.lean](FromTransfers.lean#L4) at line 4
+## Statement of `strict_iff`
 
-~~~lean
-theorem GeneralLinearForms.MainTheorems₃.withNewforms : GeneralLinearForms.AdelicTransferComparison.Transfers → GeneralLinearForms.MainTheorems₃.WithNewforms := fun t => withNewforms_of GeneralLinearFor…
-~~~
+In this directory, [Newforms.JacobiTrudi](JacobiTrudi.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L22) at line 22
+- $( \nu : \mathsf{Fin} \thinspace ( m + 1 ) \to \mathbb{Z} )$
 
-~~~lean
-theorem GeneralLinearForms.Newforms.noPremise : GeneralLinearForms.Newforms.NoPremise :=
-~~~
+The conclusion is
+
+$$
+\mathsf{StrictAnti} \thinspace \nu \leftrightarrow \mathsf{Antitone} \thinspace ( \nu - \mathsf{om} \thinspace m )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem strict_iff
+    (ν : Fin (m + 1) → ℤ) :
+    StrictAnti ν ↔ Antitone (ν - om m)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Steps"]
+    m1["JacobiTrudi"]
+    m2["Assembly"]
+    m3["Main"]
+    m4["OldformCombinatorics"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Newforms.Steps](Steps.lean) · [Newforms.JacobiTrudi](JacobiTrudi.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean) · [Newforms.Main](Main.lean) · [Newforms.OldformCombinatorics](OldformCombinatorics.lean)
 
 ## Files here
 
@@ -86,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MaassNewformsLeastEigenvalue | 3 | [Newforms/ConductorStatement](ConductorStatement.lean) → [MaassNewformsLeastEigenvalue/Statement](../MaassNewformsLeastEigenvalue/Statement.lean) |
 | PadicGroups | 2 | [Newforms/Main](Main.lean) → [LocalLanglandsCorollaries/Steps](../../PadicGroups/LocalLanglandsCorollaries/Steps.lean) |
 | Statements | 1 | [Newforms/FromTransfers](FromTransfers.lean) → [Representations/Steps](../../Statements/Representations/Steps.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

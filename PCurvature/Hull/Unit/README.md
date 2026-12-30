@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Hull/Lengths/Mai
 
 [Unit/Main](Main.lean) → [Lengths/Main](../Lengths/Main.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L32) at line 32
+## Statement of `mem_readers`
 
-~~~lean
-theorem exists_ground (𝒰 : Ultrafilter ℕ) (h : (𝒰 : Filter ℕ) ≤ atTop) :
-~~~
+In this directory, [Unit.Defs](Defs.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L31) at line 31
+- $\lbrace a \rbrace$
 
-~~~lean
-theorem readers_subset : X.readers ⊆ X.pts := filter_subset ..
-~~~
+The conclusion is
+
+$$
+a \in X . \mathsf{readers} \leftrightarrow a \in X . \mathsf{pts} \land X . \mathsf{mark} \thinspace a = \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_readers
+    {a} :
+    a ∈ X.readers ↔ a ∈ X.pts ∧ X.mark a = ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Theta.Defs"]
+    m1["Unit.Defs"]
+    m2["Thin"]
+    m3["Test"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Theta.Defs](../../../GaussianModel/Foundations/Theta/Defs.lean) · [Unit.Defs](Defs.lean) · [Line.Thin](Line/Thin.lean) · [Code.Test](Code/Test.lean)
 
 ## Subdirectories
 
@@ -61,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Infinity | 1 | [Unit/Main](Main.lean) → [Infinity/Main](../Infinity/Main.lean) |
 | Lengths | 1 | [Unit/Main](Main.lean) → [Lengths/Main](../Lengths/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [EveryField/Opera
 
 [CurvedCycle/Main](Main.lean) → [Operators/GaussianIntegral](../GaussianIntegral.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L166) at line 166
+## Statement of `cut_zero`
 
-~~~lean
-theorem tendsto_curveThetaIntegral : ∃ e : ℤˣ, ∀ n : ℕ, n ≠ 0 → ∀ G : Data L σ (n • δ ·), Tendsto (G.curveThetaIntegral · o) atTop (𝓝 (e • G.value)) := by
-~~~
+In this directory, [CurvedCycle.Main](Main.lean#L83) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SummationByParts.lean](SummationByParts.lean#L180) at line 180
+- $\lbrace l \rbrace$
 
-~~~lean
-theorem dominated {c s} (h : Dom a b c (0 : D → ℝ) s) : ∃ w : (L ⊕ I ⊕ I → k) → ℝ, Summable w ∧ ∀ l, ∀ τ ∈ Set.Icc 0 1,
-~~~
+- $( h : \mathsf{cut} \thinspace G \thinspace \lbrace 0 \rbrace \thinspace l \ne 0 )$
+
+The conclusion is
+
+$$
+\exists p : ( L \to k ) \times ( I \to k ) , \mathsf{Sum} . \mathsf{elim} \thinspace p . 1 \thinspace ( \mathsf{Sum} . \mathsf{elim} \thinspace p . 2 \thinspace 0 ) = l
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cut_zero
+    {l}
+    (h : cut G {0} l ≠ 0) :
+    ∃ p : (L → k) × (I → k), Sum.elim p.1 (Sum.elim p.2 0) = l
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LatticeMean"]
+    m1["Main"]
+    m2["SummationByParts"]
+    m3["GaussianIntegral"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CurvedCycle.LatticeMean](LatticeMean.lean) · [CurvedCycle.Main](Main.lean) · [CurvedCycle.SummationByParts](SummationByParts.lean) · [Operators.GaussianIntegral](../GaussianIntegral.lean)
 
 ## Files here
 
@@ -56,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GaussianIntegral.lean | 1 | [CurvedCycle/Main](Main.lean) → [Operators/GaussianIntegral](../GaussianIntegral.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

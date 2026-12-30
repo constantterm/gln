@@ -16,17 +16,49 @@ One exit from this directory is [HeckeInfinityType](HeckeInfinityType.lean), imp
 
 [ArchimedeanTemperedness/HeckeInfinityType](HeckeInfinityType.lean) → [TwistedSpectralSide/SpectralLocalisation](../../TraceFormula/TwistedSpectralSide/SpectralLocalisation.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HeckeInfinityType.lean](HeckeInfinityType.lean#L70) at line 70
+## Statement of `pz_tn_eq_ad`
 
-~~~lean
-theorem hInd : HeckeCharacterCuspInduced := fun K _ _ χ e u l z hU hI => by
-~~~
+In this directory, [ArchimedeanTemperedness.TateFactorOrders](TateFactorOrders.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TateFactorOrders.lean](TateFactorOrders.lean#L361) at line 361
+- $( X \thinspace Y )$
 
-~~~lean
-theorem TemperednessPoleOrders.temperedAtInfinityOfGammaZeros_holds : TemperedAtInfinityOfGammaZeros := by
-~~~
+The conclusion is
+
+$$
+\mathsf{pz} \thinspace ( \mathsf{tn} \thinspace X \thinspace Y ) = \mathsf{ad} \thinspace ( \mathsf{pz} \thinspace X ) \thinspace ( \mathsf{pz} \thinspace Y )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pz_tn_eq_ad
+    (X Y) :
+    pz (tn X Y) = ad (pz X) (pz Y)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["TateFactorOrders"]
+    m2["Basic"]
+    m3["Embeddings"]
+    m4["PoleContradiction"]
+    m5["InfinitesimalCharacters"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ArchimedeanTemperedness.Statement](Statement.lean) · [ArchimedeanTemperedness.TateFactorOrders](TateFactorOrders.lean) · [PlacesInExtensions.Basic](../../NumberFields/PlacesInExtensions/Basic.lean) · [ArchimedeanTransfer.Embeddings](../ArchimedeanTransfer/Embeddings.lean) · [ArchimedeanTemperedness.PoleContradiction](PoleContradiction.lean) · [IsobaricTwists.InfinitesimalCharacters](../../AutomorphicForms/IsobaricTwists/InfinitesimalCharacters.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanWhittaker | 4 | [ArchimedeanTemperedness/GammaFactorProducts](GammaFactorProducts.lean) → [ArchimedeanWhittaker/WhittakerFamilies](../ArchimedeanWhittaker/WhittakerFamilies.lean) |
 | GaloisRepresentations | 3 | [ArchimedeanTemperedness/HeckeInfinityType](HeckeInfinityType.lean) → [FontaineMazurGL2/InfinitesimalCharacters](../../GaloisRepresentations/FontaineMazurGL2/InfinitesimalCharacters.lean) |
 | Statements | 2 | [ArchimedeanTemperedness/TateFactorOrders](TateFactorOrders.lean) → [AdmissibleFields/EmbeddingParameters](../../../Statements/AutomorphicForms/AdmissibleFields/EmbeddingParameters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

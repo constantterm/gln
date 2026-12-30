@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [Patching/Main](Main.lean) → [RationalField/StronglyIrreducibleParameters](../../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/RationalField/StronglyIrreducibleParameters.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L158) at line 158
+## Statement of `pnorm_place`
 
-~~~lean
-theorem exists_rational [Integers.Large L] [HasCovers] [NoExceptions] (transfer : Transfer) (world : Equipped L) (abs : IsAbsolute N) (Λ : Labels N ℚ) (three : 3 ≤ n)
-~~~
+In this directory, [Patching.Main](Main.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OpenSubgroups.lean](OpenSubgroups.lean#L148) at line 148
+- $( p )$
 
-~~~lean
-theorem third {τ : Z →ₜ* U n} (j : IsPiece N a V ρ) (h : IsPiece N a S τ) (k : IsPiece N a T τ) (top : ∀ z, ∃ s ∈ S, s⁻¹ * z ∈ T)
-~~~
+The conclusion is
+
+$$
+\mathsf{pnorm} \thinspace ( \mathsf{place} \thinspace p ) = p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pnorm_place
+    (p) :
+    pnorm (place p) = p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenSubgroups"]
+    m1["Patching.Main"]
+    m2["Twist"]
+    m3["MainTheoremPart03"]
+    m4["StronglyIrreducible<br/>Parameters"]
+    m5["TrueCovers.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Patching.OpenSubgroups](OpenSubgroups.lean) · [Patching.Main](Main.lean) · [Patching.Twist](Twist.lean) · [FiniteCovers.MainTheoremPart03](../../../FiniteCovers/MainTheoremPart03.lean) · [RationalField.StronglyIrreducibleParameters](../../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/RationalField/StronglyIrreducibleParameters.lean) · [TrueCovers.Main](../Main.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 1 | [Patching/Main](Main.lean) → [RationalField/StronglyIrreducibleParameters](../../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/RationalField/StronglyIrreducibleParameters.lean) |
 | Main.lean | 1 | [Patching/Main](Main.lean) → [TrueCovers/Main](../Main.lean) |
 | StandardLFunction | 1 | [Patching/Main](Main.lean) → [StandardLFunction/Poles](../StandardLFunction/Poles.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Defs](Defs.lean), imported by [DiagonalArgument
 
 [Parameters/Defs](Defs.lean) → [Diagonalization/Parameters](../Parameters.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L20) at line 20
+## Statement of `max_add`
 
-~~~lean
-structure Cst where
-~~~
+In this directory, [Parameters.BinaryLogarithms](BinaryLogarithms.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Boxes.lean](Boxes.lean#L84) at line 84
+- $( a \thinspace b \thinspace c : \mathbb{N} )$
 
-~~~lean
-theorem x28 : 2 ≤ P.kk := by par_lin h
-~~~
+The conclusion is
+
+$$
+\mathsf{max} \thinspace a \thinspace b + c = \mathsf{max} \thinspace ( a + c ) \thinspace ( b + c )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem max_add
+    (a b c : ℕ) :
+    max a b + c = max (a + c) (b + c)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Arithmetic"]
+    m1["BinaryLogarithms"]
+    m2["Choice"]
+    m3["Existence"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Nets.Arithmetic](../../Nets/Arithmetic.lean) · [Parameters.BinaryLogarithms](BinaryLogarithms.lean) · [Parameters.Choice](Choice.lean) · [Parameters.Existence](Existence.lean)
 
 ## Files here
 
@@ -64,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Parameters.lean | 5 | [Parameters/Boxes](Boxes.lean) → [Diagonalization/Parameters](../Parameters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

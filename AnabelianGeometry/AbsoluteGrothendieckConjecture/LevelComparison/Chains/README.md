@@ -16,17 +16,58 @@ One exit from this directory is [GraphProperties](GraphProperties.lean), importe
 
 [Chains/GraphProperties](GraphProperties.lean) → [LevelComparison/Main](../Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GraphProperties.lean](GraphProperties.lean#L83) at line 83
+## Statement of `exists_residual_swap_ends_of_inverted`
 
-~~~lean
-theorem level_graph_properties_of_levelTrees (hL : LevelTrees p) (hO : OneCaseStatement p) (hD : InvertedEdgeVanishes p) : G_Cut p := by
-~~~
+In this directory, [Chains.CardinalityBound](CardinalityBound.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [VertexNumbers.lean](VertexNumbers.lean#L59) at line 59
+- $( c : \mathbf{N1} \thinspace \pi \thinspace x \thinspace N \thinspace N^{\prime} )$
 
-~~~lean
-theorem vertexNumbers_eq_of_sum_bounds {a r d iv : ℕ} {γ ρ al m dd : Fin a → ℕ} {P : Fin a → Prop}
-~~~
+- $\lbrace C \thinspace \mathsf{V1} \thinspace \mathsf{V2} : \mathsf{Subgroup} \thinspace \pi . \mathsf{ker} \rbrace$
+
+- $( h : \mathsf{Inv} \thinspace \pi \thinspace x \thinspace N \thinspace N^{\prime} \thinspace C )$
+
+- $( e : \mathsf{Ends} \thinspace \pi \thinspace x \thinspace N^{\prime} \thinspace C \thinspace \mathsf{V1} \thinspace \mathsf{V2} )$
+
+Here $\mathbf{N1}$ denotes `TwoLevelCombinatorics`.
+
+The conclusion is
+
+$$
+\exists o \in \mathsf{Op} \thinspace p \thinspace N , \mathsf{cj} \thinspace o \thinspace C = C \land \mathsf{cj} \thinspace o \thinspace \mathsf{V1} = \mathsf{V2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_residual_swap_ends_of_inverted
+    (c : TwoLevelCombinatorics π x N N')
+    {C V1 V2 : Subgroup π.ker}
+    (h : Inv π x N N' C)
+    (e : Ends π x N' C V1 V2) :
+    ∃ o ∈ Op p N, cj o C = C ∧ cj o V1 = V2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TwoLevels"]
+    m1["CardinalityBound"]
+    m2["Connectivity"]
+    m3["ConjugacyMatchings"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Chains.TwoLevels](TwoLevels.lean) · [Chains.CardinalityBound](CardinalityBound.lean) · [Chains.Connectivity](Connectivity.lean) · [Chains.ConjugacyMatchings](ConjugacyMatchings.lean) · [Unramified.Main](../Unramified/Main.lean)
 
 ## Files here
 
@@ -65,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedSurfaceLevels | 12 | [Chains/Main](Main.lean) → [Chains/Main](../../ClosedSurfaceLevels/Chains/Main.lean) |
 | Main.lean | 3 | [Chains/EqualityCase](EqualityCase.lean) → [LevelComparison/Main](../Main.lean) |
 | Unramified | 1 | [Chains/CardinalityBound](CardinalityBound.lean) → [Unramified/Main](../Unramified/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

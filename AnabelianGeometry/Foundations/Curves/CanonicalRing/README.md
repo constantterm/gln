@@ -16,17 +16,60 @@ One exit from this directory is [SimplePoleConstant](SimplePoleConstant.lean), i
 
 [CanonicalRing/SimplePoleConstant](SimplePoleConstant.lean) → [FormChainPoints/PrimeToPTorsion](../FormChainPoints/PrimeToPTorsion.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SimplePoleConstant.lean](SimplePoleConstant.lean#L25) at line 25
+## Statement of `LSp_mul_le`
 
-~~~lean
-theorem const_of_simple_pole [IsAlgClosed Ω] (hF : B.IsFunField Ω C.F) (hg : B.IsGenus Ω C.F (C.g : ℤ))
-~~~
+In this directory, [CanonicalRing.InductionStep](InductionStep.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExactOrderSpan.lean](ExactOrderSpan.lean#L78) at line 78
+- $\lbrace K \thinspace \Omega : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem prod_pow_mem_submodule_pow_sum {ι : Type} {M : Submodule Ω C.F} (S : Finset ι) (f : ι → C.F) (e : ι → ℕ)
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $[ \mathsf{Field} \thinspace \Omega ]$
+
+- $[ \mathsf{Algebra} \thinspace K \thinspace \Omega ]$
+
+- $\lbrace C : \mathsf{Cv} \thinspace K \thinspace \Omega \rbrace$
+
+- $( D \thinspace E : C . \mathsf{Dv} )$
+
+The conclusion is
+
+$$
+B . \mathsf{LSp} \thinspace D \cdot B . \mathsf{LSp} \thinspace E \le B . \mathsf{LSp} \thinspace ( D + E )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem LSp_mul_le
+    {K Ω : Type}
+    [Field K]
+    [Field Ω]
+    [Algebra K Ω]
+    {C : Cv K Ω}
+    (D E : C.Dv) :
+    B.LSp D * B.LSp E ≤ B.LSp (D + E)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SameDivisor"]
+    m1["InductionStep"]
+    m2["Part11"]
+    m3["SimplePoleConstant"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[PlacesAndDivisors.SameDivisor](../PlacesAndDivisors/SameDivisor.lean) · [CanonicalRing.InductionStep](InductionStep.lean) · [CurvesAndJacobians.Part11](../../Statements/CurvesAndJacobians/Part11.lean) · [CanonicalRing.SimplePoleConstant](SimplePoleConstant.lean)
 
 ## Files here
 
@@ -63,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CoverPairing | 1 | [CanonicalRing/ExactOrderSpan](ExactOrderSpan.lean) → [CoverPairing/Part02](../CoverPairing/Part02.lean) |
 | FormChainPoints | 1 | [CanonicalRing/SimplePoleConstant](SimplePoleConstant.lean) → [FormChainPoints/PrimeToPTorsion](../FormChainPoints/PrimeToPTorsion.lean) |
 | RegularDifferentials | 1 | [CanonicalRing/SimplePoleConstant](SimplePoleConstant.lean) → [RegularDifferentials/DivisorReduction](../RegularDifferentials/DivisorReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

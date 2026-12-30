@@ -16,17 +16,49 @@ One exit from this directory is [Statements](Statements.lean), imported by [Asse
 
 [AlgebraicModule/Statements](Statements.lean) → [Automorphy/Main](../../../Assembly/Automorphy/Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L11) at line 11
+## Statement of `map_integralEmbedding_one`
 
-~~~lean
-def AlgebraicModuleRowAction : Prop := ∀ (p : ℕ) [Fact p.Prime] (D : Setting p) (𝔫 : Sh.Num D.K) (V : Block D 𝔫) (S : D.K.Lev)
-~~~
+In this directory, [AlgebraicModule.SmoothFreeRepresentation](SmoothFreeRepresentation.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CompactInduction.lean](CompactInduction.lean#L13) at line 13
+- $( \sigma : \mathsf{Emb} \thinspace p \thinspace L )$
 
-~~~lean
-theorem algebraicModuleOfActionAndRep_holds : AlgebraicModuleOfActionAndRep := fun _ hrep p _ D 𝔫 V S δ ρ L hL 𝒱' j => by
-~~~
+Here $\mathbf{N1}$ denotes `integralEmbedding`.
+
+The conclusion is
+
+$$
+( 1 : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace L ) . \mathsf{val} . \mathsf{map} \thinspace ( \mathbf{N1} \thinspace \sigma ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem map_integralEmbedding_one
+    (σ : Emb p L) :
+    (1 : GL (Fin N) L).val.map (integralEmbedding σ) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["SmoothFreeRepresentation"]
+    m2["Block.Existence"]
+    m3["TestComplex.Existence"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AlgebraicModule.Statements](Statements.lean) · [AlgebraicModule.SmoothFreeRepresentation](SmoothFreeRepresentation.lean) · [Block.Existence](../../../../AllFields/EveryField/Analysis/Block/Existence.lean) · [TestComplex.Existence](../../../../AllFields/EveryField/Analysis/TestComplex/Existence.lean) · [Automorphy.Main](../../../Assembly/Automorphy/Main.lean)
 
 ## Files here
 
@@ -55,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 4 | [AlgebraicModule/CompactInduction](CompactInduction.lean) → [Automorphy/Main](../../../Assembly/Automorphy/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [RationalModel/Co
 
 [Restriction/Main](Main.lean) → [Cox/AnnulusFibres](../../Canonical/RationalModel/Cox/AnnulusFibres.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L119) at line 119
+## Statement of `mem_wallsOf`
 
-~~~lean
-theorem nonempty_passage {A c} (g : Geometry A c) (free : (𝒦 : Filter ℕ) ≤ atTop) (generic : ∀ i, (B i).IsGeneric (c i)) {Z : AnnulusStageData L A} (ruled : Z.Ruled S.back) :
-~~~
+In this directory, [Restriction.Germs](Germs.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Product.lean](Product.lean#L48) at line 48
+- $\lbrace l \rbrace$
 
-~~~lean
-theorem eventually_onDiscs (two : 2 ≤ m) (b : Back L) {W₀ : Walls m} [Fence W₀] {D₀} (hD : D₀ ∈ poles W₀) (ample : D₀.Ample) {B : ℝ} (pB : 0 ≤ B) (n : ℕ) :
-~~~
+The conclusion is
+
+$$
+l \in \mathsf{wallsOf} \thinspace W \leftrightarrow ( l . \mathsf{side} , l . \mathsf{form} ) \in W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_wallsOf
+    {l} :
+    l ∈ wallsOf W ↔ (l.side, l.form) ∈ W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Germs"]
+    m2["CommonTrimming"]
+    m3["RegularFractions"]
+    m4["Quotient"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Restriction.Defs](Defs.lean) · [Restriction.Germs](Germs.lean) · [Ultralimit.CommonTrimming](../Ultralimit/CommonTrimming.lean) · [Ultralimit.RegularFractions](../Ultralimit/RegularFractions.lean) · [Restriction.Quotient](Quotient.lean)
 
 ## Files here
 
@@ -72,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AnnulusComparison | 1 | [Restriction/Main](Main.lean) → [AnnulusComparison/AnnulusPartition](../AnnulusComparison/AnnulusPartition.lean) |
 | Canonical | 1 | [Restriction/Main](Main.lean) → [Cox/AnnulusFibres](../../Canonical/RationalModel/Cox/AnnulusFibres.lean) |
 | GenericFibre | 1 | [Restriction/Main](Main.lean) → [GenericFibre/FilledFibres](../GenericFibre/FilledFibres.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

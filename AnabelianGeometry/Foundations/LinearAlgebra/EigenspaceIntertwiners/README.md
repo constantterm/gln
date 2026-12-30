@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CurveMo
 
 [EigenspaceIntertwiners/Main](Main.lean) → [CurveModels/Part01](../../Assembly/CurveModels/Part01.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `EigenspaceMatrixDatum.eigenspaceBasis_apply_eq_embed`
 
-~~~lean
-theorem eigenspaceIntertwinerStatement_holds : LA := by
-~~~
+In this directory, [EigenspaceIntertwiners.Eigenvectors](Eigenvectors.lean#L78) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ImageInSpan.lean](ImageInSpan.lean#L50) at line 50
+- $( k : \mathsf{Fin} \thinspace 2 )$
 
-~~~lean
-theorem D2.clause3a (ψ : D.W →ₗ[F] D.W') (Ψ : Matrix (Fin D.w') (Fin D.w) F)
-~~~
+The conclusion is
+
+$$
+( D . \mathsf{bE} \thinspace k : \mathsf{Fin} \thinspace D . w \to L ) = \mathsf{em} \thinspace ( D . \mathsf{bK} \thinspace k ) . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem EigenspaceMatrixDatum.eigenspaceBasis_apply_eq_embed
+    (k : Fin 2) :
+    (D.bE k : Fin D.w → L) = em (D.bK k).1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FreeAlgebraSurjective"]
+    m1["Eigenvectors"]
+    m2["EigenspaceBaseChange"]
+    m3["Irreducible"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[EigenspaceIntertwiners.FreeAlgebraSurjective](FreeAlgebraSurjective.lean) · [EigenspaceIntertwiners.Eigenvectors](Eigenvectors.lean) · [MinimalPolynomialKernel.EigenspaceBaseChange](../MinimalPolynomialKernel/EigenspaceBaseChange.lean) · [EigenspaceIntertwiners.Irreducible](Irreducible.lean)
 
 ## Files here
 
@@ -68,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [EigenspaceIntertwiners/Main](Main.lean) → [CurveModels/Part01](../../Assembly/CurveModels/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

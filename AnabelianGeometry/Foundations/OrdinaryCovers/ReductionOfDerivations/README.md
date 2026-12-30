@@ -16,17 +16,48 @@ One exit from this directory is [BoundedDerivation](BoundedDerivation.lean), imp
 
 [ReductionOfDerivations/BoundedDerivation](BoundedDerivation.lean) → [Chart/UnitConditionGeometric](../../WildCovers/Chart/UnitConditionGeometric.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BoundedDerivation.lean](BoundedDerivation.lean#L85) at line 85
+## Statement of `RFwdBase_mem_iff`
 
-~~~lean
-theorem RFwdBdd_main : RFwdCut_BddDer := by
-~~~
+In this directory, [ReductionOfDerivations.Basic](Basic.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DerivationAlongParameter.lean](DerivationAlongParameter.lean#L47) at line 47
+- $( G : \mathsf{GoodRed} \thinspace E \thinspace O \thinspace F \thinspace \mathsf{Fb} )$
 
-~~~lean
-theorem derivativeCommutesReduction_of_bounded (h1 : RFwdCut_BddDer) : DerivativeCommutesReduction := by
-~~~
+- $( a : F )$
+
+The conclusion is
+
+$$
+a \in G . A \leftrightarrow G . A . \mathsf{valuation} \thinspace a \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem RFwdBase_mem_iff
+    (G : GoodRed E O F Fb)
+    (a : F) :
+    a ∈ G.A ↔ G.A.valuation a ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RankOneStatements"]
+    m1["Basic"]
+    m2["ReductionWellDefined"]
+    m3["WellDefined"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[GoodReduction.RankOneStatements](../../CurvesGoodReduction/GoodReduction/RankOneStatements.lean) · [ReductionOfDerivations.Basic](Basic.lean) · [ReductionOfDerivations.ReductionWellDefined](ReductionWellDefined.lean) · [ReductionOfForms.WellDefined](../../Curves/ReductionOfForms/WellDefined.lean)
 
 ## Files here
 
@@ -58,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | WildCovers | 2 | [ReductionOfDerivations/BoundedDerivation](BoundedDerivation.lean) → [Chart/UnitConditionGeometric](../../WildCovers/Chart/UnitConditionGeometric.lean) |
 | Curves | 1 | [ReductionOfDerivations/Basic](Basic.lean) → [ReductionOfForms/WellDefined](../../Curves/ReductionOfForms/WellDefined.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [MonomialPencils](MonomialPencils.lean), importe
 
 [Base/MonomialPencils](MonomialPencils.lean) → [LocalComparison/TorusMonomials](../../TorsionSheavesShort/LocalComparison/TorusMonomials.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [MonomialPencils.lean](MonomialPencils.lean#L17) at line 17
+## Statement of `holo_le`
 
-~~~lean
-theorem isMonomial (φ) : IsMonomial Y (X.val n · φ) (monomial Y n φ) := by
-~~~
+In this directory, [Base.SmallStrips](SmallStrips.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LegPencils.lean](LegPencils.lean#L90) at line 90
+- $\lbrace C^{\prime} : \mathsf{Chart} \thinspace S \rbrace$
 
-~~~lean
-theorem legs_over : (legs A G Y slow mem).Over (finites (chain T full)) := over_legs (isChains T full) G rfl rfl fun _ h =>
-~~~
+The conclusion is
+
+$$
+C . A \in C^{\prime} . \mathsf{holo} \to C . \mathsf{holo} \le C^{\prime} . \mathsf{holo}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem holo_le
+    {C' : Chart S} :
+    C.A ∈ C'.holo → C.holo ≤ C'.holo
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lengths"]
+    m1["SmallStrips"]
+    m2["BoxCells"]
+    m3["SurfaceBundle"]
+    m4["DivisorInequalities<br/>Certificate"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Boxes.Lengths](../../Local/Subquotient/Boxes/Lengths.lean) · [Base.SmallStrips](SmallStrips.lean) · [Base.BoxCells](BoxCells.lean) · [Base.SurfaceBundle](SurfaceBundle.lean) · [Base.DivisorInequalitiesCertificate](DivisorInequalitiesCertificate.lean)
 
 ## Files here
 
@@ -83,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Local | 4 | [Base/LinkedModels](LinkedModels.lean) → [Boxes/Pencils](../../Local/Subquotient/Boxes/Pencils.lean) |
 | Fibres | 2 | [Base/LegPencils](LegPencils.lean) → [Subquotient/BaseChains](../../../Fibres/Refinement/Subquotient/BaseChains.lean) |
 | Cone | 1 | [Base/LinkedModels](LinkedModels.lean) → [Cone/ContractedRing](../../Cone/ContractedRing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

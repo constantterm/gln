@@ -16,17 +16,49 @@ One exit from this directory is [MainWithJacobian](MainWithJacobian.lean), impor
 
 [GenericPowerRoots/MainWithJacobian](MainWithJacobian.lean) → [CartierStableForms/NegativeMorphism](../../Curves/CartierStableForms/NegativeMorphism.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MainWithJacobian.lean](MainWithJacobian.lean#L67) at line 67
+## Statement of `genericPointHasGenericPowerRoot_of_multiplication`
 
-~~~lean
-theorem negatedMap_glue (hSh : TensorDifferentialAuxiliaryC) (hSn1 : CurvePairStatementThree) (hScd : Scd) (hSd : CurvePairStatementFour) (hJac : Jac)
-~~~
+In this directory, [GenericPowerRoots.RootExistence](RootExistence.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Finiteness.lean](Finiteness.lean#L56) at line 56
+- $( \mathsf{hPp} : \mathbf{N1} )$
 
-~~~lean
-theorem divisionPointsFinite_holds : DivisionPointsFinite := by
-~~~
+Here $\mathbf{N1}$ denotes `MultiplicationByIntegerProperty`, $\mathbf{N2}$ denotes `GenericPowerRootModuloLattice`.
+
+The conclusion is
+
+$$
+\mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem genericPointHasGenericPowerRoot_of_multiplication
+    (hPp : MultiplicationByIntegerProperty) :
+    GenericPowerRootModuloLattice
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Finiteness"]
+    m1["RootExistence"]
+    m2["GenericPoint"]
+    m3["ConjugateGenericPoints"]
+    m4["ConjugateDivisors"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[GenericPowerRoots.Finiteness](Finiteness.lean) · [GenericPowerRoots.RootExistence](RootExistence.lean) · [MultiplicationDegree.GenericPoint](../MultiplicationDegree/GenericPoint.lean) · [ThetaProduct.ConjugateGenericPoints](../ThetaProduct/ConjugateGenericPoints.lean) · [CartierStableForms.ConjugateDivisors](../../Curves/CartierStableForms/ConjugateDivisors.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 7 | [GenericPowerRoots/MainWithJacobian](MainWithJacobian.lean) → [CartierStableForms/NegativeMorphism](../../Curves/CartierStableForms/NegativeMorphism.lean) |
 | FamilyOfTwoForms | 1 | [GenericPowerRoots/Finiteness](Finiteness.lean) → [FamilyOfTwoForms/GenericPointData](../FamilyOfTwoForms/GenericPointData.lean) |
 | ThetaTensorBasis | 1 | [GenericPowerRoots/TwoForms](TwoForms.lean) → [ThetaTensorBasis/SemilinearRankBound](../ThetaTensorBasis/SemilinearRankBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

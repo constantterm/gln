@@ -16,17 +16,47 @@ One exit from this directory is [LogarithmLimit](LogarithmLimit.lean), imported 
 
 [GridBound/LogarithmLimit](LogarithmLimit.lean) → [SkewSaturation/CoordinateMembership](../../ClosedGroupsModuloCusps/SkewSaturation/CoordinateMembership.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LogarithmLimit.lean](LogarithmLimit.lean#L71) at line 71
+## Statement of `polyGaussNorm_nonneg₂`
 
-~~~lean
-theorem r2_log (hL : extendsPadicNorm CC p) (hp : ‖(p : CC)‖ = (p : ℝ)⁻¹) (hr : ∀ i, 0 ≤ r i)
-~~~
+In this directory, [GridBound.NearEigenvectors](NearEigenvectors.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L9) at line 9
+- $( f : \mathsf{MvPolynomial} \thinspace ( \mathsf{Fin} \thinspace ( m + 1 ) ) \thinspace \mathsf{CC} )$
 
-~~~lean
-theorem r2_last (hPr : Proj_Cut p) (hTP : ConstantIndependentOfOpenSubgroup p) : AlmostInvariantLowLevelBound p := by
-~~~
+The conclusion is
+
+$$
+0 \le \mathsf{polyGaussNorm}_{2} \thinspace r \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem polyGaussNorm_nonneg₂
+    (f : MvPolynomial (Fin (m + 1)) CC) :
+    0 ≤ polyGaussNorm₂ r f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussNormGrid"]
+    m1["NearEigenvectors"]
+    m2["MemLp"]
+    m3["BasisMultiplicities<br/>Action"]
+    m4["PrimitiveVectors"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[GridBound.GaussNormGrid](GaussNormGrid.lean) · [GridBound.NearEigenvectors](NearEigenvectors.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [EigensectionClasses.BasisMultiplicitiesAction](../../SenDataSplitting/EigensectionClasses/BasisMultiplicitiesAction.lean) · [GridBound.PrimitiveVectors](PrimitiveVectors.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 1 | [GridBound/Main](Main.lean) → [GridBound/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/LeafConnection/GridBound/Main.lean) |
 | ClosedGroupsModuloCusps | 1 | [GridBound/LogarithmLimit](LogarithmLimit.lean) → [SkewSaturation/CoordinateMembership](../../ClosedGroupsModuloCusps/SkewSaturation/CoordinateMembership.lean) |
 | ComponentsDerivatives | 1 | [GridBound/CoordinateQuotient](CoordinateQuotient.lean) → [ComponentsDerivatives/Main](../ComponentsDerivatives/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [GenusAndCusps](GenusAndCusps.lean), imported by
 
 [FilledCusps/GenusAndCusps](GenusAndCusps.lean) → [FilteredModuleCocycle/JointDensity](../../ProfiniteGroups/FilteredModuleCocycle/JointDensity.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GenusAndCusps.lean](GenusAndCusps.lean#L17) at line 17
+## Statement of `mem_stabilizer_towerPlaceComapGal_iff`
 
-~~~lean
-def ExistsFilledQuotient (l : ℕ) [Fact l.Prime] {n : ℕ} {K E : Type} [Field K] [Group E] [TopologicalSpace E] [IsTopologicalGroup E] (π : E →* HE.GK K)
-~~~
+In this directory, [FilledCusps.PlaceTransport](PlaceTransport.lean#L67) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L11) at line 11
+$$
+( \tau \thinspace \sigma : \mathbf{N1}_{2} \thinspace k \thinspace L \thinspace A \thinspace l \thinspace S )
+$$
 
-~~~lean
-def FilledCuspSectionWitnessDescent : Prop := ∀ (l : ℕ) [Fact l.Prime] (m n : ℕ) (K : Type) [Field K] (S : Set (ValuationSubring K))
-~~~
+- $( W : \mathsf{towerPlace} \thinspace k \thinspace L \thinspace A \thinspace l \thinspace S )$
+
+Here $\mathbf{N1}$ denotes `towerGaloisGroup`, $\mathbf{N2}$ denotes `towerPlaceComapGal`.
+
+The conclusion is
+
+$$
+\sigma \in \mathsf{twStab} \thinspace ( \mathbf{N2} \thinspace \tau \thinspace W ) \leftrightarrow \tau \cdot \sigma \cdot \tau^{-1} \in \mathsf{twStab} \thinspace W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_stabilizer_towerPlaceComapGal_iff
+    (τ σ : towerGaloisGroup₂ k L A l S)
+    (W : towerPlace k L A l S) :
+    σ ∈ twStab (towerPlaceComapGal τ W) ↔ τ * σ * τ⁻¹ ∈ twStab W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["PlaceTransport"]
+    m2["TowerProperties"]
+    m3["DescentThrough<br/>FilledPoint"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[GenericTower.Main](../GenericTower/Main.lean) · [FilledCusps.PlaceTransport](PlaceTransport.lean) · [MultiplicityOne.TowerProperties](../MultiplicityOne/TowerProperties.lean) · [FilledCusps.DescentThroughFilledPoint](DescentThroughFilledPoint.lean)
 
 ## Files here
 
@@ -67,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | CyclicCovers | 2 | [FilledCusps/Main](Main.lean) → [CyclicCovers/TowerLift](../CyclicCovers/TowerLift.lean) |
 | ProfiniteGroups | 1 | [FilledCusps/GenusAndCusps](GenusAndCusps.lean) → [FilteredModuleCocycle/JointDensity](../../ProfiniteGroups/FilteredModuleCocycle/JointDensity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

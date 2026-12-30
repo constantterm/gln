@@ -16,17 +16,50 @@ One exit from this directory is [Chain](Chain.lean), imported by [CurveGroupPres
 
 [TowerChain/Chain](Chain.lean) → [SurfaceGroupStructure/ArithmeticGroup](../../CurveGroupPresentation/SurfaceGroupStructure/ArithmeticGroup.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Chain.lean](Chain.lean#L94) at line 94
+## Statement of `as_full`
 
-~~~lean
-theorem as_cpt {π : E →* Γ} (h : Continuous π) : CompactSpace π.ker :=
-~~~
+In this directory, [TowerChain.MaximalFreeQuotient](MaximalFreeQuotient.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L59) at line 59
+- $( \mathsf{hG} : \mathbf{N1} . \mathbf{N2} )$
 
-~~~lean
-theorem as_core (hT : CrossedProductExtension.NonsplitLocalTheoremAtLeastOneCusp p) (hF : Fr_Cut) (hU : Up_Cut) (hA : Act_Cut p) (hC : ComparisonStatement p)
-~~~
+- $( \mathsf{hC} : \mathbf{N1} . \mathbf{N3} )$
+
+Here $\mathbf{N1}$ denotes `CurveFundamentalGroupGenerators`, $\mathbf{N2}$ denotes `PuncturedCurveGeneratorBound`, $\mathbf{N3}$ denotes `PadicAlgClCardContinuum`, $\mathbf{N4}$ denotes `Full_Cut`.
+
+The conclusion is
+
+$$
+\mathbf{N4} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem as_full
+    (hG : CurveFundamentalGroupGenerators.PuncturedCurveGeneratorBound)
+    (hC : CurveFundamentalGroupGenerators.PadicAlgClCardContinuum) :
+    Full_Cut p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["MaximalFreeQuotient"]
+    m2["Statement"]
+    m3["IntermediateTheorems"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ProfiniteSurfaceGroup.IntermediateStatements](../IntermediateStatements.lean) · [TowerChain.MaximalFreeQuotient](MaximalFreeQuotient.lean) · [FundamentalGroupGenerators.Statement](../../FundamentalGroupGenerators/Statement.lean) · [ProfiniteSurfaceGroup.IntermediateTheorems](../IntermediateTheorems.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CurveGroupPresentation | 1 | [TowerChain/Chain](Chain.lean) → [SurfaceGroupStructure/ArithmeticGroup](../../CurveGroupPresentation/SurfaceGroupStructure/ArithmeticGroup.lean) |
 | Malnormality | 1 | [TowerChain/Chain](Chain.lean) → [Malnormality/CuspGroupsModKernel](../Malnormality/CuspGroupsModKernel.lean) |
 | NodalTheorem | 1 | [TowerChain/Chain](Chain.lean) → [LevelChain/ConjugatesNormalisers](../../NodalTheorem/LevelChain/ConjugatesNormalisers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

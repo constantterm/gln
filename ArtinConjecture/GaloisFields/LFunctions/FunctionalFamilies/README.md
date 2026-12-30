@@ -16,17 +16,49 @@ One exit from this directory is [GammaQuotient](GammaQuotient.lean), imported by
 
 [FunctionalFamilies/GammaQuotient](GammaQuotient.lean) → [Layers/Assembly](../../../SolubleLayers/Main/Layers/Assembly.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GammaQuotient.lean](GammaQuotient.lean#L191) at line 191
+## Statement of `detOn_top`
 
-~~~lean
-theorem ArtinGalois.LocalConstantReductions.nFunGam_holds : ArtinGalois.LocalConstantReductions.NFunGam := fun hP hLLC =>
-~~~
+In this directory, [FunctionalFamilies.GammaQuotient](GammaQuotient.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SumsTensorsInductions.lean](SumsTensorsInductions.lean#L219) at line 219
+- $( A : \mathsf{Mat} \thinspace n )$
 
-~~~lean
-theorem ArtinGalois.LocalConstantReductions.nFunSum_holds : ArtinGalois.LocalConstantReductions.NFunSum := by
-~~~
+The conclusion is
+
+$$
+\mathsf{detOn} \thinspace A \thinspace \top = A . \mathsf{det}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem detOn_top
+    (A : Mat n) :
+    detOn A ⊤ = A.det
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HomSpaces"]
+    m1["GammaQuotient"]
+    m2["ArchimedeanEquality"]
+    m3["MultiplicityIdentity"]
+    m4["Assembly"]
+    m5["StepBound"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[WeilDeligne.HomSpaces](../../GaloisRepresentations/WeilDeligne/HomSpaces.lean) · [FunctionalFamilies.GammaQuotient](GammaQuotient.lean) · [LocalComparison.ArchimedeanEquality](../LocalComparison/ArchimedeanEquality.lean) · [LocalComparison.MultiplicityIdentity](../LocalComparison/MultiplicityIdentity.lean) · [Layers.Assembly](../../../SolubleLayers/Main/Layers/Assembly.lean) · [ConductorBounds.StepBound](../../../SolubleLayers/AutomorphicForms/ConductorBounds/StepBound.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [FunctionalFamilies/GammaQuotient](GammaQuotient.lean) → [InductionBaseChange/Main](../../Assembly/InductionBaseChange/Main.lean) |
 | AutomorphicForms | 2 | [FunctionalFamilies/SumsTensorsInductions](SumsTensorsInductions.lean) → [AbelianTwists/CharacterMultiplicities](../../AutomorphicForms/AbelianTwists/CharacterMultiplicities.lean) |
 | BrauerInduction | 2 | [FunctionalFamilies/GammaQuotient](GammaQuotient.lean) → [BrauerInduction/TwistedMultiplicities](../BrauerInduction/TwistedMultiplicities.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

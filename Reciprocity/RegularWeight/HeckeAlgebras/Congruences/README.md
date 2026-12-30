@@ -16,17 +16,49 @@ One exit from this directory is [LyingOver](LyingOver.lean), imported by [Automo
 
 [Congruences/LyingOver](LyingOver.lean) → [UnitaryCuspForms/GenericSatakeValues](../../AutomorphicForms/UnitaryCuspForms/GenericSatakeValues.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LyingOver.lean](LyingOver.lean#L810) at line 810
+## Statement of `tri_add`
 
-~~~lean
-theorem leviSatakeLyingOver_holds : LeviSatakeLyingOver₂ := HeckeLyingOver.leviSatakeLyingOver
-~~~
+In this directory, [Congruences.LyingOver](LyingOver.lean#L498) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrobeniusTrace.lean](FrobeniusTrace.lean#L578) at line 578
+- $( i \thinspace j : \mathbb{N} )$
 
-~~~lean
-theorem tr_mul (ι : K ≃+* ℂ) (M : Matrix (Fin (2 * m)) (Fin (2 * m)) K) (t : Fin m → K)
-~~~
+The conclusion is
+
+$$
+\mathsf{tri} \thinspace ( i + j ) = \mathsf{tri} \thinspace i + \mathsf{tri} \thinspace j + i \cdot j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tri_add
+    (i j : ℕ) :
+    tri (i + j) = tri i + tri j + i * j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MonicFactorIntegrality"]
+    m1["LyingOver"]
+    m2["Statement"]
+    m3["MatricesFromTraces"]
+    m4["Part01"]
+    m5["GenericSatakeValues"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Congruences.MonicFactorIntegrality](MonicFactorIntegrality.lean) · [Congruences.LyingOver](LyingOver.lean) · [LocalLiftingRings.Statement](../../../../Functoriality/SmallRank/GaloisRepresentations/LocalLiftingRings/Statement.lean) · [TraceLimits.MatricesFromTraces](../../GaloisRepresentations/TraceLimits/MatricesFromTraces.lean) · [Congruences.Part01](Part01.lean) · [UnitaryCuspForms.GenericSatakeValues](../../AutomorphicForms/UnitaryCuspForms/GenericSatakeValues.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 2 | [Congruences/LyingOver](LyingOver.lean) → [UnitaryCuspForms/GenericSatakeValues](../../AutomorphicForms/UnitaryCuspForms/GenericSatakeValues.lean) |
 | Assembly | 1 | [Congruences/ChainRingValuation](ChainRingValuation.lean) → [LocalGlobalCompatibility/AllWeightsConditional](../../Assembly/LocalGlobalCompatibility/AllWeightsConditional.lean) |
 | SatakeValues | 1 | [Congruences/Part01](Part01.lean) → [SatakeValues/FirstHeckeOperator](../SatakeValues/FirstHeckeOperator.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

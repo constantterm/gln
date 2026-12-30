@@ -16,17 +16,49 @@ One exit from this directory is [Statements](Statements.lean), imported by [Asse
 
 [LatticeReduction/Statements](Statements.lean) → [Automorphy/Main](../../../Assembly/Automorphy/Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L13) at line 13
+## Statement of `one_map_integralEmbedding`
 
-~~~lean
-def ChartZeroIn : Prop := ∀ (p N : ℕ) [Fact p.Prime] (K R ι : Type) [Fintype ι] [Field K] [NumberField K] [CommRing R]
-~~~
+In this directory, [LatticeReduction.InducedTower](InducedTower.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L15) at line 15
+- $( \sigma : \mathsf{Emb} \thinspace p \thinspace L )$
 
-~~~lean
-def towerHeckeOperator {R : ℕ → Type} [∀ j, CommRing (R j)] (x : Sh.StageRingProduct R →+* PadicAlgCl p) (Tw : Sh.Tower D.N 𝔫.K R) (k : FixedTameHeckeIndex S) :
-~~~
+Here $\mathbf{N1}$ denotes `integralEmbedding`.
+
+The conclusion is
+
+$$
+( 1 : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace L ) . \mathsf{val} . \mathsf{map} \thinspace ( \mathbf{N1} \thinspace \sigma ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_map_integralEmbedding
+    (σ : Emb p L) :
+    (1 : GL (Fin N) L).val.map (integralEmbedding σ) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["InducedTower"]
+    m2["MemLp"]
+    m3["Existence"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LatticeReduction.Statements](Statements.lean) · [LatticeReduction.InducedTower](InducedTower.lean) · [Compatibility.MemLp](../../../../../ForMathlib/Compatibility/MemLp.lean) · [Block.Existence](../../../../AllFields/EveryField/Analysis/Block/Existence.lean) · [Automorphy.Main](../../../Assembly/Automorphy/Main.lean)
 
 ## Files here
 
@@ -68,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TensorLattice | 2 | [LatticeReduction/Statements](Statements.lean) → [TensorLattice/CompactInductionStatements](../TensorLattice/CompactInductionStatements.lean) |
 | AlgebraicModule | 1 | [LatticeReduction/Statements](Statements.lean) → [AlgebraicModule/Statements](../AlgebraicModule/Statements.lean) |
 | HomologicalAlgebra | 1 | [LatticeReduction/Defs](Defs.lean) → [CharacteristicZeroChains/Statement](../../../HomologicalAlgebra/CharacteristicZeroChains/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

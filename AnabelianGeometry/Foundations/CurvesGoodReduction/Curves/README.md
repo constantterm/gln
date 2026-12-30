@@ -16,17 +16,52 @@ One exit from this directory is [BasicProperties](BasicProperties.lean), importe
 
 [Curves/BasicProperties](BasicProperties.lean) → [KummerCoverReduction/Genus](../../Curves/KummerCoverReduction/Genus.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BasicProperties.lean](BasicProperties.lean#L9) at line 9
+## Statement of `CPMove_mem`
 
-~~~lean
-theorem CBaseT_base : CurveBasicProperties.{0} := CPBase_main CPDeg1_main finrank_kaehler_funField_eq_one
-~~~
+In this directory, [Curves.MovingLemma](MovingLemma.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PrincipalDegreeZero.lean](PrincipalDegreeZero.lean#L64) at line 64
+- $( D : \mathsf{HDiv} \thinspace k \thinspace F )$
 
-~~~lean
-theorem principal_degree_zero_of_riemannRoch : PrincipalDegreeZeroOfBaseFacts.{0} := principalDegreeZeroOfBaseFacts_holds
-~~~
+- $( f : F )$
+
+The conclusion is
+
+$$
+f \in \mathsf{LSp} \thinspace D \leftrightarrow \mathsf{InL} \thinspace D \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem CPMove_mem
+    (D : HDiv k F)
+    (f : F) :
+    f ∈ LSp D ↔ InL D f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BasicProperties"]
+    m1["MovingLemma"]
+    m2["Spaces"]
+    m3["Main"]
+    m4["RiemannRochSpace"]
+    m5["QuotientStatement"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[CurveStatements.BasicProperties](../CurveStatements/BasicProperties.lean) · [Curves.MovingLemma](MovingLemma.lean) · [HyperellipticRiemannRoch.Spaces](../../Curves/Curves/HyperellipticRiemannRoch/Spaces.lean) · [WeilPairing.Main](../../Curves/Curves/WeilPairing/Main.lean) · [NormalityGenus.RiemannRochSpace](../../Curves/Curves/NormalityGenus/RiemannRochSpace.lean) · [PicardTorsion.QuotientStatement](../../Curves/Curves/PicardTorsion/QuotientStatement.lean)
 
 ## Files here
 
@@ -66,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelianVarieties | 24 | [Curves/BasicProperties](BasicProperties.lean) → [TorsionZeroCount/AbelJacobi](../../AbelianVarieties/TorsionZeroCount/AbelJacobi.lean) |
 | Valuations | 16 | [Curves/BasicProperties](BasicProperties.lean) → [FundamentalIdentity/SinglePole](../../Valuations/FundamentalIdentity/SinglePole.lean) |
 | Ordinarity | 14 | [Curves/BasicProperties](BasicProperties.lean) → [OrdinaryCover/Main](../../Ordinarity/OrdinaryCover/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

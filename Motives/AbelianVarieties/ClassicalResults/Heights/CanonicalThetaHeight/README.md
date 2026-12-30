@@ -16,17 +16,50 @@ One exit from this directory is [WeilHeights](WeilHeights.lean), imported by [Ab
 
 [CanonicalThetaHeight/WeilHeights](WeilHeights.lean) → [PeriodTheorem/Main](../../AbelianVarieties/PeriodTheorem/Main.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [WeilHeights.lean](WeilHeights.lean#L60) at line 60
+## Statement of `pr_eq_zero_iff_mem_lattice`
 
-~~~lean
-theorem lHt : LHt := by
-~~~
+In this directory, [CanonicalThetaHeight.FrobeniusFixedPoint](FrobeniusFixedPoint.lean#L106) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Independence.lean](Independence.lean#L11) at line 11
+- $\lbrace \Omega : \mathsf{Period} \thinspace g \rbrace$
 
-~~~lean
-theorem hAny (H : LHt) : ThetaHeightWellDefinedNonneg := by
-~~~
+- $\lbrace w : E \thinspace g \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{pr} \thinspace \Omega \thinspace w = 0 \leftrightarrow \exists a , \mathsf{lat} \thinspace \Omega \thinspace a = w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pr_eq_zero_iff_mem_lattice
+    {Ω : Period g}
+    {w : E g} :
+    pr Ω w = 0 ↔ ∃ a, lat Ω a = w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["FrobeniusFixedPoint"]
+    m2["HolomorphicMapLinear"]
+    m3["ValuationRing"]
+    m4["CanonicalLiftHeight"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CanonicalThetaHeight.Defs](Defs.lean) · [CanonicalThetaHeight.FrobeniusFixedPoint](FrobeniusFixedPoint.lean) · [SiegelFamily.HolomorphicMapLinear](../../ModuliSpaces/SiegelFamily/HolomorphicMapLinear.lean) · [VersalFamily.ValuationRing](../../Families/VersalFamily/ValuationRing.lean) · [CanonicalThetaHeight.CanonicalLiftHeight](CanonicalLiftHeight.lean)
 
 ## Files here
 
@@ -84,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AbelianVarieties | 17 | [CanonicalThetaHeight/Independence](Independence.lean) → [PeriodTheorem/Main](../../AbelianVarieties/PeriodTheorem/Main.lean) |
 | CanonicalLifts | 7 | [CanonicalThetaHeight/CanonicalLiftHeight](CanonicalLiftHeight.lean) → [CanonicalLifts/OfThetaConstants](../CanonicalLifts/OfThetaConstants.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,58 @@ One exit from this directory is [Main](Main.lean), imported by [Character/Cover/
 
 [Sheets/Main](Main.lean) → [Cover/Existence](../Existence.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `nearPrimes_mono`
 
-~~~lean
-theorem IsList.exists_readsList {Ω : Type} [Field Ω] [CharZero Ω] [IsGalois ℚ Ω] [IsAlgClosed Ω] {ℓ : ℕ} [Fact ℓ.Prime]
-~~~
+In this directory, [Sheets.Defs](Defs.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L30) at line 30
+- $\lbrace U \thinspace U^{\prime} : \mathsf{Subgroup} \thinspace \mathsf{Gal} ( \Omega / \mathbb{Q} ) \rbrace$
 
-~~~lean
-theorem nearPrimes_mem {U : Subgroup Gal(Ω/ℚ)} (normal : U.Normal) (isOpen : IsOpen (U : Set Gal(Ω/ℚ)))
-~~~
+- $\lbrace \varepsilon \thinspace \varepsilon^{\prime} : \mathbb{R} \rbrace$
+
+- $( \mathsf{le} : U \le U^{\prime} )$
+
+- $( \mathsf{le}^{\prime} : \varepsilon \le \varepsilon^{\prime} )$
+
+The conclusion is
+
+$$
+\mathsf{nearPrimes} \thinspace \sigma \thinspace \mathsf{bad} \thinspace w \thinspace \mathsf{list} \thinspace U \thinspace \varepsilon \subseteq \mathsf{nearPrimes} \thinspace \sigma \thinspace \mathsf{bad} \thinspace w \thinspace \mathsf{list} \thinspace U^{\prime} \thinspace \varepsilon^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nearPrimes_mono
+    {U U' : Subgroup Gal(Ω/ℚ)}
+    {ε ε' : ℝ}
+    (le : U ≤ U')
+    (le' : ε ≤ ε') :
+    nearPrimes σ bad w list U ε ⊆ nearPrimes σ bad w list U' ε'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cover.Defs"]
+    m1["Sheets.Defs"]
+    m2["Marks.Defs"]
+    m3["PositiveDensity"]
+    m4["LargePrimes"]
+    m5["FineSequence"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Cover.Defs](../Defs.lean) · [Sheets.Defs](Defs.lean) · [Marks.Defs](../../../MonodromyGroup/Marks/Defs.lean) · [Cover.PositiveDensity](../PositiveDensity.lean) · [Cover.LargePrimes](../LargePrimes.lean) · [Limit.FineSequence](../../../FineMarks/Limit/FineSequence.lean)
 
 ## Files here
 
@@ -58,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FineMarks | 1 | [Sheets/Defs](Defs.lean) → [Limit/FineSequence](../../../FineMarks/Limit/FineSequence.lean) |
 | LargePrimes.lean | 1 | [Sheets/Defs](Defs.lean) → [Cover/LargePrimes](../LargePrimes.lean) |
 | PositiveDensity.lean | 1 | [Sheets/Defs](Defs.lean) → [Cover/PositiveDensity](../PositiveDensity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

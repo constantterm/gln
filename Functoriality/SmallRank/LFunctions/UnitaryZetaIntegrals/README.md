@@ -16,17 +16,52 @@ One exit from this directory is [Statements02](Statements02.lean), imported by [
 
 [UnitaryZetaIntegrals/Statements02](Statements02.lean) → [UnitaryLift/LiftStatements](../../AutomorphicForms/UnitaryLift/LiftStatements.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statements02.lean](Statements02.lean#L1602) at line 1602
+## Statement of `phi_supp`
 
-~~~lean
-theorem tQ : QuotientIntegralFormula := fun _ _ _ _ _ _ _ _ _ _ _ hN ho hc hG hR =>
-~~~
+In this directory, [UnitaryZetaIntegrals.ExtensionByZero](ExtensionByZero.lean#L678) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AdditiveCharacter.lean](AdditiveCharacter.lean#L145) at line 145
+- $\lbrace g \rbrace$
 
-~~~lean
-theorem tUnrE : UnramifiedCMComparison := PsiA.tUnrE
-~~~
+- $( h : \mathsf{phi} \thinspace J \thinspace W \thinspace f \thinspace g \ne 0 )$
+
+The conclusion is
+
+$$
+\exists x , \exists j \in J , g = \mathsf{emb} \thinspace x \cdot j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem phi_supp
+    {g}
+    (h : phi J W f g ≠ 0) :
+    ∃ x, ∃ j ∈ J, g = emb x * j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements02"]
+    m1["ExtensionByZero"]
+    m2["ModuliOfLinearMaps"]
+    m3["QuotientIntegrals"]
+    m4["WhittakerGrowth<br/>Rationality"]
+    m5["PermutingSatake<br/>Parameters"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[UnitaryZetaIntegrals.Statements02](Statements02.lean) · [UnitaryZetaIntegrals.ExtensionByZero](ExtensionByZero.lean) · [UnitaryZetaIntegrals.ModuliOfLinearMaps](ModuliOfLinearMaps.lean) · [UnitaryZetaIntegrals.QuotientIntegrals](QuotientIntegrals.lean) · [UnitaryZetaIntegrals.WhittakerGrowthRationality](WhittakerGrowthRationality.lean) · [GindikinKarpelevich.PermutingSatakeParameters](../../PadicGroups/GindikinKarpelevich/PermutingSatakeParameters.lean)
 
 ## Files here
 
@@ -79,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | UnitaryUnfolding | 9 | [UnitaryZetaIntegrals/ArchimedeanNonvanishing](ArchimedeanNonvanishing.lean) → [UnitaryUnfolding/GeneralLinearSide](../UnitaryUnfolding/GeneralLinearSide.lean) |
 | Assembly | 7 | [UnitaryZetaIntegrals/ArchimedeanNonvanishing](ArchimedeanNonvanishing.lean) → [UnitaryBaseChange/ConditionalZetaIntegralTheorems](../../Assembly/UnitaryBaseChange/ConditionalZetaIntegralTheorems.lean) |
 | Reciprocity | 4 | [UnitaryZetaIntegrals/Statements](Statements.lean) → [Lift/Defs](../../../../Reciprocity/FontaineMazur/Automorphy/Twists/Lift/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

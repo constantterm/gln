@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [Transitivity/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `mul_permMatrix_apply₆`
 
-~~~lean
-theorem main : St_k2 → SmoothNormPolynomialGrowth → ExponentListShiftRules → St_flat → St_hint → LastColumnRestrictionBounds → St_Ndp → ArchimedeanRankinSelberg.JacquetIntegralConvergenceBound → St_tr1 …
-~~~
+In a related module on the import path, [Sorting.BruhatDecay](../Sorting/BruhatDecay.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SuperdiagonalContinuity.lean](SuperdiagonalContinuity.lean#L60) at line 60
+- $( \pi : \mathsf{Equiv} . \mathsf{Perm} \thinspace ( \mathsf{Fin} \thinspace n ) )$
 
-~~~lean
-theorem sup_cont : Continuous (fun g : GL (Fin n) 𝕜 => sup 0 g) := by
-~~~
+- $( g : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace \mathbb{C} )$
+
+- $( a \thinspace b : \mathsf{Fin} \thinspace n )$
+
+The conclusion is
+
+$$
+( g \cdot \mathsf{pm} \thinspace \pi ) . \mathsf{val} \thinspace a \thinspace ( \pi \thinspace b ) = g . \mathsf{val} \thinspace a \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mul_permMatrix_apply₆
+    (π : Equiv.Perm (Fin n))
+    (g : GL (Fin n) ℂ)
+    (a b : Fin n) :
+    (g * pm π).val a (π b) = g.val a b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SuperdiagonalContinuity"]
+    m1["BruhatDecay"]
+    m2["Determinant"]
+    m3["UnipotentCoordinates"]
+    m4["OppositeCell"]
+    m5["ShiftedExponents"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[Transitivity.SuperdiagonalContinuity](SuperdiagonalContinuity.lean) · [Sorting.BruhatDecay](../Sorting/BruhatDecay.lean) · [LastRowIntegration.Determinant](../../ArchimedeanParameters/LastRowIntegration/Determinant.lean) · [HaarMeasure.UnipotentCoordinates](../../ArchimedeanWhittakerIntegrals/HaarMeasure/UnipotentCoordinates.lean) · [BigCell.OppositeCell](../BigCell/OppositeCell.lean) · [Transitivity.ShiftedExponents](ShiftedExponents.lean)
 
 ## Files here
 
@@ -62,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryPlace | 1 | [Transitivity/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | JacquetIntegral | 1 | [Transitivity/ShiftedExponents](ShiftedExponents.lean) → [JacquetIntegral/Holomorphy](../JacquetIntegral/Holomorphy.lean) |
 | JacquetShalikaTransform | 1 | [Transitivity/SuperdiagonalContinuity](SuperdiagonalContinuity.lean) → [JacquetShalikaTransform/CellTranslation](../JacquetShalikaTransform/CellTranslation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

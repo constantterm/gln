@@ -16,17 +16,47 @@ One exit from this directory is [ModuloPrime/Family/Entropy](ModuloPrime/Family/
 
 [Family/Entropy](ModuloPrime/Family/Entropy.lean) → [Registers/EntropyCone](../../Reciprocity/FontaineMazur/Registers/EntropyCone.lean) → … 4 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [ModuloPrime/Family/Entropy.lean](ModuloPrime/Family/Entropy.lean#L193) at line 193
+## Statement of `forall_site`
 
-~~~lean
-theorem dist_info_le_of_factorsThrough {V : SampleSpace → γ} (hZ : IsLocal Z) (hZ' : IsLocal Z')
-~~~
+In this subtree, [Profile.Copies](Model/Gaussian/Profile/Copies.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Foundations/Filtration/LatticePairing.lean](Foundations/Filtration/LatticePairing.lean#L96) at line 96
+- $\lbrace p : \mathsf{Site} \to \mathsf{Prop} \rbrace$
 
-~~~lean
-theorem tendsto_degreeChange_ofTower {S} {A : ∀ n, L' n} {C : ℝ}
-~~~
+The conclusion is
+
+$$
+( \forall n , p \thinspace n ) \leftrightarrow \forall a \thinspace m , p \thinspace ( \mathsf{siteCopy} \thinspace a \thinspace m )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem forall_site
+    {p : Site → Prop} :
+    (∀ n, p n) ↔ ∀ a m, p (siteCopy a m)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Profile.Basic"]
+    m1["Copies"]
+    m2["Model.Basic"]
+    m3["ConditionalProjection"]
+    m4["Frame"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Profile.Basic](Model/Gaussian/Profile/Basic.lean) · [Profile.Copies](Model/Gaussian/Profile/Copies.lean) · [Model.Basic](Model/Gaussian/Model/Basic.lean) · [Model.ConditionalProjection](Model/Gaussian/Model/ConditionalProjection.lean) · [Profile.Frame](Model/Gaussian/Profile/Frame.lean)
 
 ## Subdirectories
 
@@ -60,5 +90,3 @@ theorem tendsto_degreeChange_ofTower {S} {A : ∀ n, L' n} {C : ℝ}
 | Reciprocity | 51 | [Filtration/BusemannPairing](Foundations/Filtration/BusemannPairing.lean) → [Traces/Model](../../Reciprocity/FontaineMazur/Traces/Model.lean) |
 | AutomorphicForms | 13 | [Adelic/Reduction](Model/Adelic/Reduction.lean) → [Model/ProfileLaw](../../AutomorphicForms/EigenvalueOneQuarter/Model/ProfileLaw.lean) |
 | AbcConjecture | 2 | [SerreUniformity/Uniformity](Corollaries/SerreUniformity/Uniformity.lean) → [Proof/SerreUniformityQuestion](../../AbcConjecture/SerreUniformity/Proof/SerreUniformityQuestion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

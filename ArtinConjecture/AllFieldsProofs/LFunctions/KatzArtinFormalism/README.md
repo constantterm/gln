@@ -16,17 +16,50 @@ One exit from this directory is [LValueStatements](LValueStatements.lean), impor
 
 [KatzArtinFormalism/LValueStatements](LValueStatements.lean) → [IdeleNorms/LocalNormIndexStatement](../../ClassFieldTheory/IdeleNorms/LocalNormIndexStatement.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LValueStatements.lean](LValueStatements.lean#L9) at line 9
+## Statement of `characterRiemannSum_add`
 
-~~~lean
-def HeadCount : Prop :=
-~~~
+In this directory, [KatzArtinFormalism.MeasureValues](MeasureValues.lean#L93) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwistProductStatement.lean](TwistProductStatement.lean#L9) at line 9
+- $( U : \mathsf{OpenSubgroup} \thinspace G )$
 
-~~~lean
-def HeadTwistProd : Prop :=
-~~~
+- $( x \thinspace y )$
+
+The conclusion is
+
+$$
+\mathsf{rs} \thinspace \chi \thinspace U \thinspace ( x + y ) = \mathsf{rs} \thinspace \chi \thinspace U \thinspace x + \mathsf{rs} \thinspace \chi \thinspace U \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem characterRiemannSum_add
+    (U : OpenSubgroup G)
+    (x y) :
+    rs χ U (x + y) = rs χ U x + rs χ U y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["MeasureValues"]
+    m2["GroupDeterminant"]
+    m3["Reduction"]
+    m4["RiemannSums"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[KatzMeasure.Defs](../KatzMeasure/Defs.lean) · [KatzArtinFormalism.MeasureValues](MeasureValues.lean) · [KatzArtinFormalism.GroupDeterminant](GroupDeterminant.lean) · [KatzMeasure.Reduction](../KatzMeasure/Reduction.lean) · [KatzUniqueness.RiemannSums](../KatzUniqueness/RiemannSums.lean)
 
 ## Files here
 
@@ -68,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EulerProductFactorisation | 10 | [KatzArtinFormalism/LValueStatements](LValueStatements.lean) → [EulerProductFactorisation/FrobeniusValueStatement](../EulerProductFactorisation/FrobeniusValueStatement.lean) |
 | KatzMeasure | 5 | [KatzArtinFormalism/GroupDeterminant](GroupDeterminant.lean) → [KatzMeasure/Reduction](../KatzMeasure/Reduction.lean) |
 | AllFields | 1 | [KatzArtinFormalism/Statement](Statement.lean) → [RankOne/IdeleTransport](../../../AllFields/RankOne/IdeleTransport.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

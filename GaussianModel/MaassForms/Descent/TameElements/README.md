@@ -16,17 +16,55 @@ One exit from this directory is [Oscillation](Oscillation.lean), imported by [Al
 
 [TameElements/Oscillation](Oscillation.lean) → [Base/Defs](../../../AllRanks/Base/Defs.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Oscillation.lean](Oscillation.lean#L188) at line 188
+## Statement of `exists_sites`
 
-~~~lean
-protected theorem tr (g : G) : Equicontinuous v fun n => v.tr g (A n) := (equicontinuous_iff fun n => v.subbundle_translate g (a n)).2 fun ε p => by
-~~~
+In this directory, [TameElements.Oscillation](Oscillation.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CoordinateAlgebra.lean](CoordinateAlgebra.lean#L35) at line 35
+- $\lbrace L : \mathsf{Lin} \rbrace$
 
-~~~lean
-theorem Elements.realises {𝒯 : Tame G k₀ R} {e : G ≃ₜ* G} {ρ : SitedFieldEmbedding R S.Ω} {j : SitedFieldEmbedding k₀ S.Ω} {φ : Frobenius k₀} (c : j.range ≤ S.v.const)
-~~~
+- $[ \mathsf{Sited} \thinspace L ]$
+
+- $( A : L . \mathsf{Sub} \thinspace \iota )$
+
+The conclusion is
+
+$$
+\exists R : \mathsf{Set} \thinspace \mathsf{Site} , R . \mathsf{Countable} \land \mathsf{On} \thinspace R \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_sites
+    {L : Lin}
+    [Sited L]
+    (A : L.Sub ι) :
+    ∃ R : Set Site, R.Countable ∧ On R A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MarkedSections"]
+    m1["Oscillation"]
+    m2["Coordinates"]
+    m3["Family"]
+    m4["Reads"]
+    m5["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Curve.MarkedSections](../../Curve/MarkedSections.lean) · [TameElements.Oscillation](Oscillation.lean) · [Descent.Coordinates](../Coordinates.lean) · [TameElements.Family](Family.lean) · [TameElements.Reads](Reads.lean) · [Base.Defs](../../../AllRanks/Base/Defs.lean)
 
 ## Files here
 
@@ -62,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllRanks | 4 | [TameElements/Oscillation](Oscillation.lean) → [Base/Defs](../../../AllRanks/Base/Defs.lean) |
 | Conclusion | 1 | [TameElements/Family](Family.lean) → [Conclusion/Families](../Conclusion/Families.lean) |
 | Main.lean | 1 | [TameElements/Main](Main.lean) → [Descent/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

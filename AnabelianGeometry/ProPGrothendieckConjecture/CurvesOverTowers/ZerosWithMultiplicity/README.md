@@ -16,17 +16,48 @@ One exit from this directory is [CountOfZeros](CountOfZeros.lean), imported by [
 
 [ZerosWithMultiplicity/CountOfZeros](CountOfZeros.lean) → [Lemmas/Part17](../../LemmasTwo/Part20/Part02/Lemmas/Part17.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CountOfZeros.lean](CountOfZeros.lean#L196) at line 196
+## Statement of `localForm_residue_eq_zero_of_sheet`
 
-~~~lean
-theorem zd_4 (p2 : p ≠ 2) {e r c} (hy : A.IsHyperbolic₂) (c0 : A.C = ∅ ∨ A.C4) (er : A.RankCuspCondition r c) (hz : A.IsPadicClass p e) (nz : ¬ IsClassWithoutForm A e) (po : ∀ V ∈ A.C, ¬ A.Z0 V e) : ∃ (…
-~~~
+In this directory, [ZerosWithMultiplicity.VanishingForms](VanishingForms.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [VanishingForms.lean](VanishingForms.lean#L171) at line 171
+- $\lbrace e \thinspace c \thinspace \varphi \rbrace$
 
-~~~lean
-theorem zeroLocus_condition_of_stabilizer {g : X.Ω} (y1 : ∀ s ∈ A.J, s g = g) (y2 : ∀ s ∈ X.PointwiseFixingSubgroup (insert f X.ConstantField₃), s g = g → s ∈ A.J) (y : ℂ_[p]) : zlC A f y ε := by
-~~~
+- $( o : A . \mathsf{Lo} \thinspace t \thinspace V \thinspace \rho \thinspace b \thinspace e \thinspace c \thinspace \varphi )$
+
+The conclusion is
+
+$$
+c = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem localForm_residue_eq_zero_of_sheet
+    {e c φ}
+    (o : A.Lo t V ρ b e c φ) :
+    c = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CuspPoles"]
+    m1["VanishingForms"]
+    m2["GeometricRank"]
+    m3["CountOfZeros"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Statements.CuspPoles](../Statements/CuspPoles.lean) · [ZerosWithMultiplicity.VanishingForms](VanishingForms.lean) · [MainTheorems.GeometricRank](../MainTheorems/GeometricRank.lean) · [ZerosWithMultiplicity.CountOfZeros](CountOfZeros.lean)
 
 ## Files here
 
@@ -53,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LemmasTwo | 1 | [ZerosWithMultiplicity/CountOfZeros](CountOfZeros.lean) → [Lemmas/Part17](../../LemmasTwo/Part20/Part02/Lemmas/Part17.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

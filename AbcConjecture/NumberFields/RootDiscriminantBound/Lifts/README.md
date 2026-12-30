@@ -16,17 +16,47 @@ One exit from this directory is [BaseIntegerLifts](BaseIntegerLifts.lean), impor
 
 [Lifts/BaseIntegerLifts](BaseIntegerLifts.lean) → [RootDiscriminantBound/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BaseIntegerLifts.lean](BaseIntegerLifts.lean#L142) at line 142
+## Statement of `loss_nonneg`
 
-~~~lean
-theorem baseLiftsOf : BaseLiftsOf := by
-~~~
+In this directory, [Lifts.OrderLowering](OrderLowering.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L149) at line 149
+- $( \mathsf{hU} : L . \mathsf{Units} )$
 
-~~~lean
-theorem liftBasicOf : LiftBasicOf := by
-~~~
+The conclusion is
+
+$$
+0 \le L . \mathsf{loss}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem loss_nonneg
+    (hU : L.Units) :
+    0 ≤ L.loss
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StageHypotheses"]
+    m1["OrderLowering"]
+    m2["Main"]
+    m3["Calculus"]
+    m4["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[RootDiscriminantBound.StageHypotheses](../StageHypotheses.lean) · [Lifts.OrderLowering](OrderLowering.lean) · [RootDiscriminantBound.Main](../Main.lean) · [RelativeDiscriminant.Calculus](../../RelativeDiscriminant/Calculus.lean) · [RootDiscriminantBound.Assembly](../Assembly.lean)
 
 ## Files here
 
@@ -74,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 16 | [Lifts/BaseIntegerLifts](BaseIntegerLifts.lean) → [RootDiscriminantBound/Main](../Main.lean) |
 | Parameters | 1 | [Lifts/OrderExchangeInequalities](OrderExchangeInequalities.lean) → [Parameters/AuxiliaryPrime](../Parameters/AuxiliaryPrime.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [WeightsAndCMType](WeightsAndCMType.lean), impor
 
 [Monodromy/WeightsAndCMType](WeightsAndCMType.lean) → [DiagonalPoints/DeepSubgroups](../../PadicHodgeTheory/DiagonalPoints/DeepSubgroups.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WeightsAndCMType.lean](WeightsAndCMType.lean#L629) at line 629
+## Statement of `out_L`
 
-~~~lean
-theorem isPotCrystallineWithWeights_box (hB : CrystallineOverP₂) {p : ℕ} [Fact p.Prime] (hL : PadicHodge.T.HodgeTateDeRhamProperties p) {ι : Ql p ≃+* ℂ} {K : Fld} [NumberField K]
-~~~
+In this directory, [Monodromy.Automorphy](Automorphy.lean#L99) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L1325) at line 1325
+- $\lbrace s : G \rbrace$
 
-~~~lean
-theorem tgt : PolarisedTargetOverFunctionField := by
-~~~
+- $( \mathsf{hs} : s \in \mathsf{Gal} \thinspace ( \mathsf{kp} \thinspace k ) )$
+
+- $( \mathsf{sn} : s \notin \mathsf{Gal} \thinspace k )$
+
+The conclusion is
+
+$$
+s \in \mathsf{Gal} \thinspace ( \mathsf{kp} \thinspace L ) \land s \notin \mathsf{Gal} \thinspace L
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma out_L
+    {s : G}
+    (hs : s ∈ Gal (kp k))
+    (sn : s ∉ Gal k) :
+    s ∈ Gal (kp L) ∧ s ∉ Gal L
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Automorphy"]
+    m2["FromCohomology"]
+    m3["MainTheorems"]
+    m4["PicardLefschetz<br/>Unipotence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Monodromy.Statement](Statement.lean) · [Monodromy.Automorphy](Automorphy.lean) · [TensorProduct.FromCohomology](../../../../Functoriality/SmallRank/Assembly/TensorProduct/FromCohomology.lean) · [LocalLanglands.MainTheorems](../../../../Functoriality/SmallRank/PadicGroups/LocalLanglands/MainTheorems.lean) · [Monodromy.PicardLefschetzUnipotence](PicardLefschetzUnipotence.lean)
 
 ## Files here
 
@@ -67,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 2 | [Monodromy/WeightsAndCMType](WeightsAndCMType.lean) → [AutomorphyLifting/SecondLifting](../../AutomorphicForms/AutomorphyLifting/SecondLifting.lean) |
 | NumberFields | 2 | [Monodromy/WeightsAndCMType](WeightsAndCMType.lean) → [CyclicTowers/ResidueBoundSplitField](../../NumberFields/CyclicTowers/ResidueBoundSplitField.lean) |
 | LinearAlgebra | 1 | [Monodromy/WeightsAndCMType](WeightsAndCMType.lean) → [JordanTypes/EigenspaceDimensions](../../LinearAlgebra/JordanTypes/EigenspaceDimensions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

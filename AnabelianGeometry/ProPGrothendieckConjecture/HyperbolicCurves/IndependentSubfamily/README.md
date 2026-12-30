@@ -16,11 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [HyperbolicCurves
 
 [IndependentSubfamily/Main](Main.lean) → [HomTheorem/Statement](../HomTheorem/Statement.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L19) at line 19
+## Statement of `co_one`
 
-~~~lean
-theorem existsFormMatrix_reduction (co : RestrictionCompositionFormRules) : ExistsFormMatrix := by
-~~~
+In a related module on the import path, [OpenSubgroupRestriction.Main](../OpenSubgroupRestriction/Main.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( h : \mathbf{N1} \thinspace X \thinspace t \thinspace B \thinspace J \thinspace \pi )$
+
+Here $\mathbf{N1}$ denotes `IsUnramifiedContinuousMap`.
+
+The conclusion is
+
+$$
+\pi \thinspace 1 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem co_one
+    (h : IsUnramifiedContinuousMap X t B J π) :
+    π 1 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenSubgroup<br/>Restriction.Main"]
+    m1["Independent<br/>Subfamily.Main"]
+    m2["WeightCriterion.Main"]
+    m3["Statement"]
+    m4["ValuesOfFamily"]
+    m5["PolesAtCuspsLemmas"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[OpenSubgroupRestriction.Main](../OpenSubgroupRestriction/Main.lean) · [IndependentSubfamily.Main](Main.lean) · [WeightCriterion.Main](../../SurfaceGroupActions/WeightCriterion/Main.lean) · [HomTheorem.Statement](../HomTheorem/Statement.lean) · [Genericity.ValuesOfFamily](../AffineCurves/Genericity/ValuesOfFamily.lean) · [Forms.PolesAtCuspsLemmas](../AffineCurves/Forms/PolesAtCuspsLemmas.lean)
 
 ## Files here
 
@@ -47,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AffineCurves | 2 | [IndependentSubfamily/Main](Main.lean) → [Genericity/ValuesOfFamily](../AffineCurves/Genericity/ValuesOfFamily.lean) |
 | HomTheorem | 1 | [IndependentSubfamily/Main](Main.lean) → [HomTheorem/Statement](../HomTheorem/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

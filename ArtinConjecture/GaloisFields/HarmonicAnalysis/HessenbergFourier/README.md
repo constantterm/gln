@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/ZetaCoc
 
 [HessenbergFourier/Main](Main.lean) → [ZetaCocycle/GodementJacquetGeneric](../../Assembly/ZetaCocycle/GodementJacquetGeneric.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L80) at line 80
+## Statement of `trace_hess`
 
-~~~lean
-theorem ArtinGalois.LocalZetaUnfolding.hessenbergFourier_holds : ArtinGalois.LocalZetaUnfolding.Hes := by
-~~~
+In this directory, [HessenbergFourier.UnipotentCoordinates](UnipotentCoordinates.lean#L135) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnipotentInverse.lean](UnipotentInverse.lean#L155) at line 155
+- $( h : \mathbf{N1} \thinspace n \to x . K )$
 
-~~~lean
-theorem integral_unipotentInverseCoords (D : LocalCorrespondence.Ms x) (G : (UnipotentIndex n → x.K) → ℂ) :
-~~~
+Here $\mathbf{N1}$ denotes `HessenbergIndex`, $\mathbf{N2}$ denotes `hessenbergTrace`.
+
+The conclusion is
+
+$$
+\mathsf{trace} \thinspace ( \mathsf{hess} \thinspace h ) = \mathbf{N2} \thinspace h
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem trace_hess
+    (h : HessenbergIndex n → x.K) :
+    trace (hess h) = hessenbergTrace h
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnipotentInverse"]
+    m1["UnipotentCoordinates"]
+    m2["IntegralAfterInversion"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[HessenbergFourier.UnipotentInverse](UnipotentInverse.lean) · [HessenbergFourier.UnipotentCoordinates](UnipotentCoordinates.lean) · [HessenbergFourier.IntegralAfterInversion](IntegralAfterInversion.lean) · [HessenbergFourier.Main](Main.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [HessenbergFourier/Main](Main.lean) → [ZetaCocycle/GodementJacquetGeneric](../../Assembly/ZetaCocycle/GodementJacquetGeneric.lean) |
 | RealGroups | 1 | [HessenbergFourier/MeasurePreservingMaps](MeasurePreservingMaps.lean) → [GindikinIntegral/HermitianCoordinates](../../RealGroups/GindikinIntegral/HermitianCoordinates.lean) |
 | SolubleLayers | 1 | [HessenbergFourier/Main](Main.lean) → [Assembly/GodementJacquet](../../../SolubleLayers/LinearMethod/Assembly/GodementJacquet.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

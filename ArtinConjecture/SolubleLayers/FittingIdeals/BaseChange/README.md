@@ -16,17 +16,42 @@ One exit from this directory is [Measures](Measures.lean), imported by [LinearMe
 
 [BaseChange/Measures](Measures.lean) → [FamilySlices/Defs](../../LinearMethod/FamilySlices/Defs.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Measures.lean](Measures.lean#L77) at line 77
+## Statement of `exists_lam_ne`
 
-~~~lean
-theorem laws (h : X.Laws) : X'.Laws where
-~~~
+In this directory, [BaseChange.Transpose](Transpose.lean#L71) gives the following theorem. Section variables and instances remain in scope.
 
-From [Matrices.lean](Matrices.lean#L89) at line 89
+The conclusion is
 
-~~~lean
-theorem imports (h : X.Imports) : X'.Imports := by
-~~~
+$$
+\exists M : \mathsf{Matrices} \thinspace X \thinspace S_{0} \thinspace e , M . \mathsf{lam} \ne - 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_lam_ne :
+    ∃ M : Matrices X S₀ e, M.lam ≠ -1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BasicData"]
+    m1["Transpose"]
+    m2["MatrixHypotheses"]
+    m3["MatrixExistence"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[FittingIdeals.BasicData](../BasicData.lean) · [BaseChange.Transpose](Transpose.lean) · [SliceData.MatrixHypotheses](../SliceData/MatrixHypotheses.lean) · [SliceData.MatrixExistence](../SliceData/MatrixExistence.lean)
 
 ## Files here
 
@@ -58,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LinearMethod | 2 | [BaseChange/Measures](Measures.lean) → [FamilySlices/Defs](../../LinearMethod/FamilySlices/Defs.lean) |
 | SliceData | 2 | [BaseChange/Matrices](Matrices.lean) → [SliceData/MatrixExistence](../SliceData/MatrixExistence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

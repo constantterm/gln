@@ -16,17 +16,54 @@ One exit from this directory is [SimultaneousAvoidance](SimultaneousAvoidance.le
 
 [ResidualHypotheses/SimultaneousAvoidance](SimultaneousAvoidance.lean) → [FontaineMazurCM/CompositeIrreducibility](../FontaineMazurCM/CompositeIrreducibility.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SimultaneousAvoidance.lean](SimultaneousAvoidance.lean#L773) at line 773
+## Statement of `mem_centralPreimage`
 
-~~~lean
-theorem torElOf : NonsplitTorusElementImplication := by
-~~~
+In this directory, [ResidualHypotheses.SimultaneousAvoidance](SimultaneousAvoidance.lean#L37) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statements.lean](Statements.lean#L428) at line 428
+- $\lbrace i : \iota \rbrace$
 
-~~~lean
-theorem omegaL : ModularityOverCMFields.M.OmegaL := ModularityOverCMFields.ResidualCharacterComparison.omegaOf ModularityOverCMFields.M.clFin
-~~~
+- $\lbrace g : \Gamma \rbrace$
+
+Here $\mathbf{N1}$ denotes `CentralPreimage`.
+
+The conclusion is
+
+$$
+g \in \mathbf{N1} \thinspace Z \thinspace \rho \thinspace i \leftrightarrow \rho \thinspace i \thinspace g \in Z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mem_centralPreimage
+    {i : ι}
+    {g : Γ} :
+    g ∈ CentralPreimage Z ρ i ↔ ρ i g ∈ Z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["SimultaneousAvoidance"]
+    m2["MemLp"]
+    m3["PlacesAndInertia"]
+    m4["CompositeIrreducibility"]
+    m5["TwoTorsionFamily"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ResidualHypotheses.Statements](Statements.lean) · [ResidualHypotheses.SimultaneousAvoidance](SimultaneousAvoidance.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [DiagonalCurves.PlacesAndInertia](../../Curves/DiagonalCurves/PlacesAndInertia.lean) · [FontaineMazurCM.CompositeIrreducibility](../FontaineMazurCM/CompositeIrreducibility.lean) · [AuxiliaryCurves.TwoTorsionFamily](../../EllipticCurves/AuxiliaryCurves/TwoTorsionFamily.lean)
 
 ## Files here
 
@@ -64,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LocalGlobalTorsion | 4 | [ResidualHypotheses/Statements](Statements.lean) → [LocalGlobalTorsion/HeckeData](../LocalGlobalTorsion/HeckeData.lean) |
 | ModularityLiftingCM | 4 | [ResidualHypotheses/DeterminantHodgeTateWeights](DeterminantHodgeTateWeights.lean) → [ModularityLiftingCM/UnramifiedCase](../ModularityLiftingCM/UnramifiedCase.lean) |
 | CompatibleSystemsCM | 3 | [ResidualHypotheses/ImageIrreducibility](ImageIrreducibility.lean) → [CompatibleSystemsCM/DiagonalCharacters](../CompatibleSystemsCM/DiagonalCharacters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

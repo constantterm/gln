@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [ExplicitReciproc
 
 [Fractions/Main](Main.lean) → [Covers/Statement](../Covers/Statement.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L284) at line 284
+## Statement of `mem_holomorphicIdeal`
 
-~~~lean
-theorem IsSys.inv_eq_frac {A : Matrix ι ι (X → ℂ_[p])} (hP : D.IsSys P) (hA : ∀ i j, A i j ∈ D.hol)
-~~~
+In this directory, [Fractions.Zeros](Zeros.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Dense.lean](Dense.lean#L101) at line 101
+- $\lbrace g : D . \mathsf{hol} \rbrace$
 
-~~~lean
-theorem Cover.IsBase.dense (h : G.IsBase I v) :
-~~~
+Here $\mathbf{N1}$ denotes `holomorphicIdeal`.
+
+The conclusion is
+
+$$
+g \in \mathbf{N1} \thinspace N \leftrightarrow g . 1 \in N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_holomorphicIdeal
+    {g : D.hol} :
+    g ∈ holomorphicIdeal N ↔ g.1 ∈ N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["Zeros"]
+    m2["Nullstellensatz"]
+    m3["CuttingSystem"]
+    m4["FractionsCauchyFormula"]
+    m5["FractionsProduct"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Division.Main](../Division/Main.lean) · [Fractions.Zeros](Zeros.lean) · [Polydiscs.Nullstellensatz](../Polydiscs/Nullstellensatz.lean) · [Fractions.CuttingSystem](CuttingSystem.lean) · [LocalModel.FractionsCauchyFormula](../../../LinearMethod/LocalModel/FractionsCauchyFormula.lean) · [LocalModel.FractionsProduct](../../../LinearMethod/LocalModel/FractionsProduct.lean)
 
 ## Files here
 
@@ -65,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Covers | 2 | [Fractions/Main](Main.lean) → [Covers/Statement](../Covers/Statement.lean) |
 | Reciprocity | 2 | [Fractions/Contraction](Contraction.lean) → [Reciprocity/Chart](../Reciprocity/Chart.lean) |
 | Residues | 2 | [Fractions/Main](Main.lean) → [Residues/Torus](../Residues/Torus.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [FiniteResidues](FiniteResidues.lean), imported 
 
 [ResidueField/FiniteResidues](FiniteResidues.lean) → [FixedFieldValuation/ResidueRootsOfUnity](../../InertiaProjectivity/FixedFieldValuation/ResidueRootsOfUnity.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteResidues.lean](FiniteResidues.lean#L161) at line 161
+## Statement of `maxUnramifiedImage_le`
 
-~~~lean
-theorem completedMaxUnramified_exists_norm_aeval_lt_one (P : Polynomial (completedMaxUnramified p)) (hP : P.Monic)
-~~~
+In this directory, [ResidueField.UnramifiedCompletion](UnramifiedCompletion.lean#L13) gives the following theorem. Section variables and instances remain in scope.
 
-From [TeichmullerLifting.lean](TeichmullerLifting.lean#L101) at line 101
+Here $\mathbf{N1}$ denotes `maxUnramifiedImage`, $\mathbf{N2}$ denotes `completedMaxUnramified`.
 
-~~~lean
-theorem completedUnramified_exists_residue_root (hT : teichmullerResidueLifting p) (P : Polynomial (completedMaxUnramified p)) (hP : P.Monic)
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p \le \mathbf{N2} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem maxUnramifiedImage_le :
+    maxUnramifiedImage p ≤ completedMaxUnramified p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnramifiedExtension"]
+    m1["UnramifiedCompletion"]
+    m2["TeichmullerLifting"]
+    m3["TraceOneStatements"]
+    m4["SharpMap"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[GaloisActionOnCp.UnramifiedExtension](../GaloisActionOnCp/UnramifiedExtension.lean) · [ResidueField.UnramifiedCompletion](UnramifiedCompletion.lean) · [ResidueField.TeichmullerLifting](TeichmullerLifting.lean) · [SurfaceGroupActions.TraceOneStatements](../../../ProPGrothendieckConjecture/SurfaceGroupActions/TraceOneStatements.lean) · [CyclotomicKernelFixedField.SharpMap](../../SenDataFromTilt/CyclotomicKernelFixedField/SharpMap.lean)
 
 ## Files here
 
@@ -59,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LeafTheoremInstance | 1 | [ResidueField/FiniteResidues](FiniteResidues.lean) → [LeafTheoremInstance/GaloisHypotheses](../LeafTheoremInstance/GaloisHypotheses.lean) |
 | PadicGaloisTowers | 1 | [ResidueField/FiniteResidues](FiniteResidues.lean) → [TotallyRamified/Approximation](../../PadicGaloisTowers/TotallyRamified/Approximation.lean) |
 | ProPGrothendieckConjecture | 1 | [ResidueField/FiniteResidues](FiniteResidues.lean) → [AffineCurveAndLocalFields/KummerExponents](../../../ProPGrothendieckConjecture/CurvesOverTowers/AffineCurveAndLocalFields/KummerExponents.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Integrality](Integrality.lean), imported by [Ga
 
 [Derivations/Integrality](Integrality.lean) → [Purity/MainTheorems](../../GaloisRepresentations/Purity/MainTheorems.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Integrality.lean](Integrality.lean#L21) at line 21
+## Statement of `mk_iff`
 
-~~~lean
-theorem fieldOfCoverExists_holds : PadicSections.G.FunctionFieldLanglands.ProductFormulaTraceTheory.FieldOfCoverExists := by
-~~~
+In this directory, [Derivations.RamificationIndex](RamificationIndex.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Different.lean](Different.lean#L6) at line 6
+- $\lbrace s^{\prime} : \mathbf{N1} \thinspace K \rbrace$
 
-~~~lean
-theorem derivation_different_holds : DifferentInCovers := df_of_e1_of_di_of_dd fundamentalIdentity_holds fieldOfCoverExists_holds derivations_oneDimensional_holds
-~~~
+Here $\mathbf{N1}$ denotes `ClosureValuationSubring`.
+
+The conclusion is
+
+$$
+\mathsf{mk} \thinspace U \thinspace s = \mathsf{mk} \thinspace U \thinspace s^{\prime} \leftrightarrow \exists g \in U , \mathsf{act} \thinspace g \thinspace s = s^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mk_iff
+    {s' : ClosureValuationSubring K} :
+    mk U s = mk U s' ↔ ∃ g ∈ U, act g s = s'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InertiaLift"]
+    m1["RamificationIndex"]
+    m2["SeparableExtension"]
+    m3["DifferentReduction"]
+    m4["NormOfDivisor"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Derivations.InertiaLift](InertiaLift.lean) · [Derivations.RamificationIndex](RamificationIndex.lean) · [Derivations.SeparableExtension](SeparableExtension.lean) · [Derivations.DifferentReduction](DifferentReduction.lean) · [ConductorInCovers.NormOfDivisor](../../ClassFieldTheory/ConductorInCovers/NormOfDivisor.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 9 | [Derivations/Different](Different.lean) → [Purity/MainTheorems](../../GaloisRepresentations/Purity/MainTheorems.lean) |
 | ClassFieldTheory | 3 | [Derivations/OneDimensional](OneDimensional.lean) → [FunctionFieldReciprocity/Conditional](../../ClassFieldTheory/FunctionFieldReciprocity/Conditional.lean) |
 | Assembly | 1 | [Derivations/Integrality](Integrality.lean) → [UnramifiedCorrespondence/DworkStatements](../../Assembly/UnramifiedCorrespondence/DworkStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

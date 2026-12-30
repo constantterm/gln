@@ -16,17 +16,45 @@ One exit from this directory is [Layers](Layers.lean), imported by [Lift/Bounded
 
 [Basic/Layers](Layers.lean) → [BoundedHeight/VanishingSections](../BoundedHeight/VanishingSections.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Layers.lean](Layers.lean#L104) at line 104
+## Statement of `num_const`
 
-~~~lean
-theorem dim_le_of_layers {c : Bool → ℝ} (s : 𝒦.Separator ζ D E) (N θ X)
-~~~
+In this directory, [Basic.Frame](Frame.lean#L143) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LengthsAndDimensions.lean](LengthsAndDimensions.lean#L196) at line 196
+- $( h : N . \mathsf{IsConst} )$
 
-~~~lean
-@[gcongr] theorem gauss_mono (N θ) (i : X ≤ Y) (n : 𝒦.Frame N := by amb) (h : 1 ≤ θ := by degs) (l : Y ≤ N.source := by amb) :
-~~~
+The conclusion is
+
+$$
+N . \mathsf{gen} = 0 \land N . \mathsf{size} = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem num_const
+    (h : N.IsConst) :
+    N.gen = 0 ∧ N.size = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AmbientMonoid"]
+    m1["Frame"]
+    m2["ProportionsAndDeficits"]
+    m3["Basic"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Basic.AmbientMonoid](AmbientMonoid.lean) · [Basic.Frame](Frame.lean) · [Basic.ProportionsAndDeficits](ProportionsAndDeficits.lean) · [FixedFrame.Basic](../FixedFrame/Basic.lean)
 
 ## Files here
 
@@ -66,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FixedFrame | 4 | [Basic/Frame](Frame.lean) → [FixedFrame/Basic](../FixedFrame/Basic.lean) |
 | BoundedDegreeSystems | 3 | [Basic/ProportionsAndDeficits](ProportionsAndDeficits.lean) → [ExactFrames/LipschitzBounds](../BoundedDegreeSystems/ExactFrames/LipschitzBounds.lean) |
 | MatchedUnits | 2 | [Basic/MatrixSolutions](MatrixSolutions.lean) → [MatchedUnits/GaussPointSolutions](../MatchedUnits/GaussPointSolutions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

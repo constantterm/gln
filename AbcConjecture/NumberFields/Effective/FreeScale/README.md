@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [NumberFields/One
 
 [FreeScale/Main](Main.lean) → [OneSidedEstimates/LinearLevel](../../OneSidedEstimates/LinearLevel.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L36) at line 36
+## Statement of `eta_mem`
 
-~~~lean
-theorem exists_lev {A : Arith} (d : Degree A) {c₀ : ℝ} {M n : ℕ} {J t : ℝ} (hc : d.HeightLaws c₀) (hM : c₀ ≤ M)
-~~~
+In this directory, [FreeScale.Tiling](Tiling.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ZetaLaws.lean](ZetaLaws.lean#L16) at line 16
+- $\lbrace t : \mathbb{R} \rbrace$
 
-~~~lean
-theorem levZeta : LevZeta := by
-~~~
+- $( h : 3 \le t )$
+
+The conclusion is
+
+$$
+0 \lt \mathsf{eta} \thinspace t \land \mathsf{eta} \thinspace t \lt 1 / 4
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eta_mem
+    {t : ℝ}
+    (h : 3 ≤ t) :
+    0 < eta t ∧ eta t < 1 / 4
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LiftsAtScale"]
+    m1["Tiling"]
+    m2["IntervalTiling"]
+    m3["OneIndex"]
+    m4["Statement"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Effective.LiftsAtScale](../LiftsAtScale.lean) · [FreeScale.Tiling](Tiling.lean) · [Existence.IntervalTiling](../../../Foundations/WittJets/ExactJets/Existence/IntervalTiling.lean) · [LiftSum.OneIndex](../../../Foundations/Heights/LiftSum/OneIndex.lean) · [FreeScale.Statement](Statement.lean)
 
 ## Files here
 
@@ -62,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllDegrees | 1 | [FreeScale/Main](Main.lean) → [AllDegrees/SlopeLawStatements](../../AllDegrees/SlopeLawStatements.lean) |
 | OneSidedEstimates | 1 | [FreeScale/Main](Main.lean) → [OneSidedEstimates/LinearLevel](../../OneSidedEstimates/LinearLevel.lean) |
 | Scale | 1 | [FreeScale/Main](Main.lean) → [Scale/SlopeLawsFreeParameter](../Scale/SlopeLawsFreeParameter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

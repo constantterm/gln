@@ -16,17 +16,58 @@ One exit from this directory is [ConjugateValuations](ConjugateValuations.lean),
 
 [Charts/ConjugateValuations](ConjugateValuations.lean) → [Assembly/Main](../Assembly/Main.lean) → … 5 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [ConjugateValuations.lean](ConjugateValuations.lean#L12) at line 12
+## Statement of `exists_place_value_tau_eq_atEveryPrime`
 
-~~~lean
-theorem gm_of_ev_ku_lp_atEveryPrime : PlaceValuesAndConjugacyAtEveryPrime → KummerTowerGroupAtEveryPrime → LaurentPolynomialChartBoundAtEveryPrime → MaximumPrinciple₂AtEveryPrime := by
-~~~
+In this directory, [Charts.ChartRingFinite](ChartRingFinite.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Covering.lean](Covering.lean#L11) at line 11
+- $( \mathsf{ev} : \mathbf{N1} )$
 
-~~~lean
-theorem cv_of_ev_cy_atEveryPrime : PlaceValuesAndConjugacyAtEveryPrime → CyclotomicTowerNormsAtEveryPrime → ChartCoverExistsAtEveryPrime := by
-~~~
+- $( \mathsf{hp} : 2 \le p )$
+
+- $\lbrace z : \mathsf{Qb} \thinspace p \rbrace$
+
+- $( h : z \in c . Z )$
+
+Here $\mathbf{N1}$ denotes `PlaceValuesAndConjugacyAtEveryPrime`.
+
+The conclusion is
+
+$$
+\exists V \in c . Y , X . \mathsf{ev} \thinspace V \thinspace ( c . \tau \thinspace 0 ) = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_place_value_tau_eq_atEveryPrime
+    (ev : PlaceValuesAndConjugacyAtEveryPrime)
+    (hp : 2 ≤ p)
+    {z : Qb p}
+    (h : z ∈ c.Z) :
+    ∃ V ∈ c.Y, X.ev V (c.τ 0) = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ValueHomomorphism"]
+    m1["AtEveryPrime.ProPGrothendieckConjecture.Surface<br/>GroupActions.SenTheory.Charts.ChartRingFinite"]
+    m2["AnabelianGeometry.ProPGrothendieckConjecture.<br/>SurfaceGroupActions.SenTheory.Charts.ChartRingFinite"]
+    m3["ChartRingDefs"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Basic.ValueHomomorphism](../Basic/ValueHomomorphism.lean) · [Charts.ChartRingFinite](ChartRingFinite.lean) · [Charts.ChartRingFinite](../../../../../ProPGrothendieckConjecture/SurfaceGroupActions/SenTheory/Charts/ChartRingFinite.lean) · [Basic.ChartRingDefs](../Basic/ChartRingDefs.lean) · [AlmostPurity.Main](../AlmostPurity/Main.lean)
 
 ## Files here
 
@@ -61,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AlmostPurity | 4 | [Charts/ChartRing](ChartRing.lean) → [AlmostPurity/Main](../AlmostPurity/Main.lean) |
 | Assembly | 4 | [Charts/ConjugateValuations](ConjugateValuations.lean) → [Assembly/Main](../Assembly/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

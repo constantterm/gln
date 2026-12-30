@@ -16,17 +16,49 @@ One exit from this directory is [AffineAction](AffineAction.lean), imported by [
 
 [TopClass/AffineAction](AffineAction.lean) → [PerfectoidPolydiscs/TopClass](../TopClass.lean) → … 26 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AffineAction.lean](AffineAction.lean#L178) at line 178
+## Statement of `of_exact`
 
-~~~lean
-theorem affine {u v} (hu : D.IsMor (𝔈.disc κ) ⊤ u) (hv : D.IsMor (𝔈.disc κ) ⊤ v) (hA : ‖A.det‖ = (p : ℝ) ^ (-n)) (hr : r ∈ Ioo 0 1) : ∃ ρ ∈ Ioo 0 1,
-~~~
+In this directory, [TopClass.PrimitivesWithSupports](PrimitivesWithSupports.lean#L148) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PerfectoidPolydiscs.lean](PerfectoidPolydiscs.lean#L94) at line 94
+- $( h : \mathsf{deRhamComplex} . \mathsf{Exact} \thinspace Z \thinspace k \thinspace \varphi )$
 
-~~~lean
-theorem bij_top (hZ : IsSpace Z) {g : Hol D →ₐ[ℂ_[p]] S} (h : IsIso (productMap f g) Z' (times Z (spec D))) (k : ℤ) :
-~~~
+The conclusion is
+
+$$
+\exists A \subseteq Z , \mathsf{IsCompact} \thinspace A \land \mathsf{ExactIn} \thinspace Z \thinspace A \thinspace k \thinspace \varphi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem of_exact
+    (h : deRhamComplex.Exact Z k φ) :
+    ∃ A ⊆ Z, IsCompact A ∧ ExactIn Z A k φ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["PrimitivesWithSupports"]
+    m2["ClassCalculus"]
+    m3["CompactSupportCohomology"]
+    m4["OpenPuncturedDiscs"]
+    m5["Continuity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TopClass.Defs](Defs.lean) · [TopClass.PrimitivesWithSupports](PrimitivesWithSupports.lean) · [PerfectoidPolydiscs.ClassCalculus](../ClassCalculus.lean) · [PerfectoidPolydiscs.CompactSupportCohomology](../CompactSupportCohomology.lean) · [TopClass.OpenPuncturedDiscs](OpenPuncturedDiscs.lean) · [TopClass.Continuity](Continuity.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TopClass.lean | 1 | [TopClass/AffineAction](AffineAction.lean) → [PerfectoidPolydiscs/TopClass](../TopClass.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

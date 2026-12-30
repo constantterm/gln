@@ -16,17 +16,47 @@ One exit from this directory is [Minimal](Minimal.lean), imported by [AllFields/
 
 [InitialPointMinimality/Minimal](Minimal.lean) → [GaloisPoints/InitialPoints](../InitialPoints.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Minimal.lean](Minimal.lean#L214) at line 214
+## Statement of `tan_of`
 
-~~~lean
-theorem link_of_submersion (ok : Ok n b S) {z : Point (Y n b S)} (hz : z.IsSeed) (gen : z.ker = I0 n b S)
-~~~
+In this directory, [InitialPointMinimality.Tangent](Tangent.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L121) at line 121
+- $( g : \Gamma )$
 
-~~~lean
-theorem submersion (h : Seeded n b S) (hz : z.IsSeed) : z.tangentDim (ts n b S) ≤ expectedDimension n S ∧
-~~~
+The conclusion is
+
+$$
+\mathsf{tan} \thinspace z \thinspace \eta \thinspace ( \mathsf{of} \thinspace O \thinspace g - 1 ) = z . \mathsf{chr} \thinspace g \cdot \mathsf{padicIntHom} \thinspace p \thinspace R \thinspace ( \eta \thinspace g ) . \mathsf{toAdd}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tan_of
+    (g : Γ) :
+    tan z η (of O g - 1) = z.chr g * padicIntHom p R (η g).toAdd
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InitialPoints"]
+    m1["Tangent"]
+    m2["Part01"]
+    m3["Invariance"]
+    m4["Minimal"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[CharacterSpaces.InitialPoints](../../CharacterSpaces/InitialPoints.lean) · [InitialPointMinimality.Tangent](Tangent.lean) · [InitialPointMinimality.Part01](Part01.lean) · [InitialPoints.Invariance](../../PatchedComplexes/InitialPoints/Invariance.lean) · [InitialPointMinimality.Minimal](Minimal.lean)
 
 ## Files here
 
@@ -55,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryField | 1 | [InitialPointMinimality/Part01](Part01.lean) → [RegularPoints/Classes](../../EveryField/PatchedComplexes/RegularPoints/Classes.lean) |
 | InitialPoints.lean | 1 | [InitialPointMinimality/Minimal](Minimal.lean) → [GaloisPoints/InitialPoints](../InitialPoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

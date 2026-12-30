@@ -16,17 +16,53 @@ One exit from this directory is [Lift](Lift.lean), imported by [EveryField/FullL
 
 [FullLevelLiftingStep/Lift](Lift.lean) → [FullLevels/LiftingStep](../FullLevels/LiftingStep.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Lift.lean](Lift.lean#L22) at line 22
+## Statement of `cong_iff`
 
-~~~lean
-theorem Hyp.exists_step_unram [Finite σ] [Finite (IsLocalRing.ResidueField R)] (H : Hyp D n M₁ M₂ Z 𝒜 𝔟 𝔠 c x v e)
-~~~
+In this directory, [FullLevelLiftingStep.CochainCongruences](CochainCongruences.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LiftedSolution.lean](LiftedSolution.lean#L398) at line 398
+- $\lbrace J : \mathsf{Submodule} \thinspace R \thinspace ( \mathsf{Mat} \thinspace n \thinspace R ) \rbrace$
 
-~~~lean
-theorem Hyp.frame_f (j : σ) (m m' : Kern 𝒜 𝔟 (IsLocalRing.maximalIdeal R)) :
-~~~
+- $\lbrace a \thinspace b : \mathsf{Mat} \thinspace n \thinspace R \rbrace$
+
+- $( \mathsf{hb} : \mathsf{IsUnit} \thinspace b . \mathsf{det} )$
+
+The conclusion is
+
+$$
+\mathsf{Cong} \thinspace J \thinspace a \thinspace b \leftrightarrow a \cdot b^{-1} - 1 \in J
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cong_iff
+    {J : Submodule R (Mat n R)}
+    {a b : Mat n R}
+    (hb : IsUnit b.det) :
+    Cong J a b ↔ a * b⁻¹ - 1 ∈ J
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["CochainCongruences"]
+    m2["Unramified<br/>CochainContinuity"]
+    m3["UnramifiedCochain"]
+    m4["UnramifiedCochain<br/>Construction"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[FullLevelLiftingStep.Basic](Basic.lean) · [FullLevelLiftingStep.CochainCongruences](CochainCongruences.lean) · [FullLevelLiftingStep.UnramifiedCochainContinuity](UnramifiedCochainContinuity.lean) · [FullLevelLiftingStep.UnramifiedCochain](UnramifiedCochain.lean) · [FullLevelLiftingStep.UnramifiedCochainConstruction](UnramifiedCochainConstruction.lean)
 
 ## Files here
 
@@ -95,5 +131,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FullLevels | 1 | [FullLevelLiftingStep/Lift](Lift.lean) → [FullLevels/LiftingStep](../FullLevels/LiftingStep.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

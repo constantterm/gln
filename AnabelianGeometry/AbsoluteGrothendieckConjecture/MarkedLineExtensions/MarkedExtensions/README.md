@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [PuncturedLine/Fu
 
 [MarkedExtensions/Main](Main.lean) → [FundamentalGroup/LineOverCompletions](../../PuncturedLine/FundamentalGroup/LineOverCompletions.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L54) at line 54
+## Statement of `self_mem_closedCyclic`
 
-~~~lean
-theorem gr_ex : MarkedClassesExistUnique := by
-~~~
+In this directory, [MarkedExtensions.ProfiniteNormalisers](ProfiniteNormalisers.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CocycleRoots.lean](CocycleRoots.lean#L77) at line 77
+- $( y : E )$
 
-~~~lean
-theorem isCuspCocycleRoot_one (hm : Mark pr x) (hi : i ≠ j) (M : ℕ+) : IsCuspCocycleRoot pr ε x j i i M 1 := by
-~~~
+Here $\mathbf{N1}$ denotes `ClosedCyclicSubgroup`.
+
+The conclusion is
+
+$$
+y \in \mathbf{N1}_{2} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem self_mem_closedCyclic
+    (y : E) :
+    y ∈ ClosedCyclicSubgroup₂ y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CharacterConjugation"]
+    m1["ProfiniteNormalisers"]
+    m2["NormalisersSurjective"]
+    m3["NormaliserCocycle"]
+    m4["CommonKernel"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[MarkedExtensions.CharacterConjugation](CharacterConjugation.lean) · [MarkedExtensions.ProfiniteNormalisers](ProfiniteNormalisers.lean) · [MarkedExtensions.NormalisersSurjective](NormalisersSurjective.lean) · [MarkedExtensions.NormaliserCocycle](NormaliserCocycle.lean) · [AbelianCover.CommonKernel](../AbelianCover/CommonKernel.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CuspExponent | 1 | [MarkedExtensions/CocycleRoots](CocycleRoots.lean) → [CuspExponent/UniformUnitExponent](../CuspExponent/UniformUnitExponent.lean) |
 | DensityOnePlaces | 1 | [MarkedExtensions/NormalisersSurjective](NormalisersSurjective.lean) → [Eigenforms/RestrictionKernel](../../DensityOnePlaces/Eigenforms/RestrictionKernel.lean) |
 | GenusZeroGluing | 1 | [MarkedExtensions/NormalisersSurjective](NormalisersSurjective.lean) → [MarkedExtensions/QuotientExtension](../../GenusZeroGluing/MarkedExtensions/QuotientExtension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

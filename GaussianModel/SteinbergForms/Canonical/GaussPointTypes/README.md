@@ -16,17 +16,49 @@ One exit from this directory is [ApproximateSolutions](ApproximateSolutions.lean
 
 [GaussPointTypes/ApproximateSolutions](ApproximateSolutions.lean) → [Vectors/SeparatedSetLabels](../../Crossing/Vectors/SeparatedSetLabels.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ApproximateSolutions.lean](ApproximateSolutions.lean#L102) at line 102
+## Statement of `deep_iff`
 
-~~~lean
-theorem exists_packed [Nonempty α] {S : Set Site} (c : S.Countable) : ∃ w : α → Bop K, (∀ i, ‖w i‖ ≤ 1) ∧ ∀ {J : Type} [Fintype J] (A : Matrix J α (Bop K)) a t,
-~~~
+In this directory, [GaussPointTypes.Remez](Remez.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenericScalars.lean](GenericScalars.lean#L111) at line 111
+- $\lbrace a : \mathsf{Bop} \thinspace K \rbrace$
 
-~~~lean
-theorem exists_scalars (agree : ∀ {ι κ : Type} [Finite ι] [Finite κ] (f : Mat ι κ) X, ∀ θ > 0, ∀ p q, test θ f (e p X) = test θ f (e q X))
-~~~
+The conclusion is
+
+$$
+\mathsf{Deep} \thinspace t \thinspace a \leftrightarrow a . \mathsf{lattice} \le \mathsf{ball} \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deep_iff
+    {a : Bop K} :
+    Deep t a ↔ a.lattice ≤ ball t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExpressionTests"]
+    m1["Remez"]
+    m2["Main"]
+    m3["GeneralSections"]
+    m4["GaussPointsToLines"]
+    m5["BoundedFunctions"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GaussPointTypes.ExpressionTests](ExpressionTests.lean) · [GaussPointTypes.Remez](Remez.lean) · [Forms.Main](../../FilledFibre/Forms/Main.lean) · [FractionOperators.GeneralSections](../../FilledFibre/FractionOperators/GeneralSections.lean) · [GaussPointTypes.GaussPointsToLines](GaussPointsToLines.lean) · [CoveringMap.BoundedFunctions](../CoveringMap/BoundedFunctions.lean)
 
 ## Files here
 
@@ -85,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Crossing | 1 | [GaussPointTypes/ApproximateSolutions](ApproximateSolutions.lean) → [Vectors/SeparatedSetLabels](../../Crossing/Vectors/SeparatedSetLabels.lean) |
 | Purity | 1 | [GaussPointTypes/RationalPointApproximationSample](RationalPointApproximationSample.lean) → [Lech/UniformBounds](../Purity/Lech/UniformBounds.lean) |
 | Separation | 1 | [GaussPointTypes/PositionLaw](PositionLaw.lean) → [Separation/EquivariantLimitTypes](../Separation/EquivariantLimitTypes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

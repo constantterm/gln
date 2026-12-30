@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Results/Main](..
 
 [Transfers/Main](Main.lean) → [Results/Main](../../Main.lean) → [Results/All](../../All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `IsTransfer.iff_iso`
 
-~~~lean
-theorem SectionsAndComplements.Close.Gq.result : Result ∧ More ∧ OtherForms := ⟨laws, more_of (a_twisted laws) (a_geometrics laws), otherForms Gr.result laws⟩
-~~~
+In this directory, [Transfers.Uniqueness](Uniqueness.lean#L108) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SatakeElements.lean](SatakeElements.lean#L177) at line 177
+- $( P : \mathsf{Parameters} \thinspace F \thinspace \psi )$
 
-~~~lean
-theorem a_transfersB : A_criterion → A_charts → A_transfersA → A_transfersB := fun _ _ ta x ε rec L F _ _ s E _ _ _ n ψ I s' E' _ _ _ n' u hu => by
-~~~
+- $( h : \mathsf{IsTransfer} \thinspace u \thinspace \psi \thinspace \varphi )$
+
+The conclusion is
+
+$$
+\mathsf{IsTransfer} \thinspace u \thinspace \psi \thinspace \varphi^{\prime} \leftrightarrow \forall j , ( \varphi \thinspace j ) . \mathsf{Iso} \thinspace ( \varphi^{\prime} \thinspace j )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsTransfer.iff_iso
+    (P : Parameters F ψ)
+    (h : IsTransfer u ψ φ) :
+    IsTransfer u ψ φ' ↔ ∀ j, (φ j).Iso (φ' j)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ChartLemmas"]
+    m1["Uniqueness"]
+    m2["TwistedTransfers"]
+    m3["Charts"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[LHomomorphisms.ChartLemmas](../LHomomorphisms/ChartLemmas.lean) · [Transfers.Uniqueness](Uniqueness.lean) · [Transfers.TwistedTransfers](TwistedTransfers.lean) · [LHomomorphisms.Charts](../LHomomorphisms/Charts.lean)
 
 ## Files here
 
@@ -74,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LGroups | 2 | [Transfers/SatakeElements](SatakeElements.lean) → [LGroups/GeometricSemisimplification](../LGroups/GeometricSemisimplification.lean) |
 | LHomomorphisms | 2 | [Transfers/Steps](Steps.lean) → [LHomomorphisms/ChartLemmas](../LHomomorphisms/ChartLemmas.lean) |
 | Main.lean | 1 | [Transfers/Main](Main.lean) → [Results/Main](../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [AlgebraicConstantCoefficient](AlgebraicConstant
 
 [HeckeRelation/AlgebraicConstantCoefficient](AlgebraicConstantCoefficient.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AlgebraicConstantCoefficient.lean](AlgebraicConstantCoefficient.lean#L9) at line 9
+## Statement of `j_uni`
 
-~~~lean
-theorem main : GeneralLinearForms.GodementJacquet.St_nil := by
-~~~
+In this directory, [HeckeRelation.CentralElement](CentralElement.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PieriPart01.lean](PieriPart01.lean#L10) at line 10
+- $( \mathsf{hbl} : \mathbf{N1} )$
 
-~~~lean
-theorem main : PieriRecursionHasSolution := by
-~~~
+- $( X : \mathsf{Blk} \thinspace ( i + l ) \thinspace i \to u . \mathsf{adicCompletion} \thinspace k )$
+
+Here $\mathbf{N1}$ denotes `AllBlockMatrixIdentities`, $\mathbf{N2}$ denotes `finitePlaceEmbedding`.
+
+The conclusion is
+
+$$
+\exists Y : \mathsf{Blk} \thinspace ( i + l ) \thinspace i \to \mathsf{Ad} \thinspace k , \mathbf{N2} \thinspace u \thinspace ( \mathsf{uni} \thinspace X ) = \mathsf{uni} \thinspace Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem j_uni
+    (hbl : AllBlockMatrixIdentities)
+    (X : Blk (i + l) i → u.adicCompletion k) :
+    ∃ Y : Blk (i + l) i → Ad k, finitePlaceEmbedding u (uni X) = uni Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TwoVariableRelation"]
+    m1["CentralElement"]
+    m2["BlockRestriction"]
+    m3["LocalToGlobal"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[HeckeRelation.TwoVariableRelation](TwoVariableRelation.lean) · [HeckeRelation.CentralElement](CentralElement.lean) · [SphericalHeckeAlgebra.BlockRestriction](../../LocalZetaFunction/SphericalHeckeAlgebra/BlockRestriction.lean) · [ConstantTerms.LocalToGlobal](../../LocalZetaFunction/ConstantTerms/LocalToGlobal.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LocalZetaFunction | 3 | [HeckeRelation/CentralElement](CentralElement.lean) → [SphericalHeckeAlgebra/BlockRestriction](../../LocalZetaFunction/SphericalHeckeAlgebra/BlockRestriction.lean) |
 | EveryPlace | 2 | [HeckeRelation/AlgebraicConstantCoefficient](AlgebraicConstantCoefficient.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Statement](Statement.lean), imported by [Modula
 
 [Tower/Statement](Statement.lean) → [ModularTorusCounting/Statement](../ModularTorusCounting/Statement.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L309) at line 309
+## Statement of `tailCoords_zero`
 
-~~~lean
-theorem f0b_holds : F0b := by
-~~~
+In this directory, [Tower.Norm](Norm.lean#L481) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L104) at line 104
+- $( s : \mathbb{N} )$
 
-~~~lean
-theorem not_big_empty {α : Type} (T : ℕ → ℝ) (hT : Tendsto T Hy atTop) :
-~~~
+- $\lbrace N : \mathbb{N} \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{tl} \thinspace s \thinspace ( 0 : \mathsf{Fin} \thinspace N \to \mathbb{C} ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tailCoords_zero
+    (s : ℕ)
+    {N : ℕ} :
+    tl s (0 : Fin N → ℂ) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Tower.Statement"]
+    m1["Norm"]
+    m2["Tower"]
+    m3["Descent"]
+    m4["ModularTorus<br/>Counting.Statement"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Tower.Statement](Statement.lean) · [Tower.Norm](Norm.lean) · [MainTheorems.Tower](../MainTheorems/Tower.lean) · [PointCounting.Descent](../../Siegel/PointCounting/Descent.lean) · [ModularTorusCounting.Statement](../ModularTorusCounting/Statement.lean)
 
 ## Files here
 
@@ -66,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ModularTorusCounting | 3 | [Tower/Defs](Defs.lean) → [ModularTorusCounting/Statement](../ModularTorusCounting/Statement.lean) |
 | ConvergentSeries | 1 | [Tower/Statement](Statement.lean) → [ConvergentSeries/Statement](../ConvergentSeries/Statement.lean) |
 | Siegel | 1 | [Tower/Closure](Closure.lean) → [PointCounting/ChartFrame](../../Siegel/PointCounting/ChartFrame.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Families/LocalMo
 
 [TruncatedResolution/Main](Main.lean) → [LocalModels/MinimalComplexVanishing](../../Families/LocalModels/MinimalComplexVanishing.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `Em_lt`
 
-~~~lean
-theorem ArtinGalois.Fam.l5Hom2_holds : ArtinGalois.Fam.L5Hom2 := by
-~~~
+In this directory, [TruncatedResolution.TruncatedComplex](TruncatedComplex.lean#L59) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BarCochains.lean](BarCochains.lean#L22) at line 22
+- $\lbrace k : \mathbb{N} \rbrace$
 
-~~~lean
-theorem inhomogeneous_d_eq_barComplex_d (i : ℕ) (f : (Fin i → Γ) → M) :
-~~~
+- $( h : k \lt \mathsf{nn} )$
+
+Here $\mathbf{N1}$ denotes `TruncationIdempotent`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace \mathsf{Fr} \thinspace \mathsf{nn} \thinspace k = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Em_lt
+    {k : ℕ}
+    (h : k < nn) :
+    TruncationIdempotent Fr nn k = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RegularDifferential"]
+    m1["TruncatedComplex"]
+    m2["Projective"]
+    m3["Augmentation"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[TruncatedResolution.RegularDifferential](RegularDifferential.lean) · [TruncatedResolution.TruncatedComplex](TruncatedComplex.lean) · [TruncatedResolution.Projective](Projective.lean) · [TruncatedResolution.Augmentation](Augmentation.lean)
 
 ## Files here
 
@@ -61,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Families | 4 | [TruncatedResolution/Main](Main.lean) → [LocalModels/MinimalComplexVanishing](../../Families/LocalModels/MinimalComplexVanishing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

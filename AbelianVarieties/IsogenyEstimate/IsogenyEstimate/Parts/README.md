@@ -16,11 +16,45 @@ One exit from this directory is [Items](Items.lean), imported by [IsogenyEstimat
 
 [Parts/Items](Items.lean) → [AuxiliaryFunction/Estimates](../AuxiliaryFunction/Estimates.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Items.lean](Items.lean#L984) at line 984
+## Statement of `red_ne`
 
-~~~lean
-theorem Items₂.A3f_of (h2e : IsogenyEstimate.TranscendenceArgument.A.A2e) (h2f : IsogenyEstimate.TranscendenceArgument.A.A2f) (h2g : IsogenyEstimate.TranscendenceArgument.A.A2g) :
-~~~
+In this directory, [Parts.Items](Items.lean#L144) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{hL} : \mathsf{Reduced} \thinspace L )$
+
+The conclusion is
+
+$$
+L . \omega_{1} \ne 0 \land L . \omega_{2} \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma red_ne
+    (hL : Reduced L) :
+    L.ω₁ ≠ 0 ∧ L.ω₂ ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["Items"]
+    m2["LatticeSizes"]
+    m3["Estimates"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[AuxiliaryFunction.Statements](../AuxiliaryFunction/Statements.lean) · [Parts.Items](Items.lean) · [IsogenyEstimate.LatticeSizes](../LatticeSizes.lean) · [AuxiliaryFunction.Estimates](../AuxiliaryFunction/Estimates.lean)
 
 ## Files here
 
@@ -46,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AuxiliaryFunction | 1 | [Parts/Items](Items.lean) → [AuxiliaryFunction/Estimates](../AuxiliaryFunction/Estimates.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

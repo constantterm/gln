@@ -16,17 +16,49 @@ One exit from this directory is [ProfiniteGroups](ProfiniteGroups.lean), importe
 
 [Statements/ProfiniteGroups](ProfiniteGroups.lean) → [Layers/FundamentalGroupComparison](../../../ReciprocityLaw/Layers/FundamentalGroupComparison.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ProfiniteGroups.lean](ProfiniteGroups.lean#L6) at line 6
+## Statement of `galoisSign_ker`
 
-~~~lean
-class Pf (P : Type) [Group P] [TopologicalSpace P] : Prop extends IsTopologicalGroup P, CompactSpace P, TotallyDisconnectedSpace P
-~~~
+In a related module on the import path, [PadicLogarithm.Part04](../PadicLogarithm/Part04.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TestFunctions.lean](TestFunctions.lean#L14) at line 14
+- $( \sigma : \mathsf{MulAut} \thinspace P )$
 
-~~~lean
-structure FreePair₂ where
-~~~
+The conclusion is
+
+$$
+A . \mathsf{ex} \thinspace ( \sigma \thinspace A . \mathsf{cm} ) = 1 \land A . \mathsf{ey} \thinspace ( \sigma \thinspace A . \mathsf{cm} ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem galoisSign_ker
+    (σ : MulAut P) :
+    A.ex (σ A.cm) = 1 ∧ A.ey (σ A.cm) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PadicLogarithm"]
+    m1["Part04"]
+    m2["FrobeniusElements"]
+    m3["TotallyRealSubfield"]
+    m4["TotallyComplex<br/>GaloisField"]
+    m5["ApproximatingQuotients"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[Statements.PadicLogarithm](PadicLogarithm.lean) · [PadicLogarithm.Part04](../PadicLogarithm/Part04.lean) · [Statements.FrobeniusElements](FrobeniusElements.lean) · [Statements.TotallyRealSubfield](TotallyRealSubfield.lean) · [PadicLogarithm.TotallyComplexGaloisField](../PadicLogarithm/TotallyComplexGaloisField.lean) · [PadicLogarithm.ApproximatingQuotients](../PadicLogarithm/ApproximatingQuotients.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PadicLogarithm | 10 | [Statements/PadicLogarithm](PadicLogarithm.lean) → [PadicLogarithm/TotallyComplexGaloisField](../PadicLogarithm/TotallyComplexGaloisField.lean) |
 | Units | 10 | [Statements/TestFunctions](TestFunctions.lean) → [Units/Part01](../Units/Part01.lean) |
 | MeasureProducts | 9 | [Statements/TestFunctions](TestFunctions.lean) → [MeasureProducts/Main](../MeasureProducts/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

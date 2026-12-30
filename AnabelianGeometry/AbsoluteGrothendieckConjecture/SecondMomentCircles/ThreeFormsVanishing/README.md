@@ -16,17 +16,50 @@ One exit from this directory is [Conclusion](Conclusion.lean), imported by [Abso
 
 [ThreeFormsVanishing/Conclusion](Conclusion.lean) → [SecondMomentCircles/Lemmas](../Lemmas.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `invPrimePow_antitone₂`
 
-~~~lean
-theorem lt_L3_of (hD1 : D1_Cut p) (hD2L : LocallyConstantHasLevel p) (hD3 : LevelFourierExpansion p) (hD3C : ExistsLevelCharacters p)
-~~~
+In this directory, [ThreeFormsVanishing.Phase](Phase.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalVanishing.lean](LocalVanishing.lean#L14) at line 14
+- $\lbrace m \thinspace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem localThreeFormsVanishing_of (hcore : L3coreE_Cut p) (hPhi : lt_PhiPow p) (hU1 : U1_Cut p)
-~~~
+- $( h : m \le n )$
+
+The conclusion is
+
+$$
+\mathsf{InvPrimePow}_{2} \thinspace p \thinspace n \le \mathsf{InvPrimePow}_{2} \thinspace p \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem invPrimePow_antitone₂
+    {m n : ℕ}
+    (h : m ≤ n) :
+    InvPrimePow₂ p n ≤ InvPrimePow₂ p m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PrincipalUnits"]
+    m1["Phase"]
+    m2["LatticeDistributions"]
+    m3["OrbitSums"]
+    m4["VanishingFromDecay"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Statements.PrincipalUnits](../Statements/PrincipalUnits.lean) · [ThreeFormsVanishing.Phase](Phase.lean) · [Statements.LatticeDistributions](../Statements/LatticeDistributions.lean) · [Statements.OrbitSums](../Statements/OrbitSums.lean) · [ThreeFormsVanishing.VanishingFromDecay](VanishingFromDecay.lean)
 
 ## Files here
 
@@ -65,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Lemmas.lean | 1 | [ThreeFormsVanishing/Conclusion](Conclusion.lean) → [SecondMomentCircles/Lemmas](../Lemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

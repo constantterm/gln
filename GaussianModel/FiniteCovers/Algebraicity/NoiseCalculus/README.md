@@ -16,17 +16,45 @@ One exit from this directory is [Reductions](Reductions.lean), imported by [Alge
 
 [NoiseCalculus/Reductions](Reductions.lean) → [Noise/Fans](../Noise/Fans.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Reductions.lean](Reductions.lean#L186) at line 186
+## Statement of `mem_map`
 
-~~~lean
-theorem coker_anti {Y : T.gen.Noise A} (le : Z ≤ T.hat Y) (h : δ ≤ δ') :
-~~~
+In this directory, [NoiseCalculus.Noise](Noise.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MarkingsLocalTerms.lean](MarkingsLocalTerms.lean#L156) at line 156
+- $\lbrace z \rbrace$
 
-~~~lean
-theorem gain_dvd (s : PrimeSet I) (good) {θ w} {Y : T.gen.Noise (int I)} (h : Y ≤ T.gen.β w) :
-~~~
+The conclusion is
+
+$$
+z \in Y . \mathsf{map} \thinspace f \leftrightarrow \exists y \in Y , f \thinspace y = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_map
+    {z} :
+    z ∈ Y.map f ↔ ∃ y ∈ Y, f y = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BoxLinearAlgebra"]
+    m1["Noise"]
+    m2["Homomorphisms"]
+    m3["Rank"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[NoiseCalculus.BoxLinearAlgebra](BoxLinearAlgebra.lean) · [NoiseCalculus.Noise](Noise.lean) · [NoiseCalculus.Homomorphisms](Homomorphisms.lean) · [NoiseCalculus.Rank](Rank.lean)
 
 ## Files here
 
@@ -66,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Noise | 9 | [NoiseCalculus/Reductions](Reductions.lean) → [Noise/Fans](../Noise/Fans.lean) |
 | FunctionWithPoles | 4 | [NoiseCalculus/Main](Main.lean) → [FunctionWithPoles/ConjugateIntegers](../FunctionWithPoles/ConjugateIntegers.lean) |
 | DivisibilityMarkings | 2 | [NoiseCalculus/Pieces](Pieces.lean) → [DivisibilityMarkings/Statement](../DivisibilityMarkings/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

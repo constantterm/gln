@@ -16,17 +16,55 @@ One exit from this directory is [KirillovNorm](KirillovNorm.lean), imported by [
 
 [UnramifiedComputations/KirillovNorm](KirillovNorm.lean) → [LocalFactors/InertRankinSelbergValue](../../LFunctions/LocalFactors/InertRankinSelbergValue.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [KirillovNorm.lean](KirillovNorm.lean#L11) at line 11
+## Statement of `inv_le_inv_and_inv_le`
 
-~~~lean
-def hcZ {ι : Type} [Fintype ι] [DecidableEq ι] (t : ι → ℂ) (k : ℤ) : ℂ :=
-~~~
+In a related module on the import path, [UnramifiedFactors.Main](../../LFunctions/UnramifiedFactors/Main.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AsaiPeriodHypotheses.lean](AsaiPeriodHypotheses.lean#L11) at line 11
+- $\lbrace a \thinspace A : \mathbb{R} \rbrace$
 
-~~~lean
-def alt {N : ℕ} (e : Fin N → ℕ) : MvPolynomial (Fin N) ℤ := (Matrix.of fun i j => MvPolynomial.X j ^ e i).det
-~~~
+- $( \mathsf{hA} : 0 \lt A )$
+
+- $( \mathsf{ha} : A^{-1} \le a \land a \le A )$
+
+The conclusion is
+
+$$
+A^{-1} \le a^{-1} \land a^{-1} \le A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inv_le_inv_and_inv_le
+    {a A : ℝ}
+    (hA : 0 < A)
+    (ha : A⁻¹ ≤ a ∧ a ≤ A) :
+    A⁻¹ ≤ a⁻¹ ∧ a⁻¹ ≤ A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalWeights"]
+    m1["Main"]
+    m2["EulerFactorization"]
+    m3["InertWeight"]
+    m4["SplitWeight"]
+    m5["RankinSelbergFactor"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m5 --> m1
+```
+
+[UnramifiedComputations.LocalWeights](LocalWeights.lean) · [UnramifiedFactors.Main](../../LFunctions/UnramifiedFactors/Main.lean) · [UnramifiedComputations.EulerFactorization](EulerFactorization.lean) · [UnramifiedComputations.InertWeight](InertWeight.lean) · [UnramifiedComputations.SplitWeight](SplitWeight.lean) · [UnramifiedFactors.RankinSelbergFactor](../../LFunctions/UnramifiedFactors/RankinSelbergFactor.lean)
 
 ## Files here
 
@@ -81,5 +119,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 8 | [UnramifiedComputations/InertEigenvalues](InertEigenvalues.lean) → [LocalComponents/InertSatakeParameters](../../AutomorphicForms/LocalComponents/InertSatakeParameters.lean) |
 | SolubleLayers | 7 | [UnramifiedComputations/InertEigenvalues](InertEigenvalues.lean) → [Unramified/LinkedForms](../../../SolubleLayers/AutomorphicForms/RankinSelberg/Unramified/LinkedForms.lean) |
 | Combinatorics | 6 | [UnramifiedComputations/AsaiPeriodSum](AsaiPeriodSum.lean) → [SchurFunctions/JacobiTrudiHomogeneity](../../Combinatorics/SchurFunctions/JacobiTrudiHomogeneity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

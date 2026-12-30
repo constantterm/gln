@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [HolonomyAtLevel/Main](Main.lean) → [BlocksAndHolonomy/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `bk_mul_eq_add`
 
-~~~lean
-theorem hc_main : HolonomyAtOneLevel p := by
-~~~
+In this directory, [HolonomyAtLevel.Level](Level.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Level.lean](Level.lean#L56) at line 56
+- $( k : \mathbb{N} )$
 
-~~~lean
-theorem hc_psi {k g0 : ℕ} {G0 : GaussField₂ p g0} {ι : Fin g0 ↪ Fin Λ.g} {ψ : G0.CC →+* G.CC} (hS : Sub G Λ.lv k G0 ι ψ)
-~~~
+The conclusion is
+
+$$
+\forall v \in T . W \thinspace k , \forall v^{\prime} \in T . W \thinspace k , \Lambda . \mathsf{bk} \thinspace G \thinspace n \thinspace k \thinspace ( v \cdot v^{\prime} ) = \Lambda . \mathsf{bk} \thinspace G \thinspace n \thinspace k \thinspace v + \Lambda . \mathsf{bk} \thinspace G \thinspace n \thinspace k \thinspace v^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bk_mul_eq_add
+    (k : ℕ) :
+    ∀ v ∈ T.W k, ∀ v' ∈ T.W k, Λ.bk G n k (v * v') = Λ.bk G n k v + Λ.bk G n k v'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PointMapFoxDerivatives"]
+    m1["Level"]
+    m2["HolonomyDefs"]
+    m3["WeightHomomorphisms"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[EigensectionClasses.PointMapFoxDerivatives](../../SenDataSplitting/EigensectionClasses/PointMapFoxDerivatives.lean) · [HolonomyAtLevel.Level](Level.lean) · [BlocksAndHolonomy.HolonomyDefs](../HolonomyDefs.lean) · [GradedLattices.WeightHomomorphisms](../GradedLattices/WeightHomomorphisms.lean) · [HolonomyAtLevel.Main](Main.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [HolonomyAtLevel/Main](Main.lean) → [BlocksAndHolonomy/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

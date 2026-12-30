@@ -16,17 +16,44 @@ One exit from this directory is [ZerosCongruence](ZerosCongruence.lean), importe
 
 [AuxiliaryFunction/ZerosCongruence](ZerosCongruence.lean) → [SiegelHodgeLocus/SeparatingCharacteristics](../../ModuliSpaces/SiegelHodgeLocus/SeparatingCharacteristics.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ZerosCongruence.lean](ZerosCongruence.lean#L79) at line 79
+## Statement of `exp_neg_two_lt_half`
 
-~~~lean
-theorem carries_mod_prime_pow_of_dvd {T J : Type} [Fintype J] [DecidableEq J] {p ν j : ℕ} [Fact p.Prime]
-~~~
+In this directory, [AuxiliaryFunction.ZerosSizeBound](ZerosSizeBound.lean#L10) gives the following theorem. Section variables and instances remain in scope.
 
-From [RankSystem.lean](RankSystem.lean#L29) at line 29
+The conclusion is
 
-~~~lean
-theorem exists_sys (hg : 0 < g) (hp : 2 < p) {c : ℝ} (hc : 0 < c) : ∃ ν₀ : ℕ, ∀ ν ≥ ν₀,
-~~~
+$$
+\mathsf{Real} . \mathsf{exp} \thinspace ( - 2 ) \lt 1 / 2
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exp_neg_two_lt_half :
+    Real.exp (-2) < 1 / 2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ZerosCongruence"]
+    m1["ZerosSizeBound"]
+    m2["Zeros"]
+    m3["SmallValue"]
+    m4["Separating<br/>Characteristics"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[AuxiliaryFunction.ZerosCongruence](ZerosCongruence.lean) · [AuxiliaryFunction.ZerosSizeBound](ZerosSizeBound.lean) · [AuxiliaryFunction.Zeros](Zeros.lean) · [AuxiliaryFunctions.SmallValue](../../AbelianVarieties/AuxiliaryFunctions/SmallValue.lean) · [SiegelHodgeLocus.SeparatingCharacteristics](../../ModuliSpaces/SiegelHodgeLocus/SeparatingCharacteristics.lean)
 
 ## Files here
 
@@ -66,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelianVarieties | 4 | [AuxiliaryFunction/SiegelLemma](SiegelLemma.lean) → [AuxiliaryFunctions/SmallValue](../../AbelianVarieties/AuxiliaryFunctions/SmallValue.lean) |
 | Motives | 2 | [AuxiliaryFunction/RankSystem](RankSystem.lean) → [TateHodgeTensors/StabilizerStable](../../Motives/TateHodgeTensors/StabilizerStable.lean) |
 | ModuliSpaces | 1 | [AuxiliaryFunction/ZerosCongruence](ZerosCongruence.lean) → [SiegelHodgeLocus/SeparatingCharacteristics](../../ModuliSpaces/SiegelHodgeLocus/SeparatingCharacteristics.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

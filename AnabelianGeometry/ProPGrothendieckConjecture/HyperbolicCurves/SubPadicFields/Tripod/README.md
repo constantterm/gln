@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [BigImage/GaloisT
 
 [Tripod/Main](Main.lean) → [GaloisTowers/CoveringsAndCusps](../../BigImage/GaloisTowers/CoveringsAndCusps.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L116) at line 116
+## Statement of `apply_eq_of_mem_unramifiedKernel_univ`
 
-~~~lean
-theorem infiniteImageOfUnitEquation_of_threePointBranchedMap (gs : SubPadicGaloisFieldClass) (sm : TrivialCentraliserInfiniteImageUp) (fg : FiniteImageActsLinearly) (be : ThreePointBranchedMap) (cf : Tr…
-~~~
+In this directory, [Tripod.Main](Main.lean#L65) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Places.lean](Places.lean#L90) at line 90
+- $\lbrace x : \Omega \rbrace$
 
-~~~lean
-theorem tripodFixed_key (d : Algebra.trdeg K Ω = 1) (n : Transcendental K t) {a : K} {τ : Ω ≃+* Ω} (h : preservesFieldAndFourPlaces t a τ) (h' : preservesFieldAndFourPlaces t a τ.symm) : τ (algebraMap K…
-~~~
+- $( h : \forall s \in \mathsf{klJ} \thinspace L \thinspace C , s . 1 \thinspace x = x )$
+
+The conclusion is
+
+$$
+\forall s \in \mathsf{NuS} \thinspace L \thinspace C \thinspace \mathsf{Set} . \mathsf{univ} , s . 1 \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem apply_eq_of_mem_unramifiedKernel_univ
+    {x : Ω}
+    (h : ∀ s ∈ klJ L C, s.1 x = x) :
+    ∀ s ∈ NuS L C Set.univ, s.1 x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Places"]
+    m1["Main"]
+    m2["CoveringsAndCusps"]
+    m3["Unit"]
+    m4["Order"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Tripod.Places](Places.lean) · [Tripod.Main](Main.lean) · [GaloisTowers.CoveringsAndCusps](../../BigImage/GaloisTowers/CoveringsAndCusps.lean) · [Assembly.Unit](../../Assembly/Unit.lean) · [AlgebraicCurves.Order](../../../Birational/AlgebraicCurves/Order.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BigImage | 2 | [Tripod/Main](Main.lean) → [GaloisTowers/CoveringsAndCusps](../../BigImage/GaloisTowers/CoveringsAndCusps.lean) |
 | Birational | 1 | [Tripod/Main](Main.lean) → [AlgebraicCurves/Order](../../../Birational/AlgebraicCurves/Order.lean) |
 | PuncturedCurves | 1 | [Tripod/Places](Places.lean) → [TripodFreeFactor/ThreeCusps](../../PuncturedCurves/TripodFreeFactor/ThreeCusps.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

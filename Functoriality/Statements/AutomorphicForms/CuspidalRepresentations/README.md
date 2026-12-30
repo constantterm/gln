@@ -16,17 +16,49 @@ One exit from this directory is [TransferCuspidality](TransferCuspidality.lean),
 
 [CuspidalRepresentations/TransferCuspidality](TransferCuspidality.lean) → [CompletedLFunctions/Contragredient](../../LFunctions/CompletedLFunctions/Contragredient.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TransferCuspidality.lean](TransferCuspidality.lean#L172) at line 172
+## Statement of `exponent_zero_iff_unitary₂`
 
-~~~lean
-theorem tCi : TCi := by
-~~~
+In this directory, [CuspidalRepresentations.FamilyComparison](FamilyComparison.lean#L124) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalEigenvalues.lean](LocalEigenvalues.lean#L78) at line 78
+- $( \pi : \mathbf{N1} . \mathsf{Rep} \thinspace F \thinspace n )$
 
-~~~lean
-theorem tenAt (kt : AutomorphicRepComparison.AutomorphicHypotheses) (σ : k ≃+* F) (v : RamanujanSelberg.Pl F) {n m l : ℕ} (V : LocalCorrespondence.WD (LocalCorrespondence.lf v) n) (V' : LocalCorresponde…
-~~~
+Here $\mathbf{N1}$ denotes `AutomorphicRepresentation`, $\mathbf{N2}$ denotes `HasCentralExponent`.
+
+The conclusion is
+
+$$
+\pi . \mathbf{N2}_{3} \thinspace 0 \leftrightarrow \pi . \mathsf{Unitary}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exponent_zero_iff_unitary₂
+    (π : AutomorphicRepresentation.Rep F n) :
+    π.HasCentralExponent₃ 0 ↔ π.Unitary
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Representations<br/>AndFamilies"]
+    m1["FamilyComparison"]
+    m2["InductionMatching"]
+    m3["Mackey"]
+    m4["InductionCriterion"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Cuspidality.RepresentationsAndFamilies](../../Statements/Cuspidality/RepresentationsAndFamilies.lean) · [CuspidalRepresentations.FamilyComparison](FamilyComparison.lean) · [ArtinFamilies.InductionMatching](../../GaloisRepresentations/ArtinFamilies/InductionMatching.lean) · [CuspidalityCriteria.Mackey](../../../AdmissibleClasses/CuspidalityCriteria/Mackey.lean) · [CuspidalityCriteria.InductionCriterion](../../../AdmissibleClasses/CuspidalityCriteria/InductionCriterion.lean)
 
 ## Files here
 
@@ -75,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunctions | 8 | [CuspidalRepresentations/TransferCuspidality](TransferCuspidality.lean) → [CompletedLFunctions/Contragredient](../../LFunctions/CompletedLFunctions/Contragredient.lean) |
 | AdjointLift | 5 | [CuspidalRepresentations/FrobeniusEigenvalues](FrobeniusEigenvalues.lean) → [AdjointLift/FrobeniusEigenvalues](../AdjointLift/FrobeniusEigenvalues.lean) |
 | Assembly | 2 | [CuspidalRepresentations/TransferCuspidality](TransferCuspidality.lean) → [AutomorphicRepresentations/CuspidalityCriteria](../../Assembly/AutomorphicRepresentations/CuspidalityCriteria.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

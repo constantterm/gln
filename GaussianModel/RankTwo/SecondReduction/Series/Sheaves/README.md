@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [SecondReduction/
 
 [Sheaves/Main](Main.lean) → [Series/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L14) at line 14
+## Statement of `exists_lat_le`
 
-~~~lean
-instance generates : Φ.Generates where
-~~~
+In this directory, [Sheaves.SubmodulesOverSubfield](SubmodulesOverSubfield.lean#L83) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BoundedValues.lean](BoundedValues.lean#L62) at line 62
+- $( y : \mathsf{ModOver} \thinspace P \thinspace Y )$
 
-~~~lean
-theorem bounded_diag_far {P} {A : Posn → L.Sub ι} (a : Q.IsFn P A) (u) : Φ.bounded (Φ.diag (Φ.far A u)) := by
-~~~
+The conclusion is
+
+$$
+\exists X , P \thinspace X \land \mathsf{lat} \thinspace X \le Y \land \mathsf{red} \thinspace X = \mathsf{fib} \thinspace Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_lat_le
+    (y : ModOver P Y) :
+    ∃ X, P X ∧ lat X ≤ Y ∧ red X = fib Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["SubmodulesOverSubfield"]
+    m2["ReducedTests"]
+    m3["SharedOperators"]
+    m4["TwistedExactFamilies"]
+    m5["BaseChange"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Sheaves.Defs](Defs.lean) · [Sheaves.SubmodulesOverSubfield](SubmodulesOverSubfield.lean) · [LatticeBases.ReducedTests](../../../Foundations/LatticeBases/ReducedTests.lean) · [Gauss.SharedOperators](../Gauss/SharedOperators.lean) · [Sheaves.TwistedExactFamilies](TwistedExactFamilies.lean) · [SemistableLattices.BaseChange](../../Frames/SemistableLattices/BaseChange.lean)
 
 ## Files here
 
@@ -74,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Frames | 2 | [Sheaves/Defs](Defs.lean) → [SemistableLattices/StandardLattices](../../Frames/SemistableLattices/StandardLattices.lean) |
 | Layers | 2 | [Sheaves/LimitsOfConstants](LimitsOfConstants.lean) → [Layers/FibreValuations](../Layers/FibreValuations.lean) |
 | Main.lean | 1 | [Sheaves/Main](Main.lean) → [Series/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

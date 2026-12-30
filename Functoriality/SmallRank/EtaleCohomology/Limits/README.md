@@ -16,17 +16,49 @@ One exit from this directory is [CofilteredBaseChange](CofilteredBaseChange.lean
 
 [Limits/CofilteredBaseChange](CofilteredBaseChange.lean) → [Duality/AffineSpaceOverLine](../Duality/AffineSpaceOverLine.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CofilteredBaseChange.lean](CofilteredBaseChange.lean#L269) at line 269
+## Statement of `le_def`
 
-~~~lean
-theorem desc_rel {k : I} (V : (F.obj k).Etale) [IsQuasiCompactSeparated V.left] (W : c.pt.Etale) (b : W.left ⟶ V.left)
-~~~
+In this directory, [Limits.LocalizationProetale](LocalizationProetale.lean#L21) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClopenCover.lean](ClopenCover.lean#L466) at line 466
+- $\lbrace a \thinspace b : \mathbf{N1} \thinspace M \rbrace$
 
-~~~lean
-theorem tensorProduct_strictlyHenselian [Nontrivial (Ω ⊗[A] B)] : @SH (Ω ⊗[A] B) _ := by
-~~~
+Here $\mathbf{N1}$ denotes `SubmonoidDvdIndex`.
+
+The conclusion is
+
+$$
+a \le b \leftrightarrow \exists c \in M , a . v = b . v \cdot c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma le_def
+    {a b : SubmonoidDvdIndex M} :
+    a ≤ b ↔ ∃ c ∈ M, a.v = b.v * c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EtaleSheaves"]
+    m1["LocalizationProetale"]
+    m2["CofilteredLimits"]
+    m3["ClopenCover"]
+    m4["ClosedPointVanishing"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Foundations.EtaleSheaves](../Foundations/EtaleSheaves.lean) · [Limits.LocalizationProetale](LocalizationProetale.lean) · [Limits.CofilteredLimits](CofilteredLimits.lean) · [Limits.ClopenCover](ClopenCover.lean) · [CompactHausdorffSpaces.ClosedPointVanishing](../CompactHausdorffSpaces/ClosedPointVanishing.lean)
 
 ## Files here
 
@@ -70,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reciprocity | 10 | [Limits/CofilteredBaseChange](CofilteredBaseChange.lean) → [MiddleDegreeVanishing/FunctionalSymmetry](../../../../Reciprocity/RegularWeight/EtaleCohomology/MiddleDegreeVanishing/FunctionalSymmetry.lean) |
 | Pushforward | 4 | [Limits/ClopenCover](ClopenCover.lean) → [Pushforward/FiniteMorphisms](../Pushforward/FiniteMorphisms.lean) |
 | BlowupTowers | 3 | [Limits/ProetaleBaseChange](ProetaleBaseChange.lean) → [BlowupTowers/BlowupBaseChangeExcision](../BlowupTowers/BlowupBaseChangeExcision.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

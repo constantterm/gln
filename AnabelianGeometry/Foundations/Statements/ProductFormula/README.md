@@ -16,17 +16,52 @@ One exit from this directory is [Invariants](Invariants.lean), imported by [Trac
 
 [ProductFormula/Invariants](Invariants.lean) → [CocycleTrace/Corestriction](../../TraceFormula/CocycleTrace/Corestriction.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Invariants.lean](Invariants.lean#L6) at line 6
+## Statement of `conj_mem_iff_of_mem_subgroup`
 
-~~~lean
-def FunctionFieldValuationSubringFact : Prop := ∀ (l p : ℕ) [Fact l.Prime] (ka K : Type) [Field ka] [Field K] [Algebra ka K], IsFunctionFieldCharPrimeToEll l p ka K → {V : ValuationSubring K | V ≠ ⊤ ∧ ∃…
-~~~
+In a related module on the import path, [Duality.CosetSums](../../LFunctions/Duality/CosetSums.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CoefficientRings.lean](CoefficientRings.lean#L22) at line 22
+- $\lbrace g \thinspace h : G \rbrace$
 
-~~~lean
-structure WildCharacterFrame (Rr S : ValuationSubringSet K) (J : Set (GK K)) (c₀ : GK K → PadicAlgClosureIntegers₅ l) (D : ClosureValuationSubring K → ℤ) : Prop where
-~~~
+- $( \mathsf{hh} : h \in A )$
+
+The conclusion is
+
+$$
+h \cdot g \cdot h^{-1} \in A \leftrightarrow g \in A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_mem_iff_of_mem_subgroup
+    {g h : G}
+    (hh : h ∈ A) :
+    h * g * h⁻¹ ∈ A ↔ g ∈ A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProductFormula.Roots"]
+    m1["CosetSums"]
+    m2["Derivations"]
+    m3["TowerOfCover"]
+    m4["Invariants"]
+    m5["FrobeniusOn<br/>Cocycles.Roots"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[ProductFormula.Roots](Roots.lean) · [Duality.CosetSums](../../LFunctions/Duality/CosetSums.lean) · [ProductFormula.Derivations](Derivations.lean) · [ProductFormula.TowerOfCover](TowerOfCover.lean) · [ProductFormula.Invariants](Invariants.lean) · [FrobeniusOnCocycles.Roots](../../GaloisCohomology/FrobeniusOnCocycles/Roots.lean)
 
 ## Files here
 
@@ -70,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RepresentationTheory | 5 | [ProductFormula/Imprimitivity](Imprimitivity.lean) → [NilpotentMonomial/CyclicBlockMatrices](../../RepresentationTheory/NilpotentMonomial/CyclicBlockMatrices.lean) |
 | ClassFieldTheory | 4 | [ProductFormula/UnramifiedCharacters](UnramifiedCharacters.lean) → [FunctionFieldReciprocity/ExistenceUniqueness](../../ClassFieldTheory/FunctionFieldReciprocity/ExistenceUniqueness.lean) |
 | Algebra | 3 | [ProductFormula/UnramifiedFrobenius](UnramifiedFrobenius.lean) → [GroupRingUnits/AugmentationDecomposition](../../Algebra/GroupRingUnits/AugmentationDecomposition.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

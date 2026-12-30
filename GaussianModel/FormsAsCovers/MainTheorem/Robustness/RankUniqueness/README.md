@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Robustness/RankF
 
 [RankUniqueness/Main](Main.lean) → [RankFunctions/UniquenessPositiveRows](../RankFunctions/UniquenessPositiveRows.lean) → … 17 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L92) at line 92
+## Statement of `rowLen_cls`
 
-~~~lean
-theorem exists_agree [NeZero d] : ∃ (J : ℕ), ∃ x > (0 : ℝ), ∀ {P ι : Type} [Divisors P] {X : Summit.Model P d} {𝒰 : Ultrafilter ι} {Y : ι → X.Over} {H : ι → _} {L : ι → Ranks.Stage d}
-~~~
+In this directory, [RankUniqueness.ModuleRelations](ModuleRelations.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NearlyRegularSubmodules.lean](NearlyRegularSubmodules.lean#L91) at line 91
+- $( a )$
 
-~~~lean
-theorem goes : Goes d N 0 := by
-~~~
+The conclusion is
+
+$$
+\mathsf{rowLen} \thinspace a \thinspace ( \mathsf{cls} \thinspace U ) = \mathsf{len} \thinspace ( U . \mathsf{obj} \thinspace a )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rowLen_cls
+    (a) :
+    rowLen a (cls U) = len (U.obj a)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RankCancellation"]
+    m1["ModuleRelations"]
+    m2["SubmoduleRounding"]
+    m3["Rounding"]
+    m4["Koszul"]
+    m5["ValuationContinuity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RankUniqueness.RankCancellation](RankCancellation.lean) · [RankUniqueness.ModuleRelations](ModuleRelations.lean) · [NearlyRegular.SubmoduleRounding](../../Products/NearlyRegular/SubmoduleRounding.lean) · [RankFunctions.Rounding](../RankFunctions/Rounding.lean) · [RankUniqueness.Koszul](Koszul.lean) · [RankUniqueness.ValuationContinuity](ValuationContinuity.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankFunctions | 1 | [RankUniqueness/Main](Main.lean) → [RankFunctions/UniquenessPositiveRows](../RankFunctions/UniquenessPositiveRows.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

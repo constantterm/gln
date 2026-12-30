@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [ProPReciprocityL
 
 [PeriodBound/Main](Main.lean) → [PrimeTwo/Main](../Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `mem_convergent`
 
-~~~lean
-theorem oneDiscBound_holds (ι : ℂ ≃+* ℂ_[2]) : OneDiscBound ι :=
-~~~
+In this subtree, [Disc.Basic](Disc/Basic.lean#L103) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SiegelChart/SeparatingChart.lean](SiegelChart/SeparatingChart.lean#L12) at line 12
+- $\lbrace \mathsf{hr} : 0 \lt r \rbrace$
 
-~~~lean
-theorem separatingChartExists (ι : ℂ ≃+* ℂ_[2]) : SeparatingChartExists ι := by
-~~~
+The conclusion is
+
+$$
+F \in \mathsf{convergent} \thinspace \iota \thinspace \mathsf{hF} \thinspace \mathsf{hw} \thinspace \mathsf{hr} \leftrightarrow \mathsf{Converges} \thinspace \iota \thinspace \Phi \thinspace w \thinspace r \thinspace F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_convergent
+    {hr : 0 < r} :
+    F ∈ convergent ι hF hw hr ↔ Converges ι Φ w r F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ChartStatements"]
+    m1["Basic"]
+    m2["BoundedSeries"]
+    m3["OpenChart"]
+    m4["GaloisGroupsConjugate"]
+    m5["LefschetzClasses"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[PeriodBound.ChartStatements](ChartStatements.lean) · [Disc.Basic](Disc/Basic.lean) · [Disc.BoundedSeries](Disc/BoundedSeries.lean) · [SmallTransports.OpenChart](SmallTransports/OpenChart.lean) · [OneDisc.GaloisGroupsConjugate](OneDisc/GaloisGroupsConjugate.lean) · [OneDisc.LefschetzClasses](OneDisc/LefschetzClasses.lean)
 
 ## Subdirectories
 
@@ -80,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeckeTranslates | 2 | [PeriodBound/Transport](Transport.lean) → [HeckeTranslates/TaylorSums](../HeckeTranslates/TaylorSums.lean) |
 | ThetaFormalGroup | 2 | [PeriodBound/Statement](Statement.lean) → [NearbyVarieties/UnramifiedTateModules](../ThetaFormalGroup/NearbyVarieties/UnramifiedTateModules.lean) |
 | ConditionalLawAtEveryPrime.lean | 1 | [SiegelChart/SeparatingChart](SiegelChart/SeparatingChart.lean) → [PrimeTwo/ConditionalLawAtEveryPrime](../ConditionalLawAtEveryPrime.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

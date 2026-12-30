@@ -16,17 +16,45 @@ One exit from this directory is [TripodFreeFactor/PlaceBelow](TripodFreeFactor/P
 
 [TripodFreeFactor/PlaceBelow](TripodFreeFactor/PlaceBelow.lean) → [PadicCurves/ClosedConstants](../../Birational/PadicCurves/ClosedConstants.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TripodFreeFactor/PlaceBelow.lean](TripodFreeFactor/PlaceBelow.lean#L141) at line 141
+## Statement of `isAlgebraic_iff_exists_algebraMap_eq₂`
 
-~~~lean
-theorem tripodPlaces_g : DJg := by
-~~~
+In this directory, [PuncturedCurves.GenericPlacesConjugate](GenericPlacesConjugate.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OpenLifting.lean](OpenLifting.lean#L76) at line 76
+- $( y : \Omega^{\prime} )$
 
-~~~lean
-theorem open_lifting_of_lemmas (_gs : SubPadicGaloisFieldClass) (_sm : TrivialCentraliserInfiniteImageUp) (_cf : TrivialActionPreservesCusps) : TB' := by
-~~~
+The conclusion is
+
+$$
+\mathsf{IsAlgebraic} \thinspace F \thinspace y \leftrightarrow \exists z , \mathsf{algebraMap} \thinspace \Omega \thinspace \Omega^{\prime} \thinspace z = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isAlgebraic_iff_exists_algebraMap_eq₂
+    (y : Ω') :
+    IsAlgebraic F y ↔ ∃ z, algebraMap Ω Ω' z = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CuspsPreserved"]
+    m1["GenericPlacesConjugate"]
+    m2["InertiaUnderProduct"]
+    m3["Part01"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[PuncturedCurves.CuspsPreserved](CuspsPreserved.lean) · [PuncturedCurves.GenericPlacesConjugate](GenericPlacesConjugate.lean) · [PuncturedCurves.InertiaUnderProduct](InertiaUnderProduct.lean) · [Assembly.Part01](../Assembly/Part01.lean)
 
 ## Subdirectories
 
@@ -82,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbsoluteProP | 2 | [TripodFreeFactor/DecompositionGroupSection](TripodFreeFactor/DecompositionGroupSection.lean) → [Families/FamilyOverBase](../../AbsoluteProP/Families/FamilyOverBase.lean) |
 | LinearRepresentations | 2 | [PuncturedCurves/OpenLifting](OpenLifting.lean) → [LinearRepresentations/FreeGroupSurjection](../LinearRepresentations/FreeGroupSurjection.lean) |
 | FieldMaps | 1 | [PuncturedCurves/OpenLifting](OpenLifting.lean) → [LevelMaps/ThricePuncturedLine](../FieldMaps/LevelMaps/ThricePuncturedLine.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

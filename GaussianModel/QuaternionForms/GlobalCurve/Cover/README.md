@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [GlobalCurve/Galo
 
 [Cover/Main](Main.lean) → [GaloisCovers/Theorems](../GaloisCovers/Theorems.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L24) at line 24
+## Statement of `le_iff`
 
-~~~lean
-theorem OpsIn.PresentsCover.exists_rules (p : φ.PresentsCover N α) :
-~~~
+In this subtree, [RiemannRoch.ColumnModules](RiemannRoch/ColumnModules.lean#L131) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L35) at line 35
+- $( x : F \thinspace X )$
 
-~~~lean
-structure Model (N : Integers.Cover Θ Z) where
-~~~
+The conclusion is
+
+$$
+\mathsf{vecs} \thinspace \varphi \thinspace X \le \mathsf{vecs} \thinspace \varphi \thinspace Y \leftrightarrow X \le Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_iff
+    (x : F X) :
+    vecs φ X ≤ vecs φ Y ↔ X ≤ Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["ColumnModules"]
+    m2["Main"]
+    m3["TameBasis"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Cover.Defs](Defs.lean) · [RiemannRoch.ColumnModules](RiemannRoch/ColumnModules.lean) · [OperatorCorrespondence.Main](../../../Foundations/Laurent/OperatorCorrespondence/Main.lean) · [RiemannRoch.TameBasis](RiemannRoch/TameBasis.lean)
 
 ## Subdirectories
 
@@ -68,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GaloisCovers | 1 | [Cover/Main](Main.lean) → [GaloisCovers/Theorems](../GaloisCovers/Theorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

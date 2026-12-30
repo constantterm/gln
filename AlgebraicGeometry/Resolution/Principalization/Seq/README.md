@@ -16,17 +16,49 @@ One exit from this directory is [MarkedSeq](MarkedSeq.lean), imported by [Princi
 
 [Seq/MarkedSeq](MarkedSeq.lean) → [MarkedOrderReduction/PullbackCompare](../MarkedOrderReduction/PullbackCompare.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MarkedSeq.lean](MarkedSeq.lean#L129) at line 129
+## Statement of `resolves_iff`
 
-~~~lean
-theorem resolves_iff (s : MarkedSeq p I E) : s.Resolves ↔ s.finalIdeal = ⊤ := Iff.rfl
-~~~
+In this directory, [Seq.MarkedSeq](MarkedSeq.lean#L129) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MarkedTriple.lean](MarkedTriple.lean#L280) at line 280
+- $( s : \mathsf{MarkedSeq} \thinspace p \thinspace I \thinspace E )$
 
-~~~lean
-theorem MarkedBlowupSeq.toMarkedSeq_finalIdeal (s : MarkedBlowupSeq p I 1 E)
-~~~
+The conclusion is
+
+$$
+s . \mathsf{Resolves} \leftrightarrow s . \mathsf{finalIdeal} = \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem resolves_iff
+    (s : MarkedSeq p I E) :
+    s.Resolves ↔ s.finalIdeal = ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Transforms"]
+    m1["MarkedSeq"]
+    m2["SNC"]
+    m3["Statement"]
+    m4["BlowupData"]
+    m5["Concat"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Blowup.Transforms](../../Blowup/Transforms.lean) · [Seq.MarkedSeq](MarkedSeq.lean) · [Coordinates.SNC](../../Coordinates/SNC.lean) · [Resolution.Statement](../../Statement.lean) · [Seq.BlowupData](BlowupData.lean) · [Seq.Concat](Concat.lean)
 
 ## Files here
 
@@ -74,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MarkedOrderReduction | 132 | [Seq/BlowupData](BlowupData.lean) → [MarkedOrderReduction/PullbackCompare](../MarkedOrderReduction/PullbackCompare.lean) |
 | Monomial | 72 | [Seq/MarkedTriple](MarkedTriple.lean) → [Monomial/MonomialOrderOffExceptional](../Monomial/MonomialOrderOffExceptional.lean) |
 | Descent | 21 | [Seq/MarkedSeq](MarkedSeq.lean) → [Descent/FlatBaseChangeSeq](../../Descent/FlatBaseChangeSeq.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

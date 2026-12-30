@@ -16,17 +16,47 @@ One exit from this directory is [DimensionEquality](DimensionEquality.lean), imp
 
 [PartDimensions/DimensionEquality](DimensionEquality.lean) → [DiscClasses/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DimensionEquality.lean](DimensionEquality.lean#L33) at line 33
+## Statement of `additive_map_zero_eq_zero`
 
-~~~lean
-theorem dl9_deformationInequalityOfParts (p : ℕ) [Fact p.Prime] : AbsoluteGrothendieck.DiscClassDeformation.DeformationInequalityOfParts p := by
-~~~
+In this directory, [PartDimensions.Representatives](Representatives.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DimensionInequality.lean](DimensionInequality.lean#L9) at line 9
+- $( h \beta : \forall a \thinspace b , \beta \thinspace ( a + b ) = \beta \thinspace a + \beta \thinspace b )$
 
-~~~lean
-theorem finrank_classPart_le (hU : Uniq_Cut p) (hB : Base_Cut p) (hM : Mul_Cut p) (hT : Th_Cut p) (L0 L1 : LeafModule₂ p CC 0 h R f)
-~~~
+The conclusion is
+
+$$
+\beta \thinspace 0 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem additive_map_zero_eq_zero
+    (hβ : ∀ a b, β (a + b) = β a + β b) :
+    β 0 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LinearAlgebra"]
+    m1["Representatives"]
+    m2["ConnectionRules"]
+    m3["EulerOperator"]
+    m4["GrowthVectorSums"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PartDimensions.LinearAlgebra](LinearAlgebra.lean) · [PartDimensions.Representatives](Representatives.lean) · [EulerOperator.ConnectionRules](../../SenOperatorWeights/EulerOperator/ConnectionRules.lean) · [ThickLeafFunctions.EulerOperator](../../SenOperatorWeights/ThickLeafFunctions/EulerOperator.lean) · [PartDimensions.GrowthVectorSums](GrowthVectorSums.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [PartDimensions/DimensionEquality](DimensionEquality.lean) → [DiscClasses/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

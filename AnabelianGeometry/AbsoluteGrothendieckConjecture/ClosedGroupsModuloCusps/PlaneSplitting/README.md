@@ -16,17 +16,47 @@ One exit from this directory is [SplittingTheorem](SplittingTheorem.lean), impor
 
 [PlaneSplitting/SplittingTheorem](SplittingTheorem.lean) → [ClosedGroupsModuloCusps/PlaneTheorems](../PlaneTheorems.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SplittingTheorem.lean](SplittingTheorem.lean#L10) at line 10
+## Statement of `boundary_koszul_eq_zero`
 
-~~~lean
-theorem planeSplittingImplication_holds : PlaneSplittingImplication p := planeSplittingImplication_of (SkewSaturation.skew_saturation_holds p) (NoPoleWeightFiltration.no_pole_implication_holds p) (Small…
-~~~
+In this directory, [PlaneSplitting.PlaneData](PlaneData.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L102) at line 102
+- $( \mathsf{r0} \thinspace \mathsf{l0} : \mathsf{Fin} \thinspace R )$
 
-~~~lean
-theorem planeSplittingImplication_of (hS : SkewMatrixWedgeFactorization p) (hP : Pole_Of p) (hA : PlaneSmallPolynomialImplication p) (hD : Diag_Cut p) : PlaneSplittingImplication p :=
-~~~
+The conclusion is
+
+$$
+\mathsf{dZ} \thinspace p \thinspace \delta \thinspace ( \mathsf{kos} \thinspace p \thinspace \delta \thinspace \mathsf{r0} \thinspace \mathsf{l0} ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem boundary_koszul_eq_zero
+    (r0 l0 : Fin R) :
+    dZ p δ (kos p δ r0 l0) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LeadingTerm"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>ClosedGroupsModuloCusps.PlaneSplitting.PlaneData"]
+    m2["OneLevel"]
+    m3["AllLevels"]
+    m4["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>ClosedGroupsModuloCusps.PlaneSplitting.PlaneData"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[PlaneSplitting.LeadingTerm](LeadingTerm.lean) · [PlaneSplitting.PlaneData](PlaneData.lean) · [PlaneSplitting.OneLevel](OneLevel.lean) · [PlaneSplitting.AllLevels](AllLevels.lean) · [PlaneSplitting.PlaneData](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ClosedGroupsModuloCusps/PlaneSplitting/PlaneData.lean)
 
 ## Files here
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DegeneratePlaneSplitting | 2 | [PlaneSplitting/Defs](Defs.lean) → [DegeneratePlaneSplitting/ConstantFamilies](../DegeneratePlaneSplitting/ConstantFamilies.lean) |
 | PlaneTheorems.lean | 1 | [PlaneSplitting/SplittingTheorem](SplittingTheorem.lean) → [ClosedGroupsModuloCusps/PlaneTheorems](../PlaneTheorems.lean) |
 | SkewSaturation | 1 | [PlaneSplitting/Defs](Defs.lean) → [SkewSaturation/EigenvectorDescent](../SkewSaturation/EigenvectorDescent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

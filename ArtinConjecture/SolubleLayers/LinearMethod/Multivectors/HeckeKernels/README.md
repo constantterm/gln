@@ -16,17 +16,50 @@ One exit from this directory is [Mean](Mean.lean), imported by [Multivectors/Ker
 
 [HeckeKernels/Mean](Mean.lean) → [Kernels/HeckeOperator](../Kernels/HeckeOperator.lean) → … 20 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Mean.lean](Mean.lean#L112) at line 112
+## Statement of `mem_conjugate_iff₂`
 
-~~~lean
-theorem source {x} (hx : Rel false ω x) (e : ∀ u : U, km X 𝒱 true u k = (ϰ u).1 • k) :
-~~~
+In this directory, [HeckeKernels.Unimodularity](Unimodularity.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DeeperLevel.lean](DeeperLevel.lean#L117) at line 117
+- $\lbrace g \thinspace x : G \rbrace$
 
-~~~lean
-theorem exists_deep (H : OpenSubgroup (GL (Fin N) (𝒦 v))) : ∃ (U' : _) (hU' : IsNeat U') (ϰ' : U' →* ℂ_[p]ˣ), (X.level 𝒱 hU' ϰ').IsStd p S ϰ' ∧
-~~~
+- $\lbrace H \rbrace$
+
+The conclusion is
+
+$$
+x \in \mathsf{cj} \thinspace g \thinspace H \leftrightarrow g \cdot x \cdot g^{-1} \in H
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_conjugate_iff₂
+    {g x : G}
+    {H} :
+    x ∈ cj g H ↔ g * x * g⁻¹ ∈ H
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CongruenceSubgroupMeans"]
+    m1["Unimodularity"]
+    m2["Mean"]
+    m3["HeckeOperator"]
+    m4["TestVectors"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Measures.CongruenceSubgroupMeans](../Measures/CongruenceSubgroupMeans.lean) · [HeckeKernels.Unimodularity](Unimodularity.lean) · [HeckeKernels.Mean](Mean.lean) · [Kernels.HeckeOperator](../Kernels/HeckeOperator.lean) · [NewVectorLines.TestVectors](../NewVectorLines/TestVectors.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Kernels | 1 | [HeckeKernels/Mean](Mean.lean) → [Kernels/HeckeOperator](../Kernels/HeckeOperator.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [HomomorphismCount](HomomorphismCount.lean), imp
 
 [FreeProLGroups/HomomorphismCount](HomomorphismCount.lean) → [MarkedExtensions/QuotientExtension](../MarkedExtensions/QuotientExtension.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HomomorphismCount.lean](HomomorphismCount.lean#L28) at line 28
+## Statement of `rightTranslationHom_apply`
 
-~~~lean
-theorem card_locallyConstant_hom {F : Type} [Group F] [TopologicalSpace F] {r : ℕ} {b : Fin r → F} (hF : Fre l b)
-~~~
+In this directory, [FreeProLGroups.FixedClass](FixedClass.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Hopfian.lean](Hopfian.lean#L77) at line 77
+- $( a : P )$
 
-~~~lean
-theorem free_pro_l_hopfian : Hopf_Cut l := by
-~~~
+- $( w : P \to A )$
+
+- $( x : P )$
+
+Here $\mathbf{N1}$ denotes `rightTranslationHom`.
+
+The conclusion is
+
+$$
+\mathbf{N1}_{3} \thinspace a \thinspace w \thinspace x = w \thinspace ( x \cdot a )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rightTranslationHom_apply
+    (a : P)
+    (w : P → A)
+    (x : P) :
+    rightTranslationHom₃ a w x = w (x * a)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FixedClass"]
+    m1["Separation"]
+    m2["Main"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[FreeProLGroups.FixedClass](FixedClass.lean) · [FreeProLGroups.Separation](Separation.lean) · [GenusZeroGluing.Main](../Main.lean)
 
 ## Files here
 
@@ -65,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 3 | [FreeProLGroups/Freeness](Freeness.lean) → [GenusZeroGluing/Main](../Main.lean) |
 | MarkedExtensions | 2 | [FreeProLGroups/HomomorphismCount](HomomorphismCount.lean) → [MarkedExtensions/QuotientExtension](../MarkedExtensions/QuotientExtension.lean) |
 | ThricePuncturedLine | 1 | [FreeProLGroups/Hopfian](Hopfian.lean) → [MarkedExtensionRigidity/LocalGlobalComparison](../../ThricePuncturedLine/MarkedExtensionRigidity/LocalGlobalComparison.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

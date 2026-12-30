@@ -16,17 +16,48 @@ One exit from this directory is [Kunneth](Kunneth.lean), imported by [Descent/Sa
 
 [Kernels/Kunneth](Kunneth.lean) → [Samples/Product](../Samples/Product.lean) → … 22 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Kunneth.lean](Kunneth.lean#L42) at line 42
+## Statement of `line`
 
-~~~lean
-theorem euler_mul : (A.mul E).euler S = A.euler S * E.euler S := by
-~~~
+In this directory, [Kernels.KernelSequences](KernelSequences.lean#L87) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KunnethProduct.lean](KunnethProduct.lean#L123) at line 123
+- $( h : \mathsf{MultiAffine} \thinspace p )$
 
-~~~lean
-theorem h_mul {K K' : Kernel Ω I Λ} (i : Indep K.sub K'.sub) (n j) : (K.mul K').h n j = ∑ᶠ a, K.h (n - a) j * K'.h a j := by
-~~~
+- $( u \thinspace l )$
+
+The conclusion is
+
+$$
+\exists x \thinspace y , \forall s , p \thinspace ( \mathsf{update} \thinspace u \thinspace l \thinspace s ) = x + s \cdot y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem line
+    (h : MultiAffine p)
+    (u l) :
+    ∃ x y, ∀ s, p (update u l s) = x + s * y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GenericRank"]
+    m1["KernelSequences"]
+    m2["MultiAffine"]
+    m3["Naturality"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Kernels.GenericRank](GenericRank.lean) · [Kernels.KernelSequences](KernelSequences.lean) · [Kernels.MultiAffine](MultiAffine.lean) · [Kernels.Naturality](Naturality.lean)
 
 ## Files here
 
@@ -70,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Shadows | 6 | [Kernels/Defs](Defs.lean) → [Shadows/NearlyNaturalTests](../Shadows/NearlyNaturalTests.lean) |
 | Samples | 1 | [Kernels/Kunneth](Kunneth.lean) → [Samples/Product](../Samples/Product.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

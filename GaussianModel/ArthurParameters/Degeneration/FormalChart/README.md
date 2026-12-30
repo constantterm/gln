@@ -16,17 +16,47 @@ One exit from this directory is [TangentImage](TangentImage.lean), imported by [
 
 [FormalChart/TangentImage](TangentImage.lean) → [ReesDegeneration/SecondOrderJets](../ReesDegeneration/SecondOrderJets.lean) → … 3 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TangentImage.lean](TangentImage.lean#L70) at line 70
+## Statement of `mem_generic`
 
-~~~lean
-theorem Chart.smooth_image [IsDomain X.A] (ψ : Chart X T) {z : T.B.Point} (hz : z ∈ T.B.zeros T.core) (s : (T.B.cut z.ideal).SmoothAlong ⊥) :
-~~~
+In this directory, [FormalChart.SectionWeights](SectionWeights.lean#L116) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CoreEmbedding.lean](CoreEmbedding.lean#L114) at line 114
+- $( h : u \in T . \mathsf{sec} \thinspace d )$
 
-~~~lean
-theorem dim_pt (hy : y ∈ T.B.zeros T.core) : (ψ.pt y).dim = y.dim := by
-~~~
+The conclusion is
+
+$$
+u \in ( \mathsf{generic} \thinspace T ) . \mathsf{ideal} \leftrightarrow u = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_generic
+    (h : u ∈ T.sec d) :
+    u ∈ (generic T).ideal ↔ u = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SectionRing"]
+    m1["SectionWeights"]
+    m2["ClosedMaps"]
+    m3["Defs"]
+    m4["WeightSeries"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FormalChart.SectionRing](SectionRing.lean) · [FormalChart.SectionWeights](SectionWeights.lean) · [Dimension.ClosedMaps](../../../Ramanujan/Variety/Dimension/ClosedMaps.lean) · [Cone.Defs](../Cone/Defs.lean) · [FormalChart.WeightSeries](WeightSeries.lean)
 
 ## Files here
 
@@ -71,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ReesDegeneration | 3 | [FormalChart/TangentImage](TangentImage.lean) → [ReesDegeneration/SecondOrderJets](../ReesDegeneration/SecondOrderJets.lean) |
 | Trace | 3 | [FormalChart/SpecialisationDegree](SpecialisationDegree.lean) → [Limit/PureClasses](../../Trace/Limit/PureClasses.lean) |
 | ShtukaModuli | 2 | [FormalChart/CoreEmbedding](CoreEmbedding.lean) → [Chart/Points](../../ShtukaModuli/Chart/Points.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

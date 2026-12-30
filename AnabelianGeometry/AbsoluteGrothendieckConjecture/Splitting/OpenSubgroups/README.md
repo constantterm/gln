@@ -16,17 +16,45 @@ One exit from this directory is [CharacterOnH2](CharacterOnH2.lean), imported by
 
 [OpenSubgroups/CharacterOnH2](CharacterOnH2.lean) → [WeightOneDimension/HalfDimension](../../CompleteCurvesLocal/WeightOneDimension/HalfDimension.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CharacterOnH2.lean](CharacterOnH2.lean#L56) at line 56
+## Statement of `nextFloor_map_subtype`
 
-~~~lean
-theorem cupForm_action_eq_cyclotomicChar_mul (hP : ProP p F) (hA : isJointlyContinuousAction p H0 F ρ) {g : ℕ} {a b : Fin g → (⊤ : Subgroup F)}
-~~~
+In this directory, [OpenSubgroups.RestrictedTower](RestrictedTower.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UniformWeights.lean](UniformWeights.lean#L15) at line 15
+- $( X : \mathsf{Subgroup} \thinspace V )$
 
-~~~lean
-theorem uniform_weights_restrict_index_mul (hG : GalHypS p H0 F ρ) {s : ℤ → ℕ} (hU : Unif p ρ s) (hV : IsOpen (V : Set F))
-~~~
+The conclusion is
+
+$$
+( \mathsf{nxt} \thinspace p \thinspace \rho 1 \thinspace X ) . \mathsf{map} \thinspace V . \mathsf{subtype} = \mathsf{nxt} \thinspace p \thinspace \rho \thinspace ( X . \mathsf{map} \thinspace V . \mathsf{subtype} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nextFloor_map_subtype
+    (X : Subgroup V) :
+    (nxt p ρ1 X).map V.subtype = nxt p ρ (X.map V.subtype)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["RestrictedTower"]
+    m2["Statement"]
+    m3["Restriction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Restriction.Main](../../GenusZeroAndOpenSubgroups/Restriction/Main.lean) · [OpenSubgroups.RestrictedTower](RestrictedTower.lean) · [UniformWeights.Statement](../../UniformWeights/Statement.lean) · [OpenSubgroups.Restriction](Restriction.lean)
 
 ## Files here
 
@@ -68,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CharacterSplitting | 1 | [OpenSubgroups/CharacterOnH2](CharacterOnH2.lean) → [CharacterSplitting/InvariantForm](../CharacterSplitting/InvariantForm.lean) |
 | ClosedGroupsModuloCusps | 1 | [OpenSubgroups/UniformWeights](UniformWeights.lean) → [SenOperator/SurfaceOpenSubgroups](../../ClosedGroupsModuloCusps/SenOperator/SurfaceOpenSubgroups.lean) |
 | ClosedSurfaceGroups | 1 | [OpenSubgroups/CharacterOnH2](CharacterOnH2.lean) → [CycleJets/OpenSubgroups](../../ClosedSurfaceGroups/CycleJets/OpenSubgroups.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [Joint](Joint.lean), imported by [AutomorphicFor
 
 [SplitOrbitalConvergence/Joint](Joint.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Joint.lean](Joint.lean#L4) at line 4
+## Statement of `det_lowerLeftUnipotent_eq_one`
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.splitJointIntegrableOfProperOrbit_holds : ArtinGalois.EllipticWhittakerLocal.SplitJointIntegrableOfProperOrbit := ArtinGaloisProofs.SplitOrbitalJointIntegrabil…
-~~~
+In this directory, [SplitOrbitalConvergence.JointDeterminants](JointDeterminants.lean#L78) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L38) at line 38
+- $( n \thinspace r : \mathbb{N} )$
 
-~~~lean
-theorem splitIntegrableOfProperOrbit_holds : ArtinGalois.EllipticWhittakerLocal.SplitIntegrableOfProperOrbit := by
-~~~
+- $( X : \mathsf{Fin} \thinspace ( n - r ) \to \mathsf{Fin} \thinspace r \to Q . y . K )$
+
+The conclusion is
+
+$$
+( Q . \mathsf{sX} \thinspace n \thinspace r \thinspace X ) . \mathsf{det} = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem det_lowerLeftUnipotent_eq_one
+    (n r : ℕ)
+    (X : Fin (n - r) → Fin r → Q.y.K) :
+    (Q.sX n r X).det = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["JointIntegrability"]
+    m1["JointDeterminants"]
+    m2["JointContinuity"]
+    m3["ConjugationIdentity"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[SplitOrbitalIntegrals.JointIntegrability](../SplitOrbitalIntegrals/JointIntegrability.lean) · [SplitOrbitalConvergence.JointDeterminants](JointDeterminants.lean) · [SplitOrbitalConvergence.JointContinuity](JointContinuity.lean) · [LocalUniqueness.ConjugationIdentity](../../LFunctions/LocalUniqueness/ConjugationIdentity.lean)
 
 ## Files here
 
@@ -63,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | OrbitBoundedness | 2 | [SplitOrbitalConvergence/JointContinuity](JointContinuity.lean) → [OrbitBoundedness/LeftFactor](../OrbitBoundedness/LeftFactor.lean) |
 | SolubleLayers | 2 | [SplitOrbitalConvergence/Joint](Joint.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) |
 | PadicGroups | 1 | [SplitOrbitalConvergence/DeterminantsAndContinuity](DeterminantsAndContinuity.lean) → [SplitPlaceTestFunctions/CornerInvariance](../../PadicGroups/SplitPlaceTestFunctions/CornerInvariance.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

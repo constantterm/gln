@@ -16,17 +16,55 @@ One exit from this directory is [InertiaFixedRoot](InertiaFixedRoot.lean), impor
 
 [PlaneRepresentation/InertiaFixedRoot](InertiaFixedRoot.lean) → [Part02/Part09](../../Curves/Part02/Part09.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InertiaFixedRoot.lean](InertiaFixedRoot.lean#L93) at line 93
+## Statement of `a0_q`
 
-~~~lean
-theorem tt_rel {F : Type} [Field F] {X u y y' : F} {n β c k : ℕ} (u0 : u ≠ 0) (u1 : u - 1 ≠ 0) (uX : u - X ≠ 0) (e : X ^ c * y ^ n * (u - 1) = u ^ β * (u - X))
-~~~
+In this directory, [PlaneRepresentation.Lattice](Lattice.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basis.lean](Basis.lean#L13) at line 13
+- $\lbrace l : \mathbb{N} \rbrace$
 
-~~~lean
-theorem kf_holds : TwoFormsOfSimpleModule := by
-~~~
+- $[ \mathsf{Fact} \thinspace l . \mathsf{Prime} ]$
+
+- $( c : \mathbf{N1} \thinspace l )$
+
+Here $\mathbf{N1}$ denotes `RationalSubfieldOfPadics`.
+
+The conclusion is
+
+$$
+\exists q : \mathbb{Q} , c = q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem a0_q
+    {l : ℕ}
+    [Fact l.Prime]
+    (c : RationalSubfieldOfPadics l) :
+    ∃ q : ℚ, c = q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlaneStatements"]
+    m1["Lattice"]
+    m2["ConditionalAssembly"]
+    m3["Main"]
+    m4["CoveringStatements"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[FourPuncturedLine.PlaneStatements](../PlaneStatements.lean) · [PlaneRepresentation.Lattice](Lattice.lean) · [FourPuncturedLine.ConditionalAssembly](../ConditionalAssembly.lean) · [FourPuncturedLine.Main](../Main.lean) · [FourPuncturedLine.CoveringStatements](../CoveringStatements.lean)
 
 ## Files here
 
@@ -64,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ConditionalAssembly.lean | 6 | [PlaneRepresentation/Basis](Basis.lean) → [FourPuncturedLine/ConditionalAssembly](../ConditionalAssembly.lean) |
 | Curves | 1 | [PlaneRepresentation/InertiaFixedRoot](InertiaFixedRoot.lean) → [Part02/Part09](../../Curves/Part02/Part09.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

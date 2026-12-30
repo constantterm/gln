@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Curves/IntegralC
 
 [FunctionFieldData/Main](Main.lean) → [IntegralClosureLift/Main](../IntegralClosureLift/Main.lean) → … 24 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `exists_eq_algebraMap_div_algebraMap`
 
-~~~lean
-theorem KSide_holds : AllIntegralClosureFacts := fun X hX =>
-~~~
+In this directory, [FunctionFieldData.AdicValuationRing](AdicValuationRing.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DiscreteValuationQuotient.lean](DiscreteValuationQuotient.lean#L11) at line 11
+- $( x : K )$
 
-~~~lean
-def HasDVR (X : FrobeniusLevelData) : Prop :=
-~~~
+The conclusion is
+
+$$
+\exists b \thinspace c : O , c \ne 0 \land x = \mathsf{algebraMap} \thinspace O \thinspace K \thinspace b / \mathsf{algebraMap} \thinspace O \thinspace K \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eq_algebraMap_div_algebraMap
+    (x : K) :
+    ∃ b c : O, c ≠ 0 ∧ x = algebraMap O K b / algebraMap O K c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteValuationRings"]
+    m1["AdicValuationRing"]
+    m2["PrescribedSupportElement"]
+    m3["IntegralClosureArgument"]
+    m4["FiniteZeros"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[PointSplitting.FiniteValuationRings](../PointSplitting/FiniteValuationRings.lean) · [FunctionFieldData.AdicValuationRing](AdicValuationRing.lean) · [FunctionFieldData.PrescribedSupportElement](PrescribedSupportElement.lean) · [FunctionFieldData.IntegralClosureArgument](IntegralClosureArgument.lean) · [EigenvalueDifference.FiniteZeros](../../GaloisRepresentations/EigenvalueDifference/FiniteZeros.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Algebra | 4 | [FunctionFieldData/DiscreteValuationQuotient](DiscreteValuationQuotient.lean) → [SaturatedModules/Basic](../../Algebra/SaturatedModules/Basic.lean) |
 | FieldTheory | 1 | [FunctionFieldData/DiscreteValuationQuotient](DiscreteValuationQuotient.lean) → [GaloisModel/DataTransport](../../FieldTheory/GaloisModel/DataTransport.lean) |
 | IntegralClosureLift | 1 | [FunctionFieldData/Main](Main.lean) → [IntegralClosureLift/Main](../IntegralClosureLift/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

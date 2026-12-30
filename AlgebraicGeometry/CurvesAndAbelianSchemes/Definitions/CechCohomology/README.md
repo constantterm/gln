@@ -16,17 +16,45 @@ One exit from this directory is [OrderedAffineCover](OrderedAffineCover.lean), i
 
 [CechCohomology/OrderedAffineCover](OrderedAffineCover.lean) → [OrderedAffineCover/ExistsOfCompact](../../Theorems/Schemes/OrderedAffineCover/ExistsOfCompact.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OrderedAffineCover.lean](OrderedAffineCover.lean#L241) at line 241
+## Statement of `mem_K0_iff`
 
-~~~lean
-theorem twoChartSections_r1_apply (x : F.obj 𝒱.U1) :
-~~~
+In this directory, [CechCohomology.MumfordTruncation](MumfordTruncation.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwoAffineOpenCover.lean](TwoAffineOpenCover.lean#L121) at line 121
+- $( z : \mathsf{C0} \times P )$
 
-~~~lean
-@[simp] theorem pullback_U1 : (𝒱.pullback c A).U1 = (Limits.pullback.fst c (specMap R A)) ⁻¹ᵁ 𝒱.U1 := rfl
-~~~
+The conclusion is
+
+$$
+z \in \mathsf{K0} \thinspace d \thinspace g \leftrightarrow d \thinspace z . 1 + g \thinspace z . 2 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_K0_iff
+    (z : C0 × P) :
+    z ∈ K0 d g ↔ d z.1 + g z.2 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MumfordTruncation"]
+    m1["MumfordProjectiveKernel"]
+    m2["EulerCharacteristic<br/>LocallyConstant"]
+    m3["MumfordCokernel<br/>BaseChange"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[CechCohomology.MumfordTruncation](MumfordTruncation.lean) · [TwoChartCech.MumfordProjectiveKernel](../../Theorems/HomologicalAlgebra/TwoChartCech/MumfordProjectiveKernel.lean) · [TwoChartCech.EulerCharacteristicLocallyConstant](../../Theorems/HomologicalAlgebra/TwoChartCech/EulerCharacteristicLocallyConstant.lean) · [TwoChartCech.MumfordCokernelBaseChange](../../Theorems/HomologicalAlgebra/TwoChartCech/MumfordCokernelBaseChange.lean)
 
 ## Files here
 
@@ -69,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Deformations | 2 | [CechCohomology/CoverComap](CoverComap.lean) → [Deformations/CechPicardObstruction](../Deformations/CechPicardObstruction.lean) |
 | Proofs | 2 | [CechCohomology/DoubleComplex](DoubleComplex.lean) → [Algebra/DoubleComplexTotalCohomologyProduct](../../Proofs/Algebra/DoubleComplexTotalCohomologyProduct.lean) |
 | AlgebraicCurve | 1 | [CechCohomology/TwoChartCech](TwoChartCech.lean) → [AlgebraicCurve/CechSectionsOfDivisor](../AlgebraicCurve/CechSectionsOfDivisor.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

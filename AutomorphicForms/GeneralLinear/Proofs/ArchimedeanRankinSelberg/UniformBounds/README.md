@@ -16,17 +16,47 @@ One exit from this directory is [Gluing](Gluing.lean), imported by [GeneralLinea
 
 [UniformBounds/Gluing](Gluing.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Gluing.lean](Gluing.lean#L101) at line 101
+## Statement of `shiftedList_zero`
 
-~~~lean
-theorem main : St_ub1 → RealBlockRankinSelbergContinuation := by
-~~~
+In this directory, [UniformBounds.EntireFamilies](EntireFamilies.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NearUnitaryAxis.lean](NearUnitaryAxis.lean#L13) at line 13
+- $( L : \mathsf{List} \thinspace ( \mathbb{Z} \times \mathbb{C} ) )$
 
-~~~lean
-theorem main : ArchimedeanWhittaker.St_wf → JacquetFunctionals.SmoothNormPolynomialGrowth → ArchimedeanWhittakerIntegrals.GammaFactorsEntireGaussianDecay → IwasawaDecompositionBounds₂ → PrincipalSeriesW…
-~~~
+Here $\mathbf{N1}$ denotes `ShiftedAlongLine`.
+
+The conclusion is
+
+$$
+\forall v : \mathsf{List} \thinspace \mathbb{C} , v . \mathsf{length} = L . \mathsf{length} \to \mathbf{N1} \thinspace L \thinspace v \thinspace 0 = L
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem shiftedList_zero
+    (L : List (ℤ × ℂ)) :
+    ∀ v : List ℂ, v.length = L.length → ShiftedAlongLine L v 0 = L
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StripHolomorphy"]
+    m1["EntireFamilies"]
+    m2["General"]
+    m3["GammaFamilies"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[UniformBounds.StripHolomorphy](StripHolomorphy.lean) · [UniformBounds.EntireFamilies](EntireFamilies.lean) · [WhittakerBounds.General](../WhittakerBounds/General.lean) · [UniformBounds.GammaFamilies](GammaFamilies.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 4 | [UniformBounds/Gluing](Gluing.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

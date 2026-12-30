@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [OrbitalIntegralFubini/Main](Main.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L68) at line 68
+## Statement of `up_act`
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.inertLatticeFubiniOfGauge_holds : ArtinGalois.EllipticWhittakerLocal.InertLatticeFubiniOfGauge := by
-~~~
+In this directory, [OrbitalIntegralFubini.OrbitIntegralBound](OrbitIntegralBound.lean#L64) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocallyConstantFamily.lean](LocallyConstantFamily.lean#L10) at line 10
+- $\lbrace h : Q . y . G \thinspace n \rbrace$
 
-~~~lean
-theorem split {α β : Type} [TopologicalSpace α] [MeasurableSpace α] [OpensMeasurableSpace α] (μ : Measure α)
-~~~
+The conclusion is
+
+$$
+Q . \mathsf{act} \thinspace 1 \thinspace ( Q . \mathsf{up} \thinspace h . \mathsf{val} ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem up_act
+    {h : Q.y.G n} :
+    Q.act 1 (Q.up h.val) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SectionBound"]
+    m1["OrbitIntegralBound"]
+    m2["MemLp"]
+    m3["LeftInverse"]
+    m4["AbsoluteConvergence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[OrbitalIntegralFubini.SectionBound](SectionBound.lean) · [OrbitalIntegralFubini.OrbitIntegralBound](OrbitIntegralBound.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [NonsplitZetaIntegrand.LeftInverse](../../LFunctions/NonsplitZetaIntegrand/LeftInverse.lean) · [OrbitalIntegralFubini.AbsoluteConvergence](AbsoluteConvergence.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | TraceFormula | 2 | [OrbitalIntegralFubini/LocallyConstantFamily](LocallyConstantFamily.lean) → [NonsplitBaseStep/OrbitalReduction](../../TraceFormula/NonsplitBaseStep/OrbitalReduction.lean) |
 | SolubleLayers | 1 | [OrbitalIntegralFubini/Main](Main.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

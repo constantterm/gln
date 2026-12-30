@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [GaussianModel/Fi
 
 [Converse/Main](Main.lean) → [FiniteCovers/Main](../Main.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [CharactersAtInfinity.lean](CharactersAtInfinity.lean#L10) at line 10
+## Statement of `Occurs.exists_nat`
 
-~~~lean
-theorem fewCharacters {L : Lin} [World L] [Sheaves L] [Places L] {Z : Flow} (S : Stage L Z) {ι} (h : IsInfinite S.E.toCover ι)
-~~~
+In this subtree, [Systems.Main](Systems/Main.lean#L81) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NumberFieldTower.lean](NumberFieldTower.lean#L10) at line 10
+- $( h : \mathsf{Occurs} \thinspace S \thinspace \iota \thinspace w \thinspace p )$
 
-~~~lean
-structure Scene (L : Lin) [World L] [Sheaves L] [Places L] (Z : Flow) extends Local Z where
-~~~
+The conclusion is
+
+$$
+\exists i \le w , p = ( ( i : \mathbb{C} ) , ( ( w - i : \mathbb{N} ) : \mathbb{C} ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Occurs.exists_nat
+    (h : Occurs S ι w p) :
+    ∃ i ≤ w, p = ((i : ℂ), ((w - i : ℕ) : ℂ))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Exponents"]
+    m1["Systems.Main"]
+    m2["RealTraces"]
+    m3["Converse.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Systems.Exponents](Systems/Exponents.lean) · [Systems.Main](Systems/Main.lean) · [Companions.RealTraces](../Companions/RealTraces.lean) · [Converse.Main](Main.lean)
 
 ## Subdirectories
 
@@ -70,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Converse/Main](Main.lean) → [FiniteCovers/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

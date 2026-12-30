@@ -16,17 +16,55 @@ One exit from this directory is [LocalScalars](LocalScalars.lean), imported by [
 
 [Scalars/LocalScalars](LocalScalars.lean) → [ArtinFormalism/RatioProducts](../ArtinFormalism/RatioProducts.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LocalScalars.lean](LocalScalars.lean#L225) at line 225
+## Statement of `mem_above`
 
-~~~lean
-theorem isMult_ePos (hp : p ≠ 2) (fit : EdgeOf E loc) {Fr : ∀ v, Frame (K v)} (Bd : ∀ v, Blk.Bd (Fr v)) (t : Bool)
-~~~
+In this directory, [Scalars.OneField](OneField.lean#L83) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L71) at line 71
+- $\lbrace v \thinspace w \rbrace$
 
-~~~lean
-structure Limit (X A : Type) [NormedCommRing A] [NormedAlgebra ℂ_[p] A] where
-~~~
+- $( u : \mathsf{ArtinGalois} . Z . \mathsf{Under} \thinspace K \thinspace v \thinspace w )$
+
+- $( h : w \in \mathsf{tame} \thinspace p \thinspace K )$
+
+The conclusion is
+
+$$
+v \in \mathsf{above} \thinspace p \thinspace S \leftrightarrow w \in S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_above
+    {v w}
+    (u : ArtinGalois.Z.Under K v w)
+    (h : w ∈ tame p K) :
+    v ∈ above p S ↔ w ∈ S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisCentralCharacter"]
+    m1["OneField"]
+    m2["AlgebraicCharacters"]
+    m3["Existence"]
+    m4["AllIndices"]
+    m5["LValue"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ZetaOperator.GaloisCentralCharacter](../../ZetaOperator/GaloisCentralCharacter.lean) · [Scalars.OneField](OneField.lean) · [LimitFields.AlgebraicCharacters](../../Families/LimitFields/AlgebraicCharacters.lean) · [NewVectorLines.Existence](../NewVectorLines/Existence.lean) · [Scalars.AllIndices](AllIndices.lean) · [Multivectors.LValue](../../../Complements/LinearMethod/Multivectors/LValue.lean)
 
 ## Files here
 
@@ -65,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Complements | 2 | [Scalars/AllIndices](AllIndices.lean) → [Multivectors/JetScalars](../../../Complements/LinearMethod/Multivectors/JetScalars.lean) |
 | Germ | 2 | [Scalars/JetLimit](JetLimit.lean) → [Germ/LevelLowering](../Germ/LevelLowering.lean) |
 | Kernels | 2 | [Scalars/ReadingDefs](ReadingDefs.lean) → [Kernels/ApproximateEquivariance](../Kernels/ApproximateEquivariance.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

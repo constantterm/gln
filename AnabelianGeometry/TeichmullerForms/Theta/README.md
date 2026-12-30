@@ -16,17 +16,47 @@ One exit from this directory is [PeriodMapFunctionals](PeriodMapFunctionals.lean
 
 [Theta/PeriodMapFunctionals](PeriodMapFunctionals.lean) → [TeichmullerForms/Assembly](../Assembly.lean) → [TeichmullerForms/Main](../Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [PeriodMapFunctionals.lean](PeriodMapFunctionals.lean#L9) at line 9
+## Statement of `exists_eq_ofVector_add`
 
-~~~lean
-theorem PeriodMap.evaluationsSpan {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra Qbar F]
-~~~
+In this subtree, [Holomorphic.Solenoid](Holomorphic/Solenoid.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Height/Places.lean](Height/Places.lean#L138) at line 138
+- $( w : \mathsf{Solenoid} \thinspace \iota )$
 
-~~~lean
-theorem integral_log_abs (a : Qbar) : ∫ w : Place, Real.log (w.abs a) = 0 := by
-~~~
+The conclusion is
+
+$$
+\exists y \thinspace x , w = \mathsf{ofVector} \thinspace \iota \thinspace y + \mathsf{ofReal} \thinspace \iota \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eq_ofVector_add
+    (w : Solenoid ι) :
+    ∃ y x, w = ofVector ι y + ofReal ι x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RealForm"]
+    m1["Solenoid"]
+    m2["Holomorphic.Main"]
+    m3["Leaves.Main"]
+    m4["Coordinates"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Holomorphic.RealForm](Holomorphic/RealForm.lean) · [Holomorphic.Solenoid](Holomorphic/Solenoid.lean) · [Holomorphic.Main](Holomorphic/Main.lean) · [Leaves.Main](Leaves/Main.lean) · [Leaves.Coordinates](Leaves/Coordinates.lean)
 
 ## Subdirectories
 
@@ -77,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly.lean | 1 | [Theta/PeriodMapFunctionals](PeriodMapFunctionals.lean) → [TeichmullerForms/Assembly](../Assembly.lean) |
 | ProPReciprocityLaw | 1 | [Holomorphic/Fourier](Holomorphic/Fourier.lean) → [Reduction/Fock](../../ProPReciprocityLaw/Reduction/Fock.lean) |
 | Transfer | 1 | [Height/Places](Height/Places.lean) → [Transfer/Places](../Transfer/Places.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

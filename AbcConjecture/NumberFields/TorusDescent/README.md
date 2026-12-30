@@ -16,17 +16,46 @@ One exit from this directory is [ChartLocal](ChartLocal.lean), imported by [Numb
 
 [TorusDescent/ChartLocal](ChartLocal.lean) → [RelativeDiscriminant/ChartAtPlace](../RelativeDiscriminant/ChartAtPlace.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ChartLocal.lean](ChartLocal.lean#L90) at line 90
+## Statement of `minor_self`
 
-~~~lean
-theorem exists_order (w : AbsoluteValue L ℝ) (κ₀ : Chart σ s s' r) (z : Columns (σ ⊕ Fin r) s s' r' L) (ε : Fin s ≃ σ)
-~~~
+In this directory, [TorusDescent.Pivots](Pivots.lean#L37) gives the following theorem. Section variables and instances remain in scope.
 
-From [ChartAlgebra.lean](ChartAlgebra.lean#L148) at line 148
+The conclusion is
 
-~~~lean
-theorem adapted (κ : Chart σ s s' r) (z : Columns (σ ⊕ Fin r) s s' r' L) {W : ℕ} (hκ : κ.Regular z W) (u lam : Lˣ)
-~~~
+$$
+\mathsf{minor} \thinspace M \thinspace \tau \thinspace i \thinspace ( \tau \thinspace i ) = \mathsf{lead} \thinspace M \thinspace \tau \thinspace i . \mathsf{succ}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem minor_self :
+    minor M τ i (τ i) = lead M τ i.succ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlaceClasses"]
+    m1["Pivots"]
+    m2["CommonDenominator"]
+    m3["SharpInequality"]
+    m4["ChartAlgebra"]
+    m5["Assembly"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TorusDescent.PlaceClasses](PlaceClasses.lean) · [TorusDescent.Pivots](Pivots.lean) · [ProductFormula.CommonDenominator](../SharpDiscriminant/ProductFormula/CommonDenominator.lean) · [StateDescent.SharpInequality](../SharpDiscriminant/StateDescent/SharpInequality.lean) · [TorusDescent.ChartAlgebra](ChartAlgebra.lean) · [RelativeDiscriminant.Assembly](../RelativeDiscriminant/Assembly.lean)
 
 ## Files here
 
@@ -64,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeightInequalities | 13 | [TorusDescent/Descent](Descent.lean) → [TorusInequality/PowerSeriesRoot](../HeightInequalities/Towers/TorusInequality/PowerSeriesRoot.lean) |
 | RelativeDiscriminant | 8 | [TorusDescent/ChartLocal](ChartLocal.lean) → [RelativeDiscriminant/ChartAtPlace](../RelativeDiscriminant/ChartAtPlace.lean) |
 | Vojta | 1 | [TorusDescent/TorusLattice](TorusLattice.lean) → [TripleExponential/TorusNormalFields](../Vojta/TripleExponential/TorusNormalFields.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

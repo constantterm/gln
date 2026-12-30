@@ -16,11 +16,52 @@ One exit from this directory is [SerreUniformityQuestion](SerreUniformityQuestio
 
 [Proof/SerreUniformityQuestion](SerreUniformityQuestion.lean) → [SatoTate/Main](../../../Reciprocity/FontaineMazur/EllipticCurves/SatoTate/Main.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [SerreUniformityQuestion.lean](SerreUniformityQuestion.lean#L88) at line 88
+## Statement of `largeImageAbove`
 
-~~~lean
-theorem _root_.SerreUniformityQuestion.statement : SerreUniformityQuestion.Statement :=
-~~~
+In this directory, [Proof.SerreUniformityQuestion](SerreUniformityQuestion.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace b : \mathbb{N} \rbrace$
+
+- $( \mathsf{hb} : 141 \le b )$
+
+Here $\mathbf{N1}$ denotes `LargeImageAbove`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace ( 2^{( 2^{b} )} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem largeImageAbove
+    {b : ℕ}
+    (hb : 141 ≤ b) :
+    LargeImageAbove (2 ^ 2 ^ b)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LemmasPart03"]
+    m1["SerreUniformityQuestion"]
+    m2["Uniformity"]
+    m3["SlopeTwo"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Compatibility02.LemmasPart03](../../../ForMathlib/Compatibility02/LemmasPart03.lean) · [Proof.SerreUniformityQuestion](SerreUniformityQuestion.lean) · [SerreUniformity.Uniformity](../../../GaussianModel/AbcAndZeta/Corollaries/SerreUniformity/Uniformity.lean) · [Abc.SlopeTwo](../../../GaussianModel/AbcAndZeta/Vojta/Abc/SlopeTwo.lean) · [SatoTate.Main](../../../Reciprocity/FontaineMazur/EllipticCurves/SatoTate/Main.lean)
 
 ## Files here
 
@@ -46,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Reciprocity | 1 | [Proof/SerreUniformityQuestion](SerreUniformityQuestion.lean) → [SatoTate/Main](../../../Reciprocity/FontaineMazur/EllipticCurves/SatoTate/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

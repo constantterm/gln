@@ -16,17 +16,50 @@ One exit from this directory is [FreeQuotient](FreeQuotient.lean), imported by [
 
 [OrdinarySummand/FreeQuotient](FreeQuotient.lean) → [PatchedFamilies/OrdinarySummand](../OrdinarySummand.lean) → … 16 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FreeQuotient.lean](FreeQuotient.lean#L58) at line 58
+## Statement of `lam_surj`
 
-~~~lean
-theorem summand_free {C : Cx D c (RamifiedHeckeFunction D c W0)} (F : FinMod D c W0 n j cc) (htw : TwAt D c W0 n (aFree D c n j) cc)
-~~~
+In this directory, [OrdinarySummand.ProfiniteLimit](ProfiniteLimit.lean#L99) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OpenIdeal.lean](OpenIdeal.lean#L48) at line 48
+- $\lbrace q \rbrace$
 
-~~~lean
-theorem summand_open (C : Cx D c (RamifiedHeckeFunction D c W0)) (hD : D.Neat) (hfin : Finite (LevelWeightDiamondAlgebra D c n ⧸ 𝔞)) (hop : OpHyp D c W0 n 𝔞 cc)
-~~~
+- $( x : P . \mathsf{K0} . X \thinspace q )$
+
+The conclusion is
+
+$$
+\exists y , P . \mathsf{lam} \thinspace \Lambda \thinspace q \thinspace y = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lam_surj
+    {q}
+    (x : P.K0.X q) :
+    ∃ y, P.lam Λ q y = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CohomologyRetract"]
+    m1["ProfiniteLimit"]
+    m2["FreeQuotient"]
+    m3["HomotopyTransport"]
+    m4["OrdinarySummand"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[RetractData.CohomologyRetract](../../../../GaloisFields/HomologicalAlgebra/RetractData/CohomologyRetract.lean) · [OrdinarySummand.ProfiniteLimit](ProfiniteLimit.lean) · [OrdinarySummand.FreeQuotient](FreeQuotient.lean) · [RetractData.HomotopyTransport](../../../../GaloisFields/HomologicalAlgebra/RetractData/HomotopyTransport.lean) · [PatchedFamilies.OrdinarySummand](../OrdinarySummand.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | OrdinarySummand.lean | 2 | [OrdinarySummand/FreeQuotient](FreeQuotient.lean) → [PatchedFamilies/OrdinarySummand](../OrdinarySummand.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

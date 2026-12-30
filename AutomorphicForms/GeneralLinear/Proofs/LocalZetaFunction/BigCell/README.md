@@ -16,17 +16,52 @@ One exit from this directory is [BigCellVector](BigCellVector.lean), imported by
 
 [BigCell/BigCellVector](BigCellVector.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BigCellVector.lean](BigCellVector.lean#L27) at line 27
+## Statement of `unipotent_mul_lowerEmbedding`
 
-~~~lean
-theorem main : IwahoriForms.St_g1 → AdelicAnalysis.St_bas → ReductionTheory.St_mat → AdelicAnalysis.St_cmp → NumberFieldPlaces.St_q1 → GodementJacquet.AdicCompletionProperMeasure → GodementJacquet.St_lc…
-~~~
+In this directory, [BigCell.BlockMatrixRules](BlockMatrixRules.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LevelFunctionsGenerated.lean](LevelFunctionsGenerated.lean#L106) at line 106
+- $( x : \mathsf{Blk} \thinspace ( i + 1 ) \thinspace 1 \to R )$
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → SymmetricFunctions.LocalIwasawaDecomposition₃ → UnipotentSubgroupsCompact → St_e0 → AdelicAnalysis.St_cmp → NumberFieldPlaces.St_q1 → GodementJacquet.AdicCompletio…
-~~~
+- $( a : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace i ) \thinspace R )$
+
+The conclusion is
+
+$$
+\mathsf{uni} \thinspace x \cdot \mathsf{io} \thinspace a = \mathsf{io} \thinspace a \cdot \mathsf{uni} \thinspace ( \mathsf{sh} \thinspace a \thinspace x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unipotent_mul_lowerEmbedding
+    (x : Blk (i + 1) 1 → R)
+    (a : GL (Fin i) R) :
+    uni x * io a = io a * uni (sh a x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WhittakerFunctional"]
+    m1["BlockMatrixRules"]
+    m2["UnipotentInvariance"]
+    m3["Part02"]
+    m4["LevelsAndContinuity"]
+    m5["BlockDecomposition"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalZetaFunction.WhittakerFunctional](../../../LocalZetaFunction/WhittakerFunctional.lean) · [BigCell.BlockMatrixRules](BlockMatrixRules.lean) · [BigCell.UnipotentInvariance](../../EisensteinSums/BigCell/UnipotentInvariance.lean) · [MirabolicExpansion.Part02](../../MirabolicExpansion/Part02.lean) · [BigCell.LevelsAndContinuity](LevelsAndContinuity.lean) · [LocalSections.BlockDecomposition](../LocalSections/BlockDecomposition.lean)
 
 ## Files here
 
@@ -73,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | IwahoriForms | 2 | [BigCell/SupportInduction](SupportInduction.lean) → [TateIntegrals/ShellSum](../../IwahoriForms/TateIntegrals/ShellSum.lean) |
 | LocalIntertwining | 2 | [BigCell/LevelsAndContinuity](LevelsAndContinuity.lean) → [Operator/TorusParameters](../../LocalIntertwining/Operator/TorusParameters.lean) |
 | GammaMultiplicativity | 1 | [BigCell/LevelsAndContinuity](LevelsAndContinuity.lean) → [LocalSeries/CompactAveragePositive](../../GammaMultiplicativity/LocalSeries/CompactAveragePositive.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

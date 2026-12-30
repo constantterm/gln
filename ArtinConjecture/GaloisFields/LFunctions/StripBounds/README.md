@@ -16,17 +16,56 @@ One exit from this directory is [Variant](Variant.lean), imported by [LFunctions
 
 [StripBounds/Variant](Variant.lean) → [VerticalStripBounds/FinitePlacesConclusion](../VerticalStripBounds/FinitePlacesConclusion.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Variant.lean](Variant.lean#L6) at line 6
+## Statement of `eq_of_re_gt`
 
-~~~lean
-theorem ArtinGalois.InducedOftenGood.boundednessOfTemperedMatch_holds : ArtinGalois.InducedOftenGood.BoundednessOfTemperedMatch := by
-~~~
+In this directory, [StripBounds.IdentityTheorem](IdentityTheorem.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L10) at line 10
+- $\lbrace F_{1} \thinspace F_{2} : \mathbb{C} \to \mathbb{C} \rbrace$
 
-~~~lean
-theorem ArtinGalois.InducedOftenGood.boundednessOfTempered_holds : ArtinGalois.InducedOftenGood.BoundednessOfTempered := by
-~~~
+- $( h_{1} : \mathsf{Differentiable} \thinspace \mathbb{C} \thinspace F_{1} )$
+
+- $( h_{2} : \mathsf{Differentiable} \thinspace \mathbb{C} \thinspace F_{2} )$
+
+- $( h : \forall u : \mathbb{C} , 1 \lt u . \mathsf{re} \to F_{1} \thinspace u = F_{2} \thinspace u )$
+
+The conclusion is
+
+$$
+F_{1} = F_{2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_of_re_gt
+    {F₁ F₂ : ℂ → ℂ}
+    (h₁ : Differentiable ℂ F₁)
+    (h₂ : Differentiable ℂ F₂)
+    (h : ∀ u : ℂ, 1 < u.re → F₁ u = F₂ u) :
+    F₁ = F₂
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InverseLFactorPolynomial"]
+    m1["IdentityTheorem"]
+    m2["RankinSelbergGrowth"]
+    m3["ArtinLocalFactors"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[LocalConstants.InverseLFactorPolynomial](../LocalConstants/InverseLFactorPolynomial.lean) · [StripBounds.IdentityTheorem](IdentityTheorem.lean) · [StripBounds.RankinSelbergGrowth](RankinSelbergGrowth.lean) · [LocalConstants.ArtinLocalFactors](../LocalConstants/ArtinLocalFactors.lean) · [StripBounds.Main](Main.lean)
 
 ## Files here
 
@@ -61,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | VerticalStripBounds | 1 | [StripBounds/Variant](Variant.lean) → [VerticalStripBounds/FinitePlacesConclusion](../VerticalStripBounds/FinitePlacesConclusion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

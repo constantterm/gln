@@ -16,17 +16,49 @@ One exit from this directory is [Defs](Defs.lean), imported by [Abelian/Referenc
 
 [Galois/Defs](Defs.lean) → [ReferenceVariety/ClassicalStatements](../Abelian/ReferenceVariety/ClassicalStatements.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L15) at line 15
+## Statement of `place_of_isInertia`
 
-~~~lean
-theorem mem_window {S : Finset ℕ} {x : ℝ} {p : ℕ} :
-~~~
+In this directory, [Galois.Frobenius](Frobenius.lean#L262) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L4) at line 4
+- $( h : v . \mathsf{IsInertia} \thinspace ( \mathsf{toQ} \thinspace K \thinspace g ) )$
 
-~~~lean
-instance ShtukaTheory.chebotarev : ShtukaTheory.Chebotarev := AbelianMotives.ModelBaseHypothesis.chebotarev
-~~~
+The conclusion is
+
+$$
+\exists u : \mathsf{Place} \thinspace K , \mathsf{below} \thinspace u = v . p \land \mathsf{IsInertiaAt} \thinspace u \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem place_of_isInertia
+    (h : v.IsInertia (toQ K g)) :
+    ∃ u : Place K, below u = v.p ∧ IsInertiaAt u g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AlgebraicPrimes"]
+    m1["Frobenius"]
+    m2["GaloisGroup"]
+    m3["Decomposition"]
+    m4["Defs"]
+    m5["Prime"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Galois.AlgebraicPrimes](AlgebraicPrimes.lean) · [Galois.Frobenius](Frobenius.lean) · [NumberField.GaloisGroup](../../Weights/NumberField/GaloisGroup.lean) · [Galois.Decomposition](Decomposition.lean) · [Galois.Defs](Defs.lean) · [Abelian.Prime](../Abelian/Prime.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Model | 6 | [Galois/AlgebraicPrimes](AlgebraicPrimes.lean) → [Model/PrimeDivisors](../../Model/PrimeDivisors.lean) |
 | Positivity | 6 | [Galois/Frobenius](Frobenius.lean) → [Cover/ColoursFromCover](../Positivity/Cover/ColoursFromCover.lean) |
 | Scaling | 4 | [Galois/Decomposition](Decomposition.lean) → [Scaling/GaloisOrbit](../Scaling/GaloisOrbit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

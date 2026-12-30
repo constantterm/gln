@@ -16,17 +16,49 @@ One exit from this directory is [LocalConverseTheorem](LocalConverseTheorem.lean
 
 [LocalRankinSelberg/LocalConverseTheorem](LocalConverseTheorem.lean) → [Conjugates/RankinSelbergPairs](../../../../Reciprocity/LocalLanglands/Conjugates/RankinSelbergPairs.lean) → [RankTwo/ClozelConjugation](../../../../GaussianModel/RankTwo/ClozelConjugation.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalConverseTheorem.lean](LocalConverseTheorem.lean#L152) at line 152
+## Statement of `xM_map_zero`
 
-~~~lean
-theorem LocalHarmonicAnalysis.henniartLocalConverseTheorem_of_gamma_multiplicativity : AutomorphicRepresentationsGL.RankinSelbergGammaMultiplicative → AutomorphicRepresentationsGL.HenniartLocalConverseT…
-~~~
+In this directory, [LocalRankinSelberg.MirabolicEmbeddings](MirabolicEmbeddings.lean#L101) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [QuotientIntegral.lean](QuotientIntegral.lean#L1680) at line 1680
+- $( h : k \lt n )$
 
-~~~lean
-theorem detValuation_eq_of_norm_det {g : GG n v} {k : ℤ} (h : ‖g.val.det‖ = qv v ^ (-k)) : vd g = k :=
-~~~
+The conclusion is
+
+$$
+\mathsf{xM} \thinspace h \thinspace ( 0 : \mathsf{Fin} \thinspace k \to A ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem xM_map_zero
+    (h : k < n) :
+    xM h (0 : Fin k → A) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalLanglands"]
+    m1["MirabolicEmbeddings"]
+    m2["GenericSupport"]
+    m3["Main"]
+    m4["QuotientIntegral"]
+    m5["Factorisation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Definitions.LocalLanglands](../../AutomorphicForms/Definitions/LocalLanglands.lean) · [LocalRankinSelberg.MirabolicEmbeddings](MirabolicEmbeddings.lean) · [JacquetModules.GenericSupport](../../PadicGroups/JacquetModules/GenericSupport.lean) · [GelfandKazhdan.Main](../../PadicGroups/GelfandKazhdan/Main.lean) · [LocalRankinSelberg.QuotientIntegral](QuotientIntegral.lean) · [WhittakerFunctions.Factorisation](../../AutomorphicForms/WhittakerFunctions/Factorisation.lean)
 
 ## Files here
 
@@ -72,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Statements | 15 | [LocalRankinSelberg/WhittakerCompleteness](WhittakerCompleteness.lean) → [ParabolicInduction/SphericalLine](../../../Statements/PadicGroups/ParabolicInduction/SphericalLine.lean) |
 | AutomorphicForms | 11 | [LocalRankinSelberg/LocalConverseTheorem](LocalConverseTheorem.lean) → [RankOne/Lemmas](../../AutomorphicForms/RankOne/Lemmas.lean) |
 | TraceFormula | 10 | [LocalRankinSelberg/WhittakerCompleteness](WhittakerCompleteness.lean) → [Globalisation/LatticeTestFunction](../../TraceFormula/Globalisation/LatticeTestFunction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

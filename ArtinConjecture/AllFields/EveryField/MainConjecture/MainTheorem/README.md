@@ -16,17 +16,50 @@ One exit from this directory is [Family](Family.lean), imported by [EveryField/M
 
 [MainTheorem/Family](Family.lean) → [MainConjecture/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Family.lean](Family.lean#L68) at line 68
+## Statement of `blk_ideal`
 
-~~~lean
-theorem inFam [OverWitt p W] {𝔶 : Ideal (𝒰 (OO W) D.K n)} {𝔭 : Ideal (PlainUniversalRing (OO W) D Empty n)} (inp : Inputs) (y : RankInduction₂.IsBase A 𝔶) (h : IsPBase 0 A 𝔭 X) (hX : DistinguishedWildPr…
-~~~
+In this directory, [MainTheorem.Parameter](Parameter.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Sheet.lean](Sheet.lean#L63) at line 63
+- $[ \mathsf{Algebra} \thinspace O \thinspace R ]$
 
-~~~lean
-theorem exists_sheet {𝔶 : Ideal (𝒰 (OO W) D.K n)} (y : RankInduction₂.IsBase A 𝔶) : ∀ᶠ S in high A, ∀ (𝔣 : Frame W n S) 𝔫, Simple 𝔣 𝔫 (hecke (Cond.locus {} 𝔶 S)) →
-~~~
+- $( P : \mathsf{Loc} \thinspace D . K \thinspace n \thinspace R )$
+
+The conclusion is
+
+$$
+( \mathsf{blk} \thinspace D \thinspace ( n + 1 ) ) . \mathsf{ideal} \thinspace O \thinspace P = \mathsf{Cond} . \mathsf{ideal} \thinspace O \thinspace \lbrace \rbrace \thinspace P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem blk_ideal
+    [Algebra O R]
+    (P : Loc D.K n R) :
+    (blk D (n + 1)).ideal O P = Cond.ideal O {} P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FreenessAtPrimes"]
+    m1["Parameter"]
+    m2["Main"]
+    m3["Removal"]
+    m4["Family"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ParallelSolutions.FreenessAtPrimes](../../LocalAtP/ParallelSolutions/FreenessAtPrimes.lean) · [MainTheorem.Parameter](Parameter.lean) · [Thin.Main](../Thin/Main.lean) · [MainConjecture.Removal](../Removal.lean) · [MainTheorem.Family](Family.lean)
 
 ## Files here
 
@@ -60,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 3 | [MainTheorem/Family](Family.lean) → [MainConjecture/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

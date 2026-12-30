@@ -16,17 +16,63 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Ultrapr
 
 [LimitUniqueness/Main](Main.lean) → [Ultraproduct/LimitStatements](../../Assembly/Ultraproduct/LimitStatements.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L72) at line 72
+## Statement of `labels_empty_eq_range`
 
-~~~lean
-theorem limit_hom_unique
-~~~
+In this directory, [LimitUniqueness.Main](Main.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LayerComparison.lean](LayerComparison.lean#L44) at line 44
+- $\lbrace K \thinspace F : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem limit_hom_unique_of_bounded_layers [IsAlgClosed As] [Algebra.IsAlgebraic Sf As]
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $[ \mathsf{Algebra} \thinspace K \thinspace F ]$
+
+- $\lbrace r : \mathbb{N} \rbrace$
+
+- $( T : \mathsf{Fin} \thinspace r \to \mathsf{HPlace} \thinspace K \thinspace F )$
+
+- $( P : \mathsf{Fin} \thinspace 0 \to \mathsf{HPlace} \thinspace K \thinspace F )$
+
+The conclusion is
+
+$$
+\mathsf{FrattiniFrame} . \mathsf{labelledPlaces} \thinspace T \thinspace P = \mathsf{Set} . \mathsf{range} \thinspace T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem labels_empty_eq_range
+    {K F : Type}
+    [Field K]
+    [Field F]
+    [Algebra K F]
+    {r : ℕ}
+    (T : Fin r → HPlace K F)
+    (P : Fin 0 → HPlace K F) :
+    FrattiniFrame.labelledPlaces T P = Set.range T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LayerComparison"]
+    m1["Main"]
+    m2["GeneralDefs"]
+    m3["LimitStatements"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LimitUniqueness.LayerComparison](LayerComparison.lean) · [LimitUniqueness.Main](Main.lean) · [LimitLayers.GeneralDefs](../LimitLayers/GeneralDefs.lean) · [Ultraproduct.LimitStatements](../../Assembly/Ultraproduct/LimitStatements.lean)
 
 ## Files here
 
@@ -57,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [LimitUniqueness/Main](Main.lean) → [Ultraproduct/LimitStatements](../../Assembly/Ultraproduct/LimitStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

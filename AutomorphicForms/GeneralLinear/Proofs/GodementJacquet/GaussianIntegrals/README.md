@@ -16,17 +16,48 @@ One exit from this directory is [Moments](Moments.lean), imported by [GeneralLin
 
 [GaussianIntegrals/Moments](Moments.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Moments.lean](Moments.lean#L10) at line 10
+## Statement of `ev_add`
 
-~~~lean
-theorem main : St_gm := by
-~~~
+In this directory, [GaussianIntegrals.DegreeReduction](DegreeReduction.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OrthogonalGroupPolynomials.lean](OrthogonalGroupPolynomials.lean#L97) at line 97
+- $( P \thinspace Q : \mathsf{Pol} \thinspace n )$
 
-~~~lean
-theorem main : OrthogonalPolynomialLastRowFree := by
-~~~
+- $( x : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace \mathbb{R} )$
+
+The conclusion is
+
+$$
+\mathsf{evM} \thinspace ( P + Q ) \thinspace x = \mathsf{evM} \thinspace P \thinspace x + \mathsf{evM} \thinspace Q \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ev_add
+    (P Q : Pol n)
+    (x : Matrix (Fin n) (Fin n) ℝ) :
+    evM (P + Q) x = evM P x + evM Q x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GramSchmidt"]
+    m1["DegreeReduction"]
+    m2["OrthogonalGroup<br/>Polynomials"]
+    m3["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[GaussianIntegrals.GramSchmidt](GramSchmidt.lean) · [GaussianIntegrals.DegreeReduction](DegreeReduction.lean) · [GaussianIntegrals.OrthogonalGroupPolynomials](OrthogonalGroupPolynomials.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -57,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 2 | [GaussianIntegrals/Moments](Moments.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

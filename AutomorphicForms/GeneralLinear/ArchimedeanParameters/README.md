@@ -16,17 +16,49 @@ One exit from this directory is [Uniqueness](Uniqueness.lean), imported by [Arch
 
 [ArchimedeanParameters/Uniqueness](Uniqueness.lean) → [Heights/SortedParameters](../Proofs/ArchimedeanParameters/Heights/SortedParameters.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Uniqueness.lean](Uniqueness.lean#L16) at line 16
+## Statement of `hRz`
 
-~~~lean
-structure ArchimedeanParameterBasics {k : Type} [Field k] [NumberField k] [AdeleTopologyProperties k] {ι : Type} [Fintype ι] (A : UniformInfinitePlaces k ℂ ι) (μ : Measure ℂ) (Φ : Form k → ι → Multiset …
-~~~
+In a related module on the import path, [GammaFactors.RealDivisor](../Proofs/ArchimedeanParameters/GammaFactors/RealDivisor.lean#L102) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OpenCellSections.lean](OpenCellSections.lean#L10) at line 10
+- $( w : \mathbb{C} )$
 
-~~~lean
-def St_cell : Prop := ∀ (𝕜 : Type) [RCLike 𝕜] (n : ℕ) (L : List CharacterEntry) (F : ({p : Fin n × Fin n // p.1 < p.2} → 𝕜) → ℂ), ContDiff ℝ ∞ F → HasCompactSupport F →
-~~~
+The conclusion is
+
+$$
+\mathsf{hR} \thinspace w = 0 \leftrightarrow \exists m : \mathbb{N} , w = - ( 2 \cdot m )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hRz
+    (w : ℂ) :
+    hR w = 0 ↔ ∃ m : ℕ, w = -(2 * m)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RealGammaFactors"]
+    m1["RealDivisor"]
+    m2["CMComparison"]
+    m3["MatrixCoefficients"]
+    m4["QuadraticCharacter"]
+    m5["SelfDualMeasures"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[ArchimedeanParameters.RealGammaFactors](RealGammaFactors.lean) · [GammaFactors.RealDivisor](../Proofs/ArchimedeanParameters/GammaFactors/RealDivisor.lean) · [ArchimedeanParameters.CMComparison](CMComparison.lean) · [ArchimedeanParameters.MatrixCoefficients](MatrixCoefficients.lean) · [ArchimedeanParameters.QuadraticCharacter](QuadraticCharacter.lean) · [ArchimedeanParameters.SelfDualMeasures](SelfDualMeasures.lean)
 
 ## Files here
 
@@ -87,5 +119,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanModels | 4 | [ArchimedeanParameters/CutoffKernel](CutoffKernel.lean) → [ArchimedeanModels/ConvolvedWhittakerFunctions](../ArchimedeanModels/ConvolvedWhittakerFunctions.lean) |
 | ComplexPlaces | 3 | [ArchimedeanParameters/QuadraticCharacter](QuadraticCharacter.lean) → [ComplexPlaces/SeparatingRootCounts](../ComplexPlaces/SeparatingRootCounts.lean) |
 | SphericalVectors | 2 | [ArchimedeanParameters/SelfDualMeasures](SelfDualMeasures.lean) → [SphericalVectors/ArchimedeanGlobal](../SphericalVectors/ArchimedeanGlobal.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

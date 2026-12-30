@@ -16,17 +16,60 @@ One exit from this directory is [IntegralOverAlgebraicallyClosed](IntegralOverAl
 
 [GeometricProperties/IntegralOverAlgebraicallyClosed](IntegralOverAlgebraicallyClosed.lean) → [AbelianSchemes/JacobianGeometricallyIntegralOverField](../../AbelianVarieties/AbelianSchemes/JacobianGeometricallyIntegralOverField.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [IntegralOverAlgebraicallyClosed.lean](IntegralOverAlgebraicallyClosed.lean#L187) at line 187
+## Statement of `solution`
 
-~~~lean
-theorem AlgebraicGeometry.geometricallyIntegral_of_isAlgClosed
-~~~
+In this directory, [GeometricProperties.ConnectedOverAlgebraicallyClosed](ConnectedOverAlgebraicallyClosed.lean#L174) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IrreducibleOverAlgClosed.lean](IrreducibleOverAlgClosed.lean#L229) at line 229
+- $( X : \mathsf{Scheme} . \lbrace u \rbrace )$
 
-~~~lean
-theorem AlgebraicGeometry.GeometricallyIrreducible.of_irreducibleSpace_of_isAlgClosed
-~~~
+- $[ \mathbf{N1} \thinspace X ]$
+
+- $( e : \Gamma ( X , \top ) )$
+
+- $( \mathsf{he} : \mathbf{N2} \thinspace e )$
+
+Here $\mathbf{N1}$ denotes `PreconnectedSpace`, $\mathbf{N2}$ denotes `IsIdempotentElem`.
+
+The conclusion is
+
+$$
+e = 0 \lor e = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem solution
+    (X : Scheme.{u})
+    [PreconnectedSpace X]
+    (e : Γ(X, ⊤))
+    (he : IsIdempotentElem e) :
+    e = 0 ∨ e = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["ConnectedOver<br/>AlgebraicallyClosed"]
+    m2["FiniteOfProper"]
+    m3["GlobalSections<br/>FlatBaseChange"]
+    m4["ConnectedOf<br/>SectionArtinian"]
+    m5["TheoremOfTheSquare"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [GeometricProperties.ConnectedOverAlgebraicallyClosed](ConnectedOverAlgebraicallyClosed.lean) · [GlobalSections.FiniteOfProper](../GlobalSections/FiniteOfProper.lean) · [Morphisms.GlobalSectionsFlatBaseChange](../Morphisms/GlobalSectionsFlatBaseChange.lean) · [GeometricProperties.ConnectedOfSectionArtinian](ConnectedOfSectionArtinian.lean) · [Polarisation.TheoremOfTheSquare](../../AbelianVarieties/Polarisation/TheoremOfTheSquare.lean)
 
 ## Files here
 
@@ -75,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AlgebraicGroupStructure | 7 | [GeometricProperties/ConnectedOfIrreducible](ConnectedOfIrreducible.lean) → [AlgebraicGroupStructure/JacobianIdentityComponentGeometricallyConnected](../AlgebraicGroupStructure/JacobianIdentityComponentGeometricallyConnected.lean) |
 | AnabelianGeometry | 3 | [GeometricProperties/IrreducibleOverAlgClosed](IrreducibleOverAlgClosed.lean) → [Jacobians/GeneratedSubvariety](../../../../../AnabelianGeometry/SectionConjecture/Jacobians/GeneratedSubvariety.lean) |
 | Functoriality | 2 | [GeometricProperties/ReducedCharZero](ReducedCharZero.lean) → [UnitaryShimuraVariety/DiscreteValuationCompletion](../../../../../Functoriality/SmallRank/Assembly/UnitaryShimuraVariety/DiscreteValuationCompletion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

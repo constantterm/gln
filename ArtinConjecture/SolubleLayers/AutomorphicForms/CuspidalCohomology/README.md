@@ -16,17 +16,47 @@ One exit from this directory is [ListCuspClasses](ListCuspClasses.lean), importe
 
 [CuspidalCohomology/ListCuspClasses](ListCuspClasses.lean) → [ZetaOperator/CuspidalClasses](../../LinearMethod/ZetaOperator/CuspidalClasses.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ListCuspClasses.lean](ListCuspClasses.lean#L13) at line 13
+## Statement of `unr_iff`
 
-~~~lean
-theorem cuspClasses_holds : CuspClasses := by
-~~~
+In this directory, [CuspidalCohomology.Isotypic](Isotypic.lean#L111) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ListLevel.lean](ListLevel.lean#L137) at line 137
+- $( v )$
 
-~~~lean
-theorem exists_small [IsTotallyComplex K] (pos : 0 < N) {wt} {V : GL (Fin N) K →* Matrix δ δ ℂ} (hV : ArtinGalois.RCt.IsWt (E := K) wt (rows V))
-~~~
+The conclusion is
+
+$$
+f . \mathsf{Unr} \thinspace v \leftrightarrow ( P . \mathsf{loc} \thinspace ( f . \mathsf{pl} \thinspace v ) ) . \mathsf{Sph}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unr_iff
+    (v) :
+    f.Unr v ↔ (P.loc (f.pl v)).Sph
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Isotypic"]
+    m2["RootPowers"]
+    m3["AutomorphicDefs"]
+    m4["ListLocalConditions"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CuspidalCohomology.Defs](Defs.lean) · [CuspidalCohomology.Isotypic](Isotypic.lean) · [ZetaCocycles.RootPowers](../../ZetaCocycles/RootPowers.lean) · [ZetaOperator.AutomorphicDefs](../../LinearMethod/ZetaOperator/AutomorphicDefs.lean) · [CuspidalCohomology.ListLocalConditions](ListLocalConditions.lean)
 
 ## Files here
 
@@ -73,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | CompactSupportClasses | 2 | [CuspidalCohomology/ListCuspClasses](ListCuspClasses.lean) → [CompactSupportClasses/DeRhamClass](../CompactSupportClasses/DeRhamClass.lean) |
 | LinearMethod | 1 | [CuspidalCohomology/ListCuspClasses](ListCuspClasses.lean) → [ZetaOperator/CuspidalClasses](../../LinearMethod/ZetaOperator/CuspidalClasses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

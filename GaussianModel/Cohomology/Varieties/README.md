@@ -16,17 +16,47 @@ One exit from this directory is [Geometry/Smooth](Geometry/Smooth.lean), importe
 
 [Geometry/Smooth](Geometry/Smooth.lean) → [Varieties/BlockProducts](../../Varieties/BlockProducts.lean) → … 12 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Geometry/Smooth.lean](Geometry/Smooth.lean#L42) at line 42
+## Statement of `reduce_eq_zero`
 
-~~~lean
-theorem Smooth.prod (a : X.Smooth) (b : Y.Smooth) : (X ⊠ Y).Smooth :=
-~~~
+In this directory, [Varieties.Coordinates](Coordinates.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Coordinates.lean](Coordinates.lean#L165) at line 165
+- $\lbrace p \rbrace$
 
-~~~lean
-@[simp] theorem hom_reduce [Y.Graded] (f : X.ι → Y.ι) (h p) : (hom f h).ring (X.reduce p) = Y.reduce (subst f p) := rfl
-~~~
+The conclusion is
+
+$$
+X . \mathsf{reduce} \thinspace p = 0 \leftrightarrow p \in X . \mathsf{ideal}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem reduce_eq_zero
+    {p} :
+    X.reduce p = 0 ↔ p ∈ X.ideal
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Coordinates"]
+    m2["Defs"]
+    m3["LeftResolution"]
+    m4["Model"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Cohomology.Statement](../Statement.lean) · [Varieties.Coordinates](Coordinates.lean) · [Cohomology.Defs](../Defs.lean) · [Koszul.LeftResolution](../../Ramanujan/Variety/Koszul/LeftResolution.lean) · [Geometry.Model](Geometry/Model.lean)
 
 ## Subdirectories
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Varieties | 1 | [Geometry/Smooth](Geometry/Smooth.lean) → [Varieties/BlockProducts](../../Varieties/BlockProducts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

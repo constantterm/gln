@@ -16,17 +16,58 @@ One exit from this directory is [Main](Main.lean), imported by [Bound/Readings/D
 
 [DegreeOnePoint/Main](Main.lean) → [Readings/Descent](../../../../../AnabelianGeometry/ProPReciprocityLaw/Bound/Readings/Descent.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L220) at line 220
+## Statement of `num_b`
 
-~~~lean
-theorem degreeOnePoint_of_wholeJets (a : WholeJetsIsometricOnLow) (b : BranchesFirstProperty) (d : BranchesSecondProperty) (f : WholeJetsAreImages) : BranchesConclusion := fun k A dg s s' => by
-~~~
+In this directory, [DegreeOnePoint.RowsOfJets](RowsOfJets.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GradedSumOfCopies.lean](GradedSumOfCopies.lean#L82) at line 82
+- $\lbrace B \thinspace \tau \thinspace H \thinspace s : \mathbb{N} \rbrace$
 
-~~~lean
-theorem core {E I I' W Γ t : ExponentialSizeIndexSets b} {m : Mat R I' E} {T : Mat R ((W.mul ν).mul Ω) ((E.mul Γ).mul Ω)}
-~~~
+- $( a : B \lt \tau )$
+
+- $( h : \tau^{4} \le H )$
+
+- $( b : s \le B \cdot \tau^{2} )$
+
+The conclusion is
+
+$$
+s \le H / \tau
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem num_b
+    {B τ H s : ℕ}
+    (a : B < τ)
+    (h : τ ^ 4 ≤ H)
+    (b : s ≤ B * τ ^ 2) :
+    s ≤ H / τ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ImageStatement"]
+    m1["RowsOfJets"]
+    m2["NearModulesEnv"]
+    m3["Main"]
+    m4["MatricesAtOneLevel"]
+    m5["Entries"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[DegreeOnePoint.ImageStatement](ImageStatement.lean) · [DegreeOnePoint.RowsOfJets](RowsOfJets.lean) · [LocalValues.NearModulesEnv](../LocalValues/NearModulesEnv.lean) · [Sheets.Main](../../../../MumfordTate/TateForms/Curves/Sheets/Main.lean) · [DegreeOnePoint.MatricesAtOneLevel](MatricesAtOneLevel.lean) · [Readings.Entries](../../../../../AnabelianGeometry/ProPReciprocityLaw/Bound/Readings/Entries.lean)
 
 ## Files here
 
@@ -62,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AnabelianGeometry | 3 | [DegreeOnePoint/Main](Main.lean) → [Readings/Descent](../../../../../AnabelianGeometry/ProPReciprocityLaw/Bound/Readings/Descent.lean) |
 | Assembly | 1 | [DegreeOnePoint/AllDegrees](AllDegrees.lean) → [PeriodBound/AllStatements](../../Assembly/PeriodBound/AllStatements.lean) |
 | LocalValues | 1 | [DegreeOnePoint/ImageStatement](ImageStatement.lean) → [LocalValues/ValuesOnBranchesEnv](../LocalValues/ValuesOnBranchesEnv.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

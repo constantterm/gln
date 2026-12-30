@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [ProPReciprocityL
 
 [Window/Main](Main.lean) → [Bound/Main](../Main.lean) → [ProPReciprocityLaw/Main](../../Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L114) at line 114
+## Statement of `log_one_add_mul_le`
 
-~~~lean
-theorem sameImagesOfPresentation : SameImagesOfPresentation := by
-~~~
+In this directory, [Window.Estimates](Estimates.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Steps.lean](Steps.lean#L19) at line 19
+- $\lbrace k \thinspace g : \mathbb{R} \rbrace$
 
-~~~lean
-structure KeepsDistances (w : FixedPlaceWindow m o) (H : ℕ → ℝ) {κ : ExponentialSizeIndexSets b}
-~~~
+- $( \mathsf{hk} : 1 \le k )$
+
+- $( \mathsf{hg} : 1 / 2 \le g )$
+
+The conclusion is
+
+$$
+\mathsf{log} \thinspace ( 1 + k \cdot g ) \le 3 + \mathsf{log} \thinspace k + \mathsf{log} \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem log_one_add_mul_le
+    {k g : ℝ}
+    (hk : 1 ≤ k)
+    (hg : 1 / 2 ≤ g) :
+    log (1 + k * g) ≤ 3 + log k + log g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Estimates"]
+    m1["Length"]
+    m2["Frame"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[Window.Estimates](Estimates.lean) · [Window.Length](Length.lean) · [Window.Frame](Frame.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 1 | [Window/Main](Main.lean) → [Bound/Main](../Main.lean) |
 | Readings | 1 | [Window/Steps](Steps.lean) → [Readings/Transfer](../Readings/Transfer.lean) |
 | Reduction.lean | 1 | [Window/Steps](Steps.lean) → [Bound/Reduction](../Reduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

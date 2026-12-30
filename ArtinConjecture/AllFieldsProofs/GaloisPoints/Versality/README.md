@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [AllFields/Galois
 
 [Versality/Main](Main.lean) → [GaloisPoints/Versality](../../../AllFields/GaloisPoints/Versality.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L30) at line 30
+## Statement of `exists_sigma_ne`
 
-~~~lean
-theorem eventually_versal (hρ : ρ.IsRep A S.set) (pl : Plain ρ) (hF : F.F1) (hS : S.L1)
-~~~
+In this directory, [Versality.ContinuousHomomorphisms](ContinuousHomomorphisms.lean#L51) gives the following theorem. Section variables and instances remain in scope.
 
-From [DualArrowCount.lean](DualArrowCount.lean#L96) at line 96
+The conclusion is
 
-~~~lean
-theorem pair_zero (hM : M.IsRep A S.set) (le : S ≤ T) {ξ : F.G → k} (hξ : ∀ g g', ξ (g * g') = ξ g + ξ g')
-~~~
+$$
+\exists g , \mathsf{sigma} \thinspace F \thinspace k \thinspace g \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_sigma_ne :
+    ∃ g, sigma F k g ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["ContinuousHomomorphisms"]
+    m2["RepresentationLemmas"]
+    m3["SelmerAtPoints"]
+    m4["Basic"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Monodromy.Lemmas](../../../AllFields/Monodromy/Lemmas.lean) · [Versality.ContinuousHomomorphisms](ContinuousHomomorphisms.lean) · [GaloisPoints.RepresentationLemmas](../../../AllFields/GaloisPoints/RepresentationLemmas.lean) · [Duality.SelmerAtPoints](../../../SolubleLayers/SelmerGroups/Duality/SelmerAtPoints.lean) · [Versality.Basic](Basic.lean)
 
 ## Files here
 
@@ -57,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [Versality/Main](Main.lean) → [GaloisPoints/Versality](../../../AllFields/GaloisPoints/Versality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

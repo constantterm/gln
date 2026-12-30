@@ -16,17 +16,48 @@ One exit from this directory is [BundlePurity](BundlePurity.lean), imported by [
 
 [Transfer/BundlePurity](BundlePurity.lean) → [Purity/Statement](../Statement.lean) → … 14 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [BundlePurity.lean](BundlePurity.lean#L17) at line 17
+## Statement of `site_P`
 
-~~~lean
-theorem lagrangianBundle_pure (hM : (Meas.of 𝒯 V).Laws) (am : (Meas.of 𝒯 V).Ample) (hV : V.Laws) (mv : Mod.HasMultivector₂ C V 𝔏)
-~~~
+In this directory, [Transfer.Site](Site.lean#L14) gives the following theorem. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L12) at line 12
+Here $\mathbf{N1}$ denotes `primesUnderProbes`.
 
-~~~lean
-@[reducible] def site (T : SliceModulus D) (s : (G.Can.BundledLayer.K D.toR).Splits Q) : Site P.sys Q where
-~~~
+The conclusion is
+
+$$
+( \mathsf{site} \thinspace P \thinspace T \thinspace s ) . P = R . \mathsf{Setting} . \mathbf{N1} \thinspace Q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem site_P :
+    (site P T s).P = R.Setting.primesUnderProbes Q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Site"]
+    m2["Main"]
+    m3["FieldsAndLines"]
+    m4["GaussianPurity"]
+    m5["Neighbourhood"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Transfer.Defs](Defs.lean) · [Transfer.Site](Site.lean) · [Model.Main](../Model/Main.lean) · [SliceTransfer.FieldsAndLines](../../../../LinearMethod/Purity/SliceTransfer/FieldsAndLines.lean) · [Transfer.GaussianPurity](GaussianPurity.lean) · [Transfer.Neighbourhood](Neighbourhood.lean)
 
 ## Files here
 
@@ -62,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Slice | 6 | [Transfer/Defs](Defs.lean) → [Slice/PurityTransfer](../../Slice/PurityTransfer.lean) |
 | Statement.lean | 1 | [Transfer/BundlePurity](BundlePurity.lean) → [Purity/Statement](../Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

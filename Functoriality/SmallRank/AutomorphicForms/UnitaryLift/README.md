@@ -16,17 +16,49 @@ One exit from this directory is [LiftStatements](LiftStatements.lean), imported 
 
 [UnitaryLift/LiftStatements](LiftStatements.lean) → [RankinSelbergData/NonvanishingRightOfHalf](../../LFunctions/RankinSelbergData/NonvanishingRightOfHalf.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LiftStatements.lean](LiftStatements.lean#L1165) at line 1165
+## Statement of `split_orb`
 
-~~~lean
-theorem tFam' (hS : RankinSelbergTheory.Sha) : UnitaryCuspFamilyBoundExists := by
-~~~
+In this directory, [UnitaryLift.PlacesAndProducts](PlacesAndProducts.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LPolynomialDegree.lean](LPolynomialDegree.lean#L122) at line 122
+- $( w : \mathsf{Pl} \thinspace E )$
 
-~~~lean
-theorem root_ind (G : GoodPsi x ψ) {n m : ℕ} {β : SymplecticTransfer.Blocks n} {β' : SymplecticTransfer.Blocks m} {π : ∀ i, Rp (GLv (β.B i) x.v)}
-~~~
+The conclusion is
+
+$$
+\mathsf{Split} \thinspace ( \mathsf{orb} \thinspace w ) \leftrightarrow \mathsf{cP} \thinspace w \ne w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem split_orb
+    (w : Pl E) :
+    Split (orb w) ↔ cP w ≠ w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements02"]
+    m1["PlacesAndProducts"]
+    m2["EmbeddingInGeneralLinear"]
+    m3["AdelicComponents"]
+    m4["GammaFromCuspidalSupport"]
+    m5["SmoothExtensions"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[UnitaryZetaIntegrals.Statements02](../../LFunctions/UnitaryZetaIntegrals/Statements02.lean) · [UnitaryLift.PlacesAndProducts](PlacesAndProducts.lean) · [QuasiSplitUnitaryGroups.EmbeddingInGeneralLinear](../../PadicGroups/QuasiSplitUnitaryGroups/EmbeddingInGeneralLinear.lean) · [UnitaryLift.AdelicComponents](AdelicComponents.lean) · [UnitaryLift.GammaFromCuspidalSupport](GammaFromCuspidalSupport.lean) · [UnitaryLatticeDatum.SmoothExtensions](../../TraceFormula/UnitaryLatticeDatum/SmoothExtensions.lean)
 
 ## Files here
 
@@ -72,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PadicGroups | 7 | [UnitaryLift/DiagonalConjugation](DiagonalConjugation.lean) → [QuasiSplitUnitaryGroups/CartanBruhatDecomposition](../../PadicGroups/QuasiSplitUnitaryGroups/CartanBruhatDecomposition.lean) |
 | TraceFormula | 7 | [UnitaryLift/LiftStatements](LiftStatements.lean) → [UnitaryBaseChange/InertHeckeOperators](../../TraceFormula/UnitaryBaseChange/InertHeckeOperators.lean) |
 | Ramanujan | 3 | [UnitaryLift/LiftStatements](LiftStatements.lean) → [Ramanujan/EntireOnLines](../Ramanujan/EntireOnLines.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

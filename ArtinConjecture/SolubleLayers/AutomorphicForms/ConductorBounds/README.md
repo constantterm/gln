@@ -16,17 +16,55 @@ One exit from this directory is [StepBound](StepBound.lean), imported by [Main/L
 
 [ConductorBounds/StepBound](StepBound.lean) → [Layers/Assembly](../../Main/Layers/Assembly.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [StepBound.lean](StepBound.lean#L222) at line 222
+## Statement of `conj_of_tr`
 
-~~~lean
-theorem StepBd_holds : ArtinGalois.BoundedStepLemmas.StepBd := Bd.stepBd Bd.ins
-~~~
+In this directory, [ConductorBounds.IsobaricSums](IsobaricSums.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConductorGammaDecay.lean](ConductorGammaDecay.lean#L116) at line 116
+- $\lbrace x \thinspace n \rbrace$
 
-~~~lean
-theorem about_gam {y : WeilDeligneTheory.Pt} (h : M.pt = y) {ψ} (good : WeilDeligneTheory.GoodPsi y ψ) {μ : y.Kˣ →* ℂˣ} (hμ : Continuous μ) (n) : ∃ C, ∀ (A : AutomorphicTensorProduct.Isob y.k) (V : WD x…
-~~~
+- $\lbrace V \thinspace U : \mathsf{WD} \thinspace x \thinspace n \rbrace$
+
+- $( h : V . \mathsf{tr} = U . \mathsf{tr} )$
+
+The conclusion is
+
+$$
+\exists X : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace \mathbb{C} , \forall w , U . \rho \thinspace w \cdot X . \mathsf{val} = X . \mathsf{val} \cdot V . \rho \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_of_tr
+    {x n}
+    {V U : WD x n}
+    (h : V.tr = U.tr) :
+    ∃ X : GL (Fin n) ℂ, ∀ w, U.ρ w * X.val = X.val * V.ρ w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeakTransfers"]
+    m1["IsobaricSums"]
+    m2["Prerequisites"]
+    m3["Main"]
+    m4["StepConductor"]
+    m5["ComplexParameter"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SatakeData.WeakTransfers](../../../GaloisFields/HeckeAlgebras/SatakeData/WeakTransfers.lean) · [ConductorBounds.IsobaricSums](IsobaricSums.lean) · [CyclicBaseChange.Prerequisites](../../../GaloisFields/Assembly/CyclicBaseChange/Prerequisites.lean) · [FiniteComponents.Main](../../../GaloisFields/AutomorphicForms/FiniteComponents/Main.lean) · [ConductorBounds.StepConductor](StepConductor.lean) · [CyclicBaseChange.ComplexParameter](../CyclicBaseChange/ComplexParameter.lean)
 
 ## Files here
 
@@ -62,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LinearMethod | 2 | [ConductorBounds/ConductorGammaDecay](ConductorGammaDecay.lean) → [Assembly/Part01](../../LinearMethod/Assembly/Part01.lean) |
 | LocalFactors | 1 | [ConductorBounds/StepBound](StepBound.lean) → [LocalFactors/ExactInduction](../LocalFactors/ExactInduction.lean) |
 | Main | 1 | [ConductorBounds/StepBound](StepBound.lean) → [Layers/Assembly](../../Main/Layers/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

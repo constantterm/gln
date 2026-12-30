@@ -16,11 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [ProPGrothendieck
 
 [StandardCusps/Main](Main.lean) → [AbsoluteGenusZero/Assembly](../Assembly.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L101) at line 101
+## Statement of `l0_rel`
 
-~~~lean
-theorem l0_of (_fp : FreeMapsToProP) : L0 := l0_holds
-~~~
+In this directory, [StandardCusps.Main](Main.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace D : \mathsf{Type} \rbrace$
+
+- $[ \mathsf{Group} \thinspace D ]$
+
+- $( u \thinspace v : \mathsf{Fin} \thinspace 0 \to D )$
+
+- $( w : \mathsf{Fin} \thinspace r \to D )$
+
+The conclusion is
+
+$$
+\mathsf{rel} \thinspace u \thinspace v \thinspace w = ( \mathsf{List} . \mathsf{ofFn} \thinspace w ) . \mathsf{prod}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem l0_rel
+    {D : Type}
+    [Group D]
+    (u v : Fin 0 → D)
+    (w : Fin r → D) :
+    rel u v w = (List.ofFn w).prod
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CuspSteps"]
+    m1["Main"]
+    m2["Assembly"]
+    m3["Part04"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[AbsoluteGenusZero.CuspSteps](../CuspSteps.lean) · [StandardCusps.Main](Main.lean) · [AbsoluteGenusZero.Assembly](../Assembly.lean) · [SectionOne.Part04](../../LemmasTwo/SectionOne/Part04.lean)
 
 ## Files here
 
@@ -46,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly.lean | 1 | [StandardCusps/Main](Main.lean) → [AbsoluteGenusZero/Assembly](../Assembly.lean) |
 | LemmasTwo | 1 | [StandardCusps/Main](Main.lean) → [SectionOne/Part04](../../LemmasTwo/SectionOne/Part04.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,48 @@ One exit from this directory is [LinearEigenvalues](LinearEigenvalues.lean), imp
 
 [Words/LinearEigenvalues](LinearEigenvalues.lean) → [SenOperatorBound/DerivativeStructure](../../SenOperatorBound/DerivativeStructure.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LinearEigenvalues.lean](LinearEigenvalues.lean#L14) at line 14
+## Statement of `derivTensorSumAnyBasis_holds_atEveryPrime`
 
-~~~lean
-theorem eigenvalue_zero_or_one_of_linear_part_ne_zero_atEveryPrime {H : Subgroup (padicInertiaSubgroup p)} {V : Type} [Group V] [TopologicalSpace V]
-~~~
+In a related module on the import path, [MagnusSeriesIdentities.ActionDerivative](../../MarkedGroupsManyCusps/MagnusSeriesIdentities/ActionDerivative.lean#L12) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `DerivTensorSumAnyBasisAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem derivTensorSumAnyBasis_holds_atEveryPrime :
+    DerivTensorSumAnyBasisAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ActionDerivative"]
+    m1["LinearEigenvalues"]
+    m2["ActionCoefficients"]
+    m3["EigenHomomorphismRows"]
+    m4["DerivativeStructure"]
+    m5["FreeBasisStatements"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[MagnusSeriesIdentities.ActionDerivative](../../MarkedGroupsManyCusps/MagnusSeriesIdentities/ActionDerivative.lean) · [Words.LinearEigenvalues](LinearEigenvalues.lean) · [MagnusSeriesIdentities.ActionCoefficients](../../MarkedGroupsManyCusps/MagnusSeriesIdentities/ActionCoefficients.lean) · [MagnusSeriesIdentities.EigenHomomorphismRows](../../MarkedGroupsManyCusps/MagnusSeriesIdentities/EigenHomomorphismRows.lean) · [SenOperatorBound.DerivativeStructure](../../SenOperatorBound/DerivativeStructure.lean) · [Assembly.FreeBasisStatements](../../MarkedGroupsManyCusps/Assembly/FreeBasisStatements.lean)
 
 ## Files here
 
@@ -46,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SenOperatorBound | 1 | [Words/LinearEigenvalues](LinearEigenvalues.lean) → [SenOperatorBound/DerivativeStructure](../../SenOperatorBound/DerivativeStructure.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

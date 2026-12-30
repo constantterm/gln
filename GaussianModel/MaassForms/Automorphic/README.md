@@ -16,17 +16,47 @@ One exit from this directory is [NewformExistence/Main](NewformExistence/Main.le
 
 [NewformExistence/Main](NewformExistence/Main.lean) → [PlaneLattices/CompactOperator](../../RankTwo/Automorphic/LevelOneMaassForms/PlaneLattices/CompactOperator.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [NewformExistence/Main.lean](NewformExistence/Main.lean#L113) at line 113
+## Statement of `ex_eq_one`
 
-~~~lean
-theorem newformsExist (h : ∀ (ℓ : ℕ) [Fact ℓ.Prime], Adelic.Decay ℓ) : NewformsExist := fun _ p => have := Fact.mk p; exists_newform
-~~~
+In this subtree, [LSeries.Fourier](LSeries/Fourier.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AdelicLift/HeckeOperators.lean](AdelicLift/HeckeOperators.lean#L123) at line 123
+- $\lbrace x : \mathbb{R} \rbrace$
 
-~~~lean
-theorem acts_mirror : Acts (rep (rat (mirror ℓ))) fun f z => f (J • z) :=
-~~~
+The conclusion is
+
+$$
+\mathsf{ex} \thinspace x = 1 \leftrightarrow \exists n : \mathbb{Z} , x = n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex_eq_one
+    {x : ℝ} :
+    ex x = 1 ↔ ∃ n : ℤ, x = n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Fourier"]
+    m2["HeckeOperators"]
+    m3["PartialDerivatives"]
+    m4["Horocycle"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[MaassForms.Statement](../Statement.lean) · [LSeries.Fourier](LSeries/Fourier.lean) · [AdelicLift.HeckeOperators](AdelicLift/HeckeOperators.lean) · [LSeries.PartialDerivatives](LSeries/PartialDerivatives.lean) · [LSeries.Horocycle](LSeries/Horocycle.lean)
 
 ## Subdirectories
 
@@ -69,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 3 | [LSeries/Mellin](LSeries/Mellin.lean) → [ClassicalNewforms/Steps](../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/ClassicalNewforms/Steps.lean) |
 | FiniteCovers | 2 | [LSeries/CuspDecay](LSeries/CuspDecay.lean) → [Classical/UpperHalfPlane](../../FiniteCovers/CuspForms/Classical/UpperHalfPlane.lean) |
 | SteinbergRankThree | 1 | [Places/Weight](Places/Weight.lean) → [CaseAnalysis/DirichletDensity](../../SteinbergRankThree/Automorphic/GL3/CaseAnalysis/DirichletDensity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

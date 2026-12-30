@@ -16,17 +16,52 @@ One exit from this directory is [Kisin](Kisin.lean), imported by [AllFields/Open
 
 [DeRham/Kisin](Kisin.lean) → [OpenVarieties/Main](../OpenVarieties/Main.lean) → [Results/Main](../../Main.lean) → [Results/All](../../All.lean)
 
-From [Kisin.lean](Kisin.lean#L20) at line 20
+## Statement of `mk_surj`
 
-~~~lean
-theorem Base.deRham : KisinDeRhamStatement :=
-~~~
+In this directory, [DeRham.ClosedCoverDescent](ClosedCoverDescent.lean#L69) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CohomologyOfPairs.lean](CohomologyOfPairs.lean#L118) at line 118
+- $( c : C )$
 
-~~~lean
-theorem deRham (red : St_ToSmooth) (sp : St_Spaces) (nc : Resolution.St_NormalCrossings) (family : SchemeModifications.St_family) (core : St_Core) (all : St_All) (cont : St_Cont)
-~~~
+- $( x : ( \mathbf{N1} \thinspace F \thinspace P ) . \mathsf{obj} \thinspace c )$
+
+Here $\mathbf{N1}$ denotes `quotientByVanishingSections`.
+
+The conclusion is
+
+$$
+\exists y : F . \mathsf{obj} \thinspace c , ( \mathsf{dead} \thinspace F \thinspace P \thinspace c ) . \mathsf{mkQ} \thinspace y = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mk_surj
+    (c : C)
+    (x : (quotientByVanishingSections F P).obj c) :
+    ∃ y : F.obj c, (dead F P c).mkQ y = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PeriodSheafDefs"]
+    m1["ClosedCoverDescent"]
+    m2["CompactSupport"]
+    m3["Kisin"]
+    m4["MayerVietoris"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[DeRham.PeriodSheafDefs](PeriodSheafDefs.lean) · [DeRham.ClosedCoverDescent](ClosedCoverDescent.lean) · [DeRham.CompactSupport](CompactSupport.lean) · [DeRham.Kisin](Kisin.lean) · [DeRham.MayerVietoris](MayerVietoris.lean)
 
 ## Files here
 
@@ -78,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | OpenVarieties | 1 | [DeRham/Kisin](Kisin.lean) → [OpenVarieties/Main](../OpenVarieties/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [FrameSumBound](FrameSumBound.lean), imported by
 
 [SmallRelationDescent/FrameSumBound](FrameSumBound.lean) → [AlgebraicPoints/Assembly](../../AlgebraicPoints/Assembly.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FrameSumBound.lean](FrameSumBound.lean#L36) at line 36
+## Statement of `log_le_log_max_one`
 
-~~~lean
-theorem frameSumLe : FrameSumLe := by
-~~~
+In this directory, [SmallRelationDescent.FrameSumBound](FrameSumBound.lean#L10) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L126) at line 126
+- $\lbrace t : \mathbb{R} \rbrace$
 
-~~~lean
-theorem descentOf_of (rational : RationalHeight) (coordinate : CoordinateHeight) (le : FrameSumLe)
-~~~
+- $( \mathsf{ht} : 0 \le t )$
+
+The conclusion is
+
+$$
+\mathsf{Real} . \mathsf{log} \thinspace t \le \mathsf{Real} . \mathsf{log} \thinspace ( \mathsf{max} \thinspace t \thinspace 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma log_le_log_max_one
+    {t : ℝ}
+    (ht : 0 ≤ t) :
+    Real.log t ≤ Real.log (max t 1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmallRelation<br/>Descent.Statement"]
+    m1["FrameSumBound"]
+    m2["Assembly"]
+    m3["Main"]
+    m4["GenericPoint.Statement"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[SmallRelationDescent.Statement](Statement.lean) · [SmallRelationDescent.FrameSumBound](FrameSumBound.lean) · [AlgebraicPoints.Assembly](../../AlgebraicPoints/Assembly.lean) · [AlgebraicPoints.Main](../../AlgebraicPoints/Main.lean) · [GenericPoint.Statement](../Effective/GenericPoint/Statement.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DegreeFreeVojta | 1 | [SmallRelationDescent/Statement](Statement.lean) → [DegreeFreeVojta/LargeDiscriminantProductFormula](../../DegreeFreeVojta/LargeDiscriminantProductFormula.lean) |
 | Effective | 1 | [SmallRelationDescent/Statement](Statement.lean) → [GenericPoint/Statement](../Effective/GenericPoint/Statement.lean) |
 | RelativeDiscriminant | 1 | [SmallRelationDescent/FrameSumComparison](FrameSumComparison.lean) → [RelativeDiscriminant/ChartAtPlace](../../RelativeDiscriminant/ChartAtPlace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

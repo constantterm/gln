@@ -16,17 +16,56 @@ One exit from this directory is [FiniteRamification](FiniteRamification.lean), i
 
 [VanishingCycles/FiniteRamification](FiniteRamification.lean) → [DualGraphs/StableReduction](../DualGraphs/StableReduction.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteRamification.lean](FiniteRamification.lean#L114) at line 114
+## Statement of `apply_conj`
 
-~~~lean
-theorem hasUnitClass_of_powers (hX : X.IsClosedSurface) (graphs : HasDualGraphs X)
-~~~
+In this directory, [VanishingCycles.WeightZero](WeightZero.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeightZero.lean](WeightZero.lean#L49) at line 49
+- $( \mathsf{hf} : f \in \mathsf{homs} \thinspace A \thinspace U \thinspace S )$
 
-~~~lean
-theorem eq_zero (hU : IsTame X u U p) [FiniteDimensional ℚ_[p] (homs ℚ_[p] U ∅)] (hO : O ≤ X.Δ)
-~~~
+- $\lbrace e : G \rbrace$
+
+- $( \mathsf{he} : e \in U )$
+
+- $( x : G )$
+
+The conclusion is
+
+$$
+f \thinspace ( e^{-1} \cdot x \cdot e ) = f \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem apply_conj
+    (hf : f ∈ homs A U S)
+    {e : G}
+    (he : e ∈ U)
+    (x : G) :
+    f (e⁻¹ * x * e) = f x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["WeightZero"]
+    m2["CharacterSumsPairings"]
+    m3["Basic"]
+    m4["FiniteRamification"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[DualGraphs.Defs](../DualGraphs/Defs.lean) · [VanishingCycles.WeightZero](WeightZero.lean) · [HomologyCovers.CharacterSumsPairings](../HomologyCovers/CharacterSumsPairings.lean) · [Prym.Basic](../../Prym/Basic.lean) · [VanishingCycles.FiniteRamification](FiniteRamification.lean)
 
 ## Files here
 
@@ -55,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DualGraphs | 1 | [VanishingCycles/FiniteRamification](FiniteRamification.lean) → [DualGraphs/StableReduction](../DualGraphs/StableReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

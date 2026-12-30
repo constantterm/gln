@@ -16,17 +16,67 @@ One exit from this directory is [AdditiveCharacterUniformizers](AdditiveCharacte
 
 [ArtinInduction/AdditiveCharacterUniformizers](AdditiveCharacterUniformizers.lean) → [Purity/MainTheorems](../../GaloisRepresentations/Purity/MainTheorems.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AdditiveCharacterUniformizers.lean](AdditiveCharacterUniformizers.lean#L13) at line 13
+## Statement of `multisetNthRoots_mem`
 
-~~~lean
-theorem artEnv_of (hWD : WeilDifferentialExists) : ArtEnv := by
-~~~
+In this directory, [ArtinInduction.MultisetRoots](MultisetRoots.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L13) at line 13
+- $\lbrace F : \mathsf{Type} \rbrace$
 
-~~~lean
-abbrev preimageSubgroupGalois {K : Type} [Field K] (N : Subgroup (HE.GK K)) [N.Normal] (C : Subgroup (HE.GK K ⧸ N)) :
-~~~
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $\lbrace r : \mathbb{N} \rbrace$
+
+- $( \mathsf{hr} : 0 \lt r )$
+
+- $\lbrace B : \mathsf{Multiset} \thinspace F \rbrace$
+
+- $\lbrace c : F \rbrace$
+
+- $( h : c \in \mathbf{N1} \thinspace r \thinspace B )$
+
+Here $\mathbf{N1}$ denotes `multisetNthRoots`.
+
+The conclusion is
+
+$$
+\exists b \in B , c^{r} = b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem multisetNthRoots_mem
+    {F : Type}
+    [Field F]
+    {r : ℕ}
+    (hr : 0 < r)
+    {B : Multiset F}
+    {c : F}
+    (h : c ∈ multisetNthRoots r B) :
+    ∃ b ∈ B, c ^ r = b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["MultisetRoots"]
+    m2["RootsOfReduction"]
+    m3["Main"]
+    m4["PrincipalDivisorDegree"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[FunctionalEquation.Defs](../FunctionalEquation/Defs.lean) · [ArtinInduction.MultisetRoots](MultisetRoots.lean) · [ArtinInduction.RootsOfReduction](RootsOfReduction.lean) · [ArtinInduction.Main](Main.lean) · [Reciprocity.PrincipalDivisorDegree](../../ClassFieldTheory/Reciprocity/PrincipalDivisorDegree.lean)
 
 ## Files here
 
@@ -75,5 +125,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaussSums | 2 | [ArtinInduction/Defs](Defs.lean) → [GaussSums/ResidueNormStatement](../GaussSums/ResidueNormStatement.lean) |
 | MackeyFormula | 2 | [ArtinInduction/Defs](Defs.lean) → [MackeyFormula/RegroupedSum](../MackeyFormula/RegroupedSum.lean) |
 | FrobeniusSums | 1 | [ArtinInduction/AdditiveCharacterUniformizers](AdditiveCharacterUniformizers.lean) → [FrobeniusSums/Part02](../FrobeniusSums/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

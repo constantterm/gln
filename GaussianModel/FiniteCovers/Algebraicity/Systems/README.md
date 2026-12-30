@@ -16,17 +16,46 @@ One exit from this directory is [MarkedSystem](MarkedSystem.lean), imported by [
 
 [Systems/MarkedSystem](MarkedSystem.lean) → [CoverLaws/Main](../CoverLaws/Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MarkedSystem.lean](MarkedSystem.lean#L112) at line 112
+## Statement of `neutral_member`
 
-~~~lean
-theorem member_read {q : Setoid Ω} (h : IsEquipartitionReading q) : (member M ((marked Γ K).read q)) = √(Real.log 2) • M.flag (Quotient.mk q) :=
-~~~
+In this directory, [Systems.MarkedSystem](MarkedSystem.lean#L90) gives the following theorem. Section variables and instances remain in scope.
 
-From [System.lean](System.lean#L85) at line 85
+The conclusion is
 
-~~~lean
-theorem exact : (R.spaces G).Exact := fun X Y => by rw [inr_eq]; exact R.rk_push_inf X Y
-~~~
+$$
+\mathsf{Neutral} \thinspace ( \mathsf{member} \thinspace M \thinspace y ) \leftrightarrow \mathsf{Neutral} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem neutral_member :
+    Neutral (member M y) ↔ Neutral y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Completeness"]
+    m1["MarkedSystem"]
+    m2["FibreAction"]
+    m3["Subsystem"]
+    m4["CoverLaws.Main"]
+    m5["Fan.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Systems.Completeness](Completeness.lean) · [Systems.MarkedSystem](MarkedSystem.lean) · [Systems.FibreAction](FibreAction.lean) · [CoverLaws.Subsystem](../CoverLaws/Subsystem.lean) · [CoverLaws.Main](../CoverLaws/Main.lean) · [Fan.Main](../Fan/Main.lean)
 
 ## Files here
 
@@ -67,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CoverLaws | 1 | [Systems/MarkedSystem](MarkedSystem.lean) → [CoverLaws/Main](../CoverLaws/Main.lean) |
 | Fan | 1 | [Systems/MarkedSystem](MarkedSystem.lean) → [Fan/Main](../Fan/Main.lean) |
 | Motives | 1 | [Systems/System](System.lean) → [Model/GaussianModel](../../../../Motives/AbelianVarieties/Model/GaussianModel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

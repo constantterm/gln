@@ -16,17 +16,61 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Automor
 
 [SlopesInExtensions/Main](Main.lean) → [AutomorphyLifting/Part01](../../Assembly/AutomorphyLifting/Part01.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `bd_inj`
 
-~~~lean
-theorem ArtinGalois.AutomorphyLiftingGlobalData.slopesAdditiveOfSlopesUnique_holds : ArtinGalois.AutomorphyLiftingGlobalData.SlopesAdditiveOfSlopesUnique := by
-~~~
+In this directory, [SlopesInExtensions.BlockMatrices](BlockMatrices.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HodgeTateSubadditive.lean](HodgeTateSubadditive.lean#L33) at line 33
+- $\lbrace A \thinspace A^{\prime} : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace k ) \thinspace ( \mathsf{Fin} \thinspace k ) \thinspace R \rbrace$
 
-~~~lean
-theorem ht_le {k n : ℕ} {H : Subgroup (Γ p)} (ho : IsOpen (H : Set (Γ p))) {V : LRep p (k + n)} {U₁ : LRep p k}
-~~~
+- $\lbrace B \thinspace B^{\prime} : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace k ) \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace R \rbrace$
+
+- $\lbrace C \thinspace C^{\prime} : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fin} \thinspace k ) \thinspace R \rbrace$
+
+- $\lbrace D \thinspace D^{\prime} : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace R \rbrace$
+
+- $( h : \mathsf{bd} \thinspace A \thinspace B \thinspace C \thinspace D = \mathsf{bd} \thinspace A^{\prime} \thinspace B^{\prime} \thinspace C^{\prime} \thinspace D^{\prime} )$
+
+The conclusion is
+
+$$
+A = A^{\prime} \land B = B^{\prime} \land C = C^{\prime} \land D = D^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bd_inj
+    {A A' : Matrix (Fin k) (Fin k) R}
+    {B B' : Matrix (Fin k) (Fin n) R}
+    {C C' : Matrix (Fin n) (Fin k) R}
+    {D D' : Matrix (Fin n) (Fin n) R}
+    (h : bd A B C D = bd A' B' C' D') :
+    A = A' ∧ B = B' ∧ C = C' ∧ D = D'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeilGroupDegrees"]
+    m1["BlockMatrices"]
+    m2["AdditivityInExtensions"]
+    m3["WeilDeligneStructure"]
+    m4["BlockDiagonal<br/>Representation"]
+    m5["HodgeTateFiniteness"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SemistablePeriods.WeilGroupDegrees](../../../../Reciprocity/RegularWeight/PadicHodgeTheory/SemistablePeriods/WeilGroupDegrees.lean) · [SlopesInExtensions.BlockMatrices](BlockMatrices.lean) · [SlopesAndWeights.AdditivityInExtensions](../../Statements/SlopesAndWeights/AdditivityInExtensions.lean) · [SemistablePeriods.WeilDeligneStructure](../../../../Reciprocity/RegularWeight/PadicHodgeTheory/SemistablePeriods/WeilDeligneStructure.lean) · [SlopesInExtensions.BlockDiagonalRepresentation](BlockDiagonalRepresentation.lean) · [SlopesInExtensions.HodgeTateFiniteness](HodgeTateFiniteness.lean)
 
 ## Files here
 
@@ -62,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [SlopesInExtensions/Main](Main.lean) → [AutomorphyLifting/Part01](../../Assembly/AutomorphyLifting/Part01.lean) |
 | CrystallineBound | 1 | [SlopesInExtensions/HodgeTateSubadditive](HodgeTateSubadditive.lean) → [CrystallineBound/HodgeTateWeights](../CrystallineBound/HodgeTateWeights.lean) |
 | CrystallineSlopes | 1 | [SlopesInExtensions/Main](Main.lean) → [CrystallineSlopes/UnramifiedSlopeZero](../CrystallineSlopes/UnramifiedSlopeZero.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

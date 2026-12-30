@@ -16,17 +16,49 @@ One exit from this directory is [Connection](Connection.lean), imported by [Pote
 
 [Unbroken/Connection](Connection.lean) → [Connection/UnbrokenSameClassProof](../Connection/UnbrokenSameClassProof.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Connection.lean](Connection.lean#L9) at line 9
+## Statement of `tiltNorm_mul`
 
-~~~lean
-theorem unbroken_of_conn {𝒦 E : PadicCoeffField p} [FiniteDimensional ℚ_[p] 𝒦] [FiniteDimensional ℚ_[p] E] {N : ℕ} (X : DistinguishedElementData 𝒦 E) (st : Fin N → SgK 𝒦 E × ℕ)
-~~~
+In a related module on the import path, [UnbrokenFamilies.Digits](../../../PotentialDiagonalizability/UnbrokenFamilies/Digits.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteExtension.lean](FiniteExtension.lean#L8) at line 8
+- $( x \thinspace y : \mathsf{Fl} \thinspace p )$
 
-~~~lean
-theorem unbroken_mono (C : Const p) (w : ℕ) (𝒦 𝒦' : PField p) (h : 𝒦 ≤ 𝒦') (hf : FiniteDimensional ℚ_[p] 𝒦')
-~~~
+The conclusion is
+
+$$
+\mathsf{nF} \thinspace ( x \cdot y ) = \mathsf{nF} \thinspace x \cdot \mathsf{nF} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tiltNorm_mul
+    (x y : Fl p) :
+    nF (x * y) = nF x * nF y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Digits"]
+    m2["Frame"]
+    m3["Equivalence"]
+    m4["CyclotomicPower"]
+    m5["Family"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[Unbroken.Defs](Defs.lean) · [UnbrokenFamilies.Digits](../../../PotentialDiagonalizability/UnbrokenFamilies/Digits.lean) · [AuxiliaryFields.Frame](../AuxiliaryFields/Frame.lean) · [Unbroken.Equivalence](Equivalence.lean) · [Unbroken.CyclotomicPower](CyclotomicPower.lean) · [Unbroken.Family](Family.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Connection | 3 | [Unbroken/Connection](Connection.lean) → [Connection/UnbrokenSameClassProof](../Connection/UnbrokenSameClassProof.lean) |
 | AllFields | 1 | [Unbroken/CyclotomicPower](CyclotomicPower.lean) → [LocalPath/HodgeNumbers](../../../../AllFields/EveryField/Automorphy/LocalPath/HodgeNumbers.lean) |
 | DiagonalEnds | 1 | [Unbroken/Defs](Defs.lean) → [DiagonalEnds/UnbrokenChains](../DiagonalEnds/UnbrokenChains.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

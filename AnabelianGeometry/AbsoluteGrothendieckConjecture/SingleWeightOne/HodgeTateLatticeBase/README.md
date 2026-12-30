@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [GaussPointSenThe
 
 [HodgeTateLatticeBase/Main](Main.lean) → [GaussPointBase/Base](../../GaussPointSenTheory/GaussPointBase/Base.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L143) at line 143
+## Statement of `baseOfHodgeTateLattice_C`
 
-~~~lean
-theorem existsWeightOneBase_holds : ExistsWeightOneBase := by
-~~~
+In this directory, [HodgeTateLatticeBase.Main](Main.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Construction.lean](Construction.lean#L11) at line 11
+- $( \mathsf{hHT} : \mathbf{N1} \thinspace p \thinspace e \thinspace \mathsf{act} \thinspace \mathsf{c0} \thinspace \mathsf{up} )$
 
-~~~lean
-theorem padicInertia_eq_one_of_smul_eq (σ : padicInertiaSubgroup p) (hσ : ∀ x : ℂ_[p], σ • x = x) : σ = 1 :=
-~~~
+- $( N : \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `isHodgeTateLatticeAction`, $\mathbf{N2}$ denotes `baseOfHodgeTateLattice`.
+
+The conclusion is
+
+$$
+( \mathbf{N2} \thinspace e \thinspace \mathsf{act} \thinspace \mathsf{c0} \thinspace \mathsf{up} \thinspace \mathsf{hHT} \thinspace N ) . C = \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem baseOfHodgeTateLattice_C
+    (hHT : isHodgeTateLatticeAction p e act c0 up)
+    (N : ℕ) :
+    (baseOfHodgeTateLattice e act c0 up hHT N).C = ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Construction"]
+    m1["Main"]
+    m2["Base"]
+    m3["TwistedEquation"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[HodgeTateLatticeBase.Construction](Construction.lean) · [HodgeTateLatticeBase.Main](Main.lean) · [GaussPointBase.Base](../../GaussPointSenTheory/GaussPointBase/Base.lean) · [TwistedCohomology.TwistedEquation](../../GaussFieldsAbelConverse/TwistedCohomology/TwistedEquation.lean)
 
 ## Files here
 
@@ -55,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaussPointSenTheory | 2 | [HodgeTateLatticeBase/Main](Main.lean) → [GaussPointBase/Base](../../GaussPointSenTheory/GaussPointBase/Base.lean) |
 | SenDataSplitting | 1 | [HodgeTateLatticeBase/Construction](Construction.lean) → [GaussFieldBase/AutomorphismLifts](../../SenDataSplitting/GaussFieldBase/AutomorphismLifts.lean) |
 | SenTheoryFullRank | 1 | [HodgeTateLatticeBase/Bound](Bound.lean) → [RamifiedBase/RadiusChoice](../../SenTheoryFullRank/GaussPoints/RamifiedBase/RadiusChoice.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

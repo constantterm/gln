@@ -16,17 +16,49 @@ One exit from this directory is [Alternatives](Alternatives.lean), imported by [
 
 [NodalTheorems/Alternatives](Alternatives.lean) → [HomologyCharacter/Main](../Main.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Alternatives.lean](Alternatives.lean#L11) at line 11
+## Statement of `ex_h2i_atEveryPrime`
 
-~~~lean
-theorem ex_h2e_atEveryPrime (hT : CompleteCurveLocalTheoremFromWeightsAtEveryPrime p) : GlobalChiOnH2FromWeightsAtEveryPrime p := by
-~~~
+In this directory, [NodalTheorems.InertiaSecondHomologyCharacter](InertiaSecondHomologyCharacter.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FromWeightsAndCircles.lean](FromWeightsAndCircles.lean#L8) at line 8
+- $( \mathsf{hH} : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem ex_tree_atEveryPrime (hI : InertiaChiOnH2IffAtEveryPrime p) : TreeFromWeightsAndNodeAtEveryPrime p := fun hp Γ E _ _ _ _ _ _ π g a b hH h1 hN =>
-~~~
+Here $\mathbf{N1}$ denotes `H2ConditionOpenSubgroupAtEveryPrime`, $\mathbf{N2}$ denotes `InertiaChiOnH2IffAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex_h2i_atEveryPrime
+    (hH : H2ConditionOpenSubgroupAtEveryPrime p) :
+    InertiaChiOnH2IffAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InertiaSection<br/>ToExtension"]
+    m1["InertiaSecond<br/>HomologyCharacter"]
+    m2["SplitCase"]
+    m3["Statement"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[NodalTheorems.InertiaSectionToExtension](InertiaSectionToExtension.lean) · [NodalTheorems.InertiaSecondHomologyCharacter](InertiaSecondHomologyCharacter.lean) · [HomologyCharacter.SplitCase](../SplitCase.lean) · [HomologyCharacter.Statement](../Statement.lean) · [HomologyCharacter.Main](../Main.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 3 | [NodalTheorems/Alternatives](Alternatives.lean) → [HomologyCharacter/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

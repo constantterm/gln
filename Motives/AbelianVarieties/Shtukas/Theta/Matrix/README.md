@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [AbelianVarieties
 
 [Matrix/Main](Main.lean) → [Model/Main](../../../Model/Main.lean) → … 3 modules … → [Results/Definitions](../../../../../Results/Definitions.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L35) at line 35
+## Statement of `cond_act_eq_act_mat`
 
-~~~lean
-theorem hasCounts (I : 𝒲.In S) (M : ModelOverPrimes.Mx Z) : HasCounts 𝒲 :=
-~~~
+In this directory, [Matrix.LocalSolutions](LocalSolutions.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SmallMatrices.lean](SmallMatrices.lean#L112) at line 112
+- $\lbrace C : \mathsf{Cond} \thinspace X \rbrace$
 
-~~~lean
-theorem conds_small {A : Type} (G : Germs A) {g : Grid} (h : g.HasPositiveParameters) (v : AlgebraicPrime) (c) : (conds G g v c).Small v := by
-~~~
+- $( h : C . \mathsf{fee} = 0 )$
+
+The conclusion is
+
+$$
+C . \mathsf{act} \thinspace M \thinspace \omega \thinspace \Delta = \mathsf{act} \thinspace M \thinspace \omega \thinspace \Delta \thinspace C . \mathsf{mat}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cond_act_eq_act_mat
+    {C : Cond X}
+    (h : C.fee = 0) :
+    C.act M ω Δ = act M ω Δ C.mat
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ActionOnReductions"]
+    m1["LocalSolutions"]
+    m2["ReductionsAnyDepth"]
+    m3["Main"]
+    m4["SectionRank"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Matrix.ActionOnReductions](../../../Model/Matrix/ActionOnReductions.lean) · [Matrix.LocalSolutions](LocalSolutions.lean) · [Model.ReductionsAnyDepth](../../Model/ReductionsAnyDepth.lean) · [Matrix.Main](Main.lean) · [Matrix.SectionRank](SectionRank.lean)
 
 ## Files here
 
@@ -65,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Model | 2 | [Matrix/Main](Main.lean) → [Model/Main](../../../Model/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

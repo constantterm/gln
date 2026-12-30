@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AnabelianGeometr
 
 [Action/Main](Main.lean) → [CoveringTowers/LiftingMain](../LiftingMain.lean) → [CoveringTowers/Main](../Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `toDeck_eq_one_iff`
 
-~~~lean
-theorem actionStep (h : Standing ρ X) : ActionStep ρ X := by
-~~~
+In this directory, [Action.CrowellSequence](CrowellSequence.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenericFibre.lean](GenericFibre.lean#L60) at line 60
+- $( x : X . \mathsf{kernel} )$
 
-~~~lean
-theorem eq_of_transition_eq (hj : ∃ x, j x ≠ 1) (f : K.Transition K₀ j) {ι : Type} [Fintype ι]
-~~~
+The conclusion is
+
+$$
+\mathsf{toDeck} \thinspace X \thinspace x = 1 \leftrightarrow x . 1 \in \mathsf{lastTerm} \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem toDeck_eq_one_iff
+    (x : X.kernel) :
+    toDeck X x = 1 ↔ x.1 ∈ lastTerm X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["CrowellSequence"]
+    m2["Lyndon"]
+    m3["Relator"]
+    m4["DeckCohomology"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Action.Basic](Basic.lean) · [Action.CrowellSequence](CrowellSequence.lean) · [Surface.Lyndon](../Surface/Lyndon.lean) · [Surface.Relator](../Surface/Relator.lean) · [Action.DeckCohomology](DeckCohomology.lean)
 
 ## Files here
 
@@ -84,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Unique | 2 | [Action/AbelianStep](AbelianStep.lean) → [Unique/Rigidity](../Unique/Rigidity.lean) |
 | LiftingMain.lean | 1 | [Action/Main](Main.lean) → [CoveringTowers/LiftingMain](../LiftingMain.lean) |
 | Lifts | 1 | [Action/GenericFibre](GenericFibre.lean) → [Lifts/Descent](../Lifts/Descent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

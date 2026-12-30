@@ -16,17 +16,47 @@ One exit from this directory is [Existence](Existence.lean), imported by [Constr
 
 [Links/Existence](Existence.lean) → [FlatPieces/Main](../Main.lean) → … 2 modules … → [Results/Definitions](../../../../../Results/Definitions.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L70) at line 70
+## Statement of `mem_lineSet`
 
-~~~lean
-theorem exists_setup {L₀ : Lin} [World L₀] (φ : GaussianFoundations.Ext L₀ L) (const : ∀ {X : L₀.Sub Unit}, Neutral X → c.C (φ X)) (hard : Hard L₀) :
-~~~
+In this directory, [Links.Regular](Regular.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L136) at line 136
+- $\lbrace i \rbrace$
 
-~~~lean
-theorem fibre_F₁ : ∀ᶠ p in general _, ∀ u, (s.F₁ k ρ u).1.fibre p = ((s.fibre (s.lines p)).F₁ ρ u).1 := by
-~~~
+The conclusion is
+
+$$
+i \in \mathsf{lineSet} \thinspace r \leftrightarrow ( \mathsf{none} , i ) \in r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_lineSet
+    {i} :
+    i ∈ lineSet r ↔ (none, i) ∈ r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Regular"]
+    m2["Main"]
+    m3["LineBundles"]
+    m4["Sheaf"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Links.Defs](Defs.lean) · [Links.Regular](Regular.lean) · [Configurations.Main](../../Configurations/Main.lean) · [Family.LineBundles](../../RegularSheaves/Family/LineBundles.lean) · [CentredSheaf.Sheaf](../CentredSheaf/Sheaf.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | CentredSheaf | 2 | [Links/Defs](Defs.lean) → [CentredSheaf/FiniteDegrees](../CentredSheaf/FiniteDegrees.lean) |
 | Main.lean | 1 | [Links/Existence](Existence.lean) → [FlatPieces/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

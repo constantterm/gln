@@ -16,17 +16,53 @@ One exit from this directory is [StepEmbedding](StepEmbedding.lean), imported by
 
 [SaturatedChains/StepEmbedding](StepEmbedding.lean) → [Products/Main](../Main.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [StepEmbedding.lean](StepEmbedding.lean#L151) at line 151
+## Statement of `excess_le_slip`
 
-~~~lean
-theorem Bounds.exists_embeds (c : Bounds d) (r : ℕ) (p : 0 < μ) (l : t ≤ 1) : ∃ k, ∀ {P ι : Type} [Divisors P] {X : Summit.Model P d} {H : (convex P).Convex}
-~~~
+In this directory, [SaturatedChains.ChainHulls](ChainHulls.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ChainHulls.lean](ChainHulls.lean#L155) at line 155
+- $( g )$
 
-~~~lean
-theorem exists_hulls (U : Setup F) : ∃ C : ℝ, ∀ {W : Stage F} {𝒟 : Family W} [U.Fits 𝒟] {g R} {Y : ℕ → W.Part} {u : ℕ → ℝ} {e}, Monotone Y → (∀ n, 𝒟.Def g (Y n)) → Y (R + 1) = ⊤ →
-~~~
+- $( Y \thinspace Z : \mathbb{N} \to W . \mathsf{Part} )$
+
+- $( R )$
+
+The conclusion is
+
+$$
+\mathsf{exc} \thinspace g \thinspace ( Z \thinspace R ) \thinspace ( Y \thinspace R ) \le \mathsf{chainDistance} \thinspace g \thinspace Y \thinspace Z \thinspace R
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem excess_le_slip
+    (g)
+    (Y Z : ℕ → W.Part)
+    (R) :
+    exc g (Z R) (Y R) ≤ chainDistance g Y Z R
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["ChainHulls"]
+    m2["StepEmbedding"]
+    m3["CommonGenerators"]
+    m4["ClosedSubspaces"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[FibreFiltration.Defs](../FibreFiltration/Defs.lean) · [SaturatedChains.ChainHulls](ChainHulls.lean) · [SaturatedChains.StepEmbedding](StepEmbedding.lean) · [SaturatedChains.CommonGenerators](CommonGenerators.lean) · [Product.ClosedSubspaces](../Slices/Product/ClosedSubspaces.lean)
 
 ## Files here
 
@@ -57,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenericPoint | 2 | [SaturatedChains/StepEmbedding](StepEmbedding.lean) → [GenericPoint/RelationsBetweenSteps](../GenericPoint/RelationsBetweenSteps.lean) |
 | FibreFiltration | 1 | [SaturatedChains/CommonGenerators](CommonGenerators.lean) → [FibreFiltration/FirmHulls](../FibreFiltration/FirmHulls.lean) |
 | Main.lean | 1 | [SaturatedChains/StepEmbedding](StepEmbedding.lean) → [Products/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

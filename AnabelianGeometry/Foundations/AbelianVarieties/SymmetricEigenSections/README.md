@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Implica
 
 [SymmetricEigenSections/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `tr_zero`
 
-~~~lean
-theorem f2_of (hS0c : S0c) (hS1 : S1) (hS2 : S2) (hS3 : S3) (hS4 : S4) (hDv : Dv) (hCn : ThetaFunctionFifthStatement) :
-~~~
+In this directory, [SymmetricEigenSections.TranslationComposition](TranslationComposition.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EigenspaceIrreducible.lean](EigenspaceIrreducible.lean#L8) at line 8
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem f3_of (hS0a : S0a) (hS0b : S0b) (hS0c : S0c) (hS0d : S0d) (hS2 : S2) (hS3 : S3) (hDv : Dv)
-~~~
+- $( A : T . M )$
+
+The conclusion is
+
+$$
+T . \mathsf{Tr} \thinspace n \thinspace A \thinspace ( 0 : T . M \to \Omega ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tr_zero
+    (n : ℕ)
+    (A : T.M) :
+    T.Tr n A (0 : T.M → Ω) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EigenvalueInSubfield"]
+    m1["TranslationComposition"]
+    m2["TorsionLifts"]
+    m3["UniquenessCore"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Eigenvalues.EigenvalueInSubfield](../../LinearAlgebra/Eigenvalues/EigenvalueInSubfield.lean) · [SymmetricEigenSections.TranslationComposition](TranslationComposition.lean) · [SymmetricEigenSections.TorsionLifts](TorsionLifts.lean) · [SymmetricEigenSections.UniquenessCore](UniquenessCore.lean)
 
 ## Files here
 
@@ -74,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EigenSectionExistence | 2 | [SymmetricEigenSections/UniquenessCore](UniquenessCore.lean) → [EigenSectionExistence/Main](../EigenSectionExistence/Main.lean) |
 | LevelImages | 2 | [SymmetricEigenSections/EigenspaceIrreducible](EigenspaceIrreducible.lean) → [LevelImages/Main](../LevelImages/Main.lean) |
 | TwistedGaloisAction | 2 | [SymmetricEigenSections/Statements](Statements.lean) → [TwistedGaloisAction/Orbit](../TwistedGaloisAction/Orbit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,44 @@ One exit from this directory is [AnalyticCharacters/Lemmas/Part06](AnalyticChara
 
 [Lemmas/Part06](AnalyticCharacters/Lemmas/Part06.lean) → [InertiaAndFiniteOrbits/WeightOneOccurs](../MarkedGroups/InertiaAndFiniteOrbits/WeightOneOccurs.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AnalyticCharacters/Lemmas/Part06.lean](AnalyticCharacters/Lemmas/Part06.lean#L13) at line 13
+## Statement of `tt_holds_atEveryPrime`
 
-~~~lean
-theorem tt_holds_atEveryPrime : TTAtEveryPrime := by
-~~~
+In this subtree, [Lemmas.Part06](AnalyticCharacters/Lemmas/Part06.lean#L13) gives the following theorem. Section variables and instances remain in scope.
+
+The conclusion is
+
+$$
+\mathsf{TTAtEveryPrime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tt_holds_atEveryPrime :
+    TTAtEveryPrime
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Characters"]
+    m1["Part06"]
+    m2["Main"]
+    m3["Uniqueness"]
+    m4["WeightOneOccurs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Reductions.Characters](Reductions/Characters.lean) · [Lemmas.Part06](AnalyticCharacters/Lemmas/Part06.lean) · [HomologyCharacter.Main](../../AbsoluteGrothendieckConjecture/HomologyCharacter/Main.lean) · [SenOperator.Uniqueness](../SurfaceGroupActions/SenTheory/SenOperator/Uniqueness.lean) · [InertiaAndFiniteOrbits.WeightOneOccurs](../MarkedGroups/InertiaAndFiniteOrbits/WeightOneOccurs.lean)
 
 ## Subdirectories
 
@@ -46,5 +79,3 @@ theorem tt_holds_atEveryPrime : TTAtEveryPrime := by
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MarkedGroups | 1 | [Lemmas/Part06](AnalyticCharacters/Lemmas/Part06.lean) → [InertiaAndFiniteOrbits/WeightOneOccurs](../MarkedGroups/InertiaAndFiniteOrbits/WeightOneOccurs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

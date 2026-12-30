@@ -16,17 +16,48 @@ One exit from this directory is [Examples](Examples.lean), imported by [Comparis
 
 [EulerFactors/Examples](Examples.lean) → [DeRham/Reformulation](../DeRham/Reformulation.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Examples.lean](Examples.lean#L217) at line 217
+## Statement of `partialZeta_eq_zero`
 
-~~~lean
-theorem not_conclusion_wrong_weight (m : ℕ) :
-~~~
+In this directory, [EulerFactors.Examples](Examples.lean#L146) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Frobenius.lean](Frobenius.lean#L154) at line 154
+- $\lbrace s : \mathbb{C} \rbrace$
 
-~~~lean
-theorem noSubspace_iff {G : Type*} [Group G] (hr : 0 < r) (ρ : G →* GL (Fin r) K)
-~~~
+- $( \mathsf{hs} : 0 \lt s . \mathsf{re} )$
+
+The conclusion is
+
+$$
+\mathsf{partialZeta} \thinspace S \thinspace s = 0 \leftrightarrow \mathsf{riemannZeta} \thinspace s = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem partialZeta_eq_zero
+    {s : ℂ}
+    (hs : 0 < s.re) :
+    partialZeta S s = 0 ↔ riemannZeta s = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Frobenius"]
+    m1["EulerFactors.Examples"]
+    m2["Ramification.Examples"]
+    m3["Reformulation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[EulerFactors.Frobenius](Frobenius.lean) · [EulerFactors.Examples](Examples.lean) · [Ramification.Examples](../Ramification/Examples.lean) · [DeRham.Reformulation](../DeRham/Reformulation.lean)
 
 ## Files here
 
@@ -53,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeRham | 1 | [EulerFactors/Examples](Examples.lean) → [DeRham/Reformulation](../DeRham/Reformulation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

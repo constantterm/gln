@@ -16,17 +16,49 @@ One exit from this directory is [Model/Main](Model/Main.lean), imported by [Stei
 
 [Model/Main](Model/Main.lean) → [Separation/FibredModels](../../FibredModels.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Model/Main.lean](Model/Main.lean#L12) at line 12
+## Statement of `mem_about`
 
-~~~lean
-theorem hasCoords {near grids} (c : 𝓜.ComesFrom (R.nearModel near grids)) : 𝓜.HasCoords := by
-~~~
+In this directory, [Polynomials.Defs](Defs.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SeparatingCoordinate/PeriodicDensity.lean](SeparatingCoordinate/PeriodicDensity.lean#L51) at line 51
+- $\lbrace V \thinspace u \thinspace x \rbrace$
 
-~~~lean
-theorem Basic.exists_periodic {p : Pattern M} {j : SitedFieldEmbedding M K} (b : (p.map j).Basic) :
-~~~
+The conclusion is
+
+$$
+x \in \mathsf{about} \thinspace V \thinspace u \leftrightarrow x - u \in V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_about
+    {V u x} :
+    x ∈ about V u ↔ x - u ∈ V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SubspaceComparison"]
+    m1["Polynomials.Defs"]
+    m2["RichSubfields"]
+    m3["SpecialFibre.Defs"]
+    m4["FieldIndependence"]
+    m5["PatternCoordinates"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RichFields.SubspaceComparison](../../../../MaassForms/RichFields/SubspaceComparison.lean) · [Polynomials.Defs](Defs.lean) · [RichFields.RichSubfields](../../../../MaassForms/RichFields/RichSubfields.lean) · [SpecialFibre.Defs](../Defs.lean) · [Model.FieldIndependence](Model/FieldIndependence.lean) · [Polynomials.PatternCoordinates](PatternCoordinates.lean)
 
 ## Subdirectories
 
@@ -77,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FibredModels.lean | 1 | [Model/Main](Model/Main.lean) → [Separation/FibredModels](../../FibredModels.lean) |
 | Frames | 1 | [SeparatingCoordinate/PeriodicDensity](SeparatingCoordinate/PeriodicDensity.lean) → [ReaderField/Basic](../../../Frames/ReaderField/Basic.lean) |
 | SteinbergForms | 1 | [Polynomials/Basic](Basic.lean) → [Modules/AdicField](../../../../SteinbergForms/Minors/Modules/AdicField.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

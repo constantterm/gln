@@ -16,17 +16,47 @@ One exit from this directory is [EisensteinOnLine](EisensteinOnLine.lean), impor
 
 [VerticalLines/EisensteinOnLine](EisensteinOnLine.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [EisensteinOnLine.lean](EisensteinOnLine.lean#L12) at line 12
+## Statement of `q_pos`
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → AdelicAnalysis.St_bas → AdelicAnalysis.St_box → AdelicAnalysis.St_cmp → AdelicAnalysis.AllIdeleLogNormProperties → AdelicAnalysis.St_psi → AdelicAnalysis.St_mu →…
-~~~
+In this directory, [VerticalLines.TwistedLine](TwistedLine.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SectionAtIdentity.lean](SectionAtIdentity.lean#L42) at line 42
+- $( v : \mathsf{Pl} \thinspace k )$
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → AdelicAnalysis.AllIdeleLogNormProperties → ReductionTheory.St_mat → GodementJacquet.St_ht → BigCellSectionWellDef…
-~~~
+The conclusion is
+
+$$
+0 \lt q \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem q_pos
+    (v : Pl k) :
+    0 < q v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompactBall"]
+    m1["VerticalLines.<br/>TwistedLine"]
+    m2["CongruenceNeighbourhoods"]
+    m3["Bound"]
+    m4["EisensteinSeries.<br/>TwistedLine"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ArchimedeanFactor.CompactBall](../ArchimedeanFactor/CompactBall.lean) · [VerticalLines.TwistedLine](TwistedLine.lean) · [SmoothVectors.CongruenceNeighbourhoods](../../SmoothVectors/CongruenceNeighbourhoods.lean) · [Sections.Bound](../Sections/Bound.lean) · [EisensteinSeries.TwistedLine](../../ArchimedeanConverse/EisensteinSeries/TwistedLine.lean)
 
 ## Files here
 
@@ -67,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanConverse | 3 | [VerticalLines/TwistedLine](TwistedLine.lean) → [EisensteinSeries/TwistedLine](../../ArchimedeanConverse/EisensteinSeries/TwistedLine.lean) |
 | EveryPlace | 2 | [VerticalLines/EisensteinOnLine](EisensteinOnLine.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | TranslateSums | 1 | [VerticalLines/RightTranslateSums](RightTranslateSums.lean) → [TranslateSums/WhittakerCoefficient](../TranslateSums/WhittakerCoefficient.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,44 @@ One exit from this directory is [Poles](Poles.lean), imported by [FormsAsCovers/
 
 [Covers/Poles](Poles.lean) → [Correspondence/RankinSelberg](../../../FormsAsCovers/Correspondence/RankinSelberg.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Poles.lean](Poles.lean#L110) at line 110
+## Statement of `gamma_le`
 
-~~~lean
-theorem poles_eq (h : IsChar 3 f) (mean : HasMean (fun v => ‖f (W.Fr v)‖ ^ 2) 1) (k : IsChar 1 χ) : W.poles (f * χ) = 0 := by
-~~~
+In this directory, [Covers.Conductor](Conductor.lean#L43) gives the following theorem. Section variables and instances remain in scope.
 
-From [EulerFactors.lean](EulerFactors.lean#L153) at line 153
+The conclusion is
 
-~~~lean
-theorem part_near (p : 0 < η) : ∀ᶠ δ in 𝓝 (0 : ℝ), ∀ {b c : Power F → ℂ}, (∀ x, ‖b x‖ ≤ 3) → (∀ x, ‖c x‖ ≤ 3) →
-~~~
+$$
+\exists C , \forall \psi : \mathsf{Hecke} \thinspace F , ( \mathsf{logDeriv} \thinspace \psi . \mathsf{gamma} \thinspace 4 ) . \mathsf{re} \le \mathsf{log} \thinspace ( \mathsf{archSize} \thinspace \psi \thinspace 0 ) / 2 + C
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gamma_le :
+    ∃ C, ∀ ψ : Hecke F, (logDeriv ψ.gamma 4).re ≤ log (archSize ψ 0) / 2 + C
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Conductor"]
+    m2["Main"]
+    m3["GammaFactors"]
+    m4["Series"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Automorphic.Defs](../Defs.lean) · [Covers.Conductor](Conductor.lean) · [LocalFactors.Main](../../../RankTwo/Automorphic/Covers/LocalFactors/Main.lean) · [Twists.GammaFactors](../../../RankTwo/Automorphic/Twists/GammaFactors.lean) · [Covers.Series](Series.lean)
 
 ## Files here
 
@@ -61,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CompactImage | 1 | [Covers/Poles](Poles.lean) → [CompactImage/Equidistribution](../CompactImage/Equidistribution.lean) |
 | FormsAsCovers | 1 | [Covers/Poles](Poles.lean) → [Correspondence/RankinSelberg](../../../FormsAsCovers/Correspondence/RankinSelberg.lean) |
 | Main.lean | 1 | [Covers/Main](Main.lean) → [Automorphic/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

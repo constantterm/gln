@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/HidaFam
 
 [Polarisation/Main](Main.lean) → [HidaFamilies/FirstConclusion](../../Assembly/HidaFamilies/FirstConclusion.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L50) at line 50
+## Statement of `pres_inv`
 
-~~~lean
-theorem ArtinGalois.Fam.F8_pol.n_join2_holds : ArtinGalois.Fam.F8_pol.PolarizationOfCentralAvatars := by
-~~~
+In this directory, [Polarisation.GaloisActionOnPlaces](GaloisActionOnPlaces.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SatakeParameters.lean](SatakeParameters.lean#L51) at line 51
+- $( \mathsf{hg} : \forall x \in L , g \thinspace x \in L )$
 
-~~~lean
-theorem polSat_of_baseChange {K K' : Fld} [NumberField K] [NumberField K'] (hKK : K ≤ K') {n : ℕ} {φ : RamanujanSelberg.G K n → ℂ}
-~~~
+The conclusion is
+
+$$
+\forall x \in L , g^{-1} \thinspace x \in L
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pres_inv
+    (hg : ∀ x ∈ L, g x ∈ L) :
+    ∀ x ∈ L, g⁻¹ x ∈ L
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlacesBelow"]
+    m1["GaloisActionOnPlaces"]
+    m2["NewtonUniqueness"]
+    m3["Loci"]
+    m4["SatakeParameters"]
+    m5["CompletionIsomorphism"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CyclicBaseChange.PlacesBelow](../../AutomorphicForms/CyclicBaseChange/PlacesBelow.lean) · [Polarisation.GaloisActionOnPlaces](GaloisActionOnPlaces.lean) · [SatakeData.NewtonUniqueness](../../HeckeAlgebras/SatakeData/NewtonUniqueness.lean) · [HidaFamilies.Loci](../../Statements/HidaFamilies/Loci.lean) · [Polarisation.SatakeParameters](SatakeParameters.lean) · [ConjugateForm.CompletionIsomorphism](../ConjugateForm/CompletionIsomorphism.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AuxiliaryFamilyModel | 1 | [Polarisation/GaloisActionOnPlaces](GaloisActionOnPlaces.lean) → [AuxiliaryFamilyModel/HeckePolynomialGerm](../AuxiliaryFamilyModel/HeckePolynomialGerm.lean) |
 | CentralCharacterAvatars | 1 | [Polarisation/Main](Main.lean) → [CentralCharacterAvatars/ConjugationAndBaseChange](../CentralCharacterAvatars/ConjugationAndBaseChange.lean) |
 | ConjugateForm | 1 | [Polarisation/GaloisActionOnPlaces](GaloisActionOnPlaces.lean) → [ConjugateForm/CompletionIsomorphism](../ConjugateForm/CompletionIsomorphism.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

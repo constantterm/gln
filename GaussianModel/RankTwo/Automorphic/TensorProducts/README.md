@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [RankTwo/Automorp
 
 [TensorProducts/Main](Main.lean) → [Automorphic/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L61) at line 61
+## Statement of `exists_lie_above`
 
-~~~lean
-theorem claims_of_traces {τ : Maass.Scale} {L : Lin} [World L] [Sheaves L] [Places L] [Integers.Large L] {W : Maass.AllFields τ L} {Γ : Ground W}
-~~~
+In this directory, [TensorProducts.CommonCover](CommonCover.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CommonCover.lean](CommonCover.lean#L27) at line 27
+- $\lbrace Z : \iota \to \mathsf{Flow} \rbrace$
 
-~~~lean
-theorem exists_common {t : ι → Place F → ℂ} (h : ∀ j, IsTrace Γ.Θ (primeDiv W i) d (t j)) :
-~~~
+- $( N : \forall j , \mathsf{Cover} \thinspace \Theta \thinspace ( Z \thinspace j ) )$
+
+- $( \mathsf{lie} : \forall j , ( Z \thinspace j ) . \mathsf{Lie} )$
+
+The conclusion is
+
+$$
+\exists ( Z^{\prime} : \mathsf{Flow} ) \thinspace ( N^{\prime} : \mathsf{Cover} \thinspace \Theta \thinspace Z^{\prime} ) , Z^{\prime} . \mathsf{Lie} \land \forall j , ( N \thinspace j ) . \mathsf{field} \le N^{\prime} . \mathsf{field}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_lie_above
+    {Z : ι → Flow}
+    (N : ∀ j, Cover Θ (Z j))
+    (lie : ∀ j, (Z j).Lie) :
+    ∃ (Z' : Flow) (N' : Cover Θ Z'), Z'.Lie ∧ ∀ j, (N j).field ≤ N'.field
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Traces"]
+    m1["CommonCover"]
+    m2["TensorProducts.Main"]
+    m3["Covers.Main"]
+    m4["Automorphic.Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Covers.Traces](../Covers/Traces.lean) · [TensorProducts.CommonCover](CommonCover.lean) · [TensorProducts.Main](Main.lean) · [Covers.Main](../Covers/Main.lean) · [Automorphic.Main](../Main.lean)
 
 ## Files here
 
@@ -58,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [TensorProducts/Main](Main.lean) → [Automorphic/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

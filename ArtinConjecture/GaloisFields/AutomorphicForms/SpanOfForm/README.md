@@ -16,17 +16,56 @@ One exit from this directory is [Spherical](Spherical.lean), imported by [Linear
 
 [SpanOfForm/Spherical](Spherical.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Spherical.lean](Spherical.lean#L5) at line 5
+## Statement of `complex_multiset_eq_of_esymm_eq`
 
-~~~lean
-theorem ArtinGalois.AutomorphyLiftingGlobalData.sphericalCuspFormOfToCusp_holds : ArtinGalois.AutomorphyLiftingGlobalData.SphericalCuspFormOfToCusp := by
-~~~
+In this directory, [SpanOfForm.SatakeOfFiniteVector](SatakeOfFiniteVector.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CuspidalRepresentation.lean](CuspidalRepresentation.lean#L36) at line 36
+- $\lbrace a \thinspace b : \mathsf{Multiset} \thinspace \mathbb{C} \rbrace$
 
-~~~lean
-theorem ArtinGalois.AutomorphyLiftingGlobalData.toCusp_holds : ArtinGalois.AutomorphyLiftingGlobalData.ToCusp := by
-~~~
+- $( \mathsf{ha} : \mathsf{Multiset} . \mathsf{card} \thinspace a = n )$
+
+- $( \mathsf{hb} : \mathsf{Multiset} . \mathsf{card} \thinspace b = n )$
+
+- $( h : \forall i \le n , a . \mathsf{esymm} \thinspace i = b . \mathsf{esymm} \thinspace i )$
+
+The conclusion is
+
+$$
+a = b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem complex_multiset_eq_of_esymm_eq
+    {a b : Multiset ℂ}
+    (ha : Multiset.card a = n)
+    (hb : Multiset.card b = n)
+    (h : ∀ i ≤ n, a.esymm i = b.esymm i) :
+    a = b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FunctionsAnd<br/>Representations"]
+    m1["SatakeOfFiniteVector"]
+    m2["FiniteVectors"]
+    m3["LocalHeckeOperators"]
+    m4["CuspidalRepresentation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CuspForms.FunctionsAndRepresentations](../../../../Functoriality/SmallRank/Assembly/CuspForms/FunctionsAndRepresentations.lean) · [SpanOfForm.SatakeOfFiniteVector](SatakeOfFiniteVector.lean) · [CuspFormVectors.FiniteVectors](../../../../Functoriality/SmallRank/AutomorphicForms/CuspFormVectors/FiniteVectors.lean) · [CuspFormVectors.LocalHeckeOperators](../../../../Functoriality/SmallRank/AutomorphicForms/CuspFormVectors/LocalHeckeOperators.lean) · [SpanOfForm.CuspidalRepresentation](CuspidalRepresentation.lean)
 
 ## Files here
 
@@ -62,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RealGroups | 4 | [SpanOfForm/CuspidalRepresentation](CuspidalRepresentation.lean) → [ArchimedeanParameter/Existence](../../RealGroups/ArchimedeanParameter/Existence.lean) |
 | Families | 2 | [SpanOfForm/Induction](Induction.lean) → [FrobeniusRoots/CentralHeckeEigenvalue](../../Families/FrobeniusRoots/CentralHeckeEigenvalue.lean) |
 | FixedVectors | 2 | [SpanOfForm/CuspidalRepresentation](CuspidalRepresentation.lean) → [FixedVectors/GlobalToLocal](../FixedVectors/GlobalToLocal.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

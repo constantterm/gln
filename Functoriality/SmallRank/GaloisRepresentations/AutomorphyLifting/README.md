@@ -16,17 +16,49 @@ One exit from this directory is [DoubleCosetCount](DoubleCosetCount.lean), impor
 
 [AutomorphyLifting/DoubleCosetCount](DoubleCosetCount.lean) → [WeilDeligne/Statement](../WeilDeligne/Statement.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DoubleCosetCount.lean](DoubleCosetCount.lean#L789) at line 789
+## Statement of `mem_upTo`
 
-~~~lean
-theorem noOrder : NoOrder := by
-~~~
+In this directory, [AutomorphyLifting.ChangeOfTypes](ChangeOfTypes.lean#L19) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SplitPrimes.lean](SplitPrimes.lean#L106) at line 106
+- $\lbrace n \thinspace p : \mathbb{N} \rbrace$
 
-~~~lean
-lemma exists_Z (hc : Chebotarev) (hK : TR K) : ∃ E₀, ImaginaryQuadratic E₀ ∧ ∀ n : ℕ, ∃ p₀ p₁ : ℕ, p₀.Prime ∧
-~~~
+The conclusion is
+
+$$
+p \in \mathsf{upTo} \thinspace n \leftrightarrow p \le n \land p . \mathsf{Prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mem_upTo
+    {n p : ℕ} :
+    p ∈ upTo n ↔ p ≤ n ∧ p.Prime
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SplitPrimes"]
+    m1["ChangeOfTypes"]
+    m2["AuxiliaryPrimeChoice"]
+    m3["PrimeTrichotomy"]
+    m4["Main02"]
+    m5["CyclicCharacter"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AutomorphyLifting.SplitPrimes](SplitPrimes.lean) · [AutomorphyLifting.ChangeOfTypes](ChangeOfTypes.lean) · [AutomorphyLifting.AuxiliaryPrimeChoice](AuxiliaryPrimeChoice.lean) · [AutomorphyLifting.PrimeTrichotomy](PrimeTrichotomy.lean) · [AutomorphyLifting.Main02](Main02.lean) · [TensorProductLifting.CyclicCharacter](../TensorProductLifting/CyclicCharacter.lean)
 
 ## Files here
 
@@ -85,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 20 | [AutomorphyLifting/AuxiliaryPrimeChoice](AuxiliaryPrimeChoice.lean) → [DefiniteUnitaryGroups/EmbeddingsAndPlaces](../../AutomorphicForms/DefiniteUnitaryGroups/EmbeddingsAndPlaces.lean) |
 | EllipticCurves | 18 | [AutomorphyLifting/AuxiliaryPrimeChoice](AuxiliaryPrimeChoice.lean) → [GaloisImage/Defs](../../EllipticCurves/GaloisImage/Defs.lean) |
 | LiftingEveryRank | 10 | [AutomorphyLifting/HarrisIrreducibility](HarrisIrreducibility.lean) → [LiftingEveryRank/LiftingTheorems](../LiftingEveryRank/LiftingTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

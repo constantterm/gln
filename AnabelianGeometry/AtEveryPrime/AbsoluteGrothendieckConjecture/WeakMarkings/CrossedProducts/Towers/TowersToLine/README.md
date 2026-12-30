@@ -16,17 +16,60 @@ One exit from this directory is [CuspTheorem](CuspTheorem.lean), imported by [Cr
 
 [TowersToLine/CuspTheorem](CuspTheorem.lean) → [BranchedTower/Existence](../../BranchedTower/Existence.lean) → … 4 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [CuspTheorem.lean](CuspTheorem.lean#L9) at line 9
+## Statement of `capping_map_eq_one_of_mem_conj_cusp_group_atEveryPrime`
 
-~~~lean
-theorem cuspCondition_of_inputs_atEveryPrime (hI : InAtEveryPrime p) : CuspConditionAtEveryPrime p :=
-~~~
+In this directory, [TowersToLine.ImageDerivation](ImageDerivation.lean#L332) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InitialStep.lean](InitialStep.lean#L12) at line 12
+- $( \mathsf{hc} : \mathbf{N1} \thinspace A \thinspace A^{\prime} \thinspace U \thinspace \mathsf{y0} \thinspace \pi )$
 
-~~~lean
-theorem oneStepClusters_holds₂_atEveryPrime : StepZeroStatementAtEveryPrime p := Mult.step0_main_atEveryPrime p (w71_Ex_atEveryPrime p) (gaussFieldIsometricEmbeddings_holds₂ p)
-~~~
+- $\lbrace f \thinspace d : X . F \rbrace$
+
+- $( \mathsf{hf} : f \in U )$
+
+- $( \mathsf{hd} : d \in \mathsf{Cyc} \thinspace ( f \cdot \mathsf{y0} \cdot f^{-1} ) )$
+
+Here $\mathbf{N1}$ denotes `CapAtEveryPrime`.
+
+The conclusion is
+
+$$
+d \in U \land \pi \thinspace d = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem capping_map_eq_one_of_mem_conj_cusp_group_atEveryPrime
+    (hc : CapAtEveryPrime A A' U y0 π)
+    {f d : X.F}
+    (hf : f ∈ U)
+    (hd : d ∈ Cyc (f * y0 * f⁻¹)) :
+    d ∈ U ∧ π d = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CuspGroupCentraliser"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarkings.<br/>CrossedProducts.Towers.TowersToLine.ImageDerivation"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.Weak<br/>Markings.CrossedProducts.Towers.TowersToLine.ImageDerivation"]
+    m3["Corollaries"]
+    m4["FullModulePullback"]
+    m5["CuspClass"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[TowersToLine.CuspGroupCentraliser](CuspGroupCentraliser.lean) · [TowersToLine.ImageDerivation](ImageDerivation.lean) · [TowersToLine.ImageDerivation](../../../../../../AbsoluteGrothendieckConjecture/WeakMarkings/CrossedProducts/Towers/TowersToLine/ImageDerivation.lean) · [BranchPoint.Corollaries](../BranchPoint/Corollaries.lean) · [BranchPoint.FullModulePullback](../BranchPoint/FullModulePullback.lean) · [BranchPoint.CuspClass](../BranchPoint/CuspClass.lean)
 
 ## Files here
 
@@ -67,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BranchPointCharacter | 3 | [TowersToLine/CuspConjugation](CuspConjugation.lean) → [BranchPointCharacter/ActionOnRoots](../../BranchPointCharacter/ActionOnRoots.lean) |
 | BranchedTower | 2 | [TowersToLine/CuspTheorem](CuspTheorem.lean) → [BranchedTower/Existence](../../BranchedTower/Existence.lean) |
 | LevelTower | 1 | [TowersToLine/FormPullback](FormPullback.lean) → [LevelTower/ClassFromTower](../LevelTower/ClassFromTower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

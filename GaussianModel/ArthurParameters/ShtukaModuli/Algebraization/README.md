@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [ArthurParameters
 
 [Algebraization/Main](Main.lean) → [ShtukaModuli/Algebraicity](../Algebraicity.lean) → … 4 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `mem_powers`
 
-~~~lean
-theorem IsTube.nonempty_model (p : ℕ) [Fact p.Prime] [CharP k p] (h : IsTube T) : Nonempty (Model T) := by
-~~~
+In this directory, [Algebraization.ChristolZariski](ChristolZariski.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Lifting.lean](Lifting.lean#L44) at line 44
+- $( \mathsf{hy} : \forall i , y \thinspace i \in B )$
 
-~~~lean
-theorem Model.existsUnique_lift (M : Model T) (ψ : P.A →ₐ[k] R) (top : P.irr.map ψ = ⊤) (n : ℕ)
-~~~
+The conclusion is
+
+$$
+f \in \mathsf{powers} \thinspace p \thinspace y \thinspace B \leftrightarrow \forall \alpha , D . \theta \thinspace \alpha \thinspace f \in B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_powers
+    (hy : ∀ i, y i ∈ B) :
+    f ∈ powers p y B ↔ ∀ α, D.θ α f ∈ B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TaylorCompletion"]
+    m1["ChristolZariski"]
+    m2["FFinite"]
+    m3["PowerBases"]
+    m4["SiegelDegree"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Charts.TaylorCompletion](../../../Ramanujan/FormalSchemes/Charts/TaylorCompletion.lean) · [Algebraization.ChristolZariski](ChristolZariski.lean) · [Frobenius.FFinite](../../../Ramanujan/Variety/Smooth/Frobenius/FFinite.lean) · [Frobenius.PowerBases](../../../Ramanujan/Variety/Smooth/Frobenius/PowerBases.lean) · [Algebraization.SiegelDegree](SiegelDegree.lean)
 
 ## Files here
 
@@ -67,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Chart | 1 | [Algebraization/Lifting](Lifting.lean) → [Chart/ConeCompletion](../Chart/ConeCompletion.lean) |
 | Defs.lean | 1 | [Algebraization/Defs](Defs.lean) → [ShtukaModuli/Defs](../Defs.lean) |
 | HasseInvariants | 1 | [Algebraization/Lifting](Lifting.lean) → [HasseInvariants/Flag](../HasseInvariants/Flag.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

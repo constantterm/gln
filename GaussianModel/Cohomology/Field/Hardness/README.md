@@ -16,17 +16,49 @@ One exit from this directory is [Flags](Flags.lean), imported by [GenericBundles
 
 [Hardness/Flags](Flags.lean) → [CorankLimits/OppositeHardField](../../GenericBundles/CorankLimits/OppositeHardField.lean) → [Pascal/Field](../../../Varieties/Pascal/Field.lean) → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Flags.lean](Flags.lean#L191) at line 191
+## Statement of `col_le`
 
-~~~lean
-theorem width [Fintype β] [DecidableEq β] (π : α → β) (f) : width p (fibre R π) f = wid y fun a => f (π a) := by
-~~~
+In this directory, [Hardness.Flags](Flags.lean#L88) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L115) at line 115
+- $( i : E \cdot E = E )$
 
-~~~lean
-theorem HardViaSteadyFamilies.isHard (φ : F →+* R) : HardViaSteadyFamilies F → IsHard (lin R) := fun ⟨K, one, h⟩ =>
-~~~
+The conclusion is
+
+$$
+\mathsf{col} \thinspace A \le \mathsf{col} \thinspace E \leftrightarrow E \cdot A = A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem col_le
+    (i : E * E = E) :
+    col A ≤ col E ↔ E * A = A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Rank.Main"]
+    m1["Flags"]
+    m2["Steps"]
+    m3["Converse.Main"]
+    m4["EqualDimensions"]
+    m5["OppositeHardField"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Rank.Main](../../Rank/Main.lean) · [Hardness.Flags](Flags.lean) · [Flag.Steps](../../../Foundations/Flag/Steps.lean) · [Converse.Main](../../../Foundations/Laurent/OperatorCorrespondence/Converse/Main.lean) · [Hardness.EqualDimensions](EqualDimensions.lean) · [CorankLimits.OppositeHardField](../../GenericBundles/CorankLimits/OppositeHardField.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GenericBundles | 1 | [Hardness/Flags](Flags.lean) → [CorankLimits/OppositeHardField](../../GenericBundles/CorankLimits/OppositeHardField.lean) |
 | Varieties | 1 | [Hardness/Main](Main.lean) → [IntegralPlaces/RankBounds](../../../Varieties/Contraction/IntegralPlaces/RankBounds.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

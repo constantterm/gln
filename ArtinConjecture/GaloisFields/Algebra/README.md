@@ -16,17 +16,47 @@ One exit from this directory is [EtaleAlgebras/ClearingDenominators](EtaleAlgebr
 
 [EtaleAlgebras/ClearingDenominators](EtaleAlgebras/ClearingDenominators.lean) → [Assembly/Part02](../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [EtaleAlgebras/ClearingDenominators.lean](EtaleAlgebras/ClearingDenominators.lean#L51) at line 51
+## Statement of `mem_P`
 
-~~~lean
-theorem ArtinGalois.Fam.separableResidueExtEtaleLift_holds : ArtinGalois.Fam.SeparableResidueExtEtaleLift := by
-~~~
+In this subtree, [AdicCompletion.LeftInverse](AdicCompletion/LeftInverse.lean#L102) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EtaleAlgebras/EtaleDescent.lean](EtaleAlgebras/EtaleDescent.lean#L53) at line 53
+- $( q : Q \thinspace p )$
 
-~~~lean
-theorem ArtinGalois.Fam.etaleDescentAlongEtale_holds : ArtinGalois.Fam.EtaleDescentAlongEtale := by
-~~~
+The conclusion is
+
+$$
+q \in P \thinspace p \leftrightarrow \exists b , ( p : Q \thinspace p ) \cdot b = q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mem_P
+    (q : Q p) :
+    q ∈ P p ↔ ∃ b, (p : Q p) * b = q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CoefficientRing"]
+    m1["LeftInverse"]
+    m2["Cocycles"]
+    m3["SeriesOrders"]
+    m4["TensorTorsionFree"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AdicCompletion.CoefficientRing](AdicCompletion/CoefficientRing.lean) · [AdicCompletion.LeftInverse](AdicCompletion/LeftInverse.lean) · [FrobeniusAnnulus.Cocycles](../PadicHodgeTheory/FrobeniusAnnulus/Cocycles.lean) · [NeumannSeries.SeriesOrders](../PadicHodgeTheory/NeumannSeries/SeriesOrders.lean) · [AdicCompletion.TensorTorsionFree](AdicCompletion/TensorTorsionFree.lean)
 
 ## Subdirectories
 
@@ -72,5 +102,3 @@ theorem ArtinGalois.Fam.etaleDescentAlongEtale_holds : ArtinGalois.Fam.EtaleDesc
 | GaloisRepresentations | 24 | [TwistedTrace/SpecialPrimeStatements](TwistedTrace/SpecialPrimeStatements.lean) → [CyclicExtension/DiagonalPrime](../GaloisRepresentations/CyclicExtension/DiagonalPrime.lean) |
 | Families | 15 | [FiniteExtensions/Degree](FiniteExtensions/Degree.lean) → [HidaSeparation/SeparationAssembly](../Families/HidaSeparation/SeparationAssembly.lean) |
 | Statements | 9 | [TwistedTrace/DerivationStatements](TwistedTrace/DerivationStatements.lean) → [FamilyAssembly/Implications](../Statements/FamilyAssembly/Implications.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

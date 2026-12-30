@@ -16,17 +16,44 @@ One exit from this directory is [BruhatDecomposition](BruhatDecomposition.lean),
 
 [BigCell/BruhatDecomposition](BruhatDecomposition.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BruhatDecomposition.lean](BruhatDecomposition.lean#L12) at line 12
+## Statement of `main`
 
-~~~lean
-theorem main : SignedSimpleRootBruhat → SimpleRootBruhatDecomposition := by
-~~~
+In this directory, [BigCell.Coordinates](Coordinates.lean#L28) gives the following theorem. Section variables and instances remain in scope.
 
-From [Functional.lean](Functional.lean#L12) at line 12
+Here $\mathbf{N1}$ denotes `FirstRowUnipotentEntries`, $\mathbf{N2}$ denotes `FirstRowCellCoordinates`.
 
-~~~lean
-theorem main : BigCellBumpExtension → St_big1 := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \to \mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem main :
+    FirstRowUnipotentEntries → FirstRowCellCoordinates
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FirstRowCell"]
+    m1["Coordinates"]
+    m2["ElementaryMatrix<br/>Commutation"]
+    m3["OpenCellDecomposition"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[JacquetFunctionals.FirstRowCell](../../../JacquetFunctionals/FirstRowCell.lean) · [BigCell.Coordinates](Coordinates.lean) · [Restriction.ElementaryMatrixCommutation](../Restriction/ElementaryMatrixCommutation.lean) · [Uniqueness.OpenCellDecomposition](../Uniqueness/OpenCellDecomposition.lean)
 
 ## Files here
 
@@ -71,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Restriction | 4 | [BigCell/CoordinateEquivariance](CoordinateEquivariance.lean) → [Restriction/ElementaryMatrixCommutation](../Restriction/ElementaryMatrixCommutation.lean) |
 | EveryPlace | 3 | [BigCell/BruhatDecomposition](BruhatDecomposition.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | ArchimedeanParameters | 1 | [BigCell/Sections](Sections.lean) → [BigCell/TubeNeighbourhood](../../ArchimedeanParameters/BigCell/TubeNeighbourhood.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

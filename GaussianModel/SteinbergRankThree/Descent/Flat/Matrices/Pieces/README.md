@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Flat/Matrices/Mo
 
 [Pieces/Main](Main.lean) → [Matrices/Module](../Module.lean) → … 17 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L39) at line 39
+## Statement of `slope_nonneg`
 
-~~~lean
-theorem exists_pieces (κ : Type) [Finite κ] {δ : ℝ} (pos : 0 < δ) : ∃ ε > 0,
-~~~
+In this directory, [Pieces.Subquotients](Subquotients.lean#L85) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Subquotients.lean](Subquotients.lean#L97) at line 97
+- $( h : \mathsf{Stable} \thinspace P \thinspace a \thinspace 0 \thinspace X )$
 
-~~~lean
-theorem stable_down (h : Stable P a 0 X) (c : Cancel S E' E) (d : Disjoint P (S ∪ c.new)) (x : On c.newᶜ X) :
-~~~
+The conclusion is
+
+$$
+0 \le a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem slope_nonneg
+    (h : Stable P a 0 X) :
+    0 ≤ a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StrictConstants"]
+    m1["Subquotients"]
+    m2["Cancellation"]
+    m3["SiteRelations"]
+    m4["Mixture"]
+    m5["SinglePiece"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Limit.StrictConstants](../../../../../Foundations/Limit/StrictConstants.lean) · [Pieces.Subquotients](Subquotients.lean) · [RichFields.Cancellation](../../../../../MaassForms/RichFields/Cancellation.lean) · [RichFields.SiteRelations](../../../../../MaassForms/RichFields/SiteRelations.lean) · [Pieces.Mixture](Mixture.lean) · [Pieces.SinglePiece](SinglePiece.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Module.lean | 1 | [Pieces/Main](Main.lean) → [Matrices/Module](../Module.lean) |
 | Slabs | 1 | [Pieces/Subquotients](Subquotients.lean) → [Slabs/Normalisation](../Slabs/Normalisation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

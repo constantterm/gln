@@ -16,11 +16,49 @@ One exit from this directory is [Defs](Defs.lean), imported by [Lifts/TwistRings
 
 [MeasureGerms/Defs](Defs.lean) → [TwistRings/Defs](../TwistRings/Defs.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L11) at line 11
+## Statement of `chi_down`
 
-~~~lean
-theorem universalTwist_apply₂ (g i j) : universalCharacterTwist S W g i j = of R (S.toCl g) * algebraMap R _ (W g i j) := rfl
-~~~
+In a related module on the import path, [Towers.Euler](../../BaseChange/Towers/Euler.lean#L76) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{le} : S \le T )$
+
+The conclusion is
+
+$$
+\mathsf{chi} \thinspace ( x . \mathsf{comp} \thinspace ( \mathsf{down} \thinspace \mathsf{le} ) ) = \mathsf{chi} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem chi_down
+    (le : S ≤ T) :
+    chi (x.comp (down le)) = chi x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Euler"]
+    m1["MeasureGerms.Defs"]
+    m2["LocalGenerators"]
+    m3["TwistRings.Defs"]
+    m4["SelmerDeterminant"]
+    m5["AuxiliaryPrimes"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m4 --> m0
+    m5 --> m0
+```
+
+[Towers.Euler](../../BaseChange/Towers/Euler.lean) · [MeasureGerms.Defs](Defs.lean) · [GaloisPoints.LocalGenerators](../../GaloisPoints/LocalGenerators.lean) · [TwistRings.Defs](../TwistRings/Defs.lean) · [CharacterMainConjecture.SelmerDeterminant](../../../SolubleLayers/CharacterMainConjecture/SelmerDeterminant.lean) · [Towers.AuxiliaryPrimes](../../BaseChange/Towers/AuxiliaryPrimes.lean)
 
 ## Files here
 
@@ -46,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TwistRings | 1 | [MeasureGerms/Defs](Defs.lean) → [TwistRings/Defs](../TwistRings/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

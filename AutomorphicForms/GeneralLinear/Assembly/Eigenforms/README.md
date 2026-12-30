@@ -16,17 +16,53 @@ One exit from this directory is [EigenformOfForm](EigenformOfForm.lean), importe
 
 [Eigenforms/EigenformOfForm](EigenformOfForm.lean) → [Towers/Eigenforms](../Towers/Eigenforms.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EigenformOfForm.lean](EigenformOfForm.lean#L22) at line 22
+## Statement of `exists_list`
 
-~~~lean
-theorem eigenformOfFormStatement_holds : EigenformOfFormStatement := by
-~~~
+In this directory, [Eigenforms.EigenformOfForm](EigenformOfForm.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConstantTermIntegral.lean](ConstantTermIntegral.lean#L64) at line 64
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem integral_const_term [AdeleTopologyProperties k] {n : ℕ} {φ : G k n → ℂ} (cont : Continuous φ) (bdd : ∃ C, ∀ g, ‖φ g‖ ≤ C)
-~~~
+- $( a : \mathsf{Multiset} \thinspace \mathbb{C} )$
+
+- $( h : a . \mathsf{card} = n )$
+
+The conclusion is
+
+$$
+\exists \alpha : \mathsf{Fin} \thinspace n \to \mathbb{C} , \mathsf{Finset} . \mathsf{univ} . \mathsf{val} . \mathsf{map} \thinspace \alpha = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_list
+    {n : ℕ}
+    (a : Multiset ℂ)
+    (h : a.card = n) :
+    ∃ α : Fin n → ℂ, Finset.univ.val.map α = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConstantTermIntegral"]
+    m1["EigenformOfForm"]
+    m2["Eigenforms"]
+    m3["RationalField"]
+    m4["UnitaryParameter"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Eigenforms.ConstantTermIntegral](ConstantTermIntegral.lean) · [Eigenforms.EigenformOfForm](EigenformOfForm.lean) · [Towers.Eigenforms](../Towers/Eigenforms.lean) · [Theorems.RationalField](../Theorems/RationalField.lean) · [ArtinType.UnitaryParameter](../../NumberFields/GaloisRepresentations/ArtinType/UnitaryParameter.lean)
 
 ## Files here
 
@@ -61,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Theorems | 7 | [Eigenforms/CentralCharacter](CentralCharacter.lean) → [Theorems/RationalField](../Theorems/RationalField.lean) |
 | NumberFields | 2 | [Eigenforms/ConstantTermIntegral](ConstantTermIntegral.lean) → [CircleMethodZetaIntegrals/CuspFormComparison](../../NumberFields/LFunctions/CircleMethodZetaIntegrals/CuspFormComparison.lean) |
 | Towers | 2 | [Eigenforms/EigenformOfForm](EigenformOfForm.lean) → [Towers/Eigenforms](../Towers/Eigenforms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

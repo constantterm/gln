@@ -16,17 +16,50 @@ One exit from this directory is [SiegelCone](SiegelCone.lean), imported by [Thet
 
 [ThetaForms/SiegelCone](SiegelCone.lean) → [SiegelReduction/Defs](../SiegelReduction/Defs.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SiegelCone.lean](SiegelCone.lean#L161) at line 161
+## Statement of `sameParity_iff_numeratorParity_eq`
 
-~~~lean
-theorem frameForm_apply (M : ℕ) (f : Frame g M) (x : baseOpen g) :
-~~~
+In this directory, [ThetaForms.ParityClasses](ParityClasses.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L27) at line 27
+- $\lbrace M : \mathbb{N} \rbrace$
 
-~~~lean
-structure ThetaSymmetry (g M : ℕ) where
-~~~
+- $( a \thinspace b : \mathsf{Characteristic} \thinspace g \thinspace M )$
+
+Here $\mathbf{N1}$ denotes `numeratorParity`.
+
+The conclusion is
+
+$$
+\mathsf{SameParity} \thinspace a \thinspace b \leftrightarrow \mathbf{N1} \thinspace a = \mathbf{N1} \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sameParity_iff_numeratorParity_eq
+    {M : ℕ}
+    (a b : Characteristic g M) :
+    SameParity a b ↔ numeratorParity a = numeratorParity b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LowerBounds"]
+    m1["ParityClasses"]
+    m2["Transversal<br/>ProductsRadical"]
+    m3["RegularPair"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ThetaForms.LowerBounds](LowerBounds.lean) · [ThetaForms.ParityClasses](ParityClasses.lean) · [ThetaForms.TransversalProductsRadical](TransversalProductsRadical.lean) · [ThetaCone.RegularPair](../ThetaCone/RegularPair.lean)
 
 ## Files here
 
@@ -64,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ThetaCone | 5 | [ThetaForms/TransversalProductsRadical](TransversalProductsRadical.lean) → [ThetaCone/RegularPair](../ThetaCone/RegularPair.lean) |
 | ThetaFamily | 2 | [ThetaForms/Defs](Defs.lean) → [ThetaFamily/Defs](../ThetaFamily/Defs.lean) |
 | ThetaRelations | 2 | [ThetaForms/Defs](Defs.lean) → [ThetaRelations/Defs](../ThetaRelations/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

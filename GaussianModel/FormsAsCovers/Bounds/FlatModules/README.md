@@ -16,17 +16,48 @@ One exit from this directory is [RankDependence](RankDependence.lean), imported 
 
 [FlatModules/RankDependence](RankDependence.lean) → [Words/HallTypes](../../MainTheorem/FarBound/Words/HallTypes.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RankDependence.lean](RankDependence.lean#L190) at line 190
+## Statement of `zero`
 
-~~~lean
-theorem IsBoxes.additive_of_ranks [Algebra ℚ Λ] {η} (S : 𝔹.IsBoxes m D θ l b B w) (r : 𝔹.IsFirm) (ref : 𝔹.IsWeight m) (h : IsGauge 𝔹.Z C μ)
-~~~
+In this directory, [FlatModules.Basic](Basic.lean#L102) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ModuleMixtures.lean](ModuleMixtures.lean#L74) at line 74
+- $( h : A . \mathsf{Short} \thinspace B \thinspace Q )$
 
-~~~lean
-theorem exists_mix (W : Mod Λ V) (W' : Mod Λ V') {s t : ℝ} (p : 0 < s) (q : 0 < t) : ∃ (U : Values) (X : Mod Λ U),
-~~~
+- $( z : B . \mathsf{act} \thinspace a = 0 )$
+
+The conclusion is
+
+$$
+A . \mathsf{act} \thinspace a = 0 \land Q . \mathsf{act} \thinspace a = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem zero
+    (h : A.Short B Q)
+    (z : B.act a = 0) :
+    A.act a = 0 ∧ Q.act a = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FlatModules.Defs"]
+    m1["Basic"]
+    m2["ModuleMixtures"]
+    m3["OrderedWords.Defs"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[FlatModules.Defs](Defs.lean) · [FlatModules.Basic](Basic.lean) · [FlatModules.ModuleMixtures](ModuleMixtures.lean) · [OrderedWords.Defs](../../MainTheorem/FarBound/OrderedWords/Defs.lean)
 
 ## Files here
 
@@ -60,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | MainTheorem | 3 | [FlatModules/RankDependence](RankDependence.lean) → [Words/HallTypes](../../MainTheorem/FarBound/Words/HallTypes.lean) |
 | Base | 1 | [FlatModules/RankDependence](RankDependence.lean) → [Base/ModuleDifference](../Base/ModuleDifference.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

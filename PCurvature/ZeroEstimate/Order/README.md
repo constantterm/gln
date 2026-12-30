@@ -16,17 +16,68 @@ One exit from this directory is [Main](Main.lean), imported by [ZeroEstimate/Fro
 
 [Order/Main](Main.lean) → [FrobeniusAntecedent/Reduction](../FrobeniusAntecedent/Reduction.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L27) at line 27
+## Statement of `higher_mem`
 
-~~~lean
-theorem isOrder {S : Sys F ι} (flat : S.Flat) (B : τ → Matrix ι ι F[X]) :
-~~~
+In this directory, [Order.Integrality](Integrality.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Integrality.lean](Integrality.lean#L29) at line 29
+- $( S : \mathsf{Sys} \thinspace R \thinspace \iota )$
 
-~~~lean
-theorem higher_mem (S : Sys R ι) (Λ : Subring R) (hu : ∃ u ∈ Λ, S.q.coeff 0 * u = 1) (hq : ∀ j, S.q.coeff j ∈ Λ)
-~~~
+- $( \Lambda : \mathsf{Subring} \thinspace R )$
+
+- $( \mathsf{hu} : \exists u \in \Lambda , S . q . \mathsf{coeff} \thinspace 0 \cdot u = 1 )$
+
+- $( \mathsf{hq} : \forall j , S . q . \mathsf{coeff} \thinspace j \in \Lambda )$
+
+- $( \mathsf{hA} : \forall a \thinspace b \thinspace j , ( S . A \thinspace a \thinspace b ) . \mathsf{coeff} \thinspace j \in \Lambda )$
+
+- $( \mathsf{hp} : p . \mathsf{Prime} )$
+
+- $( h : \forall a \thinspace b \thinspace j , \exists c \in \Lambda , ( \mathsf{higher} \thinspace S . q \thinspace S . A \thinspace p \thinspace a \thinspace b ) . \mathsf{coeff} \thinspace j = p \cdot c )$
+
+- $( i \thinspace a \thinspace b \thinspace j )$
+
+The conclusion is
+
+$$
+\exists c \in \Lambda , ( \mathsf{higher} \thinspace S . q \thinspace S . A \thinspace i \thinspace a \thinspace b ) . \mathsf{coeff} \thinspace j = p^{( i / p )} \cdot c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem higher_mem
+    (S : Sys R ι)
+    (Λ : Subring R)
+    (hu : ∃ u ∈ Λ, S.q.coeff 0 * u = 1)
+    (hq : ∀ j, S.q.coeff j ∈ Λ)
+    (hA : ∀ a b j, (S.A a b).coeff j ∈ Λ)
+    (hp : p.Prime)
+    (h : ∀ a b j, ∃ c ∈ Λ, (higher S.q S.A p a b).coeff j = p * c)
+    (i a b j) :
+    ∃ c ∈ Λ, (higher S.q S.A i a b).coeff j = p ^ (i / p) * c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DividedDerivatives"]
+    m1["Integrality"]
+    m2["IntegralityByValuations"]
+    m3["Main"]
+    m4["Reduction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Denominators.DividedDerivatives](../../Basic/Denominators/DividedDerivatives.lean) · [Order.Integrality](Integrality.lean) · [Denominators.IntegralityByValuations](../../Basic/Denominators/IntegralityByValuations.lean) · [Order.Main](Main.lean) · [Exponents.Reduction](../Exponents/Reduction.lean)
 
 ## Files here
 
@@ -54,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Exponents | 2 | [Order/Integrality](Integrality.lean) → [Exponents/Reduction](../Exponents/Reduction.lean) |
 | FrobeniusAntecedent | 1 | [Order/Main](Main.lean) → [FrobeniusAntecedent/Reduction](../FrobeniusAntecedent/Reduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

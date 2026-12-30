@@ -16,17 +16,45 @@ One exit from this directory is [Places/ArithmeticDataOfModel](Places/Arithmetic
 
 [Places/ArithmeticDataOfModel](Places/ArithmeticDataOfModel.lean) → [ComplexReduction/DegreeExists](../../AbelianVarieties/PadicPeriodBound/HeightLimitLattices/ComplexReduction/DegreeExists.lean) → … 3 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [Places/ArithmeticDataOfModel.lean](Places/ArithmeticDataOfModel.lean#L64) at line 64
+## Statement of `gr_eq_iff`
 
-~~~lean
-theorem arith_of_model (m : Model) : Nonempty Arith :=
-~~~
+In this subtree, [InvariantDegree.Balance](Places/DegreeExistence/InvariantDegree/Balance.lean#L71) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Places/DegreeExistence/InvariantDegree.lean](Places/DegreeExistence/InvariantDegree.lean#L14) at line 14
+- $\lbrace a \thinspace b : \mathsf{Iso} \thinspace A \rbrace$
 
-~~~lean
-theorem nonempty_degree (A : Arith) : Nonempty (Degree A) := by
-~~~
+The conclusion is
+
+$$
+\mathsf{gr} \thinspace a = \mathsf{gr} \thinspace b \leftrightarrow \exists c , a + c = b + c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gr_eq_iff
+    {a b : Iso A} :
+    gr a = gr b ↔ ∃ c, a + c = b + c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GateAndCut"]
+    m1["Balance"]
+    m2["InequalitySystem"]
+    m3["InvariantDegree"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[InvariantDegree.GateAndCut](Places/DegreeExistence/InvariantDegree/GateAndCut.lean) · [InvariantDegree.Balance](Places/DegreeExistence/InvariantDegree/Balance.lean) · [InvariantDegree.InequalitySystem](Places/DegreeExistence/InvariantDegree/InequalitySystem.lean) · [DegreeExistence.InvariantDegree](Places/DegreeExistence/InvariantDegree.lean)
 
 ## Subdirectories
 
@@ -74,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | NumberFields | 688 | [Statement/AbcConjecture](Statement/AbcConjecture.lean) → [Foundations/Statement](../NumberFields/Foundations/Statement.lean) |
 | AbelianVarieties | 88 | [Foundations/DiagonalArgument](DiagonalArgument.lean) → [ComplexReduction/DegreeExists](../../AbelianVarieties/PadicPeriodBound/HeightLimitLattices/ComplexReduction/DegreeExists.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [DimensionCount/Main](Main.lean) → [GaussFieldsAbelConverse/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L15) at line 15
+## Statement of `finExponentVector_apply`
 
-~~~lean
-theorem orbitCountBound_of_separableExtensionCount (hW : WeightedDegreeRules) (hS : SeparableExtensionCount) : OrbitCountBound := by
-~~~
+In this directory, [DimensionCount.Monomials](Monomials.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NormingFunctionals.lean](NormingFunctionals.lean#L96) at line 96
+- $\lbrace g \thinspace q : \mathbb{N} \rbrace$
 
-~~~lean
-theorem orthonormalBasisOfNormingFunctionals_holds : OrthonormalBasisOfNormingFunctionals := by
-~~~
+- $( a : \mathsf{Fin} \thinspace g \to \mathsf{Fin} \thinspace q )$
+
+- $( i : \mathsf{Fin} \thinspace g )$
+
+Here $\mathbf{N1}$ denotes `finExponentVector`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace a \thinspace i = a \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem finExponentVector_apply
+    {g q : ℕ}
+    (a : Fin g → Fin q)
+    (i : Fin g) :
+    finExponentVector a i = a i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["Monomials"]
+    m2["StabilityStatements"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [DimensionCount.Monomials](Monomials.lean) · [GaussFieldsAbelConverse.StabilityStatements](../StabilityStatements.lean) · [DimensionCount.Main](Main.lean)
 
 ## Files here
 
@@ -67,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 2 | [DimensionCount/Main](Main.lean) → [GaussFieldsAbelConverse/Main](../Main.lean) |
 | TheoremsRestated.lean | 2 | [DimensionCount/Main](Main.lean) → [GaussFieldsAbelConverse/TheoremsRestated](../TheoremsRestated.lean) |
 | TwistedCohomology | 2 | [DimensionCount/InertLifts](InertLifts.lean) → [TwistedCohomology/Restriction](../TwistedCohomology/Restriction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

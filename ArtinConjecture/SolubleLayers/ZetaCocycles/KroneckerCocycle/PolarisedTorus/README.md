@@ -16,17 +16,52 @@ One exit from this directory is [Chow/Part04](Chow/Part04.lean), imported by [Ab
 
 [Chow/Part04](Chow/Part04.lean) → [Algebraisation/Chow](../../../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/Algebraisation/Chow.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Chow/Part04.lean](Chow/Part04.lean#L207) at line 207
+## Statement of `exists_mk`
 
-~~~lean
-theorem main (hΛ : IsLat Λ) (hS : Sieg Λ E) (hsep : Sep Λ E) (hb : ∀ w, 0 < w → ∀ v, ∃ θ ∈ Th Λ E w, θ v ≠ 0)
-~~~
+In this directory, [PolarisedTorus.ThetaNullstellensatz](ThetaNullstellensatz.lean#L235) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalParameters.lean](LocalParameters.lean#L188) at line 188
+- $( h : \mathsf{IsAff} \thinspace L \thinspace U )$
 
-~~~lean
-theorem mem_pow (h : IsAff L U) (x : U) (r : ℕ) (g : regRing L U) (hg : ∀ z : U, g.1 z = G z)
-~~~
+- $( g : \mathsf{regRing} \thinspace L \thinspace U )$
+
+The conclusion is
+
+$$
+\exists G , \exists \mathsf{hG} : \mathsf{IsReg} \thinspace L \thinspace U \thinspace G , \mathsf{mk} \thinspace \mathsf{hG} = g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mk
+    (h : IsAff L U)
+    (g : regRing L U) :
+    ∃ G, ∃ hG : IsReg L U G, mk hG = g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part04"]
+    m1["ThetaNullstellensatz"]
+    m2["ThetaFunctions"]
+    m3["Basic"]
+    m4["Jets"]
+    m5["Gaga"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Chow.Part04](Chow/Part04.lean) · [PolarisedTorus.ThetaNullstellensatz](ThetaNullstellensatz.lean) · [KroneckerCocycle.ThetaFunctions](../ThetaFunctions.lean) · [KroneckerCocycle.Basic](../Basic.lean) · [PolarisedTorus.Jets](Jets.lean) · [LocalCohomology.Gaga](../../../CharacterMainConjecture/Zeta/EisensteinKronecker/LocalCohomology/Gaga.lean)
 
 ## Subdirectories
 
@@ -69,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Depth | 1 | [PolarisedTorus/Jets](Jets.lean) → [Depth/AffineAcyclicity](../Depth/AffineAcyclicity.lean) |
 | Motives | 1 | [Chow/Part04](Chow/Part04.lean) → [Algebraisation/Chow](../../../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/Algebraisation/Chow.lean) |
 | PolarisedTorus.lean | 1 | [PolarisedTorus/LocalParameters](LocalParameters.lean) → [KroneckerCocycle/PolarisedTorus](../PolarisedTorus.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

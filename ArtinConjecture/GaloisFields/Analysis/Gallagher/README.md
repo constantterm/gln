@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/MeanV
 
 [Gallagher/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../../LFunctions/MeanValueAssembly/ReductionToHighRank.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `ind_nn`
 
-~~~lean
-theorem shortSum_holds : ArtinGalois.MeanValueTheory.ShortSum := fun _ => ArtinGaloisProofs.GallagherWindowSum.short_sum
-~~~
+In this directory, [Gallagher.GallagherLemma](GallagherLemma.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ShortSum.lean](ShortSum.lean#L94) at line 94
+- $( l \thinspace \delta \thinspace y : \mathbb{R} )$
 
-~~~lean
-theorem short_sum : ArtinGalois.A9.ShortSum := by
-~~~
+The conclusion is
+
+$$
+0 \le \mathsf{ind} \thinspace l \thinspace \delta \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ind_nn
+    (l δ y : ℝ) :
+    0 ≤ ind l δ y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BasicEstimates"]
+    m1["GallagherLemma"]
+    m2["Main"]
+    m3["ReductionToHighRank"]
+    m4["Monomials"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[MeanValueTheory.BasicEstimates](../../Statements/MeanValueTheory/BasicEstimates.lean) · [Gallagher.GallagherLemma](GallagherLemma.lean) · [Gallagher.Main](Main.lean) · [MeanValueAssembly.ReductionToHighRank](../../LFunctions/MeanValueAssembly/ReductionToHighRank.lean) · [ExponentialSeries.Monomials](../../LFunctions/ExponentialSeries/Monomials.lean)
 
 ## Files here
 
@@ -55,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LFunctions | 1 | [Gallagher/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../../LFunctions/MeanValueAssembly/ReductionToHighRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

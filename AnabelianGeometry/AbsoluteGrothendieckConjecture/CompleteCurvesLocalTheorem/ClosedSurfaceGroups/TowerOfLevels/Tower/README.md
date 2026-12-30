@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [TowerOfLevels/To
 
 [Tower/Main](Main.lean) → [TowerClasses/ClassFromTower](../TowerClasses/ClassFromTower.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L57) at line 57
+## Statement of `to_anti`
 
-~~~lean
-theorem towerFieldIsUnionOfCurveFields_holds₄ (hI : In p) : TowerFieldIsUnionOfCurveFields p :=
-~~~
+In this directory, [Tower.FiniteSpanOfInvariants](FiniteSpanOfInvariants.lean#L179) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ScalingLemmas.lean](ScalingLemmas.lean#L30) at line 30
+- $\lbrace l \thinspace m : \mathbb{N} \rbrace$
 
-~~~lean
-theorem top_beta_add {X : Ctx p} {M : Mod X} (z : Pt M) (a b : M.B) : z.β (a + b) = z.β a + z.β b := by
-~~~
+- $( h : l \le m )$
+
+The conclusion is
+
+$$
+\Phi . V \thinspace m \le \Phi . V \thinspace l
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem to_anti
+    {l m : ℕ}
+    (h : l ≤ m) :
+    Φ.V m ≤ Φ.V l
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Notation"]
+    m1["FiniteSpanOfInvariants"]
+    m2["DetectingSubgroup"]
+    m3["Existence"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Statements.Notation](../Statements/Notation.lean) · [Tower.FiniteSpanOfInvariants](FiniteSpanOfInvariants.lean) · [Steps.DetectingSubgroup](../Steps/DetectingSubgroup.lean) · [Tower.Existence](Existence.lean)
 
 ## Files here
 
@@ -66,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Persistence | 2 | [Tower/DecompositionIndex](DecompositionIndex.lean) → [Persistence/WeightZeroForms](../Persistence/WeightZeroForms.lean) |
 | TowerClasses | 2 | [Tower/Main](Main.lean) → [TowerClasses/ClassFromTower](../TowerClasses/ClassFromTower.lean) |
 | Stabilisers | 1 | [Tower/ScalingLemmas](ScalingLemmas.lean) → [Stabilisers/FreeChainStabiliser](../Stabilisers/FreeChainStabiliser.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,60 @@ One exit from this directory is [PointDivisorPullback](PointDivisorPullback.lean
 
 [RelativeCartierDivisors/PointDivisorPullback](PointDivisorPullback.lean) → [Jacobians/PicardVariety](../../../../../AnabelianGeometry/SectionConjecture/Jacobians/PicardVariety.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PointDivisorPullback.lean](PointDivisorPullback.lean#L56) at line 56
+## Statement of `mul_mem_span_singleton_mul_iff`
 
-~~~lean
-theorem AlgebraicGeometry.RelEffCartierDiv.pullbackAlong_ofPoint
-~~~
+In this directory, [RelativeCartierDivisors.SumOfDivisors](SumOfDivisors.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwistBaseChange.lean](TwistBaseChange.lean#L187) at line 187
+- $\lbrace t : B \rbrace$
 
-~~~lean
-theorem AlgebraicGeometry.RelEffCartierDiv.nonempty_twistModule_pullbackAlong_iso_pullback
-~~~
+- $( \mathsf{ht} : t \in \mathbf{N1} \thinspace B )$
+
+- $( J : \mathsf{Ideal} \thinspace B )$
+
+- $( y : B )$
+
+Here $\mathbf{N1}$ denotes `nonZeroDivisors`.
+
+The conclusion is
+
+$$
+y \cdot t \in \mathsf{span} \thinspace \lbrace t \rbrace \cdot J \leftrightarrow y \in J
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mul_mem_span_singleton_mul_iff
+    {t : B}
+    (ht : t ∈ nonZeroDivisors B)
+    (J : Ideal B)
+    (y : B) :
+    y * t ∈ span {t} * J ↔ y ∈ J
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IdealInvertible"]
+    m1["SumOfDivisors"]
+    m2["OpenCommand"]
+    m3["RelativeEffective"]
+    m4["SumOfSections"]
+    m5["CartierOpenChart<br/>FromDivisors"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RelativeCartierDivisors.IdealInvertible](IdealInvertible.lean) · [RelativeCartierDivisors.SumOfDivisors](SumOfDivisors.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [CartierDivisors.RelativeEffective](../../../Definitions/CartierDivisors/RelativeEffective.lean) · [RelativeCartierDivisors.SumOfSections](SumOfSections.lean) · [RelativePicard.CartierOpenChartFromDivisors](../RelativePicard/CartierOpenChartFromDivisors.lean)
 
 ## Files here
 
@@ -72,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AnabelianGeometry | 4 | [RelativeCartierDivisors/PointDivisorPullback](PointDivisorPullback.lean) → [Jacobians/PicardVariety](../../../../../AnabelianGeometry/SectionConjecture/Jacobians/PicardVariety.lean) |
 | Schemes | 2 | [RelativeCartierDivisors/SumOfSections](SumOfSections.lean) → [InvertibleIdealSheaves/SectionThickeningRank](../../Schemes/InvertibleIdealSheaves/SectionThickeningRank.lean) |
 | Definitions | 1 | [RelativeCartierDivisors/IdealInvertible](IdealInvertible.lean) → [RelativePicard/AbelJacobiFamily](../../../Definitions/RelativePicard/AbelJacobiFamily.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

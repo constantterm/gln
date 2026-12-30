@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Copies/Growth/Ma
 
 [BrunnMinkowski/Main](Main.lean) → [Growth/Main](../../Descent/Flat/Copies/Growth/Main.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L30) at line 30
+## Statement of `of_le`
 
-~~~lean
-theorem _root_.SteinbergRankThree.Hodge.Variety.IsSharp.radiiAdd (sharp : V.IsSharp) (tame : V.IsTame) : (single sharp).RadiiAdd :=
-~~~
+In this directory, [BrunnMinkowski.Chains](Chains.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RandomWalk.lean](RandomWalk.lean#L77) at line 77
+- $( h : \mathsf{Chain} \thinspace k \thinspace L \thinspace ( Y \cdot \mathsf{sys} \thinspace K \thinspace A ) \thinspace x )$
 
-~~~lean
-theorem exists_le_fill_mul {c : ℝ} (a0 : 0 < a) (b0 : 0 < b) (W0 : 0 < W) (lt : c < (a + b) ^ 2) : ∃ δ > 0, ∃ v > 0, ∀ {𝓈 : Scale V} {X Y : Sys Ω},
-~~~
+- $( \mathsf{le} : K \le N )$
+
+The conclusion is
+
+$$
+\mathsf{Chain} \thinspace k \thinspace L \thinspace ( Y \cdot \mathsf{sys} \thinspace N \thinspace A ) \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem of_le
+    (h : Chain k L (Y * sys K A) x)
+    (le : K ≤ N) :
+    Chain k L (Y * sys N A) x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Chains"]
+    m2["VanishingOrders"]
+    m3["HighMultiplicities"]
+    m4["Polarisation"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[HodgeIndex.Defs](../Defs.lean) · [BrunnMinkowski.Chains](Chains.lean) · [BrunnMinkowski.VanishingOrders](VanishingOrders.lean) · [BrunnMinkowski.HighMultiplicities](HighMultiplicities.lean) · [Surface.Polarisation](../../Surface/Polarisation.lean)
 
 ## Files here
 
@@ -64,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Descent | 3 | [BrunnMinkowski/Main](Main.lean) → [Growth/Main](../../Descent/Flat/Copies/Growth/Main.lean) |
 | Frames | 1 | [BrunnMinkowski/Main](Main.lean) → [Degrees/SingleScaleInequalities](../../Frames/Degrees/SingleScaleInequalities.lean) |
 | Picard | 1 | [BrunnMinkowski/Main](Main.lean) → [SingleFactor/Radius](../../Picard/Modules/IntersectionNumbers/SingleFactor/Radius.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

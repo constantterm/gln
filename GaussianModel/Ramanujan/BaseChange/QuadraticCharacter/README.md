@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [BaseChange/Const
 
 [QuadraticCharacter/Main](Main.lean) → [ConstantTerm/TwistedFunction](../ConstantTerm/TwistedFunction.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L27) at line 27
+## Statement of `exists_times`
 
-~~~lean
-theorem exists_twist {S : Finset (Place E)} (m : v ∉ S) : ∃ T : Twist S, T.u ≠ v ∧ ∀ r, r * r ≠ algebraMap E (Loc v) T.c + r := by
-~~~
+In this directory, [QuadraticCharacter.PoissonWeilFormula](PoissonWeilFormula.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaussIntegral.lean](GaussIntegral.lean#L177) at line 177
+- $( e : \mathsf{form} \thinspace c \thinspace y = \nu )$
 
-~~~lean
-theorem gauss_ne_zero : gauss ψ c t ≠ 0 := by
-~~~
+The conclusion is
+
+$$
+\exists g : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace 2 ) \thinspace ( \mathsf{Adele} \thinspace E ) , g . 1 = \mathsf{times} \thinspace c \thinspace y \land g . \mathsf{det} = \nu
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_times
+    (e : form c y = ν) :
+    ∃ g : GL (Fin 2) (Adele E), g.1 = times c y ∧ g.det = ν
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NormForm"]
+    m1["PoissonWeilFormula"]
+    m2["Main"]
+    m3["QuadraticReciprocity"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[QuadraticCharacter.NormForm](NormForm.lean) · [QuadraticCharacter.PoissonWeilFormula](PoissonWeilFormula.lean) · [Poisson.Main](../../../RankTwo/Automorphic/Measure/Poisson/Main.lean) · [QuadraticCharacter.QuadraticReciprocity](QuadraticReciprocity.lean)
 
 ## Files here
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | KuznetsovComparison | 1 | [QuadraticCharacter/Main](Main.lean) → [KuznetsovComparison/ChangeOfAlgebra](../KuznetsovComparison/ChangeOfAlgebra.lean) |
 | QuadraticField | 1 | [QuadraticCharacter/NormForm](NormForm.lean) → [QuadraticField/InertPrime](../QuadraticField/InertPrime.lean) |
 | SteinbergForms | 1 | [QuadraticCharacter/NormForm](NormForm.lean) → [GrunwaldWang/Local](../../../SteinbergForms/ArithmeticGroups/GrunwaldWang/Local.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

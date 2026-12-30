@@ -16,11 +16,53 @@ One exit from this directory is [Cover](Cover.lean), imported by [WittJets/Exact
 
 [SmithNormalForm/Cover](Cover.lean) → [ExactJets/SmithNormalForm](../SmithNormalForm.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Cover.lean](Cover.lean#L117) at line 117
+## Statement of `diag_le`
 
-~~~lean
-theorem cover_frame {g : FinitaryGLZModPow p m} {j : Fin d → ℕ} (hj : ∀ l, j l ≤ m + 1) {N₁ : Sm p m} (cov : N₁ ⋖ diag g j) :
-~~~
+In this directory, [SmithNormalForm.Cover](Cover.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace g : \mathbf{N1} \thinspace p \thinspace m \rbrace$
+
+- $\lbrace j : \mathsf{Fin} \thinspace d \to \mathbb{N} \rbrace$
+
+- $\lbrace N : \mathsf{Sm} \thinspace p \thinspace m \rbrace$
+
+Here $\mathbf{N1}$ denotes `FinitaryGLZModPow`.
+
+The conclusion is
+
+$$
+\mathsf{diag} \thinspace g \thinspace j \le N \leftrightarrow \forall l , \mathsf{gen} \thinspace g \thinspace j \thinspace l \in N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem diag_le
+    {g : FinitaryGLZModPow p m}
+    {j : Fin d → ℕ}
+    {N : Sm p m} :
+    diag g j ≤ N ↔ ∀ l, gen g j l ∈ N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExactModules"]
+    m1["Cover"]
+    m2["GeneralLinear"]
+    m3["SmithNormalForm"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Definitions.ExactModules](../../Definitions/ExactModules.lean) · [SmithNormalForm.Cover](Cover.lean) · [SubspacePoints.GeneralLinear](../../../JetTheory/SubspacePoints/GeneralLinear.lean) · [ExactJets.SmithNormalForm](../SmithNormalForm.lean)
 
 ## Files here
 
@@ -46,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SmithNormalForm.lean | 1 | [SmithNormalForm/Cover](Cover.lean) → [ExactJets/SmithNormalForm](../SmithNormalForm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

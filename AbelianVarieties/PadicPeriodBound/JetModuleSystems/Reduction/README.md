@@ -16,17 +16,65 @@ One exit from this directory is [Main](Main.lean), imported by [JetModuleSystems
 
 [Reduction/Main](Main.lean) → [ModuleSystems/Foundation](../ModuleSystems/Foundation.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L43) at line 43
+## Statement of `up_diag'`
 
-~~~lean
-theorem moduleReduction_of_limitLaws (hI : ModuleSystemIntoStatement) (hP : DirectSumPiecesStatement) (hD : GradingProjectionStatement) (hL : LimitLawsStatement) : FourthFoundationStatement := by
-~~~
+In this directory, [Reduction.Grading](Grading.lean#L82) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GradedIsometry.lean](GradedIsometry.lean#L38) at line 38
+- $[ \mathsf{DecidableEq} \thinspace \iota ]$
 
-~~~lean
-theorem gr_sq (ι : ExponentialSizeIndexSets b) (c : Chain) (hF : ∀ j, (c.n j + b.H₀ j) * (b.H₀ j + Real.log (S.r j)) ≤ S.et j) {t : S.Mat ι ι} (tt : Sight.Tame t) {x x' y y'}
-~~~
+- $\lbrace d : \iota \to \mathbb{N} \rbrace$
+
+- $\lbrace d^{\prime} : \kappa \to \mathbb{N} \rbrace$
+
+- $\lbrace t \thinspace t_{0} : \mathsf{Matrix} \thinspace \kappa \thinspace \iota \thinspace \mathbb{C} \rbrace$
+
+- $\lbrace h \rbrace$
+
+- $( k : \mathsf{Tri} \thinspace d^{\prime} \thinspace d \thinspace t \thinspace t_{0} )$
+
+- $( u : \mathsf{Up} \thinspace 0 \thinspace h \thinspace t )$
+
+The conclusion is
+
+$$
+\mathsf{Up} \thinspace 0 \thinspace h \thinspace t_{0}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem up_diag'
+    [DecidableEq ι]
+    {d : ι → ℕ}
+    {d' : κ → ℕ}
+    {t t₀ : Matrix κ ι ℂ}
+    {h}
+    (k : Tri d' d t t₀)
+    (u : Up 0 h t) :
+    Up 0 h t₀
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConesExist"]
+    m1["Grading"]
+    m2["Main"]
+    m3["FoundationStatement"]
+    m4["Foundation"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ConeSystems.ConesExist](../../ConeSystems/ConesExist.lean) · [Reduction.Grading](Grading.lean) · [Reduction.Main](Main.lean) · [ModuleSystems.FoundationStatement](../ModuleSystems/FoundationStatement.lean) · [ModuleSystems.Foundation](../ModuleSystems/Foundation.lean)
 
 ## Files here
 
@@ -57,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ModuleSystems | 1 | [Reduction/Main](Main.lean) → [ModuleSystems/Foundation](../ModuleSystems/Foundation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

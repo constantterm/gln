@@ -16,17 +16,47 @@ One exit from this directory is [CongruentScalars](CongruentScalars.lean), impor
 
 [PatchedPoints/CongruentScalars](CongruentScalars.lean) → [Reciprocity/WeightStatements](../../Assembly/Reciprocity/WeightStatements.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CongruentScalars.lean](CongruentScalars.lean#L364) at line 364
+## Statement of `matrix_map_coe_sub`
 
-~~~lean
-theorem FrameSplitStatements.frameFirstHalfOf_holds : FrameSplitStatements.FrameFirstHalfOf := by
-~~~
+In this directory, [PatchedPoints.GaloisBlock](GaloisBlock.lean#L122) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CompletionEndomorphism.lean](CompletionEndomorphism.lean#L588) at line 588
+- $( A \thinspace B : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace ( \mathsf{Ol} \thinspace l ) )$
 
-~~~lean
-theorem ptExOf_holds : PtExOf := fun h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 _ => PatchedPointExistence.main h1 h2 h3 h4 h5 h6 h7 h8 h9 h10
-~~~
+The conclusion is
+
+$$
+( ( A - B ) . \mathsf{map} \thinspace ( ( \uparrow ) : \mathsf{Ol} \thinspace l \to \mathsf{Ql} \thinspace l ) ) = A . \mathsf{map} \thinspace ( \uparrow ) - B . \mathsf{map} \thinspace ( \uparrow )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem matrix_map_coe_sub
+    (A B : Matrix (Fin N) (Fin N) (Ol l)) :
+    ((A - B).map ((↑) : Ol l → Ql l)) = A.map (↑) - B.map (↑)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EpsilonFactors.Statement"]
+    m1["GaloisBlock"]
+    m2["LocalLifting<br/>Rings.Statement"]
+    m3["UltrametricPerturbation"]
+    m4["ConjugatePrimes"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[EpsilonFactors.Statement](../../../../Functoriality/SmallRank/LFunctions/EpsilonFactors/Statement.lean) · [PatchedPoints.GaloisBlock](GaloisBlock.lean) · [LocalLiftingRings.Statement](../../../../Functoriality/SmallRank/GaloisRepresentations/LocalLiftingRings/Statement.lean) · [Matrices.UltrametricPerturbation](../../LinearAlgebra/Matrices/UltrametricPerturbation.lean) · [CMFields.ConjugatePrimes](../../NumberFields/CMFields/ConjugatePrimes.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 2 | [PatchedPoints/CongruentScalars](CongruentScalars.lean) → [SiegelParabolic/DoubleCosetOperators](../../AutomorphicForms/SiegelParabolic/DoubleCosetOperators.lean) |
 | TraceRelations | 2 | [PatchedPoints/Annihilation](Annihilation.lean) → [TraceRelations/IwahoriTrace](../TraceRelations/IwahoriTrace.lean) |
 | NumberFields | 1 | [PatchedPoints/GaloisBlock](GaloisBlock.lean) → [CMFields/ConjugatePrimes](../../NumberFields/CMFields/ConjugatePrimes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

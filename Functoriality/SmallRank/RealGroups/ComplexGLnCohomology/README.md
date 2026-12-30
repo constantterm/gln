@@ -16,17 +16,49 @@ One exit from this directory is [ExteriorAlgebraWeights](ExteriorAlgebraWeights.
 
 [ComplexGLnCohomology/ExteriorAlgebraWeights](ExteriorAlgebraWeights.lean) → [SupercuspidalCongruences/PadicWeight](../../PadicGroups/SupercuspidalCongruences/PadicWeight.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ExteriorAlgebraWeights.lean](ExteriorAlgebraWeights.lean#L398) at line 398
+## Statement of `gt`
 
-~~~lean
-theorem hw0 (h : DefiniteUnitaryGroup.IsHighestWeightRep (0 : Fin n → ℤ) ξ) (hu : ∀ k ∈ UnitaryMaximalCompact ℂ (Fin n), (ξ k)ᴴ * ξ k = 1) : d = 1 ∧ ∀ g, ξ g = 1 := by
-~~~
+In this directory, [ComplexGLnCohomology.GelfandInvariantsPrincipalSeries](GelfandInvariantsPrincipalSeries.lean#L464) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CasimirTensors.lean](CasimirTensors.lean#L493) at line 493
+- $\lbrace g : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace \mathbb{C} \rbrace$
 
-~~~lean
-theorem d_eq (c) : Fc Y ((generalLinearCartanBases n).d (SmoothKFiniteLieAction Y) dW c) = SmoothVectorEstimates.dd (LocalHarmonicAnalysis.ur Y) w (Fc Y c) := by
-~~~
+The conclusion is
+
+$$
+\xi \thinspace g \cdot \xi \thinspace g^{-1} = 1 \land \xi \thinspace g^{-1} \cdot \xi \thinspace g = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gt
+    {g : GL (Fin n) ℂ} :
+    ξ g * ξ g⁻¹ = 1 ∧ ξ g⁻¹ * ξ g = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GelfandInvariants<br/>HighestWeight"]
+    m1["GelfandInvariants<br/>PrincipalSeries"]
+    m2["Statement"]
+    m3["AlgebraicFormsDefs"]
+    m4["CoefficientSystem"]
+    m5["StableSubspaces"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ComplexGLnCohomology.GelfandInvariantsHighestWeight](GelfandInvariantsHighestWeight.lean) · [ComplexGLnCohomology.GelfandInvariantsPrincipalSeries](GelfandInvariantsPrincipalSeries.lean) · [LanglandsClassification.Statement](../LanglandsClassification/Statement.lean) · [DefiniteUnitaryGroups.AlgebraicFormsDefs](../../AutomorphicForms/DefiniteUnitaryGroups/AlgebraicFormsDefs.lean) · [ComplexGLnCohomology.CoefficientSystem](CoefficientSystem.lean) · [WeylCharacterFormula.StableSubspaces](../../RepresentationTheory/WeylCharacterFormula/StableSubspaces.lean)
 
 ## Files here
 
@@ -68,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | UnitaryCohomology | 5 | [ComplexGLnCohomology/CasimirTensors](CasimirTensors.lean) → [UnitaryCohomology/CompactInvariance](../UnitaryCohomology/CompactInvariance.lean) |
 | AutomorphicForms | 4 | [ComplexGLnCohomology/CasimirTensors](CasimirTensors.lean) → [CuspidalSpectrum/Periodisation](../../AutomorphicForms/CuspidalSpectrum/Periodisation.lean) |
 | ArtinConjecture | 3 | [ComplexGLnCohomology/ExteriorAlgebraWeights](ExteriorAlgebraWeights.lean) → [AlgebraicRepresentations/DerivativeIrreducible](../../../../ArtinConjecture/AllFieldsProofs/RepresentationTheory/AlgebraicRepresentations/DerivativeIrreducible.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

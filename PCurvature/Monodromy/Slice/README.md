@@ -16,17 +16,48 @@ One exit from this directory is [Coordinates](Coordinates.lean), imported by [Mo
 
 [Slice/Coordinates](Coordinates.lean) → [SiegelLemma/PigeonholeCount](../SiegelLemma/PigeonholeCount.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Coordinates.lean](Coordinates.lean#L6) at line 6
+## Statement of `exists_slice`
 
-~~~lean
-theorem exists_coords {K κ : Type} [Field K] [Fintype κ] (W : Submodule K (κ → K)) :
-~~~
+In this directory, [Slice.Main](Main.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DeformationLifting.lean](DeformationLifting.lean#L36) at line 36
+- $( \mathsf{hD} : \mathsf{Dense} \thinspace D )$
 
-~~~lean
-theorem exists_twist {s : Type} [Fintype s] (nil : m ^ k = ⊥) (e : s → G × G × r × r) {M : G → G → Matrix r r K}
-~~~
+- $( M : G \to G \to \mathsf{Matrix} \thinspace r \thinspace r \thinspace \mathbb{C} )$
+
+The conclusion is
+
+$$
+\exists u \thinspace s , \mathsf{IsSlice} \thinspace ( \mathsf{twist} \thinspace u \thinspace M ) \thinspace s \land \forall q \in s , \mathsf{entry} \thinspace ( \mathsf{twist} \thinspace u \thinspace M ) \thinspace q \in D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_slice
+    (hD : Dense D)
+    (M : G → G → Matrix r r ℂ) :
+    ∃ u s, IsSlice (twist u M) s ∧ ∀ q ∈ s, entry (twist u M) q ∈ D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Coordinates"]
+    m1["Main"]
+    m2["DenseConjugation"]
+    m3["Gauge"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Slice.Coordinates](Coordinates.lean) · [Slice.Main](Main.lean) · [Slice.DenseConjugation](DenseConjugation.lean) · [VersalFamily.Gauge](../VersalFamily/Gauge.lean)
 
 ## Files here
 
@@ -47,5 +78,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | VersalFamily | 2 | [Slice/DeformationLifting](DeformationLifting.lean) → [VersalFamily/Gauge](../VersalFamily/Gauge.lean) |
 | SiegelLemma | 1 | [Slice/Coordinates](Coordinates.lean) → [SiegelLemma/PigeonholeCount](../SiegelLemma/PigeonholeCount.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

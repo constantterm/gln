@@ -16,17 +16,52 @@ One exit from this directory is [WeightedValues](WeightedValues.lean), imported 
 
 [Tiling/WeightedValues](WeightedValues.lean) → [Foundations/Tiling](../Tiling.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [WeightedValues.lean](WeightedValues.lean#L249) at line 249
+## Statement of `cls_eq_iff`
 
-~~~lean
-theorem exists_top (c : ∀ v, X v → Λ v) (β : ∀ v, Λ v → ℝ) {T : (∀ v, X v) → ℚ} (h0 : T ≠ 0) (n : ℕ) :
-~~~
+In this directory, [Tiling.UniformTypes](UniformTypes.lean#L75) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Gluing.lean](Gluing.lean#L14) at line 14
+- $\lbrace Y : \mathsf{Var} \thinspace \mathsf{Bit} \rbrace$
 
-~~~lean
-theorem glue (F : Flat) [Nonempty V] {T : Fam B Z W V X} (h0 : T ≠ 0) (y : V → E2) (s : ℝ)
-~~~
+- $\lbrace a \thinspace b : \mathsf{Cube} \thinspace I \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{cls} \thinspace Y \thinspace a = \mathsf{cls} \thinspace Y \thinspace b \leftrightarrow Y \thinspace ( \mathsf{extend} \thinspace I \thinspace a ) \thinspace ( \mathsf{extend} \thinspace I \thinspace b )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cls_eq_iff
+    {Y : Var Bit}
+    {a b : Cube I} :
+    cls Y a = cls Y b ↔ Y (extend I a) (extend I b)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InvariantLabelings"]
+    m1["UniformTypes"]
+    m2["StepFunctionIntegral"]
+    m3["TypeClassSizes"]
+    m4["EvenCover"]
+    m5["OneSidedTile"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[UniformWords.InvariantLabelings](UniformWords/InvariantLabelings.lean) · [Tiling.UniformTypes](UniformTypes.lean) · [UniformWords.StepFunctionIntegral](UniformWords/StepFunctionIntegral.lean) · [UniformWords.TypeClassSizes](UniformWords/TypeClassSizes.lean) · [Tiling.EvenCover](EvenCover.lean) · [Tiling.OneSidedTile](OneSidedTile.lean)
 
 ## Subdirectories
 
@@ -165,5 +200,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Tiling.lean | 4 | [Tiling/Frame](Frame.lean) → [Foundations/Tiling](../Tiling.lean) |
 | Preliminaries | 2 | [Tiling/OneSidedTile](OneSidedTile.lean) → [Tiling/Local](../Preliminaries/Tiling/Local.lean) |
 | Spectral | 2 | [SupportFunction/CircleIntegrals](SupportFunction/CircleIntegrals.lean) → [Polygon/ConvexHull](../Spectral/Polygon/ConvexHull.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

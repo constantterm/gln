@@ -16,17 +16,52 @@ One exit from this directory is [ParabolicSubgroups](ParabolicSubgroups.lean), i
 
 [QuasiSplitUnitary/ParabolicSubgroups](ParabolicSubgroups.lean) → [TotallyComplexCohomology/InductiveStep](../../../../ArtinConjecture/GaloisFields/AutomorphicForms/TotallyComplexCohomology/InductiveStep.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ParabolicSubgroups.lean](ParabolicSubgroups.lean#L481) at line 481
+## Statement of `ceil_ex`
 
-~~~lean
-theorem cusps_of_height_properties (h1 : HeightParabolicInvariance) (h2 : HeightLocalProperties) (h3 : HeightReductionTheory) (h4 : StandardParabolicFlows) (h5 : CuspFormHeightDecay) : GeneralLinearCusp…
-~~~
+In this directory, [QuasiSplitUnitary.SphericalOperators](SphericalOperators.lean#L212) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SphericalOperators.lean](SphericalOperators.lean#L712) at line 712
+- $( d \thinspace z : \mathbb{Z} )$
 
-~~~lean
-theorem fsCusp_holds : CuspidalTypeStatements.FsCusp :=
-~~~
+- $( \mathsf{hd} : 0 \lt d )$
+
+The conclusion is
+
+$$
+\exists q , d \cdot ( q - 1 ) \lt z \land z \le d \cdot q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ceil_ex
+    (d z : ℤ)
+    (hd : 0 < d) :
+    ∃ q, d * (q - 1) < z ∧ z ≤ d * q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalField"]
+    m1["SphericalOperators"]
+    m2["TransferInvariance"]
+    m3["ConvolutionOperators"]
+    m4["Integrality"]
+    m5["Conjugate<br/>CuspidalIsobaric"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AdelicGroups.LocalField](../../../../Functoriality/SmallRank/Adeles/AdelicGroups/LocalField.lean) · [QuasiSplitUnitary.SphericalOperators](SphericalOperators.lean) · [OrbitalIntegrals.TransferInvariance](../../../../Functoriality/SmallRank/TraceFormula/OrbitalIntegrals/TransferInvariance.lean) · [Characters.ConvolutionOperators](../../../../Functoriality/SmallRank/PadicGroups/Characters/ConvolutionOperators.lean) · [Satake.Integrality](../../HeckeAlgebras/Satake/Integrality.lean) · [IsobaricEigensystems.ConjugateCuspidalIsobaric](../../../../ArtinConjecture/GaloisFields/AutomorphicForms/IsobaricEigensystems/ConjugateCuspidalIsobaric.lean)
 
 ## Files here
 
@@ -66,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HarmonicForms | 5 | [QuasiSplitUnitary/ParabolicSubgroups](ParabolicSubgroups.lean) → [HarmonicForms/LevelsAndTwists](../HarmonicForms/LevelsAndTwists.lean) |
 | BoundaryAnnihilator | 4 | [QuasiSplitUnitary/FixedPoints](FixedPoints.lean) → [BoundaryAnnihilator/IwahoriLevel](../BoundaryAnnihilator/IwahoriLevel.lean) |
 | GeneralLinearCohomology | 4 | [QuasiSplitUnitary/ParabolicSubgroups](ParabolicSubgroups.lean) → [GeneralLinearCohomology/AutomorphicFunctions](../GeneralLinearCohomology/AutomorphicFunctions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

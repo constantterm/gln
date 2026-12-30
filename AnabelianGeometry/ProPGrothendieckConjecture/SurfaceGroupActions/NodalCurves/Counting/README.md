@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [ProPGrothendieck
 
 [Counting/Main](Main.lean) → [SurfaceGroupActions/Main](../../Main.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `mem_edgesOver_iff`
 
-~~~lean
-theorem cnt_of_nrm_ga1_ga2_lat_reg_chr : FunctionAndNormValues₂ → GaussValueGroupApproximation → GaussValuationsDefectless → LatticesReduceFullDimension → RegionValuesAndResidues → CharacterMultisetStat…
-~~~
+In this directory, [Counting.PlacesOverPoint](PlacesOverPoint.lean#L114) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PlacesOverPoint.lean](PlacesOverPoint.lean#L162) at line 162
+- $\lbrace j : T . I \rbrace$
 
-~~~lean
-theorem chr_of_nrm_ga1_ga2_reg : FunctionAndNormValues₂ → GaussValueGroupApproximation → GaussValuationsDefectless → RegionValuesAndResidues → CharacterMultisetStatement := by
-~~~
+- $\lbrace \xi : \mathsf{Option} \thinspace k \rbrace$
+
+- $\lbrace \delta : \Phi . \mathbf{N1} \rbrace$
+
+Here $\mathbf{N1}$ denotes `GaussFamilyDirection`.
+
+The conclusion is
+
+$$
+\delta \in \Phi . \mathsf{oe} \thinspace j \thinspace \xi \leftrightarrow \Phi . \mathsf{en} \thinspace \delta = ( j , \xi )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_edgesOver_iff
+    {j : T.I}
+    {ξ : Option k}
+    {δ : Φ.GaussFamilyDirection} :
+    δ ∈ Φ.oe j ξ ↔ Φ.en δ = (j, ξ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CharacterSeparation"]
+    m1["PlacesOverPoint"]
+    m2["LogarithmicResidue"]
+    m3["Main"]
+    m4["Part02"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Counting.CharacterSeparation](CharacterSeparation.lean) · [Counting.PlacesOverPoint](PlacesOverPoint.lean) · [FunctionFields.LogarithmicResidue](../FunctionFields/LogarithmicResidue.lean) · [SurfaceGroupActions.Main](../../Main.lean) · [Assembly.Part02](../Assembly/Part02.lean)
 
 ## Files here
 
@@ -64,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [Counting/Main](Main.lean) → [Assembly/Part02](../Assembly/Part02.lean) |
 | Main.lean | 2 | [Counting/Main](Main.lean) → [SurfaceGroupActions/Main](../../Main.lean) |
 | OpenImageFamilies | 1 | [Counting/FibrePoints](FibrePoints.lean) → [OpenImageFamilies/EdgeOrbit](../../OpenImageFamilies/EdgeOrbit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

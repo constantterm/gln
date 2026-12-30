@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [EveryField/Block
 
 [LetterZeta/Main](Main.lean) → [BlockStep/Letters](../../../AllFields/EveryField/BlockStep/Letters.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L134) at line 134
+## Statement of `out_mul`
 
-~~~lean
-theorem lastCharacter_not_isUnit_sub_one_and_trivial {C : Ctx F W} {y : Datum (n + 1) (StageRingProduct 𝔯.R) C.S} (ok : y.Ok)
-~~~
+In this directory, [LetterZeta.Main](Main.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KatzApproximation.lean](KatzApproximation.lean#L121) at line 121
+- $( a \thinspace b : \mathbf{N1} \thinspace T )$
 
-~~~lean
-theorem integ_katz (D : EF.Sh.Num F) (κ₀ : KroneckerClassFamily E W) {κ : D.KroneckerClassFamily₂ W} (h : D.IsEventuallySameKroneckerClass κ₀ κ) {T : F.Lev} (l : Pat.IsLim StageUltrafilter₃ x)
-~~~
+Here $\mathbf{N1}$ denotes `ClassGroupModTorsion`.
+
+The conclusion is
+
+$$
+\chi \thinspace ( a \cdot b ) . \mathsf{out} = \chi \thinspace a . \mathsf{out} \cdot \chi \thinspace b . \mathsf{out}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem out_mul
+    (a b : ClassGroupModTorsion T) :
+    χ (a * b).out = χ a.out * χ b.out
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KatzApproximation"]
+    m1["Main"]
+    m2["FullLevel"]
+    m3["AmpleLevels"]
+    m4["Letters"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LetterZeta.KatzApproximation](KatzApproximation.lean) · [LetterZeta.Main](Main.lean) · [Units.FullLevel](../../../AllFields/BaseChange/Units/FullLevel.lean) · [Monodromy.AmpleLevels](../../../AllFields/Monodromy/AmpleLevels.lean) · [BlockStep.Letters](../../../AllFields/EveryField/BlockStep/Letters.lean)
 
 ## Files here
 
@@ -53,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [LetterZeta/Main](Main.lean) → [BlockStep/Letters](../../../AllFields/EveryField/BlockStep/Letters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

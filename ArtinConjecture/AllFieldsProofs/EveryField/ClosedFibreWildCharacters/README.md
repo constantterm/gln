@@ -16,17 +16,49 @@ One exit from this directory is [ClosedFibre](ClosedFibre.lean), imported by [Pa
 
 [ClosedFibreWildCharacters/ClosedFibre](ClosedFibre.lean) → [RegularPoints/Dictionary](../../../AllFields/EveryField/PatchedComplexes/RegularPoints/Dictionary.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ClosedFibre.lean](ClosedFibre.lean#L34) at line 34
+## Statement of `iff_frobenius`
 
-~~~lean
-theorem regAt_fibre {σ τ : Type} {f : Ser O σ →ₐ[O] Ser O τ} {𝔠 : Ideal (Ser O σ)} {I 𝔭 : Ideal (Ser O τ)}
-~~~
+In a related module on the import path, [RigidSpaces.FFinite](../../../AllFields/RigidSpaces/FFinite.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WildCharacters.lean](WildCharacters.lean#L70) at line 70
+- $[ \mathsf{CharP} \thinspace A \thinspace p ]$
 
-~~~lean
-theorem apart_wild {𝔶 : Ideal (𝒰 O D.K n)} (U : IsUnobstructed₃ 𝔶 S) {b : ℕ} {v : D.K.Prime} (w : Wild v) {I J : Finset (Fin (n + 1))}
-~~~
+The conclusion is
+
+$$
+\mathsf{FFinite} \thinspace p \thinspace A \leftrightarrow ( \mathsf{frobenius} \thinspace A \thinspace p ) . \mathsf{Finite}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem iff_frobenius
+    [CharP A p] :
+    FFinite p A ↔ (frobenius A p).Finite
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FFinite"]
+    m1["Characteristic<br/>PDerivations"]
+    m2["Derivations"]
+    m3["ClosedFibre"]
+    m4["Main"]
+    m5["FaithfulFlatness"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m4 --> m0
+    m5 --> m0
+```
+
+[RigidSpaces.FFinite](../../../AllFields/RigidSpaces/FFinite.lean) · [ClosedFibreWildCharacters.CharacteristicPDerivations](CharacteristicPDerivations.lean) · [VerticalConstants.Derivations](../../../AllFields/EveryField/RankInduction/VerticalConstants/Derivations.lean) · [ClosedFibreWildCharacters.ClosedFibre](ClosedFibre.lean) · [IwasawaAlgebra.Main](../../../SolubleLayers/Algebra/IwasawaAlgebra/Main.lean) · [Ultrapowers.FaithfulFlatness](../../../SolubleLayers/SelmerGroups/Ultrapowers/FaithfulFlatness.lean)
 
 ## Files here
 
@@ -53,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 2 | [ClosedFibreWildCharacters/ClosedFibre](ClosedFibre.lean) → [RegularPoints/Dictionary](../../../AllFields/EveryField/PatchedComplexes/RegularPoints/Dictionary.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

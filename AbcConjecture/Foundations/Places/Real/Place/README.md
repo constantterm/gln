@@ -16,17 +16,47 @@ One exit from this directory is [ConvexClosure](ConvexClosure.lean), imported by
 
 [Place/ConvexClosure](ConvexClosure.lean) → [Places/ArithmeticData](../../ArithmeticData.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ConvexClosure.lean](ConvexClosure.lean#L122) at line 122
+## Statement of `le_iff_below`
 
-~~~lean
-theorem mem_closure_vol {x : T.X} (hx : x ∈ closure {x : T.X | x.pt.1 ∈ P}) (h0 : T.toNormSys.vol x.pt.1 = 0) :
-~~~
+In this directory, [Place.Coordinates](Coordinates.lean#L108) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Purity.lean](Purity.lean#L102) at line 102
+- $\lbrace l^{\prime} \thinspace l : \mathsf{RealTag} \thinspace A \thinspace \sigma \rbrace$
 
-~~~lean
-theorem U_sub_eq_inf {S S' : ℕ → A.M.Sub Unit} (h : ∀ J, A.Word (S J)) (h' : ∀ J, A.Word (S' J))
-~~~
+The conclusion is
+
+$$
+l^{\prime} \le l \leftrightarrow \mathsf{Below} \thinspace \sigma \thinspace l^{\prime} . S \thinspace l^{\prime} . t \thinspace l . S \thinspace l . t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_iff_below
+    {l' l : RealTag A σ} :
+    l' ≤ l ↔ Below σ l'.S l'.t l.S l.t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RelativeLength"]
+    m1["Coordinates"]
+    m2["Tags"]
+    m3["Purity"]
+    m4["SumsAndMeets"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[DefinableSubmodules.RelativeLength](../../../Preliminaries/DefinableSubmodules/RelativeLength.lean) · [Place.Coordinates](Coordinates.lean) · [Real.Tags](../Tags.lean) · [Place.Purity](Purity.lean) · [Place.SumsAndMeets](SumsAndMeets.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Limits | 3 | [Place/Purity](Purity.lean) → [Limits/TagComparison](../Limits/TagComparison.lean) |
 | Place.lean | 2 | [Place/Purity](Purity.lean) → [Real/Place](../Place.lean) |
 | ArithmeticData.lean | 1 | [Place/ConvexClosure](ConvexClosure.lean) → [Places/ArithmeticData](../../ArithmeticData.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

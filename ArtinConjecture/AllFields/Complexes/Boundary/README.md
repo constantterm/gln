@@ -16,17 +16,49 @@ One exit from this directory is [AdelicParabolic](AdelicParabolic.lean), importe
 
 [Boundary/AdelicParabolic](AdelicParabolic.lean) → [FaceKernel/LastColumn](../ZetaOperator/ThetaLift/FaceKernel/LastColumn.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AdelicParabolic.lean](AdelicParabolic.lean#L325) at line 325
+## Statement of `nat_mem_iff`
 
-~~~lean
-theorem integ_onClosed {f g : Y → W} (s : IsSch .univ g) (e : Z.EqOn g f) : integ (onClosed Z μ) f = integ μ g := finsum_congr fun w => by
-~~~
+In this directory, [Boundary.AdelicParabolic](AdelicParabolic.lean#L89) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LatticeCount/BlockTriangular.lean](LatticeCount/BlockTriangular.lean#L161) at line 161
+- $\lbrace g : \mathsf{GA} \thinspace K \thinspace N \rbrace$
 
-~~~lean
-theorem orientation_embedding (γ δ : par (endSub n K b)) : X.orientationGenerator R (X.emb γ.1) (X.emb δ.1) = wt R X b (el X (ql b γ) * (el X (ql b δ))⁻¹) *
-~~~
+The conclusion is
+
+$$
+X . \mathsf{nat} \thinspace g \in \mathsf{cong} \thinspace q \thinspace K \thinspace N \leftrightarrow g \in \mathsf{cong} \thinspace q \thinspace K \thinspace N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nat_mem_iff
+    {g : GA K N} :
+    X.nat g ∈ cong q K N ↔ g ∈ cong q K N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["AdelicParabolic"]
+    m2["Local"]
+    m3["Ends"]
+    m4["TraceCommutes"]
+    m5["ParabolicKernel"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Boundary.Defs](Defs.lean) · [Boundary.AdelicParabolic](AdelicParabolic.lean) · [OrdinaryChains.Local](../OrdinaryChains/Local.lean) · [Positions.Ends](../OrdinaryChains/Positions/Ends.lean) · [Boundary.TraceCommutes](TraceCommutes.lean) · [Boundary.ParabolicKernel](ParabolicKernel.lean)
 
 ## Subdirectories
 
@@ -80,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryField | 29 | [LatticeCount/HaarMeasure](LatticeCount/HaarMeasure.lean) → [BoundedChains/HeightsLatticeFlow](../../EveryField/Operators/BoundedChains/HeightsLatticeFlow.lean) |
 | ZetaOperator | 8 | [Boundary/AdelicParabolic](AdelicParabolic.lean) → [FaceKernel/LastColumn](../ZetaOperator/ThetaLift/FaceKernel/LastColumn.lean) |
 | OrdinaryChains | 1 | [Boundary/AdelicParabolic](AdelicParabolic.lean) → [OrdinaryChains/BoundFromFiniteSubgroups](../OrdinaryChains/BoundFromFiniteSubgroups.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

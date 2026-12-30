@@ -16,17 +16,50 @@ One exit from this directory is [Derivations](Derivations.lean), imported by [Co
 
 [Sheet/Derivations](Derivations.lean) → [WildCollision/DualBases](../WildCollision/DualBases.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Derivations.lean](Derivations.lean#L174) at line 174
+## Statement of `pair_le`
 
-~~~lean
-theorem aug_L [IsLocalRing R] [IsLocalRing R'] (hU : S.HasSplitArtinAndInjectiveUnits) (lt : k + 1 ≤ N) (near : S.Near (x.pull (head S k N)))
-~~~
+In this directory, [Sheet.Divisor](Divisor.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Coordinates.lean](Coordinates.lean#L107) at line 107
+- $\lbrace a \thinspace b : R \rbrace$
 
-~~~lean
-theorem spot_smooth : IsCoord ![(p : σ.Λ)] := by
-~~~
+- $\lbrace K : \mathsf{Ideal} \thinspace R \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{Ideal} . \mathsf{span} \thinspace \lbrace a , b \rbrace \le K \leftrightarrow a \in K \land b \in K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pair_le
+    {a b : R}
+    {K : Ideal R} :
+    Ideal.span {a, b} ≤ K ↔ a ∈ K ∧ b ∈ K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LeadingPart"]
+    m1["Divisor"]
+    m2["Derivations"]
+    m3["Assembly02"]
+    m4["Point"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Sheet.LeadingPart](LeadingPart.lean) · [Sheet.Divisor](Divisor.lean) · [Sheet.Derivations](Derivations.lean) · [Conormal.Assembly02](../Conormal/Assembly02.lean) · [LevelRaising.Point](../LevelRaising/Point.lean)
 
 ## Files here
 
@@ -69,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | WildCollision | 4 | [Sheet/Derivations](Derivations.lean) → [WildCollision/DualBases](../WildCollision/DualBases.lean) |
 | Conormal | 2 | [Sheet/Divisor](Divisor.lean) → [Conormal/Assembly02](../Conormal/Assembly02.lean) |
 | Crossing | 2 | [Sheet/LeadingPart](LeadingPart.lean) → [Crossing/LocalCharacters](../Crossing/LocalCharacters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

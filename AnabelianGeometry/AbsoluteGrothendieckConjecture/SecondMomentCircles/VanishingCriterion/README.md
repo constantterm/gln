@@ -16,17 +16,45 @@ One exit from this directory is [Axioms](Axioms.lean), imported by [AbsoluteGrot
 
 [VanishingCriterion/Axioms](Axioms.lean) → [SecondMomentCircles/Lemmas](../Lemmas.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TriangularExample.lean](TriangularExample.lean#L149) at line 149
+## Statement of `incl_0`
 
-~~~lean
-theorem sharpMassBound_counterexample : SharpMassBoundFailsWithoutFreeness p := by
-~~~
+In this directory, [VanishingCriterion.PlaneExample](PlaneExample.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ThreeEigenvaluesExample.lean](ThreeEigenvaluesExample.lean#L38) at line 38
+- $( y : \mathsf{Lat} \thinspace p \thinspace ( \mathsf{Fin} \thinspace 2 ) )$
 
-~~~lean
-theorem orderTwoGrowth_counterexample : CounterexampleWithoutOrderTwoGrowth p := by
-~~~
+The conclusion is
+
+$$
+\mathsf{planeInclusion} \thinspace y \thinspace 0 = y \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem incl_0
+    (y : Lat p (Fin 2)) :
+    planeInclusion y 0 = y 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ThreeEigenvaluesExample"]
+    m1["PlaneExample"]
+    m2["TriangularExample"]
+    m3["Axioms"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[VanishingCriterion.ThreeEigenvaluesExample](ThreeEigenvaluesExample.lean) · [VanishingCriterion.PlaneExample](PlaneExample.lean) · [VanishingCriterion.TriangularExample](TriangularExample.lean) · [VanishingCriterion.Axioms](Axioms.lean)
 
 ## Files here
 
@@ -65,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProcyclicMoments | 3 | [VanishingCriterion/TriangularExample](TriangularExample.lean) → [Examples/HaarMeasure](../../ProcyclicMoments/Examples/HaarMeasure.lean) |
 | Lemmas.lean | 1 | [VanishingCriterion/Axioms](Axioms.lean) → [SecondMomentCircles/Lemmas](../Lemmas.lean) |
 | LevelSeparationConsequences.lean | 1 | [VanishingCriterion/Axioms](Axioms.lean) → [SecondMomentCircles/LevelSeparationConsequences](../LevelSeparationConsequences.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

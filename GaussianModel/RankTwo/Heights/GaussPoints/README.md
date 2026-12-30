@@ -16,17 +16,52 @@ One exit from this directory is [Defs](Defs.lean), imported by [Heights/LimitLin
 
 [GaussPoints/Defs](Defs.lean) → [LimitLinearSeries/Main](../LimitLinearSeries/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L8) at line 8
+## Statement of `isLow_twist`
 
-~~~lean
-def Legs.HasGauss (𝓛 : Legs S j) : Prop := ∀ ⦃ε θ : ℝ⦄ (C : ℝ), 0 < ε → 0 < θ → ∀ᶠ s : ℝ in atTop, ∀ t : Finset (Sys (Fun E)),
-~~~
+In this directory, [GaussPoints.Hypotheses](Hypotheses.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L39) at line 39
+- $( h : Q . \mathsf{IsGeneric} \thinspace \gamma )$
 
-~~~lean
-theorem Legs.hasGauss (bases : 𝓛.HasBases) (sees : 𝓛.SeesPoints) (rules : Gauss.Rules 𝓛.Q.toSample 𝓛.γ) : 𝓛.HasGauss := by
-~~~
+- $( u )$
+
+The conclusion is
+
+$$
+\mathsf{IsLow} \thinspace ( Q . \mathsf{twist} \thinspace ( . \mathsf{act} \thinspace S \thinspace ( \mathsf{ratio} \thinspace u ) ) ) \thinspace \gamma \thinspace M \thinspace b \leftrightarrow \mathsf{IsLow} \thinspace Q \thinspace \gamma \thinspace M \thinspace ( u . 1 . \mathsf{exp} \cdot b )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isLow_twist
+    (h : Q.IsGeneric γ)
+    (u) :
+    IsLow (Q.twist (.act S (ratio u))) γ M b ↔ IsLow Q γ M (u.1.exp * b)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GenericCut"]
+    m1["Hypotheses"]
+    m2["NearLegRotation"]
+    m3["ExactBlocks"]
+    m4["TypicalPlace"]
+    m5["Fibre"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GaussPoints.GenericCut](GenericCut.lean) · [GaussPoints.Hypotheses](Hypotheses.lean) · [CompleteSystems.NearLegRotation](../CompleteSystems/NearLegRotation.lean) · [Cuts.ExactBlocks](../../Points/Cuts/ExactBlocks.lean) · [GaussPoints.TypicalPlace](TypicalPlace.lean) · [GaussPoints.Fibre](Fibre.lean)
 
 ## Files here
 
@@ -71,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LimitLinearSeries | 1 | [GaussPoints/Defs](Defs.lean) → [LimitLinearSeries/Main](../LimitLinearSeries/Main.lean) |
 | Points | 1 | [GaussPoints/TypicalPlace](TypicalPlace.lean) → [Points/Consequences](../../Points/Consequences.lean) |
 | TypicalPlace.lean | 1 | [GaussPoints/Main](Main.lean) → [Heights/TypicalPlace](../TypicalPlace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

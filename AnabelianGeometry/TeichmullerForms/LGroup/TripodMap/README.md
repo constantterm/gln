@@ -16,17 +16,48 @@ One exit from this directory is [Disc](Disc.lean), imported by [TeichmullerForms
 
 [TripodMap/Disc](Disc.lean) → [LGroup/TripodMap](../TripodMap.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Disc.lean](Disc.lean#L188) at line 188
+## Statement of `cusp_cases`
 
-~~~lean
-theorem IsGlued.exists_restrict (hn : 0 < n) (h : n + (m + 1) = N + 1) (h' : n + (m + 2) = N + 2) {α φ β}
-~~~
+In this directory, [TripodMap.Disc](Disc.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Twists.lean](Twists.lean#L195) at line 195
+- $( h : n + m = N )$
 
-~~~lean
-theorem mem_range_splitLast (hyp : 0 < 2 * g + n) {z} (hz : twist g n (η (.ofAdd 1)) z = z) :
-~~~
+- $( i : \mathsf{Fin} \thinspace N )$
+
+The conclusion is
+
+$$
+i . 1 \lt n \lor \exists j , \mathsf{disc} \thinspace g \thinspace h \thinspace ( c \thinspace j ) = c \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cusp_cases
+    (h : n + m = N)
+    (i : Fin N) :
+    i.1 < n ∨ ∃ j, disc g h (c j) = c i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Gluing"]
+    m1["Disc"]
+    m2["TripodMap"]
+    m3["Line"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[TripodMap.Gluing](Gluing.lean) · [TripodMap.Disc](Disc.lean) · [LGroup.TripodMap](../TripodMap.lean) · [LGroup.Line](../Line.lean)
 
 ## Files here
 
@@ -56,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Stability | 1 | [TripodMap/Twists](Twists.lean) → [Stability/FreeFactor](../Stability/FreeFactor.lean) |
 | TripodMap.lean | 1 | [TripodMap/Disc](Disc.lean) → [LGroup/TripodMap](../TripodMap.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

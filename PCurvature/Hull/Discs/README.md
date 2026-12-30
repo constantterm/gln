@@ -16,17 +16,42 @@ One exit from this directory is [Main](Main.lean), imported by [Hull/Lengths/Con
 
 [Discs/Main](Main.lean) → [Lengths/Conjugates](../Lengths/Conjugates.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L69) at line 69
+## Statement of `disc_zero_one`
 
-~~~lean
-theorem exists_integer {β : F} (hβ : β ≠ 0) (hi : IsIntegral ℤ β) {h : ℝ} (hh : 0 ≤ h) {ε : ℝ} (hε : 0 < ε) :
-~~~
+In this directory, [Discs.Main](Main.lean#L8) gives the following theorem. Section variables and instances remain in scope.
 
-From [Sizes.lean](Sizes.lean#L110) at line 110
+The conclusion is
 
-~~~lean
-theorem digits_band : ∃ c : ℝ, ∀ M k l : ℕ, Digits (1 : F) (exp (c * M)) ((band M k l).map (↑)) := by
-~~~
+$$
+\mathsf{disc} \thinspace M \thinspace ( 0 : \sigma \to R ) \thinspace 1 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem disc_zero_one :
+    disc M (0 : σ → R) 1 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Word"]
+    m1["Main"]
+    m2["Conjugates"]
+    m3["Size"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Discs.Word](Word.lean) · [Discs.Main](Main.lean) · [Lengths.Conjugates](../Lengths/Conjugates.lean) · [Boxes.Size](../Boxes/Size.lean)
 
 ## Files here
 
@@ -61,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Boxes | 1 | [Discs/Main](Main.lean) → [Boxes/Size](../Boxes/Size.lean) |
 | Descent | 1 | [Discs/Sizes](Sizes.lean) → [Descent/Words](../Descent/Words.lean) |
 | Lengths | 1 | [Discs/Main](Main.lean) → [Lengths/Conjugates](../Lengths/Conjugates.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

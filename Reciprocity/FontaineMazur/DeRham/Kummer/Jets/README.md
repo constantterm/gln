@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [DeRham/Loss/Glob
 
 [Jets/Main](Main.lean) → [Loss/Global](../../Loss/Global.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L25) at line 25
+## Statement of `up_top`
 
-~~~lean
-theorem HasWeightsIn.exists_systems (h : HasWeightsIn ρ w) (cont : Continuous ρ) (pos : 0 < w) :
-~~~
+In this directory, [Jets.DenseSubring](DenseSubring.lean#L69) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Disc.lean](Disc.lean#L181) at line 181
+- $[ \mathsf{Finite} \thinspace \alpha ]$
 
-~~~lean
-theorem isSystem_disc {z : Γ → O} {r : O} (hz : HasDifferent 𝔭.asIdeal z 𝔡) (mem : r ∈ 𝔭.asIdeal ^ b)
-~~~
+The conclusion is
+
+$$
+\mathsf{up} \thinspace L \thinspace ( \top : \mathsf{Submodule} \thinspace O \thinspace ( \alpha \to O [ X ] ) ) = \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem up_top
+    [Finite α] :
+    up L (⊤ : Submodule O (α → O[X])) = ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["DenseSubring"]
+    m2["Disc"]
+    m3["TwoClusters"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Jets.Basic](Basic.lean) · [Jets.DenseSubring](DenseSubring.lean) · [Jets.Disc](Disc.lean) · [Loss.TwoClusters](../../Loss/TwoClusters.lean)
 
 ## Files here
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Loss | 4 | [Jets/Main](Main.lean) → [Loss/Global](../../Loss/Global.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [FamilyExistence](FamilyExistence.lean), importe
 
 [Steps/FamilyExistence](FamilyExistence.lean) → [Tower/Main](../Tower/Main.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [FamilyExistence.lean](FamilyExistence.lean#L71) at line 71
+## Statement of `scale_subgroup_succ_le_atEveryPrime`
 
-~~~lean
-theorem approximantFamilyExists_holds₆_atEveryPrime (hI : InAtEveryPrime p) : ApproximantFamilyExistsAtEveryPrime p := by
-~~~
+In this directory, [Steps.DetectingSubgroup](DetectingSubgroup.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StableChainsExist.lean](StableChainsExist.lean#L411) at line 411
+- $( l : \mathbb{N} )$
 
-~~~lean
-theorem sc_ScEx (hI : InAtEveryPrime p) : StableStepChainsExistAtEveryPrime p := sc_ScEx_of_core (sc_core hI)
-~~~
+The conclusion is
+
+$$
+S . V \thinspace ( l + 1 ) \le S . V \thinspace l
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem scale_subgroup_succ_le_atEveryPrime
+    (l : ℕ) :
+    S.V (l + 1) ≤ S.V l
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.Complete<br/>CurvesLocalTheorem.CrossedProducts.Steps.DetectingSubgroup"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Complete<br/>CurvesLocalTheorem.CrossedProducts.Steps.DetectingSubgroup"]
+    m2["Tower"]
+    m3["StableChainsExist"]
+    m4["WeightOneGenerators"]
+    m5["ConjugatePoints"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Steps.DetectingSubgroup](../../../../../AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/CrossedProducts/Steps/DetectingSubgroup.lean) · [Steps.DetectingSubgroup](DetectingSubgroup.lean) · [Statements.Tower](../Statements/Tower.lean) · [Steps.StableChainsExist](StableChainsExist.lean) · [Tower.WeightOneGenerators](../Tower/WeightOneGenerators.lean) · [LimitForm.ConjugatePoints](../LimitForm/ConjugatePoints.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LimitForm | 1 | [Steps/DetectingSubgroup](DetectingSubgroup.lean) → [LimitForm/ConjugatePoints](../LimitForm/ConjugatePoints.lean) |
 | Persistence | 1 | [Steps/DetectingSubgroup](DetectingSubgroup.lean) → [Persistence/WeightZeroForms](../Persistence/WeightZeroForms.lean) |
 | Stabilisers | 1 | [Steps/DetectingSubgroup](DetectingSubgroup.lean) → [Stabilisers/IndexLowerBound](../Stabilisers/IndexLowerBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

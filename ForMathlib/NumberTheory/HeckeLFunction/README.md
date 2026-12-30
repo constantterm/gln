@@ -16,17 +16,47 @@ One exit from this directory is [EulerProduct](EulerProduct.lean), imported by [
 
 [HeckeLFunction/EulerProduct](EulerProduct.lean) → [RayClassFields/Theorems](../RayClassFields/Theorems.lean) → … 9 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [EulerProduct.lean](EulerProduct.lean#L104) at line 104
+## Statement of `pi_mul_mult_pos`
 
-~~~lean
-theorem LSeries_normCoeff_eq_mul_prod_of_eq_on_coprime {m : Ideal (𝓞 K)} {ψ ψ' : Ideal (𝓞 K) →*₀ ℂ} (hm : m ≠ ⊥)
-~~~
+In this subtree, [Theta.Unfolding](Theta/Unfolding.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FunctionalEquation.lean](FunctionalEquation.lean#L34) at line 34
+- $( w : \mathsf{InfinitePlace} \thinspace K )$
 
-~~~lean
-theorem hecke_functional_equation (K : Type) [Field K] [NumberField K] (m : Ideal (𝓞 K))
-~~~
+The conclusion is
+
+$$
+0 \lt \pi \cdot w . \mathsf{mult}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pi_mul_mult_pos
+    (w : InfinitePlace K) :
+    0 < π * w.mult
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EulerProduct"]
+    m1["Unfolding"]
+    m2["Transformation"]
+    m3["MellinExp"]
+    m4["FunctionalEquation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[HeckeLFunction.EulerProduct](EulerProduct.lean) · [Theta.Unfolding](Theta/Unfolding.lean) · [Theta.Transformation](Theta/Transformation.lean) · [Fourier.MellinExp](../../Analysis/Fourier/MellinExp.lean) · [HeckeLFunction.FunctionalEquation](FunctionalEquation.lean)
 
 ## Subdirectories
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RayClassFields | 2 | [HeckeLFunction/EulerProduct](EulerProduct.lean) → [RayClassFields/Theorems](../RayClassFields/Theorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

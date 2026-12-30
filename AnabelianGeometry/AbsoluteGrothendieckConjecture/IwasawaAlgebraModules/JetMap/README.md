@@ -16,17 +16,49 @@ One exit from this directory is [JetVanishing](JetVanishing.lean), imported by [
 
 [JetMap/JetVanishing](JetVanishing.lean) → [Assembly/LinkingStatement](../../OpenGroupSplitting/Assembly/LinkingStatement.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [JetVanishing.lean](JetVanishing.lean#L40) at line 40
+## Statement of `end_p_ne`
 
-~~~lean
-theorem coordinateJet_eq_zero_of_mem_filtration {h R n j m k : ℕ} (z : Fin h → ℂ_[p]) (π : padicIntMvPowerSeries p h →ₗ[ℤ_[p]] (Fin m → ℤ_[p]))
-~~~
+In this directory, [JetMap.Defs](Defs.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Coordinates.lean](Coordinates.lean#L25) at line 25
+- $( E : \mathbb{N} )$
 
-~~~lean
-theorem end_coord_sub {h R m : ℕ} (π : padicIntMvPowerSeries p h →ₗ[ℤ_[p]] (Fin m → ℤ_[p])) (s : Fin m → padicIntMvPowerSeries p h)
-~~~
+Here $\mathbf{N1}$ denotes `padicIntToComplexPadic`, $\mathbf{N2}$ denotes `_`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p \thinspace ( ( p : \mathbb{Z} \mathbf{N2} [ p ] )^{E} ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem end_p_ne
+    (E : ℕ) :
+    padicIntToComplexPadic p ((p : ℤ_[p]) ^ E) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IdealsAndModules"]
+    m1["Defs"]
+    m2["Coordinates"]
+    m3["DerivativeOnFunctions"]
+    m4["JetVanishing"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[IwasawaAlgebraModules.IdealsAndModules](../IdealsAndModules.lean) · [JetMap.Defs](Defs.lean) · [JetMap.Coordinates](Coordinates.lean) · [SenOperatorOnFunctions.DerivativeOnFunctions](../../SenOperatorOnFunctions/DerivativeOnFunctions.lean) · [JetMap.JetVanishing](JetVanishing.lean)
 
 ## Files here
 
@@ -54,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllJets | 1 | [JetMap/JetVanishing](JetVanishing.lean) → [JetCoordinates/JetMap](../../AllJets/JetCoordinates/JetMap.lean) |
 | OpenGroupSplitting | 1 | [JetMap/JetVanishing](JetVanishing.lean) → [Assembly/LinkingStatement](../../OpenGroupSplitting/Assembly/LinkingStatement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

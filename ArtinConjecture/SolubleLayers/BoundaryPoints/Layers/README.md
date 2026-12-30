@@ -16,17 +16,51 @@ One exit from this directory is [RegularElements](RegularElements.lean), importe
 
 [Layers/RegularElements](RegularElements.lean) → [BoundaryPoints/LayersAndTori](../LayersAndTori.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RegularElements.lean](RegularElements.lean#L119) at line 119
+## Statement of `mem_N`
 
-~~~lean
-theorem line_root {ν : Type} [Fintype ν] [DecidableEq ν] {φ : Matrix ν ν R} {ℓ} (h : IsLineMat 1 φ ℓ 0 0) :
-~~~
+In this directory, [Layers.RegularElements](RegularElements.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Tori.lean](Tori.lean#L248) at line 248
+- $( h : D . \mathsf{GK} )$
 
-~~~lean
-theorem norm_twist (𝒯 : Torus Y L) (ξ) {η} (h : L.IsReal η) (g) : ‖((𝒯.twist ξ * η) g : Qp p) - 1‖ < 1 := by
-~~~
+Here $\mathbf{N1}$ denotes `toAbsoluteGalois`.
+
+The conclusion is
+
+$$
+\uparrow h \in Y . N \leftrightarrow \mathbf{N1} \thinspace p \thinspace h = 1 \land Y . \rho \thinspace h = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_N
+    (h : D.GK) :
+    ↑h ∈ Y.N ↔ toAbsoluteGalois p h = 1 ∧ Y.ρ h = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["RegularElements"]
+    m2["BoundaryPoints.Tori"]
+    m3["Layers.Tori"]
+    m4["LayersAndTori"]
+    m5["Layer"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Layers.Basic](Basic.lean) · [Layers.RegularElements](RegularElements.lean) · [BoundaryPoints.Tori](../Tori.lean) · [Layers.Tori](Tori.lean) · [BoundaryPoints.LayersAndTori](../LayersAndTori.lean) · [ArtinFormalism.Layer](../ArtinFormalism/Layer.lean)
 
 ## Files here
 
@@ -60,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinFormalism | 1 | [Layers/RegularElements](RegularElements.lean) → [ArtinFormalism/Layer](../ArtinFormalism/Layer.lean) |
 | BoundaryRing | 1 | [Layers/Tori](Tori.lean) → [BoundaryRing/BoundaryFunction](../BoundaryRing/BoundaryFunction.lean) |
 | LocalPairing | 1 | [Layers/Tori](Tori.lean) → [LocalPairing/MomentBoundaryValues](../LocalPairing/MomentBoundaryValues.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [InertiaSection/Main](Main.lean) → [NonsplitLocalTheorem/Main](../Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `inertia_section_at_cusp`
 
-~~~lean
-theorem inertia_section_at_cusp : Ctx_Cut p := by
-~~~
+In this directory, [InertiaSection.Main](Main.lean#L11) gives the following theorem. Section variables and instances remain in scope.
 
-From [ActionAndMarking.lean](ActionAndMarking.lean#L69) at line 69
+Here $\mathbf{N1}$ denotes `Ctx_Cut`.
 
-~~~lean
-theorem inertia_section_eigen_homomorphism (π : E →* Γ) (ρ : InertiaOfOpenSubgroup p Γ →* MulAut π.ker) (s : InertiaOfOpenSubgroup p Γ →* E)
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inertia_section_at_cusp :
+    Ctx_Cut p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Weights"]
+    m1["InertiaSection.Main"]
+    m2["Assembly"]
+    m3["InertiaReduction"]
+    m4["NonsplitLocal<br/>Theorem.Main"]
+    m5["SetSectionData"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[InertiaSection.Weights](Weights.lean) · [InertiaSection.Main](Main.lean) · [ClosedSurfaceGroups.Assembly](../../ClosedSurfaceGroups/Assembly.lean) · [ClosedSurfaceGroups.InertiaReduction](../../ClosedSurfaceGroups/InertiaReduction.lean) · [NonsplitLocalTheorem.Main](../Main.lean) · [CrossedProductReduction.SetSectionData](../../WeakMarkings/CrossedProductReduction/SetSectionData.lean)
 
 ## Files here
 
@@ -62,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CuspidalSection | 2 | [InertiaSection/Main](Main.lean) → [CuspidalSection/CrossedProductReduction](../CuspidalSection/CrossedProductReduction.lean) |
 | NodalDataConverse | 2 | [InertiaSection/Weights](Weights.lean) → [GluedExtensionWeights/VertexGroupWeights](../../NodalDataConverse/GluedExtensionWeights/VertexGroupWeights.lean) |
 | ProPGrothendieckConjecture | 2 | [InertiaSection/ActionAndMarking](ActionAndMarking.lean) → [Weights/FreePresentation](../../../ProPGrothendieckConjecture/SurfaceGroupActions/GenusOneOnePuncture/Weights/FreePresentation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Line](Line.lean), imported by [SphereSpectrum/S
 
 [AdelicLine/Line](Line.lean) → [SphereTwists/Endomorphisms](../../SphereTwists/Endomorphisms.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Line.lean](Line.lean#L83) at line 83
+## Statement of `hl_mem`
 
-~~~lean
-theorem isLine {X : CMTypeData E p} {χ : Eˣ →* Witt p} (q : Kron.IsQuad X χ) : IsLine p E (half X.conn) ∧ IsLine p E (half X.connᶜ) := by
-~~~
+In this directory, [AdelicLine.Line](Line.lean#L22) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KroneckerPole.lean](KroneckerPole.lean#L187) at line 187
+- $( a : \mathsf{Af} \thinspace E )$
 
-~~~lean
-theorem top_ne [hp : Fact p.Prime] [CharP k p] {X : CMTypeData E p} {χ : Eˣ →* Witt p} {f : Witt p →+* k} (q : IsQuad X χ)
-~~~
+The conclusion is
+
+$$
+\mathsf{hl} \thinspace P \thinspace a \in \mathsf{lat} \thinspace P \leftrightarrow \forall w \in P , \mathsf{val} \thinspace w \thinspace a \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma hl_mem
+    (a : Af E) :
+    hl P a ∈ lat P ↔ ∀ w ∈ P, val w a ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RestrictionOfScalars"]
+    m1["Line"]
+    m2["Index"]
+    m3["KroneckerCocycle"]
+    m4["Endomorphisms"]
+    m5["AdelicSpheres"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[KroneckerClass.RestrictionOfScalars](../../../Complexes/KroneckerClass/RestrictionOfScalars.lean) · [AdelicLine.Line](Line.lean) · [Euler.Index](../../../Complexes/KroneckerClass/Euler/Index.lean) · [FayIdentity.KroneckerCocycle](../FayIdentity/KroneckerCocycle.lean) · [SphereTwists.Endomorphisms](../../SphereTwists/Endomorphisms.lean) · [SphereTwists.AdelicSpheres](../../SphereTwists/AdelicSpheres.lean)
 
 ## Files here
 
@@ -55,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SphereTwists | 3 | [AdelicLine/Line](Line.lean) → [SphereTwists/Endomorphisms](../../SphereTwists/Endomorphisms.lean) |
 | EisensteinKronecker | 2 | [AdelicLine/Line](Line.lean) → [Adeles/Characters](../../EisensteinKronecker/Adeles/Characters.lean) |
 | KroneckerKernel.lean | 2 | [AdelicLine/KroneckerPole](KroneckerPole.lean) → [PerfectRings/KroneckerKernel](../KroneckerKernel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

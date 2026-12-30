@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Movi
 
 [RegularDivisors/Main](Main.lean) → [MovingDivisors/Main](../Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Convergence.lean](Convergence.lean#L100) at line 100
+## Statement of `van_cases`
 
-~~~lean
-theorem tendsTo_iff_cork_hid_deviation (i : Integrable J) (p : 0 ≤ᵐ[volume] J) : TendsTo I J ↔ Tendsto (fun n => sheafCorank (I n)) atTop (𝓝 0) ∧
-~~~
+In this directory, [RegularDivisors.Sections](Sections.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Quantile.lean](Quantile.lean#L180) at line 180
+- $( J )$
 
-~~~lean
-theorem regularLaws {α : Type} (C : Constants L) (A : α → L.Sub Unit) : C.RegularLaws A where
-~~~
+The conclusion is
+
+$$
+( \forall k , \sigma . \mathsf{van} \thinspace k \thinspace J = \top ) \lor \exists I , ( \forall n , \sigma . \mathsf{Dom} \thinspace ( I \thinspace n ) ) \land \mathsf{TendsTo} \thinspace I \thinspace J
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem van_cases
+    (J) :
+    (∀ k, σ.van k J = ⊤) ∨ ∃ I, (∀ n, σ.Dom (I n)) ∧ TendsTo I J
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Operations"]
+    m1["Sections"]
+    m2["Basic"]
+    m3["Length"]
+    m4["Main"]
+    m5["RegularSections"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[RegularDivisors.Operations](Operations.lean) · [RegularDivisors.Sections](Sections.lean) · [RiemannRoch.Basic](../../RiemannRoch/Basic.lean) · [RegularDivisors.Length](Length.lean) · [BoxFunction.Main](../../Integers/BoxFunction/Main.lean) · [Curve.RegularSections](../../CurveSquare/Curve/RegularSections.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Integers | 3 | [RegularDivisors/Main](Main.lean) → [Integers/Main](../../Integers/Main.lean) |
 | CodesAndCurves | 2 | [RegularDivisors/Main](Main.lean) → [Rigidity/Main](../../CodesAndCurves/Rigidity/Main.lean) |
 | Kernel.lean | 2 | [RegularDivisors/Convergence](Convergence.lean) → [MovingDivisors/Kernel](../Kernel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

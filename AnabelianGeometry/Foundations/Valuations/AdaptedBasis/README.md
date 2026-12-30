@@ -16,17 +16,48 @@ One exit from this directory is [Discreteness](Discreteness.lean), imported by [
 
 [AdaptedBasis/Discreteness](Discreteness.lean) → [NormReciprocity/ProductOverZeros](../../ClassFieldTheory/NormReciprocity/ProductOverZeros.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Discreteness.lean](Discreteness.lean#L34) at line 34
+## Statement of `exists_max_valuation_coeff`
 
-~~~lean
-theorem discreteValuationBelow_holds : DiscreteValuationBelow := by
-~~~
+In this directory, [AdaptedBasis.LinearIndependence](LinearIndependence.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L23) at line 23
+- $( g : \iota \to F )$
 
-~~~lean
-theorem discreteValuationBlockMatrixForm_holds : DiscreteValuationBlockMatrixForm := by
-~~~
+- $( \mathsf{hg} : g \ne 0 )$
+
+The conclusion is
+
+$$
+\exists \mathsf{i0} , g \thinspace \mathsf{i0} \ne 0 \land \forall i , A . \mathsf{valuation} \thinspace ( g \thinspace i / g \thinspace \mathsf{i0} ) \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_max_valuation_coeff
+    (g : ι → F)
+    (hg : g ≠ 0) :
+    ∃ i0, g i0 ≠ 0 ∧ ∀ i, A.valuation (g i / g i0) ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LevelLemma"]
+    m1["LinearIndependence"]
+    m2["ReducedCoordinates"]
+    m3["ApproximatingElements"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[AdaptedBasis.LevelLemma](LevelLemma.lean) · [AdaptedBasis.LinearIndependence](LinearIndependence.lean) · [AdaptedBasis.ReducedCoordinates](ReducedCoordinates.lean) · [AdaptedBasis.ApproximatingElements](ApproximatingElements.lean)
 
 ## Files here
 
@@ -65,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ClassFieldTheory | 2 | [AdaptedBasis/Discreteness](Discreteness.lean) → [NormReciprocity/ProductOverZeros](../../ClassFieldTheory/NormReciprocity/ProductOverZeros.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

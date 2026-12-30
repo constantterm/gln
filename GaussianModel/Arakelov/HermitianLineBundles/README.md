@@ -16,17 +16,45 @@ One exit from this directory is [SmallForms](SmallForms.lean), imported by [Curr
 
 [HermitianLineBundles/SmallForms](SmallForms.lean) → [CycleModels/InfinitePlace](../Currents/CycleModels/InfinitePlace.lean) → … 12 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [SmallForms.lean](SmallForms.lean#L28) at line 28
+## Statement of `square_pos`
 
-~~~lean
-theorem IsAxes.isRegular : h.axes.graded.IsRegular := h.axes.isRegular fun D pos V _ c small z => by
-~~~
+In this directory, [HermitianLineBundles.Basic](Basic.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DivisionBySections.lean](DivisionBySections.lean#L59) at line 59
+- $\lbrace i \rbrace$
 
-~~~lean
-theorem Covers.divide {ν : Type} [Finite ν] (h : Y.Covers E V) {c : ℝ} (sec : Y.Sec D (algebraMap ℂ A (exp c))) (out : ∀ v ∉ V, D.2 v ≤ c)
-~~~
+The conclusion is
+
+$$
+0 \lt Y . \mathsf{square} \thinspace v \thinspace i \leftrightarrow \exists s , Y . \mathsf{block} \thinspace s = i \land v \thinspace s \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem square_pos
+    {i} :
+    0 < Y.square v i ↔ ∃ s, Y.block s = i ∧ v s ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Basic"]
+    m2["PeakSections"]
+    m3["GradedRing"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[HermitianLineBundles.Defs](Defs.lean) · [HermitianLineBundles.Basic](Basic.lean) · [HermitianLineBundles.PeakSections](PeakSections.lean) · [HermitianLineBundles.GradedRing](GradedRing.lean)
 
 ## Subdirectories
 
@@ -68,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Currents | 4 | [HermitianLineBundles/SmallForms](SmallForms.lean) → [CycleModels/InfinitePlace](../Currents/CycleModels/InfinitePlace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

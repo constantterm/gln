@@ -16,17 +16,53 @@ One exit from this directory is [BoundedSections](BoundedSections.lean), importe
 
 [StableFamilies/BoundedSections](BoundedSections.lean) → [VirtuallySolubleAction/Main](../../Main.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BoundedSections.lean](BoundedSections.lean#L15) at line 15
+## Statement of `forall_mem_union_iff_and`
 
-~~~lean
-theorem stableFamilies_of_noetherianFactorial (kr : BoundedRingNoetherianFactorial) (kp : PrimitivesFromValuesAndPairing) (ke : DeepGroupProperties) : YK' := by
-~~~
+In this directory, [StableFamilies.Coordinates](Coordinates.lean#L7) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Inclusion.lean](Inclusion.lean#L102) at line 102
+- $\lbrace A : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem stable_family_inclusion_of_lemmas (_bf : BoundedFunctionRingProperties) (_un : SpansStabiliseUniformly) (_ul : CommonConstituentsAreRare) (_yk : YK') (_pe : RisingFamiliesPersist) (ru : RU') : S…
-~~~
+- $\lbrace s \thinspace t : \mathsf{Set} \thinspace A \rbrace$
+
+- $\lbrace q : A \to \mathsf{Prop} \rbrace$
+
+The conclusion is
+
+$$
+( \forall a \in s \cup t , q \thinspace a ) \leftrightarrow ( \forall a \in s , q \thinspace a ) \land \forall a \in t , q \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem forall_mem_union_iff_and
+    {A : Type}
+    {s t : Set A}
+    {q : A → Prop} :
+    (∀ a ∈ s ∪ t, q a) ↔ (∀ a ∈ s, q a) ∧ ∀ a ∈ t, q a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CharacteristicSubgroup"]
+    m1["Coordinates"]
+    m2["BoundedSections"]
+    m3["Main"]
+    m4["Part02"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[StableFamilies.CharacteristicSubgroup](CharacteristicSubgroup.lean) · [StableFamilies.Coordinates](Coordinates.lean) · [StableFamilies.BoundedSections](BoundedSections.lean) · [VirtuallySolubleAction.Main](../../Main.lean) · [Lemmas.Part02](../../CompositionFactors/Lemmas/Part02.lean)
 
 ## Files here
 
@@ -67,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TriangularCocycles | 4 | [StableFamilies/CharacteristicSubgroup](CharacteristicSubgroup.lean) → [Lemmas/Part07](../../TriangularCocycles/Lemmas/Part07.lean) |
 | Pairs | 3 | [StableFamilies/BoundedSections](BoundedSections.lean) → [Pairs/GoodPair](../Pairs/GoodPair.lean) |
 | Splittings | 3 | [StableFamilies/BoundedSections](BoundedSections.lean) → [Splittings/GenericRanks](../../Splittings/GenericRanks.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

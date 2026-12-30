@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Threefold/Ordina
 
 [Brackets/Main](Main.lean) → [OrdinaryLines/Gluing](../../Threefold/OrdinaryLines/Gluing.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L11) at line 11
+## Statement of `diffAt_comp`
 
-~~~lean
-inductive Tented (B : Set X) : (X → ℝ) → Prop
-~~~
+In this directory, [Brackets.SecondOrder](SecondOrder.lean#L77) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OneVariety.lean](OneVariety.lean#L45) at line 45
+- $( U : \mathsf{SmoothOn} \thinspace H \thinspace u \thinspace S )$
 
-~~~lean
-theorem IsBrackets.rules (B : IsBrackets H d μ I) (W : IsWalls H d μ) : Rules H I := by
-~~~
+- $( a : \mathsf{ContDiff} \thinspace \mathbb{R} \thinspace \infty \thinspace \Phi )$
+
+The conclusion is
+
+$$
+\forall x \in S , \mathsf{DiffAt} \thinspace H \thinspace ( \Phi \thinspace \circ u ) \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem diffAt_comp
+    (U : SmoothOn H u S)
+    (a : ContDiff ℝ ∞ Φ) :
+    ∀ x ∈ S, DiffAt H (Φ ∘ u) x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConcaveDifferences"]
+    m1["SecondOrder"]
+    m2["IntersectionNumbers"]
+    m3["Squares"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Brackets.ConcaveDifferences](ConcaveDifferences.lean) · [Brackets.SecondOrder](SecondOrder.lean) · [Brackets.IntersectionNumbers](IntersectionNumbers.lean) · [Brackets.Squares](Squares.lean)
 
 ## Files here
 
@@ -66,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Concave | 3 | [Brackets/Main](Main.lean) → [Concave/Defs](../Concave/Defs.lean) |
 | Product | 1 | [Brackets/Main](Main.lean) → [Product/WallFamily](../Product/WallFamily.lean) |
 | Threefold | 1 | [Brackets/Main](Main.lean) → [OrdinaryLines/Gluing](../../Threefold/OrdinaryLines/Gluing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

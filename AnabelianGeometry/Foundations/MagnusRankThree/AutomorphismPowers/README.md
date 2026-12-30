@@ -16,17 +16,42 @@ One exit from this directory is [Main](Main.lean), imported by [MagnusRankThree/
 
 [AutomorphismPowers/Main](Main.lean) → [SymbolAction/Main](../SymbolAction/Main.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L19) at line 19
+## Statement of `two_sub_le_succ_sub_mul`
 
-~~~lean
-theorem s3actS4 : RaisingAutPowers := by
-~~~
+In this directory, [AutomorphismPowers.GeneratorWeight](GeneratorWeight.lean#L37) gives the following theorem. Section variables and instances remain in scope.
 
-From [GeneratorWeight.lean](GeneratorWeight.lean#L65) at line 65
+The conclusion is
 
-~~~lean
-theorem pow_prime_pow_move_sub_one_mem (hφ : Continuous φ)
-~~~
+$$
+\forall l , ( 1 + 1 ) - l \le ( w + 1 ) - w \cdot l
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem two_sub_le_succ_sub_mul :
+    ∀ l, (1 + 1) - l ≤ (w + 1) - w * l
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RaisesFiltrations"]
+    m1["GeneratorWeight"]
+    m2["AutomorphismPowers.Main"]
+    m3["SymbolAction.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[AutomorphismPowers.RaisesFiltrations](RaisesFiltrations.lean) · [AutomorphismPowers.GeneratorWeight](GeneratorWeight.lean) · [AutomorphismPowers.Main](Main.lean) · [SymbolAction.Main](../SymbolAction/Main.lean)
 
 ## Files here
 
@@ -60,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SymbolAction | 1 | [AutomorphismPowers/Main](Main.lean) → [SymbolAction/Main](../SymbolAction/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

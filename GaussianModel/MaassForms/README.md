@@ -16,17 +16,49 @@ One exit from this directory is [RichFields/Mixture](RichFields/Mixture.lean), i
 
 [RichFields/Mixture](RichFields/Mixture.lean) → [HardSubspaces/Defs](../LanglandsGroup/HardSubspaces/Defs.lean) → [LanglandsGroup/Statement](../LanglandsGroup/Statement.lean) → [Results/Definitions](../../Results/Definitions.lean) → [Results/All](../../Results/All.lean)
 
-From [RichFields/Mixture.lean](RichFields/Mixture.lean#L392) at line 392
+## Statement of `mem_block`
 
-~~~lean
-theorem _root_.GaussianFoundations.Galois.SubField.HasPackings.exists_uniform (h : k.HasPackings) (α : Type*) [Fintype α] [Nonempty α] (c : S.Countable) :
-~~~
+In this subtree, [Scales.BlockSwaps](HardSubspace/Scales/BlockSwaps.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AdicConstants/LargeMatrices/AllNumberFields.lean](AdicConstants/LargeMatrices/AllNumberFields.lean#L121) at line 121
+- $\lbrace p : \mathsf{Fin} \thinspace M \rbrace$
 
-~~~lean
-theorem exists_of_layers (Λ : ModelUltralimit 𝒰 L c L') (W : ∀ n, Wide τ (layer n) (L n)) (hc : ∀ n, c n = finrank ℚ (layer n) * (W n).unit) :
-~~~
+The conclusion is
+
+$$
+p \in \mathsf{block} \thinspace a \thinspace m \leftrightarrow a \le p \land p \lt a + m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_block
+    {p : Fin M} :
+    p ∈ block a m ↔ a ≤ p ∧ p < a + m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DoublingTower"]
+    m1["BlockSwaps"]
+    m2["SimultaneousFarFlags"]
+    m3["Cube"]
+    m4["SubspaceOnBits"]
+    m5["Exchanges"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Scales.DoublingTower](HardSubspace/Scales/DoublingTower.lean) · [Scales.BlockSwaps](HardSubspace/Scales/BlockSwaps.lean) · [Scales.SimultaneousFarFlags](HardSubspace/Scales/SimultaneousFarFlags.lean) · [Scales.Cube](HardSubspace/Scales/Cube.lean) · [Scales.SubspaceOnBits](HardSubspace/Scales/SubspaceOnBits.lean) · [Flags.Exchanges](HardSubspace/SeparatingFlags/Flags/Exchanges.lean)
 
 ## Subdirectories
 
@@ -82,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SteinbergForms | 177 | [RichFields/CompositumEmbedding](RichFields/CompositumEmbedding.lean) → [Model/FreeComposita](../SteinbergForms/Model/FreeComposita.lean) |
 | AllRanks | 145 | [HardSubspace/Separating](HardSubspace/Separating.lean) → [AmbientModel/Defs](../AllRanks/AmbientModel/Defs.lean) |
 | LanglandsGroup | 41 | [LargeMatrices/AllNumberFields](AdicConstants/LargeMatrices/AllNumberFields.lean) → [Models/Defs](../LanglandsGroup/Models/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

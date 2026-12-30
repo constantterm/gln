@@ -16,17 +16,50 @@ One exit from this directory is [Defs](Defs.lean), imported by [Algebraicity/Gau
 
 [Blinding/Defs](Defs.lean) → [Gauss/ProductReading](../Gauss/ProductReading.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L23) at line 23
+## Statement of `exists_support`
 
-~~~lean
-structure Pair (j : K.Hom N) (f : K.Hom M) where
-~~~
+In this directory, [Blinding.MeasureSupport](MeasureSupport.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L55) at line 55
+- $( c : \mathsf{IsClosed} \thinspace U )$
 
-~~~lean
-theorem Mod.inner_eq_zero_of_type_mem_support (cl : SeparablyClosed L.k) {Δ D} (t : IsTrue (Δ + (g.comp d).prim D)) (b : ∀ V, ⟪g.prim V, Δ⟫ = 0) {p : Pair j (g.comp d)}
-~~~
+- $( h : \mu \thinspace U \ne 0 )$
+
+The conclusion is
+
+$$
+\exists x \in \mu . \mathsf{support} , x \in U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_support
+    (c : IsClosed U)
+    (h : μ U ≠ 0) :
+    ∃ x ∈ μ.support, x ∈ U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompactInvariants"]
+    m1["MeasureSupport"]
+    m2["PointLaw"]
+    m3["FieldPairs"]
+    m4["FlatPoints"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Imaginaries.CompactInvariants](../../../Foundations/Nullstellensatz/Imaginaries/CompactInvariants.lean) · [Blinding.MeasureSupport](MeasureSupport.lean) · [Blinding.PointLaw](PointLaw.lean) · [Blinding.FieldPairs](FieldPairs.lean) · [Blinding.FlatPoints](FlatPoints.lean)
 
 ## Files here
 
@@ -67,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Gauss | 1 | [Blinding/Defs](Defs.lean) → [Gauss/ProductReading](../Gauss/ProductReading.lean) |
 | Main.lean | 1 | [Blinding/Main](Main.lean) → [Algebraicity/Main](../Main.lean) |
 | SteinbergForms | 1 | [Blinding/PointLaw](PointLaw.lean) → [Classes/PointDistribution](../../../SteinbergForms/Descent/Classes/PointDistribution.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

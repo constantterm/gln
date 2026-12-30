@@ -16,17 +16,47 @@ One exit from this directory is [FromTransfers](FromTransfers.lean), imported by
 
 [LanglandsGroupLocalParameters/FromTransfers](FromTransfers.lean) → [RankTwo/CombinedTheorems](../../../../../GaussianModel/RankTwo/CombinedTheorems.lean) → [RankTwo/SupplementaryTheorems](../../../../../GaussianModel/RankTwo/SupplementaryTheorems.lean) → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FromTransfers.lean](FromTransfers.lean#L4) at line 4
+## Statement of `H_iff`
 
-~~~lean
-theorem GeneralLinearForms.Langlands.completedLFunctionComparison_of_transfers : GeneralLinearForms.AdelicTransferComparison.Transfers → GeneralLinearForms.CompletedLFunctionComparison.Claim := fun t =>…
-~~~
+In this directory, [LanglandsGroupLocalParameters.CharacterCorrespondence](CharacterCorrespondence.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CompactSplitting.lean](CompactSplitting.lean#L107) at line 107
+- $( z : M . Z )$
 
-~~~lean
-theorem tiedCompact : AdelicTransferComparison.Transfers → ∃ D : LocalLanglandsTheory.Datum, D.IsLanglands ∧ LocalParameterCompatibility D ∧ Compact D := fun t => by
-~~~
+The conclusion is
+
+$$
+( \mathsf{datum} \thinspace \mathsf{dg} \thinspace P \thinspace e \thinspace \mathsf{he} ) . H \thinspace \varepsilon \thinspace z \leftrightarrow y^{-1} \cdot z \cdot y \in M . H \thinspace K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem H_iff
+    (z : M.Z) :
+    (datum dg P e he).H ε z ↔ y⁻¹ * z * y ∈ M.H K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RealPlaceDatum"]
+    m1["CharacterCorrespondence"]
+    m2["ComplexEmbeddings"]
+    m3["LabelledFrobenius"]
+    m4["DatumLaws"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LanglandsGroupLocalParameters.RealPlaceDatum](RealPlaceDatum.lean) · [LanglandsGroupLocalParameters.CharacterCorrespondence](CharacterCorrespondence.lean) · [LanglandsGroupLocalParameters.ComplexEmbeddings](ComplexEmbeddings.lean) · [LocalParameters.LabelledFrobenius](../../AutomorphicForms/LocalParameters/LabelledFrobenius.lean) · [LanglandsGroupLocalParameters.DatumLaws](DatumLaws.lean)
 
 ## Files here
 
@@ -72,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaussianModel | 1 | [LanglandsGroupLocalParameters/FromTransfers](FromTransfers.lean) → [RankTwo/CombinedTheorems](../../../../../GaussianModel/RankTwo/CombinedTheorems.lean) |
 | LanglandsGroupCovers | 1 | [LanglandsGroupLocalParameters/CompactSplitting](CompactSplitting.lean) → [LanglandsGroupCovers/Statement](../LanglandsGroupCovers/Statement.lean) |
 | Results | 1 | [LanglandsGroupLocalParameters/CompactSplitting](CompactSplitting.lean) → [LanglandsParameters/ComparisonStatement](../../../../../Results/Clauses/AutomorphicForms/LanglandsParameters/ComparisonStatement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [LatticeIdentification](LatticeIdentification.le
 
 [ChartSpecialFibre/LatticeIdentification](LatticeIdentification.lean) → [PatchedComplexes/Chart](../../../AllFields/EveryField/PatchedComplexes/Chart.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LatticeIdentification.lean](LatticeIdentification.lean#L302) at line 302
+## Statement of `le_units`
 
-~~~lean
-theorem zero' [Fintype ι] (valid : ∀ j, (g j).Valid p) (deep : ∀ j, Loc.IsDeep R (lev p (g j).w)) (two : IsUnit (2 : R))
-~~~
+In this directory, [ChartSpecialFibre.ChambersAtVertex](ChambersAtVertex.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ChambersAtVertex.lean](ChambersAtVertex.lean#L144) at line 144
+- $( \mathsf{hU} : \mathsf{IsTame} \thinspace U )$
 
-~~~lean
-theorem down_sym (hU : IsDeep Λ U) {ϖ : Fˣ} (hϖ : IsUniformizer ϖ) (I : Finset ι) :
-~~~
+The conclusion is
+
+$$
+U \le \mathsf{units} \thinspace F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_units
+    (hU : IsTame U) :
+    U ≤ units F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Completions"]
+    m1["ChambersAtVertex"]
+    m2["HeckeAlgebra"]
+    m3["SchwartzFramedFlags"]
+    m4["LatticeIdentification"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[IwahoriLevel.Completions](../../../AllFields/IwahoriLevel/Completions.lean) · [ChartSpecialFibre.ChambersAtVertex](ChambersAtVertex.lean) · [IwahoriLevel.HeckeAlgebra](../../../AllFields/IwahoriLevel/HeckeAlgebra.lean) · [IwahoriLevel.SchwartzFramedFlags](../../../AllFields/IwahoriLevel/SchwartzFramedFlags.lean) · [ChartSpecialFibre.LatticeIdentification](LatticeIdentification.lean)
 
 ## Files here
 
@@ -53,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [ChartSpecialFibre/LatticeIdentification](LatticeIdentification.lean) → [PatchedComplexes/Chart](../../../AllFields/EveryField/PatchedComplexes/Chart.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

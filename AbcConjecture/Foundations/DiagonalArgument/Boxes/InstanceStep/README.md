@@ -16,17 +16,47 @@ One exit from this directory is [BitCounts](BitCounts.lean), imported by [Diagon
 
 [InstanceStep/BitCounts](BitCounts.lean) → [Boxes/InstanceStep](../InstanceStep.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BitCounts.lean](BitCounts.lean#L81) at line 81
+## Statement of `ne_one`
 
-~~~lean
-lemma norm_le (hN : card J ≤ N) : card J * (2 * s) + card (TransferKind₂ x) * (C₁ * N * (s + w)) ≤
-~~~
+In this directory, [InstanceStep.Defs](Defs.lean#L51) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CutBound.lean](CutBound.lean#L66) at line 66
+- $\lbrace a : F \rbrace$
 
-~~~lean
-lemma name_bound (h1 : Supp A) (h5 : TrFlag Lc) {N : ℕ} (hN : card J ≤ N) {z : InstanceBitIndex J Kt T x w → F}
-~~~
+The conclusion is
+
+$$
+a \ne 1 \leftrightarrow a = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma ne_one
+    {a : F} :
+    a ≠ 1 ↔ a = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Transfer"]
+    m1["Defs"]
+    m2["FirstExpansion"]
+    m3["SecondExpansion"]
+    m4["InstanceStep"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Boxes.Transfer](../Transfer.lean) · [InstanceStep.Defs](Defs.lean) · [InstanceStep.FirstExpansion](FirstExpansion.lean) · [InstanceStep.SecondExpansion](SecondExpansion.lean) · [Boxes.InstanceStep](../InstanceStep.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | InstanceStep.lean | 3 | [InstanceStep/BitCounts](BitCounts.lean) → [Boxes/InstanceStep](../InstanceStep.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

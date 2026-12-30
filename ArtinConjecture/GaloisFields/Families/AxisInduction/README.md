@@ -16,17 +16,50 @@ One exit from this directory is [DiagonalCharacterSum](DiagonalCharacterSum.lean
 
 [AxisInduction/DiagonalCharacterSum](DiagonalCharacterSum.lean) → [HidaFamilies/HypothesisFreePart](../../Assembly/HidaFamilies/HypothesisFreePart.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DiagonalCharacterSum.lean](DiagonalCharacterSum.lean#L110) at line 110
+## Statement of `reps`
 
-~~~lean
-theorem ArtinGalois.Fam.InductionAtP.wd_holds : ArtinGalois.Fam.InductionAtP.DegreeOneCharacterTransport := ArtinGaloisProofs.WeilDeligneDiagonalSum.wd_aux
-~~~
+In this directory, [AxisInduction.PlacesAboveP](PlacesAboveP.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PlacesAboveP.lean](PlacesAboveP.lean#L111) at line 111
+- $( \mathsf{hK} : A . \mathsf{Mid} \thinspace K )$
 
-~~~lean
-theorem ArtinGalois.Fam.InductionAtP.placesOfCompositumAboveP_holds : ArtinGalois.Fam.InductionAtP.PlacesOfCompositumAboveP := by
-~~~
+- $( \mathsf{hw} : \forall g \in \mathsf{Gal} \thinspace K , A . \omega \thinspace g = 1 )$
+
+The conclusion is
+
+$$
+\exists s : \mathsf{ZMod} \thinspace B . p \to \mathsf{AbsGaloisRat} , \forall a , s \thinspace a \in \mathsf{Gal} \thinspace K \land A . \mathsf{cc} \thinspace ( s \thinspace a ) = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem reps
+    (hK : A.Mid K)
+    (hw : ∀ g ∈ Gal K, A.ω g = 1) :
+    ∃ s : ZMod B.p → AbsGaloisRat, ∀ a, s a ∈ Gal K ∧ A.cc (s a) = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["PlacesAboveP"]
+    m2["InducedRepresentation"]
+    m3["PlacesOverP"]
+    m4["HypothesisFreePart"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AxisInduction.Statements](Statements.lean) · [AxisInduction.PlacesAboveP](PlacesAboveP.lean) · [DescentBaseChange.InducedRepresentation](../../AutomorphicForms/DescentBaseChange/InducedRepresentation.lean) · [ParametersAboveP.PlacesOverP](../../AutomorphicForms/ParametersAboveP/PlacesOverP.lean) · [HidaFamilies.HypothesisFreePart](../../Assembly/HidaFamilies/HypothesisFreePart.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [AxisInduction/DiagonalCharacterSum](DiagonalCharacterSum.lean) → [HidaFamilies/HypothesisFreePart](../../Assembly/HidaFamilies/HypothesisFreePart.lean) |
 | AutomorphicForms | 1 | [AxisInduction/Statements](Statements.lean) → [ParametersAboveP/SplitDegree](../../AutomorphicForms/ParametersAboveP/SplitDegree.lean) |
 | GaloisRepresentations | 1 | [AxisInduction/DiagonalCharacterSum](DiagonalCharacterSum.lean) → [LocalGlobalCompatibility/Diagonalization](../../GaloisRepresentations/LocalGlobalCompatibility/Diagonalization.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

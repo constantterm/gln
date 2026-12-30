@@ -16,17 +16,48 @@ One exit from this directory is [KernelCochain](KernelCochain.lean), imported by
 
 [Operator/KernelCochain](KernelCochain.lean) → [TameConstantTerm/CocycleInBasis](../../../../AllFields/EveryField/Operators/TameConstantTerm/CocycleInBasis.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [KernelCochain.lean](KernelCochain.lean#L111) at line 111
+## Statement of `tw_eq`
 
-~~~lean
-theorem fubini_ex (h : Q.IsCochain 𝔠 d κ) (hA : IsUnit A) (hB : IsUnit B) (g : Good 𝔠 (subs FramedVertex.U τ) ϕ) {t : Pole p J → Matrix δ' δ R} (ht : Null t) :
-~~~
+In this directory, [Operator.RegularFunctions](RegularFunctions.lean#L104) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Coefficients.lean](Coefficients.lean#L102) at line 102
+- $( h : \forall x , \varphi \thinspace x \ne 0 \to \mathsf{IsUnit} \thinspace ( \mathsf{pr} \thinspace S \thinspace x ) )$
 
-~~~lean
-theorem not_spans {τ : List (GL (Fin N) K × GL (Fin N) K)} (h : ¬ Spans (τ.map Prod.snd)) : sInf (subs FramedVertex.U (τ.map Z.vx)) ≠ ⊥ :=
-~~~
+- $( c \thinspace x )$
+
+The conclusion is
+
+$$
+\mathsf{tw} \thinspace S \thinspace \varphi \thinspace f \thinspace c \thinspace x = f \thinspace ( c / \mathsf{dS} \thinspace S \thinspace x ) \cdot \varphi \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tw_eq
+    (h : ∀ x, φ x ≠ 0 → IsUnit (pr S x))
+    (c x) :
+    tw S φ f c x = f (c / dS S x) * φ x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Adeles"]
+    m1["RegularFunctions"]
+    m2["TameSchwartz"]
+    m3["Coefficients"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ZetaOperator.Adeles](../Adeles.lean) · [Operator.RegularFunctions](RegularFunctions.lean) · [ZetaOperator.TameSchwartz](../TameSchwartz.lean) · [Operator.Coefficients](Coefficients.lean)
 
 ## Files here
 
@@ -58,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllFields | 1 | [Operator/KernelCochain](KernelCochain.lean) → [TameConstantTerm/CocycleInBasis](../../../../AllFields/EveryField/Operators/TameConstantTerm/CocycleInBasis.lean) |
 | Operator.lean | 1 | [Operator/Coefficients](Coefficients.lean) → [ZetaOperator/Operator](../Operator.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

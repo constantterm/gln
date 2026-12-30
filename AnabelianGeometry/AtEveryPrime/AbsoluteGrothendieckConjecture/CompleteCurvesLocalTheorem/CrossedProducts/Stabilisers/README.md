@@ -16,17 +16,44 @@ One exit from this directory is [FreeChains](FreeChains.lean), imported by [Cros
 
 [Stabilisers/FreeChains](FreeChains.lean) → [Tower/Main](../Tower/Main.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [FreeChains.lean](FreeChains.lean#L127) at line 127
+## Statement of `levelSubgroup_add_le₂_atEveryPrime`
 
-~~~lean
-theorem freeness_of_limitSubgroupInProcyclic₄_atEveryPrime (hI : InAtEveryPrime p) (hNL : LevelMatricesCocycleAtEveryPrime p) (hPR : PairsPermuteClassesAtEveryPrime p) (hB0 : AncestorLimitsBaseLevelAtEv…
-~~~
+In this directory, [Stabilisers.CongruentCosets](CongruentCosets.lean#L57) gives the following theorem. Section variables and instances remain in scope.
 
-From [ProcyclicStabiliser.lean](ProcyclicStabiliser.lean#L108) at line 108
+The conclusion is
 
-~~~lean
-theorem limitSubgroupInProcyclic_of_large_depth_atEveryPrime (hI : InAtEveryPrime p) (hNL : LevelMatricesCocycleAtEveryPrime p) (hF : ApproximantFamilyExistsAtEveryPrime p) (hB0 : AncestorLimitsBaseLeve…
-~~~
+$$
+\forall ( e \thinspace j : \mathbb{N} ) , \Phi . V \thinspace ( j + e ) \le \Phi . V \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem levelSubgroup_add_le₂_atEveryPrime :
+    ∀ (e j : ℕ), Φ.V (j + e) ≤ Φ.V j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Tower"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.CompleteCurves<br/>LocalTheorem.CrossedProducts.Stabilisers.CongruentCosets"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.Complete<br/>CurvesLocalTheorem.CrossedProducts.Stabilisers.CongruentCosets"]
+    m3["IndexLowerBound"]
+    m4["FreeChainStabiliser"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Statements.Tower](../Statements/Tower.lean) · [Stabilisers.CongruentCosets](CongruentCosets.lean) · [Stabilisers.CongruentCosets](../../../../../AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/CrossedProducts/Stabilisers/CongruentCosets.lean) · [Stabilisers.IndexLowerBound](IndexLowerBound.lean) · [Stabilisers.FreeChainStabiliser](FreeChainStabiliser.lean)
 
 ## Files here
 
@@ -60,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Tower | 2 | [Stabilisers/FreeChains](FreeChains.lean) → [Tower/Main](../Tower/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

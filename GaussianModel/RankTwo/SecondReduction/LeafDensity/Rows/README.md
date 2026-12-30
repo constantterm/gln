@@ -16,17 +16,52 @@ One exit from this directory is [BezoutForProducts](BezoutForProducts.lean), imp
 
 [Rows/BezoutForProducts](BezoutForProducts.lean) → [LeafDensity/LatticeChart](../LatticeChart.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BezoutForProducts.lean](BezoutForProducts.lean#L53) at line 53
+## Statement of `exists_lift_angle`
 
-~~~lean
-theorem isPlain_plain [F.Principal] {α : Type} [Fintype α] {Y : Rules W} {p : α → Equiv.Perm Site} (d : Pairwise fun a b => Disjoint (p a '' Y.sites) (p b '' Y.sites))
-~~~
+In this directory, [Rows.UniformRows](UniformRows.lean#L71) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BezoutForPolynomials.lean](BezoutForPolynomials.lean#L182) at line 182
+- $( p : \mathsf{RayPrime} )$
 
-~~~lean
-theorem randomRows : RandomRows Λ A σ := fun _ p _ o => (h.rowBezout p (half_pos o)).mono fun _ k => k.mono fun _ ⟨E, e⟩ =>
-~~~
+- $( j : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\exists a : \mathsf{FldInt} , ( p . \mathsf{angle} \thinspace j ) . \mathsf{lift} = j \cdot p . \mathsf{inv} + a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_lift_angle
+    (p : RayPrime)
+    (j : ℕ) :
+    ∃ a : FldInt, (p.angle j).lift = j * p.inv + a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Points.Rows.Bezout"]
+    m1["UniformRows"]
+    m2["RandomRowLaw"]
+    m3["SmallErrors"]
+    m4["LeafDensity.Rows.Bezout"]
+    m5["MarkedPoints"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Rows.Bezout](../../../Points/Rows/Bezout.lean) · [Rows.UniformRows](UniformRows.lean) · [Rows.RandomRowLaw](../../../Points/Rows/RandomRowLaw.lean) · [LeafDensity.SmallErrors](../SmallErrors.lean) · [Rows.Bezout](Bezout.lean) · [JetsAtLongPoints.MarkedPoints](../JetsAtLongPoints/MarkedPoints.lean)
 
 ## Files here
 
@@ -67,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | JetsAtLongPoints | 2 | [Rows/MultiplesOfUniformiser](MultiplesOfUniformiser.lean) → [JetsAtLongPoints/Main](../JetsAtLongPoints/Main.lean) |
 | LatticeChart.lean | 1 | [Rows/BezoutForProducts](BezoutForProducts.lean) → [LeafDensity/LatticeChart](../LatticeChart.lean) |
 | Main.lean | 1 | [Rows/BezoutForPolynomials](BezoutForPolynomials.lean) → [LeafDensity/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

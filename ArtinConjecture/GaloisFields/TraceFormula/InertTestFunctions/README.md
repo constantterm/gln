@@ -16,17 +16,45 @@ One exit from this directory is [Unfolding](Unfolding.lean), imported by [Linear
 
 [InertTestFunctions/Unfolding](Unfolding.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Unfolding.lean](Unfolding.lean#L5) at line 5
+## Statement of `glIntegers_measure_univ_ne_zero_and_ne_top`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.InertUnfoldingInvariantMeasure.inertUnfoldingOfInvariantMeasure_holds : ArtinGalois.AutomorphicHeckeAnalysis.InertUnfoldingInvariantMeasure.InertUnfoldingOfI…
-~~~
+In this directory, [InertTestFunctions.UnfoldedIntegral](UnfoldedIntegral.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RieszRepresentation.lean](RieszRepresentation.lean#L22) at line 22
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.RieszLocalDistributionExistence.rieszI2_holds : ArtinGalois.AutomorphicHeckeAnalysis.RieszLocalDistributionExistence.RieszI2 := by
-~~~
+The conclusion is
+
+$$
+Q . \mathsf{Dx} . \mathsf{dk} \thinspace n \thinspace \mathsf{Set} . \mathsf{univ} \ne 0 \land Q . \mathsf{Dx} . \mathsf{dk} \thinspace n \thinspace \mathsf{Set} . \mathsf{univ} \ne \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem glIntegers_measure_univ_ne_zero_and_ne_top
+    (n : ℕ) :
+    Q.Dx.dk n Set.univ ≠ 0 ∧ Q.Dx.dk n Set.univ ≠ ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Unfi"]
+    m1["UnfoldedIntegral"]
+    m2["Unfolding"]
+    m3["Part01"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Parts.Unfi](../../Parts/Unfi.lean) · [InertTestFunctions.UnfoldedIntegral](UnfoldedIntegral.lean) · [InertTestFunctions.Unfolding](Unfolding.lean) · [Assembly.Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean)
 
 ## Files here
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SolubleLayers | 4 | [InertTestFunctions/Unfolding](Unfolding.lean) → [Unramified/Riesz](../../../SolubleLayers/AutomorphicForms/RankinSelberg/Unramified/Riesz.lean) |
 | Parts | 1 | [InertTestFunctions/MeasurableAction](MeasurableAction.lean) → [Parts/Unfi](../../Parts/Unfi.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

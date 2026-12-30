@@ -16,17 +16,52 @@ One exit from this directory is [Part06](Part06.lean), imported by [ReciprocityA
 
 [LemmasPart01/Part06](Part06.lean) → [Weights/WeightsAndLocalLaw](../../../../ProPReciprocityLaw/ReciprocityAtEveryPrime/Weights/WeightsAndLocalLaw.lean) → [ReciprocityAtEveryPrime/ProPReciprocityAtEveryPrime](../../../../ProPReciprocityLaw/ReciprocityAtEveryPrime/ProPReciprocityAtEveryPrime.lean) → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part06.lean](Part06.lean#L36) at line 36
+## Statement of `isOfFinOrder_of_weight_zero_atEveryPrime`
 
-~~~lean
-theorem characterNorm_of_normToRationals_atEveryPrime (kk : NormToRationalsAtEveryPrime) (te : MonodromyTensorLemmas.E.B.LayerRootLemma1AtEveryPrime) (ep : MonodromyTensorLemmas.E.B.LayerRootLemma2AtEve…
-~~~
+In this directory, [LemmasPart01.Part05](Part05.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part04.lean](Part04.lean#L11) at line 11
+- $( \mathsf{ar} : \mathbf{N1} . \mathbf{N2} )$
 
-~~~lean
-theorem hs_holds_atEveryPrime : B.HSAtEveryPrime := by
-~~~
+- $( e )$
+
+Here $\mathbf{N1}$ denotes `MeasureValuedCocycles`, $\mathbf{N2}$ denotes `CyclotomicArithmeticCondition`.
+
+The conclusion is
+
+$$
+\mathsf{IsOfFinOrder} \thinspace ( \theta \thinspace e )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isOfFinOrder_of_weight_zero_atEveryPrime
+    (ar : MeasureValuedCocycles.CyclotomicArithmeticCondition)
+    (e) :
+    IsOfFinOrder (θ e)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part08"]
+    m1["AtEveryPrime.ProPGrothendieck<br/>Conjecture.Monodromy.LemmasPart01.Part05"]
+    m2["SenFinitenessTheorem"]
+    m3["AnabelianGeometry.ProPGrothendieck<br/>Conjecture.Monodromy.LemmasPart01.Part05"]
+    m4["WeightsAndLocalLaw"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LemmasPart01.Part08](Part08.lean) · [LemmasPart01.Part05](Part05.lean) · [SenOperator.SenFinitenessTheorem](../../InfiniteGeometricImage/SenTheory/SenOperator/SenFinitenessTheorem.lean) · [LemmasPart01.Part05](../../../../ProPGrothendieckConjecture/Monodromy/LemmasPart01/Part05.lean) · [Weights.WeightsAndLocalLaw](../../../../ProPReciprocityLaw/ReciprocityAtEveryPrime/Weights/WeightsAndLocalLaw.lean)
 
 ## Files here
 
@@ -61,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ProPReciprocityLaw | 4 | [LemmasPart01/Part04](Part04.lean) → [Weights/WeightsAndLocalLaw](../../../../ProPReciprocityLaw/ReciprocityAtEveryPrime/Weights/WeightsAndLocalLaw.lean) |
 | LemmasPart05 | 1 | [LemmasPart01/Part09](Part09.lean) → [LemmasPart05/Main](../LemmasPart05/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

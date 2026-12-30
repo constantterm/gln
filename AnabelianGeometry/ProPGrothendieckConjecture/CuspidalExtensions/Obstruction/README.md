@@ -16,17 +16,51 @@ One exit from this directory is [LocalCharacter](LocalCharacter.lean), imported 
 
 [Obstruction/LocalCharacter](LocalCharacter.lean) → [Assembly/MovingCuspExistence](../Assembly/MovingCuspExistence.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalCharacter.lean](LocalCharacter.lean#L87) at line 87
+## Statement of `conj_mem_iff_of_normal`
 
-~~~lean
-theorem X0_of : X0 := by
-~~~
+In this directory, [Obstruction.FixedTupleFormula](FixedTupleFormula.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L6) at line 6
+- $\lbrace U : \mathsf{Subgroup} \thinspace F \rbrace$
 
-~~~lean
-theorem obstructionMeasureOnOrbits_of_noInvariantFunctional : CocyclePairingFunctionsMeasures → X0 → CocycleZeroOnStabilisersBounds → NoInvariantFunctional → CentralisersProcyclicMalnormal → HyperbolicS…
-~~~
+- $( h : U . \mathsf{Normal} )$
+
+- $( y \thinspace x : F )$
+
+The conclusion is
+
+$$
+\mathsf{MulAut} . \mathsf{conj} \thinspace y \thinspace x \in U \leftrightarrow x \in U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_mem_iff_of_normal
+    {U : Subgroup F}
+    (h : U.Normal)
+    (y x : F) :
+    MulAut.conj y x ∈ U ↔ x ∈ U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConjugationCocycles"]
+    m1["FixedTupleFormula"]
+    m2["ConjugatedTestFunction"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Obstruction.ConjugationCocycles](ConjugationCocycles.lean) · [Obstruction.FixedTupleFormula](FixedTupleFormula.lean) · [Obstruction.ConjugatedTestFunction](ConjugatedTestFunction.lean) · [Obstruction.Main](Main.lean)
 
 ## Files here
 
@@ -60,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 3 | [Obstruction/LocalCharacter](LocalCharacter.lean) → [Assembly/MovingCuspExistence](../Assembly/MovingCuspExistence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

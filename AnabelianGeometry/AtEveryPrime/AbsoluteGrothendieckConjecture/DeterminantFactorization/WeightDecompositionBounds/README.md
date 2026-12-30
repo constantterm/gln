@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [WeightDecompositionBounds/Main](Main.lean) → [DeterminantFactorization/AssociativityTheorem](../AssociativityTheorem.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `hi_main_atEveryPrime`
 
-~~~lean
-theorem hi_main_atEveryPrime : WeightOneFixedVectorAtEveryPrime p := by
-~~~
+In this directory, [WeightDecompositionBounds.Main](Main.lean#L13) gives the following theorem. Section variables and instances remain in scope.
 
-From [WeightOneBound.lean](WeightOneBound.lean#L15) at line 15
+Here $\mathbf{N1}$ denotes `WeightOneFixedVectorAtEveryPrime`.
 
-~~~lean
-theorem hi_th_atEveryPrime (hG : FreeProPGaloisHypothesesAtEveryPrime p H0 F ρ) (hW : OnlyWeightsZeroOne p ρ) : ∃ c : ℝ, ∀ (k : ℕ) (V : Subgroup F),
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hi_main_atEveryPrime :
+    WeightOneFixedVectorAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TransferSum"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>DeterminantFactorization.WeightDecompositionBounds.Main"]
+    m2["WeightOneBound"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>DeterminantFactorization.WeightDecompositionBounds.Main"]
+    m4["AssociativityTheorem"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[WeightDecompositionBounds.TransferSum](TransferSum.lean) · [WeightDecompositionBounds.Main](Main.lean) · [WeightDecompositionBounds.WeightOneBound](WeightOneBound.lean) · [WeightDecompositionBounds.Main](../../../../AbsoluteGrothendieckConjecture/DeterminantFactorization/WeightDecompositionBounds/Main.lean) · [DeterminantFactorization.AssociativityTheorem](../AssociativityTheorem.lean)
 
 ## Files here
 
@@ -58,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AssociativityTheorem.lean | 1 | [WeightDecompositionBounds/Main](Main.lean) → [DeterminantFactorization/AssociativityTheorem](../AssociativityTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

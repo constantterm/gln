@@ -16,17 +16,49 @@ One exit from this directory is [TaylorSeries](TaylorSeries.lean), imported by [
 
 [Legs/TaylorSeries](TaylorSeries.lean) → [FibreToQuadrics/AlongPath](../../Congruence/FibreToQuadrics/AlongPath.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TaylorSeries.lean](TaylorSeries.lean#L67) at line 67
+## Statement of `size_mul_le`
 
-~~~lean
-theorem exc_lim_eq_genericExcess : exc (F.limit.lim fun i => A (σ i)) (F.limit.lim fun i => B (σ i)) = Square.genericExcess A B :=
-~~~
+In this directory, [Legs.Twist](Twist.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ScalingInvariantBalance.lean](ScalingInvariantBalance.lean#L40) at line 40
+- $( m \thinspace u : \mathsf{Member} )$
 
-~~~lean
-theorem Sample.Poised.balanced {Q : Sample S f} {w : Weight Q.P} (h : Q.Poised w) : Q.Balanced w := by
-~~~
+The conclusion is
+
+$$
+( m \cdot u ) . \mathsf{size} \le m . \mathsf{size} \cdot u . \mathsf{size}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem size_mul_le
+    (m u : Member) :
+    (m * u).size ≤ m.size * u.size
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ScalingInvariantBalance"]
+    m1["Twist"]
+    m2["Symmetry"]
+    m3["Main"]
+    m4["GenericCuts"]
+    m5["BaseProducts"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Legs.ScalingInvariantBalance](ScalingInvariantBalance.lean) · [Legs.Twist](Twist.lean) · [Values.Symmetry](../Values/Symmetry.lean) · [Legs.Main](Main.lean) · [Ruled.GenericCuts](../Ruled/GenericCuts.lean) · [Scaling.BaseProducts](../../SignComparison/Twist/Scaling/BaseProducts.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Congruence | 4 | [Legs/CanonicalQuadrics](CanonicalQuadrics.lean) → [Congruence/Defs](../../Congruence/Defs.lean) |
 | SignComparison | 4 | [Legs/CanonicalQuadrics](CanonicalQuadrics.lean) → [NearClasses/Defs](../../SignComparison/NearClasses/Defs.lean) |
 | Heights | 3 | [Legs/PrimeLaws](PrimeLaws.lean) → [Sizes/PrimeMeans](../../Heights/Sizes/PrimeMeans.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

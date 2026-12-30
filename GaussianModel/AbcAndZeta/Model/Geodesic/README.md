@@ -16,17 +16,47 @@ One exit from this directory is [Liouville](Liouville.lean), imported by [Gaussi
 
 [Geodesic/Liouville](Liouville.lean) → [Spreading/Basic](../Gaussian/Spreading/Basic.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Liouville.lean](Liouville.lean#L56) at line 56
+## Statement of `exists_le_mean`
 
-~~~lean
-theorem exists_obeysLiouville (O : Type) [NormedDomain O] :
-~~~
+In this directory, [Geodesic.RandomPoint](RandomPoint.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L136) at line 136
+- $( x : \mathsf{RandomPoint} \thinspace \mathbb{R} )$
 
-~~~lean
-theorem exists_mul_norm_le : ∃ c > 0, ∀ p, c * ‖p‖ ≤ F.norm p := by
-~~~
+The conclusion is
+
+$$
+\exists \omega , x \thinspace \omega \le \mathsf{mean} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_le_mean
+    (x : RandomPoint ℝ) :
+    ∃ ω, x ω ≤ mean x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LogBounds"]
+    m1["RandomPoint"]
+    m2["Smoothing"]
+    m3["Existence"]
+    m4["Convexity"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Tensor.LogBounds](../../NonTreeFunctional/Tensor/LogBounds.lean) · [Geodesic.RandomPoint](RandomPoint.lean) · [ValuedPoints.Smoothing](ValuedPoints/Smoothing.lean) · [NormedPlane.Existence](NormedPlane/Existence.lean) · [Geodesic.Convexity](Convexity.lean)
 
 ## Subdirectories
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Gaussian | 2 | [Geodesic/Liouville](Liouville.lean) → [Spreading/Basic](../Gaussian/Spreading/Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

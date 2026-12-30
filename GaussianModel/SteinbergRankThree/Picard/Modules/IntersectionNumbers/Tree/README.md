@@ -16,11 +16,52 @@ One exit from this directory is [LaminationFrames](LaminationFrames.lean), impor
 
 [Tree/LaminationFrames](LaminationFrames.lean) → [Modules/RescalingLimit](../../RescalingLimit.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [LaminationFrames.lean](LaminationFrames.lean#L88) at line 88
+## Statement of `up_forest`
 
-~~~lean
-theorem eventually_remainders : ∀ᶠ V in (𝓝 (1 : 𝔾)).smallSets, ∀ᶠ b : ℝ in atTop, (Frames.mk (frames K) b V).Remainders :=
-~~~
+In a related module on the import path, [Ranks.UpperBound](../../../WildClass/Trees/Ranks/UpperBound.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace b \rbrace$
+
+- $( n : b \ne F . \mathsf{root} )$
+
+The conclusion is
+
+$$
+F . \mathsf{forest} . \mathsf{up} \thinspace b = . \mathsf{inl} \thinspace ( F . \mathsf{up} \thinspace b )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem up_forest
+    {b}
+    (n : b ≠ F.root) :
+    F.forest.up b = .inl (F.up b)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UpperBound"]
+    m1["LaminationFrames"]
+    m2["Frame"]
+    m3["Frames"]
+    m4["Tree"]
+    m5["RescalingLimit"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m4 --> m1
+    m1 --> m5
+```
+
+[Ranks.UpperBound](../../../WildClass/Trees/Ranks/UpperBound.lean) · [Tree.LaminationFrames](LaminationFrames.lean) · [Diagonals.Frame](../../../../Lamination/Diagonals/Frame.lean) · [Forests.Frames](../../../../Lamination/Forests/Frames.lean) · [IntersectionNumbers.Tree](../Tree.lean) · [Modules.RescalingLimit](../../RescalingLimit.lean)
 
 ## Files here
 
@@ -47,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RescalingLimit.lean | 1 | [Tree/LaminationFrames](LaminationFrames.lean) → [Modules/RescalingLimit](../../RescalingLimit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

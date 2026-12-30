@@ -16,17 +16,42 @@ One exit from this directory is [Main](Main.lean), imported by [Polynomials/Sect
 
 [Distributions/Main](Main.lean) → [Sections/Main](../Sections/Main.lean) → … 12 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L68) at line 68
+## Statement of `mem_proj`
 
-~~~lean
-theorem exists_isFibre {𝒦 : Set Addrˣ} (c : IsCompact 𝒦) (B : ℝ) : ∃ C, ∀ {F : Type} [NontriviallyNormedField F] [NormedAlgebra ℚ_[ℓ] F]
-~~~
+In this directory, [Distributions.Operators](Operators.lean#L30) gives the following theorem. Section variables and instances remain in scope.
 
-From [Jets.lean](Jets.lean#L52) at line 52
+The conclusion is
 
-~~~lean
-theorem isPoly_act (h : IsPolyMatrix z w f) (_ : 0 < w) : (T.jets hz g).IsPoly w (T.act z R d f) :=
-~~~
+$$
+x \in ( T . \mathsf{proj} \thinspace g \thinspace c \thinspace t ) . \mathsf{range} \leftrightarrow T . \mathsf{proj} \thinspace g \thinspace c \thinspace t \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_proj :
+    x ∈ (T.proj g c t).range ↔ T.proj g c t x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PolynomialMultiplication"]
+    m1["Operators"]
+    m2["Jets"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Distributions.PolynomialMultiplication](PolynomialMultiplication.lean) · [Distributions.Operators](Operators.lean) · [Distributions.Jets](Jets.lean) · [Distributions.Main](Main.lean)
 
 ## Files here
 
@@ -59,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Sections | 3 | [Distributions/Main](Main.lean) → [Sections/Main](../Sections/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

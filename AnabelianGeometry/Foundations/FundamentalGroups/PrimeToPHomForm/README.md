@@ -16,17 +16,50 @@ One exit from this directory is [CharacterSumHurwitzRigidity](CharacterSumHurwit
 
 [PrimeToPHomForm/CharacterSumHurwitzRigidity](CharacterSumHurwitzRigidity.lean) → [OrdinaryCharacters/KummerWords](../../LFunctions/OrdinaryCharacters/KummerWords.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CharacterSumHurwitzRigidity.lean](CharacterSumHurwitzRigidity.lean#L11) at line 11
+## Statement of `genusGeTwo_iff`
 
-~~~lean
-def CharacterSumFiniteAbelian : Prop :=
-~~~
+In a related module on the import path, [MainTheorem.FunctionFieldStatement](../../FinitenessOfRationalPoints/MainTheorem/FunctionFieldStatement.lean#L67) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteFieldModels.lean](FiniteFieldModels.lean#L11) at line 11
+- $\lbrace g : \mathbb{Z} \rbrace$
 
-~~~lean
-def ExistsModelOverFiniteField : Prop :=
-~~~
+- $( \mathsf{hg} : \mathsf{IsGenus} \thinspace K \thinspace F \thinspace g )$
+
+The conclusion is
+
+$$
+\mathsf{GenusGeTwo} \thinspace K \thinspace F \leftrightarrow 2 \le g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem genusGeTwo_iff
+    {g : ℤ}
+    (hg : IsGenus K F g) :
+    GenusGeTwo K F ↔ 2 ≤ g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FunctionFieldStatement"]
+    m1["CharacterSum<br/>HurwitzRigidity"]
+    m2["KummerWords"]
+    m3["DegreeZeroClasses"]
+    m4["RationalFunctionSubfield"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m0 --> m4
+```
+
+[MainTheorem.FunctionFieldStatement](../../FinitenessOfRationalPoints/MainTheorem/FunctionFieldStatement.lean) · [PrimeToPHomForm.CharacterSumHurwitzRigidity](CharacterSumHurwitzRigidity.lean) · [OrdinaryCharacters.KummerWords](../../LFunctions/OrdinaryCharacters/KummerWords.lean) · [DivisorClasses.DegreeZeroClasses](../../FinitenessOfRationalPoints/DivisorClasses/DegreeZeroClasses.lean) · [RiemannRoch.RationalFunctionSubfield](../../Curves/Curves/RiemannRoch/RationalFunctionSubfield.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LFunctions | 4 | [PrimeToPHomForm/CharacterSumHurwitzRigidity](CharacterSumHurwitzRigidity.lean) → [OrdinaryCharacters/KummerWords](../../LFunctions/OrdinaryCharacters/KummerWords.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

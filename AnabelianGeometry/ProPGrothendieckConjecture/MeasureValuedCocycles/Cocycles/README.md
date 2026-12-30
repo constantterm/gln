@@ -16,17 +16,52 @@ One exit from this directory is [Part06](Part06.lean), imported by [MeasureValue
 
 [Cocycles/Part06](Part06.lean) → [Assembly/Measures](../Assembly/Measures.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part06.lean](Part06.lean#L7) at line 7
+## Statement of `padicInt_ext_toZModPow`
 
-~~~lean
-theorem kummer_intermediate_field : KummerIntermediateField := by
-~~~
+In this directory, [Cocycles.ReductionOfContinuousFunction](ReductionOfContinuousFunction.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CharacterCongruenceSubgroup.lean](CharacterCongruenceSubgroup.lean#L21) at line 21
+- $\lbrace a \thinspace b : \mathbb{Z} \mathbf{N1} [ p ] \rbrace$
 
-~~~lean
-theorem local_cocycle_lemma_of_lemmas : LocallyConstantContinuousLift → CocycleIntegration → LocalCocycleLemma := by
-~~~
+- $( h : \forall k , \mathsf{PadicInt} . \mathsf{toZModPow} \thinspace k \thinspace a = \mathsf{PadicInt} . \mathsf{toZModPow} \thinspace k \thinspace b )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+a = b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem padicInt_ext_toZModPow
+    {a b : ℤ_[p]}
+    (h : ∀ k, PadicInt.toZModPow k a = PadicInt.toZModPow k b) :
+    a = b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PadicContinuity"]
+    m1["ReductionOf<br/>ContinuousFunction"]
+    m2["Cocycles"]
+    m3["Character<br/>CongruenceSubgroup"]
+    m4["Measures"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Measures.PadicContinuity](../Measures/PadicContinuity.lean) · [Cocycles.ReductionOfContinuousFunction](ReductionOfContinuousFunction.lean) · [Statements.Cocycles](../Statements/Cocycles.lean) · [Cocycles.CharacterCongruenceSubgroup](CharacterCongruenceSubgroup.lean) · [Assembly.Measures](../Assembly/Measures.lean)
 
 ## Files here
 
@@ -69,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RestrictedRamification | 3 | [Cocycles/Part06](Part06.lean) → [KummerCharacters/RootsOfUnity](../../RestrictedRamification/KummerCharacters/RootsOfUnity.lean) |
 | FourPuncturedLine | 1 | [Cocycles/Part07](Part07.lean) → [FourPuncturedLine/AffineAction](../../FourPuncturedLine/AffineAction.lean) |
 | InfiniteGeometricImage | 1 | [Cocycles/Part07](Part07.lean) → [GraphsOfSurfaceGroups/DecompositionGroupTheorem](../../InfiniteGeometricImage/GraphsOfSurfaceGroups/DecompositionGroupTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

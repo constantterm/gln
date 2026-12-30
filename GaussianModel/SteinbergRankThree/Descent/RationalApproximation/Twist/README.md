@@ -16,17 +16,60 @@ One exit from this directory is [Main](Main.lean), imported by [Descent/Rational
 
 [Twist/Main](Main.lean) → [RationalApproximation/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L101) at line 101
+## Statement of `step`
 
-~~~lean
-theorem twist (large : Tendsto u (hyperfilter ℕ) atTop)
-~~~
+In this directory, [Twist.SparseSystems](SparseSystems.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Evenness.lean](Evenness.lean#L90) at line 90
+- $\lbrace N \thinspace B \thinspace R \thinspace J \rbrace$
 
-~~~lean
-theorem tendsto_hull_mul {α : Type*} {f : Filter α} {V : α → ∀ n, Sys (Ω n)} {a : α → Fin 2 → ℝ} (x : 𝓕.Over X) (v : ∀ j, 𝓕.Box (V j) (a j))
-~~~
+- $( b : \mathsf{Cover} . \mathsf{Casts} \thinspace j \thinspace N \thinspace B )$
+
+- $( \mathsf{lo} : j \thinspace J \le N )$
+
+- $( \mathsf{hi} : N \le j \thinspace R )$
+
+- $( \mathsf{t0} : 0 \lt t )$
+
+- $( \mathsf{t1} : t \lt 1 )$
+
+The conclusion is
+
+$$
+J \le B \thinspace t \land B \thinspace t \le R \land \mathsf{exc} \thinspace N \thinspace ( j \thinspace ( B \thinspace t ) ) \le t \cdot ( \mathsf{rk} \thinspace R - \mathsf{rk} \thinspace ( B \thinspace t ) ) \land \forall Z , t \cdot \mathsf{exc} \thinspace ( B \thinspace t ) \thinspace Z \le \mathsf{exc} \thinspace N \thinspace ( j \thinspace Z )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem step
+    {N B R J}
+    (b : Cover.Casts j N B)
+    (lo : j J ≤ N)
+    (hi : N ≤ j R)
+    (t0 : 0 < t)
+    (t1 : t < 1) :
+    J ≤ B t ∧ B t ≤ R ∧ exc N (j (B t)) ≤ t * (rk R - rk (B t)) ∧ ∀ Z, t * exc (B t) Z ≤ exc N (j Z)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PieceSections"]
+    m1["SparseSystems"]
+    m2["Twist.Main"]
+    m3["Rational<br/>Approximation.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Pieces.PieceSections](../Pieces/PieceSections.lean) · [Twist.SparseSystems](SparseSystems.lean) · [Twist.Main](Main.lean) · [RationalApproximation.Main](../Main.lean)
 
 ## Files here
 
@@ -56,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Twist/Main](Main.lean) → [RationalApproximation/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [IntegralAutomorphisms](IntegralAutomorphisms.le
 
 [Congruences/IntegralAutomorphisms](IntegralAutomorphisms.lean) → [Adic/DifferentialOperators](../../Theta/Adic/DifferentialOperators.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IntegralAutomorphisms.lean](IntegralAutomorphisms.lean#L136) at line 136
+## Statement of `coeff_le`
 
-~~~lean
-theorem of_law (G : Law ι K) (m : Maps v 1 1 G.add) (e : ∀ i, G.add.pull (L i) = (Germ.proj .inl).pull (L i) + (Germ.proj .inr).pull (L i)) :
-~~~
+In this directory, [Congruences.PolydiscBounds](PolydiscBounds.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InertPrimeExchange.lean](InertPrimeExchange.lean#L131) at line 131
+- $( h : \mathbf{N1} \thinspace v \thinspace 1 \thinspace c \thinspace f )$
 
-~~~lean
-theorem Exchange.specialises (α : Type) [Finite α] (s') (δ0 : 0 < δ) (δ1 : δ ≤ 1) : ∀ᶠ ε in 𝓝[>] 0, ∀ x : Problem D Ix α, x.A = point s' → x.frame = 1 → Columns x.H →
-~~~
+Here $\mathbf{N1}$ denotes `IsBoundedOnPolydisc`.
+
+The conclusion is
+
+$$
+\forall d , v \thinspace ( \mathsf{coeff} \thinspace d \thinspace f ) \le c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coeff_le
+    (h : IsBoundedOnPolydisc v 1 c f) :
+    ∀ d, v (coeff d f) ≤ c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FormalMaps"]
+    m1["PolydiscBounds"]
+    m2["IntegralAutomorphisms"]
+    m3["PartialFrobeniusNorms"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[FormalGroups.FormalMaps](../../AbelianVarieties/FormalGroups/FormalMaps.lean) · [Congruences.PolydiscBounds](PolydiscBounds.lean) · [Congruences.IntegralAutomorphisms](IntegralAutomorphisms.lean) · [Congruences.PartialFrobeniusNorms](PartialFrobeniusNorms.lean)
 
 ## Files here
 
@@ -80,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Crossing | 1 | [Congruences/Product](Product.lean) → [Fibres/FrobeniusIsogenyCongruence](../../Crossing/Fibres/FrobeniusIsogenyCongruence.lean) |
 | Heights | 1 | [Congruences/InertPrimeExchange](InertPrimeExchange.lean) → [Points/InertPrimeExchange](../Heights/Points/InertPrimeExchange.lean) |
 | Local | 1 | [Congruences/IntegralAutomorphisms](IntegralAutomorphisms.lean) → [ThetaSections/TorsionPointMeans](../../Local/ThetaSections/TorsionPointMeans.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

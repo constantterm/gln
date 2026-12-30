@@ -16,17 +16,42 @@ One exit from this directory is [LargePrime](LargePrime.lean), imported by [Cong
 
 [LeadingTerms/LargePrime](LargePrime.lean) → [Fibre/FarSubsystems](../FarSubsystems.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LargePrime.lean](LargePrime.lean#L10) at line 10
+## Statement of `le_iff`
 
-~~~lean
-theorem hasLeads (𝒜 : 𝒢.AtPrime F) (e : (𝒜.emb 0).comp j = f) (fits : F.surface.Fits (F.sample R f))
-~~~
+In this directory, [LeadingTerms.ChangeOfBasis](ChangeOfBasis.lean#L17) gives the following theorem. Section variables and instances remain in scope.
 
-From [UpperBounds.lean](UpperBounds.lean#L10) at line 10
+The conclusion is
 
-~~~lean
-structure Absorbed (𝒦 : Kinds φ) (X : ℕ → Frame K Q.P) (Z : ℕ → Samp K.Res Q.P) : Prop where
-~~~
+$$
+p . \varphi . \mathsf{act} \thinspace U \le p . \varphi . \mathsf{act} \thinspace V \leftrightarrow U \le V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_iff :
+    p.φ.act U ≤ p.φ.act V ↔ U ≤ V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NearlyCompleteLattices"]
+    m1["ChangeOfBasis"]
+    m2["Charts"]
+    m3["BoundedBasis"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LeadingTerms.NearlyCompleteLattices](NearlyCompleteLattices.lean) · [LeadingTerms.ChangeOfBasis](ChangeOfBasis.lean) · [GaussFibre.Charts](../GaussFibre/Charts.lean) · [LeadingTerms.BoundedBasis](BoundedBasis.lean)
 
 ## Subdirectories
 
@@ -74,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FarSubsystems.lean | 1 | [LeadingTerms/LargePrime](LargePrime.lean) → [Fibre/FarSubsystems](../FarSubsystems.lean) |
 | GaussFibre | 1 | [LeadingTerms/UpperBounds](UpperBounds.lean) → [HullPreservation/UniformFrameSequence](../GaussFibre/HullPreservation/UniformFrameSequence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

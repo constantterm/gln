@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Automorphy/Twist
 
 [Spectral/Main](Main.lean) → [Twists/Main](../Main.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L104) at line 104
+## Statement of `exists_ne_zero`
 
-~~~lean
-theorem smallPoincare (bad : AreBadPrimes E M p) (ha : IsUnitary a) (ν : ℕ) :
-~~~
+In this directory, [Spectral.Weight](Weight.lean#L83) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ShintaniProduct.lean](ShintaniProduct.lean#L128) at line 128
+- $( h \kappa : \kappa \in \mathsf{Icc} \thinspace a \thinspace b )$
 
-~~~lean
-theorem isUnitCell (std : ψ.χ = psi E) (hr : r ≠ 0) : IsUnitCell M (cells ψ M (0 : Place E → Fin r → ℂ)) where
-~~~
+- $( h \kappa^{\prime} : \kappa^{\prime} \in \mathsf{Icc} \thinspace a \thinspace b )$
+
+- $( \mathsf{ne} : F \thinspace \kappa^{\prime} \ne 0 )$
+
+The conclusion is
+
+$$
+\exists t , \mathsf{lineIntegral} \thinspace F \thinspace \kappa \thinspace t \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ne_zero
+    (hκ : κ ∈ Icc a b)
+    (hκ' : κ' ∈ Icc a b)
+    (ne : F κ' ≠ 0) :
+    ∃ t, lineIntegral F κ t ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Weight"]
+    m1["HeckeEigenvalue"]
+    m2["Main"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[Spectral.Weight](Weight.lean) · [Spectral.HeckeEigenvalue](HeckeEigenvalue.lean) · [Spectral.Main](Main.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Lift | 1 | [Spectral/ShintaniProduct](ShintaniProduct.lean) → [Lift/TestFunctionProduct](../Lift/TestFunctionProduct.lean) |
 | Main.lean | 1 | [Spectral/Main](Main.lean) → [Twists/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

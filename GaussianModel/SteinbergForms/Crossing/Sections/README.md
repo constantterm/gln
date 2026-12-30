@@ -16,17 +16,50 @@ One exit from this directory is [Kunneth](Kunneth.lean), imported by [Crossing/V
 
 [Sections/Kunneth](Kunneth.lean) → [Vectors/ComponentVector](../Vectors/ComponentVector.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Kunneth.lean](Kunneth.lean#L53) at line 53
+## Statement of `full_mul`
 
-~~~lean
-theorem exists_vector [HasRationals K] (A : Acting S q Y Z) (ℓ : Line F W) (room : Room S U W Y) (three : 2 < n) (long : max n (2 * G.m) < L) (s : μ.Starts L E w t ℓ.ω)
-~~~
+In this directory, [Sections.DenominatorIdeal](DenominatorIdeal.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CycleTerms.lean](CycleTerms.lean#L29) at line 29
+- $( h : \mathsf{Tends} \thinspace l \thinspace 1 \thinspace u )$
 
-~~~lean
-theorem Late.of_cyc [S.Smooth] {y : Cyc (FieldUltrapower 𝒰 K) F} {w} {term : ℕ → K.Sub Unit} (b : y.IsBundle ((udiag 𝒰 K).compPartialFieldEmb j) w) (e : ulim 𝒰 term = y.rel) :
-~~~
+- $\lbrace r \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{Tends} \thinspace l \thinspace r \thinspace ( u \cdot x ) \leftrightarrow \mathsf{Tends} \thinspace l \thinspace r \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem full_mul
+    (h : Tends l 1 u)
+    {r} :
+    Tends l r (u * x) ↔ Tends l r x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Projectors"]
+    m1["DenominatorIdeal"]
+    m2["RationalFlags"]
+    m3["Defs"]
+    m4["LimitTerms"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Sections.Projectors](Projectors.lean) · [Sections.DenominatorIdeal](DenominatorIdeal.lean) · [Sections.RationalFlags](RationalFlags.lean) · [FractionRing.Defs](../../HodgeMetric/FractionRing/Defs.lean) · [Sections.LimitTerms](LimitTerms.lean)
 
 ## Files here
 
@@ -90,5 +123,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Vectors | 5 | [Sections/Kunneth](Kunneth.lean) → [Vectors/ComponentVector](../Vectors/ComponentVector.lean) |
 | Averaging | 2 | [Sections/FibreSplitting](FibreSplitting.lean) → [Averaging/CycleTerms](../Averaging/CycleTerms.lean) |
 | Fibres | 2 | [Sections/CycleTerms](CycleTerms.lean) → [Fibres/Main](../Fibres/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

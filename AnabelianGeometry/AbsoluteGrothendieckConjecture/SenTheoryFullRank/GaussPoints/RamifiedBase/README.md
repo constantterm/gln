@@ -16,17 +16,51 @@ One exit from this directory is [RadiusChoice](RadiusChoice.lean), imported by [
 
 [RamifiedBase/RadiusChoice](RadiusChoice.lean) → [GaussPointBase/Main](../../../OpenGroupSplitting/GaussPointBase/Main.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [RadiusChoice.lean](RadiusChoice.lean#L81) at line 81
+## Statement of `rootOfPPadicComplex_mem`
 
-~~~lean
-theorem exists_pow_mul_ne_expConvergenceRadius (W : Finset ℝ) {s : ℝ} (hs0 : 0 < s) (hs1 : s < 1) {m : ℕ} (hm : W.card < m)
-~~~
+In this directory, [RamifiedBase.RamifiedExtension](RamifiedExtension.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RamifiedExtension.lean](RamifiedExtension.lean#L95) at line 95
+- $( m : \mathbb{N} )$
 
-~~~lean
-theorem isOpen_stabilizer_rootOfPPadicComplex (m : ℕ) :
-~~~
+Here $\mathbf{N1}$ denotes `rootOfPPadicComplex`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p \thinspace m \in \mathsf{adjoinRootOfP} \thinspace p \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rootOfPPadicComplex_mem
+    (m : ℕ) :
+    rootOfPPadicComplex p m ∈ adjoinRootOfP p m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteExtension<br/>Automorphisms"]
+    m1["RamifiedExtension"]
+    m2["ShiftedPolynomials"]
+    m3["GaloisPreliminaries"]
+    m4["Norms"]
+    m5["FixedFields"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GaloisAutomorphisms.FiniteExtensionAutomorphisms](../../../PadicGaloisTowers/GaloisAutomorphisms/FiniteExtensionAutomorphisms.lean) · [RamifiedBase.RamifiedExtension](RamifiedExtension.lean) · [CyclotomicTower.ShiftedPolynomials](../../../PadicGaloisTowers/CyclotomicTower/ShiftedPolynomials.lean) · [RankOneLeafTheorem.GaloisPreliminaries](../../../PadicGaloisTowers/RankOneLeafTheorem/GaloisPreliminaries.lean) · [RamifiedBase.Norms](Norms.lean) · [GaussPointBase.FixedFields](../../../OpenGroupSplitting/GaussPointBase/FixedFields.lean)
 
 ## Files here
 
@@ -55,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | OpenGroupSplitting | 3 | [RamifiedBase/RadiusChoice](RadiusChoice.lean) → [GaussPointBase/Main](../../../OpenGroupSplitting/GaussPointBase/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

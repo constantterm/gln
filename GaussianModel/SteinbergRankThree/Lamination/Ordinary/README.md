@@ -16,17 +16,44 @@ One exit from this directory is [TaylorPolynomials](TaylorPolynomials.lean), imp
 
 [Ordinary/TaylorPolynomials](TaylorPolynomials.lean) → [Odometer/SiegelBound](../../LineBundles/Product/Odometer/SiegelBound.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TaylorPolynomials.lean](TaylorPolynomials.lean#L121) at line 121
+## Statement of `size_le_size`
 
-~~~lean
-theorem isProjection_hs {t : ℝ} (p : 0 ≤ t) (x : Hs) : IsProjection (fun i : σ => taylorPoly (expo t i) x) (t ^ 2 / 2) := by
-~~~
+In this directory, [Ordinary.Exponent](Exponent.lean#L196) gives the following theorem. Section variables and instances remain in scope.
 
-From [Cocycle.lean](Cocycle.lean#L212) at line 212
+The conclusion is
 
-~~~lean
-protected theorem IsNef.smul (h : IsNef ρ) (γ : Γ) : IsNef fun i g z => ρ i (γ • g) (γ • z) :=
-~~~
+$$
+\mathsf{size} \thinspace s \thinspace i \le \mathsf{size} \thinspace t \thinspace i \leftrightarrow s \le t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem size_le_size :
+    size s i ≤ size t i ↔ s ≤ t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Exponent"]
+    m2["NullFunctions"]
+    m3["Ordinary"]
+    m4["HahnBanach"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Ordinary.Defs](Defs.lean) · [Ordinary.Exponent](Exponent.lean) · [Ordinary.NullFunctions](NullFunctions.lean) · [Jets.Ordinary](../Dimension/Jets/Ordinary.lean) · [Functions.HahnBanach](../Functions/HahnBanach.lean)
 
 ## Files here
 
@@ -72,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FrameRank | 7 | [Ordinary/CanonicalBundle](CanonicalBundle.lean) → [UpperBound/Rank](../FrameRank/UpperBound/Rank.lean) |
 | Cells | 6 | [Ordinary/CanonicalBundle](CanonicalBundle.lean) → [Cells/Connected](../Cells/Connected.lean) |
 | Frames | 6 | [Ordinary/Main](Main.lean) → [Division/Monomials](../../Frames/ThickPoints/Rotations/Division/Monomials.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

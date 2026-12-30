@@ -16,17 +16,50 @@ One exit from this directory is [CompactGroupStatements](CompactGroupStatements.
 
 [TripodGroup/CompactGroupStatements](CompactGroupStatements.lean) → [GenusZeroFiniteness/ConjugacyDescent](../GenusZeroFiniteness/ConjugacyDescent.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CompactGroupStatements.lean](CompactGroupStatements.lean#L13) at line 13
+## Statement of `fin0SqGen_norm`
 
-~~~lean
-def GradedTorsionFree (D : Type) [Group D] [TopologicalSpace D] [IsTopologicalGroup D] : Prop :=
-~~~
+In this directory, [TripodGroup.InertiaGenerate](InertiaGenerate.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrobeniusOnCuspsStatement.lean](FrobeniusOnCuspsStatement.lean#L10) at line 10
+- $( k^{\prime} : \mathsf{Type} )$
 
-~~~lean
-def CuspGeneratorsGenerate : Prop :=
-~~~
+- $[ \mathsf{Field} \thinspace k^{\prime} ]$
+
+The conclusion is
+
+$$
+\mathsf{PtNorm} \thinspace ( \mathsf{a0} \thinspace k^{\prime} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fin0SqGen_norm
+    (k' : Type)
+    [Field k'] :
+    PtNorm (a0 k')
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LinearPrimes"]
+    m1["InertiaGenerate"]
+    m2["Main"]
+    m3["Density"]
+    m4["FrobeniusOnCusps"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ProjectiveLine.LinearPrimes](../../Curves/ProjectiveLine/LinearPrimes.lean) · [TripodGroup.InertiaGenerate](InertiaGenerate.lean) · [TowerGaloisGroup.Main](../TowerGaloisGroup/Main.lean) · [FreeProL.Density](../../ProfiniteGroups/FreeProL/Density.lean) · [TripodGroup.FrobeniusOnCusps](FrobeniusOnCusps.lean)
 
 ## Files here
 
@@ -71,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 3 | [TripodGroup/FrobeniusOnCuspsAllPrimes](FrobeniusOnCuspsAllPrimes.lean) → [ConjugateTwist/Part01](../../GaloisRepresentations/ConjugateTwist/Part01.lean) |
 | Curves | 1 | [TripodGroup/CompactGroupStatements](CompactGroupStatements.lean) → [TowerPoints/Chains](../../Curves/TowerPoints/Chains.lean) |
 | Statements | 1 | [TripodGroup/CuspGenerators](CuspGenerators.lean) → [ModTwoSections/Part04](../../Statements/ModTwoSections/Part04.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

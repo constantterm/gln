@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [TraceFormula/Spe
 
 [SplitSpectralKernel/Main](Main.lean) → [SpectralMeasure/SplitKernel](../SpectralMeasure/SplitKernel.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L40) at line 40
+## Statement of `Φm_apply`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.DensityLocalMultiplicityOne.nKSpecS3_holds : ArtinGalois.AutomorphicHeckeAnalysis.DensityLocalMultiplicityOne.SplitDensityOfMultiplicityOne := by
-~~~
+In this directory, [SplitSpectralKernel.QuotientNeighbourhood](QuotientNeighbourhood.lean#L112) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AverageAlmostEverywhere.lean](AverageAlmostEverywhere.lean#L33) at line 33
+- $( g : x . G \thinspace n )$
 
-~~~lean
-theorem ae_average_eq (uniformSliceProperty : SMa') (hRA : RightAvg)
-~~~
+The conclusion is
+
+$$
+\Phi m \thinspace \varphi \thinspace h \varphi \thinspace h \varphi s \thinspace g = \Phi e \thinspace \varphi \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Φm_apply
+    (g : x.G n) :
+    Φm φ hφ hφs g = Φe φ g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AverageAdjoint"]
+    m1["QuotientNeighbourhood"]
+    m2["DensityUniqueness"]
+    m3["SeparateInvariance"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SplitSpectralKernel.AverageAdjoint](AverageAdjoint.lean) · [SplitSpectralKernel.QuotientNeighbourhood](QuotientNeighbourhood.lean) · [SplitSpectralKernel.DensityUniqueness](DensityUniqueness.lean) · [SplitSpectralKernel.SeparateInvariance](SeparateInvariance.lean)
 
 ## Files here
 
@@ -66,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SpectralMeasure | 2 | [SplitSpectralKernel/Main](Main.lean) → [SpectralMeasure/SplitKernel](../SpectralMeasure/SplitKernel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

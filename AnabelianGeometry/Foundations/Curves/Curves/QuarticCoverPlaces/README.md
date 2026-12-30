@@ -16,17 +16,60 @@ One exit from this directory is [PlaceAtInfinity](PlaceAtInfinity.lean), importe
 
 [QuarticCoverPlaces/PlaceAtInfinity](PlaceAtInfinity.lean) → [BaseChange/ClassMap](../../../HyperellipticJacobian/BaseChange/ClassMap.lean) → … 17 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PlaceAtInfinity.lean](PlaceAtInfinity.lean#L119) at line 119
+## Statement of `curve_coord_x_ne_zero`
 
-~~~lean
-theorem s4PlaceS2_proof : SmoothPointAtInfinityHasPlace.{u} := by
-~~~
+In this directory, [QuarticCoverPlaces.PlaceAtInfinity](PlaceAtInfinity.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AffinePlaceRange.lean](AffinePlaceRange.lean#L120) at line 120
+- $\lbrace \mathsf{Om} \thinspace F : \mathsf{Type} \thinspace u \rbrace$
 
-~~~lean
-theorem s4Range_proof : AlgebraicMemRangeAlgebraicClosure.{u} := by
-~~~
+- $[ \mathsf{Field} \thinspace \mathsf{Om} ]$
+
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $[ \mathsf{Algebra} \thinspace \mathsf{Om} \thinspace F ]$
+
+- $\lbrace f : \mathsf{Om} [ X ] \rbrace$
+
+- $( C : \mathsf{KCurve} \thinspace \mathsf{Om} \thinspace F \thinspace f )$
+
+The conclusion is
+
+$$
+C . x \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem curve_coord_x_ne_zero
+    {Om F : Type u}
+    [Field Om]
+    [Field F]
+    [Algebra Om F]
+    {f : Om[X]}
+    (C : KCurve Om F f) :
+    C.x ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InfinitePlaceStatement"]
+    m1["PlaceAtInfinity"]
+    m2["ClassMap"]
+    m3["TorsionAtAlgebraicPoints"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SectionClasses.InfinitePlaceStatement](../SectionClasses/InfinitePlaceStatement.lean) · [QuarticCoverPlaces.PlaceAtInfinity](PlaceAtInfinity.lean) · [BaseChange.ClassMap](../../../HyperellipticJacobian/BaseChange/ClassMap.lean) · [HyperellipticPicardDivisibility.TorsionAtAlgebraicPoints](../HyperellipticPicardDivisibility/TorsionAtAlgebraicPoints.lean)
 
 ## Files here
 
@@ -52,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | HyperellipticJacobian | 2 | [QuarticCoverPlaces/PlaceAtInfinity](PlaceAtInfinity.lean) → [BaseChange/ClassMap](../../../HyperellipticJacobian/BaseChange/ClassMap.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Continuity](Continuity.lean), imported by [Gene
 
 [WhittakerFunctions/Continuity](Continuity.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Continuity.lean](Continuity.lean#L20) at line 20
+## Statement of `one_le_max_self_inv₂`
 
-~~~lean
-theorem main : InducedSpaceStability → SmoothNormPolynomialGrowth → SmoothNormTranslationLipschitz → ExponentListShiftRules → WhittakerContinuousEquivariant := by
-~~~
+In this directory, [WhittakerFunctions.SimpleRootNorms](SimpleRootNorms.lean#L93) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L12) at line 12
+- $( x : \mathbb{R} )$
 
-~~~lean
-theorem main : SmoothNormPolynomialGrowth → ExponentListShiftRules → ArchimedeanWhittaker.St_lam → WhittakerContinuousEquivariant → WhittakerGaugeEstimate₂ → ArchimedeanWhittaker.St_wf := by
-~~~
+- $( \mathsf{hx} : 0 \lt x )$
+
+The conclusion is
+
+$$
+1 \le \mathsf{max} \thinspace x \thinspace x^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_le_max_self_inv₂
+    (x : ℝ)
+    (hx : 0 < x) :
+    1 ≤ max x x⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WhittakerGrowth"]
+    m1["SimpleRootNorms"]
+    m2["LargeRootDecay"]
+    m3["Continuity"]
+    m4["TorusBound"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[JacquetFunctionals.WhittakerGrowth](../../../JacquetFunctionals/WhittakerGrowth.lean) · [WhittakerFunctions.SimpleRootNorms](SimpleRootNorms.lean) · [WhittakerFunctions.LargeRootDecay](LargeRootDecay.lean) · [WhittakerFunctions.Continuity](Continuity.lean) · [WhittakerFunctions.TorusBound](TorusBound.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 3 | [WhittakerFunctions/Continuity](Continuity.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | ArchimedeanModels | 1 | [WhittakerFunctions/Growth](Growth.lean) → [WhittakerFunctions/RootDecay](../../ArchimedeanModels/RealGroups/WhittakerFunctions/RootDecay.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

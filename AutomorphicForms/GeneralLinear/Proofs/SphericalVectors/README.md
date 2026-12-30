@@ -16,17 +16,50 @@ One exit from this directory is [Archimedean/AveragedIntegral](Archimedean/Avera
 
 [Archimedean/AveragedIntegral](Archimedean/AveragedIntegral.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Archimedean/AveragedIntegral.lean](Archimedean/AveragedIntegral.lean#L35) at line 35
+## Statement of `fourierCoefficient_zero₃`
 
-~~~lean
-theorem main : ArchimedeanWhittaker.St_lam → JacquetFunctionals.ExponentListShiftRules → JacquetFunctionals.St_k2 → ArchimedeanRankinSelberg.St_lint → CompactWeightProperties → WeightedMeanInInducedSpac…
-~~~
+In this subtree, [Archimedean.WhittakerTranslation](Archimedean/WhittakerTranslation.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Archimedean/BetaIntegral.lean](Archimedean/BetaIntegral.lean#L83) at line 83
+- $( c : k )$
 
-~~~lean
-theorem main : St_beta := by
-~~~
+- $( j : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\mathsf{coF} \thinspace c \thinspace ( 0 : G \thinspace k \thinspace n \to \mathbb{C} ) \thinspace j = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fourierCoefficient_zero₃
+    (c : k)
+    (j : ℕ) :
+    coF c (0 : G k n → ℂ) j = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ArchimedeanGlobal"]
+    m1["WhittakerTranslation"]
+    m2["Spherical"]
+    m3["Assembly"]
+    m4["Level"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[SphericalVectors.ArchimedeanGlobal](../../SphericalVectors/ArchimedeanGlobal.lean) · [Archimedean.WhittakerTranslation](Archimedean/WhittakerTranslation.lean) · [Archimedean.Spherical](Archimedean/Spherical.lean) · [EveryPlace.Assembly](../../EveryPlace/Assembly.lean) · [SphericalVectors.Level](Level.lean)
 
 ## Subdirectories
 
@@ -77,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryPlace | 42 | [Archimedean/AveragedIntegral](Archimedean/AveragedIntegral.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) |
 | TemperedSphericalParameters | 2 | [Archimedean/UnitaryConjugation](Archimedean/UnitaryConjugation.lean) → [TemperedSphericalParameters/SphericalTemperedness](../TemperedSphericalParameters/SphericalTemperedness.lean) |
 | FieldFamilies | 1 | [SphericalVectors/PlacesBelow](PlacesBelow.lean) → [FieldFamilies/OneStep](../FieldFamilies/OneStep.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

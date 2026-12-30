@@ -16,17 +16,49 @@ One exit from this directory is [Assembly](Assembly.lean), imported by [Assembly
 
 [CuspPlaces/Assembly](Assembly.lean) → [GoodReductionRankOne/Part06](../../Assembly/GoodReductionRankOne/Part06.lean) → … 20 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Assembly.lean](Assembly.lean#L12) at line 12
+## Statement of `exists_layer_mem`
 
-~~~lean
-theorem exists_reducedCuspPlace_of_residueTower (h : CuspGroupStabilizesResidueFieldPlace) : CuspGroupStabilizesResiduePlace := by
-~~~
+In this directory, [CuspPlaces.DirectedLayers](DirectedLayers.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteLayer.lean](FiniteLayer.lean#L10) at line 10
+- $( x : \mathsf{twT} \thinspace k \thinspace L \thinspace A \thinspace l \thinspace S )$
 
-~~~lean
-theorem cuspGroupLayerStablePlacesFinite_of_bijection (hRestrictionMapsStabilizers : StableRingGoodOnFiniteLayers) (hRes : FixedFieldResidueField)
-~~~
+Here $\mathbf{N1}$ denotes `IntermediateField`.
+
+The conclusion is
+
+$$
+\exists N : \mathbf{N1} \thinspace L \thinspace ( \mathsf{twT} \thinspace k \thinspace L \thinspace A \thinspace l \thinspace S ) , \mathsf{grdOneLayer} \thinspace N \land x \in N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_layer_mem
+    (x : twT k L A l S) :
+    ∃ N : IntermediateField L (twT k L A l S), grdOneLayer N ∧ x ∈ N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LayerStatements"]
+    m1["DirectedLayers"]
+    m2["ResidueCover"]
+    m3["Main"]
+    m4["LayerSubgroups"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[GoodReductionRankOne.LayerStatements](../GoodReductionRankOne/LayerStatements.lean) · [CuspPlaces.DirectedLayers](DirectedLayers.lean) · [CuspPlaces.ResidueCover](ResidueCover.lean) · [CuspPlaces.Main](Main.lean) · [GoodReductionRankOne.LayerSubgroups](../GoodReductionRankOne/LayerSubgroups.lean)
 
 ## Files here
 
@@ -71,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 4 | [CuspPlaces/Assembly](Assembly.lean) → [GoodReductionRankOne/Part06](../../Assembly/GoodReductionRankOne/Part06.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

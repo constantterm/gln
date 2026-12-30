@@ -16,17 +16,51 @@ One exit from this directory is [Defs](Defs.lean), imported by [ThetaFunctions/A
 
 [TorusEmbedding/Defs](Defs.lean) → [Assembly/Homomorphisms](../Assembly/Homomorphisms.lean) → … 10 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L17) at line 17
+## Statement of `Emb.dis`
 
-~~~lean
-structure Emb (π : (ν → ℂ) →+ A) (f : (ν → ℂ) → ι → ℂ) : Prop where
-~~~
+In this directory, [TorusEmbedding.Discrete](Discrete.lean#L77) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClosedSubgroupLines.lean](ClosedSubgroupLines.lean#L20) at line 20
+- $( h : \mathsf{Emb} \thinspace \pi \thinspace f )$
 
-~~~lean
-theorem smul_limit_direction_mem_closed_subgroup {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] {S : AddSubgroup V}
-~~~
+Here $\mathbf{N1}$ denotes `HasDiscreteKernel`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace \pi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Emb.dis
+    (h : Emb π f) :
+    HasDiscreteKernel π
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Discrete"]
+    m2["OsgoodLemma"]
+    m3["Lemmas"]
+    m4["Homomorphisms"]
+    m5["LinearHomomorphism"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TorusEmbedding.Defs](Defs.lean) · [TorusEmbedding.Discrete](Discrete.lean) · [ThetaSeries.OsgoodLemma](../ThetaSeries/OsgoodLemma.lean) · [Assembly.Lemmas](../Assembly/Lemmas.lean) · [Assembly.Homomorphisms](../Assembly/Homomorphisms.lean) · [Meromorphic.LinearHomomorphism](../Meromorphic/LinearHomomorphism.lean)
 
 ## Files here
 
@@ -59,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 3 | [TorusEmbedding/ClosedSubgroupLines](ClosedSubgroupLines.lean) → [Assembly/Homomorphisms](../Assembly/Homomorphisms.lean) |
 | Meromorphic | 2 | [TorusEmbedding/ClosedSubgroupLines](ClosedSubgroupLines.lean) → [Meromorphic/Part04](../Meromorphic/Part04.lean) |
 | Uniformization | 1 | [TorusEmbedding/Defs](Defs.lean) → [Uniformization/OpenStabilizerHom](../Uniformization/OpenStabilizerHom.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [CompleteCurvesLo
 
 [Freeness/Main](Main.lean) → [LagrangianKernel/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L44) at line 44
+## Statement of `exists_res0_cu_ne_zero`
 
-~~~lean
-theorem lagrangianKernel_freeness_holds (p : ℕ) [Fact p.Prime] : horizontalCyclesFree₂ p := by
-~~~
+In this directory, [Freeness.WedgeMap](WedgeMap.lean#L53) gives the following theorem. Section variables and instances remain in scope.
 
-From [WedgeMap.lean](WedgeMap.lean#L93) at line 93
+The conclusion is
 
-~~~lean
-theorem bP_congr_left_of_wedgeMap_eq {v v' w : Fin R → IteratedPowerSeries D.K} (hw : D.d w = 0) (hv : wedgeRightLinearMap D.cu v = wedgeRightLinearMap D.cu v') :
-~~~
+$$
+\exists r , \mathsf{restrictYZero} \thinspace ( D . \mathsf{cu} \thinspace r ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_res0_cu_ne_zero :
+    ∃ r, restrictYZero (D.cu r) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Frames"]
+    m1["WedgeMap"]
+    m2["GramEntries"]
+    m3["KernelModuloPrime"]
+    m4["Eigensections"]
+    m5["WedgeLinearTerm"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LagrangianKernel.Frames](../Frames.lean) · [Freeness.WedgeMap](WedgeMap.lean) · [EigensectionFreeness.GramEntries](../../../ConstantClasses/EigensectionFreeness/GramEntries.lean) · [EigensectionFreeness.KernelModuloPrime](../../../ConstantClasses/EigensectionFreeness/KernelModuloPrime.lean) · [Freeness.Eigensections](Eigensections.lean) · [ConstantClasses.WedgeLinearTerm](../../ConstantClasses/WedgeLinearTerm.lean)
 
 ## Files here
 
@@ -63,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConstantClasses | 2 | [Freeness/WedgeMap](WedgeMap.lean) → [ConstantClasses/WedgeLinearTerm](../../ConstantClasses/WedgeLinearTerm.lean) |
 | FiniteDimension.lean | 1 | [Freeness/LineCoordinates](LineCoordinates.lean) → [LagrangianKernel/FiniteDimension](../FiniteDimension.lean) |
 | Main.lean | 1 | [Freeness/Main](Main.lean) → [LagrangianKernel/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

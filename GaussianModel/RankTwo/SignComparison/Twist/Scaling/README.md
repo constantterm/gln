@@ -16,17 +16,47 @@ One exit from this directory is [ProductFrames](ProductFrames.lean), imported by
 
 [Scaling/ProductFrames](ProductFrames.lean) → [GenericSolutions/Main](../GenericSolutions/Main.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ProductFrames.lean](ProductFrames.lean#L196) at line 196
+## Statement of `rank_eq`
 
-~~~lean
-theorem frequently_split (t : Finset (Sys (Fun ℋ.K) × ℝ)) (s0 : (0 : ℝ) < s) (z0 : 0 < z) (zb : z < b) (za : z < a / s) (e : 0 < ε) (c : U.Countable) {𝒯} :
-~~~
+In this directory, [Scaling.BaseProducts](BaseProducts.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AlgebraicLatticeAbsorption.lean](AlgebraicLatticeAbsorption.lean#L102) at line 102
+- $( h : \mathsf{Agree} \thinspace X \thinspace Y )$
 
-~~~lean
-theorem pad_of_isAlg (F : ℋ.Fits 𝓢) {Y} (y : IsAlg 𝓢 Y) : F.frames.Pad Y := fun ξ p =>
-~~~
+The conclusion is
+
+$$
+X . \mathsf{rank} = Y . \mathsf{rank}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rank_eq
+    (h : Agree X Y) :
+    X.rank = Y.rank
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StableHullBlocks"]
+    m1["BaseProducts"]
+    m2["GenericCuts"]
+    m3["Twist"]
+    m4["ProductFrames"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Scaling.StableHullBlocks](StableHullBlocks.lean) · [Scaling.BaseProducts](BaseProducts.lean) · [Ruled.GenericCuts](../../../Points/Ruled/GenericCuts.lean) · [Legs.Twist](../../../Points/Legs/Twist.lean) · [Scaling.ProductFrames](ProductFrames.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenericSolutions | 3 | [Scaling/ProductFrames](ProductFrames.lean) → [GenericSolutions/Main](../GenericSolutions/Main.lean) |
 | Cuts | 1 | [Scaling/StableHullDegrees](StableHullDegrees.lean) → [Scaling/SubfieldScaling](../../Cuts/Scaling/SubfieldScaling.lean) |
 | RatioCount.lean | 1 | [Scaling/AlgebraicLatticeAbsorption](AlgebraicLatticeAbsorption.lean) → [Twist/RatioCount](../RatioCount.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [NonsplitExtension](NonsplitExtension.lean), imp
 
 [LocalTheorem/NonsplitExtension](NonsplitExtension.lean) → [CompleteCurvesLocalTheorem/NonsplitExtension](../../NonsplitExtension.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [NonsplitExtension.lean](NonsplitExtension.lean#L12) at line 12
+## Statement of `localTheoremClosedSurfaceGroup_of_nonsplit`
 
-~~~lean
-theorem localTheoremClosedSurfaceGroup_holds₂ : LocalTheoremClosedSurfaceGroup p := localTheoremClosedSurfaceGroup_of_tower h (x_Out h)
-~~~
+In this directory, [LocalTheorem.FromTowers](FromTowers.lean#L78) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CrossedProductTower.lean](CrossedProductTower.lean#L60) at line 60
+- $( h : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem localTheoremClosedSurfaceGroup_of_tower : LocalTheoremClosedSurfaceGroup p := localTheoremClosedSurfaceGroup_of_nonsplit (localTheoremForExtension_of_towers I O)
-~~~
+Here $\mathbf{N1}$ denotes `LocalTheoremForExtension`, $\mathbf{N2}$ denotes `LocalTheoremClosedSurfaceGroup`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem localTheoremClosedSurfaceGroup_of_nonsplit
+    (h : LocalTheoremForExtension p) :
+    LocalTheoremClosedSurfaceGroup p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["FromTowers"]
+    m2["Statement"]
+    m3["WeightZero"]
+    m4["CrossedProductTower"]
+    m5["LocalTheorem"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ProfiniteSurfaceGroupLocalTheorem.Main](../../../ProfiniteSurfaceGroupLocalTheorem/Main.lean) · [LocalTheorem.FromTowers](FromTowers.lean) · [CompleteCurvesLocalTheorem.Statement](../../Statement.lean) · [WeightMultiplicities.WeightZero](../../../WeightMultiplicities/WeightZero.lean) · [LocalTheorem.CrossedProductTower](CrossedProductTower.lean) · [NonsplitClasses.LocalTheorem](../../../HomologyCharacter/ClosedSurfaceGroups/NonsplitClasses/LocalTheorem.lean)
 
 ## Files here
 
@@ -59,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 3 | [LocalTheorem/CrossedProductTower](CrossedProductTower.lean) → [LocalTheorem/CrossedProductTower](../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/CrossedProducts/LocalTheorem/CrossedProductTower.lean) |
 | HomologyCharacter | 3 | [LocalTheorem/CrossedProductTower](CrossedProductTower.lean) → [NonsplitClasses/TowerAndPoints](../../../HomologyCharacter/ClosedSurfaceGroups/NonsplitClasses/TowerAndPoints.lean) |
 | NonsplitExtension.lean | 1 | [LocalTheorem/NonsplitExtension](NonsplitExtension.lean) → [CompleteCurvesLocalTheorem/NonsplitExtension](../../NonsplitExtension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

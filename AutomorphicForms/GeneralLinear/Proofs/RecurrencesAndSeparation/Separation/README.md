@@ -16,17 +16,50 @@ One exit from this directory is [PrimePowerMeans](PrimePowerMeans.lean), importe
 
 [Separation/PrimePowerMeans](PrimePowerMeans.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PrimePowerMeans.lean](PrimePowerMeans.lean#L53) at line 53
+## Statement of `pw_ten_eq_mul`
 
-~~~lean
-theorem main : GeneralLinearForms.SatakeSystems.SatakeSystemAnalyticProperties → GeneralLinearForms.PrimePowerSums.LogNormSeriesDiverges → GeneralLinearForms.PrimePowerMeans.PlaceNormIsPrimePower → Gene…
-~~~
+In this directory, [Separation.PowerSum](PowerSum.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DegreeOneParameters.lean](DegreeOneParameters.lean#L19) at line 19
+- $( i : \mathbb{N} )$
 
-~~~lean
-theorem main : EisensteinSums.MultisetUltrafilterLimit → RecurrencesAndSeparation.MultisetEqOfEscapingBounds → RecurrencesAndSeparation.St_e4b → RecurrencesAndSeparation.St_e5c := by
-~~~
+- $( a \thinspace b : \mathsf{Multiset} \thinspace \mathbb{C} )$
+
+The conclusion is
+
+$$
+\mathsf{pw} \thinspace i \thinspace ( \mathsf{ten} \thinspace a \thinspace b ) = \mathsf{pw} \thinspace i \thinspace a \cdot \mathsf{pw} \thinspace i \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pw_ten_eq_mul
+    (i : ℕ)
+    (a b : Multiset ℂ) :
+    pw i (ten a b) = pw i a * pw i b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LinearIndependence"]
+    m1["PowerSum"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m4["FiniteFibres"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[RecurrencesAndSeparation.LinearIndependence](../../../RecurrencesAndSeparation/LinearIndependence.lean) · [Separation.PowerSum](PowerSum.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean) · [Separation.FiniteFibres](FiniteFibres.lean)
 
 ## Files here
 
@@ -76,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 19 | [Separation/DegreeOneParameters](DegreeOneParameters.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | Assembly | 1 | [Separation/PrimePowerMeans](PrimePowerMeans.lean) → [Towers/DegreeOnePlaces](../../../Assembly/Towers/DegreeOnePlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [UnitQuaternionTheorems](UnitQuaternionTheorems.
 
 [UnitQuaternions/UnitQuaternionTheorems](UnitQuaternionTheorems.lean) → [LocalFactors/UnitaryDecomposition](../../LocalFactors/UnitaryDecomposition.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L39) at line 39
+## Statement of `newton_eq_top_iff`
 
-~~~lean
-theorem mem_image {N : Subgroup D} {q : S3} : q ∈ S.image N ↔ ∃ σ ∈ N, (σ, q) ∈ S.graph := by simp [image, Subgroup.mem_prod, and_comm]
-~~~
+In this directory, [UnitQuaternions.NewtonianPotential](NewtonianPotential.lean#L64) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Char.lean](Char.lean#L62) at line 62
+- $( \mathsf{ne} : H \ne \top )$
 
-~~~lean
-theorem Spin.hasSum_integral {H : Subgroup S3} [IsClosed (H : Set S3)] {f : S3 → ℝ} (c : Continuous f) (l : |r| < 1) (p : S3) :
-~~~
+The conclusion is
+
+$$
+\mathsf{newton} \thinspace H \thinspace a \thinspace b = \top \leftrightarrow \exists h \in H , a = b \cdot h . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem newton_eq_top_iff
+    (ne : H ≠ ⊤) :
+    newton H a b = ⊤ ↔ ∃ h ∈ H, a = b * h.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClosedSubgroups"]
+    m1["NewtonianPotential"]
+    m2["MultipoleExpansion"]
+    m3["Uniqueness"]
+    m4["SubgroupMeans"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[UnitQuaternions.ClosedSubgroups](ClosedSubgroups.lean) · [UnitQuaternions.NewtonianPotential](NewtonianPotential.lean) · [UnitQuaternions.MultipoleExpansion](MultipoleExpansion.lean) · [UnitQuaternions.Uniqueness](Uniqueness.lean) · [UnitQuaternions.SubgroupMeans](SubgroupMeans.lean)
 
 ## Files here
 
@@ -70,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Statement | 2 | [UnitQuaternions/Defs](Defs.lean) → [Statement/Factors](../../Statement/Factors.lean) |
 | Density.lean | 1 | [UnitQuaternions/Defs](Defs.lean) → [Position/Density](../Density.lean) |
 | LocalFactors | 1 | [UnitQuaternions/UnitQuaternionTheorems](UnitQuaternionTheorems.lean) → [LocalFactors/UnitaryDecomposition](../../LocalFactors/UnitaryDecomposition.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

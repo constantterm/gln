@@ -16,17 +16,46 @@ One exit from this directory is [Product](Product.lean), imported by [Cohomology
 
 [LineBundles/Product](Product.lean) → [Weil/Nilpotent](../../Weil/Nilpotent.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Product.lean](Product.lean#L63) at line 63
+## Statement of `chern_eq_zero_iff`
 
-~~~lean
-theorem chern_mul (g : X.G) (x y : ClassSpace X R) : chern g x * y = chern g (x * y) := by rw [mul_comm, mul_chern, mul_comm]
-~~~
+In this directory, [LineBundles.Chern](Chern.lean#L125) gives the following theorem. Section variables and instances remain in scope.
 
-From [Ordinary.lean](Ordinary.lean#L165) at line 165
+The conclusion is
 
-~~~lean
-theorem pull_ord [h : f.FiniteTor] (c : X.Coherent M) : pull f (ord R M) = Variety.altSum (ord R) (f.tor M) := by
-~~~
+$$
+\mathsf{chern} \thinspace g \thinspace x = 0 \leftrightarrow \mathsf{twist} \thinspace ( - g ) \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem chern_eq_zero_iff :
+    chern g x = 0 ↔ twist (-g) x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnipotentLogarithm"]
+    m1["Chern"]
+    m2["GeneralPosition"]
+    m3["Pullback"]
+    m4["Product"]
+    m5["ProjectiveSpace"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LineBundles.UnipotentLogarithm](UnipotentLogarithm.lean) · [LineBundles.Chern](Chern.lean) · [Dimension.GeneralPosition](../../../Ramanujan/Variety/Dimension/GeneralPosition.lean) · [Classes.Pullback](../Pullback.lean) · [LineBundles.Product](Product.lean) · [LineBundles.ProjectiveSpace](ProjectiveSpace.lean)
 
 ## Files here
 
@@ -70,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenericFibre | 3 | [LineBundles/ProjectiveBundle](ProjectiveBundle.lean) → [GenericFibre/Restriction](../../GenericFibre/Restriction.lean) |
 | Varieties | 3 | [LineBundles/VectorBundleAction](VectorBundleAction.lean) → [CycleClasses/SplitComplexProduct](../../../Varieties/CycleClasses/SplitComplexProduct.lean) |
 | Variety | 3 | [LineBundles/Ordinary](Ordinary.lean) → [Variety/SubschemeClass](../../Variety/SubschemeClass.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

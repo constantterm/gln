@@ -16,17 +16,53 @@ One exit from this directory is [WeierstrassTorsionCardinality](WeierstrassTorsi
 
 [Torsion/WeierstrassTorsionCardinality](WeierstrassTorsionCardinality.lean) → [Conclusions/EllipticCurves](../../../../../Reciprocity/FontaineMazur/Conclusions/EllipticCurves.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [WeierstrassTorsionCardinality.lean](WeierstrassTorsionCardinality.lean#L9) at line 9
+## Statement of `eval_ΨSq_eq_zero_iff_preΨ'_specialFibre`
 
-~~~lean
-theorem WeierstrassCurve.card_torsion_of_isAlgClosed {F : Type*} {K : Type*} [Field F] [Field K] [Algebra F K] [IsAlgClosed K] [DecidableEq K] (W : WeierstrassCurve F) [W.IsElliptic] {n : ℕ} (hn : (n : …
-~~~
+In a related module on the import path, [WeierstrassTorsion.FinitePTorsion](../../../Proofs/WeierstrassTorsion/FinitePTorsion.lean#L25) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeierstrassFrobeniusCayleyHamilton.lean](WeierstrassFrobeniusCayleyHamilton.lean#L13) at line 13
+- $( \mathsf{hp} : p . \mathsf{Prime} )$
 
-~~~lean
-theorem WeierstrassCurve.frobenius_cayleyHamilton_on_torsion
-~~~
+- $( \mathsf{hp5} : 5 \le p )$
+
+- $\lbrace x : F \rbrace$
+
+The conclusion is
+
+$$
+( W . \Psi \mathsf{Sq} \thinspace ( p : \mathbb{Z} ) ) . \mathsf{eval} \thinspace x = 0 \leftrightarrow ( W . \mathsf{pre} \Psi^{\prime} \thinspace p ) . \mathsf{eval} \thinspace x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma eval_ΨSq_eq_zero_iff_preΨ'_specialFibre
+    (hp : p.Prime)
+    (hp5 : 5 ≤ p)
+    {x : F} :
+    (W.ΨSq (p : ℤ)).eval x = 0 ↔ (W.preΨ' p).eval x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FinitePTorsion"]
+    m1["WeierstrassPrime<br/>TorsionFinite"]
+    m2["OpenCommand"]
+    m3["PrimeTorsion<br/>Parametrization"]
+    m4["DivisionPolynomial<br/>Multiplication"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m4 --> m0
+```
+
+[WeierstrassTorsion.FinitePTorsion](../../../Proofs/WeierstrassTorsion/FinitePTorsion.lean) · [Torsion.WeierstrassPrimeTorsionFinite](WeierstrassPrimeTorsionFinite.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [TateCurveAddition.PrimeTorsionParametrization](../../../Proofs/TateCurveAddition/PrimeTorsionParametrization.lean) · [WeierstrassCurve.DivisionPolynomialMultiplication](../../../Definitions/WeierstrassCurve/DivisionPolynomialMultiplication.lean)
 
 ## Files here
 
@@ -58,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Proofs | 14 | [Torsion/WeierstrassFrobeniusCayleyHamilton](WeierstrassFrobeniusCayleyHamilton.lean) → [WeierstrassTateModule/CharpolyFrobenius](../../../Proofs/WeierstrassTateModule/CharpolyFrobenius.lean) |
 | Reciprocity | 1 | [Torsion/WeierstrassTorsionCardinality](WeierstrassTorsionCardinality.lean) → [Conclusions/EllipticCurves](../../../../../Reciprocity/FontaineMazur/Conclusions/EllipticCurves.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

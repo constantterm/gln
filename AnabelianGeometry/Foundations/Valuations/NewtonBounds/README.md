@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/Recip
 
 [NewtonBounds/Main](Main.lean) → [ReciprocalRoots/Statement](../../LFunctions/ReciprocalRoots/Statement.lean) → … 22 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `es_zero_eq_one`
 
-~~~lean
-theorem endN_holds (K : Type) [NormedField K] [IsUltrametricDist K] : EndN K :=
-~~~
+In this directory, [NewtonBounds.Newton](Newton.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NewtonNorm.lean](NewtonNorm.lean#L102) at line 102
+- $\lbrace r : \mathbb{N} \rbrace$
 
-~~~lean
-theorem newtonN2_holds : NewtonN2 K := by
-~~~
+- $( a : \mathsf{Fin} \thinspace r \to K )$
+
+The conclusion is
+
+$$
+\mathsf{es} \thinspace a \thinspace 0 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem es_zero_eq_one
+    {r : ℕ}
+    (a : Fin r → K) :
+    es a 0 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Newton"]
+    m2["NewtonNorm"]
+    m3["NormStatement"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[NewtonBounds.Defs](Defs.lean) · [NewtonBounds.Newton](Newton.lean) · [NewtonBounds.NewtonNorm](NewtonNorm.lean) · [NewtonBounds.NormStatement](NormStatement.lean) · [NewtonBounds.Main](Main.lean)
 
 ## Files here
 
@@ -51,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LFunctions | 1 | [NewtonBounds/Main](Main.lean) → [ReciprocalRoots/Statement](../../LFunctions/ReciprocalRoots/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

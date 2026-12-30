@@ -16,11 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [PotentialDiagona
 
 [KrasnerRealisation/Main](Main.lean) → [KisinComponent/NumberFieldRealization](../../RankInduction/PotentialDiagonalizability/KisinComponent/NumberFieldRealization.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `res_mem_inertia_iff_degree_zero`
 
-~~~lean
-theorem exists_realises (𝒦' : ArtinSoluble.L.PField p) (h : FiniteDimensional ℚ_[p] 𝒦') :
-~~~
+In a related module on the import path, [AdmissibleRepresentations.DecompositionGroup](../../../../Functoriality/SmallRank/PadicHodgeTheory/AdmissibleRepresentations/DecompositionGroup.lean#L110) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( h : \mathsf{Ind} \thinspace j \thinspace P )$
+
+- $( g : \Gamma \thinspace p )$
+
+The conclusion is
+
+$$
+\mathsf{res} \thinspace j \thinspace g \in \mathsf{Ine} \thinspace P \leftrightarrow \mathsf{Deg} \thinspace g \thinspace 0 \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem res_mem_inertia_iff_degree_zero
+    (h : Ind j P)
+    (g : Γ p) :
+    res j g ∈ Ine P ↔ Deg g 0 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DecompositionGroup"]
+    m1["Main"]
+    m2["EmbeddingsKrasner"]
+    m3["LocalSteps"]
+    m4["NumberFieldRealization"]
+    m5["Statements"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[AdmissibleRepresentations.DecompositionGroup](../../../../Functoriality/SmallRank/PadicHodgeTheory/AdmissibleRepresentations/DecompositionGroup.lean) · [KrasnerRealisation.Main](Main.lean) · [TameInertiaWeights.EmbeddingsKrasner](../../../../Functoriality/SmallRank/PadicHodgeTheory/TameInertiaWeights/EmbeddingsKrasner.lean) · [KisinComponent.LocalSteps](../../RankInduction/PotentialDiagonalizability/KisinComponent/LocalSteps.lean) · [KisinComponent.NumberFieldRealization](../../RankInduction/PotentialDiagonalizability/KisinComponent/NumberFieldRealization.lean) · [AdmissibleRepresentations.Statements](../../../../Functoriality/SmallRank/PadicHodgeTheory/AdmissibleRepresentations/Statements.lean)
 
 ## Files here
 
@@ -46,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 1 | [KrasnerRealisation/Main](Main.lean) → [KisinComponent/NumberFieldRealization](../../RankInduction/PotentialDiagonalizability/KisinComponent/NumberFieldRealization.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

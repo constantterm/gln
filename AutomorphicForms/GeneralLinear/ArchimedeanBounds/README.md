@@ -16,11 +16,57 @@ One exit from this directory is [Statement](Statement.lean), imported by [Proofs
 
 [ArchimedeanBounds/Statement](Statement.lean) → [GlobalArchimedeanVectors/ConvolutionFunctional](../Proofs/GlobalArchimedeanVectors/ConvolutionFunctional.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L11) at line 11
+## Statement of `p1`
 
-~~~lean
-def HaarMeasureAndTestFunctionsExist : Prop := ∀ (𝕜 : Type) [RCLike 𝕜] (n : ℕ), (∃ ν : Measure (GL (Fin n) 𝕜), IsBiInvariantHaarMeasure ν) ∧ ∀ ν : Measure (GL (Fin n) 𝕜), IsBiInvariantHaarMeasure ν → ∀ …
-~~~
+In a related module on the import path, [GlobalArchimedeanVectors.CapelliTestFunctions](../Proofs/GlobalArchimedeanVectors/CapelliTestFunctions.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( h : \mathbf{N1} \thinspace \nu \thinspace u \thinspace \beta \thinspace \beta^{\prime} )$
+
+- $\lbrace \Phi : H \to \mathbb{C} \rbrace$
+
+- $( \mathsf{hs} : \mathsf{SmoothAt} \thinspace j \thinspace \Phi )$
+
+Here $\mathbf{N1}$ denotes `IsCapelliTestPair`.
+
+The conclusion is
+
+$$
+\mathsf{cj} \thinspace \nu \thinspace j \thinspace \beta^{\prime} \thinspace \Phi = \mathsf{cj} \thinspace \nu \thinspace j \thinspace \beta \thinspace ( \mathsf{capelli} \thinspace j \thinspace u \thinspace \Phi )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem p1
+    (h : IsCapelliTestPair ν u β β')
+    {Φ : H → ℂ}
+    (hs : SmoothAt j Φ) :
+    cj ν j β' Φ = cj ν j β (capelli j u Φ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["CapelliTestFunctions"]
+    m2["Defs"]
+    m3["ConvolutionFunctional"]
+    m4["Main"]
+    m5["ConvolutionBound"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[ArchimedeanBounds.Statement](Statement.lean) · [GlobalArchimedeanVectors.CapelliTestFunctions](../Proofs/GlobalArchimedeanVectors/CapelliTestFunctions.lean) · [TemperedEverywhere.Defs](../TemperedEverywhere/Defs.lean) · [GlobalArchimedeanVectors.ConvolutionFunctional](../Proofs/GlobalArchimedeanVectors/ConvolutionFunctional.lean) · [LowerBound.Main](../Proofs/PoincareParseval/LowerBound/Main.lean) · [ArchimedeanBounds.ConvolutionBound](../Proofs/ArchimedeanBounds/ConvolutionBound.lean)
 
 ## Files here
 
@@ -46,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Proofs | 5 | [ArchimedeanBounds/Statement](Statement.lean) → [GlobalArchimedeanVectors/ConvolutionFunctional](../Proofs/GlobalArchimedeanVectors/ConvolutionFunctional.lean) |
 | TemperedEverywhere | 1 | [ArchimedeanBounds/Statement](Statement.lean) → [TemperedEverywhere/Statement](../TemperedEverywhere/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

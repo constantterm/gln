@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [Laurent/Poisson/
 
 [GaussLemma/Main](Main.lean) → [Poisson/Main](../Poisson/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L65) at line 65
+## Statement of `exists_notMem_val`
 
-~~~lean
-theorem coset {H : Subgroup G} [IsClosed (H : Set G)] {s : Frame →[Sym] Label (Ser F') (G ⧸ H)} {T : Set (G ⧸ H)} (c : Y.Connected)
-~~~
+In this directory, [GaussLemma.ValuationBound](ValuationBound.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ValuationBound.lean](ValuationBound.lean#L59) at line 59
+- $\lbrace X \thinspace X^{\prime} : \mathsf{Ser} \thinspace F \rbrace$
 
-~~~lean
-theorem exists_bound (P : Y.Poles D) (φ : F →ₒ F') (g : Y.HasGroup Γ) (m : Meets Γ B) (s : (a, X) ⫫ (b, X')) :
-~~~
+- $\lbrace N : \mathbb{R} \rbrace$
+
+- $( h : X \cdot X^{\prime} \notin \mathsf{Val} \thinspace N )$
+
+The conclusion is
+
+$$
+\exists r , X \notin \mathsf{Val} \thinspace r \land X^{\prime} \notin \mathsf{Val} \thinspace ( N + 1 - r )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_notMem_val
+    {X X' : Ser F}
+    {N : ℝ}
+    (h : X * X' ∉ Val N) :
+    ∃ r, X ∉ Val r ∧ X' ∉ Val (N + 1 - r)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cells"]
+    m1["ValuationBound"]
+    m2["HaarInequality"]
+    m3["UltrapowerDescent"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[GaussLemma.Cells](Cells.lean) · [GaussLemma.ValuationBound](ValuationBound.lean) · [GaloisGroup.HaarInequality](../GaloisGroup/HaarInequality.lean) · [Limits.UltrapowerDescent](../Limits/UltrapowerDescent.lean) · [GaussLemma.Main](Main.lean)
 
 ## Files here
 
@@ -58,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Poisson | 1 | [GaussLemma/Main](Main.lean) → [Poisson/Main](../Poisson/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

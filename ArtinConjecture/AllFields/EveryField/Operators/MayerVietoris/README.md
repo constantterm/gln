@@ -16,17 +16,49 @@ One exit from this directory is [AdelicDomains](AdelicDomains.lean), imported by
 
 [MayerVietoris/AdelicDomains](AdelicDomains.lean) → [Operators/Cocycle](../Cocycle.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AdelicDomains.lean](AdelicDomains.lean#L111) at line 111
+## Statement of `idem_mul`
 
-~~~lean
-theorem isOpen_not_kills [NeZero p] [NeZero j] : IsOpen {y ∈ dom p j K N | ¬ Kills j U y} :=
-~~~
+In this directory, [MayerVietoris.AdelicDomains](AdelicDomains.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EquivariantCochains.lean](EquivariantCochains.lean#L125) at line 125
+- $( h : T \subseteq T^{\prime} )$
 
-~~~lean
-theorem exists_susp {g : ℕ} (g0 : g ≠ 0) (z : ∀ s U, IsTest (goodAt O A B s) U → s.length ≠ g ∨ lo s ≠ ⊥ → x s U = 0) (botB : B ⊥ = ∅) :
-~~~
+The conclusion is
+
+$$
+\mathsf{idem} \thinspace T \cdot \mathsf{idem} \thinspace T^{\prime} = \mathsf{idem} \thinspace T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem idem_mul
+    (h : T ⊆ T') :
+    idem T * idem T' = idem T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SiteDefs"]
+    m1["AdelicDomains"]
+    m2["Action"]
+    m3["Cocycle"]
+    m4["TameWildComponents"]
+    m5["GoodBoxes"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Operators.SiteDefs](../SiteDefs.lean) · [MayerVietoris.AdelicDomains](AdelicDomains.lean) · [Basic.Action](../../../Complexes/KroneckerClass/Basic/Action.lean) · [Operators.Cocycle](../Cocycle.lean) · [Interpolation.TameWildComponents](../EulerCycles/Interpolation/TameWildComponents.lean) · [TameConstantTerm.GoodBoxes](../TameConstantTerm/GoodBoxes.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FourierTransform | 1 | [MayerVietoris/AdelicDomains](AdelicDomains.lean) → [FourierTransform/BoundedMatrices](../FourierTransform/BoundedMatrices.lean) |
 | StandardFlagCohomology | 1 | [MayerVietoris/AdelicDomains](AdelicDomains.lean) → [StandardFlagCohomology/SupportFlags](../StandardFlagCohomology/SupportFlags.lean) |
 | TameConstantTerm | 1 | [MayerVietoris/AdelicDomains](AdelicDomains.lean) → [TameConstantTerm/GoodBoxes](../TameConstantTerm/GoodBoxes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

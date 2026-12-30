@@ -16,11 +16,54 @@ One exit from this directory is [SolvableTuples](SolvableTuples.lean), imported 
 
 [SpecialFibreSolvability/SolvableTuples](SolvableTuples.lean) → [Connection/ConnectedPointsRelated](../../RankInduction/PotentialDiagonalizability/Connection/ConnectedPointsRelated.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SolvableTuples.lean](SolvableTuples.lean#L8) at line 8
+## Statement of `mem_FB_natCast_iff_SmB`
 
-~~~lean
-theorem solStep {V : Type} [CommRing V] [IsDomain V] {n N : ℕ} (S : PadicHodge.SpecialFibreDatum V n N) {a b : S.Tp V}
-~~~
+In a related module on the import path, [PotentialDiagonalisability.Statements](../../../../Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/Statements.lean#L376) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( m : \mathbb{N} )$
+
+- $( x )$
+
+Here $\mathbf{N1}$ denotes `IsPowMultipleOfAmax`.
+
+The conclusion is
+
+$$
+x \in \mathsf{FB} \thinspace p \thinspace A \thinspace m \leftrightarrow \mathbf{N1} \thinspace p \thinspace A \thinspace m \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_FB_natCast_iff_SmB
+    (m : ℕ)
+    (x) :
+    x ∈ FB p A m ↔ IsPowMultipleOfAmax p A m x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["SolvableTuples"]
+    m2["TriangularMinors"]
+    m3["ConnectedPointsRelated"]
+    m4["TateTheorem"]
+    m5["SpecialFibre"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m4 --> m0
+    m5 --> m0
+```
+
+[PotentialDiagonalisability.Statements](../../../../Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/Statements.lean) · [SpecialFibreSolvability.SolvableTuples](SolvableTuples.lean) · [PotentialDiagonalisability.TriangularMinors](../../../../Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/TriangularMinors.lean) · [Connection.ConnectedPointsRelated](../../RankInduction/PotentialDiagonalizability/Connection/ConnectedPointsRelated.lean) · [PeriodRings.TateTheorem](../../../../Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/TateTheorem.lean) · [PotentialDiagonalisability.SpecialFibre](../../../../Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/SpecialFibre.lean)
 
 ## Files here
 
@@ -45,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 1 | [SpecialFibreSolvability/SolvableTuples](SolvableTuples.lean) → [Connection/ConnectedPointsRelated](../../RankInduction/PotentialDiagonalizability/Connection/ConnectedPointsRelated.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

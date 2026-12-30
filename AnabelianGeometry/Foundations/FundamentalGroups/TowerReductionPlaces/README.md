@@ -16,17 +16,45 @@ One exit from this directory is [ResidueFactorisation](ResidueFactorisation.lean
 
 [TowerReductionPlaces/ResidueFactorisation](ResidueFactorisation.lean) → [Powers/CoprimePart](../../Algebra/Powers/CoprimePart.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ResidueFactorisation.lean](ResidueFactorisation.lean#L24) at line 24
+## Statement of `mem_layer_ring_iff_algebraMap_mem`
 
-~~~lean
-theorem comap_ne_top_of_isIntegral {L E : Type} [Field L] [Field E] [Algebra L E] [Algebra.IsIntegral L E]
-~~~
+In this directory, [TowerReductionPlaces.ReductionCriterion](ReductionCriterion.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Stabiliser.lean](Stabiliser.lean#L57) at line 57
+- $( a : E )$
 
-~~~lean
-theorem towerPlaceSmul_mul {k L A : Type} [Field k] [Field L] [Algebra k L] [Field A] [Algebra L A]
-~~~
+The conclusion is
+
+$$
+a \in \mathsf{Gr} . A \leftrightarrow \mathsf{algebraMap} \thinspace E \thinspace M \thinspace a \in B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_layer_ring_iff_algebraMap_mem
+    (a : E) :
+    a ∈ Gr.A ↔ algebraMap E M a ∈ B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["ReductionCriterion"]
+    m2["AdjustmentLemmas"]
+    m3["PlacesFiniteLayer"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[GoodReduction.Defs](../../Curves/GoodReduction/Defs.lean) · [TowerReductionPlaces.ReductionCriterion](ReductionCriterion.lean) · [TowerReduction.AdjustmentLemmas](../TowerReduction/AdjustmentLemmas.lean) · [TowerReduction.PlacesFiniteLayer](../../Curves/TowerReduction/PlacesFiniteLayer.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Curves | 4 | [TowerReductionPlaces/Stabiliser](Stabiliser.lean) → [TowerReduction/PlacesUniqueness](../../Curves/TowerReduction/PlacesUniqueness.lean) |
 | Algebra | 1 | [TowerReductionPlaces/ResidueFactorisation](ResidueFactorisation.lean) → [Powers/CoprimePart](../../Algebra/Powers/CoprimePart.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

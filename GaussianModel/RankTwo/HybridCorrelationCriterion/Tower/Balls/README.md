@@ -16,17 +16,47 @@ One exit from this directory is [Lemmas](Lemmas.lean), imported by [HybridCorrel
 
 [Balls/Lemmas](Lemmas.lean) → [Tower/BallIntersectionNumbers](../BallIntersectionNumbers.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L15) at line 15
+## Statement of `around_anti`
 
-~~~lean
-structure Origins (A : Multi) where
-~~~
+In this directory, [Balls.HammingClassLimit](HammingClassLimit.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HammingSubspaces.lean](HammingSubspaces.lean#L193) at line 193
+- $( l : \gamma \le \beta )$
 
-~~~lean
-theorem hamming_among_le (m : Multiset (SubsystemClass Ω)) (r q s) : (among m r).hamming q s ≤ among (q • m) (s * r) := by
-~~~
+The conclusion is
+
+$$
+\mathsf{around} \thinspace S \thinspace \beta \thinspace m \le \mathsf{around} \thinspace S \thinspace \gamma \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem around_anti
+    (l : γ ≤ β) :
+    around S β m ≤ around S γ m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HammingSubspaces"]
+    m1["HammingClassLimit"]
+    m2["ExactSequencesOfPowers"]
+    m3["Basic"]
+    m4["HammingThickness"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Balls.HammingSubspaces](HammingSubspaces.lean) · [Balls.HammingClassLimit](HammingClassLimit.lean) · [Balls.ExactSequencesOfPowers](ExactSequencesOfPowers.lean) · [Ideals.Basic](../Ideals/Basic.lean) · [Balls.HammingThickness](HammingThickness.lean)
 
 ## Subdirectories
 
@@ -75,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SteinbergRankThree | 16 | [Balls/Coprime](Coprime.lean) → [ProductBalls/Orthogonal](../../../../SteinbergRankThree/Descent/Tower/Construction/Existence/ProductBalls/Orthogonal.lean) |
 | Sections | 4 | [Balls/Lemmas](Lemmas.lean) → [Sections/BallIdeals](../Sections/BallIdeals.lean) |
 | BallIntersectionNumbers.lean | 1 | [Balls/Lemmas](Lemmas.lean) → [Tower/BallIntersectionNumbers](../BallIntersectionNumbers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

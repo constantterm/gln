@@ -16,17 +16,52 @@ One exit from this directory is [Library](Library.lean), imported by [ProPRecipr
 
 [Nodes/Library](Library.lean) → [Eigenforms/ProPReciprocityTheorem](../ProPReciprocityTheorem.lean) → [PuncturedCurves/ProPReciprocityWithCuspsTheorem](../../PuncturedCurves/ProPReciprocityWithCuspsTheorem.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Library.lean](Library.lean#L42) at line 42
+## Statement of `point_eq_one`
 
-~~~lean
-theorem nodeGivesPieces (framed : Weights.WeilIsFramed p) : NodeGivesPieces p := by
-~~~
+In this directory, [Nodes.Characters](Characters.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L32) at line 32
+- $( \mathsf{ht} : \mathsf{IsOpen} \thinspace ( t . \mathsf{ker} : \mathsf{Set} \thinspace Q ) )$
 
-~~~lean
-theorem nodeSplitsMembers (pieces : NodeGivesPieces p) : NodeSplitsMembers p :=
-~~~
+- $\lbrace u : Q \rbrace$
+
+The conclusion is
+
+$$
+( \mathsf{point} \thinspace \mathsf{ht} ) . 1 \thinspace u = 1 \leftrightarrow t \thinspace u = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem point_eq_one
+    (ht : IsOpen (t.ker : Set Q))
+    {u : Q} :
+    (point ht).1 u = 1 ↔ t u = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Steps"]
+    m1["Characters"]
+    m2["Part01"]
+    m3["ChevalleyWeil"]
+    m4["Curves"]
+    m5["Magnus"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Nodes.Steps](Steps.lean) · [Nodes.Characters](Characters.lean) · [Assembly.Part01](../../../ProPGrothendieckConjecture/HyperbolicCurves/Assembly/Part01.lean) · [Nodes.ChevalleyWeil](ChevalleyWeil.lean) · [Nodes.Curves](Curves.lean) · [Nodes.Magnus](Magnus.lean)
 
 ## Subdirectories
 
@@ -74,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ProPReciprocityTheorem.lean | 2 | [Nodes/Library](Library.lean) → [Eigenforms/ProPReciprocityTheorem](../ProPReciprocityTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

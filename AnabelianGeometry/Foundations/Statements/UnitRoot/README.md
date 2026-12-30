@@ -16,17 +16,67 @@ One exit from this directory is [CompactGroupWithDegree](CompactGroupWithDegree.
 
 [UnitRoot/CompactGroupWithDegree](CompactGroupWithDegree.lean) → [PowerSums/CoefficientVanishing](../../LinearAlgebra/PowerSums/CoefficientVanishing.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CompactGroupWithDegree.lean](CompactGroupWithDegree.lean#L5) at line 5
+## Statement of `matrix_semiprime_of_span_eq_top`
 
-~~~lean
-def Cen : Prop := ∀ (r : ℕ) [Fact r.Prime] (G : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] [TotallyDisconnectedSpace G]
-~~~
+In a related module on the import path, [CentralElement.Main](../../PadicGroups/CentralElement/Main.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OpenSubgroup.lean](OpenSubgroup.lean#L11) at line 11
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-def UnitRootOpenSubgroup : Prop :=
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $\lbrace n : \mathbb{N} \rbrace$
+
+- $( s : \mathsf{Set} \thinspace ( \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace K ) )$
+
+- $( \mathsf{hs} : \mathsf{Submodule} . \mathsf{span} \thinspace K \thinspace s = \top )$
+
+- $( b : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace K )$
+
+- $( h : \forall x \in s , b \cdot x \cdot b = 0 )$
+
+The conclusion is
+
+$$
+b = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem matrix_semiprime_of_span_eq_top
+    {K : Type}
+    [Field K]
+    {n : ℕ}
+    (s : Set (Matrix (Fin n) (Fin n) K))
+    (hs : Submodule.span K s = ⊤)
+    (b : Matrix (Fin n) (Fin n) K)
+    (h : ∀ x ∈ s, b * x * b = 0) :
+    b = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompactGroupWithDegree"]
+    m1["Main"]
+    m2["CoefficientVanishing"]
+    m3["WeightZeroSystems"]
+    m4["CentralizerProduct"]
+    m5["MainTheorems"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+    m4 --> m1
+    m1 --> m5
+```
+
+[UnitRoot.CompactGroupWithDegree](CompactGroupWithDegree.lean) · [CentralElement.Main](../../PadicGroups/CentralElement/Main.lean) · [PowerSums.CoefficientVanishing](../../LinearAlgebra/PowerSums/CoefficientVanishing.lean) · [Equidistribution.WeightZeroSystems](../../GaloisRepresentations/Equidistribution/WeightZeroSystems.lean) · [CentralElement.CentralizerProduct](../../PadicGroups/CentralElement/CentralizerProduct.lean) · [Purity.MainTheorems](../../GaloisRepresentations/Purity/MainTheorems.lean)
 
 ## Files here
 
@@ -56,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Algebra | 2 | [UnitRoot/CompactGroupWithDegree](CompactGroupWithDegree.lean) → [PowerSums/Recurrence](../../Algebra/PowerSums/Recurrence.lean) |
 | UnramifiedCorrespondence | 2 | [UnitRoot/CompactGroupWithDegree](CompactGroupWithDegree.lean) → [UnramifiedCorrespondence/PointsAndPlaces](../UnramifiedCorrespondence/PointsAndPlaces.lean) |
 | Assembly | 1 | [UnitRoot/CompactGroupWithDegree](CompactGroupWithDegree.lean) → [UnramifiedCorrespondence/Part08](../../Assembly/UnramifiedCorrespondence/Part08.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

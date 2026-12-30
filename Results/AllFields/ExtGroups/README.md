@@ -16,17 +16,47 @@ One exit from this directory is [ComplexFiltration](ComplexFiltration.lean), imp
 
 [ExtGroups/ComplexFiltration](ComplexFiltration.lean) → [WeightFiltration/Assembly](../WeightFiltration/Assembly.lean) → … 2 modules … → [Results/Main](../../Main.lean) → [Results/All](../../All.lean)
 
-From [ComplexFiltration.lean](ComplexFiltration.lean#L78) at line 78
+## Statement of `g_self`
 
-~~~lean
-theorem stair₁ : TowerLimitLaws → St_Ext → ExtFilteredByTermsStatement := by
-~~~
+In this directory, [ExtGroups.KoszulCocone](KoszulCocone.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KoszulResolution.lean](KoszulResolution.lean#L97) at line 97
+- $( i : \mathbb{Z} )$
 
-~~~lean
-theorem koszul : OpenClosedFunctorLaws → St_Koszul := by
-~~~
+The conclusion is
+
+$$
+g \thinspace \varphi \thinspace i \thinspace i = \varphi . f \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem g_self
+    (i : ℤ) :
+    g φ i i = φ.f i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["KoszulCocone"]
+    m2["KoszulResolution"]
+    m3["Assembly"]
+    m4["OperatorMatrices"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[WeightFiltration.Defs](../WeightFiltration/Defs.lean) · [ExtGroups.KoszulCocone](KoszulCocone.lean) · [ExtGroups.KoszulResolution](KoszulResolution.lean) · [WeightFiltration.Assembly](../WeightFiltration/Assembly.lean) · [WeightFiltration.OperatorMatrices](../WeightFiltration/OperatorMatrices.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | WeightFiltration | 4 | [ExtGroups/ComplexFiltration](ComplexFiltration.lean) → [WeightFiltration/Assembly](../WeightFiltration/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

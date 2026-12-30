@@ -16,17 +16,49 @@ One exit from this directory is [SplitPlaces](SplitPlaces.lean), imported by [Ga
 
 [IntegralModels/SplitPlaces](SplitPlaces.lean) → [Patching/RamifiedCharacter](../../GaloisRepresentations/Patching/RamifiedCharacter.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SplitPlaces.lean](SplitPlaces.lean#L135) at line 135
+## Statement of `pa_eq_zero_iff`
 
-~~~lean
-theorem manyW_holds : InfinitelyManySplitPlaces := by
-~~~
+In this directory, [IntegralModels.PointsBaseChange](PointsBaseChange.lean#L567) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PointsBaseChange.lean](PointsBaseChange.lean#L1728) at line 1728
+- $( x : X^{\prime} . P \thinspace T )$
 
-~~~lean
-theorem igusaOfEqualReduction_of_isogenyReduction (ws : SpecialisationMapProperties) (hi : IsogenyReduction) (rc : RelCalc) (f0 : IsogenyDeterminedByVisibleKernel) : IgusaOfEqualReduction := by
-~~~
+The conclusion is
+
+$$
+\mathsf{pa} \thinspace \mathsf{hX} \thinspace h \thinspace x = 0 \leftrightarrow x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pa_eq_zero_iff
+    (x : X'.P T) :
+    pa hX h x = 0 ↔ x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["PointsBaseChange"]
+    m2["ResidueField<br/>AlgebraicallyClosed"]
+    m3["FiniteAlgebra<br/>LocalDecomposition"]
+    m4["LiftUniqueness"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [IntegralModels.PointsBaseChange](PointsBaseChange.lean) · [ValuationExtensions.ResidueFieldAlgebraicallyClosed](../../../../AlgebraicGeometry/CurvesAndAbelianSchemes/Theorems/Valuations/ValuationExtensions/ResidueFieldAlgebraicallyClosed.lean) · [HenselianRings.FiniteAlgebraLocalDecomposition](../../../../AlgebraicGeometry/CurvesAndAbelianSchemes/Theorems/Algebra/HenselianRings/FiniteAlgebraLocalDecomposition.lean) · [IntegralModels.LiftUniqueness](LiftUniqueness.lean) · [TwistedShimuraVariety.Main](../TwistedShimuraVariety/Main.lean)
 
 ## Files here
 
@@ -76,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TwistedShimuraVariety | 8 | [IntegralModels/Correspondences](Correspondences.lean) → [TwistedShimuraVariety/Main](../TwistedShimuraVariety/Main.lean) |
 | PELModuli | 6 | [IntegralModels/CentralDegrees](CentralDegrees.lean) → [PELModuli/KottwitzConditionDescent](../PELModuli/KottwitzConditionDescent.lean) |
 | AbelianVarieties | 5 | [IntegralModels/CentralDegrees](CentralDegrees.lean) → [AbelianSchemes/KernelOrderDegree](../../AbelianVarieties/AbelianSchemes/KernelOrderDegree.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

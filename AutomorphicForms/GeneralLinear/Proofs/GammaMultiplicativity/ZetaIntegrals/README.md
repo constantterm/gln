@@ -16,17 +16,51 @@ One exit from this directory is [InverseTranspose](InverseTranspose.lean), impor
 
 [ZetaIntegrals/InverseTranspose](InverseTranspose.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [InverseTranspose.lean](InverseTranspose.lean#L16) at line 16
+## Statement of `th_pre`
 
-~~~lean
-theorem main : AdelicAnalysis.St_cmp → ReductionTheory.ReductionTheoryDef3 → MirabolicExpansion.St_co1 → LocalWhittakerFactorHasLevel → AdelicAnalysis.St_bas → ReductionTheory.St_mat → EisensteinSums.Mi…
-~~~
+In this directory, [ZetaIntegrals.InverseTranspose](InverseTranspose.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Unfolding.lean](Unfolding.lean#L9) at line 9
+- $\lbrace R : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem main : ReductionTheory.ReductionTheoryDef3 → AdelicAnalysis.St_psi → AdelicAnalysis.AllIdeleLogNormProperties → ReductionTheory.St_mat → ReductionTheory.ReductionTheoryDef4 → ConverseTheoremPrel…
-~~~
+- $[ \mathsf{CommRing} \thinspace R ]$
+
+- $\lbrace n : \mathbb{N} \rbrace$
+
+The conclusion is
+
+$$
+\exists g : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace R , \mathsf{th} \thinspace g = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem th_pre
+    {R : Type}
+    [CommRing R]
+    {n : ℕ} :
+    ∃ g : GL (Fin n) R, th g = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalInvariance"]
+    m1["InverseTranspose"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ZetaIntegrals.LocalInvariance](LocalInvariance.lean) · [ZetaIntegrals.InverseTranspose](InverseTranspose.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean)
 
 ## Files here
 
@@ -59,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 2 | [ZetaIntegrals/InverseTranspose](InverseTranspose.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | ArchimedeanConverse | 1 | [ZetaIntegrals/InverseTransposeDual](InverseTransposeDual.lean) → [TestMeasure/TorusMove](../../ArchimedeanConverse/TestMeasure/TorusMove.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [CosetValues](CosetValues.lean), imported by [Ge
 
 [SatakeParameters/CosetValues](CosetValues.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CosetValues.lean](CosetValues.lean#L48) at line 48
+## Statement of `le_succ_of_mem_vars_dual`
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → AdelicAnalysis.AllIdeleLogNormProperties → SymmetricFunctions.St_cos → NumberFieldPlaces.St_q1 → TwistedSphericalHeckeEigenvalues := by
-~~~
+In this directory, [SatakeParameters.GammaFactor](GammaFactor.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GammaFactor.lean](GammaFactor.lean#L31) at line 31
+- $( m : \mathbb{N} )$
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.AllIdeleLogNormProperties → ExistsHeckeRealisation → SphericalHeckeScalarAction → St_d1 → AdelicAnalysis.St_cmp → NumberFieldPlaces.St_q1 → Godement…
-~~~
+- $( F : \mathsf{MvPolynomial} \thinspace \mathbb{N} \thinspace \mathbb{C} )$
+
+The conclusion is
+
+$$
+\forall j \in ( \mathsf{dl} \thinspace m \thinspace F ) . \mathsf{vars} , j \le m + 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_succ_of_mem_vars_dual
+    (m : ℕ)
+    (F : MvPolynomial ℕ ℂ) :
+    ∀ j ∈ (dl m F).vars, j ≤ m + 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HeckeEigenvalues"]
+    m1["GammaFactor"]
+    m2["ModuliAndShifts"]
+    m3["Assembly"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LocalZetaFunction.HeckeEigenvalues](../../../LocalZetaFunction/HeckeEigenvalues.lean) · [SatakeParameters.GammaFactor](GammaFactor.lean) · [LocalZetaFunction.ModuliAndShifts](../../../LocalZetaFunction/ModuliAndShifts.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -66,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FiniteTemperedness | 3 | [SatakeParameters/Uniqueness](Uniqueness.lean) → [LocalFunctionalEquation/Main](../../FiniteTemperedness/LocalFunctionalEquation/Main.lean) |
 | InvariantPairing | 2 | [SatakeParameters/ElementarySymmetricInverse](ElementarySymmetricInverse.lean) → [InvariantPairing/Unitarity](../InvariantPairing/Unitarity.lean) |
 | GammaMultiplicativity | 1 | [SatakeParameters/ElementarySymmetricInverse](ElementarySymmetricInverse.lean) → [InverseTranspose/HeckeCosetBijection](../../GammaMultiplicativity/InverseTranspose/HeckeCosetBijection.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

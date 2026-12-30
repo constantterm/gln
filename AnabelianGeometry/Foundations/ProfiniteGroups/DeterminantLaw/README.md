@@ -16,17 +16,69 @@ One exit from this directory is [LinearCoordinates](LinearCoordinates.lean), imp
 
 [DeterminantLaw/LinearCoordinates](LinearCoordinates.lean) → [MarkedElements/Main](../../FundamentalGroups/MarkedElements/Main.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LinearCoordinates.lean](LinearCoordinates.lean#L24) at line 24
+## Statement of `hom_zero`
 
-~~~lean
-theorem detSLam_holds : HomFromLinearCoordinates := by
-~~~
+In this directory, [DeterminantLaw.TwoLetters](TwoLetters.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwoLetters.lean](TwoLetters.lean#L69) at line 69
+- $\lbrace d : \mathbb{N} \rbrace$
 
-~~~lean
-theorem twoLetterDeterminantLaw_holds : TwoLetterDeterminantLaw := by
-~~~
+- $( x : \mathsf{Fin} \thinspace d \to F )$
+
+$$
+( \mathsf{hd} : \mathsf{Dense} \thinspace ( ( \mathsf{Subgroup} . \mathsf{closure} \thinspace ( \mathsf{Set} . \mathsf{range} \thinspace x ) : \mathsf{Subgroup} \thinspace F ) : \mathsf{Set} \thinspace F ) )
+$$
+
+- $( \psi : F \to \mathbb{Z} \mathbf{N1} [ l ] )$
+
+- $( \mathsf{hc} : \mathsf{Continuous} \thinspace \psi )$
+
+- $( \mathsf{hm} : \forall g \thinspace h , \psi \thinspace ( g \cdot h ) = \psi \thinspace g + \psi \thinspace h )$
+
+- $( \mathsf{hx} : \forall i , \psi \thinspace ( x \thinspace i ) = 0 )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\forall g , \psi \thinspace g = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hom_zero
+    {d : ℕ}
+    (x : Fin d → F)
+    (hd : Dense ((Subgroup.closure (Set.range x) : Subgroup F) : Set F))
+    (ψ : F → ℤ_[l])
+    (hc : Continuous ψ)
+    (hm : ∀ g h, ψ (g * h) = ψ g + ψ h)
+    (hx : ∀ i, ψ (x i) = 0) :
+    ∀ g, ψ g = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["TwoLetters"]
+    m2["ShortWordSums"]
+    m3["MatrixLaw"]
+    m4["LinearCoordinates"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[DeterminantLaw.Statement](Statement.lean) · [DeterminantLaw.TwoLetters](TwoLetters.lean) · [DeterminantLaw.ShortWordSums](ShortWordSums.lean) · [CoordinateFunctions.MatrixLaw](../CoordinateFunctions/MatrixLaw.lean) · [DeterminantLaw.LinearCoordinates](LinearCoordinates.lean)
 
 ## Files here
 
@@ -57,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FundamentalGroups | 1 | [DeterminantLaw/LinearCoordinates](LinearCoordinates.lean) → [MarkedElements/Main](../../FundamentalGroups/MarkedElements/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

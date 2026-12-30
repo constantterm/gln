@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [DeformationCompo
 
 [NoetherianSelection/Main](Main.lean) → [WeightChoice/SelmerSequence](../../DeformationComponents/WeightChoice/SelmerSequence.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L19) at line 19
+## Statement of `exists_powerSeries_of_mem_Aset`
 
-~~~lean
-theorem main : ST.subsequenceSelection (p := p) := by
-~~~
+In this directory, [NoetherianSelection.Evaluation](Evaluation.lean#L102) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TopologicalGenerators.lean](TopologicalGenerators.lean#L104) at line 104
+- $\lbrace f : \mathsf{Option} \thinspace \mathbb{N} \to \mathsf{PadicAlgCl} \thinspace p \rbrace$
 
-~~~lean
-theorem gen_fin (H : Subgroup (Γ p)) (hH : IsOpen (H : Set (Γ p))) :
-~~~
+- $( \mathsf{hf} : f \in \mathbf{N1} \thinspace E \thinspace c )$
+
+Here $\mathbf{N1}$ denotes `ClosedCoordinateFunctionRing`.
+
+The conclusion is
+
+$$
+\exists P , \forall n , ( \mathsf{evalAt} \thinspace E \thinspace \mathsf{fd} \thinspace \mathsf{hE} \thinspace \mathsf{hc} \thinspace n \thinspace P : \mathsf{PadicAlgCl} \thinspace p ) = f \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_powerSeries_of_mem_Aset
+    {f : Option ℕ → PadicAlgCl p}
+    (hf : f ∈ ClosedCoordinateFunctionRing E c) :
+    ∃ P, ∀ n, (evalAt E fd hE hc n P : PadicAlgCl p) = f n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UniversalProperty"]
+    m1["Evaluation"]
+    m2["Statements"]
+    m3["PowerSeriesQuotients"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LocalLiftingRings.UniversalProperty](../../../../Functoriality/SmallRank/GaloisRepresentations/LocalLiftingRings/UniversalProperty.lean) · [NoetherianSelection.Evaluation](Evaluation.lean) · [WeightChoice.Statements](../../DeformationComponents/WeightChoice/Statements.lean) · [ChangeOfWeight.PowerSeriesQuotients](../../../../Reciprocity/RegularWeight/Families/ChangeOfWeight/PowerSeriesQuotients.lean) · [NoetherianSelection.Main](Main.lean)
 
 ## Files here
 
@@ -55,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 1 | [NoetherianSelection/Main](Main.lean) → [WeightChoice/SelmerSequence](../../DeformationComponents/WeightChoice/SelmerSequence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

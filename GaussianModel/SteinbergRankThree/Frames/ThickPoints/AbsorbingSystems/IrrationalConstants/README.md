@@ -16,17 +16,48 @@ One exit from this directory is [AbsorbingLayers](AbsorbingLayers.lean), importe
 
 [IrrationalConstants/AbsorbingLayers](AbsorbingLayers.lean) → [AbsorbingSystems/IrrationalConstants](../IrrationalConstants.lean) → … 14 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [AbsorbingLayers.lean](AbsorbingLayers.lean#L22) at line 22
+## Statement of `excess_sub_excess_le_of_le`
 
-~~~lean
-theorem exists_layer [Complete Ω] (r : k.Rich) (x : X.Over k ⊤) (p : 0 < θ) (one : θ ≤ 1) (c : T.Countable) (on : On T V) (pos : 0 < exc ⊤ V)
-~~~
+In this directory, [IrrationalConstants.Bounds](Bounds.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Bounds.lean](Bounds.lean#L95) at line 95
+- $( l : X \le Y )$
 
-~~~lean
-theorem share (r : k.Rich) (b : old k B) (a : old k' A) (c : T.Countable) (pos : 0 < exc N B) (o' : On Tᶜ A') (l : A' ≤ M)
-~~~
+- $( a : A \le B )$
+
+The conclusion is
+
+$$
+\mathsf{exc} \thinspace Y \thinspace B - \mathsf{exc} \thinspace X \thinspace B \le \mathsf{exc} \thinspace Y \thinspace A - \mathsf{exc} \thinspace X \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem excess_sub_excess_le_of_le
+    (l : X ≤ Y)
+    (a : A ≤ B) :
+    exc Y B - exc X B ≤ exc Y A - exc X A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Complement"]
+    m1["Bounds"]
+    m2["Product"]
+    m3["IrrationalConstants"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RichFields.Complement](../../../../../MaassForms/RichFields/Complement.lean) · [IrrationalConstants.Bounds](Bounds.lean) · [Hull.Product](../../../../../MaassForms/Variety/Hull/Product.lean) · [AbsorbingSystems.IrrationalConstants](../IrrationalConstants.lean)
 
 ## Files here
 
@@ -54,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | IrrationalConstants.lean | 2 | [IrrationalConstants/AbsorbingLayers](AbsorbingLayers.lean) → [AbsorbingSystems/IrrationalConstants](../IrrationalConstants.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

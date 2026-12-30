@@ -16,17 +16,47 @@ One exit from this directory is [OrdinaryPath/Main](OrdinaryPath/Main.lean), imp
 
 [OrdinaryPath/Main](OrdinaryPath/Main.lean) → [WeightChoice/PathConclusion](../DeformationComponents/WeightChoice/PathConclusion.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [OrdinaryPath/Main.lean](OrdinaryPath/Main.lean#L47) at line 47
+## Statement of `mem_H`
 
-~~~lean
-theorem join_main : ST.join (p := p) := by
-~~~
+In this subtree, [ConjugatePeriodRatio.RootOfUnity](ConjugatePeriodRatio/RootOfUnity.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BasePointFamily/Main.lean](BasePointFamily/Main.lean#L74) at line 74
+- $\lbrace g : \Gamma \thinspace p \rbrace$
 
-~~~lean
-theorem basePointFamily_of (L7 : ST.lemma7a (p := p)) : ST.crystallineFamilyExistence (p := p) := by
-~~~
+The conclusion is
+
+$$
+g \in H \thinspace p \leftrightarrow g \thinspace \xi = \xi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_H
+    {g : Γ p} :
+    g ∈ H p ↔ g ξ = ξ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["RootOfUnity"]
+    m2["PartialExponential"]
+    m3["Frobenius<br/>InvariantPeriods"]
+    m4["CoefficientDescent"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CrystallineFrobenius.Statement](../../../Reciprocity/RegularWeight/PadicHodgeTheory/CrystallineFrobenius/Statement.lean) · [ConjugatePeriodRatio.RootOfUnity](ConjugatePeriodRatio/RootOfUnity.lean) · [PeriodRings.PartialExponential](../../SolubleLayers/PadicPeriods/PeriodRings/PartialExponential.lean) · [PadicPeriods.FrobeniusInvariantPeriods](../../SolubleLayers/PadicPeriods/FrobeniusInvariantPeriods.lean) · [ConjugatePeriodRatio.CoefficientDescent](ConjugatePeriodRatio/CoefficientDescent.lean)
 
 ## Subdirectories
 
@@ -145,5 +175,3 @@ theorem basePointFamily_of (L7 : ST.lemma7a (p := p)) : ST.crystallineFamilyExis
 | --- | ---: | --- |
 | DeformationComponents | 99 | [OrdinaryPath/Main](OrdinaryPath/Main.lean) → [WeightChoice/PathConclusion](../DeformationComponents/WeightChoice/PathConclusion.lean) |
 | AllFields | 2 | [CharacterUniqueness/Main](CharacterUniqueness/Main.lean) → [LocalPath/Concatenation](../../AllFields/EveryField/Automorphy/LocalPath/Concatenation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

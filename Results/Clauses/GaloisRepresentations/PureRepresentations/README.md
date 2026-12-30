@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [Statements/Defin
 
 [PureRepresentations/Main](Main.lean) → [Definitions/ChosenObjects](../../Statements/Definitions/ChosenObjects.lean) → [Results/Main](../../../Main.lean) → [Results/All](../../../All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `IsImage.eq_one`
 
-~~~lean
-theorem MainClauses.ArithmeticGeometry.pureMotives : MainClauses.ArithmeticGeometry.PureMotives :=
-~~~
+In this directory, [PureRepresentations.Subquotients](Subquotients.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Subquotients.lean](Subquotients.lean#L109) at line 109
+- $( h : \mathsf{IsImage} \thinspace T \thinspace R )$
 
-~~~lean
-theorem st_image : St_image := fun F _ i ℓ _ n r T R => by
-~~~
+- $\lbrace g : G \rbrace$
+
+- $( \mathsf{one} : R \thinspace g = 1 )$
+
+The conclusion is
+
+$$
+T \thinspace g = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsImage.eq_one
+    (h : IsImage T R)
+    {g : G}
+    (one : R g = 1) :
+    T g = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Steps"]
+    m1["Subquotients"]
+    m2["DeRhamLattice"]
+    m3["Traces"]
+    m4["PureRepresentations.<br/>Assembly"]
+    m5["Projectors.Assembly"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PureRepresentations.Steps](Steps.lean) · [PureRepresentations.Subquotients](Subquotients.lean) · [Kummer.DeRhamLattice](../../../../Reciprocity/FontaineMazur/DeRham/Kummer/DeRhamLattice.lean) · [InfinitePlaces.Traces](../../../../Reciprocity/FontaineMazur/Automorphy/CMFields/InfinitePlaces/Traces.lean) · [PureRepresentations.Assembly](Assembly.lean) · [Projectors.Assembly](../../Motives/Projectors/Assembly.lean)
 
 ## Files here
 
@@ -70,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Motives | 7 | [PureRepresentations/Subquotients](Subquotients.lean) → [Projectors/Assembly](../../Motives/Projectors/Assembly.lean) |
 | EllipticCurves | 5 | [PureRepresentations/FontaineSemisimplification](FontaineSemisimplification.lean) → [Modularity/Assembly](../../EllipticCurves/Modularity/Assembly.lean) |
 | AutomorphicForms | 4 | [PureRepresentations/Main](Main.lean) → [MaassForms/Main](../../AutomorphicForms/MaassForms/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

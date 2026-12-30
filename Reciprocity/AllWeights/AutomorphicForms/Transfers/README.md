@@ -16,17 +16,45 @@ One exit from this directory is [InducedEulerPolynomial](InducedEulerPolynomial.
 
 [Transfers/InducedEulerPolynomial](InducedEulerPolynomial.lean) → [CuspFormCorrespondence/AutomorphicInduction](../../../../Results/Clauses/AutomorphicForms/CuspFormCorrespondence/AutomorphicInduction.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InducedEulerPolynomial.lean](InducedEulerPolynomial.lean#L89) at line 89
+## Statement of `poly_add`
 
-~~~lean
-theorem bind_eq_sum {r : ℕ} (s b : Fin r → Multiset ℂ) (q : ℝ) (x : Fin r → ℝ) (zero : ∀ i, x i = 0) (eq : ∀ i, s i = b i) :
-~~~
+In this directory, [Transfers.InducedEulerPolynomial](InducedEulerPolynomial.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EveryPlace.lean](EveryPlace.lean#L4) at line 4
+- $( s \thinspace t : \mathsf{Multiset} \thinspace \mathbb{C} )$
 
-~~~lean
-theorem ReciprocityAllWeights.everyEnd : AutomorphicRepresentation.TransfersOverAllFields.End := ReciprocityAllWeights.end_of_head ArtinAllFields.EF.heads.2
-~~~
+The conclusion is
+
+$$
+\mathsf{poly} \thinspace ( s + t ) = \mathsf{poly} \thinspace s \cdot \mathsf{poly} \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem poly_add
+    (s t : Multiset ℂ) :
+    poly (s + t) = poly s * poly t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InducedEulerPolynomial"]
+    m1["OfExact"]
+    m2["AutomorphicInduction"]
+    m3["GaloisRepresentation<br/>Existence"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[Transfers.InducedEulerPolynomial](InducedEulerPolynomial.lean) · [Transfers.OfExact](OfExact.lean) · [CuspFormCorrespondence.AutomorphicInduction](../../../../Results/Clauses/AutomorphicForms/CuspFormCorrespondence/AutomorphicInduction.lean) · [AdmissibleFields.GaloisRepresentationExistence](../AdmissibleFields/GaloisRepresentationExistence.lean)
 
 ## Files here
 
@@ -74,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 2 | [Transfers/DescentHypotheses](DescentHypotheses.lean) → [AutomorphicToGalois/Main](../../GaloisRepresentations/AutomorphicToGalois/Main.lean) |
 | Descent | 1 | [Transfers/InducedParameterModulus](InducedParameterModulus.lean) → [Descent/CuspForms](../Descent/CuspForms.lean) |
 | Results | 1 | [Transfers/InducedEulerPolynomial](InducedEulerPolynomial.lean) → [CuspFormCorrespondence/AutomorphicInduction](../../../../Results/Clauses/AutomorphicForms/CuspFormCorrespondence/AutomorphicInduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

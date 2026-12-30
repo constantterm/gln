@@ -16,17 +16,50 @@ One exit from this directory is [Part01](Part01.lean), imported by [Assembly/Gro
 
 [BraidHomomorphisms/Part01](Part01.lean) → [GrothendieckTeichmuller/Main](../../Assembly/GrothendieckTeichmuller/Main.lean) → [Ihara/IharaIsomorphism](../../../TeichmullerForms/Ihara/IharaIsomorphism.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L6) at line 6
+## Statement of `exists_set_fin_ncard_eq`
 
-~~~lean
-theorem groupExistenceImplication_holds : TeichmullerAuxImplicationA := by
-~~~
+In this directory, [BraidHomomorphisms.Part06](Part06.lean#L120) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L7) at line 7
+- $( n \thinspace k : \mathbb{N} )$
 
-~~~lean
-theorem rhoM_holds : RhoM := by
-~~~
+- $( \mathsf{hk} : k \le n )$
+
+The conclusion is
+
+$$
+\exists A : \mathsf{Set} \thinspace ( \mathsf{Fin} \thinspace n ) , A . \mathsf{ncard} = k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_set_fin_ncard_eq
+    (n k : ℕ)
+    (hk : k ≤ n) :
+    ∃ A : Set (Fin n), A.ncard = k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part02"]
+    m1["Part06"]
+    m2["Main"]
+    m3["IharaIsomorphism"]
+    m4["Part03"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[GrothendieckTeichmuller.Part02](../../ProfiniteGroups/GrothendieckTeichmuller/Part02.lean) · [BraidHomomorphisms.Part06](Part06.lean) · [GrothendieckTeichmuller.Main](../../Assembly/GrothendieckTeichmuller/Main.lean) · [Ihara.IharaIsomorphism](../../../TeichmullerForms/Ihara/IharaIsomorphism.lean) · [GrothendieckTeichmuller.Part03](../../ProfiniteGroups/GrothendieckTeichmuller/Part03.lean)
 
 ## Files here
 
@@ -60,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 8 | [BraidHomomorphisms/Part01](Part01.lean) → [GrothendieckTeichmuller/Main](../../Assembly/GrothendieckTeichmuller/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [Top](Top.lean), imported by [PadicSection/Index
 
 [DivisorClasses/Top](Top.lean) → [Index/TateBound](../../../PadicSection/Index/TateBound.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Top.lean](Top.lean#L48) at line 48
+## Statement of `wd_move`
 
-~~~lean
-theorem divisorClasses_lemma1 : Wd_Cut := by
-~~~
+In this directory, [DivisorClasses.MovingDivisors](MovingDivisors.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Uni.lean](Uni.lean#L74) at line 74
+- $( x : J \thinspace X )$
 
-~~~lean
-theorem wd_lev {m n : ℕ} {x y : J X} (hx : (m * n) • x = 0) (hy : n • y = 0) :
-~~~
+- $( S : \mathsf{Finset} \thinspace ( \mathsf{Place} \thinspace k \thinspace X . F ) )$
+
+The conclusion is
+
+$$
+\exists D : \mathsf{Dv} \thinspace k \thinspace X . F , \mathsf{Rep} \thinspace x \thinspace D \land \forall V \in S , D \thinspace V = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wd_move
+    (x : J X)
+    (S : Finset (Place k X.F)) :
+    ∃ D : Dv k X.F, Rep x D ∧ ∀ V ∈ S, D V = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Degree"]
+    m1["MovingDivisors"]
+    m2["FunctionValues"]
+    m3["Uni"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Conorm.Degree](../../DivisorClasses/Conorm/Degree.lean) · [DivisorClasses.MovingDivisors](MovingDivisors.lean) · [PicardTorsionPairing.FunctionValues](../FunctionValues.lean) · [DivisorClasses.Uni](Uni.lean)
 
 ## Files here
 
@@ -54,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PadicSection | 1 | [DivisorClasses/Top](Top.lean) → [Index/TateBound](../../../PadicSection/Index/TateBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

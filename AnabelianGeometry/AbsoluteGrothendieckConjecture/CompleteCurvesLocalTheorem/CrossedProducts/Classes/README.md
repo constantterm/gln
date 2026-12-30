@@ -16,17 +16,51 @@ One exit from this directory is [AlgebraicPointsKey](AlgebraicPointsKey.lean), i
 
 [Classes/AlgebraicPointsKey](AlgebraicPointsKey.lean) → [LocalTheorem/CrossedProductTower](../LocalTheorem/CrossedProductTower.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AlgebraicPointsKey.lean](AlgebraicPointsKey.lean#L80) at line 80
+## Statement of `inertiaPartInf_le`
 
-~~~lean
-theorem exists_algebraic_point₂ (hG : ∀ g : ℕ, Nonempty (GaussField₂ p g)) (M : Mod X) (hP : Nonempty (Pt M)) (hF : M.IsFull) :
-~~~
+In this directory, [Classes.WeightOneFormsKey](WeightOneFormsKey.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statements.lean](Statements.lean#L12) at line 12
+- $( H : \mathsf{Subgroup} \thinspace ( \mathbf{N1} \thinspace p ) )$
 
-~~~lean
-def CrossedGroupDataExist : Prop :=
-~~~
+Here $\mathbf{N1}$ denotes `padicAbsGaloisGroup`.
+
+The conclusion is
+
+$$
+\mathsf{inertiaPartInf} \thinspace A \thinspace H \le X . \mathsf{H0}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inertiaPartInf_le
+    (H : Subgroup (padicAbsGaloisGroup p)) :
+    inertiaPartInf A H ≤ X.H0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["Classes.Weight<br/>OneFormsKey"]
+    m2["PairOfClosedGroup"]
+    m3["Part01"]
+    m4["AlgebraicPointsKey"]
+    m5["NonsplitClasses.<br/>WeightOneFormsKey"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Classes.Statements](Statements.lean) · [Classes.WeightOneFormsKey](WeightOneFormsKey.lean) · [ClosedSurfaceGroups.PairOfClosedGroup](../../ClosedSurfaceGroups/PairOfClosedGroup.lean) · [Notation.Part01](../Notation/Part01.lean) · [Classes.AlgebraicPointsKey](AlgebraicPointsKey.lean) · [NonsplitClasses.WeightOneFormsKey](../../../HomologyCharacter/ClosedSurfaceGroups/NonsplitClasses/WeightOneFormsKey.lean)
 
 ## Files here
 
@@ -59,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Symmetries | 6 | [Classes/Statements](Statements.lean) → [Symmetries/ArithmeticSymmetries](../Symmetries/ArithmeticSymmetries.lean) |
 | TowerClasses | 6 | [Classes/Statements](Statements.lean) → [TowerClasses/ClassFromTower](../TowerClasses/ClassFromTower.lean) |
 | LimitForm | 5 | [Classes/Statements](Statements.lean) → [LimitForm/ApproximantHyperplanes](../LimitForm/ApproximantHyperplanes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

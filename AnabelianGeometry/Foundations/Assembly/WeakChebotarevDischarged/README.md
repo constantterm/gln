@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [Statements/Marke
 
 [WeakChebotarevDischarged/Main](Main.lean) → [MarkedCurves/AllGeneraReduction](../../Statements/MarkedCurves/AllGeneraReduction.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `e0_of_open`
 
-~~~lean
-theorem e0_noCheb : G.LocalFieldExtensionStatement → G.UnramifiedRankTwoRepExists → G.FiniteFieldElementStatement →
-~~~
+In this directory, [WeakChebotarevDischarged.FromThreeHypotheses](FromThreeHypotheses.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FromOneHypothesis.lean](FromOneHypothesis.lean#L9) at line 9
+- $( \mathsf{hM} : \mathsf{BlockM} )$
 
-~~~lean
-theorem plC_or_degC_weakChebotarev_discharged (h : ChebotarevFiniteFieldSplit.ChebotarevTwoPoints) :
-~~~
+- $( \mathsf{hT} : \mathsf{BlockT} )$
+
+- $( \mathsf{hL} : \mathsf{BlockL} )$
+
+The conclusion is
+
+$$
+\mathsf{E0}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem e0_of_open
+    (hM : BlockM)
+    (hT : BlockT)
+    (hL : BlockL) :
+    E0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Chebotarev.Main"]
+    m1["FromThreeHypotheses"]
+    m2["KummerCharacters.Main"]
+    m3["FunctionField<br/>Reconstruction.Main"]
+    m4["FromOneHypothesis"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Chebotarev.Main](../../Curves/Chebotarev/Main.lean) · [WeakChebotarevDischarged.FromThreeHypotheses](FromThreeHypotheses.lean) · [KummerCharacters.Main](../../GaloisRepresentations/KummerCharacters/Main.lean) · [FunctionFieldReconstruction.Main](../FunctionFieldReconstruction/Main.lean) · [WeakChebotarevDischarged.FromOneHypothesis](FromOneHypothesis.lean)
 
 ## Files here
 
@@ -58,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Statements | 2 | [WeakChebotarevDischarged/Main](Main.lean) → [MarkedCurves/AllGeneraReduction](../../Statements/MarkedCurves/AllGeneraReduction.lean) |
 | FieldTheory | 1 | [WeakChebotarevDischarged/Main](Main.lean) → [GaloisHomomorphism/OfDatum](../../FieldTheory/GaloisHomomorphism/OfDatum.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

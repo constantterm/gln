@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [GaloisRepresenta
 
 [FamilyModel/Main](Main.lean) → [FamilyReciprocity/FamilyHypothesis](../../GaloisRepresentations/FamilyReciprocity/FamilyHypothesis.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `coeff_zero_HW_eq_one`
 
-~~~lean
-theorem ArtinGalois.ReciprocityTheoremAssembly.n_K_fam_holds : ArtinGalois.ReciprocityTheoremAssembly.N_K_fam := ArtinGaloisProofs.rk_fam.node_of_invUnr ArtinGaloisProofs.rk_fam.invUnr
-~~~
+In this directory, [FamilyModel.HeckePolynomials](HeckePolynomials.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InvariantRamification.lean](InvariantRamification.lean#L57) at line 57
+- $( w : \mathbb{N} \to \mathbf{N1} . \mathsf{Pl} \thinspace D . K )$
 
-~~~lean
-theorem invUnr : InvUnr := by
-~~~
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`, $\mathbf{N2}$ denotes `LimitHeckePolynomial`.
+
+The conclusion is
+
+$$
+( \mathsf{ArtinGalois} . \mathsf{Fam} . \mathbf{N2}_{2} \thinspace D \thinspace c \thinspace w ) . \mathsf{coeff} \thinspace 0 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coeff_zero_HW_eq_one
+    (w : ℕ → RamanujanSelberg.Pl D.K) :
+    (ArtinGalois.Fam.LimitHeckePolynomial₂ D c w).coeff 0 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["HeckePolynomials"]
+    m2["Construction"]
+    m3["CompleteHeckeAlgebra"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[FamilyModel.Statement](Statement.lean) · [FamilyModel.HeckePolynomials](HeckePolynomials.lean) · [FamilyModel.Construction](Construction.lean) · [FamilyModel.CompleteHeckeAlgebra](CompleteHeckeAlgebra.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | RamificationAndTwists | 2 | [FamilyModel/InvariantRamification](InvariantRamification.lean) → [RamificationAndTwists/ConjugationLemmas](../RamificationAndTwists/ConjugationLemmas.lean) |
 | GaloisRepresentations | 1 | [FamilyModel/Main](Main.lean) → [FamilyReciprocity/FamilyHypothesis](../../GaloisRepresentations/FamilyReciprocity/FamilyHypothesis.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

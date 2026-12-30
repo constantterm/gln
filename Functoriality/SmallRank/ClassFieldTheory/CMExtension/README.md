@@ -16,17 +16,49 @@ One exit from this directory is [HermitianIdeles](HermitianIdeles.lean), importe
 
 [CMExtension/HermitianIdeles](HermitianIdeles.lean) → [UnitarySimilitudeGroup/CharacterExtension](../../Adeles/UnitarySimilitudeGroup/CharacterExtension.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HermitianIdeles.lean](HermitianIdeles.lean#L143) at line 143
+## Statement of `IsCMFieldIdentification.mem`
 
-~~~lean
-lemma ad_norm (C : AdConj K) (hU : Unr K) (s : (Ad K)ˣ) (hs : C.c s = s)
-~~~
+In this directory, [CMExtension.ArtinMap](ArtinMap.lean#L37) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ArtinMap.lean](ArtinMap.lean#L422) at line 422
+- $\lbrace g : G \rbrace$
 
-~~~lean
-theorem tIdx : CMIndexAndReciprocityHold := by
-~~~
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace L \leftrightarrow \forall x , g \thinspace ( j \thinspace x ) = j \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma IsCMFieldIdentification.mem
+    {g : G} :
+    g ∈ Gal L ↔ ∀ x, g (j x) = j x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HermitianIdeles"]
+    m1["ArtinMap"]
+    m2["Chebotarev"]
+    m3["ChangeOfField"]
+    m4["AdditiveCharacter"]
+    m5["HeckeCharacterExtension"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CMExtension.HermitianIdeles](HermitianIdeles.lean) · [CMExtension.ArtinMap](ArtinMap.lean) · [Reciprocity.Chebotarev](../Reciprocity/Chebotarev.lean) · [WeilGroup.ChangeOfField](../../LocalFields/WeilGroup/ChangeOfField.lean) · [UnitaryZetaIntegrals.AdditiveCharacter](../../LFunctions/UnitaryZetaIntegrals/AdditiveCharacter.lean) · [DefiniteQuaternionAlgebras.HeckeCharacterExtension](../../AutomorphicForms/DefiniteQuaternionAlgebras/HeckeCharacterExtension.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Adeles | 1 | [CMExtension/HermitianIdeles](HermitianIdeles.lean) → [UnitarySimilitudeGroup/CharacterExtension](../../Adeles/UnitarySimilitudeGroup/CharacterExtension.lean) |
 | ArtinConjecture | 1 | [CMExtension/HermitianIdeles](HermitianIdeles.lean) → [SubfieldCoordinates/PadicEmbedding](../../../../ArtinConjecture/AllFieldsProofs/Adeles/SubfieldCoordinates/PadicEmbedding.lean) |
 | CMHeckeCharacters | 1 | [CMExtension/ArtinMap](ArtinMap.lean) → [CMHeckeCharacters/QuadraticReciprocity](../CMHeckeCharacters/QuadraticReciprocity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

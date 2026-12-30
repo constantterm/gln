@@ -16,17 +16,46 @@ One exit from this directory is [SectionModuloSubgroup](SectionModuloSubgroup.le
 
 [PolynomialGrowth/SectionModuloSubgroup](SectionModuloSubgroup.lean) → [FundamentalGroupGenerators/Main](../Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SectionModuloSubgroup.lean](SectionModuloSubgroup.lean#L6) at line 6
+## Statement of `profinite_generators_of_finite_quotients`
 
-~~~lean
-theorem subgroup_eq_top_of_section_mod_subgroup : Sym_Cut := by
-~~~
+In this directory, [PolynomialGrowth.TopologicalGenerators](TopologicalGenerators.lean#L5) gives the following theorem. Section variables and instances remain in scope.
 
-From [TopologicalGenerators.lean](TopologicalGenerators.lean#L5) at line 5
+Here $\mathbf{N1}$ denotes `Lim_Cut`.
 
-~~~lean
-theorem profinite_generators_of_finite_quotients : Lim_Cut := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem profinite_generators_of_finite_quotients :
+    Lim_Cut
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["TopologicalGenerators"]
+    m2["Main"]
+    m3["SpanningTree"]
+    m4["MaximalProPQuotient"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[FundamentalGroupGenerators.Defs](../Defs.lean) · [PolynomialGrowth.TopologicalGenerators](TopologicalGenerators.lean) · [FundamentalGroupGenerators.Main](../Main.lean) · [Schreier.SpanningTree](../Schreier/SpanningTree.lean) · [CurvesBelowTowers.MaximalProPQuotient](../../../ProPGrothendieckConjecture/CurvesBelowTowers/MaximalProPQuotient.lean)
 
 ## Files here
 
@@ -57,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 2 | [PolynomialGrowth/SectionModuloSubgroup](SectionModuloSubgroup.lean) → [FundamentalGroupGenerators/Main](../Main.lean) |
 | RiemannExistence | 1 | [PolynomialGrowth/PolynomialExtension](PolynomialExtension.lean) → [FunctionRing/RegularRepresentation](../../RiemannExistence/FunctionRing/RegularRepresentation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

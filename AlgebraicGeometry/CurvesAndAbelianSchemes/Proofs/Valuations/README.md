@@ -16,17 +16,62 @@ One exit from this directory is [FrobeniusCriterion](FrobeniusCriterion.lean), i
 
 [Valuations/FrobeniusCriterion](FrobeniusCriterion.lean) → [DecompositionInertia/FrobeniusCongruenceCriterion](../../Theorems/Valuations/DecompositionInertia/FrobeniusCongruenceCriterion.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FrobeniusCriterion.lean](FrobeniusCriterion.lean#L138) at line 138
+## Statement of `InertiaValuationOverPrime.d0`
 
-~~~lean
-theorem solution
-~~~
+In this directory, [Valuations.InertiaOverPrime](InertiaOverPrime.lean#L86) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InertiaOverPrime.lean](InertiaOverPrime.lean#L187) at line 187
+- $( A : \mathbf{N1} \thinspace ( \mathbf{N2} \thinspace \mathbb{Q} ) )$
 
-~~~lean
-theorem solution (𝔔 : Ideal (integralClosure ℤ (AlgebraicClosure ℚ))) [𝔔.IsMaximal] {q : ℕ}
-~~~
+- $\lbrace q : \mathbb{N} \rbrace$
+
+- $( \mathsf{hq} : q . \mathsf{Prime} )$
+
+- $( \mathsf{hA} : A . \mathsf{LiesOverPrime} \thinspace q )$
+
+- $( a : \mathbf{N2} \thinspace \mathbb{Q} )$
+
+- $( \mathsf{ha} : a \in A )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`, $\mathbf{N2}$ denotes `AlgebraicClosure`, $\mathbf{N3}$ denotes `integralClosure`.
+
+The conclusion is
+
+$$
+\exists x \thinspace s : \mathbf{N3} \thinspace \mathbb{Z} \thinspace ( \mathbf{N2} \thinspace \mathbb{Q} ) , ( s : \mathbf{N2} \thinspace \mathbb{Q} ) \notin A . \mathsf{nonunits} \land a \cdot s = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem InertiaValuationOverPrime.d0
+    (A : ValuationSubring (AlgebraicClosure ℚ))
+    {q : ℕ}
+    (hq : q.Prime)
+    (hA : A.LiesOverPrime q)
+    (a : AlgebraicClosure ℚ)
+    (ha : a ∈ A) :
+    ∃ x s : integralClosure ℤ (AlgebraicClosure ℚ), (s : AlgebraicClosure ℚ) ∉ A.nonunits ∧ a * s = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["InertiaOverPrime"]
+    m2["Ramification"]
+    m3["InertiaFromPrimeIdeal"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Proofs.OpenCommand](../OpenCommand.lean) · [Valuations.InertiaOverPrime](InertiaOverPrime.lean) · [FreyCurve.Ramification](../../Definitions/FreyCurve/Ramification.lean) · [DecompositionInertia.InertiaFromPrimeIdeal](../../Theorems/Valuations/DecompositionInertia/InertiaFromPrimeIdeal.lean)
 
 ## Files here
 
@@ -60,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Theorems | 9 | [Valuations/FrobeniusCriterion](FrobeniusCriterion.lean) → [DecompositionInertia/FrobeniusCongruenceCriterion](../../Theorems/Valuations/DecompositionInertia/FrobeniusCongruenceCriterion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

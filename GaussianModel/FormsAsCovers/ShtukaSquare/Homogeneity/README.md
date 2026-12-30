@@ -16,17 +16,45 @@ One exit from this directory is [Periods](Periods.lean), imported by [ShtukaSqua
 
 [Homogeneity/Periods](Periods.lean) → [Periods/ApproximatingUnits](../Periods/ApproximatingUnits.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Periods.lean](Periods.lean#L83) at line 83
+## Statement of `exists_isAt`
 
-~~~lean
-theorem exists_period (l : IsStable L) {a : (Fld n)ˣ} {ξ y} (m : y ∈ L) (e : ξ ⬝ᵥ y = (FinitePlace.embedding v a.1)⁻¹) : ∃ ψ, IsPeriod a L ξ ψ := by
-~~~
+In this directory, [Homogeneity.Periods](Periods.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GridVanishing.lean](GridVanishing.lean#L89) at line 89
+- $( y : \mathsf{Vectors} \thinspace v )$
 
-~~~lean
-theorem exists_ker_le [Nonempty E] {k : ℕ} (pos : 0 < k) (peak : ∀ j < k, ∀ e, ∃ ℓ, V.Peak o b e (c + j * w) t r r' η ℓ)
-~~~
+The conclusion is
+
+$$
+\exists x , \mathsf{IsAt} \thinspace v \thinspace x \land \mathsf{component} \thinspace v \thinspace x = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_isAt
+    (y : Vectors v) :
+    ∃ x, IsAt v x ∧ component v x = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Chains"]
+    m1["Periods"]
+    m2["ApproximatingUnits"]
+    m3["Boundary"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Homogeneity.Chains](Chains.lean) · [Homogeneity.Periods](Periods.lean) · [Periods.ApproximatingUnits](../Periods/ApproximatingUnits.lean) · [Factors.Boundary](../../MainTheorem/Boundary/Factors/Boundary.lean)
 
 ## Files here
 
@@ -55,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Periods | 2 | [Homogeneity/Periods](Periods.lean) → [Periods/ApproximatingUnits](../Periods/ApproximatingUnits.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

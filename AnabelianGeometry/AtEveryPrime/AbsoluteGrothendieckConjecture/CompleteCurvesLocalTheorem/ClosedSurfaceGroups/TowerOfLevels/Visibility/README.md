@@ -16,17 +16,54 @@ One exit from this directory is [EtaClosed](EtaClosed.lean), imported by [Comple
 
 [Visibility/EtaClosed](EtaClosed.lean) → [ClosedSurfaceGroups/TowerAssembly](../../TowerAssembly.lean) → … 7 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [EtaClosed.lean](EtaClosed.lean#L308) at line 308
+## Statement of `ab_surjective_on_subgroup_atEveryPrime`
 
-~~~lean
-theorem gaussPointAuxiliaryProperty_holds₂_atEveryPrime (p : ℕ) [Fact p.Prime] : GaussPointAuxiliaryProperty₂AtEveryPrime p := by
-~~~
+In this directory, [Visibility.VisiblePoints](VisiblePoints.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PairsFixingClass.lean](PairsFixingClass.lean#L122) at line 122
+- $( M : \mathbf{N1} \thinspace X )$
 
-~~~lean
-theorem ps_main_atEveryPrime (p : ℕ) [Fact p.Prime] : GaussPointPairsPropertyAtEveryPrime p := by
-~~~
+- $( a : M . B )$
+
+Here $\mathbf{N1}$ denotes `ModAtEveryPrime`.
+
+The conclusion is
+
+$$
+\exists v \in M . V , M . \mathsf{ab} \thinspace v = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ab_surjective_on_subgroup_atEveryPrime
+    (M : ModAtEveryPrime X)
+    (a : M.B) :
+    ∃ v ∈ M.V, M.ab v = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PairsTwistedInvariants"]
+    m1["VisiblePoints"]
+    m2["Commutators"]
+    m3["GaussPointClasses"]
+    m4["Main"]
+    m5["VisiblePointsLemmas"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Visibility.PairsTwistedInvariants](PairsTwistedInvariants.lean) · [Visibility.VisiblePoints](VisiblePoints.lean) · [Visibility.Commutators](Commutators.lean) · [Statements.GaussPointClasses](../Statements/GaussPointClasses.lean) · [Visibility.Main](Main.lean) · [AbelConverse.VisiblePointsLemmas](../../../../HomologyCharacter/ClosedSurfaceGroups/AbelConverse/VisiblePointsLemmas.lean)
 
 ## Files here
 
@@ -61,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | HomologyCharacter | 4 | [Visibility/EtaClosed](EtaClosed.lean) → [AbelConverse/ClosedForm](../../../../HomologyCharacter/ClosedSurfaceGroups/AbelConverse/ClosedForm.lean) |
 | TowerAssembly.lean | 3 | [Visibility/EtaClosed](EtaClosed.lean) → [ClosedSurfaceGroups/TowerAssembly](../../TowerAssembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

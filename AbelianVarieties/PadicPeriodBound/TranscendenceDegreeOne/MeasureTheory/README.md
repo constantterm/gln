@@ -16,17 +16,47 @@ One exit from this directory is [HullPoints/SmallPolynomials](HullPoints/SmallPo
 
 [HullPoints/SmallPolynomials](HullPoints/SmallPolynomials.lean) → [SmallJets/Reduction](../Families/SmallJets/Reduction.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HullPoints/SmallPolynomials.lean](HullPoints/SmallPolynomials.lean#L137) at line 137
+## Statement of `mem_exponentBox_iff`
 
-~~~lean
-theorem fr_ap {I} (h : c.Fr I R) (g : NameMap₂ V σ' σ) : c.Fr I (g.ap R) := fr_two h h fun j a _ => g j *ᵥ a
-~~~
+In this subtree, [HullPoints.TaylorCoefficients](HullPoints/TaylorCoefficients.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HullPoints/OrdersOfVanishing.lean](HullPoints/OrdersOfVanishing.lean#L53) at line 53
+- $\lbrace m : V \to \mathbb{N} \rbrace$
 
-~~~lean
-theorem ev_int [Fintype ν] [DecidableEq ν] (f : O →+* K) (ψ : MvPolynomial P K →ₐ[K] Matrix ν ν K) (h : ∀ p, ∃ t : Matrix ν ν O, t.map f = ψ (X p)) (θ : O)
-~~~
+The conclusion is
+
+$$
+m \in \mathsf{mb} \thinspace V \thinspace K \leftrightarrow \forall v , m \thinspace v \lt K + 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_exponentBox_iff
+    {m : V → ℕ} :
+    m ∈ mb V K ↔ ∀ v, m v < K + 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SubstitutionMatrices.<br/>TaylorCoefficients"]
+    m1["HullPoints.Taylor<br/>Coefficients"]
+    m2["Laws"]
+    m3["ScalesMostPlaces"]
+    m4["ScalesAndGrids"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SubstitutionMatrices.TaylorCoefficients](../../JetModuleSystems/SubstitutionMatrices/TaylorCoefficients.lean) · [HullPoints.TaylorCoefficients](HullPoints/TaylorCoefficients.lean) · [JetSums.Laws](../../JetModuleSystems/JetSums/Laws.lean) · [Levels.ScalesMostPlaces](../../JetModuleSystems/Levels/ScalesMostPlaces.lean) · [HullPoints.ScalesAndGrids](HullPoints/ScalesAndGrids.lean)
 
 ## Subdirectories
 
@@ -57,5 +87,3 @@ theorem ev_int [Fintype ν] [DecidableEq ν] (f : O →+* K) (ψ : MvPolynomial 
 | LinearAlgebra | 3 | [HullPoints/ReadingsOnGrid](HullPoints/ReadingsOnGrid.lean) → [Nodes/SumsOfJets](../LinearAlgebra/Nodes/SumsOfJets.lean) |
 | Statements | 2 | [HullPoints/Statement](HullPoints/Statement.lean) → [PeriodBound/NodesLiftCharts](../Statements/PeriodBound/NodesLiftCharts.lean) |
 | Assembly | 1 | [HullPoints/Main](HullPoints/Main.lean) → [PeriodBound/AllStatements](../Assembly/PeriodBound/AllStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

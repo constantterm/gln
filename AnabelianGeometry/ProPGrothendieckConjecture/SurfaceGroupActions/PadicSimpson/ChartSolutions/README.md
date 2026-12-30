@@ -16,17 +16,47 @@ One exit from this directory is [Existence](Existence.lean), imported by [Surfac
 
 [ChartSolutions/Existence](Existence.lean) → [KodairaSpencer/Injectivity](../../KodairaSpencer/Injectivity.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L74) at line 74
+## Statement of `matrix_exp_eq_one_add_of_mul_self_eq_zero₂`
 
-~~~lean
-theorem chart_solution_existence_of_base : W0 → FieldOnChart₂ := by
-~~~
+In this directory, [ChartSolutions.Additivity](Additivity.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Uniqueness.lean](Uniqueness.lean#L7) at line 7
+- $( h : x \cdot x = 0 )$
 
-~~~lean
-theorem firstAuxiliaryReduction_of_hypotheses : W0 → RestrictionSmallCharts → DL → FieldOnChart₂ → FirstAuxiliaryReduction := fun w re dl he => firstAuxiliaryReduction_of_operatorCanonicalOnCircle w re …
-~~~
+The conclusion is
+
+$$
+\mathsf{exp} \thinspace x = 1 + x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem matrix_exp_eq_one_add_of_mul_self_eq_zero₂
+    (h : x * x = 0) :
+    exp x = 1 + x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SolutionOnFixer"]
+    m1["Additivity"]
+    m2["Functoriality"]
+    m3["Main"]
+    m4["Uniqueness"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[ChartSolutions.SolutionOnFixer](SolutionOnFixer.lean) · [ChartSolutions.Additivity](Additivity.lean) · [ChartSolutions.Functoriality](Functoriality.lean) · [Assembly.Main](../Assembly/Main.lean) · [ChartSolutions.Uniqueness](Uniqueness.lean)
 
 ## Files here
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Charts | 1 | [ChartSolutions/ExponentialNaturality](ExponentialNaturality.lean) → [Charts/Centre](../Charts/Centre.lean) |
 | Homomorphisms | 1 | [ChartSolutions/ExponentialNaturality](ExponentialNaturality.lean) → [Homomorphisms/HomomorphismSpace](../Homomorphisms/HomomorphismSpace.lean) |
 | KodairaSpencer | 1 | [ChartSolutions/Existence](Existence.lean) → [KodairaSpencer/Injectivity](../../KodairaSpencer/Injectivity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

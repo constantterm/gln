@@ -16,17 +16,57 @@ One exit from this directory is [Places](Places.lean), imported by [LiouvillePoi
 
 [TripleIsometry/Places](Places.lean) → [PlaceSequences/PlaceSequence](../../WittJets/LiouvillePoints/PlaceSequences/PlaceSequence.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Places.lean](Places.lean#L17) at line 17
+## Statement of `le_of_forall_add_mul`
 
-~~~lean
-theorem mult_le (h𝔭 : 𝔭.IsAdmissiblePlace R) : ∀ᶠ i in (R.U : Filter ℕ), (𝔭.mult i : ℝ) ≤ 𝔭.u i := by
-~~~
+In a related module on the import path, [PlaceSequences.PlaceSequence](../../WittJets/LiouvillePoints/PlaceSequences/PlaceSequence.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Variables.lean](Variables.lean#L19) at line 19
+- $\lbrace x \thinspace y : \mathbb{R} \rbrace$
 
-~~~lean
-theorem tendsto_rate (s k : ℝ) :
-~~~
+- $( K : \mathbb{R} )$
+
+$$
+( h : \forall \varepsilon : \mathbb{R}_{\ge 0} , 0 \lt \varepsilon \to \varepsilon \le 1 \to x \le y + \varepsilon \cdot K )
+$$
+
+The conclusion is
+
+$$
+x \le y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_of_forall_add_mul
+    {x y : ℝ}
+    (K : ℝ)
+    (h : ∀ ε : ℝ≥0, 0 < ε → ε ≤ 1 → x ≤ y + ε * K) :
+    x ≤ y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Places"]
+    m1["PlaceSequence"]
+    m2["Variables"]
+    m3["RealShear"]
+    m4["OrderClasses"]
+    m5["Basic"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m1
+    m1 --> m5
+```
+
+[TripleIsometry.Places](Places.lean) · [PlaceSequences.PlaceSequence](../../WittJets/LiouvillePoints/PlaceSequences/PlaceSequence.lean) · [TripleIsometry.Variables](Variables.lean) · [LimitSpace.RealShear](../LimitSpace/RealShear.lean) · [LiouvillePoints.OrderClasses](../../WittJets/LiouvillePoints/OrderClasses.lean) · [LiouvillePoints.Basic](../../WittJets/LiouvillePoints/Basic.lean)
 
 ## Files here
 
@@ -54,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | WittJets | 1 | [TripleIsometry/Places](Places.lean) → [PlaceSequences/PlaceSequence](../../WittJets/LiouvillePoints/PlaceSequences/PlaceSequence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

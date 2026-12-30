@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [FontaineMazur/Fi
 
 [Curve/Main](Main.lean) → [Fibres/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L44) at line 44
+## Statement of `degree_base`
 
-~~~lean
-theorem hasJets_of_isCurve (C : ℝ) : ∃ C' : ℕ, ∀ {Λ : DepthSpace} {K : Type} [Fintype K] [Group K] [SheetGroup K]
-~~~
+In this directory, [Curve.SheetDivisors](SheetDivisors.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Divisors.lean](Divisors.lean#L80) at line 80
+- $( f : \mathbb{R} \to \mathbb{R} )$
 
-~~~lean
-theorem exists_wide : ∃ c > (0 : ℝ), ∀ᶠ θ : ℝ in 𝓝[>] 0, ∃ N, NearlyNull θ (θ ^ 30) N ∧
-~~~
+The conclusion is
+
+$$
+\mathsf{deg} \thinspace ( \mathsf{base} \thinspace f : \mathsf{Pt} \thinspace K \to \mathbb{R} ) = \mathsf{Weil} . \mathsf{deg} \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem degree_base
+    (f : ℝ → ℝ) :
+    deg (base f : Pt K → ℝ) = Weil.deg f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Curve"]
+    m1["SheetDivisors"]
+    m2["ConductorBound"]
+    m3["SheetGroup"]
+    m4["ScaledCurve"]
+    m5["Basic"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Cover.Curve](../../Cover/Curve.lean) · [Curve.SheetDivisors](SheetDivisors.lean) · [Fibres.ConductorBound](../ConductorBound.lean) · [Cover.SheetGroup](../../Cover/SheetGroup.lean) · [Curve.ScaledCurve](ScaledCurve.lean) · [Sections.Basic](../../DeRham/Sections/Basic.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DeRham | 1 | [Curve/SheetDivisors](SheetDivisors.lean) → [Sections/Basic](../../DeRham/Sections/Basic.lean) |
 | FirstVariation | 1 | [Curve/Window](Window.lean) → [FirstVariation/Main](../FirstVariation/Main.lean) |
 | Main.lean | 1 | [Curve/Main](Main.lean) → [Fibres/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

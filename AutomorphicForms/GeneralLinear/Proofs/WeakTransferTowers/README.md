@@ -16,17 +16,54 @@ One exit from this directory is [EqualIsobaricSums](EqualIsobaricSums.lean), imp
 
 [WeakTransferTowers/EqualIsobaricSums](EqualIsobaricSums.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EqualIsobaricSums.lean](EqualIsobaricSums.lean#L14) at line 14
+## Statement of `ex_aux`
 
-~~~lean
-theorem main : SatakeUniqueness.SatakeParametersUnique₂ → GodementJacquet.St_same → IwahoriForms.RationalZetaIntegralClassInvariance → LocalZetaFunction.OrdersUnique → LocalZetaFunction.EigenformClassNo…
-~~~
+In this directory, [WeakTransferTowers.InductionEigenforms](InductionEigenforms.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EulerProducts.lean](EulerProducts.lean#L11) at line 11
+- $\lbrace R : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem main : WhittakerExponentBound.St_cL → WhittakerExponentBound.St_cIv → ArchimedeanConverse.InducedParameterProjectionFormula → WeakTransferTowers.EulerProductLiftInduction := by
-~~~
+- $[ \mathsf{CommRing} \thinspace R ]$
+
+- $( I : \mathsf{Ideal} \thinspace R )$
+
+- $[ \mathsf{hI} : I . \mathsf{IsPrime} ]$
+
+The conclusion is
+
+$$
+\forall n : \mathbb{N} , n \ne 0 \to ( n : R ) \in I \to \exists p : \mathbb{N} , p . \mathsf{Prime} \land ( p : R ) \in I
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex_aux
+    {R : Type}
+    [CommRing R]
+    (I : Ideal R)
+    [hI : I.IsPrime] :
+    ∀ n : ℕ, n ≠ 0 → (n : R) ∈ I → ∃ p : ℕ, p.Prime ∧ (p : R) ∈ I
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Towers"]
+    m1["InductionEigenforms"]
+    m2["FiniteSupport"]
+    m3["TowerInduction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[WeakTransferTowers.Towers](../../WeakTransferTowers/Towers.lean) · [WeakTransferTowers.InductionEigenforms](InductionEigenforms.lean) · [ComplexPlaces.FiniteSupport](../ComplexPlaces/FiniteSupport.lean) · [SolubleTowerLemmas.TowerInduction](../SolubleTowerLemmas/TowerInduction.lean)
 
 ## Files here
 
@@ -74,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleTowerLemmas | 3 | [WeakTransferTowers/InductionEigenforms](InductionEigenforms.lean) → [SolubleTowerLemmas/TowerInduction](../SolubleTowerLemmas/TowerInduction.lean) |
 | ProductsFromTransfers | 2 | [WeakTransferTowers/NoImaginaryShift](NoImaginaryShift.lean) → [ProductsFromTransfers/EulerProductShift](../ProductsFromTransfers/EulerProductShift.lean) |
 | ExactTransfers | 1 | [WeakTransferTowers/ShiftedIsobaricSums](ShiftedIsobaricSums.lean) → [IsobaricSums/Flattening](../ExactTransfers/IsobaricSums/Flattening.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

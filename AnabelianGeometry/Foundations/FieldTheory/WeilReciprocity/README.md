@@ -16,17 +16,48 @@ One exit from this directory is [ChebotarevWeilReciprocity](ChebotarevWeilRecipr
 
 [WeilReciprocity/ChebotarevWeilReciprocity](ChebotarevWeilReciprocity.lean) → [PlacesAndCharacters/Part01](../../Assembly/PlacesAndCharacters/Part01.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ChebotarevWeilReciprocity.lean](ChebotarevWeilReciprocity.lean#L26) at line 26
+## Statement of `frobeniusOrbitPolynomial_natDegree`
 
-~~~lean
-theorem blockM_of (hA : ChebotarevWeilReciprocityCore) : BlockM := by
-~~~
+In this directory, [WeilReciprocity.ValueRatio](ValueRatio.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AlgebraicIdentity.lean](AlgebraicIdentity.lean#L12) at line 12
+- $( q \thinspace d : \mathbb{N} )$
 
-~~~lean
-theorem finiteFieldSymbolIdentity_holds : ChebotarevFiniteFieldSplit.FiniteFieldSymbolIdentity := by
-~~~
+- $( a : A )$
+
+The conclusion is
+
+$$
+( \mathsf{gq} \thinspace q \thinspace d \thinspace a ) . \mathsf{natDegree} = d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem frobeniusOrbitPolynomial_natDegree
+    (q d : ℕ)
+    (a : A) :
+    (gq q d a).natDegree = d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NormPowers"]
+    m1["ValueRatio"]
+    m2["RootsOfUnityComparison"]
+    m3["AlgebraicIdentity"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[WeilReciprocity.NormPowers](NormPowers.lean) · [WeilReciprocity.ValueRatio](ValueRatio.lean) · [WeilReciprocity.RootsOfUnityComparison](RootsOfUnityComparison.lean) · [WeilReciprocity.AlgebraicIdentity](AlgebraicIdentity.lean)
 
 ## Files here
 
@@ -59,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Valuations | 4 | [WeilReciprocity/AlgebraicIdentity](AlgebraicIdentity.lean) → [PlacesOfLine/Main](../../Valuations/PlacesOfLine/Main.lean) |
 | Assembly | 1 | [WeilReciprocity/ChebotarevWeilReciprocity](ChebotarevWeilReciprocity.lean) → [PlacesAndCharacters/Part01](../../Assembly/PlacesAndCharacters/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

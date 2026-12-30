@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [AsaiGrowth/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L4) at line 4
+## Statement of `mem_pairs`
 
-~~~lean
-theorem ArtinGalois.BaseChangeLemmaOfInputs.asaiGrowth_holds : ArtinGalois.BaseChangeLemmaOfInputs.NAs2 := ArtinGaloisProofs.a12_as.asaiGrowth
-~~~
+In this directory, [AsaiGrowth.GlobalEulerProduct](GlobalEulerProduct.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MinimumModulus.lean](MinimumModulus.lean#L240) at line 240
+- $\lbrace A : \mathsf{Multiset} \thinspace \mathbb{C} \rbrace$
 
-~~~lean
-theorem asaiGrowth : ArtinGalois.BaseChangeLemmaOfInputs.NAs2 := asaiGrowth_of_minimumModulus minMod_holds
-~~~
+- $\lbrace c : \mathbb{C} \rbrace$
+
+- $( h : c \in \mathsf{pairs} \thinspace A )$
+
+The conclusion is
+
+$$
+\exists x \in A , \exists y \in A , c = x \cdot y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_pairs
+    {A : Multiset ℂ}
+    {c : ℂ}
+    (h : c ∈ pairs A) :
+    ∃ x ∈ A, ∃ y ∈ A, c = x * y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalEulerFactor"]
+    m1["GlobalEulerProduct"]
+    m2["Exponential<br/>SeriesMatching"]
+    m3["MinimumModulus"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[AsaiGrowth.LocalEulerFactor](LocalEulerFactor.lean) · [AsaiGrowth.GlobalEulerProduct](GlobalEulerProduct.lean) · [AsaiGrowth.ExponentialSeriesMatching](ExponentialSeriesMatching.lean) · [AsaiGrowth.MinimumModulus](MinimumModulus.lean)
 
 ## Files here
 
@@ -82,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SolubleLayers | 7 | [AsaiGrowth/MinimumModulus](MinimumModulus.lean) → [AutomorphicFamilies/AsaiValuePositive](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/AsaiValuePositive.lean) |
 | Statements | 1 | [AsaiGrowth/QuotientForm](QuotientForm.lean) → [Periods/FlickerIntegral](../../Statements/Periods/FlickerIntegral.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

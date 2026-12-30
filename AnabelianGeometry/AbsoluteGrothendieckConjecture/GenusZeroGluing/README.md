@@ -16,17 +16,49 @@ One exit from this directory is [ConstantExtension/CanonicalGenerators](Constant
 
 [ConstantExtension/CanonicalGenerators](ConstantExtension/CanonicalGenerators.lean) → [Restriction/BranchCycleArgument](../PuncturedLine/Restriction/BranchCycleArgument.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ConstantExtension/CanonicalGenerators.lean](ConstantExtension/CanonicalGenerators.lean#L63) at line 63
+## Statement of `rightDiff_zero`
 
-~~~lean
-theorem canonical_generators_exist_conj : Can_Cut := by
-~~~
+In this subtree, [AutomorphismFiltration.PolynomialFunctions](AutomorphismFiltration/PolynomialFunctions.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConstantExtension/RestrictionAtFinitePoint.lean](ConstantExtension/RestrictionAtFinitePoint.lean#L15) at line 15
+- $( g : F )$
 
-~~~lean
-theorem can_closureRestrictHom (hι : IsEmbeddingOverBase k ι) (hι' : IsEmbeddingOverBase K ι') (u : K) {v : K} (hv : v ≠ 0) (ε : ℕ+ → Kb k) {q : k} {y : K}
-~~~
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\mathsf{rightDiff} \thinspace g \thinspace ( 0 : F \to \mathbb{Z} \mathbf{N1} [ l ] ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rightDiff_zero
+    (g : F) :
+    rightDiff g (0 : F → ℤ_[l]) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["PolynomialFunctions"]
+    m2["PolynomialTranslations"]
+    m3["IteratedDifferences"]
+    m4["ProfiniteQuotients"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[GenusZeroGluing.IntermediateStatements](IntermediateStatements.lean) · [AutomorphismFiltration.PolynomialFunctions](AutomorphismFiltration/PolynomialFunctions.lean) · [AutomorphismFiltration.PolynomialTranslations](AutomorphismFiltration/PolynomialTranslations.lean) · [AutomorphismFiltration.IteratedDifferences](AutomorphismFiltration/IteratedDifferences.lean) · [LineGroup.ProfiniteQuotients](LineGroup/ProfiniteQuotients.lean)
 
 ## Subdirectories
 
@@ -76,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DensityOnePlaces | 8 | [GenusZeroGluing/MarkAtInfinityStatements](MarkAtInfinityStatements.lean) → [DensityOnePlaces/Defs](../DensityOnePlaces/Defs.lean) |
 | InertiaAndFrobenius | 2 | [MarkedExtensions/FrobeniusPowers](MarkedExtensions/FrobeniusPowers.lean) → [Cyclotomic/FrobeniusPowers](../InertiaAndFrobenius/Cyclotomic/FrobeniusPowers.lean) |
 | TraceGluing | 1 | [GenusZeroGluing/Defs](Defs.lean) → [TraceGluing/Defs](../TraceGluing/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

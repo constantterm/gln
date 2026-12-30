@@ -16,17 +16,50 @@ One exit from this directory is [BasisLemma](BasisLemma.lean), imported by [Curv
 
 [Deformations/BasisLemma](BasisLemma.lean) → [Assembly/Part03](../Assembly/Part03.lean) → … 6 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [BasisLemma.lean](BasisLemma.lean#L72) at line 72
+## Statement of `mem_LS_iff_orderFiltration`
 
-~~~lean
-theorem basis_lemma_holds : LA := basis_lemma_of_hypothesis w_holds
-~~~
+In this directory, [Deformations.OrderFiltration](OrderFiltration.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BoundedOrder.lean](BoundedOrder.lean#L154) at line 154
+- $( E : \mathsf{Dv} \thinspace k \thinspace F )$
 
-~~~lean
-theorem boundedOrderStatement_of (_hs : HS) (rk : RiemannRochWithForms) (jc : ConnectionPthPower) (ca : OperatorOnForms) : BoundedOrderStatement := by
-~~~
+- $( a : F )$
+
+Here $\mathbf{N1}$ denotes `RiemannRochSubmodule`, $\mathbf{N2}$ denotes `orderGeSubmodule`.
+
+The conclusion is
+
+$$
+a \in \mathbf{N1}_{5} \thinspace E \leftrightarrow \forall V , a \in \mathbf{N2}_{2} \thinspace V \thinspace ( - E \thinspace V )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_LS_iff_orderFiltration
+    (E : Dv k F)
+    (a : F) :
+    a ∈ RiemannRochSubmodule₅ E ↔ ∀ V, a ∈ orderGeSubmodule₂ V (-E V)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InversesInSubring"]
+    m1["OrderFiltration"]
+    m2["DualFunction"]
+    m3["Part03"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Deformations.InversesInSubring](InversesInSubring.lean) · [Deformations.OrderFiltration](OrderFiltration.lean) · [Deformations.DualFunction](DualFunction.lean) · [Assembly.Part03](../Assembly/Part03.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 9 | [Deformations/BasisLemma](BasisLemma.lean) → [Assembly/Part01](../Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

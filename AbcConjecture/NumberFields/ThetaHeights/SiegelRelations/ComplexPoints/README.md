@@ -16,17 +16,59 @@ One exit from this directory is [ImageContainsPrincipalOpen](ImageContainsPrinci
 
 [ComplexPoints/ImageContainsPrincipalOpen](ImageContainsPrincipalOpen.lean) → [Statements/Main](../Statements/Main.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ImageContainsPrincipalOpen.lean](ImageContainsPrincipalOpen.lean#L28) at line 28
+## Statement of `degree_reflect_lt`
 
-~~~lean
-theorem imagePrincipalOpen_holds : ImagePrincipalOpen := by
-~~~
+In this directory, [ComplexPoints.NonintegralInverseNotUnit](NonintegralInverseNotUnit.lean#L12) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ImageDense.lean](ImageDense.lean#L12) at line 12
+- $\lbrace R : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem imageNearOf_holds : ImageNearOf := by
-~~~
+- $[ \mathsf{CommRing} \thinspace R ]$
+
+- $( p : R [ X ] )$
+
+- $\lbrace n : \mathbb{N} \rbrace$
+
+- $( \mathsf{hp} : p . \mathsf{natDegree} \le n )$
+
+The conclusion is
+
+$$
+( \mathsf{reflect} \thinspace n \thinspace p ) . \mathsf{degree} \lt \uparrow ( n + 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma degree_reflect_lt
+    {R : Type}
+    [CommRing R]
+    (p : R[X])
+    {n : ℕ}
+    (hp : p.natDegree ≤ n) :
+    (reflect n p).degree < ↑(n + 1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Density"]
+    m1["Nonintegral<br/>InverseNotUnit"]
+    m2["Main"]
+    m3["OverIdeal"]
+    m4["GoodLevel"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[BoundedIntegral.Density](../BoundedIntegral/Density.lean) · [ComplexPoints.NonintegralInverseNotUnit](NonintegralInverseNotUnit.lean) · [Statements.Main](../Statements/Main.lean) · [BoundedIntegral.OverIdeal](../BoundedIntegral/OverIdeal.lean) · [ThetaHeightComparison.GoodLevel](../../../../../ZilberPink/Siegel/ThetaHeightComparison/GoodLevel.lean)
 
 ## Files here
 
@@ -56,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Statements | 6 | [ComplexPoints/ImageContainsPrincipalOpen](ImageContainsPrincipalOpen.lean) → [Statements/Main](../Statements/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

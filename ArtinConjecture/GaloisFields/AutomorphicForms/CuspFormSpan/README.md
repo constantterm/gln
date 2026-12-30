@@ -16,17 +16,55 @@ One exit from this directory is [SphericalCuspidal](SphericalCuspidal.lean), imp
 
 [CuspFormSpan/SphericalCuspidal](SphericalCuspidal.lean) → [RankinSelberg/CentralCharacter](../../../SolubleLayers/AutomorphicForms/RankinSelberg/CentralCharacter.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SphericalCuspidal.lean](SphericalCuspidal.lean#L75) at line 75
+## Statement of `ad_ext`
 
-~~~lean
-theorem ArtinGalois.Fam.nonzeroMembersCuspidalSameSpace_holds : ArtinGalois.Fam.NonzeroMembersCuspidalSameSpace := by
-~~~
+In this directory, [CuspFormSpan.IdeleDensity](IdeleDensity.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CentralCharacter.lean](CentralCharacter.lean#L199) at line 199
+- $\lbrace x \thinspace y : \mathbf{N1} . \mathsf{Ad} \thinspace F \rbrace$
 
-~~~lean
-theorem blk_integrable {i : ℕ} {ψ : RamanujanSelberg.G F n → ℂ} (hc : Continuous ψ) (hb : ∃ C, ∀ g, ‖ψ g‖ ≤ C)
-~~~
+- $( h : \forall w , \mathsf{evF} \thinspace w \thinspace x = \mathsf{evF} \thinspace w \thinspace y )$
+
+- $( h^{\prime} : \forall v , \mathsf{evI} \thinspace v \thinspace x = \mathsf{evI} \thinspace v \thinspace y )$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+x = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ad_ext
+    {x y : RamanujanSelberg.Ad F}
+    (h : ∀ w, evF w x = evF w y)
+    (h' : ∀ v, evI v x = evI v y) :
+    x = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["IdeleDensity"]
+    m2["SUnitCharacters"]
+    m3["CentralCharacter"]
+    m4["AbsoluteValueWeight"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[CuspForms.Statement](../../../../Functoriality/SmallRank/Statements/CuspForms/Statement.lean) · [CuspFormSpan.IdeleDensity](IdeleDensity.lean) · [CellEstimates.SUnitCharacters](../../../../Functoriality/SmallRank/AutomorphicForms/CellEstimates/SUnitCharacters.lean) · [CuspFormSpan.CentralCharacter](CentralCharacter.lean) · [CriticalFunctionalEquation.AbsoluteValueWeight](../../LFunctions/CriticalFunctionalEquation/AbsoluteValueWeight.lean)
 
 ## Files here
 
@@ -59,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 5 | [CuspFormSpan/SphericalCuspidal](SphericalCuspidal.lean) → [HidaFamilies/AutomorphicHypotheses](../../Assembly/HidaFamilies/AutomorphicHypotheses.lean) |
 | AllFieldsProofs | 2 | [CuspFormSpan/SphericalCuspidal](SphericalCuspidal.lean) → [Descent/CyclicBaseChange](../../../AllFieldsProofs/AutomorphicForms/Descent/CyclicBaseChange.lean) |
 | CentralCharacter | 2 | [CuspFormSpan/SphericalCuspidal](SphericalCuspidal.lean) → [CentralCharacter/ComplexPlace](../CentralCharacter/ComplexPlace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

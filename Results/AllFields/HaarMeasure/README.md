@@ -16,11 +16,42 @@ One exit from this directory is [Main](Main.lean), imported by [Results/Main](..
 
 [HaarMeasure/Main](Main.lean) → [Results/Main](../../Main.lean) → [Results/All](../../All.lean)
 
-From [Main.lean](Main.lean#L27) at line 27
+## Statement of `result`
 
-~~~lean
-theorem Has.exists_haar_memLp_matrixCoefficient {F : Type} [Field F] [NumberField F] {n : ℕ} {k : Type} [Field k] [TopologicalSpace k] (h : Has n k)
-~~~
+In this directory, [HaarMeasure.Main](Main.lean#L25) gives the following theorem. Section variables and instances remain in scope.
+
+The conclusion is
+
+$$
+\mathsf{Result}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem result :
+    Result
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["HaarMeasure.Main"]
+    m2["Completion"]
+    m3["Results.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[EveryPlace.Statement](../../../AutomorphicForms/GeneralLinear/EveryPlace/Statement.lean) · [HaarMeasure.Main](Main.lean) · [Arithmetic.Completion](../../../GaussianModel/ArthurParameters/Arithmetic/Completion.lean) · [Results.Main](../../Main.lean)
 
 ## Files here
 
@@ -46,5 +77,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [HaarMeasure/Main](Main.lean) → [Results/Main](../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

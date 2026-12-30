@@ -16,17 +16,52 @@ One exit from this directory is [Matrix](Matrix.lean), imported by [GaloisRepres
 
 [IsotypicPart/Matrix](Matrix.lean) → [IsotypicPartCharTwo/InvolutionSwap](../IsotypicPartCharTwo/InvolutionSwap.lean) → … 21 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Matrix.lean](Matrix.lean#L47) at line 47
+## Statement of `idempotentRangeCompression_one`
 
-~~~lean
-theorem autMatrixBaseChange_trace {l : ℕ} [Fact l.Prime] {M E : Type} [AddCommGroup M] [Module ℤ_[l] M]
-~~~
+In this directory, [IsotypicPart.IdempotentImage](IdempotentImage.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IdempotentImage.lean](IdempotentImage.lean#L43) at line 43
+- $( P : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace r ) \thinspace ( \mathsf{Fin} \thinspace r ) \thinspace E )$
 
-~~~lean
-theorem idempotentRangeCompression_trace (P : Matrix (Fin r) (Fin r) E)
-~~~
+- $( \mathsf{hP} : P \cdot P = P )$
+
+Here $\mathbf{N1}$ denotes `IdempotentRangeCompression`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace P \thinspace 1 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem idempotentRangeCompression_one
+    (P : Matrix (Fin r) (Fin r) E)
+    (hP : P * P = P) :
+    IdempotentRangeCompression P 1 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IdempotentImage"]
+    m1["Representation"]
+    m2["Projector"]
+    m3["Matrix"]
+    m4["Main"]
+    m0 --> m1
+    m0 --> m2
+    m1 --> m3
+    m2 --> m4
+```
+
+[IsotypicPart.IdempotentImage](IdempotentImage.lean) · [IsotypicPart.Representation](Representation.lean) · [IsotypicPartCharTwo.Projector](../IsotypicPartCharTwo/Projector.lean) · [IsotypicPart.Matrix](Matrix.lean) · [IsotypicPartCharTwo.Main](../IsotypicPartCharTwo/Main.lean)
 
 ## Files here
 
@@ -67,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 2 | [IsotypicPart/Main](Main.lean) → [ArtinSchreierFamily/OfGoodReduction](../../Curves/ArtinSchreierFamily/OfGoodReduction.lean) |
 | LFunctions | 1 | [IsotypicPart/Idempotent](Idempotent.lean) → [LefschetzRationality/IdempotentAndUnit](../../LFunctions/LefschetzRationality/IdempotentAndUnit.lean) |
 | WildInertia | 1 | [IsotypicPart/LatticePrincipalIdealRing](LatticePrincipalIdealRing.lean) → [WildInertia/KrullIntersection](../WildInertia/KrullIntersection.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

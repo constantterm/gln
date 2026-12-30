@@ -16,17 +16,45 @@ One exit from this directory is [PairMatrices](PairMatrices.lean), imported by [
 
 [Estimate/PairMatrices](PairMatrices.lean) → [PeriodTheorem/Assembly](../Assembly.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PairMatrices.lean](PairMatrices.lean#L60) at line 60
+## Statement of `intMatrixToRat_single`
 
-~~~lean
-theorem e4 (d5 : D5) (r1 : R1) (e1 : E1) : E4 := by
-~~~
+In this directory, [Estimate.Congruences](Congruences.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Projectors.lean](Projectors.lean#L55) at line 55
+- $( i \thinspace j : \iota )$
 
-~~~lean
-theorem e1 : E1 := by
-~~~
+The conclusion is
+
+$$
+\mathsf{zq} \thinspace ( \mathsf{single} \thinspace i \thinspace j \thinspace 1 ) = \mathsf{single} \thinspace i \thinspace j \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem intMatrixToRat_single
+    (i j : ι) :
+    zq (single i j 1) = single i j 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Casts"]
+    m1["Congruences"]
+    m2["Nondegeneracy"]
+    m3["Estimate"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Estimate.Casts](Casts.lean) · [Estimate.Congruences](Congruences.lean) · [PeriodTheorem.Nondegeneracy](../Nondegeneracy.lean) · [EffectiveComplexity.Estimate](../../../SiegelEffective/EffectiveComplexity/Estimate.lean)
 
 ## Files here
 
@@ -60,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LinearFormsAsTraces.lean | 1 | [Estimate/PairMatrices](PairMatrices.lean) → [PeriodTheorem/LinearFormsAsTraces](../LinearFormsAsTraces.lean) |
 | Nondegeneracy.lean | 1 | [Estimate/Congruences](Congruences.lean) → [PeriodTheorem/Nondegeneracy](../Nondegeneracy.lean) |
 | ReductionModuloLevel.lean | 1 | [Estimate/RationalComponents](RationalComponents.lean) → [PeriodTheorem/ReductionModuloLevel](../ReductionModuloLevel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

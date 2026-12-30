@@ -16,17 +16,60 @@ One exit from this directory is [Main](Main.lean), imported by [Curves/DivisorSp
 
 [DifferentialsAlongCorrespondence/Main](Main.lean) → [DivisorSpecialization/Part02](../DivisorSpecialization/Part02.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L17) at line 17
+## Statement of `alg_mem`
 
-~~~lean
-theorem correspondence_differentials_of_reduction_step (hKa0 : KodairaSpencerStatement) (hAv0 : LocalEquationProperties) (hDe2 : DerivationStatementTwo) (hAR : DerivationReductionStep) : SrA := by
-~~~
+In this directory, [DifferentialsAlongCorrespondence.ValuesOfForms](ValuesOfForms.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RegularityFromUniformizer.lean](RegularityFromUniformizer.lean#L78) at line 78
+- $\lbrace C : \mathsf{Cv} \thinspace K \thinspace \Omega \rbrace$
 
-~~~lean
-theorem liftedDerivationRegular_of_existsRationalUniformizer (hKa0 : KodairaSpencerStatement) (hUn : ExistsRationalUniformizerUpToConstant) : LiftedDerivationRegular := by
-~~~
+- $\lbrace L : \mathbf{N1} \thinspace K \thinspace \Omega \rbrace$
+
+- $\lbrace a : \Omega \rbrace$
+
+- $( \mathsf{ha} : a \in L )$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`, $\mathbf{N2}$ denotes `FunctionSubfieldOver`.
+
+The conclusion is
+
+$$
+\mathsf{algebraMap} \thinspace \Omega \thinspace C . F \thinspace a \in C . \mathbf{N2} \thinspace L
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem alg_mem
+    {C : Cv K Ω}
+    {L : IntermediateField K Ω}
+    {a : Ω}
+    (ha : a ∈ L) :
+    algebraMap Ω C.F a ∈ C.FunctionSubfieldOver L
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LiftedDerivationRegular"]
+    m1["ValuesOfForms"]
+    m2["ResidueNondegenerate"]
+    m3["LinearMapExistence"]
+    m4["RegularityFrom<br/>Uniformizer"]
+    m5["LinearRelations"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[DifferentialsAlongCorrespondence.LiftedDerivationRegular](LiftedDerivationRegular.lean) · [DifferentialsAlongCorrespondence.ValuesOfForms](ValuesOfForms.lean) · [ResidueTheorem.ResidueNondegenerate](../ResidueTheorem/ResidueNondegenerate.lean) · [DifferentialsAlongCorrespondence.LinearMapExistence](LinearMapExistence.lean) · [DifferentialsAlongCorrespondence.RegularityFromUniformizer](RegularityFromUniformizer.lean) · [DifferentialsAlongCorrespondence.LinearRelations](LinearRelations.lean)
 
 ## Files here
 
@@ -70,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CorrespondenceEquivariance | 1 | [DifferentialsAlongCorrespondence/RegularityFromUniformizer](RegularityFromUniformizer.lean) → [CorrespondenceEquivariance/ActionOnForms](../CorrespondenceEquivariance/ActionOnForms.lean) |
 | DivisorSpecialization | 1 | [DifferentialsAlongCorrespondence/Main](Main.lean) → [DivisorSpecialization/Part02](../DivisorSpecialization/Part02.lean) |
 | Parts | 1 | [DifferentialsAlongCorrespondence/ValuesOfForms](ValuesOfForms.lean) → [Parts/Part05](../../Parts/Part05.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

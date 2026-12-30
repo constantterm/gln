@@ -16,17 +16,53 @@ One exit from this directory is [BusemannRayLemma](BusemannRayLemma.lean), impor
 
 [Exact/BusemannRayLemma](BusemannRayLemma.lean) → [Collision/RayLaw](../../AllDegrees/Laws/Collision/RayLaw.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BusemannRayLemma.lean](BusemannRayLemma.lean#L148) at line 148
+## Statement of `bar_mem_C`
 
-~~~lean
-theorem busemann_boxSum_ray_lower_bound : G1 := fun A q x Θ T => b_nu_box_ge (A.pl q) x Θ T
-~~~
+In this directory, [Exact.GroupInvariance](GroupInvariance.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StatementStages.lean](StatementStages.lean#L36) at line 36
+- $( A : \mathsf{Arith} )$
 
-~~~lean
-theorem out_of (c1 : C1) (c2 : C2) (c5 : ExactFifthStageOfSecond) (c6 : ExactSixthStageOfFirstFifth) (t1 : T1) (t2 : T2) (t3 : T3) (t4 : T4) (t5 : T5) (t6 : T6)
-~~~
+- $( q : \mathsf{Nat} . \mathsf{Primes} )$
+
+- $( S : A . M . \mathsf{Sub} \thinspace \mathsf{Unit} )$
+
+The conclusion is
+
+$$
+A . \mathsf{bar} \thinspace q \thinspace S \in ( A . \mathsf{pl} \thinspace q ) . T . C \thinspace \mathsf{Unit}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bar_mem_C
+    (A : Arith)
+    (q : Nat.Primes)
+    (S : A.M.Sub Unit) :
+    A.bar q S ∈ (A.pl q).T.C Unit
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StatementCurveLemma"]
+    m1["GroupInvariance"]
+    m2["ClosedAction"]
+    m3["PureIndexFunction"]
+    m4["ScaleFreeLaws"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Exact.StatementCurveLemma](StatementCurveLemma.lean) · [Exact.GroupInvariance](GroupInvariance.lean) · [Places.ClosedAction](../../../Foundations/Places/ClosedAction.lean) · [Places.PureIndexFunction](../../../Foundations/Places/PureIndexFunction.lean) · [Exact.ScaleFreeLaws](ScaleFreeLaws.lean)
 
 ## Files here
 
@@ -69,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllDegrees | 4 | [Exact/BusemannRayLemma](BusemannRayLemma.lean) → [Collision/RayLaw](../../AllDegrees/Laws/Collision/RayLaw.lean) |
 | Scale | 3 | [Exact/ScaleFreeLaws](ScaleFreeLaws.lean) → [Scale/Lemmas](../Scale/Lemmas.lean) |
 | RootDiscriminantBound | 1 | [Exact/BusemannRayLemma](BusemannRayLemma.lean) → [UpperBounds/TwistedHeightToHeight](../../RootDiscriminantBound/UpperBounds/TwistedHeightToHeight.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

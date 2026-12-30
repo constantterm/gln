@@ -16,17 +16,60 @@ One exit from this directory is [LimitPlace](LimitPlace.lean), imported by [Towe
 
 [CuspClasses/LimitPlace](LimitPlace.lean) → [LimitClassesOfZeros/ConjugateCocycles](../../TowerBranchPoint/LimitClassesOfZeros/ConjugateCocycles.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LimitPlace.lean](LimitPlace.lean#L73) at line 73
+## Statement of `cap_map_eq_one_of_mem_cyc_conj_atEveryPrime`
 
-~~~lean
-theorem exists_limit_element_preserving_place_atEveryPrime (T : Pre0AtEveryPrime A) {V : Subgroup X.F} (hV : IsOpen (V : Set X.F)) (O : Place (Qb p) T.KK)
-~~~
+In this directory, [CuspClasses.CappedDerivation](CappedDerivation.lean#L63) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NonzeroMultiplier.lean](NonzeroMultiplier.lean#L32) at line 32
+- $( \mathsf{hc} : \mathbf{N1} \thinspace A \thinspace A^{\prime} \thinspace U \thinspace \mathsf{y0} \thinspace \pi )$
 
-~~~lean
-theorem lam_all_atEveryPrime (h : InAtEveryPrime p) (c0 : Fin X.n) (hn : 2 ≤ X.n)
-~~~
+- $\lbrace f \thinspace d : X . F \rbrace$
+
+- $( \mathsf{hf} : f \in U )$
+
+- $( \mathsf{hd} : d \in \mathsf{Cyc} \thinspace ( f \cdot \mathsf{y0} \cdot f^{-1} ) )$
+
+Here $\mathbf{N1}$ denotes `CapAtEveryPrime`.
+
+The conclusion is
+
+$$
+d \in U \land \pi \thinspace d = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cap_map_eq_one_of_mem_cyc_conj_atEveryPrime
+    (hc : CapAtEveryPrime A A' U y0 π)
+    {f d : X.F}
+    (hf : f ∈ U)
+    (hd : d ∈ Cyc (f * y0 * f⁻¹)) :
+    d ∈ U ∧ π d = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>TowersToLine.CuspClasses.CappedDerivation"]
+    m2["AdditiveFunctionForm"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>TowersToLine.CuspClasses.CappedDerivation"]
+    m4["CuspClass"]
+    m5["FullLatticeStep"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TowersToLine.Statement](../Statement.lean) · [CuspClasses.CappedDerivation](CappedDerivation.lean) · [CuspGroups.AdditiveFunctionForm](../CuspGroups/AdditiveFunctionForm.lean) · [CuspClasses.CappedDerivation](../../../../AbsoluteGrothendieckConjecture/TowersToLine/CuspClasses/CappedDerivation.lean) · [CuspClasses.CuspClass](CuspClass.lean) · [CuspClasses.FullLatticeStep](../../TowerBranchPoint/CuspClasses/FullLatticeStep.lean)
 
 ## Files here
 
@@ -79,5 +122,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BranchResidues | 4 | [CuspClasses/NormalisesCuspGroup](NormalisesCuspGroup.lean) → [BranchResidues/NonzeroMultiplier](../BranchResidues/NonzeroMultiplier.lean) |
 | GenusBound | 4 | [CuspClasses/Cocycle](Cocycle.lean) → [WeightOneConstantTerms/SenMatrixFixed](../../GenusBound/WeightOneConstantTerms/SenMatrixFixed.lean) |
 | HyperplanePoints | 2 | [CuspClasses/FormKillingGenerator](FormKillingGenerator.lean) → [HyperplanePoints/NonconstantPoint](../HyperplanePoints/NonconstantPoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,57 @@ One exit from this directory is [Dual](Dual.lean), imported by [GeneralLinear/Ev
 
 [LocalParameter/Dual](Dual.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Dual.lean](Dual.lean#L11) at line 11
+## Statement of `fourier_coeff_zero_eq_zero`
 
-~~~lean
-theorem main : ArchimedeanModels.CapelliOperatorRowDeterminant → ArchimedeanModels.PrincipalSeriesModelExists → St_cs → WhittakerAtOneNonvanishing → ReductionTheory.ReductionTheoryDef5 → GodementJacquet…
-~~~
+In this directory, [LocalParameter.Uniqueness](Uniqueness.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RankOneConverse.lean](RankOneConverse.lean#L48) at line 48
+- $[ \mathbf{N1} \thinspace k ]$
 
-~~~lean
-theorem main : St_c1 → St_c2 → ArchimedeanConverse.St_rat → ArchimedeanRankinSelberg.RankOneCharacterWeakEquation → ArchimedeanModels.PrincipalSeriesModelExists → St_cs → WhittakerAtOneNonvanishing → Ad…
-~~~
+- $( c : k )$
+
+- $( j : \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `AdeleTopologyProperties`.
+
+The conclusion is
+
+$$
+\mathsf{coF} \thinspace c \thinspace ( 0 : G \thinspace k \thinspace n \to \mathbb{C} ) \thinspace j = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fourier_coeff_zero_eq_zero
+    [AdeleTopologyProperties k]
+    (c : k)
+    (j : ℕ) :
+    coF c (0 : G k n → ℂ) j = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCellSections"]
+    m1["LocalParameter.<br/>Uniqueness"]
+    m2["Archimedean<br/>Parameters.Uniqueness"]
+    m3["Statement"]
+    m4["RankOneConverse"]
+    m5["Conjugate"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ArchimedeanParameters.OpenCellSections](../../../ArchimedeanParameters/OpenCellSections.lean) · [LocalParameter.Uniqueness](Uniqueness.lean) · [ArchimedeanParameters.Uniqueness](../../../ArchimedeanParameters/Uniqueness.lean) · [SatakeUniqueness.Statement](../../../SatakeUniqueness/Statement.lean) · [LocalParameter.RankOneConverse](RankOneConverse.lean) · [LocalParameter.Conjugate](Conjugate.lean)
 
 ## Files here
 
@@ -72,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InfinitesimalCharacter | 2 | [LocalParameter/RankOne](RankOne.lean) → [InfinitesimalCharacter/CapelliTwist](../InfinitesimalCharacter/CapelliTwist.lean) |
 | AdditiveExponents | 1 | [LocalParameter/Conjugate](Conjugate.lean) → [AdditiveExponents/ParameterUniqueness](../../AdditiveExponents/ParameterUniqueness.lean) |
 | ArchimedeanModels | 1 | [LocalParameter/RankOne](RankOne.lean) → [InfinitesimalCharacter/BorelEquivariance](../../ArchimedeanModels/RealGroups/InfinitesimalCharacter/BorelEquivariance.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

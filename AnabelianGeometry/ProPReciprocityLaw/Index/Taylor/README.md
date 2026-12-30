@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [ProPReciprocityL
 
 [Taylor/Main](Main.lean) → [Index/Main](../Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L137) at line 137
+## Statement of `value_of_series_eq`
 
-~~~lean
-theorem specialisationsExist : SpecialisationsExist := by
-~~~
+In this directory, [Taylor.Arcs](Arcs.lean#L99) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Sequence.lean](Sequence.lean#L118) at line 118
+- $( \mathsf{hf} : f \in \mathsf{IntS} \thinspace p \thinspace 1 )$
 
-~~~lean
-theorem exists_specialisations (halg : ∀ i, IsAlgebraic ℚ_[p] (x i)) :
-~~~
+- $( h : T . \mathsf{series} \thinspace c = C \thinspace c + C \thinspace a \cdot f )$
+
+The conclusion is
+
+$$
+c \in T . \mathsf{domain} \land T . \mathsf{value} \thinspace c = c + a \cdot \mathsf{evS} \thinspace ( \mathsf{endpoint} \thinspace p ) \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem value_of_series_eq
+    (hf : f ∈ IntS p 1)
+    (h : T.series c = C c + C a * f) :
+    c ∈ T.domain ∧ T.value c = c + a * evS (endpoint p) f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Limits"]
+    m1["Arcs"]
+    m2["Criterion"]
+    m3["Tower"]
+    m4["Shrinking"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Taylor.Limits](Limits.lean) · [Taylor.Arcs](Arcs.lean) · [Weight.Criterion](../../Bound/Weight/Criterion.lean) · [Taylor.Tower](Tower.lean) · [Taylor.Shrinking](Shrinking.lean)
 
 ## Files here
 
@@ -62,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | PrimeTwo | 2 | [Taylor/Main](Main.lean) → [NormalisedTower/Specialisations](../../PrimeTwo/PeriodBound/NormalisedTower/Specialisations.lean) |
 | Main.lean | 1 | [Taylor/Main](Main.lean) → [Index/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

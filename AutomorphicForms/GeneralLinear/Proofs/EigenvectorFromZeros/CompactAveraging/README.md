@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [CompactAveraging/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L58) at line 58
+## Statement of `ev_add`
 
-~~~lean
-theorem main : AdelicBasicFactsHold → EisensteinSums.MirabolicCoefficientProperties → RecurrencesAndSeparation.CoefficientTranslationLinearity → ConverseTheoremPreliminaries.SimpleSupercuspidalTypeExist…
-~~~
+In this directory, [CompactAveraging.LocalUnipotentComponents](LocalUnipotentComponents.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CongruenceNeighbourhoods.lean](CongruenceNeighbourhoods.lean#L104) at line 104
+- $( B : \mathbf{N1} \thinspace k )$
 
-~~~lean
-theorem near_adelicBlockEmbed (hM : St_mat) (c : St_cmp) {S : Set (Pl k)} {M : (Ad k)ˣ} {n : G k m} (h : Near S 0 M n) :
-~~~
+- $( v : \mathsf{Pl} \thinspace k )$
+
+- $( x \thinspace y : v . \mathsf{adicCompletion} \thinspace k )$
+
+Here $\mathbf{N1}$ denotes `AdeleComponentProperties`.
+
+The conclusion is
+
+$$
+\mathsf{ev} \thinspace v \thinspace ( x + y ) = \mathsf{ev} \thinspace v \thinspace x + \mathsf{ev} \thinspace v \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ev_add
+    (B : AdeleComponentProperties k)
+    (v : Pl k)
+    (x y : v.adicCompletion k) :
+    ev v (x + y) = ev v x + ev v y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteIndex"]
+    m1["LocalUnipotentComponents"]
+    m2["LocalWhittakerFunction"]
+    m3["CharacterCompatibility"]
+    m4["LevelDecomposition"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[CompactAveraging.FiniteIndex](FiniteIndex.lean) · [CompactAveraging.LocalUnipotentComponents](LocalUnipotentComponents.lean) · [SupercuspidalType.LocalWhittakerFunction](../../ConverseTheoremPreliminaries/SupercuspidalType/LocalWhittakerFunction.lean) · [CompactAveraging.CharacterCompatibility](CharacterCompatibility.lean) · [LocalEigenvector.LevelDecomposition](../LocalEigenvector/LevelDecomposition.lean)
 
 ## Files here
 
@@ -64,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanConverse | 2 | [CompactAveraging/CongruenceNeighbourhoods](CongruenceNeighbourhoods.lean) → [TestMeasure/Averaging](../../ArchimedeanConverse/TestMeasure/Averaging.lean) |
 | EveryPlace | 1 | [CompactAveraging/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | LocalEigenvector | 1 | [CompactAveraging/LocalUnipotentComponents](LocalUnipotentComponents.lean) → [LocalEigenvector/LevelDecomposition](../LocalEigenvector/LevelDecomposition.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

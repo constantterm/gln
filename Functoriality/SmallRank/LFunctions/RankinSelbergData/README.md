@@ -16,17 +16,51 @@ One exit from this directory is [NonvanishingRightOfHalf](NonvanishingRightOfHal
 
 [RankinSelbergData/NonvanishingRightOfHalf](NonvanishingRightOfHalf.lean) → [Conjugates/Main](../../../../Reciprocity/LocalLanglands/Conjugates/Main.lean) → [RankTwo/ClozelConjugation](../../../../GaussianModel/RankTwo/ClozelConjugation.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NonvanishingRightOfHalf.lean](NonvanishingRightOfHalf.lean#L882) at line 882
+## Statement of `placesOver_refl₅`
 
-~~~lean
-theorem twC (h : RankinSelbergTheory.H2) : TwistComponentsAgree := BaseChangeAndInduction.twC h glob
-~~~
+In this directory, [RankinSelbergData.ShiftedData](ShiftedData.lean#L115) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ShiftedData.lean](ShiftedData.lean#L220) at line 220
+- $( v : \mathbf{N1} . \mathsf{Pl} \thinspace k )$
 
-~~~lean
-theorem epsFin (glob : Glob) (hS : RankinSelbergTheory.Sha) : EpsFin := Pn.epsFin glob hS
-~~~
+Here $\mathbf{N1}$ denotes `AutomorphicTensorProduct`, $\mathbf{N2}$ denotes `le_refl`.
+
+The conclusion is
+
+$$
+\mathsf{ov} \thinspace ( \mathbf{N2} \thinspace k ) \thinspace v = \lbrace v \rbrace
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem placesOver_refl₅
+    (v : AutomorphicTensorProduct.Pl k) :
+    ov (le_refl k) v = {v}
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EnlargingTypes"]
+    m1["ShiftedData"]
+    m2["FunctionalEquation"]
+    m3["ArchimedeanFactor"]
+    m4["Main"]
+    m5["CoreHypotheses"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TensorProduct.EnlargingTypes](../../AutomorphicForms/TensorProduct/EnlargingTypes.lean) · [RankinSelbergData.ShiftedData](ShiftedData.lean) · [EulerProductComparison.FunctionalEquation](../EulerProductComparison/FunctionalEquation.lean) · [TensorProduct.ArchimedeanFactor](../TensorProduct/ArchimedeanFactor.lean) · [ClassConverseTheorem.Main](../ClassConverseTheorem/Main.lean) · [TensorProduct.CoreHypotheses](../../Assembly/TensorProduct/CoreHypotheses.lean)
 
 ## Files here
 
@@ -62,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinConjecture | 11 | [RankinSelbergData/NonvanishingRightOfHalf](NonvanishingRightOfHalf.lean) → [GeneralLinearCount/ConstituentBound](../../../../ArtinConjecture/GaloisFields/AutomorphicForms/GeneralLinearCount/ConstituentBound.lean) |
 | Statements | 10 | [RankinSelbergData/NonvanishingRightOfHalf](NonvanishingRightOfHalf.lean) → [AutomorphicRepresentations/KFiniteVectors](../../../Statements/AutomorphicRepresentations/KFiniteVectors.lean) |
 | GaloisRepresentations | 7 | [RankinSelbergData/NonvanishingRightOfHalf](NonvanishingRightOfHalf.lean) → [ConjugateSelfDual/ModelOverSubfield](../../GaloisRepresentations/ConjugateSelfDual/ModelOverSubfield.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

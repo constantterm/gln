@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Analysis/Charact
 
 [FlatFrames/Main](Main.lean) → [CharacterApproximation/Main](../CharacterApproximation/Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L193) at line 193
+## Statement of `exists_isLowPolynomial_of_degree_le_one`
 
-~~~lean
-theorem flats (J : c.Jets) : c.Flats := by
-~~~
+In this directory, [FlatFrames.BlocksOnSheet](BlocksOnSheet.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LowerBound.lean](LowerBound.lean#L197) at line 197
+- $( p : \iota \to \mathsf{MvPolynomial} \thinspace \sigma \thinspace \mathbb{C} )$
 
-~~~lean
-theorem lower (J : c.Jets) (H : c.Flats) (i : c.WindowInRange v) {e s} (t : Thin v e s) (hM : Le' (c := c) 0 (M ·) (c.Q · ^ c.lam)) (ok : m.IsAdmissibleMove δ)
-~~~
+- $( h : \forall i , p \thinspace i \in \mathsf{MvPolynomial} . \mathbf{N1} \thinspace \sigma \thinspace \mathbb{C} \thinspace 1 )$
+
+Here $\mathbf{N1}$ denotes `restrictTotalDegree`, $\mathbf{N2}$ denotes `IsLowPolynomial`.
+
+The conclusion is
+
+$$
+\exists H , 0 \le H \land \forall i , \mathbf{N2} \thinspace H \thinspace ( p \thinspace i )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_isLowPolynomial_of_degree_le_one
+    (p : ι → MvPolynomial σ ℂ)
+    (h : ∀ i, p i ∈ MvPolynomial.restrictTotalDegree σ ℂ 1) :
+    ∃ H, 0 ≤ H ∧ ∀ i, IsLowPolynomial H (p i)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnalyticBounds"]
+    m1["BlocksOnSheet"]
+    m2["ShearsAndPermutations"]
+    m3["GenericFixedRing"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FlatFrames.AnalyticBounds](AnalyticBounds.lean) · [FlatFrames.BlocksOnSheet](BlocksOnSheet.lean) · [MonomialMoves.ShearsAndPermutations](../../LinearAlgebra/MonomialMoves/ShearsAndPermutations.lean) · [TorsionTower.GenericFixedRing](../../../../MumfordTate/TateForms/Families/TorsionTower/GenericFixedRing.lean) · [FlatFrames.Main](Main.lean)
 
 ## Files here
 
@@ -61,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CharacterApproximation | 3 | [FlatFrames/Main](Main.lean) → [CharacterApproximation/Main](../CharacterApproximation/Main.lean) |
 | Heights | 2 | [FlatFrames/LowerBound](LowerBound.lean) → [LongMap/TwistDiagonalScaling](../../Heights/LongMap/TwistDiagonalScaling.lean) |
 | Jets | 2 | [FlatFrames/LowerBound](LowerBound.lean) → [Jets/MoveLaws](../Jets/MoveLaws.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

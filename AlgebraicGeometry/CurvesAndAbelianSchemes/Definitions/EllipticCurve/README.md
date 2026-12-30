@@ -16,17 +16,47 @@ One exit from this directory is [TateModule](TateModule.lean), imported by [Elli
 
 [EllipticCurve/TateModule](TateModule.lean) → [TateModule/WeierstrassFrobeniusCharacteristicPolynomial](../../Theorems/EllipticCurves/TateModule/WeierstrassFrobeniusCharacteristicPolynomial.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TateModule.lean](TateModule.lean#L876) at line 876
+## Statement of `coe_neg`
 
-~~~lean
-theorem tateModuleRepOfBasis_eq_tateModuleRep (W : WeierstrassCurve ℚ) (p : ℕ) [Fact p.Prime]
-~~~
+In this directory, [EllipticCurve.TateModule](TateModule.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrobeniusTrace.lean](FrobeniusTrace.lean#L59) at line 59
+- $( x : \mathsf{TateModule} \thinspace p \thinspace M )$
 
-~~~lean
-lemma IsFrobeniusAt.smul_residue_eq {A : ValuationSubring L} {σ : L ≃ₐ[K] L} {q : ℕ}
-~~~
+The conclusion is
+
+$$
+( ( - x : \mathsf{TateModule} \thinspace p \thinspace M ) : \mathbb{N} \to M ) = - x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coe_neg
+    (x : TateModule p M) :
+    ((-x : TateModule p M) : ℕ → M) = -x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Adic"]
+    m1["TateModule"]
+    m2["WeierstrassFrobenius<br/>CharacteristicPolynomial"]
+    m3["RiemannForm"]
+    m4["WeierstrassUnramified<br/>AtGoodPrimes"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[GaloisRepresentation.Adic](../GaloisRepresentation/Adic.lean) · [EllipticCurve.TateModule](TateModule.lean) · [TateModule.WeierstrassFrobeniusCharacteristicPolynomial](../../Theorems/EllipticCurves/TateModule/WeierstrassFrobeniusCharacteristicPolynomial.lean) · [AbelianSchemes.RiemannForm](../AbelianSchemes/RiemannForm.lean) · [TateModule.WeierstrassUnramifiedAtGoodPrimes](../../Theorems/EllipticCurves/TateModule/WeierstrassUnramifiedAtGoodPrimes.lean)
 
 ## Files here
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelianSchemes | 1 | [EllipticCurve/TateModule](TateModule.lean) → [AbelianSchemes/RiemannForm](../AbelianSchemes/RiemannForm.lean) |
 | ArtinConjecture | 1 | [EllipticCurve/TateModule](TateModule.lean) → [SymmetricPower/EllipticCurveCohomology](../../../../ArtinConjecture/AllFieldsProofs/GaloisRepresentations/SymmetricPower/EllipticCurveCohomology.lean) |
 | FreyCurve | 1 | [EllipticCurve/FrobeniusTrace](FrobeniusTrace.lean) → [FreyCurve/GaloisRepresentation](../FreyCurve/GaloisRepresentation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

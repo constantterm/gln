@@ -16,17 +16,49 @@ One exit from this directory is [LocalLanglands/MainTheorems](LocalLanglands/Mai
 
 [LocalLanglands/MainTheorems](LocalLanglands/MainTheorems.lean) → [Conjugates/Henniart](../../../Reciprocity/LocalLanglands/Conjugates/Henniart.lean) → [RankTwo/ClozelConjugation](../../../GaussianModel/RankTwo/ClozelConjugation.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [LocalLanglands/MainTheorems.lean](LocalLanglands/MainTheorems.lean#L42) at line 42
+## Statement of `m1_lt`
 
-~~~lean
-theorem theoremC : TotallyRealAndCMFunctoriality.FunctorialityTheorems := LocalLanglandsCorrespondence.LocalLanglandsMain.thmC coh
-~~~
+In this subtree, [ParahoricTrace.ParahoricCells](ParahoricTrace/ParahoricCells.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JacquetExponents/PolynomialRoots.lean](JacquetExponents/PolynomialRoots.lean#L197) at line 197
+- $\lbrace a \thinspace b : \mathsf{Fin} \thinspace N \rbrace$
 
-~~~lean
-theorem dnF_of (c : QuotientMeasurePeterssonProduct) (l : L2I) : DnF :=
-~~~
+The conclusion is
+
+$$
+\mathsf{m1} \thinspace N \thinspace a \lt \mathsf{m1} \thinspace N \thinspace b \leftrightarrow a \ne 0 \land b = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem m1_lt
+    {a b : Fin N} :
+    m1 N a < m1 N b ↔ a ≠ 0 ∧ b = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GeneralLinearGroup"]
+    m1["ParahoricCells"]
+    m2["ConvolutionOperators"]
+    m3["UnlinkedPrincipalSeries"]
+    m4["FromShimuraVariety"]
+    m5["SphericalUniqueness"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Characters.GeneralLinearGroup](Characters/GeneralLinearGroup.lean) · [ParahoricTrace.ParahoricCells](ParahoricTrace/ParahoricCells.lean) · [Characters.ConvolutionOperators](Characters/ConvolutionOperators.lean) · [Iwahori.UnlinkedPrincipalSeries](Iwahori/UnlinkedPrincipalSeries.lean) · [UnitaryGroups.FromShimuraVariety](../GaloisRepresentations/UnitaryGroups/FromShimuraVariety.lean) · [SphericalOperators.SphericalUniqueness](../HeckeAlgebras/SphericalOperators/SphericalUniqueness.lean)
 
 ## Subdirectories
 
@@ -108,5 +140,3 @@ theorem dnF_of (c : QuotientMeasurePeterssonProduct) (l : L2I) : DnF :=
 | ArtinConjecture | 195 | [JacquetExponents/PolynomialRoots](JacquetExponents/PolynomialRoots.lean) → [SatakeParameters/CuspForm](../../../ArtinConjecture/AllFieldsProofs/EveryField/Automorphy/SatakeParameters/CuspForm.lean) |
 | LFunctions | 174 | [BernsteinZelevinsky/MultiplicityOne](BernsteinZelevinsky/MultiplicityOne.lean) → [LocalRankinSelberg/LocalConverseTheorem](../LFunctions/LocalRankinSelberg/LocalConverseTheorem.lean) |
 | GaloisRepresentations | 120 | [SupercuspidalCongruences/PadicWeight](SupercuspidalCongruences/PadicWeight.lean) → [Polarisable/Main](../GaloisRepresentations/Polarisable/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

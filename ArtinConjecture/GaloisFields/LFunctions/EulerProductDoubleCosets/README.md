@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/ZetaCoc
 
 [EulerProductDoubleCosets/Main](Main.lean) → [ZetaCocycle/Conclusion](../../Assembly/ZetaCocycle/Conclusion.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `θ_eq_iff`
 
-~~~lean
-theorem ArtinGalois.HeckeEigenStandardLevel.doubleCosetEulerProduct_holds : ArtinGalois.HeckeEigenStandardLevel.DoubleCosetEulerProduct := by
-~~~
+In this directory, [EulerProductDoubleCosets.QuotientRestrictedProduct](QuotientRestrictedProduct.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FibreSum.lean](FibreSum.lean#L36) at line 36
+$$
+( g \thinspace h : \mathbf{N1}_{2} \thinspace K \thinspace N )
+$$
 
-~~~lean
-theorem fiber_val (hJ : ∀ w g, ∀ j ∈ Λ.J w, F w (g * j) = F w g) (h1 : ∀ w ∉ Λ.S, F w 1 = 1)
-~~~
+Here $\mathbf{N1}$ denotes `FiniteAdelicGeneralLinear`.
+
+The conclusion is
+
+$$
+\theta \thinspace \Lambda \thinspace g = \theta \thinspace \Lambda \thinspace h \leftrightarrow g^{-1} \cdot h \in X . U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem θ_eq_iff
+    (g h : FiniteAdelicGeneralLinear₂ K N) :
+    θ Λ g = θ Λ h ↔ g⁻¹ * h ∈ X.U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RestrictedProductSums"]
+    m1["Quotient<br/>RestrictedProduct"]
+    m2["LocalHeckeOperators"]
+    m3["RestrictedProduct"]
+    m4["GlobalSum"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[EulerProductDoubleCosets.RestrictedProductSums](RestrictedProductSums.lean) · [EulerProductDoubleCosets.QuotientRestrictedProduct](QuotientRestrictedProduct.lean) · [CuspFormVectors.LocalHeckeOperators](../../../../Functoriality/SmallRank/AutomorphicForms/CuspFormVectors/LocalHeckeOperators.lean) · [GeneralLinearGroup.RestrictedProduct](../../../../Functoriality/SmallRank/Adeles/GeneralLinearGroup/RestrictedProduct.lean) · [EulerProductDoubleCosets.GlobalSum](GlobalSum.lean)
 
 ## Files here
 
@@ -60,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [EulerProductDoubleCosets/Main](Main.lean) → [ZetaCocycle/Conclusion](../../Assembly/ZetaCocycle/Conclusion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

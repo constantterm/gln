@@ -16,17 +16,52 @@ One exit from this directory is [Defs](Defs.lean), imported by [Places/ModelTags
 
 [ModelNorms/Defs](Defs.lean) → [ModelTags/Laws](../ModelTags/Laws.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L34) at line 34
+## Statement of `pure_ray`
 
-~~~lean
-theorem IsModel.under_prime (h : IsModel Q J Δ) {ℓ : ℕ} (hℓ : ℓ.Prime) : Under Q J (Δ ℓ) :=
-~~~
+In this directory, [ModelNorms.Rays](Rays.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Slabs.lean](Slabs.lean#L102) at line 102
+- $( \mathsf{hx} : Q \thinspace x )$
 
-~~~lean
-theorem IsModel.exists_rep (hQ : IsLeveledPartitionClass Q) (h : IsModel Q J Δ) :
-~~~
+- $( \beta : \mathbb{R} )$
+
+The conclusion is
+
+$$
+R . T . \mathsf{Pure} \thinspace ( R . \mathsf{ray} \thinspace x \thinspace \beta ) \land R . T . \mathsf{rk} \thinspace ( R . \mathsf{ray} \thinspace x \thinspace \beta ) = \mathsf{normalTail} \thinspace x . \mathsf{norm} \thinspace \beta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pure_ray
+    (hx : Q x)
+    (β : ℝ) :
+    R.T.Pure (R.ray x β) ∧ R.T.rk (R.ray x β) = normalTail x.norm β
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Norms"]
+    m1["Rays"]
+    m2["TruncationLimits"]
+    m3["Geodesic"]
+    m4["Slabs"]
+    m5["Slab"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ModelNorms.Norms](Norms.lean) · [ModelNorms.Rays](Rays.lean) · [NormalRay.TruncationLimits](../NormalRay/TruncationLimits.lean) · [NormalRay.Geodesic](../NormalRay/Geodesic.lean) · [ModelNorms.Slabs](Slabs.lean) · [SlabBounds.Slab](../SlabBounds/Slab.lean)
 
 ## Files here
 
@@ -61,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ModelTags | 1 | [ModelNorms/Defs](Defs.lean) → [ModelTags/Laws](../ModelTags/Laws.lean) |
 | NormalRay | 1 | [ModelNorms/Norms](Norms.lean) → [NormalRay/Geodesic](../NormalRay/Geodesic.lean) |
 | SlabBounds | 1 | [ModelNorms/Rays](Rays.lean) → [SlabBounds/Slab](../SlabBounds/Slab.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

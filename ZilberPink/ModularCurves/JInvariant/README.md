@@ -16,17 +16,52 @@ One exit from this directory is [Lemmas](Lemmas.lean), imported by [Modular/Redu
 
 [JInvariant/Lemmas](Lemmas.lean) → [Reduction/Arcs](../../Modular/Reduction/Arcs.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Lemmas.lean](Lemmas.lean#L644) at line 644
+## Statement of `sl_mk`
 
-~~~lean
-theorem J5_holds : J5 := ⟨J5a_holds, J5b_holds, J5c_holds, J5d_holds⟩
-~~~
+In this directory, [JInvariant.Lemmas](Lemmas.lean#L93) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Surjectivity.lean](Surjectivity.lean#L221) at line 221
+- $( A : \mathsf{M2} )$
 
-~~~lean
-theorem J2_holds : ZilberPinkModularCurves.P.J2 := JInvariantExpansion.j2
-~~~
+- $( h : A . \mathsf{det} = 1 )$
+
+The conclusion is
+
+$$
+\exists \gamma : \mathsf{SL} ( 2 , \mathbb{Z} ) , ( \gamma : \mathsf{M2} ) = A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sl_mk
+    (A : M2)
+    (h : A.det = 1) :
+    ∃ γ : SL(2, ℤ), (γ : M2) = A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Surjectivity"]
+    m1["Lemmas"]
+    m2["LatticeJInvariant"]
+    m3["Statements"]
+    m4["Main"]
+    m5["Arcs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[JInvariant.Surjectivity](Surjectivity.lean) · [JInvariant.Lemmas](Lemmas.lean) · [JInvariant.LatticeJInvariant](LatticeJInvariant.lean) · [JInvariant.Statements](Statements.lean) · [JInvariant.Main](Main.lean) · [Reduction.Arcs](../../Modular/Reduction/Arcs.lean)
 
 ## Files here
 
@@ -63,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GeneralField | 10 | [JInvariant/LatticeJInvariant](LatticeJInvariant.lean) → [GeneralField/Descent](../GeneralField/Descent.lean) |
 | AxSchanuel | 5 | [JInvariant/Surjectivity](Surjectivity.lean) → [AxSchanuel/CuspArcsMain](../AxSchanuel/CuspArcsMain.lean) |
 | Counting | 5 | [JInvariant/Statements](Statements.lean) → [Counting/Statements](../Counting/Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

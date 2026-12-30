@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/MeanV
 
 [LineShift/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L53) at line 53
+## Statement of `num_exists`
 
-~~~lean
-theorem kLine_holds : OneVariableLineDifference := by
-~~~
+In this directory, [LineShift.LargeParameter](LargeParameter.lean#L26) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ResidueFormula.lean](ResidueFormula.lean#L13) at line 13
+- $( \mathsf{hAx} : W . \mathsf{Ax} \thinspace c )$
 
-~~~lean
-lemma line_t (F : Fix W c i M π S mt bb π0 z0) (Φ : List (Ptc B) → ℂ) (b : ℝ) (hPhi : IsSymmetricBoundedOnStrip W c i Φ b)
-~~~
+The conclusion is
+
+$$
+\exists T_{0} : \mathbb{R} , \forall i , T_{0} \le W . T \thinspace i \to \mathsf{Num} \thinspace W \thinspace c \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma num_exists
+    (hAx : W.Ax c) :
+    ∃ T₀ : ℝ, ∀ i, T₀ ≤ W.T i → Num W c i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PairDenominators"]
+    m1["LargeParameter"]
+    m2["Rectangle"]
+    m3["PairAnalyticity"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[LineShift.PairDenominators](PairDenominators.lean) · [LineShift.LargeParameter](LargeParameter.lean) · [LineShift.Rectangle](Rectangle.lean) · [LineShift.PairAnalyticity](PairAnalyticity.lean)
 
 ## Files here
 
@@ -58,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MeanValueAssembly | 1 | [LineShift/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

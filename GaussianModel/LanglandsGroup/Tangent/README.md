@@ -16,17 +16,58 @@ One exit from this directory is [Main](Main.lean), imported by [GaussianModel/La
 
 [Tangent/Main](Main.lean) → [LanglandsGroup/TransferCountabilityGerms](../TransferCountabilityGerms.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L27) at line 27
+## Statement of `exists_extend`
 
-~~~lean
-theorem KeepsFlow.exists_morphism {τ : PartialFieldEmb Θ.field L'} (h : KeepsFlow Θ Θ' τ) (abs : IsAbsolute N') : ∃ f, IsMorphism N' N f :=
-~~~
+In this directory, [Tangent.Closure](Closure.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Embedding.lean](Embedding.lean#L21) at line 21
+- $[ \mathsf{HasCopies} \thinspace L ]$
 
-~~~lean
-theorem exists_keepsFlow [Integers.Large L] [Integers.Large L'] (e : PartialFieldEmb (constants L) L') (le : e.range ≤ constants L') :
-~~~
+- $\lbrace \tau : \mathbf{N1} \thinspace \Theta . \mathsf{field} \thinspace L^{\prime} \rbrace$
+
+- $( h : \mathsf{KeepsFlow} \thinspace \Theta \thinspace \Theta^{\prime} \thinspace \tau )$
+
+- $( \mathsf{abs} : \mathsf{IsAbsolute} \thinspace N^{\prime} )$
+
+Here $\mathbf{N1}$ denotes `PartialFieldEmb`.
+
+The conclusion is
+
+$$
+\exists j : \mathbf{N1} \thinspace N . \mathsf{field} \thinspace L^{\prime} , \mathsf{KeepsFlow} \thinspace \Theta \thinspace \Theta^{\prime} \thinspace j \land j . \mathsf{range} \le N^{\prime} . \mathsf{field}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_extend
+    [HasCopies L]
+    {τ : PartialFieldEmb Θ.field L'}
+    (h : KeepsFlow Θ Θ' τ)
+    (abs : IsAbsolute N') :
+    ∃ j : PartialFieldEmb N.field L', KeepsFlow Θ Θ' j ∧ j.range ≤ N'.field
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Closure"]
+    m2["Subfield"]
+    m3["LargeCovers"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Tangent.Defs](Defs.lean) · [Tangent.Closure](Closure.lean) · [RichFields.Subfield](../../MaassForms/RichFields/Subfield.lean) · [Covers.LargeCovers](../../MaassForms/TwoLegs/Covers/LargeCovers.lean) · [Tangent.Main](Main.lean)
 
 ## Files here
 
@@ -58,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TransferCountabilityGerms.lean | 1 | [Tangent/Main](Main.lean) → [LanglandsGroup/TransferCountabilityGerms](../TransferCountabilityGerms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

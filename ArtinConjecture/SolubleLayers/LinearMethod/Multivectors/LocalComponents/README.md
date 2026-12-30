@@ -16,17 +16,52 @@ One exit from this directory is [PadicClasses](PadicClasses.lean), imported by [
 
 [LocalComponents/PadicClasses](PadicClasses.lean) → [Germ/ReadingSchur](../Germ/ReadingSchur.lean) → … 19 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PadicClasses.lean](PadicClasses.lean#L172) at line 172
+## Statement of `exists_cl`
 
-~~~lean
-theorem exists_class (int : ∀ u ∈ U, ∀ w, cpt w u ∈ RamanujanSelberg.KO w N) (sm : IsLocallyConstant ϰ) {x} (x0 : x ≠ 0)
-~~~
+In this directory, [LocalComponents.PadicClasses](PadicClasses.lean#L76) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Level.lean](Level.lean#L137) at line 137
+- $( C : \mathsf{Cu} \thinspace V \thinspace \pi )$
 
-~~~lean
-theorem exists_fits (fin : S.Finite) (ne : (S ∩ tame p K).Nonempty) {x} (h : IsNew C S Λ .univ x) :
-~~~
+- $( x )$
+
+The conclusion is
+
+$$
+\exists \theta : \mathsf{classes} \thinspace \pi \thinspace V , C . \mathsf{cl} \thinspace \theta = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_cl
+    (C : Cu V π)
+    (x) :
+    ∃ θ : classes π V, C.cl θ = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PrincipalSeriesLine"]
+    m1["PadicClasses"]
+    m2["FrameLevels"]
+    m3["Defs"]
+    m4["Level"]
+    m5["ReadingSchur"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalComponents.PrincipalSeriesLine](PrincipalSeriesLine.lean) · [LocalComponents.PadicClasses](PadicClasses.lean) · [CohomologyClasses.FrameLevels](../../ZetaOperator/CohomologyClasses/FrameLevels.lean) · [Kernels.Defs](../Kernels/Defs.lean) · [LocalComponents.Level](Level.lean) · [Germ.ReadingSchur](../Germ/ReadingSchur.lean)
 
 ## Files here
 
@@ -58,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Germ | 1 | [LocalComponents/PadicClasses](PadicClasses.lean) → [Germ/ReadingSchur](../Germ/ReadingSchur.lean) |
 | NewVectorLines | 1 | [LocalComponents/Level](Level.lean) → [NewVectorLines/ComponentsAboveP](../NewVectorLines/ComponentsAboveP.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

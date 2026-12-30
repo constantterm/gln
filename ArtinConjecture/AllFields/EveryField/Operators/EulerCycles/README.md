@@ -16,17 +16,49 @@ One exit from this directory is [Interpolation/TameWildComponents](Interpolation
 
 [Interpolation/TameWildComponents](Interpolation/TameWildComponents.lean) → [ValuesOnCycles/Equivariance](../ValuesOnCycles/Equivariance.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Interpolation/TameWildComponents.lean](Interpolation/TameWildComponents.lean#L202) at line 202
+## Statement of `ofQ_wild`
 
-~~~lean
-theorem eps_inc (v) (u : (𝒦 v)ˣ) (h : ‖u.val‖ = 1) : ((eps p .univ ℤ_[p] (𝔰.X.inc v u)).val : ℚ_[p]) = Algebra.norm ℚ_[p] u.val := by
-~~~
+In this directory, [EulerCycles.IdelicWeights](IdelicWeights.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Interpolation/CyclotomicTwist.lean](Interpolation/CyclotomicTwist.lean#L118) at line 118
+- $\lbrace P : \mathsf{QPlace} \rbrace$
 
-~~~lean
-theorem map_pre (ch : IsCts 𝔰 h) (r : List (MatrixSiteVertex k K N)) (i : O →+* O') [IsLocalHom i] (hi : ∀ x : Witt p, i (algebraMap _ O x) = algebraMap _ O' x) :
-~~~
+The conclusion is
+
+$$
+\mathsf{Place} . \mathsf{ofQ} \thinspace p \thinspace P \in \mathsf{ArtinSoluble} . \mathsf{pPlaces} \thinspace p \leftrightarrow P . \mathsf{char} = p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ofQ_wild
+    {P : QPlace} :
+    Place.ofQ p P ∈ ArtinSoluble.pPlaces p ↔ P.char = p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ArtinMap"]
+    m1["IdelicWeights"]
+    m2["CyclotomicCharacters"]
+    m3["WildCharacter"]
+    m4["CuspidalityCriterion"]
+    m5["ClassicalWeight"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[EulerCycles.ArtinMap](ArtinMap.lean) · [EulerCycles.IdelicWeights](IdelicWeights.lean) · [EulerCycles.CyclotomicCharacters](CyclotomicCharacters.lean) · [EulerCycles.WildCharacter](WildCharacter.lean) · [CuspForms.CuspidalityCriterion](../../PatchedComplexes/CuspForms/CuspidalityCriterion.lean) · [CuspForms.ClassicalWeight](../../PatchedComplexes/CuspForms/ClassicalWeight.lean)
 
 ## Subdirectories
 
@@ -89,5 +121,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MainConjecture | 3 | [Interpolation/CyclotomicTwist](Interpolation/CyclotomicTwist.lean) → [Theta/Existence](../../MainConjecture/Theta/Existence.lean) |
 | Ratio.lean | 3 | [EulerCycles/EigenfunctionalSystem](EigenfunctionalSystem.lean) → [Operators/Ratio](../Ratio.lean) |
 | ValuesOnCycles | 2 | [Interpolation/TameWildComponents](Interpolation/TameWildComponents.lean) → [ValuesOnCycles/Equivariance](../ValuesOnCycles/Equivariance.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

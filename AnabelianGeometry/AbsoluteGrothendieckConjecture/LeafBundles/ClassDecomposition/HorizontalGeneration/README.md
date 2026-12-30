@@ -16,17 +16,49 @@ One exit from this directory is [Conclusion](Conclusion.lean), imported by [Clas
 
 [HorizontalGeneration/Conclusion](Conclusion.lean) → [LimitClasses/FromSplittingInvariance](../LimitClasses/FromSplittingInvariance.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Conclusion.lean](Conclusion.lean#L15) at line 15
+## Statement of `taylorGrowthThreshold_pos`
 
-~~~lean
-theorem horizontalGeneration_holds (N : leafBundle S L Y) : horizontalGeneration N :=
-~~~
+In this directory, [HorizontalGeneration.TaylorProjector](TaylorProjector.lean#L68) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NakayamaWithoutNorm.lean](NakayamaWithoutNorm.lean#L46) at line 46
+- $( r : \mathbb{R} )$
 
-~~~lean
-theorem horizontalGeneration_of_nakayama_of_unitOfSmallWeights (N : leafBundle S L Y) (h3 : nakayamaWithoutNorm S L)
-~~~
+Here $\mathbf{N1}$ denotes `taylorGrowthThreshold`.
+
+The conclusion is
+
+$$
+0 \lt \mathbf{N1} \thinspace Y \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem taylorGrowthThreshold_pos
+    (r : ℝ) :
+    0 < taylorGrowthThreshold Y r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BoundedOperators"]
+    m1["TaylorProjector"]
+    m2["Main"]
+    m3["Statement"]
+    m4["Generation<br/>ModuloParameter"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[HorizontalGeneration.BoundedOperators](BoundedOperators.lean) · [HorizontalGeneration.TaylorProjector](TaylorProjector.lean) · [RungeTheorem.Main](../../../PadicPeriodAnalysis/RungeTheorem/Main.lean) · [LimitClasses.Statement](../LimitClasses/Statement.lean) · [HorizontalGeneration.GenerationModuloParameter](GenerationModuloParameter.lean)
 
 ## Files here
 
@@ -69,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LimitClasses | 1 | [HorizontalGeneration/Conclusion](Conclusion.lean) → [LimitClasses/FromSplittingInvariance](../LimitClasses/FromSplittingInvariance.lean) |
 | MainTheorems | 1 | [HorizontalGeneration/Conclusion](Conclusion.lean) → [MainTheorems/DecompositionFromTower](../../MainTheorems/DecompositionFromTower.lean) |
 | UnitsNearOne | 1 | [HorizontalGeneration/UnitsNearOneStatement](UnitsNearOneStatement.lean) → [UnitsNearOne/Main](../UnitsNearOne/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

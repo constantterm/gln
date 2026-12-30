@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [OpenSubgroupCurve/Main](Main.lean) → [HodgeTateWeights/LineHodgeTate](../LineHodgeTate.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L27) at line 27
+## Statement of `embedding_algebraMap_eq_cst`
 
-~~~lean
-theorem lineCover_lc : OpenSubgroupIsCurveGroup p := by
-~~~
+In this directory, [OpenSubgroupCurve.PlacesOverPoint](PlacesOverPoint.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnramifiedPlaces.lean](UnramifiedPlaces.lean#L40) at line 40
+- $( a : \mathsf{Qb} \thinspace p )$
 
-~~~lean
-theorem par_x_sub_algebraMap_of_stabiliser_le {X : R.Ctx p} {A : R.Arith X} (T : R.Pre A) (j : T.KK →ₐ[RatFunc (Qb p)] RatFuncAlgClosure p) (hE : T.E = ⊤)
-~~~
+The conclusion is
+
+$$
+j \thinspace ( \mathsf{algebraMap} \thinspace ( \mathsf{Qb} \thinspace p ) \thinspace T . \mathsf{KK} \thinspace a ) = \mathsf{cst} \thinspace p \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem embedding_algebraMap_eq_cst
+    (a : Qb p) :
+    j (algebraMap (Qb p) T.KK a) = cst p a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FixedFieldDegree"]
+    m1["PlacesOverPoint"]
+    m2["InertiaGroups"]
+    m3["ExtensionOfPlaces"]
+    m4["UnramifiedPlaces"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[OpenSubgroupCurve.FixedFieldDegree](FixedFieldDegree.lean) · [OpenSubgroupCurve.PlacesOverPoint](PlacesOverPoint.lean) · [OpenSubgroupCurve.InertiaGroups](InertiaGroups.lean) · [FormsOfHomomorphisms.ExtensionOfPlaces](../../TowersAndLogarithmicForms/FormsOfHomomorphisms/ExtensionOfPlaces.lean) · [OpenSubgroupCurve.UnramifiedPlaces](UnramifiedPlaces.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LineHodgeTate.lean | 1 | [OpenSubgroupCurve/Main](Main.lean) → [HodgeTateWeights/LineHodgeTate](../LineHodgeTate.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

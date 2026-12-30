@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Multipliers/Tail
 
 [Block/Main](Main.lean) → [Tails/Main](../Main.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L77) at line 77
+## Statement of `exc_complement_eq_of_le`
 
-~~~lean
-theorem exists_block (e : 0 < ε) : ∃ M > 0, ∀ᶠ B : Ball in atTop, ∀ (L : Ground) (f : K.Hom L) (u : ℕ → ℕ), Tendsto u (hyperfilter ℕ) atTop → ∀ a,
-~~~
+In this directory, [Block.Restriction](Restriction.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JetPower.lean](JetPower.lean#L56) at line 56
+- $( l : Q \le A )$
 
-~~~lean
-theorem exists_power {C : ℕ} (c : 2 ≤ C) (e : 0 < ε) : ∃ θ > 0, ∃ ρ > 0, ∀ z, ∃ M > 0,
-~~~
+The conclusion is
+
+$$
+\mathsf{exc} \thinspace W \thinspace A = \mathsf{exc} \thinspace N \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exc_complement_eq_of_le
+    (l : Q ≤ A) :
+    exc W A = exc N A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConstantQuotients"]
+    m1["Restriction"]
+    m2["SubspaceTails"]
+    m3["SkewBallJets"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Block.ConstantQuotients](ConstantQuotients.lean) · [Block.Restriction](Restriction.lean) · [Norm.SubspaceTails](../../../TameSystems/Norm/SubspaceTails.lean) · [Block.SkewBallJets](SkewBallJets.lean)
 
 ## Files here
 
@@ -65,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SteinbergRankThree | 2 | [Block/JetPower](JetPower.lean) → [Boxes/BlockCriterion](../../../../SteinbergRankThree/Descent/Tower/Boxes/BlockCriterion.lean) |
 | FatPointMass | 1 | [Block/Main](Main.lean) → [FatDiagonals/HeightGrowth](../../../FatPointMass/FatDiagonals/HeightGrowth.lean) |
 | Main.lean | 1 | [Block/Main](Main.lean) → [Tails/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

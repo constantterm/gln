@@ -16,17 +16,64 @@ One exit from this directory is [Divisibility](Divisibility.lean), imported by [
 
 [RootsOfUnityDegrees/Divisibility](Divisibility.lean) → [PlacesAndCharacters/Part01](../../Assembly/PlacesAndCharacters/Part01.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Divisibility.lean](Divisibility.lean#L12) at line 12
+## Statement of `natCast_prime_eq_zero`
 
-~~~lean
-theorem primePowersDvdDegrees_holds : PrimePowersDvdDegrees := by
-~~~
+In this directory, [RootsOfUnityDegrees.Characteristic](Characteristic.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExponentOne.lean](ExponentOne.lean#L8) at line 8
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem exponentOneAtPrimePowers_holds : ExponentOneAtPrimePowers := by
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $( p \thinspace l : \mathbb{N} )$
+
+- $[ \mathsf{CharP} \thinspace ( \mathsf{Cl} \thinspace K ) \thinspace p ]$
+
+- $( D : \mathsf{Datum} \thinspace K )$
+
+- $( \mathsf{hR} : \mathbf{N1} \thinspace p \thinspace l \thinspace D )$
+
+Here $\mathbf{N1}$ denotes `DensityEvaluationRootConditions`.
+
+The conclusion is
+
+$$
+( p : D . \mathsf{Om} ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem natCast_prime_eq_zero
+    {K : Type}
+    [Field K]
+    (p l : ℕ)
+    [CharP (Cl K) p]
+    (D : Datum K)
+    (hR : DensityEvaluationRootConditions p l D) :
+    (p : D.Om) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AbsoluteGaloisGroup"]
+    m1["Characteristic"]
+    m2["Divisibility"]
+    m3["Part01"]
+    m4["Statements"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[ProLReconstruction.AbsoluteGaloisGroup](../../Statements/ProLReconstruction/AbsoluteGaloisGroup.lean) · [RootsOfUnityDegrees.Characteristic](Characteristic.lean) · [RootsOfUnityDegrees.Divisibility](Divisibility.lean) · [PlacesAndCharacters.Part01](../../Assembly/PlacesAndCharacters/Part01.lean) · [KummerReduction.Statements](../../Assembly/KummerReduction/Statements.lean)
 
 ## Files here
 
@@ -59,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [RootsOfUnityDegrees/Divisibility](Divisibility.lean) → [PlacesAndCharacters/Part01](../../Assembly/PlacesAndCharacters/Part01.lean) |
 | GaloisCohomology | 1 | [RootsOfUnityDegrees/FiniteRootsField](FiniteRootsField.lean) → [KummerDatum/ConstantRoots](../../GaloisCohomology/KummerDatum/ConstantRoots.lean) |
 | ProfiniteGroups | 1 | [RootsOfUnityDegrees/ExponentOne](ExponentOne.lean) → [ClosedRelations/FieldStatements](../../ProfiniteGroups/ClosedRelations/FieldStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

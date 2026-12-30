@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [PlaneJets/Main](Main.lean) → [CompleteCurvesLocalTheorem/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L16) at line 16
+## Statement of `planeLambdaCoeff_mem_FF_atEveryPrime`
 
-~~~lean
-theorem planeJets_of_cuspStatement_atEveryPrime (p : ℕ) [Fact p.Prime] (hCu : CuspStatementAtEveryPrime p) : AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.OneCuspConstantClasses.Jets_Cut_atEveryPrime …
-~~~
+In this directory, [PlaneJets.CharacterLogarithm](CharacterLogarithm.lean#L22) gives the following theorem. Section variables and instances remain in scope.
 
-From [JetsAtIdentity.lean](JetsAtIdentity.lean#L49) at line 49
+Here $\mathbf{N1}$ denotes `planeLambdaCoeffAtEveryPrime`.
 
-~~~lean
-theorem exists_jet_family_moduloCuspVector_atEveryPrime (ho : s.OnP) {c0 : Fin M.R → padicIntMvPowerSeries p M.h}
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace s \in s . G . \mathsf{FF}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem planeLambdaCoeff_mem_FF_atEveryPrime :
+    planeLambdaCoeffAtEveryPrime s ∈ s.G.FF
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>CompleteCurvesLocalTheorem.PlaneJets.CharacterLogarithm"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Complete<br/>CurvesLocalTheorem.PlaneJets.CharacterLogarithm"]
+    m2["PlaneLattice"]
+    m3["DiscApproximation"]
+    m4["JetsAtIdentity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PlaneJets.CharacterLogarithm](../../../../AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/PlaneJets/CharacterLogarithm.lean) · [PlaneJets.CharacterLogarithm](CharacterLogarithm.lean) · [SurfaceGroupClasses.PlaneLattice](../../ClosedGroupsModuloCusps/SurfaceGroupClasses/PlaneLattice.lean) · [WeightZero.DiscApproximation](../../RankOneSenTheory/AbelRelation/TorsionValues/WeightZero/DiscApproximation.lean) · [PlaneJets.JetsAtIdentity](JetsAtIdentity.lean)
 
 ## Files here
 
@@ -56,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [PlaneJets/Main](Main.lean) → [CompleteCurvesLocalTheorem/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

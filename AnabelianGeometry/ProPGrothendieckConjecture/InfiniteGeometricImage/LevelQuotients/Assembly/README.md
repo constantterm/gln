@@ -16,17 +16,46 @@ One exit from this directory is [Part02](Part02.lean), imported by [InfiniteGeom
 
 [Assembly/Part02](Part02.lean) → [UnramifiedExtensions/Main](../../UnramifiedExtensions/Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part02.lean](Part02.lean#L17) at line 17
+## Statement of `p0_and_mz_holds`
 
-~~~lean
-theorem p1_and_mw_holds : M.P1 ∧ MarkedArithmeticCurveCriterion :=
-~~~
+In this directory, [Assembly.Part03](Part03.lean#L8) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L11) at line 11
+Here $\mathbf{N1}$ denotes `MarkedSetCurveCriterion`.
 
-~~~lean
-theorem infiniteOuterImage_and_oneMarkMembers : InfiniteOuterImageStatement ∧ M.MM := ⟨infiniteOuterImage_of_markedPointsCurveCriterion mk_head existsDeepLevels_holds a1_of (a3_of (U.v1_of C.intersectio…
-~~~
+The conclusion is
+
+$$
+M . \mathsf{P0} \land \mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem p0_and_mz_holds :
+    M.P0 ∧ MarkedSetCurveCriterion
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["Part03"]
+    m2["Part08"]
+    m3["Lemmas"]
+    m4["Part02"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Assembly.Main](Main.lean) · [Assembly.Part03](Part03.lean) · [Steps.Part08](../Steps/Part08.lean) · [AffineAction.Lemmas](../../AffineAction/Lemmas.lean) · [Assembly.Part02](Part02.lean)
 
 ## Files here
 
@@ -59,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GraphsOfSurfaceGroups | 1 | [Assembly/Main](Main.lean) → [GraphsOfSurfaceGroups/Main](../../GraphsOfSurfaceGroups/Main.lean) |
 | UnramifiedExtensions | 1 | [Assembly/Part02](Part02.lean) → [UnramifiedExtensions/Main](../../UnramifiedExtensions/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [FlatOn](FlatOn.lean), imported by [SquareIntegr
 
 [Smooth/FlatOn](FlatOn.lean) → [Lamination/Pullback](../../../ArthurParameters/SquareIntegrable/Lamination/Pullback.lean) → … 3 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FlatOn.lean](FlatOn.lean#L129) at line 129
+## Statement of `IsoOn.flatOn_iff`
 
-~~~lean
-theorem flat_away_iff (M : X.Mod) {s : X.Form} (hs : s.val ∈ X.irr.radical) :
-~~~
+In this directory, [Smooth.FlatOn](FlatOn.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RegularAlong.lean](RegularAlong.lean#L150) at line 150
+- $( h : X . \mathsf{IsoOn} \thinspace S \thinspace f )$
 
-~~~lean
-theorem RegularAlong.flatOn {k' : Type} [Field k'] {Y : Variety k'} [Y.Projective] [Y.Integral] (h : X.RegularAlong I) (f : Map X Y)
-~~~
+The conclusion is
+
+$$
+X . \mathsf{FlatOn} \thinspace S \thinspace M \leftrightarrow X . \mathsf{FlatOn} \thinspace S \thinspace N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsoOn.flatOn_iff
+    (h : X.IsoOn S f) :
+    X.FlatOn S M ↔ X.FlatOn S N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GradedFlatness"]
+    m1["FlatOn"]
+    m2["Defs"]
+    m3["Basic"]
+    m4["LocalBases"]
+    m5["Cotangent"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Bundles.GradedFlatness](Bundles/GradedFlatness.lean) · [Smooth.FlatOn](FlatOn.lean) · [Smooth.Defs](Defs.lean) · [GradedModule.Basic](../GradedModule/Basic.lean) · [Bundles.LocalBases](Bundles/LocalBases.lean) · [Smooth.Cotangent](Cotangent.lean)
 
 ## Subdirectories
 
@@ -80,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Laminations | 18 | [Smooth/AbsoluteFrobenius](AbsoluteFrobenius.lean) → [ColouredModule/Defs](../../Laminations/ColouredModule/Defs.lean) |
 | Cycles | 17 | [Smooth/Defs](Defs.lean) → [Hypersurface/Defs](../../Cycles/Hypersurface/Defs.lean) |
 | GramIntersectionMatrix | 15 | [Smooth/PerfectSheaves](PerfectSheaves.lean) → [Excess/Main](../../GramIntersectionMatrix/Excess/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

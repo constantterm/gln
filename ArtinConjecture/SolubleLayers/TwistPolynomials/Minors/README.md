@@ -16,17 +16,48 @@ One exit from this directory is [Loewy](Loewy.lean), imported by [SolubleLayers/
 
 [Minors/Loewy](Loewy.lean) → [TwistPolynomials/Minors](../Minors.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Loewy.lean](Loewy.lean#L231) at line 231
+## Statement of `exists_fourth`
 
-~~~lean
-theorem loewy_of_rigid (hH : Rigid H) (h : pminor G = pminor H) :
-~~~
+In this directory, [Minors.Loewy](Loewy.lean#L161) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MultiAffinePolynomials.lean](MultiAffinePolynomials.lean#L111) at line 111
+- $( \mathsf{hH} : \mathsf{Rigid} \thinspace H )$
 
-~~~lean
-theorem exists_inj {a b : σ → Finset ι → K} (ha : ∀ s, a s ∅ = 1) (hb : ∀ s, b s ∅ = 1) (hs : ∀ s, Connected (a s))
-~~~
+- $( i \thinspace j \thinspace k : \iota )$
+
+The conclusion is
+
+$$
+\exists l , l \ne i \land l \ne j \land l \ne k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_fourth
+    (hH : Rigid H)
+    (i j k : ι) :
+    ∃ l, l ≠ i ∧ l ≠ j ∧ l ≠ k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MultiAffinePolynomials"]
+    m1["Loewy"]
+    m2["Rado"]
+    m3["Minors"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Minors.MultiAffinePolynomials](MultiAffinePolynomials.lean) · [Minors.Loewy](Loewy.lean) · [PluckerCharts.Rado](../../Algebra/PluckerCharts/Rado.lean) · [TwistPolynomials.Minors](../Minors.lean)
 
 ## Files here
 
@@ -54,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Minors.lean | 1 | [Minors/Loewy](Loewy.lean) → [TwistPolynomials/Minors](../Minors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

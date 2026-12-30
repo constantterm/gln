@@ -16,17 +16,47 @@ One exit from this directory is [Irreducible](Irreducible.lean), imported by [Cu
 
 [ArtinSchreierCurve/Irreducible](Irreducible.lean) → [ArtinSchreierCharTwo/Irreducible](../ArtinSchreierCharTwo/Irreducible.lean) → … 21 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Irreducible.lean](Irreducible.lean#L133) at line 133
+## Statement of `artinSchreierLiftEnd_C`
 
-~~~lean
-theorem irreducible_X_pow_char_sub_X_sub_C {L : Type} [Field L] (p : ℕ) [hp : Fact p.Prime] [CharP L p] (a : L)
-~~~
+In this directory, [ArtinSchreierCurve.LiftEndomorphism](LiftEndomorphism.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NoRationalRoot.lean](NoRationalRoot.lean#L15) at line 15
+- $( c : K )$
 
-~~~lean
-theorem pow_sub_self_ne_polynomial_of_not_dvd {K : Type} [Field K] (p : ℕ) (hp : 2 ≤ p) (f : K[X])
-~~~
+The conclusion is
+
+$$
+\mathsf{algebraMap} \thinspace K \thinspace ( \mathsf{RatFunc} \thinspace K ) \thinspace c = \mathsf{algebraMap} \thinspace K [ X ] \thinspace ( \mathsf{RatFunc} \thinspace K ) \thinspace ( C \thinspace c )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem artinSchreierLiftEnd_C
+    (c : K) :
+    algebraMap K (RatFunc K) c = algebraMap K[X] (RatFunc K) (C c)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["LiftEndomorphism"]
+    m2["Automorphisms"]
+    m3["InversionSubstitution"]
+    m4["EndomorphismLift"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ArtinSchreierCurve.Defs](Defs.lean) · [ArtinSchreierCurve.LiftEndomorphism](LiftEndomorphism.lean) · [ArtinSchreierCurve.Automorphisms](Automorphisms.lean) · [ArtinSchreierCharTwo.InversionSubstitution](../ArtinSchreierCharTwo/InversionSubstitution.lean) · [ArtinSchreierCharTwo.EndomorphismLift](../ArtinSchreierCharTwo/EndomorphismLift.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinSchreierReduction | 4 | [ArtinSchreierCurve/Irreducible](Irreducible.lean) → [ArtinSchreierReduction/Transcendence](../ArtinSchreierReduction/Transcendence.lean) |
 | ArtinSchreierGenus | 2 | [ArtinSchreierCurve/Irreducible](Irreducible.lean) → [ArtinSchreierGenus/AffineCoordinateRing](../ArtinSchreierGenus/AffineCoordinateRing.lean) |
 | ArtinSchreierFamily | 1 | [ArtinSchreierCurve/GenericFibre](GenericFibre.lean) → [ArtinSchreierFamily/OfGoodReduction](../ArtinSchreierFamily/OfGoodReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

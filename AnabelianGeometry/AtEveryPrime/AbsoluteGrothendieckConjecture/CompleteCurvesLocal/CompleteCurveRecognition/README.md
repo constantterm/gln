@@ -16,17 +16,52 @@ One exit from this directory is [TheoremsFromClasses](TheoremsFromClasses.lean),
 
 [CompleteCurveRecognition/TheoremsFromClasses](TheoremsFromClasses.lean) → [CompleteCurvesLocal/Theorems](../Theorems.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TheoremsFromClasses.lean](TheoremsFromClasses.lean#L13) at line 13
+## Statement of `as_last_atEveryPrime`
 
-~~~lean
-theorem as_end_atEveryPrime (hS : CurveUniquenessAtEveryPrime p) (hF : FixedElementsStatementAtEveryPrime p) (hL : LevelStatementAtEveryPrime p) (hR : RiemannHurwitzFormulaAtEveryPrime p) (hE : FullTowe…
-~~~
+In this directory, [CompleteCurveRecognition.TowerOfCompleteCurve](TowerOfCompleteCurve.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TowerOfCompleteCurve.lean](TowerOfCompleteCurve.lean#L12) at line 12
+- $( \mathsf{hG} : \mathbf{N1} . \mathbf{N2} \thinspace p )$
 
-~~~lean
-theorem as_last_atEveryPrime (hG : CrossedProductTowers.GaloisTheoryStatementAtEveryPrime p) (hGen : QuotientBoundByGenusAtEveryPrime p) : FullTowerIsCurveTowerAtEveryPrime p := by
-~~~
+- $( \mathsf{hGen} : \mathbf{N3} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `CrossedProductTowers`, $\mathbf{N2}$ denotes `GaloisTheoryStatementAtEveryPrime`, $\mathbf{N3}$ denotes `QuotientBoundByGenusAtEveryPrime`, $\mathbf{N4}$ denotes `FullTowerIsCurveTowerAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N4} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem as_last_atEveryPrime
+    (hG : CrossedProductTowers.GaloisTheoryStatementAtEveryPrime p)
+    (hGen : QuotientBoundByGenusAtEveryPrime p) :
+    FullTowerIsCurveTowerAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.Complete<br/>CurvesLocal.CompleteCurveRecognition.TowerOfCompleteCurve"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Complete<br/>CurvesLocal.CompleteCurveRecognition.TowerOfCompleteCurve"]
+    m2["Statement"]
+    m3["ClosureEmbedding"]
+    m4["Theorems"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CompleteCurveRecognition.TowerOfCompleteCurve](../../../../AbsoluteGrothendieckConjecture/CompleteCurvesLocal/CompleteCurveRecognition/TowerOfCompleteCurve.lean) · [CompleteCurveRecognition.TowerOfCompleteCurve](TowerOfCompleteCurve.lean) · [CompleteCurvesLocal.Statement](../Statement.lean) · [SurfaceGroupTowers.ClosureEmbedding](../SurfaceGroupTowers/ClosureEmbedding.lean) · [CompleteCurvesLocal.Theorems](../Theorems.lean)
 
 ## Files here
 
@@ -58,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Theorems.lean | 2 | [CompleteCurveRecognition/TheoremsFromClasses](TheoremsFromClasses.lean) → [CompleteCurvesLocal/Theorems](../Theorems.lean) |
 | CurveTower | 1 | [CompleteCurveRecognition/TheoremsFromClasses](TheoremsFromClasses.lean) → [CurveTower/Main](../CurveTower/Main.lean) |
 | NonsplitCompleteCurves | 1 | [CompleteCurveRecognition/WeightsFromJets](WeightsFromJets.lean) → [Converse/Main](../../NonsplitCompleteCurves/Converse/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

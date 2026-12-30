@@ -16,17 +16,47 @@ One exit from this directory is [CompactLieGroups](CompactLieGroups.lean), impor
 
 [Symmetry/CompactLieGroups](CompactLieGroups.lean) → [Hensel/Example](../Hensel/Example.lean) → … 5 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CompactLieGroups.lean](CompactLieGroups.lean#L188) at line 188
+## Statement of `map_mul`
 
-~~~lean
-theorem exists_projection [MeasurableSpace G] [BorelSpace G] :
-~~~
+In this directory, [Symmetry.CompactLieGroups](CompactLieGroups.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Grading.lean](Grading.lean#L93) at line 93
+- $( g \thinspace h )$
 
-~~~lean
-theorem exists_finite [MeasurableSingletonClass T] (w : Label L (T × U)) (o : (w.map Prod.fst).In (On S)) (o' : (w.map Prod.snd).In (On Sᶜ))
-~~~
+The conclusion is
+
+$$
+M \thinspace ( g \cdot h ) = M \thinspace g \cdot M \thinspace h
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem map_mul
+    (g h) :
+    M (g * h) = M g * M h
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["CompactLieGroups"]
+    m2["Defs"]
+    m3["Example"]
+    m4["SpinLaw"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[CompactGroups.Main](../../Galois/CompactGroups/Main.lean) · [Symmetry.CompactLieGroups](CompactLieGroups.lean) · [Symmetry.Defs](Defs.lean) · [Hensel.Example](../Hensel/Example.lean) · [CavityMethod.SpinLaw](../CavityMethod/SpinLaw.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Corollaries.lean | 1 | [Symmetry/Main](Main.lean) → [Nullstellensatz/Corollaries](../Corollaries.lean) |
 | Hensel | 1 | [Symmetry/CompactLieGroups](CompactLieGroups.lean) → [Hensel/Example](../Hensel/Example.lean) |
 | MaassForms | 1 | [Symmetry/Grading](Grading.lean) → [LargeNumbers/Event](../../../MaassForms/RemoteFields/LargeNumbers/Event.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

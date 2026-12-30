@@ -16,17 +16,52 @@ One exit from this directory is [AdicExponential](AdicExponential.lean), importe
 
 [PowerSeries/AdicExponential](AdicExponential.lean) → [RefinedPoints/ContinuousFamilies](../../PadicHodgeTheory/RefinedPoints/ContinuousFamilies.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AdicExponential.lean](AdicExponential.lean#L620) at line 620
+## Statement of `exMinR`
 
-~~~lean
-theorem adic_exponential (p : ℕ) [Fact p.Prime] : CompleteLocalExpLog p := by
-~~~
+In this directory, [PowerSeries.MonomialExpansion](MonomialExpansion.lean#L209) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DecayInterpolation.lean](DecayInterpolation.lean#L820) at line 820
+- $( \mathsf{hc} : 0 \lt c )$
 
-~~~lean
-theorem modEx_holds : T.ModEx := PhiModuleTheory.MonomialModuleReduction.redHolds ptsId_holds
-~~~
+- $( x : \mathbb{Z} )$
+
+The conclusion is
+
+$$
+\exists r : \mathbb{N} , x \le c \cdot r \land ( r = 0 \lor ( c : \mathbb{Z} ) \cdot r \lt x + c )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exMinR
+    (hc : 0 < c)
+    (x : ℤ) :
+    ∃ r : ℕ, x ≤ c * r ∧ (r = 0 ∨ (c : ℤ) * r < x + c)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StrictMapsAndIsogenies"]
+    m1["MonomialExpansion"]
+    m2["UnitriangularElimination"]
+    m3["WeightedSubstitution"]
+    m4["DecayInterpolation"]
+    m5["ConcretePoints"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Classicality.StrictMapsAndIsogenies](../../Families/Classicality/StrictMapsAndIsogenies.lean) · [PowerSeries.MonomialExpansion](MonomialExpansion.lean) · [Matrices.UnitriangularElimination](../../LinearAlgebra/Matrices/UnitriangularElimination.lean) · [WeightChange.WeightedSubstitution](../../Statements/WeightChange/WeightedSubstitution.lean) · [PowerSeries.DecayInterpolation](DecayInterpolation.lean) · [Distributions.ConcretePoints](../../Families/Distributions/ConcretePoints.lean)
 
 ## Files here
 
@@ -62,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinConjecture | 1 | [PowerSeries/AdicExponential](AdicExponential.lean) → [CharacterFamily/ExponentialSeries](../../../../ArtinConjecture/AllFieldsProofs/CrystallineLifting/CharacterFamily/ExponentialSeries.lean) |
 | AutomorphicForms | 1 | [PowerSeries/DecayInterpolation](DecayInterpolation.lean) → [SiegelParabolic/KernelMaps](../../AutomorphicForms/SiegelParabolic/KernelMaps.lean) |
 | HeckeAlgebras | 1 | [PowerSeries/DecayInterpolation](DecayInterpolation.lean) → [PatchedPoints/TwistFactor](../../HeckeAlgebras/PatchedPoints/TwistFactor.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

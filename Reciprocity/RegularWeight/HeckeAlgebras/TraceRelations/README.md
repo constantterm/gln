@@ -16,17 +16,49 @@ One exit from this directory is [CommutationModuloLevel](CommutationModuloLevel.
 
 [TraceRelations/CommutationModuloLevel](CommutationModuloLevel.lean) → [Reciprocity/WeightStatements](../../Assembly/Reciprocity/WeightStatements.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CommutationModuloLevel.lean](CommutationModuloLevel.lean#L281) at line 281
+## Statement of `cut_mul`
 
-~~~lean
-theorem inducedCommutation_of_indG (hg : IntegralDuality.GeneralLinearInducedModule) : InducedModuleCommutation.IndM := inducedCommutation_of_inducedOperators (OperatorCommutationModuloLevel.inducedOper…
-~~~
+In this directory, [TraceRelations.DoubleCosetSystems](DoubleCosetSystems.lean#L425) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DoubleCosetSystems.lean](DoubleCosetSystems.lean#L442) at line 442
+- $( x \thinspace y : \mathsf{GQ} \thinspace w \thinspace m )$
 
-~~~lean
-theorem iwahoriRepresentativesExist_holds : IwahoriRepresentativeSystems.IwahoriRepresentativesExist := by
-~~~
+The conclusion is
+
+$$
+\mathsf{cut} \thinspace ( x \cdot y ) = \mathsf{cut} \thinspace x \cdot \mathsf{cut} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cut_mul
+    (x y : GQ w m) :
+    cut (x * y) = cut x * cut y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DiagonalPermutation"]
+    m1["DoubleCosetSystems"]
+    m2["LevelIdeal"]
+    m3["FunctionSpaces"]
+    m4["Preservation"]
+    m5["TraceHeckeCompatibility"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[IwahoriHecke.DiagonalPermutation](../IwahoriHecke/DiagonalPermutation.lean) · [TraceRelations.DoubleCosetSystems](DoubleCosetSystems.lean) · [TaylorWilesLevel.LevelIdeal](../TaylorWilesLevel/LevelIdeal.lean) · [LevelCochains.FunctionSpaces](../../HomologicalAlgebra/LevelCochains/FunctionSpaces.lean) · [TraceRelations.Preservation](Preservation.lean) · [TaylorWilesLevel.TraceHeckeCompatibility](../TaylorWilesLevel/TraceHeckeCompatibility.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [TraceRelations/CommutationModuloLevel](CommutationModuloLevel.lean) → [Reciprocity/WeightStatements](../../Assembly/Reciprocity/WeightStatements.lean) |
 | AutomorphicForms | 1 | [TraceRelations/CommutationModuloLevel](CommutationModuloLevel.lean) → [BoundaryCohomology/TorsionCogenerator](../../AutomorphicForms/BoundaryCohomology/TorsionCogenerator.lean) |
 | DoubleCosets | 1 | [TraceRelations/DoubleCosetSystems](DoubleCosetSystems.lean) → [DoubleCosets/ProductSystems](../DoubleCosets/ProductSystems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

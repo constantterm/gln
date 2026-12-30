@@ -16,17 +16,51 @@ One exit from this directory is [Separation](Separation.lean), imported by [Cusp
 
 [LocalFactors/Separation](Separation.lean) → [AllPrimes/Rigidity](../../../../FiniteCovers/CuspForms/AllPrimes/Rigidity.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Separation.lean](Separation.lean#L70) at line 70
+## Statement of `coords_mul`
 
-~~~lean
-theorem exists_separate : ∃ ψ : Option (Fin (rank F)) → Hecke F, (∀ i, (ψ i).𝔪 = ⊤) ∧
-~~~
+In this directory, [LocalFactors.Separation](Separation.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L11) at line 11
+- $\lbrace a \thinspace b : F \rbrace$
 
-~~~lean
-theorem hasSum_newton (le : ∀ v k, ‖b v k‖ ≤ 2) (e : ∀ n : ℕ, vonMangoldt n * a (Real.log n) = powerSum (fun x => b x.1 x.2 * values ψ x) n) (l : 1 < s.re) :
-~~~
+- $( h : a \ne 0 )$
+
+- $( k : b \ne 0 )$
+
+The conclusion is
+
+$$
+\mathsf{coords} \thinspace ( a \cdot b ) = \mathsf{coords} \thinspace a + \mathsf{coords} \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coords_mul
+    {a b : F}
+    (h : a ≠ 0)
+    (k : b ≠ 0) :
+    coords (a * b) = coords a + coords b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Separation"]
+    m2["PrimePowerMeasures"]
+    m3["Rigidity"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[LFunctions.Basic](../../../../Foundations/Hecke/LFunctions/Basic.lean) · [LocalFactors.Separation](Separation.lean) · [LocalFactors.PrimePowerMeasures](PrimePowerMeasures.lean) · [AllPrimes.Rigidity](../../../../FiniteCovers/CuspForms/AllPrimes/Rigidity.lean)
 
 ## Files here
 
@@ -62,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curve | 1 | [LocalFactors/HeckeCharacter](HeckeCharacter.lean) → [Curve/SymmetricPowers](../Curve/SymmetricPowers.lean) |
 | FiniteCovers | 1 | [LocalFactors/Separation](Separation.lean) → [AllPrimes/Rigidity](../../../../FiniteCovers/CuspForms/AllPrimes/Rigidity.lean) |
 | HeckeCharacters | 1 | [LocalFactors/Main](Main.lean) → [HeckeCharacters/Main](../../HeckeCharacters/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

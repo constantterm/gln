@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [EveryField/Compa
 
 [Continuation/Main](Main.lean) → [Companions/ParallelLocus](../../Companions/ParallelLocus.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L155) at line 155
+## Statement of `Par.one_le_wts_add_big`
 
-~~~lean
-theorem critical {Q : Type} [CommRing Q] [Algebra R Q] [IsFractionRing R Q] [IsLocalRing Q] [IsArtinianRing Q] {m : ℕ}
-~~~
+In this directory, [Continuation.AlgebraicWeights](AlgebraicWeights.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Rules.lean](Rules.lean#L56) at line 56
+- $( P : \mathsf{Par} \thinspace N )$
 
-~~~lean
-theorem mul [Algebra (Witt p) R] [EF.Op.Agree p R] {k : Type} [Field k] [NumberField k] (Q : ArtinSoluble.L.Op.Quad p k 𝔈) (root : ∃ ζ : K, IsPrimitiveRoot ζ p)
-~~~
+- $( i )$
+
+The conclusion is
+
+$$
+1 \le P . \mathsf{twistedWeights} \thinspace i + P . \mathsf{big}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Par.one_le_wts_add_big
+    (P : Par N)
+    (i) :
+    1 ≤ P.twistedWeights i + P.big
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["AlgebraicWeights"]
+    m2["ContinuationOrder"]
+    m3["Subquotient"]
+    m4["RowCoefficients"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Classical.Main](../Classical/Main.lean) · [Continuation.AlgebraicWeights](AlgebraicWeights.lean) · [Companions.ContinuationOrder](../../Companions/ContinuationOrder.lean) · [TwoVariables.Subquotient](../MatrixCoefficients/TwoVariables/Subquotient.lean) · [Rationality.RowCoefficients](../../Companions/Rationality/RowCoefficients.lean)
 
 ## Files here
 
@@ -68,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Automorphy | 7 | [Continuation/Main](Main.lean) → [TrivialZeros/OrdinaryZero](../../Automorphy/TrivialZeros/OrdinaryZero.lean) |
 | MatrixCoefficients | 6 | [Continuation/Rules](Rules.lean) → [PatchedHomology/Continuation](../MatrixCoefficients/PatchedHomology/Continuation.lean) |
 | LinearForm | 4 | [Continuation/Defs](Defs.lean) → [LinearForm/TwoVariableDefs](../LinearForm/TwoVariableDefs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

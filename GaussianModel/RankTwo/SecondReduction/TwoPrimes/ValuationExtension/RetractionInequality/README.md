@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [RankTwo/Congruen
 
 [RetractionInequality/Main](Main.lean) → [Congruence/Main](../../../../Congruence/Main.lean) → … 7 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L98) at line 98
+## Statement of `defect_nonpos`
 
-~~~lean
-theorem dot_le_of_true (r : On Rᶜ Y) (y : A.S.V.Subsheaf Y) {α a} (n : Nef α) (n' : Nef ((a, 0) - α)) :
-~~~
+In this directory, [RetractionInequality.QuotientClass](QuotientClass.lean#L112) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L8) at line 8
+- $\lbrace \alpha \rbrace$
 
-~~~lean
-class RetractionsFall : Prop extends TrueClasses where
-~~~
+- $( n : \mathsf{Nef} \thinspace \alpha )$
+
+The conclusion is
+
+$$
+\mathsf{defect} \thinspace s \thinspace J \thinspace B \thinspace \alpha \le 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem defect_nonpos
+    {α}
+    (n : Nef α) :
+    defect s J B α ≤ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["QuotientClass"]
+    m2["SubsheafGrowth"]
+    m3["HeightMonotonicity"]
+    m4["Main"]
+    m5["ExactSequences"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RetractionInequality.Statement](Statement.lean) · [RetractionInequality.QuotientClass](QuotientClass.lean) · [RetractionInequality.SubsheafGrowth](SubsheafGrowth.lean) · [Gauss.HeightMonotonicity](../../../../Algebraicity/Gauss/HeightMonotonicity.lean) · [RetractionInequality.Main](Main.lean) · [OppositeClasses.ExactSequences](OppositeClasses/ExactSequences.lean)
 
 ## Subdirectories
 
@@ -67,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Congruence | 2 | [RetractionInequality/Main](Main.lean) → [Congruence/Main](../../../../Congruence/Main.lean) |
 | Models | 1 | [RetractionInequality/Defs](Defs.lean) → [Models/ClassBound](../Models/ClassBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

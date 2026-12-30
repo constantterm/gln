@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [GrunwaldWang/Main](Main.lean) → [ConductorBounds/StepBound](../../../SolubleLayers/AutomorphicForms/ConductorBounds/StepBound.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `orb_iff`
 
-~~~lean
-theorem grunwaldWang_holds : GrunwaldWangPrimeDegree := by
-~~~
+In this directory, [GrunwaldWang.TwoPrimeAbsoluteGalois](TwoPrimeAbsoluteGalois.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PrincipalIdeles.lean](PrincipalIdeles.lean#L138) at line 138
+- $( v \thinspace w : \mathsf{QPlace} )$
 
-~~~lean
-theorem keyB (p : ℕ) (hp : 0 < p) (S T : Finset (HeightOneSpectrum (𝓞 F))) (hTS : ∀ v ∈ T, v ∉ S)
-~~~
+Here $\mathbf{N1}$ denotes `primeUnderPlace`.
+
+The conclusion is
+
+$$
+w \in \mathsf{orb} \thinspace ( \mathsf{Gal} \thinspace k ) \thinspace v \leftrightarrow \mathbf{N1} \thinspace k \thinspace w = \mathbf{N1} \thinspace k \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem orb_iff
+    (v w : QPlace) :
+    w ∈ orb (Gal k) v ↔ primeUnderPlace k w = primeUnderPlace k v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TwoPrimeCharacter"]
+    m1["TwoPrimeAbsoluteGalois"]
+    m2["TotallyRamifiedCyclic"]
+    m3["Main02"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[GrunwaldWang.TwoPrimeCharacter](TwoPrimeCharacter.lean) · [GrunwaldWang.TwoPrimeAbsoluteGalois](TwoPrimeAbsoluteGalois.lean) · [GrunwaldWang.TotallyRamifiedCyclic](TotallyRamifiedCyclic.lean) · [GrunwaldWang.Main02](Main02.lean)
 
 ## Files here
 
@@ -83,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [GrunwaldWang/Main](Main.lean) → [InductionBaseChange/Main](../../Assembly/InductionBaseChange/Main.lean) |
 | NumberFields | 1 | [GrunwaldWang/SolvableStatement](SolvableStatement.lean) → [SolvableGlobalization/Main](../../NumberFields/SolvableGlobalization/Main.lean) |
 | Statements | 1 | [GrunwaldWang/SolvableStatement](SolvableStatement.lean) → [RankinSelberg/Main](../../Statements/RankinSelberg/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

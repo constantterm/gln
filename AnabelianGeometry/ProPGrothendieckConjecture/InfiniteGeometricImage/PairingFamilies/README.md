@@ -16,17 +16,52 @@ One exit from this directory is [FormValues](FormValues.lean), imported by [Part
 
 [PairingFamilies/FormValues](FormValues.lean) → [Lemmas/Part31](../../LemmasTwo/Part20/Lemmas/Part31.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FormValues.lean](FormValues.lean#L186) at line 186
+## Statement of `exists_mem_apply_ne_one_of_isLargeOn`
 
-~~~lean
-theorem exponentFiniteWithMultiplier_holds : ExponentFiniteWithMultiplier := by
-~~~
+In this directory, [PairingFamilies.GenericRestriction](GenericRestriction.lean#L83) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TranslationInvariantMass.lean](TranslationInvariantMass.lean#L112) at line 112
+- $( g : \mathbf{N1} \thinspace \mathsf{Set} . \mathsf{univ} \thinspace \psi )$
 
-~~~lean
-theorem pairing_eq_zero_of_translation_invariant (h : IsIntersectionPairingFamily I) (o : IsOpen (U : Set Y.Q)) (le : U ≤ O) {f : Y.Q → ℤ_[p]} (hf : IsZeroExtendedHom O f) {x z} (mx : x ∈ U) (mz : z ∈ U…
-~~~
+$$
+( b : \mathsf{IsLargeOn}_{2} \thinspace F \thinspace U )
+$$
+
+Here $\mathbf{N1}$ denotes `IsGenericPointOf`.
+
+The conclusion is
+
+$$
+\exists a : O , a . 1 \in F \land \psi \thinspace ( \mathsf{jj} \thinspace h \thinspace a ) \ne 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_apply_ne_one_of_isLargeOn
+    (g : IsGenericPointOf Set.univ ψ)
+    (b : IsLargeOn₂ F U) :
+    ∃ a : O, a.1 ∈ F ∧ ψ (jj h a) ≠ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PointDuality"]
+    m1["GenericRestriction"]
+    m2["OrthogonalFilling"]
+    m3["FixedPoints"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[PairingFamilies.PointDuality](PointDuality.lean) · [PairingFamilies.GenericRestriction](GenericRestriction.lean) · [Vertices.OrthogonalFilling](Vertices/OrthogonalFilling.lean) · [InfiniteGeometricImage.FixedPoints](../FixedPoints.lean)
 
 ## Subdirectories
 
@@ -78,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProPSurfaceExtensions | 4 | [PairingFamilies/FormValues](FormValues.lean) → [ProPSurfaceExtensions/OpenCentralizer](../ProPSurfaceExtensions/OpenCentralizer.lean) |
 | CommutatorCocycles | 3 | [PairingFamilies/PointDuality](PointDuality.lean) → [CommutatorCocycles/CommonKernel](../CommutatorCocycles/CommonKernel.lean) |
 | AffineAction | 2 | [PairingFamilies/TranslationInvariantMass](TranslationInvariantMass.lean) → [RootsOnCover/Main](../AffineAction/UniversalNorms/RootsOnCover/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

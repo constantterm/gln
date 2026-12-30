@@ -16,17 +16,47 @@ One exit from this directory is [WittJets/Carry](WittJets/Carry.lean), imported 
 
 [WittJets/Carry](WittJets/Carry.lean) → [Cover/JetSpans](../NumberFields/Vojta/Cover/JetSpans.lean) → … 7 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [WittJets/Carry.lean](WittJets/Carry.lean#L245) at line 245
+## Statement of `ind_mul`
 
-~~~lean
-theorem carry_mem (A : Subring S) (j : ℕ) (ha : ∀ l < j, a.coeff l ∈ A) (hb : ∀ l < j, b.coeff l ∈ A) :
-~~~
+In this subtree, [SpectralPoints.Gauges](Tensor/SpectralPoints/Gauges.lean#L92) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Tensor/SpectralPoints/Identities.lean](Tensor/SpectralPoints/Identities.lean#L139) at line 139
+- $( p \thinspace q : \mathsf{Prop} )$
 
-~~~lean
-lemma Res.name {τ : Type} [Fintype τ] {Z : τ → Type} [∀ t, Fintype (Z t)] {S : τ → (V → X) → K}
-~~~
+The conclusion is
+
+$$
+( \mathsf{ind} \thinspace p \cdot \mathsf{ind} \thinspace q : K ) = \mathsf{ind} \thinspace ( p \land q )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma ind_mul
+    (p q : Prop) :
+    (ind p * ind q : K) = ind (p ∧ q)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Gauges"]
+    m2["ConeDuality"]
+    m3["Metric"]
+    m4["WeightedConstraints"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[SpectralPoints.Defs](Tensor/SpectralPoints/Defs.lean) · [SpectralPoints.Gauges](Tensor/SpectralPoints/Gauges.lean) · [SpectralPoints.ConeDuality](Tensor/SpectralPoints/ConeDuality.lean) · [SpectralPoints.Metric](Tensor/SpectralPoints/Metric.lean) · [SortingNetworks.WeightedConstraints](Tensor/SortingNetworks/WeightedConstraints.lean)
 
 ## Subdirectories
 
@@ -43,5 +73,3 @@ lemma Res.name {τ : Type} [Fintype τ] {Z : τ → Type} [∀ t, Fintype (Z t)]
 | --- | ---: | --- |
 | NumberFields | 29 | [WittJets/Carry](WittJets/Carry.lean) → [Cover/JetSpans](../NumberFields/Vojta/Cover/JetSpans.lean) |
 | Foundations | 18 | [SpectralPoints/Identities](Tensor/SpectralPoints/Identities.lean) → [Routing/TreeMetricCuts](../Foundations/Spectral/Routing/TreeMetricCuts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Nullstellensatz/
 
 [CavityMethod/Main](Main.lean) → [CocycleCorrection/Main](../CocycleCorrection/Main.lean) → … 5 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `exists_edges`
 
-~~~lean
-theorem prop84 : Prop84 := Cavity.prop84_of (theorem62_of DeFinettiTheory.theorem61)
-~~~
+In this directory, [CavityMethod.Energy](Energy.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L6) at line 6
+- $\lbrace Y : \mathbb{N} \to K . \mathsf{Sub} \thinspace \mathsf{Unit} \rbrace$
 
-~~~lean
-def Prop84 : Prop := ∀ {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] [T2Space G]
-~~~
+- $( o : \forall k , \mathsf{On} \thinspace ( P . \mathsf{sites} \thinspace \lbrace 0 , 1 \rbrace ) \thinspace ( Y \thinspace k ) )$
+
+The conclusion is
+
+$$
+\exists Z , \mathsf{Edges} \thinspace P \thinspace Z \land Z \thinspace 0 \thinspace 1 = Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_edges
+    {Y : ℕ → K.Sub Unit}
+    (o : ∀ k, On (P.sites {0, 1}) (Y k)) :
+    ∃ Z, Edges P Z ∧ Z 0 1 = Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SpinLaw"]
+    m1["Energy"]
+    m2["Gibbs"]
+    m3["LongRangeOrder"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CavityMethod.SpinLaw](SpinLaw.lean) · [CavityMethod.Energy](Energy.lean) · [Shadow.Gibbs](../Shadow/Gibbs.lean) · [CavityMethod.LongRangeOrder](LongRangeOrder.lean)
 
 ## Files here
 
@@ -63,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | CocycleCorrection | 2 | [CavityMethod/Main](Main.lean) → [CocycleCorrection/Main](../CocycleCorrection/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

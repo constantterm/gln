@@ -16,17 +16,50 @@ One exit from this directory is [Surjectivity](Surjectivity.lean), imported by [
 
 [Bounds/Surjectivity](Surjectivity.lean) → [FittingIdeals/Bounds](../Bounds.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Surjectivity.lean](Surjectivity.lean#L70) at line 70
+## Statement of `exists_large`
 
-~~~lean
-theorem exists_full (I : Iota T lam 𝔫 ρ) (hk : ∀ a : A ⧸ 𝔫, ¬ IsUnit a → IsNilpotent a) :
-~~~
+In this directory, [Bounds.LocalTriviality](LocalTriviality.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L76) at line 76
+- $\lbrace s : \mathsf{Set} \thinspace V \rbrace$
 
-~~~lean
-theorem exists_nu {B₀ : D.Layer} (hB₀ : T.Bot B₀) (U : LimitField p) :
-~~~
+- $( \mathsf{hs} : s . \mathsf{Finite} )$
+
+The conclusion is
+
+$$
+\exists W \thinspace B \thinspace L , I . \mathsf{Large} \thinspace W \thinspace B \thinspace L \land s \subseteq W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_large
+    {s : Set V}
+    (hs : s.Finite) :
+    ∃ W B L, I.Large W B L ∧ s ⊆ W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["LocalTriviality"]
+    m2["ResidualModule"]
+    m3["SpectralSequence"]
+    m4["Surjectivity"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Bounds.Basic](Basic.lean) · [Bounds.LocalTriviality](LocalTriviality.lean) · [Bounds.ResidualModule](ResidualModule.lean) · [Inflation.SpectralSequence](../Inflation/SpectralSequence.lean) · [Bounds.Surjectivity](Surjectivity.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Bounds.lean | 1 | [Bounds/Surjectivity](Surjectivity.lean) → [FittingIdeals/Bounds](../Bounds.lean) |
 | Inflation | 1 | [Bounds/Basic](Basic.lean) → [Inflation/SpectralSequence](../Inflation/SpectralSequence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

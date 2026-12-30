@@ -16,17 +16,46 @@ One exit from this directory is [Part01](Part01.lean), imported by [ReciprocityL
 
 [Lemmas/Part01](Part01.lean) → [Prym/SeparationTorus](../../../../ReciprocityLaw/Prym/SeparationTorus.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L35) at line 35
+## Statement of `sh_holds`
 
-~~~lean
-theorem b1_holds : B1 := by
-~~~
+In this directory, [Lemmas.Part05](Part05.lean#L14) gives the following theorem. Section variables and instances remain in scope.
 
-From [Part05.lean](Part05.lean#L14) at line 14
+Here $\mathbf{N1}$ denotes `AbelianQuotientLayerCocycles`.
 
-~~~lean
-theorem sh_holds : AbelianQuotientLayerCocycles := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sh_holds :
+    AbelianQuotientLayerCocycles
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TraceDeterminant<br/>Statements"]
+    m1["Part05"]
+    m2["IndexTrace"]
+    m3["Part01"]
+    m4["WallsPart02"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[IrreducibleLayers.TraceDeterminantStatements](../../TraceDeterminantStatements.lean) · [Lemmas.Part05](Part05.lean) · [Logarithms.IndexTrace](../../../VirtuallySolubleAction/Logarithms/IndexTrace.lean) · [Splitting.Part01](../../../VirtuallySolubleAction/CocyclePaths/Splitting/Part01.lean) · [JumpDivisors.WallsPart02](../../../VirtuallySolubleAction/JumpDivisors/WallsPart02.lean)
 
 ## Files here
 
@@ -60,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 5 | [Lemmas/Part01](Part01.lean) → [FrattiniDescent/Main](../Main.lean) |
 | InertiaAction | 3 | [Lemmas/Part01](Part01.lean) → [Irreducibility/Part04](../../InertiaAction/Irreducibility/Part04.lean) |
 | Curves | 2 | [Lemmas/Part01](Part01.lean) → [Part03/Main](../../../Curves/Part03/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

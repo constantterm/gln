@@ -16,17 +16,45 @@ One exit from this directory is [Defs](Defs.lean), imported by [RationalPoints/I
 
 [ScalarFields/Defs](Defs.lean) → [Isotropic/DiagonalSequence](../../Isotropic/DiagonalSequence.lean) → … 3 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L89) at line 89
+## Statement of `mem_steps`
 
-~~~lean
-theorem change_comb [Tensor L] [Siteless k L] [Siteless k' L] {σ : Type} [Fintype σ] {P : σ → Point k L} (h : OnDistinctSites P) (a) :
-~~~
+In this directory, [ScalarFields.PointOfLine](PointOfLine.lean#L67) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LineOfPoint.lean](LineOfPoint.lean#L114) at line 114
+- $\lbrace x \rbrace$
 
-~~~lean
-theorem _root_.GaussianFoundations.Points.VPoint.isLine : IsLine (P.base : Set V) (P line) where
-~~~
+The conclusion is
+
+$$
+x \in \mathsf{steps} \thinspace Y \leftrightarrow \mathsf{LineStep} \thinspace Y \thinspace ( x \thinspace 0 ) \thinspace ( x \thinspace 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_steps
+    {x} :
+    x ∈ steps Y ↔ LineStep Y (x 0) (x 1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LineOfPoint"]
+    m1["PointOfLine"]
+    m2["PencilGeneration"]
+    m3["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ScalarFields.LineOfPoint](LineOfPoint.lean) · [ScalarFields.PointOfLine](PointOfLine.lean) · [Elliptic.PencilGeneration](../PencilGeneration.lean) · [ScalarFields.Defs](Defs.lean)
 
 ## Files here
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Isotropic | 1 | [ScalarFields/Defs](Defs.lean) → [Isotropic/DiagonalSequence](../../Isotropic/DiagonalSequence.lean) |
 | SharpPoints | 1 | [ScalarFields/Defs](Defs.lean) → [SharpPoints/DiagonalLimits](../../SharpPoints/DiagonalLimits.lean) |
 | SquareVolumes | 1 | [ScalarFields/Defs](Defs.lean) → [SquareVolumes/AxisSections](../../SquareVolumes/AxisSections.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

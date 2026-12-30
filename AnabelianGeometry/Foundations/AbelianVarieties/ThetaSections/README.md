@@ -16,17 +16,48 @@ One exit from this directory is [Part01](Part01.lean), imported by [AbelianVarie
 
 [ThetaSections/Part01](Part01.lean) → [LevelImages/Main](../LevelImages/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L35) at line 35
+## Statement of `castAdd_ne_natAdd₃`
 
-~~~lean
-theorem s0a_of : ThetaFunctionFirstStatement → S0a := by
-~~~
+In this directory, [ThetaSections.ExponentVectors](ExponentVectors.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part03.lean](Part03.lean#L16) at line 16
+- $\lbrace m : \mathbb{N} \rbrace$
 
-~~~lean
-theorem s0b_of : ThetaFunctionFirstStatement → S0b := by
-~~~
+- $( a \thinspace b : \mathsf{Fin} \thinspace m )$
+
+The conclusion is
+
+$$
+\mathsf{Fin} . \mathsf{castAdd} \thinspace m \thinspace a \ne \mathsf{Fin} . \mathsf{natAdd} \thinspace m \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem castAdd_ne_natAdd₃
+    {m : ℕ}
+    (a b : Fin m) :
+    Fin.castAdd m a ≠ Fin.natAdd m b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RegularThetaProduct"]
+    m1["ExponentVectors"]
+    m2["DenominatorRatio"]
+    m3["SignedExponentVectors"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ThetaSections.RegularThetaProduct](RegularThetaProduct.lean) · [ThetaSections.ExponentVectors](ExponentVectors.lean) · [ThetaSections.DenominatorRatio](DenominatorRatio.lean) · [ThetaSections.SignedExponentVectors](SignedExponentVectors.lean)
 
 ## Files here
 
@@ -69,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 3 | [ThetaSections/NonvanishingDenominator](NonvanishingDenominator.lean) → [CartierProductFamily/BasePointRationality](../../Curves/CartierProductFamily/BasePointRationality.lean) |
 | NormalisedValues | 3 | [ThetaSections/Part01](Part01.lean) → [NormalisedValues/GaloisBehaviour](../NormalisedValues/GaloisBehaviour.lean) |
 | ThetaRestriction | 2 | [ThetaSections/NonvanishingDenominator](NonvanishingDenominator.lean) → [ThetaRestriction/Descent](../ThetaRestriction/Descent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

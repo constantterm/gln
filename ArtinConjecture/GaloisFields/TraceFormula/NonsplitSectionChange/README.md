@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [NonsplitSectionChange/Main](Main.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `decomp`
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.inertTwoSectionsOfOrbitIntegrable_holds : ArtinGalois.EllipticWhittakerLocal.InertTwoSectionsOfOrbitIntegrable := by
-~~~
+In this directory, [NonsplitSectionChange.QuadraticDecomposition](QuadraticDecomposition.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MeasurePreserving.lean](MeasurePreserving.lean#L49) at line 49
+- $( z : Q . x . K )$
 
-~~~lean
-theorem Psi_mp (h2r : 2 * r < n) (hrj : r < j) (hjn : j + r ≤ n) (x : Fin r → Q.x.K) :
-~~~
+The conclusion is
+
+$$
+\exists a \thinspace b : Q . y . K , Q . e . f \thinspace a + Q . \delta v \cdot Q . e . f \thinspace b = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem decomp
+    (z : Q.x.K) :
+    ∃ a b : Q.y.K, Q.e.f a + Q.δv * Q.e.f b = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InertLocalField"]
+    m1["QuadraticDecomposition"]
+    m2["FourierInversion"]
+    m3["InertObjects"]
+    m4["Coordinates"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[UnramifiedTestFunctions.InertLocalField](../../PadicGroups/UnramifiedTestFunctions/InertLocalField.lean) · [NonsplitSectionChange.QuadraticDecomposition](QuadraticDecomposition.lean) · [WhittakerInversion.FourierInversion](../../PadicGroups/WhittakerInversion/FourierInversion.lean) · [LocalIdentity.InertObjects](../../PadicGroups/LocalIdentity/InertObjects.lean) · [NonsplitSectionChange.Coordinates](Coordinates.lean)
 
 ## Files here
 
@@ -80,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PadicGroups | 2 | [NonsplitSectionChange/MeasurePreserving](MeasurePreserving.lean) → [OrbitSectionCoordinates/MeasurePreserving](../../PadicGroups/OrbitSectionCoordinates/MeasurePreserving.lean) |
 | NonsplitOrbitChange | 1 | [NonsplitSectionChange/Stabiliser](Stabiliser.lean) → [NonsplitOrbitChange/BlockMatrix](../NonsplitOrbitChange/BlockMatrix.lean) |
 | SolubleLayers | 1 | [NonsplitSectionChange/Main](Main.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

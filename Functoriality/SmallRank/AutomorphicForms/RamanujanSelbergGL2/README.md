@@ -16,17 +16,52 @@ One exit from this directory is [Defs](Defs.lean), imported by [AutomorphicForms
 
 [RamanujanSelbergGL2/Defs](Defs.lean) → [AdelicDefinitionsGL2/EigenvectorExistence](../AdelicDefinitionsGL2/EigenvectorExistence.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L1656) at line 1656
+## Statement of `leftLieDeriv_zero`
 
-~~~lean
-theorem supercuspidal_heckeU_eigenvalue_eq_zero (hu : IsUltrametricField k) (hb : Reps b) (hϖ : Unif ϖ)
-~~~
+In this directory, [RamanujanSelbergGL2.Defs](Defs.lean#L412) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Converse.lean](Converse.lean#L583) at line 583
+- $( X : \mathsf{M2} \thinspace \mathbb{C} )$
 
-~~~lean
-theorem wt_ex {H : Type} [Group H] (j : G2 ℝ →* H) {P : Submodule ℂ (G2 ℝ → ℂ)} {V : Submodule ℂ (H → ℂ)}
-~~~
+- $( g : \mathsf{G2} \thinspace \mathbb{C} )$
+
+The conclusion is
+
+$$
+\mathsf{LL} \thinspace X \thinspace ( 0 : \mathsf{G2} \thinspace \mathbb{C} \to \mathbb{C} ) \thinspace g = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem leftLieDeriv_zero
+    (X : M2 ℂ)
+    (g : G2 ℂ) :
+    LL X (0 : G2 ℂ → ℂ) g = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["Defs"]
+    m2["AdeleRing"]
+    m3["Statement"]
+    m4["Computation"]
+    m5["Converse"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [RamanujanSelbergGL2.Defs](Defs.lean) · [FlathNumberField.AdeleRing](../FlathNumberField/AdeleRing.lean) · [LanglandsClassification.Statement](../../RealGroups/LanglandsClassification/Statement.lean) · [RamanujanSelbergGL2.Computation](Computation.lean) · [RamanujanSelbergGL2.Converse](Converse.lean)
 
 ## Files here
 
@@ -73,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ModerateGrowthGL2 | 8 | [RamanujanSelbergGL2/Computation](Computation.lean) → [ModerateGrowthGL2/BumpFunctions](../ModerateGrowthGL2/BumpFunctions.lean) |
 | AdelicDefinitionsGL2 | 5 | [RamanujanSelbergGL2/Computation](Computation.lean) → [AdelicDefinitionsGL2/EigenvectorExistence](../AdelicDefinitionsGL2/EigenvectorExistence.lean) |
 | PadicGroups | 5 | [RamanujanSelbergGL2/Defs](Defs.lean) → [JacquetExponents/ContractingOperator](../../PadicGroups/JacquetExponents/ContractingOperator.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

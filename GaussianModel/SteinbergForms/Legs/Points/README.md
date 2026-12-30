@@ -16,17 +16,45 @@ One exit from this directory is [Basic](Basic.lean), imported by [SteinbergForms
 
 [Points/Basic](Basic.lean) → [Model/FixingAdeles](../../Model/FixingAdeles.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L190) at line 190
+## Statement of `mem_integers_congr`
 
-~~~lean
-theorem exists_regular_point {s g B} (k : s = ∅ ∨ s = {column} ∧ B = 1) (f : g ∈ fits s) : ∃ d c, ∀ (p : Pattern L D) γ t, p.Regular (family W s g B γ t) d c :=
-~~~
+In this directory, [Points.AdeleLattice](AdeleLattice.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Ideles.lean](Ideles.lean#L130) at line 130
+- $( h : \forall v \thinspace h , \mathsf{Addr} . \mathsf{fin} \thinspace v \thinspace h \thinspace x = \mathsf{Addr} . \mathsf{fin} \thinspace v \thinspace h \thinspace y )$
 
-~~~lean
-theorem exists_frame {K : Type} [Field K] [NumberField K] [Algebra F K] (h : Module.finrank F K = n) (f : K →ₐ[F] D) {i : K →+* Qbar}
-~~~
+The conclusion is
+
+$$
+x \in \mathsf{integers} \leftrightarrow y \in \mathsf{integers}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_integers_congr
+    (h : ∀ v h, Addr.fin v h x = Addr.fin v h y) :
+    x ∈ integers ↔ y ∈ integers
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalCommutators"]
+    m1["AdeleLattice"]
+    m2["LatticeLevels"]
+    m3["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ArithmeticGroups.LocalCommutators](../../ArithmeticGroups/LocalCommutators.lean) · [Points.AdeleLattice](AdeleLattice.lean) · [ArithmeticGroups.LatticeLevels](../../ArithmeticGroups/LatticeLevels.lean) · [Points.Defs](Defs.lean)
 
 ## Files here
 
@@ -74,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Local | 2 | [Points/Ideles](Ideles.lean) → [SpecialPoints/RationalDirections](../../Local/SpecialPoints/RationalDirections.lean) |
 | Theta | 2 | [Points/Basic](Basic.lean) → [Faithful/FarFamilies](../../Theta/Faithful/FarFamilies.lean) |
 | Crossing | 1 | [Points/DenseNeighbours](DenseNeighbours.lean) → [Fibres/DegreeOnePrimes](../../Crossing/Fibres/DegreeOnePrimes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

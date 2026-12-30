@@ -16,17 +16,57 @@ One exit from this directory is [Defs](Defs.lean), imported by [Schemes/Modifica
 
 [Chow/Defs](Defs.lean) → [Modifications/ProjectiveSpaceComparison](../../../Results/Clauses/Schemes/Modifications/ProjectiveSpaceComparison.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L10) at line 10
+## Statement of `extend`
 
-~~~lean
-noncomputable def projectiveSpaceInt (n : ℕ) : Scheme.{u} :=
-~~~
+In this directory, [Chow.QuasiProjectiveImage](QuasiProjectiveImage.lean#L9) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L96) at line 96
+- $\lbrace U : \mathsf{Scheme} . \lbrace u \rbrace \rbrace$
 
-~~~lean
-theorem FlatteningTheory.chow : FlatteningTheory.TopChow.{u} :=
-~~~
+- $( A : U . \mathsf{Opens} )$
+
+- $( \mathsf{hA} : \mathsf{IsClosed} \thinspace ( A : \mathsf{Set} \thinspace U ) )$
+
+- $\lbrace \kappa : \mathsf{Type} \thinspace u \rbrace$
+
+- $( s : \kappa \to \Gamma ( A . \mathsf{toScheme} , \top ) )$
+
+The conclusion is
+
+$$
+\exists y : \kappa \to \Gamma ( U , \top ) , \forall a , A . \iota . \mathsf{appTop} \thinspace ( y \thinspace a ) = s \thinspace a \land U . \mathsf{basicOpen} \thinspace ( y \thinspace a ) \le A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma extend
+    {U : Scheme.{u}}
+    (A : U.Opens)
+    (hA : IsClosed (A : Set U))
+    {κ : Type u}
+    (s : κ → Γ(A.toScheme, ⊤)) :
+    ∃ y : κ → Γ(U, ⊤), ∀ a, A.ι.appTop (y a) = s a ∧ U.basicOpen (y a) ≤ A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Immersion"]
+    m1["QuasiProjectiveImage"]
+    m2["DenseOpen"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Chow.Immersion](Immersion.lean) · [Chow.QuasiProjectiveImage](QuasiProjectiveImage.lean) · [Chow.DenseOpen](DenseOpen.lean) · [Chow.Main](Main.lean)
 
 ## Files here
 
@@ -59,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | BlowUps | 3 | [Chow/Defs](Defs.lean) → [BlowUps/Defs](../../BlowUps/Defs.lean) |
 | Results | 2 | [Chow/Defs](Defs.lean) → [Modifications/ProjectiveSpaceComparison](../../../Results/Clauses/Schemes/Modifications/ProjectiveSpaceComparison.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

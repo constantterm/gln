@@ -16,17 +16,58 @@ One exit from this directory is [CommonKernel](CommonKernel.lean), imported by [
 
 [CommonVertexKernel/CommonKernel](CommonKernel.lean) → [VertexKernelTriviality/GraphSystemTheorems](../GraphSystemTheorems.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CommonKernel.lean](CommonKernel.lean#L43) at line 43
+## Statement of `conj_mem_of_mem_normaliser`
 
-~~~lean
-theorem commonVertexKernelTrivial_of_fixedLifts (p : ℕ) [Fact p.Prime] (hL : Lift_Cut p) : CommonVertexKernelTrivial p := by
-~~~
+In this directory, [CommonVertexKernel.GroupLemmas](GroupLemmas.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [VertexGroupsCommutativeQuotient.lean](VertexGroupsCommutativeQuotient.lean#L49) at line 49
+- $\lbrace B : \mathsf{Subgroup} \thinspace F \rbrace$
 
-~~~lean
-theorem vertexGroupsMeetQuotient_holds (p : ℕ) [Fact p.Prime] : VertexGroupsMeetQuotient p := by
-~~~
+- $\lbrace h \thinspace b : F \rbrace$
+
+- $( \mathsf{hh} : h \in \mathbf{N1} \thinspace B )$
+
+- $( \mathsf{hb} : b \in B )$
+
+Here $\mathbf{N1}$ denotes `SubgroupNormaliser`.
+
+The conclusion is
+
+$$
+h \cdot b \cdot h^{-1} \in B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_mem_of_mem_normaliser
+    {B : Subgroup F}
+    {h b : F}
+    (hh : h ∈ SubgroupNormaliser B)
+    (hb : b ∈ B) :
+    h * b * h⁻¹ ∈ B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["GroupLemmas"]
+    m2["GraphFixingElement"]
+    m3["VertexGroups<br/>CommutativeQuotient"]
+    m4["CuspElements"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[VertexKernelTriviality.IntermediateStatements](../IntermediateStatements.lean) · [CommonVertexKernel.GroupLemmas](GroupLemmas.lean) · [CommonVertexKernel.GraphFixingElement](GraphFixingElement.lean) · [CommonVertexKernel.VertexGroupsCommutativeQuotient](VertexGroupsCommutativeQuotient.lean) · [CharacterKernels.CuspElements](../CharacterKernels/CuspElements.lean)
 
 ## Files here
 
@@ -55,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Chains | 3 | [CommonVertexKernel/CommonKernel](CommonKernel.lean) → [Triviality/Part02](../Chains/Triviality/Part02.lean) |
 | GraphSystemTheorems.lean | 1 | [CommonVertexKernel/CommonKernel](CommonKernel.lean) → [VertexKernelTriviality/GraphSystemTheorems](../GraphSystemTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

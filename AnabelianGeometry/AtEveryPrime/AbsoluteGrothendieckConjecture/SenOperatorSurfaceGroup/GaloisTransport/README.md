@@ -16,17 +16,57 @@ One exit from this directory is [Equivariance](Equivariance.lean), imported by [
 
 [GaloisTransport/Equivariance](Equivariance.lean) → [SenOperatorSurfaceGroup/ConditionalTheorem](../ConditionalTheorem.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Equivariance.lean](Equivariance.lean#L8) at line 8
+## Statement of `continuousHom_apply_conj`
 
-~~~lean
-theorem e_main_atEveryPrime (hTH : SurfaceSenOperatorExistsAtEveryPrime p) (hcharTransformInt : SurfaceCharacterTransformIntegralAtEveryPrime p) : SurfaceCyclotomicEquivarianceAtEveryPrime p :=
-~~~
+In a related module on the import path, [GaloisTransport.Integrality](../../../../AbsoluteGrothendieckConjecture/SenOperatorSurfaceGroup/GaloisTransport/Integrality.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Integrality.lean](Integrality.lean#L10) at line 10
+- $\lbrace N : \mathsf{Subgroup} \thinspace F \rbrace$
 
-~~~lean
-theorem link_main_atEveryPrime (hTH : SurfaceSenOperatorExistsAtEveryPrime p) : SurfaceCharacterTransformIntegralAtEveryPrime p := by
-~~~
+- $( \varphi : \mathbf{N1} \thinspace p \thinspace N )$
+
+- $( m \thinspace y : N )$
+
+Here $\mathbf{N1}$ denotes `ContinuousPadicComplexHoms`, $\mathbf{N2}$ denotes `_`.
+
+The conclusion is
+
+$$
+( \varphi : N \to \mathbb{C} \mathbf{N2} [ p ] ) \thinspace ( m \cdot y \cdot m^{-1} ) = ( \varphi : N \to \mathbb{C} \mathbf{N2} [ p ] ) \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem continuousHom_apply_conj
+    {N : Subgroup F}
+    (φ : ContinuousPadicComplexHoms p N)
+    (m y : N) :
+    (φ : N → ℂ_[p]) (m * y * m⁻¹) = (φ : N → ℂ_[p]) y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>SenOperatorSurfaceGroup.GaloisTransport.Integrality"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Sen<br/>OperatorSurfaceGroup.GaloisTransport.Integrality"]
+    m2["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>SenOperatorSurfaceGroup.IntermediateStatements"]
+    m3["ConditionalTheorem"]
+    m4["SenOperatorFreeGroup.<br/>IntermediateStatements"]
+    m5["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>SenOperatorSurfaceGroup.IntermediateStatements"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m4 --> m0
+    m5 --> m0
+```
+
+[GaloisTransport.Integrality](../../../../AbsoluteGrothendieckConjecture/SenOperatorSurfaceGroup/GaloisTransport/Integrality.lean) · [GaloisTransport.Integrality](Integrality.lean) · [SenOperatorSurfaceGroup.IntermediateStatements](../IntermediateStatements.lean) · [SenOperatorSurfaceGroup.ConditionalTheorem](../ConditionalTheorem.lean) · [SenOperatorFreeGroup.IntermediateStatements](../../../../AbsoluteGrothendieckConjecture/SenOperatorFreeGroup/IntermediateStatements.lean) · [SenOperatorSurfaceGroup.IntermediateStatements](../../../../AbsoluteGrothendieckConjecture/SenOperatorSurfaceGroup/IntermediateStatements.lean)
 
 ## Files here
 
@@ -54,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ConditionalTheorem.lean | 2 | [GaloisTransport/Equivariance](Equivariance.lean) → [SenOperatorSurfaceGroup/ConditionalTheorem](../ConditionalTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

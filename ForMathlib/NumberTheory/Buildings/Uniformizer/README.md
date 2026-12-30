@@ -16,11 +16,52 @@ One exit from this directory is [Defs](Defs.lean), imported by [Buildings/Proof/
 
 [Uniformizer/Defs](Defs.lean) → [Proof/Defs](../Proof/Defs.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L7) at line 7
+## Statement of `sub_le_max`
 
-~~~lean
-structure Generates (ϖ : K) : Prop where
-~~~
+In a related module on the import path, [Buildings.Norm](../Norm.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( x : \mathsf{UltraNorm} \thinspace K \thinspace V )$
+
+- $( v \thinspace w : V )$
+
+The conclusion is
+
+$$
+x \thinspace ( v - w ) \le \mathsf{max} \thinspace ( x \thinspace v ) \thinspace ( x \thinspace w )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sub_le_max
+    (x : UltraNorm K V)
+    (v w : V) :
+    x (v - w) ≤ max (x v) (x w)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Proof.Defs"]
+    m1["Norm"]
+    m2["Uniformizer.Defs"]
+    m3["Lemmas"]
+    m4["MoyPrasad"]
+    m5["Orthogonal"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Proof.Defs](../Proof/Defs.lean) · [Buildings.Norm](../Norm.lean) · [Uniformizer.Defs](Defs.lean) · [Compatibility.Lemmas](../../../Compatibility/Lemmas.lean) · [Buildings.MoyPrasad](../MoyPrasad.lean) · [Buildings.Orthogonal](../Orthogonal.lean)
 
 ## Files here
 
@@ -37,5 +78,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Proof | 1 | [Uniformizer/Defs](Defs.lean) → [Proof/Defs](../Proof/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

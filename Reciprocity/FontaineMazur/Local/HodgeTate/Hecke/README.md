@@ -16,17 +16,48 @@ One exit from this directory is [CMField](CMField.lean), imported by [Automorphy
 
 [Hecke/CMField](CMField.lean) → [Weights/CMSubfield](../../../Automorphy/Weights/CMSubfield.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CMField.lean](CMField.lean#L72) at line 72
+## Statement of `conj_of_sq`
 
-~~~lean
-theorem exists_field {Ω : Type} [Field Ω] [CharZero Ω] [IsGalois ℚ Ω] {s : Set (Gal(Ω/ℚ) → PadicAlgCl ℓ)} (finite : s.Finite)
-~~~
+In this directory, [Hecke.CMField](CMField.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AdicCharacter.lean](AdicCharacter.lean#L135) at line 135
+- $\lbrace z : \mathbb{C} \rbrace$
 
-~~~lean
-theorem exists_trace (j : F →+* PadicAlgCl ℓ) {N : ℕ} (pure : ∀ I (e : F →+* ℂ), ‖e (ψ I)‖ = Ideal.absNorm I ^ N) :
-~~~
+- $( h : z^{2} = - 1 )$
+
+The conclusion is
+
+$$
+\mathsf{conj} \thinspace z = - z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_of_sq
+    {z : ℂ}
+    (h : z ^ 2 = -1) :
+    conj z = -z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["CMField"]
+    m2["IdealCharacter"]
+    m3["CMSubfield"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[HodgeTate.Defs](../Defs.lean) · [Hecke.CMField](CMField.lean) · [Hecke.IdealCharacter](IdealCharacter.lean) · [Weights.CMSubfield](../../../Automorphy/Weights/CMSubfield.lean)
 
 ## Files here
 
@@ -56,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Hecke.lean | 2 | [Hecke/AdicCharacter](AdicCharacter.lean) → [HodgeTate/Hecke](../Hecke.lean) |
 | Automorphy | 1 | [Hecke/CMField](CMField.lean) → [Weights/CMSubfield](../../../Automorphy/Weights/CMSubfield.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

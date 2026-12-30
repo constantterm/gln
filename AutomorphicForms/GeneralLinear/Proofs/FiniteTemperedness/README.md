@@ -16,17 +16,54 @@ One exit from this directory is [AlgebraDimensionBound](AlgebraDimensionBound.le
 
 [FiniteTemperedness/AlgebraDimensionBound](AlgebraDimensionBound.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AlgebraDimensionBound.lean](AlgebraDimensionBound.lean#L20) at line 20
+## Statement of `mem_span_iff_exists_aJ_eq`
 
-~~~lean
-theorem main : FiniteTemperedness.St_alg := by
-~~~
+In this directory, [FiniteTemperedness.PointwiseBound](PointwiseBound.lean#L85) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Coefficients/Main.lean](Coefficients/Main.lean#L10) at line 10
+- $( C : \mathbf{N1} \thinspace k \thinspace n )$
 
-~~~lean
-theorem main : PoincareParseval.AllPlaceFactorProperties → PoincareParseval.FinitePlaceFactorExists → ReductionTheory.St_mat → MirabolicExpansion.St_co1 → MirabolicExpansion.St_co2 → MirabolicExpansion.…
-~~~
+- $\lbrace F \thinspace \psi : G \thinspace k \thinspace n \to \mathbb{C} \rbrace$
+
+Here $\mathbf{N1}$ denotes `AdelicGLComponentProperties`.
+
+The conclusion is
+
+$$
+\psi \in \mathsf{spn} \thinspace \lbrace v \rbrace \thinspace F \leftrightarrow \exists \mu , \mathsf{aJ} \thinspace v \thinspace \mu \thinspace F = \psi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_span_iff_exists_aJ_eq
+    (C : AdelicGLComponentProperties k n)
+    {F ψ : G k n → ℂ} :
+    ψ ∈ spn {v} F ↔ ∃ μ, aJ v μ F = ψ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteTemperedness.<br/>TorusBound"]
+    m1["PointwiseBound"]
+    m2["Statement"]
+    m3["HalfPlaneBound"]
+    m4["Translate<br/>PairingIteration"]
+    m5["BoundedCoefficients.<br/>TorusBound"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FiniteTemperedness.TorusBound](TorusBound.lean) · [FiniteTemperedness.PointwiseBound](PointwiseBound.lean) · [PoincareParseval.Statement](../../PoincareParseval/Statement.lean) · [Evaluation.HalfPlaneBound](../GammaMultiplicativity/Evaluation/HalfPlaneBound.lean) · [FiniteTemperedness.TranslatePairingIteration](TranslatePairingIteration.lean) · [BoundedCoefficients.TorusBound](../BoundedCoefficients/TorusBound.lean)
 
 ## Subdirectories
 
@@ -74,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | BoundedCoefficients | 6 | [AdaptedVector/Main](AdaptedVector/Main.lean) → [BoundedCoefficients/GoodPlaces](../BoundedCoefficients/GoodPlaces.lean) |
 | EveryPlace | 5 | [FiniteTemperedness/AlgebraDimensionBound](AlgebraDimensionBound.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

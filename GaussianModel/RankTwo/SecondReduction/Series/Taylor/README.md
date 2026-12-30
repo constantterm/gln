@@ -16,17 +16,49 @@ One exit from this directory is [SeriesOfFunction](SeriesOfFunction.lean), impor
 
 [Taylor/SeriesOfFunction](SeriesOfFunction.lean) → [Sheaves/BoundedValues](../Sheaves/BoundedValues.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SeriesOfFunction.lean](SeriesOfFunction.lean#L100) at line 100
+## Statement of `baseSubspace_perm`
 
-~~~lean
-protected theorem Analytic.probe (p : Profile φ) (s : F.sites ⊆ S) : Φ.Analytic S fun u => lat ((Φ.probe F φ u).pow ι) :=
-~~~
+In this directory, [Taylor.Basic](Basic.lean#L81) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BoxTiling.lean](BoxTiling.lean#L33) at line 33
+- $( g )$
 
-~~~lean
-theorem le_integral_of_covers {g : Posn → ℝ} {c : ℝ} (r : ℝ) (p : 0 < n) (i : Integrable g) (z : 0 ≤ g)
-~~~
+The conclusion is
+
+$$
+\Phi . \mathsf{old} \thinspace ( \mathsf{perm} \thinspace g \thinspace X ) = \mathsf{perm} \thinspace g \thinspace ( \Phi . \mathsf{old} \thinspace X )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem baseSubspace_perm
+    (g) :
+    Φ.old (perm g X) = perm g (Φ.old X)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ReducedTests"]
+    m1["Basic"]
+    m2["ArtinReesKrull"]
+    m3["Constants"]
+    m4["DistantValues"]
+    m5["SingleSiteAutomorphism"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LatticeBases.ReducedTests](../../../Foundations/LatticeBases/ReducedTests.lean) · [Taylor.Basic](Basic.lean) · [ValuedFields.ArtinReesKrull](../../../Foundations/ValuedFields/ArtinReesKrull.lean) · [ValuedLimits.Constants](../../../Foundations/ValuedLimits/Constants.lean) · [Taylor.DistantValues](DistantValues.lean) · [ValuedEmbeddings.SingleSiteAutomorphism](../ValuedEmbeddings/SingleSiteAutomorphism.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Layers | 2 | [Taylor/Calculus](Calculus.lean) → [Layers/GluingGerms](../Layers/GluingGerms.lean) |
 | Frames | 1 | [Taylor/FixedLengthStrips](FixedLengthStrips.lean) → [SemistableLattices/TaylorOnSmallBox](../../Frames/SemistableLattices/TaylorOnSmallBox.lean) |
 | Gauss | 1 | [Taylor/Basic](Basic.lean) → [Gauss/LongVariable](../Gauss/LongVariable.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

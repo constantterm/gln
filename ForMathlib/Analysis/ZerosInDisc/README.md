@@ -16,17 +16,64 @@ One exit from this directory is [LogDeriv](LogDeriv.lean), imported by [NumberTh
 
 [ZerosInDisc/LogDeriv](LogDeriv.lean) → [ZeroFreeRegion/Local](../../NumberTheory/ZeroFreeRegion/Local.lean) → … 13 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [LogDeriv.lean](LogDeriv.lean#L119) at line 119
+## Statement of `exists_factor_point`
 
-~~~lean
-theorem exists_zeros_logDeriv {a b : ℝ} (ha : 0 < a) (hab : a < b) (hb : b < 1) :
-~~~
+In this directory, [ZerosInDisc.Factor](Factor.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Factor.lean](Factor.lean#L88) at line 88
+- $\lbrace f : \mathbb{C} \to \mathbb{C} \rbrace$
 
-~~~lean
-theorem norm_logDeriv_le_of_ne_zero {g : ℂ → ℂ} {c s : ℂ} {r r₁ K : ℝ} (hr₁ : 0 ≤ r₁)
-~~~
+- $\lbrace U : \mathsf{Set} \thinspace \mathbb{C} \rbrace$
+
+- $( \mathsf{hf} : \mathsf{AnalyticOnNhd} \thinspace \mathbb{C} \thinspace f \thinspace U )$
+
+- $\lbrace a : \mathbb{C} \rbrace$
+
+- $( \mathsf{ha} : a \in U )$
+
+- $( h : \mathbf{N1} \thinspace f \thinspace a \ne \top )$
+
+Here $\mathbf{N1}$ denotes `analyticOrderAt`, $\mathbf{N2}$ denotes `analyticOrderNatAt`.
+
+The conclusion is
+
+$$
+\exists g : \mathbb{C} \to \mathbb{C} , \mathsf{AnalyticOnNhd} \thinspace \mathbb{C} \thinspace g \thinspace U \land g \thinspace a \ne 0 \land \forall z , f \thinspace z = ( z - a )^{\mathbf{N2}} \thinspace f \thinspace a \cdot g \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_factor_point
+    {f : ℂ → ℂ}
+    {U : Set ℂ}
+    (hf : AnalyticOnNhd ℂ f U)
+    {a : ℂ}
+    (ha : a ∈ U)
+    (h : analyticOrderAt f a ≠ ⊤) :
+    ∃ g : ℂ → ℂ, AnalyticOnNhd ℂ g U ∧ g a ≠ 0 ∧ ∀ z, f z = (z - a) ^ analyticOrderNatAt f a * g z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Complements"]
+    m1["Factor"]
+    m2["HolomorphicLog"]
+    m3["LogDerivLemmas"]
+    m4["LogDeriv"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ForMathlib.Complements](../../Complements.lean) · [ZerosInDisc.Factor](Factor.lean) · [Calculus.HolomorphicLog](../../Calculus/HolomorphicLog.lean) · [ForMathlib.LogDerivLemmas](../../LogDerivLemmas.lean) · [ZerosInDisc.LogDeriv](LogDeriv.lean)
 
 ## Files here
 
@@ -54,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | NumberTheory | 1 | [ZerosInDisc/LogDeriv](LogDeriv.lean) → [ZeroFreeRegion/Local](../../NumberTheory/ZeroFreeRegion/Local.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

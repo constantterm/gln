@@ -16,17 +16,47 @@ One exit from this directory is [ResidueClasses](ResidueClasses.lean), imported 
 
 [CuspidalTypes/ResidueClasses](ResidueClasses.lean) → [LiftedWeights/Part04](../../TraceFormula/LiftedWeights/Part04.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ResidueClasses.lean](ResidueClasses.lean#L119) at line 119
+## Statement of `ov_one_iff`
 
-~~~lean
-theorem exists_torus_conj_affineSimpleCoord (l l' : Fin (k + 1) → (FunctionFieldLFunctionRoots.PlaceResidueField ka K v)ˣ) (e : ∏ i, l i = ∏ i, l' i) : ∃ m : GL (Fin (k + 1)) K, v.1.valuation m.val.det …
-~~~
+In this directory, [CuspidalTypes.Eigenspaces](Eigenspaces.lean#L71) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HoweIntertwining.lean](HoweIntertwining.lean#L16) at line 16
+- $\lbrace V : P \thinspace \mathsf{ka} \thinspace K \rbrace$
 
-~~~lean
-theorem howe_intertwining_of_premises : B2.G1 → B2.ScL → B2.HoweMeanOnPartOfBadSet → ConstantExtensionBaseChange.HoweIwahoriTypeLine := by
-~~~
+The conclusion is
+
+$$
+\mathsf{liesOverPlace}_{4} \thinspace ( \mathsf{one} \thinspace \mathsf{ka} \thinspace K ) \thinspace x \thinspace V \leftrightarrow V = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ov_one_iff
+    {V : P ka K} :
+    liesOverPlace₄ (one ka K) x V ↔ V = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ResidueClasses"]
+    m1["Eigenspaces"]
+    m2["Main"]
+    m3["Part01"]
+    m4["Eigenvalues"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CuspidalTypes.ResidueClasses](ResidueClasses.lean) · [CuspidalTypes.Eigenspaces](Eigenspaces.lean) · [FunctionFieldPlaces.Main](../../Curves/FunctionFieldPlaces/Main.lean) · [Twists.Part01](../Twists/Part01.lean) · [CuspidalTypes.Eigenvalues](Eigenvalues.lean)
 
 ## Files here
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | TraceFormula | 9 | [CuspidalTypes/ResidueClasses](ResidueClasses.lean) → [LiftedWeights/Part04](../../TraceFormula/LiftedWeights/Part04.lean) |
 | Assembly | 4 | [CuspidalTypes/HoweIntertwining](HoweIntertwining.lean) → [BaseChange/ConditionalLifting](../../Assembly/BaseChange/ConditionalLifting.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

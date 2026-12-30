@@ -16,17 +16,66 @@ One exit from this directory is [Generators](Generators.lean), imported by [Lemm
 
 [PuncturedLineGroups/Generators](Generators.lean) → [Part23/Main](../../LemmasTwo/Part23/Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Generators.lean](Generators.lean#L49) at line 49
+## Statement of `exists_valuationSubring_comap_eq_place`
 
-~~~lean
-theorem puncturedLineGenerator_holds : PuncturedLineGeneratorStatement := by
-~~~
+In this directory, [PuncturedLineGroups.CurveData](CurveData.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L15) at line 15
+- $\lbrace p : \mathbb{N} \rbrace$
 
-~~~lean
-theorem pointSectionsExist_holds : PointSectionsExist := pointSectionsExist_of_pointOfFilledCusp puncturedLineGenerator_holds cg_holds pointOfFilledCusp_holds
-~~~
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+- $\lbrace C : \mathbf{N1} \rbrace$
+
+- $\lbrace \varepsilon : \mathbb{N} \to C . k \rbrace$
+
+- $( h \varepsilon : \mathsf{Eps} \thinspace p \thinspace \varepsilon )$
+
+- $( V : \mathsf{Place} \thinspace C . k \thinspace C . M )$
+
+Here $\mathbf{N1}$ denotes `FunctionFieldGaloisData`, $\mathbf{N2}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+\exists W : \mathbf{N2} \thinspace C . \Omega , W . \mathsf{comap} \thinspace ( \mathsf{algebraMap} \thinspace C . M \thinspace C . \Omega ) = V . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_valuationSubring_comap_eq_place
+    {p : ℕ}
+    [Fact p.Prime]
+    {C : FunctionFieldGaloisData}
+    {ε : ℕ → C.k}
+    (hε : Eps p ε)
+    (V : Place C.k C.M) :
+    ∃ W : ValuationSubring C.Ω, W.comap (algebraMap C.M C.Ω) = V.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AddingCusp"]
+    m1["CurveData"]
+    m2["Part02"]
+    m3["GenusZeroRational"]
+    m4["Main"]
+    m5["Part16"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PuncturedLineGroups.AddingCusp](AddingCusp.lean) · [PuncturedLineGroups.CurveData](CurveData.lean) · [Part07.Part02](../../Part07/Part02.lean) · [AbsoluteGenusZero.GenusZeroRational](../GenusZeroRational.lean) · [PuncturedLineGroups.Main](Main.lean) · [Part23.Part16](../../LemmasTwo/Part23/Part16.lean)
 
 ## Files here
 
@@ -66,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LemmasTwo | 3 | [PuncturedLineGroups/Generators](Generators.lean) → [Part23/Main](../../LemmasTwo/Part23/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

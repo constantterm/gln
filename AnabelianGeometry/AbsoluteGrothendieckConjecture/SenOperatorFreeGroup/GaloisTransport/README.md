@@ -16,17 +16,51 @@ One exit from this directory is [IdempotentTraces](IdempotentTraces.lean), impor
 
 [GaloisTransport/IdempotentTraces](IdempotentTraces.lean) → [NonzeroUniformWeights/Basic](../../ClosedSurfaceWeights/NonzeroUniformWeights/Basic.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IdempotentTraces.lean](IdempotentTraces.lean#L40) at line 40
+## Statement of `mem_preimageSubgroup_iff₂`
 
-~~~lean
-theorem exists_trace_pow_mul_idempotent_eq_intCast {K W : Type} [Field K] [CharZero K] [AddCommGroup W] [Module K W]
-~~~
+In this directory, [GaloisTransport.HomTransport](HomTransport.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Equivariance.lean](Equivariance.lean#L8) at line 8
+- $( x : F )$
 
-~~~lean
-theorem e_main (hTH : TH_Cut p) (hcharTransformInt : CharacterTransformIntegral p) : E_Cut p :=
-~~~
+Here $\mathbf{N1}$ denotes `preimageSubgroup`.
+
+The conclusion is
+
+$$
+x \in \mathbf{N1} \thinspace \rho \thinspace \tau \thinspace N \leftrightarrow \rho \thinspace \tau \thinspace x \in N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_preimageSubgroup_iff₂
+    (x : F) :
+    x ∈ preimageSubgroup ρ τ N ↔ ρ τ x ∈ N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Integrality"]
+    m1["HomTransport"]
+    m2["SemilinearTrace"]
+    m3["RankThreeLemmas"]
+    m4["MomentTransport"]
+    m5["SenOperatorTransport"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GaloisTransport.Integrality](Integrality.lean) · [GaloisTransport.HomTransport](HomTransport.lean) · [GaloisTransport.SemilinearTrace](SemilinearTrace.lean) · [RankOne.RankThreeLemmas](../../HodgeTateWeightsFreeProP/RankOne/RankThreeLemmas.lean) · [GaloisTransport.MomentTransport](MomentTransport.lean) · [OperatorTransport.SenOperatorTransport](../OperatorTransport/SenOperatorTransport.lean)
 
 ## Files here
 
@@ -63,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedSurfaceWeights | 2 | [GaloisTransport/IdempotentTraces](IdempotentTraces.lean) → [NonzeroUniformWeights/Basic](../../ClosedSurfaceWeights/NonzeroUniformWeights/Basic.lean) |
 | ConditionalTheorem.lean | 1 | [GaloisTransport/Integrality](Integrality.lean) → [SenOperatorFreeGroup/ConditionalTheorem](../ConditionalTheorem.lean) |
 | Main.lean | 1 | [GaloisTransport/Equivariance](Equivariance.lean) → [SenOperatorFreeGroup/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

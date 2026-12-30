@@ -16,11 +16,58 @@ One exit from this directory is [ReducibleTrace](ReducibleTrace.lean), imported 
 
 [CMFieldCuspForms/ReducibleTrace](ReducibleTrace.lean) → [CohomologyGL2/Main](../../AutomorphicForms/CohomologyGL2/Main.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ReducibleTrace.lean](ReducibleTrace.lean#L550) at line 550
+## Statement of `cyclotomicChar_eq_one_of_mem_gal`
 
-~~~lean
-theorem classToCuspFormWithoutTemperedOfInputs_holds : ClassToCuspFormWithoutTemperedOfInputs := fun ha ga o hh lo l _ F _ ι B U D ϖ Y ρb u j hB hLv hUnd hϖ hhom hsm hirr hdet htr heig => by
-~~~
+In this directory, [CMFieldCuspForms.ReducibleTrace](ReducibleTrace.lean#L319) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace l : \mathbb{N} \rbrace$
+
+- $[ \mathsf{Fact} \thinspace l . \mathsf{Prime} ]$
+
+- $\lbrace h : G \rbrace$
+
+- $( m : h \in \mathsf{Gal} \thinspace ( \mathsf{cyc} \thinspace l ) )$
+
+Here $\mathbf{N1}$ denotes `ModularityOverCMFields`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathsf{eb} \thinspace l \thinspace h = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cyclotomicChar_eq_one_of_mem_gal
+    {l : ℕ}
+    [Fact l.Prime]
+    {h : G}
+    (m : h ∈ Gal (cyc l)) :
+    ModularityOverCMFields.eb l h = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AbstractDatum"]
+    m1["ReducibleTrace"]
+    m2["ChebotarevElement"]
+    m3["SphericalHeckeOperators"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[DefiniteUnitaryGroups.AbstractDatum](../../AutomorphicForms/DefiniteUnitaryGroups/AbstractDatum.lean) · [CMFieldCuspForms.ReducibleTrace](ReducibleTrace.lean) · [HarrisTrick.ChebotarevElement](../HarrisTrick/ChebotarevElement.lean) · [ParahoricTypes.SphericalHeckeOperators](../../PadicGroups/ParahoricTypes/SphericalHeckeOperators.lean) · [CohomologyGL2.Main](../../AutomorphicForms/CohomologyGL2/Main.lean)
 
 ## Files here
 
@@ -49,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AutomorphicForms | 1 | [CMFieldCuspForms/ReducibleTrace](ReducibleTrace.lean) → [CohomologyGL2/Main](../../AutomorphicForms/CohomologyGL2/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

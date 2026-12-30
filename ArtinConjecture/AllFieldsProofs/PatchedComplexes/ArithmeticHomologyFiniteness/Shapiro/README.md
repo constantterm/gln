@@ -16,17 +16,45 @@ One exit from this directory is [DoubleCosets](DoubleCosets.lean), imported by [
 
 [Shapiro/DoubleCosets](DoubleCosets.lean) → [Parabolic/Finiteness](../Parabolic/Finiteness.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [DoubleCosets.lean](DoubleCosets.lean#L14) at line 14
+## Statement of `coef_apply_mem`
 
-~~~lean
-theorem group_of_cosets {R : Type} [CommRing R] [IsNoetherianRing R] {S : Set (Pl K)} (lev : IsLev p S) {J : Subgroup (GA K N)} (h : IsCompactOpenSubgroupAt S J)
-~~~
+In this directory, [Shapiro.CoefficientsToInduced](CoefficientsToInduced.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OrbitDecomposition.lean](OrbitDecomposition.lean#L123) at line 123
+- $( f : \mathsf{coef} \thinspace S \thinspace ( \mathsf{cong} \thinspace p \thinspace K \thinspace N ) \thinspace ( \mathsf{typedJ} \thinspace S \thinspace J \thinspace W ) )$
 
-~~~lean
-theorem main [IsNoetherianRing R] [Module.Finite R W] (T : Finset (GA K N))
-~~~
+The conclusion is
+
+$$
+( f : \mathsf{GA} \thinspace K \thinspace N \to W ) \thinspace g \in V \thinspace p \thinspace S \thinspace J \thinspace W \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coef_apply_mem
+    (f : coef S (cong p K N) (typedJ S J W)) :
+    (f : GA K N → W) g ∈ V p S J W g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InducedToCoefficients"]
+    m1["CoefficientsToInduced"]
+    m2["OrbitDecomposition"]
+    m3["DoubleCosets"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Shapiro.InducedToCoefficients](InducedToCoefficients.lean) · [Shapiro.CoefficientsToInduced](CoefficientsToInduced.lean) · [Shapiro.OrbitDecomposition](OrbitDecomposition.lean) · [Shapiro.DoubleCosets](DoubleCosets.lean)
 
 ## Files here
 
@@ -56,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Parabolic | 1 | [Shapiro/DoubleCosets](DoubleCosets.lean) → [Parabolic/Finiteness](../Parabolic/Finiteness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,66 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [IwahoriVectors/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `fixK`
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → IwahoriForms.St_res → ClassAdmissibility.ClassRightTranslate → ClassAdmissibility.ClassInnerProductProperties → L…
-~~~
+In this directory, [IwahoriVectors.Eigenvectors](Eigenvectors.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Eigenvectors.lean](Eigenvectors.lean#L73) at line 73
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem eig [AdeleTopologyProperties k] (hj : LocalZetaFunction.CommutingJointEigenvector) (hclsp : LocalZetaFunction.ClassClosedUnderSpan) (hvPt : St_vPt) (huI1 : CharacterIwahoriOperatorPreserves) (hu…
-~~~
+- $\lbrace t : v . \mathsf{adicCompletion} \thinspace k \rbrace$
+
+- $\lbrace \xi \rbrace$
+
+- $( \mathsf{hCh} : \mathbf{N1} \thinspace v \thinspace t \thinspace \xi )$
+
+- $( \psi : G \thinspace k \thinspace n \to \mathbb{C} )$
+
+- $( h \psi : \mathsf{IwX} \thinspace v \thinspace t \thinspace \xi \thinspace \psi )$
+
+Here $\mathbf{N1}$ denotes `IsUnitaryCharactersOfLevel`, $\mathbf{N2}$ denotes `LocalZetaFunction`, $\mathbf{N3}$ denotes `finitePlaceEmbedding`.
+
+The conclusion is
+
+$$
+\mathbf{N2} . \mathsf{HasLevelAlong} \thinspace v \thinspace ( \mathbf{N3} \thinspace v ) \thinspace t \thinspace \psi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fixK
+    {n : ℕ}
+    {t : v.adicCompletion k}
+    {ξ}
+    (hCh : IsUnitaryCharactersOfLevel v t ξ)
+    (ψ : G k n → ℂ)
+    (hψ : IwX v t ξ ψ) :
+    LocalZetaFunction.HasLevelAlong v (finitePlaceEmbedding v) t ψ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InnerProductVanishing"]
+    m1["Eigenvectors"]
+    m2["Linearity"]
+    m3["TranslateInvarianceKey"]
+    m4["Main"]
+    m5["CongruenceSubgroup"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[IwahoriVectors.InnerProductVanishing](InnerProductVanishing.lean) · [IwahoriVectors.Eigenvectors](Eigenvectors.lean) · [HeckeOperators.Linearity](../../IwahoriForms/HeckeOperators/Linearity.lean) · [InnerProducts.TranslateInvarianceKey](../../IwahoriForms/InnerProducts/TranslateInvarianceKey.lean) · [IwahoriVectors.Main](Main.lean) · [UOperator.CongruenceSubgroup](../UOperator/CongruenceSubgroup.lean)
 
 ## Files here
 
@@ -55,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 1 | [IwahoriVectors/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | UOperator | 1 | [IwahoriVectors/Eigenvectors](Eigenvectors.lean) → [UOperator/CongruenceSubgroup](../UOperator/CongruenceSubgroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

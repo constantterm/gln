@@ -16,17 +16,57 @@ One exit from this directory is [Main](Main.lean), imported by [Walls/IdealCut/M
 
 [ExponentialMoments/Main](Main.lean) → [IdealCut/Main](../Main.lean) → … 12 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L72) at line 72
+## Statement of `exists_relations`
 
-~~~lean
-theorem settled_blade : ∃ c : ℝ, ∀ {K F : RankTwoForms.Ground} (e : K.Hom F) {Z} {M ν : ℝ}, F.S.Fixed Z → 0 < M → F.S.cls Z ≼ M • (1, 0) →
-~~~
+In this directory, [ExponentialMoments.IsomorphicSubsystems](IsomorphicSubsystems.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RationalBox.lean](RationalBox.lean#L79) at line 79
+- $( o : ( \mathsf{sys} \thinspace N \thinspace A ) . \mathsf{Over} \thinspace k \thinspace F )$
 
-~~~lean
-theorem exponentialMomentBound_of_roof : ∃ c : ℝ, ∀ {K F : RankTwoForms.Ground} (e : K.Hom F) {V X Z} {κ μ ε b t : ℝ}, IsNearlyBox K.S X κ μ ε → Sys.Incl F.S.V.const ε V Z →
-~~~
+- $( \mathsf{e0} : 0 \lt \varepsilon )$
+
+- $( \mathsf{e1} : \varepsilon \le 1 )$
+
+- $( \mathsf{k0} : 0 \lt \kappa )$
+
+- $( \mathsf{few} : ( \mathsf{sys} \thinspace N \thinspace A ) . \mathsf{hull} \thinspace k \thinspace ( \kappa / \varepsilon ) \lt ( 1 + \varepsilon ) \cdot \kappa )$
+
+The conclusion is
+
+$$
+\exists K , k \thinspace K \land K \le N \land \mathsf{exc} \thinspace N \thinspace K \le ( 1 + \varepsilon ) \cdot \kappa \cdot \mathsf{exc} \thinspace N \thinspace A \land \mathsf{exc} \thinspace K \thinspace A \le 2 \cdot \varepsilon \cdot \mathsf{exc} \thinspace N \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_relations
+    (o : (sys N A).Over k F)
+    (e0 : 0 < ε)
+    (e1 : ε ≤ 1)
+    (k0 : 0 < κ)
+    (few : (sys N A).hull k (κ / ε) < (1 + ε) * κ) :
+    ∃ K, k K ∧ K ≤ N ∧ exc N K ≤ (1 + ε) * κ * exc N A ∧ exc K A ≤ 2 * ε * exc N A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BoundedMatrices"]
+    m1["IsomorphicSubsystems"]
+    m2["Main"]
+    m3["Moments"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[AdicConstants.BoundedMatrices](../../../../../MaassForms/AdicConstants/BoundedMatrices.lean) · [ExponentialMoments.IsomorphicSubsystems](IsomorphicSubsystems.lean) · [Hull.Main](../../../../../MaassForms/Variety/Hull/Main.lean) · [ExponentialMoments.Moments](Moments.lean)
 
 ## Files here
 
@@ -58,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [ExponentialMoments/Main](Main.lean) → [IdealCut/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

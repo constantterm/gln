@@ -16,17 +16,45 @@ One exit from this directory is [SatakeClasses](SatakeClasses.lean), imported by
 
 [SatoTate/SatakeClasses](SatakeClasses.lean) → [SatoTate/Main](../../AutomorphicForms/SatoTate/Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SatakeClasses.lean](SatakeClasses.lean#L1363) at line 1363
+## Statement of `exists_bt_ne_zero_and_eq_h`
 
-~~~lean
-theorem xsInfAll : AllSatakeSystemInfinitesimalChar := by
-~~~
+In this directory, [SatoTate.Defs](Defs.lean#L527) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L1623) at line 1623
+- $( a : L . B )$
 
-~~~lean
-theorem ab_ge (S : Finset (Fin n)) (H : W n → ℝ) (hH : ∀ w, 0 < H w) (a b : ℝ)
-~~~
+The conclusion is
+
+$$
+\exists w , L . \mathsf{bt} \thinspace a \thinspace w \ne 0 \land w \thinspace x = L . h \thinspace x \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_bt_ne_zero_and_eq_h
+    (a : L.B) :
+    ∃ w, L.bt a w ≠ 0 ∧ w x = L.h x a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["SatakeClasses"]
+    m2["Chambers"]
+    m3["GaloisData"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[SatoTate.Defs](Defs.lean) · [SatoTate.SatakeClasses](SatakeClasses.lean) · [SatoTate.Chambers](Chambers.lean) · [SatoTate.GaloisData](GaloisData.lean)
 
 ## Files here
 
@@ -67,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HarmonicAnalysis | 8 | [SatoTate/Chambers](Chambers.lean) → [TorusMeasures/MaximumPrinciple](../../HarmonicAnalysis/TorusMeasures/MaximumPrinciple.lean) |
 | Lattices | 4 | [SatoTate/Defs](Defs.lean) → [LatticeTheorem/ClassSums](../../Lattices/LatticeTheorem/ClassSums.lean) |
 | AutomorphicForms | 2 | [SatoTate/SatakeClasses](SatakeClasses.lean) → [SatoTate/Main](../../AutomorphicForms/SatoTate/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

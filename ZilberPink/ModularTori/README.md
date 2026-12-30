@@ -16,17 +16,49 @@ One exit from this directory is [RanksUltrapowersLatticesArcs](RanksUltrapowersL
 
 [ModularTori/RanksUltrapowersLatticesArcs](RanksUltrapowersLatticesArcs.lean) → [UniformBounds/ConeIdealTree](../SiegelEffective/UniformBounds/ConeIdealTree.lean) → … 4 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [RanksUltrapowersLatticesArcs.lean](RanksUltrapowersLatticesArcs.lean#L257) at line 257
+## Statement of `alg_iff`
 
-~~~lean
-theorem eval_toMeromorphic_eq_zero {σ : Type} (f : σ → AnalyticOnUnitIntervalAlgebra) (G : MvPolynomial σ Qb)
-~~~
+In this directory, [ModularTori.RanksUltrapowersLatticesArcs](RanksUltrapowersLatticesArcs.lean#L239) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L418) at line 418
+- $( u : \mathbb{C} )$
 
-~~~lean
-theorem zilberPink_modularTori_of_implications (b : Base) (n1 : N1) (n2 : N2) (phi : SmallModularPolynomials) (n3 : FirstModularImplication) (n4 : FourthModularImplication) (u0 : ModularAuxiliaryImplica…
-~~~
+The conclusion is
+
+$$
+\mathsf{IsAlgebraic} \thinspace \mathbb{Q} \thinspace u \leftrightarrow \exists c : \mathsf{Qb} , \mathsf{algebraMap} \thinspace \mathsf{Qb} \thinspace \mathbb{C} \thinspace c = u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem alg_iff
+    (u : ℂ) :
+    IsAlgebraic ℚ u ↔ ∃ c : Qb, algebraMap Qb ℂ c = u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ModularTori.Defs"]
+    m1["RanksUltrapowers<br/>LatticesArcs"]
+    m2["Rank"]
+    m3["NonstandardRank"]
+    m4["ConeIdealTree"]
+    m5["Relations.Defs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ModularTori.Defs](Defs.lean) · [ModularTori.RanksUltrapowersLatticesArcs](RanksUltrapowersLatticesArcs.lean) · [AxSchanuel.Rank](../Modular/AxSchanuel/Rank.lean) · [Reduction.NonstandardRank](../Modular/Reduction/NonstandardRank.lean) · [UniformBounds.ConeIdealTree](../SiegelEffective/UniformBounds/ConeIdealTree.lean) · [Relations.Defs](../ModularEffective/Relations/Defs.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ModularEffective | 3 | [ModularTori/RanksUltrapowersLatticesArcs](RanksUltrapowersLatticesArcs.lean) → [Relations/Defs](../ModularEffective/Relations/Defs.lean) |
 | EllipticPowers | 1 | [ModularTori/Defs](Defs.lean) → [EllipticPowers/Defs](../EllipticPowers/Defs.lean) |
 | SiegelEffective | 1 | [ModularTori/RanksUltrapowersLatticesArcs](RanksUltrapowersLatticesArcs.lean) → [UniformBounds/ConeIdealTree](../SiegelEffective/UniformBounds/ConeIdealTree.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

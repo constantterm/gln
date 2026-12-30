@@ -16,17 +16,51 @@ One exit from this directory is [Family/BoundedChains](Family/BoundedChains.lean
 
 [Family/BoundedChains](Family/BoundedChains.lean) → [Stages/Existence](../Transport/Stages/Existence.lean) → … 4 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Family/BoundedChains.lean](Family/BoundedChains.lean#L50) at line 50
+## Statement of `eq_iff`
 
-~~~lean
-theorem good_split {σ : Type} [Fintype σ] (P : Peel.Mixture c σ) (p : ∀ i, P.v i ∈ Set.range S.probe) (j) : (S.vars.fibreDeg k P).Good (S.split j).1 := by
-~~~
+In this directory, [RegularSheaves.ExactSubsheaves](ExactSubsheaves.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Family/EnsembleMembers.lean](Family/EnsembleMembers.lean#L212) at line 212
+- $\lbrace y \thinspace x \thinspace y^{\prime} \thinspace x^{\prime} \rbrace$
 
-~~~lean
-theorem disc_split (x v) : |S.V.disc S.split S.χ x v| ≤ ∑ b, (dirs e S.I).ev x (S.size b) * (dirs e S.I).ev v (S.size b) := by
-~~~
+- $( r : R . \mathsf{Rel} \thinspace y \thinspace x )$
+
+- $( r^{\prime} : R . \mathsf{Rel} \thinspace y^{\prime} \thinspace x^{\prime} )$
+
+The conclusion is
+
+$$
+y = y^{\prime} \leftrightarrow x = x^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_iff
+    {y x y' x'}
+    (r : R.Rel y x)
+    (r' : R.Rel y' x') :
+    y = y' ↔ x = x'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["ExactSubsheaves"]
+    m2["ConfigurationSubsheaf"]
+    m3["Translation"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[RegularSheaves.Defs](Defs.lean) · [RegularSheaves.ExactSubsheaves](ExactSubsheaves.lean) · [RegularSheaves.ConfigurationSubsheaf](ConfigurationSubsheaf.lean) · [RegularSheaves.Translation](Translation.lean)
 
 ## Subdirectories
 
@@ -75,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Transport | 4 | [Family/BoundedChains](Family/BoundedChains.lean) → [Stages/Existence](../Transport/Stages/Existence.lean) |
 | Peeling | 3 | [Family/Degrees](Family/Degrees.lean) → [Peeling/TwoSidedInequality](../Peeling/TwoSidedInequality.lean) |
 | Restriction | 1 | [Family/EnsembleMembers](Family/EnsembleMembers.lean) → [Restriction/Families](../Restriction/Families.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

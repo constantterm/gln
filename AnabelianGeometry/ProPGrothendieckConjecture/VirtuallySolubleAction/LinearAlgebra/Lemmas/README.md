@@ -16,17 +16,54 @@ One exit from this directory is [Part02](Part02.lean), imported by [VirtuallySol
 
 [Lemmas/Part02](Part02.lean) → [TriangularCocycles/Main](../../TriangularCocycles/Main.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part02.lean](Part02.lean#L66) at line 66
+## Statement of `koszul_exists_eq_mul_of_mul_eq_mul`
 
-~~~lean
-theorem op_of : BoundedRingNoetherianFactorial → LineForCountablyManyWalls := fun _ => op_holds
-~~~
+In this directory, [Lemmas.Part01](Part01.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L46) at line 46
+- $\lbrace a \thinspace b : J \rbrace$
 
-~~~lean
-theorem koszulExactAtEnds_holds : KoszulExactAtEnds := by
-~~~
+- $( \mathsf{ab} : a \ne b )$
+
+- $\lbrace x \thinspace y : R \rbrace$
+
+- $( \mathsf{hx} : \xi \thinspace b \cdot x = \xi \thinspace a \cdot y )$
+
+The conclusion is
+
+$$
+\exists t , x = \xi \thinspace a \cdot t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem koszul_exists_eq_mul_of_mul_eq_mul
+    {a b : J}
+    (ab : a ≠ b)
+    {x y : R}
+    (hx : ξ b * x = ξ a * y) :
+    ∃ t, x = ξ a * t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Regularity"]
+    m1["Part01"]
+    m2["RelationModule"]
+    m3["Uniqueness"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Statements.Regularity](../../Statements/Regularity.lean) · [Lemmas.Part01](Part01.lean) · [JumpDivisors.RelationModule](../../JumpDivisors/RelationModule.lean) · [TriangularCocycles.Uniqueness](../../TriangularCocycles/Uniqueness.lean)
 
 ## Files here
 
@@ -55,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TriangularCocycles | 2 | [Lemmas/Part02](Part02.lean) → [TriangularCocycles/Main](../../TriangularCocycles/Main.lean) |
 | BoundedFunctions | 1 | [Lemmas/Part02](Part02.lean) → [Traces/UnipotentMaps](../../BoundedFunctions/Traces/UnipotentMaps.lean) |
 | JumpDivisors | 1 | [Lemmas/Part01](Part01.lean) → [JumpDivisors/RelationModule](../../JumpDivisors/RelationModule.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

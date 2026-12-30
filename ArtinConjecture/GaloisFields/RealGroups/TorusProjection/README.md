@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [RealGroups/KType
 
 [TorusProjection/Main](Main.lean) → [KTypes/Injectivity](../KTypes/Injectivity.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L5) at line 5
+## Statement of `exists_dT_eq_of_torD`
 
-~~~lean
-theorem torProjC_holds : ArtinGalois.HarmonicFormComparison.TorProjC := by
-~~~
+In this directory, [TorusProjection.DiagonalTorus](DiagonalTorus.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DiagonalTorus.lean](DiagonalTorus.lean#L87) at line 87
+- $\lbrace t : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace \mathbb{C} \rbrace$
 
-~~~lean
-theorem exists_cont (K : Type) [Field K] [NumberField K] (N : ℕ) (w0 : AutomorphicRepresentationsGL.CP K) (k : Fin N → ℤ) :
-~~~
+- $( h : \mathsf{ArtinGalois} . \mathbf{N1} . \mathbf{N2} \thinspace t )$
+
+Here $\mathbf{N1}$ denotes `HarmonicFormComparison`, $\mathbf{N2}$ denotes `IsInDiagonalUnitaryTorus`.
+
+The conclusion is
+
+$$
+\exists u , \mathsf{dT} \thinspace u = t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_dT_eq_of_torD
+    {t : GL (Fin N) ℂ}
+    (h : ArtinGalois.HarmonicFormComparison.IsInDiagonalUnitaryTorus t) :
+    ∃ u, dT u = t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IsotypicProjection"]
+    m1["DiagonalTorus"]
+    m2["TorusCharacters"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[TorusProjection.IsotypicProjection](IsotypicProjection.lean) · [TorusProjection.DiagonalTorus](DiagonalTorus.lean) · [KTypes.TorusCharacters](../../Statements/KTypes/TorusCharacters.lean) · [TorusProjection.Main](Main.lean)
 
 ## Files here
 
@@ -54,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AutomorphicForms | 1 | [TorusProjection/Main](Main.lean) → [CochainModel/LowDegreeVanishing](../../AutomorphicForms/CochainModel/LowDegreeVanishing.lean) |
 | KTypes | 1 | [TorusProjection/Main](Main.lean) → [KTypes/Injectivity](../KTypes/Injectivity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

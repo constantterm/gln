@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Curves/MovingPoi
 
 [TaylorEvaluation/Main](Main.lean) → [MovingPoint/FromGenericStep](../MovingPoint/FromGenericStep.lean) → … 25 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L22) at line 22
+## Statement of `valuation_lt_one_iff_mem_and_inv_notMem₁₃`
 
-~~~lean
-theorem pullbackSumPrincipal_holds₂ : PullbackSumPrincipal₂ := by
-~~~
+In this directory, [TaylorEvaluation.PlaceBelow](PlaceBelow.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BadPlaces.lean](BadPlaces.lean#L11) at line 11
+- $( O : \mathbf{N1} \thinspace K )$
 
-~~~lean
-theorem linearCombinationValueOrder_holds : LinearCombinationValueOrder := by
-~~~
+- $( g : K )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+O . \mathsf{valuation} \thinspace g \lt 1 \leftrightarrow g \in O \land ( g \ne 0 \to g^{-1} \notin O )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_lt_one_iff_mem_and_inv_notMem₁₃
+    (O : ValuationSubring K)
+    (g : K) :
+    O.valuation g < 1 ↔ g ∈ O ∧ (g ≠ 0 → g⁻¹ ∉ O)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ValueAtPlace"]
+    m1["PlaceBelow"]
+    m2["Uniformizer<br/>AlmostEverywhere"]
+    m3["Defs"]
+    m4["LiftAtPlace"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TaylorEvaluation.ValueAtPlace](ValueAtPlace.lean) · [TaylorEvaluation.PlaceBelow](PlaceBelow.lean) · [Differentials.UniformizerAlmostEverywhere](../Curves/Differentials/UniformizerAlmostEverywhere.lean) · [DivisorPullback.Defs](../DivisorPullback/Defs.lean) · [TaylorEvaluation.LiftAtPlace](LiftAtPlace.lean)
 
 ## Files here
 
@@ -72,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MovingPoint | 6 | [TaylorEvaluation/Main](Main.lean) → [MovingPoint/FromGenericStep](../MovingPoint/FromGenericStep.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

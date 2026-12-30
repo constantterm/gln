@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [NumberFields/Mar
 
 [Faithful/Main](Main.lean) → [MarkedLine/Main](../MarkedLine/Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L34) at line 34
+## Statement of `pnorm_conjPrime`
 
-~~~lean
-theorem exists_line (𝓜 : LargeMatrices K L) (charges : Marks.HasCharges L C) {g : K ≃ₐ[ℚ] K} (ne : g ≠ 1) {𝒰 : Ultrafilter ℕ}
-~~~
+In this directory, [Faithful.Conjugation](Conjugation.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Conjugation.lean](Conjugation.lean#L112) at line 112
+- $( v : \mathsf{Place} \thinspace K )$
 
-~~~lean
-theorem value_twistLine (X : Line 𝓜) (m) : (twistLine g X).value m 0 = (conjLine g X).value m 0 := by
-~~~
+The conclusion is
+
+$$
+\mathsf{pnorm} \thinspace ( \mathsf{conjPrime} \thinspace g \thinspace v ) = \mathsf{pnorm} \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pnorm_conjPrime
+    (v : Place K) :
+    pnorm (conjPrime g v) = pnorm v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Hecke.Defs"]
+    m1["Conjugation"]
+    m2["NumberFields.Defs"]
+    m3["TestFunctions"]
+    m4["Main"]
+    m5["Twist"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Hecke.Defs](../../../Hecke/Defs.lean) · [Faithful.Conjugation](Conjugation.lean) · [NumberFields.Defs](../Defs.lean) · [Theta.TestFunctions](../../../Theta/TestFunctions.lean) · [Faithful.Main](Main.lean) · [Faithful.Twist](../../../../LanglandsGroup/Models/Scale/Theta/NumberFields/Faithful/Twist.lean)
 
 ## Files here
 
@@ -57,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LanglandsGroup | 4 | [Faithful/Main](Main.lean) → [Faithful/Main](../../../../LanglandsGroup/Models/Scale/Theta/NumberFields/Faithful/Main.lean) |
 | MarkedLine | 1 | [Faithful/Main](Main.lean) → [MarkedLine/Main](../MarkedLine/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

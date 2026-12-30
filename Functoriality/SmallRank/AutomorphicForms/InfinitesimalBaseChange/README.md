@@ -16,17 +16,48 @@ One exit from this directory is [AnySignature](AnySignature.lean), imported by [
 
 [InfinitesimalBaseChange/AnySignature](AnySignature.lean) → [CyclicBaseChange/Main02](../CyclicBaseChange/Main02.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AnySignature.lean](AnySignature.lean#L553) at line 553
+## Statement of `ex_bd`
 
-~~~lean
-theorem infinitesimalCharacter_baseChange_totallyComplex (M : TotallyRealFunctoriality.MbX) : InfinitesimalCharacterBaseChange := by
-~~~
+In this directory, [InfinitesimalBaseChange.GammaDivisor](GammaDivisor.lean#L65) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L7) at line 7
+- $( T : \mathsf{Multiset} \thinspace \mathbb{C} )$
 
-~~~lean
-def InfinitesimalCharacterBaseChange : Prop := BaseChangeAndInduction.Cyc fun k k' _ _ d _ _ _ C => d = 2 → IsTotallyComplex k' → ∀ (A : Isob k) (A' : Isob k'),
-~~~
+- $( f : \mathbb{C} \to \mathbb{R} )$
+
+The conclusion is
+
+$$
+\exists R : \mathbb{R} , \forall y \in T , f \thinspace y \lt R
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex_bd
+    (T : Multiset ℂ)
+    (f : ℂ → ℝ) :
+    ∃ R : ℝ, ∀ y ∈ T, f y < R
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ComplexGammaQuotient"]
+    m1["GammaDivisor"]
+    m2["CMExtension"]
+    m3["InfinitesimalCharacters"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[QuadraticBaseChangeGL2.ComplexGammaQuotient](../../LFunctions/QuadraticBaseChangeGL2/ComplexGammaQuotient.lean) · [InfinitesimalBaseChange.GammaDivisor](GammaDivisor.lean) · [InfinitesimalBaseChange.CMExtension](CMExtension.lean) · [FontaineMazurGL2.InfinitesimalCharacters](../../GaloisRepresentations/FontaineMazurGL2/InfinitesimalCharacters.lean)
 
 ## Files here
 
@@ -62,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicInduction | 1 | [InfinitesimalBaseChange/Statement](Statement.lean) → [AutomorphicInduction/ArchimedeanMixedSignature](../AutomorphicInduction/ArchimedeanMixedSignature.lean) |
 | GaloisRepresentations | 1 | [InfinitesimalBaseChange/GammaDivisor](GammaDivisor.lean) → [FontaineMazurGL2/InfinitesimalCharacters](../../GaloisRepresentations/FontaineMazurGL2/InfinitesimalCharacters.lean) |
 | LFunctions | 1 | [InfinitesimalBaseChange/AnySignature](AnySignature.lean) → [LandauSiegelZeros/ArchimedeanShift](../../LFunctions/LandauSiegelZeros/ArchimedeanShift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

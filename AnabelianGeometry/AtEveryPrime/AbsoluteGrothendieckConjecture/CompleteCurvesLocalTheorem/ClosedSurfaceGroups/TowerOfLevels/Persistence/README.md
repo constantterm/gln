@@ -16,17 +16,56 @@ One exit from this directory is [EtaBound](EtaBound.lean), imported by [CrossedP
 
 [Persistence/EtaBound](EtaBound.lean) → [Notation/Part02](../../../CrossedProducts/Notation/Part02.lean) → … 10 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [EtaBound.lean](EtaBound.lean#L16) at line 16
+## Statement of `homSpace_apply_conj_atEveryPrime`
 
-~~~lean
-theorem eqv_beta_map₂_atEveryPrime {X : CtxAtEveryPrime p} {M : L0.ModAtEveryPrime X} (z : PtAtEveryPrime M) (σ : z.G.De) {x x' : z.G.CC} (h : Eqv z.β x x') :
-~~~
+In this directory, [Persistence.WeightZeroForms](WeightZeroForms.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statements.lean](Statements.lean#L35) at line 35
+- $\lbrace V : \mathsf{Subgroup} \thinspace X . F \rbrace$
 
-~~~lean
-theorem apply_eq_zero_of_mem_span_weight_zero_atEveryPrime {X : CtxAtEveryPrime p} {V : Subgroup X.F} {Ω : Type} [Field Ω] [Algebra ℂ_[p] Ω]
-~~~
+- $\lbrace \varphi : V \to \mathbb{C} \mathbf{N1} [ p ] \rbrace$
+
+- $( h \varphi : \varphi \in \mathbf{N2} \thinspace p \thinspace V )$
+
+- $( v \thinspace w : V )$
+
+Here $\mathbf{N1}$ denotes `_`, $\mathbf{N2}$ denotes `ContinuousPadicComplexHoms`.
+
+The conclusion is
+
+$$
+\varphi \thinspace ( v \cdot w \cdot v^{-1} ) = \varphi \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem homSpace_apply_conj_atEveryPrime
+    {V : Subgroup X.F}
+    {φ : V → ℂ_[p]}
+    (hφ : φ ∈ ContinuousPadicComplexHoms p V)
+    (v w : V) :
+    φ (v * w * v⁻¹) = φ w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocal<br/>Theorem.ClosedSurfaceGroups.TowerOfLevels.Persistence.WeightZeroForms"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.CompleteCurvesLocal<br/>Theorem.ClosedSurfaceGroups.TowerOfLevels.Persistence.WeightZeroForms"]
+    m2["TowerDefs"]
+    m3["ConjugationWeight"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Persistence.WeightZeroForms](../../../../../../AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/ClosedSurfaceGroups/TowerOfLevels/Persistence/WeightZeroForms.lean) · [Persistence.WeightZeroForms](WeightZeroForms.lean) · [Statements.TowerDefs](../Statements/TowerDefs.lean) · [Stabilisers.ConjugationWeight](../Stabilisers/ConjugationWeight.lean)
 
 ## Files here
 
@@ -58,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | CrossedProducts | 3 | [Persistence/EtaBound](EtaBound.lean) → [Notation/Part02](../../../CrossedProducts/Notation/Part02.lean) |
 | Stabilisers | 1 | [Persistence/WeightZeroForms](WeightZeroForms.lean) → [Stabilisers/ConjugationWeight](../Stabilisers/ConjugationWeight.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

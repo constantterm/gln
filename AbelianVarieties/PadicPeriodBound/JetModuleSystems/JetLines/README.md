@@ -16,17 +16,53 @@ One exit from this directory is [JetsOnLine](JetsOnLine.lean), imported by [JetM
 
 [JetLines/JetsOnLine](JetsOnLine.lean) → [JetHull/Main](../JetHull/Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [JetsOnLine.lean](JetsOnLine.lean#L78) at line 78
+## Statement of `mem_carrier_iff_map_row_le`
 
-~~~lean
-theorem jetLineStatement_holds (hT : BasicLawsStatement) (hZ : JetSumStatement) : JetLineStatement := by
-~~~
+In this directory, [JetLines.NilpotentSections](NilpotentSections.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LinesToModules.lean](LinesToModules.lean#L92) at line 92
+- $\lbrace e : \mathbb{N} \rbrace$
 
-~~~lean
-theorem curveBound_of_lines (hT : BasicLawsStatement) (hZ : JetSumStatement) (hL : JetLineStatement) : JetWindowStatement := (moduleCurveBound_of_lines hT hZ hL).cv
-~~~
+- $\lbrace \Gamma : M . \mathsf{Sub} \thinspace ( \mathsf{Fin} \thinspace e ) \rbrace$
+
+- $\lbrace U \thinspace l \rbrace$
+
+The conclusion is
+
+$$
+l \in \mathsf{car} \thinspace \Gamma \thinspace U \leftrightarrow \Gamma . \mathsf{map} \thinspace ( \mathsf{row} \thinspace l \thinspace e ) \le U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_carrier_iff_map_row_le
+    {e : ℕ}
+    {Γ : M.Sub (Fin e)}
+    {U l} :
+    l ∈ car Γ U ↔ Γ.map (row l e) ≤ U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LevelStatements"]
+    m1["NilpotentSections"]
+    m2["LevelEstimates"]
+    m3["Part03"]
+    m4["CurveOnIntervals"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[JetHull.LevelStatements](../JetHull/LevelStatements.lean) · [JetLines.NilpotentSections](NilpotentSections.lean) · [Gap.LevelEstimates](../../JetGap/Gap/LevelEstimates.lean) · [JetGap.Part03](../../JetGap/Part03.lean) · [JetLines.CurveOnIntervals](CurveOnIntervals.lean)
 
 ## Files here
 
@@ -69,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | JetHull | 3 | [JetLines/JetsOnLine](JetsOnLine.lean) → [JetHull/Main](../JetHull/Main.lean) |
 | Parts | 2 | [JetLines/Multilinear](Multilinear.lean) → [Parts/Part06](../Parts/Part06.lean) |
 | GhostLifts | 1 | [JetLines/LinesAsModules](LinesAsModules.lean) → [GhostLifts/DistanceReduction](../GhostLifts/DistanceReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

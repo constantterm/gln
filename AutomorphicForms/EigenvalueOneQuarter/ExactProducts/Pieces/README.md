@@ -16,17 +16,49 @@ One exit from this directory is [Basic](Basic.lean), imported by [ExactProducts/
 
 [Pieces/Basic](Basic.lean) → [Basic/Main](../Basic/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Parts.lean](Parts.lean#L68) at line 68
+## Statement of `val_ray_eq`
 
-~~~lean
-theorem hasOrderGE_part (s : Bool) {a e} (order : HasOrderGE f a e) :
-~~~
+In this directory, [Pieces.Limit](Limit.lean#L78) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Limit.lean](Limit.lean#L115) at line 115
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem piece_add_piece_le {v : Matrix ρ κ O} (hv : v.mulVec.Surjective) (p) :
-~~~
+The conclusion is
+
+$$
+\mathsf{val} \thinspace ( S . 1 \thinspace n ) = n \cdot ( \mathsf{dim} \thinspace S - \mathsf{card} \thinspace \iota )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem val_ray_eq
+    (n : ℕ) :
+    val (S.1 n) = n * (dim S - card ι)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ArrayImages"]
+    m1["Limit"]
+    m2["FormulaLattices"]
+    m3["Proportional"]
+    m4["Centring"]
+    m5["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Pieces.ArrayImages](ArrayImages.lean) · [Pieces.Limit](Limit.lean) · [Pieces.FormulaLattices](FormulaLattices.lean) · [Pieces.Proportional](Proportional.lean) · [Pieces.Centring](Centring.lean) · [Tame.Defs](../Tame/Defs.lean)
 
 ## Files here
 
@@ -70,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Tame | 2 | [Pieces/Parts](Parts.lean) → [Tame/Main](../Tame/Main.lean) |
 | Basic | 1 | [Pieces/Basic](Basic.lean) → [Basic/Main](../Basic/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

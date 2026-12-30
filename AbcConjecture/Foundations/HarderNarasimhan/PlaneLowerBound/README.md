@@ -16,17 +16,47 @@ One exit from this directory is [Frames](Frames.lean), imported by [Foundations/
 
 [PlaneLowerBound/Frames](Frames.lean) → [HarderNarasimhan/PlaneLowerBound](../PlaneLowerBound.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Frames.lean](Frames.lean#L103) at line 103
+## Statement of `det_lineFirstRowMatrix_ne_zero`
 
-~~~lean
-theorem lower [Infinite K] {z : Line p → M.F} {R : ℕ} (hz : ∀ l, IsIntegerLabel (z l) R) : ∀ᶠ n : ℕ in Filter.atTop,
-~~~
+In this directory, [PlaneLowerBound.Frames](Frames.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Pencil.lean](Pencil.lean#L52) at line 52
+- $( l : \mathsf{Line} \thinspace p )$
 
-~~~lean
-theorem cokernel_pencil_eq {y : OnePoint (ZMod p) → M.F} {R : ℕ} (hy : ∀ t, IsIntegerLabel (y t) R) {q : ℕ}
-~~~
+Here $\mathbf{N1}$ denotes `lineFirstRowMatrix`.
+
+The conclusion is
+
+$$
+( \mathbf{N1} \thinspace K \thinspace l ) . \mathsf{det} \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem det_lineFirstRowMatrix_ne_zero
+    (l : Line p) :
+    (lineFirstRowMatrix K l).det ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["JetSurjectivity"]
+    m1["Frames"]
+    m2["Pencil"]
+    m3["PlaneLowerBound"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[PlaneLowerBound.JetSurjectivity](JetSurjectivity.lean) · [PlaneLowerBound.Frames](Frames.lean) · [PlaneLowerBound.Pencil](Pencil.lean) · [HarderNarasimhan.PlaneLowerBound](../PlaneLowerBound.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PlaneLowerBound.lean | 1 | [PlaneLowerBound/Frames](Frames.lean) → [HarderNarasimhan/PlaneLowerBound](../PlaneLowerBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

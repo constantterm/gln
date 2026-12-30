@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [ThickPoints/Rati
 
 [Absorption/Main](Main.lean) → [RationalFormula/RationalJets](../RationalFormula/RationalJets.lean) → … 17 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L78) at line 78
+## Statement of `exists_ent_mul_le`
 
-~~~lean
-theorem hasPads (balls : HasBalls G) (k : ∀ i, (R.v i).Corrects) : R.HasPads := by
-~~~
+In this directory, [Absorption.Main](Main.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalConstants.lean](LocalConstants.lean#L120) at line 120
+- $( k : \mathsf{SubField} \thinspace \mathsf{Fn} )$
 
-~~~lean
-theorem Keeps.near (h : R.Keeps ψ δ V B C) (e : R.Cells ψ) (oA : On U A) (oB : On U B) (oC : On Uᶜ C) (d : dist A B ≤ δ * exc ⊤ A) (p : 0 ≤ δ)
-~~~
+- $( p : 0 \lt r )$
+
+- $( e : 0 \lt \varepsilon )$
+
+The conclusion is
+
+$$
+\exists \delta \gt 0 , \forall ( W : \mathsf{Weight} \thinspace k \thinspace \top ) \thinspace \lbrace A \rbrace , W . \mathsf{field} \thinspace A \to r \le \mathsf{exc} \thinspace \top \thinspace A \to W \thinspace A \thinspace A \le \delta \to \forall M \in \mathsf{FullSys} \thinspace \mathsf{Fn} , W . \mathsf{ent} \thinspace ( \mathsf{sys} \thinspace \top \thinspace A \cdot M ) \le W . \mathsf{ent} \thinspace M + \varepsilon
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ent_mul_le
+    (k : SubField Fn)
+    (p : 0 < r)
+    (e : 0 < ε) :
+    ∃ δ > 0, ∀ (W : Weight k ⊤) {A}, W.field A → r ≤ exc ⊤ A → W A A ≤ δ → ∀ M ∈ FullSys Fn, W.ent (sys ⊤ A * M) ≤ W.ent M + ε
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalConstants"]
+    m1["Absorption.Main"]
+    m2["RationalTowers.Main"]
+    m3["FlowNearlyConstant"]
+    m4["RationalJets"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Absorption.LocalConstants](LocalConstants.lean) · [Absorption.Main](Main.lean) · [RationalTowers.Main](../../RationalTowers/Main.lean) · [ThickPoints.FlowNearlyConstant](../FlowNearlyConstant.lean) · [RationalFormula.RationalJets](../RationalFormula/RationalJets.lean)
 
 ## Files here
 
@@ -56,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RationalFormula | 1 | [Absorption/Main](Main.lean) → [RationalFormula/RationalJets](../RationalFormula/RationalJets.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

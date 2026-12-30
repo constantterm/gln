@@ -16,17 +16,50 @@ One exit from this directory is [CoefficientColumns](CoefficientColumns.lean), i
 
 [HermiteInterpolation/CoefficientColumns](CoefficientColumns.lean) → [Fibre/MoveToZero](../../../NumberFields/AllDegrees/Additive/Fibre/MoveToZero.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CoefficientColumns.lean](CoefficientColumns.lean#L126) at line 126
+## Statement of `exists_coeffColumn_eq`
 
-~~~lean
-theorem formMat_det {K : Type} [Field K] {g : Matrix (Fin 2) (Fin 2) K} (hg : g.det ≠ 0) (e : ℕ) :
-~~~
+In this directory, [HermiteInterpolation.CoefficientColumns](CoefficientColumns.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KernelAndImage.lean](KernelAndImage.lean#L124) at line 124
+- $\lbrace e : \mathbb{N} \rbrace$
 
-~~~lean
-theorem exists_eq_prod_mul (apart : Pairwise fun v w => g v 0 0 * g w 0 1 ≠ g v 0 1 * g w 0 0) {e : ℕ} {f : K[X]}
-~~~
+- $( x : \mathsf{Fin} \thinspace e \to A )$
+
+The conclusion is
+
+$$
+\exists f : A [ X ] , f . \mathsf{degree} \lt e \land x = \mathsf{cf} \thinspace e \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_coeffColumn_eq
+    {e : ℕ}
+    (x : Fin e → A) :
+    ∃ f : A[X], f.degree < e ∧ x = cf e f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Forms"]
+    m1["CoefficientColumns"]
+    m2["KernelAndImage"]
+    m3["MoveToZero"]
+    m4["Sections"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[HarderNarasimhan.Forms](../Forms.lean) · [HermiteInterpolation.CoefficientColumns](CoefficientColumns.lean) · [HermiteInterpolation.KernelAndImage](KernelAndImage.lean) · [Fibre.MoveToZero](../../../NumberFields/AllDegrees/Additive/Fibre/MoveToZero.lean) · [SectionProducts.Sections](../SectionProducts/Sections.lean)
 
 ## Files here
 
@@ -55,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FormLaws.lean | 1 | [HermiteInterpolation/KernelAndImage](KernelAndImage.lean) → [HarderNarasimhan/FormLaws](../FormLaws.lean) |
 | NumberFields | 1 | [HermiteInterpolation/CoefficientColumns](CoefficientColumns.lean) → [Fibre/MoveToZero](../../../NumberFields/AllDegrees/Additive/Fibre/MoveToZero.lean) |
 | SectionSpans | 1 | [HermiteInterpolation/KernelAndImage](KernelAndImage.lean) → [SectionSpans/Spans](../SectionSpans/Spans.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

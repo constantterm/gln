@@ -16,17 +16,48 @@ One exit from this directory is [Theorems](Theorems.lean), imported by [Quaterni
 
 [CuspForms/Theorems](Theorems.lean) → [ModularCurves/Main](../Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L57) at line 57
+## Statement of `exists_smaller`
 
-~~~lean
-theorem exists_eigenclass {p : ℕ} (hp : p.Prime) : ∃ (a : ℕ → ℂ) (N : ℕ), Cone.WeightTwo a N ∧ p ∣ N ∧ ‖a p‖ = 1 ∧
-~~~
+In this directory, [CuspForms.HeckeOnClasses](HeckeOnClasses.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EigenvalueBound.lean](EigenvalueBound.lean#L46) at line 46
+- $( g : \mathsf{SL} ( 2 , \mathbb{Z} ) )$
 
-~~~lean
-theorem frequently_small (h0 : f ≠ 0) (ha : ∀ q, q.Prime → hecke N q f = a q • f) : ∃ᶠ q : ℕ in atTop, q.Prime ∧ ‖a q‖ < q - 1 := by
-~~~
+- $( h : 3 \lt \mathsf{size} \thinspace g )$
+
+The conclusion is
+
+$$
+\exists s \thinspace x : \mathsf{SL} ( 2 , \mathbb{Z} ) , \mathsf{size} \thinspace s \le 3 \land \mathsf{size} \thinspace x \lt \mathsf{size} \thinspace g \land g = s \cdot x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_smaller
+    (g : SL(2, ℤ))
+    (h : 3 < size g) :
+    ∃ s x : SL(2, ℤ), size s ≤ 3 ∧ size x < size g ∧ g = s * x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AtkinLehnerCosets"]
+    m1["HeckeOnClasses"]
+    m2["Theorems"]
+    m3["Periods"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[CuspForms.AtkinLehnerCosets](AtkinLehnerCosets.lean) · [CuspForms.HeckeOnClasses](HeckeOnClasses.lean) · [CuspForms.Theorems](Theorems.lean) · [CuspForms.Periods](Periods.lean)
 
 ## Files here
 
@@ -63,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [CuspForms/Theorems](Theorems.lean) → [ModularCurves/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

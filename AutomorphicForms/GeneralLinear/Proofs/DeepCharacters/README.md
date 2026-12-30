@@ -16,17 +16,47 @@ One exit from this directory is [Entireness](Entireness.lean), imported by [Gene
 
 [DeepCharacters/Entireness](Entireness.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Entireness.lean](Entireness.lean#L10) at line 10
+## Statement of `E_eq_one`
 
-~~~lean
-theorem main : GeneralLinearForms.DeepCharacters.St_ent := by
-~~~
+In this directory, [DeepCharacters.CharacterSumVanishing](CharacterSumVanishing.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Existence.lean](Existence.lean#L52) at line 52
+- $( z : \mathbb{Z} )$
 
-~~~lean
-theorem main : GeneralLinearForms.DeepCharacters.HighlyRamifiedCharacterFamily := by
-~~~
+The conclusion is
+
+$$
+E \thinspace Q \thinspace \mathsf{hQ} \thinspace z = 1 \leftrightarrow Q \cdot z = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem E_eq_one
+    (z : ℤ) :
+    E Q hQ z = 1 ↔ Q * z = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["CharacterSumVanishing"]
+    m2["EvenCharacter"]
+    m3["Entireness"]
+    m4["Coprimality"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[HighlyRamifiedCharacters.Statement](../../HighlyRamifiedCharacters/Statement.lean) · [DeepCharacters.CharacterSumVanishing](CharacterSumVanishing.lean) · [DeepCharacters.EvenCharacter](EvenCharacter.lean) · [DeepCharacters.Entireness](Entireness.lean) · [DeepCharacters.Coprimality](Coprimality.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ArchimedeanModels | 2 | [DeepCharacters/LaplaceIntegralHolomorphy](LaplaceIntegralHolomorphy.lean) → [ArchimedeanGammaFactor/EntireFunctions](../ArchimedeanModels/LFunctions/ArchimedeanGammaFactor/EntireFunctions.lean) |
 | EveryPlace | 2 | [DeepCharacters/Entireness](Entireness.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,42 @@ One exit from this directory is [CompactnessAndTorus](CompactnessAndTorus.lean),
 
 [ClassFunctionDegree/CompactnessAndTorus](CompactnessAndTorus.lean) → [GaussianMoments/LocalBoundFromMoments](../../../SolubleLayers/AutomorphicForms/GaussianMoments/LocalBoundFromMoments.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CompactnessAndTorus.lean](CompactnessAndTorus.lean#L224) at line 224
+## Statement of `trSpan_one`
 
-~~~lean
-theorem torusSU_holds : ArtinGalois.MeanValueTheory.TorusSU := ArtinGaloisProofs.A6Grp.torusSU
-~~~
+In this directory, [ClassFunctionDegree.TraceSpan](TraceSpan.lean#L30) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L7) at line 7
+The conclusion is
 
-~~~lean
-theorem classDeg_holds : ClassDeg := by
-~~~
+$$
+( 1 : \mathsf{grp} \thinspace n \thinspace \mathsf{sp} \to \mathbb{C} ) \in \mathsf{TrSpan} \thinspace n \thinspace \mathsf{sp} \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem trSpan_one :
+    (1 : grp n sp → ℂ) ∈ TrSpan n sp 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OrbitSumsPowerSums"]
+    m1["TraceSpan"]
+    m2["Balance"]
+    m3["MonomialMatrix"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ClassFunctionDegree.OrbitSumsPowerSums](OrbitSumsPowerSums.lean) · [ClassFunctionDegree.TraceSpan](TraceSpan.lean) · [MeanValueTheory.Balance](../../Statements/MeanValueTheory/Balance.lean) · [ClassFunctionDegree.MonomialMatrix](MonomialMatrix.lean)
 
 ## Files here
 
@@ -64,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeckeAlgebras | 1 | [ClassFunctionDegree/MonomialMatrix](MonomialMatrix.lean) → [SphericalFamily/CharpolyContinuity](../../HeckeAlgebras/SphericalFamily/CharpolyContinuity.lean) |
 | LieTheory | 1 | [ClassFunctionDegree/CompactnessAndTorus](CompactnessAndTorus.lean) → [WeylIntegrationSymplectic/Jets](../../LieTheory/WeylIntegrationSymplectic/Jets.lean) |
 | LocalPolynomials | 1 | [ClassFunctionDegree/CompactnessAndTorus](CompactnessAndTorus.lean) → [LocalPolynomials/Monomials](../LocalPolynomials/Monomials.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

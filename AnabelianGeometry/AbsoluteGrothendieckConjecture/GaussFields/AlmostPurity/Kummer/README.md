@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [GaussFields/Almo
 
 [Kummer/Main](Main.lean) → [AlmostPurity/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L197) at line 197
+## Statement of `exists_real_addValuation_of_ne_zero`
 
-~~~lean
-theorem almostPurity_kummer_step_holds : almostPurityKummerStep := by
-~~~
+In this directory, [Kummer.ValuationEstimates](ValuationEstimates.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntegralGenerator.lean](IntegralGenerator.lean#L9) at line 9
+- $\lbrace x : N \rbrace$
 
-~~~lean
-theorem integral_generator_minpoly_properties (p : ℕ) [hp : Fact p.Prime] (C K : Subfield N) [FiniteDimensional K N]
-~~~
+- $( \mathsf{hx} : x \ne 0 )$
+
+The conclusion is
+
+$$
+\exists r : \mathbb{R} , v \thinspace x = ( r : \mathsf{WithTop} \thinspace \mathbb{R} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_real_addValuation_of_ne_zero
+    {x : N}
+    (hx : x ≠ 0) :
+    ∃ r : ℝ, v x = (r : WithTop ℝ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ValuationEstimates"]
+    m1["ValueGroup"]
+    m2["Interpolation"]
+    m3["MinimalPolynomial"]
+    m4["GeneratorImprovement"]
+    m0 --> m1
+    m0 --> m2
+    m2 --> m3
+    m1 --> m4
+```
+
+[Kummer.ValuationEstimates](ValuationEstimates.lean) · [Kummer.ValueGroup](ValueGroup.lean) · [Kummer.Interpolation](Interpolation.lean) · [Kummer.MinimalPolynomial](MinimalPolynomial.lean) · [Kummer.GeneratorImprovement](GeneratorImprovement.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Kummer/Main](Main.lean) → [AlmostPurity/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

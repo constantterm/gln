@@ -16,17 +16,49 @@ One exit from this directory is [Diagonal](Diagonal.lean), imported by [RankIndu
 
 [AutomorphicLocus/Diagonal](Diagonal.lean) → [Purity/InitialPoints](../../RankInduction/Purity/InitialPoints.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Diagonal.lean](Diagonal.lean#L82) at line 82
+## Statement of `ker`
 
-~~~lean
-theorem ChainAt.exists_numbers {L} (c : ChainAt S L 𝔷) (large : S.Large) (wk : ∀ 𝔭, L 𝔭 → WeakLink S 𝔭) [IsCNL Q] [IsDomain Q] (u : 𝒰 O D.K n →+* Q) [l : IsLocalHom u]
-~~~
+In this directory, [AutomorphicLocus.HeckeCentral](HeckeCentral.lean#L89) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HeckeCentral.lean](HeckeCentral.lean#L121) at line 121
+- $\lbrace a \rbrace$
 
-~~~lean
-theorem on (ξ : K.H →+* R) (hξ : ∀ a, ξ (K.h a) = g a) {e} (m : e ∈ Submodule.span R (Set.range fun T : 𝔣.polys Z => 𝔣.op τ g T.1)) {v : Vec _ (top (n + 1) 𝔫.K)}
-~~~
+The conclusion is
+
+$$
+K . h \thinspace a = 0 \leftrightarrow a \in J
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ker
+    {a} :
+    K.h a = 0 ↔ a ∈ J
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["HeckeCentral"]
+    m2["IntegralFunctions"]
+    m3["ThetaRules"]
+    m4["Purity"]
+    m5["Pushforward"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AutomorphicLocus.Defs](Defs.lean) · [AutomorphicLocus.HeckeCentral](HeckeCentral.lean) · [AutomorphicLocus.IntegralFunctions](IntegralFunctions.lean) · [RankInduction.ThetaRules](../../RankInduction/ThetaRules.lean) · [AutomorphicLocus.Purity](Purity.lean) · [AutomorphicLocus.Pushforward](Pushforward.lean)
 
 ## Subdirectories
 
@@ -89,5 +121,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InductionSteps.lean | 3 | [AutomorphicLocus/HighLevel](HighLevel.lean) → [PatchedComplexes/InductionSteps](../InductionSteps.lean) |
 | AllFieldsProofs | 2 | [AutomorphicLocus/ResolvingSummand](ResolvingSummand.lean) → [FiniteSlope/CayleyHamiltonMinimal](../../../../AllFieldsProofs/BlockStep/FiniteSlope/CayleyHamiltonMinimal.lean) |
 | RegularPoints | 2 | [AutomorphicLocus/GaloisDefs](GaloisDefs.lean) → [RegularPoints/Main](../RegularPoints/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

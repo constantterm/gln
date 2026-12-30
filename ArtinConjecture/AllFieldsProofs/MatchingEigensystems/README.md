@@ -16,11 +16,66 @@ One exit from this directory is [Defs](Defs.lean), imported by [EveryField/Cuspi
 
 [MatchingEigensystems/Defs](Defs.lean) → [CuspidalWeights/ClassicalPointOrigin](../EveryField/CuspidalWeights/ClassicalPointOrigin.lean) → … 18 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L16) at line 16
+## Statement of `mem_valRing`
 
-~~~lean
-structure MatchesOn {N : ℕ} {S : F.Lev} {O : Type} [CommRing O] (D : Sh.Num F) (ι : ℂ_[p] →+* ℂ) (ie : O →+* ℂ_[p]) (V : Set F.Prime)
-~~~
+In a related module on the import path, [CuspidalWeights.ClassicalPointOrigin](../EveryField/CuspidalWeights/ClassicalPointOrigin.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace N : \mathbb{N} \rbrace$
+
+- $\lbrace \Lambda : \mathsf{Type} \rbrace$
+
+- $[ \mathsf{CommRing} \thinspace \Lambda ]$
+
+- $[ \mathsf{Algebra} \thinspace \mathbb{Z} \mathbf{N1} [ p ] \thinspace \Lambda ]$
+
+- $( e : \mathsf{Eig} \thinspace N \thinspace S \thinspace \Lambda )$
+
+- $( x : \mathbb{Z} \mathbf{N1} [ p ] )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\mathsf{algebraMap} \thinspace \mathbb{Z} \mathbf{N1} [ p ] \thinspace \Lambda \thinspace x \in \mathsf{valRing} \thinspace e
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_valRing
+    {N : ℕ}
+    {Λ : Type}
+    [CommRing Λ]
+    [Algebra ℤ_[p] Λ]
+    (e : Eig N S Λ)
+    (x : ℤ_[p]) :
+    algebraMap ℤ_[p] Λ x ∈ valRing e
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Matching<br/>Eigensystems.Defs"]
+    m1["ClassicalPointOrigin"]
+    m2["CuspLineDefs"]
+    m3["Main"]
+    m4["BettiBound.Defs"]
+    m5["Charts"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m5 --> m1
+```
+
+[MatchingEigensystems.Defs](Defs.lean) · [CuspidalWeights.ClassicalPointOrigin](../EveryField/CuspidalWeights/ClassicalPointOrigin.lean) · [PatchedComplexes.CuspLineDefs](../../AllFields/EveryField/PatchedComplexes/CuspLineDefs.lean) · [BalancedEigensystems.Main](../AutomorphicForms/BalancedEigensystems/Main.lean) · [BettiBound.Defs](../AutomorphicForms/BettiBound/Defs.lean) · [PatchedComplexes.Charts](../../AllFields/EveryField/PatchedComplexes/Charts.lean)
 
 ## Files here
 
@@ -46,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryField | 1 | [MatchingEigensystems/Defs](Defs.lean) → [CuspidalWeights/ClassicalPointOrigin](../EveryField/CuspidalWeights/ClassicalPointOrigin.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

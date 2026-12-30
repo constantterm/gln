@@ -16,17 +16,57 @@ One exit from this directory is [FormOfFamily](FormOfFamily.lean), imported by [
 
 [Centralizers/FormOfFamily](FormOfFamily.lean) → [PairingFamilies/TranslationInvariantMass](../PairingFamilies/TranslationInvariantMass.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FormOfFamily.lean](FormOfFamily.lean#L149) at line 149
+## Statement of `exists_form_restrict_open`
 
-~~~lean
-theorem intersection_numbers_exist : IntersectionNumbers := by
-~~~
+In this directory, [Centralizers.TowerIndex](TowerIndex.lean#L81) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DualBasis.lean](DualBasis.lean#L122) at line 122
+- $( h : \mathbf{N1} \thinspace V \thinspace f )$
 
-~~~lean
-theorem trace_conj_of_isOpenInvariant {U : Subgroup Y.Q} {k s : MulAut Y.Q} (c : Continuous k) (d : Continuous s) (e : IsOpenInvariant k U) (f : IsOpenInvariant s U) : tr p (s * k * s⁻¹) U = tr p k U := by
-~~~
+- $( \mathsf{le} : O \le V )$
+
+- $( o : \mathsf{IsOpen} \thinspace ( O : \mathsf{Set} \thinspace Y . Q ) )$
+
+Here $\mathbf{N1}$ denotes `IsZeroExtendedHom`.
+
+The conclusion is
+
+$$
+\exists g , \mathbf{N1} \thinspace O \thinspace g \land \forall y \in O , f \thinspace y = g \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_form_restrict_open
+    (h : IsZeroExtendedHom V f)
+    (le : O ≤ V)
+    (o : IsOpen (O : Set Y.Q)) :
+    ∃ g, IsZeroExtendedHom O g ∧ ∀ y ∈ O, f y = g y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TowerWeights"]
+    m1["TowerIndex"]
+    m2["PolynomialDegree"]
+    m3["Tower"]
+    m4["FormValues"]
+    m5["RootTransport"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Centralizers.TowerWeights](TowerWeights.lean) · [Centralizers.TowerIndex](TowerIndex.lean) · [Jets.PolynomialDegree](../../IrreducibleLayers/SurfaceGroupCase/Jets/PolynomialDegree.lean) · [Centralizers.Tower](Tower.lean) · [PairingFamilies.FormValues](../PairingFamilies/FormValues.lean) · [Restriction.RootTransport](../AffineAction/UniversalNorms/Restriction/RootTransport.lean)
 
 ## Files here
 
@@ -87,5 +127,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | UniversalNorms | 9 | [Centralizers/Averages](Averages.lean) → [UniversalNorms/PairingCommuting](../UniversalNorms/PairingCommuting.lean) |
 | LevelQuotients | 7 | [Centralizers/FormOfFamily](FormOfFamily.lean) → [LevelQuotients/DeepNormalSubgroups](../LevelQuotients/DeepNormalSubgroups.lean) |
 | WeightsOfLogarithms | 7 | [Centralizers/DualBasis](DualBasis.lean) → [DerivedGroup/FrattiniQuotient](../WeightsOfLogarithms/DerivedGroup/FrattiniQuotient.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

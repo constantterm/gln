@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [GeometricIntegral/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L46) at line 46
+## Statement of `tt_succ`
 
-~~~lean
-theorem main : GeneralLinearForms.NumberFieldPlaces.St_q1 → LocalHaarMeasureProperties → St_geo := by
-~~~
+In this directory, [GeometricIntegral.Summation](Summation.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Summation.lean](Summation.lean#L39) at line 39
+- $( \mathsf{hq} : 2 \le q \thinspace v )$
 
-~~~lean
-theorem core (hq : 2 ≤ q v) (h1 : normalizedLocalHaarMeasure v {x | ‖x‖ ≤ 1} = 1) (hc : MeasureScalingHypothesis v) (f : kv v → ℂ) (Y : ℂ) (hY : ‖q v * Y‖ < 1)
-~~~
+- $( m : \mathbb{Z} )$
+
+- $( j : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\mathsf{tt} \thinspace v \thinspace m \thinspace ( j + 1 ) = q \thinspace v^{m} \cdot ( 1 - ( q \thinspace v )^{-1} ) \cdot q \thinspace v \cdot q \thinspace v^{j}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tt_succ
+    (hq : 2 ≤ q v)
+    (m : ℤ)
+    (j : ℕ) :
+    tt v m (j + 1) = q v ^ m * (1 - (q v)⁻¹) * q v * q v ^ j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Shells"]
+    m1["Summation"]
+    m2["Main"]
+    m3["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[GeometricIntegral.Shells](Shells.lean) · [GeometricIntegral.Summation](Summation.lean) · [GeometricIntegral.Main](Main.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -54,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 1 | [GeometricIntegral/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

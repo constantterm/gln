@@ -16,17 +16,54 @@ One exit from this directory is [BoundedFunctionRing](BoundedFunctionRing.lean),
 
 [Cocycles/BoundedFunctionRing](BoundedFunctionRing.lean) → [VirtuallySolubleAction/Main](../../Main.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BoundedFunctionRing.lean](BoundedFunctionRing.lean#L11) at line 11
+## Statement of `exists_finiteOrderCharacter_satisfying`
 
-~~~lean
-theorem boundedFunctionRingProperties_of_noetherianFactorial (kr : BoundedRingNoetherianFactorial) (mk : FiniteOrderZerosOnWalls) : BoundedFunctionRingProperties := by
-~~~
+In this directory, [Cocycles.Part02](Part02.lean#L77) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L183) at line 183
+- $\lbrace R : \mathsf{Pt} \thinspace p \thinspace V \to \mathsf{Prop} \rbrace$
 
-~~~lean
-theorem commonConstituentsAreRare_of_boundedFunctionRing (bf : BoundedFunctionRingProperties) (_un : SpansStabiliseUniformly) : CommonConstituentsAreRare := by
-~~~
+- $( h : \mathbf{N1} \thinspace R )$
+
+Here $\mathbf{N1}$ denotes `HoldsAtGeneralFiniteOrderPoints`, $\mathbf{N2}$ denotes `FiniteOrderCharacters`.
+
+The conclusion is
+
+$$
+\exists \psi \in \mathbf{N2}_{2} \thinspace p \thinspace V , R \thinspace \psi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_finiteOrderCharacter_satisfying
+    {R : Pt p V → Prop}
+    (h : HoldsAtGeneralFiniteOrderPoints R) :
+    ∃ ψ ∈ FiniteOrderCharacters₂ p V, R ψ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FixedVector"]
+    m1["Part02"]
+    m2["StableSubspaces"]
+    m3["Cocycles"]
+    m4["VirtuallySoluble<br/>Action.Main"]
+    m5["TriangularCocycles.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Cocycles.FixedVector](FixedVector.lean) · [Cocycles.Part02](Part02.lean) · [Cohomology.StableSubspaces](../../../IrreducibleLayers/SurfaceGroupCase/Cohomology/StableSubspaces.lean) · [LeafAction.Cocycles](../../Logarithms/LeafAction/Cocycles.lean) · [VirtuallySolubleAction.Main](../../Main.lean) · [TriangularCocycles.Main](../../TriangularCocycles/Main.lean)
 
 ## Files here
 
@@ -67,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CocyclePaths | 6 | [Cocycles/Action](Action.lean) → [Transitivity/Main](../../CocyclePaths/Transitivity/Main.lean) |
 | Main.lean | 5 | [Cocycles/Action](Action.lean) → [VirtuallySolubleAction/Main](../../Main.lean) |
 | JumpDivisors | 4 | [Cocycles/Action](Action.lean) → [JumpDivisors/DivisorTraces](../../JumpDivisors/DivisorTraces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

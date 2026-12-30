@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CurveMo
 
 [AffinoidAlgebra/Main](Main.lean) → [CurveModels/Part04](../../Assembly/CurveModels/Part04.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `co_ne_zero_of_isUnit`
 
-~~~lean
-theorem affinoid_algebra_properties (h1 : M1) (h2 : M2) (hL1 : L1) : ModelPatchingStatement :=
-~~~
+In this directory, [AffinoidAlgebra.UnitNonvanishing](UnitNonvanishing.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnitNonvanishing.lean](UnitNonvanishing.lean#L42) at line 42
+- $\lbrace u : K \rbrace$
 
-~~~lean
-theorem co_pow_mul_congr {a a' : K} (h : K) (j : Fin (r + 1)) (e : L.co a j = L.co a' j) (m : ℕ) :
-~~~
+- $( \mathsf{hu} : \mathsf{IsUnit} \thinspace u )$
+
+- $( j : \mathsf{Fin} \thinspace ( r + 1 ) )$
+
+The conclusion is
+
+$$
+L . \mathsf{co} \thinspace u \thinspace j \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem co_ne_zero_of_isUnit
+    {u : K}
+    (hu : IsUnit u)
+    (j : Fin (r + 1)) :
+    L.co u j ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DiscFields"]
+    m1["UnitNonvanishing"]
+    m2["RiemannRochPolarBound"]
+    m3["FinitePolarPart"]
+    m4["QuotientOnDisc"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[AffinoidAlgebra.DiscFields](DiscFields.lean) · [AffinoidAlgebra.UnitNonvanishing](UnitNonvanishing.lean) · [AffinoidAlgebra.RiemannRochPolarBound](RiemannRochPolarBound.lean) · [AffinoidAlgebra.FinitePolarPart](FinitePolarPart.lean) · [AffinoidAlgebra.QuotientOnDisc](QuotientOnDisc.lean)
 
 ## Files here
 
@@ -73,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Weierstrass | 3 | [AffinoidAlgebra/InverseSeries](InverseSeries.lean) → [Weierstrass/LeadingCoefficient](../Weierstrass/LeadingCoefficient.lean) |
 | FiniteOverTateAlgebra | 2 | [AffinoidAlgebra/CharpolyStatement](CharpolyStatement.lean) → [FiniteOverTateAlgebra/Statement](../FiniteOverTateAlgebra/Statement.lean) |
 | Assembly | 1 | [AffinoidAlgebra/Main](Main.lean) → [CurveModels/Part04](../../Assembly/CurveModels/Part04.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

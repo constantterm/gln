@@ -16,17 +16,55 @@ One exit from this directory is [Eigenvectors](Eigenvectors.lean), imported by [
 
 [FreeProduct/Eigenvectors](Eigenvectors.lean) → [ClosedSurfaceGroups/GraphOfGroupsReduction](../GraphOfGroupsReduction.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Eigenvectors.lean](Eigenvectors.lean#L34) at line 34
+## Statement of `magnus_linear_coeff_mul`
 
-~~~lean
-theorem freeProductEigenvectors_of_parts (hJ : HomActsByPadicMatrix p) (hEX : EX_Cut p) (hT : DerivativeCommutesEquivariant p) (hK : HodgeTateOfEigenvectorSpan p)
-~~~
+In this directory, [FreeProduct.LinearPart](LinearPart.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L38) at line 38
+$$
+( h \mu : \mathsf{IsMagnusSeries}_{2} \thinspace p \thinspace b \thinspace \mu )
+$$
 
-~~~lean
-theorem freeProduct_two_free_one_letter_holds : FreeProductExistsUniversal p := by
-~~~
+- $( u \thinspace v : V )$
+
+- $( i : \mathsf{Fin} \thinspace R )$
+
+The conclusion is
+
+$$
+\mu \thinspace ( u \cdot v ) \thinspace [ i ] = \mu \thinspace u \thinspace [ i ] + \mu \thinspace v \thinspace [ i ]
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem magnus_linear_coeff_mul
+    (hμ : IsMagnusSeries₂ p b μ)
+    (u v : V)
+    (i : Fin R) :
+    μ (u * v) [i] = μ u [i] + μ v [i]
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FreeProPGroup"]
+    m1["LinearPart"]
+    m2["Main"]
+    m3["LinearPartMap"]
+    m4["Eigenvectors"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FreeProduct.FreeProPGroup](FreeProPGroup.lean) · [FreeProduct.LinearPart](LinearPart.lean) · [ActionOnDouble.Main](../../PuncturedSurfaceWeights/ActionOnDouble/Main.lean) · [Assembly.LinearPartMap](../../CuspSections/Assembly/LinearPartMap.lean) · [FreeProduct.Eigenvectors](Eigenvectors.lean)
 
 ## Files here
 
@@ -57,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GraphOfGroupsReduction.lean | 2 | [FreeProduct/Eigenvectors](Eigenvectors.lean) → [ClosedSurfaceGroups/GraphOfGroupsReduction](../GraphOfGroupsReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

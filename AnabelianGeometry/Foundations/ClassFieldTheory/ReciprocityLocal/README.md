@@ -16,17 +16,50 @@ One exit from this directory is [ResidueConstants](ResidueConstants.lean), impor
 
 [ReciprocityLocal/ResidueConstants](ResidueConstants.lean) → [ReciprocityGlobal/ValueUniqueness](../ReciprocityGlobal/ValueUniqueness.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ResidueConstants.lean](ResidueConstants.lean#L49) at line 49
+## Statement of `valuation_lt_one_iff_eq_zero_or_inv_notMem₁₉`
 
-~~~lean
-theorem exists_constant_congr_of_integral {p : ℕ} (hp : p.Prime) {ka : Type} [Field ka] [Finite ka] [CharP ka p]
-~~~
+In this directory, [ReciprocityLocal.Congruences](Congruences.lean#L88) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L14) at line 14
+- $\lbrace w : \mathbf{N1} \thinspace ( \mathsf{Cl} \thinspace K ) \rbrace$
 
-~~~lean
-theorem tameCharacterFrobeniusValue_holds : TameCharacterFrobeniusValue := by
-~~~
+- $\lbrace z : \mathsf{Cl} \thinspace K \rbrace$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+w . \mathsf{valuation} \thinspace z \lt 1 \leftrightarrow z = 0 \lor z^{-1} \notin w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_lt_one_iff_eq_zero_or_inv_notMem₁₉
+    {w : ValuationSubring (Cl K)}
+    {z : Cl K} :
+    w.valuation z < 1 ↔ z = 0 ∨ z⁻¹ ∉ w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Separability"]
+    m1["Congruences"]
+    m2["StableRoot"]
+    m3["PlacesAboveCard"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ReciprocityLocal.Separability](Separability.lean) · [ReciprocityLocal.Congruences](Congruences.lean) · [ReciprocityTame.StableRoot](../ReciprocityTame/StableRoot.lean) · [ReciprocityLocal.PlacesAboveCard](PlacesAboveCard.lean)
 
 ## Files here
 
@@ -62,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ReciprocityPrimePower | 3 | [ReciprocityLocal/Main](Main.lean) → [ReciprocityPrimePower/Reduction](../ReciprocityPrimePower/Reduction.lean) |
 | ReciprocityGlobal | 1 | [ReciprocityLocal/ResidueConstants](ResidueConstants.lean) → [ReciprocityGlobal/ValueUniqueness](../ReciprocityGlobal/ValueUniqueness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

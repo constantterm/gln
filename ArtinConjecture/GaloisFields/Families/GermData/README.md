@@ -16,17 +16,51 @@ One exit from this directory is [Existence](Existence.lean), imported by [Assemb
 
 [GermData/Existence](Existence.lean) → [Germs/ContinuousJetModels](../../Assembly/Germs/ContinuousJetModels.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L61) at line 61
+## Statement of `mem_J0`
 
-~~~lean
-theorem ArtinGalois.JG.impAt_F1_holds : ArtinGalois.JG.ImpAt_F1 := by
-~~~
+In this directory, [GermData.IntegralPowerSeries](IntegralPowerSeries.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Integrality.lean](Integrality.lean#L23) at line 23
+- $\lbrace B \thinspace \iota : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem ArtinGalois.IntegralGermMap.germMapIntegral_holds : ArtinGalois.IntegralGermMap.GermMapIntegral := by
-~~~
+- $[ \mathsf{CommRing} \thinspace B ]$
+
+- $\lbrace f : \mathsf{MvPowerSeries} \thinspace \iota \thinspace B \rbrace$
+
+The conclusion is
+
+$$
+f \in \mathsf{J0} \thinspace B \thinspace \iota \leftrightarrow \mathsf{MvPowerSeries} . \mathsf{constantCoeff} \thinspace f = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_J0
+    {B ι : Type}
+    [CommRing B]
+    {f : MvPowerSeries ι B} :
+    f ∈ J0 B ι ↔ MvPowerSeries.constantCoeff f = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Existence"]
+    m1["IntegralPowerSeries"]
+    m2["LargeScalars"]
+    m3["Integrality"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[GermData.Existence](Existence.lean) · [GermData.IntegralPowerSeries](IntegralPowerSeries.lean) · [Germs.LargeScalars](../../Statements/Germs/LargeScalars.lean) · [GermData.Integrality](Integrality.lean)
 
 ## Files here
 
@@ -65,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 2 | [GermData/Existence](Existence.lean) → [Germs/ContinuousJetModels](../../Assembly/Germs/ContinuousJetModels.lean) |
 | GermRepresentation | 1 | [GermData/MarkedPlace](MarkedPlace.lean) → [GermRepresentation/MarkedPrimeProjector](../GermRepresentation/MarkedPrimeProjector.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

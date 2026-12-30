@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Unramif
 
 [ConstantTerm/Main](Main.lean) → [UnramifiedCorrespondence/CountingStatements](../../Assembly/UnramifiedCorrespondence/CountingStatements.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L54) at line 54
+## Statement of `mem_toFinsetOfFinite_iff`
 
-~~~lean
-theorem hecke_constant_term_of_parts : G0 → G1 → Lo.ZMu → B0 → C0 → F1 → F1b → Lo.IwasawaCartanDecomposition → ConstantTermHeckeFormula := by
-~~~
+In this directory, [ConstantTerm.LocalBlockFormula](LocalBlockFormula.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnipotentCommutation.lean](UnipotentCommutation.lean#L128) at line 128
+- $\lbrace X : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem exists_blockUnipotent_commutator (h : j ≤ i) (hu : IsAdelicFamily (uj j u)) (hw : IsAdelicFamily (uj i w)) : ∃ z, AdV z ∧ uj j u * uj i w = uj i (UpperRightTruncation i j z) * (uj i w * uj j u) …
-~~~
+- $\lbrace s : \mathsf{Set} \thinspace X \rbrace$
+
+- $( h : s . \mathsf{Finite} )$
+
+- $( x )$
+
+Here $\mathbf{N1}$ denotes `ToFinsetOfFinite`.
+
+The conclusion is
+
+$$
+x \in \mathbf{N1} \thinspace s \leftrightarrow x \in s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_toFinsetOfFinite_iff
+    {X : Type}
+    {s : Set X}
+    (h : s.Finite)
+    (x) :
+    x ∈ ToFinsetOfFinite s ↔ x ∈ s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalCosetCount"]
+    m1["LocalBlockFormula"]
+    m2["UnipotentCommutation"]
+    m3["Part01"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ConstantTerm.LocalCosetCount](LocalCosetCount.lean) · [ConstantTerm.LocalBlockFormula](LocalBlockFormula.lean) · [ConstantTerm.UnipotentCommutation](UnipotentCommutation.lean) · [CuspFormsGLn.Part01](../CuspFormsGLn/Part01.lean)
 
 ## Files here
 
@@ -62,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Whittaker | 2 | [ConstantTerm/Main](Main.lean) → [Whittaker/ConstantTermVanishing](../Whittaker/ConstantTermVanishing.lean) |
 | Adeles | 1 | [ConstantTerm/UnipotentCommutation](UnipotentCommutation.lean) → [ReductionTheory/TriangularSystem](../../Adeles/ReductionTheory/TriangularSystem.lean) |
 | Assembly | 1 | [ConstantTerm/Main](Main.lean) → [UnramifiedCorrespondence/CountingStatements](../../Assembly/UnramifiedCorrespondence/CountingStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

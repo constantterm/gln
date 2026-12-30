@@ -16,11 +16,54 @@ One exit from this directory is [Cells](Cells.lean), imported by [WittJets/Level
 
 [CellCalculus/Cells](Cells.lean) → [LevelOperators/FunctionalCalculus](../FunctionalCalculus.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Cells.lean](Cells.lean#L146) at line 146
+## Statement of `cell_subset`
 
-~~~lean
-theorem stab_cell (C : CellAlg ℝ (M.Sub Unit)) (Ici : ∀ a, Stab φ (C.cell (Set.Ici a)))
-~~~
+In this directory, [CellCalculus.Cells](Cells.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace E \thinspace F : \mathsf{Set} \thinspace X \rbrace$
+
+- $( \mathsf{hE} : \mathsf{MeasurableSet} \thinspace E )$
+
+- $( \mathsf{hF} : \mathsf{MeasurableSet} \thinspace F )$
+
+- $( h : E \subseteq F )$
+
+The conclusion is
+
+$$
+C . \mathsf{cell} \thinspace E \le C . \mathsf{cell} \thinspace F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cell_subset
+    {E F : Set X}
+    (hE : MeasurableSet E)
+    (hF : MeasurableSet F)
+    (h : E ⊆ F) :
+    C.cell E ≤ C.cell F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Levels"]
+    m1["Cells"]
+    m2["IntegerGradings"]
+    m3["FunctionalCalculus"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[HadamardValuedLattices.Levels](../../../HadamardValuedLattices/Levels.lean) · [CellCalculus.Cells](Cells.lean) · [GradedStructure.IntegerGradings](../../../JetTheory/GradedStructure/IntegerGradings.lean) · [LevelOperators.FunctionalCalculus](../FunctionalCalculus.lean)
 
 ## Files here
 
@@ -46,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FunctionalCalculus.lean | 1 | [CellCalculus/Cells](Cells.lean) → [LevelOperators/FunctionalCalculus](../FunctionalCalculus.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

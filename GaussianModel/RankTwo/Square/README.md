@@ -16,17 +16,44 @@ One exit from this directory is [Kernels/Existence](Kernels/Existence.lean), imp
 
 [Kernels/Existence](Kernels/Existence.lean) → [BaseExistence/SaturatedRealisation](../../../Motives/AbelianVarieties/BaseExistence/SaturatedRealisation.lean) → … 4 modules … → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [Kernels/Existence.lean](Kernels/Existence.lean#L67) at line 67
+## Statement of `exists_side`
 
-~~~lean
-theorem Integers.Theta.Over.exists_square [Large L] (O : Θ.Over) : ∃ (L' : Lin) (_ : World L') (φ : Ext L L') (k : φ.Keeps) (_ : Large L')
-~~~
+In this directory, [Square.Boxes](Boxes.lean#L140) gives the following theorem. Section variables and instances remain in scope.
 
-From [Boxes.lean](Boxes.lean#L291) at line 291
+The conclusion is
 
-~~~lean
-theorem boxAt_eq (l : 1 < ℓ) : boxAt ξ ℓ = Prod.fst ⁻¹' Ioo ξ.1 (ξ.1 + ℓ) := by
-~~~
+$$
+\exists f : \mathbb{R} \simeq o \thinspace \mathbb{R} , \forall a \ge 0 , f \thinspace ( \mathsf{volOf} \thinspace a ) = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_side :
+    ∃ f : ℝ ≃o ℝ, ∀ a ≥ 0, f (volOf a) = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RayClasses"]
+    m1["Boxes"]
+    m2["CoordinateCount"]
+    m3["Defs"]
+    m4["Tilings"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Lattices.RayClasses](../Lattices/RayClasses.lean) · [Square.Boxes](Boxes.lean) · [FixedPointFunctions.CoordinateCount](FixedPointFunctions/CoordinateCount.lean) · [NormalClosure.Defs](NormalClosure/Defs.lean) · [Square.Tilings](Tilings.lean)
 
 ## Subdirectories
 
@@ -80,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Points | 22 | [Square/Main](Main.lean) → [Points/TypicalPrime](../Points/TypicalPrime.lean) |
 | Arithmetic | 20 | [Division/Main](Division/Main.lean) → [Stepanov/Main](../Arithmetic/Stepanov/Main.lean) |
 | Lift | 5 | [FarImages/ExcessLaws](FarImages/ExcessLaws.lean) → [Series/GluedTranslates](../Lift/NearModule/Series/GluedTranslates.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

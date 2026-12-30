@@ -16,17 +16,49 @@ One exit from this directory is [BaseChangeFrame](BaseChangeFrame.lean), importe
 
 [Frames/BaseChangeFrame](BaseChangeFrame.lean) → [Eigenforms/Inputs](../../../../../Results/Clauses/AutomorphicForms/Eigenforms/Inputs.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BaseChangeFrame.lean](BaseChangeFrame.lean#L90) at line 90
+## Statement of `isCuspK_iff`
 
-~~~lean
-theorem nonempty_frame2 {Q : AutomorphicGLn.Statement.RationalCuspForms} {F : AutomorphicGLn.Statement.AllForms} (hK : AutomorphicGLn.Statement.AllSatisfyClassicalTheorems Q F) (hR : Realised Q)
-~~~
+In this directory, [Frames.BaseChangeFrame](BaseChangeFrame.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RationalFrame.lean](RationalFrame.lean#L74) at line 74
+- $\lbrace \varphi : G \thinspace E \thinspace n \to \mathbb{C} \rbrace$
 
-~~~lean
-theorem nonempty_frame {Q : AutomorphicGLn.Statement.RationalCuspForms} {F : AutomorphicGLn.Statement.AllForms} (hK : AutomorphicGLn.Statement.AllSatisfyClassicalTheorems Q F) (hR : Realised Q)
-~~~
+The conclusion is
+
+$$
+\mathsf{IsCuspK} \thinspace \varphi \leftrightarrow \mathsf{RamanujanBound} . \mathsf{Statement} . \mathsf{IsCuspForm} \thinspace \varphi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isCuspK_iff
+    {φ : G E n → ℂ} :
+    IsCuspK φ ↔ RamanujanBound.Statement.IsCuspForm φ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RationalFrame"]
+    m1["BaseChangeFrame"]
+    m2["Towers"]
+    m3["Irreducible"]
+    m4["ExtendedFrame"]
+    m5["Inputs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Frames.RationalFrame](RationalFrame.lean) · [Frames.BaseChangeFrame](BaseChangeFrame.lean) · [Statement.Towers](../../../Assembly/Statement/Towers.lean) · [Correspondence.Irreducible](../../../../../GaussianModel/FormsAsCovers/Correspondence/Irreducible.lean) · [Frames.ExtendedFrame](ExtendedFrame.lean) · [Eigenforms.Inputs](../../../../../Results/Clauses/AutomorphicForms/Eigenforms/Inputs.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Statements | 2 | [Frames/ExtendedFrame](ExtendedFrame.lean) → [Conjunction/ConditionalTheorem](../../Statements/Conjunction/ConditionalTheorem.lean) |
 | GaloisRepresentations | 1 | [Frames/RationalFrame](RationalFrame.lean) → [ArtinType/UnitaryParameter](../../GaloisRepresentations/ArtinType/UnitaryParameter.lean) |
 | Results | 1 | [Frames/BaseChangeFrame](BaseChangeFrame.lean) → [Eigenforms/Inputs](../../../../../Results/Clauses/AutomorphicForms/Eigenforms/Inputs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

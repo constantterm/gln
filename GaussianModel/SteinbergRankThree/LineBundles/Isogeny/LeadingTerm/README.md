@@ -16,17 +16,52 @@ One exit from this directory is [StandardTwistTori](StandardTwistTori.lean), imp
 
 [LeadingTerm/StandardTwistTori](StandardTwistTori.lean) → [Isogeny/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [StandardTwistTori.lean](StandardTwistTori.lean#L11) at line 11
+## Statement of `mem_solutions`
 
-~~~lean
-theorem TwistData₂.IsStandard.leading (h : D.IsStandard) : D.toTwist.Leading := by
-~~~
+In this directory, [LeadingTerm.AdditionLaw](AdditionLaw.lean#L65) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwistedLatticeDimensions.lean](TwistedLatticeDimensions.lean#L105) at line 105
+- $\lbrace L : \mathsf{Jets} \thinspace K \thinspace P \rbrace$
 
-~~~lean
-theorem count_halves {l : List B} (n : l.Nodup) (u : ∀ b, b ∈ l) :
-~~~
+- $\lbrace y \thinspace s \rbrace$
+
+Here $\mathbf{N1}$ denotes `UnitBallSubring`.
+
+The conclusion is
+
+$$
+s \in D . \mathsf{solutions} \thinspace ( \mathbf{N1}_{6} \thinspace K ) \thinspace L \thinspace y \leftrightarrow \forall b , D . \mathsf{eqn} \thinspace L \thinspace y \thinspace b \thinspace s = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_solutions
+    {L : Jets K P}
+    {y s} :
+    s ∈ D.solutions (UnitBallSubring₆ K) L y ↔ ∀ b, D.eqn L y b s = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Homogeneous"]
+    m1["AdditionLaw"]
+    m2["Lemmas"]
+    m3["CommutingPoints"]
+    m4["TwistedLatticeDimensions"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LeadingTerm.Homogeneous](Homogeneous.lean) · [LeadingTerm.AdditionLaw](AdditionLaw.lean) · [Twist.Lemmas](../Twist/Lemmas.lean) · [Twist.CommutingPoints](../Twist/CommutingPoints.lean) · [LeadingTerm.TwistedLatticeDimensions](TwistedLatticeDimensions.lean)
 
 ## Files here
 
@@ -68,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Picard | 3 | [LeadingTerm/StandardTwistTori](StandardTwistTori.lean) → [Invariants/Main](../../../Picard/WildClass/Trees/Invariants/Main.lean) |
 | Main.lean | 1 | [LeadingTerm/StandardTwistTori](StandardTwistTori.lean) → [Isogeny/Main](../Main.lean) |
 | Product | 1 | [LeadingTerm/TwistedLatticeDimensions](TwistedLatticeDimensions.lean) → [Signs/PencilDegree](../../Product/Signs/PencilDegree.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

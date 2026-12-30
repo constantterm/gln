@@ -16,17 +16,50 @@ One exit from this directory is [MaxContactBody](MaxContactBody.lean), imported 
 
 [OrderReduction/MaxContactBody](MaxContactBody.lean) → [Isolation/ChartInputs](../../Isolation/ChartInputs.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MaxContactBody.lean](MaxContactBody.lean#L227) at line 227
+## Statement of `ne_top_of_mem_deleteUnits`
 
-~~~lean
-theorem body_of_coSupport_eq_empty (hinv : IsoInvariance.{u}) (T : MarkedTriple.{u})
-~~~
+In this directory, [OrderReduction.SmoothFunctorialityDeletion](SmoothFunctorialityDeletion.lean#L456) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IsoTransportSeq.lean](IsoTransportSeq.lean#L269) at line 269
+- $\lbrace X : \mathsf{Scheme} . \lbrace u \rbrace \rbrace$
 
-~~~lean
-theorem of_equiv_target {S X : Scheme.{u}} (j : S ⟶ X) [IsClosedImmersion j]
-~~~
+- $( L : \mathsf{List} \thinspace X . \mathsf{IdealSheafData} )$
+
+The conclusion is
+
+$$
+\forall D \in \mathsf{deleteUnits} \thinspace L , D \ne \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ne_top_of_mem_deleteUnits
+    {X : Scheme.{u}}
+    (L : List X.IdealSheafData) :
+    ∀ D ∈ deleteUnits L, D ≠ ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MaxContactBody"]
+    m1["SmoothFunctoriality<br/>Deletion"]
+    m2["CorrectnessGeomInputs"]
+    m3["MaxContact<br/>BoundarySeparation"]
+    m4["OrderRedBodyAssembly"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[OrderReduction.MaxContactBody](MaxContactBody.lean) · [OrderReduction.SmoothFunctorialityDeletion](SmoothFunctorialityDeletion.lean) · [OrderReduction.CorrectnessGeomInputs](CorrectnessGeomInputs.lean) · [OrderReduction.MaxContactBoundarySeparation](MaxContactBoundarySeparation.lean) · [OrderReduction.OrderRedBodyAssembly](OrderRedBodyAssembly.lean)
 
 ## Files here
 
@@ -114,5 +147,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Isolation | 3 | [OrderReduction/MaxContactBody](MaxContactBody.lean) → [Isolation/ChartInputs](../../Isolation/ChartInputs.lean) |
 | MarkedOrderReduction | 3 | [OrderReduction/MaxContactBody](MaxContactBody.lean) → [MarkedOrderReduction/MonomialResidualCore](../MarkedOrderReduction/MonomialResidualCore.lean) |
 | Resolution | 3 | [OrderReduction/MaxContactBody](MaxContactBody.lean) → [Resolution/AffineCentersSing](../../Resolution/AffineCentersSing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

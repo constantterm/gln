@@ -16,17 +16,50 @@ One exit from this directory is [Defs](Defs.lean), imported by [BlockStrata/Radi
 
 [Fibres/Defs](Defs.lean) → [Radical/RationalRadical](../Radical/RationalRadical.lean) → … 19 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L17) at line 17
+## Statement of `cls_nil`
 
-~~~lean
-@[simp] theorem cosetTruncation_apply (Z : Set (G ⧸ H)) (f : G → W) (a : G) : cosetTruncation (R := R) Z f a = if (a : G ⧸ H) ∈ Z then f a else 0 := by
-~~~
+In this directory, [Fibres.Classes](Classes.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SemilinearPower.lean](SemilinearPower.lean#L11) at line 11
+- $( U : \mathbf{N1} \thinspace \Lambda )$
 
-~~~lean
-theorem fib_pow {p g₀ : ℕ} [Fact p.Prime] {R Δ I Q W₀ : Type} [CommRing R] [CommGroup Δ] [MulAction Δ I]
-~~~
+- $( \xi )$
+
+Here $\mathbf{N1}$ denotes `CompactOpenOverlattice`.
+
+The conclusion is
+
+$$
+\mathsf{cls} \thinspace q \thinspace U \thinspace \xi \thinspace [ ] = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cls_nil
+    (U : CompactOpenOverlattice Λ)
+    (ξ) :
+    cls q U ξ [] = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CubesAndLattices"]
+    m1["Classes"]
+    m2["CycleClasses"]
+    m3["SemilinearPower"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Fibres.CubesAndLattices](CubesAndLattices.lean) · [Fibres.Classes](Classes.lean) · [Fibres.CycleClasses](CycleClasses.lean) · [Fibres.SemilinearPower](SemilinearPower.lean)
 
 ## Files here
 
@@ -64,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Radical | 3 | [Fibres/Defs](Defs.lean) → [Radical/RationalRadical](../Radical/RationalRadical.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

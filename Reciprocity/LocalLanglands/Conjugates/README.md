@@ -16,17 +16,51 @@ One exit from this directory is [FixedLine](FixedLine.lean), imported by [Gaussi
 
 [Conjugates/FixedLine](FixedLine.lean) → [RankTwo/ClozelConjugation](../../../GaussianModel/RankTwo/ClozelConjugation.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [FixedLine.lean](FixedLine.lean#L96) at line 96
+## Statement of `fixes_rationalityField`
 
-~~~lean
-theorem line : St_line := fun _ _ _ _ _ hρ h => ⟨fun _ => h.unique, fun _ _ hρ' => ⟨h.aut, h.isAutC hρ hρ'⟩, h.definedOver hρ⟩
-~~~
+In this directory, [Conjugates.Main](Main.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L91) at line 91
+- $( h : \mathsf{IsAutC} \thinspace \gamma \thinspace \rho \thinspace \rho )$
 
-~~~lean
-theorem global_of (S : AutomorphicRepresentationsGL.SupercuspidalCorrespondenceExists) (rc : AlgebraicFormsAreArithmetic) (par : St_parameters) (all : St_all) (loc : Local) (fin : St_finitePart)
-~~~
+Here $\mathbf{N1}$ denotes `rationalityField`.
+
+The conclusion is
+
+$$
+\forall a \in \mathbf{N1} \thinspace \rho , \gamma \thinspace a = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fixes_rationalityField
+    (h : IsAutC γ ρ ρ) :
+    ∀ a ∈ rationalityField ρ, γ a = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Propositions"]
+    m1["Main"]
+    m2["NonvanishingRightOfHalf"]
+    m3["GelfandKazhdan"]
+    m4["ClozelConjugation"]
+    m5["IsobaricSums"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Conjugates.Propositions](Propositions.lean) · [Conjugates.Main](Main.lean) · [RankinSelbergData.NonvanishingRightOfHalf](../../../Functoriality/SmallRank/LFunctions/RankinSelbergData/NonvanishingRightOfHalf.lean) · [GenericRepresentations.GelfandKazhdan](../../../Functoriality/SmallRank/PadicGroups/GenericRepresentations/GelfandKazhdan.lean) · [RankTwo.ClozelConjugation](../../../GaussianModel/RankTwo/ClozelConjugation.lean) · [Rationality.IsobaricSums](../../../Results/AllFields/Rationality/IsobaricSums.lean)
 
 ## Files here
 
@@ -73,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GaussianModel | 14 | [Conjugates/BernsteinZelevinsky](BernsteinZelevinsky.lean) → [RankTwo/ClozelConjugation](../../../GaussianModel/RankTwo/ClozelConjugation.lean) |
 | Results | 14 | [Conjugates/BernsteinZelevinsky](BernsteinZelevinsky.lean) → [Rationality/LanglandsClassification](../../../Results/AllFields/Rationality/LanglandsClassification.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

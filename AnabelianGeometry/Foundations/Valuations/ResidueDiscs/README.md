@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [TraceFormula/Pic
 
 [ResidueDiscs/Main](Main.lean) → [PicardTorsion/Main](../../TraceFormula/PicardTorsion/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `lt_one_iff`
 
-~~~lean
-theorem t5_holds : ConstantPlacesFixed → KummerElementValuation :=
-~~~
+In this directory, [ResidueDiscs.PrincipalUnits](PrincipalUnits.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaussRingUnits.lean](GaussRingUnits.lean#L20) at line 20
+- $\lbrace z : A \rbrace$
 
-~~~lean
-theorem gauss_unit_reduction_on_residue_disc {E : Type} [Field E] {O : ValuationSubring E} {F : Type} [Field F]
-~~~
+- $( \mathsf{hz} : z \ne 0 )$
+
+The conclusion is
+
+$$
+O . \mathsf{valuation} \thinspace z \lt 1 \leftrightarrow z^{-1} \notin O
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lt_one_iff
+    {z : A}
+    (hz : z ≠ 0) :
+    O.valuation z < 1 ↔ z⁻¹ ∉ O
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PrincipalUnits"]
+    m1["TameValue"]
+    m2["TameInertia"]
+    m3["Main"]
+    m0 --> m1
+    m0 --> m2
+    m1 --> m3
+```
+
+[ResidueDiscs.PrincipalUnits](PrincipalUnits.lean) · [ResidueDiscs.TameValue](TameValue.lean) · [ResidueDiscs.TameInertia](TameInertia.lean) · [ResidueDiscs.Main](Main.lean)
 
 ## Files here
 
@@ -81,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Curves | 2 | [ResidueDiscs/GaussRingUnits](GaussRingUnits.lean) → [ConstantReduction/ResidueDisc](../../Curves/ConstantReduction/ResidueDisc.lean) |
 | TraceFormula | 1 | [ResidueDiscs/Main](Main.lean) → [PicardTorsion/Main](../../TraceFormula/PicardTorsion/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

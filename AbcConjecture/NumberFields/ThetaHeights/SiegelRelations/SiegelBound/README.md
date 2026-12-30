@@ -16,17 +16,47 @@ One exit from this directory is [CuspDecay](CuspDecay.lean), imported by [Siegel
 
 [SiegelBound/CuspDecay](CuspDecay.lean) → [Statements/Main](../Statements/Main.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CuspDecay.lean](CuspDecay.lean#L250) at line 250
+## Statement of `totalDegree_oneAddSumSqPow`
 
-~~~lean
-theorem siegelCuspDecayStepOf_holds : SiegelCuspDecayStepOf := by
-~~~
+In this directory, [SiegelBound.ThetaFunctionDominance](ThetaFunctionDominance.lean#L73) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DimensionBound.lean](DimensionBound.lean#L179) at line 179
+- $( g \thinspace d : \mathbb{N} )$
 
-~~~lean
-public theorem siegelDimensionBoundOfVanishing_holds : SiegelDimensionBoundOfVanishing := by
-~~~
+The conclusion is
+
+$$
+( \mathsf{oneAddSumSqPow} \thinspace g \thinspace d ) . \mathsf{totalDegree} \le 2 \cdot d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem totalDegree_oneAddSumSqPow
+    (g d : ℕ) :
+    (oneAddSumSqPow g d).totalDegree ≤ 2 * d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LatticeSumDominance"]
+    m1["ThetaFunctionDominance"]
+    m2["Main"]
+    m3["LatticeGaussianTail"]
+    m4["GoodLevel"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ReducedForms.LatticeSumDominance](../ReducedForms/LatticeSumDominance.lean) · [SiegelBound.ThetaFunctionDominance](ThetaFunctionDominance.lean) · [Statements.Main](../Statements/Main.lean) · [PoissonSummation.LatticeGaussianTail](../PoissonSummation/LatticeGaussianTail.lean) · [ThetaHeightComparison.GoodLevel](../../../../../ZilberPink/Siegel/ThetaHeightComparison/GoodLevel.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Statements | 9 | [SiegelBound/CuspDecay](CuspDecay.lean) → [Statements/Main](../Statements/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

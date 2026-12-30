@@ -16,11 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [DeformationCompo
 
 [ProductOfFamilies/Main](Main.lean) → [Components/ProductFamily](../../DeformationComponents/Components/ProductFamily.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L174) at line 174
+## Statement of `toPoint_surjective`
 
-~~~lean
-theorem main {E : PField p} (X : Dom E) (hX : ArtinAllFieldsProofs.CrystallinePath.GeomIrr X) (I : Type) [Finite I] :
-~~~
+In this directory, [ProductOfFamilies.Main](Main.lean#L109) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( x : \mathbf{N1} . \mathsf{Pt} \thinspace ( \mathsf{cn} \thinspace X \thinspace \mathsf{hX} ) )$
+
+Here $\mathbf{N1}$ denotes `PolarisedDeformation`.
+
+The conclusion is
+
+$$
+\exists b : X . \mathsf{Pt} , \mathsf{toP} \thinspace \mathsf{hX} \thinspace b = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem toPoint_surjective
+    (x : PolarisedDeformation.Pt (cn X hX)) :
+    ∃ b : X.Pt, toP hX b = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IrreducibleProducts"]
+    m1["Main"]
+    m2["DomainFamilies"]
+    m3["Component"]
+    m4["ProductFamily"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PatchingAlgebra.IrreducibleProducts](../../../../Functoriality/SmallRank/Algebra/PatchingAlgebra/IrreducibleProducts.lean) · [ProductOfFamilies.Main](Main.lean) · [Automorphy.DomainFamilies](../../../AllFields/EveryField/Automorphy/DomainFamilies.lean) · [Statements.Component](../../DeformationComponents/Statements/Component.lean) · [Components.ProductFamily](../../DeformationComponents/Components/ProductFamily.lean)
 
 ## Files here
 
@@ -47,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 1 | [ProductOfFamilies/Main](Main.lean) → [Components/ProductFamily](../../DeformationComponents/Components/ProductFamily.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [Part03](Part03.lean), imported by [Assembly/Gro
 
 [GrothendieckTeichmuller/Part03](Part03.lean) → [GrothendieckTeichmuller/Main](../../Assembly/GrothendieckTeichmuller/Main.lean) → [Ihara/IharaIsomorphism](../../../TeichmullerForms/Ihara/IharaIsomorphism.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part03.lean](Part03.lean#L92) at line 92
+## Statement of `sl`
 
-~~~lean
-theorem all_of (a : BraidActionFacts) (b : BraidRepresentationFacts) (c : ArtinCoxeterFacts) (p1 : P1.All) (p2 : FreeProfiniteGroupLemmas.All) (p3 : ModuliFrameLemmas.All)
-~~~
+In this directory, [GrothendieckTeichmuller.Part04](Part04.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part04.lean](Part04.lean#L173) at line 173
+- $\lbrace g \thinspace a \thinspace a^{\prime} : G \rbrace$
 
-~~~lean
-theorem d2 : BraidActionImplication1 := by
-~~~
+- $( h : g \cdot a = a^{\prime} \cdot g )$
+
+The conclusion is
+
+$$
+g \cdot \mathsf{lm} \thinspace \mu \thinspace a = \mathsf{lm} \thinspace \mu \thinspace a^{\prime} \cdot g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sl
+    {g a a' : G}
+    (h : g * a = a' * g) :
+    g * lm μ a = lm μ a' * g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["Part04"]
+    m2["Main"]
+    m3["Part07"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[GrothendieckTeichmuller.Part01](Part01.lean) · [GrothendieckTeichmuller.Part04](Part04.lean) · [GrothendieckTeichmuller.Main](../../Assembly/GrothendieckTeichmuller/Main.lean) · [BraidRelations.Part07](../../GroupTheory/BraidRelations/Part07.lean)
 
 ## Files here
 
@@ -63,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 4 | [GrothendieckTeichmuller/Part03](Part03.lean) → [GrothendieckTeichmuller/Main](../../Assembly/GrothendieckTeichmuller/Main.lean) |
 | FundamentalGroups | 3 | [GrothendieckTeichmuller/Part01](Part01.lean) → [Marking/Statement](../../FundamentalGroups/Marking/Statement.lean) |
 | Injectivity | 1 | [GrothendieckTeichmuller/Part05](Part05.lean) → [Injectivity/Part08](../Injectivity/Part08.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

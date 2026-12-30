@@ -16,17 +16,50 @@ One exit from this directory is [Square/FactorSteps/BothFactors](Square/FactorSt
 
 [FactorSteps/BothFactors](Square/FactorSteps/BothFactors.lean) → [MainTheorem/TorsionBound](../../MainTheorem/TorsionBound.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Square/FactorSteps/BothFactors.lean](Square/FactorSteps/BothFactors.lean#L140) at line 140
+## Statement of `bounded_class`
 
-~~~lean
-theorem HasSteps.hasBlurs (steps : HasSteps G) (five : EventuallyOnAllWings G fun _ _ _ _ _ _ w => Short.HasFive w) : ∀ᶠ C : Choices G in Main.choices G, ∀ᶠ A in atlases C.toScene,
-~~~
+In this directory, [Wild.HeckeRecurrence](HeckeRecurrence.lean#L77) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Square/Main.lean](Square/Main.lean#L8) at line 8
+- $\lbrace \Omega \rbrace$
 
-~~~lean
-theorem hasSteps (G : Main.Given) : HasSteps G := HasStep.hasSteps fun _ _ _ _ _ _ _ _ D rich alone slack =>
-~~~
+- $( \mathsf{node} : \mathsf{IsNode} \thinspace \Omega \thinspace Z )$
+
+The conclusion is
+
+$$
+\mathsf{Summit} . \mathsf{Hecke} . \mathsf{IsClass} \thinspace d \thinspace Z \thinspace \Phi \to \Phi \in \mathsf{bounded} \thinspace d \thinspace Z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bounded_class
+    {Ω}
+    (node : IsNode Ω Z) :
+    Summit.Hecke.IsClass d Z Φ → Φ ∈ bounded d Z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HeckeFiniteness"]
+    m1["HeckeRecurrence"]
+    m2["RoundLatticeTruncation"]
+    m3["NearNullDecomposition"]
+    m4["NullRates"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Wild.HeckeFiniteness](HeckeFiniteness.lean) · [Wild.HeckeRecurrence](HeckeRecurrence.lean) · [Boundary.RoundLatticeTruncation](../../Boundary/RoundLatticeTruncation.lean) · [GoodPrime.NearNullDecomposition](../LongSheaves/GoodPrime/NearNullDecomposition.lean) · [Wild.NullRates](NullRates.lean)
 
 ## Subdirectories
 
@@ -87,5 +120,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LongSheaves | 10 | [FactorSteps/BothFactors](Square/FactorSteps/BothFactors.lean) → [SheafSequences/ComparisonHypotheses](../LongSheaves/SheafSequences/ComparisonHypotheses.lean) |
 | Local | 7 | [Wild/BandUnits](BandUnits.lean) → [HalfBall/BumpOrder](../Local/Subquotient/Boxes/HalfBall/BumpOrder.lean) |
 | Diagonal | 6 | [HalvesExistence/BaseEnlargement](Square/HalvesExistence/BaseEnlargement.lean) → [RelativeFreeModule/BaseSections](../../Diagonal/RelativeFreeModule/BaseSections.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

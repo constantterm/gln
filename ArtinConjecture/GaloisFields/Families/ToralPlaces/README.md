@@ -16,17 +16,55 @@ One exit from this directory is [Torality](Torality.lean), imported by [LinearMe
 
 [ToralPlaces/Torality](Torality.lean) → [Assembly/Tower](../../../SolubleLayers/LinearMethod/Assembly/Tower.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Torality.lean](Torality.lean#L137) at line 137
+## Statement of `one_mul_apply`
 
-~~~lean
-theorem ArtinGalois.BaseChangeFormConverse.torality_holds : ArtinGalois.BaseChangeFormConverse.ToralPlacesOfBaseChangeConverse := by
-~~~
+In this directory, [ToralPlaces.LocalSum](LocalSum.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DiamondCongruences.lean](DiamondCongruences.lean#L98) at line 98
+- $\lbrace x : \mathbf{N1} . \mathsf{LF} \rbrace$
 
-~~~lean
-theorem core (h8 : ArtinGalois.Fam.BlockPolynomialsStatement) (hB : ArtinGalois.ZW.Fits Bz) (Sl : Slice a b)
-~~~
+- $( U : \mathsf{WD} \thinspace x \thinspace 1 )$
+
+- $( a \thinspace b : x . W )$
+
+Here $\mathbf{N1}$ denotes `LocalCorrespondence`.
+
+The conclusion is
+
+$$
+U . \rho \thinspace ( a \cdot b ) \thinspace 0 \thinspace 0 = U . \rho \thinspace a \thinspace 0 \thinspace 0 \cdot U . \rho \thinspace b \thinspace 0 \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_mul_apply
+    {x : LocalCorrespondence.LF}
+    (U : WD x 1)
+    (a b : x.W) :
+    U.ρ (a * b) 0 0 = U.ρ a 0 0 * U.ρ b 0 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnramifiedExtensions"]
+    m1["LocalSum"]
+    m2["Weil"]
+    m3["RestrictionOfSums"]
+    m4["DiamondCongruences"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[WeilDeligne.UnramifiedExtensions](../../GaloisRepresentations/WeilDeligne/UnramifiedExtensions.lean) · [ToralPlaces.LocalSum](LocalSum.lean) · [ZetaCocycles.Weil](../../../SolubleLayers/ZetaCocycles/Weil.lean) · [CyclicTowerBaseChange.RestrictionOfSums](../../AutomorphicForms/CyclicTowerBaseChange/RestrictionOfSums.lean) · [ToralPlaces.DiamondCongruences](DiamondCongruences.lean)
 
 ## Files here
 
@@ -58,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [ToralPlaces/Torality](Torality.lean) → [Assembly/Tower](../../../SolubleLayers/LinearMethod/Assembly/Tower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

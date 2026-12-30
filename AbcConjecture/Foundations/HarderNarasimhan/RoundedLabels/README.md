@@ -16,17 +16,53 @@ One exit from this directory is [LimitLemmas](LimitLemmas.lean), imported by [Fo
 
 [RoundedLabels/LimitLemmas](LimitLemmas.lean) → [HarderNarasimhan/FiberContinuity](../FiberContinuity.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LimitLemmas.lean](LimitLemmas.lean#L36) at line 36
+## Statement of `exists_node`
 
-~~~lean
-theorem intLab_degen {M' : FiniteLengthSystem.{0} K} (d : FiniteLengthSystem.Degen M M') {z : M.F} {R : ℕ} (h : IsIntegerLabel z R) :
-~~~
+In this directory, [RoundedLabels.Level](Level.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Level.lean](Level.lean#L116) at line 116
+- $\lbrace N : \mathsf{Finset} \thinspace ( \mathsf{OnePoint} \thinspace K ) \rbrace$
 
-~~~lean
-theorem hInf_step_mem {𝒟 : Set (Lat M)} (top : ⊤ ∈ 𝒟) (bot : ⊥ ∈ 𝒟) (closed : ValLat.cl 𝒟 ⊆ 𝒟)
-~~~
+- $\lbrace w : \mathsf{OnePoint} \thinspace K \rbrace$
+
+- $( \mathsf{hw} : w \in N )$
+
+The conclusion is
+
+$$
+\exists v , \mathsf{node} \thinspace N \thinspace v = w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_node
+    {N : Finset (OnePoint K)}
+    {w : OnePoint K}
+    (hw : w ∈ N) :
+    ∃ v, node N v = w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Finite"]
+    m1["Level"]
+    m2["GradingInvariants"]
+    m3["FiberLaws"]
+    m4["LimitLemmas"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Filtrations.Finite](../../Preliminaries/Filtrations/Finite.lean) · [RoundedLabels.Level](Level.lean) · [Filtrations.GradingInvariants](../../Preliminaries/Filtrations/GradingInvariants.lean) · [HarderNarasimhan.FiberLaws](../FiberLaws.lean) · [RoundedLabels.LimitLemmas](LimitLemmas.lean)
 
 ## Files here
 
@@ -53,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FiberContinuity.lean | 1 | [RoundedLabels/LimitLemmas](LimitLemmas.lean) → [HarderNarasimhan/FiberContinuity](../FiberContinuity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

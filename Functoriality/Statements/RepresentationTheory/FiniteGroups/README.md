@@ -16,17 +16,49 @@ One exit from this directory is [ArtinPoleFormula](ArtinPoleFormula.lean), impor
 
 [FiniteGroups/ArtinPoleFormula](ArtinPoleFormula.lean) → [ArtinFamilies/InductionMatching](../../GaloisRepresentations/ArtinFamilies/InductionMatching.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ArtinPoleFormula.lean](ArtinPoleFormula.lean#L400) at line 400
+## Statement of `hom_sing_triv`
 
-~~~lean
-theorem artin_galoisType_pairing_formula : TransferCuspidality.CuspidalityInputs → TransferCuspidality.ClassFunctionMatching → TransferCuspidality.ArtinPoleOrderFormula → TransferCuspidality.ArtinGalois…
-~~~
+In this directory, [FiniteGroups.ArtinPoleFormula](ArtinPoleFormula.lean#L141) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InducedRepresentations.lean](InducedRepresentations.lean#L321) at line 321
+- $( c : \mathsf{Pl} \thinspace K \to \mathbb{C} )$
 
-~~~lean
-theorem induced_representation_exists : InducedRepresentationExists := InducedRepBlockMatrices.induced_representation_exists_aux
-~~~
+The conclusion is
+
+$$
+\mathsf{hom} \thinspace ( \mathsf{sing} \thinspace c ) \thinspace \mathsf{triv} = \mathsf{sing} \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hom_sing_triv
+    (c : Pl K → ℂ) :
+    hom (sing c) triv = sing c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["ArtinPoleFormula"]
+    m2["Lemmas"]
+    m3["PrimeBaseChange"]
+    m4["InductionMatching"]
+    m5["Mackey"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[WeilDeligne.Statement](../../../SmallRank/GaloisRepresentations/WeilDeligne/Statement.lean) · [FiniteGroups.ArtinPoleFormula](ArtinPoleFormula.lean) · [Compatibility.Lemmas](../../../../ForMathlib/Compatibility/Lemmas.lean) · [Cuspidality.PrimeBaseChange](../../Statements/Cuspidality/PrimeBaseChange.lean) · [ArtinFamilies.InductionMatching](../../GaloisRepresentations/ArtinFamilies/InductionMatching.lean) · [CuspidalityCriteria.Mackey](../../../AdmissibleClasses/CuspidalityCriteria/Mackey.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GaloisRepresentations | 4 | [FiniteGroups/ArtinPoleFormula](ArtinPoleFormula.lean) → [ArtinFamilies/InductionMatching](../../GaloisRepresentations/ArtinFamilies/InductionMatching.lean) |
 | AdmissibleClasses | 1 | [FiniteGroups/ArtinPoleFormula](ArtinPoleFormula.lean) → [CuspidalityCriteria/Mackey](../../../AdmissibleClasses/CuspidalityCriteria/Mackey.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

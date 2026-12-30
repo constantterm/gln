@@ -16,17 +16,65 @@ One exit from this directory is [TameDefs](TameDefs.lean), imported by [Represen
 
 [SenTheory/TameDefs](TameDefs.lean) → [Eigenfunctions/EigenvalueSum](../Eigenfunctions/EigenvalueSum.lean) → … 3 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [TameDefs.lean](TameDefs.lean#L13) at line 13
+## Statement of `tw`
 
-~~~lean
-def IsTameOpenInertiaSubgroupAtEveryPrime : Prop := 2 ≤ p ∧ IsOpen (T : Set (padicInertiaSubgroup p)) ∧ ¬ p ∣ T.index ∧ ∀ s : T, (p : ℤ_[p]) ∣ (cH s : ℤ_[p]) - 1
-~~~
+In this directory, [SenTheory.SenOperator](SenOperator.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CyclotomicDecomposition.lean](CyclotomicDecomposition.lean#L130) at line 130
+- $\lbrace R : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem l1_holds_atEveryPrime : SmallConstantsOnTowerAtEveryPrime := by
-~~~
+- $[ \mathsf{Ring} \thinspace R ]$
+
+- $\lbrace T \thinspace T^{\prime} \thinspace P \thinspace Q \thinspace A \thinspace B : R \rbrace$
+
+- $( a : T \cdot P = P \cdot A )$
+
+- $( b : T^{\prime} \cdot Q = Q \cdot B )$
+
+- $( c : \mathsf{Commute} \thinspace A \thinspace Q )$
+
+- $( d : \mathsf{Commute} \thinspace P \thinspace T^{\prime} )$
+
+The conclusion is
+
+$$
+( T + T^{\prime} ) \cdot ( P \cdot Q ) = P \cdot Q \cdot ( A + B )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tw
+    {R : Type}
+    [Ring R]
+    {T T' P Q A B : R}
+    (a : T * P = P * A)
+    (b : T' * Q = Q * B)
+    (c : Commute A Q)
+    (d : Commute P T') :
+    (T + T') * (P * Q) = P * Q * (A + B)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrattiniTrivialAction"]
+    m1["SenOperator"]
+    m2["Descent"]
+    m3["Products"]
+    m4["Part03"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Statements.FrattiniTrivialAction](../../Statements/FrattiniTrivialAction.lean) · [SenTheory.SenOperator](SenOperator.lean) · [SenOperator.Descent](../../SenTheory/SenOperator/Descent.lean) · [SenOperator.Products](../../SenTheory/SenOperator/Products.lean) · [Assembly.Part03](../Assembly/Part03.lean)
 
 ## Files here
 
@@ -63,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 4 | [SenTheory/CyclotomicDecomposition](CyclotomicDecomposition.lean) → [Assembly/Part03](../Assembly/Part03.lean) |
 | Eigenfunctions | 1 | [SenTheory/TameDefs](TameDefs.lean) → [Eigenfunctions/EigenvalueSum](../Eigenfunctions/EigenvalueSum.lean) |
 | IrreducibleLayers | 1 | [SenTheory/TameDefs](TameDefs.lean) → [IrreducibleLayers/NormalisedGroupStatements](../../../IrreducibleLayers/NormalisedGroupStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

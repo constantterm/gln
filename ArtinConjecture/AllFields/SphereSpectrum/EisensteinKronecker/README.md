@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [SphereSpectrum/S
 
 [EisensteinKronecker/Main](Main.lean) → [SphereTwists/Main](../SphereTwists/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L103) at line 103
+## Statement of `lb_eq`
 
-~~~lean
-theorem exists_alpha [Nonempty J] : let a := prodAct (affAct (r := dual) (half X.conn)) ((glAct (half (ArtinAllFields.Cx.wild p E \ X.conn))).comp TwistedAffineMap.lin)
-~~~
+In this directory, [EisensteinKronecker.JoinClass](JoinClass.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L11) at line 11
+- $\lbrace v : J \to E \rbrace$
 
-~~~lean
-def glAct : GL J E →* (J → 𝔟) ≃ₜ (J → 𝔟) := mkAct (fun γ => mat 𝔟 γ.val) mat_one (fun _ _ _ => (mat_mat _ _ _).symm) fun _ => map_continuous _
-~~~
+- $\lbrace w : \mathsf{Vec} \thinspace E \thinspace J \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{lb} \thinspace v = \mathsf{some} \thinspace ( \mathsf{some} \thinspace w ) \leftrightarrow v = w . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lb_eq
+    {v : J → E}
+    {w : Vec E J} :
+    lb v = some (some w) ↔ v = w.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["JoinDefs"]
+    m1["JoinClass"]
+    m2["AbsoluteClass"]
+    m3["Lemmas"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[EisensteinKronecker.JoinDefs](JoinDefs.lean) · [EisensteinKronecker.JoinClass](JoinClass.lean) · [PerfectRings.AbsoluteClass](../PerfectRings/AbsoluteClass.lean) · [PerfectRings.Lemmas](../PerfectRings/Lemmas.lean) · [EisensteinKronecker.Main](Main.lean)
 
 ## Subdirectories
 
@@ -79,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SphereTwists | 5 | [EisensteinKronecker/Main](Main.lean) → [SphereTwists/Main](../SphereTwists/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

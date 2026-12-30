@@ -16,17 +16,49 @@ One exit from this directory is [Defs](Defs.lean), imported by [WittJets/LevelOp
 
 [GradedStructure/Defs](Defs.lean) → [LevelOperators/FineFunctions](../../WittJets/LevelOperators/FineFunctions.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L16) at line 16
+## Statement of `im_le_iff`
 
-~~~lean
-structure PreSL2Structure (M : FiniteLengthSystem.{0} K) extends IntGrading M where
-~~~
+In this directory, [GradedStructure.IntegerGradings](IntegerGradings.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Contact.lean](Contact.lean#L31) at line 31
+- $( \mathsf{he} : e \cdot e = e )$
 
-~~~lean
-theorem contact_of_contact (G : IntGrading M) (P : ℤ → M.Sub Unit) (anti : Antitone P)
-~~~
+The conclusion is
+
+$$
+\mathsf{im} \thinspace f \le \mathsf{im} \thinspace e \leftrightarrow e \cdot f = f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem im_le_iff
+    (he : e * e = e) :
+    im f ≤ im e ↔ e * f = f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DirectSum"]
+    m1["IntegerGradings"]
+    m2["EndomorphismImages"]
+    m3["Tails"]
+    m4["Defs"]
+    m5["Cells"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[HarderNarasimhan.DirectSum](../../HarderNarasimhan/DirectSum.lean) · [GradedStructure.IntegerGradings](IntegerGradings.lean) · [DefinableSubmodules.EndomorphismImages](../../Preliminaries/DefinableSubmodules/EndomorphismImages.lean) · [GradingTails.Tails](../../HarderNarasimhan/GradingTails/Tails.lean) · [GradedStructure.Defs](Defs.lean) · [CellCalculus.Cells](../../WittJets/LevelOperators/CellCalculus/Cells.lean)
 
 ## Files here
 
@@ -70,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | WittJets | 7 | [GradedStructure/Defs](Defs.lean) → [LevelOperators/FineFunctions](../../WittJets/LevelOperators/FineFunctions.lean) |
 | TripodFiberFormula.lean | 4 | [GradedStructure/Atomless](Atomless.lean) → [JetTheory/TripodFiberFormula](../TripodFiberFormula.lean) |
 | Level.lean | 1 | [GradedStructure/DigitChart](DigitChart.lean) → [JetTheory/Level](../Level.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

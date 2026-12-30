@@ -16,17 +16,52 @@ One exit from this directory is [UnitaryVanishing/GroupCohomologyStatement](Unit
 
 [UnitaryVanishing/GroupCohomologyStatement](UnitaryVanishing/GroupCohomologyStatement.lean) → [MiddleDegreeVanishing/Vanishing](../Statements/MiddleDegreeVanishing/Vanishing.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [UnitaryVanishing/GroupCohomologyStatement.lean](UnitaryVanishing/GroupCohomologyStatement.lean#L14) at line 14
+## Statement of `intMem`
 
-~~~lean
-def IsUniformiserDiagonal {E : Type} [Field E] [NumberField E] (w : AdelicSymplecticBasics.Pl E) (i : ℕ) (δ : GL (Fin (2 * Rank.r)) (AdelicSymplecticBasics.Fv E w)) : Prop :=
-~~~
+In this subtree, [NearbyCycleOperators.CuttingOverValuationRing](NearbyCycleOperators/CuttingOverValuationRing.lean#L139) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NearbyCycleOperators/ModelsAndPoints.lean](NearbyCycleOperators/ModelsAndPoints.lean#L1303) at line 1303
+- $\lbrace y : K \rbrace$
 
-~~~lean
-theorem residuePoint_mem_specialFibre (hL : LiftP O K) {A : IntegralModel₂ O K} (x : A.SpecialFibrePoints₂) : x.pt ∈ A.sp := by
-~~~
+- $( \mathsf{hy} : \mathsf{IsIntegral} \thinspace \mathbb{Z} \thinspace y )$
+
+The conclusion is
+
+$$
+\exists a : O , \mathsf{algebraMap} \thinspace O \thinspace K \thinspace a = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem intMem
+    {y : K}
+    (hy : IsIntegral ℤ y) :
+    ∃ a : O, algebraMap O K a = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ModelsAndPoints"]
+    m1["CuttingOverValuationRing"]
+    m2["FiniteMorphismPoints"]
+    m3["GenericPoint<br/>Specialisation"]
+    m4["FunctionalSymmetry"]
+    m5["PointwiseWeights"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[NearbyCycleOperators.ModelsAndPoints](NearbyCycleOperators/ModelsAndPoints.lean) · [NearbyCycleOperators.CuttingOverValuationRing](NearbyCycleOperators/CuttingOverValuationRing.lean) · [NearbyCycleOperators.FiniteMorphismPoints](NearbyCycleOperators/FiniteMorphismPoints.lean) · [NearbyCycleOperators.GenericPointSpecialisation](NearbyCycleOperators/GenericPointSpecialisation.lean) · [MiddleDegreeVanishing.FunctionalSymmetry](MiddleDegreeVanishing/FunctionalSymmetry.lean) · [Correspondences.PointwiseWeights](Correspondences/PointwiseWeights.lean)
 
 ## Subdirectories
 
@@ -65,5 +100,3 @@ theorem residuePoint_mem_specialFibre (hL : LiftP O K) {A : IntegralModel₂ O K
 | Schemes | 7 | [MiddleDegreeVanishing/StalkCriterion](MiddleDegreeVanishing/StalkCriterion.lean) → [SmoothSchemes/EtaleChart](../Schemes/SmoothSchemes/EtaleChart.lean) |
 | AutomorphicForms | 5 | [UnitaryVanishing/GroupCohomologyStatement](UnitaryVanishing/GroupCohomologyStatement.lean) → [Eigensystems/DoubleCosetPushforward](../AutomorphicForms/Eigensystems/DoubleCosetPushforward.lean) |
 | HeckeAlgebras | 5 | [NearbyCycleOperators/ModelsAndPoints](NearbyCycleOperators/ModelsAndPoints.lean) → [OrdinaryCount/CorrespondenceCounts](../HeckeAlgebras/OrdinaryCount/CorrespondenceCounts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

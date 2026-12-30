@@ -16,17 +16,47 @@ One exit from this directory is [ContinuousLattice](ContinuousLattice.lean), imp
 
 [JetLattices/ContinuousLattice](ContinuousLattice.lean) → [Germs/ContinuousJetModels](../../Assembly/Germs/ContinuousJetModels.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ContinuousLattice.lean](ContinuousLattice.lean#L4) at line 4
+## Statement of `mem_integralResidueSubalgebra_iff`
 
-~~~lean
-theorem ArtinGalois.JetResidueLattice.latAsmC_holds : ArtinGalois.JetResidueLattice.LatAsmC := by
-~~~
+In this directory, [JetLattices.AbstractLattice](AbstractLattice.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ContinuousLimitLift.lean](ContinuousLimitLift.lean#L12) at line 12
+- $\lbrace a : A \rbrace$
 
-~~~lean
-theorem continuous_limit_lift_holds : ArtinGalois.JetResidueLattice.ContinuousLatticeAssembly := by
-~~~
+Here $\mathbf{N1}$ denotes `IntegralResidueSubalgebra`.
+
+The conclusion is
+
+$$
+a \in \mathbf{N1} \thinspace O \thinspace A \leftrightarrow \exists o : O , a - \mathsf{algebraMap} \thinspace O \thinspace A \thinspace o \in \mathsf{maximalIdeal} \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_integralResidueSubalgebra_iff
+    {a : A} :
+    a ∈ IntegralResidueSubalgebra O A ↔ ∃ o : O, a - algebraMap O A o ∈ maximalIdeal A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AbstractLattice"]
+    m1["Topologically<br/>NilpotentModule"]
+    m2["ConjugateRestriction"]
+    m3["ResidueScaling"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[JetLattices.AbstractLattice](AbstractLattice.lean) · [JetLattices.TopologicallyNilpotentModule](TopologicallyNilpotentModule.lean) · [JetLattices.ConjugateRestriction](ConjugateRestriction.lean) · [JetLattices.ResidueScaling](ResidueScaling.lean)
 
 ## Files here
 
@@ -71,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 5 | [JetLattices/ContinuousLattice](ContinuousLattice.lean) → [Germs/ContinuousJetModels](../../Assembly/Germs/ContinuousJetModels.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

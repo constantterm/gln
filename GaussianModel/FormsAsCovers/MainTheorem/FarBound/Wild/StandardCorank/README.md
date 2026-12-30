@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Wild/JointIndepe
 
 [StandardCorank/Main](Main.lean) → [JointIndependence/QuotientContinuity](../JointIndependence/QuotientContinuity.lean) → … 16 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L224) at line 224
+## Statement of `Tri.le`
 
-~~~lean
-theorem length_mem {l : Filter I} {w : I → ℝ≥0} {M μ : ℝ} (closed : ∀ ⦃x⦄, (∀ ε > 0, ∃ y ∈ 𝒲, ∀ᶠ i in l, w i * |x i - y i| ≤ ε) → x ∈ 𝒲)
-~~~
+In this directory, [StandardCorank.ConeProduct](ConeProduct.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Pencil.lean](Pencil.lean#L105) at line 105
+- $( t : \mathsf{Tri} \thinspace K \thinspace L \thinspace N )$
 
-~~~lean
-theorem exists_boundary [Module ℝ G] (A : Rich 𝔸) {n : ℕ} (l : r ≤ n) {x} (m : x ∈ 𝒜 (n • 𝔸.h + 𝔸.h)) :
-~~~
+- $( c \thinspace j )$
+
+The conclusion is
+
+$$
+\mathsf{hom} \thinspace L \thinspace c \thinspace j \le \mathsf{hom} \thinspace K \thinspace c \thinspace j + \mathsf{hom} \thinspace N \thinspace c \thinspace j \land \mathsf{hom} \thinspace K \thinspace c \thinspace j \le \mathsf{hom} \thinspace N \thinspace c \thinspace ( j - 1 ) + \mathsf{hom} \thinspace L \thinspace c \thinspace j \land \mathsf{hom} \thinspace N \thinspace c \thinspace j \le \mathsf{hom} \thinspace L \thinspace c \thinspace j + \mathsf{hom} \thinspace K \thinspace c \thinspace ( j + 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Tri.le
+    (t : Tri K L N)
+    (c j) :
+    hom L c j ≤ hom K c j + hom N c j ∧ hom K c j ≤ hom N c (j - 1) + hom L c j ∧ hom N c j ≤ hom L c j + hom K c (j + 1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KernelSize"]
+    m1["ConeProduct"]
+    m2["Rows"]
+    m3["RowFunctor"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[StandardCorank.KernelSize](KernelSize.lean) · [StandardCorank.ConeProduct](ConeProduct.lean) · [Roof.Rows](../../../../QuantitativeTransport/Roof/Rows.lean) · [Ranks.RowFunctor](../../../Robustness/Ranks/RowFunctor.lean) · [StandardCorank.Main](Main.lean)
 
 ## Files here
 
@@ -61,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | JointIndependence | 1 | [StandardCorank/Main](Main.lean) → [JointIndependence/QuotientContinuity](../JointIndependence/QuotientContinuity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [Mean](Mean.lean), imported by [Infinity/Compare
 
 [Complex/Mean](Mean.lean) → [Compare/Ranks](../Infinity/Compare/Ranks.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Mean.lean](Mean.lean#L99) at line 99
+## Statement of `height_domain`
 
-~~~lean
-theorem eventually_meanRk_le (a : L.Map ι κ) {ε : ℝ} (pos : 0 < ε) : ∀ᶠ s in atBot, meanRk e w s a ≤ ε := by
-~~~
+In this directory, [Complex.Liouville](Liouville.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Constants.lean](Constants.lean#L57) at line 57
+- $( b : \mathsf{Bdl} \thinspace u . \mathsf{graph} )$
 
-~~~lean
-theorem Unrelated.rk_le (h : Unrelated w t x) (adm : ∀ l, Adm fun i => e (x l i)) {C : Λ → L.Map ι κ} (const : ∀ l, Neutral.HasMap (C l))
-~~~
+- $\lbrace G \rbrace$
+
+- $( l : G \le \mathsf{sheaf} \thinspace u . \mathsf{graph} )$
+
+The conclusion is
+
+$$
+\mathsf{height} \thinspace ( G . \mathsf{map} . \mathsf{fst} ) = \mathsf{height} \thinspace G
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem height_domain
+    (b : Bdl u.graph)
+    {G}
+    (l : G ≤ sheaf u.graph) :
+    height (G.map .fst) = height G
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Liouville"]
+    m2["Above"]
+    m3["Mean"]
+    m4["Numbers"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Complex.Defs](Defs.lean) · [Complex.Liouville](Liouville.lean) · [Complex.Above](Above.lean) · [Complex.Mean](Mean.lean) · [Complex.Numbers](Numbers.lean)
 
 ## Files here
 
@@ -63,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Infinity | 2 | [Complex/Main](Main.lean) → [Infinity/Defs](../Infinity/Defs.lean) |
 | Single | 1 | [Complex/Main](Main.lean) → [Single/Main](../Single/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

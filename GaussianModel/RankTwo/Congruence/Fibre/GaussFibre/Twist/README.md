@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Fibre/GaussFibre
 
 [Twist/Main](Main.lean) → [GaussFibre/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L23) at line 23
+## Statement of `excess_span_kernel_eq_rank`
 
-~~~lean
-theorem twoStep [Counted 𝓢] (𝓕 : Frames 𝓢) : TwoStep 𝓕 := fun ε pε => by
-~~~
+In this directory, [Twist.TripleProduct](TripleProduct.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EventualFrames.lean](EventualFrames.lean#L22) at line 22
+- $( z )$
 
-~~~lean
-theorem hull_le_ruling (pa : 0 < a) (p : 0 < θ) (l : θ ≤ b) (ps : 0 ≤ s) (i : s ≤ k) (j : k ≤ b) (h : θ * (k + θ - s) < u) :
-~~~
+The conclusion is
+
+$$
+\mathsf{exc} \thinspace ( \mathsf{span} \thinspace M ) \thinspace ( X . \mathsf{kernel} \thinspace z ) = X . \mathsf{rank}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem excess_span_kernel_eq_rank
+    (z) :
+    exc (span M) (X.kernel z) = X.rank
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Hulls"]
+    m1["TripleProduct"]
+    m2["GaussHullMultiplications"]
+    m3["EventualFrames"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Twist.Hulls](Hulls.lean) · [Twist.TripleProduct](TripleProduct.lean) · [CompleteSystems.GaussHullMultiplications](../../../../Heights/CompleteSystems/GaussHullMultiplications.lean) · [Twist.EventualFrames](EventualFrames.lean)
 
 ## Files here
 
@@ -57,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Twist/Main](Main.lean) → [GaussFibre/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

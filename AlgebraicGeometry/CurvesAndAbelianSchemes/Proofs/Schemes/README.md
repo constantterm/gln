@@ -16,17 +16,44 @@ One exit from this directory is [ProperIrreducibleBasicOpen](ProperIrreducibleBa
 
 [Schemes/ProperIrreducibleBasicOpen](ProperIrreducibleBasicOpen.lean) → [LineBundles/JacobianExistenceOfFiniteBySections](../../Theorems/AbelianVarieties/LineBundles/JacobianExistenceOfFiniteBySections.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ProperIrreducibleBasicOpen.lean](ProperIrreducibleBasicOpen.lean#L13) at line 13
+## Statement of `transportIso_hom`
 
-~~~lean
-theorem isIntegral_subscheme_vanishingIdeal {X : Scheme.{u}} (Z : Set X) (hZ : IsClosed Z) (hZ' : IsIrreducible Z) :
-~~~
+In this directory, [Schemes.TwoAffineCoverBaseChange](TwoAffineCoverBaseChange.lean#L36) gives the following theorem. Section variables and instances remain in scope.
 
-From [ProperIrreducibleBasicOpenMonoidal.lean](ProperIrreducibleBasicOpenMonoidal.lean#L13) at line 13
+The conclusion is
 
-~~~lean
-theorem isIntegral_subscheme_vanishingIdeal {X : Scheme.{u}} (Z : Set X) (hZ : IsClosed Z) (hZ' : IsIrreducible Z) :
-~~~
+$$
+( \mathsf{transportIso} \thinspace \varphi \thinspace \mathsf{hW} ) . \mathsf{hom} = \varphi . \mathsf{appLE} \thinspace W \thinspace W^{\prime} \thinspace \mathsf{hW} . \mathsf{ge}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem transportIso_hom :
+    (transportIso φ hW).hom = φ.appLE W W' hW.ge
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Functor"]
+    m1["TwoAffineCoverBaseChange"]
+    m2["OpenCommand"]
+    m3["TwoAffineOpenCover"]
+    m4["StageStructure<br/>SheafBaseChange"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[RelativePicard.Functor](../../Definitions/RelativePicard/Functor.lean) · [Schemes.TwoAffineCoverBaseChange](TwoAffineCoverBaseChange.lean) · [Proofs.OpenCommand](../OpenCommand.lean) · [CechCohomology.TwoAffineOpenCover](../../Definitions/CechCohomology/TwoAffineOpenCover.lean) · [TwoAffineOpenCover.StageStructureSheafBaseChange](../../Theorems/Schemes/TwoAffineOpenCover/StageStructureSheafBaseChange.lean)
 
 ## Files here
 
@@ -64,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Theorems | 11 | [Schemes/ProperIrreducibleBasicOpen](ProperIrreducibleBasicOpen.lean) → [LineBundles/JacobianExistenceOfFiniteBySections](../../Theorems/AbelianVarieties/LineBundles/JacobianExistenceOfFiniteBySections.lean) |
 | Functoriality | 2 | [Schemes/InvertibleTensorSection](InvertibleTensorSection.lean) → [AbelianSurfaces/WeilBound](../../../../Functoriality/SmallRank/AbelianVarieties/AbelianSurfaces/WeilBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

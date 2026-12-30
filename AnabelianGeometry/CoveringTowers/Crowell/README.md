@@ -16,17 +16,48 @@ One exit from this directory is [Transport](Transport.lean), imported by [Coveri
 
 [Crowell/Transport](Transport.lean) → [Metabelian/Symmetry](../Metabelian/Symmetry.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Transport.lean](Transport.lean#L230) at line 230
+## Statement of `hasTrace_iff`
 
-~~~lean
-theorem IsGood.mono {S S' : Set (Module.End (Iwasawa p T) K.module)} (hS : K.IsGood S) (h : S ⊆ S') :
-~~~
+In this directory, [Crowell.Trace](Trace.lean#L87) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Rigidity.lean](Rigidity.lean#L157) at line 157
+- $\lbrace f : \mathsf{Module} . \mathsf{End} \thinspace ( \mathsf{Iwasawa} \thinspace p \thinspace T ) \thinspace K . \mathsf{module} \rbrace$
 
-~~~lean
-theorem exists_semilinearEquiv {j : T →ₜ* T'} (hj : Function.Bijective j)
-~~~
+- $\lbrace t : \mathsf{Iwasawa} \thinspace p \thinspace T \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{HasTrace} \thinspace f \thinspace t \leftrightarrow K . \mathsf{trace} \thinspace f = t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hasTrace_iff
+    {f : Module.End (Iwasawa p T) K.module}
+    {t : Iwasawa p T} :
+    HasTrace f t ↔ K.trace f = t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Trace"]
+    m2["Transport"]
+    m3["Fibre"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Crowell.Basic](Basic.lean) · [Crowell.Trace](Trace.lean) · [Crowell.Transport](Transport.lean) · [Crowell.Fibre](Fibre.lean)
 
 ## Files here
 
@@ -69,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Action | 5 | [Crowell/Basic](Basic.lean) → [Action/GenericFibre](../Action/GenericFibre.lean) |
 | First | 5 | [Crowell/Fibre](Fibre.lean) → [First/Conductor](../First/Conductor.lean) |
 | Metabelian | 5 | [Crowell/Rigidity](Rigidity.lean) → [Metabelian/Uniqueness](../Metabelian/Uniqueness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

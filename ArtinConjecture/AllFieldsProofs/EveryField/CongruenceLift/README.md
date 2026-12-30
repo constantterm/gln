@@ -16,17 +16,47 @@ One exit from this directory is [GrunwaldWang](GrunwaldWang.lean), imported by [
 
 [CongruenceLift/GrunwaldWang](GrunwaldWang.lean) → [ApproximateLifting/CentralLifting](../ApproximateLifting/CentralLifting.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GrunwaldWang.lean](GrunwaldWang.lean#L118) at line 118
+## Statement of `quotientMatrix_eq_iff₂`
 
-~~~lean
-theorem exists_hom {H : LimitField p} (fxH : IsFixedField H.toSubgroup) {σ : Type} [Fintype σ] (v : σ → Place p)
-~~~
+In this directory, [CongruenceLift.Idempotents](Idempotents.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MatrixFunction.lean](MatrixFunction.lean#L30) at line 30
+- $\lbrace a \thinspace b : \mathsf{Mat} \thinspace n \thinspace R \rbrace$
 
-~~~lean
-theorem realise [Finite R] (hI : I' ≤ I) (hI𝔫 : I ≤ 𝔫) (d : Idem (n := n) I I' 𝔫 η θ)
-~~~
+The conclusion is
+
+$$
+\mathsf{qm} \thinspace J \thinspace a = \mathsf{qm} \thinspace J \thinspace b \leftrightarrow \forall i \thinspace k , a \thinspace i \thinspace k - b \thinspace i \thinspace k \in J
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem quotientMatrix_eq_iff₂
+    {a b : Mat n R} :
+    qm J a = qm J b ↔ ∀ i k, a i k - b i k ∈ J
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RealTowers"]
+    m1["Idempotents"]
+    m2["MatrixFunction"]
+    m3["InitialPoints"]
+    m4["CentralLifting"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Automorphy.RealTowers](../../../AllFields/EveryField/Automorphy/RealTowers.lean) · [CongruenceLift.Idempotents](Idempotents.lean) · [CongruenceLift.MatrixFunction](MatrixFunction.lean) · [AnticyclotomicBase.InitialPoints](../../../AllFields/EveryField/LocalAtP/AnticyclotomicBase/InitialPoints.lean) · [ApproximateLifting.CentralLifting](../ApproximateLifting/CentralLifting.lean)
 
 ## Files here
 
@@ -54,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ApproximateLifting | 2 | [CongruenceLift/GrunwaldWang](GrunwaldWang.lean) → [ApproximateLifting/CentralLifting](../ApproximateLifting/CentralLifting.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

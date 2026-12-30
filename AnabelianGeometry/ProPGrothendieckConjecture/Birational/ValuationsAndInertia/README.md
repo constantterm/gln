@@ -16,17 +16,47 @@ One exit from this directory is [Frames](Frames.lean), imported by [Birational/A
 
 [ValuationsAndInertia/Frames](Frames.lean) → [Assembly/KummerAndValuations](../Assembly/KummerAndValuations.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Frames.lean](Frames.lean#L35) at line 35
+## Statement of `valuation_lt_one_iff_eq_zero_or_inv_notMem₂₃`
 
-~~~lean
-theorem existsValuationGroupData_of_openImage (kn : NormalSubgroupsOfOpenImage) (i0 : TameInertiaConjugation) (sd : DecompositionGroupOpenImage) (si : ProLInertiaElementsExist) : ExistsValuationGroupDat…
-~~~
+In this directory, [ValuationsAndInertia.Frames](Frames.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BinomialGenerators.lean](BinomialGenerators.lean#L100) at line 100
+- $\lbrace x : \Omega \rbrace$
 
-~~~lean
-theorem k0a_holds : K0a := by
-~~~
+The conclusion is
+
+$$
+V . \mathsf{valuation} \thinspace x \lt 1 \leftrightarrow x = 0 \lor x^{-1} \notin V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_lt_one_iff_eq_zero_or_inv_notMem₂₃
+    {x : Ω} :
+    V.valuation x < 1 ↔ x = 0 ∨ x⁻¹ ∉ V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SubnormalStatements"]
+    m1["Frames"]
+    m2["KummerAndValuations"]
+    m3["ClosureOfSimpleExtension"]
+    m4["ResidueCurve"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Birational.SubnormalStatements](../SubnormalStatements.lean) · [ValuationsAndInertia.Frames](Frames.lean) · [Assembly.KummerAndValuations](../Assembly/KummerAndValuations.lean) · [GeometricIsomorphism.ClosureOfSimpleExtension](../GeometricIsomorphism/ClosureOfSimpleExtension.lean) · [GeometricIsomorphism.ResidueCurve](../GeometricIsomorphism/ResidueCurve.lean)
 
 ## Files here
 
@@ -74,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GeometricIsomorphism | 4 | [ValuationsAndInertia/BinomialGenerators](BinomialGenerators.lean) → [GeometricIsomorphism/Nonemptiness](../GeometricIsomorphism/Nonemptiness.lean) |
 | AbsoluteProP | 1 | [ValuationsAndInertia/Extension](Extension.lean) → [Cubics/RationalResidues](../../AbsoluteProP/Cubics/RationalResidues.lean) |
 | PadicCurves | 1 | [ValuationsAndInertia/TowerStep](TowerStep.lean) → [PadicCurves/CompositumValuations](../PadicCurves/CompositumValuations.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,44 @@ One exit from this directory is [DifferentialEquation](DifferentialEquation.lean
 
 [SmoothFunctions/DifferentialEquation](DifferentialEquation.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [DifferentialEquation.lean](DifferentialEquation.lean#L169) at line 169
+## Statement of `main`
 
-~~~lean
-theorem main : LieDerivativeRules → InducedSpaceStability → SmoothNormPolynomialGrowth → SquareZeroTaylorFormula → ElementaryMatricesGenerateUnipotent → WhittakerTypeOfLieType := by
-~~~
+In this directory, [SmoothFunctions.LieDerivativeRules](LieDerivativeRules.lean#L12) gives the following theorem. Section variables and instances remain in scope.
 
-From [IwasawaGramDeterminant.lean](IwasawaGramDeterminant.lean#L55) at line 55
+Here $\mathbf{N1}$ denotes `St_k1`, $\mathbf{N2}$ denotes `LieDerivativeRules`.
 
-~~~lean
-theorem main : St_k1 → St_k2 → IwasawaModuliSmoothLog := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \to \mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem main :
+    St_k1 → LieDerivativeRules
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["LieDerivativeRules"]
+    m2["Restriction"]
+    m3["Multilinearity"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[SmoothFunctions.Basic](Basic.lean) · [SmoothFunctions.LieDerivativeRules](LieDerivativeRules.lean) · [InducedPairing.Restriction](../../ArchimedeanModels/RealGroups/InducedPairing/Restriction.lean) · [InducedPairing.Multilinearity](../../ArchimedeanModels/RealGroups/InducedPairing/Multilinearity.lean)
 
 ## Files here
 
@@ -78,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryPlace | 4 | [SmoothFunctions/DifferentialEquation](DifferentialEquation.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | Restriction | 3 | [SmoothFunctions/IwasawaBounds](IwasawaBounds.lean) → [Restriction/UnitaryPointBound](../Restriction/UnitaryPointBound.lean) |
 | Estimates | 2 | [SmoothFunctions/TranslationContinuity](TranslationContinuity.lean) → [Estimates/CompactBound](../Estimates/CompactBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

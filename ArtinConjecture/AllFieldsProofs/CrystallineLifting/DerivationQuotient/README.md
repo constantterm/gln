@@ -16,11 +16,55 @@ One exit from this directory is [Basic](Basic.lean), imported by [DeformationCom
 
 [DerivationQuotient/Basic](Basic.lean) → [Statements/UniversalRing](../../DeformationComponents/Statements/UniversalRing.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L75) at line 75
+## Statement of `eq_one_of_idem`
 
-~~~lean
-theorem der_quot {E : LocalLiftingRing.Cf p} (R : LocalLiftingRing.CompleteNoetherianLocalAlgebra E) (y : FramedDeformation.OPt R) (D : R.R →ₗ[LocalLiftingRing.OE E] PadicHodge.Qp p)
-~~~
+In this directory, [DerivationQuotient.Basic](Basic.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace A : \mathsf{Mat} \thinspace n \thinspace R \rbrace$
+
+- $( h : \mathbf{N1} \thinspace A )$
+
+- $( \mathsf{hA} : A \cdot A = A )$
+
+Here $\mathbf{N1}$ denotes `IsResiduallyTrivial`.
+
+The conclusion is
+
+$$
+A = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_one_of_idem
+    {A : Mat n R}
+    (h : IsResiduallyTrivial A)
+    (hA : A * A = A) :
+    A = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["Basic"]
+    m2["FramedBlocks"]
+    m3["TorsionLimits"]
+    m4["UniversalRing"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Families.Statements](../../DeformationComponents/Families/Statements.lean) · [DerivationQuotient.Basic](Basic.lean) · [WeightChange.FramedBlocks](../../../../Reciprocity/RegularWeight/Families/WeightChange/FramedBlocks.lean) · [RefinedPoints.TorsionLimits](../../../../Reciprocity/RegularWeight/PadicHodgeTheory/RefinedPoints/TorsionLimits.lean) · [Statements.UniversalRing](../../DeformationComponents/Statements/UniversalRing.lean)
 
 ## Files here
 
@@ -46,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 1 | [DerivationQuotient/Basic](Basic.lean) → [Statements/UniversalRing](../../DeformationComponents/Statements/UniversalRing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

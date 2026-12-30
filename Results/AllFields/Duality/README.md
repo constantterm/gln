@@ -16,17 +16,51 @@ One exit from this directory is [LimitPairings](LimitPairings.lean), imported by
 
 [Duality/LimitPairings](LimitPairings.lean) → [WeightFiltration/Assembly](../WeightFiltration/Assembly.lean) → … 2 modules … → [Results/Main](../../Main.lean) → [Results/All](../../All.lean)
 
-From [LimitPairings.lean](LimitPairings.lean#L31) at line 31
+## Statement of `Dual.red`
 
-~~~lean
-theorem dual (tow : TowerLimitLaws) : St_Dual := fun G ℓ _ A B χ b h => by
-~~~
+In this directory, [Duality.LimitPairings](LimitPairings.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PairingVerdier.lean](PairingVerdier.lean#L62) at line 62
+- $( x : A . \mathsf{lim} )$
 
-~~~lean
-theorem pairSub : OpenClosedFunctorLaws → St_Ext → St_PairSub := fun _ ext k ℓ _ Y _ => Pair.dual ext k ℓ Y _
-~~~
+- $\lbrace n \thinspace m : \mathbb{N} \rbrace$
+
+- $( h : m \le n )$
+
+The conclusion is
+
+$$
+A . \mathsf{red} \thinspace h \thinspace ( x . 1 \thinspace n ) = x . 1 \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Dual.red
+    (x : A.lim)
+    {n m : ℕ}
+    (h : m ≤ n) :
+    A.red h (x.1 n) = x.1 m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ModuleBaseChange"]
+    m1["LimitPairings"]
+    m2["Defs"]
+    m3["Assembly"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[WeilCohomology.ModuleBaseChange](../../../Functoriality/SmallRank/EtaleCohomology/WeilCohomology/ModuleBaseChange.lean) · [Duality.LimitPairings](LimitPairings.lean) · [WeightFiltration.Defs](../WeightFiltration/Defs.lean) · [WeightFiltration.Assembly](../WeightFiltration/Assembly.lean)
 
 ## Files here
 
@@ -60,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | WeightFiltration | 3 | [Duality/LimitPairings](LimitPairings.lean) → [WeightFiltration/Assembly](../WeightFiltration/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

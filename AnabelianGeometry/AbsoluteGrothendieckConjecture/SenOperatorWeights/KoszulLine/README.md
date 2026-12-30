@@ -16,17 +16,49 @@ One exit from this directory is [TorsionTranslation](TorsionTranslation.lean), i
 
 [KoszulLine/TorsionTranslation](TorsionTranslation.lean) → [LineEigenbases/WeightOneLines](../../ClosedGroupsModuloCusps/LineEigenbases/WeightOneLines.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TorsionTranslation.lean](TorsionTranslation.lean#L103) at line 103
+## Statement of `k1_frac`
 
-~~~lean
-theorem leafRestriction_mem_vanishingIdeal (io : ℂ_[p] →+* CC) (β : Fin (m + 1) → (Fin h → ℤ_[p]) → CC) {j : ℕ} {g : padicComplexPowerSeries p h}
-~~~
+In this directory, [KoszulLine.EulerOperator](EulerOperator.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FibreEigenvectors.lean](FibreEigenvectors.lean#L92) at line 92
+- $( x : \mathbf{N1} \thinspace m \thinspace \mathsf{CC} )$
 
-~~~lean
-theorem k1_c0_fold (l : List ℤ) (y : Fin R → PS m CC) (r : Fin R) :
-~~~
+Here $\mathbf{N1}$ denotes `LeafSeriesFractionField`.
+
+The conclusion is
+
+$$
+\exists a \thinspace b : \mathsf{PS} \thinspace m \thinspace \mathsf{CC} , b \ne 0 \land x = \mathsf{ik} \thinspace a / \mathsf{ik} \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem k1_frac
+    (x : LeafSeriesFractionField m CC) :
+    ∃ a b : PS m CC, b ≠ 0 ∧ x = ik a / ik b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Exponentials"]
+    m1["EulerOperator"]
+    m2["IntegralRootPolynomial"]
+    m3["Eigenfunctions"]
+    m4["EigenvectorLifting"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[EulerOperator.Exponentials](../EulerOperator/Exponentials.lean) · [KoszulLine.EulerOperator](EulerOperator.lean) · [KoszulLine.IntegralRootPolynomial](IntegralRootPolynomial.lean) · [KoszulLine.Eigenfunctions](Eigenfunctions.lean) · [KoszulLine.EigenvectorLifting](EigenvectorLifting.lean)
 
 ## Files here
 
@@ -69,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedGroupsModuloCusps | 4 | [KoszulLine/TorsionTranslation](TorsionTranslation.lean) → [LineEigenbases/WeightOneLines](../../ClosedGroupsModuloCusps/LineEigenbases/WeightOneLines.lean) |
 | KoszulPlane | 2 | [KoszulLine/LeafModuleProperties](LeafModuleProperties.lean) → [KoszulPlane/RowsAndColumns](../KoszulPlane/RowsAndColumns.lean) |
 | Main.lean | 1 | [KoszulLine/Main](Main.lean) → [SenOperatorWeights/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [SmallExponents](SmallExponents.lean), imported 
 
 [MonomialFamilies/SmallExponents](SmallExponents.lean) → [Layers/Assembly](../../../SolubleLayers/Main/Layers/Assembly.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SmallExponents.lean](SmallExponents.lean#L80) at line 80
+## Statement of `realDet_sign_mul_self`
 
-~~~lean
-theorem ArtinGalois.LocalConstantReductions.monomialSmallReduction_holds : ArtinGalois.LocalConstantReductions.MonomialSmallReduction := fun _ hM hB hO hS => ArtinGaloisProofs.MonomialFamilySmallness.ma…
-~~~
+In this directory, [MonomialFamilies.VirtualDeterminants](VirtualDeterminants.lean#L64) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TensorClosure.lean](TensorClosure.lean#L104) at line 104
+$$
+( P : \mathsf{RealParameter}_{4} )
+$$
 
-~~~lean
-theorem ArtinGalois.ConditionalReductions.monomialTensorReduction_holds : ArtinGalois.ConditionalReductions.MonomialTensorReduction := ArtinGaloisProofs.MonomialTensorDual₂.monomialTensorDual_of
-~~~
+The conclusion is
+
+$$
+( \mathsf{detReal} \thinspace P ) . 1 \cdot ( \mathsf{detReal} \thinspace P ) . 1 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem realDet_sign_mul_self
+    (P : RealParameter₄) :
+    (detReal P).1 * (detReal P).1 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Unitarity"]
+    m1["VirtualDeterminants"]
+    m2["LocalComponent"]
+    m3["SmallExponents"]
+    m4["CharacterGroup"]
+    m5["EpsilonRatio"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[MonomialFamilies.Unitarity](Unitarity.lean) · [MonomialFamilies.VirtualDeterminants](VirtualDeterminants.lean) · [RankOne.LocalComponent](../../AutomorphicForms/RankOne/LocalComponent.lean) · [MonomialFamilies.SmallExponents](SmallExponents.lean) · [Determinants.CharacterGroup](../Determinants/CharacterGroup.lean) · [RankOneDeterminant.EpsilonRatio](../RankOneDeterminant/EpsilonRatio.lean)
 
 ## Files here
 
@@ -66,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Determinants | 1 | [MonomialFamilies/VirtualDeterminants](VirtualDeterminants.lean) → [Determinants/CharacterGroup](../Determinants/CharacterGroup.lean) |
 | Families | 1 | [MonomialFamilies/FrobeniusEigenvalues](FrobeniusEigenvalues.lean) → [EtaleSmoothness/PlaceAbove](../../Families/EtaleSmoothness/PlaceAbove.lean) |
 | RankOneDeterminant | 1 | [MonomialFamilies/VirtualDeterminants](VirtualDeterminants.lean) → [RankOneDeterminant/EpsilonRatio](../RankOneDeterminant/EpsilonRatio.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

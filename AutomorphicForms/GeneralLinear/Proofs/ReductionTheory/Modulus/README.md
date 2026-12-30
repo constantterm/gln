@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/In
 
 [Modulus/Main](Main.lean) → [InducedSystems/Main](../../../InducedSystems/Main.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L22) at line 22
+## Statement of `mul_split`
 
-~~~lean
-theorem main : AdelicAnalysis.St_sa → St_mat → ReductionTheoryDef4 → ReductionTheoryDef3 → St_uni → St_mod := by
-~~~
+In this directory, [Modulus.TorusShift](TorusShift.lean#L72) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnipotentHaarMeasure.lean](UnipotentHaarMeasure.lean#L46) at line 46
+- $( y \thinspace g \thinspace z : X )$
 
-~~~lean
-theorem wD (hm : St_mat) (ν : Measure (G k n)) (B D : Set (G k n))
-~~~
+The conclusion is
+
+$$
+z \cdot g = z \cdot y^{-1} \cdot ( y \cdot g )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mul_split
+    (y g z : X) :
+    z * g = z * y⁻¹ * (y * g)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RepresentativesMeasure"]
+    m1["TorusShift"]
+    m2["Modulus.Main"]
+    m3["InducedSystems.Main"]
+    m4["UnipotentHaarMeasure"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Modulus.RepresentativesMeasure](RepresentativesMeasure.lean) · [Modulus.TorusShift](TorusShift.lean) · [Modulus.Main](Main.lean) · [InducedSystems.Main](../../../InducedSystems/Main.lean) · [Modulus.UnipotentHaarMeasure](UnipotentHaarMeasure.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ArchimedeanConverse | 1 | [Modulus/Main](Main.lean) → [FunctionalEquation/DiagonalSigns](../../ArchimedeanConverse/FunctionalEquation/DiagonalSigns.lean) |
 | InducedSystems | 1 | [Modulus/Main](Main.lean) → [InducedSystems/Main](../../../InducedSystems/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

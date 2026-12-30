@@ -16,17 +16,47 @@ One exit from this directory is [FormalArc](FormalArc.lean), imported by [EveryF
 
 [FormalArcPoints/FormalArc](FormalArc.lean) → [Companions/ContinuationOrder](../../../AllFields/EveryField/Companions/ContinuationOrder.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FormalArc.lean](FormalArc.lean#L145) at line 145
+## Statement of `q_lift`
 
-~~~lean
-theorem isWeightPoint_comp_of_isArc {K : PField p} [FiniteDimensional ℚ_[p] K] {C : Companions₂.CompleteFieldOverPadicComplex p} {A : Companions₂.FiniteBanachAlgebra C}
-~~~
+In this directory, [FormalArcPoints.TruncatedPowerSeries](TruncatedPowerSeries.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TruncatedPowerSeries.lean](TruncatedPowerSeries.lean#L119) at line 119
+- $( a : \mathsf{Tr} \thinspace C \thinspace k )$
 
-~~~lean
-theorem exists_trunc : ∃ (A : ArtinAllFields.EF.Companions₂.FiniteBanachAlgebra C) (q : C⟦X⟧ →ₐ[C] A), Function.Surjective q ∧
-~~~
+The conclusion is
+
+$$
+q \thinspace C \thinspace k \thinspace ( \mathsf{lift} \thinspace C \thinspace k \thinspace a ) = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem q_lift
+    (a : Tr C k) :
+    q C k (lift C k a) = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["TruncatedPowerSeries"]
+    m2["ContinuationOrder"]
+    m3["ParallelLocus"]
+    m4["LocalTorus"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Companions.Defs](../../../AllFields/EveryField/Companions/Defs.lean) · [FormalArcPoints.TruncatedPowerSeries](TruncatedPowerSeries.lean) · [Companions.ContinuationOrder](../../../AllFields/EveryField/Companions/ContinuationOrder.lean) · [Companions.ParallelLocus](../../../AllFields/EveryField/Companions/ParallelLocus.lean) · [Companions.LocalTorus](../../../AllFields/EveryField/Companions/LocalTorus.lean)
 
 ## Files here
 
@@ -53,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 2 | [FormalArcPoints/FormalArc](FormalArc.lean) → [Companions/ContinuationOrder](../../../AllFields/EveryField/Companions/ContinuationOrder.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

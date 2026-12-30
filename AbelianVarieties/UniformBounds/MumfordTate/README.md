@@ -16,17 +16,53 @@ One exit from this directory is [Algebra](Algebra.lean), imported by [AbelianVar
 
 [MumfordTate/Algebra](Algebra.lean) → [UniformBounds/Main](../Main.lean) → [TeichmullerForms/Main](../../../AnabelianGeometry/TeichmullerForms/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Algebra.lean](Algebra.lean#L239) at line 239
+## Statement of `ker`
 
-~~~lean
-theorem mumfordTateSpan (rel : RationalTraceRelations) (num : NumericalBounds₂) : MumfordTateSmallSpan := by
-~~~
+In this directory, [MumfordTate.TraceRelationsLemmas](TraceRelationsLemmas.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HodgeBound.lean](HodgeBound.lean#L98) at line 98
+- $\lbrace n \thinspace R : \mathbb{N} \rbrace$
 
-~~~lean
-theorem AbelianUniformBounds.P.hdg (red : AbelianUniformBounds.PolarizedLatticeReduction) (prj : AbelianUniformBounds.HomProjectionBound) (sml : AbelianUniformBounds.SmallHomomorphismSpan) (gen : Abelia…
-~~~
+- $( g : \mathbf{N1} . \mathsf{Big} \thinspace R )$
+
+- $( l : n \le R )$
+
+Here $\mathbf{N1}$ denotes `SiegelEffective`, $\mathbf{N2}$ denotes `CutToSpanSizeExponent`.
+
+The conclusion is
+
+$$
+\exists c \le \mathbf{N1} . E \thinspace 1 \thinspace R , \mathbf{N2} \thinspace n \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ker
+    {n R : ℕ}
+    (g : SiegelEffective.Big R)
+    (l : n ≤ R) :
+    ∃ c ≤ SiegelEffective.E 1 R, CutToSpanSizeExponent n c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ComplexStructure"]
+    m1["TraceRelationsLemmas"]
+    m2["MumfordTateSize"]
+    m3["TraceRelations"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[WeaklySpecial.ComplexStructure](../../../ZilberPink/Siegel/WeaklySpecial/ComplexStructure.lean) · [MumfordTate.TraceRelationsLemmas](TraceRelationsLemmas.lean) · [GaloisOrbits.MumfordTateSize](../../../ZilberPink/ShimuraEffective/GaloisOrbits/MumfordTateSize.lean) · [MumfordTate.TraceRelations](TraceRelations.lean)
 
 ## Files here
 
@@ -58,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 4 | [MumfordTate/Algebra](Algebra.lean) → [UniformBounds/Main](../Main.lean) |
 | RelativeMain.lean | 3 | [MumfordTate/Algebra](Algebra.lean) → [UniformBounds/RelativeMain](../RelativeMain.lean) |
 | AndrePinkZannier | 1 | [MumfordTate/HodgeBound](HodgeBound.lean) → [AndrePinkZannier/Isf](../AndrePinkZannier/Isf.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

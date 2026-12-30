@@ -16,17 +16,50 @@ One exit from this directory is [LocalStatement](LocalStatement.lean), imported 
 
 [InducedCharacter/LocalStatement](LocalStatement.lean) → [HidaFamilies/FirstConclusion](../../Assembly/HidaFamilies/FirstConclusion.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalStatement.lean](LocalStatement.lean#L55) at line 55
+## Statement of `cosetPermutation_mem`
 
-~~~lean
-theorem n_join_holds : ArtinGalois.Fam.DescentLocalParameters.N_join := by
-~~~
+In this directory, [InducedCharacter.Semisimplicity](Semisimplicity.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L13) at line 13
+- $\lbrace g : \mathsf{AbsGaloisRat} \rbrace$
 
-~~~lean
-abbrev inducedCharacterRep {B : Base} {D : Datum B} (A : F0 D) (η : A.Wax →* (Ql B.p)ˣ) : Rep B.p B.p :=
-~~~
+- $( \mathsf{hg} : g \in \mathsf{Gal} \thinspace D . K )$
+
+Here $\mathbf{N1}$ denotes `CosetPermutationSet`.
+
+The conclusion is
+
+$$
+\mathsf{prm} \thinspace A \thinspace g \in \mathbf{N1} \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cosetPermutation_mem
+    {g : AbsGaloisRat}
+    (hg : g ∈ Gal D.K) :
+    prm A g ∈ CosetPermutationSet A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KernelProjection"]
+    m1["Semisimplicity"]
+    m2["LocalStatement"]
+    m3["FirstConclusion"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[InducedCharacter.KernelProjection](KernelProjection.lean) · [InducedCharacter.Semisimplicity](Semisimplicity.lean) · [InducedCharacter.LocalStatement](LocalStatement.lean) · [HidaFamilies.FirstConclusion](../../Assembly/HidaFamilies/FirstConclusion.lean)
 
 ## Files here
 
@@ -61,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [InducedCharacter/LocalStatement](LocalStatement.lean) → [HidaFamilies/FirstConclusion](../../Assembly/HidaFamilies/FirstConclusion.lean) |
 | Statements | 2 | [InducedCharacter/Statement](Statement.lean) → [FamilyAssembly/Conclusions](../../Statements/FamilyAssembly/Conclusions.lean) |
 | AxisChebotarev | 1 | [InducedCharacter/Continuity](Continuity.lean) → [AxisChebotarev/TraceContinuity](../AxisChebotarev/TraceContinuity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

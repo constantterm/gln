@@ -16,17 +16,47 @@ One exit from this directory is [Action](Action.lean), imported by [CoveringTowe
 
 [Line/Action](Action.lean) → [Example/LineSteps](../../../CoveringTowers/Example/LineSteps.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Action.lean](Action.lean#L85) at line 85
+## Statement of `base`
 
-~~~lean
-theorem limit {Y : Type} (U : Ultrafilter Y) {τs : Y → k ≃+* k} {es : Y → Ω ≃+* Ω}
-~~~
+In this directory, [Line.Betti](Betti.lean#L102) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Existence.lean](Existence.lean#L150) at line 150
+- $( B : \mathsf{IsBetti} \thinspace j \thinspace S \thinspace \mu \thinspace p )$
 
-~~~lean
-theorem isStandardMarking_conj {μ μ'} (h : IsStandardMarking μ) (h' : IsStandardMarking μ') :
-~~~
+The conclusion is
+
+$$
+p . \mathsf{const} = j \land p . \mathsf{coord} \notin \mathsf{Set} . \mathsf{range} \thinspace ( j \thinspace \circ S )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem base
+    (B : IsBetti j S μ p) :
+    p.const = j ∧ p.coord ∉ Set.range (j ∘ S)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DenseMonodromy"]
+    m1["Betti"]
+    m2["TopologicalMarkings"]
+    m3["Existence"]
+    m4["Family"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Line.DenseMonodromy](DenseMonodromy.lean) · [Line.Betti](Betti.lean) · [Line.TopologicalMarkings](TopologicalMarkings.lean) · [Line.Existence](Existence.lean) · [Line.Family](Family.lean)
 
 ## Files here
 
@@ -67,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Belyi.lean | 1 | [Line/Existence](Existence.lean) → [LGroup/Belyi](../Belyi.lean) |
 | CoveringTowers | 1 | [Line/Action](Action.lean) → [Example/LineSteps](../../../CoveringTowers/Example/LineSteps.lean) |
 | Line.lean | 1 | [Line/Family](Family.lean) → [LGroup/Line](../Line.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

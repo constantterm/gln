@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Grothen
 
 [Injectivity/Main](Main.lean) → [GrothendieckTeichmuller/Main](../../Assembly/GrothendieckTeichmuller/Main.lean) → [Ihara/IharaIsomorphism](../../../TeichmullerForms/Ihara/IharaIsomorphism.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `exists_inc`
 
-~~~lean
-theorem TowerInjectivity.inj_of (b : Base) (p : ModuliFrameLemmas.All) : TowerInjectivityStatement :=
-~~~
+In this directory, [Injectivity.Part08](Part08.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part08.lean](Part08.lean#L116) at line 116
+- $( a : M \thinspace ( \mathsf{Option} \thinspace I ) )$
 
-~~~lean
-theorem i1_holds : I1 := by
-~~~
+Here $\mathbf{N1}$ denotes `PlaneConfiguration`.
+
+The conclusion is
+
+$$
+\exists ( b : \mathbf{N1} \thinspace I ) \thinspace ( x : \mathsf{PuncturedLine} \thinspace b ) , a = \mathsf{inc} \thinspace b \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_inc
+    (a : M (Option I)) :
+    ∃ (b : PlaneConfiguration I) (x : PuncturedLine b), a = inc b x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Endomorphisms.Part05"]
+    m1["Part08"]
+    m2["Grothendieck<br/>Teichmuller.Part05"]
+    m3["Part07"]
+    m4["Part06"]
+    m5["Coxeter4"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Endomorphisms.Part05](../Endomorphisms/Part05.lean) · [Injectivity.Part08](Part08.lean) · [GrothendieckTeichmuller.Part05](../GrothendieckTeichmuller/Part05.lean) · [Injectivity.Part07](Part07.lean) · [Injectivity.Part06](Part06.lean) · [ArtinCoxeter.Coxeter4](../../GroupTheory/ArtinCoxeter/Coxeter4.lean)
 
 ## Files here
 
@@ -68,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 2 | [Injectivity/Main](Main.lean) → [GrothendieckTeichmuller/Main](../../Assembly/GrothendieckTeichmuller/Main.lean) |
 | GroupTheory | 1 | [Injectivity/Part08](Part08.lean) → [ArtinCoxeter/Coxeter4](../../GroupTheory/ArtinCoxeter/Coxeter4.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

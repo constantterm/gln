@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [EigenvalueIntegrality/Main](Main.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L24) at line 24
+## Statement of `nontriv`
 
-~~~lean
-theorem ArtinGalois.Fam.eigenvalueIntegralOfLattice_holds : ArtinGalois.Fam.EigenvalueIntegralOfLattice := by
-~~~
+In this directory, [EigenvalueIntegrality.LocalChoices](LocalChoices.lean#L25) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Integrality.lean](Integrality.lean#L5) at line 5
+- $( h : \pi . \mathsf{IsIrreducible} )$
 
-~~~lean
-theorem ArtinGalois.Fam.integralityOfCentralAndEigenvalue_holds : ArtinGalois.Fam.IntegralityOfCentralAndEigenvalue := by
-~~~
+The conclusion is
+
+$$
+\exists v : V , v \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma nontriv
+    (h : π.IsIrreducible) :
+    ∃ v : V, v ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TorsionFreeLevels"]
+    m1["LocalChoices"]
+    m2["StabiliserHeckeOperator"]
+    m3["GlobalOperatorExistence"]
+    m4["EigenvalueBound"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[EigenvalueIntegrality.TorsionFreeLevels](TorsionFreeLevels.lean) · [EigenvalueIntegrality.LocalChoices](LocalChoices.lean) · [EigenvalueIntegrality.StabiliserHeckeOperator](StabiliserHeckeOperator.lean) · [SelectedVectors.GlobalOperatorExistence](../../HeckeAlgebras/SelectedVectors/GlobalOperatorExistence.lean) · [EigenvalueIntegrality.EigenvalueBound](EigenvalueBound.lean)
 
 ## Files here
 
@@ -67,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 13 | [EigenvalueIntegrality/Main](Main.lean) → [AutomorphicFamilies/TowerOfLevels](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/TowerOfLevels.lean) |
 | AllFields | 1 | [EigenvalueIntegrality/EmbeddingsAbovePlace](EmbeddingsAbovePlace.lean) → [Control/Embeddings](../../../AllFields/Lifts/Classicality/Control/Embeddings.lean) |
 | DatumPrimes | 1 | [EigenvalueIntegrality/TorsionFreeLevels](TorsionFreeLevels.lean) → [DatumPrimes/TorsionAndNorm](../DatumPrimes/TorsionAndNorm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

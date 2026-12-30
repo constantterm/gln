@@ -16,17 +16,47 @@ One exit from this directory is [Regrouping](Regrouping.lean), imported by [JetM
 
 [ConeSums/Regrouping](Regrouping.lean) → [ShortVariables/EndpointAtPrime](../../../../AbelianVarieties/PadicPeriodBound/JetModuleSystems/ShortVariables/EndpointAtPrime.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Regrouping.lean](Regrouping.lean#L49) at line 49
+## Statement of `finsetBoxSum_congr₃`
 
-~~~lean
-theorem finsetBoxSum_fin_two (u : Fin 2 → M.F) : finsetBoxSum Finset.univ u = u 0 ⊞₂ u 1 := by
-~~~
+In this directory, [ConeSums.FiniteSums](FiniteSums.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteSums.lean](FiniteSums.lean#L88) at line 88
+- $( h : \forall i \in s , u \thinspace i = v \thinspace i )$
 
-~~~lean
-theorem finsetBoxSum_two₂ [Fintype σ] [DecidableEq σ] {a b : σ} (hab : a ≠ b) (hu : ∀ i, u i ∈ 𝒦) :
-~~~
+The conclusion is
+
+$$
+\mathsf{finsetBoxSum} \thinspace s \thinspace u = \mathsf{finsetBoxSum} \thinspace s \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem finsetBoxSum_congr₃
+    (h : ∀ i ∈ s, u i = v i) :
+    finsetBoxSum s u = finsetBoxSum s v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Projections"]
+    m1["FiniteSums"]
+    m2["Regrouping"]
+    m3["Center"]
+    m4["LevelShift"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[JetTheory.Projections](../../JetTheory/Projections.lean) · [ConeSums.FiniteSums](FiniteSums.lean) · [ConeSums.Regrouping](Regrouping.lean) · [ConeSums.Center](Center.lean) · [ConeSums.LevelShift](LevelShift.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | WittJets | 5 | [ConeSums/Regrouping](Regrouping.lean) → [ExactJets/BaseCurves](../../WittJets/ExactJets/BaseCurves.lean) |
 | AbelianVarieties | 3 | [ConeSums/Regrouping](Regrouping.lean) → [ShortVariables/EndpointAtPrime](../../../../AbelianVarieties/PadicPeriodBound/JetModuleSystems/ShortVariables/EndpointAtPrime.lean) |
 | HadamardSpaces | 1 | [ConeSums/FiniteSums](FiniteSums.lean) → [HadamardSpaces/CentralLevels](../HadamardSpaces/CentralLevels.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

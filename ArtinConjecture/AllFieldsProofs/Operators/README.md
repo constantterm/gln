@@ -16,17 +16,47 @@ One exit from this directory is [PreKernel/Basic](PreKernel/Basic.lean), importe
 
 [PreKernel/Basic](PreKernel/Basic.lean) → [Operators/Theta](../../AllFields/EveryField/Operators/Theta.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [PreKernel/Basic.lean](PreKernel/Basic.lean#L27) at line 27
+## Statement of `mem_radSub`
 
-~~~lean
-theorem Stage.Twist.isNilpotent_p (τ : 𝔰.Twist Λ A) : IsNilpotent (p : A) := by
-~~~
+In this subtree, [ConstantTermLift.BigCell](ConstantTermLift/BigCell.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ThetaFace/MultiplicativeIntegrals.lean](ThetaFace/MultiplicativeIntegrals.lean#L43) at line 43
+- $\lbrace x : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace a ) \thinspace ( \mathsf{Fin} \thinspace b ) \thinspace K \rbrace$
 
-~~~lean
-theorem integ_units_smul {Y Y' R : Type} [TopologicalSpace Y'] [CommRing R] {μ : Set Y → R} {μ' : Set Y' → R} {σ : Y → Y'} (u : ℤˣ)
-~~~
+The conclusion is
+
+$$
+x \in \mathsf{radSub} \thinspace K \thinspace a \thinspace b \leftrightarrow x \in \mathsf{radInt} \thinspace K \thinspace a \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_radSub
+    {x : Matrix (Fin a) (Fin b) K} :
+    x ∈ radSub K a b ↔ x ∈ radInt K a b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalDefs"]
+    m1["BigCell"]
+    m2["TestFunction"]
+    m3["TermRules"]
+    m4["WittLinearity"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Operators.LocalDefs](../../AllFields/EveryField/Operators/LocalDefs.lean) · [ConstantTermLift.BigCell](ConstantTermLift/BigCell.lean) · [ConstantTermRatio.TestFunction](../../AllFields/EveryField/Operators/ConstantTermRatio/TestFunction.lean) · [ConstantTermRatio.TermRules](../../AllFields/EveryField/Operators/ConstantTermRatio/TermRules.lean) · [ConstantTermRatio.WittLinearity](../../AllFields/EveryField/Operators/ConstantTermRatio/WittLinearity.lean)
 
 ## Subdirectories
 
@@ -95,5 +125,3 @@ theorem integ_units_smul {Y Y' R : Type} [TopologicalSpace Y'] [CommRing R] {μ 
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 39 | [PreKernel/Basic](PreKernel/Basic.lean) → [Operators/Theta](../../AllFields/EveryField/Operators/Theta.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

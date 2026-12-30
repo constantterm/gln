@@ -16,17 +16,49 @@ One exit from this directory is [FrameRank](FrameRank.lean), imported by [Lamina
 
 [Lists/FrameRank](FrameRank.lean) → [Cells/Frames](../Cells/Frames.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FrameRank.lean](FrameRank.lean#L10) at line 10
+## Statement of `mem_lowJets`
 
-~~~lean
-theorem Framing.rk_space (T : Framing K) : rk T.source.space = cellUnit T.label.toCuts * 𝔾.vol (rate • T.w) := (Lists.rk_le T).antisymm (Lists.le_rk T)
-~~~
+In this directory, [Lists.TaylorPolynomials](TaylorPolynomials.lean#L131) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UpperBounds/RankBounds.lean](UpperBounds/RankBounds.lean#L53) at line 53
+- $\lbrace n \rbrace$
 
-~~~lean
-theorem rk_le (F : Framing K) : rk F.source.space ≤ cellUnit F.label.toCuts * 𝔾.vol (rate • F.w) := by
-~~~
+The conclusion is
+
+$$
+d \in \mathsf{lowJets} \thinspace P \thinspace n \leftrightarrow d . \mathsf{degree} \lt n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_lowJets
+    {n} :
+    d ∈ lowJets P n ↔ d.degree < n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NormDetection"]
+    m1["Lists.TaylorPolynomials"]
+    m2["ChainRule"]
+    m3["Ordinary.Taylor<br/>Polynomials"]
+    m4["StepFunctions"]
+    m5["HermiteInterpolation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Jets.NormDetection](../../../SteinbergRankThree/Lamination/Dimension/Jets/NormDetection.lean) · [Lists.TaylorPolynomials](TaylorPolynomials.lean) · [Analytic.ChainRule](../../../SteinbergRankThree/PadicHalfSpace/Analytic/ChainRule.lean) · [Ordinary.TaylorPolynomials](../../../SteinbergRankThree/Lamination/Ordinary/TaylorPolynomials.lean) · [Lists.StepFunctions](StepFunctions.lean) · [Rotation.HermiteInterpolation](../../FactorTheorem/Rotation/HermiteInterpolation.lean)
 
 ## Subdirectories
 
@@ -76,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Deformation | 1 | [Lists/FundamentalDomain](FundamentalDomain.lean) → [Grid/VertexCover](../../Deformation/Grid/VertexCover.lean) |
 | FactorTheorem | 1 | [Lists/TaylorPolynomials](TaylorPolynomials.lean) → [Rotation/HermiteInterpolation](../../FactorTheorem/Rotation/HermiteInterpolation.lean) |
 | Main.lean | 1 | [Lists/EventualInequalities](EventualInequalities.lean) → [Lamination/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

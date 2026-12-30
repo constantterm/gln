@@ -16,17 +16,68 @@ One exit from this directory is [OnePointLemmas](OnePointLemmas.lean), imported 
 
 [RootOrientation/OnePointLemmas](OnePointLemmas.lean) → [MultiplicityOne/TowerRestriction](../MultiplicityOne/TowerRestriction.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OnePointLemmas.lean](OnePointLemmas.lean#L41) at line 41
+## Statement of `res_unique`
 
-~~~lean
-theorem map_topologicalClosure_continuousMulEquiv {G H : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Group H] [TopologicalSpace H]
-~~~
+In this directory, [RootOrientation.OnePointLemmas](OnePointLemmas.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OnePointDatum.lean](OnePointDatum.lean#L13) at line 13
+- $\lbrace S_{0} \thinspace S_{1} : \mathsf{Set} \thinspace ( \mathsf{HPlace} \thinspace k \thinspace L ) \rbrace$
 
-~~~lean
-def OnePointDatumExists : Prop := ∀ (p l g : ℕ) (ka K : Type) [Field ka] [Finite ka] [CharP ka p] [Field K] [Algebra ka K]
-~~~
+- $( \mathsf{hle} : \mathsf{twT} \thinspace k \thinspace L \thinspace A \thinspace l \thinspace S_{0} \le \mathsf{twT} \thinspace k \thinspace L \thinspace A \thinspace l \thinspace S_{1} )$
+
+$$
+\lbrace \mathsf{si} : \mathbf{N1}_{2} \thinspace k \thinspace L \thinspace A \thinspace l \thinspace S_{1} \rbrace
+$$
+
+$$
+\lbrace \mathsf{ta} \thinspace \mathsf{ta}^{\prime} : \mathbf{N1}_{2} \thinspace k \thinspace L \thinspace A \thinspace l \thinspace S_{0} \rbrace
+$$
+
+- $( h : \mathsf{IsRes} \thinspace l \thinspace \mathsf{si} \thinspace \mathsf{ta} )$
+
+- $( h^{\prime} : \mathsf{IsRes} \thinspace l \thinspace \mathsf{si} \thinspace \mathsf{ta}^{\prime} )$
+
+Here $\mathbf{N1}$ denotes `towerGaloisGroup`.
+
+The conclusion is
+
+$$
+\mathsf{ta} = \mathsf{ta}^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem res_unique
+    {S₀ S₁ : Set (HPlace k L)}
+    (hle : twT k L A l S₀ ≤ twT k L A l S₁)
+    {si : towerGaloisGroup₂ k L A l S₁}
+    {ta ta' : towerGaloisGroup₂ k L A l S₀}
+    (h : IsRes l si ta)
+    (h' : IsRes l si ta') :
+    ta = ta'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OnePointDatum"]
+    m1["OnePointLemmas"]
+    m2["Main"]
+    m3["TowerMonotone"]
+    m4["TowerRestriction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[RootOrientation.OnePointDatum](OnePointDatum.lean) · [RootOrientation.OnePointLemmas](OnePointLemmas.lean) · [GenericTower.Main](../GenericTower/Main.lean) · [TowerReduction.TowerMonotone](../TowerReduction/TowerMonotone.lean) · [MultiplicityOne.TowerRestriction](../MultiplicityOne/TowerRestriction.lean)
 
 ## Files here
 
@@ -60,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MultiplicityOne | 1 | [RootOrientation/OnePointLemmas](OnePointLemmas.lean) → [MultiplicityOne/TowerRestriction](../MultiplicityOne/TowerRestriction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

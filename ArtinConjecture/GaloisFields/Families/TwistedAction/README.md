@@ -16,11 +16,55 @@ One exit from this directory is [LargeLevel](LargeLevel.lean), imported by [Auto
 
 [TwistedAction/LargeLevel](LargeLevel.lean) → [ChangeOfWeight/Main](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/ChangeOfWeight/Main.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LargeLevel.lean](LargeLevel.lean#L122) at line 122
+## Statement of `levelSubgroup_anti₂`
 
-~~~lean
-theorem ArtinGalois.Fam.twistedAction_large_level : ArtinGalois.Fam.TwistedFormulasAreActions := by
-~~~
+In this directory, [TwistedAction.LargeLevel](LargeLevel.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( n : \mathbb{N} )$
+
+- $\lbrace a \thinspace b : \mathbb{N} \rbrace$
+
+- $( h : a \le b )$
+
+The conclusion is
+
+$$
+\mathsf{LevelSubgroup} \thinspace D \thinspace n \thinspace b \le \mathsf{LevelSubgroup} \thinspace D \thinspace n \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem levelSubgroup_anti₂
+    (n : ℕ)
+    {a b : ℕ}
+    (h : a ≤ b) :
+    LevelSubgroup D n b ≤ LevelSubgroup D n a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCompact"]
+    m1["LargeLevel"]
+    m2["IntegralStability"]
+    m3["TwistedAction"]
+    m4["Main"]
+    m5["DoubleCosetExpansion"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LevelSubgroups.OpenCompact](../LevelSubgroups/OpenCompact.lean) · [TwistedAction.LargeLevel](LargeLevel.lean) · [CoefficientLattice.IntegralStability](../CoefficientLattice/IntegralStability.lean) · [LevelSubgroups.TwistedAction](../LevelSubgroups/TwistedAction.lean) · [ChangeOfWeight.Main](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/ChangeOfWeight/Main.lean) · [LevelChange.DoubleCosetExpansion](../LevelChange/DoubleCosetExpansion.lean)
 
 ## Files here
 
@@ -50,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LevelChange | 1 | [TwistedAction/LargeLevel](LargeLevel.lean) → [LevelChange/DoubleCosetExpansion](../LevelChange/DoubleCosetExpansion.lean) |
 | SolubleLayers | 1 | [TwistedAction/LargeLevel](LargeLevel.lean) → [ChangeOfWeight/Main](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/ChangeOfWeight/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

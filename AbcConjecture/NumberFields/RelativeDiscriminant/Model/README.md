@@ -16,17 +16,47 @@ One exit from this directory is [TangentQuotients](TangentQuotients.lean), impor
 
 [Model/TangentQuotients](TangentQuotients.lean) → [RelativeDiscriminant/ChartModel](../ChartModel.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TangentQuotients.lean](TangentQuotients.lean#L187) at line 187
+## Statement of `radial_cases`
 
-~~~lean
-theorem tangentQuotientsOf : TangentQuotientsOf := by
-~~~
+In this directory, [Model.Assembly](Assembly.lean#L104) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Assembly.lean](Assembly.lean#L200) at line 200
+- $( i : \mathbb{N} )$
 
-~~~lean
-theorem chartModelFromStages : ChartModelFromStages := by
-~~~
+The conclusion is
+
+$$
+\kappa . \mathsf{radial} \thinspace i = 0 \lor \kappa . \mathsf{radial} \thinspace i = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem radial_cases
+    (i : ℕ) :
+    κ.radial i = 0 ∨ κ.radial i = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["Assembly"]
+    m2["ChartModel"]
+    m3["Main"]
+    m4["SpanBasis"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Model.Statements](Statements.lean) · [Model.Assembly](Assembly.lean) · [RelativeDiscriminant.ChartModel](../ChartModel.lean) · [RelativeDiscriminant.Main](../Main.lean) · [Model.SpanBasis](SpanBasis.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ChartModel.lean | 9 | [Model/Assembly](Assembly.lean) → [RelativeDiscriminant/ChartModel](../ChartModel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

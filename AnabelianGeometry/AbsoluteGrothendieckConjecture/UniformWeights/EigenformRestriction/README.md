@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [EigenformRestriction/Main](Main.lean) → [UniformWeights/MarkedGroups](../MarkedGroups.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `iteratedPolyDiff_nil`
 
-~~~lean
-theorem cycleJetCondition_passesToClosedSubgroups (hI : Ind_Cut p) : ConditionPassesToClosedSubgroups p (c1 p) := by
-~~~
+In this directory, [EigenformRestriction.PolynomialDifferences](PolynomialDifferences.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RetractExtension.lean](RetractExtension.lean#L38) at line 38
+- $( R : \mathsf{MvPolynomial} \thinspace ( \mathsf{Fin} \thinspace m ) \thinspace K )$
 
-~~~lean
-theorem exists_isLeafJetFunctional_extend_of_retract (hI : Ind_Cut p) (hp : p ≠ 2) {U V : Type} [Group U] [TopologicalSpace U] [IsTopologicalGroup U]
-~~~
+Here $\mathbf{N1}$ denotes `iteratedPolyDiff`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace [ ] \thinspace R = R
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem iteratedPolyDiff_nil
+    (R : MvPolynomial (Fin m) K) :
+    iteratedPolyDiff [] R = R
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["PolynomialDifferences"]
+    m2["Crossed<br/>HomomorphismSeries"]
+    m3["DerivativeOnFunctions"]
+    m4["FunctionalExtension"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[SenOperatorBound.Statement](../../SenOperatorBound/Statement.lean) · [EigenformRestriction.PolynomialDifferences](PolynomialDifferences.lean) · [EigenformRestriction.CrossedHomomorphismSeries](CrossedHomomorphismSeries.lean) · [SenOperatorOnFunctions.DerivativeOnFunctions](../../SenOperatorOnFunctions/DerivativeOnFunctions.lean) · [EigenformRestriction.FunctionalExtension](FunctionalExtension.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MarkedGroups.lean | 1 | [EigenformRestriction/Main](Main.lean) → [UniformWeights/MarkedGroups](../MarkedGroups.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

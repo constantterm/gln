@@ -16,11 +16,56 @@ One exit from this directory is [InducedFromBorel](InducedFromBorel.lean), impor
 
 [InducedRepresentations/InducedFromBorel](InducedFromBorel.lean) → [LocalTheory/TwistExistence](../LocalTheory/TwistExistence.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InducedFromBorel.lean](InducedFromBorel.lean#L31) at line 31
+## Statement of `base_of_base'`
 
-~~~lean
-theorem ArtinGalois.InducedPrimeRankCase.cmBaseFieldCondition_holds : ArtinGalois.InducedPrimeRankCase.InducedEstimateOfTower := by
-~~~
+In this directory, [InducedRepresentations.InducedFromBorel](InducedFromBorel.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( k : \mathsf{Fld} )$
+
+- $[ \mathsf{NumberField} \thinspace k ]$
+
+- $[ \mathsf{IsCMField} \thinspace k ]$
+
+- $( h : \mathsf{BaseField}^{\prime} \thinspace k )$
+
+The conclusion is
+
+$$
+\mathsf{BaseField} \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem base_of_base'
+    (k : Fld)
+    [NumberField k]
+    [IsCMField k]
+    (h : BaseField' k) :
+    BaseField k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InducedCase"]
+    m1["InducedFromBorel"]
+    m2["TwistExistence"]
+    m3["SideConditions"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[PrimeRankTowers.InducedCase](../PrimeRankTowers/InducedCase.lean) · [InducedRepresentations.InducedFromBorel](InducedFromBorel.lean) · [LocalTheory.TwistExistence](../LocalTheory/TwistExistence.lean) · [VerticalStripBounds.SideConditions](../../LFunctions/VerticalStripBounds/SideConditions.lean) · [TowerData.Main](../TowerData/Main.lean)
 
 ## Files here
 
@@ -48,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunctions | 1 | [InducedRepresentations/InducedFromBorel](InducedFromBorel.lean) → [VerticalStripBounds/SideConditions](../../LFunctions/VerticalStripBounds/SideConditions.lean) |
 | LocalTheory | 1 | [InducedRepresentations/InducedFromBorel](InducedFromBorel.lean) → [LocalTheory/TwistExistence](../LocalTheory/TwistExistence.lean) |
 | TowerData | 1 | [InducedRepresentations/InducedFromBorel](InducedFromBorel.lean) → [TowerData/Main](../TowerData/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

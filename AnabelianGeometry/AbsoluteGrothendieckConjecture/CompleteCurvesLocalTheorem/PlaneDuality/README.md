@@ -16,17 +16,59 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [PlaneDuality/Main](Main.lean) → [CompleteCurvesLocalTheorem/Main](../Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `generatorChainMatrix_mul_apply`
 
-~~~lean
-theorem plane_form_of_dualityThetaCompatibility (p : ℕ) [Fact p.Prime] (hA : ClosedSurfaceClasses.Up.L0.DualityThetaCompatibility p) : OneCuspConstantClasses.Form_Cut p := by
-~~~
+In this directory, [PlaneDuality.SymplecticBasisForm](SymplecticBasisForm.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MarkedSystemChains.lean](MarkedSystemChains.lean#L116) at line 116
+- $\lbrace m : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem bP_ThP_Tc_eq_bP_ThP_T (s : Src z) (ho : s.OnP) (B : Matrix (Fin M.R) (Fin M.R) (IteratedPowerSeries s.G.CC))
-~~~
+- $( \varepsilon : \mathsf{Fin} \thinspace R \to \mathsf{Gen} \thinspace g \thinspace 1 )$
+
+- $( A : \mathsf{Matrix} \thinspace ( \mathsf{Gen} \thinspace g \thinspace 1 ) \thinspace m \thinspace \Lambda )$
+
+- $( r : \mathsf{Fin} \thinspace R )$
+
+- $( k : m )$
+
+Here $\mathbf{N1}$ denotes `generatorChainMatrix`.
+
+The conclusion is
+
+$$
+( \mathbf{N1} \thinspace \Lambda \thinspace \varepsilon \cdot A ) \thinspace r \thinspace k = A \thinspace ( \varepsilon \thinspace r ) \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem generatorChainMatrix_mul_apply
+    {m : Type}
+    (ε : Fin R → Gen g 1)
+    (A : Matrix (Gen g 1) m Λ)
+    (r : Fin R)
+    (k : m) :
+    (generatorChainMatrix Λ ε * A) r k = A (ε r) k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CuspChains"]
+    m1["SymplecticBasisForm"]
+    m2["LeibnizExtension"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Duality.CuspChains](../../ClosedSurfaceGroups/Duality/CuspChains.lean) · [PlaneDuality.SymplecticBasisForm](SymplecticBasisForm.lean) · [PlaneDuality.LeibnizExtension](../../ConstantClasses/PlaneDuality/LeibnizExtension.lean) · [PlaneDuality.Main](Main.lean)
 
 ## Files here
 
@@ -57,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 2 | [PlaneDuality/Main](Main.lean) → [PlaneDuality/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/PlaneDuality/Main.lean) |
 | Main.lean | 1 | [PlaneDuality/Main](Main.lean) → [CompleteCurvesLocalTheorem/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

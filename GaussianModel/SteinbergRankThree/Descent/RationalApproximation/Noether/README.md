@@ -16,17 +16,45 @@ One exit from this directory is [Lemmas](Lemmas.lean), imported by [RationalAppr
 
 [Noether/Lemmas](Lemmas.lean) → [Twist/Main](../Twist/Main.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Lemmas.lean](Lemmas.lean#L9) at line 9
+## Statement of `raw_add_raw_le`
 
-~~~lean
-theorem no_excess (e : K.Hom F) (top : Tendsto u (hyperfilter ℕ) atTop) : letI 𝓕 := F.S.V.family.scale u
-~~~
+In this directory, [Noether.Ingleton](Ingleton.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SectionCount.lean](SectionCount.lean#L123) at line 123
+- $( l : 0 \le \Lambda )$
 
-~~~lean
-theorem hull_eq (inv : Inverse 𝓕 X Y Z) (deg : ∑ i, 𝓕.deg R i ≤ ∑ i, 𝓕.deg X i) (l : 0 ≤ Λ) : 𝓕.hull R Λ = 𝓕.hull X Λ := by
-~~~
+The conclusion is
+
+$$
+W . \mathsf{raw} \thinspace k \thinspace \Lambda + S_{0} . \mathsf{raw} \thinspace k \thinspace \Lambda \le S_{1} . \mathsf{raw} \thinspace k \thinspace \Lambda + S_{2} . \mathsf{raw} \thinspace k \thinspace \Lambda
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem raw_add_raw_le
+    (l : 0 ≤ Λ) :
+    W.raw k Λ + S₀.raw k Λ ≤ S₁.raw k Λ + S₂.raw k Λ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Ingleton"]
+    m2["GeneralSection"]
+    m3["Intersection"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[StableHull.Basic](../../../../MaassForms/Variety/StableHull/Basic.lean) · [Noether.Ingleton](Ingleton.lean) · [Divisor.GeneralSection](../../../../MaassForms/Variety/Divisor/GeneralSection.lean) · [Noether.Intersection](Intersection.lean)
 
 ## Files here
 
@@ -60,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Twist | 1 | [Noether/Lemmas](Lemmas.lean) → [Twist/Main](../Twist/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

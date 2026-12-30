@@ -16,17 +16,47 @@ One exit from this directory is [Products](Products.lean), imported by [Degenera
 
 [Gauss/Products](Products.lean) → [Projections/Main](../../HybridCorrelationCriterion/Degenerations/Projections/Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Products.lean](Products.lean#L54) at line 54
+## Statement of `ext_coord`
 
-~~~lean
-theorem blind_inner_eq_zero_ultraproduct (t : IsTrue (Δ + g.prim D)) {I : Type} (𝒰 : Ultrafilter I) {B : I → Ground} {i : ∀ a, L.Hom (B a)} (q : ∀ a, Pair (i a) g)
-~~~
+In this directory, [Gauss.PolynomialNodes](PolynomialNodes.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StableLoads.lean](StableLoads.lean#L89) at line 89
+- $\lbrace p \thinspace q : \kappa \times \mu \to M \rbrace$
 
-~~~lean
-@[simp] theorem changes_sys {A : ℕ → Ground} (f : ∀ n, F.Hom (A n)) (X) : (changes f).sys X = fun n => lift (f n) (X n) := funext fun n => congrFun (change_sys (f n)) _
-~~~
+The conclusion is
+
+$$
+p = q \leftrightarrow \forall j , ( \mathsf{coord} \thinspace j ) . \mathsf{app} \thinspace p = ( \mathsf{coord} \thinspace j ) . \mathsf{app} \thinspace q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ext_coord
+    {p q : κ × μ → M} :
+    p = q ↔ ∀ j, (coord j).app p = (coord j).app q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Homomorphisms"]
+    m1["PolynomialNodes"]
+    m2["HullAsTestLimit"]
+    m3["TensorSubobjectAxioms"]
+    m4["Hull"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[LinearAlgebra.Homomorphisms](../../../Foundations/LinearAlgebra/Homomorphisms.lean) · [Gauss.PolynomialNodes](PolynomialNodes.lean) · [Gauss.HullAsTestLimit](HullAsTestLimit.lean) · [Defs.TensorSubobjectAxioms](../../../Foundations/Defs/TensorSubobjectAxioms.lean) · [Gauss.Hull](Hull.lean)
 
 ## Subdirectories
 
@@ -82,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SteinbergRankThree | 3 | [GaussianFlags/TruncatedHeights](GaussianFlags/TruncatedHeights.lean) → [Slopes/Height](../../../SteinbergRankThree/Descent/Walls/Slopes/Height.lean) |
 | DeFinetti | 2 | [Gauss/Defs](Defs.lean) → [DeFinetti/Flags](../DeFinetti/Flags.lean) |
 | BaseChange | 1 | [Gauss/Products](Products.lean) → [BaseChange/Continuity](../../BaseChange/Continuity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

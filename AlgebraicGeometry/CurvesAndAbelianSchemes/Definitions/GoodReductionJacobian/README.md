@@ -16,17 +16,48 @@ One exit from this directory is [RelativePicardZero](RelativePicardZero.lean), i
 
 [GoodReductionJacobian/RelativePicardZero](RelativePicardZero.lean) → [LineBundles/JacobianExistenceOfFiniteBySections](../../Theorems/AbelianVarieties/LineBundles/JacobianExistenceOfFiniteBySections.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RelativePicardZero.lean](RelativePicardZero.lean#L73) at line 73
+## Statement of `mem_chartPlaces_or_mem_chartPlaces_inv`
 
-~~~lean
-theorem law_one_eq_pts_zero (B : Pic0PointsComparison A D L σ) :
-~~~
+In this directory, [GoodReductionJacobian.ChartAlgebra](ChartAlgebra.lean#L222) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RelativeGroupLawBaseChange.lean](RelativeGroupLawBaseChange.lean#L174) at line 174
+- $( v : \mathsf{Place} \thinspace K \thinspace L )$
 
-~~~lean
-theorem baseChangePointToBase_comp_genericFibreRestrict {B : Scheme.{u}}
-~~~
+- $( t : L )$
+
+The conclusion is
+
+$$
+v \in \mathsf{chartPlaces} \thinspace K \thinspace t \lor v \in \mathsf{chartPlaces} \thinspace K \thinspace t^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_chartPlaces_or_mem_chartPlaces_inv
+    (v : Place K L)
+    (t : L) :
+    v ∈ chartPlaces K t ∨ v ∈ chartPlaces K t⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DivisorClassGroup"]
+    m1["ChartAlgebra"]
+    m2["CurveModelConstruction"]
+    m3["CurveModelSmooth"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[AlgebraicCurve.DivisorClassGroup](../AlgebraicCurve/DivisorClassGroup.lean) · [GoodReductionJacobian.ChartAlgebra](ChartAlgebra.lean) · [AlgebraicCurve.CurveModelConstruction](../AlgebraicCurve/CurveModelConstruction.lean) · [AlgebraicCurve.CurveModelSmooth](../AlgebraicCurve/CurveModelSmooth.lean)
 
 ## Files here
 
@@ -70,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Functoriality | 5 | [GoodReductionJacobian/RelativeGroupLawBaseChange](RelativeGroupLawBaseChange.lean) → [AbelianSchemes/BaseChange](../../../../Functoriality/SmallRank/AbelianVarieties/AbelianSchemes/BaseChange.lean) |
 | RelativePicard | 3 | [GoodReductionJacobian/RelativePicardZero](RelativePicardZero.lean) → [RelativePicard/SubfunctorRepresentability](../RelativePicard/SubfunctorRepresentability.lean) |
 | AlgebraicCurve | 2 | [GoodReductionJacobian/ChartAlgebra](ChartAlgebra.lean) → [AlgebraicCurve/CurveModelConstruction](../AlgebraicCurve/CurveModelConstruction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

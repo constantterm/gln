@@ -16,17 +16,58 @@ One exit from this directory is [Main](Main.lean), imported by [ReciprocityAtEve
 
 [LemmasPart03/Main](Main.lean) → [Weights/WeightsAndLocalLaw](../../../ProPReciprocityLaw/ReciprocityAtEveryPrime/Weights/WeightsAndLocalLaw.lean) → [ReciprocityAtEveryPrime/ProPReciprocityAtEveryPrime](../../../ProPReciprocityLaw/ReciprocityAtEveryPrime/ProPReciprocityAtEveryPrime.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L14) at line 14
+## Statement of `eigenvalue_eq_one_of_forall_fixed`
 
-~~~lean
-theorem en_pre (t3 : T3) : MonodromyFinalStatementVariant := monodromy_final_of_lemmas ProPGrothendieck.MotivicMarkedExtensions.T1.Top.c1_head.1 (layer_action_of_root_lemmas (layerActionLemma4_of mainRe…
-~~~
+In this directory, [LemmasPart03.Part10](Part10.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part11.lean](Part11.lean#L54) at line 54
+- $\lbrace \beta \rbrace$
 
-~~~lean
-theorem layerRootLemma2_of (p2 : P2) (ua : CurveUnramifiedAlmostEverywhere) : LayerRootLemma2 := by
-~~~
+- $\lbrace A : \mathsf{End} \thinspace k \thinspace V \rbrace$
+
+- $( h : \forall v , A \thinspace v = v )$
+
+- $( o : A . \mathsf{HasEigenvalue} \thinspace \beta )$
+
+The conclusion is
+
+$$
+\beta = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eigenvalue_eq_one_of_forall_fixed
+    {β}
+    {A : End k V}
+    (h : ∀ v, A v = v)
+    (o : A.HasEigenvalue β) :
+    β = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part03"]
+    m1["AnabelianGeometry.ProPGrothendieck<br/>Conjecture.Monodromy.LemmasPart03.Part10"]
+    m2["SectionOne.Part10"]
+    m3["Part11"]
+    m4["AtEveryPrime.ProPGrothendieck<br/>Conjecture.Monodromy.LemmasPart03.Part10"]
+    m5["Part12"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[LemmasPart03.Part03](Part03.lean) · [LemmasPart03.Part10](Part10.lean) · [SectionOne.Part10](../../LemmasTwo/SectionOne/Part10.lean) · [LemmasPart03.Part11](Part11.lean) · [LemmasPart03.Part10](../../../AtEveryPrime/ProPGrothendieckConjecture/Monodromy/LemmasPart03/Part10.lean) · [LemmasPart09.Part12](../LemmasPart09/Part12.lean)
 
 ## Files here
 
@@ -77,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Part02.lean | 3 | [LemmasPart03/Main](Main.lean) → [Monodromy/Part02](../Part02.lean) |
 | ReciprocityLaw | 3 | [LemmasPart03/StatementPart02](StatementPart02.lean) → [HodgeTateWeights/AbelianWeights](../../../ReciprocityLaw/HodgeTateWeights/AbelianWeights.lean) |
 | LemmasPart01 | 2 | [LemmasPart03/Part03](Part03.lean) → [LemmasPart01/Part03](../LemmasPart01/Part03.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

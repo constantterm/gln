@@ -16,17 +16,53 @@ One exit from this directory is [ValueAtRationalPlace](ValueAtRationalPlace.lean
 
 [Divisors/ValueAtRationalPlace](ValueAtRationalPlace.lean) → [LogarithmicDifferentialPTorsion/ValuesLinear](../../AbelianVarieties/LogarithmicDifferentialPTorsion/ValuesLinear.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ValueAtRationalPlace.lean](ValueAtRationalPlace.lean#L57) at line 57
+## Statement of `inL_iff_eq_zero_or_ord_ge`
 
-~~~lean
-theorem exists_valuation_sub_lt_one_of_deg_one (x : B.HPlace k L) (hx : x.deg = 1) (f : L) (hf : f ∈ x.1) :
-~~~
+In this directory, [Divisors.RiemannRochSpaceOrders](RiemannRochSpaceOrders.lean#L93) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PrincipalDegreeZero.lean](PrincipalDegreeZero.lean#L40) at line 40
+- $( \mathsf{hL} : \mathsf{IsFunField} \thinspace \mathsf{ka} \thinspace L )$
 
-~~~lean
-theorem deg_eq_zero_of_isDivOf {g : ℤ} {K0 : B.HDiv k L} {om : (B.HPlace k L → L) →ₗ[k] k} (hW : WeilDifferentialData k L g K0 om)
-~~~
+- $( D : \mathsf{HDiv} \thinspace \mathsf{ka} \thinspace L )$
+
+- $( x : L )$
+
+The conclusion is
+
+$$
+\mathsf{InL} \thinspace D \thinspace x \leftrightarrow x = 0 \lor \forall V , - ( D \thinspace V ) \le \mathsf{ord} \thinspace V \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inL_iff_eq_zero_or_ord_ge
+    (hL : IsFunField ka L)
+    (D : HDiv ka L)
+    (x : L) :
+    InL D x ↔ x = 0 ∨ ∀ V, -(D V) ≤ ord V x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Discrete"]
+    m1["RiemannRochSpaceOrders"]
+    m2["ValueZeroIffPole"]
+    m3["RegularTranslate"]
+    m4["RationalPoint"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Places.Discrete](../../FunctionFields/Places/Discrete.lean) · [Divisors.RiemannRochSpaceOrders](RiemannRochSpaceOrders.lean) · [DivisorPullback.ValueZeroIffPole](../../EllipticCurves/DivisorPullback/ValueZeroIffPole.lean) · [TiltMap.RegularTranslate](../../RigidGeometry/TiltMap/RegularTranslate.lean) · [ModelDescent.RationalPoint](../ModelDescent/RationalPoint.lean)
 
 ## Files here
 
@@ -65,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PicardDivisibility | 2 | [Divisors/EffectiveDivisorPoints](EffectiveDivisorPoints.lean) → [PicardDivisibility/ClassOfPoints](../PicardDivisibility/ClassOfPoints.lean) |
 | AbelianVarieties | 1 | [Divisors/ValueAtRationalPlace](ValueAtRationalPlace.lean) → [LogarithmicDifferentialPTorsion/ValuesLinear](../../AbelianVarieties/LogarithmicDifferentialPTorsion/ValuesLinear.lean) |
 | EllipticCurves | 1 | [Divisors/RiemannRochSpaceOrders](RiemannRochSpaceOrders.lean) → [DivisorPullback/ValueZeroIffPole](../../EllipticCurves/DivisorPullback/ValueZeroIffPole.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

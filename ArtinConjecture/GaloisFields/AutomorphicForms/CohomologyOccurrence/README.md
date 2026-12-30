@@ -16,17 +16,52 @@ One exit from this directory is [Reduction](Reduction.lean), imported by [CuspFo
 
 [CohomologyOccurrence/Reduction](Reduction.lean) → [PrincipalSeriesHomology/PrincipalLevel](../../../AllFields/EveryField/PatchedComplexes/CuspForms/PrincipalSeriesHomology/PrincipalLevel.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Reduction.lean](Reduction.lean#L57) at line 57
+## Statement of `componentGL_val`
 
-~~~lean
-theorem occurrenceIntegralLevel_of_core2 (hC : Core2All) : OccurrenceIntegralLevel :=
-~~~
+In this directory, [CohomologyOccurrence.LevelConjugation](LevelConjugation.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RegularWeight.lean](RegularWeight.lean#L75) at line 75
+$$
+( g : \mathsf{FiniteAdelicGL}_{12} \thinspace D )
+$$
 
-~~~lean
-theorem ArtinGalois.GLnCohomologyOccurrence.occurrenceSomeDegreeTotallyComplex_holds : ArtinGalois.GLnCohomologyOccurrence.OccurrenceSomeDegreeTotallyComplex := by
-~~~
+- $( w : \mathbf{N1} . \mathsf{Pl} \thinspace D . K )$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+( \mathsf{cw} \thinspace w \thinspace g ) . \mathsf{val} = \mathsf{comp} \thinspace D \thinspace g \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem componentGL_val
+    (g : FiniteAdelicGL₁₂ D)
+    (w : RamanujanSelberg.Pl D.K) :
+    (cw w g).val = comp D g w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StableLattice"]
+    m1["LevelConjugation"]
+    m2["TotallyComplex"]
+    m3["EigenspaceNonzero"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LevelConjugation.StableLattice](../LevelConjugation/StableLattice.lean) · [CohomologyOccurrence.LevelConjugation](LevelConjugation.lean) · [GLnCohomology.TotallyComplex](../../Statements/GLnCohomology/TotallyComplex.lean) · [CohomologyOccurrence.EigenspaceNonzero](EigenspaceNonzero.lean)
 
 ## Files here
 
@@ -63,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [CohomologyOccurrence/Reduction](Reduction.lean) → [PrincipalSeriesHomology/PrincipalLevel](../../../AllFields/EveryField/PatchedComplexes/CuspForms/PrincipalSeriesHomology/PrincipalLevel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

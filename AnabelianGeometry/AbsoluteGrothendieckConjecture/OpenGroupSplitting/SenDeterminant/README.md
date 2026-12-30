@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [OpenGroupSplitti
 
 [SenDeterminant/Main](Main.lean) → [Assembly/DeterminantOperator](../Assembly/DeterminantOperator.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L15) at line 15
+## Statement of `det_mem_subring`
 
-~~~lean
-theorem polynomial_family_determinant : DeterminantStatement p := by
-~~~
+In this directory, [SenDeterminant.LeibnizRule](LeibnizRule.lean#L75) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LeibnizRule.lean](LeibnizRule.lean#L82) at line 82
+- $( S : \mathsf{Subring} \thinspace A )$
 
-~~~lean
-theorem adjugate_mem_subring (S : Subring A) (V : Matrix (Fin R) (Fin R) A) (h : ∀ i j, V i j ∈ S)
-~~~
+- $( V : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace R ) \thinspace ( \mathsf{Fin} \thinspace R ) \thinspace A )$
+
+- $( h : \forall i \thinspace j , V \thinspace i \thinspace j \in S )$
+
+The conclusion is
+
+$$
+V . \mathsf{det} \in S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem det_mem_subring
+    (S : Subring A)
+    (V : Matrix (Fin R) (Fin R) A)
+    (h : ∀ i j, V i j ∈ S) :
+    V.det ∈ S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LeibnizRule"]
+    m1["DifferenceQuotients"]
+    m2["DeterminantTrace"]
+    m3["DeterminantEquation"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[SenDeterminant.LeibnizRule](LeibnizRule.lean) · [SenDeterminant.DifferenceQuotients](DifferenceQuotients.lean) · [FormalCoordinates.DeterminantTrace](../../AbelRelationChowForm/FormalCoordinates/DeterminantTrace.lean) · [EigensectionDeterminant.DeterminantEquation](../../AbelRelationChowForm/EigensectionDeterminant/DeterminantEquation.lean)
 
 ## Files here
 
@@ -61,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AbelRelationChowForm | 2 | [SenDeterminant/LeibnizRule](LeibnizRule.lean) → [FormalCoordinates/DeterminantTrace](../../AbelRelationChowForm/FormalCoordinates/DeterminantTrace.lean) |
 | Assembly | 1 | [SenDeterminant/Main](Main.lean) → [Assembly/DeterminantOperator](../Assembly/DeterminantOperator.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

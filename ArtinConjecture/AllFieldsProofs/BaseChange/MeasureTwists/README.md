@@ -16,17 +16,53 @@ One exit from this directory is [LevelRaising](LevelRaising.lean), imported by [
 
 [MeasureTwists/LevelRaising](LevelRaising.lean) → [ConicCount/Simple](../../../AllFields/BaseChange/ConicCount/Simple.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LevelRaising.lean](LevelRaising.lean#L88) at line 88
+## Statement of `diffInv_mem`
 
-~~~lean
-theorem memAt_link {𝓝 : Set (Ideal S.Λ)} {ψ : F.G → ℤ_[p]} {υ θ Θ : ∀ T : F.Lev, Iwasawa W T.LevelClassGroup} {m : ℕ}
-~~~
+In this directory, [MeasureTwists.LargeLevel](LargeLevel.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LargeLevel.lean](LargeLevel.lean#L59) at line 59
+- $\lbrace P : \mathsf{Ideal} \thinspace ( \mathsf{Iwasawa} \thinspace W \thinspace T . \mathbf{N1} ) \rbrace$
 
-~~~lean
-theorem memAt_level [𝔓.IsPrime] (hh : ClosedFibreHeightBound T W) (hred : θ - u * (coef T W T.zeta * υ) ∈ fib T W) (hf : fib T W ≤ 𝔓) (hυ : υ ∉ 𝔓)
-~~~
+- $( \mathsf{hf} : \mathsf{fib} \thinspace T \thinspace W \le P )$
+
+- $( x : \mathsf{Iwasawa} \thinspace W \thinspace T . \mathbf{N1} )$
+
+Here $\mathbf{N1}$ denotes `LevelClassGroup`.
+
+The conclusion is
+
+$$
+\mathsf{diffInv} \thinspace T \thinspace x \in P \leftrightarrow \mathsf{diff} \thinspace T \thinspace x \in P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem diffInv_mem
+    {P : Ideal (Iwasawa W T.LevelClassGroup)}
+    (hf : fib T W ≤ P)
+    (x : Iwasawa W T.LevelClassGroup) :
+    diffInv T x ∈ P ↔ diff T x ∈ P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RegularQuotient"]
+    m1["LargeLevel"]
+    m2["Twist"]
+    m3["LevelRaising"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[MeasureTwists.RegularQuotient](RegularQuotient.lean) · [MeasureTwists.LargeLevel](LargeLevel.lean) · [MeasureTwists.Twist](Twist.lean) · [MeasureTwists.LevelRaising](LevelRaising.lean)
 
 ## Files here
 
@@ -54,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [MeasureTwists/LevelRaising](LevelRaising.lean) → [ConicCount/Simple](../../../AllFields/BaseChange/ConicCount/Simple.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

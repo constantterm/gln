@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [TensorConductor/Main](Main.lean) → [ConductorBounds/StepBound](../../../SolubleLayers/AutomorphicForms/ConductorBounds/StepBound.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L5) at line 5
+## Statement of `fixed_subspace_eq_top_iff`
 
-~~~lean
-theorem ArtinGalois.ComparisonReductions.tensorConductorReduction_holds : ArtinGalois.ComparisonReductions.TensorConductorReduction := by
-~~~
+In this directory, [TensorConductor.ArtinConductorBound](ArtinConductorBound.lean#L19) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RamificationFiniteness.lean](RamificationFiniteness.lean#L143) at line 143
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-lemma ramFin_ex {a : ArtinMapFamily} (ha : IsArt a) (Φ : x.W) (hΦ : deg Φ = -1)
-~~~
+- $( P : x . W \to \mathsf{Prop} )$
+
+- $( V : \mathsf{WD} \thinspace x \thinspace n )$
+
+The conclusion is
+
+$$
+\mathsf{fixP} \thinspace P \thinspace V = \top \leftrightarrow \forall w , P \thinspace w \to V . \rho \thinspace w = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma fixed_subspace_eq_top_iff
+    {n : ℕ}
+    (P : x.W → Prop)
+    (V : WD x n) :
+    fixP P V = ⊤ ↔ ∀ w, P w → V.ρ w = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Conductors"]
+    m1["ArtinConductorBound"]
+    m2["RamificationFiniteness"]
+    m3["TrivialRepresentation"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[LocalLanglands.Conductors](../../../../Functoriality/Statements/Statements/LocalLanglands/Conductors.lean) · [TensorConductor.ArtinConductorBound](ArtinConductorBound.lean) · [TensorConductor.RamificationFiniteness](RamificationFiniteness.lean) · [ConductorRestriction.TrivialRepresentation](../../GaloisRepresentations/ConductorRestriction/TrivialRepresentation.lean)
 
 ## Files here
 
@@ -58,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [TensorConductor/Main](Main.lean) → [InductionBaseChange/Main](../../Assembly/InductionBaseChange/Main.lean) |
 | EpsilonStability | 1 | [TensorConductor/Main](Main.lean) → [EpsilonStability/Main](../EpsilonStability/Main.lean) |
 | SolubleLayers | 1 | [TensorConductor/Main](Main.lean) → [ConductorBounds/StepBound](../../../SolubleLayers/AutomorphicForms/ConductorBounds/StepBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

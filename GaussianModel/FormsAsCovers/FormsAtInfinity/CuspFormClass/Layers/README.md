@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [MainTheorem/Exac
 
 [Layers/Main](Main.lean) → [ExactTests/ThickSubtheory](../../../MainTheorem/ExactTests/ThickSubtheory.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L152) at line 152
+## Statement of `exists_ord`
 
-~~~lean
-theorem _root_.FormsAsCovers.Infinity.True.exists_layered (r n₀ : ℕ) [NeZero r] : ∃ C : ℕ → ℝ, (∀ n, 1 ≤ C n) ∧ ∀ᶠ L in atTop, ∀ {G B S : Type} [AddCommGroup G] [DecidableEq G] [Ring B]
-~~~
+In this directory, [Layers.Main](Main.lean#L75) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DeepKernels.lean](DeepKernels.lean#L139) at line 139
+- $( h : ( \mathsf{thickSheaves} \thinspace R \thinspace K \thinspace \mathsf{reg} \thinspace \gamma ) . \mathsf{Dom} \thinspace a \thinspace V )$
 
-~~~lean
-theorem eventually_layers (r n₀ : ℕ) [NeZero r] (pκ : 0 ≤ κ) {ε : ℝ} (pε : 0 < ε) : ∀ᶠ j : ℕ in atTop, ∀ {G B S : Type} [AddCommGroup G] [DecidableEq G] [Ring B]
-~~~
+The conclusion is
+
+$$
+\exists g , K . \mathsf{ord} \thinspace g = V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ord
+    (h : (thickSheaves R K reg γ).Dom a V) :
+    ∃ g, K.ord g = V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DeepKernels"]
+    m1["Main"]
+    m2["Defs"]
+    m3["ThickSubtheory"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Layers.DeepKernels](DeepKernels.lean) · [Layers.Main](Main.lean) · [Walls.Defs](../Walls/Defs.lean) · [ExactTests.ThickSubtheory](../../../MainTheorem/ExactTests/ThickSubtheory.lean)
 
 ## Files here
 
@@ -61,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MainTheorem | 1 | [Layers/Main](Main.lean) → [ExactTests/ThickSubtheory](../../../MainTheorem/ExactTests/ThickSubtheory.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

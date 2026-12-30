@@ -16,11 +16,54 @@ One exit from this directory is [Defs](Defs.lean), imported by [JetModuleSystems
 
 [PolynomialFractions/Defs](Defs.lean) → [HodgeFamilies/LatticeFamilies](../../../../PadicPeriodBound/JetModuleSystems/HodgeFamilies/LatticeFamilies.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L10) at line 10
+## Type of `sheet`
 
-~~~lean
-abbrev R (m : ℕ) := MvPolynomial (Option (Fin m)) ℤ
-~~~
+In a related module on the import path, [UniversalCover.Defs](../../Topology/UniversalCover/Defs.lean#L12) gives the following def. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( U : \mathsf{Set} \thinspace Z )$
+
+$$
+( y : \mathsf{UniversalCover}_{2} \thinspace x )
+$$
+
+The result has type
+
+$$
+\mathsf{Set} \thinspace ( \mathsf{UniversalCover}_{2} \thinspace x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+def sheet
+    (U : Set Z)
+    (y : UniversalCover₂ x) :
+    Set (UniversalCover₂ x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UniversalCover.Defs"]
+    m1["Part08"]
+    m2["PolynomialFractions.Defs"]
+    m3["LatticeFamilies"]
+    m4["PointedCurves.Statement"]
+    m5["PuncturedPlane.Statement"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m4 --> m0
+    m0 --> m5
+```
+
+[UniversalCover.Defs](../../Topology/UniversalCover/Defs.lean) · [Parts.Part08](../../Parts/Part08.lean) · [PolynomialFractions.Defs](Defs.lean) · [HodgeFamilies.LatticeFamilies](../../../../PadicPeriodBound/JetModuleSystems/HodgeFamilies/LatticeFamilies.lean) · [PointedCurves.Statement](../../FundamentalGroups/PointedCurves/Statement.lean) · [PuncturedPlane.Statement](../../Statements/PuncturedPlane/Statement.lean)
 
 ## Files here
 
@@ -45,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PadicPeriodBound | 1 | [PolynomialFractions/Defs](Defs.lean) → [HodgeFamilies/LatticeFamilies](../../../../PadicPeriodBound/JetModuleSystems/HodgeFamilies/LatticeFamilies.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

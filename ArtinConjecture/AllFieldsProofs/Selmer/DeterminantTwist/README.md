@@ -16,17 +16,44 @@ One exit from this directory is [FreeComplementLift](FreeComplementLift.lean), i
 
 [DeterminantTwist/FreeComplementLift](FreeComplementLift.lean) → [DeterminantLift/TwistLift](../DeterminantLift/TwistLift.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FreeComplementLift.lean](FreeComplementLift.lean#L13) at line 13
+## Statement of `teich_card_ne`
 
-~~~lean
-theorem free_lift {D : Setting p} {j : ℕ} {y : Arc p n} {A : D.Cls} (S₀ : A.Level) {S : D.K.Lev} (hN : ¬ p ∣ n + 1)
-~~~
+In this directory, [DeterminantTwist.Teichmuller](Teichmuller.lean#L18) gives the following theorem. Section variables and instances remain in scope.
 
-From [Teichmuller.lean](Teichmuller.lean#L71) at line 71
+The conclusion is
 
-~~~lean
-theorem teich_split (L : Dom E) {T : Type} [Group T] [TopologicalSpace T] (χ₀ : T → L) (hmul : ∀ g h, χ₀ (g * h) = χ₀ g * χ₀ h)
-~~~
+$$
+\mathsf{Fintype} . \mathsf{card} \thinspace ( \mathsf{ResidueField} \thinspace R ) - 1 \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem teich_card_ne :
+    Fintype.card (ResidueField R) - 1 ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Teichmuller"]
+    m2["TwistLift"]
+    m3["Jacobian"]
+    m4["DeterminantLift"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[VersalDeformation.Defs](../../RankInduction/VersalDeformation/Defs.lean) · [DeterminantTwist.Teichmuller](Teichmuller.lean) · [DeterminantLift.TwistLift](../DeterminantLift/TwistLift.lean) · [VersalDeformation.Jacobian](../../RankInduction/VersalDeformation/Jacobian.lean) · [LiftingObstruction.DeterminantLift](../LiftingObstruction/DeterminantLift.lean)
 
 ## Files here
 
@@ -54,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeterminantLift | 3 | [DeterminantTwist/FreeComplementLift](FreeComplementLift.lean) → [DeterminantLift/TwistLift](../DeterminantLift/TwistLift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,52 @@ One exit from this directory is [Statement](Statement.lean), imported by [Proofs
 
 [LocalSphericalIntegrals/Statement](Statement.lean) → [LocalSphericalIntegrals/Sections](../Proofs/LocalSphericalIntegrals/Sections.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L19) at line 19
+## Statement of `cN_congr_of_wall_lt_iff`
 
-~~~lean
-structure KvApi {k : Type} [Field k] [NumberField k] (v : Pl k) (n : ℕ) (d : Bool) (θ : ℤ) : Prop where
-~~~
+In a related module on the import path, [RootChain.Congruence](../Proofs/LocalSphericalIntegrals/RootChain/Congruence.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace \tau \thinspace \tau^{\prime} : \mathbb{Z} \rbrace$
+
+- $( h : \forall \beta : \mathsf{RadicalRoot} \thinspace d \thinspace n , \mathsf{wall} \thinspace \beta \lt \tau \leftrightarrow \mathsf{wall} \thinspace \beta \lt \tau^{\prime} )$
+
+The conclusion is
+
+$$
+( \mathsf{cN} \thinspace d \thinspace \tau : \mathsf{Fin} \thinspace n \to \mathbb{N} ) = \mathsf{cN} \thinspace d \thinspace \tau^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cN_congr_of_wall_lt_iff
+    {τ τ' : ℤ}
+    (h : ∀ β : RadicalRoot d n, wall β < τ ↔ wall β < τ') :
+    (cN d τ : Fin n → ℕ) = cN d τ'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalSpherical<br/>Integrals.Statement"]
+    m1["Congruence"]
+    m2["SpinorGroup.Statement"]
+    m3["Sections"]
+    m4["Shear"]
+    m5["RootElements"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[LocalSphericalIntegrals.Statement](Statement.lean) · [RootChain.Congruence](../Proofs/LocalSphericalIntegrals/RootChain/Congruence.lean) · [SpinorGroup.Statement](../SpinorGroup/Statement.lean) · [LocalSphericalIntegrals.Sections](../Proofs/LocalSphericalIntegrals/Sections.lean) · [LocalSphericalIntegrals.Shear](../Proofs/LocalSphericalIntegrals/Shear.lean) · [BorelVector.RootElements](../Proofs/LocalSphericalIntegrals/BorelVector/RootElements.lean)
 
 ## Files here
 
@@ -46,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Proofs | 17 | [LocalSphericalIntegrals/Statement](Statement.lean) → [LocalSphericalIntegrals/Sections](../Proofs/LocalSphericalIntegrals/Sections.lean) |
 | PeriodLemmas | 1 | [LocalSphericalIntegrals/Statement](Statement.lean) → [PeriodLemmas/FactorizableFunctions](../PeriodLemmas/FactorizableFunctions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

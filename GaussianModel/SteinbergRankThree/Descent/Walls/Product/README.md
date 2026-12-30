@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Descent/Walls/Fi
 
 [Product/Main](Main.lean) → [Walls/FiltrationProducts](../FiltrationProducts.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L27) at line 27
+## Statement of `exists_lipschitz`
 
-~~~lean
-theorem sup (h : S.SlopeBound (1, 0) A ⊤ μ) (h' : S.SlopeBound (1, 0) A' ⊤ μ') (a : S.V.Subsheaf A) (a' : S.V.Subsheaf A') (o : On R A) (o' : On Rᶜ A') :
-~~~
+In this directory, [Product.GradientFlowStep](GradientFlowStep.lean#L96) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FunctionField.lean](FunctionField.lean#L42) at line 42
+- $( f : x . \mathsf{IsFinite} )$
 
-~~~lean
-theorem IsEnergyMinimisingPair.slopeBound {k : Lin} [Tensor k] [Complete k] {S : Surf k} {P Q A B A' Y μ} {u : Fin 2 → ℝ} {x x' : GaussianFoundations.Flag (S.V.field.lin.Sub Unit)}
-~~~
+The conclusion is
+
+$$
+\exists C , \forall X \thinspace Z , x . \mathsf{meanOn} \thinspace X - x . \mathsf{meanOn} \thinspace Z \le C \cdot \mathsf{dist} \thinspace X \thinspace Z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_lipschitz
+    (f : x.IsFinite) :
+    ∃ C, ∀ X Z, x.meanOn X - x.meanOn Z ≤ C * dist X Z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TensorSlopes02"]
+    m1["GradientFlowStep"]
+    m2["FiniteFlagDensity"]
+    m3["TensorFactors"]
+    m4["GradedPieces"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Slopes.TensorSlopes02](../../../../Foundations/Slopes/TensorSlopes02.lean) · [Product.GradientFlowStep](GradientFlowStep.lean) · [FlagGeometry.FiniteFlagDensity](../../../../Foundations/Motives/FlagGeometry/FiniteFlagDensity.lean) · [FlagGeometry.TensorFactors](../../../../Foundations/Motives/FlagGeometry/TensorFactors.lean) · [Product.GradedPieces](GradedPieces.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FiltrationProducts.lean | 1 | [Product/Main](Main.lean) → [Walls/FiltrationProducts](../FiltrationProducts.lean) |
 | RationalApproximation | 1 | [Product/Main](Main.lean) → [Pieces/Slopes](../../RationalApproximation/Pieces/Slopes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

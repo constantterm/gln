@@ -16,11 +16,52 @@ One exit from this directory is [Basic](Basic.lean), imported by [Monodromy/Lemm
 
 [UniversalCharacter/Basic](Basic.lean) → [LemmasPart06/Part03](../../Monodromy/LemmasPart06/Part03.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L18) at line 18
+## Statement of `boundedFunctionRing_ext`
 
-~~~lean
-theorem conj_range_of_forallSurfaceLayer_atEveryPrime {T} (H : ForallSurfaceLayerAtEveryPrime T) (p2 : 2 ≤ p) (hQ : ProP p Q) (u : IsUniversalSurfaceCharacter x χ) : T p O ((↑) '' ((MulAut.conj.range : …
-~~~
+In a related module on the import path, [UniversalCharacter.Basic](../../../../ProPGrothendieckConjecture/VirtuallySolubleAction/UniversalCharacter/Basic.lean#L91) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace a \thinspace b : \mathsf{Br} \thinspace p \thinspace V \rbrace$
+
+- $( h : \forall \Psi , \mathsf{vl} \thinspace \Psi \thinspace a = \mathsf{vl} \thinspace \Psi \thinspace b )$
+
+The conclusion is
+
+$$
+a = b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem boundedFunctionRing_ext
+    {a b : Br p V}
+    (h : ∀ Ψ, vl Ψ a = vl Ψ b) :
+    a = b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.ProPGrothendieckConjecture.<br/>VirtuallySolubleAction.UniversalCharacter.Basic"]
+    m1["AtEveryPrime.ProPGrothendieckConjecture.<br/>VirtuallySolubleAction.UniversalCharacter.Basic"]
+    m2["CohomologyStatements"]
+    m3["Part03"]
+    m4["Part13"]
+    m5["UniversalCharacter"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m5 --> m0
+```
+
+[UniversalCharacter.Basic](../../../../ProPGrothendieckConjecture/VirtuallySolubleAction/UniversalCharacter/Basic.lean) · [UniversalCharacter.Basic](Basic.lean) · [IrreducibleLayers.CohomologyStatements](../../IrreducibleLayers/CohomologyStatements.lean) · [LemmasPart06.Part03](../../Monodromy/LemmasPart06/Part03.lean) · [LemmasPart06.Part13](../../Monodromy/LemmasPart06/Part13.lean) · [Cohomology.UniversalCharacter](../../../../ProPGrothendieckConjecture/IrreducibleLayers/SurfaceGroupCase/Cohomology/UniversalCharacter.lean)
 
 ## Files here
 
@@ -46,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Monodromy | 2 | [UniversalCharacter/Basic](Basic.lean) → [LemmasPart06/Part03](../../Monodromy/LemmasPart06/Part03.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

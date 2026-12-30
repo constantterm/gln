@@ -16,17 +16,49 @@ One exit from this directory is [Eigenvalue](Eigenvalue.lean), imported by [Heck
 
 [CocycleOperator/Eigenvalue](Eigenvalue.lean) → [CohomologicalEigenvalue/Main](../../HeckeAlgebras/CohomologicalEigenvalue/Main.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Eigenvalue.lean](Eigenvalue.lean#L9) at line 9
+## Statement of `mem_conjLevel_iff`
 
-~~~lean
-def HasEigenStd {K : IntermediateField ℚ Qb} [NumberField K] {N : ℕ} (𝔣 : Subgroup (FiniteAdelicGeneralLinear₂ K N) → Chain K N) : Prop :=
-~~~
+In a related module on the import path, [LevelConjugation.ConjugatedLevel](../../HeckeAlgebras/LevelConjugation/ConjugatedLevel.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwoGroups.lean](TwoGroups.lean#L21) at line 21
+- $\lbrace v : G \rbrace$
 
-~~~lean
-structure Dat (Γ Γ' V V' R M M' : Type) [Group Γ] [Group Γ'] [MulAction Γ V] [MulAction Γ' V'] [CommRing R]
-~~~
+The conclusion is
+
+$$
+v \in \mathsf{cj} \thinspace a \thinspace U \leftrightarrow a \cdot v \cdot a^{-1} \in U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_conjLevel_iff
+    {v : G} :
+    v ∈ cj a U ↔ a * v * a⁻¹ ∈ U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Eigenvalue"]
+    m1["ConjugatedLevel"]
+    m2["EigenclassDecomposition"]
+    m3["Main"]
+    m4["FiniteFibres"]
+    m5["HeckeTerms"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[CocycleOperator.Eigenvalue](Eigenvalue.lean) · [LevelConjugation.ConjugatedLevel](../../HeckeAlgebras/LevelConjugation/ConjugatedLevel.lean) · [FundamentalChain.EigenclassDecomposition](../FundamentalChain/EigenclassDecomposition.lean) · [CohomologicalEigenvalue.Main](../../HeckeAlgebras/CohomologicalEigenvalue/Main.lean) · [DoubleCosets.FiniteFibres](../../Adeles/DoubleCosets/FiniteFibres.lean) · [CohomologicalEigenvalue.HeckeTerms](../../HeckeAlgebras/CohomologicalEigenvalue/HeckeTerms.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Adeles | 1 | [CocycleOperator/Eigenvalue](Eigenvalue.lean) → [DoubleCosets/FiniteFibres](../../Adeles/DoubleCosets/FiniteFibres.lean) |
 | FundamentalClass | 1 | [CocycleOperator/TwoGroups](TwoGroups.lean) → [FundamentalClass/CohomologyShortVectors](../FundamentalClass/CohomologyShortVectors.lean) |
 | LocallySymmetricSpaces | 1 | [CocycleOperator/TwoGroups](TwoGroups.lean) → [LocallySymmetricSpaces/CochainOperator](../LocallySymmetricSpaces/CochainOperator.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

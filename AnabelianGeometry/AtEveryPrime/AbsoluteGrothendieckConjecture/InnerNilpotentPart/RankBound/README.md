@@ -16,17 +16,60 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [RankBound/Main](Main.lean) → [InnerNilpotentPart/AuxiliaryTheorems](../AuxiliaryTheorems.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `rk_of`
 
-~~~lean
-theorem nilpotentPartRankLeTwo_of_steps (p : ℕ) [Fact p.Prime] (hAN : MatrixFamilyRankLeTwo p) (hBAS : BasicProperties₂AtEveryPrime p) (hCYC : SenOperatorCyclicRelationAtEveryPrime p) : NilpotentPartRan…
-~~~
+In this directory, [RankBound.RankOnFunctions](RankOnFunctions.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FoxModule.lean](FoxModule.lean#L13) at line 13
+- $( \mathsf{hAN} : \mathbf{N1} \thinspace p )$
 
-~~~lean
-structure foxData {B : ClosedSurfaceGroupGalois.L0.BaseAtEveryPrime p} (c : ClosedSurfaceGroupGalois.L0.CapAtEveryPrime p B) {h : ℕ} (b : Fin h → (⊤ : Subgroup c.F))
-~~~
+$$
+( \mathsf{hBAS} : \mathbf{N2}_{2} \mathsf{AtEveryPrime} \thinspace p )
+$$
+
+- $( \mathsf{hCYC} : \mathbf{N3} \thinspace p )$
+
+- $( \mathsf{hFIB} : \mathbf{N4} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `MatrixFamilyRankLeTwo`, $\mathbf{N2}$ denotes `BasicProperties`, $\mathbf{N3}$ denotes `SenOperatorCyclicRelationAtEveryPrime`, $\mathbf{N4}$ denotes `foxFibresAtTorsionPoints`, $\mathbf{N5}$ denotes `NilpotentPartRankLeTwoAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N5} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rk_of
+    (hAN : MatrixFamilyRankLeTwo p)
+    (hBAS : BasicProperties₂AtEveryPrime p)
+    (hCYC : SenOperatorCyclicRelationAtEveryPrime p)
+    (hFIB : foxFibresAtTorsionPoints p) :
+    NilpotentPartRankLeTwoAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FoxDataExistence"]
+    m1["RankOnFunctions"]
+    m2["FoxModuleRank"]
+    m3["MagnusDerivative"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[RankBound.FoxDataExistence](FoxDataExistence.lean) · [RankBound.RankOnFunctions](RankOnFunctions.lean) · [RankBound.FoxModuleRank](FoxModuleRank.lean) · [RankBound.MagnusDerivative](MagnusDerivative.lean) · [RankBound.Main](Main.lean)
 
 ## Files here
 
@@ -62,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AuxiliaryTheorems.lean | 1 | [RankBound/Main](Main.lean) → [InnerNilpotentPart/AuxiliaryTheorems](../AuxiliaryTheorems.lean) |
 | TwistedClasses | 1 | [RankBound/FoxModule](FoxModule.lean) → [TwistedClasses/TorsionFibres](../TwistedClasses/TorsionFibres.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

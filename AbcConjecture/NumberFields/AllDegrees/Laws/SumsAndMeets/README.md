@@ -16,17 +16,48 @@ One exit from this directory is [CollisionAsSum](CollisionAsSum.lean), imported 
 
 [SumsAndMeets/CollisionAsSum](CollisionAsSum.lean) → [Laws/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CollisionAsSum.lean](CollisionAsSum.lean#L22) at line 22
+## Statement of `iota_nonneg`
 
-~~~lean
-theorem colEqSum_of (mesh : TwistB.ColOnMesh) : ColEqSum := by
-~~~
+In this directory, [SumsAndMeets.SumMeetLaw](SumMeetLaw.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L5) at line 5
+- $( A : \mathsf{Host} )$
 
-~~~lean
-theorem boxLaw_of (sum : BoxLawSum) (red : RedBoxLaw) : BoxLaw :=
-~~~
+- $( U \thinspace U^{\prime} : A . M . \mathsf{Sub} \thinspace \mathsf{Unit} )$
+
+The conclusion is
+
+$$
+0 \le A . B . \mathsf{iota} \thinspace U \thinspace U^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem iota_nonneg
+    (A : Host)
+    (U U' : A.M.Sub Unit) :
+    0 ≤ A.B.iota U U'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SumMeetStatement"]
+    m1["SumMeetLaw"]
+    m2["Main"]
+    m3["Calculus"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SumsAndMeets.SumMeetStatement](SumMeetStatement.lean) · [SumsAndMeets.SumMeetLaw](SumMeetLaw.lean) · [Laws.Main](../Main.lean) · [RelativeDiscriminant.Calculus](../../../RelativeDiscriminant/Calculus.lean)
 
 ## Files here
 
@@ -64,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 9 | [SumsAndMeets/CollisionAsSum](CollisionAsSum.lean) → [Laws/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

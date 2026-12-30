@@ -16,17 +16,47 @@ One exit from this directory is [AlgebraicRelations](AlgebraicRelations.lean), i
 
 [FourierExpansion/AlgebraicRelations](AlgebraicRelations.lean) → [Statements/Main](../Statements/Main.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AlgebraicRelations.lean](AlgebraicRelations.lean#L79) at line 79
+## Statement of `isAlgebraic_iff_mem_integralClosure`
 
-~~~lean
-theorem relationsAlgebraicOf_holds : RelationsAlgebraicOf := by
-~~~
+In this directory, [FourierExpansion.Characters](Characters.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SemidefiniteExponentCount.lean](SemidefiniteExponentCount.lean#L127) at line 127
+- $\lbrace x : \mathbb{C} \rbrace$
 
-~~~lean
-public theorem posSemidefExponentCount : PosSemidefExponentCountBound := by
-~~~
+Here $\mathbf{N1}$ denotes `integralClosure`.
+
+The conclusion is
+
+$$
+\mathsf{IsAlgebraic} \thinspace \mathbb{Q} \thinspace x \leftrightarrow x \in \mathbf{N1} \thinspace \mathbb{Q} \thinspace \mathbb{C}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isAlgebraic_iff_mem_integralClosure
+    {x : ℂ} :
+    IsAlgebraic ℚ x ↔ x ∈ integralClosure ℚ ℂ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Characters"]
+    m2["ThetaConstants"]
+    m3["ThetaJacobianPolynomials"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Statements.Statement](../Statements/Statement.lean) · [FourierExpansion.Characters](Characters.lean) · [FourierExpansion.ThetaConstants](ThetaConstants.lean) · [FourierExpansion.ThetaJacobianPolynomials](ThetaJacobianPolynomials.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Statements | 3 | [FourierExpansion/AlgebraicRelations](AlgebraicRelations.lean) → [Statements/Main](../Statements/Main.lean) |
 | ThetaBicone | 1 | [FourierExpansion/ThetaConstants](ThetaConstants.lean) → [ThetaNullFactor/LowerTranslation](../../ThetaBicone/ThetaNullFactor/LowerTranslation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [ClassPeriods/Lemmas](ClassPeriods/Lemmas.lean),
 
 [ClassPeriods/Lemmas](ClassPeriods/Lemmas.lean) → [CrossedProducts/Notation](../WeakMarkings/CrossedProducts/Notation.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ClassPeriods/Lemmas.lean](ClassPeriods/Lemmas.lean#L55) at line 55
+## Statement of `levelSubgroup_add_le₄_atEveryPrime`
 
-~~~lean
-theorem apply_eq_zero_of_mem_span_weight_zero₂_atEveryPrime {X : CtxAtEveryPrime p} {V : Subgroup X.F} {Ω : Type} [Field Ω] [Algebra ℂ_[p] Ω]
-~~~
+In this subtree, [ChainCounting.Cosets](ChainCounting/Cosets.lean#L15) gives the following theorem. Section variables and instances remain in scope.
 
-From [LimitChowForm/Hyperplanes.lean](LimitChowForm/Hyperplanes.lean#L58) at line 58
+The conclusion is
 
-~~~lean
-theorem visible_dim_one_and_visible_of_spec_atEveryPrime (hI : InAtEveryPrime p) (hG : G0AtEveryPrime X) (Φ : FamAtEveryPrime A) (l t : ℕ) (y : Φ.J l → Φ.C l) (hy : (Φ.zt t l).IsVisible₂ y) :
-~~~
+$$
+\forall ( e \thinspace j : \mathbb{N} ) , \Phi . V \thinspace ( j + e ) \le \Phi . V \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem levelSubgroup_add_le₄_atEveryPrime :
+    ∀ (e j : ℕ), Φ.V (j + e) ≤ Φ.V j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>TowerOfLevels.ChainCounting.Cosets"]
+    m2["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.TowerOfLevels.ChainCounting.Cosets"]
+    m3["WeightOneDivisibility"]
+    m4["UpperBound"]
+    m5["FiberBound"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[TowerOfLevels.Statement](Statement.lean) · [ChainCounting.Cosets](ChainCounting/Cosets.lean) · [ChainCounting.Cosets](../../../AbsoluteGrothendieckConjecture/TowerOfLevels/ChainCounting/Cosets.lean) · [StabilizerIndex.WeightOneDivisibility](StabilizerIndex/WeightOneDivisibility.lean) · [StabilizerIndex.UpperBound](StabilizerIndex/UpperBound.lean) · [ChainCounting.FiberBound](ChainCounting/FiberBound.lean)
 
 ## Subdirectories
 
@@ -103,5 +132,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedSurfaceGroups | 6 | [FormDecomposition/WeightSplitting](FormDecomposition/WeightSplitting.lean) → [Definitions/Notation](../ClosedSurfaceGroups/TowerOfLevels/Definitions/Notation.lean) |
 | CompleteCurvesLocalTheorem | 6 | [FormDecomposition/WeightSplitting](FormDecomposition/WeightSplitting.lean) → [Statements/Notation](../CompleteCurvesLocalTheorem/ClosedSurfaceGroups/TowerOfLevels/Statements/Notation.lean) |
 | TowerBranchPoint | 2 | [StableChains/BaseLevel](StableChains/BaseLevel.lean) → [ModulesAndCusps/KernelChains](../TowerBranchPoint/ModulesAndCusps/KernelChains.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

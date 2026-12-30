@@ -16,17 +16,55 @@ One exit from this directory is [AutomorphismGroup](AutomorphismGroup.lean), imp
 
 [Statements/AutomorphismGroup](AutomorphismGroup.lean) → [FiniteOrbits/AutomorphismPowers](../../FiniteOrbits/AutomorphismPowers.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AutomorphismGroup.lean](AutomorphismGroup.lean#L4) at line 4
+## Statement of `exists_left_mul_right_of_normal`
 
-~~~lean
-def CompactAutomorphismMultiplier : Prop := ForallSurfaceGroups fun p _ Y => (∀ u : ℤ_[p]ˣ, IsOfFinOrder u → u ^ (p - 1) = 1) ∧ ∃ (C : Type) (_ : Group C) (_ : TopologicalSpace C) (_ : MeasureValuedCocy…
-~~~
+In a related module on the import path, [Weights.Part02](../Weights/Part02.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ComplexBases.lean](ComplexBases.lean#L11) at line 11
+- $( \mathsf{nD} : D . \mathsf{Normal} )$
 
-~~~lean
-def LC : Prop := ∀ (p : ℕ) [Fact p.Prime] (k : Type) [Field k] [CharZero k] [IsAlgClosed k], p ≠ 2 → Cardinal.mk k ≤ Cardinal.continuum → MarkedSurfaceGroups.ForallProfiniteExtension k fun _ Q E _ _ _ _…
-~~~
+- $( g )$
+
+- $( k : D )$
+
+The conclusion is
+
+$$
+\exists k^{\prime} : D , L \thinspace k \cdot R \thinspace g = R \thinspace g \cdot L \thinspace k^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_left_mul_right_of_normal
+    (nD : D.Normal)
+    (g)
+    (k : D) :
+    ∃ k' : D, L k * R g = R g * L k'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ComplexBases"]
+    m1["Part02"]
+    m2["TriangularFlatStatements"]
+    m3["GeometricOrbitsStatement"]
+    m4["AutomorphismGroup"]
+    m5["Inertia"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[Statements.ComplexBases](ComplexBases.lean) · [Weights.Part02](../Weights/Part02.lean) · [InfiniteGeometricImage.TriangularFlatStatements](../../TriangularFlatStatements.lean) · [InfiniteGeometricImage.GeometricOrbitsStatement](../../GeometricOrbitsStatement.lean) · [Statements.AutomorphismGroup](AutomorphismGroup.lean) · [Statements.Inertia](Inertia.lean)
 
 ## Files here
 
@@ -59,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | UnramifiedExtensions | 3 | [Statements/AutomorphismGroup](AutomorphismGroup.lean) → [UnramifiedExtensions/FiniteOrderUnitPairing](../../UnramifiedExtensions/FiniteOrderUnitPairing.lean) |
 | Weights | 2 | [Statements/ComplexBases](ComplexBases.lean) → [Weights/Part02](../Weights/Part02.lean) |
 | AutomorphismGroup.lean | 1 | [Statements/AutomorphismGroup](AutomorphismGroup.lean) → [CyclotomicWeights/AutomorphismGroup](../AutomorphismGroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

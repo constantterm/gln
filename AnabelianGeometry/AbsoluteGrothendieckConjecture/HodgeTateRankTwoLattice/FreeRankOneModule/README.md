@@ -16,17 +16,49 @@ One exit from this directory is [TaylorCoefficientAction](TaylorCoefficientActio
 
 [FreeRankOneModule/TaylorCoefficientAction](TaylorCoefficientAction.lean) → [IntegralLogarithm/ValuesSubstitution](../../DeterminantFactorization/IntegralLogarithm/ValuesSubstitution.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TaylorCoefficientAction.lean](TaylorCoefficientAction.lean#L162) at line 162
+## Statement of `fin_natAdd_one_ne_zero`
 
-~~~lean
-theorem galoisActionOnTaylorCoeffs_proof : galoisActionOnTaylorCoeffs p := by
-~~~
+In this directory, [FreeRankOneModule.DualBasis](DualBasis.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statements.lean](Statements.lean#L12) at line 12
+- $( l : \mathsf{Fin} \thinspace e )$
 
-~~~lean
-def taylorShift {h : ℕ} (z : Fin h → ℂ_[p]) (f : padicIntMvPowerSeries p h) : MvPowerSeries (Fin h) ℂ_[p] :=
-~~~
+The conclusion is
+
+$$
+( \mathsf{Fin} . \mathsf{natAdd} \thinspace 1 \thinspace l : \mathsf{Fin} \thinspace ( 1 + e ) ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fin_natAdd_one_ne_zero
+    (l : Fin e) :
+    (Fin.natAdd 1 l : Fin (1 + e)) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TaylorCoefficientAction"]
+    m1["DualBasis"]
+    m2["Statements"]
+    m3["CocycleExtension"]
+    m4["RestrictionLogarithm"]
+    m5["PlanePairing"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FreeRankOneModule.TaylorCoefficientAction](TaylorCoefficientAction.lean) · [FreeRankOneModule.DualBasis](DualBasis.lean) · [FreeRankOneModule.Statements](Statements.lean) · [KummerExtension.CocycleExtension](../../SingleWeightOne/KummerExtension/CocycleExtension.lean) · [SenOperatorJets.RestrictionLogarithm](../../SenDataSplitting/SenOperatorJets/RestrictionLogarithm.lean) · [MarkedCuspVector.PlanePairing](../../CompleteCurvesLocalTheorem/MarkedCuspVector/PlanePairing.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | OpenGroupSplitting | 2 | [FreeRankOneModule/TaylorCoefficientAction](TaylorCoefficientAction.lean) → [SenOperator/ActionMatrixCoercion](../../OpenGroupSplitting/SenOperator/ActionMatrixCoercion.lean) |
 | RankOneSenTheory | 2 | [FreeRankOneModule/TaylorCoefficientAction](TaylorCoefficientAction.lean) → [Shapiro/Action](../../RankOneSenTheory/AbelRelation/Shapiro/Action.lean) |
 | TaylorSeries | 2 | [FreeRankOneModule/Statements](Statements.lean) → [TaylorSeries/LogDerivatives](../../TaylorSeries/LogDerivatives.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

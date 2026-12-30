@@ -16,17 +16,50 @@ One exit from this directory is [Blocks](Blocks.lean), imported by [Assembly/Hid
 
 [DescendedForm/Blocks](Blocks.lean) → [HidaFamilies/FirstConclusion](../../Assembly/HidaFamilies/FirstConclusion.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Blocks.lean](Blocks.lean#L118) at line 118
+## Statement of `esymm_card_ne`
 
-~~~lean
-theorem ArtinGalois.Fam.DescendedForm.blkDown1_holds : ArtinGalois.Fam.DescendedForm.BlkDown1 := by
-~~~
+In this directory, [DescendedForm.PrimeDegreeStep](PrimeDegreeStep.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Existence.lean](Existence.lean#L5) at line 5
+- $\lbrace a : \mathsf{Multiset} \thinspace \mathbb{C} \rbrace$
 
-~~~lean
-theorem ArtinGalois.Fam.DescendedFormExistence.n_join_holds : ArtinGalois.Fam.DescendedFormExistence.N_join := by
-~~~
+- $( h : ( 0 : \mathbb{C} ) \notin a )$
+
+The conclusion is
+
+$$
+a . \mathsf{esymm} \thinspace a . \mathsf{card} \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem esymm_card_ne
+    {a : Multiset ℂ}
+    (h : (0 : ℂ) ∉ a) :
+    a.esymm a.card ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["PrimeDegreeStep"]
+    m2["Recognition"]
+    m3["LevelIndependence"]
+    m4["DescentAtLevel"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[DescendedForm.Statement](Statement.lean) · [DescendedForm.PrimeDegreeStep](PrimeDegreeStep.lean) · [AuxiliaryFamilies.Recognition](../AuxiliaryFamilies/Recognition.lean) · [FamilyBaseChange.LevelIndependence](../FamilyBaseChange/LevelIndependence.lean) · [DescendedForm.DescentAtLevel](DescentAtLevel.lean)
 
 ## Files here
 
@@ -67,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 4 | [DescendedForm/Blocks](Blocks.lean) → [HidaFamilies/FirstConclusion](../../Assembly/HidaFamilies/FirstConclusion.lean) |
 | SolubleLayers | 4 | [DescendedForm/Blocks](Blocks.lean) → [Assembly/FixedPrimesPreliminaries](../../../SolubleLayers/LinearMethod/Assembly/FixedPrimesPreliminaries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

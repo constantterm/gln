@@ -16,17 +16,49 @@ One exit from this directory is [Summand](Summand.lean), imported by [LocalAtP/P
 
 [Summands/Summand](Summand.lean) → [ParallelLoci/Summands](../../LocalAtP/ParallelLoci/Summands.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Summand.lean](Summand.lean#L148) at line 148
+## Statement of `homs_unr`
 
-~~~lean
-theorem spansAt_sub {G : Type} (f : R →+* R') {𝔮 : Ideal R'} [𝔮.IsPrime] {x : G → Mat k R} {y : G → Mat n R'} (h : c + k ≤ n)
-~~~
+In this directory, [Summands.Twist](Twist.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DiagonalBlocks.lean](DiagonalBlocks.lean#L233) at line 233
+- $( h : \psi \in S . \mathsf{homs} \thinspace B )$
 
-~~~lean
-theorem Ends.chart (z : Ends c k t) (h : c + k ≤ n) (η y) : sm c k (1 + orderPolyShift t η y) =
-~~~
+The conclusion is
+
+$$
+\forall g \in \mathsf{inertiaOff} \thinspace F . G \thinspace S . \mathsf{set} , \psi \thinspace g = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem homs_unr
+    (h : ψ ∈ S.homs B) :
+    ∀ g ∈ inertiaOff F.G S.set, ψ g = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Summand"]
+    m1["Twist"]
+    m2["LargeLevels"]
+    m3["Lemmas"]
+    m4["SummandsAndTwists"]
+    m5["Basic"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Summands.Summand](Summand.lean) · [Summands.Twist](Twist.lean) · [GaloisPoints.LargeLevels](../../../GaloisPoints/LargeLevels.lean) · [Monodromy.Lemmas](../../../Monodromy/Lemmas.lean) · [RankInduction.SummandsAndTwists](../SummandsAndTwists.lean) · [RankOneTangentVector.Basic](../../../../AllFieldsProofs/RankInduction/RankOneTangentVector/Basic.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFieldsProofs | 4 | [Summands/Summand](Summand.lean) → [TwoFlagLocus/Blocks](../../../../AllFieldsProofs/RankInduction/TwoFlagLocus/Blocks.lean) |
 | Compressions | 2 | [Summands/DiagonalBlocks](DiagonalBlocks.lean) → [RigidFaces/TruncationCharacterRing](../../Compressions/LinkedModules/RigidFaces/TruncationCharacterRing.lean) |
 | Automorphy | 1 | [Summands/DiagonalBlocks](DiagonalBlocks.lean) → [Support/Main](../../Automorphy/CriticalPoints/Support/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

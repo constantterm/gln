@@ -16,17 +16,49 @@ One exit from this directory is [JetFunctionals](JetFunctionals.lean), imported 
 
 [CuspsJetsWeights/JetFunctionals](JetFunctionals.lean) → [DerivativeBasics/Basic](../../InnerNilpotentPart/DerivativeBasics/Basic.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [JetFunctionals.lean](JetFunctionals.lean#L33) at line 33
+## Statement of `cuspDifferenceLowersWeight_of_jetSpacesBasicFacts_atEveryPrime`
 
-~~~lean
-theorem kil_senOperator_apply_atEveryPrime (hp : 2 ≤ p) (hN : ∀ σ : H0, ∀ r ∈ (ClosedNormalSubgroupData.N : Subgroup F), ρ σ r ∈ (ClosedNormalSubgroupData.N : Subgroup F))
-~~~
+In this directory, [CuspsJetsWeights.CuspDifference](CuspDifference.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CuspDifference.lean](CuspDifference.lean#L14) at line 14
+- $( \mathsf{hZ} : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem cuspDifferenceLowersWeight_of_jetSpacesBasicFacts_atEveryPrime (hZ : JetSpacesBasicFactsAtEveryPrime p) : CuspPropertiesAtEveryPrime p := by
-~~~
+Here $\mathbf{N1}$ denotes `JetSpacesBasicFactsAtEveryPrime`, $\mathbf{N2}$ denotes `CuspPropertiesAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cuspDifferenceLowersWeight_of_jetSpacesBasicFacts_atEveryPrime
+    (hZ : JetSpacesBasicFactsAtEveryPrime p) :
+    CuspPropertiesAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>FirstOrderJets.CuspsJetsWeights.CuspDifference"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>FirstOrderJets.CuspsJetsWeights.CuspDifference"]
+    m3["DualityStatements"]
+    m4["IntegralEigenvalues"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PolynomialDifferences.Main](../PolynomialDifferences/Main.lean) · [CuspsJetsWeights.CuspDifference](CuspDifference.lean) · [CuspsJetsWeights.CuspDifference](../../../../AbsoluteGrothendieckConjecture/FirstOrderJets/CuspsJetsWeights/CuspDifference.lean) · [FirstOrderJets.DualityStatements](../DualityStatements.lean) · [IntegralWeights.IntegralEigenvalues](../../AllJets/IntegralWeights/IntegralEigenvalues.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllJets | 2 | [CuspsJetsWeights/CuspDifference](CuspDifference.lean) → [IntegralWeights/IntegralEigenvalues](../../AllJets/IntegralWeights/IntegralEigenvalues.lean) |
 | CrossedHomomorphisms | 1 | [CuspsJetsWeights/JetFunctionals](JetFunctionals.lean) → [CrossedHomomorphisms/Main](../CrossedHomomorphisms/Main.lean) |
 | InnerNilpotentPart | 1 | [CuspsJetsWeights/JetFunctionals](JetFunctionals.lean) → [DerivativeBasics/Basic](../../InnerNilpotentPart/DerivativeBasics/Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Families/DegreeO
 
 [Sheets/Main](Main.lean) → [DegreeOnePoint/RowsOfJets](../../../../PadicPeriodBound/TranscendenceDegreeOne/Families/DegreeOnePoint/RowsOfJets.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L18) at line 18
+## Statement of `boxExponent_inj`
 
-~~~lean
-theorem oEnt' : EntriesAtConjugatePoints := oEnt oPres' oSer (oGal oFix oDeck)
-~~~
+In this directory, [Sheets.Inverse](Inverse.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SheetSums.lean](SheetSums.lean#L37) at line 37
+- $\lbrace o : \mathsf{Fin} \thinspace n \to \mathbb{N} \rbrace$
 
-~~~lean
-theorem sheet_sums_holds : SheetSumProperty := by
-~~~
+- $\lbrace m \thinspace m^{\prime} : \forall i , \mathsf{Fin} \thinspace ( o \thinspace i ) \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{oInvMMon} \thinspace m = \mathsf{oInvMMon} \thinspace m^{\prime} \leftrightarrow m = m^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem boxExponent_inj
+    {o : Fin n → ℕ}
+    {m m' : ∀ i, Fin (o i)} :
+    oInvMMon m = oInvMMon m' ↔ m = m'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Inverse"]
+    m2["Main"]
+    m3["FixedElements"]
+    m4["RowsOfJets"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Sheets.Defs](Defs.lean) · [Sheets.Inverse](Inverse.lean) · [Sheets.Main](Main.lean) · [Sheets.FixedElements](FixedElements.lean) · [DegreeOnePoint.RowsOfJets](../../../../PadicPeriodBound/TranscendenceDegreeOne/Families/DegreeOnePoint/RowsOfJets.lean)
 
 ## Files here
 
@@ -71,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PadicPeriodBound | 1 | [Sheets/Main](Main.lean) → [DegreeOnePoint/RowsOfJets](../../../../PadicPeriodBound/TranscendenceDegreeOne/Families/DegreeOnePoint/RowsOfJets.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

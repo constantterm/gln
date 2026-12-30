@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [HeckeAlgebras/Or
 
 [JacquetEigenspace/Main](Main.lean) → [OrdinaryPart/AllData](../../HeckeAlgebras/OrdinaryPart/AllData.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L20) at line 20
+## Statement of `heckeOnEigenspace_comm`
 
-~~~lean
-theorem ArtinGalois.PrincipalSeriesJacquet.l4Done_holds : ArtinGalois.PrincipalSeriesJacquet.L4Done := by
-~~~
+In this directory, [JacquetEigenspace.JointEigenspace](JointEigenspace.lean#L73) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DimensionIrreducible.lean](DimensionIrreducible.lean#L73) at line 73
+- $( l \thinspace l^{\prime} : \mathsf{Lev} \thinspace x \thinspace n \thinspace i )$
 
-~~~lean
-theorem ArtinGalois.PrincipalSeriesJacquet.eigenspaceNeZeroOfShuffle_holds : ArtinGalois.PrincipalSeriesJacquet.EigenspaceNeZeroOfShuffle := ArtinGaloisProofs.CuspidalSupportOrdering.eigenspaceNeZeroOfS…
-~~~
+- $( z : \mathbf{N1} \thinspace \pi \thinspace i \thinspace \chi )$
+
+Here $\mathbf{N1}$ denotes `JacquetEigenspaceOfRep`.
+
+The conclusion is
+
+$$
+\mathsf{opE} \thinspace \pi \thinspace \chi \thinspace l \thinspace ( \mathsf{opE} \thinspace \pi \thinspace \chi \thinspace l^{\prime} \thinspace z ) = \mathsf{opE} \thinspace \pi \thinspace \chi \thinspace l^{\prime} \thinspace ( \mathsf{opE} \thinspace \pi \thinspace \chi \thinspace l \thinspace z )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem heckeOnEigenspace_comm
+    (l l' : Lev x n i)
+    (z : JacquetEigenspaceOfRep π i χ) :
+    opE π χ l (opE π χ l' z) = opE π χ l' (opE π χ l z)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["JacquetExactness"]
+    m1["JointEigenspace"]
+    m2["JointEigenspaceExactness"]
+    m3["Additivity"]
+    m4["OrbitFiltration"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[JacquetEigenspace.JacquetExactness](JacquetExactness.lean) · [JacquetEigenspace.JointEigenspace](JointEigenspace.lean) · [JacquetEigenspace.JointEigenspaceExactness](JointEigenspaceExactness.lean) · [JacquetEigenspace.Additivity](Additivity.lean) · [ShuffleCount.OrbitFiltration](../ShuffleCount/OrbitFiltration.lean)
 
 ## Files here
 
@@ -66,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ShuffleCount | 3 | [JacquetEigenspace/JointEigenspace](JointEigenspace.lean) → [ShuffleCount/OrbitFiltration](../ShuffleCount/OrbitFiltration.lean) |
 | BorelCoinvariants | 2 | [JacquetEigenspace/FiniteDimensional](FiniteDimensional.lean) → [BorelCoinvariants/DiagonalAction](../BorelCoinvariants/DiagonalAction.lean) |
 | SolubleLayers | 2 | [JacquetEigenspace/Main](Main.lean) → [Assembly/FixedPrimesPreliminaries](../../../SolubleLayers/LinearMethod/Assembly/FixedPrimesPreliminaries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

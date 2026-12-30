@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Results/Clauses/
 
 [MainTheorem/Main](Main.lean) → [Clauses/MainTheorems](../../../../Results/Clauses/MainTheorems.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L16) at line 16
+## Statement of `FormsAsCovers.Summit.le_legUnit`
 
-~~~lean
-theorem every_form (known : Tempered.KnownAtInfinity) : Gaussian ∧ Rational :=
-~~~
+In this directory, [MainTheorem.Models](Models.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EigenformChoices.lean](EigenformChoices.lean#L50) at line 50
+- $\lbrace x : \mathbb{R} \rbrace$
 
-~~~lean
-theorem geometry_of (h : ∀ {G} {U : Universe G}, U.IsUncorrelated → ¬Persists fun 𝔭 => (∑ i, G.α 𝔭 i).re ^ 2) (rank : 3 ≤ m) (allowed : Allowed f) : Geometry f := by
-~~~
+- $( p : 0 \le x )$
+
+The conclusion is
+
+$$
+x \le \mathsf{legUnit} \cdot x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem FormsAsCovers.Summit.le_legUnit
+    {x : ℝ}
+    (p : 0 ≤ x) :
+    x ≤ legUnit * x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Models"]
+    m2["ModelMaps"]
+    m3["Majorant"]
+    m4["ChoicesExist"]
+    m5["InscribedPolytopes"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[MainTheorem.Defs](Defs.lean) · [MainTheorem.Models](Models.lean) · [MainTheorem.ModelMaps](ModelMaps.lean) · [Polytope.Majorant](../Fibres/Polytope/Majorant.lean) · [MainTheorem.ChoicesExist](ChoicesExist.lean) · [MainTheorem.InscribedPolytopes](InscribedPolytopes.lean)
 
 ## Files here
 
@@ -86,5 +121,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FarBound | 4 | [MainTheorem/ChoicesExist](ChoicesExist.lean) → [FactorSteps/BothFactors](../FarBound/Wild/Square/FactorSteps/BothFactors.lean) |
 | Robustness | 2 | [MainTheorem/SquareMatrices](SquareMatrices.lean) → [ExactSubmodules/BaseHypotheses](../Robustness/QuotientComparison/BaseTransport/ExactSubmodules/BaseHypotheses.lean) |
 | Boundary | 1 | [MainTheorem/Models](Models.lean) → [Factors/Defs](../Boundary/Factors/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

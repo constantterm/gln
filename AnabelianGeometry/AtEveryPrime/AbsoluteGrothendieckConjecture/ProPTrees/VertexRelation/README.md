@@ -16,11 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [ProPTrees/Assemb
 
 [VertexRelation/Main](Main.lean) → [Assembly/Main](../Assembly/Main.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L296) at line 296
+## Statement of `intersectionSumVanishesOfTreeJumps_holds`
 
-~~~lean
-theorem vertexRelation_of_existsRepresentatives_atEveryPrime (hD : ConnectingMapJumps p) (hU : CrossingHomNeZero p) (hPr : PrimitivityStatement p) (hL : TreeForOpenNormalSubgroup p)
-~~~
+In this directory, [VertexRelation.Main](Main.lean#L112) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `IntersectionSumVanishesOfTreeJumps`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem intersectionSumVanishesOfTreeJumps_holds :
+    IntersectionSumVanishesOfTreeJumps p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenSubgroupType.Main"]
+    m1["AtEveryPrime.AbsoluteGrothendieck<br/>Conjecture.ProPTrees.VertexRelation.Main"]
+    m2["Conclusion"]
+    m3["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.ProPTrees.VertexRelation.Main"]
+    m4["Assembly.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[OpenSubgroupType.Main](../../../../AbsoluteGrothendieckConjecture/GenusZeroAndOpenSubgroups/OpenSubgroupType/Main.lean) · [VertexRelation.Main](Main.lean) · [ConnectingMap.Conclusion](../../../../AbsoluteGrothendieckConjecture/ProPTrees/ConnectingMap/Conclusion.lean) · [VertexRelation.Main](../../../../AbsoluteGrothendieckConjecture/ProPTrees/VertexRelation/Main.lean) · [Assembly.Main](../Assembly/Main.lean)
 
 ## Files here
 
@@ -46,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [VertexRelation/Main](Main.lean) → [Assembly/Main](../Assembly/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

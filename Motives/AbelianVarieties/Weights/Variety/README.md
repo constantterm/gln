@@ -16,11 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [AbelianVarieties
 
 [Variety/Main](Main.lean) → [Weights/Main](../Main.lean) → … 5 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L74) at line 74
+## Statement of `isInertiaAt_rat`
 
-~~~lean
-theorem theoremD (L : LFunctionZeroFreeHalfPlane ℓ) (T : SatoTateTheorem ℓ) : TheoremD ℓ := by
-~~~
+In a related module on the import path, [NumberField.GaloisGroup](../NumberField/GaloisGroup.lean#L68) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( v : \mathsf{Place} \thinspace \mathbb{Q} )$
+
+- $( \sigma : \mathbf{N1} \thinspace \mathbb{Q} )$
+
+Here $\mathbf{N1}$ denotes `NumberFieldGaloisGroup`.
+
+The conclusion is
+
+$$
+\mathsf{IsInertiaAt} \thinspace v \thinspace \sigma \leftrightarrow \mathsf{IsInertia} \thinspace ( \mathsf{below} \thinspace v ) \thinspace \sigma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isInertiaAt_rat
+    (v : Place ℚ)
+    (σ : NumberFieldGaloisGroup ℚ) :
+    IsInertiaAt v σ ↔ IsInertia (below v) σ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisGroup"]
+    m1["Variety.Main"]
+    m2["Statement"]
+    m3["Basic"]
+    m4["Semisimplification"]
+    m5["Weights.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m4 --> m1
+    m1 --> m5
+```
+
+[NumberField.GaloisGroup](../NumberField/GaloisGroup.lean) · [Variety.Main](Main.lean) · [Weights.Statement](../../../Weights/Statement.lean) · [Examples.Basic](../Examples/Basic.lean) · [Examples.Semisimplification](../Examples/Semisimplification.lean) · [Weights.Main](../Main.lean)
 
 ## Files here
 
@@ -48,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 1 | [Variety/Main](Main.lean) → [Weights/Main](../Main.lean) |
 | Shtukas | 1 | [Variety/Main](Main.lean) → [SeparatedEigenvalues/Density](../../Shtukas/Abelian/ReferenceVariety/SeparatedEigenvalues/Density.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [Part02](Part02.lean), imported by [InfiniteGeom
 
 [Steps/Part02](Part02.lean) → [PairingFamilies/FormValues](../../PairingFamilies/FormValues.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part02.lean](Part02.lean#L30) at line 30
+## Statement of `freeQuotient_bot_iff_subgroupOf`
 
-~~~lean
-theorem productOfTrees_of (fz : FZ) : ProductOfTrees := by
-~~~
+In this directory, [Steps.Part04](Part04.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L109) at line 109
+- $\lbrace D : \mathsf{Subgroup} \thinspace B \rbrace$
 
-~~~lean
-theorem exists_productOperator_solution (a : B ⧸ F → Option (Fin n)) (φ : LocallyConstant (Sc F) M) : ∃ f, dd (M := M) x a f = φ ∧ ∀ r i, (a r = none → ee (M := M) x r (some i) φ = 0) → a r ≠ some i → e…
-~~~
+- $( l : O \le D )$
+
+Here $\mathbf{N1}$ denotes `IsFreeProPQuotient`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p \thinspace ( \bot : \mathsf{Subgroup} \thinspace O ) \leftrightarrow \mathbf{N1} \thinspace p \thinspace ( \bot : \mathsf{Subgroup} \thinspace ( O . \mathsf{subgroupOf} \thinspace D ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem freeQuotient_bot_iff_subgroupOf
+    {D : Subgroup B}
+    (l : O ≤ D) :
+    IsFreeProPQuotient p (⊥ : Subgroup O) ↔ IsFreeProPQuotient p (⊥ : Subgroup (O.subgroupOf D))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Coinduction"]
+    m1["Part04"]
+    m2["Detection"]
+    m3["AdditiveFunctions"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FreeProPQuotients.Coinduction](../Coinduction.lean) · [Steps.Part04](Part04.lean) · [FreeProPQuotients.Detection](../Detection.lean) · [FreeProPQuotients.AdditiveFunctions](../AdditiveFunctions.lean) · [FreeProPQuotients.Main](../Main.lean)
 
 ## Files here
 
@@ -60,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 3 | [Steps/Part02](Part02.lean) → [FreeProPQuotients/Main](../Main.lean) |
 | Coinduction.lean | 1 | [Steps/Part01](Part01.lean) → [FreeProPQuotients/Coinduction](../Coinduction.lean) |
 | PairingFamilies | 1 | [Steps/Part02](Part02.lean) → [PairingFamilies/FormValues](../../PairingFamilies/FormValues.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

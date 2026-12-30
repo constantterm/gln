@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AnabelianGeometr
 
 [Schemes/Main](Main.lean) → [ReciprocityLaw/Main](../Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `isAlgebraic_iff_mem_range`
 
-~~~lean
-theorem curveIffCurveOver : Step.CurveIffCurveOver :=
-~~~
+In this directory, [Schemes.Composition](Composition.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FieldOfCurve.lean](FieldOfCurve.lean#L81) at line 81
+- $\lbrace x : D . \Omega \rbrace$
 
-~~~lean
-theorem fieldOfCurve : FieldOfCurve := by
-~~~
+The conclusion is
+
+$$
+\mathsf{IsAlgebraic} \thinspace k \thinspace x \leftrightarrow \exists y , \iota \thinspace y = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isAlgebraic_iff_mem_range
+    {x : D.Ω} :
+    IsAlgebraic k x ↔ ∃ y, ι y = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Composition"]
+    m2["Comparison"]
+    m3["Main"]
+    m4["CurveOfField"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Schemes.Defs](Defs.lean) · [Schemes.Composition](Composition.lean) · [Schemes.Comparison](Comparison.lean) · [Schemes.Main](Main.lean) · [Schemes.CurveOfField](CurveOfField.lean)
 
 ## Files here
 
@@ -71,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CoveringTowers | 2 | [Schemes/Main](Main.lean) → [Example/Curves](../../CoveringTowers/Example/Curves.lean) |
 | Layers | 2 | [Schemes/FiniteCusps](FiniteCusps.lean) → [Layers/Constants](../Layers/Constants.lean) |
 | Composition.lean | 1 | [Schemes/Statements](Statements.lean) → [ReciprocityLaw/Composition](../Composition.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

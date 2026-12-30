@@ -16,17 +16,48 @@ One exit from this directory is [AuslanderBuchsbaum/Main](AuslanderBuchsbaum/Mai
 
 [AuslanderBuchsbaum/Main](AuslanderBuchsbaum/Main.lean) → [RigidSpaces/RegularLocalRings](../../AllFields/RigidSpaces/RegularLocalRings.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [AuslanderBuchsbaum/Main.lean](AuslanderBuchsbaum/Main.lean#L260) at line 260
+## Statement of `ofList_le`
 
-~~~lean
-theorem ufd_of
-~~~
+In this subtree, [RegularSequences.Basic](RegularSequences/Basic.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CotangentAndFlatness/CotangentIndependence.lean](CotangentAndFlatness/CotangentIndependence.lean#L197) at line 197
+- $\lbrace z : \mathsf{List} \thinspace A \rbrace$
 
-~~~lean
-theorem indep_of_derivation {ι : Type} [Fintype ι] {x : ι → A} {K J : Type} [Field K] [Algebra A K]
-~~~
+- $\lbrace I : \mathsf{Ideal} \thinspace A \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{Ideal} . \mathsf{ofList} \thinspace z \le I \leftrightarrow \forall a \in z , a \in I
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ofList_le
+    {z : List A}
+    {I : Ideal A} :
+    Ideal.ofList z ≤ I ↔ ∀ a ∈ z, a ∈ I
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Basic"]
+    m2["CohenMacaulay"]
+    m3["RegularLocalRings"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[RigidSpaces.Defs](../../AllFields/RigidSpaces/Defs.lean) · [RegularSequences.Basic](RegularSequences/Basic.lean) · [RigidSpaces.CohenMacaulay](../../AllFields/RigidSpaces/CohenMacaulay.lean) · [RigidSpaces.RegularLocalRings](../../AllFields/RigidSpaces/RegularLocalRings.lean)
 
 ## Subdirectories
 
@@ -61,5 +92,3 @@ theorem indep_of_derivation {ι : Type} [Fintype ι] {x : ι → A} {K J : Type}
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 14 | [AuslanderBuchsbaum/Main](AuslanderBuchsbaum/Main.lean) → [RigidSpaces/RegularLocalRings](../../AllFields/RigidSpaces/RegularLocalRings.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [Defs](Defs.lean), imported by [GaloisRepresenta
 
 [FontaineMazurRegularWeights/Defs](Defs.lean) → [AutomorphyLifting/TraceCongruence](../AutomorphyLifting/TraceCongruence.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L9) at line 9
+## Statement of `out_L`
 
-~~~lean
-def IsRegularHodgeTate {p : ℕ} [Fact p.Prime] (n : ℕ) (μ : HodgeTateWeightFamily p) : Prop := ∀ j, (μ j).Nodup ∧ (μ j).card = n
-~~~
+In this directory, [FontaineMazurRegularWeights.CyclotomicData](CyclotomicData.lean#L85) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TotallyRealStatement.lean](TotallyRealStatement.lean#L12) at line 12
+- $\lbrace s : G \rbrace$
 
-~~~lean
-def FontaineMazurTotallyRealOddPrimeRank : Prop := ∀ n : ℕ, n.Prime → n ≠ 2 → ∃ C : ℕ, ∀ (p : ℕ) [Fact p.Prime] (F : Fld) [NumberField F]
-~~~
+- $( \mathsf{hs} : s \in \mathsf{Gal} \thinspace ( \mathsf{kp} \thinspace k ) )$
+
+- $( \mathsf{sn} : s \notin \mathsf{Gal} \thinspace k )$
+
+The conclusion is
+
+$$
+s \in \mathsf{Gal} \thinspace ( \mathsf{kp} \thinspace L ) \land s \notin \mathsf{Gal} \thinspace L
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma out_L
+    {s : G}
+    (hs : s ∈ Gal (kp k))
+    (sn : s ∉ Gal k) :
+    s ∈ Gal (kp L) ∧ s ∉ Gal L
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Hypotheses"]
+    m1["CyclotomicData"]
+    m2["FontaineMazurPrime<br/>Rank.CyclotomicTower"]
+    m3["AutomorphyLifting"]
+    m4["FontaineMazurAll<br/>Ranks.CyclotomicTower"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[FontaineMazurRegularWeights.Hypotheses](Hypotheses.lean) · [FontaineMazurRegularWeights.CyclotomicData](CyclotomicData.lean) · [FontaineMazurPrimeRank.CyclotomicTower](../FontaineMazurPrimeRank/CyclotomicTower.lean) · [FontaineMazurRegularWeights.AutomorphyLifting](AutomorphyLifting.lean) · [FontaineMazurAllRanks.CyclotomicTower](../FontaineMazurAllRanks/CyclotomicTower.lean)
 
 ## Files here
 
@@ -77,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reciprocity | 2 | [FontaineMazurRegularWeights/Defs](Defs.lean) → [PolarisedPair/Defs](../../../../Reciprocity/RegularWeight/GaloisRepresentations/PolarisedPair/Defs.lean) |
 | Assembly | 1 | [FontaineMazurRegularWeights/Main](Main.lean) → [EndTheorems/Part02](../../Assembly/EndTheorems/Part02.lean) |
 | AutomorphyLifting | 1 | [FontaineMazurRegularWeights/Defs](Defs.lean) → [AutomorphyLifting/TraceCongruence](../AutomorphyLifting/TraceCongruence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [TowerRegularity](TowerRegularity.lean), importe
 
 [Lift/TowerRegularity](TowerRegularity.lean) → [ProductWithLine/Koszul](../ProductWithLine/Koszul.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TowerRegularity.lean](TowerRegularity.lean#L98) at line 98
+## Statement of `up_le`
 
-~~~lean
-theorem thick_lift {β ν ℛ} (Y : Lifting X.ambient β ν ℛ) : IsThick (Y.j.comp X.j) (Y.T.comp X.ambient.toOwnSubring) homes := by
-~~~
+In this directory, [Lift.DimensionPreserving](DimensionPreserving.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LengthIsomorphism.lean](LengthIsomorphism.lean#L217) at line 217
+- $\lbrace W \rbrace$
 
-~~~lean
-theorem exists_glue₂ [Algebra ℚ R] [Algebra ℚ T] [BigLength T] (M : I → Carrier K R) (N : I → Carrier K T) (same : ∀ i, moduleLength R (M i).V = moduleLength T (N i).V)
-~~~
+The conclusion is
+
+$$
+f . \mathsf{up} \thinspace X \le W \leftrightarrow \forall x \in X , f . \Phi \thinspace x \in W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem up_le
+    {W} :
+    f.up X ≤ W ↔ ∀ x ∈ X, f.Φ x ∈ W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Limit"]
+    m1["DimensionPreserving"]
+    m2["BoundedAmbientSpace"]
+    m3["AmbientEmbedding"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Lift.Limit](Limit.lean) · [Lift.DimensionPreserving](DimensionPreserving.lean) · [Variety.BoundedAmbientSpace](../../../AllRanks/Variety/BoundedAmbientSpace.lean) · [Lift.AmbientEmbedding](AmbientEmbedding.lean)
 
 ## Files here
 
@@ -77,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MainTheorem | 10 | [Lift/Heart](Heart.lean) → [FieldExtension/NearlyExactLift](../../MainTheorem/NearSheaf/FieldExtension/NearlyExactLift.lean) |
 | ProductWithLine | 3 | [Lift/Cone](Cone.lean) → [ProductWithLine/DirectImage](../ProductWithLine/DirectImage.lean) |
 | Thick | 2 | [Lift/Functor](Functor.lean) → [Thick/Sheaf](../Thick/Sheaf.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

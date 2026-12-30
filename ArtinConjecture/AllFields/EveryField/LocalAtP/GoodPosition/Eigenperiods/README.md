@@ -16,17 +16,48 @@ One exit from this directory is [ScalarChange](ScalarChange.lean), imported by [
 
 [Eigenperiods/ScalarChange](ScalarChange.lean) → [Jets/Periods](../../../Automorphy/CriticalPoints/Jets/Periods.lean) → … 8 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [ScalarChange.lean](ScalarChange.lean#L82) at line 82
+## Statement of `exists_rigid`
 
-~~~lean
-theorem pos_noH2_avoids_ch_div (i j) (lt : h j < h i) :
-~~~
+In this directory, [Eigenperiods.LiftingObstruction](LiftingObstruction.lean#L122) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EigenrowInverse.lean](EigenrowInverse.lean#L73) at line 73
+- $[ \mathsf{HasQuad} \thinspace K ]$
 
-~~~lean
-theorem exists_log {η : Kˣ →ₜ* Cˣ} {r : K.fixingSubgroup →ₜ* Matrix Unit Unit C} (hr : ∀ w, r (weilToGalois w) = ofChar η w) (o : AvoidsH2Collisions η)
-~~~
+- $( t )$
+
+The conclusion is
+
+$$
+\exists \sigma , \sigma \in \mathsf{cmType} \thinspace K \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_rigid
+    [HasQuad K]
+    (t) :
+    ∃ σ, σ ∈ cmType K t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EigenrowInverse"]
+    m1["LiftingObstruction"]
+    m2["Crystalline"]
+    m3["Criterion"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Eigenperiods.EigenrowInverse](EigenrowInverse.lean) · [Eigenperiods.LiftingObstruction](LiftingObstruction.lean) · [GoodPosition.Crystalline](../Crystalline.lean) · [GoodPosition.Criterion](../Criterion.lean)
 
 ## Files here
 
@@ -62,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Criterion.lean | 2 | [Eigenperiods/LiftingObstruction](LiftingObstruction.lean) → [GoodPosition/Criterion](../Criterion.lean) |
 | Automorphy | 1 | [Eigenperiods/ScalarChange](ScalarChange.lean) → [Jets/Periods](../../../Automorphy/CriticalPoints/Jets/Periods.lean) |
 | Crystalline.lean | 1 | [Eigenperiods/EigenrowInverse](EigenrowInverse.lean) → [GoodPosition/Crystalline](../Crystalline.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

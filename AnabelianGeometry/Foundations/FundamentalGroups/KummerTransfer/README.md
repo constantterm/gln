@@ -16,17 +16,47 @@ One exit from this directory is [MainKey](MainKey.lean), imported by [Fundamenta
 
 [KummerTransfer/MainKey](MainKey.lean) → [GenericTower/Main](../GenericTower/Main.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MainKey.lean](MainKey.lean#L10) at line 10
+## Statement of `up_eq_one`
 
-~~~lean
-theorem universalTransferCharacterTrivial_holds : NormCorestrictionKeyStatement := universalTransfer_of_cover key_kerCharLayer_isCyclicCover
-~~~
+In this directory, [KummerTransfer.KummerCharactersKey](KummerCharactersKey.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PairingTransferStatementKey.lean](PairingTransferStatementKey.lean#L11) at line 11
+- $( x : \mathsf{Multiplicative} \thinspace ( \mathsf{ZMod} \thinspace l ) )$
 
-~~~lean
-def KummerTransferEqNormCharacterOpen : Prop :=
-~~~
+The conclusion is
+
+$$
+\mathsf{up} \thinspace l \thinspace x = 1 \leftrightarrow x = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem up_eq_one
+    (x : Multiplicative (ZMod l)) :
+    up l x = 1 ↔ x = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KummerPrimeLevelKey"]
+    m1["KummerCharactersKey"]
+    m2["CharacterUniquenessKey"]
+    m3["PairingKey"]
+    m4["KummerCharacterValueKey"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[KummerTransfer.KummerPrimeLevelKey](KummerPrimeLevelKey.lean) · [KummerTransfer.KummerCharactersKey](KummerCharactersKey.lean) · [KummerTransfer.CharacterUniquenessKey](CharacterUniquenessKey.lean) · [KummerTransfer.PairingKey](PairingKey.lean) · [FrobeniusOnUnits.KummerCharacterValueKey](../../Curves/FrobeniusOnUnits/KummerCharacterValueKey.lean)
 
 ## Files here
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 4 | [KummerTransfer/PairingDefsKey](PairingDefsKey.lean) → [CyclicCovers/PairingTrivialKey](../../Curves/CyclicCovers/PairingTrivialKey.lean) |
 | FieldTheory | 1 | [KummerTransfer/PairingTransferStatementKey](PairingTransferStatementKey.lean) → [KummerTransfer/MainKey](../../FieldTheory/KummerTransfer/MainKey.lean) |
 | GenericTower | 1 | [KummerTransfer/MainKey](MainKey.lean) → [GenericTower/Main](../GenericTower/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

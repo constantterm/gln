@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [MarkedGroupsMany
 
 [LengthTwoWordProjection/Main](Main.lean) → [Assembly/ProvedStatements](../Assembly/ProvedStatements.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L70) at line 70
+## Statement of `eq_handle_or_eq_cusp`
 
-~~~lean
-theorem g4n_main : G4N_Cut p := by
-~~~
+In this directory, [LengthTwoWordProjection.Projection](Projection.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Projection.lean](Projection.lean#L59) at line 59
+- $\lbrace g \thinspace m : \mathbb{N} \rbrace$
 
-~~~lean
-theorem isKeptWord_wordOfPair_cusp {g m : ℕ} (c : Fin m) (l : Fin (g * 2 + m)) :
-~~~
+- $( l : \mathsf{Fin} \thinspace ( g \cdot 2 + m ) )$
+
+The conclusion is
+
+$$
+( \exists i , l = \mathsf{ab} \thinspace m \thinspace i ) \lor \exists c , l = \mathsf{cu} \thinspace g \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_handle_or_eq_cusp
+    {g m : ℕ}
+    (l : Fin (g * 2 + m)) :
+    (∃ i, l = ab m i) ∨ ∃ c, l = cu g c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["Projection"]
+    m2["Main"]
+    m3["MagnusCommutator<br/>HeisenbergFunction"]
+    m4["ProvedStatements"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[MarkedGroupsManyCusps.IntermediateStatements](../IntermediateStatements.lean) · [LengthTwoWordProjection.Projection](Projection.lean) · [LengthTwoWordProjection.Main](Main.lean) · [WeightOneNotAlone.MagnusCommutatorHeisenbergFunction](../../HomologyCharacter/WeightOneNotAlone/MagnusCommutatorHeisenbergFunction.lean) · [Assembly.ProvedStatements](../Assembly/ProvedStatements.lean)
 
 ## Files here
 
@@ -56,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [LengthTwoWordProjection/Main](Main.lean) → [Assembly/ProvedStatements](../Assembly/ProvedStatements.lean) |
 | AtEveryPrime | 1 | [LengthTwoWordProjection/Main](Main.lean) → [LengthTwoWordProjection/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/MarkedGroupsManyCusps/LengthTwoWordProjection/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

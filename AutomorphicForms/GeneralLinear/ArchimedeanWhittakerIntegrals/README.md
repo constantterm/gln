@@ -16,17 +16,49 @@ One exit from this directory is [SchwartzAndHaar](SchwartzAndHaar.lean), importe
 
 [ArchimedeanWhittakerIntegrals/SchwartzAndHaar](SchwartzAndHaar.lean) → [Nonvanishing/BigCell](../Proofs/ArchimedeanParameters/Nonvanishing/BigCell.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [SchwartzAndHaar.lean](SchwartzAndHaar.lean#L11) at line 11
+## Statement of `Q1`
 
-~~~lean
-def PiSchwartzFourierInversion : Prop := ∀ (𝕜 : Type) [RCLike 𝕜] [MeasurableSpace 𝕜] [BorelSpace 𝕜] (μ : Measure 𝕜), IsSelfDualMeasure μ → ∀ (ι : Type) [Fintype ι] (Φ : 𝓢(ι → 𝕜, ℂ)), ∃ Φ' : 𝓢(ι → 𝕜, ℂ),
-~~~
+In a related module on the import path, [GammaFactors.Reflection](../Proofs/ArchimedeanWhittakerIntegrals/GammaFactors/Reflection.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TateFunctionalEquation.lean](TateFunctionalEquation.lean#L12) at line 12
+- $( p : \mathbb{C} )$
 
-~~~lean
-def F1 (Φ : 𝕜 → ℂ) (y : 𝕜) : ℂ := ∫ x, Φ x * ek (x * y) ∂μ
-~~~
+The conclusion is
+
+$$
+\mathsf{gL} \thinspace 1 \thinspace p \cdot \mathsf{gR} \thinspace 0 \thinspace p = \mathsf{cos} \thinspace ( \pi \cdot p / 2 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Q1
+    (p : ℂ) :
+    gL 1 p * gR 0 p = cos (π * p / 2)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MellinTransforms"]
+    m1["Reflection"]
+    m2["TateFunctionalEquation"]
+    m3["WeakEquations"]
+    m4["Entirety"]
+    m5["Limit"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[ArchimedeanWhittakerIntegrals.MellinTransforms](MellinTransforms.lean) · [GammaFactors.Reflection](../Proofs/ArchimedeanWhittakerIntegrals/GammaFactors/Reflection.lean) · [ArchimedeanWhittakerIntegrals.TateFunctionalEquation](TateFunctionalEquation.lean) · [ArchimedeanWhittakerIntegrals.WeakEquations](WeakEquations.lean) · [MellinTransform.Entirety](../Proofs/ArchimedeanWhittakerIntegrals/MellinTransform/Entirety.lean) · [EntireFunctions.Limit](../Proofs/ArchimedeanWhittakerIntegrals/EntireFunctions/Limit.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanModels | 2 | [ArchimedeanWhittakerIntegrals/Statement](Statement.lean) → [ArchimedeanModels/ConvolvedWhittakerFunctions](../ArchimedeanModels/ConvolvedWhittakerFunctions.lean) |
 | ArchimedeanParameters | 1 | [ArchimedeanWhittakerIntegrals/MellinTransforms](MellinTransforms.lean) → [ArchimedeanParameters/LocalRankinSelberg](../ArchimedeanParameters/LocalRankinSelberg.lean) |
 | CayleyRelation | 1 | [ArchimedeanWhittakerIntegrals/SchwartzAndHaar](SchwartzAndHaar.lean) → [CayleyRelation/ZetaIntegralRecursion](../CayleyRelation/ZetaIntegralRecursion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

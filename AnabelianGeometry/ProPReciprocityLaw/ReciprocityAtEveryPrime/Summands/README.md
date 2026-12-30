@@ -16,17 +16,53 @@ One exit from this directory is [BigMembersAreNotNodal](BigMembersAreNotNodal.le
 
 [Summands/BigMembersAreNotNodal](BigMembersAreNotNodal.lean) → [ReciprocityAtEveryPrime/ProPReciprocityAtEveryPrime](../ProPReciprocityAtEveryPrime.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BigMembersAreNotNodal.lean](BigMembersAreNotNodal.lean#L54) at line 54
+## Statement of `ad_traceless_mul_inv`
 
-~~~lean
-theorem bigMembersAreNotNodal_of_periodBound (H : Two.Inputs) (parts : WeilMembersAreParts 2) : BigMembersAreNotNodal 2 := by
-~~~
+In this directory, [Summands.LinkedPartsAreTwistsUpToDuality](LinkedPartsAreTwistsUpToDuality.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalEndomorphismsAreScalar.lean](LocalEndomorphismsAreScalar.lean#L38) at line 38
+- $\lbrace a : \mathsf{Mat} \thinspace r \thinspace k \rbrace$
 
-~~~lean
-theorem localEndomorphismsAreScalar {ι : ℂ ≃+* ℂ_[2]} (sen : AnabelianReciprocityLaw.DeRham.AxSenTate 2) (core : MumfordTateTateForms.CoreGen)
-~~~
+- $( \mathsf{ha} : \mathsf{IsUnit} \thinspace a )$
+
+- $( X : \mathsf{Mat} \thinspace r \thinspace k )$
+
+The conclusion is
+
+$$
+\mathsf{ad} \thinspace ( \mathsf{traceless} \thinspace a ) \thinspace X \cdot a^{-1} = a \cdot X \cdot a^{-1} - X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ad_traceless_mul_inv
+    {a : Mat r k}
+    (ha : IsUnit a)
+    (X : Mat r k) :
+    ad (traceless a) X * a⁻¹ = a * X * a⁻¹ - X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AbelianSummands.Linked<br/>PartsAreTwistsUpToDuality"]
+    m1["Summands.LinkedParts<br/>AreTwistsUpToDuality"]
+    m2["StableLines"]
+    m3["GaloisRepresentation<br/>OnParts"]
+    m4["LocalEndomorphisms<br/>AreScalar"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AbelianSummands.LinkedPartsAreTwistsUpToDuality](../../Eigenforms/AbelianSummands/LinkedPartsAreTwistsUpToDuality.lean) · [Summands.LinkedPartsAreTwistsUpToDuality](LinkedPartsAreTwistsUpToDuality.lean) · [AbelianSummands.StableLines](../../Eigenforms/AbelianSummands/StableLines.lean) · [TateModule.GaloisRepresentationOnParts](../../PrimeTwo/TateModule/GaloisRepresentationOnParts.lean) · [Summands.LocalEndomorphismsAreScalar](LocalEndomorphismsAreScalar.lean)
 
 ## Files here
 
@@ -64,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ProPReciprocityAtEveryPrime.lean | 1 | [Summands/BigMembersAreNotNodal](BigMembersAreNotNodal.lean) → [ReciprocityAtEveryPrime/ProPReciprocityAtEveryPrime](../ProPReciprocityAtEveryPrime.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

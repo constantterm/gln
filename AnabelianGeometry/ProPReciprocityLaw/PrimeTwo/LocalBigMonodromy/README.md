@@ -16,17 +16,47 @@ One exit from this directory is [BigMonodromyAtTwo](BigMonodromyAtTwo.lean), imp
 
 [LocalBigMonodromy/BigMonodromyAtTwo](BigMonodromyAtTwo.lean) → [PrimeTwo/ConditionalLawAtEveryPrime](../ConditionalLawAtEveryPrime.lean) → [PrimeTwo/Main](../Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BigMonodromyAtTwo.lean](BigMonodromyAtTwo.lean#L39) at line 39
+## Statement of `mem_lieAlgebra`
 
-~~~lean
-theorem eventually_hasBigMonodromy (tate : AxSenTate 2) (Y : Curve 2 (PadicAlgCl 2) P) (hg : 2 ≤ g)
-~~~
+In this directory, [LocalBigMonodromy.MatrixLieAlgebras](MatrixLieAlgebras.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InvariantMeasureSupport.lean](InvariantMeasureSupport.lean#L150) at line 150
+- $\lbrace x : \mathsf{Matrix} \thinspace n \thinspace n \thinspace E \rbrace$
 
-~~~lean
-theorem apply_eq_apply_one {g : ℕ} {P : Type} [Group P] [TopologicalSpace P] [IsTopologicalGroup P]
-~~~
+The conclusion is
+
+$$
+x \in \mathsf{lieAlgebra} \thinspace a \leftrightarrow \mathsf{ad} \thinspace x \in \mathsf{envelope} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_lieAlgebra
+    {x : Matrix n n E} :
+    x ∈ lieAlgebra a ↔ ad x ∈ envelope a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LeafMonodromyStatements"]
+    m1["MatrixLieAlgebras"]
+    m2["AdjointSpan"]
+    m3["RootSpaces"]
+    m4["BigMonodromyAtTwo"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LocalBigMonodromy.LeafMonodromyStatements](LeafMonodromyStatements.lean) · [LocalBigMonodromy.MatrixLieAlgebras](MatrixLieAlgebras.lean) · [MatrixLieAlgebras.AdjointSpan](MatrixLieAlgebras/AdjointSpan.lean) · [MatrixLieAlgebras.RootSpaces](MatrixLieAlgebras/RootSpaces.lean) · [LocalBigMonodromy.BigMonodromyAtTwo](BigMonodromyAtTwo.lean)
 
 ## Subdirectories
 
@@ -92,5 +122,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ReciprocityAtEveryPrime | 4 | [LocalBigMonodromy/InvariantMeasureSupport](InvariantMeasureSupport.lean) → [BigMonodromy/IndependenceOfConjugatePrymParts](../../ReciprocityAtEveryPrime/BigMonodromy/IndependenceOfConjugatePrymParts.lean) |
 | ConditionalLawAtEveryPrime.lean | 1 | [LocalBigMonodromy/BigMonodromyAtTwo](BigMonodromyAtTwo.lean) → [PrimeTwo/ConditionalLawAtEveryPrime](../ConditionalLawAtEveryPrime.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

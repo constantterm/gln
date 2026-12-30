@@ -16,17 +16,53 @@ One exit from this directory is [Defs](Defs.lean), imported by [Canonical/LimitC
 
 [SlowVariation/Defs](Defs.lean) → [LimitComparison/Defs](../../Canonical/LimitComparison/Defs.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L16) at line 16
+## Statement of `exists_jump_le`
 
-~~~lean
-def Filled.HasFormOfSmallImage (𝒬 : Set (Chow.Problem K n G)) : Prop := ∀ β > 0, ∀ Q ∈ 𝒬, Disjoint Q.sites Y.sites → ∀ α κ, Q.Fills univ α κ →
-~~~
+In this directory, [SlowVariation.ColumnImage](ColumnImage.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L85) at line 85
+- $( F : \mathbb{R} \to \mathbb{R} )$
 
-~~~lean
-theorem slowKernels [IsRich E] {𝓜₀ : Model 𝔰} {𝓜 : 𝓕.Framed} {L} (e : 𝓜₀.Extends 𝓜 L) (eq : e.emb = β) :
-~~~
+- $\lbrace n : \mathbb{N} \rbrace$
+
+- $( h : F \thinspace ( 2 \cdot n ) - F \thinspace 0 \lt n \cdot \varepsilon )$
+
+The conclusion is
+
+$$
+\exists i : \mathbb{R} , 0 \le i \land i + 1 + 1 \le 2 \cdot n \land F \thinspace ( i + 1 + 1 ) \le F \thinspace i + \varepsilon
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_jump_le
+    (F : ℝ → ℝ)
+    {n : ℕ}
+    (h : F (2 * n) - F 0 < n * ε) :
+    ∃ i : ℝ, 0 ≤ i ∧ i + 1 + 1 ≤ 2 * n ∧ F (i + 1 + 1) ≤ F i + ε
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LargeContact<br/>Configurations"]
+    m1["ColumnImage"]
+    m2["LimitConfiguration"]
+    m3["PatternStep"]
+    m4["CoordinateVariation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SlowVariation.LargeContactConfigurations](LargeContactConfigurations.lean) · [SlowVariation.ColumnImage](ColumnImage.lean) · [SlowVariation.LimitConfiguration](LimitConfiguration.lean) · [Chow.PatternStep](../../FilledFibre/Chow/PatternStep.lean) · [SlowVariation.CoordinateVariation](CoordinateVariation.lean)
 
 ## Files here
 
@@ -67,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Canonical | 3 | [SlowVariation/Defs](Defs.lean) → [LimitComparison/Defs](../../Canonical/LimitComparison/Defs.lean) |
 | FilledFibre | 2 | [SlowVariation/Main](Main.lean) → [GenericFibre/Main](../../FilledFibre/GenericFibre/Main.lean) |
 | HodgeMetric | 1 | [SlowVariation/LargeContactTubes](LargeContactTubes.lean) → [Potential/TubeCovering](../../HodgeMetric/GaussUnits/Potential/TubeCovering.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

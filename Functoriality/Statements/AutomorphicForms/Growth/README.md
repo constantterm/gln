@@ -16,17 +16,52 @@ One exit from this directory is [PeterssonPairing](PeterssonPairing.lean), impor
 
 [Growth/PeterssonPairing](PeterssonPairing.lean) → [ModelComparison/Archimedean](../ModelComparison/Archimedean.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PeterssonPairing.lean](PeterssonPairing.lean#L103) at line 103
+## Statement of `mem_fin`
 
-~~~lean
-theorem pair : Pair := by
-~~~
+In this directory, [Growth.CasimirEstimates](CasimirEstimates.lean#L387) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SiegelSet.lean](SiegelSet.lean#L154) at line 154
+- $( \mathsf{hn} : 0 \lt n )$
 
-~~~lean
-theorem mgB : MgB := fun K _ _ n hn φ ψ hφ hψ Ω hΩ => SiegelSetGrowth.exists_bound_moderate_mul_smoothCusp hn hφ hψ hΩ
-~~~
+- $\lbrace \psi \rbrace$
+
+The conclusion is
+
+$$
+\psi \in \mathsf{fin} \thinspace \pi \leftrightarrow \psi \in \pi . \mathsf{fin}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_fin
+    (hn : 0 < n)
+    {ψ} :
+    ψ ∈ fin π ↔ ψ ∈ π.fin
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OneParameterSubgroups"]
+    m1["CasimirEstimates"]
+    m2["HilbertStatement"]
+    m3["Archimedean"]
+    m4["ScalarSubquotient"]
+    m5["FamilyModule"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Growth.OneParameterSubgroups](OneParameterSubgroups.lean) · [Growth.CasimirEstimates](CasimirEstimates.lean) · [UnitaryRepresentations.HilbertStatement](../../../SmallRank/RepresentationTheory/UnitaryRepresentations/HilbertStatement.lean) · [ModelComparison.Archimedean](../ModelComparison/Archimedean.lean) · [CentralCharacter.ScalarSubquotient](../CentralCharacter/ScalarSubquotient.lean) · [ConstantTerm.FamilyModule](../ConstantTerm/FamilyModule.lean)
 
 ## Files here
 
@@ -62,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConstantTerm | 3 | [Growth/CasimirEstimates](CasimirEstimates.lean) → [ConstantTerm/FamilyModule](../ConstantTerm/FamilyModule.lean) |
 | RealGroups | 2 | [Growth/PeterssonPairing](PeterssonPairing.lean) → [InvariantForm/DeterminantDerivative](../../RealGroups/InvariantForm/DeterminantDerivative.lean) |
 | CentralCharacter | 1 | [Growth/CasimirEstimates](CasimirEstimates.lean) → [CentralCharacter/ScalarSubquotient](../CentralCharacter/ScalarSubquotient.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

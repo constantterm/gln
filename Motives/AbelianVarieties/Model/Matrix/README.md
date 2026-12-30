@@ -16,17 +16,50 @@ One exit from this directory is [ActionOnReductions](ActionOnReductions.lean), i
 
 [Matrix/ActionOnReductions](ActionOnReductions.lean) → [Matrix/LocalSolutions](../../Shtukas/Theta/Matrix/LocalSolutions.lean) → … 5 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ActionOnReductions.lean](ActionOnReductions.lean#L140) at line 140
+## Statement of `exists_sizeLe`
 
-~~~lean
-theorem rk_unif {t : ℝ} (h : 0 ≤ t) (le : t ≤ Δ) (X : Space) :
-~~~
+In this directory, [Matrix.Size](Size.lean#L69) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Average.lean](Average.lean#L78) at line 78
+- $( h : \mathsf{Admissible} \thinspace A )$
 
-~~~lean
-theorem Eqns.average {𝒲 : HeightedPlaceSystem} (I : 𝒲.In S) {T : Set GaussianFoundations.Site} (d : Disjoint T I.sites) {κ μ Ω : Type} [Fintype κ] [Finite μ]
-~~~
+- $( k : \mathsf{Small} \thinspace v \thinspace c \thinspace A )$
+
+The conclusion is
+
+$$
+\exists f , \mathsf{SizeLe} \thinspace A \thinspace f \land f \thinspace v = c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_sizeLe
+    (h : Admissible A)
+    (k : Small v c A) :
+    ∃ f, SizeLe A f ∧ f v = c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AlgebraicPrimes"]
+    m1["Size"]
+    m2["SmallMatrices"]
+    m3["WeakApproximation"]
+    m4["BlockAction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Galois.AlgebraicPrimes](../../Shtukas/Galois/AlgebraicPrimes.lean) · [Matrix.Size](Size.lean) · [Matrix.SmallMatrices](../../Shtukas/Theta/Matrix/SmallMatrices.lean) · [Matrix.WeakApproximation](WeakApproximation.lean) · [Matrix.BlockAction](BlockAction.lean)
 
 ## Files here
 
@@ -60,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Shtukas | 3 | [Matrix/ActionOnReductions](ActionOnReductions.lean) → [Matrix/LocalSolutions](../../Shtukas/Theta/Matrix/LocalSolutions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

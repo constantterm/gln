@@ -16,11 +16,44 @@ One exit from this directory is [IntermediateField](IntermediateField.lean), imp
 
 [Extension/IntermediateField](IntermediateField.lean) → [FrobeniusLimit/OnePlace](../../FieldTheory/FrobeniusLimit/OnePlace.lean) → … 23 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IntermediateField.lean](IntermediateField.lean#L9) at line 9
+## Statement of `nrQLUp_holds`
 
-~~~lean
-theorem nrQLUp_holds : ValuationSubringExtendsToClosure := by
-~~~
+In this directory, [Extension.IntermediateField](IntermediateField.lean#L9) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `ValuationSubringExtendsToClosure`.
+
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nrQLUp_holds :
+    ValuationSubringExtendsToClosure
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ValuationExtension"]
+    m1["IntermediateField"]
+    m2["LimitStatement"]
+    m3["OnePlace"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[KummerChebotarev.ValuationExtension](../KummerChebotarev/ValuationExtension.lean) · [Extension.IntermediateField](IntermediateField.lean) · [PointsFromCrossedMaps.LimitStatement](../../FundamentalGroups/PointsFromCrossedMaps/LimitStatement.lean) · [FrobeniusLimit.OnePlace](../../FieldTheory/FrobeniusLimit/OnePlace.lean)
 
 ## Files here
 
@@ -46,5 +79,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FieldTheory | 1 | [Extension/IntermediateField](IntermediateField.lean) → [FrobeniusLimit/OnePlace](../../FieldTheory/FrobeniusLimit/OnePlace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

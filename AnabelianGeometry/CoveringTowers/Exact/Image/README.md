@@ -16,17 +16,47 @@ One exit from this directory is [Asymmetry](Asymmetry.lean), imported by [Exact/
 
 [Image/Asymmetry](Asymmetry.lean) → [AsymmetricCurves/AdamsOperations](../AsymmetricCurves/AdamsOperations.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Asymmetry.lean](Asymmetry.lean#L101) at line 101
+## Statement of `mem_traceless`
 
-~~~lean
-theorem exists_not_dvd_trace (h : Setting ρ Φ) (M : Model Φ) {m : ℤ_[p]ˣ} (hm : m ≠ 1) :
-~~~
+In this directory, [Image.Defs](Defs.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Transvections.lean](Transvections.lean#L102) at line 102
+- $\lbrace x : \mathsf{Matrix} \thinspace \iota \thinspace \iota \thinspace R \rbrace$
 
-~~~lean
-theorem exists_transvection (h : Setting ρ Φ) (B : M.Pairing ρ) (O : OpenSubgroup Φ.group) :
-~~~
+The conclusion is
+
+$$
+x \in \mathsf{traceless} \thinspace \iota \thinspace R \leftrightarrow x . \mathsf{trace} = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_traceless
+    {x : Matrix ι ι R} :
+    x ∈ traceless ι R ↔ x.trace = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Adjoint"]
+    m2["Larsen"]
+    m3["Derivation"]
+    m4["Generic"]
+    m0 --> m1
+    m0 --> m2
+    m1 --> m3
+    m2 --> m4
+```
+
+[Image.Defs](Defs.lean) · [Image.Adjoint](Adjoint.lean) · [Image.Larsen](Larsen.lean) · [Image.Derivation](Derivation.lean) · [Image.Generic](Generic.lean)
 
 ## Files here
 
@@ -80,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Kernel | 1 | [Image/Transvections](Transvections.lean) → [Kernel/Eichler](../Kernel/Eichler.lean) |
 | Span | 1 | [Image/Transvections](Transvections.lean) → [Span/Transvections](../Span/Transvections.lean) |
 | Translation | 1 | [Image/Transvections](Transvections.lean) → [Translation/Algebra](../Translation/Algebra.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

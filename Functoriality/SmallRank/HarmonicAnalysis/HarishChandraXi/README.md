@@ -16,17 +16,51 @@ One exit from this directory is [LowerBound](LowerBound.lean), imported by [Repr
 
 [HarishChandraXi/LowerBound](LowerBound.lean) → [Admissibility/Main](../../RepresentationTheory/Admissibility/Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LowerBound.lean](LowerBound.lean#L45) at line 45
+## Statement of `Z0`
 
-~~~lean
-theorem xiLow (n : ℕ) : AutomorphicComparison.XiLow n := ⟨1, one_pos, fun H h => by
-~~~
+In this directory, [HarishChandraXi.HaarMeasures](HaarMeasures.lean#L1154) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HaarMeasures.lean](HaarMeasures.lean#L1741) at line 1741
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem LocalHarmonicAnalysis.inXi' {n : ℕ} (hn : 1 ≤ n) : WhittakerFunctionals.InXi' n := by
-~~~
+Here $\mathbf{N1}$ denotes `CocharacterCentralizer`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace ( 0 : \mathsf{Fin} \thinspace n \to \mathbb{Z} ) = \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Z0
+    {n : ℕ} :
+    CocharacterCentralizer (0 : Fin n → ℤ) = ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SchurLemmaHeisenberg"]
+    m1["HaarMeasures"]
+    m2["ProductHaarMeasure"]
+    m3["ParabolicSubgroups"]
+    m4["FourierJacobiUniqueness"]
+    m5["Symplectic<br/>EnvelopingAlgebra"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SmoothRepresentations.SchurLemmaHeisenberg](../../PadicGroups/SmoothRepresentations/SchurLemmaHeisenberg.lean) · [HarishChandraXi.HaarMeasures](HaarMeasures.lean) · [AdelicGroups.ProductHaarMeasure](../../Adeles/AdelicGroups/ProductHaarMeasure.lean) · [MetaplecticCover.ParabolicSubgroups](../../PadicGroups/MetaplecticCover/ParabolicSubgroups.lean) · [AnalyticHypotheses.FourierJacobiUniqueness](../../Assembly/AnalyticHypotheses/FourierJacobiUniqueness.lean) · [SmoothVectors.SymplecticEnvelopingAlgebra](../../RealGroups/SmoothVectors/SymplecticEnvelopingAlgebra.lean)
 
 ## Files here
 
@@ -58,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [HarishChandraXi/HaarMeasures](HaarMeasures.lean) → [AnalyticHypotheses/FourierJacobiUniqueness](../../Assembly/AnalyticHypotheses/FourierJacobiUniqueness.lean) |
 | RepresentationTheory | 2 | [HarishChandraXi/LowerBound](LowerBound.lean) → [Admissibility/Main](../../RepresentationTheory/Admissibility/Main.lean) |
 | RealGroups | 1 | [HarishChandraXi/HaarMeasures](HaarMeasures.lean) → [SmoothVectors/SymplecticEnvelopingAlgebra](../../RealGroups/SmoothVectors/SymplecticEnvelopingAlgebra.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

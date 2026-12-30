@@ -16,11 +16,54 @@ One exit from this directory is [PointedCurves/Statement](PointedCurves/Statemen
 
 [PointedCurves/Statement](PointedCurves/Statement.lean) → [UniversalCover/Defs](../Topology/UniversalCover/Defs.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PointedCurves/Statement.lean](PointedCurves/Statement.lean#L20) at line 20
+## Statement of `exists_nat_mul_isSmallAlgebraicInteger`
 
-~~~lean
-structure Curve (K : IntermediateField ℚ ℂ) (n : ℕ) where
-~~~
+In a related module on the import path, [SmallAlgebraicIntegers.FiniteFamilies](../Heights/SmallAlgebraicIntegers/FiniteFamilies.lean#L115) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace x : \mathbb{C} \rbrace$
+
+- $( h : \mathsf{IsAlgebraic} \thinspace \mathbb{Q} \thinspace x )$
+
+Here $\mathbf{N1}$ denotes `IsSmallAlgebraicInteger`.
+
+The conclusion is
+
+$$
+\exists ( d : \mathbb{N} ) \thinspace ( H : \mathbb{R} ) , d \ne 0 \land \mathbf{N1} \thinspace H \thinspace ( d \cdot x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_nat_mul_isSmallAlgebraicInteger
+    {x : ℂ}
+    (h : IsAlgebraic ℚ x) :
+    ∃ (d : ℕ) (H : ℝ), d ≠ 0 ∧ IsSmallAlgebraicInteger H (d * x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteFamilies"]
+    m1["NilpotentLattices.Defs"]
+    m2["Statement"]
+    m3["UniversalCover.Defs"]
+    m4["ThetaSystems.Defs"]
+    m5["PeriodDeterminant"]
+    m0 --> m1
+    m2 --> m1
+    m2 --> m3
+    m4 --> m0
+    m0 --> m5
+```
+
+[SmallAlgebraicIntegers.FiniteFamilies](../Heights/SmallAlgebraicIntegers/FiniteFamilies.lean) · [NilpotentLattices.Defs](../GroupTheory/NilpotentLattices/Defs.lean) · [PointedCurves.Statement](PointedCurves/Statement.lean) · [UniversalCover.Defs](../Topology/UniversalCover/Defs.lean) · [ThetaSystems.Defs](../AbelianVarieties/ThetaSystems/Defs.lean) · [AnalyticFunctions.PeriodDeterminant](../Families/AnalyticFunctions/PeriodDeterminant.lean)
 
 ## Subdirectories
 
@@ -36,5 +79,3 @@ structure Curve (K : IntermediateField ℚ ℂ) (n : ℕ) where
 | --- | ---: | --- |
 | GroupTheory | 1 | [PointedCurves/Statement](PointedCurves/Statement.lean) → [NilpotentLattices/Defs](../GroupTheory/NilpotentLattices/Defs.lean) |
 | Topology | 1 | [PointedCurves/Statement](PointedCurves/Statement.lean) → [UniversalCover/Defs](../Topology/UniversalCover/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

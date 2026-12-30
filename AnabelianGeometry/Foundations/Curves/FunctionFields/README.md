@@ -16,17 +16,58 @@ One exit from this directory is [SinglePoleFunction](SinglePoleFunction.lean), i
 
 [FunctionFields/SinglePoleFunction](SinglePoleFunction.lean) → [Shafarevich/DeuringReduction](../Shafarevich/DeuringReduction.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SinglePoleFunction.lean](SinglePoleFunction.lean#L35) at line 35
+## Statement of `deg_single`
 
-~~~lean
-theorem gapPole [IsAlgClosed k] (hF : IsFunField k F) {gL : ℕ} (hg : IsGenus k F gL)
-~~~
+In this directory, [FunctionFields.SinglePoleFunction](SinglePoleFunction.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteExtensionForm.lean](FiniteExtensionForm.lean#L221) at line 221
+- $[ \mathsf{IsAlgClosed} \thinspace k ]$
 
-~~~lean
-theorem finite_extension_form_holds : A0 := by
-~~~
+- $( \mathsf{hF} : \mathsf{IsFunField} \thinspace k \thinspace F )$
+
+- $( y : \mathsf{HPlace} \thinspace k \thinspace F )$
+
+- $( m : \mathbb{Z} )$
+
+The conclusion is
+
+$$
+\mathsf{HDiv} . \mathsf{deg} \thinspace ( \mathsf{Finsupp} . \mathsf{single} \thinspace y \thinspace m ) = m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deg_single
+    [IsAlgClosed k]
+    (hF : IsFunField k F)
+    (y : HPlace k F)
+    (m : ℤ) :
+    HDiv.deg (Finsupp.single y m) = m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PoleDivisor"]
+    m1["SinglePoleFunction"]
+    m2["RiemannRochSpaces"]
+    m3["ConstantFunctions"]
+    m4["DeuringReduction"]
+    m5["PoleOrders"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FunctionDegree.PoleDivisor](../FunctionDegree/PoleDivisor.lean) · [FunctionFields.SinglePoleFunction](SinglePoleFunction.lean) · [GenericPoint.RiemannRochSpaces](../GenericPoint/RiemannRochSpaces.lean) · [CharacterSumVanishing.ConstantFunctions](../../LFunctions/CharacterSumVanishing/ConstantFunctions.lean) · [Shafarevich.DeuringReduction](../Shafarevich/DeuringReduction.lean) · [PoleNumbers.PoleOrders](../PoleNumbers/PoleOrders.lean)
 
 ## Files here
 
@@ -61,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Divisors | 1 | [FunctionFields/SinglePoleFunction](SinglePoleFunction.lean) → [Divisors/DegreeSubSingle](../Divisors/DegreeSubSingle.lean) |
 | IsotypicPicard | 1 | [FunctionFields/FixedField](FixedField.lean) → [IsotypicPicard/FixedFieldRank](../IsotypicPicard/FixedFieldRank.lean) |
 | KummerCover | 1 | [FunctionFields/FiniteExtensionForm](FiniteExtensionForm.lean) → [KummerCover/GlobalPower](../KummerCover/GlobalPower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

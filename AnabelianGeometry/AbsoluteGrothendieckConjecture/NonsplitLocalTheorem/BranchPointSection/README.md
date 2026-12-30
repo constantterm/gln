@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [BranchPointSection/Main](Main.lean) → [NonsplitLocalTheorem/Main](../Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L17) at line 17
+## Statement of `exists_congruentToConstant_of_valuation_eq_one₂`
 
-~~~lean
-theorem branchPointStabilizerSplits_holds (p : ℕ) [Fact p.Prime] : BranchPointStabilizerSplits₂ p := by
-~~~
+In this directory, [BranchPointSection.RootsAtPlace](RootsAtPlace.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ParameterCorrection.lean](ParameterCorrection.lean#L9) at line 9
+- $( u : T . \mathsf{KK} )$
 
-~~~lean
-theorem exists_fixesRoots_right_eq {ν : X.F} (hν : T.Gen ⊤ O ν) (ht : IsUnif (placeBelow₅ T ⊤ O) t) (hs0 : s 0 = t) (hs : ∀ k, s k ≠ 0)
-~~~
+- $( \mathsf{hu} : O . 1 . \mathsf{valuation} \thinspace u = 1 )$
+
+Here $\mathbf{N1}$ denotes `congruentToConstant`.
+
+The conclusion is
+
+$$
+\exists c : \mathsf{Qb} \thinspace p , c \ne 0 \land \mathbf{N1} \thinspace O . 1 \thinspace u \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_congruentToConstant_of_valuation_eq_one₂
+    (u : T.KK)
+    (hu : O.1.valuation u = 1) :
+    ∃ c : Qb p, c ≠ 0 ∧ congruentToConstant O.1 u c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CrossedProductTopology"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>NonsplitLocalTheorem.BranchPointSection.RootsAtPlace"]
+    m2["ClosedSubgroup"]
+    m3["FiniteLevel"]
+    m4["KummerSubgroup"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>NonsplitLocalTheorem.BranchPointSection.RootsAtPlace"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[BranchPointSection.CrossedProductTopology](CrossedProductTopology.lean) · [BranchPointSection.RootsAtPlace](RootsAtPlace.lean) · [PlaceStabilizer.ClosedSubgroup](../../FunctionFields/PlaceStabilizer/ClosedSubgroup.lean) · [PlaceStabilizer.FiniteLevel](../../FunctionFields/PlaceStabilizer/FiniteLevel.lean) · [BranchPointSection.KummerSubgroup](KummerSubgroup.lean) · [BranchPointSection.RootsAtPlace](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/NonsplitLocalTheorem/BranchPointSection/RootsAtPlace.lean)
 
 ## Files here
 
@@ -63,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 9 | [BranchPointSection/Main](Main.lean) → [BranchPointSection/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/NonsplitLocalTheorem/BranchPointSection/Main.lean) |
 | Main.lean | 1 | [BranchPointSection/Main](Main.lean) → [NonsplitLocalTheorem/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

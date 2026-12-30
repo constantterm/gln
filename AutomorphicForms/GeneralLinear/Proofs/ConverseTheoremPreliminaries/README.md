@@ -16,17 +16,50 @@ One exit from this directory is [CharacterExtension/CircleDivisible](CharacterEx
 
 [CharacterExtension/CircleDivisible](CharacterExtension/CircleDivisible.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CharacterExtension/CircleDivisible.lean](CharacterExtension/CircleDivisible.lean#L18) at line 18
+## Statement of `loc_ne`
 
-~~~lean
-theorem main : UnitaryCharacterExtension₂ := by
-~~~
+In this subtree, [SupercuspidalType.LocalWhittakerFunction](SupercuspidalType/LocalWhittakerFunction.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ComplexAnalysis/Divisibility.lean](ComplexAnalysis/Divisibility.lean#L32) at line 32
+- $\lbrace g : H \rbrace$
 
-~~~lean
-theorem main : ShiftedImagesDivisorLemma := by
-~~~
+- $( h : \mathsf{loc} \thinspace N \thinspace J \thinspace \psi \thinspace \chi \thinspace g \ne 0 )$
+
+The conclusion is
+
+$$
+\exists y \thinspace j , y \in N \land j \in J \land g = y \cdot j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem loc_ne
+    {g : H}
+    (h : loc N J ψ χ g ≠ 0) :
+    ∃ y j, y ∈ N ∧ j ∈ J ∧ g = y * j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SimpleSupercuspidalTypes"]
+    m1["LocalWhittakerFunction"]
+    m2["LocalEmbedding"]
+    m3["TriangularSubgroups"]
+    m4["LastEntryCharacter"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ConverseTheoremPreliminaries.SimpleSupercuspidalTypes](../../ConverseTheoremPreliminaries/SimpleSupercuspidalTypes.lean) · [SupercuspidalType.LocalWhittakerFunction](SupercuspidalType/LocalWhittakerFunction.lean) · [SupercuspidalType.LocalEmbedding](SupercuspidalType/LocalEmbedding.lean) · [Matrices.TriangularSubgroups](Matrices/TriangularSubgroups.lean) · [RankinSelbergHolomorphy.LastEntryCharacter](../EigenvectorFromZeros/RankinSelbergHolomorphy/LastEntryCharacter.lean)
 
 ## Subdirectories
 
@@ -73,5 +106,3 @@ theorem main : ShiftedImagesDivisorLemma := by
 | ArchimedeanConverse | 35 | [CongruenceGroups/CompactOpen](CongruenceGroups/CompactOpen.lean) → [CuspidalSubspaces/LevelAveraging](../ArchimedeanConverse/CuspidalSubspaces/LevelAveraging.lean) |
 | EigenvectorFromZeros | 24 | [CongruenceGroups/WeakApproximation](CongruenceGroups/WeakApproximation.lean) → [Approximation/WeakApproximation](../EigenvectorFromZeros/Approximation/WeakApproximation.lean) |
 | ArchimedeanModels | 10 | [Convolution/ProductIntegrability](Convolution/ProductIntegrability.lean) → [OrthogonalComplement/Part04](../ArchimedeanModels/AutomorphicForms/OrthogonalComplement/Part04.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

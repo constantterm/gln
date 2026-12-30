@@ -16,17 +16,49 @@ One exit from this directory is [ThinMarks](ThinMarks.lean), imported by [Algebr
 
 [Boxes/ThinMarks](ThinMarks.lean) → [Fan/Transfer](../../../FiniteCovers/Algebraicity/Fan/Transfer.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ThinMarks.lean](ThinMarks.lean#L165) at line 165
+## Statement of `mem_spares`
 
-~~~lean
-theorem pair_mark_low (h : j ≠ 0) (l : j ≤ n) : 0 ≤ pair (B.mark n σ δ) (B.low j n) := by
-~~~
+In this directory, [Boxes.Staircase](Staircase.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LevelErrors.lean](LevelErrors.lean#L27) at line 27
+- $\lbrace m \thinspace i \rbrace$
 
-~~~lean
-theorem eventually_log_pow_le (C : ℕ) {c : ℝ} (hc : 0 < c) : ∀ᶠ j : ℕ in atTop, (log j ^ 2 + 2) ^ C ≤ c * √j := by
-~~~
+The conclusion is
+
+$$
+i \in \mathsf{spares} \thinspace m \leftrightarrow \exists k \lt m , . \mathsf{spare} \thinspace k = i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_spares
+    {m i} :
+    i ∈ spares m ↔ ∃ k < m, .spare k = i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Registers"]
+    m1["Boxes.Staircase"]
+    m2["Symmetry"]
+    m3["KernelFields"]
+    m4["WideBoxMarking"]
+    m5["Digits.Staircase"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Boxes.Registers](Registers.lean) · [Boxes.Staircase](Staircase.lean) · [FlagGeometry.Symmetry](../FlagGeometry/Symmetry.lean) · [Arithmetic.KernelFields](../Arithmetic/KernelFields.lean) · [Boxes.WideBoxMarking](WideBoxMarking.lean) · [Digits.Staircase](../../SlidingFunctions/Digits/Staircase.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SlidingFunctions | 10 | [Boxes/ThinAverages](ThinAverages.lean) → [Crossing/Main](../../SlidingFunctions/Values/Crossing/Main.lean) |
 | FiniteCovers | 6 | [Boxes/ThinMarks](ThinMarks.lean) → [Fan/Transfer](../../../FiniteCovers/Algebraicity/Fan/Transfer.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

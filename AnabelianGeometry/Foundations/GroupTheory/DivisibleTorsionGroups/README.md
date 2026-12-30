@@ -16,17 +16,57 @@ One exit from this directory is [StructureTheorem](StructureTheorem.lean), impor
 
 [DivisibleTorsionGroups/StructureTheorem](StructureTheorem.lean) → [ArtinSchreierCharTwo/FromHurwitz](../../Curves/ArtinSchreierCharTwo/FromHurwitz.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [StructureTheorem.lean](StructureTheorem.lean#L11) at line 11
+## Statement of `zmodToPruferPi_apply`
 
-~~~lean
-theorem divisible_primary_structure_card : DivisiblePrimaryStructureCard := by
-~~~
+In this directory, [DivisibleTorsionGroups.TorsionEmbedding](TorsionEmbedding.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Divisibility.lean](Divisibility.lean#L8) at line 8
+- $( l : \mathbb{N} )$
 
-~~~lean
-theorem torsionDivisibleOfCard_holds : PadicSections.G.TorsionDivisibleOfCard := by
-~~~
+- $[ \mathsf{Fact} \thinspace l . \mathsf{Prime} ]$
+
+- $( r : \mathbb{N} )$
+
+- $( a : \mathsf{Fin} \thinspace r \to \mathsf{ZMod} \thinspace l )$
+
+- $( i : \mathsf{Fin} \thinspace r )$
+
+The conclusion is
+
+$$
+\mathsf{zmodToPruferPi} \thinspace l \thinspace r \thinspace a \thinspace i = \mathsf{zmodToPrufer} \thinspace l \thinspace ( a \thinspace i )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem zmodToPruferPi_apply
+    (l : ℕ)
+    [Fact l.Prime]
+    (r : ℕ)
+    (a : Fin r → ZMod l)
+    (i : Fin r) :
+    zmodToPruferPi l r a i = zmodToPrufer l (a i)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PruferInjective"]
+    m1["TorsionEmbedding"]
+    m2["StructureTheorem"]
+    m3["FromHurwitz"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[DivisibleTorsionGroups.PruferInjective](PruferInjective.lean) · [DivisibleTorsionGroups.TorsionEmbedding](TorsionEmbedding.lean) · [DivisibleTorsionGroups.StructureTheorem](StructureTheorem.lean) · [ArtinSchreierCharTwo.FromHurwitz](../../Curves/ArtinSchreierCharTwo/FromHurwitz.lean)
 
 ## Files here
 
@@ -60,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Curves | 3 | [DivisibleTorsionGroups/StructureTheorem](StructureTheorem.lean) → [ArtinSchreierCharTwo/FromHurwitz](../../Curves/ArtinSchreierCharTwo/FromHurwitz.lean) |
 | Families | 1 | [DivisibleTorsionGroups/Divisibility](Divisibility.lean) → [ArtinSchreierCharTwo/Main](../../Families/ArtinSchreierCharTwo/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

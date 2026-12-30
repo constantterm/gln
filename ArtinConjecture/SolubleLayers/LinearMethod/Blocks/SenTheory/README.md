@@ -16,17 +16,45 @@ One exit from this directory is [Circle](Circle.lean), imported by [Automorphy/T
 
 [SenTheory/Circle](Circle.lean) → [TrivialZeros/OrdinaryZero](../../../../AllFields/EveryField/Automorphy/TrivialZeros/OrdinaryZero.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Circle.lean](Circle.lean#L108) at line 108
+## Statement of `inv_spec`
 
-~~~lean
-theorem Fibre.isWt (B : Fibre R F σ) (δ : Kˣ →ₜ* Rˣ) : B.fib.IsWt (onI δ) (wt δ σ) := by
-~~~
+In this directory, [SenTheory.TateOperators](TateOperators.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InertiaEigenvectors.lean](InertiaEigenvectors.lean#L176) at line 176
+- $( x )$
 
-~~~lean
-theorem eigen_eq_zero (h : ∀ g, dd δ (ofI g) x = 0) (e : fontaineMap (F.pt σ • x) = 0) (u : ∀ m : ℕ, IsUnit (wt δ σ + (m + 1))) : x = 0 := by
-~~~
+The conclusion is
+
+$$
+\exists u , \mathsf{df} \thinspace \gamma \thinspace ( \mathsf{df} \thinspace \gamma \thinspace ( \mathsf{df} \thinspace \gamma \thinspace u ) ) = \mathsf{df} \thinspace \gamma \thinspace x \land \mathsf{inv} \thinspace \gamma \thinspace x = \mathsf{df} \thinspace \gamma \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inv_spec
+    (x) :
+    ∃ u, df γ (df γ (df γ u)) = df γ x ∧ inv γ x = df γ u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeilReciprocity"]
+    m1["TateOperators"]
+    m2["EquivariantMeans"]
+    m3["TateMethod"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Blocks.WeilReciprocity](../WeilReciprocity.lean) · [SenTheory.TateOperators](TateOperators.lean) · [TateSen.EquivariantMeans](../TateSen/EquivariantMeans.lean) · [SenTheory.TateMethod](TateMethod.lean)
 
 ## Files here
 
@@ -64,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFields | 3 | [SenTheory/Circle](Circle.lean) → [TrivialZeros/OrdinaryZero](../../../../AllFields/EveryField/Automorphy/TrivialZeros/OrdinaryZero.lean) |
 | ConeExponentials.lean | 1 | [SenTheory/PolarParts](PolarParts.lean) → [Blocks/ConeExponentials](../ConeExponentials.lean) |
 | Divisor.lean | 1 | [SenTheory/InertiaEigenvectors](InertiaEigenvectors.lean) → [Blocks/Divisor](../Divisor.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

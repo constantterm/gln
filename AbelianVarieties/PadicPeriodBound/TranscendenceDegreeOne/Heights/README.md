@@ -16,17 +16,48 @@ One exit from this directory is [EqualityCaseToChain/Centres](EqualityCaseToChai
 
 [EqualityCaseToChain/Centres](EqualityCaseToChain/Centres.lean) → [Cut/Main](../../../../AnabelianGeometry/ProPReciprocityLaw/Bound/Cut/Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EqualityCaseToChain/Centres.lean](EqualityCaseToChain/Centres.lean#L166) at line 166
+## Statement of `hi_inj`
 
-~~~lean
-theorem _root_.TranscendenceDegreeOne.E.tieToChainCutStatement_holds : TieToChainCutStatement := fun hS hP hM hO hV K₀ n g l _ Φ K hF hK fin ee _ p k δ E b _ io z x e i U zT zK pt tr eK mem => by
-~~~
+In this subtree, [LongMap.NilpotentPart](LongMap/NilpotentPart.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EqualityCaseToChain/Part02.lean](EqualityCaseToChain/Part02.lean#L131) at line 131
+- $\lbrace \tau \thinspace \tau^{\prime} : \mathsf{Fin} \thinspace ( 2 \cdot \delta ) \to \mathsf{Fin} \thinspace ( g + g ) \rbrace$
 
-~~~lean
-theorem tie_to_chain_sharp_statement_holds : SharpTieToChainLemma := by
-~~~
+- $\lbrace o \thinspace o^{\prime} \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{hi} \thinspace \tau \thinspace o = \mathsf{hi} \thinspace \tau^{\prime} \thinspace o^{\prime} \leftrightarrow o = o^{\prime} \land \tau = \tau^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hi_inj
+    {τ τ' : Fin (2 * δ) → Fin (g + g)}
+    {o o'} :
+    hi τ o = hi τ' o' ↔ o = o' ∧ τ = τ'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RiseAndFall"]
+    m1["NilpotentPart"]
+    m2["IndexMap"]
+    m3["Patterns"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Carriers.RiseAndFall](../Analysis/Carriers/RiseAndFall.lean) · [LongMap.NilpotentPart](LongMap/NilpotentPart.lean) · [PeriodBound.IndexMap](../Statements/PeriodBound/IndexMap.lean) · [LongMap.Patterns](LongMap/Patterns.lean)
 
 ## Subdirectories
 
@@ -63,5 +94,3 @@ theorem tie_to_chain_sharp_statement_holds : SharpTieToChainLemma := by
 | Families | 6 | [EqualityCaseOverField/RowAtoms](EqualityCaseOverField/RowAtoms.lean) → [BranchTransfer/Main](../Families/BranchTransfer/Main.lean) |
 | Analysis | 5 | [ComplexPlace/ComplexModules](ComplexPlace/ComplexModules.lean) → [Carriers/CentralMaps](../Analysis/Carriers/CentralMaps.lean) |
 | NumberFields | 2 | [SmallIndexReductions/Statement](SmallIndexReductions/Statement.lean) → [Window/IndicesBoundedByHeights](../NumberFields/Window/IndicesBoundedByHeights.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

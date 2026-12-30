@@ -16,17 +16,50 @@ One exit from this directory is [WeilDeligneShifts](WeilDeligneShifts.lean), imp
 
 [KatzComparison/WeilDeligneShifts](WeilDeligneShifts.lean) → [FrobeniusRoots/DirectAndDual](../../GaloisRepresentations/FrobeniusRoots/DirectAndDual.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WeilDeligneShifts.lean](WeilDeligneShifts.lean#L71) at line 71
+## Statement of `tw_inv`
 
-~~~lean
-theorem dual_ex (V : WD x n) : ∃ U, V.IsDual U := ArtinGaloisProofs.LocalParameterResInd.dual_ex V
-~~~
+In this directory, [KatzComparison.WeilDeligneShifts](WeilDeligneShifts.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CuspFormTwist.lean](CuspFormTwist.lean#L104) at line 104
+- $( V : \mathsf{WD} \thinspace x \thinspace n )$
 
-~~~lean
-theorem tw_loc {n : ℕ} {φ : RamanujanSelberg.G K n → ℂ} (hc : RamanujanSelberg.IsCuspForm φ) {w : RamanujanSelberg.Pl K} {σ : LocalCorrespondence.Irr (LocalCorrespondence.lf w) n}
-~~~
+- $( c : \mathbb{C} )$
+
+Here $\mathbf{N1}$ denotes `ArtinGaloisProofs`, $\mathbf{N2}$ denotes `e_l1c`.
+
+The conclusion is
+
+$$
+( \mathbf{N1} . \mathbf{N2} . \mathsf{tw} \thinspace V \thinspace c ) . \mathsf{inv} = V . \mathsf{inv}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tw_inv
+    (V : WD x n)
+    (c : ℂ) :
+    (ArtinGaloisProofs.e_l1c.tw V c).inv = V.inv
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TensorDualSum"]
+    m1["WeilDeligneShifts"]
+    m2["LocalFactorsIndependent"]
+    m3["DirectAndDual"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[OperationsExistence.TensorDualSum](../../GaloisRepresentations/OperationsExistence/TensorDualSum.lean) · [KatzComparison.WeilDeligneShifts](WeilDeligneShifts.lean) · [CriticalFunctionalEquation.LocalFactorsIndependent](../CriticalFunctionalEquation/LocalFactorsIndependent.lean) · [FrobeniusRoots.DirectAndDual](../../GaloisRepresentations/FrobeniusRoots/DirectAndDual.lean)
 
 ## Files here
 
@@ -60,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GaloisRepresentations | 2 | [KatzComparison/WeilDeligneShifts](WeilDeligneShifts.lean) → [FrobeniusRoots/DirectAndDual](../../GaloisRepresentations/FrobeniusRoots/DirectAndDual.lean) |
 | Statements | 1 | [KatzComparison/ArithmeticValues](ArithmeticValues.lean) → [HermitianSpaces/RootNumberVanishing](../../Statements/HermitianSpaces/RootNumberVanishing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

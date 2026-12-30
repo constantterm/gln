@@ -16,11 +16,44 @@ One exit from this directory is [CharacterParameters](CharacterParameters.lean),
 
 [WeilGroup/CharacterParameters](CharacterParameters.lean) → [VerticalStripBounds/RamifiedPlacesSupport](../../LFunctions/VerticalStripBounds/RamifiedPlacesSupport.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CharacterParameters.lean](CharacterParameters.lean#L88) at line 88
+## Statement of `ArtinGalois.TopFieldSteps.parB_holds`
 
-~~~lean
-theorem ArtinGalois.TopFieldSteps.parB_holds : ArtinGalois.TopFieldSteps.IsobaricSumLocalParameter := by
-~~~
+In this directory, [WeilGroup.CharacterParameters](CharacterParameters.lean#L88) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `IsobaricSumLocalParameter`.
+
+The conclusion is
+
+$$
+\mathsf{ArtinGalois} . \mathsf{TopFieldSteps} . \mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ArtinGalois.TopFieldSteps.parB_holds :
+    ArtinGalois.TopFieldSteps.IsobaricSumLocalParameter
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SumParameterComparison"]
+    m1["CharacterParameters"]
+    m2["TopFieldSteps"]
+    m3["RamifiedPlacesSupport"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LocalParameters.SumParameterComparison](../../PadicGroups/LocalParameters/SumParameterComparison.lean) · [WeilGroup.CharacterParameters](CharacterParameters.lean) · [RamifiedPlaces.TopFieldSteps](../../Statements/RamifiedPlaces/TopFieldSteps.lean) · [VerticalStripBounds.RamifiedPlacesSupport](../../LFunctions/VerticalStripBounds/RamifiedPlacesSupport.lean)
 
 ## Files here
 
@@ -46,5 +79,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LFunctions | 1 | [WeilGroup/CharacterParameters](CharacterParameters.lean) → [VerticalStripBounds/RamifiedPlacesSupport](../../LFunctions/VerticalStripBounds/RamifiedPlacesSupport.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

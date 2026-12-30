@@ -16,17 +16,47 @@ One exit from this directory is [Statement](Statement.lean), imported by [AllDeg
 
 [RationalFunctions/Statement](Statement.lean) → [Vojta/RationalFunctions](../../AllDegrees/Vojta/RationalFunctions.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L226) at line 226
+## Statement of `ht_mul_le`
 
-~~~lean
-theorem rationalOf_of (tools : RationalSystemLocalFacts) (main : FamilyRetractionReduction) (lattice : SharpDiscriminant.Core.IndependentOfNoShortDual) (laws : HouseLaws)
-~~~
+In this directory, [RationalFunctions.Lemmas](Lemmas.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Houses.lean](Houses.lean#L56) at line 56
+- $( x \thinspace y : F )$
 
-~~~lean
-theorem minkowskiIdeal : MinkowskiIdeal := minkowskiUpper
-~~~
+The conclusion is
+
+$$
+\mathsf{ht} \thinspace ( x \cdot y ) \le \mathsf{ht} \thinspace x + \mathsf{ht} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ht_mul_le
+    (x y : F) :
+    ht (x * y) ≤ ht x + ht y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Lemmas"]
+    m2["WittAssembly"]
+    m3["RationalProductFormula"]
+    m4["RationalFunctions"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[RationalFunctions.Statement](Statement.lean) · [RationalFunctions.Lemmas](Lemmas.lean) · [ProductFormula.WittAssembly](../../HeightInequalities/Effective/ProductFormula/WittAssembly.lean) · [RelativeDiscriminant.RationalProductFormula](../../RelativeDiscriminant/RationalProductFormula.lean) · [Vojta.RationalFunctions](../../AllDegrees/Vojta/RationalFunctions.lean)
 
 ## Files here
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllDegrees | 1 | [RationalFunctions/Statement](Statement.lean) → [Vojta/RationalFunctions](../../AllDegrees/Vojta/RationalFunctions.lean) |
 | Effective | 1 | [RationalFunctions/Statement](Statement.lean) → [ProductFormula/RationalFunctions](../Effective/ProductFormula/RationalFunctions.lean) |
 | RelativeDiscriminant | 1 | [RationalFunctions/Houses](Houses.lean) → [RelativeDiscriminant/ChartChoice](../../RelativeDiscriminant/ChartChoice.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [RationalPlaces/Main](Main.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L46) at line 46
+## Statement of `absNorm_eq_natGenerator`
 
-~~~lean
-theorem main : NumberFieldPlaces.St_leg → RationalPlacesAndJacobiSymbol := by
-~~~
+In this directory, [RationalPlaces.Main](Main.lean#L18) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( v : \mathsf{Pl} \thinspace \mathbb{Q} )$
+
+Here $\mathbf{N1}$ denotes `HeightOneSpectrum`.
+
+The conclusion is
+
+$$
+\mathsf{Ideal} . \mathsf{absNorm} \thinspace v . \mathsf{asIdeal} = \mathsf{Rat} . \mathbf{N1} . \mathsf{natGenerator} \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma absNorm_eq_natGenerator
+    (v : Pl ℚ) :
+    Ideal.absNorm v.asIdeal = Rat.HeightOneSpectrum.natGenerator v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Main"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[RationalPlaces.Statement](../../RationalPlaces/Statement.lean) · [RationalPlaces.Main](Main.lean) · [EveryPlace.Assembly](../../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean)
 
 ## Files here
 
@@ -45,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 1 | [RationalPlaces/Main](Main.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [ConjugateDualSymmetry](ConjugateDualSymmetry.le
 
 [LabelledSeries/ConjugateDualSymmetry](ConjugateDualSymmetry.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ConjugateDualSymmetry.lean](ConjugateDualSymmetry.lean#L12) at line 12
+## Statement of `main`
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → SatakeUniqueness.SatakeParametersUnique₂ → JacquetShalikaBound.SatakeParameterBoundAllNumberFields → ConjugateIsCuspForm → ConjugateSatakeParameters → DualIsCusp…
-~~~
+In this directory, [LabelledSeries.Part02](Part02.lean#L12) gives the following theorem. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L12) at line 12
+Here $\mathbf{N1}$ denotes `FiniteRepresentativesModUnits`, $\mathbf{N2}$ denotes `LocalCharactersFiniteUnitary`.
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → NumberFieldPlaces.St_q3 → SatakeUniqueness.SatakeParametersUnique₂ → AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → AdelicAnalysis.St_psi → AdelicAnalysis.St_cu…
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \to \mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem main :
+    FiniteRepresentativesModUnits → LocalCharactersFiniteUnitary
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ScalarTranslation"]
+    m1["Part02"]
+    m2["Estimates"]
+    m3["Statement"]
+    m4["DiagonalUnits"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[IwahoriForms.ScalarTranslation](../../../IwahoriForms/ScalarTranslation.lean) · [LabelledSeries.Part02](Part02.lean) · [JacquetShalikaBound.Estimates](../../../JacquetShalikaBound/Estimates.lean) · [SatakeUniqueness.Statement](../../../SatakeUniqueness/Statement.lean) · [PrincipalSeriesEmbedding.DiagonalUnits](../PrincipalSeriesEmbedding/DiagonalUnits.lean)
 
 ## Files here
 
@@ -58,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 4 | [LabelledSeries/ConjugateDualSymmetry](ConjugateDualSymmetry.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | PrincipalSeriesEmbedding | 1 | [LabelledSeries/Part02](Part02.lean) → [PrincipalSeriesEmbedding/DiagonalUnits](../PrincipalSeriesEmbedding/DiagonalUnits.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -14,6 +14,50 @@ One exit from this directory is [Part02](Part02.lean), imported by [CrossedProdu
 
 [Notation/Part02](Part02.lean) → [Notation/Part02](../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/NonsplitCompleteCurves/CrossedProductTowers/Notation/Part02.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
+## Statement of `mem_conjSubgroup_iff`
+
+In a related module on the import path, [CompleteCurveTowers.ConjugateTowers](../CompleteCurveTowers/ConjugateTowers.lean#L232) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( x : \mathsf{CrossedProduct} \thinspace A )$
+
+The conclusion is
+
+$$
+x \in \mathsf{omE} \thinspace T \thinspace f \leftrightarrow f^{-1} \cdot x \cdot f \in T . E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_conjSubgroup_iff
+    (x : CrossedProduct A) :
+    x ∈ omE T f ↔ f⁻¹ * x * f ∈ T.E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part03"]
+    m1["ConjugateTowers"]
+    m2["Part01"]
+    m3["TheoremsFromClasses"]
+    m4["Part02"]
+    m5["PointsAtClasses"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[Notation.Part03](Part03.lean) · [CompleteCurveTowers.ConjugateTowers](../CompleteCurveTowers/ConjugateTowers.lean) · [Notation.Part01](Part01.lean) · [CompleteCurvesLocal.TheoremsFromClasses](../../../CompleteCurvesLocal/TheoremsFromClasses.lean) · [Notation.Part02](Part02.lean) · [Towers.PointsAtClasses](../../../CompleteCurvesLocalTheorem/CrossedProducts/Towers/PointsAtClasses.lean)
+
 ## Files here
 
 Imports precede their local users. The last column gives one local dependency when available, otherwise a project dependency or an external import.
@@ -47,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ChainStabilisers | 7 | [Notation/Part02](Part02.lean) → [ChainStabilisers/OpenNeighbourhoods](../ChainStabilisers/OpenNeighbourhoods.lean) |
 | GaussPoint | 7 | [Notation/Part02](Part02.lean) → [GaussPoint/FormPullbackTheorem](../GaussPoint/FormPullbackTheorem.lean) |
 | ClassVanishing | 5 | [Notation/Part02](Part02.lean) → [ClassVanishing/Main](../ClassVanishing/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

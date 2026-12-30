@@ -16,17 +16,55 @@ One exit from this directory is [TopDegree](TopDegree.lean), imported by [SenOpe
 
 [InductiveStep/TopDegree](TopDegree.lean) → [Assembly/Part01](../Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TopDegree.lean](TopDegree.lean#L44) at line 44
+## Statement of `bidegreeProductSpan_le_of_subset`
 
-~~~lean
-theorem step_top_of (hQF : BidegreeSpaceBasicProperties p) : TopBidegreeCoeffHom p := by
-~~~
+In this directory, [InductiveStep.TopDegree](TopDegree.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L9) at line 9
+- $( V : \mathsf{Subgroup} \thinspace F )$
 
-~~~lean
-theorem step_of (hTOP : TopBidegreeCoeffHom p) (hQF : BidegreeSpaceBasicProperties p) (hINT : FreeOnDifferentials p) (hNRM : FunctionNormBound p)
-~~~
+- $\lbrace D \thinspace D^{\prime} : \mathsf{Set} \thinspace ( \mathbb{N} \times \mathbb{N} ) \rbrace$
+
+- $( h : D \subseteq D^{\prime} )$
+
+Here $\mathbf{N1}$ denotes `BidegreeProductSpan`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p \thinspace \rho \thinspace V \thinspace D \le \mathbf{N1} \thinspace p \thinspace \rho \thinspace V \thinspace D^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bidegreeProductSpan_le_of_subset
+    (V : Subgroup F)
+    {D D' : Set (ℕ × ℕ)}
+    (h : D ⊆ D') :
+    BidegreeProductSpan p ρ V D ≤ BidegreeProductSpan p ρ V D'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DerivativeOnFunctions"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>SenOperatorOnFunctions.InductiveStep.TopDegree"]
+    m2["Restriction"]
+    m3["Part01"]
+    m4["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>SenOperatorOnFunctions.InductiveStep.TopDegree"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[SenOperatorOnFunctions.DerivativeOnFunctions](../DerivativeOnFunctions.lean) · [InductiveStep.TopDegree](TopDegree.lean) · [InductiveStep.Restriction](Restriction.lean) · [Assembly.Part01](../Assembly/Part01.lean) · [InductiveStep.TopDegree](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/SenOperatorOnFunctions/InductiveStep/TopDegree.lean)
 
 ## Files here
 
@@ -56,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FirstOrderJets | 4 | [InductiveStep/Main](Main.lean) → [InductionStep/Main](../../FirstOrderJets/PolynomialDifferences/InductionStep/Main.lean) |
 | AtEveryPrime | 3 | [InductiveStep/Main](Main.lean) → [InductiveStep/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/SenOperatorOnFunctions/InductiveStep/Main.lean) |
 | Assembly | 2 | [InductiveStep/Main](Main.lean) → [Assembly/Part01](../Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

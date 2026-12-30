@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [Curves/Frobenius
 
 [InseparableDescent/Main](Main.lean) → [FrobeniusTwist/Main](../FrobeniusTwist/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L24) at line 24
+## Statement of `mem_adj`
 
-~~~lean
-theorem u1_of (hDn0 : CurveFormAuxiliaryA) (hKsE : KsE) (hRs : ResidueStatement) (hDe : DerivationStatement) (hDe2 : DerivationStatementTwo) (hKa0 : KodairaSpencerStatement) (hGn : PlaceDivisorTowerClause)
-~~~
+In this directory, [InseparableDescent.SingleDerivation](SingleDerivation.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LiftExistence.lean](LiftExistence.lean#L21) at line 21
+- $( S : \mathsf{Subfield} \thinspace E )$
 
-~~~lean
-theorem valuationDivisionOneDerivation_of (hDn0 : CurveFormAuxiliaryA) (hDe : DerivationStatement) (hDe2 : DerivationStatementTwo) (hKa0 : KodairaSpencerStatement) (hRs : ResidueStatement) (hKsE : KsE)
-~~~
+- $( T : \mathsf{Set} \thinspace E )$
+
+- $( y : E )$
+
+The conclusion is
+
+$$
+y \in \mathsf{adjoin} \thinspace S \thinspace T \leftrightarrow y \in \mathsf{Subfield} . \mathsf{closure} \thinspace ( ( S : \mathsf{Set} \thinspace E ) \cup T )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_adj
+    (S : Subfield E)
+    (T : Set E)
+    (y : E) :
+    y ∈ adjoin S T ↔ y ∈ Subfield.closure ((S : Set E) ∪ T)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KernelSubfield"]
+    m1["SingleDerivation"]
+    m2["PIndependentDegree"]
+    m3["PBasisOfGenerators"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[InseparableDescent.KernelSubfield](KernelSubfield.lean) · [InseparableDescent.SingleDerivation](SingleDerivation.lean) · [InseparableDescent.PIndependentDegree](PIndependentDegree.lean) · [InseparableDescent.PBasisOfGenerators](PBasisOfGenerators.lean)
 
 ## Files here
 
@@ -81,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FrobeniusTwist | 2 | [InseparableDescent/Main](Main.lean) → [FrobeniusTwist/Main](../FrobeniusTwist/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

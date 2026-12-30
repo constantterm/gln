@@ -16,17 +16,50 @@ One exit from this directory is [LocalOperatorNonzero](LocalOperatorNonzero.lean
 
 [BernsteinTypes/LocalOperatorNonzero](LocalOperatorNonzero.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalOperatorNonzero.lean](LocalOperatorNonzero.lean#L13) at line 13
+## Statement of `mem_maximalCompact_iff_valuation_le_one₂`
 
-~~~lean
-theorem ArtinGalois.Fam.heckeLocalNonzeroOfCohomology_holds : ArtinGalois.Fam.HeckeLocalNonzeroOfCohomology := by
-~~~
+In this directory, [BernsteinTypes.MaximalCompactValuations](MaximalCompactValuations.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnramifiedOperator.lean](UnramifiedOperator.lean#L92) at line 92
+- $( v : \mathbf{N1} . \mathsf{Pl} \thinspace K )$
 
-~~~lean
-theorem ArtinGalois.Fam.unramifiedHeckeOfSpherical_holds₂ : ArtinGalois.Fam.UnramifiedHeckeOfSpherical := ArtinGalois.Fam.unramifiedHeckeOfSpherical_holds
-~~~
+- $( k : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( v . \mathsf{adicCompletion} \thinspace K ) )$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+k \in \mathbf{N1} . \mathsf{KO} \thinspace v \thinspace n \leftrightarrow ( \forall i \thinspace j , \mathsf{Valued} . v \thinspace ( k . \mathsf{val} \thinspace i \thinspace j ) \le 1 ) \land \forall i \thinspace j , \mathsf{Valued} . v \thinspace ( k^{-1} . \mathsf{val} \thinspace i \thinspace j ) \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_maximalCompact_iff_valuation_le_one₂
+    (v : RamanujanSelberg.Pl K)
+    (k : GL (Fin n) (v.adicCompletion K)) :
+    k ∈ RamanujanSelberg.KO v n ↔ (∀ i j, Valued.v (k.val i j) ≤ 1) ∧ ∀ i j, Valued.v (k⁻¹.val i j) ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnramifiedStatements"]
+    m1["MaximalCompactValuations"]
+    m2["SphericalLocalVectors"]
+    m3["SphericalUnramified"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[BernsteinTypes.UnramifiedStatements](UnramifiedStatements.lean) · [BernsteinTypes.MaximalCompactValuations](MaximalCompactValuations.lean) · [FixedVectors.SphericalLocalVectors](../../AutomorphicForms/FixedVectors/SphericalLocalVectors.lean) · [BernsteinTypes.SphericalUnramified](SphericalUnramified.lean)
 
 ## Files here
 
@@ -65,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 5 | [BernsteinTypes/LocalOperatorNonzero](LocalOperatorNonzero.lean) → [Assembly/AuxiliaryHeckeAlgebra](../../../SolubleLayers/LinearMethod/Assembly/AuxiliaryHeckeAlgebra.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [RationalSubspaceSize](RationalSubspaceSize.lean
 
 [GaloisOrbits/RationalSubspaceSize](RationalSubspaceSize.lean) → [GaloisOrbits/RationalSubspaceSize](../../ShimuraEffective/GaloisOrbits/RationalSubspaceSize.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [RationalSubspaceSize.lean](RationalSubspaceSize.lean#L120) at line 120
+## Statement of `pb`
 
-~~~lean
-theorem sm : RationalSubspaceSizeBound := fun D => by
-~~~
+In this directory, [GaloisOrbits.RationalSubspaceSize](RationalSubspaceSize.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statements.lean](Statements.lean#L15) at line 15
+- $( p : \mathsf{Polynomial} \thinspace \mathbb{N} )$
 
-~~~lean
-structure Mks (D : LieLatticeDatum) where
-~~~
+The conclusion is
+
+$$
+\exists c , \forall x , p . \mathsf{eval} \thinspace x \le ( x + 2 )^{c}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pb
+    (p : Polynomial ℕ) :
+    ∃ c, ∀ x, p.eval x ≤ (x + 2) ^ c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["Shimura.GaloisOrbits.<br/>RationalSubspaceSize"]
+    m2["RationalMatrixSpaces"]
+    m3["RationalSubspaceSpans"]
+    m4["ShimuraEffective.Galois<br/>Orbits.RationalSubspaceSize"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[GaloisOrbits.Statements](Statements.lean) · [GaloisOrbits.RationalSubspaceSize](RationalSubspaceSize.lean) · [MumfordTateComplexity.RationalMatrixSpaces](../../MumfordTateComplexity/RationalMatrixSpaces.lean) · [HermitianDomains.RationalSubspaceSpans](../HermitianDomains/RationalSubspaceSpans.lean) · [GaloisOrbits.RationalSubspaceSize](../../ShimuraEffective/GaloisOrbits/RationalSubspaceSize.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ShimuraEffective | 2 | [GaloisOrbits/RationalSubspaceSize](RationalSubspaceSize.lean) → [GaloisOrbits/RationalSubspaceSize](../../ShimuraEffective/GaloisOrbits/RationalSubspaceSize.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

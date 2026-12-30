@@ -16,17 +16,49 @@ One exit from this directory is [RankOne](RankOne.lean), imported by [Purity/Ran
 
 [Lowering/RankOne](RankOne.lean) → [RankOneLetters/FlatOverTorus](../../../RankInduction/Purity/RankOneLetters/FlatOverTorus.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [RankOne.lean](RankOne.lean#L149) at line 149
+## Statement of `hecke_top`
 
-~~~lean
-theorem exists_cut : ∃ (V : List (Pl D.K)) (v : Pl D.K → F.Prime) (Q : Pl D.K → A[X]), (∀ w ∈ V, v w ∈ fixedPrimes F ∧ v w ∉ S.primes) ∧ (∀ w, (Q w).Monic) ∧
-~~~
+In this directory, [Lowering.Representation](Representation.lean#L84) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HeckeWordOnStage.lean](HeckeWordOnStage.lean#L109) at line 109
+- $( v )$
 
-~~~lean
-theorem exists_roots {M : Type} [AddCommGroup M] [Module R M] (ρ : Representation R (GA K 1) M) {L : Subgroup (GA K 1)} {m e : ℕ} (nd : ¬ p ∣ m)
-~~~
+The conclusion is
+
+$$
+D . \mathsf{hecke} \thinspace N \thinspace S \thinspace R \thinspace v \thinspace ( N + 1 ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hecke_top
+    (v) :
+    D.hecke N S R v (N + 1) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HeckeWordOnStage"]
+    m1["Representation"]
+    m2["Rigid"]
+    m3["FixedField"]
+    m4["RankOne"]
+    m5["Face"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Lowering.HeckeWordOnStage](HeckeWordOnStage.lean) · [Lowering.Representation](Representation.lean) · [Lowering.Rigid](Rigid.lean) · [PatchedComplexes.FixedField](../../../PatchedComplexes/FixedField.lean) · [Lowering.RankOne](RankOne.lean) · [Lowering.Face](Face.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | RankInduction | 2 | [Lowering/RankOne](RankOne.lean) → [RankOneLetters/FlatOverTorus](../../../RankInduction/Purity/RankOneLetters/FlatOverTorus.lean) |
 | Lowering.lean | 1 | [Lowering/Main](Main.lean) → [Propagation/Lowering](../Lowering.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

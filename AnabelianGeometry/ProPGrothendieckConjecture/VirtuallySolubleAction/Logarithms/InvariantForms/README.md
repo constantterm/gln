@@ -16,17 +16,53 @@ One exit from this directory is [FiniteIndex](FiniteIndex.lean), imported by [Mo
 
 [InvariantForms/FiniteIndex](FiniteIndex.lean) → [LemmasPart01/Lemmas](../../../Monodromy/LemmasPart01/Lemmas.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FiniteIndex.lean](FiniteIndex.lean#L152) at line 152
+## Statement of `exists_mem_eq_on_fg_of_mem_ivC`
 
-~~~lean
-theorem form_on_brackets_preserved_of_derivedSeries_le_ker (π : g →ₗ⁅C⁆ L) (s : Function.Surjective π) (σ : Γ → g →ₗ⁅C⁆ g) (h1 : ∀ x, σ 1 x = x) (hm : ∀ a b x, σ (a * b) x = σ a (σ b x)) (hk : ∀ k, ∀ x …
-~~~
+In this directory, [InvariantForms.TraceForm](TraceForm.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L47) at line 47
+- $( m : A \in \mathsf{ivC} \thinspace M )$
 
-~~~lean
-theorem indexInvariance_of_nodalCurveReduction (lg : LogarithmsOnPolynomialFunctions) (sl : SL) : IndexInvariance := by
-~~~
+- $\lbrace Z : \mathsf{Submodule} \thinspace C \thinspace X \rbrace$
+
+- $( f : Z . \mathsf{FG} )$
+
+The conclusion is
+
+$$
+\exists B \in M , \forall \varphi \in Z , A \thinspace \varphi = B \thinspace \varphi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_eq_on_fg_of_mem_ivC
+    (m : A ∈ ivC M)
+    {Z : Submodule C X}
+    (f : Z.FG) :
+    ∃ B ∈ M, ∀ φ ∈ Z, A φ = B φ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteIndex"]
+    m1["TraceForm"]
+    m2["PolynomialLayers"]
+    m3["Part03"]
+    m4["DerivedSeries"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[InvariantForms.FiniteIndex](FiniteIndex.lean) · [InvariantForms.TraceForm](TraceForm.lean) · [Statements.PolynomialLayers](../../Statements/PolynomialLayers.lean) · [Layers.Part03](../../../PowerSeriesLayers/Layers/Part03.lean) · [InvariantForms.DerivedSeries](DerivedSeries.lean)
 
 ## Files here
 
@@ -59,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LinearAlgebra | 2 | [InvariantForms/FiniteIndex](FiniteIndex.lean) → [LinearAlgebra/TraceFormKernel](../../LinearAlgebra/TraceFormKernel.lean) |
 | Main.lean | 1 | [InvariantForms/Main](Main.lean) → [VirtuallySolubleAction/Main](../../Main.lean) |
 | Monodromy | 1 | [InvariantForms/FiniteIndex](FiniteIndex.lean) → [LemmasPart01/Lemmas](../../../Monodromy/LemmasPart01/Lemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

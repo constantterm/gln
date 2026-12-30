@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [SmallExponents/Main](Main.lean) → [ConductorBounds/StepBound](../../../SolubleLayers/AutomorphicForms/ConductorBounds/StepBound.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L5) at line 5
+## Statement of `conj_conj_generalLinear`
 
-~~~lean
-theorem ArtinGalois.ComparisonReductions.nSmall_holds : ArtinGalois.ComparisonReductions.NSmall := by
-~~~
+In this directory, [SmallExponents.InfinitesimalCharacter](InfinitesimalCharacter.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ComplexSymmetry.lean](ComplexSymmetry.lean#L27) at line 27
+- $( h : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace \mathbb{C} )$
 
-~~~lean
-theorem complexExponentSymmetry_of_correspondence (hpq : CyclicBaseChange.C.SmallParametersDetermined) (S : SupercuspidalCorrespondenceExists) : ComplexExponentSymmetry := by
-~~~
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathsf{cj} \thinspace n \thinspace ( \mathbf{N1} . \mathsf{cj} \thinspace n \thinspace h ) = h
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_conj_generalLinear
+    (h : GL (Fin n) ℂ) :
+    RamanujanSelberg.cj n (RamanujanSelberg.cj n h) = h
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["InfinitesimalCharacter"]
+    m2["ComplexSymmetry"]
+    m3["Main"]
+    m4["SatakeForm"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[CuspForms.Defs](../../../../Functoriality/SmallRank/Statements/CuspForms/Defs.lean) · [SmallExponents.InfinitesimalCharacter](InfinitesimalCharacter.lean) · [SmallExponents.ComplexSymmetry](ComplexSymmetry.lean) · [SmallExponents.Main](Main.lean) · [CuspForms.SatakeForm](../../../../Functoriality/SmallRank/Statements/CuspForms/SatakeForm.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [SmallExponents/Main](Main.lean) → [InductionBaseChange/Main](../../Assembly/InductionBaseChange/Main.lean) |
 | BaseChangeGL2 | 1 | [SmallExponents/UnitarySums](UnitarySums.lean) → [BaseChangeGL2/InertiaInvariantsOfSums](../BaseChangeGL2/InertiaInvariantsOfSums.lean) |
 | LFunctions | 1 | [SmallExponents/CuspForms](CuspForms.lean) → [ConverseCentralCharacter/FiniteDeterminant](../../LFunctions/ConverseCentralCharacter/FiniteDeterminant.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

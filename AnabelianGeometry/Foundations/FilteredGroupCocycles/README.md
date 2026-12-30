@@ -16,17 +16,51 @@ One exit from this directory is [ProPPresentation](ProPPresentation.lean), impor
 
 [FilteredGroupCocycles/ProPPresentation](ProPPresentation.lean) → [FrobeniusCocycles/LowerCentralSeries](../FundamentalGroups/FrobeniusCocycles/LowerCentralSeries.lean) → … 9 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ProPPresentation.lean](ProPPresentation.lean#L7) at line 7
+## Statement of `rankTwoSurfaceWords_of_divisible`
 
-~~~lean
-structure IsProP (p : ℕ) (F : Type u) [Group F] [TopologicalSpace F] : Prop where
-~~~
+In a related module on the import path, [MagnusExpansion.RankTwoDivisibleStatement](../MagnusExpansion/RankTwoDivisibleStatement.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L9) at line 9
+- $( h : \mathbf{N1} )$
 
-~~~lean
-structure LinData (p : ℕ) (L : Type u) [AddCommGroup L] [Module (ZMod p) L] where
-~~~
+Here $\mathbf{N1}$ denotes `RankTwoSurfaceWordsDivisible`, $\mathbf{N2}$ denotes `RankTwoSurfaceWords`.
+
+The conclusion is
+
+$$
+\mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rankTwoSurfaceWords_of_divisible
+    (h : RankTwoSurfaceWordsDivisible) :
+    RankTwoSurfaceWords
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["RankTwoDivisible<br/>Statement"]
+    m2["Statements"]
+    m3["SectionStatements"]
+    m4["LimitCocycleStatement"]
+    m5["ProPPresentation"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+    m0 --> m4
+    m5 --> m1
+```
+
+[FilteredGroupCocycles.Defs](Defs.lean) · [MagnusExpansion.RankTwoDivisibleStatement](../MagnusExpansion/RankTwoDivisibleStatement.lean) · [FilteredGroupCocycles.Statements](Statements.lean) · [MaximalProPExtension.SectionStatements](../Curves/FundamentalGroups/MaximalProPExtension/SectionStatements.lean) · [LimitSections.LimitCocycleStatement](../FinitenessOfRationalPoints/LimitSections/LimitCocycleStatement.lean) · [FilteredGroupCocycles.ProPPresentation](ProPPresentation.lean)
 
 ## Files here
 
@@ -49,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FinitenessOfRationalPoints | 5 | [FilteredGroupCocycles/Defs](Defs.lean) → [LimitSections/LimitCocycleStatement](../FinitenessOfRationalPoints/LimitSections/LimitCocycleStatement.lean) |
 | Curves | 2 | [FilteredGroupCocycles/Defs](Defs.lean) → [MaximalProPExtension/SectionStatements](../Curves/FundamentalGroups/MaximalProPExtension/SectionStatements.lean) |
 | FunctionFields | 2 | [FilteredGroupCocycles/Defs](Defs.lean) → [FinitenessOfPoints/SurfaceGroupRankTwo](../FunctionFields/FinitenessOfPoints/SurfaceGroupRankTwo.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

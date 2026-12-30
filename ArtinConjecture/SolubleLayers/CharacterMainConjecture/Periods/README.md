@@ -16,17 +16,51 @@ One exit from this directory is [ExponentialComparison](ExponentialComparison.le
 
 [Periods/ExponentialComparison](ExponentialComparison.lean) → [CharacterMainConjecture/DualExponential](../DualExponential.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ExponentialComparison.lean](ExponentialComparison.lean#L186) at line 186
+## Statement of `exists_dual_period`
 
-~~~lean
-theorem star_ker {f : ℕ} (f0 : 0 < f) (hf : IsExt f H) {τ : ZMod f} (hw : ∀ s, Over f s τ → ∃ j : ℕ, wt χ s = -j)
-~~~
+In this directory, [Periods.ExponentialComparison](ExponentialComparison.lean#L129) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FamilyPoles.lean](FamilyPoles.lean#L146) at line 146
+- $( \mathsf{hw} : \mathsf{wt} \thinspace \chi \thinspace s = - j )$
 
-~~~lean
-theorem exists_poles (ho : IsOpen (H : Set (Γ p))) (hχ : IsChar H χ) (hπ : IsHom H π) (h : Inner η) (s : Γ p) (k : ℕ) :
-~~~
+Here $\mathbf{N1}$ denotes `ExponentialPeriods`.
+
+The conclusion is
+
+$$
+\exists x \thinspace \Omega , \mathsf{IsPer} \thinspace \chi^{-1} \thinspace s \thinspace x \land C . \mathbf{N1} . \mathsf{Lead} \thinspace z \thinspace j \thinspace x \thinspace \Omega \land \Omega \ne 0 \land x \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_dual_period
+    (hw : wt χ s = -j) :
+    ∃ x Ω, IsPer χ⁻¹ s x ∧ C.ExponentialPeriods.Lead z j x Ω ∧ Ω ≠ 0 ∧ x ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PartialExponential"]
+    m1["ExponentialComparison"]
+    m2["KummerPeriod"]
+    m3["KatoFormula"]
+    m4["DualExponential"]
+    m5["PolarPart"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[PeriodRings.PartialExponential](../../PadicPeriods/PeriodRings/PartialExponential.lean) · [Periods.ExponentialComparison](ExponentialComparison.lean) · [Galois.KummerPeriod](../ExplicitReciprocity/Galois/KummerPeriod.lean) · [Periods.KatoFormula](KatoFormula.lean) · [CharacterMainConjecture.DualExponential](../DualExponential.lean) · [PeriodRings.PolarPart](../../LinearMethod/Characters/PeriodRings/PolarPart.lean)
 
 ## Files here
 
@@ -66,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DualExponential.lean | 1 | [Periods/ExponentialComparison](ExponentialComparison.lean) → [CharacterMainConjecture/DualExponential](../DualExponential.lean) |
 | HolomorphicIdentity | 1 | [Periods/UnramifiedPeriods](UnramifiedPeriods.lean) → [HolomorphicIdentity/BoundedExponentials](../HolomorphicIdentity/BoundedExponentials.lean) |
 | LinearMethod | 1 | [Periods/ExponentialComparison](ExponentialComparison.lean) → [PeriodRings/PolarPart](../../LinearMethod/Characters/PeriodRings/PolarPart.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

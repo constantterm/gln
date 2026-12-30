@@ -16,17 +16,53 @@ One exit from this directory is [Comparison](Comparison.lean), imported by [Defo
 
 [ComponentExistence/Comparison](Comparison.lean) → [Components/Part02](../Components/Part02.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Comparison.lean](Comparison.lean#L8) at line 8
+## Statement of `integersToField_apply₂`
 
-~~~lean
-theorem componentExistence_comparison : ST.localFieldGlobalPresentation (p := p) := by
-~~~
+In a related module on the import path, [GenericFibreSmoothness.Main](../../CrystallineLifting/GenericFibreSmoothness/Main.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Crystalline.lean](Crystalline.lean#L8) at line 8
+$$
+( a : \mathsf{IntegerSubring}_{2} \thinspace E )
+$$
 
-~~~lean
-theorem componentExistence_crystalline : ST.crystallineConditionComparison (p := p) := by
-~~~
+Here $\mathbf{N1}$ denotes `integersToField`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace E \thinspace a = \mathsf{ofIntegers} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem integersToField_apply₂
+    (a : IntegerSubring₂ E) :
+    integersToField E a = ofIntegers a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["FormallySmooth"]
+    m2["ComponentExistence"]
+    m3["Part02"]
+    m4["ComponentExists"]
+    m5["FormallySmoothPoint"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m5 --> m0
+```
+
+[GenericFibreSmoothness.Main](../../CrystallineLifting/GenericFibreSmoothness/Main.lean) · [ComponentExistence.FormallySmooth](FormallySmooth.lean) · [Statements.ComponentExistence](../Statements/ComponentExistence.lean) · [Components.Part02](../Components/Part02.lean) · [Components.ComponentExists](../Components/ComponentExists.lean) · [GenericFibreSmoothness.FormallySmoothPoint](../../CrystallineLifting/GenericFibreSmoothness/FormallySmoothPoint.lean)
 
 ## Files here
 
@@ -61,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Components | 16 | [ComponentExistence/ArtinianLift](ArtinianLift.lean) → [Components/Part02](../Components/Part02.lean) |
 | CrystallineLifting | 1 | [ComponentExistence/Small](Small.lean) → [ConjugationClosed/Main](../../CrystallineLifting/ConjugationClosed/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

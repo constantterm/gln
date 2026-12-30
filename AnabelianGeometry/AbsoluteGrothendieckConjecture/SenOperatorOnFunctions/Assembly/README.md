@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [CompleteCurvesLo
 
 [Assembly/Main](Main.lean) → [Converse/SectionAtPoint](../../CompleteCurvesLocal/Converse/SectionAtPoint.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `fallingFactorial_mem`
 
-~~~lean
-theorem hodgeTateJetsOfOpenSubgroup_holds : HodgeTateJetsOfOpenSubgroup p := hodgeTateJetsOfOpenSubgroup_of_traceBound p (senOperator_traceBound_holds p) (depthFourStatement_holds p)
-~~~
+In this directory, [Assembly.LinearAlgebra](LinearAlgebra.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FirstStep.lean](FirstStep.lean#L9) at line 9
+- $( S : \mathsf{Submodule} \thinspace K \thinspace N )$
 
-~~~lean
-theorem senOperatorBoundFirst_holds : SenOperatorBoundFirst p := senOperatorBoundFirst_of_traceBound p (senOperator_traceBound_holds p)
-~~~
+- $( \mathsf{hS} : \forall f \in S , T \thinspace f \in S )$
+
+- $( n : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\forall f \in S , \mathsf{PP} \thinspace T \thinspace n \thinspace f \in S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fallingFactorial_mem
+    (S : Submodule K N)
+    (hS : ∀ f ∈ S, T f ∈ S)
+    (n : ℕ) :
+    ∀ f ∈ S, PP T n f ∈ S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DerivativeOnFunctions"]
+    m1["LinearAlgebra"]
+    m2["PolynomialShift"]
+    m3["Main"]
+    m4["EigenvectorPairing"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[SenOperatorOnFunctions.DerivativeOnFunctions](../DerivativeOnFunctions.lean) · [Assembly.LinearAlgebra](LinearAlgebra.lean) · [Assembly.PolynomialShift](PolynomialShift.lean) · [LevelVanishing.Main](../../AllJets/LevelVanishing/Main.lean) · [Duality.EigenvectorPairing](../../FirstOrderJets/Duality/EigenvectorPairing.lean)
 
 ## Files here
 
@@ -74,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | OpenGroupSplitting | 5 | [Assembly/Setting](Setting.lean) → [WeightOneOccurrence/FreeBases](../../OpenGroupSplitting/WeightOneOccurrence/FreeBases.lean) |
 | OrderOne | 5 | [Assembly/TwistedDifferences](TwistedDifferences.lean) → [OrderOne/ExtensionByZero](../OrderOne/ExtensionByZero.lean) |
 | ClosedSurfaceGroups | 3 | [Assembly/Part01](Part01.lean) → [ModuleJets/AugmentationPowerFinite](../../ClosedSurfaceGroups/ModuleJets/AugmentationPowerFinite.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

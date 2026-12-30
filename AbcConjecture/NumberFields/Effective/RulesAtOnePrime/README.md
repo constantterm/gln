@@ -16,17 +16,47 @@ One exit from this directory is [LengthDefs](LengthDefs.lean), imported by [Numb
 
 [RulesAtOnePrime/LengthDefs](LengthDefs.lean) → [OneSidedEstimates/Calculus](../../OneSidedEstimates/Calculus.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LengthDefs.lean](LengthDefs.lean#L23) at line 23
+## Statement of `single_le_one`
 
-~~~lean
-structure WordSlopeLaws (s : Scale) (m : ℕ) (dp : T.V → T.ι → ℝ) (w : ℕ) (ε : ℝ) : Type 1 where
-~~~
+In this directory, [RulesAtOnePrime.AdmissibleAtoms](AdmissibleAtoms.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WordSizes.lean](WordSizes.lean#L117) at line 117
+- $( \beta \thinspace \beta^{\prime} : G . \mathsf{Blk} \thinspace T . \mathsf{dep} )$
 
-~~~lean
-theorem ruleSize : RuleSize := by
-~~~
+The conclusion is
+
+$$
+( \mathsf{Pi} . \mathsf{single} \thinspace \beta \thinspace ( 1 : \mathbb{R}_{\ge 0} ) : G . \mathsf{Blk} \thinspace T . \mathsf{dep} \to \mathbb{R}_{\ge 0} ) \thinspace \beta^{\prime} \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem single_le_one
+    (β β' : G.Blk T.dep) :
+    (Pi.single β (1 : ℝ≥0) : G.Blk T.dep → ℝ≥0) β' ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LengthStatement"]
+    m1["AdmissibleAtoms"]
+    m2["Main"]
+    m3["TemplateRules"]
+    m4["RelativeLengths"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[RulesAtOnePrime.LengthStatement](LengthStatement.lean) · [RulesAtOnePrime.AdmissibleAtoms](AdmissibleAtoms.lean) · [RulesAtOnePrime.Main](Main.lean) · [WittPointRules.TemplateRules](../../AllDegrees/ScaleSystems/WittPointRules/TemplateRules.lean) · [WittPointRules.RelativeLengths](../../AllDegrees/ScaleSystems/WittPointRules/RelativeLengths.lean)
 
 ## Files here
 
@@ -78,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 1 | [RulesAtOnePrime/Main](Main.lean) → [Effective/Main](../Main.lean) |
 | OneSidedEstimates | 1 | [RulesAtOnePrime/LengthDefs](LengthDefs.lean) → [OneSidedEstimates/Calculus](../../OneSidedEstimates/Calculus.lean) |
 | RootDiscriminantBound | 1 | [RulesAtOnePrime/WordSizes](WordSizes.lean) → [Scales/TemplateShape](../../RootDiscriminantBound/Scales/TemplateShape.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

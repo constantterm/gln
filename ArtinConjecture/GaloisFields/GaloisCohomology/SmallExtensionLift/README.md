@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [SmallExtensionLift/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L5) at line 5
+## Statement of `mem_Kf`
 
-~~~lean
-theorem ArtinGalois.AutomorphyLiftingGlobalData.oneLayerAnnihilationReduction_holds : ArtinGalois.AutomorphyLiftingGlobalData.OneLayerAnnihilationReduction := by
-~~~
+In this directory, [SmallExtensionLift.LocalData](LocalData.lean#L27) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ComplexConjugation.lean](ComplexConjugation.lean#L91) at line 91
+- $\lbrace g : G \rbrace$
 
-~~~lean
-lemma exists_c {δ s : Qb} {F : Fld} (hok : Ok δ s F) : ∃ c ∈ Gal F, c δ ≠ δ ∧ c * c = 1 := by
-~~~
+- $( \mathsf{hg} : g \in \mathsf{Gal} \thinspace ( \mathsf{Kf} \thinspace \delta \thinspace s \thinspace F \thinspace p ) )$
+
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace F \land g \thinspace \delta = \delta \land g \thinspace s = s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mem_Kf
+    {g : G}
+    (hg : g ∈ Gal (Kf δ s F p)) :
+    g ∈ Gal F ∧ g δ = δ ∧ g s = s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AuxiliaryPlaces"]
+    m1["LocalData"]
+    m2["Existence"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SmallExtensionLift.AuxiliaryPlaces](AuxiliaryPlaces.lean) · [SmallExtensionLift.LocalData](LocalData.lean) · [SmallExtensionLift.Existence](Existence.lean) · [SmallExtensionLift.Main](Main.lean)
 
 ## Files here
 
@@ -63,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 1 | [SmallExtensionLift/ComplexConjugation](ComplexConjugation.lean) → [LiftsInTowers/SecondStatement](../../GaloisRepresentations/LiftsInTowers/SecondStatement.lean) |
 | SelmerVanishing | 1 | [SmallExtensionLift/ComplexConjugation](ComplexConjugation.lean) → [SelmerVanishing/InvariantsBound](../SelmerVanishing/InvariantsBound.lean) |
 | SolubleLayers | 1 | [SmallExtensionLift/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

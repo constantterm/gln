@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [TensorProducts/I
 
 [Crossing/Main](Main.lean) → [IntersectionNumbers/CuspidalTests](../IntersectionNumbers/CuspidalTests.lean) → … 15 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L78) at line 78
+## Statement of `exists_of_lasts`
 
-~~~lean
-theorem Theory.IsProduct.crossing [Nonempty I] (x : 𝒯.full.IsProduct F ρ α X) (x' : 𝒯.full.IsProduct F ρ β X') (vec : ∀ k, IsVector (N k) (A k) (F k))
-~~~
+In this directory, [Crossing.SublatticeChain](SublatticeChain.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Frame.lean](Frame.lean#L156) at line 156
+- $( h : \mathsf{lasts} \thinspace c \thinspace K \ne 0 )$
 
-~~~lean
-theorem _root_.GaussianTensorProducts.IsWeight.near_join {Q F} (h : IsWeight N Q F) (lower : ∀ v, ‖v‖ ≤ K * ‖act g.1 v‖) (z : 0 ≤ ε) (hK : 0 ≤ K) (near : ∀ i j, |g'.1 i j - g.1 i j| ≤ ε)
-~~~
+The conclusion is
+
+$$
+\exists t , 0 \lt t \land \mathsf{older} \thinspace c \thinspace t = K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_of_lasts
+    (h : lasts c K ≠ 0) :
+    ∃ t, 0 < t ∧ older c t = K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Sublattices"]
+    m1["SublatticeChain"]
+    m2["NestedLattices"]
+    m3["SparserLattices"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Crossing.Sublattices](Sublattices.lean) · [Crossing.SublatticeChain](SublatticeChain.lean) · [Tubes.NestedLattices](../../FormsAsCovers/SheafTests/Tubes/NestedLattices.lean) · [Crossing.SparserLattices](SparserLattices.lean)
 
 ## Files here
 
@@ -70,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Hodge | 1 | [Crossing/Frame](Frame.lean) → [Hodge/LatticeGaussians](../Hodge/LatticeGaussians.lean) |
 | IntersectionNumbers | 1 | [Crossing/Main](Main.lean) → [IntersectionNumbers/CuspidalTests](../IntersectionNumbers/CuspidalTests.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

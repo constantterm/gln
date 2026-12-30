@@ -16,11 +16,62 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [FrameKeyLemma/Main](Main.lean) → [WittFrames/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L78) at line 78
+## Statement of `exists_map_subtype_eq_of_wittSubringOfCoeffs`
 
-~~~lean
-theorem wittFrameKeyStatement_of_finiteDimensionality (p : ℕ) [Fact p.Prime] (hF : FinitenessProperties p) : WittFrameKeyStatement p := by
-~~~
+In this directory, [FrameKeyLemma.Main](Main.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace K : \mathsf{Type} \rbrace$
+
+- $[ \mathsf{CommRing} \thinspace K ]$
+
+- $\lbrace S : \mathsf{Subring} \thinspace K \rbrace$
+
+- $\lbrace h : \mathbb{N} \rbrace$
+
+- $\lbrace M : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace h ) \thinspace ( \mathsf{Fin} \thinspace h ) \thinspace ( \mathsf{WittVector} \thinspace p \thinspace K ) \rbrace$
+
+- $( \mathsf{hM} : \mathbf{N1} \thinspace ( \mathbf{N2} \thinspace p \thinspace S ) \thinspace M )$
+
+Here $\mathbf{N1}$ denotes `MatrixEntriesInSubring`, $\mathbf{N2}$ denotes `WittSubringOfCoeffs`.
+
+The conclusion is
+
+$$
+\exists N : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace h ) \thinspace ( \mathsf{Fin} \thinspace h ) \thinspace ( \mathsf{WittVector} \thinspace p \thinspace S ) , N . \mathsf{map} \thinspace ( \mathsf{WittVector} . \mathsf{map} \thinspace S . \mathsf{subtype} ) = M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_map_subtype_eq_of_wittSubringOfCoeffs
+    {K : Type}
+    [CommRing K]
+    {S : Subring K}
+    {h : ℕ}
+    {M : Matrix (Fin h) (Fin h) (WittVector p K)}
+    (hM : MatrixEntriesInSubring (WittSubringOfCoeffs p S) M) :
+    ∃ N : Matrix (Fin h) (Fin h) (WittVector p S), N.map (WittVector.map S.subtype) = M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrameChange"]
+    m1["FrameKeyLemma.Main"]
+    m2["WittFrames.Main"]
+    m3["HahnSeriesInstance.Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[IntegralWittVectors.FrameChange](../IntegralWittVectors/FrameChange.lean) · [FrameKeyLemma.Main](Main.lean) · [WittFrames.Main](../Main.lean) · [HahnSeriesInstance.Main](../HahnSeriesInstance/Main.lean)
 
 ## Files here
 
@@ -46,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | HahnSeriesInstance | 1 | [FrameKeyLemma/Main](Main.lean) → [HahnSeriesInstance/Main](../HahnSeriesInstance/Main.lean) |
 | Main.lean | 1 | [FrameKeyLemma/Main](Main.lean) → [WittFrames/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

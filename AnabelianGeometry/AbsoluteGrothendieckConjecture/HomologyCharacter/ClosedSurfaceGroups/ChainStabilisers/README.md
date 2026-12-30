@@ -16,17 +16,46 @@ One exit from this directory is [Neighbourhood](Neighbourhood.lean), imported by
 
 [ChainStabilisers/Neighbourhood](Neighbourhood.lean) → [LevelTower/Main](../LevelTower/Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Neighbourhood.lean](Neighbourhood.lean#L1252) at line 1252
+## Statement of `levelSubgroup_add_le₃`
 
-~~~lean
-theorem exists_levelPointStabiliser_subset_open (hNL : LevelMatricesCocycle p) (a : Φ.J 0) (y : ∀ m, Φ.J m → Φ.C 0) (hy : Φ.Chain a y) (W : Set X.F)
-~~~
+In this directory, [ChainStabilisers.CongruentImages](CongruentImages.lean#L752) gives the following theorem. Section variables and instances remain in scope.
 
-From [Freeness.lean](Freeness.lean#L952) at line 952
+The conclusion is
 
-~~~lean
-theorem freeness_of_limitSubgroupInProcyclic₅ (hI : In p) (hNL : LevelMatricesCocycle p) (hPR : PairsPermuteClasses p) (hB0 : AncestorLimitsBaseLevel p) (hYY : LimitPointProperties p)
-~~~
+$$
+\forall ( e \thinspace j : \mathbb{N} ) , \Phi . V \thinspace ( j + e ) \le \Phi . V \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem levelSubgroup_add_le₃ :
+    ∀ (e j : ℕ), Φ.V (j + e) ≤ Φ.V j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.Homology<br/>Character.ClosedSurfaceGroups.ChainStabilisers.CongruentImages"]
+    m2["Defs"]
+    m3["Openness"]
+    m4["FreeChains"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.Homology<br/>Character.ClosedSurfaceGroups.ChainStabilisers.CongruentImages"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CompleteCurves.Main](../CompleteCurves/Main.lean) · [ChainStabilisers.CongruentImages](CongruentImages.lean) · [SplitTowers.Defs](../SplitTowers/Defs.lean) · [SplitTowers.Openness](../SplitTowers/Openness.lean) · [ChainStabilisers.FreeChains](FreeChains.lean) · [ChainStabilisers.CongruentImages](../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/HomologyCharacter/ClosedSurfaceGroups/ChainStabilisers/CongruentImages.lean)
 
 ## Files here
 
@@ -62,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 7 | [ChainStabilisers/Freeness](Freeness.lean) → [ChainStabilisers/Freeness](../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/HomologyCharacter/ClosedSurfaceGroups/ChainStabilisers/Freeness.lean) |
 | LevelTower | 3 | [ChainStabilisers/Freeness](Freeness.lean) → [LevelTower/Main](../LevelTower/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

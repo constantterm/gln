@@ -16,17 +16,53 @@ One exit from this directory is [WeightProperties](WeightProperties.lean), impor
 
 [FunctionalWeights/WeightProperties](WeightProperties.lean) → [AllJets/AuxiliaryTheorems](../AuxiliaryTheorems.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [WeightProperties.lean](WeightProperties.lean#L75) at line 75
+## Statement of `derivative_sq_sub_derivative_eq_zero_atEveryPrime`
 
-~~~lean
-theorem senOperatorWeightFacts_of_prime_atEveryPrime (p : ℕ) [Fact p.Prime] (hS : SemisimplePartExists) : SenOperatorWeightFactsAtEveryPrime p := fun B c T hT V hV =>
-~~~
+In this directory, [FunctionalWeights.Weights](Weights.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L64) at line 64
+- $\lbrace f : F \to \mathbb{C} \mathbf{N1} [ p ] \rbrace$
 
-~~~lean
-theorem senOperatorBasicFacts_of_prime_atEveryPrime (p : ℕ) [Fact p.Prime] : SenOperatorBasicFactsAtEveryPrime p := fun B c _ hT _ hV =>
-~~~
+- $( \mathsf{hf} : f \in \mathbf{N2} \thinspace p \thinspace \rho \thinspace V \thinspace ( \mathbf{N3} \thinspace 1 \thinspace 1 ) )$
+
+- $( v : V )$
+
+Here $\mathbf{N1}$ denotes `_`, $\mathbf{N2}$ denotes `QuotientBidegreeFunctionals`, $\mathbf{N3}$ denotes `TotalAndWeightOneDegreeBelow`.
+
+The conclusion is
+
+$$
+T \thinspace ( T \thinspace f ) \thinspace v - T \thinspace f \thinspace v = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem derivative_sq_sub_derivative_eq_zero_atEveryPrime
+    {f : F → ℂ_[p]}
+    (hf : f ∈ QuotientBidegreeFunctionals p ρ V (TotalAndWeightOneDegreeBelow 1 1))
+    (v : V) :
+    T (T f) v - T f v = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.AllJets.FunctionalWeights.Weights"]
+    m1["AtEveryPrime.AbsoluteGrothendieck<br/>Conjecture.AllJets.FunctionalWeights.Weights"]
+    m2["HomomorphismWeights"]
+    m3["WeightProperties"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[FunctionalWeights.Weights](../../../../AbsoluteGrothendieckConjecture/AllJets/FunctionalWeights/Weights.lean) · [FunctionalWeights.Weights](Weights.lean) · [DerivativeBasics.HomomorphismWeights](../../InnerNilpotentPart/DerivativeBasics/HomomorphismWeights.lean) · [FunctionalWeights.WeightProperties](WeightProperties.lean)
 
 ## Files here
 
@@ -58,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AuxiliaryTheorems.lean | 1 | [FunctionalWeights/WeightProperties](WeightProperties.lean) → [AllJets/AuxiliaryTheorems](../AuxiliaryTheorems.lean) |
 | FiniteOrderOperators | 1 | [FunctionalWeights/Basic](Basic.lean) → [FiniteOrderOperators/CommutatorReduction](../FiniteOrderOperators/CommutatorReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [DistributionCap](DistributionCap.lean), importe
 
 [LocalTrace/DistributionCap](DistributionCap.lean) → [Boundary/LocalTrace](../LocalTrace.lean) → … 15 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [DistributionCap.lean](DistributionCap.lean#L244) at line 244
+## Statement of `coords`
 
-~~~lean
-theorem count_mcap_eq_endCapSingle (d : IsDist .univ μ) : count R X S' b (distributionMidCap S' μ f) = endCapSingle μ f := by
-~~~
+In this directory, [LocalTrace.DistributionCap](DistributionCap.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TraceOperator.lean](TraceOperator.lean#L87) at line 87
+- $( h : a \in \mathbf{N1} \thinspace n \thinspace n^{\prime} \thinspace X \thinspace b )$
 
-~~~lean
-theorem continuous_coord {Z B : Type} [TopologicalSpace Z] [CommRing B] [TopologicalSpace B] [IsTopologicalRing B] {w : Z → Fin n × Fin n' → B} {m : Z → LeviGroup n n' B}
-~~~
+Here $\mathbf{N1}$ denotes `adelicParabolic`.
+
+The conclusion is
+
+$$
+\exists w \thinspace m , a = X . \mathsf{nat} \thinspace ( \mathsf{rad} \thinspace b \thinspace w \cdot \mathsf{levi} \thinspace m )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coords
+    (h : a ∈ adelicParabolic n n' X b) :
+    ∃ w m, a = X.nat (rad b w * levi m)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TraceOperator"]
+    m1["DistributionCap"]
+    m2["AffineAction"]
+    m3["FaceSystem"]
+    m4["LocalTrace"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LocalTrace.TraceOperator](TraceOperator.lean) · [LocalTrace.DistributionCap](DistributionCap.lean) · [OpenFace.AffineAction](../../../PatchedComplexes/OpenFace/AffineAction.lean) · [Boundary.FaceSystem](../FaceSystem.lean) · [Boundary.LocalTrace](../LocalTrace.lean)
 
 ## Files here
 
@@ -55,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LocalTrace.lean | 1 | [LocalTrace/DistributionCap](DistributionCap.lean) → [Boundary/LocalTrace](../LocalTrace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

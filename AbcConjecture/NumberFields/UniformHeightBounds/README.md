@@ -16,17 +16,49 @@ One exit from this directory is [Frames](Frames.lean), imported by [NumberFields
 
 [UniformHeightBounds/Frames](Frames.lean) → [DegreeFreeVojta/FramesOfProductFormula](../DegreeFreeVojta/FramesOfProductFormula.lean) → … 9 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Frames.lean](Frames.lean#L87) at line 87
+## Statement of `freeField_le_quotField`
 
-~~~lean
-theorem degreeFree_of (named : ExplicitBoundsOfGaussBound) {e B : ℕ → ℕ} {C : ℕ → ℕ → ℕ}
-~~~
+In a related module on the import path, [GaussMap.ComponentDerivations](../Vojta/GaussMap/ComponentDerivations.lean#L111) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Stages.lean](Stages.lean#L46) at line 46
+- $( M : S . \mathsf{Model} \thinspace \mathsf{lead} )$
 
-~~~lean
-structure State (β : τ → Bool) (x : τ → F) (n : ℕ) where
-~~~
+The conclusion is
+
+$$
+\mathsf{freeField} \thinspace M \le \mathsf{quotField} \thinspace M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem freeField_le_quotField
+    (M : S.Model lead) :
+    freeField M ≤ quotField M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["ComponentDerivations"]
+    m2["Frames"]
+    m3["Stages"]
+    m4["FramesOfProductFormula"]
+    m5["Homogenisation"]
+    m0 --> m1
+    m0 --> m2
+    m3 --> m2
+    m2 --> m4
+    m1 --> m5
+```
+
+[GaussMap.Statement](../Vojta/GaussMap/Statement.lean) · [GaussMap.ComponentDerivations](../Vojta/GaussMap/ComponentDerivations.lean) · [UniformHeightBounds.Frames](Frames.lean) · [UniformHeightBounds.Stages](Stages.lean) · [DegreeFreeVojta.FramesOfProductFormula](../DegreeFreeVojta/FramesOfProductFormula.lean) · [VojtaInequality.Homogenisation](../HeightInequalities/Effective/VojtaInequality/Homogenisation.lean)
 
 ## Files here
 
@@ -53,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DegreeFreeVojta | 1 | [UniformHeightBounds/Frames](Frames.lean) → [DegreeFreeVojta/FramesOfProductFormula](../DegreeFreeVojta/FramesOfProductFormula.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

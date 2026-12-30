@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [RankInduction/St
 
 [VanishingOrder/Main](Main.lean) → [StableLevel/OrderLines](../../EveryField/RankInduction/StableLevel/OrderLines.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L23) at line 23
+## Statement of `van_place`
 
-~~~lean
-theorem exists_level_large_and_above_large {ψ : F.G → ZMod p} (h : F.IsStep F' ψ) (hψ : ψ ∈ S.homs (ZMod p)) :
-~~~
+In this directory, [VanishingOrder.LocalLines](LocalLines.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LargeLevels.lean](LargeLevels.lean#L264) at line 264
+- $( w )$
 
-~~~lean
-theorem connected (hS : S.Large) (c : S.primes → ℤ) (h : ∀ a ∈ S.U, IsOfFinOrder (S.art (∏ v, S.part {v} a ^ c v))) (u v) : c u = c v := by
-~~~
+The conclusion is
+
+$$
+\mathsf{Van} \thinspace \eta \thinspace ( F . \mathsf{prime} \thinspace w ) . \mathsf{place} \leftrightarrow \mathsf{Van} \thinspace \eta \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem van_place
+    (w) :
+    Van η (F.prime w).place ↔ Van η w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LagrangianDuality"]
+    m1["LocalLines"]
+    m2["UnitsKummerClasses"]
+    m3["ZetaChangeOfLevel"]
+    m4["Main"]
+    m5["CrossingAxes"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[VanishingOrder.LagrangianDuality](LagrangianDuality.lean) · [VanishingOrder.LocalLines](LocalLines.lean) · [Towers.UnitsKummerClasses](../Towers/UnitsKummerClasses.lean) · [Towers.ZetaChangeOfLevel](../Towers/ZetaChangeOfLevel.lean) · [VanishingOrder.Main](Main.lean) · [Ladder.CrossingAxes](../../EisensteinDivisor/Ladder/CrossingAxes.lean)
 
 ## Files here
 
@@ -68,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Artin | 2 | [VanishingOrder/Main](Main.lean) → [Artin/Unique](../Artin/Unique.lean) |
 | EveryField | 2 | [VanishingOrder/Main](Main.lean) → [StableLevel/OrderLines](../../EveryField/RankInduction/StableLevel/OrderLines.lean) |
 | Assembly | 1 | [VanishingOrder/Main](Main.lean) → [Assembly/GenericInitialPoint](../../Assembly/GenericInitialPoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

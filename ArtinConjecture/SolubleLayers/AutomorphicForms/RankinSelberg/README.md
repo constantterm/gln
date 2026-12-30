@@ -16,17 +16,49 @@ One exit from this directory is [RamificationSlopes](RamificationSlopes.lean), i
 
 [RankinSelberg/RamificationSlopes](RamificationSlopes.lean) → [AutomorphicFamilies/WeilTraceFamilies](../AutomorphicFamilies/WeilTraceFamilies.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RamificationSlopes.lean](RamificationSlopes.lean#L127) at line 127
+## Statement of `mem_Am`
 
-~~~lean
-theorem cond_res (e : Ext x y) (d : 0 < e.deg) (unr : ∀ w, deg w = 0 → ∃ w', e.Im w' w) {U : WD y n} (r : WD.IsRes e V U)
-~~~
+In this directory, [RankinSelberg.GlobalChoices](GlobalChoices.lean#L73) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CentralCharacter.lean](CentralCharacter.lean#L120) at line 120
+- $\lbrace x : \mathbf{N1} . \mathsf{Ad} \thinspace k \rbrace$
 
-~~~lean
-theorem centralCharacter_trivial_of_polarised : ArtinGalois.BaseChangeLemmaOfInputs.FiniteCentralCharacterOfInputs := fun _ T _ _ _ _ _ => cenF T
-~~~
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`, $\mathbf{N2}$ denotes `AntiInvariantAdeles`.
+
+The conclusion is
+
+$$
+x \in \mathbf{N2} \thinspace c \leftrightarrow c \thinspace x = - x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_Am
+    {x : RamanujanSelberg.Ad k} :
+    x ∈ AntiInvariantAdeles c ↔ c x = -x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SplitInertData"]
+    m1["GlobalChoices"]
+    m2["UnipotentCocompact"]
+    m3["Involution"]
+    m4["Part01"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[RankinSelberg.SplitInertData](SplitInertData.lean) · [RankinSelberg.GlobalChoices](GlobalChoices.lean) · [RankinSelberg.UnipotentCocompact](UnipotentCocompact.lean) · [Conjugation.Involution](../../../GaloisFields/Adeles/Conjugation/Involution.lean) · [Assembly.Part01](../../LinearMethod/Assembly/Part01.lean)
 
 ## Subdirectories
 
@@ -120,5 +152,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ChainsOfForms | 5 | [RankinSelberg/ArtinConductor](ArtinConductor.lean) → [BaseChangeOfForms/Conductor](../ChainsOfForms/BaseChangeOfForms/Conductor.lean) |
 | GaloisFields | 4 | [RankinSelberg/ConductorAndParameter](ConductorAndParameter.lean) → [CuspFormLift/Assembly](../../../GaloisFields/AutomorphicForms/CuspFormLift/Assembly.lean) |
 | AllFieldsProofs | 3 | [RankinSelberg/NonemptyTowersLemmas](NonemptyTowersLemmas.lean) → [Count/TowerCount](../../../AllFieldsProofs/RankInduction/AutomorphicCount/Count/TowerCount.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

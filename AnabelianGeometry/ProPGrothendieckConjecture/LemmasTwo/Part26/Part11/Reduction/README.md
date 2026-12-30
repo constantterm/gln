@@ -16,17 +16,52 @@ One exit from this directory is [Part01](Part01.lean), imported by [Part11/Lemma
 
 [Reduction/Part01](Part01.lean) → [Lemmas/Part30](../Lemmas/Part30.lean) → … 3 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L15) at line 15
+## Statement of `exists_galois_eq_ringAut`
 
-~~~lean
-def InertiaFixesClasses (O : OpenSubgroup P) (c : Finset κ) : Prop := ∃ U : OpenSubgroup E, ∀ e ∈ U, ∀ A : ValuationSubring κ, (c : Set κ) ⊆ A → IsInertiaMap A (π e) → ∀ l ∈ AbsoluteGenusZero.PadicCompl…
-~~~
+In a related module on the import path, [Lemmas.Part30](../Lemmas/Part30.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L8) at line 8
+- $( s : \mathsf{RingAut} \thinspace F )$
 
-~~~lean
-def FillsCusps {P P' : Type} [Group P] [TopologicalSpace P] [Group P'] [TopologicalSpace P'] (𝓘 : Set (Set P)) {O : Subgroup P} (r : O →* P') : Prop :=
-~~~
+- $( h : \forall z \in C , s \thinspace z = z )$
+
+The conclusion is
+
+$$
+\exists g : \mathsf{Ge} \thinspace C , \forall z , g . 1 \thinspace z = s \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_galois_eq_ringAut
+    (s : RingAut F)
+    (h : ∀ z ∈ C, s z = z) :
+    ∃ g : Ge C, ∀ z, g.1 z = s z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Reduction.Part01"]
+    m1["Part30"]
+    m2["Part05"]
+    m3["StatementPart01"]
+    m4["Assembly.Part01"]
+    m5["Part04"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[Reduction.Part01](Part01.lean) · [Lemmas.Part30](../Lemmas/Part30.lean) · [Reduction.Part05](Part05.lean) · [Part03.StatementPart01](../../../Part20/Part03/StatementPart01.lean) · [Assembly.Part01](../Assembly/Part01.lean) · [Reduction.Part04](Part04.lean)
 
 ## Files here
 
@@ -63,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 1 | [Reduction/Part01](Part01.lean) → [Reduction/Part01](../../../../../AtEveryPrime/ProPGrothendieckConjecture/LemmasTwo/Part26/Part11/Reduction/Part01.lean) |
 | Combination.lean | 1 | [Reduction/Part01](Part01.lean) → [Part11/Combination](../Combination.lean) |
 | Monodromy | 1 | [Reduction/Part03](Part03.lean) → [LemmasPart03/Statement](../../../../Monodromy/LemmasPart03/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

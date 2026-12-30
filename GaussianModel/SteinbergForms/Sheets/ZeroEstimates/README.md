@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AnnulusChow/Base
 
 [ZeroEstimates/Main](Main.lean) → [BaseFunctions/Main](../../FilledFibre/AnnulusChow/BaseFunctions/Main.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L161) at line 161
+## Statement of `exists_slack`
 
-~~~lean
-theorem exists_order {X Y : P.V.K.Sub ι} (x : F.field X) (y : F.field Y) (p : 0 < ε) : ∃ C > 0, ∀ᶠ M in atTop, ∀ (P' : Power K 𝒦) (G : Fibre P'),
-~~~
+In this directory, [ZeroEstimates.ThickSets](ThickSets.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MatrixLimits.lean](MatrixLimits.lean#L66) at line 66
+- $\lbrace \rho \thinspace s : \mathbb{R} \rbrace$
 
-~~~lean
-theorem tendsto_matLen_limOp (p : 0 < θ) : Tendsto (fun i => matLen (A.map (·.1 i)) θ / θ) 𝒰 (𝓝 (matLen (A.map (limOp V)) θ / θ)) := by
-~~~
+- $( h : \rho \lt s )$
+
+The conclusion is
+
+$$
+\exists \varepsilon \gt 0 , \varepsilon \le 1 \land ( 1 + \varepsilon ) \cdot \rho \le s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_slack
+    {ρ s : ℝ}
+    (h : ρ < s) :
+    ∃ ε > 0, ε ≤ 1 ∧ (1 + ε) * ρ ≤ s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ZeroEstimates.Defs"]
+    m1["ThickSets"]
+    m2["GeneralPoints"]
+    m3["Sheets.Defs"]
+    m4["Main"]
+    m5["ThreeCircles"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ZeroEstimates.Defs](Defs.lean) · [ZeroEstimates.ThickSets](ThickSets.lean) · [Building.GeneralPoints](../../../SteinbergRankThree/PadicHalfSpace/Building/GeneralPoints.lean) · [Sheets.Defs](../Defs.lean) · [ZeroEstimates.Main](Main.lean) · [GaussPointTypes.ThreeCircles](../../Canonical/GaussPointTypes/ThreeCircles.lean)
 
 ## Files here
 
@@ -77,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Lines | 4 | [ZeroEstimates/Main](Main.lean) → [Lines/GenericProblemType](../Lines/GenericProblemType.lean) |
 | FilledFibre | 3 | [ZeroEstimates/Main](Main.lean) → [BaseFunctions/Main](../../FilledFibre/AnnulusChow/BaseFunctions/Main.lean) |
 | Crossing | 2 | [ZeroEstimates/FarCountBounds](FarCountBounds.lean) → [Fibres/LevelCompatibility](../../Crossing/Fibres/LevelCompatibility.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

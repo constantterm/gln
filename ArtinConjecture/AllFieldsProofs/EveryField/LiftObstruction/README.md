@@ -16,17 +16,47 @@ One exit from this directory is [MatrixIdeals](MatrixIdeals.lean), imported by [
 
 [LiftObstruction/MatrixIdeals](MatrixIdeals.lean) → [ApproximateLifting/LiftingObstruction](../ApproximateLifting/LiftingObstruction.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MatrixIdeals.lean](MatrixIdeals.lean#L148) at line 148
+## Statement of `toQuotient_idealMatrixQuotientOut`
 
-~~~lean
-theorem idem_part {𝔫 J : Ideal R}
-~~~
+In this directory, [LiftObstruction.KernelGroup](KernelGroup.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GlobalHypotheses.lean](GlobalHypotheses.lean#L374) at line 374
+- $( t : \mathbf{N1} \thinspace n \thinspace I \thinspace I^{\prime} )$
 
-~~~lean
-theorem twist_unram (hp : p ≠ 2) {H : LimitField p} (fxH : IsFixedField H.toSubgroup) (hC : TotallyComplex H.toSubgroup)
-~~~
+Here $\mathbf{N1}$ denotes `IdealMatrixQuotient`, $\mathbf{N2}$ denotes `idealMatrixQuotientOut`.
+
+The conclusion is
+
+$$
+\mathsf{toA} \thinspace I \thinspace I^{\prime} \thinspace ( \mathbf{N2} \thinspace t ) = t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem toQuotient_idealMatrixQuotientOut
+    (t : IdealMatrixQuotient n I I') :
+    toA I I' (idealMatrixQuotientOut t) = t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MatrixIdeals"]
+    m1["KernelGroup"]
+    m2["LiftingObstruction"]
+    m3["CentralLifting"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[LiftObstruction.MatrixIdeals](MatrixIdeals.lean) · [LiftObstruction.KernelGroup](KernelGroup.lean) · [ApproximateLifting.LiftingObstruction](../ApproximateLifting/LiftingObstruction.lean) · [ApproximateLifting.CentralLifting](../ApproximateLifting/CentralLifting.lean)
 
 ## Files here
 
@@ -55,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ApproximateLifting | 4 | [LiftObstruction/GlobalHypotheses](GlobalHypotheses.lean) → [ApproximateLifting/LiftingObstruction](../ApproximateLifting/LiftingObstruction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

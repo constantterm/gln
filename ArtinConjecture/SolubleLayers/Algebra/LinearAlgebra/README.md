@@ -16,17 +16,47 @@ One exit from this directory is [GaloisMatrix](GaloisMatrix.lean), imported by [
 
 [LinearAlgebra/GaloisMatrix](GaloisMatrix.lean) → [Lines/Defs](../../SelmerGroups/Lines/Defs.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GaloisMatrix.lean](GaloisMatrix.lean#L98) at line 98
+## Statement of `det_strict`
 
-~~~lean
-theorem det_strict (x y : ι → R) : (M.strict x y).det = M.form x y := by
-~~~
+In this directory, [LinearAlgebra.GaloisMatrix](GaloisMatrix.lean#L98) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CommonBasis.lean](CommonBasis.lean#L25) at line 25
+- $( x \thinspace y : \iota \to R )$
 
-~~~lean
-theorem exists_bijective [FiniteDimensional κ A] [FiniteDimensional κ A']
-~~~
+The conclusion is
+
+$$
+( M . \mathsf{strict} \thinspace x \thinspace y ) . \mathsf{det} = M . \mathsf{form} \thinspace x \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem det_strict
+    (x y : ι → R) :
+    (M.strict x y).det = M.form x y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PluckerCharts.Defs"]
+    m1["GaloisMatrix"]
+    m2["Lines.Defs"]
+    m3["IdealsAndMinors"]
+    m4["DeepPrimes"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[PluckerCharts.Defs](../PluckerCharts/Defs.lean) · [LinearAlgebra.GaloisMatrix](GaloisMatrix.lean) · [Lines.Defs](../../SelmerGroups/Lines/Defs.lean) · [Divisibility.IdealsAndMinors](../../FittingIdeals/Divisibility/IdealsAndMinors.lean) · [Lines.DeepPrimes](../../SelmerGroups/Lines/DeepPrimes.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SelmerGroups | 3 | [LinearAlgebra/GaloisMatrix](GaloisMatrix.lean) → [Lines/Defs](../../SelmerGroups/Lines/Defs.lean) |
 | LinearMethod | 2 | [LinearAlgebra/KernelFrame](KernelFrame.lean) → [PluckerVectors/LocalFreeness](../../LinearMethod/GaloisRepresentations/PluckerVectors/LocalFreeness.lean) |
 | Measures | 1 | [LinearAlgebra/RemainderComplexes](RemainderComplexes.lean) → [Measures/Remainder](../Measures/Remainder.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

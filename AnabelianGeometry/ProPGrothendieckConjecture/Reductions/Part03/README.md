@@ -16,11 +16,46 @@ One exit from this directory is [Lemmas](Lemmas.lean), imported by [InfiniteGeom
 
 [Part03/Lemmas](Lemmas.lean) → [GraphsOfSurfaceGroups/TameQuotientPart02](../../InfiniteGeometricImage/GraphsOfSurfaceGroups/TameQuotientPart02.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Lemmas.lean](Lemmas.lean#L86) at line 86
+## Statement of `tameInertiaDenseFrobenius_holds`
 
-~~~lean
-theorem tameInertiaDenseFrobenius_holds : TameInertiaDenseFrobenius := by
-~~~
+In this directory, [Part03.Lemmas](Lemmas.lean#L86) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `TameInertiaDenseFrobenius`.
+
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tameInertiaDenseFrobenius_holds :
+    TameInertiaDenseFrobenius
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part03"]
+    m1["Lemmas"]
+    m2["MemLp"]
+    m3["Part15"]
+    m4["TameQuotientPart02"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Statements.Part03](Statements/Part03.lean) · [Part03.Lemmas](Lemmas.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [RayCharacters.Part15](../../KummerCharacters/RayCharacters/Part15.lean) · [GraphsOfSurfaceGroups.TameQuotientPart02](../../InfiniteGeometricImage/GraphsOfSurfaceGroups/TameQuotientPart02.lean)
 
 ## Subdirectories
 
@@ -55,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | InfiniteGeometricImage | 1 | [Part03/Lemmas](Lemmas.lean) → [GraphsOfSurfaceGroups/TameQuotientPart02](../../InfiniteGeometricImage/GraphsOfSurfaceGroups/TameQuotientPart02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

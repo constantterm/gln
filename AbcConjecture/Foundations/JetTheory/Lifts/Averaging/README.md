@@ -16,17 +16,50 @@ One exit from this directory is [RandomTranslates](RandomTranslates.lean), impor
 
 [Averaging/RandomTranslates](RandomTranslates.lean) → [Lifts/Averaging](../Averaging.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [RandomTranslates.lean](RandomTranslates.lean#L73) at line 73
+## Statement of `lipschitz_dist_subgroupProj_le`
 
-~~~lean
-theorem op_mean (hA : HeightLaws d C) (h₀ : 10 ≤ C₀) (c : ℕ) : ∃ C' : ℕ, ∀ᶠ s : Sc in adm, ∀ (S : Subgroup Ren) [Finite S]
-~~~
+In this directory, [Averaging.RandomTranslates](RandomTranslates.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ShiftedFiber.lean](ShiftedFiber.lean#L47) at line 47
+- $( S : \mathsf{Subgroup} \thinspace \mathsf{Ren} )$
 
-~~~lean
-theorem op_six_neg (hA : HeightLaws d C) (h₀ : 10 ≤ C₀) (c : ℕ) : ∃ C' : ℕ, ∀ᶠ s : Sc in adm,
-~~~
+- $( u \thinspace u^{\prime} : X )$
+
+The conclusion is
+
+$$
+\mathsf{dist} \thinspace ( \mathsf{prS} \thinspace S \thinspace u ) \thinspace ( \mathsf{prS} \thinspace S \thinspace u^{\prime} ) \le \mathsf{dist} \thinspace u \thinspace u^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lipschitz_dist_subgroupProj_le
+    (S : Subgroup Ren)
+    (u u' : X) :
+    dist (prS S u) (prS S u') ≤ dist u u'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RationalFiltrations"]
+    m1["RandomTranslates"]
+    m2["Averaging"]
+    m3["Lift"]
+    m4["GroupAverage"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Lifts.RationalFiltrations](../RationalFiltrations.lean) · [Averaging.RandomTranslates](RandomTranslates.lean) · [Lifts.Averaging](../Averaging.lean) · [LiftsAtScale.Lift](../../../../NumberFields/Effective/LiftsAtScale/Lift.lean) · [Lift.GroupAverage](../../../../NumberFields/Effective/LiftsAtScale/Lift/GroupAverage.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | NumberFields | 14 | [Averaging/FiberAtSix](FiberAtSix.lean) → [Fiber/GoodPrimeBound](../../../../NumberFields/Effective/Fiber/GoodPrimeBound.lean) |
 | Averaging.lean | 2 | [Averaging/RandomTranslates](RandomTranslates.lean) → [Lifts/Averaging](../Averaging.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

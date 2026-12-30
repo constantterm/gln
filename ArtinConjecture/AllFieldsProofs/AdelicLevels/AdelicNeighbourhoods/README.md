@@ -16,11 +16,55 @@ One exit from this directory is [Basic](Basic.lean), imported by [AdelicLevels/U
 
 [AdelicNeighbourhoods/Basic](Basic.lean) → [UnitaryWeakApproximation/Neighbourhood](../UnitaryWeakApproximation/Neighbourhood.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L153) at line 153
+## Statement of `continuous_updateAdeleOnPlaces`
 
-~~~lean
-theorem finite_over (p : ℕ) (hp : p ≠ 0) : {w : Pl E | (p : 𝓞 E) ∈ w.asIdeal}.Finite := by
-~~~
+In this directory, [AdelicNeighbourhoods.Basic](Basic.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( S : \mathsf{Set} \thinspace ( \mathsf{Pl} \thinspace E ) )$
+
+- $( \mathsf{hS} : S . \mathsf{Finite} )$
+
+$$
+( c : \mathbf{N1} . \mathsf{FiniteAdeles}_{4} \thinspace E )
+$$
+
+Here $\mathbf{N1}$ denotes `AutomorphicRepresentationsGL`.
+
+The conclusion is
+
+$$
+\mathsf{Continuous} \thinspace ( \mathsf{upd} \thinspace S \thinspace \mathsf{hS} \thinspace c )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem continuous_updateAdeleOnPlaces
+    (S : Set (Pl E))
+    (hS : S.Finite)
+    (c : AutomorphicRepresentationsGL.FiniteAdeles₄ E) :
+    Continuous (upd S hS c)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CoreHypotheses"]
+    m1["Basic"]
+    m2["AscentDescent"]
+    m3["Neighbourhood"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[TensorProduct.CoreHypotheses](../../../../Functoriality/SmallRank/Assembly/TensorProduct/CoreHypotheses.lean) · [AdelicNeighbourhoods.Basic](Basic.lean) · [UnitaryBaseChange.AscentDescent](../../../../Functoriality/SmallRank/TraceFormula/UnitaryBaseChange/AscentDescent.lean) · [UnitaryWeakApproximation.Neighbourhood](../UnitaryWeakApproximation/Neighbourhood.lean)
 
 ## Files here
 
@@ -45,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | UnitaryWeakApproximation | 1 | [AdelicNeighbourhoods/Basic](Basic.lean) → [UnitaryWeakApproximation/Neighbourhood](../UnitaryWeakApproximation/Neighbourhood.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [MaassForms/Desce
 
 [SystemsAndFrames/Main](Main.lean) → [Descent/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ApproximateFrame.lean](ApproximateFrame.lean#L99) at line 99
+## Statement of `excess_indep₃`
 
-~~~lean
-theorem near (s : Finset (Profile G)) (m : T ∈ S.v.frames) (pw : 0 < T.width) (p : 0 < δ) :
-~~~
+In this directory, [SystemsAndFrames.Lengths](Lengths.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Multiplication.lean](Multiplication.lean#L56) at line 56
+- $( i : \mathsf{Indep} \thinspace A \thinspace X )$
 
-~~~lean
-theorem nearIso (cR : R.Countable) {Y : Profile G → S.Ω.Sub Unit} (s : Finset (Profile G)) (m₂ : 1 - ψ₂.mass / w ≤ γ) (pm : 0 < 1 - ψ₁.mass / w)
-~~~
+The conclusion is
+
+$$
+\mathsf{exc} \thinspace X \thinspace A = ( 1 - \mathsf{rk} \thinspace A ) \cdot \mathsf{rk} \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem excess_indep₃
+    (i : Indep A X) :
+    exc X A = (1 - rk A) * rk X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SiteRelations"]
+    m1["Lengths"]
+    m2["Vanishing"]
+    m3["SystemKernels"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RichFields.SiteRelations](../../RichFields/SiteRelations.lean) · [SystemsAndFrames.Lengths](Lengths.lean) · [Descent.Vanishing](../Vanishing.lean) · [SystemsAndFrames.SystemKernels](SystemKernels.lean)
 
 ## Files here
 
@@ -61,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [SystemsAndFrames/Main](Main.lean) → [Descent/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

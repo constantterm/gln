@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [PCurvature/Trace
 
 [PoleReduction/Main](Main.lean) → [TraceFormula/PadicCrystal](../PadicCrystal.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `ge_one_iff`
 
-~~~lean
-theorem exists_parametrix (hq : Unital S.q) (apart : Apart S.q) (tame : S.Tame) (solvable : Solvable S) :
-~~~
+In this directory, [PoleReduction.SingularExpansions](SingularExpansions.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Parametrix.lean](Parametrix.lean#L8) at line 8
+- $\lbrace s : K \rbrace$
 
-~~~lean
-theorem parametrix (hq : Unital S.q) (apart : Apart S.q) (tame : S.Tame) (solvable : Solvable S) :
-~~~
+The conclusion is
+
+$$
+\mathsf{ev} \thinspace ( \mathsf{some} \thinspace s ) \thinspace q \in \mathsf{ge} \thinspace K \thinspace 1 \leftrightarrow q . \mathsf{IsRoot} \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ge_one_iff
+    {s : K} :
+    ev (some s) q ∈ ge K 1 ↔ q.IsRoot s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LaurentExpansion"]
+    m1["SingularExpansions"]
+    m2["FormalIntegration"]
+    m3["Parametrix"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[PoleReduction.LaurentExpansion](LaurentExpansion.lean) · [PoleReduction.SingularExpansions](SingularExpansions.lean) · [PoleReduction.FormalIntegration](FormalIntegration.lean) · [PoleReduction.Parametrix](Parametrix.lean)
 
 ## Files here
 
@@ -60,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Nuclear | 1 | [PoleReduction/Main](Main.lean) → [Nuclear/Main](../Nuclear/Main.lean) |
 | PadicCrystal.lean | 1 | [PoleReduction/Main](Main.lean) → [TraceFormula/PadicCrystal](../PadicCrystal.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

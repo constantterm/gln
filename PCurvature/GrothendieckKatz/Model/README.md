@@ -16,17 +16,57 @@ One exit from this directory is [Converse](Converse.lean), imported by [Grothend
 
 [Model/Converse](Converse.lean) → [Independence/Varieties](../Independence/Varieties.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Converse.lean](Converse.lean#L272) at line 272
+## Statement of `eq_zero_of_large_prime_mul`
 
-~~~lean
-theorem IsFundamental.matrixPCurvaturesIn (hZ : IsFundamental A Z) (hA : IsConnection A) :
-~~~
+In this directory, [Model.Converse](Converse.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FractionField.lean](FractionField.lean#L114) at line 114
+- $( R : \mathsf{Type} )$
 
-~~~lean
-theorem IsConnection.exists_genericFibre {A : Derivation k S S → Matrix ι ι S}
-~~~
+- $[ \mathsf{CommRing} \thinspace R ]$
+
+- $[ \mathbf{N1} \thinspace R ]$
+
+Here $\mathbf{N1}$ denotes `IsNoetherianRing`.
+
+The conclusion is
+
+$$
+\exists p_{0} : \mathbb{N} , \forall p \ge p_{0} , p . \mathsf{Prime} \to \forall x : R , p \cdot x = 0 \to x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_zero_of_large_prime_mul
+    (R : Type)
+    [CommRing R]
+    [IsNoetherianRing R] :
+    ∃ p₀ : ℕ, ∀ p ≥ p₀, p.Prime → ∀ x : R, p * x = 0 → x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Exists"]
+    m1["Model.Converse"]
+    m2["FractionField"]
+    m3["Contains"]
+    m4["Varieties"]
+    m5["Cover.Converse"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Model.Exists](Exists.lean) · [Model.Converse](Converse.lean) · [Model.FractionField](FractionField.lean) · [Galois.Contains](../Galois/Contains.lean) · [Independence.Varieties](../Independence/Varieties.lean) · [Cover.Converse](../Cover/Converse.lean)
 
 ## Files here
 
@@ -57,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Cover | 3 | [Model/Affine](Affine.lean) → [Cover/Generic](../Cover/Generic.lean) |
 | Independence | 3 | [Model/Converse](Converse.lean) → [Independence/Varieties](../Independence/Varieties.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

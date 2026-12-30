@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [MinusCharacter/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L4) at line 4
+## Statement of `nat_ne_bot`
 
-~~~lean
-theorem ArtinGalois.AutomorphyLiftingGlobalData.globMinus_holds : ArtinGalois.AutomorphyLiftingGlobalData.GlobMinus := by
-~~~
+In this directory, [MinusCharacter.PlaceRepresentatives](PlaceRepresentatives.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GlobalCharacter.lean](GlobalCharacter.lean#L34) at line 34
+- $( P_{0} : \mathsf{Ideal} \thinspace \mathsf{Zb} )$
 
-~~~lean
-theorem main (p : ℕ) [hp : Fact p.Prime] (p2 : p ≠ 2) (F E K : Fld) [FiniteDimensional ℚ K] (hFE : F ≤ E)
-~~~
+- $( \mathsf{hm} : P_{0} . \mathsf{IsMaximal} )$
+
+The conclusion is
+
+$$
+\exists n : \mathbb{N} , n \ne 0 \land ( n : \mathsf{Zb} ) \in P_{0}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nat_ne_bot
+    (P₀ : Ideal Zb)
+    (hm : P₀.IsMaximal) :
+    ∃ n : ℕ, n ≠ 0 ∧ (n : Zb) ∈ P₀
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RealSubfield"]
+    m1["PlaceRepresentatives"]
+    m2["SmallExtensions"]
+    m3["GlobalCharacter"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[MinusCharacter.RealSubfield](RealSubfield.lean) · [MinusCharacter.PlaceRepresentatives](PlaceRepresentatives.lean) · [PolarisedDeformations.SmallExtensions](../../../../Functoriality/SmallRank/GaloisRepresentations/PolarisedDeformations/SmallExtensions.lean) · [MinusCharacter.GlobalCharacter](GlobalCharacter.lean)
 
 ## Files here
 
@@ -58,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [MinusCharacter/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

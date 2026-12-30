@@ -16,17 +16,52 @@ One exit from this directory is [Mean](Mean.lean), imported by [LFunctions/MeanV
 
 [CoefficientwiseIntegrals/Mean](Mean.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Mean.lean](Mean.lean#L139) at line 139
+## Statement of `tr_add`
 
-~~~lean
-theorem meanIntN_holds : MeanIntN := by
-~~~
+In this directory, [CoefficientwiseIntegrals.TruncatedData](TruncatedData.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Truncation.lean](Truncation.lean#L26) at line 26
+- $( t : \mathbb{N} )$
 
-~~~lean
-theorem truncN_holds : TruncN := by
-~~~
+- $( a \thinspace a^{\prime} : P . P \to \mathbb{C} )$
+
+The conclusion is
+
+$$
+\mathsf{tr} \thinspace t \thinspace ( a + a^{\prime} ) = \mathsf{tr} \thinspace t \thinspace a + \mathsf{tr} \thinspace t \thinspace a^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tr_add
+    (t : ℕ)
+    (a a' : P.P → ℂ) :
+    tr t (a + a') = tr t a + tr t a'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["TruncatedData"]
+    m2["CoefficientwiseIntegrals"]
+    m3["Truncation"]
+    m4["Product"]
+    m5["MeanUnderIntegral"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [CoefficientwiseIntegrals.TruncatedData](TruncatedData.lean) · [MeanValueTheory.CoefficientwiseIntegrals](../../Statements/MeanValueTheory/CoefficientwiseIntegrals.lean) · [CoefficientwiseIntegrals.Truncation](Truncation.lean) · [CoefficientwiseIntegrals.Product](Product.lean) · [MeanValues.MeanUnderIntegral](../MeanValues/MeanUnderIntegral.lean)
 
 ## Files here
 
@@ -58,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MeanValueAssembly | 2 | [CoefficientwiseIntegrals/Mean](Mean.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) |
 | Insertion | 1 | [CoefficientwiseIntegrals/TruncatedData](TruncatedData.lean) → [Insertion/SeriesEvaluation](../Insertion/SeriesEvaluation.lean) |
 | MeanValues | 1 | [CoefficientwiseIntegrals/TruncatedData](TruncatedData.lean) → [MeanValues/MeanUnderIntegral](../MeanValues/MeanUnderIntegral.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

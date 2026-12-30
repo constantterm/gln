@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [RankTwo/Points/T
 
 [Ruled/Main](Main.lean) → [Points/TypicalPrime](../TypicalPrime.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L118) at line 118
+## Statement of `Ruled.fill_prod`
 
-~~~lean
-theorem typical_ruled {τ : Scale} {L : Lin} [World L] [Sheaves L] [Places L] {W : AllFields τ L} {Y : Coordinate W} {R : S.Realises Y} (s : Symmetries R)
-~~~
+In this directory, [Ruled.FibreCuts](FibreCuts.lean#L11) gives the following theorem. Section variables and instances remain in scope.
 
-From [Twist.lean](Twist.lean#L31) at line 31
+The conclusion is
 
-~~~lean
-theorem Sample.Ruled.mirror (h : Q.Ruled w) (g : Q.IsGeneric w) : (Q.twist (.mirror S)).Ruled w := fun i m p =>
-~~~
+$$
+( S . \mathsf{prod} \thinspace s ) . \mathsf{fill} \thinspace S . \mathsf{const} = S . \mathsf{prod} \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Ruled.fill_prod :
+    (S.prod s).fill S.const = S.prod s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SystemLattices"]
+    m1["FibreCuts"]
+    m2["Systems"]
+    m3["Basic"]
+    m4["Main"]
+    m5["GenericRulings"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Values.SystemLattices](../Values/SystemLattices.lean) · [Ruled.FibreCuts](FibreCuts.lean) · [Cut.Systems](../../../MaassForms/Variety/Cut/Systems.lean) · [Cuts.Basic](../../Foundations/Cuts/Basic.lean) · [Ruled.Main](Main.lean) · [Generic.GenericRulings](../../Heights/Frames/Exact/Filters/Generic/GenericRulings.lean)
 
 ## Files here
 
@@ -63,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Defs.lean | 1 | [Ruled/Defs](Defs.lean) → [Points/Defs](../Defs.lean) |
 | Descent | 1 | [Ruled/Twist](Twist.lean) → [GeneratingCut/Main](../../Descent/Sides/Rectangles/GeneratingCut/Main.lean) |
 | Legs | 1 | [Ruled/Twist](Twist.lean) → [Legs/Main](../Legs/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

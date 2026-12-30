@@ -16,17 +16,45 @@ One exit from this directory is [Lefschetz/Main](Lefschetz/Main.lean), imported 
 
 [Lefschetz/Main](Lefschetz/Main.lean) → [Assembly/PatchedChains](../../Assembly/PatchedChains.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Lefschetz/Main.lean](Lefschetz/Main.lean#L10) at line 10
+## Statement of `exists_compl`
 
-~~~lean
-theorem TraceOperator.congruence (H : TraceOperator p κ) (h2 : p ≠ 2) : TraceCongruence p κ := by
-~~~
+In this subtree, [KTheory.IdempotentSemiring](KTheory/IdempotentSemiring.lean#L114) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TraceTheorem/Statements.lean](TraceTheorem/Statements.lean#L8) at line 8
+- $( a : V \thinspace R )$
 
-~~~lean
-def TraceOperator : Prop :=
-~~~
+The conclusion is
+
+$$
+\exists ( b : V \thinspace R ) \thinspace ( n : \mathbb{N} ) , a + b = n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_compl
+    (a : V R) :
+    ∃ (b : V R) (n : ℕ), a + b = n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["IdempotentSemiring"]
+    m2["CocycleLineBundles"]
+    m3["MilnorSquares"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[KTheory.Defs](KTheory/Defs.lean) · [KTheory.IdempotentSemiring](KTheory/IdempotentSemiring.lean) · [KTheory.CocycleLineBundles](KTheory/CocycleLineBundles.lean) · [KTheory.MilnorSquares](KTheory/MilnorSquares.lean)
 
 ## Subdirectories
 
@@ -69,5 +97,3 @@ def TraceOperator : Prop :=
 | SphereSpectrum | 4 | [Lefschetz/LayerCongruence](Lefschetz/LayerCongruence.lean) → [SphereSpectrum/Join](../../SphereSpectrum/Join.lean) |
 | Lifts | 2 | [Lefschetz/LayerDefs](Lefschetz/LayerDefs.lean) → [Lifts/WordSequenceDefs](../../Lifts/WordSequenceDefs.lean) |
 | Assembly | 1 | [Lefschetz/Main](Lefschetz/Main.lean) → [Assembly/PatchedChains](../../Assembly/PatchedChains.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

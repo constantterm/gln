@@ -16,17 +16,50 @@ One exit from this directory is [Ambient/CompleteLength](Ambient/CompleteLength.
 
 [Ambient/CompleteLength](Ambient/CompleteLength.lean) → [Model/Defs](../MainTheorem/Model/Defs.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Ambient/CompleteLength.lean](Ambient/CompleteLength.lean#L139) at line 139
+## Statement of `familySpan_le`
 
-~~~lean
-theorem exists_retraction {X : Spaces Kᵐᵒᵖ} (φ : X ⟶ free K ι) [Mono φ] : ∃ p, φ ≫ p = 𝟙 _ := by
-~~~
+In this subtree, [Matching.UltrapowerDescent](Matching/UltrapowerDescent.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Growth/Main.lean](Growth/Main.lean#L137) at line 137
+- $\lbrace v : \kappa \to \iota \to K \rbrace$
 
-~~~lean
-theorem IsUniform.rates (u : IsUniform X) (fibre : X.vol X.H < X.vol (X.H + seg φ)) (pos : 0 < ε) : ∃ δ > 0, ∃ n₀ > 0, ∀ δ' > 0, ∃ e : ℕ, ∀ n ≥ n₀, ∀ p > 0,
-~~~
+- $\lbrace X \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{sp} \thinspace v \le X \leftrightarrow \forall a , v \thinspace a \in X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem familySpan_le
+    {v : κ → ι → K}
+    {X} :
+    sp v ≤ X ↔ ∀ a, v a ∈ X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["UltrapowerDescent"]
+    m2["JoinExistence"]
+    m3["Descent"]
+    m4["KernelBound"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Matching.Defs](Matching/Defs.lean) · [Matching.UltrapowerDescent](Matching/UltrapowerDescent.lean) · [Matching.JoinExistence](Matching/JoinExistence.lean) · [Pigeonhole.Descent](../Sheaf/Pigeonhole/Descent.lean) · [Matching.KernelBound](Matching/KernelBound.lean)
 
 ## Subdirectories
 
@@ -66,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MainTheorem | 30 | [Ambient/CompleteLength](Ambient/CompleteLength.lean) → [Model/Defs](../MainTheorem/Model/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

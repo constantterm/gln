@@ -16,17 +16,47 @@ One exit from this directory is [AveragingLengths](AveragingLengths.lean), impor
 
 [RegularityAlongPolarisation/AveragingLengths](AveragingLengths.lean) → [SheafSequences/SecondAveraging](../SheafSequences/SecondAveraging.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [AveragingLengths.lean](AveragingLengths.lean#L56) at line 56
+## Statement of `dom`
 
-~~~lean
-theorem exists_gauged (d least : ℕ) [NeZero d] (lag : ℕ → ℕ := fun _ => 0) : ∃ (N o : ℕ) (c₀ : ℝ), (0 ≤ c₀ ∧ least ≤ o) ∧ ∀ᶠ k : ℕ in atTop, ∀ K ≥ N, ∃ (N' N₁ : ℕ) (C C₁ : ℝ≥0), 0 < N' ∧
-~~~
+In this directory, [RegularityAlongPolarisation.LatticeCornerComparison](LatticeCornerComparison.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L150) at line 150
+- $( i )$
 
-~~~lean
-theorem exists_measures (b : ℕ) : ∃ (N : ℕ) (C : ℝ≥0), b + 3 + 3 * d ≤ N ∧ ∀ {P : Type} [Divisors P] {X : Summit.Model P d} {H : (convex P).Convex},
-~~~
+The conclusion is
+
+$$
+( \mathsf{eighth} \thinspace H ) . 1 \in \mathsf{Deg} \thinspace ( S . h \thinspace i )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dom
+    (i) :
+    (eighth H).1 ∈ Deg (S.h i)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KernelEnvelope"]
+    m1["LatticeCornerComparison"]
+    m2["RegularQuotients"]
+    m3["AveragingLengths"]
+    m4["MultipleCovers"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[RegularityAlongPolarisation.KernelEnvelope](KernelEnvelope.lean) · [RegularityAlongPolarisation.LatticeCornerComparison](LatticeCornerComparison.lean) · [Thickening.RegularQuotients](../../Local/Subquotient/Thickening/RegularQuotients.lean) · [RegularityAlongPolarisation.AveragingLengths](AveragingLengths.lean) · [SheafSequences.MultipleCovers](../SheafSequences/MultipleCovers.lean)
 
 ## Files here
 
@@ -77,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Cone | 3 | [RegularityAlongPolarisation/Main](Main.lean) → [Cone/SecondHullLinearGaps](../Cone/SecondHullLinearGaps.lean) |
 | IteratedAveraging | 3 | [RegularityAlongPolarisation/FreeDoubledCover](FreeDoubledCover.lean) → [IteratedAveraging/FirstCorners](../IteratedAveraging/FirstCorners.lean) |
 | MultipleCovers | 1 | [RegularityAlongPolarisation/RegularLattices](RegularLattices.lean) → [MultipleCovers/LatticeIntersections](../MultipleCovers/LatticeIntersections.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [BaseChange/Gener
 
 [NormFibre/Main](Main.lean) → [GenericPoints/Fibre](../../../AllFields/BaseChange/GenericPoints/Fibre.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L294) at line 294
+## Statement of `lin_add`
 
-~~~lean
-theorem fibre_cutsLink (h : IsTowerLayer S ψ ξ) (h𝔭 : IsTowerLayerLink S ψ 𝔭) (l : IsLayer ψ n ψ') (hS' : (S.above l.le).HasSplitArtinAndInjectiveUnits) :
-~~~
+In this directory, [NormFibre.LinearCuts](LinearCuts.lean#L156) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LinearCuts.lean](LinearCuts.lean#L180) at line 180
+- $( a \thinspace b : \mathsf{Iwasawa} \thinspace K \thinspace \Gamma )$
 
-~~~lean
-theorem cuts_of_linear {G₀ : Set Γ} {r : ℕ} {π : Fin r → Γ →* Multiplicative ℤ_[p]} {φ : Multiplicative (Fin r → ℤ_[p]) →ₜ* Γ}
-~~~
+The conclusion is
+
+$$
+\mathsf{lin} \thinspace \pi \thinspace ( a + b ) = \mathsf{lin} \thinspace \pi \thinspace a + \mathsf{lin} \thinspace \pi \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lin_add
+    (a b : Iwasawa K Γ) :
+    lin π (a + b) = lin π a + lin π b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PointsAndMoments"]
+    m1["LinearCuts"]
+    m2["IntersectionLength.Main"]
+    m3["NormFibre.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Monodromy.PointsAndMoments](../../../AllFields/Monodromy/PointsAndMoments.lean) · [NormFibre.LinearCuts](LinearCuts.lean) · [IntersectionLength.Main](../../../AllFields/BaseChange/IntersectionLength/Main.lean) · [NormFibre.Main](Main.lean)
 
 ## Files here
 
@@ -52,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [NormFibre/Main](Main.lean) → [GenericPoints/Fibre](../../../AllFields/BaseChange/GenericPoints/Fibre.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

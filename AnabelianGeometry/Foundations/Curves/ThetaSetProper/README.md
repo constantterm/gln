@@ -16,17 +16,49 @@ One exit from this directory is [Statements](Statements.lean), imported by [Curv
 
 [ThetaSetProper/Statements](Statements.lean) → [ExactForms/LaurentExpansion](../ExactForms/LaurentExpansion.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L87) at line 87
+## Statement of `hOut_of_leaves`
 
-~~~lean
-theorem hOut_of_leaves (h : HLeaves) : ThetaSetProper := by
-~~~
+In this directory, [ThetaSetProper.Statements](Statements.lean#L87) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ThetaNonzeroToPoints.lean](ThetaNonzeroToPoints.lean#L67) at line 67
+- $( h : \mathsf{HLeaves} )$
 
-~~~lean
-theorem pointsOfThetaNeZero_of_det_ne_zero (hpb : ExistsUniquePBasisCoords) (hu : ExistsCoordsAndExpansions) (htw : TwistedDetNeZero) (hev : EvaluatedDetNeZero)
-~~~
+The conclusion is
+
+$$
+\mathsf{ThetaSetProper}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hOut_of_leaves
+    (h : HLeaves) :
+    ThetaSetProper
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FormsCartierOperator"]
+    m1["Statements"]
+    m2["ExactFormsDefs"]
+    m3["LaurentExpansion"]
+    m4["Main"]
+    m5["PBasisJets"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[OrdinaryCover.FormsCartierOperator](../../Ordinarity/OrdinaryCover/FormsCartierOperator.lean) · [ThetaSetProper.Statements](Statements.lean) · [OddCharacteristic.ExactFormsDefs](../OddCharacteristic/ExactFormsDefs.lean) · [ExactForms.LaurentExpansion](../ExactForms/LaurentExpansion.lean) · [WiebeTheorem.Main](../../Algebra/WiebeTheorem/Main.lean) · [LogarithmicForms.PBasisJets](../LogarithmicForms/PBasisJets.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FrobeniusExpansions | 3 | [ThetaSetProper/ThetaNonzeroToPoints](ThetaNonzeroToPoints.lean) → [FrobeniusExpansions/Main](../FrobeniusExpansions/Main.lean) |
 | RegularDifferentials | 2 | [ThetaSetProper/Statements](Statements.lean) → [RegularDifferentials/RegularAtPlace](../RegularDifferentials/RegularAtPlace.lean) |
 | DegreeZeroClasses | 1 | [ThetaSetProper/Main](Main.lean) → [DegreeZeroClasses/Main](../DegreeZeroClasses/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

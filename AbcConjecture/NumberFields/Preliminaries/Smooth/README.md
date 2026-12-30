@@ -16,17 +16,43 @@ One exit from this directory is [PrincipalCover](PrincipalCover.lean), imported 
 
 [Smooth/PrincipalCover](PrincipalCover.lean) → [ThetaCone/Construction](../../ThetaHeights/ThetaCone/Construction.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PrincipalCover.lean](PrincipalCover.lean#L156) at line 156
+## Statement of `le_splittingIdeal`
 
-~~~lean
-theorem etale_aeval_away_of_frames {A R C ι σ Φ : Type*} [CommRing A] [CommRing R] [CommRing C]
-~~~
+In this directory, [Smooth.SplittingIdeal](SplittingIdeal.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CramerDifferential.lean](CramerDifferential.lean#L51) at line 51
+- $( I : \mathsf{Ideal} \thinspace S )$
 
-~~~lean
-theorem smul_kaehlerDifferential_eq_sum_of_jacobian {Θ : Type*} [Algebra.FormallySmooth A B]
-~~~
+The conclusion is
+
+$$
+I \le \mathsf{splittingIdeal} \thinspace P \thinspace I
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_splittingIdeal
+    (I : Ideal S) :
+    I ≤ splittingIdeal P I
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SplittingIdeal"]
+    m1["SplittingCriterion"]
+    m2["SmoothOfDerivations"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[Smooth.SplittingIdeal](SplittingIdeal.lean) · [Smooth.SplittingCriterion](SplittingCriterion.lean) · [Smooth.SmoothOfDerivations](SmoothOfDerivations.lean)
 
 ## Files here
 
@@ -67,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ThetaHeights | 7 | [Smooth/CramerDifferential](CramerDifferential.lean) → [ThetaCone/Construction](../../ThetaHeights/ThetaCone/Construction.lean) |
 | Projective | 5 | [Smooth/CramerDifferential](CramerDifferential.lean) → [Projective/Smooth](../Projective/Smooth.lean) |
 | SpreadingOut | 1 | [Smooth/JacobianForm](JacobianForm.lean) → [SpreadingOut/IntegralChart](../SpreadingOut/IntegralChart.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [DegreeCharacter](DegreeCharacter.lean), importe
 
 [SlopeDecomposition/DegreeCharacter](DegreeCharacter.lean) → [SpectralSide/SatakeAtPlace](../../TraceFormula/SpectralSide/SatakeAtPlace.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DegreeCharacter.lean](DegreeCharacter.lean#L149) at line 149
+## Statement of `chr`
 
-~~~lean
-theorem deg (h : IsAdmissibleCurveCoordinates C ka S) {e : ℕ} (he : 1 ≤ e) (n : ℕ+) : ∃ d : ConstantExtensionFixingSubgroup C e →* Multiplicative (ZMod n), Function.Surjective d ∧ IsOpen (d.ker : Set (C…
-~~~
+In this directory, [SlopeDecomposition.DegreeCharacter](DegreeCharacter.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L90) at line 90
+- $( h : \mathbf{N1} \thinspace C \thinspace \mathsf{ka} \thinspace S )$
 
-~~~lean
-theorem j8b_holds : J8b := by
-~~~
+Here $\mathbf{N1}$ denotes `IsAdmissibleCurveCoordinates`.
+
+The conclusion is
+
+$$
+\mathsf{CharP} \thinspace \mathsf{ka} \thinspace C . p \land \mathsf{CharP} \thinspace K \thinspace C . p \land 1 \le C . f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem chr
+    (h : IsAdmissibleCurveCoordinates C ka S) :
+    CharP ka C.p ∧ CharP K C.p ∧ 1 ≤ C.f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrobeniusPoints"]
+    m1["DegreeCharacter"]
+    m2["AutomorphismGroupCompact"]
+    m3["FrobeniusLift"]
+    m4["Main"]
+    m5["SatakeAtPlace"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SlopeDecomposition.FrobeniusPoints](FrobeniusPoints.lean) · [SlopeDecomposition.DegreeCharacter](DegreeCharacter.lean) · [LevelZeroDatum.AutomorphismGroupCompact](../../FundamentalGroups/LevelZeroDatum/AutomorphismGroupCompact.lean) · [ConstantExtensions.FrobeniusLift](../../FieldTheory/ConstantExtensions/FrobeniusLift.lean) · [SlopeDecomposition.Main](Main.lean) · [SpectralSide.SatakeAtPlace](../../TraceFormula/SpectralSide/SatakeAtPlace.lean)
 
 ## Files here
 
@@ -65,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RepresentationTheory | 2 | [SlopeDecomposition/FrobeniusPoints](FrobeniusPoints.lean) → [TraceDivisibility/Part04](../../RepresentationTheory/TraceDivisibility/Part04.lean) |
 | VirtualRepresentations | 2 | [SlopeDecomposition/Main](Main.lean) → [VirtualRepresentations/DegreeOneElement](../VirtualRepresentations/DegreeOneElement.lean) |
 | BigMonodromy | 1 | [SlopeDecomposition/DegreeCharacter](DegreeCharacter.lean) → [BigMonodromy/ArtinSchreier](../BigMonodromy/ArtinSchreier.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

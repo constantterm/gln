@@ -16,17 +16,51 @@ One exit from this directory is [KernelExchange](KernelExchange.lean), imported 
 
 [CapelliEigenvalues/KernelExchange](KernelExchange.lean) → [ConvolutionOperators/AdjointKernel](../ConvolutionOperators/AdjointKernel.lean) → … 3 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [KernelExchange.lean](KernelExchange.lean#L92) at line 92
+## Statement of `infPart_infEmbedding_eq_self`
 
-~~~lean
-theorem exch {κ₁ κ₁' κ₂ κ₂' : Mx n 𝕜 → ℂ} (h₁ : IsSmoothCompactSupportKernel κ₁) (h₁' : IsSmoothCompactSupportKernel κ₁') (h₂ : IsSmoothCompactSupportKernel κ₂) (t₁ : Tr μ D κ₁ κ₁') (t₂ : Tr μ D κ₂ κ₂')
-~~~
+In this directory, [CapelliEigenvalues.PlaceEmbedding](PlaceEmbedding.lean#L65) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PlaceEmbedding.lean](PlaceEmbedding.lean#L115) at line 115
+- $( x : \mathsf{EE} \thinspace k )$
 
-~~~lean
-theorem continuous_placeInclusion_generalLinear (A : UniformInfinitePlaces k 𝕜 ι) (i : ι) : Continuous (A.infinitePlaceEmbedding₃ i : GL (Fin n) 𝕜 → GL (Fin n) (EE k)) :=
-~~~
+Here $\mathbf{N1}$ denotes `infiniteInclusion`.
+
+The conclusion is
+
+$$
+\mathsf{pinf} \thinspace ( \mathbf{N1} \thinspace x ) = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem infPart_infEmbedding_eq_self
+    (x : EE k) :
+    pinf (infiniteInclusion x) = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TransposeOperator"]
+    m1["PlaceEmbedding"]
+    m2["MatrixEntries"]
+    m3["KernelExchange"]
+    m4["Functional<br/>EquationTransfer"]
+    m5["Twist"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[CapelliEigenvalues.TransposeOperator](TransposeOperator.lean) · [CapelliEigenvalues.PlaceEmbedding](PlaceEmbedding.lean) · [AdelicGroup.MatrixEntries](../../../AdelicAnalysis/AdelicGroup/MatrixEntries.lean) · [CapelliEigenvalues.KernelExchange](KernelExchange.lean) · [ModelLemmas.FunctionalEquationTransfer](../ModelLemmas/FunctionalEquationTransfer.lean) · [LocalParameter.Twist](../../../ArchimedeanParameters/LocalParameter/Twist.lean)
 
 ## Files here
 
@@ -68,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunctions | 5 | [CapelliEigenvalues/KernelExchange](KernelExchange.lean) → [FunctionalEquationKernels/OnePlace](../../LFunctions/FunctionalEquationKernels/OnePlace.lean) |
 | InducedPairing | 3 | [CapelliEigenvalues/TestFunctions](TestFunctions.lean) → [InducedPairing/Bound](../InducedPairing/Bound.lean) |
 | ArchimedeanConverse | 2 | [CapelliEigenvalues/PlaceEmbedding](PlaceEmbedding.lean) → [Approximation/LogarithmicHeight](../../../ArchimedeanConverse/Approximation/LogarithmicHeight.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

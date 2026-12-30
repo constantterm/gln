@@ -16,17 +16,47 @@ One exit from this directory is [FourierCoefficients/Part05](FourierCoefficients
 
 [FourierCoefficients/Part05](FourierCoefficients/Part05.lean) → [HeckeOperators/CosetRepresentatives](../EigenvectorFromZeros/HeckeOperators/CosetRepresentatives.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FourierCoefficients/Part05.lean](FourierCoefficients/Part05.lean#L18) at line 18
+## Statement of `blk_add`
 
-~~~lean
-theorem main : SymmetricFunctions.St_cos → St_co1 → CoefficientSatakeParameters := by
-~~~
+In this directory, [MirabolicExpansion.Part02](Part02.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FourierCoefficients/OneStep.lean](FourierCoefficients/OneStep.lean#L140) at line 140
+- $( x \thinspace y : \mathsf{Blk} \thinspace n \thinspace i \to A )$
 
-~~~lean
-theorem main : AdelicAnalysis.St_psi → AdelicAnalysis.St_avg → ReductionTheory.St_mat → St_co1 := by
-~~~
+The conclusion is
+
+$$
+\mathsf{blk} \thinspace ( x + y ) = \mathsf{blk} \thinspace x + \mathsf{blk} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem blk_add
+    (x y : Blk n i → A) :
+    blk (x + y) = blk x + blk y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AveragingRules"]
+    m1["Part02"]
+    m2["Part01"]
+    m3["NestedRadicals"]
+    m4["GlobalCuspidality"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[MirabolicExpansion.AveragingRules](AveragingRules.lean) · [MirabolicExpansion.Part02](Part02.lean) · [MirabolicExpansion.Part01](Part01.lean) · [ConstantTerms.NestedRadicals](../GodementJacquet/ConstantTerms/NestedRadicals.lean) · [SupercuspidalType.GlobalCuspidality](../ConverseTheoremPreliminaries/SupercuspidalType/GlobalCuspidality.lean)
 
 ## Subdirectories
 
@@ -74,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EisensteinSums | 9 | [Factorization/Main](Factorization/Main.lean) → [Shintani/CoefficientFactorisation](../EisensteinSums/Shintani/CoefficientFactorisation.lean) |
 | LocalZetaFunction | 8 | [MirabolicExpansion/BasePointTorusElement](BasePointTorusElement.lean) → [Characters/PrimePowerOrder](../LocalZetaFunction/Characters/PrimePowerOrder.lean) |
 | ConverseTheoremPreliminaries | 5 | [Factorization/MaximalCompact](Factorization/MaximalCompact.lean) → [Places/AdditiveCharacterConductor](../ConverseTheoremPreliminaries/Places/AdditiveCharacterConductor.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

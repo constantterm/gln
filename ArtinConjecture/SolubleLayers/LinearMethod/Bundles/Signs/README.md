@@ -16,17 +16,51 @@ One exit from this directory is [AnticyclotomicSystem](AnticyclotomicSystem.lean
 
 [Signs/AnticyclotomicSystem](AnticyclotomicSystem.lean) → [Residual/KuriharaParity](../Residual/KuriharaParity.lean) → … 16 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AnticyclotomicSystem.lean](AnticyclotomicSystem.lean#L97) at line 97
+## Statement of `sl_surj`
 
-~~~lean
-theorem Fine.rank (h : Fine X w ⊤) (h2 : (2 : κ) ≠ 0) (s : Suf X ⊤ Q) :
-~~~
+In this directory, [Signs.GramDeterminant](GramDeterminant.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LagrangianBlocks.lean](LagrangianBlocks.lean#L162) at line 162
+- $( h : \mathsf{IsVec} \thinspace w )$
 
-~~~lean
-theorem finrank_split (h2 : (2 : κ) ≠ 0) (χ : Bool → G →* κ) {σ : G} (hσ : σ ≠ 1) (h0 : ∀ g, χ false g = 1) (h1 : ∀ g ≠ 1, χ true g = -1)
-~~~
+- $( n : \mathsf{phi} \thinspace w \thinspace x \ne 0 )$
+
+- $( y )$
+
+The conclusion is
+
+$$
+\exists v \in \mathsf{space} \thinspace w , \mathsf{sl} \thinspace x \thinspace v = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sl_surj
+    (h : IsVec w)
+    (n : phi w x ≠ 0)
+    (y) :
+    ∃ v ∈ space w, sl x v = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ShortestGauge"]
+    m1["GramDeterminant"]
+    m2["SignedPermutations"]
+    m3["LagrangianBlocks"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Bundles.ShortestGauge](../ShortestGauge.lean) · [Signs.GramDeterminant](GramDeterminant.lean) · [PluckerCharts.SignedPermutations](../../../Algebra/PluckerCharts/SignedPermutations.lean) · [Signs.LagrangianBlocks](LagrangianBlocks.lean)
 
 ## Files here
 
@@ -61,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Residual | 7 | [Signs/AnticyclotomicSystem](AnticyclotomicSystem.lean) → [Residual/KuriharaParity](../Residual/KuriharaParity.lean) |
 | Signs.lean | 1 | [Signs/Gluing](Gluing.lean) → [Bundles/Signs](../Signs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

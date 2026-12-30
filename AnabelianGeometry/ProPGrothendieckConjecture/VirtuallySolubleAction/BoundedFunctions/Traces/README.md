@@ -16,17 +16,49 @@ One exit from this directory is [Representation](Representation.lean), imported 
 
 [Traces/Representation](Representation.lean) → [VirtuallySolubleAction/Main](../../Main.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Representation.lean](Representation.lean#L38) at line 38
+## Statement of `mem_stepAnnihilator`
 
-~~~lean
-theorem tr_of (_ : BoundedFunctionRingProperties) (rm : NormalSubgroupsSpanOnConstituents) : CommutatorsUnipotentOfSubtorus := by
-~~~
+In this directory, [Traces.DualNumbers](DualNumbers.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InvariantTraces.lean](InvariantTraces.lean#L19) at line 19
+- $\lbrace a \rbrace$
 
-~~~lean
-theorem movingPartHasNonzeroTrace_of_hypotheses (bf : BoundedFunctionRingProperties) (_ : SpansStabiliseUniformly) (ul : CommonConstituentsAreRare) (tr : CommutatorsUnipotentOfSubtorus) (a0 : A0) (jz : …
-~~~
+Here $\mathbf{N1}$ denotes `stepAnnihilator`.
+
+The conclusion is
+
+$$
+a \in \mathbf{N1} \thinspace R \thinspace S^{\prime} \thinspace S \leftrightarrow a \in R \land \forall c \in S , a \thinspace c \in S^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_stepAnnihilator
+    {a} :
+    a ∈ stepAnnihilator R S' S ↔ a ∈ R ∧ ∀ c ∈ S, a c ∈ S'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BoundedFunctions"]
+    m1["DualNumbers"]
+    m2["StabiliserMonoid"]
+    m3["StabiliserAutomorphisms"]
+    m4["Part01"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Statements.BoundedFunctions](../../Statements/BoundedFunctions.lean) · [Traces.DualNumbers](DualNumbers.lean) · [Traces.StabiliserMonoid](StabiliserMonoid.lean) · [Traces.StabiliserAutomorphisms](StabiliserAutomorphisms.lean) · [Cocycles.Part01](../Cocycles/Part01.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InfiniteGeometricImage | 2 | [Traces/Representation](Representation.lean) → [DerivedGroup/CocyclesOverFlat](../../../InfiniteGeometricImage/WeightsOfLogarithms/DerivedGroup/CocyclesOverFlat.lean) |
 | JumpDivisors | 1 | [Traces/UnipotentMaps](UnipotentMaps.lean) → [JumpDivisors/DivisorTraces](../../JumpDivisors/DivisorTraces.lean) |
 | TriangularCocycles | 1 | [Traces/UnipotentMaps](UnipotentMaps.lean) → [KernelHomology/Reduction](../../TriangularCocycles/KernelHomology/Reduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,55 @@ One exit from this directory is [MirabolicCentreCosets](MirabolicCentreCosets.le
 
 [Approximation/MirabolicCentreCosets](MirabolicCentreCosets.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [MirabolicCentreCosets.lean](MirabolicCentreCosets.lean#L12) at line 12
+## Statement of `centreMirabolicSet_of_trivialOnSet`
 
-~~~lean
-theorem main : AdelicBasicFactsHold → AdelicAnalysis.St_cmp → St_inv → MirabolicWeakApproximation → AutomorphicGluingAgreement := by
-~~~
+In this directory, [Approximation.Uniqueness](Uniqueness.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwoPlacesOverOnePrime.lean](TwoPlacesOverOnePrime.lean#L29) at line 29
+- $\lbrace S : \mathsf{Finset} \thinspace ( \mathsf{Pl} \thinspace k ) \rbrace$
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → NumberFieldPlaces.St_q3 → EigenvectorFromZeros.St_two := by
-~~~
+- $\lbrace g : G \thinspace k \thinspace ( m + 1 ) \rbrace$
+
+- $( \mathsf{hg} : g \in \mathsf{Y1} \thinspace S )$
+
+Here $\mathbf{N1}$ denotes `CentreMirabolicLocus`.
+
+The conclusion is
+
+$$
+g \in \mathbf{N1} \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem centreMirabolicSet_of_trivialOnSet
+    {S : Finset (Pl k)}
+    {g : G k (m + 1)}
+    (hg : g ∈ Y1 S) :
+    g ∈ CentreMirabolicLocus S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HeckeOnWhittaker"]
+    m1["Uniqueness"]
+    m2["ColumnLemmas"]
+    m3["Expansion"]
+    m4["Volume"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[EigenvectorFromZeros.HeckeOnWhittaker](../../../EigenvectorFromZeros/HeckeOnWhittaker.lean) · [Approximation.Uniqueness](Uniqueness.lean) · [Gluing.ColumnLemmas](../Gluing/ColumnLemmas.lean) · [WhittakerSupport.Expansion](../WhittakerSupport/Expansion.lean) · [BandIdentity.Volume](../BandIdentity/Volume.lean)
 
 ## Files here
 
@@ -61,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryPlace | 3 | [Approximation/MirabolicCentreCosets](MirabolicCentreCosets.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | BandIdentity | 1 | [Approximation/Uniqueness](Uniqueness.lean) → [BandIdentity/Volume](../BandIdentity/Volume.lean) |
 | WhittakerSupport | 1 | [Approximation/Uniqueness](Uniqueness.lean) → [WhittakerSupport/Expansion](../WhittakerSupport/Expansion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

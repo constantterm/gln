@@ -16,17 +16,55 @@ One exit from this directory is [BlockDiagonal](BlockDiagonal.lean), imported by
 
 [UniformBounds/BlockDiagonal](BlockDiagonal.lean) → [Assembly/UniformBound](../Assembly/UniformBound.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [BlockDiagonal.lean](BlockDiagonal.lean#L136) at line 136
+## Statement of `eval_homogenization_eq_zero`
 
-~~~lean
-theorem blockDiagonal_mem_anti_iff {τ : Fin j → Pt g} (h : ∀ i, τ i ∈ siegel g) (Y : Fin j → Mat g ℝ) :
-~~~
+In this directory, [UniformBounds.ConeIdealTree](ConeIdealTree.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L81) at line 81
+- $\lbrace c_{0} : \kappa \rbrace$
 
-~~~lean
-theorem top : FibrePowerConclusion := by
-~~~
+- $\lbrace f : \mathsf{MvPolynomial} \thinspace \kappa \thinspace \mathbb{C} \rbrace$
+
+- $( h : f \in F . \mathsf{aff} \thinspace \theta \thinspace c_{0} \thinspace Y )$
+
+The conclusion is
+
+$$
+\forall \tau \in Y , \mathsf{eval} \thinspace ( \theta \thinspace \tau ) \thinspace ( \mathsf{hm} \thinspace c_{0} \thinspace f ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eval_homogenization_eq_zero
+    {c₀ : κ}
+    {f : MvPolynomial κ ℂ}
+    (h : f ∈ F.aff θ c₀ Y) :
+    ∀ τ ∈ Y, eval (θ τ) (hm c₀ f) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FibrePowerStatements"]
+    m1["ConeIdealTree"]
+    m2["Arcs"]
+    m3["Defs"]
+    m4["UniformBound"]
+    m5["ComponentsDegreeBounds"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[UniformBounds.FibrePowerStatements](FibrePowerStatements.lean) · [UniformBounds.ConeIdealTree](ConeIdealTree.lean) · [Reduction.Arcs](../../Modular/Reduction/Arcs.lean) · [Relations.Defs](../../ModularEffective/Relations/Defs.lean) · [Assembly.UniformBound](../Assembly/UniformBound.lean) · [UniversalFamilyEffective.ComponentsDegreeBounds](../../UniversalFamilyEffective/ComponentsDegreeBounds.lean)
 
 ## Subdirectories
 
@@ -82,5 +120,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 14 | [UniformBounds/BlockDiagonal](BlockDiagonal.lean) → [Assembly/UniformBound](../Assembly/UniformBound.lean) |
 | AtypicalForm | 1 | [UniformBounds/CuttingOut](CuttingOut.lean) → [AtypicalForm/OptimalEquations](../AtypicalForm/OptimalEquations.lean) |
 | UniversalFamilyEffective | 1 | [UniformBounds/ConeIdealTree](ConeIdealTree.lean) → [UniversalFamilyEffective/ComponentsDegreeBounds](../../UniversalFamilyEffective/ComponentsDegreeBounds.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

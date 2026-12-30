@@ -16,17 +16,55 @@ One exit from this directory is [FlatOfSurjectiveComposition](FlatOfSurjectiveCo
 
 [Flatness/FlatOfSurjectiveComposition](FlatOfSurjectiveComposition.lean) → [GroupSchemeQuotients/JacobianSmoothQuotientByNormalSubgroup](../GroupSchemeQuotients/JacobianSmoothQuotientByNormalSubgroup.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FlatOfSurjectiveComposition.lean](FlatOfSurjectiveComposition.lean#L182) at line 182
+## Statement of `poly_eq_of_eval_eq`
 
-~~~lean
-theorem AlgebraicGeometry.Flat.of_comp_of_flat_of_surjective {X U Y : Scheme.{u}} (c : X ⟶ U) [Flat c]
-~~~
+In a related module on the import path, [HilbertScheme.HomSchemeRepresentable](../../ModuliSpaces/HilbertScheme/HomSchemeRepresentable.lean#L964) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FactorThroughClosedGenericFibre.lean](FactorThroughClosedGenericFibre.lean#L65) at line 65
+- $( P \thinspace Q : \mathsf{Polynomial} \thinspace \mathbb{Q} )$
 
-~~~lean
-theorem AlgebraicGeometry.existsUnique_comp_eq_of_isClosedImmersion_of_flat_of_genericFibre_comp_eq
-~~~
+- $( N : \mathbb{N} )$
+
+- $( h : \forall d : \mathbb{N} , N \le d \to P . \mathsf{eval} \thinspace ( d : \mathbb{Q} ) = Q . \mathsf{eval} \thinspace ( d : \mathbb{Q} ) )$
+
+The conclusion is
+
+$$
+P = Q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem poly_eq_of_eval_eq
+    (P Q : Polynomial ℚ)
+    (N : ℕ)
+    (h : ∀ d : ℕ, N ≤ d → P.eval (d : ℚ) = Q.eval (d : ℚ)) :
+    P = Q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Fibrewise<br/>IsomorphismLocusOpen"]
+    m1["HomSchemeRepresentable"]
+    m2["OpenCommand"]
+    m3["FlatCokernel<br/>TensorInjective"]
+    m4["FibrewiseIsomorphism<br/>LocusQuasiCompact"]
+    m5["RelativeGroupLaw"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m5 --> m1
+```
+
+[Flatness.FibrewiseIsomorphismLocusOpen](FibrewiseIsomorphismLocusOpen.lean) · [HilbertScheme.HomSchemeRepresentable](../../ModuliSpaces/HilbertScheme/HomSchemeRepresentable.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [Flatness.FlatCokernelTensorInjective](../../Algebra/Flatness/FlatCokernelTensorInjective.lean) · [Flatness.FibrewiseIsomorphismLocusQuasiCompact](FibrewiseIsomorphismLocusQuasiCompact.lean) · [AbelianSchemes.RelativeGroupLaw](../../../Definitions/AbelianSchemes/RelativeGroupLaw.lean)
 
 ## Files here
 
@@ -59,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Functoriality | 3 | [Flatness/FactorThroughClosedGenericFibre](FactorThroughClosedGenericFibre.lean) → [AbelianSchemes/Defs](../../../../../Functoriality/SmallRank/AbelianVarieties/AbelianSchemes/Defs.lean) |
 | ModuliSpaces | 2 | [Flatness/FibrewiseIsomorphismLocusOpen](FibrewiseIsomorphismLocusOpen.lean) → [HilbertScheme/HomSchemeRepresentable](../../ModuliSpaces/HilbertScheme/HomSchemeRepresentable.lean) |
 | GroupSchemeQuotients | 1 | [Flatness/FlatOfSurjectiveComposition](FlatOfSurjectiveComposition.lean) → [GroupSchemeQuotients/JacobianSmoothQuotientByNormalSubgroup](../GroupSchemeQuotients/JacobianSmoothQuotientByNormalSubgroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

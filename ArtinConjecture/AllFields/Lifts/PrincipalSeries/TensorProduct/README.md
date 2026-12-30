@@ -16,17 +16,45 @@ One exit from this directory is [CoefficientSplitting](CoefficientSplitting.lean
 
 [TensorProduct/CoefficientSplitting](CoefficientSplitting.lean) → [RegularSequence/AdelicCell](../../../EveryField/PatchedComplexes/CuspForms/RegularSequence/AdelicCell.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CoefficientSplitting.lean](CoefficientSplitting.lean#L98) at line 98
+## Statement of `up_ign_eq_of_mem`
 
-~~~lean
-theorem same_coef [Algebra ℤ_[p] Λ] {A k} (m : IsMod A χ k) (hw : w ∉ S) (hV : ∀ f, f ∈ coef S' U π' ↔ IndAt f χ ∧ f ∈ coef (insert w S) U (up S π)) :
-~~~
+In this directory, [TensorProduct.CoefficientSplitting](CoefficientSplitting.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CompactInduction.lean](CompactInduction.lean#L88) at line 88
+- $( h : w \in S )$
 
-~~~lean
-theorem IsMod.same [IsTopologicalGroup Y] {k} (h : IsMod A χ k) (c : G →* Y) (σ : V.V →ₗ[Λ] Y → B.V) (inj : Injective σ) (ind : ∀ v, IsInd χ (σ v))
-~~~
+The conclusion is
+
+$$
+\mathsf{up} \thinspace S \thinspace ( \mathsf{ign} \thinspace w : \mathsf{Submodule} \thinspace \Lambda \thinspace ( \mathsf{GA} \thinspace K \thinspace N \to W ) ) = \mathsf{ign} \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem up_ign_eq_of_mem
+    (h : w ∈ S) :
+    up S (ign w : Submodule Λ (GA K N → W)) = ign w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompactInduction"]
+    m1["CoefficientSplitting"]
+    m2["AdelicCell"]
+    m3["PrincipalSeriesQuotient"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[TensorProduct.CompactInduction](CompactInduction.lean) · [TensorProduct.CoefficientSplitting](CoefficientSplitting.lean) · [RegularSequence.AdelicCell](../../../EveryField/PatchedComplexes/CuspForms/RegularSequence/AdelicCell.lean) · [RegularSequence.PrincipalSeriesQuotient](../../../EveryField/PatchedComplexes/CuspForms/RegularSequence/PrincipalSeriesQuotient.lean)
 
 ## Files here
 
@@ -52,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryField | 1 | [TensorProduct/CoefficientSplitting](CoefficientSplitting.lean) → [RegularSequence/AdelicCell](../../../EveryField/PatchedComplexes/CuspForms/RegularSequence/AdelicCell.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [StrictDerivative](StrictDerivative.lean), impor
 
 [LocalGroupLaw/StrictDerivative](StrictDerivative.lean) → [MattuckTheorem/FromDivisibility](../FromDivisibility.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [StrictDerivative.lean](StrictDerivative.lean#L38) at line 38
+## Statement of `local_group_law_iterate_zero`
 
-~~~lean
-theorem groupProperty_holds₃ : GroupProperty := by
-~~~
+In this directory, [LocalGroupLaw.UltrametricBallEquations](UltrametricBallEquations.lean#L72) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UltrametricBallEquations.lean](UltrametricBallEquations.lean#L77) at line 77
+- $( \mathsf{h0} : s \thinspace 0 = 0 )$
 
-~~~lean
-theorem m_app (hr : 0 ≤ r) (h0 : s 0 = 0) (hs : ∀ p q : E × E, ‖p‖ ≤ r → ‖q‖ ≤ r →
-~~~
+- $( n : \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `gp_m`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace s \thinspace 0 \thinspace n = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem local_group_law_iterate_zero
+    (h0 : s 0 = 0)
+    (n : ℕ) :
+    gp_m s 0 n = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UltrametricBallEquations"]
+    m1["StrictDerivative"]
+    m2["FromDivisibility"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[LocalGroupLaw.UltrametricBallEquations](UltrametricBallEquations.lean) · [LocalGroupLaw.StrictDerivative](StrictDerivative.lean) · [MattuckTheorem.FromDivisibility](../FromDivisibility.lean)
 
 ## Files here
 
@@ -53,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FromDivisibility.lean | 1 | [LocalGroupLaw/StrictDerivative](StrictDerivative.lean) → [MattuckTheorem/FromDivisibility](../FromDivisibility.lean) |
 | SmallSubgroup | 1 | [LocalGroupLaw/StrictDerivative](StrictDerivative.lean) → [SmallSubgroup/GroupLawFromReflections](../SmallSubgroup/GroupLawFromReflections.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

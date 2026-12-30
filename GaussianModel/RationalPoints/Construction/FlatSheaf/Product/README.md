@@ -16,17 +16,44 @@ One exit from this directory is [Power](Power.lean), imported by [Construction/F
 
 [Product/Power](Power.lean) → [FlatSheaf/Main](../Main.lean) → … 3 modules … → [Results/Definitions](../../../../../Results/Definitions.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Power.lean](Power.lean#L146) at line 146
+## Statement of `has_iff`
 
-~~~lean
-theorem isProduct_factor (G : Λ.Gives F) (a : γ) (j : β ↪ γ) (b : Function.Bijective (Sum.elim (fun _ : Unit => a) j)) :
-~~~
+In this directory, [Product.Relabelling](Relabelling.lean#L105) gives the following theorem. Section variables and instances remain in scope.
 
-From [FiniteProduct.lean](FiniteProduct.lean#L76) at line 76
+The conclusion is
 
-~~~lean
-theorem flattens_pi (h : ∀ a, (W a).Flattens 𝒰) : (pi W d).Flattens 𝒰 :=
-~~~
+$$
+Q . \mathsf{Has} \thinspace ( \mathsf{perm} \thinspace g \thinspace X ) \leftrightarrow P . \mathsf{Has} \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem has_iff :
+    Q.Has (perm g X) ↔ P.Has X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteProductStages"]
+    m1["Relabelling"]
+    m2["ChainRefinement"]
+    m3["FlatStages"]
+    m4["Power"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Product.FiniteProductStages](FiniteProductStages.lean) · [Product.Relabelling](Relabelling.lean) · [FlatSheaf.ChainRefinement](../ChainRefinement.lean) · [FlatSheaf.FlatStages](../FlatStages.lean) · [Product.Power](Power.lean)
 
 ## Files here
 
@@ -69,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Isotropic | 1 | [Product/Power](Power.lean) → [Powers/Naturality](../../../Isotropic/Powers/Naturality.lean) |
 | Main.lean | 1 | [Product/Power](Power.lean) → [FlatSheaf/Main](../Main.lean) |
 | Sections | 1 | [Product/Tensor](Tensor.lean) → [Sections/Flatness](../Sections/Flatness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

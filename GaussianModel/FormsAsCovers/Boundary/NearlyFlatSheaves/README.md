@@ -16,17 +16,46 @@ One exit from this directory is [DivisorEquations](DivisorEquations.lean), impor
 
 [NearlyFlatSheaves/DivisorEquations](DivisorEquations.lean) → [Tests/ScaleInvariance](../../MainTheorem/PiecesTheorem/Lift/Tests/ScaleInvariance.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DivisorEquations.lean](DivisorEquations.lean#L78) at line 78
+## Statement of `Acts.eqn_add`
 
-~~~lean
-theorem res_eq_layer {t c} (test : (K.sheaves reg R).IsTest ((K.sheaves reg R).LiesOn (K.ord b)) c t) (flat : Level K (K.form g)) (p : 0 ≤ K.ord b)
-~~~
+In this directory, [NearlyFlatSheaves.DivisorEquations](DivisorEquations.lean#L47) gives the following theorem. Section variables and instances remain in scope.
 
-From [ConeSlices.lean](ConeSlices.lean#L55) at line 55
+The conclusion is
 
-~~~lean
-theorem abs_le_of_slices {cn' : D → D} (h : IsCone σ cn) (k : IsCone σ cn') (p : 0 < κ) (l : κ ≤ π / 2) {Q : D → Prop} {t : D → ℝ} {ε a b : ℝ}
-~~~
+$$
+\mathsf{Acts} \thinspace K \thinspace u \to \mathsf{Acts} \thinspace K \thinspace v \to \mathsf{eqn} \thinspace K \thinspace ( u + v ) = \mathsf{eqn} \thinspace K \thinspace u \cdot \mathsf{eqn} \thinspace K \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Acts.eqn_add :
+    Acts K u → Acts K v → eqn K (u + v) = eqn K u * eqn K v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StrictTransform"]
+    m1["DivisorEquations"]
+    m2["Defs"]
+    m3["Main"]
+    m4["ScaleInvariance"]
+    m5["Density"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[NearlyFlatSheaves.StrictTransform](StrictTransform.lean) · [NearlyFlatSheaves.DivisorEquations](DivisorEquations.lean) · [HeckeRecurrence.Defs](../../SheafTests/HeckeRecurrence/Defs.lean) · [NearlyFlatSheaves.Main](Main.lean) · [Tests.ScaleInvariance](../../MainTheorem/PiecesTheorem/Lift/Tests/ScaleInvariance.lean) · [Fibres.Density](../../MainTheorem/Fibres/Density.lean)
 
 ## Files here
 
@@ -66,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenericSheaves | 2 | [NearlyFlatSheaves/ConeSlices](ConeSlices.lean) → [Cuts/ConeSlices](../GenericSheaves/Cuts/ConeSlices.lean) |
 | MainTheorem | 2 | [NearlyFlatSheaves/DivisorEquations](DivisorEquations.lean) → [Fibres/Density](../../MainTheorem/Fibres/Density.lean) |
 | FormsAtInfinity | 1 | [NearlyFlatSheaves/ConeSlices](ConeSlices.lean) → [Layers/Slices](../../FormsAtInfinity/CuspFormClass/Layers/Slices.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

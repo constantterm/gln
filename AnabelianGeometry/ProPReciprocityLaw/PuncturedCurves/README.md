@@ -16,17 +16,51 @@ One exit from this directory is [Statement](Statement.lean), imported by [Result
 
 [PuncturedCurves/Statement](Statement.lean) → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L9) at line 9
+## Statement of `exists_mul_ne`
 
-~~~lean
-def ProPReciprocityWithCusps : Prop :=
-~~~
+In this directory, [PuncturedCurves.CurvesOfGivenType](CurvesOfGivenType.lean#L72) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProPReciprocityWithCuspsTheorem.lean](ProPReciprocityWithCuspsTheorem.lean#L8) at line 8
+- $( \mathsf{hX} : \mathbf{N1} \thinspace p \thinspace X )$
 
-~~~lean
-theorem proPReciprocityWithCusps : ProPReciprocityWithCusps :=
-~~~
+Here $\mathbf{N1}$ denotes `IsProHyperbolic`.
+
+The conclusion is
+
+$$
+\exists x \thinspace y : X . \Delta , x \cdot y \ne y \cdot x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mul_ne
+    (hX : IsProHyperbolic p X) :
+    ∃ x y : X.Δ, x * y ≠ y * x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MaximalProPQuotient"]
+    m1["CurvesOfGivenType"]
+    m2["Examples"]
+    m3["GeometricallyProPModels"]
+    m4["GluingOfFillings"]
+    m5["WeilNumbersOfLayers"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PuncturedCurves.MaximalProPQuotient](MaximalProPQuotient.lean) · [PuncturedCurves.CurvesOfGivenType](CurvesOfGivenType.lean) · [Layers.Examples](../../ReciprocityLaw/Layers/Examples.lean) · [SmoothCase.GeometricallyProPModels](../Eigenforms/SmoothCase/GeometricallyProPModels.lean) · [PuncturedCurves.GluingOfFillings](GluingOfFillings.lean) · [PuncturedCurves.WeilNumbersOfLayers](WeilNumbersOfLayers.lean)
 
 ## Files here
 
@@ -63,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Results | 2 | [PuncturedCurves/ProPReciprocityWithCuspsTheorem](ProPReciprocityWithCuspsTheorem.lean) → [Results/Main](../../../Results/Main.lean) |
 | ReciprocityAtEveryPrime | 1 | [PuncturedCurves/WeilNumbersOfLayers](WeilNumbersOfLayers.lean) → [ReciprocityAtEveryPrime/ReductionToPrimeTwoAndGluing](../ReciprocityAtEveryPrime/ReductionToPrimeTwoAndGluing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

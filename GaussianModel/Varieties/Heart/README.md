@@ -16,17 +16,45 @@ One exit from this directory is [Toric/PositiveRank](Toric/PositiveRank.lean), i
 
 [Toric/PositiveRank](Toric/PositiveRank.lean) → [Existence/Main](../../Arakelov/ThetaMultipliers/Existence/Main.lean) → … 10 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Toric/PositiveRank.lean](Toric/PositiveRank.lean#L57) at line 57
+## Statement of `rise_le`
 
-~~~lean
-theorem exists_scale [IsHard (lin R)] (v : ℕ) : ∃ s : Scale S.width, s.v = v ∧ s.b₀ = 0 ∧ s.ε ≤ 0.0001 ∧ ∀ l, l + 3 ≤ v → ∀ θ ∈ ({-(π / 3), π / 3, 0} : Set ℝ), Nonempty (Rig R s θ l) := by
-~~~
+In this subtree, [StabilityCondition.BaseChange](StabilityCondition/BaseChange.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Toric/Main.lean](Toric/Main.lean#L190) at line 190
+- $\lbrace B \rbrace$
 
-~~~lean
-theorem exists_bundle [NeZero r] [IsHard (GaussianFoundations.Laurent.lin R)] (w : Whole s θ) (start : s.b₀ = 0) (mid : |θ| ≤ π / 3) (wide : 3 ≤ s.v) (c : μ → ℕ) (le : ∀ i, c i ≤ s.v) :
-~~~
+The conclusion is
+
+$$
+\mathsf{rise} \thinspace j \thinspace A \le B \leftrightarrow \forall v \in A , j \thinspace v \in B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rise_le
+    {B} :
+    rise j A ≤ B ↔ ∀ v ∈ A, j v ∈ B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GradedRightModule"]
+    m1["BaseChange"]
+    m2["Tensor"]
+    m3["Value"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[StabilityCondition.GradedRightModule](StabilityCondition/GradedRightModule.lean) · [StabilityCondition.BaseChange](StabilityCondition/BaseChange.lean) · [Rank.Tensor](../../Cohomology/Rank/Tensor.lean) · [Toric.Value](Toric/Value.lean)
 
 ## Subdirectories
 
@@ -70,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Descent | 2 | [Heart/Main](Main.lean) → [Descent/Saturated](../Descent/Saturated.lean) |
 | Relation | 2 | [Heart/Main](Main.lean) → [Relation/RelationVanishing](../Relation/RelationVanishing.lean) |
 | MarkedSpace | 1 | [Heart/Defs](Defs.lean) → [MarkedSpace/ToricMatrices](../MarkedSpace/ToricMatrices.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

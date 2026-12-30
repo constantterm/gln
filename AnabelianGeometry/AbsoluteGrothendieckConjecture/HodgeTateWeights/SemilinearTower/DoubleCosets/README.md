@@ -16,17 +16,52 @@ One exit from this directory is [GeneratorPower](GeneratorPower.lean), imported 
 
 [DoubleCosets/GeneratorPower](GeneratorPower.lean) → [KummerOrders/Main](../KummerOrders/Main.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [GeneratorPower.lean](GeneratorPower.lean#L88) at line 88
+## Statement of `lb_lt`
 
-~~~lean
-theorem lb_pow {V V' : Subgroup X.F} (h : V' ≤ V) (hV : IsOpen (V : Set X.F)) (hV' : IsOpen (V' : Set X.F))
-~~~
+In this directory, [DoubleCosets.GeneratorPower](GeneratorPower.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DoubleCosetSizes.lean](DoubleCosetSizes.lean#L105) at line 105
+$$
+( h : T . \mathsf{MapsPlaceTo}_{4} \thinspace d \thinspace O \thinspace O^{\prime} )
+$$
 
-~~~lean
-theorem sum_relIndex_doubleCoset_eq_index₂ {G ι : Type} [Group G] (H J : Subgroup G) [H.FiniteIndex] (s : Finset ι) (t : ι → G) (K : ι → Subgroup G)
-~~~
+- $( z : T . \mathsf{KK} )$
+
+The conclusion is
+
+$$
+O . 1 . \mathsf{valuation} \thinspace z \lt 1 \leftrightarrow O^{\prime} . 1 . \mathsf{valuation} \thinspace ( T . a \thinspace d \thinspace z ) \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lb_lt
+    (h : T.MapsPlaceTo₄ d O O')
+    (z : T.KK) :
+    O.1.valuation z < 1 ↔ O'.1.valuation (T.a d z) < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DoubleCosetSizes"]
+    m1["GeneratorPower"]
+    m2["Places"]
+    m3["ProPGaloisGroup"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[DoubleCosets.DoubleCosetSizes](DoubleCosetSizes.lean) · [DoubleCosets.GeneratorPower](GeneratorPower.lean) · [GaloisTheory.Places](../GaloisTheory/Places.lean) · [GaloisTheory.ProPGaloisGroup](../GaloisTheory/ProPGaloisGroup.lean) · [KummerOrders.Main](../KummerOrders/Main.lean)
 
 ## Files here
 
@@ -54,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | KummerOrders | 1 | [DoubleCosets/GeneratorPower](GeneratorPower.lean) → [KummerOrders/Main](../KummerOrders/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

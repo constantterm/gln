@@ -16,17 +16,61 @@ One exit from this directory is [Restriction](Restriction.lean), imported by [Li
 
 [Slopes/Restriction](Restriction.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Restriction.lean](Restriction.lean#L6) at line 6
+## Statement of `pow_mem_open`
 
-~~~lean
-theorem ArtinGalois.Data.slopesRes_holds : ArtinGalois.Data.SlopesRes := by
-~~~
+In this directory, [Slopes.PowersInOpenSubgroup](PowersInOpenSubgroup.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PowersInOpenSubgroup.lean](PowersInOpenSubgroup.lean#L35) at line 35
+- $\lbrace p : \mathbb{N} \rbrace$
 
-~~~lean
-theorem pow_mem_open {p : ℕ} [Fact p.Prime] {G : Subgroup (PadicHodge.Γ p)} (hG : IsOpen (G : Set (PadicHodge.Γ p)))
-~~~
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+- $\lbrace G : \mathsf{Subgroup} \thinspace ( \mathsf{PadicHodge} . \Gamma \thinspace p ) \rbrace$
+
+- $( \mathsf{hG} : \mathsf{IsOpen} \thinspace ( G : \mathsf{Set} \thinspace ( \mathsf{PadicHodge} . \Gamma \thinspace p ) ) )$
+
+- $( g : \mathsf{PadicHodge} . \Gamma \thinspace p )$
+
+The conclusion is
+
+$$
+\exists m : \mathbb{N} , 0 \lt m \land g^{m} \in G
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pow_mem_open
+    {p : ℕ}
+    [Fact p.Prime]
+    {G : Subgroup (PadicHodge.Γ p)}
+    (hG : IsOpen (G : Set (PadicHodge.Γ p)))
+    (g : PadicHodge.Γ p) :
+    ∃ m : ℕ, 0 < m ∧ g ^ m ∈ G
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnramifiedCrystalline"]
+    m1["PowersInOpenSubgroup"]
+    m2["PowerSums<br/>TriangularMatrices"]
+    m3["SlopesAndUnitCriterion"]
+    m4["Uniqueness"]
+    m5["InertRankinSelbergValue"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AdmissibleRepresentations.UnramifiedCrystalline](../../../../Functoriality/SmallRank/PadicHodgeTheory/AdmissibleRepresentations/UnramifiedCrystalline.lean) · [Slopes.PowersInOpenSubgroup](PowersInOpenSubgroup.lean) · [ParahoricTypes.PowerSumsTriangularMatrices](../../../../Functoriality/SmallRank/PadicGroups/ParahoricTypes/PowerSumsTriangularMatrices.lean) · [SlopesAndWeights.SlopesAndUnitCriterion](../../Statements/SlopesAndWeights/SlopesAndUnitCriterion.lean) · [Slopes.Uniqueness](Uniqueness.lean) · [LocalFactors.InertRankinSelbergValue](../../LFunctions/LocalFactors/InertRankinSelbergValue.lean)
 
 ## Files here
 
@@ -59,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 2 | [Slopes/PowersInOpenSubgroup](PowersInOpenSubgroup.lean) → [FrobeniusRoots/ReverseCharpoly](../../GaloisRepresentations/FrobeniusRoots/ReverseCharpoly.lean) |
 | LFunctions | 2 | [Slopes/PowersInOpenSubgroup](PowersInOpenSubgroup.lean) → [LocalFactors/InertRankinSelbergValue](../../LFunctions/LocalFactors/InertRankinSelbergValue.lean) |
 | Assembly | 1 | [Slopes/Uniqueness](Uniqueness.lean) → [AutomorphyLifting/Part01](../../Assembly/AutomorphyLifting/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

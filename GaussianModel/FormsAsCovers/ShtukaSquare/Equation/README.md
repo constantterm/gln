@@ -16,17 +16,47 @@ One exit from this directory is [ThetaOrder](ThetaOrder.lean), imported by [Robu
 
 [Equation/ThetaOrder](ThetaOrder.lean) → [Polytopes/ThetaPolytopes](../../MainTheorem/Robustness/Polytopes/ThetaPolytopes.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ThetaOrder.lean](ThetaOrder.lean#L185) at line 185
+## Statement of `exists_first`
 
-~~~lean
-theorem ae_translate (g : Label n) (e : ∀ i, (φ i).1 = g.1 • (γ i).1) (p : 0 ≤ t) :
-~~~
+In this directory, [Equation.UnitInequalities](UnitInequalities.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Square.lean](Square.lean#L82) at line 82
+- $( a : \forall k , c . \mathsf{anomaly} \thinspace k = 0 )$
 
-~~~lean
-theorem hasSeparation (le : 𝔾 ≤ special n) (halves : Halves (Size.mixed z m₀) (𝔾.subgroupOf (Diagonal.Label n))) (tests : ∀ Φ ∈ criterion n, ∀ ψ ∈ Φ, ψ.val ∈ V)
-~~~
+The conclusion is
+
+$$
+\exists s , c . \mathsf{Atomic} \thinspace s \land \forall x \in c . \mathsf{fwd} . \mathsf{stab} \thinspace s , x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_first
+    (a : ∀ k, c.anomaly k = 0) :
+    ∃ s, c.Atomic s ∧ ∀ x ∈ c.fwd.stab s, x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TestFunctions"]
+    m1["UnitInequalities"]
+    m2["TranslationNorm"]
+    m3["HodgeClass.Generic"]
+    m4["Equation.Generic"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Equation.TestFunctions](TestFunctions.lean) · [Equation.UnitInequalities](UnitInequalities.lean) · [SmallDirections.TranslationNorm](../../../AllRanks/SmallDirections/TranslationNorm.lean) · [HodgeClass.Generic](../HodgeClass/Generic.lean) · [Equation.Generic](Generic.lean)
 
 ## Files here
 
@@ -82,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 2 | [Equation/RemoteChains](RemoteChains.lean) → [ShtukaSquare/Main](../Main.lean) |
 | ThickDiagonal | 2 | [Equation/Main](Main.lean) → [ThickDiagonal/Orders](../ThickDiagonal/Orders.lean) |
 | MainTheorem | 1 | [Equation/ThetaOrder](ThetaOrder.lean) → [Polytopes/ThetaPolytopes](../../MainTheorem/Robustness/Polytopes/ThetaPolytopes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

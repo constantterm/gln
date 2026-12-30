@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [RankTwo/MainComp
 
 [Curve/Main](Main.lean) → [MainComponent/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L65) at line 65
+## Statement of `Scale.LenLe.cell`
 
-~~~lean
-theorem gaussShare_largest (j : 𝓢.IsLargest 𝒰 κ N J m k) (p : 0 ≤ k) (top : m ≤ k) (l : k ≤ t) : 𝓢.gaussShare 𝒰 N J t = t - k :=
-~~~
+In this directory, [Curve.RowProportions](RowProportions.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MaximumPrinciple.lean](MaximumPrinciple.lean#L66) at line 66
+- $\lbrace u : \mathsf{Scale} \thinspace J \thinspace \Omega \rbrace$
 
-~~~lean
-theorem gaussShare_le_const (p : 0 ≤ k) : 𝓢.gaussShare 𝒰 N Y k ≤ 𝓢.share 𝒰 N Y k := by
-~~~
+- $\lbrace Y \thinspace Z : J \to \Omega \to K . \mathsf{Mod} \thinspace \mathsf{Unit} \rbrace$
+
+- $( h : u . \mathsf{LenLe} \thinspace Y \thinspace Z \thinspace c )$
+
+- $( s )$
+
+The conclusion is
+
+$$
+( u . \mathsf{cell} \thinspace s ) . \mathsf{LenLe} \thinspace Y \thinspace Z \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Scale.LenLe.cell
+    {u : Scale J Ω}
+    {Y Z : J → Ω → K.Mod Unit}
+    (h : u.LenLe Y Z c)
+    (s) :
+    (u.cell s).LenLe Y Z c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Copies"]
+    m1["RowProportions"]
+    m2["HilbertFunction"]
+    m3["MaximumPrinciple"]
+    m4["LayerBound"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Basic.Copies](../Basic/Copies.lean) · [Curve.RowProportions](RowProportions.lean) · [Local.HilbertFunction](../Local/HilbertFunction.lean) · [Curve.MaximumPrinciple](MaximumPrinciple.lean) · [Curve.LayerBound](LayerBound.lean)
 
 ## Files here
 
@@ -59,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Curve/Main](Main.lean) → [MainComponent/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

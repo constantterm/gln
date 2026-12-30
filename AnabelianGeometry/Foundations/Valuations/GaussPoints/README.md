@@ -16,17 +16,60 @@ One exit from this directory is [FinitenessAtPlaces](FinitenessAtPlaces.lean), i
 
 [GaussPoints/FinitenessAtPlaces](FinitenessAtPlaces.lean) → [CurveModels/Part18](../../Assembly/CurveModels/Part18.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FinitenessAtPlaces.lean](FinitenessAtPlaces.lean#L69) at line 69
+## Statement of `valuation_eq_one_iff_ne_zero_and_mem_and_inv_mem`
 
-~~~lean
-theorem finitenessAtPlaces_of_parts (hM0 : M0) (hND : NoDefect₂) (hM1 : M1) (hM2 : M2) (hM3 : M3) (hCn : ModelConstantsStatement) : GaussModelUnitStatement := by
-~~~
+In this directory, [GaussPoints.ChoiceOfParameter](ChoiceOfParameter.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Derivation.lean](Derivation.lean#L29) at line 29
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem ay_aeval [Fact l.Prime] (D : MarkedLineTower l a → MarkedLineTower l a) (hD : IsDerivationInT D) (v : AbsoluteValue (MarkedLineTower l a) ℝ)
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $( A : \mathbf{N1} \thinspace K )$
+
+- $( x : K )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+A . \mathsf{valuation} \thinspace x = 1 \leftrightarrow x \ne 0 \land x \in A \land x^{-1} \in A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_eq_one_iff_ne_zero_and_mem_and_inv_mem
+    {K : Type}
+    [Field K]
+    (A : ValuationSubring K)
+    (x : K) :
+    A.valuation x = 1 ↔ x ≠ 0 ∧ x ∈ A ∧ x⁻¹ ∈ A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BoundStatements"]
+    m1["ChoiceOfParameter"]
+    m2["SeparatingElement"]
+    m3["NonconstantLift"]
+    m4["Assembly"]
+    m5["Bound"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GaussPoints.BoundStatements](BoundStatements.lean) · [GaussPoints.ChoiceOfParameter](ChoiceOfParameter.lean) · [TowerPlaces.SeparatingElement](../TowerPlaces/SeparatingElement.lean) · [ReductionGenusBound.NonconstantLift](../../Curves/ReductionGenusBound/NonconstantLift.lean) · [GaussPoints.Assembly](Assembly.lean) · [GaussPoints.Bound](Bound.lean)
 
 ## Files here
 
@@ -95,5 +138,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LocalFields | 3 | [GaussPoints/Derivation](Derivation.lean) → [PadicEstimates/RootNearRootOfUnity](../../LocalFields/PadicEstimates/RootNearRootOfUnity.lean) |
 | Assembly | 2 | [GaussPoints/FinitenessAtPlaces](FinitenessAtPlaces.lean) → [CurveModels/Part18](../../Assembly/CurveModels/Part18.lean) |
 | Curves | 1 | [GaussPoints/FinitenessAtPlaces](FinitenessAtPlaces.lean) → [SimpleZeroFunction/Interpolation](../../Curves/SimpleZeroFunction/Interpolation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

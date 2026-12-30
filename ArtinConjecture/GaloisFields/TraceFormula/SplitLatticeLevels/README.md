@@ -16,17 +16,47 @@ One exit from this directory is [QuadraticGrowth](QuadraticGrowth.lean), importe
 
 [SplitLatticeLevels/QuadraticGrowth](QuadraticGrowth.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [QuadraticGrowth.lean](QuadraticGrowth.lean#L67) at line 67
+## Statement of `lev_succ`
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.localIdentitiesUnitaryOfParts_holds : ArtinGalois.EllipticWhittakerLocal.LocalIdentitiesUnitaryOfParts := by
-~~~
+In this directory, [SplitLatticeLevels.RapidGrowth](RapidGrowth.lean#L99) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RapidGrowth.lean](RapidGrowth.lean#L179) at line 179
+- $( N \thinspace L \thinspace i : \mathbb{N} )$
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.localIdentityOfLatticeMeans_holds : ArtinGalois.EllipticWhittakerLocal.LocalIdentityOfLatticeMeans := by
-~~~
+The conclusion is
+
+$$
+\mathsf{lev} \thinspace N \thinspace L \thinspace ( i + 1 ) = \mathsf{lev} \thinspace N \thinspace L \thinspace i + ( 2 \cdot L + N )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lev_succ
+    (N L i : ℕ) :
+    lev N L (i + 1) = lev N L i + (2 * L + N)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LatticeLevels"]
+    m1["RapidGrowth"]
+    m2["QuadraticGrowth"]
+    m3["Main"]
+    m4["LocalIdentity"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[LocalIdentity.LatticeLevels](../../PadicGroups/LocalIdentity/LatticeLevels.lean) · [SplitLatticeLevels.RapidGrowth](RapidGrowth.lean) · [SplitLatticeLevels.QuadraticGrowth](QuadraticGrowth.lean) · [LatticeAverages.Main](../../LFunctions/LatticeAverages/Main.lean) · [AutomorphicFamilies.LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean)
 
 ## Files here
 
@@ -52,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [SplitLatticeLevels/QuadraticGrowth](QuadraticGrowth.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

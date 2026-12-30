@@ -16,17 +16,72 @@ One exit from this directory is [Basic](Basic.lean), imported by [GeneralLinear/
 
 [IsobaricSums/Basic](Basic.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L10) at line 10
+## Statement of `heckeCharacter_value_ne_zero`
 
-~~~lean
-theorem main : GodementJacquet.St_same → SatakeUniqueness.SatakeParametersUnique₂ → ExactTransfers.ClassInfinitesimalCharacterUnique₂ → ExactTransfers.St_max → ExactTransfers.CharacterTwistParameters → …
-~~~
+In this directory, [IsobaricSums.EmbeddingSums](EmbeddingSums.lean#L73) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Combined.lean](Combined.lean#L11) at line 11
+- $( \mathsf{chr} : \mathsf{AdelicAnalysis} . \mathbf{N1} )$
 
-~~~lean
-theorem main : ProductsFromTransfers.MultisetSeparationByShifts → ExactTransfers.IsobaricParameterRules → ExactTransfers.UnramifiedCharactersWithExponents → ExactTransfers.InductionInfinitesimalCharacte…
-~~~
+- $\lbrace F : \mathsf{Type} \rbrace$
+
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $[ \mathsf{NumberField} \thinspace F ]$
+
+- $\lbrace \kappa : \mathsf{Pl} \thinspace F \to \mathbb{C} \rbrace$
+
+- $\lbrace s \rbrace$
+
+- $( h : \mathbf{N2} \thinspace \kappa \thinspace s )$
+
+- $( v : \mathsf{Pl} \thinspace F )$
+
+Here $\mathbf{N1}$ denotes `St_char`, $\mathbf{N2}$ denotes `IsUnramifiedCharacterData`.
+
+The conclusion is
+
+$$
+\kappa \thinspace v \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem heckeCharacter_value_ne_zero
+    (chr : AdelicAnalysis.St_char)
+    {F : Type}
+    [Field F]
+    [NumberField F]
+    {κ : Pl F → ℂ}
+    {s}
+    (h : IsUnramifiedCharacterData κ s)
+    (v : Pl F) :
+    κ v ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Flattening"]
+    m1["EmbeddingSums"]
+    m2["Statement"]
+    m3["EulerSums"]
+    m4["Induction"]
+    m5["Restriction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[IsobaricSums.Flattening](Flattening.lean) · [IsobaricSums.EmbeddingSums](EmbeddingSums.lean) · [InducedParameters.Statement](../../../InducedParameters/Statement.lean) · [GlobalArchimedeanVectors.EulerSums](../../GlobalArchimedeanVectors/EulerSums.lean) · [IsobaricSums.Induction](Induction.lean) · [IsobaricSums.Restriction](Restriction.lean)
 
 ## Files here
 
@@ -61,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 5 | [IsobaricSums/Basic](Basic.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

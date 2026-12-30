@@ -16,17 +16,48 @@ One exit from this directory is [Adjoint/Main](Adjoint/Main.lean), imported by [
 
 [Adjoint/Main](Adjoint/Main.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Adjoint/Main.lean](Adjoint/Main.lean#L12) at line 12
+## Statement of `g0`
 
-~~~lean
-theorem main : ReductionTheory.ReductionTheoryDef3 → AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → LocalZetaFunction.IwahoriExponentsProperty → IwahoriForms.FunctionalInTranslateSpan → RieszRepresenta…
-~~~
+In this directory, [LocalIntertwining.TorusPointOfList](TorusPointOfList.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FlatFamilies/Main.lean](FlatFamilies/Main.lean#L68) at line 68
+- $( A \thinspace C : \mathsf{List} \thinspace \mathbb{C} )$
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → LocalZetaFunction.ScaledCharacterConductor → ReductionTheory.St_mat → GodementJacquet.AdicCompletionProperMeasure → LocalZetaFunction.LocallyConstantOfHasLevel → L…
-~~~
+- $( a : \mathbb{C} )$
+
+The conclusion is
+
+$$
+( A + + a : : C ) . \mathsf{getD} \thinspace A . \mathsf{length} \thinspace 1 = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem g0
+    (A C : List ℂ)
+    (a : ℂ) :
+    (A ++ a :: C).getD A.length 1 = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WhittakerFunctions"]
+    m1["TorusPointOfList"]
+    m2["TorusParameters"]
+    m3["SphericalImage"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[LocalIntertwining.WhittakerFunctions](../../LocalIntertwining/WhittakerFunctions.lean) · [LocalIntertwining.TorusPointOfList](TorusPointOfList.lean) · [Operator.TorusParameters](Operator/TorusParameters.lean) · [Intertwining.SphericalImage](../SphericalVectors/Intertwining/SphericalImage.lean)
 
 ## Subdirectories
 
@@ -86,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SphericalVectors | 8 | [Operator/Existence](Operator/Existence.lean) → [Intertwining/SphericalImageStep](../SphericalVectors/Intertwining/SphericalImageStep.lean) |
 | NumberFields | 2 | [LocalIntertwining/CompactGroupMean](CompactGroupMean.lean) → [RankinSelbergPairs/RightInvariance](../../NumberFields/LFunctions/RankinSelbergPairs/RightInvariance.lean) |
 | BoundedCoefficients | 1 | [LocalIntertwining/AdjointShift](AdjointShift.lean) → [BoundedCoefficients/UnitaryTwist](../BoundedCoefficients/UnitaryTwist.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

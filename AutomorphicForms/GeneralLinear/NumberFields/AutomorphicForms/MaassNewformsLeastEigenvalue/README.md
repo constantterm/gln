@@ -16,17 +16,50 @@ One exit from this directory is [AdelicLevel](AdelicLevel.lean), imported by [St
 
 [MaassNewformsLeastEigenvalue/AdelicLevel](AdelicLevel.lean) → [ClassicalForms/DefinitionComparison](../../Statements/ClassicalForms/DefinitionComparison.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AdelicLevel.lean](AdelicLevel.lean#L123) at line 123
+## Statement of `mem_lower`
 
-~~~lean
-theorem apply_mul_eq_of_natLevel (hN : N ≠ 0) (c : Continuous Ψ) (h : HasNewformLevel N Ψ) {κ : G ℚ (m + 1)} (h1 : glInfiniteComponent κ = 1) (h2 : ∀ w, IsIntegralWithLastRowModN w N (gv w κ) 1) (g) : Ψ…
-~~~
+In this directory, [MaassNewformsLeastEigenvalue.ArtinConductor](ArtinConductor.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L32) at line 32
+- $\lbrace Q : \mathsf{Pl} \thinspace E \rbrace$
 
-~~~lean
-theorem withWeights : WithWeights := ⟨result, s_lift ClassicalNewforms.adelic newform s_shift systems conjugation (s_weight s_sort (s_low (s_proj s_cyc) s_mul spherical) s_mean)⟩
-~~~
+- $\lbrace \sigma : \mathsf{Gal} ( E / K ) \rbrace$
+
+The conclusion is
+
+$$
+\sigma \in \mathsf{lower} \thinspace K \thinspace Q \thinspace 0 \leftrightarrow \mathsf{IsFr} \thinspace Q \thinspace 1 \thinspace \sigma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_lower
+    {Q : Pl E}
+    {σ : Gal(E/K)} :
+    σ ∈ lower K Q 0 ↔ IsFr Q 1 σ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SwanExponent"]
+    m1["ArtinConductor"]
+    m2["Lemmas"]
+    m3["Main"]
+    m4["ComplexConjugation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[MaassNewformsLeastEigenvalue.SwanExponent](SwanExponent.lean) · [MaassNewformsLeastEigenvalue.ArtinConductor](ArtinConductor.lean) · [MaassNewformsLeastEigenvalue.Lemmas](Lemmas.lean) · [MaassNewformsLeastEigenvalue.Main](Main.lean) · [MaassNewformsLeastEigenvalue.ComplexConjugation](ComplexConjugation.lean)
 
 ## Files here
 
@@ -82,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RealGroups | 6 | [MaassNewformsLeastEigenvalue/Steps](Steps.lean) → [SphericalWhittaker/CyclicVector](../../RealGroups/SphericalWhittaker/CyclicVector.lean) |
 | Examples | 2 | [MaassNewformsLeastEigenvalue/Main](Main.lean) → [Examples/SharpBoundTheorem](../Examples/SharpBoundTheorem.lean) |
 | Statements | 1 | [MaassNewformsLeastEigenvalue/AdelicLevel](AdelicLevel.lean) → [ClassicalForms/DefinitionComparison](../../Statements/ClassicalForms/DefinitionComparison.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

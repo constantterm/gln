@@ -16,17 +16,54 @@ One exit from this directory is [Generators](Generators.lean), imported by [Auto
 
 [TwistedTrace/Generators](Generators.lean) → [CyclicBaseChange/TraceIdentity](../TraceIdentity.lean) → … 19 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Generators.lean](Generators.lean#L53) at line 53
+## Statement of `exists_test`
 
-~~~lean
-theorem eventually_isNorm {u : Pl F} {w : Pl L} (e : SimpleTraceFormula.LocalCyclicExtension u w (m + 1)) : ∀ᶠ g : GLv (Fin n) u in 𝓝 1, IsNorm e g.val.det := by
-~~~
+In this directory, [TwistedTrace.TermsOfBothSides](TermsOfBothSides.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Isolation.lean](Isolation.lean#L40) at line 40
+- $\lbrace \alpha \thinspace \beta : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem down_eq (hd : d.Prime) (tc : IsTotallyComplex k) (h : Marked C hn τ T) {τ' : Cusp k (Fin n)} (un : τ'.Unitary)
-~~~
+- $\lbrace X : \mathsf{Set} \thinspace \alpha \rbrace$
+
+- $( h : X . \mathsf{Finite} )$
+
+- $( Q : \alpha \to \beta \to \mathsf{Prop} )$
+
+The conclusion is
+
+$$
+\exists W : \mathsf{Finset} \thinspace \beta , \forall x \in X , ( \forall u \in W , Q \thinspace x \thinspace u ) \to \forall u , Q \thinspace x \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_test
+    {α β : Type}
+    {X : Set α}
+    (h : X.Finite)
+    (Q : α → β → Prop) :
+    ∃ W : Finset β, ∀ x ∈ X, (∀ u ∈ W, Q x u) → ∀ u, Q x u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BaseChangeIdentity"]
+    m1["TermsOfBothSides"]
+    m2["Defs"]
+    m3["OneLevel"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SimpleTraceFormula.BaseChangeIdentity](../../../../../Functoriality/SmallRank/Assembly/SimpleTraceFormula/BaseChangeIdentity.lean) · [TwistedTrace.TermsOfBothSides](TermsOfBothSides.lean) · [CyclicBaseChange.Defs](../Defs.lean) · [TwistedTrace.OneLevel](OneLevel.lean)
 
 ## Files here
 
@@ -57,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TraceIdentity.lean | 3 | [TwistedTrace/Generators](Generators.lean) → [CyclicBaseChange/TraceIdentity](../TraceIdentity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

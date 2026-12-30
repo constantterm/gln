@@ -16,17 +16,59 @@ One exit from this directory is [KummerExtensionAction](KummerExtensionAction.le
 
 [ExponentOne/KummerExtensionAction](KummerExtensionAction.lean) → [TameConductor/InertiaFrobenius](../../ClassFieldTheory/TameConductor/InertiaFrobenius.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [KummerExtensionAction.lean](KummerExtensionAction.lean#L89) at line 89
+## Statement of `pow_pow_mul_eq_self₅`
 
-~~~lean
-theorem geometricImageMovesRoot_of_kummer_extension (h3 : UnpairedPointSubsingleton) (h4 : InertialPairFiberFinite) (h1b : InertialPairUniqueUpToInertia)
-~~~
+In this directory, [ExponentOne.FrobeniusDegree](FrobeniusDegree.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrobeniusDegree.lean](FrobeniusDegree.lean#L27) at line 27
+- $\lbrace Y : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem frobeniusHasDegree_holds : FrobeniusHasDegree := by
-~~~
+- $[ \mathsf{Field} \thinspace Y ]$
+
+- $( p \thinspace n : \mathbb{N} )$
+
+- $( c : Y )$
+
+- $( \mathsf{hc} : c^{( p^{n} )} = c )$
+
+The conclusion is
+
+$$
+\forall q : \mathbb{N} , c^{( p^{( n \cdot q )} )} = c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pow_pow_mul_eq_self₅
+    {Y : Type}
+    [Field Y]
+    (p n : ℕ)
+    (c : Y)
+    (hc : c ^ (p ^ n) = c) :
+    ∀ q : ℕ, c ^ (p ^ (n * q)) = c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RamifiedCharacters"]
+    m1["FrobeniusDegree"]
+    m2["KummerExtensionAction"]
+    m3["GeometricPart"]
+    m4["DegreeExistence"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ExponentOne.RamifiedCharacters](RamifiedCharacters.lean) · [ExponentOne.FrobeniusDegree](FrobeniusDegree.lean) · [ExponentOne.KummerExtensionAction](KummerExtensionAction.lean) · [ExponentOne.GeometricPart](GeometricPart.lean) · [ExponentOne.DegreeExistence](DegreeExistence.lean)
 
 ## Files here
 
@@ -79,5 +121,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RepresentationPullback | 2 | [ExponentOne/InertiaProPrimePart](InertiaProPrimePart.lean) → [RepresentationPullback/Unramified](../RepresentationPullback/Unramified.lean) |
 | ClassFieldTheory | 1 | [ExponentOne/KummerExtensionAction](KummerExtensionAction.lean) → [TameConductor/InertiaFrobenius](../../ClassFieldTheory/TameConductor/InertiaFrobenius.lean) |
 | GaloisCohomology | 1 | [ExponentOne/DegreeExistence](DegreeExistence.lean) → [LangTheorem/Statements](../../GaloisCohomology/LangTheorem/Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [ConstantSequences](ConstantSequences.lean), imp
 
 [Rigidity/ConstantSequences](ConstantSequences.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConstantSequences.lean](ConstantSequences.lean#L19) at line 19
+## Statement of `K_add`
 
-~~~lean
-theorem main (hPairStatement : ArtinGaloisProofs.PairRingCrystallinity.PairCrys) : ArtinGaloisProofs.RigidityModEta.ConjugateOnConstants := by
-~~~
+In this directory, [Rigidity.SquareZeroLine](SquareZeroLine.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EtaPartExistence.lean](EtaPartExistence.lean#L9) at line 9
+- $( M \thinspace N : \mathsf{Matrix} \thinspace n \thinspace n \thinspace E )$
 
-~~~lean
-theorem ArtinGaloisProofs.EtaPartContinuity.ultraContinuityOfEtaContinuous_holds : ArtinGaloisProofs.EtaPartContinuity.UltraContinuityOfEtaContinuous := by
-~~~
+The conclusion is
+
+$$
+K \thinspace L \thinspace ( M + N ) = K \thinspace L \thinspace M + K \thinspace L \thinspace N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem K_add
+    (M N : Matrix n n E) :
+    K L (M + N) = K L M + K L N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TwistedGroupLifts"]
+    m1["SquareZeroLine"]
+    m2["SocleLine"]
+    m3["IntegralContinuity"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[GaloisDeformations.TwistedGroupLifts](../../Statements/GaloisDeformations/TwistedGroupLifts.lean) · [Rigidity.SquareZeroLine](SquareZeroLine.lean) · [Rigidity.SocleLine](SocleLine.lean) · [Rigidity.IntegralContinuity](IntegralContinuity.lean) · [Projectors.Main](../Projectors/Main.lean)
 
 ## Files here
 
@@ -69,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SolubleLayers | 5 | [Rigidity/ConstantSequences](ConstantSequences.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) |
 | GaloisCohomology | 2 | [Rigidity/CrystallineConjugation](CrystallineConjugation.lean) → [LevelCocycles/DifferenceCocycle](../../GaloisCohomology/LevelCocycles/DifferenceCocycle.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

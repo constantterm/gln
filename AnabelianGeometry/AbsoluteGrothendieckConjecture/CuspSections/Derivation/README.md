@@ -16,17 +16,44 @@ One exit from this directory is [SpanUniqueness](SpanUniqueness.lean), imported 
 
 [Derivation/SpanUniqueness](SpanUniqueness.lean) → [MagnusExpansion/Main](../../SenOperatorOnFunctions/MagnusExpansion/Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SpanUniqueness.lean](SpanUniqueness.lean#L155) at line 155
+## Statement of `truncOne_eq_single_emptyWord`
 
-~~~lean
-theorem der_mat_Z {J : Type} (hμ : IsMagnusSeries₂ p b μ) (n : ℕ) (M N : J → W0 R n → ℤ_[p])
-~~~
+In this directory, [Derivation.SpanUniqueness](SpanUniqueness.lean#L29) gives the following theorem. Section variables and instances remain in scope.
 
-From [Existence.lean](Existence.lean#L9) at line 9
+The conclusion is
 
-~~~lean
-theorem der_ex : EX_Cut p := by
-~~~
+$$
+( \mathsf{truncOne} : \mathsf{W0} \thinspace R \thinspace n \to K ) = \mathsf{Pi} . \mathsf{single} \thinspace \mathsf{emptyWord} \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem truncOne_eq_single_emptyWord :
+    (truncOne : W0 R n → K) = Pi.single emptyWord 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MagnusTruncation"]
+    m1["SpanUniqueness"]
+    m2["WordSubstitution"]
+    m3["Main"]
+    m4["LengthTwoTensors"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[TruncatedSeries.MagnusTruncation](../TruncatedSeries/MagnusTruncation.lean) · [Derivation.SpanUniqueness](SpanUniqueness.lean) · [Derivation.WordSubstitution](WordSubstitution.lean) · [MagnusExpansion.Main](../../SenOperatorOnFunctions/MagnusExpansion/Main.lean) · [Assembly.LengthTwoTensors](../Assembly/LengthTwoTensors.lean)
 
 ## Files here
 
@@ -59,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | UniformWeights | 2 | [Derivation/Existence](Existence.lean) → [TwistedJets/TwistedDerivatives](../../UniformWeights/TwistedJets/TwistedDerivatives.lean) |
 | AtEveryPrime | 1 | [Derivation/Existence](Existence.lean) → [Derivation/Existence](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/CuspSections/Derivation/Existence.lean) |
 | IwasawaAlgebraModules | 1 | [Derivation/SpanUniqueness](SpanUniqueness.lean) → [OpenSubgroups/AbelianizationKernel](../../IwasawaAlgebraModules/OpenSubgroups/AbelianizationKernel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

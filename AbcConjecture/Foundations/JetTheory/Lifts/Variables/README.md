@@ -16,17 +16,47 @@ One exit from this directory is [TwoDigits](TwoDigits.lean), imported by [JetMod
 
 [Variables/TwoDigits](TwoDigits.lean) → [Parts/Part07](../../../../../AbelianVarieties/PadicPeriodBound/JetModuleSystems/Parts/Part07.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TwoDigits.lean](TwoDigits.lean#L118) at line 118
+## Statement of `shiftFun_zero`
 
-~~~lean
-theorem dbl_shift (h : Unif (pair X Y)) (v : ℤ) : ∃ g : Ren,
-~~~
+In this directory, [Variables.ResidueShifts](ResidueShifts.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ResidueShifts.lean](ResidueShifts.lean#L77) at line 77
+- $( \omega : \mathbf{N1} )$
 
-~~~lean
-theorem renameVar_shiftRenaming_right (v : ℤ) : variableMap₂ (shiftRenaming h ne v) (coord q' lY) = coord q' lY :=
-~~~
+Here $\mathbf{N1}$ denotes `NameSampleSpace`.
+
+The conclusion is
+
+$$
+\mathsf{shiftFun} \thinspace h \thinspace \mathsf{lX} \thinspace q^{\prime} \thinspace \mathsf{lY} \thinspace 0 \thinspace \omega = \omega
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem shiftFun_zero
+    (ω : NameSampleSpace) :
+    shiftFun h lX q' lY 0 ω = ω
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Conditioning"]
+    m1["ResidueShifts"]
+    m2["Counting"]
+    m3["TwoDigits"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Variables.Conditioning](Conditioning.lean) · [Variables.ResidueShifts](ResidueShifts.lean) · [Variables.Counting](Counting.lean) · [Variables.TwoDigits](TwoDigits.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NumberFields | 2 | [Variables/TwoDigits](TwoDigits.lean) → [Lifts/Variables](../../../../NumberFields/Effective/Lifts/Variables.lean) |
 | AbelianVarieties | 1 | [Variables/TwoDigits](TwoDigits.lean) → [Parts/Part07](../../../../../AbelianVarieties/PadicPeriodBound/JetModuleSystems/Parts/Part07.lean) |
 | Variables.lean | 1 | [Variables/TwoDigits](TwoDigits.lean) → [Lifts/Variables](../Variables.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

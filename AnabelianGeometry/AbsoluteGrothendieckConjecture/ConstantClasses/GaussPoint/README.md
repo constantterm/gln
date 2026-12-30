@@ -16,11 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [ConstantClasses/
 
 [GaussPoint/Main](Main.lean) → [Nonpersistence/NoPersistentClass](../Nonpersistence/NoPersistentClass.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L25) at line 25
+## Statement of `gaussPoint_exists`
 
-~~~lean
-theorem gaussPoint_exists : Gfx_Cut := by
-~~~
+In this directory, [GaussPoint.Main](Main.lean#L25) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `Gfx_Cut`.
+
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gaussPoint_exists :
+    Gfx_Cut
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StepStatements"]
+    m1["Main"]
+    m2["Completion"]
+    m3["TatePolynomials"]
+    m4["NoPersistentClass"]
+    m5["HalfDimension"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ConstantClasses.StepStatements](../StepStatements.lean) · [GaussPoint.Main](Main.lean) · [GaussField.Completion](../../PadicPeriodAnalysis/CharacteristicPolynomial/GaussField/Completion.lean) · [LatticeLemma.TatePolynomials](../../PadicPeriodAnalysis/LatticeLemma/TatePolynomials.lean) · [Nonpersistence.NoPersistentClass](../Nonpersistence/NoPersistentClass.lean) · [LagrangianKernel.HalfDimension](../../CompleteCurvesLocalTheorem/LagrangianKernel/HalfDimension.lean)
 
 ## Files here
 
@@ -47,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | CompleteCurvesLocalTheorem | 1 | [GaussPoint/Main](Main.lean) → [LagrangianKernel/HalfDimension](../../CompleteCurvesLocalTheorem/LagrangianKernel/HalfDimension.lean) |
 | Nonpersistence | 1 | [GaussPoint/Main](Main.lean) → [Nonpersistence/NoPersistentClass](../Nonpersistence/NoPersistentClass.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

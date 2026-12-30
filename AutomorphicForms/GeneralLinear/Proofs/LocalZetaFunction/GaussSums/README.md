@@ -16,17 +16,45 @@ One exit from this directory is [DeepTwist](DeepTwist.lean), imported by [Genera
 
 [GaussSums/DeepTwist](DeepTwist.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [DeepTwist.lean](DeepTwist.lean#L51) at line 51
+## Statement of `matrixPairing_add_left`
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_psi → GodementJacquet.St_lcF2 → GodementJacquet.St_lin → AdelicAnalysis.St_cmp → NumberFieldPlaces.St_q1 → GodementJacquet.AdicCompletionProperMe…
-~~~
+In this directory, [GaussSums.LeftEquivariance](LeftEquivariance.lean#L83) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MatrixGaussSum.lean](MatrixGaussSum.lean#L12) at line 12
+- $( x \thinspace m \thinspace y : \mathsf{Mx} \thinspace n \thinspace K )$
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_psi → GodementJacquet.St_lcF2 → GodementJacquet.St_lin → AdelicAnalysis.St_cmp → NumberFieldPlaces.St_q1 → GodementJacquet.AdicCompletionProperMe…
-~~~
+The conclusion is
+
+$$
+\mathsf{pr} \thinspace ( x + m ) \thinspace y = \mathsf{pr} \thinspace x \thinspace y + \mathsf{pr} \thinspace m \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem matrixPairing_add_left
+    (x m y : Mx n K) :
+    pr (x + m) y = pr x y + pr m y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ResidueKernel"]
+    m1["LeftEquivariance"]
+    m2["SupportBound"]
+    m3["SupportScaledUnits"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[GaussSums.ResidueKernel](ResidueKernel.lean) · [GaussSums.LeftEquivariance](LeftEquivariance.lean) · [GaussSums.SupportBound](SupportBound.lean) · [GaussSums.SupportScaledUnits](SupportScaledUnits.lean)
 
 ## Files here
 
@@ -66,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FiniteTemperedness | 1 | [GaussSums/DeterminantExpansion](DeterminantExpansion.lean) → [Recurrence/RightTranslation](../../FiniteTemperedness/Recurrence/RightTranslation.lean) |
 | GammaMultiplicativity | 1 | [GaussSums/DeterminantExpansion](DeterminantExpansion.lean) → [LocalSeries/RightTranslation](../../GammaMultiplicativity/LocalSeries/RightTranslation.lean) |
 | LocalLevelBound | 1 | [GaussSums/LocalIdentification](LocalIdentification.lean) → [TopDegree/BoxCharacter](../../LocalLevelBound/TopDegree/BoxCharacter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

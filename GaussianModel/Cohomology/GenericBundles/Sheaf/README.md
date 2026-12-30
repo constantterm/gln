@@ -16,17 +16,67 @@ One exit from this directory is [Main](Main.lean), imported by [Family/Smooth/Ce
 
 [Sheaf/Main](Main.lean) → [Smooth/CentralBundle](../../Family/Smooth/CentralBundle.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L42) at line 42
+## Statement of `rel_single`
 
-~~~lean
-theorem Resolution.moderate (hx : Realises (small r L R).words ((s.lines R).rankFn (π / 3)) c (FreeRing.lift (Sum.elim j κ)) x)
-~~~
+In this directory, [Sheaf.FormsAsWords](FormsAsWords.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FormsAsWords.lean](FormsAsWords.lean#L71) at line 71
+- $\lbrace A \thinspace B : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem exists_words (coord : ∀ i, poly (.X i) = κ (arrow r L r i)) :
-~~~
+- $[ \mathsf{DecidableEq} \thinspace A ]$
+
+- $[ \mathsf{Zero} \thinspace B ]$
+
+- $\lbrace a \thinspace b : A \rbrace$
+
+- $\lbrace P \rbrace$
+
+- $( h : \forall p \thinspace q , P \thinspace p \thinspace q \leftrightarrow a = p \land b = q )$
+
+- $( y : B )$
+
+The conclusion is
+
+$$
+\mathsf{rel} \thinspace P \thinspace y = . \mathsf{single} \thinspace a \thinspace b \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rel_single
+    {A B : Type}
+    [DecidableEq A]
+    [Zero B]
+    {a b : A}
+    {P}
+    (h : ∀ p q, P p q ↔ a = p ∧ b = q)
+    (y : B) :
+    rel P y = .single a b y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExactComplex"]
+    m1["FormsAsWords"]
+    m2["DiagonalTwists"]
+    m3["ProjectiveSpaceToLines"]
+    m4["Main"]
+    m5["Derived"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Sheaf.ExactComplex](ExactComplex.lean) · [Sheaf.FormsAsWords](FormsAsWords.lean) · [GenericBundles.DiagonalTwists](../DiagonalTwists.lean) · [ProductOfLines.ProjectiveSpaceToLines](../../../FormsAsCovers/HallTheorem/Angles/ProductOfLines/ProjectiveSpaceToLines.lean) · [Sheaf.Main](Main.lean) · [Toric.Derived](../../../Varieties/Heart/Toric/Derived.lean)
 
 ## Files here
 
@@ -61,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Family | 2 | [Sheaf/Main](Main.lean) → [Smooth/CentralBundle](../../Family/Smooth/CentralBundle.lean) |
 | Varieties | 2 | [Sheaf/SplicedComplex](SplicedComplex.lean) → [Toric/DegreeInterval](../../../Varieties/Heart/Toric/DegreeInterval.lean) |
 | ModelProperties.lean | 1 | [Sheaf/Main](Main.lean) → [GenericBundles/ModelProperties](../ModelProperties.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

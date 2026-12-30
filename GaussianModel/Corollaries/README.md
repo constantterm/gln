@@ -16,17 +16,48 @@ One exit from this directory is [Basic](Basic.lean), imported by [AutomorphicFor
 
 [Corollaries/Basic](Basic.lean) → [LanglandsGroupIsogeny/InvariantCentralCharacters](../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/LanglandsGroupIsogeny/InvariantCentralCharacters.lean) → … 3 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L100) at line 100
+## Statement of `iso`
 
-~~~lean
-theorem Corresponds.trace_eq (h : Corresponds Λ ρ α) (k : Corresponds Λ σ β) (e : ∀ᶠ v in cofinite, (α v).sum = (β v).sum) :
-~~~
+In this directory, [Corollaries.Irreducible](Irreducible.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CentralCharacter/Character.lean](CentralCharacter/Character.lean#L41) at line 41
+- $\lbrace \sigma : \mathsf{Rep} \thinspace G \thinspace n \rbrace$
 
-~~~lean
-theorem ModelCorollaries.Statement.notEmpty (E : Type) [Field E] [NumberField E] : NotEmpty E where
-~~~
+- $( e : \forall g , ( \sigma \thinspace g ) . 1 . \mathsf{trace} = ( \rho \thinspace g ) . 1 . \mathsf{trace} )$
+
+The conclusion is
+
+$$
+\exists U , \forall g , \sigma \thinspace g = U \cdot \rho \thinspace g \cdot U^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem iso
+    {σ : Rep G n}
+    (e : ∀ g, (σ g).1.trace = (ρ g).1.trace) :
+    ∃ U, ∀ g, σ g = U * ρ g * U⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Irreducible"]
+    m2["InvariantMean"]
+    m3["Bijection"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Corollaries.Basic](Basic.lean) · [Corollaries.Irreducible](Irreducible.lean) · [WeilGroupCharacters.InvariantMean](../SteinbergRankThree/Automorphic/GL3/WeilGroupCharacters/InvariantMean.lean) · [Corollaries.Bijection](Bijection.lean)
 
 ## Subdirectories
 
@@ -71,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AutomorphicForms | 13 | [Corollaries/Basic](Basic.lean) → [LanglandsGroupIsogeny/ArtinHeckeCharacters](../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/LanglandsGroupIsogeny/ArtinHeckeCharacters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

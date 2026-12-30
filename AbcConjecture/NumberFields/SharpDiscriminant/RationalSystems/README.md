@@ -16,17 +16,52 @@ One exit from this directory is [ClearDenominator](ClearDenominator.lean), impor
 
 [RationalSystems/ClearDenominator](ClearDenominator.lean) → [ProductFormula/SectionsAtPrime](../../Vojta/TripleExponential/ProductFormula/SectionsAtPrime.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ClearDenominator.lean](ClearDenominator.lean#L298) at line 298
+## Statement of `mem_coeffSub`
 
-~~~lean
-theorem clear : ∀ (p : ℕ) [Fact p.Prime] (K : Type) [Field K] [CharP K p] (n : ℕ), AbcNumberFields.SharpDiscriminant.Rat.Clear p K n := by
-~~~
+In this directory, [RationalSystems.TaylorCoefficients](TaylorCoefficients.lean#L114) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Pullback.lean](Pullback.lean#L155) at line 155
+- $\lbrace M : \mathbb{R} \to \mathsf{Submodule} \thinspace K \thinspace A \rbrace$
 
-~~~lean
-theorem AbcNumberFields.SharpDiscriminant.RationalSystems.pullFacts : ∀ (p : ℕ) [Fact p.Prime] (K : Type) [Field K] [CharP K p] (n : ℕ),
-~~~
+- $\lbrace P : O \thinspace A \thinspace \mathsf{dep} \rbrace$
+
+The conclusion is
+
+$$
+P \in \mathsf{coeffSub} \thinspace p \thinspace M \leftrightarrow \forall J , P . \mathsf{coeff} \thinspace J \in M \thinspace ( \mathsf{deg} \thinspace p \thinspace 1 \thinspace J )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_coeffSub
+    {M : ℝ → Submodule K A}
+    {P : O A dep} :
+    P ∈ coeffSub p M ↔ ∀ J, P.coeff J ∈ M (deg p 1 J)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Filtrations"]
+    m1["TaylorCoefficients"]
+    m2["RationalSystems"]
+    m3["Carry"]
+    m4["ProductRetractions"]
+    m5["AlgebraicLemmas"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[WittPolynomials.Filtrations](../../../Foundations/WittJets/WittPolynomials/Filtrations.lean) · [RationalSystems.TaylorCoefficients](TaylorCoefficients.lean) · [Statements.RationalSystems](../Statements/RationalSystems.lean) · [WittJets.Carry](../../../Preliminaries/WittJets/Carry.lean) · [ProductFormula.ProductRetractions](../../Vojta/TripleExponential/ProductFormula/ProductRetractions.lean) · [Vojta.AlgebraicLemmas](../../Vojta/AlgebraicLemmas.lean)
 
 ## Files here
 
@@ -70,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Vojta | 27 | [RationalSystems/Assembly](Assembly.lean) → [Vojta/AlgebraicLemmas](../../Vojta/AlgebraicLemmas.lean) |
 | BinaryForm | 1 | [RationalSystems/ClearDenominator](ClearDenominator.lean) → [AlgebraAtPrime/InverseTower](../../BinaryForm/AlgebraAtPrime/InverseTower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

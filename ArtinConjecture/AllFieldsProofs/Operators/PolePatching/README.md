@@ -16,17 +16,50 @@ One exit from this directory is [BaseChange](BaseChange.lean), imported by [Ever
 
 [PolePatching/BaseChange](BaseChange.lean) → [Operators/PoleBlock](../../../AllFields/EveryField/Operators/PoleBlock.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BaseChange.lean](BaseChange.lean#L19) at line 19
+## Statement of `isLev_lev`
 
-~~~lean
-theorem stage_over (ok : y.Ok) (tw : IsTower (wild p _) V) (i : StageIndex₂) (hc : IsChart p (fun v : Tame S => D.gen v i.2) (y.at_ i).poly (nilradical _)) {R' : Type} [CommRing R'] [IsSt p R'] (φ : Tru…
-~~~
+In this directory, [PolePatching.BaseChange](BaseChange.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteTypeStage.lean](FiniteTypeStage.lean#L16) at line 16
+- $( \mathsf{ok} : y . \mathsf{Ok} )$
 
-~~~lean
-theorem isFP_stage (h : D.IsFin y u V) (ok : y.Ok) : ∃ b : ℕ, ∀ e : ℕ, IsFiniteTypeUpTo p ((u : ℕ) : TruncatedStageRing Λ e) b (V (e, 0)) := by
-~~~
+- $( m : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\mathsf{IsLev} \thinspace p \thinspace ( D . \mathsf{lev} \thinspace S \thinspace m )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isLev_lev
+    (ok : y.Ok)
+    (m : ℕ) :
+    IsLev p (D.lev S m)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Chart"]
+    m1["BaseChange"]
+    m2["ChartFiniteness"]
+    m3["Chains"]
+    m4["PoleBlock"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PatchedComplexes.Chart](../../../AllFields/EveryField/PatchedComplexes/Chart.lean) · [PolePatching.BaseChange](BaseChange.lean) · [PatchedComplexes.ChartFiniteness](../../../AllFields/EveryField/PatchedComplexes/ChartFiniteness.lean) · [BaseChange.Chains](../../../AllFields/EveryField/PatchedComplexes/BaseChange/Chains.lean) · [Operators.PoleBlock](../../../AllFields/EveryField/Operators/PoleBlock.lean)
 
 ## Files here
 
@@ -55,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 3 | [PolePatching/BaseChange](BaseChange.lean) → [Operators/PoleBlock](../../../AllFields/EveryField/Operators/PoleBlock.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

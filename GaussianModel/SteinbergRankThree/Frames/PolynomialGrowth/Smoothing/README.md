@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [Frames/Polynomia
 
 [Smoothing/Main](Main.lean) → [PolynomialGrowth/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L31) at line 31
+## Statement of `Steady.exists_holder`
 
-~~~lean
-theorem HasDenseSteady.hasGrowth [v.Pointed] (h : R.HasDenseSteady) (b : HasBalls G) : R.HasGrowth := fun {A} a ε p =>
-~~~
+In this directory, [Smoothing.Main](Main.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PolynomialCells.lean](PolynomialCells.lean#L114) at line 114
+- $( s : R . \mathsf{Steady} \thinspace B )$
 
-~~~lean
-theorem HolderAlong.holder (h : v.HolderAlong B) (b : v.field B) {C : ℕ}
-~~~
+- $( b : \mathsf{HasBalls} \thinspace G )$
+
+- $( p : 0 \lt \varepsilon )$
+
+The conclusion is
+
+$$
+\exists A , R . \mathsf{Bounded} \thinspace A \land \mathsf{dist} \thinspace A \thinspace B \le \varepsilon \land v . \mathsf{Holder} \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Steady.exists_holder
+    (s : R.Steady B)
+    (b : HasBalls G)
+    (p : 0 < ε) :
+    ∃ A, R.Bounded A ∧ dist A B ≤ ε ∧ v.Holder A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Average"]
+    m1["Smoothing.Main"]
+    m2["HolderPowers"]
+    m3["PolynomialCells"]
+    m4["PolynomialGrowth.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Smoothing.Average](Average.lean) · [Smoothing.Main](Main.lean) · [Smoothing.HolderPowers](HolderPowers.lean) · [Smoothing.PolynomialCells](PolynomialCells.lean) · [PolynomialGrowth.Main](../Main.lean)
 
 ## Files here
 
@@ -61,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SteinbergForms | 3 | [Smoothing/PolynomialCells](PolynomialCells.lean) → [PolynomialRates/HolderFunctions](../../../../SteinbergForms/Frames/PolynomialRates/HolderFunctions.lean) |
 | Main.lean | 1 | [Smoothing/Main](Main.lean) → [PolynomialGrowth/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

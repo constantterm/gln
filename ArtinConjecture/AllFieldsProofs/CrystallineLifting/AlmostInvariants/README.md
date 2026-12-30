@@ -16,17 +16,52 @@ One exit from this directory is [DeRhamLattice](DeRhamLattice.lean), imported by
 
 [AlmostInvariants/DeRhamLattice](DeRhamLattice.lean) → [Statements/LeavingOrdinaryComponent](../../DeformationComponents/Statements/LeavingOrdinaryComponent.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DeRhamLattice.lean](DeRhamLattice.lean#L119) at line 119
+## Statement of `exists_bdRPlus_eq_of_mem_fil_zero`
 
-~~~lean
-theorem mem_of_fixed [FiniteDimensional ℚ_[p] K] {a : Qp p} (h : ∀ g ∈ K.fixingSubgroup, g a = a) : a ∈ K := by
-~~~
+In this directory, [AlmostInvariants.DeRhamLattice](DeRhamLattice.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InvariantLines.lean](InvariantLines.lean#L200) at line 200
+- $\lbrace z : \mathsf{BdR} \thinspace p \rbrace$
 
-~~~lean
-theorem lim_line (D : Dat H K e) (κ : ℕ) (f : ℕ → Γ p → Qp p) (c : ℕ → Γ p → Qp p) (ci : Γ p → Qp p)
-~~~
+$$
+( h : z \in \mathsf{ArtinSoluble} . P . \mathsf{DeRhamPeriods}_{2} . \mathsf{Fil} \thinspace p \thinspace 0 )
+$$
+
+The conclusion is
+
+$$
+\exists x , W . \mathsf{dD} \thinspace p \thinspace x = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_bdRPlus_eq_of_mem_fil_zero
+    {z : BdR p}
+    (h : z ∈ ArtinSoluble.P.DeRhamPeriods₂.Fil p 0) :
+    ∃ x, W.dD p x = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InvariantLines"]
+    m1["DeRhamLattice"]
+    m2["LinearMethod.Weights"]
+    m3["PadicPeriods.Weights"]
+    m4["LeavingOrdinaryComponent"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AlmostInvariants.InvariantLines](InvariantLines.lean) · [AlmostInvariants.DeRhamLattice](DeRhamLattice.lean) · [LinearMethod.Weights](../../../SolubleLayers/LinearMethod/Weights.lean) · [PadicPeriods.Weights](../../../SolubleLayers/PadicPeriods/Weights.lean) · [Statements.LeavingOrdinaryComponent](../../DeformationComponents/Statements/LeavingOrdinaryComponent.lean)
 
 ## Files here
 
@@ -55,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 1 | [AlmostInvariants/DeRhamLattice](DeRhamLattice.lean) → [Statements/LeavingOrdinaryComponent](../../DeformationComponents/Statements/LeavingOrdinaryComponent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

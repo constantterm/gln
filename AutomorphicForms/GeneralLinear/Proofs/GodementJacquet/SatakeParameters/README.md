@@ -16,17 +16,47 @@ One exit from this directory is [Fibres](Fibres.lean), imported by [GeneralLinea
 
 [SatakeParameters/Fibres](Fibres.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Fibres.lean](Fibres.lean#L10) at line 10
+## Statement of `P_natDegree`
 
-~~~lean
-theorem main : GeneralLinearForms.NumberFieldPlaces.St_up → GeneralLinearForms.GodementJacquet.St_fib := by
-~~~
+In this directory, [SatakeParameters.PolynomialDivisibility](PolynomialDivisibility.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PolynomialDivisibility.lean](PolynomialDivisibility.lean#L74) at line 74
+- $( s : \mathsf{Multiset} \thinspace \mathbb{C} )$
 
-~~~lean
-theorem main : St_dvd := by
-~~~
+The conclusion is
+
+$$
+( P \thinspace s ) . \mathsf{natDegree} = \mathsf{Multiset} . \mathsf{card} \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem P_natDegree
+    (s : Multiset ℂ) :
+    (P s).natDegree = Multiset.card s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HeightsConstantTerms"]
+    m1["PolynomialDivisibility"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m4["AlgebraicConstant<br/>Coefficient"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[GodementJacquet.HeightsConstantTerms](../../../GodementJacquet/HeightsConstantTerms.lean) · [SatakeParameters.PolynomialDivisibility](PolynomialDivisibility.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean) · [HeckeRelation.AlgebraicConstantCoefficient](../HeckeRelation/AlgebraicConstantCoefficient.lean)
 
 ## Files here
 
@@ -54,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 2 | [SatakeParameters/Fibres](Fibres.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | ClassAdmissibility | 1 | [SatakeParameters/Uniqueness](Uniqueness.lean) → [ClassAdmissibility/TranslateLevel](../../ClassAdmissibility/TranslateLevel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

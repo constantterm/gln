@@ -16,17 +16,47 @@ One exit from this directory is [Shape](Shape.lean), imported by [Statements/Com
 
 [LanglandsGroup/Shape](Shape.lean) → [Complements/Theorem](../Complements/Theorem.lean) → [Newforms/Main](../../../../../Results/Clauses/AutomorphicForms/Newforms/Main.lean) → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Shape.lean](Shape.lean#L49) at line 49
+## Statement of `phase_iff`
 
-~~~lean
-theorem shape [Footing] (W : CommonWitness) : Shape W.L := by
-~~~
+In this directory, [LanglandsGroup.InfinitePlaces](InfinitePlaces.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Uniqueness.lean](Uniqueness.lean#L166) at line 166
+- $( w : \mathsf{WeilReal} )$
 
-~~~lean
-theorem onGood [Footing] (K : Type) [Field K] [NumberField K] (g : Good K) : OnGood Good K := ⟨fun L L' s s' ε ε' m m' => by
-~~~
+The conclusion is
+
+$$
+\mathsf{phase} \thinspace w \ne 0 \leftrightarrow \exists \zeta , w = \mathsf{eW} \thinspace \zeta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem phase_iff
+    (w : WeilReal) :
+    phase w ≠ 0 ↔ ∃ ζ, w = eW ζ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Correspondence"]
+    m1["InfinitePlaces"]
+    m2["SchurOrthogonality"]
+    m3["Footing"]
+    m4["PartialLFunctions"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LanglandsGroup.Correspondence](Correspondence.lean) · [LanglandsGroup.InfinitePlaces](InfinitePlaces.lean) · [LanglandsGroupUniqueness.SchurOrthogonality](../../AutomorphicForms/LanglandsGroupUniqueness/SchurOrthogonality.lean) · [Parts.Footing](../../Parts/Footing.lean) · [LanglandsGroup.PartialLFunctions](PartialLFunctions.lean)
 
 ## Files here
 
@@ -72,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 3 | [LanglandsGroup/Uniqueness](Uniqueness.lean) → [SatoTateUniqueness/ModuloCentre](../../AutomorphicForms/SatoTateUniqueness/ModuloCentre.lean) |
 | Parameters | 2 | [LanglandsGroup/Shape](Shape.lean) → [Parameters/FrobeniusElements](../Parameters/FrobeniusElements.lean) |
 | Results | 1 | [LanglandsGroup/Uniqueness](Uniqueness.lean) → [SatoTateConjugacy/CompactLanglandsGroup](../../../../../Results/Clauses/GaloisRepresentations/SatoTateConjugacy/CompactLanglandsGroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

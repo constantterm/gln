@@ -16,17 +16,59 @@ One exit from this directory is [GenericPoints](GenericPoints.lean), imported by
 
 [GroundField/GenericPoints](GenericPoints.lean) → [Curve/GroundField](../GroundField.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GenericPoints.lean](GenericPoints.lean#L98) at line 98
+## Statement of `class_K`
 
-~~~lean
-theorem exists_tendsto (m : ∀ i, T i ∈ C.frames) (ψ : ι → Profile G) (X) :
-~~~
+In this directory, [GroundField.Orbits](Orbits.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Orbits.lean](Orbits.lean#L34) at line 34
+- $( N : \mathsf{Class} \thinspace \Omega )$
 
-~~~lean
-theorem rk_pi_inf_graph {Θ : Ω.Sub (Unit ⊕ Unit)} (p : IsPacking Θ) (X : Bool → Ω.Sub Unit) :
-~~~
+- $\lbrace T : \mathsf{Frame} \thinspace \Omega \thinspace G \thinspace P \rbrace$
+
+- $\lbrace E : \mathsf{Divisor} \thinspace G \thinspace P \rbrace$
+
+- $( z : N \thinspace ( T . K \thinspace 0 ) )$
+
+- $( h : \forall y , E \thinspace y \ne 0 \to \forall \psi : \mathsf{Profile} \thinspace G , N \thinspace ( T . K \thinspace ( \psi . \mathsf{about} \thinspace y ) ) )$
+
+The conclusion is
+
+$$
+N \thinspace ( T . K \thinspace E )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem class_K
+    (N : Class Ω)
+    {T : Frame Ω G P}
+    {E : Divisor G P}
+    (z : N (T.K 0))
+    (h : ∀ y, E y ≠ 0 → ∀ ψ : Profile G, N (T.K (ψ.about y))) :
+    N (T.K E)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Frames"]
+    m1["Orbits"]
+    m2["GroundField"]
+    m3["GenericPoints"]
+    m4["Extension"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Curve.Frames](../Frames.lean) · [GroundField.Orbits](Orbits.lean) · [Curve.GroundField](../GroundField.lean) · [GroundField.GenericPoints](GenericPoints.lean) · [Curve.Extension](../Extension.lean)
 
 ## Files here
 
@@ -52,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GroundField.lean | 2 | [GroundField/GenericPoints](GenericPoints.lean) → [Curve/GroundField](../GroundField.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

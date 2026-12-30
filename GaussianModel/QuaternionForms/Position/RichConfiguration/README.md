@@ -16,17 +16,45 @@ One exit from this directory is [GenericPoints](GenericPoints.lean), imported by
 
 [RichConfiguration/GenericPoints](GenericPoints.lean) → [Variety/ConeCovering](../Variety/ConeCovering.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GenericPoints.lean](GenericPoints.lean#L239) at line 239
+## Statement of `near_comm`
 
-~~~lean
-theorem exists_matches (Γ : Ground Δ) (q : Pt (ConfigurationRing F κ)) (g : ∀ j, Good q (var F j)) : ∃ a, Γ.Matches q a := by
-~~~
+In this directory, [RichConfiguration.RichExtension](RichExtension.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Cone.lean](Cone.lean#L157) at line 157
+- $\lbrace t \rbrace$
 
-~~~lean
-theorem Lands.move (f : Γ.Lands p m x a) (σ : D) : Γ.Lands p m (S.move σ x) (σ • a) := by
-~~~
+The conclusion is
+
+$$
+\mathsf{Near} \thinspace \Delta \thinspace t \thinspace p \thinspace x \thinspace y \thinspace w \leftrightarrow \mathsf{Near} \thinspace \Delta \thinspace t \thinspace p \thinspace y \thinspace x \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem near_comm
+    {t} :
+    Near Δ t p x y w ↔ Near Δ t p y x w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MontelAndReadings"]
+    m1["RichExtension"]
+    m2["Cone"]
+    m3["GenericPoints"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[RichConfiguration.MontelAndReadings](MontelAndReadings.lean) · [RichConfiguration.RichExtension](RichExtension.lean) · [RichConfiguration.Cone](Cone.lean) · [RichConfiguration.GenericPoints](GenericPoints.lean)
 
 ## Files here
 
@@ -57,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Variety | 1 | [RichConfiguration/GenericPoints](GenericPoints.lean) → [Variety/ConeCovering](../Variety/ConeCovering.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Fibers](Fibers.lean), imported by [WittJets/Lev
 
 [CurveFiber/Fibers](Fibers.lean) → [LevelOperators/Contact](../Contact.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Fibers.lean](Fibers.lean#L124) at line 124
+## Statement of `mem_nodes3`
 
-~~~lean
-theorem fiber_eq_aut_smul (low : ∀ n, Lowers (fun l : ℤ => b.step l) n (G.fn (binomFn (Kb p) (-1) (-1) n))) {t : Kb p}
-~~~
+In this directory, [CurveFiber.Fibers](Fibers.lean#L65) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Sections.lean](Sections.lean#L199) at line 199
+- $\lbrace v : \mathsf{OnePoint} \thinspace ( \mathsf{Kb} \thinspace p ) \rbrace$
 
-~~~lean
-theorem fn_mem_fib [Infinite K] (low : ∀ n, Lowers (fun l : ℤ => b.step l) n (G.fn (binomFn K (-1) (-1) n)))
-~~~
+The conclusion is
+
+$$
+v \in \mathsf{nodes3} \thinspace p \leftrightarrow v = ( 0 : \mathsf{Kb} \thinspace p ) \lor v = ( 1 : \mathsf{Kb} \thinspace p ) \lor v = \mathsf{OnePoint} . \mathsf{infty}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_nodes3
+    {v : OnePoint (Kb p)} :
+    v ∈ nodes3 p ↔ v = (0 : Kb p) ∨ v = (1 : Kb p) ∨ v = OnePoint.infty
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Sections"]
+    m1["Fibers"]
+    m2["Associativity"]
+    m3["SublatticeCone"]
+    m4["Contact"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CurveFiber.Sections](Sections.lean) · [CurveFiber.Fibers](Fibers.lean) · [Filtrations.Associativity](../../../Preliminaries/Filtrations/Associativity.lean) · [Filtrations.SublatticeCone](../../../Preliminaries/Filtrations/SublatticeCone.lean) · [LevelOperators.Contact](../Contact.lean)
 
 ## Files here
 
@@ -54,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Contact.lean | 1 | [CurveFiber/Fibers](Fibers.lean) → [LevelOperators/Contact](../Contact.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

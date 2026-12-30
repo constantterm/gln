@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/Verti
 
 [FrobeniusEigenvalueBound/Main](Main.lean) → [VerticalStripBounds/SideConditions](../../LFunctions/VerticalStripBounds/SideConditions.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `frob`
 
-~~~lean
-theorem ArtinGalois.PW.mSdN2_holds : ArtinGalois.PW.SatakeExponentDataBoundOfInputs := by
-~~~
+In this directory, [FrobeniusEigenvalueBound.Families](Families.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Families.lean](Families.lean#L33) at line 33
+- $( \mathsf{hT} : \mathsf{ArtinGalois} . \mathbf{N1} . \mathsf{Tree} )$
 
-~~~lean
-theorem satakeExponentBelowHalf_of_muellerSpeh (hT : ArtinGalois.AutomorphicAnalyticInputs.Tree) (hfix : ArtinGalois.AutomorphicAnalyticInputs.MuellerSpehFixedFormBound) (hNP : ArtinGalois.BaseChangeInt…
-~~~
+- $( y : \mathbf{N2} . \mathsf{LF} )$
+
+Here $\mathbf{N1}$ denotes `AutomorphicAnalyticInputs`, $\mathbf{N2}$ denotes `LocalCorrespondence`.
+
+The conclusion is
+
+$$
+\exists \Phi : y . W , \mathsf{deg} \thinspace \Phi = - 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem frob
+    (hT : ArtinGalois.AutomorphicAnalyticInputs.Tree)
+    (y : LocalCorrespondence.LF) :
+    ∃ Φ : y.W, deg Φ = -1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Eigenvectors"]
+    m1["Families"]
+    m2["Main"]
+    m3["LocalFactorBounds"]
+    m4["TwistedLocalParameters"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[FrobeniusEigenvalueBound.Eigenvectors](Eigenvectors.lean) · [FrobeniusEigenvalueBound.Families](Families.lean) · [FrobeniusEigenvalueBound.Main](Main.lean) · [RankinSelbergLogarithm.LocalFactorBounds](../../LFunctions/RankinSelbergLogarithm/LocalFactorBounds.lean) · [LiftsOfSpectralMeasures.TwistedLocalParameters](../../AutomorphicForms/LiftsOfSpectralMeasures/TwistedLocalParameters.lean)
 
 ## Files here
 
@@ -56,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LFunctions | 3 | [FrobeniusEigenvalueBound/Main](Main.lean) → [VerticalStripBounds/SideConditions](../../LFunctions/VerticalStripBounds/SideConditions.lean) |
 | AutomorphicForms | 1 | [FrobeniusEigenvalueBound/Families](Families.lean) → [LiftsOfSpectralMeasures/TwistedLocalParameters](../../AutomorphicForms/LiftsOfSpectralMeasures/TwistedLocalParameters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

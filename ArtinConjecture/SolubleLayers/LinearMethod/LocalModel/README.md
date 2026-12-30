@@ -16,17 +16,51 @@ One exit from this directory is [WeightRepresentationProperties](WeightRepresent
 
 [LocalModel/WeightRepresentationProperties](WeightRepresentationProperties.lean) → [Automorphy/Supports](../../../AllFields/EveryField/Automorphy/Supports.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WeightRepresentationProperties.lean](WeightRepresentationProperties.lean#L74) at line 74
+## Statement of `isAlg_of_smooth`
 
-~~~lean
-theorem span_loc [Algebra (PadicAlgCl p) R] [TopologicalSpace R] (χ : Kˣ →ₜ* Rˣ) {U : Set (GL (Fin N) K)} (hU : IsOpen U)
-~~~
+In this directory, [LocalModel.Properties](Properties.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L10) at line 10
+- $( h : \mathbf{N1} \thinspace \chi )$
 
-~~~lean
-structure Model (𝔈 : Curve p) (K : PField p) where
-~~~
+Here $\mathbf{N1}$ denotes `IsLocallyConstant`.
+
+The conclusion is
+
+$$
+\mathsf{IsAlg} \thinspace \chi \land \mathsf{integerWeights} \thinspace \chi = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isAlg_of_smooth
+    (h : IsLocallyConstant χ) :
+    IsAlg χ ∧ integerWeights χ = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PolarVectorsContinuity"]
+    m1["Properties"]
+    m2["PrincipalUnitsGenerators"]
+    m3["Cover"]
+    m4["PrincipalUnitsSite"]
+    m5["Stage"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalModel.PolarVectorsContinuity](PolarVectorsContinuity.lean) · [LocalModel.Properties](Properties.lean) · [LocalModel.PrincipalUnitsGenerators](PrincipalUnitsGenerators.lean) · [LocalModel.Cover](Cover.lean) · [BoundaryVectors.PrincipalUnitsSite](../BoundaryVectors/PrincipalUnitsSite.lean) · [Values.Stage](../Families/Values/Stage.lean)
 
 ## Subdirectories
 
@@ -94,5 +128,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BoundaryVectors | 21 | [LocalModel/Properties](Properties.lean) → [BoundaryVectors/PrincipalUnitsSite](../BoundaryVectors/PrincipalUnitsSite.lean) |
 | AllFields | 14 | [LocalModel/WeightRepresentationProperties](WeightRepresentationProperties.lean) → [Automorphy/Supports](../../../AllFields/EveryField/Automorphy/Supports.lean) |
 | Characters | 7 | [LocalModel/ModelCoordinates](ModelCoordinates.lean) → [Characters/TypesAndFrames](../Characters/TypesAndFrames.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

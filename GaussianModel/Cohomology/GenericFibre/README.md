@@ -16,17 +16,46 @@ One exit from this directory is [FibreRing](FibreRing.lean), imported by [Cohomo
 
 [GenericFibre/FibreRing](FibreRing.lean) → [Spreading/Equations](../Spreading/Equations.lean) → … 11 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [FibreRing.lean](FibreRing.lean#L77) at line 77
+## Statement of `null_iff_wt`
 
-~~~lean
-theorem GaussianCohomology.Variables.linearIndependent {k K σ : Type} [Field k] [Field K] [Algebra k K] {t : σ → K} (v : GaussianCohomology.Variables k t) (n : ℕ) :
-~~~
+In this directory, [GenericFibre.Growth](Growth.lean#L15) gives the following theorem. Section variables and instances remain in scope.
 
-From [RationalFunctionField/Substitution.lean](RationalFunctionField/Substitution.lean#L72) at line 72
+The conclusion is
 
-~~~lean
-theorem isRational_ratFn [Algebra k (RatFn R)] [Algebra K (RatFn R)] (i : R →ₒ[k] RatFn R) (e : i.toOpHom = RatFn.C) (σ : K →+* LaurentSeries k)
-~~~
+$$
+\mathsf{moduleLength} \thinspace R \thinspace M = 0 \leftrightarrow \forall m : M , \mathsf{wt} \thinspace R \thinspace m \le 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem null_iff_wt :
+    moduleLength R M = 0 ↔ ∀ m : M, wt R m ≤ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cech"]
+    m1["Growth"]
+    m2["Module"]
+    m3["Tensor"]
+    m4["Approximation"]
+    m5["SizeBound"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GenericFibre.Cech](Cech.lean) · [GenericFibre.Growth](Growth.lean) · [GenericFibre.Module](Module.lean) · [Rank.Tensor](../Rank/Tensor.lean) · [GenericFibre.Approximation](Approximation.lean) · [GenericFibre.SizeBound](SizeBound.lean)
 
 ## Subdirectories
 
@@ -74,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Spreading | 4 | [GenericFibre/FibreRing](FibreRing.lean) → [Spreading/Equations](../Spreading/Equations.lean) |
 | Lifting | 1 | [GenericFibre/Main](Main.lean) → [Lifting/Family](../Lifting/Family.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

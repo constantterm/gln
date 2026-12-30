@@ -16,17 +16,48 @@ One exit from this directory is [CompletedMap](CompletedMap.lean), imported by [
 
 [AcrisMap/CompletedMap](CompletedMap.lean) → [AnnulusLevelMaps/FrobeniusTwist](../AnnulusLevelMaps/FrobeniusTwist.lean) → … 32 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CompletedMap.lean](CompletedMap.lean#L92) at line 92
+## Statement of `p_dvd_of_p_dvd_X_mul`
 
-~~~lean
-theorem β_alg (n : ℕ) (cO : O) (hc : PolynomialVariableImage p O ^ p ^ n = (p : O) * cO)
-~~~
+In this directory, [AcrisMap.TorsionFreeQuotient](TorsionFreeQuotient.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AdicCompletion.lean](AdicCompletion.lean#L124) at line 124
+- $( q : Q \thinspace p )$
 
-~~~lean
-theorem padicCompletionInverse_algebraMap {R : Type} [CommRing R] (hc : IsAdicComplete (Ideal.span {(p : R)}) R) (x : R) :
-~~~
+- $( h : \exists r , X \thinspace p \cdot q = ( p : Q \thinspace p ) \cdot r )$
+
+The conclusion is
+
+$$
+\exists r , q = ( p : Q \thinspace p ) \cdot r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem p_dvd_of_p_dvd_X_mul
+    (q : Q p)
+    (h : ∃ r, X p * q = (p : Q p) * r) :
+    ∃ r, q = (p : Q p) * r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IwasawaTwist"]
+    m1["TorsionFreeQuotient"]
+    m2["TorsionFree"]
+    m3["AdicCompletion"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[FrobeniusAnnulus.IwasawaTwist](../FrobeniusAnnulus/IwasawaTwist.lean) · [AcrisMap.TorsionFreeQuotient](TorsionFreeQuotient.lean) · [ModPIsomorphism.TorsionFree](../ModPIsomorphism/TorsionFree.lean) · [AcrisMap.AdicCompletion](AdicCompletion.lean)
 
 ## Files here
 
@@ -57,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AnnulusLevelMaps | 1 | [AcrisMap/CompletedMap](CompletedMap.lean) → [AnnulusLevelMaps/FrobeniusTwist](../AnnulusLevelMaps/FrobeniusTwist.lean) |
 | DeRhamPeriods | 1 | [AcrisMap/AdicCompletion](AdicCompletion.lean) → [DeRhamPeriods/Approximation](../DeRhamPeriods/Approximation.lean) |
 | LocalFields | 1 | [AcrisMap/AdicCompletion](AdicCompletion.lean) → [CyclotomicLayers/EisensteinRelation](../../LocalFields/CyclotomicLayers/EisensteinRelation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

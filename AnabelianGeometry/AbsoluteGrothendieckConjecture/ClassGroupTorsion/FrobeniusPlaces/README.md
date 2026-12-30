@@ -16,11 +16,58 @@ One exit from this directory is [FixedPeriodicPlaces](FixedPeriodicPlaces.lean),
 
 [FrobeniusPlaces/FixedPeriodicPlaces](FixedPeriodicPlaces.lean) → [FiniteFieldRank/Main](../FiniteFieldRank/Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FixedPeriodicPlaces.lean](FixedPeriodicPlaces.lean#L95) at line 95
+## Statement of `exists_one_le_ord_sub_algebraMap`
 
-~~~lean
-theorem exists_pow_fixes_place (n : ℕ) (σ : F ≃+* F)
-~~~
+In this directory, [FrobeniusPlaces.FixedPeriodicPlaces](FixedPeriodicPlaces.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( V : \mathsf{Place} \thinspace k \thinspace F )$
+
+- $\lbrace x : F \rbrace$
+
+- $( \mathsf{hx} : \mathsf{Transcendental} \thinspace k \thinspace x )$
+
+- $( h : \mathsf{ord} \thinspace V \thinspace x = 0 )$
+
+The conclusion is
+
+$$
+\exists a : k , 1 \le \mathsf{ord} \thinspace V \thinspace ( x - \mathsf{algebraMap} \thinspace k \thinspace F \thinspace a )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_one_le_ord_sub_algebraMap
+    (V : Place k F)
+    {x : F}
+    (hx : Transcendental k x)
+    (h : ord V x = 0) :
+    ∃ a : k, 1 ≤ ord V (x - algebraMap k F a)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Frobenius<br/>Automorphism.Main"]
+    m1["FixedPeriodicPlaces"]
+    m2["RiemannInequality.Main"]
+    m3["OrbitSums"]
+    m4["FiniteFieldRank.Main"]
+    m5["FrobeniusFixed<br/>Classes.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FrobeniusAutomorphism.Main](../FrobeniusAutomorphism/Main.lean) · [FrobeniusPlaces.FixedPeriodicPlaces](FixedPeriodicPlaces.lean) · [RiemannInequality.Main](../RiemannInequality/Main.lean) · [DivisorCounting.OrbitSums](../DivisorCounting/OrbitSums.lean) · [FiniteFieldRank.Main](../FiniteFieldRank/Main.lean) · [FrobeniusFixedClasses.Main](../../PicardTorsionPairing/FrobeniusFixedClasses/Main.lean)
 
 ## Files here
 
@@ -51,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PadicSection | 1 | [FrobeniusPlaces/FixedPeriodicPlaces](FixedPeriodicPlaces.lean) → [Excision/ClassNumber](../../../PadicSection/Excision/ClassNumber.lean) |
 | PicardTorsionPairing | 1 | [FrobeniusPlaces/FixedPeriodicPlaces](FixedPeriodicPlaces.lean) → [FrobeniusFixedClasses/Main](../../PicardTorsionPairing/FrobeniusFixedClasses/Main.lean) |
 | ProPGrothendieckConjecture | 1 | [FrobeniusPlaces/FixedPeriodicPlaces](FixedPeriodicPlaces.lean) → [ArtinSchreierCurves/RankFromGrowth](../../../ProPGrothendieckConjecture/CurvesOverTowers/ArtinSchreierCurves/RankFromGrowth.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

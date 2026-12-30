@@ -16,17 +16,50 @@ One exit from this directory is [FinitePushforwardStalks](FinitePushforwardStalk
 
 [BettiComparison/FinitePushforwardStalks](FinitePushforwardStalks.lean) → [SmoothSchemes/EtaleChart](../../../../Reciprocity/RegularWeight/Schemes/SmoothSchemes/EtaleChart.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FinitePushforwardStalks.lean](FinitePushforwardStalks.lean#L451) at line 451
+## Statement of `mem_pre`
 
-~~~lean
-theorem killsFibreCohomology_of_stalk_scalar {L : D Λ X} (e : DerivedArrowOver (𝟙 X) 0 L L) (j : ℤ) (lam : Λ) (u r : L ⟶ L)
-~~~
+In this directory, [BettiComparison.FibreCoefficients](FibreCoefficients.lean#L342) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BarComplexPushforward.lean](BarComplexPushforward.lean#L592) at line 592
+- $\lbrace t : A^{\prime} . T \rbrace$
 
-~~~lean
-theorem stHcPull {Λ : Type} [CommRing Λ] {G D : Type} [Group G] [TopologicalSpace D] [MulAction G D] {n : ℕ}
-~~~
+- $( h : \exists x \thinspace s , ( \mathsf{bar} \thinspace \mathsf{hH} \thinspace \mathsf{hP} \thinspace \mathsf{hO} \thinspace A ) . u \thinspace x \thinspace s = \varphi \thinspace t )$
+
+The conclusion is
+
+$$
+\exists x \thinspace s , ( \mathsf{bar} \thinspace \mathsf{hH} \thinspace \mathsf{hP} \thinspace \mathsf{hO} \thinspace A^{\prime} ) . u \thinspace x \thinspace s = t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_pre
+    {t : A'.T}
+    (h : ∃ x s, (bar hH hP hO A).u x s = φ t) :
+    ∃ x s, (bar hH hP hO A').u x s = t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ContinuousSections"]
+    m1["FibreCoefficients"]
+    m2["Frobenius"]
+    m3["ClopenPoints"]
+    m4["TraceMap"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[BettiComparison.ContinuousSections](ContinuousSections.lean) · [BettiComparison.FibreCoefficients](FibreCoefficients.lean) · [Foundations.Frobenius](../Foundations/Frobenius.lean) · [PoincareDuality.ClopenPoints](../PoincareDuality/ClopenPoints.lean) · [BettiComparison.TraceMap](TraceMap.lean)
 
 ## Files here
 
@@ -64,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reciprocity | 6 | [BettiComparison/FinitePushforwardStalks](FinitePushforwardStalks.lean) → [Correspondences/CartesianArrows](../../../../Reciprocity/RegularWeight/EtaleCohomology/Correspondences/CartesianArrows.lean) |
 | UniformisedVarieties | 4 | [BettiComparison/BarComplexPushforward](BarComplexPushforward.lean) → [UniformisedVarieties/Reduction](../UniformisedVarieties/Reduction.lean) |
 | HeckeOperatorsOnStrata | 2 | [BettiComparison/FinitePushforwardStalks](FinitePushforwardStalks.lean) → [HeckeOperatorsOnStrata/SuperspecialStep](../HeckeOperatorsOnStrata/SuperspecialStep.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [SumsOverZMod](SumsOverZMod.lean), imported by [
 
 [JacobiSums/SumsOverZMod](SumsOverZMod.lean) → [RankTwoBlocks/Existence](../RankTwoBlocks/Existence.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SumsOverZMod.lean](SumsOverZMod.lean#L1019) at line 1019
+## Statement of `digit_le`
 
-~~~lean
-theorem monodromyNontrivialSquarefree_of_unitEval (U : DeRhamReciprocity.MonodromyResidualImage.PowerCosetSums.UnitEval) : MonodromyNontrivialSquarefree :=
-~~~
+In this directory, [JacobiSums.SumsOverZMod](SumsOverZMod.lean#L380) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OddTraceStatements.lean](OddTraceStatements.lean#L1088) at line 1088
+- $( N^{\prime} \thinspace e \thinspace Q \thinspace s : \mathbb{N} )$
 
-~~~lean
-theorem conj_of (N : ℕ) (hN : 0 < N) : ∃ g : G, ∀ z : Qb, z ^ N = 1 → g z = z⁻¹ := by
-~~~
+- $( \mathsf{hs} : s \lt N^{\prime} )$
+
+The conclusion is
+
+$$
+N^{\prime} \cdot e \le N^{\prime} \cdot Q + s \leftrightarrow e \le Q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem digit_le
+    (N' e Q s : ℕ)
+    (hs : s < N') :
+    N' * e ≤ N' * Q + s ↔ e ≤ Q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisTransport"]
+    m1["SumsOverZMod"]
+    m2["Norm"]
+    m3["OddTraceStatements"]
+    m4["Existence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[JacobiSums.GaloisTransport](GaloisTransport.lean) · [JacobiSums.SumsOverZMod](SumsOverZMod.lean) · [JacobiSums.Norm](Norm.lean) · [JacobiSums.OddTraceStatements](OddTraceStatements.lean) · [RankTwoBlocks.Existence](../RankTwoBlocks/Existence.lean)
 
 ## Files here
 
@@ -60,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 3 | [JacobiSums/Norm](Norm.lean) → [Monodromy/InertiaNontrivial](../../Families/Monodromy/InertiaNontrivial.lean) |
 | NumberFields | 1 | [JacobiSums/TorusSums](TorusSums.lean) → [CyclicTowers/GrunwaldWangStep](../../NumberFields/CyclicTowers/GrunwaldWangStep.lean) |
 | RankTwoBlocks | 1 | [JacobiSums/SumsOverZMod](SumsOverZMod.lean) → [RankTwoBlocks/Existence](../RankTwoBlocks/Existence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

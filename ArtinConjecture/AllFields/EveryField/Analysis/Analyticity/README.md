@@ -16,17 +16,47 @@ One exit from this directory is [Supports](Supports.lean), imported by [Analysis
 
 [Analyticity/Supports](Supports.lean) → [CriticalModule/DominantCoefficients](../CriticalModule/DominantCoefficients.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Supports.lean](Supports.lean#L127) at line 127
+## Statement of `exists_mem_iw_val_eq_lft`
 
-~~~lean
-theorem exists_bd (h : a ∈ IntegralNearTriangularSet N K false) (hz : ‖a.det‖ ≤ del K) : ∃ q ∈ Crit.fil s 𝒱 S, ∀ ω : AffinoidPoint K N, ω.w = 0 →
-~~~
+In this directory, [Analyticity.Supports](Supports.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalDominance.lean](LocalDominance.lean#L140) at line 140
+- $( h : a \in \mathbf{N1} \thinspace N \thinspace K \thinspace \mathsf{false} )$
 
-~~~lean
-theorem singular (ha : EntriesNormLe₁₄ 1 a) (hg : Good (cof a)) (z : a.det = 0) (R : IsRig s 𝒱 m cof) {𝔰} (hs : 𝔰 ∈ cmType K !s)
-~~~
+Here $\mathbf{N1}$ denotes `IntegralNearTriangularSet`, $\mathbf{N2}$ denotes `iwahoriSubgroup`.
+
+The conclusion is
+
+$$
+\exists x \in \mathbf{N2}_{8} \thinspace K \thinspace N , x . \mathsf{val} = \mathsf{lft} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_iw_val_eq_lft
+    (h : a ∈ IntegralNearTriangularSet N K false) :
+    ∃ x ∈ iwahoriSubgroup₈ K N, x.val = lft a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalDominance"]
+    m1["Supports"]
+    m2["DominantCoefficients"]
+    m3["Overconvergence"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Analyticity.LocalDominance](LocalDominance.lean) · [Analyticity.Supports](Supports.lean) · [CriticalModule.DominantCoefficients](../CriticalModule/DominantCoefficients.lean) · [CriticalModule.Overconvergence](../CriticalModule/Overconvergence.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | CriticalModule | 1 | [Analyticity/Supports](Supports.lean) → [CriticalModule/DominantCoefficients](../CriticalModule/DominantCoefficients.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

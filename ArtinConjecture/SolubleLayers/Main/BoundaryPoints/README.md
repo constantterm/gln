@@ -16,17 +16,51 @@ One exit from this directory is [AxisOrigin](AxisOrigin.lean), imported by [Fami
 
 [BoundaryPoints/AxisOrigin](AxisOrigin.lean) → [GermData/Existence](../../../GaloisFields/Families/GermData/Existence.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AxisOrigin.lean](AxisOrigin.lean#L126) at line 126
+## Statement of `mem_K`
 
-~~~lean
-theorem exists_swap (hF : FamilyTheorems) (Bz : Z.Base B.p) (G : Ground Δ c) {u} (h) {x} {g : G.fam.TT →+* Germ G.D c} (hx : G.fam.LiesOverAnchor x) (hg : ToGerm x g) :
-~~~
+In this directory, [BoundaryPoints.Family](Family.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Family.lean](Family.lean#L191) at line 191
+- $\lbrace x \rbrace$
 
-~~~lean
-theorem exists_fam (h : Claims Δ) (hR : M.Reciprocity) : ∃ (r : _) (hr : BoundaryDataConstruction.IsReg Δ.d10 r) (Z : D.Fam (H.fields hr)),
-~~~
+Here $\mathbf{N1}$ denotes `toAbsoluteGalois`.
+
+The conclusion is
+
+$$
+x \in M . S . K \leftrightarrow \mathbf{N1} \thinspace B . p \thinspace x \in \mathsf{Gal} \thinspace \Delta . \mathsf{d9} . K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_K
+    {x} :
+    x ∈ M.S.K ↔ toAbsoluteGalois B.p x ∈ Gal Δ.d9.K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AxisOrigin"]
+    m1["Family"]
+    m2["Induced"]
+    m3["ContinuityAndLevel"]
+    m4["Places"]
+    m5["ScalarInclusion"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[BoundaryPoints.AxisOrigin](AxisOrigin.lean) · [BoundaryPoints.Family](Family.lean) · [BoundaryPoints.Induced](Induced.lean) · [HeckeFamily.ContinuityAndLevel](../../FittingIdeals/HeckeFamily/ContinuityAndLevel.lean) · [BoundaryPoints.Places](Places.lean) · [IdempotentProjection.ScalarInclusion](../../../GaloisFields/GaloisRepresentations/IdempotentProjection/ScalarInclusion.lean)
 
 ## Files here
 
@@ -61,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisFields | 8 | [BoundaryPoints/AxisOrigin](AxisOrigin.lean) → [GermData/Existence](../../../GaloisFields/Families/GermData/Existence.lean) |
 | LayerFamilies | 3 | [BoundaryPoints/Family](Family.lean) → [LayerFamilies/ScalarConstants](../LayerFamilies/ScalarConstants.lean) |
 | LinearMethod | 3 | [BoundaryPoints/Family](Family.lean) → [Jets/HeckeBaseChange](../../LinearMethod/Crystalline/Jets/HeckeBaseChange.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

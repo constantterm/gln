@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Algebraicity/Exi
 
 [Chebotarev/Main](Main.lean) → [Existence/ReductionToPolynomials](../Existence/ReductionToPolynomials.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L118) at line 118
+## Statement of `inertia_le_stabilizer`
 
-~~~lean
-theorem Stage.mem_of_hasRoots (S : Stage L Z) (o : IsOpen (H : Set Z)) : (∀ᶠ p : Nat.Primes in cofinite, S.T.cls p ∈ H → Split p) →
-~~~
+In this directory, [Chebotarev.SplittingField](SplittingField.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeilInequality.lean](WeilInequality.lean#L131) at line 131
+- $( x : F . \mathsf{rootSet} \thinspace \mathsf{Qbar} )$
 
-~~~lean
-theorem exists_weight_le {F : Frobenii D} {N : Galois.SubField L} {ρ : Integers.Acts Z N} (T : Tower F ρ) {H : Subgroup Z} [H.Normal]
-~~~
+The conclusion is
+
+$$
+\mathsf{inertia} \thinspace p \le \mathsf{stabilizer} \thinspace \mathsf{GalQ} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inertia_le_stabilizer
+    (x : F.rootSet Qbar) :
+    inertia p ≤ stabilizer GalQ x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Arithmetic.Main"]
+    m1["SplittingField"]
+    m2["Chebotarev.Main"]
+    m3["ReductionToPolynomials"]
+    m4["WeilInequality"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Arithmetic.Main](../../../Foundations/Motives/Arithmetic/Main.lean) · [Chebotarev.SplittingField](SplittingField.lean) · [Chebotarev.Main](Main.lean) · [Existence.ReductionToPolynomials](../Existence/ReductionToPolynomials.lean) · [Chebotarev.WeilInequality](WeilInequality.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Surface | 2 | [Chebotarev/StripIntersection](StripIntersection.lean) → [Surface/CoverSquare](../Surface/CoverSquare.lean) |
 | Existence | 1 | [Chebotarev/Main](Main.lean) → [Existence/ReductionToPolynomials](../Existence/ReductionToPolynomials.lean) |
 | Motives | 1 | [Chebotarev/WeilInequality](WeilInequality.lean) → [Chebotarev/WeilInequality](../../../../Motives/AbelianVarieties/Comparison/Chebotarev/WeilInequality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

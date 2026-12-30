@@ -16,17 +16,54 @@ One exit from this directory is [ParametrizationAdditive](ParametrizationAdditiv
 
 [TateCurveAddition/ParametrizationAdditive](ParametrizationAdditive.lean) → [Conclusions/EllipticCurves](../../../../../Reciprocity/FontaineMazur/Conclusions/EllipticCurves.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ParametrizationAdditive.lean](ParametrizationAdditive.lean#L14) at line 14
+## Statement of `expansionRegion_side_conditions`
 
-~~~lean
-theorem TateCurve.point_mul_eq_add_of_norm_le_one
-~~~
+In a related module on the import path, [TateCurveAddition.DifferenceIdentity](../../../Proofs/TateCurveAddition/DifferenceIdentity.lean#L1097) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DifferenceIdentity.lean](DifferenceIdentity.lean#L8) at line 8
+- $\lbrace q \thinspace u \thinspace v : K \rbrace$
 
-~~~lean
-theorem TateCurve.diffHyp_unconditional {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
-~~~
+- $( \mathsf{hreg} : \mathbf{N1} \thinspace q \thinspace u \thinspace v )$
+
+Here $\mathbf{N1}$ denotes `ExpansionRegion`.
+
+The conclusion is
+
+$$
+u \ne 0 \land v \ne 0 \land u \ne 1 \land v \ne 1 \land u \cdot v \ne 1 \land u \cdot v^{-1} \ne 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem expansionRegion_side_conditions
+    {q u v : K}
+    (hreg : ExpansionRegion q u v) :
+    u ≠ 0 ∧ v ≠ 0 ∧ u ≠ 1 ∧ v ≠ 1 ∧ u * v ≠ 1 ∧ u * v⁻¹ ≠ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Proofs.TateCurveAddition.<br/>DifferenceIdentity"]
+    m1["EllipticCurves.TateCurve<br/>Addition.DifferenceIdentity"]
+    m2["OpenCommand"]
+    m3["AdditionIdentityDefsKey"]
+    m4["SymmetricAddition<br/>Identities"]
+    m5["TorsionParametrization"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m4 --> m1
+    m1 --> m5
+```
+
+[TateCurveAddition.DifferenceIdentity](../../../Proofs/TateCurveAddition/DifferenceIdentity.lean) · [TateCurveAddition.DifferenceIdentity](DifferenceIdentity.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [TateCurve.AdditionIdentityDefsKey](../../../Definitions/TateCurve/AdditionIdentityDefsKey.lean) · [TateCurve.SymmetricAdditionIdentities](../../../Definitions/TateCurve/SymmetricAdditionIdentities.lean) · [TateCurve.TorsionParametrization](../../../Definitions/TateCurve/TorsionParametrization.lean)
 
 ## Files here
 
@@ -67,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Proofs | 30 | [TateCurveAddition/DifferenceIdentity](DifferenceIdentity.lean) → [TateCurveAddition/SymmetricAdditionIdentities](../../../Proofs/TateCurveAddition/SymmetricAdditionIdentities.lean) |
 | Definitions | 3 | [TateCurveAddition/DifferenceIdentity](DifferenceIdentity.lean) → [TateCurve/TorsionParametrization](../../../Definitions/TateCurve/TorsionParametrization.lean) |
 | Reciprocity | 1 | [TateCurveAddition/ParametrizationAdditive](ParametrizationAdditive.lean) → [Conclusions/EllipticCurves](../../../../../Reciprocity/FontaineMazur/Conclusions/EllipticCurves.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [AnabelianGeometr
 
 [ReducedBasis/Main](Main.lean) → [AbsoluteGrothendieckConjecture/ClassGroupPTorsion](../../ClassGroupPTorsion.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L92) at line 92
+## Statement of `lo_deg_pos`
 
-~~~lean
-theorem lo : EigenbasisWeightCount p k M := fun _ _ hw hf hp => lo_main p hw hf hp
-~~~
+In this directory, [ReducedBasis.LocalRoots](LocalRoots.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalRoots.lean](LocalRoots.lean#L77) at line 77
+- $\lbrace w : F \rbrace$
 
-~~~lean
-theorem lo_main (p : ℕ) {w f : F} (hw : Transcendental k w) (hf : f ≠ 0)
-~~~
+- $( \mathsf{hw} : \mathsf{Transcendental} \thinspace k \thinspace w )$
+
+The conclusion is
+
+$$
+1 \le \mathsf{deg} \thinspace ( C . \mathsf{poleDivisor}_{7} \thinspace k \thinspace w )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lo_deg_pos
+    {w : F}
+    (hw : Transcendental k w) :
+    1 ≤ deg (C.poleDivisor₇ k w)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RiemannInequality.Main"]
+    m1["LocalRoots"]
+    m2["ReducedBasis.Main"]
+    m3["Monic"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[RiemannInequality.Main](../RiemannInequality/Main.lean) · [ReducedBasis.LocalRoots](LocalRoots.lean) · [ReducedBasis.Main](Main.lean) · [Integrality.Monic](../../GoodReduction/Integrality/Monic.lean)
 
 ## Files here
 
@@ -56,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProPGrothendieckConjecture | 2 | [ReducedBasis/Main](Main.lean) → [Affinoids/CountableDescent](../../../ProPGrothendieckConjecture/Affinoids/CountableDescent.lean) |
 | ClassGroupPTorsion.lean | 1 | [ReducedBasis/Main](Main.lean) → [AbsoluteGrothendieckConjecture/ClassGroupPTorsion](../../ClassGroupPTorsion.lean) |
 | GoodReduction | 1 | [ReducedBasis/LocalRoots](LocalRoots.lean) → [Integrality/Monic](../../GoodReduction/Integrality/Monic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

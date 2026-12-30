@@ -16,17 +16,48 @@ One exit from this directory is [Scale](Scale.lean), imported by [Places/Real/Ta
 
 [Tags/Scale](Scale.lean) → [Real/Tags](../Tags.lean) → … 16 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Scale.lean](Scale.lean#L278) at line 278
+## Statement of `exists_mul_margin_le`
 
-~~~lean
-theorem Grow.sigma {I : Type} [Finite I] {ι : I → ℕ → Type} {g : ∀ i J, Matrix (κ J) (ι i J) ℚ}
-~~~
+In this directory, [Tags.Scale](Scale.lean#L129) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Truncations.lean](Truncations.lean#L125) at line 125
+- $\lbrace \delta : \mathbb{R} \rbrace$
 
-~~~lean
-theorem vol_window_fromBlocks (d : Degree A) {X : κ ⊕ κ' → Sp A σ} (t : ∀ i, (X i).Mat Unit) (φ : ℝ)
-~~~
+- $( h \delta : 0 \lt \delta )$
+
+The conclusion is
+
+$$
+\exists C : \mathbb{R} , \forall m : \mathbb{N} , m \cdot \mathsf{mg} \thinspace m \le \delta \cdot ( m : \mathbb{R} )^{3} + C
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mul_margin_le
+    {δ : ℝ}
+    (hδ : 0 < δ) :
+    ∃ C : ℝ, ∀ m : ℕ, m * mg m ≤ δ * (m : ℝ) ^ 3 + C
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Volume"]
+    m1["Scale"]
+    m2["WordSequences"]
+    m3["Tags"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Places.Volume](../../Volume.lean) · [Tags.Scale](Scale.lean) · [Tags.WordSequences](WordSequences.lean) · [Real.Tags](../Tags.lean)
 
 ## Files here
 
@@ -56,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Tags.lean | 2 | [Tags/Scale](Scale.lean) → [Real/Tags](../Tags.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

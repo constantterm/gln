@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [PCurvature/Conju
 
 [GeometricSpaces/Main](Main.lean) → [ConjugateConnections/Family](../Family.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L73) at line 73
+## Statement of `cut_rowAt_gen`
 
-~~~lean
-theorem geometric_pairs {α : F} {Q : ℕ} (hQ : Q ≠ 0) (fix : α ^ Q = α) (hα : q.eval (e α) ≠ 0) (κ : Type) [Fintype κ] (w : ℕ) :
-~~~
+In this directory, [GeometricSpaces.JetsOfRows](JetsOfRows.lean#L67) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L10) at line 10
+- $( \mathsf{hK} : K \cdot J = 0 )$
 
-~~~lean
-def solutions (Y : Matrix ι ι F⟦X⟧) (N W : ℕ) : Submodule F (Unit × Fin W → F) :=
-~~~
+- $( x )$
+
+The conclusion is
+
+$$
+\mathsf{cut} \thinspace N \thinspace ( \mathsf{rowAt} \thinspace \alpha \thinspace J \thinspace ( \mathsf{gen} \thinspace \alpha \thinspace K \thinspace N \thinspace x ) ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cut_rowAt_gen
+    (hK : K * J = 0)
+    (x) :
+    cut N (rowAt α J (gen α K N x)) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExponentialGrowth"]
+    m1["JetsOfRows"]
+    m2["Comparison"]
+    m3["GFunctionSpaces"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[GeometricSpaces.ExponentialGrowth](ExponentialGrowth.lean) · [GeometricSpaces.JetsOfRows](JetsOfRows.lean) · [GeometricSpaces.Comparison](Comparison.lean) · [GeometricSpaces.GFunctionSpaces](GFunctionSpaces.lean)
 
 ## Files here
 
@@ -64,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConjugateMonodromy.lean | 1 | [GeometricSpaces/Main](Main.lean) → [ConjugateConnections/ConjugateMonodromy](../ConjugateMonodromy.lean) |
 | Family.lean | 1 | [GeometricSpaces/Main](Main.lean) → [ConjugateConnections/Family](../Family.lean) |
 | LucasCongruence.lean | 1 | [GeometricSpaces/Defs](Defs.lean) → [ConjugateConnections/LucasCongruence](../LucasCongruence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

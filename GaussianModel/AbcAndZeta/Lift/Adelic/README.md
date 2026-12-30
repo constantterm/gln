@@ -16,17 +16,49 @@ One exit from this directory is [FiltrationHeight](FiltrationHeight.lean), impor
 
 [Adelic/FiltrationHeight](FiltrationHeight.lean) → [FibreHeight/Limit](../FibreHeight/Limit.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiltrationHeight.lean](FiltrationHeight.lean#L119) at line 119
+## Statement of `height_eq_neg_lovasz_deg`
 
-~~~lean
-theorem height_sup_add_height_inf_le {R : ℝ≥0} (hy : A.IsDefinableFiltration y R h)
-~~~
+In this directory, [Adelic.FiltrationHeight](FiltrationHeight.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Reduction.lean](Reduction.lean#L17) at line 17
+- $( y : A . M . \mathsf{Filtration} )$
 
-~~~lean
-theorem mapFiltration_symmetry_smul (g : PartitionProfile.Symmetry) (y : A.M.Filtration) :
-~~~
+The conclusion is
+
+$$
+A . \mathsf{height} \thinspace y = - y . \mathsf{lovasz} \thinspace A . \mathsf{deg}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem height_eq_neg_lovasz_deg
+    (y : A.M.Filtration) :
+    A.height y = -y.lovasz A.deg
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SlopeInequalityForBoxes"]
+    m1["FiltrationHeight"]
+    m2["QuotientVolume"]
+    m3["Reduction"]
+    m4["Limit"]
+    m5["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Adelic.SlopeInequalityForBoxes](../../Model/Adelic/SlopeInequalityForBoxes.lean) · [Adelic.FiltrationHeight](FiltrationHeight.lean) · [Filtration.QuotientVolume](../../Foundations/Filtration/QuotientVolume.lean) · [Adelic.Reduction](Reduction.lean) · [FibreHeight.Limit](../FibreHeight/Limit.lean) · [Model.Defs](../../../../Reciprocity/FontaineMazur/Model/Defs.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FibreHeight | 1 | [Adelic/FiltrationHeight](FiltrationHeight.lean) → [FibreHeight/Limit](../FibreHeight/Limit.lean) |
 | Height | 1 | [Adelic/Reduction](Reduction.lean) → [Height/Limit](../Height/Limit.lean) |
 | Reciprocity | 1 | [Adelic/FiltrationHeight](FiltrationHeight.lean) → [Model/Defs](../../../../Reciprocity/FontaineMazur/Model/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,57 @@ One exit from this directory is [LogDerivativeStatement](LogDerivativeStatement.
 
 [CyclicTowerValuations/LogDerivativeStatement](LogDerivativeStatement.lean) → [GaussFieldsAbelConverse/Statement](../../GaussFieldsAbelConverse/Statement.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LogDerivativeStatement.lean](LogDerivativeStatement.lean#L9) at line 9
+## Statement of `mem_fixedFieldOfPredicate`
 
-~~~lean
-def isKummerClassDlogZero {p : ℕ} [Fact p.Prime] {CC : Type*} [NontriviallyNormedField CC]
-~~~
+In this directory, [CyclicTowerValuations.FixedFields](FixedFields.lean#L71) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KummerClassStatement.lean](KummerClassStatement.lean#L9) at line 9
+- $( S : \mathbf{N1} \thinspace p \thinspace \mathsf{CC} )$
 
-~~~lean
-def isStableGaussField {p : ℕ} [Fact p.Prime] {CC : Type*} [NontriviallyNormedField CC]
-~~~
+- $( Q : \mathbf{N2} \thinspace S . \mathsf{FF} \to \mathsf{Prop} )$
+
+- $( x : \mathsf{CC} )$
+
+Here $\mathbf{N1}$ denotes `gaussFieldSetting`, $\mathbf{N2}$ denotes `isometricAutFixing`, $\mathbf{N3}$ denotes `fixedFieldOfPredicate`.
+
+The conclusion is
+
+$$
+x \in \mathbf{N3} \thinspace S \thinspace Q \leftrightarrow \forall \sigma , Q \thinspace \sigma \to \sigma . 1 \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_fixedFieldOfPredicate
+    (S : gaussFieldSetting p CC)
+    (Q : isometricAutFixing S.FF → Prop)
+    (x : CC) :
+    x ∈ fixedFieldOfPredicate S Q ↔ ∀ σ, Q σ → σ.1 x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KummerClassStatement"]
+    m1["FixedFields"]
+    m2["Trace"]
+    m3["ClosedSubfield"]
+    m4["KummerClass"]
+    m5["ContinuousHomomorphisms"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CyclicTowerValuations.KummerClassStatement](KummerClassStatement.lean) · [CyclicTowerValuations.FixedFields](FixedFields.lean) · [CyclicTowerValuations.Trace](Trace.lean) · [AxLemma.ClosedSubfield](../HyodoTheorem/AxLemma/ClosedSubfield.lean) · [CyclicTowerValuations.KummerClass](KummerClass.lean) · [HiggsField.ContinuousHomomorphisms](../../GaussFieldsAbelConverse/HiggsField/ContinuousHomomorphisms.lean)
 
 ## Files here
 
@@ -58,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GaussFieldsAbelConverse | 4 | [CyclicTowerValuations/LogDerivativeStatement](LogDerivativeStatement.lean) → [GaussFieldsAbelConverse/Statement](../../GaussFieldsAbelConverse/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [VectorExistence](VectorExistence.lean), importe
 
 [HarmonicModule/VectorExistence](VectorExistence.lean) → [BaseChange/ParametersAllPlaces](../../Assembly/BaseChange/ParametersAllPlaces.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [VectorExistence.lean](VectorExistence.lean#L23) at line 23
+## Statement of `cpt_mul`
 
-~~~lean
-theorem vecN_holds : VectorStatementTotallyComplex := by
-~~~
+In this directory, [HarmonicModule.LocalVectors](LocalVectors.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Weight.lean](Weight.lean#L69) at line 69
+- $( v : \mathsf{Pl} \thinspace E )$
 
-~~~lean
-theorem wtN_holds : ArtinGalois.ArchimedeanStandardDatum.WtN := fun hP hL E _ _ n _ _ l u Zs Pi y cor y0 hy =>
-~~~
+- $( x \thinspace y : \mathsf{GfN} \thinspace E \thinspace n )$
+
+The conclusion is
+
+$$
+\mathsf{cpt} \thinspace v \thinspace ( x \cdot y ) = \mathsf{cpt} \thinspace v \thinspace x \cdot \mathsf{cpt} \thinspace v \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cpt_mul
+    (v : Pl E)
+    (x y : GfN E n) :
+    cpt v (x * y) = cpt v x * cpt v y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Constituents"]
+    m1["LocalVectors"]
+    m2["PureVector"]
+    m3["LocalMultiplicityOne"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[HarmonicModule.Constituents](Constituents.lean) · [HarmonicModule.LocalVectors](LocalVectors.lean) · [HarmonicModule.PureVector](PureVector.lean) · [BottomDegreeCohomology.LocalMultiplicityOne](../../../SolubleLayers/AutomorphicForms/BottomDegreeCohomology/LocalMultiplicityOne.lean)
 
 ## Files here
 
@@ -66,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 5 | [HarmonicModule/VectorExistence](VectorExistence.lean) → [BaseChange/ParametersAllPlaces](../../Assembly/BaseChange/ParametersAllPlaces.lean) |
 | CohomologyOccurrence | 4 | [HarmonicModule/VectorExistence](VectorExistence.lean) → [CohomologyOccurrence/Reduction](../CohomologyOccurrence/Reduction.lean) |
 | GLnCohomology | 3 | [HarmonicModule/VectorExistence](VectorExistence.lean) → [GLnCohomology/IsotypicSpace](../GLnCohomology/IsotypicSpace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

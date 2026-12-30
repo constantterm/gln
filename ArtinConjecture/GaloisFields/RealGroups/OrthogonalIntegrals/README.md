@@ -16,17 +16,53 @@ One exit from this directory is [Assembly](Assembly.lean), imported by [Assembly
 
 [OrthogonalIntegrals/Assembly](Assembly.lean) → [LocalTheory/InfinitePlace](../../Assembly/LocalTheory/InfinitePlace.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Assembly.lean](Assembly.lean#L218) at line 218
+## Statement of `K0_mul`
 
-~~~lean
-theorem l2asm2_holds : ArtinGalois.EllipticWhittakerLocal.L2asm2 := by
-~~~
+In this directory, [OrthogonalIntegrals.BorelModulus](BorelModulus.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Invariance.lean](Invariance.lean#L23) at line 23
+- $( X : M \thinspace N )$
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.l2a_holds : ArtinGalois.EllipticWhittakerLocal.L2a := by
-~~~
+- $\lbrace k : M \thinspace N \rbrace$
+
+- $( \mathsf{hk} : k \in \mathsf{Matrix} . \mathbf{N1} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace \mathbb{R} )$
+
+Here $\mathbf{N1}$ denotes `orthogonalGroup`.
+
+The conclusion is
+
+$$
+X \cdot k \in \mathsf{K0} \leftrightarrow X \in \mathsf{K0}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem K0_mul
+    (X : M N)
+    {k : M N}
+    (hk : k ∈ Matrix.orthogonalGroup (Fin N) ℝ) :
+    X * k ∈ K0 ↔ X ∈ K0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IwasawaDecomposition"]
+    m1["BorelModulus"]
+    m2["TranslationInvariance"]
+    m3["Invariance"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[OrthogonalIntegrals.IwasawaDecomposition](IwasawaDecomposition.lean) · [OrthogonalIntegrals.BorelModulus](BorelModulus.lean) · [OrthogonalIntegrals.TranslationInvariance](TranslationInvariance.lean) · [OrthogonalIntegrals.Invariance](Invariance.lean)
 
 ## Files here
 
@@ -64,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 2 | [OrthogonalIntegrals/Invariance](Invariance.lean) → [AutomorphicFamilies/MostowDecomposition](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/MostowDecomposition.lean) |
 | OrbitDecay | 1 | [OrthogonalIntegrals/TranslationInvariance](TranslationInvariance.lean) → [OrbitDecay/OrthogonalIntegralBound](../OrbitDecay/OrthogonalIntegralBound.lean) |
 | WhittakerInjectivity | 1 | [OrthogonalIntegrals/Assembly](Assembly.lean) → [WhittakerInjectivity/ColumnCoordinates](../WhittakerInjectivity/ColumnCoordinates.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [AnalyticFamilies](AnalyticFamilies.lean), impor
 
 [FarguesFontaineCurve/AnalyticFamilies](AnalyticFamilies.lean) → [Leaf/FarguesFontaineCurve](../FarguesFontaineCurve.lean) → … 20 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AnalyticFamilies.lean](AnalyticFamilies.lean#L217) at line 217
+## Statement of `exists_under`
 
-~~~lean
-theorem approx (h : Family A Y y) {c : ℝ} (p : 0 < c) (l : ∀ s ∈ Y, c ≤ ‖y s‖) (m : f ∈ families A Y) {ε : ℝ≥0} (e : 0 < ε) :
-~~~
+In this directory, [FarguesFontaineCurve.LegAbsoluteValue](LegAbsoluteValue.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FundamentalExactSequence.lean](FundamentalExactSequence.lean#L91) at line 91
+- $( o : y \ne 0 )$
 
-~~~lean
-theorem Roots.fn_dvd (h : y ≠ 0) {f : Curve} {k : ℕ} (e : f.frob = ℓ ^ k * f) (o : y.leg f = 0) : fn y ∣ f := Curve.fn_dvd_of h fun i => by
-~~~
+The conclusion is
+
+$$
+\exists w , \mathsf{Under} \thinspace y . \mathsf{size} \thinspace w \land w \thinspace ( \mathsf{xi} \thinspace y ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_under
+    (o : y ≠ 0) :
+    ∃ w, Under y.size w ∧ w (xi y) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnnulusFamilies"]
+    m1["LegAbsoluteValue"]
+    m2["FrobeniusEigenvectors"]
+    m3["FundamentalExactSequence"]
+    m4["AnalyticFamilies"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[FarguesFontaineCurve.AnnulusFamilies](AnnulusFamilies.lean) · [FarguesFontaineCurve.LegAbsoluteValue](LegAbsoluteValue.lean) · [FarguesFontaineCurve.FrobeniusEigenvectors](FrobeniusEigenvectors.lean) · [FarguesFontaineCurve.FundamentalExactSequence](FundamentalExactSequence.lean) · [FarguesFontaineCurve.AnalyticFamilies](AnalyticFamilies.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FarguesFontaineCurve.lean | 2 | [FarguesFontaineCurve/AnalyticFamilies](AnalyticFamilies.lean) → [Leaf/FarguesFontaineCurve](../FarguesFontaineCurve.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

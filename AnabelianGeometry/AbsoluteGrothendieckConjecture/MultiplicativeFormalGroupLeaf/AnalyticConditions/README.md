@@ -16,11 +16,52 @@ One exit from this directory is [TwoClasses](TwoClasses.lean), imported by [SenO
 
 [AnalyticConditions/TwoClasses](TwoClasses.lean) → [MultiplicativeGroupExample/Main](../../SenOperatorRankOne/MultiplicativeGroupExample/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TwoClasses.lean](TwoClasses.lean#L88) at line 88
+## Statement of `nonneg_and_lt_one_of_mem_admissibleNormRadii`
 
-~~~lean
-theorem rankTwoLeafBundle_twoClassAnalyticData_spec (P : discreteValuedGaloisData p Cp G) (hp2 : p ≠ 2) (k : ℕ) (hk : 1 ≤ k)
-~~~
+In this directory, [AnalyticConditions.TwoClasses](TwoClasses.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( r : \mathbb{R} )$
+
+- $( \mathsf{hr} : r \in \mathbf{N1} \thinspace \mathsf{Cp} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `admissibleNormRadii`.
+
+The conclusion is
+
+$$
+0 \le r \land r \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nonneg_and_lt_one_of_mem_admissibleNormRadii
+    (r : ℝ)
+    (hr : r ∈ admissibleNormRadii Cp p) :
+    0 ≤ r ∧ r < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ActionContinuity"]
+    m1["TwoClasses"]
+    m2["LeafWitness.Main"]
+    m3["Multiplicative<br/>GroupExample.Main"]
+    m4["WitnessOverCp"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[ClosedDiscs.ActionContinuity](../ClosedDiscs/ActionContinuity.lean) · [AnalyticConditions.TwoClasses](TwoClasses.lean) · [LeafWitness.Main](../LeafWitness/Main.lean) · [MultiplicativeGroupExample.Main](../../SenOperatorRankOne/MultiplicativeGroupExample/Main.lean) · [LeafWitness.WitnessOverCp](../LeafWitness/WitnessOverCp.lean)
 
 ## Files here
 
@@ -47,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LeafWitness | 1 | [AnalyticConditions/TwoClasses](TwoClasses.lean) → [LeafWitness/WitnessOverCp](../LeafWitness/WitnessOverCp.lean) |
 | SenOperatorRankOne | 1 | [AnalyticConditions/TwoClasses](TwoClasses.lean) → [MultiplicativeGroupExample/Main](../../SenOperatorRankOne/MultiplicativeGroupExample/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

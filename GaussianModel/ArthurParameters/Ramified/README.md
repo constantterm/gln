@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Results/Beyond](
 
 [Ramified/Main](Main.lean) → [Results/Beyond](../../../Results/Beyond.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `mem_null`
 
-~~~lean
-theorem generic_tempered_of_iwahori_fixed : GenericIwahoriTemperedness := Ramified.theoremF_of_decay fun G => Ramified.decay G fun _ => Ramified.heckeBound
-~~~
+In this directory, [Ramified.FinitePanelCycles](FinitePanelCycles.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Tempered/Main.lean](Tempered/Main.lean#L189) at line 189
+- $\lbrace v \rbrace$
 
-~~~lean
-theorem _root_.ArthurParameters.Ramified.theoremF_of_decay
-~~~
+The conclusion is
+
+$$
+v \in \mathsf{null} \thinspace u \leftrightarrow \forall x , \mathsf{axis} \thinspace ( v \thinspace x ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_null
+    {v} :
+    v ∈ null u ↔ ∀ x, axis (v x) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ChamberPanelClasses"]
+    m1["FinitePanelCycles"]
+    m2["ShortCycles"]
+    m3["Eigenform"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Ramified.ChamberPanelClasses](ChamberPanelClasses.lean) · [Ramified.FinitePanelCycles](FinitePanelCycles.lean) · [Ramified.ShortCycles](ShortCycles.lean) · [Ramified.Eigenform](Eigenform.lean)
 
 ## Subdirectories
 
@@ -81,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Results | 3 | [Ramified/Main](Main.lean) → [Results/Beyond](../../../Results/Beyond.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

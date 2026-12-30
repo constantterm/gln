@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [SplitPlaceSpherical/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L61) at line 61
+## Statement of `not_ab`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.Sy3.comparisonCompactOfUnimodular_holds : ArtinGalois.AutomorphicHeckeAnalysis.Sy3.ComparisonCompactOfUnimodular := by
-~~~
+In this directory, [SplitPlaceSpherical.AdelicBounds](AdelicBounds.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HeckeIdentity.lean](HeckeIdentity.lean#L34) at line 34
+- $\lbrace v : ( \mathsf{places} \thinspace k ) . V \rbrace$
 
-~~~lean
-theorem hecke_cl (g : GlobalChoices k) (w : RamanujanSelberg.Pl k) (hw : conjOf w ≠ w) (t : RamanujanSelberg.G k N)
-~~~
+- $\lbrace u : \mathbf{N1} . \mathsf{Pl} \thinspace k \rbrace$
+
+- $( h : u \notin \mathsf{above} \thinspace v )$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+u \ne v . 1 \land u \ne \mathsf{conjOf} \thinspace v . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem not_ab
+    {v : (places k).V}
+    {u : RamanujanSelberg.Pl k}
+    (h : u ∉ above v) :
+    u ≠ v.1 ∧ u ≠ conjOf v.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConjugationNorm"]
+    m1["AdelicBounds"]
+    m2["CompactInvariance"]
+    m3["HeckeSumTransport"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SplitPlaceSpherical.ConjugationNorm](ConjugationNorm.lean) · [SplitPlaceSpherical.AdelicBounds](AdelicBounds.lean) · [SplitPlaceSpherical.CompactInvariance](CompactInvariance.lean) · [SplitPlaceSpherical.HeckeSumTransport](HeckeSumTransport.lean)
 
 ## Files here
 
@@ -65,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [SplitPlaceSpherical/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

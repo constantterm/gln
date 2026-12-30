@@ -16,17 +16,47 @@ One exit from this directory is [LevelLoweringReduction](LevelLoweringReduction.
 
 [LevelChange/LevelLoweringReduction](LevelLoweringReduction.lean) → [AutomorphicFamilies/LevelHomologicalAlgebra](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LevelHomologicalAlgebra.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LevelLoweringReduction.lean](LevelLoweringReduction.lean#L43) at line 43
+## Statement of `pos_iff`
 
-~~~lean
-theorem reduce (hN1 : LevIncl) (hN2 : FinCc) (hN3 : UCommP) : LevDownM2 := by
-~~~
+In this directory, [LevelChange.LocalConjugation](LocalConjugation.lean#L22) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LevelInclusion.lean](LevelInclusion.lean#L8) at line 8
+- $( i \thinspace j : \mathsf{Fin} \thinspace D . N )$
 
-~~~lean
-theorem ArtinGalois.Fam.levIncl_holds : ArtinGalois.Fam.LevIncl := by
-~~~
+The conclusion is
+
+$$
+\mathsf{pos} \thinspace D \thinspace w \thinspace i \thinspace j \leftrightarrow \neg \mathsf{pp} \thinspace D \thinspace w \thinspace i \land \mathsf{pp} \thinspace D \thinspace w \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma pos_iff
+    (i j : Fin D.N) :
+    pos D w i j ↔ ¬ pp D w i ∧ pp D w j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DiagonalCommutation"]
+    m1["LocalConjugation"]
+    m2["Main"]
+    m3["LevelInclusion"]
+    m4["GlobalConjugation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[OperatorsAtP.DiagonalCommutation](../../HeckeAlgebras/OperatorsAtP/DiagonalCommutation.lean) · [LevelChange.LocalConjugation](LocalConjugation.lean) · [DisjointSupport.Main](../../HeckeAlgebras/DisjointSupport/Main.lean) · [FiniteModel.LevelInclusion](../../Statements/FiniteModel/LevelInclusion.lean) · [LevelChange.GlobalConjugation](GlobalConjugation.lean)
 
 ## Files here
 
@@ -74,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ModelComparison | 2 | [LevelChange/LevelInclusion](LevelInclusion.lean) → [ModelComparison/LevelZero](../ModelComparison/LevelZero.lean) |
 | OrdinaryComparison | 2 | [LevelChange/LevelInclusion](LevelInclusion.lean) → [OrdinaryComparison/CochainNaturality](../OrdinaryComparison/CochainNaturality.lean) |
 | OrdinaryOperators | 2 | [LevelChange/GlobalConjugation](GlobalConjugation.lean) → [OrdinaryOperators/VanishingWeights](../OrdinaryOperators/VanishingWeights.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

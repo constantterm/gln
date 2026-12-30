@@ -16,17 +16,51 @@ One exit from this directory is [Conorm/PrincipalDivisors](Conorm/PrincipalDivis
 
 [Conorm/PrincipalDivisors](Conorm/PrincipalDivisors.lean) → [TorsionPoints/PrimeOrderPoints](../PicardTorsionPairing/TorsionPoints/PrimeOrderPoints.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Conorm/PrincipalDivisors.lean](Conorm/PrincipalDivisors.lean#L91) at line 91
+## Statement of `mem_Dz_iff_deg_eq_zero`
 
-~~~lean
-theorem divisorClass_eq_of_rep_of_rep {x y : J X} {D : Dv k X.F} (hx : Rep x D) (hy : Rep y D) : x = y :=
-~~~
+In this subtree, [Conorm.PrincipalDivisors](Conorm/PrincipalDivisors.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L11) at line 11
+- $( D : \mathsf{Dv} \thinspace k \thinspace X . F )$
 
-~~~lean
-def Adm {k k' : Type} [Field k] [Field k'] {X : Cv k} {Z : Cv k'} (a : X.F →+* Z.F) : Prop :=
-~~~
+Here $\mathbf{N1}$ denotes `DegreeZeroDivisors`.
+
+The conclusion is
+
+$$
+D \in \mathbf{N1}_{2} \thinspace X \leftrightarrow \mathsf{deg} \thinspace D = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_Dz_iff_deg_eq_zero
+    (D : Dv k X.F) :
+    D ∈ DegreeZeroDivisors₂ X ↔ deg D = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["PrincipalDivisors"]
+    m2["Main"]
+    m3["Classes"]
+    m4["Divisors"]
+    m5["Pushforward"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[DivisorClasses.Defs](Defs.lean) · [Conorm.PrincipalDivisors](Conorm/PrincipalDivisors.lean) · [RiemannInequality.Main](../ClassGroupTorsion/RiemannInequality/Main.lean) · [Conorm.Classes](Conorm/Classes.lean) · [Conorm.Divisors](Conorm/Divisors.lean) · [Norm.Pushforward](Norm/Pushforward.lean)
 
 ## Subdirectories
 
@@ -72,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PadicSection | 3 | [DivisorClasses/Defs](Defs.lean) → [Index/Defs](../../PadicSection/Index/Defs.lean) |
 | CountableModels | 2 | [DivisorClasses/Defs](Defs.lean) → [CountableModels/CurveDescent](../CountableModels/CurveDescent.lean) |
 | GoodReduction | 2 | [DivisorClasses/PicardStatements](PicardStatements.lean) → [GoodReduction/Statement02](../GoodReduction/Statement02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

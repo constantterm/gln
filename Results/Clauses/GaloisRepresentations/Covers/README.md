@@ -16,17 +16,47 @@ One exit from this directory is [EveryPlaceMain](EveryPlaceMain.lean), imported 
 
 [Covers/EveryPlaceMain](EveryPlaceMain.lean) → [Results/Main](../../../Main.lean) → [Results/All](../../../All.lean)
 
-From [EveryPlaceMain.lean](EveryPlaceMain.lean#L133) at line 133
+## Statement of `exists_dual_eq₂`
 
-~~~lean
-theorem result : Result := by
-~~~
+In this directory, [Covers.DualTransport](DualTransport.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EveryPlaceStatement.lean](EveryPlaceStatement.lean#L30) at line 30
+- $( r : \mathsf{Rep} \thinspace D \thinspace k \thinspace n )$
 
-~~~lean
-structure Composite (i : ∀ p : Nat.Primes, Qb →+* PadicAlgCl p) : Prop where
-~~~
+The conclusion is
+
+$$
+\exists \rho , \mathsf{dualAlong} \thinspace \theta \thinspace \rho = r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_dual_eq₂
+    (r : Rep D k n) :
+    ∃ ρ, dualAlong θ ρ = r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BrauerNesbitt"]
+    m1["DualTransport"]
+    m2["NumberFieldModels"]
+    m3["WeilDeligneForm"]
+    m4["EveryPlaceMain"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[LanglandsParameters.BrauerNesbitt](../../AutomorphicForms/LanglandsParameters/BrauerNesbitt.lean) · [Covers.DualTransport](DualTransport.lean) · [Covers.NumberFieldModels](NumberFieldModels.lean) · [LanglandsParameters.WeilDeligneForm](../../AutomorphicForms/LanglandsParameters/WeilDeligneForm.lean) · [Covers.EveryPlaceMain](EveryPlaceMain.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllFields | 5 | [Covers/EveryPlaceMain](EveryPlaceMain.lean) → [Covers/BorelJacquetMain](../../../AllFields/Covers/BorelJacquetMain.lean) |
 | Main.lean | 1 | [Covers/EveryPlaceMain](EveryPlaceMain.lean) → [Results/Main](../../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

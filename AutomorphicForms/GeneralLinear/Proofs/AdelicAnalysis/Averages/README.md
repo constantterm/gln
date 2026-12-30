@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Br
 
 [Averages/Main](Main.lean) → [BridgeTransfers/WeakTransfers](../../../BridgeTransfers/WeakTransfers.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `mem_Gm`
 
-~~~lean
-theorem main : St_bas → St_box → St_sa → St_mu → St_avg := by
-~~~
+In this directory, [Averages.InvariantMeasure](InvariantMeasure.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SumOfVariables.lean](SumOfVariables.lean#L45) at line 45
+- $( g : \iota \to \mathsf{Ad} \thinspace k )$
 
-~~~lean
-theorem average_sumIndex_eq_iterated [(muA k).IsAddHaarMeasure]
-~~~
+Here $\mathbf{N1}$ denotes `RationalPointsSubgroup`.
+
+The conclusion is
+
+$$
+g \in \mathbf{N1}_{2} \thinspace k \thinspace \iota \leftrightarrow \exists \xi : \iota \to k , \mathsf{ra} \thinspace \xi = g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_Gm
+    (g : ι → Ad k) :
+    g ∈ RationalPointsSubgroup₂ k ι ↔ ∃ ξ : ι → k, ra ξ = g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["InvariantMeasure"]
+    m2["Translation"]
+    m3["MatrixEntries"]
+    m4["LinearChange"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[AdelicAnalysis.Statement](../../../AdelicAnalysis/Statement.lean) · [Averages.InvariantMeasure](InvariantMeasure.lean) · [Averages.Translation](Translation.lean) · [AdelicGroup.MatrixEntries](../AdelicGroup/MatrixEntries.lean) · [Averages.LinearChange](LinearChange.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LocalZetaFunction | 2 | [Averages/Main](Main.lean) → [InducedModel/EisensteinCoefficient](../../LocalZetaFunction/InducedModel/EisensteinCoefficient.lean) |
 | BridgeTransfers | 1 | [Averages/Main](Main.lean) → [BridgeTransfers/WeakTransfers](../../../BridgeTransfers/WeakTransfers.lean) |
 | InducedSystems | 1 | [Averages/Main](Main.lean) → [InducedSystems/Main](../../../InducedSystems/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

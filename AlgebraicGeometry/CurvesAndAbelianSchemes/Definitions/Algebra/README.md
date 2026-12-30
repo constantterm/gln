@@ -16,17 +16,45 @@ One exit from this directory is [DirectLimit](DirectLimit.lean), imported by [Sc
 
 [Algebra/DirectLimit](DirectLimit.lean) → [Descent/LineBundleAlgebraicExtension](../../Theorems/Schemes/Descent/LineBundleAlgebraicExtension.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DirectLimit.lean](DirectLimit.lean#L147) at line 147
+## Statement of `isUnit_algEquiv_iff`
 
-~~~lean
-lemma linearEquiv_symm_apply (i : ι) (x : M i) :
-~~~
+In this directory, [Algebra.AdicCompletionLocalRing](AdicCompletionLocalRing.lean#L151) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AdicCompletionLocalRing.lean](AdicCompletionLocalRing.lean#L190) at line 190
+- $( x : \mathsf{AdicCompletion} \thinspace ( \mathsf{maximalIdeal} \thinspace A ) \thinspace A )$
 
-~~~lean
-theorem quotientMaximalIdealPowAlgEquivOfAlgEquiv_mk (n : ℕ) (a : A) :
-~~~
+The conclusion is
+
+$$
+\mathsf{IsUnit} \thinspace ( \Phi \thinspace x ) \leftrightarrow \mathsf{IsUnit} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isUnit_algEquiv_iff
+    (x : AdicCompletion (maximalIdeal A) A) :
+    IsUnit (Φ x) ↔ IsUnit x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdicCompletionLocalRing"]
+    m1["AdicCompletion"]
+    m2["JacobianAbelianSchemeOf<br/>ProperIdentityComponent"]
+    m3["ProperFlat<br/>NoetherianLocal"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[Algebra.AdicCompletionLocalRing](AdicCompletionLocalRing.lean) · [DiscreteValuationRings.AdicCompletion](../../Theorems/Valuations/DiscreteValuationRings/AdicCompletion.lean) · [NeronModels.JacobianAbelianSchemeOfProperIdentityComponent](../../Theorems/AbelianVarieties/NeronModels/JacobianAbelianSchemeOfProperIdentityComponent.lean) · [GlobalSections.ProperFlatNoetherianLocal](../../Theorems/Schemes/GlobalSections/ProperFlatNoetherianLocal.lean)
 
 ## Files here
 
@@ -65,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CommutativeAlgebra | 2 | [Algebra/RegularLocalRingRegularSequence](RegularLocalRingRegularSequence.lean) → [CommutativeAlgebra/RegularFlatLocalAscent](../CommutativeAlgebra/RegularFlatLocalAscent.lean) |
 | DedekindDomain | 1 | [Algebra/TensorProductRightActions](TensorProductRightActions.lean) → [DedekindDomain/CompletionBaseChange](../DedekindDomain/CompletionBaseChange.lean) |
 | LocalHecke | 1 | [Algebra/AbstractHeckeOperator](AbstractHeckeOperator.lean) → [LocalHecke/HeckePair](../LocalHecke/HeckePair.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

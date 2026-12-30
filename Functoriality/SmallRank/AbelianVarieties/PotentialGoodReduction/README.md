@@ -16,17 +16,55 @@ One exit from this directory is [EtaleIsogeny](EtaleIsogeny.lean), imported by [
 
 [PotentialGoodReduction/EtaleIsogeny](EtaleIsogeny.lean) → [ShimuraIntegralModels/Main](../../ModuliSpaces/ShimuraIntegralModels/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EtaleIsogeny.lean](EtaleIsogeny.lean#L1193) at line 1193
+## Statement of `kolchin`
 
-~~~lean
-theorem divisionPlaceOverPrime₂ : DivisionPlaceOverPrime := by
-~~~
+In this directory, [PotentialGoodReduction.FibrewiseSmoothness](FibrewiseSmoothness.lean#L517) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Projectivity.lean](Projectivity.lean#L183) at line 183
+- $[ \mathsf{Nontrivial} \thinspace V ]$
 
-~~~lean
-theorem shProj : ShProjE := shProjE (goodRedE etaleIsogeny_auxiliary_statement nerTan (sPp etKer tanLift cnt))
-~~~
+- $( S : \mathsf{Submonoid} \thinspace ( \mathsf{Module} . \mathsf{End} \thinspace F \thinspace V ) )$
+
+- $( h : \forall s \in S , \mathsf{IsNilpotent} \thinspace ( s - 1 ) )$
+
+The conclusion is
+
+$$
+\exists v : V , v \ne 0 \land \forall s \in S , s \thinspace v = v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem kolchin
+    [Nontrivial V]
+    (S : Submonoid (Module.End F V))
+    (h : ∀ s ∈ S, IsNilpotent (s - 1)) :
+    ∃ v : V, v ≠ 0 ∧ ∀ s ∈ S, s v = v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NoetherianSpectrum"]
+    m1["FibrewiseSmoothness"]
+    m2["Defs"]
+    m3["EtaleIsogeny"]
+    m4["KolchinFlag"]
+    m5["JordanHolder"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[PELModuli.NoetherianSpectrum](../../ModuliSpaces/PELModuli/NoetherianSpectrum.lean) · [PotentialGoodReduction.FibrewiseSmoothness](FibrewiseSmoothness.lean) · [AbelianSchemes.Defs](../AbelianSchemes/Defs.lean) · [PotentialGoodReduction.EtaleIsogeny](EtaleIsogeny.lean) · [Matrices.KolchinFlag](../../../../Reciprocity/RegularWeight/LinearAlgebra/Matrices/KolchinFlag.lean) · [AbelianSurfaces.JordanHolder](../../GaloisRepresentations/AbelianSurfaces/JordanHolder.lean)
 
 ## Files here
 
@@ -62,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ModuliSpaces | 5 | [PotentialGoodReduction/EtaleIsogeny](EtaleIsogeny.lean) → [ShimuraIntegralModels/Main](../../ModuliSpaces/ShimuraIntegralModels/Main.lean) |
 | EllipticCurves | 1 | [PotentialGoodReduction/AbelianQuotient](AbelianQuotient.lean) → [OverCMFields/QuadraticOrderIsogeny](../../EllipticCurves/OverCMFields/QuadraticOrderIsogeny.lean) |
 | GaloisRepresentations | 1 | [PotentialGoodReduction/FibrewiseSmoothness](FibrewiseSmoothness.lean) → [AbelianSurfaces/JordanHolder](../../GaloisRepresentations/AbelianSurfaces/JordanHolder.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

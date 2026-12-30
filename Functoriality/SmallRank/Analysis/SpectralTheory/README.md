@@ -16,17 +16,54 @@ One exit from this directory is [CommutingNormalOperators](CommutingNormalOperat
 
 [SpectralTheory/CommutingNormalOperators](CommutingNormalOperators.lean) → [TwistedSpectralSide/SpectralLocalisation](../../TraceFormula/TwistedSpectralSide/SpectralLocalisation.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CommutingNormalOperators.lean](CommutingNormalOperators.lean#L1373) at line 1373
+## Statement of `pow_mem`
 
-~~~lean
-theorem bump_ne (hF : IsJointFunctionalCalculus N Ψ) {x : Fin m → ℂ} (hx : x ∈ JointApproxPointSpectrum₂ N) {r : ℝ} (hr : 0 < r) :
-~~~
+In this directory, [SpectralTheory.CommutingNormalOperators](CommutingNormalOperators.lean#L462) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CompactOperatorFiniteness.lean](CompactOperatorFiniteness.lean#L40) at line 40
+- $\lbrace A : H \to L [ \mathbb{C} ] \thinspace H \rbrace$
 
-~~~lean
-theorem sum_norm_sq_add_eq_sum_norm_sub_sq_add {J : Type} [Fintype J] (p q : J → E) :
-~~~
+- $\lbrace W : \mathsf{Set} \thinspace H \rbrace$
+
+- $( \mathsf{hW} : \forall w \in W , A \thinspace w \in W )$
+
+- $( a : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\forall w \in W , ( A^{a} ) \thinspace w \in W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pow_mem
+    {A : H →L[ℂ] H}
+    {W : Set H}
+    (hW : ∀ w ∈ W, A w ∈ W)
+    (a : ℕ) :
+    ∀ w ∈ W, (A ^ a) w ∈ W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CommutingNormalOperators"]
+    m1["SpectralLocalisation"]
+    m2["GelfandWords"]
+    m3["TraceFunctional"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[SpectralTheory.CommutingNormalOperators](CommutingNormalOperators.lean) · [TwistedSpectralSide.SpectralLocalisation](../../TraceFormula/TwistedSpectralSide/SpectralLocalisation.lean) · [PerelomovPopov.GelfandWords](../../LieTheory/PerelomovPopov/GelfandWords.lean) · [GeneralisedEigenfunctions.TraceFunctional](../../TraceFormula/GeneralisedEigenfunctions/TraceFunctional.lean)
 
 ## Files here
 
@@ -46,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TraceFormula | 7 | [SpectralTheory/CommutingNormalOperators](CommutingNormalOperators.lean) → [TwistedSpectralSide/SpectralLocalisation](../../TraceFormula/TwistedSpectralSide/SpectralLocalisation.lean) |
 | LieTheory | 1 | [SpectralTheory/CommutingNormalOperators](CommutingNormalOperators.lean) → [PerelomovPopov/GelfandWords](../../LieTheory/PerelomovPopov/GelfandWords.lean) |
 | RealGroups | 1 | [SpectralTheory/CompactOperatorFiniteness](CompactOperatorFiniteness.lean) → [Casimir/DerivativeBounds](../../RealGroups/Casimir/DerivativeBounds.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

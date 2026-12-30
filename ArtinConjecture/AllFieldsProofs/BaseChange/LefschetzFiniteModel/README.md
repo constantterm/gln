@@ -16,17 +16,50 @@ One exit from this directory is [Model](Model.lean), imported by [LefschetzCongr
 
 [LefschetzFiniteModel/Model](Model.lean) → [Lefschetz/FreeComplexes](../../../AllFields/BaseChange/LefschetzCongruence/Lefschetz/FreeComplexes.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Model.lean](Model.lean#L322) at line 322
+## Statement of `ker_r`
 
-~~~lean
-theorem exists_model [IsDomain W] [IsPrincipalIdealRing W] (hC : ArtinAllFields.Tr.FiniteCoh C) :
-~~~
+In this directory, [LefschetzFiniteModel.ResidueFieldReduction](ResidueFieldReduction.lean#L134) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ResidueFieldReduction.lean](ResidueFieldReduction.lean#L426) at line 426
+- $( \mathsf{hr} : \mathsf{Function} . \mathsf{Surjective} \thinspace r )$
 
-~~~lean
-theorem finiteCoh_iff_aux (hr : Function.Surjective r) : ArtinAllFields.Tr.FiniteCoh C ↔
-~~~
+- $( a : W )$
+
+The conclusion is
+
+$$
+r \thinspace a = 0 \leftrightarrow a \in \mathsf{IsLocalRing} . \mathsf{maximalIdeal} \thinspace W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ker_r
+    (hr : Function.Surjective r)
+    (a : W) :
+    r a = 0 ↔ a ∈ IsLocalRing.maximalIdeal W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Model"]
+    m1["ResidueFieldReduction"]
+    m2["DualHomology"]
+    m3["Defs"]
+    m4["FreeComplexes"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LefschetzFiniteModel.Model](Model.lean) · [LefschetzFiniteModel.ResidueFieldReduction](ResidueFieldReduction.lean) · [LefschetzFiniteModel.DualHomology](DualHomology.lean) · [Lefschetz.Defs](../../../AllFields/BaseChange/LefschetzCongruence/Lefschetz/Defs.lean) · [Lefschetz.FreeComplexes](../../../AllFields/BaseChange/LefschetzCongruence/Lefschetz/FreeComplexes.lean)
 
 ## Files here
 
@@ -54,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 2 | [LefschetzFiniteModel/Model](Model.lean) → [Lefschetz/FreeComplexes](../../../AllFields/BaseChange/LefschetzCongruence/Lefschetz/FreeComplexes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

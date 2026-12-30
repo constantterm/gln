@@ -16,17 +16,45 @@ One exit from this directory is [EulerProduct](EulerProduct.lean), imported by [
 
 [Mellin/EulerProduct](EulerProduct.lean) → [Shimura/Main](../Main.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [EulerProduct.lean](EulerProduct.lean#L61) at line 61
+## Statement of `eq_drift`
 
-~~~lean
-theorem hasProd_square [HasSaving] (h : ∀ v ∉ S, ¬v.asIdeal ∣ f.level) (t : ∀ v, v ∈ T ↔ v ∈ S ∨ v.asIdeal ∣ ψ.𝔪)
-~~~
+In this directory, [Mellin.EulerProduct](EulerProduct.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TestFunction.lean](TestFunction.lean#L88) at line 88
+- $( h : \psi . \mathsf{IsPower} \thinspace s )$
 
-~~~lean
-theorem exists_local (n : W φ 1 ≠ 0) (s) : ∃ Φ, Cut T Φ ∧ Differentiable ℂ (fun s => ∫ y in unitsOff T, integrand φ Φ χ s y) ∧
-~~~
+The conclusion is
+
+$$
+s = \mathsf{drift} \thinspace \psi \cdot I
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_drift
+    (h : ψ.IsPower s) :
+    s = drift ψ * I
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Continuation"]
+    m1["EulerProduct"]
+    m2["DirichletSeries"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LFunctions.Continuation](../../../../Foundations/Hecke/LFunctions/Continuation.lean) · [Mellin.EulerProduct](EulerProduct.lean) · [AdjointSquare.DirichletSeries](../../AdjointSquare/DirichletSeries.lean) · [Shimura.Main](../Main.lean)
 
 ## Files here
 
@@ -57,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 2 | [Mellin/EulerProduct](EulerProduct.lean) → [Shimura/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

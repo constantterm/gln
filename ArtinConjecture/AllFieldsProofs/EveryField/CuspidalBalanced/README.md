@@ -16,17 +16,54 @@ One exit from this directory is [PadicComplexIsomorphism](PadicComplexIsomorphis
 
 [CuspidalBalanced/PadicComplexIsomorphism](PadicComplexIsomorphism.lean) → [CuspForms/Weights](../../../AllFields/EveryField/PatchedComplexes/CuspForms/Weights.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PadicComplexIsomorphism.lean](PadicComplexIsomorphism.lean#L46) at line 46
+## Statement of `ofQ_not_pPlaces`
 
-~~~lean
-theorem exists_iota {p : ℕ} [Fact p.Prime] {O : Type} [CommRing O] [IsDomain O] (j : O →+* PadicAlgCl p)
-~~~
+In this directory, [CuspidalBalanced.FrobeniusOrbit](FrobeniusOrbit.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SmallElements.lean](SmallElements.lean#L8) at line 8
+- $\lbrace P : \mathsf{ArtinSoluble} . \mathsf{QPlace} \rbrace$
 
-~~~lean
-theorem j_small {p : ℕ} [Fact p.Prime] {O : Type} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] [Algebra ℤ_[p] O]
-~~~
+$$
+( \mathsf{hp} : ( ( p : \mathbb{Z} ) : \mathsf{ArtinSoluble} . \mathbf{N1}_{3} ) \notin P . \mathsf{ideal} )
+$$
+
+Here $\mathbf{N1}$ denotes `AlgebraicIntegers`.
+
+The conclusion is
+
+$$
+\mathsf{ArtinSoluble} . \mathsf{Place} . \mathsf{ofQ} \thinspace p \thinspace P \notin \mathsf{ArtinSoluble} . \mathsf{pPlaces} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ofQ_not_pPlaces
+    {P : ArtinSoluble.QPlace}
+    (hp : ((p : ℤ) : ArtinSoluble.AlgebraicIntegers₃) ∉ P.ideal) :
+    ArtinSoluble.Place.ofQ p P ∉ ArtinSoluble.pPlaces p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CuspLineDefs"]
+    m1["FrobeniusOrbit"]
+    m2["GaloisTraces"]
+    m3["ValueDefs"]
+    m4["Characteristic<br/>Polynomials"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[PatchedComplexes.CuspLineDefs](../../../AllFields/EveryField/PatchedComplexes/CuspLineDefs.lean) · [CuspidalBalanced.FrobeniusOrbit](FrobeniusOrbit.lean) · [CuspidalWeights.GaloisTraces](../CuspidalWeights/GaloisTraces.lean) · [MainConjecture.ValueDefs](../../../AllFields/EveryField/MainConjecture/ValueDefs.lean) · [CuspidalWeights.CharacteristicPolynomials](../CuspidalWeights/CharacteristicPolynomials.lean)
 
 ## Files here
 
@@ -56,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | CuspidalWeights | 5 | [CuspidalBalanced/Places](Places.lean) → [CuspidalWeights/BalancedWeights](../CuspidalWeights/BalancedWeights.lean) |
 | AllFields | 1 | [CuspidalBalanced/PadicComplexIsomorphism](PadicComplexIsomorphism.lean) → [CuspForms/Weights](../../../AllFields/EveryField/PatchedComplexes/CuspForms/Weights.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,67 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [OpenLevel/Main](Main.lean) → [UniformModerateGrowth/Main](../../AutomorphicForms/UniformModerateGrowth/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L53) at line 53
+## Statement of `entry_int`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.LevelSubgroupOpen.levelNeighbourhoodOpen_holds : ArtinGalois.AutomorphicHeckeAnalysis.LevelSubgroupOpen.LevelNeighbourhoodOpen := by
-~~~
+In this directory, [OpenLevel.Main](Main.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L7) at line 7
+- $( k : \mathsf{Type} )$
 
-~~~lean
-def LevelNeighbourhoodOpen : Prop := ∀ (k : Type) [Field k] [NumberField k] (r L : ℕ), 0 < L →
-~~~
+- $[ \mathsf{Field} \thinspace k ]$
+
+- $[ \mathsf{NumberField} \thinspace k ]$
+
+- $( v : \mathbf{N1} . \mathsf{Pl} \thinspace k )$
+
+- $( r \thinspace L : \mathbb{N} )$
+
+- $( g : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace r ) \thinspace ( \mathsf{Fin} \thinspace r ) \thinspace ( v . \mathsf{adicCompletion} \thinspace k ) )$
+
+$$
+( \mathsf{hg} : \forall i \thinspace j , \mathsf{Valued} . v \thinspace ( ( g - 1 ) \thinspace i \thinspace j ) \le \mathsf{Valued} . v \thinspace ( ( L : \mathbb{N} ) : v . \mathsf{adicCompletion} \thinspace k ) )
+$$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`, $\mathbf{N2}$ denotes `adicCompletionIntegers`.
+
+The conclusion is
+
+$$
+\forall i \thinspace j , g \thinspace i \thinspace j \in v . \mathbf{N2} \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem entry_int
+    (k : Type)
+    [Field k]
+    [NumberField k]
+    (v : RamanujanSelberg.Pl k)
+    (r L : ℕ)
+    (g : Matrix (Fin r) (Fin r) (v.adicCompletion k))
+    (hg : ∀ i j, Valued.v ((g - 1) i j) ≤ Valued.v ((L : ℕ) : v.adicCompletion k)) :
+    ∀ i j, g i j ∈ v.adicCompletionIntegers k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegralMatrices"]
+    m1["OpenLevel.Main"]
+    m2["UniformModerate<br/>Growth.Main"]
+    m3["Part01"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[OpenLevel.IntegralMatrices](IntegralMatrices.lean) · [OpenLevel.Main](Main.lean) · [UniformModerateGrowth.Main](../../AutomorphicForms/UniformModerateGrowth/Main.lean) · [Assembly.Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean)
 
 ## Files here
 
@@ -54,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AutomorphicForms | 2 | [OpenLevel/Main](Main.lean) → [UniformModerateGrowth/Main](../../AutomorphicForms/UniformModerateGrowth/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

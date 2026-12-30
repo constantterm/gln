@@ -16,17 +16,53 @@ One exit from this directory is [LowerBound](LowerBound.lean), imported by [Clas
 
 [NormIndex/LowerBound](LowerBound.lean) → [Reciprocity/Cyclic](../Reciprocity/Cyclic.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LowerBound.lean](LowerBound.lean#L129) at line 129
+## Statement of `placePerm_apply`
 
-~~~lean
-theorem exists_finrank_le_relIndex_normGroup [IsGalois K L] [IsCyclic Gal(L/K)] :
-~~~
+In this directory, [NormIndex.UnitHerbrand](UnitHerbrand.lean#L128) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RemoveUnramified.lean](RemoveUnramified.lean#L116) at line 116
+- $( \sigma : \mathsf{Gal} ( L / K ) )$
 
-~~~lean
-theorem exists_ramified_modulus_finrank_le_relIndex [IsGalois K L] (h : ∃ m₀ : Ideal (𝓞 K), m₀ ≠ ⊥ ∧ ∀ m : Ideal (𝓞 K), m ≠ ⊥ → m₀ ∣ m →
-~~~
+- $( w : \mathsf{InfinitePlace} \thinspace L )$
+
+- $( x : L )$
+
+The conclusion is
+
+$$
+\mathsf{placePerm} \thinspace \sigma \thinspace w \thinspace x = w \thinspace ( \sigma \thinspace x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem placePerm_apply
+    (σ : Gal(L/K))
+    (w : InfinitePlace L)
+    (x : L) :
+    placePerm σ w x = w (σ x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CyclicAction"]
+    m1["UnitHerbrand"]
+    m2["RamifiedPlaces"]
+    m3["Lattice"]
+    m4["LowerBound"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[NormIndex.CyclicAction](CyclicAction.lean) · [NormIndex.UnitHerbrand](UnitHerbrand.lean) · [NormIndex.RamifiedPlaces](RamifiedPlaces.lean) · [HerbrandQuotient.Lattice](../../../GroupTheory/HerbrandQuotient/Lattice.lean) · [NormIndex.LowerBound](LowerBound.lean)
 
 ## Files here
 
@@ -62,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Reciprocity | 3 | [NormIndex/LowerBound](LowerBound.lean) → [Reciprocity/Cyclic](../Reciprocity/Cyclic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

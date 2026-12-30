@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CurvesA
 
 [MultiplicationByP/Main](Main.lean) → [CurvesAndJacobians/Main](../../Assembly/CurvesAndJacobians/Main.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `firstBlockIndex_inj`
 
-~~~lean
-theorem multiplicationByIntegerProperty_of_premises (hBc : JacobianBaseChange₂) (hHt : PadicSections.G.ZarhinThetaJacobians.HeightStatement) (hS0a : S0a) (hS0b : S0b) (hC0 : C0) (hQz : QuadraticProductR…
-~~~
+In this directory, [MultiplicationByP.IntegerVectorsInjective](IntegerVectorsInjective.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Reduction.lean](Reduction.lean#L37) at line 37
+- $( i \thinspace i^{\prime} : \mathsf{Fin} \thinspace n )$
 
-~~~lean
-theorem pp_of_multiplication_clauses (h1 : MultiplicationByPFirstClause) (hc : MultiplicationClauseCoprime) (hp : MultiplicationClausePrime) : MultiplicationByIntegerProperty := by
-~~~
+Here $\mathbf{N1}$ denotes `FirstOfThreeBlocksIndex`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace n \thinspace N \thinspace i^{\prime} = \mathbf{N1} \thinspace n \thinspace N \thinspace i \leftrightarrow i^{\prime} = i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem firstBlockIndex_inj
+    (i i' : Fin n) :
+    FirstOfThreeBlocksIndex n N i' = FirstOfThreeBlocksIndex n N i ↔ i' = i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegerVectorsInjective"]
+    m1["QuadraticRelations"]
+    m2["Cofactors"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[MultiplicationByP.IntegerVectorsInjective](IntegerVectorsInjective.lean) · [MultiplicationByP.QuadraticRelations](QuadraticRelations.lean) · [MultiplicationByP.Cofactors](Cofactors.lean)
 
 ## Files here
 
@@ -73,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ThetaSectionDimension | 3 | [MultiplicationByP/DegreeTwoSections](DegreeTwoSections.lean) → [ThetaSectionDimension/Reduction](../ThetaSectionDimension/Reduction.lean) |
 | Assembly | 1 | [MultiplicationByP/Main](Main.lean) → [CurvesAndJacobians/Main](../../Assembly/CurvesAndJacobians/Main.lean) |
 | CartierThetaSections | 1 | [MultiplicationByP/Reduction](Reduction.lean) → [CartierThetaSections/TelescopedSections](../CartierThetaSections/TelescopedSections.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

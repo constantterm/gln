@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [Shtukas/Theta/Ma
 
 [Lattices/Main](Main.lean) → [Theta/Main](../Main.lean) → … 5 modules … → [Results/Definitions](../../../../../Results/Definitions.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L215) at line 215
+## Statement of `fib_sameErr`
 
-~~~lean
-theorem theorem_of_core [StateTheory] [ElementFunctorNoiseTheory] [HeightAverageLaws] (W : HeightedPlaceSystem) [Core W] : Theorem W where
-~~~
+In this directory, [Lattices.Depth](Depth.lean#L53) gives the following theorem. Section variables and instances remain in scope.
 
-From [CoefficientBox.lean](CoefficientBox.lean#L222) at line 222
+The conclusion is
 
-~~~lean
-theorem IsCoeff.near_same (h : IsCoeff ℓ n y D) (N : Nears 𝒞 x) (sm : X.Small x) :
-~~~
+$$
+\mathsf{Fib} \thinspace ( \mathsf{sameErr} \thinspace \omega \thinspace y \thinspace z ) \thinspace \Delta \leftrightarrow ( W . \mathsf{fibre} \thinspace I \thinspace \omega \thinspace \Delta ) . \mathsf{Same} \thinspace y \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fib_sameErr :
+    Fib (sameErr ω y z) Δ ↔ (W.fibre I ω Δ).Same y z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Depth"]
+    m2["ReadingFlags"]
+    m3["Basic"]
+    m4["CoefficientBox"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Average.Defs](../../Average/Defs.lean) · [Lattices.Depth](Depth.lean) · [Chart.ReadingFlags](../../Chart/ReadingFlags.lean) · [State.Basic](../../State/Basic.lean) · [Lattices.CoefficientBox](CoefficientBox.lean)
 
 ## Files here
 
@@ -59,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Lattices/Main](Main.lean) → [Theta/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

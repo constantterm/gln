@@ -16,17 +16,52 @@ One exit from this directory is [KatzMeasureRankOne/Properties](KatzMeasureRankO
 
 [KatzMeasureRankOne/Properties](KatzMeasureRankOne/Properties.lean) → [RankOne/PadicAvatar](../../AllFields/RankOne/PadicAvatar.lean) → … 11 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [KatzMeasureRankOne/Properties.lean](KatzMeasureRankOne/Properties.lean#L81) at line 81
+## Statement of `limLatE_of`
 
-~~~lean
-theorem rankOneKatzMeasure_of_katzMeasureTheorem₂ (hKF : KatzInterpolationSigma) (hKT : KatzInterpolationSigmaBar) (hUF : UniqueF) (hUT : UniqueT) (hR : Rational) (hD : NatDegree)
-~~~
+In this subtree, [LocalEulerCharacteristic.LimitAndRestriction](LocalEulerCharacteristic/LimitAndRestriction.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MainTheorem/Defs.lean](MainTheorem/Defs.lean#L13) at line 13
+- $( \mathsf{hZ} : \mathbf{N1} \thinspace p )$
 
-~~~lean
-def GalExt (K K' : Fld) : Prop :=
-~~~
+- $( \mathsf{hR} : \mathbf{N2} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `IntegralRepEulerFormula`, $\mathbf{N2}$ denotes `EulerFormulaRestrictScalars`.
+
+The conclusion is
+
+$$
+\mathsf{LimLatE} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem limLatE_of
+    (hZ : IntegralRepEulerFormula p)
+    (hR : EulerFormulaRestrictScalars p) :
+    LimLatE p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteExtension<br/>Coefficients"]
+    m1["LimitAndRestriction"]
+    m2["IntegralRepresentation"]
+    m3["AlgebraicClosure<br/>Coefficients"]
+    m4["RestrictionDimensions"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[LocalEulerCharacteristic.FiniteExtensionCoefficients](LocalEulerCharacteristic/FiniteExtensionCoefficients.lean) · [LocalEulerCharacteristic.LimitAndRestriction](LocalEulerCharacteristic/LimitAndRestriction.lean) · [LocalEulerCharacteristic.IntegralRepresentation](LocalEulerCharacteristic/IntegralRepresentation.lean) · [LocalEulerCharacteristic.AlgebraicClosureCoefficients](../GaloisCohomology/LocalEulerCharacteristic/AlgebraicClosureCoefficients.lean) · [LocalEulerCharacteristic.RestrictionDimensions](../GaloisCohomology/LocalEulerCharacteristic/RestrictionDimensions.lean)
 
 ## Subdirectories
 
@@ -62,5 +97,3 @@ def GalExt (K K' : Fld) : Prop :=
 | Adeles | 9 | [KatzCocycleTransfer/SubfieldCoordinates](KatzCocycleTransfer/SubfieldCoordinates.lean) → [SubfieldCoordinates/BaseChangeMap](../Adeles/SubfieldCoordinates/BaseChangeMap.lean) |
 | GaloisRepresentations | 4 | [MainTheorem/Defs](MainTheorem/Defs.lean) → [BalancedRepresentations/Statement](../GaloisRepresentations/BalancedRepresentations/Statement.lean) |
 | Lattices | 4 | [KatzCocycleTransfer/VolumeConstantIntegral](KatzCocycleTransfer/VolumeConstantIntegral.lean) → [SelfDualVolume/WittUnit](../Lattices/SelfDualVolume/WittUnit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,59 @@ One exit from this directory is [Generators](Generators.lean), imported by [Admi
 
 [CharacterRing/Generators](Generators.lean) → [StrongArtin/MatchingCuspForm](../../AdmissibleClasses/StrongArtin/MatchingCuspForm.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Generators.lean](Generators.lean#L57) at line 57
+## Statement of `mem_virtualCharacters_of_good`
 
-~~~lean
-theorem exists_good_irreducible_two (hA : SolubleTowers.MtA) (hI0 : SolubleTowers.ArtinInfinityTypeOfMatching) (hArtA : SolubleTowers.N.StrongArtinAdmissible) (hZ : InfinitesimalCharacterZero₂) (h2 : Al…
-~~~
+In this directory, [CharacterRing.Products](Products.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Products.lean](Products.lean#L33) at line 33
+- $( \theta : G \to \mathbb{C} )$
 
-~~~lean
-theorem mem_virtualCharacters_of_good (θ : G → ℂ) (X : Isob F) (h : Gd θ X) (f : Gal F → ℂ) (hf : ∀ g : Gal F, f g = θ g) : f ∈ VirtualCharacters F :=
-~~~
+- $( X : \mathsf{Isob} \thinspace F )$
+
+- $( h : \mathsf{Gd} \thinspace \theta \thinspace X )$
+
+- $( f : \mathsf{Gal} \thinspace F \to \mathbb{C} )$
+
+- $( \mathsf{hf} : \forall g : \mathsf{Gal} \thinspace F , f \thinspace g = \theta \thinspace g )$
+
+Here $\mathbf{N1}$ denotes `VirtualCharacters`.
+
+The conclusion is
+
+$$
+f \in \mathbf{N1} \thinspace F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_virtualCharacters_of_good
+    (θ : G → ℂ)
+    (X : Isob F)
+    (h : Gd θ X)
+    (f : Gal F → ℂ)
+    (hf : ∀ g : Gal F, f g = θ g) :
+    f ∈ VirtualCharacters F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Differences"]
+    m1["Products"]
+    m2["Generators"]
+    m3["MatchingCuspForm"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[CharacterRing.Differences](Differences.lean) · [CharacterRing.Products](Products.lean) · [CharacterRing.Generators](Generators.lean) · [StrongArtin.MatchingCuspForm](../../AdmissibleClasses/StrongArtin/MatchingCuspForm.lean)
 
 ## Files here
 
@@ -53,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AdmissibleClasses | 1 | [CharacterRing/Generators](Generators.lean) → [StrongArtin/MatchingCuspForm](../../AdmissibleClasses/StrongArtin/MatchingCuspForm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

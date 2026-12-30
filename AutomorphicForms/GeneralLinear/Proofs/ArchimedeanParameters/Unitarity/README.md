@@ -16,17 +16,55 @@ One exit from this directory is [LaplaceTransform](LaplaceTransform.lean), impor
 
 [Unitarity/LaplaceTransform](LaplaceTransform.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LaplaceTransform.lean](LaplaceTransform.lean#L218) at line 218
+## Statement of `coF_zero`
 
-~~~lean
-theorem main : LandauLemmaForIntegrals := by
-~~~
+In this directory, [Unitarity.Main](Main.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L57) at line 57
+- $[ \mathbf{N1} \thinspace k ]$
 
-~~~lean
-theorem main : FactorsSquareIntegrability → DualFactoredVectorExists → WhittakerAtOneNonvanishing → ArchimedeanWhittaker.St_wf → ModelWhittakerSquareIntegrability := by
-~~~
+- $( c : k )$
+
+- $( j : \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `AdeleTopologyProperties`.
+
+The conclusion is
+
+$$
+\mathsf{coF} \thinspace c \thinspace ( 0 : G \thinspace k \thinspace n \to \mathbb{C} ) \thinspace j = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coF_zero
+    [AdeleTopologyProperties k]
+    (c : k)
+    (j : ℕ) :
+    coF c (0 : G k n → ℂ) j = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCellSections"]
+    m1["Unitarity.Main"]
+    m2["Assembly"]
+    m3["BigCell.Main"]
+    m4["Dihedral"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ArchimedeanParameters.OpenCellSections](../../../ArchimedeanParameters/OpenCellSections.lean) · [Unitarity.Main](Main.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean) · [BigCell.Main](../BigCell/Main.lean) · [EigenvalueQuarter.Dihedral](../../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean)
 
 ## Files here
 
@@ -67,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | WhittakerConvergence | 2 | [Unitarity/SelfConvolution](SelfConvolution.lean) → [WhittakerConvergence/Main](../WhittakerConvergence/Main.lean) |
 | LocalParameter | 1 | [Unitarity/CentralCharacter](CentralCharacter.lean) → [LocalParameter/UnitaryRankOne](../LocalParameter/UnitaryRankOne.lean) |
 | SphericalVectors | 1 | [Unitarity/CentralCharacter](CentralCharacter.lean) → [Archimedean/Part01](../../SphericalVectors/Archimedean/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

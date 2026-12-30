@@ -16,17 +16,49 @@ One exit from this directory is [Kummer](Kummer.lean), imported by [PadicSection
 
 [Raynaud/Kummer](Kummer.lean) → [Covers/Raynaud](../Raynaud.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Kummer.lean](Kummer.lean#L64) at line 64
+## Statement of `mk_mem_torsion_iff`
 
-~~~lean
-theorem exists_character (h : IsTameRoot l B v y) (hv : X.IsPadic v) :
-~~~
+In this directory, [Raynaud.Theta](Theta.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Theta.lean](Theta.lean#L137) at line 137
+- $\lbrace E : \mathsf{Dv} \thinspace k \thinspace Y . F \rbrace$
 
-~~~lean
-theorem derivation_apply_eq (hx : d x = 1) (hK : IsDivisorOfDualForm d K) {ψ : Y.F →ₐ[k] T.F} {d' : Derivation k T.F T.F}
-~~~
+Here $\mathbf{N1}$ denotes `AuxiliaryDivisorType`.
+
+The conclusion is
+
+$$
+( E : \mathbf{N1} \thinspace Y ) \in \mathsf{PicardTorsion} \thinspace Y \thinspace l \leftrightarrow \exists f : Y . F , f \ne 0 \land \forall V , \mathsf{ord} \thinspace V \thinspace f = l \cdot E \thinspace V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mk_mem_torsion_iff
+    {E : Dv k Y.F} :
+    (E : AuxiliaryDivisorType Y) ∈ PicardTorsion Y l ↔ ∃ f : Y.F, f ≠ 0 ∧ ∀ V, ord V f = l * E V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part03"]
+    m1["Theta"]
+    m2["NoExactRegularForm"]
+    m3["Part17"]
+    m4["Raynaud"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Assembly.Part03](../../../ProPGrothendieckConjecture/LemmasTwo/Part26/CurvesPositiveCharacteristic/Assembly/Part03.lean) · [Raynaud.Theta](Theta.lean) · [Coverings.NoExactRegularForm](../../../ProPGrothendieckConjecture/LemmasTwo/Part26/CurvesPositiveCharacteristic/Coverings/NoExactRegularForm.lean) · [FirstLemmas.Part17](../../../ProPGrothendieckConjecture/LemmasTwo/Part26/CurvesPositiveCharacteristic/FirstLemmas/Part17.lean) · [Covers.Raynaud](../Raynaud.lean)
 
 ## Files here
 
@@ -54,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Raynaud.lean | 2 | [Raynaud/Kummer](Kummer.lean) → [Covers/Raynaud](../Raynaud.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

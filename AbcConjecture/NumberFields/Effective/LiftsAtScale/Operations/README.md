@@ -16,11 +16,50 @@ One exit from this directory is [Clipping](Clipping.lean), imported by [Effectiv
 
 [Operations/Clipping](Clipping.lean) → [LiftsAtScale/Operations](../Operations.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Clipping.lean](Clipping.lean#L49) at line 49
+## Statement of `inRange_iff`
 
-~~~lean
-theorem _root_.AbcNumberFields.LiftsT.eventually_dist_clip_le_atScale (c : ℕ)
-~~~
+In this directory, [Operations.Clipping](Clipping.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace z : \mathsf{Fil} \thinspace L \rbrace$
+
+- $\lbrace R : \mathbb{R} \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{InRange} \thinspace z \thinspace R \leftrightarrow z . \mathsf{Within} \thinspace R
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inRange_iff
+    {z : Fil L}
+    {R : ℝ} :
+    InRange z R ↔ z.Within R
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Associativity"]
+    m1["Clipping"]
+    m2["Centering"]
+    m3["BlockGradings"]
+    m4["Operations"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Filtrations.Associativity](../../../../Foundations/Preliminaries/Filtrations/Associativity.lean) · [Operations.Clipping](Clipping.lean) · [Filtrations.Centering](../../../../Foundations/Preliminaries/Filtrations/Centering.lean) · [JetTheory.BlockGradings](../../../../Foundations/JetTheory/BlockGradings.lean) · [LiftsAtScale.Operations](../Operations.lean)
 
 ## Files here
 
@@ -46,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Operations.lean | 1 | [Operations/Clipping](Clipping.lean) → [LiftsAtScale/Operations](../Operations.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

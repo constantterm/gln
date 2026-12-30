@@ -16,17 +16,49 @@ One exit from this directory is [ExplicitBounds/Statement](ExplicitBounds/Statem
 
 [ExplicitBounds/Statement](ExplicitBounds/Statement.lean) → [CanonicalLifts/VojtaGaussMap](../../../../Motives/AbelianVarieties/ClassicalResults/Heights/CanonicalLifts/VojtaGaussMap.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ExplicitBounds/Statement.lean](ExplicitBounds/Statement.lean#L11) at line 11
+## Statement of `exists_finset`
 
-~~~lean
-def FramesWith : Prop :=
-~~~
+In a related module on the import path, [AlgebraicPoints.Denominators](../../HeightInequalities/AlgebraicPoints/Denominators.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExplicitBounds/Descent.lean](ExplicitBounds/Descent.lean#L19) at line 19
+- $( z : \zeta \to F )$
 
-~~~lean
-def FrameBoundWith : Prop := ∀ (g : ℕ) (X : Fibration) (τ γ ι : Type) [Fintype τ] [Fintype γ] [Fintype ι]
-~~~
+The conclusion is
+
+$$
+\exists T : \mathsf{Finset} \thinspace ( \mathsf{FinitePlace} \thinspace F ) , \forall v \notin T , \forall i , v \thinspace ( z \thinspace i ) \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_finset
+    (z : ζ → F) :
+    ∃ T : Finset (FinitePlace F), ∀ v ∉ T, ∀ i, v (z i) ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RationalFunctions"]
+    m1["Denominators"]
+    m2["FromProductFormula"]
+    m3["Statement"]
+    m4["PolynomialModels"]
+    m5["CommonPlace"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[Vojta.RationalFunctions](RationalFunctions.lean) · [AlgebraicPoints.Denominators](../../HeightInequalities/AlgebraicPoints/Denominators.lean) · [Vojta.FromProductFormula](FromProductFormula.lean) · [RationalFunctions.Statement](../../Vojta/RationalFunctions/Statement.lean) · [ExplicitBounds.PolynomialModels](ExplicitBounds/PolynomialModels.lean) · [AlgebraicPoints.CommonPlace](../../HeightInequalities/AlgebraicPoints/CommonPlace.lean)
 
 ## Subdirectories
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AlgebraicPoints | 2 | [ExplicitBounds/Descent](ExplicitBounds/Descent.lean) → [AlgebraicPoints/PairStatements](../../AlgebraicPoints/PairStatements.lean) |
 | Motives | 1 | [ExplicitBounds/Statement](ExplicitBounds/Statement.lean) → [CanonicalLifts/VojtaGaussMap](../../../../Motives/AbelianVarieties/ClassicalResults/Heights/CanonicalLifts/VojtaGaussMap.lean) |
 | RelativeDiscriminant | 1 | [ExplicitBounds/PolynomialModels](ExplicitBounds/PolynomialModels.lean) → [RelativeDiscriminant/ProductFormula](../../RelativeDiscriminant/ProductFormula.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

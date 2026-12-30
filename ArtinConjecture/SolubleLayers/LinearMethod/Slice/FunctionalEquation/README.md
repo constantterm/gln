@@ -16,17 +16,45 @@ One exit from this directory is [GaloisInvariance](GaloisInvariance.lean), impor
 
 [FunctionalEquation/GaloisInvariance](GaloisInvariance.lean) → [Slice/LinearTerms](../LinearTerms.lean) → … 17 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [GaloisInvariance.lean](GaloisInvariance.lean#L82) at line 82
+## Statement of `tt_inv`
 
-~~~lean
-theorem exists_aux (x : Pt X O) {V : KuriharaLevel D.K} (le : x.T.lv ≤ V) : ∃ A, Fine D A ∧ Aux.Onto D.K.toSubgroup ℤ_[p] V.S A ∧ (∀ w ∈ A, w ∉ V.S) ∧
-~~~
+In this directory, [FunctionalEquation.AnticyclotomicTorus](AnticyclotomicTorus.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AnticyclotomicTorus.lean](AnticyclotomicTorus.lean#L132) at line 132
+- $( g )$
 
-~~~lean
-theorem mem_primes {κ : Type} {H : Subgroup (𝔾 p)} (Q : κ → Marked p) (i) : (Q i).w ∈ ⋃ i, (Q i).w.prime H := Set.mem_iUnion.2 ⟨i, Place.mem_prime_self ..⟩
-~~~
+The conclusion is
+
+$$
+\mathsf{tt} \thinspace D \thinspace Z \thinspace g^{-1} = ( \mathsf{tt} \thinspace D \thinspace Z \thinspace g )^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tt_inv
+    (g) :
+    tt D Z g⁻¹ = (tt D Z g)⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["AnticyclotomicTorus"]
+    m2["Symmetry"]
+    m3["GaloisInvariance"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Slice.Defs](../Defs.lean) · [FunctionalEquation.AnticyclotomicTorus](AnticyclotomicTorus.lean) · [KuriharaNumbers.Symmetry](../../KuriharaNumbers/Symmetry.lean) · [FunctionalEquation.GaloisInvariance](GaloisInvariance.lean)
 
 ## Files here
 
@@ -56,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AnticyclotomicArcs.lean | 1 | [FunctionalEquation/GaloisInvariance](GaloisInvariance.lean) → [Slice/AnticyclotomicArcs](../AnticyclotomicArcs.lean) |
 | FunctionalEquation.lean | 1 | [FunctionalEquation/GaloisInvariance](GaloisInvariance.lean) → [Slice/FunctionalEquation](../FunctionalEquation.lean) |
 | LinearTerms.lean | 1 | [FunctionalEquation/GaloisInvariance](GaloisInvariance.lean) → [Slice/LinearTerms](../LinearTerms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

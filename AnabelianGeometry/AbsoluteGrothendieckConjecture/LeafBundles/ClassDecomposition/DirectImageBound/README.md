@@ -16,17 +16,58 @@ One exit from this directory is [SplittingBound](SplittingBound.lean), imported 
 
 [DirectImageBound/SplittingBound](SplittingBound.lean) → [DirectImage/Existence](../DirectImage/Existence.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SplittingBound.lean](SplittingBound.lean#L16) at line 16
+## Statement of `exists_level_le_rk_sub_and_le_rho`
 
-~~~lean
-theorem bound_thm (N : leafBundle S L Y) (hW : W4Norm S) (j : ℕ) : directImageConnectionBound N j := by
-~~~
+In this directory, [DirectImageBound.OrthogonalIdempotents](OrthogonalIdempotents.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OrthogonalIdempotents.lean](OrthogonalIdempotents.lean#L44) at line 44
+- $( Y : \mathbf{N1} \thinspace S \thinspace L )$
 
-~~~lean
-theorem idem_orth (hW : W4Norm S)
-~~~
+- $( j : \mathbb{N} )$
+
+- $\lbrace a : \mathbb{R} \rbrace$
+
+- $( \mathsf{ha} : a \lt 1 )$
+
+Here $\mathbf{N1}$ denotes `leafFunctionData`.
+
+The conclusion is
+
+$$
+\exists n : \mathbb{N} , L . \mathsf{n0} + j \le n \land a \le Y . \mathsf{rk} \thinspace ( n - j ) \land a \le Y . \mathsf{rho} \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_level_le_rk_sub_and_le_rho
+    (Y : leafFunctionData S L)
+    (j : ℕ)
+    {a : ℝ}
+    (ha : a < 1) :
+    ∃ n : ℕ, L.n0 + j ≤ n ∧ a ≤ Y.rk (n - j) ∧ a ≤ Y.rho n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProjectorsFixed"]
+    m1["OrthogonalIdempotents"]
+    m2["GrowthRestriction"]
+    m3["SlowGrowthComponents"]
+    m4["LevelDecomposition"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[DirectImageBound.ProjectorsFixed](ProjectorsFixed.lean) · [DirectImageBound.OrthogonalIdempotents](OrthogonalIdempotents.lean) · [LimitClasses.GrowthRestriction](../LimitClasses/GrowthRestriction.lean) · [ClassProjectors.SlowGrowthComponents](../ClassProjectors/SlowGrowthComponents.lean) · [ClassProjectors.LevelDecomposition](../ClassProjectors/LevelDecomposition.lean)
 
 ## Files here
 
@@ -61,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ClassProjectors | 3 | [DirectImageBound/OrthogonalIdempotents](OrthogonalIdempotents.lean) → [ClassProjectors/LevelDecomposition](../ClassProjectors/LevelDecomposition.lean) |
 | DirectImage | 1 | [DirectImageBound/SplittingBound](SplittingBound.lean) → [DirectImage/Existence](../DirectImage/Existence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

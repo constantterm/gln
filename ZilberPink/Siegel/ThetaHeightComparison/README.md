@@ -16,17 +16,53 @@ One exit from this directory is [Conjugate](Conjugate.lean), imported by [Height
 
 [ThetaHeightComparison/Conjugate](Conjugate.lean) → [CanonicalLifts/GaloisOfVojtaInequality](../../../Motives/AbelianVarieties/ClassicalResults/Heights/CanonicalLifts/GaloisOfVojtaInequality.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Conjugate.lean](Conjugate.lean#L26) at line 26
+## Statement of `exists_rem`
 
-~~~lean
-theorem thetaPointConjugation_holds : ThetaPointConjugation := by
-~~~
+In this directory, [ThetaHeightComparison.Conjugate](Conjugate.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GoodLevel.lean](GoodLevel.lean#L252) at line 252
+- $\lbrace L : \mathbb{N} \rbrace$
 
-~~~lean
-theorem quarter_transversal_good_level (hA : A1) : QuarterTransversalLevel := quarterTransversalLevel_of_base_of_reduction theta_base_quarter_holds red_holds hA
-~~~
+- $( \mathsf{hL} : 0 \lt L )$
+
+- $( y : \mathbb{Z} )$
+
+The conclusion is
+
+$$
+\exists ( a : \mathsf{Fin} \thinspace L ) \thinspace ( p : \mathbb{Z} ) , y = ( a : \mathbb{N} ) + L \cdot p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_rem
+    {L : ℕ}
+    (hL : 0 < L)
+    (y : ℤ) :
+    ∃ (a : Fin L) (p : ℤ), y = (a : ℕ) + L * p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GoodLevel"]
+    m1["Conjugate"]
+    m2["GaloisOfVojtaInequality"]
+    m3["Existence"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ThetaHeightComparison.GoodLevel](GoodLevel.lean) · [ThetaHeightComparison.Conjugate](Conjugate.lean) · [CanonicalLifts.GaloisOfVojtaInequality](../../../Motives/AbelianVarieties/ClassicalResults/Heights/CanonicalLifts/GaloisOfVojtaInequality.lean) · [Galois.Existence](../../../AnabelianGeometry/TeichmullerForms/Siegel/Galois/Existence.lean) · [Assembly.Main](../Assembly/Main.lean)
 
 ## Files here
 
@@ -67,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Motives | 2 | [ThetaHeightComparison/Conjugate](Conjugate.lean) → [CanonicalLifts/GaloisOfVojtaInequality](../../../Motives/AbelianVarieties/ClassicalResults/Heights/CanonicalLifts/GaloisOfVojtaInequality.lean) |
 | AnabelianGeometry | 1 | [ThetaHeightComparison/Conjugate](Conjugate.lean) → [Galois/Existence](../../../AnabelianGeometry/TeichmullerForms/Siegel/Galois/Existence.lean) |
 | GaloisAction | 1 | [ThetaHeightComparison/Defs](Defs.lean) → [GaloisAction/Main](../GaloisAction/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

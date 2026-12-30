@@ -16,17 +16,50 @@ One exit from this directory is [Statements](Statements.lean), imported by [Curv
 
 [SemilinearStableRank/Statements](Statements.lean) → [FrobeniusStableRank/Statements](../../Curves/FrobeniusStableRank/Statements.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L6) at line 6
+## Statement of `core_iter_img`
 
-~~~lean
-def twistedMatrixProd {k : Type} [Field k] {w : ℕ} (m : Matrix (Fin w) (Fin w) k) (σ : RingAut k) :
-~~~
+In this directory, [SemilinearStableRank.SubquotientStablePart](SubquotientStablePart.lean#L66) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L9) at line 9
+- $( W : \mathsf{Set} \thinspace V )$
 
-~~~lean
-theorem stableRank_all : SemilinearStableRank := by
-~~~
+- $( \mathsf{hW} : T \thinspace^{\prime \prime} \thinspace W = W )$
+
+The conclusion is
+
+$$
+\forall i : \mathbb{N} , T^{[} i ] \thinspace^{\prime \prime} \thinspace W = W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma core_iter_img
+    (W : Set V)
+    (hW : T '' W = W) :
+    ∀ i : ℕ, T^[i] '' W = W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SemilinearStable<br/>Rank.Statements"]
+    m1["SubquotientStablePart"]
+    m2["Main"]
+    m3["OneDimensionalKernel"]
+    m4["FrobeniusStable<br/>Rank.Statements"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[SemilinearStableRank.Statements](Statements.lean) · [SemilinearStableRank.SubquotientStablePart](SubquotientStablePart.lean) · [SemilinearStableRank.Main](Main.lean) · [FrobeniusStableRank.OneDimensionalKernel](../../Curves/FrobeniusStableRank/OneDimensionalKernel.lean) · [FrobeniusStableRank.Statements](../../Curves/FrobeniusStableRank/Statements.lean)
 
 ## Files here
 
@@ -52,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 4 | [SemilinearStableRank/Statements](Statements.lean) → [FrobeniusStableRank/Statements](../../Curves/FrobeniusStableRank/Statements.lean) |
 | LangLemma | 2 | [SemilinearStableRank/Statements](Statements.lean) → [LangLemma/Statement](../LangLemma/Statement.lean) |
 | LFunctions | 1 | [SemilinearStableRank/Main](Main.lean) → [UnitRootZeta/Main](../../LFunctions/UnitRootZeta/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

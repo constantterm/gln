@@ -16,17 +16,47 @@ One exit from this directory is [AffineCocycle](AffineCocycle.lean), imported by
 
 [WeightCriterion/AffineCocycle](AffineCocycle.lean) → [BigMonodromy/BigImageOnDeepLevels](../../../../ProPReciprocityLaw/ReciprocityAtEveryPrime/BigMonodromy/BigImageOnDeepLevels.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AffineCocycle.lean](AffineCocycle.lean#L19) at line 19
+## Statement of `exists_openSubgroup_kappa_mem_atEveryPrime`
 
-~~~lean
-theorem systemsCocyclesSecondHomology_holds_atEveryPrime : SystemsCocyclesSecondHomologyAtEveryPrime := by
-~~~
+In this directory, [WeightCriterion.SurfaceGroupComparison](SurfaceGroupComparison.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Quotient.lean](Quotient.lean#L45) at line 45
+- $( O : \mathsf{OpenSubgroup} \thinspace Y . Q )$
 
-~~~lean
-theorem exactQuotientAction_holds_atEveryPrime : ExactQuotientActionAtEveryPrime := by
-~~~
+The conclusion is
+
+$$
+\exists U : \mathsf{OpenSubgroup} \thinspace Z . E , \forall e \in U , \forall u \in O , Z . \kappa \thinspace e \thinspace u \in O
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_openSubgroup_kappa_mem_atEveryPrime
+    (O : OpenSubgroup Y.Q) :
+    ∃ U : OpenSubgroup Z.E, ∀ e ∈ U, ∀ u ∈ O, Z.κ e u ∈ O
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SurfaceGroup"]
+    m1["AtEveryPrime.ProPGrothendieckConjecture.Surface<br/>GroupActions.WeightCriterion.SurfaceGroupComparison"]
+    m2["AnabelianGeometry.ProPGrothendieckConjecture.Surface<br/>GroupActions.WeightCriterion.SurfaceGroupComparison"]
+    m3["Main"]
+    m4["ExactCase"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Statements.SurfaceGroup](../Statements/SurfaceGroup.lean) · [WeightCriterion.SurfaceGroupComparison](SurfaceGroupComparison.lean) · [WeightCriterion.SurfaceGroupComparison](../../../../ProPGrothendieckConjecture/SurfaceGroupActions/WeightCriterion/SurfaceGroupComparison.lean) · [WeightCriterion.Main](Main.lean) · [InertiaAndFiniteOrbits.ExactCase](../../MarkedGroups/InertiaAndFiniteOrbits/ExactCase.lean)
 
 ## Files here
 
@@ -74,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Monodromy | 4 | [WeightCriterion/AffineCocycle](AffineCocycle.lean) → [LemmasPart04/Part01](../../Monodromy/LemmasPart04/Part01.lean) |
 | HigherDimensionalBase | 1 | [WeightCriterion/EmbeddingExtension](EmbeddingExtension.lean) → [HigherDimensionalBase/WeightsInAnyDimension](../HigherDimensionalBase/WeightsInAnyDimension.lean) |
 | ProPReciprocityLaw | 1 | [WeightCriterion/AffineCocycle](AffineCocycle.lean) → [BigMonodromy/BigImageOnDeepLevels](../../../../ProPReciprocityLaw/ReciprocityAtEveryPrime/BigMonodromy/BigImageOnDeepLevels.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

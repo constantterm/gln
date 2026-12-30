@@ -16,17 +16,56 @@ One exit from this directory is [FixedField](FixedField.lean), imported by [Abso
 
 [RatioField/FixedField](FixedField.lean) → [CompleteCurvesLocal/Theorems](../Theorems.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FixedField.lean](FixedField.lean#L85) at line 85
+## Statement of `conj_mem_iff_of_mem₂`
 
-~~~lean
-theorem fixedFieldIsRatioField_of_dim (hG : GaloisTheoryStatement p) (hO : DifferentialOfCharacter p) (hI : DifferentialInjective p) (hD : DimensionStatement p) : FixedElementsStatement p := by
-~~~
+In this directory, [RatioField.SectionIndependence](SectionIndependence.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RiemannHurwitz.lean](RiemannHurwitz.lean#L17) at line 17
+- $\lbrace U : \mathsf{Subgroup} \thinspace F \rbrace$
 
-~~~lean
-theorem riemannHurwitzFormula_of_galoisTheory (hG : GaloisTheoryStatement p) : RiemannHurwitzFormula p := by
-~~~
+- $\lbrace u : F \rbrace$
+
+- $( \mathsf{hu} : u \in U )$
+
+- $( y : F )$
+
+The conclusion is
+
+$$
+u \cdot y \cdot u^{-1} \in U \leftrightarrow y \in U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_mem_iff_of_mem₂
+    {U : Subgroup F}
+    {u : F}
+    (hu : u ∈ U)
+    (y : F) :
+    u * y * u⁻¹ ∈ U ↔ y ∈ U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["SectionIndependence"]
+    m2["Independence"]
+    m3["CuspClassCount"]
+    m4["WeightsFromJets"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ProPCurveGroup.Main](../../ProPCurveGroup/Main.lean) · [RatioField.SectionIndependence](SectionIndependence.lean) · [SectionConsequences.Independence](../../InertiaProjectivity/SectionConsequences/Independence.lean) · [CappedGroupWeights.CuspClassCount](../../GenusZeroAndOpenSubgroups/CappedGroupWeights/CuspClassCount.lean) · [CompleteCurveRecognition.WeightsFromJets](../CompleteCurveRecognition/WeightsFromJets.lean)
 
 ## Files here
 
@@ -65,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Theorems.lean | 2 | [RatioField/FixedField](FixedField.lean) → [CompleteCurvesLocal/Theorems](../Theorems.lean) |
 | CompleteCurveRecognition | 1 | [RatioField/SectionIndependence](SectionIndependence.lean) → [CompleteCurveRecognition/WeightsFromJets](../CompleteCurveRecognition/WeightsFromJets.lean) |
 | Hyperelliptic | 1 | [RatioField/PlaceImages](PlaceImages.lean) → [RatioFieldUnion/Part01](../Hyperelliptic/RatioFieldUnion/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

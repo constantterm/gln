@@ -16,17 +16,45 @@ One exit from this directory is [PolydiscValues](PolydiscValues.lean), imported 
 
 [Points/PolydiscValues](PolydiscValues.lean) → [PerfectoidPolydiscs/BerkovichPoints](../BerkovichPoints.lean) → … 19 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PolydiscValues.lean](PolydiscValues.lean#L132) at line 132
+## Statement of `mem_spec`
 
-~~~lean
-theorem ball_subset {c : ℂ_[p]} (c1 : ‖c‖ < 1) : ball D ‖c‖ ⊆ closure (cpt D '' {x | D.rad x ≤ ‖c‖}) := fun x hx => by
-~~~
+In this directory, [Points.PolydiscValues](PolydiscValues.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BerkovichTheorem.lean](BerkovichTheorem.lean#L74) at line 74
+- $\lbrace x \rbrace$
 
-~~~lean
-theorem ax_field (k : Type) [NontriviallyNormedField k] [CompleteSpace k] [IsUltrametricDist k] [NormedAlgebra ℂ_[p] k] {Ω : Geo p}
-~~~
+The conclusion is
+
+$$
+x \in \mathsf{spec} \thinspace D \leftrightarrow \exists \rho \in \mathsf{Set} . \mathsf{Ioo} \thinspace 0 \thinspace 1 , x \in \mathsf{ball} \thinspace D \thinspace \rho
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_spec
+    {x} :
+    x ∈ spec D ↔ ∃ ρ ∈ Set.Ioo 0 1, x ∈ ball D ρ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NullstellensatzLattice"]
+    m1["PolydiscValues"]
+    m2["BerkovichPoints"]
+    m3["TriangularClasses"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Points.NullstellensatzLattice](NullstellensatzLattice.lean) · [Points.PolydiscValues](PolydiscValues.lean) · [PerfectoidPolydiscs.BerkovichPoints](../BerkovichPoints.lean) · [Diagonal.TriangularClasses](../Diagonal/TriangularClasses.lean)
 
 ## Files here
 
@@ -58,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BerkovichPoints.lean | 2 | [Points/BerkovichTheorem](BerkovichTheorem.lean) → [PerfectoidPolydiscs/BerkovichPoints](../BerkovichPoints.lean) |
 | Diagonal | 1 | [Points/PolydiscValues](PolydiscValues.lean) → [Diagonal/TriangularClasses](../Diagonal/TriangularClasses.lean) |
 | ProfiniteCovers | 1 | [Points/AxLemma](AxLemma.lean) → [ProfiniteCovers/EquivariantPartition](../ProfiniteCovers/EquivariantPartition.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

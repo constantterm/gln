@@ -16,17 +16,51 @@ One exit from this directory is [Assembly/VertexStep](Assembly/VertexStep.lean),
 
 [Assembly/VertexStep](Assembly/VertexStep.lean) → [ClosedSurfaceGroups/VertexReduction](../ClosedSurfaceGroups/VertexReduction.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Assembly/VertexStep.lean](Assembly/VertexStep.lean#L19) at line 19
+## Statement of `conditionDOfWAtCusps_of_vertexTheorem_atEveryPrime`
 
-~~~lean
-theorem conditionDOfWAtCusps_of_vertexTheorem_atEveryPrime (hZ : GraphOfGroupsVertexTheoremAtEveryPrime p) : ConditionDOfWAtCuspsAtEveryPrime p := conditionDOfWAtCusps_of_linearPartsSpan_atEveryPrime p …
-~~~
+In this subtree, [Assembly.VertexStep](Assembly/VertexStep.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Derivation/Existence.lean](Derivation/Existence.lean#L13) at line 13
+- $( \mathsf{hZ} : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem der_ex_atEveryPrime : EX_Cut_atEveryPrime p := by
-~~~
+Here $\mathbf{N1}$ denotes `GraphOfGroupsVertexTheoremAtEveryPrime`, $\mathbf{N2}$ denotes `ConditionDOfWAtCuspsAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conditionDOfWAtCusps_of_vertexTheorem_atEveryPrime
+    (hZ : GraphOfGroupsVertexTheoremAtEveryPrime p) :
+    ConditionDOfWAtCuspsAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Implications"]
+    m1["VertexStep"]
+    m2["Existence"]
+    m3["Logarithm.Main"]
+    m4["Assembly.Main"]
+    m5["VertexReduction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Assembly.Implications](Assembly/Implications.lean) · [Assembly.VertexStep](Assembly/VertexStep.lean) · [Derivation.Existence](Derivation/Existence.lean) · [Logarithm.Main](Logarithm/Main.lean) · [Assembly.Main](Assembly/Main.lean) · [ClosedSurfaceGroups.VertexReduction](../ClosedSurfaceGroups/VertexReduction.lean)
 
 ## Subdirectories
 
@@ -68,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedSurfaceGroups | 4 | [Assembly/VertexStep](Assembly/VertexStep.lean) → [ClosedSurfaceGroups/VertexReduction](../ClosedSurfaceGroups/VertexReduction.lean) |
 | SenOperatorBound | 4 | [Derivation/Existence](Derivation/Existence.lean) → [Cusps/Main](../SenOperatorBound/Cusps/Main.lean) |
 | SenOperatorOnFunctions | 1 | [Assembly/Main](Assembly/Main.lean) → [CosetEigenvectors/Main](../SenOperatorOnFunctions/CosetEigenvectors/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

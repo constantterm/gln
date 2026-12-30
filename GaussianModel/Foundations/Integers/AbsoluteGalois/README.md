@@ -16,17 +16,47 @@ One exit from this directory is [FrobeniusSubgroup](FrobeniusSubgroup.lean), imp
 
 [AbsoluteGalois/FrobeniusSubgroup](FrobeniusSubgroup.lean) → [Integers/Main](../Main.lean) → … 2 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FrobeniusSubgroup.lean](FrobeniusSubgroup.lean#L35) at line 35
+## Statement of `domain_apply`
 
-~~~lean
-theorem Cover.eq_top_of_periods (N : Cover Θ Z) {S : Subgroup Z} (closed : IsClosed (S : Set Z)) (onto : ∀ t, ∃ u ∈ S, Z.pos u = t)
-~~~
+In this directory, [AbsoluteGalois.Main](Main.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L124) at line 124
+- $( c : \mathsf{Copy} \thinspace L^{\prime} \thinspace L )$
 
-~~~lean
-theorem theorem6 [PrimeNumbers] [Theory] [ThetaPeriods] [HasFrobenius] [LowTwists] {L : Lin} [World L] [HasCopies L] (Θ : Theta L) : Statement.LargestGaloisExtensionBaseChange Θ := by
-~~~
+The conclusion is
+
+$$
+\mathsf{domain} \thinspace c \thinspace A \leftrightarrow c . \mathsf{dom} \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem domain_apply
+    (c : Copy L' L) :
+    domain c A ↔ c.dom A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Roots"]
+    m1["AbsoluteGalois.Main"]
+    m2["SplitPrimes<br/>DetermineCover"]
+    m3["FieldOfIntegers"]
+    m4["Integers.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AbsoluteGalois.Roots](Roots.lean) · [AbsoluteGalois.Main](Main.lean) · [AbsoluteGalois.SplitPrimesDetermineCover](SplitPrimesDetermineCover.lean) · [Statement.FieldOfIntegers](../../Statement/FieldOfIntegers.lean) · [Integers.Main](../Main.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 2 | [AbsoluteGalois/FrobeniusSubgroup](FrobeniusSubgroup.lean) → [Integers/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

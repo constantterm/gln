@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [AbelianVarieties
 
 [State/Main](Main.lean) → [Shtukas/Main](../Main.lean) → … 4 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L3) at line 3
+## Statement of `centred_iff`
 
-~~~lean
-instance ShtukaTheory.stateTheory : ShtukaTheory.StateTheory where
-~~~
+In this directory, [State.ApproximableFlags](ApproximableFlags.lean#L117) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L349) at line 349
+- $( h : I . \mathsf{Normed} \thinspace y )$
 
-~~~lean
-theorem mor_smul_iff {t : ℝ} (ht : 0 < t) : φ.Mor (fun i => ((t : ℝ) • Y i)) (fun i => ((t : ℝ) • Y' i)) f ↔ φ.Mor Y Y' f :=
-~~~
+The conclusion is
+
+$$
+I . \mathsf{Centred} \thinspace y \leftrightarrow \mathsf{len} \thinspace ( \mathsf{pt} \thinspace \varphi \thinspace y ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem centred_iff
+    (h : I.Normed y) :
+    I.Centred y ↔ len (pt φ y) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["ApproximableFlags"]
+    m2["Asymptotic<br/>Multiplicativity"]
+    m3["TameFlags"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[State.Basic](Basic.lean) · [State.ApproximableFlags](ApproximableFlags.lean) · [State.AsymptoticMultiplicativity](AsymptoticMultiplicativity.lean) · [State.TameFlags](TameFlags.lean)
 
 ## Files here
 
@@ -69,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Noise | 4 | [State/Basic](Basic.lean) → [Noise/Balls](../Noise/Balls.lean) |
 | LangTheorem | 3 | [State/Basic](Basic.lean) → [LangTheorem/Layer](../LangTheorem/Layer.lean) |
 | Theta | 3 | [State/Defs](Defs.lean) → [Homomorphisms/VirtualLatticeIntegralMaps](../Theta/Homomorphisms/VirtualLatticeIntegralMaps.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Adeles/IntegralClopen](Adeles/IntegralClopen.le
 
 [Adeles/IntegralClopen](Adeles/IntegralClopen.lean) → [ClassicalForms/SmoothFunctions](../../../../Results/AllFields/ClassicalForms/SmoothFunctions.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Adeles/IntegralClopen.lean](Adeles/IntegralClopen.lean#L101) at line 101
+## Statement of `characterProjection_eq_iff`
 
-~~~lean
-theorem opn' : IsClopen {x : Ad k | IsIntegralAdele₂ x} := by
-~~~
+In this subtree, [Fourier.AbstractSeries](Fourier/AbstractSeries.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AdelicGroup/MatrixEntries.lean](AdelicGroup/MatrixEntries.lean#L52) at line 52
+- $\lbrace x \thinspace y : V \rbrace$
 
-~~~lean
-theorem one_le (a b : Fin n) {R : Type} [NormedRing R] [NormOneClass R] : ‖(1 : Matrix (Fin n) (Fin n) R) a b‖ ≤ 1 := by
-~~~
+The conclusion is
+
+$$
+\mathsf{pr} \thinspace \chi \thinspace x = \mathsf{pr} \thinspace \chi \thinspace y \leftrightarrow \forall \xi , \chi \thinspace \xi \thinspace x = \chi \thinspace \xi \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem characterProjection_eq_iff
+    {x y : V} :
+    pr χ x = pr χ y ↔ ∀ ξ, χ ξ x = χ ξ y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["AbstractSeries"]
+    m2["PeriodicCharacters"]
+    m3["CompactSubgroupExtension"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[AdelicAnalysis.Statement](../../AdelicAnalysis/Statement.lean) · [Fourier.AbstractSeries](Fourier/AbstractSeries.lean) · [Fourier.PeriodicCharacters](Fourier/PeriodicCharacters.lean) · [CharacterExtension.CompactSubgroupExtension](../CharacterExtension/CompactSubgroupExtension.lean)
 
 ## Subdirectories
 
@@ -64,5 +92,3 @@ theorem one_le (a b : Fin n) {R : Type} [NormedRing R] [NormOneClass R] : ‖(1 
 | LocalZetaFunction | 17 | [Adeles/HaarMeasure](Adeles/HaarMeasure.lean) → [InducedModel/EisensteinCoefficient](../LocalZetaFunction/InducedModel/EisensteinCoefficient.lean) |
 | ConverseTheoremPreliminaries | 9 | [Ideles/CircleHomomorphisms](Ideles/CircleHomomorphisms.lean) → [SpectralTheory/RealScalarSlab](../ConverseTheoremPreliminaries/SpectralTheory/RealScalarSlab.lean) |
 | IwahoriForms | 9 | [Adeles/CompactBoxes](Adeles/CompactBoxes.lean) → [InnerProducts/RamifiedRepresentatives](../IwahoriForms/InnerProducts/RamifiedRepresentatives.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

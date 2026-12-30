@@ -16,17 +16,47 @@ One exit from this directory is [PartialKernel/BoundaryTwistMeasure](PartialKern
 
 [PartialKernel/BoundaryTwistMeasure](PartialKernel/BoundaryTwistMeasure.lean) → [ThetaKernelChangeOfRings/Vector](../../../../AllFieldsProofs/Operators/ThetaKernelChangeOfRings/Vector.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PartialKernel/BoundaryTwistMeasure.lean](PartialKernel/BoundaryTwistMeasure.lean#L86) at line 86
+## Statement of `move_invOn`
 
-~~~lean
-theorem map_setMeasure {𝔠 : Op.Bd Λ A' L} {χ' : Lˣ →* A'ˣ} (hχ' : ∀ u : Lˣ, ‖u.val‖ = 1 → χ' u = 𝔠.char u) (f : A →ₐ[Λ] A') (e : ∀ x, f (χ x) = χ' x)
-~~~
+In this directory, [TestVectors.PointsLattices](PointsLattices.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PartialKernel/TensorAction.lean](PartialKernel/TensorAction.lean#L117) at line 117
+- $( \gamma )$
 
-~~~lean
-theorem tensorValue_act (𝔰 : Stage Q K F) (γ D) : tn Λ (𝔰.act γ D) w =
-~~~
+The conclusion is
+
+$$
+\mathsf{move} \thinspace T \thinspace \gamma \thinspace y \in \mathsf{invOn} \thinspace N \thinspace S \leftrightarrow y \in \mathsf{invOn} \thinspace N \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem move_invOn
+    (γ) :
+    move T γ y ∈ invOn N S ↔ y ∈ invOn N S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TestOperatorDefs"]
+    m1["PointsLattices"]
+    m2["BoxDistributions"]
+    m3["Correspondence"]
+    m4["LocalGroup"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Operators.TestOperatorDefs](../TestOperatorDefs.lean) · [TestVectors.PointsLattices](PointsLattices.lean) · [PartialKernel.BoxDistributions](PartialKernel/BoxDistributions.lean) · [TestVectors.Correspondence](Correspondence.lean) · [TestVectors.LocalGroup](LocalGroup.lean)
 
 ## Subdirectories
 
@@ -82,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFieldsProofs | 2 | [PartialKernel/BoundaryTwistMeasure](PartialKernel/BoundaryTwistMeasure.lean) → [ThetaKernelChangeOfRings/Vector](../../../../AllFieldsProofs/Operators/ThetaKernelChangeOfRings/Vector.lean) |
 | TestOperator.lean | 2 | [TestVectors/Convolution](Convolution.lean) → [Operators/TestOperator](../TestOperator.lean) |
 | TestVector.lean | 1 | [TestVectors/TruncatedKernel](TruncatedKernel.lean) → [Operators/TestVector](../TestVector.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

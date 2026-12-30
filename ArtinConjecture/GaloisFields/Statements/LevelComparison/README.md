@@ -16,17 +16,49 @@ One exit from this directory is [SymmetricOperators](SymmetricOperators.lean), i
 
 [LevelComparison/SymmetricOperators](SymmetricOperators.lean) → [FittingDecomposition/Main](../../Families/FittingDecomposition/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SymmetricOperators.lean](SymmetricOperators.lean#L10) at line 10
+## Statement of `permuteExponent_zero`
 
-~~~lean
-def normalizedSymmetricHeckeCoeff (w : AuxiliaryLevelPlace D n) (l : ℕ) : Module.End (Rb D c n 𝔞) ((LevelQuotientCochains D c W0 n 𝔞 cc).homology i) :=
-~~~
+In a related module on the import path, [MonomialAction.BiInvariantFunctions](../../HeckeAlgebras/MonomialAction/BiInvariantFunctions.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AffineWeylProduct.lean](AffineWeylProduct.lean#L10) at line 10
+- $( \sigma : P \to \mathsf{Equiv} . \mathsf{Perm} \thinspace ( \mathsf{Fin} \thinspace ( 2 \cdot b + 1 ) ) )$
 
-~~~lean
-abbrev MWt (P : Type) (b : ℕ) : Type := P → (Fin (2 * b + 1) → ℤ) × Equiv.Perm (Fin (2 * b + 1))
-~~~
+The conclusion is
+
+$$
+\mathsf{pe} \thinspace ( 0 : P \to \mathsf{Fin} \thinspace ( 2 \cdot b + 1 ) \to \mathbb{Z} ) \thinspace \sigma = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem permuteExponent_zero
+    (σ : P → Equiv.Perm (Fin (2 * b + 1))) :
+    pe (0 : P → Fin (2 * b + 1) → ℤ) σ = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AffineWeylProduct"]
+    m1["BiInvariantFunctions"]
+    m2["InvariantPolynomials"]
+    m3["HeckeProductConvolution"]
+    m4["PolynomialAction"]
+    m5["AdmissibleLoci"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[LevelComparison.AffineWeylProduct](AffineWeylProduct.lean) · [MonomialAction.BiInvariantFunctions](../../HeckeAlgebras/MonomialAction/BiInvariantFunctions.lean) · [LevelComparison.InvariantPolynomials](InvariantPolynomials.lean) · [LevelComparison.HeckeProductConvolution](HeckeProductConvolution.lean) · [MonomialRestriction.PolynomialAction](../../HeckeAlgebras/MonomialRestriction/PolynomialAction.lean) · [HidaControl.AdmissibleLoci](../../Families/HidaControl/AdmissibleLoci.lean)
 
 ## Files here
 
@@ -68,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FamilyComplexes | 2 | [LevelComparison/Hypotheses](Hypotheses.lean) → [FamilyComplexes/RankBound](../FamilyComplexes/RankBound.lean) |
 | Algebra | 1 | [LevelComparison/LocalHeckeAction](LocalHeckeAction.lean) → [SymmetricPolynomials/TwoBlockEvaluation](../../Algebra/SymmetricPolynomials/TwoBlockEvaluation.lean) |
 | FamilyHypotheses | 1 | [LevelComparison/RestrictionCorestriction](RestrictionCorestriction.lean) → [FamilyHypotheses/HypothesisReductions](../FamilyHypotheses/HypothesisReductions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

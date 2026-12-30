@@ -16,17 +16,47 @@ One exit from this directory is [ExistenceOverPerfectField](ExistenceOverPerfect
 
 [CurveModel/ExistenceOverPerfectField](ExistenceOverPerfectField.lean) → [Jacobians/SmoothProperModels](../../../../../AnabelianGeometry/SectionConjecture/Jacobians/SmoothProperModels.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ExistenceOverPerfectField.lean](ExistenceOverPerfectField.lean#L1051) at line 1051
+## Statement of `eq_genericPoint_or_isClosed`
 
-~~~lean
-theorem AlgebraicCurve.CurveModel.nonempty_of_perfectField
-~~~
+In this directory, [CurveModel.LocalMorphismOfEvaluation](LocalMorphismOfEvaluation.lean#L355) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenusUniqueness.lean](GenusUniqueness.lean#L59) at line 59
+- $( x : M . C )$
 
-~~~lean
-theorem AlgebraicCurve.CurveModel.eq_functionFieldGenus_of_forall_ell_sub_ell_eq
-~~~
+The conclusion is
+
+$$
+x = \mathsf{genericPoint} \thinspace M . C \lor \mathsf{IsClosed} \thinspace ( \lbrace x \rbrace : \mathsf{Set} \thinspace M . C )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_genericPoint_or_isClosed
+    (x : M.C) :
+    x = genericPoint M.C ∨ IsClosed ({x} : Set M.C)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SectionValueAtPlace"]
+    m1["LocalMorphism<br/>OfEvaluation"]
+    m2["DivisorClassGroup"]
+    m3["IsCurveOver"]
+    m4["MorphismOfHolomorphicMap"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CurveModel.SectionValueAtPlace](SectionValueAtPlace.lean) · [CurveModel.LocalMorphismOfEvaluation](LocalMorphismOfEvaluation.lean) · [AlgebraicCurve.DivisorClassGroup](../../../Definitions/AlgebraicCurve/DivisorClassGroup.lean) · [AlgebraicCurve.IsCurveOver](../../../Definitions/AlgebraicCurve/IsCurveOver.lean) · [CurveModel.MorphismOfHolomorphicMap](MorphismOfHolomorphicMap.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AnabelianGeometry | 1 | [CurveModel/ExistenceOverPerfectField](ExistenceOverPerfectField.lean) → [Jacobians/SmoothProperModels](../../../../../AnabelianGeometry/SectionConjecture/Jacobians/SmoothProperModels.lean) |
 | RelativePicard | 1 | [CurveModel/GenusUniqueness](GenusUniqueness.lean) → [RelativePicard/GeometricFibreRiemannRochGenus](../RelativePicard/GeometricFibreRiemannRochGenus.lean) |
 | Schemes | 1 | [CurveModel/GenusUniqueness](GenusUniqueness.lean) → [TwoAffineOpenCover/StructureSheafCohomologyRank](../../Schemes/TwoAffineOpenCover/StructureSheafCohomologyRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

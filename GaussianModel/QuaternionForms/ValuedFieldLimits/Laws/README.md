@@ -16,11 +16,53 @@ One exit from this directory is [LawsDetermineValuation](LawsDetermineValuation.
 
 [Laws/LawsDetermineValuation](LawsDetermineValuation.lean) → [Subfield/LeastField](../../Specialisation/Subfield/LeastField.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LawsDetermineValuation.lean](LawsDetermineValuation.lean#L203) at line 203
+## Statement of `ell_of_inverse`
 
-~~~lean
-theorem CSubring.v_map_of_laws (R : CSubring E) (φ : E →ₒ F) (t : ConstSubfield.adjoin (R : Set E) = ⊤) (p : ∀ a ∈ R, pole a ≠ ∞)
-~~~
+In this directory, [Laws.LawsDetermineValuation](LawsDetermineValuation.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( e : a \cdot b = 1 )$
+
+- $( h : \mathsf{pole} \thinspace a \ne \infty )$
+
+- $( k : \mathsf{pole} \thinspace b \ne \infty )$
+
+The conclusion is
+
+$$
+\exists r : \mathbb{R} , \mathsf{ell} \thinspace a = r \land \mathsf{ell} \thinspace b = ( - r : \mathbb{R} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ell_of_inverse
+    (e : a * b = 1)
+    (h : pole a ≠ ∞)
+    (k : pole b ≠ ∞) :
+    ∃ r : ℝ, ell a = r ∧ ell b = (-r : ℝ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Rings.Main"]
+    m1["LawsDetermineValuation"]
+    m2["Defs"]
+    m3["ValuedField.Main"]
+    m4["LeastField"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Rings.Main](../../Rings/Main.lean) · [Laws.LawsDetermineValuation](LawsDetermineValuation.lean) · [Subfield.Defs](../../Specialisation/Subfield/Defs.lean) · [ValuedField.Main](../../ValuedField/Main.lean) · [Subfield.LeastField](../../Specialisation/Subfield/LeastField.lean)
 
 ## Files here
 
@@ -47,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Specialisation | 1 | [Laws/LawsDetermineValuation](LawsDetermineValuation.lean) → [Subfield/LeastField](../../Specialisation/Subfield/LeastField.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [Statement](Statement.lean), imported by [Galois
 
 [PolarisedLifting/Statement](Statement.lean) → [RefinementsAtP/LocalDataOverP](../RefinementsAtP/LocalDataOverP.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L22) at line 22
+## Statement of `polarisedLiftingPotCrystalline_of_abstract`
 
-~~~lean
-structure PolarisedHypothesesAwayFromEll (L : Fld) (R R' : Rep m (Ol l)) : Prop where
-~~~
+In this directory, [PolarisedLifting.CrystallineLocalFamily](CrystallineLocalFamily.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaloisLayerDefs.lean](GaloisLayerDefs.lean#L17) at line 17
+- $( h : T . \mathsf{PZeroC} )$
 
-~~~lean
-structure Pair (pol : Prop) (L : Fld) (B : Finset ℕ) (a : G → Ql l) (R R' : G → BlockMatrix₃ m (Ql l)) : Prop where
-~~~
+Here $\mathbf{N1}$ denotes `PolarisedLiftingPotCrystalline`.
+
+The conclusion is
+
+$$
+T . \mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem polarisedLiftingPotCrystalline_of_abstract
+    (h : T.PZeroC) :
+    T.PolarisedLiftingPotCrystalline
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FromCohomology"]
+    m1["CrystallineLocalFamily"]
+    m2["LiftingTheorems"]
+    m3["CrystallineLifting"]
+    m4["Main"]
+    m5["Existence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TensorProduct.FromCohomology](../../../../Functoriality/SmallRank/Assembly/TensorProduct/FromCohomology.lean) · [PolarisedLifting.CrystallineLocalFamily](CrystallineLocalFamily.lean) · [LiftingEveryRank.LiftingTheorems](../../../../Functoriality/SmallRank/GaloisRepresentations/LiftingEveryRank/LiftingTheorems.lean) · [AutomorphyLifting.CrystallineLifting](../AutomorphyLifting/CrystallineLifting.lean) · [PolarisedLifting.Main](Main.lean) · [DiagonalPoints.Existence](../../PadicHodgeTheory/DiagonalPoints/Existence.lean)
 
 ## Files here
 
@@ -63,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 4 | [PolarisedLifting/Statement](Statement.lean) → [AutomorphyLifting/CMFieldStatements](../../AutomorphicForms/AutomorphyLifting/CMFieldStatements.lean) |
 | PadicHodgeTheory | 4 | [PolarisedLifting/CrystallineLocalFamily](CrystallineLocalFamily.lean) → [DiagonalPoints/Existence](../../PadicHodgeTheory/DiagonalPoints/Existence.lean) |
 | Assembly | 2 | [PolarisedLifting/Main](Main.lean) → [Reciprocity/PotentialAutomorphy](../../Assembly/Reciprocity/PotentialAutomorphy.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [SplitPlaces](SplitPlaces.lean), imported by [As
 
 [StrongMultiplicityOne/SplitPlaces](SplitPlaces.lean) → [UnitaryGroups/DefiniteGroup](../../Assembly/UnitaryGroups/DefiniteGroup.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SplitPlaces.lean](SplitPlaces.lean#L7) at line 7
+## Statement of `rank_zero`
 
-~~~lean
-theorem strongMultiplicityOneSplit_holds₄ : StrongMultiplicityOneSplit := by
-~~~
+In this directory, [StrongMultiplicityOne.EulerProductPoles](EulerProductPoles.lean#L309) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EulerProductPoles.lean](EulerProductPoles.lean#L434) at line 434
+- $\lbrace C : \mathsf{Isob} \thinspace k \rbrace$
 
-~~~lean
-theorem core (I : In) {A B : Isob k} (uA : AutomorphicTensorProduct.Unit A) (tA : ∀ π ∈ A, IsTemperedAlmostEverywhere₃ ({π} : Isob k))
-~~~
+- $( h : \mathsf{rank} \thinspace C = 0 )$
+
+The conclusion is
+
+$$
+C = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rank_zero
+    {C : Isob k}
+    (h : rank C = 0) :
+    C = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MaassForms"]
+    m1["EulerProductPoles"]
+    m2["SatakeTwists"]
+    m3["GrunwaldPrimeDegree"]
+    m4["SplitPlaces"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TensorProduct.MaassForms](../../AutomorphicForms/TensorProduct/MaassForms.lean) · [StrongMultiplicityOne.EulerProductPoles](EulerProductPoles.lean) · [UnitarityOfLifts.SatakeTwists](../../AutomorphicForms/UnitarityOfLifts/SatakeTwists.lean) · [CyclicExtensions.GrunwaldPrimeDegree](../../ClassFieldTheory/CyclicExtensions/GrunwaldPrimeDegree.lean) · [StrongMultiplicityOne.SplitPlaces](SplitPlaces.lean)
 
 ## Files here
 
@@ -54,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [StrongMultiplicityOne/SplitPlaces](SplitPlaces.lean) → [UnitaryGroups/DefiniteGroup](../../Assembly/UnitaryGroups/DefiniteGroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

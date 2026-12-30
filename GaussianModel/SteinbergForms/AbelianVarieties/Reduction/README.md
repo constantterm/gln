@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Legs/Heights/Int
 
 [Reduction/Main](Main.lean) → [Heights/IntegralFormalGroup](../../Legs/Heights/IntegralFormalGroup.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L197) at line 197
+## Statement of `nrm_le_one`
 
-~~~lean
-theorem Extends.overNumberField {Y : Model B Λ' P} {φ ψ} (e : X.Extends Y φ ψ) (i) : OverNumberField ((ψ.germ i).map P.ring.subtype) :=
-~~~
+In this directory, [Reduction.BasePointFree](BasePointFree.lean#L146) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Place.lean](Place.lean#L166) at line 166
+- $( s : \mathsf{Sec} \thinspace A \thinspace H \thinspace f )$
 
-~~~lean
-theorem eventually_unramified (K : Finset Qbar) : ∃ N, ∀ P : QPlace, P.K ⊆ K → N < P.p → P.Unramified := by
-~~~
+The conclusion is
+
+$$
+\mathsf{nrm} \thinspace A \thinspace q \thinspace O \thinspace H \thinspace f \le 1 \leftrightarrow f \in \mathsf{bdd} \thinspace A \thinspace H \thinspace O
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nrm_le_one
+    (s : Sec A H f) :
+    nrm A q O H f ≤ 1 ↔ f ∈ bdd A H O
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussNorm"]
+    m1["BasePointFree"]
+    m2["NoetherIntegralClosure"]
+    m3["FiniteGeneration"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Reduction.GaussNorm](GaussNorm.lean) · [Reduction.BasePointFree](BasePointFree.lean) · [Reduction.NoetherIntegralClosure](NoetherIntegralClosure.lean) · [Reduction.FiniteGeneration](FiniteGeneration.lean)
 
 ## Files here
 
@@ -76,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Galois | 2 | [Reduction/Place](Place.lean) → [Galois/Eisenstein](../Galois/Eisenstein.lean) |
 | Local | 1 | [Reduction/Main](Main.lean) → [ThetaSections/IntegralModelSections](../../Local/ThetaSections/IntegralModelSections.lean) |
 | SpecialFibre | 1 | [Reduction/Main](Main.lean) → [SpecialFibre/FrobeniusIsogeny](../SpecialFibre/FrobeniusIsogeny.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

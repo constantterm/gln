@@ -16,17 +16,49 @@ One exit from this directory is [GenericityAndGamma](GenericityAndGamma.lean), i
 
 [LocalParameters/GenericityAndGamma](GenericityAndGamma.lean) → [EpsilonFactors/Lemmas](../../../SolubleLayers/AutomorphicForms/EpsilonFactors/Lemmas.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GenericityAndGamma.lean](GenericityAndGamma.lean#L9) at line 9
+## Statement of `ps_zero`
 
-~~~lean
-def ParGen6 : Prop := ArtinGalois.AutomorphicAnalyticInputs.Tree → ArtinGalois.BaseChangeIntermediate.NearPar → TrMeas → ArtinGalois.AutomorphicHeckeAnalysis.ParameterGenericNonempty.FixDataNonempty → A…
-~~~
+In a related module on the import path, [LocalParameters.WeilDeligneIsomorphisms](../../AutomorphicForms/LocalParameters/WeilDeligneIsomorphisms.lean#L102) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenericPoints.lean](GenericPoints.lean#L9) at line 9
+- $( a : \mathsf{Multiset} \thinspace \mathbb{C} )$
 
-~~~lean
-def GenPt : Prop := ∀ (k : Fld) [NumberField k] [IsCMField k] (k' L K : Fld) [NumberField K] [NumberField L] (hS : Setting k k' L K) (T : ArtinGalois.TwistedNonvanishingTowers₂.Twist k k' L K hS) (r : ℕ…
-~~~
+The conclusion is
+
+$$
+\mathsf{ArtinGalois} . \mathsf{Pair} . \mathsf{ps} \thinspace a \thinspace 0 = a . \mathsf{card}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ps_zero
+    (a : Multiset ℂ) :
+    ArtinGalois.Pair.ps a 0 = a.card
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GenericityAndGamma"]
+    m1["WeilDeligneIsomorphisms"]
+    m2["GenericityFixedData"]
+    m3["Lemmas"]
+    m4["ParameterUniqueness"]
+    m5["GenericComponents"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[LocalParameters.GenericityAndGamma](GenericityAndGamma.lean) · [LocalParameters.WeilDeligneIsomorphisms](../../AutomorphicForms/LocalParameters/WeilDeligneIsomorphisms.lean) · [LocalParameters.GenericityFixedData](GenericityFixedData.lean) · [EpsilonFactors.Lemmas](../../../SolubleLayers/AutomorphicForms/EpsilonFactors/Lemmas.lean) · [LocalParameters.ParameterUniqueness](../../AutomorphicForms/LocalParameters/ParameterUniqueness.lean) · [LocalParameters.GenericComponents](../../AutomorphicForms/LocalParameters/GenericComponents.lean)
 
 ## Files here
 
@@ -69,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 2 | [LocalParameters/FrobeniusRoots](FrobeniusRoots.lean) → [FrobeniusRoots/DirectAndDual](../../GaloisRepresentations/FrobeniusRoots/DirectAndDual.lean) |
 | SolubleLayers | 2 | [LocalParameters/GenericPoints](GenericPoints.lean) → [EpsilonFactors/Lemmas](../../../SolubleLayers/AutomorphicForms/EpsilonFactors/Lemmas.lean) |
 | Adeles | 1 | [LocalParameters/GenericityFixedData](GenericityFixedData.lean) → [Characters/FixedDataNonempty](../../Adeles/Characters/FixedDataNonempty.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

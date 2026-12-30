@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [Functoriality/Al
 
 [MainClauses/Main](Main.lean) → [AllFields/Main](../../AllFields/Main.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L18) at line 18
+## Statement of `classProperties_admissible`
 
-~~~lean
-theorem joint2_adm (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : AutomorphicRepresentation.FunctorialityWithTensorRigidity := AutomorphicRepresentation.joint2_eq ▸ joint2 hG (classPropert…
-~~~
+In this directory, [MainClauses.Statement](Statement.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L41) at line 41
+- $( \mathsf{hG} : \mathbf{N1} . \mathbf{N2} )$
 
-~~~lean
-theorem mod_adm : Mod (fun K _ => SolubleTowers.Admissible K) SolubleTowers.Adm := AutomorphicRepComparison.models.2.2.1
-~~~
+Here $\mathbf{N1}$ denotes `UnitarySimilitudeShimura`, $\mathbf{N2}$ denotes `GaloisRepWeightZeroUnitary`, $\mathbf{N3}$ denotes `MainClauseHypotheses`.
+
+The conclusion is
+
+$$
+\mathbf{N3} \thinspace \mathsf{SolubleTowers} . \mathsf{Adm}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem classProperties_admissible
+    (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) :
+    MainClauseHypotheses SolubleTowers.Adm
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ParameterExistence"]
+    m1["Statement"]
+    m2["ContinuousCharacters"]
+    m3["AdmissibleFields.Clauses"]
+    m4["MainClauses.Clauses"]
+    m5["TensorClause"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AutomorphicRepresentations.ParameterExistence](../../Statements/Statements/AutomorphicRepresentations/ParameterExistence.lean) · [MainClauses.Statement](Statement.lean) · [ArchimedeanParameters.ContinuousCharacters](../../Statements/ArchimedeanParameters/ContinuousCharacters.lean) · [AdmissibleFields.Clauses](../../Statements/Assembly/AdmissibleFields/Clauses.lean) · [MainClauses.Clauses](Clauses.lean) · [MainClauses.TensorClause](TensorClause.lean)
 
 ## Files here
 
@@ -59,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CuspidalityCriteria | 2 | [MainClauses/Clauses](Clauses.lean) → [CuspidalityCriteria/Main](../CuspidalityCriteria/Main.lean) |
 | ClassesOfFields | 1 | [MainClauses/Main](Main.lean) → [ClassesOfFields/Main](../../ClassesOfFields/Main.lean) |
 | ExactLayer | 1 | [MainClauses/Statement](Statement.lean) → [ExactLayer/Statement](../ExactLayer/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

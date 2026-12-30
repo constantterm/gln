@@ -16,17 +16,53 @@ One exit from this directory is [ArchimedeanQuotient](ArchimedeanQuotient.lean),
 
 [QuotientMeasures/ArchimedeanQuotient](ArchimedeanQuotient.lean) → [EulerProducts/AdditiveEulerProduct](../../LFunctions/EulerProducts/AdditiveEulerProduct.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ArchimedeanQuotient.lean](ArchimedeanQuotient.lean#L33) at line 33
+## Statement of `mem_archimedeanUnipotent_iff`
 
-~~~lean
-theorem sec : Sec := by
-~~~
+In this directory, [QuotientMeasures.ArchimedeanQuotient](ArchimedeanQuotient.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnimodularQuotient.lean](UnimodularQuotient.lean#L410) at line 410
+$$
+\lbrace u : \mathsf{ArchimedeanGL}_{3} \thinspace K \thinspace n \rbrace
+$$
 
-~~~lean
-theorem lintegral_fundamentalDomain_unfold_quotient [μ.IsMulLeftInvariant] [SFinite ρ] [SFinite ρE] (hθ : Measurable θ) (hρ : ρE ≪ ρ)
-~~~
+Here $\mathbf{N1}$ denotes `IsArchimedeanUnitriangular`.
+
+The conclusion is
+
+$$
+u \in \mathsf{ArchUnipotent} \thinspace K \thinspace n \leftrightarrow \mathbf{N1} \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_archimedeanUnipotent_iff
+    {u : ArchimedeanGL₃ K n} :
+    u ∈ ArchUnipotent K n ↔ IsArchimedeanUnitriangular u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnimodularQuotient"]
+    m1["ArchimedeanQuotient"]
+    m2["DecayStatements"]
+    m3["ArchimedeanGroup"]
+    m4["TorusPushforward"]
+    m5["AdditiveEulerProduct"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[QuotientMeasures.UnimodularQuotient](UnimodularQuotient.lean) · [QuotientMeasures.ArchimedeanQuotient](ArchimedeanQuotient.lean) · [RankinSelberg.DecayStatements](../../LFunctions/RankinSelberg/DecayStatements.lean) · [StrongMultiplicityOne.ArchimedeanGroup](../../AutomorphicForms/StrongMultiplicityOne/ArchimedeanGroup.lean) · [QuotientMeasures.TorusPushforward](TorusPushforward.lean) · [EulerProducts.AdditiveEulerProduct](../../LFunctions/EulerProducts/AdditiveEulerProduct.lean)
 
 ## Files here
 
@@ -62,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RealGroups | 4 | [QuotientMeasures/UnimodularQuotient](UnimodularQuotient.lean) → [GodementSections/QuotientMeasures](../../RealGroups/GodementSections/QuotientMeasures.lean) |
 | ArtinConjecture | 3 | [QuotientMeasures/FundamentalDomains](FundamentalDomains.lean) → [Unimodularity/GeneralLinear](../../../../ArtinConjecture/GaloisFields/Adeles/Unimodularity/GeneralLinear.lean) |
 | AutomorphicForms | 3 | [QuotientMeasures/FundamentalDomains](FundamentalDomains.lean) → [RamanujanSelbergGL2/KFinitePetersson](../../AutomorphicForms/RamanujanSelbergGL2/KFinitePetersson.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

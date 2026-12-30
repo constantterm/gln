@@ -16,17 +16,53 @@ One exit from this directory is [TotalCohomologyOfLevelwiseEquivalence](TotalCoh
 
 [DoubleComplex/TotalCohomologyOfLevelwiseEquivalence](TotalCohomologyOfLevelwiseEquivalence.lean) → [CechCohomology/Kunneth](../../Schemes/CechCohomology/Kunneth.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TotalCohomologyOfLevelwiseEquivalence.lean](TotalCohomologyOfLevelwiseEquivalence.lean#L102) at line 102
+## Statement of `exists_aug_eq`
 
-~~~lean
-theorem DoubleComplex.nonempty_totalCohomology_equiv_of_levelwise_equiv
-~~~
+In this directory, [DoubleComplex.TotalCohomologyOfExactRows](TotalCohomologyOfExactRows.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TotalCohomologyOfTranspose.lean](TotalCohomologyOfTranspose.lean#L145) at line 145
+- $( b : \mathbb{N} )$
 
-~~~lean
-theorem DoubleComplex.nonempty_totalCohomology_transpose_equiv
-~~~
+- $( x : D . C \thinspace 0 \thinspace b )$
+
+- $( \mathsf{hx} : D . \mathsf{dH} \thinspace 0 \thinspace b \thinspace x = 0 )$
+
+The conclusion is
+
+$$
+\exists y , \mathsf{aug} \thinspace D \thinspace b \thinspace y = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_aug_eq
+    (b : ℕ)
+    (x : D.C 0 b)
+    (hx : D.dH 0 b x = 0) :
+    ∃ y, aug D b y = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["TotalCohomology<br/>OfExactRows"]
+    m2["DoubleComplex"]
+    m3["CohomologyOf<br/>IsomorphicComplexes"]
+    m4["DoubleComplex<br/>ProductCover"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [DoubleComplex.TotalCohomologyOfExactRows](TotalCohomologyOfExactRows.lean) · [CechCohomology.DoubleComplex](../../../Definitions/CechCohomology/DoubleComplex.lean) · [ModuleComplexes.CohomologyOfIsomorphicComplexes](../ModuleComplexes/CohomologyOfIsomorphicComplexes.lean) · [CechCohomology.DoubleComplexProductCover](../../Schemes/CechCohomology/DoubleComplexProductCover.lean)
 
 ## Files here
 
@@ -60,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Schemes | 6 | [DoubleComplex/TotalCohomologyOfLevelwiseEquivalence](TotalCohomologyOfLevelwiseEquivalence.lean) → [CechCohomology/Kunneth](../../Schemes/CechCohomology/Kunneth.lean) |
 | AbelianVarieties | 3 | [DoubleComplex/TotalCohomologyOfTranspose](TotalCohomologyOfTranspose.lean) → [LineBundleCohomology/MumfordBundleEulerCharacteristic](../../AbelianVarieties/LineBundleCohomology/MumfordBundleEulerCharacteristic.lean) |
 | Proofs | 1 | [DoubleComplex/TotalCohomologyOfLevelwiseEquivalence](TotalCohomologyOfLevelwiseEquivalence.lean) → [Algebra/DoubleComplexTotalCohomologyProduct](../../../Proofs/Algebra/DoubleComplexTotalCohomologyProduct.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

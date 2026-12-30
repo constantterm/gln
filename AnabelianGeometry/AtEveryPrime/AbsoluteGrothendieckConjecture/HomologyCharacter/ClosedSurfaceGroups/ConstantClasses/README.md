@@ -16,17 +16,54 @@ One exit from this directory is [CuspVector](CuspVector.lean), imported by [Clos
 
 [ConstantClasses/CuspVector](CuspVector.lean) → [Classes/LocalTheorem](../Classes/LocalTheorem.lean) → … 6 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [CuspVector.lean](CuspVector.lean#L216) at line 216
+## Statement of `cuspVector_of_marked_basis_atEveryPrime`
 
-~~~lean
-theorem cuspVector_of_marked_basis_atEveryPrime (hE : BasicObjectsExist₂AtEveryPrime p) (hC : CuspStatementAtEveryPrime p) : CuspVectorLinearTermPairingAtEveryPrime p := by
-~~~
+In this directory, [ConstantClasses.CuspVector](CuspVector.lean#L216) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L232) at line 232
+$$
+( \mathsf{hE} : \mathbf{N1}_{2} \mathsf{AtEveryPrime} \thinspace p )
+$$
 
-~~~lean
-theorem familyContainsLevel_of_transports_atEveryPrime (hX : BasicObjectsExist₂AtEveryPrime p) (hC : ClassesOfPointAtEveryPrime p) (hO : OneCaseStatementAtEveryPrime p) (hPr : TransportsAndPairsExistAtE…
-~~~
+- $( \mathsf{hC} : \mathbf{N2} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `BasicObjectsExist`, $\mathbf{N2}$ denotes `CuspStatementAtEveryPrime`, $\mathbf{N3}$ denotes `CuspVectorLinearTermPairingAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N3} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cuspVector_of_marked_basis_atEveryPrime
+    (hE : BasicObjectsExist₂AtEveryPrime p)
+    (hC : CuspStatementAtEveryPrime p) :
+    CuspVectorLinearTermPairingAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlanePair"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Homology<br/>Character.ClosedSurfaceGroups.ConstantClasses.CuspVector"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.Homology<br/>Character.ClosedSurfaceGroups.ConstantClasses.CuspVector"]
+    m3["OneCuspDefs"]
+    m4["LocalTheorem"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ConstantClasses.PlanePair](PlanePair.lean) · [ConstantClasses.CuspVector](CuspVector.lean) · [ConstantClasses.CuspVector](../../../../../AbsoluteGrothendieckConjecture/HomologyCharacter/ClosedSurfaceGroups/ConstantClasses/CuspVector.lean) · [ConstantClasses.OneCuspDefs](../../../CompleteCurvesLocalTheorem/ConstantClasses/OneCuspDefs.lean) · [Classes.LocalTheorem](../Classes/LocalTheorem.lean)
 
 ## Files here
 
@@ -60,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Classes | 2 | [ConstantClasses/CuspVector](CuspVector.lean) → [Classes/LocalTheorem](../Classes/LocalTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

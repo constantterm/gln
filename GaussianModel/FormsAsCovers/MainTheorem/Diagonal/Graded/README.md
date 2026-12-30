@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Diagonal/Sheaves
 
 [Graded/Main](Main.lean) → [Sheaves/LatticeQuotientLimit](../Sheaves/LatticeQuotientLimit.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L163) at line 163
+## Statement of `down_mono`
 
-~~~lean
-theorem Contacts.HasLayers.exists_passes (layers : C.HasLayers (X.self.embed '' F₀) β) (free : S.IsFree) (plain : S.IsPlain k V) (cell : IsCell F₀ β) (ranges : Ranges d b K K')
-~~~
+In this directory, [Graded.Action](Action.lean#L108) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenericFlag.lean](GenericFlag.lean#L96) at line 96
+- $\lbrace M \thinspace M^{\prime} \rbrace$
 
-~~~lean
-theorem Contacts.HasLayers.exists_flag (layers : C.HasLayers F₀ β) (free : S.IsFree) (plain : S.IsPlain K V) (tight : ∀ a ∈ F₀, IsTight a)
-~~~
+- $( l : M \le M^{\prime} )$
+
+The conclusion is
+
+$$
+T . \mathsf{down} \thinspace W \thinspace W^{\prime} \thinspace M \le T . \mathsf{down} \thinspace W \thinspace W^{\prime} \thinspace M^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem down_mono
+    {M M'}
+    (l : M ≤ M') :
+    T.down W W' M ≤ T.down W W' M'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiltrationStep"]
+    m1["Action"]
+    m2["KernelUpperBound"]
+    m3["Defs"]
+    m4["GradedPiece"]
+    m5["KoszulExactness"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Graded.FiltrationStep](FiltrationStep.lean) · [Graded.Action](Action.lean) · [Diagonal.KernelUpperBound](../KernelUpperBound.lean) · [LatticeTests.Defs](../LatticeTests/Defs.lean) · [Graded.GradedPiece](GradedPiece.lean) · [Frame.KoszulExactness](../../FarBound/Local/Frame/KoszulExactness.lean)
 
 ## Files here
 
@@ -66,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LatticeTranslates | 1 | [Graded/GradedPiece](GradedPiece.lean) → [LatticeTranslates/Main](../LatticeTranslates/Main.lean) |
 | Sheaves | 1 | [Graded/Main](Main.lean) → [Sheaves/LatticeQuotientLimit](../Sheaves/LatticeQuotientLimit.lean) |
 | ShtukaModels | 1 | [Graded/Main](Main.lean) → [ShtukaModels/FibredMatrices](../ShtukaModels/FibredMatrices.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

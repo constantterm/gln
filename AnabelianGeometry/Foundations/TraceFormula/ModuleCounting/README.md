@@ -16,17 +16,49 @@ One exit from this directory is [SumClosureProperties](SumClosureProperties.lean
 
 [ModuleCounting/SumClosureProperties](SumClosureProperties.lean) → [UnramifiedCorrespondence/DworkStatements](../../Assembly/UnramifiedCorrespondence/DworkStatements.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SumClosureProperties.lean](SumClosureProperties.lean#L79) at line 79
+## Statement of `mem_iff_exists_polynomialCoordMap`
 
-~~~lean
-theorem character_sum_closure_holds : FreeVariableSumClosure := by
-~~~
+In this directory, [ModuleCounting.CoordinateDegreeBound](CoordinateDegreeBound.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DegreeOfRationalElements.lean](DegreeOfRationalElements.lean#L131) at line 131
+- $\lbrace a \rbrace$
 
-~~~lean
-theorem isDeg_cst_zero [Finite ka] (hF : B.IsFunField ka K) (γ : GL (Fin k) K) : IsDeg (cst γ : Fam ka K k) 0 := by
-~~~
+Here $\mathbf{N1}$ denotes `PolynomialCoordMap`.
+
+The conclusion is
+
+$$
+a \in R \leftrightarrow \exists f , \mathbf{N1} \thinspace F \thinspace t \thinspace \omega \thinspace f = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_iff_exists_polynomialCoordMap
+    {a} :
+    a ∈ R ↔ ∃ f, PolynomialCoordMap F t ω f = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IdealOfRationalPoint"]
+    m1["CoordinateDegreeBound"]
+    m2["ExtensionCoordinates"]
+    m3["Part02"]
+    m4["EqualIndex"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[ModuleCounting.IdealOfRationalPoint](IdealOfRationalPoint.lean) · [ModuleCounting.CoordinateDegreeBound](CoordinateDegreeBound.lean) · [ModuleCounting.ExtensionCoordinates](ExtensionCoordinates.lean) · [BaseChange.Part02](../../Assembly/BaseChange/Part02.lean) · [ModuleCounting.EqualIndex](EqualIndex.lean)
 
 ## Files here
 
@@ -78,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GeometricSide | 2 | [ModuleCounting/DegreeOfRationalElements](DegreeOfRationalElements.lean) → [GeometricSide/Part03](../GeometricSide/Part03.lean) |
 | HeckeAlgebras | 2 | [ModuleCounting/CongruenceGroup](CongruenceGroup.lean) → [HeckeKernels/KernelTrace](../../HeckeAlgebras/HeckeKernels/KernelTrace.lean) |
 | LocalWeights | 2 | [ModuleCounting/PolynomialCoordinates](PolynomialCoordinates.lean) → [LocalWeights/IndicatorFunctions](../LocalWeights/IndicatorFunctions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

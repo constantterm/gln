@@ -16,11 +16,49 @@ One exit from this directory is [InducedMatrices](InducedMatrices.lean), importe
 
 [Induction/InducedMatrices](InducedMatrices.lean) → [Purity/MainTheorems](../../GaloisRepresentations/Purity/MainTheorems.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InducedMatrices.lean](InducedMatrices.lean#L179) at line 179
+## Statement of `blk_sub`
 
-~~~lean
-theorem PadicSections.G.FunctionFieldLanglands.inducedMatrices_holds : PadicSections.G.FunctionFieldLanglands.InducedMatrixStatement := by
-~~~
+In this directory, [Induction.InducedMatrices](InducedMatrices.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( A \thinspace B : \mathsf{Matrix} \thinspace \alpha \thinspace \beta \thinspace ( \mathsf{Matrix} \thinspace n \thinspace n \thinspace R ) )$
+
+The conclusion is
+
+$$
+\mathsf{blk} \thinspace ( A - B ) = \mathsf{blk} \thinspace A - \mathsf{blk} \thinspace B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem blk_sub
+    (A B : Matrix α β (Matrix n n R)) :
+    blk (A - B) = blk A - blk B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InductionInGroup"]
+    m1["InducedMatrices"]
+    m2["Hypotheses"]
+    m3["MainTheorems"]
+    m4["Induction"]
+    m5["Conjunctions"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[BrauerInduction.InductionInGroup](../../LFunctions/BrauerInduction/InductionInGroup.lean) · [Induction.InducedMatrices](InducedMatrices.lean) · [FunctionFieldLanglands.Hypotheses](../../Statements/FunctionFieldLanglands/Hypotheses.lean) · [Purity.MainTheorems](../../GaloisRepresentations/Purity/MainTheorems.lean) · [LocalSystems.Induction](../../EtaleCohomology/LocalSystems/Induction.lean) · [UnramifiedCorrespondence.Conjunctions](../../Assembly/UnramifiedCorrespondence/Conjunctions.lean)
 
 ## Files here
 
@@ -48,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 3 | [Induction/InducedMatrices](InducedMatrices.lean) → [Purity/MainTheorems](../../GaloisRepresentations/Purity/MainTheorems.lean) |
 | EtaleCohomology | 2 | [Induction/InducedMatrices](InducedMatrices.lean) → [LocalSystems/Induction](../../EtaleCohomology/LocalSystems/Induction.lean) |
 | Assembly | 1 | [Induction/InducedMatrices](InducedMatrices.lean) → [UnramifiedCorrespondence/Conjunctions](../../Assembly/UnramifiedCorrespondence/Conjunctions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

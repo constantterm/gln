@@ -16,17 +16,47 @@ One exit from this directory is [CycleUniqueness](CycleUniqueness.lean), importe
 
 [QuadraticFormVanishing/CycleUniqueness](CycleUniqueness.lean) → [AllJets/AuxiliaryTheorems](../AuxiliaryTheorems.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CycleUniqueness.lean](CycleUniqueness.lean#L18) at line 18
+## Statement of `formUniqueness_of_generatorsExist_atEveryPrime`
 
-~~~lean
-theorem formUniqueness_of_generatorsExist_atEveryPrime (hGEN : GenericOrGeneratorStatementAtEveryPrime p) : AuxiliaryLinearStatementAtEveryPrime p := by
-~~~
+In this directory, [QuadraticFormVanishing.CycleUniqueness](CycleUniqueness.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L18) at line 18
+- $( \mathsf{hGEN} : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem degreeTwoFormVanishes_of_generatorsExist_atEveryPrime (hTA : SenOperatorBasicFactsAtEveryPrime p) (hGEN : GenericOrGeneratorStatementAtEveryPrime p) (hNRM : FunctionNormBoundAtEveryPrime p) (wea…
-~~~
+Here $\mathbf{N1}$ denotes `GenericOrGeneratorStatementAtEveryPrime`, $\mathbf{N2}$ denotes `AuxiliaryLinearStatementAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem formUniqueness_of_generatorsExist_atEveryPrime
+    (hGEN : GenericOrGeneratorStatementAtEveryPrime p) :
+    AuxiliaryLinearStatementAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FunctionStatements"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>AllJets.QuadraticFormVanishing.CycleUniqueness"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>AllJets.QuadraticFormVanishing.CycleUniqueness"]
+    m3["AuxiliaryTheorems"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[AllJets.FunctionStatements](../FunctionStatements.lean) · [QuadraticFormVanishing.CycleUniqueness](CycleUniqueness.lean) · [QuadraticFormVanishing.CycleUniqueness](../../../../AbsoluteGrothendieckConjecture/AllJets/QuadraticFormVanishing/CycleUniqueness.lean) · [AllJets.AuxiliaryTheorems](../AuxiliaryTheorems.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AuxiliaryTheorems.lean | 2 | [QuadraticFormVanishing/CycleUniqueness](CycleUniqueness.lean) → [AllJets/AuxiliaryTheorems](../AuxiliaryTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

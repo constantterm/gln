@@ -16,17 +16,45 @@ One exit from this directory is [Content](Content.lean), imported by [ConverseTh
 
 [ShearAverage/Content](Content.lean) → [Family/ShearAverage](../ShearAverage.lean) → … 11 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [Content.lean](Content.lean#L109) at line 109
+## Statement of `good_iff`
 
-~~~lean
-theorem content_le_bigQ (hψ : IsChar p₀ ψ) {K : ℕ} (hK : 1 ≤ K) (hn : 2 * r < n) : ∀ᶠ D : ℝ in Filter.atTop,
-~~~
+In this directory, [ShearAverage.Unfolding](Unfolding.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Unfolding.lean](Unfolding.lean#L263) at line 263
+- $\lbrace a : G \thinspace k \thinspace n \rbrace$
 
-~~~lean
-theorem tame_sharp : ∃ C ≥ (0 : ℝ), ∀ y ≥ 0, ∀ (F : G k n → ℂ) (d : ℕ) (A : ℝ), IsSmooth F →
-~~~
+The conclusion is
+
+$$
+\mathsf{Good} \thinspace \psi \thinspace Y \thinspace a \leftrightarrow \forall p \in \mathsf{kind} \thinspace \psi \thinspace Y \thinspace a , p . 2 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem good_iff
+    {a : G k n} :
+    Good ψ Y a ↔ ∀ p ∈ kind ψ Y a, p.2 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Unfolding"]
+    m2["Chains"]
+    m3["ShearAverage"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ShearAverage.Basic](Basic.lean) · [ShearAverage.Unfolding](Unfolding.lean) · [ShearAverage.Chains](Chains.lean) · [Family.ShearAverage](../ShearAverage.lean)
 
 ## Files here
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ShearAverage.lean | 2 | [ShearAverage/Content](Content.lean) → [Family/ShearAverage](../ShearAverage.lean) |
 | PartialPeriods | 1 | [ShearAverage/Support](Support.lean) → [PartialPeriods/Additivity](../PartialPeriods/Additivity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

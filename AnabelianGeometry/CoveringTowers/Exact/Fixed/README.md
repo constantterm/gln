@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Exact/Classes/Ma
 
 [Fixed/Main](Main.lean) → [Classes/Main](../Classes/Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L26) at line 26
+## Statement of `cochainAction_mem`
 
-~~~lean
-theorem fixedStep (h : Setting ρ Φ) : FixedStep ρ Φ := fun e he => by
-~~~
+In this directory, [Fixed.Corestriction](Corestriction.lean#L127) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Integral.lean](Integral.lean#L119) at line 119
+- $( e : E )$
 
-~~~lean
-theorem exists_avoids {e : Φ.group} (hfin : HasFiniteCoinvariants (act e : Module.End (ZMod p) (DualModule Φ)))
-~~~
+Here $\mathbf{N1}$ denotes `regularCocycles`.
+
+The conclusion is
+
+$$
+\forall z \in \mathbf{N1} \thinspace p \thinspace U \thinspace W , \mathsf{cochainAction} \thinspace p \thinspace U \thinspace W \thinspace e \thinspace z \in \mathbf{N1} \thinspace p \thinspace U \thinspace W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cochainAction_mem
+    (e : E) :
+    ∀ z ∈ regularCocycles p U W, cochainAction p U W e z ∈ regularCocycles p U W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Preliminaries"]
+    m1["Corestriction"]
+    m2["FixedVectors"]
+    m3["Characters"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Fixed.Preliminaries](Preliminaries.lean) · [Fixed.Corestriction](Corestriction.lean) · [Surface.FixedVectors](../../Surface/FixedVectors.lean) · [Basic.Characters](../Basic/Characters.lean) · [Fixed.Main](Main.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Classes | 1 | [Fixed/Main](Main.lean) → [Classes/Main](../Classes/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

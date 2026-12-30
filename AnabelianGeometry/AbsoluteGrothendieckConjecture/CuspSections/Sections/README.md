@@ -16,17 +16,48 @@ One exit from this directory is [TwistedAction](TwistedAction.lean), imported by
 
 [Sections/TwistedAction](TwistedAction.lean) → [ClosedSurfaceGroups/InertiaReduction](../../ClosedSurfaceGroups/InertiaReduction.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TwistedAction.lean](TwistedAction.lean#L18) at line 18
+## Statement of `sectionAtConjugateCusp_holds`
 
-~~~lean
-theorem hypothesesPassToTwist_holds : HypothesesPassToTwist p := by
-~~~
+In this directory, [Sections.CocycleTwist](CocycleTwist.lean#L23) gives the following theorem. Section variables and instances remain in scope.
 
-From [CocycleTwist.lean](CocycleTwist.lean#L23) at line 23
+Here $\mathbf{N1}$ denotes `SectionAtConjugateCusp`.
 
-~~~lean
-theorem sectionAtConjugateCusp_holds : SectionAtConjugateCusp p := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sectionAtConjugateCusp_holds :
+    SectionAtConjugateCusp p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SemidirectProduct"]
+    m1["CocycleTwist"]
+    m2["Main"]
+    m3["CompatiblePairsTopology"]
+    m4["InertiaReduction"]
+    m5["Implications"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Sections.SemidirectProduct](SemidirectProduct.lean) · [Sections.CocycleTwist](CocycleTwist.lean) · [InertiaProjectivity.Main](../../InertiaProjectivity/Main.lean) · [SurfaceGroupLift.CompatiblePairsTopology](../../InertiaProjectivity/SurfaceGroupLift/CompatiblePairsTopology.lean) · [ClosedSurfaceGroups.InertiaReduction](../../ClosedSurfaceGroups/InertiaReduction.lean) · [Assembly.Implications](../Assembly/Implications.lean)
 
 ## Files here
 
@@ -60,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | UniformWeights | 3 | [Sections/Centralizer](Centralizer.lean) → [TwistedJets/Main](../../UniformWeights/TwistedJets/Main.lean) |
 | ClosedSurfaceGroups | 2 | [Sections/CocycleTwist](CocycleTwist.lean) → [ClosedSurfaceGroups/InertiaReduction](../../ClosedSurfaceGroups/InertiaReduction.lean) |
 | AtEveryPrime | 1 | [Sections/TwistedAction](TwistedAction.lean) → [Sections/TwistedAction](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/CuspSections/Sections/TwistedAction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

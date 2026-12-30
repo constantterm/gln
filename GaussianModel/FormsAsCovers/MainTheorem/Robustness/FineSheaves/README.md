@@ -16,17 +16,49 @@ One exit from this directory is [NormBounds](NormBounds.lean), imported by [Squa
 
 [FineSheaves/NormBounds](NormBounds.lean) → [FactorSteps/PolarisationChange](../../FarBound/Wild/Square/FactorSteps/PolarisationChange.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [NormBounds.lean](NormBounds.lean#L40) at line 40
+## Statement of `mem_special`
 
-~~~lean
-theorem exists_bounded (k : IsShtukas X₀ χ) (Θ : Thetas n) (f : X₀.Hom X π) (F : Robustness.Factor X) (M0 : 0 < M) (b0 : 0 < b) :
-~~~
+In this directory, [FineSheaves.GoodFactorHypotheses](GoodFactorHypotheses.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FullNorm.lean](FullNorm.lean#L31) at line 31
+- $( g : \mathsf{Special} \thinspace n )$
 
-~~~lean
-theorem HasFull.hasNorm {l : Filter I} {p : I → Deg H} {t b} (k : HasFull X l p t b) (w K : ℝ) : ∀ᶠ i in l, ∀ ⦃h : Deg H⦄, IsAmple (X.self.all.rich H) h → Diagonal.IsLarge h.1 →
-~~~
+The conclusion is
+
+$$
+\mathsf{resGL} \thinspace n \thinspace g . \mathsf{toGL} \in \mathsf{Blur} . \mathsf{True} . \mathsf{special} \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_special
+    (g : Special n) :
+    resGL n g.toGL ∈ Blur.True.special n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TranslateDifference"]
+    m1["GoodFactorHypotheses"]
+    m2["RoundBase"]
+    m3["TestRayHypotheses"]
+    m4["SlowerModelLevels"]
+    m5["HodgeBound"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[FineSheaves.TranslateDifference](TranslateDifference.lean) · [FineSheaves.GoodFactorHypotheses](GoodFactorHypotheses.lean) · [TotalSpace.RoundBase](../Assembly/TotalSpace/RoundBase.lean) · [FineSheaves.TestRayHypotheses](TestRayHypotheses.lean) · [SideComparison.SlowerModelLevels](../SideComparison/SlowerModelLevels.lean) · [RankReadings.HodgeBound](../../FarBound/Wild/Square/RankReadings/HodgeBound.lean)
 
 ## Subdirectories
 
@@ -79,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PiecesTheorem | 3 | [FineSheaves/NormBounds](NormBounds.lean) → [GeometricRank/HodgeBound](../../PiecesTheorem/StrongRank/GeometricRank/HodgeBound.lean) |
 | Covers | 2 | [FineSheaves/InteriorLengths](InteriorLengths.lean) → [Covers/InteriorBetweenRows](../Covers/InteriorBetweenRows.lean) |
 | RankFunctions | 2 | [FineSheaves/Defs](Defs.lean) → [RankFunctions/CoverRanks](../RankFunctions/CoverRanks.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

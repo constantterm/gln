@@ -16,17 +16,50 @@ One exit from this directory is [Defs](Defs.lean), imported by [AllRanks/LabelsA
 
 [Field/Defs](Defs.lean) → [LabelsAndSlopes/LatticesOverField](../../LabelsAndSlopes/LatticesOverField.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L138) at line 138
+## Statement of `frame_den`
 
-~~~lean
-theorem frame_unique {g : GL (Fin n) ℝ} {l : GL (Fin n) Zhat} {β : GL (Fin n) ℚ} (m : .mk g.1 0 0 ∈ U.box)
-~~~
+In this directory, [Field.Defs](Defs.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basis.lean](Basis.lean#L107) at line 107
+- $( U : \mathsf{Chart} \thinspace n \thinspace N )$
 
-~~~lean
-theorem exists_small : ∃ D C : ℕ, D ≠ 0 ∧ ∀ {b : Box n} {x : Coord n} {ρ}, x ∈ b → x.Over ρ → Integral ρ → ∃ β : GL (Fin n) ℚ,
-~~~
+- $( i \thinspace j )$
+
+The conclusion is
+
+$$
+\exists m : \mathbb{Z} , \mathsf{fieldLevel} \thinspace n \cdot U . \mathsf{frame} . 1 \thinspace i \thinspace j = m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem frame_den
+    (U : Chart n N)
+    (i j) :
+    ∃ m : ℤ, fieldLevel n * U.frame.1 i j = m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Unique"]
+    m1["Defs"]
+    m2["LatticesOverField"]
+    m3["AdmissibleFunction"]
+    m4["AtomAction"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Field.Unique](Unique.lean) · [Field.Defs](Defs.lean) · [LabelsAndSlopes.LatticesOverField](../../LabelsAndSlopes/LatticesOverField.lean) · [Zeros.AdmissibleFunction](../../Zeros/AdmissibleFunction.lean) · [GeneratingSeries.AtomAction](../../GeneratingSeries/AtomAction.lean)
 
 ## Files here
 
@@ -61,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LabelsAndSlopes | 3 | [Field/Defs](Defs.lean) → [LabelsAndSlopes/LatticesOverField](../../LabelsAndSlopes/LatticesOverField.lean) |
 | GeneratingSeries | 2 | [Field/Defs](Defs.lean) → [GeneratingSeries/AtomAction](../../GeneratingSeries/AtomAction.lean) |
 | Zeros | 1 | [Field/Defs](Defs.lean) → [Zeros/AdmissibleFunction](../../Zeros/AdmissibleFunction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

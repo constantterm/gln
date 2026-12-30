@@ -16,17 +16,61 @@ One exit from this directory is [GlobalPower](GlobalPower.lean), imported by [Cu
 
 [KummerCover/GlobalPower](GlobalPower.lean) → [PrimePowerClasses/Main](../PrimePowerClasses/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GlobalPower.lean](GlobalPower.lean#L11) at line 11
+## Statement of `unit_val`
 
-~~~lean
-theorem powerOfRootExponentsZero_of (h0 : M0) (h2 : M2) (h4 : M4) (h7 : M7) : PowerOfRootExponentsZero := by
-~~~
+In this directory, [KummerCover.PlaceRestriction](PlaceRestriction.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PlaceValuations.lean](PlaceValuations.lean#L42) at line 42
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem valuation_top_apply_eq_one {L : Type} [Field L] {x : L} (hx : x ≠ 0) :
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $( V : \mathbf{N1} \thinspace K )$
+
+- $\lbrace x : V \rbrace$
+
+- $( \mathsf{hx} : \mathsf{IsUnit} \thinspace x )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+( x : K ) \ne 0 \land ( x : K )^{-1} \in V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unit_val
+    {K : Type}
+    [Field K]
+    (V : ValuationSubring K)
+    {x : V}
+    (hx : IsUnit x) :
+    (x : K) ≠ 0 ∧ (x : K)⁻¹ ∈ V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ValueAtPlace"]
+    m1["PlaceRestriction"]
+    m2["Constants"]
+    m3["Exchange"]
+    m4["RootOfUnity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[KummerCover.ValueAtPlace](ValueAtPlace.lean) · [KummerCover.PlaceRestriction](PlaceRestriction.lean) · [CurveModels.Constants](../../Statements/CurveModels/Constants.lean) · [Transcendence.Exchange](../../FieldTheory/Transcendence/Exchange.lean) · [KummerCover.RootOfUnity](RootOfUnity.lean)
 
 ## Files here
 
@@ -65,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [KummerCover/Main](Main.lean) → [ConstantBaseChange/FromChoice](../../Assembly/ConstantBaseChange/FromChoice.lean) |
 | FieldTheory | 1 | [KummerCover/PlaceValuations](PlaceValuations.lean) → [GaloisHomomorphism/InertiaFixesRoots](../../FieldTheory/GaloisHomomorphism/InertiaFixesRoots.lean) |
 | PrimePowerClasses | 1 | [KummerCover/GlobalPower](GlobalPower.lean) → [PrimePowerClasses/Main](../PrimePowerClasses/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

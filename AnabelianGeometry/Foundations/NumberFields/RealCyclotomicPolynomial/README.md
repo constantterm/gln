@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CurveMo
 
 [RealCyclotomicPolynomial/Main](Main.lean) → [CurveModels/Main](../../Assembly/CurveModels/Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `P_monic`
 
-~~~lean
-theorem MP_of (hG1 : PadicSections.G.SectionDatumSenTheory.G1) : CyclotomicMinimalPolynomial := by
-~~~
+In this directory, [RealCyclotomicPolynomial.CyclotomicSum](CyclotomicSum.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ReciprocalLift.lean](ReciprocalLift.lean#L34) at line 34
+- $( t \thinspace e : \mathbb{N} )$
 
-~~~lean
-theorem low {K L : Type} [Field K] [Field L] [Algebra K L] (f : K[X]) (hf : f.Monic) (θ : L) (hθ : θ ≠ 0) :
-~~~
+- $( \mathsf{he} : 1 \le e )$
+
+The conclusion is
+
+$$
+( P \thinspace ( t + 1 ) \thinspace e ) . \mathsf{Monic} \land ( P \thinspace ( t + 1 ) \thinspace e ) . \mathsf{natDegree} = e \cdot ( t + 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem P_monic
+    (t e : ℕ)
+    (he : 1 ≤ e) :
+    (P (t + 1) e).Monic ∧ (P (t + 1) e).natDegree = e * (t + 1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CyclotomicSum"]
+    m1["ReciprocalLift"]
+    m2["Main"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[RealCyclotomicPolynomial.CyclotomicSum](CyclotomicSum.lean) · [RealCyclotomicPolynomial.ReciprocalLift](ReciprocalLift.lean) · [RealCyclotomicPolynomial.Main](Main.lean)
 
 ## Files here
 
@@ -53,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [RealCyclotomicPolynomial/Main](Main.lean) → [CurveModels/Main](../../Assembly/CurveModels/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [CharacterMainCon
 
 [FlippedTypes/Main](Main.lean) → [CriticalTwists/Coefficients](../../CriticalTwists/Coefficients.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L29) at line 29
+## Statement of `mem_D`
 
-~~~lean
-theorem exists_coefficientRing_ultrapower (E : IntermediateField ℚ_[p] (PadicAlgCl p)) [FiniteDimensional ℚ_[p] E] :
-~~~
+In this directory, [FlippedTypes.FiniteOrderSequences](FiniteOrderSequences.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ZetaForm/Zeta.lean](ZetaForm/Zeta.lean#L26) at line 26
+- $\lbrace g \rbrace$
 
-~~~lean
-theorem hasZeta {𝒜} (rich : Aux.Rich K 𝒜) (h : IsFlip t star) (hK : t.Over K) (fixed : IsFixedField K.toSubgroup) {fr : Frame t K} (z : P.Roots p) {L : MixedPrime fr → Leg p}
-~~~
+The conclusion is
+
+$$
+g \in ( \mathsf{fr} . \mathsf{place} \thinspace i ) . D \leftrightarrow \exists s , \mathsf{dc} \thinspace \mathsf{fr} \thinspace i \thinspace s = g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_D
+    {g} :
+    g ∈ (fr.place i).D ↔ ∃ s, dc fr i s = g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["FiniteOrderSequences"]
+    m2["DualExponential<br/>Continuity"]
+    m3["Measures"]
+    m4["FiniteOrderValues"]
+    m5["AlgebraicSequences"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FlippedTypes.Statement](Statement.lean) · [FlippedTypes.FiniteOrderSequences](FiniteOrderSequences.lean) · [FlippedTypes.DualExponentialContinuity](DualExponentialContinuity.lean) · [LimitFields.Measures](../../../SelmerGroups/LimitFields/Measures.lean) · [FlippedTypes.FiniteOrderValues](FiniteOrderValues.lean) · [CriticalTwists.AlgebraicSequences](../../CriticalTwists/AlgebraicSequences.lean)
 
 ## Subdirectories
 
@@ -92,5 +124,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CriticalTwists | 5 | [FlippedTypes/Main](Main.lean) → [CriticalTwists/Coefficients](../../CriticalTwists/Coefficients.lean) |
 | HolomorphicIdentity | 4 | [ZetaForm/DeterminantForms](ZetaForm/DeterminantForms.lean) → [HolomorphicIdentity/Epsilon](../../HolomorphicIdentity/Epsilon.lean) |
 | MixedTypes | 4 | [FlippedTypes/FiniteOrderValues](FiniteOrderValues.lean) → [MixedTypes/ExponentOneCase](../../MixedTypes/ExponentOneCase.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

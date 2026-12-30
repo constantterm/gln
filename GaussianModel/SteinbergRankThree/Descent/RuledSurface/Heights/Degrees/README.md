@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [RuledSurface/Hei
 
 [Degrees/Main](Main.lean) → [Heights/Main](../Main.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L22) at line 22
+## Statement of `pullClass_apply`
 
-~~~lean
-theorem Flow.IsNull.exists_height (h : Φ.IsNull N) (s : Variety.Semicontinuous N) (pads : HasPads N) : ∃ h : Height B.V.const B.V.field, Measures h N ∧
-~~~
+In this directory, [Degrees.ConstantFactor](ConstantFactor.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConstantFactor.lean](ConstantFactor.lean#L18) at line 18
+- $\lbrace \varphi : \mathsf{Hom} \thinspace \Omega \thinspace \Omega^{\prime} \rbrace$
 
-~~~lean
-theorem spectator_le {P : Ω.Sub ι → Prop} {t : Ω.Sub ι → ℝ} (H : ∀ X, P X → m ≤ t X + u * exc X Y + v * exc Y X) (x : P X) (u0 : 0 ≤ u) (v0 : 0 ≤ v)
-~~~
+- $\lbrace P : \mathsf{Class} \thinspace \Omega^{\prime} \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{pullClass} \thinspace \varphi \thinspace P \thinspace X \leftrightarrow P \thinspace ( \varphi \thinspace X )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pullClass_apply
+    {φ : Hom Ω Ω'}
+    {P : Class Ω'} :
+    pullClass φ P X ↔ P (φ X)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cost"]
+    m1["ConstantFactor"]
+    m2["Preheight"]
+    m3["Poles"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Slopes.Cost](../../../../../RankTwo/BaseChange/Slopes/Cost.lean) · [Degrees.ConstantFactor](ConstantFactor.lean) · [Degrees.Preheight](Preheight.lean) · [Heights.Poles](../Poles.lean)
 
 ## Files here
 
@@ -62,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 1 | [Degrees/Main](Main.lean) → [Heights/Main](../Main.lean) |
 | Poles.lean | 1 | [Degrees/ConstantFactor](ConstantFactor.lean) → [Heights/Poles](../Poles.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,55 @@ One exit from this directory is [CentralLiftInfiniteIndex](CentralLiftInfiniteIn
 
 [InfiniteIndexFreeness/CentralLiftInfiniteIndex](CentralLiftInfiniteIndex.lean) → [ProPTree/EdgelessGraph](../../NodalCurves/ProPTree/EdgelessGraph.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CentralLiftInfiniteIndex.lean](CentralLiftInfiniteIndex.lean#L62) at line 62
+## Statement of `fr_exit`
 
-~~~lean
-theorem exists_central_lift_of_infinite_index {g : ℕ} {a b : Fin g → (⊤ : Subgroup F)} (hP : ProP p F) (hS : SurfSys p ⊤ g a b)
-~~~
+In this directory, [InfiniteIndexFreeness.FrattiniDescent](FrattiniDescent.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Freeness.lean](Freeness.lean#L7) at line 7
+- $( \mathsf{hP} : \mathsf{ProP} \thinspace p \thinspace F )$
 
-~~~lean
-theorem fr_free_main : AbsoluteGrothendieck.ProPTreeDecomposition.FreenessStep p := by
-~~~
+- $\lbrace x : F \rbrace$
+
+- $( \mathsf{hx} : x \ne 1 )$
+
+Here $\mathbf{N1}$ denotes `fr_W`.
+
+The conclusion is
+
+$$
+\exists j , x \notin \mathbf{N1} \thinspace p \thinspace F \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fr_exit
+    (hP : ProP p F)
+    {x : F}
+    (hx : x ≠ 1) :
+    ∃ j, x ∉ fr_W p F j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrattiniSeries"]
+    m1["FrattiniDescent"]
+    m2["FrattiniAutomorphisms"]
+    m3["Primitivity"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[InfiniteIndexFreeness.FrattiniSeries](FrattiniSeries.lean) · [InfiniteIndexFreeness.FrattiniDescent](FrattiniDescent.lean) · [ProPAutomorphisms.FrattiniAutomorphisms](../../SenOperatorSurfaceGroup/ProPAutomorphisms/FrattiniAutomorphisms.lean) · [InfiniteIndexFreeness.Primitivity](Primitivity.lean) · [Cofinality.Main](../../TransportRankOne/Cofinality/Main.lean)
 
 ## Files here
 
@@ -68,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NodalDataConverse | 2 | [InfiniteIndexFreeness/CentralLiftInfiniteIndex](CentralLiftInfiniteIndex.lean) → [Assembly/PathsFiniteImages](../../NodalDataConverse/Assembly/PathsFiniteImages.lean) |
 | ClosedProPNodal | 1 | [InfiniteIndexFreeness/CentralLiftInfiniteIndex](CentralLiftInfiniteIndex.lean) → [VertexGroupInjectivity/InfiniteIndexProjective](../../ClosedProPNodal/VertexGroupInjectivity/InfiniteIndexProjective.lean) |
 | ClosedSurfaceGroups | 1 | [InfiniteIndexFreeness/Primitivity](Primitivity.lean) → [ClosedSurfaceGroups/GraphOfGroupsReduction](../../ClosedSurfaceGroups/GraphOfGroupsReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

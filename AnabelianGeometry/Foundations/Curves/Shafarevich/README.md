@@ -16,17 +16,56 @@ One exit from this directory is [RankOneClosure](RankOneClosure.lean), imported 
 
 [Shafarevich/RankOneClosure](RankOneClosure.lean) → [Prym/SpecialiseInertia](../../../ReciprocityLaw/Prym/SpecialiseInertia.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RankOneClosure.lean](RankOneClosure.lean#L47) at line 47
+## Statement of `lt_one_iff`
 
-~~~lean
-theorem closedRk1_of_ne_top (u : ValuationSubring (AlgebraicClosure K)) (hu : u ≠ ⊤) : ClosedRk1 (AlgebraicClosure K) u := by
-~~~
+In this directory, [Shafarevich.ResidueFieldMap](ResidueFieldMap.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L84) at line 84
+- $\lbrace F : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem isomorphicReductionsFiniteSet_holds : PadicSections.G.ShafarevichCurves.IsomorphicReductionsFiniteSet := by
-~~~
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $( B : \mathbf{N1} \thinspace F )$
+
+- $( x : F )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+B . \mathsf{valuation} \thinspace x \lt 1 \leftrightarrow ( x = 0 \lor x^{-1} \notin B )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lt_one_iff
+    {F : Type}
+    [Field F]
+    (B : ValuationSubring F)
+    (x : F) :
+    B.valuation x < 1 ↔ (x = 0 ∨ x⁻¹ ∉ B)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["ResidueFieldMap"]
+    m2["Main"]
+    m3["Part03"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Shafarevich.Statement](Statement.lean) · [Shafarevich.ResidueFieldMap](ResidueFieldMap.lean) · [Unfolding.Main](../../AutomorphicForms/Unfolding/Main.lean) · [AdelicFourier.Part03](../../HarmonicAnalysis/AdelicFourier/Part03.lean)
 
 ## Files here
 
@@ -73,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FundamentalGroups | 2 | [Shafarevich/IsomorphicReductions](IsomorphicReductions.lean) → [UnramifiedTowers/MaximalUnramifiedExtension](../../FundamentalGroups/UnramifiedTowers/MaximalUnramifiedExtension.lean) |
 | AutomorphicForms | 1 | [Shafarevich/ResidueFieldMap](ResidueFieldMap.lean) → [Unfolding/Main](../../AutomorphicForms/Unfolding/Main.lean) |
 | HarmonicAnalysis | 1 | [Shafarevich/ResidueFieldMap](ResidueFieldMap.lean) → [AdelicFourier/Part03](../../HarmonicAnalysis/AdelicFourier/Part03.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

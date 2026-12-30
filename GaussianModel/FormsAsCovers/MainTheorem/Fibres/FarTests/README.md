@@ -16,17 +16,47 @@ One exit from this directory is [ProfileTests](ProfileTests.lean), imported by [
 
 [FarTests/ProfileTests](ProfileTests.lean) → [MainTheorem/Defs](../../MainTheorem/Defs.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ProfileTests.lean](ProfileTests.lean#L72) at line 72
+## Statement of `Fits.nonneg`
 
-~~~lean
-theorem exists_flight (lift : Lifting X X' ρ) (factors : FactorBandData.AreFactors pr (w.σ ∘ ρ) (w.l.map fun x => (x.1 ∘ ρ, x.2)) (w.spare.map (· ∘ ρ)))
-~~~
+In this directory, [FarTests.WallDomination](WallDomination.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrameRules.lean](FrameRules.lean#L67) at line 67
+- $\lbrace G \rbrace$
 
-~~~lean
-theorem TowerBands.isProfile_window (B : TowerBands Fr S pr) (e y) : B.IsProfile (|y| + 1) fun z => (∫ t, R.window e t)⁻¹ * R.window e ((Close.flow Λ).pos z - y) := by
-~~~
+The conclusion is
+
+$$
+\mathsf{Fits} \thinspace G \thinspace u \to 0 \le G
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Fits.nonneg
+    {G} :
+    Fits G u → 0 ≤ G
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TameSheaves"]
+    m1["WallDomination"]
+    m2["NarrowWideBands"]
+    m3["FactorBands"]
+    m4["WallBounds"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[FarTests.TameSheaves](TameSheaves.lean) · [FarTests.WallDomination](WallDomination.lean) · [FarTests.NarrowWideBands](NarrowWideBands.lean) · [FarTests.FactorBands](FactorBands.lean) · [Factors.WallBounds](../../Boundary/Factors/WallBounds.lean)
 
 ## Files here
 
@@ -85,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Boundary | 6 | [FarTests/WallDomination](WallDomination.lean) → [Factors/WallBounds](../../Boundary/Factors/WallBounds.lean) |
 | FarBound | 6 | [FarTests/Lines](Lines.lean) → [GoodPrime/FibreTests](../../FarBound/LongSheaves/GoodPrime/FibreTests.lean) |
 | Robustness | 5 | [FarTests/AmpleDegree](AmpleDegree.lean) → [HodgeBound/FiniteTest](../../Robustness/HodgeBound/FiniteTest.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

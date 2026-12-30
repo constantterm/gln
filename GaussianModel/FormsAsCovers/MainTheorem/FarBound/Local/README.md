@@ -16,17 +16,49 @@ One exit from this directory is [Subquotient/Boxes/Majorant/Flat](Subquotient/Bo
 
 [Majorant/Flat](Subquotient/Boxes/Majorant/Flat.lean) → [MonomialFiltrations/TorusHypotheses](../LongSheaves/MonomialFiltrations/TorusHypotheses.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Subquotient/Boxes/Majorant/Flat.lean](Subquotient/Boxes/Majorant/Flat.lean#L36) at line 36
+## Statement of `even_or_odd`
 
-~~~lean
-theorem isTamed_ball {Q Q' : Type} [Divisors Q'] {i : 𝓞 (Fld n)} (hi : i * i = -1) (two : fdeg n = 2) {K : Infinity.Patch.Complexify (base n) 1} (rot : K.rot = GraphBandOrders.acting (base n) i)
-~~~
+In this directory, [Local.GenericRanks](GenericRanks.lean#L84) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Subquotient/Thickening/CornerModule.lean](Subquotient/Thickening/CornerModule.lean#L78) at line 78
+- $( t : \mathsf{Site} )$
 
-~~~lean
-theorem IsMiddle.exists_spot {A g c} (m : IsMiddle B H π A g c) (cv : IsConvex H) (large : IsLarge H) (small : θ ∈ Set.Ioc 0 1) {j b : ℕ} (one : 1 ≤ b)
-~~~
+The conclusion is
+
+$$
+t \in \mathsf{range} \thinspace \mathsf{even} \lor t \in \mathsf{range} \thinspace \mathsf{odd}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem even_or_odd
+    (t : Site) :
+    t ∈ range even ∨ t ∈ range odd
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LatticeWords"]
+    m1["GenericRanks"]
+    m2["Rank"]
+    m3["PureLifting"]
+    m4["ApproximateLatticeBasis"]
+    m5["Lattices"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Local.LatticeWords](LatticeWords.lean) · [Local.GenericRanks](GenericRanks.lean) · [Spaces.Rank](../../../../Ramanujan/Field/Spaces/Rank.lean) · [Thickening.PureLifting](Subquotient/Thickening/PureLifting.lean) · [Frame.ApproximateLatticeBasis](Frame/ApproximateLatticeBasis.lean) · [Words.Lattices](../Words/Lattices.lean)
 
 ## Subdirectories
 
@@ -70,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Cone | 8 | [Line/Retraction](Line/Retraction.lean) → [Cone/ContractedRing](../Cone/ContractedRing.lean) |
 | Wild | 8 | [Boxes/CellWords](Subquotient/Boxes/CellWords.lean) → [Base/LinkedModels](../Wild/Base/LinkedModels.lean) |
 | PiecesTheorem | 7 | [Shifts/Main](Line/Shifts/Main.lean) → [RankAgreement/GroundRingAxes](../../PiecesTheorem/StrongRank/RankAgreement/GroundRingAxes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

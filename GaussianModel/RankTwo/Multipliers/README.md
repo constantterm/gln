@@ -16,17 +16,49 @@ One exit from this directory is [CentresAndBalls](CentresAndBalls.lean), importe
 
 [Multipliers/CentresAndBalls](CentresAndBalls.lean) → [HybridCorrelationCriterion/Defs](../HybridCorrelationCriterion/Defs.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [CentresAndBalls.lean](CentresAndBalls.lean#L60) at line 60
+## Statement of `le_def`
 
-~~~lean
-theorem le_def {B B' : Ball} : B ≤ B' ↔ B.members ≤ B'.members ∧ B'.radius ≤ B.radius := .rfl
-~~~
+In this directory, [Multipliers.CentresAndBalls](CentresAndBalls.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L20) at line 20
+- $\lbrace B \thinspace B^{\prime} : \mathsf{Ball} \rbrace$
 
-~~~lean
-theorem eventually_term (O : Origin K) (e : K.Hom F) {a D} {c : ℝ} (n : Nef (a, D)) (n' : Nef (a, -D)) (c0 : 0 < c) : ∃ C : ℕ, ∀ᶠ b : ℕ in atTop, ∃ ε > 0,
-~~~
+The conclusion is
+
+$$
+B \le B^{\prime} \leftrightarrow B . \mathsf{members} \le B^{\prime} . \mathsf{members} \land B^{\prime} . \mathsf{radius} \le B . \mathsf{radius}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_def
+    {B B' : Ball} :
+    B ≤ B' ↔ B.members ≤ B'.members ∧ B'.radius ≤ B.radius
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GroundField"]
+    m1["CentresAndBalls"]
+    m2["FatPointMass.Defs"]
+    m3["Multipliers.Defs"]
+    m4["Balls.Defs"]
+    m5["FlagProduct"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[BaseChange.GroundField](../BaseChange/GroundField.lean) · [Multipliers.CentresAndBalls](CentresAndBalls.lean) · [FatPointMass.Defs](../FatPointMass/Defs.lean) · [Multipliers.Defs](Defs.lean) · [Balls.Defs](Balls/Defs.lean) · [Generic.FlagProduct](Balls/Generic/FlagProduct.lean)
 
 ## Subdirectories
 
@@ -72,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FatPointMass | 7 | [Jets/FatPointExistence](Jets/FatPointExistence.lean) → [FatDiagonals/Defs](../FatPointMass/FatDiagonals/Defs.lean) |
 | SignComparison | 6 | [Multipliers/Main](Main.lean) → [AlgebraicClasses/NonOrthogonality](../SignComparison/AlgebraicClasses/NonOrthogonality.lean) |
 | Algebraicity | 2 | [Multipliers/Defs](Defs.lean) → [Algebraicity/Assembly](../Algebraicity/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

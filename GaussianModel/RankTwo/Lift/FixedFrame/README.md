@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [RankTwo/Lift/Mai
 
 [FixedFrame/Main](Main.lean) → [Lift/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L39) at line 39
+## Statement of `facts`
 
-~~~lean
-theorem hasFixed (twisted : HasTwisted 𝓛) (bases : 𝓛.HasBases) (frames : 𝓛.HasFrames) (links : 𝓛.HasMultipliers) (seeds : 𝓛.HasSeeds) (lo : 𝓛.lo ≤ 0)
-~~~
+In this directory, [FixedFrame.RelationsAndHulls](RelationsAndHulls.lean#L122) gives the following theorem. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L13) at line 13
+The conclusion is
 
-~~~lean
-structure Form.Is (F : Form 𝓛) (D : Sys (Fun E)) (s : Multiset Member) : Prop where
-~~~
+$$
+N . \mathsf{Valid} \land N^{\prime} . \mathsf{Valid} \land N^{\prime} . \mathsf{sites} = N . \mathsf{sites}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem facts :
+    N.Valid ∧ N'.Valid ∧ N'.sites = N.sites
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FixedFrame.Basic"]
+    m1["RelationsAndHulls"]
+    m2["Links.Basic"]
+    m3["GeneralEquations"]
+    m4["ApproximateFrameBound"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[FixedFrame.Basic](Basic.lean) · [FixedFrame.RelationsAndHulls](RelationsAndHulls.lean) · [Links.Basic](../../Heights/Frames/Links/Basic.lean) · [FixedFrame.GeneralEquations](GeneralEquations.lean) · [FixedFrame.ApproximateFrameBound](ApproximateFrameBound.lean)
 
 ## Files here
 
@@ -75,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | NearModule | 3 | [FixedFrame/Defs](Defs.lean) → [PaddingEmbedding/Defs](../NearModule/Ruzsa/PaddingEmbedding/Defs.lean) |
 | Main.lean | 1 | [FixedFrame/Main](Main.lean) → [Lift/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [StandardRightFactor](StandardRightFactor.lean),
 
 [LyndonWords/StandardRightFactor](StandardRightFactor.lean) → [MagnusMap/CommutatorMembership](../../GroupTheory/MagnusMap/CommutatorMembership.lean) → … 20 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [StandardRightFactor.lean](StandardRightFactor.lean#L57) at line 57
+## Statement of `main`
 
-~~~lean
-theorem split_bounds (w : List X) (hw : 2 ≤ w.length) : 0 < LyndonWordBrackets.split w ∧ LyndonWordBrackets.split w < w.length :=
-~~~
+In this directory, [LyndonWords.BracketInSpanKey](BracketInSpanKey.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MagnusWitt.lean](MagnusWitt.lean#L11) at line 11
+- $( \mathsf{hF} : \mathbf{N1} . \mathsf{FactSt} )$
 
-~~~lean
-theorem LyndonWordBrackets.leaves : LyndonWordBrackets.Leaves :=
-~~~
+Here $\mathbf{N1}$ denotes `LyndonWordBrackets`.
+
+The conclusion is
+
+$$
+\forall N \thinspace ( l \thinspace m : \mathsf{List} \thinspace X ) , l . \mathsf{length} + m . \mathsf{length} = N \to C \thinspace R \thinspace f \thinspace l \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem main
+    (hF : LyndonWordBrackets.FactSt) :
+    ∀ N (l m : List X), l.length + m.length = N → C R f l m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StandardBracket"]
+    m1["BracketInSpanKey"]
+    m2["MagnusWitt"]
+    m3["TorsionFreeMagnus"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[LyndonWords.StandardBracket](StandardBracket.lean) · [LyndonWords.BracketInSpanKey](BracketInSpanKey.lean) · [LyndonWords.MagnusWitt](MagnusWitt.lean) · [LowerCentralSeries.TorsionFreeMagnus](../../ProfiniteGroups/LowerCentralSeries/TorsionFreeMagnus.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GroupTheory | 3 | [LyndonWords/MagnusWitt](MagnusWitt.lean) → [GradedLieRing/LyndonSpan](../../GroupTheory/GradedLieRing/LyndonSpan.lean) |
 | ProfiniteGroups | 2 | [LyndonWords/MagnusWitt](MagnusWitt.lean) → [LowerCentralSeries/TorsionFreeMagnus](../../ProfiniteGroups/LowerCentralSeries/TorsionFreeMagnus.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

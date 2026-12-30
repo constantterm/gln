@@ -16,17 +16,42 @@ One exit from this directory is [ProfileBounds](ProfileBounds.lean), imported by
 
 [Squeeze/ProfileBounds](ProfileBounds.lean) → [Bands/Opposites](../Opposites.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ProfileBounds.lean](ProfileBounds.lean#L175) at line 175
+## Statement of `gradings_opp`
 
-~~~lean
-theorem bound_near {ψ₀ : BoundedBorelProfile (p := p)} (h₀ : ∀ μ ∈ Ico (1 : ℝ) p, c.1 μ ≤ ψ₀.1 μ ∧ ψ₀.1 μ ≤ p * c.1 μ)
-~~~
+In this directory, [Squeeze.FunctionalBound](FunctionalBound.lean#L23) gives the following theorem. Section variables and instances remain in scope.
 
-From [ShiftedLabels.lean](ShiftedLabels.lean#L141) at line 141
+The conclusion is
 
-~~~lean
-theorem squeeze_eq {l : ℝ≥0} (hl : NoAtom p B.m l) (hγ : d.Carries Y (B.prof (.const l))) :
-~~~
+$$
+\forall g \in \mathsf{gradings} \thinspace B , \mathsf{Fil} . \mathsf{Opp} \thinspace g . 1 \thinspace g . 2
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gradings_opp :
+    ∀ g ∈ gradings B, Fil.Opp g.1 g.2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GradingPreserving<br/>Degenerations"]
+    m1["FunctionalBound"]
+    m2["Profile"]
+    m3["ProfileBounds"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Squeeze.GradingPreservingDegenerations](GradingPreservingDegenerations.lean) · [Squeeze.FunctionalBound](FunctionalBound.lean) · [Bands.Profile](../Profile.lean) · [Squeeze.ProfileBounds](ProfileBounds.lean)
 
 ## Files here
 
@@ -61,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BandFibers | 1 | [Squeeze/ShiftedLabels](ShiftedLabels.lean) → [BandFibers/Fiber](../BandFibers/Fiber.lean) |
 | Opposites.lean | 1 | [Squeeze/ProfileBounds](ProfileBounds.lean) → [Bands/Opposites](../Opposites.lean) |
 | Squeeze.lean | 1 | [Squeeze/ShiftedLabels](ShiftedLabels.lean) → [Bands/Squeeze](../Squeeze.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

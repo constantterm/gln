@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [ChevalleyEilenberg/Main](Main.lean) → [SignLemma/FromHypotheses](../../AutomorphicForms/SignLemma/FromHypotheses.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `basisCombination_single`
 
-~~~lean
-theorem ArtinGalois.HarmonicFormComparison.chevalleyEilenbergMinorFormula_holds : ArtinGalois.HarmonicFormComparison.ChevalleyEilenbergMinorFormula := by
-~~~
+In this directory, [ChevalleyEilenberg.RelativeMinorExpansion](RelativeMinorExpansion.lean#L120) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DifferentialOnBasis.lean](DifferentialOnBasis.lean#L62) at line 62
+- $( p : \mathsf{xIx} \thinspace D \thinspace j )$
 
-~~~lean
-theorem chevalleyEilenberg_basis_eq_sum {n : ℕ} {U : Subgroup (FiniteAdelicGL₁₁ D)} {β : Alt D ℂ n} (hβ : β ∈ Om D j (triv D ℂ) U n)
-~~~
+The conclusion is
+
+$$
+\mathsf{LL} \thinspace D \thinspace j \thinspace ( \mathsf{Pi} . \mathsf{single} \thinspace p \thinspace 1 ) = \mathsf{xE} \thinspace D \thinspace j \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem basisCombination_single
+    (p : xIx D j) :
+    LL D j (Pi.single p 1) = xE D j p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MinorExpansion"]
+    m1["RelativeMinorExpansion"]
+    m2["ExponentialChart"]
+    m3["FiniteInfiniteCommute"]
+    m4["DifferentialOnBasis"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ChevalleyEilenberg.MinorExpansion](MinorExpansion.lean) · [ChevalleyEilenberg.RelativeMinorExpansion](RelativeMinorExpansion.lean) · [CochainModel.ExponentialChart](../../Statements/CochainModel/ExponentialChart.lean) · [DeRhamDifferential.FiniteInfiniteCommute](../../AutomorphicForms/DeRhamDifferential/FiniteInfiniteCommute.lean) · [ChevalleyEilenberg.DifferentialOnBasis](DifferentialOnBasis.lean)
 
 ## Files here
 
@@ -55,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AutomorphicForms | 1 | [ChevalleyEilenberg/Main](Main.lean) → [SignLemma/FromHypotheses](../../AutomorphicForms/SignLemma/FromHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

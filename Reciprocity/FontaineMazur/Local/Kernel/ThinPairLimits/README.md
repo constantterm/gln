@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Local/Kernel/Mai
 
 [ThinPairLimits/Main](Main.lean) → [Kernel/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L199) at line 199
+## Statement of `value_reflect`
 
-~~~lean
-theorem isKernel_value : IsKernel G V Q (value G V Q) where
-~~~
+In this directory, [ThinPairLimits.Main](Main.lean#L129) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Jets.lean](Jets.lean#L174) at line 174
+- $( \mathsf{hf} : \mathsf{Off} \thinspace f )$
 
-~~~lean
-theorem exists_close (h : G.HasCurve V Q) (C : ℝ) : ∃ d₀, ∀ {D x}, Tame Q C D → x ∉ tsupport D → ∀ ε > 0,
-~~~
+The conclusion is
+
+$$
+\mathsf{value} \thinspace G \thinspace V \thinspace Q \thinspace ( \mathsf{reflect} \thinspace f ) = \mathsf{value} \thinspace G \thinspace V \thinspace Q \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem value_reflect
+    (hf : Off f) :
+    value G V Q (reflect f) = value G V Q f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Jets"]
+    m1["ThinPairLimits.Main"]
+    m2["Kernel.Main"]
+    m3["DivisorRay"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ThinPairLimits.Jets](Jets.lean) · [ThinPairLimits.Main](Main.lean) · [Kernel.Main](../Main.lean) · [ScalarPlaces.DivisorRay](../../ScalarPlaces/DivisorRay.lean)
 
 ## Files here
 
@@ -54,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 1 | [ThinPairLimits/Main](Main.lean) → [Kernel/Main](../Main.lean) |
 | ScalarPlaces | 1 | [ThinPairLimits/Main](Main.lean) → [ScalarPlaces/DivisorRay](../../ScalarPlaces/DivisorRay.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

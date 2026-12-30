@@ -16,17 +16,60 @@ One exit from this directory is [RowwiseSmoothing](RowwiseSmoothing.lean), impor
 
 [RankinSelbergIntegrals/RowwiseSmoothing](RowwiseSmoothing.lean) → [RankinSelbergSmoothing/IndexShift](../RankinSelbergSmoothing/IndexShift.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RowwiseSmoothing.lean](RowwiseSmoothing.lean#L9) at line 9
+## Statement of `unitriangular_iff_blockTriangular_and_diag`
 
-~~~lean
-def boxSmoothing {x : LocalCorrespondence.LF} (D : LocalCorrespondence.Ms x) (n m : ℕ) (l : Fin (n - m - 1) → ℕ) (V : x.G n → ℂ) : x.G n → ℂ := fun g =>
-~~~
+In a related module on the import path, [RankinSelbergSmoothing.UniformSupport](../RankinSelbergSmoothing/UniformSupport.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FunctionalEquation.lean](FunctionalEquation.lean#L9) at line 9
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-def CentralCharacterExists : Prop := ∀ (x : LocalCorrespondence.LF) (n : ℕ) (σ : LocalCorrespondence.Irr x n), ∃ ω : x.Kˣ →* ℂˣ, σ.IsCentralCharacter ω
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $\lbrace m : \mathbb{N} \rbrace$
+
+- $( u : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace m ) \thinspace K )$
+
+Here $\mathbf{N1}$ denotes `BlockTriangular`.
+
+The conclusion is
+
+$$
+\mathsf{UniT} \thinspace u \leftrightarrow u . \mathsf{val} . \mathbf{N1} \thinspace \mathsf{id} \land \forall i , u . \mathsf{val} \thinspace i \thinspace i = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unitriangular_iff_blockTriangular_and_diag
+    {K : Type}
+    [Field K]
+    {m : ℕ}
+    (u : GL (Fin m) K) :
+    UniT u ↔ u.val.BlockTriangular id ∧ ∀ i, u.val i i = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RowwiseSmoothing"]
+    m1["UniformSupport"]
+    m2["Smoothing"]
+    m3["IndexShift"]
+    m4["IteratedColumnAverage"]
+    m5["QuotientIntegral"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m5 --> m1
+```
+
+[RankinSelbergIntegrals.RowwiseSmoothing](RowwiseSmoothing.lean) · [RankinSelbergSmoothing.UniformSupport](../RankinSelbergSmoothing/UniformSupport.lean) · [RankinSelbergIntegrals.Smoothing](Smoothing.lean) · [RankinSelbergSmoothing.IndexShift](../RankinSelbergSmoothing/IndexShift.lean) · [RankinSelbergSmoothing.IteratedColumnAverage](../RankinSelbergSmoothing/IteratedColumnAverage.lean) · [LocalRankinSelberg.QuotientIntegral](../../../../Functoriality/SmallRank/LFunctions/LocalRankinSelberg/QuotientIntegral.lean)
 
 ## Files here
 
@@ -55,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RankinSelbergSmoothing | 3 | [RankinSelbergIntegrals/RowwiseSmoothing](RowwiseSmoothing.lean) → [RankinSelbergSmoothing/IndexShift](../RankinSelbergSmoothing/IndexShift.lean) |
 | LocalFunctionalEquation | 1 | [RankinSelbergIntegrals/FunctionalEquation](FunctionalEquation.lean) → [LocalFunctionalEquation/PolynomialNonvanishing](../LocalFunctionalEquation/PolynomialNonvanishing.lean) |
 | PadicGroups | 1 | [RankinSelbergIntegrals/FunctionalEquation](FunctionalEquation.lean) → [CompactInduction/CentralCharacter](../../PadicGroups/CompactInduction/CentralCharacter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Place/ConvexClosure](Place/ConvexClosure.lean),
 
 [Place/ConvexClosure](Place/ConvexClosure.lean) → [Places/ArithmeticData](../ArithmeticData.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Place/ConvexClosure.lean](Place/ConvexClosure.lean#L122) at line 122
+## Statement of `le_iff_bel_zero`
 
-~~~lean
-theorem mem_closure_vol {x : T.X} (hx : x ∈ closure {x : T.X | x.pt.1 ∈ P}) (h0 : T.toNormSys.vol x.pt.1 = 0) :
-~~~
+In this directory, [Real.Tags](Tags.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Limits/SlimSequences.lean](Limits/SlimSequences.lean#L64) at line 64
+- $\lbrace l^{\prime} \thinspace l : \mathsf{RealTag} \thinspace A \thinspace \sigma \rbrace$
 
-~~~lean
-theorem Fil.inv_smul_step {L : Type*} [RkLat L] {n : ℕ} (hn : n ≠ 0) (y : Fil L) (b : ℝ) :
-~~~
+The conclusion is
+
+$$
+\mathsf{RealTagLe} \thinspace l^{\prime} \thinspace l \leftrightarrow \mathsf{LeAtRate} \thinspace 0 \thinspace l^{\prime} . \mathsf{sp} \thinspace l^{\prime} . t \thinspace l . \mathsf{sp} \thinspace l . t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_iff_bel_zero
+    {l' l : RealTag A σ} :
+    RealTagLe l' l ↔ LeAtRate 0 l'.sp l'.t l.sp l.t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Scale"]
+    m1["Real.Tags"]
+    m2["Truncations"]
+    m3["Places.Tags"]
+    m4["Place"]
+    m5["Coordinates"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Tags.Scale](Tags/Scale.lean) · [Real.Tags](Tags.lean) · [Tags.Truncations](Tags/Truncations.lean) · [Places.Tags](../Tags.lean) · [Real.Place](Place.lean) · [Place.Coordinates](Place/Coordinates.lean)
 
 ## Subdirectories
 
@@ -70,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NumberFields | 2 | [Limits/SlimSequences](Limits/SlimSequences.lean) → [FibreInequalities/ContactFibre](../../../NumberFields/AllDegrees/Laws/FibreInequalities/ContactFibre.lean) |
 | ArithmeticData.lean | 1 | [Place/ConvexClosure](Place/ConvexClosure.lean) → [Places/ArithmeticData](../ArithmeticData.lean) |
 | HeightLaws.lean | 1 | [Real/Existence](Existence.lean) → [Places/HeightLaws](../HeightLaws.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

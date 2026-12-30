@@ -16,11 +16,51 @@ One exit from this directory is [WeightOrthogonality](WeightOrthogonality.lean),
 
 [DemushkinWeights/WeightOrthogonality](WeightOrthogonality.lean) → [AbelRelation/CrossedHomomorphismCount](../../CompleteCurvesLocalTheorem/ClosedSurfaceGroups/AbelRelation/CrossedHomomorphismCount.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [WeightOrthogonality.lean](WeightOrthogonality.lean#L16) at line 16
+## Statement of `diffQuotientLimitZero_holds_atEveryPrime`
 
-~~~lean
-theorem exists_sen_eigenspace_eq_span_homsOfWeight_atEveryPrime {ρ : H0 →* MulAut F} (hG : SurfaceGroupGaloisHypothesesAtEveryPrime p H0 F ρ) (V : Subgroup F) (hV : IsOpen (V : Set F)) :
-~~~
+In a related module on the import path, [Weights.WeightsWellDefined](../../HodgeTateWeightsFreeProP/Weights/WeightsWellDefined.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{hp} : 2 \le p )$
+
+Here $\mathbf{N1}$ denotes `AbsoluteGrothendieck`, $\mathbf{N2}$ denotes `SenDataFromTilt`, $\mathbf{N3}$ denotes `diffQuotientLimitZero`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathbf{N2} . J . \mathbf{N3} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem diffQuotientLimitZero_holds_atEveryPrime
+    (hp : 2 ≤ p) :
+    AbsoluteGrothendieck.SenDataFromTilt.J.diffQuotientLimitZero p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeightsWellDefined"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>UniformWeights.DemushkinWeights.WeightOrthogonality"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>UniformWeights.DemushkinWeights.WeightOrthogonality"]
+    m3["FiniteDimension"]
+    m4["CrossedHomomorphismCount"]
+    m5["IsotypicWeights"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Weights.WeightsWellDefined](../../HodgeTateWeightsFreeProP/Weights/WeightsWellDefined.lean) · [DemushkinWeights.WeightOrthogonality](WeightOrthogonality.lean) · [DemushkinWeights.WeightOrthogonality](../../../../AbsoluteGrothendieckConjecture/UniformWeights/DemushkinWeights/WeightOrthogonality.lean) · [OperatorExistence.FiniteDimension](../../SenOperatorSurfaceGroup/OperatorExistence/FiniteDimension.lean) · [AbelRelation.CrossedHomomorphismCount](../../CompleteCurvesLocalTheorem/ClosedSurfaceGroups/AbelRelation/CrossedHomomorphismCount.lean) · [TwistedClasses.IsotypicWeights](../../InnerNilpotentPart/TwistedClasses/IsotypicWeights.lean)
 
 ## Files here
 
@@ -48,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | CompleteCurvesLocalTheorem | 1 | [DemushkinWeights/WeightOrthogonality](WeightOrthogonality.lean) → [AbelRelation/CrossedHomomorphismCount](../../CompleteCurvesLocalTheorem/ClosedSurfaceGroups/AbelRelation/CrossedHomomorphismCount.lean) |
 | InnerNilpotentPart | 1 | [DemushkinWeights/WeightOrthogonality](WeightOrthogonality.lean) → [TwistedClasses/IsotypicWeights](../../InnerNilpotentPart/TwistedClasses/IsotypicWeights.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [Transfer](Transfer.lean), imported by [LFunctio
 
 [KatzCocycleTransfer/Transfer](Transfer.lean) → [KatzMeasure/Cocycle](../../LFunctions/KatzMeasure/Cocycle.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Transfer.lean](Transfer.lean#L18) at line 18
+## Statement of `exists_subset_box`
 
-~~~lean
-def HeadTransfer : Prop :=
-~~~
+In a related module on the import path, [KroneckerCocycle.Adele](../../../SolubleLayers/ZetaCocycles/KroneckerCocycle/Adele.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SubfieldCoordinates.lean](SubfieldCoordinates.lean#L12) at line 12
+- $\lbrace S : \mathsf{Set} \thinspace ( n \to \mathsf{Af} \thinspace k ) \rbrace$
 
-~~~lean
-def HeadBases : Prop := ∀ (k K : Type) [Field k] [NumberField k] [Field K] [NumberField K] [Algebra k K] (N : ℕ),
-~~~
+- $( h : \mathsf{IsCompact} \thinspace S )$
+
+The conclusion is
+
+$$
+\exists m : \mathbb{N} , m \ne 0 \land S \subseteq \mathsf{box} \thinspace \mathsf{univ} \thinspace 0 \thinspace ( m : k )^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_subset_box
+    {S : Set (n → Af k)}
+    (h : IsCompact S) :
+    ∃ m : ℕ, m ≠ 0 ∧ S ⊆ box univ 0 (m : k)⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Adele"]
+    m1["SubfieldCoordinates"]
+    m2["Defs"]
+    m3["Transfer"]
+    m4["BaseChangeMap"]
+    m5["Bases"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[KroneckerCocycle.Adele](../../../SolubleLayers/ZetaCocycles/KroneckerCocycle/Adele.lean) · [KatzCocycleTransfer.SubfieldCoordinates](SubfieldCoordinates.lean) · [Coordinates.Defs](../../../SolubleLayers/AutomorphicForms/KatzMeasure/Coordinates/Defs.lean) · [KatzCocycleTransfer.Transfer](Transfer.lean) · [SubfieldCoordinates.BaseChangeMap](../../Adeles/SubfieldCoordinates/BaseChangeMap.lean) · [SubfieldCoordinates.Bases](../../Adeles/SubfieldCoordinates/Bases.lean)
 
 ## Files here
 
@@ -67,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Adeles | 8 | [KatzCocycleTransfer/SubfieldCoordinates](SubfieldCoordinates.lean) → [SubfieldCoordinates/BaseChangeMap](../../Adeles/SubfieldCoordinates/BaseChangeMap.lean) |
 | Lattices | 3 | [KatzCocycleTransfer/VolumeConstantIntegral](VolumeConstantIntegral.lean) → [SelfDualVolume/WittUnit](../../Lattices/SelfDualVolume/WittUnit.lean) |
 | HarmonicAnalysis | 2 | [KatzCocycleTransfer/BoxDecomposition](BoxDecomposition.lean) → [SchwartzBoxes/Decomposition](../../HarmonicAnalysis/SchwartzBoxes/Decomposition.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

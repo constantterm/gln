@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [CurvesOverTowers
 
 [Frobenius/Main](Main.lean) → [MainTheorems/AllIsomorphisms](../../MainTheorems/AllIsomorphisms.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `frobeniusOnFaithfulPart_holds`
 
-~~~lean
-theorem frobeniusOnFaithfulPart_holds : FrobeniusOnFaithfulPart := by
-~~~
+In this directory, [Frobenius.Main](Main.lean#L12) gives the following theorem. Section variables and instances remain in scope.
 
-From [ResidueAction.lean](ResidueAction.lean#L40) at line 40
+Here $\mathbf{N1}$ denotes `FrobeniusOnFaithfulPart`.
 
-~~~lean
-theorem primaryTorsionCharacter_conj_pow_four_class (h : VertexSubgroupData A U v χ r H) {j : ℕ} (G : ufG A v χ g (4 * j)) {q : ℕ} (hq : q.Prime) (qp : q ≠ p) {ξ : AddChar RatModInt₂ (Qb p)} {f : X.Au →…
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem frobeniusOnFaithfulPart_holds :
+    FrobeniusOnFaithfulPart
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ResidueAction"]
+    m1["Frobenius.Main"]
+    m2["FiniteKernel.Main"]
+    m3["ReducedCurve"]
+    m4["AllIsomorphisms"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Frobenius.ResidueAction](ResidueAction.lean) · [Frobenius.Main](Main.lean) · [FiniteKernel.Main](../../PadicSeriesOnSheets/FiniteKernel/Main.lean) · [FiniteKernel.ReducedCurve](../../PadicSeriesOnSheets/FiniteKernel/ReducedCurve.lean) · [MainTheorems.AllIsomorphisms](../../MainTheorems/AllIsomorphisms.lean)
 
 ## Files here
 
@@ -57,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MainTheorems | 1 | [Frobenius/Main](Main.lean) → [MainTheorems/AllIsomorphisms](../../MainTheorems/AllIsomorphisms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

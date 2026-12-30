@@ -16,11 +16,45 @@ One exit from this directory is [TwistedClassFunction](TwistedClassFunction.lean
 
 [ThetaZeta/TwistedClassFunction](TwistedClassFunction.lean) → [Operators/Theta](../../../AllFields/EveryField/Operators/Theta.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TwistedClassFunction.lean](TwistedClassFunction.lean#L21) at line 21
+## Statement of `wild_sub`
 
-~~~lean
-theorem isTwFn (h : τ.IsGlobal S) {la : (Af K)ˣ → A} (hl : IsClassFn S la) : IsTwFn S τ.χ (la * τ.tame) := by
-~~~
+In this directory, [ThetaZeta.TwistedClassFunction](TwistedClassFunction.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( h : \tau . \mathsf{IsGlobal} \thinspace S )$
+
+The conclusion is
+
+$$
+\mathsf{wild} \thinspace p \thinspace K \subseteq S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wild_sub
+    (h : τ.IsGlobal S) :
+    wild p K ⊆ S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ThetaDefs"]
+    m1["TwistedClassFunction"]
+    m2["KernelCochain"]
+    m3["Theta"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Operators.ThetaDefs](../../../AllFields/EveryField/Operators/ThetaDefs.lean) · [ThetaZeta.TwistedClassFunction](TwistedClassFunction.lean) · [KernelFaces.KernelCochain](../../../AllFields/EveryField/Operators/KernelFaces/KernelCochain.lean) · [Operators.Theta](../../../AllFields/EveryField/Operators/Theta.lean)
 
 ## Files here
 
@@ -45,5 +79,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [ThetaZeta/TwistedClassFunction](TwistedClassFunction.lean) → [Operators/Theta](../../../AllFields/EveryField/Operators/Theta.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,49 @@ One exit from this directory is [Union](Union.lean), imported by [Weight/Points/
 
 [Chain/Union](Union.lean) → [Points/FactorExchange](../../../AllRanks/Weight/Points/FactorExchange.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Union.lean](Union.lean#L79) at line 79
+## Statement of `mem_sInf`
 
-~~~lean
-theorem exists_union {I : Type} [Nonempty I] {T : I → Type} [∀ L, VField (T L)] (φ : ∀ L, T L →ᵥ B)
-~~~
+In a related module on the import path, [Rings.Subring](../../Rings/Subring.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace s : \mathsf{Set} \thinspace ( \mathsf{NSubring} \thinspace A ) \rbrace$
+
+The conclusion is
+
+$$
+a \in \mathsf{sInf} \thinspace s \leftrightarrow \forall P \in s , a \in P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_sInf
+    {s : Set (NSubring A)} :
+    a ∈ sInf s ↔ ∀ P ∈ s, a ∈ P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Subring"]
+    m1["Union"]
+    m2["Field"]
+    m3["FactorExchange"]
+    m4["IndependentCopies"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m4 --> m0
+    m0 --> m5
+```
+
+[Rings.Subring](../../Rings/Subring.lean) · [Chain.Union](Union.lean) · [ValuedField.Field](../../ValuedField/Field.lean) · [Points.FactorExchange](../../../AllRanks/Weight/Points/FactorExchange.lean) · [Rings.IndependentCopies](../../Rings/IndependentCopies.lean) · [Rings.Main](../../Rings/Main.lean)
 
 ## Files here
 
@@ -46,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllRanks | 1 | [Chain/Union](Union.lean) → [Points/FactorExchange](../../../AllRanks/Weight/Points/FactorExchange.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

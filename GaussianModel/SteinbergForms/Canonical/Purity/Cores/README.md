@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Canonical/Purity
 
 [Cores/Main](Main.lean) → [Purity/Main](../Main.lean) → … 15 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L148) at line 148
+## Statement of `rank_unit`
 
-~~~lean
-theorem Flats.hasCores (W : Far X σ atTop) : HasCores X := ⟨n ^ 2 + 1, fun B => ⟨n * B, fun w m e p O o => by
-~~~
+In this directory, [Cores.Germs](Germs.lean#L190) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L10) at line 10
+- $( h : \mathsf{IsUnit} \thinspace x )$
 
-~~~lean
-structure IsFlat (U : Set Site) (O : Set X.G) (N : ℕ) (w : Width) (v ε D D' : ℝ) (B : Y.Pt → K.Sub Unit) (κ : Y.Pt → Bop K) : Prop where
-~~~
+- $( y )$
+
+The conclusion is
+
+$$
+\mathsf{rank} \thinspace ( x \cdot y ) = \mathsf{rank} \thinspace y \land \mathsf{rank} \thinspace ( y \cdot x ) = \mathsf{rank} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rank_unit
+    (h : IsUnit x)
+    (y) :
+    rank (x * y) = rank y ∧ rank (y * x) = rank y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegralSolutions"]
+    m1["Germs"]
+    m2["LatticeInclusions"]
+    m3["IdealTransfer"]
+    m4["Fibre"]
+    m5["LatticeCore"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Forms.IntegralSolutions](../RationalGenerators/Forms/IntegralSolutions.lean) · [Cores.Germs](Germs.lean) · [TightSplitting.LatticeInclusions](../TightSplitting/LatticeInclusions.lean) · [Generation.IdealTransfer](../Generation/IdealTransfer.lean) · [Cores.Fibre](Fibre.lean) · [Cores.LatticeCore](LatticeCore.lean)
 
 ## Files here
 
@@ -75,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FlatLines | 1 | [Cores/Defs](Defs.lean) → [FlatLines/Main](../FlatLines/Main.lean) |
 | Main.lean | 1 | [Cores/Main](Main.lean) → [Purity/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

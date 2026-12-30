@@ -16,17 +16,49 @@ One exit from this directory is [SmallCovering](SmallCovering.lean), imported by
 
 [Gluing/SmallCovering](SmallCovering.lean) → [Degeneration/CriticalValueNotCoupling](../CriticalValueNotCoupling.lean) → … 2 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SmallCovering.lean](SmallCovering.lean#L7) at line 7
+## Statement of `Off.exists_pt`
 
-~~~lean
-theorem small_of_move [IsNoetherianRing X.A] (h : ∀ y w, ∃ γ, ∀ x ∈ C.Z, x ≤ y → x ≤ w → (C.move x y)⁻¹ * C.move x w = γ) : C.Small := by
-~~~
+In this directory, [Gluing.Covering](Covering.lean#L181) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Covering.lean](Covering.lean#L209) at line 209
+- $( h : \mathsf{Off} \thinspace R \thinspace y )$
 
-~~~lean
-theorem pull_over [X.Projective] [C.Smooth] {H : Type} [AddCommGroup H] [Module ℂ H] (ρ : Representation ℂ Γ H) (o : R.Over y x) (m : H) :
-~~~
+The conclusion is
+
+$$
+\exists w , ( \mathsf{inclusion} \thinspace R ) . \mathsf{pt} \thinspace w = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Off.exists_pt
+    (h : Off R y) :
+    ∃ w, (inclusion R).pt w = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Covering"]
+    m2["Restriction"]
+    m3["Smooth"]
+    m4["SmallCovering"]
+    m5["DivisorRestriction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ReesDegeneration.Defs](../ReesDegeneration/Defs.lean) · [Gluing.Covering](Covering.lean) · [Stack.Restriction](../Stack/Restriction.lean) · [Stack.Smooth](../Stack/Smooth.lean) · [Gluing.SmallCovering](SmallCovering.lean) · [Gluing.DivisorRestriction](DivisorRestriction.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProjectiveBundle | 2 | [Gluing/Main](Main.lean) → [ProjectiveBundle/CoveringClass](../ProjectiveBundle/CoveringClass.lean) |
 | CriticalValueNotCoupling.lean | 1 | [Gluing/SmallCovering](SmallCovering.lean) → [Degeneration/CriticalValueNotCoupling](../CriticalValueNotCoupling.lean) |
 | Specialisation | 1 | [Gluing/Covering](Covering.lean) → [Specialisation/DivisorKTheory](../Specialisation/DivisorKTheory.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

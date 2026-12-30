@@ -16,17 +16,58 @@ One exit from this directory is [Restriction](Restriction.lean), imported by [Al
 
 [Polynomial/Restriction](Restriction.lean) → [DirectionExistence/SubgroupDirection](../../../AllJets/DirectionExistence/SubgroupDirection.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Restriction.lean](Restriction.lean#L31) at line 31
+## Statement of `bidegreeSpan_apply_mul_comm`
 
-~~~lean
-theorem continuous_of_mem_bidegreeSpan (V : Subgroup F) (D : Set (ℕ × ℕ)) {h : V → ℂ_[p]} (hh : h ∈ BidegreeSpan p ρ V D) : Continuous h := by
-~~~
+In this directory, [Polynomial.IteratedDifferences](IteratedDifferences.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L11) at line 11
+- $( V : \mathsf{Subgroup} \thinspace F )$
 
-~~~lean
-theorem bidegreeSpanBasicFacts_of_frameExists (hFr : FrameExists p) : BidegreeSpanBasicFacts p := by
-~~~
+- $( D : \mathsf{Set} \thinspace ( \mathbb{N} \times \mathbb{N} ) )$
+
+- $\lbrace h : V \to \mathbb{C} \mathbf{N1} [ p ] \rbrace$
+
+- $( \mathsf{hh} : h \in \mathsf{BidegreeSpan} \thinspace p \thinspace \rho \thinspace V \thinspace D )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\forall a \thinspace b , h \thinspace ( a \cdot b ) = h \thinspace ( b \cdot a )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bidegreeSpan_apply_mul_comm
+    (V : Subgroup F)
+    (D : Set (ℕ × ℕ))
+    {h : V → ℂ_[p]}
+    (hh : h ∈ BidegreeSpan p ρ V D) :
+    ∀ a b, h (a * b) = h (b * a)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MonomialDifferences"]
+    m1["IteratedDifferences"]
+    m2["Polynomial<br/>DifferenceStatements"]
+    m3["DifferenceOperator"]
+    m4["Restriction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Polynomial.MonomialDifferences](MonomialDifferences.lean) · [Polynomial.IteratedDifferences](IteratedDifferences.lean) · [FirstOrderJets.PolynomialDifferenceStatements](../../PolynomialDifferenceStatements.lean) · [PolynomialFunctions.DifferenceOperator](../../../SenOperatorOnFunctions/PolynomialFunctions/DifferenceOperator.lean) · [Polynomial.Restriction](Restriction.lean)
 
 ## Files here
 
@@ -59,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllJets | 2 | [Polynomial/Restriction](Restriction.lean) → [DirectionExistence/SubgroupDirection](../../../AllJets/DirectionExistence/SubgroupDirection.lean) |
 | AtEveryPrime | 1 | [Polynomial/Main](Main.lean) → [Polynomial/Main](../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/FirstOrderJets/PolynomialDifferences/Polynomial/Main.lean) |
 | Main.lean | 1 | [Polynomial/Main](Main.lean) → [PolynomialDifferences/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Statements](Statements.lean), imported by [Zilb
 
 [LocalCount/Statements](Statements.lean) → [ModularCurvesEffective/Defs](../../ModularCurvesEffective/Defs.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L199) at line 199
+## Statement of `one_mem`
 
-~~~lean
-theorem monomialExponentsOn_nonempty (J : Finset (Fin 8)) (hJ : J.Nonempty) (E : ℕ) :
-~~~
+In this directory, [LocalCount.Elimination](Elimination.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Determinant.lean](Determinant.lean#L594) at line 594
+- $\lbrace S^{\prime} : \mathsf{Finset} \thinspace ( \mathsf{Fin} \thinspace n ) \rbrace$
 
-~~~lean
-theorem H6_holds : ZilberPinkModularCurves.H.H6 := DeterminantStep₂.h6_main
-~~~
+The conclusion is
+
+$$
+( 1 : \mathsf{Sg} \to \mathbb{C} ) \in \mathsf{FSp} \thinspace \tau \thinspace \mathsf{Sg} \thinspace x \thinspace 0 \thinspace 0 \thinspace S^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_mem
+    {S' : Finset (Fin n)} :
+    (1 : Sg → ℂ) ∈ FSp τ Sg x 0 0 S'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["Elimination"]
+    m2["Relation"]
+    m3["RelationMain"]
+    m4["Defs"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[LocalCount.Statements](Statements.lean) · [LocalCount.Elimination](Elimination.lean) · [LocalCount.Relation](Relation.lean) · [LocalCount.RelationMain](RelationMain.lean) · [ModularCurvesEffective.Defs](../../ModularCurvesEffective/Defs.lean)
 
 ## Files here
 
@@ -70,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Counting | 2 | [LocalCount/Statements](Statements.lean) → [Counting/Statements](../Counting/Statements.lean) |
 | Modular | 1 | [LocalCount/Determinant](Determinant.lean) → [Tower/Determinant](../../Modular/Tower/Determinant.lean) |
 | ModularCurvesEffective | 1 | [LocalCount/Statements](Statements.lean) → [ModularCurvesEffective/Defs](../../ModularCurvesEffective/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

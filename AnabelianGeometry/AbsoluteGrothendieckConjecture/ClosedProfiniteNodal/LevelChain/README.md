@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [ClosedProfiniteN
 
 [LevelChain/Main](Main.lean) → [Assembly/GraphOfGroupsLevels](../Assembly/GraphOfGroupsLevels.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L107) at line 107
+## Statement of `vertex_eq_and_mem_normalizer_of_conj_eq`
 
-~~~lean
-theorem exists_chain_isLevelOfNodalData :
-~~~
+In this directory, [LevelChain.Normalisers](Normalisers.lean#L76) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LevelGroups.lean](LevelGroups.lean#L76) at line 76
+- $\lbrace v \thinspace w : \mathsf{Fin} \thinspace ( r + 1 ) \rbrace$
 
-~~~lean
-theorem levelGroupsStatement_holds (p : ℕ) [Fact p.Prime] : LevelGroupsStatement₂ p := by
-~~~
+- $\lbrace f \thinspace f^{\prime} : \pi . \mathsf{ker} \rbrace$
+
+- $( e : \mathsf{cj} \thinspace f \thinspace ( V \thinspace v ) = \mathsf{cj} \thinspace f^{\prime} \thinspace ( V \thinspace w ) )$
+
+The conclusion is
+
+$$
+v = w \land f^{\prime -1} \cdot f \in \mathsf{nz} \thinspace ( V \thinspace w )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem vertex_eq_and_mem_normalizer_of_conj_eq
+    {v w : Fin (r + 1)}
+    {f f' : π.ker}
+    (e : cj f (V v) = cj f' (V w)) :
+    v = w ∧ f'⁻¹ * f ∈ nz (V w)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["VerticesAndFlags"]
+    m1["Normalisers"]
+    m2["TreeConnected"]
+    m3["LevelFields"]
+    m4["LevelGroups"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[LevelChain.VerticesAndFlags](VerticesAndFlags.lean) · [LevelChain.Normalisers](Normalisers.lean) · [LevelGroups.TreeConnected](../../NodalTheorem/LevelGroups/TreeConnected.lean) · [LevelChain.LevelFields](LevelFields.lean) · [LevelChain.LevelGroups](LevelGroups.lean)
 
 ## Files here
 
@@ -58,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [LevelChain/Main](Main.lean) → [Assembly/GraphOfGroupsLevels](../Assembly/GraphOfGroupsLevels.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [LocalisedLattice](LocalisedLattice.lean), impor
 
 [GeometryOfNumbers/LocalisedLattice](LocalisedLattice.lean) → [UnitaryReduction/HadamardInequality](../../Heights/UnitaryReduction/HadamardInequality.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalisedLattice.lean](LocalisedLattice.lean#L1075) at line 1075
+## Statement of `finite_bound`
 
-~~~lean
-theorem conj_val {g γ : GL BlockIndex₅ F} (hg : IsUni g) (hγ : IsUni γ) {one : Fin IwahoriModel.Rank.r}
-~~~
+In this directory, [GeometryOfNumbers.ShortVectorsTheorem](ShortVectorsTheorem.lean#L283) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ShortVectorsTheorem.lean](ShortVectorsTheorem.lean#L1380) at line 1380
+- $( c : \mathsf{InfinitePlace} \thinspace F \to \mathbb{R} )$
 
-~~~lean
-theorem scale_std {ζ : ℕ → PlacewiseMatrix F} {δ : CuspBoundaryDatum F} (hs : IsStandardBoundarySequence ζ δ) (t : ℕ → ℝ) (a b : ℝ) (ha : 0 < a)
-~~~
+The conclusion is
+
+$$
+\exists C : \mathbb{R} , \forall w , c \thinspace w \le C
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem finite_bound
+    (c : InfinitePlace F → ℝ) :
+    ∃ C : ℝ, ∀ w, c w ≤ C
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ShortNames"]
+    m1["ShortVectorsTheorem"]
+    m2["MatrixInequalities"]
+    m3["StabiliserUnit"]
+    m4["MinkowskiIntegerVectors"]
+    m5["CoframeAction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.ShortNames](../../../../ForMathlib/Compatibility/ShortNames.lean) · [GeometryOfNumbers.ShortVectorsTheorem](ShortVectorsTheorem.lean) · [HermitianMatrices.MatrixInequalities](../../Analysis/HermitianMatrices/MatrixInequalities.lean) · [UnitaryCusps.StabiliserUnit](../../AutomorphicForms/UnitaryCusps/StabiliserUnit.lean) · [GeometryOfNumbers.MinkowskiIntegerVectors](MinkowskiIntegerVectors.lean) · [AutomorphyFactor.CoframeAction](../../ModuliSpaces/AutomorphyFactor/CoframeAction.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ModuliSpaces | 3 | [GeometryOfNumbers/LocalisedLattice](LocalisedLattice.lean) → [HeckeMaps/IsogenyOnPoints](../../ModuliSpaces/HeckeMaps/IsogenyOnPoints.lean) |
 | Schemes | 3 | [GeometryOfNumbers/LocalisedLattice](LocalisedLattice.lean) → [OrdinaryLocusCover/Defs](../../Schemes/OrdinaryLocusCover/Defs.lean) |
 | Heights | 1 | [GeometryOfNumbers/LocalisedLattice](LocalisedLattice.lean) → [UnitaryReduction/HadamardInequality](../../Heights/UnitaryReduction/HadamardInequality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

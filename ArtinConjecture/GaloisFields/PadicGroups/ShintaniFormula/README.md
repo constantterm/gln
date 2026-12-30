@@ -16,17 +16,50 @@ One exit from this directory is [TwistedCharacter](TwistedCharacter.lean), impor
 
 [ShintaniFormula/TwistedCharacter](TwistedCharacter.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TwistedCharacter.lean](TwistedCharacter.lean#L8) at line 8
+## Statement of `lastEntry_apply_fin_last`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.UnramifiedKirillovNorm.cSIn_holds : ArtinGalois.AutomorphicHeckeAnalysis.UnramifiedKirillovNorm.ShintaniFormulaHeckeEigenfunction := by
-~~~
+In this directory, [ShintaniFormula.DiagonalElements](DiagonalElements.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L5) at line 5
+- $\lbrace m : \mathbb{N} \rbrace$
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.UnramifiedFamilySplitPlace.shintaniCasselmanShalikaFormula_holds : ArtinGalois.AutomorphicHeckeAnalysis.UnramifiedFamilySplitPlace.ShintaniCasselmanShalikaFo…
-~~~
+- $( l : \mathsf{Fin} \thinspace ( m + 1 ) \to \mathbb{Z} )$
+
+Here $\mathbf{N1}$ denotes `SymplecticTransfer`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathsf{lastZ} \thinspace l = l \thinspace ( \mathsf{Fin} . \mathsf{last} \thinspace m )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lastEntry_apply_fin_last
+    {m : ℕ}
+    (l : Fin (m + 1) → ℤ) :
+    SymplecticTransfer.lastZ l = l (Fin.last m)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CentralElement"]
+    m1["DiagonalElements"]
+    m2["CharacterConjugation"]
+    m3["TwistedCharacter"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ShintaniFormula.CentralElement](CentralElement.lean) · [ShintaniFormula.DiagonalElements](DiagonalElements.lean) · [ShintaniFormula.CharacterConjugation](CharacterConjugation.lean) · [ShintaniFormula.TwistedCharacter](TwistedCharacter.lean)
 
 ## Files here
 
@@ -69,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 4 | [ShintaniFormula/Main](Main.lean) → [AutomorphicFamilies/InertTestFunctions](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/InertTestFunctions.lean) |
 | AutomorphicForms | 1 | [ShintaniFormula/TranslatesSpan](TranslatesSpan.lean) → [LocalComponents/FactorisedWhittaker](../../AutomorphicForms/LocalComponents/FactorisedWhittaker.lean) |
 | HeckeAlgebras | 1 | [ShintaniFormula/WhittakerModel](WhittakerModel.lean) → [SphericalVectors/SatakeNonzero](../../HeckeAlgebras/SphericalVectors/SatakeNonzero.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

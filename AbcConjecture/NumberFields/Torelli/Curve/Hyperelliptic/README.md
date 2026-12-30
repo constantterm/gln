@@ -16,17 +16,50 @@ One exit from this directory is [DoubleCover](DoubleCover.lean), imported by [To
 
 [Hyperelliptic/DoubleCover](DoubleCover.lean) → [Curve/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [DoubleCover.lean](DoubleCover.lean#L532) at line 532
+## Statement of `mem_sums_zero`
 
-~~~lean
-theorem hyperellipticLemmas_holds : HyperellipticLemmasOf := by
-~~~
+In this directory, [Hyperelliptic.SymmetricPosition](SymmetricPosition.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EvenFunctions.lean](EvenFunctions.lean#L159) at line 159
+- $( \varphi : X \to A )$
 
-~~~lean
-theorem involutionEvenLemmas_holds : InvolutionEvenLemmasOf := by
-~~~
+- $( a : A )$
+
+The conclusion is
+
+$$
+a \in \mathsf{sums} \thinspace \varphi \thinspace 0 \leftrightarrow a = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_sums_zero
+    (φ : X → A)
+    (a : A) :
+    a ∈ sums φ 0 ↔ a = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Corollaries"]
+    m1["SymmetricPosition"]
+    m2["Curve.Main"]
+    m3["Jacobian.Main"]
+    m4["RiemannSurface"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Curve.Corollaries](../Corollaries.lean) · [Hyperelliptic.SymmetricPosition](SymmetricPosition.lean) · [Curve.Main](../Main.lean) · [Jacobian.Main](../../Jacobian/Main.lean) · [Prym.RiemannSurface](../../../../../AnabelianGeometry/TeichmullerForms/Prym/RiemannSurface.lean)
 
 ## Files here
 
@@ -55,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 5 | [Hyperelliptic/DoubleCover](DoubleCover.lean) → [Curve/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

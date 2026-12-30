@@ -16,17 +16,45 @@ One exit from this directory is [EigenvaluePairs](EigenvaluePairs.lean), importe
 
 [FrobeniusTypes/EigenvaluePairs](EigenvaluePairs.lean) → [ReferenceVariety/FrobeniusTypes](../FrobeniusTypes.lean) → … 7 modules … → [Results/Definitions](../../../../../../Results/Definitions.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [EigenvaluePairs.lean](EigenvaluePairs.lean#L132) at line 132
+## Statement of `mem_roots`
 
-~~~lean
-theorem Pairs.ordinary [IsDomain R] [CharZero R] [Free R O] (inj : Function.Injective (algebraMap R K))
-~~~
+In this directory, [FrobeniusTypes.Roots](Roots.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Roots.lean](Roots.lean#L81) at line 81
+- $( h : P . \mathsf{Monic} )$
 
-~~~lean
-theorem exists_real {k : ℕ} (deg : P.natDegree ≤ k) : ∃ f : ℤ[X], f.Monic ∧ f.natDegree ≤ k ∧
-~~~
+The conclusion is
+
+$$
+a \in P . \mathsf{aroots} \thinspace \mathsf{Qbar} \leftrightarrow \mathsf{aeval} \thinspace a \thinspace P = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_roots
+    (h : P.Monic) :
+    a ∈ P.aroots Qbar ↔ aeval a P = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClassicalStatements"]
+    m1["Roots"]
+    m2["Prime"]
+    m3["EigenvaluePairs"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ReferenceVariety.ClassicalStatements](../ClassicalStatements.lean) · [FrobeniusTypes.Roots](Roots.lean) · [Abelian.Prime](../../Prime.lean) · [FrobeniusTypes.EigenvaluePairs](EigenvaluePairs.lean)
 
 ## Files here
 
@@ -55,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FrobeniusTypes.lean | 1 | [FrobeniusTypes/EigenvaluePairs](EigenvaluePairs.lean) → [ReferenceVariety/FrobeniusTypes](../FrobeniusTypes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [AxSchanuel](AxSchanuel.lean), imported by [Modu
 
 [MainTheorems/AxSchanuel](AxSchanuel.lean) → [Geometric/WeakZilberPink](../../ModularEffective/Geometric/WeakZilberPink.lean) → … 9 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [AxSchanuel.lean](AxSchanuel.lean#L14) at line 14
+## Statement of `axSchanuelModularJ_holds`
 
-~~~lean
-theorem axSchanuelModularJ_holds : ZilberPinkModular.AxSchanuelModularJ := by
-~~~
+In this directory, [MainTheorems.AxSchanuel](AxSchanuel.lean#L14) gives the following theorem. Section variables and instances remain in scope.
 
-From [Tower.lean](Tower.lean#L33) at line 33
+Here $\mathbf{N1}$ denotes `ZilberPinkModular`, $\mathbf{N2}$ denotes `AxSchanuelModularJ`.
 
-~~~lean
-theorem towerConstruction_holds : ZilberPinkModular.F.TowerConstruction := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} . \mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem axSchanuelModularJ_holds :
+    ZilberPinkModular.AxSchanuelModularJ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Rank"]
+    m1["AxSchanuel"]
+    m2["Algebra"]
+    m3["Coordinates"]
+    m4["WeakZilberPink"]
+    m5["Kernel"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AxSchanuel.Rank](../AxSchanuel/Rank.lean) · [MainTheorems.AxSchanuel](AxSchanuel.lean) · [AxSchanuel.Algebra](../AxSchanuel/Algebra.lean) · [AxSchanuel.Coordinates](../AxSchanuel/Coordinates.lean) · [Geometric.WeakZilberPink](../../ModularEffective/Geometric/WeakZilberPink.lean) · [Differential.Kernel](../../ModularEffective/Differential/Kernel.lean)
 
 ## Files here
 
@@ -59,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ModularEffective | 2 | [MainTheorems/AxSchanuel](AxSchanuel.lean) → [Geometric/WeakZilberPink](../../ModularEffective/Geometric/WeakZilberPink.lean) |
 | EllipticPowers | 1 | [MainTheorems/ModularTorusPointCount](ModularTorusPointCount.lean) → [EllipticPowers/BoxCount](../../EllipticPowers/BoxCount.lean) |
 | Siegel | 1 | [MainTheorems/Tower](Tower.lean) → [PointCounting/Descent](../../Siegel/PointCounting/Descent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

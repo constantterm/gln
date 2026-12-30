@@ -16,17 +16,45 @@ One exit from this directory is [LeviCap](LeviCap.lean), imported by [EveryField
 
 [CapProducts/LeviCap](LeviCap.lean) → [BlockStep/MetaplecticCaps](../MetaplecticCaps.lean) → … 19 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LeviCap.lean](LeviCap.lean#L157) at line 157
+## Statement of `leviGauge_eq`
 
-~~~lean
-theorem levi_cap [Fintype (Pic X S)] (st : X.IsStep S (Sh.indSub 𝔅 V) 1 ⟨∅, ∅⟩) (ba : IsBasis S u 0 τ ψ) (cl : IsClass (g + 1) c) {I} (h : HasNf X S k u τ g c I)
-~~~
+In this directory, [CapProducts.LeviCap](LeviCap.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwistCommutator.lean](TwistCommutator.lean#L64) at line 64
+- $( v )$
 
-~~~lean
-theorem comm (ok : H.Ok 1) (ch : (p : R) = 0) (κ : X.KroneckerData R) (x) : mulCls H ψ (·.toAdd.val) (X.zeta S (kernel κ n n) (fun _ => 1) H.low x) =
-~~~
+The conclusion is
+
+$$
+\mathsf{leviGauge} \thinspace k \thinspace v = \mathsf{kL} \thinspace k \thinspace ( \mathsf{iv} \thinspace v )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem leviGauge_eq
+    (v) :
+    leviGauge k v = kL k (iv v)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LeviCocycle"]
+    m1["LeviCap"]
+    m2["CapCommutation"]
+    m3["MetaplecticCaps"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CapProducts.LeviCocycle](LeviCocycle.lean) · [CapProducts.LeviCap](LeviCap.lean) · [FrameConstruction.CapCommutation](../../../Complexes/ZetaOperator/FrameConstruction/CapCommutation.lean) · [BlockStep.MetaplecticCaps](../MetaplecticCaps.lean)
 
 ## Files here
 
@@ -61,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MetaplecticCaps.lean | 3 | [CapProducts/LeviCap](LeviCap.lean) → [BlockStep/MetaplecticCaps](../MetaplecticCaps.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

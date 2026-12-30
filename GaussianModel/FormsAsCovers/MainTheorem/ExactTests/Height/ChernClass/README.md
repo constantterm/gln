@@ -16,17 +16,54 @@ One exit from this directory is [SeriesNaturality](SeriesNaturality.lean), impor
 
 [ChernClass/SeriesNaturality](SeriesNaturality.lean) → [MetricIndependence/ThomPolynomial](../MetricIndependence/ThomPolynomial.lean) → … 13 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [SeriesNaturality.lean](SeriesNaturality.lean#L107) at line 107
+## Statement of `IsRay.ratio`
 
-~~~lean
-theorem lift_inverse : lift c n ((lin 1)⁻¹ʳ * F) = (lin n)⁻¹ʳ * lift c n F := by
-~~~
+In this directory, [ChernClass.RayCoordinates](RayCoordinates.lean#L74) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Flat.lean](Flat.lean#L33) at line 33
+- $( h : \mathsf{IsRay} \thinspace M \thinspace c )$
 
-~~~lean
-theorem Monad.Holds.chern_flat (h : m.Holds G ξ η 0) (flag : G.IsFlag M N ξ η) (hM : M.IsHermitian) (eA : m.A = M.submatrix some some) (eB : m.B = N.submatrix some some)
-~~~
+- $( b : \mathsf{IsBracket} \thinspace B )$
+
+- $( r : \mathsf{Ratio} \thinspace M \thinspace \alpha )$
+
+- $( i \thinspace j )$
+
+The conclusion is
+
+$$
+( \alpha \thinspace i ) . D = 0 \land B \thinspace ( \alpha \thinspace i ) . d \thinspace ( \alpha \thinspace j ) . d = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsRay.ratio
+    (h : IsRay M c)
+    (b : IsBracket B)
+    (r : Ratio M α)
+    (i j) :
+    (α i).D = 0 ∧ B (α i).d (α j).d = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Jet"]
+    m1["RayCoordinates"]
+    m2["NeutralCases"]
+    m3["DifferentialTypes"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ChernClass.Jet](Jet.lean) · [ChernClass.RayCoordinates](RayCoordinates.lean) · [ChernClass.NeutralCases](NeutralCases.lean) · [ChernClass.DifferentialTypes](DifferentialTypes.lean)
 
 ## Files here
 
@@ -63,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | MetricIndependence | 2 | [ChernClass/Main](Main.lean) → [MetricIndependence/ThomPolynomial](../MetricIndependence/ThomPolynomial.lean) |
 | Induction | 1 | [ChernClass/Main](Main.lean) → [Induction/MetricDeformation](../Induction/MetricDeformation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

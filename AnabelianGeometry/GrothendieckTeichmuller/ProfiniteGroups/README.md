@@ -16,17 +16,50 @@ One exit from this directory is [ProfiniteCompletion/Part03](ProfiniteCompletion
 
 [ProfiniteCompletion/Part03](ProfiniteCompletion/Part03.lean) → [GrothendieckTeichmuller/Main](../Assembly/GrothendieckTeichmuller/Main.lean) → [Ihara/IharaIsomorphism](../../TeichmullerForms/Ihara/IharaIsomorphism.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ProfiniteCompletion/Part03.lean](ProfiniteCompletion/Part03.lean#L93) at line 93
+## Statement of `mem_V`
 
-~~~lean
-structure BraidGroupFacts : Prop where
-~~~
+In this subtree, [CompletionExactness.HopfPart01](CompletionExactness/HopfPart01.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProfiniteCompletion/Part02.lean](ProfiniteCompletion/Part02.lean#L70) at line 70
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-structure ConfigurationFibrationFacts : Prop where
-~~~
+- $\lbrace p : P \rbrace$
+
+The conclusion is
+
+$$
+p \in V \thinspace P \thinspace n \leftrightarrow \forall k \le n , \forall \varphi \in A \thinspace P \thinspace k , \varphi \thinspace p = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_V
+    {n : ℕ}
+    {p : P} :
+    p ∈ V P n ↔ ∀ k ≤ n, ∀ φ ∈ A P k, φ p = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["HopfPart01"]
+    m2["CompletionExactness.Main"]
+    m3["Extension"]
+    m4["Grothendieck<br/>Teichmuller.Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[CompletionExactness.Defs](CompletionExactness/Defs.lean) · [CompletionExactness.HopfPart01](CompletionExactness/HopfPart01.lean) · [CompletionExactness.Main](CompletionExactness/Main.lean) · [CompletionExactness.Extension](CompletionExactness/Extension.lean) · [GrothendieckTeichmuller.Main](../Assembly/GrothendieckTeichmuller/Main.lean)
 
 ## Subdirectories
 
@@ -64,5 +97,3 @@ structure ConfigurationFibrationFacts : Prop where
 | GroupTheory | 34 | [GrothendieckTeichmuller/Part01](GrothendieckTeichmuller/Part01.lean) → [BraidRelations/Action](../GroupTheory/BraidRelations/Action.lean) |
 | Topology | 27 | [CompletionExactness/Open](CompletionExactness/Open.lean) → [ConfigurationSpaces/Covering](../Topology/ConfigurationSpaces/Covering.lean) |
 | EllipticCurves | 2 | [CompletionLemmas/Part10](CompletionLemmas/Part10.lean) → [Uniformization/Part08](../EllipticCurves/Uniformization/Part08.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

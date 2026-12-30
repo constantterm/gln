@@ -16,17 +16,55 @@ One exit from this directory is [ConstantExtension/RegularSubspaces](ConstantExt
 
 [ConstantExtension/RegularSubspaces](ConstantExtension/RegularSubspaces.lean) → [SecondLift/SumsOfTwists](../SecondLift/SumsOfTwists.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ConstantExtension/RegularSubspaces.lean](ConstantExtension/RegularSubspaces.lean#L152) at line 152
+## Statement of `HasEqualMatrixRanks.exists_graph`
 
-~~~lean
-theorem IsPiece.exists_hilbert [FineAxes (F.axes H)] [Algebra ℚ K] (h : IsPiece R Z) : ∃ χ : PolyFun (Deg H), ∀ g : Deg H, IsConvex g.1 → χ g = (Rk (Z g) ⊥).toReal := by
-~~~
+In this directory, [Lift.EqualRankPairs](EqualRankPairs.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConstantExtension/ThickModuleMatrices.lean](ConstantExtension/ThickModuleMatrices.lean#L101) at line 101
+- $\lbrace S : \mathsf{AddSubgroup} \thinspace ( A \times B ) \rbrace$
 
-~~~lean
-theorem frequently_steady (a) : ∃ᶠ θ in 𝓝[>] 0, IsSteady M (lower a θ) := (nhdsGT_basis 0).frequently_iff.2 fun δ p => by
-~~~
+- $( h : \mathbf{N1} \thinspace ( S : \mathsf{Set} \thinspace ( A \times B ) ) )$
+
+- $( \mathsf{one} : 1 \in S )$
+
+Here $\mathbf{N1}$ denotes `HasEqualMatrixRanks`.
+
+The conclusion is
+
+$$
+\exists R , \mathsf{IsGraph} \thinspace R \land \forall z \in S , z \in R
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem HasEqualMatrixRanks.exists_graph
+    {S : AddSubgroup (A × B)}
+    (h : HasEqualMatrixRanks (S : Set (A × B)))
+    (one : 1 ∈ S) :
+    ∃ R, IsGraph R ∧ ∀ z ∈ S, z ∈ R
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConstantExtension"]
+    m1["EqualRankPairs"]
+    m2["CombinationOperators"]
+    m3["Chart"]
+    m4["GenericRank"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Model.ConstantExtension](../../Model/ConstantExtension.lean) · [Lift.EqualRankPairs](EqualRankPairs.lean) · [Lift.CombinationOperators](CombinationOperators.lean) · [Model.Chart](../../Model/Chart.lean) · [Lift.GenericRank](GenericRank.lean)
 
 ## Subdirectories
 
@@ -74,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PiecesTheorem | 3 | [ConstantExtension/Main](ConstantExtension/Main.lean) → [Matrices/SheafHypotheses](../../PiecesTheorem/Matrices/SheafHypotheses.lean) |
 | Diagonal | 1 | [Lift/RegularRows](RegularRows.lean) → [RelativeFreeModule/LimitGeneration](../../Diagonal/RelativeFreeModule/LimitGeneration.lean) |
 | FirstMoment | 1 | [Lift/ExtendedSheaf](ExtendedSheaf.lean) → [FirstMoment/Sheaf](../FirstMoment/Sheaf.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

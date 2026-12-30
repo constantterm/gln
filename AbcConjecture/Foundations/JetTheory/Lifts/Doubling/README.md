@@ -16,17 +16,51 @@ One exit from this directory is [Depth](Depth.lean), imported by [JetTheory/Lift
 
 [Doubling/Depth](Depth.lean) → [Lifts/Doubling](../Doubling.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Depth.lean](Depth.lean#L120) at line 120
+## Statement of `Ga_one_eq_G_succ`
 
-~~~lean
-theorem ev_heights (n : ℕ) {C₀ : ℕ} (h₀ : 10 ≤ C₀) (C₁ : ℝ) (c c' : ℕ) : ∃ M : ℕ, ∀ᶠ s : Sc in adm,
-~~~
+In this directory, [Doubling.Basic](Basic.lean#L131) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Fiber.lean](Fiber.lean#L161) at line 161
+- $( j : \mathbb{N} )$
 
-~~~lean
-theorem exists_fibre (C₁ : ℝ) (κ : ℕ) : ∃ C' : ℕ, ∀ᶠ s : Sc in adm, ∀ (𝒮 : Fam A n C₀ s) (j k Q : ℕ)
-~~~
+Here $\mathbf{N1}$ denotes `TowerInterpolant`.
+
+The conclusion is
+
+$$
+T . \mathbf{N1} \thinspace j \thinspace 1 = T . G \thinspace ( j + 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Ga_one_eq_G_succ
+    (j : ℕ) :
+    T.TowerInterpolant j 1 = T.G (j + 1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Centering"]
+    m1["Lifts.Doubling.Basic"]
+    m2["BandCurves"]
+    m3["Averaging"]
+    m4["OnePrime"]
+    m5["LiftsAtScale.<br/>Doubling.Basic"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Filtrations.Centering](../../../Preliminaries/Filtrations/Centering.lean) · [Doubling.Basic](Basic.lean) · [JetTheory.BandCurves](../../BandCurves.lean) · [Lifts.Averaging](../Averaging.lean) · [Doubling.OnePrime](OnePrime.lean) · [Doubling.Basic](../../../../NumberFields/Effective/LiftsAtScale/Doubling/Basic.lean)
 
 ## Files here
 
@@ -61,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | NumberFields | 23 | [Doubling/Fiber](Fiber.lean) → [LinearLifts/HalvedCurveHeight](../../../../NumberFields/Effective/LinearLifts/HalvedCurveHeight.lean) |
 | Doubling.lean | 1 | [Doubling/Depth](Depth.lean) → [Lifts/Doubling](../Doubling.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

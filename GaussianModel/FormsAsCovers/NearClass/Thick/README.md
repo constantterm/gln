@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [NearSheaf/FieldE
 
 [Thick/Main](Main.lean) → [FieldExtension/TameProduct](../../MainTheorem/NearSheaf/FieldExtension/TameProduct.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L128) at line 128
+## Statement of `image`
 
-~~~lean
-theorem exists_thick (r n₀ : ℕ) [NeZero r] : ∃ L, ∀ {G B S : Type} [AddCommGroup G] [DecidableEq G] [Ring B] [SetLike S B] [AddSubgroupClass S B]
-~~~
+In this directory, [Thick.Images](Images.lean#L126) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Sheaf.lean](Sheaf.lean#L64) at line 64
+- $( s : \mathsf{IsImage} \thinspace \sigma \thinspace \theta \thinspace L \thinspace X \thinspace I )$
 
-~~~lean
-theorem isSlight [Grand.FineAxes 𝔸] {s : Scale r} (one : 1 ≤ s.v) {ν : Grand.PolyFun G →ₗ[ℝ] ℝ}
-~~~
+- $( x : Q \thinspace X )$
+
+The conclusion is
+
+$$
+Q \thinspace L \land Q \thinspace I \land t \thinspace X = t \thinspace L + t \thinspace I
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem image
+    (s : IsImage σ θ L X I)
+    (x : Q X) :
+    Q L ∧ Q I ∧ t X = t L + t I
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["Images"]
+    m2["ComplexAxioms"]
+    m3["InfiniteDepth"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ThickComplexes.Main](../../FormsAtInfinity/Norm/ThickComplexes/Main.lean) · [Thick.Images](Images.lean) · [NormBound.ComplexAxioms](../NormBound/ComplexAxioms.lean) · [Thick.InfiniteDepth](InfiniteDepth.lean)
 
 ## Files here
 
@@ -64,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Archimedean | 1 | [Thick/Sheaf](Sheaf.lean) → [Archimedean/Hilbert](../Archimedean/Hilbert.lean) |
 | FormsAtInfinity | 1 | [Thick/Main](Main.lean) → [Layers/Slices](../../FormsAtInfinity/CuspFormClass/Layers/Slices.lean) |
 | Lift | 1 | [Thick/Functor](Functor.lean) → [Lift/Functor](../Lift/Functor.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

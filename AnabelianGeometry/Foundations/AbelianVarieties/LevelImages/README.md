@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Implica
 
 [LevelImages/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L37) at line 37
+## Statement of `tr_zero`
 
-~~~lean
-theorem finite_equations_cut_out_level_images (hDG : PadicSections.G.DegreeBoundStatements.RatioMovedByRootOfUnity) : LevelImagesFinitelyManyEquations := by
-~~~
+In this directory, [LevelImages.ScaledTranslatesStable](ScaledTranslatesStable.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ScaledTranslates.lean](ScaledTranslates.lean#L18) at line 18
+- $( n : \mathbb{N} )$
 
-~~~lean
-def Reps (T : ThetaVarietyData K Ω) (n : ℕ) {N : ℕ} (b : Fin N → T.M) : Prop :=
-~~~
+- $( A : T . M )$
+
+The conclusion is
+
+$$
+T . \mathsf{Tr} \thinspace n \thinspace A \thinspace ( 0 : T . M \to \Omega ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tr_zero
+    (n : ℕ)
+    (A : T.M) :
+    T.Tr n A (0 : T.M → Ω) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ScaledTranslatesNonzero"]
+    m1["ScaledTranslatesStable"]
+    m2["PointSeparation"]
+    m3["Homogeneous<br/>PolynomialsInSections"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[LevelImages.ScaledTranslatesNonzero](ScaledTranslatesNonzero.lean) · [LevelImages.ScaledTranslatesStable](ScaledTranslatesStable.lean) · [LevelImages.PointSeparation](PointSeparation.lean) · [LevelImages.HomogeneousPolynomialsInSections](HomogeneousPolynomialsInSections.lean)
 
 ## Files here
 
@@ -78,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 2 | [LevelImages/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) |
 | NormalisedValues | 1 | [LevelImages/ScaledTranslates](ScaledTranslates.lean) → [NormalisedValues/BoundedElementsStatement](../NormalisedValues/BoundedElementsStatement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

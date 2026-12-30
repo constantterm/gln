@@ -16,17 +16,49 @@ One exit from this directory is [DirectImageSplitting](DirectImageSplitting.lean
 
 [ClassProjectors/DirectImageSplitting](DirectImageSplitting.lean) → [LeafTheorem/ClassDecompositionTower](../../../MultiplicativeFormalGroupLeaf/LeafTheorem/ClassDecompositionTower.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [DirectImageSplitting.lean](DirectImageSplitting.lean#L41) at line 41
+## Statement of `sub_mem_leafClassLattice`
 
-~~~lean
-theorem split_push (N : leafBundle S L Y) (hS : classSplittingTheorem) (hI : almostInvariantTheoremMonomial)
-~~~
+In this directory, [ClassProjectors.Lattice](Lattice.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LargerDisc.lean](LargerDisc.lean#L107) at line 107
+- $( S : \mathsf{W4Base} \thinspace p \thinspace \mathsf{Cp} \thinspace G )$
 
-~~~lean
-theorem classProjector_mulVec_eq_classSum (hW : W4Norm S)
-~~~
+Here $\mathbf{N1}$ denotes `leafClassLattice`.
+
+The conclusion is
+
+$$
+\forall a \in \mathbf{N1} \thinspace S , \forall b \in \mathbf{N1} \thinspace S , a - b \in \mathbf{N1} \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sub_mem_leafClassLattice
+    (S : W4Base p Cp G) :
+    ∀ a ∈ leafClassLattice S, ∀ b ∈ leafClassLattice S, a - b ∈ leafClassLattice S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LeafBundle"]
+    m1["Lattice"]
+    m2["Defs"]
+    m3["LatticeSubgroup"]
+    m4["Generation"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Defs.LeafBundle](../../../PadicPeriodAnalysis/Defs/LeafBundle.lean) · [ClassProjectors.Lattice](Lattice.lean) · [ClassProjectors.Defs](Defs.lean) · [ClassProjectors.LatticeSubgroup](LatticeSubgroup.lean) · [LimitClasses.Generation](../LimitClasses/Generation.lean)
 
 ## Files here
 
@@ -74,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LimitClasses | 4 | [ClassProjectors/LatticeSubgroup](LatticeSubgroup.lean) → [LimitClasses/Main](../LimitClasses/Main.lean) |
 | DirectImageBound | 3 | [ClassProjectors/SlowGrowthComponents](SlowGrowthComponents.lean) → [DirectImageBound/OrthogonalIdempotents](../DirectImageBound/OrthogonalIdempotents.lean) |
 | MultiplicativeFormalGroupLeaf | 1 | [ClassProjectors/DirectImageSplitting](DirectImageSplitting.lean) → [LeafTheorem/ClassDecompositionTower](../../../MultiplicativeFormalGroupLeaf/LeafTheorem/ClassDecompositionTower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Convergence](Convergence.lean), imported by [As
 
 [GaussianCocycle/Convergence](Convergence.lean) → [LocallySymmetricSpaces/Comparison](../../Assembly/LocallySymmetricSpaces/Comparison.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Convergence.lean](Convergence.lean#L28) at line 28
+## Statement of `dom_iff`
 
-~~~lean
-theorem ArtinGalois.GaussianShuffleComparison.gaussConv_holds : ArtinGalois.GaussianShuffleComparison.GaussConv := by
-~~~
+In this directory, [GaussianCocycle.HermitianPartForm](HermitianPartForm.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CocycleIdentity.lean](CocycleIdentity.lean#L5) at line 5
+- $( H : J \to J \to \mathbb{C} )$
 
-~~~lean
-theorem ArtinGalois.GaussianPrismHomotopy.gaussCobN_holds : ArtinGalois.GaussianPrismHomotopy.GaussCobN := by
-~~~
+The conclusion is
+
+$$
+H \in \mathsf{Dom} \thinspace J \leftrightarrow \forall x : J \to \mathbb{C} , x \ne 0 \to 0 \lt \mathsf{qf} \thinspace H \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dom_iff
+    (H : J → J → ℂ) :
+    H ∈ Dom J ↔ ∀ x : J → ℂ, x ≠ 0 → 0 < qf H x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ThetaSeries"]
+    m1["HermitianPartForm"]
+    m2["ThetaBound"]
+    m3["Integrability"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[ZetaCocycle.ThetaSeries](../../Statements/ZetaCocycle/ThetaSeries.lean) · [GaussianCocycle.HermitianPartForm](HermitianPartForm.lean) · [GaussianCocycle.ThetaBound](ThetaBound.lean) · [GaussianCocycle.Integrability](Integrability.lean) · [ConeQuotientIntegration.Main](../../AutomorphicForms/ConeQuotientIntegration/Main.lean)
 
 ## Files here
 
@@ -67,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 3 | [GaussianCocycle/Convergence](Convergence.lean) → [LocallySymmetricSpaces/Comparison](../../Assembly/LocallySymmetricSpaces/Comparison.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

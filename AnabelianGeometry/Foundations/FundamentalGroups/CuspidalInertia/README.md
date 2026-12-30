@@ -16,17 +16,47 @@ One exit from this directory is [FrobeniusFiniteOrbit](FrobeniusFiniteOrbit.lean
 
 [CuspidalInertia/FrobeniusFiniteOrbit](FrobeniusFiniteOrbit.lean) → [FrobeniusFixedPlaces/Layer](../../Curves/FrobeniusFixedPlaces/Layer.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FrobeniusFiniteOrbit.lean](FrobeniusFiniteOrbit.lean#L56) at line 56
+## Statement of `twBase_of_twTowHyp₂`
 
-~~~lean
-theorem exists_pow_apply_eq_of_finite_orbit (hAlg : Algebra.IsAlgebraic L A) (ph : twT k L A l S ≃+* twT k L A l S)
-~~~
+In this directory, [CuspidalInertia.FrobeniusFixingPlace](FrobeniusFixingPlace.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Finiteness.lean](Finiteness.lean#L15) at line 15
+- $( \mathsf{hT} : \mathsf{twTowHyp} \thinspace k \thinspace L \thinspace A \thinspace l \thinspace S )$
 
-~~~lean
-theorem unramified_chars_finite_of_kummer (hK : TowerKummerTheory) : UnramifiedCharsFinite₂ := by
-~~~
+The conclusion is
+
+$$
+\mathsf{twBase} \thinspace k \thinspace L \thinspace A \thinspace l
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem twBase_of_twTowHyp₂
+    (hT : twTowHyp k L A l S) :
+    twBase k L A l
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrobeniusPower<br/>Conjugation"]
+    m1["FrobeniusFixingPlace"]
+    m2["GaloisStatements"]
+    m3["Statement"]
+    m4["InertiaImage"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CuspidalInertia.FrobeniusPowerConjugation](FrobeniusPowerConjugation.lean) · [CuspidalInertia.FrobeniusFixingPlace](FrobeniusFixingPlace.lean) · [GenericTower.GaloisStatements](../GenericTower/GaloisStatements.lean) · [AddingPlace.Statement](../AddingPlace/Statement.lean) · [CuspidalInertia.InertiaImage](InertiaImage.lean)
 
 ## Files here
 
@@ -79,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 1 | [CuspidalInertia/FrobeniusFiniteOrbit](FrobeniusFiniteOrbit.lean) → [FrobeniusFixedPlaces/Layer](../../Curves/FrobeniusFixedPlaces/Layer.lean) |
 | UnramifiedCharacterLifting | 1 | [CuspidalInertia/Statement](Statement.lean) → [UnramifiedCharacterLifting/FromKummer](../UnramifiedCharacterLifting/FromKummer.lean) |
 | UnramifiedTransfer | 1 | [CuspidalInertia/Finiteness](Finiteness.lean) → [UnramifiedTransfer/CommonOpenKernel](../UnramifiedTransfer/CommonOpenKernel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

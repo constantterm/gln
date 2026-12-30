@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [Tilt/Main](Main.lean) → [SenDataFromTilt/Theorems](../Theorems.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L54) at line 54
+## Statement of `tiltFieldSharp_eq_zero`
 
-~~~lean
-theorem preTiltDataExists_holds : PreTiltDataExists p :=
-~~~
+In this directory, [Tilt.Field](Field.lean#L141) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L11) at line 11
+- $\lbrace x : \mathsf{TiltField} \thinspace p \rbrace$
 
-~~~lean
-structure PreTiltData (Cb : Type) [NontriviallyNormedField Cb] [IsUltrametricDist Cb]
-~~~
+The conclusion is
+
+$$
+\mathsf{tiltFieldSharp} \thinspace p \thinspace x = 0 \leftrightarrow x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tiltFieldSharp_eq_zero
+    {x : TiltField p} :
+    tiltFieldSharp p x = 0 ↔ x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Field"]
+    m2["Basic"]
+    m3["Continuity"]
+    m4["Norm"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Tilt.Statement](Statement.lean) · [Tilt.Field](Field.lean) · [Tilt.Basic](Basic.lean) · [GaloisActionOnCp.Continuity](../../MultiplicativeFormalGroupLeaf/GaloisActionOnCp/Continuity.lean) · [Tilt.Norm](Norm.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FieldOfNorms | 1 | [Tilt/Statement](Statement.lean) → [FieldOfNorms/Statement](../FieldOfNorms/Statement.lean) |
 | HodgeTateRankTwoLattice | 1 | [Tilt/Main](Main.lean) → [FontaineTheta/Statements](../../HodgeTateRankTwoLattice/FontaineTheta/Statements.lean) |
 | Theorems.lean | 1 | [Tilt/Main](Main.lean) → [SenDataFromTilt/Theorems](../Theorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

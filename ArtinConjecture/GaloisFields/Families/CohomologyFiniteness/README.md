@@ -16,17 +16,56 @@ One exit from this directory is [FiniteCoefficients](FiniteCoefficients.lean), i
 
 [CohomologyFiniteness/FiniteCoefficients](FiniteCoefficients.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteCoefficients.lean](FiniteCoefficients.lean#L31) at line 31
+## Statement of `mem_levelSubgroup₄`
 
-~~~lean
-theorem ArtinGalois.Fam.finHN_holds : ArtinGalois.Fam.CohomologyFiniteLengthOfOperators := by
-~~~
+In this directory, [CohomologyFiniteness.LocalLevelFactors](LocalLevelFactors.lean#L72) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [QuotientCoefficients.lean](QuotientCoefficients.lean#L26) at line 26
+- $\lbrace n \thinspace c : \mathbb{N} \rbrace$
 
-~~~lean
-theorem ArtinGalois.Fam.finCc_holds : ArtinGalois.Fam.FinCc := by
-~~~
+$$
+\lbrace g : \mathsf{FiniteAdelicGL}_{11} \thinspace D \rbrace
+$$
+
+Here $\mathbf{N1}$ denotes `LevelSubgroupConditions`.
+
+The conclusion is
+
+$$
+g \in \mathsf{LevelSubgroup} \thinspace D \thinspace n \thinspace c \leftrightarrow g \in \mathbf{N1} \thinspace D \thinspace n \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_levelSubgroup₄
+    {n c : ℕ}
+    {g : FiniteAdelicGL₁₁ D} :
+    g ∈ LevelSubgroup D n c ↔ g ∈ LevelSubgroupConditions D n c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteAdeles"]
+    m1["LocalLevelFactors"]
+    m2["Defs"]
+    m3["GeometricData"]
+    m4["TorsionFreeSubgroup"]
+    m5["StabilizerResolution"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CuspidalBasics.FiniteAdeles](../../../../Functoriality/SmallRank/AutomorphicForms/CuspidalBasics/FiniteAdeles.lean) · [CohomologyFiniteness.LocalLevelFactors](LocalLevelFactors.lean) · [UnitaryU22.Defs](../../../../Functoriality/SmallRank/AutomorphicForms/UnitaryU22/Defs.lean) · [ArithmeticCohomology.GeometricData](../../../../Reciprocity/RegularWeight/Statements/ArithmeticCohomology/GeometricData.lean) · [CohomologyFiniteness.TorsionFreeSubgroup](TorsionFreeSubgroup.lean) · [CohomologyFiniteness.StabilizerResolution](StabilizerResolution.lean)
 
 ## Files here
 
@@ -77,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 3 | [CohomologyFiniteness/StabilizerResolutionOpenLevel](StabilizerResolutionOpenLevel.lean) → [Weights/CuspidalOrIsobaric](../../AutomorphicForms/Weights/CuspidalOrIsobaric.lean) |
 | CohomologyComparison | 3 | [CohomologyFiniteness/DoubleCosetDecomposition](DoubleCosetDecomposition.lean) → [CohomologyComparison/Part02](../CohomologyComparison/Part02.lean) |
 | NaturalModel | 3 | [CohomologyFiniteness/StabilizerResolution](StabilizerResolution.lean) → [NaturalModel/ImageRing](../NaturalModel/ImageRing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

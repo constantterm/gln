@@ -16,17 +16,42 @@ One exit from this directory is [StepFunctionsDense](StepFunctionsDense.lean), i
 
 [PerfectComplexes/StepFunctionsDense](StepFunctionsDense.lean) → [SiteLemmas/Separation](../../RankInduction/Purity/ArcLemmas/SiteLemmas/Separation.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [StepFunctionsDense.lean](StepFunctionsDense.lean#L135) at line 135
+## Statement of `T_le`
 
-~~~lean
-theorem eqv_tens_act_sop_of_isUnit_disc (nb : y.Numbered) (disc : IsUnit (φ (x y.disc))) (h : 𝒜 = ⊥ ∨ 𝒜 = ⊤) :
-~~~
+In this directory, [PerfectComplexes.Values](Values.lean#L123) gives the following theorem. Section variables and instances remain in scope.
 
-From [WeakLimits.lean](WeakLimits.lean#L44) at line 44
+The conclusion is
 
-~~~lean
-theorem exists_words [ArtinSoluble.CA.IsCNL B] (pf : Perf u Y) {w} {t : A} (wk : InWeakClosure₂ A (valued T z φ) (T w, t)) (f : A →+* B) (Q : B[X]) : ∃ e : List L →₀ B,
-~~~
+$$
+\mathsf{Th} . T \thinspace y \le \mathsf{Th} . \mathsf{sheet} \thinspace y \land \mathsf{Th} . \mathsf{sheet} \thinspace y \le \mathsf{RingHom} . \mathsf{ker} \thinspace ( \mathsf{residue} \thinspace B )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem T_le :
+    Th.T y ≤ Th.sheet y ∧ Th.sheet y ≤ RingHom.ker (residue B)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KatzExtension"]
+    m1["Values"]
+    m2["Sheet"]
+    m3["StepFunctionsDense"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[InitialPoints.KatzExtension](../../../PatchedComplexes/InitialPoints/KatzExtension.lean) · [PerfectComplexes.Values](Values.lean) · [WeakLinks.Sheet](../WeakLinks/Sheet.lean) · [PerfectComplexes.StepFunctionsDense](StepFunctionsDense.lean)
 
 ## Files here
 
@@ -62,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFieldsProofs | 3 | [PerfectComplexes/RieszProjector](RieszProjector.lean) → [FiniteSlope/PolynomialRelation](../../../../AllFieldsProofs/BlockStep/FiniteSlope/PolynomialRelation.lean) |
 | Partition.lean | 2 | [PerfectComplexes/StepFunctionsDense](StepFunctionsDense.lean) → [PatchedComplexes/Partition](../Partition.lean) |
 | BlockStep | 1 | [PerfectComplexes/StepFunctionsDense](StepFunctionsDense.lean) → [Sheet/Line](../../BlockStep/Sheet/Line.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

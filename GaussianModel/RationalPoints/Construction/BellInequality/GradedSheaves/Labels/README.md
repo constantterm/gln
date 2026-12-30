@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [RationalPoints/C
 
 [Labels/Main](Main.lean) → [Construction/Main](../../../Main.lean) → [RationalPoints/Main](../../../../Main.lean) → [Results/Definitions](../../../../../../Results/Definitions.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L40) at line 40
+## Statement of `ht_select_le`
 
-~~~lean
-theorem Splits.framed : h.degeneration.Framed (hyperfilter ℕ) :=
-~~~
+In this directory, [Labels.Events](Events.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Events.lean](Events.lean#L39) at line 39
+- $( s \thinspace n \thinspace x )$
 
-~~~lean
-protected theorem Labels.invariant [Ground k] [Uncountable k] {σ : Type} [Fintype σ] {W : Stages c (_root_.Fin 2 → U) I} {Λ : W.Limit 𝒰 k K} {F g l}
-~~~
+The conclusion is
+
+$$
+( W \thinspace n ) . \mathsf{ht} \thinspace x \thinspace ( W . \mathsf{select} \thinspace s \thinspace n ) \le ( W \thinspace n ) . \mathsf{defect} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ht_select_le
+    (s n x) :
+    (W n).ht x (W.select s n) ≤ (W n).defect x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Events"]
+    m2["StagesAndLimit"]
+    m3["Main"]
+    m4["MeanValue"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Labels.Basic](Basic.lean) · [Labels.Events](Events.lean) · [FlatSheaf.StagesAndLimit](../../../FlatSheaf/StagesAndLimit.lean) · [Labels.Main](Main.lean) · [GradedSheaves.MeanValue](../MeanValue.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 1 | [Labels/Main](Main.lean) → [Construction/Main](../../../Main.lean) |
 | MeanValue.lean | 1 | [Labels/Events](Events.lean) → [GradedSheaves/MeanValue](../MeanValue.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

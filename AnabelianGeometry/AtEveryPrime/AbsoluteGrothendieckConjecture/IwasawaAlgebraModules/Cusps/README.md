@@ -16,11 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [SenOperatorOnFun
 
 [Cusps/Main](Main.lean) → [CosetEigenvectors/Main](../../SenOperatorOnFunctions/CosetEigenvectors/Main.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L14) at line 14
+## Statement of `cuspDifferenceLowersWeight_holds_atEveryPrime`
 
-~~~lean
-theorem cuspDifferenceLowersWeight_holds_atEveryPrime : CuspPropertiesAtEveryPrime p := by
-~~~
+In this directory, [Cusps.Main](Main.lean#L14) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `CuspPropertiesAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cuspDifferenceLowersWeight_holds_atEveryPrime :
+    CuspPropertiesAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GenusZeroAndOpen<br/>Subgroups.Main"]
+    m1["AtEveryPrime.AbsoluteGrothendieck<br/>Conjecture.IwasawaAlgebraModules.Cusps.Main"]
+    m2["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.IwasawaAlgebraModules.Cusps.Main"]
+    m3["IdealsAndModules"]
+    m4["CosetEigenvectors.Main"]
+    m5["SecondOrder"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GenusZeroAndOpenSubgroups.Main](../../GenusZeroAndOpenSubgroups/Main.lean) · [Cusps.Main](Main.lean) · [Cusps.Main](../../../../AbsoluteGrothendieckConjecture/IwasawaAlgebraModules/Cusps/Main.lean) · [IwasawaAlgebraModules.IdealsAndModules](../IdealsAndModules.lean) · [CosetEigenvectors.Main](../../SenOperatorOnFunctions/CosetEigenvectors/Main.lean) · [Assembly.SecondOrder](../../SenOperatorOnFunctions/Assembly/SecondOrder.lean)
 
 ## Files here
 
@@ -47,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SenOperatorOnFunctions | 2 | [Cusps/Main](Main.lean) → [CosetEigenvectors/Main](../../SenOperatorOnFunctions/CosetEigenvectors/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

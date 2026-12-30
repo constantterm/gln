@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [FormalSchemes/Pr
 
 [SectionCount/Main](Main.lean) → [ProjectiveModel/Affine](../ProjectiveModel/Affine.lean) → … 8 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L72) at line 72
+## Statement of `Pair.right`
 
-~~~lean
-theorem LocalSystem.eq_zero_of_forall_mul (x : 𝔛.Z) {c : R} (h : ∃ᶠ n : ℕ in atTop, ∀ F, 𝒱.IsRow n F → F x * .C c = 0) : c = 0 := by
-~~~
+In this directory, [SectionCount.Koszul](Koszul.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RowsAsKernel.lean](RowsAsKernel.lean#L73) at line 73
+- $( h : \mathsf{Pair} \thinspace u \thinspace v )$
 
-~~~lean
-theorem exists_fg_glob (big : 𝔛.c + 1 ≤ N) : ∃ A ≤ glob 𝒱 (fil 𝔛 N) n, A.FG ∧ ∀ F ∈ glob 𝒱 (fil 𝔛 N) n, ∃ G ∈ A, G - F ∈ null R (fil 𝔛 N) := by
-~~~
+- $( y \thinspace \varphi )$
+
+The conclusion is
+
+$$
+v \thinspace y \cdot \varphi \in \mathsf{cut} \thinspace u \thinspace y \to \varphi \in \mathsf{cut} \thinspace u \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Pair.right
+    (h : Pair u v)
+    (y φ) :
+    v y * φ ∈ cut u y → φ ∈ cut u y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FreeFactorisation"]
+    m1["Koszul"]
+    m2["CousinProblem"]
+    m3["FiniteModule"]
+    m4["Vanishing"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SectionCount.FreeFactorisation](FreeFactorisation.lean) · [SectionCount.Koszul](Koszul.lean) · [SectionCount.CousinProblem](CousinProblem.lean) · [SectionCount.FiniteModule](FiniteModule.lean) · [SectionCount.Vanishing](Vanishing.lean)
 
 ## Files here
 
@@ -68,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | CartierTrace | 1 | [SectionCount/Main](Main.lean) → [CartierTrace/Jets](../CartierTrace/Jets.lean) |
 | ProjectiveModel | 1 | [SectionCount/Main](Main.lean) → [ProjectiveModel/Affine](../ProjectiveModel/Affine.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [SpectralCount/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L4) at line 4
+## Statement of `greedy`
 
-~~~lean
-theorem ArtinGalois.DC.specCP_holds : ArtinGalois.DC.SpecCP := by
-~~~
+In this directory, [SpectralCount.FiniteSubsum](FiniteSubsum.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EigenvalueProjection.lean](EigenvalueProjection.lean#L48) at line 48
+- $( P : \mathsf{Finset} \thinspace ( \mathsf{Submodule} \thinspace \mathbb{C} \thinspace X ) )$
 
-~~~lean
-theorem filt {M Y β ι : Type} [AddCommGroup M] [Module ℂ M] [AddCommGroup Y] [Module ℂ Y]
-~~~
+- $( \mathsf{hP} : \forall a \in P , \mathsf{Inv} \thinspace \rho \thinspace a \land \forall b \le a , \mathsf{Inv} \thinspace \rho \thinspace b \to b = \bot \lor b = a )$
+
+The conclusion is
+
+$$
+\exists t \subseteq P , t . \mathsf{SupIndep} \thinspace \mathsf{id} \land t . \mathsf{sup} \thinspace \mathsf{id} = P . \mathsf{sup} \thinspace \mathsf{id}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem greedy
+    (P : Finset (Submodule ℂ X))
+    (hP : ∀ a ∈ P, Inv ρ a ∧ ∀ b ≤ a, Inv ρ b → b = ⊥ ∨ b = a) :
+    ∃ t ⊆ P, t.SupIndep id ∧ t.sup id = P.sup id
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["FiniteSubsum"]
+    m2["EigenvalueProjection"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [SpectralCount.FiniteSubsum](FiniteSubsum.lean) · [SpectralCount.EigenvalueProjection](EigenvalueProjection.lean) · [SphericalComponents.Main](../../../AllFieldsProofs/AdelicLevels/SphericalComponents/Main.lean)
 
 ## Files here
 
@@ -61,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllFieldsProofs | 3 | [SpectralCount/EigenvalueProjection](EigenvalueProjection.lean) → [SphericalComponents/Main](../../../AllFieldsProofs/AdelicLevels/SphericalComponents/Main.lean) |
 | SolubleLayers | 1 | [SpectralCount/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

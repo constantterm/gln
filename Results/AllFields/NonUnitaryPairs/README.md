@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [Results/Main](..
 
 [NonUnitaryPairs/Main](Main.lean) → [Results/Main](../../Main.lean) → [Results/All](../../All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `isobaric_iff`
 
-~~~lean
-theorem SectionsAndComplements.Close.NonUnitaryPairs.top : SectionsAndComplements.Close.NonUnitaryPairs.Result ∧ MainClauses.ArithmeticGeometry.Rest.ZerosAndPoles.Orders := ⟨SectionsAndComplements.Close…
-~~~
+In this directory, [NonUnitaryPairs.IsobaricLFunction](IsobaricLFunction.lean#L113) gives the following theorem. Section variables and instances remain in scope.
 
-From [GrandRiemannHypothesis.lean](GrandRiemannHypothesis.lean#L112) at line 112
+The conclusion is
 
-~~~lean
-theorem main : Result := ⟨models, fun _ _ _ L _ _ _ => ⟨grandRiemann L, exist L, classicalToAdelicEigenforms_holds L⟩, result.2.1, result.2.2.1, result.2.2.2.1⟩
-~~~
+$$
+\mathsf{Isobaric} \thinspace \mathsf{rec} \thinspace \psi \thinspace u \leftrightarrow \mathsf{exponents} \thinspace A \subseteq u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isobaric_iff :
+    Isobaric rec ψ u ↔ exponents A ⊆ u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EpsilonIndependence"]
+    m1["IsobaricLFunction"]
+    m2["Statement"]
+    m3["Main"]
+    m4["UnitaryCase"]
+    m5["ProductsOverParts"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[NonUnitaryPairs.EpsilonIndependence](EpsilonIndependence.lean) · [NonUnitaryPairs.IsobaricLFunction](IsobaricLFunction.lean) · [NonUnitaryPairs.Statement](Statement.lean) · [ReciprocityModels.Main](../../Clauses/NumberFields/ReciprocityModels/Main.lean) · [NonUnitaryPairs.UnitaryCase](UnitaryCase.lean) · [NonUnitaryPairs.ProductsOverParts](ProductsOverParts.lean)
 
 ## Files here
 
@@ -64,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SatoTate | 2 | [NonUnitaryPairs/GrandRiemannHypothesis](GrandRiemannHypothesis.lean) → [SatoTate/GrandRiemann](../SatoTate/GrandRiemann.lean) |
 | Main.lean | 1 | [NonUnitaryPairs/Main](Main.lean) → [Results/Main](../../Main.lean) |
 | WeilFormLifts | 1 | [NonUnitaryPairs/GrandRiemannHypothesis](GrandRiemannHypothesis.lean) → [WeilFormLifts/Poles](../WeilFormLifts/Poles.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,60 @@ One exit from this directory is [LatticeLowerBound](LatticeLowerBound.lean), imp
 
 [WeierstrassInvariant/LatticeLowerBound](LatticeLowerBound.lean) → [Jets/RadiiAndCharacters](../../SingleWeightOne/Jets/RadiiAndCharacters.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LatticeLowerBound.lean](LatticeLowerBound.lean#L87) at line 87
+## Statement of `mem_OP`
 
-~~~lean
-theorem c_lower (hN : W4Norm S) : ∃ δ : ℝ, 0 < δ ∧ ∀ (a : padicRationalSpace p S.h) (ν : ℕ), 1 ≤ ν →
-~~~
+In this directory, [WeierstrassInvariant.RestrictionBounds](RestrictionBounds.lean#L131) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FactorialNorm.lean](FactorialNorm.lean#L87) at line 87
+- $\lbrace S : \mathsf{W4Base} \thinspace p \thinspace \mathsf{Cp} \thinspace G \rbrace$
 
-~~~lean
-theorem norm_pow_div_factorial_lt_one (S : W4Base p Cp G) {b : Cp} (hb : ‖b‖ < expConvergenceRadius p) {n : ℕ} (hn : 1 ≤ n) :
-~~~
+- $\lbrace F : \mathsf{Subfield} \thinspace \mathsf{Cp} \rbrace$
+
+- $\lbrace h : S . \mathsf{PS} \rbrace$
+
+- $( \mathsf{hh} : h \in S . \mathbf{N1} \thinspace F )$
+
+Here $\mathbf{N1}$ denotes `PolydiscTateAlgebra`.
+
+The conclusion is
+
+$$
+\mathsf{IsRestricted} \thinspace S . \mathsf{rad} \thinspace h \land \forall I , \mathsf{coeff} \thinspace I \thinspace h \in F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_OP
+    {S : W4Base p Cp G}
+    {F : Subfield Cp}
+    {h : S.PS}
+    (hh : h ∈ S.PolydiscTateAlgebra F) :
+    IsRestricted S.rad h ∧ ∀ I, coeff I h ∈ F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RestrictionStatements"]
+    m1["RestrictionBounds"]
+    m2["MemLp"]
+    m3["Basic"]
+    m4["FactorialNorm"]
+    m5["PolynomialNormAttained"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[WeierstrassInvariant.RestrictionStatements](RestrictionStatements.lean) · [WeierstrassInvariant.RestrictionBounds](RestrictionBounds.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [TateAlgebra.Basic](../TateAlgebra/Basic.lean) · [WeierstrassInvariant.FactorialNorm](FactorialNorm.lean) · [WeierstrassInvariant.PolynomialNormAttained](PolynomialNormAttained.lean)
 
 ## Files here
 
@@ -75,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConstantClasses | 2 | [WeierstrassInvariant/FactorialNorm](FactorialNorm.lean) → [AlmostInvariantSmall/NormGap](../../ConstantClasses/AlmostInvariantSmall/NormGap.lean) |
 | Invariants | 2 | [WeierstrassInvariant/LatticeLowerBound](LatticeLowerBound.lean) → [Invariants/LatticeQuotientFinite](../Invariants/LatticeQuotientFinite.lean) |
 | LeafBundleTheorem | 2 | [WeierstrassInvariant/LatticeLowerBound](LatticeLowerBound.lean) → [LeafBundleTheorem/QuotientCharacters](../LeafBundleTheorem/QuotientCharacters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

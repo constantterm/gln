@@ -16,17 +16,50 @@ One exit from this directory is [PowerSumSieve](PowerSumSieve.lean), imported by
 
 [NoShifts/PowerSumSieve](PowerSumSieve.lean) → [AutomorphicFamilies/NoShiftsTheorem](../NoShiftsTheorem.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PowerSumSieve.lean](PowerSumSieve.lean#L93) at line 93
+## Statement of `roots_ne`
 
-~~~lean
-theorem OneSieve.pow (h : OneSieve r Sg ν) (ae : ∀ᵐ x ∂ν, ∀ v ∉ Sg, (∀ m, x v m = ∑ i, roots r x v i ^ m) ∧ ‖∏ i, roots r x v i‖ = 1)
-~~~
+In this directory, [NoShifts.SpectralNorms](SpectralNorms.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SpectralNorms.lean](SpectralNorms.lean#L119) at line 119
+- $( x : \mathsf{Dat} \thinspace k )$
 
-~~~lean
-theorem ae_unit (lam : ∀ {t : Fin r → ℂ}, (∀ i, t i ≠ 0) → sphericalHeckeEigenvalue₂ v t (SymplecticTransfer.tμ r v fun _ => 1) = ∏ i, t i) (hv : v ∉ Sg) : ∀ᵐ x ∂ν, ‖∏ i, roots r x v i‖ = 1 := by
-~~~
+- $( v \thinspace i )$
+
+The conclusion is
+
+$$
+\mathsf{roots} \thinspace r \thinspace x \thinspace v \thinspace i \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem roots_ne
+    (x : Dat k)
+    (v i) :
+    roots r x v i ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SpectralComparison"]
+    m1["SpectralNorms"]
+    m2["LocalSatake"]
+    m3["DoubleCosetSum"]
+    m4["PowerSumSieve"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SpectralTheory.SpectralComparison](../../../../GaloisFields/Statements/SpectralTheory/SpectralComparison.lean) · [NoShifts.SpectralNorms](SpectralNorms.lean) · [CuspidalSupport.LocalSatake](../../../../GaloisFields/AutomorphicForms/CuspidalSupport/LocalSatake.lean) · [SatakeIsomorphism.DoubleCosetSum](../../../../GaloisFields/HeckeAlgebras/SatakeIsomorphism/DoubleCosetSum.lean) · [NoShifts.PowerSumSieve](PowerSumSieve.lean)
 
 ## Files here
 
@@ -54,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | NoShiftsTheorem.lean | 1 | [NoShifts/PowerSumSieve](PowerSumSieve.lean) → [AutomorphicFamilies/NoShiftsTheorem](../NoShiftsTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

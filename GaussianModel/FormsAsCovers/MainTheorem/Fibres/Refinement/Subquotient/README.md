@@ -16,17 +16,47 @@ One exit from this directory is [JetAction](JetAction.lean), imported by [Compar
 
 [Subquotient/JetAction](JetAction.lean) → [Divisors/DeterminantDivisors](../../../PiecesTheorem/Comparison/Divisors/DeterminantDivisors.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [JetAction.lean](JetAction.lean#L56) at line 56
+## Statement of `cls_zero`
 
-~~~lean
-theorem Stage.exists_subquotient [NeZero d] (S : Stage (β.finerBaseComparison h Λ dom')) {E : Y₀.Sheaf K} (tidy : E.IsTidy (CategoryTheory.CategoryStruct.id E.M)) (big : X₀.IsBig K)
-~~~
+In this directory, [Subquotient.SubquotientModule](SubquotientModule.lean#L179) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L98) at line 98
+- $\lbrace v \rbrace$
 
-~~~lean
-theorem eventually_jets [Closed.IsCover S₀.F] (onto : ∀ A : (T₀.toBase a).counted.Ω.Sub (Unit ⊕ Unit), ∃ X, H.emb X = A) {𝓤 : Set ((chained T₀ a).Place → ℝ)}
-~~~
+The conclusion is
+
+$$
+Q . \mathsf{cls} \thinspace a \thinspace v = 0 \leftrightarrow v . 1 \in Q . \mathsf{tors} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cls_zero
+    {v} :
+    Q.cls a v = 0 ↔ v.1 ∈ Q.tors a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GenericallyClosed"]
+    m1["SubquotientModule"]
+    m2["RightLimits"]
+    m3["DefectRanks"]
+    m4["GermSpan"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Subquotient.GenericallyClosed](GenericallyClosed.lean) · [Subquotient.SubquotientModule](SubquotientModule.lean) · [Subquotient.RightLimits](RightLimits.lean) · [Line.DefectRanks](../../../FarBound/Local/Line/DefectRanks.lean) · [Subquotient.GermSpan](GermSpan.lean)
 
 ## Files here
 
@@ -90,5 +120,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Rank | 2 | [Subquotient/JetAction](JetAction.lean) → [Rank/GenericLengths](../Rank/GenericLengths.lean) |
 | SubquotientRounding.lean | 1 | [Subquotient/CellDensity](CellDensity.lean) → [Refinement/SubquotientRounding](../SubquotientRounding.lean) |
 | ThickRoundings.lean | 1 | [Subquotient/ModuleRounding](ModuleRounding.lean) → [Refinement/ThickRoundings](../ThickRoundings.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

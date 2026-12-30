@@ -16,17 +16,49 @@ One exit from this directory is [Part01](Part01.lean), imported by [ReductionThe
 
 [ReductionTheory/Part01](Part01.lean) → [DeterminantSlices/TranslationInvariance](../Proofs/ReductionTheory/DeterminantSlices/TranslationInvariance.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L11) at line 11
+## Statement of `col_zero`
 
-~~~lean
-structure MatApi (R : Type) [CommRing R] (n : ℕ) : Prop where
-~~~
+In a related module on the import path, [Matrices.ColumnEntries](../Proofs/ReductionTheory/Matrices/ColumnEntries.lean#L84) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HaarMeasure.lean](HaarMeasure.lean#L16) at line 16
+- $( l : \mathbb{N} )$
 
-~~~lean
-structure UnipotentHaarMeasureProperties (l : ℕ) (ν : Measure (G k n)) (B : Set (G k n)) : Prop where
-~~~
+The conclusion is
+
+$$
+( \mathsf{col} \thinspace l \thinspace ( 0 : \mathsf{Fin} \thinspace l \to R ) : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace R ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem col_zero
+    (l : ℕ) :
+    (col l (0 : Fin l → R) : GL (Fin n) R) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MatrixSubgroups"]
+    m1["ColumnEntries"]
+    m2["Part01"]
+    m3["SubgroupClosure"]
+    m4["ChangeOfRing"]
+    m5["Assembly"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[ReductionTheory.MatrixSubgroups](MatrixSubgroups.lean) · [Matrices.ColumnEntries](../Proofs/ReductionTheory/Matrices/ColumnEntries.lean) · [ReductionTheory.Part01](Part01.lean) · [Matrices.SubgroupClosure](../Proofs/ReductionTheory/Matrices/SubgroupClosure.lean) · [Matrices.ChangeOfRing](../Proofs/ReductionTheory/Matrices/ChangeOfRing.lean) · [Matrices.Assembly](../Proofs/ReductionTheory/Matrices/Assembly.lean)
 
 ## Files here
 
@@ -55,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Proofs | 35 | [ReductionTheory/MatrixSubgroups](MatrixSubgroups.lean) → [Matrices/ChangeOfRing](../Proofs/ReductionTheory/Matrices/ChangeOfRing.lean) |
 | ConverseTheoremPreliminaries | 1 | [ReductionTheory/HaarMeasure](HaarMeasure.lean) → [ConverseTheoremPreliminaries/SimpleSupercuspidalTypes](../ConverseTheoremPreliminaries/SimpleSupercuspidalTypes.lean) |
 | MirabolicExpansion | 1 | [ReductionTheory/Part01](Part01.lean) → [MirabolicExpansion/Statement](../MirabolicExpansion/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [ProPTrees/Assemb
 
 [RelationDescent/Main](Main.lean) → [Assembly/Reduction](../Assembly/Reduction.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L138) at line 138
+## Statement of `jumpRelationFromFiniteLevel_holds`
 
-~~~lean
-theorem modPHomLiftsToPadicInt_holds : ModPHomLiftsToPadicInt p := by
-~~~
+In this directory, [RelationDescent.VertexRelation](VertexRelation.lean#L9) gives the following theorem. Section variables and instances remain in scope.
 
-From [VertexRelation.lean](VertexRelation.lean#L9) at line 9
+Here $\mathbf{N1}$ denotes `JumpRelationFromFiniteLevel`.
 
-~~~lean
-theorem jumpRelationFromFiniteLevel_holds : JumpRelationFromFiniteLevel p := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem jumpRelationFromFiniteLevel_holds :
+    JumpRelationFromFiniteLevel p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RelationDescent.Main"]
+    m1["VertexRelation"]
+    m2["DescentStatement"]
+    m3["VertexRelation.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RelationDescent.Main](Main.lean) · [RelationDescent.VertexRelation](VertexRelation.lean) · [VertexRelation.DescentStatement](../VertexRelation/DescentStatement.lean) · [VertexRelation.Main](../VertexRelation/Main.lean)
 
 ## Files here
 
@@ -55,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | VertexRelation | 2 | [RelationDescent/Main](Main.lean) → [VertexRelation/Main](../VertexRelation/Main.lean) |
 | Assembly | 1 | [RelationDescent/Main](Main.lean) → [Assembly/Reduction](../Assembly/Reduction.lean) |
 | OpenSubgroupClasses | 1 | [RelationDescent/Main](Main.lean) → [OpenSubgroupClasses/OpenRetract](../OpenSubgroupClasses/OpenRetract.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

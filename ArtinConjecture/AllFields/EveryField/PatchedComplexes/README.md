@@ -16,17 +16,52 @@ One exit from this directory is [FixedField](FixedField.lean), imported by [Ever
 
 [PatchedComplexes/FixedField](FixedField.lean) → [ParallelLoci/InertiaFamily](../ParallelLoci/InertiaFamily.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FixedField.lean](FixedField.lean#L94) at line 94
+## Statement of `Oper.over_iff`
 
-~~~lean
-theorem isChart : ∀ᶠ i : StageIndex₂ in StageUltrafilter₃, IsChart p (fun v : Tame S => D.gen v i.2) (y.at_ i).poly (nilradical _) := FixedFieldPlaces.isChart D h
-~~~
+In this directory, [PatchedComplexes.InducedModules](InducedModules.lean#L95) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Patching.lean](Patching.lean#L148) at line 148
+- $( Z : \mathsf{Oper} \thinspace N \thinspace R \thinspace X \thinspace S )$
 
-~~~lean
-theorem patch_kos [Fintype ι] : ∃ e : ∀ Z : ∀ i : StageIndex₂, Kos ι (Rep.{0} (R i.1) H),
-~~~
+- $( Z^{\prime} : \mathsf{Oper} \thinspace N \thinspace R^{\prime} \thinspace X \thinspace T )$
+
+The conclusion is
+
+$$
+Z . \mathsf{Over} \thinspace \varphi \thinspace Z^{\prime} \leftrightarrow Z . \mathsf{push} \thinspace \varphi \thinspace T = Z^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Oper.over_iff
+    (Z : Oper N R X S)
+    (Z' : Oper N R' X T) :
+    Z.Over φ Z' ↔ Z.push φ T = Z'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ChartDefs"]
+    m1["InducedModules"]
+    m2["PatchingDefs"]
+    m3["ChainsExact"]
+    m4["Chains"]
+    m5["Level"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PatchedComplexes.ChartDefs](ChartDefs.lean) · [PatchedComplexes.InducedModules](InducedModules.lean) · [PatchedComplexes.PatchingDefs](PatchingDefs.lean) · [PatchedComplexes.ChainsExact](ChainsExact.lean) · [BaseChange.Chains](BaseChange/Chains.lean) · [BaseChange.Level](BaseChange/Level.lean)
 
 ## Subdirectories
 
@@ -141,5 +176,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MainConjecture | 80 | [PatchedComplexes/Charts](Charts.lean) → [MainConjecture/Sheet](../MainConjecture/Sheet.lean) |
 | Operators | 44 | [PatchedComplexes/BoundaryValueDefs](BoundaryValueDefs.lean) → [Duality/Boundary](../Operators/Duality/Boundary.lean) |
 | BlockStep | 42 | [Charts/Main](Charts/Main.lean) → [Constituents/NumberedFrameModel](../BlockStep/Constituents/NumberedFrameModel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

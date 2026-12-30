@@ -16,17 +16,50 @@ One exit from this directory is [UnitaryGroup/Defs](UnitaryGroup/Defs.lean), imp
 
 [UnitaryGroup/Defs](UnitaryGroup/Defs.lean) → [MiddleDegreeVanishing/Vanishing](../Statements/MiddleDegreeVanishing/Vanishing.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [UnitaryGroup/Defs.lean](UnitaryGroup/Defs.lean#L24) at line 24
+## Statement of `ev_eq_zero`
 
-~~~lean
-structure IsLocalUnitaryEmbedding (w : Pl E) (j : GL (Fin (2 * Rank.r)) (Fv E w) →* UUa E) : Prop where
-~~~
+In this subtree, [UnitaryGroup.LocalVectors](UnitaryGroup/LocalVectors.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnitaryGroup/Rank.lean](UnitaryGroup/Rank.lean#L3) at line 3
+- $\lbrace w : \mathsf{Pl} \thinspace E \rbrace$
 
-~~~lean
-class Rank where
-~~~
+- $\lbrace x : \mathsf{Fv} \thinspace E \thinspace w \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{Valued} . v \thinspace x = 0 \leftrightarrow x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ev_eq_zero
+    {w : Pl E}
+    {x : Fv E w} :
+    Valued.v x = 0 ↔ x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["LocalVectors"]
+    m2["FixedPoints"]
+    m3["FiniteAdeles"]
+    m4["MarkingRealMap"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[UnitaryGroup.Defs](UnitaryGroup/Defs.lean) · [UnitaryGroup.LocalVectors](UnitaryGroup/LocalVectors.lean) · [UnitaryGroup.FixedPoints](UnitaryGroup/FixedPoints.lean) · [CuspidalBasics.FiniteAdeles](../../../Functoriality/SmallRank/AutomorphicForms/CuspidalBasics/FiniteAdeles.lean) · [Uniformisation.MarkingRealMap](../ModuliSpaces/Uniformisation/MarkingRealMap.lean)
 
 ## Subdirectories
 
@@ -57,5 +90,3 @@ class Rank where
 | HeckeAlgebras | 7 | [UnitaryGroup/FixedPoints](UnitaryGroup/FixedPoints.lean) → [SatakeMaps/LocalHeckeOperators](../HeckeAlgebras/SatakeMaps/LocalHeckeOperators.lean) |
 | EtaleCohomology | 5 | [UnitaryGroup/Defs](UnitaryGroup/Defs.lean) → [UnitaryVanishing/GroupCohomologyStatement](../EtaleCohomology/UnitaryVanishing/GroupCohomologyStatement.lean) |
 | Analysis | 4 | [UnitaryGroup/Rank](UnitaryGroup/Rank.lean) → [HermitianMatrices/ConvexitySublevelSets](../Analysis/HermitianMatrices/ConvexitySublevelSets.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

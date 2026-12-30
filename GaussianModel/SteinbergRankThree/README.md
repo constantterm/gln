@@ -16,17 +16,49 @@ One exit from this directory is [Automorphic/GL3/ConverseTheorem/Statement/Main]
 
 [Statement/Main](Automorphic/GL3/ConverseTheorem/Statement/Main.lean) → [FormsAsCovers/Statement](../FormsAsCovers/Statement.lean) → [Results/Definitions](../../Results/Definitions.lean) → [Results/All](../../Results/All.lean)
 
-From [Automorphic/GL3/ConverseTheorem/Statement/Main.lean](Automorphic/GL3/ConverseTheorem/Statement/Main.lean#L6) at line 6
+## Statement of `mem_placesOver`
 
-~~~lean
-def Forms.SatisfiesClassicalTheorems {k : Type} [Field k] [NumberField k] (F : Forms k) : Prop :=
-~~~
+In this subtree, [ExplicitFormula.QuadraticInduction](Automorphic/GL3/ConverseTheorem/ExplicitFormula/QuadraticInduction.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Automorphic/GL3/ConverseTheorem/Statement/LFunctionHypotheses.lean](Automorphic/GL3/ConverseTheorem/Statement/LFunctionHypotheses.lean#L15) at line 15
+- $\lbrace v : \mathsf{Place} \thinspace k \rbrace$
 
-~~~lean
-structure IsRankinSelberg (σ τ : F.Form) (θ : ℝ) (β : Place k → Multiset ℂ) (L : ℂ → ℂ) : Prop where
-~~~
+The conclusion is
+
+$$
+v \in \mathsf{placesOver} \thinspace k \thinspace p \leftrightarrow \mathsf{below} \thinspace v = p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_placesOver
+    {v : Place k} :
+    v ∈ placesOver k p ↔ below v = p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Places"]
+    m1["QuadraticInduction"]
+    m2["Formula"]
+    m3["FactorLogarithms"]
+    m4["SplitQuadraticFields"]
+    m5["RegularFormLFunctions"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[NumberField.Places](Automorphic/GL3/ConverseTheorem/Weights/NumberField/Places.lean) · [ExplicitFormula.QuadraticInduction](Automorphic/GL3/ConverseTheorem/ExplicitFormula/QuadraticInduction.lean) · [ExplicitFormula.Formula](Automorphic/GL3/ConverseTheorem/ExplicitFormula/Formula.lean) · [EulerProduct.FactorLogarithms](../Foundations/Zeros/EulerProduct/FactorLogarithms.lean) · [OverRationals.SplitQuadraticFields](Automorphic/GL3/ConverseTheorem/OverRationals/SplitQuadraticFields.lean) · [WeilGroupCharacters.RegularFormLFunctions](Automorphic/GL3/WeilGroupCharacters/RegularFormLFunctions.lean)
 
 ## Subdirectories
 
@@ -83,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FormsAsCovers | 21 | [Statement/Main](Automorphic/GL3/ConverseTheorem/Statement/Main.lean) → [FormsAsCovers/Statement](../FormsAsCovers/Statement.lean) |
 | AutomorphicForms | 10 | [Ideles/Defs](Shimura/Ideles/Defs.lean) → [LanglandsGroupIsogeny/Steps](../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/LanglandsGroupIsogeny/Steps.lean) |
 | Ramanujan | 6 | [WildField/DeFinetti](LineBundles/WildField/DeFinetti.lean) → [DeFinetti/SymmetricSystemField](../Ramanujan/Field/DeFinetti/SymmetricSystemField.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Place/Primes/Mai
 
 [RealExponentField/Main](Main.lean) → [Primes/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L59) at line 59
+## Statement of `mem_vanishing`
 
-~~~lean
-theorem exists_dilation {σ σ'} (i : Induces x σ σ') (p : 0 < c) (pure : ∀ {s τ}, R.Pure s τ → R.Pure (c * s) (mapAut σ.toHom τ)) : ∃ ψ : SitedFieldEmbedding F F,
-~~~
+In this directory, [RealExponentField.LeadingTerms](LeadingTerms.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Field.lean](Field.lean#L123) at line 123
+- $\lbrace p : \alpha \to \mathsf{Prop} \rbrace$
 
-~~~lean
-theorem exists_dilation [Complete F] (σ : SitedFieldEmbedding K K) {c : ℝ} (n : c ≠ 0) :
-~~~
+- $\lbrace y : \alpha \times \iota \to k . M \rbrace$
+
+The conclusion is
+
+$$
+y \in \mathsf{vanishing} \thinspace p \leftrightarrow \forall a , p \thinspace a \to \forall i , y \thinspace ( a , i ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_vanishing
+    {p : α → Prop}
+    {y : α × ι → k.M} :
+    y ∈ vanishing p ↔ ∀ a, p a → ∀ i, y (a, i) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Polynomials"]
+    m1["LeadingTerms"]
+    m2["CanonicalPoint"]
+    m3["PointAtZero"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[RealExponentField.Polynomials](Polynomials.lean) · [RealExponentField.LeadingTerms](LeadingTerms.lean) · [RealExponentField.CanonicalPoint](CanonicalPoint.lean) · [TrivialValuation.PointAtZero](../../../TrivialValuation/PointAtZero.lean)
 
 ## Files here
 
@@ -58,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | TrivialValuation | 3 | [RealExponentField/Field](Field.lean) → [TrivialValuation/Field](../../../TrivialValuation/Field.lean) |
 | Main.lean | 1 | [RealExponentField/Main](Main.lean) → [Primes/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

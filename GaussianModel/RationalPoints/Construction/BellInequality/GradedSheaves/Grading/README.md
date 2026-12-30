@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [RationalPoints/C
 
 [Grading/Main](Main.lean) → [Construction/Main](../../../Main.lean) → [RationalPoints/Main](../../../../Main.lean) → [Results/Definitions](../../../../../../Results/Definitions.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L40) at line 40
+## Statement of `ht_le`
 
-~~~lean
-theorem Link.exists_graded {R₀ : W₀.Marked k 𝒰} {R : W.Marked k 𝒰} {x v e} (D : Link R₀ R x v e) (framed : D.Framed 𝒰) {y₀ : FlatSheafReading Unit R₀.sheaf}
-~~~
+In this directory, [Grading.Reindex](Reindex.lean#L65) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RefinementLimit.lean](RefinementLimit.lean#L42) at line 42
+- $( y : R . \mathsf{sheaf} . \mathsf{Fin} \thinspace x \thinspace Y )$
 
-~~~lean
-theorem exists_regrading [FiniteDimensional ℝ U] [c.Equipped k] [Unbounded (𝒰 : Filter I)] (Q : W.Marked k 𝒰) {B} (flat : W'.IsFlat 𝒰 (.ofReal B)) :
-~~~
+The conclusion is
+
+$$
+R^{\prime} . \mathsf{sheaf} . \mathsf{Fin} \thinspace x \thinspace ( \varphi \thinspace Y ) \land R^{\prime} . \mathsf{sheaf} . \mathsf{ht} \thinspace x \thinspace ( \varphi \thinspace Y ) \le R . \mathsf{sheaf} . \mathsf{ht} \thinspace x \thinspace Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ht_le
+    (y : R.sheaf.Fin x Y) :
+    R'.sheaf.Fin x (φ Y) ∧ R'.sheaf.ht x (φ Y) ≤ R.sheaf.ht x Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ThreeSheaves"]
+    m1["Reindex"]
+    m2["StagesAndLimit"]
+    m3["Sheaf"]
+    m4["RefinementLimit"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[GradedSheaves.ThreeSheaves](../ThreeSheaves.lean) · [Grading.Reindex](Reindex.lean) · [FlatSheaf.StagesAndLimit](../../../FlatSheaf/StagesAndLimit.lean) · [FlatSheaf.Sheaf](../../../FlatSheaf/Sheaf.lean) · [Grading.RefinementLimit](RefinementLimit.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Grading/Main](Main.lean) → [Construction/Main](../../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,56 @@ One exit from this directory is [EulerFactorisation](EulerFactorisation.lean), i
 
 [RankinSelberg/EulerFactorisation](EulerFactorisation.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [EulerFactorisation.lean](EulerFactorisation.lean#L15) at line 15
+## Statement of `unipotentCompact_unipotent_mul_iff`
 
-~~~lean
-theorem main : ReductionTheory.ReductionTheoryDef3 → AdelicAnalysis.St_cmp → AdelicAnalysis.St_psi → EisensteinSums.FourierCoefficientSlowlyIncreasing → EisensteinSums.FourierCoefficientKeepsSatake → Sy…
-~~~
+In this directory, [RankinSelberg.UnipotentInvariance](UnipotentInvariance.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Unfolding.lean](Unfolding.lean#L47) at line 47
+- $( \mathsf{hm} : \mathbf{N1} )$
 
-~~~lean
-theorem main : ReductionTheory.ReductionTheoryDef3 → EisensteinSums.FourierCoefficientSlowlyIncreasing → AdelicAnalysis.St_cmp → AdelicAnalysis.St_bas → AdelicAnalysis.St_box → AdelicAnalysis.St_psi → A…
-~~~
+- $( v : \mathsf{Pl} \thinspace k )$
+
+- $( y \thinspace h : G \thinspace k \thinspace m )$
+
+- $( \mathsf{hy} : \mathsf{Uni} \thinspace y )$
+
+Here $\mathbf{N1}$ denotes `St_mat`.
+
+The conclusion is
+
+$$
+\mathsf{NK} \thinspace v \thinspace ( y \cdot h ) \leftrightarrow \mathsf{NK} \thinspace v \thinspace h
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unipotentCompact_unipotent_mul_iff
+    (hm : St_mat)
+    (v : Pl k)
+    (y h : G k m)
+    (hy : Uni y) :
+    NK v (y * h) ↔ NK v h
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Integrability"]
+    m1["UnipotentInvariance"]
+    m2["FiniteProduct"]
+    m3["EulerFactorisation"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[RankinSelberg.Integrability](Integrability.lean) · [RankinSelberg.UnipotentInvariance](UnipotentInvariance.lean) · [RankinSelberg.FiniteProduct](FiniteProduct.lean) · [RankinSelberg.EulerFactorisation](EulerFactorisation.lean)
 
 ## Files here
 
@@ -69,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanConverse | 3 | [RankinSelberg/UnramifiedFactor](UnramifiedFactor.lean) → [DifferenceOfSums/Part02](../../ArchimedeanConverse/DifferenceOfSums/Part02.lean) |
 | EveryPlace | 2 | [RankinSelberg/EulerFactorisation](EulerFactorisation.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | TestFunctions | 1 | [RankinSelberg/UnramifiedFactor](UnramifiedFactor.lean) → [TestFunctions/NeighbourhoodMonotonicity](../TestFunctions/NeighbourhoodMonotonicity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

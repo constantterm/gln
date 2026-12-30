@@ -16,17 +16,49 @@ One exit from this directory is [FunctionSpaces](FunctionSpaces.lean), imported 
 
 [SiegelParabolic/FunctionSpaces](FunctionSpaces.lean) → [RayClassCharacters/Statements](../../ClassFieldTheory/RayClassCharacters/Statements.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FunctionSpaces.lean](FunctionSpaces.lean#L33) at line 33
+## Statement of `posB_cases`
 
-~~~lean
-theorem translate_congr_of_sub_mem {x y : MonoidAlgebra S ℋ} (h : x - y ∈ (Level.triv S K).ideal) {f : Z → X} (hf : f ∈ subZ S Z X K) :
-~~~
+In this directory, [SiegelParabolic.DoubleCosetOperators](DoubleCosetOperators.lean#L342) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GlobalData.lean](GlobalData.lean#L52) at line 52
+- $( l : \mathsf{Fin} \thinspace ( 2 \cdot m ) )$
 
-~~~lean
-structure GeneralLinearGlobalData (𝒬 : GlobalLevelData Λ m (GLa L m)) (J : LvJ L m) (ix : ∀ n, 𝒬.I n → Pl L × ℕ × Bool) : Prop where
-~~~
+The conclusion is
+
+$$
+\exists b \thinspace a , l = \mathsf{posB} \thinspace m \thinspace b \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem posB_cases
+    (l : Fin (2 * m)) :
+    ∃ b a, l = posB m b a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EquivariantCochainMaps"]
+    m1["DoubleCosetOperators"]
+    m2["GeneralLinearPoint"]
+    m3["KernelMaps"]
+    m4["UnipotentKernel"]
+    m5["WeightStatements"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SiegelParabolic.EquivariantCochainMaps](EquivariantCochainMaps.lean) · [SiegelParabolic.DoubleCosetOperators](DoubleCosetOperators.lean) · [SiegelParabolic.GeneralLinearPoint](GeneralLinearPoint.lean) · [SiegelParabolic.KernelMaps](KernelMaps.lean) · [SiegelParabolic.UnipotentKernel](UnipotentKernel.lean) · [Reciprocity.WeightStatements](../../Assembly/Reciprocity/WeightStatements.lean)
 
 ## Files here
 
@@ -91,5 +123,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 15 | [SiegelParabolic/FunctionSpaces](FunctionSpaces.lean) → [PatchedFunctor/Defs](../../Families/PatchedFunctor/Defs.lean) |
 | Assembly | 14 | [SiegelParabolic/DoubleCosetOperators](DoubleCosetOperators.lean) → [Reciprocity/WeightStatements](../../Assembly/Reciprocity/WeightStatements.lean) |
 | UnitaryLevels | 8 | [SiegelParabolic/GlobalData](GlobalData.lean) → [UnitaryLevels/FiniteQuotientContinuity](../UnitaryLevels/FiniteQuotientContinuity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

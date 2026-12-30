@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [AxLemma/Main](Main.lean) → [LeafConnection/CoordinatesAndNorms](../CoordinatesAndNorms.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L16) at line 16
+## Statement of `ax_s_eq`
 
-~~~lean
-theorem almostInvariantFromLowLevel_of_bound (hN : IsNormProperties p) (hD : WeightZeroOneDecomposition p) (hR : AlmostInvariantLowLevelBound p) (hP : FractionFieldNormCompletion) : AlmostInvariantFromL…
-~~~
+In this directory, [AxLemma.ResidueClasses](ResidueClasses.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AlmostInvariantFractions.lean](AlmostInvariantFractions.lean#L55) at line 55
+- $\lbrace h \thinspace k : \mathbb{N} \rbrace$
 
-~~~lean
-theorem low {H : Subgroup Y.Γ} {k t : ℕ} (htk : t ≤ k) {CF cR δ : ℝ} (hCF : 0 ≤ CF) (hcR : 0 ≤ cR) (hδ : 0 ≤ δ)
-~~~
+- $\lbrace a \thinspace b : \mathsf{Fin} \thinspace h \to \mathbb{Z} \mathbf{N1} [ p ] \rbrace$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\mathsf{axs} \thinspace k \thinspace a = \mathsf{axs} \thinspace k \thinspace b \leftrightarrow a - b \in \mathsf{pA} \thinspace p \thinspace h \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ax_s_eq
+    {h k : ℕ}
+    {a b : Fin h → ℤ_[p]} :
+    axs k a = axs k b ↔ a - b ∈ pA p h k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["ResidueClasses"]
+    m2["AlmostInvariantFractions"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[AxLemma.Basic](Basic.lean) · [AxLemma.ResidueClasses](ResidueClasses.lean) · [AxLemma.AlmostInvariantFractions](AlmostInvariantFractions.lean) · [AxLemma.Main](Main.lean)
 
 ## Files here
 
@@ -61,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 1 | [AxLemma/Main](Main.lean) → [AxLemma/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/LeafConnection/AxLemma/Main.lean) |
 | CoordinatesAndNorms.lean | 1 | [AxLemma/Main](Main.lean) → [LeafConnection/CoordinatesAndNorms](../CoordinatesAndNorms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

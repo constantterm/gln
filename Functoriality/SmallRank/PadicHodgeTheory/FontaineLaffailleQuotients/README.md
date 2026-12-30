@@ -16,17 +16,52 @@ One exit from this directory is [TwistHodgeTateWeights](TwistHodgeTateWeights.le
 
 [FontaineLaffailleQuotients/TwistHodgeTateWeights](TwistHodgeTateWeights.lean) → [RankTwoTwist/Basic](../../../../ArtinConjecture/AllFieldsProofs/CrystallineLifting/RankTwoTwist/Basic.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TwistHodgeTateWeights.lean](TwistHodgeTateWeights.lean#L103) at line 103
+## Statement of `right_inv`
 
-~~~lean
-theorem untwist_crystalline_character (hat : LocalLiftingRing.At l k P) {ν : G → (Ol l)ˣ} {s₀ s₁ s s' : Rep 2 (Ol l)} (b1 : TameTaylorWilesSystems.Box 1 2 k P (WeilDeligneTheory.r1 ν))
-~~~
+In this directory, [FontaineLaffailleQuotients.DualNumbers](DualNumbers.lean#L240) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TraceCriterion.lean](TraceCriterion.lean#L615) at line 615
+- $\lbrace M : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace a ) \thinspace ( \mathsf{Fin} \thinspace b ) \thinspace K \rbrace$
 
-~~~lean
-theorem fLt_holds : FLt := fLt_of (fun p _ => LocalGlobalTorsion.FontaineLaffailleDualNumbers₂.subquotientClosure_holds p) (fun p _ => LocalGlobalTorsion.FontaineLaffailleDualNumbers₂.subquotientIsFonta…
-~~~
+- $( h : \forall N : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace a ) \thinspace ( \mathsf{Fin} \thinspace a ) \thinspace K , N \cdot M = 0 \to N = 0 )$
+
+The conclusion is
+
+$$
+\exists t : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace b ) \thinspace ( \mathsf{Fin} \thinspace a ) \thinspace K , M \cdot t = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem right_inv
+    {M : Matrix (Fin a) (Fin b) K}
+    (h : ∀ N : Matrix (Fin a) (Fin a) K, N * M = 0 → N = 0) :
+    ∃ t : Matrix (Fin b) (Fin a) K, M * t = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FilteredComplement"]
+    m1["DualNumbers"]
+    m2["CrystallineLattices"]
+    m3["LangTheoremOverTilt"]
+    m4["TraceCriterion"]
+    m5["GradedDataUnramified"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FontaineLaffailleQuotients.FilteredComplement](FilteredComplement.lean) · [FontaineLaffailleQuotients.DualNumbers](DualNumbers.lean) · [FontaineLaffaille.CrystallineLattices](../FontaineLaffaille/CrystallineLattices.lean) · [FontaineLaffaille.LangTheoremOverTilt](../FontaineLaffaille/LangTheoremOverTilt.lean) · [FontaineLaffailleQuotients.TraceCriterion](TraceCriterion.lean) · [FontaineLaffailleQuotients.GradedDataUnramified](GradedDataUnramified.lean)
 
 ## Files here
 
@@ -65,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GaloisRepresentations | 8 | [FontaineLaffailleQuotients/TraceCriterion](TraceCriterion.lean) → [LocalGlobalTorsion/Main](../../GaloisRepresentations/LocalGlobalTorsion/Main.lean) |
 | ArtinConjecture | 1 | [FontaineLaffailleQuotients/TwistHodgeTateWeights](TwistHodgeTateWeights.lean) → [RankTwoTwist/Basic](../../../../ArtinConjecture/AllFieldsProofs/CrystallineLifting/RankTwoTwist/Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

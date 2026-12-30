@@ -16,17 +16,45 @@ One exit from this directory is [Statement](Statement.lean), imported by [Automo
 
 [DworkResidualMatching/Statement](Statement.lean) → [BrauerDescent/Statement](../../AutomorphicForms/BrauerDescent/Statement.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L351) at line 351
+## Statement of `fix_iff`
 
-~~~lean
-theorem automorphicTwistModulus_of_hypotheses (hFl : K.Fl) (hBc : K.BaseChangeSupercuspidalSplit) (hAt : K.At) (hUp : K.Up) (hLo : K.Lo) (hG : K.GaloisCompatibilityAwayFromEll) (hGt : K.InertialTypeComp…
-~~~
+In this directory, [DworkResidualMatching.BrauerNesbittIrreducible](BrauerNesbittIrreducible.lean#L1138) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CuspFormInfinityType.lean](CuspFormInfinityType.lean#L191) at line 191
+- $( g : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace K )$
 
-~~~lean
-theorem compatibleSystemAutomorphy_of (fma : DworkFamily.FontaineMazurCompatibleSystem₂) (lat : DworkFamily.T.StableLatticeExists₅) (cusp2 : DworkFamily.T.CuspFormInfinitesimalChar) : DworkFamily.St.Fon…
-~~~
+The conclusion is
+
+$$
+\mathsf{Fix} \thinspace p \thinspace g . \mathsf{val} \leftrightarrow \mathsf{Phi} \thinspace p \thinspace n \thinspace K \thinspace g = g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fix_iff
+    (g : GL (Fin n) K) :
+    Fix p g.val ↔ Phi p n K g = g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BrauerNesbittIrreducible"]
+    m1["AdjointRationalConjugacy"]
+    m2["Defs"]
+    m3["InverseTranspose"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[DworkResidualMatching.BrauerNesbittIrreducible](BrauerNesbittIrreducible.lean) · [DworkResidualMatching.AdjointRationalConjugacy](AdjointRationalConjugacy.lean) · [DworkResidualMatching.Defs](Defs.lean) · [DworkResidualMatching.InverseTranspose](InverseTranspose.lean)
 
 ## Files here
 
@@ -72,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ResidualMatchingAllRanks | 9 | [DworkResidualMatching/AdjointRationalConjugacy](AdjointRationalConjugacy.lean) → [ResidualMatchingAllRanks/PolarisationOverFiniteField](../ResidualMatchingAllRanks/PolarisationOverFiniteField.lean) |
 | AutomorphicForms | 8 | [DworkResidualMatching/Statement](Statement.lean) → [BrauerDescent/Statement](../../AutomorphicForms/BrauerDescent/Statement.lean) |
 | FontaineMazurCompatibleSystems | 5 | [DworkResidualMatching/CuspFormInfinityType](CuspFormInfinityType.lean) → [FontaineMazurCompatibleSystems/Main](../FontaineMazurCompatibleSystems/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

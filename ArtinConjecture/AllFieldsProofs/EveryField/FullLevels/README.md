@@ -16,17 +16,49 @@ One exit from this directory is [Assembly](Assembly.lean), imported by [EveryFie
 
 [FullLevels/Assembly](Assembly.lean) → [Automorphy/OrderLifting](../../../AllFields/EveryField/Automorphy/OrderLifting.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Assembly.lean](Assembly.lean#L92) at line 92
+## Statement of `res1_iff`
 
-~~~lean
-theorem full_of_fills {M₁ M₂ : Subgroup (𝔾 p)} (hQ : IsTrivialisingSubgroupPair D n M₁ M₂) {Z : Set (Place p)} (hZ : ArtinSoluble.IsLevel D.K.G Z)
-~~~
+In this directory, [FullLevels.Polarisation](Polarisation.lean#L101) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExistenceOfFullLevel.lean](ExistenceOfFullLevel.lean#L12) at line 12
+- $\lbrace y : \mathsf{Mat} \thinspace n \thinspace R \rbrace$
 
-~~~lean
-theorem exists_full_level {M₂ : Subgroup (𝔾 p)} (hM : IsOpen (M₂ : Set (𝔾 p))) (A : D.Cls) :
-~~~
+Here $\mathbf{N1}$ denotes `IsResiduallyTrivial`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace y \leftrightarrow y . \mathsf{map} \thinspace ( \mathsf{residue} \thinspace R ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem res1_iff
+    {y : Mat n R} :
+    IsResiduallyTrivial y ↔ y.map (residue R) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Polarisation"]
+    m2["Assembly"]
+    m3["OrderLifting"]
+    m4["GaloisQuotientFields"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[FullLevels.Defs](Defs.lean) · [FullLevels.Polarisation](Polarisation.lean) · [FullLevels.Assembly](Assembly.lean) · [Automorphy.OrderLifting](../../../AllFields/EveryField/Automorphy/OrderLifting.lean) · [FullLevels.GaloisQuotientFields](GaloisQuotientFields.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllFields | 3 | [FullLevels/Assembly](Assembly.lean) → [Automorphy/OrderLifting](../../../AllFields/EveryField/Automorphy/OrderLifting.lean) |
 | FullLevelLiftingStep | 2 | [FullLevels/Charts](Charts.lean) → [FullLevelLiftingStep/Basic](../FullLevelLiftingStep/Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

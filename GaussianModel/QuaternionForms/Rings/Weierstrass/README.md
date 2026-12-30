@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [QuaternionForms/
 
 [Weierstrass/Main](Main.lean) → [Disc/Defs](../../Disc/Defs.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SeveralVariables.lean](SeveralVariables.lean#L213) at line 213
+## Statement of `slice_along`
 
-~~~lean
-theorem isWeierstrass_inVar {R : Type} [NRing R] [DecidableEq σ] {κ : σ → Type} [∀ i, Fintype (κ i)] {a : σ → R⟦X⟧} {e : ∀ i, κ i → R}
-~~~
+In this directory, [Weierstrass.SeveralVariables](SeveralVariables.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Preparation.lean](Preparation.lean#L120) at line 120
+- $( T )$
 
-~~~lean
-theorem exists_division {k : Type} [OpField k] {ξ : k⟦X⟧} (d : ξ ∣ X ^ m) (h : ξ ⫫ z) :
-~~~
+The conclusion is
+
+$$
+\mathsf{slice} \thinspace i \thinspace m \thinspace ( \mathsf{along} \thinspace i \thinspace T \thinspace f ) = T \thinspace ( \mathsf{slice} \thinspace i \thinspace m \thinspace f )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem slice_along
+    (T) :
+    slice i m (along i T f) = T (slice i m f)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OneVariable"]
+    m1["SeveralVariables"]
+    m2["Main"]
+    m3["Defs"]
+    m4["Preparation"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Weierstrass.OneVariable](OneVariable.lean) · [Weierstrass.SeveralVariables](SeveralVariables.lean) · [Weierstrass.Main](Main.lean) · [Disc.Defs](../../Disc/Defs.lean) · [Weierstrass.Preparation](Preparation.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Disc | 4 | [Weierstrass/Main](Main.lean) → [Disc/Defs](../../Disc/Defs.lean) |
 | TheoremOfTheSquare | 1 | [Weierstrass/Main](Main.lean) → [PowerSeries/Division](../../TheoremOfTheSquare/PowerSeries/Division.lean) |
 | Zeros | 1 | [Weierstrass/Main](Main.lean) → [Lattice/Quotient](../../Zeros/Lattice/Quotient.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Norm](Norm.lean), imported by [Tower/Lift/Exter
 
 [Stability/Norm](Norm.lean) → [Lift/ExternalProductClass](../../ArthurParameters/Tower/Lift/ExternalProductClass.lean) → … 6 modules … → [Results/Beyond](../../../Results/Beyond.lean) → [Results/All](../../../Results/All.lean)
 
-From [Norm.lean](Norm.lean#L111) at line 111
+## Statement of `raises_id_iff`
 
-~~~lean
-theorem ConeLE.of_le {ν : D → ℝ} {c : ℝ} (h : ConeLE μ f δ) (p : 0 ≤ c) (l : ∀ E, ν E ≤ c * μ E) : ConeLE ν f (c * δ) := h.map (𝟭 D) p l
-~~~
+In this directory, [Stability.Basic](Basic.lean#L64) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L11) at line 11
+- $\lbrace \tau : \mathsf{Slicing} \thinspace D \rbrace$
 
-~~~lean
-@[ext] structure Slicing where
-~~~
+The conclusion is
+
+$$
+\sigma . \mathsf{Raises} \thinspace \tau \thinspace \mathsf{id} \thinspace \varepsilon \leftrightarrow \tau . \mathsf{Lowers} \thinspace \sigma \thinspace \mathsf{id} \thinspace \varepsilon
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem raises_id_iff
+    {τ : Slicing D} :
+    σ.Raises τ id ε ↔ τ.Lowers σ id ε
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Norm"]
+    m1["Basic"]
+    m2["FiniteSize"]
+    m3["Truncation"]
+    m4["Milnor"]
+    m5["Heart"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Stability.Norm](Norm.lean) · [Stability.Basic](Basic.lean) · [Stability.FiniteSize](FiniteSize.lean) · [Stability.Truncation](Truncation.lean) · [Stability.Milnor](Milnor.lean) · [Stability.Heart](Heart.lean)
 
 ## Subdirectories
 
@@ -78,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Cohomology | 5 | [RoughCuts/Main](RoughCuts/Main.lean) → [StandardConditions/FreeAdjoint](../../Cohomology/Complexes/StandardConditions/FreeAdjoint.lean) |
 | Pairing | 5 | [Stability/Mass](Mass.lean) → [Pairing/EulerTorsionSections](../Pairing/EulerTorsionSections.lean) |
 | SteinbergForms | 4 | [Stability/Basic](Basic.lean) → [Rounding/StabilityCondition](../../SteinbergForms/Lifting/Rounding/StabilityCondition.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,53 @@ One exit from this directory is [Statement](Statement.lean), imported by [Vojta/
 
 [Descent/Statement](Statement.lean) → [ExplicitBounds/Descent](../../../AllDegrees/Vojta/ExplicitBounds/Descent.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L28) at line 28
+## Statement of `descentPart_of`
 
-~~~lean
-theorem descentPart_of (laws : BoundLaws) (level : LevelOf) (final : NoViolatorOf) : DescentPart :=
-~~~
+In this directory, [Descent.Statement](Statement.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{laws} : \mathsf{BoundLaws} )$
+
+- $( \mathsf{level} : \mathsf{LevelOf} )$
+
+- $( \mathsf{final} : \mathsf{NoViolatorOf} )$
+
+The conclusion is
+
+$$
+\mathsf{DescentPart}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem descentPart_of
+    (laws : BoundLaws)
+    (level : LevelOf)
+    (final : NoViolatorOf) :
+    DescentPart
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Statement"]
+    m2["ExplicitBounds.Descent"]
+    m3["TripleExponential.<br/>Descent"]
+    m4["CuttingFreeCoordinate"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Effective.Defs](../Defs.lean) · [Descent.Statement](Statement.lean) · [ExplicitBounds.Descent](../../../AllDegrees/Vojta/ExplicitBounds/Descent.lean) · [TripleExponential.Descent](../../TripleExponential/Descent.lean) · [PolynomialBounds.CuttingFreeCoordinate](../../../HeightInequalities/Effective/PolynomialBounds/CuttingFreeCoordinate.lean)
 
 ## Files here
 
@@ -48,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeightInequalities | 1 | [Descent/Statement](Statement.lean) → [PolynomialBounds/CuttingFreeCoordinate](../../../HeightInequalities/Effective/PolynomialBounds/CuttingFreeCoordinate.lean) |
 | RelativeDiscriminant | 1 | [Descent/Statement](Statement.lean) → [RelativeDiscriminant/Descent](../../../RelativeDiscriminant/Descent.lean) |
 | TripleExponential | 1 | [Descent/Statement](Statement.lean) → [TripleExponential/Descent](../../TripleExponential/Descent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

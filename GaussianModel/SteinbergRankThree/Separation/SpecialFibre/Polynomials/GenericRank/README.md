@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [SpecialFibre/Pol
 
 [GenericRank/Main](Main.lean) → [Polynomials/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L53) at line 53
+## Statement of `isCompact_closure_about`
 
-~~~lean
-theorem Coords.IsPolynomial.even_sup [Complete K] [IsRich K] {𝒞 : Coords K} (h : 𝒞.IsPolynomial) (a) {ε : ℝ} (hε : 0 < ε) : ∀ᶠ R in atTop, ∀ y s u u' v,
-~~~
+In this directory, [GenericRank.RankDropVolume](RankDropVolume.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RankDropVolume.lean](RankDropVolume.lean#L56) at line 56
+- $( u )$
 
-~~~lean
-theorem IsFibre.volume_le [Complete K] [IsRich K] {l : Filter (Jets K)} (f : IsFibre C l) (h : ∀ᶠ 𝒥 in l, 𝒥.IsFunction w s V η A) (hw : 0 ≤ w) (hs : 0 < s)
-~~~
+The conclusion is
+
+$$
+\mathsf{IsCompact} \thinspace ( \mathsf{closure} \thinspace ( \mathsf{about} \thinspace \mathsf{unitCell} \thinspace u ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isCompact_closure_about
+    (u) :
+    IsCompact (closure (about unitCell u))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CellPackings"]
+    m1["RankDropVolume"]
+    m2["Functions"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Basic.CellPackings](../../Basic/CellPackings.lean) · [GenericRank.RankDropVolume](RankDropVolume.lean) · [Polynomials.Functions](../Functions.lean) · [GenericRank.Main](Main.lean)
 
 ## Files here
 
@@ -54,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [GenericRank/Main](Main.lean) → [Polynomials/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [InfiniteGeometri
 
 [Orthogonality/Main](Main.lean) → [AffineAction/Main](../../Main.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L16) at line 16
+## Statement of `mem_laF_iff_Ho`
 
-~~~lean
-theorem orthogonality_of_rootTower (fr : AffineActionFrame) (tx : RootTowerProperties) : LA := by
-~~~
+In this directory, [Orthogonality.EvaluationForm](EvaluationForm.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TopModule.lean](TopModule.lean#L48) at line 48
+- $\lbrace l : Y . Q \to \mathbb{C} \mathbf{N1} [ p ] \rbrace$
 
-~~~lean
-theorem pairing_eq_zero_of_orthogonal_submodule (Wm : Submodule ℤ_[p] Γ.M) (wD : ∀ w ∈ Wm, Γ.D w ∈ Wm) {n₀ : ℤ_[p]} (n0 : n₀ ≠ 0) (hon : ∀ r ∈ Rp, ∃ w ∈ Wm, (Γ.D ^ k) (n₀ • π r - w) = 0) (m : Γ.M) (h : …
-~~~
+Here $\mathbf{N1}$ denotes `_`, $\mathbf{N2}$ denotes `IsZeroExtendedHom`.
+
+The conclusion is
+
+$$
+l \in \mathsf{laF} \thinspace U \leftrightarrow \mathbf{N2} \thinspace U \thinspace l
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_laF_iff_Ho
+    {l : Y.Q → ℂ_[p]} :
+    l ∈ laF U ↔ IsZeroExtendedHom U l
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmallPart"]
+    m1["EvaluationForm"]
+    m2["Averages"]
+    m3["SimilitudeDerivative"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Orthogonality.SmallPart](SmallPart.lean) · [Orthogonality.EvaluationForm](EvaluationForm.lean) · [Centralizers.Averages](../../../Centralizers/Averages.lean) · [Orthogonality.SimilitudeDerivative](SimilitudeDerivative.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Orthogonality/Main](Main.lean) → [AffineAction/Main](../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

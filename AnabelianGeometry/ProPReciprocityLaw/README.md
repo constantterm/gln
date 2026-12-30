@@ -16,17 +16,47 @@ One exit from this directory is [Statement](Statement.lean), imported by [Result
 
 [ProPReciprocityLaw/Statement](Statement.lean) → [Results/Definitions](../../Results/Definitions.lean) → [Results/All](../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L11) at line 11
+## Statement of `realCharacteristic_at_zero`
 
-~~~lean
-def IsProSurfaceGroup (g : ℕ) (P : Type) [Group P] [TopologicalSpace P] : Prop :=
-~~~
+In this subtree, [Transport.Point](BaseCases/Transport/Point.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Cusps/Statement.lean](Cusps/Statement.lean#L24) at line 24
+- $( M : \mathbb{N} )$
 
-~~~lean
-structure IsProHyperbolic : Prop where
-~~~
+The conclusion is
+
+$$
+\mathsf{rr} \thinspace M \thinspace ( 0 : \mathsf{Fin} \thinspace ( g + g ) \to \mathbb{Z} ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem realCharacteristic_at_zero
+    (M : ℕ) :
+    rr M (0 : Fin (g + g) → ℤ) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Point"]
+    m2["Blocks"]
+    m3["Germ"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Forms.Basic](BaseCases/Forms/Basic.lean) · [Transport.Point](BaseCases/Transport/Point.lean) · [Transport.Blocks](BaseCases/Transport/Blocks.lean) · [Transport.Germ](BaseCases/Transport/Germ.lean) · [Transport.Main](BaseCases/Transport/Main.lean)
 
 ## Subdirectories
 
@@ -77,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Results | 18 | [Cusps/Complements](Cusps/Complements.lean) → [Results/Main](../../Results/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

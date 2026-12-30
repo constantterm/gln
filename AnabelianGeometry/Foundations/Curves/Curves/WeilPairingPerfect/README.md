@@ -16,17 +16,57 @@ One exit from this directory is [Main](Main.lean), imported by [FundamentalGroup
 
 [WeilPairingPerfect/Main](Main.lean) → [FrobeniusEigenvectors/PicardTorsion](../../../FundamentalGroups/FrobeniusEigenvectors/PicardTorsion.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `ClPerfRes_mem`
 
-~~~lean
-theorem ClPerf_main : PadicSections.V.WeilPairingPerfectPrimeLevel := pairingPerfectPrimeLevel_of_weilReciprocity weil_reciprocity_algClosed
-~~~
+In this directory, [WeilPairingPerfect.PlaceRestriction](PlaceRestriction.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Fibres.lean](Fibres.lean#L27) at line 27
+- $( c : \mathbf{N1} \thinspace k \thinspace F \thinspace F^{\prime} \thinspace l \thinspace f )$
 
-~~~lean
-theorem ClPerf_fib : KummerCoverFibreIsOrbit := by
-~~~
+- $( P^{\prime} : \mathsf{HPlace} \thinspace k \thinspace F^{\prime} )$
+
+- $( a : F )$
+
+Here $\mathbf{N1}$ denotes `ClPerf_Cov`.
+
+The conclusion is
+
+$$
+\mathsf{algebraMap} \thinspace F \thinspace F^{\prime} \thinspace a \in P^{\prime} . 1 \leftrightarrow a \in ( c . \mathsf{res} \thinspace P^{\prime} ) . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ClPerfRes_mem
+    (c : ClPerf_Cov k F F' l f)
+    (P' : HPlace k F')
+    (a : F) :
+    algebraMap F F' a ∈ P'.1 ↔ a ∈ (c.res P').1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["PlaceRestriction"]
+    m2["ConjugateValue"]
+    m3["Transitivity"]
+    m4["Fibres"]
+    m5["FreeActionLemmas"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[WeilPairingPerfect.Defs](Defs.lean) · [WeilPairingPerfect.PlaceRestriction](PlaceRestriction.lean) · [WeilPairingPerfect.ConjugateValue](ConjugateValue.lean) · [GaloisExtensions.Transitivity](../../Valuations/GaloisExtensions/Transitivity.lean) · [WeilPairingPerfect.Fibres](Fibres.lean) · [WeilPairingPerfect.FreeActionLemmas](FreeActionLemmas.lean)
 
 ## Files here
 
@@ -77,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | UnramifiedCovers | 5 | [WeilPairingPerfect/Defs](Defs.lean) → [UnramifiedCovers/Basic](../../UnramifiedCovers/Basic.lean) |
 | CommutatorPairing | 1 | [WeilPairingPerfect/PrimeLevel](PrimeLevel.lean) → [CommutatorPairing/ValuesOnCover](../../CommutatorPairing/ValuesOnCover.lean) |
 | FieldTheory | 1 | [WeilPairingPerfect/Defs](Defs.lean) → [KummerTransfer/NormAsProductKey](../../../FieldTheory/KummerTransfer/NormAsProductKey.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

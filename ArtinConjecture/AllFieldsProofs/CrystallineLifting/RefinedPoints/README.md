@@ -16,11 +16,57 @@ One exit from this directory is [CrystallineFibres](CrystallineFibres.lean), imp
 
 [RefinedPoints/CrystallineFibres](CrystallineFibres.lean) → [Statements/UniversalRing](../../DeformationComponents/Statements/UniversalRing.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CrystallineFibres.lean](CrystallineFibres.lean#L142) at line 142
+## Statement of `hodge_mono`
 
-~~~lean
-theorem hodge_mono (C : Const p) (w : ℕ) (γ : PadicAbsoluteGaloisGroup₂ p) : StrictMono (hodge C w γ) := by
-~~~
+In this directory, [RefinedPoints.CrystallineFibres](CrystallineFibres.lean#L142) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( C : \mathsf{Const} \thinspace p )$
+
+- $( w : \mathbb{N} )$
+
+$$
+( \gamma : \mathbf{N1}_{2} \thinspace p )
+$$
+
+Here $\mathbf{N1}$ denotes `PadicAbsoluteGaloisGroup`.
+
+The conclusion is
+
+$$
+\mathsf{StrictMono} \thinspace ( \mathsf{hodge} \thinspace C \thinspace w \thinspace \gamma )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hodge_mono
+    (C : Const p)
+    (w : ℕ)
+    (γ : PadicAbsoluteGaloisGroup₂ p) :
+    StrictMono (hodge C w γ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DomainFamilies"]
+    m1["CrystallineFibres"]
+    m2["Defs"]
+    m3["FramedBlocks"]
+    m4["UniversalRing"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Automorphy.DomainFamilies](../../../AllFields/EveryField/Automorphy/DomainFamilies.lean) · [RefinedPoints.CrystallineFibres](CrystallineFibres.lean) · [Statements.Defs](../../DeformationComponents/Statements/Defs.lean) · [WeightChange.FramedBlocks](../../../../Reciprocity/RegularWeight/Families/WeightChange/FramedBlocks.lean) · [Statements.UniversalRing](../../DeformationComponents/Statements/UniversalRing.lean)
 
 ## Files here
 
@@ -47,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 1 | [RefinedPoints/CrystallineFibres](CrystallineFibres.lean) → [Statements/UniversalRing](../../DeformationComponents/Statements/UniversalRing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

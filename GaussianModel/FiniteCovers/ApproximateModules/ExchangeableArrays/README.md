@@ -16,17 +16,47 @@ One exit from this directory is [InvariantSubspaceLaw](InvariantSubspaceLaw.lean
 
 [ExchangeableArrays/InvariantSubspaceLaw](InvariantSubspaceLaw.lean) → [ApproximateModules/ExchangeableArrays](../ExchangeableArrays.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InvariantSubspaceLaw.lean](InvariantSubspaceLaw.lean#L25) at line 25
+## Statement of `image`
 
-~~~lean
-theorem map_part (i : u.Inv (X ⊓ Y)) {f g : T → A} {m n} {S : Set Site} (o : (u.map f m).In (On S)) (o' : (u.map g n).In (On Sᶜ)) (x : On S X) (y : On Sᶜ Y)
-~~~
+In this directory, [ExchangeableArrays.Copies](Copies.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Vectors.lean](Vectors.lean#L62) at line 62
+- $( l : \mathsf{Lifts} \thinspace B \thinspace f \thinspace g )$
 
-~~~lean
-theorem exists_vectors [Complete K] (cl : Closed K) : ∃ W : Label K (Arr × Vec r × Vec r), Vectors B U W ∧ ∀ᵐ p ∂W.law, ⟪p.2.1, p.2.2⟫ = gram (Φ.X p.1) 0 1 := by
-~~~
+The conclusion is
+
+$$
+U . \mathsf{image} \thinspace ( \mathsf{perm} \thinspace g ) = U . \mathsf{map} \thinspace ( \mathsf{res} \thinspace f )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem image
+    (l : Lifts B f g) :
+    U.image (perm g) = U.map (res f)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Copies"]
+    m2["Frames"]
+    m3["Solution"]
+    m4["Vectors"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ExchangeableArrays.Defs](Defs.lean) · [ExchangeableArrays.Copies](Copies.lean) · [ExchangeableArrays.Frames](Frames.lean) · [Cocycle.Solution](../../../Foundations/Galois/Cocycle/Solution.lean) · [ExchangeableArrays.Vectors](Vectors.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ExchangeableArrays.lean | 2 | [ExchangeableArrays/InvariantSubspaceLaw](InvariantSubspaceLaw.lean) → [ApproximateModules/ExchangeableArrays](../ExchangeableArrays.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [InvariantFunctionals](InvariantFunctionals.lean
 
 [Shapiro/InvariantFunctionals](InvariantFunctionals.lean) → [QuadraticRoots/InvariantBilinearForms](../QuadraticRoots/InvariantBilinearForms.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [InvariantFunctionals.lean](InvariantFunctionals.lean#L246) at line 246
+## Statement of `shapiroTransfer_holds`
 
-~~~lean
-theorem procyclicInvariantFunctional_vanishing_holds : invariantFunctionalProcyclicLemma p := by
-~~~
+In this directory, [Shapiro.PushforwardTransfer](PushforwardTransfer.lean#L21) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L48) at line 48
+Here $\mathbf{N1}$ denotes `pushforwardEqTransfer`.
 
-~~~lean
-theorem shapiroModP_holds : shapiroLemmaModP p := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem shapiroTransfer_holds :
+    pushforwardEqTransfer p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["PushforwardTransfer"]
+    m2["TransferModP"]
+    m3["NonzeroClass"]
+    m4["MeasureLevels"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Shapiro.Main](Main.lean) · [Shapiro.PushforwardTransfer](PushforwardTransfer.lean) · [Coboundary.TransferModP](../Coboundary/TransferModP.lean) · [CrossedMaps.NonzeroClass](../CrossedMaps/NonzeroClass.lean) · [CrossedMaps.MeasureLevels](../CrossedMaps/MeasureLevels.lean)
 
 ## Files here
 
@@ -57,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Coboundary | 2 | [Shapiro/PushforwardTransfer](PushforwardTransfer.lean) → [Coboundary/TransferModP](../Coboundary/TransferModP.lean) |
 | FreeActions | 2 | [Shapiro/Main](Main.lean) → [FreeActions/RegularCrossedMaps](../FreeActions/RegularCrossedMaps.lean) |
 | QuadraticRoots | 1 | [Shapiro/InvariantFunctionals](InvariantFunctionals.lean) → [QuadraticRoots/InvariantBilinearForms](../QuadraticRoots/InvariantBilinearForms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

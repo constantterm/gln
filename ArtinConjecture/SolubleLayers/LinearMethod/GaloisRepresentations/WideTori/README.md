@@ -16,17 +16,55 @@ One exit from this directory is [IrreducibleDeterminant](IrreducibleDeterminant.
 
 [WideTori/IrreducibleDeterminant](IrreducibleDeterminant.lean) → [PluckerCone/TorusMatrix](../PluckerCone/TorusMatrix.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [IrreducibleDeterminant.lean](IrreducibleDeterminant.lean#L149) at line 149
+## Statement of `conj_iff`
 
-~~~lean
-theorem exists_of {ρ : Det G n R} (h : ρ.Irreducible) {γ} (h0 : (ρ.poly γ).eval 1 = 0) (h1 : IsUnit ((ρ.poly γ).derivative.eval 1)) :
-~~~
+In this directory, [WideTori.AuxiliaryPrimes](AuxiliaryPrimes.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalInvariants.lean](LocalInvariants.lean#L105) at line 105
+- $\lbrace g \rbrace$
 
-~~~lean
-theorem localInv_twist_eq_bot (b) : ∀ w ∈ pPlaces p,
-~~~
+- $( h : g \in D . F )$
+
+- $( y )$
+
+The conclusion is
+
+$$
+g \cdot y \cdot g^{-1} \in D . K . \mathsf{toSubgroup} \leftrightarrow y \in D . K . \mathsf{toSubgroup}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_iff
+    {g}
+    (h : g ∈ D.F)
+    (y) :
+    g * y * g⁻¹ ∈ D.K.toSubgroup ↔ y ∈ D.K.toSubgroup
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KuriharaFormsDefs"]
+    m1["AuxiliaryPrimes"]
+    m2["AuxiliarySets"]
+    m3["GoodPrimes"]
+    m4["LocalInvariants"]
+    m5["TameQuotients"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Systems.KuriharaFormsDefs](../Systems/KuriharaFormsDefs.lean) · [WideTori.AuxiliaryPrimes](AuxiliaryPrimes.lean) · [LargeModuli.AuxiliarySets](../../../FittingIdeals/LargeModuli/AuxiliarySets.lean) · [LeadingForms.GoodPrimes](../../LeadingForms/GoodPrimes.lean) · [WideTori.LocalInvariants](LocalInvariants.lean) · [WideTori.TameQuotients](TameQuotients.lean)
 
 ## Files here
 
@@ -62,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Points | 3 | [WideTori/IrreducibleDeterminant](IrreducibleDeterminant.lean) → [Points/WideTori](../Points/WideTori.lean) |
 | Crystalline | 1 | [WideTori/QuotientTori](QuotientTori.lean) → [Kurihara/GenericPoint](../../Crystalline/Kurihara/GenericPoint.lean) |
 | FittingIdeals | 1 | [WideTori/AuxiliaryPrimes](AuxiliaryPrimes.lean) → [FittingIdeals/KuriharaNumbers](../FittingIdeals/KuriharaNumbers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CurveMo
 
 [IntegralModelBasis/Main](Main.lean) → [CurveModels/Part01](../../Assembly/CurveModels/Part01.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `liesOverGaussPoint_inv_iff`
 
-~~~lean
-theorem integralModelBasis_of_noDefect (h0 : M0) (hnd : NoDefect₂) : M1 := integralModelBasis_of_chartIntegralBasis h0 (chartIntegralBasisExists_of_noDefect h0 hnd)
-~~~
+In this directory, [IntegralModelBasis.InverseCoordinate](InverseCoordinate.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ScalingToUnit.lean](ScalingToUnit.lean#L63) at line 63
+- $\lbrace t : F \rbrace$
 
-~~~lean
-theorem LtL_holds {l : ℕ} [Fact l.Prime] {Ω κ F : Type} [Field Ω] [Field κ] [Field F]
-~~~
+- $\lbrace U : \mathbf{N1} \thinspace F \rbrace$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`, $\mathbf{N2}$ denotes `LiesOverGaussPoint`.
+
+The conclusion is
+
+$$
+\mathbf{N2}_{2} \thinspace b \thinspace t^{-1} \thinspace U \leftrightarrow \mathbf{N2}_{2} \thinspace b \thinspace t \thinspace U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem liesOverGaussPoint_inv_iff
+    {t : F}
+    {U : ValuationSubring F} :
+    LiesOverGaussPoint₂ b t⁻¹ U ↔ LiesOverGaussPoint₂ b t U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Constants"]
+    m1["InverseCoordinate"]
+    m2["BothCharts"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[CurveModels.Constants](../../Statements/CurveModels/Constants.lean) · [IntegralModelBasis.InverseCoordinate](InverseCoordinate.lean) · [IntegralModelBasis.BothCharts](BothCharts.lean) · [SeparatingChart.Main](../SeparatingChart/Main.lean)
 
 ## Files here
 
@@ -77,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DivisorReduction | 2 | [IntegralModelBasis/ScalingToUnit](ScalingToUnit.lean) → [DivisorReduction/Uniformizers](../DivisorReduction/Uniformizers.lean) |
 | Assembly | 1 | [IntegralModelBasis/Main](Main.lean) → [CurveModels/Part01](../../Assembly/CurveModels/Part01.lean) |
 | ChartChange | 1 | [IntegralModelBasis/Main](Main.lean) → [ChartChange/TransferMain](../ChartChange/TransferMain.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

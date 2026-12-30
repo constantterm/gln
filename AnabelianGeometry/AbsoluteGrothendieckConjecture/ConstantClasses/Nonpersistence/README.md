@@ -16,17 +16,47 @@ One exit from this directory is [NoPersistentClass](NoPersistentClass.lean), imp
 
 [Nonpersistence/NoPersistentClass](NoPersistentClass.lean) → [LagrangianKernel/Main](../../CompleteCurvesLocalTheorem/LagrangianKernel/Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NoPersistentClass.lean](NoPersistentClass.lean#L48) at line 48
+## Statement of `point_beta_add`
 
-~~~lean
-theorem noConstantClassOfStep_holds : NoConstantClassOfStep p := fun H hS => Top.familyContainsLevel_of_multiplicityDrops H.2.2.2.2.2.2.2.2.2.1 (multiplicityDropsOfStep_holds p H hS)
-~~~
+In this directory, [Nonpersistence.EigensectionMultiplication](EigensectionMultiplication.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EigensectionMultiplication.lean](EigensectionMultiplication.lean#L63) at line 63
+- $( a \thinspace b : M . B )$
 
-~~~lean
-theorem finrank_JK_le_finrank_JK_add (hF : FunAuxiliaryStatement p) (hC : ClassesOfPoint p) (k : ℕ) (x : z.G.CC) (a : M.B) :
-~~~
+The conclusion is
+
+$$
+z . \beta \thinspace ( a + b ) = z . \beta \thinspace a + z . \beta \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem point_beta_add
+    (a b : M.B) :
+    z.β (a + b) = z.β a + z.β b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StepStatements"]
+    m1["Eigensection<br/>Multiplication"]
+    m2["MultiplicityDrop"]
+    m3["KernelSpaces"]
+    m4["KernelDimension"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ConstantClasses.StepStatements](../StepStatements.lean) · [Nonpersistence.EigensectionMultiplication](EigensectionMultiplication.lean) · [Nonpersistence.MultiplicityDrop](MultiplicityDrop.lean) · [ConstantClasses.KernelSpaces](../../CompleteCurvesLocalTheorem/ConstantClasses/KernelSpaces.lean) · [ConstantClasses.KernelDimension](../../ClosedSurfaceGroups/ConstantClasses/KernelDimension.lean)
 
 ## Files here
 
@@ -67,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedSurfaceGroups | 8 | [Nonpersistence/EigensectionMultiplication](EigensectionMultiplication.lean) → [ConstantClasses/KernelDimension](../../ClosedSurfaceGroups/ConstantClasses/KernelDimension.lean) |
 | Jets | 1 | [Nonpersistence/ConstantClassData](ConstantClassData.lean) → [Jets/Main](../Jets/Main.lean) |
 | LocalTheoremGenusZero.lean | 1 | [Nonpersistence/NoPersistentClass](NoPersistentClass.lean) → [AbsoluteGrothendieckConjecture/LocalTheoremGenusZero](../../LocalTheoremGenusZero.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

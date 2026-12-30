@@ -16,17 +16,50 @@ One exit from this directory is [Operations](Operations.lean), imported by [Gamm
 
 [Foundations/Operations](Operations.lean) → [SphericalWittVectors/Defs](../SphericalWittVectors/Defs.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Operations.lean](Operations.lean#L134) at line 134
+## Statement of `null_fn`
 
-~~~lean
-lemma isIso_complexToDerived_iff {X Y : I ⥤ ChainComplex (ModuleCat.{0} R) ℕ} (f : X ⟶ Y) :
-~~~
+In this directory, [Foundations.Flat](Flat.lean#L7) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L146) at line 146
+- $( K \thinspace L : \mathsf{FinPt} )$
 
-~~~lean
-lemma bar_map_eval {X Y : GammaSet₂} (f : X ⟶ Y) (n : SimplexCategoryᵒᵖ) :
-~~~
+- $( k : K )$
+
+The conclusion is
+
+$$
+( \mathsf{null} \thinspace K \thinspace L ) . \mathsf{fn} \thinspace k = \mathsf{none}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma null_fn
+    (K L : FinPt)
+    (k : K) :
+    (null K L).fn k = none
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Foundations.Defs"]
+    m1["Flat"]
+    m2["GammaTor.Defs"]
+    m3["BarContractions"]
+    m4["CorepresentableBar"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Foundations.Defs](Defs.lean) · [Foundations.Flat](Flat.lean) · [GammaTor.Defs](../GammaTor/Defs.lean) · [StableChains.BarContractions](../StableChains/BarContractions.lean) · [GammaTor.CorepresentableBar](../GammaTor/CorepresentableBar.lean)
 
 ## Files here
 
@@ -49,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GammaTor | 2 | [Foundations/Flat](Flat.lean) → [GammaTor/Defs](../GammaTor/Defs.lean) |
 | Simplicial | 2 | [Foundations/Defs](Defs.lean) → [Simplicial/DiagonalLemma](../Simplicial/DiagonalLemma.lean) |
 | StableChains | 2 | [Foundations/Operations](Operations.lean) → [StableChains/Basis](../StableChains/Basis.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

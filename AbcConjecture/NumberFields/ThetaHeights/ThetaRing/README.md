@@ -16,17 +16,55 @@ One exit from this directory is [Vanishing/Main](Vanishing/Main.lean), imported 
 
 [Vanishing/Main](Vanishing/Main.lean) → [ThetaHeightExplicit/NullRelations](../../../../ZilberPink/Siegel/ThetaHeightExplicit/NullRelations.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Vanishing/Main.lean](Vanishing/Main.lean#L81) at line 81
+## Statement of `exists_mem_degreeSpan`
 
-~~~lean
-theorem siegel_vanishing (h : ExactReduction) (g : ℕ) : ∃ M₀ : ℕ, ∀ M : ℕ, M₀ ≤ M → 0 < M → 4 ∣ M → ∃ C : ℝ,
-~~~
+In this directory, [ThetaRing.Finite](Finite.lean#L86) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Series/Moment.lean](Series/Moment.lean#L122) at line 122
+- $\lbrace M : \mathbb{N} \rbrace$
 
-~~~lean
-theorem isThetaSeries_of_mem_momentAlgebra {M : ℕ} (hM : 0 < M) {F : BaseRing g} (hF : F ∈ momentAlgebra g M) :
-~~~
+- $\lbrace F : \mathsf{BaseRing} \thinspace g \rbrace$
+
+- $( \mathsf{hF} : F \in \mathsf{modularRingC} \thinspace g \thinspace M )$
+
+The conclusion is
+
+$$
+\exists D , F \in \mathsf{degreeSpan} \thinspace g \thinspace M \thinspace D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_degreeSpan
+    {M : ℕ}
+    {F : BaseRing g}
+    (hF : F ∈ modularRingC g M) :
+    ∃ D, F ∈ degreeSpan g M D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ValuePolynomial"]
+    m1["Finite"]
+    m2["Rational"]
+    m3["GoodLevel"]
+    m4["Main"]
+    m5["Points"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Fiber.ValuePolynomial](Fiber/ValuePolynomial.lean) · [ThetaRing.Finite](Finite.lean) · [ThetaRing.Rational](Rational.lean) · [Level.GoodLevel](../Level/GoodLevel.lean) · [ThetaRing.Main](Main.lean) · [ThetaRing.Points](Points.lean)
 
 ## Subdirectories
 
@@ -80,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Level | 1 | [ThetaRing/Main](Main.lean) → [Level/ThetaCone](../Level/ThetaCone.lean) |
 | ThetaCone | 1 | [ThetaRing/Forms](Forms.lean) → [ThetaCone/Degree](../ThetaCone/Degree.lean) |
 | ZilberPink | 1 | [Vanishing/Main](Vanishing/Main.lean) → [ThetaHeightExplicit/NullRelations](../../../../ZilberPink/Siegel/ThetaHeightExplicit/NullRelations.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

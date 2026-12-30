@@ -16,17 +16,55 @@ One exit from this directory is [WeightSplitting](WeightSplitting.lean), importe
 
 [FormDecomposition/WeightSplitting](WeightSplitting.lean) → [Definitions/Notation](../../ClosedSurfaceGroups/TowerOfLevels/Definitions/Notation.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [WeightSplitting.lean](WeightSplitting.lean#L44) at line 44
+## Statement of `ab_surjOn₂_atEveryPrime`
 
-~~~lean
-theorem weight_zero_one_splitting_atEveryPrime (X : CtxAtEveryPrime p) (M : L0.ModAtEveryPrime X) :
-~~~
+In this directory, [FormDecomposition.Main](Main.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L124) at line 124
+- $\lbrace X : \mathbf{N1} \thinspace p \rbrace$
 
-~~~lean
-theorem weightZeroOneDecomposition_of_in₂_atEveryPrime (hI : InAtEveryPrime p) : WeightZeroOneDecompositionAtEveryPrime p := by
-~~~
+- $( M : \mathsf{L0} . \mathbf{N2} \thinspace X )$
+
+- $( a : M . B )$
+
+Here $\mathbf{N1}$ denotes `CtxAtEveryPrime`, $\mathbf{N2}$ denotes `ModAtEveryPrime`.
+
+The conclusion is
+
+$$
+\exists v \in M . V , M . \mathsf{ab} \thinspace v = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ab_surjOn₂_atEveryPrime
+    {X : CtxAtEveryPrime p}
+    (M : L0.ModAtEveryPrime X)
+    (a : M.B) :
+    ∃ v ∈ M.V, M.ab v = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeightSplitting"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>TowerOfLevels.FormDecomposition.Main"]
+    m2["Statement"]
+    m3["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.TowerOfLevels.FormDecomposition.Main"]
+    m4["BlockMatrices"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FormDecomposition.WeightSplitting](WeightSplitting.lean) · [FormDecomposition.Main](Main.lean) · [TowerOfLevels.Statement](../Statement.lean) · [FormDecomposition.Main](../../../../AbsoluteGrothendieckConjecture/TowerOfLevels/FormDecomposition/Main.lean) · [NormBoundLevels.BlockMatrices](../NormBoundLevels/BlockMatrices.lean)
 
 ## Files here
 
@@ -57,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedSurfaceGroups | 1 | [FormDecomposition/WeightSplitting](WeightSplitting.lean) → [Definitions/Notation](../../ClosedSurfaceGroups/TowerOfLevels/Definitions/Notation.lean) |
 | CompleteCurvesLocalTheorem | 1 | [FormDecomposition/WeightSplitting](WeightSplitting.lean) → [Statements/Notation](../../CompleteCurvesLocalTheorem/ClosedSurfaceGroups/TowerOfLevels/Statements/Notation.lean) |
 | NormBoundLevels | 1 | [FormDecomposition/Main](Main.lean) → [NormBoundLevels/BlockMatrices](../NormBoundLevels/BlockMatrices.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

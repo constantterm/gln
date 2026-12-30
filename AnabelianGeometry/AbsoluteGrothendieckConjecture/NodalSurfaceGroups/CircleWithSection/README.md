@@ -16,17 +16,47 @@ One exit from this directory is [Transport](Transport.lean), imported by [WeakMa
 
 [CircleWithSection/Transport](Transport.lean) → [CrossedProductReduction/OpenSubgroupRestriction](../../WeakMarkings/CrossedProductReduction/OpenSubgroupRestriction.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Transport.lean](Transport.lean#L60) at line 60
+## Statement of `circleSectionAction_of_tree`
 
-~~~lean
-theorem sh_res {π : E →* Γ} {g : ℕ} {a b : Fin g → (⊤ : Subgroup π.ker)} (H : IsInertiaCyclotomicSurfaceExtension p π a b) (hN : HasNode π)
-~~~
+In this directory, [CircleWithSection.Main](Main.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L35) at line 35
+- $( \mathsf{hT} : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem circleSectionAction_of_tree (hT : TreeWithCharacterAction p) : CircleSectionCyclotomicAction p := by
-~~~
+Here $\mathbf{N1}$ denotes `TreeWithCharacterAction`, $\mathbf{N2}$ denotes `CircleSectionCyclotomicAction`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem circleSectionAction_of_tree
+    (hT : TreeWithCharacterAction p) :
+    CircleSectionCyclotomicAction p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Transport"]
+    m1["Main"]
+    m2["SecondHomologyCharacter"]
+    m3["GluingAndThickness"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[CircleWithSection.Transport](Transport.lean) · [CircleWithSection.Main](Main.lean) · [VertexStabilisers.SecondHomologyCharacter](../../WeakMarkings/VertexStabilisers/SecondHomologyCharacter.lean) · [NodalSurfaceGroups.GluingAndThickness](../GluingAndThickness.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedSurfaceLevels | 1 | [CircleWithSection/Exponents](Exponents.lean) → [Levels/Naturality](../../ClosedSurfaceLevels/Levels/Naturality.lean) |
 | GluingAndThickness.lean | 1 | [CircleWithSection/Main](Main.lean) → [NodalSurfaceGroups/GluingAndThickness](../GluingAndThickness.lean) |
 | HomologyCharacter | 1 | [CircleWithSection/Transport](Transport.lean) → [InnerExtensions/InnerAutomorphismAction](../../HomologyCharacter/InnerExtensions/InnerAutomorphismAction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [FiniteFreeResolution](FiniteFreeResolution.lean
 
 [LocallySymmetricSpaces/FiniteFreeResolution](FiniteFreeResolution.lean) → [ArithmeticFiniteness/OfResolution](../../HomologicalAlgebra/ArithmeticFiniteness/OfResolution.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteFreeResolution.lean](FiniteFreeResolution.lean#L9) at line 9
+## Statement of `length_of_mem_support_listBoundary`
 
-~~~lean
-def bdL {I : Type} : List I → (List I →₀ ℂ)
-~~~
+In a related module on the import path, [FiniteResolution.BarBoundary](../../HomologicalAlgebra/FiniteResolution/BarBoundary.lean#L66) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Comparison.lean](Comparison.lean#L8) at line 8
+- $( s : \mathsf{List} \thinspace G )$
 
-~~~lean
-def jι {K : Type} [Field K] {N : ℕ} (Φ' : Finset (K →+* ℂ)) {E : Type} (e : E ≃ (K →+* ℂ)) (Φ : Finset E)
-~~~
+The conclusion is
+
+$$
+\forall u \in ( \mathsf{bdL} \thinspace s ) . \mathsf{support} , u . \mathsf{length} + 1 = s . \mathsf{length}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma length_of_mem_support_listBoundary
+    (s : List G) :
+    ∀ u ∈ (bdL s).support, u.length + 1 = s.length
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteFreeResolution"]
+    m1["BarBoundary"]
+    m2["ArithmeticFiniteness"]
+    m3["FiniteCellComplex"]
+    m4["OfResolution"]
+    m5["CocycleDetection"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[LocallySymmetricSpaces.FiniteFreeResolution](FiniteFreeResolution.lean) · [FiniteResolution.BarBoundary](../../HomologicalAlgebra/FiniteResolution/BarBoundary.lean) · [LocallySymmetricSpaces.ArithmeticFiniteness](ArithmeticFiniteness.lean) · [LocallySymmetricSpaces.FiniteCellComplex](FiniteCellComplex.lean) · [ArithmeticFiniteness.OfResolution](../../HomologicalAlgebra/ArithmeticFiniteness/OfResolution.lean) · [ArithmeticFiniteness.CocycleDetection](../../HomologicalAlgebra/ArithmeticFiniteness/CocycleDetection.lean)
 
 ## Files here
 
@@ -71,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Analysis | 4 | [LocallySymmetricSpaces/Comparison](Comparison.lean) → [GaussianCocycle/Convergence](../../Analysis/GaussianCocycle/Convergence.lean) |
 | ChainIndependence | 3 | [LocallySymmetricSpaces/CapLabels](CapLabels.lean) → [ChainIndependence/ShortRemainder](../ChainIndependence/ShortRemainder.lean) |
 | Lattices | 3 | [LocallySymmetricSpaces/CapLabels](CapLabels.lean) → [ShortVectors/LatticeVectorAnnihilator](../../Lattices/ShortVectors/LatticeVectorAnnihilator.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

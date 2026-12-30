@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [HeckeCharacter/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `val_alg`
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → TwistsAndConjugates.UniformiserAndDetCompatibility → AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → AdelicAnalysis.St_sa → AdelicAnalysis.St_psi → Rq.St_dir → R…
-~~~
+In this directory, [HeckeCharacter.TrivialAtInfinity](TrivialAtInfinity.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PlaceExistence.lean](PlaceExistence.lean#L50) at line 50
+- $( v : \mathsf{Pl} \thinspace k )$
 
-~~~lean
-theorem ex_place (M : ℕ) (hM : 2 ≤ M) : ∃ v : Pl k, (M : 𝓞 k) ∈ v.asIdeal := by
-~~~
+- $( t : k )$
+
+The conclusion is
+
+$$
+\mathsf{Valued} . v \thinspace ( \mathsf{algebraMap} \thinspace k \thinspace ( v . \mathsf{adicCompletion} \thinspace k ) \thinspace t ) = v . \mathsf{valuation} \thinspace k \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem val_alg
+    (v : Pl k)
+    (t : k) :
+    Valued.v (algebraMap k (v.adicCompletion k) t) = v.valuation k t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IdeleFormula"]
+    m1["TrivialAtInfinity"]
+    m2["StrongApproximation"]
+    m3["UnitIdeleValue"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[HeckeCharacter.IdeleFormula](IdeleFormula.lean) · [HeckeCharacter.TrivialAtInfinity](TrivialAtInfinity.lean) · [HeckeCharacter.StrongApproximation](StrongApproximation.lean) · [HeckeCharacter.UnitIdeleValue](UnitIdeleValue.lean)
 
 ## Files here
 
@@ -61,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 1 | [HeckeCharacter/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | FunctionalEquationLevel | 1 | [HeckeCharacter/PlaceExistence](PlaceExistence.lean) → [Growth/Part01](../../FunctionalEquationLevel/Growth/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

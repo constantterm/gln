@@ -16,17 +16,49 @@ One exit from this directory is [PowerSeries/LogarithmDerivative](PowerSeries/Lo
 
 [PowerSeries/LogarithmDerivative](PowerSeries/LogarithmDerivative.lean) → [JetExtension/Main](../../AllJets/JetExtension/Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PowerSeries/LogarithmDerivative.lean](PowerSeries/LogarithmDerivative.lean#L48) at line 48
+## Statement of `groupElementSeries_const`
 
-~~~lean
-theorem log_derivation_E_linear_and_bounded (hHT : openActionHodgeTateData p d e act c up) {th : Fin (d + 1) → padicComplexPowerSeries p (d + 1 + e)}
-~~~
+In this subtree, [Pullback.Equivariance](Pullback/Equivariance.lean#L75) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PowerSeries/LogarithmUniqueness.lean](PowerSeries/LogarithmUniqueness.lean#L82) at line 82
+- $( a : \mathbf{N1} \thinspace p \thinspace S . h )$
 
-~~~lean
-theorem u_eq_logCoordinate_natAdd₂ (hHT : openActionHodgeTateData p d e act c up) {th : Fin (d + 1) → padicComplexPowerSeries p (d + 1 + e)}
-~~~
+Here $\mathbf{N1}$ denotes `padicRationalSpace`, $\mathbf{N2}$ denotes `groupElementSeries`.
+
+The conclusion is
+
+$$
+\mathsf{constantCoeff} \thinspace ( \mathbf{N2} \thinspace O \thinspace Y \thinspace a ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem groupElementSeries_const
+    (a : padicRationalSpace p S.h) :
+    constantCoeff (groupElementSeries O Y a) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Equivariance"]
+    m2["OpenAction"]
+    m3["ActionCommutes"]
+    m4["Derivation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Pullback.Basic](Pullback/Basic.lean) · [Pullback.Equivariance](Pullback/Equivariance.lean) · [OpenGroupSplitting.OpenAction](../OpenAction.lean) · [LeafPullback.ActionCommutes](../../SenTheoryFullRank/GaussPoints/LeafPullback/ActionCommutes.lean) · [Pullback.Derivation](Pullback/Derivation.lean)
 
 ## Subdirectories
 
@@ -72,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TransportRankOne | 6 | [Jets/SubstitutionBaseChange](Jets/SubstitutionBaseChange.lean) → [PolydiscTransport/Main](../../TransportRankOne/PolydiscTransport/Main.lean) |
 | HodgeTateWeights | 4 | [PowerSeries/LogarithmAction](PowerSeries/LogarithmAction.lean) → [SenOperator/ConstantTermRepresentation](../../HodgeTateWeights/SenOperator/ConstantTermRepresentation.lean) |
 | AbelRelationChowForm | 3 | [PowerSeries/LogarithmUniqueness](PowerSeries/LogarithmUniqueness.lean) → [ChowForm/Duality](../../AbelRelationChowForm/ChowForm/Duality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

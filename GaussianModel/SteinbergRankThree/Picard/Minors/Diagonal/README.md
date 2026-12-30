@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Picard/Minors/Ma
 
 [Diagonal/Main](Main.lean) → [Minors/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L102) at line 102
+## Statement of `Corner.exists_region`
 
-~~~lean
-theorem exists_diagonal : ∃ D : Diagonal, ∀ r > 0, ∃ M : Mesh (Fin r ⊕ Fin r), (∀ i j, D.Fits M ![.inl i, .inr j]) ∧
-~~~
+In this directory, [Diagonal.TropicalFunctions](TropicalFunctions.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GraphClass.lean](GraphClass.lean#L46) at line 46
+- $( v : \mathsf{Corner} \thinspace \iota )$
 
-~~~lean
-theorem Meets.roots (h : o.Meets e δ) {c} (k : o.Has ⟨_, graph_mem e⟩ (fun z => logGap (unitMat δ • z e.a) (z e.b)) c) :
-~~~
+The conclusion is
+
+$$
+\exists R , v . \mathsf{star} \subseteq \mathsf{region} \thinspace ( \iota \to \mathsf{Hs} ) \thinspace R
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Corner.exists_region
+    (v : Corner ι) :
+    ∃ R, v.star ⊆ region (ι → Hs) R
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DomainImages"]
+    m1["TropicalFunctions"]
+    m2["Triangulation.Basic"]
+    m3["Germs"]
+    m4["Norms.Basic"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Finiteness.DomainImages](../../../PadicHalfSpace/Finiteness/DomainImages.lean) · [Diagonal.TropicalFunctions](TropicalFunctions.lean) · [Triangulation.Basic](../Triangulation/Basic.lean) · [Diagonal.Germs](Germs.lean) · [Norms.Basic](Norms/Basic.lean)
 
 ## Subdirectories
 
@@ -69,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Diagonal/Main](Main.lean) → [Minors/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

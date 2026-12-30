@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [FixedProcyclicSubgroup/Main](Main.lean) → [ClosedSurfaceGroups/GraphOfGroupsReduction](../GraphOfGroupsReduction.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L28) at line 28
+## Statement of `mem_conjMapSubgroup`
 
-~~~lean
-theorem ht_of (hGB : AbsoluteGrothendieck.TruncatedMagnusSeries.EigenvectorLinearPartsSpan p) (hI : AbsoluteGrothendieck.TruncatedMagnusSeries.HypothesesPassToTwist p) (hST : StableClassMemClosed p)
-~~~
+In this directory, [FixedProcyclicSubgroup.VertexConjugates](VertexConjugates.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LoopCocycle.lean](LoopCocycle.lean#L41) at line 41
+- $( g : F )$
 
-~~~lean
-theorem ht_loop {g : ℕ} {a b : Fin g → (⊤ : Subgroup F)} (hC : ClosedSurfaceGroupHypotheses p ρ a b) {z : F}
-~~~
+- $( D : \mathsf{Subgroup} \thinspace F )$
+
+- $( x : F )$
+
+Here $\mathbf{N1}$ denotes `conjMapSubgroup`.
+
+The conclusion is
+
+$$
+x \in \mathbf{N1} \thinspace g \thinspace D \leftrightarrow g^{-1} \cdot x \cdot g \in D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_conjMapSubgroup
+    (g : F)
+    (D : Subgroup F)
+    (x : F) :
+    x ∈ conjMapSubgroup g D ↔ g⁻¹ * x * g ∈ D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Restriction<br/>AndNormalizers"]
+    m1["VertexConjugates"]
+    m2["VertexGroupTransport"]
+    m3["Generation"]
+    m4["VertexAction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[FixedProcyclicSubgroup.RestrictionAndNormalizers](RestrictionAndNormalizers.lean) · [FixedProcyclicSubgroup.VertexConjugates](VertexConjugates.lean) · [Double.VertexGroupTransport](../../ProPTrees/Double/VertexGroupTransport.lean) · [FixedProcyclicSubgroup.Generation](Generation.lean) · [FixedProcyclicSubgroup.VertexAction](VertexAction.lean)
 
 ## Files here
 
@@ -61,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GraphOfGroupsReduction.lean | 1 | [FixedProcyclicSubgroup/Main](Main.lean) → [ClosedSurfaceGroups/GraphOfGroupsReduction](../GraphOfGroupsReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

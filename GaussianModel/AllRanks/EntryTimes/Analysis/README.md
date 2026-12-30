@@ -16,17 +16,52 @@ One exit from this directory is [Integrals](Integrals.lean), imported by [AllRan
 
 [Analysis/Integrals](Integrals.lean) → [EntryTimes/AdelicBumps](../AdelicBumps.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Integrals.lean](Integrals.lean#L100) at line 100
+## Statement of `exists_trace_le`
 
-~~~lean
-theorem HasTotal.le_peak (h : HasTotal g a T) (h' : HasTotal g' a T') (hz : 0 < z) (l : ∀ t, g t ≤ g' t + K * exp (-|t - τ| / z)) :
-~~~
+In this directory, [Analysis.GaussianLaws](GaussianLaws.lean#L165) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Richardson.lean](Richardson.lean#L44) at line 44
+- $( \mathsf{hn} : n \ne 0 )$
 
-~~~lean
-theorem extrapolate (K : ℕ) (f : 𝓢(E, ℝ)) (x : E) :
-~~~
+- $( q : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace \mathbb{R} )$
+
+The conclusion is
+
+$$
+\exists i , q . \mathsf{trace} \le n \cdot q \thinspace i \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_trace_le
+    (hn : n ≠ 0)
+    (q : Matrix (Fin n) (Fin n) ℝ) :
+    ∃ i, q.trace ≤ n * q i i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmoothedBall"]
+    m1["GaussianLaws"]
+    m2["QuadraticForms"]
+    m3["Atoms"]
+    m4["BallMass"]
+    m5["GaussianBallPoint"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Chain.SmoothedBall](../../Chain/SmoothedBall.lean) · [Analysis.GaussianLaws](GaussianLaws.lean) · [ReductionTheory.QuadraticForms](../../Chart/ReductionTheory/QuadraticForms.lean) · [EntryTimes.Atoms](../Atoms.lean) · [HodgeSign.BallMass](../../HodgeSign/BallMass.lean) · [Patch.GaussianBallPoint](../../../FormsAsCovers/FormsAtInfinity/Patch/GaussianBallPoint.lean)
 
 ## Files here
 
@@ -61,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Ample | 2 | [Analysis/Integrals](Integrals.lean) → [Ample/WeightIntegral](../../Ample/WeightIntegral.lean) |
 | Atoms.lean | 2 | [Analysis/GaussianLaws](GaussianLaws.lean) → [EntryTimes/Atoms](../Atoms.lean) |
 | TensorProducts | 2 | [Analysis/LatticePackingSums](LatticePackingSums.lean) → [Hodge/GaussianHalves](../../../TensorProducts/Hodge/GaussianHalves.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

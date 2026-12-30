@@ -16,17 +16,57 @@ One exit from this directory is [Main](Main.lean), imported by [HyperbolicCurves
 
 [BasePoints/Main](Main.lean) → [Assembly/Part01](../../Assembly/Part01.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `exists_openSubgroup_five_le_index_sq_notMem`
 
-~~~lean
-theorem g1_of (hY : CharacterDiscOfFreeGroup ∧ ProperRingLawsAndGerms ∧ ProperSmallGrowthVanishing ∧ AnalyticAlgebraDomainProperties ∧ TT ∧ SL ∧ GaloisActionAndLayers ∧ WeightsZeroAndOne₂ ∧ KoszulCocycl…
-~~~
+In a related module on the import path, [ProperCurves.ShortestRelation](../../ProperCurves/ShortestRelation.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HyperplaneOfForms.lean](HyperplaneOfForms.lean#L77) at line 77
+- $\lbrace p : \mathbb{N} \rbrace$
 
-~~~lean
-theorem not_three_base_points_hyperplane {k : Type} [Field k] [CharZero k] [IsAlgClosed k] {F : Type} [Field F] [Algebra (RatFunc k) F] [FiniteDimensional (RatFunc k) F] [Algebra k F] [IsScalarTower k (…
-~~~
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+- $( Y : \mathbf{N1} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `ClosedProPSurfaceGroup`.
+
+The conclusion is
+
+$$
+\exists ( N : \mathsf{OpenSubgroup} \thinspace Y . Q ) \thinspace ( d : Y . Q ) , 5 \le N . \mathsf{toSubgroup} . \mathsf{index} \land d \notin N \land d \cdot d \notin N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_openSubgroup_five_le_index_sq_notMem
+    {p : ℕ}
+    [Fact p.Prime]
+    (Y : ClosedProPSurfaceGroup p) :
+    ∃ (N : OpenSubgroup Y.Q) (d : Y.Q), 5 ≤ N.toSubgroup.index ∧ d ∉ N ∧ d * d ∉ N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ShortestRelation"]
+    m1["HyperplaneOfForms"]
+    m2["CommonKernel"]
+    m3["EigenspaceDimension"]
+    m4["Main"]
+    m5["Places"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ProperCurves.ShortestRelation](../../ProperCurves/ShortestRelation.lean) · [BasePoints.HyperplaneOfForms](HyperplaneOfForms.lean) · [Reductions.CommonKernel](../../Reductions/CommonKernel.lean) · [ProperCurves.EigenspaceDimension](../../ProperCurves/EigenspaceDimension.lean) · [BasePoints.Main](Main.lean) · [SheetCentre.Places](../../../CurvesOverTowers/CuspMatching/SheetCentre/Places.lean)
 
 ## Files here
 
@@ -54,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [BasePoints/Main](Main.lean) → [Assembly/Part01](../../Assembly/Part01.lean) |
 | CurvesOverTowers | 1 | [BasePoints/HyperplaneOfForms](HyperplaneOfForms.lean) → [SheetCentre/Places](../../../CurvesOverTowers/CuspMatching/SheetCentre/Places.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

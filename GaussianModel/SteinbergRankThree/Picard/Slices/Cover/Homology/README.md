@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Cover/Pullback/M
 
 [Homology/Main](Main.lean) → [Pullback/Main](../Pullback/Main.lean) → … 13 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L76) at line 76
+## Statement of `single_le_one`
 
-~~~lean
-theorem exists_defect_le : ∃ C, ∀ (U : Graded sec W) ray, ∀ ε ≥ 0, U.Cuts p h ray ε → ∀ k ∈ ray, k + (fun _ => Fintype.card σ + 3) + ∑ c, d c ≤ W →
-~~~
+In this directory, [Homology.Main](Main.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PencilHomology.lean](PencilHomology.lean#L96) at line 96
+- $( i : \iota )$
 
-~~~lean
-theorem defect_le : (U.modulo (U.multiples univ h.w_mem)).defect (a + ∑ i, d i) e s ≤ lower U d w c (Fintype.card σ) + ε + ε + ε := by
-~~~
+The conclusion is
+
+$$
+( \mathsf{Pi} . \mathsf{single} \thinspace i \thinspace 1 : \iota \to \mathbb{N} ) \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem single_le_one
+    (i : ι) :
+    (Pi.single i 1 : ι → ℕ) ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PencilHomology"]
+    m1["Homology.Main"]
+    m2["Pullback.Main"]
+    m3["LangtonFixedScale"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Homology.PencilHomology](PencilHomology.lean) · [Homology.Main](Main.lean) · [Pullback.Main](../Pullback/Main.lean) · [Cover.LangtonFixedScale](../LangtonFixedScale.lean)
 
 ## Files here
 
@@ -58,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Pullback | 1 | [Homology/Main](Main.lean) → [Pullback/Main](../Pullback/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

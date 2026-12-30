@@ -16,17 +16,49 @@ One exit from this directory is [LanglandsGroupUniqueness/SchurOrthogonality](La
 
 [LanglandsGroupUniqueness/SchurOrthogonality](LanglandsGroupUniqueness/SchurOrthogonality.lean) → [SatoTateConjugacy/IdentityComponentCharacters](../../../../Results/Clauses/GaloisRepresentations/SatoTateConjugacy/IdentityComponentCharacters.lean) → [SatoTateConjugacy/Main](../../../../Results/Clauses/GaloisRepresentations/SatoTateConjugacy/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LanglandsGroupUniqueness/SchurOrthogonality.lean](LanglandsGroupUniqueness/SchurOrthogonality.lean#L136) at line 136
+## Statement of `mem_fix`
 
-~~~lean
-theorem s_char : St_char := fun G => by
-~~~
+In this subtree, [SatoTateUniqueness.ModuloCentre](SatoTateUniqueness/ModuloCentre.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LanglandsGroupIsogeny/Centre.lean](LanglandsGroupIsogeny/Centre.lean#L135) at line 135
+- $\lbrace \sigma \rbrace$
 
-~~~lean
-theorem s_centre (h1 : St_char) (h11 : St_small) : St_centre := by
-~~~
+The conclusion is
+
+$$
+\sigma \in \mathsf{Fix} \thinspace \varepsilon \leftrightarrow \forall a , \sigma \thinspace ( \varepsilon \thinspace a ) = \varepsilon \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_fix
+    {σ} :
+    σ ∈ Fix ε ↔ ∀ a, σ (ε a) = ε a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["ModuloCentre"]
+    m2["Footing"]
+    m3["Uniqueness"]
+    m4["TateTheorem"]
+    m5["HilbertNinety<br/>IdeleClasses"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SatoTateUniqueness.Statement](SatoTateUniqueness/Statement.lean) · [SatoTateUniqueness.ModuloCentre](SatoTateUniqueness/ModuloCentre.lean) · [Parts.Footing](../Parts/Footing.lean) · [LanglandsGroup.Uniqueness](../Statements/LanglandsGroup/Uniqueness.lean) · [TwistedDescent.TateTheorem](../../../../Results/Clauses/AutomorphicForms/TwistedDescent/TateTheorem.lean) · [SatoTateConjugacy.HilbertNinetyIdeleClasses](../../../../Results/Clauses/GaloisRepresentations/SatoTateConjugacy/HilbertNinetyIdeleClasses.lean)
 
 ## Subdirectories
 
@@ -94,5 +126,3 @@ theorem s_centre (h1 : St_char) (h11 : St_small) : St_centre := by
 | Results | 35 | [LanglandsGroupIsogeny/Centre](LanglandsGroupIsogeny/Centre.lean) → [SatoTateConjugacy/IdentityComponentCharacters](../../../../Results/Clauses/GaloisRepresentations/SatoTateConjugacy/IdentityComponentCharacters.lean) |
 | PadicGroups | 29 | [Cuspidality/CharacterLemmas](Cuspidality/CharacterLemmas.lean) → [LocalLanglandsComparison/IrreducibleCharacter](../PadicGroups/LocalLanglandsComparison/IrreducibleCharacter.lean) |
 | UnramifiedPlaces | 28 | [TestVectors/Theorem](TestVectors/Theorem.lean) → [TestVectors/AnalyticNewvectors](../../../UnramifiedPlaces/Rigidity/TestVectors/AnalyticNewvectors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

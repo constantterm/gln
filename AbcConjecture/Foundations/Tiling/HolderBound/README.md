@@ -16,17 +16,45 @@ One exit from this directory is [Real](Real.lean), imported by [Foundations/Tili
 
 [HolderBound/Real](Real.lean) → [Tiling/HolderIncrement](../HolderIncrement.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Real.lean](Real.lean#L33) at line 33
+## Statement of `withHolder_ne_zero`
 
-~~~lean
-theorem of_steps {𝔲 h : ℝ → ℝ} (h𝔲 : Continuous 𝔲) (hh : Continuous h)
-~~~
+In this directory, [HolderBound.LowerBound](LowerBound.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IncrementBound.lean](IncrementBound.lean#L27) at line 27
+- $( \mathsf{h0} : T \ne 0 )$
 
-~~~lean
-theorem holder_adds (F : Flat) {G I : Type} [Group G] [Fintype I] [DecidableEq I] [Nonempty I] [MulAction G I]
-~~~
+The conclusion is
+
+$$
+\mathsf{withHolder} \thinspace T \thinspace u \thinspace c \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem withHolder_ne_zero
+    (h0 : T ≠ 0) :
+    withHolder T u c ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["LowerBound"]
+    m2["GreedyChoice"]
+    m3["StepIncrement"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[HolderBound.Defs](Defs.lean) · [HolderBound.LowerBound](LowerBound.lean) · [HolderBound.GreedyChoice](GreedyChoice.lean) · [HolderBound.StepIncrement](StepIncrement.lean)
 
 ## Files here
 
@@ -58,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | HolderIncrement.lean | 2 | [HolderBound/IncrementBound](IncrementBound.lean) → [Tiling/HolderIncrement](../HolderIncrement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

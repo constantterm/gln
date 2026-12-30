@@ -16,17 +16,58 @@ One exit from this directory is [ValuationUnit](ValuationUnit.lean), imported by
 
 [ResidueReduction/ValuationUnit](ValuationUnit.lean) → [ChowRigidity/Uniformizers](../ChowRigidity/Uniformizers.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ValuationUnit.lean](ValuationUnit.lean#L80) at line 80
+## Statement of `exists_max`
 
-~~~lean
-theorem val_unit (V : C.CurvePlace₂) {t : C.F} (ht : t ∈ V.1) {b : Ω} (hb : C.vl V t ≠ b) :
-~~~
+In this directory, [ResidueReduction.ValuationSubringDivisibility](ValuationSubringDivisibility.lean#L73) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L13) at line 13
+- $\lbrace w : \mathbf{N1} \thinspace \Omega \rbrace$
 
-~~~lean
-theorem r2_of (hDe2 : DerivationStatementTwo) (hCa0 : CartierOperatorStatement) : R2 :=
-~~~
+- $\lbrace n : \mathbb{N} \rbrace$
+
+- $( d : \mathsf{Fin} \thinspace n \to \Omega )$
+
+- $( \mathsf{hd} : \exists i , d \thinspace i \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+\exists j , d \thinspace j \ne 0 \land \forall i , d \thinspace i / d \thinspace j \in w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_max
+    {w : ValuationSubring Ω}
+    {n : ℕ}
+    (d : Fin n → Ω)
+    (hd : ∃ i, d i ≠ 0) :
+    ∃ j, d j ≠ 0 ∧ ∀ i, d i / d j ∈ w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["ValuationSubring<br/>Divisibility"]
+    m2["CoefficientReduction"]
+    m3["DerivationCommutes"]
+    m4["Bundle"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[CurvesAndJacobians.Part01](../../Statements/CurvesAndJacobians/Part01.lean) · [ResidueReduction.ValuationSubringDivisibility](ValuationSubringDivisibility.lean) · [ResidueReduction.CoefficientReduction](CoefficientReduction.lean) · [ResidueReduction.DerivationCommutes](DerivationCommutes.lean) · [Hypotheses.Bundle](../../Assembly/Hypotheses/Bundle.lean)
 
 ## Files here
 
@@ -69,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ChowRigidity | 1 | [ResidueReduction/ValuationUnit](ValuationUnit.lean) → [ChowRigidity/Uniformizers](../ChowRigidity/Uniformizers.lean) |
 | ResiduePairingSpecialization | 1 | [ResidueReduction/Main](Main.lean) → [ResiduePairingSpecialization/DivisibleDivisorPairing](../ResiduePairingSpecialization/DivisibleDivisorPairing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

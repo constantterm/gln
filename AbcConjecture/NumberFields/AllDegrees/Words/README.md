@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AllDegrees/TwoPa
 
 [Words/Main](Main.lean) → [TwoParameters/Correspondence](../TwoParameters/Correspondence.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `movedCone_zero_eq_zero`
 
-~~~lean
-theorem dictionary_stages_hold :
-~~~
+In this subtree, [BlockOperators.MovedCone](BlockOperators/MovedCone.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LetterCorrespondence.lean](LetterCorrespondence.lean#L24) at line 24
+- $( d : \mathsf{Dat} \thinspace \zeta \thinspace \kappa \thinspace j \thinspace E )$
 
-~~~lean
-theorem situationLawOf : SituationLawOf := by
-~~~
+The conclusion is
+
+$$
+\mathsf{conePoint}_{2} \thinspace \zeta \thinspace j \thinspace E \thinspace 0 \thinspace 0 \thinspace 0 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem movedCone_zero_eq_zero
+    (d : Dat ζ κ j E) :
+    conePoint₂ ζ j E 0 0 0 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["MovedCone"]
+    m2["BlockOperators.Main"]
+    m3["Words.Main"]
+    m4["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[BlockOperators.Statement](BlockOperators/Statement.lean) · [BlockOperators.MovedCone](BlockOperators/MovedCone.lean) · [BlockOperators.Main](BlockOperators/Main.lean) · [Words.Main](Main.lean) · [BlockOperators.Assembly](BlockOperators/Assembly.lean)
 
 ## Subdirectories
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TwoParameters | 1 | [Words/Main](Main.lean) → [TwoParameters/Correspondence](../TwoParameters/Correspondence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

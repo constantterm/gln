@@ -16,17 +16,69 @@ One exit from this directory is [GenericPointField](GenericPointField.lean), imp
 
 [InfinitelyManyCentres/GenericPointField](GenericPointField.lean) → [RegularDifferentials/DivisorReduction](../RegularDifferentials/DivisorReduction.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GenericPointField.lean](GenericPointField.lean#L37) at line 37
+## Statement of `point_sub_point_mem_degree_zero`
 
-~~~lean
-theorem fl_pnt_sub_inf_le_ptF (hRb : Rb) {p : ℕ} {K k Ω : Type} [Field K] [Field k] [Field Ω] [Algebra K k]
-~~~
+In this directory, [InfinitelyManyCentres.GenericPointField](GenericPointField.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Forward.lean](Forward.lean#L22) at line 22
+- $\lbrace K \thinspace \Omega : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem diagonalCentreAtTorsionPoint_of_separates (hT6 : T6) (hSep : SeparatesDiagonalCentre) : DiagonalCentreAtTorsionPoint := by
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $[ \mathsf{Field} \thinspace \Omega ]$
+
+- $[ \mathsf{Algebra} \thinspace K \thinspace \Omega ]$
+
+- $( C : \mathsf{Cv} \thinspace K \thinspace \Omega )$
+
+$$
+( \mathsf{hdeg1} : \forall V : C . \mathsf{CurvePlace}_{2} , V . \mathsf{deg} = 1 )
+$$
+
+$$
+( V \thinspace W : C . \mathsf{CurvePlace}_{2} )
+$$
+
+Here $\mathbf{N1}$ denotes `DegreeZeroDivisors`.
+
+The conclusion is
+
+$$
+C . \mathsf{pnt} \thinspace V - C . \mathsf{pnt} \thinspace W \in B . \mathbf{N1} \thinspace \Omega \thinspace C . F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem point_sub_point_mem_degree_zero
+    {K Ω : Type}
+    [Field K]
+    [Field Ω]
+    [Algebra K Ω]
+    (C : Cv K Ω)
+    (hdeg1 : ∀ V : C.CurvePlace₂, V.deg = 1)
+    (V W : C.CurvePlace₂) :
+    C.pnt V - C.pnt W ∈ B.DegreeZeroDivisors Ω C.F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Forward"]
+    m1["GenericPointField"]
+    m2["Lemmas"]
+    m3["DivisorReduction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[InfinitelyManyCentres.Forward](Forward.lean) · [InfinitelyManyCentres.GenericPointField](GenericPointField.lean) · [GeneratingCurves.Lemmas](../../AbelianVarieties/GeneratingCurves/Lemmas.lean) · [RegularDifferentials.DivisorReduction](../RegularDifferentials/DivisorReduction.lean)
 
 ## Files here
 
@@ -59,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RegularDifferentials | 1 | [InfinitelyManyCentres/GenericPointField](GenericPointField.lean) → [RegularDifferentials/DivisorReduction](../RegularDifferentials/DivisorReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

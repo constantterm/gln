@@ -16,17 +16,46 @@ One exit from this directory is [ElementarySymmetric](ElementarySymmetric.lean),
 
 [SatakeParameters/ElementarySymmetric](ElementarySymmetric.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ElementarySymmetric.lean](ElementarySymmetric.lean#L10) at line 10
+## Statement of `main`
 
-~~~lean
-theorem main : ExistsMultisetWithEsymm := by
-~~~
+In this directory, [SatakeParameters.Part06](Part06.lean#L14) gives the following theorem. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L14) at line 14
+Here $\mathbf{N1}$ denotes `IwahoriExponentsProperty`, $\mathbf{N2}$ denotes `ExponentMultisetUnique`, $\mathbf{N3}$ denotes `St_uni`.
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → NumberFieldPlaces.St_q3 → SatakeUniqueness.SatakeParametersUnique₂ → AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → AdelicAnalysis.St_psi → AdelicAnalysis.St_cu…
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \to \mathbf{N2} \to \mathbf{N3}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem main :
+    IwahoriExponentsProperty → ExponentMultisetUnique → St_uni
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SeriesConvergence"]
+    m1["Part06"]
+    m2["Unramified<br/>PrincipalSeriesMap"]
+    m3["Estimates"]
+    m4["Assembly"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[EigenvectorFromZeros.SeriesConvergence](../../../EigenvectorFromZeros/SeriesConvergence.lean) · [SatakeParameters.Part06](Part06.lean) · [IwahoriForms.UnramifiedPrincipalSeriesMap](../../../IwahoriForms/UnramifiedPrincipalSeriesMap.lean) · [JacquetShalikaBound.Estimates](../../../JacquetShalikaBound/Estimates.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -66,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryPlace | 8 | [SatakeParameters/ElementarySymmetric](ElementarySymmetric.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | FiniteTemperedness | 1 | [SatakeParameters/Temperedness](Temperedness.lean) → [LocalFunctionalEquation/Main](../../FiniteTemperedness/LocalFunctionalEquation/Main.lean) |
 | LocalIntertwining | 1 | [SatakeParameters/RootMultiplicity](RootMultiplicity.lean) → [LocalIntertwining/LocalSeriesExpansion](../../LocalIntertwining/LocalSeriesExpansion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [Cuspidality](Cuspidality.lean), imported by [Ge
 
 [CuspidalSubspaces/Cuspidality](Cuspidality.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Cuspidality.lean](Cuspidality.lean#L17) at line 17
+## Statement of `innerProductL_apply`
 
-~~~lean
-theorem main : St_base → SimpleTypeUnipotentRadicalConj → GeneralLinearForms.ArchimedeanConverse.CuspidalOfLocalType := by
-~~~
+In this directory, [CuspidalSubspaces.FiniteMeasure](FiniteMeasure.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LevelAveraging.lean](LevelAveraging.lean#L12) at line 12
+- $[ \mathbf{N1} \thinspace ( \mathsf{mu0} \thinspace k \thinspace n ) ]$
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.St_base → GodementJacquet.BandVolumeFinite → LocalZetaFunction.ClassClosedUnderSpan → FiniteMeanBandIntegralNonzero := by
-~~~
+- $( u \thinspace v : \mathbf{N2} \thinspace k \thinspace n )$
+
+Here $\mathbf{N1}$ denotes `IsFiniteMeasure`, $\mathbf{N2}$ denotes `AdelicBoundedContinuous`.
+
+The conclusion is
+
+$$
+\mathsf{ipL} \thinspace u \thinspace v = \mathsf{ip} \thinspace ( v : G \thinspace k \thinspace n \to \mathbb{C} ) \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem innerProductL_apply
+    [IsFiniteMeasure (mu0 k n)]
+    (u v : AdelicBoundedContinuous k n) :
+    ipL u v = ip (v : G k n → ℂ) u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WhittakerTranslates"]
+    m1["FiniteMeasure"]
+    m2["Part03"]
+    m3["Assembly"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[CuspidalSubspaces.WhittakerTranslates](WhittakerTranslates.lean) · [CuspidalSubspaces.FiniteMeasure](FiniteMeasure.lean) · [CuspidalSubspaces.Part03](Part03.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean) · [EntireFunctions.Main](../EntireFunctions/Main.lean)
 
 ## Files here
 
@@ -71,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CompletedLFunction | 1 | [CuspidalSubspaces/WhittakerTranslates](WhittakerTranslates.lean) → [CompletedLFunction/LongWeylElement](../CompletedLFunction/LongWeylElement.lean) |
 | EisensteinSeries | 1 | [CuspidalSubspaces/WhittakerTranslates](WhittakerTranslates.lean) → [EisensteinSeries/KernelBound](../EisensteinSeries/KernelBound.lean) |
 | EntireFunctions | 1 | [CuspidalSubspaces/WhittakerTranslates](WhittakerTranslates.lean) → [EntireFunctions/Main](../EntireFunctions/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [RectangleResidue](RectangleResidue.lean), impor
 
 [IntegralEstimates/RectangleResidue](RectangleResidue.lean) → [MeanValueAssembly/ReductionToHighRank](../../LFunctions/MeanValueAssembly/ReductionToHighRank.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RectangleResidue.lean](RectangleResidue.lean#L214) at line 214
+## Statement of `zero_le_Kd`
 
-~~~lean
-theorem ArtinGalois.MeanValueTheory.vShift_holds : ArtinGalois.MeanValueTheory.VShift := by
-~~~
+In this directory, [IntegralEstimates.LineShift](LineShift.lean#L68) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DeterminantContourShift.lean](DeterminantContourShift.lean#L42) at line 42
+- $( h \thinspace r : \mathbb{N} )$
 
-~~~lean
-theorem zMove_holds : LineShiftReduction := by
-~~~
+Here $\mathbf{N1}$ denotes `LineShiftDecayConstant`.
+
+The conclusion is
+
+$$
+0 \le \mathbf{N1} \thinspace h \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem zero_le_Kd
+    (h r : ℕ) :
+    0 ≤ LineShiftDecayConstant h r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateSteps"]
+    m1["LineShift"]
+    m2["MultivariableStripBound"]
+    m3["SelectionOnLine"]
+    m4["ExponentialSelection"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[MeanValueTheory.IntermediateSteps](../../Statements/MeanValueTheory/IntermediateSteps.lean) · [IntegralEstimates.LineShift](LineShift.lean) · [IntegralEstimates.MultivariableStripBound](MultivariableStripBound.lean) · [WeightFactorization.SelectionOnLine](../../LFunctions/WeightFactorization/SelectionOnLine.lean) · [WeightFamilies.ExponentialSelection](../../LFunctions/WeightFamilies/ExponentialSelection.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 1 | [IntegralEstimates/RectangleResidue](RectangleResidue.lean) → [WeightEstimate/PolynomialMajorant](../../Families/WeightEstimate/PolynomialMajorant.lean) |
 | Gallagher | 1 | [IntegralEstimates/RectangleResidue](RectangleResidue.lean) → [Gallagher/ShiftPastPole](../Gallagher/ShiftPastPole.lean) |
 | ResidueExpansion | 1 | [IntegralEstimates/RectangleResidue](RectangleResidue.lean) → [ResidueExpansion/OneVariable](../ResidueExpansion/OneVariable.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

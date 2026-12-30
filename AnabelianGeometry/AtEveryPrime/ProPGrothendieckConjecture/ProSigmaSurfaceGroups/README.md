@@ -16,17 +16,47 @@ One exit from this directory is [LargestSurfaceQuotient](LargestSurfaceQuotient.
 
 [ProSigmaSurfaceGroups/LargestSurfaceQuotient](LargestSurfaceQuotient.lean) → [CurveTowers/HyperbolicTowerConverse](../SurfaceGroupActions/CurveTowers/HyperbolicTowerConverse.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LargestSurfaceQuotient.lean](LargestSurfaceQuotient.lean#L10) at line 10
+## Statement of `b1_of_atEveryPrime`
 
-~~~lean
-theorem b1_of_atEveryPrime (r : ProSigmaQuotientTowers) : B1AtEveryPrime := by
-~~~
+In this directory, [ProSigmaSurfaceGroups.LargestSurfaceQuotient](LargestSurfaceQuotient.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LevelProPQuotients.lean](LevelProPQuotients.lean#L12) at line 12
+- $( r : \mathbf{N1} )$
 
-~~~lean
-theorem level_proP_quotients_property_atEveryPrime : aLVAtEveryPrime := by
-~~~
+Here $\mathbf{N1}$ denotes `ProSigmaQuotientTowers`.
+
+The conclusion is
+
+$$
+\mathsf{B1AtEveryPrime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem b1_of_atEveryPrime
+    (r : ProSigmaQuotientTowers) :
+    B1AtEveryPrime
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.ProPGrothendieckConjecture.<br/>ProSigmaSurfaceGroups.LargestSurfaceQuotient"]
+    m1["AtEveryPrime.ProPGrothendieckConjecture.Pro<br/>SigmaSurfaceGroups.LargestSurfaceQuotient"]
+    m2["ProSigmaSurfaceGroups"]
+    m3["HyperbolicTowerConverse"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ProSigmaSurfaceGroups.LargestSurfaceQuotient](../../../ProPGrothendieckConjecture/ProSigmaSurfaceGroups/LargestSurfaceQuotient.lean) · [ProSigmaSurfaceGroups.LargestSurfaceQuotient](LargestSurfaceQuotient.lean) · [ProPGrothendieckConjecture.ProSigmaSurfaceGroups](../ProSigmaSurfaceGroups.lean) · [CurveTowers.HyperbolicTowerConverse](../SurfaceGroupActions/CurveTowers/HyperbolicTowerConverse.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | OpenImageReduction | 1 | [ProSigmaSurfaceGroups/LevelProPQuotients](LevelProPQuotients.lean) → [OpenImageReduction/SurfaceAndFreeGroups](../OpenImageReduction/SurfaceAndFreeGroups.lean) |
 | SurfaceGroupActions | 1 | [ProSigmaSurfaceGroups/LargestSurfaceQuotient](LargestSurfaceQuotient.lean) → [CurveTowers/HyperbolicTowerConverse](../SurfaceGroupActions/CurveTowers/HyperbolicTowerConverse.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

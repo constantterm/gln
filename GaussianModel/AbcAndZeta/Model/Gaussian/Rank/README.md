@@ -16,17 +16,49 @@ One exit from this directory is [Tails](Tails.lean), imported by [Gaussian/Produ
 
 [Rank/Tails](Tails.lean) → [ProductFormula/LocalDegree](../ProductFormula/LocalDegree.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Tails.lean](Tails.lean#L115) at line 115
+## Statement of `blockType_comp_perm`
 
-~~~lean
-theorem isGaussianDegree_meanDilationSlope {I : Type*} {l : Filter I} {μ}
-~~~
+In this directory, [Rank.MatrixLayout](MatrixLayout.lean#L245) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DilationSlope.lean](DilationSlope.lean#L143) at line 143
+- $( \tau : \mathsf{Equiv} . \mathsf{Perm} \thinspace ( \mathsf{Fin} \thinspace n ) )$
 
-~~~lean
-theorem isConvexDegree_meanDilationSlope {T : _ → ι → ι}
-~~~
+The conclusion is
+
+$$
+\mathsf{blockType} \thinspace ( x \thinspace \circ \tau ) = \mathsf{blockType} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem blockType_comp_perm
+    (τ : Equiv.Perm (Fin n)) :
+    blockType (x ∘ τ) = blockType x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ThinTriangleSegments"]
+    m1["MatrixLayout"]
+    m2["Frame"]
+    m3["RealPowers"]
+    m4["Existence"]
+    m5["Triangle"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Rank.ThinTriangleSegments](ThinTriangleSegments.lean) · [Rank.MatrixLayout](MatrixLayout.lean) · [Profile.Frame](../Profile/Frame.lean) · [Tensor.RealPowers](../../../../../ForMathlib/AsymptoticSpectrum/Tensor/RealPowers.lean) · [Rank.Existence](Existence.lean) · [Spreading.Triangle](../Spreading/Triangle.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ProductFormula | 3 | [Rank/Tails](Tails.lean) → [ProductFormula/LocalDegree](../ProductFormula/LocalDegree.lean) |
 | Spreading | 1 | [Rank/MatrixLayout](MatrixLayout.lean) → [Spreading/Triangle](../Spreading/Triangle.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

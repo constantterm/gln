@@ -16,17 +16,53 @@ One exit from this directory is [SymplecticFrames/PeriodBlocks](SymplecticFrames
 
 [SymplecticFrames/PeriodBlocks](SymplecticFrames/PeriodBlocks.lean) → [Isogenies/IsogenyGerm](../../../PadicPeriodBound/SiegelFamilies/Isogenies/IsogenyGerm.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SymplecticFrames/PeriodBlocks.lean](SymplecticFrames/PeriodBlocks.lean#L172) at line 172
+## Statement of `exists_tensorEval_eq_of_mem_stabilizer`
 
-~~~lean
-theorem isUnit_det_periodBlockSnd_blockTriangularFrame {A D X : Mat ℝ g} (h : Aᵀ * D = 1) : IsUnit (periodBlockSnd (cx (blockTriangularFrame A D X))).det := by
-~~~
+In this subtree, [StabilizerOrbits.LieAlgebraBasis](StabilizerOrbits/LieAlgebraBasis.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SymplecticFrames/Existence.lean](SymplecticFrames/Existence.lean#L196) at line 196
+- $( \mathsf{hT} : T \in \mathsf{stabG} \thinspace W )$
 
-~~~lean
-theorem exists_entryNorm_le_of_period_near (g : ℕ) : ∃ C : ℝ, ∀ s : Mat ℝ (g + g), IsSymplecticMatrix s →
-~~~
+- $\lbrace w : \mathsf{Ten} \thinspace S \thinspace J \thinspace ( g + g ) \rbrace$
+
+- $( \mathsf{hw} : w \in W )$
+
+The conclusion is
+
+$$
+\exists u \in W , \mathsf{ev} \thinspace u \thinspace T = w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_tensorEval_eq_of_mem_stabilizer
+    (hT : T ∈ stabG W)
+    {w : Ten S J (g + g)}
+    (hw : w ∈ W) :
+    ∃ u ∈ W, ev u T = w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MatrixNorm"]
+    m1["LieAlgebraBasis"]
+    m2["Grading"]
+    m3["StableLines"]
+    m4["TateLineIsHodge"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[SymplecticMatrices.MatrixNorm](../LinearAlgebra/SymplecticMatrices/MatrixNorm.lean) · [StabilizerOrbits.LieAlgebraBasis](StabilizerOrbits/LieAlgebraBasis.lean) · [SiegelHodgeLocus.Grading](../ModuliSpaces/SiegelHodgeLocus/Grading.lean) · [MumfordTateGroup.StableLines](../GaloisRepresentations/MumfordTateGroup/StableLines.lean) · [MumfordTateGroup.TateLineIsHodge](../GaloisRepresentations/MumfordTateGroup/TateLineIsHodge.lean)
 
 ## Subdirectories
 
@@ -58,5 +94,3 @@ theorem exists_entryNorm_le_of_period_near (g : ℕ) : ∃ C : ℝ, ∀ s : Mat 
 | AbelianVarieties | 4 | [SymplecticFrames/Existence](SymplecticFrames/Existence.lean) → [ThetaSeries/Holomorphy](../AbelianVarieties/ThetaSeries/Holomorphy.lean) |
 | LinearAlgebra | 4 | [StabilizerOrbits/LieAlgebraBasis](StabilizerOrbits/LieAlgebraBasis.lean) → [TensorForms/SubspaceAsLine](../LinearAlgebra/TensorForms/SubspaceAsLine.lean) |
 | ThetaModels | 4 | [SymplecticFrames/Existence](SymplecticFrames/Existence.lean) → [ThetaModels/PointConjugates](../../ThetaModels/PointConjugates.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

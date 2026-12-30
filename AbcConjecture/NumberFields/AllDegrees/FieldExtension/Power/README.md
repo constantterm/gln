@@ -16,17 +16,51 @@ One exit from this directory is [NormSystem](NormSystem.lean), imported by [AllD
 
 [Power/NormSystem](NormSystem.lean) → [FieldExtension/Power](../Power.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [NormSystem.lean](NormSystem.lean#L251) at line 251
+## Statement of `mem_powerL`
 
-~~~lean
-theorem powerShift_oplus (r : ℝ) (A : powerL N n ι) (B : powerL N n κ) :
-~~~
+In this directory, [Power.NormSystem](NormSystem.lean#L111) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Flattening.lean](Flattening.lean#L55) at line 55
+- $\lbrace \iota : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem selection_symm_mul_selection₂ [DecidableEq ι] (e : κ ≃ ι) : sel R e.symm * sel R e = 1 := by
-~~~
+- $[ \mathsf{Fintype} \thinspace \iota ]$
+
+- $\lbrace A : ( N . \mathsf{toPP} . \mathsf{power} \thinspace n ) . \mathsf{Sub} \thinspace \iota \rbrace$
+
+The conclusion is
+
+$$
+A \in \mathsf{powerL} \thinspace N \thinspace n \thinspace \iota \leftrightarrow \mathsf{flat} \thinspace A \in N . L \thinspace ( \iota \times n )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_powerL
+    {ι : Type}
+    [Fintype ι]
+    {A : (N.toPP.power n).Sub ι} :
+    A ∈ powerL N n ι ↔ flat A ∈ N.L (ι × n)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Flattening"]
+    m1["NormSystem"]
+    m2["Power"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Power.Flattening](Flattening.lean) · [Power.NormSystem](NormSystem.lean) · [FieldExtension.Power](../Power.lean) · [FieldExtension.Main](../Main.lean)
 
 ## Files here
 
@@ -53,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Power.lean | 1 | [Power/NormSystem](NormSystem.lean) → [FieldExtension/Power](../Power.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

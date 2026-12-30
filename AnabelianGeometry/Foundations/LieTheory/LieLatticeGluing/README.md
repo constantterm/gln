@@ -16,17 +16,53 @@ One exit from this directory is [NilpotentElements](NilpotentElements.lean), imp
 
 [LieLatticeGluing/NilpotentElements](NilpotentElements.lean) → [NonscalarKernel/Gluing](../../PadicGroups/NonscalarKernel/Gluing.lean) → … 23 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NilpotentElements.lean](NilpotentElements.lean#L118) at line 118
+## Statement of `fst_mem_padicLieLatticeSpan`
 
-~~~lean
-theorem exists_mem_lieLattice_snd_lower_nilpotent (hG : CompactGroupLogLieLattice)
-~~~
+In this directory, [LieLatticeGluing.ProjectionImage](ProjectionImage.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L91) at line 91
+- $( D : \mathbf{N1} \thinspace p \thinspace F \thinspace \mathsf{F0} \thinspace \mathsf{AA} \thinspace n )$
 
-~~~lean
-theorem commute_mapMatrix_of_commute {x : MatrixProdAlgebra n R R0} (hx : x ∈ LL p (CommutatorClosureImage rh pi))
-~~~
+- $\lbrace x : \mathsf{AA} \rbrace$
+
+- $( \mathsf{hx} : x \in D . L )$
+
+Here $\mathbf{N1}$ denotes `PadicLieLatticePair`, $\mathbf{N2}$ denotes `PadicLieLatticeSpan`.
+
+The conclusion is
+
+$$
+D . \mathsf{f1} \thinspace x \in \mathbf{N2} \thinspace D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fst_mem_padicLieLatticeSpan
+    (D : PadicLieLatticePair p F F0 AA n)
+    {x : AA}
+    (hx : x ∈ D.L) :
+    D.f1 x ∈ PadicLieLatticeSpan D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Projection"]
+    m1["ProjectionImage"]
+    m2["Gluing"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[LieLatticeGluing.Projection](Projection.lean) · [LieLatticeGluing.ProjectionImage](ProjectionImage.lean) · [NonscalarKernel.Gluing](../../PadicGroups/NonscalarKernel/Gluing.lean) · [NonscalarKernel.Main](../../PadicGroups/NonscalarKernel/Main.lean)
 
 ## Files here
 
@@ -60,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PadicGroups | 3 | [LieLatticeGluing/NilpotentElements](NilpotentElements.lean) → [NonscalarKernel/Gluing](../../PadicGroups/NonscalarKernel/Gluing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

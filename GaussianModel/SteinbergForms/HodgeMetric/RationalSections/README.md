@@ -16,17 +16,51 @@ One exit from this directory is [SectionRatio](SectionRatio.lean), imported by [
 
 [RationalSections/SectionRatio](SectionRatio.lean) → [Vectors/IdealGenerator](../../Crossing/Vectors/IdealGenerator.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SectionRatio.lean](SectionRatio.lean#L170) at line 170
+## Statement of `Split.exists_basis`
 
-~~~lean
-theorem fraction [V.Generating] (e : 0 < ε) : ∃ κ > 0, ∀ {η δ : ℝ} {D : Filling.Divisor n} (R : Ratio k φ), 0 < η → 0 < δ → (∀ k, R.Q.width k ≤ κ * η) → R.loss ≤ κ →
-~~~
+In this directory, [RationalSections.RationalBasis](RationalBasis.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L162) at line 162
+- $( h : \mathsf{Split} \thinspace k \thinspace k_{0} )$
 
-~~~lean
-theorem Generated.isNarrow (g : Generated φ f) (h : φ.Contains k k₀) (generic : Tendsto φ.pt Y.gauss.mean.ae V.generic) (m : f ∈ φ.rationalOver 𝒰 k) (u : IsUnit f) :
-~~~
+- $( x : k \thinspace X )$
+
+- $( l : \mathsf{rk} \thinspace X \le \mathsf{Nat} . \mathsf{card} \thinspace \iota )$
+
+The conclusion is
+
+$$
+\exists b : K . \mathsf{Map} \thinspace \iota \thinspace \kappa , k \thinspace b . \mathsf{graph} \land b . \mathsf{act} \thinspace ( \mathsf{ball} \thinspace 0 ) = \mathsf{lat} \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Split.exists_basis
+    (h : Split k k₀)
+    (x : k X)
+    (l : rk X ≤ Nat.card ι) :
+    ∃ b : K.Map ι κ, k b.graph ∧ b.act (ball 0) = lat X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GeneralSubmodules"]
+    m1["RationalBasis"]
+    m2["IntegralComplements"]
+    m3["KernelTransfer"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RationalSections.GeneralSubmodules](GeneralSubmodules.lean) · [RationalSections.RationalBasis](RationalBasis.lean) · [LatticeBases.IntegralComplements](../../../RankTwo/Foundations/LatticeBases/IntegralComplements.lean) · [RationalSections.KernelTransfer](KernelTransfer.lean)
 
 ## Files here
 
@@ -71,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Crossing | 2 | [RationalSections/SectionRatio](SectionRatio.lean) → [Vectors/IdealGenerator](../../Crossing/Vectors/IdealGenerator.lean) |
 | GaussUnits | 2 | [RationalSections/GaussVertexTransfer](GaussVertexTransfer.lean) → [GaussUnits/Main02](../GaussUnits/Main02.lean) |
 | Purity | 1 | [RationalSections/Main](Main.lean) → [Purity/Main](../Purity/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

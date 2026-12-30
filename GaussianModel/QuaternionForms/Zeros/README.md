@@ -16,17 +16,52 @@ One exit from this directory is [Lattice/Resultant](Lattice/Resultant.lean), imp
 
 [Lattice/Resultant](Lattice/Resultant.lean) → [ChangeOfGroup/Zeros](../Disc/ChangeOfGroup/Zeros.lean) → … 9 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Lattice/Resultant.lean](Lattice/Resultant.lean#L125) at line 125
+## Statement of `mem_space`
 
-~~~lean
-theorem Eqns.exists_res_apart [HasConst B] (h : Eqns n f ϖ a) (c : ∀ i, Commute b (a i)) (p : (ϖ, a, b) ⫫ z) :
-~~~
+In this directory, [Zeros.Defs](Defs.lean#L74) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L74) at line 74
+- $\lbrace Z : \mathsf{Variety} \thinspace B \thinspace R \thinspace \iota \rbrace$
 
-~~~lean
-theorem mem_space {Z : Variety B R ι} {y x} : x ∈ Z.space y ↔ x.comap Z.alg = y ∧ ∀ i, 0 < Z.depth i x := .rfl
-~~~
+- $\lbrace y \thinspace x \rbrace$
+
+The conclusion is
+
+$$
+x \in Z . \mathsf{space} \thinspace y \leftrightarrow x . \mathsf{comap} \thinspace Z . \mathsf{alg} = y \land \forall i , 0 \lt Z . \mathsf{depth} \thinspace i \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_space
+    {Z : Variety B R ι}
+    {y x} :
+    x ∈ Z.space y ↔ x.comap Z.alg = y ∧ ∀ i, 0 < Z.depth i x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Length.Defs"]
+    m1["Zeros.Defs"]
+    m2["Main"]
+    m3["Action.Defs"]
+    m4["Divisibility"]
+    m5["Series.Defs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Length.Defs](../Length/Defs.lean) · [Zeros.Defs](Defs.lean) · [PowerSeries.Main](../Rings/PowerSeries/Main.lean) · [Action.Defs](../Rings/Action/Defs.lean) · [Lattice.Divisibility](Lattice/Divisibility.lean) · [Series.Defs](Series/Defs.lean)
 
 ## Subdirectories
 
@@ -68,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Disc | 2 | [Lattice/Resultant](Lattice/Resultant.lean) → [ChangeOfGroup/Zeros](../Disc/ChangeOfGroup/Zeros.lean) |
 | Threefold | 2 | [Series/Theorems](Series/Theorems.lean) → [OrdinaryLines/Reduction](../Threefold/OrdinaryLines/Reduction.lean) |
 | Walls | 2 | [Zeros/Defs](Defs.lean) → [Walls/Defs](../Walls/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

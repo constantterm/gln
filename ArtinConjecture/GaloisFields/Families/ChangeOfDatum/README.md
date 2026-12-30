@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/HidaFam
 
 [ChangeOfDatum/Main](Main.lean) → [HidaFamilies/FirstConclusion](../../Assembly/HidaFamilies/FirstConclusion.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `one_int`
 
-~~~lean
-theorem ArtinGalois.Fam.changeOfDatumImplication_holds : ArtinGalois.Fam.ChangeOfDatumImplication := by
-~~~
+In this directory, [ChangeOfDatum.NeatAuxiliaryPlace](NeatAuxiliaryPlace.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwoAlteredData.lean](TwoAlteredData.lean#L51) at line 51
+- $( i \thinspace j : \mathsf{Fin} \thinspace N )$
 
-~~~lean
-theorem alts (hD : D.SatisfiesStandingConditions) {v0 : RamanujanSelberg.Pl D.F} (hv0 : v0 ∈ D.S0) (hv0P : v0 ∉ D.P) (hp0 : (B.p : 𝓞 D.F) ∉ v0.asIdeal) :
-~~~
+The conclusion is
+
+$$
+v \thinspace ( ( 1 : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace L ) \thinspace i \thinspace j ) \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_int
+    (i j : Fin N) :
+    v ((1 : Matrix (Fin N) (Fin N) L) i j) ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AlteredDatum"]
+    m1["NeatAuxiliaryPlace"]
+    m2["WeightGroup"]
+    m3["TwoAlteredData"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ChangeOfDatum.AlteredDatum](AlteredDatum.lean) · [ChangeOfDatum.NeatAuxiliaryPlace](NeatAuxiliaryPlace.lean) · [Bases.WeightGroup](../Bases/WeightGroup.lean) · [ChangeOfDatum.TwoAlteredData](TwoAlteredData.lean)
 
 ## Files here
 
@@ -69,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [ChangeOfDatum/Main](Main.lean) → [HidaFamilies/FirstConclusion](../../Assembly/HidaFamilies/FirstConclusion.lean) |
 | HidaTowers | 1 | [ChangeOfDatum/TwoAlteredData](TwoAlteredData.lean) → [HidaTowers/DatumOverExtension](../HidaTowers/DatumOverExtension.lean) |
 | SolubleLayers | 1 | [ChangeOfDatum/Main](Main.lean) → [Assembly/FixedPrimesPreliminaries](../../../SolubleLayers/LinearMethod/Assembly/FixedPrimesPreliminaries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

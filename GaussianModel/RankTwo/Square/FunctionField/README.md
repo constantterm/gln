@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [RankTwo/Square/M
 
 [FunctionField/Main](Main.lean) → [Square/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L168) at line 168
+## Statement of `values_mono`
 
-~~~lean
-theorem IsRat.isFn₂ (a : IsRat Θ Θ.field A) : Q.IsFn₂ A := by
-~~~
+In this directory, [FunctionField.PolynomialJets](PolynomialJets.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Field.lean](Field.lean#L194) at line 194
+- $( l : U \le V )$
 
-~~~lean
-theorem moveLegs_ultralimit (a : Q.IsFn P A) : Q.moveLegs l h h' (ulim 𝒰 fun i => A (τ i)) = ulim 𝒰' fun i => A (τ' i) := by
-~~~
+The conclusion is
+
+$$
+F . \mathsf{values} \thinspace c \thinspace \varphi \thinspace U \thinspace t \le F . \mathsf{values} \thinspace c \thinspace \varphi \thinspace V \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem values_mono
+    (l : U ≤ V) :
+    F.values c φ U t ≤ F.values c φ V t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["PolynomialJets"]
+    m2["AmbientField"]
+    m3["Energy"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FunctionField.Basic](Basic.lean) · [FunctionField.PolynomialJets](PolynomialJets.lean) · [RichFields.AmbientField](../../../MaassForms/RichFields/AmbientField.lean) · [Kernels.Energy](../Kernels/Energy.lean) · [FunctionField.Main](Main.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FixedPointFunctions | 2 | [FunctionField/Basic](Basic.lean) → [FixedPointFunctions/MembersAreEntries](../FixedPointFunctions/MembersAreEntries.lean) |
 | Interpolation | 2 | [FunctionField/Basic](Basic.lean) → [Interpolation/MarkedJets](../Interpolation/MarkedJets.lean) |
 | Points | 2 | [FunctionField/Basic](Basic.lean) → [Legs/TaylorSeries](../../Points/Legs/TaylorSeries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

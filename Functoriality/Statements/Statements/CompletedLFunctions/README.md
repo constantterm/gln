@@ -16,17 +16,52 @@ One exit from this directory is [ComparisonStatements](ComparisonStatements.lean
 
 [CompletedLFunctions/ComparisonStatements](ComparisonStatements.lean) → [CompletedLFunctions/Contragredient](../../LFunctions/CompletedLFunctions/Contragredient.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ComparisonStatements.lean](ComparisonStatements.lean#L19) at line 19
+## Statement of `pair_cases`
 
-~~~lean
-def cOf {k : Fld} {K : Type} [Field K] [NumberField K] (σ : k ≃+* K) (A : Aux K) : kˣ := Units.map σ.symm.toMonoidHom A.c
-~~~
+In a related module on the import path, [AdjointLift.FrobeniusEigenvalues](../../AutomorphicForms/AdjointLift/FrobeniusEigenvalues.lean#L202) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RootNumberStatements.lean](RootNumberStatements.lean#L20) at line 20
+- $\lbrace a \thinspace b \thinspace c \thinspace d : \mathbb{C} \rbrace$
 
-~~~lean
-def HasCharacterIndependentEpsilon (φ : TotallyRealAndCMFunctoriality.Fam k) : Prop := ∀ c, (∀ᶠ v in cofinite, eF c φ v = 1) ∧ eG c φ = eG 1 φ
-~~~
+- $( h : ( \lbrace a , b \rbrace : \mathsf{Multiset} \thinspace \mathbb{C} ) = \lbrace c , d \rbrace )$
+
+The conclusion is
+
+$$
+( a = c \land b = d ) \lor ( a = d \land b = c )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pair_cases
+    {a b c d : ℂ}
+    (h : ({a, b} : Multiset ℂ) = {c, d}) :
+    (a = c ∧ b = d) ∨ (a = d ∧ b = c)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdjointLift"]
+    m1["FrobeniusEigenvalues"]
+    m2["Statement"]
+    m3["SatoTate"]
+    m4["AdjointLiftStatements"]
+    m5["PolesConductors<br/>RootNumbers"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[CompletedLFunctions.AdjointLift](AdjointLift.lean) · [AdjointLift.FrobeniusEigenvalues](../../AutomorphicForms/AdjointLift/FrobeniusEigenvalues.lean) · [CompletedLFunctions.Statement](Statement.lean) · [Ramanujan.SatoTate](../../../SmallRank/Statements/Ramanujan/SatoTate.lean) · [CompletedLFunctions.AdjointLiftStatements](AdjointLiftStatements.lean) · [CompletedLFunctions.PolesConductorsRootNumbers](PolesConductorsRootNumbers.lean)
 
 ## Files here
 
@@ -68,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinConjecture | 5 | [CompletedLFunctions/PolesConductorsRootNumbers](PolesConductorsRootNumbers.lean) → [BaseChange/ParameterComparison](../../../../ArtinConjecture/GaloisFields/Statements/BaseChange/ParameterComparison.lean) |
 | Results | 3 | [CompletedLFunctions/RootNumberStatements](RootNumberStatements.lean) → [ReciprocityModels/Steps](../../../../Results/Clauses/NumberFields/ReciprocityModels/Steps.lean) |
 | TensorProducts | 3 | [CompletedLFunctions/Statement](Statement.lean) → [Assembly/TensorRigidity](../../../TensorProducts/Assembly/TensorRigidity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

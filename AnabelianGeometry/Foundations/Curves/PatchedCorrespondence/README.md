@@ -16,17 +16,48 @@ One exit from this directory is [PointDifferences](PointDifferences.lean), impor
 
 [PatchedCorrespondence/PointDifferences](PointDifferences.lean) → [FrobeniusFixedPoints/Main](../FrobeniusFixedPoints/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PointDifferences.lean](PointDifferences.lean#L47) at line 47
+## Statement of `discEval_centre_eq_constCoeff`
 
-~~~lean
-theorem placeDifference_eq_sub_placeDifference {k L : Type} [Field k] [Field L] [Algebra k L] (A B C : HPlace k L) : df A B = df A C - df B C := by
-~~~
+In this directory, [PatchedCorrespondence.UnitConstantTerm](UnitConstantTerm.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L82) at line 82
+- $( x : K )$
 
-~~~lean
-theorem LtL_OPb_holds (hPT : Patching₃) (hBS : CorrespondenceStatementB) (hD2 : D2) (hN2 : N2) : PatchingGivesCorrespondence :=
-~~~
+- $( j : \mathsf{Fin} \thinspace ( r + 1 ) )$
+
+The conclusion is
+
+$$
+C . \mathsf{ev} \thinspace x \thinspace j \thinspace 0 = C . \mathsf{co} \thinspace x \thinspace j \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem discEval_centre_eq_constCoeff
+    (x : K)
+    (j : Fin (r + 1)) :
+    C.ev x j 0 = C.co x j 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClosePoints"]
+    m1["UnitConstantTerm"]
+    m2["AlmostAdditiveMaps"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[PatchedCorrespondence.ClosePoints](ClosePoints.lean) · [PatchedCorrespondence.UnitConstantTerm](UnitConstantTerm.lean) · [PatchedCorrespondence.AlmostAdditiveMaps](AlmostAdditiveMaps.lean) · [PatchedCorrespondence.Main](Main.lean)
 
 ## Files here
 
@@ -65,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FrobeniusFixedPoints | 1 | [PatchedCorrespondence/PointDifferences](PointDifferences.lean) → [FrobeniusFixedPoints/Main](../FrobeniusFixedPoints/Main.lean) |
 | PicardFrobenius | 1 | [PatchedCorrespondence/PointDifferences](PointDifferences.lean) → [PicardFrobenius/PushforwardCommutes](../PicardFrobenius/PushforwardCommutes.lean) |
 | ProPGrothendieckConjecture | 1 | [PatchedCorrespondence/Main](Main.lean) → [SectionTwo/Part04](../../../ProPGrothendieckConjecture/LemmasOne/SectionTwo/Part04.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Ring](Ring.lean), imported by [Classes/LineBund
 
 [Product/Ring](Ring.lean) → [LineBundles/Product](../LineBundles/Product.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Ring.lean](Ring.lean#L105) at line 105
+## Statement of `push_pull_eq_mul`
 
-~~~lean
-@[simp] theorem pullHom_apply (x : ClassSpace X R) : pullHom R f x = pull f x := rfl
-~~~
+In this directory, [Product.Ring](Ring.lean#L89) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NaiveProduct.lean](NaiveProduct.lean#L108) at line 108
+- $( x : \mathsf{ClassSpace} \thinspace X \thinspace R )$
 
-~~~lean
-theorem null_tor_box [RegularRing R] [RegularRing S] (h : ((X.snd Y).comp q).FlatOn .univ) {n i : ℕ} (s : E.Syzygy n)
-~~~
+The conclusion is
+
+$$
+\mathsf{push} \thinspace f \thinspace ( \mathsf{pull} \thinspace f \thinspace x ) = x \cdot \mathsf{push} \thinspace f \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem push_pull_eq_mul
+    (x : ClassSpace X R) :
+    push f (pull f x) = x * push f 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CapProduct"]
+    m1["Ring"]
+    m2["SiteIndependence"]
+    m3["Main"]
+    m4["Product"]
+    m5["SubschemeClass"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Product.CapProduct](CapProduct.lean) · [Product.Ring](Ring.lean) · [Product.SiteIndependence](SiteIndependence.lean) · [Product.Main](Main.lean) · [LineBundles.Product](../LineBundles/Product.lean) · [Variety.SubschemeClass](../../Variety/SubschemeClass.lean)
 
 ## Files here
 
@@ -70,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Varieties | 4 | [Product/Sites](Sites.lean) → [CycleClasses/ProblemProducts](../../../Varieties/CycleClasses/ProblemProducts.lean) |
 | Window | 4 | [Product/Main](Main.lean) → [Window/Point](../../Window/Point.lean) |
 | Complexes | 2 | [Product/Ring](Ring.lean) → [Limit/Fields](../../Complexes/Limit/Fields.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

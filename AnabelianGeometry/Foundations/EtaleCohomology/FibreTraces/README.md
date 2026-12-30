@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [GaloisRepresenta
 
 [FibreTraces/Main](Main.lean) → [Purity/MainTheorems](../../GaloisRepresentations/Purity/MainTheorems.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `iff_value_ne_zero_of_isCentredAtPoint`
 
-~~~lean
-theorem LocalSystemEquidistribution.TM_of_TM_of_T2 (h5 : ProductFormulaTraceTheory.TM) (h2 : ProductFormulaTraceTheory.T2) : PadicSections.G.FunctionFieldLanglands.LocalSystemEquidistribution.TM := by
-~~~
+In this directory, [FibreTraces.CentredRings](CentredRings.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MatrixTrace.lean](MatrixTrace.lean#L57) at line 57
+- $\lbrace z : B \to \mathsf{kb} \rbrace$
 
-~~~lean
-theorem trc {E V : Type} [Field E] [AddCommGroup V] [Module E V] {m : ℕ} {c : Fin m → V} (hc : LinearIndependent E c) (W : Submodule E V) (hW : W = Submodule.span E (Set.range c))
-~~~
+- $\lbrace s \rbrace$
+
+- $( h : \mathbf{N1} \thinspace z \thinspace s )$
+
+- $( b : B )$
+
+Here $\mathbf{N1}$ denotes `IsCentredAtPoint`, $\mathbf{N2}$ denotes `IsValuationCenteredAtZeroLocus`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace b \thinspace s \leftrightarrow z \thinspace b \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem iff_value_ne_zero_of_isCentredAtPoint
+    {z : B → kb}
+    {s}
+    (h : IsCentredAtPoint z s)
+    (b : B) :
+    IsValuationCenteredAtZeroLocus b s ↔ z b ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ValuationUniqueness"]
+    m1["CentredRings"]
+    m2["ConjugatePoints"]
+    m3["FibreSum"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[FibreTraces.ValuationUniqueness](ValuationUniqueness.lean) · [FibreTraces.CentredRings](CentredRings.lean) · [FrobeniusPoints.ConjugatePoints](../../GaloisRepresentations/FrobeniusPoints/ConjugatePoints.lean) · [FibreTraces.FibreSum](FibreSum.lean)
 
 ## Files here
 
@@ -58,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GaloisRepresentations | 2 | [FibreTraces/Main](Main.lean) → [Purity/MainTheorems](../../GaloisRepresentations/Purity/MainTheorems.lean) |
 | Assembly | 1 | [FibreTraces/Main](Main.lean) → [UnramifiedCorrespondence/HigherDimensionalFromPushforward](../../Assembly/UnramifiedCorrespondence/HigherDimensionalFromPushforward.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

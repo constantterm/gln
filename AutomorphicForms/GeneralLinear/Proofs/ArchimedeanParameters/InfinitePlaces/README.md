@@ -16,17 +16,42 @@ One exit from this directory is [AdjoinI](AdjoinI.lean), imported by [GeneralLin
 
 [InfinitePlaces/AdjoinI](AdjoinI.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AdjoinI.lean](AdjoinI.lean#L20) at line 20
+## Statement of `ddR`
 
-~~~lean
-theorem main : QuadraticCMExtensionExists := by
-~~~
+In this directory, [InfinitePlaces.Real](Real.lean#L14) gives the following theorem. Section variables and instances remain in scope.
 
-From [Complex.lean](Complex.lean#L91) at line 91
+The conclusion is
 
-~~~lean
-theorem main : AdelicAnalysis.St_psi → TotallyComplexArchimedeanIdentification := by
-~~~
+$$
+\mathsf{dd} \thinspace \mathbb{R} = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ddR :
+    dd ℝ = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RamifiedTwist"]
+    m1["Real"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ArchimedeanParameters.RamifiedTwist](../../../ArchimedeanParameters/RamifiedTwist.lean) · [InfinitePlaces.Real](Real.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean)
 
 ## Files here
 
@@ -53,5 +78,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 3 | [InfinitePlaces/AdjoinI](AdjoinI.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

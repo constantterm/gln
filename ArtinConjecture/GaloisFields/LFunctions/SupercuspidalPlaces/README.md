@@ -16,17 +16,52 @@ One exit from this directory is [EllipticSupercuspidal](EllipticSupercuspidal.le
 
 [SupercuspidalPlaces/EllipticSupercuspidal](EllipticSupercuspidal.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EllipticSupercuspidal.lean](EllipticSupercuspidal.lean#L8) at line 8
+## Statement of `mem_ex`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.EllipticSupercuspidal.ellipticSupercuspidalOfLocalSpan_holds : ArtinGalois.AutomorphicHeckeAnalysis.EllipticSupercuspidal.EllipticSupercuspidalOfLocalSpan := by
-~~~
+In this directory, [SupercuspidalPlaces.FamilyMember](FamilyMember.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L25) at line 25
+- $( \mathsf{Tw} : \mathsf{Tower2} \thinspace k )$
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.EpsilonConstancyGeneric.onSd9J2_holds : ArtinGalois.AutomorphicHeckeAnalysis.EpsilonConstancyGeneric.OnSd9J2 := by
-~~~
+- $( i : \mathsf{Fam} \thinspace \mathsf{Tw} )$
+
+The conclusion is
+
+$$
+\exists t \in i . 2 . 1 , \exists f , \mathsf{Tw} . \mathsf{Member} \thinspace i . 1 \thinspace t \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_ex
+    (Tw : Tower2 k)
+    (i : Fam Tw) :
+    ∃ t ∈ i.2.1, ∃ f, Tw.Member i.1 t f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Uniqueness"]
+    m1["FamilyMember"]
+    m2["Existence02"]
+    m3["IsomorphismInvariance"]
+    m4["EllipticSupercuspidal"]
+    m5["LocalEpsilon"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FiniteComponents.Uniqueness](../../AutomorphicForms/FiniteComponents/Uniqueness.lean) · [SupercuspidalPlaces.FamilyMember](FamilyMember.lean) · [LocalComponents.Existence02](../../AutomorphicForms/LocalComponents/Existence02.lean) · [SupercuspidalWeights.IsomorphismInvariance](../../AutomorphicForms/SupercuspidalWeights/IsomorphismInvariance.lean) · [SupercuspidalPlaces.EllipticSupercuspidal](EllipticSupercuspidal.lean) · [EpsilonFactors.LocalEpsilon](../../../SolubleLayers/AutomorphicForms/EpsilonFactors/LocalEpsilon.lean)
 
 ## Files here
 
@@ -61,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 6 | [SupercuspidalPlaces/FamilyMember](FamilyMember.lean) → [EpsilonFactors/LocalEpsilon](../../../SolubleLayers/AutomorphicForms/EpsilonFactors/LocalEpsilon.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

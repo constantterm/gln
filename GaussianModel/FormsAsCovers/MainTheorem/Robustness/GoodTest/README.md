@@ -16,17 +16,49 @@ One exit from this directory is [PolytopeDivisors](PolytopeDivisors.lean), impor
 
 [GoodTest/PolytopeDivisors](PolytopeDivisors.lean) → [ExactSubmodules/BaseHypotheses](../QuotientComparison/BaseTransport/ExactSubmodules/BaseHypotheses.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PolytopeDivisors.lean](PolytopeDivisors.lean#L110) at line 110
+## Statement of `tameSize_mem`
 
-~~~lean
-theorem exists_vertices : ∃ E : Submodule ℚ (baseOf C).counted.E, Countable E ∧ ∀ ⦃u⦄ ⦃a : ℝ⦄, IsSolid C u → 0 < a → tameSize C ≤ a • u → ∀ θ > 0, ∃ s : Finset E,
-~~~
+In this directory, [GoodTest.PolytopeDivisors](PolytopeDivisors.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NearlyFinite.lean](NearlyFinite.lean#L61) at line 61
+- $( p )$
 
-~~~lean
-theorem eventually_finite (b) [Countable Λ] (fixed : ∀ g ∈ Λ, Pulls (turn C g) ∧ C.classes.far.Z ∘ spot C s ∘ turn C g = C.classes.far.Z ∘ spot C s) :
-~~~
+The conclusion is
+
+$$
+\mathsf{tameSize} \thinspace C \thinspace p \in \mathsf{Set} . \mathsf{Icc} \thinspace 0 \thinspace ( \mathsf{majorant} \thinspace p )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tameSize_mem
+    (p) :
+    tameSize C p ∈ Set.Icc 0 (majorant p)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GoodTest.Main"]
+    m1["PolytopeDivisors"]
+    m2["WallDivisor"]
+    m3["TotalSpace.Main"]
+    m4["SlightBases"]
+    m5["BaseHypotheses"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GoodTest.Main](Main.lean) · [GoodTest.PolytopeDivisors](PolytopeDivisors.lean) · [GoodTest.WallDivisor](WallDivisor.lean) · [TotalSpace.Main](../Assembly/TotalSpace/Main.lean) · [GoodTest.SlightBases](SlightBases.lean) · [ExactSubmodules.BaseHypotheses](../QuotientComparison/BaseTransport/ExactSubmodules/BaseHypotheses.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | PiecesTheorem | 3 | [GoodTest/NearlyFinite](NearlyFinite.lean) → [GeometricRank/LinearBound](../../PiecesTheorem/StrongRank/GeometricRank/LinearBound.lean) |
 | QuotientComparison | 2 | [GoodTest/PolytopeDivisors](PolytopeDivisors.lean) → [ExactSubmodules/BaseHypotheses](../QuotientComparison/BaseTransport/ExactSubmodules/BaseHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

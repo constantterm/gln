@@ -16,17 +16,49 @@ One exit from this directory is [TorusMatrix](TorusMatrix.lean), imported by [Ga
 
 [PluckerCone/TorusMatrix](TorusMatrix.lean) → [GaloisForms/Family](../GaloisForms/Family.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TorusMatrix.lean](TorusMatrix.lean#L170) at line 170
+## Statement of `thru_le`
 
-~~~lean
-theorem exists_sound (ha : a ≠ 0) [CA.IsCNL A] [Algebra A k] {r ℓ} (h : At A Q ρ ξ r ℓ) (i) :
-~~~
+In this directory, [PluckerCone.TorusMatrix](TorusMatrix.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L111) at line 111
+- $\lbrace G \rbrace$
 
-~~~lean
-theorem _root_.ArtinSoluble.L.Rep.Sys.TorusGaloisFormMatrix.tie_of_torusGaloisFormMatrix (tie : θ.TorusGaloisFormMatrix ρ) (hρ : IsDet ρ θ.H) : θ.KuriharaIdentity ρ := by
-~~~
+The conclusion is
+
+$$
+\mathsf{thru} \thinspace \Lambda \thinspace S \thinspace G \le \mathsf{RingHom} . \mathsf{ker} \thinspace x \leftrightarrow \forall g \in G , \mathsf{chi} \thinspace x \thinspace g = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem thru_le
+    {G} :
+    thru Λ S G ≤ RingHom.ker x ↔ ∀ g ∈ G, chi x g = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisForms"]
+    m1["TorusMatrix"]
+    m2["WideLevel"]
+    m3["Kolyvagin<br/>KuriharaRelation"]
+    m4["Main"]
+    m5["Family"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PluckerCone.GaloisForms](GaloisForms.lean) · [PluckerCone.TorusMatrix](TorusMatrix.lean) · [PluckerCone.WideLevel](WideLevel.lean) · [FixedPrimes.KolyvaginKuriharaRelation](../../FixedPrimes/KolyvaginKuriharaRelation.lean) · [PluckerCone.Main](Main.lean) · [GaloisForms.Family](../GaloisForms/Family.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GaloisForms | 1 | [PluckerCone/TorusMatrix](TorusMatrix.lean) → [GaloisForms/Family](../GaloisForms/Family.lean) |
 | PluckerCone.lean | 1 | [PluckerCone/Main](Main.lean) → [GaloisRepresentations/PluckerCone](../PluckerCone.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,43 @@ One exit from this directory is [Main](Main.lean), imported by [ZeroEstimate/Fro
 
 [Exponents/Main](Main.lean) → [FrobeniusAntecedent/Main](../FrobeniusAntecedent/Main.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L80) at line 80
+## Statement of `low_iff`
 
-~~~lean
-theorem independent_red (flat : S.Flat) (irred : S.Irred) (tame : S.Tame) (D : ℕ) :
-~~~
+In this directory, [Exponents.Expansions](Expansions.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalExponents.lean](LocalExponents.lean#L219) at line 219
+- $( h : x \ne 0 )$
 
-~~~lean
-theorem Exponents.dvd [CharP κ p] (hp : p.Prime) (hq : q ≠ 0) {s : Option κ} (H : Exponents q G p N C s) {h : ι → κ[X]} {ν : ℤ}
-~~~
+The conclusion is
+
+$$
+\mathsf{Low} \thinspace n \thinspace x \leftrightarrow n \le x . \mathsf{order}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem low_iff
+    (h : x ≠ 0) :
+    Low n x ↔ n ≤ x.order
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Expansions"]
+    m1["FormalFrame"]
+    m2["LocalExponents"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[Exponents.Expansions](Expansions.lean) · [Exponents.FormalFrame](FormalFrame.lean) · [Exponents.LocalExponents](LocalExponents.lean)
 
 ## Files here
 
@@ -61,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Tangent | 2 | [Exponents/LocalExponents](LocalExponents.lean) → [Tangent/SchurLemma](../Tangent/SchurLemma.lean) |
 | FrobeniusAntecedent | 1 | [Exponents/Main](Main.lean) → [FrobeniusAntecedent/Main](../FrobeniusAntecedent/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

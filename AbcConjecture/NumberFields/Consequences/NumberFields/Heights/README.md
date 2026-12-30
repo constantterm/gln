@@ -16,17 +16,48 @@ One exit from this directory is [HeightExtension](HeightExtension.lean), importe
 
 [Heights/HeightExtension](HeightExtension.lean) → [Chevalley/SmallSolutionNumberField](../../../HeightInequalities/Towers/NormalFields/Chevalley/SmallSolutionNumberField.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [HeightExtension.lean](HeightExtension.lean#L193) at line 193
+## Statement of `exists_finitePlace_lt_one`
 
-~~~lean
-theorem ht_le_of_aeval_eq_zero {F L : Type} [Field F] [NumberField F] [Field L] [NumberField L]
-~~~
+In this directory, [Heights.AbsoluteHeight](AbsoluteHeight.lean#L117) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AbsoluteHeight.lean](AbsoluteHeight.lean#L242) at line 242
+- $( p : \mathbb{N} )$
 
-~~~lean
-theorem IsSIntegral.of_pow {S : Finset (HeightOneSpectrum (𝓞 F))} {y : F} {n : ℕ} (hn : 0 < n)
-~~~
+- $( \mathsf{hp} : 2 \le p )$
+
+The conclusion is
+
+$$
+\exists w : \mathsf{FinitePlace} \thinspace F , w \thinspace ( p : F ) \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma exists_finitePlace_lt_one
+    (p : ℕ)
+    (hp : 2 ≤ p) :
+    ∃ w : FinitePlace F, w (p : F) < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["AbsoluteHeight"]
+    m2["HeightExtension"]
+    m3["SmallSolutionNumberField"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[NumberFields.Statement](../Statement.lean) · [Heights.AbsoluteHeight](AbsoluteHeight.lean) · [Heights.HeightExtension](HeightExtension.lean) · [Chevalley.SmallSolutionNumberField](../../../HeightInequalities/Towers/NormalFields/Chevalley/SmallSolutionNumberField.lean)
 
 ## Files here
 
@@ -52,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | HeightInequalities | 1 | [Heights/HeightExtension](HeightExtension.lean) → [Chevalley/SmallSolutionNumberField](../../../HeightInequalities/Towers/NormalFields/Chevalley/SmallSolutionNumberField.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

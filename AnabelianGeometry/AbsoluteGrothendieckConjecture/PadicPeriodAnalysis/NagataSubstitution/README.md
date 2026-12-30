@@ -16,17 +16,47 @@ One exit from this directory is [Statement](Statement.lean), imported by [Charac
 
 [NagataSubstitution/Statement](Statement.lean) → [Reduction/Statement](../CharacteristicPolynomial/Reduction/Statement.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L11) at line 11
+## Statement of `lt_of_mem_ofFn_of_forall_lt`
 
-~~~lean
-def contentOneSubmonoid (S : Type*) [CommRing S] [IsLocalRing S] (n : ℕ) :
-~~~
+In this directory, [NagataSubstitution.Field](Field.lean#L14) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L120) at line 120
+- $( \mathsf{vlt} : \forall i , v \thinspace i \lt \mathsf{up} )$
 
-~~~lean
-theorem nagataSubstitution_lemma1 : nagataPolynomialityCriterion.{u} := by
-~~~
+The conclusion is
+
+$$
+\forall l \in \mathsf{ofFn} \thinspace v , l \lt \mathsf{up}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma lt_of_mem_ofFn_of_forall_lt
+    (vlt : ∀ i, v i < up) :
+    ∀ l ∈ ofFn v, l < up
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["Field"]
+    m2["NagataSubstitution.Main"]
+    m3["PositiveSubstitution"]
+    m4["Conditional.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [NagataSubstitution.Field](Field.lean) · [NagataSubstitution.Main](Main.lean) · [Coefficients.PositiveSubstitution](../CharacteristicPolynomial/Coefficients/PositiveSubstitution.lean) · [Conditional.Main](../../../../Reciprocity/FontaineMazur/Automorphy/Conditional/Main.lean)
 
 ## Files here
 
@@ -53,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | CharacteristicPolynomial | 2 | [NagataSubstitution/Statement](Statement.lean) → [Reduction/Statement](../CharacteristicPolynomial/Reduction/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

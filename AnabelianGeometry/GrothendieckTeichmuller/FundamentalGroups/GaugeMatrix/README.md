@@ -16,17 +16,52 @@ One exit from this directory is [MatrixAssembly](MatrixAssembly.lean), imported 
 
 [GaugeMatrix/MatrixAssembly](MatrixAssembly.lean) → [GrothendieckTeichmuller/Main](../../Assembly/GrothendieckTeichmuller/Main.lean) → [Ihara/IharaIsomorphism](../../../TeichmullerForms/Ihara/IharaIsomorphism.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MatrixAssembly.lean](MatrixAssembly.lean#L10) at line 10
+## Statement of `admissible_iff_forall_ne`
 
-~~~lean
-theorem re_of (l : BaseFacts) (tc : T.BraidGroupFacts) (rv : ForgetOuterInjectiveOnFixed) (rm : GaugeActsByMatrix) (k0 : K0) (j0 : J0) (k4 : K4) (b0 : B0) : UniformizationStatementA :=
-~~~
+In this directory, [GaugeMatrix.ClausePart01](ClausePart01.lean#L79) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L35) at line 35
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem uniformizationStatementB_of_lemmas (l : BaseFacts) (tc : T.BraidGroupFacts) (inj : TowerInjectivityStatement) (rk : ForgetTransportLiftCompatibility) (rv : ForgetOuterInjectiveOnFixed) (k0 : K0)…
-~~~
+- $( A : K \to V )$
+
+Here $\mathbf{N1}$ denotes `IsAdmissibleTuple`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace A \leftrightarrow \forall n , \mathsf{cb} \thinspace A \thinspace n \ne \mathsf{cc} \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma admissible_iff_forall_ne
+    {K : Type}
+    (A : K → V) :
+    IsAdmissibleTuple A ↔ ∀ n, cb A n ≠ cc n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Hypotheses"]
+    m1["ClausePart01"]
+    m2["Part02"]
+    m3["Lemmas"]
+    m4["ClausesAssembly"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[GaugeMatrix.Hypotheses](Hypotheses.lean) · [GaugeMatrix.ClausePart01](ClausePart01.lean) · [Uniformization.Part02](../../EllipticCurves/Uniformization/Part02.lean) · [GrothendieckTeichmuller.Lemmas](../GrothendieckTeichmuller/Lemmas.lean) · [GaugeMatrix.ClausesAssembly](ClausesAssembly.lean)
 
 ## Files here
 
@@ -82,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RationalDeckGroup | 3 | [GaugeMatrix/Matrix](Matrix.lean) → [RationalDeckGroup/Part10](../RationalDeckGroup/Part10.lean) |
 | Assembly | 2 | [GaugeMatrix/Main](Main.lean) → [GrothendieckTeichmuller/Main](../../Assembly/GrothendieckTeichmuller/Main.lean) |
 | RationalLemmas | 2 | [GaugeMatrix/ClausePart02](ClausePart02.lean) → [RationalLemmas/Part10](../RationalLemmas/Part10.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

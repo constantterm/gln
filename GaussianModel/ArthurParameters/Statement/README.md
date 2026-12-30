@@ -16,17 +16,45 @@ One exit from this directory is [Ramified](Ramified.lean), imported by [AllField
 
 [Statement/Ramified](Ramified.lean) → [SplitGroups/Statement](../../../Results/AllFields/SplitGroups/Statement.lean) → … 2 modules … → [Results/Beyond](../../../Results/Beyond.lean) → [Results/All](../../../Results/All.lean)
 
-From [Ramified.lean](Ramified.lean#L15) at line 15
+## Statement of `matrixAt_torus`
 
-~~~lean
-def IsIrreducible : Prop := ∀ V : Submodule ℂ H, IsClosed (V : Set H) → (∀ g, ∀ f ∈ V, π g f ∈ V) → V = ⊥ ∨ V = ⊤
-~~~
+In this directory, [Statement.Reductive](Reductive.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Reductive.lean](Reductive.lean#L36) at line 36
+- $( z )$
 
-~~~lean
-theorem matrixAt_torus (z) : matrixAt v (G.torus z) ∈ Set.range G.torus := by
-~~~
+The conclusion is
+
+$$
+\mathsf{matrixAt} \thinspace v \thinspace ( G . \mathsf{torus} \thinspace z ) \in \mathsf{Set} . \mathsf{range} \thinspace G . \mathsf{torus}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem matrixAt_torus
+    (z) :
+    matrixAt v (G.torus z) ∈ Set.range G.torus
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Reductive"]
+    m2["Ramified"]
+    m3["SimplyConnectedCover"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ArthurParameters.Statement](../Statement.lean) · [Statement.Reductive](Reductive.lean) · [Statement.Ramified](Ramified.lean) · [Reductive.SimplyConnectedCover](../Spectrum/Reductive/SimplyConnectedCover.lean)
 
 ## Files here
 
@@ -57,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Results | 1 | [Statement/Ramified](Ramified.lean) → [SplitGroups/Statement](../../../Results/AllFields/SplitGroups/Statement.lean) |
 | Spectrum | 1 | [Statement/Reductive](Reductive.lean) → [Reductive/SimplyConnectedCover](../Spectrum/Reductive/SimplyConnectedCover.lean) |
 | Statement.lean | 1 | [Statement/Group](Group.lean) → [ArthurParameters/Statement](../Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [NonInertialElement](NonInertialElement.lean), i
 
 [InertiaCriterion/NonInertialElement](NonInertialElement.lean) → [FrobeniusPlaces/UniquenessAtGoodPlaces](../FrobeniusPlaces/UniquenessAtGoodPlaces.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NonInertialElement.lean](NonInertialElement.lean#L32) at line 32
+## Statement of `valuation_lt_one_iff_mem_and_eq_zero_or`
 
-~~~lean
-theorem not_inert (w : ValuationSubring L) (τ : L ≃ₐ[K] L) (x : L) (hx : τ x ≠ x)
-~~~
+In this directory, [InertiaCriterion.InertiaSubgroup](InertiaSubgroup.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statements.lean](Statements.lean#L42) at line 42
+- $( W : \mathbf{N1} \thinspace A )$
 
-~~~lean
-theorem inertiaOfPowerRelation_of_inertia_of_characters (hC : KilledElementInInertia) (hK : PowerRelationKilledByUnramified) (p : ℕ) (ka E A : Type)
-~~~
+- $( z : A )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+W . \mathsf{valuation} \thinspace z \lt 1 \leftrightarrow z \in W \land ( z = 0 \lor z^{-1} \notin W )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_lt_one_iff_mem_and_eq_zero_or
+    (W : ValuationSubring A)
+    (z : A) :
+    W.valuation z < 1 ↔ z ∈ W ∧ (z = 0 ∨ z⁻¹ ∉ W)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["InertiaSubgroup"]
+    m2["UltrafilterLimit"]
+    m3["FiniteLevel"]
+    m4["LocalStructure"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[FunctionFieldGaloisGroup.Statements](../../FieldTheory/FunctionFieldGaloisGroup/Statements.lean) · [InertiaCriterion.InertiaSubgroup](InertiaSubgroup.lean) · [InertiaCriterion.UltrafilterLimit](UltrafilterLimit.lean) · [InertiaCriterion.FiniteLevel](FiniteLevel.lean) · [InertiaElements.LocalStructure](../InertiaElements/LocalStructure.lean)
 
 ## Files here
 
@@ -61,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InertiaConjugacy | 2 | [InertiaCriterion/InertiaSubgroup](InertiaSubgroup.lean) → [InertiaConjugacy/Part01](../InertiaConjugacy/Part01.lean) |
 | InertiaElements | 2 | [InertiaCriterion/InertiaSubgroup](InertiaSubgroup.lean) → [InertiaElements/LocalStructure](../InertiaElements/LocalStructure.lean) |
 | FrobeniusPlaces | 1 | [InertiaCriterion/NonInertialElement](NonInertialElement.lean) → [FrobeniusPlaces/UniquenessAtGoodPlaces](../FrobeniusPlaces/UniquenessAtGoodPlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

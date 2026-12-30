@@ -16,17 +16,47 @@ One exit from this directory is [Chain](Chain.lean), imported by [SteinbergForms
 
 [LimitComparison/Chain](Chain.lean) → [Canonical/Main](../Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Chain.lean](Chain.lean#L118) at line 118
+## Statement of `conjugations.central`
 
-~~~lean
-theorem exists_plain : ∃ s, (r.symmetryApproach s).Aims ∧ (letI := P.datum; ∀ U, P.A.G.c.𝔭.place ∈ U → ∃ u, ∀ t, P.A.G.c.𝔭.full.slAt t = u → (r.symmetryApproach s).Imitates (X.hasSpecialPoints U) t) ∧
-~~~
+In this directory, [LimitComparison.Tori](Tori.lean#L105) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RationalSpecialPoints.lean](RationalSpecialPoints.lean#L10) at line 10
+- $( h : s \in \mathsf{conjugations} \thinspace C )$
 
-~~~lean
-theorem TrueCover.exists_hasSpecialPoints {K : SubField (LegField C.N)} (part : IsPart K) {J : Set (NeutralPattern O)} (c : J.Countable)
-~~~
+The conclusion is
+
+$$
+\exists z , \mathsf{central} \thinspace z = s . 2
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conjugations.central
+    (h : s ∈ conjugations C) :
+    ∃ z, central z = s.2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LevelPairs"]
+    m1["Tori"]
+    m2["WeilGroupAction"]
+    m3["RationalDirections"]
+    m4["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Crossing.LevelPairs](../../Crossing/LevelPairs.lean) · [LimitComparison.Tori](Tori.lean) · [Fibres.WeilGroupAction](../../Crossing/Fibres/WeilGroupAction.lean) · [SpecialPoints.RationalDirections](../../Local/SpecialPoints/RationalDirections.lean) · [LimitComparison.Defs](Defs.lean)
 
 ## Files here
 
@@ -82,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Atoms | 1 | [LimitComparison/Limit](Limit.lean) → [KernelEstimates/Main](../Atoms/KernelEstimates/Main.lean) |
 | GaussPointTypes | 1 | [LimitComparison/Positions](Positions.lean) → [GaussPointTypes/PositionLaw](../GaussPointTypes/PositionLaw.lean) |
 | Main.lean | 1 | [LimitComparison/Chain](Chain.lean) → [Canonical/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

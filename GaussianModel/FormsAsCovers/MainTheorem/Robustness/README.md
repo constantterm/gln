@@ -16,17 +16,47 @@ One exit from this directory is [Polytopes/EnoughThetaFunctions](Polytopes/Enoug
 
 [Polytopes/EnoughThetaFunctions](Polytopes/EnoughThetaFunctions.lean) → [Frame/Main](../NearSheaf/Frame/Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Polytopes/EnoughThetaFunctions.lean](Polytopes/EnoughThetaFunctions.lean#L134) at line 134
+## Statement of `mem_mix`
 
-~~~lean
-theorem exists_ready {G : Set (GL (Fin n) 𝔸)} {T : Set (Grand.Test (Fin n) ℝ)} {A : Set (Op (Sht (matrices L) n))} (sub : G ⊆ special n) (g : G.Countable)
-~~~
+In this subtree, [ExactRegularisation.CornerRelations](ExactRegularisation/CornerRelations.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Polytopes/GenericPlaces.lean](Polytopes/GenericPlaces.lean#L112) at line 112
+- $\lbrace v \rbrace$
 
-~~~lean
-theorem negligible_base (A : T.counted.Atlas) (φ χ) : A.model.Negligible (Robustness.Polytopes.legs 𝔠) |fun p => Over.val (T.place p) ((0, φ), χ)| :=
-~~~
+The conclusion is
+
+$$
+v \in \mathsf{mix} \thinspace E \thinspace X \leftrightarrow \forall j , E \thinspace j \thinspace j \thinspace v \in X \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_mix
+    {v} :
+    v ∈ mix E X ↔ ∀ j, E j j v ∈ X j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AlmostIsomorphisms"]
+    m1["CornerRelations"]
+    m2["CyclicShifts"]
+    m3["Defs"]
+    m4["ComparableProducts"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ExactRegularisation.AlmostIsomorphisms](ExactRegularisation/AlmostIsomorphisms.lean) · [ExactRegularisation.CornerRelations](ExactRegularisation/CornerRelations.lean) · [ExactRegularisation.CyclicShifts](ExactRegularisation/CyclicShifts.lean) · [Covers.Defs](Covers/Defs.lean) · [ExactRegularisation.ComparableProducts](ExactRegularisation/ComparableProducts.lean)
 
 ## Subdirectories
 
@@ -98,5 +128,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Diagonal | 23 | [HilbertFunctional/TranslationDirectImage](HilbertFunctional/TranslationDirectImage.lean) → [LatticeTranslates/LatticeNorms](../Diagonal/LatticeTranslates/LatticeNorms.lean) |
 | Fibres | 12 | [Polytopes/GenericPlaces](Polytopes/GenericPlaces.lean) → [Polytope/Majorant](../Fibres/Polytope/Majorant.lean) |
 | Products | 10 | [Polytopes/ExcessVolume](Polytopes/ExcessVolume.lean) → [DefinableSubspaces/FrameVolumes](../Products/DefinableSubspaces/FrameVolumes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [SteinbergConverse/SphericalWhittaker](Steinberg
 
 [SteinbergConverse/SphericalWhittaker](SteinbergConverse/SphericalWhittaker.lean) → [ConductorGrowth/ArchimedeanShift](../LFunctions/ConductorGrowth/ArchimedeanShift.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SteinbergConverse/SphericalWhittaker.lean](SteinbergConverse/SphericalWhittaker.lean#L118) at line 118
+## Statement of `ex_tail`
 
-~~~lean
-lemma eq1 (hU : IsUnramifiedCharacterOff 1 ({v}ᶜ : Set (Pl k))) {W : AdicGeneralLinear v (n + 1) → ℂ} (hW : IsLocalWhittakerFunction v W) (hK : ∀ x ∈ KO v (n + 1), ∀ g, W (g * x) = W g) {a : Multiset ℂ}
-~~~
+In this subtree, [SteinbergConverse.BlockTriangularCosets](SteinbergConverse/BlockTriangularCosets.lean#L83) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SteinbergConverse/LowerBlockOperators.lean](SteinbergConverse/LowerBlockOperators.lean#L152) at line 152
+- $( I : \mathsf{Finset} \thinspace ( \mathsf{Fin} \thinspace n ) )$
 
-~~~lean
-theorem s_ready (k : Type) [Field k] [NumberField k] [GeneralLinearForms.RankinSelbergDefinitions.AdeleTopologyProperties k] (hF : St_fac k) : St_ready k := by
-~~~
+- $( p : \mathsf{Prop} )$
+
+The conclusion is
+
+$$
+\exists J , \mathsf{tail} \thinspace J = I \land ( 0 \in J \leftrightarrow p )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex_tail
+    (I : Finset (Fin n))
+    (p : Prop) :
+    ∃ J, tail J = I ∧ (0 ∈ J ↔ p)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProductsOverPlaces"]
+    m1["BlockTriangularCosets"]
+    m2["AndrianovFactorisation"]
+    m3["HeightsFirst<br/>SuccessiveMinimum"]
+    m4["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[SteinbergPoincareSeries.ProductsOverPlaces](../AutomorphicForms/SteinbergPoincareSeries/ProductsOverPlaces.lean) · [SteinbergConverse.BlockTriangularCosets](SteinbergConverse/BlockTriangularCosets.lean) · [SteinbergConverse.AndrianovFactorisation](SteinbergConverse/AndrianovFactorisation.lean) · [SteinbergPoincareSeries.HeightsFirstSuccessiveMinimum](../AutomorphicForms/SteinbergPoincareSeries/HeightsFirstSuccessiveMinimum.lean) · [SteinbergConverse.Assembly](../AutomorphicForms/SteinbergConverse/Assembly.lean)
 
 ## Subdirectories
 
@@ -52,5 +85,3 @@ theorem s_ready (k : Type) [Field k] [NumberField k] [GeneralLinearForms.RankinS
 | --- | ---: | --- |
 | AutomorphicForms | 6 | [SteinbergConverse/LowerBlockOperators](SteinbergConverse/LowerBlockOperators.lean) → [SteinbergConverse/Main](../AutomorphicForms/SteinbergConverse/Main.lean) |
 | LFunctions | 5 | [SteinbergConverse/SphericalWhittaker](SteinbergConverse/SphericalWhittaker.lean) → [ConductorGrowth/ArchimedeanShift](../LFunctions/ConductorGrowth/ArchimedeanShift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

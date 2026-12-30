@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [UnipotentPart/As
 
 [StableSubspace/Main](Main.lean) → [Assembly/Main](../../UnipotentPart/Assembly/Main.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L183) at line 183
+## Statement of `exists_frobenius_mem_open_subgroup`
 
-~~~lean
-theorem weightReductionToIrreducible_of_finiteEntryField (bu : BU) (ba : CompactMatrixGroupFiniteEntryField) : WeightReductionToIrreducible := by
-~~~
+In this directory, [StableSubspace.CharacterTwist](CharacterTwist.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CharacterTwist.lean](CharacterTwist.lean#L97) at line 97
+- $( o : \mathsf{IsOpen} \thinspace ( U : \mathsf{Set} \thinspace E ) )$
 
-~~~lean
-theorem exists_twist_isIrreducibleWithFiniteDeterminant (bu : BU) (s : W.IsSheafRepresentation ρ) {B : Submodule (PadicAlgCl p) V} (b0 : B ≠ ⊥) (st : ∀ x, ∀ v ∈ B, ρ x v ∈ B) : ∃ (U' : Subgroup E) (h : …
-~~~
+The conclusion is
+
+$$
+\exists ( x : U ) \thinspace ( q : \mathbb{R} ) , ( x . 1 , q ) \in W . \mathsf{Ph}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_frobenius_mem_open_subgroup
+    (o : IsOpen (U : Set E)) :
+    ∃ (x : U) (q : ℝ), (x.1, q) ∈ W.Ph
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HomomorphismExtension"]
+    m1["CharacterTwist"]
+    m2["StableSubspace.Main"]
+    m3["Assembly.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[StableSubspace.HomomorphismExtension](HomomorphismExtension.lean) · [StableSubspace.CharacterTwist](CharacterTwist.lean) · [StableSubspace.Main](Main.lean) · [Assembly.Main](../../UnipotentPart/Assembly/Main.lean)
 
 ## Files here
 
@@ -54,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | UnipotentPart | 1 | [StableSubspace/Main](Main.lean) → [Assembly/Main](../../UnipotentPart/Assembly/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

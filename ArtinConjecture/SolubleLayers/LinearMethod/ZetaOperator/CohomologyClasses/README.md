@@ -16,17 +16,46 @@ One exit from this directory is [FrameLevels](FrameLevels.lean), imported by [Li
 
 [CohomologyClasses/FrameLevels](FrameLevels.lean) → [ZetaOperator/CohomologyClasses](../CohomologyClasses.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FrameLevels.lean](FrameLevels.lean#L202) at line 202
+## Statement of `exists_ne`
 
-~~~lean
-theorem exists_central : ∃ z, IsCentral Q.ι f z ∧ ∀ (U : Subgroup (FiniteAdelicGeneralLinear₂ K N)) (hU : IsNeat U) (ϰ : U →* ℂ_[p]ˣ), IsLocallyConstant ϰ →
-~~~
+In this directory, [CohomologyClasses.NeatLevels](NeatLevels.lean#L129) gives the following theorem. Section variables and instances remain in scope.
 
-From [CuspClasses.lean](CuspClasses.lean#L110) at line 110
+The conclusion is
 
-~~~lean
-theorem Cu.exact_heckeOperator₂ {L₀ : Level K N F δ} (fin : Finer L L₀) (hη : IsClass L₀.IsCo H η) {I : Type} {s : Finset I} {x : I → FiniteAdelicGeneralLinear₂ K N} {c e : F} {e' : ℂ}
-~~~
+$$
+\exists x : H , x \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ne :
+    ∃ x : H, x ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Ideles"]
+    m1["NeatLevels"]
+    m2["StandardTestsDefs"]
+    m3["ChainMap"]
+    m4["ComplexModel"]
+    m5["SubquotientGluing"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CohomologyClasses.Ideles](Ideles.lean) · [CohomologyClasses.NeatLevels](NeatLevels.lean) · [ZetaOperator.StandardTestsDefs](../StandardTestsDefs.lean) · [ZetaOperator.ChainMap](../ChainMap.lean) · [CohomologyClasses.ComplexModel](ComplexModel.lean) · [CuspidalCohomology.SubquotientGluing](../../../AutomorphicForms/CuspidalCohomology/SubquotientGluing.lean)
 
 ## Files here
 
@@ -63,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 2 | [CohomologyClasses/ComplexModel](ComplexModel.lean) → [CuspidalCohomology/ListSmooth](../../../AutomorphicForms/CuspidalCohomology/ListSmooth.lean) |
 | MirabolicTest | 2 | [CohomologyClasses/CuspClasses](CuspClasses.lean) → [MirabolicTest/Conductor](../MirabolicTest/Conductor.lean) |
 | CohomologyClasses.lean | 1 | [CohomologyClasses/FrameLevels](FrameLevels.lean) → [ZetaOperator/CohomologyClasses](../CohomologyClasses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

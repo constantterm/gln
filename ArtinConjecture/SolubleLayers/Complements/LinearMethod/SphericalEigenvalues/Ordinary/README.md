@@ -16,17 +16,44 @@ One exit from this directory is [LocalValue](LocalValue.lean), imported by [Line
 
 [Ordinary/LocalValue](LocalValue.lean) → [SphericalEigenvalues/OrdinaryValue](../OrdinaryValue.lean) → … 15 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [LocalValue.lean](LocalValue.lean#L60) at line 60
+## Statement of `Partner.genTw_type`
 
-~~~lean
-theorem local_value (ok : D.SatisfiesStandingConditions) (fin : IsOfFinOrder χ.μ) (hm : ∀ τ, χ.m τ = 0) (hφ : ArtinGalois.Fam.IsForm n χ φ) (hw : D.LiesAbovePlaceSet₂ D.P w) (hp)
-~~~
+In this directory, [Ordinary.Hypotheses](Hypotheses.lean#L34) gives the following theorem. Section variables and instances remain in scope.
 
-From [Hypotheses.lean](Hypotheses.lean#L34) at line 34
+The conclusion is
 
-~~~lean
-theorem Partner.genTw_type : ArtinGalois.Fam.GenTw := hFalse.elim
-~~~
+$$
+\mathsf{ArtinGalois} . \mathsf{Fam} . \mathsf{GenTw}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Partner.genTw_type :
+    ArtinGalois.Fam.GenTw
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OrdinaryLine"]
+    m1["Hypotheses"]
+    m2["OrdinaryTwist"]
+    m3["LocalValue"]
+    m4["OrdinaryEigenvalue"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Ordinary.OrdinaryLine](../../../../LinearMethod/PatchedFamilies/Ordinary/OrdinaryLine.lean) · [Ordinary.Hypotheses](Hypotheses.lean) · [Assembly.OrdinaryTwist](../../Assembly/OrdinaryTwist.lean) · [Ordinary.LocalValue](LocalValue.lean) · [PatchedFamilies.OrdinaryEigenvalue](../../../../LinearMethod/PatchedFamilies/OrdinaryEigenvalue.lean)
 
 ## Files here
 
@@ -54,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [Ordinary/Hypotheses](Hypotheses.lean) → [Assembly/OrdinaryTwist](../../Assembly/OrdinaryTwist.lean) |
 | OrdinaryValue.lean | 1 | [Ordinary/LocalValue](LocalValue.lean) → [SphericalEigenvalues/OrdinaryValue](../OrdinaryValue.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

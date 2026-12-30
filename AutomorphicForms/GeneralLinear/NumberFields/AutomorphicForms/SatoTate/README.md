@@ -16,17 +16,50 @@ One exit from this directory is [Lemmas](Lemmas.lean), imported by [ClassFieldTh
 
 [SatoTate/Lemmas](Lemmas.lean) → [WeilForms/CompactModuloCentre](../../ClassFieldTheory/WeilForms/CompactModuloCentre.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Lemmas.lean](Lemmas.lean#L143) at line 143
+## Statement of `exists_rep`
 
-~~~lean
-theorem eq_zero_of_integral (μ : Measure G) [μ.IsHaarMeasure] {F : G → ℝ} (c : Continuous F) (p : ∀ g, 0 ≤ F g) (z : ∫ g, F g ∂μ = 0) (g : G) : F g = 0 := by
-~~~
+In this directory, [SatoTate.Lemmas](Lemmas.lean#L114) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L32) at line 32
+- $\lbrace f : \Gamma \to \mathbb{C} \rbrace$
 
-~~~lean
-theorem bestLaw_of (B : BestEnd) : BestLaw := fun t Q F hK hC K _ _ =>
-~~~
+- $( h : \mathsf{IsChar} \thinspace d \thinspace f )$
+
+The conclusion is
+
+$$
+\exists \sigma : \mathsf{Rep} \thinspace \Gamma \thinspace d , \forall x , ( \sigma \thinspace x ) . 1 . \mathsf{trace} = f \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_rep
+    {f : Γ → ℂ}
+    (h : IsChar d f) :
+    ∃ σ : Rep Γ d, ∀ x, (σ x).1.trace = f x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Lemmas"]
+    m2["CompactGroupLaw"]
+    m3["DegreeTwoCharacters"]
+    m4["Exponents"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[SatoTate.Defs](Defs.lean) · [SatoTate.Lemmas](Lemmas.lean) · [SatoTate.CompactGroupLaw](CompactGroupLaw.lean) · [SatoTate.DegreeTwoCharacters](DegreeTwoCharacters.lean) · [SatoTate.Exponents](Exponents.lean)
 
 ## Files here
 
@@ -79,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Cuspidality | 4 | [SatoTate/Lemmas](Lemmas.lean) → [Cuspidality/Steps](../Cuspidality/Steps.lean) |
 | ClassicalNewformParameters | 3 | [SatoTate/Main](Main.lean) → [ClassicalNewformParameters/EigenformParameter](../ClassicalNewformParameters/EigenformParameter.lean) |
 | LFunctions | 3 | [SatoTate/CompactGroupLaw](CompactGroupLaw.lean) → [Poles/Lemmas](../../LFunctions/Poles/Lemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

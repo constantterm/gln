@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [LeafFromCurves/Main](Main.lean) → [SenDataSplitting/GaussFieldsAndJets](../SenDataSplitting/GaussFieldsAndJets.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L34) at line 34
+## Statement of `s0_eq_zero`
 
-~~~lean
-theorem leafExistenceOverBase_holds : LeafExistenceOverBase p := leafExists_holds p
-~~~
+In this subtree, [Tilt.Untilt](Tilt/Untilt.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CurveIntegrality/IntegralValuedPolynomials.lean](CurveIntegrality/IntegralValuedPolynomials.lean#L64) at line 64
+- $\lbrace x : \mathbf{N1} \thinspace p \thinspace K \rbrace$
 
-~~~lean
-theorem cl_poly_int [IsAlgClosed K] {τ : Type} [Fintype τ] (P : MvPolynomial τ K)
-~~~
+Here $\mathbf{N1}$ denotes `unitBallPreTilt`.
+
+The conclusion is
+
+$$
+\mathsf{untiltToField} \thinspace p \thinspace K \thinspace x = 0 \leftrightarrow x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem s0_eq_zero
+    {x : unitBallPreTilt p K} :
+    untiltToField p K x = 0 ↔ x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CurveStatements"]
+    m1["Untilt"]
+    m2["RootSystemTilts"]
+    m3["FractionField"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LeafFromCurves.CurveStatements](CurveStatements.lean) · [Tilt.Untilt](Tilt/Untilt.lean) · [FontaineTheta.RootSystemTilts](../GaussFields/FontaineTheta/RootSystemTilts.lean) · [Tilt.FractionField](Tilt/FractionField.lean)
 
 ## Subdirectories
 
@@ -81,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LeafConnection | 1 | [LeafFromCurves/Main](Main.lean) → [LineCoordinates/LogarithmDiscs](../LeafConnection/LineCoordinates/LogarithmDiscs.lean) |
 | SenDataSplitting | 1 | [LeafFromCurves/Main](Main.lean) → [SenDataSplitting/GaussFieldsAndJets](../SenDataSplitting/GaussFieldsAndJets.lean) |
 | TowersAndLogarithmicForms | 1 | [CurveIntegrality/IntegralValuedPolynomials](CurveIntegrality/IntegralValuedPolynomials.lean) → [GaussHyperplaneBound/Basic](../TowersAndLogarithmicForms/GaussHyperplaneBound/Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

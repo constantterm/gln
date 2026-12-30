@@ -16,17 +16,46 @@ One exit from this directory is [ActionOnIrreducibles](ActionOnIrreducibles.lean
 
 [Projectors/ActionOnIrreducibles](ActionOnIrreducibles.lean) → [UnitaryDescent/Main](../../TraceFormula/UnitaryDescent/Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ActionOnIrreducibles.lean](ActionOnIrreducibles.lean#L743) at line 743
+## Statement of `cosetSumOp_zero`
 
-~~~lean
-theorem proj : ExistsTypeProjector := fun _ _ _ _ sco E _ _ _ n 𝔅 _ _ _ _ _ A Z hE hn W u c MG MH hG hH huW hu L hLu hK S ρ huS hcS hρ hcu a ha => by
-~~~
+In this directory, [Projectors.CosetSums](CosetSums.lean#L80) gives the following theorem. Section variables and instances remain in scope.
 
-From [CuspidalRegularFunctions.lean](CuspidalRegularFunctions.lean#L76) at line 76
+The conclusion is
 
-~~~lean
-theorem projector_cuspidal : CuspidalHeckeFunctionExistence := by
-~~~
+$$
+\mathsf{Tq} \thinspace K \thinspace R \thinspace ( 0 : G \to \mathbb{C} ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cosetSumOp_zero :
+    Tq K R (0 : G → ℂ) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InertHeckeOperators"]
+    m1["CosetSums"]
+    m2["ConvolutionOperators"]
+    m3["LocalMatching"]
+    m4["ActionOnIrreducibles"]
+    m5["CuspidalRegularFunctions"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[UnitaryBaseChange.InertHeckeOperators](../../TraceFormula/UnitaryBaseChange/InertHeckeOperators.lean) · [Projectors.CosetSums](CosetSums.lean) · [Characters.ConvolutionOperators](../../PadicGroups/Characters/ConvolutionOperators.lean) · [UnitaryBaseChange.LocalMatching](../../TraceFormula/UnitaryBaseChange/LocalMatching.lean) · [Projectors.ActionOnIrreducibles](ActionOnIrreducibles.lean) · [Projectors.CuspidalRegularFunctions](CuspidalRegularFunctions.lean)
 
 ## Files here
 
@@ -55,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TraceFormula | 2 | [Projectors/ActionOnIrreducibles](ActionOnIrreducibles.lean) → [UnitaryDescent/Main](../../TraceFormula/UnitaryDescent/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,59 @@ One exit from this directory is [Main](Main.lean), imported by [Curves/GoodReduc
 
 [ReductionData/Main](Main.lean) → [GoodReductionLayer/ReductionIsGood](../../Curves/GoodReductionLayer/ReductionIsGood.lean) → … 23 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L14) at line 14
+## Statement of `exists_valuation_lt_one_one_lt_of_not_le`
 
-~~~lean
-theorem GrdDataEx_holds : ExistsGaussReductionData := grdDataEx_of_fund GrdDataExFund_holds
-~~~
+In this directory, [ReductionData.SeparatingElement](SeparatingElement.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ResidueInclusion.lean](ResidueInclusion.lean#L38) at line 38
+- $\lbrace L : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem grdDataExGlueA_algClosed {k₁ : Type} [Field k₁] [IsAlgClosed k₁]
-~~~
+- $[ \mathsf{Field} \thinspace L ]$
+
+- $( V \thinspace W : \mathbf{N1} \thinspace L )$
+
+- $( \mathsf{h1} : \neg V \le W )$
+
+- $( \mathsf{h2} : \neg W \le V )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+\exists x : L , V . \mathsf{valuation} \thinspace x \lt 1 \land 1 \lt W . \mathsf{valuation} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_valuation_lt_one_one_lt_of_not_le
+    {L : Type}
+    [Field L]
+    (V W : ValuationSubring L)
+    (h1 : ¬ V ≤ W)
+    (h2 : ¬ W ≤ V) :
+    ∃ x : L, V.valuation x < 1 ∧ 1 < W.valuation x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["SeparatingElement"]
+    m2["ChineseRemainder"]
+    m3["Approximation"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ReductionData.Statements](Statements.lean) · [ReductionData.SeparatingElement](SeparatingElement.lean) · [ReductionData.ChineseRemainder](ChineseRemainder.lean) · [ResidueExtension.Approximation](../ResidueExtension/Approximation.lean)
 
 ## Files here
 
@@ -72,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelianLayerFibre | 2 | [ReductionData/ResidueInclusion](ResidueInclusion.lean) → [AbelianLayerFibre/Assembly](../AbelianLayerFibre/Assembly.lean) |
 | ResidueExtension | 2 | [ReductionData/ChineseRemainder](ChineseRemainder.lean) → [ResidueExtension/Approximation](../ResidueExtension/Approximation.lean) |
 | AttainedBound | 1 | [ReductionData/FundamentalInequalityLemmas](FundamentalInequalityLemmas.lean) → [AttainedBound/PolynomialCriterion](../AttainedBound/PolynomialCriterion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

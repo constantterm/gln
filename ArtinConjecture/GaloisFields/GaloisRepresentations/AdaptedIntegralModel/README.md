@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [AdaptedIntegralModel/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `exists_cc`
 
-~~~lean
-theorem ArtinGalois.Lift.lemmaB4_1_holds : ArtinGalois.Lift.LemmaB4_1 := by
-~~~
+In this directory, [AdaptedIntegralModel.ContinuityAtOne](ContinuityAtOne.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ContinuityAtOne.lean](ContinuityAtOne.lean#L132) at line 132
+- $( \mathsf{ok} : \mathsf{Ok} \thinspace \delta \thinspace s \thinspace F )$
 
-~~~lean
-theorem cont_one {p : ℕ} [Fact p.Prime] {n : ℕ} {H : Subgroup G} (r : G → GL (Fin n) (Ql p)) (h1 : r 1 = 1)
-~~~
+The conclusion is
+
+$$
+\exists c \in \mathsf{Gal} \thinspace F , c \thinspace \delta = - \delta \land c \thinspace s = s \land c \cdot c = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_cc
+    (ok : Ok δ s F) :
+    ∃ c ∈ Gal F, c δ = -δ ∧ c s = s ∧ c * c = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClusterPoint"]
+    m1["ContinuityAtOne"]
+    m2["Projectors.Main"]
+    m3["ExactSignMatrix"]
+    m4["CrystallineDuality.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[AdaptedIntegralModel.ClusterPoint](ClusterPoint.lean) · [AdaptedIntegralModel.ContinuityAtOne](ContinuityAtOne.lean) · [Projectors.Main](../Projectors/Main.lean) · [AdaptedIntegralModel.ExactSignMatrix](ExactSignMatrix.lean) · [CrystallineDuality.Main](../../PadicHodgeTheory/CrystallineDuality/Main.lean)
 
 ## Files here
 
@@ -83,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | PadicHodgeTheory | 1 | [AdaptedIntegralModel/ContinuityAtOne](ContinuityAtOne.lean) → [CrystallineDuality/Main](../../PadicHodgeTheory/CrystallineDuality/Main.lean) |
 | SolubleLayers | 1 | [AdaptedIntegralModel/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

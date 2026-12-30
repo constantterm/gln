@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Results/Main](..
 
 [Covers/Main](Main.lean) → [Results/Main](../../Main.lean) → [Results/All](../../All.lean)
 
-From [Main.lean](Main.lean#L25) at line 25
+## Statement of `conj_iff`
 
-~~~lean
-theorem covers : Covers := s_covers given
-~~~
+In this directory, [Covers.CharacterOfSum](CharacterOfSum.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExistenceOfData.lean](ExistenceOfData.lean#L16) at line 16
+- $( \rho \thinspace \rho^{\prime} : \mathsf{Rep} \thinspace D \thinspace k \thinspace n )$
 
-~~~lean
-theorem presentationsExist_holds : PresentationsExist := fun k _ _ => ⟨⟨fun _ _ _ h => (isBundle_iff.1 h).nonempty_presentation, inferInstance⟩, fun L _ _ _ _ _ _ Θ Z N lie H _ _ h C =>
-~~~
+The conclusion is
+
+$$
+( \exists a , \forall z , \rho^{\prime} \thinspace z = a \cdot \rho \thinspace z \cdot a^{-1} ) \leftrightarrow \mathsf{Iso} \thinspace ( \mathsf{mat} \thinspace \rho ) \thinspace ( \mathsf{mat} \thinspace \rho^{\prime} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_iff
+    (ρ ρ' : Rep D k n) :
+    (∃ a, ∀ z, ρ' z = a * ρ z * a⁻¹) ↔ Iso (mat ρ) (mat ρ')
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Steps"]
+    m1["CharacterOfSum"]
+    m2["Main"]
+    m3["AlgebraicLifts"]
+    m4["Operations"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Covers.Steps](Steps.lean) · [Covers.CharacterOfSum](CharacterOfSum.lean) · [LanglandsParameters.Main](../../Clauses/AutomorphicForms/LanglandsParameters/Main.lean) · [Functoriality.AlgebraicLifts](../../Clauses/AutomorphicForms/Functoriality/AlgebraicLifts.lean) · [Covers.Operations](Operations.lean)
 
 ## Files here
 
@@ -76,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Definitions.lean | 1 | [Covers/ExistenceOfData](ExistenceOfData.lean) → [Results/Definitions](../../Definitions.lean) |
 | LGroups | 1 | [Covers/Main](Main.lean) → [LGroups/GlobalParameters](../LGroups/GlobalParameters.lean) |
 | Main.lean | 1 | [Covers/Main](Main.lean) → [Results/Main](../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

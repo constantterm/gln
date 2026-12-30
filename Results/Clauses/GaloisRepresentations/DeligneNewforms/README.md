@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [DeligneNewforms/Main](Main.lean) → [MaassForms/ComplementsMain](../../AutomorphicForms/MaassForms/ComplementsMain.lean) → [Results/Main](../../../Main.lean) → [Results/All](../../../All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `exists_place`
 
-~~~lean
-theorem MainClauses.ArithmeticGeometry.deligne_main : Newforms :=
-~~~
+In this directory, [DeligneNewforms.Assembly](Assembly.lean#L68) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ArtinType.lean](ArtinType.lean#L26) at line 26
+- $\lbrace p : \mathbb{N} \rbrace$
 
-~~~lean
-theorem s_finite : St_finite := fun F _ ℓ _ σ n ρ P pos geo m u t => by
-~~~
+- $( \mathsf{hp} : p . \mathsf{Prime} )$
+
+Here $\mathbf{N1}$ denotes `AutomorphicTensorProduct`.
+
+The conclusion is
+
+$$
+\exists v : \mathbf{N1} . \mathsf{Pl} \thinspace k , \mathsf{nm} \thinspace v = p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_place
+    {p : ℕ}
+    (hp : p.Prime) :
+    ∃ v : AutomorphicTensorProduct.Pl k, nm v = p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegralityStep"]
+    m1["Assembly"]
+    m2["LocalFactors"]
+    m3["Steps"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[DeligneNewforms.IntegralityStep](IntegralityStep.lean) · [DeligneNewforms.Assembly](Assembly.lean) · [DeligneNewforms.LocalFactors](LocalFactors.lean) · [DeligneNewforms.Steps](Steps.lean) · [DeligneNewforms.Main](Main.lean)
 
 ## Files here
 
@@ -68,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelianVarieties | 1 | [DeligneNewforms/IntegralFrobenius](IntegralFrobenius.lean) → [Modularity/CuspForms](../../AbelianVarieties/Modularity/CuspForms.lean) |
 | ArtinFormalism | 1 | [DeligneNewforms/ArtinType](ArtinType.lean) → [ArtinFormalism/FrobeniusClasses](../ArtinFormalism/FrobeniusClasses.lean) |
 | Motives | 1 | [DeligneNewforms/ArtinType](ArtinType.lean) → [WeightOneSystems/HodgeTateTrichotomy](../../../../Motives/AbelianVarieties/ClassicalResults/GaloisRepresentations/WeightOneSystems/HodgeTateTrichotomy.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

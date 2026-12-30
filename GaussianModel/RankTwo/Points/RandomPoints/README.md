@@ -16,17 +16,49 @@ One exit from this directory is [Sequences](Sequences.lean), imported by [Balanc
 
 [RandomPoints/Sequences](Sequences.lean) → [Frames/Main](../Balance/Frames/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Sequences.lean](Sequences.lean#L79) at line 79
+## Statement of `exists_converts`
 
-~~~lean
-theorem typical_value_eq (μ : RayPrime → Weight X) (z z' : RayPrime → L.Place → X → G × Qbar)
-~~~
+In this directory, [RandomPoints.Convert](Convert.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MirrorSymmetry/Defs.lean](MirrorSymmetry/Defs.lean#L69) at line 69
+- $( p : \mathsf{RayPrime} )$
 
-~~~lean
-theorem Symmetric.scale (h : F.Symmetric Y f e) : ∀ᶠ z in (F.w.pow n).ae, ∀ t > 0, SameReducedTests t (F.eval Y f e z) (F.evalBy Y f e (.act S (.of t t)) z) :=
-~~~
+The conclusion is
+
+$$
+\exists \omega , \mathsf{Converts} \thinspace p \thinspace \omega \land ( p . \mathsf{Principal} \to \omega = 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_converts
+    (p : RayPrime) :
+    ∃ ω, Converts p ω ∧ (p.Principal → ω = 1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Hecke"]
+    m1["Convert"]
+    m2["PrimeDilation"]
+    m3["FarLegs"]
+    m4["RandomPoints.Defs"]
+    m5["Block.Defs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Lattices.Hecke](../../Lattices/Hecke.lean) · [RandomPoints.Convert](Convert.lean) · [Lattices.PrimeDilation](../../Lattices/PrimeDilation.lean) · [Points.FarLegs](../FarLegs.lean) · [RandomPoints.Defs](Defs.lean) · [Block.Defs](../../Congruence/Rows/Block/Defs.lean)
 
 ## Subdirectories
 
@@ -86,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FixedPoints | 7 | [RandomPoints/FixedRatioExcess](FixedRatioExcess.lean) → [FixedPoints/SmallExcess](../FixedPoints/SmallExcess.lean) |
 | Heights | 7 | [RandomPoints/Main](Main.lean) → [Sizes/Main](../../Heights/Sizes/Main.lean) |
 | Skew | 6 | [RandomPoints/ConstantOnRows](ConstantOnRows.lean) → [Skew/Main](../Skew/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

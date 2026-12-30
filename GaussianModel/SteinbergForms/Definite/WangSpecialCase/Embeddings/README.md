@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [Definite/WangSpe
 
 [Embeddings/Main](Main.lean) → [WangSpecialCase/FarClasses](../FarClasses.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L14) at line 14
+## Statement of `exists_copy`
 
-~~~lean
-theorem Turns.rank_le (Q : Turns U) (τ : SteinbergForms.Model.IsLimitOfLamination 𝓜 𝔊 X) (apt : IsApt C X) (respects : ∀ i, Respects τ (Q.h i)) (test : IsTest U e) (zero : ∫ u, e u = 0)
-~~~
+In this directory, [Embeddings.FrameExtension](FrameExtension.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RealAutomorphismInvariance.lean](RealAutomorphismInvariance.lean#L21) at line 21
+- $\lbrace f : \mathsf{OpenHom} \thinspace H \thinspace G \rbrace$
 
-~~~lean
-theorem moves {φ : 𝔰.Sym} {h} {t : ExtendedGroup} (m : h ∈ U.group) (eq : φ.1 = (1, h)) (addr : t.1 = Full.toAddr h)
-~~~
+- $\lbrace A : \mathsf{SteinbergForms} . \mathsf{Frame} \thinspace \Omega \thinspace H \thinspace ( f . \mathsf{Points} \thinspace P ) \rbrace$
+
+- $( h : ( f . \mathsf{frame} \thinspace T ) . \mathsf{IsCopy} \thinspace A )$
+
+The conclusion is
+
+$$
+\exists U , T . \mathsf{IsCopy} \thinspace U \land f . \mathsf{frame} \thinspace U = A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_copy
+    {f : OpenHom H G}
+    {A : SteinbergForms.Frame Ω H (f.Points P)}
+    (h : (f.frame T).IsCopy A) :
+    ∃ U, T.IsCopy U ∧ f.frame U = A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RationalityCriterion"]
+    m1["FrameExtension"]
+    m2["Descent"]
+    m3["LargerGroupEmbedding"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RationalFrames.RationalityCriterion](../../../Variety/RationalFrames/RationalityCriterion.lean) · [Embeddings.FrameExtension](FrameExtension.lean) · [Restriction.Descent](../../../Model/Restriction/Descent.lean) · [Embeddings.LargerGroupEmbedding](LargerGroupEmbedding.lean)
 
 ## Files here
 
@@ -61,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FarClasses.lean | 1 | [Embeddings/Main](Main.lean) → [WangSpecialCase/FarClasses](../FarClasses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

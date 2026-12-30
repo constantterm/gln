@@ -16,17 +16,47 @@ One exit from this directory is [Statement](Statement.lean), imported by [Modula
 
 [PointCounting/Statement](Statement.lean) → [ModularTorusCounting/Statement](../ModularTorusCounting/Statement.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L456) at line 456
+## Statement of `expTwoPiI_add_eq_mul₂`
 
-~~~lean
-theorem wire_pointCountingAssembly_holds : ZilberPinkModular.GL.PointCountOfTower := by
-~~~
+In this directory, [PointCounting.ExponentialCompositions](ExponentialCompositions.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Cells.lean](Cells.lean#L416) at line 416
+- $( a \thinspace b : \mathbb{C} )$
 
-~~~lean
-theorem G3cell_holds : ZilberPinkModular.GL.G3cell := by
-~~~
+The conclusion is
+
+$$
+\mathsf{ee} \thinspace ( a + b ) = \mathsf{ee} \thinspace a \cdot \mathsf{ee} \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem expTwoPiI_add_eq_mul₂
+    (a b : ℂ) :
+    ee (a + b) = ee a * ee b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["ExponentialCompositions"]
+    m2["ChartFrame"]
+    m3["Tower"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[PointCounting.Statement](Statement.lean) · [PointCounting.ExponentialCompositions](ExponentialCompositions.lean) · [PointCounting.ChartFrame](../../Siegel/PointCounting/ChartFrame.lean) · [MainTheorems.Tower](../MainTheorems/Tower.lean) · [ModularTorusCounting.Main](../ModularTorusCounting/Main.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MainTheorems | 8 | [PointCounting/Arcs](Arcs.lean) → [MainTheorems/Tower](../MainTheorems/Tower.lean) |
 | ModularTorusCounting | 3 | [PointCounting/Statement](Statement.lean) → [ModularTorusCounting/Statement](../ModularTorusCounting/Statement.lean) |
 | Siegel | 3 | [PointCounting/Cells](Cells.lean) → [PointCounting/ChartFrame](../../Siegel/PointCounting/ChartFrame.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

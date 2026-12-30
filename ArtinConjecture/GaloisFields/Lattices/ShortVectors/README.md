@@ -16,17 +16,48 @@ One exit from this directory is [HadamardGeneralField](HadamardGeneralField.lean
 
 [ShortVectors/HadamardGeneralField](HadamardGeneralField.lean) → [RelativeCycles/Independence](../../../SolubleLayers/LinearMethod/RelativeCycles/Independence.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HadamardGeneralField.lean](HadamardGeneralField.lean#L8) at line 8
+## Statement of `rep_rel`
 
-~~~lean
-theorem ArtinGalois.HomologousChainsHadamardShortVectors.hadamardShortLatticeVectorsAtPoint_holds : ArtinGalois.HomologousChainsHadamardShortVectors.HadamardShortLatticeVectorsAtPoint := by
-~~~
+In this directory, [ShortVectors.ShortestVectorLabelling](ShortestVectorLabelling.lean#L68) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LatticeVectorAnnihilator.lean](LatticeVectorAnnihilator.lean#L127) at line 127
+- $( X : \mathsf{Setup} \thinspace K \thinspace N )$
 
-~~~lean
-theorem ArtinGalois.LabelledCapChange.hadamardShortLatticeVectorsSubspace_holds : ArtinGalois.LabelledCapChange.HadamardShortLatticeVectorsSubspace := by
-~~~
+- $( z : X . Z )$
+
+The conclusion is
+
+$$
+\exists g , X . \mathsf{vertexAction}_{2} \thinspace g \thinspace ( \mathsf{rep} \thinspace X \thinspace z ) = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rep_rel
+    (X : Setup K N)
+    (z : X.Z) :
+    ∃ g, X.vertexAction₂ g (rep X z) = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ShortLattice<br/>VectorsFreeness"]
+    m1["ShortestVectorLabelling"]
+    m2["Realisation"]
+    m3["Covering"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ShortVectors.ShortLatticeVectorsFreeness](ShortLatticeVectorsFreeness.lean) · [ShortVectors.ShortestVectorLabelling](ShortestVectorLabelling.lean) · [FundamentalChain.Realisation](../../Statements/FundamentalChain/Realisation.lean) · [RelativeChains.Covering](../../Topology/RelativeChains/Covering.lean)
 
 ## Files here
 
@@ -64,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Analysis | 2 | [ShortVectors/LatticeVectorAnnihilator](LatticeVectorAnnihilator.lean) → [RelativeWhitneyForms/PushedVertices](../../Analysis/RelativeWhitneyForms/PushedVertices.lean) |
 | BumpFunction | 1 | [ShortVectors/ShortLatticeVectorsNearPoint](ShortLatticeVectorsNearPoint.lean) → [BumpFunction/NoShortVectors](../BumpFunction/NoShortVectors.lean) |
 | ShortRegion | 1 | [ShortVectors/HadamardDependence](HadamardDependence.lean) → [ShortRegion/Hadamard](../ShortRegion/Hadamard.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

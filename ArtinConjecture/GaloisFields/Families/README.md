@@ -16,17 +16,47 @@ One exit from this directory is [Statements/IntermediateStatements](Statements/I
 
 [Statements/IntermediateStatements](Statements/IntermediateStatements.lean) → [Main/Defs](../../SolubleLayers/Main/Defs.lean) → … 9 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statements/IntermediateStatements.lean](Statements/IntermediateStatements.lean#L24) at line 24
+## Statement of `exists_rkS_eq_zero_of_lt`
 
-~~~lean
-structure Cx.OperatorEigenvalueHypotheses {H : Type} (C : Cx D c H) : Prop where
-~~~
+In this subtree, [NaturalModel.ProductHomotopies](NaturalModel/ProductHomotopies.lean#L79) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TowerBaseChange/Defs.lean](TowerBaseChange/Defs.lean#L8) at line 8
+- $( h : \forall i , \exists \mathsf{m0} , \forall k , \mathsf{m0} \lt k \to \mathsf{rk} \thinspace i \thinspace k = 0 )$
 
-~~~lean
-def CycTower (K K' : Fld) : Prop :=
-~~~
+The conclusion is
+
+$$
+\exists \mathsf{m0} , \forall k , \mathsf{m0} \lt k \to \mathsf{rkS} \thinspace \mathsf{rk} \thinspace k = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_rkS_eq_zero_of_lt
+    (h : ∀ i, ∃ m0, ∀ k, m0 < k → rk i k = 0) :
+    ∃ m0, ∀ k, m0 < k → rkS rk k = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Shapiro"]
+    m1["ProductHomotopies"]
+    m2["GroupCohomology<br/>Naturality"]
+    m3["Naturality"]
+    m4["CoefficientNaturality"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[FiniteModel.Shapiro](../Statements/FiniteModel/Shapiro.lean) · [NaturalModel.ProductHomotopies](NaturalModel/ProductHomotopies.lean) · [NaturalModel.GroupCohomologyNaturality](NaturalModel/GroupCohomologyNaturality.lean) · [NaturalModels.Naturality](NaturalModels/Naturality.lean) · [NaturalModel.CoefficientNaturality](NaturalModel/CoefficientNaturality.lean)
 
 ## Subdirectories
 
@@ -247,5 +277,3 @@ def CycTower (K K' : Fld) : Prop :=
 | Statements | 118 | [CyclicExtension/Statements](CyclicExtension/Statements.lean) → [Rigidity/ContinuousModels](../Statements/Rigidity/ContinuousModels.lean) |
 | HeckeAlgebras | 82 | [AuxiliaryFamilies/Recognition](AuxiliaryFamilies/Recognition.lean) → [SelectedVectors/ScalarsOnClasses](../HeckeAlgebras/SelectedVectors/ScalarsOnClasses.lean) |
 | GaloisRepresentations | 54 | [LocalParameters/GammaFactors](LocalParameters/GammaFactors.lean) → [RanksAndTraces/InducedRank](../GaloisRepresentations/RanksAndTraces/InducedRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

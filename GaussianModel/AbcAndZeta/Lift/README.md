@@ -16,17 +16,50 @@ One exit from this directory is [Height/Lipschitz](Height/Lipschitz.lean), impor
 
 [Height/Lipschitz](Height/Lipschitz.lean) → [Model/CentredPointBundle](../../../Reciprocity/FontaineMazur/Model/CentredPointBundle.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Height/Lipschitz.lean](Height/Lipschitz.lean#L296) at line 296
+## Statement of `lt_and_ne_of_cutBelow_ne`
 
-~~~lean
-theorem lipschitzHeight_harderNarasimhanFibre_le {N : ℝ≥0} (one_le : 1 ≤ N)
-~~~
+In this subtree, [Pencil.Profiles](Pencil/Profiles.lean#L114) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FullNorm/Rules.lean](FullNorm/Rules.lean#L349) at line 349
+- $\lbrace x \thinspace i \thinspace \mu \rbrace$
 
-~~~lean
-theorem coneAdd_digitPoint_add_smul (r : Λ) :
-~~~
+- $( \mathsf{ne} : \mathsf{cutBelow} \thinspace a \thinspace c \thinspace t \thinspace x \thinspace i \thinspace \mu \ne c \thinspace x \thinspace i \thinspace \mu )$
+
+The conclusion is
+
+$$
+t \lt \mu \land a \thinspace x \thinspace i \thinspace \mu \ne c \thinspace x \thinspace i \thinspace \mu
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lt_and_ne_of_cutBelow_ne
+    {x i μ}
+    (ne : cutBelow a c t x i μ ≠ c x i μ) :
+    t < μ ∧ a x i μ ≠ c x i μ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ParabolicDegree"]
+    m1["Profiles"]
+    m2["SupportsAndCounts"]
+    m3["Pairs"]
+    m4["LargeBoxPairs"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[DigitPoint.ParabolicDegree](DigitPoint/ParabolicDegree.lean) · [Pencil.Profiles](Pencil/Profiles.lean) · [DigitProfile.SupportsAndCounts](../ModuloPrime/DigitProfile/SupportsAndCounts.lean) · [Pencil.Pairs](Pencil/Pairs.lean) · [Residue.LargeBoxPairs](Residue/LargeBoxPairs.lean)
 
 ## Subdirectories
 
@@ -61,5 +94,3 @@ theorem coneAdd_digitPoint_add_smul (r : Λ) :
 | Zeta | 9 | [FullNorm/Rules](FullNorm/Rules.lean) → [HeightUpperBound/UniformPoints](../Zeta/HeightUpperBound/UniformPoints.lean) |
 | Reciprocity | 6 | [Height/Lipschitz](Height/Lipschitz.lean) → [Model/CentredPointBundle](../../../Reciprocity/FontaineMazur/Model/CentredPointBundle.lean) |
 | WittVanishing | 6 | [Height/Lipschitz](Height/Lipschitz.lean) → [DigitHeight/DivisorPairing](../WittVanishing/DigitHeight/DivisorPairing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

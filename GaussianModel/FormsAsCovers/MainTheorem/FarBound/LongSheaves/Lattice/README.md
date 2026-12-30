@@ -16,17 +16,44 @@ One exit from this directory is [Spans](Spans.lean), imported by [LongSheaves/Se
 
 [Lattice/Spans](Spans.lean) → [SecondQuotient/HullBundle](../SecondQuotient/HullBundle.lean) → … 12 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Spans.lean](Spans.lean#L54) at line 54
+## Statement of `piece_mono`
 
-~~~lean
-theorem Twisted.piece_pi (Z : ∀ j, Twisted (B j).bundle) (R D : P → ℝ) :
-~~~
+In this directory, [Lattice.SubquotientPieces](SubquotientPieces.lean#L40) gives the following theorem. Section variables and instances remain in scope.
 
-From [WordSpanning.lean](WordSpanning.lean#L48) at line 48
+The conclusion is
 
-~~~lean
-theorem TwistedSubquotient.exists_spanned (β : TwistedSubquotient B A R k) (divides : β.N.Divides v) {b} (fills : ∀ e ≤ T, β.Y.piece R ((t + e) • v⁺) ≤ b ⊔ β.N.piece R ((t + e) • v⁺)) (mA : A ∈ S.cone)
-~~~
+$$
+\mathsf{Monotone} \thinspace ( Z . \mathsf{piece} \thinspace R )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem piece_mono :
+    Monotone (Z.piece R)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RowInjection"]
+    m1["SubquotientPieces"]
+    m2["Spans"]
+    m3["ConeLattice"]
+    m4["BlockInjection"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Lattice.RowInjection](RowInjection.lean) · [Lattice.SubquotientPieces](SubquotientPieces.lean) · [Lattice.Spans](Spans.lean) · [Lattice.ConeLattice](ConeLattice.lean) · [Lattice.BlockInjection](BlockInjection.lean)
 
 ## Files here
 
@@ -60,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CornerBounds | 3 | [Lattice/ConeLattice](ConeLattice.lean) → [CornerBounds/ConeErrorBound](../CornerBounds/ConeErrorBound.lean) |
 | Cone | 1 | [Lattice/WordSpanning](WordSpanning.lean) → [Cone/FiltrationFreeRows](../Cone/FiltrationFreeRows.lean) |
 | SecondQuotient | 1 | [Lattice/Spans](Spans.lean) → [SecondQuotient/HullBundle](../SecondQuotient/HullBundle.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

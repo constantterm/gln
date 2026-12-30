@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [Flat/Copies/Main
 
 [Dense/Main](Main.lean) → [Copies/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L100) at line 100
+## Statement of `excess_top_fn_emb`
 
-~~~lean
-theorem Base.Twist.exists_copy {F : A.Over} {𝓕 : Hodge.Family F.V} (t : Twist F 𝓕) {Y : t.lim.Ω.Sub Unit} {Z : ℕ → F.Ω.Sub Unit}
-~~~
+In this directory, [Dense.Intersections](Intersections.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Limit.lean](Limit.lean#L20) at line 20
+- $\lbrace C : A . \mathsf{Over} \rbrace$
 
-~~~lean
-theorem Probes.exists_limit (σ : Probes B Y S P C) (o : ∀ n, On (S ∪ P n) (C' n)) (r : ∀ n, rk (C' n) = rk (C n))
-~~~
+- $( f : B . \mathsf{Hom} \thinspace C )$
+
+- $( y : B . v . \mathsf{field} \thinspace Y )$
+
+The conclusion is
+
+$$
+\mathsf{exc} \thinspace \top \thinspace ( f . \mathsf{fn} . \mathsf{emb} \thinspace Y ) = \mathsf{exc} \thinspace \top \thinspace Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem excess_top_fn_emb
+    {C : A.Over}
+    (f : B.Hom C)
+    (y : B.v.field Y) :
+    exc ⊤ (f.fn.emb Y) = exc ⊤ Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FunctionSections"]
+    m1["Intersections"]
+    m2["StrictConstants"]
+    m3["Values"]
+    m4["Sections"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Dense.FunctionSections](FunctionSections.lean) · [Dense.Intersections](Intersections.lean) · [Limit.StrictConstants](../../../../../Foundations/Limit/StrictConstants.lean) · [Copies.Values](../Values.lean) · [Dense.Sections](Sections.lean)
 
 ## Files here
 
@@ -63,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Dense/Main](Main.lean) → [Copies/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

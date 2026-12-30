@@ -16,11 +16,54 @@ One exit from this directory is [Statement](Statement.lean), imported by [Proofs
 
 [PlacesAndEmbeddings/Statement](Statement.lean) → [PlacesAndEmbeddings/Towers](../Proofs/PlacesAndEmbeddings/Towers.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L10) at line 10
+## Statement of `gal_res`
 
-~~~lean
-def Frb (k : Type) {L : Type} [Field k] [NumberField k] [Field L] [NumberField L] [Algebra k L] (P : Pl L) (σ : Gal(L/k)) : Prop :=
-~~~
+In a related module on the import path, [PlacesAndEmbeddings.FixedEmbeddings](../Proofs/PlacesAndEmbeddings/FixedEmbeddings.lean#L47) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \tau : \mathsf{Gal} ( L / E ) )$
+
+- $( P : \mathsf{Pl} \thinspace L )$
+
+Here $\mathbf{N1}$ denotes `restrictScalarsHom`.
+
+The conclusion is
+
+$$
+\mathsf{Hk} . \mathsf{gal} \thinspace ( \mathsf{AlgEquiv} . \mathbf{N1} \thinspace k \thinspace \tau ) \thinspace P = \mathsf{Hk} . \mathsf{gal} \thinspace \tau \thinspace P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma gal_res
+    (τ : Gal(L/E))
+    (P : Pl L) :
+    Hk.gal (AlgEquiv.restrictScalarsHom k τ) P = Hk.gal τ P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["FixedEmbeddings"]
+    m2["PowerSumIndependence"]
+    m3["LinearIndependence"]
+    m4["Towers"]
+    m5["MackeyFormula"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[PlacesAndEmbeddings.Statement](Statement.lean) · [PlacesAndEmbeddings.FixedEmbeddings](../Proofs/PlacesAndEmbeddings/FixedEmbeddings.lean) · [EisensteinSums.PowerSumIndependence](../EisensteinSums/PowerSumIndependence.lean) · [RecurrencesAndSeparation.LinearIndependence](../RecurrencesAndSeparation/LinearIndependence.lean) · [PlacesAndEmbeddings.Towers](../Proofs/PlacesAndEmbeddings/Towers.lean) · [ExactTransfers.MackeyFormula](../Proofs/ExactTransfers/MackeyFormula.lean)
 
 ## Files here
 
@@ -47,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Proofs | 7 | [PlacesAndEmbeddings/Statement](Statement.lean) → [ExactTransfers/MackeyFormula](../Proofs/ExactTransfers/MackeyFormula.lean) |
 | FieldFamilies | 1 | [PlacesAndEmbeddings/Statement](Statement.lean) → [FieldFamilies/TowerLiftsInductions](../FieldFamilies/TowerLiftsInductions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

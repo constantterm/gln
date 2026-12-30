@@ -16,17 +16,46 @@ One exit from this directory is [Basic](Basic.lean), imported by [Varieties/Tate
 
 [Germ/Basic](Basic.lean) → [Tate/Mixture](../Tate/Mixture.lean) → … 11 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L178) at line 178
+## Statement of `isCycle_map`
 
-~~~lean
-theorem defect_le : γ.defect W a ≤ ∑ T : Finset (Fin (S.width + 1)), γ.dim W (a · + T.card) :=
-~~~
+In this directory, [Germ.Ultrapower](Ultrapower.lean#L38) gives the following theorem. Section variables and instances remain in scope.
 
-From [BoundedSections.lean](BoundedSections.lean#L99) at line 99
+The conclusion is
 
-~~~lean
-theorem exists_finrank_ceil_le (a : S.ι → ℝ) : ∃ C > (0 : ℝ), ∀ u : S.ι → ℕ, (∀ i, 0 < u i) →
-~~~
+$$
+\gamma^{\prime} . \mathsf{IsCycle} \thinspace ( W . \mathsf{map} \thinspace h . \mathsf{emb} ) \leftrightarrow \gamma . \mathsf{IsCycle} \thinspace W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isCycle_map :
+    γ'.IsCycle (W.map h.emb) ↔ γ.IsCycle W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Ultrapower"]
+    m2["Saturated"]
+    m3["RationalSections"]
+    m4["CycleClass"]
+    m5["GenericKernel"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Germ.Basic](Basic.lean) · [Germ.Ultrapower](Ultrapower.lean) · [Field.Saturated](../../Cohomology/Field/Saturated.lean) · [MarkedSpace.RationalSections](../MarkedSpace/RationalSections.lean) · [CycleClasses.CycleClass](../CycleClasses/CycleClass.lean) · [Ultrapower.GenericKernel](../Descent/Ultrapower/GenericKernel.lean)
 
 ## Files here
 
@@ -62,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Transfer | 2 | [Germ/Basic](Basic.lean) → [Transfer/SolutionsAsKernel](../Transfer/SolutionsAsKernel.lean) |
 | Descent | 1 | [Germ/Ultrapower](Ultrapower.lean) → [Ultrapower/GenericKernel](../Descent/Ultrapower/GenericKernel.lean) |
 | Jets | 1 | [Germ/BoundedSections](BoundedSections.lean) → [Jets/GroundRing](../Jets/GroundRing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

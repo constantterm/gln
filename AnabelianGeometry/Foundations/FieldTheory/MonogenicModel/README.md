@@ -16,17 +16,62 @@ One exit from this directory is [Main](Main.lean), imported by [FieldTheory/Cons
 
 [MonogenicModel/Main](Main.lean) → [ConstantBaseChange/FromGaloisClosure](../ConstantBaseChange/FromGaloisClosure.lean) → … 22 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L16) at line 16
+## Statement of `ne_zero_and_pow_ne_one_of_transcendental`
 
-~~~lean
-theorem modelConstantExtension_proof : ModelConstantExtension := by
-~~~
+In this directory, [MonogenicModel.Transcendence](Transcendence.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Transcendence.lean](Transcendence.lean#L55) at line 55
+- $\lbrace k \thinspace M : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem transcendental_of_pow_ne_one {k3 M : Type} [Field k3] [Field M] [Algebra k3 M] [Finite k3] (y : M)
-~~~
+- $[ \mathsf{Field} \thinspace k ]$
+
+- $[ \mathsf{Field} \thinspace M ]$
+
+- $[ \mathsf{Algebra} \thinspace k \thinspace M ]$
+
+- $( y : M )$
+
+- $( \mathsf{hy} : \mathsf{Transcendental} \thinspace k \thinspace y )$
+
+The conclusion is
+
+$$
+y \ne 0 \land \forall m : \mathbb{N} , 1 \le m \to y^{m} \ne 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ne_zero_and_pow_ne_one_of_transcendental
+    {k M : Type}
+    [Field k]
+    [Field M]
+    [Algebra k M]
+    (y : M)
+    (hy : Transcendental k y) :
+    y ≠ 0 ∧ ∀ m : ℕ, 1 ≤ m → y ^ m ≠ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FunctionFieldStatement"]
+    m1["Transcendence"]
+    m2["Main"]
+    m3["DecompositionRestriction"]
+    m4["DerivativeRelation"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[MainTheorem.FunctionFieldStatement](../../FinitenessOfRationalPoints/MainTheorem/FunctionFieldStatement.lean) · [MonogenicModel.Transcendence](Transcendence.lean) · [MonogenicModel.Main](Main.lean) · [FrobeniusSemilinearMaps.DecompositionRestriction](../../Curves/FrobeniusSemilinearMaps/DecompositionRestriction.lean) · [CompositumMonogenic.DerivativeRelation](../CompositumMonogenic/DerivativeRelation.lean)
 
 ## Files here
 
@@ -60,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Valuations | 3 | [MonogenicModel/Transcendence](Transcendence.lean) → [ResidueExtension/ValueFiniteness](../../Valuations/ResidueExtension/ValueFiniteness.lean) |
 | Curves | 2 | [MonogenicModel/Transcendence](Transcendence.lean) → [FrobeniusSemilinearMaps/DecompositionRestriction](../../Curves/FrobeniusSemilinearMaps/DecompositionRestriction.lean) |
 | ConstantBaseChange | 1 | [MonogenicModel/Main](Main.lean) → [ConstantBaseChange/FromGaloisClosure](../ConstantBaseChange/FromGaloisClosure.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

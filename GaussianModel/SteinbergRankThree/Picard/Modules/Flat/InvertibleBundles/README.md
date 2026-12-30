@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [IntersectionNumb
 
 [InvertibleBundles/Main](Main.lean) → [RiemannRoch/Volume](../../IntersectionNumbers/RiemannRoch/Volume.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L113) at line 113
+## Statement of `units_le`
 
-~~~lean
-theorem units_undoes : ∀ᶠ u in units v, ∀ 𝓕 : Family v.variety, 𝓕.unit = u → 𝓕.𝒰 = hyperfilter ℕ → ∀ φ, IsThin S φ → Undoes 𝓕 φ (B u) (B' u) := by
-~~~
+In this directory, [InvertibleBundles.Main](Main.lean#L56) gives the following theorem. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L70) at line 70
+The conclusion is
 
-~~~lean
-theorem pow : ∀ j : ℕ, IsBundle (fun u => B u ^ j) ((j : ℝ) • ξ)
-~~~
+$$
+\mathsf{units} \thinspace v \le \mathsf{atTop}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem units_le :
+    units v ≤ atTop
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Roofs"]
+    m1["Main"]
+    m2["LeafwiseExact"]
+    m3["FillingLemma"]
+    m4["Volume"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[InvertibleBundles.Roofs](Roofs.lean) · [InvertibleBundles.Main](Main.lean) · [Flat.LeafwiseExact](../LeafwiseExact.lean) · [StableDimension.FillingLemma](../StableDimension/FillingLemma.lean) · [RiemannRoch.Volume](../../IntersectionNumbers/RiemannRoch/Volume.lean)
 
 ## Files here
 
@@ -57,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | IntersectionNumbers | 2 | [InvertibleBundles/Main](Main.lean) → [RiemannRoch/Volume](../../IntersectionNumbers/RiemannRoch/Volume.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

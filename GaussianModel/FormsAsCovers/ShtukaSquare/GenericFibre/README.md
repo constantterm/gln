@@ -16,17 +16,47 @@ One exit from this directory is [Homogeneity](Homogeneity.lean), imported by [Fo
 
 [GenericFibre/Homogeneity](Homogeneity.lean) → [ShtukaSquare/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Homogeneity.lean](Homogeneity.lean#L48) at line 48
+## Statement of `lift_mono`
 
-~~~lean
-theorem exists_homogeneous {S : Set (GL (Fin n) 𝔸)} (sub : S ⊆ special n) (s : S.Countable) {T : Set (Test (Fin n) ℝ)} (t : T.Countable)
-~~~
+In this directory, [GenericFibre.Petridis](Petridis.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Shtuka.lean](Shtuka.lean#L114) at line 114
+- $( l : X \le Y )$
 
-~~~lean
-theorem exists_link (two : 2 ≤ frank n) (lin : 𝔾 ≤ linearGL n) (det : ∀ g ∈ 𝔾, 𝔸.absDet g = 1) (suits : Suits 𝓖 𝔾) (h : Enough 𝓖 V) {H : Type} [Group H]
-~~~
+The conclusion is
+
+$$
+\mathsf{lift} \thinspace K^{\prime} \thinspace j \thinspace B \thinspace X \le \mathsf{lift} \thinspace K^{\prime} \thinspace j \thinspace B \thinspace Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lift_mono
+    (l : X ≤ Y) :
+    lift K' j B X ≤ lift K' j B Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Automorphisms"]
+    m1["Petridis"]
+    m2["Ratio"]
+    m3["Main"]
+    m4["ApproximateInclusions"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Towers.Automorphisms](../Towers/Automorphisms.lean) · [GenericFibre.Petridis](Petridis.lean) · [GenericFibre.Ratio](Ratio.lean) · [GenericFibre.Main](Main.lean) · [DirectImage.ApproximateInclusions](../DirectImage/ApproximateInclusions.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [GenericFibre/Homogeneity](Homogeneity.lean) → [ShtukaSquare/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Hodge](Hodge.lean), imported by [AllRanks/Zeros
 
 [Chart/Hodge](Hodge.lean) → [Zeros/TwoClasses](../Zeros/TwoClasses.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Hodge.lean](Hodge.lean#L263) at line 263
+## Statement of `exists_g`
 
-~~~lean
-theorem tame_dual : BoundedTame R fun i (p : P) => (U i).weightedDivisor (F i) (·.dualMass (φ i)) (chain p) := by
-~~~
+In this directory, [Chart.Patch](Patch.lean#L165) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Cuts.lean](Cuts.lean#L231) at line 231
+- $( c )$
 
-~~~lean
-theorem basic_basicCut (hk : Bounded R fun i => (11 / 10 : ℝ) ^ (k i).natAbs) (ha : Bounded R fun i => Real.exp (2 * |a i|)) :
-~~~
+The conclusion is
+
+$$
+\exists x \in U . \mathsf{box} , U . g \thinspace c = x . g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_g
+    (c) :
+    ∃ x ∈ U.box, U.g c = x.g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Heights"]
+    m1["Patch"]
+    m2["CoordinateBoxes"]
+    m3["Sharp"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Chart.Heights](Heights.lean) · [Chart.Patch](Patch.lean) · [Chart.CoordinateBoxes](CoordinateBoxes.lean) · [Chart.Sharp](Sharp.lean)
 
 ## Subdirectories
 
@@ -87,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HodgeSign | 7 | [Chart/Hodge](Hodge.lean) → [HodgeSign/ClassesOfZero](../HodgeSign/ClassesOfZero.lean) |
 | Zeros | 7 | [Chart/Hodge](Hodge.lean) → [Zeros/TwoClasses](../Zeros/TwoClasses.lean) |
 | Ample | 2 | [Chart/Heights](Heights.lean) → [Ample/Defs](../Ample/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

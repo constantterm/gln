@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [GaussPoints/Cell
 
 [Packing/Main](Main.lean) → [CellLists/ProfilePackings](../../GaussPoints/CellLists/ProfilePackings.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L148) at line 148
+## Statement of `Packs.zero`
 
-~~~lean
-theorem _root_.SteinbergRankThree.Hodge.Variety.sharp_packing {h : V.Cl} (x : V.Finite X) (t : Timelike h) (e : 0 < ε) :
-~~~
+In this directory, [Packing.Words](Words.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Words.lean](Words.lean#L36) at line 36
+- $( x : X . \mathsf{Over} \thinspace V . \mathsf{const} \thinspace V . \mathsf{field} )$
 
-~~~lean
-theorem exists_words (z : Vanishes V s J (e * X.rank) X Z) (k : Vanishes V (s + d) J (e * X.rank) X K) (d0 : 0 ≤ d) (e0 : 0 ≤ e) (δ0 : 0 ≤ δ)
-~~~
+The conclusion is
+
+$$
+\mathsf{Packs} \thinspace V \thinspace r \thinspace 0 \thinspace 0 \thinspace 0 \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Packs.zero
+    (x : X.Over V.const V.field) :
+    Packs V r 0 0 0 X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Degree"]
+    m1["Words"]
+    m2["VanishingSubsystems"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Volume.Degree](../Volume/Degree.lean) · [Packing.Words](Words.lean) · [IntersectionForm.VanishingSubsystems](../IntersectionForm/VanishingSubsystems.lean) · [Packing.Main](Main.lean)
 
 ## Files here
 
@@ -54,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GaussPoints | 1 | [Packing/Main](Main.lean) → [CellLists/ProfilePackings](../../GaussPoints/CellLists/ProfilePackings.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

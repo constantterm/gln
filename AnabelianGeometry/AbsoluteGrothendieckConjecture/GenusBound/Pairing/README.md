@@ -16,17 +16,60 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [Pairing/Main](Main.lean) → [GenusBound/Main](../Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L16) at line 16
+## Statement of `constantCoeff_es₂`
 
-~~~lean
-theorem genusBound_pairing_holds (h : In p) (hW1 : W1_Cut p) : KernelOrthogonalToCuspSpan p := by
-~~~
+In this directory, [Pairing.Main](Main.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LinearCoefficientVanishing.lean](LinearCoefficientVanishing.lean#L62) at line 62
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem coeff_one_pairing_bilinear {d e : ℕ} (u : Gen g n → K⟦X⟧ˣ) (h : Fin d → Gen g n → K⟦X⟧) (h' : Fin e → Gen g n → K⟦X⟧)
-~~~
+- $[ \mathbf{N1} \thinspace K ]$
+
+- $[ \mathsf{CharZero} \thinspace K ]$
+
+- $( y : K )$
+
+Here $\mathbf{N1}$ denotes `NontriviallyNormedField`.
+
+The conclusion is
+
+$$
+\mathsf{constantCoeff} \thinspace ( \mathsf{es} \thinspace y ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem constantCoeff_es₂
+    {K : Type}
+    [NontriviallyNormedField K]
+    [CharZero K]
+    (y : K) :
+    constantCoeff (es y) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LinearCoefficient<br/>Vanishing"]
+    m1["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.GenusBound.Pairing.Main"]
+    m2["Statement"]
+    m3["GenusZeroAndOpen<br/>Subgroups.Main"]
+    m4["GenusBound.Main"]
+    m5["AtEveryPrime.AbsoluteGrothendieck<br/>Conjecture.GenusBound.Pairing.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Pairing.LinearCoefficientVanishing](LinearCoefficientVanishing.lean) · [Pairing.Main](Main.lean) · [GenusBound.Statement](../Statement.lean) · [GenusZeroAndOpenSubgroups.Main](../../GenusZeroAndOpenSubgroups/Main.lean) · [GenusBound.Main](../Main.lean) · [Pairing.Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/GenusBound/Pairing/Main.lean)
 
 ## Files here
 
@@ -57,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 1 | [Pairing/Main](Main.lean) → [Pairing/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/GenusBound/Pairing/Main.lean) |
 | Main.lean | 1 | [Pairing/Main](Main.lean) → [GenusBound/Main](../Main.lean) |
 | WeightOneInjectivity | 1 | [Pairing/Main](Main.lean) → [WeightOneInjectivity/ConstantTermFixed](../WeightOneInjectivity/ConstantTermFixed.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

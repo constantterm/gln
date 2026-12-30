@@ -16,17 +16,52 @@ One exit from this directory is [GaloisStatements](GaloisStatements.lean), impor
 
 [IwahoriLevel/GaloisStatements](GaloisStatements.lean) → [RayClassCharacters/Statements](../../ClassFieldTheory/RayClassCharacters/Statements.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GaloisStatements.lean](GaloisStatements.lean#L881) at line 881
+## Statement of `split_sPlus`
 
-~~~lean
-theorem quI_holds : QuI := by
-~~~
+In this directory, [IwahoriLevel.ConjugateIwahori](ConjugateIwahori.lean#L206) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IwahoriDimension.lean](IwahoriDimension.lean#L301) at line 301
+- $( \mathsf{hsp} : \forall w \in S , \mathsf{cP} \thinspace w \ne w \land \mathsf{cP} \thinspace w \in S )$
 
-~~~lean
-theorem polZ_holds : SaturatedIdealPolarisation := fun _ _ I A M hA hI => PolynomialVanishingIntegers.pow_le_of_forall_pow_mem I A M hA hI
-~~~
+- $( \mathsf{hcv} : \mathsf{cP} \thinspace v \ne v )$
+
+The conclusion is
+
+$$
+\forall w \in \mathsf{sPlus} \thinspace S \thinspace v , \mathsf{cP} \thinspace w \ne w \land \mathsf{cP} \thinspace w \in \mathsf{sPlus} \thinspace S \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem split_sPlus
+    (hsp : ∀ w ∈ S, cP w ≠ w ∧ cP w ∈ S)
+    (hcv : cP v ≠ v) :
+    ∀ w ∈ sPlus S v, cP w ≠ w ∧ cP w ∈ sPlus S v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LowAndHighDegrees"]
+    m1["ConjugateIwahori"]
+    m2["Decomposition"]
+    m3["CoefficientAnnihilator"]
+    m4["IwahoriDimension"]
+    m5["TwistingCharacter"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[IwahoriLevel.LowAndHighDegrees](LowAndHighDegrees.lean) · [IwahoriLevel.ConjugateIwahori](ConjugateIwahori.lean) · [Iwahori.Decomposition](../../../../Functoriality/SmallRank/PadicGroups/Iwahori/Decomposition.lean) · [WeightedShifting.CoefficientAnnihilator](../../HomologicalAlgebra/WeightedShifting/CoefficientAnnihilator.lean) · [IwahoriLevel.IwahoriDimension](IwahoriDimension.lean) · [IwahoriLevel.TwistingCharacter](TwistingCharacter.lean)
 
 ## Files here
 
@@ -67,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HomologicalAlgebra | 4 | [IwahoriLevel/ConjugateIwahori](ConjugateIwahori.lean) → [WeightedShifting/NeatDeepLevel](../../HomologicalAlgebra/WeightedShifting/NeatDeepLevel.lean) |
 | RepresentationTheory | 3 | [IwahoriLevel/TensorDecomposition](TensorDecomposition.lean) → [HighestWeight/Factorisation](../../RepresentationTheory/HighestWeight/Factorisation.lean) |
 | PadicGroups | 2 | [IwahoriLevel/ConjugateIwahori](ConjugateIwahori.lean) → [Parahorics/ProPIwahori](../../PadicGroups/Parahorics/ProPIwahori.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

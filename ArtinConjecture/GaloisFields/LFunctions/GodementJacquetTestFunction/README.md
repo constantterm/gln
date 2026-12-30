@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/ZetaCoc
 
 [GodementJacquetTestFunction/Main](Main.lean) → [ZetaCocycle/GodementJacquetGeneric](../../Assembly/ZetaCocycle/GodementJacquetGeneric.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `testElementGL_val`
 
-~~~lean
-theorem ArtinGalois.Z.jpssInGodementJacquetSpanOfGrowth_holds : ArtinGalois.Z.JPSSInGodementJacquetSpanOfGrowth := by
-~~~
+In this directory, [GodementJacquetTestFunction.Vanishing](Vanishing.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DiagonalEmbedding.lean](DiagonalEmbedding.lean#L193) at line 193
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem jpssInGodementJacquetSpan_of_core (hC : Core) : ArtinGalois.Z.JPSSInGodementJacquetSpan := jpssInGodementJacquetSpan_of_unitAveraging whittakerUnitAveraging_holds hC
-~~~
+- $( z : x . K )$
+
+The conclusion is
+
+$$
+( \mathsf{uG} \thinspace n \thinspace z ) . \mathsf{val} = \mathsf{uM} \thinspace n \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem testElementGL_val
+    (n : ℕ)
+    (z : x.K) :
+    (uG n z).val = uM n z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Reduction"]
+    m1["Vanishing"]
+    m2["BoxClopen"]
+    m3["BoxEvaluation"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[GodementJacquetTestFunction.Reduction](Reduction.lean) · [GodementJacquetTestFunction.Vanishing](Vanishing.lean) · [GodementJacquetTestFunction.BoxClopen](BoxClopen.lean) · [GodementJacquetTestFunction.BoxEvaluation](BoxEvaluation.lean)
 
 ## Files here
 
@@ -66,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [GodementJacquetTestFunction/Main](Main.lean) → [ZetaCocycle/GodementJacquetGeneric](../../Assembly/ZetaCocycle/GodementJacquetGeneric.lean) |
 | ElementaryZetaIntegral | 1 | [GodementJacquetTestFunction/DiagonalEmbedding](DiagonalEmbedding.lean) → [ElementaryZetaIntegral/Support](../ElementaryZetaIntegral/Support.lean) |
 | SolubleLayers | 1 | [GodementJacquetTestFunction/Main](Main.lean) → [Assembly/GodementJacquet](../../../SolubleLayers/LinearMethod/Assembly/GodementJacquet.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

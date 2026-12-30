@@ -16,17 +16,56 @@ One exit from this directory is [Orbifold/SquareAveraging](Orbifold/SquareAverag
 
 [Orbifold/SquareAveraging](Orbifold/SquareAveraging.lean) → [ArthurParameters/Main](../Main.lean) → [Results/Beyond](../../../Results/Beyond.lean) → [Results/All](../../../Results/All.lean)
 
-From [Orbifold/SquareAveraging.lean](Orbifold/SquareAveraging.lean#L7) at line 7
+## Statement of `exists_nat`
 
-~~~lean
-instance goodAveraging : GoodAveraging := by
-~~~
+In this directory, [Degeneration.CriticalValuesDense](CriticalValuesDense.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L10) at line 10
+- $\lbrace \iota : \mathsf{Type} \rbrace$
 
-~~~lean
-structure Carrier (C : X.Covering Γ) (T : Bool → Cone k) where
-~~~
+- $[ \mathsf{Fintype} \thinspace \iota ]$
+
+- $( q : \iota \to \mathbb{Q} )$
+
+- $( h : \forall i , ( 0 : \mathbb{R} ) \le q \thinspace i )$
+
+The conclusion is
+
+$$
+\exists A : \mathbb{N} , 0 \lt A \land \forall i , \exists n : \mathbb{N} , ( n : \mathbb{R} ) = A \cdot q \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_nat
+    {ι : Type}
+    [Fintype ι]
+    (q : ι → ℚ)
+    (h : ∀ i, (0 : ℝ) ≤ q i) :
+    ∃ A : ℕ, 0 < A ∧ ∀ i, ∃ n : ℕ, (n : ℝ) = A * q i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["CriticalValuesDense"]
+    m2["CriticalValueNotCoupling"]
+    m3["Degeneration.Main"]
+    m4["Chart.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Degeneration.Defs](Defs.lean) · [Degeneration.CriticalValuesDense](CriticalValuesDense.lean) · [Degeneration.CriticalValueNotCoupling](CriticalValueNotCoupling.lean) · [Degeneration.Main](Main.lean) · [Chart.Main](../ShtukaModuli/Chart/Main.lean)
 
 ## Subdirectories
 
@@ -73,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Ramified | 3 | [Degeneration/Main](Main.lean) → [Ramified/Main](../Ramified/Main.lean) |
 | ShtukaModuli | 3 | [Degeneration/Defs](Defs.lean) → [Chart/Main](../ShtukaModuli/Chart/Main.lean) |
 | BottSamelson | 2 | [Cone/Defs](Cone/Defs.lean) → [Cone/Defs](../BottSamelson/Cone/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

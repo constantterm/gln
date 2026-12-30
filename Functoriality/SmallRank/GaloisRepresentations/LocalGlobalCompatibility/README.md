@@ -16,17 +16,50 @@ One exit from this directory is [TotallyReal](TotallyReal.lean), imported by [Ga
 
 [LocalGlobalCompatibility/TotallyReal](TotallyReal.lean) → [LocalGlobal/Levels](../../../../Reciprocity/RegularWeight/GaloisRepresentations/LocalGlobal/Levels.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TotallyReal.lean](TotallyReal.lean#L479) at line 479
+## Statement of `prime_of`
 
-~~~lean
-theorem detEq : GaloisSquareCharacter.DetEq := by
-~~~
+In this directory, [LocalGlobalCompatibility.IwahoriBaseChange](IwahoriBaseChange.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SelfDualUnitary.lean](SelfDualUnitary.lean#L17) at line 17
+- $\lbrace P : \mathsf{Ideal} \thinspace \mathsf{Zb} \rbrace$
 
-~~~lean
-theorem localParameterDimension_holds : AutomorphyLifting.TrivialMonodromyCompatibility.LocalParameterDimension := fun _ π P hP _ => LocalCoefficients.Det.dimP_parT LocalLanglandsCorrespondence.Top.loca…
-~~~
+- $( \mathsf{hP} : P . \mathsf{IsMaximal} )$
+
+The conclusion is
+
+$$
+\exists p : \mathbb{N} , p . \mathsf{Prime} \land ( p : \mathsf{Zb} ) \in P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem prime_of
+    {P : Ideal Zb}
+    (hP : P.IsMaximal) :
+    ∃ p : ℕ, p.Prime ∧ (p : Zb) ∈ P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MonodromyDefs"]
+    m1["IwahoriBaseChange"]
+    m2["MemLp"]
+    m3["MonodromyLifting"]
+    m4["WeightMonodromyVariants"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LocalGlobalCompatibility.MonodromyDefs](MonodromyDefs.lean) · [LocalGlobalCompatibility.IwahoriBaseChange](IwahoriBaseChange.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [LiftingAnyWeight.MonodromyLifting](../LiftingAnyWeight/MonodromyLifting.lean) · [AutomorphyLifting.WeightMonodromyVariants](../AutomorphyLifting/WeightMonodromyVariants.lean)
 
 ## Files here
 
@@ -67,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reciprocity | 16 | [LocalGlobalCompatibility/SelfDualUnitary](SelfDualUnitary.lean) → [LocalGlobal/Levels](../../../../Reciprocity/RegularWeight/GaloisRepresentations/LocalGlobal/Levels.lean) |
 | AutomorphyLifting | 6 | [LocalGlobalCompatibility/ExactBaseChange](ExactBaseChange.lean) → [AutomorphyLifting/WeightMonodromyVariants](../AutomorphyLifting/WeightMonodromyVariants.lean) |
 | ArtinConjecture | 1 | [LocalGlobalCompatibility/MonodromyDefs](MonodromyDefs.lean) → [LocalParameters/CharactersAndRanks](../../../../ArtinConjecture/AllFields/Lifts/TameLevel/LocalParameters/CharactersAndRanks.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

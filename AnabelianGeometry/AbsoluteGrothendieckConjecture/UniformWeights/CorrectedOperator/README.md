@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [CorrectedOperator/Main](Main.lean) → [UniformWeights/MarkedGroups](../MarkedGroups.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L87) at line 87
+## Statement of `exists_eq_X_mul_of_X_mul_eq`
 
-~~~lean
-theorem lb_main : ExistsSemisimpleCorrection p := by
-~~~
+In this directory, [CorrectedOperator.KoszulRelations](KoszulRelations.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EigenspaceLifts.lean](EigenspaceLifts.lean#L61) at line 61
+- $\lbrace s \thinspace t : \sigma \rbrace$
 
-~~~lean
-theorem lb_indep (hC : IsLeafEigenComplex L) {r : Fin R} (hr : L.d r ≠ 0) {q : Fin f → PS m CC}
-~~~
+- $( \mathsf{hst} : s \ne t )$
+
+- $\lbrace g \thinspace a : \mathsf{MvPowerSeries} \thinspace \sigma \thinspace K \rbrace$
+
+- $( h : X \thinspace t \cdot g = X \thinspace s \cdot a )$
+
+The conclusion is
+
+$$
+\exists b , g = X \thinspace s \cdot b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eq_X_mul_of_X_mul_eq
+    {s t : σ}
+    (hst : s ≠ t)
+    {g a : MvPowerSeries σ K}
+    (h : X t * g = X s * a) :
+    ∃ b, g = X s * b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KoszulRelations"]
+    m1["Main"]
+    m2["MarkedGroups"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[CorrectedOperator.KoszulRelations](KoszulRelations.lean) · [CorrectedOperator.Main](Main.lean) · [UniformWeights.MarkedGroups](../MarkedGroups.lean)
 
 ## Files here
 
@@ -56,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MarkedGroups.lean | 1 | [CorrectedOperator/Main](Main.lean) → [UniformWeights/MarkedGroups](../MarkedGroups.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

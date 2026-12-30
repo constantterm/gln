@@ -16,17 +16,53 @@ One exit from this directory is [ConjugateStabilisers](ConjugateStabilisers.lean
 
 [Sections/ConjugateStabilisers](ConjugateStabilisers.lean) → [GenusZero/CuspGroupInvariance](../GenusZero/CuspGroupInvariance.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConjugateStabilisers.lean](ConjugateStabilisers.lean#L38) at line 38
+## Statement of `ratFunc_X_sub_algebraMap_ne_zero₂`
 
-~~~lean
-theorem markG_trans_of_keepsCuspInertia {k L A k' L' A' : Type} [Field k] [Field L] [Algebra k L] [Field A] [Algebra L A]
-~~~
+In this directory, [Sections.KummerRootAtCusp](KummerRootAtCusp.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PointsAtGoodReduction.lean](PointsAtGoodReduction.lean#L96) at line 96
+- $\lbrace k : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem pointConditionOfLocal_of_specialisation (hAA0 : GaussRingReduction.GaussRingUniqueExtension₂) (hLi : GaussRingLiftStatement) (hSp : AuxiliaryStatement₃) : PointConditionOfLocal := by
-~~~
+- $[ \mathsf{Field} \thinspace k ]$
+
+- $( x : k )$
+
+The conclusion is
+
+$$
+( \mathsf{RatFunc} . X - \mathsf{algebraMap} \thinspace k \thinspace ( \mathsf{RatFunc} \thinspace k ) \thinspace x ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ratFunc_X_sub_algebraMap_ne_zero₂
+    {k : Type}
+    [Field k]
+    (x : k) :
+    (RatFunc.X - algebraMap k (RatFunc k) x) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BasicProperties"]
+    m1["KummerRootAtCusp"]
+    m2["GenusZero"]
+    m3["Frobenius"]
+    m4["Coordinates"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Curves.BasicProperties](../../CurvesGoodReduction/Curves/BasicProperties.lean) · [Sections.KummerRootAtCusp](KummerRootAtCusp.lean) · [MarkedCurves.GenusZero](../../Statements/MarkedCurves/GenusZero.lean) · [MobiusCoordinate.Frobenius](../../Curves/MobiusCoordinate/Frobenius.lean) · [InertiaSpecialisation.Coordinates](../InertiaSpecialisation/Coordinates.lean)
 
 ## Files here
 
@@ -66,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 2 | [Sections/FourPuncturedCurve](FourPuncturedCurve.lean) → [TripodFamily/KummerRoots](../../GaloisRepresentations/TripodFamily/KummerRoots.lean) |
 | AffineTowerLinear | 1 | [Sections/Semi](Semi.lean) → [AffineTowerLinear/PsiOnDecomposition](../AffineTowerLinear/PsiOnDecomposition.lean) |
 | FormalGeometry | 1 | [Sections/Semi](Semi.lean) → [FilteredWittModules/WordOperators](../../FormalGeometry/FilteredWittModules/WordOperators.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

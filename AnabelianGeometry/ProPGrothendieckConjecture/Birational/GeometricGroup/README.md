@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [Birational/Assem
 
 [GeometricGroup/Main](Main.lean) → [Assembly/AlgebraicCurves](../Assembly/AlgebraicCurves.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L27) at line 27
+## Statement of `mem_geometricGroup_iff_fixes_constants₂`
 
-~~~lean
-theorem geometricIsoIsFieldIso_of_grothendieckOverSubPadicTowers (w0 : W0) (z2 : Z2) (wb : GrothendieckOverSubPadicTowers) : GeometricIsoIsFieldIso := by
-~~~
+In this directory, [GeometricGroup.OpenSubgroupCurve](OpenSubgroupCurve.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OpenSubgroupCurve.lean](OpenSubgroupCurve.lean#L93) at line 93
+- $( X : \mathsf{Bd} )$
 
-~~~lean
-theorem exists_ringEquiv_equivariant_geometricGroup (w0 : W0) (z2 : Z2) (wb : GrothendieckOverSubPadicTowers) (X Y : Bd) (z : X.D ≃ₜ* Y.D) (U : OpenSubgroup X.P) (V : OpenSubgroup Y.P) (a : X.HasOddPrim…
-~~~
+- $( g : X . P )$
+
+Here $\mathbf{N1}$ denotes `FixesAlgebraicNumbers`.
+
+The conclusion is
+
+$$
+g \in X . D \leftrightarrow \mathbf{N1} \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_geometricGroup_iff_fixes_constants₂
+    (X : Bd)
+    (g : X.P) :
+    g ∈ X.D ↔ FixesAlgebraicNumbers g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["OpenSubgroupCurve"]
+    m2["Tower"]
+    m3["GeometricGroup"]
+    m4["Main"]
+    m5["CompositumValuations"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [GeometricGroup.OpenSubgroupCurve](OpenSubgroupCurve.lean) · [OpenSubgroupRigidity.Tower](../../HyperbolicCurves/SubPadicFields/OpenSubgroupRigidity/Tower.lean) · [Birational.GeometricGroup](../GeometricGroup.lean) · [GeometricGroup.Main](Main.lean) · [PadicCurves.CompositumValuations](../PadicCurves/CompositumValuations.lean)
 
 ## Files here
 
@@ -55,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [GeometricGroup/Main](Main.lean) → [Assembly/AlgebraicCurves](../Assembly/AlgebraicCurves.lean) |
 | PadicCurves | 1 | [GeometricGroup/OpenSubgroupCurve](OpenSubgroupCurve.lean) → [PadicCurves/CompositumValuations](../PadicCurves/CompositumValuations.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

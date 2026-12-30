@@ -16,17 +16,53 @@ One exit from this directory is [ConjugateTower/Main](ConjugateTower/Main.lean),
 
 [ConjugateTower/Main](ConjugateTower/Main.lean) → [TowerForms/Part01](../../SmoothCurveNoNode/TowerForms/Part01.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConjugateTower/Main.lean](ConjugateTower/Main.lean#L43) at line 43
+## Statement of `kernelConj_symm_mem_geometric_iff`
 
-~~~lean
-theorem conj_main (hE : EmbeddingStatement p) (hN : EtaEmbeddingNaturality p) : ConjugationStatement p := by
-~~~
+In this directory, [WeightOneForms.Uniqueness](Uniqueness.lean#L65) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L35) at line 35
+- $( T : \mathsf{Pre0} \thinspace A )$
 
-~~~lean
-theorem differentialOfCharacter_of_inputs₂ (hX : GenusZeroDataExist p) (hH : EtaExistsUnique p) (hE : EmbeddingStatement p) (hN : EtaEmbeddingNaturality p) (hG : GaloisTheoryStatement p)
-~~~
+- $( e : T . E )$
+
+- $( d : X . F )$
+
+The conclusion is
+
+$$
+( \mathsf{omK} \thinspace A \thinspace e ) . \mathsf{symm} \thinspace d \in T . D \leftrightarrow d \in T . D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem kernelConj_symm_mem_geometric_iff
+    (T : Pre0 A)
+    (e : T.E)
+    (d : X.F) :
+    (omK A e).symm d ∈ T.D ↔ d ∈ T.D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Forms"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>TowersAndLogarithmicForms.WeightOneForms.Uniqueness"]
+    m2["Linearity"]
+    m3["Existence"]
+    m4["AtEveryPrime.AbsoluteGrothendieckConjecture.Towers<br/>AndLogarithmicForms.WeightOneForms.Uniqueness"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[ConjugateTower.Forms](ConjugateTower/Forms.lean) · [WeightOneForms.Uniqueness](Uniqueness.lean) · [WeightOneForms.Linearity](Linearity.lean) · [WeightOneForms.Existence](Existence.lean) · [WeightOneForms.Uniqueness](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TowersAndLogarithmicForms/WeightOneForms/Uniqueness.lean)
 
 ## Subdirectories
 
@@ -78,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 2 | [ConjugateTower/Main](ConjugateTower/Main.lean) → [TowersAndLogarithmicForms/Main](../Main.lean) |
 | SmoothCurveNoNode | 2 | [ConjugateTower/Main](ConjugateTower/Main.lean) → [TowerForms/Part01](../../SmoothCurveNoNode/TowerForms/Part01.lean) |
 | CoordinateOnTheLine | 1 | [ConjugateTower/SemidirectConjugation](ConjugateTower/SemidirectConjugation.lean) → [CoordinateOnTheLine/ActionOnPlaces](../CoordinateOnTheLine/ActionOnPlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

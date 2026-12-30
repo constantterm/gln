@@ -16,17 +16,45 @@ One exit from this directory is [SpectralTheorem/Main](SpectralTheorem/Main.lean
 
 [SpectralTheorem/Main](SpectralTheorem/Main.lean) → [Assembly/Part01](../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [SpectralTheorem/Main.lean](SpectralTheorem/Main.lean#L5) at line 5
+## Statement of `hmR_zero`
 
-~~~lean
-theorem ArtinGalois.BaseChangeLemmaOfInputs.nSpecThm_holds : ArtinGalois.BaseChangeLemmaOfInputs.NSpecThm := by
-~~~
+In this subtree, [RayForm.RadialDerivative](RayForm/RadialDerivative.lean#L19) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MaximumPrinciple/Main.lean](MaximumPrinciple/Main.lean#L5) at line 5
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.Pl.maximumPrincipleInput_holds : ArtinGalois.AutomorphicHeckeAnalysis.Pl.MaximumPrincipleInput := by
-~~~
+The conclusion is
+
+$$
+\mathsf{hm} \thinspace ( 0 : \mathsf{Fin} \thinspace n \to \mathsf{Fin} \thinspace n \to \mathbb{R} ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma hmR_zero
+    {n : ℕ} :
+    hm (0 : Fin n → Fin n → ℝ) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["RadialDerivative"]
+    m2["FormScaling"]
+    m3["RayIntegral"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RayForm.Defs](RayForm/Defs.lean) · [RayForm.RadialDerivative](RayForm/RadialDerivative.lean) · [ZetaIntegralEntire.FormScaling](../LFunctions/ZetaIntegralEntire/FormScaling.lean) · [RayForm.RayIntegral](RayForm/RayIntegral.lean)
 
 ## Subdirectories
 
@@ -85,5 +113,3 @@ theorem ArtinGalois.AutomorphicHeckeAnalysis.Pl.maximumPrincipleInput_holds : Ar
 | LFunctions | 24 | [GaussianMoments/Assembly](GaussianMoments/Assembly.lean) → [VerticalStripBounds/SideConditions](../LFunctions/VerticalStripBounds/SideConditions.lean) |
 | AutomorphicForms | 12 | [ThetaSeries/TermDerivative](ThetaSeries/TermDerivative.lean) → [ShuffleProductCycle/BundledRayForm](../AutomorphicForms/ShuffleProductCycle/BundledRayForm.lean) |
 | HarmonicAnalysis | 10 | [GaussianMoments/Assembly](GaussianMoments/Assembly.lean) → [CompactGroupPolynomials/MeanConclusion](../HarmonicAnalysis/CompactGroupPolynomials/MeanConclusion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

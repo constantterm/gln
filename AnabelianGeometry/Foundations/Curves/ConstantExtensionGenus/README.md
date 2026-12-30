@@ -16,17 +16,50 @@ One exit from this directory is [ValuationPullback](ValuationPullback.lean), imp
 
 [ConstantExtensionGenus/ValuationPullback](ValuationPullback.lean) → [PointCount/CardinalityTransfer](../../Valuations/PointCount/CardinalityTransfer.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ValuationPullback.lean](ValuationPullback.lean#L71) at line 71
+## Statement of `mem_constExt_of_mem_constSet`
 
-~~~lean
-theorem inL_map_of_placeComapRingEquiv_invariant (hc : ∀ (R : ValuationSubring F) (c : k), algebraMap k F c ∈ R) (σ : F ≃+* F)
-~~~
+In this directory, [ConstantExtensionGenus.FiniteSubfields](FiniteSubfields.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenusInequality.lean](GenusInequality.lean#L100) at line 100
+- $( x : \mathbf{N1} \thinspace K )$
 
-~~~lean
-theorem constExtGenusGe_of_places (hPl : ConstExtPlaceOverUnramified) (hP : ConstExtPlacesCard) : ConstExtGenusGe := by
-~~~
+- $( \mathsf{hx} : x \in \mathsf{constSet} \thinspace \mathsf{ka} \thinspace ( \mathbf{N1} \thinspace K ) )$
+
+Here $\mathbf{N1}$ denotes `AlgebraicClosure`, $\mathbf{N2}$ denotes `ConstantFieldCompositum`.
+
+The conclusion is
+
+$$
+x \in \mathbf{N2}_{3} \thinspace \mathsf{ka} \thinspace K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_constExt_of_mem_constSet
+    (x : AlgebraicClosure K)
+    (hx : x ∈ constSet ka (AlgebraicClosure K)) :
+    x ∈ ConstantFieldCompositum₃ ka K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Galois"]
+    m1["FiniteSubfields"]
+    m2["GaloisFrobenius<br/>FixedField"]
+    m3["PullbackDivisorSpace"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ConstantExtensionGenus.Galois](Galois.lean) · [ConstantExtensionGenus.FiniteSubfields](FiniteSubfields.lean) · [ConstantExtensionGenus.GaloisFrobeniusFixedField](GaloisFrobeniusFixedField.lean) · [ConstantExtensionGenus.PullbackDivisorSpace](PullbackDivisorSpace.lean)
 
 ## Files here
 
@@ -66,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Valuations | 2 | [ConstantExtensionGenus/ValuationPullback](ValuationPullback.lean) → [PointCount/CardinalityTransfer](../../Valuations/PointCount/CardinalityTransfer.lean) |
 | ConstantExtension | 1 | [ConstantExtensionGenus/ValuationPullback](ValuationPullback.lean) → [ConstantExtension/GeneratedRing](../ConstantExtension/GeneratedRing.lean) |
 | GenusExistence | 1 | [ConstantExtensionGenus/GenusInequality](GenusInequality.lean) → [GenusExistence/LinearIndependence](../GenusExistence/LinearIndependence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

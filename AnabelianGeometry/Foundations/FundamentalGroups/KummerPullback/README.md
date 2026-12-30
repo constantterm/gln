@@ -16,17 +16,51 @@ One exit from this directory is [Statements](Statements.lean), imported by [Fund
 
 [KummerPullback/Statements](Statements.lean) → [AdditiveRelation/Reduction](../AdditiveRelation/Reduction.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L9) at line 9
+## Statement of `constIso_map_zero`
 
-~~~lean
-def IsKummerMatchAt (p : ℕ) [Fact p.Prime] {K' : Type} [Field K']
-~~~
+In this directory, [KummerPullback.FrobeniusTwist](FrobeniusTwist.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LinearFactorReduction.lean](LinearFactorReduction.lean#L34) at line 34
+- $\lbrace j : \mathsf{HE} . \mathsf{Cl} \thinspace C \to \mathsf{HE} . \mathsf{Cl} \thinspace D \rbrace$
 
-~~~lean
-theorem kummerMatchAtEachConstant_of_rootExtraction (h1 : KummerPowerMatchLinear) (h2 : KummerMatchRootExtraction) : KummerMatchAtEachConstant := by
-~~~
+- $( \mathsf{hj} : \mathsf{HE} . \mathsf{ConstIso} \thinspace p \thinspace j )$
+
+- $( \mathsf{hp} : p . \mathsf{Prime} )$
+
+The conclusion is
+
+$$
+j \thinspace 0 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem constIso_map_zero
+    {j : HE.Cl C → HE.Cl D}
+    (hj : HE.ConstIso p j)
+    (hp : p.Prime) :
+    j 0 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RootsOfUnityConstant"]
+    m1["FrobeniusTwist"]
+    m2["RootExtraction"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[KummerPullback.RootsOfUnityConstant](RootsOfUnityConstant.lean) · [KummerPullback.FrobeniusTwist](FrobeniusTwist.lean) · [KummerPullback.RootExtraction](RootExtraction.lean) · [LinearFactorRoots.Main](../../FieldTheory/LinearFactorRoots/Main.lean)
 
 ## Files here
 
@@ -62,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AdditiveRelation | 1 | [KummerPullback/Statements](Statements.lean) → [AdditiveRelation/Reduction](../AdditiveRelation/Reduction.lean) |
 | ConstantMapUniqueness | 1 | [KummerPullback/Statements](Statements.lean) → [ConstantMapUniqueness/Reduction](../ConstantMapUniqueness/Reduction.lean) |
 | FieldTheory | 1 | [KummerPullback/FrobeniusTwist](FrobeniusTwist.lean) → [LinearFactorRoots/Main](../../FieldTheory/LinearFactorRoots/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

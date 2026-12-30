@@ -16,17 +16,51 @@ One exit from this directory is [UpperBound](UpperBound.lean), imported by [Exac
 
 [Rotation/UpperBound](UpperBound.lean) → [Selection/ConvexDegreeLimits](../Selection/ConvexDegreeLimits.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UpperBound.lean](UpperBound.lean#L82) at line 82
+## Statement of `tail_global`
 
-~~~lean
-theorem tail_local (h : IsLocalDegreeFamily J Δ) (𝔭 : HeightOneSpectrum (𝓞 K)) :
-~~~
+In this directory, [Rotation.UpperBound](UpperBound.lean#L79) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L183) at line 183
+- $( h : \mathbf{N1} \thinspace J \thinspace \Delta )$
 
-~~~lean
-theorem join_smul_of_tail (hf : IsConvexDegree f)
-~~~
+Here $\mathbf{N1}$ denotes `IsLocalDegreeFamily`.
+
+The conclusion is
+
+$$
+\forall g \thinspace a , \mathsf{pairDegree} \thinspace J \thinspace ( \mathsf{frame} \thinspace g \thinspace a ) \thinspace 0 \le \mathsf{laplace} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tail_global
+    (h : IsLocalDegreeFamily J Δ) :
+    ∀ g a, pairDegree J (frame g a) 0 ≤ laplace a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Continuity"]
+    m1["UpperBound"]
+    m2["Realization"]
+    m3["Defs"]
+    m4["Main"]
+    m5["ConvexDegreeLimits"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RankModule.Continuity](../../../../GaussianModel/AbcAndZeta/Foundations/RankModule/Continuity.lean) · [Rotation.UpperBound](UpperBound.lean) · [Degree.Realization](../../../../GaussianModel/AbcAndZeta/Model/Gaussian/Degree/Realization.lean) · [ProductFormula.Defs](../../../../GaussianModel/AbcAndZeta/Model/Gaussian/ProductFormula/Defs.lean) · [Rotation.Main](Main.lean) · [Selection.ConvexDegreeLimits](../Selection/ConvexDegreeLimits.lean)
 
 ## Files here
 
@@ -57,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Twists | 2 | [Rotation/Main](Main.lean) → [Twists/Convex](../Twists/Convex.lean) |
 | Pieces | 1 | [Rotation/Main](Main.lean) → [Pieces/ConvexSums](../Pieces/ConvexSums.lean) |
 | Selection | 1 | [Rotation/UpperBound](UpperBound.lean) → [Selection/ConvexDegreeLimits](../Selection/ConvexDegreeLimits.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

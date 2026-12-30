@@ -16,17 +16,50 @@ One exit from this directory is [Defs](Defs.lean), imported by [Moduli/Tripod/De
 
 [Matrices/Defs](Defs.lean) → [Tripod/Defs](../Tripod/Defs.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L6) at line 6
+## Statement of `op_basis`
 
-~~~lean
-def Imitates (P : Class L) (Q : Class Ω) : Prop :=
-~~~
+In this directory, [Matrices.KempfNessBalancing](KempfNessBalancing.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L8) at line 8
+- $( K : \mathbf{N1} \thinspace E )$
 
-~~~lean
-theorem theorem6 [InfinitelyMany] [PlacesAreFlat] [Converges] [Tripod.Theory] {L : Lin} [World L] [Sheaves L] [Places L] (c : SmoothCurve L) :
-~~~
+- $( i )$
+
+Here $\mathbf{N1}$ denotes `HilbertSchmidtOperators`, $\mathbf{N2}$ denotes `stdOrthonormalBasis`.
+
+The conclusion is
+
+$$
+\mathsf{op} \thinspace K \thinspace ( \mathbf{N2} \thinspace \mathbb{R} \thinspace E \thinspace i ) = K \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem op_basis
+    (K : HilbertSchmidtOperators E)
+    (i) :
+    op K (stdOrthonormalBasis ℝ E i) = K i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Volume"]
+    m1["KempfNessBalancing"]
+    m2["Inequality"]
+    m3["Tables"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Matrices.Volume](Volume.lean) · [Matrices.KempfNessBalancing](KempfNessBalancing.lean) · [Matrices.Inequality](Inequality.lean) · [Matrices.Tables](Tables.lean)
 
 ## Files here
 
@@ -67,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 1 | [Matrices/Main](Main.lean) → [Moduli/Main](../Main.lean) |
 | Tripod | 1 | [Matrices/Defs](Defs.lean) → [Tripod/Defs](../Tripod/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [BaseChangeIdentity](BaseChangeIdentity.lean), i
 
 [SimpleTraceFormula/BaseChangeIdentity](BaseChangeIdentity.lean) → [RankinSelbergData/NonvanishingRightOfHalf](../../LFunctions/RankinSelbergData/NonvanishingRightOfHalf.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BaseChangeIdentity.lean](BaseChangeIdentity.lean#L543) at line 543
+## Statement of `TwistedConjugationHypotheses.nk`
 
-~~~lean
-theorem I1_of (smo : BaseChangeAndInduction.UnitaryIsobaricStrongMultiplicityOne) (px : BaseChangeAndInduction.PoleOrderAtOneComparison) (gl : BaseChangeAndInduction.Glob) (ex : BaseChangeAndInduction.L…
-~~~
+In this directory, [SimpleTraceFormula.BaseChangeIdentity](BaseChangeIdentity.lean#L336) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalJacquetLanglands.lean](LocalJacquetLanglands.lean#L7) at line 7
+- $\lbrace g \thinspace k \rbrace$
 
-~~~lean
-theorem localJacquetLanglandsTransfer_of (h : BaseChangeAndInduction.UnitaryIsobaricStrongMultiplicityOne) (gl : BaseChangeAndInduction.Glob) : LocalJacquetLanglandsTransfer := localJacquetLanglandsTran…
-~~~
+- $( \mathsf{hk} : k \in K )$
+
+The conclusion is
+
+$$
+( g \cdot k )^{-1} \cdot \gamma \cdot ( g \cdot k ) \in J \leftrightarrow g^{-1} \cdot \gamma \cdot g \in J
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem TwistedConjugationHypotheses.nk
+    {g k}
+    (hk : k ∈ K) :
+    (g * k)⁻¹ * γ * (g * k) ∈ J ↔ g⁻¹ * γ * g ∈ J
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SimpleSupercuspidals"]
+    m1["BaseChangeIdentity"]
+    m2["EllipticCentraliser<br/>Cocompact"]
+    m3["CuspFormsFromIsobaric"]
+    m4["JacquetLanglands<br/>Reductions"]
+    m5["NonvanishingRightOfHalf"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Iwahori.SimpleSupercuspidals](../../PadicGroups/Iwahori/SimpleSupercuspidals.lean) · [SimpleTraceFormula.BaseChangeIdentity](BaseChangeIdentity.lean) · [GeneralLinearGroup.EllipticCentraliserCocompact](../../Adeles/GeneralLinearGroup/EllipticCentraliserCocompact.lean) · [StrongMultiplicityOne.CuspFormsFromIsobaric](../../AutomorphicForms/StrongMultiplicityOne/CuspFormsFromIsobaric.lean) · [SimpleTraceFormula.JacquetLanglandsReductions](JacquetLanglandsReductions.lean) · [RankinSelbergData.NonvanishingRightOfHalf](../../LFunctions/RankinSelbergData/NonvanishingRightOfHalf.lean)
 
 ## Files here
 
@@ -62,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 5 | [SimpleTraceFormula/BaseChangeIdentity](BaseChangeIdentity.lean) → [AdelicDefinitionsGL2/EigenvectorExistence](../../AutomorphicForms/AdelicDefinitionsGL2/EigenvectorExistence.lean) |
 | LFunctions | 4 | [SimpleTraceFormula/BaseChangeIdentity](BaseChangeIdentity.lean) → [RankinSelbergData/NonvanishingRightOfHalf](../../LFunctions/RankinSelbergData/NonvanishingRightOfHalf.lean) |
 | Reciprocity | 3 | [SimpleTraceFormula/BaseChangeIdentity](BaseChangeIdentity.lean) → [Compatibility/PrerequisitesReduction](../../../../Reciprocity/LocalLanglands/Compatibility/PrerequisitesReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

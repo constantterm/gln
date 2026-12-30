@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Descent/Classes/
 
 [StableHull/Main](Main.lean) → [Classes/SmallCorankCuts](../../../RankTwo/Descent/Classes/SmallCorankCuts.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L107) at line 107
+## Statement of `exists_inf`
 
-~~~lean
-theorem Box.hull_eq (v : 𝓕.Box V a) (l : 0 ≤ Λ) : 𝓕.hull V Λ = min (∏ i, a i) Λ := hullOver_univ v.even.over l ▸ v.hullOver_eq l
-~~~
+In this directory, [StableHull.CorankInOneField](CorankInOneField.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L188) at line 188
+- $( x : X . \mathsf{IsSub} \thinspace k \thinspace T )$
 
-~~~lean
-theorem tendsto_dimOver_pad (s) (x : 𝓕.Bounded X) :
-~~~
+- $( h : K . \mathsf{IsSub} \thinspace k \thinspace T )$
+
+The conclusion is
+
+$$
+\exists Y : \mathsf{Sys} \thinspace \Omega , Y . \mathsf{IsSub} \thinspace k \thinspace X \land Y . \mathsf{IsSub} \thinspace k \thinspace K \land X . \mathsf{size} - Y . \mathsf{size} \le T . \mathsf{size} - K . \mathsf{size}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_inf
+    (x : X.IsSub k T)
+    (h : K.IsSub k T) :
+    ∃ Y : Sys Ω, Y.IsSub k X ∧ Y.IsSub k K ∧ X.size - Y.size ≤ T.size - K.size
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Petridis"]
+    m1["CorankInOneField"]
+    m2["Basic"]
+    m3["CorankMonotonicity"]
+    m4["Ruzsa"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[StableHull.Petridis](Petridis.lean) · [StableHull.CorankInOneField](CorankInOneField.lean) · [Hull.Basic](../Hull/Basic.lean) · [StableHull.CorankMonotonicity](CorankMonotonicity.lean) · [CountingFunctions.Ruzsa](../../../AllRanks/CountingFunctions/Ruzsa.lean) · [Variety.Main](../Main.lean)
 
 ## Files here
 
@@ -68,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SteinbergRankThree | 8 | [StableHull/CorankInOneField](CorankInOneField.lean) → [Volume/Ruzsa](../../../SteinbergRankThree/HodgeIndex/Volume/Ruzsa.lean) |
 | Divisor | 2 | [StableHull/Basic](Basic.lean) → [Divisor/GapFilling](../Divisor/GapFilling.lean) |
 | RiemannRoch | 2 | [StableHull/Basic](Basic.lean) → [RiemannRoch/LineBundles](../RiemannRoch/LineBundles.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [Descent/Descent](Descent/Descent.lean), importe
 
 [Descent/Descent](Descent/Descent.lean) → [FiniteLevelDuality/Main](../Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Descent/Descent.lean](Descent/Descent.lean#L148) at line 148
+## Statement of `mem_koszulSupport`
 
-~~~lean
-theorem koszul_descent_of_exact_of_kernel_of_degree : KExact_Cut p → KoszulKernelDegreeZero p → KoszulDifferentialRaisesDegree p → KoszulDescent p := by
-~~~
+In this subtree, [Descent.ChainMap](Descent/ChainMap.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Exactness/Main.lean](Exactness/Main.lean#L110) at line 110
+- $( \alpha : \mathsf{Fin} \thinspace t \to \mathbb{N} )$
 
-~~~lean
-theorem koszul_kernel_degree_zero : KoszulKernelDegreeZero p := by
-~~~
+- $( i : \mathsf{Fin} \thinspace t )$
+
+The conclusion is
+
+$$
+i \in \mathsf{koszulSupport} \thinspace t \thinspace \alpha \leftrightarrow \alpha \thinspace i = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_koszulSupport
+    (α : Fin t → ℕ)
+    (i : Fin t) :
+    i ∈ koszulSupport t α ↔ α i = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NormProductElements"]
+    m1["ChainMap"]
+    m2["LinearityAndSigns"]
+    m3["Descent"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Descent.NormProductElements](Descent/NormProductElements.lean) · [Descent.ChainMap](Descent/ChainMap.lean) · [Descent.LinearityAndSigns](Descent/LinearityAndSigns.lean) · [Descent.Descent](Descent/Descent.lean)
 
 ## Subdirectories
 
@@ -61,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 3 | [Descent/Descent](Descent/Descent.lean) → [FiniteLevelDuality/Main](../Main.lean) |
 | WeightMultiplicities | 1 | [ExteriorAlgebra/CharacterSeparation](ExteriorAlgebra/CharacterSeparation.lean) → [OrderOneMatrices/FourierInversion](../../WeightMultiplicities/OrderOneMatrices/FourierInversion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [RiemannHypothesisConsequences](RiemannHypothesi
 
 [RiemannZeta/RiemannHypothesisConsequences](RiemannHypothesisConsequences.lean) → [Zeros/Main](../Main.lean) → … 3 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RiemannHypothesisConsequences.lean](RiemannHypothesisConsequences.lean#L6) at line 6
+## Statement of `mem_upTo`
 
-~~~lean
-theorem riemann (rh : RiemannHypothesis) : Riemann where
-~~~
+In this directory, [RiemannZeta.PrimeCounting](PrimeCounting.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteLoss.lean](FiniteLoss.lean#L68) at line 68
+- $\lbrace p : \mathbb{N} \rbrace$
 
-~~~lean
-theorem room (C₀ : 0 ≤ C) (half : 1 / 2 ≤ α) (big : (fun x => ∑ p ∈ upTo x, loss (κ.map Z.pos) C p) =O[atTop] fun x => exp (α * x)) :
-~~~
+- $\lbrace x : \mathbb{R} \rbrace$
+
+The conclusion is
+
+$$
+p \in \mathsf{upTo} \thinspace x \leftrightarrow \mathsf{log} \thinspace p \le x \land p . \mathsf{Prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_upTo
+    {p : ℕ}
+    {x : ℝ} :
+    p ∈ upTo x ↔ log p ≤ x ∧ p.Prime
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExponentialTestFunction"]
+    m1["PrimeCounting"]
+    m2["ExceptionalPrimes"]
+    m3["LocalCoefficients"]
+    m4["Chebotarev"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[RiemannZeta.ExponentialTestFunction](ExponentialTestFunction.lean) · [RiemannZeta.PrimeCounting](PrimeCounting.lean) · [RiemannZeta.ExceptionalPrimes](ExceptionalPrimes.lean) · [EulerProduct.LocalCoefficients](../EulerProduct/LocalCoefficients.lean) · [EulerProduct.Chebotarev](../EulerProduct/Chebotarev.lean)
 
 ## Files here
 
@@ -70,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllRanks | 2 | [RiemannZeta/Mertens](Mertens.lean) → [SmallDirections/Chebyshev](../../../AllRanks/SmallDirections/Chebyshev.lean) |
 | FiniteCovers | 2 | [RiemannZeta/Mertens](Mertens.lean) → [Poles/Growth](../../../FiniteCovers/IsolatedValues/Poles/Growth.lean) |
 | Binomial | 1 | [RiemannZeta/Mertens](Mertens.lean) → [Binomial/NarrowProfiles](../Binomial/NarrowProfiles.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

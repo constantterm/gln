@@ -16,17 +16,49 @@ One exit from this directory is [ReciprocityStatements](ReciprocityStatements.le
 
 [ArtinMap/ReciprocityStatements](ReciprocityStatements.lean) → [SolubleTransfers/StatementComparison](../../Assembly/SolubleTransfers/StatementComparison.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ReciprocityStatements.lean](ReciprocityStatements.lean#L618) at line 618
+## Statement of `deg_eq_one`
 
-~~~lean
-theorem chebDen (h : Cheb) : AutomorphyLiftingStatement.ChebDen := by
-~~~
+In this directory, [ArtinMap.ReciprocityStatements](ReciprocityStatements.lean#L188) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Completions.lean](Completions.lean#L540) at line 540
+- $( h : g \in \mathsf{WW} \thinspace k \thinspace P )$
 
-~~~lean
-lemma rec_norm (h : CFT) (x y : Pt) (hl : x.IsLocalExtension y) (w : x.W) (w' : y.W) (e : (w : G) = w') :
-~~~
+The conclusion is
+
+$$
+\mathsf{deg} \thinspace k \thinspace P \thinspace g = 1 \leftrightarrow \mathsf{IsFrob} \thinspace k \thinspace P \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma deg_eq_one
+    (h : g ∈ WW k P) :
+    deg k P g = 1 ↔ IsFrob k P g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["ReciprocityStatements"]
+    m2["InertiaLifting"]
+    m3["AuxiliaryPrimeChoice"]
+    m4["ClassGroupChebotarev"]
+    m5["StatementComparison"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[WeilDeligne.Defs](../../GaloisRepresentations/WeilDeligne/Defs.lean) · [ArtinMap.ReciprocityStatements](ReciprocityStatements.lean) · [CharactersWithLocalConditions.InertiaLifting](../../NumberFields/CharactersWithLocalConditions/InertiaLifting.lean) · [AutomorphyLifting.AuxiliaryPrimeChoice](../../GaloisRepresentations/AutomorphyLifting/AuxiliaryPrimeChoice.lean) · [ArtinMap.ClassGroupChebotarev](ClassGroupChebotarev.lean) · [SolubleTransfers.StatementComparison](../../Assembly/SolubleTransfers/StatementComparison.lean)
 
 ## Files here
 
@@ -68,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 36 | [ArtinMap/ClassGroupChebotarev](ClassGroupChebotarev.lean) → [WeilDeligne/Main](../../GaloisRepresentations/WeilDeligne/Main.lean) |
 | AutomorphicForms | 14 | [ArtinMap/ClassGroupChebotarev](ClassGroupChebotarev.lean) → [SupercuspidalCongruences/EigenformCharacter](../../AutomorphicForms/SupercuspidalCongruences/EigenformCharacter.lean) |
 | EllipticCurves | 8 | [ArtinMap/ReciprocityStatements](ReciprocityStatements.lean) → [Conductor/SatakeTransport](../../EllipticCurves/Conductor/SatakeTransport.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

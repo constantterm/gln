@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [MeromorphicFunctions/Main](Main.lean) → [BlocksAndHolonomy/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L113) at line 113
+## Statement of `map_add_of_lin`
 
-~~~lean
-theorem residueFieldExists_of_prime (p : ℕ) [Fact p.Prime] : ResidueFieldExists p := fun _ _ _ _ _ io _ _ _ _ hl hb =>
-~~~
+In this directory, [MeromorphicFunctions.Field](Field.lean#L67) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Field.lean](Field.lean#L145) at line 145
+- $( \mathsf{hl} : \mathsf{Lin} \thinspace \mathsf{io} \thinspace \beta \thinspace r )$
 
-~~~lean
-theorem exists_laurentEmbedding_eq_of_meromorphic (hl : Lin io β r) (a : meromorphicField hl) : ∃ z, laurentEmbedding z = (a : LeafSeriesFractionField 1 CC) := by
-~~~
+The conclusion is
+
+$$
+\forall i \thinspace a \thinspace b , \beta \thinspace i \thinspace ( a + b ) = \beta \thinspace i \thinspace a + \beta \thinspace i \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem map_add_of_lin
+    (hl : Lin io β r) :
+    ∀ i a b, β i (a + b) = β i a + β i b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Exponentials"]
+    m1["Field"]
+    m2["Meromorphic<br/>Functions.Main"]
+    m3["BlocksAndHolonomy.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[MeromorphicFunctions.Exponentials](Exponentials.lean) · [MeromorphicFunctions.Field](Field.lean) · [MeromorphicFunctions.Main](Main.lean) · [BlocksAndHolonomy.Main](../Main.lean)
 
 ## Files here
 
@@ -56,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [MeromorphicFunctions/Main](Main.lean) → [BlocksAndHolonomy/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

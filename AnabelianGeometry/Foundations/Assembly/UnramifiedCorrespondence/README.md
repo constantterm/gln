@@ -16,17 +16,46 @@ One exit from this directory is [Pushforward](Pushforward.lean), imported by [Ga
 
 [UnramifiedCorrespondence/Pushforward](Pushforward.lean) → [Purity/MainTheorems](../../GaloisRepresentations/Purity/MainTheorems.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Pushforward.lean](Pushforward.lean#L8) at line 8
+## Statement of `pushforward_and_res_holds`
 
-~~~lean
-theorem pushforward_and_res_of (s : GoodReductionAtUnitConstants) (p : Pts) (z : ZFg) (t : LocalSystemEquidistribution.TM) (lp : HeightOnePrimesLocallyPrincipal) : PushforwardRelDimOne ∧ Res :=
-~~~
+In this directory, [UnramifiedCorrespondence.ChebotarevOnCurves](ChebotarevOnCurves.lean#L13) gives the following theorem. Section variables and instances remain in scope.
 
-From [HigherDimensional.lean](HigherDimensional.lean#L25) at line 25
+Here $\mathbf{N1}$ denotes `PushforwardRelDimOne`.
 
-~~~lean
-theorem higherDimensionalFacts_of (p : PushforwardRelDimOne) (r : Res) : HigherDimensionalFacts := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \land \mathsf{Res}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pushforward_and_res_holds :
+    PushforwardRelDimOne ∧ Res
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Pushforward"]
+    m1["ChebotarevOnCurves"]
+    m2["HigherDimensional<br/>FromPushforward"]
+    m3["Main"]
+    m4["Part05"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[UnramifiedCorrespondence.Pushforward](Pushforward.lean) · [UnramifiedCorrespondence.ChebotarevOnCurves](ChebotarevOnCurves.lean) · [UnramifiedCorrespondence.HigherDimensionalFromPushforward](HigherDimensionalFromPushforward.lean) · [SmoothFactoriality.Main](../../Algebra/SmoothFactoriality/Main.lean) · [UnramifiedCorrespondence.Part05](Part05.lean)
 
 ## Files here
 
@@ -77,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GaloisRepresentations | 4 | [UnramifiedCorrespondence/HigherDimensional](HigherDimensional.lean) → [Purity/MainTheorems](../../GaloisRepresentations/Purity/MainTheorems.lean) |
 | LFunctions | 1 | [UnramifiedCorrespondence/Part04](Part04.lean) → [LocalGammaFactor/Main](../../LFunctions/LocalGammaFactor/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

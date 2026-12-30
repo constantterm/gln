@@ -16,17 +16,54 @@ One exit from this directory is [GroupAction](GroupAction.lean), imported by [Ab
 
 [Assembly/GroupAction](GroupAction.lean) → [ProPCurveGroup/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GroupAction.lean](GroupAction.lean#L83) at line 83
+## Statement of `exists_one_le_ord_of_not_liesOverInfty`
 
-~~~lean
-theorem curve_group_action_holds : Rho_Cut p := by
-~~~
+In this directory, [Assembly.BranchPoints](BranchPoints.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteExtensionRestriction.lean](FiniteExtensionRestriction.lean#L83) at line 83
+- $( V : \mathsf{Place} \thinspace k \thinspace M )$
 
-~~~lean
-theorem as_kill [Algebra.IsAlgebraic L Ω] {S : Finset (Place k M)} {S' : Finset (Place k L)} {π : (Ω ≃ₐ[M] Ω) →* F}
-~~~
+- $( h : \neg \mathsf{LiesOverInfty} \thinspace V )$
+
+Here $\mathbf{N1}$ denotes `pt_t`.
+
+The conclusion is
+
+$$
+\exists a : k , 1 \le \mathsf{ord} \thinspace V \thinspace ( \mathbf{N1} \thinspace M \thinspace a )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_one_le_ord_of_not_liesOverInfty
+    (V : Place k M)
+    (h : ¬ LiesOverInfty V) :
+    ∃ a : k, 1 ≤ ord V (pt_t M a)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RiemannRoch"]
+    m1["BranchPoints"]
+    m2["IntermediateStatements"]
+    m3["CountingPlaces"]
+    m4["Main"]
+    m5["BranchValues"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FunctionFields.RiemannRoch](../../FunctionFields/RiemannRoch.lean) · [Assembly.BranchPoints](BranchPoints.lean) · [ProPCurveGroup.IntermediateStatements](../IntermediateStatements.lean) · [PointsAndPlaces.CountingPlaces](../../FunctionFields/PointsAndPlaces/CountingPlaces.lean) · [ProPCurveGroup.Main](../Main.lean) · [Schreier.BranchValues](../../FundamentalGroupGenerators/Schreier/BranchValues.lean)
 
 ## Files here
 
@@ -67,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CurveGroupPresentation | 4 | [Assembly/Existence](Existence.lean) → [SurfaceGroupStructure/CanonicalGeneratorsModels](../../CurveGroupPresentation/SurfaceGroupStructure/CanonicalGeneratorsModels.lean) |
 | NodalCurves | 4 | [Assembly/CuspsAndCapping](CuspsAndCapping.lean) → [VertexCurves/MarkedSystems](../../NodalCurves/VertexCurves/MarkedSystems.lean) |
 | ProPIsomorphisms | 4 | [Assembly/GroupAction](GroupAction.lean) → [PlaceStabilisers/DecompositionImage](../../ProPIsomorphisms/PlaceStabilisers/DecompositionImage.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

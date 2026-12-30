@@ -16,17 +16,42 @@ One exit from this directory is [HeckeEigenvalue](HeckeEigenvalue.lean), importe
 
 [PatchedEigenspace/HeckeEigenvalue](HeckeEigenvalue.lean) → [AutomorphicFamilies/TowerOfLevels](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/TowerOfLevels.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HeckeEigenvalue.lean](HeckeEigenvalue.lean#L80) at line 80
+## Statement of `aFree_le`
 
-~~~lean
-theorem eig_val {J : ArtinGalois.Fam.Base} {B : Base J.p} (hB : FitsZ B) {D : Datum J} {c : Coef J} {n : ℕ} {χ : Arith D}
-~~~
+In this directory, [PatchedEigenspace.ChainMap](ChainMap.lean#L43) gives the following theorem. Section variables and instances remain in scope.
 
-From [EigenCycle.lean](EigenCycle.lean#L15) at line 15
+The conclusion is
 
-~~~lean
-theorem ArtinGalois.FamilyLevelPatching.existsNonBoundaryCycle_holds : ArtinGalois.FamilyLevelPatching.ExistsNonBoundaryCycle := by
-~~~
+$$
+\mathsf{aFree} \thinspace D \thinspace c \thinspace n \thinspace n \le \mathsf{RingHom} . \mathsf{ker} \thinspace ( \mathsf{brS} \thinspace D \thinspace c \thinspace n )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem aFree_le :
+    aFree D c n n ≤ RingHom.ker (brS D c n)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LevelEvaluation"]
+    m1["ChainMap"]
+    m2["PointCharacters"]
+    m3["HeckeEigenvalue"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[BlockPolynomials.LevelEvaluation](../BlockPolynomials/LevelEvaluation.lean) · [PatchedEigenspace.ChainMap](ChainMap.lean) · [Patching.PointCharacters](../Patching/PointCharacters.lean) · [PatchedEigenspace.HeckeEigenvalue](HeckeEigenvalue.lean)
 
 ## Files here
 
@@ -63,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 3 | [PatchedEigenspace/HeckeEigenvalue](HeckeEigenvalue.lean) → [AutomorphicFamilies/TowerOfLevels](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/TowerOfLevels.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

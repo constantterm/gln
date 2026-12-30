@@ -16,17 +16,52 @@ One exit from this directory is [GlobalCurve/GaloisCovers/InfiniteProducts](Glob
 
 [GaloisCovers/InfiniteProducts](GlobalCurve/GaloisCovers/InfiniteProducts.lean) → [Pascal/Field](../Varieties/Pascal/Field.lean) → [Results/Definitions](../../Results/Definitions.lean) → [Results/All](../../Results/All.lean)
 
-From [GlobalCurve/GaloisCovers/InfiniteProducts.lean](GlobalCurve/GaloisCovers/InfiniteProducts.lean#L33) at line 33
+## Statement of `exists_unit`
 
-~~~lean
-theorem exchanges_constants (Λ : Lin) [World Λ] [HasCopies Λ] : Exchanges (constants Λ) .univ := by
-~~~
+In this subtree, [GaloisCovers.InfiniteProducts](GlobalCurve/GaloisCovers/InfiniteProducts.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Rings/IndependentCopies.lean](Rings/IndependentCopies.lean#L115) at line 115
+- $\lbrace G \rbrace$
 
-~~~lean
-theorem NHom.apart_iff {φ : A →ᵣ B} (i : Injective φ) : φ a ⫫ z ↔ a ⫫ z := by simp only [Apart, NHom.lies_iff i]
-~~~
+- $( h : \mathsf{Carries} \thinspace G \thinspace X \thinspace Y )$
+
+The conclusion is
+
+$$
+\exists \theta : \mathsf{Op} \thinspace \Lambda , \mathsf{IsUnit} \thinspace \theta \land G = \theta . \mathsf{graph}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_unit
+    {G}
+    (h : Carries G X Y) :
+    ∃ θ : Op Λ, IsUnit θ ∧ G = θ.graph
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IndependentCopies"]
+    m1["GaloisCovers.<br/>InfiniteProducts"]
+    m2["Main"]
+    m3["OperatorCorrespondence.<br/>InfiniteProducts"]
+    m4["OperatorField"]
+    m5["Field"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Rings.IndependentCopies](Rings/IndependentCopies.lean) · [GaloisCovers.InfiniteProducts](GlobalCurve/GaloisCovers/InfiniteProducts.lean) · [Integers.Main](../Foundations/Integers/Main.lean) · [OperatorCorrespondence.InfiniteProducts](../Foundations/Laurent/OperatorCorrespondence/InfiniteProducts.lean) · [GaloisCovers.OperatorField](GlobalCurve/GaloisCovers/OperatorField.lean) · [Pascal.Field](../Varieties/Pascal/Field.lean)
 
 ## Subdirectories
 
@@ -79,5 +114,3 @@ theorem NHom.apart_iff {φ : A →ᵣ B} (i : Injective φ) : φ a ⫫ z ↔ a �
 | AutomorphicForms | 42 | [NumberFields/DecompositionGroups](WeilGroup/NumberFields/DecompositionGroups.lean) → [AsaiLifts/DecompositionGroups](../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/AsaiLifts/DecompositionGroups.lean) |
 | Arakelov | 21 | [Statements/LocalTheorems](LocalFactors/Statements/LocalTheorems.lean) → [Places/Classification](../Arakelov/Places/Classification.lean) |
 | FiniteCovers | 11 | [LocalFactors/MotiveExtensions](LocalFactors/MotiveExtensions.lean) → [InfinitePlace/Main](../FiniteCovers/InfinitePlace/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

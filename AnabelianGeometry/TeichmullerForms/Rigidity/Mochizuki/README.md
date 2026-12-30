@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [ProPReciprocityL
 
 [Mochizuki/Main](Main.lean) → [Cusps/Unique](../../../ProPReciprocityLaw/Cusps/Unique.lean) → [Cusps/Complements](../../../ProPReciprocityLaw/Cusps/Complements.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L75) at line 75
+## Statement of `gaussNorm_eq_zero`
 
-~~~lean
-theorem holds [RiemannExistence] (p : ℕ) [Fact p.Prime] : MochizukiProPIsomorphism p := by
-~~~
+In this directory, [Mochizuki.GaussNorm](GaussNorm.lean#L167) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HodgeTateExistence.lean](HodgeTateExistence.lean#L299) at line 299
+- $\lbrace x : \Omega \rbrace$
 
-~~~lean
-theorem exists_theory [IsUltrametricDist C] (field : IsTateField p (algebraMap k C)) :
-~~~
+The conclusion is
+
+$$
+\mathsf{gaussNorm} \thinspace k \thinspace t \thinspace x = 0 \leftrightarrow x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gaussNorm_eq_zero
+    {x : Ω} :
+    gaussNorm k t x = 0 ↔ x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Parameters"]
+    m1["GaussNorm"]
+    m2["AbsoluteValues"]
+    m3["CauchyInequality"]
+    m4["AxLemma"]
+    m5["Completion"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Mochizuki.Parameters](Parameters.lean) · [Mochizuki.GaussNorm](GaussNorm.lean) · [Mochizuki.AbsoluteValues](AbsoluteValues.lean) · [Mochizuki.CauchyInequality](CauchyInequality.lean) · [Mochizuki.AxLemma](AxLemma.lean) · [Mochizuki.Completion](Completion.lean)
 
 ## Files here
 
@@ -86,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProPReciprocityLaw | 17 | [Mochizuki/Main](Main.lean) → [Cusps/Unique](../../../ProPReciprocityLaw/Cusps/Unique.lean) |
 | ReciprocityLaw | 2 | [Mochizuki/TateInvariants](TateInvariants.lean) → [SurfaceGroupCuts/DyadicHodgeTate](../../../ReciprocityLaw/SurfaceGroupCuts/DyadicHodgeTate.lean) |
 | Main.lean | 1 | [Mochizuki/Main](Main.lean) → [Rigidity/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

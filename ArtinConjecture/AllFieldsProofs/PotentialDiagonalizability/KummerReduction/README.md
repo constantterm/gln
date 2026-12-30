@@ -16,17 +16,52 @@ One exit from this directory is [KummerInvariance](KummerInvariance.lean), impor
 
 [KummerReduction/KummerInvariance](KummerInvariance.lean) → [CrystallinePoints/ReductionIsSolution](../../RankInduction/PotentialDiagonalizability/CrystallinePoints/ReductionIsSolution.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [KummerInvariance.lean](KummerInvariance.lean#L33) at line 33
+## Statement of `ex_iff`
 
-~~~lean
-theorem red_fix (Y : GL (Fin n) (OE E ⊗[ℤ_[p]] WittVectorsOfTilt p)) (r : GL (Fin n) (OE E)) (g : Γ p)
-~~~
+In a related module on the import path, [BreuilKisinModules.Filtrations](../../../../Functoriality/SmallRank/PadicHodgeTheory/BreuilKisinModules/Filtrations.lean#L1287) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TupleReduction.lean](TupleReduction.lean#L84) at line 84
+- $( \mathsf{hv} : \mathsf{nF} \thinspace v \lt 1 )$
 
-~~~lean
-theorem sol_of (X : ArtinAllFieldsProofs.PotentialDiagonalisability.DistinguishedElementData 𝒦 E) (st : Fin N → ArtinAllFieldsProofs.PotentialDiagonalisability.SgK 𝒦 E × ℕ)
-~~~
+- $\lbrace x : \mathsf{Fl} \thinspace p \rbrace$
+
+The conclusion is
+
+$$
+x \in \mathsf{c0} \thinspace^{\prime \prime} \thinspace \mathsf{Sfr} \thinspace K \thinspace v \leftrightarrow \mathsf{Ex} \thinspace K \thinspace v \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex_iff
+    (hv : nF v < 1)
+    {x : Fl p} :
+    x ∈ c0 '' Sfr K v ↔ Ex K v x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Filtrations"]
+    m1["TupleReduction"]
+    m2["DiagonalPoint"]
+    m3["Frame"]
+    m4["KummerInvariance"]
+    m5["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[BreuilKisinModules.Filtrations](../../../../Functoriality/SmallRank/PadicHodgeTheory/BreuilKisinModules/Filtrations.lean) · [KummerReduction.TupleReduction](TupleReduction.lean) · [PotentialDiagonalisability.DiagonalPoint](../../../../Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/DiagonalPoint.lean) · [AuxiliaryFields.Frame](../../RankInduction/PotentialDiagonalizability/AuxiliaryFields/Frame.lean) · [KummerReduction.KummerInvariance](KummerInvariance.lean) · [BreuilKisinModules.Defs](../../../../Functoriality/SmallRank/PadicHodgeTheory/BreuilKisinModules/Defs.lean)
 
 ## Files here
 
@@ -54,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | KummerDescent | 1 | [KummerReduction/KummerInvariance](KummerInvariance.lean) → [KummerDescent/KummerInvariance](../KummerDescent/KummerInvariance.lean) |
 | RankInduction | 1 | [KummerReduction/KummerInvariance](KummerInvariance.lean) → [CrystallinePoints/ReductionIsSolution](../../RankInduction/PotentialDiagonalizability/CrystallinePoints/ReductionIsSolution.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

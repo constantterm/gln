@@ -16,11 +16,52 @@ One exit from this directory is [HeavyUseCount](HeavyUseCount.lean), imported by
 
 [Expansion/HeavyUseCount](HeavyUseCount.lean) → [DiagonalArgument/Expansion](../Expansion.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HeavyUseCount.lean](HeavyUseCount.lean#L127) at line 127
+## Statement of `normal`
 
-~~~lean
-lemma under {w : B → WeightRing} {w' : B → A → WeightRing} {n : B → A → Bool → ℕ} (h : ∀ b, ExpOn D i p U m (w b) (w' b) (n b))
-~~~
+In a related module on the import path, [DiagonalArgument.Expansion](../Expansion.lean#L25) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( h : \mathsf{Exp} \thinspace D \thinspace i \thinspace p \thinspace u \thinspace m \thinspace f \thinspace f^{\prime} \thinspace n )$
+
+- $( x : X )$
+
+The conclusion is
+
+$$
+\mathsf{ExpOn} \thinspace D \thinspace i \thinspace p \thinspace ( \mathsf{Fin} \thinspace u ) \thinspace m \thinspace ( f \thinspace x ) \thinspace ( f^{\prime} \thinspace x ) \thinspace ( n \thinspace x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma normal
+    (h : Exp D i p u m f f' n)
+    (x : X) :
+    ExpOn D i p (Fin u) m (f x) (f' x) (n x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HeavyUseCount"]
+    m1["Expansion"]
+    m2["ExpansionStep"]
+    m3["Rewriting"]
+    m4["Defs"]
+    m5["Transfer"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Expansion.HeavyUseCount](HeavyUseCount.lean) · [DiagonalArgument.Expansion](../Expansion.lean) · [DiagonalArgument.ExpansionStep](../ExpansionStep.lean) · [DiagonalArgument.Rewriting](../Rewriting.lean) · [Boxes.Defs](../Boxes/Defs.lean) · [Boxes.Transfer](../Boxes/Transfer.lean)
 
 ## Files here
 
@@ -45,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Expansion.lean | 1 | [Expansion/HeavyUseCount](HeavyUseCount.lean) → [DiagonalArgument/Expansion](../Expansion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

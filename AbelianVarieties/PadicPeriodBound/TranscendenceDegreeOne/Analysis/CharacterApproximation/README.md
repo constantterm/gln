@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/PeriodB
 
 [CharacterApproximation/Main](Main.lean) → [PeriodBound/AllStatements](../../Assembly/PeriodBound/AllStatements.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L16) at line 16
+## Statement of `I_mem_range_algebraMap`
 
-~~~lean
-theorem character_approximation_of_jet (J : JetProperty) (T : BasicLawsStatement) : MovesAndCarriersStatement := gradedAction_of_jets_of_characterApproximation J (fun k A dg 𝒮 𝒮₁ => by
-~~~
+In this directory, [CharacterApproximation.GradedAction](GradedAction.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Existence.lean](Existence.lean#L100) at line 100
+- $( c : \mathsf{Cx} \thinspace A \thinspace \Phi \thinspace K \thinspace l \thinspace k \thinspace \delta \thinspace \mathsf{Ax} )$
 
-~~~lean
-theorem chr (J : c.Jets) (L : c.Flats) : c.Chr := fun v i z hz d s D x m μ t o hμ => by
-~~~
+The conclusion is
+
+$$
+\mathsf{Complex} . I \in ( \mathsf{algebraMap} \thinspace K \thinspace \mathbb{C} ) . \mathsf{range}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem I_mem_range_algebraMap
+    (c : Cx A Φ K l k δ Ax) :
+    Complex.I ∈ (algebraMap K ℂ).range
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["GradedAction"]
+    m2["Main"]
+    m3["AllStatements"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[CharacterApproximation.Defs](Defs.lean) · [CharacterApproximation.GradedAction](GradedAction.lean) · [CharacterApproximation.Main](Main.lean) · [PeriodBound.AllStatements](../../Assembly/PeriodBound/AllStatements.lean)
 
 ## Files here
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [CharacterApproximation/Main](Main.lean) → [PeriodBound/AllStatements](../../Assembly/PeriodBound/AllStatements.lean) |
 | FlatFrames | 1 | [CharacterApproximation/Existence](Existence.lean) → [FlatFrames/LowerBound](../FlatFrames/LowerBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

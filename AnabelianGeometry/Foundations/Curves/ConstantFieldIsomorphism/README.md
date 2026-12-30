@@ -16,17 +16,68 @@ One exit from this directory is [GoodReduction](GoodReduction.lean), imported by
 
 [ConstantFieldIsomorphism/GoodReduction](GoodReduction.lean) → [GoodReductionAnyRank/TrivialValuation](../GoodReductionAnyRank/TrivialValuation.lean) → … 22 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GoodReduction.lean](GoodReduction.lean#L19) at line 19
+## Statement of `isAlgebraic_of_intermediateField_mem_iff`
 
-~~~lean
-theorem constantFieldChange_tail {l n g : ℕ} {k₁ L A : Type} [Field k₁] [Field L] [Algebra k₁ L] [Field A]
-~~~
+In this directory, [ConstantFieldIsomorphism.FunctionField](FunctionField.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FunctionField.lean](FunctionField.lean#L59) at line 59
+- $\lbrace k_{0} \thinspace k_{0}^{\prime} : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem isHyperbolicCurveData_iff_of_constantEquiv (e : k ≃+* k') (he : ∀ c, algebraMap k' L (e c) = algebraMap k L c)
-~~~
+- $[ \mathsf{Field} \thinspace k_{0} ]$
+
+- $[ \mathsf{Field} \thinspace k_{0}^{\prime} ]$
+
+- $[ \mathsf{Algebra} \thinspace k_{0} \thinspace L ]$
+
+- $[ \mathsf{Algebra} \thinspace k_{0}^{\prime} \thinspace L ]$
+
+- $( F : \mathbf{N1} \thinspace k_{0} \thinspace L )$
+
+- $( F^{\prime} : \mathbf{N1} \thinspace k_{0}^{\prime} \thinspace L )$
+
+- $( h : \forall x , x \in F \leftrightarrow x \in F^{\prime} )$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`.
+
+The conclusion is
+
+$$
+\mathsf{Algebra} . \mathsf{IsAlgebraic} \thinspace F \thinspace L \to \mathsf{Algebra} . \mathsf{IsAlgebraic} \thinspace F^{\prime} \thinspace L
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isAlgebraic_of_intermediateField_mem_iff
+    {k₀ k₀' : Type}
+    [Field k₀]
+    [Field k₀']
+    [Algebra k₀ L]
+    [Algebra k₀' L]
+    (F : IntermediateField k₀ L)
+    (F' : IntermediateField k₀' L)
+    (h : ∀ x, x ∈ F ↔ x ∈ F') :
+    Algebra.IsAlgebraic F L → Algebra.IsAlgebraic F' L
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Genus"]
+    m1["FunctionField"]
+    m2["GoodReduction"]
+    m3["TrivialValuation"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ConstantFieldIsomorphism.Genus](Genus.lean) · [ConstantFieldIsomorphism.FunctionField](FunctionField.lean) · [ConstantFieldIsomorphism.GoodReduction](GoodReduction.lean) · [GoodReductionAnyRank.TrivialValuation](../GoodReductionAnyRank/TrivialValuation.lean)
 
 ## Files here
 
@@ -55,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GoodReductionAnyRank | 2 | [ConstantFieldIsomorphism/GoodReduction](GoodReduction.lean) → [GoodReductionAnyRank/TrivialValuation](../GoodReductionAnyRank/TrivialValuation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

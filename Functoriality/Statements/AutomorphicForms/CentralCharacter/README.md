@@ -16,17 +16,51 @@ One exit from this directory is [DeterminantTwistGrowth](DeterminantTwistGrowth.
 
 [CentralCharacter/DeterminantTwistGrowth](DeterminantTwistGrowth.lean) → [ModelComparison/Archimedean](../ModelComparison/Archimedean.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DeterminantTwistGrowth.lean](DeterminantTwistGrowth.lean#L155) at line 155
+## Statement of `iso_iff`
 
-~~~lean
-theorem twP : TwP := fun K _ _ n hn x V =>
-~~~
+In this directory, [CentralCharacter.ScalarSubquotient](ScalarSubquotient.lean#L265) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ScalarSubquotient.lean](ScalarSubquotient.lean#L667) at line 667
+- $\lbrace V_{0} \thinspace V_{1} : \mathsf{Submodule} \thinspace \mathbb{C} \thinspace ( \mathsf{Fa} \thinspace K \thinspace n ) \rbrace$
 
-~~~lean
-theorem checks2 (k : AutomorphicHypotheses) (u : InducedModule.InfinitePlaceParameterUnique) (c : WeilDeligneDictionary.Checks)
-~~~
+Here $\mathbf{N1}$ denotes `IsAdelicSubquotientIso`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace V_{0} \thinspace V_{1} \thinspace W \thinspace V \leftrightarrow \mathsf{Isom} \thinspace ( \mathsf{Ops} \thinspace K \thinspace n ) \thinspace V_{0} \thinspace V_{1} \thinspace W \thinspace V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem iso_iff
+    {V₀ V₁ : Submodule ℂ (Fa K n)} :
+    IsAdelicSubquotientIso V₀ V₁ W V ↔ Isom (Ops K n) V₀ V₁ W V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["ScalarSubquotient"]
+    m2["CapelliTrace"]
+    m3["DeterminantTwist"]
+    m4["CuspidalTheorems"]
+    m5["BlockSlices"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CentralCharacter.Main](Main.lean) · [CentralCharacter.ScalarSubquotient](ScalarSubquotient.lean) · [CentralCharacter.CapelliTrace](CapelliTrace.lean) · [CentralCharacter.DeterminantTwist](DeterminantTwist.lean) · [AutomorphicRepresentations.CuspidalTheorems](../../Assembly/AutomorphicRepresentations/CuspidalTheorems.lean) · [ConstantTerm.BlockSlices](../ConstantTerm/BlockSlices.lean)
 
 ## Files here
 
@@ -65,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicRepresentations | 4 | [CentralCharacter/CapelliTrace](CapelliTrace.lean) → [AutomorphicRepresentations/CapelliCasimir](../../AutomorphicRepresentations/CapelliCasimir.lean) |
 | ModelComparison | 3 | [CentralCharacter/DeterminantTwistGrowth](DeterminantTwistGrowth.lean) → [ModelComparison/Archimedean](../ModelComparison/Archimedean.lean) |
 | ArtinConjecture | 2 | [CentralCharacter/Twisting](Twisting.lean) → [InductionBaseChange/TwistedFamilies](../../../../ArtinConjecture/GaloisFields/Assembly/InductionBaseChange/TwistedFamilies.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [WeilPairingDuality](WeilPairingDuality.lean), i
 
 [Complements/WeilPairingDuality](WeilPairingDuality.lean) → [ReciprocityLaw/ComplementsMain](../ComplementsMain.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [WeilPairingDuality.lean](WeilPairingDuality.lean#L118) at line 118
+## Statement of `algebraMap_mem`
 
-~~~lean
-theorem weilPairingExists : WeilPairingExists := by
-~~~
+In this directory, [Complements.Curves](Curves.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Composition.lean](Composition.lean#L40) at line 40
+- $( h : \mathsf{HasCentre} \thinspace \eta \thinspace v )$
 
-~~~lean
-theorem lawComplements_of (curves : ∀ (k : Type) [Field k] [CharZero k], CurvesOver k)
-~~~
+The conclusion is
+
+$$
+\forall c , \mathsf{algebraMap} \thinspace k \thinspace F \thinspace c \in v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem algebraMap_mem
+    (h : HasCentre η v) :
+    ∀ c, algebraMap k F c ∈ v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["Curves"]
+    m2["CurveOfField"]
+    m3["FieldOfCurve"]
+    m4["Points"]
+    m5["Unique"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Complements.IntermediateStatements](IntermediateStatements.lean) · [Complements.Curves](Curves.lean) · [Schemes.CurveOfField](../Schemes/CurveOfField.lean) · [Schemes.FieldOfCurve](../Schemes/FieldOfCurve.lean) · [Complements.Points](Points.lean) · [Cusps.Unique](../../ProPReciprocityLaw/Cusps/Unique.lean)
 
 ## Files here
 
@@ -89,5 +121,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TeichmullerForms | 4 | [Complements/Composition](Composition.lean) → [Complements/Parameters](../../TeichmullerForms/Complements/Parameters.lean) |
 | UnrestrictedRamification | 3 | [Complements/Extension](Extension.lean) → [UnrestrictedRamification/CurveBasic](../UnrestrictedRamification/CurveBasic.lean) |
 | CoveringTowers | 2 | [Complements/WeilPairingDuality](WeilPairingDuality.lean) → [Example/Conclusion](../../CoveringTowers/Example/Conclusion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

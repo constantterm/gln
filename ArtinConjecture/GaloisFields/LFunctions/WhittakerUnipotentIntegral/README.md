@@ -16,17 +16,45 @@ One exit from this directory is [Integrability](Integrability.lean), imported by
 
 [WhittakerUnipotentIntegral/Integrability](Integrability.lean) → [ZetaCocycle/GodementJacquetGeneric](../../Assembly/ZetaCocycle/GodementJacquetGeneric.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Integrability.lean](Integrability.lean#L49) at line 49
+## Statement of `unip_zero`
 
-~~~lean
-theorem ArtinGalois.LocalZetaUnfolding.int2_holds : ArtinGalois.LocalZetaUnfolding.CompanionIntegrable := by
-~~~
+In this directory, [WhittakerUnipotentIntegral.RightEquivariance](RightEquivariance.lean#L90) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BoundedSupport.lean](BoundedSupport.lean#L26) at line 26
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem c_bound (hE : IsElementaryFunction D f m Φ) (M : x.G (k + 1)) : ∃ R : ℝ, ∀ c : Fin (k + 1) → x.K, c 0 ≠ 0 →
-~~~
+The conclusion is
+
+$$
+\mathsf{unip} \thinspace ( 0 : \mathsf{UnipotentIndex} \thinspace n \to x . K ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unip_zero
+    {n : ℕ} :
+    unip (0 : UnipotentIndex n → x.K) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LeftEquivariance"]
+    m1["RightEquivariance"]
+    m2["ShellPartition"]
+    m3["PositiveIntegrand"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[WhittakerUnipotentIntegral.LeftEquivariance](LeftEquivariance.lean) · [WhittakerUnipotentIntegral.RightEquivariance](RightEquivariance.lean) · [LocalZetaIntegrals.ShellPartition](../../Statements/LocalZetaIntegrals/ShellPartition.lean) · [WhittakerUnipotentIntegral.PositiveIntegrand](PositiveIntegrand.lean)
 
 ## Files here
 
@@ -67,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LocalUniqueness | 1 | [WhittakerUnipotentIntegral/BoundedSupport](BoundedSupport.lean) → [LocalUniqueness/CongruenceNeighbourhood](../LocalUniqueness/CongruenceNeighbourhood.lean) |
 | PadicGroups | 1 | [WhittakerUnipotentIntegral/UniformBound](UniformBound.lean) → [WhittakerSupport/ShiftMatrix](../../PadicGroups/WhittakerSupport/ShiftMatrix.lean) |
 | ShellIntegrals | 1 | [WhittakerUnipotentIntegral/Integrability](Integrability.lean) → [ShellIntegrals/Continuity](../ShellIntegrals/Continuity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

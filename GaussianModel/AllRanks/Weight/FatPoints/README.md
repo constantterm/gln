@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [AllRanks/Weight/
 
 [FatPoints/Main](Main.lean) → [Weight/RectangleSide](../RectangleSide.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L101) at line 101
+## Statement of `sections_le`
 
-~~~lean
-theorem exists_long {p : Framed F × (C(F.Space, ℝ) → ℝ) → Prop} (h : ∀ᶠ l in long F, p l) :
-~~~
+In this directory, [FatPoints.LongWordFatPoint](LongWordFatPoint.lean#L116) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L10) at line 10
+- $( Q : \mathsf{Word} \thinspace F )$
 
-~~~lean
-structure FatPoint [VField E'] (φ : E →ᵥ E') (z : Laurent.Frame) where
-~~~
+- $( w )$
+
+The conclusion is
+
+$$
+Q . \mathsf{sections} \thinspace w \le w + Q . \mathsf{deg}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sections_le
+    (Q : Word F)
+    (w) :
+    Q.sections w ≤ w + Q.deg
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Values"]
+    m1["LongWordFatPoint"]
+    m2["LongWords"]
+    m3["Division"]
+    m4["Limit"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Curve.Values](../../../MaassForms/Curve/Values.lean) · [FatPoints.LongWordFatPoint](LongWordFatPoint.lean) · [Weight.LongWords](../LongWords.lean) · [Sections.Division](../Sections/Division.lean) · [FatPoints.Limit](Limit.lean)
 
 ## Files here
 
@@ -61,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RectangleSide.lean | 1 | [FatPoints/Main](Main.lean) → [Weight/RectangleSide](../RectangleSide.lean) |
 | Sections | 1 | [FatPoints/Defs](Defs.lean) → [Sections/Division](../Sections/Division.lean) |
 | Volume.lean | 1 | [FatPoints/Defs](Defs.lean) → [Weight/Volume](../Volume.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

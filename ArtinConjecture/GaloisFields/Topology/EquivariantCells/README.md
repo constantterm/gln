@@ -16,17 +16,46 @@ One exit from this directory is [OddPrimeTriangulation](OddPrimeTriangulation.le
 
 [EquivariantCells/OddPrimeTriangulation](OddPrimeTriangulation.lean) → [InvariantFans/PolyhedralFanStatements](../InvariantFans/PolyhedralFanStatements.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OddPrimeTriangulation.lean](OddPrimeTriangulation.lean#L14) at line 14
+## Statement of `ArtinGalois.TFan.pFanRays_holds`
 
-~~~lean
-structure IsTri3 (X : EquivariantCellComplex C Cell) (F : Sys X R M) (rep : Cell → Fr B n) (vx : Cell → List (RealMajorant B n)) : Prop where
-~~~
+In a related module on the import path, [InvariantFans.PolyhedralFanOnRays](../InvariantFans/PolyhedralFanOnRays.lean#L41) gives the following theorem. Section variables and instances remain in scope.
 
-From [RegularTriangulation.lean](RegularTriangulation.lean#L14) at line 14
+The conclusion is
 
-~~~lean
-structure IsTri2 (X : EquivariantCellComplex C Cell) (F : Sys X R M) (rep : Cell → Fr B n) (vx : Cell → List (RealMajorant B n)) : Prop where
-~~~
+$$
+\mathsf{ArtinGalois} . \mathsf{TFan} . \mathsf{PFanRays}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ArtinGalois.TFan.pFanRays_holds :
+    ArtinGalois.TFan.PFanRays
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PolyhedralFanStatements"]
+    m1["PolyhedralFanOnRays"]
+    m2["OddPrimeTriangulation"]
+    m3["StraightTriangulations"]
+    m4["Antitone"]
+    m5["ClosedLevelSet"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m2
+    m4 --> m1
+    m5 --> m1
+```
+
+[InvariantFans.PolyhedralFanStatements](../InvariantFans/PolyhedralFanStatements.lean) · [InvariantFans.PolyhedralFanOnRays](../InvariantFans/PolyhedralFanOnRays.lean) · [EquivariantCells.OddPrimeTriangulation](OddPrimeTriangulation.lean) · [EquivariantCells.StraightTriangulations](StraightTriangulations.lean) · [KoszulVinberg.Antitone](../../Analysis/KoszulVinberg/Antitone.lean) · [KoszulVinberg.ClosedLevelSet](../../Analysis/KoszulVinberg/ClosedLevelSet.lean)
 
 ## Files here
 
@@ -59,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MiddleSpace | 3 | [EquivariantCells/Statements](Statements.lean) → [MiddleSpace/LocalSystemInvariantCycle](../MiddleSpace/LocalSystemInvariantCycle.lean) |
 | InvariantFans | 1 | [EquivariantCells/OddPrimeTriangulation](OddPrimeTriangulation.lean) → [InvariantFans/PolyhedralFanStatements](../InvariantFans/PolyhedralFanStatements.lean) |
 | Statements | 1 | [EquivariantCells/RegularTriangulation](RegularTriangulation.lean) → [FundamentalClass/ExistenceUniqueness](../../Statements/FundamentalClass/ExistenceUniqueness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

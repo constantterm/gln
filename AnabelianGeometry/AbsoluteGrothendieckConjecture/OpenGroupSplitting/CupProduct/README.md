@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [OpenGroupSplitti
 
 [CupProduct/Main](Main.lean) → [Assembly/Splitting](../Assembly/Splitting.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `additive_commutator_eq_zero`
 
-~~~lean
-theorem cup_main (hT : TateTwistNoInvariants p) (H1 : Subgroup (padicInertiaSubgroup p)) (V : Type) [Group V] [TopologicalSpace V]
-~~~
+In this directory, [CupProduct.CocycleOnCommutators](CocycleOnCommutators.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AlternatingForm.lean](AlternatingForm.lean#L43) at line 43
+- $\lbrace \psi : G \to A \rbrace$
 
-~~~lean
-theorem cup_B_span (α β : Fin g → V) (S : Set (V → K)) (h : ∀ x ∈ S, ∀ y ∈ S, cup_B α β x y = 0) :
-~~~
+- $( \mathsf{ha} : \forall u \thinspace v , \psi \thinspace ( u \cdot v ) = \psi \thinspace u + \psi \thinspace v )$
+
+- $( a \thinspace b : G )$
+
+The conclusion is
+
+$$
+\psi \thinspace ( a \cdot b \cdot a^{-1} \cdot b^{-1} ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem additive_commutator_eq_zero
+    {ψ : G → A}
+    (ha : ∀ u v, ψ (u * v) = ψ u + ψ v)
+    (a b : G) :
+    ψ (a * b * a⁻¹ * b⁻¹) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["CocycleOnCommutators"]
+    m2["WeightZeroVanishing"]
+    m3["FreeBasis"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[PuncturedSurfaceWeights.Statement](../../PuncturedSurfaceWeights/Statement.lean) · [CupProduct.CocycleOnCommutators](CocycleOnCommutators.lean) · [CupProduct.WeightZeroVanishing](WeightZeroVanishing.lean) · [CupProduct.FreeBasis](FreeBasis.lean)
 
 ## Files here
 
@@ -63,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [CupProduct/Main](Main.lean) → [Assembly/Splitting](../Assembly/Splitting.lean) |
 | ClosedSurfaceGroups | 1 | [CupProduct/AlternatingForm](AlternatingForm.lean) → [Existence/WeightOneOccurs](../../ClosedSurfaceGroups/Existence/WeightOneOccurs.lean) |
 | SenDataSplitting | 1 | [CupProduct/Main](Main.lean) → [PointExistence/Fullness](../../SenDataSplitting/PointExistence/Fullness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

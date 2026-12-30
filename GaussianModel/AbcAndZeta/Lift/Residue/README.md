@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [Lift/FullNorm/Cr
 
 [Residue/Main](Main.lean) → [FullNorm/Criterion](../FullNorm/Criterion.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L236) at line 236
+## Statement of `reducedDigitPoint_eq_reducedInfo`
 
-~~~lean
-theorem reducedDigitPoint_ofCount_eq_reducedInfo {Γ : ℕ → Type} [∀ j, AddCommGroup (Γ j)]
-~~~
+In this directory, [Residue.Main](Main.lean#L190) gives the following theorem. Section variables and instances remain in scope.
 
-From [OneDigit.lean](OneDigit.lean#L239) at line 239
+Here $\mathbf{N1}$ denotes `reducedDigitPoint`.
 
-~~~lean
-theorem dist_sq_add_le {I} (hϖ : Φ.IsResidueStep ρ π I ϖ ϖ' q)
-~~~
+The conclusion is
+
+$$
+\Phi . \mathbf{N1} \thinspace a \thinspace ( f \thinspace \circ G ) = \Phi . \mathsf{reducedInfo} \thinspace ( \rho \thinspace \circ f \thinspace \circ G )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem reducedDigitPoint_eq_reducedInfo :
+    Φ.reducedDigitPoint a (f ∘ G) = Φ.reducedInfo (ρ ∘ f ∘ G)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OneDigit"]
+    m1["Residue.Main"]
+    m2["Criterion"]
+    m3["FullNorm.Main"]
+    m4["OneDigitStep"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Residue.OneDigit](OneDigit.lean) · [Residue.Main](Main.lean) · [FullNorm.Criterion](../FullNorm/Criterion.lean) · [FullNorm.Main](../FullNorm/Main.lean) · [Windows.OneDigitStep](../../../../Reciprocity/FontaineMazur/Marks/Windows/OneDigitStep.lean)
 
 ## Files here
 
@@ -57,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FullNorm | 1 | [Residue/Main](Main.lean) → [FullNorm/Criterion](../FullNorm/Criterion.lean) |
 | Reciprocity | 1 | [Residue/OneDigit](OneDigit.lean) → [Windows/OneDigitStep](../../../../Reciprocity/FontaineMazur/Marks/Windows/OneDigitStep.lean) |
 | WittVanishing | 1 | [Residue/OneDigit](OneDigit.lean) → [DigitHeight/InterpolationHeightBound](../../WittVanishing/DigitHeight/InterpolationHeightBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,63 @@ One exit from this directory is [PointsOfForm](PointsOfForm.lean), imported by [
 
 [FormChains/PointsOfForm](PointsOfForm.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PointsOfForm.lean](PointsOfForm.lean#L39) at line 39
+## Statement of `powerSubfield_add_le`
 
-~~~lean
-theorem ue_of_pts_gens (hP : Pts) (hG : Gens) : CurveFormAuxiliaryB := PadicSections.G.FromGenerators.algebraic_dependence_of_generators (gen_of hP hG)
-~~~
+In this directory, [FormChains.RiemannRochSpaceRational](RiemannRochSpaceRational.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PolesAtOnePoint.lean](PolesAtOnePoint.lean#L79) at line 79
+- $\lbrace p : \mathbb{N} \rbrace$
 
-~~~lean
-theorem gens_of (hA : OnePointPoleFunctionsGenerate) (hB : OnePointPoleStatement) (hC' : RiemannRochSpaceSpannedBySubfield) : Gens := by
-~~~
+- $( \mathsf{hp} : p . \mathsf{Prime} )$
+
+- $\lbrace k : \mathsf{Type} \rbrace$
+
+- $[ \mathsf{Field} \thinspace k ]$
+
+- $[ \mathsf{CharP} \thinspace k \thinspace p ]$
+
+- $( L : \mathsf{Subfield} \thinspace k )$
+
+- $( j \thinspace s : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\mathsf{Lpw} \thinspace p \thinspace ( j + s ) \thinspace L \le \mathsf{Lpw} \thinspace p \thinspace j \thinspace L
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem powerSubfield_add_le
+    {p : ℕ}
+    (hp : p.Prime)
+    {k : Type}
+    [Field k]
+    [CharP k p]
+    (L : Subfield k)
+    (j s : ℕ) :
+    Lpw p (j + s) L ≤ Lpw p j L
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PowersSeparablyClosed"]
+    m1["RiemannRochSpaceRational"]
+    m2["RegularAwayFromPoint"]
+    m3["Part07"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[FormChains.PowersSeparablyClosed](PowersSeparablyClosed.lean) · [FormChains.RiemannRochSpaceRational](RiemannRochSpaceRational.lean) · [FormChains.RegularAwayFromPoint](RegularAwayFromPoint.lean) · [Implications.Part07](../../Assembly/Implications/Part07.lean)
 
 ## Files here
 
@@ -75,5 +121,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConstantModel | 3 | [FormChains/RationalPoles](RationalPoles.lean) → [ConstantModel/GenusZero](../ConstantModel/GenusZero.lean) |
 | FormChainPoints | 3 | [FormChains/PowersSeparablyClosed](PowersSeparablyClosed.lean) → [FormChainPoints/IteratedPDivision](../FormChainPoints/IteratedPDivision.lean) |
 | Isotriviality | 1 | [FormChains/InfinitelyDivisiblePowers](InfinitelyDivisiblePowers.lean) → [Isotriviality/AscentPart02](../Isotriviality/AscentPart02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

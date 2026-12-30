@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [LocalMean/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L5) at line 5
+## Statement of `th_gap`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.Lc.j_holds : ArtinGalois.AutomorphicHeckeAnalysis.Lc.J := fun hC =>
-~~~
+In this directory, [LocalMean.CoefficientSummability](CoefficientSummability.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PairsAbovePlace.lean](PairsAbovePlace.lean#L99) at line 99
+- $( R : \mathbb{N} )$
 
-~~~lean
-theorem dz_eq_zero_of_mem_S {B : Base} (W : TowerWithFamilies B) {m m' : ℕ} (π : Fin m → B.Form) (ρ : Fin m' → B.Form) (v : B.V)
-~~~
+The conclusion is
+
+$$
+0 \lt \mathsf{th} \thinspace ( 2 \cdot R ) - \mathsf{th} \thinspace R / 8
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem th_gap
+    (R : ℕ) :
+    0 < th (2 * R) - th R / 8
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Marginal"]
+    m1["CoefficientSummability"]
+    m2["PairsAbovePlace"]
+    m3["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[LocalMean.Marginal](Marginal.lean) · [LocalMean.CoefficientSummability](CoefficientSummability.lean) · [LocalMean.PairsAbovePlace](PairsAbovePlace.lean) · [LocalMeanBound.Assembly](../../TraceFormula/LocalMeanBound/Assembly.lean)
 
 ## Files here
 
@@ -57,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TraceFormula | 2 | [LocalMean/PairsAbovePlace](PairsAbovePlace.lean) → [LocalMeanBound/Assembly](../../TraceFormula/LocalMeanBound/Assembly.lean) |
 | RepresentationTheory | 1 | [LocalMean/Marginal](Marginal.lean) → [WeylIntegralMean/TracePolynomialLimits](../../RepresentationTheory/WeylIntegralMean/TracePolynomialLimits.lean) |
 | SolubleLayers | 1 | [LocalMean/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

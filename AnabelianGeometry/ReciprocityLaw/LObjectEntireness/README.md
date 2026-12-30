@@ -16,17 +16,47 @@ One exit from this directory is [Composition](Composition.lean), imported by [An
 
 [LObjectEntireness/Composition](Composition.lean) → [ReciprocityLaw/LObjectEntirenessMain](../LObjectEntirenessMain.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Composition.lean](Composition.lean#L11) at line 11
+## Statement of `map_mem_geometric`
 
-~~~lean
-theorem criterion_of (unramified : ElementaryUnramified) (grouped : EntireInduced)
-~~~
+In this directory, [LObjectEntireness.CuspMultiplier](CuspMultiplier.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Entire.lean](Entire.lean#L8) at line 8
+- $( r : Y . R )$
 
-~~~lean
-theorem entireInduced : EntireInduced := by
-~~~
+The conclusion is
+
+$$
+F . \mathsf{map} \thinspace r \in X^{\prime} . \Delta \leftrightarrow r . 1 \in X . \Delta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem map_mem_geometric
+    (r : Y.R) :
+    F.map r ∈ X'.Δ ↔ r.1 ∈ X.Δ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Heisenberg"]
+    m1["CuspMultiplier"]
+    m2["FillingLayers"]
+    m3["CuspSequence"]
+    m4["Character"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LObjectEntireness.Heisenberg](Heisenberg.lean) · [LObjectEntireness.CuspMultiplier](CuspMultiplier.lean) · [HodgeTateWeights.FillingLayers](../HodgeTateWeights/FillingLayers.lean) · [LObject.CuspSequence](../LObject/CuspSequence.lean) · [LObjectEntireness.Character](Character.lean)
 
 ## Files here
 
@@ -70,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LObjectEntirenessMain.lean | 4 | [LObjectEntireness/Composition](Composition.lean) → [ReciprocityLaw/LObjectEntirenessMain](../LObjectEntirenessMain.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

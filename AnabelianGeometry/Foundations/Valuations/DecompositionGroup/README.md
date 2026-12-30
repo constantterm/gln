@@ -16,17 +16,54 @@ One exit from this directory is [InertiaCriterion](InertiaCriterion.lean), impor
 
 [DecompositionGroup/InertiaCriterion](InertiaCriterion.lean) → [CocycleTrace/Corestriction](../../TraceFormula/CocycleTrace/Corestriction.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InertiaCriterion.lean](InertiaCriterion.lean#L30) at line 30
+## Statement of `valuationSubring_isUnit_iff_not_zero_or_inv_notMem`
 
-~~~lean
-theorem inertAt_of_fixes_constants [Fact p.Prime] [CharP (HE.Cl K) p] (u : ValuationSubring (HE.Cl K)) {d : ℕ}
-~~~
+In this directory, [DecompositionGroup.RootsInValuationRing](RootsInValuationRing.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteResidueField.lean](FiniteResidueField.lean#L14) at line 14
+- $\lbrace L : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem exists_const_congr_of_finite_residueField [Fact p.Prime] [CharP (HE.Cl K) p] (u : ValuationSubring (HE.Cl K)) {d : ℕ}
-~~~
+- $[ \mathsf{Field} \thinspace L ]$
+
+- $( A : \mathbf{N1} \thinspace L )$
+
+- $( a : A )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+\mathsf{IsUnit} \thinspace a \leftrightarrow \neg ( ( a : L ) = 0 \lor ( a : L )^{-1} \notin A )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuationSubring_isUnit_iff_not_zero_or_inv_notMem
+    {L : Type}
+    [Field L]
+    (A : ValuationSubring L)
+    (a : A) :
+    IsUnit a ↔ ¬ ((a : L) = 0 ∨ (a : L)⁻¹ ∉ A)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RootsInValuationRing"]
+    m1["RootCongruence"]
+    m2["ResidueFieldImage"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[DecompositionGroup.RootsInValuationRing](RootsInValuationRing.lean) · [DecompositionGroup.RootCongruence](RootCongruence.lean) · [DecompositionGroup.ResidueFieldImage](ResidueFieldImage.lean)
 
 ## Files here
 
@@ -76,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 1 | [DecompositionGroup/FiniteResidueField](FiniteResidueField.lean) → [GoodReduction/ResidueFieldIsomorphism](../../Curves/GoodReduction/ResidueFieldIsomorphism.lean) |
 | FundamentalGroups | 1 | [DecompositionGroup/ConstantsStable](ConstantsStable.lean) → [CanonicalGenerators/CyclotomicAction](../../FundamentalGroups/CanonicalGenerators/CyclotomicAction.lean) |
 | GaloisRepresentations | 1 | [DecompositionGroup/ResidueConstant](ResidueConstant.lean) → [SlopeDecomposition/DegreeCharacter](../../GaloisRepresentations/SlopeDecomposition/DegreeCharacter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,47 @@ One exit from this directory is [BoxLaw](BoxLaw.lean), imported by [Heights/Vari
 
 [ProductLaws/BoxLaw](BoxLaw.lean) → [Variables/Basic](../Variables/Basic.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BoxLaw.lean](BoxLaw.lean#L95) at line 95
+## Statement of `zero_mem_box`
 
-~~~lean
-theorem boxLaw_outside (z : ℝ) : boxLaw z {x | Real.exp z < |(x : ℝ)|} = 0 := by
-~~~
+In this directory, [ProductLaws.BoxLaw](BoxLaw.lean#L75) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( z : \mathbb{R} )$
+
+The conclusion is
+
+$$
+0 \in \mathsf{box} \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem zero_mem_box
+    (z : ℝ) :
+    0 ∈ box z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["BoxLaw"]
+    m2["Basic"]
+    m3["IndependentBoxVariables"]
+    m4["SmallProbability"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Variables.Defs](../Variables/Defs.lean) · [ProductLaws.BoxLaw](BoxLaw.lean) · [Variables.Basic](../Variables/Basic.lean) · [IntegerVariables.IndependentBoxVariables](../../../NumberFields/Effective/IntegerVariables/IndependentBoxVariables.lean) · [IntegerVariables.SmallProbability](../../../NumberFields/Effective/IntegerVariables/SmallProbability.lean)
 
 ## Files here
 
@@ -48,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LiftSum | 1 | [ProductLaws/BoxLaw](BoxLaw.lean) → [LiftSum/OneIndex](../LiftSum/OneIndex.lean) |
 | PairSizes | 1 | [ProductLaws/BoxLaw](BoxLaw.lean) → [PairSizes/Pair](../PairSizes/Pair.lean) |
 | Variables | 1 | [ProductLaws/BoxLaw](BoxLaw.lean) → [Variables/Basic](../Variables/Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

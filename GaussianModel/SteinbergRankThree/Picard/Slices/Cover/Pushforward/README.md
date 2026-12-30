@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Slices/Cover/Lan
 
 [Pushforward/Main](Main.lean) → [Cover/LangtonFixedScale](../LangtonFixedScale.lean) → … 12 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L49) at line 49
+## Statement of `killsAt_push`
 
-~~~lean
-theorem exists_push [Fintype κ] {T : Finset ((κ → ℕ) × S)} (h : ∀ s ∈ T, s.2 ∈ N.sec s.1) (r : ℕ) :
-~~~
+In this directory, [Pushforward.Main](Main.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Exactness.lean](Exactness.lean#L86) at line 86
+- $\lbrace a \thinspace d \thinspace s \rbrace$
 
-~~~lean
-theorem defect_le (l : a + ((n + 1) • (e + d + 1) + n • d) ≤ D) : E.defect a d s ≤ 0 := defect_le_zero.2 fun f m z =>
-~~~
+The conclusion is
+
+$$
+( \varphi . \mathsf{push} \thinspace Y \thinspace l ) . \mathsf{KillsAt} \thinspace a \thinspace d \thinspace s \leftrightarrow Y . \mathsf{KillsAt} \thinspace ( a \thinspace \circ \pi ) \thinspace ( d \thinspace \circ \pi ) \thinspace ( \varphi . \mathsf{map} \thinspace d \thinspace s )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem killsAt_push
+    {a d s} :
+    (φ.push Y l).KillsAt a d s ↔ Y.KillsAt (a ∘ π) (d ∘ π) (φ.map d s)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Exactness"]
+    m1["Pushforward.Main"]
+    m2["LangtonFixedScale"]
+    m3["Cover.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Pushforward.Exactness](Exactness.lean) · [Pushforward.Main](Main.lean) · [Cover.LangtonFixedScale](../LangtonFixedScale.lean) · [Cover.Main](../Main.lean)
 
 ## Files here
 
@@ -56,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LangtonFixedScale.lean | 1 | [Pushforward/Main](Main.lean) → [Cover/LangtonFixedScale](../LangtonFixedScale.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

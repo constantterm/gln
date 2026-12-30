@@ -16,17 +16,47 @@ One exit from this directory is [FourProducts](FourProducts.lean), imported by [
 
 [ProductRealization/FourProducts](FourProducts.lean) → [Tiling/ProductLaw](../ProductLaw.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FourProducts.lean](FourProducts.lean#L215) at line 215
+## Statement of `gaussianTail_zero`
 
-~~~lean
-theorem exists_same_snd_factor (h : Level0 r₀) {T : m.W.N.Sub μ} (hT : Basic (stepsOn LeveledPartitionParty.Chain m.F I') μ T) :
-~~~
+In this directory, [ProductRealization.Steps](Steps.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Steps.lean](Steps.lean#L124) at line 124
+- $( b : \mathbb{R} )$
 
-~~~lean
-theorem rows_realized {K : κ → W.N.Sub Unit} (hK : ∀ k, Realized fc fr W (K k)) (p : Matrix κ μ ℚ) :
-~~~
+The conclusion is
+
+$$
+\mathsf{gaussianTail} \thinspace 0 \thinspace b = 0 \lor \mathsf{gaussianTail} \thinspace 0 \thinspace b = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gaussianTail_zero
+    (b : ℝ) :
+    gaussianTail 0 b = 0 ∨ gaussianTail 0 b = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["JoinRank"]
+    m1["Steps"]
+    m2["LengthInvariance"]
+    m3["ModelAtZeroLaws"]
+    m4["FourProducts"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ProductRealization.JoinRank](JoinRank.lean) · [ProductRealization.Steps](Steps.lean) · [ProductRealization.LengthInvariance](LengthInvariance.lean) · [Tiling.ModelAtZeroLaws](../ModelAtZeroLaws.lean) · [ProductRealization.FourProducts](FourProducts.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ProductLaw.lean | 1 | [ProductRealization/FourProducts](FourProducts.lean) → [Tiling/ProductLaw](../ProductLaw.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [Statements](Statements.lean), imported by [Stat
 
 [PeriodRing/Statements](Statements.lean) → [CurveModels/HeightTwoPeriods](../../Statements/CurveModels/HeightTwoPeriods.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L9) at line 9
+## Statement of `pr_periodRingUniformizer`
 
-~~~lean
-structure IsStrictRingLocalization [CommRing R] (sh : B →*₀ ℂ_[l]) (ϖ : k.1) (q : ℕ) (al : k.1 →+* R) (A : Subring R) (pr : A →+* O) (te : O →* A)
-~~~
+In this directory, [PeriodRing.KernelGeneratorNorm](KernelGeneratorNorm.lean#L24) gives the following theorem. Section variables and instances remain in scope.
 
-From [NormEstimate.lean](NormEstimate.lean#L9) at line 9
+Here $\mathbf{N1}$ denotes `PeriodRingUniformizer`.
 
-~~~lean
-theorem B4_of (h1 : B1) (h2 : B2) (h3 : B3) : B4 := B4_of_parts h1 h2 h3 B4s_of (B4q_of h1 h2)
-~~~
+The conclusion is
+
+$$
+D . \mathsf{pr} \thinspace ( \mathbf{N1} \thinspace D ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pr_periodRingUniformizer :
+    D.pr (PeriodRingUniformizer D) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UniformizerSeparated"]
+    m1["KernelGeneratorNorm"]
+    m2["KernelInductionStep"]
+    m3["TeichmullerNormBound"]
+    m4["Teichmuller<br/>AndThetaLemmas"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[PeriodRing.UniformizerSeparated](UniformizerSeparated.lean) · [PeriodRing.KernelGeneratorNorm](KernelGeneratorNorm.lean) · [PeriodRing.KernelInductionStep](KernelInductionStep.lean) · [PeriodRing.TeichmullerNormBound](TeichmullerNormBound.lean) · [PeriodRing.TeichmullerAndThetaLemmas](TeichmullerAndThetaLemmas.lean)
 
 ## Files here
 
@@ -78,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FrobeniusFixedField | 3 | [PeriodRing/NormEstimate](NormEstimate.lean) → [FrobeniusFixedField/Reduction](../FrobeniusFixedField/Reduction.lean) |
 | HodgeTate | 2 | [PeriodRing/Statements](Statements.lean) → [HodgeTate/GaloisFixedVectors](../HodgeTate/GaloisFixedVectors.lean) |
 | LocalFields | 2 | [PeriodRing/Statements](Statements.lean) → [UniformizerAndResidueField/Main](../../LocalFields/UniformizerAndResidueField/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

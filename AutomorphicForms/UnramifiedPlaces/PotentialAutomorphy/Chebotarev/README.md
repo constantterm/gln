@@ -16,17 +16,49 @@ One exit from this directory is [Parameters](Parameters.lean), imported by [Pote
 
 [Chebotarev/Parameters](Parameters.lean) → [Assembly/FromLatticeTheorem](../Assembly/FromLatticeTheorem.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Parameters.lean](Parameters.lean#L84) at line 84
+## Statement of `IsUnitaryRepresentation.one`
 
-~~~lean
-theorem s_law : St_law := by
-~~~
+In this directory, [Chebotarev.PeterWeyl](PeterWeyl.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CompactGroupLemmas.lean](CompactGroupLemmas.lean#L118) at line 118
+- $( h : \mathbf{N1} \thinspace \sigma )$
 
-~~~lean
-theorem window_twist {ι : Type} (w g : ι → ℂ) (ℓ : ι → ℝ)
-~~~
+Here $\mathbf{N1}$ denotes `IsUnitaryRepresentation`.
+
+The conclusion is
+
+$$
+\sigma \thinspace 1 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsUnitaryRepresentation.one
+    (h : IsUnitaryRepresentation σ) :
+    σ 1 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompactGroupLemmas"]
+    m1["PeterWeyl"]
+    m2["Equidistribution"]
+    m3["Characters"]
+    m4["Parameters"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Chebotarev.CompactGroupLemmas](CompactGroupLemmas.lean) · [Chebotarev.PeterWeyl](PeterWeyl.lean) · [Chebotarev.Equidistribution](Equidistribution.lean) · [CompactGroups.Characters](../CompactGroups/Characters.lean) · [Chebotarev.Parameters](Parameters.lean)
 
 ## Files here
 
@@ -57,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [Chebotarev/Parameters](Parameters.lean) → [Assembly/FromLatticeTheorem](../Assembly/FromLatticeTheorem.lean) |
 | CompactGroups | 1 | [Chebotarev/CompactGroupLemmas](CompactGroupLemmas.lean) → [CompactGroups/Characters](../CompactGroups/Characters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [Degeneration/Cov
 
 [FundamentalIdentity/Main](Main.lean) → [CoversOfLine/ResidueOrders](../../../ReciprocityLaw/Degeneration/CoversOfLine/ResidueOrders.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L30) at line 30
+## Statement of `mem_inertia_iff_inertAt`
 
-~~~lean
-theorem fundamentalIdentityRamification_holds : FundamentalIdentityRamification := by
-~~~
+In this directory, [FundamentalIdentity.InertiaSubgroup](InertiaSubgroup.lean#L95) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L9) at line 9
+- $( s : \mathbf{N1} \thinspace K )$
 
-~~~lean
-def FundamentalIdentityRamification : Prop :=
-~~~
+- $( g : \mathsf{GK} \thinspace K )$
+
+Here $\mathbf{N1}$ denotes `ClosureValuationSubring`.
+
+The conclusion is
+
+$$
+g \in \mathsf{InertiaGroupAt} \thinspace s \leftrightarrow \mathsf{InertAt} \thinspace g \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_inertia_iff_inertAt
+    (s : ClosureValuationSubring K)
+    (g : GK K) :
+    g ∈ InertiaGroupAt s ↔ InertAt g s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrobeniusCongruence"]
+    m1["InertiaSubgroup"]
+    m2["AutomorphismGroupCompact"]
+    m3["CoefficientRings"]
+    m4["PlacesOfBoundedDegree"]
+    m5["Part01"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FundamentalIdentity.FrobeniusCongruence](FrobeniusCongruence.lean) · [FundamentalIdentity.InertiaSubgroup](InertiaSubgroup.lean) · [LevelZeroDatum.AutomorphismGroupCompact](../../FundamentalGroups/LevelZeroDatum/AutomorphismGroupCompact.lean) · [ProductFormula.CoefficientRings](../../Statements/ProductFormula/CoefficientRings.lean) · [FundamentalIdentity.PlacesOfBoundedDegree](PlacesOfBoundedDegree.lean) · [FrobeniusCounts.Part01](../../LFunctions/FrobeniusCounts/Part01.lean)
 
 ## Files here
 
@@ -79,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 5 | [FundamentalIdentity/Consequences](Consequences.lean) → [Purity/MainTheorems](../../GaloisRepresentations/Purity/MainTheorems.lean) |
 | ClassFieldTheory | 3 | [FundamentalIdentity/Main02](Main02.lean) → [FunctionFieldReciprocity/Conditional](../../ClassFieldTheory/FunctionFieldReciprocity/Conditional.lean) |
 | FieldTheory | 3 | [FundamentalIdentity/Main02](Main02.lean) → [Derivations/Different](../../FieldTheory/Derivations/Different.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

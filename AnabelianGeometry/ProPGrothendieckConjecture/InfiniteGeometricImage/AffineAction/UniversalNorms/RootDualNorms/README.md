@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [AffineAction/Uni
 
 [RootDualNorms/Main](Main.lean) → [UniversalNorms/Nondegeneracy](../Nondegeneracy.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `l2_ad`
 
-~~~lean
-theorem l2_of (ro : RootsMapOntoRoots) (tw : SaturatedKernelRootTower) (t1 : SO.U.T1) (rt : SO.U.UnipotentRoots) : L2 := by
-~~~
+In this directory, [RootDualNorms.LayerNorm](LayerNorm.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LayerNorm.lean](LayerNorm.lean#L86) at line 86
+- $\lbrace a \thinspace b : Y . Q \rbrace$
 
-~~~lean
-theorem exists_corestriction_foldr_comp_sub_pairing (hD : ∀ t ∈ D, HyperbolicCurves.ActsTriviallyOnFrattiniQuotient p ⊤ t ∧ HasMultiplier₂ t 1) (mx : Mx D k) (rz : LogWordsPairRootsToZero D k) (hI : IsI…
-~~~
+- $( \mathsf{ha} : a \in V )$
+
+- $( \mathsf{hb} : b \in V )$
+
+The conclusion is
+
+$$
+I \thinspace V \thinspace ( a \cdot b ) = I \thinspace V \thinspace a + I \thinspace V \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem l2_ad
+    {a b : Y.Q}
+    (ha : a ∈ V)
+    (hb : b ∈ V) :
+    I V (a * b) = I V a + I V b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LongestWord"]
+    m1["LayerNorm"]
+    m2["Part09"]
+    m3["PowerOfP"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[RootDualNorms.LongestWord](LongestWord.lean) · [RootDualNorms.LayerNorm](LayerNorm.lean) · [Steps.Part09](../../../LogarithmWeights/Steps/Part09.lean) · [UniversalNorms.PowerOfP](../../../UniversalNorms/PowerOfP.lean) · [RootDualNorms.Main](Main.lean)
 
 ## Files here
 
@@ -57,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Nondegeneracy.lean | 1 | [RootDualNorms/Main](Main.lean) → [UniversalNorms/Nondegeneracy](../Nondegeneracy.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

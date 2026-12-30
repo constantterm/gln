@@ -16,17 +16,49 @@ One exit from this directory is [WeilSubgroupLabels](WeilSubgroupLabels.lean), i
 
 [Correspondence/WeilSubgroupLabels](WeilSubgroupLabels.lean) → [Frames/BaseChangeFrame](../../../AutomorphicForms/GeneralLinear/NumberFields/Assembly/Frames/BaseChangeFrame.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [WeilSubgroupLabels.lean](WeilSubgroupLabels.lean#L157) at line 157
+## Statement of `sum_tensor`
 
-~~~lean
-theorem isChebotarev : IsChebotarev Fr := ⟨h.pos, spreads_of_windows h.pos (B := 1) (by simp) fun χ irr => by
-~~~
+In this directory, [Correspondence.RankinSelberg](RankinSelberg.lean#L67) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Irreducible.lean](Irreducible.lean#L43) at line 43
+- $( s \thinspace t : \mathsf{Multiset} \thinspace \mathbb{C} )$
 
-~~~lean
-theorem exists_irreducible {Λ : Labels N F} (r : Λ.Represents α) (s : IsSimple Θ α) (card : ∀ v, (α v).card = n) :
-~~~
+The conclusion is
+
+$$
+( \mathsf{tensor} \thinspace s \thinspace t ) . \mathsf{sum} = s . \mathsf{sum} \cdot t . \mathsf{sum}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sum_tensor
+    (s t : Multiset ℂ) :
+    (tensor s t).sum = s.sum * t.sum
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Poles"]
+    m1["RankinSelberg"]
+    m2["Basic"]
+    m3["OrthogonalityDichotomy"]
+    m4["IrreducibleCharacter"]
+    m5["RankOne"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Covers.Poles](../../SteinbergRankThree/Automorphic/Covers/Poles.lean) · [Correspondence.RankinSelberg](RankinSelberg.lean) · [ConverseTheorem.Basic](../../SteinbergRankThree/Automorphic/GL3/ConverseTheorem/Basic.lean) · [Correspondence.OrthogonalityDichotomy](OrthogonalityDichotomy.lean) · [ConverseTheorem.IrreducibleCharacter](ConverseTheorem/IrreducibleCharacter.lean) · [ConverseTheorem.RankOne](ConverseTheorem/RankOne.lean)
 
 ## Subdirectories
 
@@ -78,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MainTheorem | 9 | [Correspondence/Main](Main.lean) → [MainTheorem/EigenformChoices](../MainTheorem/MainTheorem/EigenformChoices.lean) |
 | Period | 7 | [Correspondence/WeilSubgroupLabels](WeilSubgroupLabels.lean) → [Places/Defs](../Period/Places/Defs.lean) |
 | Corollaries | 1 | [Correspondence/Irreducible](Irreducible.lean) → [Corollaries/Basic](../../Corollaries/Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

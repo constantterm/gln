@@ -16,17 +16,49 @@ One exit from this directory is [Structure](Structure.lean), imported by [Lie/Co
 
 [Proof/Structure](Structure.lean) → [CompactGroups/Theorems](../Theorems.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Structure.lean](Structure.lean#L101) at line 101
+## Statement of `exists_exp_eq_map`
 
-~~~lean
-theorem exists_subgroup_subset_commutatorSet (inj : Function.Injective ρ) : ∃ K : Subgroup G,
-~~~
+In this directory, [Proof.Structure](Structure.lean#L95) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Closed.lean](Closed.lean#L109) at line 109
+- $( g : G )$
 
-~~~lean
-theorem isCompact_reachable : IsCompact (reachable (𝔨 : Set (Matrix n n ℝ)) : Set (Matrix n n ℝ)) := by
-~~~
+The conclusion is
+
+$$
+\exists X \in \mathsf{lieAlgebraOf} \thinspace ( \mathsf{MonoidHom} . \mathsf{mrange} \thinspace \rho ) , \mathsf{exp} \thinspace X = \rho \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_exp_eq_map
+    (g : G) :
+    ∃ X ∈ lieAlgebraOf (MonoidHom.mrange ρ), exp X = ρ g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Averaging"]
+    m1["Structure"]
+    m2["Closed"]
+    m3["Exponential"]
+    m4["Theorems"]
+    m5["LieAlgebra"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Proof.Averaging](Averaging.lean) · [Proof.Structure](Structure.lean) · [Proof.Closed](Closed.lean) · [Proof.Exponential](Exponential.lean) · [CompactGroups.Theorems](../Theorems.lean) · [Proof.LieAlgebra](../Structure/Proof/LieAlgebra.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Structure | 2 | [Proof/Closed](Closed.lean) → [Proof/Bound](../Structure/Proof/Bound.lean) |
 | Theorems.lean | 1 | [Proof/Structure](Structure.lean) → [CompactGroups/Theorems](../Theorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

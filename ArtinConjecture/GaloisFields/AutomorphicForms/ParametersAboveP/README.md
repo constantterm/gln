@@ -16,17 +16,48 @@ One exit from this directory is [HeckeCharacter](HeckeCharacter.lean), imported 
 
 [ParametersAboveP/HeckeCharacter](HeckeCharacter.lean) → [HidaFamilies/HypothesisFreePart](../../Assembly/HidaFamilies/HypothesisFreePart.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HeckeCharacter.lean](HeckeCharacter.lean#L72) at line 72
+## Statement of `rho_inv_one`
 
-~~~lean
-theorem ArtinGalois.Fam.DescentLocalUnramified.hkL_holds : ArtinGalois.Fam.DescentLocalUnramified.HkL := by
-~~~
+In this directory, [ParametersAboveP.DualSum](DualSum.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L10) at line 10
+- $( U : \mathsf{WD} \thinspace x \thinspace 1 )$
 
-~~~lean
-theorem ArtinGalois.Fam.DescentLocalUnramified.weilDeligneUnramifiedSum_holds : ArtinGalois.Fam.DescentLocalUnramified.WeilDeligneUnramifiedSum := ArtinGaloisProofs.DescentLocalUnramified.weilDeligne_un…
-~~~
+- $( w : x . W )$
+
+The conclusion is
+
+$$
+U . \rho \thinspace w^{-1} = 1 \leftrightarrow U . \rho \thinspace w = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rho_inv_one
+    (U : WD x 1)
+    (w : x.W) :
+    U.ρ w⁻¹ = 1 ↔ U.ρ w = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DescentStatement"]
+    m1["DualSum"]
+    m2["SumOfCharacters"]
+    m3["Descent"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ParametersAboveP.DescentStatement](DescentStatement.lean) · [ParametersAboveP.DualSum](DualSum.lean) · [CyclicInduction.SumOfCharacters](../CyclicInduction/SumOfCharacters.lean) · [ParametersAboveP.Descent](Descent.lean)
 
 ## Files here
 
@@ -82,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 4 | [ParametersAboveP/RankOneTransfer](RankOneTransfer.lean) → [LocalGlobalCompatibility/AwayFromP](../../GaloisRepresentations/LocalGlobalCompatibility/AwayFromP.lean) |
 | ClassFieldTheory | 2 | [ParametersAboveP/Anticyclotomic](Anticyclotomic.lean) → [SmallPlaceValues/WeightsAtInfinity](../../ClassFieldTheory/SmallPlaceValues/WeightsAtInfinity.lean) |
 | NumberFields | 1 | [ParametersAboveP/ExtensionComposition](ExtensionComposition.lean) → [Globalization/SimpleExtensions](../../NumberFields/Globalization/SimpleExtensions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

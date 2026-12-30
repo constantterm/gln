@@ -16,17 +16,50 @@ One exit from this directory is [LoweringAtManyPlaces](LoweringAtManyPlaces.lean
 
 [TorsionReduction/LoweringAtManyPlaces](LoweringAtManyPlaces.lean) → [Prym/SpecialiseTorsion](../../../ReciprocityLaw/Prym/SpecialiseTorsion.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LoweringAtManyPlaces.lean](LoweringAtManyPlaces.lean#L13) at line 13
+## Statement of `RTorsInjNS_A_mem`
 
-~~~lean
-theorem RTorsInjNS_E_greedy (hfin : ∀ D : B.HDiv K F, FiniteDimensional K (LSp D))
-~~~
+In this directory, [TorsionReduction.RiemannRochSpaces](RiemannRochSpaces.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RiemannRochSpaces.lean](RiemannRochSpaces.lean#L33) at line 33
+- $( D : B . \mathsf{HDiv} \thinspace K \thinspace F )$
 
-~~~lean
-theorem RTorsInjNS_A_L0 (h1 : Module.finrank K (LSp (0 : B.HDiv K F)) = 1) (f : F)
-~~~
+- $( h : F )$
+
+The conclusion is
+
+$$
+h \in \mathsf{LSp} \thinspace D \leftrightarrow \mathsf{InL} \thinspace D \thinspace h
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem RTorsInjNS_A_mem
+    (D : B.HDiv K F)
+    (h : F) :
+    h ∈ LSp D ↔ InL D h
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DegreeZeroClasses"]
+    m1["RiemannRochSpaces"]
+    m2["CodimensionOne"]
+    m3["LoweringAtOnePlace"]
+    m4["InfinitelyManyReductions"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[DivisorClasses.DegreeZeroClasses](../../FinitenessOfRationalPoints/DivisorClasses/DegreeZeroClasses.lean) · [TorsionReduction.RiemannRochSpaces](RiemannRochSpaces.lean) · [HyperellipticRiemannRoch.CodimensionOne](../../Curves/Curves/HyperellipticRiemannRoch/CodimensionOne.lean) · [TorsionReduction.LoweringAtOnePlace](LoweringAtOnePlace.lean) · [TorsionInjectivity.InfinitelyManyReductions](../../Curves/TorsionInjectivity/InfinitelyManyReductions.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Curves | 3 | [TorsionReduction/Surjectivity](Surjectivity.lean) → [PicardTorsionCharZero/Main](../../Curves/Curves/PicardTorsionCharZero/Main.lean) |
 | ReciprocityLaw | 1 | [TorsionReduction/LoweringAtManyPlaces](LoweringAtManyPlaces.lean) → [Prym/SpecialiseTorsion](../../../ReciprocityLaw/Prym/SpecialiseTorsion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [LocalComponents](LocalComponents.lean), importe
 
 [HeckeCharacters/LocalComponents](LocalComponents.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LocalComponents.lean](LocalComponents.lean#L53) at line 53
+## Statement of `infinite_proj_infinite_embedding`
 
-~~~lean
-theorem main : RankOneArchimedeanLists → WhittakerExponentBound.CMFieldQuadraticOverTotallyReal → ConverseTheoremPreliminaries.St_unit → ConverseTheoremPreliminaries.St_base → ConverseTheoremPreliminari…
-~~~
+In this directory, [HeckeCharacters.LocalComponents](LocalComponents.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DeterminantAtPlace.lean](DeterminantAtPlace.lean#L67) at line 67
+- $( x : \mathsf{EE} \thinspace k )$
 
-~~~lean
-theorem det_place_embedding_complex (A : UniformInfinitePlaces k ℂ ι) (i : ι) (t : GL (Fin 1) ℂ) :
-~~~
+Here $\mathbf{N1}$ denotes `infiniteInclusion`.
+
+The conclusion is
+
+$$
+\mathsf{pinf} \thinspace ( \mathbf{N1} \thinspace x ) = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem infinite_proj_infinite_embedding
+    (x : EE k) :
+    pinf (infiniteInclusion x) = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DeterminantAtPlace"]
+    m1["LocalComponents"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[HeckeCharacters.DeterminantAtPlace](DeterminantAtPlace.lean) · [HeckeCharacters.LocalComponents](LocalComponents.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean)
 
 ## Files here
 
@@ -53,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 1 | [HeckeCharacters/LocalComponents](LocalComponents.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

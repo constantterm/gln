@@ -16,17 +16,49 @@ One exit from this directory is [ActionThroughSubring](ActionThroughSubring.lean
 
 [Patching/ActionThroughSubring](ActionThroughSubring.lean) → [Reciprocity/ParahoricLifting](../../Assembly/Reciprocity/ParahoricLifting.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ActionThroughSubring.lean](ActionThroughSubring.lean#L456) at line 456
+## Statement of `exists_map_sub_mem_ideal`
 
-~~~lean
-theorem exists_stage_operators (hF : ∀ w : AdelicSymplecticBasics.Pl L, {γ | FrI w γ}.Infinite) (ix : ∀ n, 𝒬.I n → AdelicSymplecticBasics.Pl L × ℕ × Bool) (Q : ℕ → FramedDeformation.TaylorWilesPrimes q)
-~~~
+In this directory, [Patching.KonigLemma](KonigLemma.lean#L2533) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MonomialReduction.lean](MonomialReduction.lean#L219) at line 219
+- $( t : T )$
 
-~~~lean
-theorem hGenHolds : T.HeckeGenerationHypothesis := hGenOf anchored_killing_holds
-~~~
+The conclusion is
+
+$$
+\exists t^{\prime} : T^{\prime} , f \thinspace t^{\prime} - t \in I
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_map_sub_mem_ideal
+    (t : T) :
+    ∃ t' : T', f t' - t ∈ I
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteSlopeFunctor"]
+    m1["KonigLemma"]
+    m2["DecompositionGroup"]
+    m3["EmbeddingsKrasner"]
+    m4["PrimeUniqueness"]
+    m5["FiniteGenerationOfLimit"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Patching.FiniteSlopeFunctor](FiniteSlopeFunctor.lean) · [Patching.KonigLemma](KonigLemma.lean) · [AdmissibleRepresentations.DecompositionGroup](../../../../Functoriality/SmallRank/PadicHodgeTheory/AdmissibleRepresentations/DecompositionGroup.lean) · [TameInertiaWeights.EmbeddingsKrasner](../../../../Functoriality/SmallRank/PadicHodgeTheory/TameInertiaWeights/EmbeddingsKrasner.lean) · [Patching.PrimeUniqueness](PrimeUniqueness.lean) · [Patching.FiniteGenerationOfLimit](FiniteGenerationOfLimit.lean)
 
 ## Files here
 
@@ -88,5 +120,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ChangeOfWeight | 16 | [Patching/ActionThroughSubring](ActionThroughSubring.lean) → [ChangeOfWeight/LengthInvariance](../ChangeOfWeight/LengthInvariance.lean) |
 | HomologicalAlgebra | 12 | [Patching/FiniteSlopeFunctor](FiniteSlopeFunctor.lean) → [Towers/KonigLemma](../../HomologicalAlgebra/Towers/KonigLemma.lean) |
 | ConeFunctor | 11 | [Patching/CommonAnnihilators](CommonAnnihilators.lean) → [ConeFunctor/LatticeFiniteness](../ConeFunctor/LatticeFiniteness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

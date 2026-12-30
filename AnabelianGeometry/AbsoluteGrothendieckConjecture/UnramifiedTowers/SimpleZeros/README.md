@@ -16,17 +16,44 @@ One exit from this directory is [LimitsOfZeros](LimitsOfZeros.lean), imported by
 
 [SimpleZeros/LimitsOfZeros](LimitsOfZeros.lean) → [UnramifiedTowers/Openness](../Openness.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LimitsOfZeros.lean](LimitsOfZeros.lean#L70) at line 70
+## Statement of `hasDifferenceQuotients_fst`
 
-~~~lean
-theorem limitsOfZeros_holds (p : ℕ) [Fact p.Prime] : AbsoluteGrothendieck.UnramifiedTowerOpen.Lim_Cut p := by
-~~~
+In this directory, [SimpleZeros.DifferenceQuotients](DifferenceQuotients.lean#L59) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L8) at line 8
+Here $\mathbf{N1}$ denotes `hasDifferenceQuotients`.
 
-~~~lean
-theorem unique_zero_near_simple_zero : AbsoluteGrothendieck.UnramifiedTowerOpen.UniqueZeroNearSimpleZero := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace l \thinspace \varphi \thinspace \varphi^{\prime} \thinspace \varphi 0 \thinspace x \thinspace a \thinspace x \thinspace 1 \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hasDifferenceQuotients_fst :
+    hasDifferenceQuotients l φ φ' φ0 x a x 1 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LimitHomomorphism"]
+    m1["DifferenceQuotients"]
+    m2["DerivationUniqueness"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LimitsOfEmbeddings.LimitHomomorphism](../../TowerBranchPoint/LimitsOfEmbeddings/LimitHomomorphism.lean) · [SimpleZeros.DifferenceQuotients](DifferenceQuotients.lean) · [FormsOfHomomorphisms.DerivationUniqueness](../../TowersAndLogarithmicForms/FormsOfHomomorphisms/DerivationUniqueness.lean) · [SimpleZeros.Main](Main.lean)
 
 ## Files here
 
@@ -56,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Openness.lean | 2 | [SimpleZeros/LimitsOfZeros](LimitsOfZeros.lean) → [UnramifiedTowers/Openness](../Openness.lean) |
 | AtEveryPrime | 1 | [SimpleZeros/LimitsOfZeros](LimitsOfZeros.lean) → [SimpleZeros/LimitsOfZeros](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/UnramifiedTowers/SimpleZeros/LimitsOfZeros.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

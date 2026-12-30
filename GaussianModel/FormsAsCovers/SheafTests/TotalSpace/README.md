@@ -16,17 +16,48 @@ One exit from this directory is [StructureSheafComplete](StructureSheafComplete.
 
 [TotalSpace/StructureSheafComplete](StructureSheafComplete.lean) → [Line/HilbertPolynomial](../../FormsAtInfinity/CuspFormClass/Line/HilbertPolynomial.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [StructureSheafComplete.lean](StructureSheafComplete.lean#L87) at line 87
+## Statement of `act_zero`
 
-~~~lean
-theorem exists_structure (v : IsDedekindDomain.HeightOneSpectrum (𝓞 (Fld n))) {Q : Tests.Sheaves {p : P | (pair p).chain.z = 0} → Prop}
-~~~
+In this directory, [TotalSpace.LocalCohomology](LocalCohomology.lean#L117) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L50) at line 50
+- $\lbrace g : Y . \mathsf{under} \thinspace H \rbrace$
 
-~~~lean
-theorem main (d : u ∈ (total P).Div) (on : OnBoundary (base (first P G) (second P G)) (fun p => view (pair p.1).chain 1) (u ∘ Subtype.val))
-~~~
+- $( p : D . g . 1 \le g )$
+
+The conclusion is
+
+$$
+( V . \mathsf{mod} \thinspace h \thinspace D ) . \mathsf{act} \thinspace a \thinspace b \thinspace ( ( h . \mathsf{hat} . \mathsf{cox} \thinspace H ) . \mathsf{form} \thinspace g ) . x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem act_zero
+    {g : Y.under H}
+    (p : D.g.1 ≤ g) :
+    (V.mod h D).act a b ((h.hat.cox H).form g).x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TorsionSplitting"]
+    m1["LocalCohomology"]
+    m2["FormalSheaf"]
+    m3["StructureSheafComplete"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[TotalSpace.TorsionSplitting](TorsionSplitting.lean) · [TotalSpace.LocalCohomology](LocalCohomology.lean) · [DivisorAlgebra.FormalSheaf](../DivisorAlgebra/FormalSheaf.lean) · [TotalSpace.StructureSheafComplete](StructureSheafComplete.lean)
 
 ## Files here
 
@@ -70,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Examples | 1 | [TotalSpace/Main](Main.lean) → [Examples/CrossingNumber](../../Examples/CrossingNumber.lean) |
 | FormsAtInfinity | 1 | [TotalSpace/StructureSheafComplete](StructureSheafComplete.lean) → [Line/HilbertPolynomial](../../FormsAtInfinity/CuspFormClass/Line/HilbertPolynomial.lean) |
 | NearClass | 1 | [TotalSpace/StructureSheafCrossing](StructureSheafCrossing.lean) → [CycleDegrees/PowerSums](../../NearClass/CycleDegrees/PowerSums.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

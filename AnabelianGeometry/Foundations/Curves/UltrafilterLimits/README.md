@@ -16,17 +16,52 @@ One exit from this directory is [LimitPlace](LimitPlace.lean), imported by [Asse
 
 [UltrafilterLimits/LimitPlace](LimitPlace.lean) → [CurveModels/Part18](../../Assembly/CurveModels/Part18.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LimitPlace.lean](LimitPlace.lean#L75) at line 75
+## Statement of `valuation_lt_one_iff_eq_zero_or_inv_notMem₂₇`
 
-~~~lean
-theorem ul_holds₂ : BoundedDegreePointsHaveLimits := by
-~~~
+In this directory, [UltrafilterLimits.ValuesUnderAction](ValuesUnderAction.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Uniqueness.lean](Uniqueness.lean#L43) at line 43
+- $( A : \mathbf{N1} \thinspace F )$
 
-~~~lean
-theorem lim_unique {x : F} {y y' : ℂ_[l]} (h : Lim b Q 𝒰 x y) (h' : Lim b Q 𝒰 x y') : y = y' := by
-~~~
+- $( a : F )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+A . \mathsf{valuation} \thinspace a \lt 1 \leftrightarrow a = 0 \lor a^{-1} \notin A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_lt_one_iff_eq_zero_or_inv_notMem₂₇
+    (A : ValuationSubring F)
+    (a : F) :
+    A.valuation a < 1 ↔ a = 0 ∨ a⁻¹ ∉ A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PadicComplex.Main"]
+    m1["ValuesUnderAction"]
+    m2["AxSenTate.Main"]
+    m3["RegularOffDiscs"]
+    m4["ValuesInFiniteExtension"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PadicComplex.Main](../../LocalFields/PadicComplex/Main.lean) · [UltrafilterLimits.ValuesUnderAction](ValuesUnderAction.lean) · [AxSenTate.Main](../../PadicHodgeTheory/AxSenTate/Main.lean) · [DiscDivisors.RegularOffDiscs](../DiscDivisors/RegularOffDiscs.lean) · [UltrafilterLimits.ValuesInFiniteExtension](ValuesInFiniteExtension.lean)
 
 ## Files here
 
@@ -59,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [UltrafilterLimits/LimitPlace](LimitPlace.lean) → [CurveModels/Part18](../../Assembly/CurveModels/Part18.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

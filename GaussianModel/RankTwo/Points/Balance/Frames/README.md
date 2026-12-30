@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [NearModule/Limit
 
 [Frames/Main](Main.lean) → [Limit/Main](../../../Lift/NearModule/Limit/Main.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L72) at line 72
+## Statement of `exists_small_perm`
 
-~~~lean
-theorem Far.Embeds.poised (e : F.Embeds R f) (h : (F.sample R f).IsGeneric F.w) (c : F.Carries Γ) (fill : Grid.BlocksFill G (Blocks.plainMember F Y.toRules))
-~~~
+In this directory, [Frames.ChangeOfBasis](ChangeOfBasis.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NarrowBases.lean](NarrowBases.lean#L95) at line 95
+- $( g : \mathsf{Perm} \thinspace \mathsf{Site} )$
 
-~~~lean
-theorem HasBases.completes {S : GenericSurface Ω} (h : S.HasBases) (e : 0 < η) : ∀ᶠ ε in 𝓝[>] 0, ∃ σ > 0, ∀ᶠ z in 𝓝[>] 0, ∀ᶠ θ in 𝓝[>] 0,
-~~~
+- $\lbrace S : \mathsf{Set} \thinspace \mathsf{Site} \rbrace$
+
+- $( c : S . \mathsf{Countable} )$
+
+The conclusion is
+
+$$
+\exists ( h : \mathsf{Perm} \thinspace \mathsf{Site} ) \thinspace ( T : \mathsf{Set} \thinspace \mathsf{Site} ) , T . \mathsf{Countable} \land ( \forall s \in S , g \thinspace s = h \thinspace s ) \land \forall s \notin T , h \thinspace s = s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_small_perm
+    (g : Perm Site)
+    {S : Set Site}
+    (c : S.Countable) :
+    ∃ (h : Perm Site) (T : Set Site), T.Countable ∧ (∀ s ∈ S, g s = h s) ∧ ∀ s ∉ T, h s = s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SampledSystems"]
+    m1["ChangeOfBasis"]
+    m2["Generators"]
+    m3["LatticeDegree"]
+    m4["DegreeSuperadditivity"]
+    m5["Exponents"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LangtonValuedLattices.SampledSystems](../../../Foundations/LangtonValuedLattices/SampledSystems.lean) · [Frames.ChangeOfBasis](ChangeOfBasis.lean) · [ValuedFields.Generators](../../../Foundations/ValuedFields/Generators.lean) · [Balance.LatticeDegree](../LatticeDegree.lean) · [Frames.DegreeSuperadditivity](DegreeSuperadditivity.lean) · [Balance.Exponents](../Exponents.lean)
 
 ## Files here
 
@@ -67,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Descent | 2 | [Frames/NarrowBases](NarrowBases.lean) → [AuxiliarySystems/FlatFrames](../../../Descent/Sides/AuxiliarySystems/FlatFrames.lean) |
 | Leaf | 2 | [Frames/Main](Main.lean) → [Frames/Main](../../../Leaf/ColumnBlocks/Frames/Main.lean) |
 | Defs.lean | 1 | [Frames/Defs](Defs.lean) → [Points/Defs](../../Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

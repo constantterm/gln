@@ -16,11 +16,47 @@ One exit from this directory is [SiegelLemma](SiegelLemma.lean), imported by [Th
 
 [LinearAlgebra/SiegelLemma](SiegelLemma.lean) → [ThetaRelations/SiegelLemmaRelation](../../ThetaHeights/ThetaRelations/SiegelLemmaRelation.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SiegelLemma.lean](SiegelLemma.lean#L10) at line 10
+## Statement of `card_siegelIndex_eq`
 
-~~~lean
-theorem exists_ne_zero_int_vec_abs_le {α β : Type*} [Fintype α] [Fintype β] (A : Matrix β α ℤ) (H : ℕ)
-~~~
+In a related module on the import path, [ThetaRelations.SiegelLemmaRelation](../../ThetaHeights/ThetaRelations/SiegelLemmaRelation.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( g : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\mathsf{Fintype} . \mathsf{card} \thinspace ( \mathsf{SiegelIndex} \thinspace g ) = \mathsf{relDim} \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem card_siegelIndex_eq
+    (g : ℕ) :
+    Fintype.card (SiegelIndex g) = relDim g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SiegelLemma"]
+    m1["SiegelLemmaRelation"]
+    m2["Composition"]
+    m3["Defs"]
+    m4["Generator"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LinearAlgebra.SiegelLemma](SiegelLemma.lean) · [ThetaRelations.SiegelLemmaRelation](../../ThetaHeights/ThetaRelations/SiegelLemmaRelation.lean) · [Symmetry.Composition](../../ThetaHeights/ThetaRing/Symmetry/Composition.lean) · [ThetaRelations.Defs](../../ThetaHeights/ThetaRelations/Defs.lean) · [ThetaRelations.Generator](../../ThetaHeights/ThetaRelations/Generator.lean)
 
 ## Files here
 
@@ -37,5 +73,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ThetaHeights | 1 | [LinearAlgebra/SiegelLemma](SiegelLemma.lean) → [ThetaRelations/SiegelLemmaRelation](../../ThetaHeights/ThetaRelations/SiegelLemmaRelation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

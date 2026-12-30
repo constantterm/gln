@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Moduli/Tripod/Gr
 
 [Graph/Main](Main.lean) → [Tripod/GraphCriteria](../../Moduli/Tripod/GraphCriteria.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Remainders.lean](Remainders.lean#L203) at line 203
+## Statement of `terms_subset_iff`
 
-~~~lean
-theorem Straight.rescale (h : Straight T T' D) (hq : 0 < q) : Straight (T.rescale q hq) (T'.rescale q hq) fun c => D (c / q) :=
-~~~
+In this directory, [Graph.Terms](Terms.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GraphCriterion.lean](GraphCriterion.lean#L132) at line 132
+- $( h : \mathsf{IsClosed} \thinspace s )$
 
-~~~lean
-theorem rel_graph {i' j'} (T₁ : Tripod L i') (T₁' : Tripod L j') {R : L → L → Prop}
-~~~
+The conclusion is
+
+$$
+G . \mathsf{terms} \thinspace Y \subseteq s \leftrightarrow Y \le G \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem terms_subset_iff
+    (h : IsClosed s) :
+    G.terms Y ⊆ s ↔ Y ≤ G s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Boxes"]
+    m1["Terms"]
+    m2["Flags"]
+    m3["Plane"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Graph.Boxes](Boxes.lean) · [Graph.Terms](Terms.lean) · [Graph.Flags](Flags.lean) · [Graph.Plane](Plane.lean)
 
 ## Files here
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Closure | 1 | [Graph/Main](Main.lean) → [Closure/Lemmas](../Closure/Lemmas.lean) |
 | Frobenius | 1 | [Graph/Main](Main.lean) → [Frobenius/Lift](../Frobenius/Lift.lean) |
 | Isomorphisms | 1 | [Graph/Main](Main.lean) → [Isomorphisms/Graphs](../Isomorphisms/Graphs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [UntwistingFamilies](UntwistingFamilies.lean), i
 
 [Galois/UntwistingFamilies](UntwistingFamilies.lean) → [JointGroup/Marks](../JointGroup/Marks.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UntwistingFamilies.lean](UntwistingFamilies.lean#L108) at line 108
+## Statement of `relVal_le_dist`
 
-~~~lean
-theorem exists_algebraic_of_isTwisted [IsThick 𝓠] {Γ : ℕ → Type} [∀ n, Group (Γ n)] [∀ n, Fintype (Γ n)] [∀ n, SheetGroup (Γ n)]
-~~~
+In this directory, [Galois.Coefficients](Coefficients.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ContactAtMostPlaces.lean](ContactAtMostPlaces.lean#L99) at line 99
+- $( S \thinspace T : G . \mathsf{Sub} )$
 
-~~~lean
-theorem exists_isOver [IsThick 𝓠] (base : G.HasBaseCurve P) (marks : G.HasMarks W (Ici 0))
-~~~
+The conclusion is
+
+$$
+\mathsf{relVal} \thinspace S \thinspace T \le \mathsf{dist} \thinspace S \thinspace T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem relVal_le_dist
+    (S T : G.Sub) :
+    relVal S T ≤ dist S T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Projection"]
+    m1["Coefficients"]
+    m2["Lattice"]
+    m3["DirectSum"]
+    m4["UntwistingFamilies"]
+    m5["FrobeniusComparison"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Product.Projection](../../Ground/Product/Projection.lean) · [Galois.Coefficients](Coefficients.lean) · [Family.Lattice](../Family/Lattice.lean) · [Marks.DirectSum](../Marks/DirectSum.lean) · [Galois.UntwistingFamilies](UntwistingFamilies.lean) · [Galois.FrobeniusComparison](FrobeniusComparison.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 2 | [Galois/ContactAtMostPlaces](ContactAtMostPlaces.lean) → [MonodromyGroup/Main](../Main.lean) |
 | JointGroup | 1 | [Galois/UntwistingFamilies](UntwistingFamilies.lean) → [JointGroup/Marks](../JointGroup/Marks.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

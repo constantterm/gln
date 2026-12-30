@@ -16,17 +16,47 @@ One exit from this directory is [DerivativeSpan](DerivativeSpan.lean), imported 
 
 [ThetaQuotients/DerivativeSpan](DerivativeSpan.lean) → [Comparison/Rational](../../../../../AnabelianGeometry/ProPReciprocityLaw/Comparison/Rational.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [DerivativeSpan.lean](DerivativeSpan.lean#L268) at line 268
+## Statement of `exists_regular_eq_one_half`
 
-~~~lean
-theorem exists_periodic_polynomial_in_theta_quotients (h : Φ.Fam l) (hK : K₀ ≤ K) (α : Fin g →₀ ℕ) : ∃ P : MvPolynomial (Φ.ι ⊕ Fin g) (RegK Φ K), P.totalDegree ≤ α.degree ∧
-~~~
+In this directory, [ThetaQuotients.AdditionFormula](AdditionFormula.lean#L109) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L12) at line 12
+- $( h : \Phi . \mathsf{Fam} \thinspace l )$
 
-~~~lean
-structure Gens (Z : Set Φ.T) where
-~~~
+The conclusion is
+
+$$
+\exists u : \mathsf{RegK} \thinspace \Phi \thinspace K , \forall \tau : \Phi . T , \mathsf{at}^{\prime} \thinspace \Phi \thinspace K \thinspace \tau \thinspace u = 1 / 2
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_regular_eq_one_half
+    (h : Φ.Fam l) :
+    ∃ u : RegK Φ K, ∀ τ : Φ.T, at' Φ K τ u = 1 / 2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DerivativeSpan"]
+    m1["AdditionFormula"]
+    m2["Generators"]
+    m3["Rational"]
+    m4["Part08"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ThetaQuotients.DerivativeSpan](DerivativeSpan.lean) · [ThetaQuotients.AdditionFormula](AdditionFormula.lean) · [ThetaQuotients.Generators](Generators.lean) · [Comparison.Rational](../../../../../AnabelianGeometry/ProPReciprocityLaw/Comparison/Rational.lean) · [Parts.Part08](../../../../PadicPeriodBound/TranscendenceDegreeOne/Parts/Part08.lean)
 
 ## Files here
 
@@ -71,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [ThetaQuotients/ExpansionPolynomial](ExpansionPolynomial.lean) → [AbelianFamily/ThetaQuotients](../../Assembly/AbelianFamily/ThetaQuotients.lean) |
 | AnabelianGeometry | 1 | [ThetaQuotients/DerivativeSpan](DerivativeSpan.lean) → [Comparison/Rational](../../../../../AnabelianGeometry/ProPReciprocityLaw/Comparison/Rational.lean) |
 | Families | 1 | [ThetaQuotients/Translation](Translation.lean) → [Jets/PeriodGrowth](../../Families/Jets/PeriodGrowth.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

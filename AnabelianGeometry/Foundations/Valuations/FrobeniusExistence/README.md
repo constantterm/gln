@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [TraceFormula/Coc
 
 [FrobeniusExistence/Main](Main.lean) → [CocycleTrace/Corestriction](../../TraceFormula/CocycleTrace/Corestriction.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L65) at line 65
+## Statement of `valuation_algebraMap_lt_one_iff_of_comap_eq`
 
-~~~lean
-theorem frobeniusExistsAtValuationRing_holds : FrobeniusExistsAtValuationRing := by
-~~~
+In this directory, [FrobeniusExistence.IntegralElements](IntegralElements.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AlgebraicClosure.lean](AlgebraicClosure.lean#L21) at line 21
+- $( w : \mathbf{N1} \thinspace E )$
 
-~~~lean
-theorem exists_frobenius_algClosure_pow_card {K : Type} [Field K] (s : ValuationSubring (HE.Cl K))
-~~~
+- $( \mathsf{hw} : w . \mathsf{comap} \thinspace ( \mathsf{algebraMap} \thinspace K \thinspace E ) = A )$
+
+- $( k : K )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+w . \mathsf{valuation} \thinspace ( \mathsf{algebraMap} \thinspace K \thinspace E \thinspace k ) \lt 1 \leftrightarrow A . \mathsf{valuation} \thinspace k \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_algebraMap_lt_one_iff_of_comap_eq
+    (w : ValuationSubring E)
+    (hw : w.comap (algebraMap K E) = A)
+    (k : K) :
+    w.valuation (algebraMap K E k) < 1 ↔ A.valuation k < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegralElements"]
+    m1["Congruence"]
+    m2["TraceOneElement"]
+    m3["Part02"]
+    m4["GaloisExtension"]
+    m0 --> m1
+    m0 --> m2
+    m2 --> m3
+    m1 --> m4
+```
+
+[FrobeniusExistence.IntegralElements](IntegralElements.lean) · [FrobeniusExistence.Congruence](Congruence.lean) · [WittVectors.TraceOneElement](../../ClassFieldTheory/WittVectors/TraceOneElement.lean) · [WittVectors.Part02](../../ClassFieldTheory/WittVectors/Part02.lean) · [FrobeniusExistence.GaloisExtension](GaloisExtension.lean)
 
 ## Files here
 
@@ -70,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FundamentalGroups | 7 | [FrobeniusExistence/AlgebraicClosure](AlgebraicClosure.lean) → [OpenSubgroupField/FrobeniusLift](../../FundamentalGroups/OpenSubgroupField/FrobeniusLift.lean) |
 | LFunctions | 5 | [FrobeniusExistence/AlgebraicClosure](AlgebraicClosure.lean) → [GeometricTower/FrobeniusElement](../../LFunctions/GeometricTower/FrobeniusElement.lean) |
 | FieldTheory | 4 | [FrobeniusExistence/AlgebraicClosure](AlgebraicClosure.lean) → [FrobeniusElements/ResiduePowers](../../FieldTheory/FrobeniusElements/ResiduePowers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

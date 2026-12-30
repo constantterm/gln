@@ -16,17 +16,53 @@ One exit from this directory is [Reciprocity/ArtinReciprocity](Reciprocity/Artin
 
 [Reciprocity/ArtinReciprocity](Reciprocity/ArtinReciprocity.lean) → [RayClassFields/Theorems](../RayClassFields/Theorems.lean) → … 9 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Reciprocity/ArtinReciprocity.lean](Reciprocity/ArtinReciprocity.lean#L67) at line 67
+## Statement of `valuation_eq_one_iff_ord_principalIdeal_eq_zero`
 
-~~~lean
-theorem artin_reciprocity (K L : Type) [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
-~~~
+In this directory, [ClassFieldTheory.IdealGroup](IdealGroup.lean#L110) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Existence/ExistenceTheorem.lean](Existence/ExistenceTheorem.lean#L30) at line 30
+- $( v : \mathsf{NonzeroPrime} \thinspace K )$
 
-~~~lean
-theorem existence_theorem (K : Type) [Field K] [NumberField K] (m : Ideal (𝓞 K)) (H : Subgroup (IdealGroup K)) :
-~~~
+- $\lbrace x : K \rbrace$
+
+- $( \mathsf{hx} : x \ne 0 )$
+
+The conclusion is
+
+$$
+v . \mathsf{valuation} \thinspace K \thinspace x = 1 \leftrightarrow \mathsf{ord} \thinspace v \thinspace ( \mathsf{principalIdeal} \thinspace x ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_eq_one_iff_ord_principalIdeal_eq_zero
+    (v : NonzeroPrime K)
+    {x : K}
+    (hx : x ≠ 0) :
+    v.valuation K x = 1 ↔ ord v (principalIdeal x) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Valuations"]
+    m1["IdealGroup"]
+    m2["Defs"]
+    m3["FractionalIdeals"]
+    m4["RayGroups"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[NumberField.Valuations](../NumberField/Valuations.lean) · [ClassFieldTheory.IdealGroup](IdealGroup.lean) · [Frobenius.Defs](Frobenius/Defs.lean) · [ClassFieldTheory.FractionalIdeals](FractionalIdeals.lean) · [ClassFieldTheory.RayGroups](RayGroups.lean)
 
 ## Subdirectories
 
@@ -78,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | RayClassFields | 6 | [Existence/ExistenceTheorem](Existence/ExistenceTheorem.lean) → [RayClassFields/Theorems](../RayClassFields/Theorems.lean) |
 | HeckeCharacter | 1 | [ClassFieldTheory/RayClassGroup](RayClassGroup.lean) → [HeckeCharacter/OfRayCharacter](../HeckeCharacter/OfRayCharacter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

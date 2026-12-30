@@ -16,17 +16,47 @@ One exit from this directory is [Basic](Basic.lean), imported by [SharpDiscrimin
 
 [WittTaylor/Basic](Basic.lean) → [RationalSystems/ClearDenominator](../../../../NumberFields/SharpDiscriminant/RationalSystems/ClearDenominator.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L32) at line 32
+## Statement of `tw_add`
 
-~~~lean
-theorem truncate_eq_iff {S : Type} [CommRing S] {n : ℕ} {a b : WittVector p S} :
-~~~
+In this directory, [WittTaylor.Grading](Grading.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Carry.lean](Carry.lean#L46) at line 46
+- $( a \thinspace b : \mathsf{Mon} \thinspace \mathsf{dep} )$
 
-~~~lean
-theorem coeff_single_cop_X [DecidableEq ι] (u v : Var dep) :
-~~~
+The conclusion is
+
+$$
+\mathsf{tw} \thinspace p \thinspace ( a + b ) = \mathsf{tw} \thinspace p \thinspace a + \mathsf{tw} \thinspace p \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tw_add
+    (a b : Mon dep) :
+    tw p (a + b) = tw p a + tw p b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Grading"]
+    m2["HopfTaylorExpansion"]
+    m3["Filtrations"]
+    m4["ClearDenominator"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[WittTaylor.Basic](Basic.lean) · [WittTaylor.Grading](Grading.lean) · [WittPolynomials.HopfTaylorExpansion](../HopfTaylorExpansion.lean) · [WittPolynomials.Filtrations](../Filtrations.lean) · [RationalSystems.ClearDenominator](../../../../NumberFields/SharpDiscriminant/RationalSystems/ClearDenominator.lean)
 
 ## Files here
 
@@ -54,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | NumberFields | 12 | [WittTaylor/Basic](Basic.lean) → [Elimination/LowestForm](../../../../NumberFields/Elimination/LowestForm.lean) |
 | HopfTaylorExpansion.lean | 2 | [WittTaylor/Carry](Carry.lean) → [WittPolynomials/HopfTaylorExpansion](../HopfTaylorExpansion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

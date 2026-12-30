@@ -16,17 +16,50 @@ One exit from this directory is [BilinearProductRule](BilinearProductRule.lean),
 
 [LeibnizRule/BilinearProductRule](BilinearProductRule.lean) → [FiniteFunctions/TensorProduct](../../SenOperatorOnFunctions/FiniteFunctions/TensorProduct.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BilinearProductRule.lean](BilinearProductRule.lean#L107) at line 107
+## Statement of `leib_cat_bil`
 
-~~~lean
-theorem leib_rule (H H1 H2 H3 : Subgroup (padicInertiaSubgroup p)) (V1 : padicInertiaSubgroup p → I → I → ℂ_[p])
-~~~
+In this directory, [LeibnizRule.CocycleProductRule](CocycleProductRule.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L128) at line 128
+- $\lbrace R \thinspace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem leib_bas_of (hS : SpanningStatement p) : BasicProperties₂ p := by
-~~~
+- $( x \thinspace y : \mathsf{W0} \thinspace R \thinspace n \to \mathbb{C} \mathbf{N1} [ p ] )$
+
+Here $\mathbf{N1}$ denotes `_`, $\mathbf{N2}$ denotes `leib_bil`, $\mathbf{N3}$ denotes `leib_cat`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace p \thinspace ( \mathbf{N3} \thinspace R \thinspace n ) \thinspace x \thinspace y = \mathsf{truncMul} \thinspace x \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem leib_cat_bil
+    {R n : ℕ}
+    (x y : W0 R n → ℂ_[p]) :
+    leib_bil p (leib_cat R n) x y = truncMul x y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["CocycleProductRule"]
+    m2["Implications"]
+    m3["VertexStep"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[LeibnizRule.Basic](Basic.lean) · [LeibnizRule.CocycleProductRule](CocycleProductRule.lean) · [Assembly.Implications](../Assembly/Implications.lean) · [Assembly.VertexStep](../Assembly/VertexStep.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [LeibnizRule/Basic](Basic.lean) → [Assembly/Implications](../Assembly/Implications.lean) |
 | SenOperatorOnFunctions | 2 | [LeibnizRule/BilinearProductRule](BilinearProductRule.lean) → [FiniteFunctions/TensorProduct](../../SenOperatorOnFunctions/FiniteFunctions/TensorProduct.lean) |
 | IwasawaAlgebraModules | 1 | [LeibnizRule/EquivariantMap](EquivariantMap.lean) → [OpenSubgroups/AbelianizationKernel](../../IwasawaAlgebraModules/OpenSubgroups/AbelianizationKernel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Constan
 
 [CompatibleExponents/Main](Main.lean) → [ConstantBaseChange/FromChoice](../../Assembly/ConstantBaseChange/FromChoice.lean) → … 22 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L15) at line 15
+## Statement of `range_mul`
 
-~~~lean
-theorem localConclusionOfSource_of (hM : TameCoverOfLine.RootsMemTameExtension) : LocalConclusionOfSource := by
-~~~
+In this directory, [CompatibleExponents.FrobeniusPowerSelection](FrobeniusPowerSelection.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PrimePowerMinusOne.lean](PrimePowerMinusOne.lean#L72) at line 72
+- $( X : \mathsf{Src} \thinspace K )$
 
-~~~lean
-theorem not_dvd_pow_sub_one {p f m : ℕ} (hp : p.Prime) (hf : 1 ≤ f) (hm : 1 ≤ m) :
-~~~
+- $\lbrace x \thinspace y : K \rbrace$
+
+- $( \mathsf{hx} : x \in \mathsf{Set} . \mathsf{range} \thinspace ( \mathsf{algebraMap} \thinspace X . k \thinspace K ) )$
+
+- $( \mathsf{hy} : y \in \mathsf{Set} . \mathsf{range} \thinspace ( \mathsf{algebraMap} \thinspace X . k \thinspace K ) )$
+
+The conclusion is
+
+$$
+x \cdot y \in \mathsf{Set} . \mathsf{range} \thinspace ( \mathsf{algebraMap} \thinspace X . k \thinspace K )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem range_mul
+    (X : Src K)
+    {x y : K}
+    (hx : x ∈ Set.range (algebraMap X.k K))
+    (hy : y ∈ Set.range (algebraMap X.k K)) :
+    x * y ∈ Set.range (algebraMap X.k K)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["FrobeniusPowerSelection"]
+    m2["Statements"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CompatibleExponents.Defs](Defs.lean) · [CompatibleExponents.FrobeniusPowerSelection](FrobeniusPowerSelection.lean) · [KummerReduction.Statements](../../Assembly/KummerReduction/Statements.lean) · [CompatibleExponents.Main](Main.lean)
 
 ## Files here
 
@@ -57,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GaloisCohomology | 2 | [CompatibleExponents/PrimePowerMinusOne](PrimePowerMinusOne.lean) → [CharacterPullback/ProductOfLinearFunctions](../../GaloisCohomology/CharacterPullback/ProductOfLinearFunctions.lean) |
 | Assembly | 1 | [CompatibleExponents/Main](Main.lean) → [ConstantBaseChange/FromChoice](../../Assembly/ConstantBaseChange/FromChoice.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

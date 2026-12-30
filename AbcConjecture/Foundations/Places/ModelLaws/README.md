@@ -16,17 +16,49 @@ One exit from this directory is [FeasibleSetCompactness](FeasibleSetCompactness.
 
 [ModelLaws/FeasibleSetCompactness](FeasibleSetCompactness.lean) → [AlphabetModels/Model](../AlphabetModels/Model.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FeasibleSetCompactness.lean](FeasibleSetCompactness.lean#L37) at line 37
+## Statement of `F_zero`
 
-~~~lean
-theorem star_of_tendsto_error {I : Type*} {l : Filter I} [l.NeBot] {β₀ : κ → ℝ} {J : I → (κ → ℝ) → ℝ}
-~~~
+In this directory, [ModelLaws.JointNormality](JointNormality.lean#L82) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IndependentJoin.lean](IndependentJoin.lean#L19) at line 19
+- $( h_{0} : Q \thinspace \mathbf{N1} . \mathsf{zero} )$
 
-~~~lean
-theorem joinDegree_box_of_indep (hm : M.mass = 1) (hv : HasUnits v) (h : M.Indep 𝒲 𝒲') (c : PP.Closed 𝒲)
-~~~
+Here $\mathbf{N1}$ denotes `LeveledPartitionParty`.
+
+The conclusion is
+
+$$
+F \thinspace \mathbf{N1} . \mathsf{zero} = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem F_zero
+    (h₀ : Q LeveledPartitionParty.zero) :
+    F LeveledPartitionParty.zero = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Variable<br/>FiltrationCalculus"]
+    m1["JointNormality"]
+    m2["Quadrant"]
+    m3["NormalLaws"]
+    m4["Model"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Places.VariableFiltrationCalculus](../VariableFiltrationCalculus.lean) · [ModelLaws.JointNormality](JointNormality.lean) · [Probability.Quadrant](../../Preliminaries/Probability/Quadrant.lean) · [BitsToNames.NormalLaws](../BitsToNames/NormalLaws.lean) · [AlphabetModels.Model](../AlphabetModels/Model.lean)
 
 ## Files here
 
@@ -57,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AlphabetModels | 3 | [ModelLaws/FeasibleSetCompactness](FeasibleSetCompactness.lean) → [AlphabetModels/Model](../AlphabetModels/Model.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

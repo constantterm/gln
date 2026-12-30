@@ -16,17 +16,47 @@ One exit from this directory is [LineBundles/JacobianExistenceOfFiniteBySections
 
 [LineBundles/JacobianExistenceOfFiniteBySections](LineBundles/JacobianExistenceOfFiniteBySections.lean) → [AbelianVarieties/MultiplicationOnCohomology](../../../../Results/AllFields/AbelianVarieties/MultiplicationOnCohomology.lean) → [AbelianVarieties/Main](../../../../Results/AllFields/AbelianVarieties/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LineBundles/JacobianExistenceOfFiniteBySections.lean](LineBundles/JacobianExistenceOfFiniteBySections.lean#L2129) at line 2129
+## Statement of `exists_inv`
 
-~~~lean
-theorem GoodReductionJacobian.AbelianSchemePropertyBundle.exists_isInvertible_finiteBySections
-~~~
+In this subtree, [NeronModels.JacobianAffineNeighbourhoodOfFibreDenseOpen](NeronModels/JacobianAffineNeighbourhoodOfFibreDenseOpen.lean#L746) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AbelianSchemes/JacobianPullback.lean](AbelianSchemes/JacobianPullback.lean#L139) at line 139
+- $( r : R )$
 
-~~~lean
-theorem GoodReductionJacobian.AbelianSchemePropertyBundle.of_isPullback
-~~~
+The conclusion is
+
+$$
+\exists r^{\prime} : R , s \thinspace r^{\prime} = t \thinspace r \land t \thinspace r^{\prime} = s \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_inv
+    (r : R) :
+    ∃ r' : R, s r' = t r ∧ t r' = s r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RelativeGroupLaw"]
+    m1["JacobianAffineNeighbourhood<br/>OfFibreDenseOpen"]
+    m2["OpenCommand"]
+    m3["FiniteLocallyFree<br/>QuotientBaseChange"]
+    m4["JacobianAffine<br/>NeighbourhoodHenselian"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AbelianSchemes.RelativeGroupLaw](../../Definitions/AbelianSchemes/RelativeGroupLaw.lean) · [NeronModels.JacobianAffineNeighbourhoodOfFibreDenseOpen](NeronModels/JacobianAffineNeighbourhoodOfFibreDenseOpen.lean) · [Proofs.OpenCommand](../../Proofs/OpenCommand.lean) · [Morphisms.FiniteLocallyFreeQuotientBaseChange](../Schemes/Morphisms/FiniteLocallyFreeQuotientBaseChange.lean) · [NeronModels.JacobianAffineNeighbourhoodHenselian](NeronModels/JacobianAffineNeighbourhoodHenselian.lean)
 
 ## Subdirectories
 
@@ -89,5 +119,3 @@ theorem GoodReductionJacobian.AbelianSchemePropertyBundle.of_isPullback
 | ModuliSpaces | 53 | [FramedPolarised/IsoOfProjectiveEmbedding](FramedPolarised/IsoOfProjectiveEmbedding.lean) → [PolarisedAbelianSchemes/ThetaModuliQuasiProjective](../ModuliSpaces/PolarisedAbelianSchemes/ThetaModuliQuasiProjective.lean) |
 | Results | 40 | [LineBundles/JacobianExistenceOfFiniteBySections](LineBundles/JacobianExistenceOfFiniteBySections.lean) → [AbelianVarieties/MultiplicationOnCohomology](../../../../Results/AllFields/AbelianVarieties/MultiplicationOnCohomology.lean) |
 | Schemes | 24 | [AbelianSchemes/RationalMapExtension](AbelianSchemes/RationalMapExtension.lean) → [AlgebraicGroupStructure/JacobianQuasiRetractionOntoProperSubgroup](../Schemes/AlgebraicGroupStructure/JacobianQuasiRetractionOntoProperSubgroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Conclusion](Conclusion.lean), imported by [Anab
 
 [Motives/Conclusion](Conclusion.lean) → [ProPReciprocityLaw/Main](../Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Conclusion.lean](Conclusion.lean#L15) at line 15
+## Statement of `deck_eq_one`
 
-~~~lean
-theorem globalMembersAreParts_holds {p : ℕ} [Fact p.Prime] (hp : p ≠ 2) : GlobalMembersAreParts p :=
-~~~
+In this directory, [Motives.CurveMembersJacobian](CurveMembersJacobian.lean#L102) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L26) at line 26
+- $( \delta : P )$
 
-~~~lean
-theorem globalMembersAreParts (tate : AxSenTate p) (approximation : Approximation)
-~~~
+The conclusion is
+
+$$
+\mathsf{deck} \thinspace C \thinspace U \thinspace \delta = 1 \leftrightarrow \delta \in U . \mathsf{toSubgroup}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deck_eq_one
+    (δ : P) :
+    deck C U δ = 1 ↔ δ ∈ U.toSubgroup
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Steps"]
+    m1["CurveMembersJacobian"]
+    m2["CurveMembersKummer"]
+    m3["CurveMembersRosati"]
+    m4["CurveMembers"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Motives.Steps](Steps.lean) · [Motives.CurveMembersJacobian](CurveMembersJacobian.lean) · [Motives.CurveMembersKummer](CurveMembersKummer.lean) · [Motives.CurveMembersRosati](CurveMembersRosati.lean) · [Motives.CurveMembers](CurveMembers.lean)
 
 ## Subdirectories
 
@@ -101,5 +131,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Family | 3 | [Motives/Countable](Countable.lean) → [Varieties/Frames](../Family/Varieties/Frames.lean) |
 | Index | 3 | [Motives/Countable](Countable.lean) → [Data/Factors](../Index/Data/Factors.lean) |
 | Count | 2 | [Motives/Defs](Defs.lean) → [Members/Steps](../Count/Members/Steps.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [PadicSection/Ind
 
 [MooreUniqueness/Main](Main.lean) → [Index/HilbertWild](../../../PadicSection/Index/HilbertWild.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L63) at line 63
+## Statement of `steinberg_apply_one_sub`
 
-~~~lean
-theorem moore_of (h : ExistsFiltration p) : MooreSteinbergUniqueness p := by
-~~~
+In this directory, [MooreUniqueness.SteinbergIdentity](SteinbergIdentity.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GradedPairingKey.lean](GradedPairingKey.lean#L77) at line 77
+- $( \mathsf{hb} : \mathsf{Steinberg} \thinspace p \thinspace b )$
 
-~~~lean
-theorem one_sub_not_mem_unitFiltration_succ (hp : Odd p) (hb : Steinberg p b) (F : Fil p K ρ e ζ) {om : UnitsModPowers K p}
-~~~
+- $( x : K )$
+
+The conclusion is
+
+$$
+b \thinspace ( \mathsf{cl} \thinspace p \thinspace x ) \thinspace ( \mathsf{cl} \thinspace p \thinspace ( 1 - x ) ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem steinberg_apply_one_sub
+    (hb : Steinberg p b)
+    (x : K) :
+    b (cl p x) (cl p (1 - x)) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["SteinbergIdentity"]
+    m2["Vanishing"]
+    m3["Orthogonality"]
+    m4["GradedPairingKey"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[SteinbergSymbols.Basic](../Basic.lean) · [MooreUniqueness.SteinbergIdentity](SteinbergIdentity.lean) · [MooreUniqueness.Vanishing](Vanishing.lean) · [CupProductNonvanishing.Orthogonality](../CupProductNonvanishing/Orthogonality.lean) · [MooreUniqueness.GradedPairingKey](GradedPairingKey.lean)
 
 ## Files here
 
@@ -54,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PadicSection | 1 | [MooreUniqueness/Main](Main.lean) → [Index/HilbertWild](../../../PadicSection/Index/HilbertWild.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

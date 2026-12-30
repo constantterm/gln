@@ -16,17 +16,53 @@ One exit from this directory is [ConstantExtension](ConstantExtension.lean), imp
 
 [Curves/ConstantExtension](ConstantExtension.lean) → [Layers/BaseChange](../../../ReciprocityLaw/Layers/BaseChange.lean) → [ReciprocityLaw/Main](../../../ReciprocityLaw/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConstantExtension.lean](ConstantExtension.lean#L86) at line 86
+## Statement of `place_exists_valuation_sub_algebraMap_lt_one`
 
-~~~lean
-theorem algebraicallyClosed_in_constantExtension {Ω Ω' : Type} [Field Ω] [Algebra M Ω] [Algebra.IsAlgebraic M Ω] [Field Ω'] (u : Ω →+* Ω') (j : AdjoinRoot (constExtMinpoly k k' M) →+* Ω')
-~~~
+In this directory, [Curves.ArchimedeanValuation](ArchimedeanValuation.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SystemsOfRoots.lean](SystemsOfRoots.lean#L82) at line 82
+- $( V : \mathsf{Place} \thinspace k \thinspace Z )$
 
-~~~lean
-theorem rootSystem_pow_padic_unit {k : Type} [Field k] {ε : ℕ → k} (h : Eps p ε) (w : ℤ_[p]ˣ) : Eps p fun e => ε e ^ (PadicInt.toZModPow e (w : ℤ_[p])).val := fun e => by
-~~~
+- $\lbrace g \rbrace$
+
+- $( m : g \in V . 1 )$
+
+The conclusion is
+
+$$
+\exists c , V . 1 . \mathsf{valuation} \thinspace ( g - \mathsf{algebraMap} \thinspace k \thinspace Z \thinspace c ) \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem place_exists_valuation_sub_algebraMap_lt_one
+    (V : Place k Z)
+    {g}
+    (m : g ∈ V.1) :
+    ∃ c, V.1.valuation (g - algebraMap k Z c) < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NoInertia"]
+    m1["ArchimedeanValuation"]
+    m2["CanonicalGenerators"]
+    m3["ConstantReduction"]
+    m4["GenusUniqueness"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Curves.NoInertia](NoInertia.lean) · [Curves.ArchimedeanValuation](ArchimedeanValuation.lean) · [KummerTheory.CanonicalGenerators](../../../AbsoluteGrothendieckConjecture/ProPCurveGroup/KummerTheory/CanonicalGenerators.lean) · [Curves.ConstantReduction](ConstantReduction.lean) · [Covers.GenusUniqueness](../../OrbifoldSurfaceGroups/Covers/GenusUniqueness.lean)
 
 ## Files here
 
@@ -71,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MarkedGroups | 4 | [Curves/ConstantExtension](ConstantExtension.lean) → [InertiaAndFiniteOrbits/ClosureOfConstants](../../MarkedGroups/InertiaAndFiniteOrbits/ClosureOfConstants.lean) |
 | PuncturedLine | 3 | [Curves/ConstantExtension](ConstantExtension.lean) → [PuncturedLine/CurveOverClosedSubgroup](../PuncturedLine/CurveOverClosedSubgroup.lean) |
 | AbsoluteProP | 2 | [Curves/SystemsOfRoots](SystemsOfRoots.lean) → [AbsoluteProP/FunctionFieldOverItself](../../AbsoluteProP/FunctionFieldOverItself.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

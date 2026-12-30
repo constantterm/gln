@@ -16,17 +16,54 @@ One exit from this directory is [EulerProductMonomials](EulerProductMonomials.le
 
 [LSeries/EulerProductMonomials](EulerProductMonomials.lean) → [HeckeLFunction/EulerProduct](../HeckeLFunction/EulerProduct.lean) → … 10 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [EulerProductMonomials.lean](EulerProductMonomials.lean#L89) at line 89
+## Statement of `mulAtProductLevel_apply`
 
-~~~lean
-theorem hasProd_tsum_expMonomial (a : ι → ℂ) (h : Summable fun f => ‖expMonomial a f‖) :
-~~~
+In this directory, [LSeries.DirichletCharacter](DirichletCharacter.lean#L16) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DirichletCharacter.lean](DirichletCharacter.lean#L36) at line 36
+- $\lbrace q_{1} \thinspace q : \mathbb{N} \rbrace$
 
-~~~lean
-lemma apply_eq_of_mulAtProductLevel_eq_one {q₁ q : ℕ} {χ₁ : DirichletCharacter ℂ q₁} {χ : DirichletCharacter ℂ q}
-~~~
+- $( \chi_{1} : \mathbf{N1} \thinspace \mathbb{C} \thinspace q_{1} )$
+
+- $( \chi : \mathbf{N1} \thinspace \mathbb{C} \thinspace q )$
+
+- $( n : \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `DirichletCharacter`, $\mathbf{N2}$ denotes `mulAtProductLevel`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace \chi_{1} \thinspace \chi \thinspace n = \chi_{1} \thinspace n \cdot \chi \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mulAtProductLevel_apply
+    {q₁ q : ℕ}
+    (χ₁ : DirichletCharacter ℂ q₁)
+    (χ : DirichletCharacter ℂ q)
+    (n : ℕ) :
+    mulAtProductLevel χ₁ χ n = χ₁ n * χ n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DirichletCharacter"]
+    m1["Basic"]
+    m2["OfRayCharacter"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[LSeries.DirichletCharacter](DirichletCharacter.lean) · [HeckeCharacter.Basic](../HeckeCharacter/Basic.lean) · [HeckeCharacter.OfRayCharacter](../HeckeCharacter/OfRayCharacter.lean)
 
 ## Files here
 
@@ -54,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClassFieldTheory | 1 | [LSeries/EulerProductMonomials](EulerProductMonomials.lean) → [RayLSeries/EulerProduct](../ClassFieldTheory/RayLSeries/EulerProduct.lean) |
 | HeckeCharacter | 1 | [LSeries/DirichletCharacter](DirichletCharacter.lean) → [HeckeCharacter/Basic](../HeckeCharacter/Basic.lean) |
 | HeckeLFunction | 1 | [LSeries/EulerProductMonomials](EulerProductMonomials.lean) → [HeckeLFunction/EulerProduct](../HeckeLFunction/EulerProduct.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

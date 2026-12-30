@@ -16,17 +16,47 @@ One exit from this directory is [Models](Models.lean), imported by [AutomorphicF
 
 [AdmissibleFields/Models](Models.lean) → [Parameters/TemperedInfinitePlace](../../AutomorphicForms/Parameters/TemperedInfinitePlace.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Models.lean](Models.lean#L186) at line 186
+## Statement of `conjMem`
 
-~~~lean
-theorem models : Models :=
-~~~
+In this directory, [AdmissibleFields.SolubleTowers](SolubleTowers.lean#L64) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Composites.lean](Composites.lean#L82) at line 82
+- $( x : F )$
 
-~~~lean
-theorem mackeyAdm : CuspidalityInputs → AdjunctionInExtensions → AdmissibleTransfers → CompositeAdmissible₂ → Mackey → MackeyAdm := by
-~~~
+The conclusion is
+
+$$
+\exists y : F , \mathsf{algebraMap} \thinspace F \thinspace L \thinspace y = \mathsf{IsCMField} . \mathsf{complexConj} \thinspace L \thinspace ( \mathsf{algebraMap} \thinspace F \thinspace L \thinspace x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conjMem
+    (x : F) :
+    ∃ y : F, algebraMap F L y = IsCMField.complexConj L (algebraMap F L x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PrimeBaseChange"]
+    m1["SolubleTowers"]
+    m2["ArtinKernels"]
+    m3["Fibres"]
+    m4["InductionMatching"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Cuspidality.PrimeBaseChange](../../Statements/Cuspidality/PrimeBaseChange.lean) · [AdmissibleFields.SolubleTowers](SolubleTowers.lean) · [AdmissibleFields.ArtinKernels](../../AutomorphicForms/AdmissibleFields/ArtinKernels.lean) · [Places.Fibres](../Places/Fibres.lean) · [ArtinFamilies.InductionMatching](../../GaloisRepresentations/ArtinFamilies/InductionMatching.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 2 | [AdmissibleFields/Composites](Composites.lean) → [ArtinFamilies/InductionMatching](../../GaloisRepresentations/ArtinFamilies/InductionMatching.lean) |
 | LFunctions | 2 | [AdmissibleFields/Models](Models.lean) → [ArtinLFunctions/AbsoluteValueCharacter](../../LFunctions/ArtinLFunctions/AbsoluteValueCharacter.lean) |
 | AdmissibleClasses | 1 | [AdmissibleFields/Composites](Composites.lean) → [CuspidalityCriteria/Mackey](../../../AdmissibleClasses/CuspidalityCriteria/Mackey.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

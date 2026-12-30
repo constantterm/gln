@@ -16,17 +16,49 @@ One exit from this directory is [SupportResidue](SupportResidue.lean), imported 
 
 [Residues/SupportResidue](SupportResidue.lean) → [PolarParts/AnnulusResidue](../PolarParts/AnnulusResidue.lean) → … 16 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SupportResidue.lean](SupportResidue.lean#L131) at line 131
+## Statement of `ne0`
 
-~~~lean
-theorem residue {U : Unif p K} (hL : L.IsShift U) (hu : ∀ u : K, ‖u‖ = 1 → ∀ x, L.D.rad (u • x) = L.D.rad x)
-~~~
+In this directory, [Residues.Torus](Torus.lean#L27) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Torus.lean](Torus.lean#L190) at line 190
+- $\lbrace F : D . \mathsf{hol} \rbrace$
 
-~~~lean
-lemma tendsto_sub {l : Filter κ} {x y : κ → X} {r : ℝ} (r1 : r < 1) (hx : ∀ᶠ s in l, D.rad (x s) ≤ r) (hy : ∀ᶠ s in l, D.rad (y s) ≤ r)
-~~~
+The conclusion is
+
+$$
+F \ne 0 \leftrightarrow F . 1 \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma ne0
+    {F : D.hol} :
+    F ≠ 0 ↔ F.1 ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ResidueSymbols"]
+    m1["Torus"]
+    m2["Main"]
+    m3["Zeros"]
+    m4["Annulus"]
+    m5["Power"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Residues.ResidueSymbols](ResidueSymbols.lean) · [Residues.Torus](Torus.lean) · [Fractions.Main](../Fractions/Main.lean) · [Fractions.Zeros](../Fractions/Zeros.lean) · [Residues.Annulus](Annulus.lean) · [LubinTateCovers.Power](../../Zeta/FlippedTypes/LubinTateCovers/Power.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LinearMethod | 1 | [Residues/Torus](Torus.lean) → [BoundaryVectors/CauchyGeometricSeries](../../../LinearMethod/BoundaryVectors/CauchyGeometricSeries.lean) |
 | PolarParts | 1 | [Residues/SupportResidue](SupportResidue.lean) → [PolarParts/AnnulusResidue](../PolarParts/AnnulusResidue.lean) |
 | Zeta | 1 | [Residues/Torus](Torus.lean) → [LubinTateCovers/Power](../../Zeta/FlippedTypes/LubinTateCovers/Power.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

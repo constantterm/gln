@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Plan
 
 [SortingNetworks/Main](Main.lean) → [PlanarCrossing/Main](../Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L78) at line 78
+## Statement of `axis_sense_le`
 
-~~~lean
-theorem sortClaim : SortClaim := by
-~~~
+In this directory, [SortingNetworks.Main](Main.lean#L24) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RoutingMachine.lean](RoutingMachine.lean#L185) at line 185
+- $( H \thinspace m : \mathbb{N} )$
 
-~~~lean
-theorem value_deliver (hh : 0 < h) (hR : 2 * (h + β) ^ 2 + 2 ≤ R) (hs : ∀ u a j, M.send u a j < 2 ^ s)
-~~~
+The conclusion is
+
+$$
+\mathsf{axis} \thinspace H \thinspace m \le H \land \mathsf{sense} \thinspace H \thinspace m \le H
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma axis_sense_le
+    (H m : ℕ) :
+    axis H m ≤ H ∧ sense H m ≤ H
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RoutingMachine"]
+    m1["SortingNetworks.Main"]
+    m2["Part01"]
+    m3["PlanarCrossing.Main"]
+    m4["MachinesExponentZero"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[SortingNetworks.RoutingMachine](RoutingMachine.lean) · [SortingNetworks.Main](Main.lean) · [Circuit.Part01](../Circuit/Part01.lean) · [PlanarCrossing.Main](../Main.lean) · [WireCrossingDiagonalArgument.MachinesExponentZero](../../../Ramanujan/HardFields/WireCrossingDiagonalArgument/MachinesExponentZero.lean)
 
 ## Files here
 
@@ -55,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 1 | [SortingNetworks/Main](Main.lean) → [PlanarCrossing/Main](../Main.lean) |
 | Ramanujan | 1 | [SortingNetworks/Main](Main.lean) → [WireCrossingDiagonalArgument/MachinesExponentZero](../../../Ramanujan/HardFields/WireCrossingDiagonalArgument/MachinesExponentZero.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

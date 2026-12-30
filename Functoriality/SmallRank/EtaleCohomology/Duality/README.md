@@ -16,17 +16,51 @@ One exit from this directory is [AffineSpaceOverLine](AffineSpaceOverLine.lean),
 
 [Duality/AffineSpaceOverLine](AffineSpaceOverLine.lean) → [Mixed/Semipurity](../../../../Results/Clauses/EtaleCohomology/Mixed/Semipurity.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AffineSpaceOverLine.lean](AffineSpaceOverLine.lean#L408) at line 408
+## Statement of `id_zero`
 
-~~~lean
-theorem weakLefschetzOfVanishing_of_finiteness (hT : TensorDataExists Λ) (hCD : ConstructibleComplexCalculus Λ) (hB : StBasic Λ) (hC : StCover Λ) (hS : ClosedPointSupportedSheaves Λ) (hN : Constructible…
-~~~
+In this directory, [Duality.DualityCalculus](DualityCalculus.lean#L391) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConstructibleSheavesPerfectPairings.lean](ConstructibleSheavesPerfectPairings.lean#L1297) at line 1297
+- $\lbrace K : D \thinspace \Lambda \thinspace X \rbrace$
 
-~~~lean
-theorem cons_ext (S : ShortComplex (Sh Λ X)) (hS : S.Exact) (h1 : Cons S.X₁) (h3 : Cons S.X₃) (hg : Epi S.g) : Cons S.X₂ := by
-~~~
+Here $\mathbf{N1}$ denotes `DerivedArrowOver`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathsf{id} \thinspace K = 0 \leftrightarrow \mathsf{IsZero} \thinspace K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem id_zero
+    {K : D Λ X} :
+    DerivedArrowOver.id K = 0 ↔ IsZero K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConstructibleSheaves<br/>PerfectPairings"]
+    m1["DualityCalculus"]
+    m2["ArrowCalculus"]
+    m3["ProjectiveSpace"]
+    m4["AffineSpaceOverLine"]
+    m5["FinitePushforward<br/>RightAdjoint"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Duality.ConstructibleSheavesPerfectPairings](ConstructibleSheavesPerfectPairings.lean) · [Duality.DualityCalculus](DualityCalculus.lean) · [Foundations.ArrowCalculus](../Foundations/ArrowCalculus.lean) · [ProperBaseChange.ProjectiveSpace](../ProperBaseChange/ProjectiveSpace.lean) · [Duality.AffineSpaceOverLine](AffineSpaceOverLine.lean) · [Duality.FinitePushforwardRightAdjoint](FinitePushforwardRightAdjoint.lean)
 
 ## Files here
 
@@ -71,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Schemes | 3 | [Duality/CorrespondenceSpecialisation](CorrespondenceSpecialisation.lean) → [ProjectiveSpace/ProjectiveLineGluing](../../Schemes/ProjectiveSpace/ProjectiveLineGluing.lean) |
 | Assembly | 2 | [Duality/Main](Main.lean) → [VanishingBelowMiddleDegree/FromComparison](../../Assembly/VanishingBelowMiddleDegree/FromComparison.lean) |
 | HeckeOperatorsOnStrata | 2 | [Duality/VanishingOffSmallClosed](VanishingOffSmallClosed.lean) → [HeckeOperatorsOnStrata/FullLocalisation](../HeckeOperatorsOnStrata/FullLocalisation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

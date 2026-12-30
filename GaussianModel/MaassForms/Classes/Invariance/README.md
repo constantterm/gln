@@ -16,17 +16,44 @@ One exit from this directory is [EffectiveClasses](EffectiveClasses.lean), impor
 
 [Invariance/EffectiveClasses](EffectiveClasses.lean) → [ProductOfSurfaces/FamilyMaps](../../../RankTwo/HybridCorrelationCriterion/ProductOfSurfaces/FamilyMaps.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EffectiveClasses.lean](EffectiveClasses.lean#L113) at line 113
+## Statement of `source_sys_eq_bot`
 
-~~~lean
-theorem eventually_effective (ξ : 𝓕.Cl) : ∀ᶠ t : ℝ in atTop, Effective (t • 𝓕.rulings - ξ) := by
-~~~
+In this directory, [Invariance.SubsystemExcess](SubsystemExcess.lean#L104) gives the following theorem. Section variables and instances remain in scope.
 
-From [VolumeLowerBound.lean](VolumeLowerBound.lean#L148) at line 148
+The conclusion is
 
-~~~lean
-theorem eq_of_pow_eq {g : (∀ n, Sys (Ω n)) → 𝓖.Cl} (mul : ∀ {X Y}, 𝓕.Rational X → 𝓕.Rational Y → g (X * Y) = g X + g Y) (L : 𝓕.Chow →ₗ[ℝ] ℝ) (L' : 𝓖.Chow →ₗ[ℝ] ℝ)
-~~~
+$$
+( \mathsf{sys} \thinspace N \thinspace A ) . \mathsf{source} = \bot \leftrightarrow N = \bot
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem source_sys_eq_bot :
+    (sys N A).source = ⊥ ↔ N = ⊥
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SiteRelations"]
+    m1["SubsystemExcess"]
+    m2["Map"]
+    m3["Main"]
+    m4["CellImages"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[RichFields.SiteRelations](../../RichFields/SiteRelations.lean) · [Invariance.SubsystemExcess](SubsystemExcess.lean) · [Hull.Map](../../Variety/Hull/Map.lean) · [StableHull.Main](../../Variety/StableHull/Main.lean) · [Invariance.CellImages](CellImages.lean)
 
 ## Files here
 
@@ -65,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankTwo | 2 | [Invariance/EffectiveClasses](EffectiveClasses.lean) → [ProductOfSurfaces/FamilyMaps](../../../RankTwo/HybridCorrelationCriterion/ProductOfSurfaces/FamilyMaps.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

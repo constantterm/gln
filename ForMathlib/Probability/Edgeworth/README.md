@@ -16,17 +16,45 @@ One exit from this directory is [Proof/FejerKernel](Proof/FejerKernel.lean), imp
 
 [Proof/FejerKernel](Proof/FejerKernel.lean) → [PrimeNumberTheorem/Tauberian](../../NumberTheory/PrimeNumberTheorem/Tauberian.lean) → … 9 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Proof/FejerKernel.lean](Proof/FejerKernel.lean#L113) at line 113
+## Statement of `fejerKernel_nonneg`
 
-~~~lean
-lemma abs_le_of_smoothed_le : ∃ C : ℝ, 0 ≤ C ∧ ∀ (D : ℝ → ℝ) (m T Δ b : ℝ), Measurable D → (∀ x, |D x| ≤ b) →
-~~~
+In this subtree, [Proof.FejerKernel](Proof/FejerKernel.lean#L10) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L7) at line 7
+- $( u : \mathbb{R} )$
 
-~~~lean
-noncomputable def expansion (a κ x : ℝ) : ℝ :=
-~~~
+The conclusion is
+
+$$
+0 \le \mathsf{fejerKernel} \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma fejerKernel_nonneg
+    (u : ℝ) :
+    0 ≤ fejerKernel u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["FejerKernel"]
+    m2["Tauberian"]
+    m3["WienerIkehara"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Proof.Basic](Proof/Basic.lean) · [Proof.FejerKernel](Proof/FejerKernel.lean) · [PrimeNumberTheorem.Tauberian](../../NumberTheory/PrimeNumberTheorem/Tauberian.lean) · [PrimeNumberTheorem.WienerIkehara](../../NumberTheory/PrimeNumberTheorem/WienerIkehara.lean)
 
 ## Subdirectories
 
@@ -58,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | NumberTheory | 1 | [Proof/FejerKernel](Proof/FejerKernel.lean) → [PrimeNumberTheorem/Tauberian](../../NumberTheory/PrimeNumberTheorem/Tauberian.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [LocalParameters/Main](Main.lean) → [ConductorBounds/StepBound](../../../SolubleLayers/AutomorphicForms/ConductorBounds/StepBound.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `ps_zero`
 
-~~~lean
-theorem ArtinGalois.ComparisonReductions.nComp_holds : ArtinGalois.ComparisonReductions.NComp := by
-~~~
+In this directory, [LocalParameters.WeilDeligneIsomorphisms](WeilDeligneIsomorphisms.lean#L102) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ParameterUniqueness.lean](ParameterUniqueness.lean#L22) at line 22
+- $( a : \mathsf{Multiset} \thinspace \mathbb{C} )$
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.GammaParameterGeneric.gamPar4_holds : ArtinGalois.AutomorphicHeckeAnalysis.GammaParameterGeneric.GamPar4 := by
-~~~
+The conclusion is
+
+$$
+\mathsf{ArtinGalois} . \mathsf{Pair} . \mathsf{ps} \thinspace a \thinspace 0 = a . \mathsf{card}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ps_zero
+    (a : Multiset ℂ) :
+    ArtinGalois.Pair.ps a 0 = a.card
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GenericityAndGamma"]
+    m1["WeilDeligneIsomorphisms"]
+    m2["ParameterUniqueness"]
+    m3["Part01"]
+    m4["Lemmas"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[LocalParameters.GenericityAndGamma](../../Statements/LocalParameters/GenericityAndGamma.lean) · [LocalParameters.WeilDeligneIsomorphisms](WeilDeligneIsomorphisms.lean) · [LocalParameters.ParameterUniqueness](ParameterUniqueness.lean) · [Assembly.Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) · [EpsilonFactors.Lemmas](../../../SolubleLayers/AutomorphicForms/EpsilonFactors/Lemmas.lean)
 
 ## Files here
 
@@ -73,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClassFieldTheory | 2 | [LocalParameters/Main](Main.lean) → [NormCharacter/Main](../../ClassFieldTheory/NormCharacter/Main.lean) |
 | Assembly | 1 | [LocalParameters/Main](Main.lean) → [InductionBaseChange/Main](../../Assembly/InductionBaseChange/Main.lean) |
 | CyclicBaseChange | 1 | [LocalParameters/WeilDeligneBasics](WeilDeligneBasics.lean) → [CyclicBaseChange/IsobaricSums](../CyclicBaseChange/IsobaricSums.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

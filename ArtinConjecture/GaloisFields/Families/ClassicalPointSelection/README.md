@@ -16,17 +16,51 @@ One exit from this directory is [FrobeniusPolynomial](FrobeniusPolynomial.lean),
 
 [ClassicalPointSelection/FrobeniusPolynomial](FrobeniusPolynomial.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FrobeniusPolynomial.lean](FrobeniusPolynomial.lean#L87) at line 87
+## Statement of `nu_fst`
 
-~~~lean
-theorem ArtinGalois.Fam.CharacterContinuity.pAxFrob_holds : ArtinGalois.Fam.CharacterContinuity.PAxFrob := by
-~~~
+In this directory, [ClassicalPointSelection.Selection](Selection.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Continuity.lean](Continuity.lean#L10) at line 10
+- $\lbrace D \thinspace D^{\prime} : \mathsf{Datum} \thinspace B \rbrace$
 
-~~~lean
-theorem ArtinGalois.Fam.CharacterContinuity.n_lim_holds : ArtinGalois.Fam.CharacterContinuity.N_lim := by
-~~~
+- $( L : \mathsf{DatumLiesOver} \thinspace D \thinspace D^{\prime} )$
+
+- $( g : \mathsf{WeightGroup} \thinspace D^{\prime} \times \mathsf{Dg} \thinspace D^{\prime} )$
+
+The conclusion is
+
+$$
+( L . \nu \thinspace g ) . 1 = ( L . \nu \thinspace ( g . 1 , 1 ) ) . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nu_fst
+    {D D' : Datum B}
+    (L : DatumLiesOver D D')
+    (g : WeightGroup D' × Dg D') :
+    (L.ν g).1 = (L.ν (g.1, 1)).1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteOrderCharacter"]
+    m1["Selection"]
+    m2["IntegralExtension"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ClassicalPointSelection.FiniteOrderCharacter](FiniteOrderCharacter.lean) · [ClassicalPointSelection.Selection](Selection.lean) · [ClassicalPointSelection.IntegralExtension](IntegralExtension.lean) · [ClassicalPointSelection.Main](Main.lean)
 
 ## Files here
 
@@ -69,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CyclicExtension | 3 | [ClassicalPointSelection/Statement](Statement.lean) → [CyclicExtension/Assembly](../CyclicExtension/Assembly.lean) |
 | Statements | 2 | [ClassicalPointSelection/ContinuityStatement](ContinuityStatement.lean) → [FamilyAssembly/SecondHypotheses](../../Statements/FamilyAssembly/SecondHypotheses.lean) |
 | GermDescent | 1 | [ClassicalPointSelection/FrobeniusPolynomial](FrobeniusPolynomial.lean) → [GermDescent/IsobaricAtOrigin](../GermDescent/IsobaricAtOrigin.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

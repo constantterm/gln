@@ -16,17 +16,49 @@ One exit from this directory is [UnitsStep](UnitsStep.lean), imported by [Eisens
 
 [Conormal/UnitsStep](UnitsStep.lean) → [Ladder/NuConjugation](../../Ladder/NuConjugation.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [UnitsStep.lean](UnitsStep.lean#L183) at line 183
+## Statement of `nm_mem_U0_iff`
 
-~~~lean
-theorem act_ne (hg : ψ g = 1) (ha : a ∈ S'.U) (k : S.kummerClass (nm h a) = ψ) : act h g a ≠ a := fun fix => by
-~~~
+In this directory, [Conormal.UnitsStep](UnitsStep.lean#L167) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Assembly.lean](Assembly.lean#L84) at line 84
+- $( \mathsf{ha} : a \in S^{\prime} . U )$
 
-~~~lean
-theorem nonempty_top (fam : σ.Family b) (V : StepUnits h) : Nonempty (Top fam V) := by
-~~~
+The conclusion is
+
+$$
+\mathsf{nm} \thinspace h \thinspace a \in S . U_{0} \leftrightarrow a \in S^{\prime} . U_{0}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nm_mem_U0_iff
+    (ha : a ∈ S'.U) :
+    nm h a ∈ S.U₀ ↔ a ∈ S'.U₀
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnitsCyclicAlgebra"]
+    m1["UnitsStep"]
+    m2["UnitsKummer"]
+    m3["Statement"]
+    m4["Units"]
+    m5["NuConjugation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Conormal.UnitsCyclicAlgebra](UnitsCyclicAlgebra.lean) · [Conormal.UnitsStep](UnitsStep.lean) · [Conormal.UnitsKummer](UnitsKummer.lean) · [Main.Statement](../../../BaseChange/Main/Statement.lean) · [Conormal.Units](Units.lean) · [Ladder.NuConjugation](../../Ladder/NuConjugation.lean)
 
 ## Files here
 
@@ -83,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Ladder | 2 | [Conormal/UnitsStep](UnitsStep.lean) → [Ladder/NuConjugation](../../Ladder/NuConjugation.lean) |
 | AllFieldsProofs | 1 | [Conormal/RestrictionAlgebra](RestrictionAlgebra.lean) → [TameLift/DeepPrimeLift](../../../../AllFieldsProofs/Selmer/TameLift/DeepPrimeLift.lean) |
 | EveryField | 1 | [Conormal/RestrictionAbove](RestrictionAbove.lean) → [Sheet/XiMeasure](../../../EveryField/BlockStep/Sheet/XiMeasure.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

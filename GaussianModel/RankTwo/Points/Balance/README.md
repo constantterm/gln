@@ -16,17 +16,49 @@ One exit from this directory is [Frames/Main](Frames/Main.lean), imported by [Ne
 
 [Frames/Main](Frames/Main.lean) → [Limit/Main](../../Lift/NearModule/Limit/Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Frames/Main.lean](Frames/Main.lean#L72) at line 72
+## Statement of `mem_opImage`
 
-~~~lean
-theorem Far.Embeds.poised (e : F.Embeds R f) (h : (F.sample R f).IsGeneric F.w) (c : F.Carries Γ) (fill : Grid.BlocksFill G (Blocks.plainMember F Y.toRules))
-~~~
+In this directory, [Balance.NewtonInterpolation](NewtonInterpolation.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Exponents.lean](Exponents.lean#L90) at line 90
+- $\lbrace y \rbrace$
 
-~~~lean
-theorem FiniteDegrees.share (s) (J : Samp F.K.Res F.Pt) (i : J.IsSub (((F.sample R f).plain s).map red)) : F.IsPlanar fun z => 2 ^ s.card * J.rank z := by
-~~~
+The conclusion is
+
+$$
+y \in \mathsf{opImage} \thinspace f \thinspace Y \leftrightarrow \exists x \in Y , \mathsf{app} \thinspace f \thinspace x = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_opImage
+    {y} :
+    y ∈ opImage f Y ↔ ∃ x ∈ Y, app f x = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Length"]
+    m1["NewtonInterpolation"]
+    m2["ExplicitRing"]
+    m3["RandomNets"]
+    m4["Grids"]
+    m5["RowMaximumPrinciple"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[TensorProducts.Length](../../Foundations/TensorProducts/Length.lean) · [Balance.NewtonInterpolation](NewtonInterpolation.lean) · [Grid.ExplicitRing](../../MainComponent/Grid/ExplicitRing.lean) · [Balance.RandomNets](RandomNets.lean) · [Rows.Grids](../Rows/Grids.lean) · [Skew.RowMaximumPrinciple](../Skew/RowMaximumPrinciple.lean)
 
 ## Subdirectories
 
@@ -71,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Descent | 2 | [Frames/NarrowBases](Frames/NarrowBases.lean) → [AuxiliarySystems/FlatFrames](../../Descent/Sides/AuxiliarySystems/FlatFrames.lean) |
 | Leaf | 2 | [Frames/Main](Frames/Main.lean) → [Frames/Main](../../Leaf/ColumnBlocks/Frames/Main.lean) |
 | TypicalPrime.lean | 2 | [Balance/Exponents](Exponents.lean) → [Points/TypicalPrime](../TypicalPrime.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

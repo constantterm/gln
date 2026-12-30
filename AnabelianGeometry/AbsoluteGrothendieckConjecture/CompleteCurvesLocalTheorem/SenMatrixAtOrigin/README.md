@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [SenMatrixAtOrigin/Main](Main.lean) → [CompleteCurvesLocalTheorem/Main](../Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `constantCoeff_shift_one_iA`
 
-~~~lean
-theorem senMatrixAtOrigin_of_senOperatorHypotheses (p : ℕ) [Fact p.Prime] (hB : SenOperatorHypotheses p) : Org_Cut p := by
-~~~
+In this directory, [SenMatrixAtOrigin.ConstantTerms](ConstantTerms.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Idempotent.lean](Idempotent.lean#L38) at line 38
+- $\lbrace h : \mathbb{N} \rbrace$
 
-~~~lean
-theorem senMatrixAtOrigin_recovered_from_image (hn : X.P.n = 1) (hV : M.V = ⊤)
-~~~
+- $( f : \mathbf{N1} \thinspace p \thinspace h )$
+
+Here $\mathbf{N1}$ denotes `padicIntMvPowerSeries`, $\mathbf{N2}$ denotes `GaussFieldAbelConverse`.
+
+The conclusion is
+
+$$
+\mathsf{constantCoeff} \thinspace ( \mathsf{shift} \thinspace p \thinspace 1 \thinspace ( \mathsf{iA} \thinspace p \thinspace f ) ) = \mathbf{N2} . \mathsf{zc} \thinspace p \thinspace ( \mathsf{constantCoeff} \thinspace f )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem constantCoeff_shift_one_iA
+    {h : ℕ}
+    (f : padicIntMvPowerSeries p h) :
+    constantCoeff (shift p 1 (iA p f)) = GaussFieldAbelConverse.zc p (constantCoeff f)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TorsionPointValues"]
+    m1["ConstantTerms"]
+    m2["ConstantTermEigenvectors"]
+    m3["ConstantClassData"]
+    m4["LinearTerm"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TorsionPointFibre.TorsionPointValues](../ClosedSurfaceGroups/TorsionPointFibre/TorsionPointValues.lean) · [SenMatrixAtOrigin.ConstantTerms](ConstantTerms.lean) · [ConstantTermLift.ConstantTermEigenvectors](../../ConstantClasses/ConstantTermLift/ConstantTermEigenvectors.lean) · [Nonpersistence.ConstantClassData](../../ConstantClasses/Nonpersistence/ConstantClassData.lean) · [SenMatrixAtOrigin.LinearTerm](LinearTerm.lean)
 
 ## Files here
 
@@ -60,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 3 | [SenMatrixAtOrigin/Main](Main.lean) → [SenMatrixAtOrigin/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/SenMatrixAtOrigin/Main.lean) |
 | Main.lean | 1 | [SenMatrixAtOrigin/Main](Main.lean) → [CompleteCurvesLocalTheorem/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

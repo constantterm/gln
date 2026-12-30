@@ -16,11 +16,49 @@ One exit from this directory is [Defs](Defs.lean), imported by [FundamentalGroup
 
 [Hyperelliptic/Defs](Defs.lean) → [MaximalProPExtension/Defs](../../FundamentalGroups/MaximalProPExtension/Defs.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L13) at line 13
+## Statement of `deg_neg`
 
-~~~lean
-structure KCurve (Om : Type u) [Field Om] (F : Type u) [Field F] [Algebra Om F] (f : Om[X]) where
-~~~
+In a related module on the import path, [HyperellipticDivisors.DegreesAndAutomorphisms](../HyperellipticDivisors/DegreesAndAutomorphisms.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( D : B . \mathsf{HDiv} \thinspace K \thinspace F )$
+
+The conclusion is
+
+$$
+B . \mathsf{HDiv} . \mathsf{deg} \thinspace ( - D ) = - B . \mathsf{HDiv} . \mathsf{deg} \thinspace D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deg_neg
+    (D : B.HDiv K F) :
+    B.HDiv.deg (-D) = -B.HDiv.deg D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Hyperelliptic.Defs"]
+    m1["DegreesAndAutomorphisms"]
+    m2["DegreeZeroClasses"]
+    m3["MaximalProP<br/>Extension.Defs"]
+    m4["Statements"]
+    m5["InvolutionOnDivisors"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[Hyperelliptic.Defs](Defs.lean) · [HyperellipticDivisors.DegreesAndAutomorphisms](../HyperellipticDivisors/DegreesAndAutomorphisms.lean) · [DivisorClasses.DegreeZeroClasses](../../../FinitenessOfRationalPoints/DivisorClasses/DegreeZeroClasses.lean) · [MaximalProPExtension.Defs](../../FundamentalGroups/MaximalProPExtension/Defs.lean) · [HyperellipticPlaces.Statements](../HyperellipticPlaces/Statements.lean) · [ConjugationAction.InvolutionOnDivisors](../../FundamentalGroups/ConjugationAction/InvolutionOnDivisors.lean)
 
 ## Files here
 
@@ -49,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HyperellipticPicardDivisibility | 4 | [Hyperelliptic/Defs](Defs.lean) → [HyperellipticPicardDivisibility/ContinuumStatements](../HyperellipticPicardDivisibility/ContinuumStatements.lean) |
 | HyperellipticPlaces | 4 | [Hyperelliptic/Defs](Defs.lean) → [HyperellipticPlaces/Statements](../HyperellipticPlaces/Statements.lean) |
 | SectionClasses | 4 | [Hyperelliptic/Defs](Defs.lean) → [SectionClasses/InfinitePlaceStatement](../SectionClasses/InfinitePlaceStatement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

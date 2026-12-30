@@ -16,17 +16,52 @@ One exit from this directory is [TruncationLimits](TruncationLimits.lean), impor
 
 [NormalRay/TruncationLimits](TruncationLimits.lean) → [Places/LocalData](../LocalData.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TruncationLimits.lean](TruncationLimits.lean#L59) at line 59
+## Statement of `rel_piPow_o_ne_top`
 
-~~~lean
-theorem ell_o_inf (hS : S ∈ T.C ι) {φ : ℝ} (hφ : 0 ≤ φ) :
-~~~
+In this directory, [NormalRay.TruncationLimits](TruncationLimits.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NormalLaw.lean](NormalLaw.lean#L59) at line 59
+- $( \mathsf{hS} : S \in T . C \thinspace \iota )$
 
-~~~lean
-theorem integral_normalTail_sub (d : ℝ) : ∫ b, (normalTail d b - if b < 0 then (1 : ℝ) else 0) = 0 := by
-~~~
+- $( \varphi : \mathbb{R} )$
+
+The conclusion is
+
+$$
+T . \mathsf{rel} \thinspace S \thinspace ( T . \mathsf{pw} \thinspace \varphi \thinspace ( T . o . \mathsf{pow} \thinspace \iota ) ) \ne \infty
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rel_piPow_o_ne_top
+    (hS : S ∈ T.C ι)
+    (φ : ℝ) :
+    T.rel S (T.pw φ (T.o.pow ι)) ≠ ∞
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SpansAndVolumes"]
+    m1["TruncationLimits"]
+    m2["Expressions"]
+    m3["Geodesic"]
+    m4["LocalData"]
+    m5["Rays"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[ModelTags.SpansAndVolumes](../ModelTags/SpansAndVolumes.lean) · [NormalRay.TruncationLimits](TruncationLimits.lean) · [Norms.Expressions](../Tags/Norms/Expressions.lean) · [NormalRay.Geodesic](Geodesic.lean) · [Places.LocalData](../LocalData.lean) · [ModelNorms.Rays](../ModelNorms/Rays.lean)
 
 ## Files here
 
@@ -59,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ModelNorms | 3 | [NormalRay/Geodesic](Geodesic.lean) → [ModelNorms/Rays](../ModelNorms/Rays.lean) |
 | LocalData.lean | 1 | [NormalRay/TruncationLimits](TruncationLimits.lean) → [Places/LocalData](../LocalData.lean) |
 | SlabBounds | 1 | [NormalRay/NormalLaw](NormalLaw.lean) → [SlabBounds/Slab](../SlabBounds/Slab.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

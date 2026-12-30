@@ -16,17 +16,54 @@ One exit from this directory is [AbcConjecture](AbcConjecture.lean), imported by
 
 [Statement/AbcConjecture](AbcConjecture.lean) → [Foundations/Statement](../../NumberFields/Foundations/Statement.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [AbcConjecture.lean](AbcConjecture.lean#L11) at line 11
+## Statement of `RingIdentity.mono`
 
-~~~lean
-def AbcConjecture : Prop :=
-~~~
+In this directory, [Statement.RingIdentity](RingIdentity.lean#L64) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RingIdentity.lean](RingIdentity.lean#L68) at line 68
+- $\lbrace N \thinspace J : \mathbb{N} \rbrace$
 
-~~~lean
-theorem NoRingIdentityHalf.weaken (H : NoRingIdentityHalf) : NoRingIdentity := by
-~~~
+- $\lbrace \theta \thinspace \mathsf{acc} \thinspace \mathsf{acc}^{\prime} : \mathbb{R} \rbrace$
+
+- $( h : \mathsf{acc} \le \mathsf{acc}^{\prime} )$
+
+- $( H : \mathsf{RingIdentity} \thinspace N \thinspace J \thinspace \theta \thinspace \mathsf{acc} )$
+
+The conclusion is
+
+$$
+\mathsf{RingIdentity} \thinspace N \thinspace J \thinspace \theta \thinspace \mathsf{acc}^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem RingIdentity.mono
+    {N J : ℕ}
+    {θ acc acc' : ℝ}
+    (h : acc ≤ acc')
+    (H : RingIdentity N J θ acc) :
+    RingIdentity N J θ acc'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement.RingIdentity"]
+    m1["WireImages"]
+    m2["Spectral.RingIdentity"]
+    m3["RatedStatements"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[Statement.RingIdentity](RingIdentity.lean) · [Spectral.WireImages](../Spectral/WireImages.lean) · [Spectral.RingIdentity](../Spectral/RingIdentity.lean) · [DiagonalArgument.RatedStatements](../DiagonalArgument/RatedStatements.lean)
 
 ## Files here
 
@@ -48,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DiagonalArgument | 1 | [Statement/RingIdentity](RingIdentity.lean) → [DiagonalArgument/RatedStatements](../DiagonalArgument/RatedStatements.lean) |
 | NumberFields | 1 | [Statement/AbcConjecture](AbcConjecture.lean) → [Foundations/Statement](../../NumberFields/Foundations/Statement.lean) |
 | WittJets | 1 | [Statement/RingIdentity](RingIdentity.lean) → [PrimeClasses/Families](../WittJets/PrimeClasses/Families.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

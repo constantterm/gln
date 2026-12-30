@@ -16,17 +16,49 @@ One exit from this directory is [HeckeCharacters/ArtinCharacters](HeckeCharacter
 
 [HeckeCharacters/ArtinCharacters](HeckeCharacters/ArtinCharacters.lean) → [Transfer/GaloisExtensions](../../../Results/Clauses/AutomorphicForms/Transfer/GaloisExtensions.lean) → [Transfer/Main](../../../Results/Clauses/AutomorphicForms/Transfer/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [HeckeCharacters/ArtinCharacters.lean](HeckeCharacters/ArtinCharacters.lean#L97) at line 97
+## Statement of `IsCMFieldIdentification.mem`
 
-~~~lean
-theorem cycOf (C : CFT) : T.CycOf := by
-~~~
+In this subtree, [CMExtension.ArtinMap](CMExtension/ArtinMap.lean#L37) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Reciprocity/Main.lean](Reciprocity/Main.lean#L8) at line 8
+- $\lbrace g : G \rbrace$
 
-~~~lean
-theorem main : WeilDeligneTheory.WeilDeligneInputs ∧ DefiniteUnitaryGroup.HasseNorm := ⟨reciprocity_main_statements, hasseNorm⟩
-~~~
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace L \leftrightarrow \forall x , g \thinspace ( j \thinspace x ) = j \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma IsCMFieldIdentification.mem
+    {g : G} :
+    g ∈ Gal L ↔ ∀ x, g (j x) = j x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Chebotarev"]
+    m1["ArtinMap"]
+    m2["HermitianIdeles"]
+    m3["ChangeOfField"]
+    m4["QuadraticReciprocity"]
+    m5["AdditiveCharacter"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Reciprocity.Chebotarev](Reciprocity/Chebotarev.lean) · [CMExtension.ArtinMap](CMExtension/ArtinMap.lean) · [CMExtension.HermitianIdeles](CMExtension/HermitianIdeles.lean) · [WeilGroup.ChangeOfField](../LocalFields/WeilGroup/ChangeOfField.lean) · [CMHeckeCharacters.QuadraticReciprocity](CMHeckeCharacters/QuadraticReciprocity.lean) · [UnitaryZetaIntegrals.AdditiveCharacter](../LFunctions/UnitaryZetaIntegrals/AdditiveCharacter.lean)
 
 ## Subdirectories
 
@@ -71,5 +103,3 @@ theorem main : WeilDeligneTheory.WeilDeligneInputs ∧ DefiniteUnitaryGroup.Hass
 | Reciprocity | 142 | [ArtinMap/Completions](ArtinMap/Completions.lean) → [LocalLanglands/FiniteExtensions](../../../Reciprocity/RegularWeight/PadicGroups/LocalLanglands/FiniteExtensions.lean) |
 | ArtinConjecture | 134 | [ArtinMap/Defs](ArtinMap/Defs.lean) → [Zeta/Field](../../../ArtinConjecture/SolubleLayers/CharacterMainConjecture/Zeta/Field.lean) |
 | LFunctions | 40 | [CyclicExtensions/PrescribedQuadraticCharacter](CyclicExtensions/PrescribedQuadraticCharacter.lean) → [RankinSelbergData/NonvanishingRightOfHalf](../LFunctions/RankinSelbergData/NonvanishingRightOfHalf.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

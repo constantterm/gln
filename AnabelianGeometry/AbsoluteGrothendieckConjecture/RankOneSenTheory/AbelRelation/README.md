@@ -16,17 +16,47 @@ One exit from this directory is [CoboundaryVanishing](CoboundaryVanishing.lean),
 
 [AbelRelation/CoboundaryVanishing](CoboundaryVanishing.lean) → [SenWeights/HomomorphismWeight](../../DeterminantFactorization/SenWeights/HomomorphismWeight.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CoboundaryVanishing.lean](CoboundaryVanishing.lean#L13) at line 13
+## Statement of `logDerivTruncation_self`
 
-~~~lean
-theorem hom_eq_zero_of_coboundary_holds : homEqZeroOfCoboundary p :=
-~~~
+In this subtree, [Logarithm.DerivativeIdentity](Logarithm/DerivativeIdentity.lean#L164) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Shapiro/IdentityTheorem.lean](Shapiro/IdentityTheorem.lean#L113) at line 113
+- $( K : \mathbb{N} )$
 
-~~~lean
-theorem torsionIdentityTheorem_holds : torsionIdentityTheorem p := by
-~~~
+Here $\mathbf{N1}$ denotes `logDerivTruncation`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p \thinspace K \thinspace K = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem logDerivTruncation_self
+    (K : ℕ) :
+    logDerivTruncation p K K = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Series"]
+    m1["DerivativeIdentity"]
+    m2["AdditionFormula"]
+    m3["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Logarithm.Series](Logarithm/Series.lean) · [Logarithm.DerivativeIdentity](Logarithm/DerivativeIdentity.lean) · [FormalLogarithm.AdditionFormula](../../MultiplicativeFormalGroupLeaf/FormalLogarithm/AdditionFormula.lean) · [Logarithm.Defs](Logarithm/Defs.lean)
 
 ## Subdirectories
 
@@ -72,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DepthTwo | 3 | [Shapiro/IdentityTheorem](Shapiro/IdentityTheorem.lean) → [MagnusExpansion/FoxMagnusCoordinates](../../DepthTwo/MagnusExpansion/FoxMagnusCoordinates.lean) |
 | GaussFieldsAbelConverse | 3 | [WeightZero/Cocycles](TorsionValues/WeightZero/Cocycles.lean) → [TwistedCohomology/TwistedOperator](../../GaussFieldsAbelConverse/TwistedCohomology/TwistedOperator.lean) |
 | HodgeTateWeightsFreeProP | 3 | [AbelRelation/CoboundaryVanishing](CoboundaryVanishing.lean) → [RankOne/RankThreeLemmas](../../HodgeTateWeightsFreeProP/RankOne/RankThreeLemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

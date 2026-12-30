@@ -16,17 +16,45 @@ One exit from this directory is [Global](Global.lean), imported by [TeichmullerF
 
 [Nodal/Global](Global.lean) → [Prym/LocalTorelli](../../Prym/LocalTorelli.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Global.lean](Global.lean#L243) at line 243
+## Statement of `Component.exists_ofHom_eq`
 
-~~~lean
-theorem card_stabilizer_dvd (hG : ∀ γ : G, γ • f = f) (hf : P.valuation f = exp m) :
-~~~
+In this directory, [Nodal.Points](Points.lean#L126) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Local.lean](Local.lean#L415) at line 415
+- $( c : \mathsf{Component} \thinspace k \thinspace E )$
 
-~~~lean
-theorem smul_ordDiff (hx : IsNonconstant k x) : (γ • P).ordDiff x = P.ordDiff (γ⁻¹ • x) := ordDiff_ofPlace _ _ _ hx
-~~~
+The conclusion is
+
+$$
+\exists i , \mathsf{ofHom} \thinspace ( \pi \thinspace i ) \thinspace ( h \pi \thinspace i ) = c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Component.exists_ofHom_eq
+    (c : Component k E) :
+    ∃ i, ofHom (π i) (hπ i) = c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RiemannRoch"]
+    m1["Points"]
+    m2["Local"]
+    m3["Nodal"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Rigidity.RiemannRoch](../../Rigidity/RiemannRoch.lean) · [Nodal.Points](Points.lean) · [Nodal.Local](Local.lean) · [Moduli.Nodal](../Nodal.lean)
 
 ## Files here
 
@@ -73,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reduction | 2 | [Nodal/Global](Global.lean) → [Reduction/Sections](../Reduction/Sections.lean) |
 | KodairaSpencer.lean | 1 | [Nodal/Local](Local.lean) → [Moduli/KodairaSpencer](../KodairaSpencer.lean) |
 | Nodal.lean | 1 | [Nodal/Points](Points.lean) → [Moduli/Nodal](../Nodal.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

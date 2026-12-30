@@ -16,17 +16,47 @@ One exit from this directory is [RoundComparison](RoundComparison.lean), importe
 
 [SingleCell/RoundComparison](RoundComparison.lean) → [Labels/CellComparison](../../StrongRank/Labels/CellComparison.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [RoundComparison.lean](RoundComparison.lean#L56) at line 56
+## Statement of `one_idem`
 
-~~~lean
-theorem eventually_isOwn (N) [NeZero N] {φ} (tame : Tests.Cusp.IsTame N φ) (satake : ∀ᶠ v in cofinite, RamanujanBound.Statement.HasSatake v φ (G.α v)) : ∀ᶠ S in atTop, ∀ {tower : Main.Tower 𝕊 S},
-~~~
+In this directory, [SingleCell.SubmodulePreimage](SubmodulePreimage.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LineDegrees.lean](LineDegrees.lean#L20) at line 20
+- $( Q : N . \mathsf{Row} \thinspace L^{\prime} \thinspace c \thinspace l )$
 
-~~~lean
-theorem jets_dividingLine (𝒪 : Yoneda.Order Y.C Φ.U.F) (flat : ∃ Z : X.Over, Z.flat = Y) (two : d₀ + 1 = 2) (fixes : ∀ s, Yoneda.Fixes Φ.B s) (own : plane.IsLine (T := Φ.baseComparison₃) line) (D : ℕ) (…
-~~~
+The conclusion is
+
+$$
+Q . \mathsf{one} \cdot Q . \mathsf{one} = Q . \mathsf{one}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_idem
+    (Q : N.Row L' c l) :
+    Q.one * Q.one = Q.one
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PreimageInSum"]
+    m1["SubmodulePreimage"]
+    m2["SumOfTwists"]
+    m3["SolvedSubmodules"]
+    m4["DensityOnQuotient"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SingleCell.PreimageInSum](PreimageInSum.lean) · [SingleCell.SubmodulePreimage](SubmodulePreimage.lean) · [SingleCell.SumOfTwists](SumOfTwists.lean) · [Cells.SolvedSubmodules](../Cells/SolvedSubmodules.lean) · [SingleCell.DensityOnQuotient](DensityOnQuotient.lean)
 
 ## Files here
 
@@ -84,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | StrongRank | 7 | [SingleCell/LineDegrees](LineDegrees.lean) → [Labels/CellComparison](../../StrongRank/Labels/CellComparison.lean) |
 | FaceValues | 4 | [SingleCell/RoundComparison](RoundComparison.lean) → [FaceValues/RoundFaceValue](../FaceValues/RoundFaceValue.lean) |
 | RoundTests | 2 | [SingleCell/LinearDensityLimit](LinearDensityLimit.lean) → [RoundTests/TwistedTestLinear](../RoundTests/TwistedTestLinear.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

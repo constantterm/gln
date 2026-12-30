@@ -16,17 +16,49 @@ One exit from this directory is [WeierstrassFrobeniusCharacteristicPolynomial](W
 
 [TateModule/WeierstrassFrobeniusCharacteristicPolynomial](WeierstrassFrobeniusCharacteristicPolynomial.lean) → [Conclusions/EllipticCurves](../../../../../Reciprocity/FontaineMazur/Conclusions/EllipticCurves.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [WeierstrassFrobeniusCharacteristicPolynomial.lean](WeierstrassFrobeniusCharacteristicPolynomial.lean#L11) at line 11
+## Statement of `coe_neg`
 
-~~~lean
-theorem WeierstrassCurve.tateModuleRep_charpoly_frobenius
-~~~
+In a related module on the import path, [EllipticCurve.TateModule](../../../Definitions/EllipticCurve/TateModule.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeierstrassUnramifiedAtGoodPrimes.lean](WeierstrassUnramifiedAtGoodPrimes.lean#L9) at line 9
+- $( x : \mathsf{TateModule} \thinspace p \thinspace M )$
 
-~~~lean
-theorem WeierstrassCurve.tateModuleRep_isUnramifiedAt_of_isGoodPrimeFor (W : WeierstrassCurve ℤ) (p : ℕ)
-~~~
+The conclusion is
+
+$$
+( ( - x : \mathsf{TateModule} \thinspace p \thinspace M ) : \mathbb{N} \to M ) = - x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coe_neg
+    (x : TateModule p M) :
+    ((-x : TateModule p M) : ℕ → M) = -x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TateModule"]
+    m1["Weierstrass<br/>CyclotomicDeterminant"]
+    m2["OpenCommand"]
+    m3["LocalConditions"]
+    m4["DeterminantFrobenius"]
+    m5["Adic"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[EllipticCurve.TateModule](../../../Definitions/EllipticCurve/TateModule.lean) · [TateModule.WeierstrassCyclotomicDeterminant](WeierstrassCyclotomicDeterminant.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [GaloisRepresentation.LocalConditions](../../../Definitions/GaloisRepresentation/LocalConditions.lean) · [WeierstrassTateModule.DeterminantFrobenius](../../../Proofs/WeierstrassTateModule/DeterminantFrobenius.lean) · [GaloisRepresentation.Adic](../../../Definitions/GaloisRepresentation/Adic.lean)
 
 ## Files here
 
@@ -56,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Proofs | 2 | [TateModule/WeierstrassFrobeniusDeterminant](WeierstrassFrobeniusDeterminant.lean) → [WeierstrassTateModule/CharpolyFrobenius](../../../Proofs/WeierstrassTateModule/CharpolyFrobenius.lean) |
 | Reciprocity | 2 | [TateModule/WeierstrassFrobeniusCharacteristicPolynomial](WeierstrassFrobeniusCharacteristicPolynomial.lean) → [Conclusions/EllipticCurves](../../../../../Reciprocity/FontaineMazur/Conclusions/EllipticCurves.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

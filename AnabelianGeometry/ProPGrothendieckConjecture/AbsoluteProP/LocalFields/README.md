@@ -16,17 +16,49 @@ One exit from this directory is [ValueGroup](ValueGroup.lean), imported by [Part
 
 [LocalFields/ValueGroup](ValueGroup.lean) → [Lemmas/Part03](../../LemmasTwo/Part26/Part11/Lemmas/Part03.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ValueGroup.lean](ValueGroup.lean#L104) at line 104
+## Statement of `mem_cyclotomicCharacterKernel_iff`
 
-~~~lean
-theorem l1_holds : L1 := by
-~~~
+In this directory, [LocalFields.TameKernelMaps](TameKernelMaps.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InertiaFixedRoots.lean](InertiaFixedRoots.lean#L49) at line 49
+- $\lbrace g : \mathsf{G0} \thinspace p \rbrace$
 
-~~~lean
-theorem inertia_fixed_primePower_roots_bounded (l2 : L2) : ForAllOpenLocalGaloisSubgroups fun p _ G => ∃ m, ∀ z n, IsFixedBySubgroup₅ (G ⊓ PadicInertiaSubgroup₂ p) z → z ^ p ^ n = 1 → z ^ p ^ m = 1 := f…
-~~~
+Here $\mathbf{N1}$ denotes `CyclotomicCharacterKernel`.
+
+The conclusion is
+
+$$
+g \in \mathbf{N1} \thinspace p \leftrightarrow \mathsf{ch} \thinspace g = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_cyclotomicCharacterKernel_iff
+    {g : G0 p} :
+    g ∈ CyclotomicCharacterKernel p ↔ ch g = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Averaging"]
+    m1["TameKernelMaps"]
+    m2["Evaluation"]
+    m3["PencilLattice"]
+    m4["RelativeLifting"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[LocalFields.Averaging](Averaging.lean) · [LocalFields.TameKernelMaps](TameKernelMaps.lean) · [LocalFields.Evaluation](Evaluation.lean) · [LocalFields.PencilLattice](PencilLattice.lean) · [LocalFields.RelativeLifting](RelativeLifting.lean)
 
 ## Files here
 
@@ -103,5 +135,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 4 | [LocalFields/ValueGroup](ValueGroup.lean) → [Part05/Part23](../../Curves/Part05/Part23.lean) |
 | IwasawaAlgebraRigidity | 3 | [LocalFields/CrossedHomomorphisms](CrossedHomomorphisms.lean) → [SplitPrime/CharacterOfUnit](../../IwasawaAlgebraRigidity/SplitPrime/CharacterOfUnit.lean) |
 | Families | 2 | [LocalFields/InertiaFixedRoots](InertiaFixedRoots.lean) → [Families/ManyRoots](../Families/ManyRoots.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

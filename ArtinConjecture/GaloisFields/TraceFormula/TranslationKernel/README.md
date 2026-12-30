@@ -16,17 +16,50 @@ One exit from this directory is [ConjugatePlace](ConjugatePlace.lean), imported 
 
 [TranslationKernel/ConjugatePlace](ConjugatePlace.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConjugatePlace.lean](ConjugatePlace.lean#L8) at line 8
+## Statement of `bar_mul`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.ThetaLocalFiniteFactorisation.kernelConjPlaceFiniteFactor_holds : ArtinGalois.AutomorphicHeckeAnalysis.ThetaLocalFiniteFactorisation.KernelConjPlaceFiniteFac…
-~~~
+In this directory, [TranslationKernel.InfinitePart](InfinitePart.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Intertwiner.lean](Intertwiner.lean#L76) at line 76
+- $\lbrace N : \mathbb{N} \rbrace$
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.ThetaLocalDistinguished.translation_kernel_intertwiner_holds : ArtinGalois.AutomorphicHeckeAnalysis.ThetaLocalDistinguished.ComponentOfIntertwiner := by
-~~~
+- $( a \thinspace b : \mathbf{N1} . G \thinspace k \thinspace N )$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+g . \mathsf{bar} \thinspace ( a \cdot b ) = g . \mathsf{bar} \thinspace a \cdot g . \mathsf{bar} \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bar_mul
+    {N : ℕ}
+    (a b : RamanujanSelberg.G k N) :
+    g.bar (a * b) = g.bar a * g.bar b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConjugateTransport"]
+    m1["InfinitePart"]
+    m2["PeriodLinearity"]
+    m3["ConjugatePlace"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[TranslationKernel.ConjugateTransport](ConjugateTransport.lean) · [TranslationKernel.InfinitePart](InfinitePart.lean) · [TranslationKernel.PeriodLinearity](PeriodLinearity.lean) · [TranslationKernel.ConjugatePlace](ConjugatePlace.lean)
 
 ## Files here
 
@@ -65,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 4 | [TranslationKernel/ConjugatePlace](ConjugatePlace.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,54 @@ One exit from this directory is [Frame](Frame.lean), imported by [AllRanks/Ambie
 
 [Matrices/Frame](Frame.lean) → [AmbientModel/Defs](../../../AllRanks/AmbientModel/Defs.lean) → … 3 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Frame.lean](Frame.lean#L195) at line 195
+## Statement of `elim_zero`
 
-~~~lean
-theorem stable_mod {Y : (Red V).Sub μ} (h : RedOn V F.sitesᶜ Y) : (F.mod V).Stable Y := by
-~~~
+In this directory, [Matrices.Subspace](Subspace.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Rank.lean](Rank.lean#L122) at line 122
+- $\lbrace \alpha \thinspace \beta \thinspace M : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem scalar_eq {Q'} (F' : Frame W Q') (h : Adm x) : (F.act fun i => x i • 1) = F'.act fun i => x i • 1 :=
-~~~
+- $[ \mathsf{Zero} \thinspace M ]$
+
+- $\lbrace x : \alpha \to M \rbrace$
+
+- $\lbrace y : \beta \to M \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{Sum} . \mathsf{elim} \thinspace x \thinspace y = 0 \leftrightarrow x = 0 \land y = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem elim_zero
+    {α β M : Type}
+    [Zero M]
+    {x : α → M}
+    {y : β → M} :
+    Sum.elim x y = 0 ↔ x = 0 ∧ y = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KernelsAndImages"]
+    m1["Subspace"]
+    m2["Main"]
+    m3["ExpressionOnPlane"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Matrices.KernelsAndImages](KernelsAndImages.lean) · [Matrices.Subspace](Subspace.lean) · [Matrices.Main](Main.lean) · [Intrinsic.ExpressionOnPlane](../../SecondReduction/PascalLine/Intrinsic/ExpressionOnPlane.lean)
 
 ## Files here
 
@@ -69,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Points | 4 | [Matrices/AbsoluteValues](AbsoluteValues.lean) → [Line/AgreementPlaces](../../Points/Line/AgreementPlaces.lean) |
 | Codes | 3 | [Matrices/Rank](Rank.lean) → [Codes/ColouredBoxValues](../Codes/ColouredBoxValues.lean) |
 | Polynomials | 3 | [Matrices/Frame](Frame.lean) → [Polynomials/Frame](../Polynomials/Frame.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

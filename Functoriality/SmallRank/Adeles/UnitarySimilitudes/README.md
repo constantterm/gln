@@ -16,17 +16,49 @@ One exit from this directory is [PrincipalLevels](PrincipalLevels.lean), importe
 
 [UnitarySimilitudes/PrincipalLevels](PrincipalLevels.lean) → [Uniformisation/Main](../../../../Reciprocity/RegularWeight/ModuliSpaces/Uniformisation/Main.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PrincipalLevels.lean](PrincipalLevels.lean#L1844) at line 1844
+## Statement of `den_int`
 
-~~~lean
-theorem complex_uniformisation : UniEnd := uniformisation_of_presentations presOf presCmp
-~~~
+In this directory, [UnitarySimilitudes.PrincipalLevels](PrincipalLevels.lean#L100) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntegralAdelesLattice.lean](IntegralAdelesLattice.lean#L700) at line 700
+- $( a : F )$
 
-~~~lean
-theorem prodAt_principalLevel_almost_all_primes₂ (c : UnitarySimilitudeSetting F) (n : ℕ) : ∃ bad : Finset ℕ, ∀ l : ℕ, l.Prime → l ∉ bad → ∀ (w : Pl F)
-~~~
+The conclusion is
+
+$$
+\exists n : \mathbb{N} , 0 \lt n \land \mathsf{IsIntegral} \thinspace \mathbb{Z} \thinspace ( ( n : F ) \cdot a )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem den_int
+    (a : F) :
+    ∃ n : ℕ, 0 < n ∧ IsIntegral ℤ ((n : F) * a)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegralAdelesLattice"]
+    m1["PrincipalLevels"]
+    m2["SimilitudeCharacter"]
+    m3["GenericSmoothness"]
+    m4["Main"]
+    m5["TorusHomomorphismLift"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[UnitarySimilitudes.IntegralAdelesLattice](IntegralAdelesLattice.lean) · [UnitarySimilitudes.PrincipalLevels](PrincipalLevels.lean) · [UnitarySimilitudes.SimilitudeCharacter](SimilitudeCharacter.lean) · [UnitaryShimuraVariety.GenericSmoothness](../../Assembly/UnitaryShimuraVariety/GenericSmoothness.lean) · [Uniformisation.Main](../../../../Reciprocity/RegularWeight/ModuliSpaces/Uniformisation/Main.lean) · [IntegralModels.TorusHomomorphismLift](../../ModuliSpaces/IntegralModels/TorusHomomorphismLift.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ModuliSpaces | 4 | [UnitarySimilitudes/PrincipalLevels](PrincipalLevels.lean) → [IntegralModels/TorusHomomorphismLift](../../ModuliSpaces/IntegralModels/TorusHomomorphismLift.lean) |
 | Reciprocity | 1 | [UnitarySimilitudes/PrincipalLevels](PrincipalLevels.lean) → [Uniformisation/Main](../../../../Reciprocity/RegularWeight/ModuliSpaces/Uniformisation/Main.lean) |
 | UnitaryU22 | 1 | [UnitarySimilitudes/IntegralAdelesLattice](IntegralAdelesLattice.lean) → [UnitaryU22/AdelicLattice](../UnitaryU22/AdelicLattice.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

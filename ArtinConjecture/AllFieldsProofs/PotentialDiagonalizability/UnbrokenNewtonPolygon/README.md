@@ -16,17 +16,50 @@ One exit from this directory is [Minors](Minors.lean), imported by [PotentialDia
 
 [UnbrokenNewtonPolygon/Minors](Minors.lean) → [Unbroken/NewtonPolygon](../../RankInduction/PotentialDiagonalizability/Unbroken/NewtonPolygon.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Minors.lean](Minors.lean#L89) at line 89
+## Statement of `minorsM_mul`
 
-~~~lean
-theorem minDvd_tupleMatrix (i : ℕ) {N : ℕ} (hs : Fin (N + 1) → Matrix (Fin n) (Fin n) R) (d : Fin N → R) (a : Fin N → ℕ) :
-~~~
+In this directory, [UnbrokenNewtonPolygon.Minors](Minors.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExteriorPowerEigenvalues.lean](ExteriorPowerEigenvalues.lean#L126) at line 126
+- $( i : \mathbb{N} )$
 
-~~~lean
-theorem ext_roots [IsAlgClosed K] (M : Matrix (Fin n) (Fin n) K) (i : ℕ) (x : K)
-~~~
+- $( A \thinspace B : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace R )$
+
+The conclusion is
+
+$$
+\mathsf{minorsM} \thinspace i \thinspace ( A \cdot B ) = \mathsf{minorsM} \thinspace i \thinspace A \cdot \mathsf{minorsM} \thinspace i \thinspace B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem minorsM_mul
+    (i : ℕ)
+    (A B : Matrix (Fin n) (Fin n) R) :
+    minorsM i (A * B) = minorsM i A * minorsM i B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CauchyBinet"]
+    m1["Minors"]
+    m2["Defs"]
+    m3["ExteriorPowerEigenvalues"]
+    m4["NewtonPolygon"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[UnbrokenNewtonPolygon.CauchyBinet](CauchyBinet.lean) · [UnbrokenNewtonPolygon.Minors](Minors.lean) · [Unbroken.Defs](../../RankInduction/PotentialDiagonalizability/Unbroken/Defs.lean) · [UnbrokenNewtonPolygon.ExteriorPowerEigenvalues](ExteriorPowerEigenvalues.lean) · [Unbroken.NewtonPolygon](../../RankInduction/PotentialDiagonalizability/Unbroken/NewtonPolygon.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 4 | [UnbrokenNewtonPolygon/ExteriorPowerEigenvalues](ExteriorPowerEigenvalues.lean) → [Unbroken/NewtonPolygon](../../RankInduction/PotentialDiagonalizability/Unbroken/NewtonPolygon.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

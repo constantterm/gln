@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [EveryField/MainC
 
 [Thin/Main](Main.lean) → [MainConjecture/Thin](../Thin.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L172) at line 172
+## Statement of `inf`
 
-~~~lean
-theorem eq_zero_of_forall_thin_mem (U : Lo.IsUnobstructedBasePoint 𝔭 X S) (w : HasWitness 𝔭) (z : IsZForm S (parallelLocus 0 𝔭 {} S) P Z) (r : R)
-~~~
+In this directory, [Thin.Truncation](Truncation.lean#L70) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Form.lean](Form.lean#L194) at line 194
+- $( P \thinspace Q : \mathsf{Pt} \thinspace \Phi )$
 
-~~~lean
-theorem IsUniv.components (U₀ : IsUniv S f₀) (U : IsUniv S f) : ∃ φ : A →+* B, (∀ c, φ (f₀ (Ser.X _ c)) = f (Ser.X _ c)) ∧
-~~~
+The conclusion is
+
+$$
+\exists T : \mathsf{Pt} \thinspace \Phi , \mathsf{Surjective} \thinspace T . f \land \forall x , T . f \thinspace x = 0 \to P . f \thinspace x = 0 \land Q . f \thinspace x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inf
+    (P Q : Pt Φ) :
+    ∃ T : Pt Φ, Surjective T.f ∧ ∀ x, T.f x = 0 → P.f x = 0 ∧ Q.f x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmoothMaps"]
+    m1["Truncation"]
+    m2["Points"]
+    m3["Form"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RankInduction.SmoothMaps](../../RankInduction/SmoothMaps.lean) · [Thin.Truncation](Truncation.lean) · [ParallelSolutions.Points](../../LocalAtP/ParallelSolutions/Points.lean) · [Thin.Form](Form.lean)
 
 ## Files here
 
@@ -64,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Automorphy | 1 | [Thin/Form](Form.lean) → [GeneralPoints/AlgebraicPoints](../../Automorphy/CriticalPoints/GeneralPoints/AlgebraicPoints.lean) |
 | MainTheorem | 1 | [Thin/Main](Main.lean) → [MainTheorem/Parameter](../MainTheorem/Parameter.lean) |
 | Thin.lean | 1 | [Thin/Main](Main.lean) → [MainConjecture/Thin](../Thin.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Hypotheses](Hypotheses.lean), imported by [Exch
 
 [TransportLemmas/Hypotheses](Hypotheses.lean) → [Join/Transport](../Transport.lean) → … 10 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [Hypotheses.lean](Hypotheses.lean#L129) at line 129
+## Statement of `op_mul`
 
-~~~lean
-theorem baseChange_blkWild_permuted (h : b' + D.N ≤ n + 1) (e : ∀ (v : EveryFieldAutomorphy.InV D) (a : Fin D.N), σ v.1 (sh b' a) = sh b a) (t) {τ : (𝔱.fr n S).Tower 𝔱.𝔫}
-~~~
+In this directory, [TransportLemmas.PrincipalSeriesChain](PrincipalSeriesChain.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PrincipalSeriesChain.lean](PrincipalSeriesChain.lean#L36) at line 36
+- $( a \thinspace b : D . \mathsf{Ops} \thinspace N \thinspace S \thinspace R )$
 
-~~~lean
-theorem chain [IsNoetherianRing A] (ok : y.Ok) (ok' : z.Ok) (sh : D.sharp z = D.sharp y) (ae : FactorsThroughGerm x) (hB : Halves p B B') (sw : IsSwap p B B' (wildIdeleCharacter D y) (wildIdeleCharacter…
-~~~
+The conclusion is
+
+$$
+D . \mathsf{op} \thinspace x \thinspace \bot \thinspace ( a \cdot b ) = D . \mathsf{op} \thinspace x \thinspace \bot \thinspace a \cdot D . \mathsf{op} \thinspace x \thinspace \bot \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem op_mul
+    (a b : D.Ops N S R) :
+    D.op x ⊥ (a * b) = D.op x ⊥ a * D.op x ⊥ b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MatrixCoefficientClass"]
+    m1["PrincipalSeriesChain"]
+    m2["PrincipalSeriesTriangle"]
+    m3["Main"]
+    m4["Transport"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TransportLemmas.MatrixCoefficientClass](MatrixCoefficientClass.lean) · [TransportLemmas.PrincipalSeriesChain](PrincipalSeriesChain.lean) · [Complexes.PrincipalSeriesTriangle](../../../Complexes/PrincipalSeriesTriangle.lean) · [UnipotentRadical.Main](../../UnipotentRadical/Main.lean) · [Join.Transport](../Transport.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Transport.lean | 2 | [TransportLemmas/Hypotheses](Hypotheses.lean) → [Join/Transport](../Transport.lean) |
 | Purity | 1 | [TransportLemmas/WildCharacters](WildCharacters.lean) → [FaceLemmas/OrdinaryComplexEquivalence](../../../Purity/FaceLemmas/OrdinaryComplexEquivalence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

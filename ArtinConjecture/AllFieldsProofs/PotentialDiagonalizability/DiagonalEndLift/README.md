@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [PotentialDiagona
 
 [DiagonalEndLift/Main](Main.lean) → [DiagonalEnds/BaseChangeInvariance](../../RankInduction/PotentialDiagonalizability/DiagonalEnds/BaseChangeInvariance.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L58) at line 58
+## Statement of `wittSubring_mono`
 
-~~~lean
-theorem lift (ϖ : OE E) (hE : IsSplittingCoefficientField B E ϖ) (ϖ₁ : OE E₁) (hE₁ : IsSplittingCoefficientField B₁ E₁ ϖ₁) (X : DistinguishedElementData B.𝒦 E) (hX : X.u = B.x)
-~~~
+In this directory, [DiagonalEndLift.BreuilKisinBaseChange](BreuilKisinBaseChange.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TupleReduction.lean](TupleReduction.lean#L98) at line 98
+- $\lbrace K \thinspace K^{\prime} : \mathbf{N1} \thinspace p \rbrace$
 
-~~~lean
-theorem isUnbrokenTuple_transfer (X : DistinguishedElementData 𝒦 E) (X₁ : DistinguishedElementData 𝒦₁ E₁) (hEE : E ≤ E₁) (hS : X.S ≤ X₁.S)
-~~~
+- $( h : K \le K^{\prime} )$
+
+Here $\mathbf{N1}$ denotes `PadicCoeffField`, $\mathbf{N2}$ denotes `WittResidueFieldSet`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace K \subseteq \mathbf{N2} \thinspace K^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wittSubring_mono
+    {K K' : PadicCoeffField p}
+    (h : K ≤ K') :
+    WittResidueFieldSet K ⊆ WittResidueFieldSet K'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main02"]
+    m1["BreuilKisinBaseChange"]
+    m2["Filtrations"]
+    m3["Frame"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PotentialDiagonalisability.Main02](../../../../Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/Main02.lean) · [DiagonalEndLift.BreuilKisinBaseChange](BreuilKisinBaseChange.lean) · [BreuilKisinModules.Filtrations](../../../../Functoriality/SmallRank/PadicHodgeTheory/BreuilKisinModules/Filtrations.lean) · [AuxiliaryFields.Frame](../../RankInduction/PotentialDiagonalizability/AuxiliaryFields/Frame.lean) · [DiagonalEndLift.Main](Main.lean)
 
 ## Files here
 
@@ -56,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 1 | [DiagonalEndLift/Main](Main.lean) → [DiagonalEnds/BaseChangeInvariance](../../RankInduction/PotentialDiagonalizability/DiagonalEnds/BaseChangeInvariance.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

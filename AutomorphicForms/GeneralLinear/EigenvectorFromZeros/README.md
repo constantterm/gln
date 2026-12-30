@@ -16,17 +16,52 @@ One exit from this directory is [AdelicBasics](AdelicBasics.lean), imported by [
 
 [EigenvectorFromZeros/AdelicBasics](AdelicBasics.lean) → [Preliminaries/Hypotheses](../Proofs/EigenvectorFromZeros/Preliminaries/Hypotheses.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [AdelicBasics.lean](AdelicBasics.lean#L5) at line 5
+## Statement of `snoc_nonneg`
 
-~~~lean
-structure AdelicBasicFacts : Prop where
-~~~
+In a related module on the import path, [RankinSelbergHolomorphy.TorusTerm](../Proofs/EigenvectorFromZeros/RankinSelbergHolomorphy/TorusTerm.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SeriesConvergence.lean](SeriesConvergence.lean#L11) at line 11
+- $\lbrace \mathsf{lam} : \mathsf{Fin} \thinspace n \to \mathbb{Z} \rbrace$
 
-~~~lean
-def Itv {k : Type} [Field k] [NumberField k] {m : ℕ} {u : Pl k} (x : GL (Fin m) (u.adicCompletion k)) : Prop := ∀ a b, ‖x.val a b‖ ≤ 1
-~~~
+- $( h : 0 \le \mathsf{lam} )$
+
+The conclusion is
+
+$$
+0 \le ( \mathsf{Fin} . \mathsf{snoc} \thinspace \mathsf{lam} \thinspace 0 : \mathsf{Fin} \thinspace ( n + 1 ) \to \mathbb{Z} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem snoc_nonneg
+    {lam : Fin n → ℤ}
+    (h : 0 ≤ lam) :
+    0 ≤ (Fin.snoc lam 0 : Fin (n + 1) → ℤ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EigenvectorFrom<br/>Zeros.TorusTerm"]
+    m1["RankinSelberg<br/>Holomorphy.TorusTerm"]
+    m2["AddingOnePlace"]
+    m3["Ramified"]
+    m4["CongruenceSubgroup"]
+    m5["TorusLemmas"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[EigenvectorFromZeros.TorusTerm](TorusTerm.lean) · [RankinSelbergHolomorphy.TorusTerm](../Proofs/EigenvectorFromZeros/RankinSelbergHolomorphy/TorusTerm.lean) · [EigenvectorFromZeros.AddingOnePlace](AddingOnePlace.lean) · [InductiveStep.Ramified](../Proofs/GammaMultiplicativity/InductiveStep/Ramified.lean) · [RankinSelbergHolomorphy.CongruenceSubgroup](../Proofs/EigenvectorFromZeros/RankinSelbergHolomorphy/CongruenceSubgroup.lean) · [RankinSelbergHolomorphy.TorusLemmas](../Proofs/EigenvectorFromZeros/RankinSelbergHolomorphy/TorusLemmas.lean)
 
 ## Files here
 
@@ -81,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SphericalVectors | 2 | [EigenvectorFromZeros/AdelicBasics](AdelicBasics.lean) → [SphericalVectors/ArchimedeanGlobal](../SphericalVectors/ArchimedeanGlobal.lean) |
 | IwahoriForms | 1 | [EigenvectorFromZeros/WhittakerGrowth](WhittakerGrowth.lean) → [IwahoriForms/ScalarTranslation](../IwahoriForms/ScalarTranslation.lean) |
 | NumberFields | 1 | [EigenvectorFromZeros/WhittakerGrowth](WhittakerGrowth.lean) → [Newforms/Statement](../NumberFields/AutomorphicForms/Newforms/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

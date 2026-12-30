@@ -16,17 +16,45 @@ One exit from this directory is [PositiveDefinite/Main](PositiveDefinite/Main.le
 
 [PositiveDefinite/Main](PositiveDefinite/Main.lean) → [Implications/Part07](../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [PositiveDefinite/Main.lean](PositiveDefinite/Main.lean#L8) at line 8
+## Statement of `map_mem_range_idempotent`
 
-~~~lean
-theorem posDefQuadraticPadicRankStatement_holds : PosDefQuadraticPadicRankStatement := by
-~~~
+In this subtree, [IdempotentConjugation.CompatibleMatrices](IdempotentConjugation/CompatibleMatrices.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StableLattice/BasisMatrix.lean](StableLattice/BasisMatrix.lean#L76) at line 76
+- $( \kappa : \mathbb{N} )$
 
-~~~lean
-theorem conj_ex (j : E →ₐ[ℚ_[l]] EllAdicAlgClosure l) {Λ : Submodule (integralClosure ℤ_[l] E) (m → integralClosure ℤ_[l] E)}
-~~~
+The conclusion is
+
+$$
+\forall x \in \mathsf{LinearMap} . \mathsf{range} \thinspace ( e \thinspace \kappa ) , k \thinspace \kappa \thinspace x \in \mathsf{LinearMap} . \mathsf{range} \thinspace ( e \thinspace \kappa )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem map_mem_range_idempotent
+    (κ : ℕ) :
+    ∀ x ∈ LinearMap.range (e κ), k κ x ∈ LinearMap.range (e κ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SL2Transitivity"]
+    m1["CompatibleMatrices"]
+    m2["WordRepresentation"]
+    m3["PrimitiveVector"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[IdempotentConjugation.SL2Transitivity](IdempotentConjugation/SL2Transitivity.lean) · [IdempotentConjugation.CompatibleMatrices](IdempotentConjugation/CompatibleMatrices.lean) · [IdempotentConjugation.WordRepresentation](IdempotentConjugation/WordRepresentation.lean) · [IdempotentConjugation.PrimitiveVector](IdempotentConjugation/PrimitiveVector.lean)
 
 ## Subdirectories
 
@@ -60,5 +88,3 @@ theorem conj_ex (j : E →ₐ[ℚ_[l]] EllAdicAlgClosure l) {Λ : Submodule (int
 | Combinatorics | 9 | [WordOperators/TraceBound](WordOperators/TraceBound.lean) → [DigitSums/Main](../Combinatorics/DigitSums/Main.lean) |
 | Assembly | 7 | [PositiveDefinite/Main](PositiveDefinite/Main.lean) → [Implications/Part07](../Assembly/Implications/Part07.lean) |
 | GaloisCohomology | 3 | [StableLattice/BasisMatrix](StableLattice/BasisMatrix.lean) → [LatticeCocycles/StableLattice](../GaloisCohomology/LatticeCocycles/StableLattice.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

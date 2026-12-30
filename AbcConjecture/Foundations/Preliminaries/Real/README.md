@@ -16,17 +16,63 @@ One exit from this directory is [Increments](Increments.lean), imported by [Hada
 
 [Real/Increments](Increments.lean) → [HarderNarasimhanExistence/Existence](../../HadamardValuedLattices/HarderNarasimhanExistence/Existence.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Increments.lean](Increments.lean#L99) at line 99
+## Statement of `nonpos_of_midpoint`
 
-~~~lean
-theorem tendsto_div_of_convexOn {f : ℝ → ℝ} {r : ℝ} (conv : ConvexOn ℝ (Ici 0) f) (pos : ∀ x, 0 ≤ f x)
-~~~
+In this directory, [Real.Increments](Increments.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GeometricOrbitInterval.lean](GeometricOrbitInterval.lean#L21) at line 21
+- $\lbrace g : \mathbb{R} \to \mathbb{R} \rbrace$
 
-~~~lean
-theorem unique (hq : 1 < q) (hμ : 0 < μ) {m n : ℤ} (hm : t ≤ μ * q ^ m ∧ μ * q ^ m < q * t)
-~~~
+- $\lbrace x \thinspace z : \mathbb{R} \rbrace$
+
+- $( \mathsf{hxz} : x \le z )$
+
+- $( \mathsf{cont} : \mathsf{ContinuousOn} \thinspace g \thinspace ( \mathsf{Icc} \thinspace x \thinspace z ) )$
+
+- $( \mathsf{mid} : \forall c \thinspace h , 0 \le h \to x \le c - h \to c + h \le z \to 2 \cdot g \thinspace c \le g \thinspace ( c - h ) + g \thinspace ( c + h ) )$
+
+- $( \mathsf{hx} : g \thinspace x = 0 )$
+
+- $( \mathsf{hz} : g \thinspace z = 0 )$
+
+The conclusion is
+
+$$
+\forall y \in \mathsf{Icc} \thinspace x \thinspace z , g \thinspace y \le 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nonpos_of_midpoint
+    {g : ℝ → ℝ}
+    {x z : ℝ}
+    (hxz : x ≤ z)
+    (cont : ContinuousOn g (Icc x z))
+    (mid : ∀ c h, 0 ≤ h → x ≤ c - h → c + h ≤ z → 2 * g c ≤ g (c - h) + g (c + h))
+    (hx : g x = 0)
+    (hz : g z = 0) :
+    ∀ y ∈ Icc x z, g y ≤ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Increments"]
+    m1["Existence"]
+    m2["IndexFunction"]
+    m3["ChainJoin"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[Real.Increments](Increments.lean) · [HarderNarasimhanExistence.Existence](../../HadamardValuedLattices/HarderNarasimhanExistence/Existence.lean) · [Pure.IndexFunction](../../Places/ClosedSubobjects/Pure/IndexFunction.lean) · [Pure.ChainJoin](../../Places/ClosedSubobjects/Pure/ChainJoin.lean)
 
 ## Files here
 
@@ -47,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Places | 2 | [Real/Increments](Increments.lean) → [Pure/IndexFunction](../../Places/ClosedSubobjects/Pure/IndexFunction.lean) |
 | Convex | 1 | [Real/Increments](Increments.lean) → [Convex/MidpointConvex](../Convex/MidpointConvex.lean) |
 | HadamardValuedLattices | 1 | [Real/Increments](Increments.lean) → [HarderNarasimhanExistence/Existence](../../HadamardValuedLattices/HarderNarasimhanExistence/Existence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Frames/Forms/Mai
 
 [Wronskians/Main](Main.lean) → [Forms/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L84) at line 84
+## Statement of `box_mul_box`
 
-~~~lean
-theorem _root_.SteinbergRankThree.Surface.AtGeneric.hasWronskians (X : S₀.AtGeneric) (c : X.v.Corrects) : X.v.HasWronskians (rate / 3) :=
-~~~
+In this directory, [Wronskians.BoxJets](BoxJets.lean#L67) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Rank.lean](Rank.lean#L53) at line 53
+- $\lbrace u \rbrace$
 
-~~~lean
-theorem Slow.mul_area_le_realModuleDim (S : Slow σ J t q h) (z : 0 ≤ h) (f : Fills L (.pi .univ Z) (box L (fun _ => S.y) fun _ => t) (s + (e - L.app S.op e)))
-~~~
+- $( l : t \le u )$
+
+The conclusion is
+
+$$
+\mathsf{box} \thinspace L \thinspace y \thinspace t \cdot \mathsf{box} \thinspace L \thinspace y \thinspace u = \mathsf{box} \thinspace L \thinspace y \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem box_mul_box
+    {u}
+    (l : t ≤ u) :
+    box L y t * box L y u = box L y t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Convergence"]
+    m1["BoxJets"]
+    m2["TaylorIdentities"]
+    m3["Surjectivity"]
+    m4["Operator"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[PoincareSeries.Convergence](../../../Lamination/PoincareSeries/Convergence.lean) · [Wronskians.BoxJets](BoxJets.lean) · [Diagonals.TaylorIdentities](../../../Lamination/Diagonals/TaylorIdentities.lean) · [Wronskians.Surjectivity](Surjectivity.lean) · [Wronskians.Operator](Operator.lean)
 
 ## Files here
 
@@ -68,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Twists | 4 | [Wronskians/InclusionCriterion](InclusionCriterion.lean) → [Twists/InclusionCriterion](../Twists/InclusionCriterion.lean) |
 | SteinbergForms | 2 | [Wronskians/Rank](Rank.lean) → [Wronskians/DimensionCount](../../../../SteinbergForms/Frames/Wronskians/DimensionCount.lean) |
 | Main.lean | 1 | [Wronskians/Main](Main.lean) → [Forms/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

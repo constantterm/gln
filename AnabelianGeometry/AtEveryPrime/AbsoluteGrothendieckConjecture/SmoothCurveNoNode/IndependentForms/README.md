@@ -16,17 +16,57 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [IndependentForms/Main](Main.lean) → [SmoothCurveNoNode/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L36) at line 36
+## Statement of `exists_open_normal_mul_not_mem_atEveryPrime`
 
-~~~lean
-theorem two_independent_forms_of_centreless_atEveryPrime (hz : ProPCurveIsomorphisms.Zen_Cut_atEveryPrime p) (hc : CentraliserPropertiesAtEveryPrime p) : Two_Cut_atEveryPrime p := by
-~~~
+In this directory, [IndependentForms.CuspCosets](CuspCosets.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CuspCosets.lean](CuspCosets.lean#L45) at line 45
+- $( I : \mathsf{Subgroup} \thinspace X . F )$
 
-~~~lean
-theorem value_eq_mul_value_of_mem_cusp_group_atEveryPrime {A : ArithAtEveryPrime X} (hpow : PadicPowersAtEveryPrime p) {N : Subgroup X.F} (hN : IsOpen (N : Set X.F)) {c : Fin X.n}
-~~~
+- $( \mathsf{hI} : \mathsf{IsClosed} \thinspace ( I : \mathsf{Set} \thinspace X . F ) )$
+
+- $( a \thinspace b : X . F )$
+
+- $( \mathsf{ha} : a \notin I )$
+
+- $( \mathsf{hb} : b \notin I )$
+
+The conclusion is
+
+$$
+\exists \mathsf{N0} : \mathsf{Subgroup} \thinspace X . F , \mathsf{IsOpen} \thinspace ( \mathsf{N0} : \mathsf{Set} \thinspace X . F ) \land \mathsf{N0} . \mathsf{Normal} \land \forall u \in \mathsf{N0} , u \cdot a \notin I \land u \cdot b \notin I
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_open_normal_mul_not_mem_atEveryPrime
+    (I : Subgroup X.F)
+    (hI : IsClosed (I : Set X.F))
+    (a b : X.F)
+    (ha : a ∉ I)
+    (hb : b ∉ I) :
+    ∃ N0 : Subgroup X.F, IsOpen (N0 : Set X.F) ∧ N0.Normal ∧ ∀ u ∈ N0, u * a ∉ I ∧ u * b ∉ I
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>SmoothCurveNoNode.IndependentForms.CuspCosets"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>SmoothCurveNoNode.IndependentForms.CuspCosets"]
+    m2["IntermediateStatements"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[IndependentForms.CuspCosets](../../../../AbsoluteGrothendieckConjecture/SmoothCurveNoNode/IndependentForms/CuspCosets.lean) · [IndependentForms.CuspCosets](CuspCosets.lean) · [ProPIsomorphisms.IntermediateStatements](../../ProPIsomorphisms/IntermediateStatements.lean) · [IndependentForms.Main](Main.lean)
 
 ## Files here
 
@@ -56,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [IndependentForms/Main](Main.lean) → [SmoothCurveNoNode/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

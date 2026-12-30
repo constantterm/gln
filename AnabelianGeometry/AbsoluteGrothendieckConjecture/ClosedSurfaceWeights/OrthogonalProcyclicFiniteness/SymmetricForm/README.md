@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [PuncturedSurface
 
 [SymmetricForm/Main](Main.lean) → [SharpCount/ReducedTree](../../../PuncturedSurfaceWeights/SharpCount/ReducedTree.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `symmetricForm_B_symm`
 
-~~~lean
-theorem symmetricSplitting_holds : existsEquivariantProduct p := productSplitting_of_existsSymmetricSplittingForm p (existsSymmetricSplittingForm_holds p)
-~~~
+In this directory, [SymmetricForm.Existence](Existence.lean#L100) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Existence.lean](Existence.lean#L162) at line 162
+- $( x : F )$
 
-~~~lean
-theorem existsSymmetricSplittingForm_of_V0 (hV0 : AbsoluteGrothendieck.ProcyclicUniformWeights.FreeActionCrossedMaps.surfaceRegularCrossedMapsCoboundary p) : existsSymmetricSplittingForm p := by
-~~~
+- $( f \thinspace h : \mathbf{N1} \thinspace p \thinspace ( \mathbf{N2} \thinspace c ) )$
+
+Here $\mathbf{N1}$ denotes `locallyConstantModP`, $\mathbf{N2}$ denotes `procyclicCosetSpace`, $\mathbf{N3}$ denotes `defectBilinearForm`.
+
+The conclusion is
+
+$$
+\mathbf{N3} \thinspace p \thinspace d \thinspace o \thinspace x \thinspace f \thinspace h = \mathbf{N3} \thinspace p \thinspace d \thinspace o \thinspace x \thinspace h \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem symmetricForm_B_symm
+    (x : F)
+    (f h : locallyConstantModP p (procyclicCosetSpace c)) :
+    defectBilinearForm p d o x f h = defectBilinearForm p d o x h f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FreeOffClosedSet"]
+    m1["Existence"]
+    m2["InvariantBilinearForms"]
+    m3["ProductSplitting"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SymmetricForm.FreeOffClosedSet](FreeOffClosedSet.lean) · [SymmetricForm.Existence](Existence.lean) · [QuadraticRoots.InvariantBilinearForms](../QuadraticRoots/InvariantBilinearForms.lean) · [Reduction.ProductSplitting](../Reduction/ProductSplitting.lean) · [SymmetricForm.Main](Main.lean)
 
 ## Files here
 
@@ -56,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 1 | [SymmetricForm/Main](Main.lean) → [ClosedSurfaceWeights/Main](../../Main.lean) |
 | PuncturedSurfaceWeights | 1 | [SymmetricForm/Main](Main.lean) → [SharpCount/ReducedTree](../../../PuncturedSurfaceWeights/SharpCount/ReducedTree.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

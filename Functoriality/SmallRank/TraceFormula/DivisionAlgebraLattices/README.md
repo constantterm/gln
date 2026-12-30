@@ -16,17 +16,49 @@ One exit from this directory is [CocompactLatticeData](CocompactLatticeData.lean
 
 [DivisionAlgebraLattices/CocompactLatticeData](CocompactLatticeData.lean) → [UnitaryLatticeDatum/SmoothExtensions](../UnitaryLatticeDatum/SmoothExtensions.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CocompactLatticeData.lean](CocompactLatticeData.lean#L297) at line 297
+## Statement of `good_pull`
 
-~~~lean
-theorem dic (hJ : SimpleTraceFormula.GlobalJacquetLanglandsTransfer) (hS : AutomorphicRepresentationsGL.StrongMultiplicityOne₃) (hne : Z.SB.Nonempty) (hn : 1 ≤ n) : Dic Z hs (gB hs S f hθ) := by
-~~~
+In this directory, [DivisionAlgebraLattices.CocompactLatticeData](CocompactLatticeData.lean#L210) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HarmonicCochains.lean](HarmonicCochains.lean#L280) at line 280
+- $\lbrace \rho : \mathsf{Rp} \thinspace ( \mathsf{GLv} \thinspace ( \mathsf{Fin} \thinspace ( 2 \cdot n + 1 ) ) \thinspace w ) \rbrace$
 
-~~~lean
-theorem harmonicCochain_statement_holds : LocalComponentsIsomorphismInvariant := by
-~~~
+The conclusion is
+
+$$
+( Z . \mathsf{pull} \thinspace \mathsf{hw} \thinspace \rho ) . \mathsf{Good} \leftrightarrow \rho . \mathsf{Good}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem good_pull
+    {ρ : Rp (GLv (Fin (2 * n + 1)) w)} :
+    (Z.pull hw ρ).Good ↔ ρ.Good
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalComponents"]
+    m1["CocompactLatticeData"]
+    m2["Langlands<br/>Classification.Main"]
+    m3["FrameExistence"]
+    m4["DivisionAlgebra<br/>Lattices.Main"]
+    m5["SmoothExtensions"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[DivisionAlgebraLattices.LocalComponents](LocalComponents.lean) · [DivisionAlgebraLattices.CocompactLatticeData](CocompactLatticeData.lean) · [LanglandsClassification.Main](../../RealGroups/LanglandsClassification/Main.lean) · [AlgebrasWithInvolution.FrameExistence](../../Adeles/AlgebrasWithInvolution/FrameExistence.lean) · [DivisionAlgebraLattices.Main](Main.lean) · [UnitaryLatticeDatum.SmoothExtensions](../UnitaryLatticeDatum/SmoothExtensions.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reciprocity | 2 | [DivisionAlgebraLattices/HarmonicCochains](HarmonicCochains.lean) → [ComplexPlace/HarmonicModule](../../../../Reciprocity/RegularWeight/RealGroups/ComplexPlace/HarmonicModule.lean) |
 | UnitarySpectralSide | 2 | [DivisionAlgebraLattices/HarmonicCochains](HarmonicCochains.lean) → [UnitarySpectralSide/LocalOperators](../UnitarySpectralSide/LocalOperators.lean) |
 | Assembly | 1 | [DivisionAlgebraLattices/Main](Main.lean) → [UnitaryBaseChange/ConditionalLift](../../Assembly/UnitaryBaseChange/ConditionalLift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

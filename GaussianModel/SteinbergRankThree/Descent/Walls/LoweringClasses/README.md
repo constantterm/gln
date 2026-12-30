@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Descent/Walls/Ma
 
 [LoweringClasses/Main](Main.lean) → [Walls/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L21) at line 21
+## Statement of `Lowering.nef_neg`
 
-~~~lean
-theorem Lowering.isTrue (h : Lowering e (1, D)) (nef : Nef (1, D)) : IsTrue D := ⟨1, nef, h.nef_neg nef⟩
-~~~
+In this directory, [LoweringClasses.Main](Main.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ZariskiDecomposition.lean](ZariskiDecomposition.lean#L56) at line 56
+- $( h : \mathsf{Lowering} \thinspace e \thinspace ( 1 , D ) )$
 
-~~~lean
-theorem zariski (d : 0 ≤ γ.1) (p : 0 ≤ dot γ γ) : ∃ β, Nef β ∧ β ≼ γ ∧ dot γ γ ≤ dot β β := by
-~~~
+- $( \mathsf{nef} : \mathsf{Nef} \thinspace ( 1 , D ) )$
+
+The conclusion is
+
+$$
+\mathsf{Nef} \thinspace ( 1 , - D )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Lowering.nef_neg
+    (h : Lowering e (1, D))
+    (nef : Nef (1, D)) :
+    Nef (1, -D)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntersectionBound"]
+    m1["LoweringClasses.Main"]
+    m2["ZariskiDecomposition"]
+    m3["Walls.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LoweringClasses.IntersectionBound](IntersectionBound.lean) · [LoweringClasses.Main](Main.lean) · [LoweringClasses.ZariskiDecomposition](ZariskiDecomposition.lean) · [Walls.Main](../Main.lean)
 
 ## Files here
 
@@ -59,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 1 | [LoweringClasses/Main](Main.lean) → [Walls/Main](../Main.lean) |
 | SharpWalls.lean | 1 | [LoweringClasses/ZariskiDecomposition](ZariskiDecomposition.lean) → [Walls/SharpWalls](../SharpWalls.lean) |
 | Twist | 1 | [LoweringClasses/ZariskiDecomposition](ZariskiDecomposition.lean) → [Twist/Cone](../Twist/Cone.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

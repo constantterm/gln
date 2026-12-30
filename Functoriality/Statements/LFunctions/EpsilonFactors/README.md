@@ -16,17 +16,53 @@ One exit from this directory is [StandardCharacterFactors](StandardCharacterFact
 
 [EpsilonFactors/StandardCharacterFactors](StandardCharacterFactors.lean) → [CompletedLFunctions/Contragredient](../CompletedLFunctions/Contragredient.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [StandardCharacterFactors.lean](StandardCharacterFactors.lean#L136) at line 136
+## Statement of `exists_eR_one_eq_const`
 
-~~~lean
-theorem fe0 : StandardFunctionalEquation := by
-~~~
+In this directory, [EpsilonFactors.LocalShape](LocalShape.lean#L59) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HeckeProductFormula.lean](HeckeProductFormula.lean#L373) at line 373
+$$
+( \varphi : \mathbf{N1} . \mathsf{RealParameter}_{3} )
+$$
 
-~~~lean
-theorem indep : Indep := by
-~~~
+Here $\mathbf{N1}$ denotes `ArchimedeanWeilGroup`.
+
+The conclusion is
+
+$$
+\exists c : \mathbb{C} , c \ne 0 \land \forall s , \mathsf{eR} \thinspace 1 \thinspace \varphi \thinspace s = c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eR_one_eq_const
+    (φ : ArchimedeanWeilGroup.RealParameter₃) :
+    ∃ c : ℂ, c ≠ 0 ∧ ∀ s, eR 1 φ s = c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["LocalShape"]
+    m2["Main"]
+    m3["Chebotarev"]
+    m4["Contragredient"]
+    m5["EulerProductFamilies"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RankOne.Lemmas](../../../SmallRank/AutomorphicForms/RankOne/Lemmas.lean) · [EpsilonFactors.LocalShape](LocalShape.lean) · [WeilDeligne.Main](../../../SmallRank/GaloisRepresentations/WeilDeligne/Main.lean) · [Reciprocity.Chebotarev](../../../SmallRank/ClassFieldTheory/Reciprocity/Chebotarev.lean) · [CompletedLFunctions.Contragredient](../CompletedLFunctions/Contragredient.lean) · [CompletedLFunctions.EulerProductFamilies](../CompletedLFunctions/EulerProductFamilies.lean)
 
 ## Files here
 
@@ -66,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinLFunctions | 2 | [EpsilonFactors/AdditiveCharacters](AdditiveCharacters.lean) → [ArtinLFunctions/DirichletCharacter](../ArtinLFunctions/DirichletCharacter.lean) |
 | AutomorphicForms | 2 | [EpsilonFactors/HeckeProductFormula](HeckeProductFormula.lean) → [AdjointLift/SymmetricSquareGL3](../../AutomorphicForms/AdjointLift/SymmetricSquareGL3.lean) |
 | ArtinConjecture | 1 | [EpsilonFactors/AdditiveCharacters](AdditiveCharacters.lean) → [LocalConstants/StandardCharacter](../../../../ArtinConjecture/GaloisFields/LFunctions/LocalConstants/StandardCharacter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

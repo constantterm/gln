@@ -16,17 +16,64 @@ One exit from this directory is [Main](Main.lean), imported by [Curves/ArtinSchr
 
 [IsotypicPartCharTwo/Main](Main.lean) → [ArtinSchreierCharTwo/FromHurwitz](../../Curves/ArtinSchreierCharTwo/FromHurwitz.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L24) at line 24
+## Statement of `orderTwentyOneChar_ne_zero`
 
-~~~lean
-theorem kloostermanRankTwo_holds : KloostermanRankTwo := by
-~~~
+In this directory, [IsotypicPartCharTwo.Main](Main.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeightOrthogonality.lean](WeightOrthogonality.lean#L84) at line 84
+- $\lbrace F : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem sum_kloostermanWeight_swap_mul_inv {F : Type} [Field F] [Fintype F] [DecidableEq F] (hF : Fintype.card F = 64)
-~~~
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $( \chi : F \to \mathbf{N1} \thinspace \mathbb{Q} )$
+
+- $( h \chi : \mathbf{N2} \thinspace \chi )$
+
+- $( a : F )$
+
+- $( \mathsf{ha} : a \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `AlgebraicClosure`, $\mathbf{N2}$ denotes `IsOrderTwentyOneChar`.
+
+The conclusion is
+
+$$
+\chi \thinspace a \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem orderTwentyOneChar_ne_zero
+    {F : Type}
+    [Field F]
+    (χ : F → AlgebraicClosure ℚ)
+    (hχ : IsOrderTwentyOneChar χ)
+    (a : F)
+    (ha : a ≠ 0) :
+    χ a ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Existence"]
+    m1["Main"]
+    m2["InvolutionSwap"]
+    m3["Projector"]
+    m4["FromHurwitz"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[IsotypicPartCharTwo.Existence](Existence.lean) · [IsotypicPartCharTwo.Main](Main.lean) · [IsotypicPartCharTwo.InvolutionSwap](InvolutionSwap.lean) · [IsotypicPartCharTwo.Projector](Projector.lean) · [ArtinSchreierCharTwo.FromHurwitz](../../Curves/ArtinSchreierCharTwo/FromHurwitz.lean)
 
 ## Files here
 
@@ -59,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Curves | 1 | [IsotypicPartCharTwo/Main](Main.lean) → [ArtinSchreierCharTwo/FromHurwitz](../../Curves/ArtinSchreierCharTwo/FromHurwitz.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

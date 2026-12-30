@@ -16,17 +16,45 @@ One exit from this directory is [NoExactForm](NoExactForm.lean), imported by [Cu
 
 [CartierOperator/NoExactForm](NoExactForm.lean) → [Assembly/Part03](../Assembly/Part03.lean) → … 6 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [NoExactForm.lean](NoExactForm.lean#L128) at line 128
+## Statement of `dm_and_deg_canonical`
 
-~~~lean
-theorem noExactFormAtMovingPoint_of : HS → FunctionFieldAuxiliaryStatement → RiemannRochWithForms → PrescribedPrincipalParts → OperatorOnForms → LA → DualFunctionStatement → BoundedOrderStatement → NoEx…
-~~~
+In this directory, [CartierOperator.Coefficients](Coefficients.lean#L118) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MatrixIdentity.lean](MatrixIdentity.lean#L65) at line 65
+- $( H : \mathsf{ijD} \thinspace d \thinspace K \thinspace D \thinspace P \thinspace u \thinspace \theta )$
 
-~~~lean
-theorem lastComponentProjection_mul_componentMatrix (H : ijD d K D P u θ) (c : Y.F →+ Y.F) (h0 : ∀ h, c h ^ (n + 1) = -d^[n + 1 - 1] h) {E E' : Dv k Y.F} (bh : Module.Basis (Fin a) k (RiemannRochSubmodu…
-~~~
+The conclusion is
+
+$$
+\mathsf{dm} \thinspace k \thinspace ( \mathsf{LL} \thinspace K ) = g \land \mathsf{deg} \thinspace K = 2 \cdot g - 2
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dm_and_deg_canonical
+    (H : ijD d K D P u θ) :
+    dm k (LL K) = g ∧ deg K = 2 * g - 2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrobeniusCoefficients"]
+    m1["Coefficients"]
+    m2["CoefficientFunctionals"]
+    m3["MatrixIdentity"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[CartierOperator.FrobeniusCoefficients](FrobeniusCoefficients.lean) · [CartierOperator.Coefficients](Coefficients.lean) · [CartierOperator.CoefficientFunctionals](CoefficientFunctionals.lean) · [CartierOperator.MatrixIdentity](MatrixIdentity.lean)
 
 ## Files here
 
@@ -57,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 3 | [CartierOperator/NoExactForm](NoExactForm.lean) → [Assembly/Part01](../Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,60 @@ One exit from this directory is [CycleFormTheta](CycleFormTheta.lean), imported 
 
 [DualityAndTransport/CycleFormTheta](CycleFormTheta.lean) → [FormLeibnizRule/Main](../../FormLeibnizRule/Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CycleFormTheta.lean](CycleFormTheta.lean#L29) at line 29
+## Statement of `exists_basisAugmentation_ne_zero`
 
-~~~lean
-theorem dualityThetaCompatibility_of_sen (hF : ProPSurfaceGroupDuality.FormStatement) (hB : ProPSurfaceGroupDuality.BaseStatement) (hL : ProPSurfaceGroupDuality.LinkStatement p) (hNat : ProPSurfaceGroup…
-~~~
+In this directory, [DualityAndTransport.CycleFormTheta](CycleFormTheta.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GeneratorDerivativeMatrix.lean](GeneratorDerivativeMatrix.lean#L227) at line 227
+- $\lbrace X : \mathsf{Ctx} \thinspace p \rbrace$
 
-~~~lean
-theorem boundary_equivariant_of_isFoxDerivationMatrix₂ {X : Ctx p} (M : Mod X) {act : OpenInertiaAction p M.h} {U : padicInertiaSubgroup p → Matrix (Fin M.R) (Fin M.R) (padicIntMvPowerSeries p M.h)}
-~~~
+- $( M : \mathsf{Mod} \thinspace X )$
+
+- $\lbrace \mathsf{act} : \mathbf{N1} \thinspace p \thinspace M . h \rbrace$
+
+- $( \mathsf{hP} : \mathsf{Pair} \thinspace p \thinspace X . \rho \thinspace M . V \thinspace \mathsf{act} \thinspace M . \mathsf{ab} )$
+
+Here $\mathbf{N1}$ denotes `OpenInertiaAction`, $\mathbf{N2}$ denotes `basisAugmentation`.
+
+The conclusion is
+
+$$
+\exists r , \mathbf{N2} \thinspace M \thinspace r \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_basisAugmentation_ne_zero
+    {X : Ctx p}
+    (M : Mod X)
+    {act : OpenInertiaAction p M.h}
+    (hP : Pair p X.ρ M.V act M.ab) :
+    ∃ r, basisAugmentation M r ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CycleFormEquivariance"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.Complete<br/>CurvesLocalTheorem.FreeCover.DualityAndTransport.CycleFormTheta"]
+    m2["FoxDerivatives"]
+    m3["Generator<br/>DerivativeMatrix"]
+    m4["Main"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.CompleteCurves<br/>LocalTheorem.FreeCover.DualityAndTransport.CycleFormTheta"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[DualityAndTransport.CycleFormEquivariance](CycleFormEquivariance.lean) · [DualityAndTransport.CycleFormTheta](CycleFormTheta.lean) · [DualityAndTransport.FoxDerivatives](FoxDerivatives.lean) · [DualityAndTransport.GeneratorDerivativeMatrix](GeneratorDerivativeMatrix.lean) · [FormLeibnizRule.Main](../../FormLeibnizRule/Main.lean) · [DualityAndTransport.CycleFormTheta](../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/FreeCover/DualityAndTransport/CycleFormTheta.lean)
 
 ## Files here
 
@@ -66,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConstantClasses | 2 | [DualityAndTransport/FoxDerivatives](FoxDerivatives.lean) → [ConstantClasses/BaseExistence](../ConstantClasses/BaseExistence.lean) |
 | FormLeibnizRule | 1 | [DualityAndTransport/CycleFormTheta](CycleFormTheta.lean) → [FormLeibnizRule/Main](../../FormLeibnizRule/Main.lean) |
 | PlaneDuality | 1 | [DualityAndTransport/GeneratorDerivativeMatrix](GeneratorDerivativeMatrix.lean) → [PlaneDuality/MarkedSystemChains](../../PlaneDuality/MarkedSystemChains.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

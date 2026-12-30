@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Unit/Line/Thin](
 
 [Bubble/Main](Main.lean) → [Line/Thin](../../Thin.lean) → … 7 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L106) at line 106
+## Statement of `index_inj`
 
-~~~lean
-theorem bubbles [Lines 𝓜] [Reductions L] : Bubbles 𝓜 (2 * Module.finrank ℚ K + 10) := by
-~~~
+In this directory, [Bubble.Cauchy](Cauchy.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Compare.lean](Compare.lean#L153) at line 153
+- $\lbrace i \thinspace j : \mathsf{Fin} \thinspace m \times \mathsf{Fin} \thinspace N \rbrace$
 
-~~~lean
-theorem defects_le (hl : l ≤ m) (le : h ≤ h') : defects X p θ ((h' * m * s * Real.log (pnorm p)) • 𝓜.div p) ρ m α l ≤
-~~~
+The conclusion is
+
+$$
+\mathsf{index} \thinspace i = \mathsf{index} \thinspace j \leftrightarrow i = j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem index_inj
+    {i j : Fin m × Fin N} :
+    index i = index j ↔ i = j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Size"]
+    m1["Cauchy"]
+    m2["Multipole"]
+    m3["Layer"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Bubble.Size](Size.lean) · [Bubble.Cauchy](Cauchy.lean) · [Bubble.Multipole](Multipole.lean) · [Bubble.Layer](Layer.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Thin.lean | 1 | [Bubble/Main](Main.lean) → [Line/Thin](../../Thin.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

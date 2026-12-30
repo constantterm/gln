@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [FormalModule/Main](Main.lean) → [BlocksAndHolonomy/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `ot`
 
-~~~lean
-theorem integralityCriterion_holds₃ (p : ℕ) [Fact p.Prime] : IntegralityStatement p := by
-~~~
+In this directory, [FormalModule.Env](Env.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Splitting.lean](Splitting.lean#L29) at line 29
+- $\lbrace x : \mathbf{N1} \thinspace 1 \thinspace \mathsf{CC} \rbrace$
 
-~~~lean
-theorem spl_of_lattice_splitting (E : it_Env L r) (hN : Nice io L r) (c : EigenbasisCoordinates L wt) {X : Type} [Fintype X]
-~~~
+Here $\mathbf{N1}$ denotes `LeafSeriesFractionField`, $\mathbf{N2}$ denotes `FormalLocalRing`.
+
+The conclusion is
+
+$$
+x \in \mathbf{N2} \thinspace \mathsf{CC} \leftrightarrow x \in E . T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ot
+    {x : LeafSeriesFractionField 1 CC} :
+    x ∈ FormalLocalRing CC ↔ x ∈ E.T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Env"]
+    m2["Lattice"]
+    m3["Representatives"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[FormalModule.Basic](Basic.lean) · [FormalModule.Env](Env.lean) · [FormalModule.Lattice](Lattice.lean) · [FormalModule.Representatives](Representatives.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [FormalModule/Main](Main.lean) → [BlocksAndHolonomy/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

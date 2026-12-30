@@ -16,17 +16,52 @@ One exit from this directory is [Multiplicities](Multiplicities.lean), imported 
 
 [Polarisation/Multiplicities](Multiplicities.lean) → [Surface/Flatness](../Flatness.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Multiplicities.lean](Multiplicities.lean#L132) at line 132
+## Statement of `kernels_anti`
 
-~~~lean
-theorem Leaves.le_hull (s : v.Leaves U L α) (hw : η + ∑ i, (L i).width = w) (hp : S.bound * ∑ i, (α i).peak = p) (wide : p ≤ η) (e : 0 < ε) :
-~~~
+In this directory, [Polarisation.JetDecomposition](JetDecomposition.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteDegree.lean](FiniteDegree.lean#L107) at line 107
+- $( l : \forall i , \varphi \thinspace i \le \alpha \thinspace i )$
 
-~~~lean
-theorem exists_near_finite (a : v.fieldAt U A) {ε : ℝ} (e : 0 < ε) :
-~~~
+- $( x : P )$
+
+The conclusion is
+
+$$
+\mathsf{kernels} \thinspace L \thinspace \alpha \thinspace x \le \mathsf{kernels} \thinspace L \thinspace \varphi \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem kernels_anti
+    (l : ∀ i, φ i ≤ α i)
+    (x : P) :
+    kernels L α x ≤ kernels L φ x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SiteRelations"]
+    m1["JetDecomposition"]
+    m2["Product"]
+    m3["Frames"]
+    m4["SubspaceJetBound"]
+    m5["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RichFields.SiteRelations](../../../MaassForms/RichFields/SiteRelations.lean) · [Polarisation.JetDecomposition](JetDecomposition.lean) · [Hull.Product](../../../MaassForms/Variety/Hull/Product.lean) · [Surface.Frames](../Frames.lean) · [Polarisation.SubspaceJetBound](SubspaceJetBound.lean) · [WildClass.Defs](../../Picard/WildClass/Defs.lean)
 
 ## Files here
 
@@ -68,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Flatness.lean | 3 | [Polarisation/MatrixApproximation](MatrixApproximation.lean) → [Surface/Flatness](../Flatness.lean) |
 | Picard | 2 | [Polarisation/JetDecomposition](JetDecomposition.lean) → [WildClass/Defs](../../Picard/WildClass/Defs.lean) |
 | SteinbergForms | 2 | [Polarisation/MatrixApproximation](MatrixApproximation.lean) → [Stars/SmallSystems](../../../SteinbergForms/Variety/Stars/SmallSystems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [Statement](Statement.lean), imported by [Result
 
 [Ihara/Statement](Statement.lean) → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L7) at line 7
+## Statement of `ev_word`
 
-~~~lean
-structure IharaIsomorphism : Prop where
-~~~
+In this directory, [Ihara.DrinfeldPairs](DrinfeldPairs.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IharaIsomorphism.lean](IharaIsomorphism.lean#L9) at line 9
+- $( u \thinspace v : P )$
 
-~~~lean
-theorem iharaIsomorphism : IharaIsomorphism :=
-~~~
+- $( w : \mathsf{Tripod} )$
+
+The conclusion is
+
+$$
+\mathsf{ev} \thinspace u \thinspace v \thinspace ( \mathsf{word} \thinspace \mathsf{fx} \thinspace \mathsf{fy} \thinspace w ) = \mathsf{word} \thinspace u \thinspace v \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ev_word
+    (u v : P)
+    (w : Tripod) :
+    ev u v (word fx fy w) = word u v w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["DrinfeldPairs"]
+    m2["Defs"]
+    m3["Action"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LGroup.Basic](../LGroup/Basic.lean) · [Ihara.DrinfeldPairs](DrinfeldPairs.lean) · [ProfiniteCompletion.Defs](../../GrothendieckTeichmuller/ProfiniteGroups/ProfiniteCompletion/Defs.lean) · [Ihara.Action](Action.lean)
 
 ## Files here
 
@@ -57,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Results | 2 | [Ihara/IharaIsomorphism](IharaIsomorphism.lean) → [Results/Main](../../../Results/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

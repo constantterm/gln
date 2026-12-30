@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [GaloisRepresenta
 
 [FontaineMazurSmallPrimes/Main](Main.lean) → [Semisimple/IrreducibleSummands](../../../../Reciprocity/RegularWeight/GaloisRepresentations/Semisimple/IrreducibleSummands.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L1724) at line 1724
+## Statement of `eq_zero_of_trace`
 
-~~~lean
-theorem DworkFamily.St.fontaineMazurOddSmallPrime_explicit : DworkFamily.St.FontaineMazurOddRankAdequate := DworkFamily.St.fontaineMazurOddSmallPrime_explicit_of DworkFamily.DworkTraceIdentitySmallPrime…
-~~~
+In this directory, [FontaineMazurSmallPrimes.Main](Main.lean#L455) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BrauerNesbitt.lean](BrauerNesbitt.lean#L337) at line 337
+- $\lbrace A : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace K \rbrace$
 
-~~~lean
-theorem dworkBigImageTwoPrimesSmallPrime_of_goursat (bq : DworkBigImageSmallPrime) (specialLinearLargeFieldBound_holds : SpecialLinearLargeFieldBound) (gour : DworkFamily.M.GoursatSimpleFactor) : DworkB…
-~~~
+- $( h : \forall M , ( A \cdot M ) . \mathsf{trace} = 0 )$
+
+The conclusion is
+
+$$
+A = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma eq_zero_of_trace
+    {A : Matrix (Fin n) (Fin n) K}
+    (h : ∀ M, (A * M).trace = 0) :
+    A = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BigMonodromy"]
+    m1["FontaineMazur<br/>SmallPrimes.Main"]
+    m2["BrauerNesbitt"]
+    m3["Goursat"]
+    m4["IrreducibleSummands"]
+    m5["FontaineMazur.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FontaineMazurSmallPrimes.BigMonodromy](BigMonodromy.lean) · [FontaineMazurSmallPrimes.Main](Main.lean) · [FontaineMazurSmallPrimes.BrauerNesbitt](BrauerNesbitt.lean) · [FontaineMazurSmallPrimes.Goursat](Goursat.lean) · [Semisimple.IrreducibleSummands](../../../../Reciprocity/RegularWeight/GaloisRepresentations/Semisimple/IrreducibleSummands.lean) · [FontaineMazur.Main](../../Statements/FontaineMazur/Main.lean)
 
 ## Files here
 
@@ -63,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reciprocity | 7 | [FontaineMazurSmallPrimes/Main](Main.lean) → [Semisimple/IrreducibleSummands](../../../../Reciprocity/RegularWeight/GaloisRepresentations/Semisimple/IrreducibleSummands.lean) |
 | FontaineMazurAllRanks | 2 | [FontaineMazurSmallPrimes/BrauerNesbitt](BrauerNesbitt.lean) → [FontaineMazurAllRanks/FromLocalPicardLefschetz](../FontaineMazurAllRanks/FromLocalPicardLefschetz.lean) |
 | Statements | 1 | [FontaineMazurSmallPrimes/Main](Main.lean) → [FontaineMazur/Main](../../Statements/FontaineMazur/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Algebraicity/Fun
 
 [Seesaw/Main](Main.lean) → [FunctionWithPoles/Main](../Main.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L201) at line 201
+## Statement of `notMem_supp`
 
-~~~lean
-theorem _root_.FiniteCoverTheory.DivisibilityMarkings.Primes.Laws.hasSeesaw (I : Index) : (L.theory I).HasSeesaw := by
-~~~
+In this directory, [Seesaw.ExtensionBoxes](ExtensionBoxes.lean#L160) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExtensionBoxes.lean](ExtensionBoxes.lean#L231) at line 231
+- $\lbrace i \thinspace k \rbrace$
 
-~~~lean
-theorem lifts {F G : Extension X ι R A} (h : F.Tighter G) (e : G.sub.primes = s) (b : Rep N Y) {x : I → ℝ}
-~~~
+The conclusion is
+
+$$
+k \notin K . \mathsf{supp} \thinspace i \leftrightarrow k \ne K . q \thinspace i \land \forall b , k \notin ( s \thinspace b ) . \mathsf{set} \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem notMem_supp
+    {i k} :
+    k ∉ K.supp i ↔ k ≠ K.q i ∧ ∀ b, k ∉ (s b).set i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ShearedDirectSums"]
+    m1["ExtensionBoxes"]
+    m2["Seesaw.Main"]
+    m3["FunctionWithPoles.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Seesaw.ShearedDirectSums](ShearedDirectSums.lean) · [Seesaw.ExtensionBoxes](ExtensionBoxes.lean) · [Seesaw.Main](Main.lean) · [FunctionWithPoles.Main](../Main.lean)
 
 ## Files here
 
@@ -62,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Seesaw/Main](Main.lean) → [FunctionWithPoles/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

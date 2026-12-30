@@ -16,17 +16,52 @@ One exit from this directory is [DivisibleOrders](DivisibleOrders.lean), importe
 
 [GoodReduction/DivisibleOrders](DivisibleOrders.lean) → [TorsionPoints/CharZeroCountTheorem](../PicardTorsionPairing/TorsionPoints/CharZeroCountTheorem.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [DivisibleOrders.lean](DivisibleOrders.lean#L29) at line 29
+## Statement of `mem_LL_iff_mem_LS`
 
-~~~lean
-theorem divisibleOrderFunctionsLeContinuum_holds : DivisibleOrderFunctionsLeContinuum := by
-~~~
+In this directory, [GoodReduction.FunctionLifting](FunctionLifting.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ReductionBases/SimpleExtensionIndependence.lean](ReductionBases/SimpleExtensionIndependence.lean#L64) at line 64
+- $( D : \mathsf{Dv} \thinspace K \thinspace F )$
 
-~~~lean
-theorem on_of_pow {ι : Type} [Fintype ι] (s : F) (u : ι → F)
-~~~
+- $( f : F )$
+
+Here $\mathbf{N1}$ denotes `RiemannRochSubmodule`.
+
+The conclusion is
+
+$$
+f \in \mathsf{LL} \thinspace D \leftrightarrow f \in \mathbf{N1}_{5} \thinspace D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_LL_iff_mem_LS
+    (D : Dv K F)
+    (f : F) :
+    f ∈ LL D ↔ f ∈ RiemannRochSubmodule₅ D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlaceReductionStatement"]
+    m1["FunctionLifting"]
+    m2["PoleFunctionsSurjective"]
+    m3["Statements"]
+    m4["Charts"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[GoodReduction.PlaceReductionStatement](PlaceReductionStatement.lean) · [GoodReduction.FunctionLifting](FunctionLifting.lean) · [GoodReduction.PoleFunctionsSurjective](PoleFunctionsSurjective.lean) · [SmoothModels.Statements](../../PadicSection/Covers/SmoothModels/Statements.lean) · [SmoothModels.Charts](../../PadicSection/Covers/SmoothModels/Charts.lean)
 
 ## Subdirectories
 
@@ -79,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | KummerClasses | 1 | [GoodReduction/KummerFormulaStatement](KummerFormulaStatement.lean) → [KummerClasses/CurveComparison](../KummerClasses/CurveComparison.lean) |
 | PicardTorsionPairing | 1 | [GoodReduction/DivisibleOrders](DivisibleOrders.lean) → [TorsionPoints/CharZeroCountTheorem](../PicardTorsionPairing/TorsionPoints/CharZeroCountTheorem.lean) |
 | WildCyclicCovers | 1 | [GoodReduction/KummerFormulaStatement](KummerFormulaStatement.lean) → [WildCyclicCovers/Defs](../WildCyclicCovers/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [RationalCover](RationalCover.lean), imported by
 
 [EtaleCharts/RationalCover](RationalCover.lean) → [DeRham/ClosedPieces](../../../../Results/AllFields/DeRham/ClosedPieces.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RationalCover.lean](RationalCover.lean#L33) at line 33
+## Statement of `framed_pi`
 
-~~~lean
-theorem IsModel.exists_cover {d N : ℕ} {X : Scheme.{0}} {f : X ⟶ Spec (.of ℤ_[p])} (h : IsModel d N f) :
-~~~
+In this directory, [EtaleCharts.EtaleCoordinates](EtaleCoordinates.lean#L93) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SchemeTheoreticClosure.lean](SchemeTheoreticClosure.lean#L12) at line 12
+- $\lbrace d : \mathbb{N} \rbrace$
 
-~~~lean
-theorem exists_closure {X : Scheme.{0}} {f : X ⟶ Spec (.of ℚ_[p])} {d : ℕ} (h : IsVariety d f) :
-~~~
+- $[ \forall i , \mathsf{Algebra} \thinspace \mathbb{Z} \mathbf{N1} [ p ] \thinspace ( R \thinspace i ) ]$
+
+- $( h : \forall i , \mathsf{Framed} \thinspace p \thinspace d \thinspace ( R \thinspace i ) )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\mathsf{Framed} \thinspace p \thinspace d \thinspace ( \forall i , R \thinspace i )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem framed_pi
+    {d : ℕ}
+    [∀ i, Algebra ℤ_[p] (R i)]
+    (h : ∀ i, Framed p d (R i)) :
+    Framed p d (∀ i, R i)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdmissibleBlowup"]
+    m1["EtaleCoordinates"]
+    m2["FibrePowers"]
+    m3["PatchLifting"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[EtaleCharts.AdmissibleBlowup](AdmissibleBlowup.lean) · [EtaleCharts.EtaleCoordinates](EtaleCoordinates.lean) · [IntegralModels.FibrePowers](../../Schemes/IntegralModels/FibrePowers.lean) · [IntegralModels.PatchLifting](../../Schemes/IntegralModels/PatchLifting.lean)
 
 ## Files here
 
@@ -67,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PadicHodgeTheory | 6 | [EtaleCharts/SchemeTheoreticClosure](SchemeTheoreticClosure.lean) → [DeRhamComparison/LatticeWeights](../../PadicHodgeTheory/DeRhamComparison/LatticeWeights.lean) |
 | Results | 2 | [EtaleCharts/RationalCover](RationalCover.lean) → [DeRham/ClosedPieces](../../../../Results/AllFields/DeRham/ClosedPieces.lean) |
 | Schemes | 2 | [EtaleCharts/EtaleCoordinates](EtaleCoordinates.lean) → [IntegralModels/FibrePowers](../../Schemes/IntegralModels/FibrePowers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

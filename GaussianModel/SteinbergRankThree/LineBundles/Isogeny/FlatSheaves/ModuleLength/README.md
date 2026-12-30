@@ -16,17 +16,50 @@ One exit from this directory is [Realisation](Realisation.lean), imported by [Fl
 
 [ModuleLength/Realisation](Realisation.lean) → [Ulrich/LimitRelations](../Ulrich/LimitRelations.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Realisation.lean](Realisation.lean#L79) at line 79
+## Statement of `realDim_eq_zero_iff₂`
 
-~~~lean
-theorem realisesAll [Scalars K] : RealisesAll K (Op K)ᵐᵒᵖ := fun M _ _ _ _ _ p => by
-~~~
+In this directory, [ModuleLength.Defs](Defs.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L52) at line 52
+- $[ \mathsf{Strict} \thinspace S \thinspace M ]$
 
-~~~lean
-theorem hull_le_comap (h : A ≤ C.comap f) : hull A ≤ (hull C).comap f := by
-~~~
+- $[ \mathsf{FinDim} \thinspace A ]$
+
+The conclusion is
+
+$$
+\mathsf{realDim} \thinspace A = 0 \leftrightarrow A = \bot
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem realDim_eq_zero_iff₂
+    [Strict S M]
+    [FinDim A] :
+    realDim A = 0 ↔ A = ⊥
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["ModuleLength.Defs"]
+    m2["TensorCodes"]
+    m3["EntireFunctionProducts"]
+    m4["FlatSheaves.Defs"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Dimension.Lemmas](../../LimitSheaf/Dimension/Lemmas.lean) · [ModuleLength.Defs](Defs.lean) · [DiagonalTwists.TensorCodes](../SectionCounts/DiagonalTwists/TensorCodes.lean) · [SectionCounts.EntireFunctionProducts](../SectionCounts/EntireFunctionProducts.lean) · [FlatSheaves.Defs](../Defs.lean)
 
 ## Files here
 
@@ -60,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Hartogs.lean | 1 | [ModuleLength/LineDivision](LineDivision.lean) → [FlatSheaves/Hartogs](../Hartogs.lean) |
 | LimitSheaf | 1 | [ModuleLength/Ultralimit](Ultralimit.lean) → [Ultralimit/ModuleLimit](../../LimitSheaf/ApproximateCodes/Ultralimit/ModuleLimit.lean) |
 | Ulrich | 1 | [ModuleLength/Realisation](Realisation.lean) → [Ulrich/LimitRelations](../Ulrich/LimitRelations.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

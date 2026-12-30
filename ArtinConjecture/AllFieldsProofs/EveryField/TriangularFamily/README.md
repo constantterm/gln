@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [EveryField/Autom
 
 [TriangularFamily/Main](Main.lean) → [Automorphy/TriangularFamily](../../../AllFields/EveryField/Automorphy/TriangularFamily.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `evA_X`
 
-~~~lean
-theorem exists_triangular_family_of_familyH2 [FiniteDimensional ℚ_[p] E] (hF : ArtinAllFieldsProofs.TriangularFamilyFilling.FamilyH2Claim F E) {ι : Type} [Finite ι] (v : ι → WildPrime F)
-~~~
+In this directory, [TriangularFamily.GradedCompletion](GradedCompletion.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GradedCompletion.lean](GradedCompletion.lean#L586) at line 586
+- $( j : \kappa )$
 
-~~~lean
-theorem grade (L : Dom E) {ι : Type} [Finite ι] (v : ι → ArtinAllFields.EF.RankInduction₂.WildPrime F)
-~~~
+The conclusion is
+
+$$
+\mathsf{evA} \thinspace L \thinspace x \thinspace \mathsf{hx} \thinspace ( X \thinspace j ) = x \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem evA_X
+    (j : κ) :
+    evA L x hx (X j) = x j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Annihilation"]
+    m1["GradedCompletion"]
+    m2["Evaluation"]
+    m3["WeightedGrading"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TriangularFamily.Annihilation](Annihilation.lean) · [TriangularFamily.GradedCompletion](GradedCompletion.lean) · [TriangularFamily.Evaluation](Evaluation.lean) · [TriangularFamily.WeightedGrading](WeightedGrading.lean) · [TriangularFamily.Main](Main.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [TriangularFamily/Main](Main.lean) → [Automorphy/TriangularFamily](../../../AllFields/EveryField/Automorphy/TriangularFamily.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

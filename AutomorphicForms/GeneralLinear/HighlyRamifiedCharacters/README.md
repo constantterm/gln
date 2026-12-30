@@ -16,11 +16,49 @@ One exit from this directory is [Statement](Statement.lean), imported by [Proofs
 
 [HighlyRamifiedCharacters/Statement](Statement.lean) → [DeepCharacters/Entireness](../Proofs/DeepCharacters/Entireness.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L11) at line 11
+## Statement of `E_eq_one`
 
-~~~lean
-def Dch (M j : ℕ) (χ : DirichletCharacter ℂ (M ^ (2 * j))) : Prop := χ.Even ∧ ∃ t : ℤ, IsCoprime t M ∧
-~~~
+In a related module on the import path, [DeepCharacters.CharacterSumVanishing](../Proofs/DeepCharacters/CharacterSumVanishing.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( z : \mathbb{Z} )$
+
+The conclusion is
+
+$$
+E \thinspace Q \thinspace \mathsf{hQ} \thinspace z = 1 \leftrightarrow Q \cdot z = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem E_eq_one
+    (z : ℤ) :
+    E Q hQ z = 1 ↔ Q * z = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["CharacterSumVanishing"]
+    m2["DividingOutZeros"]
+    m3["FactorizableFunctions"]
+    m4["Entireness"]
+    m5["SchurLemma"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[HighlyRamifiedCharacters.Statement](Statement.lean) · [DeepCharacters.CharacterSumVanishing](../Proofs/DeepCharacters/CharacterSumVanishing.lean) · [DirichletAnalysis.DividingOutZeros](../DirichletAnalysis/DividingOutZeros.lean) · [PeriodLemmas.FactorizableFunctions](../PeriodLemmas/FactorizableFunctions.lean) · [DeepCharacters.Entireness](../Proofs/DeepCharacters/Entireness.lean) · [ArchimedeanModels.SchurLemma](../ArchimedeanModels/SchurLemma.lean)
 
 ## Files here
 
@@ -50,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanParameters | 1 | [HighlyRamifiedCharacters/Statement](Statement.lean) → [ArchimedeanParameters/RamifiedTwist](../ArchimedeanParameters/RamifiedTwist.lean) |
 | InducedSystems | 1 | [HighlyRamifiedCharacters/Statement](Statement.lean) → [InducedSystems/DegreeOneStatement](../InducedSystems/DegreeOneStatement.lean) |
 | MatrixZetaIntegrals | 1 | [HighlyRamifiedCharacters/Statement](Statement.lean) → [MatrixZetaIntegrals/Statement](../MatrixZetaIntegrals/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

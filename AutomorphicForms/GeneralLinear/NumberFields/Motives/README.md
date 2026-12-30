@@ -16,17 +16,50 @@ One exit from this directory is [VarietiesAutomorphy/Algebraicity](VarietiesAuto
 
 [VarietiesAutomorphy/Algebraicity](VarietiesAutomorphy/Algebraicity.lean) → [AllNumberFields/VarietiesFromTransfers](../Statements/AllNumberFields/VarietiesFromTransfers.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [VarietiesAutomorphy/Algebraicity.lean](VarietiesAutomorphy/Algebraicity.lean#L14) at line 14
+## Statement of `ac_mem`
 
-~~~lean
-theorem joinVarietiesPotential : JoinVarietiesPotential :=
-~~~
+In this subtree, [VarietiesAutomorphy.GradedOperators](VarietiesAutomorphy/GradedOperators.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SatoTateVarieties/NumberFields.lean](SatoTateVarieties/NumberFields.lean#L4) at line 4
+- $( z : Z )$
 
-~~~lean
-theorem GeneralLinearForms.Link.ST.joinLawAt (K : Type) [Field K] [NumberField K] : GeneralLinearForms.Link.ST.JoinLawAt K := GeneralLinearForms.Link.ST.joinLawAt_of GeneralLinearForms.Link.varietiesAre…
-~~~
+- $( j )$
+
+The conclusion is
+
+$$
+\forall y \in \mathsf{dg} \thinspace P \thinspace j , \mathsf{ac} \thinspace P \thinspace z \thinspace y \in \mathsf{dg} \thinspace P \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ac_mem
+    (z : Z)
+    (j) :
+    ∀ y ∈ dg P j, ac P z y ∈ dg P j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LefschetzSteps"]
+    m1["GradedOperators"]
+    m2["LefschetzFormula"]
+    m3["ConjugateGraph"]
+    m4["IdempotentPart"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[VarietiesAutomorphy.LefschetzSteps](VarietiesAutomorphy/LefschetzSteps.lean) · [VarietiesAutomorphy.GradedOperators](VarietiesAutomorphy/GradedOperators.lean) · [VarietiesAutomorphy.LefschetzFormula](VarietiesAutomorphy/LefschetzFormula.lean) · [VarietiesAutomorphy.ConjugateGraph](VarietiesAutomorphy/ConjugateGraph.lean) · [VarietiesAutomorphy.IdempotentPart](VarietiesAutomorphy/IdempotentPart.lean)
 
 ## Subdirectories
 
@@ -60,5 +93,3 @@ theorem GeneralLinearForms.Link.ST.joinLawAt (K : Type) [Field K] [NumberField K
 | Statements | 8 | [BettiHodgeNumbers/Main](BettiHodgeNumbers/Main.lean) → [Representations/Steps](../Statements/Representations/Steps.lean) |
 | GaloisRepresentations | 4 | [VarietiesAutomorphy/Algebraicity](VarietiesAutomorphy/Algebraicity.lean) → [ArithmeticRepresentations/VarietyCohomology](../GaloisRepresentations/ArithmeticRepresentations/VarietyCohomology.lean) |
 | LFunctions | 4 | [VarietiesOverNumberFields/Main](VarietiesOverNumberFields/Main.lean) → [RootNumber/CohomologySignTheorem](../LFunctions/RootNumber/CohomologySignTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [MagnusSeriesIdentities/FreeBasis/Part01](Magnus
 
 [FreeBasis/Part01](MagnusSeriesIdentities/FreeBasis/Part01.lean) → [WeightOneNotAlone/Main](../HomologyCharacter/WeightOneNotAlone/Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MagnusSeriesIdentities/FreeBasis/Part01.lean](MagnusSeriesIdentities/FreeBasis/Part01.lean#L8) at line 8
+## Statement of `einv_ofAdd_one_eq_last_inv_atEveryPrime`
 
-~~~lean
-theorem magnusIdentityOne_freeBasis_holds_atEveryPrime (p : ℕ) [Fact p.Prime] : ExistsMagnusSeriesAnyBasisAtEveryPrime p := by
-~~~
+In this subtree, [MagnusDegreeThree.InverseCuspGenerator](MagnusDegreeThree/InverseCuspGenerator.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Assembly/FreeBasisStatements.lean](Assembly/FreeBasisStatements.lean#L11) at line 11
+- $( \mathsf{hH} : \mathbf{N1} \thinspace p \thinspace \mathsf{H0} \thinspace V \thinspace \rho \thinspace \alpha \thinspace \beta \thinspace x \thinspace e )$
 
-~~~lean
-def IsFreeProPContinuousActionAtEveryPrime (H0 : Subgroup (padicInertiaSubgroup p)) (V : Type) [Group V] [TopologicalSpace V]
-~~~
+Here $\mathbf{N1}$ denotes `MarkedGroupHypothesesAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathsf{einv} \thinspace p \thinspace e \thinspace ( \mathsf{Multiplicative} . \mathsf{ofAdd} \thinspace 1 ) = ( x \thinspace ( \mathsf{Fin} . \mathsf{last} \thinspace m ) )^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem einv_ofAdd_one_eq_last_inv_atEveryPrime
+    (hH : MarkedGroupHypothesesAtEveryPrime p H0 V ρ α β x e) :
+    einv p e (Multiplicative.ofAdd 1) = (x (Fin.last m))⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Marked<br/>GroupsManyCusps.MagnusDegreeThree.InverseCuspGenerator"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.Marked<br/>GroupsManyCusps.MagnusDegreeThree.InverseCuspGenerator"]
+    m3["MagnusAction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[MarkedGroupsManyCusps.Statement](Statement.lean) · [MagnusDegreeThree.InverseCuspGenerator](MagnusDegreeThree/InverseCuspGenerator.lean) · [MagnusDegreeThree.InverseCuspGenerator](../../../AbsoluteGrothendieckConjecture/MarkedGroupsManyCusps/MagnusDegreeThree/InverseCuspGenerator.lean) · [MagnusDegreeThree.MagnusAction](MagnusDegreeThree/MagnusAction.lean)
 
 ## Subdirectories
 
@@ -71,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SenOperatorOnFunctions | 4 | [MagnusSeriesIdentities/ActionCoefficients](MagnusSeriesIdentities/ActionCoefficients.lean) → [CosetEigenvectors/TwistedDiagonalisation](../SenOperatorOnFunctions/CosetEigenvectors/TwistedDiagonalisation.lean) |
 | IwasawaAlgebraModules | 3 | [MagnusSeriesIdentities/ActionCoefficients](MagnusSeriesIdentities/ActionCoefficients.lean) → [Words/LinearEigenvalues](../IwasawaAlgebraModules/Words/LinearEigenvalues.lean) |
 | SenOperatorBound | 3 | [FreeBasis/Part01](MagnusSeriesIdentities/FreeBasis/Part01.lean) → [NormBounds/EntryBound](../SenOperatorBound/NormBounds/EntryBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [HypothesisBundles](HypothesisBundles.lean), imp
 
 [Definitions/HypothesisBundles](HypothesisBundles.lean) → [LocalLanglands/Twists](../../PadicGroups/LocalLanglands/Twists.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HypothesisBundles.lean](HypothesisBundles.lean#L14) at line 14
+## Statement of `memSubgroupProduct_mul_left`
 
-~~~lean
-structure GlobalData (K : TotallyRealSubfield) (n : ℕ) (lam : TotallyRealFieldInfinitePlace K → Fin n → ℕ) (v₀ : TotallyRealFieldFinitePlace K) where
-~~~
+In this directory, [Definitions.AutomorphyTheorems](AutomorphyTheorems.lean#L143) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SmoothRepresentationTheorems.lean](SmoothRepresentationTheorems.lean#L35) at line 35
+- $\lbrace p \thinspace g \rbrace$
 
-~~~lean
-structure LocalGLRepresentationTheorems : Prop where
-~~~
+- $( \mathsf{hp} : p \in P )$
+
+The conclusion is
+
+$$
+\mathsf{Om} \thinspace P \thinspace N \thinspace ( p \cdot g ) \leftrightarrow \mathsf{Om} \thinspace P \thinspace N \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem memSubgroupProduct_mul_left
+    {p g}
+    (hp : p ∈ P) :
+    Om P N (p * g) ↔ Om P N g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AttachedGalois<br/>Representations"]
+    m1["AutomorphyTheorems"]
+    m2["SmoothRepresentation<br/>Theorems"]
+    m3["HypothesisBundles"]
+    m4["SteinbergIwahoriVector"]
+    m5["PolarizedStatement"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Definitions.AttachedGaloisRepresentations](AttachedGaloisRepresentations.lean) · [Definitions.AutomorphyTheorems](AutomorphyTheorems.lean) · [Definitions.SmoothRepresentationTheorems](SmoothRepresentationTheorems.lean) · [Definitions.HypothesisBundles](HypothesisBundles.lean) · [Automorphy.SteinbergIwahoriVector](../../GaloisRepresentations/Automorphy/SteinbergIwahoriVector.lean) · [PotentialAutomorphy.PolarizedStatement](../../GaloisRepresentations/PotentialAutomorphy/PolarizedStatement.lean)
 
 ## Files here
 
@@ -66,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reciprocity | 12 | [Definitions/LocalLanglands](LocalLanglands.lean) → [AutomorphicToGalois/LocalLanglandsUniquenessStatement](../../../../Reciprocity/AllWeights/GaloisRepresentations/AutomorphicToGalois/LocalLanglandsUniquenessStatement.lean) |
 | Statements | 10 | [Definitions/HypothesisBundles](HypothesisBundles.lean) → [Functoriality/ArtinAutomorphy](../../Statements/Functoriality/ArtinAutomorphy.lean) |
 | AdmissibleClasses | 7 | [Definitions/ArchimedeanPlaces](ArchimedeanPlaces.lean) → [MainClauses/Clauses](../../../AdmissibleClasses/MainClauses/Clauses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

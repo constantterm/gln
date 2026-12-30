@@ -16,11 +16,50 @@ One exit from this directory is [Composition](Composition.lean), imported by [Se
 
 [BinomialComposition/Composition](Composition.lean) → [DifferenceQuotients/Operators](../../SenOperatorRankOne/DifferenceQuotients/Operators.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Composition.lean](Composition.lean#L168) at line 168
+## Statement of `map_evalRingHom_map_C`
 
-~~~lean
-theorem map_subst_equiv (ι : ℤ_[p] →+* Cp) (s : Cp ≃+* Cp) (hs : ∀ x, s (ι x) = ι x)
-~~~
+In this directory, [BinomialComposition.Composition](Composition.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( f : \mathsf{MvPowerSeries} \thinspace ( \mathsf{Fin} \thinspace 1 ) \thinspace \mathsf{Cp} )$
+
+- $( x : \mathsf{Cp} )$
+
+The conclusion is
+
+$$
+\mathsf{MvPowerSeries} . \mathsf{map} \thinspace ( \mathsf{Polynomial} . \mathsf{evalRingHom} \thinspace x ) \thinspace ( \mathsf{MvPowerSeries} . \mathsf{map} \thinspace \mathsf{Polynomial} . C \thinspace f ) = f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem map_evalRingHom_map_C
+    (f : MvPowerSeries (Fin 1) Cp)
+    (x : Cp) :
+    MvPowerSeries.map (Polynomial.evalRingHom x) (MvPowerSeries.map Polynomial.C f) = f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Composition"]
+    m2["Operators"]
+    m3["BinomialSeries"]
+    m4["Identity"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[BinomialSeries.Defs](../BinomialSeries/Defs.lean) · [BinomialComposition.Composition](Composition.lean) · [DifferenceQuotients.Operators](../../SenOperatorRankOne/DifferenceQuotients/Operators.lean) · [MultiplicativeLeafOperator.BinomialSeries](../../SingleWeightOne/MultiplicativeLeafOperator/BinomialSeries.lean) · [Cocycle.Identity](../../SenDataFromTilt/FormalGroupOperator/Cocycle/Identity.lean)
 
 ## Files here
 
@@ -49,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RestrictionMaps | 1 | [BinomialComposition/Composition](Composition.lean) → [RestrictionMaps/BinomialExponential](../RestrictionMaps/BinomialExponential.lean) |
 | SenDataFromTilt | 1 | [BinomialComposition/Composition](Composition.lean) → [Cocycle/Identity](../../SenDataFromTilt/FormalGroupOperator/Cocycle/Identity.lean) |
 | SingleWeightOne | 1 | [BinomialComposition/Composition](Composition.lean) → [MultiplicativeLeafOperator/BinomialSeries](../../SingleWeightOne/MultiplicativeLeafOperator/BinomialSeries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,47 @@ One exit from this directory is [Composita](Composita.lean), imported by [Positi
 
 [Stage/Composita](Composita.lean) → [Cover/Main](../Main.lean) → … 4 modules … → [Results/Definitions](../../../../../../Results/Definitions.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Composita.lean](Composita.lean#L119) at line 119
+## Statement of `peak_pos`
 
-~~~lean
-theorem hasStages [Layers S] {X : Colours 𝒲} {I : 𝒲.In S} (t : Tied Zn c γ) {π₀} (h : Carries X I c π₀)
-~~~
+In this subtree, [Energy.ProfileBound](Energy/ProfileBound.lean#L93) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{pos} : 0 \lt \mathsf{peak} \thinspace s \thinspace B \thinspace z )$
+
+The conclusion is
+
+$$
+\exists i \in s , 0 \lt B \thinspace i \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem peak_pos
+    (pos : 0 < peak s B z) :
+    ∃ i ∈ s, 0 < B i z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PolynomialEnergy"]
+    m1["ProfileBound"]
+    m2["GaloisColourProfiles"]
+    m3["BumpFunction"]
+    m4["JetSlopes"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Curve.PolynomialEnergy](../../../../Covers/Curve/PolynomialEnergy.lean) · [Energy.ProfileBound](Energy/ProfileBound.lean) · [Energy.GaloisColourProfiles](Energy/GaloisColourProfiles.lean) · [Energy.BumpFunction](Energy/BumpFunction.lean) · [Energy.JetSlopes](Energy/JetSlopes.lean)
 
 ## Subdirectories
 
@@ -54,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Stage/Composita](Composita.lean) → [Cover/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [NarrowClassReduction](NarrowClassReduction.lean
 
 [CompatibleSystems/NarrowClassReduction](NarrowClassReduction.lean) → [Automorphic/RepresentationAndForm](../../Statements/Automorphic/RepresentationAndForm.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NarrowClassReduction.lean](NarrowClassReduction.lean#L13) at line 13
+## Statement of `PZ_of_PY_of_NX`
 
-~~~lean
-def NearEisensteinFamily (h : ℕ) (y : (k : HilbertQuasimodularForms.T (Fx W) → ℕ) → Fin (h * dm k) → Ideal (𝓞 (Fx W)) → Qb) : Prop := ∃ (C M : ℕ) (𝒜 : Finset (Ideal (𝓞 (Fx W)))), h ≠ 0 ∧ M ≠ 0 ∧ RealQua…
-~~~
+In a related module on the import path, [Automorphic.RepresentationAndForm](../../Statements/Automorphic/RepresentationAndForm.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NarrowClasses.lean](NarrowClasses.lean#L18) at line 18
+- $( h : \mathbf{N1} \thinspace l )$
 
-~~~lean
-def pz (p : (HilbertQuasimodularForms.T F → ℝ) × (HilbertQuasimodularForms.T F → ℝ)) : HilbertQuasimodularForms.T F → ℂ := fun τ => (p.1 τ : ℂ) + Complex.I * (p.2 τ : ℂ)
-~~~
+- $( g : \mathbf{N2} . \mathsf{G2} \thinspace l \to \mathbf{N3} \thinspace l )$
+
+Here $\mathbf{N1}$ denotes `ModularityOfRepAndForm`, $\mathbf{N2}$ denotes `CompatibleSystemConstruction`, $\mathbf{N3}$ denotes `SystemsHaveRepAndForm`, $\mathbf{N4}$ denotes `QuaternionicProModularityTheorem`.
+
+The conclusion is
+
+$$
+\mathbf{N4} \thinspace l
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem PZ_of_PY_of_NX
+    (h : ModularityOfRepAndForm l)
+    (g : CompatibleSystemConstruction.G2 l → SystemsHaveRepAndForm l) :
+    QuaternionicProModularityTheorem l
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NarrowClassReduction"]
+    m1["RepresentationAndForm"]
+    m2["NarrowClasses"]
+    m3["Congruence"]
+    m4["CongruenceSubgroup"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m1
+    m1 --> m4
+```
+
+[CompatibleSystems.NarrowClassReduction](NarrowClassReduction.lean) · [Automorphic.RepresentationAndForm](../../Statements/Automorphic/RepresentationAndForm.lean) · [CompatibleSystems.NarrowClasses](NarrowClasses.lean) · [Automorphic.Congruence](../../Statements/Automorphic/Congruence.lean) · [RealPlaces.CongruenceSubgroup](../../Adeles/RealPlaces/CongruenceSubgroup.lean)
 
 ## Files here
 
@@ -59,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Statements | 4 | [CompatibleSystems/NarrowClassReduction](NarrowClassReduction.lean) → [Automorphic/RepresentationAndForm](../../Statements/Automorphic/RepresentationAndForm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Model/Transport](Model/Transport.lean), importe
 
 [Model/Transport](Model/Transport.lean) → [Marking/Conclusion](../../../AllFields/EveryField/MainConjecture/Density/Marking/Conclusion.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Model/Transport.lean](Model/Transport.lean#L149) at line 149
+## Statement of `Inv.eq`
 
-~~~lean
-theorem exists_isSum [B.Over L.toSubgroup] [B.Over L₁.toSubgroup] (le : L ≤ K) (h₀ : a ∈ B.E₀) : ∃ f : _ → Multivectors.Position δ₁, Multivectors.IsSum a δ f ∧
-~~~
+In this directory, [Purity.Lemmas](Lemmas.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Wreath/GlobalExtension.lean](Wreath/GlobalExtension.lean#L87) at line 87
+- $( h : \mathsf{Inv} \thinspace L \thinspace x )$
 
-~~~lean
-theorem wreath {a : 𝔾 p → ZMod p} (ha : Hom L a) {γ} (hγ : γ ∈ D) (γ1 : a γ = 1) (le : D ≤ L) {Y : 𝔾 p → ℤ_[p]} (hY : Hom ha.ker Y) (cY : ContinuousOn Y ha.ker)
-~~~
+The conclusion is
+
+$$
+t \in \mathsf{orb} \thinspace L \thinspace s \to x \thinspace t = x \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Inv.eq
+    (h : Inv L x) :
+    t ∈ orb L s → x t = x s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Lemmas"]
+    m2["GlobalExtension"]
+    m3["Blocks"]
+    m4["Order"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Purity.Defs](Defs.lean) · [Purity.Lemmas](Lemmas.lean) · [Wreath.GlobalExtension](Wreath/GlobalExtension.lean) · [Model.Blocks](Model/Blocks.lean) · [LeadingForms.Order](LeadingForms/Order.lean)
 
 ## Subdirectories
 
@@ -91,5 +121,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFieldsProofs | 3 | [Wreath/GlobalExtension](Wreath/GlobalExtension.lean) → [BasePointFamily/FiniteDetectingSet](../../../AllFieldsProofs/CrystallineLifting/BasePointFamily/FiniteDetectingSet.lean) |
 | Bundles | 2 | [SliceTransfer/LeadingCoefficients](SliceTransfer/LeadingCoefficients.lean) → [Bundles/TameArcLimits](../Bundles/TameArcLimits.lean) |
 | Families | 2 | [Purity/Lemmas](Lemmas.lean) → [BaseChange/DiagonalParameters](../Families/BaseChange/DiagonalParameters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

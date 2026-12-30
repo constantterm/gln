@@ -16,17 +16,47 @@ One exit from this directory is [PositiveMixture](PositiveMixture.lean), importe
 
 [QuadraticForms/PositiveMixture](PositiveMixture.lean) → [FlatSheaf/EulerCharacteristic](../FlatSheaf/EulerCharacteristic.lean) → … 5 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PositiveMixture.lean](PositiveMixture.lean#L71) at line 71
+## Statement of `exists_round`
 
-~~~lean
-theorem Positive.uniform_bound (h : Positive (forms E) P) (p : n.PosDef) : ∃ C ≥ 0, ∀ g : Form E, (∀ x, 0 ≤ g x) → ∀ x, g x ≤ C * P.eval g * n x := by
-~~~
+In this directory, [QuadraticForms.IntegerForms](IntegerForms.lean#L148) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InvariantForms.lean](InvariantForms.lean#L247) at line 247
+- $( x : J \to \mathbb{R} )$
 
-~~~lean
-@[fun_prop] theorem Probe.continuous_shift : Continuous fun p : Z × E => shift p.1 p.2 := Z.continuous_exp.sqrt.fst'.smul Probe.continuous_rot
-~~~
+The conclusion is
+
+$$
+\exists P , \mathsf{moment} \thinspace P = \mathsf{vecMulVec} \thinspace x \thinspace x + 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_round
+    (x : J → ℝ) :
+    ∃ P, moment P = vecMulVec x x + 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Mixture"]
+    m1["IntegerForms"]
+    m2["RealForms"]
+    m3["SideDirections"]
+    m4["Quadratic"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[QuadraticForms.Mixture](Mixture.lean) · [QuadraticForms.IntegerForms](IntegerForms.lean) · [QuadraticForms.RealForms](RealForms.lean) · [Instability.SideDirections](../Instability/SideDirections.lean) · [Curve.Quadratic](../Family/Curve/Quadratic.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Restriction | 3 | [QuadraticForms/PositiveMixture](PositiveMixture.lean) → [Restriction/DivisorIntegrals](../Restriction/DivisorIntegrals.lean) |
 | Configurations | 2 | [QuadraticForms/InvariantForms](InvariantForms.lean) → [Configurations/Defs](../Configurations/Defs.lean) |
 | Plane | 2 | [QuadraticForms/Mixture](Mixture.lean) → [Limit/EnsembleMeans](../Plane/Limit/EnsembleMeans.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

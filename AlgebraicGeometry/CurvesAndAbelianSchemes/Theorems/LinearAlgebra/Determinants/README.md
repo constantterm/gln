@@ -16,11 +16,52 @@ One exit from this directory is [PadicCokernelCardinality](PadicCokernelCardinal
 
 [Determinants/PadicCokernelCardinality](PadicCokernelCardinality.lean) → [TateModule/KernelCardinalityDeterminant](../../GaloisRepresentations/TateModule/KernelCardinalityDeterminant.lean) → … 20 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PadicCokernelCardinality.lean](PadicCokernelCardinality.lean#L115) at line 115
+## Statement of `projTors_coe`
 
-~~~lean
-theorem PadicInt.natCard_quotient_range_eq_pow_valuation_det (p : ℕ) [Fact p.Prime]
-~~~
+In a related module on the import path, [TateModule.KernelCardinalityDeterminant](../../GaloisRepresentations/TateModule/KernelCardinalityDeterminant.lean#L150) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( n : \mathbb{N} )$
+
+- $( x : \mathsf{TateModule} \thinspace p \thinspace M )$
+
+The conclusion is
+
+$$
+( \mathsf{projTors} \thinspace n \thinspace x : M ) = \mathsf{proj} \thinspace p \thinspace M \thinspace n \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem projTors_coe
+    (n : ℕ)
+    (x : TateModule p M) :
+    (projTors n x : M) = proj p M n x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PadicCokernelCardinality"]
+    m1["KernelCardinality<br/>Determinant"]
+    m2["OpenCommand"]
+    m3["TateModule"]
+    m4["PRankBound"]
+    m5["CharacteristicPolynomial"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Determinants.PadicCokernelCardinality](PadicCokernelCardinality.lean) · [TateModule.KernelCardinalityDeterminant](../../GaloisRepresentations/TateModule/KernelCardinalityDeterminant.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [EllipticCurve.TateModule](../../../Definitions/EllipticCurve/TateModule.lean) · [AbelianSurfaces.PRankBound](../../../../../Functoriality/SmallRank/AbelianVarieties/AbelianSurfaces/PRankBound.lean) · [TateModule.CharacteristicPolynomial](../../GaloisRepresentations/TateModule/CharacteristicPolynomial.lean)
 
 ## Files here
 
@@ -45,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GaloisRepresentations | 1 | [Determinants/PadicCokernelCardinality](PadicCokernelCardinality.lean) → [TateModule/KernelCardinalityDeterminant](../../GaloisRepresentations/TateModule/KernelCardinalityDeterminant.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

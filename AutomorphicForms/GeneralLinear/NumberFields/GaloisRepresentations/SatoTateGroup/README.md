@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [Statements/SatoT
 
 [SatoTateGroup/Main](Main.lean) → [SatoTate/Components](../../Statements/SatoTate/Components.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L23) at line 23
+## Statement of `fix`
 
-~~~lean
-theorem finalDual (K : Type) [Field K] [NumberField K] : EndDual K := dual_of s_dual s_lie s_gen final K
-~~~
+In this directory, [SatoTateGroup.KleinList](KleinList.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SelfDualComposition.lean](SelfDualComposition.lean#L45) at line 45
+- $( h : \mathsf{Poles} \thinspace Q \thinspace X \thinspace p \thinspace q )$
 
-~~~lean
-theorem dual_of (d : St_dual) (l : SatoTateComponents.ForLie fun Γ _ _ _ => St_lie Γ) (g : St_gen) (e : End) (K : Type) [Field K] [NumberField K] : EndDual K := by
-~~~
+- $\lbrace s : Q \rbrace$
+
+- $( \mathsf{hs} : s \ne 1 )$
+
+The conclusion is
+
+$$
+\exists y : X , s \in \mathsf{stabilizer} \thinspace Q \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fix
+    (h : Poles Q X p q)
+    {s : Q}
+    (hs : s ≠ 1) :
+    ∃ y : X, s ∈ stabilizer Q y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Steps"]
+    m1["KleinList"]
+    m2["Main"]
+    m3["Components"]
+    m4["LieAlgebra"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[SatoTateGroup.Steps](Steps.lean) · [SatoTateGroup.KleinList](KleinList.lean) · [SatoTateGroup.Main](Main.lean) · [SatoTate.Components](../../Statements/SatoTate/Components.lean) · [SatoTateGroup.LieAlgebra](LieAlgebra.lean)
 
 ## Files here
 
@@ -73,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Statements | 1 | [SatoTateGroup/Main](Main.lean) → [SatoTate/Components](../../Statements/SatoTate/Components.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

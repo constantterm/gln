@@ -16,17 +16,47 @@ One exit from this directory is [ErrorTerm](ErrorTerm.lean), imported by [Founda
 
 [Strain/ErrorTerm](ErrorTerm.lean) → [Spectral/Strain](../Strain.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ErrorTerm.lean](ErrorTerm.lean#L102) at line 102
+## Statement of `mid_sub_wall_succ`
 
-~~~lean
-theorem Near.flatDist_endJoint_le (hι : Near F ι Φ κ) (e : End (2 * m * h)) :
-~~~
+In this directory, [Strain.Places](Places.lean#L64) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Places.lean](Places.lean#L178) at line 178
+- $( g \thinspace n : \mathbb{N} )$
 
-~~~lean
-theorem dist_walls_target (hm : 2 ≤ m) (i : Fin 2) (b : Bool) (a : Fin (2 * m)) (r : Fin (2 * m * h)) :
-~~~
+The conclusion is
+
+$$
+\mathsf{mid} \thinspace g \thinspace n - \mathsf{wall} \thinspace g \thinspace ( n + 1 ) = - ( 1 / g )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mid_sub_wall_succ
+    (g n : ℕ) :
+    mid g n - wall g (n + 1) = -(1 / g)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ArrayDefs"]
+    m1["Places"]
+    m2["ErrorTerm"]
+    m3["Array"]
+    m4["Strain"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Spectral.ArrayDefs](../ArrayDefs.lean) · [Strain.Places](Places.lean) · [Strain.ErrorTerm](ErrorTerm.lean) · [Spectral.Array](../Array.lean) · [Spectral.Strain](../Strain.lean)
 
 ## Files here
 
@@ -53,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Strain.lean | 1 | [Strain/ErrorTerm](ErrorTerm.lean) → [Spectral/Strain](../Strain.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

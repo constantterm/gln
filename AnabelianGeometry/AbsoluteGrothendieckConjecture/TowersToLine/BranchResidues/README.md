@@ -16,17 +16,50 @@ One exit from this directory is [NonzeroMultiplier](NonzeroMultiplier.lean), imp
 
 [BranchResidues/NonzeroMultiplier](NonzeroMultiplier.lean) → [TowersToLine/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NonzeroMultiplier.lean](NonzeroMultiplier.lean#L10) at line 10
+## Statement of `coordinate_ne_algebraMap₂`
 
-~~~lean
-theorem exists_multiplier_ne_zero_of_cyc_ne (h : In p) (hK : KeyBranchClassStatement p) (hSp : AlgebraicFormsSpan p) (hFL : FiniteSetInFiniteExtension p) (hPw : PadicPowers p)
-~~~
+In this directory, [BranchResidues.TwoIndependentForms](TwoIndependentForms.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SameClass.lean](SameClass.lean#L67) at line 67
+- $( T : \mathsf{Pre0} \thinspace A )$
 
-~~~lean
-theorem exists_factors_of_same_class (h : In p) (hSp : AlgebraicFormsSpan p) (hFL : FiniteSetInFiniteExtension p) (M : Mod X) (hfull : M.IsFull) {n : ℕ}
-~~~
+- $( s : \mathsf{Qb} \thinspace p )$
+
+The conclusion is
+
+$$
+T . x \ne \mathsf{algebraMap} \thinspace ( \mathsf{Qb} \thinspace p ) \thinspace T . \mathsf{KK} \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coordinate_ne_algebraMap₂
+    (T : Pre0 A)
+    (s : Qb p) :
+    T.x ≠ algebraMap (Qb p) T.KK s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FormKillingGenerator"]
+    m1["TwoIndependentForms"]
+    m2["Pullback"]
+    m3["Level"]
+    m4["BranchPlaces"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[CuspClasses.FormKillingGenerator](../CuspClasses/FormKillingGenerator.lean) · [BranchResidues.TwoIndependentForms](TwoIndependentForms.lean) · [BranchResidues.Pullback](Pullback.lean) · [TowerEnlargement.Level](../../TowerBranchPoint/TowerEnlargement/Level.lean) · [CuspClasses.BranchPlaces](../CuspClasses/BranchPlaces.lean)
 
 ## Files here
 
@@ -65,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenusBound | 3 | [BranchResidues/BranchPlaceValue](BranchPlaceValue.lean) → [CuspsOfOpenSubgroups/FormsNearBranchPoint](../../GenusBound/CuspsOfOpenSubgroups/FormsNearBranchPoint.lean) |
 | CuspClasses | 2 | [BranchResidues/SameClass](SameClass.lean) → [CuspClasses/BranchPlaces](../CuspClasses/BranchPlaces.lean) |
 | Main.lean | 1 | [BranchResidues/NonzeroMultiplier](NonzeroMultiplier.lean) → [TowersToLine/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

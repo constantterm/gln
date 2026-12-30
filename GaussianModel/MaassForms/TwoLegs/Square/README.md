@@ -16,17 +16,49 @@ One exit from this directory is [ThetaCodes](ThetaCodes.lean), imported by [Shim
 
 [Square/ThetaCodes](ThetaCodes.lean) → [WeilGroup/ArtinMap](../../../SteinbergRankThree/Shimura/WeilGroup/ArtinMap.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ThetaCodes.lean](ThetaCodes.lean#L105) at line 105
+## Statement of `surjective`
 
-~~~lean
-theorem exists_classes : ∃ θ : Classes D (flow F), (∀ 𝔭, ∀ x ∈ selecting D div 𝔭, x ∈ θ.given ∧ θ.cls x = toFlow F (primeClass 𝔭)) ∧
-~~~
+In this directory, [Square.InducedIdeleClasses](InducedIdeleClasses.lean#L91) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HighLegLimit.lean](HighLegLimit.lean#L115) at line 115
+- $( c )$
 
-~~~lean
-theorem exists_isLimit [HasCopies L] [Countable ι] {V : ι → Cl F → ℝ → L.Sub Unit} (b : ∀ i, IsBox div (V i)) (h : Factors Θ.primes div)
-~~~
+The conclusion is
+
+$$
+\exists z , ( z , c ) \in C . \mathsf{rel}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem surjective
+    (c) :
+    ∃ z, (z, c) ∈ C.rel
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ThetaCodes"]
+    m1["InducedIdeleClasses"]
+    m2["Chebotarev"]
+    m3["ArtinThetaCodes"]
+    m4["TwoLegs"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Square.ThetaCodes](ThetaCodes.lean) · [Square.InducedIdeleClasses](InducedIdeleClasses.lean) · [Square.Chebotarev](Chebotarev.lean) · [Square.ArtinThetaCodes](ArtinThetaCodes.lean) · [Square.TwoLegs](TwoLegs.lean) · [Codes.Main](../../../AllRanks/AmbientModel/Codes/Main.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SteinbergRankThree | 4 | [Square/ThetaCodes](ThetaCodes.lean) → [WeilGroup/ArtinMap](../../../SteinbergRankThree/Shimura/WeilGroup/ArtinMap.lean) |
 | Reciprocity | 2 | [Square/InducedIdeleClasses](InducedIdeleClasses.lean) → [ClassField/FieldOfCodes](../Reciprocity/ClassField/FieldOfCodes.lean) |
 | AllRanks | 1 | [Square/InducedIdeleClasses](InducedIdeleClasses.lean) → [Codes/Main](../../../AllRanks/AmbientModel/Codes/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

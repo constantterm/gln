@@ -16,17 +16,47 @@ One exit from this directory is [Part13](Part13.lean), imported by [ProPGrothend
 
 [Part01/Part13](Part13.lean) → [LemmasTwo/Part01](../../../LemmasTwo/Part01.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part13.lean](Part13.lean#L124) at line 124
+## Statement of `p0_eq`
 
-~~~lean
-theorem genus_eq_one_and_cusps_ne_zero {g n : ℕ} {S : CuspidalExtension.ProPSurfaceGroup p g n Q} {V} (G : HyperbolicCurves.IsProPCurveGroup p C h) {x y : Q} (ne : x * y ≠ y * x) (m : brM h S V) (g1 : G…
-~~~
+In this directory, [Part01.Part25](Part25.lean#L131) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part19.lean](Part19.lean#L132) at line 132
+- $\lbrace a \thinspace b : A \rbrace$
 
-~~~lean
-theorem exists_layer_marks_totally_ramified₂ {r a : ℕ} {S : CuspidalExtension.ProPSurfaceGroup p 1 (r + 1) P} {φ : P →ₜ* D} (p2 : p ≠ 2) (h : OrbifoldSurfaceGroup.IsCuspPowerQuotient S φ (Fin.cons 0 fun…
-~~~
+The conclusion is
+
+$$
+r \thinspace a = r \thinspace b \leftrightarrow v \thinspace ( a - b ) \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem p0_eq
+    {a b : A} :
+    r a = r b ↔ v (a - b) < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["Part25"]
+    m2["Part02"]
+    m3["Part26"]
+    m4["Part48"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Statements.Part01](../Statements/Part01.lean) · [Part01.Part25](Part25.lean) · [LemmasNineteen.Part02](../../LemmasNineteen/Part02.lean) · [Part01.Part26](Part26.lean) · [Part13.Part48](../../LemmasTwentyThree/Part13/Part48.lean)
 
 ## Files here
 
@@ -91,5 +121,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LemmasTwo | 8 | [Part01/Part13](Part13.lean) → [LemmasTwo/Part01](../../../LemmasTwo/Part01.lean) |
 | LemmasTwentyOne | 3 | [Part01/Part23](Part23.lean) → [Section23/Part02](../../LemmasTwentyOne/Section23/Part02.lean) |
 | LemmasTwentyTwo | 3 | [Part01/Part16](Part16.lean) → [LemmasTwentyTwo/Part05](../../LemmasTwentyTwo/Part05.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

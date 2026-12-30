@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CurveMo
 
 [CorrespondencePeriods/Main](Main.lean) → [CurveModels/Part05](../../Assembly/CurveModels/Part05.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `gapPart_gapPart`
 
-~~~lean
-theorem torsionMapIsCorrespondence_of (hPT : Patching₃) (hBS : CorrespondenceStatementB) (hD2 : D2) (hN1 : N1) (hN2 : N2) (hN3 : N3)
-~~~
+In this directory, [CorrespondencePeriods.PolarPartGaps](PolarPartGaps.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PeriodPairing.lean](PeriodPairing.lean#L49) at line 49
+- $( x : K )$
 
-~~~lean
-theorem LtL_OPl_C_of (hO3 : O3) (hO4 : O4) (hD2 : D2) (hP : PeriodPairingDetectsGapPart) : TermSumInvariance := by
-~~~
+The conclusion is
+
+$$
+C . h \thinspace ( C . h \thinspace x ) = C . h \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gapPart_gapPart
+    (x : K) :
+    C.h (C.h x) = C.h x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IndependenceOfLift"]
+    m1["PolarPartGaps"]
+    m2["ExpansionMembership"]
+    m3["PrescribedPolesStatement"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CorrespondencePeriods.IndependenceOfLift](IndependenceOfLift.lean) · [CorrespondencePeriods.PolarPartGaps](PolarPartGaps.lean) · [DivisionOffDiscs.ExpansionMembership](../../RigidGeometry/DivisionOffDiscs/ExpansionMembership.lean) · [CorrespondencePeriods.PrescribedPolesStatement](PrescribedPolesStatement.lean)
 
 ## Files here
 
@@ -74,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProPGrothendieckConjecture | 3 | [CorrespondencePeriods/PairingRank](PairingRank.lean) → [SectionTwo/Part10](../../../ProPGrothendieckConjecture/LemmasOne/SectionTwo/Part10.lean) |
 | Assembly | 1 | [CorrespondencePeriods/Main](Main.lean) → [CurveModels/Part05](../../Assembly/CurveModels/Part05.lean) |
 | PatchedCorrespondence | 1 | [CorrespondencePeriods/Statement](Statement.lean) → [PatchedCorrespondence/Statement](../PatchedCorrespondence/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,55 @@ One exit from this directory is [TameExtension](TameExtension.lean), imported by
 
 [AuxiliaryFields/TameExtension](TameExtension.lean) → [OrdinaryPath/ComponentContainment](../../CrystallineLifting/OrdinaryPath/ComponentContainment.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TameExtension.lean](TameExtension.lean#L10) at line 10
+## Statement of `inv_entries_mem`
 
-~~~lean
-def ST.plainTowerTrivializesBoundedOrder : Prop := ∀ (𝒦₁ : PField p), Plain 𝒦₁ → ∀ B : ℕ,
-~~~
+In this directory, [AuxiliaryFields.LatticeConjugation](LatticeConjugation.lean#L389) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LatticeConjugation.lean](LatticeConjugation.lean#L415) at line 415
+- $( K : \mathbf{N1} \thinspace \mathbb{Q} \mathbf{N2} [ p ] \thinspace ( \mathsf{PadicAlgCl} \thinspace p ) )$
 
-~~~lean
-theorem conj_small2 {n : ℕ} {H₁ H₂ : Subgroup (PadicHodge.Γ p)} {ρ : PadicHodge.Γ p → GL (Fin (n + 1)) (PadicAlgCl p)}
-~~~
+- $( X : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace ( \mathsf{PadicAlgCl} \thinspace p ) )$
+
+- $( h : \forall i \thinspace j , X . \mathsf{val} \thinspace i \thinspace j \in K )$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`, $\mathbf{N2}$ denotes `_`.
+
+The conclusion is
+
+$$
+\forall i \thinspace j , ( X^{-1} ) . \mathsf{val} \thinspace i \thinspace j \in K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inv_entries_mem
+    (K : IntermediateField ℚ_[p] (PadicAlgCl p))
+    (X : GL (Fin N) (PadicAlgCl p))
+    (h : ∀ i j, X.val i j ∈ K) :
+    ∀ i j, (X⁻¹).val i j ∈ K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnitriangularFlag"]
+    m1["LatticeConjugation"]
+    m2["DomainFamilies"]
+    m3["Potential<br/>DiagonalisabilityDefs"]
+    m4["Conjugation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AuxiliaryFields.UnitriangularFlag](UnitriangularFlag.lean) · [AuxiliaryFields.LatticeConjugation](LatticeConjugation.lean) · [Automorphy.DomainFamilies](../../../AllFields/EveryField/Automorphy/DomainFamilies.lean) · [Automorphy.PotentialDiagonalisabilityDefs](../../../AllFields/EveryField/Automorphy/PotentialDiagonalisabilityDefs.lean) · [TamePoints.Conjugation](../TamePoints/Conjugation.lean)
 
 ## Files here
 
@@ -58,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TamePoints | 8 | [AuxiliaryFields/LatticeConjugation](LatticeConjugation.lean) → [TamePoints/Conjugation](../TamePoints/Conjugation.lean) |
 | CrystallineLifting | 2 | [AuxiliaryFields/TameExtension](TameExtension.lean) → [OrdinaryPath/ComponentContainment](../../CrystallineLifting/OrdinaryPath/ComponentContainment.lean) |
 | Statements | 1 | [AuxiliaryFields/TameExtension](TameExtension.lean) → [Statements/ComponentDimension](../Statements/ComponentDimension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

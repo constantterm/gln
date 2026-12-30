@@ -16,17 +16,48 @@ One exit from this directory is [Basic](Basic.lean), imported by [AmbientVariety
 
 [Display/Basic](Basic.lean) → [Display/Gauge](../../../ArthurParameters/AmbientVariety/Display/Gauge.lean) → … 8 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L183) at line 183
+## Statement of `off_mem`
 
-~~~lean
-theorem exists_gauge {H : Matrix 𝔖.N 𝔖.N (𝔖.W₀ S)} (m : H ∈ ParahoricSubring _ 𝔖.firstᶜ) (e : ∀ s, x.g s = y.g s * H.map (𝔖.val s)) :
-~~~
+In this directory, [Display.SquareZeroDeformation](SquareZeroDeformation.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L222) at line 222
+- $( a : \mathsf{Tiny} \thinspace J \thinspace X )$
 
-~~~lean
-theorem shift_eq_self (z : ∀ i, v i = 0) : x.shift v h = x := by obtain rfl := funext z; ext1 <;> simp [shift]
-~~~
+- $( b : \mathsf{Tiny} \thinspace J \thinspace Y )$
+
+The conclusion is
+
+$$
+\forall i , \mathsf{off} \thinspace X \thinspace Y \thinspace i \in J
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem off_mem
+    (a : Tiny J X)
+    (b : Tiny J Y) :
+    ∀ i, off X Y i ∈ J
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["SquareZeroDeformation"]
+    m2["SquareZero"]
+    m3["GrothendieckMessing"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Display.Basic](Basic.lean) · [Display.SquareZeroDeformation](SquareZeroDeformation.lean) · [WittVectors.SquareZero](../WittVectors/SquareZero.lean) · [Display.GrothendieckMessing](GrothendieckMessing.lean)
 
 ## Files here
 
@@ -58,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FormalScheme | 4 | [Display/Defs](Defs.lean) → [FormalScheme/QuasiIsogenyAction](../FormalScheme/QuasiIsogenyAction.lean) |
 | HasseInvariants | 4 | [Display/Defs](Defs.lean) → [HasseInvariants/Invariants](../HasseInvariants/Invariants.lean) |
 | ArthurParameters | 1 | [Display/Basic](Basic.lean) → [Display/Gauge](../../../ArthurParameters/AmbientVariety/Display/Gauge.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

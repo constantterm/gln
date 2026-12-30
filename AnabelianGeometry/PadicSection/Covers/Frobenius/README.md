@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [PadicSection/Cov
 
 [Frobenius/Main](Main.lean) → [Covers/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L158) at line 158
+## Statement of `exists_apply_sub_eq`
 
-~~~lean
-theorem ordinaryRankStep_of (hcoord : CoordinateStep) (hcan : CanonicalStep) : OrdinaryRankStep := by
-~~~
+In this directory, [Frobenius.Semilinear](Semilinear.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Semilinear.lean](Semilinear.lean#L95) at line 95
+- $( v : M )$
 
-~~~lean
-theorem exists_independent_fixed {ι : Type} [Finite ι] {u : ι → M} (hu : Function.Injective u)
-~~~
+The conclusion is
+
+$$
+\exists w , \varphi \thinspace w - w = v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_apply_sub_eq
+    (v : M) :
+    ∃ w, φ w - w = v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["Semilinear"]
+    m2["Frobenius.Main"]
+    m3["Covers.Main"]
+    m4["Cartier"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[FirstLemmas.Part01](../../../ProPGrothendieckConjecture/LemmasTwo/Part26/CurvesPositiveCharacteristic/FirstLemmas/Part01.lean) · [Frobenius.Semilinear](Semilinear.lean) · [Frobenius.Main](Main.lean) · [Covers.Main](../Main.lean) · [Covers.Cartier](../Cartier.lean)
 
 ## Files here
 
@@ -54,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Frobenius/Main](Main.lean) → [Covers/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

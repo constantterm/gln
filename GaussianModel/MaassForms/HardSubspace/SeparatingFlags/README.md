@@ -16,17 +16,49 @@ One exit from this directory is [Mixing/LowerBound](Mixing/LowerBound.lean), imp
 
 [Mixing/LowerBound](Mixing/LowerBound.lean) → [HardFields/Flags](../../../Ramanujan/HardFields/Flags.lean) → … 4 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Mixing/LowerBound.lean](Mixing/LowerBound.lean#L40) at line 40
+## Statement of `close_iff`
 
-~~~lean
-theorem mix_large {n r : ℕ} [NeZero n] [NeZero r] {σ : α → Equiv.Perm (Fin r × Bits (4 * n))} (blocks : ∀ a i, (σ a i).1 = i.1)
-~~~
+In this subtree, [Lists.Gradings](Lists/Gradings.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Mixing/PermutationCode.lean](Mixing/PermutationCode.lean#L46) at line 46
+$$
+\lbrace y \thinspace z : \mathsf{SubspaceFlag}_{2} \thinspace L \thinspace \iota \rbrace
+$$
 
-~~~lean
-theorem expect_large_le [Nonempty ι] : 𝔼 ω : ι → Fin h, (if h * #{i | ω i = 0} ≤ 2 * Fintype.card ι then 0 else 1 : ℝ) ≤ h / Fintype.card ι := by
-~~~
+The conclusion is
+
+$$
+\mathsf{Close} \thinspace y \thinspace z \thinspace w \leftrightarrow y \le z . \mathsf{shift} \thinspace w \land z \le y . \mathsf{shift} \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem close_iff
+    {y z : SubspaceFlag₂ L ι} :
+    Close y z w ↔ y ≤ z.shift w ∧ z ≤ y.shift w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PauliOrbitCentre"]
+    m1["Gradings"]
+    m2["GradingByFiniteFlag"]
+    m3["GradedIdentification"]
+    m4["AllSizes"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Flags.PauliOrbitCentre](Flags/PauliOrbitCentre.lean) · [Lists.Gradings](Lists/Gradings.lean) · [Flags.GradingByFiniteFlag](Flags/GradingByFiniteFlag.lean) · [Lists.GradedIdentification](Lists/GradedIdentification.lean) · [HardFields.AllSizes](../../../Ramanujan/HardFields/AllSizes.lean)
 
 ## Subdirectories
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Ramanujan | 10 | [Mixing/LowerBound](Mixing/LowerBound.lean) → [HardFields/Flags](../../../Ramanujan/HardFields/Flags.lean) |
 | AllRanks | 1 | [Mixing/SignChanges](Mixing/SignChanges.lean) → [Code/FlagSplitting](../../../AllRanks/Code/FlagSplitting.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

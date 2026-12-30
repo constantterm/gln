@@ -16,17 +16,47 @@ One exit from this directory is [Gathering](Gathering.lean), imported by [Diagon
 
 [Placement/Gathering](Gathering.lean) → [Rearrangement/Placement](../Placement.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Gathering.lean](Gathering.lean#L70) at line 70
+## Statement of `exists_of_mv`
 
-~~~lean
-theorem gather' {T' l T : ℕ} (ε : Bits T' × Bits l ≃+ Bits T) (Q : Type) [Fintype Q] (S : Bits l → Prop) :
-~~~
+In this directory, [Placement.PartialMoves](PartialMoves.lean#L37) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GreedyMatching.lean](GreedyMatching.lean#L173) at line 173
+- $( e : \mathsf{mv} \thinspace \varphi \thinspace v \thinspace p = 1 )$
 
-~~~lean
-theorem match_keys' : ∃ c, ∀ (J Kk Kv : Type) [Fintype J] [Fintype Kk] [Fintype Kv] (q : ℕ), 0 < q →
-~~~
+The conclusion is
+
+$$
+\exists o , \varphi \thinspace o = \mathsf{some} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma exists_of_mv
+    (e : mv φ v p = 1) :
+    ∃ o, φ o = some p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Dealing"]
+    m1["PartialMoves"]
+    m2["Nets"]
+    m3["Placement"]
+    m4["Stage"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Rearrangement.Dealing](../Dealing.lean) · [Placement.PartialMoves](PartialMoves.lean) · [Placement.Nets](Nets.lean) · [Rearrangement.Placement](../Placement.lean) · [Placement.Stage](Stage.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Placement.lean | 3 | [Placement/Gathering](Gathering.lean) → [Rearrangement/Placement](../Placement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

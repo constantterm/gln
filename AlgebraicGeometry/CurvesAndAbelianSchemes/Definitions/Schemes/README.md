@@ -16,17 +16,45 @@ One exit from this directory is [Frobenius](Frobenius.lean), imported by [Abelia
 
 [Schemes/Frobenius](Frobenius.lean) → [GroupSchemes/FrobeniusEndomorphism](../../../../Results/Clauses/AbelianVarieties/GroupSchemes/FrobeniusEndomorphism.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Frobenius.lean](Frobenius.lean#L200) at line 200
+## Statement of `frobenius_apply`
 
-~~~lean
-theorem relFrobenius_eq_frobenius_comp_inv [IsIso (S.frobenius p n hp hS)] :
-~~~
+In this directory, [Schemes.Frobenius](Frobenius.lean#L81) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SmoothProperCurveFiniteMap.lean](SmoothProperCurveFiniteMap.lean#L110) at line 110
+- $( x : X )$
 
-~~~lean
-theorem levelSet_finrank_eq (S : Type u) [CommRing S] [Algebra R S] [IsLocalRing S] (s : S) :
-~~~
+The conclusion is
+
+$$
+( X . \mathsf{frobenius} \thinspace p \thinspace n \thinspace \mathsf{hp} \thinspace \mathsf{hX} ) \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem frobenius_apply
+    (x : X) :
+    (X.frobenius p n hp hX) x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Frobenius"]
+    m1["FrobeniusEndomorphism"]
+    m2["Polarisation"]
+    m3["Defs"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[Schemes.Frobenius](Frobenius.lean) · [GroupSchemes.FrobeniusEndomorphism](../../../../Results/Clauses/AbelianVarieties/GroupSchemes/FrobeniusEndomorphism.lean) · [GroupSchemes.Polarisation](../../../../Results/Clauses/AbelianVarieties/GroupSchemes/Polarisation.lean) · [Lefschetz.Defs](../../../../Functoriality/SmallRank/EtaleCohomology/Lefschetz/Defs.lean)
 
 ## Files here
 
@@ -67,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RelativePicard | 2 | [Schemes/LocalRepresentability](LocalRepresentability.lean) → [RelativePicard/SubfunctorGluing](../RelativePicard/SubfunctorGluing.lean) |
 | Results | 2 | [Schemes/Frobenius](Frobenius.lean) → [GroupSchemes/FrobeniusEndomorphism](../../../../Results/Clauses/AbelianVarieties/GroupSchemes/FrobeniusEndomorphism.lean) |
 | Reciprocity | 1 | [Schemes/Frobenius](Frobenius.lean) → [LocalTheory/PairingsIsogenyAdjoints](../../../../Reciprocity/RegularWeight/AbelianVarieties/LocalTheory/PairingsIsogenyAdjoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

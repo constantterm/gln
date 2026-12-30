@@ -16,17 +16,49 @@ One exit from this directory is [Towers/RootsExistence](Towers/RootsExistence.le
 
 [Towers/RootsExistence](Towers/RootsExistence.lean) → [InertiaAndFiniteOrbits/MaximalCyclicOrbits](../../MarkedGroups/InertiaAndFiniteOrbits/MaximalCyclicOrbits.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Towers/RootsExistence.lean](Towers/RootsExistence.lean#L25) at line 25
+## Statement of `inv_mem_and_ev_inv_eq_zero_of_notMem`
 
-~~~lean
-theorem me_holds₃ : ChartExamples := by
-~~~
+In this subtree, [Basic.BoundedFunctions](Basic/BoundedFunctions.lean#L114) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Towers/RootsOfUnity.lean](Towers/RootsOfUnity.lean#L93) at line 93
+- $( h : f \notin V )$
 
-~~~lean
-theorem exists_unit_pow_eq_one_add_prime_pow_mul {n : ℕ} (h : n ≠ 0) : ∃ m : ℕ, (n : ℤ_[p]) ∣ p ^ m ∧ ∀ b : ℤ_[p], ∃ u : ℤ_[p]ˣ, (u : ℤ_[p]) ^ n = 1 + p ^ m * b := by
-~~~
+The conclusion is
+
+$$
+f^{-1} \in V \land X . \mathsf{ev} \thinspace V \thinspace f^{-1} = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inv_mem_and_ev_inv_eq_zero_of_notMem
+    (h : f ∉ V) :
+    f⁻¹ ∈ V ∧ X.ev V f⁻¹ = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TraceOneStatements"]
+    m1["BoundedFunctions"]
+    m2["ResidueValues"]
+    m3["RootsOfUnity"]
+    m4["LinearFactor<br/>Specialisation"]
+    m5["Uniqueness"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[SurfaceGroupActions.TraceOneStatements](../TraceOneStatements.lean) · [Basic.BoundedFunctions](Basic/BoundedFunctions.lean) · [MarkedLine.ResidueValues](../../MarkedLine/ResidueValues.lean) · [Towers.RootsOfUnity](Towers/RootsOfUnity.lean) · [Basic.LinearFactorSpecialisation](Basic/LinearFactorSpecialisation.lean) · [SenOperator.Uniqueness](SenOperator/Uniqueness.lean)
 
 ## Subdirectories
 
@@ -64,5 +96,3 @@ theorem exists_unit_pow_eq_one_add_prime_pow_mul {n : ℕ} (h : n ≠ 0) : ∃ m
 | AtEveryPrime | 52 | [Basic/Evaluation](Basic/Evaluation.lean) → [Basic/Evaluation](../../../AtEveryPrime/ProPGrothendieckConjecture/SurfaceGroupActions/SenTheory/Basic/Evaluation.lean) |
 | WeightCriterion | 24 | [Assembly/Main](Assembly/Main.lean) → [WeightCriterion/Main](../WeightCriterion/Main.lean) |
 | RepresentationDeformations | 15 | [SenOperator/Uniqueness](SenOperator/Uniqueness.lean) → [Eigenfunctions/EigenvalueSum](../RepresentationDeformations/Eigenfunctions/EigenvalueSum.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

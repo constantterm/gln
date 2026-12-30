@@ -16,17 +16,50 @@ One exit from this directory is [TopDegree](TopDegree.lean), imported by [AllRan
 
 [Families/TopDegree](TopDegree.lean) → [HodgeSign/Variety](../HodgeSign/Variety.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [TopDegree.lean](TopDegree.lean#L108) at line 108
+## Statement of `coneDefect_eq_zero_iff`
 
-~~~lean
-theorem top_mem_null {z} (m : z ∈ Sign.degree E d) (zero : X.numbers.num z = 0) : z ∈ X.alg.null := by
-~~~
+In this directory, [Families.FourierMotzkin](FourierMotzkin.lean#L87) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FilteredAlgebra.lean](FilteredAlgebra.lean#L43) at line 43
+- $\lbrace s : \mathsf{Finset} \thinspace E \rbrace$
 
-~~~lean
-theorem mem_alg {D s} : s ∈ X.alg.sec D ↔ s ∈ X.𝒜 D := .rfl
-~~~
+- $\lbrace G \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{unitPoleBound} \thinspace s \thinspace G = 0 \leftrightarrow G \in \mathsf{cone} \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coneDefect_eq_zero_iff
+    {s : Finset E}
+    {G} :
+    unitPoleBound s G = 0 ↔ G ∈ cone s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["FourierMotzkin"]
+    m2["Koszul"]
+    m3["PolytopeSlices"]
+    m4["UniversalGenericFamily"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Toric.Basic](../Toric/Basic.lean) · [Families.FourierMotzkin](FourierMotzkin.lean) · [Families.Koszul](Koszul.lean) · [Families.PolytopeSlices](PolytopeSlices.lean) · [HodgeSign.UniversalGenericFamily](../HodgeSign/UniversalGenericFamily.lean)
 
 ## Subdirectories
 
@@ -76,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Complexes | 3 | [Families/EulerCharacteristic](EulerCharacteristic.lean) → [Complexes/NullClasses](../Complexes/NullClasses.lean) |
 | FormsAsCovers | 3 | [Families/FilteredAlgebra](FilteredAlgebra.lean) → [SequenceRing/RanksVolumes](../../FormsAsCovers/Sheaf/SequenceRing/RanksVolumes.lean) |
 | HodgeSign | 3 | [Families/TopDegree](TopDegree.lean) → [HodgeSign/Variety](../HodgeSign/Variety.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

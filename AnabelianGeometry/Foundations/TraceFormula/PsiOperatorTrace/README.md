@@ -16,17 +16,48 @@ One exit from this directory is [PoleFiltration](PoleFiltration.lean), imported 
 
 [PsiOperatorTrace/PoleFiltration](PoleFiltration.lean) → [DworkTrace/ConditionalMain](../../RigidGeometry/DworkTrace/ConditionalMain.lean) → … 22 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PoleFiltration.lean](PoleFiltration.lean#L58) at line 58
+## Statement of `psi_add`
 
-~~~lean
-theorem coe_poleFiltrationEquiv_apply (k : ℕ) (g : degreeLT R (PoleFiltrationDimension Y k + 1)) :
-~~~
+In this directory, [PsiOperatorTrace.PsiContract](PsiContract.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TraceInBasis.lean](TraceInBasis.lean#L89) at line 89
+- $( D : \mathsf{Dat} \thinspace ( \mathsf{A0} \thinspace R \thinspace Y ) \thinspace Q )$
 
-~~~lean
-theorem trace_core (N : ℕ) (Tb : Module.End R (StableImageTrace.A0 R Y))
-~~~
+- $( a \thinspace a^{\prime} : \mathsf{A0} \thinspace R \thinspace Y )$
+
+The conclusion is
+
+$$
+\mathsf{psi} \thinspace D \thinspace ( a + a^{\prime} ) = \mathsf{psi} \thinspace D \thinspace a + \mathsf{psi} \thinspace D \thinspace a^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem psi_add
+    (D : Dat (A0 R Y) Q)
+    (a a' : A0 R Y) :
+    psi D (a + a') = psi D a + psi D a'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PoleFiltration"]
+    m1["PsiContract"]
+    m2["Semi"]
+    m3["PsiOnFractions"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[PsiOperatorTrace.PoleFiltration](PoleFiltration.lean) · [PsiOperatorTrace.PsiContract](PsiContract.lean) · [Sections.Semi](../../FundamentalGroups/Sections/Semi.lean) · [PsiOperatorTrace.PsiOnFractions](PsiOnFractions.lean)
 
 ## Files here
 
@@ -66,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Algebra | 2 | [PsiOperatorTrace/FiltrationStability](FiltrationStability.lean) → [WittLift/FiltrationComplement](../../Algebra/WittLift/FiltrationComplement.lean) |
 | Families | 1 | [PsiOperatorTrace/CyclicTrace](CyclicTrace.lean) → [IdempotentTower/Trace](../../Families/IdempotentTower/Trace.lean) |
 | FormalGeometry | 1 | [PsiOperatorTrace/Main](Main.lean) → [WittLiftTrace/TraceOverPoints](../../FormalGeometry/WittLiftTrace/TraceOverPoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

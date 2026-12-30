@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [NonsplitJointConvergence/Main](Main.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L112) at line 112
+## Statement of `upperLeft_map_mul`
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.inertJointIntegrableAllFields_holds : ArtinGalois.EllipticWhittakerLocal.InertJointIntegrableAllFields := by
-~~~
+In this directory, [NonsplitJointConvergence.CoordinateBounds](CoordinateBounds.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProperOrbitMap.lean](ProperOrbitMap.lean#L27) at line 27
+- $( h : r \le n )$
 
-~~~lean
-theorem p_bound (M : ℝ) : ∃ B : ℝ, ∀ (X : Fin (j - r) × Fin r → Q.y.K) (yd : TYd n r j → Q.y.K)
-~~~
+- $( a \thinspace b : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace r ) \thinspace ( \mathsf{Fin} \thinspace r ) \thinspace Q . x . K )$
+
+The conclusion is
+
+$$
+Q . \mathsf{ul} \thinspace n \thinspace ( a \cdot b ) = Q . \mathsf{ul} \thinspace n \thinspace a \cdot Q . \mathsf{ul} \thinspace n \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem upperLeft_map_mul
+    (h : r ≤ n)
+    (a b : Matrix (Fin r) (Fin r) Q.x.K) :
+    Q.ul n (a * b) = Q.ul n a * Q.ul n b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Continuity"]
+    m1["CoordinateBounds"]
+    m2["Main"]
+    m3["LocalIdentity"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[NonsplitJointConvergence.Continuity](Continuity.lean) · [NonsplitJointConvergence.CoordinateBounds](CoordinateBounds.lean) · [NonsplitJointConvergence.Main](Main.lean) · [AutomorphicFamilies.LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean)
 
 ## Files here
 
@@ -66,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [NonsplitJointConvergence/Main](Main.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

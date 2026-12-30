@@ -16,17 +16,56 @@ One exit from this directory is [StepStatements](StepStatements.lean), imported 
 
 [FilteredModuleCocycle/StepStatements](StepStatements.lean) → [UnramifiedTowers/MaximalUnramifiedExtension](../../FundamentalGroups/UnramifiedTowers/MaximalUnramifiedExtension.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [StepStatements.lean](StepStatements.lean#L12) at line 12
+## Statement of `unrStage_of_goodReductionOutside`
 
-~~~lean
-def FilteredFrameExists : Prop := ∀ (l : ℕ) [Fact l.Prime], ∀ (n : ℕ) (K : Type) [Field K] [NumberField K] (S : Set (ValuationSubring K)), S.Finite →
-~~~
+In a related module on the import path, [ArithmeticStage.LimitHypotheses](../../FinitenessOfRationalPoints/ArithmeticStage/LimitHypotheses.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JointDensity.lean](JointDensity.lean#L9) at line 9
+$$
+( \mathsf{hF} : \mathbf{N1}_{2} \thinspace k \thinspace S \thinspace F \thinspace \alpha \thinspace c )
+$$
 
-~~~lean
-def JointlyDense {l g : ℕ} [Fact l.Prime] {i₀ : Fin g} {Γ : Type} [Group Γ] (z : Kb l) (P₀ : Γ →* Matrix (I0 i₀) (I0 i₀) (Kb l)) : Prop := ∀ (ε : ℚ_[l]) (Bm : Matrix (I0 i₀) (I0 i₀) (Kb l)),
-~~~
+- $( \mathsf{hc} : \forall i , \mathsf{IsCocycle} \thinspace \alpha \thinspace ( c \thinspace i ) )$
+
+Here $\mathbf{N1}$ denotes `GoodReductionOutside`.
+
+The conclusion is
+
+$$
+\mathsf{UnrStage} \thinspace k \thinspace S \thinspace F \thinspace \alpha \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unrStage_of_goodReductionOutside
+    (hF : GoodReductionOutside₂ k S F α c)
+    (hc : ∀ i, IsCocycle α (c i)) :
+    UnrStage k S F α c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnramifiedLimit"]
+    m1["LimitHypotheses"]
+    m2["FaithfulCocycle"]
+    m3["DualNumberCocycle"]
+    m4["FaithfulnessBounds"]
+    m5["JointDensity"]
+    m0 --> m1
+    m0 --> m2
+    m3 --> m2
+    m4 --> m2
+    m2 --> m5
+```
+
+[LimitSections.UnramifiedLimit](../../FinitenessOfRationalPoints/LimitSections/UnramifiedLimit.lean) · [ArithmeticStage.LimitHypotheses](../../FinitenessOfRationalPoints/ArithmeticStage/LimitHypotheses.lean) · [FilteredModuleCocycle.FaithfulCocycle](FaithfulCocycle.lean) · [OuterAction.DualNumberCocycle](../../FundamentalGroups/OuterAction/DualNumberCocycle.lean) · [SurfaceGroupRigidity.FaithfulnessBounds](../../FundamentalGroups/SurfaceGroupRigidity/FaithfulnessBounds.lean) · [FilteredModuleCocycle.JointDensity](JointDensity.lean)
 
 ## Files here
 
@@ -56,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FundamentalGroups | 1 | [FilteredModuleCocycle/StepStatements](StepStatements.lean) → [UnramifiedTowers/MaximalUnramifiedExtension](../../FundamentalGroups/UnramifiedTowers/MaximalUnramifiedExtension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

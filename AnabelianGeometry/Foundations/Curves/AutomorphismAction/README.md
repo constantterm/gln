@@ -16,17 +16,59 @@ One exit from this directory is [Main02](Main02.lean), imported by [Assembly/Imp
 
 [AutomorphismAction/Main02](Main02.lean) → [Implications/Part04](../../Assembly/Implications/Part04.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main02.lean](Main02.lean#L13) at line 13
+## Statement of `mem_riemannRochSpace_iff_mem_push`
 
-~~~lean
-theorem ac_of (hGn : PlaceDivisorTowerClause) : PlaceDivisorThirdStatement := by
-~~~
+In this directory, [AutomorphismAction.PushforwardDimension](PushforwardDimension.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BaseExtension.lean](BaseExtension.lean#L18) at line 18
+$$
+( s : \mathbf{N1}_{3} \thinspace \Omega \thinspace F )
+$$
 
-~~~lean
-theorem functionFieldBaseExtension_holds : FunctionFieldBaseExtension := by
-~~~
+- $( X : \mathsf{HDiv} \thinspace \Omega \thinspace F )$
+
+- $( f : F )$
+
+Here $\mathbf{N1}$ denotes `ConstantPreservingAut`.
+
+The conclusion is
+
+$$
+f \in \mathsf{LSp} \thinspace X \leftrightarrow s . \sigma \thinspace f \in \mathsf{LSp} \thinspace ( \mathsf{HDiv} . \mathsf{push} \thinspace s \thinspace X )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_riemannRochSpace_iff_mem_push
+    (s : ConstantPreservingAut₃ Ω F)
+    (X : HDiv Ω F)
+    (f : F) :
+    f ∈ LSp X ↔ s.σ f ∈ LSp (HDiv.push s X)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lifts"]
+    m1["PushforwardDimension"]
+    m2["Automorphisms<br/>PreserveDegree"]
+    m3["SameDivisor"]
+    m4["Values"]
+    m5["GaloisActionValuation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AutomorphismAction.Lifts](Lifts.lean) · [AutomorphismAction.PushforwardDimension](PushforwardDimension.lean) · [DivisorClasses.AutomorphismsPreserveDegree](../../FinitenessOfRationalPoints/DivisorClasses/AutomorphismsPreserveDegree.lean) · [PlacesAndDivisors.SameDivisor](../PlacesAndDivisors/SameDivisor.lean) · [AutomorphismAction.Values](Values.lean) · [ThetaPullback.GaloisActionValuation](../../AbelianVarieties/ThetaPullback/GaloisActionValuation.lean)
 
 ## Files here
 
@@ -71,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CorrespondenceEquivariance | 3 | [AutomorphismAction/Main](Main.lean) → [CorrespondenceEquivariance/Main](../CorrespondenceEquivariance/Main.lean) |
 | CartierProductFamily | 1 | [AutomorphismAction/PushforwardDimension](PushforwardDimension.lean) → [CartierProductFamily/RiemannRochSpaceInvariant](../CartierProductFamily/RiemannRochSpaceInvariant.lean) |
 | CartierStableForms | 1 | [AutomorphismAction/PushforwardDimension](PushforwardDimension.lean) → [CartierStableForms/Part01](../CartierStableForms/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [ScalarMatrices](ScalarMatrices.lean), imported 
 
 [ThetaSeries/ScalarMatrices](ScalarMatrices.lean) → [RankinSelberg/CentralShift](../../LFunctions/RankinSelberg/CentralShift.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ScalarMatrices.lean](ScalarMatrices.lean#L54) at line 54
+## Statement of `vecMul_generalLinearGroup_eq_zero_iff`
 
-~~~lean
-theorem isDeg_centralElementAtPlace (V₀ : P ka K) (t : Kˣ) (ht : B.IsUnif V₀ (t : K)) (m : ℤ) :
-~~~
+In this directory, [ThetaSeries.RowVectorAction](RowVectorAction.lean#L69) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RowVectorAction.lean](RowVectorAction.lean#L108) at line 108
+- $( \gamma : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace k ) \thinspace K )$
 
-~~~lean
-theorem cuspForm_central_translate (V₀ : P ka K) (t : Kˣ) (m : ℤ) {N : B.HDiv ka K} {φ : Fam ka K k → Om} (hφ : IsCuspFormWithoutCentralCharacter N φ) :
-~~~
+- $( y : \mathsf{Fin} \thinspace k \to K )$
+
+The conclusion is
+
+$$
+\mathsf{Matrix} . \mathsf{vecMul} \thinspace y \thinspace \gamma . \mathsf{val} = 0 \leftrightarrow y = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem vecMul_generalLinearGroup_eq_zero_iff
+    (γ : GL (Fin k) K)
+    (y : Fin k → K) :
+    Matrix.vecMul y γ.val = 0 ↔ y = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ScalarMatrices"]
+    m1["RowVectorAction"]
+    m2["TwistedCuspForm"]
+    m3["MirabolicCosets"]
+    m4["ScalingVanishing"]
+    m5["UnipotentCovering"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ThetaSeries.ScalarMatrices](ScalarMatrices.lean) · [ThetaSeries.RowVectorAction](RowVectorAction.lean) · [Twists.TwistedCuspForm](../Twists/TwistedCuspForm.lean) · [Unfolding.MirabolicCosets](../Unfolding/MirabolicCosets.lean) · [ThetaSeries.ScalingVanishing](ScalingVanishing.lean) · [ReductionTheory.UnipotentCovering](../../Adeles/ReductionTheory/UnipotentCovering.lean)
 
 ## Files here
 
@@ -63,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TraceFormula | 2 | [ThetaSeries/ScalarMatrices](ScalarMatrices.lean) → [HeckeRelations/WeightOnFamilies](../../TraceFormula/HeckeRelations/WeightOnFamilies.lean) |
 | Assembly | 1 | [ThetaSeries/Main](Main.lean) → [CuspFormsGLn/Part05](../../Assembly/CuspFormsGLn/Part05.lean) |
 | ConstantTerm | 1 | [ThetaSeries/RowVectorAction](RowVectorAction.lean) → [ConstantTerm/UnipotentCommutation](../ConstantTerm/UnipotentCommutation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

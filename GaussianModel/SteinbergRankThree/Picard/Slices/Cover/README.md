@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Local/Bound/Esti
 
 [Cover/Main](Main.lean) → [Bound/Estimate](../Local/Bound/Estimate.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L81) at line 81
+## Statement of `mem_forms`
 
-~~~lean
-theorem IsHilbert.exists_slices (h : C.IsHilbert P) (nets : ∀ j, C.IsNet (l j) (x j)) : ∃ p : MvPolynomial κ ℝ,
-~~~
+In this subtree, [Roots.Forms](Roots/Forms.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LangtonFixedScale.lean](LangtonFixedScale.lean#L26) at line 26
+- $\lbrace f \rbrace$
 
-~~~lean
-theorem Nets.Cover.exists_slices {N : Nets κ S} (X : N.Cover) {T : Finset ((κ → ℕ) × S)} (h : ∀ s ∈ T, s.2 ∈ N.sec s.1) (n : ℕ) :
-~~~
+The conclusion is
+
+$$
+f \in \mathsf{forms} \thinspace k \leftrightarrow \mathsf{IsForm} \thinspace k \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_forms
+    {f} :
+    f ∈ forms k ↔ IsForm k f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GradedPolynomialRing"]
+    m1["Forms"]
+    m2["Roots.Main"]
+    m3["Cover.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Cover.GradedPolynomialRing](GradedPolynomialRing.lean) · [Roots.Forms](Roots/Forms.lean) · [Roots.Main](Roots/Main.lean) · [Cover.Main](Main.lean)
 
 ## Subdirectories
 
@@ -72,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | IntersectionNumbers.lean | 1 | [Cover/Main](Main.lean) → [Picard/IntersectionNumbers](../../IntersectionNumbers.lean) |
 | Local | 1 | [Cover/Main](Main.lean) → [Bound/Estimate](../Local/Bound/Estimate.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

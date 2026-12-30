@@ -16,17 +16,50 @@ One exit from this directory is [BoundedDepth](BoundedDepth.lean), imported by [
 
 [RationalFiltrations/BoundedDepth](BoundedDepth.lean) → [Galois/Descent](../Galois/Descent.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BoundedDepth.lean](BoundedDepth.lean#L161) at line 161
+## Statement of `exists_core`
 
-~~~lean
-theorem exists_twinShadow (cS : S.Countable) (cT : T.Countable) (cW : W.Countable) (inf : W.Infinite) (d : Disjoint S T) (dW : Disjoint (S ∪ T) W) (m : ℕ)
-~~~
+In this directory, [RationalFiltrations.InvariantSubspaces](InvariantSubspaces.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InvariantSubspaces.lean](InvariantSubspaces.lean#L87) at line 87
+- $( A : \mathsf{Subring} \thinspace ( \mathsf{Op} \thinspace k ) )$
 
-~~~lean
-theorem exists_spectator_terms (c : T.Countable) (x : On Tᶜ X) (y : On Tᶜ Y) (e : rk Y = rk X) : ∃ A B : ∀ n, (k n).Sub Unit,
-~~~
+- $( Y : k . \mathsf{Sub} \thinspace \mathsf{Unit} )$
+
+The conclusion is
+
+$$
+\exists Z \le Y , ( \forall a \in A , \mathsf{Keeps} \thinspace a \thinspace Z ) \land \forall X , ( \forall a \in A , \mathsf{img} \thinspace a \thinspace X \le Y ) \to X \le Z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_core
+    (A : Subring (Op k))
+    (Y : k.Sub Unit) :
+    ∃ Z ≤ Y, (∀ a ∈ A, Keeps a Z) ∧ ∀ X, (∀ a ∈ A, img a X ≤ Y) → X ≤ Z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["InvariantSubspaces"]
+    m2["BoundedDepth"]
+    m3["Semistable"]
+    m4["HallNearly<br/>InvariantSubspace"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Ultraproducts.Main](../Ultraproducts/Main.lean) · [RationalFiltrations.InvariantSubspaces](InvariantSubspaces.lean) · [RationalFiltrations.BoundedDepth](BoundedDepth.lean) · [RationalFiltrations.Semistable](Semistable.lean) · [BoundedSubmodules.HallNearlyInvariantSubspace](../../MainTheorem/PiecesTheorem/AlgebraicClosure/BoundedSubmodules/HallNearlyInvariantSubspace.lean)
 
 ## Files here
 
@@ -63,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AlmostRationalModules.lean | 1 | [RationalFiltrations/BoundedDepth](BoundedDepth.lean) → [RankModules/AlmostRationalModules](../AlmostRationalModules.lean) |
 | Galois | 1 | [RationalFiltrations/BoundedDepth](BoundedDepth.lean) → [Galois/Descent](../Galois/Descent.lean) |
 | WildModules | 1 | [RationalFiltrations/Main](Main.lean) → [WildModules/Main](../WildModules/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

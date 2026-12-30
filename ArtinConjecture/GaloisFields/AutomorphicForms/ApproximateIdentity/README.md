@@ -16,17 +16,42 @@ One exit from this directory is [LevelApproximation](LevelApproximation.lean), i
 
 [ApproximateIdentity/LevelApproximation](LevelApproximation.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LevelApproximation.lean](LevelApproximation.lean#L10) at line 10
+## Statement of `arch_one`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.GoodApproximateIdentity.xApprG2_holds : ArtinGalois.AutomorphicHeckeAnalysis.GoodApproximateIdentity.XApprG2 := by
-~~~
+In this directory, [ApproximateIdentity.LevelSubgroupTopology](LevelSubgroupTopology.lean#L141) gives the following theorem. Section variables and instances remain in scope.
 
-From [Smoothing.lean](Smoothing.lean#L73) at line 73
+The conclusion is
 
-~~~lean
-theorem main (Z : Fix k r) (Sg : Finset (RamanujanSelberg.Pl k)) (w : RamanujanSelberg.G k r → ℂ) (hw : Z.L2 Sg w) :
-~~~
+$$
+\mathsf{arch} \thinspace ( 1 : \mathsf{InfinitePlace} \thinspace k \to \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace r ) \thinspace \mathbb{C} ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem arch_one :
+    arch (1 : InfinitePlace k → GL (Fin r) ℂ) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LevelSubgroup"]
+    m1["LevelSubgroupTopology"]
+    m2["ClosedSubmonoid"]
+    m3["LocalInclusion"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ApproximateIdentity.LevelSubgroup](LevelSubgroup.lean) · [ApproximateIdentity.LevelSubgroupTopology](LevelSubgroupTopology.lean) · [LevelSubgroups.ClosedSubmonoid](../../Families/LevelSubgroups/ClosedSubmonoid.lean) · [MatrixComponents.LocalInclusion](../../Adeles/MatrixComponents/LocalInclusion.lean)
 
 ## Files here
 
@@ -67,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DistributionalDerivative | 2 | [ApproximateIdentity/Smoothing](Smoothing.lean) → [DistributionalDerivative/ApproximateIdentities](../DistributionalDerivative/ApproximateIdentities.lean) |
 | Adeles | 1 | [ApproximateIdentity/LevelSubgroupTopology](LevelSubgroupTopology.lean) → [MatrixComponents/LocalInclusion](../../Adeles/MatrixComponents/LocalInclusion.lean) |
 | SolubleLayers | 1 | [ApproximateIdentity/LevelApproximation](LevelApproximation.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

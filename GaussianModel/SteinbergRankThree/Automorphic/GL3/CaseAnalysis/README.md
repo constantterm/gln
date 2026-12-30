@@ -16,17 +16,46 @@ One exit from this directory is [CubicInduction](CubicInduction.lean), imported 
 
 [CaseAnalysis/CubicInduction](CubicInduction.lean) → [Correspondence/BaseChangeDescent](../../../../FormsAsCovers/Correspondence/BaseChangeDescent.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CubicInduction.lean](CubicInduction.lean#L53) at line 53
+## Statement of `large_eq`
 
-~~~lean
-theorem exists_solves (dense : IsDense frob) (base : IsBaseChange α β) (u : ∀ᶠ v in cofinite, IsUnitary (β v)) (c : IsChar 1 ω)
-~~~
+In this directory, [CaseAnalysis.Roots](Roots.lean#L15) gives the following theorem. Section variables and instances remain in scope.
 
-From [LowerRank.lean](LowerRank.lean#L70) at line 70
+The conclusion is
 
-~~~lean
-theorem riemann_of_adjoint (W : Weil ℚ G) (c : IsChar 2 χ) {α β μ ν : Place ℚ → ℂ} (m : IsCharacter μ) (n : IsCharacter ν)
-~~~
+$$
+\mathsf{large} = \mathsf{map} \thinspace ( \mathsf{pnorm} : \mathsf{Place} \thinspace \mathbb{Q} \to \mathbb{N} ) \thinspace \mathsf{cofinite}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem large_eq :
+    large = map (pnorm : Place ℚ → ℕ) cofinite
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DirichletDensity"]
+    m1["Roots"]
+    m2["Rational"]
+    m3["Characters"]
+    m4["CubicInduction"]
+    m5["LowerRank"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CaseAnalysis.DirichletDensity](DirichletDensity.lean) · [CaseAnalysis.Roots](Roots.lean) · [Theta.Rational](../../../../Foundations/Theta/Rational.lean) · [Hecke.Characters](../../../../Foundations/Hecke/Characters.lean) · [CaseAnalysis.CubicInduction](CubicInduction.lean) · [CaseAnalysis.LowerRank](LowerRank.lean)
 
 ## Files here
 
@@ -64,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LanglandsGroup | 4 | [CaseAnalysis/CubicInduction](CubicInduction.lean) → [GL3/Trichotomy](../../../../LanglandsGroup/AutomorphicForms/GL3/Trichotomy.lean) |
 | FormsAsCovers | 1 | [CaseAnalysis/CubicInduction](CubicInduction.lean) → [Correspondence/BaseChangeDescent](../../../../FormsAsCovers/Correspondence/BaseChangeDescent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

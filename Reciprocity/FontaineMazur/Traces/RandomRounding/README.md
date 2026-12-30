@@ -16,17 +16,42 @@ One exit from this directory is [Fibre](Fibre.lean), imported by [FontaineMazur/
 
 [RandomRounding/Fibre](Fibre.lean) → [Traces/RandomRounding](../RandomRounding.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Fibre.lean](Fibre.lean#L137) at line 137
+## Statement of `logRange_rounded`
 
-~~~lean
-theorem HasFibres.exists_seen : ∃ exceptions : Finset ℕ, ∑ p ∈ exceptions, log p ≤ Λ ^ C * 4 ∧
-~~~
+In this directory, [RandomRounding.Rounding](Rounding.lean#L113) gives the following theorem. Section variables and instances remain in scope.
 
-From [Rounding.lean](Rounding.lean#L144) at line 144
+The conclusion is
 
-~~~lean
-theorem isFrame_rounded {V : Type} [AddCommGroup V] (χ : V → ι → UnitAddCircle)
-~~~
+$$
+\mathsf{logRange} \thinspace ( \mathsf{rounded} \thinspace K \thinspace x \thinspace a ) = \mathsf{Fintype} . \mathsf{card} \thinspace \iota \cdot \mathsf{log} \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem logRange_rounded :
+    logRange (rounded K x a) = Fintype.card ι * log m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["Rounding"]
+    m2["Information"]
+    m3["RandomRounding"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [RandomRounding.Rounding](Rounding.lean) · [Traces.Information](../Information.lean) · [Traces.RandomRounding](../RandomRounding.lean)
 
 ## Files here
 
@@ -56,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | RandomRounding.lean | 2 | [RandomRounding/Fibre](Fibre.lean) → [Traces/RandomRounding](../RandomRounding.lean) |
 | DeRham | 1 | [RandomRounding/Fibre](Fibre.lean) → [Boxes/NoiseFibre](../../DeRham/Algebraic/Boxes/NoiseFibre.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/MeanV
 
 [WickPairings/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L57) at line 57
+## Statement of `Cx.line`
 
-~~~lean
-theorem ArtinGalois.MeanValueTheory.legs_holds : ArtinGalois.MeanValueTheory.Legs := by
-~~~
+In this directory, [WickPairings.GroupIntegration](GroupIntegration.lean#L42) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TruncatedMonomials.lean](TruncatedMonomials.lean#L102) at line 102
+- $( \mathsf{hx} : \mathsf{Cx} \thinspace W \thinspace c \thinspace i \thinspace e_{2} \thinspace \mathsf{Kn} \thinspace \mathsf{Kw} )$
 
-~~~lean
-theorem legSer_zero (h : W.Ax c) (he : Env W c i) (hN : 0 < W.N) {e₁ e₂ : ℝ} {r₁ r₂ k : ℕ} (hr : 2 * c.A < r₂)
-~~~
+The conclusion is
+
+$$
+0 \lt W . \iota \thinspace i \land W . \iota \thinspace i \le 2 \cdot c . y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma Cx.line
+    (hx : Cx W c i e₂ Kn Kw) :
+    0 < W.ι i ∧ W.ι i ≤ 2 * c.y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ContourData"]
+    m1["GroupIntegration"]
+    m2["Integrands"]
+    m3["Continuity"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[WickPairings.ContourData](ContourData.lean) · [WickPairings.GroupIntegration](GroupIntegration.lean) · [WickPairings.Integrands](Integrands.lean) · [WickPairings.Continuity](Continuity.lean)
 
 ## Files here
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MeanValueAssembly | 1 | [WickPairings/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

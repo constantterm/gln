@@ -16,17 +16,47 @@ One exit from this directory is [NormalBasisApproximation](NormalBasisApproximat
 
 [Heights/NormalBasisApproximation](NormalBasisApproximation.lean) → [TwoPrimes/Places](../../SecondReduction/TwoPrimes/Places.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NormalBasisApproximation.lean](NormalBasisApproximation.lean#L86) at line 86
+## Statement of `arc_add`
 
-~~~lean
-theorem eventually_isLabel {T : ℕ → Pt → F.Sub Unit} {Y : Angle → (FieldUltrapower scales F).Sub Unit} {d : ℕ} {δ η : ℝ} {U} (fnT : ∀ k w, 𝓕.Fn fun z => T k (z + w))
-~~~
+In this directory, [Heights.DirectImageRank](DirectImageRank.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L135) at line 135
+- $( s \thinspace t )$
 
-~~~lean
-theorem counts : (heights 𝓕).Counts := fun A a v M η p => by
-~~~
+The conclusion is
+
+$$
+\mathsf{arc} \thinspace d \thinspace ( s + t ) = \mathsf{arc} \thinspace d \thinspace s + \mathsf{arc} \thinspace d \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem arc_add
+    (s t) :
+    arc d (s + t) = arc d s + arc d t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["DirectImageRank"]
+    m2["NormalBasisApproximation"]
+    m3["AbstractHeights"]
+    m4["OrbitVanishing"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Heights.Defs](Defs.lean) · [Heights.DirectImageRank](DirectImageRank.lean) · [Heights.NormalBasisApproximation](NormalBasisApproximation.lean) · [Heights.AbstractHeights](AbstractHeights.lean) · [Heights.OrbitVanishing](OrbitVanishing.lean)
 
 ## Files here
 
@@ -70,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Jensen | 2 | [Heights/Basic](Basic.lean) → [Jensen/RegularFunctions](../Jensen/RegularFunctions.lean) |
 | Congruence | 1 | [Heights/Main](Main.lean) → [Fibre/Main](../../Congruence/Fibre/Main.lean) |
 | Main.lean | 1 | [Heights/Main](Main.lean) → [Leaf/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Algebra/PsiTorsi
 
 [UnipotenceAtPlaces/Main](Main.lean) → [PsiTorsion/ReductionToTwoHypotheses](../../Algebra/PsiTorsion/ReductionToTwoHypotheses.lean) → … 24 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L72) at line 72
+## Statement of `red_eq_zero`
 
-~~~lean
-theorem g1P : ThetaUnipotentCondition.G1P := by
-~~~
+In this directory, [UnipotenceAtPlaces.Transcendence](Transcendence.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NonunitAtPlace.lean](NonunitAtPlace.lean#L30) at line 30
+- $( \mathsf{hX} : X . \mathbf{N1} )$
 
-~~~lean
-theorem no_place (hX : X.IsFrobeniusLevelData) (hC : IsIntegralLiftChoice X La S) (u u' : List (Fin X.t → ℕ)) (hp : u.Perm u')
-~~~
+- $\lbrace a : X . A \rbrace$
+
+Here $\mathbf{N1}$ denotes `IsFrobeniusLevelData`.
+
+The conclusion is
+
+$$
+X . \mathsf{red} \thinspace a = 0 \leftrightarrow a \in X . \mathsf{pA}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem red_eq_zero
+    (hX : X.IsFrobeniusLevelData)
+    {a : X.A} :
+    X.red a = 0 ↔ a ∈ X.pA
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SpanReduction"]
+    m1["Transcendence"]
+    m2["ReductionNonzero"]
+    m3["PowerCongruence"]
+    m4["ResidueOne"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[PsiTorsion.SpanReduction](../../Algebra/PsiTorsion/SpanReduction.lean) · [UnipotenceAtPlaces.Transcendence](Transcendence.lean) · [UnipotenceAtPlaces.ReductionNonzero](ReductionNonzero.lean) · [PsiTorsion.PowerCongruence](../../Algebra/PsiTorsion/PowerCongruence.lean) · [UnipotenceAtPlaces.ResidueOne](ResidueOne.lean)
 
 ## Files here
 
@@ -55,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Algebra | 1 | [UnipotenceAtPlaces/Main](Main.lean) → [PsiTorsion/ReductionToTwoHypotheses](../../Algebra/PsiTorsion/ReductionToTwoHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

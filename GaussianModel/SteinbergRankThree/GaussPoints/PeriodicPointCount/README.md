@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [SteinbergRankThr
 
 [PeriodicPointCount/Main](Main.lean) → [GaussPoints/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L65) at line 65
+## Statement of `far_swap`
 
-~~~lean
-theorem Kernel.eventually_single (k : Kernel R) (sep : 𝓜.Separated) {O : Set 𝔾} (o : O ∈ 𝓝ˢ k.O) {δ : ℝ} (lt : δ < k.a / 2) :
-~~~
+In this directory, [PeriodicPointCount.FrobeniusOnArcs](FrobeniusOnArcs.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PeriodicPoints/Main.lean](PeriodicPoints/Main.lean#L108) at line 108
+- $( X )$
 
-~~~lean
-theorem tiles {V₀ : Set 𝔾} (h : V₀ ∈ 𝓝 1) : ∃ 𝒯 : Finset (Profile 𝔾), (∀ χ ∈ 𝒯, tsupport χ ⊆ V₀ ∧ 0 < χ 1 ∧ ∀ u, χ u ≤ 1) ∧
-~~~
+- $( p : 0 \lt \theta )$
+
+The conclusion is
+
+$$
+\mathsf{excMod} \thinspace \theta \thinspace ( \pi . x \thinspace X ) \thinspace ( \pi . y \thinspace X ) = \pi . \mathsf{far} \thinspace X \thinspace \theta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem far_swap
+    (X)
+    (p : 0 < θ) :
+    excMod θ (π.x X) (π.y X) = π.far X θ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Kernel"]
+    m1["FrobeniusOnArcs"]
+    m2["FrobeniusGraphOrders"]
+    m3["Arcs"]
+    m4["CentralFrobenius"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[PeriodicPointCount.Kernel](Kernel.lean) · [PeriodicPointCount.FrobeniusOnArcs](FrobeniusOnArcs.lean) · [PeriodicPointCount.FrobeniusGraphOrders](FrobeniusGraphOrders.lean) · [PeriodicPointCount.Arcs](Arcs.lean) · [PeriodicPointCount.CentralFrobenius](CentralFrobenius.lean)
 
 ## Subdirectories
 
@@ -75,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ParabolicStabiliser | 2 | [PeriodicPointCount/PeriodicTubeBound](PeriodicTubeBound.lean) → [ParabolicStabiliser/Main](../ParabolicStabiliser/Main.lean) |
 | CellLists | 1 | [PeriodicPointCount/NearlyConstantFactor](NearlyConstantFactor.lean) → [CellLists/KernelOrder](../CellLists/KernelOrder.lean) |
 | Main.lean | 1 | [PeriodicPointCount/Main](Main.lean) → [GaussPoints/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

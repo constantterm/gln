@@ -16,11 +16,53 @@ One exit from this directory is [Slice](Slice.lean), imported by [NumberFields/A
 
 [GradientBound/Slice](Slice.lean) → [AlgebraicPoints/GradientHeight](../../../../AlgebraicPoints/GradientHeight.lean) → … 4 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Slice.lean](Slice.lean#L273) at line 273
+## Statement of `sliceEquiv_inr`
 
-~~~lean
-theorem frame_deriv_eq {σ ι V F : Type} [Fintype V] [Field F] (e : ι ≃ V) (x : ι → F)
-~~~
+In this directory, [GradientBound.Slice](Slice.lean#L170) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( S : \mathsf{System} )$
+
+- $( \mathsf{lead} : S . B \to S . \sigma )$
+
+- $( j : S . \nu )$
+
+The conclusion is
+
+$$
+\mathsf{sliceEquiv} \thinspace S \thinspace \mathsf{lead} \thinspace ( . \mathsf{inr} \thinspace j ) = . \mathsf{inr} \thinspace ( . \mathsf{inr} \thinspace j )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sliceEquiv_inr
+    (S : System)
+    (lead : S.B → S.σ)
+    (j : S.ν) :
+    sliceEquiv S lead (.inr j) = .inr (.inr j)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RationalPoints"]
+    m1["Slice"]
+    m2["GradientHeight"]
+    m3["Main"]
+    m4["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[TripleExponential.RationalPoints](../../RationalPoints.lean) · [GradientBound.Slice](Slice.lean) · [AlgebraicPoints.GradientHeight](../../../../AlgebraicPoints/GradientHeight.lean) · [AlgebraicPoints.Main](../../../../AlgebraicPoints/Main.lean) · [AlgebraicPoints.Assembly](../../../../AlgebraicPoints/Assembly.lean)
 
 ## Files here
 
@@ -45,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AlgebraicPoints | 1 | [GradientBound/Slice](Slice.lean) → [AlgebraicPoints/GradientHeight](../../../../AlgebraicPoints/GradientHeight.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

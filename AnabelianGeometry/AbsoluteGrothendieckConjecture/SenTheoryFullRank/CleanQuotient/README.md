@@ -16,17 +16,52 @@ One exit from this directory is [TorsionCoset/TaylorSeries](TorsionCoset/TaylorS
 
 [TorsionCoset/TaylorSeries](TorsionCoset/TaylorSeries.lean) → [Translation/TaylorSeries](../../TransportRankOne/TorsionTranslates/Translation/TaylorSeries.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TorsionCoset/TaylorSeries.lean](TorsionCoset/TaylorSeries.lean#L107) at line 107
+## Statement of `cleanQuotient_lemma6`
 
-~~~lean
-theorem taylorShift_X {r : ℝ} (hr : 0 < r) {z : Fin g → ℂ_[p]} (hz : ∀ i, ‖z i‖ ≤ r) (i : Fin g) :
-~~~
+In this directory, [CleanQuotient.FormalExponential](FormalExponential.lean#L79) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TateAlgebras/Lemmas.lean](TateAlgebras/Lemmas.lean#L110) at line 110
+- $\lbrace \varphi : \mathsf{MvPowerSeries} \thinspace \sigma \thinspace K \rbrace$
 
-~~~lean
-theorem hypII_uniq {Cp : Type} [NontriviallyNormedField Cp] [IsUltrametricDist Cp] [CompleteSpace Cp]
-~~~
+- $( h \varphi : \mathsf{constantCoeff} \thinspace \varphi = 0 )$
+
+The conclusion is
+
+$$
+\mathsf{formalExp} \thinspace \varphi \cdot \mathsf{formalExp} \thinspace ( - \varphi ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cleanQuotient_lemma6
+    {φ : MvPowerSeries σ K}
+    (hφ : constantCoeff φ = 0) :
+    formalExp φ * formalExp (-φ) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["CleanQuotient.<br/>FormalExponential"]
+    m2["MemLp"]
+    m3["Main"]
+    m4["ArtinHasse.<br/>FormalExponential"]
+    m5["Basic"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[FamilyTaylorMaps.Defs](FamilyTaylorMaps/Defs.lean) · [CleanQuotient.FormalExponential](FormalExponential.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [LogarithmOverBase.Main](../../LeafFromCurves/LogarithmOverBase/Main.lean) · [ArtinHasse.FormalExponential](../../LeafFromCurves/ArtinHasse/FormalExponential.lean) · [CurveIntegrality.Basic](../../LeafFromCurves/CurveIntegrality/Basic.lean)
 
 ## Subdirectories
 
@@ -69,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RankOneSenTheory | 2 | [TorsionCoset/ActionCommutes](TorsionCoset/ActionCommutes.lean) → [Instances/CoboundaryData](../../RankOneSenTheory/TwoTateTwists/Instances/CoboundaryData.lean) |
 | TorsionTranslateInvariance | 2 | [TateAlgebras/Lemmas](TateAlgebras/Lemmas.lean) → [TorsionTranslation/PolydiscTranslation](../../TorsionTranslateInvariance/TorsionTranslation/PolydiscTranslation.lean) |
 | TransportRankOne | 2 | [TateAlgebras/Lemmas](TateAlgebras/Lemmas.lean) → [Translation/TaylorSeries](../../TransportRankOne/TorsionTranslates/Translation/TaylorSeries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

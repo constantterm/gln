@@ -16,17 +16,49 @@ One exit from this directory is [AdmissibleRepresentations/UnramifiedCrystalline
 
 [AdmissibleRepresentations/UnramifiedCrystalline](AdmissibleRepresentations/UnramifiedCrystalline.lean) → [SenTheory/SenTheorem](../../../Results/AllFields/SenTheory/SenTheorem.lean) → [SenTheory/Main](../../../Results/AllFields/SenTheory/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [AdmissibleRepresentations/UnramifiedCrystalline.lean](AdmissibleRepresentations/UnramifiedCrystalline.lean#L207) at line 207
+## Statement of `F0_iff`
 
-~~~lean
-theorem local_admissibility_laws (p : ℕ) [Fact p.Prime] : T.HodgeTateDeRhamProperties p := W.local_admissibility_laws_of_unramified (crystalline_weight_zero_of_unramified p)
-~~~
+In this subtree, [AdmissibleRepresentations.WittIdempotents](AdmissibleRepresentations/WittIdempotents.lean#L903) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PotentialDiagonalisability/Main02.lean](PotentialDiagonalisability/Main02.lean#L77) at line 77
+- $\lbrace x : \mathsf{TT} \thinspace p \rbrace$
 
-~~~lean
-theorem exists_place : ∃ (j : Qb →+* Ql p) (P : Ideal Zb), P.IsMaximal ∧ (p : Zb) ∈ P ∧ Ind j P :=
-~~~
+The conclusion is
+
+$$
+x \in \mathsf{F0} \thinspace p \leftrightarrow \forall l , \mathsf{Fil} \thinspace ( \mathsf{co} \thinspace \mathsf{q1} \thinspace l \thinspace x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem F0_iff
+    {x : TT p} :
+    x ∈ F0 p ↔ ∀ l, Fil (co q1 l x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DecompositionGroup"]
+    m1["WittIdempotents"]
+    m2["DeRhamCoefficients"]
+    m3["FrobeniusMax<br/>ToCrystalline"]
+    m4["UnramifiedCrystalline"]
+    m5["MainTheorems"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AdmissibleRepresentations.DecompositionGroup](AdmissibleRepresentations/DecompositionGroup.lean) · [AdmissibleRepresentations.WittIdempotents](AdmissibleRepresentations/WittIdempotents.lean) · [PeriodRings.DeRhamCoefficients](PeriodRings/DeRhamCoefficients.lean) · [PeriodRings.FrobeniusMaxToCrystalline](PeriodRings/FrobeniusMaxToCrystalline.lean) · [AdmissibleRepresentations.UnramifiedCrystalline](AdmissibleRepresentations/UnramifiedCrystalline.lean) · [AdmissibleRepresentations.MainTheorems](AdmissibleRepresentations/MainTheorems.lean)
 
 ## Subdirectories
 
@@ -77,5 +109,3 @@ theorem exists_place : ∃ (j : Qb →+* Ql p) (P : Ideal Zb), P.IsMaximal ∧ (
 | GaloisRepresentations | 167 | [AdmissibleRepresentations/TransportToPlaces](AdmissibleRepresentations/TransportToPlaces.lean) → [WeilDeligne/Statement](../GaloisRepresentations/WeilDeligne/Statement.lean) |
 | AutomorphicForms | 12 | [AdmissibleRepresentations/Main](AdmissibleRepresentations/Main.lean) → [RankOne/Lemmas](../AutomorphicForms/RankOne/Lemmas.lean) |
 | EtaleCohomology | 12 | [CrystallineComparison/EtaleCohomology](CrystallineComparison/EtaleCohomology.lean) → [WeilCohomology/EtalePropertiesLemmas](../EtaleCohomology/WeilCohomology/EtalePropertiesLemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

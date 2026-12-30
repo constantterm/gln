@@ -16,17 +16,56 @@ One exit from this directory is [NewtonIteration](NewtonIteration.lean), importe
 
 [ApproximationLemmas/NewtonIteration](NewtonIteration.lean) → [AbelianFamily/ArithmeticLemmas](../../Assembly/AbelianFamily/ArithmeticLemmas.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [NewtonIteration.lean](NewtonIteration.lean#L110) at line 110
+## Statement of `exists_padicAlgCl_eq_of_isIntegral`
 
-~~~lean
-theorem cutProperty_holds : DerivationCutProperty := by
-~~~
+In this directory, [ApproximationLemmas.SeparatedSets](SeparatedSets.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SeparatedSets.lean](SeparatedSets.lean#L33) at line 33
+- $( p : \mathbb{N} )$
 
-~~~lean
-theorem sepSet (p : ℕ) [Fact p.Prime] (k : IntermediateField ℚ_[p] ℂ_[p]) [FiniteDimensional ℚ_[p] k] (m : ℕ) :
-~~~
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+- $( y : \mathbb{C} \mathbf{N1} [ p ] )$
+
+- $( \mathsf{hy} : \mathsf{IsIntegral} \thinspace \mathbb{Q} \mathbf{N1} [ p ] \thinspace y )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\exists z : \mathsf{PadicAlgCl} \thinspace p , \mathsf{algebraMap} \thinspace ( \mathsf{PadicAlgCl} \thinspace p ) \thinspace \mathbb{C} \mathbf{N1} [ p ] \thinspace z = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_padicAlgCl_eq_of_isIntegral
+    (p : ℕ)
+    [Fact p.Prime]
+    (y : ℂ_[p])
+    (hy : IsIntegral ℚ_[p] y) :
+    ∃ z : PadicAlgCl p, algebraMap (PadicAlgCl p) ℂ_[p] z = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements.Abelian<br/>Family.ArithmeticLemmas"]
+    m1["SeparatedSets"]
+    m2["FormCoefficients"]
+    m3["Assembly.Abelian<br/>Family.ArithmeticLemmas"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[AbelianFamily.ArithmeticLemmas](../../Statements/AbelianFamily/ArithmeticLemmas.lean) · [ApproximationLemmas.SeparatedSets](SeparatedSets.lean) · [ApproximationLemmas.FormCoefficients](FormCoefficients.lean) · [AbelianFamily.ArithmeticLemmas](../../Assembly/AbelianFamily/ArithmeticLemmas.lean)
 
 ## Files here
 
@@ -58,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 6 | [ApproximationLemmas/FormCoefficients](FormCoefficients.lean) → [AbelianFamily/ArithmeticLemmas](../../Assembly/AbelianFamily/ArithmeticLemmas.lean) |
 | Heights | 1 | [ApproximationLemmas/NewtonIteration](NewtonIteration.lean) → [TruncatedSeries/Presentation](../../Heights/TruncatedSeries/Presentation.lean) |
 | PadicPeriodBound | 1 | [ApproximationLemmas/NewtonIteration](NewtonIteration.lean) → [GhostComponents/Presentation](../../../../PadicPeriodBound/TranscendenceDegreeOne/FormalGeometry/GhostComponents/Presentation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

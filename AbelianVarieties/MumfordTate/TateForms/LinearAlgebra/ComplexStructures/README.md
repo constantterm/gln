@@ -16,17 +16,48 @@ One exit from this directory is [PolynomialComplexStructure](PolynomialComplexSt
 
 [ComplexStructures/PolynomialComplexStructure](PolynomialComplexStructure.lean) → [SpecialPoints/Density](../../ModuliSpaces/SpecialPoints/Density.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PolynomialComplexStructure.lean](PolynomialComplexStructure.lean#L11) at line 11
+## Statement of `complexify_matrix_add`
 
-~~~lean
-theorem exists_sign (g : ℕ) (J : Type) [Fintype J] [DecidableEq J] {r : ℝ} (hr : 0 < r) :
-~~~
+In this directory, [ComplexStructures.EigenvalueBound](EigenvalueBound.lean#L7) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EigenvalueBound.lean](EigenvalueBound.lean#L58) at line 58
+- $\lbrace N : \mathbb{N} \rbrace$
 
-~~~lean
-theorem eigenvalue_bound_of_diagonalization {N : ℕ} {X : Mat ℝ N} {V V' : Mat ℂ N} {μ : Fin N → ℝ} (hV'V : V' * V = 1)
-~~~
+- $( A \thinspace B : \mathsf{Mat} \thinspace \mathbb{R} \thinspace N )$
+
+The conclusion is
+
+$$
+\mathsf{cx} \thinspace ( A + B ) = \mathsf{cx} \thinspace A + \mathsf{cx} \thinspace B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem complexify_matrix_add
+    {N : ℕ}
+    (A B : Mat ℝ N) :
+    cx (A + B) = cx A + cx B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OddPolynomials"]
+    m1["EigenvalueBound"]
+    m2["Polynomial<br/>ComplexStructure"]
+    m3["Density"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ComplexStructures.OddPolynomials](OddPolynomials.lean) · [ComplexStructures.EigenvalueBound](EigenvalueBound.lean) · [ComplexStructures.PolynomialComplexStructure](PolynomialComplexStructure.lean) · [SpecialPoints.Density](../../ModuliSpaces/SpecialPoints/Density.lean)
 
 ## Files here
 
@@ -56,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ModuliSpaces | 1 | [ComplexStructures/PolynomialComplexStructure](PolynomialComplexStructure.lean) → [SpecialPoints/Density](../../ModuliSpaces/SpecialPoints/Density.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

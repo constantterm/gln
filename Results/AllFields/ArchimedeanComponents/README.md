@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Results/Main](..
 
 [ArchimedeanComponents/Main](Main.lean) → [Results/Main](../../Main.lean) → [Results/All](../../All.lean)
 
-From [Main.lean](Main.lean#L18) at line 18
+## Statement of `ex_ne`
 
-~~~lean
-theorem result (F : Type) [Field F] [NumberField F] : Result F := by
-~~~
+In this directory, [ArchimedeanComponents.LocalTheory](LocalTheory.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Steps.lean](Steps.lean#L40) at line 40
+- $( h : \mathsf{HarishChandra} \thinspace \sigma )$
 
-~~~lean
-structure Unitarised {H : Type} [Group H] (j : GL (Fin n) 𝕜 →* H) (V : Submodule ℂ (H → ℂ)) (R : UnitaryContinuousRep (GL (Fin n) 𝕜)) (i : (H → ℂ) →ₗ[ℂ] R.E) : Prop where
-~~~
+The conclusion is
+
+$$
+\exists u \in \mathsf{finite} \thinspace \sigma , u \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex_ne
+    (h : HarishChandra σ) :
+    ∃ u ∈ finite σ, u ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Steps"]
+    m1["LocalTheory"]
+    m2["Components"]
+    m3["Main"]
+    m4["CoefficientDecay"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[ArchimedeanComponents.Steps](Steps.lean) · [ArchimedeanComponents.LocalTheory](LocalTheory.lean) · [ArchimedeanComponents.Components](Components.lean) · [ArchimedeanComponents.Main](Main.lean) · [ArchimedeanComponents.CoefficientDecay](CoefficientDecay.lean)
 
 ## Files here
 
@@ -69,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ArchimedeanWeights | 2 | [ArchimedeanComponents/Main](Main.lean) → [ArchimedeanWeights/StandardModule](../ArchimedeanWeights/StandardModule.lean) |
 | Main.lean | 1 | [ArchimedeanComponents/Main](Main.lean) → [Results/Main](../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

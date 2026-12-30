@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Main/Layers/Asse
 
 [HeckeCharacterDensity/Main](Main.lean) → [Layers/Assembly](../../../SolubleLayers/Main/Layers/Assembly.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `ad_t2`
 
-~~~lean
-theorem ArtinGalois.EN.nDens_holds : ArtinGalois.EN.DensityOfCharacterExtension := by
-~~~
+In this directory, [HeckeCharacterDensity.DeepCharacters](DeepCharacters.lean#L13) gives the following theorem. Section variables and instances remain in scope.
 
-From [DeepCharacters.lean](DeepCharacters.lean#L152) at line 152
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
 
-~~~lean
-theorem ArtinGalois.EN.nDeep_holds : ArtinGalois.EN.NDeep := by
-~~~
+The conclusion is
+
+$$
+\mathsf{T2Space} \thinspace ( \mathbf{N1} . \mathsf{Ad} \thinspace F )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ad_t2 :
+    T2Space (RamanujanSelberg.Ad F)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FormOfCharacter"]
+    m1["DeepCharacters"]
+    m2["Propositions"]
+    m3["AdelicHaarMeasure"]
+    m4["Assembly"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[HeckeCharacters.FormOfCharacter](../HeckeCharacters/FormOfCharacter.lean) · [HeckeCharacterDensity.DeepCharacters](DeepCharacters.lean) · [LocalConstants.Propositions](../../Statements/LocalConstants/Propositions.lean) · [NumberField.AdelicHaarMeasure](../../../../AlgebraicGeometry/CurvesAndAbelianSchemes/Definitions/NumberField/AdelicHaarMeasure.lean) · [Layers.Assembly](../../../SolubleLayers/Main/Layers/Assembly.lean) · [InductionBaseChange.Main](../../Assembly/InductionBaseChange/Main.lean)
 
 ## Files here
 
@@ -64,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 3 | [HeckeCharacterDensity/DeepCharacters](DeepCharacters.lean) → [Layers/Assembly](../../../SolubleLayers/Main/Layers/Assembly.lean) |
 | Assembly | 2 | [HeckeCharacterDensity/DeepCharacters](DeepCharacters.lean) → [InductionBaseChange/Main](../../Assembly/InductionBaseChange/Main.lean) |
 | HeckeCharacterExtension | 1 | [HeckeCharacterDensity/Approximation](Approximation.lean) → [HeckeCharacterExtension/LocalIdele](../HeckeCharacterExtension/LocalIdele.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

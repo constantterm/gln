@@ -16,11 +16,52 @@ One exit from this directory is [CoordinateMap](CoordinateMap.lean), imported by
 
 [Filtration/CoordinateMap](CoordinateMap.lean) → [WeightLinearAlgebra/Span](../../OpenGroupSplitting/WeightLinearAlgebra/Span.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CoordinateMap.lean](CoordinateMap.lean#L92) at line 92
+## Statement of `fil_surj`
 
-~~~lean
-theorem fil_single (n a : ℕ) (r : Fin R) {f : padicIntMvPowerSeries p h} (hf : f ∈ OmegaIdeal p h n ^ a) (r' : Fin R) :
-~~~
+In this directory, [Filtration.CoordinateMap](CoordinateMap.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{hs} : \mathsf{Function} . \mathsf{Surjective} \thinspace \pi )$
+
+- $( y : \mathsf{Fin} \thinspace R \times \mathsf{Fin} \thinspace m \to \mathbb{Z} \mathbf{N1} [ p ] )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\exists x , \mathsf{pc} \thinspace p \thinspace \pi \thinspace x = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fil_surj
+    (hs : Function.Surjective π)
+    (y : Fin R × Fin m → ℤ_[p]) :
+    ∃ x, pc p π x = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AbelianizationKernel"]
+    m1["CoordinateMap"]
+    m2["Span"]
+    m3["JetMap"]
+    m4["ActionModuloSaturation"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[OpenSubgroups.AbelianizationKernel](../OpenSubgroups/AbelianizationKernel.lean) · [Filtration.CoordinateMap](CoordinateMap.lean) · [WeightLinearAlgebra.Span](../../OpenGroupSplitting/WeightLinearAlgebra/Span.lean) · [JetCoordinates.JetMap](../../AllJets/JetCoordinates/JetMap.lean) · [WeightLinearAlgebra.ActionModuloSaturation](../../OpenGroupSplitting/WeightLinearAlgebra/ActionModuloSaturation.lean)
 
 ## Files here
 
@@ -46,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | OpenGroupSplitting | 2 | [Filtration/CoordinateMap](CoordinateMap.lean) → [WeightLinearAlgebra/ActionModuloSaturation](../../OpenGroupSplitting/WeightLinearAlgebra/ActionModuloSaturation.lean) |
 | AllJets | 1 | [Filtration/CoordinateMap](CoordinateMap.lean) → [JetCoordinates/JetMap](../../AllJets/JetCoordinates/JetMap.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

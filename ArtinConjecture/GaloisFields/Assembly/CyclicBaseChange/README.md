@@ -16,17 +16,49 @@ One exit from this directory is [Prerequisites](Prerequisites.lean), imported by
 
 [CyclicBaseChange/Prerequisites](Prerequisites.lean) → [ConductorBounds/StepBound](../../../SolubleLayers/AutomorphicForms/ConductorBounds/StepBound.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Prerequisites.lean](Prerequisites.lean#L13) at line 13
+## Statement of `pt_le`
 
-~~~lean
-theorem jLent_holds : ArtinGalois.EJ.CombinedFunctorialityInputs := by
-~~~
+In this directory, [CyclicBaseChange.PointSequence](PointSequence.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PointSequence.lean](PointSequence.lean#L319) at line 319
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem innerProductOfAdjoint_holds : InnerProductOfAdjoint := fun hA F K _ _ _ _ _ => by
-~~~
+The conclusion is
+
+$$
+\mathsf{pt} \thinspace n \le 1 / 2
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pt_le
+    (n : ℕ) :
+    pt n ≤ 1 / 2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Propositions"]
+    m1["PointSequence"]
+    m2["InductionAdjunction.Main"]
+    m3["StepBound"]
+    m4["InductionBaseChange.Main"]
+    m5["BaseCase"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalConstants.Propositions](../../Statements/LocalConstants/Propositions.lean) · [CyclicBaseChange.PointSequence](PointSequence.lean) · [InductionAdjunction.Main](../../LFunctions/InductionAdjunction/Main.lean) · [ConductorBounds.StepBound](../../../SolubleLayers/AutomorphicForms/ConductorBounds/StepBound.lean) · [InductionBaseChange.Main](../InductionBaseChange/Main.lean) · [LocalParameters.BaseCase](../LocalParameters/BaseCase.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClassFieldTheory | 2 | [CyclicBaseChange/Prerequisites](Prerequisites.lean) → [Global/Main](../../ClassFieldTheory/Global/Main.lean) |
 | LFunctions | 2 | [CyclicBaseChange/PointSequence](PointSequence.lean) → [ArchimedeanParameters/Hypotheses](../../LFunctions/ArchimedeanParameters/Hypotheses.lean) |
 | LocalParameters | 2 | [CyclicBaseChange/PointSequence](PointSequence.lean) → [LocalParameters/BaseCase](../LocalParameters/BaseCase.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [SteinbergForms/A
 
 [InertPrimes/Main](Main.lean) → [AbelianVarieties/Main](../Main.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L190) at line 190
+## Statement of `ofM_mem_order`
 
-~~~lean
-theorem exists_inert : ∃ K, ∀ (P : QPlace) (φ), K ⊆ P.K → P.p ≠ 2 → P.Separates M → P.Frobenius 1 φ →
-~~~
+In this directory, [InertPrimes.Isogeny](Isogeny.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Isogeny.lean](Isogeny.lean#L102) at line 102
+- $\lbrace x : M \rbrace$
 
-~~~lean
-theorem exists_scales (X : Model (point s) order P) (Y : Model (point s') order P) (odd : P.p ≠ 2) {fr} (f : P.Frobenius 1 fr)
-~~~
+The conclusion is
+
+$$
+( \mathsf{ofM} \thinspace x : D ) \in \mathsf{order} \leftrightarrow \mathsf{IsIntegral} \thinspace \mathbb{Z} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ofM_mem_order
+    {x : M} :
+    (ofM x : D) ∈ order ↔ IsIntegral ℤ x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ReflectionLattices"]
+    m1["Isogeny"]
+    m2["ConjugatingClasses"]
+    m3["Main"]
+    m4["FrobeniusTwist"]
+    m5["Place"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[InertPrimes.ReflectionLattices](ReflectionLattices.lean) · [InertPrimes.Isogeny](Isogeny.lean) · [Points.ConjugatingClasses](../Points/ConjugatingClasses.lean) · [InertPrimes.Main](Main.lean) · [AlgebraAction.FrobeniusTwist](../AlgebraAction/FrobeniusTwist.lean) · [AlgebraAction.Place](../AlgebraAction/Place.lean)
 
 ## Files here
 
@@ -56,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AlgebraAction | 2 | [InertPrimes/Isogeny](Isogeny.lean) → [AlgebraAction/FrobeniusTwist](../AlgebraAction/FrobeniusTwist.lean) |
 | Main.lean | 1 | [InertPrimes/Main](Main.lean) → [AbelianVarieties/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

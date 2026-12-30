@@ -16,17 +16,50 @@ One exit from this directory is [UnitaryModel](UnitaryModel.lean), imported by [
 
 [CohomologicalWeights/UnitaryModel](UnitaryModel.lean) → [KTypes/Injectivity](../KTypes/Injectivity.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UnitaryModel.lean](UnitaryModel.lean#L19) at line 19
+## Statement of `conjGL_conjGL₆`
 
-~~~lean
-theorem ArtinGalois.HarmonicFormComparison.piMod_holds : ArtinGalois.HarmonicFormComparison.PiMod := by
-~~~
+In this directory, [CohomologicalWeights.ConjugateTorus](ConjugateTorus.lean#L81) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EmbeddingRestriction.lean](EmbeddingRestriction.lean#L51) at line 51
+- $\lbrace N : \mathbb{N} \rbrace$
 
-~~~lean
-theorem ArtinGalois.HarmonicFormComparison.phiGam_holds : ArtinGalois.HarmonicFormComparison.PhiGam := by
-~~~
+- $( t : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace \mathbb{C} )$
+
+The conclusion is
+
+$$
+\mathsf{cjG} \thinspace ( \mathsf{cjG} \thinspace t ) = t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conjGL_conjGL₆
+    {N : ℕ}
+    (t : GL (Fin N) ℂ) :
+    cjG (cjG t) = t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TorusCharacters"]
+    m1["ConjugateTorus"]
+    m2["ComplexTorus"]
+    m3["TorusCharacter"]
+    m4["AveragedPairing<br/>Semisimplicity"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[KTypes.TorusCharacters](../../Statements/KTypes/TorusCharacters.lean) · [CohomologicalWeights.ConjugateTorus](ConjugateTorus.lean) · [CohomologicalWeights.ComplexTorus](ComplexTorus.lean) · [CohomologicalWeights.TorusCharacter](TorusCharacter.lean) · [KTypes.AveragedPairingSemisimplicity](../KTypes/AveragedPairingSemisimplicity.lean)
 
 ## Files here
 
@@ -72,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 8 | [CohomologicalWeights/EmbeddingRestriction](EmbeddingRestriction.lean) → [SignLemma/FromHypotheses](../../AutomorphicForms/SignLemma/FromHypotheses.lean) |
 | KTypes | 5 | [CohomologicalWeights/FrobeniusReciprocity](FrobeniusReciprocity.lean) → [KTypes/Injectivity](../KTypes/Injectivity.lean) |
 | HomologicalAlgebra | 1 | [CohomologicalWeights/EmbeddingRestriction](EmbeddingRestriction.lean) → [CoefficientSystems/EmbeddingTwist](../../HomologicalAlgebra/CoefficientSystems/EmbeddingTwist.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [AdelicLevels/Hig
 
 [CharacterNorm/Main](Main.lean) → [HighestWeightCharacter/Norm](../../../HighestWeightCharacter/Norm.lean) → … 13 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L30) at line 30
+## Statement of `val_exp`
 
-~~~lean
-theorem c2 (k : CharactersWithLocalConditions.Fld) [NumberField k] [IsCMField k] (n : ℕ) (unr : UnitaryLift.Unr k) (so : SimpleTraceFormula.Soft k (2 * n + 1)) (p : ℕ)
-~~~
+In this directory, [CharacterNorm.LocalNorm](LocalNorm.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ChosenEmbeddings.lean](ChosenEmbeddings.lean#L67) at line 67
+- $\lbrace v : \mathsf{Pl} \thinspace k \rbrace$
 
-~~~lean
-theorem prod_chosenEmbedding_over_place {W₀ P : Finset (Pl k)} (hH : ArtinAllFieldsProofs.ResidualEigenfunction.IsHalf p W₀ P) (ι : AutomorphyLiftingStatement.Ql p ≃+* ℂ) {w : Pl k}
-~~~
+- $\lbrace y : \mathsf{Fv} \thinspace k \thinspace v \rbrace$
+
+- $( \mathsf{hy} : y \ne 0 )$
+
+The conclusion is
+
+$$
+\exists m : \mathbb{Z} , \mathsf{Valued} . v \thinspace y = \mathsf{WithZero} . \mathsf{exp} \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem val_exp
+    {v : Pl k}
+    {y : Fv k v}
+    (hy : y ≠ 0) :
+    ∃ m : ℤ, Valued.v y = WithZero.exp m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CharacterDefs"]
+    m1["LocalNorm"]
+    m2["GlobalUniformiser"]
+    m3["Existence"]
+    m4["Embeddings"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Model.CharacterDefs](../CharacterDefs.lean) · [CharacterNorm.LocalNorm](LocalNorm.lean) · [CharacterNorm.GlobalUniformiser](GlobalUniformiser.lean) · [Model.Existence](../Existence.lean) · [CharacterNorm.Embeddings](Embeddings.lean)
 
 ## Files here
 
@@ -56,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | HighestWeightCharacter | 1 | [CharacterNorm/Main](Main.lean) → [HighestWeightCharacter/Norm](../../../HighestWeightCharacter/Norm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

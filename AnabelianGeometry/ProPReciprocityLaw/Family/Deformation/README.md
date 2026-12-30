@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [ProPReciprocityL
 
 [Deformation/Main](Main.lean) → [Family/Main](../Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L167) at line 167
+## Statement of `exists_half`
 
-~~~lean
-theorem deformationBound (H : TangentBound) : DeformationBound := by
-~~~
+In this directory, [Deformation.Main](Main.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Polar.lean](Polar.lean#L159) at line 159
+- $\lbrace a \thinspace b \thinspace c \thinspace d : \mathsf{Fin} \thinspace g \to \mathbb{Z} \rbrace$
 
-~~~lean
-theorem IsLift.exists_isPolar (hu : IsLift θ u) (h2 : (2 : k) ≠ 0) (hθ : ∀ a, θ (-a) = θ a)
-~~~
+- $( h : \mathsf{toLevel} \thinspace 2 \thinspace ( a + b ) = \kappa )$
+
+- $( h^{\prime} : \mathsf{toLevel} \thinspace 2 \thinspace ( c + d ) = \kappa )$
+
+The conclusion is
+
+$$
+\exists m , a + b + c + d = m + m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_half
+    {a b c d : Fin g → ℤ}
+    (h : toLevel 2 (a + b) = κ)
+    (h' : toLevel 2 (c + d) = κ) :
+    ∃ m, a + b + c + d = m + m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Polar"]
+    m1["Deformation.Main"]
+    m2["Family.Main"]
+    m3["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Deformation.Polar](Polar.lean) · [Deformation.Main](Main.lean) · [Family.Main](../Main.lean) · [ProPReciprocityLaw.Assembly](../../Assembly.lean)
 
 ## Files here
 
@@ -52,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Deformation/Main](Main.lean) → [Family/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

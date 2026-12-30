@@ -16,17 +16,48 @@ One exit from this directory is [Lookup](Lookup.lean), imported by [DiagonalArgu
 
 [InnerSplitting/Lookup](Lookup.lean) → [Diagonalization/InnerSplitting](../InnerSplitting.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Lookup.lean](Lookup.lean#L163) at line 163
+## Statement of `slotNo_surj`
 
-~~~lean
-theorem pre [V : Val] {Fr : Frame} {T i c h D₁ m d k W : ℕ} {J Wn : Type} [Fintype J] [Fintype Wn]
-~~~
+In this directory, [InnerSplitting.RelocationIdentity](RelocationIdentity.lean#L25) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Relocation.lean](Relocation.lean#L179) at line 179
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem relocate_of_split [Val] {P : SplittingParameters} {k σ₁ nR T Wb x : ℕ} {nw sz : Bool → ℕ} {X Wn Q R : Type} [Fintype X] [Fintype Wn]
-~~~
+- $( h : n \lt \mathsf{card} \thinspace J^{\prime} )$
+
+The conclusion is
+
+$$
+\exists j : J^{\prime} , \mathsf{slotNo} \thinspace j = n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma slotNo_surj
+    {n : ℕ}
+    (h : n < card J') :
+    ∃ j : J', slotNo j = n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CellRewriting"]
+    m1["RelocationIdentity"]
+    m2["Cycles"]
+    m3["RelocationNets"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Diagonalization.CellRewriting](../CellRewriting.lean) · [InnerSplitting.RelocationIdentity](RelocationIdentity.lean) · [Boxes.Cycles](../../Boxes/Cycles.lean) · [InnerSplitting.RelocationNets](RelocationNets.lean)
 
 ## Files here
 
@@ -58,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | InnerSplitting.lean | 3 | [InnerSplitting/Lookup](Lookup.lean) → [Diagonalization/InnerSplitting](../InnerSplitting.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

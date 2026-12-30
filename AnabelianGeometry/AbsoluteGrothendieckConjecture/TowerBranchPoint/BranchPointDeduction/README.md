@@ -16,17 +16,66 @@ One exit from this directory is [BranchPoint](BranchPoint.lean), imported by [Ab
 
 [BranchPointDeduction/BranchPoint](BranchPoint.lean) → [TowerBranchPoint/BranchPointFromStatements](../BranchPointFromStatements.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BranchPoint.lean](BranchPoint.lean#L8) at line 8
+## Statement of `weightOneForm_conj`
 
-~~~lean
-theorem towerHasBranchPoint_of_statements (h : In p) (hch : ChainOpenNormalCofinal p) (h2 : PlaceOverCuspClass p) (h3 : ExhaustionAtOneLevel p) (h4 : CuspidalPlaceFixedByCuspGroup p) :
-~~~
+In this directory, [BranchPointDeduction.LargerGroup](LargerGroup.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PlaceCase.lean](PlaceCase.lean#L14) at line 14
+- $\lbrace V : \mathsf{Subgroup} \thinspace X . F \rbrace$
 
-~~~lean
-theorem tendsto_coordinates_zero_and_valuation_lt (h : In p) (T : Pre A) {M M' : Mod X} {z : Pt M} {z' : Pt M'} (s : Step z z')
-~~~
+- $\lbrace w : X . F \to \mathbb{C} \mathbf{N1} [ p ] \rbrace$
+
+- $( \mathsf{hw} : w \in \mathbf{N2} \thinspace A \thinspace V )$
+
+- $\lbrace v \thinspace y : X . F \rbrace$
+
+- $( \mathsf{hv} : v \in V )$
+
+- $( \mathsf{hy} : y \in V )$
+
+Here $\mathbf{N1}$ denotes `_`, $\mathbf{N2}$ denotes `WeightOneHomomorphisms`.
+
+The conclusion is
+
+$$
+w \thinspace ( v^{-1} \cdot y \cdot v ) = w \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem weightOneForm_conj
+    {V : Subgroup X.F}
+    {w : X.F → ℂ_[p]}
+    (hw : w ∈ WeightOneHomomorphisms A V)
+    {v y : X.F}
+    (hv : v ∈ V)
+    (hy : y ∈ V) :
+    w (v⁻¹ * y * v) = w y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["LargerGroup"]
+    m2["NonzeroMultiplier"]
+    m3["FormKillingGenerator"]
+    m4["BranchPoint"]
+    m5["NearCuspidalPlace"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TowerBranchPoint.Statement](../Statement.lean) · [BranchPointDeduction.LargerGroup](LargerGroup.lean) · [CuspClasses.NonzeroMultiplier](../../TowersToLine/CuspClasses/NonzeroMultiplier.lean) · [CuspClasses.FormKillingGenerator](../../TowersToLine/CuspClasses/FormKillingGenerator.lean) · [BranchPointDeduction.BranchPoint](BranchPoint.lean) · [TowerBranchPoint.NearCuspidalPlace](../NearCuspidalPlace.lean)
 
 ## Files here
 
@@ -59,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BranchPointFromStatements.lean | 2 | [BranchPointDeduction/BranchPoint](BranchPoint.lean) → [TowerBranchPoint/BranchPointFromStatements](../BranchPointFromStatements.lean) |
 | NearCuspidalPlace.lean | 1 | [BranchPointDeduction/LargerGroup](LargerGroup.lean) → [TowerBranchPoint/NearCuspidalPlace](../NearCuspidalPlace.lean) |
 | ZerosNearCusps | 1 | [BranchPointDeduction/LargerGroup](LargerGroup.lean) → [ZerosNearCusps/ConjugateTowerZeros](../ZerosNearCusps/ConjugateTowerZeros.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

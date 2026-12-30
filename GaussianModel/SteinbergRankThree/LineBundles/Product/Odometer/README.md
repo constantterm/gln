@@ -16,17 +16,53 @@ One exit from this directory is [DimensionMultiplicative](DimensionMultiplicativ
 
 [Odometer/DimensionMultiplicative](DimensionMultiplicative.lean) → [Trees/FullFrames](../../../Picard/WildClass/Trees/FullFrames.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [DimensionMultiplicative.lean](DimensionMultiplicative.lean#L97) at line 97
+## Statement of `mask_cases`
 
-~~~lean
-theorem Apart.realModuleDim_sections_pi (d : Apart L) (j : ∀ a, Cocycle σ (P a) (Γ a)) :
-~~~
+In this directory, [Odometer.TorusLabel](TorusLabel.lean#L69) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DimensionMonomial.lean](DimensionMonomial.lean#L92) at line 92
+- $( Z )$
 
-~~~lean
-theorem exists_realModuleDim_sections_eq : ∃ c > (0 : ℝ), ∀ w > 0, realModuleDim₂ (L.sections (p.cocycle w)) = c * w ^ Fintype.card (Var P) := by
-~~~
+- $( i : \sigma )$
+
+- $( u \thinspace v )$
+
+The conclusion is
+
+$$
+\mathsf{mask} \thinspace Z \thinspace i \thinspace u \thinspace v = 0 \lor \mathsf{mask} \thinspace Z \thinspace i \thinspace u \thinspace v = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mask_cases
+    (Z)
+    (i : σ)
+    (u v) :
+    mask Z i u v = 0 ∨ mask Z i u v = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Labels"]
+    m1["TorusLabel"]
+    m2["TateCurve"]
+    m3["MeasurableExtension"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Products.Labels](../../../Lamination/Products/Labels.lean) · [Odometer.TorusLabel](TorusLabel.lean) · [Product.TateCurve](../TateCurve.lean) · [Products.MeasurableExtension](../../../Lamination/Products/MeasurableExtension.lean) · [Odometer.Main](Main.lean)
 
 ## Files here
 
@@ -62,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Picard | 1 | [Odometer/DimensionMultiplicative](DimensionMultiplicative.lean) → [Trees/FullFrames](../../../Picard/WildClass/Trees/FullFrames.lean) |
 | SteinbergForms | 1 | [Odometer/DimensionMultiplicative](DimensionMultiplicative.lean) → [ScalarSections/ScalarOperators](../../../../SteinbergForms/Frames/ScalarSections/ScalarOperators.lean) |
 | TestIdeals | 1 | [Odometer/Main](Main.lean) → [TestIdeals/Defs](../TestIdeals/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

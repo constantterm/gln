@@ -16,17 +16,65 @@ One exit from this directory is [Equivariance](Equivariance.lean), imported by [
 
 [EquivariantIsomorphisms/Equivariance](Equivariance.lean) → [EquivariantIsomorphisms/Equivariance](../../NodalSurfaceGroups/EquivariantIsomorphisms/Equivariance.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Equivariance.lean](Equivariance.lean#L86) at line 86
+## Statement of `mem_vertexGroup_iff_mem_vertexStabiliser₃`
 
-~~~lean
-theorem equivariant_of_induced₃ (hS : Stab_Cut p) (hp : p ≠ 2) (hH : Hyp p π α β x) (hG : G.Good p x g) (hN : Nodes π x G.c)
-~~~
+In this directory, [EquivariantIsomorphisms.Equivariance](Equivariance.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L11) at line 11
+- $( \mathsf{hS} : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem nodalIsomTheorem_of (hI : In p) (hIs : ExtensionIsoFromTowers₂ p) (hLf : CurveIsoLiftsToExtensions₂ p) (hF : FunAuxiliaryStatement p) (hK : KummerCocycleProperties p) (hT : EdgeThicknessClass₃ p)
-~~~
+- $( \mathsf{hp} : p \ne 2 )$
+
+- $( \mathsf{hH} : \mathsf{Hyp} \thinspace p \thinspace \pi \thinspace \alpha \thinspace \beta \thinspace x )$
+
+- $( \mathsf{hG} : G . \mathsf{Good} \thinspace p \thinspace x \thinspace g )$
+
+- $( \mathsf{hN} : \mathsf{Nodes} \thinspace \pi \thinspace x \thinspace G . c )$
+
+- $( v : \mathsf{Fin} \thinspace ( G . r + 1 ) )$
+
+- $( a : \pi . \mathsf{ker} )$
+
+Here $\mathbf{N1}$ denotes `Stab_Cut`, $\mathbf{N2}$ denotes `VertexStabiliser`.
+
+The conclusion is
+
+$$
+a \in G . D \thinspace v \leftrightarrow ( a : E ) \in \mathbf{N2}_{2} \thinspace G \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_vertexGroup_iff_mem_vertexStabiliser₃
+    (hS : Stab_Cut p)
+    (hp : p ≠ 2)
+    (hH : Hyp p π α β x)
+    (hG : G.Good p x g)
+    (hN : Nodes π x G.c)
+    (v : Fin (G.r + 1))
+    (a : π.ker) :
+    a ∈ G.D v ↔ (a : E) ∈ VertexStabiliser₂ G v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CurveTransport"]
+    m1["NodalCurves.Equivariant<br/>Isomorphisms.Equivariance"]
+    m2["Main"]
+    m3["NodalSurfaceGroups.Equivariant<br/>Isomorphisms.Equivariance"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[EquivariantIsomorphisms.CurveTransport](CurveTransport.lean) · [EquivariantIsomorphisms.Equivariance](Equivariance.lean) · [EquivariantIsomorphisms.Main](Main.lean) · [EquivariantIsomorphisms.Equivariance](../../NodalSurfaceGroups/EquivariantIsomorphisms/Equivariance.lean)
 
 ## Files here
 
@@ -66,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NodalSurfaceGroups | 4 | [EquivariantIsomorphisms/Equivariance](Equivariance.lean) → [EquivariantIsomorphisms/Equivariance](../../NodalSurfaceGroups/EquivariantIsomorphisms/Equivariance.lean) |
 | GaloisActionGeneral.lean | 1 | [EquivariantIsomorphisms/Main](Main.lean) → [NodalCurves/GaloisActionGeneral](../GaloisActionGeneral.lean) |
 | NodalDataProfiniteIntegers | 1 | [EquivariantIsomorphisms/Main](Main.lean) → [EquivariantIsomorphisms/Stabilisers](../../NodalDataProfiniteIntegers/EquivariantIsomorphisms/Stabilisers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

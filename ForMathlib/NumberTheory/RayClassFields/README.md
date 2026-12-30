@@ -16,17 +16,61 @@ One exit from this directory is [Theorems](Theorems.lean), imported by [HodgeTat
 
 [RayClassFields/Theorems](Theorems.lean) → [Hecke/AdicCharacter](../../../Reciprocity/FontaineMazur/Local/HodgeTate/Hecke/AdicCharacter.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Theorems.lean](Theorems.lean#L245) at line 245
+## Statement of `simple_zero`
 
-~~~lean
-theorem exists_entire_of_odd_of_primitive {m : Ideal (𝓞 K)} (hm : m ≠ ⊥) (hH : IsRayClassField m H)
-~~~
+In this directory, [RayClassFields.Theorems](Theorems.lean#L204) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RealPlace.lean](RealPlace.lean#L137) at line 137
+- $\lbrace L : \mathbb{C} \to \mathbb{C} \rbrace$
 
-~~~lean
-theorem exists_map_artinMap_eq_conj {H : Type} [Field H] [NumberField H] [Algebra K H]
-~~~
+- $( \mathsf{hL} : \mathsf{Differentiable} \thinspace \mathbb{C} \thinspace L )$
+
+- $\lbrace n : \mathbb{N} \rbrace$
+
+- $( h : \mathbf{N1} \thinspace L \thinspace 0 = n )$
+
+- $( \mathsf{hn} : n = 1 )$
+
+Here $\mathbf{N1}$ denotes `analyticOrderAt`.
+
+The conclusion is
+
+$$
+L \thinspace 0 = 0 \land \mathsf{deriv} \thinspace L \thinspace 0 \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem simple_zero
+    {L : ℂ → ℂ}
+    (hL : Differentiable ℂ L)
+    {n : ℕ}
+    (h : analyticOrderAt L 0 = n)
+    (hn : n = 1) :
+    L 0 = 0 ∧ deriv L 0 ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LFunction"]
+    m1["Theorems"]
+    m2["RealPlace"]
+    m3["ExistenceTheorem"]
+    m4["AdicCharacter"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[RayClassFields.LFunction](LFunction.lean) · [RayClassFields.Theorems](Theorems.lean) · [RayClassFields.RealPlace](RealPlace.lean) · [Existence.ExistenceTheorem](../ClassFieldTheory/Existence/ExistenceTheorem.lean) · [Hecke.AdicCharacter](../../../Reciprocity/FontaineMazur/Local/HodgeTate/Hecke/AdicCharacter.lean)
 
 ## Files here
 
@@ -59,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Reciprocity | 1 | [RayClassFields/Theorems](Theorems.lean) → [Hecke/AdicCharacter](../../../Reciprocity/FontaineMazur/Local/HodgeTate/Hecke/AdicCharacter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Values/Analysis/
 
 [Blocks/Main](Main.lean) → [Analysis/Main](../../Values/Analysis/Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L175) at line 175
+## Statement of `_root_.Grand.Ball.Radii.exists_loose`
 
-~~~lean
-theorem _root_.Grand.Ball.Radii.exists_loose (z : n ≠ 0) : ∃ c : Loose n, c.fwd.green = R.green :=
-~~~
+In this directory, [Blocks.Main](Main.lean#L175) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LatticeFlag.lean](LatticeFlag.lean#L93) at line 93
+- $( z : n \ne 0 )$
 
-~~~lean
-theorem exists_flag (z : n ≠ 0) {w : (Fin n → ℚ) → ℝ} (pos : ∀ t ≠ 0, 0 < w t) (smul : ∀ k : ℚ, k ≠ 0 → ∀ t ≠ 0, w (k • t) = w t)
-~~~
+The conclusion is
+
+$$
+\exists c : \mathsf{Loose} \thinspace n , c . \mathsf{fwd} . \mathsf{green} = R . \mathsf{green}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem _root_.Grand.Ball.Radii.exists_loose
+    (z : n ≠ 0) :
+    ∃ c : Loose n, c.fwd.green = R.green
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InitialSegment"]
+    m1["Blocks.Main"]
+    m2["Tempered"]
+    m3["Stabilizer"]
+    m4["Analysis.Main"]
+    m5["GapExponent"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Blocks.InitialSegment](InitialSegment.lean) · [Blocks.Main](Main.lean) · [Blocks.Tempered](Tempered.lean) · [Chain.Stabilizer](../Stabilizer.lean) · [Analysis.Main](../../Values/Analysis/Main.lean) · [Rank.GapExponent](../../Values/Rank/GapExponent.lean)
 
 ## Files here
 
@@ -71,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Chart | 1 | [Blocks/Graph](Graph.lean) → [Decay/SmoothedBall](../../Chart/Decay/SmoothedBall.lean) |
 | GroupAction.lean | 1 | [Blocks/RationalSubspaces](RationalSubspaces.lean) → [Chain/GroupAction](../GroupAction.lean) |
 | LatticeFlag.lean | 1 | [Blocks/LatticeFlag](LatticeFlag.lean) → [Chain/LatticeFlag](../LatticeFlag.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

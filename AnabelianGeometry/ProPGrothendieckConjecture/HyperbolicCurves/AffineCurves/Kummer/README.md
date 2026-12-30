@@ -16,17 +16,47 @@ One exit from this directory is [InertiaOnRoots](InertiaOnRoots.lean), imported 
 
 [Kummer/InertiaOnRoots](InertiaOnRoots.lean) → [LinearRepresentations/TripodOverKernelField](../../LinearRepresentations/TripodOverKernelField.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [InertiaOnRoots.lean](InertiaOnRoots.lean#L18) at line 18
+## Statement of `isAlgebraic_iff_isAlgebraic_closure`
 
-~~~lean
-theorem inertia_on_roots_holds : ProPGrothendieck.HyperbolicCurves.MC' := by
-~~~
+In this directory, [Kummer.CommutatorsOnRoots](CommutatorsOnRoots.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AlgebraicClosure.lean](AlgebraicClosure.lean#L83) at line 83
+- $\lbrace x : X . \Omega \rbrace$
 
-~~~lean
-theorem exists_examples_over_algebraicClosure (hp : p ≠ 2) (ht : Transcendental (Qb p) t) : (¬ ForAllMapsOverSubPadicGalois fun q u _ g _ => q = p → u → g) ∧ ¬ ForAllOuterCentralizers fun q u _ g _ => q…
-~~~
+The conclusion is
+
+$$
+\mathsf{IsAlgebraic} \thinspace K \thinspace x \leftrightarrow \mathsf{IsAlgebraic} \thinspace ( \mathsf{Qb} \thinspace p ) \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isAlgebraic_iff_isAlgebraic_closure
+    {x : X.Ω} :
+    IsAlgebraic K x ↔ IsAlgebraic (Qb p) x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CoveringsOfLine"]
+    m1["CommutatorsOnRoots"]
+    m2["LineExamples"]
+    m3["ThreePoints"]
+    m4["Part02"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Kummer.CoveringsOfLine](CoveringsOfLine.lean) · [Kummer.CommutatorsOnRoots](CommutatorsOnRoots.lean) · [Kummer.LineExamples](LineExamples.lean) · [SubPadicFields.ThreePoints](../../SubPadicFields/ThreePoints.lean) · [Assembly.Part02](../../Assembly/Part02.lean)
 
 ## Files here
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NormalizedGraphs | 2 | [Kummer/Cocycle](Cocycle.lean) → [BaseChange/PadicClosure](../../NormalizedGraphs/BaseChange/PadicClosure.lean) |
 | FieldMaps | 1 | [Kummer/AlgebraicClosure](AlgebraicClosure.lean) → [GaloisModel/Main](../../FieldMaps/GaloisModel/Main.lean) |
 | LinearRepresentations | 1 | [Kummer/InertiaOnRoots](InertiaOnRoots.lean) → [LinearRepresentations/TripodOverKernelField](../../LinearRepresentations/TripodOverKernelField.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

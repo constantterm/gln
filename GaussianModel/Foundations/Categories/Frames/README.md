@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Cate
 
 [Frames/Main](Main.lean) → [Categories/Main](../Main.lean) → [Foundations/RiemannHypothesisAndCodes](../../RiemannHypothesisAndCodes.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L21) at line 21
+## Statement of `exists_fresh`
 
-~~~lean
-theorem solvedGivesKernels : SolvedGivesKernels := by
-~~~
+In this directory, [Frames.Existence](Existence.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Existence.lean](Existence.lean#L87) at line 87
+- $( c : N . \mathsf{Countable} )$
 
-~~~lean
-theorem reg_of_to (thin : Thin K t σ) (v : ∀ n, Spectator (V.obj n)) {X} {Y : SumSubobject _ κ} {Z} (x : Λ.SumTo (F := V.tame ξ) X Y)
-~~~
+- $( l : \mathbb{N} \to \mathsf{List} \thinspace ( \mathsf{Letter} \thinspace C ) )$
+
+The conclusion is
+
+$$
+\exists s \notin N , \forall n \thinspace W , ( s , W ) \notin l \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_fresh
+    (c : N.Countable)
+    (l : ℕ → List (Letter C)) :
+    ∃ s ∉ N, ∀ n W, (s, W) ∉ l n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IncreasingConstants"]
+    m1["Existence"]
+    m2["Frames.Main"]
+    m3["Categories.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Frames.IncreasingConstants](IncreasingConstants.lean) · [Frames.Existence](Existence.lean) · [Frames.Main](Main.lean) · [Categories.Main](../Main.lean)
 
 ## Files here
 
@@ -67,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Frames/Main](Main.lean) → [Categories/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

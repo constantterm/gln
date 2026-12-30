@@ -16,17 +16,59 @@ One exit from this directory is [Part24/Part03](Part24/Part03.lean), imported by
 
 [Part24/Part03](Part24/Part03.lean) → [Weights/WeightsAndLocalLaw](../../../ProPReciprocityLaw/ReciprocityAtEveryPrime/Weights/WeightsAndLocalLaw.lean) → [ReciprocityAtEveryPrime/ProPReciprocityAtEveryPrime](../../../ProPReciprocityLaw/ReciprocityAtEveryPrime/ProPReciprocityAtEveryPrime.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part24/Part03.lean](Part24/Part03.lean#L106) at line 106
+## Statement of `exists_intertwining_geometric_element_atEveryPrime`
 
-~~~lean
-theorem xa_of_atEveryPrime (ar : MeasureValuedCocycles.CyclotomicArithmeticCondition) : EtaNormClaimAtEveryPrime := by
-~~~
+In this subtree, [SectionOne.Part10](SectionOne/Part10.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part24/Part05.lean](Part24/Part05.lean#L30) at line 30
+- $\lbrace g \thinspace \sigma \thinspace a \rbrace$
 
-~~~lean
-theorem eventually_eq_cyclotomicChar_pow_of_closed_atEveryPrime {E : Type} [Group E] [TopologicalSpace E] [Pf E] {j : Y.Q →* E} {κ : E →* MulAut Y.Q} {r : E →* padicAbsGaloisGroup p} (ax : IsFiniteIndex…
-~~~
+- $\lbrace \rho : \mathsf{End} \thinspace \mathbb{C} \mathbf{N1} [ p ] \thinspace ( \mathbf{N2} \thinspace p \thinspace C ) \rbrace$
+
+- $( h : \mathbf{N3} \thinspace C \thinspace g \thinspace \sigma \thinspace a \thinspace \rho )$
+
+- $( i )$
+
+- $( v : \mathsf{Ge} \thinspace ( C \thinspace ( \sigma \thinspace i ) ) )$
+
+Here $\mathbf{N1}$ denotes `_`, $\mathbf{N2}$ denotes `CurveHomProduct`, $\mathbf{N3}$ denotes `IsCurvePermutingAction`.
+
+The conclusion is
+
+$$
+\exists u : \mathsf{Ge} \thinspace ( C \thinspace i ) , \forall z , v . 1 \thinspace ( a \thinspace i \thinspace z ) = a \thinspace i \thinspace ( u . 1 \thinspace z )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_intertwining_geometric_element_atEveryPrime
+    {g σ a}
+    {ρ : End ℂ_[p] (CurveHomProduct p C)}
+    (h : IsCurvePermutingAction C g σ a ρ)
+    (i)
+    (v : Ge (C (σ i))) :
+    ∃ u : Ge (C i), ∀ z, v.1 (a i z) = a i (u.1 z)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.ProPGrothendieck<br/>Conjecture.LemmasTwo.SectionOne.Part10"]
+    m1["AtEveryPrime.ProPGrothendieck<br/>Conjecture.LemmasTwo.SectionOne.Part10"]
+    m2["Part01"]
+    m3["LemmasPart03.Part10"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[SectionOne.Part10](../../../ProPGrothendieckConjecture/LemmasTwo/SectionOne/Part10.lean) · [SectionOne.Part10](SectionOne/Part10.lean) · [LemmasPart01.Part01](../Monodromy/LemmasPart01/Part01.lean) · [LemmasPart03.Part10](../Monodromy/LemmasPart03/Part10.lean)
 
 ## Subdirectories
 
@@ -58,5 +100,3 @@ theorem eventually_eq_cyclotomicChar_pow_of_closed_atEveryPrime {E : Type} [Grou
 | --- | ---: | --- |
 | Monodromy | 5 | [Reduction/Part01](Part26/Part11/Reduction/Part01.lean) → [LemmasPart03/Part11](../Monodromy/LemmasPart03/Part11.lean) |
 | ProPReciprocityLaw | 3 | [Part24/Part03](Part24/Part03.lean) → [Weights/WeightsAndLocalLaw](../../../ProPReciprocityLaw/ReciprocityAtEveryPrime/Weights/WeightsAndLocalLaw.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

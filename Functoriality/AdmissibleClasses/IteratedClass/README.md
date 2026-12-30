@@ -16,17 +16,54 @@ One exit from this directory is [CyclicLifts](CyclicLifts.lean), imported by [Fu
 
 [IteratedClass/CyclicLifts](CyclicLifts.lean) → [AllFields/RankAtMostSix](../../AllFields/RankAtMostSix.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [CyclicLifts.lean](CyclicLifts.lean#L6) at line 6
+## Statement of `CyclicAlternatingTower.le`
 
-~~~lean
-theorem infAa : InfAForAllFields := CyclicBaseChange.C.infCharCompatibility_of_arthurClozel CyclicBaseChange.C.SolubleTransferFields.upAny SolubleTowers.M.I SolubleTowers.M.infO arthur_clozel_induction_…
-~~~
+In this directory, [IteratedClass.Towers](Towers.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClosureProperties.lean](ClosureProperties.lean#L28) at line 28
+- $\lbrace k \thinspace M : \mathsf{Fld} \rbrace$
 
-~~~lean
-theorem towerExactLifts_of_alternating (f : E.A5F) (th : E.ThmA IsRestrictedIterationField) : TowerExactLifts := towerExactLifts_of_closedUnderAlternatingSteps aCa p2.2.2.2.2 upP (closedUnderAlternating…
-~~~
+- $( t : \mathbf{N1} \thinspace k \thinspace M )$
+
+Here $\mathbf{N1}$ denotes `CyclicAlternatingTower`.
+
+The conclusion is
+
+$$
+k \le M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem CyclicAlternatingTower.le
+    {k M : Fld}
+    (t : CyclicAlternatingTower k M) :
+    k ≤ M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SolubleExtensions"]
+    m1["Towers"]
+    m2["Statement"]
+    m3["Separation"]
+    m4["TransfersToModels"]
+    m5["ConjugateDescents"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[IteratedClass.SolubleExtensions](SolubleExtensions.lean) · [IteratedClass.Towers](Towers.lean) · [ExactLifts.Statement](../ExactLifts/Statement.lean) · [IteratedClass.Separation](Separation.lean) · [ClassesOfFields.TransfersToModels](../../ClassesOfFields/TransfersToModels.lean) · [TensorProducts.ConjugateDescents](../TensorProducts/ConjugateDescents.lean)
 
 ## Files here
 
@@ -68,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClassesOfFields | 2 | [IteratedClass/Towers](Towers.lean) → [ClassesOfFields/TransfersToModels](../../ClassesOfFields/TransfersToModels.lean) |
 | ExactLayer | 2 | [IteratedClass/CyclicLifts](CyclicLifts.lean) → [ExactLayer/Defs](../ExactLayer/Defs.lean) |
 | CuspidalityCriteria | 1 | [IteratedClass/CyclicLifts](CyclicLifts.lean) → [CuspidalityCriteria/Main](../CuspidalityCriteria/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

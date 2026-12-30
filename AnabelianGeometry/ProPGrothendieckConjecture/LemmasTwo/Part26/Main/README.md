@@ -16,17 +16,48 @@ One exit from this directory is [Part02](Part02.lean), imported by [ReciprocityL
 
 [Main/Part02](Part02.lean) → [Prym/OrbitTame](../../../../ReciprocityLaw/Prym/OrbitTame.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part02.lean](Part02.lean#L213) at line 213
+## Statement of `main_lemma39`
 
-~~~lean
-theorem main_lemma106 : ProPGrothendieck.MotivicMarkedExtensions.T1.Z.ZB' := (ProPGrothendieck.MotivicMarkedExtensions.T1.Z.inertiaRootsOfUnity_pre2 main_lemma105 r_z_zd).2
-~~~
+In this directory, [Main.Part02](Part02.lean#L105) gives the following theorem. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L22) at line 22
+Here $\mathbf{N1}$ denotes `ProPGrothendieck`.
 
-~~~lean
-theorem main_lemma108 : ProPGrothendieck.MotivicMarkedExtensions.T1.TA := main_lemma68 main_lemma89 main_lemma96 r_g_tw r_b_br2
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} . \mathsf{CurveTowers} . M . \mathsf{LC}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem main_lemma39 :
+    ProPGrothendieck.CurveTowers.M.LC
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdeleMultiplication"]
+    m1["Part02"]
+    m2["FirstLemmas.Part03"]
+    m3["Part01"]
+    m4["Main.Part03"]
+    m5["OrbitTame"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Divisors.AdeleMultiplication](../CurvesPositiveCharacteristic/Divisors/AdeleMultiplication.lean) · [Main.Part02](Part02.lean) · [FirstLemmas.Part03](../CurvesPositiveCharacteristic/FirstLemmas/Part03.lean) · [Lemmas.Part01](../Part05/Lemmas/Part01.lean) · [Main.Part03](Part03.lean) · [Prym.OrbitTame](../../../../ReciprocityLaw/Prym/OrbitTame.lean)
 
 ## Files here
 
@@ -59,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ReciprocityLaw | 4 | [Main/Part02](Part02.lean) → [Prym/OrbitTame](../../../../ReciprocityLaw/Prym/OrbitTame.lean) |
 | Part11 | 1 | [Main/Part04](Part04.lean) → [MainResults/Part01](../Part11/MainResults/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

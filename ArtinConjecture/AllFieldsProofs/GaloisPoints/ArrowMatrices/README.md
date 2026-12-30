@@ -16,17 +16,50 @@ One exit from this directory is [MatrixModel](MatrixModel.lean), imported by [Al
 
 [ArrowMatrices/MatrixModel](MatrixModel.lean) → [GaloisPoints/ArrowsWithCharts](../../../AllFields/GaloisPoints/ArrowsWithCharts.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MatrixModel.lean](MatrixModel.lean#L237) at line 237
+## Statement of `pt_t`
 
-~~~lean
-theorem IsModel.deform [IsCNL A] [ResFin p A] {c k : Type} [Fintype c] [Fintype k] {Q : Matrix k c A}
-~~~
+In this directory, [ArrowMatrices.UniversalPointRatios](UniversalPointRatios.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UniversalPointRatios.lean](UniversalPointRatios.lean#L148) at line 148
+- $( z : \mathsf{Point} \thinspace ( Y \thinspace n \thinspace b \thinspace S ) )$
 
-~~~lean
-theorem arrowsWith_lower (z : Point (Y n b S)) (h0 : I0 n b S ≤ z.ker) (h : S ≤ T) (hT : T.IsDeep) (i l : Fin (n + 1))
-~~~
+- $( \mathsf{h0} : \mathsf{I0} \thinspace n \thinspace b \thinspace S \le z . \mathsf{ker} )$
+
+The conclusion is
+
+$$
+z . \mathsf{pt} . t = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pt_t
+    (z : Point (Y n b S))
+    (h0 : I0 n b S ≤ z.ker) :
+    z.pt.t = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MatrixModel"]
+    m1["UniversalPointRatios"]
+    m2["LargeLevels"]
+    m3["FreePoints"]
+    m4["ArrowsWithCharts"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ArrowMatrices.MatrixModel](MatrixModel.lean) · [ArrowMatrices.UniversalPointRatios](UniversalPointRatios.lean) · [GaloisPoints.LargeLevels](../../../AllFields/GaloisPoints/LargeLevels.lean) · [GaloisPoints.FreePoints](../../../AllFields/GaloisPoints/FreePoints.lean) · [GaloisPoints.ArrowsWithCharts](../../../AllFields/GaloisPoints/ArrowsWithCharts.lean)
 
 ## Files here
 
@@ -53,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 2 | [ArrowMatrices/MatrixModel](MatrixModel.lean) → [GaloisPoints/ArrowsWithCharts](../../../AllFields/GaloisPoints/ArrowsWithCharts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

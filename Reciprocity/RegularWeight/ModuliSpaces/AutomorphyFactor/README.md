@@ -16,17 +16,51 @@ One exit from this directory is [ChartData](ChartData.lean), imported by [Moduli
 
 [AutomorphyFactor/ChartData](ChartData.lean) → [Uniformisation/FamilyFibres](../Uniformisation/FamilyFibres.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ChartData.lean](ChartData.lean#L1443) at line 1443
+## Statement of `phiV_zero`
 
-~~~lean
-theorem uOperator_one_factorisation_of_relations (hc : LevelDoubleCosetDecomposition) (hr : IwahoriHeckeRelations) : UOneEqReflectionsMulRotation := by
-~~~
+In this directory, [AutomorphyFactor.CoframeAction](CoframeAction.lean#L374) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CocycleData.lean](CocycleData.lean#L860) at line 860
+$$
+( h : \mathsf{PhiAt} \thinspace c \thinspace \varepsilon \thinspace o \thinspace a \thinspace y \thinspace Z \thinspace x \thinspace 0 \land \mathsf{PhiAt} \thinspace c \thinspace \varepsilon \thinspace o \thinspace a \thinspace y \thinspace Z \thinspace x \thinspace 1 )
+$$
 
-~~~lean
-theorem phiData : PhiData := by
-~~~
+The conclusion is
+
+$$
+\mathsf{phiValue} \thinspace c \thinspace \varepsilon \thinspace o \thinspace a \thinspace y \thinspace Z \thinspace x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem phiV_zero
+    (h : PhiAt c ε o a y Z x 0 ∧ PhiAt c ε o a y Z x 1) :
+    phiValue c ε o a y Z x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ComponentAction"]
+    m1["CoframeAction"]
+    m2["BorelElements"]
+    m3["MajorantNorms"]
+    m4["TorusHomomorphismLift"]
+    m5["FieldExtensionPoints"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AutomorphyFactor.ComponentAction](ComponentAction.lean) · [AutomorphyFactor.CoframeAction](CoframeAction.lean) · [HermitianDomainU22.BorelElements](../../../../Functoriality/SmallRank/AutomorphicForms/HermitianDomainU22/BorelElements.lean) · [HermitianDomainU22.MajorantNorms](../../../../Functoriality/SmallRank/AutomorphicForms/HermitianDomainU22/MajorantNorms.lean) · [AutomorphyFactor.TorusHomomorphismLift](TorusHomomorphismLift.lean) · [IwahoriModels.FieldExtensionPoints](../IwahoriModels/FieldExtensionPoints.lean)
 
 ## Files here
 
@@ -63,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Correspondences | 2 | [AutomorphyFactor/CocycleData](CocycleData.lean) → [Correspondences/MultiplierClosed](../Correspondences/MultiplierClosed.lean) |
 | IwahoriModels | 2 | [AutomorphyFactor/CocycleData](CocycleData.lean) → [IwahoriModels/GoodReductionPoints](../IwahoriModels/GoodReductionPoints.lean) |
 | HeckeAlgebras | 1 | [AutomorphyFactor/ChartData](ChartData.lean) → [SphericalRelations/OrbitSumsSubspaceCount](../../HeckeAlgebras/SphericalRelations/OrbitSumsSubspaceCount.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

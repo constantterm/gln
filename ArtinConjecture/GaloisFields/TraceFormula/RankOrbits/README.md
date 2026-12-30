@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [RankOrbits/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L4) at line 4
+## Statement of `bo_eq_zero_or_one_or_two`
 
-~~~lean
-theorem ArtinGalois.ConditionalImplications.orbitalRankTermOfConjInvariance_holds : ArtinGalois.ConditionalImplications.OrbitalRankTermOfConjInvariance := by
-~~~
+In this directory, [RankOrbits.BlockUnitriangular](BlockUnitriangular.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Unfolding.lean](Unfolding.lean#L29) at line 29
+- $( r : \mathbb{N} )$
 
-~~~lean
-theorem rankOrbitUnfolding_of_conjPreservesMeasure (hUD : ArtinGalois.AutomorphicHeckeAnalysis.UnipotentMeasureInputs.UnipotentMeasureDecomposition₂) (hY : ArtinGalois.AutomorphicHeckeAnalysis.Stabilise…
-~~~
+- $( i : \mathsf{Fin} \thinspace N )$
+
+The conclusion is
+
+$$
+\mathsf{bo} \thinspace N \thinspace r \thinspace i = 0 \lor \mathsf{bo} \thinspace N \thinspace r \thinspace i = 1 \lor \mathsf{bo} \thinspace N \thinspace r \thinspace i = 2
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bo_eq_zero_or_one_or_two
+    (r : ℕ)
+    (i : Fin N) :
+    bo N r i = 0 ∨ bo N r i = 1 ∨ bo N r i = 2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BlockIndex"]
+    m1["BlockUnitriangular"]
+    m2["ActionSurjective"]
+    m3["RepresentativeMembership"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[RankOrbits.BlockIndex](BlockIndex.lean) · [RankOrbits.BlockUnitriangular](BlockUnitriangular.lean) · [RankOrbits.ActionSurjective](ActionSurjective.lean) · [RankOrbits.RepresentativeMembership](RepresentativeMembership.lean)
 
 ## Files here
 
@@ -89,5 +120,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [RankOrbits/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

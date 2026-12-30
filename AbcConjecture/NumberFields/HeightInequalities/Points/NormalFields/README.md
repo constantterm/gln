@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [NumberFields/Alg
 
 [NormalFields/Main](Main.lean) → [AlgebraicPoints/Main](../../../AlgebraicPoints/Main.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `one_le_eliminantSize`
 
-~~~lean
-theorem normalFieldsOf : NormalFieldsOf :=
-~~~
+In this directory, [NormalFields.TraceHeightBound](TraceHeightBound.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TraceHeightBound.lean](TraceHeightBound.lean#L31) at line 31
+- $( M \thinspace g : \mathbb{N} )$
 
-~~~lean
-theorem lambdaBounds : LambdaBounds := by
-~~~
+The conclusion is
+
+$$
+1 \le \mathsf{Chevalley} . \mathsf{eliminantSize} \thinspace M \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_le_eliminantSize
+    (M g : ℕ) :
+    1 ≤ Chevalley.eliminantSize M g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["TraceHeightBound"]
+    m2["NormalFields.Main"]
+    m3["AlgebraicPoints.Main"]
+    m4["LogarithmicSlope<br/>TimesCoordinate"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[NormalFields.Statements](Statements.lean) · [NormalFields.TraceHeightBound](TraceHeightBound.lean) · [NormalFields.Main](Main.lean) · [AlgebraicPoints.Main](../../../AlgebraicPoints/Main.lean) · [NormalFields.LogarithmicSlopeTimesCoordinate](LogarithmicSlopeTimesCoordinate.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AlgebraicPoints | 1 | [NormalFields/Main](Main.lean) → [AlgebraicPoints/Main](../../../AlgebraicPoints/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

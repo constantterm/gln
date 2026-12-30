@@ -16,17 +16,66 @@ One exit from this directory is [Defs](Defs.lean), imported by [ThetaFunctions/A
 
 [Meromorphic/Defs](Defs.lean) → [Assembly/Homomorphisms](../Assembly/Homomorphisms.lean) → … 10 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L17) at line 17
+## Statement of `cpt_of`
 
-~~~lean
-def IsLocallyAnalyticQuotient (F : E → ℂ) : Prop := ∀ a, ∃ p q : E → ℂ, AnalyticAt ℂ p a ∧ AnalyticAt ℂ q a ∧
-~~~
+In this directory, [Meromorphic.CompactDomain](CompactDomain.lean#L71) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CompactDomain.lean](CompactDomain.lean#L71) at line 71
+- $\lbrace E : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem cpt_of {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-~~~
+- $[ \mathbf{N1} \thinspace E ]$
+
+- $[ \mathsf{NormedSpace} \thinspace \mathbb{R} \thinspace E ]$
+
+- $[ \mathbf{N2} \thinspace \mathbb{R} \thinspace E ]$
+
+- $\lbrace \Lambda : \mathsf{AddSubgroup} \thinspace E \rbrace$
+
+- $( s : \mathsf{Submodule} . \mathsf{span} \thinspace \mathbb{R} \thinspace ( \Lambda : \mathsf{Set} \thinspace E ) = \top )$
+
+Here $\mathbf{N1}$ denotes `NormedAddCommGroup`, $\mathbf{N2}$ denotes `FiniteDimensional`.
+
+The conclusion is
+
+$$
+\exists C , \mathsf{IsCompact} \thinspace C \land \forall z , \exists l \in \Lambda , z + l \in C
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cpt_of
+    {E : Type}
+    [NormedAddCommGroup E]
+    [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E]
+    {Λ : AddSubgroup E}
+    (s : Submodule.span ℝ (Λ : Set E) = ⊤) :
+    ∃ C, IsCompact C ∧ ∀ z, ∃ l ∈ Λ, z + l ∈ C
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["CompactDomain"]
+    m2["EtaleChart"]
+    m3["OsgoodLemma"]
+    m4["Homomorphisms"]
+    m5["OpenStabilizerLemmas"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Meromorphic.Defs](Defs.lean) · [Meromorphic.CompactDomain](CompactDomain.lean) · [Exponential.EtaleChart](../Exponential/EtaleChart.lean) · [ThetaSeries.OsgoodLemma](../ThetaSeries/OsgoodLemma.lean) · [Assembly.Homomorphisms](../Assembly/Homomorphisms.lean) · [Uniformization.OpenStabilizerLemmas](../Uniformization/OpenStabilizerLemmas.lean)
 
 ## Files here
 
@@ -61,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 6 | [Meromorphic/CompactDomain](CompactDomain.lean) → [Assembly/Homomorphisms](../Assembly/Homomorphisms.lean) |
 | Uniformization | 3 | [Meromorphic/CompactDomain](CompactDomain.lean) → [Uniformization/OpenStabilizerLemmas](../Uniformization/OpenStabilizerLemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

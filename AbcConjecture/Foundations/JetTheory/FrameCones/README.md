@@ -16,17 +16,47 @@ One exit from this directory is [Defs](Defs.lean), imported by [WittJets/Definit
 
 [FrameCones/Defs](Defs.lean) → [Definitions/ExactModules](../../WittJets/Definitions/ExactModules.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L44) at line 44
+## Statement of `name_inj₂`
 
-~~~lean
-theorem finitaryGLAction_fil (g : FinitaryGLZModPow p j) (y : W.M.F) : (finitaryGLAction W j).fil g y = rho _ ιE g • y := (exists_finitaryGLAction W j).choose_spec g y
-~~~
+In this directory, [FrameCones.ShiftExchange](ShiftExchange.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ShiftExchange.lean](ShiftExchange.lean#L153) at line 153
+- $\lbrace a \thinspace b : \mathbb{N} \rbrace$
 
-~~~lean
-theorem exists_flip (hq : 2 ≤ q) (d : ℕ) : ∃ τ : Ren,
-~~~
+The conclusion is
+
+$$
+\mathsf{nm} \thinspace q \thinspace a = \mathsf{nm} \thinspace q \thinspace b \leftrightarrow a = b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem name_inj₂
+    {a b : ℕ} :
+    nm q a = nm q b ↔ a = b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["ShiftExchange"]
+    m2["Support"]
+    m3["FrameLevels"]
+    m4["GradingEnds"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[FrameCones.Defs](Defs.lean) · [FrameCones.ShiftExchange](ShiftExchange.lean) · [ProbabilityLemmas.Support](../../Preliminaries/ProbabilityLemmas/Support.lean) · [FrameCones.FrameLevels](FrameLevels.lean) · [FrameLaws.GradingEnds](../../WittJets/ExactJets/FrameLaws/GradingEnds.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | WittJets | 4 | [FrameCones/Defs](Defs.lean) → [Definitions/ExactModules](../../WittJets/Definitions/ExactModules.lean) |
 | Cones.lean | 3 | [FrameCones/Defs](Defs.lean) → [JetTheory/Cones](../Cones.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

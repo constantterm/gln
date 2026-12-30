@@ -16,17 +16,49 @@ One exit from this directory is [ThetaProfileExamples](ThetaProfileExamples.lean
 
 [RadialExponents/ThetaProfileExamples](ThetaProfileExamples.lean) → [Base/LieCoverLabels](../../../Cover/Base/LieCoverLabels.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ThetaProfileExamples.lean](ThetaProfileExamples.lean#L78) at line 78
+## Statement of `mem_fixing`
 
-~~~lean
-theorem exists_matched_profile (le : legField L n ≤ N.field) (R : Integers.Realisation N L') (d : ContDiff ℝ ∞ a) (k : HasCompactSupport a) (p : 0 < ε) :
-~~~
+In this directory, [RadialExponents.FrobeniusSplitPrimes](FrobeniusSplitPrimes.lean#L148) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteCover.lean](FiniteCover.lean#L7) at line 7
+- $\lbrace u \rbrace$
 
-~~~lean
-theorem exists_legCover (L : Lin) [World L] [Arith L] (n : ℕ) [HasField n] [Graph.IsGauss (Fld n)] :
-~~~
+The conclusion is
+
+$$
+u \in \mathsf{fixing} \thinspace \mathsf{le} \leftrightarrow \mathsf{Fixes} \thinspace N \thinspace n \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_fixing
+    {u} :
+    u ∈ fixing le ↔ Fixes N n u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["FrobeniusSplitPrimes"]
+    m2["ArithmeticCurve"]
+    m3["InertPrime"]
+    m4["FiniteCover"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RadialExponents.Defs](Defs.lean) · [RadialExponents.FrobeniusSplitPrimes](FrobeniusSplitPrimes.lean) · [GaloisCurves.ArithmeticCurve](../../../../Foundations/Motives/GaloisCurves/ArithmeticCurve.lean) · [Ideles.InertPrime](../../../../MaassForms/TwoLegs/Ideles/InertPrime.lean) · [RadialExponents.FiniteCover](FiniteCover.lean) · [RadialExponents.Main](Main.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Cover | 2 | [RadialExponents/ThetaProfileExamples](ThetaProfileExamples.lean) → [Base/LieCoverLabels](../../../Cover/Base/LieCoverLabels.lean) |
 | Examples | 2 | [RadialExponents/FiniteCover](FiniteCover.lean) → [Examples/Equation](../../../Examples/Equation.lean) |
 | OrdinaryPrimeProduct.lean | 1 | [RadialExponents/Main](Main.lean) → [RankOneUnits/OrdinaryPrimeProduct](../OrdinaryPrimeProduct.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,55 @@ One exit from this directory is [ClosedGroupStatements](ClosedGroupStatements.le
 
 [SurfaceGroupClasses/ClosedGroupStatements](ClosedGroupStatements.lean) → [UniversalNorms/CuspSpanSaturated](../../CompleteCurvesLocalTheorem/ClosedSurfaceGroups/UniversalNorms/CuspSpanSaturated.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ClosedGroupStatements.lean](ClosedGroupStatements.lean#L14) at line 14
+## Statement of `exists_mem_preimage_subgroup_proj_eq_atEveryPrime`
 
-~~~lean
-def ClosedGroupStatementAtEveryPrime : Prop := ∀ (B : BaseAtEveryPrime p) (c : AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0.CapAtEveryPrime p B), HasUniformSymmetricWeightsAtEveryPrime p B → c.n = 1 →
-~~~
+In a related module on the import path, [SenOperator.OpenSubgroupPreimage](../SenOperator/OpenSubgroupPreimage.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MarkedGroupStatements.lean](MarkedGroupStatements.lean#L14) at line 14
+- $( \mathsf{hW} : \forall y , y \in W \leftrightarrow X . \mathsf{pr} \thinspace y \in V )$
 
-~~~lean
-def MarkedGroupDataExist₂AtEveryPrime : Prop :=
-~~~
+- $\lbrace v : X . F \rbrace$
+
+- $( \mathsf{hv} : v \in V )$
+
+The conclusion is
+
+$$
+\exists y \in W , X . \mathsf{pr} \thinspace y = v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_preimage_subgroup_proj_eq_atEveryPrime
+    (hW : ∀ y, y ∈ W ↔ X.pr y ∈ V)
+    {v : X.F}
+    (hv : v ∈ V) :
+    ∃ y ∈ W, X.pr y = v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AtEveryPrime.AbsoluteGrothendieckConjecture.Closed<br/>GroupsModuloCusps.SurfaceGroupClasses.ClosedGroups"]
+    m1["OpenSubgroupPreimage"]
+    m2["MarkedGroups"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.Closed<br/>GroupsModuloCusps.SurfaceGroupClasses.ClosedGroups"]
+    m4["GaloisAction"]
+    m5["ClosedGroupStatements"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[SurfaceGroupClasses.ClosedGroups](ClosedGroups.lean) · [SenOperator.OpenSubgroupPreimage](../SenOperator/OpenSubgroupPreimage.lean) · [SurfaceGroupClasses.MarkedGroups](MarkedGroups.lean) · [SurfaceGroupClasses.ClosedGroups](../../../../AbsoluteGrothendieckConjecture/ClosedGroupsModuloCusps/SurfaceGroupClasses/ClosedGroups.lean) · [ClosedSurfaceGroups.GaloisAction](../../ClosedSurfaceGroups/GaloisAction.lean) · [SurfaceGroupClasses.ClosedGroupStatements](ClosedGroupStatements.lean)
 
 ## Files here
 
@@ -63,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CuspClasses | 5 | [SurfaceGroupClasses/ClosedGroupStatements](ClosedGroupStatements.lean) → [CuspClasses/ModuleCusps](../CuspClasses/ModuleCusps.lean) |
 | SenOperator | 5 | [SurfaceGroupClasses/ClosedGroupStatements](ClosedGroupStatements.lean) → [SenOperator/Existence](../SenOperator/Existence.lean) |
 | HomologyCharacter | 4 | [SurfaceGroupClasses/ClosedGroups](ClosedGroups.lean) → [Classes/Defs](../../HomologyCharacter/ClosedSurfaceGroups/Classes/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

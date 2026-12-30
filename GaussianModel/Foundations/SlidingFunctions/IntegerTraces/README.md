@@ -16,17 +16,52 @@ One exit from this directory is [PowerSums](PowerSums.lean), imported by [Rigidi
 
 [IntegerTraces/PowerSums](PowerSums.lean) → [Purity/CayleyHamilton](../../../FiniteCovers/Rigidity/Purity/CayleyHamilton.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PowerSums.lean](PowerSums.lean#L76) at line 76
+## Statement of `map_inertia`
 
-~~~lean
-theorem Fractions.charpoly [Field K] [CharZero K] {n : Type*} [Fintype n] [DecidableEq n] {A : Matrix n n K} (b : 0 < B)
-~~~
+In this directory, [IntegerTraces.Ideals](Ideals.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Place.lean](Place.lean#L28) at line 28
+- $( g : S . \mathsf{Good} \thinspace p )$
 
-~~~lean
-theorem measure_conjMod_pos (o : IsOpen (H : Set GalQ)) (f : IsFrobMod p σ) : 0 < placesOver D p {v | ConjMod p H σ (T.galois (T.θ (p, v)))} := by
-~~~
+- $( m : \sigma \in \mathsf{inertia} \thinspace p )$
+
+The conclusion is
+
+$$
+\exists \tau , S . \rho \thinspace \tau = 1 \land \tau . 1 = \sigma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem map_inertia
+    (g : S.Good p)
+    (m : σ ∈ inertia p) :
+    ∃ τ, S.ρ τ = 1 ∧ τ.1 = σ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Place"]
+    m1["Ideals"]
+    m2["Fractions"]
+    m3["Defs"]
+    m4["Shift"]
+    m5["Consequences"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[IntegerTraces.Place](Place.lean) · [IntegerTraces.Ideals](Ideals.lean) · [IntegerTraces.Fractions](Fractions.lean) · [Systems.Defs](../Systems/Defs.lean) · [IntegerTraces.Shift](Shift.lean) · [IntegerTraces.Consequences](Consequences.lean)
 
 ## Files here
 
@@ -66,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [IntegerTraces/Main](Main.lean) → [Assembly/Tower](../Assembly/Tower.lean) |
 | RationalRelations | 2 | [IntegerTraces/Place](Place.lean) → [RationalRelations/DimensionBound](../RationalRelations/DimensionBound.lean) |
 | Packets | 1 | [IntegerTraces/PowerSums](PowerSums.lean) → [Packets/Positions](../Packets/Positions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

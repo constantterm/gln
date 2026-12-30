@@ -16,17 +16,49 @@ One exit from this directory is [IsolatedRows](IsolatedRows.lean), imported by [
 
 [Propositions/IsolatedRows](IsolatedRows.lean) → [InvariantSurjection/DerivedGroupClosure](../InvariantSurjection/DerivedGroupClosure.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [IsolatedRows.lean](IsolatedRows.lean#L11) at line 11
+## Statement of `homForm_basis_eq_zero_iff`
 
-~~~lean
-def Cu.HasIsolatedRows {h r : ℕ} (x : Ix h → Q) (i : Ix h) (e : Fin r → Ix h) (l : Q → ℂ_[p]) (V : Fin r → A.P) (T : Set (Fin r)) (R : Matrix (Fin r) (Fin r) ℂ_[p]⟦X⟧) (f : Fin r → ℂ_[p]⟦X⟧) : Prop := (…
-~~~
+In a related module on the import path, [Hyperplanes.ScalarOnForms](../Hyperplanes/ScalarOnForms.lean#L75) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SmallRepresentations.lean](SmallRepresentations.lean#L7) at line 7
+- $( a )$
 
-~~~lean
-def SmallRepresentationBound : Prop := ForAllClosedCurveFields fun p _ X => ∃ ε > (0 : ℝ), ∀ t B J n, J ≤ X.PointwiseFixingSubgroup {t} → ∀ V ∈ X.PP t Bᶜ, ∃ M : ℝ, ∀ ρ : X.Au → Matrix (Fin n) (Fin n) ℂ_…
-~~~
+The conclusion is
+
+$$
+A . \mathsf{bz} \thinspace 1 \thinspace ( E \thinspace a ) = 0 \leftrightarrow \forall i , a \thinspace ( . \mathsf{inr} \thinspace i ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem homForm_basis_eq_zero_iff
+    (a) :
+    A.bz 1 (E a) = 0 ↔ ∀ i, a (.inr i) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmallRepresentations"]
+    m1["ScalarOnForms"]
+    m2["FormalCocycles"]
+    m3["IsolatedRows"]
+    m4["BoundedFields"]
+    m5["DifferenceQuotients"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[Propositions.SmallRepresentations](SmallRepresentations.lean) · [Hyperplanes.ScalarOnForms](../Hyperplanes/ScalarOnForms.lean) · [Propositions.FormalCocycles](FormalCocycles.lean) · [Propositions.IsolatedRows](IsolatedRows.lean) · [KernelTrace.BoundedFields](../KernelTrace/BoundedFields.lean) · [KernelTrace.DifferenceQuotients](../KernelTrace/DifferenceQuotients.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CurveMaps | 6 | [Propositions/CommutatorTraces](CommutatorTraces.lean) → [CurveMaps/Conclusion](../CurveMaps/Conclusion.lean) |
 | GenericForms | 6 | [Propositions/FormalCocycles](FormalCocycles.lean) → [GenericForms/FinitelyManyClasses](../GenericForms/FinitelyManyClasses.lean) |
 | Intertwining | 5 | [Propositions/EigenrowBasis](EigenrowBasis.lean) → [Intertwining/Commutators](../Intertwining/Commutators.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

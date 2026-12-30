@@ -16,17 +16,53 @@ One exit from this directory is [ChainPullback](ChainPullback.lean), imported by
 
 [DiagonalEndRamified/ChainPullback](ChainPullback.lean) → [DiagonalEnds/RamifiedBaseChange](../../RankInduction/PotentialDiagonalizability/DiagonalEnds/RamifiedBaseChange.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ChainPullback.lean](ChainPullback.lean#L172) at line 172
+## Statement of `noFix`
 
-~~~lean
-theorem ram_pull [Finite (SpecialFibreComponents E')] (X : DistinguishedElementData 𝒦 E) (X' : DistinguishedElementData 𝒦' E') (hEE : E ≤ E') {D : ℕ}
-~~~
+In this directory, [DiagonalEndRamified.ChainPullback](ChainPullback.lean#L129) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FibreCount.lean](FibreCount.lean#L7) at line 7
+- $\lbrace E \thinspace E^{\prime} : \mathbf{N1} \thinspace p \rbrace$
 
-~~~lean
-theorem count_fib {β : Type*} {m d : ℕ} (hm : 0 < m) (hd : 0 < d) (f : Fin (m * d) → β) (P : β → Prop)
-~~~
+- $( \mathsf{hEE} : E \le E^{\prime} )$
+
+- $( \mathsf{hf} : \forall \psi : \mathbf{N2} \thinspace E , \mathbf{N3} \thinspace \psi \ne \psi )$
+
+Here $\mathbf{N1}$ denotes `PadicCoeffField`, $\mathbf{N2}$ denotes `SpecialFibreComponents`, $\mathbf{N3}$ denotes `frobeniusInvComponent`.
+
+The conclusion is
+
+$$
+\forall \psi^{\prime} : \mathbf{N2} \thinspace E^{\prime} , \mathbf{N3} \thinspace \psi^{\prime} \ne \psi^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem noFix
+    {E E' : PadicCoeffField p}
+    (hEE : E ≤ E')
+    (hf : ∀ ψ : SpecialFibreComponents E, frobeniusInvComponent ψ ≠ ψ) :
+    ∀ ψ' : SpecialFibreComponents E', frobeniusInvComponent ψ' ≠ ψ'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SubdivisionDefs"]
+    m1["ChainPullback"]
+    m2["RamifiedBaseChange"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[DiagonalEnds.SubdivisionDefs](../../RankInduction/PotentialDiagonalizability/DiagonalEnds/SubdivisionDefs.lean) · [DiagonalEndRamified.ChainPullback](ChainPullback.lean) · [DiagonalEnds.RamifiedBaseChange](../../RankInduction/PotentialDiagonalizability/DiagonalEnds/RamifiedBaseChange.lean) · [DiagonalEnds.Main](../../RankInduction/PotentialDiagonalizability/DiagonalEnds/Main.lean)
 
 ## Files here
 
@@ -52,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 2 | [DiagonalEndRamified/ChainPullback](ChainPullback.lean) → [DiagonalEnds/RamifiedBaseChange](../../RankInduction/PotentialDiagonalizability/DiagonalEnds/RamifiedBaseChange.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

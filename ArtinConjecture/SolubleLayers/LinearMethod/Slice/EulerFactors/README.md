@@ -16,17 +16,50 @@ One exit from this directory is [Twist](Twist.lean), imported by [LinearMethod/S
 
 [EulerFactors/Twist](Twist.lean) → [Slice/Domination](../Domination.lean) → … 17 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Twist.lean](Twist.lean#L138) at line 138
+## Statement of `resDeg_ne`
 
-~~~lean
-theorem poly_raise (h : θ.Through x Q) (le : x.T ≤ T) (n : ∀ i, (Q i).w ∉ T.S) (u : IsUnit (θ.val (x.raise le))) (J) :
-~~~
+In this directory, [EulerFactors.Roots](Roots.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LeadingTerm.lean](LeadingTerm.lean#L120) at line 120
+- $( L : \mathsf{Fld} \thinspace D )$
 
-~~~lean
-theorem exists_full {x : Pt X O} {η} (h : At b L x η W) : ∃ (n : ℕ) (V : Fin n → PlaceAboveAuxiliaryPrime D) (Z : _), At b L x η (Sum.elim W V) ∧ IsPrimeSet D.K.toSubgroup Z ∧
-~~~
+- $( w : \mathsf{Place} \thinspace p )$
+
+The conclusion is
+
+$$
+w . \mathsf{resDeg} \thinspace L . U / w . \mathsf{resDeg} \thinspace D . K \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem resDeg_ne
+    (L : Fld D)
+    (w : Place p) :
+    w.resDeg L.U / w.resDeg D.K ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EulerPolynomials"]
+    m1["Roots"]
+    m2["Defs"]
+    m3["Moving"]
+    m4["EulerFactors"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SliceData.EulerPolynomials](../../../FittingIdeals/SliceData/EulerPolynomials.lean) · [EulerFactors.Roots](Roots.lean) · [Slice.Defs](../Defs.lean) · [Characters.Moving](../../../TwistPolynomials/Characters/Moving.lean) · [Slice.EulerFactors](../EulerFactors.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EulerFactors.lean | 2 | [EulerFactors/Roots](Roots.lean) → [Slice/EulerFactors](../EulerFactors.lean) |
 | ArtinFormalism.lean | 1 | [EulerFactors/LeadingTerm](LeadingTerm.lean) → [Slice/ArtinFormalism](../ArtinFormalism.lean) |
 | Domination.lean | 1 | [EulerFactors/Twist](Twist.lean) → [Slice/Domination](../Domination.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

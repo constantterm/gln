@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [CuspStabilizers/Main](Main.lean) → [TowersAndLogarithmicForms/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L92) at line 92
+## Statement of `e1_third`
 
-~~~lean
-theorem cofinalFunctionField_of_galoisTheory (hG : GaloisTheoryStatement p) (hO : DifferentialOfCharacter p) (hC : Cus_Cut p) : CofinalFunctionField p := by
-~~~
+In this directory, [CuspStabilizers.NormalSubgroup](NormalSubgroup.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NormalSubgroup.lean](NormalSubgroup.lean#L66) at line 66
+- $\lbrace N : \mathbb{N} \rbrace$
 
-~~~lean
-theorem e1_grp (hC : Cus_Cut p) (A : Arith X) {W : Subgroup X.F} (hW : IsOpen (W : Set X.F)) [W.Normal]
-~~~
+- $( h : 3 \le N )$
+
+- $( i \thinspace i^{\prime} : \mathsf{Fin} \thinspace N )$
+
+The conclusion is
+
+$$
+\exists j , j \ne i \land j \ne i^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem e1_third
+    {N : ℕ}
+    (h : 3 ≤ N)
+    (i i' : Fin N) :
+    ∃ j, j ≠ i ∧ j ≠ i'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Embedding"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.Towers<br/>AndLogarithmicForms.CuspStabilizers.NormalSubgroup"]
+    m2["BranchPointSum"]
+    m3["SmallOpenSubgroup"]
+    m4["Main"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.Towers<br/>AndLogarithmicForms.CuspStabilizers.NormalSubgroup"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ProjectiveLine.Embedding](../ProjectiveLine/Embedding.lean) · [CuspStabilizers.NormalSubgroup](NormalSubgroup.lean) · [RamificationAtCusps.BranchPointSum](../RamificationAtCusps/BranchPointSum.lean) · [CappedGroup.SmallOpenSubgroup](../CappedGroup/SmallOpenSubgroup.lean) · [CuspStabilizers.Main](Main.lean) · [CuspStabilizers.NormalSubgroup](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TowersAndLogarithmicForms/CuspStabilizers/NormalSubgroup.lean)
 
 ## Files here
 
@@ -55,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 2 | [CuspStabilizers/Main](Main.lean) → [CuspStabilizers/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TowersAndLogarithmicForms/CuspStabilizers/Main.lean) |
 | Main.lean | 1 | [CuspStabilizers/Main](Main.lean) → [TowersAndLogarithmicForms/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

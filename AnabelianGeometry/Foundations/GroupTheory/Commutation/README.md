@@ -16,11 +16,44 @@ One exit from this directory is [Swap](Swap.lean), imported by [FormalGeometry/F
 
 [Commutation/Swap](Swap.lean) → [FilteredWittModules/StablePart](../../FormalGeometry/FilteredWittModules/StablePart.lean) → … 22 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Swap.lean](Swap.lean#L48) at line 48
+## Statement of `swap_holds`
 
-~~~lean
-theorem swap_holds : PadicSections.G.StableImageTrace.Swap := by
-~~~
+In this directory, [Commutation.Swap](Swap.lean#L48) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `StableImageTrace`.
+
+The conclusion is
+
+$$
+\mathsf{PadicSections} . G . \mathbf{N1} . \mathsf{Swap}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem swap_holds :
+    PadicSections.G.StableImageTrace.Swap
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrobeniusModels.<br/>StablePart"]
+    m1["Swap"]
+    m2["FilteredWitt<br/>Modules.StablePart"]
+    m3["ReductionKernel"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[FrobeniusModels.StablePart](../../Algebra/FrobeniusModels/StablePart.lean) · [Commutation.Swap](Swap.lean) · [FilteredWittModules.StablePart](../../FormalGeometry/FilteredWittModules/StablePart.lean) · [FilteredWittModules.ReductionKernel](../../FormalGeometry/FilteredWittModules/ReductionKernel.lean)
 
 ## Files here
 
@@ -45,5 +78,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FormalGeometry | 1 | [Commutation/Swap](Swap.lean) → [FilteredWittModules/StablePart](../../FormalGeometry/FilteredWittModules/StablePart.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

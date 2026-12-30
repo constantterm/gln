@@ -16,17 +16,54 @@ One exit from this directory is [IsometryStability](IsometryStability.lean), imp
 
 [HolomorphicForms/IsometryStability](IsometryStability.lean) → [Chart/ConstructionWithPairing](../../../WildCovers/Chart/ConstructionWithPairing.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [IsometryStability.lean](IsometryStability.lean#L11) at line 11
+## Statement of `levelVector_zero`
 
-~~~lean
-def PrincipalReductionTorsionIsometryStable {K F : Type} [Field K] [NumberField K] [Field F] [Algebra K F]
-~~~
+In a related module on the import path, [LevelVectors.Additivity](../LevelVectors/Additivity.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeilPairing.lean](WeilPairing.lean#L17) at line 17
+- $( H : \mathbf{N1} \thinspace B )$
 
-~~~lean
-def HasPrincipalReductionTorsion {q : ℕ} [Fact q.Prime] (C : PadicSections.Y.WildCurveFrame q) (m : ℕ) (x : PicardZero C.E C.FZ) : Prop :=
-~~~
+- $( m : \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `LevelVectorLimitHypotheses`.
+
+The conclusion is
+
+$$
+B . \mathsf{KeyAt} \thinspace 0 \thinspace m \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem levelVector_zero
+    (H : LevelVectorLimitHypotheses B)
+    (m : ℕ) :
+    B.KeyAt 0 m 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Additivity"]
+    m2["RankOneStatements"]
+    m3["FormsCartierOperator"]
+    m4["ReductionOfPlaces"]
+    m5["WeilPairing"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[HolomorphicForms.Defs](Defs.lean) · [LevelVectors.Additivity](../LevelVectors/Additivity.lean) · [GoodReduction.RankOneStatements](../../../CurvesGoodReduction/GoodReduction/RankOneStatements.lean) · [OrdinaryCover.FormsCartierOperator](../../../Ordinarity/OrdinaryCover/FormsCartierOperator.lean) · [GoodReduction.ReductionOfPlaces](../../../CurvesGoodReduction/GoodReduction/ReductionOfPlaces.lean) · [HolomorphicForms.WeilPairing](WeilPairing.lean)
 
 ## Files here
 
@@ -64,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TorsionSystems | 3 | [HolomorphicForms/IsotypicClasses](IsotypicClasses.lean) → [TorsionSystems/DeckMatrix](../TorsionSystems/DeckMatrix.lean) |
 | LevelVectors | 1 | [HolomorphicForms/Defs](Defs.lean) → [LevelVectors/Additivity](../LevelVectors/Additivity.lean) |
 | LogarithmicForms | 1 | [HolomorphicForms/Defs](Defs.lean) → [LogarithmicForms/IntegralBasisStatements](../LogarithmicForms/IntegralBasisStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [GoodPointExtension](GoodPointExtension.lean), i
 
 [CommutatorCocycles/GoodPointExtension](GoodPointExtension.lean) → [Steps/Part03](../PairingFamilies/Steps/Part03.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GoodPointExtension.lean](GoodPointExtension.lean#L113) at line 113
+## Statement of `cp_surjective`
 
-~~~lean
-theorem existsExtensionSubgroup_of_pairingAndRestriction : SectionsFoxVectorsFibres ∧ PrimitivesFromValuesAndPairing ∧ SaturatedFamilies₂ ∧ BoundedFunctionRingProperties ∧ RisingFamiliesPersist → Pairin…
-~~~
+In this directory, [CommutatorCocycles.FormArray](FormArray.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L8) at line 8
+- $( \psi : I \to \mathbf{N1} \thinspace p \thinspace U )$
 
-~~~lean
-theorem x0_of (ks : SaturatedFamilies₂) (pn : PairingAndRestriction) (xp : ExistsExtensionSubgroup) (xe : CocycleLineStatement) : X0 := by
-~~~
+Here $\mathbf{N1}$ denotes `ContinuousCharacterPoint`.
+
+The conclusion is
+
+$$
+\exists \Psi , \mathsf{cp} \thinspace \Psi = \psi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cp_surjective
+    (ψ : I → ContinuousCharacterPoint p U) :
+    ∃ Ψ, cp Ψ = ψ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FormArrayDescent"]
+    m1["FormArray"]
+    m2["Main"]
+    m3["Part03"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[CommutatorCocycles.FormArrayDescent](FormArrayDescent.lean) · [CommutatorCocycles.FormArray](FormArray.lean) · [CommutatorCocycles.Main](Main.lean) · [Steps.Part03](../PairingFamilies/Steps/Part03.lean)
 
 ## Subdirectories
 
@@ -69,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PairingFamilies | 4 | [CommutatorCocycles/GoodPointExtension](GoodPointExtension.lean) → [Steps/Part03](../PairingFamilies/Steps/Part03.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

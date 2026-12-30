@@ -16,17 +16,47 @@ One exit from this directory is [Jets](Jets.lean), imported by [PiecesTheorem/Le
 
 [Diagonal/Jets](Jets.lean) → [Lengths/GradedLayers](../../MainTheorem/PiecesTheorem/Lengths/GradedLayers.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Jets.lean](Jets.lean#L88) at line 88
+## Statement of `exists_third`
 
-~~~lean
-theorem Valid.map {A : SubField Ω} (h : J.Valid σ ε c) (m : J.In A.toClass A.toClass) (f : PartialFieldEmb A Ω') : (J.map f).Valid σ ε c := by
-~~~
+In this directory, [Diagonal.Product](Product.lean#L106) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Cover.lean](Cover.lean#L109) at line 109
+- $( p : 0 \lt \eta )$
 
-~~~lean
-theorem nonempty_polys (N : Integers.Cover (thetaCode L) Z) (𝓣 : (CoverField.of N).Two) (σ : SiteDoubling) {Y} (c : Y.Countable) : Nonempty (Polys (.of N) σ Y) := by
-~~~
+The conclusion is
+
+$$
+\exists \delta , 0 \lt \delta \land \delta \le 1 \land 3 \cdot \delta \le \eta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_third
+    (p : 0 < η) :
+    ∃ δ, 0 < δ ∧ δ ≤ 1 ∧ 3 * δ ≤ η
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NearlyPolynomialMatrices"]
+    m1["Product"]
+    m2["Main"]
+    m3["Base"]
+    m4["Jets"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Diagonal.NearlyPolynomialMatrices](NearlyPolynomialMatrices.lean) · [Diagonal.Product](Product.lean) · [Diagonal.Main](Main.lean) · [Diagonal.Base](Base.lean) · [Diagonal.Jets](Jets.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MainTheorem | 7 | [Diagonal/Cover](Cover.lean) → [Tilings/ThinCells](../../MainTheorem/PiecesTheorem/Comparison/Tilings/ThinCells.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

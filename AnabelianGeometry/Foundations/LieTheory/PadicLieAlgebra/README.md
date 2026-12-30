@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [PadicGroups/Nons
 
 [PadicLieAlgebra/Main](Main.lean) → [NonscalarKernel/Main](../../PadicGroups/NonscalarKernel/Main.lean) → … 22 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L16) at line 16
+## Statement of `exists_conj_eq_of_conj_stable`
 
-~~~lean
-theorem lieProjectionObstructionFinite_holds : LieProjectionObstructionFinite := by
-~~~
+In this directory, [PadicLieAlgebra.InvariantIdeal](InvariantIdeal.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TraceZeroNilpotent.lean](TraceZeroNilpotent.lean#L79) at line 79
+- $( \mathsf{gg} : \mathsf{LieSubalgebra} \thinspace K \thinspace ( \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace F ) )$
 
-~~~lean
-theorem isNilpotent_of_trace_pow_eq_zero₂ {K V : Type*} [Field K] [CharZero K]
-~~~
+- $( k : \mathsf{Matrix} . \mathbf{N1} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace F )$
+
+$$
+( \mathsf{hk} : \forall X : \mathsf{gg} , ( k : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace F ) \cdot X \cdot ( \uparrow k^{-1} : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace F ) \in \mathsf{gg} )
+$$
+
+Here $\mathbf{N1}$ denotes `GeneralLinearGroup`.
+
+The conclusion is
+
+$$
+\forall X : \mathsf{gg} , \exists Y : \mathsf{gg} , ( k : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace F ) \cdot Y \cdot ( \uparrow k^{-1} : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace F ) = X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_conj_eq_of_conj_stable
+    (gg : LieSubalgebra K (Matrix (Fin n) (Fin n) F))
+    (k : Matrix.GeneralLinearGroup (Fin n) F)
+    (hk : ∀ X : gg, (k : Matrix (Fin n) (Fin n) F) * X * (↑k⁻¹ : Matrix (Fin n) (Fin n) F) ∈ gg) :
+    ∀ X : gg, ∃ Y : gg, (k : Matrix (Fin n) (Fin n) F) * Y * (↑k⁻¹ : Matrix (Fin n) (Fin n) F) = X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Engel"]
+    m1["InvariantIdeal"]
+    m2["MatrixEndomorphism"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[PadicLieAlgebra.Engel](Engel.lean) · [PadicLieAlgebra.InvariantIdeal](InvariantIdeal.lean) · [PadicLieAlgebra.MatrixEndomorphism](MatrixEndomorphism.lean) · [PadicLieAlgebra.Main](Main.lean)
 
 ## Files here
 
@@ -58,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | PadicGroups | 1 | [PadicLieAlgebra/Main](Main.lean) → [NonscalarKernel/Main](../../PadicGroups/NonscalarKernel/Main.lean) |
 | TraceForm | 1 | [PadicLieAlgebra/TraceZeroNilpotent](TraceZeroNilpotent.lean) → [TraceForm/ConjugationBrackets](../TraceForm/ConjugationBrackets.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

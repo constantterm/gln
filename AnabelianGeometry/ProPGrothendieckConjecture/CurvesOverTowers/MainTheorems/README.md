@@ -16,17 +16,48 @@ One exit from this directory is [Reduction](Reduction.lean), imported by [Part20
 
 [MainTheorems/Reduction](Reduction.lean) → [Part02/Assembly](../../LemmasTwo/Part20/Part02/Assembly.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Reduction.lean](Reduction.lean#L50) at line 50
+## Statement of `geometricIsomorphismTheorem_and_smallTowerExamples`
 
-~~~lean
-theorem j_pre (a2 : A2) (s5 : A3 → S5) (gf : GoodClassesGenericAtCusp) (vx : VertexAtZero) (nb : PointValueNonzeroOnFaithfulPart) (k1 : ZerosHavePartners → K1) (t1 : K2 → T1) (ta : PointValuesInfiniteOr…
-~~~
+In this directory, [MainTheorems.GeometricIsomorphisms](GeometricIsomorphisms.lean#L13) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L16) at line 16
+Here $\mathbf{N1}$ denotes `GeometricIsomorphismTheorem`, $\mathbf{N2}$ denotes `SmallTowerExamples`.
 
-~~~lean
-theorem wf_head : AffineCurveIsomorphismTheorem ∧ HyperellipticAffineCurveMembers := ⟨j_pre a2_holds (s5_of levelsRanksParameters_holds eulerRankExistsUnique_holds sheetFunctionsSeriesZerosUnits_holds s…
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \land \mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem geometricIsomorphismTheorem_and_smallTowerExamples :
+    GeometricIsomorphismTheorem ∧ SmallTowerExamples
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BoundedCharacters"]
+    m1["GeometricIsomorphisms"]
+    m2["IntegersModuloPrimePower"]
+    m3["IndexBound"]
+    m4["AllIsomorphisms"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[MainTheorems.BoundedCharacters](BoundedCharacters.lean) · [MainTheorems.GeometricIsomorphisms](GeometricIsomorphisms.lean) · [LargeGroupOfPairs.IntegersModuloPrimePower](../LargeGroupOfPairs/IntegersModuloPrimePower.lean) · [LargeGroupOfPairs.IndexBound](../LargeGroupOfPairs/IndexBound.lean) · [MainTheorems.AllIsomorphisms](AllIsomorphisms.lean) · [LevelZeros.Main](../GraphsAndZeros/LevelZeros/Main.lean)
 
 ## Files here
 
@@ -64,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LargeGroupOfPairs | 1 | [MainTheorems/Main](Main.lean) → [LargeGroupOfPairs/Part02](../LargeGroupOfPairs/Part02.lean) |
 | LemmasTwo | 1 | [MainTheorems/Reduction](Reduction.lean) → [Part02/Assembly](../../LemmasTwo/Part20/Part02/Assembly.lean) |
 | ZerosWithMultiplicity | 1 | [MainTheorems/GeometricRank](GeometricRank.lean) → [ZerosWithMultiplicity/VanishingForms](../ZerosWithMultiplicity/VanishingForms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

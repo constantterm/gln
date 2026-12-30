@@ -16,17 +16,53 @@ One exit from this directory is [Uniqueness](Uniqueness.lean), imported by [Line
 
 [MinimalModels/Uniqueness](Uniqueness.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Uniqueness.lean](Uniqueness.lean#L13) at line 13
+## Statement of `Red.bounded`
 
-~~~lean
-theorem ArtinGalois.Fam.minimalModelUnique_holds : ArtinGalois.Fam.MinimalModelUnique := by
-~~~
+In this directory, [MinimalModels.ReductionOfComplexes](ReductionOfComplexes.lean#L81) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CompatibleOperators.lean](CompatibleOperators.lean#L142) at line 142
+- $( \rho : \mathsf{Red} \thinspace q \thinspace P^{\prime} \thinspace P )$
 
-~~~lean
-theorem map_ringZpow_of_isUnit_map {R S : Type} [CommRing R] [CommRing S] (q : R →+* S) (hu : ∀ x, IsUnit (q x) → IsUnit x) (x : R) (e : ℤ) :
-~~~
+- $( m : \mathbb{N} )$
+
+- $( h : \forall j , m \lt j \to \forall x : P^{\prime} . X \thinspace j , x = 0 )$
+
+The conclusion is
+
+$$
+\forall j , m \lt j \to \forall x : P . X \thinspace j , x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Red.bounded
+    (ρ : Red q P' P)
+    (m : ℕ)
+    (h : ∀ j, m < j → ∀ x : P'.X j, x = 0) :
+    ∀ j, m < j → ∀ x : P.X j, x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntertwinedEndomorphisms"]
+    m1["ReductionOfComplexes"]
+    m2["FittingProjector"]
+    m3["MatrixComplexes"]
+    m4["ReductionOfCochains"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ComplexIndependence.IntertwinedEndomorphisms](../ComplexIndependence/IntertwinedEndomorphisms.lean) · [MinimalModels.ReductionOfComplexes](ReductionOfComplexes.lean) · [MinimalModels.FittingProjector](FittingProjector.lean) · [MinimalModels.MatrixComplexes](MatrixComplexes.lean) · [MinimalModels.ReductionOfCochains](ReductionOfCochains.lean)
 
 ## Files here
 
@@ -61,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 4 | [MinimalModels/Uniqueness](Uniqueness.lean) → [Assembly/AuxiliaryHeckeAlgebra](../../../SolubleLayers/LinearMethod/Assembly/AuxiliaryHeckeAlgebra.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

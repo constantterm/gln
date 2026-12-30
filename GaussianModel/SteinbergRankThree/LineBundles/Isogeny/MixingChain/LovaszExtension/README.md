@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Isogeny/MixingCh
 
 [LovaszExtension/Main](Main.lean) → [MixingChain/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `away_neg`
 
-~~~lean
-theorem exists_questions {γ : ℝ} (p : 0 < γ) (K : ℝ) : ∃ κ > (0 : ℝ), ∃ L > (0 : ℝ), ∃ C > 0, ∀ᶠ b : ℕ in atTop,
-~~~
+In this directory, [LovaszExtension.Rounding](Rounding.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SignMatrixCode.lean](SignMatrixCode.lean#L37) at line 37
+- $( t )$
 
-~~~lean
-theorem exists_code : ∀ᶠ b : ℕ in atTop, ∀ (A : Type) [Fintype A], Fintype.card A ≤ 2 ^ (b ^ 2 / 4) →
-~~~
+The conclusion is
+
+$$
+\mathsf{away} \thinspace ( - t ) = - \mathsf{away} \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem away_neg
+    (t) :
+    away (-t) = -away t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SudakovFernique"]
+    m1["Rounding"]
+    m2["LevelSetCount"]
+    m3["MixingWindows"]
+    m4["WidthLowerBound"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[LovaszExtension.SudakovFernique](SudakovFernique.lean) · [LovaszExtension.Rounding](Rounding.lean) · [LovaszExtension.LevelSetCount](LevelSetCount.lean) · [LovaszExtension.MixingWindows](MixingWindows.lean) · [LovaszExtension.WidthLowerBound](WidthLowerBound.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Moments | 3 | [LovaszExtension/Defs](Defs.lean) → [Moments/GradingOverlap](../Moments/GradingOverlap.lean) |
 | Main.lean | 2 | [LovaszExtension/Main](Main.lean) → [MixingChain/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

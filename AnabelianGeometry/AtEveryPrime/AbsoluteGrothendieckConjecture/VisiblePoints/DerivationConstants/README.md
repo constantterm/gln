@@ -16,17 +16,50 @@ One exit from this directory is [ChangeOfVariables](ChangeOfVariables.lean), imp
 
 [DerivationConstants/ChangeOfVariables](ChangeOfVariables.lean) → [VisiblePoints/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ChangeOfVariables.lean](ChangeOfVariables.lean#L10) at line 10
+## Statement of `ker_main_atEveryPrime`
 
-~~~lean
-theorem ker_main_atEveryPrime (p : ℕ) [Fact p.Prime] : DerivationKernelAlgebraicAtEveryPrime p := by
-~~~
+In this directory, [DerivationConstants.ChangeOfVariables](ChangeOfVariables.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IsometryFixesConstants.lean](IsometryFixesConstants.lean#L10) at line 10
+- $( p : \mathbb{N} )$
 
-~~~lean
-theorem derivationKernelReduction_holds_atEveryPrime (p : ℕ) [Fact p.Prime] : DerivationKernelReductionAtEveryPrime p := by
-~~~
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+Here $\mathbf{N1}$ denotes `DerivationKernelAlgebraicAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ker_main_atEveryPrime
+    (p : ℕ)
+    [Fact p.Prime] :
+    DerivationKernelAlgebraicAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>VisiblePoints.DerivationConstants.ChangeOfVariables"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>VisiblePoints.DerivationConstants.ChangeOfVariables"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[VisiblePoints.Statement](../Statement.lean) · [DerivationConstants.ChangeOfVariables](ChangeOfVariables.lean) · [DerivationConstants.ChangeOfVariables](../../../../AbsoluteGrothendieckConjecture/VisiblePoints/DerivationConstants/ChangeOfVariables.lean) · [VisiblePoints.Main](../Main.lean)
 
 ## Files here
 
@@ -53,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 2 | [DerivationConstants/ChangeOfVariables](ChangeOfVariables.lean) → [VisiblePoints/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

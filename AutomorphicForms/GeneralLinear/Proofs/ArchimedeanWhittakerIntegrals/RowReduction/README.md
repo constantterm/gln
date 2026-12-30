@@ -16,17 +16,44 @@ One exit from this directory is [FirstRowContinuity](FirstRowContinuity.lean), i
 
 [RowReduction/FirstRowContinuity](FirstRowContinuity.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FirstRowContinuity.lean](FirstRowContinuity.lean#L24) at line 24
+## Statement of `main`
 
-~~~lean
-theorem main : ModulusCharacterKernelRules → WhittakerTypeRightTranslate → ModerateGrowthTranslateBound → LeftIntegrandIntegrable := by
-~~~
+In this directory, [RowReduction.LeftSide](LeftSide.lean#L37) gives the following theorem. Section variables and instances remain in scope.
 
-From [FirstRowIdentity.lean](FirstRowIdentity.lean#L10) at line 10
+Here $\mathbf{N1}$ denotes `LeftIntegrandIntegrable`, $\mathbf{N2}$ denotes `LeftIntegralEvaluation`.
 
-~~~lean
-theorem main : SchwartzIntegralsWeakIdentity → LeftIntegrandIntegrable → RightIntegrandIntegrable → St_q1 := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \to \mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem main :
+    LeftIntegrandIntegrable → LeftIntegralEvaluation
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FirstRowMatrix"]
+    m1["LeftSide"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[RowReduction.FirstRowMatrix](FirstRowMatrix.lean) · [RowReduction.LeftSide](LeftSide.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean)
 
 ## Files here
 
@@ -75,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanRankinSelberg | 2 | [RowReduction/DeterminantLemmas](DeterminantLemmas.lean) → [Majorants/RightWhittakerBound](../../ArchimedeanRankinSelberg/Majorants/RightWhittakerBound.lean) |
 | ArchimedeanConverse | 1 | [RowReduction/DeterminantLemmas](DeterminantLemmas.lean) → [TwistedForms/CharacterProduct](../../ArchimedeanConverse/TwistedForms/CharacterProduct.lean) |
 | TriangularIntegrals | 1 | [RowReduction/ChangeOfVariables](ChangeOfVariables.lean) → [TriangularIntegrals/LastColumnSplitting](../TriangularIntegrals/LastColumnSplitting.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

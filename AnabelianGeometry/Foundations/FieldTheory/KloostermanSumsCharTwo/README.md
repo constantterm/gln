@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Curves/ArtinSchr
 
 [KloostermanSumsCharTwo/Main](Main.lean) → [ArtinSchreierCharTwo/FromHurwitz](../../Curves/ArtinSchreierCharTwo/FromHurwitz.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `exists_eq_two_mul_of_mul_eq_two_mul_of_residue_ne_zero`
 
-~~~lean
-theorem kloostermanSums_holds : KloostermanSumValues := by
-~~~
+In this directory, [KloostermanSumsCharTwo.ResidueModTwo](ResidueModTwo.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CrossTerms.lean](CrossTerms.lean#L85) at line 85
+- $( y \thinspace z \thinspace c : \mathsf{PP} )$
 
-~~~lean
-theorem kloostermanSum_eq_two_mul_add_four_mul (hq : Fintype.card F = 64) (g : F) (hg : orderOf g = 63) (t : F) :
-~~~
+- $( h : y \cdot z = 2 \cdot c )$
+
+- $( \mathsf{hz} : \mathsf{IsLocalRing} . \mathsf{residue} \thinspace \mathsf{PP} \thinspace z \ne 0 )$
+
+The conclusion is
+
+$$
+\exists d : \mathsf{PP} , y = 2 \cdot d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eq_two_mul_of_mul_eq_two_mul_of_residue_ne_zero
+    (y z c : PP)
+    (h : y * z = 2 * c)
+    (hz : IsLocalRing.residue PP z ≠ 0) :
+    ∃ d : PP, y = 2 * d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ResidueModTwo"]
+    m1["CrossTerms"]
+    m2["Main"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[KloostermanSumsCharTwo.ResidueModTwo](ResidueModTwo.lean) · [KloostermanSumsCharTwo.CrossTerms](CrossTerms.lean) · [KloostermanSumsCharTwo.Main](Main.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Curves | 1 | [KloostermanSumsCharTwo/Main](Main.lean) → [ArtinSchreierCharTwo/FromHurwitz](../../Curves/ArtinSchreierCharTwo/FromHurwitz.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

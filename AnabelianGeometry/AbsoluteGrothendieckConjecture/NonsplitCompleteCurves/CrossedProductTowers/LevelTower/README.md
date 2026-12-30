@@ -16,17 +16,49 @@ One exit from this directory is [Statement](Statement.lean), imported by [Crosse
 
 [LevelTower/Statement](Statement.lean) → [SurfaceGroupTowers/TowerFromParts](../SurfaceGroupTowers/TowerFromParts.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L12) at line 12
+## Statement of `gl_mul_eq₂`
 
-~~~lean
-structure In : Prop where
-~~~
+In this directory, [LevelTower.FormDetection](FormDetection.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClassFromTower.lean](ClassFromTower.lean#L92) at line 92
+- $( e \thinspace e^{\prime} : \mathsf{CrossedProduct} \thinspace A )$
 
-~~~lean
-theorem visibleClassFromTower_holds₅ (hI : In p) : LevelTowerDefs.VisibleClassFromTower p := by
-~~~
+The conclusion is
+
+$$
+\mathsf{gl} \thinspace ( e \cdot e^{\prime} ) = \mathsf{gl} \thinspace e \cdot \mathsf{gl} \thinspace e^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gl_mul_eq₂
+    (e e' : CrossedProduct A) :
+    gl (e * e') = gl e * gl e'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["FormDetection"]
+    m2["Decomposition"]
+    m3["Defs"]
+    m4["Main"]
+    m5["DiagonalLowerBound"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LevelTower.Statement](Statement.lean) · [LevelTower.FormDetection](FormDetection.lean) · [LevelTower.Decomposition](Decomposition.lean) · [CompleteCurveTowers.Defs](../CompleteCurveTowers/Defs.lean) · [LevelTower.Main](Main.lean) · [LevelTower.DiagonalLowerBound](DiagonalLowerBound.lean)
 
 ## Files here
 
@@ -77,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaussPoint | 5 | [LevelTower/Statement](Statement.lean) → [GaussPoint/FormPullbackTheorem](../GaussPoint/FormPullbackTheorem.lean) |
 | ClassVanishing | 4 | [LevelTower/FormDetection](FormDetection.lean) → [ClassVanishing/WeightZeroForms](../ClassVanishing/WeightZeroForms.lean) |
 | SurfaceGroupTowers | 2 | [LevelTower/ClassFromTower](ClassFromTower.lean) → [SurfaceGroupTowers/TowerExistence](../SurfaceGroupTowers/TowerExistence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

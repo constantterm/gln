@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [Towers/Main](Main.lean) → [LevelComparison/Main](../Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L14) at line 14
+## Statement of `vertexMarkedQuotient.ker_eq_proPResidual_subgroupOf`
 
-~~~lean
-theorem tw_main : Quo_Cut p → LevelTrees p → OneCaseStatement p → TwistedConjugationAction p :=
-~~~
+In this directory, [Towers.TowerDescent](TowerDescent.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TowerExistence.lean](TowerExistence.lean#L83) at line 83
+- $( H : \mathbf{N1} \thinspace x \thinspace N \thinspace V \thinspace q \thinspace \mathsf{g1} \thinspace y \thinspace X \thinspace \mathsf{EU} )$
 
-~~~lean
-theorem tw_of (hT : towerTransportTwoGroups p) (hNod : MarkedGraphOfGroups.NodalStatement p) (hPl : ProPCurveIsomorphisms.Plc_Cut p) (hQ : Quo_Cut p) (hL : LevelTrees p)
-~~~
+Here $\mathbf{N1}$ denotes `vertexMarkedQuotient`.
+
+The conclusion is
+
+$$
+q . \mathsf{ker} = ( \mathsf{Op} \thinspace p \thinspace N ) . \mathsf{subgroupOf} \thinspace V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem vertexMarkedQuotient.ker_eq_proPResidual_subgroupOf
+    (H : vertexMarkedQuotient x N V q g1 y X EU) :
+    q.ker = (Op p N).subgroupOf V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SemilinearIsomorphism"]
+    m1["TowerDescent"]
+    m2["StabiliserAction"]
+    m3["Pushforward"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Towers.SemilinearIsomorphism](SemilinearIsomorphism.lean) · [Towers.TowerDescent](TowerDescent.lean) · [Towers.StabiliserAction](StabiliserAction.lean) · [Towers.Pushforward](../../ClosedSurfaceLevels/Towers/Pushforward.lean)
 
 ## Files here
 
@@ -67,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedSurfaceLevels | 8 | [Towers/Main](Main.lean) → [Towers/Main](../../ClosedSurfaceLevels/Towers/Main.lean) |
 | TowerComparison | 3 | [Towers/TowerExistence](TowerExistence.lean) → [TowerComparison/Main](../TowerComparison/Main.lean) |
 | Main.lean | 1 | [Towers/Main](Main.lean) → [LevelComparison/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

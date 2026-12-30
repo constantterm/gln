@@ -16,17 +16,54 @@ One exit from this directory is [Resolvent/Eigenvector](Resolvent/Eigenvector.le
 
 [Resolvent/Eigenvector](Resolvent/Eigenvector.lean) → [IrreducibleLayer/InertiaAtPlace](../../IrreducibleLayers/IrreducibleLayer/InertiaAtPlace.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Resolvent/Eigenvector.lean](Resolvent/Eigenvector.lean#L81) at line 81
+## Statement of `Eu_comm₂`
 
-~~~lean
-theorem exists_resolvent_ne_zero₂ (c : (Ω ≃ₐ[L] Ω) →* Lˣ) (hc : (c.ker : Set (Ω ≃ₐ[L] Ω)) ∈ 𝓝 1) : ∃ y : Ω, y ≠ 0 ∧ ∀ s, s y = algebraMap L Ω (c s) * y := by
-~~~
+In this directory, [FieldTheory.Part06](Part06.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part05.lean](Part05.lean#L72) at line 72
+- $\lbrace U \thinspace V : \mathsf{Submodule} \thinspace k \thinspace L \rbrace$
 
-~~~lean
-theorem chartOfFinitePlaces_holds : ChartOfFinitePlaces := by
-~~~
+- $\lbrace e \rbrace$
+
+Here $\mathbf{N1}$ denotes `IsIndexOfSubspacePair`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace U \thinspace V \thinspace e \leftrightarrow \mathbf{N1} \thinspace V \thinspace U \thinspace e
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Eu_comm₂
+    {U V : Submodule k L}
+    {e} :
+    IsIndexOfSubspacePair U V e ↔ IsIndexOfSubspacePair V U e
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part05"]
+    m1["Part06"]
+    m2["Part02"]
+    m3["Part12"]
+    m4["Part04"]
+    m5["Part20"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[FieldTheory.Part05](Part05.lean) · [FieldTheory.Part06](Part06.lean) · [FieldTheory.Part02](Part02.lean) · [LemmasNineteen.Part12](../../Curves/LemmasNineteen/Part12.lean) · [SecondLemmas.Part04](../../LemmasTwo/Part26/Part08/SecondLemmas/Part04.lean) · [FirstLemmas.Part20](../../LemmasTwo/Part26/Part08/FirstLemmas/Part20.lean)
 
 ## Subdirectories
 
@@ -71,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LemmasTwo | 4 | [FieldTheory/Part01](Part01.lean) → [SecondLemmas/Part04](../../LemmasTwo/Part26/Part08/SecondLemmas/Part04.lean) |
 | AffineModels | 2 | [FieldTheory/Part05](Part05.lean) → [AffineModels/Part03](../AffineModels/Part03.lean) |
 | IrreducibleLayers | 2 | [Resolvent/Eigenvector](Resolvent/Eigenvector.lean) → [IrreducibleLayer/InertiaAtPlace](../../IrreducibleLayers/IrreducibleLayer/InertiaAtPlace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

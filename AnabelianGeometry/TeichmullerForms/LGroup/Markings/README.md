@@ -16,17 +16,47 @@ One exit from this directory is [RiemannExistence](RiemannExistence.lean), impor
 
 [Markings/RiemannExistence](RiemannExistence.lean) → [LGroup/SplitExtension](../SplitExtension.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RiemannExistence.lean](RiemannExistence.lean#L41) at line 41
+## Statement of `exists_integral_multiple`
 
-~~~lean
-theorem exists_places [Algebra.IsAlgebraic (RatFunc k) Ω] :
-~~~
+In this directory, [Markings.Points](Points.lean#L95) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Points.lean](Points.lean#L158) at line 158
+- $( x : \Omega )$
 
-~~~lean
-theorem LiesOver.exists_point {z : k} (h : LiesOver V (some z)) :
-~~~
+The conclusion is
+
+$$
+\exists p : k [ X ] , p \ne 0 \land \mathsf{IsIntegral} \thinspace k [ X ] \thinspace ( \mathsf{algebraMap} \thinspace k [ X ] \thinspace \Omega \thinspace p \cdot x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_integral_multiple
+    (x : Ω) :
+    ∃ p : k[X], p ≠ 0 ∧ IsIntegral k[X] (algebraMap k[X] Ω p * x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Places"]
+    m1["Points"]
+    m2["RiemannExistence"]
+    m3["Semilinear"]
+    m4["Inertia"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Markings.Places](Places.lean) · [Markings.Points](Points.lean) · [Markings.RiemannExistence](RiemannExistence.lean) · [Markings.Semilinear](Semilinear.lean) · [Line.Inertia](../Line/Inertia.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Line | 1 | [Markings/Points](Points.lean) → [Line/Inertia](../Line/Inertia.lean) |
 | Markings.lean | 1 | [Markings/Semilinear](Semilinear.lean) → [LGroup/Markings](../Markings.lean) |
 | SplitExtension.lean | 1 | [Markings/RiemannExistence](RiemannExistence.lean) → [LGroup/SplitExtension](../SplitExtension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

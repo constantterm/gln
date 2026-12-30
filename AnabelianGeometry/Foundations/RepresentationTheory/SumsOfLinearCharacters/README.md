@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [ProfiniteGroups/
 
 [SumsOfLinearCharacters/Main](Main.lean) → [SylowHomomorphism/Main](../../ProfiniteGroups/SylowHomomorphism/Main.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `ev_mul`
 
-~~~lean
-theorem freeT1_holds : PadicSections.G.FreeT1 := by
-~~~
+In this directory, [SumsOfLinearCharacters.AbelianGenericElement](AbelianGenericElement.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statements.lean](Statements.lean#L7) at line 7
+- $( \chi : \mathsf{AddChar} \thinspace ( \mathsf{Additive} \thinspace P ) \thinspace \mathbb{C} )$
 
-~~~lean
-def FreeT1 : Prop :=
-~~~
+- $( a \thinspace b : P )$
+
+The conclusion is
+
+$$
+\mathsf{ev} \thinspace \chi \thinspace ( a \cdot b ) = \mathsf{ev} \thinspace \chi \thinspace a \cdot \mathsf{ev} \thinspace \chi \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ev_mul
+    (χ : AddChar (Additive P) ℂ)
+    (a b : P) :
+    ev χ (a * b) = ev χ a * ev χ b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeightedEnumeration"]
+    m1["AbelianGenericElement"]
+    m2["CoefficientMatching"]
+    m3["FourierParseval"]
+    m4["AbelianCase"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SumsOfLinearCharacters.WeightedEnumeration](WeightedEnumeration.lean) · [SumsOfLinearCharacters.AbelianGenericElement](AbelianGenericElement.lean) · [SumsOfLinearCharacters.CoefficientMatching](CoefficientMatching.lean) · [SumsOfLinearCharacters.FourierParseval](FourierParseval.lean) · [SumsOfLinearCharacters.AbelianCase](AbelianCase.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GroupTheory | 3 | [SumsOfLinearCharacters/Statements](Statements.lean) → [MultisetsOfHomomorphisms/Main](../../GroupTheory/MultisetsOfHomomorphisms/Main.lean) |
 | FieldTheory | 1 | [SumsOfLinearCharacters/Statements](Statements.lean) → [TwistedCharacterData/Rationality](../../FieldTheory/TwistedCharacterData/Rationality.lean) |
 | GaloisCohomology | 1 | [SumsOfLinearCharacters/Statements](Statements.lean) → [KummerReadings/CommutingElementsKey](../../GaloisCohomology/KummerReadings/CommutingElementsKey.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

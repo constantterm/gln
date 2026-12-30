@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [SupercuspidalTestFunctions/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L5) at line 5
+## Statement of `sq_nn`
 
-~~~lean
-theorem splitFixedPlaceWhittakerAllFields_holds : SplitFixedPlaceWhittakerAllFields := by
-~~~
+In this directory, [SupercuspidalTestFunctions.IntegralsModuloCentre](IntegralsModuloCentre.lean#L148) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Existence.lean](Existence.lean#L113) at line 113
+- $( z : \mathbb{C} )$
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.splitFixedPlaceWhittakerOfProduct_holds {F k : Type} [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k] :
-~~~
+The conclusion is
+
+$$
+\exists r : \mathbb{R} , 0 \le r \land z \cdot \mathsf{conj} \thinspace z = r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sq_nn
+    (z : ℂ) :
+    ∃ r : ℝ, 0 ≤ r ∧ z * conj z = r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Periods"]
+    m1["IntegralsModuloCentre"]
+    m2["HaarIntegral"]
+    m3["PairingKirillovForms"]
+    m4["FiniteSumKernel"]
+    m5["CentralPeriod"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[SupercuspidalTestFunctions.Periods](Periods.lean) · [SupercuspidalTestFunctions.IntegralsModuloCentre](IntegralsModuloCentre.lean) · [SupercuspidalTestFunctions.HaarIntegral](HaarIntegral.lean) · [SupercuspidalTestFunctions.PairingKirillovForms](PairingKirillovForms.lean) · [SplitFlickerIntegrals.FiniteSumKernel](../../LFunctions/SplitFlickerIntegrals/FiniteSumKernel.lean) · [SchurOrthogonality.CentralPeriod](../SchurOrthogonality/CentralPeriod.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FormalDegree | 3 | [SupercuspidalTestFunctions/PairingKirillovForms](PairingKirillovForms.lean) → [FormalDegree/MatrixCoefficientIntegral](../FormalDegree/MatrixCoefficientIntegral.lean) |
 | SchurOrthogonality | 3 | [SupercuspidalTestFunctions/PairingSplits](PairingSplits.lean) → [SchurOrthogonality/InnerIntegrals](../SchurOrthogonality/InnerIntegrals.lean) |
 | AutomorphicForms | 2 | [SupercuspidalTestFunctions/PeriodMatrixCoefficient](PeriodMatrixCoefficient.lean) → [CentralCharacterLaws/SplitPlace](../../AutomorphicForms/CentralCharacterLaws/SplitPlace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

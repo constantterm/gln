@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Forms/Wronskians
 
 [Casimir/Main](Main.lean) → [Wronskians/Main](../Wronskians/Main.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L78) at line 78
+## Statement of `monomialExponent_inj`
 
-~~~lean
-theorem hasDuals : HasDuals := fun h pos => by
-~~~
+In this directory, [Casimir.MonomialMatrices](MonomialMatrices.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntegralBases.lean](IntegralBases.lean#L34) at line 34
+- $\lbrace e \thinspace f : \mathsf{Mono} \thinspace d \rbrace$
 
-~~~lean
-theorem exists_integral_orth (z : Hs) :
-~~~
+The conclusion is
+
+$$
+\mathsf{expo} \thinspace e = \mathsf{expo} \thinspace f \leftrightarrow e = f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem monomialExponent_inj
+    {e f : Mono d} :
+    expo e = expo f ↔ e = f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["MonomialMatrices"]
+    m2["Eigenvalues"]
+    m3["Polarisation"]
+    m4["TraceBound"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Casimir.Defs](Defs.lean) · [Casimir.MonomialMatrices](MonomialMatrices.lean) · [Casimir.Eigenvalues](Eigenvalues.lean) · [Casimir.Polarisation](Polarisation.lean) · [Casimir.TraceBound](TraceBound.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Stars | 2 | [Casimir/Main](Main.lean) → [Stars/SpanningCount](../Stars/SpanningCount.lean) |
 | Wronskians | 2 | [Casimir/Main](Main.lean) → [Wronskians/Main](../Wronskians/Main.lean) |
 | SteinbergForms | 1 | [Casimir/IntegralBases](IntegralBases.lean) → [Casimir/Defs](../../../../SteinbergForms/Frames/Wronskians/Casimir/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

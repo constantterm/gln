@@ -16,17 +16,49 @@ One exit from this directory is [Statement](Statement.lean), imported by [Bound/
 
 [SmallIndexReductions/Statement](Statement.lean) → [Window/Steps](../../../../../AnabelianGeometry/ProPReciprocityLaw/Bound/Window/Steps.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L12) at line 12
+## Statement of `val_chain_eq_length`
 
-~~~lean
-structure Fine {R : ℕ → Type} [∀ j, CommRing (R j)] (S : UltrafilterModuleSystem b R CoverAuxTypeFamily) (ρ : ∀ j, 𝓞 K →+* R j) (v : ∀ ι j, LengthPreservingMonotoneMap (W.L.T ι j) (S.T ι j)) (H n : ℕ → …
-~~~
+In this directory, [SmallIndexReductions.CurveAndBox](CurveAndBox.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L89) at line 89
+- $\lbrace j \thinspace k \rbrace$
 
-~~~lean
-theorem wg_of (hq : SmallIndexReductionStatement) (hw : FreePointLengthStatement) (hk : GeneralPointLengthStatement) : WgStmt := ⟨7, by
-~~~
+The conclusion is
+
+$$
+\mathsf{val} \thinspace ( \mathsf{chT} \thinspace S \thinspace c \thinspace \iota \thinspace j \thinspace k ) = \mathsf{lg} \thinspace ( c \thinspace j \thinspace k )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem val_chain_eq_length
+    {j k} :
+    val (chT S c ι j k) = lg (c j k)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["CurveAndBox"]
+    m2["GradedParts"]
+    m3["PairDistances"]
+    m4["Reduction"]
+    m5["Evaluation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[SmallIndexReductions.Statement](Statement.lean) · [SmallIndexReductions.CurveAndBox](CurveAndBox.lean) · [SmallIndexReductions.GradedParts](GradedParts.lean) · [SmallIndexReductions.PairDistances](PairDistances.lean) · [Window.Reduction](../../../../../AnabelianGeometry/ProPReciprocityLaw/Bound/Window/Reduction.lean) · [Window.Evaluation](../../../../../AnabelianGeometry/ProPReciprocityLaw/Bound/Window/Evaluation.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AnabelianGeometry | 4 | [SmallIndexReductions/Main](Main.lean) → [Window/Frame](../../../../../AnabelianGeometry/ProPReciprocityLaw/Bound/Window/Frame.lean) |
 | NumberFields | 2 | [SmallIndexReductions/Statement](Statement.lean) → [Window/IndicesBoundedByHeights](../../NumberFields/Window/IndicesBoundedByHeights.lean) |
 | Families | 1 | [SmallIndexReductions/GradedParts](GradedParts.lean) → [DegreeOnePoint/GradedSumOfCopies](../../Families/DegreeOnePoint/GradedSumOfCopies.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

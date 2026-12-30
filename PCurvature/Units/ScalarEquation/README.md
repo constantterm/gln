@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [PCurvature/Units
 
 [ScalarEquation/Main](Main.lean) → [Units/Main](../Main.lean) → [PCurvature/Main](../../Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `atInfty_derivative`
 
-~~~lean
-theorem geo_crystal {S : Sys F ι} (hS : S.Tame) :
-~~~
+In this directory, [ScalarEquation.Fuchs](Fuchs.lean#L83) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UniversalFamily.lean](UniversalFamily.lean#L59) at line 59
+- $( P : K [ X ] )$
 
-~~~lean
-theorem Cyclic.geo [Fact (p ≠ 2)] {S : Sys F (Fin k)} {W d a} (h : Cyclic S W d a) (D : Nodes p d.natDegree)
-~~~
+The conclusion is
+
+$$
+\mathsf{atInfty} \thinspace ( \mathsf{derivative} \thinspace P ) = \mathsf{single} \thinspace 1 \thinspace ( - 1 ) \cdot \mathsf{euler} \thinspace ( \mathsf{atInfty} \thinspace P )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem atInfty_derivative
+    (P : K[X]) :
+    atInfty (derivative P) = single 1 (-1) * euler (atInfty P)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LinearDescent"]
+    m1["Fuchs"]
+    m2["EulerOperator"]
+    m3["CyclicVector"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Basic.LinearDescent](../../Basic/LinearDescent.lean) · [ScalarEquation.Fuchs](Fuchs.lean) · [KatzTheorems.EulerOperator](../../KatzTheorems/EulerOperator.lean) · [ScalarEquation.CyclicVector](CyclicVector.lean)
 
 ## Files here
 
@@ -58,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [ScalarEquation/Main](Main.lean) → [Units/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

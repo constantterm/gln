@@ -16,17 +16,55 @@ One exit from this directory is [CramerRule](CramerRule.lean), imported by [Curv
 
 [AffineLemmas/CramerRule](CramerRule.lean) → [InAbelianSchemes/Main](../../Curves/InAbelianSchemes/Main.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CramerRule.lean](CramerRule.lean#L60) at line 60
+## Statement of `isUnit_integers_iff`
 
-~~~lean
-theorem lCramer_of : LCramer := by
-~~~
+In this directory, [AffineLemmas.ValuationRing](ValuationRing.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ModelBaseChange.lean](ModelBaseChange.lean#L40) at line 40
+- $\lbrace v : \mathsf{AbsoluteValue} \thinspace \mathsf{Qbar} \thinspace \mathbb{R} \rbrace$
 
-~~~lean
-theorem lBase_of : ModelBaseChange₂ := by
-~~~
+- $( u : \mathbf{N1} \thinspace v )$
+
+- $( a : \mathsf{integers} \thinspace v )$
+
+Here $\mathbf{N1}$ denotes `IsNonarchimedean`.
+
+The conclusion is
+
+$$
+\mathsf{IsUnit} \thinspace a \leftrightarrow \neg v \thinspace a \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isUnit_integers_iff
+    {v : AbsoluteValue Qbar ℝ}
+    (u : IsNonarchimedean v)
+    (a : integers v) :
+    IsUnit a ↔ ¬ v a < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["ValuationRing"]
+    m2["Main"]
+    m3["Moduli"]
+    m4["CramerRule"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[InAbelianSchemes.Statements](../../Curves/InAbelianSchemes/Statements.lean) · [AffineLemmas.ValuationRing](ValuationRing.lean) · [InAbelianSchemes.Main](../../Curves/InAbelianSchemes/Main.lean) · [MainTheorems.Moduli](../../Assembly/MainTheorems/Moduli.lean) · [AffineLemmas.CramerRule](CramerRule.lean)
 
 ## Files here
 
@@ -64,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Curves | 12 | [AffineLemmas/AffineBertini](AffineBertini.lean) → [InAbelianSchemes/Main](../../Curves/InAbelianSchemes/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

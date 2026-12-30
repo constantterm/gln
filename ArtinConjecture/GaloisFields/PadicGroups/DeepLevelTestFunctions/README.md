@@ -16,17 +16,55 @@ One exit from this directory is [FormalDegree](FormalDegree.lean), imported by [
 
 [DeepLevelTestFunctions/FormalDegree](FormalDegree.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FormalDegree.lean](FormalDegree.lean#L8) at line 8
+## Statement of `radius`
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.formalDegreeOfSupport_holds : ArtinGalois.EllipticWhittakerLocal.FormalDegreeOfSupport := by
-~~~
+In this directory, [DeepLevelTestFunctions.ColumnSupport](ColumnSupport.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConductorShift.lean](ConductorShift.lean#L125) at line 125
+- $\lbrace U : \mathsf{Set} \thinspace ( x . G \thinspace n ) \rbrace$
 
-~~~lean
-theorem comp_mul_right_mem_whittakerModel (σ : LocalCorrespondence.Irr x (m + 1)) (ψ : AddChar x.K Circle) {W : x.G (m + 1) → ℂ} (hW : W ∈ σ.Wh ψ)
-~~~
+- $( \mathsf{hU} : \mathsf{IsOpen} \thinspace U )$
+
+- $( \mathsf{h1} : ( 1 : x . G \thinspace n ) \in U )$
+
+The conclusion is
+
+$$
+\exists \varepsilon : \mathbb{R} , 0 \lt \varepsilon \land \forall k : x . G \thinspace n , \mathsf{Near} \thinspace k \thinspace \varepsilon \to k \in U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem radius
+    {U : Set (x.G n)}
+    (hU : IsOpen U)
+    (h1 : (1 : x.G n) ∈ U) :
+    ∃ ε : ℝ, 0 < ε ∧ ∀ k : x.G n, Near k ε → k ∈ U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LowerBlockSupport"]
+    m1["ColumnSupport"]
+    m2["LatticeAveraging"]
+    m3["MirabolicStep"]
+    m4["WhittakerModelStable"]
+    m5["ClosureUnderIntegrals"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[WhittakerInversion.LowerBlockSupport](../WhittakerInversion/LowerBlockSupport.lean) · [DeepLevelTestFunctions.ColumnSupport](ColumnSupport.lean) · [WhittakerFunctions.LatticeAveraging](../WhittakerFunctions/LatticeAveraging.lean) · [DeepLevelTestFunctions.MirabolicStep](MirabolicStep.lean) · [LatticeAverages.WhittakerModelStable](../../LFunctions/LatticeAverages/WhittakerModelStable.lean) · [WhittakerAverage.ClosureUnderIntegrals](../WhittakerAverage/ClosureUnderIntegrals.lean)
 
 ## Files here
 
@@ -70,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 2 | [DeepLevelTestFunctions/ConductorShift](ConductorShift.lean) → [RankinSelberg/SplitInertData](../../../SolubleLayers/AutomorphicForms/RankinSelberg/SplitInertData.lean) |
 | WhittakerAverage | 2 | [DeepLevelTestFunctions/ColumnSupport](ColumnSupport.lean) → [WhittakerAverage/ClosureUnderIntegrals](../WhittakerAverage/ClosureUnderIntegrals.lean) |
 | CompactInduction | 1 | [DeepLevelTestFunctions/ConductorShift](ConductorShift.lean) → [CompactInduction/WhittakerPiece](../CompactInduction/WhittakerPiece.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

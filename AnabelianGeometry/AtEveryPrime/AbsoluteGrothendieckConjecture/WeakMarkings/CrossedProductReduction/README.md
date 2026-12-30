@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [CrossedProductReduction/Main](Main.lean) → [WeakMarkings/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L45) at line 45
+## Statement of `weakHypothesesSuffice_of_local_section_atEveryPrime`
 
-~~~lean
-theorem weakHypothesesSuffice_of_local_section_atEveryPrime (hL : AbsoluteGrothendieck.WeakMarkings.U.CyclotomicNearOneOfManyCuspsAtEveryPrime p 1) : AbsoluteGrothendieck.WeakMarkings.WeakMarkingCharact…
-~~~
+In this directory, [CrossedProductReduction.Main](Main.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SetSectionData.lean](SetSectionData.lean#L34) at line 34
+- $( \mathsf{hL} : \mathbf{N1} . \mathsf{WeakMarkings} . U . \mathbf{N2} \thinspace p \thinspace 1 )$
 
-~~~lean
-theorem weak_marking_exists_inertia_action_atEveryPrime (hp : 2 ≤ p) (π : E →* Γ) (hΓ : IsOpen (Γ : Set (padicAbsGaloisGroup p))) (hπ : Continuous π)
-~~~
+Here $\mathbf{N1}$ denotes `AbsoluteGrothendieck`, $\mathbf{N2}$ denotes `CyclotomicNearOneOfManyCuspsAtEveryPrime`, $\mathbf{N3}$ denotes `WeakMarkingCharacterEqChiOnOpenAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathsf{WeakMarkings} . \mathbf{N3} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem weakHypothesesSuffice_of_local_section_atEveryPrime
+    (hL : AbsoluteGrothendieck.WeakMarkings.U.CyclotomicNearOneOfManyCuspsAtEveryPrime p 1) :
+    AbsoluteGrothendieck.WeakMarkings.WeakMarkingCharacterEqChiOnOpenAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SetSectionData"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>WeakMarkings.CrossedProductReduction.Main"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>WeakMarkings.CrossedProductReduction.Main"]
+    m3["CharacterStatements"]
+    m4["WeakMarkings.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CrossedProductReduction.SetSectionData](SetSectionData.lean) · [CrossedProductReduction.Main](Main.lean) · [CrossedProductReduction.Main](../../../../AbsoluteGrothendieckConjecture/WeakMarkings/CrossedProductReduction/Main.lean) · [CrossedProducts.CharacterStatements](../CrossedProducts/CharacterStatements.lean) · [WeakMarkings.Main](../Main.lean)
 
 ## Files here
 
@@ -56,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [CrossedProductReduction/Main](Main.lean) → [WeakMarkings/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

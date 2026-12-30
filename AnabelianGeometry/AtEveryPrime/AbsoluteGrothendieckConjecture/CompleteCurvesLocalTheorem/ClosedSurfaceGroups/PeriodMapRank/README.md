@@ -16,17 +16,57 @@ One exit from this directory is [Main](Main.lean), imported by [CompleteCurvesLo
 
 [PeriodMapRank/Main](Main.lean) → [ClosedSurfaceGroups/Main](../Main.lean) → … 6 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L59) at line 59
+## Statement of `r1_c_surj_atEveryPrime`
 
-~~~lean
-theorem r1_R1_atEveryPrime : R1_Of_atEveryPrime p := by
-~~~
+In this directory, [PeriodMapRank.WeightOneKernel](WeightOneKernel.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RankOneBlockMatrix.lean](RankOneBlockMatrix.lean#L15) at line 15
+- $\lbrace X : \mathbf{N1} \thinspace p \rbrace$
 
-~~~lean
-theorem r1_E_form_atEveryPrime (h : r1_In_atEveryPrime p) {X : CtxAtEveryPrime p} {M : ModAtEveryPrime X} (z : PtAtEveryPrime M) (x : z.G.CC) (hx : z.RepresentsMarkedClass₂ x) (hl : z.eta x ≠ 0)
-~~~
+- $( M : \mathbf{N2} \thinspace X )$
+
+- $( a : M . B )$
+
+Here $\mathbf{N1}$ denotes `CtxAtEveryPrime`, $\mathbf{N2}$ denotes `ModAtEveryPrime`.
+
+The conclusion is
+
+$$
+\exists v \in M . V , M . \mathsf{ab} \thinspace v = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem r1_c_surj_atEveryPrime
+    {X : CtxAtEveryPrime p}
+    (M : ModAtEveryPrime X)
+    (a : M.B) :
+    ∃ v ∈ M.V, M.ab v = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PairOfClosedGroup"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.CompleteCurves<br/>LocalTheorem.ClosedSurfaceGroups.PeriodMapRank.WeightOneKernel"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurves<br/>LocalTheorem.ClosedSurfaceGroups.PeriodMapRank.WeightOneKernel"]
+    m3["Notation"]
+    m4["IsotropicForms"]
+    m5["LevelCharacter"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ClosedSurfaceGroups.PairOfClosedGroup](../PairOfClosedGroup.lean) · [PeriodMapRank.WeightOneKernel](WeightOneKernel.lean) · [PeriodMapRank.WeightOneKernel](../../../../../AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/ClosedSurfaceGroups/PeriodMapRank/WeightOneKernel.lean) · [Statements.Notation](../TowerOfLevels/Statements/Notation.lean) · [PeriodMapRank.IsotropicForms](IsotropicForms.lean) · [PeriodMapRank.LevelCharacter](LevelCharacter.lean)
 
 ## Files here
 
@@ -75,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | HomologyCharacter | 3 | [PeriodMapRank/RankOneBlockMatrix](RankOneBlockMatrix.lean) → [AbelRelation/PeriodMapRank](../../../HomologyCharacter/ClosedSurfaceGroups/AbelRelation/PeriodMapRank.lean) |
 | Main.lean | 1 | [PeriodMapRank/Main](Main.lean) → [ClosedSurfaceGroups/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Points](Points.lean), imported by [ShtukaGraph/
 
 [Shtuka/Points](Points.lean) → [JointVariety/Main](../../ShtukaGraph/JointVariety/Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Points.lean](Points.lean#L137) at line 137
+## Statement of `exists_size`
 
-~~~lean
-theorem emb_leg₂ : x.emb (Sht.leg₂ L n ((Kbar L).incl Z)) = ulim _ fun i => (Kbar L).flow (B.ξ i) Z := by
-~~~
+In this directory, [Shtuka.Entropy](Entropy.lean#L100) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LowerBound.lean](LowerBound.lean#L159) at line 159
+- $( X : \mathsf{tame} \thinspace \mathsf{sharp} )$
 
-~~~lean
-theorem le_dim (sharp : ∀ j, (𝓕 j).IsSharp) {R} (𝓢 : 𝓚.smallness.Stable late (𝓚.ruler R)) (i : J) (same : ∀ C : Ω.Sub Unit, k C → ∃ C₀, (𝓕 i).k C₀ ∧ 𝓚.emb i C₀ = C) :
-~~~
+The conclusion is
+
+$$
+\exists s \ge 0 , \mathsf{Size} \thinspace X \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_size
+    (X : tame sharp) :
+    ∃ s ≥ 0, Size X s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Medians"]
+    m1["Entropy"]
+    m2["LowerBound"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Shtuka.Medians](Medians.lean) · [Shtuka.Entropy](Entropy.lean) · [Shtuka.LowerBound](LowerBound.lean) · [JointVariety.Main](../../ShtukaGraph/JointVariety/Main.lean)
 
 ## Files here
 
@@ -71,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Points | 2 | [Shtuka/Main](Main.lean) → [Points/IndependentCopies](../Points/IndependentCopies.lean) |
 | ShtukaGraph | 2 | [Shtuka/LowerBound](LowerBound.lean) → [JointVariety/Main](../../ShtukaGraph/JointVariety/Main.lean) |
 | MainTheorem | 1 | [Shtuka/Main](Main.lean) → [FibreSquare/UltrapowerPowers](../../MainTheorem/Model/FibreSquare/UltrapowerPowers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

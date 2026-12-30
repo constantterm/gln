@@ -16,17 +16,50 @@ One exit from this directory is [AdelicCoordinates](AdelicCoordinates.lean), imp
 
 [KroneckerKernel/AdelicCoordinates](AdelicCoordinates.lean) → [Conjugation/KernelClass](../../../Complexes/OrdinaryChains/Conjugation/KernelClass.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AdelicCoordinates.lean](AdelicCoordinates.lean#L103) at line 103
+## Statement of `mem_diagonalSubmodule`
 
-~~~lean
-theorem card_eq_symmetricSpace_dim [NumberField.IsTotallyComplex K] (r : Module.finrank ℚ E = 2) : Fintype.card ((Fin N × Fin N) × Fin d) = dimX K N := by
-~~~
+In this directory, [KroneckerKernel.CyclicPower](CyclicPower.lean#L81) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AbsoluteClass.lean](AbsoluteClass.lean#L18) at line 18
+- $\lbrace F : \mathsf{Submodule} \thinspace E \thinspace ( J_{0} \to E ) \rbrace$
 
-~~~lean
-theorem exists_abs [Nonempty J₀] (ch : (p : R) = 0) (odd : Odd p) {μ c c₀} (hc : (lin J P χ).IsCocycle (Fintype.card J) c) (sy : HasSymbol P μ c)
-~~~
+- $\lbrace v \rbrace$
+
+The conclusion is
+
+$$
+v \in \mathsf{dgF} \thinspace e \thinspace F \leftrightarrow \forall k , \mathsf{sl} \thinspace e \thinspace k \thinspace v \in F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_diagonalSubmodule
+    {F : Submodule E (J₀ → E)}
+    {v} :
+    v ∈ dgF e F ↔ ∀ k, sl e k v ∈ F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Distributions"]
+    m1["CyclicPower"]
+    m2["Action"]
+    m3["NormalFrame"]
+    m4["DiagonalVertices"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Basic.Distributions](../../../Complexes/KroneckerClass/Basic/Distributions.lean) · [KroneckerKernel.CyclicPower](CyclicPower.lean) · [Basic.Action](../../../Complexes/KroneckerClass/Basic/Action.lean) · [KroneckerKernel.NormalFrame](NormalFrame.lean) · [KroneckerKernel.DiagonalVertices](DiagonalVertices.lean)
 
 ## Files here
 
@@ -63,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbsoluteClassEquivariant.lean | 2 | [KroneckerKernel/AdelicCoordinates](AdelicCoordinates.lean) → [BrauerQuotient/AbsoluteClassEquivariant](../AbsoluteClassEquivariant.lean) |
 | KernelLeadingTerm.lean | 2 | [KroneckerKernel/AbsoluteClass](AbsoluteClass.lean) → [BrauerQuotient/KernelLeadingTerm](../KernelLeadingTerm.lean) |
 | Complexes | 1 | [KroneckerKernel/AdelicCoordinates](AdelicCoordinates.lean) → [Conjugation/KernelClass](../../../Complexes/OrdinaryChains/Conjugation/KernelClass.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

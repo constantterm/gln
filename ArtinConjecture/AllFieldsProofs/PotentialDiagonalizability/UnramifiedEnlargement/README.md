@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [RankInduction/Au
 
 [UnramifiedEnlargement/Main](Main.lean) → [AuxiliaryFieldConstruction/RootsOfUnity](../../RankInduction/AuxiliaryFieldConstruction/RootsOfUnity.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L112) at line 112
+## Statement of `le_unramifiedEnlargement`
 
-~~~lean
-theorem main (𝒦 : PField p) (π : PadicAlgCl p) (x : PadicHodge.Fl p)
-~~~
+In this directory, [UnramifiedEnlargement.Main](Main.lean#L83) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basis.lean](Basis.lean#L28) at line 28
+- $\lbrace M : \mathsf{PField} \thinspace p \rbrace$
 
-~~~lean
-theorem repr_adj (K : IntermediateField ℚ_[p] (PadicAlgCl p)) {N : ℕ} (hN : 0 < N) (hp : ¬ p ∣ N)
-~~~
+The conclusion is
+
+$$
+M \le \mathsf{ur} \thinspace M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_unramifiedEnlargement
+    {M : PField p} :
+    M ≤ ur M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basis"]
+    m1["Main"]
+    m2["Defs"]
+    m3["RootsOfUnity"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[UnramifiedEnlargement.Basis](Basis.lean) · [UnramifiedEnlargement.Main](Main.lean) · [AuxiliaryFieldConstruction.Defs](../../RankInduction/AuxiliaryFieldConstruction/Defs.lean) · [AuxiliaryFieldConstruction.RootsOfUnity](../../RankInduction/AuxiliaryFieldConstruction/RootsOfUnity.lean)
 
 ## Files here
 
@@ -54,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 1 | [UnramifiedEnlargement/Main](Main.lean) → [AuxiliaryFieldConstruction/RootsOfUnity](../../RankInduction/AuxiliaryFieldConstruction/RootsOfUnity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

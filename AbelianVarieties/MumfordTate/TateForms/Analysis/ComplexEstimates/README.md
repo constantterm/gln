@@ -16,17 +16,57 @@ One exit from this directory is [StripDecay](StripDecay.lean), imported by [Abel
 
 [ComplexEstimates/StripDecay](StripDecay.lean) → [ThetaSections/ProductDecay](../../AbelianVarieties/ThetaSections/ProductDecay.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [StripDecay.lean](StripDecay.lean#L312) at line 312
+## Statement of `isSymplectic_of_step_chain`
 
-~~~lean
-theorem strip_decay : ∃ C : ℝ, ∀ (G : ℂ → ℂ) (a R M : ℝ), Differentiable ℂ G → 1 ≤ R →
-~~~
+In this directory, [ComplexEstimates.PropagationOfSmallness](PropagationOfSmallness.lean#L192) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SmallFromZeros.lean](SmallFromZeros.lean#L14) at line 14
+- $\lbrace c : \mathbb{N} \to \mathsf{Mat} \thinspace \mathbb{R} \thinspace ( g + g ) \rbrace$
 
-~~~lean
-theorem tiny_of_zeros (W : Submodule ℚ (Ten ℚ J (g + g))) {k : Mat ℝ (g + g)} (hk : IsSymplecticMatrix k) :
-~~~
+- $( \mathsf{h0} : \mathbf{N1} \thinspace ( c \thinspace 0 ) )$
+
+- $( \mathsf{hc} : \forall i \lt m , \mathsf{Step} \thinspace W \thinspace r \thinspace ( c \thinspace i ) \thinspace ( c \thinspace ( i + 1 ) ) )$
+
+Here $\mathbf{N1}$ denotes `IsSymplecticMatrix`.
+
+The conclusion is
+
+$$
+\forall i \le m , \mathbf{N1} \thinspace ( c \thinspace i )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isSymplectic_of_step_chain
+    {c : ℕ → Mat ℝ (g + g)}
+    (h0 : IsSymplecticMatrix (c 0))
+    (hc : ∀ i < m, Step W r (c i) (c (i + 1))) :
+    ∀ i ≤ m, IsSymplecticMatrix (c i)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["JensenTwoConstants"]
+    m1["PropagationOfSmallness"]
+    m2["Existence"]
+    m3["StabiliserLogarithm"]
+    m4["SmallFromZeros"]
+    m5["Walk"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ComplexEstimates.JensenTwoConstants](JensenTwoConstants.lean) · [ComplexEstimates.PropagationOfSmallness](PropagationOfSmallness.lean) · [SymplecticFrames.Existence](../../RealGroups/SymplecticFrames/Existence.lean) · [MatrixExponential.StabiliserLogarithm](../../LieTheory/MatrixExponential/StabiliserLogarithm.lean) · [ComplexEstimates.SmallFromZeros](SmallFromZeros.lean) · [StabilizerOrbits.Walk](../../RealGroups/StabilizerOrbits/Walk.lean)
 
 ## Files here
 
@@ -60,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelianVarieties | 4 | [ComplexEstimates/StripDecay](StripDecay.lean) → [ThetaSections/ProductDecay](../../AbelianVarieties/ThetaSections/ProductDecay.lean) |
 | Heights | 2 | [ComplexEstimates/InterpolationBound](InterpolationBound.lean) → [AuxiliaryFunction/SiegelLemma](../../Heights/AuxiliaryFunction/SiegelLemma.lean) |
 | RealGroups | 2 | [ComplexEstimates/PropagationOfSmallness](PropagationOfSmallness.lean) → [StabilizerOrbits/Walk](../../RealGroups/StabilizerOrbits/Walk.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

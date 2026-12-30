@@ -16,17 +16,52 @@ One exit from this directory is [HilbertFunctor/PointBaseChange](HilbertFunctor/
 
 [HilbertFunctor/PointBaseChange](HilbertFunctor/PointBaseChange.lean) → [SiegelFamilySchemes/GotzmannNumber](../../../../Motives/AbelianVarieties/ClassicalResults/ModuliSpaces/SiegelFamilySchemes/GotzmannNumber.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HilbertFunctor/PointBaseChange.lean](HilbertFunctor/PointBaseChange.lean#L52) at line 52
+## Statement of `ker_phi`
 
-~~~lean
-theorem AlgebraicGeometry.HilbertFunctor.exists_point_I_eq_map
-~~~
+In this subtree, [HilbertFunctor.PointOfProjectivePieces](HilbertFunctor/PointOfProjectivePieces.lean#L1131) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HilbertFunctor/PointOfProjectivePieces.lean](HilbertFunctor/PointOfProjectivePieces.lean#L2001) at line 2001
+- $( p : \mathsf{MvPolynomial} \thinspace ( \mathsf{Fin} \thinspace ( n + 1 ) ) \thinspace K )$
 
-~~~lean
-theorem AlgebraicGeometry.HilbertFunctor.exists_point_I_eq_of_projective_piece_succ
-~~~
+- $( \mathsf{hp} : \mathsf{phi} \thinspace a \thinspace p = 0 )$
+
+The conclusion is
+
+$$
+\exists q , p = \mathsf{ell} \thinspace a \cdot q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ker_phi
+    (p : MvPolynomial (Fin (n + 1)) K)
+    (hp : phi a p = 0) :
+    ∃ q, p = ell a * q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GradedPieceBaseChange"]
+    m1["PointOfProjectivePieces"]
+    m2["OpenCommand"]
+    m3["Statements"]
+    m4["Representability"]
+    m5["GotzmannNumber"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[HilbertFunctor.GradedPieceBaseChange](HilbertFunctor/GradedPieceBaseChange.lean) · [HilbertFunctor.PointOfProjectivePieces](HilbertFunctor/PointOfProjectivePieces.lean) · [Proofs.OpenCommand](../../Proofs/OpenCommand.lean) · [Compatibility.Statements](../../../../ForMathlib/Compatibility/Statements.lean) · [HilbertFunctor.Representability](HilbertFunctor/Representability.lean) · [SiegelFamilySchemes.GotzmannNumber](../../../../Motives/AbelianVarieties/ClassicalResults/ModuliSpaces/SiegelFamilySchemes/GotzmannNumber.lean)
 
 ## Subdirectories
 
@@ -58,5 +93,3 @@ theorem AlgebraicGeometry.HilbertFunctor.exists_point_I_eq_of_projective_piece_s
 | Motives | 3 | [HilbertFunctor/PointBaseChange](HilbertFunctor/PointBaseChange.lean) → [SiegelFamilySchemes/GotzmannNumber](../../../../Motives/AbelianVarieties/ClassicalResults/ModuliSpaces/SiegelFamilySchemes/GotzmannNumber.lean) |
 | Functoriality | 2 | [PolarisedAbelianSchemes/ThetaModuliQuasiProjective](PolarisedAbelianSchemes/ThetaModuliQuasiProjective.lean) → [UnitaryShimuraModels/ModuliScheme](../../../../Functoriality/SmallRank/ModuliSpaces/UnitaryShimuraModels/ModuliScheme.lean) |
 | Algebra | 1 | [HilbertFunctor/GradedPieceBaseChange](HilbertFunctor/GradedPieceBaseChange.lean) → [MacaulayGrowth/HilbertFunctionOfMaximalGrowth](../Algebra/MacaulayGrowth/HilbertFunctionOfMaximalGrowth.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

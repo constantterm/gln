@@ -16,17 +16,45 @@ One exit from this directory is [TraceField](TraceField.lean), imported by [Font
 
 [Constituents/TraceField](TraceField.lean) → [Character/Constituents](../Constituents.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TraceField.lean](TraceField.lean#L57) at line 57
+## Statement of `absorbs_of_mem_range`
 
-~~~lean
-theorem AdicBase.IsScaled.isArithmetic_summand (scaled : B.IsScaled bad H w τ c T.τ)
-~~~
+In this directory, [Constituents.Count](Count.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BoundedRank.lean](BoundedRank.lean#L46) at line 46
+- $( h : \forall i \thinspace s , z \thinspace i \thinspace s \in Z . \mathsf{range} )$
 
-~~~lean
-theorem exists_card_le (integral : R.IsIntegral W) (balanced : R.IsBalanced) (stages : ∀ n, ∃ S : W.Stage, S.level ≤ L.kernel n)
-~~~
+The conclusion is
+
+$$
+\mathsf{Absorbs} \thinspace Z \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem absorbs_of_mem_range
+    (h : ∀ i s, z i s ∈ Z.range) :
+    Absorbs Z z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Hashing"]
+    m1["Count"]
+    m2["ShiftRemoval"]
+    m3["ReadingBox"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Traces.Hashing](../../Traces/Hashing.lean) · [Constituents.Count](Count.lean) · [Poles.ShiftRemoval](../../Traces/Poles/ShiftRemoval.lean) · [Constituents.ReadingBox](ReadingBox.lean)
 
 ## Files here
 
@@ -57,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Constituents.lean | 1 | [Constituents/TraceField](TraceField.lean) → [Character/Constituents](../Constituents.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [SuccessiveApproximation](SuccessiveApproximatio
 
 [TateSen/SuccessiveApproximation](SuccessiveApproximation.lean) → [DeRhamClasses/SplittingModule](../DeRhamClasses/SplittingModule.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SuccessiveApproximation.lean](SuccessiveApproximation.lean#L744) at line 744
+## Statement of `inert_iff`
 
-~~~lean
-theorem finAMain : ApproxInvariantsFiniteModPow p := approximate_invariants_finite_mod_prime_pow p (normalisedTracesExist_holds p) (dec0Main p)
-~~~
+In this directory, [TateSen.ResiduesAndInertia](ResiduesAndInertia.lean#L441) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BoundedBasis.lean](BoundedBasis.lean#L774) at line 774
+- $\lbrace g : \Gamma \thinspace p \rbrace$
 
-~~~lean
-theorem specB (p : ℕ) [Fact p.Prime] : FamilySpecializationWithUnitBall p := by
-~~~
+The conclusion is
+
+$$
+g \in \mathsf{inert} \thinspace p \leftrightarrow \mathsf{Deg} \thinspace g \thinspace 0 \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inert_iff
+    {g : Γ p} :
+    g ∈ inert p ↔ Deg g 0 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["ResiduesAndInertia"]
+    m2["UnramifiedCrystalline"]
+    m3["TateTheorem"]
+    m4["BoundedBasis"]
+    m5["SuccessiveApproximation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [TateSen.ResiduesAndInertia](ResiduesAndInertia.lean) · [AdmissibleRepresentations.UnramifiedCrystalline](../../../../Functoriality/SmallRank/PadicHodgeTheory/AdmissibleRepresentations/UnramifiedCrystalline.lean) · [PeriodRings.TateTheorem](../../../../Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/TateTheorem.lean) · [TateSen.BoundedBasis](BoundedBasis.lean) · [TateSen.SuccessiveApproximation](SuccessiveApproximation.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Periods | 4 | [TateSen/BoundedBasis](BoundedBasis.lean) → [Periods/Closedness](../Periods/Closedness.lean) |
 | DeRhamClasses | 3 | [TateSen/BoundedBasis](BoundedBasis.lean) → [DeRhamClasses/SplittingModule](../DeRhamClasses/SplittingModule.lean) |
 | DiagonalPoints | 3 | [TateSen/ResiduesAndInertia](ResiduesAndInertia.lean) → [DiagonalPoints/DeRhamRestriction](../DiagonalPoints/DeRhamRestriction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

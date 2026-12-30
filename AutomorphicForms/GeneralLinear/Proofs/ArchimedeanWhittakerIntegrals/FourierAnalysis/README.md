@@ -16,17 +16,46 @@ One exit from this directory is [MatrixTransform](MatrixTransform.lean), importe
 
 [FourierAnalysis/MatrixTransform](MatrixTransform.lean) → [MatrixFourierTransform/SchwartzContinuity](../../ArchimedeanModels/HarmonicAnalysis/MatrixFourierTransform/SchwartzContinuity.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [MatrixTransform.lean](MatrixTransform.lean#L42) at line 42
+## Statement of `main`
 
-~~~lean
-theorem main : St_rc → MatrixSchwartzFourierInversion := by
-~~~
+In this directory, [FourierAnalysis.Inversion](Inversion.lean#L110) gives the following theorem. Section variables and instances remain in scope.
 
-From [Inversion.lean](Inversion.lean#L110) at line 110
+Here $\mathbf{N1}$ denotes `St_rc`, $\mathbf{N2}$ denotes `PiSchwartzFourierInversion`.
 
-~~~lean
-theorem main : St_rc → PiSchwartzFourierInversion := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \to \mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem main :
+    St_rc → PiSchwartzFourierInversion
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TracePairing"]
+    m1["Inversion"]
+    m2["SchwartzAndHaar"]
+    m3["PartialFourierFubini"]
+    m4["SchwartzIntegrability"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[FourierAnalysis.TracePairing](TracePairing.lean) · [FourierAnalysis.Inversion](Inversion.lean) · [ArchimedeanWhittakerIntegrals.SchwartzAndHaar](../../../ArchimedeanWhittakerIntegrals/SchwartzAndHaar.lean) · [SchwartzFunctions.PartialFourierFubini](../../ArchimedeanRankinSelberg/SchwartzFunctions/PartialFourierFubini.lean) · [OrderOfZero.SchwartzIntegrability](../../ArchimedeanParameters/OrderOfZero/SchwartzIntegrability.lean)
 
 ## Files here
 
@@ -60,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanRankinSelberg | 3 | [FourierAnalysis/Inversion](Inversion.lean) → [SchwartzFunctions/PartialFourierFubini](../../ArchimedeanRankinSelberg/SchwartzFunctions/PartialFourierFubini.lean) |
 | ArchimedeanParameters | 1 | [FourierAnalysis/Inversion](Inversion.lean) → [OrderOfZero/SchwartzIntegrability](../../ArchimedeanParameters/OrderOfZero/SchwartzIntegrability.lean) |
 | JacquetFunctionals | 1 | [FourierAnalysis/OneVariableTransform](OneVariableTransform.lean) → [TateIntegrals/AdditiveKernel](../../JacquetFunctionals/TateIntegrals/AdditiveKernel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

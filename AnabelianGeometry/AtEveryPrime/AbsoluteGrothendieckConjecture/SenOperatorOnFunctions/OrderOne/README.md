@@ -16,17 +16,50 @@ One exit from this directory is [Invariance](Invariance.lean), imported by [SenO
 
 [OrderOne/Invariance](Invariance.lean) → [Assembly/Part01](../Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Invariance.lean](Invariance.lean#L12) at line 12
+## Statement of `tgt_inv_of_atEveryPrime`
 
-~~~lean
-theorem tgt_inv_of_atEveryPrime (hpolyDiffFiniteDim : PolyDifferenceFiniteDimAtEveryPrime p) (hWT : WeightVectorIsEigenvectorAtEveryPrime p) : InvarianceStepAtEveryPrime p := by
-~~~
+In this directory, [OrderOne.Invariance](Invariance.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FirstOrder.lean](FirstOrder.lean#L13) at line 13
+- $( \mathbf{N1} : \mathbf{N2} \thinspace p )$
 
-~~~lean
-theorem orderTwoFirstStep_of_frameExists_atEveryPrime (thetaBaseExists₂ : BaseStep₂AtEveryPrime p) (hLEI : DirectionalLeibnizRuleAtEveryPrime p) (hQF : BidegreeSpaceBasicPropertiesAtEveryPrime p) (hpoly…
-~~~
+- $( \mathsf{hWT} : \mathbf{N3} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `hpolyDiffFiniteDim`, $\mathbf{N2}$ denotes `PolyDifferenceFiniteDimAtEveryPrime`, $\mathbf{N3}$ denotes `WeightVectorIsEigenvectorAtEveryPrime`, $\mathbf{N4}$ denotes `InvarianceStepAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N4} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tgt_inv_of_atEveryPrime
+    (hpolyDiffFiniteDim : PolyDifferenceFiniteDimAtEveryPrime p)
+    (hWT : WeightVectorIsEigenvectorAtEveryPrime p) :
+    InvarianceStepAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>SenOperatorOnFunctions.OrderOne.Invariance"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>SenOperatorOnFunctions.OrderOne.Invariance"]
+    m2["InvarianceStatement"]
+    m3["Part01"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[OrderOne.Invariance](../../../../AbsoluteGrothendieckConjecture/SenOperatorOnFunctions/OrderOne/Invariance.lean) · [OrderOne.Invariance](Invariance.lean) · [SenOperatorOnFunctions.InvarianceStatement](../InvarianceStatement.lean) · [Assembly.Part01](../Assembly/Part01.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 3 | [OrderOne/Invariance](Invariance.lean) → [Assembly/Part01](../Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

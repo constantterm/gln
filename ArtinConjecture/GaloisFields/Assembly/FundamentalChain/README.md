@@ -16,17 +16,47 @@ One exit from this directory is [Eigenclass](Eigenclass.lean), imported by [Line
 
 [FundamentalChain/Eigenclass](Eigenclass.lean) → [Assembly/Automorphic](../../../SolubleLayers/LinearMethod/Assembly/Automorphic.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Eigenclass.lean](Eigenclass.lean#L4) at line 4
+## Statement of `translate_chain_one`
 
-~~~lean
-theorem ArtinGalois.FundamentalChainEigenclass.fundEigenJ_holds : ArtinGalois.FundamentalChainEigenclass.FundEigenJ := by
-~~~
+In this directory, [FundamentalChain.Realisation](Realisation.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Realisation.lean](Realisation.lean#L40) at line 40
+- $( f : \mathsf{ArtinSoluble} . L . \mathsf{Op} . \mathsf{Chain} \thinspace K \thinspace N )$
 
-~~~lean
-theorem ArtinGalois.FundamentalChainRealization.fundRealJ_holds : ArtinGalois.FundamentalChainRealization.FundRealJ := by
-~~~
+The conclusion is
+
+$$
+\mathsf{translateChain}_{2} \thinspace 1 \thinspace f = f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem translate_chain_one
+    (f : ArtinSoluble.L.Op.Chain K N) :
+    translateChain₂ 1 f = f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements.Fundamental<br/>Chain.Realisation"]
+    m1["Assembly.Fundamental<br/>Chain.Realisation"]
+    m2["Automorphic"]
+    m3["ConjugateNeat"]
+    m4["FundamentalEigenform"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[FundamentalChain.Realisation](../../Statements/FundamentalChain/Realisation.lean) · [FundamentalChain.Realisation](Realisation.lean) · [Assembly.Automorphic](../../../SolubleLayers/LinearMethod/Assembly/Automorphic.lean) · [LevelSubgroups.ConjugateNeat](../../Adeles/LevelSubgroups/ConjugateNeat.lean) · [Assembly.FundamentalEigenform](../../../SolubleLayers/Complements/LinearMethod/Assembly/FundamentalEigenform.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Topology | 9 | [FundamentalChain/SmallChain](SmallChain.lean) → [RelativeChains/Assembly](../../Topology/RelativeChains/Assembly.lean) |
 | SolubleLayers | 3 | [FundamentalChain/FineChain](FineChain.lean) → [CompactSupportClasses/AdaptedPartition](../../../SolubleLayers/AutomorphicForms/CompactSupportClasses/AdaptedPartition.lean) |
 | Lattices | 1 | [FundamentalChain/FineChain](FineChain.lean) → [ShortVectors/ShortLatticeVectorsNearPoint](../../Lattices/ShortVectors/ShortLatticeVectorsNearPoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

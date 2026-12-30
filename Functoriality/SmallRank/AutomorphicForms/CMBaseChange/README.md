@@ -16,17 +16,49 @@ One exit from this directory is [SphericalBaseChange](SphericalBaseChange.lean),
 
 [CMBaseChange/SphericalBaseChange](SphericalBaseChange.lean) → [Patching/RamifiedCharacter](../../GaloisRepresentations/Patching/RamifiedCharacter.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SphericalBaseChange.lean](SphericalBaseChange.lean#L123) at line 123
+## Statement of `gal_le_gal_iff`
 
-~~~lean
-theorem exB (H : LocalLanglandsInputs₂) (X : WeakBaseChangeExactness) : ExB := fun k _ _ b K _ _ h A A' uA uA' W => by
-~~~
+In this directory, [CMBaseChange.CyclicChains](CyclicChains.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InducedPowerSums.lean](InducedPowerSums.lean#L69) at line 69
+- $\lbrace E \thinspace K : \mathsf{Fld} \rbrace$
 
-~~~lean
-theorem induced_power_sum_bound {ι : Type} (V : Finset ι) (t : ι → Multiset ℂ) (m : ι → ℕ) (m0 : ∀ w ∈ V, 0 < m w)
-~~~
+The conclusion is
+
+$$
+\mathsf{Gal} \thinspace K \le \mathsf{Gal} \thinspace E \leftrightarrow E \le K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gal_le_gal_iff
+    {E K : Fld} :
+    Gal K ≤ Gal E ↔ E ≤ K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["CyclicChains"]
+    m2["Existence"]
+    m3["WeakInduction"]
+    m4["GammaFactorsOfSystems"]
+    m5["InductionAndBaseChange"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[CMBaseChange.Statement](Statement.lean) · [CMBaseChange.CyclicChains](CyclicChains.lean) · [QuadraticCMExtensions.Existence](../../NumberFields/QuadraticCMExtensions/Existence.lean) · [CMBaseChange.WeakInduction](WeakInduction.lean) · [CMBaseChange.GammaFactorsOfSystems](GammaFactorsOfSystems.lean) · [CMBaseChange.InductionAndBaseChange](InductionAndBaseChange.lean)
 
 ## Files here
 
@@ -93,5 +125,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EllipticCurves | 10 | [CMBaseChange/SplitPlaceInduction](SplitPlaceInduction.lean) → [RealJInvariant/QuadraticCharacter](../../EllipticCurves/RealJInvariant/QuadraticCharacter.lean) |
 | GaloisRepresentations | 10 | [CMBaseChange/SphericalBaseChange](SphericalBaseChange.lean) → [Patching/RamifiedCharacter](../../GaloisRepresentations/Patching/RamifiedCharacter.lean) |
 | ArtinConjecture | 8 | [CMBaseChange/CyclicChains](CyclicChains.lean) → [FlickerPeriods/StrongMultiplicityOne](../../../../ArtinConjecture/GaloisFields/AutomorphicForms/FlickerPeriods/StrongMultiplicityOne.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

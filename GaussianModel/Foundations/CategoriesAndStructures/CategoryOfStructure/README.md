@@ -16,17 +16,47 @@ One exit from this directory is [Code](Code.lean), imported by [Foundations/Cate
 
 [CategoryOfStructure/Code](Code.lean) → [CategoriesAndStructures/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Code.lean](Code.lean#L77) at line 77
+## Statement of `snd_mem_iff`
 
-~~~lean
-theorem exists_code {Z : Flow} {π : Primes Z} (c : Code L π) : ∃ (τ : Twists (Obj L) π.P) (W : Obj L) (A : Z → Subobject W),
-~~~
+In this directory, [CategoryOfStructure.ProductOfFamilies](ProductOfFamilies.lean#L76) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Axioms.lean](Axioms.lean#L120) at line 120
+- $\lbrace x \rbrace$
 
-~~~lean
-theorem exists_constant {r : ℝ} (p : 0 ≤ r) : ∃ (s : Shape) (X : Fam L s), hgt.size X = 0 ∧ rnk.size X = r := by
-~~~
+The conclusion is
+
+$$
+\mathsf{pull} . \mathsf{snd} \thinspace x \in \mathsf{prod} \thinspace \top \thinspace X \leftrightarrow x \in X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem snd_mem_iff
+    {x} :
+    pull .snd x ∈ prod ⊤ X ↔ x ∈ X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SymmetricFamilies"]
+    m1["ProductOfFamilies"]
+    m2["Monoidal"]
+    m3["RanksDegreesTorsion"]
+    m4["Abelian"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[CategoryOfStructure.SymmetricFamilies](SymmetricFamilies.lean) · [CategoryOfStructure.ProductOfFamilies](ProductOfFamilies.lean) · [CategoryOfStructure.Monoidal](Monoidal.lean) · [CategoryOfStructure.RanksDegreesTorsion](RanksDegreesTorsion.lean) · [CategoryOfStructure.Abelian](Abelian.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [CategoryOfStructure/Code](Code.lean) → [CategoriesAndStructures/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

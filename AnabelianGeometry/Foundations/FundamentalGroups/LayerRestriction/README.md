@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [FundamentalGroup
 
 [LayerRestriction/Main](Main.lean) → [GenericTower/Main](../GenericTower/Main.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `mem_twStab_iff`
 
-~~~lean
-theorem restriction_to_unramified_tower : RestrictionToUnramifiedTower := by
-~~~
+In this directory, [LayerRestriction.PlaceStabilizers](PlaceStabilizers.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Surjectivity.lean](Surjectivity.lean#L50) at line 50
+- $\lbrace S^{\prime} : \mathsf{Set} \thinspace ( \mathsf{HPlace} \thinspace k \thinspace L ) \rbrace$
 
-~~~lean
-theorem layerTowerAction_surjective (hL : layerTowerEq H) (hH : IsOpen (H : Set (towerGaloisGroup₂ k L A l S))) :
-~~~
+- $( W : \mathsf{towerPlace} \thinspace k \thinspace L \thinspace A \thinspace l \thinspace S^{\prime} )$
+
+$$
+( \sigma : \mathbf{N1}_{2} \thinspace k \thinspace L \thinspace A \thinspace l \thinspace S^{\prime} )
+$$
+
+Here $\mathbf{N1}$ denotes `towerGaloisGroup`.
+
+The conclusion is
+
+$$
+\sigma \in \mathsf{twStab} \thinspace W \leftrightarrow \forall a , \sigma \thinspace a \in W . 1 \leftrightarrow a \in W . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_twStab_iff
+    {S' : Set (HPlace k L)}
+    (W : towerPlace k L A l S')
+    (σ : towerGaloisGroup₂ k L A l S') :
+    σ ∈ twStab W ↔ ∀ a, σ a ∈ W.1 ↔ a ∈ W.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlaceCorrespondence"]
+    m1["PlaceStabilizers"]
+    m2["InertiaCorrespondence"]
+    m3["Kernel"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[LayerRestriction.PlaceCorrespondence](PlaceCorrespondence.lean) · [LayerRestriction.PlaceStabilizers](PlaceStabilizers.lean) · [LayerRestriction.InertiaCorrespondence](InertiaCorrespondence.lean) · [LayerRestriction.Kernel](Kernel.lean)
 
 ## Files here
 
@@ -69,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TowerPlaces | 2 | [LayerRestriction/Basic](Basic.lean) → [TowerPlaces/LayerTowerIsomorphism](../TowerPlaces/LayerTowerIsomorphism.lean) |
 | ChainFixers | 1 | [LayerRestriction/Basic](Basic.lean) → [ChainFixers/OpenAndFree](../ChainFixers/OpenAndFree.lean) |
 | GenericTower | 1 | [LayerRestriction/Main](Main.lean) → [GenericTower/Main](../GenericTower/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

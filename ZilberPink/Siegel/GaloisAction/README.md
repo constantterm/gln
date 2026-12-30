@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Heights/Canonica
 
 [GaloisAction/Main](Main.lean) → [CanonicalLifts/GaloisOfVojtaInequality](../../../Motives/AbelianVarieties/ClassicalResults/Heights/CanonicalLifts/GaloisOfVojtaInequality.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L14) at line 14
+## Statement of `exists_int_lift_torusProjection_eq_add`
 
-~~~lean
-theorem thetaCharacteristicShift_holds : ThetaCharacteristicShift := fun _ => ⟨th_shift, th_levels⟩
-~~~
+In this directory, [GaloisAction.FourierTrigonometricSeries](FourierTrigonometricSeries.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ThetaSeries.lean](ThetaSeries.lean#L156) at line 156
+- $( t : d \to \mathbb{R} )$
 
-~~~lean
-theorem datum (l1 : L1) {τ : Pt g} (h : τ ∈ siegel g) : Datum (J (Fin g) ℤ) chi (cx τ) (thC τ) := by
-~~~
+The conclusion is
+
+$$
+\exists m : d \to \mathbb{Z} , \mathsf{cr} \thinspace ( \mathsf{lf} \thinspace ( \mathsf{pr} \thinspace t ) ) = \mathsf{cr} \thinspace t + \mathsf{cz} \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_int_lift_torusProjection_eq_add
+    (t : d → ℝ) :
+    ∃ m : d → ℤ, cr (lf (pr t)) = cr t + cz m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Fourier<br/>TrigonometricSeries"]
+    m2["ThetaSeries"]
+    m3["Main"]
+    m4["BlockSum"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[GaloisAction.Basic](Basic.lean) · [GaloisAction.FourierTrigonometricSeries](FourierTrigonometricSeries.lean) · [GaloisAction.ThetaSeries](ThetaSeries.lean) · [PeriodMatrixEstimates.Main](../../SiegelEffective/PeriodMatrixEstimates/Main.lean) · [Markings.BlockSum](../../../AbelianVarieties/UniformBounds/Markings/BlockSum.lean)
 
 ## Files here
 
@@ -77,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 3 | [GaloisAction/Degree](Degree.lean) → [Assembly/Main](../Assembly/Main.lean) |
 | HeightBound | 3 | [GaloisAction/Part04](Part04.lean) → [GenericPoint/Geometry](../HeightBound/GenericPoint/Geometry.lean) |
 | GenusDoubling | 2 | [GaloisAction/ThetaSeries](ThetaSeries.lean) → [GenusDoubling/QuarticRelation](../GenusDoubling/QuarticRelation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

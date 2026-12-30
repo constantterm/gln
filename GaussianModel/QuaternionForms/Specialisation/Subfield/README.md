@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [QuaternionForms/
 
 [Subfield/Main](Main.lean) → [Cover/Completion](../../Cover/Completion.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L155) at line 155
+## Statement of `exists_quasi`
 
-~~~lean
-theorem adjoin_mono : Monotone (adjoin (L := L)) := (gi L).gc.monotone_l
-~~~
+In this directory, [Subfield.Field](Field.lean#L88) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Field.lean](Field.lean#L135) at line 135
+- $( h : a \in K )$
 
-~~~lean
-@[simp] theorem mem_bot : a ∈ (⊥ : ConstSubfield L) ↔ a ∈ consts L := by
-~~~
+The conclusion is
+
+$$
+\exists b \in K , a \cdot b \cdot a = a \land b \cdot a \cdot b = b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_quasi
+    (h : a ∈ K) :
+    ∃ b ∈ K, a * b * a = a ∧ b * a * b = b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Field"]
+    m2["Results"]
+    m3["GeneratedField"]
+    m4["Splitting"]
+    m5["Types"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Subfield.Defs](Defs.lean) · [Subfield.Field](Field.lean) · [GenericMaps.Results](../../ValuedField/GenericMaps/Results.lean) · [Subfield.GeneratedField](GeneratedField.lean) · [Subfield.Splitting](Splitting.lean) · [Place.Types](../Place/Types.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ValuedFieldLimits | 3 | [Subfield/Defs](Defs.lean) → [Laws/LawsDetermineValuation](../../ValuedFieldLimits/Laws/LawsDetermineValuation.lean) |
 | AllRanks | 1 | [Subfield/GeneratedField](GeneratedField.lean) → [Variety/Ultrapowers](../../../AllRanks/Variety/Ultrapowers.lean) |
 | Cover | 1 | [Subfield/Main](Main.lean) → [Cover/Completion](../../Cover/Completion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

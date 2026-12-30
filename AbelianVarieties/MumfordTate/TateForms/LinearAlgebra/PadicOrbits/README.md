@@ -16,17 +16,55 @@ One exit from this directory is [MaximalOrbit](MaximalOrbit.lean), imported by [
 
 [PadicOrbits/MaximalOrbit](MaximalOrbit.lean) → [PeriodBound/OrbitsAndPlaces](../../../../PadicPeriodBound/HeightLimitLattices/PeriodBound/OrbitsAndPlaces.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [MaximalOrbit.lean](MaximalOrbit.lean#L8) at line 8
+## Statement of `card_B`
 
-~~~lean
-theorem orbit_max {Γ I : Type} [Group Γ] [Fintype I] [DecidableEq I] {l : ℕ} (hl : l.Prime)
-~~~
+In a related module on the import path, [PeriodBound.OrbitsAndPlaces](../../../../PadicPeriodBound/HeightLimitLattices/PeriodBound/OrbitsAndPlaces.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OrbitLattice.lean](OrbitLattice.lean#L59) at line 59
+- $( L : \mathsf{Type} )$
 
-~~~lean
-theorem POrbit_lattice {Γ I : Type} [Fintype I] [DecidableEq I] (W : Γ → I → ℤ_[p]) {ρ : ℕ}
-~~~
+- $[ \mathsf{Field} \thinspace L ]$
+
+- $[ \mathsf{NumberField} \thinspace L ]$
+
+The conclusion is
+
+$$
+\mathsf{card} \thinspace ( B \thinspace L ) = \mathsf{Module} . \mathsf{finrank} \thinspace \mathbb{Q} \thinspace L
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem card_B
+    (L : Type)
+    [Field L]
+    [NumberField L] :
+    card (B L) = Module.finrank ℚ L
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MaximalOrbit"]
+    m1["OrbitsAndPlaces"]
+    m2["OrbitLattice"]
+    m3["Defs02"]
+    m4["GaloisAction"]
+    m5["UltraproductIsomorphisms"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m1
+    m5 --> m1
+```
+
+[PadicOrbits.MaximalOrbit](MaximalOrbit.lean) · [PeriodBound.OrbitsAndPlaces](../../../../PadicPeriodBound/HeightLimitLattices/PeriodBound/OrbitsAndPlaces.lean) · [PadicOrbits.OrbitLattice](OrbitLattice.lean) · [TensorPowers.Defs02](../TensorPowers/Defs02.lean) · [LevelData.GaloisAction](../../../../PadicPeriodBound/HeightLimitLattices/LevelData/GaloisAction.lean) · [LimitCones.UltraproductIsomorphisms](../../../../PadicPeriodBound/HeightLimitLattices/LimitCones/UltraproductIsomorphisms.lean)
 
 ## Files here
 
@@ -52,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PadicPeriodBound | 1 | [PadicOrbits/MaximalOrbit](MaximalOrbit.lean) → [PeriodBound/OrbitsAndPlaces](../../../../PadicPeriodBound/HeightLimitLattices/PeriodBound/OrbitsAndPlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

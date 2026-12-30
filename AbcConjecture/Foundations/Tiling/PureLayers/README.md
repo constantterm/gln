@@ -16,17 +16,47 @@ One exit from this directory is [LengthTransfer](LengthTransfer.lean), imported 
 
 [PureLayers/LengthTransfer](LengthTransfer.lean) → [Tiling/JoinLimit](../JoinLimit.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LengthTransfer.lean](LengthTransfer.lean#L32) at line 32
+## Statement of `layer_le`
 
-~~~lean
-theorem length_colSpan_eq_layerLen {ρ : LengthRealization r} (m : Model0 ρ) (ρ' : LengthRealization A.r) (v : Matrix σ ι ℤ) {x : ι → LeveledPartitionParty Bit}
-~~~
+In this directory, [PureLayers.Purity](Purity.lean#L133) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Limit.lean](Limit.lean#L101) at line 101
+- $( \beta \thinspace c : \mathbb{R} )$
 
-~~~lean
-theorem tendsto_of_value {V : ℝ → ℝ} (hf : Measurable f) (h₀ : ∀ β, 0 ≤ f β) (hm : ∀ β, f β ≤ m)
-~~~
+The conclusion is
+
+$$
+\mathsf{layer} \thinspace \rho \thinspace v \thinspace x \thinspace \beta_{0} \thinspace \beta \thinspace c \le \mathsf{plain} \thinspace \rho \thinspace \sigma \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem layer_le
+    (β c : ℝ) :
+    layer ρ v x β₀ β c ≤ plain ρ σ c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ColumnSums"]
+    m1["Purity"]
+    m2["ExponentialSums"]
+    m3["ModelAtZeroLaws"]
+    m4["LengthTransfer"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PureLayers.ColumnSums](ColumnSums.lean) · [PureLayers.Purity](Purity.lean) · [PureLayers.ExponentialSums](ExponentialSums.lean) · [Tiling.ModelAtZeroLaws](../ModelAtZeroLaws.lean) · [PureLayers.LengthTransfer](LengthTransfer.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | JoinLimit.lean | 2 | [PureLayers/LengthTransfer](LengthTransfer.lean) → [Tiling/JoinLimit](../JoinLimit.lean) |
 | ChainPartyFiltrations | 1 | [PureLayers/ColumnSums](ColumnSums.lean) → [ChainPartyFiltrations/Renaming](../ChainPartyFiltrations/Renaming.lean) |
 | ModelAtZeroLaws.lean | 1 | [PureLayers/ColumnSums](ColumnSums.lean) → [Tiling/ModelAtZeroLaws](../ModelAtZeroLaws.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [StrongMultiplicityOne](StrongMultiplicityOne.le
 
 [SatakeParameters/StrongMultiplicityOne](StrongMultiplicityOne.lean) → [ConductorBounds/StepBound](../../../SolubleLayers/AutomorphicForms/ConductorBounds/StepBound.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [StrongMultiplicityOne.lean](StrongMultiplicityOne.lean#L95) at line 95
+## Statement of `pair_zero`
 
-~~~lean
-theorem ArtinGalois.EN.strongMultiplicityOneReduction_holds : ArtinGalois.EN.StrongMultiplicityOneReduction := by
-~~~
+In this directory, [SatakeParameters.StrongMultiplicityOne](StrongMultiplicityOne.lean#L88) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NearEquivalence.lean](NearEquivalence.lean#L57) at line 57
+- $\lbrace b : \mathsf{Dat} \thinspace F \rbrace$
 
-~~~lean
-theorem ArtinGalois.ComparisonReductions.nNearPar_holds : ArtinGalois.ComparisonReductions.NNearPar := by
-~~~
+- $\lbrace c : \mathbb{C} \rbrace$
+
+- $( h : \mathsf{Pair} \thinspace 0 \thinspace b \thinspace c )$
+
+The conclusion is
+
+$$
+c = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pair_zero
+    {b : Dat F}
+    {c : ℂ}
+    (h : Pair 0 b c) :
+    c = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Propositions"]
+    m1["StrongMultiplicityOne"]
+    m2["StepBound"]
+    m3["Main"]
+    m4["BaseCase"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[LocalConstants.Propositions](../../Statements/LocalConstants/Propositions.lean) · [SatakeParameters.StrongMultiplicityOne](StrongMultiplicityOne.lean) · [ConductorBounds.StepBound](../../../SolubleLayers/AutomorphicForms/ConductorBounds/StepBound.lean) · [InductionBaseChange.Main](../../Assembly/InductionBaseChange/Main.lean) · [LocalParameters.BaseCase](../../Assembly/LocalParameters/BaseCase.lean)
 
 ## Files here
 
@@ -61,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 3 | [SatakeParameters/NearEquivalence](NearEquivalence.lean) → [ConductorBounds/StepBound](../../../SolubleLayers/AutomorphicForms/ConductorBounds/StepBound.lean) |
 | HeckeAlgebras | 1 | [SatakeParameters/StrongMultiplicityOne](StrongMultiplicityOne.lean) → [HeckeWords/Annihilator](../../HeckeAlgebras/HeckeWords/Annihilator.lean) |
 | WeakInduction | 1 | [SatakeParameters/StrongMultiplicityOne](StrongMultiplicityOne.lean) → [WeakInduction/BoundedData](../WeakInduction/BoundedData.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

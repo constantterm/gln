@@ -16,17 +16,58 @@ One exit from this directory is [Points](Points.lean), imported by [GaloisRepres
 
 [ConstantFieldExtension/Points](Points.lean) → [Chebotarev/Average](../../GaloisRepresentations/Chebotarev/Average.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Points.lean](Points.lean#L49) at line 49
+## Statement of `mem_range_algebraMap_of_forall_place`
 
-~~~lean
-theorem constantExtensionPoints_of_premises : E0 → PointsAreDegreeOnePlaces := by
-~~~
+In this directory, [ConstantFieldExtension.Points](Points.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntegralClosureSpan.lean](IntegralClosureSpan.lean#L99) at line 99
+- $[ \mathsf{Finite} \thinspace \mathsf{ka} ]$
 
-~~~lean
-theorem finite_integralClosure_place₂ (hF : B.IsFunField ka K) (x : P ka K) : Module.Finite x.1 (integralClosure x.1 E) := by
-~~~
+- $( \mathsf{hF} : B . \mathsf{IsFunField} \thinspace \mathsf{ka} \thinspace K )$
+
+- $\lbrace a : K \rbrace$
+
+- $( h : \forall V : P \thinspace \mathsf{ka} \thinspace K , a \in V . 1 )$
+
+The conclusion is
+
+$$
+a \in \mathsf{Set} . \mathsf{range} \thinspace ( \mathsf{algebraMap} \thinspace \mathsf{ka} \thinspace K )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_range_algebraMap_of_forall_place
+    [Finite ka]
+    (hF : B.IsFunField ka K)
+    {a : K}
+    (h : ∀ V : P ka K, a ∈ V.1) :
+    a ∈ Set.range (algebraMap ka K)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Existence"]
+    m1["Points"]
+    m2["PlaceDegreeDivides"]
+    m3["SumsInFreeVariables"]
+    m4["Average"]
+    m5["Part03"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ConstantFieldExtension.Existence](Existence.lean) · [ConstantFieldExtension.Points](Points.lean) · [ConstantFieldExtension.PlaceDegreeDivides](PlaceDegreeDivides.lean) · [BaseChange.SumsInFreeVariables](../../Statements/BaseChange/SumsInFreeVariables.lean) · [Chebotarev.Average](../../GaloisRepresentations/Chebotarev/Average.lean) · [BaseChange.Part03](../../Assembly/BaseChange/Part03.lean)
 
 ## Files here
 
@@ -69,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ModuleCounting | 2 | [ConstantFieldExtension/Existence](Existence.lean) → [ModuleCounting/SumClosureProperties](../ModuleCounting/SumClosureProperties.lean) |
 | Curves | 1 | [ConstantFieldExtension/Points](Points.lean) → [ConstantExtension/AffineRingBasis](../../Curves/ConstantExtension/AffineRingBasis.lean) |
 | NormMap | 1 | [ConstantFieldExtension/Existence](Existence.lean) → [NormMap/Part01](../NormMap/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

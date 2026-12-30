@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [InertiaAction/Ir
 
 [Translates/Main](Main.lean) → [Irreducibility/Assembly](../Assembly.lean) → … 17 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `padicInt_to_padicComplex_injective₂`
 
-~~~lean
-theorem s0_of (ta : TA) : S0 := by
-~~~
+In this directory, [Translates.TorsionPoints](TorsionPoints.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L8) at line 8
+- $\lbrace p : \mathbb{N} \rbrace$
 
-~~~lean
-theorem exists_finite_order_twist_trace_sum_ne_zero : ForallSurfaceGroupAutomorphisms fun p _ Q _ _ _ G => ∀ M ≤ G, (∀ d ∈ G, ∀ c ∈ M, d * c * d⁻¹ ∈ M) → ∀ (O : Subgroup Q) h (x : _ → O) (χ : O →* Surfa…
-~~~
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+The conclusion is
+
+$$
+\mathsf{Function} . \mathsf{Injective} \thinspace ( \mathsf{zC} \thinspace p )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem padicInt_to_padicComplex_injective₂
+    {p : ℕ}
+    [Fact p.Prime] :
+    Function.Injective (zC p)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AbelianQuotient.Main"]
+    m1["TorsionPoints"]
+    m2["Invariants.Main"]
+    m3["CyclotomicIntegers"]
+    m4["Part01"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AbelianQuotient.Main](../../../FrattiniDescent/AbelianQuotient/Main.lean) · [Translates.TorsionPoints](TorsionPoints.lean) · [Invariants.Main](../../../FrattiniDescent/Invariants/Main.lean) · [CharacterExtension.CyclotomicIntegers](../../../FrattiniDescent/CharacterExtension/CyclotomicIntegers.lean) · [Translates.Part01](Part01.lean)
 
 ## Files here
 
@@ -55,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly.lean | 1 | [Translates/Main](Main.lean) → [Irreducibility/Assembly](../Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

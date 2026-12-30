@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [ProPReciprocityL
 
 [Large/Main](Main.lean) → [Index/Main](../Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L90) at line 90
+## Statement of `traceless_eq_zero_iff`
 
-~~~lean
-theorem monodromyIsLarge_of {p : ℕ} [Fact p.Prime] (ι : ℂ ≃+* ℂ_[p]) (discriminant : DiscriminantBound)
-~~~
+In this directory, [Large.Envelope](Envelope.lean#L82) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Monodromy.lean](Monodromy.lean#L109) at line 109
+- $[ \mathsf{CharZero} \thinspace k ]$
 
-~~~lean
-theorem exists_realises {b M : ℕ} (hb : b ≠ 0) (kills : KillsDiscriminant b Γ) {I : Set (Fin (e + 1))}
-~~~
+- $\lbrace X : \mathsf{Mat} \thinspace r \thinspace k \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{traceless} \thinspace X = 0 \leftrightarrow \forall Y , \mathsf{Commute} \thinspace X \thinspace Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem traceless_eq_zero_iff
+    [CharZero k]
+    {X : Mat r k} :
+    traceless X = 0 ↔ ∀ Y, Commute X Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Germs"]
+    m1["Envelope"]
+    m2["Goursat"]
+    m3["Character"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Count.Germs](../../Count/Germs.lean) · [Large.Envelope](Envelope.lean) · [Large.Goursat](Goursat.lean) · [Large.Character](Character.lean)
 
 ## Files here
 
@@ -65,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | PrimeTwo | 2 | [Large/Monodromy](Monodromy.lean) → [TateModule/GeometricMonodromy](../../PrimeTwo/TateModule/GeometricMonodromy.lean) |
 | Main.lean | 1 | [Large/Main](Main.lean) → [Index/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

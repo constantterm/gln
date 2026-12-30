@@ -16,17 +16,45 @@ One exit from this directory is [Theorems](Theorems.lean), imported by [Quaterni
 
 [Refinement/Theorems](Theorems.lean) → [Cover/Disc](../Disc.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L10) at line 10
+## Statement of `exists_fine`
 
-~~~lean
-structure SeriesSpace.Coarse (T : SeriesSpace F) (S : Scaling F D') (π : ScaledHom D' D) (K : Profile D → RIdeal (𝒪 F)⟦X⟧) : Prop where
-~~~
+In this directory, [Refinement.FineKernels](FineKernels.lean#L65) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SymmetryBinomial.lean](SymmetryBinomial.lean#L185) at line 185
+- $( P )$
 
-~~~lean
-theorem SeriesSpace.Coarse.exists_preDisc {T : SeriesSpace F} {S : Scaling F D'} {π : ScaledHom D' D} {K} (h : T.Coarse S π K) :
-~~~
+The conclusion is
+
+$$
+\exists L , T . \mathsf{IsKernel} \thinspace L \land \mathsf{sub} \thinspace L = \mathsf{fine} \thinspace T \thinspace S \thinspace \pi \thinspace K \thinspace P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_fine
+    (P) :
+    ∃ L, T.IsKernel L ∧ sub L = fine T S π K P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["FineKernels"]
+    m2["TowerMeasure"]
+    m3["SymmetryBinomial"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Refinement.Defs](Defs.lean) · [Refinement.FineKernels](FineKernels.lean) · [Refinement.TowerMeasure](TowerMeasure.lean) · [Refinement.SymmetryBinomial](SymmetryBinomial.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Disc.lean | 1 | [Refinement/Theorems](Theorems.lean) → [Cover/Disc](../Disc.lean) |
 | Kernels.lean | 1 | [Refinement/Defs](Defs.lean) → [Cover/Kernels](../Kernels.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

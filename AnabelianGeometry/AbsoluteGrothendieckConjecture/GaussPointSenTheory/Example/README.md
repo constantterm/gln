@@ -16,11 +16,47 @@ One exit from this directory is [HodgeTateTwist](HodgeTateTwist.lean), imported 
 
 [Example/HodgeTateTwist](HodgeTateTwist.lean) → [Examples/Cocycles](../../RankOneSenTheory/AbelRelation/Examples/Cocycles.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HodgeTateTwist.lean](HodgeTateTwist.lean#L54) at line 54
+## Statement of `tateTwist_rank_two_sup_norm_ne_omega_mul_pow`
 
-~~~lean
-theorem tateTwist_rank_two_sup_norm_ne_omega_mul_pow (hp3 : 3 ≤ p) : SupAvoidsOmegaTimesPowersOfP p 1 0 (coordinateCharacterToPadicComplex p) := by
-~~~
+In this directory, [Example.HodgeTateTwist](HodgeTateTwist.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{hp3} : 3 \le p )$
+
+Here $\mathbf{N1}$ denotes `SupAvoidsOmegaTimesPowersOfP`, $\mathbf{N2}$ denotes `coordinateCharacterToPadicComplex`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p \thinspace 1 \thinspace 0 \thinspace ( \mathbf{N2} \thinspace p )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tateTwist_rank_two_sup_norm_ne_omega_mul_pow
+    (hp3 : 3 ≤ p) :
+    SupAvoidsOmegaTimesPowersOfP p 1 0 (coordinateCharacterToPadicComplex p)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["HodgeTateTwist"]
+    m2["NormAvoidance"]
+    m3["Cocycles"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Statements.Defs](../Statements/Defs.lean) · [Example.HodgeTateTwist](HodgeTateTwist.lean) · [KummerExtension.NormAvoidance](../../SingleWeightOne/KummerExtension/NormAvoidance.lean) · [Examples.Cocycles](../../RankOneSenTheory/AbelRelation/Examples/Cocycles.lean)
 
 ## Files here
 
@@ -46,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankOneSenTheory | 1 | [Example/HodgeTateTwist](HodgeTateTwist.lean) → [Examples/Cocycles](../../RankOneSenTheory/AbelRelation/Examples/Cocycles.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

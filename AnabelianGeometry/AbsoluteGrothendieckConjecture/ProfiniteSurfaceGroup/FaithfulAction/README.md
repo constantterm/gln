@@ -16,11 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [FaithfulAction/Main](Main.lean) → [ProfiniteSurfaceGroup/IntermediateTheorems](../IntermediateTheorems.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L44) at line 44
+## Statement of `faithfulActionStatement_of_intermediate`
 
-~~~lean
-theorem faithfulActionStatement_of_intermediate (hF : Fr_Cut) (hUp : Up_Cut) (hR : Rank_Cut) : FaithfulActionStatement p := by
-~~~
+In this directory, [FaithfulAction.Main](Main.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{hF} : \mathbf{N1} )$
+
+- $( \mathsf{hUp} : \mathbf{N2} )$
+
+- $( \mathsf{hR} : \mathbf{N3} )$
+
+Here $\mathbf{N1}$ denotes `Fr_Cut`, $\mathbf{N2}$ denotes `Up_Cut`, $\mathbf{N3}$ denotes `Rank_Cut`, $\mathbf{N4}$ denotes `FaithfulActionStatement`.
+
+The conclusion is
+
+$$
+\mathbf{N4} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem faithfulActionStatement_of_intermediate
+    (hF : Fr_Cut)
+    (hUp : Up_Cut)
+    (hR : Rank_Cut) :
+    FaithfulActionStatement p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["Main"]
+    m2["Basic"]
+    m3["IntermediateTheorems"]
+    m4["FaithfulAction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[ProfiniteSurfaceGroup.IntermediateStatements](../IntermediateStatements.lean) · [FaithfulAction.Main](Main.lean) · [KummerTheory.Basic](../../ProPCurveGroup/KummerTheory/Basic.lean) · [ProfiniteSurfaceGroup.IntermediateTheorems](../IntermediateTheorems.lean) · [MaximalProPQuotient.FaithfulAction](../../ProfiniteSurfaceGroupLocalTheorem/MaximalProPQuotient/FaithfulAction.lean)
 
 ## Files here
 
@@ -47,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | IntermediateTheorems.lean | 1 | [FaithfulAction/Main](Main.lean) → [ProfiniteSurfaceGroup/IntermediateTheorems](../IntermediateTheorems.lean) |
 | ProfiniteSurfaceGroupLocalTheorem | 1 | [FaithfulAction/Main](Main.lean) → [MaximalProPQuotient/FaithfulAction](../../ProfiniteSurfaceGroupLocalTheorem/MaximalProPQuotient/FaithfulAction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

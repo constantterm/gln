@@ -16,17 +16,50 @@ One exit from this directory is [VertexGroupPresentation/FiniteQuotientsDensity]
 
 [VertexGroupPresentation/FiniteQuotientsDensity](VertexGroupPresentation/FiniteQuotientsDensity.lean) → [SurfaceGroups/ProfiniteMaps](../ClosedProfiniteNodal/SurfaceGroups/ProfiniteMaps.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [VertexGroupPresentation/FiniteQuotientsDensity.lean](VertexGroupPresentation/FiniteQuotientsDensity.lean#L107) at line 107
+## Statement of `mem_procyclic_subtype_iff`
 
-~~~lean
-theorem map_eq_pow_of_mem_procyclic_pow_card {P : Type} [Group P] [Finite P] {f : D →* P} (hf : IsLocallyConstant f) {y w : D} {a : ℕ}
-~~~
+In this subtree, [TreeMatching.ProcyclicSubgroups](TreeMatching/ProcyclicSubgroups.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Theorems.lean](Theorems.lean#L40) at line 40
+- $\lbrace V : \mathsf{Subgroup} \thinspace F \rbrace$
 
-~~~lean
-theorem nodalTheoremProfinite_of_levelStatements (h1 : LevelTreeComparison.LevelTrees p) (h2 : LevelTreeComparison.OneCaseStatement p) (h3 : LevelTreeComparison.LevelKernelGroupsProperty p) (h4 : LevelT…
-~~~
+- $( a \thinspace b : V )$
+
+The conclusion is
+
+$$
+a \in \mathsf{Cyc} \thinspace b \leftrightarrow ( a : F ) \in \mathsf{Cyc} \thinspace ( b : F )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_procyclic_subtype_iff
+    {V : Subgroup F}
+    (a b : V) :
+    a ∈ Cyc b ↔ (a : F) ∈ Cyc (b : F)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["ProcyclicSubgroups"]
+    m2["GeneratorSystems"]
+    m3["TheoremFromChain"]
+    m4["LevelFields"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[NodalTheorem.IntermediateStatements](IntermediateStatements.lean) · [TreeMatching.ProcyclicSubgroups](TreeMatching/ProcyclicSubgroups.lean) · [GraphOfGroupsAssembly.GeneratorSystems](GraphOfGroupsAssembly/GeneratorSystems.lean) · [GraphOfGroupsAssembly.TheoremFromChain](GraphOfGroupsAssembly/TheoremFromChain.lean) · [LevelChain.LevelFields](LevelChain/LevelFields.lean)
 
 ## Subdirectories
 
@@ -82,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NodalDataProfiniteIntegers | 11 | [NodalTheorem/Main](Main.lean) → [Classification/Instances](../NodalDataProfiniteIntegers/Classification/Instances.lean) |
 | ProPGrothendieckConjecture | 2 | [NodalTheorem/Defs](Defs.lean) → [MarkedGroups/NormaliserDefs](../../ProPGrothendieckConjecture/MarkedGroups/NormaliserDefs.lean) |
 | ReciprocityLaw | 2 | [NodalTheorem/Statement](Statement.lean) → [Skeleta/LocalStatements](../../ReciprocityLaw/Degeneration/Skeleta/LocalStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [ClosedConstants](ClosedConstants.lean), importe
 
 [PadicCurves/ClosedConstants](ClosedConstants.lean) → [Layers/BaseChange](../../../ReciprocityLaw/Layers/BaseChange.lean) → [ReciprocityLaw/Main](../../../ReciprocityLaw/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ClosedConstants.lean](ClosedConstants.lean#L92) at line 92
+## Statement of `dsH.kb`
 
-~~~lean
-theorem openCurveGroupBaseChange_holds : OpenCurveGroupBaseChange := by
-~~~
+In this directory, [PadicCurves.CompositumValuations](CompositumValuations.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FixedFields.lean](FixedFields.lean#L102) at line 102
+- $\lbrace z : W \rbrace$
 
-~~~lean
-theorem auxiliary_statement_holds₅ : FaithfulOnAlgebraicNumbersTower := by
-~~~
+The conclusion is
+
+$$
+\mathsf{IsAlgebraic} \thinspace K \thinspace ( J \thinspace z ) \leftrightarrow \mathsf{IsAlgebraic} \thinspace \mathsf{K0} \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dsH.kb
+    {z : W} :
+    IsAlgebraic K (J z) ↔ IsAlgebraic K0 z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConstantExtension"]
+    m1["CompositumValuations"]
+    m2["FieldExtension"]
+    m3["RankOneValuation<br/>Statements"]
+    m4["DescentLevels"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Curves.ConstantExtension](../../CuspidalExtensions/Curves/ConstantExtension.lean) · [PadicCurves.CompositumValuations](CompositumValuations.lean) · [ConstantExtension.FieldExtension](../../AbsoluteGenusZero/ConstantExtension/FieldExtension.lean) · [Birational.RankOneValuationStatements](../RankOneValuationStatements.lean) · [PadicCurves.DescentLevels](DescentLevels.lean)
 
 ## Files here
 
@@ -71,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CurvesOverTowers | 6 | [PadicCurves/FixedFields](FixedFields.lean) → [CuspMatching/Image](../../CurvesOverTowers/CuspMatching/Image.lean) |
 | IrreducibleLayers | 1 | [PadicCurves/PadicEmbeddingValuation](PadicEmbeddingValuation.lean) → [Assembly/InertialAutomorphisms](../../IrreducibleLayers/InertiaAction/Assembly/InertialAutomorphisms.lean) |
 | ReciprocityLaw | 1 | [PadicCurves/ClosedConstants](ClosedConstants.lean) → [Layers/BaseChange](../../../ReciprocityLaw/Layers/BaseChange.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

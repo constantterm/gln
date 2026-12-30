@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [Statements/Spect
 
 [CuspidalSpectrum/Main](Main.lean) → [Spectrum/CuspidalSpectrum](../../Statements/Spectrum/CuspidalSpectrum.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L48) at line 48
+## Statement of `gen_sub`
 
-~~~lean
-theorem tempered (K : Type) [Field K] [NumberField K] (h : KunzeStein.Plain K) : Tempered K := cuspidal_vectors_tempered spectrum K h
-~~~
+In this directory, [CuspidalSpectrum.GeneratedSpace](GeneratedSpace.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HilbertSums.lean](HilbertSums.lean#L55) at line 55
+- $( \mathsf{hs} : \mathbf{N1} \thinspace \mu \thinspace \eta \thinspace U \thinspace J )$
 
-~~~lean
-theorem hilbert_sum_multiplicity_one : St_abs := by
-~~~
+- $\lbrace \varphi : G \thinspace k \thinspace n \to \mathbb{C} \rbrace$
+
+- $( h : \mathsf{IsL2Cusp} \thinspace \mu \thinspace \eta \thinspace \varphi )$
+
+Here $\mathbf{N1}$ denotes `IsCuspidalSpace`.
+
+The conclusion is
+
+$$
+\forall w \in \mathsf{gen} \thinspace \lbrace \varphi \rbrace , \mathsf{IsL2Cusp} \thinspace \mu \thinspace \eta \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gen_sub
+    (hs : IsCuspidalSpace μ η U J)
+    {φ : G k n → ℂ}
+    (h : IsL2Cusp μ η φ) :
+    ∀ w ∈ gen {φ}, IsL2Cusp μ η w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CentralCharacterTwist"]
+    m1["GeneratedSpace"]
+    m2["Main"]
+    m3["ClosedSubgroup"]
+    m4["CuspidalSpectrum"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[CuspidalSpectrum.CentralCharacterTwist](CentralCharacterTwist.lean) · [CuspidalSpectrum.GeneratedSpace](GeneratedSpace.lean) · [CuspidalSpectrum.Main](Main.lean) · [CuspidalSpectrum.ClosedSubgroup](ClosedSubgroup.lean) · [Spectrum.CuspidalSpectrum](../../Statements/Spectrum/CuspidalSpectrum.lean)
 
 ## Files here
 
@@ -69,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | BorelJacquet | 4 | [CuspidalSpectrum/Main](Main.lean) → [BorelJacquet/Main](../BorelJacquet/Main.lean) |
 | Statements | 1 | [CuspidalSpectrum/Main](Main.lean) → [Spectrum/CuspidalSpectrum](../../Statements/Spectrum/CuspidalSpectrum.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

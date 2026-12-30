@@ -16,17 +16,51 @@ One exit from this directory is [ClosedConditions](ClosedConditions.lean), impor
 
 [Representability/ClosedConditions](ClosedConditions.lean) → [Complexes/UltrapowerPolydisc](../Complexes/UltrapowerPolydisc.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ClosedConditions.lean](ClosedConditions.lean#L173) at line 173
+## Statement of `eq_one`
 
-~~~lean
-theorem le_ker [IsCNL B] (f : Ser O σ →ₐ[O] B) [IsLocalHom f] : ideal Φ ≤ RingHom.ker f ↔ Φ B f := ⟨h.of_le f, ideal_le f⟩
-~~~
+In this directory, [Representability.DeformationProblems](DeformationProblems.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DeformationProblems.lean](DeformationProblems.lean#L330) at line 330
+- $\lbrace g : \mathsf{El} \thinspace n \thinspace B \rbrace$
 
-~~~lean
-theorem block_mem {I : Ideal B} {P : Loc D.K n B} (h : ∀ a, P.co a ∈ I) {b} (le : b + 2 * D.b ≤ n) : ∀ a, (P.block D b).co a ∈ I
-~~~
+Here $\mathbf{N1}$ denotes `ElementCoordinate`.
+
+The conclusion is
+
+$$
+g = 1 \leftrightarrow \forall a : \mathbf{N1} \thinspace n , a . \mathsf{val} \thinspace g = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_one
+    {g : El n B} :
+    g = 1 ↔ ∀ a : ElementCoordinate n, a.val g = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClosedConditions"]
+    m1["DeformationProblems"]
+    m2["InductionDefs"]
+    m3["Lemmas"]
+    m4["Representability"]
+    m5["Cocycles"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Representability.ClosedConditions](ClosedConditions.lean) · [Representability.DeformationProblems](DeformationProblems.lean) · [RankInduction.InductionDefs](../InductionDefs.lean) · [Monodromy.Lemmas](../../../Monodromy/Lemmas.lean) · [RankInduction.Representability](../Representability.lean) · [GeneralPoints.Cocycles](../../Automorphy/CriticalPoints/GeneralPoints/Cocycles.lean)
 
 ## Files here
 
@@ -60,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Complexes | 1 | [Representability/ClosedConditions](ClosedConditions.lean) → [Complexes/UltrapowerPolydisc](../Complexes/UltrapowerPolydisc.lean) |
 | LocalAtP | 1 | [Representability/DeformationProblems](DeformationProblems.lean) → [ParallelSolutions/ChangeOfRings](../../LocalAtP/ParallelSolutions/ChangeOfRings.lean) |
 | Purity | 1 | [Representability/DeformationProblems](DeformationProblems.lean) → [HeckePoints/Factorisation](../Purity/HeckePoints/Factorisation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

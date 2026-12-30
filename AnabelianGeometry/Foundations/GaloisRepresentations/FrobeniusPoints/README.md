@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [GaloisRepresenta
 
 [FrobeniusPoints/Main](Main.lean) → [Purity/MainTheorems](../Purity/MainTheorems.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L87) at line 87
+## Statement of `smooth`
 
-~~~lean
-theorem pts_holds : Pts := by
-~~~
+In this directory, [FrobeniusPoints.Main](Main.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConjugatePoints.lean](ConjugatePoints.lean#L79) at line 79
+- $[ \mathsf{PerfectField} \thinspace \mathsf{ka} ]$
 
-~~~lean
-theorem ev [Finite ka] {a : A} (hN : Nice ka A a) {n} {z : A →ₐ[ka] kb} (hz : z a ≠ 0) {g} {R : LadicGaloisSystem l A} (hg : Frb z n g) (hR : R.Unr kb ka a) :
-~~~
+- $[ \mathsf{Algebra} . \mathsf{FiniteType} \thinspace \mathsf{ka} \thinspace A ]$
+
+The conclusion is
+
+$$
+\exists a : A , a \ne 0 \land \forall b , \mathsf{Algebra} . \mathsf{Smooth} \thinspace \mathsf{ka} \thinspace ( \mathsf{Localization} . \mathsf{Away} \thinspace ( a \cdot b ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem smooth
+    [PerfectField ka]
+    [Algebra.FiniteType ka A] :
+    ∃ a : A, a ≠ 0 ∧ ∀ b, Algebra.Smooth ka (Localization.Away (a * b))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConjugatePoints"]
+    m1["FrobeniusPoints.Main"]
+    m2["Fibration.Main"]
+    m3["FiniteNormalization.Main"]
+    m4["MainTheorems"]
+    m5["HigherDimensional"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FrobeniusPoints.ConjugatePoints](ConjugatePoints.lean) · [FrobeniusPoints.Main](Main.lean) · [Fibration.Main](../../FieldTheory/Fibration/Main.lean) · [FiniteNormalization.Main](../../Algebra/FiniteNormalization/Main.lean) · [Purity.MainTheorems](../Purity/MainTheorems.lean) · [UnramifiedCorrespondence.HigherDimensional](../../Assembly/UnramifiedCorrespondence/HigherDimensional.lean)
 
 ## Files here
 
@@ -61,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Chebotarev | 2 | [FrobeniusPoints/Main](Main.lean) → [Chebotarev/ArtinCharacters](../Chebotarev/ArtinCharacters.lean) |
 | FundamentalGroups | 1 | [FrobeniusPoints/ConjugatePoints](ConjugatePoints.lean) → [FiniteGeneration/Main](../../FundamentalGroups/FiniteGeneration/Main.lean) |
 | Purity | 1 | [FrobeniusPoints/Main](Main.lean) → [Purity/MainTheorems](../Purity/MainTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

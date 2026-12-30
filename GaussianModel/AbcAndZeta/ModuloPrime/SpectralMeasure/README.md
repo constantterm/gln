@@ -16,17 +16,46 @@ One exit from this directory is [Vector](Vector.lean), imported by [Lift/Adelic/
 
 [SpectralMeasure/Vector](Vector.lean) → [Adelic/ReductionModuloPrime](../../Lift/Adelic/ReductionModuloPrime.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Vector.lean](Vector.lean#L109) at line 109
+## Statement of `exists_spectralMeasure`
 
-~~~lean
-theorem piFiltration_comp_eq_of_eq_mul [DecidableEq σ] (hE : Uniform E)
-~~~
+In this directory, [SpectralMeasure.Main](Main.lean#L17) gives the following theorem. Section variables and instances remain in scope.
 
-From [JetCurve.lean](JetCurve.lean#L386) at line 386
+Here $\mathbf{N1}$ denotes `SpectralMeasure`.
 
-~~~lean
-theorem le_inner_familyAt_harderNarasimhanFibre [NeZero n]
-~~~
+The conclusion is
+
+$$
+\exists S : \mathbf{N1} \thinspace W \thinspace p , S . \mathsf{scale} = h
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_spectralMeasure :
+    ∃ S : SpectralMeasure W p, S.scale = h
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Main"]
+    m2["CharactersOverArc"]
+    m3["ReductionModuloPrime"]
+    m4["Reading"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[SpectralMeasure.Defs](Defs.lean) · [SpectralMeasure.Main](Main.lean) · [Arc.CharactersOverArc](../Arc/CharactersOverArc.lean) · [Adelic.ReductionModuloPrime](../../Lift/Adelic/ReductionModuloPrime.lean) · [Fibre.Reading](../../../../Reciprocity/FontaineMazur/Heights/Fibre/Reading.lean)
 
 ## Subdirectories
 
@@ -67,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Lift | 6 | [SpectralMeasure/JetCurve](JetCurve.lean) → [Adelic/ReductionModuloPrime](../../Lift/Adelic/ReductionModuloPrime.lean) |
 | WittVanishing | 4 | [Orbit/Scalars](Orbit/Scalars.lean) → [WittAction/BlockSplitting](../../WittVanishing/JetDuality/WittAction/BlockSplitting.lean) |
 | Reciprocity | 2 | [SpectralMeasure/JetCurve](JetCurve.lean) → [Fibre/Reading](../../../../Reciprocity/FontaineMazur/Heights/Fibre/Reading.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

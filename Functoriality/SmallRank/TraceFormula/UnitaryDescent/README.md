@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Unitary
 
 [UnitaryDescent/Main](Main.lean) → [UnitaryBaseChange/DefiniteUnitaryGroups](../../Assembly/UnitaryBaseChange/DefiniteUnitaryGroups.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `dec`
 
-~~~lean
-theorem abstract_descent : AbstractDescentMultiplicity := UnitaryDescentAscent.down_of UnitaryDescentAscent.core proj UnitaryDescentAscent.lev' UnitaryDescentAscent.iso' (UnitaryDescentAscent.descentFir…
-~~~
+In this directory, [UnitaryDescent.LocalData](LocalData.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IsotypicTrace.lean](IsotypicTrace.lean#L314) at line 314
+- $( g )$
 
-~~~lean
-theorem descentFirstClause_of (smallLevelFixedVectors_holds : SmallLevelFixedVectors) (secondAscentHypothesis : FX) (iwahoriTraceNonvanishing_holds : IwahoriTraceNonvanishing) : DescentFirstClause := fu…
-~~~
+The conclusion is
+
+$$
+\exists c , p \thinspace c = 1 \land g = i \thinspace ( p \thinspace g ) \cdot c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dec
+    (g) :
+    ∃ c, p c = 1 ∧ g = i (p g) * c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InertExponentBound"]
+    m1["LocalData"]
+    m2["IsotypicTrace"]
+    m3["Generalised<br/>EigenspaceDimension"]
+    m4["LevelsAndSemigroups"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[UnitaryAscent.InertExponentBound](../UnitaryAscent/InertExponentBound.lean) · [UnitaryDescent.LocalData](LocalData.lean) · [UnitaryDescent.IsotypicTrace](IsotypicTrace.lean) · [UnitaryDescent.GeneralisedEigenspaceDimension](GeneralisedEigenspaceDimension.lean) · [UnitaryDescent.LevelsAndSemigroups](LevelsAndSemigroups.lean)
 
 ## Files here
 
@@ -71,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | UnitaryAscent | 5 | [UnitaryDescent/FixedVectors](FixedVectors.lean) → [UnitaryAscent/Main](../UnitaryAscent/Main.lean) |
 | EigenspaceSeparation | 3 | [UnitaryDescent/GeneralisedEigenspaceDimension](GeneralisedEigenspaceDimension.lean) → [EigenspaceSeparation/PrincipalSeries](../EigenspaceSeparation/PrincipalSeries.lean) |
 | Reciprocity | 3 | [UnitaryDescent/GeneralisedEigenspaceDimension](GeneralisedEigenspaceDimension.lean) → [NonPolarizable/ScalarUnitaryEmbedding](../../../../Reciprocity/RegularWeight/AutomorphicForms/NonPolarizable/ScalarUnitaryEmbedding.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

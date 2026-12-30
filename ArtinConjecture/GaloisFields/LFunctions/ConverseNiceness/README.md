@@ -16,17 +16,55 @@ One exit from this directory is [EulerProducts](EulerProducts.lean), imported by
 
 [ConverseNiceness/EulerProducts](EulerProducts.lean) → [Layers/Assembly](../../../SolubleLayers/Main/Layers/Assembly.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EulerProducts.lean](EulerProducts.lean#L165) at line 165
+## Statement of `ram_of`
 
-~~~lean
-theorem ArtinGaloisProofs.ConverseTheoremNiceness.eulerProductExtension_holds : ArtinGaloisProofs.ConverseTheoremNiceness.EulerProductExtension := by
-~~~
+In this directory, [ConverseNiceness.FactorComparison](FactorComparison.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L5) at line 5
+- $\lbrace x : \mathbf{N1} . \mathsf{Pt} \rbrace$
 
-~~~lean
-theorem ArtinGalois.ConditionalReductions.nNiceK_holds : ArtinGalois.ConditionalReductions.NNiceK := by
-~~~
+- $( \varphi : \mathbf{N1} . \mathsf{Par} \thinspace x )$
+
+- $( h : \forall s , \mathbf{N2} . \mathsf{Loc} . \mathbf{N3} \thinspace \varphi \thinspace s = 1 )$
+
+Here $\mathbf{N1}$ denotes `WeilDeligneTheory`, $\mathbf{N2}$ denotes `SymmetricPowerDeduction`, $\mathbf{N3}$ denotes `ParameterLFactorInv`, $\mathbf{N4}$ denotes `IsUnramifiedIrreducible`.
+
+The conclusion is
+
+$$
+\forall a \in \varphi , \neg \mathbf{N1} . \mathbf{N4} \thinspace a . 1 . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ram_of
+    {x : WeilDeligneTheory.Pt}
+    (φ : WeilDeligneTheory.Par x)
+    (h : ∀ s, SymmetricPowerDeduction.Loc.ParameterLFactorInv φ s = 1) :
+    ∀ a ∈ φ, ¬ WeilDeligneTheory.IsUnramifiedIrreducible a.1.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PhragmenLindelof"]
+    m1["FactorComparison"]
+    m2["Contragredient"]
+    m3["ArchimedeanComparison"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ConverseNiceness.PhragmenLindelof](PhragmenLindelof.lean) · [ConverseNiceness.FactorComparison](FactorComparison.lean) · [CompletedLFunctions.Contragredient](../../../../Functoriality/Statements/LFunctions/CompletedLFunctions/Contragredient.lean) · [CompletedLFunctions.ArchimedeanComparison](../../../../Functoriality/Statements/LFunctions/CompletedLFunctions/ArchimedeanComparison.lean) · [ConverseNiceness.Main](Main.lean)
 
 ## Files here
 
@@ -64,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 3 | [ConverseNiceness/EulerProducts](EulerProducts.lean) → [Layers/Assembly](../../../SolubleLayers/Main/Layers/Assembly.lean) |
 | ConverseTwist | 1 | [ConverseNiceness/Defs](Defs.lean) → [ConverseTwist/EulerFactorRoots](../ConverseTwist/EulerFactorRoots.lean) |
 | Statements | 1 | [ConverseNiceness/Defs](Defs.lean) → [ConditionalStatements/ConverseTheoremNiceness](../../Statements/ConditionalStatements/ConverseTheoremNiceness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

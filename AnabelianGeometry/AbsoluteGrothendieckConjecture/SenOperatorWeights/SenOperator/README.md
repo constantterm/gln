@@ -16,17 +16,51 @@ One exit from this directory is [JetsAtIdentity](JetsAtIdentity.lean), imported 
 
 [SenOperator/JetsAtIdentity](JetsAtIdentity.lean) → [SenOperator/SenMatrix](../../ClosedGroupsModuloCusps/SenOperator/SenMatrix.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [JetsAtIdentity.lean](JetsAtIdentity.lean#L37) at line 37
+## Statement of `radius_pos_and_lt_one`
 
-~~~lean
-theorem coeff_senOperator_jet_at_one (hS : Sen p act N U T) {H : Subgroup (padicInertiaSubgroup p)} (hH : IsOpen (H : Set (padicInertiaSubgroup p)))
-~~~
+In this directory, [SenOperator.Basic](Basic.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L107) at line 107
+- $( k : \mathbb{N} )$
 
-~~~lean
-theorem sen_res (hS : Sen p act N U T) : Sen p (restrictToOpenSubgroup act G hG hle) N U T := by
-~~~
+Here $\mathbf{N1}$ denotes `torsionPointRadius`.
+
+The conclusion is
+
+$$
+0 \lt \mathbf{N1} \thinspace p \thinspace k \land \mathbf{N1} \thinspace p \thinspace k \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem radius_pos_and_lt_one
+    (k : ℕ) :
+    0 < torsionPointRadius p k ∧ torsionPointRadius p k < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SenMatrixExistence"]
+    m1["Basic"]
+    m2["TrivialModule"]
+    m3["RestrictedAction"]
+    m4["BoundedQuotient"]
+    m5["OpenSubgroupModule"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SenOperator.SenMatrixExistence](SenMatrixExistence.lean) · [SenOperator.Basic](Basic.lean) · [SenOperator.TrivialModule](../../HodgeTateWeights/SenOperator/TrivialModule.lean) · [PointExistence.RestrictedAction](../../SenDataSplitting/PointExistence/RestrictedAction.lean) · [SenOperator.BoundedQuotient](BoundedQuotient.lean) · [Abelianisation.OpenSubgroupModule](../../MetabelianJets/SenOperatorWeights/Abelianisation/OpenSubgroupModule.lean)
 
 ## Files here
 
@@ -71,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MetabelianJets | 4 | [SenOperator/Basic](Basic.lean) → [Abelianisation/OpenSubgroupModule](../../MetabelianJets/SenOperatorWeights/Abelianisation/OpenSubgroupModule.lean) |
 | ConjugationAction | 2 | [SenOperator/Basic](Basic.lean) → [ConjugationAction/Main](../ConjugationAction/Main.lean) |
 | Main.lean | 2 | [SenOperator/Functoriality](Functoriality.lean) → [SenOperatorWeights/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

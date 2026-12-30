@@ -16,17 +16,52 @@ One exit from this directory is [Integrability](Integrability.lean), imported by
 
 [ZetaIntegral/Integrability](Integrability.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Integrability.lean](Integrability.lean#L12) at line 12
+## Statement of `unitOfMatrix_val₃`
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.AllIdeleLogNormProperties → ReductionTheory.ReductionTheoryDef5 → MatrixZetaIntegrals.St_I → AdelicAnalysis.St_cmp → NumberFieldPlaces.St_q1 → Godem…
-~~~
+In this directory, [ZetaIntegral.OnePlace](OnePlace.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Holomorphy.lean](Holomorphy.lean#L31) at line 31
+- $\lbrace x : \mathsf{Mx} \thinspace n \thinspace K \rbrace$
 
-~~~lean
-theorem main : MatrixZetaIntegrals.St_P → DeepCharacters.St_ent → MatrixZetaIntegrals.St_mc → ReductionTheory.ReductionTheoryDef5 → AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → NumberFieldPlaces.St_q…
-~~~
+- $( h : \mathsf{IsUnit} \thinspace ( \mathsf{of} \thinspace x ) )$
+
+The conclusion is
+
+$$
+( \mathsf{uf} \thinspace x ) . \mathsf{val} = \mathsf{of} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unitOfMatrix_val₃
+    {x : Mx n K}
+    (h : IsUnit (of x)) :
+    (uf x).val = of x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HaarMeasureMatrices"]
+    m1["OnePlace"]
+    m2["ModuliAndShifts"]
+    m3["CongruenceSubgroup"]
+    m4["LocalConstancy"]
+    m5["CosetSurjectivity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ZetaIntegral.HaarMeasureMatrices](HaarMeasureMatrices.lean) · [ZetaIntegral.OnePlace](OnePlace.lean) · [LocalZetaFunction.ModuliAndShifts](../../../LocalZetaFunction/ModuliAndShifts.lean) · [LocalGroups.CongruenceSubgroup](../../RecurrencesAndSeparation/LocalGroups/CongruenceSubgroup.lean) · [LocalSections.LocalConstancy](../LocalSections/LocalConstancy.lean) · [ClassicalHecke.CosetSurjectivity](../../ClassicalHecke/CosetSurjectivity.lean)
 
 ## Files here
 
@@ -68,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanModels | 1 | [ZetaIntegral/Holomorphy](Holomorphy.lean) → [ArchimedeanGammaFactor/GlobalZetaIntegral](../../ArchimedeanModels/LFunctions/ArchimedeanGammaFactor/GlobalZetaIntegral.lean) |
 | ClassicalHecke | 1 | [ZetaIntegral/OnePlace](OnePlace.lean) → [ClassicalHecke/CosetSurjectivity](../../ClassicalHecke/CosetSurjectivity.lean) |
 | EveryPlace | 1 | [ZetaIntegral/Integrability](Integrability.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

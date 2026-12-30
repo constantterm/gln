@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [ClosedSurfaceGro
 
 [TowerTransport/Main](Main.lean) → [CrossedProducts/Transfer](../../HomologyCharacter/ClosedSurfaceGroups/CrossedProducts/Transfer.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `transportCharacterRel_mem_atEveryPrime`
 
-~~~lean
-theorem tr_g_atEveryPrime {X X' : BaseAtEveryPrime p} (φ : X.F ≃* X'.F) (c1 : Continuous φ) (c2 : Continuous φ.symm) : X'.g = X.g := by
-~~~
+In this directory, [TowerTransport.GroupIsomorphism](GroupIsomorphism.lean#L393) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GroupIsomorphism.lean](GroupIsomorphism.lean#L513) at line 513
+- $( \mathsf{hr} : \mathbf{N1} \thinspace \sigma \thinspace \varphi \thinspace V \thinspace V^{\prime} \thinspace w \thinspace w^{\prime} )$
 
-~~~lean
-theorem op_transportPretower_atEveryPrime (hT : T.HasOpenGroup) : (transportPretowerAtEveryPrime h T).HasOpenGroup := by
-~~~
+- $( v : X^{\prime} . F )$
+
+Here $\mathbf{N1}$ denotes `transportCharacterRelAtEveryPrime`.
+
+The conclusion is
+
+$$
+v \in V^{\prime} \leftrightarrow \varphi . \mathsf{symm} \thinspace v \in V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem transportCharacterRel_mem_atEveryPrime
+    (hr : transportCharacterRelAtEveryPrime σ φ V V' w w')
+    (v : X'.F) :
+    v ∈ V' ↔ φ.symm v ∈ V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>CompleteCurvesLocal.TowerTransport.GroupIsomorphism"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>CompleteCurvesLocal.TowerTransport.GroupIsomorphism"]
+    m2["Forms"]
+    m3["WeightOneHomomorphisms"]
+    m4["Part03"]
+    m5["TowerTransport"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[TowerTransport.GroupIsomorphism](../../../../AbsoluteGrothendieckConjecture/CompleteCurvesLocal/TowerTransport/GroupIsomorphism.lean) · [TowerTransport.GroupIsomorphism](GroupIsomorphism.lean) · [SurfaceGroupTowers.Forms](../SurfaceGroupTowers/Forms.lean) · [SemidirectProductTransfer.WeightOneHomomorphisms](../../NonsplitCompleteCurves/SemidirectProductTransfer/WeightOneHomomorphisms.lean) · [Notation.Part03](../../NonsplitCompleteCurves/CrossedProductTowers/Notation/Part03.lean) · [CompleteCurves.TowerTransport](../../CurveGroupIsomorphisms/CompleteCurves/TowerTransport.lean)
 
 ## Files here
 
@@ -55,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NonsplitCompleteCurves | 3 | [TowerTransport/GroupIsomorphism](GroupIsomorphism.lean) → [SemidirectProductTransfer/WeightOneHomomorphisms](../../NonsplitCompleteCurves/SemidirectProductTransfer/WeightOneHomomorphisms.lean) |
 | CurveGroupIsomorphisms | 1 | [TowerTransport/GroupIsomorphism](GroupIsomorphism.lean) → [CompleteCurves/TowerTransport](../../CurveGroupIsomorphisms/CompleteCurves/TowerTransport.lean) |
 | HomologyCharacter | 1 | [TowerTransport/Main](Main.lean) → [CrossedProducts/Transfer](../../HomologyCharacter/ClosedSurfaceGroups/CrossedProducts/Transfer.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

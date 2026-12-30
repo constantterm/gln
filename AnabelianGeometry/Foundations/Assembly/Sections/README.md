@@ -16,17 +16,45 @@ One exit from this directory is [ExistenceByBaseChange](ExistenceByBaseChange.le
 
 [Sections/ExistenceByBaseChange](ExistenceByBaseChange.lean) → [GroupOfPairs/Defs](../../FundamentalGroups/GroupOfPairs/Defs.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ExistenceByBaseChange.lean](ExistenceByBaseChange.lean#L70) at line 70
+## Statement of `secLaw_cor`
 
-~~~lean
-theorem secExH_ofCut (P : ∀ (p : ℕ) (K : Type) [Field K], Set (ValuationSubring K) →
-~~~
+In this directory, [Sections.ExistenceOverFixedField](ExistenceOverFixedField.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Gluing.lean](Gluing.lean#L77) at line 77
+- $( h : \mathsf{Law0Core} )$
 
-~~~lean
-theorem secWith_of (P : ∀ (p : ℕ) (K : Type) [Field K], Set (ValuationSubring K) →
-~~~
+The conclusion is
+
+$$
+\mathsf{SecLawWith} \thinspace \mathsf{SecQCor}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem secLaw_cor
+    (h : Law0Core) :
+    SecLawWith SecQCor
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Gluing"]
+    m1["ExistenceOverFixedField"]
+    m2["AllPlaces"]
+    m3["ExistenceByBaseChange"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Sections.Gluing](Gluing.lean) · [Sections.ExistenceOverFixedField](ExistenceOverFixedField.lean) · [PuncturedLine.AllPlaces](../../Statements/PuncturedLine/AllPlaces.lean) · [Sections.ExistenceByBaseChange](ExistenceByBaseChange.lean)
 
 ## Files here
 
@@ -53,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FundamentalGroups | 2 | [Sections/ExistenceByBaseChange](ExistenceByBaseChange.lean) → [GroupOfPairs/Defs](../../FundamentalGroups/GroupOfPairs/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

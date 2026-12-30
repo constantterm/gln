@@ -16,17 +16,47 @@ One exit from this directory is [Pullback](Pullback.lean), imported by [ShtukaMo
 
 [Germs/Pullback](Pullback.lean) → [Extension/Lamination](../../../ArthurParameters/ShtukaModuli/Extension/Lamination.lean) → … 4 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Pullback.lean](Pullback.lean#L127) at line 127
+## Statement of `algebraMap_germ`
 
-~~~lean
-theorem baseChange_const {V' : Type} [AddCommGroup V'] [Module k V'] (l : V →ₗ[k] V') (m) :
-~~~
+In this directory, [Germs.Basic](Basic.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L230) at line 230
+- $( h : a \in J )$
 
-~~~lean
-theorem mul_mem_formal {R : Type} [Ring R] [Algebra k R] {φ ψ : C.Germs (X.A ⊗[k] R)} (hφ : φ ∈ C.formal (X.const R) g)
-~~~
+The conclusion is
+
+$$
+\mathsf{algebraMap} \thinspace X . A \thinspace ( x . \mathsf{Germ} \thinspace J ) \thinspace a = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem algebraMap_germ
+    (h : a ∈ J) :
+    algebraMap X.A (x.Germ J) a = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Germs"]
+    m1["Basic"]
+    m2["Vanishing"]
+    m3["Coefficients"]
+    m4["Tensor"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Laminations.Germs](../Germs.lean) · [Germs.Basic](Basic.lean) · [Germs.Vanishing](Vanishing.lean) · [Germs.Coefficients](Coefficients.lean) · [Product.Tensor](../Product/Tensor.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FormalSchemes | 2 | [Germs/Basic](Basic.lean) → [Coverings/Germs](../../FormalSchemes/Coverings/Germs.lean) |
 | Operators | 2 | [Germs/Poles](Poles.lean) → [Operators/InfiniteRoot](../Operators/InfiniteRoot.lean) |
 | Product | 2 | [Germs/Basic](Basic.lean) → [Product/Tensor](../Product/Tensor.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

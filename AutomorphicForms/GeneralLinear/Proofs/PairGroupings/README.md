@@ -16,17 +16,50 @@ One exit from this directory is [ConjugateFactors](ConjugateFactors.lean), impor
 
 [PairGroupings/ConjugateFactors](ConjugateFactors.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConjugateFactors.lean](ConjugateFactors.lean#L22) at line 22
+## Statement of `mem_multisetTensor_iff`
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → PairGroupings.MultisetTensorRulesAllFields → PairGroupings.CuspidalPairFactorData := by
-~~~
+In this directory, [PairGroupings.TensorMembership](TensorMembership.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DirichletSeries.lean](DirichletSeries.lean#L30) at line 30
+- $\lbrace a \thinspace b : \mathsf{Multiset} \thinspace \mathbb{C} \rbrace$
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → EulerProductPoles.St_eul → EulerProductPoles.St_ps → CuspidalCoefficientSeries → St_ser := by
-~~~
+- $\lbrace z : \mathbb{C} \rbrace$
+
+The conclusion is
+
+$$
+z \in \mathsf{ten} \thinspace a \thinspace b \leftrightarrow \exists x \in a , \exists y \in b , x \cdot y = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_multisetTensor_iff
+    {a b : Multiset ℂ}
+    {z : ℂ} :
+    z ∈ ten a b ↔ ∃ x ∈ a, ∃ y ∈ b, x * y = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["TensorMembership"]
+    m2["Shift"]
+    m3["TensorProduct"]
+    m4["NegatedShifts"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[PairGroupings.Statement](../../PairGroupings/Statement.lean) · [PairGroupings.TensorMembership](TensorMembership.lean) · [PairGroupings.Shift](Shift.lean) · [PairGroupings.TensorProduct](TensorProduct.lean) · [ShiftBounds.NegatedShifts](../ShiftBounds/NegatedShifts.lean)
 
 ## Files here
 
@@ -65,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryPlace | 6 | [PairGroupings/ConjugateFactors](ConjugateFactors.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) |
 | FunctionalEquationLevel | 2 | [PairGroupings/NormPowerHolomorphy](NormPowerHolomorphy.lean) → [Growth/Part01](../FunctionalEquationLevel/Growth/Part01.lean) |
 | ShiftBounds | 1 | [PairGroupings/Shift](Shift.lean) → [ShiftBounds/NegatedShifts](../ShiftBounds/NegatedShifts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [Corestriction](Corestriction.lean), imported by
 
 [CocycleTrace/Corestriction](Corestriction.lean) → [ProductFormula/RootsAtPlace](../../LFunctions/ProductFormula/RootsAtPlace.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Corestriction.lean](Corestriction.lean#L301) at line 301
+## Statement of `act_iff`
 
-~~~lean
-theorem cor (hT : IsUnramifiedNormalTower p H H₁ Z f F n) [Fintype (GeometricCosets p H H₁)] : ∃ C : GeometricCocycles₂ p H₁ Z f →ₗ[PadicAlgClosure₃ l] GeometricCocycles₂ p H Z f, ∀ z (g : GeometricGalo…
-~~~
+In this directory, [CocycleTrace.Corestriction](Corestriction.lean#L75) gives the following theorem. Section variables and instances remain in scope.
 
-From [Conditional.lean](Conditional.lean#L13) at line 13
+The conclusion is
 
-~~~lean
-theorem cocycleTrace_of_invariantCharacters (h1 : E1) (hL : RepresentationOffPlacesProperty) (hC : CuspInertiaGeneratorsBasis) : TM :=
-~~~
+$$
+\mathsf{act} \thinspace g \thinspace s = s \leftrightarrow \forall x , g \thinspace x \in s \leftrightarrow x \in s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem act_iff :
+    act g s = s ↔ ∀ x, g x ∈ s ↔ x ∈ s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AutomorphismGroupCompact"]
+    m1["Corestriction"]
+    m2["LocalFrobenius"]
+    m3["ConstantField"]
+    m4["Part01"]
+    m5["RootsAtPlace"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LevelZeroDatum.AutomorphismGroupCompact](../../FundamentalGroups/LevelZeroDatum/AutomorphismGroupCompact.lean) · [CocycleTrace.Corestriction](Corestriction.lean) · [BrauerInduction.LocalFrobenius](../../LFunctions/BrauerInduction/LocalFrobenius.lean) · [TowerGroups.ConstantField](../../ModuliSpaces/TowerGroups/ConstantField.lean) · [CocycleTrace.Part01](Part01.lean) · [ProductFormula.RootsAtPlace](../../LFunctions/ProductFormula/RootsAtPlace.lean)
 
 ## Files here
 
@@ -65,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisCohomology | 3 | [CocycleTrace/Part01](Part01.lean) → [FrobeniusOnCocycles/Part06](../../GaloisCohomology/FrobeniusOnCocycles/Part06.lean) |
 | GaloisRepresentations | 2 | [CocycleTrace/Conditional](Conditional.lean) → [Purity/MainTheorems](../../GaloisRepresentations/Purity/MainTheorems.lean) |
 | Assembly | 1 | [CocycleTrace/Main](Main.lean) → [UnramifiedCorrespondence/ChebotarevOnCurves](../../Assembly/UnramifiedCorrespondence/ChebotarevOnCurves.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

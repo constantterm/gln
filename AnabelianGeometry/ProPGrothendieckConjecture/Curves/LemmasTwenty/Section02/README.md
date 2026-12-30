@@ -16,17 +16,49 @@ One exit from this directory is [Part12](Part12.lean), imported by [Part02/Lemma
 
 [Section02/Part12](Part12.lean) → [Lemmas/Part27](../../../LemmasTwo/Part26/Part02/Lemmas/Part27.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part12.lean](Part12.lean#L260) at line 260
+## Statement of `derivation_ne_zero_and_div_mem_disc`
 
-~~~lean
-theorem h0_of : H0' := h0_main
-~~~
+In this directory, [Section02.Part23](Part23.lean#L81) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part23.lean](Part23.lean#L221) at line 221
+- $( \mathsf{D0} : D \thinspace s \ne 0 )$
 
-~~~lean
-theorem disc_reparametrization_holds : OtherParametersLemma := fun _ _ _ _ _ _ _ _ _ hv hc _ _ D0 _ _ m H u =>
-~~~
+The conclusion is
+
+$$
+D \thinspace t \ne 0 \land \forall a \in W . A , D \thinspace a / D \thinspace t \in W . A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem derivation_ne_zero_and_div_mem_disc
+    (D0 : D s ≠ 0) :
+    D t ≠ 0 ∧ ∀ a ∈ W.A, D a / D t ∈ W.A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part25"]
+    m1["Part23"]
+    m2["Part03"]
+    m3["Part01"]
+    m4["Part08"]
+    m5["Part04"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Part05.Part25](../../Part05/Part25.lean) · [Section02.Part23](Part23.lean) · [LemmasTwenty.Part03](../Part03.lean) · [Lemmas.Part01](../../../LemmasTwo/Part26/Part02/Lemmas/Part01.lean) · [Part06.Part08](../../Part06/Part08.lean) · [Lemmas.Part04](../../../LemmasTwo/Part26/Part04/Lemmas/Part04.lean)
 
 ## Files here
 
@@ -83,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Part06 | 21 | [Section02/Part06](Part06.lean) → [Part06/Part07](../../Part06/Part07.lean) |
 | LemmasTwentyTwo | 12 | [Section02/Part05](Part05.lean) → [Section01/Part12](../../LemmasTwentyTwo/Section01/Part12.lean) |
 | InfiniteGeometricImage | 8 | [Section02/Part14](Part14.lean) → [Lemmas/Part05](../../../InfiniteGeometricImage/SenTheory/Lemmas/Part05.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

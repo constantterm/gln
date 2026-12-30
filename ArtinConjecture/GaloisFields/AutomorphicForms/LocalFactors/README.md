@@ -16,11 +16,46 @@ One exit from this directory is [FactorParameters](FactorParameters.lean), impor
 
 [LocalFactors/FactorParameters](FactorParameters.lean) → [HarmonicCochains/CoefficientCochains](../../../AllFieldsProofs/AutomorphicForms/HarmonicCochains/CoefficientCochains.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FactorParameters.lean](FactorParameters.lean#L74) at line 74
+## Statement of `ArtinGalois.CochainHighestWeightDetection.locXOf_holds`
 
-~~~lean
-theorem ArtinGalois.CochainHighestWeightDetection.locXOf_holds : ArtinGalois.CochainHighestWeightDetection.LocXOf := by
-~~~
+In this directory, [LocalFactors.FactorParameters](FactorParameters.lean#L74) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `CochainHighestWeightDetection`.
+
+The conclusion is
+
+$$
+\mathsf{ArtinGalois} . \mathbf{N1} . \mathsf{LocXOf}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ArtinGalois.CochainHighestWeightDetection.locXOf_holds :
+    ArtinGalois.CochainHighestWeightDetection.LocXOf
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TrivialCoefficients"]
+    m1["FactorParameters"]
+    m2["WeightZero"]
+    m3["CochainParameters"]
+    m4["CoefficientCochains"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ComplexGLnCohomology.TrivialCoefficients](../../../../Functoriality/SmallRank/RealGroups/ComplexGLnCohomology/TrivialCoefficients.lean) · [LocalFactors.FactorParameters](FactorParameters.lean) · [ArchimedeanComponent.WeightZero](../../../../Functoriality/SmallRank/AutomorphicForms/ArchimedeanComponent/WeightZero.lean) · [HarmonicModule.CochainParameters](../HarmonicModule/CochainParameters.lean) · [HarmonicCochains.CoefficientCochains](../../../AllFieldsProofs/AutomorphicForms/HarmonicCochains/CoefficientCochains.lean)
 
 ## Files here
 
@@ -48,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFieldsProofs | 1 | [LocalFactors/FactorParameters](FactorParameters.lean) → [HarmonicCochains/CoefficientCochains](../../../AllFieldsProofs/AutomorphicForms/HarmonicCochains/CoefficientCochains.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

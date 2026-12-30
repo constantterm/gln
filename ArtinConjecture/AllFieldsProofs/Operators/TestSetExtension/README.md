@@ -16,17 +16,51 @@ One exit from this directory is [UnionsAndTranslates](UnionsAndTranslates.lean),
 
 [TestSetExtension/UnionsAndTranslates](UnionsAndTranslates.lean) → [MeasureTwist/ExtensionToTestSets](../MeasureTwist/ExtensionToTestSets.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UnionsAndTranslates.lean](UnionsAndTranslates.lean#L182) at line 182
+## Statement of `rep_triv`
 
-~~~lean
-theorem claim_iff {ι : Λ →+* ℂ_[p]} (hι : IsPoint ι) (η : G →* Λˣ) (hη : ∀ g, (η g : Λ) - 1 ∈ maximalIdeal Λ)
-~~~
+In a related module on the import path, [TwistedMapValue.Lemmas](../TwistedMapValue/Lemmas.lean#L105) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SchwartzValues.lean](SchwartzValues.lean#L136) at line 136
+- $( g : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace \mathbb{C} \mathbf{N1} [ p ] )$
 
-~~~lean
-theorem measureValue_translate {h : GL (Fin N) K → Λ} (hs : IsSch (cpt K N) h) (g : GL (Fin N) K) :
-~~~
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+( \mathsf{triv} \thinspace N ) . \mathsf{rep} \thinspace g = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rep_triv
+    (g : GL (Fin N) ℂ_[p]) :
+    (triv N).rep g = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TwistedMapValue.Lemmas"]
+    m1["SchwartzValues"]
+    m2["PrincipalUnitsSite"]
+    m3["Main"]
+    m4["Overconvergent<br/>Indicators.Lemmas"]
+    m5["UnionsAndTranslates"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m4 --> m1
+    m1 --> m5
+```
+
+[TwistedMapValue.Lemmas](../TwistedMapValue/Lemmas.lean) · [TestSetExtension.SchwartzValues](SchwartzValues.lean) · [BoundaryVectors.PrincipalUnitsSite](../../../SolubleLayers/LinearMethod/BoundaryVectors/PrincipalUnitsSite.lean) · [UnitDeterminantTranslation.Main](../UnitDeterminantTranslation/Main.lean) · [OverconvergentIndicators.Lemmas](../OverconvergentIndicators/Lemmas.lean) · [TestSetExtension.UnionsAndTranslates](UnionsAndTranslates.lean)
 
 ## Files here
 
@@ -56,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MeasureTwist | 1 | [TestSetExtension/UnionsAndTranslates](UnionsAndTranslates.lean) → [MeasureTwist/ExtensionToTestSets](../MeasureTwist/ExtensionToTestSets.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

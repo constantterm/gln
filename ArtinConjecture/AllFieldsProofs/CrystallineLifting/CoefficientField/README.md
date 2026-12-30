@@ -16,11 +16,63 @@ One exit from this directory is [UnramifiedQuadraticExtension](UnramifiedQuadrat
 
 [CoefficientField/UnramifiedQuadraticExtension](UnramifiedQuadraticExtension.lean) → [Statements/UniversalRing](../../DeformationComponents/Statements/UniversalRing.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UnramifiedQuadraticExtension.lean](UnramifiedQuadraticExtension.lean#L133) at line 133
+## Statement of `root_mem`
 
-~~~lean
-theorem root_mem (hp2 : p ≠ 2) (d : ℕ) (hd : ¬ IsSquare (-(d : ZMod p))) (r : PadicAlgCl p) (hr : r ^ 2 = -(d : PadicAlgCl p))
-~~~
+In this directory, [CoefficientField.UnramifiedQuadraticExtension](UnramifiedQuadraticExtension.lean#L133) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{hp2} : p \ne 2 )$
+
+- $( d : \mathbb{N} )$
+
+- $( \mathsf{hd} : \neg \mathsf{IsSquare} \thinspace ( - ( d : \mathsf{ZMod} \thinspace p ) ) )$
+
+- $( r : \mathsf{PadicAlgCl} \thinspace p )$
+
+- $( \mathsf{hr} : r^{2} = - ( d : \mathsf{PadicAlgCl} \thinspace p ) )$
+
+- $( x : \mathsf{PadicAlgCl} \thinspace p )$
+
+- $( \mathsf{hx} : x^{( p^{2} - 1 )} = 1 )$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`, $\mathbf{N2}$ denotes `_`.
+
+The conclusion is
+
+$$
+x \in \mathbf{N1} . \mathsf{adjoin} \thinspace \mathbb{Q} \mathbf{N2} [ p ] \thinspace \lbrace r \rbrace
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem root_mem
+    (hp2 : p ≠ 2)
+    (d : ℕ)
+    (hd : ¬ IsSquare (-(d : ZMod p)))
+    (r : PadicAlgCl p)
+    (hr : r ^ 2 = -(d : PadicAlgCl p))
+    (x : PadicAlgCl p)
+    (hx : x ^ (p ^ 2 - 1) = 1) :
+    x ∈ IntermediateField.adjoin ℚ_[p] {r}
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Unramified<br/>QuadraticExtension"]
+    m1["UniversalRing"]
+    m2["Part01"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[CoefficientField.UnramifiedQuadraticExtension](UnramifiedQuadraticExtension.lean) · [Statements.UniversalRing](../../DeformationComponents/Statements/UniversalRing.lean) · [Families.Part01](../../DeformationComponents/Families/Part01.lean)
 
 ## Files here
 
@@ -37,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 1 | [CoefficientField/UnramifiedQuadraticExtension](UnramifiedQuadraticExtension.lean) → [Statements/UniversalRing](../../DeformationComponents/Statements/UniversalRing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

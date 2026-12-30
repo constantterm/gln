@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [PadicHodgeTheory
 
 [CoefficientPowers/Main](Main.lean) → [CoverConstruction/Main](../../PadicHodgeTheory/CoverConstruction/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `h_eq_self_of_coeff_eq_pow`
 
-~~~lean
-theorem LtL_W3_holds (hN1 : N1) (hN2 : N2) : W3 := by
-~~~
+In this directory, [CoefficientPowers.RootLift](RootLift.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RootLift.lean](RootLift.lean#L50) at line 50
+- $( \mathsf{hq} : q \ne 0 )$
 
-~~~lean
-theorem exists_coeff_root_of_norm_lt_one [IsAlgClosed S] (hq : q ≠ 0) {w : K} (hw : C.h w = w) (hw1 : ‖w‖ < 1) :
-~~~
+- $\lbrace z \thinspace Z : K \rbrace$
+
+- $( \mathsf{hz} : C . h \thinspace z = z )$
+
+- $( \mathsf{hZ} : \forall j \thinspace i , C . \mathsf{co} \thinspace Z \thinspace j \thinspace i = C . \mathsf{co} \thinspace z \thinspace j \thinspace i^{q} )$
+
+The conclusion is
+
+$$
+C . h \thinspace Z = Z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem h_eq_self_of_coeff_eq_pow
+    (hq : q ≠ 0)
+    {z Z : K}
+    (hz : C.h z = z)
+    (hZ : ∀ j i, C.co Z j i = C.co z j i ^ q) :
+    C.h Z = Z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmallCoefficients"]
+    m1["RootLift"]
+    m2["CoefficientPowers.Main"]
+    m3["CoverConstruction.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[CoefficientLifting.SmallCoefficients](../CoefficientLifting/SmallCoefficients.lean) · [CoefficientPowers.RootLift](RootLift.lean) · [CoefficientPowers.Main](Main.lean) · [CoverConstruction.Main](../../PadicHodgeTheory/CoverConstruction/Main.lean)
 
 ## Files here
 
@@ -53,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PadicHodgeTheory | 1 | [CoefficientPowers/Main](Main.lean) → [CoverConstruction/Main](../../PadicHodgeTheory/CoverConstruction/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

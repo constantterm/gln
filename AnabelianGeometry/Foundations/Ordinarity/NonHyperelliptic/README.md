@@ -16,17 +16,50 @@ One exit from this directory is [Lemmas](Lemmas.lean), imported by [Curves/Riema
 
 [NonHyperelliptic/Lemmas](Lemmas.lean) → [RiemannRoch/PoleDegree](../../Curves/Curves/RiemannRoch/PoleDegree.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Lemmas.lean](Lemmas.lean#L214) at line 214
+## Statement of `exists_place_valuation_lt_one₂`
 
-~~~lean
-theorem no_deg1 (hR : RiemannRochLargeDegreeUpperBound.{u}) [IsAlgClosed k] (hF : IsFunField k F) {g : ℤ}
-~~~
+In this directory, [NonHyperelliptic.RationalPlaces](RationalPlaces.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Uniformizer.lean](Uniformizer.lean#L10) at line 10
+- $\lbrace z : F \rbrace$
 
-~~~lean
-theorem uniformizersExist_holds : UniformizersExist.{u} := fun _ _ _ _ _ _ hF V =>
-~~~
+- $( \mathsf{hz} : \mathsf{Transcendental} \thinspace k \thinspace z )$
+
+The conclusion is
+
+$$
+\exists V : \mathsf{HPlace} \thinspace k \thinspace F , V . 1 . \mathsf{valuation} \thinspace z \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_place_valuation_lt_one₂
+    {z : F}
+    (hz : Transcendental k z) :
+    ∃ V : HPlace k F, V.1.valuation z < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NestedValuationRings"]
+    m1["RationalPlaces"]
+    m2["FunctionFieldStatement"]
+    m3["RationalValues"]
+    m4["MobiusFixedPlace"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[NonHyperelliptic.NestedValuationRings](NestedValuationRings.lean) · [NonHyperelliptic.RationalPlaces](RationalPlaces.lean) · [MainTheorem.FunctionFieldStatement](../../FinitenessOfRationalPoints/MainTheorem/FunctionFieldStatement.lean) · [BasePoints.RationalValues](../../WildCovers/BasePoints/RationalValues.lean) · [NonHyperelliptic.MobiusFixedPlace](MobiusFixedPlace.lean)
 
 ## Files here
 
@@ -74,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | OrdinaryCover | 5 | [NonHyperelliptic/MainFiniteField](MainFiniteField.lean) → [OrdinaryCover/Main](../OrdinaryCover/Main.lean) |
 | OrdinaryCovers | 1 | [NonHyperelliptic/Lemmas](Lemmas.lean) → [LiftingForms/LiftingDivisor](../../OrdinaryCovers/LiftingForms/LiftingDivisor.lean) |
 | Torsion | 1 | [NonHyperelliptic/Uniformizer](Uniformizer.lean) → [Torsion/EquivalentHypotheses](../Torsion/EquivalentHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

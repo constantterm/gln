@@ -16,17 +16,54 @@ One exit from this directory is [SquareRootUnique](SquareRootUnique.lean), impor
 
 [PrincipalUnits/SquareRootUnique](SquareRootUnique.lean) → [CoverOverTilt/TeichmullerSet](../../PadicHodgeTheory/CoverOverTilt/TeichmullerSet.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SquareRootUnique.lean](SquareRootUnique.lean#L63) at line 63
+## Statement of `trace_eq_det_mul_trace_inv_fin_two`
 
-~~~lean
-theorem eq_of_sq_eq_sq_of_norm_sub_one_lt_one {l : ℕ} [Fact l.Prime] (hl : l ≠ 2) (θ w : ℂ_[l]) (hθ : ‖θ - 1‖ < 1) (hw : ‖w - 1‖ < 1)
-~~~
+In this directory, [PrincipalUnits.SquareRootUnique](SquareRootUnique.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RootsOfUnityNearOne.lean](RootsOfUnityNearOne.lean#L32) at line 32
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem norm_sub_one_lt_one_of_pow_prime_pow_eq_one₇ {l : ℕ} [Fact l.Prime] (hl : l ≠ 2) : ∀ (k : ℕ) (w : ℂ_[l]), w ^ l ^ k = 1 → ‖w - 1‖ < 1 := by
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $( M : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace 2 ) \thinspace ( \mathsf{Fin} \thinspace 2 ) \thinspace K )$
+
+- $( h : M . \mathsf{det} \ne 0 )$
+
+The conclusion is
+
+$$
+M . \mathsf{trace} = M . \mathsf{det} \cdot M^{-1} . \mathsf{trace}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem trace_eq_det_mul_trace_inv_fin_two
+    {K : Type}
+    [Field K]
+    (M : Matrix (Fin 2) (Fin 2) K)
+    (h : M.det ≠ 0) :
+    M.trace = M.det * M⁻¹.trace
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RootsOfUnityNearOne"]
+    m1["SquareRootUnique"]
+    m2["TeichmullerSet"]
+    m3["RationalMapStatement"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[PrincipalUnits.RootsOfUnityNearOne](RootsOfUnityNearOne.lean) · [PrincipalUnits.SquareRootUnique](SquareRootUnique.lean) · [CoverOverTilt.TeichmullerSet](../../PadicHodgeTheory/CoverOverTilt/TeichmullerSet.lean) · [CoverOverTilt.RationalMapStatement](../../PadicHodgeTheory/CoverOverTilt/RationalMapStatement.lean)
 
 ## Files here
 
@@ -44,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PadicHodgeTheory | 1 | [PrincipalUnits/SquareRootUnique](SquareRootUnique.lean) → [CoverOverTilt/TeichmullerSet](../../PadicHodgeTheory/CoverOverTilt/TeichmullerSet.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [TwoCuspsToOne/Main](Main.lean) → [NonsplitLocalTheorem/Main](../Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `cuspMarkingHom_ofAdd_one`
 
-~~~lean
-theorem one_cusp_section_of_two_cusps (p : ℕ) [Fact p.Prime] : Sub_Cut p := by
-~~~
+In this directory, [TwoCuspsToOne.StableOpenSubgroup](StableOpenSubgroup.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Restriction.lean](Restriction.lean#L67) at line 67
+- $( c : \mathsf{Fin} \thinspace X . n )$
 
-~~~lean
-theorem coe_restrictedAction₂ (σ : G3) (v : V) :
-~~~
+The conclusion is
+
+$$
+\mathsf{cuspMarkingHom}_{2} \thinspace A \thinspace c \thinspace ( \mathsf{Multiplicative} . \mathsf{ofAdd} \thinspace 1 ) = X . x \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cuspMarkingHom_ofAdd_one
+    (c : Fin X.n) :
+    cuspMarkingHom₂ A c (Multiplicative.ofAdd 1) = X.x c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>NonsplitLocalTheorem.TwoCuspsToOne.StableOpenSubgroup"]
+    m2["CuspSections"]
+    m3["StableCuspClass"]
+    m4["AtEveryPrime.AbsoluteGrothendieckConjecture.Nonsplit<br/>LocalTheorem.TwoCuspsToOne.StableOpenSubgroup"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[ProPIsomorphisms.Main](../../ProPIsomorphisms/Main.lean) · [TwoCuspsToOne.StableOpenSubgroup](StableOpenSubgroup.lean) · [NonsplitLocalTheorem.CuspSections](../CuspSections.lean) · [TwoCuspsToOne.StableCuspClass](StableCuspClass.lean) · [TwoCuspsToOne.StableOpenSubgroup](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/NonsplitLocalTheorem/TwoCuspsToOne/StableOpenSubgroup.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 4 | [TwoCuspsToOne/Main](Main.lean) → [TwoCuspsToOne/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/NonsplitLocalTheorem/TwoCuspsToOne/Main.lean) |
 | Main.lean | 1 | [TwoCuspsToOne/Main](Main.lean) → [NonsplitLocalTheorem/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

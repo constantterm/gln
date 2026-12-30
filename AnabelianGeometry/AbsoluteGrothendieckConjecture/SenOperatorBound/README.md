@@ -16,17 +16,47 @@ One exit from this directory is [Bound](Bound.lean), imported by [HomologyCharac
 
 [SenOperatorBound/Bound](Bound.lean) → [MagnusBasis/Main](../HomologyCharacter/MagnusBasis/Main.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Bound.lean](Bound.lean#L20) at line 20
+## Statement of `low_of_mem_eigenvectorProducts`
 
-~~~lean
-theorem senOperator_traceBound_holds : BoundStatement p :=
-~~~
+In this subtree, [GradedPieces.EigenvectorSpan](GradedPieces/EigenvectorSpan.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L8) at line 8
+- $( n : \mathbb{N} )$
 
-~~~lean
-def dif {A : Type} [AddCommGroup A] : List F → (F → A) → A
-~~~
+Here $\mathbf{N1}$ denotes `eigenvectorProducts`.
+
+The conclusion is
+
+$$
+\forall x \in \mathbf{N1} \thinspace p \thinspace \Theta \thinspace n , \mathsf{Low} \thinspace p \thinspace n \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem low_of_mem_eigenvectorProducts
+    (n : ℕ) :
+    ∀ x ∈ eigenvectorProducts p Θ n, Low p n x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["EigenvectorSpan"]
+    m2["HomogeneousParts"]
+    m3["EigenvectorProducts"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SenOperatorBound.Defs](Defs.lean) · [GradedPieces.EigenvectorSpan](GradedPieces/EigenvectorSpan.lean) · [GradedPieces.HomogeneousParts](GradedPieces/HomogeneousParts.lean) · [GradedPieces.EigenvectorProducts](GradedPieces/EigenvectorProducts.lean)
 
 ## Subdirectories
 
@@ -80,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SenOperatorOnFunctions | 8 | [SenOperatorBound/Statement](Statement.lean) → [SenOperatorOnFunctions/DerivativeOnFunctions](../SenOperatorOnFunctions/DerivativeOnFunctions.lean) |
 | InnerNilpotentPart | 5 | [MagnusExpansion/Differences](MagnusExpansion/Differences.lean) → [AdjointOperator/Basic](../InnerNilpotentPart/AdjointOperator/Basic.lean) |
 | FirstOrderJets | 4 | [SenOperatorBound/Bound](Bound.lean) → [InductionSteps/Bound](../FirstOrderJets/InductionSteps/Bound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

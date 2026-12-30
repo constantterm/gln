@@ -16,17 +16,44 @@ One exit from this directory is [CyclicCoverIndependence](CyclicCoverIndependenc
 
 [CartierOperator/CyclicCoverIndependence](CyclicCoverIndependence.lean) → [FunctionFields/PlacesAndForms](../../WildCovers/FunctionFields/PlacesAndForms.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CyclicCoverIndependence.lean](CyclicCoverIndependence.lean#L34) at line 34
+## Statement of `jacobsonCoeff_eq_zero_of_lt`
 
-~~~lean
-theorem cyclicCoverFormsIndepCoprimeImplication_holds (q : ℕ) : CyclicCoverFormsIndepCoprimeImplication.{u} q := by
-~~~
+In this directory, [CartierOperator.JacobsonFormula](JacobsonFormula.lean#L30) gives the following theorem. Section variables and instances remain in scope.
 
-From [PullbackCommutes.lean](PullbackCommutes.lean#L10) at line 10
+The conclusion is
 
-~~~lean
-theorem cartierCommPullbackImplication_holds (q : ℕ) : CartierCommPullbackImplication.{u} q := by
-~~~
+$$
+\forall n \thinspace m : \mathbb{N} , n \lt m \to \mathsf{bb} \thinspace \delta \thinspace x \thinspace n \thinspace m = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem jacobsonCoeff_eq_zero_of_lt :
+    ∀ n m : ℕ, n < m → bb δ x n m = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CyclicCoverNewForms"]
+    m1["JacobsonFormula"]
+    m2["LogarithmicForms"]
+    m3["ReductionToHypotheses"]
+    m4["PlacesAndForms"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[CartierOperator.CyclicCoverNewForms](../../OrdinaryCovers/CartierOperator/CyclicCoverNewForms.lean) · [CartierOperator.JacobsonFormula](JacobsonFormula.lean) · [CartierOperator.LogarithmicForms](LogarithmicForms.lean) · [CartierOperator.ReductionToHypotheses](../../OrdinaryCovers/CartierOperator/ReductionToHypotheses.lean) · [FunctionFields.PlacesAndForms](../../WildCovers/FunctionFields/PlacesAndForms.lean)
 
 ## Files here
 
@@ -60,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | OrdinaryCovers | 7 | [CartierOperator/CyclicCoverIndependence](CyclicCoverIndependence.lean) → [CartierOperator/ReductionToHypotheses](../../OrdinaryCovers/CartierOperator/ReductionToHypotheses.lean) |
 | Curves | 1 | [CartierOperator/PullbackCommutes](PullbackCommutes.lean) → [PRankTower/CartierPullback](../../Curves/PRankTower/CartierPullback.lean) |
 | WildCovers | 1 | [CartierOperator/CyclicCoverIndependence](CyclicCoverIndependence.lean) → [FunctionFields/PlacesAndForms](../../WildCovers/FunctionFields/PlacesAndForms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

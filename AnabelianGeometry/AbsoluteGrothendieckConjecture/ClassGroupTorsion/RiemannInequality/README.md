@@ -16,17 +16,45 @@ One exit from this directory is [PlacesAboveFinite](PlacesAboveFinite.lean), imp
 
 [RiemannInequality/PlacesAboveFinite](PlacesAboveFinite.lean) → [Freeness/CappingQuotient](../../ProPCurveGroup/Freeness/CappingQuotient.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PlacesAboveFinite.lean](PlacesAboveFinite.lean#L349) at line 349
+## Statement of `max_zero_neg_ne_zero_iff₂`
 
-~~~lean
-theorem cutex_finite_comap (V : Place k F) :
-~~~
+In this directory, [RiemannInequality.NegativeDegree](NegativeDegree.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L94) at line 94
+- $( z : \mathbb{Z} )$
 
-~~~lean
-theorem rrs : RiemannRochLargeDegreeAnyChar := by
-~~~
+The conclusion is
+
+$$
+\mathsf{max} \thinspace 0 \thinspace ( - z ) \ne 0 \leftrightarrow z \lt 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem max_zero_neg_ne_zero_iff₂
+    (z : ℤ) :
+    max 0 (-z) ≠ 0 ↔ z < 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PoleDivisorDegree"]
+    m1["NegativeDegree"]
+    m2["GenusExistence"]
+    m3["PoleDegree"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[RiemannInequality.PoleDivisorDegree](PoleDivisorDegree.lean) · [RiemannInequality.NegativeDegree](NegativeDegree.lean) · [RiemannInequality.GenusExistence](GenusExistence.lean) · [RiemannRoch.PoleDegree](../../../Foundations/Curves/Curves/RiemannRoch/PoleDegree.lean)
 
 ## Files here
 
@@ -70,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProPGrothendieckConjecture | 3 | [RiemannInequality/Main](Main.lean) → [Affinoids/CountableDescent](../../../ProPGrothendieckConjecture/Affinoids/CountableDescent.lean) |
 | DivisorClasses | 2 | [RiemannInequality/Main](Main.lean) → [Conorm/PrincipalDivisors](../../DivisorClasses/Conorm/PrincipalDivisors.lean) |
 | Foundations | 2 | [RiemannInequality/Main](Main.lean) → [Curves/PlacesOfFiniteExtension](../../../Foundations/CurvesGoodReduction/Curves/PlacesOfFiniteExtension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

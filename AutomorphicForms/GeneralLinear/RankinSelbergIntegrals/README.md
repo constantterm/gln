@@ -16,17 +16,49 @@ One exit from this directory is [PartialLFunctions](PartialLFunctions.lean), imp
 
 [RankinSelbergIntegrals/PartialLFunctions](PartialLFunctions.lean) → [ConverseTheoremPreliminaries/IdeleClassCharacters](../ConverseTheoremPreliminaries/IdeleClassCharacters.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [PartialLFunctions.lean](PartialLFunctions.lean#L12) at line 12
+## Statement of `lastEntry_zero₂`
 
-~~~lean
-def St_patch : Prop := ∀ (k : Type) [Field k] [NumberField k] (S : Finset (Pl k)) E (s₀ : ℂ) (σ₀ : ℝ) (P : Prop), s₀.re = 1 → 1 ≤ σ₀ →
-~~~
+In a related module on the import path, [LocalFactors.AsaiDiagonal](../Proofs/RankinSelbergIntegrals/LocalFactors/AsaiDiagonal.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TestVectorFamilies.lean](TestVectorFamilies.lean#L22) at line 22
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-structure TestVectorBaseData (X : Dat k k') (h : m ≤ n) (η : (Ad k')ˣ →* ℂ) (S₁ : Finset (Pl k)) (A : Sys k') (M₁ : (Ad k)ˣ) (φ : AdelicBoundedContinuous k' n)
-~~~
+The conclusion is
+
+$$
+\mathsf{lastEntry} \thinspace ( 0 : \mathsf{Fin} \thinspace n \to \mathbb{Z} ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lastEntry_zero₂
+    {n : ℕ} :
+    lastEntry (0 : Fin n → ℤ) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Integrals"]
+    m1["AsaiDiagonal"]
+    m2["Statement"]
+    m3["PartialLFunctions"]
+    m4["TestVectorFamilies"]
+    m5["CharactersOfDeterminant"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[RankinSelbergIntegrals.Integrals](Integrals.lean) · [LocalFactors.AsaiDiagonal](../Proofs/RankinSelbergIntegrals/LocalFactors/AsaiDiagonal.lean) · [SmoothVectors.Statement](../SmoothVectors/Statement.lean) · [RankinSelbergIntegrals.PartialLFunctions](PartialLFunctions.lean) · [RankinSelbergIntegrals.TestVectorFamilies](TestVectorFamilies.lean) · [SameField.CharactersOfDeterminant](../Proofs/RankinSelbergIntegrals/SameField/CharactersOfDeterminant.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | WeightedTestVectors | 2 | [RankinSelbergIntegrals/PartialLFunctions](PartialLFunctions.lean) → [WeightedTestVectors/Statement](../WeightedTestVectors/Statement.lean) |
 | CharacterExtension | 1 | [RankinSelbergIntegrals/PartialLFunctions](PartialLFunctions.lean) → [CharacterExtension/Statement](../CharacterExtension/Statement.lean) |
 | ForcedZeros | 1 | [RankinSelbergIntegrals/TestVectorFamilies](TestVectorFamilies.lean) → [ForcedZeros/ChangedEulerFactors](../ForcedZeros/ChangedEulerFactors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

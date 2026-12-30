@@ -16,11 +16,45 @@ One exit from this directory is [Abc/SlopeTwo](Abc/SlopeTwo.lean), imported by [
 
 [Abc/SlopeTwo](Abc/SlopeTwo.lean) → [Proof/SerreUniformityQuestion](../../../AbcConjecture/SerreUniformity/Proof/SerreUniformityQuestion.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Abc/SlopeTwo.lean](Abc/SlopeTwo.lean#L172) at line 172
+## Statement of `gibbsMean_mono`
 
-~~~lean
-theorem absLogHeight₁_le_slope_two (t : ℕ) {e : ℕ} (he : 11 ≤ e) {F : Type} [Field F]
-~~~
+In this subtree, [AuxiliaryPolynomial.GibbsWeight](AuxiliaryPolynomial/GibbsWeight.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{le} : \forall n , f \thinspace n \le g \thinspace n )$
+
+The conclusion is
+
+$$
+\mathsf{gibbsMean} \thinspace p \thinspace m \thinspace \beta \thinspace f \le \mathsf{gibbsMean} \thinspace p \thinspace m \thinspace \beta \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gibbsMean_mono
+    (le : ∀ n, f n ≤ g n) :
+    gibbsMean p m β f ≤ gibbsMean p m β g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LemmasPart03"]
+    m1["GibbsWeight"]
+    m2["Tonelli"]
+    m3["SiegelLemma"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Compatibility02.LemmasPart03](../../../ForMathlib/Compatibility02/LemmasPart03.lean) · [AuxiliaryPolynomial.GibbsWeight](AuxiliaryPolynomial/GibbsWeight.lean) · [Integral.Tonelli](../../../ForMathlib/Analysis/Integral/Tonelli.lean) · [AuxiliaryPolynomial.SiegelLemma](AuxiliaryPolynomial/SiegelLemma.lean)
 
 ## Subdirectories
 
@@ -45,5 +79,3 @@ theorem absLogHeight₁_le_slope_two (t : ℕ) {e : ℕ} (he : 11 ≤ e) {F : Ty
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AbcConjecture | 1 | [Abc/SlopeTwo](Abc/SlopeTwo.lean) → [Proof/SerreUniformityQuestion](../../../AbcConjecture/SerreUniformity/Proof/SerreUniformityQuestion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

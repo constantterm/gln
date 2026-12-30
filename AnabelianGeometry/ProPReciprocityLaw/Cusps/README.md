@@ -16,17 +16,49 @@ One exit from this directory is [Statement](Statement.lean), imported by [Result
 
 [Cusps/Statement](Statement.lean) → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L24) at line 24
+## Statement of `q_eq_one`
 
-~~~lean
-structure IsProHyperbolic : Prop where
-~~~
+In this directory, [Cusps.Filling](Filling.lean#L95) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Complements.lean](Complements.lean#L20) at line 20
+- $\lbrace x \rbrace$
 
-~~~lean
-theorem bothCasesOccurWithCusps : BothCasesOccurWithCusps :=
-~~~
+The conclusion is
+
+$$
+A . q \thinspace x = 1 \leftrightarrow x . 1 . 1 \in \mathsf{cuspidalPart} \thinspace N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem q_eq_one
+    {x} :
+    A.q x = 1 ↔ x.1.1 ∈ cuspidalPart N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Groups"]
+    m1["Filling"]
+    m2["Profinite"]
+    m3["ModelCover"]
+    m4["Gluing"]
+    m5["RamifiedCoverDefs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Cusps.Groups](Groups.lean) · [Cusps.Filling](Filling.lean) · [LGroup.Profinite](../../TeichmullerForms/LGroup/Profinite.lean) · [Descent.ModelCover](../Descent/ModelCover.lean) · [Cusps.Gluing](Gluing.lean) · [GluingOfFilledLevels.RamifiedCoverDefs](../ReciprocityAtEveryPrime/GluingOfFilledLevels/RamifiedCoverDefs.lean)
 
 ## Subdirectories
 
@@ -87,5 +119,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PuncturedCurves | 6 | [Cusps/Statement](Statement.lean) → [PuncturedCurves/Statement](../PuncturedCurves/Statement.lean) |
 | PrimeTwo | 4 | [Cusps/Main](Main.lean) → [Cusps/Main](../PrimeTwo/Cusps/Main.lean) |
 | Results | 3 | [Cusps/Complements](Complements.lean) → [Results/Main](../../../Results/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

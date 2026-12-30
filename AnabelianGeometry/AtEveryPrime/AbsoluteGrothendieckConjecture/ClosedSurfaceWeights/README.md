@@ -16,17 +16,46 @@ One exit from this directory is [UniformWeights/OpenStabiliser](UniformWeights/O
 
 [UniformWeights/OpenStabiliser](UniformWeights/OpenStabiliser.lean) → [StableClasses/Finiteness](../ClosedSurfaceGroups/StableClasses/Finiteness.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UniformWeights/OpenStabiliser.lean](UniformWeights/OpenStabiliser.lean#L10) at line 10
+## Statement of `uniform_weights_closed_surface_atEveryPrime`
 
-~~~lean
-theorem boundedOrbitOpenStabiliser_holds_atEveryPrime : boundedOrbitOpenStabiliserAtEveryPrime p := by
-~~~
+In this directory, [ClosedSurfaceWeights.Main](Main.lean#L35) gives the following theorem. Section variables and instances remain in scope.
 
-From [UniformWeights/FormMultiplier.lean](UniformWeights/FormMultiplier.lean#L10) at line 10
+Here $\mathbf{N1}$ denotes `U0coreAtEveryPrime`.
 
-~~~lean
-theorem u0_h2_h2g_atEveryPrime : openSubgroupFormScaledByCyclotomicAtEveryPrime p := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem uniform_weights_closed_surface_atEveryPrime :
+    U0coreAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenStabiliser"]
+    m1["Main"]
+    m2["FormMultiplier"]
+    m3["WeightOrthogonality"]
+    m4["SpecialLiftConsequence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[UniformWeights.OpenStabiliser](UniformWeights/OpenStabiliser.lean) · [ClosedSurfaceWeights.Main](Main.lean) · [UniformWeights.FormMultiplier](UniformWeights/FormMultiplier.lean) · [UniformWeights.WeightOrthogonality](UniformWeights/WeightOrthogonality.lean) · [SectionConsequences.SpecialLiftConsequence](../InertiaProjectivity/SectionConsequences/SpecialLiftConsequence.lean)
 
 ## Subdirectories
 
@@ -70,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CompleteCurvesLocalTheorem | 2 | [UniformWeights/FormMultiplier](UniformWeights/FormMultiplier.lean) → [PeriodMapRank/IsotropicForms](../CompleteCurvesLocalTheorem/ClosedSurfaceGroups/PeriodMapRank/IsotropicForms.lean) |
 | DeterminantFactorization | 2 | [UniformWeights/FormMultiplier](UniformWeights/FormMultiplier.lean) → [SurfaceGroups/WeightOneClosed](../DeterminantFactorization/SurfaceGroups/WeightOneClosed.lean) |
 | GenusZeroAndOpenSubgroups | 1 | [NonzeroUniformWeights/CharacterTwist](NonzeroUniformWeights/CharacterTwist.lean) → [WeightOneMultiplicity/TwistedClasses](../GenusZeroAndOpenSubgroups/WeightOneMultiplicity/TwistedClasses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

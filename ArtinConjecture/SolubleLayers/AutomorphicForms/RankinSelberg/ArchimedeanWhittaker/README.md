@@ -16,17 +16,48 @@ One exit from this directory is [SameComponents](SameComponents.lean), imported 
 
 [ArchimedeanWhittaker/SameComponents](SameComponents.lean) → [TensorProductTheorem/SumOfProducts](../TensorProductTheorem/SumOfProducts.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SameComponents.lean](SameComponents.lean#L215) at line 215
+## Statement of `rightFinite_iff`
 
-~~~lean
-theorem sph_of (hn : 0 < n) (hu : π.Unitary) (φ : π.1) {w : ArchimedeanGL₃ K n → ℂ} {V : ∀ v : RamanujanSelberg.Pl K, AutomorphicComparison.GLv (Fin n) v → ℂ}
-~~~
+In this directory, [ArchimedeanWhittaker.SameComponents](SameComponents.lean#L17) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L90) at line 90
+Here $\mathbf{N1}$ denotes `IsRightTranslationFinite`.
 
-~~~lean
-theorem archimedeanWhittakerSpherical_holds : ArchimedeanWhittakerSpherical := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace S \thinspace f \leftrightarrow \exists V : \mathsf{Submodule} \thinspace \mathbb{C} \thinspace ( H \to \mathbb{C} ) , V . \mathsf{FG} \land \forall k \in S , \mathsf{rt} \thinspace k \thinspace f \in V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rightFinite_iff :
+    IsRightTranslationFinite S f ↔ ∃ V : Submodule ℂ (H → ℂ), V.FG ∧ ∀ k ∈ S, rt k f ∈ V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["SameComponents"]
+    m2["DensityTheorem"]
+    m3["Defs"]
+    m4["Main"]
+    m5["SumOfProducts"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../../ForMathlib/Compatibility/MemLp.lean) · [ArchimedeanWhittaker.SameComponents](SameComponents.lean) · [RankinSelberg.DensityTheorem](../../../../../Functoriality/SmallRank/LFunctions/RankinSelberg/DensityTheorem.lean) · [CuspForms.Defs](../../../../../Functoriality/SmallRank/Statements/CuspForms/Defs.lean) · [ArchimedeanWhittaker.Main](Main.lean) · [TensorProductTheorem.SumOfProducts](../TensorProductTheorem/SumOfProducts.lean)
 
 ## Files here
 
@@ -59,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Periods | 2 | [ArchimedeanWhittaker/CuspidalMembership](CuspidalMembership.lean) → [Periods/CuspidalMembership](../Periods/CuspidalMembership.lean) |
 | TensorProductTheorem | 2 | [ArchimedeanWhittaker/Main](Main.lean) → [TensorProductTheorem/SphericalFactors](../TensorProductTheorem/SphericalFactors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

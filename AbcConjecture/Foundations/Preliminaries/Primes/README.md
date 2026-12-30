@@ -16,11 +16,52 @@ One exit from this directory is [LogProductFormula](LogProductFormula.lean), imp
 
 [Primes/LogProductFormula](LogProductFormula.lean) → [Places/Torsion](../../Places/Torsion.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LogProductFormula.lean](LogProductFormula.lean#L9) at line 9
+## Statement of `exists_round`
 
-~~~lean
-theorem hasSum_log_padicValInt (q : ℤ) :
-~~~
+In a related module on the import path, [Places.FiltrationHeights](../../Places/FiltrationHeights.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( h : A . \mathsf{Fin}^{\prime} \thinspace y )$
+
+- $( h \delta : 0 \lt \delta )$
+
+The conclusion is
+
+$$
+\exists \theta \in \mathsf{Set} . \mathsf{Ico} \thinspace 0 \thinspace \delta , d . D \thinspace ( y . \mathsf{round} \thinspace \delta \thinspace \theta \thinspace h \delta ) \le d . D \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_round
+    (h : A.Fin' y)
+    (hδ : 0 < δ) :
+    ∃ θ ∈ Set.Ico 0 δ, d.D (y.round δ θ hδ) ≤ d.D y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LogProductFormula"]
+    m1["FiltrationHeights"]
+    m2["Torsion"]
+    m3["IntegerMatrices"]
+    m4["TwistedDivision"]
+    m5["Volume"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+    m0 --> m4
+    m5 --> m1
+```
+
+[Primes.LogProductFormula](LogProductFormula.lean) · [Places.FiltrationHeights](../../Places/FiltrationHeights.lean) · [Places.Torsion](../../Places/Torsion.lean) · [Volume.IntegerMatrices](../../Places/Volume/IntegerMatrices.lean) · [Fibre.TwistedDivision](../../../NumberFields/AllDegrees/Additive/Fibre/TwistedDivision.lean) · [Places.Volume](../../Places/Volume.lean)
 
 ## Files here
 
@@ -39,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Places | 5 | [Primes/LogProductFormula](LogProductFormula.lean) → [Places/Torsion](../../Places/Torsion.lean) |
 | NumberFields | 4 | [Primes/LogProductFormula](LogProductFormula.lean) → [Fibre/TwistedDivision](../../../NumberFields/AllDegrees/Additive/Fibre/TwistedDivision.lean) |
 | Heights | 1 | [Primes/LogProductFormula](LogProductFormula.lean) → [PlaceIncrements/OneIndex](../../Heights/PlaceIncrements/OneIndex.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

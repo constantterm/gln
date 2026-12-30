@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Analysis/Continu
 
 [Runge/Main](Main.lean) → [Continuation/IdentityPrinciple](../Continuation/IdentityPrinciple.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L130) at line 130
+## Statement of `exists_hyp`
 
-~~~lean
-theorem exists_theta {𝔈 : Curve p} {Q : Vec.Pt K × Chars G C → Prop} (h : ∀ᶠ y in S.far 𝔈 C, Q y) {r : ℝ} (hr : r < 1) :
-~~~
+In this directory, [Runge.Main](Main.lean#L105) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Coordinates.lean](Coordinates.lean#L125) at line 125
+- $( h \pi : \mathsf{Faithful} \thinspace \pi )$
 
-~~~lean
-theorem hyp_compl {_ : DecidableEq (Emb p K)} {_ : ∀ σ, Decidable (σ ∈ Tᶜ)} (h : χ ∈ hyp C π .univ fun σ => if σ ∈ Tᶜ then m σ else 0) : χ ∈ hyp C π T 0 :=
-~~~
+The conclusion is
+
+$$
+\exists \eta : \mathsf{Chars} \thinspace G \thinspace ( \mathsf{PadicAlgCl} \thinspace p ) , \mathsf{up} \thinspace C \thinspace \eta \in \mathsf{hyp} \thinspace C \thinspace \pi . \mathsf{univ} \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_hyp
+    (hπ : Faithful π) :
+    ∃ η : Chars G (PadicAlgCl p), up C η ∈ hyp C π .univ m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Approximation"]
+    m1["Main"]
+    m2["Coordinates"]
+    m3["UniversalSite"]
+    m4["IdentityPrinciple"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Runge.Approximation](Approximation.lean) · [Runge.Main](Main.lean) · [Runge.Coordinates](Coordinates.lean) · [BoundaryVectors.UniversalSite](../../../../SolubleLayers/LinearMethod/BoundaryVectors/UniversalSite.lean) · [Continuation.IdentityPrinciple](../Continuation/IdentityPrinciple.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllFieldsProofs | 3 | [Runge/Coordinates](Coordinates.lean) → [ContinuationTwist/TwistContinuation](../../../../AllFieldsProofs/Analysis/ContinuationTwist/TwistContinuation.lean) |
 | Continuation | 1 | [Runge/Main](Main.lean) → [Continuation/IdentityPrinciple](../Continuation/IdentityPrinciple.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

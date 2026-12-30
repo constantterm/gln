@@ -16,11 +16,51 @@ One exit from this directory is [FactorizableFunctions](FactorizableFunctions.le
 
 [PeriodLemmas/FactorizableFunctions](FactorizableFunctions.lean) → [PeriodLemmas/InverseTranspose](../Proofs/PeriodLemmas/InverseTranspose.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [FactorizableFunctions.lean](FactorizableFunctions.lean#L13) at line 13
+## Statement of `inverseTranspose_inverseTranspose₆`
 
-~~~lean
-def Fa (v : Pl k) (ω : GL (Fin n) (kv v) → ℂ) (P : G k n → ℂ) : Prop := ∀ h y, gv v h = 1 → P (h * finitePlaceEmbedding v y) = P h * ω y
-~~~
+In a related module on the import path, [PeriodLemmas.InverseTranspose](../Proofs/PeriodLemmas/InverseTranspose.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( g : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace R )$
+
+Here $\mathbf{N1}$ denotes `transposeInverse`.
+
+The conclusion is
+
+$$
+\mathbf{N1}_{3} \thinspace ( \mathbf{N1}_{3} \thinspace g ) = g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inverseTranspose_inverseTranspose₆
+    (g : GL (Fin n) R) :
+    transposeInverse₃ (transposeInverse₃ g) = g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FactorizableFunctions"]
+    m1["InverseTranspose"]
+    m2["LocalSpherical<br/>Integrals.Statement"]
+    m3["PartialLFunctions"]
+    m4["HighlyRamified<br/>Characters.Statement"]
+    m5["CountablePlaces"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[PeriodLemmas.FactorizableFunctions](FactorizableFunctions.lean) · [PeriodLemmas.InverseTranspose](../Proofs/PeriodLemmas/InverseTranspose.lean) · [LocalSphericalIntegrals.Statement](../LocalSphericalIntegrals/Statement.lean) · [RankinSelbergIntegrals.PartialLFunctions](../RankinSelbergIntegrals/PartialLFunctions.lean) · [HighlyRamifiedCharacters.Statement](../HighlyRamifiedCharacters/Statement.lean) · [PeriodLemmas.CountablePlaces](../Proofs/PeriodLemmas/CountablePlaces.lean)
 
 ## Files here
 
@@ -48,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Proofs | 6 | [PeriodLemmas/FactorizableFunctions](FactorizableFunctions.lean) → [PeriodLemmas/CountablePlaces](../Proofs/PeriodLemmas/CountablePlaces.lean) |
 | HighlyRamifiedCharacters | 1 | [PeriodLemmas/FactorizableFunctions](FactorizableFunctions.lean) → [HighlyRamifiedCharacters/Statement](../HighlyRamifiedCharacters/Statement.lean) |
 | SatakeUniqueness | 1 | [PeriodLemmas/FactorizableFunctions](FactorizableFunctions.lean) → [SatakeUniqueness/Statement](../SatakeUniqueness/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

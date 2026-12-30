@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [LiftExistence/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `mem_gal_iff_cocycle_eq_zero`
 
-~~~lean
-theorem ArtinGalois.AutomorphyLiftingGlobalData.c_pre1_holds : ArtinGalois.AutomorphyLiftingGlobalData.AxisLargeFieldPreliminaryStep := by
-~~~
+In this directory, [LiftExistence.CocycleKernel](CocycleKernel.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InducedRepresentationHypotheses.lean](InducedRepresentationHypotheses.lean#L89) at line 89
+- $\lbrace x : \mathsf{AbsGaloisRat} \rbrace$
 
-~~~lean
-theorem seed_inputs (hC : ArtinGalois.AutomorphyLiftingGlobalData.Claims2) (hD : DataExist) :
-~~~
+- $( \mathsf{hx} : x \in \mathsf{Gal} \thinspace \mathsf{d2} . \mathsf{kp} )$
+
+The conclusion is
+
+$$
+x \in \mathsf{Gal} \thinspace \mathsf{d6} . M \leftrightarrow \mathsf{d6} . c \thinspace x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_gal_iff_cocycle_eq_zero
+    {x : AbsGaloisRat}
+    (hx : x ∈ Gal d2.kp) :
+    x ∈ Gal d6.M ↔ d6.c x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InducedRepresentation<br/>Hypotheses"]
+    m1["CocycleKernel"]
+    m2["WeightStep"]
+    m3["PlaceRepresentatives"]
+    m4["DiagonalCharacters"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LiftExistence.InducedRepresentationHypotheses](InducedRepresentationHypotheses.lean) · [LiftExistence.CocycleKernel](CocycleKernel.lean) · [BasePoint.WeightStep](../BasePoint/WeightStep.lean) · [LiftingTower.PlaceRepresentatives](../LiftingTower/PlaceRepresentatives.lean) · [LiftExistence.DiagonalCharacters](DiagonalCharacters.lean)
 
 ## Files here
 
@@ -73,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Families | 1 | [LiftExistence/InducedRepresentationHypotheses](InducedRepresentationHypotheses.lean) → [DatumPrimes/FieldDisjointness](../../Families/DatumPrimes/FieldDisjointness.lean) |
 | SolubleLayers | 1 | [LiftExistence/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

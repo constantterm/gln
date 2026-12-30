@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [RigidGeometry/Di
 
 [LocalExpansion/Main](Main.lean) → [DiscExpansion/Existence](../DiscExpansion/Existence.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L61) at line 61
+## Statement of `cf_zero₃`
 
-~~~lean
-theorem regularDiscExpansion_holds (h1 : M1) (h2 : M2) (hCn : ModelConstantsStatement) (hAx : AxLemma₄) : RegularDiscExpansion := by
-~~~
+In this directory, [LocalExpansion.CoefficientUniqueness](CoefficientUniqueness.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LaurentShift.lean](LaurentShift.lean#L100) at line 100
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem mul_prod_gz_shift : ∀ (m : ℕ) (z : Fin m → S), (∀ s, ‖z s‖ < 1) → ∀ {y : K}, ‖y‖ ≤ 1 → ∀ n : ℤ,
-~~~
+The conclusion is
+
+$$
+\mathsf{cf} \thinspace \mathsf{h1} \thinspace \mathsf{h2} \thinspace \mathsf{hCn} \thinspace \mathsf{hH} \thinspace 0 \thinspace n = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cf_zero₃
+    (n : ℕ) :
+    cf h1 h2 hCn hH 0 n = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TaylorRemainder"]
+    m1["CoefficientUniqueness"]
+    m2["PointsOverDiscs"]
+    m3["IntegralCoefficients"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LocalExpansion.TaylorRemainder](TaylorRemainder.lean) · [LocalExpansion.CoefficientUniqueness](CoefficientUniqueness.lean) · [SpecialFibrePoles.PointsOverDiscs](../../Curves/SpecialFibrePoles/PointsOverDiscs.lean) · [LocalExpansion.IntegralCoefficients](IntegralCoefficients.lean)
 
 ## Files here
 
@@ -65,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | DiscExpansion | 4 | [LocalExpansion/Main](Main.lean) → [DiscExpansion/Existence](../DiscExpansion/Existence.lean) |
 | BoundedSeries | 2 | [LocalExpansion/LaurentShift](LaurentShift.lean) → [BoundedSeries/EvaluationNonzero](../BoundedSeries/EvaluationNonzero.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

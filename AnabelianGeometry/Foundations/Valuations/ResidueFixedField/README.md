@@ -16,17 +16,72 @@ One exit from this directory is [GenusPreserved](GenusPreserved.lean), imported 
 
 [ResidueFixedField/GenusPreserved](GenusPreserved.lean) → [GoodReductionRankOne/Part06](../../Assembly/GoodReductionRankOne/Part06.lean) → … 20 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GenusPreserved.lean](GenusPreserved.lean#L83) at line 83
+## Statement of `natCast_prime_ne_zero_and_inv_mem`
 
-~~~lean
-theorem GrdOne2T1Gen_holds : ResidueCompatibleIsoPreservesGenera := grdOne2T1Gen_of GrdOne2T1GenRes_holds
-~~~
+In this directory, [ResidueFixedField.GenusPreserved](GenusPreserved.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenusAssembly.lean](GenusAssembly.lean#L34) at line 34
+- $\lbrace p \thinspace l : \mathbb{N} \rbrace$
 
-~~~lean
-theorem grdOne2T1Gen_of (hRes : FixedFieldResidueField) : ResidueCompatibleIsoPreservesGenera := by
-~~~
+- $( \mathsf{hp} : p . \mathsf{Prime} )$
+
+- $( \mathsf{hl} : l . \mathsf{Prime} )$
+
+- $( \mathsf{hpl} : p \ne l )$
+
+- $\lbrace k_{1} : \mathsf{Type} \rbrace$
+
+- $[ \mathsf{Field} \thinspace k_{1} ]$
+
+- $[ \mathsf{CharP} \thinspace k_{1} \thinspace p ]$
+
+- $( O : \mathbf{N1} \thinspace k_{1} )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+( l : k_{1} ) \ne 0 \land ( l : k_{1} )^{-1} \in O
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem natCast_prime_ne_zero_and_inv_mem
+    {p l : ℕ}
+    (hp : p.Prime)
+    (hl : l.Prime)
+    (hpl : p ≠ l)
+    {k₁ : Type}
+    [Field k₁]
+    [CharP k₁ p]
+    (O : ValuationSubring k₁) :
+    (l : k₁) ≠ 0 ∧ (l : k₁)⁻¹ ∈ O
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Equiv"]
+    m1["GenusPreserved"]
+    m2["GenusAssembly"]
+    m3["ResidueExtensionDegree"]
+    m4["Part06"]
+    m5["FixedPlaceCount"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ResidueFixedField.Equiv](Equiv.lean) · [ResidueFixedField.GenusPreserved](GenusPreserved.lean) · [ResidueFixedField.GenusAssembly](GenusAssembly.lean) · [SpecializationMap.ResidueExtensionDegree](../../FundamentalGroups/SpecializationMap/ResidueExtensionDegree.lean) · [GoodReductionRankOne.Part06](../../Assembly/GoodReductionRankOne/Part06.lean) · [ResidueUnramified.FixedPlaceCount](../../Curves/ResidueUnramified/FixedPlaceCount.lean)
 
 ## Files here
 
@@ -63,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Curves | 3 | [ResidueFixedField/GenusAssembly](GenusAssembly.lean) → [CuspPlaces/FiniteLayer](../../Curves/CuspPlaces/FiniteLayer.lean) |
 | Assembly | 1 | [ResidueFixedField/GenusPreserved](GenusPreserved.lean) → [GoodReductionRankOne/Part06](../../Assembly/GoodReductionRankOne/Part06.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

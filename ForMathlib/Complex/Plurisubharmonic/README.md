@@ -16,17 +16,48 @@ One exit from this directory is [Average](Average.lean), imported by [Complex/Un
 
 [Plurisubharmonic/Average](Average.lean) → [Uniformization/HyperbolicArea](../Uniformization/HyperbolicArea.lean) → … 11 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Average.lean](Average.lean#L106) at line 106
+## Statement of `Complex.exists_toCircle_eq`
 
-~~~lean
-theorem enorm_rpow_mul_measure_ball_le (hp : 0 < p) (hf : DifferentiableOn ℂ f (ball z r)) :
-~~~
+In this directory, [Plurisubharmonic.SubMeanValue](SubMeanValue.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SubMeanValue.lean](SubMeanValue.lean#L122) at line 122
+- $\lbrace t : \mathbb{C} \rbrace$
 
-~~~lean
-theorem integral_circle_le_add_of_leviForm_le {u : ℂ → ℝ} {b ρ : ℝ} {v : ℂ}
-~~~
+- $( \mathsf{ht} : t \in \mathsf{sphere} \thinspace 0 \thinspace 1 )$
+
+The conclusion is
+
+$$
+\exists x : \mathsf{UnitAddCircle} , x . \mathsf{toCircle} = t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Complex.exists_toCircle_eq
+    {t : ℂ}
+    (ht : t ∈ sphere 0 1) :
+    ∃ x : UnitAddCircle, x.toCircle = t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MaximumPrinciple"]
+    m1["SubMeanValue"]
+    m2["Average"]
+    m3["HyperbolicArea"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Plurisubharmonic.MaximumPrinciple](MaximumPrinciple.lean) · [Plurisubharmonic.SubMeanValue](SubMeanValue.lean) · [Plurisubharmonic.Average](Average.lean) · [Uniformization.HyperbolicArea](../Uniformization/HyperbolicArea.lean)
 
 ## Files here
 
@@ -57,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Uniformization | 1 | [Plurisubharmonic/Average](Average.lean) → [Uniformization/HyperbolicArea](../Uniformization/HyperbolicArea.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

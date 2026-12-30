@@ -16,17 +16,47 @@ One exit from this directory is [IntersectionNumbers](IntersectionNumbers.lean),
 
 [Volume/IntersectionNumbers](IntersectionNumbers.lean) → [JointVariety/Compositum](../../ShtukaGraph/JointVariety/Compositum.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IntersectionNumbers.lean](IntersectionNumbers.lean#L96) at line 96
+## Statement of `le_erosion`
 
-~~~lean
-theorem vol_ruler (e : 𝓢.D = d) : vol (𝓚.numbers 𝓢 e) (∑ j, lift j (R j).Q) = 1 := by
-~~~
+In this directory, [Volume.Module](Module.lean#L118) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Transfer.lean](Transfer.lean#L87) at line 87
+- $\lbrace b \rbrace$
 
-~~~lean
-theorem num_lift_eq_zero (e : 𝓢.D = d) {D : Val (𝓕 j).E → ℝ} (t : IsToric D) (z : 0 ≤ D)
-~~~
+The conclusion is
+
+$$
+X \le M . \mathsf{erosion} \thinspace \chi \thinspace P \thinspace b \leftrightarrow \forall k \le b , X \le M . \Gamma \thinspace ( P - \mathsf{lin} \thinspace ( \mathsf{pt} \thinspace \chi \thinspace k ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_erosion
+    {b} :
+    X ≤ M.erosion χ P b ↔ ∀ k ≤ b, X ≤ M.Γ (P - lin (pt χ k))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SegmentSums"]
+    m1["Module"]
+    m2["IntegerDimension"]
+    m3["Simplex"]
+    m4["MonomialSystems"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Toric.SegmentSums](../../../AllRanks/Toric/SegmentSums.lean) · [Volume.Module](Module.lean) · [Volume.IntegerDimension](IntegerDimension.lean) · [Toric.Simplex](../../../AllRanks/Toric/Simplex.lean) · [Volume.MonomialSystems](MonomialSystems.lean)
 
 ## Files here
 
@@ -69,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 2 | [Volume/DegreeIndependence](DegreeIndependence.lean) → [FibrePowers/Main](../Main.lean) |
 | QuantitativeTransport | 2 | [Volume/Sequence](Sequence.lean) → [Growth/Defs](../../QuantitativeTransport/Growth/Defs.lean) |
 | Adjoin.lean | 1 | [Volume/Monomials](Monomials.lean) → [FibrePowers/Adjoin](../Adjoin.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

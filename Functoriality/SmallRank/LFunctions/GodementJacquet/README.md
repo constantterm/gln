@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/TensorP
 
 [GodementJacquet/Main](Main.lean) → [TensorProduct/FromCohomology](../../Assembly/TensorProduct/FromCohomology.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L375) at line 375
+## Statement of `hτR`
 
-~~~lean
-theorem godementJacquetGammaFactor_holds : GodementJacquetGammaFactor := gj0 godementJacquetDeepTwist_holds
-~~~
+In this directory, [GodementJacquet.StabilityStatements](StabilityStatements.lean#L285) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StabilityStatements.lean](StabilityStatements.lean#L1403) at line 1403
+- $( i : \mathsf{Unit} )$
 
-~~~lean
-theorem exEta : ExEta := by
-~~~
+The conclusion is
+
+$$
+\exists c : \mathbb{R} \to L [ \mathbb{R} ] \thinspace \mathbb{C} , \forall t , \tau R \thinspace i \thinspace t = c \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hτR
+    (i : Unit) :
+    ∃ c : ℝ →L[ℝ] ℂ, ∀ t, τR i t = c t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ArchimedeanOperators"]
+    m1["StabilityStatements"]
+    m2["Archimedean<br/>FunctionalEquation"]
+    m3["GaussianFourierTransform"]
+    m4["Main"]
+    m5["FiniteTestData"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GodementJacquet.ArchimedeanOperators](ArchimedeanOperators.lean) · [GodementJacquet.StabilityStatements](StabilityStatements.lean) · [GodementJacquet.ArchimedeanFunctionalEquation](ArchimedeanFunctionalEquation.lean) · [GodementJacquet.GaussianFourierTransform](GaussianFourierTransform.lean) · [GodementJacquet.Main](Main.lean) · [GodementJacquet.FiniteTestData](FiniteTestData.lean)
 
 ## Files here
 
@@ -72,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [GodementJacquet/Main](Main.lean) → [TensorProduct/FromCohomology](../../Assembly/TensorProduct/FromCohomology.lean) |
 | AutomorphicForms | 2 | [GodementJacquet/Main](Main.lean) → [TotallyRealBaseChange/ArchimedeanFactors](../../AutomorphicForms/TotallyRealBaseChange/ArchimedeanFactors.lean) |
 | RankinSelberg | 2 | [GodementJacquet/Main](Main.lean) → [RankinSelberg/Main](../RankinSelberg/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

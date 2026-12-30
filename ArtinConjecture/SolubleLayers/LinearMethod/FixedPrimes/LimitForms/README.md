@@ -16,17 +16,50 @@ One exit from this directory is [Hypotheses](Hypotheses.lean), imported by [Line
 
 [LimitForms/Hypotheses](Hypotheses.lean) → [Assembly/FamilyPropertiesProof](../../Assembly/FamilyPropertiesProof.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Hypotheses.lean](Hypotheses.lean#L11) at line 11
+## Statement of `lies_iff`
 
-~~~lean
-def Lim {A : Type} [CommRing A] (X : Z.Family B.toZ K A) (x : A →+* Ultra ℂ_[J.p]) : Prop :=
-~~~
+In this directory, [LimitForms.LevelsHeckePolynomials](LevelsHeckePolynomials.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClassicalPoints.lean](ClassicalPoints.lean#L23) at line 23
+- $\lbrace v : \mathsf{QPlace} \rbrace$
 
-~~~lean
-theorem const_eq {b} (hs : ArtinGalois.ReciprocityTheoremAssembly.IsCoord c κ b s) (e : κ.O = ArtinGalois.Fam.Oof J c.Ep) {y} (hy : y ∈ X.pts) (o) :
-~~~
+- $\lbrace w : \mathbf{N1} . \mathsf{Pl} \thinspace k \rbrace$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+\mathsf{Lies} \thinspace v . \mathsf{ideal} \thinspace w \leftrightarrow \mathsf{pl} \thinspace k \thinspace v = w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lies_iff
+    {v : QPlace}
+    {w : RamanujanSelberg.Pl k} :
+    Lies v.ideal w ↔ pl k v = w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Places"]
+    m1["LevelsHeckePolynomials"]
+    m2["FamilySystem"]
+    m3["ClassicalPoints"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LayerFamilies.Places](../../../Main/LayerFamilies/Places.lean) · [LimitForms.LevelsHeckePolynomials](LevelsHeckePolynomials.lean) · [GaloisFamilies.FamilySystem](../../../../GaloisFields/Statements/GaloisFamilies/FamilySystem.lean) · [LimitForms.ClassicalPoints](ClassicalPoints.lean)
 
 ## Files here
 
@@ -60,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Complements | 4 | [LimitForms/ClassicalPoints](ClassicalPoints.lean) → [Realisation/Approximants](../../../Complements/LinearMethod/FixedPrimes/Realisation/Approximants.lean) |
 | Assembly | 1 | [LimitForms/Hypotheses](Hypotheses.lean) → [Assembly/FamilyPropertiesProof](../../Assembly/FamilyPropertiesProof.lean) |
 | LimitFormsBaseChange.lean | 1 | [LimitForms/ClassicalPoints](ClassicalPoints.lean) → [FixedPrimes/LimitFormsBaseChange](../LimitFormsBaseChange.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

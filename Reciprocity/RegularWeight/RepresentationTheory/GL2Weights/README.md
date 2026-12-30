@@ -16,17 +16,49 @@ One exit from this directory is [FiniteOrderDichotomy](FiniteOrderDichotomy.lean
 
 [GL2Weights/FiniteOrderDichotomy](FiniteOrderDichotomy.lean) → [SteinbergBlocks/Main](../../GaloisRepresentations/SteinbergBlocks/Main.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteOrderDichotomy.lean](FiniteOrderDichotomy.lean#L840) at line 840
+## Statement of `eq_section_proj_mul_complementFactor`
 
-~~~lean
-theorem extN : UnitaryTraceFormula.SpectralInputs → GlobalNewVectorConstituent := fun _ k _ _ w hw R ω l D y hy hn => by
-~~~
+In this directory, [GL2Weights.FiniteOrderDichotomy](FiniteOrderDichotomy.lean#L477) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeylCharacterFormula.lean](WeylCharacterFormula.lean#L240) at line 240
+- $( g : G )$
 
-~~~lean
-theorem gl2HighestWeightCharacters : GL2HighestWeightCharacters := by
-~~~
+The conclusion is
+
+$$
+g = j \thinspace ( p \thinspace g ) \cdot \mathsf{bb} \thinspace j \thinspace p \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_section_proj_mul_complementFactor
+    (g : G) :
+    g = j (p g) * bb j p g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["FiniteOrderDichotomy"]
+    m2["PadicWeight"]
+    m3["EulerPoincareFunction"]
+    m4["WeylCharacterFormula"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [GL2Weights.FiniteOrderDichotomy](FiniteOrderDichotomy.lean) · [SupercuspidalCongruences.PadicWeight](../../../../Functoriality/SmallRank/PadicGroups/SupercuspidalCongruences/PadicWeight.lean) · [LocalMatchingGL2.EulerPoincareFunction](../../../../Functoriality/SmallRank/TraceFormula/LocalMatchingGL2/EulerPoincareFunction.lean) · [GL2Weights.WeylCharacterFormula](WeylCharacterFormula.lean) · [SteinbergBlocks.Main](../../GaloisRepresentations/SteinbergBlocks/Main.lean)
 
 ## Files here
 
@@ -55,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GaloisRepresentations | 2 | [GL2Weights/FiniteOrderDichotomy](FiniteOrderDichotomy.lean) → [SteinbergBlocks/Main](../../GaloisRepresentations/SteinbergBlocks/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

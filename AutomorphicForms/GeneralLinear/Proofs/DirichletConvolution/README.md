@@ -16,17 +16,46 @@ One exit from this directory is [ConvolutionBound](ConvolutionBound.lean), impor
 
 [DirichletConvolution/ConvolutionBound](ConvolutionBound.lean) → [Class/CompletelyMultiplicative](../SelbergMembership/Class/CompletelyMultiplicative.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConvolutionBound.lean](ConvolutionBound.lean#L9) at line 9
+## Statement of `div_bound`
 
-~~~lean
-lemma bd (a b : ℕ → ℂ) (h1 : a 1 = 1) (η Ca Cb D : ℝ)
-~~~
+In this directory, [DirichletConvolution.DivisorBound](DivisorBound.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DivisorBound.lean](DivisorBound.lean#L29) at line 29
+- $( \varepsilon : \mathbb{R} )$
 
-~~~lean
-theorem div_bound (ε : ℝ) (hε : 0 < ε) :
-~~~
+- $( h \varepsilon : 0 \lt \varepsilon )$
+
+The conclusion is
+
+$$
+\exists C : \mathbb{R} , 0 \le C \land \forall n : \mathbb{N} , n \ne 0 \to ( n . \mathsf{divisors} . \mathsf{card} : \mathbb{R} ) \le C \cdot ( n : \mathbb{R} )^{\varepsilon}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem div_bound
+    (ε : ℝ)
+    (hε : 0 < ε) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ n : ℕ, n ≠ 0 → (n.divisors.card : ℝ) ≤ C * (n : ℝ) ^ ε
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DivisorBound"]
+    m1["ConvolutionBound"]
+    m2["CompletelyMultiplicative"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[DirichletConvolution.DivisorBound](DivisorBound.lean) · [DirichletConvolution.ConvolutionBound](ConvolutionBound.lean) · [Class.CompletelyMultiplicative](../SelbergMembership/Class/CompletelyMultiplicative.lean)
 
 ## Files here
 
@@ -52,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SelbergMembership | 1 | [DirichletConvolution/ConvolutionBound](ConvolutionBound.lean) → [Class/CompletelyMultiplicative](../SelbergMembership/Class/CompletelyMultiplicative.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

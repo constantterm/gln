@@ -16,17 +16,51 @@ One exit from this directory is [MonomialCounts](MonomialCounts.lean), imported 
 
 [Liouville/MonomialCounts](MonomialCounts.lean) → [ZeroEstimate/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [MonomialCounts.lean](MonomialCounts.lean#L18) at line 18
+## Statement of `pow_le_card`
 
-~~~lean
-theorem card_le (V : Set (MvPolynomial τ F)) (k : ℕ) : Fintype.card (Mon τ k) ≤
-~~~
+In this directory, [Liouville.MonomialCounts](MonomialCounts.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Rank.lean](Rank.lean#L66) at line 66
+- $\lbrace d : \mathbb{N} \rbrace$
 
-~~~lean
-theorem Tempered.finrank_le [Fintype μ] {ν : κ → Type*} {x : ∀ i, ν i → μ → F}
-~~~
+- $( \mathsf{hd} : 0 \lt d )$
+
+- $( k : \mathbb{N} )$
+
+The conclusion is
+
+$$
+k^{d} \le d^{d} \cdot \mathsf{Fintype} . \mathsf{card} \thinspace ( \mathsf{Mon} \thinspace ( \mathsf{Fin} \thinspace d ) \thinspace k )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pow_le_card
+    {d : ℕ}
+    (hd : 0 < d)
+    (k : ℕ) :
+    k ^ d ≤ d ^ d * Fintype.card (Mon (Fin d) k)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["MonomialCounts"]
+    m2["ZeroEstimate.Main"]
+    m3["Monodromy.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ZeroEstimate.Basic](../Basic.lean) · [Liouville.MonomialCounts](MonomialCounts.lean) · [ZeroEstimate.Main](../Main.lean) · [Monodromy.Main](../../Monodromy/Main.lean)
 
 ## Files here
 
@@ -57,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 3 | [Liouville/MonomialCounts](MonomialCounts.lean) → [ZeroEstimate/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

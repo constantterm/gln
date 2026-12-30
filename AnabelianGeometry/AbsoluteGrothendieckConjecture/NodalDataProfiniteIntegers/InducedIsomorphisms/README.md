@@ -16,17 +16,53 @@ One exit from this directory is [InnerAutomorphisms](InnerAutomorphisms.lean), i
 
 [InducedIsomorphisms/InnerAutomorphisms](InnerAutomorphisms.lean) → [NodalDataProfiniteIntegers/Main](../Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InnerAutomorphisms.lean](InnerAutomorphisms.lean#L44) at line 44
+## Statement of `cyclotomicCharacter_eq_of_proj_eq`
 
-~~~lean
-theorem inner_of_inner_on_stabilizers : Inj_Cut p := by
-~~~
+In this directory, [InducedIsomorphisms.ThicknessAlongEdge](ThicknessAlongEdge.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Surjectivity.lean](Surjectivity.lean#L105) at line 105
+- $\lbrace \gamma : E \rbrace$
 
-~~~lean
-theorem nodalIsomTheoremFixedGraph_of_parts (hIs : ExtensionIsoFromTowers p) (hLf : CurveIsoLiftsToExtensions p) (hF : FunAuxiliaryStatement p) (hK : KummerCocycleProperties p) (hT : EdgeThicknessClass₂ p)
-~~~
+- $\lbrace \gamma^{\prime} : E^{\prime} \rbrace$
+
+- $( h : \pi^{\prime} \thinspace \gamma^{\prime} = \pi \thinspace \gamma )$
+
+The conclusion is
+
+$$
+\mathsf{chF} \thinspace \pi^{\prime} \thinspace \gamma^{\prime} = \mathsf{chF} \thinspace \pi \thinspace \gamma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cyclotomicCharacter_eq_of_proj_eq
+    {γ : E}
+    {γ' : E'}
+    (h : π' γ' = π γ) :
+    chF π' γ' = chF π γ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EdgeComparison"]
+    m1["ThicknessAlongEdge"]
+    m2["InnerAutomorphisms"]
+    m3["LocalIsomorphisms"]
+    m4["ThicknessAgreement"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[InducedIsomorphisms.EdgeComparison](EdgeComparison.lean) · [InducedIsomorphisms.ThicknessAlongEdge](ThicknessAlongEdge.lean) · [InducedIsomorphisms.InnerAutomorphisms](InnerAutomorphisms.lean) · [InducedIsomorphisms.LocalIsomorphisms](LocalIsomorphisms.lean) · [InducedIsomorphisms.ThicknessAgreement](../../ClosedProfiniteNodal/InducedIsomorphisms/ThicknessAgreement.lean)
 
 ## Files here
 
@@ -71,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 4 | [InducedIsomorphisms/GluingStabiliserIsomorphisms](GluingStabiliserIsomorphisms.lean) → [NodalDataProfiniteIntegers/Main](../Main.lean) |
 | GaloisAction | 3 | [InducedIsomorphisms/ThicknessAlongEdge](ThicknessAlongEdge.lean) → [GaloisAction/ActionOnFlagGroups](../GaloisAction/ActionOnFlagGroups.lean) |
 | Converse | 2 | [InducedIsomorphisms/KummerCocycleTransport](KummerCocycleTransport.lean) → [Converse/GluedExtensionDatum](../Converse/GluedExtensionDatum.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

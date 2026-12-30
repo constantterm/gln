@@ -16,17 +16,49 @@ One exit from this directory is [EigenvectorExistence](EigenvectorExistence.lean
 
 [AdelicDefinitionsGL2/EigenvectorExistence](EigenvectorExistence.lean) → [CuspForms/DefinitionComparison](../../Assembly/CuspForms/DefinitionComparison.lean) → [ArchimedeanComponents/Main](../../../../Results/AllFields/ArchimedeanComponents/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EigenvectorExistence.lean](EigenvectorExistence.lean#L126) at line 126
+## Statement of `exists_rep`
 
-~~~lean
-theorem sanEx (hA : IsoA) (hB : IsoB) (hD : IsoD) (hS : SanDom) (hL : LocF) (hb : Bdd) (hs : SmT) (hc : AlgC) : CuspFormsExist := by
-~~~
+In this directory, [AdelicDefinitionsGL2.FundamentalDomain](FundamentalDomain.lean#L75) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FundamentalDomain.lean](FundamentalDomain.lean#L119) at line 119
+- $( x : \mathsf{Ad} \thinspace K )$
 
-~~~lean
-theorem D0_compact : ∃ C : Set (Ad K), IsCompact C ∧ D0 K ⊆ C := by
-~~~
+The conclusion is
+
+$$
+\exists c : K , \mathsf{algebraMap} \thinspace K \thinspace ( \mathsf{Ad} \thinspace K ) \thinspace c + x \in \mathsf{D0} \thinspace K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_rep
+    (x : Ad K) :
+    ∃ c : K, algebraMap K (Ad K) c + x ∈ D0 K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdelicGroup"]
+    m1["FundamentalDomain"]
+    m2["AdditiveCharacter"]
+    m3["DefinitionProperties"]
+    m4["Main"]
+    m5["UnipotentRadical"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CuspidalBasics.AdelicGroup](../CuspidalBasics/AdelicGroup.lean) · [AdelicDefinitionsGL2.FundamentalDomain](FundamentalDomain.lean) · [WeilRepresentation.AdditiveCharacter](../../HarmonicAnalysis/WeilRepresentation/AdditiveCharacter.lean) · [RamanujanSelbergGL2.DefinitionProperties](../../Statements/RamanujanSelbergGL2/DefinitionProperties.lean) · [AdelicDefinitionsGL2.Main](Main.lean) · [CuspFormVectors.UnipotentRadical](../CuspFormVectors/UnipotentRadical.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RamanujanSelbergGL2 | 6 | [AdelicDefinitionsGL2/ClassicalMaassForms](ClassicalMaassForms.lean) → [RamanujanSelbergGL2/LocalVector](../RamanujanSelbergGL2/LocalVector.lean) |
 | Statements | 2 | [AdelicDefinitionsGL2/ClassicalMaassForms](ClassicalMaassForms.lean) → [JacquetLanglands/TotallyRealFields](../../Statements/JacquetLanglands/TotallyRealFields.lean) |
 | Assembly | 1 | [AdelicDefinitionsGL2/EigenvectorExistence](EigenvectorExistence.lean) → [CuspForms/DefinitionComparison](../../Assembly/CuspForms/DefinitionComparison.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

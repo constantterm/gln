@@ -16,17 +16,47 @@ One exit from this directory is [MainClauses/Main](MainClauses/Main.lean), impor
 
 [MainClauses/Main](MainClauses/Main.lean) → [AllFields/Main](../AllFields/Main.lean) → … 5 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [MainClauses/Main.lean](MainClauses/Main.lean#L18) at line 18
+## Statement of `kerη`
 
-~~~lean
-theorem joint2_adm (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : AutomorphicRepresentation.FunctorialityWithTensorRigidity := AutomorphicRepresentation.joint2_eq ▸ joint2 hG (classPropert…
-~~~
+In this subtree, [SolubleCase.Part03](SolubleCase/Part03.lean#L250) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CuspidalityCriteria/Main.lean](CuspidalityCriteria/Main.lean#L124) at line 124
+- $( g : \mathsf{Gal} \thinspace c . F )$
 
-~~~lean
-theorem cuspidalityCriterionFrame_admissible (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) (j : ∀ (k k' : Fld) [NumberField k] [NumberField k'], _root_.SolubleTowers.Adm k → _root_.SolubleT…
-~~~
+The conclusion is
+
+$$
+c . \mathsf{sys} . \eta \thinspace g = 1 \leftrightarrow ( g : G ) \in \mathsf{Gal} \thinspace c . F_{1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem kerη
+    (g : Gal c.F) :
+    c.sys.η g = 1 ↔ (g : G) ∈ Gal c.F₁
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Part03"]
+    m2["Part02"]
+    m3["AlmostEverywhereMatching"]
+    m4["Part04"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SolubleCase.Basic](SolubleCase/Basic.lean) · [SolubleCase.Part03](SolubleCase/Part03.lean) · [SolubleCase.Part02](SolubleCase/Part02.lean) · [SolubleArtin.AlmostEverywhereMatching](../SmallRank/GaloisRepresentations/SolubleArtin/AlmostEverywhereMatching.lean) · [SolubleCase.Part04](SolubleCase/Part04.lean)
 
 ## Subdirectories
 
@@ -62,5 +92,3 @@ theorem cuspidalityCriterionFrame_admissible (hG : UnitarySimilitudeShimura.Galo
 | AllFields | 14 | [MainClauses/Main](MainClauses/Main.lean) → [AllFields/Main](../AllFields/Main.lean) |
 | ClassesOfFields | 9 | [MainClauses/Main](MainClauses/Main.lean) → [ClassesOfFields/Main](../ClassesOfFields/Main.lean) |
 | Bridges | 3 | [CuspidalityCriteria/Main](CuspidalityCriteria/Main.lean) → [Bridges/Part01](../Bridges/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

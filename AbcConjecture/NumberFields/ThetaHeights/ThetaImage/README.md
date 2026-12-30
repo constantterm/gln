@@ -16,17 +16,42 @@ One exit from this directory is [Statements/Main](Statements/Main.lean), importe
 
 [Statements/Main](Statements/Main.lean) → [ThetaHeightExplicit/JacobiReduction](../../../../ZilberPink/Siegel/ThetaHeightExplicit/JacobiReduction.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statements/Main.lean](Statements/Main.lean#L112) at line 112
+## Statement of `halfShift_zero`
 
-~~~lean
-theorem thetaImageClosed (h : ThetaImageCutOut) : ThetaImageClosed :=
-~~~
+In this subtree, [ThetaCone.HalfPeriodsNoCommonZero](ThetaCone/HalfPeriodsNoCommonZero.lean#L86) gives the following lemma. Section variables and instances remain in scope.
 
-From [ThetaCone/Statement.lean](ThetaCone/Statement.lean#L14) at line 14
+The conclusion is
 
-~~~lean
-def ThetaFunctionTransformation : Prop :=
-~~~
+$$
+\mathsf{halfShift} \thinspace ( 0 : \mathsf{Fin} \thinspace g \to \mathsf{Fin} \thinspace 2 ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma halfShift_zero :
+    halfShift (0 : Fin g → Fin 2) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["HalfPeriodsNoCommonZero"]
+    m2["Analytic"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ThetaCone.Statement](ThetaCone/Statement.lean) · [ThetaCone.HalfPeriodsNoCommonZero](ThetaCone/HalfPeriodsNoCommonZero.lean) · [ArchimedeanNorm.Analytic](../FaltingsThetaComparison/ArchimedeanNorm/Analytic.lean) · [Statements.Main](Statements/Main.lean)
 
 ## Subdirectories
 
@@ -67,5 +92,3 @@ def ThetaFunctionTransformation : Prop :=
 | Torus | 10 | [Bicone/ThetaFunctionSmooth](Bicone/ThetaFunctionSmooth.lean) → [Torus/ThetaPresentations](../Torus/ThetaPresentations.lean) |
 | FaltingsThetaComparison | 8 | [Bicone/Statement](Bicone/Statement.lean) → [Presentations/Conjugate](../FaltingsThetaComparison/Presentations/Conjugate.lean) |
 | AbelianVarieties | 5 | [ThetaCone/Statement](ThetaCone/Statement.lean) → [ThetaSpan/ConeClosed](../../../../AbelianVarieties/ThetaSpan/ConeClosed.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

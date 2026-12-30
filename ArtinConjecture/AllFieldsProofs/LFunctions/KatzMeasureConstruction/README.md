@@ -16,17 +16,56 @@ One exit from this directory is [FundamentalCycle](FundamentalCycle.lean), impor
 
 [KatzMeasureConstruction/FundamentalCycle](FundamentalCycle.lean) → [KatzMeasure/ExistenceFromCocycle](../KatzMeasure/ExistenceFromCocycle.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FundamentalCycle.lean](FundamentalCycle.lean#L81) at line 81
+## Statement of `at_mul`
 
-~~~lean
-theorem headCycle_holds : HeadCycle := by
-~~~
+In this directory, [KatzMeasureConstruction.ReadingsOpen](ReadingsOpen.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LinearFormBound.lean](LinearFormBound.lean#L61) at line 61
+$$
+( x \thinspace y : \mathsf{SquareMatrix}_{2} \thinspace 1 \thinspace ( \mathsf{FiniteAdeles}_{6} \thinspace K ) )
+$$
 
-~~~lean
-theorem ArtinAllFieldsProofs.Z.X.headFormBound_holds : ArtinAllFieldsProofs.Z.X.HeadFormBound := by
-~~~
+- $( w : \mathbf{N1} \thinspace K )$
+
+Here $\mathbf{N1}$ denotes `FinitePlaceType`.
+
+The conclusion is
+
+$$
+( x \cdot y ) \thinspace 0 \thinspace 0 \thinspace w = x \thinspace 0 \thinspace 0 \thinspace w \cdot y \thinspace 0 \thinspace 0 \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem at_mul
+    (x y : SquareMatrix₂ 1 (FiniteAdeles₆ K))
+    (w : FinitePlaceType K) :
+    (x * y) 0 0 w = x 0 0 w * y 0 0 w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Adeles"]
+    m1["ReadingsOpen"]
+    m2["PadicEmbeddings"]
+    m3["LinearForm"]
+    m4["LinearFormBound"]
+    m5["LocalTestFunctions"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ZetaOperator.Adeles](../../../SolubleLayers/LinearMethod/ZetaOperator/Adeles.lean) · [KatzMeasureConstruction.ReadingsOpen](ReadingsOpen.lean) · [Adele.PadicEmbeddings](../../../SolubleLayers/ZetaCocycles/KroneckerCocycle/Adele/PadicEmbeddings.lean) · [KatzMeasureConstruction.LinearForm](../../Statements/KatzMeasureConstruction/LinearForm.lean) · [KatzMeasureConstruction.LinearFormBound](LinearFormBound.lean) · [TateZetaIntegral.LocalTestFunctions](../TateZetaIntegral/LocalTestFunctions.lean)
 
 ## Files here
 
@@ -72,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Lattices | 1 | [KatzMeasureConstruction/PadicEmbeddingProduct](PadicEmbeddingProduct.lean) → [SelfDualVolume/WittUnit](../../Lattices/SelfDualVolume/WittUnit.lean) |
 | NumberFields | 1 | [KatzMeasureConstruction/FundamentalCycle](FundamentalCycle.lean) → [SignedFundamentalDomain/CountIndependence](../../NumberFields/SignedFundamentalDomain/CountIndependence.lean) |
 | TateZetaIntegral | 1 | [KatzMeasureConstruction/ReadingsOpen](ReadingsOpen.lean) → [TateZetaIntegral/LocalTestFunctions](../TateZetaIntegral/LocalTestFunctions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

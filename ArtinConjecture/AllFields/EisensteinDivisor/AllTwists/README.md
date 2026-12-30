@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AllFields/Eisens
 
 [AllTwists/Main](Main.lean) → [EisensteinDivisor/AllTwists](../AllTwists.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L103) at line 103
+## Statement of `aug_prodEquiv`
 
-~~~lean
-theorem katzXi_of_self (K : ∀ {S : F.Lev}, S.IsDeep → S.Large → Th.KatzXi S n S) (hi : S.InfOrder S T) : Th.KatzXi S n T := by
-~~~
+In this directory, [AllTwists.UniversalPair](UniversalPair.lean#L100) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Universal.lean](Universal.lean#L143) at line 143
+- $( \mu )$
 
-~~~lean
-theorem DvdOn.cancel {w : Place p} (h : DvdOn (T.add w) Th 𝔰 θ Ξ) (hθ : HasEuler Th θ) (hΞ : HasEuler Th Ξ) (hw : w ∉ T) (hd : w.IsDeep F.G)
-~~~
+The conclusion is
+
+$$
+\mathsf{mapCoeff} \thinspace \Delta \thinspace ( \mathsf{aug} \thinspace O \thinspace \Gamma ) . \mathsf{toRingHom} \thinspace ( \mathsf{prodEquiv} \thinspace O \thinspace \Gamma \thinspace \Delta \thinspace \mu ) = \mathsf{push} \thinspace O \thinspace ( . \mathsf{snd} \thinspace \Gamma \thinspace \Delta ) \thinspace \mu
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem aug_prodEquiv
+    (μ) :
+    mapCoeff Δ (aug O Γ).toRingHom (prodEquiv O Γ Δ μ) = push O (.snd Γ Δ) μ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NaturalFunctions"]
+    m1["UniversalPair"]
+    m2["FlatColonIdeals"]
+    m3["DescentAlgebra"]
+    m4["Universal"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CharacterSpaces.NaturalFunctions](../../CharacterSpaces/NaturalFunctions.lean) · [AllTwists.UniversalPair](UniversalPair.lean) · [CohenMacaulay.FlatColonIdeals](../../../SolubleLayers/Algebra/CohenMacaulay/FlatColonIdeals.lean) · [Ladder.DescentAlgebra](../Ladder/DescentAlgebra.lean) · [AllTwists.Universal](Universal.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllTwists.lean | 1 | [AllTwists/Main](Main.lean) → [EisensteinDivisor/AllTwists](../AllTwists.lean) |
 | Ladder | 1 | [AllTwists/Main](Main.lean) → [Ladder/NuConjugation](../Ladder/NuConjugation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

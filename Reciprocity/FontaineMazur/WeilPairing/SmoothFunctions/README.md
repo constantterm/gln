@@ -16,17 +16,52 @@ One exit from this directory is [Plateau](Plateau.lean), imported by [Cover/Divi
 
 [SmoothFunctions/Plateau](Plateau.lean) → [Divisor/Approximation](../../Cover/Divisor/Approximation.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Plateau.lean](Plateau.lean#L278) at line 278
+## Statement of `exists_test_ge`
 
-~~~lean
-theorem IsSmooth.tendsto_derivs_sub_cutoff (hD : IsSmooth D) :
-~~~
+In this directory, [SmoothFunctions.Plateau](Plateau.lean#L153) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L267) at line 267
+- $( \mathsf{hs} : \mathbf{N1} \thinspace D )$
 
-~~~lean
-theorem norm_hat_le (hD : IsSmooth D) (t : ℝ) : (1 + |t|) ^ 2 * ‖hat D t‖ ≤
-~~~
+- $( \mathsf{hC} : \forall u , D \thinspace u \le C )$
+
+Here $\mathbf{N1}$ denotes `HasCompactSupport`.
+
+The conclusion is
+
+$$
+\exists g , \mathsf{IsTest} \thinspace g \land 0 \le g \land D \le g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_test_ge
+    (hs : HasCompactSupport D)
+    (hC : ∀ u, D u ≤ C) :
+    ∃ g, IsTest g ∧ 0 ≤ g ∧ D ≤ g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Plateau"]
+    m2["Approximation"]
+    m3["ExplicitFormula"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[SmoothFunctions.Basic](Basic.lean) · [SmoothFunctions.Plateau](Plateau.lean) · [Divisor.Approximation](../../Cover/Divisor/Approximation.lean) · [WeilPairing.ExplicitFormula](../ExplicitFormula.lean) · [Spectral.Main](../../Automorphy/Spectral/Main.lean)
 
 ## Files here
 
@@ -57,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Primes | 2 | [SmoothFunctions/Plateau](Plateau.lean) → [Primes/Sums](../../Primes/Sums.lean) |
 | SmoothFunctions.lean | 2 | [SmoothFunctions/Convolution](Convolution.lean) → [WeilPairing/SmoothFunctions](../SmoothFunctions.lean) |
 | Approximation.lean | 1 | [SmoothFunctions/Plateau](Plateau.lean) → [WeilPairing/Approximation](../Approximation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

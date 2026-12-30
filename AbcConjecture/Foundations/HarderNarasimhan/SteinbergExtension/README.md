@@ -16,17 +16,46 @@ One exit from this directory is [CoefficientRings](CoefficientRings.lean), impor
 
 [SteinbergExtension/CoefficientRings](CoefficientRings.lean) → [GradedStructure/PolynomialRepresentations](../../JetTheory/GradedStructure/PolynomialRepresentations.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CoefficientRings.lean](CoefficientRings.lean#L187) at line 187
+## Statement of `mem_reg_coe`
 
-~~~lean
-theorem exists_ext (F : Type) [Field F] [Algebra K F] :
-~~~
+In this directory, [SteinbergExtension.LocalRings](LocalRings.lean#L75) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalRings.lean](LocalRings.lean#L113) at line 113
+- $\lbrace c : K \rbrace$
 
-~~~lean
-theorem eq_zero_of_C_eq {c a : K} {r : RatFunc K} (hr : r ∈ reg (c : OnePoint K))
-~~~
+- $\lbrace r : \mathsf{RatFunc} \thinspace K \rbrace$
+
+The conclusion is
+
+$$
+r \in \mathsf{reg} \thinspace ( c : \mathsf{OnePoint} \thinspace K ) \leftrightarrow r . \mathsf{denom} . \mathsf{eval} \thinspace c \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_reg_coe
+    {c : K}
+    {r : RatFunc K} :
+    r ∈ reg (c : OnePoint K) ↔ r.denom.eval c ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalRings"]
+    m1["Polynomial<br/>Representations"]
+    m2["Bundle"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[SteinbergExtension.LocalRings](LocalRings.lean) · [GradedStructure.PolynomialRepresentations](../../JetTheory/GradedStructure/PolynomialRepresentations.lean) · [GradedStructure.Bundle](../../JetTheory/GradedStructure/Bundle.lean)
 
 ## Files here
 
@@ -53,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | JetTheory | 2 | [SteinbergExtension/CoefficientRings](CoefficientRings.lean) → [GradedStructure/PolynomialRepresentations](../../JetTheory/GradedStructure/PolynomialRepresentations.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

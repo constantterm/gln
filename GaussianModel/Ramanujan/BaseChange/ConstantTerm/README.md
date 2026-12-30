@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Ramanujan/BaseCh
 
 [ConstantTerm/Main](Main.lean) → [BaseChange/Main](../Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L98) at line 98
+## Statement of `exists_blocks`
 
-~~~lean
-theorem slowConstant {n : ℕ} {E : Type} [Field E] [NumberField E] {v : Place E} (ih : ∀ m, 0 < m → m < n → ∀ p : Place E, Tempered m p) : SlowConstant n v := by
-~~~
+In this directory, [ConstantTerm.BlockMatrices](BlockMatrices.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Modulus.lean](Modulus.lean#L124) at line 124
+- $( X : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace ( a + b ) ) \thinspace ( \mathsf{Fin} \thinspace ( a + b ) ) \thinspace R )$
 
-~~~lean
-theorem tsum_integral_cell {f : (ι → Adele E) → ℂ} (i : Integrable f) : ∑' γ, ∫ x, f (rat γ + x) ∂cell E ι = ∫ x, f x := by
-~~~
+The conclusion is
+
+$$
+\exists A \thinspace B \thinspace C \thinspace D , X = \mathsf{blocks} \thinspace A \thinspace B \thinspace C \thinspace D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_blocks
+    (X : Matrix (Fin (a + b)) (Fin (a + b)) R) :
+    ∃ A B C D, X = blocks A B C D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HermitianMatrices"]
+    m1["BlockMatrices"]
+    m2["Parabolic"]
+    m3["Modulus"]
+    m4["Defs"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[BaseChange.HermitianMatrices](../HermitianMatrices.lean) · [ConstantTerm.BlockMatrices](BlockMatrices.lean) · [ConstantTerm.Parabolic](Parabolic.lean) · [ConstantTerm.Modulus](Modulus.lean) · [BaseChange.Defs](../Defs.lean)
 
 ## Files here
 
@@ -74,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TensorProducts | 2 | [ConstantTerm/LocalMatrices](LocalMatrices.lean) → [Zeros/CharactersAndTwists](../../../TensorProducts/Zeros/CharactersAndTwists.lean) |
 | FormsAsCovers | 1 | [ConstantTerm/LocalMatrices](LocalMatrices.lean) → [CuspForms/HeckeOperators](../../../FormsAsCovers/SheafTests/CuspForms/HeckeOperators.lean) |
 | Main.lean | 1 | [ConstantTerm/Main](Main.lean) → [BaseChange/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

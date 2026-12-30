@@ -16,17 +16,58 @@ One exit from this directory is [DegreeOnePlace](DegreeOnePlace.lean), imported 
 
 [FunctionFieldRamification/DegreeOnePlace](DegreeOnePlace.lean) → [DefinableFunctions/BasisOrders](../../Families/DefinableFunctions/BasisOrders.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DegreeOnePlace.lean](DegreeOnePlace.lean#L179) at line 179
+## Statement of `valuation_lt_one_iff_eq_zero_or_inv_notMem₁₄`
 
-~~~lean
-theorem const_approx_of_deg_one_place_below {k K0 Ω : Type} [Field k] [Field K0] [Field Ω] [Algebra k K0]
-~~~
+In this directory, [FunctionFieldRamification.ValuationLemmas](ValuationLemmas.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Conjugacy.lean](Conjugacy.lean#L8) at line 8
+- $\lbrace L : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem valuationRingConjugacy_holds : ValuationRingConjugacy := by
-~~~
+- $[ \mathsf{Field} \thinspace L ]$
+
+- $( v : \mathbf{N1} \thinspace L )$
+
+- $( x : L )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+v . \mathsf{valuation} \thinspace x \lt 1 \leftrightarrow x = 0 \lor x^{-1} \notin v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_lt_one_iff_eq_zero_or_inv_notMem₁₄
+    {L : Type}
+    [Field L]
+    (v : ValuationSubring L)
+    (x : L) :
+    v.valuation x < 1 ↔ x = 0 ∨ x⁻¹ ∉ v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisStatements"]
+    m1["ValuationLemmas"]
+    m2["GaloisReduction"]
+    m3["AllPrimes"]
+    m4["Statement"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[TameAffineLine.GaloisStatements](../../FundamentalGroups/TameAffineLine/GaloisStatements.lean) · [FunctionFieldRamification.ValuationLemmas](ValuationLemmas.lean) · [TameAffineLine.GaloisReduction](../../FundamentalGroups/TameAffineLine/GaloisReduction.lean) · [ArtinSchreier.AllPrimes](../../Families/ArtinSchreier/AllPrimes.lean) · [FundamentalIdentity.Statement](../FundamentalIdentity/Statement.lean)
 
 ## Files here
 
@@ -67,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 3 | [FunctionFieldRamification/DegreeOnePlace](DegreeOnePlace.lean) → [DefinableFunctions/BasisOrders](../../Families/DefinableFunctions/BasisOrders.lean) |
 | FundamentalGroups | 1 | [FunctionFieldRamification/ValuationLemmas](ValuationLemmas.lean) → [TameAffineLine/GaloisReduction](../../FundamentalGroups/TameAffineLine/GaloisReduction.lean) |
 | InertiaLifting | 1 | [FunctionFieldRamification/Conjugacy](Conjugacy.lean) → [InertiaLifting/DecompositionLift](../InertiaLifting/DecompositionLift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

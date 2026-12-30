@@ -16,11 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [AdelicLevels/Wea
 
 [Global/Main](Main.lean) → [WeakBaseChange/Main](../../../AllFieldsProofs/AdelicLevels/WeakBaseChange/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `ArtinGalois.LocalGlobalCompatibilityInputs.globalClassFieldTheory_holds`
 
-~~~lean
-theorem ArtinGalois.LocalGlobalCompatibilityInputs.globalClassFieldTheory_holds : ArtinGalois.LocalGlobalCompatibilityInputs.GlobalClassFieldTheory₂ := by
-~~~
+In this directory, [Global.Main](Main.lean#L6) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `LocalGlobalCompatibilityInputs`, $\mathbf{N2}$ denotes `GlobalClassFieldTheory`.
+
+The conclusion is
+
+$$
+\mathsf{ArtinGalois} . \mathbf{N1} . \mathbf{N2}_{2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ArtinGalois.LocalGlobalCompatibilityInputs.globalClassFieldTheory_holds :
+    ArtinGalois.LocalGlobalCompatibilityInputs.GlobalClassFieldTheory₂
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Prerequisites"]
+    m1["Global.Main"]
+    m2["Compatibility"]
+    m3["CharacterOfForm"]
+    m4["WeakBaseChange.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CyclicBaseChange.Prerequisites](../../Assembly/CyclicBaseChange/Prerequisites.lean) · [Global.Main](Main.lean) · [Hypotheses.Compatibility](../../Statements/Hypotheses/Compatibility.lean) · [ArtinCharacters.CharacterOfForm](../ArtinCharacters/CharacterOfForm.lean) · [WeakBaseChange.Main](../../../AllFieldsProofs/AdelicLevels/WeakBaseChange/Main.lean)
 
 ## Files here
 
@@ -47,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFieldsProofs | 1 | [Global/Main](Main.lean) → [WeakBaseChange/Main](../../../AllFieldsProofs/AdelicLevels/WeakBaseChange/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [CharacterOrthogonality](CharacterOrthogonality.
 
 [ThetaSections/CharacterOrthogonality](CharacterOrthogonality.lean) → [ThetaSeries/Support](../../../../PadicPeriodBound/SiegelFamilies/ThetaSeries/Support.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CharacterOrthogonality.lean](CharacterOrthogonality.lean#L91) at line 91
+## Statement of `translate_zero_function`
 
-~~~lean
-theorem sum_translation_conj_sum_signedTranslation {m : ℕ} (hm : m ≠ 0) (F : (Fin (g + g) → ℝ) → ℂ) :
-~~~
+In this directory, [ThetaSections.SectionSums](SectionSums.lean#L92) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StrictCauchySchwarz.lean](StrictCauchySchwarz.lean#L207) at line 207
+- $( b : \mathsf{Fin} \thinspace ( g + g ) \to \mathbb{R} )$
 
-~~~lean
-lemma theta_strict_cauchy_schwarz (hF : Facts g) {Ω : Mat ℂ g} (h : Sieg Ω) (y e : Fin (g + g) → ℝ)
-~~~
+The conclusion is
+
+$$
+\mathsf{tr} \thinspace b \thinspace ( 0 : ( \mathsf{Fin} \thinspace ( g + g ) \to \mathbb{R} ) \to \mathbb{C} ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem translate_zero_function
+    (b : Fin (g + g) → ℝ) :
+    tr b (0 : (Fin (g + g) → ℝ) → ℂ) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["SectionSums"]
+    m2["MatrixNorm"]
+    m3["FieldExtension"]
+    m4["ShiftedSums"]
+    m5["Lattice"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AuxiliaryFunctions.Defs](../AuxiliaryFunctions/Defs.lean) · [ThetaSections.SectionSums](SectionSums.lean) · [SymplecticMatrices.MatrixNorm](../../LinearAlgebra/SymplecticMatrices/MatrixNorm.lean) · [TateHodgeTensors.FieldExtension](../../Motives/TateHodgeTensors/FieldExtension.lean) · [ThetaSections.ShiftedSums](ShiftedSums.lean) · [Theta.Lattice](../../../../../AnabelianGeometry/ProPReciprocityLaw/BaseCases/Theta/Lattice.lean)
 
 ## Files here
 
@@ -68,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ThetaModels | 3 | [ThetaSections/ConjugationQuotient](ConjugationQuotient.lean) → [ThetaModels/PointConjugates](../../../ThetaModels/PointConjugates.lean) |
 | ModuliSpaces | 2 | [ThetaSections/SectionSums](SectionSums.lean) → [SiegelHodgeLocus/SeparatingCharacteristics](../../ModuliSpaces/SiegelHodgeLocus/SeparatingCharacteristics.lean) |
 | AnabelianGeometry | 1 | [ThetaSections/SectionSums](SectionSums.lean) → [Theta/Lattice](../../../../../AnabelianGeometry/ProPReciprocityLaw/BaseCases/Theta/Lattice.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

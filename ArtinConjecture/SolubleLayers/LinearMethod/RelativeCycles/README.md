@@ -16,17 +16,45 @@ One exit from this directory is [Independence](Independence.lean), imported by [
 
 [RelativeCycles/Independence](Independence.lean) → [Assembly/Automorphic](../Assembly/Automorphic.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Independence.lean](Independence.lean#L27) at line 27
+## Statement of `exists_part`
 
-~~~lean
-theorem labelledCapsHomologous_holds : ArtinGalois.LabelledCapChange.LabelledCapsHomologous := by
-~~~
+In this directory, [RelativeCycles.SimplicialFanComponent](SimplicialFanComponent.lean#L96) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CycleVanishing.lean](CycleVanishing.lean#L76) at line 76
+- $( m : x \in \Omega )$
 
-~~~lean
-theorem Cyc.ev_eq_zero (std : X.Std) (pos : 0 < c) (lt : c < c') {D o} (h : Cyc X c D)
-~~~
+The conclusion is
+
+$$
+\exists g \in F , \exists i , x \in \mathsf{part} \thinspace g . \mathsf{get} \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_part
+    (m : x ∈ Ω) :
+    ∃ g ∈ F, ∃ i, x ∈ part g.get i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConeFan"]
+    m1["SimplicialFanComponent"]
+    m2["ProperOnRays"]
+    m3["SimplicialFan"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Triangulation.ConeFan](../../../GaloisFields/Statements/Triangulation/ConeFan.lean) · [RelativeCycles.SimplicialFanComponent](SimplicialFanComponent.lean) · [InvariantFans.ProperOnRays](../../../GaloisFields/Topology/InvariantFans/ProperOnRays.lean) · [RelativeCycles.SimplicialFan](SimplicialFan.lean)
 
 ## Subdirectories
 
@@ -70,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [RelativeCycles/Independence](Independence.lean) → [Assembly/Automorphic](../Assembly/Automorphic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

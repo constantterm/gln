@@ -16,17 +16,49 @@ One exit from this directory is [Points/SpecialPointDefs](Points/SpecialPointDef
 
 [Points/SpecialPointDefs](Points/SpecialPointDefs.lean) → [EveryField/OrdinaryHypotheses](../EveryField/OrdinaryHypotheses.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Points/SpecialPointDefs.lean](Points/SpecialPointDefs.lean#L10) at line 10
+## Statement of `Tri.both`
 
-~~~lean
-structure IsReal : Prop where
-~~~
+In this subtree, [SuccessiveStalks.MeasurePair](SuccessiveStalks/MeasurePair.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Patching/LimitMap.lean](Patching/LimitMap.lean#L249) at line 249
+- $( h : \mathsf{Tri} \thinspace K \thinspace L \thinspace L^{\prime} \thinspace M \thinspace M^{\prime} )$
 
-~~~lean
-theorem isLim : IsLim StageUltrafilter₃ (lim W Γ) := by
-~~~
+The conclusion is
+
+$$
+L \in K \land L^{\prime} \in K \leftrightarrow M \in K \land M^{\prime} \in K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Tri.both
+    (h : Tri K L L' M M') :
+    L ∈ K ∧ L' ∈ K ↔ M ∈ K ∧ M' ∈ K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DerivativeCondition"]
+    m1["MeasurePair"]
+    m2["Defs"]
+    m3["MemLp"]
+    m4["Measures"]
+    m5["RankStep"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SpecialPoints.DerivativeCondition](SpecialPoints/DerivativeCondition.lean) · [SuccessiveStalks.MeasurePair](SuccessiveStalks/MeasurePair.lean) · [SmoothCrossing.Defs](SmoothCrossing/Defs.lean) · [Compatibility.MemLp](../../../ForMathlib/Compatibility/MemLp.lean) · [SmoothCrossing.Measures](SmoothCrossing/Measures.lean) · [SuccessiveStalks.RankStep](SuccessiveStalks/RankStep.lean)
 
 ## Subdirectories
 
@@ -88,5 +120,3 @@ theorem isLim : IsLim StageUltrafilter₃ (lim W Γ) := by
 | SphereSpectrum | 16 | [Points/InitialPoint](Points/InitialPoint.lean) → [Towers/Part01](../SphereSpectrum/Towers/Part01.lean) |
 | Lifts | 12 | [Points/MovedPointDefs](Points/MovedPointDefs.lean) → [Lifts/WordSequenceDefs](../Lifts/WordSequenceDefs.lean) |
 | Complexes | 9 | [PatchedChains/Defs](PatchedChains/Defs.lean) → [KatzMeasure/SelmerDeterminant](../Complexes/ZetaOperator/KatzMeasure/SelmerDeterminant.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

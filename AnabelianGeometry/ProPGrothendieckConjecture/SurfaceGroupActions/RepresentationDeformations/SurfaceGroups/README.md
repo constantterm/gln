@@ -16,17 +16,50 @@ One exit from this directory is [AbelianCoordinates](AbelianCoordinates.lean), i
 
 [SurfaceGroups/AbelianCoordinates](AbelianCoordinates.lean) → [Lemmas/Part03](../../../IrreducibleLayers/SurfaceGroupCase/Lemmas/Part03.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AbelianCoordinates.lean](AbelianCoordinates.lean#L75) at line 75
+## Statement of `endomorphism_mul_apply`
 
-~~~lean
-theorem padicCharacterCoordinates_holds : PadicCharacterCoordinates := by
-~~~
+In this directory, [SurfaceGroups.EquicontinuousEndomorphisms](EquicontinuousEndomorphisms.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnitAutomorphism.lean](UnitAutomorphism.lean#L103) at line 103
+- $( f \thinspace h : \mathsf{meM} \thinspace Q )$
 
-~~~lean
-theorem frattiniTrivialActionExists_of_similitudesLift (hl : PadicCharacterCoordinates) (ml : SimilitudesLift) : FrattiniTrivialActionExists := by
-~~~
+- $( x : Q )$
+
+The conclusion is
+
+$$
+\mathsf{meF} \thinspace ( f \cdot h ) \thinspace x = \mathsf{meF} \thinspace f \thinspace ( \mathsf{meF} \thinspace h \thinspace x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem endomorphism_mul_apply
+    (f h : meM Q)
+    (x : Q) :
+    meF (f * h) x = meF f (meF h x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SurfaceGroupComparison"]
+    m1["Equicontinuous<br/>Endomorphisms"]
+    m2["LevelProPQuotients"]
+    m3["SimilitudeLifting"]
+    m4["UnitAutomorphism"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[WeightCriterion.SurfaceGroupComparison](../../WeightCriterion/SurfaceGroupComparison.lean) · [SurfaceGroups.EquicontinuousEndomorphisms](EquicontinuousEndomorphisms.lean) · [ProSigmaSurfaceGroups.LevelProPQuotients](../../../ProSigmaSurfaceGroups/LevelProPQuotients.lean) · [CocycleClause.SimilitudeLifting](../CocycleClause/SimilitudeLifting.lean) · [SurfaceGroups.UnitAutomorphism](UnitAutomorphism.lean)
 
 ## Files here
 
@@ -65,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | OpenImage | 4 | [SurfaceGroups/UnitAutomorphism](UnitAutomorphism.lean) → [OpenImage/ContinuousAutomorphisms](../../OpenImage/ContinuousAutomorphisms.lean) |
 | VirtuallySolubleAction | 4 | [SurfaceGroups/AbelianCoordinates](AbelianCoordinates.lean) → [OneParameterConjugacy/Main](../../../VirtuallySolubleAction/GroupAlgebraFiltration/OneParameterConjugacy/Main.lean) |
 | OnePuncture | 3 | [SurfaceGroups/AbelianCoordinates](AbelianCoordinates.lean) → [GoodReduction/InertiaAtGoodPlace](../../OnePuncture/GoodReduction/InertiaAtGoodPlace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

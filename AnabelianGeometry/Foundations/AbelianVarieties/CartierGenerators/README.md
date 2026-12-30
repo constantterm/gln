@@ -16,17 +16,55 @@ One exit from this directory is [Roots](Roots.lean), imported by [Curves/Cartier
 
 [CartierGenerators/Roots](Roots.lean) → [CartierCompatibility/RationalForms](../../Curves/CartierCompatibility/RationalForms.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Roots.lean](Roots.lean#L183) at line 183
+## Statement of `TL_mono_field`
 
-~~~lean
-theorem cartierPreservesFunctions_holds : CartierPreservesFunctions := by
-~~~
+In this directory, [CartierGenerators.EvaluationMultiplicative](EvaluationMultiplicative.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EvaluationMultiplicative.lean](EvaluationMultiplicative.lean#L209) at line 209
+- $\lbrace C_{1} \thinspace C_{2} : \mathsf{Cv} \thinspace K \thinspace \Omega \rbrace$
 
-~~~lean
-theorem normalizedIsStrongNormalForm_of_premises (hKta : Kta) (hKtb : Ktb) (hKte : Kte) (hH1 : ThetaRatioIsValue) (hZ : ThetaZeroPlacesFinite)
-~~~
+- $\lbrace L \thinspace L^{\prime} : \mathbf{N1} \thinspace K \thinspace \Omega \rbrace$
+
+- $( \mathsf{hle} : L \le L^{\prime} )$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`, $\mathbf{N2}$ denotes `RationalTensorSubgroup`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace C_{1} \thinspace C_{2} \thinspace L \le \mathbf{N2} \thinspace C_{1} \thinspace C_{2} \thinspace L^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem TL_mono_field
+    {C₁ C₂ : Cv K Ω}
+    {L L' : IntermediateField K Ω}
+    (hle : L ≤ L') :
+    RationalTensorSubgroup C₁ C₂ L ≤ RationalTensorSubgroup C₁ C₂ L'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["EvaluationMultiplicative"]
+    m2["Products"]
+    m3["GenericValues"]
+    m4["SpanFromBasis"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CartierGenerators.Main](Main.lean) · [CartierGenerators.EvaluationMultiplicative](EvaluationMultiplicative.lean) · [ThetaFunctions.Products](../../Assembly/ThetaFunctions/Products.lean) · [CartierThetaSections.GenericValues](../CartierThetaSections/GenericValues.lean) · [ThetaTensorSpan.SpanFromBasis](../ThetaTensorSpan/SpanFromBasis.lean)
 
 ## Files here
 
@@ -77,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 2 | [CartierGenerators/Roots](Roots.lean) → [CartierCompatibility/RationalForms](../../Curves/CartierCompatibility/RationalForms.lean) |
 | ThetaTensorSpan | 2 | [CartierGenerators/EvaluationMultiplicative](EvaluationMultiplicative.lean) → [ThetaTensorSpan/SpanFromBasis](../ThetaTensorSpan/SpanFromBasis.lean) |
 | KummerPairing | 1 | [CartierGenerators/AutomorphyFactorRational](AutomorphyFactorRational.lean) → [KummerPairing/RationalNormalization](../KummerPairing/RationalNormalization.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

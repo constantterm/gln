@@ -16,17 +16,56 @@ One exit from this directory is [GaussCoordinate](GaussCoordinate.lean), importe
 
 [GaussPointsOfDiscs/GaussCoordinate](GaussCoordinate.lean) → [CurveModels/Part07](../../Assembly/CurveModels/Part07.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GaussCoordinate.lean](GaussCoordinate.lean#L14) at line 14
+## Statement of `v1_const`
 
-~~~lean
-theorem existsGaussCoordinateScaledDiscs_holds (hM0 : M0) : ExistsGaussCoordinateScaledDiscs := by
-~~~
+In this directory, [GaussPointsOfDiscs.GaussNorm](GaussNorm.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L104) at line 104
+- $\lbrace V : \mathbf{N1} \thinspace F \rbrace$
 
-~~~lean
-theorem gaussPointsOfDiscs_holds : M5 := gaussPointsOfDiscs_of_disc_of_addingDisc LtL_M5_AP_holds existsFunctionAddingDisc_holds
-~~~
+- $( \mathsf{h1} : \forall c , \mathsf{algebraMap} \thinspace \Omega \thinspace F \thinspace c \in V \leftrightarrow c \in b . O )$
+
+- $\lbrace \varepsilon : \Omega \rbrace$
+
+- $( h \varepsilon : V . \mathsf{valuation} \thinspace ( \mathsf{algebraMap} \thinspace \Omega \thinspace F \thinspace \varepsilon ) = 1 )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+\varepsilon \in b . O \land \varepsilon^{-1} \in b . O \land \varepsilon \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem v1_const
+    {V : ValuationSubring F}
+    (h1 : ∀ c, algebraMap Ω F c ∈ V ↔ c ∈ b.O)
+    {ε : Ω}
+    (hε : V.valuation (algebraMap Ω F ε) = 1) :
+    ε ∈ b.O ∧ ε⁻¹ ∈ b.O ∧ ε ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LinearFactors"]
+    m1["GaussNorm"]
+    m2["NoAlgebraicRelation"]
+    m3["ExponentUnique"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[GaussPointsOfDiscs.LinearFactors](LinearFactors.lean) · [GaussPointsOfDiscs.GaussNorm](GaussNorm.lean) · [GaussPointsOfDiscs.NoAlgebraicRelation](NoAlgebraicRelation.lean) · [GaussPointsOfDiscs.ExponentUnique](ExponentUnique.lean)
 
 ## Files here
 
@@ -70,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 2 | [GaussPointsOfDiscs/GaussCoordinate](GaussCoordinate.lean) → [CurveModels/Part07](../../Assembly/CurveModels/Part07.lean) |
 | Curves | 1 | [GaussPointsOfDiscs/GaussCoordinate](GaussCoordinate.lean) → [SimpleZeroFunction/Interpolation](../../Curves/SimpleZeroFunction/Interpolation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

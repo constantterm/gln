@@ -16,17 +16,48 @@ One exit from this directory is [DivisorClasses/AutomorphismsPreserveDegree](Div
 
 [DivisorClasses/AutomorphismsPreserveDegree](DivisorClasses/AutomorphismsPreserveDegree.lean) → [CoversOfLine/ResidueFrobenius](../../ReciprocityLaw/Degeneration/CoversOfLine/ResidueFrobenius.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [DivisorClasses/AutomorphismsPreserveDegree.lean](DivisorClasses/AutomorphismsPreserveDegree.lean#L103) at line 103
+## Statement of `genusGeTwo_iff`
 
-~~~lean
-theorem placeDegreeAutInvariant_holds : PlaceDegreeAutInvariant := by
-~~~
+In this subtree, [MainTheorem.FunctionFieldStatement](MainTheorem/FunctionFieldStatement.lean#L67) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DivisorClasses/DivisorOfProduct.lean](DivisorClasses/DivisorOfProduct.lean#L24) at line 24
+- $\lbrace g : \mathbb{Z} \rbrace$
 
-~~~lean
-theorem CutNOPushA_push (s : ConstantPreservingAut₃ K F) {f : F} {D : HDiv K F} (hf : IsDivOf K F f D) :
-~~~
+- $( \mathsf{hg} : \mathsf{IsGenus} \thinspace K \thinspace F \thinspace g )$
+
+The conclusion is
+
+$$
+\mathsf{GenusGeTwo} \thinspace K \thinspace F \leftrightarrow 2 \le g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem genusGeTwo_iff
+    {g : ℤ}
+    (hg : IsGenus K F g) :
+    GenusGeTwo K F ↔ 2 ≤ g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FunctionFieldStatement"]
+    m1["DegreeZeroClasses"]
+    m2["FunctionField"]
+    m3["Statement"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[MainTheorem.FunctionFieldStatement](MainTheorem/FunctionFieldStatement.lean) · [DivisorClasses.DegreeZeroClasses](DivisorClasses/DegreeZeroClasses.lean) · [FieldTransport.FunctionField](FieldTransport/FunctionField.lean) · [ArithmeticStage.Statement](ArithmeticStage/Statement.lean)
 
 ## Subdirectories
 
@@ -65,5 +96,3 @@ theorem CutNOPushA_push (s : ConstantPreservingAut₃ K F) {f : F} {D : HDiv K F
 | FundamentalGroups | 34 | [DivisorClasses/GaloisAction](DivisorClasses/GaloisAction.lean) → [FrobeniusEigenvectors/PicardTorsionStatement](../FundamentalGroups/FrobeniusEigenvectors/PicardTorsionStatement.lean) |
 | CurvesGoodReduction | 19 | [DivisorClasses/GaloisAction](DivisorClasses/GaloisAction.lean) → [Curves/Defs](../CurvesGoodReduction/Curves/Defs.lean) |
 | FunctionFields | 15 | [DivisorClasses/GaloisAction](DivisorClasses/GaloisAction.lean) → [DivisorNorm/Statement](../FunctionFields/DivisorNorm/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

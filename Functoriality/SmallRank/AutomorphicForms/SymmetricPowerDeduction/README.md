@@ -16,17 +16,47 @@ One exit from this directory is [ParameterAlgebra](ParameterAlgebra.lean), impor
 
 [SymmetricPowerDeduction/ParameterAlgebra](ParameterAlgebra.lean) → [GrandRiemannHypothesis/Assembly](../../../../Results/Clauses/LFunctions/GrandRiemannHypothesis/Assembly.lean) → [GrandRiemannHypothesis/Main](../../../../Results/Clauses/LFunctions/GrandRiemannHypothesis/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ParameterAlgebra.lean](ParameterAlgebra.lean#L1488) at line 1488
+## Statement of `unr_add`
 
-~~~lean
-theorem cancel (hO : IfOrd W) (Φ B : W.Fam K) (P N : W.IsobaricSumRealShifts K) (hP : Unitary P) (hN : Unitary N)
-~~~
+In this directory, [SymmetricPowerDeduction.ParameterAlgebra](ParameterAlgebra.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RamanujanSelberg.lean](RamanujanSelberg.lean#L27) at line 27
+- $\lbrace \varphi \thinspace \psi : l . \mathsf{Par} \rbrace$
 
-~~~lean
-theorem main_final (br : Brauer) (lf : LocalFacts W) (af : AutFacts W) (gf : GalFacts W)
-~~~
+The conclusion is
+
+$$
+\mathsf{Unr} \thinspace ( \varphi + \psi ) \leftrightarrow \mathsf{Unr} \thinspace \varphi \land \mathsf{Unr} \thinspace \psi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unr_add
+    {φ ψ : l.Par} :
+    Unr (φ + ψ) ↔ Unr φ ∧ Unr ψ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Conclusions"]
+    m1["ParameterAlgebra"]
+    m2["RamanujanSelberg"]
+    m3["DegreeSum"]
+    m4["FamiliesAndTraces"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[SymmetricPowerDeduction.Conclusions](../../Statements/SymmetricPowerDeduction/Conclusions.lean) · [SymmetricPowerDeduction.ParameterAlgebra](ParameterAlgebra.lean) · [SymmetricPowerDeduction.RamanujanSelberg](RamanujanSelberg.lean) · [SymmetricPowerDeduction.DegreeSum](DegreeSum.lean) · [SymmetricPowerDeduction.FamiliesAndTraces](FamiliesAndTraces.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 6 | [SymmetricPowerDeduction/Padding](Padding.lean) → [AutomorphicComparison/LocalNonvanishing](../../Assembly/AutomorphicComparison/LocalNonvanishing.lean) |
 | GaloisRepresentations | 3 | [SymmetricPowerDeduction/GaloisBrauerInduction](GaloisBrauerInduction.lean) → [ArtinRepresentations/QuadraticTwist](../../GaloisRepresentations/ArtinRepresentations/QuadraticTwist.lean) |
 | CyclicBaseChange | 2 | [SymmetricPowerDeduction/ParameterAlgebra](ParameterAlgebra.lean) → [CyclicBaseChange/InductionDatum](../CyclicBaseChange/InductionDatum.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [BorelFiltration](BorelFiltration.lean), importe
 
 [TangentDimension/BorelFiltration](BorelFiltration.lean) → [FlaggedLoci/GenericComponentSpan](../../EveryField/RankInduction/FlaggedLoci/GenericComponentSpan.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BorelFiltration.lean](BorelFiltration.lean#L138) at line 138
+## Statement of `pos_inj`
 
-~~~lean
-theorem eq_tri (A : Submodule k (Mat n k)) (le : A ≤ tri n k u) (mul : ∀ x ∈ A, ∀ y ∈ A, x * y ∈ A)
-~~~
+In this directory, [TangentDimension.BorelFiltration](BorelFiltration.lean#L73) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Global.lean](Global.lean#L128) at line 128
+- $( u )$
 
-~~~lean
-theorem dim_eq (h0 : I0 n b S ≤ z.ker) : z.tangentDim (z.ker ∪ ts n b S) = z.dim := by
-~~~
+The conclusion is
+
+$$
+\mathsf{pos} \thinspace u \thinspace i = \mathsf{pos} \thinspace u \thinspace l \leftrightarrow i = l
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pos_inj
+    (u) :
+    pos u i = pos u l ↔ i = l
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TriangularAlgebra"]
+    m1["BorelFiltration"]
+    m2["Local"]
+    m3["GenericComponentSpan"]
+    m4["TriangularIdentities"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[GaloisPoints.TriangularAlgebra](../TriangularAlgebra.lean) · [TangentDimension.BorelFiltration](BorelFiltration.lean) · [TangentDimension.Local](Local.lean) · [FlaggedLoci.GenericComponentSpan](../../EveryField/RankInduction/FlaggedLoci/GenericComponentSpan.lean) · [LociLemmas.TriangularIdentities](../../EveryField/RankInduction/Exchange/LociLemmas/TriangularIdentities.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFieldsProofs | 1 | [TangentDimension/BorelFiltration](BorelFiltration.lean) → [DeepPrimeRoots/RootLocusDimension](../../../AllFieldsProofs/GaloisPoints/DeepPrimeRoots/RootLocusDimension.lean) |
 | EisensteinDivisor | 1 | [TangentDimension/Wild](Wild.lean) → [Collisions/Reflection](../../EisensteinDivisor/Continuation/Collisions/Reflection.lean) |
 | TangentDimension.lean | 1 | [TangentDimension/Global](Global.lean) → [GaloisPoints/TangentDimension](../TangentDimension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

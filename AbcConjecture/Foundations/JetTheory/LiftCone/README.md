@@ -16,17 +16,42 @@ One exit from this directory is [Order](Order.lean), imported by [Effective/Line
 
 [LiftCone/Order](Order.lean) → [LinearLifts/ConsecutiveJets](../../../NumberFields/Effective/LinearLifts/ConsecutiveJets.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Order.lean](Order.lean#L144) at line 144
+## Statement of `inner_gr_gr`
 
-~~~lean
-theorem Lift.subGaussian_lift (hq : O.Lift ϱ γ q) (hq' : O.Lift ϱ' γ' q') {L L'} (hL : Unif (pair L L')) :
-~~~
+In this directory, [LiftCone.Flat](Flat.lean#L89) gives the following theorem. Section variables and instances remain in scope.
 
-From [Frame.lean](Frame.lean#L113) at line 113
+The conclusion is
 
-~~~lean
-theorem InFrameCone.mem {G : UniformVariablePoint W j} {g : FinitaryGLZModPow p j} {β} {u : W.M.F} (hu : InFrameCone G g β u) : u ∈ FrameConeClosure G g :=
-~~~
+$$
+\mathsf{ip} \thinspace ( O . \mathsf{gr} \thinspace u ) \thinspace ( O . \mathsf{gr} \thinspace u^{\prime} ) = \mathsf{ip} \thinspace u \thinspace u^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inner_gr_gr :
+    ip (O.gr u) (O.gr u') = ip u u'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Frame"]
+    m1["Flat"]
+    m2["InvariantMember"]
+    m3["Basic"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LiftCone.Frame](Frame.lean) · [LiftCone.Flat](Flat.lean) · [JetTheory.InvariantMember](../InvariantMember.lean) · [LiftCone.Basic](Basic.lean)
 
 ## Files here
 
@@ -61,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LiftLabels.lean | 1 | [LiftCone/Main](Main.lean) → [JetTheory/LiftLabels](../LiftLabels.lean) |
 | NumberFields | 1 | [LiftCone/Order](Order.lean) → [LinearLifts/ConsecutiveJets](../../../NumberFields/Effective/LinearLifts/ConsecutiveJets.lean) |
 | WittJets | 1 | [LiftCone/Frame](Frame.lean) → [ExactJets/Cone](../../WittJets/ExactJets/Cone.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

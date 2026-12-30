@@ -16,17 +16,45 @@ One exit from this directory is [Assembly](Assembly.lean), imported by [PadicGro
 
 [LocalDataSplitUnramified/Assembly](Assembly.lean) → [SplitPlaceTestFunctions/Main](../../PadicGroups/SplitPlaceTestFunctions/Main.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Assembly.lean](Assembly.lean#L7) at line 7
+## Statement of `kMeanT`
 
-~~~lean
-theorem unramifiedSplitLocalData_of_satake_family_mean (hS : ArtinGalois.AutomorphicHeckeAnalysis.SatM.SatakeExpansionSymmetricMonomial) (hF : ArtinGalois.AutomorphicHeckeAnalysis.UnramifiedFamilySplitP…
-~~~
+In this directory, [LocalDataSplitUnramified.HeckeMean](HeckeMean.lean#L110) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HeckeMean.lean](HeckeMean.lean#L110) at line 110
+- $( \mathsf{h0} : \mathsf{KMean0T} )$
 
-~~~lean
-theorem kMeanT (h0 : KMean0T) : KMeanT := by
-~~~
+The conclusion is
+
+$$
+\mathsf{KMeanT}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem kMeanT
+    (h0 : KMean0T) :
+    KMeanT
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SymmetricMonomials"]
+    m1["HeckeMean"]
+    m2["Assembly"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[LocalDataSplitUnramified.SymmetricMonomials](SymmetricMonomials.lean) · [LocalDataSplitUnramified.HeckeMean](HeckeMean.lean) · [LocalDataSplitUnramified.Assembly](Assembly.lean) · [SplitPlaceTestFunctions.Main](../../PadicGroups/SplitPlaceTestFunctions/Main.lean)
 
 ## Files here
 
@@ -56,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PadicGroups | 1 | [LocalDataSplitUnramified/Assembly](Assembly.lean) → [SplitPlaceTestFunctions/Main](../../PadicGroups/SplitPlaceTestFunctions/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

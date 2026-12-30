@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [PatchedComplexes
 
 [CurveWithParameters/Main](Main.lean) → [Points/MovedPoints](../Points/MovedPoints.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L46) at line 46
+## Statement of `perm_root`
 
-~~~lean
-theorem curve (H : IsReal Pa Th) (e : σ.Seed) (M : e.GoodMoves) : e.CurveMoves := by
-~~~
+In this directory, [CurveWithParameters.RankStep](RankStep.lean#L59) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RankStep.lean](RankStep.lean#L214) at line 214
+- $\lbrace N \rbrace$
 
-~~~lean
-theorem bruhat (av : ∀ g, S.proj v (c g) = 1) (sp : σ.IsReflectionTransition v j.castSucc s) (wild : v.1.place ∈ pPlaces p) (off : σ.Off (j + 1) (𝔤.comap σ.π))
-~~~
+- $\lbrace i \thinspace k : \mathsf{Fin} \thinspace N \rbrace$
+
+- $( \mathsf{ne} : i \ne k )$
+
+- $( t : S . \mathsf{Tor} \thinspace N )$
+
+The conclusion is
+
+$$
+\exists h , S . \mathsf{perm} \thinspace v \thinspace ( . \mathsf{swap} \thinspace i \thinspace k ) \thinspace t = t \cdot S . \mathsf{coroot} \thinspace v \thinspace i \thinspace k \thinspace h
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem perm_root
+    {N}
+    {i k : Fin N}
+    (ne : i ≠ k)
+    (t : S.Tor N) :
+    ∃ h, S.perm v (.swap i k) t = t * S.coroot v i k h
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InitialPoints.Main"]
+    m1["RankStep"]
+    m2["Sheet"]
+    m3["Reflection"]
+    m4["CurveWithParameters.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[InitialPoints.Main](../InitialPoints/Main.lean) · [CurveWithParameters.RankStep](RankStep.lean) · [Points.Sheet](../Points/Sheet.lean) · [WildCollision.Reflection](../../EisensteinDivisor/Continuation/WildCollision/Reflection.lean) · [CurveWithParameters.Main](Main.lean)
 
 ## Files here
 
@@ -58,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Points | 1 | [CurveWithParameters/Main](Main.lean) → [Points/MovedPoints](../Points/MovedPoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

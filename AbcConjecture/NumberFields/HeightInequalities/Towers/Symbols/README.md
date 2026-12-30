@@ -16,17 +16,48 @@ One exit from this directory is [Roots/CongruenceStep](Roots/CongruenceStep.lean
 
 [Roots/CongruenceStep](Roots/CongruenceStep.lean) → [RelativeDiscriminant/Assembly](../../../RelativeDiscriminant/Assembly.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Roots/CongruenceStep.lean](Roots/CongruenceStep.lean#L177) at line 177
+## Statement of `div_sub_one_eq`
 
-~~~lean
-theorem congStepOf : CongStepOf := by
-~~~
+In this directory, [Symbols.CriticalBound](CriticalBound.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Roots/CriticalPoint.lean](Roots/CriticalPoint.lean#L80) at line 80
+- $\lbrace b : L \rbrace$
 
-~~~lean
-theorem criticalPointOf : CriticalPointOf := by
-~~~
+- $( \mathsf{hb} : b - 1 \ne 0 )$
+
+The conclusion is
+
+$$
+b / ( b - 1 ) = 1 + ( b - 1 )^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem div_sub_one_eq
+    {b : L}
+    (hb : b - 1 ≠ 0) :
+    b / (b - 1) = 1 + (b - 1)⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Saturation"]
+    m1["CriticalBound"]
+    m2["Assembly"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[TorusDescent.Saturation](../../../TorusDescent/Saturation.lean) · [Symbols.CriticalBound](CriticalBound.lean) · [RelativeDiscriminant.Assembly](../../../RelativeDiscriminant/Assembly.lean) · [RelativeDiscriminant.Main](../../../RelativeDiscriminant/Main.lean)
 
 ## Subdirectories
 
@@ -71,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | RelativeDiscriminant | 15 | [Symbols/CompanionRoots](CompanionRoots.lean) → [RelativeDiscriminant/Assembly](../../../RelativeDiscriminant/Assembly.lean) |
 | Relative | 9 | [Symbols/AbsoluteValueExtension](AbsoluteValueExtension.lean) → [Relative/SlopeBounds](../../Relative/SlopeBounds.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

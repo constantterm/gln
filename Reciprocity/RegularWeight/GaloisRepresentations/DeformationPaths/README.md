@@ -16,17 +16,52 @@ One exit from this directory is [TangentBound](TangentBound.lean), imported by [
 
 [DeformationPaths/TangentBound](TangentBound.lean) → [GaloisDeformations/StepRingGenerators](../../Families/GaloisDeformations/StepRingGenerators.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TangentBound.lean](TangentBound.lean#L829) at line 829
+## Statement of `mem_gal`
 
-~~~lean
-theorem FramedDeformation.tanBd_holds : FramedDeformation.T.TanBd :=
-~~~
+In this directory, [DeformationPaths.FiniteOrbits](FiniteOrbits.lean#L627) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GlobalDataStatements.lean](GlobalDataStatements.lean#L1391) at line 1391
+- $\lbrace K : \mathsf{Fld} \rbrace$
 
-~~~lean
-theorem gHom_of_map_eq₂ {pol : Prop} {L : Fld} {H : Subgroup G} {A B : Type} [CommRing A] [CommRing B]
-~~~
+- $\lbrace g : G \rbrace$
+
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace K \leftrightarrow \forall x \in K , g \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_gal
+    {K : Fld}
+    {g : G} :
+    g ∈ Gal K ↔ ∀ x ∈ K, g x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FamiliesAwayFromEll"]
+    m1["FiniteOrbits"]
+    m2["MemLp"]
+    m3["IntegralPoints"]
+    m4["DualBlock"]
+    m5["TaylorWilesInertia"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[DeformationPaths.FamiliesAwayFromEll](FamiliesAwayFromEll.lean) · [DeformationPaths.FiniteOrbits](FiniteOrbits.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [LocalLiftingRings.IntegralPoints](../../../../Functoriality/SmallRank/GaloisRepresentations/LocalLiftingRings/IntegralPoints.lean) · [AutomorphyLifting.DualBlock](../AutomorphyLifting/DualBlock.lean) · [IwahoriPatching.TaylorWilesInertia](../IwahoriPatching/TaylorWilesInertia.lean)
 
 ## Files here
 
@@ -71,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 7 | [DeformationPaths/TangentBound](TangentBound.lean) → [GaloisDeformations/StepRingGenerators](../../Families/GaloisDeformations/StepRingGenerators.lean) |
 | PolarisedLifting | 4 | [DeformationPaths/BlockConjugation](BlockConjugation.lean) → [PolarisedLifting/GaloisSide](../PolarisedLifting/GaloisSide.lean) |
 | LinearPaths | 3 | [DeformationPaths/CommutatorLimits](CommutatorLimits.lean) → [LinearPaths/Scalars](../LinearPaths/Scalars.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

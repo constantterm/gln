@@ -16,17 +16,48 @@ One exit from this directory is [Interface](Interface.lean), imported by [Result
 
 [Compatibility/Interface](Interface.lean) → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [Interface.lean](Interface.lean#L17) at line 17
+## Statement of `LocalLanglandsTheory.localGlobal`
 
-~~~lean
-structure Datum : Type 1 where
-~~~
+In this directory, [Compatibility.LocalGlobal](LocalGlobal.lean#L4) gives the following theorem. Section variables and instances remain in scope.
 
-From [AttachedParameter.lean](AttachedParameter.lean#L3) at line 3
+Here $\mathbf{N1}$ denotes `LocalLanglandsTheory`.
 
-~~~lean
-theorem LocalLanglandsTheory.attached (D : LocalLanglandsTheory.Datum) (h : D.IsLanglands) (k : CharactersWithLocalConditions.Fld) [NumberField k] :
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} . \mathsf{LocalGlobal}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem LocalLanglandsTheory.localGlobal :
+    LocalLanglandsTheory.LocalGlobal
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["LocalGlobal"]
+    m2["Prerequisites"]
+    m3["AttachedParameter"]
+    m4["ExistenceOfDatum"]
+    m5["ArtinRepresentations"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.Main](Main.lean) · [Compatibility.LocalGlobal](LocalGlobal.lean) · [Compatibility.Prerequisites](Prerequisites.lean) · [Compatibility.AttachedParameter](AttachedParameter.lean) · [Compatibility.ExistenceOfDatum](ExistenceOfDatum.lean) · [CuspFormCorrespondence.ArtinRepresentations](../../../Results/Clauses/AutomorphicForms/CuspFormCorrespondence/ArtinRepresentations.lean)
 
 ## Files here
 
@@ -71,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Archimedean | 4 | [Compatibility/Propositions](Propositions.lean) → [Archimedean/GammaFactors](../Archimedean/GammaFactors.lean) |
 | Characters | 4 | [Compatibility/Propositions](Propositions.lean) → [Characters/HeckeTwists](../Characters/HeckeTwists.lean) |
 | EulerFactors | 4 | [Compatibility/Propositions](Propositions.lean) → [EulerFactors/RankinSelbergFactors](../EulerFactors/RankinSelbergFactors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

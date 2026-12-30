@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [DeformationCompo
 
 [WeightAndLatticeChoice/Main](Main.lean) → [WeightChoice/IntegerChoice](../../DeformationComponents/WeightChoice/IntegerChoice.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L178) at line 178
+## Statement of `deg_iff`
 
-~~~lean
-theorem main : ST.divisibleWeightExists (p := p) := by
-~~~
+In this directory, [WeightAndLatticeChoice.WeilGroupDegrees](WeilGroupDegrees.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LatticeCongruence.lean](LatticeCongruence.lean#L118) at line 118
+$$
+( s : \mathbf{N1}_{2} \thinspace p )
+$$
 
-~~~lean
-theorem family (hn : 1 ≤ n) (h : Fin (n + 1) → ℤ) (gap : ∀ i j : Fin (n + 1), i < j → h j + 2 ≤ h i) (odd : p ≠ 2)
-~~~
+- $( n : \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `PadicAbsoluteGaloisGroup`.
+
+The conclusion is
+
+$$
+\mathsf{PadicHodge} . \mathsf{Deg} \thinspace s \thinspace 0 \thinspace n \leftrightarrow \mathsf{HasDeg} \thinspace s \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deg_iff
+    (s : PadicAbsoluteGaloisGroup₂ p)
+    (n : ℕ) :
+    PadicHodge.Deg s 0 n ↔ HasDeg s n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["WeilGroupDegrees"]
+    m2["WeilReciprocity"]
+    m3["ResidueDegrees"]
+    m4["FrobeniusRoots"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[WeightChoice.Statements](../../DeformationComponents/WeightChoice/Statements.lean) · [WeightAndLatticeChoice.WeilGroupDegrees](WeilGroupDegrees.lean) · [Blocks.WeilReciprocity](../../../SolubleLayers/LinearMethod/Blocks/WeilReciprocity.lean) · [DiagonalPoints.ResidueDegrees](../../../../Reciprocity/RegularWeight/PadicHodgeTheory/DiagonalPoints/ResidueDegrees.lean) · [WeightAndLatticeChoice.FrobeniusRoots](FrobeniusRoots.lean)
 
 ## Files here
 
@@ -56,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 1 | [WeightAndLatticeChoice/Main](Main.lean) → [WeightChoice/IntegerChoice](../../DeformationComponents/WeightChoice/IntegerChoice.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

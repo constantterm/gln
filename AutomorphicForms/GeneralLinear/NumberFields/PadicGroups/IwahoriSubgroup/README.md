@@ -16,17 +16,45 @@ One exit from this directory is [EisensteinCosets](EisensteinCosets.lean), impor
 
 [IwahoriSubgroup/EisensteinCosets](EisensteinCosets.lean) → [TwistedMatching/FinitePlace](../../TraceFormula/TwistedMatching/FinitePlace.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [EisensteinCosets.lean](EisensteinCosets.lean#L161) at line 161
+## Statement of `stab_cpt`
 
-~~~lean
-theorem iwahori_eisenstein_cosets (k : Type) [Field k] [NumberField k] [GeneralLinearForms.RankinSelbergDefinitions.AdeleTopologyProperties k] : IwahoriCosetRulesAllPlaces k := fun v n hn =>
-~~~
+In this directory, [IwahoriSubgroup.IndicatorZetaIntegrals](IndicatorZetaIntegrals.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Normaliser.lean](Normaliser.lean#L111) at line 111
+- $( y : \mathsf{Fin} \thinspace n \to \mathbb{R} )$
 
-~~~lean
-theorem s_nu (k : Type) [Field k] [NumberField k] [AdeleTopologyProperties k] (I : IwahoriCosetRulesAllPlaces k) : St_nu k := fun n hn S =>
-~~~
+The conclusion is
+
+$$
+\exists K , \mathsf{IsCompact} \thinspace K \land \mathsf{stab} \thinspace v \thinspace y \subseteq K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem stab_cpt
+    (y : Fin n → ℝ) :
+    ∃ K, IsCompact K ∧ stab v y ⊆ K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InclusionExclusion"]
+    m1["IndicatorZetaIntegrals"]
+    m2["Indicator<br/>FourierTransform"]
+    m3["UniformiserEigenvalue"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[IwahoriSubgroup.InclusionExclusion](InclusionExclusion.lean) · [IwahoriSubgroup.IndicatorZetaIntegrals](IndicatorZetaIntegrals.lean) · [IwahoriSubgroup.IndicatorFourierTransform](IndicatorFourierTransform.lean) · [IwahoriSubgroup.UniformiserEigenvalue](UniformiserEigenvalue.lean)
 
 ## Files here
 
@@ -65,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TraceFormula | 15 | [IwahoriSubgroup/EisensteinCosets](EisensteinCosets.lean) → [TwistedMatching/FinitePlace](../../TraceFormula/TwistedMatching/FinitePlace.lean) |
 | AutomorphicForms | 10 | [IwahoriSubgroup/EisensteinCosets](EisensteinCosets.lean) → [SteinbergParameters/FromCyclicAlgebra](../../AutomorphicForms/SteinbergParameters/FromCyclicAlgebra.lean) |
 | ParahoricProjections | 1 | [IwahoriSubgroup/EisensteinCosets](EisensteinCosets.lean) → [ParahoricProjections/BraidParahoricCosets](../ParahoricProjections/BraidParahoricCosets.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

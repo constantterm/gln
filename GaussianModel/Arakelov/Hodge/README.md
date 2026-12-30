@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Motives/GammaFac
 
 [Hodge/Main](Main.lean) → [GammaFactors/Main](../../../AutomorphicForms/GeneralLinear/NumberFields/Motives/GammaFactors/Main.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `exists_chi_ne`
 
-~~~lean
-theorem theoremC [Ground] [Plain] : HodgeTheoryAtInfinitePlaces acts.theorem1 := (Places.local_group Count.theorem2).imp_right fun k v i =>
-~~~
+In this directory, [Hodge.SymmetryUniqueness](SymmetryUniqueness.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ChernForms/ProjectorForms.lean](ChernForms/ProjectorForms.lean#L189) at line 189
+- $\lbrace b : ( \mathsf{super} \thinspace \gamma ) . H \thinspace W \rbrace$
 
-~~~lean
-theorem pure_fubini (i : S.ι) : fubini i ∈ closed S ∧ fubini i ∈ type S 1 1 :=
-~~~
+- $( n : b \ne 0 )$
+
+The conclusion is
+
+$$
+\exists y , ( y \cdot b ) . \mathsf{chi} \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_chi_ne
+    {b : (super γ).H W}
+    (n : b ≠ 0) :
+    ∃ y, (y * b).chi ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Surjectivity"]
+    m1["SymmetryUniqueness"]
+    m2["Comparison"]
+    m3["WeilGroupAction"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Hodge.Surjectivity](Surjectivity.lean) · [Hodge.SymmetryUniqueness](SymmetryUniqueness.lean) · [Hodge.Comparison](Comparison.lean) · [Hodge.WeilGroupAction](WeilGroupAction.lean) · [ChernForms.Main](ChernForms/Main.lean)
 
 ## Subdirectories
 
@@ -78,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Currents | 9 | [Hodge/Defs](Defs.lean) → [Currents/ProductPoints](../Currents/ProductPoints.lean) |
 | AutomorphicForms | 5 | [Hodge/Main](Main.lean) → [GammaFactors/Main](../../../AutomorphicForms/GeneralLinear/NumberFields/Motives/GammaFactors/Main.lean) |
 | InfinitePlaces | 2 | [Hodge/WeilGroupAction](WeilGroupAction.lean) → [InfinitePlaces/ConjugatePlaces](../InfinitePlaces/ConjugatePlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

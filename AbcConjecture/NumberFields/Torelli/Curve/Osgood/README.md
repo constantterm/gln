@@ -16,17 +16,55 @@ One exit from this directory is [CauchySecondOrder](CauchySecondOrder.lean), imp
 
 [Osgood/CauchySecondOrder](CauchySecondOrder.lean) → [Curve/Osgood](../Osgood.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CauchySecondOrder.lean](CauchySecondOrder.lean#L8) at line 8
+## Statement of `analyticOnNhd_of_contDiffOn`
 
-~~~lean
-theorem norm_sub_sub_smul_deriv_le {F : Type} [NormedAddCommGroup F] [NormedSpace ℂ F]
-~~~
+In this directory, [Osgood.TaylorSeries](TaylorSeries.lean#L87) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TaylorSeries.lean](TaylorSeries.lean#L87) at line 87
+- $[ \mathsf{CompleteSpace} \thinspace F ]$
 
-~~~lean
-theorem analyticOnNhd_of_contDiffOn [CompleteSpace F] {f : E → F} {U : Set E} (hU : IsOpen U)
-~~~
+- $\lbrace f : E \to F \rbrace$
+
+- $\lbrace U : \mathsf{Set} \thinspace E \rbrace$
+
+- $( \mathsf{hU} : \mathsf{IsOpen} \thinspace U )$
+
+- $( h : \forall n : \mathbb{N} , \mathsf{ContDiffOn} \thinspace \mathbb{C} \thinspace n \thinspace f \thinspace U )$
+
+The conclusion is
+
+$$
+\mathsf{AnalyticOnNhd} \thinspace \mathbb{C} \thinspace f \thinspace U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem analyticOnNhd_of_contDiffOn
+    [CompleteSpace F]
+    {f : E → F}
+    {U : Set E}
+    (hU : IsOpen U)
+    (h : ∀ n : ℕ, ContDiffOn ℂ n f U) :
+    AnalyticOnNhd ℂ f U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TaylorSeries"]
+    m1["Osgood"]
+    m2["Main"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[Osgood.TaylorSeries](TaylorSeries.lean) · [Curve.Osgood](../Osgood.lean) · [Curve.Main](../Main.lean)
 
 ## Files here
 
@@ -44,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Osgood.lean | 2 | [Osgood/CauchySecondOrder](CauchySecondOrder.lean) → [Curve/Osgood](../Osgood.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

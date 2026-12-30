@@ -16,17 +16,49 @@ One exit from this directory is [CuspForms/Main](CuspForms/Main.lean), imported 
 
 [CuspForms/Main](CuspForms/Main.lean) → [Conclusions/Automorphy](../../../Reciprocity/FontaineMazur/Conclusions/Automorphy.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [CuspForms/Main.lean](CuspForms/Main.lean#L279) at line 279
+## Statement of `mem_leviSp_zero`
 
-~~~lean
-theorem main : TotallyRealFunctorialityTheorem := fun F _ _ _ =>
-~~~
+In this subtree, [GlobalComparison.UnitaryModels](GlobalComparison/UnitaryModels.lean#L180) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SolubleTransfers/SolubleRadical.lean](SolubleTransfers/SolubleRadical.lean#L16) at line 16
+- $( g : \mathsf{Sp} \thinspace n \thinspace ( \mathsf{Fv} \thinspace F \thinspace v ) )$
 
-~~~lean
-theorem radical' : Radical := radical ab (modelsInAlgClosure_of_towers twF) strongArtinTotallyReal_holds inf00
-~~~
+The conclusion is
+
+$$
+g \in \mathsf{leviSp} \thinspace v \thinspace ( 0 : \mathsf{Fin} \thinspace n \to \mathbb{Z} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_leviSp_zero
+    (g : Sp n (Fv F v)) :
+    g ∈ leviSp v (0 : Fin n → ℤ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IrreducibleSubquotients"]
+    m1["UnitaryModels"]
+    m2["ExponentBound"]
+    m3["ParameterAlgebra"]
+    m4["Main"]
+    m5["Correspondence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AutomorphicComparison.IrreducibleSubquotients](AutomorphicComparison/IrreducibleSubquotients.lean) · [GlobalComparison.UnitaryModels](GlobalComparison/UnitaryModels.lean) · [AutomorphicComparison.ExponentBound](AutomorphicComparison/ExponentBound.lean) · [SymmetricPowerDeduction.ParameterAlgebra](../AutomorphicForms/SymmetricPowerDeduction/ParameterAlgebra.lean) · [GlobalComparison.Main](GlobalComparison/Main.lean) · [GlobalComparison.Correspondence](GlobalComparison/Correspondence.lean)
 
 ## Subdirectories
 
@@ -82,5 +114,3 @@ theorem radical' : Radical := radical ab (modelsInAlgClosure_of_towers twF) stro
 | AutomorphicForms | 78 | [CuspForms/FunctionsAndRepresentations](CuspForms/FunctionsAndRepresentations.lean) → [CuspFormVectors/FiniteVectors](../AutomorphicForms/CuspFormVectors/FiniteVectors.lean) |
 | Statements | 39 | [AutomorphicComparison/LocalStatement](AutomorphicComparison/LocalStatement.lean) → [ParabolicInduction/SphericalLine](../../Statements/PadicGroups/ParabolicInduction/SphericalLine.lean) |
 | GaloisRepresentations | 37 | [UnitaryGroups/GaloisRepresentations](UnitaryGroups/GaloisRepresentations.lean) → [Polarisable/Main](../GaloisRepresentations/Polarisable/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

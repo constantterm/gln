@@ -16,17 +16,45 @@ One exit from this directory is [Padic](Padic.lean), imported by [MainConjecture
 
 [LocalEulerCharacteristic/Padic](Padic.lean) → [Pole/GeneratorsLemmas](../../../AllFields/EveryField/MainConjecture/Pole/GeneratorsLemmas.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Padic.lean](Padic.lean#L70) at line 70
+## Statement of `exists_mod`
 
-~~~lean
-theorem euler_char {Λ : Type} [CommRing Λ] [Algebra ℤ_[p] Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [Finite (ResidueField Λ)]
-~~~
+In this directory, [LocalEulerCharacteristic.Multiplicativity](Multiplicativity.lean#L67) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CocycleCount.lean](CocycleCount.lean#L243) at line 243
+- $( h : \tau . \mathsf{Ok} \thinspace p )$
 
-~~~lean
-theorem psi_ind [Finite M] {τ : Act H M} (s : τ.IsSmoothAction) (hH : IsOpen (H : Set G)) (α : Act G Ω) :
-~~~
+The conclusion is
+
+$$
+\exists \rho , \mathsf{IsMod} \thinspace \rho \thinspace H \thinspace p \land \forall k , \rho \thinspace ( j \thinspace k ) = \tau \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mod
+    (h : τ.Ok p) :
+    ∃ ρ, IsMod ρ H p ∧ ∀ k, ρ (j k) = τ k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Devissage"]
+    m1["Multiplicativity"]
+    m2["OpenSubgroups"]
+    m3["DecompositionGroups"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LocalEulerCharacteristic.Devissage](Devissage.lean) · [LocalEulerCharacteristic.Multiplicativity](Multiplicativity.lean) · [Chebotarev.OpenSubgroups](../../SelmerGroups/Chebotarev/OpenSubgroups.lean) · [LocalEulerCharacteristic.DecompositionGroups](DecompositionGroups.lean)
 
 ## Files here
 
@@ -66,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LinearMethod | 3 | [LocalEulerCharacteristic/Padic](Padic.lean) → [Rank/EulerCharacteristicTateDuality](../../LinearMethod/Blocks/Rank/EulerCharacteristicTateDuality.lean) |
 | AllFields | 1 | [LocalEulerCharacteristic/Padic](Padic.lean) → [Pole/GeneratorsLemmas](../../../AllFields/EveryField/MainConjecture/Pole/GeneratorsLemmas.lean) |
 | AutomorphicForms | 1 | [LocalEulerCharacteristic/Padic](Padic.lean) → [TwistFamilies/FiniteComplex](../../AutomorphicForms/TwistFamilies/FiniteComplex.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

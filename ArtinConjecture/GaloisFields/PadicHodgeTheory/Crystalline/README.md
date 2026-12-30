@@ -16,17 +16,45 @@ One exit from this directory is [ArtinianCharacters](ArtinianCharacters.lean), i
 
 [Crystalline/ArtinianCharacters](ArtinianCharacters.lean) → [TriangularCrystalline/SeparatedWeights](../../../AllFieldsProofs/CrystallineLifting/TriangularCrystalline/SeparatedWeights.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ArtinianCharacters.lean](ArtinianCharacters.lean#L97) at line 97
+## Statement of `mat_one`
 
-~~~lean
-theorem crys_mulR_inv {c d : Γ p → R} (hc : IsCrys H fun g => LinearMap.mulLeft (Qp p) (c g))
-~~~
+In this directory, [Crystalline.ArtinianMatrices](ArtinianMatrices.lean#L68) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ArtinianMatrices.lean](ArtinianMatrices.lean#L160) at line 160
+- $( h : \mathsf{IsRep} \thinspace H \thinspace ( \mathsf{ofMatrix} \thinspace M ) )$
 
-~~~lean
-theorem tri_res [Module.Finite (Qp p) R] {r : R →ₐ[Qp p] Qp p} {K : ℕ} (hK : RingHom.ker r ^ K = ⊥)
-~~~
+The conclusion is
+
+$$
+M \thinspace 1 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mat_one
+    (h : IsRep H (ofMatrix M)) :
+    M 1 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TensorDualQuotient"]
+    m1["ArtinianMatrices"]
+    m2["SuccessiveExtensions"]
+    m3["ArtinianCharacters"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Crystalline.TensorDualQuotient](TensorDualQuotient.lean) · [Crystalline.ArtinianMatrices](ArtinianMatrices.lean) · [StableSubspaces.SuccessiveExtensions](../../RepresentationTheory/StableSubspaces/SuccessiveExtensions.lean) · [Crystalline.ArtinianCharacters](ArtinianCharacters.lean)
 
 ## Files here
 
@@ -55,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFieldsProofs | 1 | [Crystalline/ArtinianCharacters](ArtinianCharacters.lean) → [TriangularCrystalline/SeparatedWeights](../../../AllFieldsProofs/CrystallineLifting/TriangularCrystalline/SeparatedWeights.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

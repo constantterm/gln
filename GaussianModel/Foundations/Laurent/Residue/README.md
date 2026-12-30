@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Laurent/Poisson/
 
 [Residue/Main](Main.lean) → [Poisson/Main](../Poisson/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L45) at line 45
+## Statement of `Ser.map_mem_range_C`
 
-~~~lean
-theorem Tame.iso_boundary (k : Y.Tame) (h : Y.StronglyConnected) (z : Subgroup.center G = ⊥) : Y.image mulVar ≋ Y.image (Ser.map C) := by
-~~~
+In this directory, [Residue.Unramified](Unramified.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ResidueFieldExtensions.lean](ResidueFieldExtensions.lean#L148) at line 148
+- $\lbrace X : \mathsf{Ser} \thinspace F \rbrace$
 
-~~~lean
-theorem connected_map_iff [AlgClosed F] : (Y.image (Ser.map φ)).Connected ↔ Y.Connected := m.hasGroup_map_iff
-~~~
+The conclusion is
+
+$$
+\mathsf{Ser} . \mathsf{map} \thinspace \varphi \thinspace X \in \mathsf{range} \thinspace C \leftrightarrow X \in \mathsf{range} \thinspace C
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Ser.map_mem_range_C
+    {X : Ser F} :
+    Ser.map φ X ∈ range C ↔ X ∈ range C
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Unramified"]
+    m2["Shear"]
+    m3["ResidueFieldExtensions"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Residue.Basic](Basic.lean) · [Residue.Unramified](Unramified.lean) · [TwoVariables.Shear](../TwoVariables/Shear.lean) · [Residue.ResidueFieldExtensions](ResidueFieldExtensions.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Poisson | 1 | [Residue/Main](Main.lean) → [Poisson/Main](../Poisson/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

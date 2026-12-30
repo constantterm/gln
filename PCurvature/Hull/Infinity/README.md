@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [PCurvature/Hull/
 
 [Infinity/Main](Main.lean) → [Hull/Main](../Main.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L69) at line 69
+## Statement of `ht_inv`
 
-~~~lean
-theorem wordsOne [Nonempty σ] (𝒰 : Ultrafilter ℕ) (top : (𝒰 : Filter ℕ) ≤ atTop) (complex : ¬ComplexEmbedding.IsReal φ) : WordsOne F m σ 𝒰 φ := by
-~~~
+In this directory, [Infinity.Transport](Transport.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Transport.lean](Transport.lean#L85) at line 85
+- $( b : \mathsf{Bdl} \thinspace u . 1 . \mathsf{graph} )$
 
-~~~lean
-theorem Graded.of_descends [Algebra F Qbar] [IsGalois ℚ F] {x : Λ → τ → F} {d} (h : Graded w x d) {A : Λ → Board σ → GalQ → L.Map ι κ}
-~~~
+The conclusion is
+
+$$
+\mathsf{Bdl} \thinspace u^{-1} . 1 . \mathsf{graph} \land \mathsf{ht} \thinspace u^{-1} . 1 . \mathsf{graph} = \mathsf{ht} \thinspace u . 1 . \mathsf{graph}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ht_inv
+    (b : Bdl u.1.graph) :
+    Bdl u⁻¹.1.graph ∧ ht u⁻¹.1.graph = ht u.1.graph
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Core"]
+    m1["Transport"]
+    m2["Descent.Main"]
+    m3["Infinity.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Infinity.Core](Core.lean) · [Infinity.Transport](Transport.lean) · [Descent.Main](../Descent/Main.lean) · [Infinity.Main](Main.lean)
 
 ## Subdirectories
 
@@ -67,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Infinity/Main](Main.lean) → [Hull/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

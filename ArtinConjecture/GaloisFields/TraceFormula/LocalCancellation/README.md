@@ -16,17 +16,58 @@ One exit from this directory is [Main](Main.lean), imported by [TraceFormula/Siz
 
 [LocalCancellation/Main](Main.lean) → [SizedCancellation/Main](../SizedCancellation/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L21) at line 21
+## Statement of `other_ne`
 
-~~~lean
-theorem head_of_pieces (hHF : ArtinGalois.AutomorphicHeckeAnalysis.IsometricOrbitalFactorisation.KernelFactorizationIsometric) (hLS : ArtinGalois.AutomorphicHeckeAnalysis.LocalOrbitalFormalSeries.HLocS2…
-~~~
+In this directory, [LocalCancellation.AdelicAbsoluteValues](AdelicAbsoluteValues.lean#L89) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OneSliceClass.lean](OneSliceClass.lean#L165) at line 165
+- $( v \thinspace v^{\prime} : ( \mathsf{places} \thinspace k ) . V )$
 
-~~~lean
-theorem kerS_of (T : ArtinGalois.TwistedNonvanishingTowers₂.Twist k k' L K hS) (gc : ArtinGalois.TwistedNonvanishingTowers₂.GoodnessConstants) (g : GlobalChoices k) (n : ℕ) (O : ℝ) (κ : ℕ) (Tw : Tower2 k)
-~~~
+- $( \mathsf{hv} : v^{\prime} \ne v )$
+
+- $( w : \mathbf{N1} . \mathsf{Pl} \thinspace k )$
+
+- $( \mathsf{hw} : w = v . 1 \lor w = \mathsf{conjOf} \thinspace v . 1 )$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+v^{\prime} . 1 \ne w \land \mathsf{conjOf} \thinspace v^{\prime} . 1 \ne w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem other_ne
+    (v v' : (places k).V)
+    (hv : v' ≠ v)
+    (w : RamanujanSelberg.Pl k)
+    (hw : w = v.1 ∨ w = conjOf v.1) :
+    v'.1 ≠ w ∧ conjOf v'.1 ≠ w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FactorisationDefs"]
+    m1["AdelicAbsoluteValues"]
+    m2["ConvolutionEigenfunction"]
+    m3["ConjugatePlaces"]
+    m4["FactorisationSplit"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LocalCancellation.FactorisationDefs](FactorisationDefs.lean) · [LocalCancellation.AdelicAbsoluteValues](AdelicAbsoluteValues.lean) · [EigenfunctionModule.ConvolutionEigenfunction](../../AutomorphicForms/EigenfunctionModule/ConvolutionEigenfunction.lean) · [SatakePowerSums.ConjugatePlaces](../../LFunctions/SatakePowerSums/ConjugatePlaces.lean) · [LocalCancellation.FactorisationSplit](FactorisationSplit.lean)
 
 ## Files here
 
@@ -68,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SizedCancellation | 4 | [LocalCancellation/Main](Main.lean) → [SizedCancellation/Main](../SizedCancellation/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

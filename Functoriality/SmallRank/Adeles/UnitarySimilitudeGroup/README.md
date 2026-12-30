@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/TensorP
 
 [UnitarySimilitudeGroup/Main](Main.lean) → [TensorProduct/FromCohomology](../../Assembly/TensorProduct/FromCohomology.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `rightTranslation_one₂`
 
-~~~lean
-theorem stSoft : StSoft := fun k E₀ _ _ B _ _ _ _ _ N _ C S h => by
-~~~
+In this directory, [UnitarySimilitudeGroup.WeightedOrbitSums](WeightedOrbitSums.lean#L539) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CharacterExtension.lean](CharacterExtension.lean#L1724) at line 1724
+- $( g : \Gamma )$
 
-~~~lean
-theorem eExt (hS : StSoft) : ExtensionToSimilitudeGroup := by
-~~~
+The conclusion is
+
+$$
+\mathsf{rt} \thinspace \Gamma \thinspace g \thinspace ( 1 : \Gamma \to \mathbb{C} ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rightTranslation_one₂
+    (g : Γ) :
+    rt Γ g (1 : Γ → ℂ) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HeckeOperators"]
+    m1["WeightedOrbitSums"]
+    m2["LevelDecomposition"]
+    m3["SystemOfLevels"]
+    m4["JointEigenvectors"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[UnitarySimilitude.HeckeOperators](../../HeckeAlgebras/UnitarySimilitude/HeckeOperators.lean) · [UnitarySimilitudeGroup.WeightedOrbitSums](WeightedOrbitSums.lean) · [UnitarySimilitudeGroup.LevelDecomposition](LevelDecomposition.lean) · [DefiniteUnitaryGroups.SystemOfLevels](../../AutomorphicForms/DefiniteUnitaryGroups/SystemOfLevels.lean) · [ShimuraCurve.JointEigenvectors](../../GaloisRepresentations/ShimuraCurve/JointEigenvectors.lean)
 
 ## Files here
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TraceFormula | 6 | [UnitarySimilitudeGroup/Main](Main.lean) → [OrdinaryFixedPoints/TwistedInvolution](../../TraceFormula/OrdinaryFixedPoints/TwistedInvolution.lean) |
 | Assembly | 4 | [UnitarySimilitudeGroup/CharacterExtension](CharacterExtension.lean) → [TensorProduct/FromCohomology](../../Assembly/TensorProduct/FromCohomology.lean) |
 | Reciprocity | 4 | [UnitarySimilitudeGroup/Main](Main.lean) → [CongruenceRelation/CrystallineClause](../../../../Reciprocity/RegularWeight/GaloisRepresentations/CongruenceRelation/CrystallineClause.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

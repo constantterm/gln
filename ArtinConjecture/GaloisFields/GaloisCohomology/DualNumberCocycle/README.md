@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [DualNumberCocycle/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `cancel`
 
-~~~lean
-theorem ArtinGalois.Sel.extractZ_holds : ArtinGalois.Sel.ExtractZ := by
-~~~
+In this directory, [DualNumberCocycle.CocycleIdentity](CocycleIdentity.lean#L32) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntegralCocycle.lean](IntegralCocycle.lean#L74) at line 74
+- $\lbrace X \thinspace R \thinspace \mathsf{Ri} \thinspace Y : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace E \rbrace$
 
-~~~lean
-lemma map_inj {M N : Matrix (Fin p) (Fin p) (OE E)} (h : M.map (toE E) = N.map (toE E)) : M = N :=
-~~~
+- $( h : \mathsf{Ri} \cdot R = 1 )$
+
+The conclusion is
+
+$$
+X \cdot \mathsf{Ri} \cdot ( R \cdot Y ) = X \cdot Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma cancel
+    {X R Ri Y : Matrix (Fin n) (Fin n) E}
+    (h : Ri * R = 1) :
+    X * Ri * (R * Y) = X * Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CountingLemmas"]
+    m1["CocycleIdentity"]
+    m2["LevelField"]
+    m3["IntegralCocycle"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Selmer.CountingLemmas](../../Statements/Selmer/CountingLemmas.lean) · [DualNumberCocycle.CocycleIdentity](CocycleIdentity.lean) · [LiftingInduction.LevelField](../../GaloisRepresentations/LiftingInduction/LevelField.lean) · [DualNumberCocycle.IntegralCocycle](IntegralCocycle.lean)
 
 ## Files here
 
@@ -56,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [DualNumberCocycle/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

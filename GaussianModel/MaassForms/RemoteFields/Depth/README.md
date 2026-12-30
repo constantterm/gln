@@ -16,17 +16,47 @@ One exit from this directory is [Basic](Basic.lean), imported by [AdicConstants/
 
 [Depth/Basic](Basic.lean) → [Completion/GeneralPlace](../../AdicConstants/Completion/GeneralPlace.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L144) at line 144
+## Statement of `rkAt_perm`
 
-~~~lean
-theorem shallow_atTop (p : ∀ᶠ i in 𝒱, 0 < a i) (c : ℝ) : ∃ᶠ h in atTop, ∀ᶠ i in 𝒱, c * a i ≤ h * a i :=
-~~~
+In this directory, [Depth.Basic](Basic.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L20) at line 20
+- $( g )$
 
-~~~lean
-class Reductions : Prop where
-~~~
+The conclusion is
+
+$$
+\mathsf{rkAt} \thinspace v \thinspace a \thinspace f \thinspace ( \mathsf{perm} \thinspace g \thinspace X ) = \mathsf{rkAt} \thinspace v \thinspace a \thinspace f \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rkAt_perm
+    (g) :
+    rkAt v a f (perm g X) = rkAt v a f X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Basic"]
+    m2["Constants"]
+    m3["LocalEstimates"]
+    m4["GeneralPlace"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Depth.Defs](Defs.lean) · [Depth.Basic](Basic.lean) · [Depth.Constants](Constants.lean) · [Depth.LocalEstimates](LocalEstimates.lean) · [Completion.GeneralPlace](../../AdicConstants/Completion/GeneralPlace.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SteinbergForms | 2 | [Depth/Main](Main.lean) → [OrdinaryConfigurations/AdicEmbedding](../../../SteinbergForms/Theta/OrdinaryConfigurations/AdicEmbedding.lean) |
 | AdicConstants | 1 | [Depth/Basic](Basic.lean) → [Completion/GeneralPlace](../../AdicConstants/Completion/GeneralPlace.lean) |
 | Congruence | 1 | [Depth/Defs](Defs.lean) → [Covers/Defs](../../Congruence/Isogenies/Covers/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

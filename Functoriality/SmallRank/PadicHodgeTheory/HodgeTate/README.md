@@ -16,17 +16,50 @@ One exit from this directory is [Subcharacters](Subcharacters.lean), imported by
 
 [HodgeTate/Subcharacters](Subcharacters.lean) → [WeilDeligne/Main](../../GaloisRepresentations/WeilDeligne/Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Subcharacters.lean](Subcharacters.lean#L316) at line 316
+## Statement of `galois_action_embedding_comm`
 
-~~~lean
-theorem crystalline_of_eq_on_inertia {a b : G → (Ol l)ˣ} (h : cris 1 l k P (r1 b)) (ha : TensorProductLifting.IsCh (AutomorphyLiftingStatement.loc k P) a)
-~~~
+In this directory, [HodgeTate.Eigenbasis](Eigenbasis.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Eigenbasis.lean](Eigenbasis.lean#L201) at line 201
+- $( g : \Gamma \thinspace p )$
 
-~~~lean
-theorem ht_basis {n} {H : Subgroup (Γ p)} (ho : IsOpen (H : Set (Γ p))) {ρ : LRep p n} {M : Multiset ℤ}
-~~~
+- $( a : \mathsf{Qp} \thinspace p )$
+
+The conclusion is
+
+$$
+\sigma C \thinspace g \thinspace ( \mathsf{io} \thinspace a ) = \mathsf{io} \thinspace ( g \thinspace a )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem galois_action_embedding_comm
+    (g : Γ p)
+    (a : Qp p) :
+    σC g (io a) = io (g a)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["Eigenbasis"]
+    m2["SenCocharacter"]
+    m3["WittIdempotents"]
+    m4["HodgeTateFiniteness"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[AdmissibleRepresentations.Statements](../AdmissibleRepresentations/Statements.lean) · [HodgeTate.Eigenbasis](Eigenbasis.lean) · [HodgeTate.SenCocharacter](SenCocharacter.lean) · [AdmissibleRepresentations.WittIdempotents](../AdmissibleRepresentations/WittIdempotents.lean) · [SlopesInExtensions.HodgeTateFiniteness](../../../../ArtinConjecture/GaloisFields/PadicHodgeTheory/SlopesInExtensions/HodgeTateFiniteness.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClassFieldTheory | 4 | [HodgeTate/SenCocharacter](SenCocharacter.lean) → [LocallyAlgebraic/CharacterPeriods](../../ClassFieldTheory/LocallyAlgebraic/CharacterPeriods.lean) |
 | ArtinConjecture | 3 | [HodgeTate/Eigenbasis](Eigenbasis.lean) → [SlopesInExtensions/HodgeTateFiniteness](../../../../ArtinConjecture/GaloisFields/PadicHodgeTheory/SlopesInExtensions/HodgeTateFiniteness.lean) |
 | AdmissibleRepresentations | 1 | [HodgeTate/Eigenbasis](Eigenbasis.lean) → [AdmissibleRepresentations/WittIdempotents](../AdmissibleRepresentations/WittIdempotents.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

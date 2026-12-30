@@ -16,17 +16,53 @@ One exit from this directory is [RadicalIndexBound](RadicalIndexBound.lean), imp
 
 [GenericRank/RadicalIndexBound](RadicalIndexBound.lean) → [Splitting/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RadicalIndexBound.lean](RadicalIndexBound.lean#L26) at line 26
+## Statement of `succ_le_add_add_of_le_of_add_eq`
 
-~~~lean
-theorem radical_generic_rank_small_of_hypotheses (p : ℕ) [Fact p.Prime] : UniformWeightSurfaceGroups.TowerProperty p → UniformWeightSurfaceGroups.SubAuxiliaryStatement p → UniformWeightSurfaceGroups.Sym…
-~~~
+In this directory, [GenericRank.RanksOnLevels](RanksOnLevels.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Attained.lean](Attained.lean#L114) at line 114
+- $\lbrace x \thinspace r \thinspace q \thinspace s \thinspace t : \mathbb{N} \rbrace$
 
-~~~lean
-theorem generic_ranks_attained_off_codim_one : Gen_Cut p := by
-~~~
+- $( \mathsf{h1} : x \le s + t )$
+
+- $( \mathsf{h2} : r + q = 1 + s )$
+
+The conclusion is
+
+$$
+x + 1 \le r + q + t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem succ_le_add_add_of_le_of_add_eq
+    {x r q s t : ℕ}
+    (h1 : x ≤ s + t)
+    (h2 : r + q = 1 + s) :
+    x + 1 ≤ r + q + t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RankBound"]
+    m1["RanksOnLevels"]
+    m2["InductiveStep"]
+    m3["TransferStatements"]
+    m4["RadicalIndexBound"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Assembly.RankBound](../Assembly/RankBound.lean) · [GenericRank.RanksOnLevels](RanksOnLevels.lean) · [GenericRank.InductiveStep](InductiveStep.lean) · [Splitting.TransferStatements](../TransferStatements.lean) · [GenericRank.RadicalIndexBound](RadicalIndexBound.lean)
 
 ## Files here
 
@@ -64,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 1 | [GenericRank/RadicalIndexBound](RadicalIndexBound.lean) → [Splitting/Main](../Main.lean) |
 | TransferStatements.lean | 1 | [GenericRank/Attained](Attained.lean) → [Splitting/TransferStatements](../TransferStatements.lean) |
 | TrivialCharacterBasis | 1 | [GenericRank/RankOfValues](RankOfValues.lean) → [TrivialCharacterBasis/IndependentFamilies](../TrivialCharacterBasis/IndependentFamilies.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

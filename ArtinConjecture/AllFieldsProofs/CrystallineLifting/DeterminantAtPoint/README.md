@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [DeformationCompo
 
 [DeterminantAtPoint/Main](Main.lean) → [Families/DeterminantAtPoint](../../DeformationComponents/Families/DeterminantAtPoint.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `deg_iff`
 
-~~~lean
-theorem main {C : Const p} {𝒦 : PField p} [FiniteDimensional ℚ_[p] 𝒦] (h𝒦 : Big C 𝒦) {I : Type} {E : PField p} {B : Dom E}
-~~~
+In this directory, [DeterminantAtPoint.UnramifiedCharacter](UnramifiedCharacter.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CharacterPower.lean](CharacterPower.lean#L101) at line 101
+$$
+( g : \mathbf{N1}_{2} \thinspace p )
+$$
 
-~~~lean
-theorem pow_eq {E : PField p} {B : Dom E} {w : B.R} {X : 𝒦.fixingSubgroup → B.R} (hX : IsPow C w X) (hR : C.B.j C.B.root ∈ 𝒦)
-~~~
+- $( n : \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `PadicAbsoluteGaloisGroup`.
+
+The conclusion is
+
+$$
+\mathsf{PadicHodge} . \mathsf{Deg} \thinspace g \thinspace 0 \thinspace n \leftrightarrow \mathsf{HasDeg} \thinspace g \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deg_iff
+    (g : PadicAbsoluteGaloisGroup₂ p)
+    (n : ℕ) :
+    PadicHodge.Deg g 0 n ↔ HasDeg g n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LimitFieldLemmas"]
+    m1["UnramifiedCharacter"]
+    m2["Basic"]
+    m3["WeilReciprocity"]
+    m4["LubinTateCharacter"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LinearMethod.LimitFieldLemmas](../../../SolubleLayers/LinearMethod/LimitFieldLemmas.lean) · [DeterminantAtPoint.UnramifiedCharacter](UnramifiedCharacter.lean) · [WeightCharacter.Basic](../../../AllFields/EveryField/Analysis/WeightCharacter/Basic.lean) · [Blocks.WeilReciprocity](../../../SolubleLayers/LinearMethod/Blocks/WeilReciprocity.lean) · [DeterminantAtPoint.LubinTateCharacter](LubinTateCharacter.lean)
 
 ## Files here
 
@@ -60,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 1 | [DeterminantAtPoint/Main](Main.lean) → [Families/DeterminantAtPoint](../../DeformationComponents/Families/DeterminantAtPoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

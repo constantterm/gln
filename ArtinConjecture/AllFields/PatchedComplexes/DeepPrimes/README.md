@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [PatchedComplexes
 
 [DeepPrimes/Main](Main.lean) → [Points/MovedPoints](../Points/MovedPoints.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L71) at line 71
+## Statement of `le_max`
 
-~~~lean
-theorem main (H : IsReal Pa Th) (h : SmoothCrossing.Refl a v i ρ r) (sm : a.Smooth s) (cr : σ.Crossing v i 𝔤 Y)
-~~~
+In this directory, [DeepPrimes.Unit](Unit.lean#L52) gives the following theorem. Section variables and instances remain in scope.
 
-From [Unit.lean](Unit.lean#L80) at line 80
+The conclusion is
 
-~~~lean
-theorem first (ej : j.1 = n) (cr : σ.Crossing v i 𝔤 Y) {b} (hb : σ.eis.dL b ∉ 𝔤) {x : S.U₀} {y}
-~~~
+$$
+a . X \thinspace ( n + 2 ) \le \mathsf{maximalIdeal} \thinspace a . R \land \uparrow p \in \mathsf{maximalIdeal} \thinspace a . R
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_max :
+    a.X (n + 2) ≤ maximalIdeal a.R ∧ ↑p ∈ maximalIdeal a.R
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DivisionAndAveraging"]
+    m1["Unit"]
+    m2["UnitsKummerClasses"]
+    m3["Regularity"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[DeepPrimes.DivisionAndAveraging](DivisionAndAveraging.lean) · [DeepPrimes.Unit](Unit.lean) · [Towers.UnitsKummerClasses](../../BaseChange/Towers/UnitsKummerClasses.lean) · [Continuation.Regularity](../../EisensteinDivisor/Continuation/Regularity.lean) · [DeepPrimes.Main](Main.lean)
 
 ## Files here
 
@@ -57,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Points | 1 | [DeepPrimes/Main](Main.lean) → [Points/MovedPoints](../Points/MovedPoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

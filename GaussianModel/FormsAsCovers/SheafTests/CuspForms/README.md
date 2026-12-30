@@ -16,17 +16,49 @@ One exit from this directory is [RapidWeights](RapidWeights.lean), imported by [
 
 [CuspForms/RapidWeights](RapidWeights.lean) → [TotalSpace/CuspFormWeights](../TotalSpace/CuspFormWeights.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RapidWeights.lean](RapidWeights.lean#L161) at line 161
+## Statement of `exists_global`
 
-~~~lean
-theorem net_decays (d : ℕ) : ∃ (e : ℕ) (C : ℝ), ∀ (χ : ℝ → ℂ) (A r : ℝ), 0 < A → (∀ s, χ s ≠ 0 → ‖χ s‖ ≤ A ∧ |s| ≤ r) →
-~~~
+In this directory, [CuspForms.LatticeDoubleCosets](LatticeDoubleCosets.lean#L73) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TameCharacter.lean](TameCharacter.lean#L15) at line 15
+- $( g )$
 
-~~~lean
-theorem IsTame.of_orbits {w} (e : ∀ g i j, (ι g i j).2 w = g i j) (c : Grand.Cusp.IsCusp φ) (level : HasLevel N φ) (d : Grand.Cusp.Decays φ)
-~~~
+The conclusion is
+
+$$
+\exists x \thinspace \gamma , \mathsf{rep} \thinspace n \thinspace ( g \cdot \mathsf{global} \thinspace \gamma ) = \mathsf{adelic} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_global
+    (g) :
+    ∃ x γ, rep n (g * global γ) = adelic x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegralBasis"]
+    m1["LatticeDoubleCosets"]
+    m2["CongruenceSubgroups"]
+    m3["Defs"]
+    m4["RapidWeights"]
+    m5["CellLabels"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CuspForms.IntegralBasis](IntegralBasis.lean) · [CuspForms.LatticeDoubleCosets](LatticeDoubleCosets.lean) · [Spectrum.CongruenceSubgroups](../../../Ramanujan/Automorphic/Spectrum/CongruenceSubgroups.lean) · [GlobalAtlas.Defs](../GlobalAtlas/Defs.lean) · [CuspForms.RapidWeights](RapidWeights.lean) · [Tubes.CellLabels](../../FormsAtInfinity/CuspFormClass/Tubes/CellLabels.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NearClass | 2 | [CuspForms/RapidWeights](RapidWeights.lean) → [RealPlaces/CuspWeights](../../NearClass/RealPlaces/CuspWeights.lean) |
 | Boundary | 1 | [CuspForms/RapidWeights](RapidWeights.lean) → [FinitePlaceVanishing/AdelicFrames](../../Boundary/FinitePlaceVanishing/AdelicFrames.lean) |
 | CrossingNumbers | 1 | [CuspForms/SublatticeValues](SublatticeValues.lean) → [CrossingNumbers/SatakePowerSums](../CrossingNumbers/SatakePowerSums.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

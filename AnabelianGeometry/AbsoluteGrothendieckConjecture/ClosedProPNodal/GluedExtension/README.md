@@ -16,17 +16,61 @@ One exit from this directory is [Converse](Converse.lean), imported by [Absolute
 
 [GluedExtension/Converse](Converse.lean) → [ClosedProPNodal/ConverseFixedGraph](../ConverseFixedGraph.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Converse.lean](Converse.lean#L17) at line 17
+## Statement of `gluedExtension_datum_of_hypotheses`
 
-~~~lean
-theorem nodalExtensionExistsOfDatum_of_hypotheses (hG : LeglessGraphFundamentalGroup p) (hL : NodalDataConverse.Lim_Cut p) (hA : AmalgamationOfVertexExtensions p) (hH : ClosedProPSurfaceNodal.HT_Cut p) …
-~~~
+In this directory, [GluedExtension.Datum](Datum.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Datum.lean](Datum.lean#L15) at line 15
+- $( \mathsf{hI} : \mathsf{In} \thinspace p )$
 
-~~~lean
-theorem gluedExtension_datum_of_hypotheses (hI : In p) (hIs : ExtensionIsoFromTowers₂ p) (hS : Stab_Cut p) (hV : VertexStabilisersAreCurveGroups p) (hF : Fix_Cut p) :
-~~~
+$$
+( \mathsf{hIs} : \mathbf{N1}_{2} \thinspace p )
+$$
+
+- $( \mathsf{hS} : \mathbf{N2} \thinspace p )$
+
+- $( \mathsf{hV} : \mathbf{N3} \thinspace p )$
+
+- $( \mathsf{hF} : \mathbf{N4} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `ExtensionIsoFromTowers`, $\mathbf{N2}$ denotes `Stab_Cut`, $\mathbf{N3}$ denotes `VertexStabilisersAreCurveGroups`, $\mathbf{N4}$ denotes `Fix_Cut`, $\mathbf{N5}$ denotes `ClosedProPSurfaceNodal`, $\mathbf{N6}$ denotes `Re_Cut`.
+
+The conclusion is
+
+$$
+\mathbf{N5} . \mathbf{N6} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gluedExtension_datum_of_hypotheses
+    (hI : In p)
+    (hIs : ExtensionIsoFromTowers₂ p)
+    (hS : Stab_Cut p)
+    (hV : VertexStabilisersAreCurveGroups p)
+    (hF : Fix_Cut p) :
+    ClosedProPSurfaceNodal.Re_Cut p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Notation"]
+    m1["Datum"]
+    m2["GluedExtensionDatum"]
+    m3["ConverseFixedGraph"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ClosedProPNodal.Notation](../Notation.lean) · [GluedExtension.Datum](Datum.lean) · [Assembly.GluedExtensionDatum](../../NodalDataConverse/Assembly/GluedExtensionDatum.lean) · [ClosedProPNodal.ConverseFixedGraph](../ConverseFixedGraph.lean)
 
 ## Files here
 
@@ -56,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ConverseFixedGraph.lean | 2 | [GluedExtension/Converse](Converse.lean) → [ClosedProPNodal/ConverseFixedGraph](../ConverseFixedGraph.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

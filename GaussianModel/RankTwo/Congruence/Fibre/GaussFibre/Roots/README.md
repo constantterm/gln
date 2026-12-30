@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Fibre/GaussFibre
 
 [Roots/Main](Main.lean) → [GaussFibre/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `spends_samp_iff_wears`
 
-~~~lean
-theorem cubes (r : Rules 𝓕) (two : TwoStep 𝓕) : Cubes 𝓕 := by
-~~~
+In this directory, [Roots.YomdinNewton](YomdinNewton.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FlatGaussFibre.lean](FlatGaussFibre.lean#L8) at line 8
+- $[ \mathsf{HasLim} \thinspace A ]$
 
-~~~lean
-theorem exists_flat_chart [Heights.Complete.Counted 𝓢] {𝓕 : Frames 𝓢} (r : Rules 𝓕) (a0 : 0 < a) (b0 : 0 < b) (e0 : 0 < ε) : ∀ᶠ N in 𝓕.frames a b,
-~~~
+Here $\mathbf{N1}$ denotes `CutSharesBoundedOffCountable`.
+
+The conclusion is
+
+$$
+\mathsf{Spends} \thinspace w \thinspace ( \mathsf{sampledSystem}_{2} \thinspace E \thinspace A ) \thinspace V \thinspace d \thinspace \eta \leftrightarrow w . \mathbf{N1} \thinspace E \thinspace A \thinspace V . \mathsf{kernel} \thinspace d \thinspace \eta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem spends_samp_iff_wears
+    [HasLim A] :
+    Spends w (sampledSystem₂ E A) V d η ↔ w.CutSharesBoundedOffCountable E A V.kernel d η
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["YomdinNewton"]
+    m2["Yomdin"]
+    m3["Sums"]
+    m4["YomdinIterated"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Cuts.Basic](../../../../Foundations/Cuts/Basic.lean) · [Roots.YomdinNewton](YomdinNewton.lean) · [Cuts.Yomdin](../../../../Points/Cuts/Yomdin.lean) · [Counting.Sums](../../../Counting/Sums.lean) · [Roots.YomdinIterated](YomdinIterated.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Roots/Main](Main.lean) → [GaussFibre/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

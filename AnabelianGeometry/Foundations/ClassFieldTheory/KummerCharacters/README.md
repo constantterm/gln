@@ -16,17 +16,56 @@ One exit from this directory is [SelmerEmbedding](SelmerEmbedding.lean), importe
 
 [KummerCharacters/SelmerEmbedding](SelmerEmbedding.lean) → [FunctionalEquation/Part07](../../Assembly/FunctionalEquation/Part07.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SelmerEmbedding.lean](SelmerEmbedding.lean#L54) at line 54
+## Statement of `chosenNthRoot_ne`
 
-~~~lean
-theorem tameCharacterCount_of2 (hR : ArtinReciprocityCharacters) (hI : ChebotarevGaloisCharacterUnique) (hB : Base) (hF : FunctionFieldDivisorFiniteness) (hH : HeckeCharacterCountUpperBound)
-~~~
+In this directory, [KummerCharacters.Cocycle](Cocycle.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LAdicValues.lean](LAdicValues.lean#L53) at line 53
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem kummerCharacterEmbedded_mem [Finite ka] (l : ℕ) [Fact l.Prime] (n : ℕ) [NeZero n] {ζ0 : ka}
-~~~
+- $( \mathsf{hn} : 0 \lt n )$
+
+- $( a : K )$
+
+- $( \mathsf{ha} : a \ne 0 )$
+
+The conclusion is
+
+$$
+\mathsf{chosenNthRoot} \thinspace n \thinspace ( \mathsf{algebraMap} \thinspace K \thinspace ( \mathsf{HE} . \mathsf{Cl} \thinspace K ) \thinspace a ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem chosenNthRoot_ne
+    {n : ℕ}
+    (hn : 0 < n)
+    (a : K)
+    (ha : a ≠ 0) :
+    chosenNthRoot n (algebraMap K (HE.Cl K) a) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AbsoluteGaloisGroup"]
+    m1["Cocycle"]
+    m2["Homomorphism"]
+    m3["Inertia"]
+    m4["Statements"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[ProLReconstruction.AbsoluteGaloisGroup](../../Statements/ProLReconstruction/AbsoluteGaloisGroup.lean) · [KummerCharacters.Cocycle](Cocycle.lean) · [KummerCharacters.Homomorphism](Homomorphism.lean) · [KummerCharacters.Inertia](Inertia.lean) · [KummerReduction.Statements](../../Assembly/KummerReduction/Statements.lean)
 
 ## Files here
 
@@ -61,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [KummerCharacters/SelmerEmbedding](SelmerEmbedding.lean) → [FunctionalEquation/Part07](../../Assembly/FunctionalEquation/Part07.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

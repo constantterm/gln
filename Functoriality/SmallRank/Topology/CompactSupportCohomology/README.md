@@ -16,11 +16,58 @@ One exit from this directory is [Vanishing](Vanishing.lean), imported by [Homolo
 
 [CompactSupportCohomology/Vanishing](Vanishing.lean) → [IntegralDuality/SquareZeroRing](../../../../Reciprocity/RegularWeight/HomologicalAlgebra/IntegralDuality/SquareZeroRing.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Vanishing.lean](Vanishing.lean#L1315) at line 1315
+## Statement of `small_nbhd`
 
-~~~lean
-theorem ind : Ind := ind_of (hcTop box acyc)
-~~~
+In this directory, [CompactSupportCohomology.Vanishing](Vanishing.lean#L1085) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace n : \mathbb{N} \rbrace$
+
+- $( \mathsf{hN} : \mathsf{Nice} \thinspace S \thinspace D \thinspace \Gamma \thinspace n )$
+
+- $( \sigma : S )$
+
+- $( x : D )$
+
+The conclusion is
+
+$$
+\exists V , x \in V \land \mathsf{Small} \thinspace \Gamma \thinspace \sigma \thinspace V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem small_nbhd
+    {n : ℕ}
+    (hN : Nice S D Γ n)
+    (σ : S)
+    (x : D) :
+    ∃ V, x ∈ V ∧ Small Γ σ V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StarShapedExhaustion"]
+    m1["Vanishing"]
+    m2["Statements"]
+    m3["Defs"]
+    m4["SquareZeroRing"]
+    m5["MayerVietorisStep"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AlexanderSpanier.StarShapedExhaustion](../AlexanderSpanier/StarShapedExhaustion.lean) · [CompactSupportCohomology.Vanishing](Vanishing.lean) · [AlexanderSpanier.Statements](../AlexanderSpanier/Statements.lean) · [AlexanderSpanier.Defs](../AlexanderSpanier/Defs.lean) · [IntegralDuality.SquareZeroRing](../../../../Reciprocity/RegularWeight/HomologicalAlgebra/IntegralDuality/SquareZeroRing.lean) · [CompactSupports.MayerVietorisStep](../../../../Reciprocity/RegularWeight/HomologicalAlgebra/CompactSupports/MayerVietorisStep.lean)
 
 ## Files here
 
@@ -46,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Reciprocity | 2 | [CompactSupportCohomology/Vanishing](Vanishing.lean) → [IntegralDuality/SquareZeroRing](../../../../Reciprocity/RegularWeight/HomologicalAlgebra/IntegralDuality/SquareZeroRing.lean) |
 | AlexanderSpanier | 1 | [CompactSupportCohomology/Vanishing](Vanishing.lean) → [AlexanderSpanier/Main](../AlexanderSpanier/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

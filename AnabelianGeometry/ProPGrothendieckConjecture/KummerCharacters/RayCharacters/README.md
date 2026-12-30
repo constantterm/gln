@@ -16,17 +16,45 @@ One exit from this directory is [Part15](Part15.lean), imported by [NumberFieldC
 
 [RayCharacters/Part15](Part15.lean) → [CharactersAndWeights/FrobeniusData](../../NumberFieldCase/CharactersAndWeights/FrobeniusData.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part15.lean](Part15.lean#L130) at line 130
+## Statement of `mem_closedZpowers_self`
 
-~~~lean
-theorem rayCharacter_TW : WeightMapOnInertiaAwayFromP := by
-~~~
+In this directory, [RayCharacters.ClosedCyclicSubgroup](ClosedCyclicSubgroup.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ZeroFibre.lean](ZeroFibre.lean#L86) at line 86
+- $( d : G )$
 
-~~~lean
-theorem xf_of_he_iw (he : FourthKummerCharacterStatement) (iw : CompactModuleFiniteEigenvalues) : LocallyTrivialCyclotomicMaps := by
-~~~
+The conclusion is
+
+$$
+d \in \mathsf{closedZpowers} \thinspace d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_closedZpowers_self
+    (d : G) :
+    d ∈ closedZpowers d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part03"]
+    m1["ClosedCyclicSubgroup"]
+    m2["Statements"]
+    m3["ZeroFibre"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Places.Part03](../../MeasureValuedCocycles/Places/Part03.lean) · [RayCharacters.ClosedCyclicSubgroup](ClosedCyclicSubgroup.lean) · [KummerCharacters.Statements](../Statements.lean) · [RayCharacters.ZeroFibre](ZeroFibre.lean)
 
 ## Files here
 
@@ -80,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | IrreducibleLayers | 1 | [RayCharacters/ZeroFibre](ZeroFibre.lean) → [Lemmas/Part01](../../IrreducibleLayers/IrreducibleLayer/Lemmas/Part01.lean) |
 | MarkedExtensions | 1 | [RayCharacters/ZeroFibre](ZeroFibre.lean) → [MarkedExtensions/Nonemptiness](../../MarkedExtensions/Nonemptiness.lean) |
 | Reductions | 1 | [RayCharacters/Part15](Part15.lean) → [Part03/Lemmas](../../Reductions/Part03/Lemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

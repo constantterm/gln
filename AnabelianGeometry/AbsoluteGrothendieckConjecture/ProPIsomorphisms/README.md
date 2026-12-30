@@ -16,17 +16,47 @@ One exit from this directory is [PlaceStabilisers/DecompositionImage](PlaceStabi
 
 [PlaceStabilisers/DecompositionImage](PlaceStabilisers/DecompositionImage.lean) → [GraphOfPuncturedCurves/CurvesAtVertices](../../ProPReciprocityLaw/ReciprocityAtEveryPrime/Nodes/GraphOfPuncturedCurves/CurvesAtVertices.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [PlaceStabilisers/DecompositionImage.lean](PlaceStabilisers/DecompositionImage.lean#L88) at line 88
+## Statement of `mem_cyc_conj_iff_conj_mem₂`
 
-~~~lean
-theorem exists_mem_cyc_conj_iff_exists_inertia (hP : Pow_Cut p) (hc : Continuous π) (hF : ProP p F) (hε : Eps p ε) {x : F}
-~~~
+In this subtree, [Assembly.GeometricIsomorphism](Assembly/GeometricIsomorphism.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L35) at line 35
+- $( x \thinspace t \thinspace y : F )$
 
-~~~lean
-theorem tower_restriction_holds : Res_Cut p := tower_restriction_deduced (isomorphism_hypotheses_hold p)
-~~~
+The conclusion is
+
+$$
+y \in \mathsf{Cyc} \thinspace ( t \cdot x \cdot t^{-1} ) \leftrightarrow t^{-1} \cdot y \cdot t \in \mathsf{Cyc} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_cyc_conj_iff_conj_mem₂
+    (x t y : F) :
+    y ∈ Cyc (t * x * t⁻¹) ↔ t⁻¹ * y * t ∈ Cyc x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IsomorphismExtension"]
+    m1["GeometricIsomorphism"]
+    m2["Isomorphism"]
+    m3["OpenSubgroup"]
+    m4["Conjugation"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Assembly.IsomorphismExtension](Assembly/IsomorphismExtension.lean) · [Assembly.GeometricIsomorphism](Assembly/GeometricIsomorphism.lean) · [Assembly.Isomorphism](Assembly/Isomorphism.lean) · [Assembly.OpenSubgroup](Assembly/OpenSubgroup.lean) · [Assembly.Conjugation](Assembly/Conjugation.lean)
 
 ## Subdirectories
 
@@ -84,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MarkedLineExtensions | 7 | [ProPIsomorphisms/Statement](Statement.lean) → [MarkedLineExtensions/AbelianCoverDefs](../MarkedLineExtensions/AbelianCoverDefs.lean) |
 | NodalCurves | 6 | [ProPIsomorphisms/OneCuspStatement](OneCuspStatement.lean) → [NodalCurves/Statement](../NodalCurves/Statement.lean) |
 | NonsplitLocalTheorem | 5 | [ProPIsomorphisms/Main](Main.lean) → [CuspidalSection/Main](../NonsplitLocalTheorem/CuspidalSection/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

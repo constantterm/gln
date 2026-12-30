@@ -16,17 +16,45 @@ One exit from this directory is [SummandHalves](SummandHalves.lean), imported by
 
 [RealTripod/SummandHalves](SummandHalves.lean) → [Tripod/TripodFunctor](../TripodFunctor.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [SummandHalves.lean](SummandHalves.lean#L161) at line 161
+## Statement of `exists_vx_eq`
 
-~~~lean
-theorem Pt.summand {G G₂} (r : IsRatio S z G G₂) (y : Pt S z o R') (u : Upper y.m) (s₂ : y.s 2 = 0) {j : R →ₐ[E.κ] R'} (inj : Injective j) {x : Tay E _ R}
-~~~
+In this directory, [RealTripod.MatrixAlgebra](MatrixAlgebra.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Functor.lean](Functor.lean#L191) at line 191
+- $( x )$
 
-~~~lean
-theorem swaps (u : Upper x.m) (e : x.m 0 1 = 0) : Swaps (d₃ D) (swapFirstTwoBlocks D) x.jet := by
-~~~
+The conclusion is
+
+$$
+\exists a \thinspace i , \mathsf{vx} \thinspace D \thinspace a \thinspace i = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_vx_eq
+    (x) :
+    ∃ a i, vx D a i = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Commutator"]
+    m1["MatrixAlgebra"]
+    m2["SubstitutionSolutions"]
+    m3["LocalData"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RealTripod.Commutator](Commutator.lean) · [RealTripod.MatrixAlgebra](MatrixAlgebra.lean) · [Tripod.SubstitutionSolutions](../SubstitutionSolutions.lean) · [RealTripod.LocalData](LocalData.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllFieldsProofs | 1 | [RealTripod/Functor](Functor.lean) → [ArcExistence/NewtonAlongLine](../../../../../AllFieldsProofs/EveryField/ArcExistence/NewtonAlongLine.lean) |
 | TripodFunctor.lean | 1 | [RealTripod/SummandHalves](SummandHalves.lean) → [Tripod/TripodFunctor](../TripodFunctor.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

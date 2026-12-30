@@ -16,17 +16,51 @@ One exit from this directory is [Descent/DescentRatios](Descent/DescentRatios.le
 
 [Descent/DescentRatios](Descent/DescentRatios.lean) → [AlgebraicPoints/Assembly](../../AlgebraicPoints/Assembly.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Descent/DescentRatios.lean](Descent/DescentRatios.lean#L52) at line 52
+## Statement of `exponent_le`
 
-~~~lean
-theorem descentRatios : DescentRatios := by
-~~~
+In this subtree, [Fibre.FactorHeight](Fibre/FactorHeight.lean#L117) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Descent/FramesAtRationalPoints.lean](Descent/FramesAtRationalPoints.lean#L103) at line 103
+- $\lbrace Q : \mathsf{MvPolynomial} \thinspace \iota \thinspace F \rbrace$
 
-~~~lean
-theorem framesRatOf : FramesRatOf := by
-~~~
+- $\lbrace g : \mathbb{N} \rbrace$
+
+- $( \mathsf{hQ} : Q . \mathsf{totalDegree} \le g )$
+
+The conclusion is
+
+$$
+\forall m \in Q . \mathsf{support} , \forall i , m \thinspace i \le g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma exponent_le
+    {Q : MvPolynomial ι F}
+    {g : ℕ}
+    (hQ : Q.totalDegree ≤ g) :
+    ∀ m ∈ Q.support, ∀ i, m i ≤ g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Fibre"]
+    m1["FactorHeight"]
+    m2["HeightBaseChange"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[TripleExponential.Fibre](../../Vojta/TripleExponential/Fibre.lean) · [Fibre.FactorHeight](Fibre/FactorHeight.lean) · [GeometryOfNumbers.HeightBaseChange](../../Roth/SubspaceTheorem/GeometryOfNumbers/HeightBaseChange.lean) · [Fibre.Main](Fibre/Main.lean)
 
 ## Subdirectories
 
@@ -61,5 +95,3 @@ theorem framesRatOf : FramesRatOf := by
 | Points | 19 | [NormalFields/MonomialCount](NormalFields/MonomialCount.lean) → [WitnessTraces/ScaledEquation](../Points/WitnessTraces/ScaledEquation.lean) |
 | AlgebraicPoints | 14 | [Descent/DescentRatios](Descent/DescentRatios.lean) → [AlgebraicPoints/Assembly](../../AlgebraicPoints/Assembly.lean) |
 | Relative | 9 | [Symbols/AbsoluteValueExtension](Symbols/AbsoluteValueExtension.lean) → [Relative/SlopeBounds](../Relative/SlopeBounds.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [CurvesOverTowers
 
 [MatchedSubgroups/Main](Main.lean) → [MainTheorems/Reduction](../../MainTheorems/Reduction.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L131) at line 131
+## Statement of `mem_swapProdSubgroup`
 
-~~~lean
-theorem matchedSubgroup_of (H : LevelsRanksParameters ∧ EulerRankExistsUnique ∧ SheetFunctionsSeriesZerosUnits ∧ SheetWeierstrassFactorization ∧ KummerExponentsExist ∧ KummerClosedFieldProperty ∧ WildIn…
-~~~
+In this directory, [MatchedSubgroups.Main](Main.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TameQuotient.lean](TameQuotient.lean#L97) at line 97
+- $\lbrace s \thinspace s^{\prime} \rbrace$
 
-~~~lean
-theorem isClosed_and_relIndex_ne_zero_of_openSubgroup {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] {B C : Subgroup G} (U : OpenSubgroup G) (b : IsClosed (B : Set G))…
-~~~
+Here $\mathbf{N1}$ denotes `swapProdSubgroup`.
+
+The conclusion is
+
+$$
+( s^{\prime} , s ) \in \mathbf{N1} \thinspace R \leftrightarrow ( s , s^{\prime} ) \in R
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_swapProdSubgroup
+    {s s'} :
+    (s', s) ∈ swapProdSubgroup R ↔ (s, s') ∈ R
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TameQuotient"]
+    m1["Main"]
+    m2["LogDeterminant"]
+    m3["Reduction"]
+    m4["Part03"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[MatchedSubgroups.TameQuotient](TameQuotient.lean) · [MatchedSubgroups.Main](Main.lean) · [Weights.LogDeterminant](../../../HyperbolicCurves/AffineCurves/Weights/LogDeterminant.lean) · [MainTheorems.Reduction](../../MainTheorems/Reduction.lean) · [SmallGroups.Part03](../../PadicSeriesOnSheets/SmallGroups/Part03.lean)
 
 ## Files here
 
@@ -54,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | MainTheorems | 1 | [MatchedSubgroups/Main](Main.lean) → [MainTheorems/Reduction](../../MainTheorems/Reduction.lean) |
 | PadicSeriesOnSheets | 1 | [MatchedSubgroups/Main](Main.lean) → [SmallGroups/Part03](../../PadicSeriesOnSheets/SmallGroups/Part03.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

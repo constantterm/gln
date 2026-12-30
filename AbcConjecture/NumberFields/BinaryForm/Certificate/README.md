@@ -16,17 +16,45 @@ One exit from this directory is [Defs](Defs.lean), imported by [AllDegrees/Binar
 
 [Certificate/Defs](Defs.lean) → [BinaryForms/Bounds](../../AllDegrees/BinaryForms/Bounds.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L12) at line 12
+## Statement of `succ_le_two_pow`
 
-~~~lean
-def lineMatrix {A : Type} [CommRing A] (θ : A) : Matrix (Fin 2) (Fin 2) A := !![0, 1; 1, θ]
-~~~
+In this directory, [Certificate.CountInequalities](CountInequalities.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L37) at line 37
+- $( q : \mathbb{N} )$
 
-~~~lean
-theorem rootCertificateWith_three :
-~~~
+The conclusion is
+
+$$
+q + 1 \le 2^{q}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem succ_le_two_pow
+    (q : ℕ) :
+    q + 1 ≤ 2 ^ q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExponentsStatement"]
+    m1["CountInequalities"]
+    m2["Certificate.Main"]
+    m3["BinaryForms.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Certificate.ExponentsStatement](ExponentsStatement.lean) · [Certificate.CountInequalities](CountInequalities.lean) · [Certificate.Main](Main.lean) · [BinaryForms.Main](../../AllDegrees/BinaryForms/Main.lean)
 
 ## Files here
 
@@ -69,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllDegrees | 2 | [Certificate/Defs](Defs.lean) → [BinaryForms/Bounds](../../AllDegrees/BinaryForms/Bounds.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

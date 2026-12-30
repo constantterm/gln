@@ -16,11 +16,51 @@ One exit from this directory is [LowRankSmooth](LowRankSmooth.lean), imported by
 
 [LowRankSmoothness/LowRankSmooth](LowRankSmooth.lean) → [SuccessiveStalks/TwoStalks](../../../AllFields/PatchedComplexes/SuccessiveStalks/TwoStalks.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LowRankSmooth.lean](LowRankSmooth.lean#L11) at line 11
+## Statement of `MemLp.and`
 
-~~~lean
-theorem smooth_step {x : Pt O (S.Tor (N + 1)) R} {y : Pt O (S.Tor N) A} {g : A →+* R} [IsLocalHom g] [IsAlgClosed (ResidueField R)]
-~~~
+In a related module on the import path, [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( h : \mathsf{MemLp} \thinspace f \thinspace p \thinspace \mu )$
+
+Here $\mathbf{N1}$ denotes `AEStronglyMeasurable`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace f \thinspace \mu \land \mathsf{eLpNorm} \thinspace f \thinspace p \thinspace \mu \lt \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem MemLp.and
+    (h : MemLp f p μ) :
+    AEStronglyMeasurable f μ ∧ eLpNorm f p μ < ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["LowRankSmooth"]
+    m2["Lowering"]
+    m3["TwoStalks"]
+    m4["Lemmas"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m4 --> m0
+    m0 --> m5
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [LowRankSmoothness.LowRankSmooth](LowRankSmooth.lean) · [CharacterSpaces.Lowering](../../../AllFields/CharacterSpaces/Lowering.lean) · [SuccessiveStalks.TwoStalks](../../../AllFields/PatchedComplexes/SuccessiveStalks/TwoStalks.lean) · [Compatibility.Lemmas](../../../../ForMathlib/Compatibility/Lemmas.lean) · [Conditional.Main](../../../../Reciprocity/FontaineMazur/Automorphy/Conditional/Main.lean)
 
 ## Files here
 
@@ -46,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [LowRankSmoothness/LowRankSmooth](LowRankSmooth.lean) → [SuccessiveStalks/TwoStalks](../../../AllFields/PatchedComplexes/SuccessiveStalks/TwoStalks.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,54 @@ One exit from this directory is [DualNumberCocycle](DualNumberCocycle.lean), imp
 
 [OuterAction/DualNumberCocycle](DualNumberCocycle.lean) → [FilteredModuleCocycle/FaithfulCocycle](../../ProfiniteGroups/FilteredModuleCocycle/FaithfulCocycle.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DualNumberCocycle.lean](DualNumberCocycle.lean#L15) at line 15
+## Statement of `eventuallyZeroIdeal_isMaximal`
 
-~~~lean
-def Z2 {F : Type} [Group F] [TopologicalSpace F] (ab : F → T0 l g) (t : Tor l (T0 l g)) (e : T0 l g →+ ℤ_[l]) (z₀ z₁ : F → Kb l) : Prop :=
-~~~
+In a related module on the import path, [Ultraproduct.Defs](../../FieldTheory/Ultraproduct/Defs.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CoefficientRings.lean](CoefficientRings.lean#L7) at line 7
+- $( R : \mathbb{N} \to \mathsf{Type} )$
 
-~~~lean
-structure CoefficientRingDerivationData (l : ℕ) [Fact l.Prime] (O R R₀ : Type) [CommRing O] [Algebra ℤ_[l] O] [Ring R] [Algebra O R] [Ring R₀] [Algebra (ZMod l) R₀] where
-~~~
+- $[ \forall i , \mathsf{Field} \thinspace ( R \thinspace i ) ]$
+
+Here $\mathbf{N1}$ denotes `eventuallyZeroIdeal`.
+
+The conclusion is
+
+$$
+( \mathbf{N1} \thinspace U \thinspace R ) . \mathsf{IsMaximal}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eventuallyZeroIdeal_isMaximal
+    (R : ℕ → Type)
+    [∀ i, Field (R i)] :
+    (eventuallyZeroIdeal U R).IsMaximal
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["FinitenessDuality"]
+    m2["CupProductDuality"]
+    m3["DualNumberCocycle"]
+    m4["FunctionFieldStatement"]
+    m5["IsomorphicReductions"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m4 --> m0
+    m0 --> m5
+```
+
+[Ultraproduct.Defs](../../FieldTheory/Ultraproduct/Defs.lean) · [FiniteFields.FinitenessDuality](../../Curves/FiniteFields/FinitenessDuality.lean) · [OuterAction.CupProductDuality](CupProductDuality.lean) · [OuterAction.DualNumberCocycle](DualNumberCocycle.lean) · [MainTheorem.FunctionFieldStatement](../../FinitenessOfRationalPoints/MainTheorem/FunctionFieldStatement.lean) · [Shafarevich.IsomorphicReductions](../../Curves/Shafarevich/IsomorphicReductions.lean)
 
 ## Files here
 
@@ -58,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SurfaceGroupRigidity | 2 | [OuterAction/Classes](Classes.lean) → [SurfaceGroupRigidity/NonInnerCorner](../SurfaceGroupRigidity/NonInnerCorner.lean) |
 | OuterActions | 1 | [OuterAction/DerivationNormalForm](DerivationNormalForm.lean) → [OuterActions/SkewTerms](../OuterActions/SkewTerms.lean) |
 | ProfiniteGroups | 1 | [OuterAction/DualNumberCocycle](DualNumberCocycle.lean) → [FilteredModuleCocycle/FaithfulCocycle](../../ProfiniteGroups/FilteredModuleCocycle/FaithfulCocycle.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

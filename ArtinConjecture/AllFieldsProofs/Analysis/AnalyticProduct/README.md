@@ -16,17 +16,47 @@ One exit from this directory is [CharacterIntegralUnit](CharacterIntegralUnit.le
 
 [AnalyticProduct/CharacterIntegralUnit](CharacterIntegralUnit.lean) → [Measure/ScalarsOfSum](../../../AllFields/EveryField/Analysis/Measure/ScalarsOfSum.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CharacterIntegralUnit.lean](CharacterIntegralUnit.lean#L102) at line 102
+## Statement of `algHom_add`
 
-~~~lean
-theorem smooth_referenceCentreHom {Λ : Type} [CommRing Λ] [Algebra (Z2 p) Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [PComplete p Λ] (w : Fin N → ℤ) (e : ℕ) :
-~~~
+In this directory, [AnalyticProduct.WeightShift](WeightShift.lean#L95) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JoinedWeightBound.lean](JoinedWeightBound.lean#L6) at line 6
+- $( k \thinspace k^{\prime} : \mathsf{Emb} \thinspace p \thinspace K \to \mathbb{Z} )$
 
-~~~lean
-theorem prodMul_append_bound {N M : ℕ} [NeZero M] {w : Fin N → ℤ} {w' : Fin M → ℤ} {b : ℤ}
-~~~
+The conclusion is
+
+$$
+\mathsf{algHom} \thinspace ( k + k^{\prime} ) = \mathsf{algHom} \thinspace k \cdot \mathsf{algHom} \thinspace k^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem algHom_add
+    (k k' : Emb p K → ℤ) :
+    algHom (k + k') = algHom k * algHom k'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ReferenceFunctionRows"]
+    m1["WeightShift"]
+    m2["ReferenceFunction"]
+    m3["Rules"]
+    m4["ScalarsOfSum"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AnalyticProduct.ReferenceFunctionRows](ReferenceFunctionRows.lean) · [AnalyticProduct.WeightShift](WeightShift.lean) · [Classical.ReferenceFunction](../../../AllFields/EveryField/Analysis/Classical/ReferenceFunction.lean) · [Measure.Rules](../../../AllFields/EveryField/Analysis/Measure/Rules.lean) · [Measure.ScalarsOfSum](../../../AllFields/EveryField/Analysis/Measure/ScalarsOfSum.lean)
 
 ## Files here
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 5 | [AnalyticProduct/CharacterIntegralUnit](CharacterIntegralUnit.lean) → [Measure/ScalarsOfSum](../../../AllFields/EveryField/Analysis/Measure/ScalarsOfSum.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

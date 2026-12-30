@@ -16,11 +16,48 @@ One exit from this directory is [Sheaves/FreeModules](Sheaves/FreeModules.lean),
 
 [Sheaves/FreeModules](Sheaves/FreeModules.lean) → [RootRings/ToricVarieties](../RootRings/ToricVarieties.lean) → … 14 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Sheaves/FreeModules.lean](Sheaves/FreeModules.lean#L215) at line 215
+## Statement of `lies_site`
 
-~~~lean
-theorem mat_box {u v x y} (p : 𝓧.C.deg u x) (q : 𝓨.C.deg v y) (i j) :
-~~~
+In this subtree, [Sheaves.FiniteHeightSubspaces](Sheaves/FiniteHeightSubspaces.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace S : \mathsf{Set} \thinspace \mathsf{Site} \rbrace$
+
+- $\lbrace s : \mathsf{Site} \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{Lies} \thinspace S \thinspace s \leftrightarrow s \in S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lies_site
+    {S : Set Site}
+    {s : Site} :
+    Lies S s ↔ s ∈ S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaugeHomology"]
+    m1["FiniteHeightSubspaces"]
+    m2["RanksAndHeights"]
+    m3["FreeModules"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[GradedModules.GaugeHomology](../GradedModules/GaugeHomology.lean) · [Sheaves.FiniteHeightSubspaces](Sheaves/FiniteHeightSubspaces.lean) · [Lattices.RanksAndHeights](../Lattices/RanksAndHeights.lean) · [Sheaves.FreeModules](Sheaves/FreeModules.lean)
 
 ## Subdirectories
 
@@ -46,5 +83,3 @@ theorem mat_box {u v x y} (p : 𝓧.C.deg u x) (q : 𝓨.C.deg v y) (i j) :
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RootRings | 1 | [Sheaves/FreeModules](Sheaves/FreeModules.lean) → [RootRings/ToricVarieties](../RootRings/ToricVarieties.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [HomologyCharacte
 
 [CrossedProducts/Main](Main.lean) → [InertiaLocalTheorem/SectionOverOpenSubgroup](../../InertiaLocalTheorem/SectionOverOpenSubgroup.lean) → … 4 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L16) at line 16
+## Statement of `inl_inj`
 
-~~~lean
-theorem surfaceGroupCrossedProduct_Trf_atEveryPrime : Trf_Cut_atEveryPrime p := Tf.towers_points_transfer_semidirect_atEveryPrime
-~~~
+In this directory, [CrossedProducts.Basic](Basic.lean#L143) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ContinuousSection.lean](ContinuousSection.lean#L293) at line 293
+- $\lbrace v \thinspace w : X . F \rbrace$
 
-~~~lean
-theorem sk_main_atEveryPrime (p : ℕ) [Fact p.Prime] (hG : GaloisTheoryStatementAtEveryPrime p) : Sec_Cut_atEveryPrime p := by
-~~~
+Here $\mathbf{N1}$ denotes `GaloisCrossedProductAtEveryPrime`.
+
+The conclusion is
+
+$$
+( \mathsf{inl} \thinspace v : \mathbf{N1} \thinspace A ) = \mathsf{inl} \thinspace w \leftrightarrow v = w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inl_inj
+    {v w : X.F} :
+    (inl v : GaloisCrossedProductAtEveryPrime A) = inl w ↔ v = w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.Homology<br/>Character.ClosedSurfaceGroups.CrossedProducts.Basic"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Homology<br/>Character.ClosedSurfaceGroups.CrossedProducts.Basic"]
+    m2["GaloisAction"]
+    m3["CrossedProducts"]
+    m4["SetSection"]
+    m5["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CrossedProducts.Basic](../../../../../AbsoluteGrothendieckConjecture/HomologyCharacter/ClosedSurfaceGroups/CrossedProducts/Basic.lean) · [CrossedProducts.Basic](Basic.lean) · [SplitTowers.GaloisAction](../SplitTowers/GaloisAction.lean) · [NonsplitCompleteCurves.CrossedProducts](../../../NonsplitCompleteCurves/CrossedProducts.lean) · [CrossedProducts.SetSection](SetSection.lean) · [CrossedTowers.Defs](../CrossedTowers/Defs.lean)
 
 ## Files here
 
@@ -68,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NonsplitClasses | 4 | [CrossedProducts/ContinuousSection](ContinuousSection.lean) → [NonsplitClasses/LocalTheorem](../NonsplitClasses/LocalTheorem.lean) |
 | CrossedTowers | 1 | [CrossedProducts/Basic](Basic.lean) → [CrossedTowers/Defs](../CrossedTowers/Defs.lean) |
 | InertiaLocalTheorem | 1 | [CrossedProducts/Main](Main.lean) → [InertiaLocalTheorem/SectionOverOpenSubgroup](../../InertiaLocalTheorem/SectionOverOpenSubgroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

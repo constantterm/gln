@@ -16,17 +16,54 @@ One exit from this directory is [AmbientInstances](AmbientInstances.lean), impor
 
 [Values/AmbientInstances](AmbientInstances.lean) → [Superrigidity/Main](../../Rigidity/Superrigidity/Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L32) at line 32
+## Statement of `slab_one_pos_iff`
 
-~~~lean
-theorem hasLieCurves (h : ∀ (Z' : Flow) [Linear Z'] (q : Onto Z Z'), ∃ ι, HasNoDiffusionPart (S.curve q (Linear.lie Z')).energy ι) : HasLieCurves S.T :=
-~~~
+In this directory, [Values.Cells](Cells.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ThickStrips.lean](ThickStrips.lean#L16) at line 16
+- $\lbrace U : \mathsf{Set} \thinspace Y \rbrace$
 
-~~~lean
-theorem LieCells.isValue_congr {Y Y' : Z → L.SubspaceFlag} {S B C h δ ε t P₀ P v z z' Λ F} (k : T.IsValue Y' S B C h δ ε t P₀ P v z z' Λ)
-~~~
+- $\lbrace z \rbrace$
+
+Here $\mathbf{N1}$ denotes `constIndicatorProfile`.
+
+The conclusion is
+
+$$
+0 \lt \mathbf{N1} \thinspace 1 \thinspace U \thinspace z \leftrightarrow z \in U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem slab_one_pos_iff
+    {U : Set Y}
+    {z} :
+    0 < constIndicatorProfile 1 U z ↔ z ∈ U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BallVolumes"]
+    m1["Values.Cells"]
+    m2["FiniteCovers.<br/>Cells.Energy"]
+    m3["BackgroundMarking.Cells"]
+    m4["BackgroundExistence"]
+    m5["GlobalFlags.Cells.Energy"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Cells.BallVolumes](../../Cells/BallVolumes.lean) · [Values.Cells](Cells.lean) · [Cells.Energy](../../Cells/Energy.lean) · [BackgroundMarking.Cells](../../../Foundations/SlidingFunctions/Values/BackgroundMarking/Cells.lean) · [Values.BackgroundExistence](BackgroundExistence.lean) · [Cells.Energy](../../Converse/GlobalFlags/Cells/Energy.lean)
 
 ## Files here
 
@@ -72,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Converse | 3 | [Values/Congruences](Congruences.lean) → [Cells/Congruences](../../Converse/GlobalFlags/Cells/Congruences.lean) |
 | Rigidity | 2 | [Values/AmbientInstances](AmbientInstances.lean) → [Superrigidity/Main](../../Rigidity/Superrigidity/Main.lean) |
 | Thresholds.lean | 1 | [Values/Defs](Defs.lean) → [Averages/Thresholds](../Thresholds.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

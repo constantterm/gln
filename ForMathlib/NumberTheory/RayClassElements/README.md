@@ -16,11 +16,49 @@ One exit from this directory is [Signs](Signs.lean), imported by [CMFields/Infin
 
 [RayClassElements/Signs](Signs.lean) → [InfinitePlaces/Signs](../../../Reciprocity/FontaineMazur/Automorphy/CMFields/InfinitePlaces/Signs.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Signs.lean](Signs.lean#L49) at line 49
+## Statement of `signOf_apply`
 
-~~~lean
-theorem exists_integer_neg_iff_mem (S : Set (K →+* ℝ)) :
-~~~
+In a related module on the import path, [InfinitePlaces.Algebraic](../../../Reciprocity/FontaineMazur/Automorphy/CMFields/InfinitePlaces/Algebraic.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( R )$
+
+The conclusion is
+
+$$
+\mathsf{signOf} \thinspace R = ( R . \mathsf{map} \thinspace \mathsf{traceOfJ} ) . \mathsf{sum}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem signOf_apply
+    (R) :
+    signOf R = (R.map traceOfJ).sum
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InfinitePlaces.Signs"]
+    m1["Algebraic"]
+    m2["RayClassElements.Signs"]
+    m3["Complements"]
+    m4["Induction"]
+    m5["Angles"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m2
+    m4 --> m1
+    m5 --> m1
+```
+
+[InfinitePlaces.Signs](../../../Reciprocity/FontaineMazur/Automorphy/CMFields/InfinitePlaces/Signs.lean) · [InfinitePlaces.Algebraic](../../../Reciprocity/FontaineMazur/Automorphy/CMFields/InfinitePlaces/Algebraic.lean) · [RayClassElements.Signs](Signs.lean) · [ForMathlib.Complements](../../Complements.lean) · [CMFields.Induction](../../../Reciprocity/FontaineMazur/Automorphy/CMFields/Induction.lean) · [InfinitePlaces.Angles](../../../Reciprocity/FontaineMazur/Automorphy/CMFields/InfinitePlaces/Angles.lean)
 
 ## Files here
 
@@ -45,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Reciprocity | 1 | [RayClassElements/Signs](Signs.lean) → [InfinitePlaces/Signs](../../../Reciprocity/FontaineMazur/Automorphy/CMFields/InfinitePlaces/Signs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

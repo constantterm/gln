@@ -16,17 +16,43 @@ One exit from this directory is [Theorems](Theorems.lean), imported by [Characte
 
 [MatrixGroups/Theorems](Theorems.lean) → [Compact/Neat](../../../Reciprocity/FontaineMazur/Character/Compact/Neat.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Theorems.lean](Theorems.lean#L126) at line 126
+## Statement of `trForm_apply`
 
-~~~lean
-theorem closure_exp_eq (G : Subgroup Aˣ)
-~~~
+In this directory, [MatrixGroups.Defs](Defs.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L20) at line 20
+- $( x \thinspace y : \mathsf{Matrix} \thinspace n \thinspace n \thinspace \mathbb{R} )$
 
-~~~lean
-theorem trForm_apply (x y : Matrix n n ℝ) : trForm n x y = (x * y).trace := rfl
-~~~
+The conclusion is
+
+$$
+\mathsf{trForm} \thinspace n \thinspace x \thinspace y = ( x \cdot y ) . \mathsf{trace}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem trForm_apply
+    (x y : Matrix n n ℝ) :
+    trForm n x y = (x * y).trace
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["CompactGroups.Theorems"]
+    m2["Structure.Theorems"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[MatrixGroups.Defs](Defs.lean) · [CompactGroups.Theorems](../CompactGroups/Theorems.lean) · [Structure.Theorems](../CompactGroups/Structure/Theorems.lean)
 
 ## Files here
 
@@ -54,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | CompactGroups | 2 | [MatrixGroups/Defs](Defs.lean) → [CompactGroups/Theorems](../CompactGroups/Theorems.lean) |
 | Reciprocity | 1 | [MatrixGroups/Theorems](Theorems.lean) → [Compact/Neat](../../../Reciprocity/FontaineMazur/Character/Compact/Neat.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

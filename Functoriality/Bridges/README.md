@@ -14,6 +14,50 @@ One exit from this directory is [Part01](Part01.lean), imported by [Functorialit
 
 [Bridges/Part01](Part01.lean) → [AllFields/ExactLifts](../AllFields/ExactLifts.lean) → … 6 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
+## Statement of `diffPos`
+
+In a related module on the import path, [BaseChangeCuspidality.GaloisConjugate](../Statements/AutomorphicForms/BaseChangeCuspidality/GaloisConjugate.lean#L430) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( z : R )$
+
+The conclusion is
+
+$$
+\exists p \in B . \mathsf{Pos} , \exists q \in B . \mathsf{Pos} , z = p - q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem diffPos
+    (z : R) :
+    ∃ p ∈ B.Pos, ∃ q ∈ B.Pos, z = p - q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisConjugate"]
+    m1["Part03"]
+    m2["CuspidalityCriteria.Main"]
+    m3["SatoTate"]
+    m4["CuspForms.Main"]
+    m5["Completions"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m4 --> m0
+    m5 --> m0
+```
+
+[BaseChangeCuspidality.GaloisConjugate](../Statements/AutomorphicForms/BaseChangeCuspidality/GaloisConjugate.lean) · [Bridges.Part03](Part03.lean) · [CuspidalityCriteria.Main](../AdmissibleClasses/CuspidalityCriteria/Main.lean) · [AllFields.SatoTate](../AllFields/SatoTate.lean) · [CuspForms.Main](../SmallRank/Assembly/CuspForms/Main.lean) · [FieldTransport.Completions](../SmallRank/AutomorphicForms/FieldTransport/Completions.lean)
+
 ## Files here
 
 Imports precede their local users. The last column gives one local dependency when available, otherwise a project dependency or an external import.
@@ -42,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 5 | [Bridges/Part01](Part01.lean) → [AllFields/ExactLifts](../AllFields/ExactLifts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [LocalConditionsCongruence](LocalConditionsCongr
 
 [CrystallinePotentialAutomorphy/LocalConditionsCongruence](LocalConditionsCongruence.lean) → [ArtinianLifting/Main](../../../../ArtinConjecture/AllFieldsProofs/CrystallineLifting/ArtinianLifting/Main.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalConditionsCongruence.lean](LocalConditionsCongruence.lean#L34) at line 34
+## Statement of `pair_cases`
 
-~~~lean
-theorem hasHodgeTateWeights_congr (e : ∀ g ∈ H, ρ g = ρ' g) {γ : PadicHodge.Γ p} {M : Multiset ℤ} (h : PadicHodge.HasHT H ρ γ M) :
-~~~
+In this directory, [CrystallinePotentialAutomorphy.SymmetricPowerBases](SymmetricPowerBases.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AdjointUnipotent.lean](AdjointUnipotent.lean#L274) at line 274
+- $\lbrace x \thinspace y \thinspace u \thinspace v : \mathbb{Z} \rbrace$
 
-~~~lean
-theorem uniq (N : Matrix (Fin 2) (Fin 2) K) (h0 : N ≠ 0) (h2 : N * N = 0) :
-~~~
+- $( h : ( \lbrace u , v \rbrace : \mathsf{Multiset} \thinspace \mathbb{Z} ) = \lbrace x , y \rbrace )$
+
+The conclusion is
+
+$$
+( u = x \land v = y ) \lor ( u = y \land v = x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pair_cases
+    {x y u v : ℤ}
+    (h : ({u, v} : Multiset ℤ) = {x, y}) :
+    (u = x ∧ v = y) ∨ (u = y ∧ v = x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SeparationClauses"]
+    m1["SymmetricPowerBases"]
+    m2["UnramifiedCrystalline"]
+    m3["WittIdempotents"]
+    m4["InducedPotentially<br/>Crystalline"]
+    m5["StabiliserLemmas"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CrystallinePotentialAutomorphy.SeparationClauses](SeparationClauses.lean) · [CrystallinePotentialAutomorphy.SymmetricPowerBases](SymmetricPowerBases.lean) · [AdmissibleRepresentations.UnramifiedCrystalline](../../../../Functoriality/SmallRank/PadicHodgeTheory/AdmissibleRepresentations/UnramifiedCrystalline.lean) · [AdmissibleRepresentations.WittIdempotents](../../../../Functoriality/SmallRank/PadicHodgeTheory/AdmissibleRepresentations/WittIdempotents.lean) · [CrystallinePotentialAutomorphy.InducedPotentiallyCrystalline](InducedPotentiallyCrystalline.lean) · [DeRhamPotentialAutomorphy.StabiliserLemmas](../DeRhamPotentialAutomorphy/StabiliserLemmas.lean)
 
 ## Files here
 
@@ -77,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DeRhamCase | 9 | [CrystallinePotentialAutomorphy/BigImageConjugation](BigImageConjugation.lean) → [DeRhamCase/LocalPairs](../DeRhamCase/LocalPairs.lean) |
 | Nonpolarised | 8 | [CrystallinePotentialAutomorphy/AttachedWeights](AttachedWeights.lean) → [Nonpolarised/Main](../Nonpolarised/Main.lean) |
 | AutomorphicForms | 3 | [CrystallinePotentialAutomorphy/AdjointUnipotent](AdjointUnipotent.lean) → [Transfer/AttachedForms](../../AutomorphicForms/Transfer/AttachedForms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [ReciprocityAtEve
 
 [OuterAutomorphisms/Main](Main.lean) → [Weights/WeightsAndLocalLaw](../../../../ProPReciprocityLaw/ReciprocityAtEveryPrime/Weights/WeightsAndLocalLaw.lean) → [ReciprocityAtEveryPrime/ProPReciprocityAtEveryPrime](../../../../ProPReciprocityLaw/ReciprocityAtEveryPrime/ProPReciprocityAtEveryPrime.lean) → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `localLaw`
 
-~~~lean
-theorem exists_actsOnSecondHomologyBy_atEveryPrime {p : ℕ} [Fact p.Prime] {Y : ClosedProPSurfaceGroupAtEveryPrime p} {k : MulAut Y.Q} (c : Continuous k) : ∃ u : ℤ_[p]ˣ, AbsoluteGrothendieck.NodalSurface…
-~~~
+In a related module on the import path, [Weights.WeightsAndLocalLaw](../../../../ProPReciprocityLaw/ReciprocityAtEveryPrime/Weights/WeightsAndLocalLaw.lean#L49) gives the following theorem. Section variables and instances remain in scope.
+
+The conclusion is
+
+$$
+\mathsf{LocalLaw} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem localLaw :
+    LocalLaw p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AtEveryPrime.ProPGrothendieckConjecture.<br/>InfiniteGeometricImage.OuterAutomorphisms.Main"]
+    m1["WeightsAndLocalLaw"]
+    m2["SurfaceGroup"]
+    m3["AnabelianGeometry.ProPGrothendieckConjecture.<br/>InfiniteGeometricImage.OuterAutomorphisms.Main"]
+    m4["Part02"]
+    m5["Part03"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m5 --> m1
+```
+
+[OuterAutomorphisms.Main](Main.lean) · [Weights.WeightsAndLocalLaw](../../../../ProPReciprocityLaw/ReciprocityAtEveryPrime/Weights/WeightsAndLocalLaw.lean) · [Statements.SurfaceGroup](../../SurfaceGroupActions/Statements/SurfaceGroup.lean) · [OuterAutomorphisms.Main](../../../../ProPGrothendieckConjecture/InfiniteGeometricImage/OuterAutomorphisms/Main.lean) · [LemmasPart07.Part02](../../Monodromy/LemmasPart07/Part02.lean) · [Part24.Part03](../../LemmasTwo/Part24/Part03.lean)
 
 ## Files here
 
@@ -47,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Monodromy | 1 | [OuterAutomorphisms/Main](Main.lean) → [LemmasPart07/Part02](../../Monodromy/LemmasPart07/Part02.lean) |
 | ProPReciprocityLaw | 1 | [OuterAutomorphisms/Main](Main.lean) → [Weights/WeightsAndLocalLaw](../../../../ProPReciprocityLaw/ReciprocityAtEveryPrime/Weights/WeightsAndLocalLaw.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

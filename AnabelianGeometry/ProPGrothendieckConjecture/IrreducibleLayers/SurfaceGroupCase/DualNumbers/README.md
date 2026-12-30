@@ -16,17 +16,58 @@ One exit from this directory is [Main](Main.lean), imported by [SurfaceGroupCase
 
 [DualNumbers/Main](Main.lean) → [Main/Main](../Main/Main.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L45) at line 45
+## Statement of `mem_of_action_mem`
 
-~~~lean
-theorem fixedClassGivesDirection_of (fx : FX) (jm : SurfaceCohomologyMatrixStatement) (ly : AbelianTowerOverLayer) (dp : DepthOfPowerClasses) : FixedClassGivesDirection := by
-~~~
+In this directory, [DualNumbers.Main](Main.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FirstOrderVanishing.lean](FirstOrderVanishing.lean#L114) at line 114
+- $( s : \mathbf{N1} \thinspace N )$
 
-~~~lean
-theorem snd_eq_zero_of_det_trace_on_cohomology (hP : ProP p V) (sf : IsProPSurfaceGroup p (x ∘ .inl) (x ∘ .inr)) {Ψ : V →* ℂ_[p][ε]} {ψ : V →* ℂ_[p]} (cψ : Continuous ψ) (fx : ∀ w, mu (fun i => ψ (x i) …
-~~~
+- $( u : X . E )$
+
+- $\lbrace q \rbrace$
+
+- $( h : X . \kappa \thinspace u \thinspace q \in N )$
+
+Here $\mathbf{N1}$ denotes `IsOpenActionStableSubgroup`.
+
+The conclusion is
+
+$$
+q \in N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_of_action_mem
+    (s : IsOpenActionStableSubgroup N)
+    (u : X.E)
+    {q}
+    (h : X.κ u q ∈ N) :
+    q ∈ N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FirstOrderVanishing"]
+    m1["DualNumbers.Main"]
+    m2["LogarithmFixedFunctional"]
+    m3["Main.Main"]
+    m4["Part06"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[DualNumbers.FirstOrderVanishing](FirstOrderVanishing.lean) · [DualNumbers.Main](Main.lean) · [DualNumbers.LogarithmFixedFunctional](LogarithmFixedFunctional.lean) · [Main.Main](../Main/Main.lean) · [Lemmas.Part06](../../InertiaAction/Lemmas/Part06.lean)
 
 ## Files here
 
@@ -61,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InertiaAction | 1 | [DualNumbers/Main](Main.lean) → [Lemmas/Part06](../../InertiaAction/Lemmas/Part06.lean) |
 | Main | 1 | [DualNumbers/Main](Main.lean) → [Main/Main](../Main/Main.lean) |
 | VirtuallySolubleAction | 1 | [DualNumbers/FirstOrderVanishing](FirstOrderVanishing.lean) → [Cocycles/SplittingSwapLemmas](../../../VirtuallySolubleAction/BoundedFunctions/Cocycles/SplittingSwapLemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

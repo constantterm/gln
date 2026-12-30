@@ -16,17 +16,45 @@ One exit from this directory is [Heights](Heights.lean), imported by [FontaineMa
 
 [Degree/Heights](Heights.lean) → [BaseCurve/LimitConstruction](../LimitConstruction.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Heights.lean](Heights.lean#L218) at line 218
+## Statement of `exists_le`
 
-~~~lean
-theorem eventually_contact_le (hD : Regular D) (h0 : 0 ≤ D) (supp : HasCompactSupport D) (lt : deg D < 1) (p : ℕ)
-~~~
+In this directory, [Degree.Decay](Decay.lean#L85) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LoweringDivisor.lean](LoweringDivisor.lean#L113) at line 113
+- $( \mathsf{hE} : \mathsf{Decays} \thinspace E )$
 
-~~~lean
-theorem eventually_fold_le (hD : Regular D) (hε : 0 < ε) : ∀ᶠ n : ℕ in atTop, ∀ p : ℕ, p.Prime →
-~~~
+The conclusion is
+
+$$
+\exists K \ge ( 0 : \mathbb{R} ) , \forall u , E \thinspace u \le K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_le
+    (hE : Decays E) :
+    ∃ K ≥ (0 : ℝ), ∀ u, E u ≤ K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LowFrequencyDivisor"]
+    m1["Decay"]
+    m2["LoweringDivisor"]
+    m3["Heights"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Degree.LowFrequencyDivisor](LowFrequencyDivisor.lean) · [Degree.Decay](Decay.lean) · [Degree.LoweringDivisor](LoweringDivisor.lean) · [Degree.Heights](Heights.lean)
 
 ## Files here
 
@@ -57,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LimitConstruction.lean | 1 | [Degree/Heights](Heights.lean) → [BaseCurve/LimitConstruction](../LimitConstruction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

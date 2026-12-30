@@ -16,17 +16,54 @@ One exit from this directory is [Basic](Basic.lean), imported by [LefschetzCongr
 
 [LefschetzFreeComplexes/Basic](Basic.lean) → [Lefschetz/FreeComplexes](../../../AllFields/BaseChange/LefschetzCongruence/Lefschetz/FreeComplexes.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L86) at line 86
+## Statement of `exists_cycle`
 
-~~~lean
-theorem lefschetz_eq_finsum_trace (hP : ∀ i, Module.Free W (P.X i)) (hP' : ∀ i, Module.Finite W (P.X i))
-~~~
+In this directory, [LefschetzFreeComplexes.ElementwiseHomology](ElementwiseHomology.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Cone.lean](Cone.lean#L202) at line 202
+- $\lbrace i \thinspace l : \iota \rbrace$
 
-~~~lean
-theorem coh_iso_iff (hr : Function.Surjective r) (u : C ⟶ D) :
-~~~
+- $( \mathsf{hl} : c . \mathsf{next} \thinspace i = l )$
+
+- $( x : K . X \thinspace i )$
+
+- $( \mathsf{hx} : ( K . d \thinspace i \thinspace l ) . \mathsf{hom} \thinspace x = 0 )$
+
+The conclusion is
+
+$$
+\exists z , ( K . \mathsf{iCycles} \thinspace i ) . \mathsf{hom} \thinspace z = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_cycle
+    {i l : ι}
+    (hl : c.next i = l)
+    (x : K.X i)
+    (hx : (K.d i l).hom x = 0) :
+    ∃ z, (K.iCycles i).hom z = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ElementwiseHomology"]
+    m1["Basic"]
+    m2["Cone"]
+    m3["FreeComplexes"]
+    m0 --> m1
+    m0 --> m2
+    m1 --> m3
+```
+
+[LefschetzFreeComplexes.ElementwiseHomology](ElementwiseHomology.lean) · [LefschetzFreeComplexes.Basic](Basic.lean) · [LefschetzFreeComplexes.Cone](Cone.lean) · [Lefschetz.FreeComplexes](../../../AllFields/BaseChange/LefschetzCongruence/Lefschetz/FreeComplexes.lean)
 
 ## Files here
 
@@ -56,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 2 | [LefschetzFreeComplexes/Basic](Basic.lean) → [Lefschetz/FreeComplexes](../../../AllFields/BaseChange/LefschetzCongruence/Lefschetz/FreeComplexes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

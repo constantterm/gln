@@ -16,17 +16,51 @@ One exit from this directory is [Part02](Part02.lean), imported by [GaussFields/
 
 [CochainBounds/Part02](Part02.lean) → [HyodoTheorem/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part02.lean](Part02.lean#L84) at line 84
+## Statement of `mem_Goo`
 
-~~~lean
-theorem HyB_unif_of_inputs_thm : HyodoKummerIndependenceUniformOfInputs.{u} := by
-~~~
+In this directory, [CochainBounds.Part01](Part01.lean#L121) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part03.lean](Part03.lean#L249) at line 249
+- $\lbrace \sigma : \mathbf{N1} \thinspace S . \mathsf{FF} \rbrace$
 
-~~~lean
-theorem cupSymmetryBoundOfInputs_thm : cupSymmetryBoundOfInputs.{u} := by
-~~~
+Here $\mathbf{N1}$ denotes `isometricAutFixing`.
+
+The conclusion is
+
+$$
+\sigma \in \mathsf{kummerKernel} \thinspace S \thinspace \kappa \leftrightarrow \forall i , \kappa \thinspace i \thinspace \sigma = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_Goo
+    {σ : isometricAutFixing S.FF} :
+    σ ∈ kummerKernel S κ ↔ ∀ i, κ i σ = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Part01"]
+    m2["KummerMaps"]
+    m3["Part02"]
+    m4["Part03"]
+    m5["LocalHypotheses"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[CochainBounds.Statement](Statement.lean) · [CochainBounds.Part01](Part01.lean) · [HyodoTheorem.KummerMaps](../KummerMaps.lean) · [CochainBounds.Part02](Part02.lean) · [CochainBounds.Part03](Part03.lean) · [LogDerivativeLimits.LocalHypotheses](../../LogDerivativeLimits/LocalHypotheses.lean)
 
 ## Files here
 
@@ -59,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AxLemma | 1 | [CochainBounds/Statement](Statement.lean) → [AxLemma/AlgebraicElements](../AxLemma/AlgebraicElements.lean) |
 | FirstCohomology | 1 | [CochainBounds/Statement](Statement.lean) → [FirstCohomology/Statement](../FirstCohomology/Statement.lean) |
 | KummerTower | 1 | [CochainBounds/Statement](Statement.lean) → [KummerTower/FiniteLevelStatement](../../KummerTower/FiniteLevelStatement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

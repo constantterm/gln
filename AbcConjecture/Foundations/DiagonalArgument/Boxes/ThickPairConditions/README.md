@@ -16,17 +16,45 @@ One exit from this directory is [AcrossCopies](AcrossCopies.lean), imported by [
 
 [ThickPairConditions/AcrossCopies](AcrossCopies.lean) → [Boxes/ThickPairConditions](../ThickPairConditions.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AcrossCopies.lean](AcrossCopies.lean#L61) at line 61
+## Statement of `lg_two_mul_le`
 
-~~~lean
-lemma payload_numbers {x C n L : ℕ} (hx : 0 < x) (hT : 2 ≤ T) (n0 : 0 < n) (hn : n ≤ T) (hL : L ≤ Nat.log 2 T + 1)
-~~~
+In this directory, [ThickPairConditions.ClosStages](ClosStages.lean#L19) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Levels.lean](Levels.lean#L101) at line 101
+- $( w : \mathbb{N} )$
 
-~~~lean
-lemma levels (H : BatchInductiveStep x c c₂ C) (E : BoxEnv V Fr x C T h i₀ i₁ v₀ K n) (hx : 64 * c ≤ x) (hc : 0 < c) (h0 : 0 < c₂)
-~~~
+The conclusion is
+
+$$
+\mathsf{lg} \thinspace ( 2 \cdot w ) \le 8 \cdot \mathsf{lg} \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma lg_two_mul_le
+    (w : ℕ) :
+    lg (2 * w) ≤ 8 * lg w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Rearrangement.ClosStages"]
+    m1["ThickPairConditions.<br/>ClosStages"]
+    m2["Levels"]
+    m3["AcrossCopies"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Rearrangement.ClosStages](../../Rearrangement/ClosStages.lean) · [ThickPairConditions.ClosStages](ClosStages.lean) · [ThickPairConditions.Levels](Levels.lean) · [ThickPairConditions.AcrossCopies](AcrossCopies.lean)
 
 ## Files here
 
@@ -54,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ThickPairConditions.lean | 2 | [ThickPairConditions/AcrossCopies](AcrossCopies.lean) → [Boxes/ThickPairConditions](../ThickPairConditions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Basic](Basic.lean), imported by [Valuation/Exte
 
 [Reduction/Basic](Basic.lean) → [Extension/Finite](../../Valuation/Extension/Finite.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L99) at line 99
+## Statement of `algebraMap_mem_iff`
 
-~~~lean
-theorem exists_red_eq (x : V.Residue) : ∃ f ∈ V.ring, V.red f = x := by
-~~~
+In this directory, [Reduction.Defs](Defs.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L50) at line 50
+- $( a : F )$
 
-~~~lean
-theorem red_smul {f : K} (a : O) (hf : f ∈ V.ring) : V.red (a • f) = residue O a • V.red f :=
-~~~
+The conclusion is
+
+$$
+\mathsf{algebraMap} \thinspace F \thinspace K \thinspace a \in V . \mathsf{ring} \leftrightarrow a \in O
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem algebraMap_mem_iff
+    (a : F) :
+    algebraMap F K a ∈ V.ring ↔ a ∈ O
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Extension.Basic"]
+    m1["Reduction.Defs"]
+    m2["Curve.Defs"]
+    m3["Composite"]
+    m4["Reduction.Basic"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Extension.Basic](../../Valuation/Extension/Basic.lean) · [Reduction.Defs](Defs.lean) · [Curve.Defs](../Defs.lean) · [Place.Composite](../../Valuation/Place/Composite.lean) · [Reduction.Basic](Basic.lean)
 
 ## Files here
 
@@ -55,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Valuation | 1 | [Reduction/Basic](Basic.lean) → [Extension/Finite](../../Valuation/Extension/Finite.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [AllCharacters](AllCharacters.lean), imported by
 
 [FirstRow/AllCharacters](AllCharacters.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AllCharacters.lean](AllCharacters.lean#L10) at line 10
+## Statement of `blockUnipotent_zero₇`
 
-~~~lean
-theorem main : St_row → RamifiedFirstRowMonomialFactor → FirstRowFactorAnyCharacter := by
-~~~
+In this directory, [FirstRow.ShellFactorIntegral](ShellFactorIntegral.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BallMeasure.lean](BallMeasure.lean#L10) at line 10
+- $\lbrace A : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem main : GodementJacquet.AdicCompletionProperMeasure → MeasureBetweenBallsPosFinite := by
-~~~
+- $[ \mathsf{CommRing} \thinspace A ]$
+
+- $\lbrace n \thinspace i : \mathbb{N} \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{uni} \thinspace ( 0 : \mathsf{Blk} \thinspace n \thinspace i \to A ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem blockUnipotent_zero₇
+    {A : Type}
+    [CommRing A]
+    {n i : ℕ} :
+    uni (0 : Blk n i → A) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ShellFactorIntegrable"]
+    m1["ShellFactorIntegral"]
+    m2["ShellSplitting"]
+    m3["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[FirstRow.ShellFactorIntegrable](ShellFactorIntegrable.lean) · [FirstRow.ShellFactorIntegral](ShellFactorIntegral.lean) · [FirstRow.ShellSplitting](ShellSplitting.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -75,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryPlace | 10 | [FirstRow/AllCharacters](AllCharacters.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | FunctionalEquationLevel | 1 | [FirstRow/ShellFactorIntegrable](ShellFactorIntegrable.lean) → [FunctionalEquationLevel/DeterminantCutoff](../../FunctionalEquationLevel/DeterminantCutoff.lean) |
 | Polynomials | 1 | [FirstRow/TateSeries](TateSeries.lean) → [Polynomials/HahnSeriesShift](../Polynomials/HahnSeriesShift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

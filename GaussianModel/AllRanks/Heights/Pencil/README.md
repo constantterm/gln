@@ -16,17 +16,51 @@ One exit from this directory is [MonomialModel](MonomialModel.lean), imported by
 
 [Pencil/MonomialModel](MonomialModel.lean) → [ShortVectors/ShortDirectionMarks](../ShortVectors/ShortDirectionMarks.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MonomialModel.lean](MonomialModel.lean#L70) at line 70
+## Statement of `exists_huge`
 
-~~~lean
-theorem eventually_countAt_lt (e : 0 < ε) : ∀ᶠ c in cofinite, ∀ c₀, countAt F f C w S a b ψ c < countAt F f C w S a b ψ c₀ + ε := by
-~~~
+In this directory, [Pencil.LargeRational](LargeRational.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Operations.lean](Operations.lean#L46) at line 46
+- $( s : \mathsf{Finset} \thinspace \mathsf{Qbar} )$
 
-~~~lean
-protected theorem image (m : Λ.Member T D h Z Y) {u : k.Map ι ι} (o : (On T).HasMap u) (i : Function.Injective u) :
-~~~
+- $( p : 0 \lt \delta )$
+
+- $( A : \mathbb{R} )$
+
+The conclusion is
+
+$$
+\exists u \thinspace \xi \thinspace V , A \le u \land \mathsf{IsHuge} \thinspace W \thinspace s \thinspace \delta \thinspace u \thinspace \xi \thinspace V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_huge
+    (s : Finset Qbar)
+    (p : 0 < δ)
+    (A : ℝ) :
+    ∃ u ξ V, A ≤ u ∧ IsHuge W s δ u ξ V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LucasCongruence"]
+    m1["LargeRational"]
+    m2["AgreementPlaces"]
+    m3["MonomialModel"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[AmbientModel.LucasCongruence](../../AmbientModel/LucasCongruence.lean) · [Pencil.LargeRational](LargeRational.lean) · [Line.AgreementPlaces](../../../RankTwo/Points/Line/AgreementPlaces.lean) · [Pencil.MonomialModel](MonomialModel.lean)
 
 ## Files here
 
@@ -64,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MirrorAutomorphism | 2 | [Pencil/ResidueField](ResidueField.lean) → [MirrorAutomorphism/FirstPointGeneric](../../MirrorAutomorphism/FirstPointGeneric.lean) |
 | ShortVectors | 2 | [Pencil/MonomialModel](MonomialModel.lean) → [ShortVectors/ShortDirectionMarks](../ShortVectors/ShortDirectionMarks.lean) |
 | FormsAsCovers | 1 | [Pencil/MonomialModel](MonomialModel.lean) → [GaussPoints/Line](../../../FormsAsCovers/ShtukaSquare/GaussPoints/Line.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

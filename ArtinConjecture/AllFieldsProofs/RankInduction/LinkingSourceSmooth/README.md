@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [RankInduction/Li
 
 [LinkingSourceSmooth/Main](Main.lean) → [Linking/Statements](../Linking/Statements.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L36) at line 36
+## Statement of `sL_X`
 
-~~~lean
-theorem smooth_src (h : IsBase A 𝔶) (C : Cut n) (X : Finset D.K.Prime) : ∀ᶠ S in far A,
-~~~
+In this directory, [LinkingSourceSmooth.SmoothProduct](SmoothProduct.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RankOneTwists.lean](RankOneTwists.lean#L10) at line 10
+- $( a : \sigma )$
 
-~~~lean
-theorem twists_smooth (A : D.Cls) (X : Finset D.K.Prime) : ∀ᶠ S in far A,
-~~~
+The conclusion is
+
+$$
+\mathsf{sL} \thinspace O \thinspace \sigma \thinspace \rho \thinspace ( \mathsf{Ser} . X \thinspace O \thinspace a ) = \mathsf{Ser} . X \thinspace O \thinspace ( \mathsf{Sum} . \mathsf{inl} \thinspace a )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sL_X
+    (a : σ) :
+    sL O σ ρ (Ser.X O a) = Ser.X O (Sum.inl a)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["SmoothProduct"]
+    m2["SmoothMaps"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [LinkingSourceSmooth.SmoothProduct](SmoothProduct.lean) · [RankInduction.SmoothMaps](../../../AllFields/EveryField/RankInduction/SmoothMaps.lean) · [LinkingSourceSmooth.Main](Main.lean)
 
 ## Files here
 
@@ -56,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Linking | 1 | [LinkingSourceSmooth/Main](Main.lean) → [Linking/Statements](../Linking/Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

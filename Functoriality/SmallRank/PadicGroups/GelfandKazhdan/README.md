@@ -16,17 +16,49 @@ One exit from this directory is [BesselSupport](BesselSupport.lean), imported by
 
 [GelfandKazhdan/BesselSupport](BesselSupport.lean) → [LocalLanglands/Twists](../LocalLanglands/Twists.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BesselSupport.lean](BesselSupport.lean#L1101) at line 1101
+## Statement of `extendByZero_zero₂`
 
-~~~lean
-theorem transpose_mem_doubleCoset (g : GL (Fin n) (Fv F v)) : ∃ k ∈ IntegralGLSubgroup v (Fin n), ∃ k' ∈ IntegralGLSubgroup v (Fin n), trG g = k * g * k' := by
-~~~
+In this directory, [GelfandKazhdan.SquareIntegrableGeneric](SquareIntegrableGeneric.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SphericalWhittaker.lean](SphericalWhittaker.lean#L460) at line 460
+- $( c : \mathsf{Fin} \thinspace m )$
 
-~~~lean
-theorem hecke (T : Finset (Fin n)) : ∃ C : ℝ, 0 < C ∧ ∀ φ : GL (Fin n) (Fv F v) → ℂ,
-~~~
+The conclusion is
+
+$$
+\mathsf{xt} \thinspace c \thinspace ( 0 : \mathsf{Fin} \thinspace c \to \mathsf{Fv} \thinspace F \thinspace v ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem extendByZero_zero₂
+    (c : Fin m) :
+    xt c (0 : Fin c → Fv F v) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SemidefiniteForms"]
+    m1["SquareIntegrableGeneric"]
+    m2["ParabolicSubgroups"]
+    m3["Main"]
+    m4["QuotientIntegral"]
+    m5["DualPairs"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[GelfandKazhdan.SemidefiniteForms](SemidefiniteForms.lean) · [GelfandKazhdan.SquareIntegrableGeneric](SquareIntegrableGeneric.lean) · [JacquetModules.ParabolicSubgroups](../JacquetModules/ParabolicSubgroups.lean) · [GelfandKazhdan.Main](Main.lean) · [LocalRankinSelberg.QuotientIntegral](../../LFunctions/LocalRankinSelberg/QuotientIntegral.lean) · [BernsteinZelevinsky.DualPairs](../BernsteinZelevinsky/DualPairs.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinConjecture | 7 | [GelfandKazhdan/SemidefiniteForms](SemidefiniteForms.lean) → [RankinSelbergSmoothing/UniformSupport](../../../../ArtinConjecture/GaloisFields/LFunctions/RankinSelbergSmoothing/UniformSupport.lean) |
 | HeckeAlgebras | 4 | [GelfandKazhdan/SphericalWhittaker](SphericalWhittaker.lean) → [HeckePolynomials/HeckeSumIntegral](../../HeckeAlgebras/HeckePolynomials/HeckeSumIntegral.lean) |
 | Assembly | 2 | [GelfandKazhdan/Main](Main.lean) → [AnalyticHypotheses/FourierJacobiUniqueness](../../Assembly/AnalyticHypotheses/FourierJacobiUniqueness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Approximation](Approximation.lean), imported by
 
 [ZeroBound/Approximation](Approximation.lean) → [FunctionFieldPlaces/WeakApproximation](../../Curves/FunctionFieldPlaces/WeakApproximation.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Approximation.lean](Approximation.lean#L66) at line 66
+## Statement of `exists_ne_zero_valuation_lt_one`
 
-~~~lean
-theorem placeWeakApproximation_of_placeSeparation (hsep : PlaceSeparation) : PlaceWeakApproximation :=
-~~~
+In this directory, [ZeroBound.Incomparable](Incomparable.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L11) at line 11
+- $( V : \mathsf{HPlace} \thinspace K \thinspace F )$
 
-~~~lean
-theorem zeroCountLeDegreeOnZeros_holds : ZeroCountLeDegreeOnZeros :=
-~~~
+The conclusion is
+
+$$
+\exists b : F , b \ne 0 \land V . 1 . \mathsf{valuation} \thinspace b \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ne_zero_valuation_lt_one
+    (V : HPlace K F) :
+    ∃ b : F, b ≠ 0 ∧ V.1.valuation b < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DegreeZeroClasses"]
+    m1["Incomparable"]
+    m2["Separation"]
+    m3["DivisorOfProduct"]
+    m4["WeakApproximation"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[DivisorClasses.DegreeZeroClasses](../../FinitenessOfRationalPoints/DivisorClasses/DegreeZeroClasses.lean) · [ZeroBound.Incomparable](Incomparable.lean) · [ZeroBound.Separation](Separation.lean) · [DivisorClasses.DivisorOfProduct](../../FinitenessOfRationalPoints/DivisorClasses/DivisorOfProduct.lean) · [FunctionFieldPlaces.WeakApproximation](../../Curves/FunctionFieldPlaces/WeakApproximation.lean)
 
 ## Files here
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Curves | 7 | [ZeroBound/Approximation](Approximation.lean) → [FunctionFieldPlaces/WeakApproximation](../../Curves/FunctionFieldPlaces/WeakApproximation.lean) |
 | Genus | 1 | [ZeroBound/RestrictedStatement](RestrictedStatement.lean) → [Genus/Main](../Genus/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

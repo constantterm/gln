@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [NearModule/Ruzsa
 
 [Countable/Main](Main.lean) → [Ruzsa/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L59) at line 59
+## Statement of `exists_zone`
 
-~~~lean
-theorem HasLift.hasDemands (h : HasLift 𝓛) : HasDemands 𝓛 := fun V m ⟨v0, v1⟩ => by
-~~~
+In this directory, [Countable.Conditions](Conditions.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProductCover.lean](ProductCover.lean#L63) at line 63
+- $( X : \mathsf{Sys} \thinspace \Omega )$
 
-~~~lean
-theorem exists_pad_list : ∃ P : ℕ → Sys Ω, (∀ n, (P n).Over S.const ⊤) ∧ ∀ z > 0, ∀ t, ∀ ε > 0, ∃ n κ, Descent.IsPad S t z ε (P n) κ := by
-~~~
+- $( k )$
+
+The conclusion is
+
+$$
+\exists N \thinspace A , \mathsf{On} \thinspace ( \mathsf{zone} \thinspace k ) \thinspace N \land \mathsf{On} \thinspace ( \mathsf{zone} \thinspace k ) \thinspace A \land \mathsf{sys} \thinspace N \thinspace A = X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_zone
+    (X : Sys Ω)
+    (k) :
+    ∃ N A, On (zone k) N ∧ On (zone k) A ∧ sys N A = X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Limit.Defs"]
+    m1["Conditions"]
+    m2["Ruzsa.Defs"]
+    m3["ExistenceUniqueness"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Limit.Defs](../../Limit/Defs.lean) · [Countable.Conditions](Conditions.lean) · [Ruzsa.Defs](../Defs.lean) · [Values.ExistenceUniqueness](../../../../Points/Values/ExistenceUniqueness.lean) · [Countable.Main](Main.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Heights | 1 | [Countable/ProductCover](ProductCover.lean) → [Modules/SmallBaseBoxes](../../../../Heights/CompleteSystems/Modules/SmallBaseBoxes.lean) |
 | Main.lean | 1 | [Countable/Main](Main.lean) → [Ruzsa/Main](../Main.lean) |
 | Series | 1 | [Countable/Main](Main.lean) → [Series/PrimeSequence](../../Series/PrimeSequence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

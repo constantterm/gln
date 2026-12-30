@@ -16,17 +16,47 @@ One exit from this directory is [TraceFormulaWeight](TraceFormulaWeight.lean), i
 
 [MultiplicityOneTower/TraceFormulaWeight](TraceFormulaWeight.lean) → [GenusOneFiniteness/Statement](../GenusOneFiniteness/Statement.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TraceFormulaWeight.lean](TraceFormulaWeight.lean#L12) at line 12
+## Statement of `data_Hs`
 
-~~~lean
-def wq (n Q : ℕ) : ℕ := if n = 0 then 1 else Q
-~~~
+In this directory, [MultiplicityOneTower.UnipotentModFrattini](UnipotentModFrattini.lean#L182) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LevelsAndTraceFunctions.lean](LevelsAndTraceFunctions.lean#L16) at line 16
+- $( d : X . \mathsf{DD} )$
 
-~~~lean
-structure FramedCuspidalLevel (C : I → Cv l) (n : ℕ) (Qm : Type) [Group Qm] (G : Type) [Group G] [TopologicalSpace G] where
-~~~
+Here $\mathbf{N1}$ denotes `NewCuspStabilizerModFrattini`.
+
+The conclusion is
+
+$$
+\exists e^{\prime} \in \mathbf{N1} \thinspace J , J . \pi^{\prime} \thinspace e^{\prime} = X . \mathsf{dE} \thinspace d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem data_Hs
+    (d : X.DD) :
+    ∃ e' ∈ NewCuspStabilizerModFrattini J, J.π' e' = X.dE d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SuccessorLevel"]
+    m1["UnipotentModFrattini"]
+    m2["PowerActsTrivially"]
+    m3["WitnessLifting"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[MultiplicityOneTower.SuccessorLevel](SuccessorLevel.lean) · [MultiplicityOneTower.UnipotentModFrattini](UnipotentModFrattini.lean) · [MultiplicityOneTower.PowerActsTrivially](PowerActsTrivially.lean) · [MultiplicityOneTower.WitnessLifting](WitnessLifting.lean)
 
 ## Files here
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MultiplicityOne | 11 | [MultiplicityOneTower/StatementsAtCuspNumber](StatementsAtCuspNumber.lean) → [MultiplicityOne/NoCuspsTraceFormula](../MultiplicityOne/NoCuspsTraceFormula.lean) |
 | GenusOneFiniteness | 3 | [MultiplicityOneTower/TraceFormulaWeight](TraceFormulaWeight.lean) → [GenusOneFiniteness/Statement](../GenusOneFiniteness/Statement.lean) |
 | CyclicCoverFiniteness | 2 | [MultiplicityOneTower/LevelsAndTraceFunctions](LevelsAndTraceFunctions.lean) → [CyclicCoverFiniteness/AutomorphismPrimaryPart](../CyclicCoverFiniteness/AutomorphismPrimaryPart.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

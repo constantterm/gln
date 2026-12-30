@@ -16,17 +16,54 @@ One exit from this directory is [Part05](Part05.lean), imported by [LemmasTwo/Pa
 
 [Statements/Part05](Part05.lean) → [Part26/Statement](../../../LemmasTwo/Part26/Statement.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part05.lean](Part05.lean#L33) at line 33
+## Statement of `filledCuspLemma_of_lemmas`
 
-~~~lean
-theorem ordinaryGenusOneTheorem_of_orbitLemma (e2 : E2) (ob : OrdinaryOrbitLemma) (ci : OrdinaryTailsGiveRigidCharacters) (cn : CharacterAuxStatement) : OrdinaryGenusOneTheorem := fun p _ Ω Q _ _ _ _ _ …
-~~~
+In this directory, [Statements.Part07](Part07.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L10) at line 10
+- $( \mathsf{q1} : \mathsf{Q1} )$
 
-~~~lean
-def Kv {F : Type} [Field F] (σ : RingAut F) (V : ValuationSubring F) : Prop := ∀ a, σ a ∈ V ↔ a ∈ V
-~~~
+- $( \mathsf{q2} : \mathsf{Q2} )$
+
+Here $\mathbf{N1}$ denotes `FilledCuspLemma`.
+
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem filledCuspLemma_of_lemmas
+    (q1 : Q1)
+    (q2 : Q2) :
+    FilledCuspLemma
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part09"]
+    m1["Part07"]
+    m2["Statement"]
+    m3["CompleteCurveProPGroup"]
+    m4["Part01"]
+    m5["Assembly"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Statements.Part09](Part09.lean) · [Statements.Part07](Part07.lean) · [AbsoluteGenusZero.Statement](../../../AbsoluteGenusZero/Statement.lean) · [SurfaceGroupActions.CompleteCurveProPGroup](../../../SurfaceGroupActions/CompleteCurveProPGroup.lean) · [Part07.Part01](../Part07/Part01.lean) · [Section02.Assembly](../../LemmasTwentyThree/Section02/Assembly.lean)
 
 ## Files here
 
@@ -66,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Part03 | 14 | [Statements/Part03](Part03.lean) → [Part03/Part04](../Part03/Part04.lean) |
 | Part04 | 7 | [Statements/Part04](Part04.lean) → [Part04/Part03](../Part04/Part03.lean) |
 | LemmasTwenty | 4 | [Statements/Part05](Part05.lean) → [LemmasTwenty/Part10](../../LemmasTwenty/Part10.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

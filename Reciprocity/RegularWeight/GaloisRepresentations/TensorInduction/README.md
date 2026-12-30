@@ -16,17 +16,52 @@ One exit from this directory is [TransportAtP](TransportAtP.lean), imported by [
 
 [TensorInduction/TransportAtP](TransportAtP.lean) → [RefinementsAtP/WeilDeligneFrobenius](../RefinementsAtP/WeilDeligneFrobenius.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TransportAtP.lean](TransportAtP.lean#L1351) at line 1351
+## Statement of `mem_conjSubgroup_iff₆`
 
-~~~lean
-theorem residueDegreeFixesTeichmuller_holds : LowWeightSumCharacters.ResidueDegreeFixesTeichmuller p := fun H _ _ hR => exD_of_residueDegree H hR
-~~~
+In this directory, [TensorInduction.TransportAtP](TransportAtP.lean#L713) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RepeatedBlocks.lean](RepeatedBlocks.lean#L1319) at line 1319
+- $\lbrace s \thinspace g : \Gamma \thinspace p \rbrace$
 
-~~~lean
-theorem locOne (hL : PadicHodge.T.HodgeTateDeRhamProperties p) {ι : Ql p ≃+* ℂ} {M : Fld} [NumberField M] {st : Ideal Zb → Prop}
-~~~
+- $\lbrace H : \mathsf{Subgroup} \thinspace ( \Gamma \thinspace p ) \rbrace$
+
+The conclusion is
+
+$$
+g \in \mathsf{cjS} \thinspace s \thinspace H \leftrightarrow s^{-1} \cdot g \cdot s \in H
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_conjSubgroup_iff₆
+    {s g : Γ p}
+    {H : Subgroup (Γ p)} :
+    g ∈ cjS s H ↔ s⁻¹ * g * s ∈ H
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["TransportAtP"]
+    m2["UniformiserEmbeddings"]
+    m3["WeightsAndCMType"]
+    m4["RepeatedBlocks"]
+    m5["ChangeOfEmbedding"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SemistablePeriods.Defs](../../PadicHodgeTheory/SemistablePeriods/Defs.lean) · [TensorInduction.TransportAtP](TransportAtP.lean) · [DefiniteUnitary.UniformiserEmbeddings](../../AutomorphicForms/DefiniteUnitary/UniformiserEmbeddings.lean) · [Monodromy.WeightsAndCMType](../../Families/Monodromy/WeightsAndCMType.lean) · [TensorInduction.RepeatedBlocks](RepeatedBlocks.lean) · [TensorInduction.ChangeOfEmbedding](ChangeOfEmbedding.lean)
 
 ## Files here
 
@@ -73,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SteinbergBlocks | 5 | [TensorInduction/ChangeOfEmbedding](ChangeOfEmbedding.lean) → [SteinbergBlocks/Main](../SteinbergBlocks/Main.lean) |
 | DeRhamCase | 4 | [TensorInduction/CharacterWeights](CharacterWeights.lean) → [DeRhamCase/DistinctWeightSums](../DeRhamCase/DistinctWeightSums.lean) |
 | EllipticCurves | 4 | [TensorInduction/RepeatedBlocks](RepeatedBlocks.lean) → [MonodromyOverP/PolarisedBlocks](../../EllipticCurves/MonodromyOverP/PolarisedBlocks.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [CyclotomicIntegers](CyclotomicIntegers.lean), i
 
 [Tilt/CyclotomicIntegers](CyclotomicIntegers.lean) → [KummerTower/Main](../../../../AllFieldsProofs/PotentialDiagonalizability/KummerTower/Main.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CyclotomicIntegers.lean](CyclotomicIntegers.lean#L171) at line 171
+## Statement of `mem_cycKer`
 
-~~~lean
-theorem approx_cyclo (R : Subring (Qp p)) (hz : ∀ n, ∃ z ∈ R, IsPrimitiveRoot z (p ^ (n + 1))) (ht : ∀ t ∈ per p (Qp p), t ∈ R)
-~~~
+In this directory, [Tilt.FixedFields](FixedFields.lean#L104) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FixedFields.lean](FixedFields.lean#L159) at line 159
+- $\lbrace w : \mathsf{Weil} \thinspace p \rbrace$
 
-~~~lean
-theorem separate (U : Subgroup (PadicAbsoluteGaloisGroup₂ p)) (hU : IsOpen (U : Set (PadicAbsoluteGaloisGroup₂ p))) {s : Weil p} (hs : s ∈ cycKer p)
-~~~
+The conclusion is
+
+$$
+w \in \mathsf{cycKer} \thinspace p \leftrightarrow \mathsf{deg} \thinspace w = 0 \land \mathsf{cyc} \thinspace w = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_cycKer
+    {w : Weil p} :
+    w ∈ cycKer p ↔ deg w = 0 ∧ cyc w = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["FixedFields"]
+    m2["SuccessiveApproximation"]
+    m3["GaloisAction"]
+    m4["Tilt"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Tilt.Basic](Basic.lean) · [Tilt.FixedFields](FixedFields.lean) · [TateSen.SuccessiveApproximation](../../../../../Reciprocity/RegularWeight/PadicHodgeTheory/TateSen/SuccessiveApproximation.lean) · [Rationality.GaloisAction](../../../../AllFields/EveryField/Companions/Rationality/GaloisAction.lean) · [Blocks.Tilt](../Tilt.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFieldsProofs | 1 | [Tilt/CyclotomicIntegers](CyclotomicIntegers.lean) → [KummerTower/Main](../../../../AllFieldsProofs/PotentialDiagonalizability/KummerTower/Main.lean) |
 | TateSen | 1 | [Tilt/Basic](Basic.lean) → [TateSen/CanonicalLift](../TateSen/CanonicalLift.lean) |
 | Tilt.lean | 1 | [Tilt/FixedFields](FixedFields.lean) → [Blocks/Tilt](../Tilt.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

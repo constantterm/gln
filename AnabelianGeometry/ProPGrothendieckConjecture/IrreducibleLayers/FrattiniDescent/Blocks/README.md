@@ -16,17 +16,52 @@ One exit from this directory is [RankAndTraces](RankAndTraces.lean), imported by
 
 [Blocks/RankAndTraces](RankAndTraces.lean) → [UniversalCharacter/FoxVectors](../../../VirtuallySolubleAction/UniversalCharacter/FoxVectors.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [RankAndTraces.lean](RankAndTraces.lean#L103) at line 103
+## Statement of `algebraMap_comp_mem_continuousWithDenominator`
 
-~~~lean
-theorem trace_eq_of_linearIndependent_cocycles {L F : Type} [Field L] [AddCommGroup F] [Module L F] {e : SurfacePowerSeriesRing p h →+* L} {i} (n : e (X i) ≠ 0) (r : (O → L) →ₗ[L] F)
-~~~
+In this directory, [Blocks.CommonDenominator](CommonDenominator.lean#L79) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GeneratedRelation.lean](GeneratedRelation.lean#L89) at line 89
+- $\lbrace f : V \to P \rbrace$
 
-~~~lean
-theorem reflTransGen_of_closure_eq_top {I Z : Type} [CommGroup I] [Finite I] [Group Z] {z : I →* Z} (b : Function.Bijective z) {S : Set Z} (h : Subgroup.closure S = ⊤) {r : I → I → Prop}
-~~~
+- $( c : \mathsf{Continuous} \thinspace f )$
+
+Here $\mathbf{N1}$ denotes `continuousWithDenominator`.
+
+The conclusion is
+
+$$
+\mathsf{algebraMap} \thinspace P \thinspace K \thinspace \circ f \in \mathbf{N1} \thinspace P \thinspace K \thinspace V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem algebraMap_comp_mem_continuousWithDenominator
+    {f : V → P}
+    (c : Continuous f) :
+    algebraMap P K ∘ f ∈ continuousWithDenominator P K V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TraceDeterminant<br/>Statements"]
+    m1["CommonDenominator"]
+    m2["SplitInAllDirections"]
+    m3["GramDeterminant"]
+    m4["Part01"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[IrreducibleLayers.TraceDeterminantStatements](../../TraceDeterminantStatements.lean) · [Blocks.CommonDenominator](CommonDenominator.lean) · [Blocks.SplitInAllDirections](SplitInAllDirections.lean) · [Blocks.GramDeterminant](GramDeterminant.lean) · [Lemmas.Part01](../Lemmas/Part01.lean)
 
 ## Files here
 
@@ -65,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InfiniteGeometricImage | 1 | [Blocks/RankAndTraces](RankAndTraces.lean) → [Steps/Part07](../../../InfiniteGeometricImage/LevelQuotients/Steps/Part07.lean) |
 | IrreducibleLayer | 1 | [Blocks/Main](Main.lean) → [Normalizer/Part02](../../IrreducibleLayer/Normalizer/Part02.lean) |
 | Main.lean | 1 | [Blocks/Main](Main.lean) → [FrattiniDescent/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

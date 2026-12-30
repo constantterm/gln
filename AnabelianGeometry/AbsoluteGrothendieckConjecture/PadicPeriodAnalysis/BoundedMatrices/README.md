@@ -16,17 +16,47 @@ One exit from this directory is [Descent](Descent.lean), imported by [SenDataFro
 
 [BoundedMatrices/Descent](Descent.lean) → [DifferentiableBasis/ColumnMatrices](../../SenDataFromTilt/DifferentiableBasis/ColumnMatrices.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Descent.lean](Descent.lean#L156) at line 156
+## Statement of `nullColMatrix_val_mul`
 
-~~~lean
-theorem nullColProjectionDescent_thm : nullColProjectionDescent := by
-~~~
+In this directory, [BoundedMatrices.MatrixAlgebra](MatrixAlgebra.lean#L284) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L13) at line 13
+- $( a \thinspace b : \mathsf{nullColMatrix} \thinspace S \thinspace I )$
 
-~~~lean
-def isNullColMatrix (a : I → I → S) : Prop :=
-~~~
+The conclusion is
+
+$$
+( a \cdot b ) . 1 = \mathsf{tsumMatrixMul} \thinspace a . 1 \thinspace b . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nullColMatrix_val_mul
+    (a b : nullColMatrix S I) :
+    (a * b).1 = tsumMatrixMul a.1 b.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["MatrixAlgebra"]
+    m2["Descent"]
+    m3["IntegralMatrix"]
+    m4["Linearity"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[BoundedMatrices.Statement](Statement.lean) · [BoundedMatrices.MatrixAlgebra](MatrixAlgebra.lean) · [BoundedMatrices.Descent](Descent.lean) · [Transfer.IntegralMatrix](../../SenDataFromTilt/DifferentiableBasis/Transfer/IntegralMatrix.lean) · [Operator.Linearity](../../SenDataFromTilt/FormalGroupOperator/Operator/Linearity.lean)
 
 ## Files here
 
@@ -55,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SenDataFromTilt | 11 | [BoundedMatrices/Descent](Descent.lean) → [CharacteristicP/GaloisDescent](../../SenDataFromTilt/CharacteristicP/GaloisDescent.lean) |
 | SenOperatorRankOne | 1 | [BoundedMatrices/Statement](Statement.lean) → [SenOperatorTilt/Statement](../../SenOperatorRankOne/SenOperatorTilt/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,61 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [TowerComparison/Main](Main.lean) → [ClosedSurfaceLevels/Main](../Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L16) at line 16
+## Statement of `kernel_comparison_of_towerComparison`
 
-~~~lean
-theorem towerComparison_of_levelKernelGroups₂ (hT : towerTransportTwoGroups p) (hNod : NodalSurfaceGroup.NodalTheoremClosed p) (hPl : ProPCurveIsomorphisms.Plc_Cut p) (hQ : Quo_Cut p) (hL : LevelTrees p)
-~~~
+In this directory, [TowerComparison.Kernel](Kernel.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [VertexTowers.lean](VertexTowers.lean#L20) at line 20
+- $( \mathsf{hL} : \mathsf{LevelTrees} \thinspace p )$
 
-~~~lean
-theorem towerComparison_of_vertex_towers (hT : towerTransportTwoGroups p) (hPk : VerticesHaveMarkedTowers p) (hL : LevelTrees p) (h1 : OneCaseStatement p) (hK : LevelKernelGroupsStatement p) (hD : Inver…
-~~~
+- $( \mathsf{h1} : \mathbf{N1} \thinspace p )$
+
+- $( \mathsf{hT} : \mathbf{N2} \thinspace p )$
+
+- $( \mathsf{hI} : \mathbf{N3} \thinspace p )$
+
+- $( \mathsf{hC} : \mathbf{N4} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `OneCaseStatement`, $\mathbf{N2}$ denotes `TwistedConjugationAction`, $\mathbf{N3}$ denotes `Id_Cut`, $\mathbf{N4}$ denotes `TowerComparison`, $\mathbf{N5}$ denotes `VertexOverVertexKernels`.
+
+The conclusion is
+
+$$
+\mathbf{N5} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem kernel_comparison_of_towerComparison
+    (hL : LevelTrees p)
+    (h1 : OneCaseStatement p)
+    (hT : TwistedConjugationAction p)
+    (hI : Id_Cut p)
+    (hC : TowerComparison p) :
+    VertexOverVertexKernels p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["Kernel"]
+    m2["PairOfLevels"]
+    m3["KernelComparison"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ClosedSurfaceLevels.IntermediateStatements](../IntermediateStatements.lean) · [TowerComparison.Kernel](Kernel.lean) · [LevelIdentification.PairOfLevels](../LevelIdentification/PairOfLevels.lean) · [TowerComparison.KernelComparison](../../LevelComparison/TowerComparison/KernelComparison.lean) · [TowerComparison.Main](Main.lean)
 
 ## Files here
 
@@ -57,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [TowerComparison/Main](Main.lean) → [ClosedSurfaceLevels/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

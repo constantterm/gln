@@ -16,17 +16,45 @@ One exit from this directory is [IntegralOperators](IntegralOperators.lean), imp
 
 [IntegralPlaces/IntegralOperators](IntegralOperators.lean) → [Places/OperatorExponents](../../../Arakelov/Places/OperatorExponents.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IntegralOperators.lean](IntegralOperators.lean#L216) at line 216
+## Statement of `exists_regular_matrix`
 
-~~~lean
-theorem lenTo_dom_le (a : x ∈ integralOperators₂ v) (b : Bdl y.graph) (h : Indep x.graph y.graph) (p : 0 ≤ t) (l : tail (im (asMap x)) v t = 1) :
-~~~
+In this directory, [IntegralPlaces.GenericRanks](GenericRanks.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L130) at line 130
+- $( X : \mathsf{Matrix} \thinspace \alpha \thinspace \beta \thinspace N )$
 
-~~~lean
-theorem Root.exists_residue {v} (ρ : Root D v) : ∃ (N : NeumannAlg Qbar) (φ : ρ.O →ₐ[Qbar] N), φ (Hat.of ρ.π) = 0 ∧ ∀ x, ‖φ (Hat.of x)‖ = 1 - tail (im (asMap x.1)) v 0 := by
-~~~
+The conclusion is
+
+$$
+\exists Y : \mathsf{Matrix} \thinspace \beta \thinspace \alpha \thinspace N , X \cdot Y \cdot X = X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_regular_matrix
+    (X : Matrix α β N) :
+    ∃ Y : Matrix β α N, X * Y * X = X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Place"]
+    m1["GenericRanks"]
+    m2["Continuity"]
+    m3["ShallowValues"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[IntegralPlaces.Place](Place.lean) · [IntegralPlaces.GenericRanks](GenericRanks.lean) · [Field.Continuity](../../../Cohomology/Field/Continuity.lean) · [IntegralPlaces.ShallowValues](ShallowValues.lean)
 
 ## Files here
 
@@ -73,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Arakelov | 2 | [IntegralPlaces/IntegralOperators](IntegralOperators.lean) → [Places/OperatorExponents](../../../Arakelov/Places/OperatorExponents.lean) |
 | Fibre | 1 | [IntegralPlaces/Main](Main.lean) → [Fibre/Residues](../../Fibre/Residues.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [OpenGraph](OpenGraph.lean), imported by [Fundam
 
 [MarkedLines/OpenGraph](OpenGraph.lean) → [TowerFrobenius/ProjectiveLineConjugation](../TowerFrobenius/ProjectiveLineConjugation.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OpenGraph.lean](OpenGraph.lean#L11) at line 11
+## Type of `CjE`
 
-~~~lean
-def Opb (p : ℕ) [Fact p.Prime] (K : Type) [Field K] (Z : Set (G0 p)) (C : Subgroup (HE.GK K × G0 p)) : Prop := IsClosed (C : Set (HE.GK K × G0 p)) ∧ IsOpen {g : HE.GK K | ∃ g', (g, g') ∈ C} ∧
-~~~
+In a related module on the import path, [Regulators.GeometricSubgroup](../../TraceFormula/Regulators/GeometricSubgroup.lean#L26) gives the following def. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L11) at line 11
+- $( U : \mathsf{Set} \thinspace ( \mathsf{G0} \thinspace p ) )$
 
-~~~lean
-structure MarkedLine₃ (p : ℕ) [Fact p.Prime] where
-~~~
+The result has type
+
+$$
+\mathsf{Set} \thinspace ( \mathsf{G0} \thinspace p )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+def CjE
+    (U : Set (G0 p)) :
+    Set (G0 p)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProjectiveLine<br/>Conjugation"]
+    m1["GeometricSubgroup"]
+    m2["OpenGraph"]
+    m3["MarkedLines.Defs"]
+    m4["GenusAtLeastTwo"]
+    m5["WeilBound.Defs"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m2
+    m2 --> m4
+    m5 --> m1
+```
+
+[TowerFrobenius.ProjectiveLineConjugation](../TowerFrobenius/ProjectiveLineConjugation.lean) · [Regulators.GeometricSubgroup](../../TraceFormula/Regulators/GeometricSubgroup.lean) · [MarkedLines.OpenGraph](OpenGraph.lean) · [MarkedLines.Defs](Defs.lean) · [ProLTower.GenusAtLeastTwo](../../Statements/ProLTower/GenusAtLeastTwo.lean) · [WeilBound.Defs](../../Curves/WeilBound/Defs.lean)
 
 ## Files here
 
@@ -53,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Statements | 2 | [MarkedLines/Defs](Defs.lean) → [ProLTower/GenusAtLeastTwo](../../Statements/ProLTower/GenusAtLeastTwo.lean) |
 | TowerFrobenius | 1 | [MarkedLines/OpenGraph](OpenGraph.lean) → [TowerFrobenius/ProjectiveLineConjugation](../TowerFrobenius/ProjectiveLineConjugation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

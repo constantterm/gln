@@ -16,17 +16,48 @@ One exit from this directory is [ModularPointsDigits](ModularPointsDigits.lean),
 
 [Square/ModularPointsDigits](ModularPointsDigits.lean) → [LegendreFamily/LevelThree](../../Assembly/LegendreFamily/LevelThree.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ModularPointsDigits.lean](ModularPointsDigits.lean#L247) at line 247
+## Statement of `block_index_inj`
 
-~~~lean
-theorem ex_B (q : ∀ᶠ j in c.UU, c.Q₀ j ^ 18 ≤ c.Q j) : ∃ b ≤ 2 * c.B, ∀ᶠ j in c.UU, c.Q₀ j ^ 2 ≤ c.κ j ^ b ∧ c.κ j ^ b * c.Q₀ j ≤ c.Q j := by
-~~~
+In this directory, [Square.ModularPointsDigits](ModularPointsDigits.lean#L59) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CommonCentre.lean](CommonCentre.lean#L197) at line 197
+- $\lbrace a \thinspace a^{\prime} \thinspace \alpha \thinspace \alpha^{\prime} \rbrace$
 
-~~~lean
-theorem common_centre_of_moves (hM : NodeMovesStatement) (hV : MumfordTateTateForms.LU.S.GeneratorAndPrimePowerElement) (hP : MumfordTateTateForms.LU.S.TruncatedSeriesPolynomial) (hL : MumfordTateTateFo…
-~~~
+- $( h : \mathsf{ix} \thinspace c \thinspace a \thinspace \alpha = \mathsf{ix} \thinspace c \thinspace a^{\prime} \thinspace \alpha^{\prime} )$
+
+The conclusion is
+
+$$
+a = a^{\prime} \land \alpha = \alpha^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem block_index_inj
+    {a a' α α'}
+    (h : ix c a α = ix c a' α') :
+    a = a' ∧ α = α'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ShapesAndCones"]
+    m1["ModularPointsDigits"]
+    m2["SymmetricPoint"]
+    m3["LevelThree"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Square.ShapesAndCones](ShapesAndCones.lean) · [Square.ModularPointsDigits](ModularPointsDigits.lean) · [Square.SymmetricPoint](SymmetricPoint.lean) · [LegendreFamily.LevelThree](../../Assembly/LegendreFamily/LevelThree.lean)
 
 ## Files here
 
@@ -64,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 4 | [Square/CommonCentre](CommonCentre.lean) → [LegendreFamily/LevelThree](../../Assembly/LegendreFamily/LevelThree.lean) |
 | EqualityCaseOverField | 2 | [Square/GridValues](GridValues.lean) → [EqualityCaseOverField/StabiliserLift](../EqualityCaseOverField/StabiliserLift.lean) |
 | Families | 1 | [Square/GridValues](GridValues.lean) → [BranchTransfer/SigmaPoint](../../Families/BranchTransfer/SigmaPoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

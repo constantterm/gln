@@ -16,17 +16,58 @@ One exit from this directory is [EulerProducts](EulerProducts.lean), imported by
 
 [WeakTransferTowers/EulerProducts](EulerProducts.lean) → [WeakTransferTowers/EulerProducts](../Proofs/WeakTransferTowers/EulerProducts.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [EulerProducts.lean](EulerProducts.lean#L10) at line 10
+## Statement of `ex_aux`
 
-~~~lean
-def EulerProductLiftInduction : Prop := ∀ (F E : Type) [Field F] [NumberField F] [Field E] [NumberField E] [Algebra F E] (S : Finset (Pl F)) (S' : Finset (Pl E)) (a : Sys F) (b : Sys E) (L : ℂ → ℂ), Ove…
-~~~
+In a related module on the import path, [WeakTransferTowers.InductionEigenforms](../Proofs/WeakTransferTowers/InductionEigenforms.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnramifiedCharacters.lean](UnramifiedCharacters.lean#L12) at line 12
+- $\lbrace R : \mathsf{Type} \rbrace$
 
-~~~lean
-def InfiniteTypeCharacterPullback : Prop := ∀ (F E : Type) [Field F] [NumberField F] [Field E] [NumberField E] [Algebra F E] (m : (F →+* ℂ) → ℤ) (t : (F →+* ℂ) → ℝ) (y : E), y ≠ 0 →
-~~~
+- $[ \mathsf{CommRing} \thinspace R ]$
+
+- $( I : \mathsf{Ideal} \thinspace R )$
+
+- $[ \mathsf{hI} : I . \mathsf{IsPrime} ]$
+
+The conclusion is
+
+$$
+\forall n : \mathbb{N} , n \ne 0 \to ( n : R ) \in I \to \exists p : \mathbb{N} , p . \mathsf{Prime} \land ( p : R ) \in I
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex_aux
+    {R : Type}
+    [CommRing R]
+    (I : Ideal R)
+    [hI : I.IsPrime] :
+    ∀ n : ℕ, n ≠ 0 → (n : R) ∈ I → ∃ p : ℕ, p.Prime ∧ (p : R) ∈ I
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Towers"]
+    m1["InductionEigenforms"]
+    m2["UnramifiedCharacters"]
+    m3["EqualIsobaricSums"]
+    m4["LiftsInTowers"]
+    m5["InductionsInTowers"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[WeakTransferTowers.Towers](Towers.lean) · [WeakTransferTowers.InductionEigenforms](../Proofs/WeakTransferTowers/InductionEigenforms.lean) · [WeakTransferTowers.UnramifiedCharacters](UnramifiedCharacters.lean) · [WeakTransferTowers.EqualIsobaricSums](EqualIsobaricSums.lean) · [WeakTransferTowers.LiftsInTowers](../Proofs/WeakTransferTowers/LiftsInTowers.lean) · [WeakTransferTowers.InductionsInTowers](../Proofs/WeakTransferTowers/InductionsInTowers.lean)
 
 ## Files here
 
@@ -64,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Background | 2 | [WeakTransferTowers/Defs](Defs.lean) → [Background/RefinedMultiplicityOne](../Background/RefinedMultiplicityOne.lean) |
 | EisensteinSums | 1 | [WeakTransferTowers/Defs](Defs.lean) → [EisensteinSums/CompositumGaloisClosure](../EisensteinSums/CompositumGaloisClosure.lean) |
 | ExactTransfers | 1 | [WeakTransferTowers/Defs](Defs.lean) → [ExactTransfers/Statement](../ExactTransfers/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

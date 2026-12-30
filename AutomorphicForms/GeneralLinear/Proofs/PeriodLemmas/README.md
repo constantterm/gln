@@ -16,17 +16,51 @@ One exit from this directory is [InverseTranspose](InverseTranspose.lean), impor
 
 [PeriodLemmas/InverseTranspose](InverseTranspose.lean) → [ClassicalHecke/CosetSum](../ClassicalHecke/CosetSum.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InverseTranspose.lean](InverseTranspose.lean#L26) at line 26
+## Statement of `inverseTranspose_inverseTranspose₆`
 
-~~~lean
-theorem tinv_jFin_eq_jFin_tinv (v : Pl k) (g : GL (Fin n) (v.adicCompletion k)) :
-~~~
+In this directory, [PeriodLemmas.InverseTranspose](InverseTranspose.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalEmbeddingContinuity.lean](LocalEmbeddingContinuity.lean#L13) at line 13
+- $( g : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace R )$
 
-~~~lean
-theorem jFin_cont (B : AdeleComponentProperties k) (v : Pl k) : Continuous (finitePlaceEmbedding (n := m) v) := by
-~~~
+Here $\mathbf{N1}$ denotes `transposeInverse`.
+
+The conclusion is
+
+$$
+\mathbf{N1}_{3} \thinspace ( \mathbf{N1}_{3} \thinspace g ) = g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inverseTranspose_inverseTranspose₆
+    (g : GL (Fin n) R) :
+    transposeInverse₃ (transposeInverse₃ g) = g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FactorizableFunctions"]
+    m1["InverseTranspose"]
+    m2["CosetOrbitCount"]
+    m3["CosetSum"]
+    m4["TransposeInverse"]
+    m5["DeterminantNorms"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[PeriodLemmas.FactorizableFunctions](../../PeriodLemmas/FactorizableFunctions.lean) · [PeriodLemmas.InverseTranspose](InverseTranspose.lean) · [SymmetricFunctions.CosetOrbitCount](../SymmetricFunctions/CosetOrbitCount.lean) · [ClassicalHecke.CosetSum](../ClassicalHecke/CosetSum.lean) · [ConstantTerms.TransposeInverse](../LocalZetaFunction/ConstantTerms/TransposeInverse.lean) · [BlockPairing.DeterminantNorms](../GodementJacquet/BlockPairing/DeterminantNorms.lean)
 
 ## Files here
 
@@ -66,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClassicalHecke | 1 | [PeriodLemmas/InverseTranspose](InverseTranspose.lean) → [ClassicalHecke/CosetSum](../ClassicalHecke/CosetSum.lean) |
 | EigenvectorFromZeros | 1 | [PeriodLemmas/LocalEmbeddingContinuity](LocalEmbeddingContinuity.lean) → [CompactAveraging/FiniteIndex](../EigenvectorFromZeros/CompactAveraging/FiniteIndex.lean) |
 | GodementJacquet | 1 | [PeriodLemmas/InverseTranspose](InverseTranspose.lean) → [BlockPairing/DeterminantNorms](../GodementJacquet/BlockPairing/DeterminantNorms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

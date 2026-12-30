@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AbelianVarieties
 
 [Places/Main](Main.lean) → [BaseExistence/ClosedOrbits](../../../Motives/AbelianVarieties/BaseExistence/ClosedOrbits.lean) → … 4 modules … → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L40) at line 40
+## Statement of `exists_spot`
 
-~~~lean
-theorem ae_finite (s) : ∀ᵐ v : L.Place, 0 < order (spot s) v → ∀ {ι κ : Type} [Finite ι] [Finite κ] (f : Mat ι κ) {X : L.Sub ι}, Kbar X →
-~~~
+In this directory, [Places.Classification](Classification.lean#L129) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DiagonalTransport.lean](DiagonalTransport.lean#L146) at line 146
+- $( \mathsf{ne} : \mathsf{periods} \thinspace v \ne \bot )$
 
-~~~lean
-theorem exists_transport (pos : 0 < ε) : ∃ w c : ℕ, 0 < c ∧ c ≤ w ∧ ∃ η ∈ Set.Ioc 0 ε, ∀ m > 0, ∀ {M : Width τ} [M.Linear] (F G : Frame W M) (u : L.Map Unit Unit) B,
-~~~
+The conclusion is
+
+$$
+\exists s : \mathsf{Spot} , \mathsf{periods} \thinspace v = s . \mathsf{periods}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_spot
+    (ne : periods v ≠ ⊥) :
+    ∃ s : Spot, periods v = s.periods
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GenericPlaces"]
+    m1["Classification"]
+    m2["PairRanks"]
+    m3["ThetaCodeField"]
+    m4["Orbits"]
+    m5["HodgeFactors"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Places.GenericPlaces](GenericPlaces.lean) · [Places.Classification](Classification.lean) · [ValuationRanks.PairRanks](../../MaassForms/Reduction/ValuationRanks/PairRanks.lean) · [LocalFactors.ThetaCodeField](../../QuaternionForms/LocalFactors/ThetaCodeField.lean) · [Places.Orbits](Orbits.lean) · [GammaFactors.HodgeFactors](../../../AutomorphicForms/GeneralLinear/NumberFields/Motives/GammaFactors/HodgeFactors.lean)
 
 ## Files here
 
@@ -81,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Motives | 2 | [Places/Main](Main.lean) → [BaseExistence/ClosedOrbits](../../../Motives/AbelianVarieties/BaseExistence/ClosedOrbits.lean) |
 | AutomorphicForms | 1 | [Places/Classification](Classification.lean) → [GammaFactors/HodgeFactors](../../../AutomorphicForms/GeneralLinear/NumberFields/Motives/GammaFactors/HodgeFactors.lean) |
 | Eigenspaces | 1 | [Places/Main](Main.lean) → [Eigenspaces/FrameExchange](../Eigenspaces/FrameExchange.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [Conjugation/Main](Main.lean) → [AllJets/AuxiliaryTheorems](../AuxiliaryTheorems.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `bidegree_polynomials_mono`
 
-~~~lean
-theorem conjugationShiftsByDirection_holds (p : ℕ) [Fact p.Prime] : ConjugationShiftsByDirection p := by
-~~~
+In this directory, [Conjugation.BidegreeInvariance](BidegreeInvariance.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BidegreeInvariance.lean](BidegreeInvariance.lean#L98) at line 98
+- $\lbrace D \thinspace D^{\prime} : \mathsf{Set} \thinspace ( \mathbb{N} \times \mathbb{N} ) \rbrace$
 
-~~~lean
-theorem extend_list_prod_mem_and_apply_eq_zero (hC : Ctx p ρ) (hT : IsSen p (ac p ρ) T) (hV : V.Normal) (hVo : IsOpen (V : Set F)) (q : F)
-~~~
+- $( h : D \subseteq D^{\prime} )$
+
+The conclusion is
+
+$$
+\mathsf{BidegreeSpan} \thinspace p \thinspace \rho \thinspace V \thinspace D \le \mathsf{BidegreeSpan} \thinspace p \thinspace \rho \thinspace V \thinspace D^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bidegree_polynomials_mono
+    {D D' : Set (ℕ × ℕ)}
+    (h : D ⊆ D') :
+    BidegreeSpan p ρ V D ≤ BidegreeSpan p ρ V D'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FunctionStatements"]
+    m1["BidegreeInvariance"]
+    m2["Conjugation"]
+    m3["Main"]
+    m4["ExponentialDirection"]
+    m5["LevelFunctionals"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[AllJets.FunctionStatements](../FunctionStatements.lean) · [Conjugation.BidegreeInvariance](BidegreeInvariance.lean) · [DerivativeBasics.Conjugation](../../InnerNilpotentPart/DerivativeBasics/Conjugation.lean) · [Conjugation.Main](Main.lean) · [TorsionPointJets.ExponentialDirection](../TorsionPointJets/ExponentialDirection.lean) · [LevelOperators.LevelFunctionals](../LevelOperators/LevelFunctionals.lean)
 
 ## Files here
 
@@ -56,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LevelOperators | 2 | [Conjugation/Main](Main.lean) → [LevelOperators/OperatorsFromBound](../LevelOperators/OperatorsFromBound.lean) |
 | AuxiliaryTheorems.lean | 1 | [Conjugation/Main](Main.lean) → [AllJets/AuxiliaryTheorems](../AuxiliaryTheorems.lean) |
 | TorsionPointJets | 1 | [Conjugation/BidegreeInvariance](BidegreeInvariance.lean) → [TorsionPointJets/ExponentialDirection](../TorsionPointJets/ExponentialDirection.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

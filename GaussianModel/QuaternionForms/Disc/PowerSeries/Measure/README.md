@@ -16,17 +16,47 @@ One exit from this directory is [Theorems](Theorems.lean), imported by [Disc/Pow
 
 [Measure/Theorems](Theorems.lean) → [PowerSeries/Theorems](../Theorems.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Reduction.lean](Reduction.lean#L59) at line 59
+## Statement of `measure_univ`
 
-~~~lean
-theorem SeriesSpace.IsKernel.constReduction_of_tendsto {T : SeriesSpace F} [VComplete F] {K : RIdeal (𝒪 F)⟦X⟧} (h : T.IsKernel K) {r : ℝ}
-~~~
+In this directory, [Measure.Lattice](Lattice.lean#L118) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Lattice.lean](Lattice.lean#L134) at line 134
+- $( h : T . \mathsf{IsKernel} \thinspace K )$
 
-~~~lean
-theorem SeriesSpace.len_eq_of_support (T : SeriesSpace F) [VComplete F] [Group D] [TopologicalSpace D] [MeasurableSpace D] [Scaled D] (S : Scaling F D)
-~~~
+The conclusion is
+
+$$
+T . \mathsf{measure} \thinspace K \thinspace \mathsf{univ} = \mathsf{SRk} \thinspace \top \thinspace K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem measure_univ
+    (h : T.IsKernel K) :
+    T.measure K univ = SRk ⊤ K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Configurations.Theorems"]
+    m1["Lattice"]
+    m2["OneVariable.Theorems"]
+    m3["Order.Theorems"]
+    m4["Measure.Theorems"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Configurations.Theorems](../../Configurations/Theorems.lean) · [Measure.Lattice](Lattice.lean) · [OneVariable.Theorems](../OneVariable/Theorems.lean) · [Order.Theorems](../Order/Theorems.lean) · [Measure.Theorems](Theorems.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Theorems.lean | 1 | [Measure/Theorems](Theorems.lean) → [PowerSeries/Theorems](../Theorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

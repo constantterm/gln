@@ -16,17 +16,55 @@ One exit from this directory is [QuotientAndInterior](QuotientAndInterior.lean),
 
 [Quotients/QuotientAndInterior](QuotientAndInterior.lean) → [Interior/FaceMaps](../Interior/FaceMaps.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [QuotientAndInterior.lean](QuotientAndInterior.lean#L127) at line 127
+## Statement of `img_rest`
 
-~~~lean
-theorem exists_pair (x : ℕ → Bool → o → Subring.center Y.Ring)
-~~~
+In this directory, [Quotients.ConvexRows](ConvexRows.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeakModule.lean](WeakModule.lean#L59) at line 59
+- $\lbrace x : \mathsf{Matrix} \thinspace \beta \thinspace \alpha \thinspace K \rbrace$
 
-~~~lean
-theorem eventually_rank_act_sub_le_of_isWeak {m} [Algebra ℚ (Op (c.Λ m).L)] {κ} (w : Generic.IsWeak (Y.all.rich H) κ u (S.module h c m)) {π : S.Map R} (full : Lift.IsFull π) (cv : Limit.IsConvex u.1) (a…
-~~~
+- $\lbrace G : \mathsf{Matrix} \thinspace \alpha \thinspace \beta \thinspace K \rbrace$
+
+- $( e : x \cdot G \cdot x = x )$
+
+The conclusion is
+
+$$
+\mathsf{Mx} . \mathsf{img} \thinspace ( 1 - G \cdot x ) = ( \mathsf{Mx} . \mathsf{lin} \thinspace x ) . \mathsf{ker}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem img_rest
+    {x : Matrix β α K}
+    {G : Matrix α β K}
+    (e : x * G * x = x) :
+    Mx.img (1 - G * x) = (Mx.lin x).ker
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ThickQuotient"]
+    m1["ConvexRows"]
+    m2["NestedLifts"]
+    m3["MatrixModuleLift"]
+    m4["Spans"]
+    m5["ExtensionBracket"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[WeakModule.ThickQuotient](../../../Model/WeakModule/ThickQuotient.lean) · [Quotients.ConvexRows](ConvexRows.lean) · [Functor.NestedLifts](../Functor/NestedLifts.lean) · [Rounding.MatrixModuleLift](../Rounding/MatrixModuleLift.lean) · [Quotients.Spans](Spans.lean) · [Lifts.ExtensionBracket](../../StrongRank/Lifts/ExtensionBracket.lean)
 
 ## Files here
 
@@ -64,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Interior | 1 | [Quotients/QuotientAndInterior](QuotientAndInterior.lean) → [Interior/FaceMaps](../Interior/FaceMaps.lean) |
 | LiftData | 1 | [Quotients/WeakModule](WeakModule.lean) → [LiftData/FacePoles](../LiftData/FacePoles.lean) |
 | Rounding | 1 | [Quotients/ConvexRows](ConvexRows.lean) → [Rounding/TupleLiftRelations](../Rounding/TupleLiftRelations.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

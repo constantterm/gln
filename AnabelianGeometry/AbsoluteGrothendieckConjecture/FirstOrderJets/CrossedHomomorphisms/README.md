@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [AllJets/Integral
 
 [CrossedHomomorphisms/Main](Main.lean) → [IntegralWeights/IntegralEigenvalues](../../AllJets/IntegralWeights/IntegralEigenvalues.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L72) at line 72
+## Statement of `exists_crossedHom_prescribed_difference`
 
-~~~lean
-theorem jetSpacesBasicFacts_holds : JetSpacesBasicFacts p := by
-~~~
+In this directory, [CrossedHomomorphisms.Main](Main.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Derivative.lean](Derivative.lean#L34) at line 34
+- $( c : \mathsf{Fin} \thinspace R \to \mathbb{C} \mathbf{N1} [ p ] )$
 
-~~~lean
-theorem adjoint_operator_crossedHom {Φ : W →ₗ[ℂ_[p]] (F → ℂ_[p])} (hΦ : Φ ∈ CrossedHomsToDual p W) : Crs W (adT T W hW.st Φ) := by
-~~~
+Here $\mathbf{N1}$ denotes `_`, $\mathbf{N2}$ denotes `CrossedHomsToDual`.
+
+The conclusion is
+
+$$
+\exists \Phi \in \mathbf{N2} \thinspace p \thinspace W , \forall ( m : W ) \thinspace ( r : \mathsf{Fin} \thinspace R ) \thinspace ( w : F ) , \Phi \thinspace m \thinspace ( w \cdot s \thinspace r ) - \Phi \thinspace m \thinspace w = c \thinspace r \cdot ( m : F \to \mathbb{C} \mathbf{N1} [ p ] ) \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_crossedHom_prescribed_difference
+    (c : Fin R → ℂ_[p]) :
+    ∃ Φ ∈ CrossedHomsToDual p W, ∀ (m : W) (r : Fin R) (w : F), Φ m (w * s r) - Φ m w = c r * (m : F → ℂ_[p]) w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Derivative"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>FirstOrderJets.CrossedHomomorphisms.Main"]
+    m2["Polynomial<br/>Differences.Main"]
+    m3["JetFunctionals"]
+    m4["IntegralEigenvalues"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>FirstOrderJets.CrossedHomomorphisms.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CrossedHomomorphisms.Derivative](Derivative.lean) · [CrossedHomomorphisms.Main](Main.lean) · [PolynomialDifferences.Main](../PolynomialDifferences/Main.lean) · [CuspsJetsWeights.JetFunctionals](../CuspsJetsWeights/JetFunctionals.lean) · [IntegralWeights.IntegralEigenvalues](../../AllJets/IntegralWeights/IntegralEigenvalues.lean) · [CrossedHomomorphisms.Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/FirstOrderJets/CrossedHomomorphisms/Main.lean)
 
 ## Files here
 
@@ -59,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 3 | [CrossedHomomorphisms/Main](Main.lean) → [CrossedHomomorphisms/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/FirstOrderJets/CrossedHomomorphisms/Main.lean) |
 | AllJets | 1 | [CrossedHomomorphisms/Main](Main.lean) → [IntegralWeights/IntegralEigenvalues](../../AllJets/IntegralWeights/IntegralEigenvalues.lean) |
 | InnerNilpotentPart | 1 | [CrossedHomomorphisms/Derivative](Derivative.lean) → [DerivativeBasics/LocalityProductRule](../../InnerNilpotentPart/DerivativeBasics/LocalityProductRule.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

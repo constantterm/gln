@@ -16,17 +16,54 @@ One exit from this directory is [ExactBaseChange](ExactBaseChange.lean), importe
 
 [StrongArtinGalois/ExactBaseChange](ExactBaseChange.lean) → [Assembly/ExactTransfer](../../../AllFields/EveryField/Assembly/ExactTransfer.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ExactBaseChange.lean](ExactBaseChange.lean#L70) at line 70
+## Statement of `rho_one`
 
-~~~lean
-theorem exB (hM : Main) (hB : Base) (hO : Ops) (hFG : FunGam) (hFS : FunSum) (h22 : ParameterEqOfGammaFactorEq) (hEx : ExactOf)
-~~~
+In this directory, [StrongArtinGalois.ArtinFamilySum](ArtinFamilySum.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StrongArtin.lean](StrongArtin.lean#L103) at line 103
+- $\lbrace F : \mathsf{Fld} \rbrace$
 
-~~~lean
-theorem sa_gal (hB : Base) (hWG : GaloisInducibilityHypothesis) (hBCG : InducibleGaloisBaseChange) (h52 : WeakInductionExists) (h41 : StrongArtinOfHypothesis) (F : Fld) [NumberField F]
-~~~
+- $\lbrace n : \mathbb{N} \rbrace$
+
+- $\lbrace \rho : \mathsf{AbsGaloisRat} \to \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace \mathbb{C} \rbrace$
+
+- $( h \rho : \mathsf{ArtinRep} \thinspace F \thinspace \rho )$
+
+The conclusion is
+
+$$
+\rho \thinspace 1 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rho_one
+    {F : Fld}
+    {n : ℕ}
+    {ρ : AbsGaloisRat → GL (Fin n) ℂ}
+    (hρ : ArtinRep F ρ) :
+    ρ 1 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TrivialInduction"]
+    m1["ArtinFamilySum"]
+    m2["ExactInduction"]
+    m3["Functional<br/>EquationTransfer"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[StrongArtinGalois.TrivialInduction](TrivialInduction.lean) · [StrongArtinGalois.ArtinFamilySum](ArtinFamilySum.lean) · [StrongArtinGalois.ExactInduction](ExactInduction.lean) · [StrongArtinGalois.FunctionalEquationTransfer](FunctionalEquationTransfer.lean)
 
 ## Files here
 
@@ -62,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunctions | 2 | [StrongArtinGalois/ExactInduction](ExactInduction.lean) → [DualFamilies/RankinSelbergUnitarity](../../LFunctions/DualFamilies/RankinSelbergUnitarity.lean) |
 | AllFields | 1 | [StrongArtinGalois/ExactBaseChange](ExactBaseChange.lean) → [Assembly/ExactTransfer](../../../AllFields/EveryField/Assembly/ExactTransfer.lean) |
 | InductionBaseChange | 1 | [StrongArtinGalois/Main](Main.lean) → [InductionBaseChange/Main](../InductionBaseChange/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

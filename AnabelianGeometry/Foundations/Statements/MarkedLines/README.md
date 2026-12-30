@@ -16,17 +16,54 @@ One exit from this directory is [BaseLine](BaseLine.lean), imported by [Valuatio
 
 [MarkedLines/BaseLine](BaseLine.lean) → [FrobeniusElements/Powers](../../Valuations/FrobeniusElements/Powers.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BaseLine.lean](BaseLine.lean#L13) at line 13
+## Statement of `den_iff_isDensePlaceSet`
 
-~~~lean
-def U0 : Prop := HSa fun p _ K _ _ n a o L A _ _ _ _ t s c => ∀ m, ∃ (y : _) (j : _), (⟨_, c, ⟨⊥, ∅⟩, s.comp (Subgroup.subtype _), m⟩ : AmbientTower₂ K).IsAdmissibleWithoutPlace ∧
-~~~
+In a related module on the import path, [MarkedCurves.GenusZero](../MarkedCurves/GenusZero.lean#L76) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PlaceReduction.lean](PlaceReduction.lean#L22) at line 22
+- $( p : \mathbb{N} )$
 
-~~~lean
-abbrev AdjoinOverConstants (T : Set (HE.Cl K)) : IntermediateField (kF (K := K) p) (HE.Cl K) := IntermediateField.adjoin _ (T ∪ (X.F : Set (HE.Cl K)))
-~~~
+- $( D : \mathsf{HE} . \mathsf{Datum} \thinspace K )$
+
+Here $\mathbf{N1}$ denotes `IsDensePlaceSet`.
+
+The conclusion is
+
+$$
+\mathsf{HE} . \mathsf{Den} \thinspace p \thinspace D \leftrightarrow \mathbf{N1} \thinspace p \thinspace D . \mathsf{PL}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem den_iff_isDensePlaceSet
+    (p : ℕ)
+    (D : HE.Datum K) :
+    HE.Den p D ↔ IsDensePlaceSet p D.PL
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GenusZero"]
+    m1["PlaceReduction"]
+    m2["LiftWithoutPlace"]
+    m3["Main"]
+    m4["Basic"]
+    m5["BaseLine"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m4 --> m1
+    m1 --> m5
+```
+
+[MarkedCurves.GenusZero](../MarkedCurves/GenusZero.lean) · [MarkedLines.PlaceReduction](PlaceReduction.lean) · [MarkedLines.LiftWithoutPlace](LiftWithoutPlace.lean) · [MarkedLines.Main](Main.lean) · [GenericTower.Basic](../../FundamentalGroups/GenericTower/Basic.lean) · [MarkedLines.BaseLine](BaseLine.lean)
 
 ## Files here
 
@@ -66,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 1 | [MarkedLines/PlaceReduction](PlaceReduction.lean) → [Ramification/Tame](../../Curves/Ramification/Tame.lean) |
 | Heights | 1 | [MarkedLines/PlaceReduction](PlaceReduction.lean) → [FunctionFields/Invariance](../../Heights/FunctionFields/Invariance.lean) |
 | Valuations | 1 | [MarkedLines/BaseLine](BaseLine.lean) → [FrobeniusElements/Powers](../../Valuations/FrobeniusElements/Powers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

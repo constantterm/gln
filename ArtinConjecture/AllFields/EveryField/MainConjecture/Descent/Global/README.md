@@ -16,17 +16,49 @@ One exit from this directory is [Lift](Lift.lean), imported by [MainConjecture/D
 
 [Global/Lift](Lift.lean) → [Descent/Global](../Global.lean) → … 12 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Lift.lean](Lift.lean#L55) at line 55
+## Statement of `exists_qPlace_eq_place`
 
-~~~lean
-theorem single {k} (t : SolubleTowers.PrimeCyclicTowerLe k K L) {A : AutomorphicTensorProduct.Isob K} (u : AutomorphicTensorProduct.Unit A) {τ : AutomorphicRepresentationsGL.Cusp L (Fin (n + 1))} (h : ∀…
-~~~
+In this directory, [Global.Local](Local.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Local.lean](Local.lean#L149) at line 149
+- $( v : \mathbf{N1} . \mathsf{Pl} \thinspace K )$
 
-~~~lean
-theorem satAt_of_tr (off : P.char ≠ p) (fl : Flat (π.par (WeilDeligneTheory.ptV K (pl K P))))
-~~~
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+\exists P , v = \mathsf{pl} \thinspace K \thinspace P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_qPlace_eq_place
+    (v : RamanujanSelberg.Pl K) :
+    ∃ P, v = pl K P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Local"]
+    m2["CharactersAndRanks"]
+    m3["DegreeZero"]
+    m4["Global"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Descent.Defs](../Defs.lean) · [Global.Local](Local.lean) · [LocalParameters.CharactersAndRanks](../../../../Lifts/TameLevel/LocalParameters/CharactersAndRanks.lean) · [Descent.DegreeZero](../../../../../AllFieldsProofs/AutomorphicForms/Descent/DegreeZero.lean) · [Descent.Global](../Global.lean)
 
 ## Files here
 
@@ -55,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Global.lean | 2 | [Global/Lift](Lift.lean) → [Descent/Global](../Global.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

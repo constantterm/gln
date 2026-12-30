@@ -16,17 +16,49 @@ One exit from this directory is [UniformForm](UniformForm.lean), imported by [Ex
 
 [LubinTate/UniformForm](UniformForm.lean) → [Reciprocity/OneLegForms](../Reciprocity/OneLegForms.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [UniformForm.lean](UniformForm.lean#L39) at line 39
+## Statement of `solve`
 
-~~~lean
-theorem exists_oneLeg (A : Ab K 𝒢) (z : P.Roots p) (hL : L.IsStd U) (hb : ∃ v, L.IsBase (fun _ => emb K 1) v) :
-~~~
+In this directory, [LubinTate.ArtinSchreierBlochKato](ArtinSchreierBlochKato.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ArtinSchreierBlochKato.lean](ArtinSchreierBlochKato.lean#L189) at line 189
+- $( a \thinspace y : \mathsf{Ainf} \thinspace p )$
 
-~~~lean
-theorem exists_artinSchreier_blochKato_element (n : ℕ) (y : Ainf p) : ∃ b ∈ P.BcrisFrobeniusInvariants p, ∃ u, dD p (aD p (xi0 p ^ n)) * (b - dD p u) = dD p (aD p (p ^ n • y)) ∧
-~~~
+The conclusion is
+
+$$
+\exists V , \varphi A \thinspace V - a \cdot V = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem solve
+    (a y : Ainf p) :
+    ∃ V, φA V - a * V = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ArtinSchreierForm"]
+    m1["ArtinSchreierBlochKato"]
+    m2["Frobenius<br/>InvariantPeriods"]
+    m3["FrobeniusOnPeriodRings"]
+    m4["BlochKatoPolarPart"]
+    m5["Correspondence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LubinTate.ArtinSchreierForm](ArtinSchreierForm.lean) · [LubinTate.ArtinSchreierBlochKato](ArtinSchreierBlochKato.lean) · [PadicPeriods.FrobeniusInvariantPeriods](../../../PadicPeriods/FrobeniusInvariantPeriods.lean) · [CrystallineFrobenius.FrobeniusOnPeriodRings](../../../../../Reciprocity/RegularWeight/PadicHodgeTheory/CrystallineFrobenius/FrobeniusOnPeriodRings.lean) · [LubinTate.BlochKatoPolarPart](BlochKatoPolarPart.lean) · [PeriodRings.Correspondence](../../../LinearMethod/Characters/PeriodRings/Correspondence.lean)
 
 ## Files here
 
@@ -78,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFieldsProofs | 1 | [LubinTate/Conjugation](Conjugation.lean) → [RamifiedEmbeddingCount/TeichmullerDigitResidueDegree](../../../../AllFieldsProofs/PotentialDiagonalizability/RamifiedEmbeddingCount/TeichmullerDigitResidueDegree.lean) |
 | Reciprocity | 1 | [LubinTate/UniformForm](UniformForm.lean) → [Reciprocity/OneLegForms](../Reciprocity/OneLegForms.lean) |
 | Zeta | 1 | [LubinTate/Conjugation](Conjugation.lean) → [LubinTateCovers/UnramifiedCover](../../Zeta/FlippedTypes/LubinTateCovers/UnramifiedCover.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

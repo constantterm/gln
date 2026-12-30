@@ -16,17 +16,48 @@ One exit from this directory is [Defs](Defs.lean), imported by [LefschetzCongrue
 
 [SmithTheory/Defs](Defs.lean) → [Lefschetz/SmithTheorem](../../../AllFields/BaseChange/LefschetzCongruence/Lefschetz/SmithTheorem.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L27) at line 27
+## Statement of `exactAt_iff_subsingleton`
 
-~~~lean
-structure Decomp (p : ℕ) (M : SimplicialObject (ModuleCat.{0} κ)) (g : M ⟶ M)
-~~~
+In this directory, [SmithTheory.Counting](Counting.lean#L67) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Counting.lean](Counting.lean#L122) at line 122
+- $( C : \mathsf{ChainComplex} \thinspace ( \mathsf{ModuleCat} . \lbrace 0 \rbrace \thinspace \kappa ) \thinspace \mathbb{N} )$
 
-~~~lean
-theorem SmithPair.acyclic {C D : ChainComplex (ModuleCat.{0} κ) ℕ} (h : SmithPair C D) (hC : C.Acyclic) : D.Acyclic := by
-~~~
+- $( n : \mathbb{N} )$
+
+The conclusion is
+
+$$
+C . \mathsf{ExactAt} \thinspace n \leftrightarrow \mathsf{Subsingleton} \thinspace ( C . \mathsf{homology} \thinspace n )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exactAt_iff_subsingleton
+    (C : ChainComplex (ModuleCat.{0} κ) ℕ)
+    (n : ℕ) :
+    C.ExactAt n ↔ Subsingleton (C.homology n)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Counting"]
+    m2["SmithTheorem"]
+    m3["FullerFixedLoci"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SmithTheory.Defs](Defs.lean) · [SmithTheory.Counting](Counting.lean) · [Lefschetz.SmithTheorem](../../../AllFields/BaseChange/LefschetzCongruence/Lefschetz/SmithTheorem.lean) · [Lefschetz.FullerFixedLoci](../../../AllFields/BaseChange/LefschetzCongruence/Lefschetz/FullerFixedLoci.lean)
 
 ## Files here
 
@@ -58,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 7 | [SmithTheory/Counting](Counting.lean) → [Lefschetz/SmithTheorem](../../../AllFields/BaseChange/LefschetzCongruence/Lefschetz/SmithTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Cube
 
 [Centre/Main](Main.lean) → [Cube/Main](../Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L122) at line 122
+## Statement of `mem_lift_top`
 
-~~~lean
-theorem _root_.GaussianFoundations.Cube.Volumes.fibre (G : Volumes s Φ v C D) (hc : Φ.Covers v) (hD : 0 < D) : Nonempty (Fibre s Φ v C D) := by
-~~~
+In this directory, [Centre.Layer](Layer.lean#L108) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Layer.lean](Layer.lean#L133) at line 133
+- $\lbrace x : \iota \to V \rbrace$
 
-~~~lean
-theorem lift_map (f : Matrix κ ι R) : l.lift (X.map (act f)) = (l.lift X).map (act f) ⊔ l.lift ⊥ := by
-~~~
+The conclusion is
+
+$$
+x \in l . \mathsf{lift} \thinspace \top \leftrightarrow \forall i , x \thinspace i \in l . M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_lift_top
+    {x : ι → V} :
+    x ∈ l.lift ⊤ ↔ ∀ i, x i ∈ l.M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Completeness"]
+    m1["Layer"]
+    m2["RingAction"]
+    m3["Main"]
+    m4["LayersShortSubspaces"]
+    m5["ModuleLimit"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Ultralimits.Completeness](../../Ultralimits/Completeness.lean) · [Centre.Layer](Layer.lean) · [Cube.RingAction](../RingAction.lean) · [Centre.Main](Main.lean) · [NeutralFlag.LayersShortSubspaces](../../../MaassForms/HardSubspace/NeutralFlag/LayersShortSubspaces.lean) · [NeutralFlag.ModuleLimit](../../../MaassForms/HardSubspace/NeutralFlag/ModuleLimit.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | MaassForms | 7 | [Centre/ViewFromLattice](ViewFromLattice.lean) → [NeutralFlag/NearestCopiesFibre](../../../MaassForms/HardSubspace/NeutralFlag/NearestCopiesFibre.lean) |
 | Main.lean | 1 | [Centre/Main](Main.lean) → [Cube/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

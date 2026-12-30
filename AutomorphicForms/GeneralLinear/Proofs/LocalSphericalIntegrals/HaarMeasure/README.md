@@ -16,17 +16,49 @@ One exit from this directory is [Scaling](Scaling.lean), imported by [GodementJa
 
 [HaarMeasure/Scaling](Scaling.lean) → [LocalTestFunctions/FinitePlace](../../GodementJacquet/LocalTestFunctions/FinitePlace.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Scaling.lean](Scaling.lean#L101) at line 101
+## Statement of `proper`
 
-~~~lean
-theorem scal (hq : 1 < q v) (μ : Measure (kv v)) [μ.IsAddHaarMeasure] [μ.Regular] (c : (kv v)ˣ) :
-~~~
+In this directory, [HaarMeasure.Preservation](Preservation.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L10) at line 10
+- $( \mathsf{hq} : 1 \lt q \thinspace v )$
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → AdelicAnalysis.St_bas → LocalSphericalIntegrals.LocalHaarMeasureProperties := by
-~~~
+The conclusion is
+
+$$
+\mathsf{ProperSpace} \thinspace ( \mathsf{kv} \thinspace v )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem proper
+    (hq : 1 < q v) :
+    ProperSpace (kv v)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Preservation"]
+    m2["LocallyCompact"]
+    m3["FinitePlaceNets"]
+    m4["Scaling"]
+    m5["SquareZeroUnipotents"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalSphericalIntegrals.Statement](../../../LocalSphericalIntegrals/Statement.lean) · [HaarMeasure.Preservation](Preservation.lean) · [Adeles.LocallyCompact](../../AdelicAnalysis/Adeles/LocallyCompact.lean) · [NeighbourhoodVolume.FinitePlaceNets](../../ReductionTheory/NeighbourhoodVolume/FinitePlaceNets.lean) · [HaarMeasure.Scaling](Scaling.lean) · [SupportCutting.SquareZeroUnipotents](../../LocalZetaFunction/SupportCutting/SquareZeroUnipotents.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GodementJacquet | 1 | [HaarMeasure/Scaling](Scaling.lean) → [LocalTestFunctions/FinitePlace](../../GodementJacquet/LocalTestFunctions/FinitePlace.lean) |
 | MatrixZetaIntegrals | 1 | [HaarMeasure/Scaling](Scaling.lean) → [HermiteNormalForm/ResidueRepresentatives](../../MatrixZetaIntegrals/HermiteNormalForm/ResidueRepresentatives.lean) |
 | SphericalZetaIntegral | 1 | [HaarMeasure/Main](Main.lean) → [Tamagawa/CosetSums](../../SphericalZetaIntegral/Tamagawa/CosetSums.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

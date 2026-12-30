@@ -16,17 +16,52 @@ One exit from this directory is [TorsionTranslationMultiplication](TorsionTransl
 
 [RiemannForm/TorsionTranslationMultiplication](TorsionTranslationMultiplication.lean) → [WeilPairing/Pullback](../../../../../Results/Clauses/AbelianVarieties/WeilPairing/Pullback.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TorsionTranslationMultiplication.lean](TorsionTranslationMultiplication.lean#L55) at line 55
+## Statement of `hasSec_iff_exists_ne_zero`
 
-~~~lean
-theorem AlgebraicGeometry.RiemannForm.translation_comp_schemeNsmul_of_nsmul_eq_zero
-~~~
+In this directory, [RiemannForm.TranslationStabilizerClosed](TranslationStabilizerClosed.lean#L101) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LevelPairingUnique.lean](LevelPairingUnique.lean#L161) at line 161
+- $\lbrace X : \mathsf{Scheme} . \lbrace 0 \rbrace \rbrace$
 
-~~~lean
-theorem AlgebraicGeometry.RiemannForm.existsUnique_isLevelPairingValue
-~~~
+- $( M : X . \mathsf{Modules} )$
+
+The conclusion is
+
+$$
+\mathsf{HasSec} \thinspace M \leftrightarrow \exists n : \Gamma ( M , \top ) , n \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hasSec_iff_exists_ne_zero
+    {X : Scheme.{0}}
+    (M : X.Modules) :
+    HasSec M ↔ ∃ n : Γ(M, ⊤), n ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RelativePicardZero"]
+    m1["Translation<br/>StabilizerClosed"]
+    m2["Functor"]
+    m3["OpenCommand"]
+    m4["Translation<br/>InvarianceFromTorsion"]
+    m5["TranslationStabilizer<br/>FiniteTorsion"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GoodReductionJacobian.RelativePicardZero](../../../Definitions/GoodReductionJacobian/RelativePicardZero.lean) · [RiemannForm.TranslationStabilizerClosed](TranslationStabilizerClosed.lean) · [RelativePicard.Functor](../../../Definitions/RelativePicard/Functor.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [RiemannForm.TranslationInvarianceFromTorsion](TranslationInvarianceFromTorsion.lean) · [RiemannForm.TranslationStabilizerFiniteTorsion](TranslationStabilizerFiniteTorsion.lean)
 
 ## Files here
 
@@ -80,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Results | 10 | [RiemannForm/ConstantScalarPullback](ConstantScalarPullback.lean) → [WeilPairing/Pullback](../../../../../Results/Clauses/AbelianVarieties/WeilPairing/Pullback.lean) |
 | ThetaGroup | 10 | [RiemannForm/ConstantScalarPullback](ConstantScalarPullback.lean) → [ThetaGroup/RiemannCentralKernel](../ThetaGroup/RiemannCentralKernel.lean) |
 | MumfordBundle | 2 | [RiemannForm/ConstantScalarTensor](ConstantScalarTensor.lean) → [MumfordBundle/SquareRootIsMumfordBundle](../MumfordBundle/SquareRootIsMumfordBundle.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

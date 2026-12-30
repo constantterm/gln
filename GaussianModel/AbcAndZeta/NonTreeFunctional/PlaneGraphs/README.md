@@ -16,17 +16,45 @@ One exit from this directory is [PlanarityCertificate](PlanarityCertificate.lean
 
 [PlaneGraphs/PlanarityCertificate](PlanarityCertificate.lean) → [VertexReduction/PatchReplacement](../VertexReduction/PatchReplacement.lean) → … 21 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PlanarityCertificate.lean](PlanarityCertificate.lean#L339) at line 339
+## Statement of `exists_mem_iff`
 
-~~~lean
-theorem FormsDiscs.exists_rotation_isUniqueCertificate (h : FormsDiscs M) :
-~~~
+In this directory, [PlaneGraphs.Substitution](Substitution.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Discs.lean](Discs.lean#L111) at line 111
+- $\lbrace d \rbrace$
 
-~~~lean
-theorem formsDiscs_legDarts : FormsDiscs fun _ : Unit => legDarts Empty (e + 1) where
-~~~
+The conclusion is
+
+$$
+( \exists v , d \in \Gamma . \mathsf{darts} \thinspace v ) \leftrightarrow ( d . 1 . \mathsf{isLeft} \to d . 2 = \mathsf{false} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_iff
+    {d} :
+    (∃ v, d ∈ Γ.darts v) ↔ (d.1.isLeft → d.2 = false)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Discs"]
+    m1["Substitution"]
+    m2["Gluing"]
+    m3["PlanarTensorNetwork"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[PlaneGraphs.Discs](Discs.lean) · [PlaneGraphs.Substitution](Substitution.lean) · [VertexModels.Gluing](../VertexModels/Gluing.lean) · [Uncrossing.PlanarTensorNetwork](../Uncrossing/PlanarTensorNetwork.lean)
 
 ## Files here
 
@@ -55,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | VertexModels | 2 | [PlaneGraphs/Substitution](Substitution.lean) → [VertexModels/Gluing](../VertexModels/Gluing.lean) |
 | Uncrossing | 1 | [PlaneGraphs/Substitution](Substitution.lean) → [Uncrossing/PlanarTensorNetwork](../Uncrossing/PlanarTensorNetwork.lean) |
 | VertexReduction | 1 | [PlaneGraphs/PlanarityCertificate](PlanarityCertificate.lean) → [VertexReduction/PatchReplacement](../VertexReduction/PatchReplacement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

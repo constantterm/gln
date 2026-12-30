@@ -16,17 +16,53 @@ One exit from this directory is [Places](Places.lean), imported by [ShtukaSquare
 
 [Curves/Places](Places.lean) → [Equation/Lines](../Equation/Lines.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Places.lean](Places.lean#L49) at line 49
+## Statement of `exists_shape`
 
-~~~lean
-theorem ae_isChainOf (inv : ∀ i (σ : Exponent n), disc ((h i).ρ (Chain.shrink 2 σ.val)) ((h i).ρ σ) = 0) : ∃ G : S.Index → Exponent n → ℝ,
-~~~
+In this directory, [Curves.BoundedShape](BoundedShape.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Composition.lean](Composition.lean#L94) at line 94
+- $( p : 0 \lt \alpha . \mathsf{mass} )$
 
-~~~lean
-theorem Full.compose (h : J.Full η (1 / 4) M B) (hM : 0 ≤ M) (l : J.Large J' η r Λ) (l' : J.Large J'' η r Λ') (d : Disjoint J'.frame.sites J''.frame.sites)
-~~~
+- $( q : 0 \lt \delta )$
+
+- $( l : \delta \le 1 / 2 )$
+
+The conclusion is
+
+$$
+\exists C \gt 0 , \mathsf{Nonempty} \thinspace ( \mathsf{Shape} \thinspace \alpha \thinspace \delta \thinspace C )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_shape
+    (p : 0 < α.mass)
+    (q : 0 < δ)
+    (l : δ ≤ 1 / 2) :
+    ∃ C > 0, Nonempty (Shape α δ C)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Volumes"]
+    m1["BoundedShape"]
+    m2["Schwarz"]
+    m3["Liouville"]
+    m4["ThinProfiles"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Curves.Volumes](Volumes.lean) · [Curves.BoundedShape](BoundedShape.lean) · [Curves.Schwarz](Schwarz.lean) · [Curves.Liouville](Liouville.lean) · [SoundFrames.ThinProfiles](../SoundFrames/ThinProfiles.lean)
 
 ## Files here
 
@@ -71,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Equation | 7 | [Curves/Places](Places.lean) → [Equation/Lines](../Equation/Lines.lean) |
 | Jets | 2 | [Curves/Volumes](Volumes.lean) → [Jets/Main](../Jets/Main.lean) |
 | SoundFrames | 1 | [Curves/Volumes](Volumes.lean) → [SoundFrames/ThinProfiles](../SoundFrames/ThinProfiles.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

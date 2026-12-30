@@ -16,17 +16,52 @@ One exit from this directory is [Adic](Adic.lean), imported by [ForMathlib/Laure
 
 [PowerSeries/Adic](Adic.lean) → [LaurentSeries/Convergent](../LaurentSeries/Convergent.lean) → … 9 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [Adic.lean](Adic.lean#L151) at line 151
+## Statement of `mem_idealOfVars_iff`
 
-~~~lean
-theorem eq_zero_of_pderiv_mem_span [Finite σ] [IsAddTorsionFree A] {ι : Type*}
-~~~
+In this directory, [PowerSeries.Adic](Adic.lean#L73) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Majorant.lean](Majorant.lean#L82) at line 82
+- $[ \mathsf{Finite} \thinspace \sigma ]$
 
-~~~lean
-theorem SizeLE.exists_inverse (hf : SizeLE r f a) (zero : constantCoeff f = 0) (lt : a < 1) :
-~~~
+- $\lbrace f : \mathsf{MvPowerSeries} \thinspace \sigma \thinspace A \rbrace$
+
+The conclusion is
+
+$$
+f \in \mathsf{idealOfVars} \thinspace \sigma \thinspace A \leftrightarrow \mathsf{constantCoeff} \thinspace f = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_idealOfVars_iff
+    [Finite σ]
+    {f : MvPowerSeries σ A} :
+    f ∈ idealOfVars σ A ↔ constantCoeff f = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Adic"]
+    m2["MemLp"]
+    m3["Exponential"]
+    m4["Convergent"]
+    m5["Lifting"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[PowerSeries.Basic](Basic.lean) · [PowerSeries.Adic](Adic.lean) · [Compatibility.MemLp](../Compatibility/MemLp.lean) · [PowerSeries.Exponential](Exponential.lean) · [LaurentSeries.Convergent](../LaurentSeries/Convergent.lean) · [Complete.Lifting](../CommutativeAlgebra/Complete/Lifting.lean)
 
 ## Files here
 
@@ -60,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CommutativeAlgebra | 1 | [PowerSeries/Adic](Adic.lean) → [Complete/Lifting](../CommutativeAlgebra/Complete/Lifting.lean) |
 | LaurentSeries | 1 | [PowerSeries/Adic](Adic.lean) → [LaurentSeries/Convergent](../LaurentSeries/Convergent.lean) |
 | Modular | 1 | [PowerSeries/PolarProduct](PolarProduct.lean) → [Forms/Specialization](../Modular/Forms/Specialization.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

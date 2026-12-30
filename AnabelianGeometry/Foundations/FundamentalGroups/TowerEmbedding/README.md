@@ -16,17 +16,60 @@ One exit from this directory is [LinearDisjointness](LinearDisjointness.lean), i
 
 [TowerEmbedding/LinearDisjointness](LinearDisjointness.lean) → [ConstantExtension/LinearDisjointness](../../Curves/ConstantExtension/LinearDisjointness.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LinearDisjointness.lean](LinearDisjointness.lean#L43) at line 43
+## Statement of `valuation_lt_one_iff_eq_zero_or_mem_and_inv_not_mem`
 
-~~~lean
-theorem linearIndependent_embedding_of_isSeparable (hSet : RankOneOverPlace) (hC : ConstantCurveGaussReduction) {k L A F AA : Type} [Field k]
-~~~
+In this directory, [TowerEmbedding.CompositumUnramified](CompositumUnramified.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L11) at line 11
+- $\lbrace X : \mathsf{Type} \rbrace$
 
-~~~lean
-def EmbeddedLayerUnramified : Prop :=
-~~~
+- $[ \mathsf{Field} \thinspace X ]$
+
+- $( V : \mathbf{N1} \thinspace X )$
+
+- $( x : X )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+V . \mathsf{valuation} \thinspace x \lt 1 \leftrightarrow x = 0 \lor ( x \in V \land x^{-1} \notin V )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_lt_one_iff_eq_zero_or_mem_and_inv_not_mem
+    {X : Type}
+    [Field X]
+    (V : ValuationSubring X)
+    (x : X) :
+    V.valuation x < 1 ↔ x = 0 ∨ (x ∈ V ∧ x⁻¹ ∉ V)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConstantCurveClosed"]
+    m1["CompositumUnramified"]
+    m2["AdjoinAutomorphism<br/>Extensionality"]
+    m3["AutomorphismRestriction"]
+    m4["UnramifiedLayer"]
+    m5["ValuationOffFiniteSet"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TowerEmbedding.ConstantCurveClosed](ConstantCurveClosed.lean) · [TowerEmbedding.CompositumUnramified](CompositumUnramified.lean) · [TowerEmbedding.AdjoinAutomorphismExtensionality](AdjoinAutomorphismExtensionality.lean) · [TowerEmbedding.AutomorphismRestriction](AutomorphismRestriction.lean) · [TowerEmbedding.UnramifiedLayer](UnramifiedLayer.lean) · [TowerEmbedding.ValuationOffFiniteSet](ValuationOffFiniteSet.lean)
 
 ## Files here
 
@@ -85,5 +128,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [TowerEmbedding/Main](Main.lean) → [GoodReduction/PointPushing](../../Assembly/GoodReduction/PointPushing.lean) |
 | Curves | 1 | [TowerEmbedding/LinearDisjointness](LinearDisjointness.lean) → [ConstantExtension/LinearDisjointness](../../Curves/ConstantExtension/LinearDisjointness.lean) |
 | TowerBaseChange | 1 | [TowerEmbedding/IndependenceFromTensorInjectivity](IndependenceFromTensorInjectivity.lean) → [TowerBaseChange/AutomorphismExtension](../TowerBaseChange/AutomorphismExtension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

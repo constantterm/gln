@@ -16,17 +16,54 @@ One exit from this directory is [TermsToOneIndex](TermsToOneIndex.lean), importe
 
 [PhiModules/TermsToOneIndex](TermsToOneIndex.lean) → [DeRhamClasses/SplittingModule](../DeRhamClasses/SplittingModule.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TermsToOneIndex.lean](TermsToOneIndex.lean#L1145) at line 1145
+## Statement of `small_iff_memAinfPowAddXiPow`
 
-~~~lean
-theorem curveLT : PhiModuleTheory.I.LubinTatePeriodExists p := lt0 p (tTilt p) (bundleAll p)
-~~~
+In this directory, [PhiModules.PositiveSlopeEigenvectors](PositiveSlopeEigenvectors.lean#L239) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PadicFiltrationLimits.lean](PadicFiltrationLimits.lean#L736) at line 736
+- $\lbrace \kappa \thinspace m : \mathbb{N} \rbrace$
 
-~~~lean
-theorem coordinateExtension_holds : T.CoordinateExtension p F := fun _ _ _ _ E _ _ _ _ _ hw =>
-~~~
+- $\lbrace y : \mathsf{BdRPlus} \thinspace p \rbrace$
+
+Here $\mathbf{N1}$ denotes `MemAinfPowAddXiPow`.
+
+The conclusion is
+
+$$
+\mathsf{SmP} \thinspace \kappa \thinspace m \thinspace y \leftrightarrow \mathbf{N1} \thinspace \kappa \thinspace m \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem small_iff_memAinfPowAddXiPow
+    {κ m : ℕ}
+    {y : BdRPlus p} :
+    SmP κ m y ↔ MemAinfPowAddXiPow κ m y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AbstractAnnuli"]
+    m1["PositiveSlope<br/>Eigenvectors"]
+    m2["DeRhamCoefficients"]
+    m3["MaxToDeRham"]
+    m4["TermsToOneIndex"]
+    m5["LatticeModification"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PhiModules.AbstractAnnuli](AbstractAnnuli.lean) · [PhiModules.PositiveSlopeEigenvectors](PositiveSlopeEigenvectors.lean) · [PeriodRings.DeRhamCoefficients](../../../../Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/DeRhamCoefficients.lean) · [PeriodRings.MaxToDeRham](../../../../Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/MaxToDeRham.lean) · [PhiModules.TermsToOneIndex](TermsToOneIndex.lean) · [PhiModules.LatticeModification](LatticeModification.lean)
 
 ## Files here
 
@@ -68,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeRhamClasses | 1 | [PhiModules/TermsToOneIndex](TermsToOneIndex.lean) → [DeRhamClasses/SplittingModule](../DeRhamClasses/SplittingModule.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [IntegerRing](IntegerRing.lean), imported by [Ga
 
 [LubinTate/IntegerRing](IntegerRing.lean) → [Patching/RamifiedCharacter](../../GaloisRepresentations/Patching/RamifiedCharacter.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IntegerRing.lean](IntegerRing.lean#L107) at line 107
+## Statement of `unit_iff`
 
-~~~lean
-theorem ltInj : T.LubinTateTorsionPoints := fun l _ x τ π a b c d t n h hπ ht hc hd _ _ => by
-~~~
+In this directory, [LubinTate.IntegerRing](IntegerRing.lean#L16) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FundamentalLemma.lean](FundamentalLemma.lean#L936) at line 936
+- $\lbrace r : O \thinspace x \rbrace$
 
-~~~lean
-lemma Tow.comm (L : LR π q) (r : Fin q → R) (hr : ∀ i j, π ∣ r i - r j → i = j) (h : Tow (ι π) q t)
-~~~
+The conclusion is
+
+$$
+\mathsf{IsUnit} \thinspace r \leftrightarrow \mathsf{Valued} . v \thinspace ( \mathsf{inO} \thinspace x \thinspace r ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma unit_iff
+    {r : O x} :
+    IsUnit r ↔ Valued.v (inO x r) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FundamentalLemma"]
+    m1["IntegerRing"]
+    m2["HodgeTateCharacters"]
+    m3["Statement"]
+    m4["RamifiedCharacter"]
+    m5["CharacterPeriods"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LubinTate.FundamentalLemma](FundamentalLemma.lean) · [LubinTate.IntegerRing](IntegerRing.lean) · [AlgebraicCharacters.HodgeTateCharacters](../AlgebraicCharacters/HodgeTateCharacters.lean) · [EpsilonFactors.Statement](../../LFunctions/EpsilonFactors/Statement.lean) · [Patching.RamifiedCharacter](../../GaloisRepresentations/Patching/RamifiedCharacter.lean) · [LocallyAlgebraic.CharacterPeriods](../LocallyAlgebraic/CharacterPeriods.lean)
 
 ## Files here
 
@@ -57,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NumberFields | 1 | [LubinTate/IntegerRing](IntegerRing.lean) → [BiquadraticExtensions/ImaginaryQuadraticFields](../../NumberFields/BiquadraticExtensions/ImaginaryQuadraticFields.lean) |
 | PadicGroups | 1 | [LubinTate/IntegerRing](IntegerRing.lean) → [LocalLanglands/GlobalInducedFamily](../../PadicGroups/LocalLanglands/GlobalInducedFamily.lean) |
 | Parts | 1 | [LubinTate/IntegerRing](IntegerRing.lean) → [Parts/Part02](../../Parts/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,50 @@ One exit from this directory is [ArbitraryFrame](ArbitraryFrame.lean), imported 
 
 [SpanningPoints/ArbitraryFrame](ArbitraryFrame.lean) → [RegularPoints/Dictionary](../../../AllFields/EveryField/PatchedComplexes/RegularPoints/Dictionary.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ArbitraryFrame.lean](ArbitraryFrame.lean#L493) at line 493
+## Statement of `exists_side`
 
-~~~lean
-theorem zeta'_spots (h0 : I0 n b S ≤ z.ker) (dp : S.IsDeep) (hF : F.F1) (hS : S.Full) (hs : z.pt.Spans) (j : Fin n)
-~~~
+In this directory, [SpanningPoints.ArbitraryFrame](ArbitraryFrame.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( F : \mathsf{Fld} \thinspace E )$
+
+- $( \mathsf{side} : \mathsf{Bool} )$
+
+The conclusion is
+
+$$
+\exists v : F . \mathsf{Prime} , \mathsf{Wild} \thinspace v \land \mathsf{up} \thinspace v = \mathsf{side}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_side
+    (F : Fld E)
+    (side : Bool) :
+    ∃ v : F.Prime, Wild v ∧ up v = side
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PointsAndPrimes"]
+    m1["ArbitraryFrame"]
+    m2["Dictionary"]
+    m3["Main"]
+    m4["InitialPoints"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[GaloisPoints.PointsAndPrimes](../../../AllFields/GaloisPoints/PointsAndPrimes.lean) · [SpanningPoints.ArbitraryFrame](ArbitraryFrame.lean) · [RegularPoints.Dictionary](../../../AllFields/EveryField/PatchedComplexes/RegularPoints/Dictionary.lean) · [RegularPoints.Main](../../../AllFields/EveryField/PatchedComplexes/RegularPoints/Main.lean) · [GaloisPoints.InitialPoints](../../../AllFields/GaloisPoints/InitialPoints.lean)
 
 ## Files here
 
@@ -45,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [SpanningPoints/ArbitraryFrame](ArbitraryFrame.lean) → [RegularPoints/Dictionary](../../../AllFields/EveryField/PatchedComplexes/RegularPoints/Dictionary.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [SymplecticBasis](SymplecticBasis.lean), importe
 
 [IntegralFrames/SymplecticBasis](SymplecticBasis.lean) → [SiegelSpace/RationalReductionCred](../../ModuliSpaces/SiegelSpace/RationalReductionCred.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SymplecticBasis.lean](SymplecticBasis.lean#L117) at line 117
+## Statement of `intToRatMatrix_mul₂`
 
-~~~lean
-theorem exists_symplectic_basis (g : ℕ) : ∃ C : ℕ, ∀ (E v : Mat ℤ (g + g)) (H : ℝ), Eᵀ = -E →
-~~~
+In this directory, [IntegralFrames.LatticeBasisTensors](LatticeBasisTensors.lean#L68) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MinkowskiShortFrame.lean](MinkowskiShortFrame.lean#L202) at line 202
+- $( A \thinspace B : \mathsf{Mat} \thinspace \mathbb{Z} \thinspace n )$
 
-~~~lean
-theorem exists_short_frame (n : ℕ) : ∃ C : ℝ, ∀ (k : Mat ℝ n) (y : ℝ), |k.det| = 1 → 1 ≤ y →
-~~~
+The conclusion is
+
+$$
+\mathsf{zq} \thinspace ( A \cdot B ) = \mathsf{zq} \thinspace A \cdot \mathsf{zq} \thinspace B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem intToRatMatrix_mul₂
+    (A B : Mat ℤ n) :
+    zq (A * B) = zq A * zq B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SymplecticBasis"]
+    m1["LatticeBasisTensors"]
+    m2["ConjugateLatticeForm"]
+    m3["ConjugateTensors"]
+    m4["RationalReductionCred"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[IntegralFrames.SymplecticBasis](SymplecticBasis.lean) · [IntegralFrames.LatticeBasisTensors](LatticeBasisTensors.lean) · [IntegralFrames.ConjugateLatticeForm](ConjugateLatticeForm.lean) · [TateTensors.ConjugateTensors](../../GaloisRepresentations/TateTensors/ConjugateTensors.lean) · [SiegelSpace.RationalReductionCred](../../ModuliSpaces/SiegelSpace/RationalReductionCred.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ModuliSpaces | 4 | [IntegralFrames/MinkowskiShortFrame](MinkowskiShortFrame.lean) → [SiegelSpace/RationalReductionCred](../../ModuliSpaces/SiegelSpace/RationalReductionCred.lean) |
 | GaloisRepresentations | 1 | [IntegralFrames/ConjugateLatticeForm](ConjugateLatticeForm.lean) → [TateTensors/ConjugateTensors](../../GaloisRepresentations/TateTensors/ConjugateTensors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

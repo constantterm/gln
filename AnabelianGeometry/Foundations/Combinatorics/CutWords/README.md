@@ -16,17 +16,56 @@ One exit from this directory is [BoundFromOneStream](BoundFromOneStream.lean), i
 
 [CutWords/BoundFromOneStream](BoundFromOneStream.lean) → [WordOperators/ScalarBound](../../Lattices/WordOperators/ScalarBound.lean) → … 21 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BoundFromOneStream.lean](BoundFromOneStream.lean#L16) at line 16
+## Statement of `getD_mem`
 
-~~~lean
-theorem patternValuationBound_of_singleStream (hS : SingleStreamValuationBound) : PatternValuationBound := by
-~~~
+In this directory, [CutWords.ListLemmas](ListLemmas.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OneStreamBound.lean](OneStreamBound.lean#L24) at line 24
+- $( l : \mathsf{List} \thinspace \beta )$
 
-~~~lean
-theorem singleStreamValuationBound_of_model (hR : Hzk.R1c) : SingleStreamValuationBound := by
-~~~
+- $( \mathsf{dflt} : \beta )$
+
+- $( x : \mathbb{N} )$
+
+- $( \mathsf{hx} : x \lt l . \mathsf{length} )$
+
+The conclusion is
+
+$$
+l . \mathsf{getD} \thinspace x \thinspace \mathsf{dflt} \in l
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem getD_mem
+    (l : List β)
+    (dflt : β)
+    (x : ℕ)
+    (hx : x < l.length) :
+    l.getD x dflt ∈ l
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PositionWords"]
+    m1["ListLemmas"]
+    m2["BlockLetters"]
+    m3["OneStreamBlock"]
+    m4["RegionValuationBound"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[CutWords.PositionWords](PositionWords.lean) · [CutWords.ListLemmas](ListLemmas.lean) · [CutWords.BlockLetters](BlockLetters.lean) · [CutWords.OneStreamBlock](OneStreamBlock.lean) · [CutWords.RegionValuationBound](RegionValuationBound.lean)
 
 ## Files here
 
@@ -73,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Lattices | 2 | [CutWords/BoundFromOneStream](BoundFromOneStream.lean) → [WordOperators/ScalarBound](../../Lattices/WordOperators/ScalarBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

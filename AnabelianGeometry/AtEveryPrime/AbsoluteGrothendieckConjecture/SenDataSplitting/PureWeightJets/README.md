@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [PureWeightJets/Main](Main.lean) → [SenDataSplitting/GaussFieldsAndJets](../GaussFieldsAndJets.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `pure_weight_jets_on_sigma_of_axFixedFields_atEveryPrime`
 
-~~~lean
-theorem pure_weight_jets_on_sigma_of_axFixedFields_atEveryPrime (hAx : GaussFieldAbelConverse.AxFixedFieldsTwistedInvariantsAtEveryPrime) : ThetaEigenvaluePureWeightOnSigmaAtEveryPrime p := by
-~~~
+In this directory, [PureWeightJets.Main](Main.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaloisSpanningFamily.lean](GaloisSpanningFamily.lean#L11) at line 11
+- $( \mathsf{hAx} : \mathbf{N1} . \mathbf{N2} )$
 
-~~~lean
-theorem galois_exists_pure_weight_family_spanning_jets_atEveryPrime (hp3 : 2 ≤ p) {d e R : ℕ} {act : OpenInertiaAction p (d + 1 + e)}
-~~~
+Here $\mathbf{N1}$ denotes `GaussFieldAbelConverse`, $\mathbf{N2}$ denotes `AxFixedFieldsTwistedInvariantsAtEveryPrime`, $\mathbf{N3}$ denotes `ThetaEigenvaluePureWeightOnSigmaAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N3} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pure_weight_jets_on_sigma_of_axFixedFields_atEveryPrime
+    (hAx : GaussFieldAbelConverse.AxFixedFieldsTwistedInvariantsAtEveryPrime) :
+    ThetaEigenvaluePureWeightOnSigmaAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisSpanningFamily"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>SenDataSplitting.PureWeightJets.Main"]
+    m2["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.SenDataSplitting.PureWeightJets.Main"]
+    m3["Statement"]
+    m4["GaussFieldsAndJets"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PureWeightJets.GaloisSpanningFamily](GaloisSpanningFamily.lean) · [PureWeightJets.Main](Main.lean) · [PureWeightJets.Main](../../../../AbsoluteGrothendieckConjecture/SenDataSplitting/PureWeightJets/Main.lean) · [GaussFieldsAbelConverse.Statement](../../GaussFieldsAbelConverse/Statement.lean) · [SenDataSplitting.GaussFieldsAndJets](../GaussFieldsAndJets.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DualityForm | 1 | [PureWeightJets/GaloisSpanningFamily](GaloisSpanningFamily.lean) → [DualityForm/HorizontalForm](../DualityForm/HorizontalForm.lean) |
 | EigensectionClasses | 1 | [PureWeightJets/GaloisSpanningFamily](GaloisSpanningFamily.lean) → [EigensectionClasses/ChangeOfSection](../EigensectionClasses/ChangeOfSection.lean) |
 | GaussFieldsAndJets.lean | 1 | [PureWeightJets/Main](Main.lean) → [SenDataSplitting/GaussFieldsAndJets](../GaussFieldsAndJets.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

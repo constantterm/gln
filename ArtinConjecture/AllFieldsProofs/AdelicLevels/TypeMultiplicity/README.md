@@ -16,17 +16,57 @@ One exit from this directory is [IsotypicVectors](IsotypicVectors.lean), importe
 
 [TypeMultiplicity/IsotypicVectors](IsotypicVectors.lean) → [Count/IsotypicDimension](../../RankInduction/AutomorphicCount/Count/IsotypicDimension.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IsotypicVectors.lean](IsotypicVectors.lean#L156) at line 156
+## Statement of `mem_KG_iff_inG_mem_KH`
 
-~~~lean
-theorem isotypic_vectors_dim_of_spherical (A : Arc (E := k) 𝔅 (2 * n + 1)) (Z : Fr k n 𝔅) (nS : ∀ w, w ∉ Z.SB)
-~~~
+In this directory, [TypeMultiplicity.IsotypicVectors](IsotypicVectors.lean#L129) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DefiniteFrame.lean](DefiniteFrame.lean#L33) at line 33
+- $\lbrace v : V \thinspace E \rbrace$
 
-~~~lean
-theorem good_of_irred_conjTransposeFrame_pull (unr : UnitaryLift.Unr k) (so : SimpleTraceFormula.Soft k (2 * n + 1)) (w : Pl k) (h : w ∉ (UnitaryBaseChange.DefiniteFrameBoxes.conjTransposeFrame n unr so…
-~~~
+- $( \mathsf{hv} : \neg \mathsf{Split} \thinspace v )$
+
+- $( s : \mathbf{N1} \thinspace n \thinspace v )$
+
+Here $\mathbf{N1}$ denotes `LocalOddUnitary`, $\mathbf{N2}$ denotes `OddUnitaryIntegralPoints`, $\mathbf{N3}$ denotes `UnitaryBaseChange`, $\mathbf{N4}$ denotes `IntegralLevelSubgroup`.
+
+The conclusion is
+
+$$
+s \in \mathsf{UnitaryLift} . \mathbf{N2} \thinspace n \thinspace v \leftrightarrow \mathsf{inG} \thinspace s \in \mathbf{N3} . \mathbf{N4} \thinspace n \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_KG_iff_inG_mem_KH
+    {v : V E}
+    (hv : ¬ Split v)
+    (s : LocalOddUnitary n v) :
+    s ∈ UnitaryLift.OddUnitaryIntegralPoints n v ↔ inG s ∈ UnitaryBaseChange.IntegralLevelSubgroup n v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SphericalLine"]
+    m1["IsotypicVectors"]
+    m2["FrameExistence"]
+    m3["LocalComponents"]
+    m4["DefiniteFrame"]
+    m5["IsotypicDimension"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[UnitaryAscent.SphericalLine](../../../../Functoriality/SmallRank/TraceFormula/UnitaryAscent/SphericalLine.lean) · [TypeMultiplicity.IsotypicVectors](IsotypicVectors.lean) · [AlgebrasWithInvolution.FrameExistence](../../../../Functoriality/SmallRank/Adeles/AlgebrasWithInvolution/FrameExistence.lean) · [UnitaryAscent.LocalComponents](../../../../Functoriality/SmallRank/TraceFormula/UnitaryAscent/LocalComponents.lean) · [TypeMultiplicity.DefiniteFrame](DefiniteFrame.lean) · [Count.IsotypicDimension](../../RankInduction/AutomorphicCount/Count/IsotypicDimension.lean)
 
 ## Files here
 
@@ -54,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 2 | [TypeMultiplicity/DefiniteFrame](DefiniteFrame.lean) → [Count/IsotypicDimension](../../RankInduction/AutomorphicCount/Count/IsotypicDimension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

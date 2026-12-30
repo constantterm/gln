@@ -16,17 +16,49 @@ One exit from this directory is [Cox/AnnulusFibres](Cox/AnnulusFibres.lean), imp
 
 [Cox/AnnulusFibres](Cox/AnnulusFibres.lean) → [Fibres/Main](../../Crossing/Fibres/Main.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Cox/AnnulusFibres.lean](Cox/AnnulusFibres.lean#L24) at line 24
+## Statement of `exists_good`
 
-~~~lean
-theorem Passage.hasScheme [IsTopologicalGroup G] [WeaklyLocallyCompactSpace G] [SigmaCompactSpace G] {𝒦 : Ultrafilter ℕ} {S : Shared L} {B : Fin 2 → Built 𝒦 S}
-~~~
+In this subtree, [RationalFunctions.Ring](RationalFunctions/Ring.lean#L199) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L14) at line 14
+- $( i : \mathsf{Above} \thinspace L . \mathsf{toFibre} \thinspace t \thinspace f )$
 
-~~~lean
-theorem Over.hasModels (o : μ.Over F) (v : SteinbergRankThree.Limit.Scaled W) (has : Y.HasScheme Z q) (plain : A.IsPlain) (good : Canonical.Model.Good c D) (points : HasPoints D)
-~~~
+The conclusion is
+
+$$
+f \in \mathsf{ring} \thinspace L \thinspace N \to \exists U \thinspace e \thinspace a , \mathsf{Good} \thinspace L \thinspace N \thinspace U \thinspace t \thinspace e \thinspace a \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_good
+    (i : Above L.toFibre t f) :
+    f ∈ ring L N → ∃ U e a, Good L N U t e a f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Ring"]
+    m2["Forms"]
+    m3["NearlyIntegralOperators"]
+    m4["Limit"]
+    m5["DiagonalLimits"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RationalFunctions.Defs](RationalFunctions/Defs.lean) · [RationalFunctions.Ring](RationalFunctions/Ring.lean) · [Fibre.Forms](../LimitFibre/Fibre/Forms.lean) · [Canonical.NearlyIntegralOperators](../NearlyIntegralOperators.lean) · [Cox.Limit](Cox/Limit.lean) · [RationalFunctions.DiagonalLimits](RationalFunctions/DiagonalLimits.lean)
 
 ## Subdirectories
 
@@ -72,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Crossing | 5 | [Cox/AnnulusFibres](Cox/AnnulusFibres.lean) → [Fibres/Main](../../Crossing/Fibres/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

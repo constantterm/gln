@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Implica
 
 [ProductSections/Main](Main.lean) → [Implications/Part04](../../Assembly/Implications/Part04.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `squareExponents_ne_zero`
 
-~~~lean
-theorem s5_of : ThetaFunctionFirstStatement → ThetaProductStatement → QuadraticProductRelation → C0 → S5 := fun hN hP hQz hC0 =>
-~~~
+In this directory, [ProductSections.TheoremOfTheSquare](TheoremOfTheSquare.lean#L21) gives the following theorem. Section variables and instances remain in scope.
 
-From [TheoremOfTheSquare.lean](TheoremOfTheSquare.lean#L36) at line 36
+Here $\mathbf{N1}$ denotes `SquareExponents`.
 
-~~~lean
-theorem theoremOfSquare_of (hQz : QuadraticProductRelation) (hC0 : C0) : TheoremOfSquare := by
-~~~
+The conclusion is
+
+$$
+\forall k , \mathbf{N1} \thinspace k \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem squareExponents_ne_zero :
+    ∀ k, SquareExponents k ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["TheoremOfTheSquare"]
+    m2["Main"]
+    m3["Part04"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ProductSections.Lemmas](Lemmas.lean) · [ProductSections.TheoremOfTheSquare](TheoremOfTheSquare.lean) · [ProductSections.Main](Main.lean) · [Implications.Part04](../../Assembly/Implications/Part04.lean)
 
 ## Files here
 
@@ -63,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 2 | [ProductSections/Main](Main.lean) → [Implications/Part04](../../Assembly/Implications/Part04.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

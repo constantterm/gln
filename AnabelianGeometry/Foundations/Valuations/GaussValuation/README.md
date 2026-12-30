@@ -16,17 +16,47 @@ One exit from this directory is [UniqueExtension](UniqueExtension.lean), importe
 
 [GaussValuation/UniqueExtension](UniqueExtension.lean) → [GoodReductionSpreading/GaussValuation](../../Curves/GoodReductionSpreading/GaussValuation.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UniqueExtension.lean](UniqueExtension.lean#L7) at line 7
+## Statement of `mem_toValuationSubring_iff_mem_S`
 
-~~~lean
-theorem gaussU_of {k E Fb : Type} [Field k] [Field E] [Algebra k E] {u : ValuationSubring k} [Field Fb]
-~~~
+In this directory, [GaussValuation.ResidueData](ResidueData.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ReductionStatements.lean](ReductionStatements.lean#L11) at line 11
+- $( x : K )$
 
-~~~lean
-def GaussValuationExtensionsFinite : Prop :=
-~~~
+Here $\mathbf{N1}$ denotes `toValuationSubring`.
+
+The conclusion is
+
+$$
+x \in D . \mathbf{N1}_{2} \leftrightarrow x \in D . S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_toValuationSubring_iff_mem_S
+    (x : K) :
+    x ∈ D.toValuationSubring₂ ↔ x ∈ D.S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ResidueData"]
+    m1["Main"]
+    m2["Factorization"]
+    m3["PointAtInfinity"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[GaussValuation.ResidueData](ResidueData.lean) · [GaussValuation.Main](Main.lean) · [GaussValuation.Factorization](Factorization.lean) · [GaussValuation.PointAtInfinity](PointAtInfinity.lean)
 
 ## Files here
 
@@ -81,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FundamentalGroups | 4 | [GaussValuation/Main](Main.lean) → [SpecializationIsomorphism/ReductionOfPolynomials](../../FundamentalGroups/SpecializationIsomorphism/ReductionOfPolynomials.lean) |
 | GaussPoints | 3 | [GaussValuation/ExtensionExists](ExtensionExists.lean) → [GaussPoints/Bound](../GaussPoints/Bound.lean) |
 | ReductionData | 2 | [GaussValuation/ReductionStatements](ReductionStatements.lean) → [ReductionData/Statements](../ReductionData/Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [AgreementOffBoundary](AgreementOffBoundary.lean
 
 [SpecialPointModules/AgreementOffBoundary](AgreementOffBoundary.lean) → [SuccessiveStalks/GoodPoints](../../../AllFields/PatchedComplexes/SuccessiveStalks/GoodPoints.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AgreementOffBoundary.lean](AgreementOffBoundary.lean#L48) at line 48
+## Statement of `isMoveWord_congr`
 
-~~~lean
-theorem agree_off (H : Pa.Imports) (hS : S.Full) {δ : S.Tor (n + 1) →ₜ* Γ} {e e' : ℕ → Bool} {y : (ℕ → Iwasawa O Γ) →+* R}
-~~~
+In this directory, [SpecialPointModules.DependenceOnEnds](DependenceOnEnds.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DependenceOnEnds.lean](DependenceOnEnds.lean#L30) at line 30
+- $( \mathsf{hk} : S . \mathsf{ends} \thinspace e \thinspace k = S . \mathsf{ends} \thinspace e^{\prime} \thinspace k )$
 
-~~~lean
-theorem movedIdeal_congr_ends (hk : S.ends e k = S.ends e' k) (hN : S.ends e N = S.ends e' N) :
-~~~
+- $\lbrace w : \mathbb{N} \to \mathsf{List} \thinspace ( S . \mathbf{N1} \to \mathsf{Iwasawa} \thinspace O \thinspace \Gamma ) \rbrace$
+
+Here $\mathbf{N1}$ denotes `LevelClassGroup`.
+
+The conclusion is
+
+$$
+\mathsf{Pa} . \mathsf{IsMoveWord} \thinspace z \thinspace e \thinspace \delta \thinspace y \thinspace w \leftrightarrow \mathsf{Pa} . \mathsf{IsMoveWord} \thinspace z \thinspace e^{\prime} \thinspace \delta \thinspace y \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isMoveWord_congr
+    (hk : S.ends e k = S.ends e' k)
+    {w : ℕ → List (S.LevelClassGroup → Iwasawa O Γ)} :
+    Pa.IsMoveWord z e δ y w ↔ Pa.IsMoveWord z e' δ y w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MovedPointDefs"]
+    m1["DependenceOnEnds"]
+    m2["Word"]
+    m3["SpecialPoint"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Points.MovedPointDefs](../../../AllFields/PatchedComplexes/Points/MovedPointDefs.lean) · [SpecialPointModules.DependenceOnEnds](DependenceOnEnds.lean) · [Measures.Word](../../../AllFields/PatchedComplexes/Measures/Word.lean) · [Points.SpecialPoint](../../../AllFields/PatchedComplexes/Points/SpecialPoint.lean)
 
 ## Files here
 
@@ -56,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 6 | [SpecialPointModules/AgreementOffBoundary](AgreementOffBoundary.lean) → [SuccessiveStalks/GoodPoints](../../../AllFields/PatchedComplexes/SuccessiveStalks/GoodPoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

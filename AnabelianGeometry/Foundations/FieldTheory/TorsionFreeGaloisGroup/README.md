@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [Valuations/Frobe
 
 [TorsionFreeGaloisGroup/Main](Main.lean) → [FrobeniusExistence/AutomorphismGroupTorsionFree](../../Valuations/FrobeniusExistence/AutomorphismGroupTorsionFree.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `cyclicPowerTrace_mul`
 
-~~~lean
-theorem closure_aut_torsion_free (p : ℕ) (ka E A : Type) [Field ka] [Field E] [Field A] [Algebra E A]
-~~~
+In this directory, [TorsionFreeGaloisGroup.CyclicTraceNorm](CyclicTraceNorm.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CyclicTraceNorm.lean](CyclicTraceNorm.lean#L67) at line 67
+- $\lbrace f : A \rbrace$
 
-~~~lean
-theorem cyclicPowerNorm_pow (x : A) (n : ℕ) : CyclicPowerNorm σ q (x ^ n) = CyclicPowerNorm σ q x ^ n := by
-~~~
+- $( \mathsf{hf} : \sigma \thinspace f = f )$
+
+- $( x : A )$
+
+Here $\mathbf{N1}$ denotes `CyclicPowerTrace`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace \sigma \thinspace q \thinspace ( f \cdot x ) = f \cdot \mathbf{N1} \thinspace \sigma \thinspace q \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cyclicPowerTrace_mul
+    {f : A}
+    (hf : σ f = f)
+    (x : A) :
+    CyclicPowerTrace σ q (f * x) = f * CyclicPowerTrace σ q x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CyclicTraceNorm"]
+    m1["DedekindIndependence"]
+    m2["FixedPlacesLemmas"]
+    m3["ArtinSchreierCase"]
+    m4["FixedPlacesAgree"]
+    m0 --> m1
+    m0 --> m2
+    m1 --> m3
+    m2 --> m4
+```
+
+[TorsionFreeGaloisGroup.CyclicTraceNorm](CyclicTraceNorm.lean) · [TorsionFreeGaloisGroup.DedekindIndependence](DedekindIndependence.lean) · [ConjugacyOfPlaces.FixedPlacesLemmas](../../Valuations/ConjugacyOfPlaces/FixedPlacesLemmas.lean) · [TorsionFreeGaloisGroup.ArtinSchreierCase](ArtinSchreierCase.lean) · [ConjugacyOfPlaces.FixedPlacesAgree](../../Valuations/ConjugacyOfPlaces/FixedPlacesAgree.lean)
 
 ## Files here
 
@@ -57,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Valuations | 2 | [TorsionFreeGaloisGroup/Main](Main.lean) → [FrobeniusExistence/AutomorphismGroupTorsionFree](../../Valuations/FrobeniusExistence/AutomorphismGroupTorsionFree.lean) |
 | FunctionFieldGaloisGroup | 1 | [TorsionFreeGaloisGroup/Main](Main.lean) → [FunctionFieldGaloisGroup/FromCharacters](../FunctionFieldGaloisGroup/FromCharacters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

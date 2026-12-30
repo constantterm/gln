@@ -16,17 +16,56 @@ One exit from this directory is [RankBound](RankBound.lean), imported by [Absolu
 
 [Counting/RankBound](RankBound.lean) → [ClosedSurfaceLevels/Main](../Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RankBound.lean](RankBound.lean#L84) at line 84
+## Statement of `invertedEdgeVanishes_of_hypotheses`
 
-~~~lean
-theorem rankBound_variant_of_levelTrees (hR : OpenSubgroupRank p) (hL : LevelTrees p) (h1 : OneCaseStatement p) (hD : InvertedEdgeVanishes p) : B1_Cut p := by
-~~~
+In this directory, [Counting.CollapsedVertices](CollapsedVertices.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GraphBound.lean](GraphBound.lean#L54) at line 54
+- $( \mathsf{hL} : \mathsf{LevelTrees} \thinspace p )$
 
-~~~lean
-theorem aw_of_levelTrees_of_oneCuspOpenSubgroup (hR : OpenSubgroupRank p) (hL : LevelTrees p) (h1 : OneCaseStatement p) (hK : LevelKernelGroupsStatement p) (hE : Exa_Cut p) : CompatibleCharactersExtend …
-~~~
+- $( \mathsf{h1} : \mathbf{N1} \thinspace p )$
+
+- $( \mathsf{hT} : \mathbf{N2} \thinspace p )$
+
+- $( \mathsf{hE} : \mathbf{N3} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `OneCaseStatement`, $\mathbf{N2}$ denotes `NormalizerModResidualNoPTorsion`, $\mathbf{N3}$ denotes `LevelNodeIffTree`, $\mathbf{N4}$ denotes `InvertedEdgeVanishes`.
+
+The conclusion is
+
+$$
+\mathbf{N4} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem invertedEdgeVanishes_of_hypotheses
+    (hL : LevelTrees p)
+    (h1 : OneCaseStatement p)
+    (hT : NormalizerModResidualNoPTorsion p)
+    (hE : LevelNodeIffTree p) :
+    InvertedEdgeVanishes p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["CollapsedVertices"]
+    m2["VanishingFlags"]
+    m3["GraphBound"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ClosedSurfaceLevels.IntermediateStatements](../IntermediateStatements.lean) · [Counting.CollapsedVertices](CollapsedVertices.lean) · [CharacterCounting.VanishingFlags](../../LevelComparison/CharacterCounting/VanishingFlags.lean) · [Counting.GraphBound](GraphBound.lean)
 
 ## Files here
 
@@ -54,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Counting/RankBound](RankBound.lean) → [ClosedSurfaceLevels/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

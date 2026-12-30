@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [IndependentForms/Main](Main.lean) → [SmoothCurveNoNode/Main](../Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L43) at line 43
+## Statement of `zc_ne_zero_of_ne_zero₂`
 
-~~~lean
-theorem two_independent_forms_of_centreless (hz : ProPCurveIsomorphisms.Zen_Cut p) (hc : CentraliserProperties p) : Two_Cut p := by
-~~~
+In this directory, [IndependentForms.Main](Main.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CuspCosets.lean](CuspCosets.lean#L46) at line 46
+- $\lbrace h : \mathbb{Z} \mathbf{N1} [ p ] \rbrace$
 
-~~~lean
-theorem value_eq_mul_value_of_mem_cusp_group {A : Arith X} (hpow : PadicPowers p) {N : Subgroup X.F} (hN : IsOpen (N : Set X.F)) {c : Fin X.n}
-~~~
+- $( \mathsf{hh} : h \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `_`, $\mathbf{N2}$ denotes `GaussFieldAbelConverse`.
+
+The conclusion is
+
+$$
+\mathbf{N2} . \mathsf{zc} \thinspace p \thinspace h \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem zc_ne_zero_of_ne_zero₂
+    {h : ℤ_[p]}
+    (hh : h ≠ 0) :
+    GaussFieldAbelConverse.zc p h ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CuspCosets"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>SmoothCurveNoNode.IndependentForms.Main"]
+    m2["IntermediateStatements"]
+    m3["Part02"]
+    m4["SmoothCurveNoNode.Main"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>SmoothCurveNoNode.IndependentForms.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[IndependentForms.CuspCosets](CuspCosets.lean) · [IndependentForms.Main](Main.lean) · [SmoothCurveNoNode.IntermediateStatements](../IntermediateStatements.lean) · [TowerForms.Part02](../TowerForms/Part02.lean) · [SmoothCurveNoNode.Main](../Main.lean) · [IndependentForms.Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/SmoothCurveNoNode/IndependentForms/Main.lean)
 
 ## Files here
 
@@ -57,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 2 | [IndependentForms/Main](Main.lean) → [IndependentForms/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/SmoothCurveNoNode/IndependentForms/Main.lean) |
 | Main.lean | 1 | [IndependentForms/Main](Main.lean) → [SmoothCurveNoNode/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

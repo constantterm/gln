@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [DeRham/Kummer/Re
 
 [Purity/Main](Main.lean) → [Kummer/ReductionToIntegrality](../Kummer/ReductionToIntegrality.lean) → [DeRham/Main](../Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L57) at line 57
+## Statement of `NoStableSubspace.eq_one`
 
-~~~lean
-theorem HasIntegralTwist.exists_polynomials (h : HasIntegralTwist M) (U : Traces.UPlus)
-~~~
+In this directory, [Purity.FrobeniusPolynomials](FrobeniusPolynomials.lean#L150) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrobeniusPolynomials.lean](FrobeniusPolynomials.lean#L161) at line 161
+- $( \mathsf{irr} : \mathbf{N1} \thinspace \rho )$
 
-~~~lean
-theorem NoStableSubspace.isArithmeticOfWeight (irr : NoStableSubspace ρ)
-~~~
+- $( h : \forall g , ( \rho \thinspace ( g \cdot \sigma ) ) . \mathsf{val} . \mathsf{trace} = ( \rho \thinspace g ) . \mathsf{val} . \mathsf{trace} )$
+
+Here $\mathbf{N1}$ denotes `NoStableSubspace`.
+
+The conclusion is
+
+$$
+\rho \thinspace \sigma = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem NoStableSubspace.eq_one
+    (irr : NoStableSubspace ρ)
+    (h : ∀ g, (ρ (g * σ)).val.trace = (ρ g).val.trace) :
+    ρ σ = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["FrobeniusPolynomials"]
+    m2["Galois"]
+    m3["Trace"]
+    m4["Main"]
+    m5["EmbeddingIndependence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [Purity.FrobeniusPolynomials](FrobeniusPolynomials.lean) · [Character.Galois](../../Character/Galois.lean) · [Reduction.Trace](../../Character/Reduction/Trace.lean) · [Purity.Main](Main.lean) · [LocalGlobalCompatibility.EmbeddingIndependence](../../../AllWeights/PadicHodgeTheory/LocalGlobalCompatibility/EmbeddingIndependence.lean)
 
 ## Files here
 
@@ -62,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Traces | 2 | [Purity/FrobeniusPolynomials](FrobeniusPolynomials.lean) → [Purity/Main](../../Traces/Purity/Main.lean) |
 | AllWeights | 1 | [Purity/FrobeniusPolynomials](FrobeniusPolynomials.lean) → [LocalGlobalCompatibility/EmbeddingIndependence](../../../AllWeights/PadicHodgeTheory/LocalGlobalCompatibility/EmbeddingIndependence.lean) |
 | Automorphy | 1 | [Purity/FrobeniusPolynomials](FrobeniusPolynomials.lean) → [CMFields/Systems](../../Automorphy/CMFields/Systems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

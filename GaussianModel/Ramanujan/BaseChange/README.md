@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [GaussianModel/Ra
 
 [BaseChange/Main](Main.lean) → [Ramanujan/Main](../Main.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L21) at line 21
+## Statement of `localAdditiveCharacter₂_ne_one`
 
-~~~lean
-theorem ramanujan (n : ℕ) : Ramanujan n := fun _ _ _ v φ α f s i =>
-~~~
+In this directory, [BaseChange.LocalHaarMeasure](LocalHaarMeasure.lean#L85) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConstantTerm/Main.lean](ConstantTerm/Main.lean#L98) at line 98
+- $( \mathsf{ne} : a \ne 0 )$
 
-~~~lean
-theorem slowConstant {n : ℕ} {E : Type} [Field E] [NumberField E] {v : Place E} (ih : ∀ m, 0 < m → m < n → ∀ p : Place E, Tempered m p) : SlowConstant n v := by
-~~~
+Here $\mathbf{N1}$ denotes `localAdditiveCharacter`.
+
+The conclusion is
+
+$$
+\exists x , \mathbf{N1}_{2} \thinspace a \thinspace v \thinspace x \ne 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem localAdditiveCharacter₂_ne_one
+    (ne : a ≠ 0) :
+    ∃ x, localAdditiveCharacter₂ a v x ≠ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["LocalHaarMeasure"]
+    m2["HeckeOperators"]
+    m3["WhittakerRepresentation"]
+    m4["GlobalCoefficient"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[BaseChange.Defs](Defs.lean) · [BaseChange.LocalHaarMeasure](LocalHaarMeasure.lean) · [SpectralTheory.HeckeOperators](SpectralTheory/HeckeOperators.lean) · [PoincareSeries.WhittakerRepresentation](PoincareSeries/WhittakerRepresentation.lean) · [Whittaker.GlobalCoefficient](Whittaker/GlobalCoefficient.lean)
 
 ## Subdirectories
 
@@ -78,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FormsAsCovers | 5 | [Whittaker/NormsToLattices](Whittaker/NormsToLattices.lean) → [CuspidalSpectrum/HeckeSatakeComparison](../../FormsAsCovers/Correspondence/CuspidalSpectrum/HeckeSatakeComparison.lean) |
 | TensorProducts | 5 | [ConstantTerm/LocalMatrices](ConstantTerm/LocalMatrices.lean) → [Zeros/CharactersAndTwists](../../TensorProducts/Zeros/CharactersAndTwists.lean) |
 | SteinbergForms | 4 | [BaseChange/HeckePolynomials](HeckePolynomials.lean) → [RamifiedCharacter/Hecke](../../SteinbergForms/TrueCovers/RamifiedCharacter/Hecke.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

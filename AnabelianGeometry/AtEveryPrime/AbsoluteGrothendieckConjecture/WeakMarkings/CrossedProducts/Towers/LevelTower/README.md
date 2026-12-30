@@ -16,17 +16,44 @@ One exit from this directory is [VisiblePointCurve](VisiblePointCurve.lean), imp
 
 [LevelTower/VisiblePointCurve](VisiblePointCurve.lean) → [BranchedTower/Existence](../../BranchedTower/Existence.lean) → … 4 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [VisiblePointCurve.lean](VisiblePointCurve.lean#L9) at line 9
+## Statement of `levelGroup_add_le_atEveryPrime`
 
-~~~lean
-theorem visibleClassFromTower_holds₁₀_atEveryPrime (hI : InAtEveryPrime p) : W82.VisibleClassFromTowerAtEveryPrime p := ClassFromTower₅.visibleClassFromTower_of_inputs₂_atEveryPrime hI
-~~~
+In this directory, [LevelTower.ChainCount](ChainCount.lean#L57) gives the following theorem. Section variables and instances remain in scope.
 
-From [ClassFromTower.lean](ClassFromTower.lean#L95) at line 95
+The conclusion is
 
-~~~lean
-theorem visibleClassFromTower_of_inputs₂_atEveryPrime (hI : InAtEveryPrime p) : W82.VisibleClassFromTowerAtEveryPrime p := by
-~~~
+$$
+\forall ( e \thinspace j : \mathbb{N} ) , \Phi . V \thinspace ( j + e ) \le \Phi . V \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem levelGroup_add_le_atEveryPrime :
+    ∀ (e j : ℕ), Φ.V (j + e) ≤ Φ.V j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussPointClasses"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Weak<br/>Markings.CrossedProducts.Towers.LevelTower.ChainCount"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.Weak<br/>Markings.CrossedProducts.Towers.LevelTower.ChainCount"]
+    m3["ClusterShift"]
+    m4["IndexLowerBound"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[GaussFields.GaussPointClasses](../GaussFields/GaussPointClasses.lean) · [LevelTower.ChainCount](ChainCount.lean) · [LevelTower.ChainCount](../../../../../../AbsoluteGrothendieckConjecture/WeakMarkings/CrossedProducts/Towers/LevelTower/ChainCount.lean) · [LevelTower.ClusterShift](ClusterShift.lean) · [LevelTower.IndexLowerBound](IndexLowerBound.lean)
 
 ## Files here
 
@@ -87,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | BranchedTower | 1 | [LevelTower/VisiblePointCurve](VisiblePointCurve.lean) → [BranchedTower/Existence](../../BranchedTower/Existence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

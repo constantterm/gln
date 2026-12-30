@@ -16,17 +16,49 @@ One exit from this directory is [CyclicSubgroupBound](CyclicSubgroupBound.lean),
 
 [MainTheorems/CyclicSubgroupBound](CyclicSubgroupBound.lean) → [GaloisOrbits/Statements](../../../ZilberPink/ModularCurves/GaloisOrbits/Statements.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [CyclicSubgroupBound.lean](CyclicSubgroupBound.lean#L17) at line 17
+## Statement of `cyclicSubgroupBoundOfAbc_of_discriminant`
 
-~~~lean
-theorem cyclicIsogenyBoundOfAbcPoly_holds : IsogenyEstimate.CyclicIsogenyBoundOfAbcPoly := IsogenyEstimate.cyclicIsogenyBoundOfAbcPoly_of_isogenyEstimate topA explicitIsogenyEstimate_holds
-~~~
+In this directory, [MainTheorems.CyclicSubgroupBoundOfDiscriminant](CyclicSubgroupBoundOfDiscriminant.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CyclicSubgroupBoundOfDiscriminant.lean](CyclicSubgroupBoundOfDiscriminant.lean#L37) at line 37
+- $( \mathsf{h2} : \mathbf{N1} . F . \mathsf{F2} )$
 
-~~~lean
-theorem nonCMBoundOfAbcAndIsogenyEstimate_of_discriminant (h2 : IsogenyEstimate.F.F2) : IsogenyEstimate.NonCMBoundOfAbcAndIsogenyEstimate := IsogenyEstimate.F.explicit_cyclicSubgroupBound_of_cyclicSubgr…
-~~~
+Here $\mathbf{N1}$ denotes `IsogenyEstimate`, $\mathbf{N2}$ denotes `CyclicSubgroupBoundOfAbc`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cyclicSubgroupBoundOfAbc_of_discriminant
+    (h2 : IsogenyEstimate.F.F2) :
+    IsogenyEstimate.CyclicSubgroupBoundOfAbc
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["CyclicSubgroup<br/>BoundOfDiscriminant"]
+    m2["CyclicSubgroup<br/>BoundExplicit"]
+    m3["CoreAssembly"]
+    m4["CyclicSubgroupBound"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[IsogenyEstimate.Statement](../Statement.lean) · [MainTheorems.CyclicSubgroupBoundOfDiscriminant](CyclicSubgroupBoundOfDiscriminant.lean) · [Assembly.CyclicSubgroupBoundExplicit](../Assembly/CyclicSubgroupBoundExplicit.lean) · [Assembly.CoreAssembly](../Assembly/CoreAssembly.lean) · [MainTheorems.CyclicSubgroupBound](CyclicSubgroupBound.lean)
 
 ## Files here
 
@@ -57,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ZilberPink | 2 | [MainTheorems/CyclicSubgroupBound](CyclicSubgroupBound.lean) → [GaloisOrbits/Statements](../../../ZilberPink/ModularCurves/GaloisOrbits/Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

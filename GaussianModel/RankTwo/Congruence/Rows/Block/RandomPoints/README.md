@@ -16,17 +16,49 @@ One exit from this directory is [Defs](Defs.lean), imported by [FibreToQuadrics/
 
 [RandomPoints/Defs](Defs.lean) → [Types/Leaves](../../../FibreToQuadrics/Types/Leaves.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L19) at line 19
+## Statement of `isUnit_iff`
 
-~~~lean
-theorem classOf_eq (p) : classOf p = fun g => basisClass p (g * (toLine p)⁻¹) := funext fun g => Prod.ext (mk_mul_toLine_inv p g).symm rfl
-~~~
+In this directory, [RandomPoints.Radii](Radii.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Radii.lean](Radii.lean#L141) at line 141
+- $\lbrace d : \mathsf{FldInt} \rbrace$
 
-~~~lean
-theorem typical_passes [Sheaves L] [Places L] (Y : Coordinate W) : ∀ᶠ F in typicalFar W, ∃ 𝒰, Passes Y.toRules F 𝒰 := by
-~~~
+The conclusion is
+
+$$
+\mathsf{IsUnit} \thinspace ( p . \mathsf{residuePow} \thinspace p \thinspace d ) \leftrightarrow p . \mathsf{residue} \thinspace d \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isUnit_iff
+    {d : FldInt} :
+    IsUnit (p.residuePow p d) ↔ p.residue d ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClassLaw"]
+    m1["Radii"]
+    m2["Fatou"]
+    m3["VaryingPlaces"]
+    m4["TubePointSequence"]
+    m5["RandomPoints"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RandomPoints.ClassLaw](ClassLaw.lean) · [RandomPoints.Radii](Radii.lean) · [RandomPoints.Fatou](Fatou.lean) · [ValuedLimits.VaryingPlaces](../../../../Foundations/ValuedLimits/VaryingPlaces.lean) · [Types.TubePointSequence](../../../FibreToQuadrics/Types/TubePointSequence.lean) · [Block.RandomPoints](../RandomPoints.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FibreToQuadrics | 3 | [RandomPoints/Defs](Defs.lean) → [Types/Leaves](../../../FibreToQuadrics/Types/Leaves.lean) |
 | RandomPoints.lean | 1 | [RandomPoints/Radii](Radii.lean) → [Block/RandomPoints](../RandomPoints.lean) |
 | SkewMemberValue.lean | 1 | [RandomPoints/Radii](Radii.lean) → [Block/SkewMemberValue](../SkewMemberValue.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

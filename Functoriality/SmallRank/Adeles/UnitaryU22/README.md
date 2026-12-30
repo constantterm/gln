@@ -16,17 +16,49 @@ One exit from this directory is [SkewLatticeBounds](SkewLatticeBounds.lean), imp
 
 [UnitaryU22/SkewLatticeBounds](SkewLatticeBounds.lean) → [DegreeShiftingUnramified/SkewHermitianLattice](../../HeckeAlgebras/DegreeShiftingUnramified/SkewHermitianLattice.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SkewLatticeBounds.lean](SkewLatticeBounds.lean#L500) at line 500
+## Statement of `inLat_iff`
 
-~~~lean
-theorem lattSkew : ArithmeticGroupCohomology.SkewLatticeProperties := by
-~~~
+In this directory, [UnitaryU22.AdelicLattice](AdelicLattice.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AdelicLattice.lean](AdelicLattice.lean#L224) at line 224
+- $\lbrace v : \mathsf{AdVec} \thinspace F \rbrace$
 
-~~~lean
-theorem span_core (c : UnitarySimilitudeSetting F) (x : GUa F) : Submodule.span F (Submodule.span (𝓞 F) (rationalAdelicLatticeSet c x) : Set (UnitaryLift.EvenUnitaryIndex 2 → F)) = ⊤ := by
-~~~
+The conclusion is
+
+$$
+\mathsf{inLat} \thinspace c \thinspace v \leftrightarrow v \in c . \mathsf{eV} \thinspace^{\prime \prime} \thinspace ( c . D . \Lambda : \mathsf{Set} \thinspace c . D . V )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inLat_iff
+    {v : AdVec F} :
+    inLat c v ↔ v ∈ c.eV '' (c.D.Λ : Set c.D.V)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdelicGroup"]
+    m1["AdelicLattice"]
+    m2["HermitianDomain"]
+    m3["IntegralAdelesLattice"]
+    m4["CongruenceSubgroup"]
+    m5["TorusHomomorphismLift"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CuspidalBasics.AdelicGroup](../../AutomorphicForms/CuspidalBasics/AdelicGroup.lean) · [UnitaryU22.AdelicLattice](AdelicLattice.lean) · [ComplexUniformisation.HermitianDomain](../../ModuliSpaces/ComplexUniformisation/HermitianDomain.lean) · [UnitarySimilitudes.IntegralAdelesLattice](../UnitarySimilitudes/IntegralAdelesLattice.lean) · [UnitaryU22.CongruenceSubgroup](CongruenceSubgroup.lean) · [IntegralModels.TorusHomomorphismLift](../../ModuliSpaces/IntegralModels/TorusHomomorphismLift.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ModuliSpaces | 4 | [UnitaryU22/AdelicLattice](AdelicLattice.lean) → [IntegralModels/TorusHomomorphismLift](../../ModuliSpaces/IntegralModels/TorusHomomorphismLift.lean) |
 | AutomorphicForms | 1 | [UnitaryU22/SkewLatticeBounds](SkewLatticeBounds.lean) → [SiegelBoundaryCohomology/Main](../../AutomorphicForms/SiegelBoundaryCohomology/Main.lean) |
 | HeckeAlgebras | 1 | [UnitaryU22/SkewLatticeBounds](SkewLatticeBounds.lean) → [DegreeShiftingUnramified/SkewHermitianLattice](../../HeckeAlgebras/DegreeShiftingUnramified/SkewHermitianLattice.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

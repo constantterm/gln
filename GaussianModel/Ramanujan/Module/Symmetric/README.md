@@ -16,17 +16,45 @@ One exit from this directory is [Defs](Defs.lean), imported by [Ramanujan/Module
 
 [Symmetric/Defs](Defs.lean) → [Module/RoughAngles](../RoughAngles.lean) → … 10 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L105) at line 105
+## Statement of `kills_span`
 
-~~~lean
-theorem exists_built_up_push : ∃ M : ℕ, ∀ (R : Type) [Ring R] [BigLength R] (B : (lines r).Large R),
-~~~
+In this directory, [Symmetric.Functionals](Functionals.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Coinduction.lean](Coinduction.lean#L41) at line 41
+- $\lbrace S : \mathsf{Set} \thinspace ( \mathsf{Pairs} \thinspace r ) \rbrace$
 
-~~~lean
-theorem coind_act {a b : G} {x : B} (h : x ∈ 𝒜 (b - a)) (u : φ.coindPart E a) (n t t') (e : t'.1 = t.1 * x) :
-~~~
+The conclusion is
+
+$$
+\mathsf{Kills} \thinspace ( . \mathsf{span} \thinspace S ) \thinspace \Phi \leftrightarrow \forall p \in S , \mathsf{times} \thinspace p \thinspace \Phi = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem kills_span
+    {S : Set (Pairs r)} :
+    Kills (.span S) Φ ↔ ∀ p ∈ S, times p Φ = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Graphs"]
+    m1["Functionals"]
+    m2["Basic"]
+    m3["GraphFiltration"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Symmetric.Graphs](Graphs.lean) · [Symmetric.Functionals](Functionals.lean) · [ProductOfLines.Basic](../ProductOfLines/Basic.lean) · [Symmetric.GraphFiltration](GraphFiltration.lean)
 
 ## Files here
 
@@ -70,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllRanks | 1 | [Symmetric/Coinduction](Coinduction.lean) → [Complexes/SheafInvariance](../../../AllRanks/Complexes/SheafInvariance.lean) |
 | Cohomology | 1 | [Symmetric/Defs](Defs.lean) → [Sheaf/ResolutionImages](../../../Cohomology/GenericBundles/Sheaf/ResolutionImages.lean) |
 | RoughAngles.lean | 1 | [Symmetric/Defs](Defs.lean) → [Module/RoughAngles](../RoughAngles.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

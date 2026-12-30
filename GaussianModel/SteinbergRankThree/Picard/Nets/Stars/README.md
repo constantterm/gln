@@ -16,17 +16,45 @@ One exit from this directory is [Factors/Basic](Factors/Basic.lean), imported by
 
 [Factors/Basic](Factors/Basic.lean) → [Nets/IntegralOperators](../IntegralOperators.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Factors/Basic.lean](Factors/Basic.lean#L169) at line 169
+## Statement of `edge_zero`
 
-~~~lean
-theorem on_op (h : IsTimes f) : (A.op B f).On (⋃ a, R.sites a) := B.source.on_code B.sites_subset
-~~~
+In this directory, [Stars.Distributivity](Distributivity.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Exactness/Defs.lean](Exactness/Defs.lean#L41) at line 41
+- $( v )$
 
-~~~lean
-theorem isNet : IsNet (Line.canon ()) B.w B.net := ((exists_netSize σ).choose_spec B.w B.pos).choose_spec
-~~~
+The conclusion is
+
+$$
+F . \mathsf{edge} \thinspace T \thinspace v \thinspace 0 = T . \mathsf{source} . \mathsf{space}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem edge_zero
+    (v) :
+    F.edge T v 0 = T.source.space
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ForestCrossings"]
+    m1["Distributivity"]
+    m2["ContinuousProfiles"]
+    m3["ProductKoszulComplex"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Stars.ForestCrossings](ForestCrossings.lean) · [Stars.Distributivity](Distributivity.lean) · [Forests.ContinuousProfiles](../../../Lamination/Forests/ContinuousProfiles.lean) · [Exactness.ProductKoszulComplex](Exactness/ProductKoszulComplex.lean)
 
 ## Subdirectories
 
@@ -68,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SteinbergForms | 6 | [Exactness/FrameFamilies](Exactness/FrameFamilies.lean) → [Modules/ForestSections](../../../../SteinbergForms/Minors/Modules/ForestSections.lean) |
 | IntegralOperators.lean | 2 | [Exactness/Defs](Exactness/Defs.lean) → [Nets/IntegralOperators](../IntegralOperators.lean) |
 | Frames | 1 | [Factors/Basic](Factors/Basic.lean) → [DeepJetRank/SubspacesAndSections](../../../Frames/ThickPoints/Rotations/DeepJetRank/SubspacesAndSections.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

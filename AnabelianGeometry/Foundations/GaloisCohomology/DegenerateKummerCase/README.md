@@ -16,17 +16,67 @@ One exit from this directory is [FieldSizes](FieldSizes.lean), imported by [Galo
 
 [DegenerateKummerCase/FieldSizes](FieldSizes.lean) → [KummerReadings/RootsFieldCardinality](../KummerReadings/RootsFieldCardinality.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FieldSizes.lean](FieldSizes.lean#L113) at line 113
+## Statement of `kummerKerAtLevel_iff`
 
-~~~lean
-theorem mem_levelGroup_of_mem_barPart {K : Type} [Field K] (p l : ℕ) (D : HE.Datum K) (hp : p.Prime) (hl : l.Prime)
-~~~
+In this directory, [DegenerateKummerCase.KernelAtLevel](KernelAtLevel.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KernelAtLevel.lean](KernelAtLevel.lean#L16) at line 16
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem kummerKerAtLevel_iff {K : Type} [Field K] (p l : ℕ) (D : HE.Datum K) (m : ℕ) (x : D.Om)
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $( p \thinspace l : \mathbb{N} )$
+
+- $( D : \mathsf{HE} . \mathsf{Datum} \thinspace K )$
+
+- $( m : \mathbb{N} )$
+
+- $( x : D . \mathsf{Om} )$
+
+- $( g : \mathsf{HE} . \mathsf{GK} \thinspace K )$
+
+Here $\mathbf{N1}$ denotes `kummerKerAtLevel`.
+
+The conclusion is
+
+$$
+\mathsf{HE} . \mathsf{InKummerKernel} \thinspace p \thinspace l \thinspace D \thinspace m \thinspace x \thinspace g \leftrightarrow \forall b , 1 \le b \to \mathbf{N1} \thinspace p \thinspace l \thinspace D \thinspace m \thinspace x \thinspace g \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem kummerKerAtLevel_iff
+    {K : Type}
+    [Field K]
+    (p l : ℕ)
+    (D : HE.Datum K)
+    (m : ℕ)
+    (x : D.Om)
+    (g : HE.GK K) :
+    HE.InKummerKernel p l D m x g ↔ ∀ b, 1 ≤ b → kummerKerAtLevel p l D m x g b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Reduction"]
+    m1["KernelAtLevel"]
+    m2["FieldSizes"]
+    m3["KernelStatements"]
+    m4["Main02"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[DegenerateKummerCase.Reduction](Reduction.lean) · [DegenerateKummerCase.KernelAtLevel](KernelAtLevel.lean) · [DegenerateKummerCase.FieldSizes](FieldSizes.lean) · [DegenerateKummerCase.KernelStatements](KernelStatements.lean) · [KummerCharacters.Main02](../../GaloisRepresentations/KummerCharacters/Main02.lean)
 
 ## Files here
 
@@ -79,5 +129,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | KummerReadings | 2 | [DegenerateKummerCase/FieldSizes](FieldSizes.lean) → [KummerReadings/RootsFieldCardinality](../KummerReadings/RootsFieldCardinality.lean) |
 | Assembly | 1 | [DegenerateKummerCase/Main](Main.lean) → [FunctionFieldHomomorphisms/Part01](../../Assembly/FunctionFieldHomomorphisms/Part01.lean) |
 | FundamentalGroups | 1 | [DegenerateKummerCase/FieldSizes](FieldSizes.lean) → [KummerCharacters/CompatibleSystem](../../FundamentalGroups/KummerCharacters/CompatibleSystem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

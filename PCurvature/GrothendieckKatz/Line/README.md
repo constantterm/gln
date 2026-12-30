@@ -16,17 +16,50 @@ One exit from this directory is [Rationals](Rationals.lean), imported by [PCurva
 
 [Line/Rationals](Rationals.lean) → [GrothendieckKatz/Top](../Top.lean) → [GrothendieckKatz/Final](../Final.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Rationals.lean](Rationals.lean#L118) at line 118
+## Statement of `ComponentsIn.exists_lift`
 
-~~~lean
-theorem seriesForm_rat (h : PCurvatureTheory.Grothendieck) : SeriesForm ℚ := by
-~~~
+In this directory, [Line.Rigidity](Rigidity.lean#L230) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Specialization.lean](Specialization.lean#L196) at line 196
+- $( \mathsf{hf} : \mathsf{ComponentsIn} \thinspace F \thinspace I \thinspace f )$
 
-~~~lean
-theorem SeriesForm.of_rat (h : SeriesForm ℚ) (k : Type) [Field k] [CharZero k] [IsAlgClosed k] :
-~~~
+- $( J : \mathsf{Ideal} \thinspace R )$
+
+The conclusion is
+
+$$
+\exists g , \mathsf{ComponentsIn} \thinspace F \thinspace J \thinspace g \land f - g \in \mathsf{seriesIdeal} \thinspace I
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ComponentsIn.exists_lift
+    (hf : ComponentsIn F I f)
+    (J : Ideal R) :
+    ∃ g, ComponentsIn F J g ∧ f - g ∈ seriesIdeal I
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Laurent"]
+    m1["Rigidity"]
+    m2["Specialization"]
+    m3["AnyPoint"]
+    m4["Top"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Line.Laurent](Laurent.lean) · [Line.Rigidity](Rigidity.lean) · [Line.Specialization](Specialization.lean) · [Fields.AnyPoint](../Fields/AnyPoint.lean) · [GrothendieckKatz.Top](../Top.lean)
 
 ## Files here
 
@@ -66,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Fields | 3 | [Line/Laurent](Laurent.lean) → [Fields/AnyPoint](../Fields/AnyPoint.lean) |
 | Top.lean | 2 | [Line/Rationals](Rationals.lean) → [GrothendieckKatz/Top](../Top.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

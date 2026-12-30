@@ -16,17 +16,58 @@ One exit from this directory is [Main](Main.lean), imported by [LemmasTwo/Sectio
 
 [OpenSubgroupFixedField/Main](Main.lean) → [SectionOne/Part39](../../LemmasTwo/SectionOne/Part39.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L15) at line 15
+## Statement of `hc_apply_conj`
 
-~~~lean
-theorem motivicLayers_of_markedGroupProP (dk : DK) : GeometricExtensionMotivicLayers := by
-~~~
+In this directory, [OpenSubgroupFixedField.InertiaConjugation](InertiaConjugation.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InertiaConjugation.lean](InertiaConjugation.lean#L125) at line 125
+- $\lbrace S : \mathsf{Set} \thinspace G \rbrace$
 
-~~~lean
-theorem conj_mem_sUnion_inertia {r : ℕ} {B P : Type} [Group B] [TopologicalSpace B] [Group P] [TopologicalSpace P] [MeasureValuedCocycles.Pf P] [T2Space E] {χ : B →* ℤ_[p]ˣ} (X : Mx χ 0 r P E)
-~~~
+- $\lbrace l \rbrace$
+
+- $( h : l \in \mathbf{N1} \thinspace p \thinspace S )$
+
+- $( x \thinspace y : G )$
+
+Here $\mathbf{N1}$ denotes `PadicComplexHoms`.
+
+The conclusion is
+
+$$
+l \thinspace ( x \cdot y \cdot x^{-1} ) = l \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hc_apply_conj
+    {S : Set G}
+    {l}
+    (h : l ∈ PadicComplexHoms p S)
+    (x y : G) :
+    l (x * y * x⁻¹) = l y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CappedLevelSteps"]
+    m1["InertiaConjugation"]
+    m2["Main"]
+    m3["Part10"]
+    m4["Part22"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[AbsoluteGenusZero.CappedLevelSteps](../CappedLevelSteps.lean) · [OpenSubgroupFixedField.InertiaConjugation](InertiaConjugation.lean) · [OpenSubgroupFixedField.Main](Main.lean) · [SectionOne.Part10](../../LemmasTwo/SectionOne/Part10.lean) · [SectionOne.Part22](../../LemmasTwo/SectionOne/Part22.lean)
 
 ## Files here
 
@@ -57,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 3 | [OpenSubgroupFixedField/Main](Main.lean) → [Part05/Part05](../../Curves/Part01/Part05/Part05.lean) |
 | Assembly.lean | 1 | [OpenSubgroupFixedField/Main](Main.lean) → [AbsoluteGenusZero/Assembly](../Assembly.lean) |
 | CoveringCorrespondences | 1 | [OpenSubgroupFixedField/InertiaConjugation](InertiaConjugation.lean) → [CoveringCorrespondences/AlgebraicConstants](../CoveringCorrespondences/AlgebraicConstants.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

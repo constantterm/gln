@@ -16,17 +16,54 @@ One exit from this directory is [StandardCoefficients](StandardCoefficients.lean
 
 [EigenspaceCount/StandardCoefficients](StandardCoefficients.lean) → [SignComparison/Main](../SignComparison/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [StandardCoefficients.lean](StandardCoefficients.lean#L96) at line 96
+## Statement of `comp_one_iff`
 
-~~~lean
-theorem pow_intertwine {L V W : Type} [Field L] [AddCommGroup V] [Module L V] [AddCommGroup W] [Module L W]
-~~~
+In this directory, [EigenspaceCount.RightTranslations](RightTranslations.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L18) at line 18
+$$
+( g : \mathsf{FiniteAdelicGL}_{11} \thinspace D )
+$$
 
-~~~lean
-theorem countOpsN4_holds : ArtinGalois.Fam.CountOpsN4 := by
-~~~
+- $( w : \mathbf{N1} . \mathsf{Pl} \thinspace D . K )$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+\mathsf{comp} \thinspace D \thinspace g \thinspace w = 1 \leftrightarrow \mathsf{atW} \thinspace D \thinspace w \thinspace g = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem comp_one_iff
+    (g : FiniteAdelicGL₁₁ D)
+    (w : RamanujanSelberg.Pl D.K) :
+    comp D g w = 1 ↔ atW D w g = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProductLevel"]
+    m1["RightTranslations"]
+    m2["NebentypusKernelLevels"]
+    m3["WeightPart"]
+    m4["LocalParts"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[EigenspaceCount.ProductLevel](ProductLevel.lean) · [EigenspaceCount.RightTranslations](RightTranslations.lean) · [LevelComparison.NebentypusKernelLevels](../LevelComparison/NebentypusKernelLevels.lean) · [Nebentypus.WeightPart](../Nebentypus/WeightPart.lean) · [EigenspaceCount.LocalParts](LocalParts.lean)
 
 ## Files here
 
@@ -72,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 2 | [EigenspaceCount/Main](Main.lean) → [Assembly/HidaTower](../../../SolubleLayers/LinearMethod/Assembly/HidaTower.lean) |
 | CentralCharacter | 1 | [EigenspaceCount/CuspForms](CuspForms.lean) → [CentralCharacter/FrobeniusValues](../CentralCharacter/FrobeniusValues.lean) |
 | CentralCharacterAvatars | 1 | [EigenspaceCount/CuspForms](CuspForms.lean) → [CentralCharacterAvatars/Uniqueness](../CentralCharacterAvatars/Uniqueness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

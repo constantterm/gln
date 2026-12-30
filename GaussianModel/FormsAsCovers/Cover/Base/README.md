@@ -16,17 +16,47 @@ One exit from this directory is [BandProperties](BandProperties.lean), imported 
 
 [Base/BandProperties](BandProperties.lean) → [Base/Defs](../../MainTheorem/Fibres/Base/Defs.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BandProperties.lean](BandProperties.lean#L208) at line 208
+## Statement of `pos_incl`
 
-~~~lean
-theorem _root_.FormsAsCovers.Cover.Link.Anchored.rules (h : Anchored R o c le l 𝔼) (r : Ready R (trueEquationBands R n 𝔼) 𝓕 Θ) {A} (has : ∀ J ∈ A, HasFibre 𝔼 J) {𝒯} (supply : IsDenseProfileMonoid 𝒯)
-~~~
+In this directory, [Base.ThetaApproximation](ThetaApproximation.lean#L73) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GraphMeasures.lean](GraphMeasures.lean#L152) at line 152
+- $( y )$
 
-~~~lean
-theorem exists_base (k : IsChains c) : ∀ᶠ K in atTop, ∀ ⦃ι : Type⦄ ⦃B : Boxes (Fld n) Y ι⦄ ⦃τ fibre 𝓕 𝒯 slack⦄, Supplies K 𝓕 𝒯 slack → Obeys B 𝒯 c τ fibre ⊤ →
-~~~
+The conclusion is
+
+$$
+Z . \mathsf{pos} \thinspace ( \mathsf{incl} \thinspace \Gamma \thinspace y ) = ( \mathsf{flow} \thinspace \Gamma ) . \mathsf{pos} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pos_incl
+    (y) :
+    Z.pos (incl Γ y) = (flow Γ).pos y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConvexMajorant"]
+    m1["ThetaApproximation"]
+    m2["GraphMeasure"]
+    m3["Defs"]
+    m4["BandProperties"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Base.ConvexMajorant](ConvexMajorant.lean) · [Base.ThetaApproximation](ThetaApproximation.lean) · [RankOneComparison.GraphMeasure](../RankOneComparison/GraphMeasure.lean) · [Places.Defs](../../Period/Places/Defs.lean) · [Base.BandProperties](BandProperties.lean)
 
 ## Files here
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MainTheorem | 5 | [Base/BandProperties](BandProperties.lean) → [Base/Defs](../../MainTheorem/Fibres/Base/Defs.lean) |
 | Main.lean | 2 | [Base/LieCoverLabels](LieCoverLabels.lean) → [Cover/Main](../Main.lean) |
 | EulerCharacteristics | 1 | [Base/Degrees](Degrees.lean) → [EulerCharacteristics/FibreClasses](../EulerCharacteristics/FibreClasses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

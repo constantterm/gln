@@ -16,11 +16,49 @@ One exit from this directory is [Cylinder](Cylinder.lean), imported by [GammaSpa
 
 [MappingCylinder/Cylinder](Cylinder.lean) → [HomotopyCategory/Fractions](../../../AllFields/GammaSpaces/HomotopyCategory/Fractions.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Cylinder.lean](Cylinder.lean#L159) at line 159
+## Statement of `flat_flatResolution`
 
-~~~lean
-theorem exists_cylinder {X Y : I ⥤ GSp} (f : X ⟶ Y) : ∃ (Z : I ⥤ GSp) (i : X ⟶ Z) (j : Y ⟶ Z) (r : Z ⟶ Y),
-~~~
+In a related module on the import path, [StableHomology.Properties](../../../AllFields/GammaSpaces/StableHomology/Properties.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( X : \mathsf{GSp} )$
+
+The conclusion is
+
+$$
+\mathsf{GSp} . \mathsf{Flat} \thinspace ( \mathsf{flatResolution} . \mathsf{obj} \thinspace X )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem flat_flatResolution
+    (X : GSp) :
+    GSp.Flat (flatResolution.obj X)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Properties"]
+    m1["Cylinder"]
+    m2["Fractions"]
+    m3["StableHomology.Basic"]
+    m4["Steenrod"]
+    m5["LadderLimits.Basic"]
+    m0 --> m1
+    m1 --> m2
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[StableHomology.Properties](../../../AllFields/GammaSpaces/StableHomology/Properties.lean) · [MappingCylinder.Cylinder](Cylinder.lean) · [HomotopyCategory.Fractions](../../../AllFields/GammaSpaces/HomotopyCategory/Fractions.lean) · [StableHomology.Basic](../../../AllFields/GammaSpaces/StableHomology/Basic.lean) · [StableHomology.Steenrod](../../../AllFields/GammaSpaces/StableHomology/Steenrod.lean) · [LadderLimits.Basic](../../../AllFields/GammaSpaces/LadderLimits/Basic.lean)
 
 ## Files here
 
@@ -45,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [MappingCylinder/Cylinder](Cylinder.lean) → [HomotopyCategory/Fractions](../../../AllFields/GammaSpaces/HomotopyCategory/Fractions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

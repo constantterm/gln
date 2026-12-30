@@ -16,17 +16,45 @@ One exit from this directory is [Chamber](Chamber.lean), imported by [Coordinate
 
 [Building/Chamber](Chamber.lean) → [Separation/Basic](../../Coordinates/Separation/Basic.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Chamber.lean](Chamber.lean#L142) at line 142
+## Statement of `spread_eq_one_of_mem`
 
-~~~lean
-theorem exists_smul_mem_chamber (z : Hs) : ∃ γ : SL(3, ℚ_[ℓ]), γ • z ∈ chamber := by
-~~~
+In this directory, [Building.Vertices](Vertices.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Vertices.lean](Vertices.lean#L110) at line 110
+- $( h : y \in \mathsf{region} \thinspace \mathsf{Hs} \thinspace 0 )$
 
-~~~lean
-theorem mapsTo_chamber_iff : MapsTo (δ • ·) chamber chamber ↔ ∀ i j, ‖δ i j‖₊ ≤ 1 ∧ (i < j → ‖δ i j‖₊ < 1) := by
-~~~
+The conclusion is
+
+$$
+\mathsf{spread} \thinspace z \thinspace y = 1 \leftrightarrow z \in \mathsf{region} \thinspace \mathsf{Hs} \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem spread_eq_one_of_mem
+    (h : y ∈ region Hs 0) :
+    spread z y = 1 ↔ z ∈ region Hs 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MaximumPrinciple"]
+    m1["Vertices"]
+    m2["Peaks"]
+    m3["CanonicalWeight"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Building.MaximumPrinciple](MaximumPrinciple.lean) · [Building.Vertices](Vertices.lean) · [Building.Peaks](Peaks.lean) · [PadicHalfSpace.CanonicalWeight](../CanonicalWeight.lean)
 
 ## Files here
 
@@ -65,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArithmeticGroup | 2 | [Building/CanonicalWeight](CanonicalWeight.lean) → [ArithmeticGroup/FixedSpecialPoints](../../ArithmeticGroup/FixedSpecialPoints.lean) |
 | Coordinates | 2 | [Building/Chamber](Chamber.lean) → [Separation/Basic](../../Coordinates/Separation/Basic.lean) |
 | Generation | 2 | [Building/Peaks](Peaks.lean) → [Nakayama/PeakDecay](../../Generation/Nakayama/PeakDecay.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

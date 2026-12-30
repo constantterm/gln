@@ -16,17 +16,67 @@ One exit from this directory is [Forward](Forward.lean), imported by [RankInduct
 
 [SelmerFromLinking/Forward](Forward.lean) → [LinkingOverField/Main](../LinkingOverField/Main.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Forward.lean](Forward.lean#L20) at line 20
+## Statement of `diag_inv`
 
-~~~lean
-theorem selmer_fwd (h : IsBase A 𝔶) [𝔶.IsPrime] (C : Cut n) (X : Finset D.K.Prime) (S₀ : A.Level)
-~~~
+In this directory, [SelmerFromLinking.Rescaling](Rescaling.lean#L71) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Rescaling.lean](Rescaling.lean#L170) at line 170
+- $\lbrace R : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem qB_coord_eq_iff_intervalBlock {k : Type} [Field k] (C : Cut n) (a : MatrixVectorAlgebra n k) (ψ : k) (c₁ : MatrixVectorAlgebra C.k k) (c₂ : MatrixVectorAlgebra C.k' k) :
-~~~
+- $[ \mathsf{CommRing} \thinspace R ]$
+
+- $\lbrace x : D . K . G \to \mathsf{El} \thinspace n \thinspace R \rbrace$
+
+- $( \mathsf{h1} : x \thinspace 1 = 1 )$
+
+$$
+( \mathsf{hmul} : \forall g \thinspace h , x \thinspace ( g \cdot h ) = \mathsf{groupLaw}_{2} \thinspace 0 \thinspace ( x \thinspace g ) \thinspace ( x \thinspace h ) )
+$$
+
+- $( g : D . K . G )$
+
+- $( i : \mathsf{Fin} \thinspace ( n + 1 ) )$
+
+The conclusion is
+
+$$
+( x \thinspace g ) . y \thinspace i \thinspace i \cdot ( x \thinspace g^{-1} ) . y \thinspace i \thinspace i = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem diag_inv
+    {R : Type}
+    [CommRing R]
+    {x : D.K.G → El n R}
+    (h1 : x 1 = 1)
+    (hmul : ∀ g h, x (g * h) = groupLaw₂ 0 (x g) (x h))
+    (g : D.K.G)
+    (i : Fin (n + 1)) :
+    (x g).y i i * (x g⁻¹).y i i = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisRepresentation"]
+    m1["Rescaling"]
+    m2["DerivationCocycles"]
+    m3["Forward"]
+    m4["LocalConditions"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Linking.GaloisRepresentation](../Linking/GaloisRepresentation.lean) · [SelmerFromLinking.Rescaling](Rescaling.lean) · [LinkingOverField.DerivationCocycles](../LinkingOverField/DerivationCocycles.lean) · [SelmerFromLinking.Forward](Forward.lean) · [SelmerToDerivation.LocalConditions](../../../AllFields/EveryField/RankInduction/SelmerToDerivation/LocalConditions.lean)
 
 ## Files here
 
@@ -55,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllFields | 1 | [SelmerFromLinking/Rescaling](Rescaling.lean) → [SelmerToDerivation/LocalConditions](../../../AllFields/EveryField/RankInduction/SelmerToDerivation/LocalConditions.lean) |
 | LinkingOverField | 1 | [SelmerFromLinking/Forward](Forward.lean) → [LinkingOverField/Main](../LinkingOverField/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Lemmas](Lemmas.lean), imported by [Tower/Sectio
 
 [NumericalClasses/Lemmas](Lemmas.lean) → [Sections/ApproximateGeneration](../Sections/ApproximateGeneration.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Lemmas.lean](Lemmas.lean#L318) at line 318
+## Statement of `Steady.mem_curves`
 
-~~~lean
-theorem slot_eq (j : Fin n) {a} (x : Nef a) (t : A.Test n) : slot u j a t =
-~~~
+In this directory, [NumericalClasses.Lemmas](Lemmas.lean#L211) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L234) at line 234
+- $( h : \mathsf{Steady} \thinspace \xi )$
 
-~~~lean
-theorem siu_theorem (x : ξ.Nef) (y : η.Nef) (h : d * deg 𝓕 ((η : Cyc 𝓕) ^ (d - 1) * ξ) < deg 𝓕 ((η : Cyc 𝓕) ^ d)) : ξ ≤ η := by
-~~~
+The conclusion is
+
+$$
+\mathsf{powCurve} \thinspace \xi \in A . \mathsf{curves} \thinspace u \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Steady.mem_curves
+    (h : Steady ξ) :
+    powCurve ξ ∈ A.curves u n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProjectionFormula"]
+    m1["NumericalClasses.Lemmas"]
+    m2["Functoriality"]
+    m3["ProductOfSurfaces.Lemmas"]
+    m4["ApproximateGeneration"]
+    m5["IdealCompletion"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[NumericalClasses.ProjectionFormula](ProjectionFormula.lean) · [NumericalClasses.Lemmas](Lemmas.lean) · [NumericalClasses.Functoriality](Functoriality.lean) · [ProductOfSurfaces.Lemmas](../../ProductOfSurfaces/Lemmas.lean) · [Sections.ApproximateGeneration](../Sections/ApproximateGeneration.lean) · [Sections.IdealCompletion](../Sections/IdealCompletion.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Ideals | 4 | [NumericalClasses/Basic](Basic.lean) → [Ideals/Basic](../Ideals/Basic.lean) |
 | Degenerations | 3 | [NumericalClasses/Lemmas](Lemmas.lean) → [Growth/ExtensionComparison](../../Degenerations/Growth/ExtensionComparison.lean) |
 | Sections | 3 | [NumericalClasses/Lemmas](Lemmas.lean) → [Sections/ApproximateGeneration](../Sections/ApproximateGeneration.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

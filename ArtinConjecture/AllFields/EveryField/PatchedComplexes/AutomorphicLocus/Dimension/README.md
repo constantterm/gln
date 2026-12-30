@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [PatchedComplexes
 
 [Dimension/Main](Main.lean) → [AutomorphicLocus/DimensionBound](../DimensionBound.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L153) at line 153
+## Statement of `out_or`
 
-~~~lean
-theorem Wide.retract {g : 𝕋 O D.K n →ₐ[O] B} (h : Wide S g) [IsNoetherianRing R] (ι : R →+* 𝕋 O D.K n) (r : 𝕋 O D.K n →+* R) (rel : rel₀ O n S ≤ RingHom.ker r)
-~~~
+In this directory, [Dimension.LocalConditions](LocalConditions.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TateFormula.lean](TateFormula.lean#L127) at line 127
+- $\lbrace i \thinspace l : \mathsf{Fin} \thinspace ( n + 1 ) \rbrace$
 
-~~~lean
-theorem exists_independent_tangentVectors [IsDomain A] [CharZero A] [Algebra O A] (f : 𝒰 O F n →ₐ[O] A) [IsLocalHom f] (le : Cond.all O n {} S ≤ RingHom.ker f) (dp : ∀ v : TamePrime₂ S, Deep v.1.1)
-~~~
+The conclusion is
+
+$$
+i \ne l \leftrightarrow \mathsf{Out} \thinspace s \thinspace i \thinspace l \lor \mathsf{Out} \thinspace s \thinspace l \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem out_or
+    {i l : Fin (n + 1)} :
+    i ≠ l ↔ Out s i l ∨ Out s l i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RigidFlags"]
+    m1["LocalConditions"]
+    m2["PoitouTate"]
+    m3["TateFormula"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[InnerPoints.RigidFlags](../../../RankInduction/InnerPoints/RigidFlags.lean) · [Dimension.LocalConditions](LocalConditions.lean) · [DualCocycles.PoitouTate](../../../../GaloisPoints/DualCocycles/PoitouTate.lean) · [Dimension.TateFormula](TateFormula.lean)
 
 ## Files here
 
@@ -56,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DimensionBound.lean | 1 | [Dimension/Main](Main.lean) → [AutomorphicLocus/DimensionBound](../DimensionBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [ArtinInduction/Main](Main.lean) → [AutomorphicFamilies/WeilTraceSum](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/WeilTraceSum.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L26) at line 26
+## Statement of `fz_eq_ap_or_am`
 
-~~~lean
-theorem ArtinGalois.ArtinFamilyInduction.artinInductionReduction_holds : ArtinGalois.ArtinFamilyInduction.ArtinInductionReduction := by
-~~~
+In this directory, [ArtinInduction.RealParameterSigns](RealParameterSigns.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FinitePlaces.lean](FinitePlaces.lean#L63) at line 63
+- $( z : \mathbb{C} )$
 
-~~~lean
-theorem fin_tr (hInd : ArtinGalois.InducedFamilyCharacter.IndTr) (hA' : ArtinGalois.Par.OfArtin K ρ A') (hI : letI := ArtinGalois.Top.alg h; ArtinGalois.Par.Ind A' θ)
-~~~
+The conclusion is
+
+$$
+\mathsf{fz} \thinspace z = \mathsf{ap} \lor \mathsf{fz} \thinspace z = \mathsf{am}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fz_eq_ap_or_am
+    (z : ℂ) :
+    fz z = ap ∨ fz z = am
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ArtinInduction"]
+    m1["RealParameterSigns"]
+    m2["RealPlacesAbove"]
+    m3["RealPlaces"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[BaseChange.ArtinInduction](../../Statements/BaseChange/ArtinInduction.lean) · [ArtinInduction.RealParameterSigns](RealParameterSigns.lean) · [ArtinInduction.RealPlacesAbove](RealPlacesAbove.lean) · [ArtinInduction.RealPlaces](RealPlaces.lean) · [ArtinInduction.Main](Main.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunctions | 2 | [ArtinInduction/FinitePlaces](FinitePlaces.lean) → [BrauerInduction/TwistedMultiplicities](../../LFunctions/BrauerInduction/TwistedMultiplicities.lean) |
 | ArtinGlobalization | 1 | [ArtinInduction/Main](Main.lean) → [ArtinGlobalization/Main](../ArtinGlobalization/Main.lean) |
 | Assembly | 1 | [ArtinInduction/Main](Main.lean) → [InductionBaseChange/Main](../../Assembly/InductionBaseChange/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

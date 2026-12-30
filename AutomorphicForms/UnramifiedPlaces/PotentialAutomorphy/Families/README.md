@@ -16,17 +16,53 @@ One exit from this directory is [GoodPlace](GoodPlace.lean), imported by [Potent
 
 [Families/GoodPlace](GoodPlace.lean) → [Assembly/FromLatticeTheorem](../Assembly/FromLatticeTheorem.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GoodPlace.lean](GoodPlace.lean#L233) at line 233
+## Statement of `exists_list`
 
-~~~lean
-theorem s_good : St_good := by
-~~~
+In this directory, [Families.DimensionCompactGroups](DimensionCompactGroups.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnramifiedForms.lean](UnramifiedForms.lean#L82) at line 82
+- $\lbrace a : \mathsf{Multiset} \thinspace \mathbb{C} \rbrace$
 
-~~~lean
-theorem s_dim : St_dim := by
-~~~
+- $\lbrace d : \mathbb{N} \rbrace$
+
+- $( h : a . \mathsf{card} = d )$
+
+The conclusion is
+
+$$
+\exists x : \mathsf{Fin} \thinspace d \to \mathbb{C} , \mathsf{Finset} . \mathsf{univ} . \mathsf{val} . \mathsf{map} \thinspace x = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_list
+    {a : Multiset ℂ}
+    {d : ℕ}
+    (h : a.card = d) :
+    ∃ x : Fin d → ℂ, Finset.univ.val.map x = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LatticeTheoremDefs"]
+    m1["DimensionCompactGroups"]
+    m2["UnramifiedForms"]
+    m3["NewtonPolytopeWidths"]
+    m4["FromLatticeTheorem"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[BasedRings.LatticeTheoremDefs](../BasedRings/LatticeTheoremDefs.lean) · [Families.DimensionCompactGroups](DimensionCompactGroups.lean) · [Families.UnramifiedForms](UnramifiedForms.lean) · [BasedRings.NewtonPolytopeWidths](../BasedRings/NewtonPolytopeWidths.lean) · [Assembly.FromLatticeTheorem](../Assembly/FromLatticeTheorem.lean)
 
 ## Files here
 
@@ -58,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 2 | [Families/GoodPlace](GoodPlace.lean) → [Assembly/FromLatticeTheorem](../Assembly/FromLatticeTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

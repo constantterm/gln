@@ -16,17 +16,47 @@ One exit from this directory is [TubePointBound](TubePointBound.lean), imported 
 
 [Bound/TubePointBound](TubePointBound.lean) → [Rows/CellSums](../CellSums.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TubePointBound.lean](TubePointBound.lean#L85) at line 85
+## Statement of `one_le_close`
 
-~~~lean
-theorem exists_gains (Z : Witness M A I η) (b : M ≲ lat N) (b' : lat N ≲ M) (s : S.Countable) (c : T.Countable) (d : Disjoint S T) (m : Lies S M)
-~~~
+In this directory, [Bound.PolynomialRoots](PolynomialRoots.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L89) at line 89
+- $\lbrace c : \mathsf{Fld} \rbrace$
 
-~~~lean
-theorem sum_covariance {f χ : G → ℝ} (b : ∀ g, |f g| ≤ H) (c Λ) :
-~~~
+The conclusion is
+
+$$
+1 \le \mathsf{close} \thinspace p \thinspace x \thinspace c \leftrightarrow p . \mathsf{abv} \thinspace ( x - c ) \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_le_close
+    {c : Fld} :
+    1 ≤ close p x c ↔ p.abv (x - c) < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SlopeClasses"]
+    m1["PolynomialRoots"]
+    m2["LatticePair"]
+    m3["LineInequalities"]
+    m4["JensenOnMostLines"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[MarkedPoints.SlopeClasses](../MarkedPoints/SlopeClasses.lean) · [Bound.PolynomialRoots](PolynomialRoots.lean) · [Bound.LatticePair](LatticePair.lean) · [Bound.LineInequalities](LineInequalities.lean) · [Jensen.JensenOnMostLines](../../../SecondReduction/Jensen/JensenOnMostLines.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | CellSums.lean | 1 | [Bound/TubePointBound](TubePointBound.lean) → [Rows/CellSums](../CellSums.lean) |
 | Main.lean | 1 | [Bound/Main](Main.lean) → [Rows/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

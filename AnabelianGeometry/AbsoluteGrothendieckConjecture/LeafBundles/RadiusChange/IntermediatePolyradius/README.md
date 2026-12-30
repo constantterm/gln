@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [LeafBundles/Main
 
 [IntermediatePolyradius/Main](Main.lean) → [MainTheorems/Splitting](../../MainTheorems/Splitting.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `dataAtSmallerPolyradius_D`
 
-~~~lean
-theorem exists_intermediate_polyradius_data : AbsoluteGrothendieck.PadicPeriodAnalysis.CharacteristicPolynomial.intermediatePolyradiusData := by
-~~~
+In this directory, [IntermediatePolyradius.SmallerPolyradius](SmallerPolyradius.lean#L101) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SmallerPolyradius.lean](SmallerPolyradius.lean#L103) at line 103
+- $( f : \mathbf{N1} \thinspace C^{\prime} \thinspace g \thinspace \rho )$
 
-~~~lean
-theorem dataAtSmallerPolyradius_U_col (j i : Fin n) :
-~~~
+Here $\mathbf{N1}$ denotes `polyradiusTateAlgebra`, $\mathbf{N2}$ denotes `dataAtSmallerPolyradius`.
+
+The conclusion is
+
+$$
+( \mathbf{N2} \thinspace X \thinspace \mathsf{hsub} \thinspace D \thinspace \mathsf{hDleib} \thinspace \mathsf{hDle} \thinspace \mathsf{hgle} \thinspace \mathsf{hD} ) . D \thinspace f = D \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dataAtSmallerPolyradius_D
+    (f : polyradiusTateAlgebra C' g ρ) :
+    (dataAtSmallerPolyradius X hsub D hDleib hDle hgle hD).D f = D f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LeibnizExtension"]
+    m1["SmallerPolyradius"]
+    m2["Main"]
+    m3["Splitting"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[IntermediatePolyradius.LeibnizExtension](LeibnizExtension.lean) · [IntermediatePolyradius.SmallerPolyradius](SmallerPolyradius.lean) · [IntermediatePolyradius.Main](Main.lean) · [MainTheorems.Splitting](../../MainTheorems/Splitting.lean)
 
 ## Files here
 
@@ -53,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MainTheorems | 1 | [IntermediatePolyradius/Main](Main.lean) → [MainTheorems/Splitting](../../MainTheorems/Splitting.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [Balance/Frames/M
 
 [Rows/Main](Main.lean) → [Frames/Main](../Balance/Frames/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L79) at line 79
+## Statement of `onRow_div`
 
-~~~lean
-theorem rows [IsRich L] (x : S.FirstDegreeLe X b) (m : (F.sample R f).IsLattice (F.w + F.gauss) (sysOver S f X) M) :
-~~~
+In this directory, [Rows.SheetTransfer](SheetTransfer.lean#L85) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Algebraic.lean](Algebraic.lean#L205) at line 205
+- $\lbrace x \thinspace y \rbrace$
 
-~~~lean
-theorem algebraic [IsRich L] {X : Sys Ω} {b : ℝ} (o : X.Over S.const ⊤) (x : S.Formula (X.source ⊓ X.kernel)) (t : ∀ Λ ≥ 0, (S.height 0).tilt X Λ ≤ b)
-~~~
+- $( a : \mathsf{res} \thinspace p \thinspace x = 0 )$
+
+- $( b : \mathsf{res} \thinspace p \thinspace y \ne 0 )$
+
+The conclusion is
+
+$$
+\mathsf{auxEmb} \thinspace y \ne 0 \land \mathsf{OnRow} \thinspace p \thinspace ( \mathsf{auxEmb} \thinspace x / \mathsf{auxEmb} \thinspace y )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem onRow_div
+    {x y}
+    (a : res p x = 0)
+    (b : res p y ≠ 0) :
+    auxEmb y ≠ 0 ∧ OnRow p (auxEmb x / auxEmb y)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["SheetTransfer"]
+    m2["SizesAtPlaces"]
+    m3["PrimeDilation"]
+    m4["LongestModule"]
+    m5["GaussPoints"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Rows.Defs](Defs.lean) · [Rows.SheetTransfer](SheetTransfer.lean) · [Rows.SizesAtPlaces](SizesAtPlaces.lean) · [Lattices.PrimeDilation](../../Lattices/PrimeDilation.lean) · [Rows.LongestModule](LongestModule.lean) · [Cuts.GaussPoints](../Cuts/GaussPoints.lean)
 
 ## Files here
 
@@ -75,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MainComponent | 8 | [Rows/Algebraic](Algebraic.lean) → [ConstantGaussExponent/Main](../../MainComponent/Frames/ConstantGaussExponent/Main.lean) |
 | Congruence | 7 | [Rows/Algebraic](Algebraic.lean) → [Lines/ChainOfCuts](../../Congruence/Fibre/GaussFibre/Lines/ChainOfCuts.lean) |
 | SecondReduction | 7 | [Rows/Defs](Defs.lean) → [SecondReduction/Defs](../../SecondReduction/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

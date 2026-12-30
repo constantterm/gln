@@ -16,17 +16,54 @@ One exit from this directory is [GaloisInvariants](GaloisInvariants.lean), impor
 
 [Freeness/GaloisInvariants](GaloisInvariants.lean) → [Residual/SelmerLeadingTerm](../../Bundles/Residual/SelmerLeadingTerm.lean) → … 18 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [GaloisInvariants.lean](GaloisInvariants.lean#L146) at line 146
+## Statement of `cf_eq_zero_iff_mem_range_cobd`
 
-~~~lean
-theorem finrank_comap_Fl_top : finrank k ((SelmerCocycleImage A Q ⊤ ρ j ∅).comap (eqv Q (sign D k b))) = Q.card + D.K.toSubgroup.relIndex D.E.E * p := by
-~~~
+In this directory, [Freeness.GaloisInvariants](GaloisInvariants.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Ranks.lean](Ranks.lean#L29) at line 29
+- $\lbrace h \rbrace$
 
-~~~lean
-theorem Split.exists_whole (hl : Y.relabel.lam = 1) (hL : L.Admissible X.n) (hQ : L.Sufficient (under x) Q)
-~~~
+$$
+( \mathsf{hh} : h \in \mathsf{LevelCocycles}_{2} \thinspace A \thinspace Q \thinspace B \thinspace \rho )
+$$
+
+The conclusion is
+
+$$
+\mathsf{cf} \thinspace Q \thinspace B \thinspace \rho \thinspace j \thinspace h = 0 \leftrightarrow h \in \mathsf{LinearMap} . \mathsf{range} \thinspace ( \mathsf{cobd} \thinspace ( \mathsf{up} \thinspace B \thinspace \rho ) . \mathsf{lin} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cf_eq_zero_iff_mem_range_cobd
+    {h}
+    (hh : h ∈ LevelCocycles₂ A Q B ρ) :
+    cf Q B ρ j h = 0 ↔ h ∈ LinearMap.range (cobd (up B ρ).lin)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InflationRestriction"]
+    m1["GaloisInvariants"]
+    m2["Nakayama"]
+    m3["MemLp"]
+    m4["BoundaryFibres"]
+    m5["SelmerLeadingTerm"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Freeness.InflationRestriction](InflationRestriction.lean) · [Freeness.GaloisInvariants](GaloisInvariants.lean) · [Freeness.Nakayama](Nakayama.lean) · [Compatibility.MemLp](../../../../../ForMathlib/Compatibility/MemLp.lean) · [Freeness.BoundaryFibres](BoundaryFibres.lean) · [Residual.SelmerLeadingTerm](../../Bundles/Residual/SelmerLeadingTerm.lean)
 
 ## Files here
 
@@ -64,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Bundles | 1 | [Freeness/GaloisInvariants](GaloisInvariants.lean) → [Residual/SelmerLeadingTerm](../../Bundles/Residual/SelmerLeadingTerm.lean) |
 | FittingBounds | 1 | [Freeness/Defs](Defs.lean) → [FittingBounds/UniversalCharacter](../FittingBounds/UniversalCharacter.lean) |
 | Freeness.lean | 1 | [Freeness/Ranks](Ranks.lean) → [GaloisRepresentations/Freeness](../Freeness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

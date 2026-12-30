@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [FirstPointClasses/Main](Main.lean) → [GenusBound/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L16) at line 16
+## Statement of `fs_le_atEveryPrime`
 
-~~~lean
-theorem fs_main_atEveryPrime (h : InAtEveryPrime p) (hT : T3_Cut_atEveryPrime p) (hFx : Fix_Cut_atEveryPrime p) (hD : Dis_Cut_atEveryPrime p) (hne : fs_NE (p := p)) :
-~~~
+In this directory, [FirstPointClasses.RestrictedForms](RestrictedForms.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CosetMembership.lean](CosetMembership.lean#L14) at line 14
+- $\lbrace z : \mathsf{PtAtEveryPrime} \thinspace M \rbrace$
 
-~~~lean
-theorem inv_mul_mem_of_class_at_point_atEveryPrime (h : InAtEveryPrime p) (T : PreAtEveryPrime A) (hE : T.E = ⊤) {z : PtAtEveryPrime M} {z' : PtAtEveryPrime M'} (s : StepAtEveryPrime z z')
-~~~
+- $\lbrace z^{\prime} : \mathsf{PtAtEveryPrime} \thinspace M^{\prime} \rbrace$
+
+- $( s : \mathbf{N1} \thinspace z \thinspace z^{\prime} )$
+
+Here $\mathbf{N1}$ denotes `StepAtEveryPrime`.
+
+The conclusion is
+
+$$
+M^{\prime} . V \le M . V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fs_le_atEveryPrime
+    {z : PtAtEveryPrime M}
+    {z' : PtAtEveryPrime M'}
+    (s : StepAtEveryPrime z z') :
+    M'.V ≤ M.V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>GenusBound.FirstPointClasses.RestrictedForms"]
+    m2["Embedding"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>GenusBound.FirstPointClasses.RestrictedForms"]
+    m4["ParentClass"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TowersToLine.Main](../../TowersToLine/Main.lean) · [FirstPointClasses.RestrictedForms](RestrictedForms.lean) · [ProjectiveLine.Embedding](../../TowersAndLogarithmicForms/ProjectiveLine/Embedding.lean) · [FirstPointClasses.RestrictedForms](../../../../AbsoluteGrothendieckConjecture/GenusBound/FirstPointClasses/RestrictedForms.lean) · [FirstPointClasses.ParentClass](ParentClass.lean)
 
 ## Files here
 
@@ -65,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [FirstPointClasses/Main](Main.lean) → [GenusBound/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

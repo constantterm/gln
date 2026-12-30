@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [EveryField/RankI
 
 [RibbonRelations/Main](Main.lean) → [RankInduction/FamilyPseudocharacter](../../../AllFields/EveryField/RankInduction/FamilyPseudocharacter.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L418) at line 418
+## Statement of `isTw_iff`
 
-~~~lean
-theorem rels_le (H : LadderSegmentFamilies 𝔜 I) (h1 : ∀ m, Always A fun a n b S => rel₁ O D n S ≤ I a n b S m) :
-~~~
+In this directory, [RibbonRelations.Twist](Twist.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Twist.lean](Twist.lean#L151) at line 151
+- $( \mathsf{he} : e \in \mathsf{Tan} \thinspace \pi \thinspace s )$
 
-~~~lean
-theorem family_rel {𝔶 : Ideal (𝒰 O D.K n)} {I : ℕ → Ideal (𝕋 O D.K n)} {b m : ℕ} (F : IsFamily I 𝔶 b S)
-~~~
+The conclusion is
+
+$$
+\mathsf{IsTw} \thinspace \pi \thinspace e \thinspace \psi \leftrightarrow ( \mathsf{uT} \thinspace O \thinspace D . K \thinspace n ) . \mathsf{map} \thinspace e = ( ( \mathsf{uT} \thinspace O \thinspace D . K \thinspace n ) . \mathsf{map} \thinspace \pi ) . \mathsf{tw} \thinspace \psi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isTw_iff
+    (he : e ∈ Tan π s) :
+    IsTw π e ψ ↔ (uT O D.K n).map e = ((uT O D.K n).map π).tw ψ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Algebra"]
+    m1["Twist"]
+    m2["Levels"]
+    m3["SummandsAndTwists"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[RibbonRelations.Algebra](Algebra.lean) · [RibbonRelations.Twist](Twist.lean) · [RankInduction.Levels](../../../AllFields/EveryField/RankInduction/Levels.lean) · [RankInduction.SummandsAndTwists](../../../AllFields/EveryField/RankInduction/SummandsAndTwists.lean) · [RibbonRelations.Main](Main.lean)
 
 ## Files here
 
@@ -53,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [RibbonRelations/Main](Main.lean) → [RankInduction/FamilyPseudocharacter](../../../AllFields/EveryField/RankInduction/FamilyPseudocharacter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Place/Primes/Mai
 
 [Orders/Main](Main.lean) → [Primes/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L51) at line 51
+## Statement of `exists_lt`
 
-~~~lean
-theorem likely_isFrob [Integers.Large L] (N : Cover Θ Z) : ∀ᶠ x in likely Θ.primes, ∃ θ, IsFrob N x.1 x.2 θ := by
-~~~
+In this directory, [Orders.ThetaCodeOrders](ThetaCodeOrders.lean#L101) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProportionalOrders.lean](ProportionalOrders.lean#L149) at line 149
+- $( e : 0 \lt b )$
 
-~~~lean
-theorem mul_le (h : M.Crosses a b) (k : M.symm.Crosses b' a') : a * b' ≤ a' * b := le_of_not_gt fun l => by
-~~~
+The conclusion is
+
+$$
+\exists j , Q . q \thinspace j \lt b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_lt
+    (e : 0 < b) :
+    ∃ j, Q.q j < b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProportionalOrders"]
+    m1["ThetaCodeOrders"]
+    m2["Orders.Main"]
+    m3["Primes.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Orders.ProportionalOrders](ProportionalOrders.lean) · [Orders.ThetaCodeOrders](ThetaCodeOrders.lean) · [Orders.Main](Main.lean) · [Primes.Main](../Main.lean)
 
 ## Files here
 
@@ -57,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | PureSequences.lean | 2 | [Orders/Defs](Defs.lean) → [Primes/PureSequences](../PureSequences.lean) |
 | Main.lean | 1 | [Orders/Main](Main.lean) → [Primes/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

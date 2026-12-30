@@ -16,17 +16,49 @@ One exit from this directory is [JacobianGlobalSectionsHopfAlgebra](JacobianGlob
 
 [GroupSchemeHopfAlgebras/JacobianGlobalSectionsHopfAlgebra](JacobianGlobalSectionsHopfAlgebra.lean) → [CanonicalLifts/TorsionCount](../../../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/CanonicalLifts/TorsionCount.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [JacobianGlobalSectionsHopfAlgebra.lean](JacobianGlobalSectionsHopfAlgebra.lean#L493) at line 493
+## Statement of `overIsoSpec_hom_left`
 
-~~~lean
-theorem GoodReductionJacobian.RelativeGroupLaw.exists_hopfAlgebra_algEquiv_globalSections_of_isAffineHom
-~~~
+In this directory, [GroupSchemeHopfAlgebras.JacobianGlobalSectionsHopfAlgebra](JacobianGlobalSectionsHopfAlgebra.lean#L197) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JacobianBialgebraHomOfHomomorphism.lean](JacobianBialgebraHomOfHomomorphism.lean#L187) at line 187
+- $[ \mathsf{IsAffine} \thinspace G . \mathsf{left} ]$
 
-~~~lean
-theorem GoodReductionJacobian.RelativeGroupLaw.exists_bialgHom_of_schemeHomOver_of_forall_mul
-~~~
+The conclusion is
+
+$$
+( \mathsf{overIsoSpec} \thinspace G ) . \mathsf{hom} . \mathsf{left} = G . \mathsf{left} . \mathsf{toSpec} \Gamma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma overIsoSpec_hom_left
+    [IsAffine G.left] :
+    (overIsoSpec G).hom.left = G.left.toSpecΓ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RelativeGroupLaw"]
+    m1["JacobianGlobal<br/>SectionsHopfAlgebra"]
+    m2["OpenCommand"]
+    m3["JacobianGroupObject"]
+    m4["TorsionCount"]
+    m5["CentralDegrees"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AbelianSchemes.RelativeGroupLaw](../../../Definitions/AbelianSchemes/RelativeGroupLaw.lean) · [GroupSchemeHopfAlgebras.JacobianGlobalSectionsHopfAlgebra](JacobianGlobalSectionsHopfAlgebra.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [RelativeGroupLaw.JacobianGroupObject](../RelativeGroupLaw/JacobianGroupObject.lean) · [CanonicalLifts.TorsionCount](../../../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/CanonicalLifts/TorsionCount.lean) · [IntegralModels.CentralDegrees](../../../../../Functoriality/SmallRank/ModuliSpaces/IntegralModels/CentralDegrees.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Functoriality | 2 | [GroupSchemeHopfAlgebras/JacobianBialgebraHomOfHomomorphism](JacobianBialgebraHomOfHomomorphism.lean) → [IntegralModels/CentralDegrees](../../../../../Functoriality/SmallRank/ModuliSpaces/IntegralModels/CentralDegrees.lean) |
 | AlgebraicGroupStructure | 1 | [GroupSchemeHopfAlgebras/JacobianGlobalSectionsHopfAlgebra](JacobianGlobalSectionsHopfAlgebra.lean) → [AlgebraicGroupStructure/JacobianBijectiveHomomorphismCharZero](../AlgebraicGroupStructure/JacobianBijectiveHomomorphismCharZero.lean) |
 | Motives | 1 | [GroupSchemeHopfAlgebras/JacobianGlobalSectionsHopfAlgebra](JacobianGlobalSectionsHopfAlgebra.lean) → [CanonicalLifts/TorsionCount](../../../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/CanonicalLifts/TorsionCount.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

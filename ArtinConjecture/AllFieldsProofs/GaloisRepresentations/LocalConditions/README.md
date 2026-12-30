@@ -16,17 +16,44 @@ One exit from this directory is [PlaceUniqueness](PlaceUniqueness.lean), importe
 
 [LocalConditions/PlaceUniqueness](PlaceUniqueness.lean) → [Control/Embeddings](../../../AllFields/Lifts/Classicality/Control/Embeddings.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PlaceUniqueness.lean](PlaceUniqueness.lean#L40) at line 40
+## Statement of `ArtinAllFieldsProofs.Top.placeUnique_holds`
 
-~~~lean
-theorem ArtinAllFieldsProofs.Top.placeUnique_holds : ArtinAllFieldsProofs.Top.PlaceUnique := by
-~~~
+In this directory, [LocalConditions.PlaceUniqueness](PlaceUniqueness.lean#L40) gives the following theorem. Section variables and instances remain in scope.
 
-From [UnramifiedDefs.lean](UnramifiedDefs.lean#L11) at line 11
+Here $\mathbf{N1}$ denotes `ArtinAllFieldsProofs`.
 
-~~~lean
-def LocUnr {p : ℕ} [Fact p.Prime] {K : Fld} [NumberField K] {v : RamanujanSelberg.Pl K} {n : ℕ} (ρ : Rep p n)
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} . \mathsf{Top} . \mathsf{PlaceUnique}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ArtinAllFieldsProofs.Top.placeUnique_holds :
+    ArtinAllFieldsProofs.Top.PlaceUnique
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlaceUniquenessStatement"]
+    m1["PlaceUniqueness"]
+    m2["Embeddings"]
+    m3["CuspidalityCriterion"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[LocalConditions.PlaceUniquenessStatement](PlaceUniquenessStatement.lean) · [LocalConditions.PlaceUniqueness](PlaceUniqueness.lean) · [Control.Embeddings](../../../AllFields/Lifts/Classicality/Control/Embeddings.lean) · [CuspForms.CuspidalityCriterion](../../../AllFields/EveryField/PatchedComplexes/CuspForms/CuspidalityCriterion.lean)
 
 ## Files here
 
@@ -55,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllFields | 1 | [LocalConditions/PlaceUniqueness](PlaceUniqueness.lean) → [Control/Embeddings](../../../AllFields/Lifts/Classicality/Control/Embeddings.lean) |
 | RepresentationTheory | 1 | [LocalConditions/UnramifiedDefs](UnramifiedDefs.lean) → [Burnside/Statement](../../RepresentationTheory/Burnside/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

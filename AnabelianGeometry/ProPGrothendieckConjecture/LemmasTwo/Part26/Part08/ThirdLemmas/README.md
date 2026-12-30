@@ -16,17 +16,50 @@ One exit from this directory is [Part06](Part06.lean), imported by [Part26/Main/
 
 [ThirdLemmas/Part06](Part06.lean) → [Main/Part02](../../Main/Part02.lean) → … 5 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Part06.lean](Part06.lean#L145) at line 145
+## Statement of `exists_le_mem_fixedField`
 
-~~~lean
-theorem s1_of : S1 := by
-~~~
+In this directory, [ThirdLemmas.Part04](Part04.lean#L69) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part07.lean](Part07.lean#L68) at line 68
+- $( O : \mathsf{OpenSubgroup} \thinspace Q )$
 
-~~~lean
-theorem s2_of (h4 : H4) (d0 : CurvesPositiveChar.D0) (_km : Z.TowerLayersStatement) (s1 : S1) : S2 := by
-~~~
+- $( a : T . \mathsf{KK} )$
+
+The conclusion is
+
+$$
+\exists O^{\prime} \le O , a \in \mathsf{fx} \thinspace ( \mathsf{Qb} \thinspace p ) \thinspace T . \mathsf{af} \thinspace O^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_le_mem_fixedField
+    (O : OpenSubgroup Q)
+    (a : T.KK) :
+    ∃ O' ≤ O, a ∈ fx (Qb p) T.af O'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part03"]
+    m1["Part04"]
+    m2["MemLp"]
+    m3["FiniteBranchPoints"]
+    m4["Part01"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ThirdLemmas.Part03](Part03.lean) · [ThirdLemmas.Part04](Part04.lean) · [Compatibility.MemLp](../../../../../../ForMathlib/Compatibility/MemLp.lean) · [OpenImageFamilies.FiniteBranchPoints](../../../../SurfaceGroupActions/OpenImageFamilies/FiniteBranchPoints.lean) · [ThirdLemmas.Part01](Part01.lean)
 
 ## Files here
 
@@ -79,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CurvesPositiveCharacteristic | 1 | [ThirdLemmas/Part11](Part11.lean) → [SecondLemmas/Part01](../../CurvesPositiveCharacteristic/SecondLemmas/Part01.lean) |
 | Part13 | 1 | [ThirdLemmas/Part01](Part01.lean) → [Lemmas/Part21](../../Part13/Lemmas/Part21.lean) |
 | Part24 | 1 | [ThirdLemmas/Part14](Part14.lean) → [LemmasFour/Part02](../../Part24/LemmasFour/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

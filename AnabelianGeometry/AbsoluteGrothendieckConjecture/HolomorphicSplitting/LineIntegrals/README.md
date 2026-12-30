@@ -16,17 +16,46 @@ One exit from this directory is [ContourShift](ContourShift.lean), imported by [
 
 [LineIntegrals/ContourShift](ContourShift.lean) → [HolomorphicSplitting/Theorems](../Theorems.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ContourShift.lean](ContourShift.lean#L15) at line 15
+## Statement of `verticalLine_contour_shift`
 
-~~~lean
-theorem verticalLine_contour_shift : Shift_Cut := by
-~~~
+In this directory, [LineIntegrals.ContourShift](ContourShift.lean#L15) gives the following theorem. Section variables and instances remain in scope.
 
-From [ParametricHolomorphy.lean](ParametricHolomorphy.lean#L7) at line 7
+Here $\mathbf{N1}$ denotes `Shift_Cut`.
 
-~~~lean
-theorem holomorphic_parametric_integral : Par_Cut := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem verticalLine_contour_shift :
+    Shift_Cut
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["ContourShift"]
+    m2["Theorems"]
+    m3["Exterior<br/>Approximation.Main"]
+    m4["RiemannExistence.Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[HolomorphicSplitting.IntermediateStatements](../IntermediateStatements.lean) · [LineIntegrals.ContourShift](ContourShift.lean) · [HolomorphicSplitting.Theorems](../Theorems.lean) · [ExteriorApproximation.Main](../ExteriorApproximation/Main.lean) · [RiemannExistence.Main](../../RiemannExistence/Main.lean)
 
 ## Files here
 
@@ -52,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Theorems.lean | 2 | [LineIntegrals/ContourShift](ContourShift.lean) → [HolomorphicSplitting/Theorems](../Theorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

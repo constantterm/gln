@@ -16,17 +16,55 @@ One exit from this directory is [FinitePoints](FinitePoints.lean), imported by [
 
 [Prime/FinitePoints](FinitePoints.lean) → [LocalComparison/PrimeAndHalfBalls](../../../../TorsionSheavesShort/LocalComparison/PrimeAndHalfBalls.lean) → … 10 modules … → [Results/Main](../../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../../Results/All.lean)
 
-From [FinitePoints.lean](FinitePoints.lean#L68) at line 68
+## Statement of `theta_nonneg`
 
-~~~lean
-theorem exists_primePoints (fixed : ∀ p, (c p).IsFixed) (m0 : m ≠ 0) : ∃ (𝒱 : Finset _) (k : ℕ), (∀ v ∈ 𝒱, FinitePlace.mk v (m : Fld (base n)) < 1) ∧ ∀ ε ≥ (0 : ℝ),
-~~~
+In this directory, [Prime.Polytope](Polytope.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FinitePointPath.lean](FinitePointPath.lean#L41) at line 41
+- $( \mathsf{two} : n \le 2 )$
 
-~~~lean
-theorem exists_primeTrail [Subsingleton (InfinitePlace (Fld n))] (large : BoundsNodes n o) {c : Q → Chain (base n)} (fixed : ∀ p, (c p).IsFixed) (ρ : Q → Q') (γ : linearGL (base n))
-~~~
+- $( \mathsf{fixed} : c . \mathsf{IsFixed} )$
+
+- $( z : \mathsf{IsFinite} \thinspace c )$
+
+The conclusion is
+
+$$
+0 \le c . \mathsf{val} \thinspace ( \mathsf{thetaUnit} \thinspace n \thinspace 0 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem theta_nonneg
+    (two : n ≤ 2)
+    (fixed : c.IsFixed)
+    (z : IsFinite c) :
+    0 ≤ c.val (thetaUnit n 0)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Legs"]
+    m1["Polytope"]
+    m2["Main"]
+    m3["FlatBand"]
+    m4["FinitePoints"]
+    m5["BranchExistence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[HodgeClass.Legs](../../../../../../ShtukaSquare/HodgeClass/Legs.lean) · [Prime.Polytope](Polytope.lean) · [Majorant.Main](../Majorant/Main.lean) · [Boxes.FlatBand](../FlatBand.lean) · [Prime.FinitePoints](FinitePoints.lean) · [TopClass.BranchExistence](../../../../StableLattices/TopClass/BranchExistence.lean)
 
 ## Files here
 
@@ -59,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | TorsionSheavesShort | 2 | [Prime/FinitePointPath](FinitePointPath.lean) → [LocalComparison/PointGeometryExistence](../../../../TorsionSheavesShort/LocalComparison/PointGeometryExistence.lean) |
 | StableLattices | 1 | [Prime/Polytope](Polytope.lean) → [TopClass/BranchExistence](../../../../StableLattices/TopClass/BranchExistence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

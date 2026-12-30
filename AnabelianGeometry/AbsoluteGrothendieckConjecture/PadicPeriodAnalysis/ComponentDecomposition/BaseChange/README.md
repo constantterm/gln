@@ -16,17 +16,49 @@ One exit from this directory is [BaseField](BaseField.lean), imported by [SenThe
 
 [BaseChange/BaseField](BaseField.lean) → [GaussPoints/Statement](../../../SenTheoryFullRank/GaussPoints/Statement.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BaseField.lean](BaseField.lean#L77) at line 77
+## Statement of `C_le_C1`
 
-~~~lean
-theorem componentBoundBaseField''_of (S : W4Base p Cp G)
-~~~
+In this directory, [BaseChange.BaseField](BaseField.lean#L67) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PolynomialReduction.lean](PolynomialReduction.lean#L67) at line 67
+- $( S : \mathsf{W4Base} \thinspace p \thinspace \mathsf{Cp} \thinspace G )$
 
-~~~lean
-theorem Lift_of'' (S : W4Base p Cp G) (hfin : componentBoundFiniteExtension S)
-~~~
+Here $\mathbf{N1}$ denotes `closedGaussVariableField`.
+
+The conclusion is
+
+$$
+S . C \le \mathbf{N1} \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem C_le_C1
+    (S : W4Base p Cp G) :
+    S.C ≤ closedGaussVariableField S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PolynomialReduction"]
+    m1["BaseField"]
+    m2["MonomialJoint"]
+    m3["Homogenisation"]
+    m4["Statement"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[BaseChange.PolynomialReduction](PolynomialReduction.lean) · [BaseChange.BaseField](BaseField.lean) · [BaseChange.MonomialJoint](MonomialJoint.lean) · [BaseChange.Homogenisation](Homogenisation.lean) · [GaussPoints.Statement](../../../SenTheoryFullRank/GaussPoints/Statement.lean)
 
 ## Files here
 
@@ -80,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | KummerTheory | 2 | [BaseChange/FromGenerators](FromGenerators.lean) → [KummerTheory/VariablesFromLinearForms](../../KummerTheory/VariablesFromLinearForms.lean) |
 | LeafBundles | 2 | [BaseChange/Trace](Trace.lean) → [Embeddings/FiniteExtension](../../../LeafBundles/TraceDecomposition/Embeddings/FiniteExtension.lean) |
 | AlmostOrthogonalBases | 1 | [BaseChange/Quotients](Quotients.lean) → [InvariantBasis/Norms](../../../AlmostOrthogonalBases/InvariantBasis/Norms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [HeckeOperators](HeckeOperators.lean), imported 
 
 [SemilinearTransport/HeckeOperators](HeckeOperators.lean) → [GaloisEquivariantComparison/ComparisonMap](../GaloisEquivariantComparison/ComparisonMap.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HeckeOperators.lean](HeckeOperators.lean#L26) at line 26
+## Statement of `cc_cc`
 
-~~~lean
-theorem ArtinGalois.Fam.iotaTrH_holds : ArtinGalois.Fam.IotaTrH := by
-~~~
+In this directory, [SemilinearTransport.CoefficientModules](CoefficientModules.lean#L15) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GroupCohomology.lean](GroupCohomology.lean#L120) at line 120
+- $( x : \mathsf{Ql} \thinspace B . p )$
 
-~~~lean
-lemma cohomologyTransport_map_comm (a : A ⟶ A) (a' : A' ⟶ A') (h : ∀ v, T.f (a.hom v) = a'.hom (T.f v)) (n : ℕ)
-~~~
+The conclusion is
+
+$$
+\mathsf{cc} \thinspace B \thinspace ( \mathsf{cc} \thinspace B \thinspace x ) = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma cc_cc
+    (x : Ql B.p) :
+    cc B (cc B x) = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeylData"]
+    m1["CoefficientModules"]
+    m2["CohomologyComparison.<br/>HeckeOperators"]
+    m3["SemilinearTransport.<br/>HeckeOperators"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SemilinearTransport.WeylData](WeylData.lean) · [SemilinearTransport.CoefficientModules](CoefficientModules.lean) · [CohomologyComparison.HeckeOperators](../../Statements/CohomologyComparison/HeckeOperators.lean) · [SemilinearTransport.HeckeOperators](HeckeOperators.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisEquivariantComparison | 2 | [SemilinearTransport/GroupCohomology](GroupCohomology.lean) → [GaloisEquivariantComparison/CohomologyPullback](../GaloisEquivariantComparison/CohomologyPullback.lean) |
 | SolubleLayers | 2 | [SemilinearTransport/HeckeOperators](HeckeOperators.lean) → [Assembly/HidaTower](../../../SolubleLayers/LinearMethod/Assembly/HidaTower.lean) |
 | RepresentationTheory | 1 | [SemilinearTransport/WeylData](WeylData.lean) → [WeylModules/LowestWeightVector](../../RepresentationTheory/WeylModules/LowestWeightVector.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

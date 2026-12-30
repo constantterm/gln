@@ -16,17 +16,45 @@ One exit from this directory is [InductionIdentities](InductionIdentities.lean),
 
 [AuxiliaryCharacters/InductionIdentities](InductionIdentities.lean) → [AutomorphicFamilies/WeilTraceSum](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/WeilTraceSum.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InductionIdentities.lean](InductionIdentities.lean#L150) at line 150
+## Statement of `ind_star`
 
-~~~lean
-theorem diag_term (D : Dec F K K) (c₀ : Fin D.r) (hA : A1 D c₀ = A2 D c₀) (hb : Function.Bijective (A1 D c₀))
-~~~
+In this directory, [AuxiliaryCharacters.InductionIdentities](InductionIdentities.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L5) at line 5
+- $( b : \mathsf{Dat} \thinspace K )$
 
-~~~lean
-theorem ArtinGalois.EN.nChars_holds : ArtinGalois.EN.NChars := by
-~~~
+The conclusion is
+
+$$
+\mathsf{star} \thinspace ( \mathsf{ind} \thinspace F \thinspace b ) = \mathsf{ind} \thinspace F \thinspace ( \mathsf{star} \thinspace b )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ind_star
+    (b : Dat K) :
+    star (ind F b) = ind F (star b)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SplitPrimes"]
+    m1["InductionIdentities"]
+    m2["ComponentRamification"]
+    m3["WeilTraceSum"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[AuxiliaryCharacters.SplitPrimes](SplitPrimes.lean) · [AuxiliaryCharacters.InductionIdentities](InductionIdentities.lean) · [AuxiliaryCharacters.ComponentRamification](ComponentRamification.lean) · [AutomorphicFamilies.WeilTraceSum](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/WeilTraceSum.lean)
 
 ## Files here
 
@@ -64,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [AuxiliaryCharacters/Main](Main.lean) → [InductionBaseChange/Main](../../Assembly/InductionBaseChange/Main.lean) |
 | SolubleLayers | 1 | [AuxiliaryCharacters/InductionIdentities](InductionIdentities.lean) → [AutomorphicFamilies/WeilTraceSum](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/WeilTraceSum.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [TotallySplit](TotallySplit.lean), imported by [
 
 [MoretBailly/TotallySplit](TotallySplit.lean) → [TwistedModularCurve/Defs](../../EllipticCurves/TwistedModularCurve/Defs.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TotallySplit.lean](TotallySplit.lean#L5) at line 5
+## Statement of `exists_ne`
 
-~~~lean
-def MoretBaillyPop : Prop := ∀ (K : Type) [Field K] [CharZero K] (Kb : Type) [Field Kb] [Algebra K Kb] [IsAlgClosure K Kb]
-~~~
+In a related module on the import path, [MoretBailly.Defs](../../Curves/MoretBailly/Defs.lean#L627) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PlaneCurves.lean](PlaneCurves.lean#L7) at line 7
+- $\lbrace D : \mathsf{Divisor} \thinspace k \thinspace L \rbrace$
 
-~~~lean
-noncomputable def ev {K : Type} [Field K] (L : Type) [Field L] [Algebra K L]
-~~~
+- $( h : \mathsf{ell} \thinspace D \ne 0 )$
+
+The conclusion is
+
+$$
+\exists f \in \mathsf{LSpace} \thinspace D , f \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ne
+    {D : Divisor k L}
+    (h : ell D ≠ 0) :
+    ∃ f ∈ LSpace D, f ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TotallySplit"]
+    m1["MoretBailly.Defs"]
+    m2["TwistedModularCurve.Defs"]
+    m3["CompletionsWeak<br/>Approximation"]
+    m4["AdelicIndex"]
+    m5["IsCurveOver"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+    m4 --> m1
+    m5 --> m1
+```
+
+[MoretBailly.TotallySplit](TotallySplit.lean) · [MoretBailly.Defs](../../Curves/MoretBailly/Defs.lean) · [TwistedModularCurve.Defs](../../EllipticCurves/TwistedModularCurve/Defs.lean) · [MoretBailly.CompletionsWeakApproximation](../../Curves/MoretBailly/CompletionsWeakApproximation.lean) · [AlgebraicCurve.AdelicIndex](../../../../AlgebraicGeometry/CurvesAndAbelianSchemes/Definitions/AlgebraicCurve/AdelicIndex.lean) · [AlgebraicCurve.IsCurveOver](../../../../AlgebraicGeometry/CurvesAndAbelianSchemes/Definitions/AlgebraicCurve/IsCurveOver.lean)
 
 ## Files here
 
@@ -45,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Curves | 3 | [MoretBailly/TotallySplit](TotallySplit.lean) → [MoretBailly/Defs](../../Curves/MoretBailly/Defs.lean) |
 | EllipticCurves | 1 | [MoretBailly/TotallySplit](TotallySplit.lean) → [TwistedModularCurve/Defs](../../EllipticCurves/TwistedModularCurve/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

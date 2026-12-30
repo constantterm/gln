@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [Canonical/Purity
 
 [Translates/Main](Main.lean) → [Purity/Main](../Main.lean) → … 15 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L214) at line 214
+## Statement of `exists_keep`
 
-~~~lean
-theorem _root_.SteinbergForms.Canonical.Folding.HasCores.arrays (h : HasCores (c.maps.target L)) (s : PairedFactors.Scales) : Arrays (c.maps.target L) s := (pools steady big h).arrays s
-~~~
+In this directory, [Translates.Corner](Corner.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L13) at line 13
+- $( n )$
 
-~~~lean
-structure Core (m : ℕ) (w : Fin 2 → ℝ) (B e : ℝ) (N : Set X.G) where
-~~~
+- $\lbrace \rho \rbrace$
+
+- $( p : 0 \lt \rho )$
+
+The conclusion is
+
+$$
+\exists N \gt 0 , 1 - \rho \le \mathsf{keep} \thinspace n \thinspace N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_keep
+    (n)
+    {ρ}
+    (p : 0 < ρ) :
+    ∃ N > 0, 1 - ρ ≤ keep n N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TranslateIdeal"]
+    m1["Corner"]
+    m2["Walls"]
+    m3["FormTranslatesVote"]
+    m4["BoundedTranslations"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[CoveringMap.TranslateIdeal](../../CoveringMap/TranslateIdeal.lean) · [Translates.Corner](Corner.lean) · [Translates.Walls](Walls.lean) · [Translates.FormTranslatesVote](FormTranslatesVote.lean) · [Translates.BoundedTranslations](BoundedTranslations.lean)
 
 ## Files here
 
@@ -68,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Cores | 1 | [Translates/Defs](Defs.lean) → [Cores/InitialGerms](../Cores/InitialGerms.lean) |
 | Main.lean | 1 | [Translates/Main](Main.lean) → [Purity/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

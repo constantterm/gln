@@ -16,17 +16,55 @@ One exit from this directory is [FunctionField](FunctionField.lean), imported by
 
 [FunctionFieldTransport/FunctionField](FunctionField.lean) → [FunctionFields/AutomorphismDegree](../../Heights/FunctionFields/AutomorphismDegree.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FunctionField.lean](FunctionField.lean#L53) at line 53
+## Statement of `tr_iff`
 
-~~~lean
-theorem isFunField_of_algEquiv (e : F ≃ₐ[K] F') (h : IsFunField K F) : IsFunField K F' := by
-~~~
+In a related module on the import path, [FunctionFields.AutomorphismDegree](../../Heights/FunctionFields/AutomorphismDegree.lean#L91) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RiemannRochGenus.lean](RiemannRochGenus.lean#L76) at line 76
+- $[ \mathsf{IsAlgClosed} \thinspace k ]$
 
-~~~lean
-theorem isGenus_of_algEquiv (e : F ≃ₐ[K] F') {g : ℤ} (h : IsGenus K F g) :
-~~~
+- $( \mathsf{hk} : \forall c , c \in k \leftrightarrow \sigma \thinspace c \in k )$
+
+- $( x : L )$
+
+The conclusion is
+
+$$
+\mathsf{Transcendental} \thinspace k \thinspace x \leftrightarrow \mathsf{Transcendental} \thinspace k \thinspace ( \sigma \thinspace x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tr_iff
+    [IsAlgClosed k]
+    (hk : ∀ c, c ∈ k ↔ σ c ∈ k)
+    (x : L) :
+    Transcendental k x ↔ Transcendental k (σ x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FunctionField"]
+    m1["AutomorphismDegree"]
+    m2["DegreeZeroClasses"]
+    m3["GoodReduction"]
+    m4["ResidueIsomorphism"]
+    m5["FiniteExtension"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m5 --> m1
+```
+
+[FunctionFieldTransport.FunctionField](FunctionField.lean) · [FunctionFields.AutomorphismDegree](../../Heights/FunctionFields/AutomorphismDegree.lean) · [DivisorClasses.DegreeZeroClasses](../../FinitenessOfRationalPoints/DivisorClasses/DegreeZeroClasses.lean) · [FunctionFieldTransport.GoodReduction](GoodReduction.lean) · [ReductionLifting.ResidueIsomorphism](../ReductionLifting/ResidueIsomorphism.lean) · [GenericPoint.FiniteExtension](../GenericPoint/FiniteExtension.lean)
 
 ## Files here
 
@@ -63,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Heights | 1 | [FunctionFieldTransport/FunctionField](FunctionField.lean) → [FunctionFields/AutomorphismDegree](../../Heights/FunctionFields/AutomorphismDegree.lean) |
 | ReductionDescent | 1 | [FunctionFieldTransport/ReductionDatum](ReductionDatum.lean) → [ReductionDescent/DegreeOneDatum](../ReductionDescent/DegreeOneDatum.lean) |
 | UltraproductGenus | 1 | [FunctionFieldTransport/RiemannRochGenus](RiemannRochGenus.lean) → [UltraproductGenus/LayerImage](../UltraproductGenus/LayerImage.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

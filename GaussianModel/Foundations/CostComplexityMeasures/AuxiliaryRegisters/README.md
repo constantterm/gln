@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Cost
 
 [AuxiliaryRegisters/Main](Main.lean) → [CostComplexityMeasures/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L48) at line 48
+## Statement of `wires_le_of_log_le`
 
-~~~lean
-theorem batches_holds : Batches := by
-~~~
+In this directory, [AuxiliaryRegisters.SingleStep](SingleStep.lean#L74) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SingleStep.lean](SingleStep.lean#L213) at line 213
+- $( \mathsf{hp} : 0 \lt p )$
 
-~~~lean
-lemma run {κ D : ℕ} (hn : 0 < n) (bn : n ≤ c ^ k) (hH : 0 ≤ H) (hD : E ^ 7 < 2 ^ D)
-~~~
+- $( \mathsf{hq} : 0 \lt q )$
+
+- $( \mathsf{hs} : 0 \lt s )$
+
+- $( h : \mathsf{log} \thinspace p + \mathsf{log} \thinspace q + 2 \cdot \rho \cdot \mathsf{log} \thinspace s + x \cdot j \le y^{\prime} )$
+
+The conclusion is
+
+$$
+p \le E \land q \le E \land s \le E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma wires_le_of_log_le
+    (hp : 0 < p)
+    (hq : 0 < q)
+    (hs : 0 < s)
+    (h : log p + log q + 2 * ρ * log s + x * j ≤ y') :
+    p ≤ E ∧ q ≤ E ∧ s ≤ E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FunnelsWithGap"]
+    m1["SingleStep"]
+    m2["AuxiliaryRegisters.Main"]
+    m3["CostComplexity<br/>Measures.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[AuxiliaryRegisters.FunnelsWithGap](FunnelsWithGap.lean) · [AuxiliaryRegisters.SingleStep](SingleStep.lean) · [AuxiliaryRegisters.Main](Main.lean) · [CostComplexityMeasures.Main](../Main.lean)
 
 ## Files here
 
@@ -53,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [AuxiliaryRegisters/Main](Main.lean) → [CostComplexityMeasures/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

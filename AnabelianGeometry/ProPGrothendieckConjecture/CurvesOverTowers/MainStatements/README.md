@@ -16,17 +16,49 @@ One exit from this directory is [BoundedLocalDegrees](BoundedLocalDegrees.lean),
 
 [MainStatements/BoundedLocalDegrees](BoundedLocalDegrees.lean) → [OpenMaps/Statement](../OpenMaps/Statement.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BoundedLocalDegrees.lean](BoundedLocalDegrees.lean#L5) at line 5
+## Statement of `res_eq_one_iff_mem_geometric`
 
-~~~lean
-def HasBoundedLocalDegreesAtPlace (p l : ℕ) [Fact p.Prime] (L : Type) [Field L] : Prop := ∃ (i : L →+* PadicAlgCl p) (N : ℕ), ∀ a, ¬ l ^ N ∣ (minpoly ℚ_[p] (i a)).natDegree
-~~~
+In a related module on the import path, [LargeGroupOfPairs.Main](../LargeGroupOfPairs/Main.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GeometricRank.lean](GeometricRank.lean#L6) at line 6
+- $( g )$
 
-~~~lean
-def HyperbolicCurve.GeometricRankLe (X : HyperbolicCurve) (p m : ℕ) : Prop := {χ : Ge X.F →* Multiplicative (ZMod p) | IsOpen (χ.ker : Set (Ge X.F)) ∧ NuS X.F X.C Set.univ ≤ χ.ker}.encard ≤ p ^ m
-~~~
+The conclusion is
+
+$$
+Z . \mathsf{res} \thinspace ( \iota \thinspace g ) = 1 \leftrightarrow g \in \mathsf{Ge} \thinspace X . F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem res_eq_one_iff_mem_geometric
+    (g) :
+    Z.res (ι g) = 1 ↔ g ∈ Ge X.F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GeometricIsomorphisms"]
+    m1["Main"]
+    m2["HyperbolicCurve"]
+    m3["LocalElements"]
+    m4["DifferenceSizes"]
+    m5["Conjugacy"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m4 --> m1
+    m5 --> m1
+```
+
+[MainStatements.GeometricIsomorphisms](GeometricIsomorphisms.lean) · [LargeGroupOfPairs.Main](../LargeGroupOfPairs/Main.lean) · [CurvesOverTowers.HyperbolicCurve](../HyperbolicCurve.lean) · [Statements.LocalElements](../Statements/LocalElements.lean) · [Statements.DifferenceSizes](../Statements/DifferenceSizes.lean) · [PadicSeriesOnSheets.Conjugacy](../PadicSeriesOnSheets/Conjugacy.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Statements | 2 | [MainStatements/BoundedLocalDegrees](BoundedLocalDegrees.lean) → [Statements/LocalElements](../Statements/LocalElements.lean) |
 | AllIsomorphisms | 1 | [MainStatements/AllIsomorphisms](AllIsomorphisms.lean) → [Kernel/Main](../AllIsomorphisms/Kernel/Main.lean) |
 | GraphsAndZeros | 1 | [MainStatements/GeometricRank](GeometricRank.lean) → [Lemmas/Part01](../GraphsAndZeros/Lemmas/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

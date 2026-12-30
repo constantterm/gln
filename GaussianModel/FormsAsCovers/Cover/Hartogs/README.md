@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Cover/RankOneCom
 
 [Hartogs/Main](Main.lean) → [RankOneComparison/Main](../RankOneComparison/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `exists_passes`
 
-~~~lean
-theorem AreEquations.orders {D u} (h : AreEquations R D u) (rich : (consts R.curve).Rich) (𝓜 : (𝔽).Moderate) (𝓣 : (𝔽).Two) :
-~~~
+In this directory, [Hartogs.OrderProperties](OrderProperties.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OrderProperties.lean](OrderProperties.lean#L178) at line 178
+- $( S : \mathsf{SquarePlaces} \thinspace N )$
 
-~~~lean
-theorem most_member : ∀ᶠ p in R.ext.copies, ∀ S : SquarePlaces N, ∀ σ > 0, ∃ δ > 0, ∀ {X D D₁ D₂ a b d d₁ d₂}, Knows 𝒞 p S (0, X, 0) a → Knows 𝒞 p S (0, 0, X) b →
-~~~
+- $( \mathsf{pos} : 0 \lt \varepsilon )$
+
+The conclusion is
+
+$$
+\exists \eta : \mathbb{Q} , ( 0 : \mathbb{R} ) \lt \eta \land ( \eta : \mathbb{R} ) \le 1 \land \mathsf{Passes} \thinspace S \thinspace \eta \thinspace \varepsilon
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_passes
+    (S : SquarePlaces N)
+    (pos : 0 < ε) :
+    ∃ η : ℚ, (0 : ℝ) < η ∧ (η : ℝ) ≤ 1 ∧ Passes S η ε
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SquareOfCover"]
+    m1["OrderProperties"]
+    m2["Main"]
+    m3["BandEquation"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Hartogs.SquareOfCover](SquareOfCover.lean) · [Hartogs.OrderProperties](OrderProperties.lean) · [Hartogs.Main](Main.lean) · [UnitsOnBand.BandEquation](../../MainTheorem/PiecesTheorem/Base/UnitsOnBand/BandEquation.lean)
 
 ## Files here
 
@@ -67,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | MainTheorem | 1 | [Hartogs/OrderProperties](OrderProperties.lean) → [UnitsOnBand/BandEquation](../../MainTheorem/PiecesTheorem/Base/UnitsOnBand/BandEquation.lean) |
 | RankOneComparison | 1 | [Hartogs/Main](Main.lean) → [RankOneComparison/Main](../RankOneComparison/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

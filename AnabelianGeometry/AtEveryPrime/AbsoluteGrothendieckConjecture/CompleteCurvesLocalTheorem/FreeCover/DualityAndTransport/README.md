@@ -16,17 +16,54 @@ One exit from this directory is [TwistGroup](TwistGroup.lean), imported by [Clos
 
 [DualityAndTransport/TwistGroup](TwistGroup.lean) → [AbelRelation/SenMatrixTrace](../../ClosedSurfaceGroups/AbelRelation/SenMatrixTrace.lean) → … 8 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [TwistGroup.lean](TwistGroup.lean#L314) at line 314
+## Statement of `mem_twistSubgroup_of_mem_twistDomain_atEveryPrime`
 
-~~~lean
-theorem exists_isFoxDerivationMatrix_transportedBasis_atEveryPrime (hP : Pair p X.ρ M.V act M.ab) (hP1 : Pair p X1.ρ M1.V act1 M1.ab) :
-~~~
+In this directory, [DualityAndTransport.TwistGroup](TwistGroup.lean#L95) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GeneratorDerivativeMatrix.lean](GeneratorDerivativeMatrix.lean#L231) at line 231
+- $\lbrace \tau : \mathbf{N1} \thinspace p \rbrace$
 
-~~~lean
-theorem boundary_equivariant_of_isFoxDerivationMatrix₂_atEveryPrime {X : CtxAtEveryPrime p} (M : ModAtEveryPrime X) {act : OpenInertiaAction p M.h} {U : padicInertiaSubgroup p → Matrix (Fin M.R) (Fin M.…
-~~~
+- $( h : \tau \in \mathbf{N2} \thinspace y \thinspace \mathsf{act} \thinspace \mathsf{act1} )$
+
+Here $\mathbf{N1}$ denotes `padicInertiaSubgroup`, $\mathbf{N2}$ denotes `twistDomainSubgroupAtEveryPrime`, $\mathbf{N3}$ denotes `twistSubgroupAtEveryPrime`.
+
+The conclusion is
+
+$$
+\tau \in \mathbf{N3} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_twistSubgroup_of_mem_twistDomain_atEveryPrime
+    {τ : padicInertiaSubgroup p}
+    (h : τ ∈ twistDomainSubgroupAtEveryPrime y act act1) :
+    τ ∈ twistSubgroupAtEveryPrime y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TransportMatrix"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.CompleteCurves<br/>LocalTheorem.FreeCover.DualityAndTransport.TwistGroup"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.Complete<br/>CurvesLocalTheorem.FreeCover.DualityAndTransport.TwistGroup"]
+    m3["TransportedMatrices"]
+    m4["SenMatrixTrace"]
+    m5["WeightZeroValues"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[DualityAndTransport.TransportMatrix](TransportMatrix.lean) · [DualityAndTransport.TwistGroup](TwistGroup.lean) · [DualityAndTransport.TwistGroup](../../../../../AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/FreeCover/DualityAndTransport/TwistGroup.lean) · [DualityAndTransport.TransportedMatrices](TransportedMatrices.lean) · [AbelRelation.SenMatrixTrace](../../ClosedSurfaceGroups/AbelRelation/SenMatrixTrace.lean) · [UniversalNorms.WeightZeroValues](../../ClosedSurfaceGroups/UniversalNorms/WeightZeroValues.lean)
 
 ## Files here
 
@@ -69,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Transport | 2 | [DualityAndTransport/TwistGroup](TwistGroup.lean) → [Transport/SymmetryEquivariance](../../Transport/SymmetryEquivariance.lean) |
 | FormLeibnizRule | 1 | [DualityAndTransport/CycleFormTheta](CycleFormTheta.lean) → [FormLeibnizRule/Main](../../FormLeibnizRule/Main.lean) |
 | HomologyCharacter | 1 | [DualityAndTransport/TwistGroup](TwistGroup.lean) → [AbelRelation/SenTrace](../../../HomologyCharacter/ClosedSurfaceGroups/AbelRelation/SenTrace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

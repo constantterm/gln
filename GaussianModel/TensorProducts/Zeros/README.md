@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [GaussianModel/Te
 
 [Zeros/Main](Main.lean) → [TensorProducts/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L79) at line 79
+## Statement of `ramp_eq_zero_of_neg`
 
-~~~lean
-theorem WeakGeometry.symmetricPowers (H : WeakGeometry) : SymmetricPowers := fun f m => by
-~~~
+In this directory, [Zeros.SharpCut](SharpCut.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CharactersAndTwists.lean](CharactersAndTwists.lean#L207) at line 207
+- $\lbrace L \rbrace$
 
-~~~lean
-theorem regular_of_character (m : χ ∈ characters) : χ ∘ place ∈ regular := by
-~~~
+- $( h : 0 \lt L )$
+
+The conclusion is
+
+$$
+\forall u \lt 0 , \mathsf{smoothStep}_{2} \thinspace L \thinspace u = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ramp_eq_zero_of_neg
+    {L}
+    (h : 0 < L) :
+    ∀ u < 0, smoothStep₂ L u = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OscillatingProfiles"]
+    m1["SharpCut"]
+    m2["LaplaceTransform"]
+    m3["EulerProduct"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Zeros.OscillatingProfiles](OscillatingProfiles.lean) · [Zeros.SharpCut](SharpCut.lean) · [Zeros.LaplaceTransform](LaplaceTransform.lean) · [Zeros.EulerProduct](EulerProduct.lean)
 
 ## Files here
 
@@ -66,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CuspForms | 1 | [Zeros/Defs](Defs.lean) → [CuspForms/SmoothVector](../CuspForms/SmoothVector.lean) |
 | IntersectionNumbers | 1 | [Zeros/Defs](Defs.lean) → [IntersectionNumbers/HeckeRecurrence](../IntersectionNumbers/HeckeRecurrence.lean) |
 | Main.lean | 1 | [Zeros/Main](Main.lean) → [TensorProducts/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

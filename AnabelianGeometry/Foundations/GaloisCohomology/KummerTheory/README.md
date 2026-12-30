@@ -16,17 +16,49 @@ One exit from this directory is [PicardTransport](PicardTransport.lean), importe
 
 [KummerTheory/PicardTransport](PicardTransport.lean) → [OpenSubgroupField/FixedField](../../FundamentalGroups/OpenSubgroupField/FixedField.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PicardTransport.lean](PicardTransport.lean#L247) at line 247
+## Statement of `divisorTransportEquiv_mem_prin_iff`
 
-~~~lean
-theorem torsion_nsmul_picardTransportEquiv_eq_zero_iff (ψ : k1 ≃+* k2) (hψ : ∀ a, algebraMap k2 F (ψ a) = algebraMap k1 F a)
-~~~
+In this directory, [KummerTheory.PicardTransport](PicardTransport.lean#L111) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L21) at line 21
+- $( D : \mathsf{HDiv} \thinspace \mathsf{k1} \thinspace F )$
 
-~~~lean
-theorem kummerDescription_of_transport (hT : KummerCharacterTransport.ClosureIsomorphismTransport) : KummerDescription := by
-~~~
+Here $\mathbf{N1}$ denotes `divisorTransportEquiv`.
+
+The conclusion is
+
+$$
+\mathbf{N1}_{2} \thinspace \psi \thinspace h \psi \thinspace D \in \mathsf{Prin} \thinspace \mathsf{k2} \thinspace F \leftrightarrow D \in \mathsf{Prin} \thinspace \mathsf{k1} \thinspace F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem divisorTransportEquiv_mem_prin_iff
+    (D : HDiv k1 F) :
+    divisorTransportEquiv₂ ψ hψ D ∈ Prin k2 F ↔ D ∈ Prin k1 F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Automorphisms<br/>PreserveDegree"]
+    m1["PicardTransport"]
+    m2["GaloisAction"]
+    m3["KummerField"]
+    m4["FixedField"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[DivisorClasses.AutomorphismsPreserveDegree](../../FinitenessOfRationalPoints/DivisorClasses/AutomorphismsPreserveDegree.lean) · [KummerTheory.PicardTransport](PicardTransport.lean) · [DivisorClasses.GaloisAction](../../FinitenessOfRationalPoints/DivisorClasses/GaloisAction.lean) · [KummerTheory.KummerField](KummerField.lean) · [OpenSubgroupField.FixedField](../../FundamentalGroups/OpenSubgroupField/FixedField.lean)
 
 ## Files here
 
@@ -69,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunctions | 2 | [KummerTheory/Main](Main.lean) → [DivisibilityModPrime/Main](../../LFunctions/DivisibilityModPrime/Main.lean) |
 | FundamentalGroups | 1 | [KummerTheory/PicardTransport](PicardTransport.lean) → [OpenSubgroupField/FixedField](../../FundamentalGroups/OpenSubgroupField/FixedField.lean) |
 | RestrictionToInertia | 1 | [KummerTheory/PicardTorsionComparison](PicardTorsionComparison.lean) → [RestrictionToInertia/PlaceRestriction](../RestrictionToInertia/PlaceRestriction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

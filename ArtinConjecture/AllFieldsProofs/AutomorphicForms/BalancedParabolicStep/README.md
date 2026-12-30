@@ -16,17 +16,48 @@ One exit from this directory is [AlgebraicModel](AlgebraicModel.lean), imported 
 
 [BalancedParabolicStep/AlgebraicModel](AlgebraicModel.lean) → [Classicality/BalancedEigensystem](../../../AllFields/Lifts/Classicality/BalancedEigensystem.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AlgebraicModel.lean](AlgebraicModel.lean#L9) at line 9
+## Statement of `exists_esymm`
 
-~~~lean
-theorem ArtinAllFieldsProofs.P3_11.modEx_holds : ArtinAllFieldsProofs.P3_11.ModEx := by
-~~~
+In this directory, [BalancedParabolicStep.BalancedLevi](BalancedLevi.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BalancedLevi.lean](BalancedLevi.lean#L116) at line 116
+- $( b : \mathbb{N} )$
 
-~~~lean
-theorem ArtinAllFieldsProofs.P3_11.balancedLeviFactors_holds : ArtinAllFieldsProofs.P3_11.BalancedLeviFactors := by
-~~~
+- $( e : \mathbb{N} \to \mathbb{C} )$
+
+The conclusion is
+
+$$
+\exists A : \mathsf{Multiset} \thinspace \mathbb{C} , A . \mathsf{card} = b \land \forall j \in \mathsf{Finset} . \mathsf{Icc} \thinspace 1 \thinspace b , A . \mathsf{esymm} \thinspace j = e \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_esymm
+    (b : ℕ)
+    (e : ℕ → ℂ) :
+    ∃ A : Multiset ℂ, A.card = b ∧ ∀ j ∈ Finset.Icc 1 b, A.esymm j = e j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BalancedLeviStatement"]
+    m1["BalancedLevi"]
+    m2["Integrality"]
+    m3["BalancedEigensystem"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[BalancedParabolicStep.BalancedLeviStatement](BalancedLeviStatement.lean) · [BalancedParabolicStep.BalancedLevi](BalancedLevi.lean) · [Satake.Integrality](../../../../Reciprocity/RegularWeight/HeckeAlgebras/Satake/Integrality.lean) · [Classicality.BalancedEigensystem](../../../AllFields/Lifts/Classicality/BalancedEigensystem.lean)
 
 ## Files here
 
@@ -82,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFields | 11 | [BalancedParabolicStep/AlgebraicModel](AlgebraicModel.lean) → [Classicality/BalancedEigensystem](../../../AllFields/Lifts/Classicality/BalancedEigensystem.lean) |
 | LieTheory | 2 | [BalancedParabolicStep/ModelAlgebraicity](ModelAlgebraicity.lean) → [KoszulComplexModel/UnipotentDerivative](../../LieTheory/KoszulComplexModel/UnipotentDerivative.lean) |
 | RepresentationTheory | 1 | [BalancedParabolicStep/PolynomialEntries](PolynomialEntries.lean) → [AlgebraicRepresentations/ProductAlgebraic](../../RepresentationTheory/AlgebraicRepresentations/ProductAlgebraic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

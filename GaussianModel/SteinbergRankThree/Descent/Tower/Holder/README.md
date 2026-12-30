@@ -16,17 +16,47 @@ One exit from this directory is [LipschitzBumps](LipschitzBumps.lean), imported 
 
 [Holder/LipschitzBumps](LipschitzBumps.lean) → [AlgebraicClasses/WildToFlat](../../AlgebraicClasses/WildToFlat.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LipschitzBumps.lean](LipschitzBumps.lean#L8) at line 8
+## Statement of `value_const`
 
-~~~lean
-theorem HasBumps.of_rep {G : HaarGroup} {R : Type} [NormedRing R] [NormedSpace ℝ R] [FiniteDimensional ℝ R] (ρ : G →* R) (c : Continuous ρ)
-~~~
+In this directory, [Holder.Main](Main.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L149) at line 149
+- $( c : B . v . \mathsf{const} \thinspace X )$
 
-~~~lean
-theorem exists_members {G : Maass.HaarGroup} [HasBumps G] {B : Base G} (R : B.Ruling) {t : Set (B.Ω.Sub Unit)} (c : t.Countable) (h : ∀ Y ∈ t, B.v.Member Y) :
-~~~
+The conclusion is
+
+$$
+\mathsf{value} \thinspace R \thinspace X = \mathsf{lift} \thinspace R \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem value_const
+    (c : B.v.const X) :
+    value R X = lift R X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LipschitzBumps"]
+    m1["Holder.Main"]
+    m2["Generation"]
+    m3["IdealVolume"]
+    m4["Tower.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Holder.LipschitzBumps](LipschitzBumps.lean) · [Holder.Main](Main.lean) · [Holder.Generation](Generation.lean) · [Holder.IdealVolume](IdealVolume.lean) · [Tower.Main](../Main.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 2 | [Holder/LipschitzBumps](LipschitzBumps.lean) → [Tower/Main](../Main.lean) |
 | AlgebraicClasses | 1 | [Holder/LipschitzBumps](LipschitzBumps.lean) → [AlgebraicClasses/WildToFlat](../../AlgebraicClasses/WildToFlat.lean) |
 | Boxes | 1 | [Holder/Defs](Defs.lean) → [NearlyConstantJets/ControllingMember](../Boxes/NearlyConstantJets/ControllingMember.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [WildClass/Trees/
 
 [Invariants/Main](Main.lean) → [Trees/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L16) at line 16
+## Statement of `graphTube_symm`
 
-~~~lean
-theorem exists_bundleTestTree {D : Isogeny.TwistData₂ K (Fin 2) Unit} (h : D.IsStandard) (L : Label K Hs Γ G) {f : RealForm} (s : IsSteinberg f.φ)
-~~~
+In this directory, [Invariants.Tubes](Tubes.lean#L18) gives the following theorem. Section variables and instances remain in scope.
 
-From [TreeJets.lean](TreeJets.lean#L65) at line 65
+The conclusion is
 
-~~~lean
-theorem Roomy.exists_numbers (room : 𝒯.Roomy) {τ : Twist K} [τ.Sound] [τ.Leading] (deg : τ.HasDegree) (s : IsSteinberg f.φ) (b : ∀ h s, |f.φ h s| ≤ 1)
-~~~
+$$
+x \in \mathsf{graphTube} \thinspace a \thinspace b \thinspace S \to x \in \mathsf{graphTube} \thinspace b \thinspace a \thinspace S^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem graphTube_symm :
+    x ∈ graphTube a b S → x ∈ graphTube b a S⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Colourings"]
+    m1["Tubes"]
+    m2["Main"]
+    m3["Bipartitions"]
+    m4["SignedSum"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[IntersectionForm.Colourings](../../../../LineBundles/IntersectionForm/Colourings.lean) · [Invariants.Tubes](Tubes.lean) · [FlatGraphs.Main](../../../../LineBundles/IntersectionForm/FlatGraphs/Main.lean) · [Kunneth.Bipartitions](../../../../LineBundles/Product/Kunneth/Bipartitions.lean) · [Invariants.SignedSum](SignedSum.lean)
 
 ## Files here
 
@@ -58,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Invariants/Main](Main.lean) → [Trees/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

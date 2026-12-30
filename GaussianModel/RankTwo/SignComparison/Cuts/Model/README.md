@@ -16,17 +16,51 @@ One exit from this directory is [RelationMultiplication](RelationMultiplication.
 
 [Model/RelationMultiplication](RelationMultiplication.lean) → [SignComparison/Defs](../../Defs.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [RelationMultiplication.lean](RelationMultiplication.lean#L45) at line 45
+## Statement of `excess_top₃`
 
-~~~lean
-theorem Stages.Presents.multiplies (p : 𝒮.Presents τ Y) (gen : 𝒮.Generic) : p.meaning.Multiplies := by
-~~~
+In this directory, [Model.BoxCounts](BoxCounts.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L87) at line 87
+- $\lbrace L : \mathsf{Lin} \rbrace$
 
-~~~lean
-theorem modelsSolve : ModelsSolve S f := by
-~~~
+- $[ \mathsf{Sited} \thinspace L ]$
+
+- $( A : L . \mathsf{Sub} \thinspace \mathsf{Unit} )$
+
+The conclusion is
+
+$$
+\mathsf{exc} \thinspace \top \thinspace A = 1 - \mathsf{rk} \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem excess_top₃
+    {L : Lin}
+    [Sited L]
+    (A : L.Sub Unit) :
+    exc ⊤ A = 1 - rk A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RelationMultiplication"]
+    m1["BoxCounts"]
+    m2["LowerBoundTransport"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Model.RelationMultiplication](RelationMultiplication.lean) · [Model.BoxCounts](BoxCounts.lean) · [Pairing.LowerBoundTransport](../../../Descent/Pairing/LowerBoundTransport.lean) · [Model.Main](Main.lean)
 
 ## Files here
 
@@ -56,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Defs.lean | 2 | [Model/RelationMultiplication](RelationMultiplication.lean) → [SignComparison/Defs](../../Defs.lean) |
 | CutSolutionsInModel.lean | 1 | [Model/Main](Main.lean) → [Cuts/CutSolutionsInModel](../CutSolutionsInModel.lean) |
 | FarClasses | 1 | [Model/RelationMultiplication](RelationMultiplication.lean) → [FarClasses/LimitRelations](../../FarClasses/LimitRelations.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [ArithmeticDataOfModel](ArithmeticDataOfModel.le
 
 [Places/ArithmeticDataOfModel](ArithmeticDataOfModel.lean) → [ComplexReduction/DegreeExists](../../../AbelianVarieties/PadicPeriodBound/HeightLimitLattices/ComplexReduction/DegreeExists.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ArithmeticDataOfModel.lean](ArithmeticDataOfModel.lean#L64) at line 64
+## Statement of `Var.move_le_move`
 
-~~~lean
-theorem arith_of_model (m : Model) : Nonempty Arith :=
-~~~
+In this directory, [Places.Groups](Groups.lean#L67) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DegreeExistence/InvariantDegree.lean](DegreeExistence/InvariantDegree.lean#L14) at line 14
+- $( g : \mathsf{Equiv} . \mathsf{Perm} \thinspace ( \mathsf{Omega} \thinspace N ) )$
 
-~~~lean
-theorem nonempty_degree (A : Arith) : Nonempty (Degree A) := by
-~~~
+- $\lbrace Y \thinspace Y^{\prime} : \mathsf{Var} \thinspace N \rbrace$
+
+The conclusion is
+
+$$
+Y . \mathsf{move} \thinspace g \le Y^{\prime} . \mathsf{move} \thinspace g \leftrightarrow Y \le Y^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Var.move_le_move
+    (g : Equiv.Perm (Omega N))
+    {Y Y' : Var N} :
+    Y.move g ≤ Y'.move g ↔ Y ≤ Y'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Splitting"]
+    m1["Groups"]
+    m2["Swaps"]
+    m3["PartiesVariables<br/>AndSystems"]
+    m4["InequalitySystem"]
+    m5["Basic"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[IndexPermutations.Splitting](IndexPermutations/Splitting.lean) · [Places.Groups](Groups.lean) · [IndexPermutations.Swaps](IndexPermutations/Swaps.lean) · [Models.PartiesVariablesAndSystems](../Models/PartiesVariablesAndSystems.lean) · [InvariantDegree.InequalitySystem](DegreeExistence/InvariantDegree/InequalitySystem.lean) · [VariableEntropy.Basic](VariableEntropy/Basic.lean)
 
 ## Subdirectories
 
@@ -149,5 +184,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | WittJets | 9 | [MergeDefects/Steps](MergeDefects/Steps.lean) → [ChainSums/Chain](../WittJets/LiouvillePoints/ChainSums/Chain.lean) |
 | Places.lean | 8 | [Places/ArithmeticData](ArithmeticData.lean) → [Foundations/Places](../Places.lean) |
 | AbelianVarieties | 7 | [Places/ArithmeticDataOfModel](ArithmeticDataOfModel.lean) → [ComplexReduction/DegreeExists](../../../AbelianVarieties/PadicPeriodBound/HeightLimitLattices/ComplexReduction/DegreeExists.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

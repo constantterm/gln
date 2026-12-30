@@ -16,17 +16,48 @@ One exit from this directory is [OrientedSphere](OrientedSphere.lean), imported 
 
 [Picard/OrientedSphere](OrientedSphere.lean) → [SphericalLifts/Picard](../SphericalLifts/Picard.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OrientedSphere.lean](OrientedSphere.lean#L127) at line 127
+## Statement of `exists_gen`
 
-~~~lean
-theorem pic (u : Line (lc p (𝟙_ (FlatGammaDiagram (SingleObj G))))) (l : Line (lc p L)) : (∃ B, Nonempty ((FlatGammaDiagram.ho p _).obj (L ⊗ B) ≅ (FlatGammaDiagram.ho p _).obj (𝟙_ _))) ∧
-~~~
+In this directory, [Picard.SuspensionComonoids](SuspensionComonoids.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KunnethFormula.lean](KunnethFormula.lean#L183) at line 183
+- $\lbrace K \rbrace$
 
-~~~lean
-theorem reflects_of_homology [Nontrivial V] : (tensorRight K.X).ReflectsIsomorphisms := by
-~~~
+- $( x : ( \mathsf{gs} \thinspace S ) . \mathsf{obj} \thinspace K )$
+
+The conclusion is
+
+$$
+\exists s \thinspace u , ( \mathsf{gs} \thinspace S ) . \mathsf{map} \thinspace u \thinspace ( \mathsf{gen} \thinspace s ) = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_gen
+    {K}
+    (x : (gs S).obj K) :
+    ∃ s u, (gs S).map u (gen s) = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ComonoidSections"]
+    m1["SuspensionComonoids"]
+    m2["HomotopyCategory"]
+    m3["EquivariantComplexes"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Picard.ComonoidSections](ComonoidSections.lean) · [Picard.SuspensionComonoids](SuspensionComonoids.lean) · [DayConvolution.HomotopyCategory](../DayConvolution/HomotopyCategory.lean) · [Picard.EquivariantComplexes](EquivariantComplexes.lean)
 
 ## Files here
 
@@ -59,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SphericalLifts | 1 | [Picard/OrientedSphere](OrientedSphere.lean) → [SphericalLifts/Picard](../SphericalLifts/Picard.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

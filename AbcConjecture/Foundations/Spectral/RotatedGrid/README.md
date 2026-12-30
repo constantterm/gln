@@ -16,17 +16,45 @@ One exit from this directory is [Joints](Joints.lean), imported by [Foundations/
 
 [RotatedGrid/Joints](Joints.lean) → [Spectral/RotatedGrid](../RotatedGrid.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Joints.lean](Joints.lean#L69) at line 69
+## Statement of `mem_cells`
 
-~~~lean
-theorem dist_endJoint_base_le (hs : s < h) (e : End (κ * h)) :
-~~~
+In this directory, [RotatedGrid.Joints](Joints.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Cells.lean](Cells.lean#L93) at line 93
+- $\lbrace p : \mathbb{Z} \times \mathbb{Z} \rbrace$
 
-~~~lean
-theorem exists_shift (hh : 0 < h) {W : Type} [Fintype W] (p q : W → ℤ × ℤ)
-~~~
+The conclusion is
+
+$$
+p \in \mathsf{cells} \thinspace \kappa \leftrightarrow ( - ( 2 \cdot \kappa ) \le p . 1 \land - ( 2 \cdot \kappa ) \le p . 2 ) \land p . 1 \le 2 \cdot \kappa \land p . 2 \le 2 \cdot \kappa
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_cells
+    {p : ℤ × ℤ} :
+    p ∈ cells κ ↔ (-(2 * κ) ≤ p.1 ∧ -(2 * κ) ≤ p.2) ∧ p.1 ≤ 2 * κ ∧ p.2 ≤ 2 * κ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cells"]
+    m1["Joints"]
+    m2["RotatedGrid"]
+    m3["WireImages"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[RotatedGrid.Cells](Cells.lean) · [RotatedGrid.Joints](Joints.lean) · [Spectral.RotatedGrid](../RotatedGrid.lean) · [Spectral.WireImages](../WireImages.lean)
 
 ## Files here
 
@@ -52,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RotatedGrid.lean | 1 | [RotatedGrid/Joints](Joints.lean) → [Spectral/RotatedGrid](../RotatedGrid.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

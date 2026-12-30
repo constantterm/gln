@@ -16,17 +16,52 @@ One exit from this directory is [MacaulayBound](MacaulayBound.lean), imported by
 
 [HullGrowth/MacaulayBound](MacaulayBound.lean) → [Hulls/HullGrowth](../HullGrowth.lean) → … 13 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [MacaulayBound.lean](MacaulayBound.lean#L22) at line 22
+## Statement of `exists_inf`
 
-~~~lean
-theorem eventually_hull_mul_le (x : X.Over B.V.const B.V.field) (w0 : 0 < w) (η0 : 0 < η) (l : 0 ≤ Λ) (e : 0 < ε) :
-~~~
+In a related module on the import path, [StableHull.CorankInOneField](../../../../../MaassForms/Variety/StableHull/CorankInOneField.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SubsystemGrowth.lean](SubsystemGrowth.lean#L52) at line 52
+- $( x : X . \mathsf{IsSub} \thinspace k \thinspace T )$
 
-~~~lean
-theorem eventually_grow (sharp : V.IsSharp) (w0 : 0 < w) (η0 : 0 < η) (θ0 : 0 < θ) (e : 0 < ε) : ∀ᶠ p in V.pads w, ∀ᶠ q in V.pads η, ∀ᶠ o in V.pads θ,
-~~~
+- $( h : K . \mathsf{IsSub} \thinspace k \thinspace T )$
+
+The conclusion is
+
+$$
+\exists Y : \mathsf{Sys} \thinspace \Omega , Y . \mathsf{IsSub} \thinspace k \thinspace X \land Y . \mathsf{IsSub} \thinspace k \thinspace K \land X . \mathsf{size} - Y . \mathsf{size} \le T . \mathsf{size} - K . \mathsf{size}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_inf
+    (x : X.IsSub k T)
+    (h : K.IsSub k T) :
+    ∃ Y : Sys Ω, Y.IsSub k X ∧ Y.IsSub k K ∧ X.size - Y.size ≤ T.size - K.size
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CorankInOneField"]
+    m1["HullProductBound"]
+    m2["MacaulayBound"]
+    m3["Basic"]
+    m4["Petridis"]
+    m5["Ruzsa"]
+    m0 --> m1
+    m1 --> m2
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[StableHull.CorankInOneField](../../../../../MaassForms/Variety/StableHull/CorankInOneField.lean) · [HullGrowth.HullProductBound](HullProductBound.lean) · [HullGrowth.MacaulayBound](MacaulayBound.lean) · [Hull.Basic](../../../../../MaassForms/Variety/Hull/Basic.lean) · [StableHull.Petridis](../../../../../MaassForms/Variety/StableHull/Petridis.lean) · [CountingFunctions.Ruzsa](../../../../../AllRanks/CountingFunctions/Ruzsa.lean)
 
 ## Files here
 
@@ -56,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | HullGrowth.lean | 1 | [HullGrowth/MacaulayBound](MacaulayBound.lean) → [Hulls/HullGrowth](../HullGrowth.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

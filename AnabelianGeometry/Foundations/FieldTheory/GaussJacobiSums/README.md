@@ -16,17 +16,48 @@ One exit from this directory is [HasseDavenportLifting](HasseDavenportLifting.le
 
 [GaussJacobiSums/HasseDavenportLifting](HasseDavenportLifting.lean) → [OrdinaryPlaces/Part01](../../GaloisRepresentations/OrdinaryPlaces/Part01.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HasseDavenportLifting.lean](HasseDavenportLifting.lean#L14) at line 14
+## Statement of `A_one`
 
-~~~lean
-theorem hasseDavenportLifting_holds : PadicSections.G.HasseDavenportLifting := by
-~~~
+In this directory, [GaussJacobiSums.MonicCharacterSums](MonicCharacterSums.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CharacterSumOverRoots.lean](CharacterSumOverRoots.lean#L9) at line 9
+- $( \chi : \mathsf{MulChar} \thinspace F \thinspace R )$
 
-~~~lean
-noncomputable def UnitCharExtendZero {k : Type} [Field k] (te : kˣ →* ℂˣ) (x : k) : ℂ :=
-~~~
+- $( \psi : \mathsf{AddChar} \thinspace F \thinspace R )$
+
+The conclusion is
+
+$$
+A \thinspace \chi \thinspace \psi \thinspace 1 = \mathsf{gaussSum} \thinspace \chi \thinspace \psi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem A_one
+    (χ : MulChar F R)
+    (ψ : AddChar F R) :
+    A χ ψ 1 = gaussSum χ ψ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MonicPolynomials"]
+    m1["MonicCharacterSums"]
+    m2["IrreduciblesFinite"]
+    m3["HasseDavenportLifting"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[GaussJacobiSums.MonicPolynomials](MonicPolynomials.lean) · [GaussJacobiSums.MonicCharacterSums](MonicCharacterSums.lean) · [GaussJacobiSums.IrreduciblesFinite](IrreduciblesFinite.lean) · [GaussJacobiSums.HasseDavenportLifting](HasseDavenportLifting.lean)
 
 ## Files here
 
@@ -64,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Families | 3 | [GaussJacobiSums/CharacterSumOverRoots](CharacterSumOverRoots.lean) → [FrobeniusTraces/Statement](../../Families/FrobeniusTraces/Statement.lean) |
 | GaloisRepresentations | 1 | [GaussJacobiSums/HasseDavenportLifting](HasseDavenportLifting.lean) → [OrdinaryPlaces/Part01](../../GaloisRepresentations/OrdinaryPlaces/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,67 @@ One exit from this directory is [Main](Main.lean), imported by [Monodromy/Lemmas
 
 [HodgeTateWeights/Main](Main.lean) → [LemmasPart07/Part02](../../Monodromy/LemmasPart07/Part02.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L84) at line 84
+## Statement of `ht_alg`
 
-~~~lean
-theorem ht_of (p0 : P0) : SelfDualExtensionByTrivialPart := by
-~~~
+In this directory, [HodgeTateWeights.Main](Main.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace A : \mathsf{Type} \rbrace$
+
+- $[ \mathsf{Ring} \thinspace A ]$
+
+- $\lbrace T \thinspace S \thinspace K \thinspace J : A \rbrace$
+
+- $( i : K \cdot J = 1 )$
+
+- $( h : T \cdot K + K \cdot S = - K )$
+
+- $( a : T \cdot ( T \cdot T + T ) = 0 )$
+
+- $( b : S \cdot ( S \cdot S + S ) = 0 )$
+
+The conclusion is
+
+$$
+T \cdot T = - T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ht_alg
+    {A : Type}
+    [Ring A]
+    {T S K J : A}
+    (i : K * J = 1)
+    (h : T * K + K * S = -K)
+    (a : T * (T * T + T) = 0)
+    (b : S * (S * S + S) = 0) :
+    T * T = -T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EigenvalueSum"]
+    m1["HodgeTateWeights.Main"]
+    m2["DoubleDefs"]
+    m3["WeightSpan"]
+    m4["Part02"]
+    m5["FramesAnd<br/>Derivations.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Eigenfunctions.EigenvalueSum](../../SurfaceGroupActions/RepresentationDeformations/Eigenfunctions/EigenvalueSum.lean) · [HodgeTateWeights.Main](Main.lean) · [MarkedGroups.DoubleDefs](../DoubleDefs.lean) · [GenusZero.WeightSpan](../../SurfaceGroupActions/GenusZero/WeightSpan.lean) · [LemmasPart07.Part02](../../Monodromy/LemmasPart07/Part02.lean) · [FramesAndDerivations.Main](../FramesAndDerivations/Main.lean)
 
 ## Files here
 
@@ -49,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InertiaAndFiniteOrbits | 1 | [HodgeTateWeights/Main](Main.lean) → [InertiaAndFiniteOrbits/FiniteOrbitsDouble](../InertiaAndFiniteOrbits/FiniteOrbitsDouble.lean) |
 | LemmasTwo | 1 | [HodgeTateWeights/Main](Main.lean) → [Part23/Part38](../../LemmasTwo/Part23/Part38.lean) |
 | Monodromy | 1 | [HodgeTateWeights/Main](Main.lean) → [LemmasPart07/Part02](../../Monodromy/LemmasPart07/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

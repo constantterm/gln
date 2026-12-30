@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [PotentialAutomor
 
 [Assembly/Main](Main.lean) → [Assembly/Main](../../PotentialAutomorphy/Assembly/Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L33) at line 33
+## Statement of `log_size`
 
-~~~lean
-theorem s_rigid : Rigid := fun U =>
-~~~
+In this directory, [Assembly.FromSteps](FromSteps.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statements.lean](Statements.lean#L23) at line 23
+- $\lbrace d : \mathbb{N} \rbrace$
 
-~~~lean
-structure Bc (f : Fn n) : Prop where
-~~~
+- $( z : \mathsf{Fin} \thinspace d \to \mathbb{C} )$
+
+The conclusion is
+
+$$
+0 \le \mathsf{Real} . \mathsf{log} \thinspace ( \mathsf{size} \thinspace z )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem log_size
+    {d : ℕ}
+    (z : Fin d → ℂ) :
+    0 ≤ Real.log (size z)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TestFormStatements"]
+    m1["FromSteps"]
+    m2["Rationals"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Assembly.TestFormStatements](TestFormStatements.lean) · [Assembly.FromSteps](FromSteps.lean) · [DirichletMeans.Rationals](../../PotentialAutomorphy/DirichletMeans/Rationals.lean) · [Assembly.Main](Main.lean)
 
 ## Files here
 
@@ -65,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeckeOperators | 3 | [Assembly/Statements](Statements.lean) → [HeckeOperators/ShintaniRecursion](../HeckeOperators/ShintaniRecursion.lean) |
 | Spectrum | 3 | [Assembly/Statements](Statements.lean) → [Spectrum/CuspFormClasses](../Spectrum/CuspFormClasses.lean) |
 | Voronoi | 3 | [Assembly/Statements](Statements.lean) → [Voronoi/GaussSums](../Voronoi/GaussSums.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

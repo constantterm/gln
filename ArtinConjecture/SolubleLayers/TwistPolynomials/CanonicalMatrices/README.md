@@ -16,17 +16,47 @@ One exit from this directory is [Rescaling](Rescaling.lean), imported by [EveryF
 
 [CanonicalMatrices/Rescaling](Rescaling.lean) → [AnnulusArgument/GaloisChartTransport](../../../AllFieldsProofs/EveryField/AnnulusArgument/GaloisChartTransport.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Rescaling.lean](Rescaling.lean#L40) at line 40
+## Statement of `exists_section`
 
-~~~lean
-theorem rescale {K : LimitField p} {A B ι : Type} [CommRing A] [CA.IsCNL A] [Algebra ℤ_[p] A] [CommRing B] [Fintype ι]
-~~~
+In this directory, [CanonicalMatrices.RigidityStep](RigidityStep.lean#L159) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Lifting.lean](Lifting.lean#L161) at line 161
+- $( x : H^{\prime} )$
 
-~~~lean
-theorem exists_huge (alt : ∀ a b, g b a = -g a b) (hU : IsUniv id r U) (rU : Rigid (U t)) {ε : K} (hε : S.R ε 0)
-~~~
+The conclusion is
+
+$$
+\exists s : H \to H^{\prime} , ( \forall y , \varphi \thinspace ( s \thinspace y ) = y ) \land s \thinspace ( \varphi \thinspace x ) = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_section
+    (x : H') :
+    ∃ s : H → H', (∀ y, φ (s y) = y) ∧ s (φ x) = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Rigidity"]
+    m1["RigidityStep"]
+    m2["Lifting"]
+    m3["Blocks"]
+    m4["Defs"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[CanonicalMatrices.Rigidity](Rigidity.lean) · [CanonicalMatrices.RigidityStep](RigidityStep.lean) · [CanonicalMatrices.Lifting](Lifting.lean) · [CanonicalMatrices.Blocks](Blocks.lean) · [Rigidity.Defs](../../LinearMethod/Rigidity/Defs.lean)
 
 ## Subdirectories
 
@@ -74,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LinearMethod | 14 | [CanonicalMatrices/DominantTwists](DominantTwists.lean) → [Slice/OneLayer](../../LinearMethod/Slice/OneLayer.lean) |
 | AllFieldsProofs | 1 | [CanonicalMatrices/Rescaling](Rescaling.lean) → [AnnulusArgument/GaloisChartTransport](../../../AllFieldsProofs/EveryField/AnnulusArgument/GaloisChartTransport.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

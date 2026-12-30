@@ -16,17 +16,52 @@ One exit from this directory is [TraceSwap](TraceSwap.lean), imported by [Assemb
 
 [WordOperators/TraceSwap](TraceSwap.lean) → [WordOperators/FixedFromValuationBound](../../Assembly/WordOperators/FixedFromValuationBound.lean) → … 21 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TraceSwap.lean](TraceSwap.lean#L162) at line 162
+## Statement of `exists_det_eq_one_of_isUnit`
 
-~~~lean
-theorem trace_power_swap_holds : TracePowerSwap := by
-~~~
+In this directory, [WordOperators.UnimodularPairs](UnimodularPairs.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SourceAssembly.lean](SourceAssembly.lean#L33) at line 33
+- $\lbrace R : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem sourceWordBoundsWithConstant_of_matrix_twist (hM : HSrcMat) (hT : HSrcTw) : SourceWordBoundsWithConstant := by
-~~~
+- $[ \mathsf{CommRing} \thinspace R ]$
+
+- $( c : \mathsf{Fin} \thinspace 2 \to R )$
+
+- $( h : \exists i , \mathsf{IsUnit} \thinspace ( c \thinspace i ) )$
+
+The conclusion is
+
+$$
+\exists \mathsf{x0} \thinspace \mathsf{x1} , c \thinspace 0 \cdot \mathsf{x1} - c \thinspace 1 \cdot \mathsf{x0} = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_det_eq_one_of_isUnit
+    {R : Type}
+    [CommRing R]
+    (c : Fin 2 → R)
+    (h : ∃ i, IsUnit (c i)) :
+    ∃ x0 x1, c 0 * x1 - c 1 * x0 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnimodularPairs"]
+    m1["RankOneCoefficient"]
+    m2["TargetWords"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[WordOperators.UnimodularPairs](UnimodularPairs.lean) · [WordOperators.RankOneCoefficient](RankOneCoefficient.lean) · [WordOperators.TargetWords](TargetWords.lean)
 
 ## Files here
 
@@ -70,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Combinatorics | 9 | [WordOperators/LevelReduction](LevelReduction.lean) → [CutWords/OneStreamBlock](../../Combinatorics/CutWords/OneStreamBlock.lean) |
 | Lattices | 7 | [WordOperators/TraceSwap](TraceSwap.lean) → [MinimalRank/Bound](../../Lattices/MinimalRank/Bound.lean) |
 | Assembly | 5 | [WordOperators/SourceAssembly](SourceAssembly.lean) → [WordOperators/FixedFromSourceMatrices](../../Assembly/WordOperators/FixedFromSourceMatrices.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

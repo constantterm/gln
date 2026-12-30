@@ -16,17 +16,52 @@ One exit from this directory is [EqualCharacteristic](EqualCharacteristic.lean),
 
 [GoodReduction/EqualCharacteristic](EqualCharacteristic.lean) → [GoodReductionSpreading/GaussValuation](../GoodReductionSpreading/GaussValuation.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EqualCharacteristic.lean](EqualCharacteristic.lean#L17) at line 17
+## Statement of `mem_towerPlaceCongr_iff`
 
-~~~lean
-theorem F0_holds : BaseLevelStatement := F0_main F0_leaves
-~~~
+In this directory, [GoodReduction.ResidueFieldIsomorphism](ResidueFieldIsomorphism.lean#L129) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EqualCharacteristicStatements.lean](EqualCharacteristicStatements.lean#L133) at line 133
+- $( \mathsf{Wq} : \mathsf{towerPlace} \thinspace k \thinspace \mathsf{Lb} \thinspace \mathsf{Ab} \thinspace l \thinspace \mathsf{Sa} )$
 
-~~~lean
-theorem F0_main (h : F0Leaves) : BaseLevelStatement := by
-~~~
+- $( x : \mathsf{twT} \thinspace k^{\prime} \thinspace \mathsf{Lb} \thinspace \mathsf{Ab} \thinspace l \thinspace \mathsf{Sc} )$
+
+The conclusion is
+
+$$
+x \in ( \mathsf{plT} \thinspace \varphi T \thinspace \mathsf{hk} \thinspace \mathsf{Wq} ) . 1 \leftrightarrow \varphi T . \mathsf{symm} \thinspace x \in \mathsf{Wq} . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_towerPlaceCongr_iff
+    (Wq : towerPlace k Lb Ab l Sa)
+    (x : twT k' Lb Ab l Sc) :
+    x ∈ (plT φT hk Wq).1 ↔ φT.symm x ∈ Wq.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["ResidueFieldIsomorphism"]
+    m2["GaussRingStatements"]
+    m3["FiniteResidueField"]
+    m4["ReducedTower<br/>OverConstants"]
+    m5["PrimePowerOrder"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GoodReduction.Lemmas](Lemmas.lean) · [GoodReduction.ResidueFieldIsomorphism](ResidueFieldIsomorphism.lean) · [GoodReduction.GaussRingStatements](GaussRingStatements.lean) · [DecompositionGroup.FiniteResidueField](../../Valuations/DecompositionGroup/FiniteResidueField.lean) · [GoodReduction.ReducedTowerOverConstants](ReducedTowerOverConstants.lean) · [TowerKernel.PrimePowerOrder](../../FundamentalGroups/TowerKernel/PrimePowerOrder.lean)
 
 ## Files here
 
@@ -87,5 +122,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | KernelOfReduction | 16 | [GoodReduction/EqualCharacteristicStatements](EqualCharacteristicStatements.lean) → [KernelOfReduction/ClassRepresentation](../KernelOfReduction/ClassRepresentation.lean) |
 | LiftingForms | 15 | [GoodReduction/EqualCharacteristicLemmas](EqualCharacteristicLemmas.lean) → [LiftingForms/DiscUniformizers](../LiftingForms/DiscUniformizers.lean) |
 | Valuations | 14 | [GoodReduction/Defs](Defs.lean) → [ResidueDiscs/GaussRingUnits](../../Valuations/ResidueDiscs/GaussRingUnits.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

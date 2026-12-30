@@ -16,17 +16,53 @@ One exit from this directory is [SeparatingInvariant](SeparatingInvariant.lean),
 
 [UniqueFixedPlace/SeparatingInvariant](SeparatingInvariant.lean) → [ConjugacyOfPlaces/IntegralValuePower](../ConjugacyOfPlaces/IntegralValuePower.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SeparatingInvariant.lean](SeparatingInvariant.lean#L46) at line 46
+## Statement of `valuation_lt_one_iff_inv_not_mem₇`
 
-~~~lean
-theorem exists_invariant_lt_one_and_sub_one_lt_one (hS : IsFiniteFunctionFieldSetting p ka E A) (hR : ClosurePlacesRankOne p ka E A) (g : GaloisClosureAutGroup E A)
-~~~
+In this directory, [UniqueFixedPlace.RootsNearOneLemmas](RootsNearOneLemmas.lean#L59) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L8) at line 8
+- $( W : \mathbf{N1} \thinspace A )$
 
-~~~lean
-theorem proPrime_fixes_at_most_one_place (p : ℕ) (ka E A : Type) [Field ka] [Field E] [Field A] [Algebra E A]
-~~~
+- $\lbrace y : A \rbrace$
+
+- $( \mathsf{hy} : y \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+W . \mathsf{valuation} \thinspace y \lt 1 \leftrightarrow y^{-1} \notin W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_lt_one_iff_inv_not_mem₇
+    (W : ValuationSubring A)
+    {y : A}
+    (hy : y ≠ 0) :
+    W.valuation y < 1 ↔ y⁻¹ ∉ W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["RootsNearOneLemmas"]
+    m2["RootsNearOne"]
+    m3["LocalStructureLemmas"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[UniqueFixedPlace.Statements](Statements.lean) · [UniqueFixedPlace.RootsNearOneLemmas](RootsNearOneLemmas.lean) · [UniqueFixedPlace.RootsNearOne](RootsNearOne.lean) · [InertiaElements.LocalStructureLemmas](../InertiaElements/LocalStructureLemmas.lean)
 
 ## Files here
 
@@ -63,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConjugacyOfPlaces | 2 | [UniqueFixedPlace/SeparatingInvariant](SeparatingInvariant.lean) → [ConjugacyOfPlaces/IntegralValuePower](../ConjugacyOfPlaces/IntegralValuePower.lean) |
 | FieldTheory | 1 | [UniqueFixedPlace/Main](Main.lean) → [FunctionFieldGaloisGroup/FromCharacters](../../FieldTheory/FunctionFieldGaloisGroup/FromCharacters.lean) |
 | TameInertia | 1 | [UniqueFixedPlace/Main](Main.lean) → [TameInertia/RationalFunctionFieldClosure](../TameInertia/RationalFunctionFieldClosure.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [ArtinCharacters/Main](Main.lean) → [ConductorBounds/StepBound](../../../SolubleLayers/AutomorphicForms/ConductorBounds/StepBound.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L5) at line 5
+## Statement of `cusp_hecke`
 
-~~~lean
-theorem ArtinGalois.ComparisonReductions.classFieldTheoryOfLocalGlobal_holds : ArtinGalois.ComparisonReductions.ClassFieldTheoryOfLocalGlobal := by
-~~~
+In this directory, [ArtinCharacters.CharacterOfForm](CharacterOfForm.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CharacterOfForm.lean](CharacterOfForm.lean#L21) at line 21
+- $( \pi : \mathbf{N1} . \mathsf{Cusp} \thinspace F \thinspace ( \mathsf{Fin} \thinspace 1 ) )$
 
-~~~lean
-theorem part2 (hL2 : ArtinGalois.LocalGlobalInputs.Lent2) (hLent : ArtinGalois.AutomorphicParameterComparison.Lent) (f : RamanujanSelberg.Form F) (m : ℕ) (hn : f.n = 1) (hm : 0 < m)
-~~~
+Here $\mathbf{N1}$ denotes `AutomorphicRepresentationsGL`.
+
+The conclusion is
+
+$$
+\exists \eta : \mathbf{N1} . \mathsf{Hecke} \thinspace F , \pi = \eta . \mathsf{cusp}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cusp_hecke
+    (π : AutomorphicRepresentationsGL.Cusp F (Fin 1)) :
+    ∃ η : AutomorphicRepresentationsGL.Hecke F, π = η.cusp
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Representation<br/>OfCharacter"]
+    m1["CharacterOfForm"]
+    m2["ArtinCharacters.Main"]
+    m3["Global.Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ArtinCharacters.RepresentationOfCharacter](RepresentationOfCharacter.lean) · [ArtinCharacters.CharacterOfForm](CharacterOfForm.lean) · [ArtinCharacters.Main](Main.lean) · [Global.Main](../Global/Main.lean)
 
 ## Files here
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [ArtinCharacters/Main](Main.lean) → [InductionBaseChange/Main](../../Assembly/InductionBaseChange/Main.lean) |
 | Global | 1 | [ArtinCharacters/CharacterOfForm](CharacterOfForm.lean) → [Global/Main](../Global/Main.lean) |
 | SolubleLayers | 1 | [ArtinCharacters/Main](Main.lean) → [ConductorBounds/StepBound](../../../SolubleLayers/AutomorphicForms/ConductorBounds/StepBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

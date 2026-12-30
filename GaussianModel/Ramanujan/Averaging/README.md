@@ -16,17 +16,47 @@ One exit from this directory is [GenericFibre/Defs](GenericFibre/Defs.lean), imp
 
 [GenericFibre/Defs](GenericFibre/Defs.lean) → [Orbifold/Averaging](../../ArthurParameters/Degeneration/Orbifold/Averaging.lean) → … 2 modules … → [Results/Beyond](../../../Results/Beyond.lean) → [Results/All](../../../Results/All.lean)
 
-From [GenericFibre/Defs.lean](GenericFibre/Defs.lean#L20) at line 20
+## Statement of `comapSeq_apply`
 
-~~~lean
-class Good (I : Ideal P.A) [P.Homog I] : Prop where
-~~~
+In this directory, [Averaging.Coefficients](Coefficients.lean#L154) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DescentVariety/Defs.lean](DescentVariety/Defs.lean#L88) at line 88
+- $( f \thinspace n \thinspace \omega )$
 
-~~~lean
-theorem δ_deg (g : P.G) : R.δ G ((R.toBase n).deg g) = g := (R.δ_mk G (R.π.deg g) 0).trans (by simp [R.retract_deg])
-~~~
+The conclusion is
+
+$$
+( \mathsf{comapSeq} \thinspace u \thinspace \mathsf{hu} \thinspace f ) . 1 \thinspace n \thinspace \omega = f . 1 \thinspace n \thinspace ( u \thinspace \omega )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem comapSeq_apply
+    (f n ω) :
+    (comapSeq u hu f).1 n ω = f.1 n (u ω)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LengthCategory.Defs"]
+    m1["Coefficients"]
+    m2["SquareIntegrable.Defs"]
+    m3["Colours"]
+    m4["Integral"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[LengthCategory.Defs](../LengthCategory/Defs.lean) · [Averaging.Coefficients](Coefficients.lean) · [SquareIntegrable.Defs](../../ArthurParameters/SquareIntegrable/Defs.lean) · [Product.Colours](../Laminations/Product/Colours.lean) · [Pairing.Integral](../Pairing/Integral.lean)
 
 ## Subdirectories
 
@@ -86,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Lifting | 2 | [DescentVariety/Defs](DescentVariety/Defs.lean) → [Lifting/GenericFibre](../Lifting/GenericFibre.lean) |
 | Descent | 1 | [Poles/Defs](Poles/Defs.lean) → [Descent/BoundedPoles](../Descent/BoundedPoles.lean) |
 | FormsAsCovers | 1 | [LinkedCubes/ApproximateEquality](LinkedCubes/ApproximateEquality.lean) → [HodgeBound/ApproximateSplitting](../../FormsAsCovers/MainTheorem/Robustness/HodgeBound/ApproximateSplitting.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

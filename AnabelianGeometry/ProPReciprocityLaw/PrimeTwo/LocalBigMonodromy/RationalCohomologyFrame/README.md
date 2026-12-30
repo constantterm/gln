@@ -16,11 +16,47 @@ One exit from this directory is [FoxCalculus](FoxCalculus.lean), imported by [Pr
 
 [RationalCohomologyFrame/FoxCalculus](FoxCalculus.lean) → [LocalBigMonodromy/RationalCohomologyFrame](../RationalCohomologyFrame.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FoxCalculus.lean](FoxCalculus.lean#L216) at line 216
+## Statement of `commutator_mem`
 
-~~~lean
-theorem exists_isCoordinates [Fact p.Prime] (hP : IsProSurfaceGroup p g P) {ψ : Character p P}
-~~~
+In this directory, [RationalCohomologyFrame.FoxCalculus](FoxCalculus.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( x \thinspace y : P )$
+
+The conclusion is
+
+$$
+x \cdot y \cdot x^{-1} \cdot y^{-1} \in \mathsf{commutator} \thinspace P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem commutator_mem
+    (x y : P) :
+    x * y * x⁻¹ * y⁻¹ ∈ commutator P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CrossedHoms"]
+    m1["FoxCalculus"]
+    m2["RationalCohomologyFrame"]
+    m3["Members"]
+    m4["IwasawaAlgebraImage"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Descent.CrossedHoms](../../../Descent/CrossedHoms.lean) · [RationalCohomologyFrame.FoxCalculus](FoxCalculus.lean) · [LocalBigMonodromy.RationalCohomologyFrame](../RationalCohomologyFrame.lean) · [Descent.Members](../../../Descent/Members.lean) · [LocalBigMonodromy.IwasawaAlgebraImage](../IwasawaAlgebraImage.lean)
 
 ## Files here
 
@@ -45,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RationalCohomologyFrame.lean | 1 | [RationalCohomologyFrame/FoxCalculus](FoxCalculus.lean) → [LocalBigMonodromy/RationalCohomologyFrame](../RationalCohomologyFrame.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

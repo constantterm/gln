@@ -16,17 +16,50 @@ One exit from this directory is [MoveAndSizeBounds](MoveAndSizeBounds.lean), imp
 
 [SmallEquations/MoveAndSizeBounds](MoveAndSizeBounds.lean) → [RankFunctions/LineRules](../../RankFunctions/LineRules.lean) → … 15 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [MoveAndSizeBounds.lean](MoveAndSizeBounds.lean#L194) at line 194
+## Statement of `slack_pos`
 
-~~~lean
-theorem eventually_size : ∀ᶠ N in atTop, ∀ K, ∀ᶠ C : ℝ in atTop, ∀ {P : Type} [Divisors P] [EquationSet P] {X : Summit.Model P d} {H} {k h : Deg H} {Y : X.Over} {M : Y.Mod H} {U Z : GradedSubmodules M}
-~~~
+In this directory, [SmallEquations.AnnihilatedSheaves](AnnihilatedSheaves.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Transfer.lean](Transfer.lean#L155) at line 155
+- $( d : \mathbb{N} )$
 
-~~~lean
-theorem exists_carries (long : n + (d + 1) ≤ R) : ∃ N : ℕ, ∃ C ≥ (0 : ℝ), ∀ {P : Type} [Divisors P] [EquationSet P] {X : Summit.Model P d} {Y : X.Over} {H} {M : Y.Mod H} {h c : Deg H} {Z : GradedSubmodu…
-~~~
+- $[ \mathsf{NeZero} \thinspace d ]$
+
+The conclusion is
+
+$$
+0 \lt \mathsf{slack} \thinspace d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem slack_pos
+    (d : ℕ)
+    [NeZero d] :
+    0 < slack d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LagrangeEstimates"]
+    m1["AnnihilatedSheaves"]
+    m2["Transfer"]
+    m3["SolutionBound"]
+    m4["MoveAndSizeBounds"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[NearlyRegular.LagrangeEstimates](../../../Products/NearlyRegular/LagrangeEstimates.lean) · [SmallEquations.AnnihilatedSheaves](AnnihilatedSheaves.lean) · [SmallEquations.Transfer](Transfer.lean) · [Terms.SolutionBound](../../../PiecesTheorem/Terms/SolutionBound.lean) · [SmallEquations.MoveAndSizeBounds](MoveAndSizeBounds.lean)
 
 ## Files here
 
@@ -53,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankFunctions | 1 | [SmallEquations/MoveAndSizeBounds](MoveAndSizeBounds.lean) → [RankFunctions/LineRules](../../RankFunctions/LineRules.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

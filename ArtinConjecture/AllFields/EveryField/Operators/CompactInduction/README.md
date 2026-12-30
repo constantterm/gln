@@ -16,17 +16,49 @@ One exit from this directory is [ParabolicInduction](ParabolicInduction.lean), i
 
 [CompactInduction/ParabolicInduction](ParabolicInduction.lean) → [BlockPoles/ParabolicInduction](../BlockPoles/ParabolicInduction.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ParabolicInduction.lean](ParabolicInduction.lean#L98) at line 98
+## Statement of `rep_apply`
 
-~~~lean
-theorem IsSub.thick (nil : IsNilpotent (p : R)) (h : Thick p (.of (rep σ ⊤))) : Thick p ((par X T δ B).obj ((compactInductionFunctor R B.V J).obj W)) := by
-~~~
+In this directory, [CompactInduction.HNNExtension](HNNExtension.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ParabolicIwahoriDatum.lean](ParabolicIwahoriDatum.lean#L9) at line 9
+- $( x \thinspace f \thinspace g )$
 
-~~~lean
-theorem exists_iwahoriDatum (X : Side p K) {B : Blk N M K} (le : B.V ⊆ wild p K) {J : Subgroup (GA K M)} (co : IsCompactOpenSubgroupAt B.V J) (int : J ≤ cong 1 K M)
-~~~
+The conclusion is
+
+$$
+( \mathsf{rep} \thinspace \sigma \thinspace H \thinspace x \thinspace f ) . 1 \thinspace g = f . 1 \thinspace ( x^{-1} \cdot g )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rep_apply
+    (x f g) :
+    (rep σ H x f).1 g = f.1 (x⁻¹ * g)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Telescopes"]
+    m1["HNNExtension"]
+    m2["MemLp"]
+    m3["CompactSection"]
+    m4["Thickness"]
+    m5["ParabolicInduction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CompactInduction.Telescopes](Telescopes.lean) · [CompactInduction.HNNExtension](HNNExtension.lean) · [Compatibility.MemLp](../../../../../ForMathlib/Compatibility/MemLp.lean) · [ParabolicInduction.CompactSection](../../PatchedComplexes/ParabolicInduction/CompactSection.lean) · [CompactInduction.Thickness](Thickness.lean) · [CompactInduction.ParabolicInduction](ParabolicInduction.lean)
 
 ## Subdirectories
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | BlockPoles | 3 | [CompactInduction/ParabolicInduction](ParabolicInduction.lean) → [BlockPoles/ParabolicInduction](../BlockPoles/ParabolicInduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

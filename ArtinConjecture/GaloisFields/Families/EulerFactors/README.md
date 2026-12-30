@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [EulerFactors/Main](Main.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L15) at line 15
+## Statement of `DA_ne_zero`
 
-~~~lean
-theorem ArtinGalois.Fam.TwistedEulerPolynomialsAnalytic.n_join_holds : ArtinGalois.Fam.TwistedEulerPolynomialsAnalytic.N_join := by
-~~~
+In this directory, [EulerFactors.CrossMultiplication](CrossMultiplication.lean#L69) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TraceRatioLimit.lean](TraceRatioLimit.lean#L32) at line 32
+- $( \mathsf{hRd} : \forall m , \mathsf{Rd} \thinspace m \ne 0 )$
 
-~~~lean
-theorem perM {H : Type} (C : Cx D c H) (𝓕 : FamilyThroughAnchor C.loci φ0) (w : RamanujanSelberg.Pl D.K) (r : LocalCorrespondence.Rec)
-~~~
+- $( k : \mathbb{N} )$
+
+- $( m : \mathsf{Fin} \thinspace N \to \mathbb{Z} )$
+
+Here $\mathbf{N1}$ denotes `SubsetSumDenominator`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace J \thinspace \mathsf{Rd} \thinspace k \thinspace m \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma DA_ne_zero
+    (hRd : ∀ m, Rd m ≠ 0)
+    (k : ℕ)
+    (m : Fin N → ℤ) :
+    SubsetSumDenominator J Rd k m ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProductCoefficients"]
+    m1["CrossMultiplication"]
+    m2["TraceRatioLimit"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[EulerFactors.ProductCoefficients](ProductCoefficients.lean) · [EulerFactors.CrossMultiplication](CrossMultiplication.lean) · [EulerFactors.TraceRatioLimit](TraceRatioLimit.lean) · [EulerFactors.Main](Main.lean)
 
 ## Files here
 
@@ -58,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SolubleLayers | 2 | [EulerFactors/Main](Main.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) |
 | Assembly | 1 | [EulerFactors/Main](Main.lean) → [HidaFamilies/SecondConclusion](../../Assembly/HidaFamilies/SecondConclusion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

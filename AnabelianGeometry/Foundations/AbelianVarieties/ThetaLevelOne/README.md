@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Implica
 
 [ThetaLevelOne/Main](Main.lean) → [Implications/Part02](../../Assembly/Implications/Part02.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `zero_sec`
 
-~~~lean
-theorem jacobianTenthClause_of_placeDivisorStatements (hJh : PlaceDivisorSeventhStatement) (hLd : PlaceDivisorFourthStatement) (hJhL : JhL) (hGv : GenericValuesStatement) (hPv : PlaceDivisorSecondStatem…
-~~~
+In this directory, [ThetaLevelOne.ZeroSection](ZeroSection.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CoefficientRelation.lean](CoefficientRelation.lean#L19) at line 19
+- $( T : \mathbf{N1} \thinspace K \thinspace \Omega )$
 
-~~~lean
-theorem exists_coefficient_relation_theta_level_one (hJh : PlaceDivisorSeventhStatement) (hLd : PlaceDivisorFourthStatement) (hJhL : JhL) (hGv : GenericValuesStatement) (hPv : PlaceDivisorSecondStatemen…
-~~~
+- $( L : \mathbf{N2} \thinspace K \thinspace \Omega )$
+
+- $( n : \mathbb{N} )$
+
+- $( A : T . M )$
+
+Here $\mathbf{N1}$ denotes `ThetaVarietyData`, $\mathbf{N2}$ denotes `IntermediateField`.
+
+The conclusion is
+
+$$
+( 0 : T . M \to \Omega ) \in T . \mathsf{Sec} \thinspace L \thinspace n \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem zero_sec
+    (T : ThetaVarietyData K Ω)
+    (L : IntermediateField K Ω)
+    (n : ℕ)
+    (A : T.M) :
+    (0 : T.M → Ω) ∈ T.Sec L n A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CoefficientScaling"]
+    m1["ZeroSection"]
+    m2["NonvanishingTranslate"]
+    m3["GenericRegularity"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ThetaRestriction.CoefficientScaling](../ThetaRestriction/CoefficientScaling.lean) · [ThetaLevelOne.ZeroSection](ZeroSection.lean) · [ThetaLevelOne.NonvanishingTranslate](NonvanishingTranslate.lean) · [DiagonalVanishingOrder.GenericRegularity](../../Curves/DiagonalVanishingOrder/GenericRegularity.lean)
 
 ## Files here
 
@@ -58,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 1 | [ThetaLevelOne/ZeroSection](ZeroSection.lean) → [DiagonalVanishingOrder/GenericRegularity](../../Curves/DiagonalVanishingOrder/GenericRegularity.lean) |
 | ThetaSectionsFinite | 1 | [ThetaLevelOne/CoefficientRelation](CoefficientRelation.lean) → [ThetaSectionsFinite/EffectiveDivisors](../ThetaSectionsFinite/EffectiveDivisors.lean) |
 | ThetaTensorSpan | 1 | [ThetaLevelOne/CoefficientRelation](CoefficientRelation.lean) → [ThetaTensorSpan/NonRationalPlace](../ThetaTensorSpan/NonRationalPlace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

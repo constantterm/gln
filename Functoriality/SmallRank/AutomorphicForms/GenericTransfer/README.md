@@ -16,17 +16,51 @@ One exit from this directory is [ShahidiLocalCoefficient](ShahidiLocalCoefficien
 
 [GenericTransfer/ShahidiLocalCoefficient](ShahidiLocalCoefficient.lean) → [SymplecticLocalCoefficients/Statement](../../PadicGroups/SymplecticLocalCoefficients/Statement.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ShahidiLocalCoefficient.lean](ShahidiLocalCoefficient.lean#L91) at line 91
+## Statement of `wt0`
 
-~~~lean
-structure Aut (K : SymmetricPowerDeduction.TotallyRealSubfield) (N : ℕ) where
-~~~
+In this directory, [GenericTransfer.BorelFunctionals](BorelFunctionals.lean#L137) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BorelFunctionals.lean](BorelFunctionals.lean#L300) at line 300
+$$
+( i : \mathbf{N1}_{2} \thinspace n )
+$$
 
-~~~lean
-theorem TT_sum (r : IsSimpleAffineRoot a b 0) (y : IwahoriFixedVectors π) : (TT hs r.ne y : V) = ResidueFieldSum fun u => π (SymplecticRootElement r.ne u) (π (Sw r.ne 1) y) := by
-~~~
+Here $\mathbf{N1}$ denotes `SymplecticIndex`.
+
+The conclusion is
+
+$$
+\mathsf{wtL} \thinspace ( 0 : \mathsf{Fin} \thinspace n \to \mathbb{Z} ) \thinspace i = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wt0
+    (i : SymplecticIndex₂ n) :
+    wtL (0 : Fin n → ℤ) i = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["BorelFunctionals"]
+    m2["SL2Embedding"]
+    m3["QuadraticExtensions"]
+    m4["OpenCellIntegrals"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[CasselmanShalika.Main](../../PadicGroups/CasselmanShalika/Main.lean) · [GenericTransfer.BorelFunctionals](BorelFunctionals.lean) · [SymplecticLocalCoefficients.SL2Embedding](../../PadicGroups/SymplecticLocalCoefficients/SL2Embedding.lean) · [GeneralLinearGroups.QuadraticExtensions](../GeneralLinearGroups/QuadraticExtensions.lean) · [SymplecticLocalCoefficients.OpenCellIntegrals](../../PadicGroups/SymplecticLocalCoefficients/OpenCellIntegrals.lean)
 
 ## Files here
 
@@ -54,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | PadicGroups | 3 | [GenericTransfer/BorelFunctionals](BorelFunctionals.lean) → [SymplecticLocalCoefficients/SL2Embedding](../../PadicGroups/SymplecticLocalCoefficients/SL2Embedding.lean) |
 | Cuspidality | 1 | [GenericTransfer/ShahidiLocalCoefficient](ShahidiLocalCoefficient.lean) → [Cuspidality/SupercuspidalComponent](../Cuspidality/SupercuspidalComponent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

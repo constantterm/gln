@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Results/Beyond](
 
 [ArthurParameters/Main](Main.lean) → [Results/Beyond](../../Results/Beyond.lean) → [Results/All](../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `mem_null`
 
-~~~lean
-theorem ramanujan_conjecture_arthur_form : ArthurRamanujanSplitReductive := theoremA_of_higher_rank fun G rank => Bound.arthur rank (Change.baseChange G)
-~~~
+In this subtree, [Ramified.FinitePanelCycles](Ramified/FinitePanelCycles.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Ramified/Main.lean](Ramified/Main.lean#L9) at line 9
+- $\lbrace v \rbrace$
 
-~~~lean
-theorem generic_tempered_of_iwahori_fixed : GenericIwahoriTemperedness := Ramified.theoremF_of_decay fun G => Ramified.decay G fun _ => Ramified.heckeBound
-~~~
+The conclusion is
+
+$$
+v \in \mathsf{null} \thinspace u \leftrightarrow \forall x , \mathsf{axis} \thinspace ( v \thinspace x ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_null
+    {v} :
+    v ∈ null u ↔ ∀ x, axis (v x) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ChamberPanelClasses"]
+    m1["FinitePanelCycles"]
+    m2["ShortCycles"]
+    m3["Eigenform"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Ramified.ChamberPanelClasses](Ramified/ChamberPanelClasses.lean) · [Ramified.FinitePanelCycles](Ramified/FinitePanelCycles.lean) · [Ramified.ShortCycles](Ramified/ShortCycles.lean) · [Ramified.Eigenform](Ramified/Eigenform.lean)
 
 ## Subdirectories
 
@@ -77,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Results | 14 | [ArthurParameters/Main](Main.lean) → [Results/Beyond](../../Results/Beyond.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

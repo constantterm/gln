@@ -16,17 +16,53 @@ One exit from this directory is [HermitianDual](HermitianDual.lean), imported by
 
 [StandardModules/HermitianDual](HermitianDual.lean) → [LanglandsQuotients/Uniqueness](../LanglandsQuotients/Uniqueness.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HermitianDual.lean](HermitianDual.lean#L48) at line 48
+## Statement of `exAdj`
 
-~~~lean
-theorem part1 (pg : HermitianDualPairing) (h : Card β a) (hS : Simp (realStandardModule β (hermitianDual a) ε)) : Simp (realStandardModule β a ε) := by
-~~~
+In this directory, [StandardModules.EqualExponents](EqualExponents.lean#L286) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BlockSwaps.lean](BlockSwaps.lean#L259) at line 259
+- $( h : \mathsf{Card} \thinspace \beta \thinspace a )$
 
-~~~lean
-theorem InducedModule.flat : InducedModule.Flat := by
-~~~
+- $\lbrace t \thinspace c \thinspace w \rbrace$
+
+- $( e : a \thinspace t = ( \mathsf{Sum} . \mathsf{inr} \thinspace c , w ) )$
+
+The conclusion is
+
+$$
+\exists p : \mathsf{Adj} \thinspace n , \beta . \mathsf{blk} \thinspace p . a = t \land \beta . \mathsf{blk} \thinspace p . b = t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exAdj
+    (h : Card β a)
+    {t c w}
+    (e : a t = (Sum.inr c, w)) :
+    ∃ p : Adj n, β.blk p.a = t ∧ β.blk p.b = t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HermitianDual"]
+    m1["EqualExponents"]
+    m2["ComplexMaximalSubmodule"]
+    m3["Duality"]
+    m4["Isotypic"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[StandardModules.HermitianDual](HermitianDual.lean) · [StandardModules.EqualExponents](EqualExponents.lean) · [PrincipalSeries.ComplexMaximalSubmodule](../PrincipalSeries/ComplexMaximalSubmodule.lean) · [LanglandsQuotients.Duality](../../Statements/LanglandsQuotients/Duality.lean) · [SimpleModules.Isotypic](../../RepresentationTheory/SimpleModules/Isotypic.lean)
 
 ## Files here
 
@@ -69,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RepresentationTheory | 5 | [StandardModules/BlockSwaps](BlockSwaps.lean) → [SimpleModules/Isotypic](../../RepresentationTheory/SimpleModules/Isotypic.lean) |
 | PrincipalSeries | 3 | [StandardModules/BlockSwaps](BlockSwaps.lean) → [PrincipalSeries/GraphLimits](../PrincipalSeries/GraphLimits.lean) |
 | LanglandsLemma | 2 | [StandardModules/InductionInStages](InductionInStages.lean) → [LanglandsLemma/TwoBlockReduction](../LanglandsLemma/TwoBlockReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

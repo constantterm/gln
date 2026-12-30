@@ -16,17 +16,54 @@ One exit from this directory is [Assembly](Assembly.lean), imported by [Assembly
 
 [ConstantFieldDescent/Assembly](Assembly.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Assembly.lean](Assembly.lean#L10) at line 10
+## Statement of `exmin`
 
-~~~lean
-theorem constant_field_descent_of (_hBx : PadicSections.G.ThetaVarieties.FunctionFieldBaseExtension) (hKp : PadicSections.G.ThetaVarieties.PlaceDivisorFunctionFieldClause) : GxD :=
-~~~
+In this directory, [ConstantFieldDescent.Residues](Residues.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L16) at line 16
+- $\lbrace M : \mathbb{N} \rbrace$
 
-~~~lean
-theorem functionFieldBecomesCurve_of_descent (hD : GxD) : FunctionFieldBecomesCurve := by
-~~~
+- $( c : \mathsf{Fin} \thinspace M \to k )$
+
+- $( h : \exists j , c \thinspace j \ne 0 )$
+
+- $( d : \mathsf{Fin} \thinspace M \to \mathbb{Z} )$
+
+The conclusion is
+
+$$
+\exists j_{0} , c \thinspace j_{0} \ne 0 \land \forall j , c \thinspace j \ne 0 \to d \thinspace j_{0} \le d \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exmin
+    {M : ℕ}
+    (c : Fin M → k)
+    (h : ∃ j, c j ≠ 0)
+    (d : Fin M → ℤ) :
+    ∃ j₀, c j₀ ≠ 0 ∧ ∀ j, c j ≠ 0 → d j₀ ≤ d j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RiemannRochSpaces"]
+    m1["Residues"]
+    m2["Descent"]
+    m3["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[DefinableFunctions.RiemannRochSpaces](../../Families/DefinableFunctions/RiemannRochSpaces.lean) · [ConstantFieldDescent.Residues](Residues.lean) · [ConstantFieldDescent.Descent](Descent.lean) · [ConstantFieldDescent.Assembly](Assembly.lean)
 
 ## Files here
 
@@ -74,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 5 | [ConstantFieldDescent/Assembly](Assembly.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

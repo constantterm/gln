@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/MeanV
 
 [LocalKernel/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../../LFunctions/MeanValueAssembly/ReductionToHighRank.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `intg`
 
-~~~lean
-theorem ArtinGalois.MeanValueTheory.kernLoc_holds : ArtinGalois.MeanValueTheory.KernLoc := by
-~~~
+In this directory, [LocalKernel.Translation](Translation.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Convolution.lean](Convolution.lean#L12) at line 12
+- $\lbrace f : G \to \mathbb{C} \rbrace$
 
-~~~lean
-theorem conv_mem (E : ℕ → Submodule ℂ (G → ℂ)) (hE : Monotone E) (hcE : ∀ k, ∀ f ∈ E k, Continuous f)
-~~~
+- $( \mathsf{hf} : \mathsf{Continuous} \thinspace f )$
+
+The conclusion is
+
+$$
+\mathsf{Integrable} \thinspace f \thinspace \mu
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem intg
+    {f : G → ℂ}
+    (hf : Continuous f) :
+    Integrable f μ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OrthonormalBasis"]
+    m1["Translation"]
+    m2["OperatorBound"]
+    m3["DimensionBound"]
+    m4["DiagonalValue"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[LocalKernel.OrthonormalBasis](OrthonormalBasis.lean) · [LocalKernel.Translation](Translation.lean) · [LocalKernel.OperatorBound](OperatorBound.lean) · [LocalKernel.DimensionBound](DimensionBound.lean) · [LocalKernel.DiagonalValue](DiagonalValue.lean)
 
 ## Files here
 
@@ -60,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CompactGroupPolynomials | 1 | [LocalKernel/Main](Main.lean) → [CompactGroupPolynomials/Grading](../CompactGroupPolynomials/Grading.lean) |
 | Hypercontractivity | 1 | [LocalKernel/Main](Main.lean) → [Hypercontractivity/GradedBound](../Hypercontractivity/GradedBound.lean) |
 | LFunctions | 1 | [LocalKernel/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../../LFunctions/MeanValueAssembly/ReductionToHighRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

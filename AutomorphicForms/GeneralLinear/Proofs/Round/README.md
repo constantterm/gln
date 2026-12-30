@@ -16,17 +16,52 @@ One exit from this directory is [Part01](Part01.lean), imported by [GeneralLinea
 
 [Round/Part01](Part01.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L22) at line 22
+## Statement of `den`
 
-~~~lean
-theorem cq (ha : AdelesLocallyCompact) (hs : St_sa) (hl : AllIdeleLogNormProperties) : Rx.LatticeClosedCocompact := by
-~~~
+In this directory, [Round.Part08](Part08.lean#L78) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part04.lean](Part04.lean#L10) at line 10
+- $( B : \mathbf{N1} \thinspace k )$
 
-~~~lean
-theorem leg (hb : AdelicAnalysis.St_bas) (hk : Rq.Group01Def1) : Rq.St_leg := fun k _ _ α S h =>
-~~~
+- $( s : \mathsf{Fin} \thinspace n \to \mathsf{Ad} \thinspace k )$
+
+Here $\mathbf{N1}$ denotes `AdeleComponentProperties`, $\mathbf{N2}$ denotes `IsIntegralAdele`.
+
+The conclusion is
+
+$$
+\exists N : \mathbb{N} , N \ne 0 \land \forall j , \mathbf{N2}_{2} \thinspace ( ( N : \mathsf{Ad} \thinspace k ) \cdot s \thinspace j )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem den
+    (B : AdeleComponentProperties k)
+    (s : Fin n → Ad k) :
+    ∃ N : ℕ, N ≠ 0 ∧ ∀ j, IsIntegralAdele₂ ((N : Ad k) * s j)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Part08"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m4["Part09"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[SmoothVectors.Statement](../../SmoothVectors/Statement.lean) · [Round.Part08](Part08.lean) · [EveryPlace.Assembly](../../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean) · [Round.Part09](Part09.lean)
 
 ## Files here
 
@@ -70,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SmoothVectors | 2 | [Round/Help](Help.lean) → [SmoothVectors/Smoothing](../SmoothVectors/Smoothing.lean) |
 | ConverseTheoremPreliminaries | 1 | [Round/Help](Help.lean) → [Counting/IntegralBasisCoordinates](../ConverseTheoremPreliminaries/Counting/IntegralBasisCoordinates.lean) |
 | EisensteinSums | 1 | [Round/Help](Help.lean) → [ZetaIntegrals/PoissonIdentity](../EisensteinSums/ZetaIntegrals/PoissonIdentity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

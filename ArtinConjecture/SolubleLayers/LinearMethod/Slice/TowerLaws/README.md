@@ -16,17 +16,46 @@ One exit from this directory is [PrimitiveLevel](PrimitiveLevel.lean), imported 
 
 [TowerLaws/PrimitiveLevel](PrimitiveLevel.lean) → [Systems/Specialisation](../../GaloisRepresentations/Systems/Specialisation.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PrimitiveLevel.lean](PrimitiveLevel.lean#L59) at line 59
+## Statement of `c_notMem_E₀`
 
-~~~lean
-theorem Cong.trans (h : Cong p Λ P Q n) (h' : Cong p Λ Q F m) : Cong p Λ P F (m * n) := by
-~~~
+In this directory, [TowerLaws.PrimitiveLevel](PrimitiveLevel.lean#L11) gives the following theorem. Section variables and instances remain in scope.
 
-From [KidaCongruence.lean](KidaCongruence.lean#L41) at line 41
+The conclusion is
 
-~~~lean
-theorem primitive_map (h : E.IsHom F φ) (sur : Function.Surjective φ) (hD : F.D ≤ E.D.map φ.toMonoidHom) {X : Set G}
-~~~
+$$
+D . c \notin D . B . E_{0}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem c_notMem_E₀ :
+    D.c ∉ D.B.E₀
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KidaCongruence"]
+    m1["PrimitiveLevel"]
+    m2["ReflectedRoots"]
+    m3["TowerDefs"]
+    m4["Specialisation"]
+    m5["Tower"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TowerLaws.KidaCongruence](KidaCongruence.lean) · [TowerLaws.PrimitiveLevel](PrimitiveLevel.lean) · [TowerLaws.ReflectedRoots](ReflectedRoots.lean) · [Slice.TowerDefs](../TowerDefs.lean) · [Systems.Specialisation](../../GaloisRepresentations/Systems/Specialisation.lean) · [Congruences.Tower](../../../Complements/LinearMethod/Slice/Congruences/Tower.lean)
 
 ## Files here
 
@@ -62,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 1 | [TowerLaws/PrimitiveLevel](PrimitiveLevel.lean) → [Systems/Specialisation](../../GaloisRepresentations/Systems/Specialisation.lean) |
 | Multivectors | 1 | [TowerLaws/KidaCongruence](KidaCongruence.lean) → [Construction/Swap](../../Multivectors/Construction/Swap.lean) |
 | Purity | 1 | [TowerLaws/KidaCongruence](KidaCongruence.lean) → [Model/Nonvanishing](../../Purity/Model/Nonvanishing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

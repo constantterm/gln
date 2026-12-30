@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [RankTwo/Lattices
 
 [Equidistribution/Main](Main.lean) → [Lattices/RandomPoints](../RandomPoints.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L103) at line 103
+## Statement of `size_le_move`
 
-~~~lean
-theorem random_wide (u) : ∃ S > 0, ∀ᶠ m : ℝ in atTop, ∀ N ≠ (0 : Ideal FldInt), Ideal.absNorm N ≤ m → ∀ R, R = m ^ ((42 * fldDeg + 14) * 100) → ∀ c : Plane, ‖c‖ ≤ 2 * R →
-~~~
+In this directory, [Equidistribution.SmallBalls](SmallBalls.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PrimitiveVectorCount.lean](PrimitiveVectorCount.lean#L79) at line 79
+- $( g : G )$
 
-~~~lean
-theorem count_near (h : ∀ ε > 0, ∀ᶠ R in atTop, Random (Γm N) ε (boxLaw 0 R N.absNorm)) (x : G ⧸ Γm N) (e : 0 < ε) :
-~~~
+The conclusion is
+
+$$
+\mathsf{size} \thinspace g \le \mathsf{move} \thinspace g + 2
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem size_le_move
+    (g : G) :
+    size g ≤ move g + 2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SpectralGap"]
+    m1["SmallBalls"]
+    m2["RandomPointBoxes"]
+    m3["PrimitiveVectorCount"]
+    m4["BoxInterior"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Lattices.SpectralGap](../SpectralGap.lean) · [Equidistribution.SmallBalls](SmallBalls.lean) · [Lattices.RandomPointBoxes](../RandomPointBoxes.lean) · [Equidistribution.PrimitiveVectorCount](PrimitiveVectorCount.lean) · [Equidistribution.BoxInterior](BoxInterior.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RandomPoints.lean | 2 | [Equidistribution/Main](Main.lean) → [Lattices/RandomPoints](../RandomPoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

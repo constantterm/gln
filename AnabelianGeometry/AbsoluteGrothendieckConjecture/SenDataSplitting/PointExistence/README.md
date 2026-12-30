@@ -16,17 +16,51 @@ One exit from this directory is [WeightsOnInertia](WeightsOnInertia.lean), impor
 
 [PointExistence/WeightsOnInertia](WeightsOnInertia.lean) → [Assembly/ExtensionFromSection](../../SmoothCurveNoNode/Assembly/ExtensionFromSection.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WeightsOnInertia.lean](WeightsOnInertia.lean#L23) at line 23
+## Statement of `vM_identityLatticeMap`
 
-~~~lean
-theorem coeff_eq_zero_of_weight_ne_one (hT : TateTwistNoInvariants p) (hp : p ≠ 2) {Y : Type} (a : padicInertiaSubgroup p → Y → Y)
-~~~
+In this directory, [PointExistence.SenOperatorInvariance](SenOperatorInvariance.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statements.lean](Statements.lean#L30) at line 30
+- $( a : \mathbf{N1} \thinspace p \thinspace h )$
 
-~~~lean
-theorem ex_of (hL : LinkStatement p) (h1 : CleanPairModule₂ p) (h2 : Full_Cut p) (h3 : Rk_Cut p) (h4 : Dim_Cut p)
-~~~
+Here $\mathbf{N1}$ denotes `padicRationalSpace`, $\mathbf{N2}$ denotes `identityLatticeMap`.
+
+The conclusion is
+
+$$
+\mathsf{vM} \thinspace p \thinspace ( \mathbf{N2} \thinspace p \thinspace h ) \thinspace a = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem vM_identityLatticeMap
+    (a : padicRationalSpace p h) :
+    vM p (identityLatticeMap p h) a = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SenBaseChangeStatements"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.Sen<br/>DataSplitting.PointExistence.SenOperatorInvariance"]
+    m2["Main"]
+    m3["LogarithmAction"]
+    m4["AdaptedData"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.Sen<br/>DataSplitting.PointExistence.SenOperatorInvariance"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[OpenGroupSplitting.SenBaseChangeStatements](../../OpenGroupSplitting/SenBaseChangeStatements.lean) · [PointExistence.SenOperatorInvariance](SenOperatorInvariance.lean) · [BinomialSeries.Main](../../IwasawaAlgebraModules/BinomialSeries/Main.lean) · [PowerSeries.LogarithmAction](../../OpenGroupSplitting/SenOperator/PowerSeries/LogarithmAction.lean) · [PointExistence.AdaptedData](AdaptedData.lean) · [PointExistence.SenOperatorInvariance](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/SenDataSplitting/PointExistence/SenOperatorInvariance.lean)
 
 ## Files here
 
@@ -82,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SenOperatorWeights | 5 | [PointExistence/OpenSubgroupForms](OpenSubgroupForms.lean) → [CocycleTwist/WeightForms](../../SenOperatorWeights/CocycleTwist/WeightForms.lean) |
 | MetabelianJets | 4 | [PointExistence/WeightsOnInertia](WeightsOnInertia.lean) → [Conclusion/Main](../../MetabelianJets/Holonomy/Conclusion/Main.lean) |
 | UnramifiedTowers | 4 | [PointExistence/RestrictedAction](RestrictedAction.lean) → [FreeQuotientModule/Main](../../UnramifiedTowers/FreeQuotientModule/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

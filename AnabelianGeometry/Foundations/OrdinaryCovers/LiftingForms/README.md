@@ -16,17 +16,67 @@ One exit from this directory is [ReductionOfPlacesSurjective](ReductionOfPlacesS
 
 [LiftingForms/ReductionOfPlacesSurjective](ReductionOfPlacesSurjective.lean) → [Prym/SpecialiseTorsion](../../../ReciprocityLaw/Prym/SpecialiseTorsion.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ReductionOfPlacesSurjective.lean](ReductionOfPlacesSurjective.lean#L31) at line 31
+## Statement of `valuation_eq_one_of_inv_mem₄`
 
-~~~lean
-theorem place_reduction_surjective (hRU : Api_RedUnit5.{0}) : PlaceReductionSurjective₂ := by
-~~~
+In this directory, [LiftingForms.ResidueDiscUniformizers](ResidueDiscUniformizers.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statements.lean](Statements.lean#L83) at line 83
+- $\lbrace F : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem form_lift_of_into_of_onto (hI : IntegralFormsReduceInto₂) (hO : FormReductionSurjective) : IntegralFormsReduceAndLiftRankOne.{0} :=
-~~~
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $( S : \mathbf{N1} \thinspace F )$
+
+- $\lbrace x : F \rbrace$
+
+- $( \mathsf{hx} : x \in S )$
+
+- $( \mathsf{hxi} : x^{-1} \in S )$
+
+- $( \mathsf{h0} : x \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+S . \mathsf{valuation} \thinspace x = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_eq_one_of_inv_mem₄
+    {F : Type}
+    [Field F]
+    (S : ValuationSubring F)
+    {x : F}
+    (hx : x ∈ S)
+    (hxi : x⁻¹ ∈ S)
+    (h0 : x ≠ 0) :
+    S.valuation x = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["ResidueDiscUniformizers"]
+    m2["DivisorOfFunction"]
+    m3["Uniformizer"]
+    m4["UnitConditionGeometric"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LiftingForms.Statements](Statements.lean) · [LiftingForms.ResidueDiscUniformizers](ResidueDiscUniformizers.lean) · [FunctionFields.DivisorOfFunction](../../CurvesGoodReduction/FunctionFields/DivisorOfFunction.lean) · [BasePoints.Uniformizer](../../WildCovers/BasePoints/Uniformizer.lean) · [Chart.UnitConditionGeometric](../../WildCovers/Chart/UnitConditionGeometric.lean)
 
 ## Files here
 
@@ -65,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 3 | [LiftingForms/FiniteDimension](FiniteDimension.lean) → [PRank/RegularForms](../../Curves/PRank/RegularForms.lean) |
 | ReciprocityLaw | 1 | [LiftingForms/ReductionOfPlacesSurjective](ReductionOfPlacesSurjective.lean) → [Prym/SpecialiseTorsion](../../../ReciprocityLaw/Prym/SpecialiseTorsion.lean) |
 | ReductionOfDerivations | 1 | [LiftingForms/Statements](Statements.lean) → [ReductionOfDerivations/DerivationAlongParameter](../ReductionOfDerivations/DerivationAlongParameter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

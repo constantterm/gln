@@ -16,17 +16,48 @@ One exit from this directory is [ProPGroupOfCurve](ProPGroupOfCurve.lean), impor
 
 [Converse/ProPGroupOfCurve](ProPGroupOfCurve.lean) → [ProfiniteSurfaceGroupLocalTheorem/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ProPGroupOfCurve.lean](ProPGroupOfCurve.lean#L16) at line 16
+## Statement of `curveGroupMarkedType_holds_atEveryPrime`
 
-~~~lean
-theorem proPLocalConverse_three_conditions_of_noNode_atEveryPrime (hC : ClosedSurfaceTowers.LocalTheoremConverseAtEveryPrime p) (hN : ClosedSurfaceTowers.N.SmoothCurveGroupNoNodeAtEveryPrime p) (hS : Sm…
-~~~
+In a related module on the import path, [ProPCurveGroup.LocalEquivalence](../../ProPCurveGroup/LocalEquivalence.lean#L8) gives the following theorem. Section variables and instances remain in scope.
 
-From [SemilinearActionOnForm.lean](SemilinearActionOnForm.lean#L92) at line 92
+Here $\mathbf{N1}$ denotes `CurveGroupMarkedTypeAtEveryPrime`.
 
-~~~lean
-theorem secondHomology_condition_of_complete_curve_atEveryPrime (hp : 2 ≤ p) {Γ : Subgroup (padicAbsGaloisGroup p)} {E : Type} [Group E] [TopologicalSpace E]
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem curveGroupMarkedType_holds_atEveryPrime :
+    CurveGroupMarkedTypeAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AtEveryPrime.AbsoluteGrothendieck<br/>Conjecture.ProPCurveGroup.LocalEquivalence"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Profinite<br/>SurfaceGroupLocalTheorem.Converse.SemilinearActionOnForm"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.Profinite<br/>SurfaceGroupLocalTheorem.Converse.SemilinearActionOnForm"]
+    m3["ProPGroupOfCurve"]
+    m4["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.ProPCurveGroup.LocalEquivalence"]
+    m5["CurveEigensectionCount"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m4 --> m0
+    m5 --> m0
+```
+
+[ProPCurveGroup.LocalEquivalence](../../ProPCurveGroup/LocalEquivalence.lean) · [Converse.SemilinearActionOnForm](SemilinearActionOnForm.lean) · [Converse.SemilinearActionOnForm](../../../../AbsoluteGrothendieckConjecture/ProfiniteSurfaceGroupLocalTheorem/Converse/SemilinearActionOnForm.lean) · [Converse.ProPGroupOfCurve](ProPGroupOfCurve.lean) · [ProPCurveGroup.LocalEquivalence](../../../../AbsoluteGrothendieckConjecture/ProPCurveGroup/LocalEquivalence.lean) · [HodgeTateWeights.CurveEigensectionCount](../../HodgeTateWeights/CurveEigensectionCount.lean)
 
 ## Files here
 
@@ -56,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Converse/ProPGroupOfCurve](ProPGroupOfCurve.lean) → [ProfiniteSurfaceGroupLocalTheorem/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

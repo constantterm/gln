@@ -16,17 +16,52 @@ One exit from this directory is [Substatements](Substatements.lean), imported by
 
 [CharacteristicZeroLift/Substatements](Substatements.lean) → [RayClassCharacters/Statements](../../ClassFieldTheory/RayClassCharacters/Statements.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Substatements.lean](Substatements.lean#L560) at line 560
+## Statement of `mem_prod`
 
-~~~lean
-theorem shapiroImplication_holds : ShapiroImplication := fun hE hM hH _ hC =>
-~~~
+In this directory, [CharacteristicZeroLift.TorsionVanishing](TorsionVanishing.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LatticeStatements.lean](LatticeStatements.lean#L1045) at line 1045
+- $\lbrace J : \mathbf{N1} \thinspace E \rbrace$
 
-~~~lean
-theorem resultantDependsOnInitialTerms₂ [IwahoriModel.Rank] : ResultantDependsOnInitialTerms := by
-~~~
+- $( g : \mathsf{UUa} \thinspace E )$
+
+Here $\mathbf{N1}$ denotes `LocalLevelFamily`, $\mathbf{N2}$ denotes `unitaryProductLevel`, $\mathbf{N3}$ denotes `unitaryLocalComponent`.
+
+The conclusion is
+
+$$
+g \in \mathbf{N2}_{2} \thinspace J \leftrightarrow \forall w , \mathbf{N3} \thinspace w \thinspace g \in J \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_prod
+    {J : LocalLevelFamily E}
+    (g : UUa E) :
+    g ∈ unitaryProductLevel₂ J ↔ ∀ w, unitaryLocalComponent w g ∈ J w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LatticeStatements"]
+    m1["TorsionVanishing"]
+    m2["CongruenceIndex"]
+    m3["GraysonHeights"]
+    m4["ConditionalLifts"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CharacteristicZeroLift.LatticeStatements](LatticeStatements.lean) · [CharacteristicZeroLift.TorsionVanishing](TorsionVanishing.lean) · [CharacteristicZeroLift.CongruenceIndex](CongruenceIndex.lean) · [GeneralLinearCohomology.GraysonHeights](../GeneralLinearCohomology/GraysonHeights.lean) · [Cohomology.ConditionalLifts](../../Assembly/Cohomology/ConditionalLifts.lean)
 
 ## Files here
 
@@ -69,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeckeAlgebras | 6 | [CharacteristicZeroLift/LatticeStatements](LatticeStatements.lean) → [UnitaryOperators/GenericElement](../../HeckeAlgebras/UnitaryOperators/GenericElement.lean) |
 | IwahoriLevel | 6 | [CharacteristicZeroLift/IntegralEigenvalues](IntegralEigenvalues.lean) → [IwahoriLevel/IwahoriDimension](../IwahoriLevel/IwahoriDimension.lean) |
 | Assembly | 3 | [CharacteristicZeroLift/Main](Main.lean) → [Cohomology/ConditionalLifts](../../Assembly/Cohomology/ConditionalLifts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

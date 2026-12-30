@@ -16,17 +16,57 @@ One exit from this directory is [ChangeOfBasis](ChangeOfBasis.lean), imported by
 
 [FrobeniusConjugateLift/ChangeOfBasis](ChangeOfBasis.lean) → [Connection/EquivalentReductions](../../RankInduction/PotentialDiagonalizability/Connection/EquivalentReductions.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ChangeOfBasis.lean](ChangeOfBasis.lean#L244) at line 244
+## Statement of `exists_subring_eq_breuilKisinRing`
 
-~~~lean
-theorem datConj (𝒦 M : PadicCoeffField p) [FiniteDimensional ℚ_[p] 𝒦] {E' : PadicCoeffField p} [FiniteDimensional ℚ_[p] E']
-~~~
+In this directory, [FrobeniusConjugateLift.BreuilKisinRing](BreuilKisinRing.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Lift.lean](Lift.lean#L173) at line 173
+- $\lbrace K : \mathbf{N1} \thinspace p \rbrace$
 
-~~~lean
-theorem liftEq (hX : X.u = B.x) (h h' : Fin (N + 1) → GL (Fin n) (IntegersTensorAinf E)) (hP : X.ExactPositionPoint st h)
-~~~
+- $\lbrace u : \mathsf{Fl} \thinspace p \rbrace$
+
+- $( \mathsf{hu} : \mathsf{BreuilKisin} . \mathsf{Un} \thinspace K \thinspace u )$
+
+Here $\mathbf{N1}$ denotes `PadicCoeffField`.
+
+The conclusion is
+
+$$
+\exists S : \mathsf{Subring} \thinspace ( \mathsf{Ainf} \thinspace p ) , ( S : \mathsf{Set} \thinspace ( \mathsf{Ainf} \thinspace p ) ) = \mathsf{Sfr} \thinspace K \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_subring_eq_breuilKisinRing
+    {K : PadicCoeffField p}
+    {u : Fl p}
+    (hu : BreuilKisin.Un K u) :
+    ∃ S : Subring (Ainf p), (S : Set (Ainf p)) = Sfr K u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["BreuilKisinRing"]
+    m2["AinfWithCoefficients"]
+    m3["DiagonalPoint"]
+    m4["Lift"]
+    m5["ChangeOfBasis"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[BreuilKisinModules.Main](../../../../Functoriality/SmallRank/PadicHodgeTheory/BreuilKisinModules/Main.lean) · [FrobeniusConjugateLift.BreuilKisinRing](BreuilKisinRing.lean) · [PeriodRings.AinfWithCoefficients](../../../../Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/AinfWithCoefficients.lean) · [PotentialDiagonalisability.DiagonalPoint](../../../../Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/DiagonalPoint.lean) · [FrobeniusConjugateLift.Lift](Lift.lean) · [FrobeniusConjugateLift.ChangeOfBasis](ChangeOfBasis.lean)
 
 ## Files here
 
@@ -54,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 2 | [FrobeniusConjugateLift/ChangeOfBasis](ChangeOfBasis.lean) → [Connection/EquivalentReductions](../../RankInduction/PotentialDiagonalizability/Connection/EquivalentReductions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

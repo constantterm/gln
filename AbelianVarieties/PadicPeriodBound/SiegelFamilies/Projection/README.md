@@ -16,17 +16,47 @@ One exit from this directory is [FlatMatrix](FlatMatrix.lean), imported by [Sieg
 
 [Projection/FlatMatrix](FlatMatrix.lean) → [Assembly/RingsAndSystems](../Assembly/RingsAndSystems.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FlatMatrix.lean](FlatMatrix.lean#L110) at line 110
+## Statement of `pt_tr`
 
-~~~lean
-theorem horRow_of : HorRow := by
-~~~
+In this directory, [Projection.NullPointCone](NullPointCone.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ChangeOfLift.lean](ChangeOfLift.lean#L152) at line 152
+- $( x : \sigma \to F^{\prime} )$
 
-~~~lean
-theorem movRow_of : MovRow := by
-~~~
+The conclusion is
+
+$$
+\exists y : \sigma \to F , x = e \thinspace \circ y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pt_tr
+    (x : σ → F') :
+    ∃ y : σ → F, x = e ∘ y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompleteField"]
+    m1["NullPointCone"]
+    m2["Torus"]
+    m3["NullConeSmoothness"]
+    m4["Family"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Projection.CompleteField](CompleteField.lean) · [Projection.NullPointCone](NullPointCone.lean) · [ThetaEmbedding.Torus](../ThetaEmbedding/Torus.lean) · [Conclusion.NullConeSmoothness](../Conclusion/NullConeSmoothness.lean) · [Projection.Family](Family.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 2 | [Projection/ChangeOfLift](ChangeOfLift.lean) → [Assembly/RingsAndSystems](../Assembly/RingsAndSystems.lean) |
 | One.lean | 1 | [Projection/Main](Main.lean) → [SiegelFamilies/One](../One.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

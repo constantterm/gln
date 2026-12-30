@@ -16,17 +16,61 @@ One exit from this directory is [Main](Main.lean), imported by [Curves/WeilBound
 
 [PicardTorsion/Main](Main.lean) → [WeilBound/Main](../../Curves/WeilBound/Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `val_one_iff`
 
-~~~lean
-theorem traceFormulaModPrimePower_holds : PadicSections.G.FrobeniusTraceFormula.TraceFormulaModPrimePower :=
-~~~
+In this directory, [PicardTorsion.DivisorsOnCover](DivisorsOnCover.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KummerPairingStatements.lean](KummerPairingStatements.lean#L280) at line 280
+- $\lbrace A : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem traceFormulaModPrimePower_of_hypotheses (hEnd : TraceFormulaFromWeilPairing) (hSG : TranslationDataOfWeilPairing) (h0 : UnramifiedCoverNorm.KummerPairing) (hE : DivisorExistence)
-~~~
+- $[ \mathsf{Field} \thinspace A ]$
+
+- $( W : \mathbf{N1} \thinspace A )$
+
+- $\lbrace y : A \rbrace$
+
+- $( \mathsf{hy} : y \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+W . \mathsf{valuation} \thinspace y = 1 \leftrightarrow y \in W \land y^{-1} \in W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem val_one_iff
+    {A : Type}
+    [Field A]
+    (W : ValuationSubring A)
+    {y : A}
+    (hy : y ≠ 0) :
+    W.valuation y = 1 ↔ y ∈ W ∧ y⁻¹ ∈ W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["DivisorsOnCover"]
+    m2["FromWeilPairing"]
+    m3["OrderCongruence"]
+    m4["RootDivisor"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[UnramifiedCovers.Basic](../../Curves/UnramifiedCovers/Basic.lean) · [PicardTorsion.DivisorsOnCover](DivisorsOnCover.lean) · [PicardTorsion.FromWeilPairing](FromWeilPairing.lean) · [PicardTorsion.OrderCongruence](OrderCongruence.lean) · [CommutatorPairing.RootDivisor](../../Curves/CommutatorPairing/RootDivisor.lean)
 
 ## Files here
 
@@ -74,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 1 | [PicardTorsion/Statement](Statement.lean) → [ArtinSchreier/GenericCurveStatement](../../Families/ArtinSchreier/GenericCurveStatement.lean) |
 | LFunctions | 1 | [PicardTorsion/Main](Main.lean) → [DivisibilityModPrime/Main](../../LFunctions/DivisibilityModPrime/Main.lean) |
 | Valuations | 1 | [PicardTorsion/GluingStatements](GluingStatements.lean) → [ResidueDiscs/Reduction](../../Valuations/ResidueDiscs/Reduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

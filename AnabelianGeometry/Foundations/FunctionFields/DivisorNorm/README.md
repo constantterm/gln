@@ -16,17 +16,49 @@ One exit from this directory is [Restriction](Restriction.lean), imported by [De
 
 [DivisorNorm/Restriction](Restriction.lean) → [CoversOfLine/ResidueOrders](../../../ReciprocityLaw/Degeneration/CoversOfLine/ResidueOrders.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Restriction.lean](Restriction.lean#L79) at line 79
+## Statement of `LNormA_exists_above`
 
-~~~lean
-theorem LNormA_exists_above (P : HPlace K F') : ∃ Q : HPlace K F, LNormA_res Q = P := by
-~~~
+In this directory, [DivisorNorm.Restriction](Restriction.lean#L79) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DiscreteValuationRing.lean](DiscreteValuationRing.lean#L38) at line 38
+- $( P : \mathsf{HPlace} \thinspace K \thinspace F^{\prime} )$
 
-~~~lean
-theorem place_isDiscreteValuationRing₂ (hF : IsFunField K F') (P : HPlace K F') : IsDiscreteValuationRing P.1 := by
-~~~
+Here $\mathbf{N1}$ denotes `LNormA_res`.
+
+The conclusion is
+
+$$
+\exists Q : \mathsf{HPlace} \thinspace K \thinspace F , \mathbf{N1} \thinspace Q = P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem LNormA_exists_above
+    (P : HPlace K F') :
+    ∃ Q : HPlace K F, LNormA_res Q = P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Restriction"]
+    m2["IntegralClosurePrimes"]
+    m3["ResidueOrders"]
+    m4["PlaceBelowZero"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[DivisorNorm.Statement](Statement.lean) · [DivisorNorm.Restriction](Restriction.lean) · [DivisorNorm.IntegralClosurePrimes](IntegralClosurePrimes.lean) · [CoversOfLine.ResidueOrders](../../../ReciprocityLaw/Degeneration/CoversOfLine/ResidueOrders.lean) · [ZeroDivisorDegree.PlaceBelowZero](../../WildCovers/ZeroDivisorDegree/PlaceBelowZero.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FundamentalGroups | 4 | [DivisorNorm/DiscreteValuationRing](DiscreteValuationRing.lean) → [InertiaGenerator/Uniformizer](../../FundamentalGroups/InertiaGenerator/Uniformizer.lean) |
 | Valuations | 3 | [DivisorNorm/Restriction](Restriction.lean) → [FunctionFieldPlaces/ComapNeTop](../../Valuations/FunctionFieldPlaces/ComapNeTop.lean) |
 | TraceFormula | 2 | [DivisorNorm/DiscreteValuationRing](DiscreteValuationRing.lean) → [ConstantFieldExtension/FiniteFieldCriterion](../../TraceFormula/ConstantFieldExtension/FiniteFieldCriterion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

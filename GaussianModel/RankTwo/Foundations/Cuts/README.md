@@ -16,17 +16,47 @@ One exit from this directory is [NewtonInequalityAtDepth](NewtonInequalityAtDept
 
 [Cuts/NewtonInequalityAtDepth](NewtonInequalityAtDepth.lean) → [Exact/ProportionComparison](../../Heights/Frames/Exact/ProportionComparison.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NewtonInequalityAtDepth.lean](NewtonInequalityAtDepth.lean#L91) at line 91
+## Statement of `mem_cut`
 
-~~~lean
-theorem Spare.newton_hullAt {Z : Samp K P} (h : Spare S T g) (cS : S.Countable) (cT : T.Countable) (n : On S N) (a : ∀ z, On S (A z)) (m : On T M)
-~~~
+In this directory, [Cuts.IteratedCuts](IteratedCuts.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L271) at line 271
+- $\lbrace x \rbrace$
 
-~~~lean
-theorem of_mul (h : (X * Z).SurvivingShareLE w V t (η * r) (δ * r)) (z : Z.HasRank w r) (p : 0 < r := by positivity) : X.SurvivingShareLE w V t η δ := fun Y s c =>
-~~~
+The conclusion is
+
+$$
+x \in \mathsf{cut} \thinspace g \thinspace J \thinspace s \thinspace Y \leftrightarrow x \in Y \land \forall a \in s , x \in \mathsf{act} \thinspace ( g \thinspace a ) \thinspace J
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_cut
+    {x} :
+    x ∈ cut g J s Y ↔ x ∈ Y ∧ ∀ a ∈ s, x ∈ act (g a) J
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Supports"]
+    m1["IteratedCuts"]
+    m2["LatticeCuts"]
+    m3["RankDecay"]
+    m4["Defs"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Sites.Supports](../../../Foundations/Sites/Supports.lean) · [Cuts.IteratedCuts](IteratedCuts.lean) · [Cuts.LatticeCuts](LatticeCuts.lean) · [Cuts.RankDecay](RankDecay.lean) · [Cuts.Defs](../../Heights/Frames/Cuts/Defs.lean)
 
 ## Files here
 
@@ -72,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Leaf | 5 | [Cuts/Basic](Basic.lean) → [Frames/Basic](../../Leaf/ColumnBlocks/Frames/Basic.lean) |
 | Lift | 4 | [Cuts/LatticeCuts](LatticeCuts.lean) → [Ruzsa/Cancellation](../../Lift/NearModule/Ruzsa/Cancellation.lean) |
 | Points | 3 | [Cuts/Basic](Basic.lean) → [Ruled/FibreCuts](../../Points/Ruled/FibreCuts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

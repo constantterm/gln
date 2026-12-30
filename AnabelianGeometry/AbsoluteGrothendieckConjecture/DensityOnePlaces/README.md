@@ -16,17 +16,49 @@ One exit from this directory is [RestrictionField/Places](RestrictionField/Place
 
 [RestrictionField/Places](RestrictionField/Places.lean) → [Curves/QuotientField](../PuncturedLine/Curves/QuotientField.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [RestrictionField/Places.lean](RestrictionField/Places.lean#L10) at line 10
+## Statement of `exists_isOpen_subgroup_inter_ker_eq`
 
-~~~lean
-theorem restrictionField_places_trivial_stabilizer {p : ℕ} [Fact p.Prime] {M : Type} [Field M] [Algebra (RatFunc (Qb p)) M]
-~~~
+In this subtree, [Eigenforms.CuspElements](Eigenforms/CuspElements.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RestrictionField/PlaceStabilizerGenerator.lean](RestrictionField/PlaceStabilizerGenerator.lean#L51) at line 51
+- $( \mathsf{hU} : \mathsf{IsOpen} \thinspace ( U : \mathsf{Set} \thinspace \pi . \mathsf{ker} ) )$
 
-~~~lean
-theorem qc_img (hc : Continuous π) (hε : ProfiniteSurfaceGroupLocal.IsCompatiblePrimitiveRootSystem₃ ε) (hγ : Ine V O γ)
-~~~
+The conclusion is
+
+$$
+\exists \mathsf{EU} : \mathsf{Subgroup} \thinspace E , \mathsf{IsOpen} \thinspace ( \mathsf{EU} : \mathsf{Set} \thinspace E ) \land \forall f : \pi . \mathsf{ker} , ( f : E ) \in \mathsf{EU} \leftrightarrow f \in U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_isOpen_subgroup_inter_ker_eq
+    (hU : IsOpen (U : Set π.ker)) :
+    ∃ EU : Subgroup E, IsOpen (EU : Set E) ∧ ∀ f : π.ker, (f : E) ∈ EU ↔ f ∈ U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProPFactorization"]
+    m1["CuspElements"]
+    m2["OpenNormalSubgroup"]
+    m3["FormsOfWholeGroup"]
+    m4["Main"]
+    m5["EigenformExponents"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Eigenforms.ProPFactorization](Eigenforms/ProPFactorization.lean) · [Eigenforms.CuspElements](Eigenforms/CuspElements.lean) · [FieldAction.OpenNormalSubgroup](../ProfiniteSurfaceGroup/FieldAction/OpenNormalSubgroup.lean) · [Eigenforms.FormsOfWholeGroup](Eigenforms/FormsOfWholeGroup.lean) · [EigenspaceDuality.Main](../PuncturedLine/EigenspaceDuality/Main.lean) · [WeightOneCharacters.EigenformExponents](../PuncturedLine/WeightOneCharacters/EigenformExponents.lean)
 
 ## Subdirectories
 
@@ -75,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CurveGroupPresentation | 1 | [RestrictionField/PlaceStabilizerGenerator](RestrictionField/PlaceStabilizerGenerator.lean) → [SurfaceGroupStructure/CanonicalGeneratorsModels](../CurveGroupPresentation/SurfaceGroupStructure/CanonicalGeneratorsModels.lean) |
 | ProPGrothendieckConjecture | 1 | [RestrictionField/Places](RestrictionField/Places.lean) → [InertiaAndFiniteOrbits/FullCurveGroup](../../ProPGrothendieckConjecture/MarkedGroups/InertiaAndFiniteOrbits/FullCurveGroup.lean) |
 | ThricePuncturedLine | 1 | [DensityOnePlaces/Statement](Statement.lean) → [ThricePuncturedLine/Statement02](../ThricePuncturedLine/Statement02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

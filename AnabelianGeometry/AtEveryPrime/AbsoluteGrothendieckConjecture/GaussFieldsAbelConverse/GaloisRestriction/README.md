@@ -16,11 +16,53 @@ One exit from this directory is [Kernel](Kernel.lean), imported by [AbsoluteGrot
 
 [GaloisRestriction/Kernel](Kernel.lean) → [GaussFieldsAbelConverse/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Kernel.lean](Kernel.lean#L72) at line 72
+## Statement of `re_ker_atEveryPrime`
 
-~~~lean
-theorem re_ker_atEveryPrime (hK : HiggsFieldZeroKillsInertia) (hR : RestrictionStatement) (hD : DescentTheoremAtEveryPrime) : EigenvectorSumsEqKernelAtEveryPrime := by
-~~~
+In this directory, [GaloisRestriction.Kernel](Kernel.lean#L72) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{hK} : \mathbf{N1} )$
+
+- $( \mathsf{hR} : \mathbf{N2} )$
+
+- $( \mathsf{hD} : \mathbf{N3} )$
+
+Here $\mathbf{N1}$ denotes `HiggsFieldZeroKillsInertia`, $\mathbf{N2}$ denotes `RestrictionStatement`, $\mathbf{N3}$ denotes `DescentTheoremAtEveryPrime`, $\mathbf{N4}$ denotes `EigenvectorSumsEqKernelAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N4}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem re_ker_atEveryPrime
+    (hK : HiggsFieldZeroKillsInertia)
+    (hR : RestrictionStatement)
+    (hD : DescentTheoremAtEveryPrime) :
+    EigenvectorSumsEqKernelAtEveryPrime
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>GaussFieldsAbelConverse.GaloisRestriction.Kernel"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>GaussFieldsAbelConverse.GaloisRestriction.Kernel"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[GaussFieldsAbelConverse.Statement](../Statement.lean) · [GaloisRestriction.Kernel](Kernel.lean) · [GaloisRestriction.Kernel](../../../../AbsoluteGrothendieckConjecture/GaussFieldsAbelConverse/GaloisRestriction/Kernel.lean) · [GaussFieldsAbelConverse.Main](../Main.lean)
 
 ## Files here
 
@@ -46,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [GaloisRestriction/Kernel](Kernel.lean) → [GaussFieldsAbelConverse/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

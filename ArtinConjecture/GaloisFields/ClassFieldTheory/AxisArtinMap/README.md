@@ -16,17 +16,48 @@ One exit from this directory is [EmbeddingRange](EmbeddingRange.lean), imported 
 
 [AxisArtinMap/EmbeddingRange](EmbeddingRange.lean) → [DescentLevel/UniformExponent](../../Families/DescentLevel/UniformExponent.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EmbeddingRange.lean](EmbeddingRange.lean#L63) at line 63
+## Statement of `gal_iff`
 
-~~~lean
-theorem ArtinGalois.Fam.LocalArtinImage.powNbhd_holds : ArtinGalois.Fam.LocalArtinImage.PowNbhd := by
-~~~
+In this directory, [AxisArtinMap.AdditiveCharacter](AdditiveCharacter.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalMain.lean](LocalMain.lean#L10) at line 10
+- $( k : \mathsf{Fld} )$
 
-~~~lean
-theorem ArtinGalois.Fam.LocalArtinImage.n_LocTot_holds : ArtinGalois.Fam.LocalArtinImage.N_LocTot := by
-~~~
+- $( g : \mathsf{AbsGaloisRat} )$
+
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace k \leftrightarrow \forall x \in k , g \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gal_iff
+    (k : Fld)
+    (g : AbsGaloisRat) :
+    g ∈ Gal k ↔ ∀ x ∈ k, g x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PrimesInTowers"]
+    m1["AdditiveCharacter"]
+    m2["ReferenceEmbedding"]
+    m3["PlacesAboveP"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[AxisArtinMap.PrimesInTowers](PrimesInTowers.lean) · [AxisArtinMap.AdditiveCharacter](AdditiveCharacter.lean) · [AxisArtinMap.ReferenceEmbedding](ReferenceEmbedding.lean) · [AxisInduction.PlacesAboveP](../../Families/AxisInduction/PlacesAboveP.lean)
 
 ## Files here
 
@@ -71,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConjugateFrobenius | 2 | [AxisArtinMap/EmbeddingRange](EmbeddingRange.lean) → [ConjugateFrobenius/HeckeCharacterOnUnits](../ConjugateFrobenius/HeckeCharacterOnUnits.lean) |
 | GaloisRepresentations | 2 | [AxisArtinMap/EmbeddingRange](EmbeddingRange.lean) → [LocalInduction/WeilFrobenius](../../GaloisRepresentations/LocalInduction/WeilFrobenius.lean) |
 | LocalFields | 2 | [AxisArtinMap/EmbeddingRange](EmbeddingRange.lean) → [WeilGroupEmbeddings/LocalEmbeddings](../../LocalFields/WeilGroupEmbeddings/LocalEmbeddings.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,54 @@ One exit from this directory is [ShortRemainder](ShortRemainder.lean), imported 
 
 [ChainIndependence/ShortRemainder](ShortRemainder.lean) → [ChainIndependence/LabellingChangeSmallRemainder](../../Topology/ChainIndependence/LabellingChangeSmallRemainder.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ShortRemainder.lean](ShortRemainder.lean#L11) at line 11
+## Statement of `tau_mem`
 
-~~~lean
-def RelZero4 : Prop := ∀ (K : Type) [Field K] [NumberField K] (N : ℕ) (X : Setup K N)
-~~~
+In a related module on the import path, [FundamentalChain.TypeChangePullback](../FundamentalChain/TypeChangePullback.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GeneralNumberField.lean](GeneralNumberField.lean#L8) at line 8
+$$
+( h^{\prime} : \mathsf{IsCMType}_{2} \thinspace \Psi )
+$$
 
-~~~lean
-def HomChgT : Prop := ∀ (K : Type) [Field K] [NumberField K] (N : ℕ) (X : Setup K N)
-~~~
+- $( s : \Psi )$
+
+The conclusion is
+
+$$
+( \mathsf{tau} \thinspace h \thinspace s ) . 1 \in \Psi \leftrightarrow s . 1 \in \Phi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tau_mem
+    (h' : IsCMType₂ Ψ)
+    (s : Ψ) :
+    (tau h s).1 ∈ Ψ ↔ s.1 ∈ Φ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Independence"]
+    m1["TypeChangePullback"]
+    m2["CoveringAndTranslation"]
+    m3["HomologousChains"]
+    m4["TwistedLattice<br/>Independence"]
+    m5["CoordinateChange"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m1 --> m5
+```
+
+[ChainIndependence.Independence](Independence.lean) · [FundamentalChain.TypeChangePullback](../FundamentalChain/TypeChangePullback.lean) · [FundamentalChain.CoveringAndTranslation](../FundamentalChain/CoveringAndTranslation.lean) · [ChainIndependence.HomologousChains](HomologousChains.lean) · [TwistedChains.TwistedLatticeIndependence](../TwistedChains/TwistedLatticeIndependence.lean) · [ChainPullback.CoordinateChange](../../Topology/ChainPullback/CoordinateChange.lean)
 
 ## Files here
 
@@ -62,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TwistedChains | 2 | [ChainIndependence/Independence](Independence.lean) → [TwistedChains/TwistedLatticeIndependence](../TwistedChains/TwistedLatticeIndependence.lean) |
 | FundamentalChain | 1 | [ChainIndependence/Independence](Independence.lean) → [FundamentalChain/TypeChangePullback](../FundamentalChain/TypeChangePullback.lean) |
 | Lattices | 1 | [ChainIndependence/GeneralNumberField](GeneralNumberField.lean) → [ShortVectors/HadamardGeneralField](../../Lattices/ShortVectors/HadamardGeneralField.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [ColumnMean](ColumnMean.lean), imported by [Gene
 
 [Unfolding/ColumnMean](ColumnMean.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ColumnMean.lean](ColumnMean.lean#L10) at line 10
+## Statement of `lnd_rational_mul`
 
-~~~lean
-theorem main : St_base → UnipotentCosetIntegralAveraging := by
-~~~
+In this directory, [Unfolding.ZetaIntegral](ZetaIntegral.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Majorant.lean](Majorant.lean#L10) at line 10
+- $( \mathsf{ho} : \mathsf{OmApi} \thinspace k \thinspace m )$
 
-~~~lean
-theorem main : St_base → GaugeTorusIntegralConverges → UnfoldingNonnegative → RationalConjugateCountBound → UnipotentCosetSumMajorant := by
-~~~
+- $( \gamma : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace m ) \thinspace k )$
+
+- $( g : G \thinspace k \thinspace m )$
+
+The conclusion is
+
+$$
+\mathsf{lnd} \thinspace ( \mathsf{rat} \thinspace \gamma \cdot g ) = \mathsf{lnd} \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lnd_rational_mul
+    (ho : OmApi k m)
+    (γ : GL (Fin m) k)
+    (g : G k m) :
+    lnd (rat γ * g) = lnd g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnfoldingMellinInversion"]
+    m1["ZetaIntegral"]
+    m2["Assembly"]
+    m3["TorusIntegral"]
+    m4["Dihedral"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ConverseTheoremPreliminaries.UnfoldingMellinInversion](../../../ConverseTheoremPreliminaries/UnfoldingMellinInversion.lean) · [Unfolding.ZetaIntegral](ZetaIntegral.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean) · [Unfolding.TorusIntegral](TorusIntegral.lean) · [EigenvalueQuarter.Dihedral](../../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean)
 
 ## Files here
 
@@ -68,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryPlace | 6 | [Unfolding/ColumnMean](ColumnMean.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | ArchimedeanConverse | 3 | [Unfolding/SlabPairing](SlabPairing.lean) → [DifferenceOfSums/Part02](../../ArchimedeanConverse/DifferenceOfSums/Part02.lean) |
 | GammaMultiplicativity | 2 | [Unfolding/TorusExponents](TorusExponents.lean) → [GaugeBounds/WhittakerIntegrability](../../GammaMultiplicativity/GaugeBounds/WhittakerIntegrability.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

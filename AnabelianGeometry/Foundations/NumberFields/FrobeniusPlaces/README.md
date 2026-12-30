@@ -16,17 +16,48 @@ One exit from this directory is [HermiteFrobeniusStatement](HermiteFrobeniusStat
 
 [FrobeniusPlaces/HermiteFrobeniusStatement](HermiteFrobeniusStatement.lean) → [GenusOneFiniteness/Statement](../../FundamentalGroups/GenusOneFiniteness/Statement.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HermiteFrobeniusStatement.lean](HermiteFrobeniusStatement.lean#L10) at line 10
+## Statement of `degreeOnePlace_per`
 
-~~~lean
-def HermiteFrobeniusOpenSubgroup : Prop :=
-~~~
+In this directory, [FrobeniusPlaces.GoodPlace](GoodPlace.lean#L69) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OpenSubgroups.lean](OpenSubgroups.lean#L19) at line 19
+- $( g : \mathsf{HE} . \mathsf{GK} \thinspace K )$
 
-~~~lean
-theorem isOpen_map_subtype_of_isOpen (W : Subgroup G) (hW : IsOpen (W : Set G)) (W' : Subgroup W)
-~~~
+- $( c : \mathsf{HE} . \mathsf{Cl} \thinspace K )$
+
+The conclusion is
+
+$$
+\exists n : \mathbb{N} , 0 \lt n \land ( g^{n} ) \thinspace c = c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem degreeOnePlace_per
+    (g : HE.GK K)
+    (c : HE.Cl K) :
+    ∃ n : ℕ, 0 < n ∧ (g ^ n) c = c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GoodPlaceStatement"]
+    m1["GoodPlace"]
+    m2["DependentFormBasic"]
+    m3["Part01"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[FrobeniusPlaces.GoodPlaceStatement](GoodPlaceStatement.lean) · [FrobeniusPlaces.GoodPlace](GoodPlace.lean) · [AttainedBound.DependentFormBasic](../../Valuations/AttainedBound/DependentFormBasic.lean) · [ConjugateTwist.Part01](../../GaloisRepresentations/ConjugateTwist/Part01.lean)
 
 ## Files here
 
@@ -64,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 2 | [FrobeniusPlaces/GoodPlaceStatement](GoodPlaceStatement.lean) → [TowerPoints/Chains](../../Curves/TowerPoints/Chains.lean) |
 | AutomorphicForms | 1 | [FrobeniusPlaces/HermiteFrobeniusStatement](HermiteFrobeniusStatement.lean) → [WeightTwo/CommonIdempotent](../../AutomorphicForms/WeightTwo/CommonIdempotent.lean) |
 | Statements | 1 | [FrobeniusPlaces/HermiteFrobeniusStatement](HermiteFrobeniusStatement.lean) → [TraceWeights/CuspEigenvalue](../../Statements/TraceWeights/CuspEigenvalue.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

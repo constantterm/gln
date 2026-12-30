@@ -16,17 +16,44 @@ One exit from this directory is [ConvexBands](ConvexBands.lean), imported by [Te
 
 [Infinity/ConvexBands](ConvexBands.lean) → [Base/BandConvexity](../BandConvexity.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConvexBands.lean](ConvexBands.lean#L198) at line 198
+## Statement of `exists_riemann`
 
-~~~lean
-theorem exists_convex : ∃ K, ∃ C > 0, ∀ M > 0, ∀ ψ, Decays K M ψ → 0 ≤ ψ → ∃ H : P → ℝ, IsConvex H ∧ Tracks (C * M) ψ H := by
-~~~
+In this directory, [Infinity.LargeOrder](LargeOrder.lean#L17) gives the following theorem. Section variables and instances remain in scope.
 
-From [LargeOrder.lean](LargeOrder.lean#L56) at line 56
+The conclusion is
 
-~~~lean
-theorem exists_outweighs (A : ℝ) : ∃ C ≥ 1, ∀ {ι : Type} {R a b : ι → ℝ}, Bounded R (fun i => exp |b i|) → (∀ i, C ≤ |a i - b i|) →
-~~~
+$$
+\exists M , \exists u \in \mathsf{units} \thinspace P , \mathsf{Tracks} \thinspace M \thinspace ( \mathsf{profile} \thinspace 1 ) \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_riemann :
+    ∃ M, ∃ u ∈ units P, Tracks M (profile 1) u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BandConvexity"]
+    m1["LargeOrder"]
+    m2["Separation"]
+    m3["IntervalClusters"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Base.BandConvexity](../BandConvexity.lean) · [Infinity.LargeOrder](LargeOrder.lean) · [Base.Separation](../Separation.lean) · [Base.IntervalClusters](../IntervalClusters.lean) · [Base.Main](../Main.lean)
 
 ## Files here
 
@@ -58,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BandConvexity.lean | 1 | [Infinity/ConvexBands](ConvexBands.lean) → [Base/BandConvexity](../BandConvexity.lean) |
 | RankOneVertical.lean | 1 | [Infinity/ConvexBands](ConvexBands.lean) → [Base/RankOneVertical](../RankOneVertical.lean) |
 | Separation.lean | 1 | [Infinity/LargeOrder](LargeOrder.lean) → [Base/Separation](../Separation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

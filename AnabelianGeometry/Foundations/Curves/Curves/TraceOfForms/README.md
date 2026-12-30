@@ -16,17 +16,48 @@ One exit from this directory is [LocalRegularity](LocalRegularity.lean), importe
 
 [TraceOfForms/LocalRegularity](LocalRegularity.lean) → [RiemannRoch/Main02](../RiemannRoch/Main02.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LocalRegularity.lean](LocalRegularity.lean#L112) at line 112
+## Statement of `valuation_eq_one_of_sub_one_lt_one₅`
 
-~~~lean
-theorem local_trace_regular_of_laurent_expansion : LocalTraceOfLaurentExpansion := fun hB hE hD => local_trace_regular_of_monogenic hB hE hD (monogenicLemmaAtZeros_of_laurentExpansion hB hE)
-~~~
+In this directory, [TraceOfForms.DerivativeUnit](DerivativeUnit.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ResidueTrace.lean](ResidueTrace.lean#L14) at line 14
+- $\lbrace u : F \rbrace$
 
-~~~lean
-theorem traceResidueOfLaurentExpansion_holds : TraceResidueOfLaurentExpansion := by
-~~~
+- $( h : V . 1 . \mathsf{valuation} \thinspace ( u - 1 ) \lt 1 )$
+
+The conclusion is
+
+$$
+V . 1 . \mathsf{valuation} \thinspace u = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_eq_one_of_sub_one_lt_one₅
+    {u : F}
+    (h : V.1.valuation (u - 1) < 1) :
+    V.1.valuation u = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LaurentResidues"]
+    m1["DerivativeUnit"]
+    m2["ResidueTrace"]
+    m3["Main02"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[TraceOfForms.LaurentResidues](LaurentResidues.lean) · [TraceOfForms.DerivativeUnit](DerivativeUnit.lean) · [TraceOfForms.ResidueTrace](ResidueTrace.lean) · [RiemannRoch.Main02](../RiemannRoch/Main02.lean)
 
 ## Files here
 
@@ -67,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | RiemannRoch | 2 | [TraceOfForms/LocalRegularity](LocalRegularity.lean) → [RiemannRoch/Main02](../RiemannRoch/Main02.lean) |
 | ReducedDivisors | 1 | [TraceOfForms/LaurentResidues](LaurentResidues.lean) → [ReducedDivisors/LaurentOrder](../../ReducedDivisors/LaurentOrder.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

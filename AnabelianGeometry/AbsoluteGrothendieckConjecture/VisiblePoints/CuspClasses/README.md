@@ -16,17 +16,53 @@ One exit from this directory is [Independence](Independence.lean), imported by [
 
 [CuspClasses/Independence](Independence.lean) → [VisiblePoints/StepsAndIndependence](../StepsAndIndependence.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Independence.lean](Independence.lean#L102) at line 102
+## Statement of `fib_cong`
 
-~~~lean
-theorem indep_main (p : ℕ) [Fact p.Prime] : BIndep p := by
-~~~
+In this directory, [CuspClasses.LatticeFibres](LatticeFibres.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LatticeFibres.lean](LatticeFibres.lean#L37) at line 37
+- $( k : \mathbb{N} )$
 
-~~~lean
-theorem fib_card {hA h : ℕ} (k : ℕ) (π : (Fin hA → ℤ_[p]) →ₗ[ℤ_[p]] (Fin h → ℤ_[p]))
-~~~
+- $\lbrace h : \mathbb{N} \rbrace$
+
+- $( a \thinspace a^{\prime} : \mathsf{Fin} \thinspace h \to \mathbb{Z} \mathbf{N1} [ p ] )$
+
+Here $\mathbf{N1}$ denotes `_`, $\mathbf{N2}$ denotes `fib_red`.
+
+The conclusion is
+
+$$
+\mathsf{Cong} \thinspace k \thinspace a \thinspace a^{\prime} \leftrightarrow \mathbf{N2} \thinspace k \thinspace a = \mathbf{N2} \thinspace k \thinspace a^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fib_cong
+    (k : ℕ)
+    {h : ℕ}
+    (a a' : Fin h → ℤ_[p]) :
+    Cong k a a' ↔ fib_red k a = fib_red k a'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["LatticeFibres"]
+    m2["ClassCount"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[TorsionTranslateInvariance.Statement](../../TorsionTranslateInvariance/Statement.lean) · [CuspClasses.LatticeFibres](LatticeFibres.lean) · [Multiplicities.ClassCount](../../TowerBranchPoint/Multiplicities/ClassCount.lean) · [CoverMultiplicities.Main](../CoverMultiplicities/Main.lean)
 
 ## Files here
 
@@ -59,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | StepsAndIndependence.lean | 2 | [CuspClasses/ConjugateSections](ConjugateSections.lean) → [VisiblePoints/StepsAndIndependence](../StepsAndIndependence.lean) |
 | TowerBranchPoint | 2 | [CuspClasses/LatticeFibres](LatticeFibres.lean) → [Multiplicities/ClassCount](../../TowerBranchPoint/Multiplicities/ClassCount.lean) |
 | CoverMultiplicities | 1 | [CuspClasses/LatticeFibres](LatticeFibres.lean) → [CoverMultiplicities/Main](../CoverMultiplicities/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

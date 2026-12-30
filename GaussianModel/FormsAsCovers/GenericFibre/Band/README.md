@@ -16,17 +16,56 @@ One exit from this directory is [Nodes](Nodes.lean), imported by [GenericFibre/T
 
 [Band/Nodes](Nodes.lean) → [TestFunctions/Main](../TestFunctions/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Nodes.lean](Nodes.lean#L118) at line 118
+## Statement of `exists_half`
 
-~~~lean
-theorem Realises.exists_over [DecidableEq G] [AddSubgroupClass σ B] [GradedRing 𝒜] {r : ℕ} {𝔸 : Axes 𝒜 r} {A : Type*} [Category.{0} A] [Abelian A] [Linear ℚ A]
-~~~
+In this directory, [Band.UltrapowerLimit](UltrapowerLimit.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RegularModuleImage.lean](RegularModuleImage.lean#L160) at line 160
+- $[ \mathsf{Nonempty} \thinspace S ]$
 
-~~~lean
-theorem Realises.exists_family [Scales U 1] (h : Realises Up U N F) (up : IsUpper 𝒜 Up) (k : ∀ i, Keeps Up (E.V i)) :
-~~~
+- $\lbrace r : S \to \mathbb{R} \rbrace$
+
+- $( p : \forall f , 0 \le r \thinspace f )$
+
+- $( h : \forall f , r \thinspace f \le \theta )$
+
+The conclusion is
+
+$$
+\exists f , \forall g , r \thinspace g \le 2 \cdot r \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_half
+    [Nonempty S]
+    {r : S → ℝ}
+    (p : ∀ f, 0 ≤ r f)
+    (h : ∀ f, r f ≤ θ) :
+    ∃ f, ∀ g, r g ≤ 2 * r f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Generic"]
+    m1["UltrapowerLimit"]
+    m2["DenseFunctorLimits"]
+    m3["AdditiveBounds"]
+    m4["RegularModuleImage"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Band.Generic](Generic.lean) · [Band.UltrapowerLimit](UltrapowerLimit.lean) · [RationalHeart.DenseFunctorLimits](../RationalHeart/DenseFunctorLimits.lean) · [GoodSheaves.AdditiveBounds](../../ShearedStability/GoodSheaves/AdditiveBounds.lean) · [Band.RegularModuleImage](RegularModuleImage.lean)
 
 ## Files here
 
@@ -60,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | TestFunctions | 3 | [Band/Nodes](Nodes.lean) → [TestFunctions/Main](../TestFunctions/Main.lean) |
 | PresentedModules | 1 | [Band/NullModules](NullModules.lean) → [PresentedModules/SmallCategory](../../PresentedModules/SmallCategory.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

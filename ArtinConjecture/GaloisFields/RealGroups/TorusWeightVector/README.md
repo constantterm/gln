@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [RealGroups/KType
 
 [TorusWeightVector/Main](Main.lean) → [KTypes/Injectivity](../KTypes/Injectivity.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `circleUnit_add`
 
-~~~lean
-theorem ArtinGalois.HarmonicFormComparison.onePlaceOfC_holds : ArtinGalois.HarmonicFormComparison.OnePlaceOfC := by
-~~~
+In this directory, [TorusWeightVector.Eigenvector](Eigenvector.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PrincipalSeries.lean](PrincipalSeries.lean#L21) at line 21
+- $( x \thinspace y : \mathbb{R} )$
 
-~~~lean
-theorem goodW (hPL : ArtinGalois.HarmonicFormComparison.PiLoc) (k : Fin N → ℤ) (a : Fin N → ℤ × ℂ) (σ : Equiv.Perm (Fin N))
-~~~
+The conclusion is
+
+$$
+\mathsf{cu} \thinspace ( x + y ) = \mathsf{cu} \thinspace x \cdot \mathsf{cu} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem circleUnit_add
+    (x y : ℝ) :
+    cu (x + y) = cu x * cu y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteAveraging"]
+    m1["Eigenvector"]
+    m2["AdelicStability"]
+    m3["PermutationMatrix"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[TorusWeightVector.FiniteAveraging](FiniteAveraging.lean) · [TorusWeightVector.Eigenvector](Eigenvector.lean) · [TorusWeightVector.AdelicStability](AdelicStability.lean) · [TorusWeightVector.PermutationMatrix](PermutationMatrix.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AutomorphicForms | 1 | [TorusWeightVector/Main](Main.lean) → [CochainModel/LowDegreeVanishing](../../AutomorphicForms/CochainModel/LowDegreeVanishing.lean) |
 | KTypes | 1 | [TorusWeightVector/Main](Main.lean) → [KTypes/Injectivity](../KTypes/Injectivity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

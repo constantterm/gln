@@ -16,17 +16,50 @@ One exit from this directory is [Teichmuller](Teichmuller.lean), imported by [Fo
 
 [WittJet/Teichmuller](Teichmuller.lean) → [WittVectors/IdealsOverAlgebraicClosure](../../Reciprocity/FontaineMazur/WittVectors/IdealsOverAlgebraicClosure.lean) → … 4 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [Teichmuller.lean](Teichmuller.lean#L79) at line 79
+## Statement of `coordWeight_one_ne_zero`
 
-~~~lean
-theorem firstCoordPow_apply (n : ℕ) (a : WittVector p S) :
-~~~
+In this directory, [WittJet.Basic](Basic.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Weight.lean](Weight.lean#L183) at line 183
+- $[ \mathsf{NeZero} \thinspace p ]$
 
-~~~lean
-theorem exists_ne_zero_forall_eq_zero_of_card_lt {σ K C : Type*} [Field K] {S : Set (σ →₀ ℕ)}
-~~~
+- $( v : \mathsf{WittIndex} \thinspace \mathsf{dep} )$
+
+The conclusion is
+
+$$
+\mathsf{coordWeight} \thinspace p \thinspace \mathsf{dep} \thinspace ( 1 : \iota \to \mathbb{N} ) \thinspace v \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coordWeight_one_ne_zero
+    [NeZero p]
+    (v : WittIndex dep) :
+    coordWeight p dep (1 : ι → ℕ) v ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Isobaric"]
+    m1["Basic"]
+    m2["LemmasPart03"]
+    m3["Pullback"]
+    m4["Points"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[WittJet.Isobaric](Isobaric.lean) · [WittJet.Basic](Basic.lean) · [Compatibility02.LemmasPart03](../Compatibility02/LemmasPart03.lean) · [WittJet.Pullback](Pullback.lean) · [FiltrationLiouville.Points](../../GaussianModel/AbcAndZeta/WittVanishing/FiltrationLiouville/Points.lean)
 
 ## Files here
 
@@ -70,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NumberField | 1 | [WittJet/Teichmuller](Teichmuller.lean) → [Prime/PadicPoint](../NumberField/Prime/PadicPoint.lean) |
 | Polynomial | 1 | [WittJet/Isobaric](Isobaric.lean) → [Homogeneous/FormRing](../Polynomial/Homogeneous/FormRing.lean) |
 | Reciprocity | 1 | [WittJet/Teichmuller](Teichmuller.lean) → [WittVectors/IdealsOverAlgebraicClosure](../../Reciprocity/FontaineMazur/WittVectors/IdealsOverAlgebraicClosure.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

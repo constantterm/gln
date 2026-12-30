@@ -16,17 +16,49 @@ One exit from this directory is [Lemmas](Lemmas.lean), imported by [Continuation
 
 [LevelRaising/Lemmas](Lemmas.lean) → [Theorems/Family](../Theorems/Family.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Lemmas.lean](Lemmas.lean#L139) at line 139
+## Statement of `val_succ_le_add_two`
 
-~~~lean
-theorem span_L : U.onΛ σ'.eis.L ∣ σ.eis.L ∧ Ideal.span {U.onΛ σ'.eis.L, U.onΛ σ'.eis.L'} = Ideal.span {σ.eis.L, σ.eis.L'} := by
-~~~
+In this directory, [LevelRaising.Point](Point.lean#L115) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Point.lean](Point.lean#L155) at line 155
+- $( j : \mathsf{Fin} \thinspace ( n + 1 ) )$
 
-~~~lean
-theorem low_unique {x : Pt O (T.Tor (n + 2)) R'} (hx : Low Th S j x) {g : R →+* R'} (e : dn S (z.map g) = dn S x) : x.chr = (z.map g).chr := by
-~~~
+The conclusion is
+
+$$
+j . 1 + 1 \le n + 2
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem val_succ_le_add_two
+    (j : Fin (n + 1)) :
+    j.1 + 1 ≤ n + 2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Point"]
+    m2["Raising"]
+    m3["Divisor"]
+    m4["Existence"]
+    m5["Katz"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Main.Statement](../../../BaseChange/Main/Statement.lean) · [LevelRaising.Point](Point.lean) · [Level.Raising](../../../CharacterSpaces/Level/Raising.lean) · [Sheet.Divisor](../Sheet/Divisor.lean) · [LevelRaising.Existence](Existence.lean) · [LevelRaising.Katz](Katz.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Collisions | 1 | [LevelRaising/Point](Point.lean) → [Collisions/Level](../Collisions/Level.lean) |
 | Family | 1 | [LevelRaising/Lemmas](Lemmas.lean) → [Family/Existence](../Family/Existence.lean) |
 | Theorems | 1 | [LevelRaising/Lemmas](Lemmas.lean) → [Theorems/Family](../Theorems/Family.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

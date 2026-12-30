@@ -16,17 +16,52 @@ One exit from this directory is [EigenvalueRatio](EigenvalueRatio.lean), importe
 
 [ThinOperatorCompression/EigenvalueRatio](EigenvalueRatio.lean) → [Compressions/ThinPolynomialHartogs](../../../AllFields/EveryField/Compressions/ThinPolynomialHartogs.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EigenvalueRatio.lean](EigenvalueRatio.lean#L115) at line 115
+## Statement of `blockP_w`
 
-~~~lean
-theorem _root_.ArtinAllFieldsProofs.ThinOperatorCompressionProduct.EigenvalueRatio.eigenvalueRatio_of_compression (hl : (X.𝔱.fr n S).IsLine X.𝔱.𝔫 (RankInduction₂.hecke (X.Y n b S)))
-~~~
+In this directory, [ThinOperatorCompression.UniversalSolutionMap](UniversalSolutionMap.lean#L76) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ThinProduct.lean](ThinProduct.lean#L17) at line 17
+- $\lbrace b : \mathbb{N} \rbrace$
 
-~~~lean
-theorem _root_.ArtinAllFieldsProofs.ThinOperatorCompressionProduct.TA.thin_mul_of (hl : (X.𝔱.fr n S).IsLine X.𝔱.𝔫 (RankInduction₂.hecke (X.Y n b S)))
-~~~
+- $( h : b + 2 \cdot D . b \le n )$
+
+The conclusion is
+
+$$
+\mathsf{blockP} \thinspace O \thinspace D \thinspace n \thinspace b \thinspace ( \mathsf{uB} \thinspace O \thinspace D ) . w = ( \mathsf{uP} \thinspace O \thinspace D \thinspace \mathsf{Empty} \thinspace n ) . w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem blockP_w
+    {b : ℕ}
+    (h : b + 2 * D.b ≤ n) :
+    blockP O D n b (uB O D).w = (uP O D Empty n).w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RatioDefs"]
+    m1["UniversalSolutionMap"]
+    m2["Operations"]
+    m3["Points"]
+    m4["GenericCompression"]
+    m5["HeckePrime"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalAtP.RatioDefs](../../../AllFields/EveryField/LocalAtP/RatioDefs.lean) · [ThinOperatorCompression.UniversalSolutionMap](UniversalSolutionMap.lean) · [ParallelSolutions.Operations](../../../AllFields/EveryField/LocalAtP/ParallelSolutions/Operations.lean) · [ParallelSolutions.Points](../../../AllFields/EveryField/LocalAtP/ParallelSolutions/Points.lean) · [ThinOperatorCompression.GenericCompression](GenericCompression.lean) · [ThinOperatorCompression.HeckePrime](HeckePrime.lean)
 
 ## Files here
 
@@ -61,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [ThinOperatorCompression/EigenvalueRatio](EigenvalueRatio.lean) → [Compressions/ThinPolynomialHartogs](../../../AllFields/EveryField/Compressions/ThinPolynomialHartogs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

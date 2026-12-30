@@ -16,11 +16,61 @@ One exit from this directory is [Main](Main.lean), imported by [RankInduction/Au
 
 [Purity/Main](Main.lean) → [AutomorphicCount/Purity](../../RankInduction/AutomorphicCount/Purity.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L101) at line 101
+## Statement of `charpoly_castRep`
 
-~~~lean
-theorem twist_pure {p N : ℕ} [Fact p.Prime] (ι : Ql p ≃+* ℂ) {c : (Ql p)ˣ} {m : ℕ} (hm : 0 < m) (hc : c ^ m = 1)
-~~~
+In this directory, [Purity.Main](Main.lean#L97) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace p \thinspace m \thinspace n : \mathbb{N} \rbrace$
+
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+- $( h : m = n )$
+
+- $( r : \mathsf{Rep} \thinspace p \thinspace n )$
+
+- $( g : \mathsf{AbsGaloisRat} )$
+
+Here $\mathbf{N1}$ denotes `castRepDimension`.
+
+The conclusion is
+
+$$
+( \mathsf{ArtinGalois} . \mathsf{BMid} . \mathbf{N1} \thinspace h \thinspace r \thinspace g ) . \mathsf{val} . \mathsf{charpoly} = ( r \thinspace g ) . \mathsf{val} . \mathsf{charpoly}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem charpoly_castRep
+    {p m n : ℕ}
+    [Fact p.Prime]
+    (h : m = n)
+    (r : Rep p n)
+    (g : AbsGaloisRat) :
+    (ArtinGalois.BMid.castRepDimension h r g).val.charpoly = (r g).val.charpoly
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["Main"]
+    m2["ClassicalStatements"]
+    m3["SatakeData"]
+    m4["Purity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [Purity.Main](Main.lean) · [Chebotarev.ClassicalStatements](../../../SolubleLayers/AutomorphicForms/Chebotarev/ClassicalStatements.lean) · [WeakBaseChange.SatakeData](../../../GaloisFields/AutomorphicForms/WeakBaseChange/SatakeData.lean) · [AutomorphicCount.Purity](../../RankInduction/AutomorphicCount/Purity.lean)
 
 ## Files here
 
@@ -47,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 1 | [Purity/Main](Main.lean) → [AutomorphicCount/Purity](../../RankInduction/AutomorphicCount/Purity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

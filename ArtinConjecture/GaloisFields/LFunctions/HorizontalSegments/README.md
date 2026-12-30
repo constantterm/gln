@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/MeanV
 
 [HorizontalSegments/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `oq_zero_eq_dv`
 
-~~~lean
-theorem horizontalEndsBound_holds : HorizontalEndsBound := by
-~~~
+In this directory, [HorizontalSegments.WeightBound](WeightBound.lean#L33) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntegralBound.lean](IntegralBound.lean#L45) at line 45
+- $( t : \mathbb{R} )$
 
-~~~lean
-theorem main_bound (hAx : W.Ax c) (hnu : ArtinGalois.MeanValueSeriesProperties.ComplexMeasureProperties) (hk : SymmetricJointContinuity) (hs : Sm W c i) {Q : ℝ} (g : Gd W c i Q)
-~~~
+Here $\mathbf{N1}$ denotes `shiftedLinePoint`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace W \thinspace i \thinspace 0 \thinspace t = \mathsf{dv} \thinspace W \thinspace i \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma oq_zero_eq_dv
+    (t : ℝ) :
+    shiftedLinePoint W i 0 t = dv W i t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InverseBounds"]
+    m1["WeightBound"]
+    m2["Measurability"]
+    m3["MajorantIntegral"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[HorizontalSegments.InverseBounds](InverseBounds.lean) · [HorizontalSegments.WeightBound](WeightBound.lean) · [HorizontalSegments.Measurability](Measurability.lean) · [HorizontalSegments.MajorantIntegral](MajorantIntegral.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MeanValueAssembly | 1 | [HorizontalSegments/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

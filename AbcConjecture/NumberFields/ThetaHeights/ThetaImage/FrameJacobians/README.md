@@ -16,17 +16,47 @@ One exit from this directory is [Nonvanishing](Nonvanishing.lean), imported by [
 
 [FrameJacobians/Nonvanishing](Nonvanishing.lean) → [Statements/Main](../Statements/Main.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Nonvanishing.lean](Nonvanishing.lean#L30) at line 30
+## Statement of `siegelChart_zero`
 
-~~~lean
-theorem frameJacobianNonvanishingOf_holds : FrameJacobianNonvanishingOf := by
-~~~
+In this directory, [FrameJacobians.SymplecticTransport](SymplecticTransport.lean#L104) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NonvanishingReduced.lean](NonvanishingReduced.lean#L330) at line 330
+- $( \tau : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace g ) \thinspace ( \mathsf{Fin} \thinspace g ) \thinspace \mathbb{C} )$
 
-~~~lean
-theorem frameJacobianNonvanishingReduced_holds : FrameJacobianNonvanishingReduced := by
-~~~
+The conclusion is
+
+$$
+\mathsf{siegelChart} \thinspace \tau \thinspace 0 = \tau
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma siegelChart_zero
+    (τ : Matrix (Fin g) (Fin g) ℂ) :
+    siegelChart τ 0 = τ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["SymplecticTransport"]
+    m2["Main"]
+    m3["JacobiReduction"]
+    m4["SymmetricThetaConstants"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[ThetaCone.Statement](../ThetaCone/Statement.lean) · [FrameJacobians.SymplecticTransport](SymplecticTransport.lean) · [Statements.Main](../Statements/Main.lean) · [ThetaHeightExplicit.JacobiReduction](../../../../../ZilberPink/Siegel/ThetaHeightExplicit/JacobiReduction.lean) · [ThetaHeightComparison.SymmetricThetaConstants](../../../../../ZilberPink/Siegel/ThetaHeightComparison/SymmetricThetaConstants.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Statements | 4 | [FrameJacobians/Nonvanishing](Nonvanishing.lean) → [Statements/Main](../Statements/Main.lean) |
 | EffectiveFaltingsHeight | 1 | [FrameJacobians/ReducedSeries](ReducedSeries.lean) → [EffectiveFaltingsHeight/FrameJacobianNonvanishingReduced](../../EffectiveFaltingsHeight/FrameJacobianNonvanishingReduced.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

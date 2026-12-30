@@ -16,17 +16,55 @@ One exit from this directory is [Expansion](Expansion.lean), imported by [Genera
 
 [WhittakerSupport/Expansion](Expansion.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Expansion.lean](Expansion.lean#L13) at line 13
+## Statement of `split`
 
-~~~lean
-theorem main : AdelicBasicFactsHold → EisensteinSums.MirabolicCoefficientProperties → WhittakerRays.St_expand → WhittakerSummandGaugeDominated → WhittakerSumExpansion := by
-~~~
+In this directory, [WhittakerSupport.LastRowFactorisation](LastRowFactorisation.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Gauge.lean](Gauge.lean#L51) at line 51
+- $( \mathsf{hc} : \mathbf{N1} \thinspace k \thinspace n )$
 
-~~~lean
-theorem main : AdelicBasicFactsHold → EisensteinSums.MirabolicCoefficientProperties → EisensteinSums.FourierCoefficientSlowlyIncreasing → RecurrencesAndSeparation.CoefficientTranslationLinearity → Gamma…
-~~~
+- $( S : \mathsf{Finset} \thinspace ( \mathsf{Pl} \thinspace k ) )$
+
+- $( g : G \thinspace k \thinspace n )$
+
+Here $\mathbf{N1}$ denotes `AdelicGLComponentProperties`, $\mathbf{N2}$ denotes `glInfiniteComponent`.
+
+The conclusion is
+
+$$
+\exists p \thinspace y : G \thinspace k \thinspace n , \mathsf{OnI} \thinspace S \thinspace p \land \mathsf{Ofs} \thinspace S \thinspace y \land \mathbf{N2} \thinspace y = 1 \land g = p \cdot y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem split
+    (hc : AdelicGLComponentProperties k n)
+    (S : Finset (Pl k))
+    (g : G k n) :
+    ∃ p y : G k n, OnI S p ∧ Ofs S y ∧ glInfiniteComponent y = 1 ∧ g = p * y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BoundedDenominators"]
+    m1["LastRowFactorisation"]
+    m2["FiniteSeries"]
+    m3["LocalFactorBound"]
+    m4["CentralCharacterSpace"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[WhittakerSupport.BoundedDenominators](BoundedDenominators.lean) · [WhittakerSupport.LastRowFactorisation](LastRowFactorisation.lean) · [BandIdentity.FiniteSeries](../BandIdentity/FiniteSeries.lean) · [WhittakerSupport.LocalFactorBound](LocalFactorBound.lean) · [LevelFunctionalEquation.CentralCharacterSpace](../../LevelFunctionalEquation/CentralCharacterSpace.lean)
 
 ## Files here
 
@@ -69,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanConverse | 2 | [WhittakerSupport/BoundedDenominators](BoundedDenominators.lean) → [ConverseData/PartsOnAndOff](../../ArchimedeanConverse/ConverseData/PartsOnAndOff.lean) |
 | GammaMultiplicativity | 1 | [WhittakerSupport/ProductBound](ProductBound.lean) → [GaugeBounds/UnipotentEntryBound](../../GammaMultiplicativity/GaugeBounds/UnipotentEntryBound.lean) |
 | LevelFunctionalEquation | 1 | [WhittakerSupport/LastRowFactorisation](LastRowFactorisation.lean) → [LevelFunctionalEquation/CentralCharacterSpace](../../LevelFunctionalEquation/CentralCharacterSpace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

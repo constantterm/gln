@@ -16,17 +16,51 @@ One exit from this directory is [Statements](Statements.lean), imported by [Curv
 
 [DivisorModification/Statements](Statements.lean) → [MovingDivisors/LargeReducedDivisor](../MovingDivisors/LargeReducedDivisor.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L47) at line 47
+## Statement of `exact_form_all_properties_holds`
 
-~~~lean
-structure ExactFormInputs (p : ℕ) : Prop where
-~~~
+In this directory, [DivisorModification.Main](Main.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RemovingReducedPart.lean](RemovingReducedPart.lean#L69) at line 69
+- $( p \thinspace l \thinspace n : \mathbb{N} )$
 
-~~~lean
-theorem goodPairClassInvariance_of_pthPowerInvariance (p l n : ℕ) (h0 : ExactFormPthPowerInvariance p) : GoodPairClassInvariance p l n := by
-~~~
+Here $\mathbf{N1}$ denotes `ExactFormAllProperties`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p \thinspace l \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exact_form_all_properties_holds
+    (p l n : ℕ) :
+    ExactFormAllProperties p l n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MovingOffFiniteSet"]
+    m1["Main"]
+    m2["ReductionToMovingLemma"]
+    m3["GeneralReducedMember"]
+    m4["ThetaClass"]
+    m5["MovingLemma"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[DivisorModification.MovingOffFiniteSet](MovingOffFiniteSet.lean) · [DivisorModification.Main](Main.lean) · [DivisorModification.ReductionToMovingLemma](ReductionToMovingLemma.lean) · [LinearSystems.GeneralReducedMember](../LinearSystems/GeneralReducedMember.lean) · [NetClassMap.ThetaClass](../NetClassMap/ThetaClass.lean) · [MovingDivisor.MovingLemma](../MovingDivisor/MovingLemma.lean)
 
 ## Files here
 
@@ -64,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ExactForms | 2 | [DivisorModification/Statements](Statements.lean) → [ExactForms/OrderGap](../ExactForms/OrderGap.lean) |
 | DegreeZeroClasses | 1 | [DivisorModification/RemovingReducedPart](RemovingReducedPart.lean) → [DegreeZeroClasses/BaseCase](../DegreeZeroClasses/BaseCase.lean) |
 | ExactFormsMovingPoints | 1 | [DivisorModification/Assembly](Assembly.lean) → [ExactFormsMovingPoints/ConditionsFromJets](../ExactFormsMovingPoints/ConditionsFromJets.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

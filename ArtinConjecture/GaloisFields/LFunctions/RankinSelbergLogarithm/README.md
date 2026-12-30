@@ -16,17 +16,49 @@ One exit from this directory is [NormCharacterForm](NormCharacterForm.lean), imp
 
 [RankinSelbergLogarithm/NormCharacterForm](NormCharacterForm.lean) → [RankinSelberg/ConjugatesAndTwists](../../../SolubleLayers/AutomorphicForms/RankinSelberg/ConjugatesAndTwists.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NormCharacterForm.lean](NormCharacterForm.lean#L161) at line 161
+## Statement of `inv_top_iff`
 
-~~~lean
-theorem normCharacterForm_infinity_type (t : ℝ) (τ : F →+* ℂ) (hw : (InfinitePlace.mk τ).IsComplex) :
-~~~
+In this directory, [RankinSelbergLogarithm.RestrictionCharpoly](RestrictionCharpoly.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SingleFormParameter.lean](SingleFormParameter.lean#L53) at line 53
+- $( V : \mathsf{WD} \thinspace x \thinspace n )$
 
-~~~lean
-theorem ofSum_single {F : Type} [Field F] [NumberField F] {r : LocalCorrespondence.Rec} {f : RamanujanSelberg.Form F} {φ : ArtinGalois.Par.Fam F}
-~~~
+The conclusion is
+
+$$
+V . \mathsf{inv} = \top \leftrightarrow \forall w : x . W , \mathsf{deg} \thinspace w = 0 \to V . \rho \thinspace w = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inv_top_iff
+    (V : WD x n) :
+    V.inv = ⊤ ↔ ∀ w : x.W, deg w = 0 → V.ρ w = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EulerFactorLogarithm"]
+    m1["RestrictionCharpoly"]
+    m2["FinitePlace"]
+    m3["TwistedHom"]
+    m4["UnitaryFrobenius<br/>Eigenvalues"]
+    m5["UnramifiedParameter"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RankinSelbergLogarithm.EulerFactorLogarithm](EulerFactorLogarithm.lean) · [RankinSelbergLogarithm.RestrictionCharpoly](RestrictionCharpoly.lean) · [SmallParameters.FinitePlace](../../GaloisRepresentations/SmallParameters/FinitePlace.lean) · [WeilDeligne.TwistedHom](../../GaloisRepresentations/WeilDeligne/TwistedHom.lean) · [RankinSelbergLogarithm.UnitaryFrobeniusEigenvalues](UnitaryFrobeniusEigenvalues.lean) · [GammaFactors.UnramifiedParameter](../GammaFactors/UnramifiedParameter.lean)
 
 ## Files here
 
@@ -78,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 2 | [RankinSelbergLogarithm/NormCharacterForm](NormCharacterForm.lean) → [RankinSelberg/ConjugatesAndTwists](../../../SolubleLayers/AutomorphicForms/RankinSelberg/ConjugatesAndTwists.lean) |
 | AutomorphicForms | 1 | [RankinSelbergLogarithm/UnramifiedFromSatake](UnramifiedFromSatake.lean) → [WeakBaseChange/SatakeData](../../AutomorphicForms/WeakBaseChange/SatakeData.lean) |
 | BracketBaseChange | 1 | [RankinSelbergLogarithm/SphericalConvergence](SphericalConvergence.lean) → [BracketBaseChange/AbsoluteConvergence](../BracketBaseChange/AbsoluteConvergence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

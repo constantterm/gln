@@ -16,11 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [AnabelianGeometr
 
 [FrobeniusAutomorphism/Main](Main.lean) → [AbsoluteGrothendieckConjecture/ClassGroupPTorsion](../../ClassGroupPTorsion.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L70) at line 70
+## Statement of `fr`
 
-~~~lean
-theorem fr : FrobeniusStatement := by
-~~~
+In this directory, [FrobeniusAutomorphism.Main](Main.lean#L70) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `FrobeniusStatement`.
+
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fr :
+    FrobeniusStatement
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["Main"]
+    m2["ClassGroupPTorsion"]
+    m3["CountableDescent"]
+    m4["ConstantFieldChange"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ClassGroupTorsion.IntermediateStatements](../IntermediateStatements.lean) · [FrobeniusAutomorphism.Main](Main.lean) · [AbsoluteGrothendieckConjecture.ClassGroupPTorsion](../../ClassGroupPTorsion.lean) · [Affinoids.CountableDescent](../../../ProPGrothendieckConjecture/Affinoids/CountableDescent.lean) · [Divisors.ConstantFieldChange](../../../ProPGrothendieckConjecture/LemmasTwo/Part26/CurvesPositiveCharacteristic/Divisors/ConstantFieldChange.lean)
 
 ## Files here
 
@@ -47,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProPGrothendieckConjecture | 3 | [FrobeniusAutomorphism/Main](Main.lean) → [Affinoids/CountableDescent](../../../ProPGrothendieckConjecture/Affinoids/CountableDescent.lean) |
 | ClassGroupPTorsion.lean | 1 | [FrobeniusAutomorphism/Main](Main.lean) → [AbsoluteGrothendieckConjecture/ClassGroupPTorsion](../../ClassGroupPTorsion.lean) |
 | FrobeniusPlaces | 1 | [FrobeniusAutomorphism/Main](Main.lean) → [FrobeniusPlaces/FixedPeriodicPlaces](../FrobeniusPlaces/FixedPeriodicPlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Results/Main](..
 
 [Lifts/Main](Main.lean) → [Results/Main](../../Main.lean) → [Results/All](../../All.lean)
 
-From [Main.lean](Main.lean#L19) at line 19
+## Statement of `isobaric_iff`
 
-~~~lean
-theorem SectionsAndComplements.Close.FunctorialLifts.result : SectionsAndComplements.Close.FunctorialLifts.Result :=
-~~~
+In this directory, [Lifts.Families](Families.lean#L74) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Charts.lean](Charts.lean#L93) at line 93
+- $( h : \mathsf{Has} \thinspace \sigma \thinspace \psi \thinspace A )$
 
-~~~lean
-theorem st_chart : St_chart := fun _ _ _ _ F _ _ _ E _ _ _ n =>
-~~~
+- $( u : \mathsf{Set} \thinspace \mathbb{R} )$
+
+The conclusion is
+
+$$
+\mathsf{Isobaric} \thinspace \mathsf{rec} \thinspace \psi \thinspace u \leftrightarrow \mathsf{Exponents} \thinspace A \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isobaric_iff
+    (h : Has σ ψ A)
+    (u : Set ℝ) :
+    Isobaric rec ψ u ↔ Exponents A u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Reduction"]
+    m1["Families"]
+    m2["ReciprocityModels.Main"]
+    m3["Functoriality.Main"]
+    m4["AlongModels"]
+    m5["Squares"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Lifts.Reduction](Reduction.lean) · [Lifts.Families](Families.lean) · [ReciprocityModels.Main](../../Clauses/NumberFields/ReciprocityModels/Main.lean) · [Functoriality.Main](../../Clauses/AutomorphicForms/Functoriality/Main.lean) · [Lifts.AlongModels](AlongModels.lean) · [Lifts.Squares](Squares.lean)
 
 ## Files here
 
@@ -92,5 +127,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SatoTate | 3 | [Lifts/Main](Main.lean) → [SatoTate/GrandRiemannTheorem](../SatoTate/GrandRiemannTheorem.lean) |
 | LHomomorphisms | 2 | [Lifts/Main](Main.lean) → [LHomomorphisms/ChartLemmas](../LHomomorphisms/ChartLemmas.lean) |
 | LanglandsGroupUniqueness | 1 | [Lifts/Families](Families.lean) → [LanglandsGroupUniqueness/OverRationals](../LanglandsGroupUniqueness/OverRationals.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

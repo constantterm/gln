@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [SlidingFunctions
 
 [Invariance/Main](Main.lean) → [Values/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L161) at line 161
+## Statement of `exists_small`
 
-~~~lean
-theorem responses [HasModels T] {B ξ₀ m} {y : L.SubspaceFlag} {h : ℝ} (k : IsMarking B ξ₀ m) (c : ∀ᵐ ζ, ContinuousAt (fun ζ => Sq.mk (m ζ)) ζ) (n : y.In (Neutral ·))
-~~~
+In this directory, [Invariance.Main](Main.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Pairs.lean](Pairs.lean#L170) at line 170
+- $( K : \mathbb{R} )$
 
-~~~lean
-theorem midpoint : ∃ ε, Tiny ε ∧ ∀ᶠ j in atTop, ∀ H m, T.Fine j H m → ∀ (t) (y : L.SubspaceFlag), y.In (Neutral ·) → y.mean = 0 → y.MomentLE j →
-~~~
+- $\lbrace \varepsilon : \mathbb{R} \rbrace$
+
+- $( p : 0 \lt \varepsilon )$
+
+The conclusion is
+
+$$
+\exists e \in \mathsf{Ioc} \thinspace ( 0 : \mathbb{R} ) \thinspace ( 1 / 10 ) , 2 \cdot e \le \varepsilon \land K \cdot e \lt \varepsilon
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_small
+    (K : ℝ)
+    {ε : ℝ}
+    (p : 0 < ε) :
+    ∃ e ∈ Ioc (0 : ℝ) (1 / 10), 2 * e ≤ ε ∧ K * e < ε
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Pairs"]
+    m1["Invariance.Main"]
+    m2["Values.Main"]
+    m3["ResponseConcentration"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Invariance.Pairs](Pairs.lean) · [Invariance.Main](Main.lean) · [Values.Main](../Main.lean) · [Values.ResponseConcentration](../../../../FiniteCovers/Averages/Values/ResponseConcentration.lean)
 
 ## Files here
 
@@ -56,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FiniteCovers | 2 | [Invariance/Main](Main.lean) → [Values/ResponseConcentration](../../../../FiniteCovers/Averages/Values/ResponseConcentration.lean) |
 | Main.lean | 1 | [Invariance/Main](Main.lean) → [Values/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

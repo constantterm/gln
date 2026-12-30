@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AbelRelationChow
 
 [CurveAndResidues/Main](Main.lean) → [AbelConverseConclusion/Main](../AbelRelationChowForm/AbelConverseConclusion/Main.lean) → … 10 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L38) at line 38
+## Statement of `D'0_ne`
 
-~~~lean
-theorem visiblePointExample_thm : visiblePointExample := by
-~~~
+In this directory, [CurveAndResidues.DifferentialForm](DifferentialForm.lean#L212) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DifferentialForm.lean](DifferentialForm.lean#L289) at line 289
+- $( h : \mathbf{N1} \thinspace K \thinspace d \thinspace \mathsf{HH} \thinspace D^{\prime} \thinspace u \thinspace M \thinspace x )$
 
-~~~lean
-theorem exists_multiplier_form_eq_mul_deriv (hK : isDiscretelyValuedNorm K) (h : isHyperplaneMomentData K d HH D' u M x) (y : Y) :
-~~~
+- $( y : Y )$
+
+Here $\mathbf{N1}$ denotes `isHyperplaneMomentData`.
+
+The conclusion is
+
+$$
+\exists k , D^{\prime} \thinspace 0 \thinspace ( u \thinspace y \thinspace k ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem D'0_ne
+    (h : isHyperplaneMomentData K d HH D' u M x)
+    (y : Y) :
+    ∃ k, D' 0 (u y k) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConjugatePoints"]
+    m1["DifferentialForm"]
+    m2["Main"]
+    m3["FormPullbackInjective"]
+    m4["FormCoefficient"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[CurveAndResidues.ConjugatePoints](ConjugatePoints.lean) · [CurveAndResidues.DifferentialForm](DifferentialForm.lean) · [CurveAndResidues.Main](Main.lean) · [VisiblePoints.FormPullbackInjective](../ResiduesAndForms/Foundations/VisiblePoints/FormPullbackInjective.lean) · [VisiblePoints.FormCoefficient](../ResiduesAndForms/Foundations/VisiblePoints/FormCoefficient.lean)
 
 ## Files here
 
@@ -64,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ResiduesAndForms | 15 | [CurveAndResidues/Main](Main.lean) → [LocalResidues/FullStatementProof](../ResiduesAndForms/ResidueFormulas/LocalResidues/FullStatementProof.lean) |
 | AbelRelationChowForm | 2 | [CurveAndResidues/Main](Main.lean) → [AbelConverseConclusion/Main](../AbelRelationChowForm/AbelConverseConclusion/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

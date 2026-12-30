@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [FormLeibnizRule/Main](Main.lean) → [CompleteCurvesLocalTheorem/Main](../Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `continuous_iL`
 
-~~~lean
-theorem dualityThetaCompatibility_holds₂ (p : ℕ) [Fact p.Prime] : ClosedSurfaceClasses.Up.L0.DualityThetaCompatibility p :=
-~~~
+In this directory, [FormLeibnizRule.KoszulDerivatives](KoszulDerivatives.lean#L33) gives the following theorem. Section variables and instances remain in scope.
 
-From [HorizontalForm.lean](HorizontalForm.lean#L55) at line 55
+Here $\mathbf{N1}$ denotes `inversionLinearMap`.
 
-~~~lean
-theorem form_leibniz_on_koszul_jets (hS0 : ClosedSurfaceClasses.UnconditionalSenOperator.SenMatrixOnSmallerGroup p) (hp : 3 ≤ p) {d e R : ℕ} {act : OpenInertiaAction p (d + 1 + e)}
-~~~
+The conclusion is
+
+$$
+\mathsf{Continuous} \thinspace ( \mathbf{N1} \thinspace p \thinspace h )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem continuous_iL :
+    Continuous (inversionLinearMap p h)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DualityForm.<br/>HorizontalForm"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.Complete<br/>CurvesLocalTheorem.FormLeibnizRule.KoszulDerivatives"]
+    m2["DifferentiableVectors"]
+    m3["Basic"]
+    m4["FormLeibnizRule.<br/>HorizontalForm"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.Complete<br/>CurvesLocalTheorem.FormLeibnizRule.KoszulDerivatives"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[DualityForm.HorizontalForm](../../SenDataSplitting/DualityForm/HorizontalForm.lean) · [FormLeibnizRule.KoszulDerivatives](KoszulDerivatives.lean) · [CocycleTwist.DifferentiableVectors](../../SenOperatorWeights/CocycleTwist/DifferentiableVectors.lean) · [SenOperator.Basic](../../SenOperatorWeights/SenOperator/Basic.lean) · [FormLeibnizRule.HorizontalForm](HorizontalForm.lean) · [FormLeibnizRule.KoszulDerivatives](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/FormLeibnizRule/KoszulDerivatives.lean)
 
 ## Files here
 
@@ -59,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 3 | [FormLeibnizRule/Main](Main.lean) → [FormLeibnizRule/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/FormLeibnizRule/Main.lean) |
 | FreeCover | 1 | [FormLeibnizRule/HorizontalForm](HorizontalForm.lean) → [DualityAndTransport/CycleFormTheta](../FreeCover/DualityAndTransport/CycleFormTheta.lean) |
 | Main.lean | 1 | [FormLeibnizRule/Main](Main.lean) → [CompleteCurvesLocalTheorem/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

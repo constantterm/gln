@@ -16,17 +16,49 @@ One exit from this directory is [Shalika](Shalika.lean), imported by [Automorphi
 
 [Whittaker/Shalika](Shalika.lean) → [Genericity/TwistedCharacter](../../AutomorphicForms/Genericity/TwistedCharacter.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Shalika.lean](Shalika.lean#L10) at line 10
+## Statement of `exists_rep`
 
-~~~lean
-def IsUpperUnitriangular₂ {R : Type} [CommRing R] (u : GL (Fin n) R) : Prop := u.val.BlockTriangular id ∧ ∀ i, u.val i i = 1
-~~~
+In a related module on the import path, [AdelicDefinitionsGL2.FundamentalDomain](../../../../Functoriality/SmallRank/AutomorphicForms/AdelicDefinitionsGL2/FundamentalDomain.lean#L75) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GlobalIntegrals.lean](GlobalIntegrals.lean#L46) at line 46
+- $( x : \mathsf{Ad} \thinspace K )$
 
-~~~lean
-theorem strictUpperColumn_mul {R : Type} [CommRing R] (j : Fin n) (x y : {i : Fin n // i < j} → R) : strictUpperColumn j x * strictUpperColumn j y = 0 := by
-~~~
+The conclusion is
+
+$$
+\exists c : K , \mathsf{algebraMap} \thinspace K \thinspace ( \mathsf{Ad} \thinspace K ) \thinspace c + x \in \mathsf{D0} \thinspace K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_rep
+    (x : Ad K) :
+    ∃ c : K, algebraMap K (Ad K) c + x ∈ D0 K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FundamentalDomain"]
+    m1["GlobalIntegrals"]
+    m2["Shalika"]
+    m3["UnipotentRadical"]
+    m4["ShearInvariance"]
+    m5["ProductBoxCondition"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AdelicDefinitionsGL2.FundamentalDomain](../../../../Functoriality/SmallRank/AutomorphicForms/AdelicDefinitionsGL2/FundamentalDomain.lean) · [Whittaker.GlobalIntegrals](GlobalIntegrals.lean) · [Whittaker.Shalika](Shalika.lean) · [CuspFormVectors.UnipotentRadical](../../../../Functoriality/SmallRank/AutomorphicForms/CuspFormVectors/UnipotentRadical.lean) · [ProductMeasures.ShearInvariance](../../MeasureTheory/ProductMeasures/ShearInvariance.lean) · [Cuspidality.ProductBoxCondition](../../AutomorphicForms/Cuspidality/ProductBoxCondition.lean)
 
 ## Files here
 
@@ -57,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 2 | [Whittaker/GlobalIntegrals](GlobalIntegrals.lean) → [HidaControl/AdmissibleLoci](../../Families/HidaControl/AdmissibleLoci.lean) |
 | LinearAlgebra | 1 | [Whittaker/GlobalIntegrals](GlobalIntegrals.lean) → [Minors/MatrixMultiplicationMap](../../LinearAlgebra/Minors/MatrixMultiplicationMap.lean) |
 | MeasureTheory | 1 | [Whittaker/GlobalIntegrals](GlobalIntegrals.lean) → [ProductMeasures/ShearInvariance](../../MeasureTheory/ProductMeasures/ShearInvariance.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

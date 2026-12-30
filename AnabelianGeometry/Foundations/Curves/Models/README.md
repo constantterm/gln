@@ -16,17 +16,50 @@ One exit from this directory is [GenusStatements](GenusStatements.lean), importe
 
 [Models/GenusStatements](GenusStatements.lean) → [Isotriviality/BaseIndependence](../Isotriviality/BaseIndependence.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GenusStatements.lean](GenusStatements.lean#L11) at line 11
+## Statement of `inL`
 
-~~~lean
-def GnB : Prop :=
-~~~
+In this directory, [Models.GenusInvariance](GenusInvariance.lean#L110) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DivisorStatements.lean](DivisorStatements.lean#L9) at line 9
+- $( f : L )$
 
-~~~lean
-def B1 : Prop :=
-~~~
+- $( D : \mathsf{HDiv} \thinspace K \thinspace L )$
+
+The conclusion is
+
+$$
+\mathsf{InL} \thinspace D \thinspace f \leftrightarrow \mathsf{InL} \thinspace ( \mathsf{dm} \thinspace e \thinspace D ) \thinspace ( e \thinspace f )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inL
+    (f : L)
+    (D : HDiv K L) :
+    InL D f ↔ InL (dm e D) (e f)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PicardMap"]
+    m1["GenusInvariance"]
+    m2["ComponentPlaces"]
+    m3["Refinement"]
+    m4["Constants"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[ArtinSchreierPicard.PicardMap](../../Statements/ArtinSchreierPicard/PicardMap.lean) · [Models.GenusInvariance](GenusInvariance.lean) · [Models.ComponentPlaces](ComponentPlaces.lean) · [Models.Refinement](Refinement.lean) · [CurveModels.Constants](../../Statements/CurveModels/Constants.lean)
 
 ## Files here
 
@@ -66,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FrameExistence | 3 | [Models/DivisorStatements](DivisorStatements.lean) → [FrameExistence/GenusCondition](../FrameExistence/GenusCondition.lean) |
 | FrameFrobeniusPowers | 3 | [Models/DivisorStatements](DivisorStatements.lean) → [FrameFrobeniusPowers/LevelCondition](../FrameFrobeniusPowers/LevelCondition.lean) |
 | FrameFrobeniusTwist | 3 | [Models/DivisorStatements](DivisorStatements.lean) → [FrameFrobeniusTwist/FrobeniusRelation](../FrameFrobeniusTwist/FrobeniusRelation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [JacobianGroupLawOfSmoothProjective](JacobianGro
 
 [GroupLawExistence/JacobianGroupLawOfSmoothProjective](JacobianGroupLawOfSmoothProjective.lean) → [PolarisedAbelianSchemes/ThetaModuliQuasiProjective](../../ModuliSpaces/PolarisedAbelianSchemes/ThetaModuliQuasiProjective.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [JacobianGroupLawOfSmoothProjective.lean](JacobianGroupLawOfSmoothProjective.lean#L1735) at line 1735
+## Statement of `pt_onePt`
 
-~~~lean
-theorem solution
-~~~
+In this directory, [GroupLawExistence.JacobianGroupLawOfSmoothProjective](JacobianGroupLawOfSmoothProjective.lean#L1545) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JacobianAbelianFibreLocusOpen.lean](JacobianAbelianFibreLocusOpen.lean#L438) at line 438
+- $( s : ( \mathsf{Spec} \thinspace ( \mathsf{CommRingCat} . \mathsf{of} \thinspace R ) : \mathsf{Scheme} . \lbrace u \rbrace ) )$
 
-~~~lean
-theorem solution
-~~~
+The conclusion is
+
+$$
+\mathsf{pt} \thinspace f \thinspace \rho \thinspace t \thinspace ( \mathsf{onePt} \thinspace f \thinspace e \thinspace t ) \thinspace s = \mathsf{locOne} \thinspace f \thinspace ( \rho \thinspace s ) \thinspace ( L \thinspace s ) \thinspace ( \mathsf{pullback} . \mathsf{snd} \thinspace t \thinspace ( \iota A \thinspace ( \rho \thinspace s ) ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pt_onePt
+    (s : (Spec (CommRingCat.of R) : Scheme.{u})) :
+    pt f ρ t (onePt f e t) s = locOne f (ρ s) (L s) (pullback.snd t (ιA (ρ s)))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["JacobianAlgebraization<br/>OfGroupLaw"]
+    m1["JacobianGroupLaw<br/>OfSmoothProjective"]
+    m2["RelativeGroup<br/>LawBaseChange"]
+    m3["RelativePicardZero"]
+    m4["JacobianGroupLaw<br/>OfAbelianFibres"]
+    m5["ThetaModuli<br/>QuasiProjective"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GroupLawExistence.JacobianAlgebraizationOfGroupLaw](JacobianAlgebraizationOfGroupLaw.lean) · [GroupLawExistence.JacobianGroupLawOfSmoothProjective](JacobianGroupLawOfSmoothProjective.lean) · [GoodReductionJacobian.RelativeGroupLawBaseChange](../../../Definitions/GoodReductionJacobian/RelativeGroupLawBaseChange.lean) · [GoodReductionJacobian.RelativePicardZero](../../../Definitions/GoodReductionJacobian/RelativePicardZero.lean) · [GroupLawExistence.JacobianGroupLawOfAbelianFibres](JacobianGroupLawOfAbelianFibres.lean) · [PolarisedAbelianSchemes.ThetaModuliQuasiProjective](../../ModuliSpaces/PolarisedAbelianSchemes/ThetaModuliQuasiProjective.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FramedPolarised | 3 | [GroupLawExistence/JacobianAbelianFibreLocusOpen](JacobianAbelianFibreLocusOpen.lean) → [FramedPolarised/QuasiProjectiveRepresentability](../FramedPolarised/QuasiProjectiveRepresentability.lean) |
 | ModuliSpaces | 2 | [GroupLawExistence/JacobianGroupLawLocusOpen](JacobianGroupLawLocusOpen.lean) → [PolarisedAbelianSchemes/ThetaModuliQuasiProjective](../../ModuliSpaces/PolarisedAbelianSchemes/ThetaModuliQuasiProjective.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

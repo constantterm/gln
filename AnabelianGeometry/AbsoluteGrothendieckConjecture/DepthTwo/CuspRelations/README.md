@@ -16,17 +16,51 @@ One exit from this directory is [EigenRelationStatement](EigenRelationStatement.
 
 [CuspRelations/EigenRelationStatement](EigenRelationStatement.lean) → [MarkedGroupsManyCusps/IntermediateStatements](../../MarkedGroupsManyCusps/IntermediateStatements.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EigenRelationStatement.lean](EigenRelationStatement.lean#L13) at line 13
+## Statement of `logLinearForm_zero`
 
-~~~lean
-def foxMatrixAtZero : Prop :=
-~~~
+In this directory, [CuspRelations.DerivativeIdentification](DerivativeIdentification.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L15) at line 15
+- $\lbrace h : \mathbb{N} \rbrace$
 
-~~~lean
-def oneSubSenMatrix {h R : ℕ} (c : ℂ_[p]) (Th : Fin R × (Fin h →₀ ℕ) → Fin R × (Fin h →₀ ℕ) → ℂ_[p]) :
-~~~
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\mathsf{logLinearForm} \thinspace p \thinspace ( 0 : \mathsf{Fin} \thinspace h \to \mathbb{C} \mathbf{N1} [ p ] ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem logLinearForm_zero
+    {h : ℕ} :
+    logLinearForm p (0 : Fin h → ℂ_[p]) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LinearForms"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>DepthTwo.CuspRelations.DerivativeIdentification"]
+    m2["PolydiscOperator"]
+    m3["TorsionPointEvaluation"]
+    m4["RingDerivative"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>DepthTwo.CuspRelations.DerivativeIdentification"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CuspRelations.LinearForms](LinearForms.lean) · [CuspRelations.DerivativeIdentification](DerivativeIdentification.lean) · [SenMatrix.PolydiscOperator](../../HodgeTateWeightsFreeProP/SenMatrix/PolydiscOperator.lean) · [SenMatrix.TorsionPointEvaluation](../../HodgeTateWeightsFreeProP/SenMatrix/TorsionPointEvaluation.lean) · [CuspRelations.RingDerivative](RingDerivative.lean) · [CuspRelations.DerivativeIdentification](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/DepthTwo/CuspRelations/DerivativeIdentification.lean)
 
 ## Files here
 
@@ -92,5 +126,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InnerNilpotentPart | 9 | [CuspRelations/CauchyBinetVanishing](CauchyBinetVanishing.lean) → [LinearAlgebra/LeadingFormProjector](../../InnerNilpotentPart/LinearAlgebra/LeadingFormProjector.lean) |
 | MagnusExpansion | 4 | [CuspRelations/Idempotent](Idempotent.lean) → [MagnusExpansion/LengthOneEigenvalues](../MagnusExpansion/LengthOneEigenvalues.lean) |
 | ClosedSurfaceGroups | 1 | [CuspRelations/TorsionPointVanishing](TorsionPointVanishing.lean) → [ConstantTrace/LogarithmicDerivative](../../ClosedSurfaceGroups/ConstantTrace/LogarithmicDerivative.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

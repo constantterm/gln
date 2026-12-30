@@ -16,17 +16,51 @@ One exit from this directory is [Bracket](Bracket.lean), imported by [Zeta/Funct
 
 [TateFactors/Bracket](Bracket.lean) → [FunctionalEquation/Hecke](../FunctionalEquation/Hecke.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Bracket.lean](Bracket.lean#L149) at line 149
+## Statement of `isStdPsi_iff`
 
-~~~lean
-theorem ne_abs {a : (K →+* ℂ) → ℤ} (h : LocalCoefficients.Alg η a) (ne : ∀ τ, a τ ≠ a (ComplexEmbedding.conjugate τ)) (z : ℂ) :
-~~~
+In this directory, [TateFactors.Gamma](Gamma.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Form.lean](Form.lean#L149) at line 149
+- $\lbrace \psi : \mathsf{AddChar} \thinspace x . K \thinspace \mathsf{Circle} \rbrace$
 
-~~~lean
-theorem tendsto_valSeq (hS : IsLev p (grp F) S) (hχ : Z.IsChar (grp F) S χ) (a : IsAlg B (grp F) χ 0)
-~~~
+Here $\mathbf{N1}$ denotes `WeilDeligneTheory`.
+
+The conclusion is
+
+$$
+\mathsf{IsStdPsi} \thinspace x . v \thinspace \psi \leftrightarrow \psi = \mathbf{N1} . \mathsf{psi} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isStdPsi_iff
+    {ψ : AddChar x.K Circle} :
+    IsStdPsi x.v ψ ↔ ψ = WeilDeligneTheory.psi x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Local"]
+    m1["Gamma"]
+    m2["FormCusp"]
+    m3["Form"]
+    m4["Coprime"]
+    m5["InvarianceOfFactors"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[TateFactors.Local](Local.lean) · [TateFactors.Gamma](Gamma.lean) · [ZetaCocycles.FormCusp](../../../ZetaCocycles/FormCusp.lean) · [TateFactors.Form](Form.lean) · [GammaFactors.Coprime](../../../AutomorphicForms/GammaFactors/Coprime.lean) · [LocalFactors.InvarianceOfFactors](../../../AutomorphicForms/LocalFactors/InvarianceOfFactors.lean)
 
 ## Files here
 
@@ -67,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CyclicExtensions | 2 | [TateFactors/Form](Form.lean) → [CyclicExtensions/Global](../CyclicExtensions/Global.lean) |
 | FunctionalEquation | 2 | [TateFactors/Bracket](Bracket.lean) → [FunctionalEquation/Hecke](../FunctionalEquation/Hecke.lean) |
 | LinearMethod | 2 | [TateFactors/AvatarAboveP](AvatarAboveP.lean) → [RootNumber/EpsilonFactorProduct](../../../LinearMethod/Families/RootNumber/EpsilonFactorProduct.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

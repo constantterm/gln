@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [RankInduction/Pu
 
 [Families/Main](Main.lean) → [Purity/Family](../Family.lean) → … 8 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L159) at line 159
+## Statement of `exists_cycle`
 
-~~~lean
-theorem dvd_of_le {k} (l : I k ≤ RingHom.ker g) (m) : ∀ r ∈ I m, g (uT _ _ n).w ^ m ∣ g r := fun r h => by
-~~~
+In this directory, [Families.CohomologyLines](CohomologyLines.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LowerLevelCharts.lean](LowerLevelCharts.lean#L108) at line 108
+- $( z : Y . \mathsf{homology} \thinspace j )$
 
-~~~lean
-theorem cut_level (y : IsBase A 𝔶) (hT : D.IsLevel A.set T) (l : S.DeepLE T) (U : IsUnobstructed₃ 𝔶 S) (U' : IsUnobstructed₃ 𝔶 T) {K : Ideal (𝕋 O D.K n)} [IsNoetherianRing (_ ⧸ K)]
-~~~
+The conclusion is
+
+$$
+\exists x , \mathsf{Cls} \thinspace x \thinspace z \land ( Y . d \thinspace j \thinspace ( j + 1 ) ) . \mathsf{hom} \thinspace x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_cycle
+    (z : Y.homology j) :
+    ∃ x, Cls x z ∧ (Y.d j (j + 1)).hom x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IteratedCone"]
+    m1["CohomologyLines"]
+    m2["MatrixCoefficients"]
+    m3["PolynomialAction"]
+    m4["StageLevelChange"]
+    m5["LineHeckePoint"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Families.IteratedCone](IteratedCone.lean) · [Families.CohomologyLines](CohomologyLines.lean) · [ThetaCoefficients.MatrixCoefficients](../../ThetaCoefficients/MatrixCoefficients.lean) · [Projectors.PolynomialAction](../../../PatchedComplexes/Projectors/PolynomialAction.lean) · [Families.StageLevelChange](StageLevelChange.lean) · [Families.LineHeckePoint](LineHeckePoint.lean)
 
 ## Files here
 
@@ -70,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EdgeLemmas | 2 | [Families/PolynomialHeckeRing](PolynomialHeckeRing.lean) → [EdgeLemmas/HeckePolynomials](../EdgeLemmas/HeckePolynomials.lean) |
 | AllFieldsProofs | 1 | [Families/LowerLevelCharts](LowerLevelCharts.lean) → [ParallelPointConditions/BlockGoodPoint](../../../../../AllFieldsProofs/EveryField/ParallelPointConditions/BlockGoodPoint.lean) |
 | Exchange | 1 | [Families/LineHeckePoint](LineHeckePoint.lean) → [Join/FlatLinePoint](../../Exchange/Join/FlatLinePoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

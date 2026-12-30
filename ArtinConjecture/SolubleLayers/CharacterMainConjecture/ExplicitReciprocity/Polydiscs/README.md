@@ -16,17 +16,49 @@ One exit from this directory is [Defs](Defs.lean), imported by [LinearMethod/Loc
 
 [Polydiscs/Defs](Defs.lean) → [LocalModel/FractionsDefs](../../../LinearMethod/LocalModel/FractionsDefs.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L52) at line 52
+## Statement of `exists_rho`
 
-~~~lean
-@[simp] theorem mem_integers_iff_norm_le_one₅ {x : ℂ_[p]} : x ∈ padicComplexIntegers₄ p ↔ ‖x‖ ≤ 1 := Iff.rfl
-~~~
+In this directory, [Polydiscs.Polynomials](Polynomials.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HolomorphicFunctions.lean](HolomorphicFunctions.lean#L203) at line 203
+- $( h : \rho \lt 1 )$
 
-~~~lean
-theorem isUnit_iff (f : D.holIn R) (x : X) : IsUnit f ↔ ‖f.1 x‖ = 1 := by
-~~~
+The conclusion is
+
+$$
+\exists r , 0 \lt r \land r \lt 1 \land \rho \le r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_rho
+    (h : ρ < 1) :
+    ∃ r, 0 < r ∧ r < 1 ∧ ρ ≤ r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Polydiscs.Defs"]
+    m1["Polynomials"]
+    m2["Lemmas"]
+    m3["Coefficients"]
+    m4["TraceLagrangeFormula"]
+    m5["PuncturedDisc.Defs"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Polydiscs.Defs](Defs.lean) · [Polydiscs.Polynomials](Polynomials.lean) · [Compatibility.Lemmas](../../../../../ForMathlib/Compatibility/Lemmas.lean) · [Polydiscs.Coefficients](Coefficients.lean) · [EllipticFunctions.TraceLagrangeFormula](../../../LinearMethod/ZetaOperator/EllipticFunctions/TraceLagrangeFormula.lean) · [PuncturedDisc.Defs](../../../LinearMethod/PerfectoidPolydiscs/PuncturedDisc/Defs.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Symbols | 3 | [Polydiscs/Defs](Defs.lean) → [Symbols/WiebeDescent](../Symbols/WiebeDescent.lean) |
 | Periods | 2 | [Polydiscs/HolomorphicFunctions](HolomorphicFunctions.lean) → [Periods/Main](../Periods/Main.lean) |
 | Covers | 1 | [Polydiscs/HolomorphicFunctions](HolomorphicFunctions.lean) → [Covers/QuasiLogarithmZeros](../Covers/QuasiLogarithmZeros.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

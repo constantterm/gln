@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [BlockStrata/Radi
 
 [Parabolic/Main](Main.lean) → [Radical/UnipotentTrivial](../Radical/UnipotentTrivial.lean) → … 18 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L46) at line 46
+## Statement of `mem_lvl_iff`
 
-~~~lean
-theorem blockLeviEmbedding_spec : Continuous (blockLeviEmbedding B fin) ∧ ∀ v g, (evG v (blockLeviEmbedding B fin g)).val =
-~~~
+In this directory, [Parabolic.CongruenceStructure](CongruenceStructure.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RadicalOrbits.lean](RadicalOrbits.lean#L228) at line 228
+- $\lbrace V : \mathsf{Set} \thinspace ( \mathsf{Pl} \thinspace K ) \rbrace$
 
-~~~lean
-theorem orbits (hδ : IsChar p S δ) (le : B.V ⊆ wild p K) {A₁ A : Set (Pos K)} (s₁ : X.IsSupp S A₁) (sA : X.IsSupp S A)
-~~~
+- $\lbrace m : \mathbb{N} \rbrace$
+
+- $\lbrace g : \mathsf{GA} \thinspace K \thinspace M \rbrace$
+
+- $( \mathsf{fix} : \mathsf{part} \thinspace V \thinspace g = g )$
+
+The conclusion is
+
+$$
+g \in \mathsf{lvl} \thinspace V \thinspace m \leftrightarrow g \in \mathsf{cong} \thinspace m \thinspace K \thinspace M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_lvl_iff
+    {V : Set (Pl K)}
+    {m : ℕ}
+    {g : GA K M}
+    (fix : part V g = g) :
+    g ∈ lvl V m ↔ g ∈ cong m K M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["CongruenceStructure"]
+    m2["Main"]
+    m3["Dilation"]
+    m4["UnipotentTrivial"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Parabolic.Defs](Defs.lean) · [Parabolic.CongruenceStructure](CongruenceStructure.lean) · [Parabolic.Main](Main.lean) · [Radical.Dilation](../Radical/Dilation.lean) · [Radical.UnipotentTrivial](../Radical/UnipotentTrivial.lean)
 
 ## Files here
 
@@ -58,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Radical | 2 | [Parabolic/Main](Main.lean) → [Radical/UnipotentTrivial](../Radical/UnipotentTrivial.lean) |
 | Fibres | 1 | [Parabolic/Defs](Defs.lean) → [Fibres/Defs](../Fibres/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

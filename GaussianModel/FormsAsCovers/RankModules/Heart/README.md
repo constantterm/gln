@@ -16,17 +16,45 @@ One exit from this directory is [TwistContinuity](TwistContinuity.lean), importe
 
 [Heart/TwistContinuity](TwistContinuity.lean) → [ThickComplexes/Cuts](../../PresentedModules/ThickComplexes/Cuts.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TwistContinuity.lean](TwistContinuity.lean#L70) at line 70
+## Statement of `dim_of_heart`
 
-~~~lean
-theorem exists_steps.{v, u} (r : ℕ) (K : ℝ) {w : ℝ} (p : 0 < w) : ∃ N : ℕ, 0 < N ∧ ∀ {D : Type u} [Category.{v} D] [Preadditive D] [HasZeroObject D]
-~~~
+In this directory, [Heart.Rank](Rank.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Koszul.lean](Koszul.lean#L117) at line 117
+- $( h : \mathsf{InHeart} \thinspace \sigma \thinspace E )$
 
-~~~lean
-theorem exists_cogenerating_sections (p : 0 ≤ η) (l : w ≤ π) (n : ℕ) (e : a + n * η = b) : ∃ s : Fin ((r + 1) ^ n) → (P.T a ⟶ P.T b), (∀ i, s i ∈ P.sec a b) ∧
-~~~
+The conclusion is
+
+$$
+( \sigma . \mathsf{rankFn} \thinspace 0 ) . \mathsf{dim} \thinspace E = \mathsf{Shear} . \mathsf{rank} \thinspace \sigma \thinspace E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dim_of_heart
+    (h : InHeart σ E) :
+    (σ.rankFn 0).dim E = Shear.rank σ E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Deformation"]
+    m1["Rank"]
+    m2["RankInHeart"]
+    m3["RegularObjects"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ShearedStability.Deformation](../../ShearedStability/Deformation.lean) · [Heart.Rank](Rank.lean) · [Angles.RankInHeart](../../HallTheorem/Angles/RankInHeart.lean) · [Heart.RegularObjects](RegularObjects.lean)
 
 ## Files here
 
@@ -65,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RationalSubmodules | 2 | [Heart/Koszul](Koszul.lean) → [RationalSubmodules/LowerPartClosure](../RationalSubmodules/LowerPartClosure.lean) |
 | MainTheorem | 1 | [Heart/StandardCondition](StandardCondition.lean) → [Line/ThickComplexes](../../MainTheorem/FarBound/Local/Line/ThickComplexes.lean) |
 | PresentedModules | 1 | [Heart/TwistContinuity](TwistContinuity.lean) → [ThickComplexes/Cuts](../../PresentedModules/ThickComplexes/Cuts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

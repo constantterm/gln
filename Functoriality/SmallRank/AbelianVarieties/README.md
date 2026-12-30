@@ -16,17 +16,49 @@ One exit from this directory is [ComplexUniformization/PeriodExistence](ComplexU
 
 [ComplexUniformization/PeriodExistence](ComplexUniformization/PeriodExistence.lean) → [UnitaryShimuraVariety/Main](../Assembly/UnitaryShimuraVariety/Main.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ComplexUniformization/PeriodExistence.lean](ComplexUniformization/PeriodExistence.lean#L10) at line 10
+## Statement of `pt_eq_iff`
 
-~~~lean
-theorem periodExists_of_hypotheses (per : UniformisationInFamilies) (uniformisationExists₄ : UniformisationExists₂) (unsurj : UniformisationSurjective₃) (uniff : UnIff) (ent : Entry) (lv : LevelStructur…
-~~~
+In this subtree, [ComplexUniformization.RiemannForms](ComplexUniformization/RiemannForms.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AbelianSchemes/BaseChange.lean](AbelianSchemes/BaseChange.lean#L96) at line 96
+- $\lbrace z \thinspace w \rbrace$
 
-~~~lean
-theorem factor_holds : Factor := by
-~~~
+The conclusion is
+
+$$
+\mathsf{pt} \thinspace h \thinspace z = \mathsf{pt} \thinspace h \thinspace w \leftrightarrow z - w \in \Gamma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pt_eq_iff
+    {z w} :
+    pt h z = pt h w ↔ z - w ∈ Γ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeilPairingCalculus"]
+    m1["RiemannForms"]
+    m2["LatticesComplexStructure"]
+    m3["JacobianLatticeQuotient"]
+    m4["UniformizationData"]
+    m5["ContinuousFamilies<br/>WeilPairing"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AbelianSchemes.WeilPairingCalculus](AbelianSchemes/WeilPairingCalculus.lean) · [ComplexUniformization.RiemannForms](ComplexUniformization/RiemannForms.lean) · [ComplexUniformization.LatticesComplexStructure](ComplexUniformization/LatticesComplexStructure.lean) · [ComplexUniformization.JacobianLatticeQuotient](../../../AlgebraicGeometry/CurvesAndAbelianSchemes/Theorems/AbelianVarieties/ComplexUniformization/JacobianLatticeQuotient.lean) · [ComplexUniformization.UniformizationData](ComplexUniformization/UniformizationData.lean) · [ComplexUniformization.ContinuousFamiliesWeilPairing](ComplexUniformization/ContinuousFamiliesWeilPairing.lean)
 
 ## Subdirectories
 
@@ -61,5 +93,3 @@ theorem factor_holds : Factor := by
 | Assembly | 37 | [ComplexUniformization/PeriodExistence](ComplexUniformization/PeriodExistence.lean) → [UnitaryShimuraVariety/Main](../Assembly/UnitaryShimuraVariety/Main.lean) |
 | Statements | 12 | [AbelianSchemes/BaseChange](AbelianSchemes/BaseChange.lean) → [UnitaryShimuraVariety/ShimuraDatum](../Statements/UnitaryShimuraVariety/ShimuraDatum.lean) |
 | AutomorphicForms | 11 | [AbelianSurfaces/GroupObjectPullback](AbelianSurfaces/GroupObjectPullback.lean) → [AbelianSurfaceModularity/AuxiliaryCurve](../AutomorphicForms/AbelianSurfaceModularity/AuxiliaryCurve.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

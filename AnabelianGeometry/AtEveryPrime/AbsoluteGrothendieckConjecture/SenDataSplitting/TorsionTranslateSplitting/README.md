@@ -16,17 +16,46 @@ One exit from this directory is [Conclusion](Conclusion.lean), imported by [Abso
 
 [TorsionTranslateSplitting/Conclusion](Conclusion.lean) → [SenDataSplitting/FunctionsAndSplittings](../FunctionsAndSplittings.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Conclusion.lean](Conclusion.lean#L10) at line 10
+## Statement of `cosetSenDataViaQuotient_holds_atEveryPrime`
 
-~~~lean
-theorem splittingOnTorsionTranslates_of_splittingProperty_atEveryPrime (hLf : LeafExists p) (hB : LeafBaseOverGaussFieldAtEveryPrime p) (hT : SenBundleRestrictionSplitsEmb p) (hS : SplittingProperty p) :
-~~~
+In this directory, [TorsionTranslateSplitting.QuotientLeafSplitting](QuotientLeafSplitting.lean#L9) gives the following theorem. Section variables and instances remain in scope.
 
-From [QuotientLeafSplitting.lean](QuotientLeafSplitting.lean#L16) at line 16
+Here $\mathbf{N1}$ denotes `cosetSenDataViaQuotientAtEveryPrime`.
 
-~~~lean
-theorem splittingOnTorsionTranslates_of_quotientLeaf_atEveryPrime (hQ : 2 ≤ p → hodgeTateQuotientExists p) (hLf : LeafExists p) (hB : LeafBaseOverGaussFieldAtEveryPrime p) (hT : SenBundleRestrictionSpli…
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cosetSenDataViaQuotient_holds_atEveryPrime :
+    cosetSenDataViaQuotientAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TorsionTranslate<br/>Splitting.Main"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.SenData<br/>Splitting.TorsionTranslateSplitting.QuotientLeafSplitting"]
+    m2["TorsionPullback.Main"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.SenData<br/>Splitting.TorsionTranslateSplitting.QuotientLeafSplitting"]
+    m4["Conclusion"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TorsionTranslateSplitting.Main](Main.lean) · [TorsionTranslateSplitting.QuotientLeafSplitting](QuotientLeafSplitting.lean) · [TorsionPullback.Main](TorsionPullback/Main.lean) · [TorsionTranslateSplitting.QuotientLeafSplitting](../../../../AbsoluteGrothendieckConjecture/SenDataSplitting/TorsionTranslateSplitting/QuotientLeafSplitting.lean) · [TorsionTranslateSplitting.Conclusion](Conclusion.lean)
 
 ## Subdirectories
 
@@ -64,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FunctionsAndSplittings.lean | 1 | [TorsionTranslateSplitting/Conclusion](Conclusion.lean) → [SenDataSplitting/FunctionsAndSplittings](../FunctionsAndSplittings.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

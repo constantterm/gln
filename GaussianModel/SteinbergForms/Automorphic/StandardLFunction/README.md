@@ -16,17 +16,49 @@ One exit from this directory is [Tamagawa](Tamagawa.lean), imported by [Zeta/Eul
 
 [StandardLFunction/Tamagawa](Tamagawa.lean) → [EulerProduct/EulerProduct](../../../AllRanks/Zeta/EulerProduct/EulerProduct.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Tamagawa.lean](Tamagawa.lean#L181) at line 181
+## Statement of `mem_order`
 
-~~~lean
-theorem Inverts.integral {S P} (h : Inverts (v := v) S α P) {G : Type} [Group G] [MeasurableSpace G] [MeasurableMul G] {ν : Measure G} [ν.IsMulRightInvariant]
-~~~
+In this directory, [StandardLFunction.Order](Order.lean#L129) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnitaryEulerProduct.lean](UnitaryEulerProduct.lean#L45) at line 45
+- $\lbrace x \rbrace$
 
-~~~lean
-theorem euler_inv : euler S α⁻¹ (conj s) = conj (euler S α s) := by
-~~~
+The conclusion is
+
+$$
+x \in \mathsf{order} \thinspace f \leftrightarrow \forall v \thinspace h , \mathsf{mat} \thinspace ( f . \iota \thinspace v \thinspace h ) \thinspace x \in \mathsf{whole} \thinspace n \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_order
+    {x} :
+    x ∈ order f ↔ ∀ v h, mat (f.ι v h) x ∈ whole n v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Tamagawa"]
+    m1["Order"]
+    m2["HaarMeasure"]
+    m3["Forms"]
+    m4["EulerProducts"]
+    m5["AdelesNearOne"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[StandardLFunction.Tamagawa](Tamagawa.lean) · [StandardLFunction.Order](Order.lean) · [StandardLFunction.HaarMeasure](HaarMeasure.lean) · [Statement.Forms](../../Statement/Forms.lean) · [StandardLFunction.EulerProducts](EulerProducts.lean) · [StandardLFunction.AdelesNearOne](AdelesNearOne.lean)
 
 ## Files here
 
@@ -75,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Consequences.lean | 1 | [StandardLFunction/Main](Main.lean) → [Automorphic/Consequences](../Consequences.lean) |
 | FormsAsCovers | 1 | [StandardLFunction/Tamagawa](Tamagawa.lean) → [CuspidalSpectrum/Tamagawa](../../../FormsAsCovers/Correspondence/CuspidalSpectrum/Tamagawa.lean) |
 | PowerSums.lean | 1 | [StandardLFunction/Defs](Defs.lean) → [Automorphic/PowerSums](../PowerSums.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

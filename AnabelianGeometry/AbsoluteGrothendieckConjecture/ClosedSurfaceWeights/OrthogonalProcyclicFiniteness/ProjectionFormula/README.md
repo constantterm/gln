@@ -16,17 +16,47 @@ One exit from this directory is [PerfectForm](PerfectForm.lean), imported by [Re
 
 [ProjectionFormula/PerfectForm](PerfectForm.lean) → [SurfaceGroupCuts/Pro2SurfaceAutomorphisms](../../../../ReciprocityLaw/SurfaceGroupCuts/Pro2SurfaceAutomorphisms.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PerfectForm.lean](PerfectForm.lean#L77) at line 77
+## Statement of `padicHom_map_one`
 
-~~~lean
-theorem surfaceFormNondegenerate_holds : surfaceFormNondegenerate p := by
-~~~
+In this directory, [ProjectionFormula.Corestriction](Corestriction.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L112) at line 112
+- $( \mathsf{hm} : \mathsf{IsHom} \thinspace p \thinspace W \thinspace m )$
 
-~~~lean
-theorem intersectionProjectionFormula_holds : intersectionProjectionFormula p := by
-~~~
+The conclusion is
+
+$$
+m \thinspace 1 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem padicHom_map_one
+    (hm : IsHom p W m) :
+    m 1 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["Corestriction"]
+    m2["IndexPStep"]
+    m3["Corestriction<br/>Transitivity"]
+    m4["FixedHomomorphisms"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ProjectionFormula.Statements](Statements.lean) · [ProjectionFormula.Corestriction](Corestriction.lean) · [ProjectionFormula.IndexPStep](IndexPStep.lean) · [ProjectionFormula.CorestrictionTransitivity](CorestrictionTransitivity.lean) · [Assembly.FixedHomomorphisms](../../../ClosedSurfaceGroups/Assembly/FixedHomomorphisms.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Splitting | 3 | [ProjectionFormula/IndexPStep](IndexPStep.lean) → [OpenSubgroups/Degree](../../../Splitting/OpenSubgroups/Degree.lean) |
 | Coboundary | 2 | [ProjectionFormula/Main](Main.lean) → [Coboundary/ProcyclicOpenIntersection](../Coboundary/ProcyclicOpenIntersection.lean) |
 | InnerNilpotentPart | 2 | [ProjectionFormula/Main](Main.lean) → [Transfer/Corestriction](../../../InnerNilpotentPart/Transfer/Corestriction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

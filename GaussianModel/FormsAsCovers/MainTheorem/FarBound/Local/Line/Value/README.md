@@ -16,17 +16,52 @@ One exit from this directory is [FreeModule](FreeModule.lean), imported by [Line
 
 [Value/FreeModule](FreeModule.lean) → [Shifts/Main](../Shifts/Main.lean) → … 11 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [FreeModule.lean](FreeModule.lean#L213) at line 213
+## Statement of `exists_sizes`
 
-~~~lean
-theorem isoError_free {g : Deg H'} (p : 0 ≤ g.1) (u : f.Within T a) (v : f.Within T (a + g)) : isoError ((S.free k T W).act a (a + g) (X'.self.all.of g 1)) ≤
-~~~
+In this directory, [Value.Level](Level.lean#L81) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Pencil.lean](Pencil.lean#L139) at line 139
+- $[ \mathsf{NeZero} \thinspace d^{\prime} ]$
 
-~~~lean
-theorem misfit_le (u : Γ ⟶ A) (mono : Mono (u.app a) ∧ Mono (u.app (a + x.g)) ∧ Mono (A.act a (a + x.g) x.x)) {e} (p : spanError₂ A v a ≤ e) (q : spanError₂ A v (a + x.g) ≤ e) {j : ℕ}
-~~~
+- $( m \thinspace N : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\exists z : \mathsf{Sizes} \thinspace d \thinspace d^{\prime} \thinspace m , N \le z . N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_sizes
+    [NeZero d']
+    (m N : ℕ) :
+    ∃ z : Sizes d d' m, N ≤ z.N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ApproximateRegularity"]
+    m1["Level"]
+    m2["EvenSites"]
+    m3["Main"]
+    m4["PeriodChange"]
+    m5["WideRounding"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Value.ApproximateRegularity](ApproximateRegularity.lean) · [Value.Level](Level.lean) · [StabilityConditions.EvenSites](../../../../Transport/StabilityConditions/EvenSites.lean) · [Thick.Main](../../../../../NearClass/Thick/Main.lean) · [Value.PeriodChange](PeriodChange.lean) · [Line.WideRounding](../WideRounding.lean)
 
 ## Files here
 
@@ -72,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Diagonal | 1 | [Value/TestValue](TestValue.lean) → [Sheaves/LatticePairs](../../../../Diagonal/Sheaves/LatticePairs.lean) |
 | LongLineRows.lean | 1 | [Value/DifferenceIdentity](DifferenceIdentity.lean) → [Line/LongLineRows](../LongLineRows.lean) |
 | PiecesTheorem | 1 | [Value/Pencil](Pencil.lean) → [Norm/BoundaryEquation](../../../../PiecesTheorem/Norm/BoundaryEquation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

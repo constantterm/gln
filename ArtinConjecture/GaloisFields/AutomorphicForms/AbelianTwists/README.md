@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [EveryField/Assem
 
 [AbelianTwists/Main](Main.lean) → [Assembly/ArtinTheorems](../../../AllFields/EveryField/Assembly/ArtinTheorems.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L5) at line 5
+## Statement of `mult_hom`
 
-~~~lean
-theorem ArtinGalois.ConditionalReductions.abelianTwistsReduction_holds : ArtinGalois.ConditionalReductions.ParameterMatchOfCharacters := by
-~~~
+In this directory, [AbelianTwists.CharacterMultiplicities](CharacterMultiplicities.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CharacterMultiplicities.lean](CharacterMultiplicities.lean#L202) at line 202
+- $( V : \mathsf{WD} \thinspace x \thinspace n )$
 
-~~~lean
-theorem ind_congr {ι : Type} [Fintype ι] {y : ι → LocalCorrespondence.LF} {e : ∀ i, LocalCorrespondence.Ext x (y i)} {U U' : ∀ i, WD (y i) m}
-~~~
+- $( c : \mathsf{WD} \thinspace x \thinspace 1 )$
+
+The conclusion is
+
+$$
+\mathsf{mult} \thinspace V \thinspace ( \mathsf{chr} \thinspace c ) = \mathsf{hom} \thinspace V \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mult_hom
+    (V : WD x n)
+    (c : WD x 1) :
+    mult V (chr c) = hom V c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SumsTensorsInductions"]
+    m1["CharacterMultiplicities"]
+    m2["RanksAndTraces"]
+    m3["TwistByCharacters"]
+    m4["RestrictedMultiplicities"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[FunctionalFamilies.SumsTensorsInductions](../../LFunctions/FunctionalFamilies/SumsTensorsInductions.lean) · [AbelianTwists.CharacterMultiplicities](CharacterMultiplicities.lean) · [BaseChange.RanksAndTraces](../../Statements/BaseChange/RanksAndTraces.lean) · [AbelianTwists.TwistByCharacters](TwistByCharacters.lean) · [CyclicStep.RestrictedMultiplicities](../CyclicStep/RestrictedMultiplicities.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFields | 1 | [AbelianTwists/Main](Main.lean) → [Assembly/ArtinTheorems](../../../AllFields/EveryField/Assembly/ArtinTheorems.lean) |
 | Assembly | 1 | [AbelianTwists/Main](Main.lean) → [InductionBaseChange/Main](../../Assembly/InductionBaseChange/Main.lean) |
 | CyclicStep | 1 | [AbelianTwists/CharacterMultiplicities](CharacterMultiplicities.lean) → [CyclicStep/RestrictedMultiplicities](../CyclicStep/RestrictedMultiplicities.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

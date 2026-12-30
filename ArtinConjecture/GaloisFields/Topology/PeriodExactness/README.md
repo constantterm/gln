@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Topology/Poincar
 
 [PeriodExactness/Main](Main.lean) → [PoincareDuality/Nondegeneracy](../PoincareDuality/Nondegeneracy.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `toChain_support_mem_cone`
 
-~~~lean
-theorem ArtinGalois.PoincarePairingNondegeneracy.perExact_holds : ArtinGalois.PoincarePairingNondegeneracy.PerExact :=
-~~~
+In this directory, [PeriodExactness.StraightSimplexPeriods](StraightSimplexPeriods.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FromDeRhamInjectivity.lean](FromDeRhamInjectivity.lean#L4) at line 4
+- $( w : W \thinspace X )$
 
-~~~lean
-theorem ArtinGalois.PeriodExactnessFromDeRham.perExactJ_holds : ArtinGalois.PeriodExactnessFromDeRham.PerExactJ := by
-~~~
+Here $\mathbf{N1}$ denotes `toStraightChain`.
+
+The conclusion is
+
+$$
+\forall c \in ( \mathbf{N1} \thinspace X \thinspace w ) . \mathsf{support} , \forall i , c . 2 \thinspace i \in X . \mathsf{cone}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem toChain_support_mem_cone
+    (w : W X) :
+    ∀ c ∈ (toStraightChain X w).support, ∀ i, c.2 i ∈ X.cone
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["VectorChainPairing"]
+    m1["StraightSimplexPeriods"]
+    m2["DualConeFormula"]
+    m3["PairingLinearity"]
+    m4["CycleCondition"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PeriodExactness.VectorChainPairing](VectorChainPairing.lean) · [PeriodExactness.StraightSimplexPeriods](StraightSimplexPeriods.lean) · [CupProduct.DualConeFormula](../CupProduct/DualConeFormula.lean) · [PoincareDuality.PairingLinearity](../PoincareDuality/PairingLinearity.lean) · [PeriodExactness.CycleCondition](CycleCondition.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PoincareDuality | 1 | [PeriodExactness/Main](Main.lean) → [PoincareDuality/Nondegeneracy](../PoincareDuality/Nondegeneracy.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Assembly](Assembly.lean), imported by [HallLang
 
 [Statements/Assembly](Assembly.lean) → [ExplicitConstants/Defs](../ExplicitConstants/Defs.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Assembly.lean](Assembly.lean#L13) at line 13
+## Type of `lift`
 
-~~~lean
-def LangStarkDiscOf : Prop :=
-~~~
+In a related module on the import path, [UniformBoundedness.Defs](../../UniformBoundedness/Defs.lean#L35) gives the following def. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SplittingField.lean](SplittingField.lean#L12) at line 12
+- $( x : \mathsf{Fin} \thinspace 2 \to F )$
 
-~~~lean
-def TameDiscriminant : Prop :=
-~~~
+The result has type
+
+$$
+\mathsf{Fin} \thinspace 2 \to F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+def lift
+    (x : Fin 2 → F) :
+    Fin 2 → F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UniformBoundedness.Defs"]
+    m1["BraidArrangement"]
+    m2["HallLangStark.Defs"]
+    m3["Quartic"]
+    m4["SplittingField"]
+    m5["BraidInequality"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m3 --> m4
+    m3 --> m5
+```
+
+[UniformBoundedness.Defs](../../UniformBoundedness/Defs.lean) · [Statements.BraidArrangement](../../UniformBoundedness/Statements/BraidArrangement.lean) · [HallLangStark.Defs](../Defs.lean) · [Statements.Quartic](Quartic.lean) · [Statements.SplittingField](SplittingField.lean) · [Statements.BraidInequality](BraidInequality.lean)
 
 ## Files here
 
@@ -54,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ExplicitConstants | 1 | [Statements/Assembly](Assembly.lean) → [ExplicitConstants/Defs](../ExplicitConstants/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

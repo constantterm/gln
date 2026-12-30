@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [ToralBaseChange/Main](Main.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L35) at line 35
+## Statement of `mem_gal`
 
-~~~lean
-theorem toralBaseChangeOfLocalCorrespondence_holds : ToralBaseChangeOfLocalCorrespondence := cyclicTowerPrimeRefinement_holds
-~~~
+In this directory, [ToralBaseChange.ComplexParameters](ComplexParameters.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CharacterRestrictions.lean](CharacterRestrictions.lean#L50) at line 50
+- $\lbrace A : \mathsf{Fld} \rbrace$
 
-~~~lean
-theorem below_chain (hL : L3a) (hC : LocalCorrespondence.LLC) (hs : ArtinGalois.Fam.StrongMultiplicityOneHypothesis) {n : ℕ} {hn : 0 < n} {A B : Fld}
-~~~
+- $\lbrace g : \mathsf{AbsGaloisRat} \rbrace$
+
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace A \leftrightarrow \forall x \in A , g \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_gal
+    {A : Fld}
+    {g : AbsGaloisRat} :
+    g ∈ Gal A ↔ ∀ x ∈ A, g x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BaseChangeOfWeak"]
+    m1["ComplexParameters"]
+    m2["Basic"]
+    m3["WeakOfBaseChange"]
+    m4["PadicEmbeddings"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[ToralBaseChange.BaseChangeOfWeak](BaseChangeOfWeak.lean) · [ToralBaseChange.ComplexParameters](ComplexParameters.lean) · [AutomorphicHypotheses.Basic](../../Statements/AutomorphicHypotheses/Basic.lean) · [ToralBaseChange.WeakOfBaseChange](WeakOfBaseChange.lean) · [ToralBaseChange.PadicEmbeddings](PadicEmbeddings.lean)
 
 ## Files here
 
@@ -73,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [ToralBaseChange/Main](Main.lean) → [HidaFamilies/FromHypotheses](../../Assembly/HidaFamilies/FromHypotheses.lean) |
 | CyclicDescent | 1 | [ToralBaseChange/IntermediateCuspidal](IntermediateCuspidal.lean) → [CyclicDescent/IntermediateCuspidal](../CyclicDescent/IntermediateCuspidal.lean) |
 | SolubleLayers | 1 | [ToralBaseChange/Main](Main.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

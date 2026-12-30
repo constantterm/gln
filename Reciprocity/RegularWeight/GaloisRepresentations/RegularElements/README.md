@@ -16,17 +16,54 @@ One exit from this directory is [GelfandFormula](GelfandFormula.lean), imported 
 
 [RegularElements/GelfandFormula](GelfandFormula.lean) → [IwahoriCongruence/PolarisedCase](../IwahoriCongruence/PolarisedCase.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GelfandFormula.lean](GelfandFormula.lean#L629) at line 629
+## Statement of `exists_minor`
 
-~~~lean
-theorem regularInfinityReduction_holds (p : ℕ) [Fact p.Prime] : EichlerShimuraIwahori.RegularElementStatements.RegularInfinityReduction p := by
-~~~
+In this directory, [RegularElements.KroneckerPowers](KroneckerPowers.lean#L350) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SenPolynomialScalar.lean](SenPolynomialScalar.lean#L190) at line 190
+- $( a : \mathsf{Fin} \thinspace m \to S \to F )$
 
-~~~lean
-theorem htReg_of (h : NonPolarizableAndCovers.GeoPol) : InducedCharpolyCompatibility.NotScalarOnOpenSubgroup := HodgeTateRegularNotScalar.htReg_core h NonPolarizableAndCovers.glue NonPolarizableAndCover…
-~~~
+- $( \mathsf{ha} : \mathbf{N1} \thinspace F \thinspace a )$
+
+Here $\mathbf{N1}$ denotes `LinearIndependent`.
+
+The conclusion is
+
+$$
+\exists i , \mathsf{plucker}_{2} \thinspace a \thinspace i \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_minor
+    (a : Fin m → S → F)
+    (ha : LinearIndependent F a) :
+    ∃ i, plucker₂ a i ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnalyticCurves"]
+    m1["KroneckerPowers"]
+    m2["WittIdempotents"]
+    m3["PrimeTrichotomy"]
+    m4["GelfandFormula"]
+    m5["LocalMatrix<br/>Representations"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalLiftingRings.AnalyticCurves](../../../../Functoriality/SmallRank/GaloisRepresentations/LocalLiftingRings/AnalyticCurves.lean) · [RegularElements.KroneckerPowers](KroneckerPowers.lean) · [AdmissibleRepresentations.WittIdempotents](../../../../Functoriality/SmallRank/PadicHodgeTheory/AdmissibleRepresentations/WittIdempotents.lean) · [AutomorphyLifting.PrimeTrichotomy](../../../../Functoriality/SmallRank/GaloisRepresentations/AutomorphyLifting/PrimeTrichotomy.lean) · [RegularElements.GelfandFormula](GelfandFormula.lean) · [RegularElements.LocalMatrixRepresentations](LocalMatrixRepresentations.lean)
 
 ## Files here
 
@@ -67,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 3 | [RegularElements/SchurNondegeneratePairing](SchurNondegeneratePairing.lean) → [BaseChange/FrobeniusPolynomialsLattice](../../AutomorphicForms/BaseChange/FrobeniusPolynomialsLattice.lean) |
 | ArtinConjecture | 1 | [RegularElements/KroneckerPowers](KroneckerPowers.lean) → [UnbrokenSlopes/Slopes](../../../../ArtinConjecture/AllFieldsProofs/CrystallineLifting/UnbrokenSlopes/Slopes.lean) |
 | ModuliSpaces | 1 | [RegularElements/CyclotomicCharacterOpenImage](CyclotomicCharacterOpenImage.lean) → [IwahoriModel/IntegralPointUniqueness](../../ModuliSpaces/IwahoriModel/IntegralPointUniqueness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Pentagon](Pentagon.lean), imported by [Teichmul
 
 [Drinfeld/Pentagon](Pentagon.lean) → [LGroup/Drinfeld](../Drinfeld.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Pentagon.lean](Pentagon.lean#L196) at line 196
+## Statement of `power_inv`
 
-~~~lean
-theorem IsSymmetric.pentagon (S : IsSymmetric φ f m) (h : Extends φ φ) {s t u v w : P} (H : AreTwists s t u v w) :
-~~~
+In this directory, [Drinfeld.Words](Words.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Hexagon.lean](Hexagon.lean#L142) at line 142
+- $( u : P )$
 
-~~~lean
-theorem apply_y : φ y = f⁻¹ * (power y m ^ 2 * y) * f := by
-~~~
+The conclusion is
+
+$$
+\forall m , \mathsf{power} \thinspace u^{-1} \thinspace m = ( \mathsf{power} \thinspace u \thinspace m )^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem power_inv
+    (u : P) :
+    ∀ m, power u⁻¹ m = (power u m)⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Profinite"]
+    m1["Words"]
+    m2["Hexagon"]
+    m3["Pentagon"]
+    m4["Examples"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[LGroup.Profinite](../Profinite.lean) · [Drinfeld.Words](Words.lean) · [Drinfeld.Hexagon](Hexagon.lean) · [Drinfeld.Pentagon](Pentagon.lean) · [Descent.Examples](../../../ProPReciprocityLaw/Descent/Examples.lean)
 
 ## Files here
 
@@ -54,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Drinfeld.lean | 1 | [Drinfeld/Pentagon](Pentagon.lean) → [LGroup/Drinfeld](../Drinfeld.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

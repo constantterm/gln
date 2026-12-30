@@ -16,17 +16,54 @@ One exit from this directory is [OrdersToDivisibility](OrdersToDivisibility.lean
 
 [LocalFactorisation/OrdersToDivisibility](OrdersToDivisibility.lean) → [FrobeniusLifts/Main](../../PadicHodgeTheory/FrobeniusLifts/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OrdersToDivisibility.lean](OrdersToDivisibility.lean#L11) at line 11
+## Statement of `exists_j_eq_coeff_of_mem`
 
-~~~lean
-theorem vanishingOrderDivisibility_of_local (hLoc : LocalSeriesLemmaMu) : VanishingOrderDivisibility := by
-~~~
+In this directory, [LocalFactorisation.CoefficientBounds](CoefficientBounds.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L9) at line 9
+- $( j : \mathsf{Fin} \thinspace ( r + 1 ) )$
 
-~~~lean
-theorem singleDiscFactorisation_of_vanishingOrderDivisibility (hLoc : LocalSeriesLemmaMu) (hSd : VanishingOrderDivisibility) (hSp : DiscPointsDistinctPlaces) : SingleDiscFactorisation := by
-~~~
+- $\lbrace x : F \rbrace$
+
+- $( \mathsf{hx} : x \in M . V \thinspace ( X . w \thinspace j ) . 1 )$
+
+- $( n : \mathbb{Z} )$
+
+The conclusion is
+
+$$
+\exists c : b . O , b . j \thinspace c = S . C . \mathsf{co} \thinspace ( X . \mathsf{ex} \thinspace x ) \thinspace j \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_j_eq_coeff_of_mem
+    (j : Fin (r + 1))
+    {x : F}
+    (hx : x ∈ M.V (X.w j).1)
+    (n : ℤ) :
+    ∃ c : b.O, b.j c = S.C.co (X.ex x) j n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SeparatingFunction"]
+    m1["CoefficientBounds"]
+    m2["ValueOnDisc"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Places.SeparatingFunction](../../Curves/Places/SeparatingFunction.lean) · [LocalFactorisation.CoefficientBounds](CoefficientBounds.lean) · [LocalFactorisation.ValueOnDisc](ValueOnDisc.lean) · [AbelTheorem.Main](../AbelTheorem/Main.lean)
 
 ## Files here
 
@@ -68,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelTheorem | 3 | [LocalFactorisation/Main](Main.lean) → [AbelTheorem/Main](../AbelTheorem/Main.lean) |
 | Curves | 1 | [LocalFactorisation/DistinctDiscs](DistinctDiscs.lean) → [Places/SeparatingFunction](../../Curves/Places/SeparatingFunction.lean) |
 | PadicHodgeTheory | 1 | [LocalFactorisation/OrdersToDivisibility](OrdersToDivisibility.lean) → [FrobeniusLifts/Main](../../PadicHodgeTheory/FrobeniusLifts/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

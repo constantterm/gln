@@ -16,17 +16,55 @@ One exit from this directory is [Smoothing](Smoothing.lean), imported by [Automo
 
 [Spectral/Smoothing](Smoothing.lean) → [Vectors/Existence](../Existence.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Smoothing.lean](Smoothing.lean#L111) at line 111
+## Statement of `Commuting.comp`
 
-~~~lean
-theorem Eigen.exists_smoothing (e : Eigen f 𝔫 φ) {g} (n : φ g ≠ 0) : ∃ S, Commuting f S ∧ (Steady S ∧ ∀ φ, Smooth (S φ)) ∧ petersson (S φ) φ ≠ 0 ∧
-~~~
+In this directory, [Spectral.Smoothing](Smoothing.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Recurrence.lean](Recurrence.lean#L55) at line 55
+- $\lbrace S \thinspace T \rbrace$
 
-~~~lean
-theorem exists_recurrence (n : 𝔫 ≠ ⊥) (d : v.asIdeal ∣ 𝔫) (M : Submodule ℂ (Fn F)) [FiniteDimensional ℂ ↥(M ⊓ eigen f 𝔫)]
-~~~
+- $( s : \mathsf{Commuting} \thinspace f \thinspace S )$
+
+- $( t : \mathsf{Commuting} \thinspace f \thinspace T )$
+
+The conclusion is
+
+$$
+\mathsf{Commuting} \thinspace f \thinspace ( S \thinspace \circ L \thinspace T )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Commuting.comp
+    {S T}
+    (s : Commuting f S)
+    (t : Commuting f T) :
+    Commuting f (S ∘L T)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Compactness"]
+    m1["Smoothing"]
+    m2["Petersson"]
+    m3["Differentiation<br/>UnderIntegral"]
+    m4["Existence"]
+    m5["CompactOperator"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Spectral.Compactness](Compactness.lean) · [Spectral.Smoothing](Smoothing.lean) · [Measure.Petersson](../../Measure/Petersson.lean) · [Vectors.DifferentiationUnderIntegral](../DifferentiationUnderIntegral.lean) · [Vectors.Existence](../Existence.lean) · [EigenformExistence.CompactOperator](../../EigenformExistence/CompactOperator.lean)
 
 ## Files here
 
@@ -63,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EigenformExistence | 1 | [Spectral/Smoothing](Smoothing.lean) → [EigenformExistence/CompactOperator](../../EigenformExistence/CompactOperator.lean) |
 | Ramanujan | 1 | [Spectral/CompactOperators](CompactOperators.lean) → [Spectrum/FiniteEigenspace](../../../../Ramanujan/Automorphic/Spectrum/FiniteEigenspace.lean) |
 | SteinbergForms | 1 | [Spectral/CompactOperators](CompactOperators.lean) → [RamifiedCharacter/Hecke](../../../../SteinbergForms/TrueCovers/RamifiedCharacter/Hecke.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

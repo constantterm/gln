@@ -16,11 +16,51 @@ One exit from this directory is [Statements](Statements.lean), imported by [Shim
 
 [Counting/Statements](Statements.lean) → [HermitianDomains/Chart](../HermitianDomains/Chart.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L49) at line 49
+## Statement of `mem_cartanComplement_iff`
 
-~~~lean
-structure Fil (W : ℤ → RationalSubspace₃ D.n) : Prop where
-~~~
+In a related module on the import path, [HermitianDomains.Chart](../HermitianDomains/Chart.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( h : y \in \mathsf{pts} \thinspace D . L )$
+
+Here $\mathbf{N1}$ denotes `MemCartanComplement`.
+
+The conclusion is
+
+$$
+b \in D . \mathsf{pp} \thinspace y \leftrightarrow \mathbf{N1} \thinspace D . L \thinspace y \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_cartanComplement_iff
+    (h : y ∈ pts D.L) :
+    b ∈ D.pp y ↔ MemCartanComplement D.L y b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["Chart"]
+    m2["Reduction"]
+    m3["Statement"]
+    m4["DerivationExponential"]
+    m5["UnipotentAutomorphisms"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[Counting.Statements](Statements.lean) · [HermitianDomains.Chart](../HermitianDomains/Chart.lean) · [Shimura.Reduction](../Reduction.lean) · [PointCounting.Statement](../../Siegel/PointCounting/Statement.lean) · [HermitianDomains.DerivationExponential](../HermitianDomains/DerivationExponential.lean) · [HermitianDomains.UnipotentAutomorphisms](../HermitianDomains/UnipotentAutomorphisms.lean)
 
 ## Files here
 
@@ -47,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | HermitianDomains | 4 | [Counting/Statements](Statements.lean) → [HermitianDomains/Chart](../HermitianDomains/Chart.lean) |
 | Analysis | 1 | [Counting/Statements](Statements.lean) → [Analysis/Statements](../Analysis/Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

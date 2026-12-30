@@ -16,17 +16,48 @@ One exit from this directory is [CountsVolumes](CountsVolumes.lean), imported by
 
 [MirrorLengths/CountsVolumes](CountsVolumes.lean) → [LengthDimension/LetterMirrors](../LetterMirrors.lean) → … 16 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CountsVolumes.lean](CountsVolumes.lean#L134) at line 134
+## Statement of `lin_zero_single`
 
-~~~lean
-theorem wt_chi {T : Finset ι} (h : (above dep T).Nonempty) : IsAdmissibleWeight₂ fun β => (chi (above dep T) β : ℝ) := by
-~~~
+In this directory, [MirrorLengths.LetterLengths](LetterLengths.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LetterLengths.lean](LetterLengths.lean#L105) at line 105
+- $( \beta : B )$
 
-~~~lean
-theorem length_letterC_sub_le_l0_sub_measure (t : B → ℝ≥0) (γ : ℝ) : lg (X.M P ⊓ X.Y 0 0 t γ ⊔ X.O P) - lg (X.O P) ≤
-~~~
+- $( \omega : \mathsf{Lv} \thinspace B )$
+
+The conclusion is
+
+$$
+\mathsf{lin} \thinspace 0 \thinspace ( \mathsf{Pi} . \mathsf{single} \thinspace \beta \thinspace 1 ) \thinspace \omega = ( \omega \thinspace \beta ) . 2
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lin_zero_single
+    (β : B)
+    (ω : Lv B) :
+    lin 0 (Pi.single β 1) ω = (ω β).2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GeneratorCellImage"]
+    m1["LetterLengths"]
+    m2["CountsVolumes"]
+    m3["LetterMirrors"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[MirrorLengths.GeneratorCellImage](GeneratorCellImage.lean) · [MirrorLengths.LetterLengths](LetterLengths.lean) · [MirrorLengths.CountsVolumes](CountsVolumes.lean) · [LengthDimension.LetterMirrors](../LetterMirrors.lean)
 
 ## Files here
 
@@ -54,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LetterMirrors.lean | 1 | [MirrorLengths/CountsVolumes](CountsVolumes.lean) → [LengthDimension/LetterMirrors](../LetterMirrors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

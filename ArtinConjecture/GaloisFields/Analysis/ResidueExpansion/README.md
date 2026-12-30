@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/Trunc
 
 [ResidueExpansion/Main](Main.lean) → [TruncatedMean/LineShift](../../LFunctions/TruncatedMean/LineShift.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L42) at line 42
+## Statement of `pt_re`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.Pl.xRes2_holds : ArtinGalois.AutomorphicHeckeAnalysis.Pl.RestrictedResidueExpansionClaim := by
-~~~
+In this directory, [ResidueExpansion.Defs](Defs.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ResidueTerms.lean](ResidueTerms.lean#L107) at line 107
+- $( s : \mathsf{ContourState} \thinspace k_{0} )$
 
-~~~lean
-theorem int_sub {m k₀ : ℕ} (d : Dat m k₀) (μ : Fin m → Option (Fin k₀)) :
-~~~
+- $( t : \mathbb{R} )$
+
+The conclusion is
+
+$$
+d . \kappa^{\prime} \le ( d . \mathsf{pt} \thinspace s \thinspace t ) . \mathsf{re} \land ( d . \mathsf{pt} \thinspace s \thinspace t ) . \mathsf{re} \le d . \kappa
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pt_re
+    (s : ContourState k₀)
+    (t : ℝ) :
+    d.κ' ≤ (d.pt s t).re ∧ (d.pt s t).re ≤ d.κ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OneVariable"]
+    m1["Defs"]
+    m2["MemLp"]
+    m3["Fubini"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ResidueExpansion.OneVariable](OneVariable.lean) · [ResidueExpansion.Defs](Defs.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [ResidueExpansion.Fubini](Fubini.lean)
 
 ## Files here
 
@@ -58,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LFunctions | 1 | [ResidueExpansion/Main](Main.lean) → [TruncatedMean/LineShift](../../LFunctions/TruncatedMean/LineShift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

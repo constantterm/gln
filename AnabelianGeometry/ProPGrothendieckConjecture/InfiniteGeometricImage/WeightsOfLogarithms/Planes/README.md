@@ -16,17 +16,52 @@ One exit from this directory is [PlaneFromVector](PlaneFromVector.lean), importe
 
 [Planes/PlaneFromVector](PlaneFromVector.lean) → [InfiniteGeometricImage/Main](../../Main.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PlaneFromVector.lean](PlaneFromVector.lean#L42) at line 42
+## Statement of `exists_cocycle_comp_eq_of_mu_eq_zero`
 
-~~~lean
-theorem t4_of (_ : LogarithmsOnPolynomialFunctions) (_ : CocyclesFromFoxValues) (ta : TA) (tb : SecondPlaneStatement) (fd : ExistsWeightOneDerivation) (go : ExistsGoodGeneratorPoint) (l3 : L3) : T4 := by
-~~~
+In this directory, [Planes.GenericPointData](GenericPointData.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L17) at line 17
+- $\lbrace u \rbrace$
 
-~~~lean
-theorem t4_holds : T4 :=
-~~~
+- $( o : \mathbf{N1} . \mathsf{mu} \thinspace ( t \thinspace \circ z - 1 ) \thinspace u = 0 )$
+
+Here $\mathbf{N1}$ denotes `SurfaceGroupOuterActions`, $\mathbf{N2}$ denotes `ContinuousTwistedCocycles`.
+
+The conclusion is
+
+$$
+\exists c \in \mathbf{N2} \thinspace t , c \thinspace \circ z = u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_cocycle_comp_eq_of_mu_eq_zero
+    {u}
+    (o : SurfaceGroupOuterActions.mu (t ∘ z - 1) u = 0) :
+    ∃ c ∈ ContinuousTwistedCocycles t, c ∘ z = u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PointData"]
+    m1["GenericPointData"]
+    m2["PlaneFromVector"]
+    m3["PowerTraces"]
+    m4["SymplecticFrame"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Planes.PointData](PointData.lean) · [Planes.GenericPointData](GenericPointData.lean) · [Planes.PlaneFromVector](PlaneFromVector.lean) · [SecondOperator.PowerTraces](../../AffineAction/Unipotent/SecondOperator/PowerTraces.lean) · [SecondOperator.SymplecticFrame](../../AffineAction/Unipotent/SecondOperator/SymplecticFrame.lean)
 
 ## Files here
 
@@ -65,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CommonKernel | 1 | [Planes/LongWords](LongWords.lean) → [CommonKernel/UnipotentFixesLine](../CommonKernel/UnipotentFixesLine.lean) |
 | GenericPoint | 1 | [Planes/LongWords](LongWords.lean) → [GenericPoint/RootOfUnityMultipliers](../GenericPoint/RootOfUnityMultipliers.lean) |
 | Main.lean | 1 | [Planes/PlaneFromVector](PlaneFromVector.lean) → [InfiniteGeometricImage/Main](../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

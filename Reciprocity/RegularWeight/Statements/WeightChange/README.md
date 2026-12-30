@@ -16,17 +16,44 @@ One exit from this directory is [RefinedLimits](RefinedLimits.lean), imported by
 
 [WeightChange/RefinedLimits](RefinedLimits.lean) → [WeightChange/DilatedPowerSeries](../../Families/WeightChange/DilatedPowerSeries.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RefinedLimits.lean](RefinedLimits.lean#L29) at line 29
+## Statement of `LocalDataAtP.t0_mem`
 
-~~~lean
-structure PlacesOverPData (p : ℕ) [Fact p.Prime] (m : ℕ) (R Em Tp : Type) [CommRing R] : Type 1 where
-~~~
+In this directory, [WeightChange.IwahoriMonoid](IwahoriMonoid.lean#L29) gives the following theorem. Section variables and instances remain in scope.
 
-From [EndPoint.lean](EndPoint.lean#L11) at line 11
+Here $\mathbf{N1}$ denotes `IwahoriTorusMonoid`.
 
-~~~lean
-def PathPropagationExists : Prop := ∀ (l : ℕ) [Fact l.Prime] (E : Cf l) (ϖ : OE E) (b c N d G : ℕ) (R₀ R A : CompleteNoetherianLocalAlgebra E)
-~~~
+The conclusion is
+
+$$
+L . \mathsf{t0} \in L . \mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem LocalDataAtP.t0_mem :
+    L.t0 ∈ L.IwahoriTorusMonoid
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IwahoriMonoid"]
+    m1["IwahoriAnnihilator"]
+    m2["Uniformizer"]
+    m3["AdicCompleteness<br/>LocalBase"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[WeightChange.IwahoriMonoid](IwahoriMonoid.lean) · [PatchedFunctors.IwahoriAnnihilator](../../Families/PatchedFunctors/IwahoriAnnihilator.lean) · [LocalDatum.Uniformizer](../../Families/LocalDatum/Uniformizer.lean) · [Patching.AdicCompletenessLocalBase](../../Families/Patching/AdicCompletenessLocalBase.lean)
 
 ## Files here
 
@@ -82,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeckeAlgebras | 15 | [WeightChange/Main](Main.lean) → [ParahoricLevel/FrobeniusFlagRoots](../../HeckeAlgebras/ParahoricLevel/FrobeniusFlagRoots.lean) |
 | Assembly | 9 | [WeightChange/AutomorphicDatumExistence](AutomorphicDatumExistence.lean) → [Reciprocity/WeightStatements](../../Assembly/Reciprocity/WeightStatements.lean) |
 | Algebra | 8 | [WeightChange/AutomorphicDatumExistence](AutomorphicDatumExistence.lean) → [CompleteLocalRings/DepthAssociatedPrimes](../../Algebra/CompleteLocalRings/DepthAssociatedPrimes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

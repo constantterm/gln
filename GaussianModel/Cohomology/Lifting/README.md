@@ -16,17 +16,47 @@ One exit from this directory is [DeFinetti/TestValues](DeFinetti/TestValues.lean
 
 [DeFinetti/TestValues](DeFinetti/TestValues.lean) → [Composite/CompositeClass](../../Varieties/Fibre/Composite/CompositeClass.lean) → … 16 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [DeFinetti/TestValues.lean](DeFinetti/TestValues.lean#L69) at line 69
+## Statement of `cover`
 
-~~~lean
-theorem norm_value_copy (x : Finset (R × W)) : ‖value x (fun a => P.left (copyAlong e a)) P.right‖ = ‖value x P.left P.right‖ := by
-~~~
+In this directory, [Lifting.Square](Square.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L53) at line 53
+- $( y )$
 
-~~~lean
-theorem exists_lift {q : ClassSpace Z.B R} (v : Z.Vanishes q) {i : R →ₒ[k] F} (r : IsRational K i) : ∃ E q', IsLift 𝒳 Z q i E q' := by
-~~~
+The conclusion is
+
+$$
+y \in P . \mathsf{zeros} \thinspace Z . I \lor y \in P . \mathsf{zeros} \thinspace Z . J
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cover
+    (y) :
+    y ∈ P.zeros Z.I ∨ y ∈ P.zeros Z.J
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Family"]
+    m1["Square"]
+    m2["SpecialFibre"]
+    m3["Ordinary"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Lifting.Family](Family.lean) · [Lifting.Square](Square.lean) · [Lifting.SpecialFibre](SpecialFibre.lean) · [LineBundles.Ordinary](../Classes/LineBundles/Ordinary.lean) · [Lifting.Main](Main.lean)
 
 ## Subdirectories
 
@@ -77,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Spreading | 2 | [Lifting/Main](Main.lean) → [Spreading/LiftingCorrespondences](../Spreading/LiftingCorrespondences.lean) |
 | State | 1 | [Sections/ConstantFamily](Sections/ConstantFamily.lean) → [State/Duality](../State/Duality.lean) |
 | Varieties | 1 | [DeFinetti/TestValues](DeFinetti/TestValues.lean) → [Composite/CompositeClass](../../Varieties/Fibre/Composite/CompositeClass.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [AffinoidCoordinates](AffinoidCoordinates.lean),
 
 [LocalDisc/AffinoidCoordinates](AffinoidCoordinates.lean) → [ArtinSchreierCurve/PlaceDegree](../ArtinSchreierCurve/PlaceDegree.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AffinoidCoordinates.lean](AffinoidCoordinates.lean#L11) at line 11
+## Statement of `LPtOntoA_exists_over`
 
-~~~lean
-def L4_Hyp (L : KummerCoverAtZeroData C) (r β : C.E) : Prop :=
-~~~
+In this directory, [LocalDisc.PlacesOverPlace](PlacesOverPlace.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L6) at line 6
+- $( \mathsf{Vz} : \mathsf{HPlace} \thinspace E \thinspace \mathsf{FZ} )$
 
-~~~lean
-def RootOfUnitySubOnePowCongrNegPrime : Prop :=
-~~~
+The conclusion is
+
+$$
+\exists Q : \mathsf{HPlace} \thinspace E \thinspace \mathsf{FY} , \forall a : \mathsf{FZ} , a \in \mathsf{Vz} . 1 \leftrightarrow \mathsf{algebraMap} \thinspace \mathsf{FZ} \thinspace \mathsf{FY} \thinspace a \in Q . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem LPtOntoA_exists_over
+    (Vz : HPlace E FZ) :
+    ∃ Q : HPlace E FY, ∀ a : FZ, a ∈ Vz.1 ↔ algebraMap FZ FY a ∈ Q.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DegreeZeroClasses"]
+    m1["PlacesOverPlace"]
+    m2["UnramifiedImage"]
+    m3["DivisorOfProduct"]
+    m4["TowerStable"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[DivisorClasses.DegreeZeroClasses](../../FinitenessOfRationalPoints/DivisorClasses/DegreeZeroClasses.lean) · [LocalDisc.PlacesOverPlace](PlacesOverPlace.lean) · [TowerAutomorphisms.UnramifiedImage](../../FundamentalGroups/TowerAutomorphisms/UnramifiedImage.lean) · [DivisorClasses.DivisorOfProduct](../../FinitenessOfRationalPoints/DivisorClasses/DivisorOfProduct.lean) · [TowerAutomorphisms.TowerStable](../../FundamentalGroups/TowerAutomorphisms/TowerStable.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinSchreierCurve | 2 | [LocalDisc/AffinoidCoordinates](AffinoidCoordinates.lean) → [ArtinSchreierCurve/PlaceDegree](../ArtinSchreierCurve/PlaceDegree.lean) |
 | HyperellipticJacobian | 2 | [LocalDisc/BasePointExistence](BasePointExistence.lean) → [KernelPoints/Existence](../../HyperellipticJacobian/KernelPoints/Existence.lean) |
 | FundamentalGroups | 1 | [LocalDisc/PlacesOverPlace](PlacesOverPlace.lean) → [TowerAutomorphisms/UnramifiedImage](../../FundamentalGroups/TowerAutomorphisms/UnramifiedImage.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

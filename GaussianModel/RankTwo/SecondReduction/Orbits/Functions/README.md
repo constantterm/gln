@@ -16,17 +16,58 @@ One exit from this directory is [MaximumPrinciple](MaximumPrinciple.lean), impor
 
 [Functions/MaximumPrinciple](MaximumPrinciple.lean) → [Galois/ValuationsArePlaces](../Galois/ValuationsArePlaces.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [MaximumPrinciple.lean](MaximumPrinciple.lean#L142) at line 142
+## Statement of `exists_sites`
 
-~~~lean
-theorem caps {A : Angle × 𝔸 → F.Sub ι} (o : ∀ z, On 𝒜.sitesᶜ (A z)) (s : Steady A) (h : ∀ η > 0, ∃ᶠ z in most 𝔸, rk (A z) ≤ l + η) (v0 : 0 < v) (p : 0 < η) :
-~~~
+In this directory, [Functions.Affine](Affine.lean#L94) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Restriction.lean](Restriction.lean#L9) at line 9
+- $( A : \alpha \to F . \mathsf{Sub} \thinspace \iota )$
 
-~~~lean
-theorem Standard.within (s : Z.Standard) (m : Z.Moves N) (k : Z.Moves N') (h : (lineOf 𝒜).Within N') : Leaf.Within (s.leaf m) N' := ⟨h, k.tiny, k.apart⟩
-~~~
+- $[ h : \mathsf{HasLim} \thinspace A ]$
+
+- $\lbrace S \rbrace$
+
+- $( o : \forall z , \mathsf{On} \thinspace S \thinspace ( A \thinspace z ) )$
+
+The conclusion is
+
+$$
+\exists T \subseteq S , T . \mathsf{Countable} \land \forall z , \mathsf{On} \thinspace T \thinspace ( A \thinspace z )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_sites
+    (A : α → F.Sub ι)
+    [h : HasLim A]
+    {S}
+    (o : ∀ z, On S (A z)) :
+    ∃ T ⊆ S, T.Countable ∧ ∀ z, On T (A z)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Taylor"]
+    m1["Affine"]
+    m2["Diagonal"]
+    m3["Frame"]
+    m4["BezoutBound"]
+    m5["TaylorRank"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Functions.Taylor](Taylor.lean) · [Functions.Affine](Affine.lean) · [Functions.Diagonal](Diagonal.lean) · [Polynomials.Frame](../../../Planes/Polynomials/Frame.lean) · [Functions.BezoutBound](BezoutBound.lean) · [Functions.TaylorRank](TaylorRank.lean)
 
 ## Files here
 
@@ -72,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LargePrime | 1 | [Functions/Main](Main.lean) → [AngleSeparation/ReductionToFiniteOrder](../LargePrime/AngleSeparation/ReductionToFiniteOrder.lean) |
 | ProportionAndDegree.lean | 1 | [Functions/SystemDegree](SystemDegree.lean) → [Orbits/ProportionAndDegree](../ProportionAndDegree.lean) |
 | Statement.lean | 1 | [Functions/Restriction](Restriction.lean) → [Orbits/Statement](../Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

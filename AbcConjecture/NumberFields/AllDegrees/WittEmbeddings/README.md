@@ -16,17 +16,48 @@ One exit from this directory is [KernelPrime](KernelPrime.lean), imported by [Nu
 
 [WittEmbeddings/KernelPrime](KernelPrime.lean) → [RelativeDiscriminant/Calculus](../../RelativeDiscriminant/Calculus.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [KernelPrime.lean](KernelPrime.lean#L8) at line 8
+## Statement of `Witt.isUnit_iff_coeff_zero_ne_zero`
 
-~~~lean
-theorem pairPrime : PairPrime := fun _ _ _ P =>
-~~~
+In this directory, [WittEmbeddings.WittVectors](WittVectors.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PairCount.lean](PairCount.lean#L9) at line 9
+- $( P : \mathsf{Nat} . \mathsf{Primes} )$
 
-~~~lean
-theorem pairCountOf : PairCountOf := fun prime lift _ _ _ =>
-~~~
+- $( x : \mathsf{Witt} \thinspace P )$
+
+The conclusion is
+
+$$
+\mathsf{IsUnit} \thinspace x \leftrightarrow x . \mathsf{coeff} \thinspace 0 \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Witt.isUnit_iff_coeff_zero_ne_zero
+    (P : Nat.Primes)
+    (x : Witt P) :
+    IsUnit x ↔ x.coeff 0 ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ScalarExtension"]
+    m1["WittVectors"]
+    m2["Unramified"]
+    m3["LiftUnique"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[AllDegrees.ScalarExtension](../ScalarExtension.lean) · [WittEmbeddings.WittVectors](WittVectors.lean) · [WittEmbeddings.Unramified](Unramified.lean) · [WittEmbeddings.LiftUnique](LiftUnique.lean)
 
 ## Files here
 
@@ -69,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | RelativeDiscriminant | 3 | [WittEmbeddings/KernelPrime](KernelPrime.lean) → [RelativeDiscriminant/Calculus](../../RelativeDiscriminant/Calculus.lean) |
 | RootDiscriminantBound | 1 | [WittEmbeddings/KernelPrime](KernelPrime.lean) → [Degree/Main](../../RootDiscriminantBound/Degree/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

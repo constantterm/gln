@@ -16,17 +16,52 @@ One exit from this directory is [Origin](Origin.lean), imported by [LanglandsGro
 
 [AmbientField/Origin](Origin.lean) → [Models/MatrixModel](../../../LanglandsGroup/Models/MatrixModel.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Origin.lean](Origin.lean#L12) at line 12
+## Statement of `lossAt_nonneg`
 
-~~~lean
-theorem exists_ground (W : AllFields .factorial L) [HasReadings L] (swaps : (Neutral : Class L).HasSwaps) {C} (charges : Theta.Marks.HasCharges L C) :
-~~~
+In a related module on the import path, [ValuedLimits.LiouvilleInequality](../../../RankTwo/Foundations/ValuedLimits/LiouvilleInequality.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Places.lean](Places.lean#L70) at line 70
+- $( V \thinspace v )$
 
-~~~lean
-theorem exists_places (h : PlaceLaw V μ) (big : Tendsto e 𝒯 atTop) [Countable J] {ι κ : J → Type} [∀ j, Finite (ι j)] [∀ j, Finite (κ j)]
-~~~
+- $( X : L . \mathsf{Sub} \thinspace \iota )$
+
+The conclusion is
+
+$$
+0 \le \mathsf{lossAt} \thinspace V \thinspace v \thinspace f \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lossAt_nonneg
+    (V v)
+    (X : L.Sub ι) :
+    0 ≤ lossAt V v f X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LiouvilleInequality"]
+    m1["Places"]
+    m2["OptimalRepresentatives"]
+    m3["Main"]
+    m4["Limit"]
+    m5["MeanOverPlaces"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m5 --> m0
+```
+
+[ValuedLimits.LiouvilleInequality](../../../RankTwo/Foundations/ValuedLimits/LiouvilleInequality.lean) · [AmbientField.Places](Places.lean) · [Limit.OptimalRepresentatives](../../../Foundations/Limit/OptimalRepresentatives.lean) · [Labels.Main](../Main.lean) · [GroundFields.Limit](../../../SteinbergForms/AbsoluteConstants/GroundFields/Limit.lean) · [ValuedLimits.MeanOverPlaces](../../../RankTwo/Foundations/ValuedLimits/MeanOverPlaces.lean)
 
 ## Files here
 
@@ -58,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConstantExtension | 1 | [AmbientField/Origin](Origin.lean) → [SmallField/ThetaCode](../../ConstantExtension/SmallField/ThetaCode.lean) |
 | LanglandsGroup | 1 | [AmbientField/Origin](Origin.lean) → [Models/MatrixModel](../../../LanglandsGroup/Models/MatrixModel.lean) |
 | LineBundles | 1 | [AmbientField/Origin](Origin.lean) → [Realisation/Main](../../LineBundles/Isogeny/Realisation/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

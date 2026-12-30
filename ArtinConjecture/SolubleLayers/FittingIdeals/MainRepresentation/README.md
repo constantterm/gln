@@ -16,17 +16,52 @@ One exit from this directory is [NoetherianDescent](NoetherianDescent.lean), imp
 
 [MainRepresentation/NoetherianDescent](NoetherianDescent.lean) → [Interpolation/Frame](../../../AllFields/EveryField/MainConjecture/Interpolation/Frame.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NoetherianDescent.lean](NoetherianDescent.lean#L138) at line 138
+## Statement of `mem_maximalIdeal_of_aug`
 
-~~~lean
-theorem exists_descent {G ι : Type} [Group G] [Fintype ι] [DecidableEq ι] (ρ : G →* Matrix ι ι B)
-~~~
+In this directory, [MainRepresentation.OfDivisibility](OfDivisibility.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UniversalTwist.lean](UniversalTwist.lean#L85) at line 85
+- $\lbrace x : \mathsf{Iwasawa} \thinspace \Lambda \thinspace G \rbrace$
 
-~~~lean
-theorem _root_.ArtinSoluble.R.Setting.XiTilde_univ (h : ρ.IsRep A S) (hS : D.IsGoodModulus S) (t b : Bool) :
-~~~
+- $( h : \mathsf{aug} \thinspace \Lambda \thinspace G \thinspace x = 0 )$
+
+The conclusion is
+
+$$
+x \in \mathsf{maximalIdeal} \thinspace ( \mathsf{Iwasawa} \thinspace \Lambda \thinspace G )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_maximalIdeal_of_aug
+    {x : Iwasawa Λ G}
+    (h : aug Λ G x = 0) :
+    x ∈ maximalIdeal (Iwasawa Λ G)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ContinuousLifts"]
+    m1["OfDivisibility"]
+    m2["Shear"]
+    m3["PrimitiveMeasures"]
+    m4["BigCohenMacaulay"]
+    m5["MainConjecture"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[MainRepresentation.ContinuousLifts](ContinuousLifts.lean) · [MainRepresentation.OfDivisibility](OfDivisibility.lean) · [Divisibility.Shear](../Divisibility/Shear.lean) · [LargeModuli.PrimitiveMeasures](../LargeModuli/PrimitiveMeasures.lean) · [MainRepresentation.BigCohenMacaulay](BigCohenMacaulay.lean) · [HeckeFamily.MainConjecture](../HeckeFamily/MainConjecture.lean)
 
 ## Files here
 
@@ -72,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeckeFamily | 2 | [MainRepresentation/OfDivisibility](OfDivisibility.lean) → [HeckeFamily/MainConjecture](../HeckeFamily/MainConjecture.lean) |
 | Slice | 2 | [MainRepresentation/Statement](Statement.lean) → [Slice/FrobeniusPolynomials](../Slice/FrobeniusPolynomials.lean) |
 | AllFieldsProofs | 1 | [MainRepresentation/UniversalTwist](UniversalTwist.lean) → [MeasuresModuloTorsion/Basic](../../../AllFieldsProofs/EveryField/MeasuresModuloTorsion/Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [BaseChange/PoleCounts](BaseChange/PoleCounts.le
 
 [BaseChange/PoleCounts](BaseChange/PoleCounts.lean) → [LocalGlobal/WeilDeligneTwists](../GaloisRepresentations/LocalGlobal/WeilDeligneTwists.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [BaseChange/PoleCounts.lean](BaseChange/PoleCounts.lean#L95) at line 95
+## Statement of `map_mem_kmm_of_mem_kS`
 
-~~~lean
-theorem conjugate_law_holds (B : Basic) : W0.LCj := w0_cj' B RamanujanSelberg.tr
-~~~
+In this subtree, [BoundaryCohomology.TorsionCogenerator](BoundaryCohomology/TorsionCogenerator.lean#L710) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BaseChange/Defs.lean](BaseChange/Defs.lean#L1041) at line 1041
+- $( \mathsf{mm} : \mathsf{Pl} \thinspace L \to \mathbb{N} )$
 
-~~~lean
-theorem uniqA (B : Basic) (D : RamanujanSelberg.DnF) (I : AutomorphicTensorProduct.In) (E : BaseChangeAndInduction.LocalExponentBounds) : StrongMultiplicityOneForAttached := by
-~~~
+The conclusion is
+
+$$
+\forall k \in \mathsf{kS} \thinspace m \thinspace \mathsf{Sn} , e \thinspace k \in \mathsf{kmm} \thinspace m \thinspace \mathsf{Sn} \thinspace \mathsf{mm}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem map_mem_kmm_of_mem_kS
+    (mm : Pl L → ℕ) :
+    ∀ k ∈ kS m Sn, e k ∈ kmm m Sn mm
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["TorsionCogenerator"]
+    m2["SphericalOperators"]
+    m3["GaloisStatements"]
+    m4["WeightStatements"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[DeRhamCohomology.Defs](DeRhamCohomology/Defs.lean) · [BoundaryCohomology.TorsionCogenerator](BoundaryCohomology/TorsionCogenerator.lean) · [QuasiSplitUnitary.SphericalOperators](QuasiSplitUnitary/SphericalOperators.lean) · [IwahoriLevel.GaloisStatements](IwahoriLevel/GaloisStatements.lean) · [Reciprocity.WeightStatements](../Assembly/Reciprocity/WeightStatements.lean)
 
 ## Subdirectories
 
@@ -82,5 +112,3 @@ theorem uniqA (B : Basic) (D : RamanujanSelberg.DnF) (I : AutomorphicTensorProdu
 | Assembly | 106 | [BaseChange/Defs](BaseChange/Defs.lean) → [Reciprocity/GaloisRepresentations](../Assembly/Reciprocity/GaloisRepresentations.lean) |
 | ArtinConjecture | 102 | [DeRhamCohomology/Defs](DeRhamCohomology/Defs.lean) → [TotallyComplexCohomology/InductiveStep](../../../ArtinConjecture/GaloisFields/AutomorphicForms/TotallyComplexCohomology/InductiveStep.lean) |
 | HomologicalAlgebra | 83 | [DeRhamCohomology/Defs](DeRhamCohomology/Defs.lean) → [DegreeShifting/HeckeActionStatements](../HomologicalAlgebra/DegreeShifting/HeckeActionStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [ProPTrees/Double
 
 [CrossingHomomorphism/Main](Main.lean) → [Double/CrossingHomomorphism](../../ProPTrees/Double/CrossingHomomorphism.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L85) at line 85
+## Statement of `intersectionFormModP_antisymm`
 
-~~~lean
-theorem unit_cut : AbsoluteGrothendieck.GenusZeroAndOpenSubgroups.TreeCrossingHom p := by
-~~~
+In this directory, [CrossingHomomorphism.Obstruction](Obstruction.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [QuotientGraphFlows.lean](QuotientGraphFlows.lean#L148) at line 148
+- $( l \thinspace m : F \to \mathsf{ZMod} \thinspace p )$
 
-~~~lean
-theorem flow_iff_exists_hom_eq_unit_mul (H : orthogonalProcyclicHypotheses p g a b c) (hT : isProfiniteTreeModP p c V o t)
-~~~
+Here $\mathbf{N1}$ denotes `intersectionFormModP`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p \thinspace a \thinspace b \thinspace l \thinspace m = - \mathbf{N1} \thinspace p \thinspace a \thinspace b \thinspace m \thinspace l
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem intersectionFormModP_antisymm
+    (l m : F → ZMod p) :
+    intersectionFormModP p a b l m = - intersectionFormModP p a b m l
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Crossing<br/>Homomorphism.Main"]
+    m1["Obstruction"]
+    m2["SharpCount.Main"]
+    m3["QuotientGraphFlows"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CrossingHomomorphism.Main](Main.lean) · [CrossingHomomorphism.Obstruction](Obstruction.lean) · [SharpCount.Main](../../PuncturedSurfaceWeights/SharpCount/Main.lean) · [CrossingHomomorphism.QuotientGraphFlows](QuotientGraphFlows.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenusZeroAssembly.lean | 1 | [CrossingHomomorphism/Main](Main.lean) → [GenusZeroAndOpenSubgroups/GenusZeroAssembly](../GenusZeroAssembly.lean) |
 | GenusZeroStructure | 1 | [CrossingHomomorphism/Main](Main.lean) → [GenusZeroStructure/GenusZeroStructure](../GenusZeroStructure/GenusZeroStructure.lean) |
 | GenusZeroTree | 1 | [CrossingHomomorphism/QuotientGraphFlows](QuotientGraphFlows.lean) → [GenusZeroTree/Main](../GenusZeroTree/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

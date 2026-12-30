@@ -16,17 +16,60 @@ One exit from this directory is [Statements](Statements.lean), imported by [Heck
 
 [LocalGlobalUnramified/Statements](Statements.lean) → [DegreeShiftingUnramified/LocalLevels](../../HeckeAlgebras/DegreeShiftingUnramified/LocalLevels.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L101) at line 101
+## Statement of `tr_run`
 
-~~~lean
-theorem main2U_of (hg : GluingUnramified) (hp : PieceU) : Main2U := by
-~~~
+In this directory, [LocalGlobalUnramified.Hypotheses](Hypotheses.lean#L230) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L20) at line 20
+- $( \rho : \forall i , \mathsf{Rep} \thinspace 2 \thinspace ( c \thinspace i ) . T . R )$
 
-~~~lean
-theorem th2U (hds : DegreeShiftingUniformUnramified) : DerivedPatching.U.WeightZeroLiftingTheorem := U.localGlobalCompatibility_of_degreeShifting main2U hds (ModularityOverCMFields.resOfU ModularityOver…
-~~~
+$$
+( \mathsf{hT} : \forall i , \mathsf{PieceType}_{2} \thinspace D \thinspace \rho b \thinspace w_{0} \thinspace X \thinspace ( c \thinspace i ) . T \thinspace ( c \thinspace i ) . \mathsf{ev} \thinspace ( \rho \thinspace i ) )
+$$
+
+- $\lbrace g : G \rbrace$
+
+- $( \mathsf{hg} : g \in \mathsf{Gal} \thinspace F )$
+
+The conclusion is
+
+$$
+\exists x : D . T_{0} , \forall i , ( \rho \thinspace i \thinspace g ) . \mathsf{val} . \mathsf{trace} = ( c \thinspace i ) . \mathsf{ev} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tr_run
+    (ρ : ∀ i, Rep 2 (c i).T.R)
+    (hT : ∀ i, PieceType₂ D ρb w₀ X (c i).T (c i).ev (ρ i))
+    {g : G}
+    (hg : g ∈ Gal F) :
+    ∃ x : D.T₀, ∀ i, (ρ i g).val.trace = (c i).ev x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["Hypotheses"]
+    m2["ThirdPlace"]
+    m3["FrobeniusDensity"]
+    m4["Main"]
+    m5["Gluing"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalGlobalUnramified.Statements](Statements.lean) · [LocalGlobalUnramified.Hypotheses](Hypotheses.lean) · [LocalGlobalUnramified.ThirdPlace](ThirdPlace.lean) · [LocalGlobalTorsion.FrobeniusDensity](../LocalGlobalTorsion/FrobeniusDensity.lean) · [LocalGlobalUnramified.Main](Main.lean) · [LocalGlobalUnramified.Gluing](Gluing.lean)
 
 ## Files here
 
@@ -67,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [LocalGlobalUnramified/Main](Main.lean) → [LiftingOverCMFields/Main](../../Assembly/LiftingOverCMFields/Main.lean) |
 | TraceComparisonCM | 1 | [LocalGlobalUnramified/Statements](Statements.lean) → [TraceComparisonCM/CongruencePolynomials](../TraceComparisonCM/CongruencePolynomials.lean) |
 | UnramifiedLiftingCM | 1 | [LocalGlobalUnramified/Statements](Statements.lean) → [UnramifiedLiftingCM/LocalGlobalCompatibility](../UnramifiedLiftingCM/LocalGlobalCompatibility.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

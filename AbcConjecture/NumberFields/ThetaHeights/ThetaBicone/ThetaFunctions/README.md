@@ -16,17 +16,44 @@ One exit from this directory is [FourierSeriesUnique](FourierSeriesUnique.lean),
 
 [ThetaFunctions/FourierSeriesUnique](FourierSeriesUnique.lean) → [Torus/BiconeFourierCoefficients](../../Torus/BiconeFourierCoefficients.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FourierSeriesUnique.lean](FourierSeriesUnique.lean#L28) at line 28
+## Statement of `cast_one`
 
-~~~lean
-public theorem torusSeriesUnique_holds : TorusSeriesUnique := by
-~~~
+In this directory, [ThetaFunctions.CommonFactorLinearPart](CommonFactorLinearPart.lean#L42) gives the following lemma. Section variables and instances remain in scope.
 
-From [InjectiveOfLevelTwo.lean](InjectiveOfLevelTwo.lean#L130) at line 130
+The conclusion is
 
-~~~lean
-public theorem thetaMapInjectiveOfLevelTwo_holds : ThetaMapInjectiveOfLevelTwo := by
-~~~
+$$
+( 1 : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace g ) \thinspace ( \mathsf{Fin} \thinspace g ) \thinspace \mathbb{Z} ) . \mathsf{map} \thinspace ( \mathsf{Int} . \mathsf{cast} : \mathbb{Z} \to \mathbb{C} ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma cast_one :
+    (1 : Matrix (Fin g) (Fin g) ℤ).map (Int.cast : ℤ → ℂ) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MinkowskiFinite<br/>OrderLemma"]
+    m1["CommonFactorLinearPart"]
+    m2["NowhereZeroQuasiPeriodic"]
+    m3["SiegelActionIdentity"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SmoothThetaFamily.MinkowskiFiniteOrderLemma](../../SmoothThetaFamily/MinkowskiFiniteOrderLemma.lean) · [ThetaFunctions.CommonFactorLinearPart](CommonFactorLinearPart.lean) · [SmoothThetaFamily.NowhereZeroQuasiPeriodic](../../SmoothThetaFamily/NowhereZeroQuasiPeriodic.lean) · [SmoothThetaFamily.SiegelActionIdentity](../../SmoothThetaFamily/SiegelActionIdentity.lean) · [Presentations.Main](../../FaltingsThetaComparison/Presentations/Main.lean)
 
 ## Files here
 
@@ -62,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FaltingsThetaComparison | 6 | [ThetaFunctions/CommonFactorLinearPart](CommonFactorLinearPart.lean) → [Presentations/Main](../../FaltingsThetaComparison/Presentations/Main.lean) |
 | Torus | 3 | [ThetaFunctions/FourierSeriesUnique](FourierSeriesUnique.lean) → [Torus/BiconeFourierCoefficients](../../Torus/BiconeFourierCoefficients.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

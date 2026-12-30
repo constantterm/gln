@@ -16,17 +16,52 @@ One exit from this directory is [ClosedAndOpen](ClosedAndOpen.lean), imported by
 
 [PeriodModules/ClosedAndOpen](ClosedAndOpen.lean) → [BreakCriterion/ElementarySymmetric](../../../../ArtinConjecture/GaloisFields/PadicHodgeTheory/BreakCriterion/ElementarySymmetric.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ClosedAndOpen.lean](ClosedAndOpen.lean#L600) at line 600
+## Statement of `galois_mem_Kq`
 
-~~~lean
-theorem xK3 (p : ℕ) [Fact p.Prime] (h1 : PerOp p) (h2 : AdicFamilyPadicContinuity p) : PeriodOrderBoundNearDiagonal p := by
-~~~
+In this directory, [PeriodModules.Statements](Statements.lean#L440) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L19) at line 19
+- $( f : \mathbb{N} )$
 
-~~~lean
-structure Rp {A : Type} [CommRing A] {ι : Type} [Fintype ι] [DecidableEq ι] (H : Subgroup (Γ p))
-~~~
+- $( g : \Gamma \thinspace p )$
+
+The conclusion is
+
+$$
+\forall x \in \mathsf{Kq} \thinspace p \thinspace f , \sigma F \thinspace g \thinspace x \in \mathsf{Kq} \thinspace p \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem galois_mem_Kq
+    (f : ℕ)
+    (g : Γ p) :
+    ∀ x ∈ Kq p f, σF g x ∈ Kq p f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Statements"]
+    m2["UnramifiedDescent"]
+    m3["FrobeniusMax<br/>ToCrystalline"]
+    m4["ClosedAndOpen"]
+    m5["CoefficientExtension"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PeriodModules.Defs](Defs.lean) · [PeriodModules.Statements](Statements.lean) · [AdmissibleRepresentations.UnramifiedDescent](../../../../Functoriality/SmallRank/PadicHodgeTheory/AdmissibleRepresentations/UnramifiedDescent.lean) · [PeriodRings.FrobeniusMaxToCrystalline](../../../../Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/FrobeniusMaxToCrystalline.lean) · [PeriodModules.ClosedAndOpen](ClosedAndOpen.lean) · [PeriodModules.CoefficientExtension](CoefficientExtension.lean)
 
 ## Files here
 
@@ -69,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DiagonalPoints | 9 | [PeriodModules/ClosedAndOpen](ClosedAndOpen.lean) → [DiagonalPoints/CoboundaryLattice](../DiagonalPoints/CoboundaryLattice.lean) |
 | SemistableBase | 8 | [PeriodModules/BlockDiagonal](BlockDiagonal.lean) → [SemistableBase/Main](../SemistableBase/Main.lean) |
 | Families | 6 | [PeriodModules/CoefficientDescent](CoefficientDescent.lean) → [WeightChange/DiscDensity](../../Families/WeightChange/DiscDensity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

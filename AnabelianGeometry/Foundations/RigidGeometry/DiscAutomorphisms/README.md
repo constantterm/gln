@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CurveMo
 
 [DiscAutomorphisms/Main](Main.lean) → [CurveModels/Part13](../../Assembly/CurveModels/Part13.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `exists_embedding_eq_coeff_expansion`
 
-~~~lean
-theorem U5_of_u (hL1 : L1) (hN4 : N4) (hu : U5u) : U5 := U5_of_parts (existsSemilinearSubstitution_isAwayFromConstantTerms hL1) substitution_preserves_subrings (U5s_of hN4) hu
-~~~
+In this directory, [DiscAutomorphisms.TruncatedExpansion](TruncatedExpansion.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L51) at line 51
+- $( a : F )$
 
-~~~lean
-theorem disc_automorphisms_of_existsSubstitutionExtension (hab : ExistsSubstitutionExtension) (hc : O6c) (hd : O6d) (he : O6e) (hf : O6f) : O6 := by
-~~~
+- $( i : \mathsf{Fin} \thinspace ( r + 1 ) )$
+
+- $( n : \mathbb{Z} )$
+
+The conclusion is
+
+$$
+\exists d : \Omega , b . j \thinspace d = C . \mathsf{co} \thinspace ( X . \mathsf{ex} \thinspace a ) \thinspace i \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_embedding_eq_coeff_expansion
+    (a : F)
+    (i : Fin (r + 1))
+    (n : ℤ) :
+    ∃ d : Ω, b.j d = C.co (X.ex a) i n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ParameterImage"]
+    m1["TruncatedExpansion"]
+    m2["CoefficientShift"]
+    m3["ExpansionCompatibility"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[DiscAutomorphisms.ParameterImage](ParameterImage.lean) · [DiscAutomorphisms.TruncatedExpansion](TruncatedExpansion.lean) · [DiscAutomorphisms.CoefficientShift](CoefficientShift.lean) · [DiscAutomorphisms.ExpansionCompatibility](ExpansionCompatibility.lean)
 
 ## Files here
 
@@ -73,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SubstitutionOnClasses | 2 | [DiscAutomorphisms/Statement](Statement.lean) → [SubstitutionOnClasses/InducedMap](../SubstitutionOnClasses/InducedMap.lean) |
 | SubstitutionOnTerms | 2 | [DiscAutomorphisms/PolePreservation](PolePreservation.lean) → [SubstitutionOnTerms/EvaluationComposition](../SubstitutionOnTerms/EvaluationComposition.lean) |
 | Assembly | 1 | [DiscAutomorphisms/Main](Main.lean) → [CurveModels/Part13](../../Assembly/CurveModels/Part13.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

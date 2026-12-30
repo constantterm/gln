@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [Curves/ExactForm
 
 [WiebeTheorem/Main](Main.lean) → [ExactForms/TruncatedDeterminant](../../Curves/ExactForms/TruncatedDeterminant.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L45) at line 45
+## Statement of `wiebeDetNeZero_holds`
 
-~~~lean
-theorem wiebeDetNeZero_holds : WiebeDetNeZero := by
-~~~
+In this directory, [WiebeTheorem.Main](Main.lean#L45) gives the following theorem. Section variables and instances remain in scope.
 
-From [Determinant.lean](Determinant.lean#L48) at line 48
+The conclusion is
 
-~~~lean
-theorem det_eq_of_sub_koszul (T T0 : Matrix (Fin n) (Fin n) Q) (x : Fin n → Q)
-~~~
+$$
+\mathsf{WiebeDetNeZero}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wiebeDetNeZero_holds :
+    WiebeDetNeZero
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Determinant"]
+    m1["WiebeTheorem.Main"]
+    m2["KoszulSyzygies"]
+    m3["Statements"]
+    m4["TruncatedDeterminant"]
+    m5["ThetaSetProper.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[WiebeTheorem.Determinant](Determinant.lean) · [WiebeTheorem.Main](Main.lean) · [WiebeTheorem.KoszulSyzygies](KoszulSyzygies.lean) · [ThetaSetProper.Statements](../../Curves/ThetaSetProper/Statements.lean) · [ExactForms.TruncatedDeterminant](../../Curves/ExactForms/TruncatedDeterminant.lean) · [ThetaSetProper.Main](../../Curves/ThetaSetProper/Main.lean)
 
 ## Files here
 
@@ -54,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Curves | 2 | [WiebeTheorem/Main](Main.lean) → [ExactForms/TruncatedDeterminant](../../Curves/ExactForms/TruncatedDeterminant.lean) |
 | MonomialIdeals | 2 | [WiebeTheorem/Determinant](Determinant.lean) → [MonomialIdeals/Main](../MonomialIdeals/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

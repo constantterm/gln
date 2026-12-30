@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [MaximalLeafSemisimplicity/Main](Main.lean) → [UniformWeights/MarkedGroups](../MarkedGroups.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `ab_inv_of_mem`
 
-~~~lean
-theorem liftMaximalLeafCycleJetsSemisimple_holds : LiftMaximalLeafCycleJetsSemisimple p := by
-~~~
+In this directory, [MaximalLeafSemisimplicity.FunctionalVanishing](FunctionalVanishing.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AnnihilatingProducts.lean](AnnihilatingProducts.lean#L43) at line 43
+- $\lbrace x : X . F \rbrace$
 
-~~~lean
-theorem exists_submodule_of_eigenfunctions {ι P Y : Type} [AddCommGroup P] [Module ℂ_[p] P] (Θ : Module.End ℂ_[p] P)
-~~~
+- $( \mathsf{hx} : x \in M . V )$
+
+The conclusion is
+
+$$
+M . \mathsf{ab} \thinspace x^{-1} = - M . \mathsf{ab} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ab_inv_of_mem
+    {x : X.F}
+    (hx : x ∈ M.V) :
+    M.ab x⁻¹ = - M.ab x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Span"]
+    m1["FunctionalVanishing"]
+    m2["Derivation"]
+    m3["JetFunctionals"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[MaximalLeafSemisimplicity.Span](Span.lean) · [MaximalLeafSemisimplicity.FunctionalVanishing](FunctionalVanishing.lean) · [SemisimpleJets.Derivation](../../MetabelianJets/SenOperatorWeights/SemisimpleJets/Derivation.lean) · [MaximalLeafSemisimplicity.JetFunctionals](JetFunctionals.lean)
 
 ## Files here
 
@@ -62,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MarkedGroups.lean | 1 | [MaximalLeafSemisimplicity/Main](Main.lean) → [UniformWeights/MarkedGroups](../MarkedGroups.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

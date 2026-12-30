@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [TraceFormula/Twi
 
 [HasseNorm/Main](Main.lean) → [TwistedNorms/HasseNormTheorem](../../../../AutomorphicForms/GeneralLinear/NumberFields/TraceFormula/TwistedNorms/HasseNormTheorem.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L46) at line 46
+## Statement of `exists_norm`
 
-~~~lean
-theorem isNorm_away : IsNorm K (Away S) b ↔ ∀ v ∉ S, IsNormAt K v b := by
-~~~
+In this directory, [HasseNorm.Main](Main.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalNorms.lean](LocalNorms.lean#L129) at line 129
+- $[ \mathsf{IsCyclic} \thinspace \mathsf{Gal} ( K / F ) ]$
 
-~~~lean
-theorem isNorm (d : (deg K v : ℤ) ∣ ord v b) : IsNormAt K v b := by
-~~~
+- $( h : \forall v , \mathsf{IsNormAt} \thinspace K \thinspace v \thinspace b )$
+
+The conclusion is
+
+$$
+\exists x : K , \mathsf{Algebra} . \mathsf{norm} \thinspace F \thinspace x = b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_norm
+    [IsCyclic Gal(K/F)]
+    (h : ∀ v, IsNormAt K v b) :
+    ∃ x : K, Algebra.norm F x = b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalNorms"]
+    m1["Main"]
+    m2["AdelesAwayFromPrimes"]
+    m3["HasseNormTheorem"]
+    m4["SplittingFields"]
+    m5["HilbertNinety"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[HasseNorm.LocalNorms](LocalNorms.lean) · [HasseNorm.Main](Main.lean) · [ArithmeticGroups.AdelesAwayFromPrimes](../AdelesAwayFromPrimes.lean) · [HasseSchilling.HasseNormTheorem](../../../SteinbergRankThree/ArithmeticGroup/HasseSchilling/HasseNormTheorem.lean) · [HasseNorm.SplittingFields](SplittingFields.lean) · [HasseNorm.HilbertNinety](HilbertNinety.lean)
 
 ## Files here
 
@@ -67,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 1 | [HasseNorm/Main](Main.lean) → [TwistedNorms/HasseNormTheorem](../../../../AutomorphicForms/GeneralLinear/NumberFields/TraceFormula/TwistedNorms/HasseNormTheorem.lean) |
 | HasseSchilling.lean | 1 | [HasseNorm/CyclicAlgebras](CyclicAlgebras.lean) → [ArithmeticGroups/HasseSchilling](../HasseSchilling.lean) |
 | MaximalSubfields.lean | 1 | [HasseNorm/CyclicAlgebras](CyclicAlgebras.lean) → [ArithmeticGroups/MaximalSubfields](../MaximalSubfields.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [WeightSpan](WeightSpan.lean), imported by [Mark
 
 [GenusZero/WeightSpan](WeightSpan.lean) → [HodgeTateWeights/Main](../../MarkedGroups/HodgeTateWeights/Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WeightSpan.lean](WeightSpan.lean#L120) at line 120
+## Statement of `rep_mul_rep_inv_eq_one`
 
-~~~lean
-theorem ZW1_of_DC_HA : StableNormalLevels → LayerCohomologyBasis → WeightsFromOperators := by
-~~~
+In this directory, [GenusZero.ScalarCommutant](ScalarCommutant.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExactnessDefs.lean](ExactnessDefs.lean#L9) at line 9
+- $( q )$
 
-~~~lean
-def IsExactOverFractionField {A b S T : Type} [CommRing A] [Fintype b] (U : S → b → A) (F : T → b → A) : Prop := ∀ x, (∀ t, F t ⬝ᵥ x = 0) → ∃ s : A, s ≠ 0 ∧ s • x ∈ Submodule.span A (Set.range U)
-~~~
+The conclusion is
+
+$$
+\rho \thinspace q \cdot \rho \thinspace q^{-1} = 1 \land \rho \thinspace q^{-1} \cdot \rho \thinspace q = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rep_mul_rep_inv_eq_one
+    (q) :
+    ρ q * ρ q⁻¹ = 1 ∧ ρ q⁻¹ * ρ q = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExactnessDefs"]
+    m1["ScalarCommutant"]
+    m2["FreeProPEvaluation"]
+    m3["DerivationExtension"]
+    m4["Saturation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[GenusZero.ExactnessDefs](ExactnessDefs.lean) · [GenusZero.ScalarCommutant](ScalarCommutant.lean) · [UnipotentFunctions.FreeProPEvaluation](../UnipotentFunctions/FreeProPEvaluation.lean) · [UnipotentFunctions.DerivationExtension](../UnipotentFunctions/DerivationExtension.lean) · [GenusZero.Saturation](Saturation.lean)
 
 ## Subdirectories
 
@@ -99,5 +129,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenusOneOnePuncture | 9 | [GenusZero/FramedElementsOpen](FramedElementsOpen.lean) → [Weights/TwoFrames](../GenusOneOnePuncture/Weights/TwoFrames.lean) |
 | OnePuncture | 8 | [Steps/Part06](Steps/Part06.lean) → [Assembly/Main](../OnePuncture/Assembly/Main.lean) |
 | VirtuallySolubleAction | 1 | [Steps/Part09](Steps/Part09.lean) → [LeafAction/Translation](../../VirtuallySolubleAction/Logarithms/LeafAction/Translation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

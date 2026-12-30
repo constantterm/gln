@@ -16,17 +16,51 @@ One exit from this directory is [Basic](Basic.lean), imported by [JetModuleSyste
 
 [BandMoments/Basic](Basic.lean) → [Parts/Part07](../../../../AbelianVarieties/PadicPeriodBound/JetModuleSystems/Parts/Part07.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L217) at line 217
+## Statement of `law_mapFiltration₂`
 
-~~~lean
-theorem allMom (hγ : IsBoundedBorelProfile p γ) (he : Unif e) {f : Ω → ℝ} (rx : Φ.Rep f (D.band γ e)) : HasAllMoments ν f :=
-~~~
+In this directory, [BandMoments.Basic](Basic.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Rotation.lean](Rotation.lean#L61) at line 61
+- $( x : M . F )$
 
-~~~lean
-theorem IsBoundedBorelProfile.exists_simpleFunc {γ : ℝ → ℝ≥0} (h : IsBoundedBorelProfile p γ) {m : Measure ℝ} [IsFiniteMeasure m]
-~~~
+Here $\mathbf{N1}$ denotes `FiniteLengthSystem`.
+
+The conclusion is
+
+$$
+( \mathbf{N1} . \mathsf{mapFiltration}_{2} \thinspace \varphi \thinspace h \varphi \thinspace x ) . \mathsf{law} = x . \mathsf{law}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem law_mapFiltration₂
+    (x : M.F) :
+    (FiniteLengthSystem.mapFiltration₂ φ hφ x).law = x.law
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Rotation"]
+    m1["Basic"]
+    m2["Calculus"]
+    m3["FlatLaws"]
+    m4["DigitBandVariance"]
+    m5["Part07"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[BandMoments.Rotation](Rotation.lean) · [BandMoments.Basic](Basic.lean) · [DefinableSubmodules.Calculus](../../Preliminaries/DefinableSubmodules/Calculus.lean) · [Filtrations.FlatLaws](../../Preliminaries/Filtrations/FlatLaws.lean) · [BandMoments.DigitBandVariance](DigitBandVariance.lean) · [Parts.Part07](../../../../AbelianVarieties/PadicPeriodBound/JetModuleSystems/Parts/Part07.lean)
 
 ## Files here
 
@@ -57,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | WittJets | 3 | [BandMoments/EvenMoments](EvenMoments.lean) → [DigitBandSums/SteinIdentity](../../WittJets/ExactJets/DigitBandSums/SteinIdentity.lean) |
 | AbelianVarieties | 1 | [BandMoments/Basic](Basic.lean) → [Parts/Part07](../../../../AbelianVarieties/PadicPeriodBound/JetModuleSystems/Parts/Part07.lean) |
 | BandLawByMoments.lean | 1 | [BandMoments/EvenMoments](EvenMoments.lean) → [JetTheory/BandLawByMoments](../BandLawByMoments.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/Verti
 
 [LocalEigenvalueBound/Main](Main.lean) → [VerticalStripBounds/FinitePlacesConclusion](../VerticalStripBounds/FinitePlacesConclusion.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L106) at line 106
+## Statement of `q_eq`
 
-~~~lean
-theorem ArtinGalois.FamilyConductorBounds.localEntirenessOfLocalBound_holds : ArtinGalois.FamilyConductorBounds.LocalEntirenessOfLocalBound := by
-~~~
+In this directory, [LocalEigenvalueBound.PlacesAbove](PlacesAbove.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SphericalSums.lean](SphericalSums.lean#L45) at line 45
+- $( v : \mathbf{N1} . \mathsf{Pl} \thinspace K )$
 
-~~~lean
-theorem sum_fam (hSubgroupTreeOfCharts : ArtinGalois.AutomorphicAnalyticInputs.Tree) (hM : ArtinGalois.LocalGlobalCompatibilityInputs.Main) {a : LocalCorrespondence.ArtinMapFamily} {ε : LocalCorresponde…
-~~~
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`, $\mathbf{N2}$ denotes `LocalCorrespondence`.
+
+The conclusion is
+
+$$
+( \mathbf{N2} . \mathsf{lf} \thinspace v ) . q = \mathsf{Ideal} . \mathsf{absNorm} \thinspace v . \mathsf{asIdeal}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem q_eq
+    (v : RamanujanSelberg.Pl K) :
+    (LocalCorrespondence.lf v).q = Ideal.absNorm v.asIdeal
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DistinctConstituents"]
+    m1["PlacesAbove"]
+    m2["Statement"]
+    m3["BaseChangeRank"]
+    m4["AssemblyWeakBaseChange"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[RankinSelberg.DistinctConstituents](../../Statements/RankinSelberg/DistinctConstituents.lean) · [LocalEigenvalueBound.PlacesAbove](PlacesAbove.lean) · [LocalEigenvalueBound.Statement](Statement.lean) · [LocalEigenvalueBound.BaseChangeRank](BaseChangeRank.lean) · [RankinSelberg.AssemblyWeakBaseChange](../../Statements/RankinSelberg/AssemblyWeakBaseChange.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ConductorTower | 1 | [LocalEigenvalueBound/SphericalSums](SphericalSums.lean) → [ConductorTower/TrivialRestriction](../ConductorTower/TrivialRestriction.lean) |
 | VerticalStripBounds | 1 | [LocalEigenvalueBound/Main](Main.lean) → [VerticalStripBounds/FinitePlacesConclusion](../VerticalStripBounds/FinitePlacesConclusion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

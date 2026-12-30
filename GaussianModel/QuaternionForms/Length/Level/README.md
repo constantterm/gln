@@ -16,17 +16,45 @@ One exit from this directory is [Theorems](Theorems.lean), imported by [Quaterni
 
 [Level/Theorems](Theorems.lean) → [Length/Theorems](../Theorems.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SmithForm.lean](SmithForm.lean#L164) at line 164
+## Statement of `lev_anti`
 
-~~~lean
-theorem saturated_of_share_le (h : share ⊤ Y ≤ Rk ⊤ Y) : Saturated Y := by
-~~~
+In this directory, [Level.FiniteModules](FiniteModules.lean#L59) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LengthDerivative.lean](LengthDerivative.lean#L237) at line 237
+- $( h : Y^{\prime} \le Y )$
 
-~~~lean
-theorem le_of_share_eq_zero [Module.FinitePresentation (𝒪 E)ᵐᵒᵖ (M ⧸ Y)] (h : share X Y = 0) : X ≤ Y :=
-~~~
+The conclusion is
+
+$$
+\mathsf{lev} \thinspace s \thinspace X \thinspace Y \le \mathsf{lev} \thinspace s \thinspace X \thinspace Y^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lev_anti
+    (h : Y' ≤ Y) :
+    lev s X Y ≤ lev s X Y'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Additivity"]
+    m1["FiniteModules"]
+    m2["Theorems"]
+    m3["LengthDerivative"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Level.Additivity](Additivity.lean) · [Level.FiniteModules](FiniteModules.lean) · [Packing.Theorems](../Packing/Theorems.lean) · [Level.LengthDerivative](LengthDerivative.lean)
 
 ## Files here
 
@@ -62,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | TheoremOfTheSquare | 1 | [Level/Theorems](Theorems.lean) → [PowerSeries/Division](../../TheoremOfTheSquare/PowerSeries/Division.lean) |
 | Theorems.lean | 1 | [Level/Theorems](Theorems.lean) → [Length/Theorems](../Theorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

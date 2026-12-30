@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [FontaineMazur/Mo
 
 [RandomBranchSample/Main](Main.lean) → [MonodromyGroup/Generator](../Generator.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L40) at line 40
+## Statement of `exists_lines`
 
-~~~lean
-theorem Algebraic.closable [IsThick 𝓠] (base : G.HasBaseCurve P) (hA : Algebraic P atTop 𝓠 A) :
-~~~
+In this directory, [RandomBranchSample.Amplification](Amplification.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L11) at line 11
+- $( h \varepsilon : 0 \lt \varepsilon )$
 
-~~~lean
-structure IsSample (σ t : ℝ) (y : ℝ → G.Sub) : Prop where
-~~~
+The conclusion is
+
+$$
+\exists m : \mathbb{N} , ( m : \mathbb{R} )^{-1} \le \varepsilon \land \mathsf{Nonempty} \thinspace ( \mathsf{Lines} \thinspace G \thinspace m )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_lines
+    (hε : 0 < ε) :
+    ∃ m : ℕ, (m : ℝ)⁻¹ ≤ ε ∧ Nonempty (Lines G m)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClosurePieces"]
+    m1["Amplification"]
+    m2["Span"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RandomBranchSample.ClosurePieces](ClosurePieces.lean) · [RandomBranchSample.Amplification](Amplification.lean) · [Subquotient.Span](../../Ground/Subquotient/Span.lean) · [RandomBranchSample.Main](Main.lean)
 
 ## Files here
 
@@ -66,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Branches | 1 | [RandomBranchSample/Defs](Defs.lean) → [Branches/Main](../Branches/Main.lean) |
 | Entropy | 1 | [RandomBranchSample/PolynomialGerms](PolynomialGerms.lean) → [Entropy/ShortPolynomialDetermination](../Entropy/ShortPolynomialDetermination.lean) |
 | Generator.lean | 1 | [RandomBranchSample/Main](Main.lean) → [MonodromyGroup/Generator](../Generator.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

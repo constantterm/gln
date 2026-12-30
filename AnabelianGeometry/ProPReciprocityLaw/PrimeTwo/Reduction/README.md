@@ -16,17 +16,46 @@ One exit from this directory is [ConjugatesAndProducts](ConjugatesAndProducts.le
 
 [Reduction/ConjugatesAndProducts](ConjugatesAndProducts.lean) → [HeckeTranslates/HeckeTranslatesByRotations](../HeckeTranslates/HeckeTranslatesByRotations.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConjugatesAndProducts.lean](ConjugatesAndProducts.lean#L104) at line 104
+## Statement of `goodReduction_iff_distSq`
 
-~~~lean
-theorem goodReductionOfConjugate [IsUltrametricDist K] (h₃ : ‖(3 : K)‖ = 1) : GoodReductionOfConjugate ι :=
-~~~
+In this directory, [Reduction.GoodReductionCriterion](GoodReductionCriterion.lean#L41) gives the following theorem. Section variables and instances remain in scope.
 
-From [LocallyIrreducibleParts.lean](LocallyIrreducibleParts.lean#L67) at line 67
+The conclusion is
 
-~~~lean
-theorem partsHaveGoodReduction : PartsHaveGoodReduction := by
-~~~
+$$
+\mathsf{GoodReduction} \thinspace \iota \thinspace \Omega \leftrightarrow \forall x , \mathsf{distSq} \thinspace \iota \thinspace \Omega \thinspace x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem goodReduction_iff_distSq :
+    GoodReduction ι Ω ↔ ∀ x, distSq ι Ω x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GoodReductionProperties"]
+    m1["GoodReductionCriterion"]
+    m2["FlatTropicalDistance"]
+    m3["Functoriality"]
+    m4["ConjugatesAndProducts"]
+    m5["GaussManinTransports"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Reduction.GoodReductionProperties](GoodReductionProperties.lean) · [Reduction.GoodReductionCriterion](GoodReductionCriterion.lean) · [Reduction.FlatTropicalDistance](FlatTropicalDistance.lean) · [Reduction.Functoriality](../../Reduction/Functoriality.lean) · [Reduction.ConjugatesAndProducts](ConjugatesAndProducts.lean) · [NearbyVarieties.GaussManinTransports](../ThetaFormalGroup/NearbyVarieties/GaussManinTransports.lean)
 
 ## Files here
 
@@ -66,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeckeTranslates | 4 | [Reduction/ConjugatesAndProducts](ConjugatesAndProducts.lean) → [HeckeTranslates/HeckeTranslatesByRotations](../HeckeTranslates/HeckeTranslatesByRotations.lean) |
 | PeriodBound | 1 | [Reduction/Defs](Defs.lean) → [PeriodBound/Statement](../PeriodBound/Statement.lean) |
 | ReciprocityAtEveryPrime | 1 | [Reduction/LocallyIrreducibleParts](LocallyIrreducibleParts.lean) → [Summands/GoodReduction](../../ReciprocityAtEveryPrime/Summands/GoodReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

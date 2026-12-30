@@ -16,11 +16,51 @@ One exit from this directory is [Basic](Basic.lean), imported by [PatchedComplex
 
 [NormalProPSubgroup/Basic](Basic.lean) → [ChartFiniteness/NormalProPSubgroup](../../PatchedComplexes/ChartFiniteness/NormalProPSubgroup.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L95) at line 95
+## Statement of `pow_pow_mem_cong`
 
-~~~lean
-theorem exists_normal_compactOpen_isProP {p : ℕ} [Fact p.Prime] {K : Type} [Field K] [NumberField K] {M : ℕ} {T : Set (Pl K)}
-~~~
+In this directory, [NormalProPSubgroup.Basic](Basic.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace a : \mathsf{GA} \thinspace K \thinspace N \rbrace$
+
+- $( h : a \in \mathsf{cong} \thinspace p \thinspace K \thinspace N )$
+
+- $( k : \mathbb{N} )$
+
+The conclusion is
+
+$$
+a^{( p^{k} )} \in \mathsf{cong} \thinspace ( p^{( k + 1 )} ) \thinspace K \thinspace N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pow_pow_mem_cong
+    {a : GA K N}
+    (h : a ∈ cong p K N)
+    (k : ℕ) :
+    a ^ (p ^ k) ∈ cong (p ^ (k + 1)) K N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Components"]
+    m1["Basic"]
+    m2["BlockDefs"]
+    m3["NormalProPSubgroup"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Local.Components](../../../AllFields/Complexes/OrdinaryChains/Local/Components.lean) · [NormalProPSubgroup.Basic](Basic.lean) · [ChartFiniteness.BlockDefs](../../PatchedComplexes/ChartFiniteness/BlockDefs.lean) · [ChartFiniteness.NormalProPSubgroup](../../PatchedComplexes/ChartFiniteness/NormalProPSubgroup.lean)
 
 ## Files here
 
@@ -46,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PatchedComplexes | 1 | [NormalProPSubgroup/Basic](Basic.lean) → [ChartFiniteness/NormalProPSubgroup](../../PatchedComplexes/ChartFiniteness/NormalProPSubgroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [Diagonal](Diagonal.lean), imported by [Automorp
 
 [LinearForm/Diagonal](Diagonal.lean) → [TrivialZeros/GreenLemma](../../Automorphy/TrivialZeros/GreenLemma.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Diagonal.lean](Diagonal.lean#L184) at line 184
+## Statement of `map_tw`
 
-~~~lean
-theorem exists_map (m' : Maps E R' d) (f : R →+* R') [IsLocalHom f] : ∃ φ : Two E R →+* Two E R',
-~~~
+In this directory, [LinearForm.Diagonal](Diagonal.lean#L121) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L67) at line 67
+The conclusion is
 
-~~~lean
-theorem HasBdry.cont (h : HasBdry F P ρ S Z θ) (hz : (z : K) = p) (hω : Eig F P ρ S Z (P.ctr ρ z) 1 ω) (sc : IsScal C F S P.s b ι l c (P.hiIn Λ))
-~~~
+$$
+( \mathsf{diagonalIdeal} \thinspace E \thinspace R ) . \mathsf{map} \thinspace ( \mathsf{tw} \thinspace R \thinspace d ) = \mathsf{diagonalIdeal} \thinspace E \thinspace R
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem map_tw :
+    (diagonalIdeal E R).map (tw R d) = diagonalIdeal E R
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TwoVariableDefs"]
+    m1["Diagonal"]
+    m2["PointsAndMoments"]
+    m3["Maps"]
+    m4["GreenLemma"]
+    m5["Rules"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LinearForm.TwoVariableDefs](TwoVariableDefs.lean) · [LinearForm.Diagonal](Diagonal.lean) · [Monodromy.PointsAndMoments](../../../Monodromy/PointsAndMoments.lean) · [BoundaryRing.Maps](../../../../SolubleLayers/LinearMethod/BoundaryRing/Maps.lean) · [TrivialZeros.GreenLemma](../../Automorphy/TrivialZeros/GreenLemma.lean) · [Continuation.Rules](../Continuation/Rules.lean)
 
 ## Files here
 
@@ -65,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Automorphy | 6 | [LinearForm/Diagonal](Diagonal.lean) → [TrivialZeros/GreenLemma](../../Automorphy/TrivialZeros/GreenLemma.lean) |
 | Companions | 2 | [LinearForm/Main](Main.lean) → [Rationality/FormContinuation](../../Companions/Rationality/FormContinuation.lean) |
 | Continuation | 2 | [LinearForm/Diagonal](Diagonal.lean) → [Continuation/Rules](../Continuation/Rules.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

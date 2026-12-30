@@ -16,17 +16,52 @@ One exit from this directory is [AdelicMatrices](AdelicMatrices.lean), imported 
 
 [PrincipalSeries/AdelicMatrices](AdelicMatrices.lean) → [CharacteristicZeroChains/BaseChange](../../../AllFieldsProofs/HomologicalAlgebra/CharacteristicZeroChains/BaseChange.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AdelicMatrices.lean](AdelicMatrices.lean#L180) at line 180
+## Statement of `tri_iff`
 
-~~~lean
-theorem hecke_eq {M : Type} [AddCommGroup M] (i : Fin N) {f : GA K N → M}
-~~~
+In this directory, [PrincipalSeries.AdelicMatrices](AdelicMatrices.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ToOrdinaryChains.lean](ToOrdinaryChains.lean#L24) at line 24
+- $\lbrace b : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace F \rbrace$
 
-~~~lean
-theorem exists_bridge {S : Finset (Pl K)} {δ : Fin N → (Af K)ˣ →* Rˣ} (hδ : IsChar p (S : Set (Pl K)) δ) :
-~~~
+- $\lbrace t \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{Tri} \thinspace b \thinspace t \leftrightarrow \forall i \thinspace j , j \le i \to b . \mathsf{val} \thinspace i \thinspace j = ( \mathsf{Loc} . \mathsf{diag} \thinspace t ) . \mathsf{val} \thinspace i \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tri_iff
+    {b : GL (Fin N) F}
+    {t} :
+    Tri b t ↔ ∀ i j, j ≤ i → b.val i j = (Loc.diag t).val i j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FlagsLatticesDefs"]
+    m1["AdelicMatrices"]
+    m2["Defs"]
+    m3["Completions"]
+    m4["ModelComparison"]
+    m5["BaseChange"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Induction.FlagsLatticesDefs](../Induction/FlagsLatticesDefs.lean) · [PrincipalSeries.AdelicMatrices](AdelicMatrices.lean) · [OrdinaryChains.Defs](../../Complexes/OrdinaryChains/Defs.lean) · [IwahoriLevel.Completions](../../IwahoriLevel/Completions.lean) · [PrincipalSeries.ModelComparison](ModelComparison.lean) · [CharacteristicZeroChains.BaseChange](../../../AllFieldsProofs/HomologicalAlgebra/CharacteristicZeroChains/BaseChange.lean)
 
 ## Files here
 
@@ -59,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryField | 2 | [PrincipalSeries/ModelComparison](ModelComparison.lean) → [CuspForms/LatticeRankDefs](../../EveryField/PatchedComplexes/CuspForms/LatticeRankDefs.lean) |
 | ConstantLimitField.lean | 1 | [PrincipalSeries/ToOrdinaryChains](ToOrdinaryChains.lean) → [Assembly/ConstantLimitField](../ConstantLimitField.lean) |
 | Lifts | 1 | [PrincipalSeries/ModelComparison](ModelComparison.lean) → [PrincipalSeries/Defs](../../Lifts/PrincipalSeries/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

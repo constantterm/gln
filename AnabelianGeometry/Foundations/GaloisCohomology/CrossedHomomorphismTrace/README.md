@@ -16,17 +16,42 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/Lefsc
 
 [CrossedHomomorphismTrace/Main](Main.lean) → [LefschetzRationality/FromTowerAndCount](../../LFunctions/LefschetzRationality/FromTowerAndCount.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `crossedHomEnd_one`
 
-~~~lean
-theorem equivariantTraceFormula_holds : EquivariantTraceFormula := by
-~~~
+In this directory, [CrossedHomomorphismTrace.GroupAction](GroupAction.lean#L75) gives the following theorem. Section variables and instances remain in scope.
 
-From [TraceRelation.lean](TraceRelation.lean#L95) at line 95
+The conclusion is
 
-~~~lean
-theorem exists_matrix_trace_eq_cohomologyQuotientEnd [Module.Free O (Z1 ρ)] [Module.Finite O (Z1 ρ)] :
-~~~
+$$
+\mathsf{crossedHomEnd} \thinspace \mathsf{hAlg} \thinspace \mathsf{act} \thinspace \rho \thinspace \Psi \thinspace \mathsf{hcomp} \thinspace \mathsf{hconj} \thinspace 1 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem crossedHomEnd_one :
+    crossedHomEnd hAlg act ρ Ψ hcomp hconj 1 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InducedEndomorphism"]
+    m1["GroupAction"]
+    m2["QuotientByCoboundaries"]
+    m3["TraceRelation"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[CrossedHomomorphismTrace.InducedEndomorphism](InducedEndomorphism.lean) · [CrossedHomomorphismTrace.GroupAction](GroupAction.lean) · [CrossedHomomorphismTrace.QuotientByCoboundaries](QuotientByCoboundaries.lean) · [CrossedHomomorphismTrace.TraceRelation](TraceRelation.lean)
 
 ## Files here
 
@@ -60,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LFunctions | 1 | [CrossedHomomorphismTrace/Main](Main.lean) → [LefschetzRationality/FromTowerAndCount](../../LFunctions/LefschetzRationality/FromTowerAndCount.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

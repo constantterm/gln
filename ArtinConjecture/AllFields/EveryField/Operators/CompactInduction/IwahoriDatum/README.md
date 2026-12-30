@@ -16,17 +16,42 @@ One exit from this directory is [Main](Main.lean), imported by [Operators/Compac
 
 [IwahoriDatum/Main](Main.lean) → [CompactInduction/ParabolicIwahoriDatum](../ParabolicIwahoriDatum.lean) → … 12 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L101) at line 101
+## Statement of `mem_max`
 
-~~~lean
-theorem main (X : Side p K) (fin : T.Finite) (le : B.V ⊆ T) {J : Subgroup (GA K M)} (co : IsCompactOpenSubgroupAt B.V J) (int : J ≤ cong 1 K M)
-~~~
+In this directory, [IwahoriDatum.BlockDecomposition](BlockDecomposition.lean#L25) gives the following theorem. Section variables and instances remain in scope.
 
-From [BlockDecomposition.lean](BlockDecomposition.lean#L166) at line 166
+The conclusion is
 
-~~~lean
-theorem tri (X : Side p K) (fin : T.Finite) (le : B.V ⊆ T) : ∃ s, B.IsTri X (part T (Cx.diag t)) 1 s := by
-~~~
+$$
+\mathsf{part} \thinspace T \thinspace a \in \mathsf{cong} \thinspace 1 \thinspace K \thinspace N \leftrightarrow \mathsf{IntOn} \thinspace T \thinspace a \land \mathsf{IntOn} \thinspace T \thinspace a^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_max :
+    part T a ∈ cong 1 K N ↔ IntOn T a ∧ IntOn T a⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ParabolicGroup"]
+    m1["BlockDecomposition"]
+    m2["IwahoriDecomposition"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ParabolicInduction.ParabolicGroup](../../../PatchedComplexes/ParabolicInduction/ParabolicGroup.lean) · [IwahoriDatum.BlockDecomposition](BlockDecomposition.lean) · [HidaTheory.IwahoriDecomposition](../../EulerCycles/HidaTheory/IwahoriDecomposition.lean) · [IwahoriDatum.Main](Main.lean)
 
 ## Files here
 
@@ -54,5 +79,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ParabolicIwahoriDatum.lean | 1 | [IwahoriDatum/Main](Main.lean) → [CompactInduction/ParabolicIwahoriDatum](../ParabolicIwahoriDatum.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

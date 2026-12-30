@@ -16,17 +16,57 @@ One exit from this directory is [Hypotheses](Hypotheses.lean), imported by [Cros
 
 [TowerBranchPoint/Hypotheses](Hypotheses.lean) → [BranchedTower/Existence](../WeakMarkings/CrossedProducts/BranchedTower/Existence.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Hypotheses.lean](Hypotheses.lean#L22) at line 22
+## Statement of `mem_conjugateSubgroup_iff_atEveryPrime`
 
-~~~lean
-theorem visibleClassFromTower_holds₃_atEveryPrime : VisibleClassFromTowerAtEveryPrime p := LevelTower.visibleClassFromTower_of_genusZeroTower_atEveryPrime p (l0_parts_atEveryPrime p).towerOfLevels_hypot…
-~~~
+In this subtree, [TowerEnlargement.ConjugateCuspidalPlace](TowerEnlargement/ConjugateCuspidalPlace.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CuspClasses/CuspClassLemmas.lean](CuspClasses/CuspClassLemmas.lean#L62) at line 62
+- $( f : X . F )$
 
-~~~lean
-theorem ab_cyc_atEveryPrime {X : CtxAtEveryPrime p} (M : ModAtEveryPrime X) {y d : X.F} (hy : y ∈ M.V) (h0 : M.ab y = 0) (hd : d ∈ Cyc y) :
-~~~
+- $( W : \mathsf{Subgroup} \thinspace X . F )$
+
+- $( v : X . F )$
+
+Here $\mathbf{N1}$ denotes `conjComapSubgroupAtEveryPrime`.
+
+The conclusion is
+
+$$
+v \in \mathbf{N1} \thinspace f \thinspace W \leftrightarrow f \cdot v \cdot f^{-1} \in W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_conjugateSubgroup_iff_atEveryPrime
+    (f : X.F)
+    (W : Subgroup X.F)
+    (v : X.F) :
+    v ∈ conjComapSubgroupAtEveryPrime f W ↔ f * v * f⁻¹ ∈ W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Tower<br/>BranchPoint.TowerEnlargement.ConjugateCuspidalPlace"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.Tower<br/>BranchPoint.TowerEnlargement.ConjugateCuspidalPlace"]
+    m3["Level"]
+    m4["CrossedProducts.Notation"]
+    m5["NonsplitLocal<br/>Theorem.Notation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[TowerBranchPoint.Defs](Defs.lean) · [TowerEnlargement.ConjugateCuspidalPlace](TowerEnlargement/ConjugateCuspidalPlace.lean) · [TowerEnlargement.ConjugateCuspidalPlace](../../../AbsoluteGrothendieckConjecture/TowerBranchPoint/TowerEnlargement/ConjugateCuspidalPlace.lean) · [TowerEnlargement.Level](TowerEnlargement/Level.lean) · [CrossedProducts.Notation](../WeakMarkings/CrossedProducts/Notation.lean) · [NonsplitLocalTheorem.Notation](../NonsplitLocalTheorem/Notation.lean)
 
 ## Subdirectories
 
@@ -84,5 +124,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | WeakMarkings | 13 | [TowerBranchPoint/Hypotheses](Hypotheses.lean) → [BranchedTower/Existence](../WeakMarkings/CrossedProducts/BranchedTower/Existence.lean) |
 | GenusBound | 2 | [CuspClasses/CuspClassLemmas](CuspClasses/CuspClassLemmas.lean) → [WeightOneConstantTerms/Main](../GenusBound/WeightOneConstantTerms/Main.lean) |
 | ProPIsomorphisms | 1 | [TowerBranchPoint/BranchPointExistence](BranchPointExistence.lean) → [ProPIsomorphisms/HypothesesFromConverse](../ProPIsomorphisms/HypothesesFromConverse.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Weight/Points/Va
 
 [Ultraproduct/Main](Main.lean) → [Points/ValuedFieldChains](../../../AllRanks/Weight/Points/ValuedFieldChains.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L227) at line 227
+## Statement of `exists_eq`
 
-~~~lean
-@[simp] theorem coe_ofConsts [Countable ι] (c : ι → Const K) : (ofConsts U K (UltraPower.mk U c)).val = ulim U fun i => (c i : K) :=
-~~~
+In this directory, [Ultraproduct.Main](Main.lean#L89) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Field.lean](Field.lean#L180) at line 180
+- $( x : \mathsf{Ultra} \thinspace U \thinspace E )$
 
-~~~lean
-theorem lim_get (a : Fam U E) : lim a.get = of a := dite_eq_left a.tight
-~~~
+The conclusion is
+
+$$
+\exists a , \mathsf{Tight} \thinspace U \thinspace a \land \mathsf{ulim} \thinspace U \thinspace a = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eq
+    (x : Ultra U E) :
+    ∃ a, Tight U a ∧ ulim U a = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Field"]
+    m1["Main"]
+    m2["Ultrapower"]
+    m3["TightLimits"]
+    m4["Theorems"]
+    m5["ValuedFieldChains"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Ultraproduct.Field](Field.lean) · [Ultraproduct.Main](Main.lean) · [Series.Ultrapower](../../../Foundations/Laurent/Series/Ultrapower.lean) · [Basic.TightLimits](../Basic/TightLimits.lean) · [Ultraproduct.Theorems](Theorems.lean) · [Points.ValuedFieldChains](../../../AllRanks/Weight/Points/ValuedFieldChains.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Cover | 1 | [Ultraproduct/Theorems](Theorems.lean) → [ValuationExtension/Equicontinuity](../../Cover/ValuationExtension/Equicontinuity.lean) |
 | FormsAsCovers | 1 | [Ultraproduct/Main](Main.lean) → [Embedding/GaussNorm](../../../FormsAsCovers/ShtukaSquare/ThickPoint/Embedding/GaussNorm.lean) |
 | Rescaling | 1 | [Ultraproduct/Main](Main.lean) → [Rescaling/Main](../Rescaling/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

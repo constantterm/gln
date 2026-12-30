@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [ProPGrothendieck
 
 [ProfiniteSurfaceGroupLocalTheorem/Main](Main.lean) → [OpenImageReduction/SurfaceOpenSubgroups](../../ProPGrothendieckConjecture/OpenImageReduction/SurfaceOpenSubgroups.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L22) at line 22
+## Statement of `levels_statement_holds_atEveryPrime`
 
-~~~lean
-theorem instances_section_condition_atEveryPrime : CompleteCurvesSatisfyLocalHypothesesAtEveryPrime p (cS p) := ChainOfTowers.instances_of_converse_atEveryPrime p CurveGroupType.curveGroup_typeTheorem_h…
-~~~
+In this directory, [ProfiniteSurfaceGroupLocalTheorem.Main](Main.lean#L11) gives the following theorem. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L12) at line 12
+Here $\mathbf{N1}$ denotes `LevelsOfCompleteCurveGroupAtEveryPrime`.
 
-~~~lean
-def ProPLocalConverseAtEveryPrime (C : ExtensionCondition p) : Prop := 2 ≤ p → ∀ (Γ : Subgroup (padicAbsGaloisGroup p)) (E : Type) [Group E] [TopologicalSpace E] [IsTopologicalGroup E] [CompactSpace E] …
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem levels_statement_holds_atEveryPrime :
+    LevelsOfCompleteCurveGroupAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConverseAndInstances"]
+    m1["Main"]
+    m2["Levels"]
+    m3["ProPGroupOfCurve"]
+    m4["SurfaceOpenSubgroups"]
+    m5["LevelProPQuotients"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Assembly.ConverseAndInstances](Assembly/ConverseAndInstances.lean) · [ProfiniteSurfaceGroupLocalTheorem.Main](Main.lean) · [Assembly.Levels](Assembly/Levels.lean) · [Converse.ProPGroupOfCurve](Converse/ProPGroupOfCurve.lean) · [OpenImageReduction.SurfaceOpenSubgroups](../../ProPGrothendieckConjecture/OpenImageReduction/SurfaceOpenSubgroups.lean) · [ProSigmaSurfaceGroups.LevelProPQuotients](../../ProPGrothendieckConjecture/ProSigmaSurfaceGroups/LevelProPQuotients.lean)
 
 ## Subdirectories
 
@@ -64,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ProPGrothendieckConjecture | 2 | [ProfiniteSurfaceGroupLocalTheorem/Main](Main.lean) → [OpenImageReduction/SurfaceOpenSubgroups](../../ProPGrothendieckConjecture/OpenImageReduction/SurfaceOpenSubgroups.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

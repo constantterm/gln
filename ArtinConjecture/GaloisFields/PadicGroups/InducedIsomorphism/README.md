@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [InducedIsomorphism/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L5) at line 5
+## Statement of `shift_zero`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.InducedEmbeddingSmallness.aF2IsoOf2_holds : ArtinGalois.AutomorphicHeckeAnalysis.InducedEmbeddingSmallness.InducedEmbedsOfGlobalIdOfSmall := by
-~~~
+In this directory, [InducedIsomorphism.LocalEmbedding](LocalEmbedding.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IrreducibleInduced.lean](IrreducibleInduced.lean#L16) at line 16
+- $\lbrace l : \mathbf{N1} . \mathsf{Loc} \rbrace$
 
-~~~lean
-theorem good_of (hne : ParabolicInducedSpace β π z ≠ ⊥) (hirr : ∀ W ≤ ParabolicInducedSpace β π z, SymplecticTransfer.IsRightInvariantSpace W → W = ⊥ ∨ W = ParabolicInducedSpace β π z) :
-~~~
+- $( \varphi : l . \mathsf{Par} )$
+
+Here $\mathbf{N1}$ denotes `SymmetricPowerDeduction`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathsf{Loc} . \mathsf{shift} \thinspace 0 \thinspace \varphi = \varphi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem shift_zero
+    {l : SymmetricPowerDeduction.Loc}
+    (φ : l.Par) :
+    SymmetricPowerDeduction.Loc.shift 0 φ = φ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IrreducibleInduced"]
+    m1["LocalEmbedding"]
+    m2["Main"]
+    m3["Part01"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[InducedIsomorphism.IrreducibleInduced](IrreducibleInduced.lean) · [InducedIsomorphism.LocalEmbedding](LocalEmbedding.lean) · [InducedIsomorphism.Main](Main.lean) · [Assembly.Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SolubleLayers | 1 | [InducedIsomorphism/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
 | UnramifiedInduction | 1 | [InducedIsomorphism/IrreducibleInduced](IrreducibleInduced.lean) → [UnramifiedInduction/UnlinkedSegments](../UnramifiedInduction/UnlinkedSegments.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

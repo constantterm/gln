@@ -16,17 +16,50 @@ One exit from this directory is [Descent](Descent.lean), imported by [ThetaHeigh
 
 [BoundedIntegral/Descent](Descent.lean) → [ThetaRing/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Descent.lean](Descent.lean#L270) at line 270
+## Statement of `isIntegral_levelRoot`
 
-~~~lean
-theorem modularBoundedIntegral_of (h : ExactReduction) (g : ℕ) : ∃ M₀ : ℕ, ∀ M : ℕ, M₀ ≤ M → 0 < M → 4 ∣ M →
-~~~
+In this directory, [BoundedIntegral.Descent](Descent.lean#L154) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Complex.lean](Complex.lean#L472) at line 472
+- $\lbrace M : \mathbb{N} \rbrace$
 
-~~~lean
-theorem isIntegral_of_norm_le (h : ExactReduction) (g : ℕ) : ∃ M₀ : ℕ, ∀ M : ℕ, M₀ ≤ M → 0 < M → 4 ∣ M →
-~~~
+- $( \mathsf{hM} : 0 \lt M )$
+
+The conclusion is
+
+$$
+\mathsf{IsIntegral} \thinspace \mathbb{Q} \thinspace ( \mathsf{levelRoot} \thinspace M )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isIntegral_levelRoot
+    {M : ℕ}
+    (hM : 0 < M) :
+    IsIntegral ℚ (levelRoot M)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Complex"]
+    m1["Descent"]
+    m2["GoodLevel"]
+    m3["Rational"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[BoundedIntegral.Complex](Complex.lean) · [BoundedIntegral.Descent](Descent.lean) · [Level.GoodLevel](../../Level/GoodLevel.lean) · [ThetaRing.Rational](../Rational.lean) · [ThetaRing.Main](../Main.lean)
 
 ## Files here
 
@@ -55,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [BoundedIntegral/Descent](Descent.lean) → [ThetaRing/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

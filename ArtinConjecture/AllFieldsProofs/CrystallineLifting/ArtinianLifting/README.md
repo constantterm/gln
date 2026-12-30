@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [DeformationCompo
 
 [ArtinianLifting/Main](Main.lean) → [ComponentExistence/ArtinianLift](../../DeformationComponents/ComponentExistence/ArtinianLift.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L110) at line 110
+## Statement of `integersComparisonHom₂_ofI`
 
-~~~lean
-theorem kisinRing_artLift {𝒦 : PField p} {m : PadicAbsoluteGaloisGroup₂ p → Fin (n + 1) → ℤ} {E : PField p} {k : DworkFamily.St.Fld}
-~~~
+In this directory, [ArtinianLifting.Main](Main.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LiftingPointsKey.lean](LiftingPointsKey.lean#L15) at line 15
+$$
+( o : \mathsf{IntegerSubring}_{2} \thinspace E )
+$$
 
-~~~lean
-theorem exists_artinian_lift_ringHom {E : LocalLiftingRing.Cf p} {R : LocalLiftingRing.CompleteNoetherianLocalAlgebra E} {ρ : Rep n R.R} {ρb : Rep n (kl p)} {k : Fld}
-~~~
+Here $\mathbf{N1}$ denotes `integersComparisonHom`.
+
+The conclusion is
+
+$$
+\mathbf{N1}_{2} \thinspace E \thinspace ( \mathsf{ofI} \thinspace o ) = o
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem integersComparisonHom₂_ofI
+    (o : IntegerSubring₂ E) :
+    integersComparisonHom₂ E (ofI o) = o
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LiftingPointsKey"]
+    m1["Main"]
+    m2["ComponentExistence"]
+    m3["LocalConditions<br/>Congruence"]
+    m4["ArtinianLift"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ArtinianLifting.LiftingPointsKey](LiftingPointsKey.lean) · [ArtinianLifting.Main](Main.lean) · [Statements.ComponentExistence](../../DeformationComponents/Statements/ComponentExistence.lean) · [CrystallinePotentialAutomorphy.LocalConditionsCongruence](../../../../Reciprocity/RegularWeight/GaloisRepresentations/CrystallinePotentialAutomorphy/LocalConditionsCongruence.lean) · [ComponentExistence.ArtinianLift](../../DeformationComponents/ComponentExistence/ArtinianLift.lean)
 
 ## Files here
 
@@ -54,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 1 | [ArtinianLifting/Main](Main.lean) → [ComponentExistence/ArtinianLift](../../DeformationComponents/ComponentExistence/ArtinianLift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

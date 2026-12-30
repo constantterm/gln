@@ -16,17 +16,47 @@ One exit from this directory is [CauchyTransform](CauchyTransform.lean), importe
 
 [Plane/CauchyTransform](CauchyTransform.lean) → [Curve/Corollaries](../Corollaries.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CauchyTransform.lean](CauchyTransform.lean#L26) at line 26
+## Statement of `dz_dzBar_eq_of_fderiv`
 
-~~~lean
-theorem cauchy_transform (h : ContDiff ℝ ∞ f) (hc : HasCompactSupport f) : ∃ v : ℂ → ℂ, ContDiff ℝ ∞ v ∧
-~~~
+In this directory, [Plane.Wirtinger](Wirtinger.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Residues.lean](Residues.lean#L182) at line 182
+- $( h : \forall v , \mathsf{fderiv} \thinspace \mathbb{R} \thinspace f \thinspace z \thinspace v = p \cdot v + q \cdot \mathsf{conj} \thinspace v )$
 
-~~~lean
-theorem planeResidue_deriv (hf : MeromorphicAt f c) : planeResidue (deriv f) c = 0 := by
-~~~
+The conclusion is
+
+$$
+\mathsf{dz} \thinspace f \thinspace z = p \land \mathsf{dzBar} \thinspace f \thinspace z = q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dz_dzBar_eq_of_fderiv
+    (h : ∀ v, fderiv ℝ f z v = p * v + q * conj v) :
+    dz f z = p ∧ dzBar f z = q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Wirtinger"]
+    m2["Laplacian"]
+    m3["DerivativeIntegrals"]
+    m4["Plane"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Curve.Defs](../Defs.lean) · [Plane.Wirtinger](Wirtinger.lean) · [Plane.Laplacian](Laplacian.lean) · [Plane.DerivativeIntegrals](DerivativeIntegrals.lean) · [Curve.Plane](../Plane.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Plane.lean | 12 | [Plane/DerivativeIntegrals](DerivativeIntegrals.lean) → [Curve/Plane](../Plane.lean) |
 | Corollaries.lean | 1 | [Plane/CauchyTransform](CauchyTransform.lean) → [Curve/Corollaries](../Corollaries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

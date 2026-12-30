@@ -16,11 +16,52 @@ One exit from this directory is [Statement](Statement.lean), imported by [Famili
 
 [RankConstancy/Statement](Statement.lean) → [EtaleAtSimplePoints/Main](../EtaleAtSimplePoints/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L10) at line 10
+## Statement of `transportVector_zero`
 
-~~~lean
-def Cx.hnz (C : Cx D c H) {L : Type} [Field L] (y : bT D c →+* L) (h : H) : Prop :=
-~~~
+In a related module on the import path, [FamilyThroughPoint.SimplicityFieldIsomorphism](../FamilyThroughPoint/SimplicityFieldIsomorphism.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace a \thinspace a^{\prime} : \mathbb{N} \rbrace$
+
+- $( h : a^{\prime} = a )$
+
+The conclusion is
+
+$$
+\mathsf{cv} \thinspace e \thinspace h \thinspace ( 0 : \mathsf{Fin} \thinspace a \to K ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem transportVector_zero
+    {a a' : ℕ}
+    (h : a' = a) :
+    cv e h (0 : Fin a → K) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["SimplicityField<br/>Isomorphism"]
+    m2["FinitenessAndEtale"]
+    m3["RankComparison"]
+    m4["Main"]
+    m5["RankComparisonAssembly"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[RankConstancy.Statement](Statement.lean) · [FamilyThroughPoint.SimplicityFieldIsomorphism](../FamilyThroughPoint/SimplicityFieldIsomorphism.lean) · [EtaleLocalStructure.FinitenessAndEtale](../../Statements/EtaleLocalStructure/FinitenessAndEtale.lean) · [FamilyThroughBasePoint.RankComparison](../../Statements/FamilyThroughBasePoint/RankComparison.lean) · [EtaleAtSimplePoints.Main](../EtaleAtSimplePoints/Main.lean) · [FamilyThroughPoint.RankComparisonAssembly](../FamilyThroughPoint/RankComparisonAssembly.lean)
 
 ## Files here
 
@@ -47,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FamilyThroughPoint | 3 | [RankConstancy/Statement](Statement.lean) → [FamilyThroughPoint/RankComparisonAssembly](../FamilyThroughPoint/RankComparisonAssembly.lean) |
 | EtaleAtSimplePoints | 2 | [RankConstancy/Statement](Statement.lean) → [EtaleAtSimplePoints/Main](../EtaleAtSimplePoints/Main.lean) |
 | SimplePoints | 1 | [RankConstancy/Statement](Statement.lean) → [SimplePoints/ExtensionOfVectors](../SimplePoints/ExtensionOfVectors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

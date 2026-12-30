@@ -16,17 +16,47 @@ One exit from this directory is [Homomorphisms](Homomorphisms.lean), imported by
 
 [LinearAlgebra/Homomorphisms](Homomorphisms.lean) → [Defs/TensorSubobjectAxioms](../Defs/TensorSubobjectAxioms.lean) → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [Homomorphisms.lean](Homomorphisms.lean#L181) at line 181
+## Statement of `le_iff`
 
-~~~lean
-@[simp] theorem comp_apply (ψ : Emb L' L'') : ψ.comp φ X = ψ (φ X) := rfl
-~~~
+In this directory, [LinearAlgebra.Homomorphisms](Homomorphisms.lean#L172) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Lattice.lean](Lattice.lean#L104) at line 104
+- $\lbrace X \thinspace Y : L . \mathsf{Sub} \thinspace \iota \rbrace$
 
-~~~lean
-theorem RankLattice.isModular : IsModularLattice α where
-~~~
+The conclusion is
+
+$$
+\varphi \thinspace X \le \varphi \thinspace Y \leftrightarrow X \le Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_iff
+    {X Y : L.Sub ι} :
+    φ X ≤ φ Y ↔ X ≤ Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Rank"]
+    m1["Homomorphisms"]
+    m2["TensorSubobjectAxioms"]
+    m3["Separating"]
+    m4["GeneratedClasses"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[LinearAlgebra.Rank](Rank.lean) · [LinearAlgebra.Homomorphisms](Homomorphisms.lean) · [Defs.TensorSubobjectAxioms](../Defs/TensorSubobjectAxioms.lean) · [HardSubspace.Separating](../../MaassForms/HardSubspace/Separating.lean) · [Classes.GeneratedClasses](../Classes/GeneratedClasses.lean)
 
 ## Files here
 
@@ -50,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Cube | 2 | [LinearAlgebra/Homomorphisms](Homomorphisms.lean) → [Cube/RingAction](../Cube/RingAction.lean) |
 | Flag | 2 | [LinearAlgebra/Homomorphisms](Homomorphisms.lean) → [Flag/Main](../Flag/Main.lean) |
 | MaassForms | 2 | [LinearAlgebra/Homomorphisms](Homomorphisms.lean) → [HardSubspace/Separating](../../MaassForms/HardSubspace/Separating.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

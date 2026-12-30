@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Valuations/Resid
 
 [RingOverPlace/Main](Main.lean) → [ResidueDiscs/GoodReduction](../ResidueDiscs/GoodReduction.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L51) at line 51
+## Statement of `rank_one_over_place`
 
-~~~lean
-theorem rank_one_over_place : RankOneOverPlace := by
-~~~
+In this directory, [RingOverPlace.Main](Main.lean#L51) gives the following theorem. Section variables and instances remain in scope.
 
-From [RankOne.lean](RankOne.lean#L41) at line 41
+Here $\mathbf{N1}$ denotes `RankOneOverPlace`.
 
-~~~lean
-theorem isClosedEquicharValuedField_of_comap_eq (k L A : Type) [Field k] [Field L] [Algebra k L] [Field A] [Algebra L A]
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rank_one_over_place :
+    RankOneOverPlace
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RankOne"]
+    m1["Main"]
+    m2["ResidueAlgebraic"]
+    m3["Defs"]
+    m4["GoodReduction"]
+    m5["TorsionClassesDescend"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RingOverPlace.RankOne](RankOne.lean) · [RingOverPlace.Main](Main.lean) · [RingOverPlace.ResidueAlgebraic](ResidueAlgebraic.lean) · [TowerReduction.Defs](../../FundamentalGroups/TowerReduction/Defs.lean) · [ResidueDiscs.GoodReduction](../ResidueDiscs/GoodReduction.lean) · [ConstantPlaces.TorsionClassesDescend](../../Curves/ConstantPlaces/TorsionClassesDescend.lean)
 
 ## Files here
 
@@ -60,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 2 | [RingOverPlace/Main](Main.lean) → [ConstantPlaces/TorsionClassesDescend](../../Curves/ConstantPlaces/TorsionClassesDescend.lean) |
 | ResidueDiscs | 2 | [RingOverPlace/Main](Main.lean) → [ResidueDiscs/GoodReduction](../ResidueDiscs/GoodReduction.lean) |
 | GaussValuationInvariance | 1 | [RingOverPlace/Main](Main.lean) → [GaussValuationInvariance/Theorem](../GaussValuationInvariance/Theorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

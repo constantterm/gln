@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [ProfiniteSurfaceGroup/Main](Main.lean) → [CurveGroupPresentation/Theorems](../CurveGroupPresentation/Theorems.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L32) at line 32
+## Statement of `coe_mem_quotientKernel_iff`
 
-~~~lean
-theorem isGaloisGroupUnramifiedOutside_holds : IsGaloisGroupUnramifiedOutside p := fun hp Γ E _ _ _ _ _ _ π g n α β x a1 a2 a3 a4 a5 a6 a7 a8 =>
-~~~
+In this subtree, [Malnormality.CuspGroupsModKernel](Malnormality/CuspGroupsModKernel.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntermediateStatements.lean](IntermediateStatements.lean#L8) at line 8
+- $( u : U )$
 
-~~~lean
-def Fr_Cut : Prop := ∀ (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F]
-~~~
+The conclusion is
+
+$$
+( u : F ) \in \mathsf{QuotientKernel} \thinspace q \leftrightarrow q \thinspace u = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coe_mem_quotientKernel_iff
+    (u : U) :
+    (u : F) ∈ QuotientKernel q ↔ q u = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Chain"]
+    m1["CuspGroupsModKernel"]
+    m2["MarkingAndOrbits"]
+    m3["OpenSubgroupCusps"]
+    m4["Main"]
+    m5["InertiaGenerators"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[TowerChain.Chain](TowerChain/Chain.lean) · [Malnormality.CuspGroupsModKernel](Malnormality/CuspGroupsModKernel.lean) · [CuspsOfOpenSubgroups.MarkingAndOrbits](../TowersAndLogarithmicForms/CuspsOfOpenSubgroups/MarkingAndOrbits.lean) · [ProPQuotientSignature.OpenSubgroupCusps](ProPQuotientSignature/OpenSubgroupCusps.lean) · [Malnormality.Main](Malnormality/Main.lean) · [RootsOfUnityAtCusps.InertiaGenerators](RootsOfUnityAtCusps/InertiaGenerators.lean)
 
 ## Subdirectories
 
@@ -83,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CurveGroupPresentation | 13 | [ProfiniteSurfaceGroup/Main](Main.lean) → [CurveGroupPresentation/Theorems](../CurveGroupPresentation/Theorems.lean) |
 | VertexKernelTriviality | 12 | [ProfiniteSurfaceGroup/Main](Main.lean) → [CharacterKernels/CuspElements](../VertexKernelTriviality/CharacterKernels/CuspElements.lean) |
 | NodalDataProfiniteIntegers | 11 | [ProfiniteSurfaceGroup/Main](Main.lean) → [Rigidity/CuspGroups](../NodalDataProfiniteIntegers/Rigidity/CuspGroups.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

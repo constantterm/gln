@@ -16,17 +16,47 @@ One exit from this directory is [LeibnizRule](LeibnizRule.lean), imported by [As
 
 [EilenbergZilber/LeibnizRule](LeibnizRule.lean) → [LocallySymmetricSpaces/Eigenvalue](../../Assembly/LocallySymmetricSpaces/Eigenvalue.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LeibnizRule.lean](LeibnizRule.lean#L41) at line 41
+## Statement of `isGridPath_consFstStep`
 
-~~~lean
-theorem eilenbergZilberShuffleLeibniz_holds : ArtinGalois.HeckeEigenStandardLevel.EilenbergZilberShuffleLeibniz := by
-~~~
+In this directory, [EilenbergZilber.GridPathsSlantProduct](GridPathsSlantProduct.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ShuffleBoundary.lean](ShuffleBoundary.lean#L124) at line 124
+- $( Q : \mathsf{Fin} \thinspace ( n + 1 ) \to \mathsf{Fin} \thinspace ( i + 1 ) \times \mathsf{Fin} \thinspace ( j + 1 ) )$
 
-~~~lean
-theorem sh_cob (X : List V) : ∀ (Y : List V') (c : List (V × V') → A),
-~~~
+The conclusion is
+
+$$
+\mathsf{IsGridPath} \thinspace ( \mathsf{consFstStep} \thinspace Q ) \leftrightarrow \mathsf{IsGridPath} \thinspace Q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isGridPath_consFstStep
+    (Q : Fin (n + 1) → Fin (i + 1) × Fin (j + 1)) :
+    IsGridPath (consFstStep Q) ↔ IsGridPath Q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ShuffleBoundary"]
+    m1["GridPathsSlantProduct"]
+    m2["AffineSimplex"]
+    m3["BundledRayForm"]
+    m4["LeibnizRule"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[EilenbergZilber.ShuffleBoundary](ShuffleBoundary.lean) · [EilenbergZilber.GridPathsSlantProduct](GridPathsSlantProduct.lean) · [ShuffleProductCycle.AffineSimplex](../../AutomorphicForms/ShuffleProductCycle/AffineSimplex.lean) · [ShuffleProductCycle.BundledRayForm](../../AutomorphicForms/ShuffleProductCycle/BundledRayForm.lean) · [EilenbergZilber.LeibnizRule](LeibnizRule.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 1 | [EilenbergZilber/GridPathsSlantProduct](GridPathsSlantProduct.lean) → [ShuffleProductCycle/AffineSimplex](../../AutomorphicForms/ShuffleProductCycle/AffineSimplex.lean) |
 | CapProductValue | 1 | [EilenbergZilber/LeibnizRule](LeibnizRule.lean) → [CapProductValue/CoboundarySquared](../CapProductValue/CoboundarySquared.lean) |
 | HeckeAlgebras | 1 | [EilenbergZilber/ShuffleBoundary](ShuffleBoundary.lean) → [LevelConjugation/CupProductLeibniz](../../HeckeAlgebras/LevelConjugation/CupProductLeibniz.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

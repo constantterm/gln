@@ -16,17 +16,54 @@ One exit from this directory is [CyclotomicCharacter](CyclotomicCharacter.lean),
 
 [MetabelianRigidity/CyclotomicCharacter](CyclotomicCharacter.lean) → [RationalPoint/ConfigurationModel](../../../PadicSection/RationalPoint/ConfigurationModel.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CyclotomicCharacter.lean](CyclotomicCharacter.lean#L68) at line 68
+## Statement of `cyclotomicCharPow_ne_zero`
 
-~~~lean
-theorem cyclotomic_infinite_image_finiteIndex : cyclotomicInfiniteImage p := by
-~~~
+In this directory, [MetabelianRigidity.LogarithmCoboundary](LogarithmCoboundary.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LogarithmCoboundary.lean](LogarithmCoboundary.lean#L55) at line 55
+- $( \sigma : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem log_value_pow_coboundary_off_walls (hd : lineWeightUnique p) (he : torsionPointEvalInvariance p)
-~~~
+- $( w : \mathbb{Z} )$
+
+Here $\mathbf{N1}$ denotes `padicInertiaSubgroup`, $\mathbf{N2}$ denotes `cyclotomicCharPow`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace p \thinspace \sigma \thinspace w \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cyclotomicCharPow_ne_zero
+    (σ : padicInertiaSubgroup p)
+    (w : ℤ) :
+    cyclotomicCharPow p σ w ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EvaluationIntegral"]
+    m1["LogarithmCoboundary"]
+    m2["NormsNearOne"]
+    m3["TorsionPointCharacters"]
+    m4["TaylorSeries"]
+    m5["ZeroCount"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[MetabelianRigidity.EvaluationIntegral](EvaluationIntegral.lean) · [MetabelianRigidity.LogarithmCoboundary](LogarithmCoboundary.lean) · [MetabelianRigidity.NormsNearOne](NormsNearOne.lean) · [MetabelianRigidity.TorsionPointCharacters](TorsionPointCharacters.lean) · [Translation.TaylorSeries](../../TransportRankOne/TorsionTranslates/Translation/TaylorSeries.lean) · [GenericRank.ZeroCount](../../Splitting/GenericRank/ZeroCount.lean)
 
 ## Files here
 
@@ -65,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PadicSection | 1 | [MetabelianRigidity/CyclotomicCharacter](CyclotomicCharacter.lean) → [RationalPoint/ConfigurationModel](../../../PadicSection/RationalPoint/ConfigurationModel.lean) |
 | Splitting | 1 | [MetabelianRigidity/LogarithmCoboundary](LogarithmCoboundary.lean) → [GenericRank/ZeroCount](../../Splitting/GenericRank/ZeroCount.lean) |
 | TransportRankOne | 1 | [MetabelianRigidity/LogarithmCoboundary](LogarithmCoboundary.lean) → [Translation/TaylorSeries](../../TransportRankOne/TorsionTranslates/Translation/TaylorSeries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

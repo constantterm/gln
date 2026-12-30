@@ -16,17 +16,50 @@ One exit from this directory is [CornerEmbedding](CornerEmbedding.lean), importe
 
 [DeterminantTopology/CornerEmbedding](CornerEmbedding.lean) → [SliceIntegrand/PointwiseBound](../../TraceFormula/SliceIntegrand/PointwiseBound.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CornerEmbedding.lean](CornerEmbedding.lean#L120) at line 120
+## Statement of `df_mul`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.SliceCoordinateContinuity.coordinatesContinuous_holds : ArtinGalois.AutomorphicHeckeAnalysis.SliceCoordinateContinuity.CoordinatesContinuous := by
-~~~
+In this directory, [DeterminantTopology.FiniteAbsoluteValue](FiniteAbsoluteValue.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteAbsoluteValue.lean](FiniteAbsoluteValue.lean#L67) at line 67
+- $( x \thinspace y : \mathbf{N1} . G \thinspace k \thinspace r )$
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.SliceCoordinateContinuity.finitePartLocallyConstant_holds : ArtinGalois.AutomorphicHeckeAnalysis.SliceCoordinateContinuity.FinitePartLocallyConstant := by
-~~~
+- $( w : \mathbf{N1} . \mathsf{Pl} \thinspace k )$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+\mathsf{df} \thinspace ( x \cdot y ) \thinspace w = \mathsf{df} \thinspace x \thinspace w \cdot \mathsf{df} \thinspace y \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem df_mul
+    (x y : RamanujanSelberg.G k r)
+    (w : RamanujanSelberg.Pl k) :
+    df (x * y) w = df x w * df y w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProductFormulaCover"]
+    m1["FiniteAbsoluteValue"]
+    m2["AdelicTopology"]
+    m3["PointwiseBound"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SliceSum.ProductFormulaCover](../../AutomorphicForms/SliceSum/ProductFormulaCover.lean) · [DeterminantTopology.FiniteAbsoluteValue](FiniteAbsoluteValue.lean) · [Volumes.AdelicTopology](../../Statements/Volumes/AdelicTopology.lean) · [SliceIntegrand.PointwiseBound](../../TraceFormula/SliceIntegrand/PointwiseBound.lean)
 
 ## Files here
 
@@ -54,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | TraceFormula | 2 | [DeterminantTopology/CornerEmbedding](CornerEmbedding.lean) → [SliceIntegrand/PointwiseBound](../../TraceFormula/SliceIntegrand/PointwiseBound.lean) |
 | IntegrandMajorant | 1 | [DeterminantTopology/CornerEmbedding](CornerEmbedding.lean) → [IntegrandMajorant/ArchimedeanNeighbourhood](../IntegrandMajorant/ArchimedeanNeighbourhood.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

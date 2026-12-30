@@ -16,17 +16,53 @@ One exit from this directory is [Boundary](Boundary.lean), imported by [Topology
 
 [BarycentricSubdivision/Boundary](Boundary.lean) → [Subdivision/ChainAlgebra](../Subdivision/ChainAlgebra.lean) → … 23 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Boundary.lean](Boundary.lean#L117) at line 117
+## Statement of `boundarySimplex_cons`
 
-~~~lean
-theorem ArtinGalois.FineTriangulation.sdBd_holds : ArtinGalois.FineTriangulation.SdBd := by
-~~~
+In this directory, [BarycentricSubdivision.HomotopyBoundary](HomotopyBoundary.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConvexHull.lean](ConvexHull.lean#L75) at line 75
+- $\lbrace k : \mathbb{N} \rbrace$
 
-~~~lean
-theorem ArtinGalois.FineTriangulation.sdHull_holds : ArtinGalois.FineTriangulation.SdHull := by
-~~~
+- $( b : V )$
+
+- $( t : \mathsf{Fin} \thinspace ( k + 2 ) \to V )$
+
+The conclusion is
+
+$$
+\mathsf{bdS} \thinspace ( \mathsf{Fin} . \mathsf{cons} \thinspace b \thinspace t : \mathsf{Fin} \thinspace ( k + 3 ) \to V ) = \mathsf{single} \thinspace t \thinspace 1 - \mathsf{coneC} \thinspace b \thinspace ( \mathsf{bdS} \thinspace t )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem boundarySimplex_cons
+    {k : ℕ}
+    (b : V)
+    (t : Fin (k + 2) → V) :
+    bdS (Fin.cons b t : Fin (k + 3) → V) = single t 1 - coneC b (bdS t)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AlexanderSpanier<br/>Subdivision"]
+    m1["HomotopyBoundary"]
+    m2["ChainAlgebra"]
+    m3["Boundary"]
+    m4["VertexChainPairing"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[FundamentalClass.AlexanderSpanierSubdivision](../../Statements/FundamentalClass/AlexanderSpanierSubdivision.lean) · [BarycentricSubdivision.HomotopyBoundary](HomotopyBoundary.lean) · [Subdivision.ChainAlgebra](../Subdivision/ChainAlgebra.lean) · [BarycentricSubdivision.Boundary](Boundary.lean) · [Subdivision.VertexChainPairing](../Subdivision/VertexChainPairing.lean)
 
 ## Files here
 
@@ -55,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Subdivision | 5 | [BarycentricSubdivision/Boundary](Boundary.lean) → [Subdivision/ChainAlgebra](../Subdivision/ChainAlgebra.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

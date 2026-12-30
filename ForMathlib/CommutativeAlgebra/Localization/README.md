@@ -16,17 +16,45 @@ One exit from this directory is [HomOn](HomOn.lean), imported by [ForMathlib/Cur
 
 [Localization/HomOn](HomOn.lean) → [Curve/Place](../../Curve/Place.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [HomOn.lean](HomOn.lean#L164) at line 164
+## Statement of `mul_iff_left`
 
-~~~lean
-theorem map_aeval {u : ι → K} (hu : ∀ i, u i ∈ A) (P : MvPolynomial ι R) :
-~~~
+In this directory, [Localization.UnitIn](UnitIn.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnitIn.lean](UnitIn.lean#L62) at line 62
+- $( \mathsf{hy} : \mathsf{IsUnitIn} \thinspace A \thinspace y )$
 
-~~~lean
-theorem isUnitIn_iff_isUnit : IsUnitIn A (a : F) ↔ IsUnit a :=
-~~~
+The conclusion is
+
+$$
+\mathsf{IsUnitIn} \thinspace A \thinspace ( x \cdot y ) \leftrightarrow \mathsf{IsUnitIn} \thinspace A \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mul_iff_left
+    (hy : IsUnitIn A y) :
+    IsUnitIn A (x * y) ↔ IsUnitIn A x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["UnitIn"]
+    m2["LocalAt"]
+    m3["Basic"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Compatibility02.Lemmas](../../Compatibility02/Lemmas.lean) · [Localization.UnitIn](UnitIn.lean) · [Valuation.LocalAt](../../Valuation/LocalAt.lean) · [Reduction.Basic](../../Curve/Reduction/Basic.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Birational | 1 | [Localization/AdjoinInverse](AdjoinInverse.lean) → [Birational/Filtration](../../Birational/Filtration.lean) |
 | Elimination | 1 | [Localization/Specialization](Specialization.lean) → [Elimination/Ball](../../Elimination/Ball.lean) |
 | Field | 1 | [Localization/Specialization](Specialization.lean) → [Point/Specialization](../../Field/Point/Specialization.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

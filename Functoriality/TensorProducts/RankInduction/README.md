@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [TensorProducts/G
 
 [RankInduction/Main](Main.lean) → [GlobalIntegral/LocalReduction](../GlobalIntegral/LocalReduction.lean) → … 9 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L153) at line 153
+## Statement of `exists_aa_ne_zero`
 
-~~~lean
-theorem localTheoremImplication_holds : LocalTheoremImplication := by
-~~~
+In this directory, [RankInduction.NormalisingProducts](NormalisingProducts.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Dichotomy.lean](Dichotomy.lean#L166) at line 166
+- $( M \thinspace M^{\prime} : \mathsf{Multiset} \thinspace ( \mathsf{PP} \thinspace C ) )$
 
-~~~lean
-theorem top_or_top_dual (S : BlockSystem L) {s₀ : ℂ} {A B : List S.β} {d : ℕ} (hA : S.IsLanglandsOrdered A) (hB : S.IsLanglandsOrdered B)
-~~~
+The conclusion is
+
+$$
+\exists z , L . \mathsf{aa} \thinspace M \thinspace M^{\prime} \thinspace z \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_aa_ne_zero
+    (M M' : Multiset (PP C)) :
+    ∃ z, L.aa M M' z ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PaddingClasses"]
+    m1["NormalisingProducts"]
+    m2["Dichotomy"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[RankInduction.PaddingClasses](PaddingClasses.lean) · [RankInduction.NormalisingProducts](NormalisingProducts.lean) · [RankInduction.Dichotomy](Dichotomy.lean) · [RankInduction.Main](Main.lean)
 
 ## Files here
 
@@ -55,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GlobalIntegral | 1 | [RankInduction/Main](Main.lean) → [GlobalIntegral/LocalReduction](../GlobalIntegral/LocalReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

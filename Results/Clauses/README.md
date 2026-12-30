@@ -16,17 +16,49 @@ One exit from this directory is [Defs/Lefschetz](Defs/Lefschetz.lean), imported 
 
 [Defs/Lefschetz](Defs/Lefschetz.lean) → [Results/All](../All.lean)
 
-From [Defs/Lefschetz.lean](Defs/Lefschetz.lean#L7) at line 7
+## Statement of `mem_gal`
 
-~~~lean
-structure IsTestRight (f : ℝ → ℂ) : Prop where
-~~~
+In this subtree, [Transfer.GaloisExtensions](AutomorphicForms/Transfer/GaloisExtensions.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs/Shtuka.lean](Defs/Shtuka.lean#L7) at line 7
+- $\lbrace g : \mathsf{GQ} \rbrace$
 
-~~~lean
-structure IsProfile {W : Type} [TopologicalSpace W] [MeasurableSpace W] (μ : Measure W) (φ : W → ℝ) : Prop where
-~~~
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace k \leftrightarrow \forall x \in k , g \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_gal
+    {g : GQ} :
+    g ∈ Gal k ↔ ∀ x ∈ k, g x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Existence"]
+    m1["GaloisExtensions"]
+    m2["FinitePlaces"]
+    m3["PrincipalSeries<br/>QuadraticStep"]
+    m4["Main"]
+    m5["AsaiLifts"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Transfer.Existence](AutomorphicForms/Transfer/Existence.lean) · [Transfer.GaloisExtensions](AutomorphicForms/Transfer/GaloisExtensions.lean) · [Transfer.FinitePlaces](AutomorphicForms/Transfer/FinitePlaces.lean) · [TowerBaseChange.PrincipalSeriesQuadraticStep](../../Functoriality/SmallRank/AutomorphicForms/TowerBaseChange/PrincipalSeriesQuadraticStep.lean) · [Transfer.Main](AutomorphicForms/Transfer/Main.lean) · [LGroup.AsaiLifts](GaloisRepresentations/LGroup/AsaiLifts.lean)
 
 ## Subdirectories
 
@@ -83,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AnabelianGeometry | 47 | [AbstractNumberField/Statement](AbelianVarieties/AbstractNumberField/Statement.lean) → [Forms/DeRhamStatement](../../AnabelianGeometry/CoveringTowers/Forms/DeRhamStatement.lean) |
 | Main.lean | 29 | [AbstractNumberField/Main](AbelianVarieties/AbstractNumberField/Main.lean) → [Results/Main](../Main.lean) |
 | Reciprocity | 7 | [CompatibleSystems/IsobaricSum](GaloisRepresentations/CompatibleSystems/IsobaricSum.lean) → [Conjugates/Purity](../../Reciprocity/LocalLanglands/Conjugates/Purity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

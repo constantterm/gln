@@ -16,17 +16,53 @@ One exit from this directory is [DoubleComplexTotalCohomologyProduct](DoubleComp
 
 [Algebra/DoubleComplexTotalCohomologyProduct](DoubleComplexTotalCohomologyProduct.lean) → [CechCohomology/Kunneth](../../Theorems/Schemes/CechCohomology/Kunneth.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DoubleComplexTotalCohomologyProduct.lean](DoubleComplexTotalCohomologyProduct.lean#L184) at line 184
+## Statement of `fstT_pairT`
 
-~~~lean
-theorem solution
-~~~
+In this directory, [Algebra.DoubleComplexTotalCohomologyProduct](DoubleComplexTotalCohomologyProduct.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CharpolyRankTwoIff.lean](CharpolyRankTwoIff.lean#L11) at line 11
+- $( m : \mathbb{N} )$
 
-~~~lean
-theorem solution {R : Type*} {M : Type*} [CommRing R] [Nontrivial R] [AddCommGroup M] [Module R M] [Module.Free R M] [Module.Finite R M] (h : Module.finrank R M = 2) (f : M →ₗ[R] M) (a b : R) : f.charpo…
-~~~
+- $( a : \mathsf{Tot} \thinspace A \thinspace m )$
+
+- $( b : \mathsf{Tot} \thinspace B \thinspace m )$
+
+The conclusion is
+
+$$
+\mathsf{fstT} \thinspace A \thinspace B \thinspace m \thinspace ( \mathsf{pairT} \thinspace A \thinspace B \thinspace m \thinspace ( a , b ) ) = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fstT_pairT
+    (m : ℕ)
+    (a : Tot A m)
+    (b : Tot B m) :
+    fstT A B m (pairT A B m (a, b)) = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["DoubleComplexTotal<br/>CohomologyProduct"]
+    m2["DoubleComplex"]
+    m3["TotalCohomologyOf<br/>LevelwiseEquivalence"]
+    m4["Kunneth"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Proofs.OpenCommand](../OpenCommand.lean) · [Algebra.DoubleComplexTotalCohomologyProduct](DoubleComplexTotalCohomologyProduct.lean) · [CechCohomology.DoubleComplex](../../Definitions/CechCohomology/DoubleComplex.lean) · [DoubleComplex.TotalCohomologyOfLevelwiseEquivalence](../../Theorems/HomologicalAlgebra/DoubleComplex/TotalCohomologyOfLevelwiseEquivalence.lean) · [CechCohomology.Kunneth](../../Theorems/Schemes/CechCohomology/Kunneth.lean)
 
 ## Files here
 
@@ -57,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Theorems | 5 | [Algebra/DoubleComplexTotalCohomologyProduct](DoubleComplexTotalCohomologyProduct.lean) → [CechCohomology/Kunneth](../../Theorems/Schemes/CechCohomology/Kunneth.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

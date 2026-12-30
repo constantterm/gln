@@ -16,17 +16,48 @@ One exit from this directory is [Degree](Degree.lean), imported by [Assembly/Hid
 
 [FiniteExtensions/Degree](Degree.lean) → [HidaFamilies/FirstConclusion](../../Assembly/HidaFamilies/FirstConclusion.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Degree.lean](Degree.lean#L187) at line 187
+## Statement of `normal_tensorProduct_variant_holds`
 
-~~~lean
-theorem ArtinGalois.FA.finite_extension_roots_holds : ArtinGalois.FA.CharpolyRootsAtPoint := by
-~~~
+In this directory, [FiniteExtensions.NormalTensorProduct](NormalTensorProduct.lean#L56) gives the following theorem. Section variables and instances remain in scope.
 
-From [NormalTensorProduct.lean](NormalTensorProduct.lean#L79) at line 79
+Here $\mathbf{N1}$ denotes `NormalityOfReducedConductor`.
 
-~~~lean
-theorem normal_tensorProduct_holds : UnramifiedNormalityOfTensorNormal := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem normal_tensorProduct_variant_holds :
+    NormalityOfReducedConductor
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalNormalDomain"]
+    m1["NormalTensorProduct"]
+    m2["LocalTensorProduct"]
+    m3["Statements"]
+    m4["FirstConclusion"]
+    m5["Algebra"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FiniteExtensions.LocalNormalDomain](LocalNormalDomain.lean) · [FiniteExtensions.NormalTensorProduct](NormalTensorProduct.lean) · [FiniteExtensions.LocalTensorProduct](LocalTensorProduct.lean) · [PowerSeriesNormality.Statements](../PowerSeriesNormality/Statements.lean) · [HidaFamilies.FirstConclusion](../../Assembly/HidaFamilies/FirstConclusion.lean) · [HidaFamilies.Algebra](../../Assembly/HidaFamilies/Algebra.lean)
 
 ## Files here
 
@@ -59,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 6 | [FiniteExtensions/Degree](Degree.lean) → [HidaFamilies/Algebra](../../Assembly/HidaFamilies/Algebra.lean) |
 | Families | 2 | [FiniteExtensions/Degree](Degree.lean) → [HidaSeparation/SeparationAssembly](../../Families/HidaSeparation/SeparationAssembly.lean) |
 | PowerSeriesNormality | 1 | [FiniteExtensions/NormalTensorProduct](NormalTensorProduct.lean) → [PowerSeriesNormality/Main](../PowerSeriesNormality/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

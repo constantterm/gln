@@ -16,17 +16,50 @@ One exit from this directory is [Statements/TensorRigidity](Statements/TensorRig
 
 [Statements/TensorRigidity](Statements/TensorRigidity.lean) → [AllFields/Statement](../AllFields/Statement.lean) → … 6 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [Statements/TensorRigidity.lean](Statements/TensorRigidity.lean#L4) at line 4
+## Statement of `pre_span`
 
-~~~lean
-def TensorRigid (F : Type) [Field F] [NumberField F] (rec : LocalCorrespondence.Rec) : Prop :=
-~~~
+In this subtree, [ExactParameter.CapelliEigenproperty](ExactParameter/CapelliEigenproperty.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Assembly/MainWeakLifts.lean](Assembly/MainWeakLifts.lean#L5) at line 5
+- $\lbrace s : \mathsf{Set} \thinspace ( \mathsf{Fa} \thinspace K \thinspace n ) \rbrace$
 
-~~~lean
-theorem joint2 : AutomorphicRepresentation.FunctorialityWithTensorRigidity := joint2Of ModusPonensForm.ga1
-~~~
+- $( h : \forall \varphi \in s , \mathsf{Pre} \thinspace \varphi )$
+
+The conclusion is
+
+$$
+\forall \varphi \in \mathsf{Submodule} . \mathsf{span} \thinspace \mathbb{C} \thinspace s , \mathsf{Pre} \thinspace \varphi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pre_span
+    {s : Set (Fa K n)}
+    (h : ∀ φ ∈ s, Pre φ) :
+    ∀ φ ∈ Submodule.span ℂ s, Pre φ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["CapelliEigenproperty"]
+    m2["TranslateSpan"]
+    m3["Smoothness"]
+    m4["CapelliScalars"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ExactParameter.Defs](ExactParameter/Defs.lean) · [ExactParameter.CapelliEigenproperty](ExactParameter/CapelliEigenproperty.lean) · [ExactParameter.TranslateSpan](ExactParameter/TranslateSpan.lean) · [ExactParameter.Smoothness](ExactParameter/Smoothness.lean) · [ExactParameter.CapelliScalars](ExactParameter/CapelliScalars.lean)
 
 ## Subdirectories
 
@@ -68,5 +101,3 @@ theorem joint2 : AutomorphicRepresentation.FunctorialityWithTensorRigidity := jo
 | --- | ---: | --- |
 | AdmissibleClasses | 4 | [Assembly/MainWeakLifts](Assembly/MainWeakLifts.lean) → [MainClauses/TensorClause](../AdmissibleClasses/MainClauses/TensorClause.lean) |
 | AllFields | 1 | [Statements/TensorRigidity](Statements/TensorRigidity.lean) → [AllFields/Statement](../AllFields/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

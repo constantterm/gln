@@ -16,17 +16,45 @@ One exit from this directory is [CoolingProperties](CoolingProperties.lean), imp
 
 [Instability/CoolingProperties](CoolingProperties.lean) → [GradedFlagDegree/HarderNarasimhanLattice](../FlatPieces/GradedFlagDegree/HarderNarasimhanLattice.lean) → … 4 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CoolingProperties.lean](CoolingProperties.lean#L193) at line 193
+## Statement of `le_def`
 
-~~~lean
-theorem secondMoment_le_dist_sq (c : Chain C) (steps : range c ⊆ range G) : c.heat d ≤ .ofReal (d2 G F ^ 2) := by
-~~~
+In this directory, [Instability.Chains](Chains.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BoundedChains.lean](BoundedChains.lean#L209) at line 209
+- $\lbrace c : \mathsf{Chain} \thinspace C \rbrace$
 
-~~~lean
-theorem exists_bounded : ∃ y : ℕ → Chain V.Fin, V.Tends y atTop c ∧ (∀ k, V.FiniteMeanSquareSlope (y k)) ∧ (∀ k j, Bounded V.Fin (V.along (X.mix P)) (y k j)) ∧
-~~~
+The conclusion is
+
+$$
+c \le c^{\prime} \leftrightarrow \mathsf{range} \thinspace c \subseteq \mathsf{range} \thinspace c^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_def
+    {c : Chain C} :
+    c ≤ c' ↔ range c ⊆ range c'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PieceInstability"]
+    m1["Chains"]
+    m2["CoolingExistence"]
+    m3["Basic"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Instability.PieceInstability](PieceInstability.lean) · [Instability.Chains](Chains.lean) · [Instability.CoolingExistence](CoolingExistence.lean) · [Instability.Basic](Basic.lean)
 
 ## Files here
 
@@ -67,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RegularSheaves | 4 | [Instability/SideDirections](SideDirections.lean) → [Family/Degrees](../RegularSheaves/Family/Degrees.lean) |
 | FlatPieces | 3 | [Instability/CoolingProperties](CoolingProperties.lean) → [GradedFlagDegree/HarderNarasimhanLattice](../FlatPieces/GradedFlagDegree/HarderNarasimhanLattice.lean) |
 | Restriction | 3 | [Instability/BoundedChains](BoundedChains.lean) → [Restriction/BoundedApproximation](../Restriction/BoundedApproximation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

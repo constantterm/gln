@@ -16,17 +16,58 @@ One exit from this directory is [Subbundles](Subbundles.lean), imported by [Fini
 
 [Layers/Subbundles](Subbundles.lean) → [Probes/Layers](../Layers.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Subbundles.lean](Subbundles.lean#L150) at line 150
+## Statement of `exists_net`
 
-~~~lean
-theorem mostly_grows : ∃ C : ℕ, ∀ ⦃w : ℕ⦄ ⦃h u ξ ℓ η Q R : ℝ⦄ ⦃X Y : L.Sub Unit⦄, ThinStripHypotheses w h u ξ ℓ η Q → 1 ≤ R → Bdl X ∧ ht X ≤ R → Bdl Y ∧ ht Y ≤ R →
-~~~
+In this directory, [Layers.Flags](Flags.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StripHeight.lean](StripHeight.lean#L108) at line 108
+- $( \mathsf{top} : \mathsf{rk} \thinspace ( \top : \alpha ) = 1 )$
 
-~~~lean
-theorem step (X : L.Sub Unit) (n : 0 < r) (l : ℓ ∈ Icc 0 (1 / 4)) (px : 0 ≤ x) (pu : 0 ≤ u) (ua : u < a) (ay : a ≤ y) (yh : y ≤ h)
-~~~
+- $( y : \mathbf{N1} . \mathsf{Flag} \thinspace \alpha )$
+
+- $\lbrace N : \mathbb{R} \rbrace$
+
+- $( p : 0 \lt N )$
+
+Here $\mathbf{N1}$ denotes `GaussianFoundations`.
+
+The conclusion is
+
+$$
+\exists S : \mathsf{Finset} \thinspace \mathbb{R} , S . \mathsf{card} \le N + 1 \land \forall t , \exists s \in S , \mathsf{dist} \thinspace ( y \thinspace t ) \thinspace ( y \thinspace s ) \le N^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_net
+    (top : rk (⊤ : α) = 1)
+    (y : GaussianFoundations.Flag α)
+    {N : ℝ}
+    (p : 0 < N) :
+    ∃ S : Finset ℝ, S.card ≤ N + 1 ∧ ∀ t, ∃ s ∈ S, dist (y t) (y s) ≤ N⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Finite"]
+    m1["Flags"]
+    m2["Jets"]
+    m3["Subbundles"]
+    m4["GateReduction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Flag.Finite](../../../Foundations/Flag/Finite.lean) · [Layers.Flags](Flags.lean) · [Probes.Jets](../Jets.lean) · [Layers.Subbundles](Subbundles.lean) · [CellTests.GateReduction](../../GenericPrime/CellTests/GateReduction.lean)
 
 ## Files here
 
@@ -60,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenericPrime | 1 | [Layers/Flags](Flags.lean) → [CellTests/GateReduction](../../GenericPrime/CellTests/GateReduction.lean) |
 | Layers.lean | 1 | [Layers/Subbundles](Subbundles.lean) → [Probes/Layers](../Layers.lean) |
 | TranslateCrossing.lean | 1 | [Layers/StripHeight](StripHeight.lean) → [Probes/TranslateCrossing](../TranslateCrossing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

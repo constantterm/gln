@@ -16,11 +16,49 @@ One exit from this directory is [Laws](Laws.lean), imported by [EveryField/Block
 
 [ProductOfStages/Laws](Laws.lean) → [BlockStep/LawsTransfer](../../../AllFields/EveryField/BlockStep/LawsTransfer.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Laws.lean](Laws.lean#L146) at line 146
+## Statement of `deg_append`
 
-~~~lean
-theorem laws_exists [Finite σ] {c : σ → ∀ i, R i} (sp : ∀ i, IsSplit (Y i).incl (Y i).proj)
-~~~
+In a related module on the import path, [Frames.GradedMapCalculus](../../../AllFields/PatchedComplexes/Frames/GradedMapCalculus.lean#L158) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \eta \thinspace \eta^{\prime} : \mathsf{List} \thinspace ( \mathsf{Cap} \thinspace r ) )$
+
+The conclusion is
+
+$$
+\mathsf{deg} \thinspace ( \eta + + \eta^{\prime} ) = \mathsf{deg} \thinspace \eta + \mathsf{deg} \thinspace \eta^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deg_append
+    (η η' : List (Cap r)) :
+    deg (η ++ η') = deg η + deg η'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GradedMapCalculus"]
+    m1["FrameProduct"]
+    m2["Laws"]
+    m3["LawsDefs"]
+    m4["LawsTransfer"]
+    m5["Defs"]
+    m0 --> m1
+    m1 --> m2
+    m3 --> m2
+    m2 --> m4
+    m5 --> m0
+```
+
+[Frames.GradedMapCalculus](../../../AllFields/PatchedComplexes/Frames/GradedMapCalculus.lean) · [Patching.FrameProduct](../../../AllFields/PatchedComplexes/Patching/FrameProduct.lean) · [ProductOfStages.Laws](Laws.lean) · [BlockStep.LawsDefs](../../../AllFields/EveryField/BlockStep/LawsDefs.lean) · [BlockStep.LawsTransfer](../../../AllFields/EveryField/BlockStep/LawsTransfer.lean) · [Frames.Defs](../../../AllFields/PatchedComplexes/Frames/Defs.lean)
 
 ## Files here
 
@@ -45,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [ProductOfStages/Laws](Laws.lean) → [BlockStep/LawsTransfer](../../../AllFields/EveryField/BlockStep/LawsTransfer.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

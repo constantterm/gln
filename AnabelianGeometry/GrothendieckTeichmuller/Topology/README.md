@@ -16,17 +16,50 @@ One exit from this directory is [ConfigurationSpaces/ConnectedPart01](Configurat
 
 [ConfigurationSpaces/ConnectedPart01](ConfigurationSpaces/ConnectedPart01.lean) → [GrothendieckTeichmuller/Main](../Assembly/GrothendieckTeichmuller/Main.lean) → [Ihara/IharaIsomorphism](../../TeichmullerForms/Ihara/IharaIsomorphism.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ConfigurationSpaces/ConnectedPart01.lean](ConfigurationSpaces/ConnectedPart01.lean#L5) at line 5
+## Statement of `exists_continuousMap_inv_of_ne_zero`
 
-~~~lean
-theorem connected_of (completionFactA : Cnn) :
-~~~
+In this subtree, [GaloisAction.Part17](GaloisAction/Part17.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConfigurationSpaces/Covering.lean](ConfigurationSpaces/Covering.lean#L95) at line 95
+- $( f : C ( X , \mathbb{C} ) )$
 
-~~~lean
-theorem covering_profinite_of (hCovD : UniquePathLifting) (hPiHat : PiHat) (hUBas : UBas) (hINJ : P1.CompletionInjectivityTest) (hLEX : P1.CompletionLeftExact) :
-~~~
+- $( h : \forall x , f \thinspace x \ne 0 )$
+
+The conclusion is
+
+$$
+\exists g : C ( X , \mathbb{C} ) , \forall x , g \thinspace x \cdot f \thinspace x = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_continuousMap_inv_of_ne_zero
+    (f : C(X, ℂ))
+    (h : ∀ x, f x ≠ 0) :
+    ∃ g : C(X, ℂ), ∀ x, g x * f x = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Topology"]
+    m1["Part17"]
+    m2["Assembly"]
+    m3["Main"]
+    m4["Algebra"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[GaloisAction.Topology](../Statements/GaloisAction/Topology.lean) · [GaloisAction.Part17](GaloisAction/Part17.lean) · [GaloisAction.Assembly](../Statements/GaloisAction/Assembly.lean) · [GrothendieckTeichmuller.Main](../Assembly/GrothendieckTeichmuller/Main.lean) · [GaloisAction.Algebra](../Statements/GaloisAction/Algebra.lean)
 
 ## Subdirectories
 
@@ -61,5 +94,3 @@ theorem covering_profinite_of (hCovD : UniquePathLifting) (hPiHat : PiHat) (hUBa
 | ProfiniteGroups | 16 | [ConfigurationSpaces/BraidPart01](ConfigurationSpaces/BraidPart01.lean) → [ProfiniteCompletion/Part04](../ProfiniteGroups/ProfiniteCompletion/Part04.lean) |
 | FundamentalGroups | 3 | [ConfigurationSpaces/BraidPart03](ConfigurationSpaces/BraidPart03.lean) → [CoveringLemmas/FreePart05](../FundamentalGroups/CoveringLemmas/FreePart05.lean) |
 | FieldTheory | 1 | [GaloisActionLemmas/Part09](GaloisActionLemmas/Part09.lean) → [AlgebraicClosure/Part02](../FieldTheory/AlgebraicClosure/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,55 @@ One exit from this directory is [AlternatingRankTwo](AlternatingRankTwo.lean), i
 
 [LinearAlgebra/AlternatingRankTwo](AlternatingRankTwo.lean) → [InnerNilpotentPart/AuxiliaryTheorems](../AuxiliaryTheorems.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AlternatingRankTwo.lean](AlternatingRankTwo.lean#L49) at line 49
+## Statement of `det_constOrShiftedRows_eq_zero`
 
-~~~lean
-theorem alternatingRankLeTwo_holds₂ : AlternatingRankLeTwo := by
-~~~
+In this directory, [LinearAlgebra.DeterminantOrder](DeterminantOrder.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LeadingFormProjector.lean](LeadingFormProjector.lean#L130) at line 130
+- $( N : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{PowerSeries} \thinspace K ) )$
 
-~~~lean
-theorem leadingFormAtProjector_holds₂ (p : ℕ) [Fact p.Prime] : LeadingFormAtProjector p := by
-~~~
+- $( s : \mathsf{Finset} \thinspace ( \mathsf{Fin} \thinspace n ) )$
+
+- $( h : ( \mathsf{cf} \thinspace 0 \thinspace N ) . \mathsf{rank} \lt s . \mathsf{card} )$
+
+Here $\mathbf{N1}$ denotes `constOrShiftedRows`.
+
+The conclusion is
+
+$$
+( \mathbf{N1} \thinspace N \thinspace s ) . \mathsf{det} = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem det_constOrShiftedRows_eq_zero
+    (N : Matrix (Fin n) (Fin n) (PowerSeries K))
+    (s : Finset (Fin n))
+    (h : (cf 0 N).rank < s.card) :
+    (constOrShiftedRows N s).det = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnalyticStatements"]
+    m1["DeterminantOrder"]
+    m2["SeriesMinors"]
+    m3["TaylorSeries"]
+    m4["AuxiliaryTheorems"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[InnerNilpotentPart.AnalyticStatements](../AnalyticStatements.lean) · [LinearAlgebra.DeterminantOrder](DeterminantOrder.lean) · [LinearAlgebra.SeriesMinors](SeriesMinors.lean) · [TateAlgebraDivision.TaylorSeries](../TateAlgebraDivision/TaylorSeries.lean) · [InnerNilpotentPart.AuxiliaryTheorems](../AuxiliaryTheorems.lean)
 
 ## Files here
 
@@ -55,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AuxiliaryTheorems.lean | 3 | [LinearAlgebra/AlternatingRankTwo](AlternatingRankTwo.lean) → [InnerNilpotentPart/AuxiliaryTheorems](../AuxiliaryTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

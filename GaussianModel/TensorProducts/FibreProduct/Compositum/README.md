@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [FibreProduct/Tra
 
 [Compositum/Main](Main.lean) → [Transfer/Main](../Transfer/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L22) at line 22
+## Statement of `two_mul_half`
 
-~~~lean
-theorem exists_fibre (two : ∃ j, 2 ≤ r j) : ∃ (L : Lin) (_ : World L) (_ : Arith L), Nonempty (Fibre L r) :=
-~~~
+In this directory, [Compositum.Defs](Defs.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Existence.lean](Existence.lean#L80) at line 80
+- $\lbrace J : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem nonempty_fibre (L : Lin) [World L] [Arith L] {J : Type} [Fintype J] [DecidableEq J] {r : J → ℕ} [∀ j, NeZero (r j)] (two : ∃ j, 2 ≤ r j) :
-~~~
+- $[ \mathsf{Fintype} \thinspace J ]$
+
+- $\lbrace r : J \to \mathbb{N} \rbrace$
+
+The conclusion is
+
+$$
+2 \cdot \mathsf{half} \thinspace r = 2 \cdot \mathsf{half} \thinspace r - 1 + 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem two_mul_half
+    {J : Type}
+    [Fintype J]
+    {r : J → ℕ} :
+    2 * half r = 2 * half r - 1 + 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NumberFieldShtukas"]
+    m1["Compositum.Defs"]
+    m2["Projection"]
+    m3["JointVariety.Defs"]
+    m4["Places"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ModeratePlaces.NumberFieldShtukas](../../../AllRanks/ModeratePlaces/NumberFieldShtukas.lean) · [Compositum.Defs](Defs.lean) · [Dimension.Projection](../../../FormsAsCovers/FibrePowers/Dimension/Projection.lean) · [JointVariety.Defs](../../../FormsAsCovers/ShtukaGraph/JointVariety/Defs.lean) · [Compositum.Places](Places.lean)
 
 ## Files here
 
@@ -57,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Transfer | 1 | [Compositum/Main](Main.lean) → [Transfer/Main](../Transfer/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

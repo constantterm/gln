@@ -16,17 +16,47 @@ One exit from this directory is [Hermitian](Hermitian.lean), imported by [Quater
 
 [OrdinaryLines/Hermitian](Hermitian.lean) → [Threefold/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Hermitian.lean](Hermitian.lean#L28) at line 28
+## Statement of `proper`
 
-~~~lean
-theorem glue {V : κ → Set X} {γ : κ → (φ f g : X → ℝ) → ℝ} {δ : κ → (φ f : X → ℝ) → ℝ} {ω : κ → (φ f g : X → ℝ) → ℍ}
-~~~
+In this directory, [OrdinaryLines.Independence](Independence.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Span.lean](Span.lean#L146) at line 146
+- $( o : j \ne i )$
 
-~~~lean
-theorem algebra_le [Nonempty ι] (Z : Variety B R ι) {V : Submodule ℝ ℍ} (h : ∀ (R ι : Type) [NRing R] [Fintype ι] (Z : Variety B R ι) (c φ f g),
-~~~
+The conclusion is
+
+$$
+Z^{\prime} . \mathsf{Proper} \thinspace y \thinspace j \thinspace m \thinspace f \leftrightarrow Z . \mathsf{Proper} \thinspace y \thinspace j \thinspace m \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem proper
+    (o : j ≠ i) :
+    Z'.Proper y j m f ↔ Z.Proper y j m f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["Independence"]
+    m2["Reduction"]
+    m3["Span"]
+    m4["Scalars"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Walls.Main](../../Walls/Main.lean) · [OrdinaryLines.Independence](Independence.lean) · [OrdinaryLines.Reduction](Reduction.lean) · [OrdinaryLines.Span](Span.lean) · [OrdinaryLines.Scalars](Scalars.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 2 | [OrdinaryLines/Hermitian](Hermitian.lean) → [Threefold/Main](../Main.lean) |
 | Statement | 1 | [OrdinaryLines/Defs](Defs.lean) → [Statement/Threefold](../../Statement/Threefold.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,55 @@ One exit from this directory is [Arithmetic](Arithmetic.lean), imported by [Galo
 
 [ImprimitiveImage/Arithmetic](Arithmetic.lean) → [AutomorphyLifting/AuxiliaryPrimeChoice](../AutomorphyLifting/AuxiliaryPrimeChoice.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Arithmetic.lean](Arithmetic.lean#L640) at line 640
+## Statement of `split_val`
 
-~~~lean
-theorem all : QuotientSameDimensionInjective.{u} ∧
-~~~
+In this directory, [ImprimitiveImage.Arithmetic](Arithmetic.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrobeniusElements.lean](FrobeniusElements.lean#L509) at line 509
+- $\lbrace m \thinspace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem step3Wild : WildInertiaDigitBound.{u} := by
-~~~
+- $( \mathsf{hm} : m . \mathsf{Prime} )$
+
+- $( \mathsf{hn} : n \ne 0 )$
+
+The conclusion is
+
+$$
+\exists n^{\prime} , n = m^{\mathsf{padicValNat}} \thinspace m \thinspace n \cdot n^{\prime} \land \mathsf{Nat} . \mathsf{Coprime} \thinspace m \thinspace n^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem split_val
+    {m n : ℕ}
+    (hm : m.Prime)
+    (hn : n ≠ 0) :
+    ∃ n', n = m ^ padicValNat m n * n' ∧ Nat.Coprime m n'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrobeniusElements"]
+    m1["Arithmetic"]
+    m2["ArithmeticStatement"]
+    m3["DimensionStatement"]
+    m4["AuxiliaryPrimeChoice"]
+    m5["PowerSeriesCriterion"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ImprimitiveImage.FrobeniusElements](FrobeniusElements.lean) · [ImprimitiveImage.Arithmetic](Arithmetic.lean) · [ImprimitiveImage.ArithmeticStatement](ArithmeticStatement.lean) · [ImprimitiveImage.DimensionStatement](DimensionStatement.lean) · [AutomorphyLifting.AuxiliaryPrimeChoice](../AutomorphyLifting/AuxiliaryPrimeChoice.lean) · [LiftingRings.PowerSeriesCriterion](../LiftingRings/PowerSeriesCriterion.lean)
 
 ## Files here
 
@@ -60,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphyLifting | 2 | [ImprimitiveImage/Arithmetic](Arithmetic.lean) → [AutomorphyLifting/AuxiliaryPrimeChoice](../AutomorphyLifting/AuxiliaryPrimeChoice.lean) |
 | ClassFieldTheory | 1 | [ImprimitiveImage/FrobeniusElements](FrobeniusElements.lean) → [CMExtension/ArtinMap](../../ClassFieldTheory/CMExtension/ArtinMap.lean) |
 | LiftingRings | 1 | [ImprimitiveImage/Arithmetic](Arithmetic.lean) → [LiftingRings/PowerSeriesCriterion](../LiftingRings/PowerSeriesCriterion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

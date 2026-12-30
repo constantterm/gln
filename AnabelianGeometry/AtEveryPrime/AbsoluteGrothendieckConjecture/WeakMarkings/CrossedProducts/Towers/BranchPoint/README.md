@@ -16,17 +16,55 @@ One exit from this directory is [Corollaries](Corollaries.lean), imported by [Cr
 
 [BranchPoint/Corollaries](Corollaries.lean) → [BranchedTower/Existence](../../BranchedTower/Existence.lean) → … 4 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [Corollaries.lean](Corollaries.lean#L164) at line 164
+## Statement of `tower_M_antitone_atEveryPrime`
 
-~~~lean
-theorem cuspClassesMultiplicityOne_of_in_atEveryPrime (h : TowerFormsPoints.InAtEveryPrime p) : CuspClassesMultiplicityOneAtEveryPrime p := by
-~~~
+In this directory, [BranchPoint.PlaceCase](PlaceCase.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Theorems.lean](Theorems.lean#L65) at line 65
+- $( T : \mathbf{N1} \thinspace A )$
 
-~~~lean
-theorem picardReductionImplication_holds₅_atEveryPrime : GaussPointClassStatementAtEveryPrime p := fun h hc =>
-~~~
+- $\lbrace U \thinspace W : \mathsf{Subgroup} \thinspace X . F \rbrace$
+
+- $( \mathsf{hWU} : W \le U )$
+
+Here $\mathbf{N1}$ denotes `Pre0AtEveryPrime`.
+
+The conclusion is
+
+$$
+T . M \thinspace U \le T . M \thinspace W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tower_M_antitone_atEveryPrime
+    (T : Pre0AtEveryPrime A)
+    {U W : Subgroup X.F}
+    (hWU : W ≤ U) :
+    T.M U ≤ T.M W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NonconstantZero"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Weak<br/>Markings.CrossedProducts.Towers.BranchPoint.PlaceCase"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.Weak<br/>Markings.CrossedProducts.Towers.BranchPoint.PlaceCase"]
+    m3["FormPullback"]
+    m4["CoordinateLimit"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[BranchPoint.NonconstantZero](NonconstantZero.lean) · [BranchPoint.PlaceCase](PlaceCase.lean) · [BranchPoint.PlaceCase](../../../../../../AbsoluteGrothendieckConjecture/WeakMarkings/CrossedProducts/Towers/BranchPoint/PlaceCase.lean) · [TowersToLine.FormPullback](../TowersToLine/FormPullback.lean) · [BranchPoint.CoordinateLimit](CoordinateLimit.lean)
 
 ## Files here
 
@@ -80,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | BranchedTower | 2 | [BranchPoint/Corollaries](Corollaries.lean) → [BranchedTower/Existence](../../BranchedTower/Existence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

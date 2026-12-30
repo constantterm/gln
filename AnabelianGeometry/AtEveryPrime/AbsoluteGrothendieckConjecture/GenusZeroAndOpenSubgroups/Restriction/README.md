@@ -16,11 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [Restriction/Main](Main.lean) → [GenusZeroAndOpenSubgroups/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `restrictionToOpenSubgroup_holds₃_atEveryPrime`
 
-~~~lean
-theorem restrictionToOpenSubgroup_holds₃_atEveryPrime : RestrictionStatementAtEveryPrime p := by
-~~~
+In this directory, [Restriction.Main](Main.lean#L11) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `RestrictionStatementAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem restrictionToOpenSubgroup_holds₃_atEveryPrime :
+    RestrictionStatementAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>GenusZeroAndOpenSubgroups.Restriction.Main"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>GenusZeroAndOpenSubgroups.Restriction.Main"]
+    m2["PuncturedSurface<br/>Weights.Main"]
+    m3["Statement"]
+    m4["GenusZeroAndOpen<br/>Subgroups.Main"]
+    m5["CocycleProduct"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Restriction.Main](../../../../AbsoluteGrothendieckConjecture/GenusZeroAndOpenSubgroups/Restriction/Main.lean) · [Restriction.Main](Main.lean) · [PuncturedSurfaceWeights.Main](../../PuncturedSurfaceWeights/Main.lean) · [GenusZeroAndOpenSubgroups.Statement](../Statement.lean) · [GenusZeroAndOpenSubgroups.Main](../Main.lean) · [Assembly.CocycleProduct](../../CuspSections/Assembly/CocycleProduct.lean)
 
 ## Files here
 
@@ -49,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CuspSections | 1 | [Restriction/Main](Main.lean) → [Assembly/CocycleProduct](../../CuspSections/Assembly/CocycleProduct.lean) |
 | Main.lean | 1 | [Restriction/Main](Main.lean) → [GenusZeroAndOpenSubgroups/Main](../Main.lean) |
 | ProPCurveGroup | 1 | [Restriction/Main](Main.lean) → [Weights/ZeroOrOne](../../ProPCurveGroup/Weights/ZeroOrOne.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

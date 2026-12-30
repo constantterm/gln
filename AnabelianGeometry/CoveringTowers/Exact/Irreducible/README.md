@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [Exact/Classes/Ma
 
 [Irreducible/Main](Main.lean) → [Classes/Main](../Classes/Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L83) at line 83
+## Statement of `HasDefect.exists_eq`
 
-~~~lean
-theorem irreducibleStep (h : Setting ρ Φ) : IrreducibleStep Φ := by
-~~~
+In this directory, [Irreducible.Johnson](Johnson.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Dichotomy.lean](Dichotomy.lean#L89) at line 89
+- $( \mathsf{hy} : \mathsf{HasDefect} \thinspace \tau \thinspace y \thinspace b )$
 
-~~~lean
-theorem dichotomyStep (hΦ : Setting ρ Φ) (hV : IsOpen (V₀.ker : Set (derived Φ.kernel 1)))
-~~~
+- $( \mathsf{hW} : \mathsf{IsOpenIn} \thinspace W \thinspace ( \mathsf{derived} \thinspace \Phi . \mathsf{kernel} \thinspace 1 ) )$
+
+- $\lbrace w : W \rbrace$
+
+- $( \mathsf{hw} : w . 1 \in \mathsf{normalFrattini} \thinspace p \thinspace W )$
+
+The conclusion is
+
+$$
+\exists a , y \thinspace w = \tau \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem HasDefect.exists_eq
+    (hy : HasDefect τ y b)
+    (hW : IsOpenIn W (derived Φ.kernel 1))
+    {w : W}
+    (hw : w.1 ∈ normalFrattini p W) :
+    ∃ a, y w = τ a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic.Johnson"]
+    m1["Irreducible.Johnson"]
+    m2["Operators"]
+    m3["Difference"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Basic.Johnson](../Basic/Johnson.lean) · [Irreducible.Johnson](Johnson.lean) · [Irreducible.Operators](Operators.lean) · [Irreducible.Difference](Difference.lean)
 
 ## Files here
 
@@ -70,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Classes | 1 | [Irreducible/Main](Main.lean) → [Classes/Main](../Classes/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

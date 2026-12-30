@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [InvariantIntegral/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `mem_boundedEntriesSet_iff`
 
-~~~lean
-theorem main : ReductionTheory.St_mat → St_lin → BorelIwasawaIntegration → St_inv := by
-~~~
+In this directory, [InvariantIntegral.Finiteness](Finiteness.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Finiteness.lean](Finiteness.lean#L64) at line 64
+- $( C : \mathbb{R} )$
 
-~~~lean
-theorem fin' (hL : Lc μ Kp Ts) {ν : Measure (GL (Fin n) K)} (hν : IsHaarProbabilityOn (Kp n) ν) (C : ℝ) (hC : 0 ≤ C) :
-~~~
+- $( x : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace K )$
+
+Here $\mathbf{N1}$ denotes `BoundedEntriesSet`, $\mathbf{N2}$ denotes `HasEntriesBoundedBy`.
+
+The conclusion is
+
+$$
+x \in \mathbf{N1} \thinspace C \leftrightarrow \mathbf{N2} \thinspace C \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_boundedEntriesSet_iff
+    (C : ℝ)
+    (x : GL (Fin n) K) :
+    x ∈ BoundedEntriesSet C ↔ HasEntriesBoundedBy C x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RightInvariance"]
+    m1["Finiteness"]
+    m2["Main"]
+    m3["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[InvariantIntegral.RightInvariance](RightInvariance.lean) · [InvariantIntegral.Finiteness](Finiteness.lean) · [InvariantIntegral.Main](Main.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 1 | [InvariantIntegral/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

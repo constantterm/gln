@@ -16,17 +16,47 @@ One exit from this directory is [AxLemma/Induction](AxLemma/Induction.lean), imp
 
 [AxLemma/Induction](AxLemma/Induction.lean) → [TateCyclotomicTower/AxLemma](../../ReciprocityLaw/DeRham/TateCyclotomicTower/AxLemma.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [AxLemma/Induction.lean](AxLemma/Induction.lean#L12) at line 12
+## Statement of `lt_of_mem_ofFn_of_forall_lt`
 
-~~~lean
-theorem ax_exists_spectralNorm_sub_algebraMap_le_of_conj_le {p : ℕ} (hp : p.Prime) (hpF : ‖(p : F)‖ = (p : ℝ)⁻¹) (n : ℕ) :
-~~~
+In this subtree, [NagataSubstitution.Field](NagataSubstitution/Field.lean#L14) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AxLemma/BinomialNorms.lean](AxLemma/BinomialNorms.lean#L85) at line 85
+- $( \mathsf{vlt} : \forall i , v \thinspace i \lt \mathsf{up} )$
 
-~~~lean
-theorem exists_norm_choose_eq_one_or_prime_pow {F : Type*} [NormedField F] [IsUltrametricDist F] [CharZero F]
-~~~
+The conclusion is
+
+$$
+\forall l \in \mathsf{ofFn} \thinspace v , l \lt \mathsf{up}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma lt_of_mem_ofFn_of_forall_lt
+    (vlt : ∀ i, v i < up) :
+    ∀ l ∈ ofFn v, l < up
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["Field"]
+    m2["NagataSubstitution.Main"]
+    m3["PositiveSubstitution"]
+    m4["Conditional.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Compatibility.MemLp](../../../ForMathlib/Compatibility/MemLp.lean) · [NagataSubstitution.Field](NagataSubstitution/Field.lean) · [NagataSubstitution.Main](NagataSubstitution/Main.lean) · [Coefficients.PositiveSubstitution](CharacteristicPolynomial/Coefficients/PositiveSubstitution.lean) · [Conditional.Main](../../../Reciprocity/FontaineMazur/Automorphy/Conditional/Main.lean)
 
 ## Subdirectories
 
@@ -72,5 +102,3 @@ theorem exists_norm_choose_eq_one_or_prime_pow {F : Type*} [NormedField F] [IsUl
 | SingleWeightOne | 29 | [Invariants/ComponentLemmas](Invariants/ComponentLemmas.lean) → [Jets/RadiiAndCharacters](../SingleWeightOne/Jets/RadiiAndCharacters.lean) |
 | SenTheoryFullRank | 27 | [BaseChange/BaseField](ComponentDecomposition/BaseChange/BaseField.lean) → [GaussPoints/Statement](../SenTheoryFullRank/GaussPoints/Statement.lean) |
 | SenModuleBundle | 25 | [Defs/LeafBundle](Defs/LeafBundle.lean) → [SenModuleBundle/Defs](../SenModuleBundle/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

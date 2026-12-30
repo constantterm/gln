@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Siegel/Assembly/
 
 [GaloisConjugation/Main](Main.lean) → [Assembly/Main](../Assembly/Main.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L28) at line 28
+## Statement of `cong_iff`
 
-~~~lean
-theorem all (o : Leaves1) : Leaves1 :=
-~~~
+In this directory, [GaloisConjugation.Basic](Basic.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L162) at line 162
+- $\lbrace N : \mathbb{N} \rbrace$
 
-~~~lean
-theorem irr_cover {M : ℕ} {B : Set (Pt g)} (hB : B ⊆ siegel g) (ne : B.Nonempty)
-~~~
+- $\lbrace A \thinspace B : \mathsf{Mat} \thinspace g \thinspace \mathbb{Z} \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{Cong} \thinspace N \thinspace A \thinspace B \leftrightarrow \mathsf{rd} \thinspace N \thinspace A = \mathsf{rd} \thinspace N \thinspace B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cong_iff
+    {N : ℕ}
+    {A B : Mat g ℤ} :
+    Cong N A B ↔ rd N A = rd N B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AlgebraicityStatements"]
+    m1["Basic"]
+    m2["ConjugateDomains"]
+    m3["CongruenceNearness"]
+    m4["Conjugation"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Siegel.AlgebraicityStatements](../AlgebraicityStatements.lean) · [GaloisConjugation.Basic](Basic.lean) · [GaloisConjugation.ConjugateDomains](ConjugateDomains.lean) · [GaloisConjugation.CongruenceNearness](CongruenceNearness.lean) · [GaloisConjugation.Conjugation](Conjugation.lean)
 
 ## Files here
 
@@ -61,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisAction | 2 | [GaloisConjugation/Basic](Basic.lean) → [GaloisAction/Action](../GaloisAction/Action.lean) |
 | GenusDoubling | 2 | [GaloisConjugation/Basic](Basic.lean) → [GenusDoubling/DistinctEmbeddings](../GenusDoubling/DistinctEmbeddings.lean) |
 | Assembly | 1 | [GaloisConjugation/Main](Main.lean) → [Assembly/Main](../Assembly/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

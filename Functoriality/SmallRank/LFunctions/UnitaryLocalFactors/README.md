@@ -16,17 +16,55 @@ One exit from this directory is [FromReference](FromReference.lean), imported by
 
 [UnitaryLocalFactors/FromReference](FromReference.lean) → [ShiftedNonvanishing/Main](../ShiftedNonvanishing/Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FromReference.lean](FromReference.lean#L22) at line 22
+## Statement of `exists_eq_xm_mul_of_apply_zero`
 
-~~~lean
-theorem localConclusion_of_existsReference {φ : Datum σ0.S n b0} {Cand : Set (RealSubfieldPlacesOutside σ0.S)}
-~~~
+In this directory, [UnitaryLocalFactors.LaurentPolynomialOrder](LaurentPolynomialOrder.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ReferenceTheorem.lean](ReferenceTheorem.lean#L23) at line 23
+- $( \mathsf{hq} : 1 \lt q )$
 
-~~~lean
-theorem exists_localPack_valid (H : Hyps) (φ : Datum σ0.S n b0) (n1 : 1 ≤ n) (hb0 : 0 ≤ b0) (hU : Unr E) (hL : Lift m σ0 ℒ)
-~~~
+- $\lbrace r : \mathsf{LR} \thinspace q \rbrace$
+
+- $( h : r . 1 \thinspace 0 = 0 )$
+
+The conclusion is
+
+$$
+\exists r^{\prime} : \mathsf{LR} \thinspace q , r = \mathsf{xm} \thinspace q \cdot r^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eq_xm_mul_of_apply_zero
+    (hq : 1 < q)
+    {r : LR q}
+    (h : r.1 0 = 0) :
+    ∃ r' : LR q, r = xm q * r'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GoodPlaceRelation"]
+    m1["LaurentPolynomialOrder"]
+    m2["HermitianForms"]
+    m3["Statements02"]
+    m4["ReferenceChoice"]
+    m5["OrderOfVanishing"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[UnitaryLocalFactors.GoodPlaceRelation](GoodPlaceRelation.lean) · [UnitaryLocalFactors.LaurentPolynomialOrder](LaurentPolynomialOrder.lean) · [UnitaryLocalFactors.HermitianForms](HermitianForms.lean) · [UnitaryZetaIntegrals.Statements02](../UnitaryZetaIntegrals/Statements02.lean) · [UnitaryLocalFactors.ReferenceChoice](ReferenceChoice.lean) · [ShiftedNonvanishing.OrderOfVanishing](../ShiftedNonvanishing/OrderOfVanishing.lean)
 
 ## Files here
 
@@ -67,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 3 | [UnitaryLocalFactors/Main](Main.lean) → [UnitaryLift/Main](../../AutomorphicForms/UnitaryLift/Main.lean) |
 | UnitaryConverse | 2 | [UnitaryLocalFactors/FromReference](FromReference.lean) → [UnitaryConverse/IrreducibleWhittakerModels](../UnitaryConverse/IrreducibleWhittakerModels.lean) |
 | UnitaryUnfolding | 1 | [UnitaryLocalFactors/GoodPlaceRelation](GoodPlaceRelation.lean) → [UnitaryUnfolding/ReductionToPureSections](../UnitaryUnfolding/ReductionToPureSections.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

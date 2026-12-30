@@ -16,17 +16,70 @@ One exit from this directory is [Main](Main.lean), imported by [AllJets/LevelOpe
 
 [Conjugation/Main](Main.lean) → [LevelOperators/OperatorsFromBound](../LevelOperators/OperatorsFromBound.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L15) at line 15
+## Statement of `cj_mem_QQ_atEveryPrime`
 
-~~~lean
-theorem conjugationShiftsByDirection_holds_atEveryPrime (p : ℕ) [Fact p.Prime] : ConjugationShiftsByDirectionAtEveryPrime p := by
-~~~
+In this directory, [Conjugation.BidegreeInvariance](BidegreeInvariance.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BidegreeInvariance.lean](BidegreeInvariance.lean#L61) at line 61
+- $( \mathsf{hC} : \mathbf{N1} \thinspace p \thinspace \rho )$
 
-~~~lean
-theorem extend_list_prod_mem_and_apply_eq_zero_atEveryPrime (hC : CtxAtEveryPrime p ρ) (hT : IsSen p (ac p ρ) T) (hV : V.Normal) (hVo : IsOpen (V : Set F)) (q : F)
-~~~
+- $( \mathsf{hT} : \mathsf{IsSen} \thinspace p \thinspace ( \mathsf{ac} \thinspace p \thinspace \rho ) \thinspace T )$
+
+- $( \mathsf{hV} : V . \mathsf{Normal} )$
+
+- $( \mathsf{hVo} : \mathsf{IsOpen} \thinspace ( V : \mathsf{Set} \thinspace F ) )$
+
+- $( q : F )$
+
+- $\lbrace D : \mathsf{Set} \thinspace ( \mathbb{N} \times \mathbb{N} ) \rbrace$
+
+- $\lbrace h : V \to \mathbb{C} \mathbf{N2} [ p ] \rbrace$
+
+- $( \mathsf{hh} : h \in \mathsf{BidegreeSpan} \thinspace p \thinspace \rho \thinspace V \thinspace D )$
+
+Here $\mathbf{N1}$ denotes `CtxAtEveryPrime`, $\mathbf{N2}$ denotes `_`.
+
+The conclusion is
+
+$$
+\mathsf{cj} \thinspace p \thinspace \mathsf{hV} \thinspace q \thinspace h \in \mathsf{BidegreeSpan} \thinspace p \thinspace \rho \thinspace V \thinspace D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cj_mem_QQ_atEveryPrime
+    (hC : CtxAtEveryPrime p ρ)
+    (hT : IsSen p (ac p ρ) T)
+    (hV : V.Normal)
+    (hVo : IsOpen (V : Set F))
+    (q : F)
+    {D : Set (ℕ × ℕ)}
+    {h : V → ℂ_[p]}
+    (hh : h ∈ BidegreeSpan p ρ V D) :
+    cj p hV q h ∈ BidegreeSpan p ρ V D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.AllJets.Conjugation.BidegreeInvariance"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>AllJets.Conjugation.BidegreeInvariance"]
+    m2["Conjugation"]
+    m3["Main"]
+    m4["CorrectedDerivative"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Conjugation.BidegreeInvariance](../../../../AbsoluteGrothendieckConjecture/AllJets/Conjugation/BidegreeInvariance.lean) · [Conjugation.BidegreeInvariance](BidegreeInvariance.lean) · [DerivativeBasics.Conjugation](../../InnerNilpotentPart/DerivativeBasics/Conjugation.lean) · [Conjugation.Main](Main.lean) · [LevelOperators.CorrectedDerivative](../LevelOperators/CorrectedDerivative.lean)
 
 ## Files here
 
@@ -55,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LevelOperators | 2 | [Conjugation/Main](Main.lean) → [LevelOperators/OperatorsFromBound](../LevelOperators/OperatorsFromBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

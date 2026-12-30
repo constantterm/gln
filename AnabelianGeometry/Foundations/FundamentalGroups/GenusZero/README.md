@@ -16,17 +16,59 @@ One exit from this directory is [Defs](Defs.lean), imported by [FundamentalGroup
 
 [GenusZero/Defs](Defs.lean) → [GenusZeroFiniteness/Defs](../GenusZeroFiniteness/Defs.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L16) at line 16
+## Statement of `mem_towerPlaceMap`
 
-~~~lean
-abbrev ClosureResidueField (u : ValuationSubring (HE.Cl K)) : Type := IsLocalRing.ResidueField u
-~~~
+In this directory, [GenusZero.ReducedTowerLemmas](ReducedTowerLemmas.lean#L72) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntertwiningSteps.lean](IntertwiningSteps.lean#L77) at line 77
+- $( \rho : \mathbf{N1} \thinspace l \thinspace b )$
 
-~~~lean
-theorem matchExtensionOfRigidityUnit_of_steps (hIn : Nf0SL2.MatchesDifferByInnerAutomorphism) (hOut : Nf0SL2.Out) (hIso : Nf0SL2.Iso)
-~~~
+$$
+( W : \mathsf{towerPlace} \thinspace k^{\prime} \thinspace ( \mathsf{RatFunc} \thinspace k^{\prime} ) \thinspace ( \mathbf{N2} \thinspace ( \mathsf{RatFunc} \thinspace k^{\prime} ) ) \thinspace l \thinspace ( \mathsf{ptS} \thinspace b ) )
+$$
+
+- $( x : \mathbf{N3} \thinspace l \thinspace b )$
+
+Here $\mathbf{N1}$ denotes `MarkedLineGaloisGroup`, $\mathbf{N2}$ denotes `AlgebraicClosure`, $\mathbf{N3}$ denotes `MarkedLineTower`.
+
+The conclusion is
+
+$$
+x \in ( \mathsf{towerPlaceMap} \thinspace \rho \thinspace W ) . 1 \leftrightarrow \rho . \mathsf{symm} \thinspace x \in W . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_towerPlaceMap
+    (ρ : MarkedLineGaloisGroup l b)
+    (W : towerPlace k' (RatFunc k') (AlgebraicClosure (RatFunc k')) l (ptS b))
+    (x : MarkedLineTower l b) :
+    x ∈ (towerPlaceMap ρ W).1 ↔ ρ.symm x ∈ W.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ReducedTowers"]
+    m1["ReducedTowerLemmas"]
+    m2["ResidueFieldAlgClosed"]
+    m3["KernelIsomorphism"]
+    m4["OnlyIfReduction"]
+    m5["Free"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GenusZero.ReducedTowers](ReducedTowers.lean) · [GenusZero.ReducedTowerLemmas](ReducedTowerLemmas.lean) · [Specialization.ResidueFieldAlgClosed](../Specialization/ResidueFieldAlgClosed.lean) · [GroupOfPairs.KernelIsomorphism](../GroupOfPairs/KernelIsomorphism.lean) · [GenusZeroFrobeniusCriterion.OnlyIfReduction](../GenusZeroFrobeniusCriterion/OnlyIfReduction.lean) · [Specialisation.Free](../Specialisation/Free.lean)
 
 ## Files here
 
@@ -81,5 +123,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Specialisation | 4 | [GenusZero/Defs](Defs.lean) → [Specialisation/Statement](../Specialisation/Statement.lean) |
 | CanonicalInertiaGenerators | 2 | [GenusZero/Defs](Defs.lean) → [CanonicalInertiaGenerators/RootsNormPowerLemmas](../CanonicalInertiaGenerators/RootsNormPowerLemmas.lean) |
 | ChainLifting | 2 | [GenusZero/FrobeniusData](FrobeniusData.lean) → [ChainLifting/NormalisedPoints](../ChainLifting/NormalisedPoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,54 @@ One exit from this directory is [Superadditivity](Superadditivity.lean), importe
 
 [PlaceIncrements/Superadditivity](Superadditivity.lean) → [LiouvillePoints/ChainAdditivity](../../WittJets/LiouvillePoints/ChainAdditivity.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Superadditivity.lean](Superadditivity.lean#L143) at line 143
+## Statement of `clip_mem_bounded`
 
-~~~lean
-theorem col_all (x z : S.X) :
-~~~
+In this directory, [PlaceIncrements.Limits](Limits.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SquarefreePlace.lean](SquarefreePlace.lean#L78) at line 78
+$$
+( a : \mathbb{R}_{\ge 0} )
+$$
 
-~~~lean
-theorem exists_worst_prime {u : ℕ → ℕ} (h : (LimitPlaceIndex.fin u).IsAdmissiblePlace R) (sq : ∀ i, Squarefree (u i)) (x z : S.X) :
-~~~
+- $( x : S . X )$
+
+The conclusion is
+
+$$
+S . \mathsf{clip} \thinspace a \thinspace x \in S . \mathsf{bdd} \thinspace ( 2 \cdot a )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem clip_mem_bounded
+    (a : ℝ≥0)
+    (x : S.X) :
+    S.clip a x ∈ S.bdd (2 * a)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Limits"]
+    m2["Place"]
+    m3["SquarefreePlace"]
+    m4["FiberContact"]
+    m5["LocalLength"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Variables.Basic](../Variables/Basic.lean) · [PlaceIncrements.Limits](Limits.lean) · [Transfer.Place](../Transfer/Place.lean) · [PlaceIncrements.SquarefreePlace](SquarefreePlace.lean) · [GoodPrimes.FiberContact](../GoodPrimes/FiberContact.lean) · [LiouvillePoints.LocalLength](../../WittJets/LiouvillePoints/LocalLength.lean)
 
 ## Files here
 
@@ -59,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GoodPrimes | 2 | [PlaceIncrements/Limits](Limits.lean) → [GoodPrimes/FiberContact](../GoodPrimes/FiberContact.lean) |
 | Transfer | 2 | [PlaceIncrements/OneIndex](OneIndex.lean) → [Transfer/Superadditivity](../Transfer/Superadditivity.lean) |
 | WittJets | 2 | [PlaceIncrements/Superadditivity](Superadditivity.lean) → [LiouvillePoints/ChainAdditivity](../../WittJets/LiouvillePoints/ChainAdditivity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

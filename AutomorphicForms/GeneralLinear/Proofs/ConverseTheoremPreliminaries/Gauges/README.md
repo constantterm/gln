@@ -16,17 +16,51 @@ One exit from this directory is [Duality](Duality.lean), imported by [GeneralLin
 
 [Gauges/Duality](Duality.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Duality.lean](Duality.lean#L62) at line 62
+## Statement of `idempotentCut_apply`
 
-~~~lean
-theorem main : St_base → InverseTransposeLongWeylRules → GaugeBoundPassesToDual := by
-~~~
+In this directory, [Gauges.IdempotentCut](IdempotentCut.lean#L69) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeightedGauge.lean](WeightedGauge.lean#L10) at line 10
+- $( e : \mathsf{Ad} \thinspace k )$
 
-~~~lean
-theorem main : St_base → RankinSelbergUniformGauge := by
-~~~
+- $( \mathsf{he} : e \cdot e = e )$
+
+- $( x : \mathsf{Ad} \thinspace k )$
+
+The conclusion is
+
+$$
+\mathsf{kU} \thinspace e \thinspace \mathsf{he} \thinspace x = e \cdot x + ( 1 - e )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem idempotentCut_apply
+    (e : Ad k)
+    (he : e * e = e)
+    (x : Ad k) :
+    kU e he x = e * x + (1 - e)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WhittakerGauges"]
+    m1["IdempotentCut"]
+    m2["Bounds"]
+    m3["MirabolicDecomposition"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ConverseTheoremPreliminaries.WhittakerGauges](../../../ConverseTheoremPreliminaries/WhittakerGauges.lean) · [Gauges.IdempotentCut](IdempotentCut.lean) · [Gauges.Bounds](Bounds.lean) · [Summability.MirabolicDecomposition](../../ArchimedeanConverse/Summability/MirabolicDecomposition.lean)
 
 ## Files here
 
@@ -63,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EigenvectorFromZeros | 2 | [Gauges/NormLowerBound](NormLowerBound.lean) → [Decay/DiagonalElements](../../EigenvectorFromZeros/Decay/DiagonalElements.lean) |
 | EveryPlace | 2 | [Gauges/Duality](Duality.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | EisensteinSums | 1 | [Gauges/NormLowerBound](NormLowerBound.lean) → [ArchimedeanKernel/IntegrationFunctional](../../EisensteinSums/ArchimedeanKernel/IntegrationFunctional.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [TiltOfIntegers](TiltOfIntegers.lean), imported 
 
 [PrimitiveComparison/TiltOfIntegers](TiltOfIntegers.lean) → [PeriodRings/UnramifiedAlgebraicElements](../../../../Results/Clauses/PadicHodgeTheory/PeriodRings/UnramifiedAlgebraicElements.lean) → [PeriodRings/Main](../../../../Results/Clauses/PadicHodgeTheory/PeriodRings/Main.lean) → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TiltOfIntegers.lean](TiltOfIntegers.lean#L46) at line 46
+## Statement of `exists_mul_eq_prime_sub_mul_xi`
 
-~~~lean
-theorem exists_ainf : ∃ u : PadicHodge.Ainf p →+* DeRhamLocal.Ainf p, Function.Surjective u ∧ (∀ a, u a ∈ DeRhamLocal.kerTheta p ↔ PadicHodge.θ p a = 0) ∧
-~~~
+In this directory, [PrimitiveComparison.MaximalRings](MaximalRings.lean#L57) gives the following theorem. Section variables and instances remain in scope.
 
-From [PeriodRingQuotient.lean](PeriodRingQuotient.lean#L23) at line 23
+The conclusion is
 
-~~~lean
-theorem bridge {A : Type} [CommRing A] [Algebra ℤ_[p] A] {S : Setting p (DeRhamLocal.PadicAbsoluteGaloisGroup₃ p) A} {u : A →+* DeRhamLocal.Ainf p} {ξ : A}
-~~~
+$$
+\exists c \thinspace d : \mathsf{Ainf} \thinspace p , \mathsf{mu1} \thinspace p \cdot c = p - d \cdot \mathsf{xi} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mul_eq_prime_sub_mul_xi :
+    ∃ c d : Ainf p, mu1 p * c = p - d * xi p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MaximalRingAlgebra"]
+    m1["MaximalRings"]
+    m2["AdicCompletion"]
+    m3["Thickenings"]
+    m4["MaximalRingQuotient"]
+    m5["Lemmas"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PrimitiveComparison.MaximalRingAlgebra](MaximalRingAlgebra.lean) · [PrimitiveComparison.MaximalRings](MaximalRings.lean) · [PerfectRings.AdicCompletion](../../../../Functoriality/SmallRank/PadicHodgeTheory/PerfectRings/AdicCompletion.lean) · [PoincareLemma.Thickenings](../../../../Functoriality/SmallRank/PadicHodgeTheory/PoincareLemma/Thickenings.lean) · [PrimitiveComparison.MaximalRingQuotient](MaximalRingQuotient.lean) · [PrimitiveComparison.Lemmas](Lemmas.lean)
 
 ## Files here
 
@@ -69,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PeriodSheaf | 2 | [PrimitiveComparison/PeriodSheaf](PeriodSheaf.lean) → [PeriodSheaf/Injectivity](../PeriodSheaf/Injectivity.lean) |
 | HodgeTateWeights | 1 | [PrimitiveComparison/PeriodRingComparison](PeriodRingComparison.lean) → [HodgeTateWeights/SenLatticeAdmissible](../HodgeTateWeights/SenLatticeAdmissible.lean) |
 | Results | 1 | [PrimitiveComparison/TiltOfIntegers](TiltOfIntegers.lean) → [PeriodRings/UnramifiedAlgebraicElements](../../../../Results/Clauses/PadicHodgeTheory/PeriodRings/UnramifiedAlgebraicElements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

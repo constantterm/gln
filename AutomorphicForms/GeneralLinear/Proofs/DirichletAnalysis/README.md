@@ -16,17 +16,50 @@ One exit from this directory is [InverseGammaBound](InverseGammaBound.lean), imp
 
 [DirichletAnalysis/InverseGammaBound](InverseGammaBound.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InverseGammaBound.lean](InverseGammaBound.lean#L9) at line 9
+## Statement of `L_pos`
 
-~~~lean
-theorem main : GeneralLinearForms.DirichletAnalysis.GammaRealUpperBound → GeneralLinearForms.DirichletAnalysis.GammaRealInverseBound := by
-~~~
+In this directory, [DirichletAnalysis.LandauDerivatives](LandauDerivatives.lean#L19) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GammaUpperBound.lean](GammaUpperBound.lean#L34) at line 34
+- $( \mathsf{hQ} : \forall p , 1 \lt Q \thinspace p )$
 
-~~~lean
-theorem main : GammaRealUpperBound := by
-~~~
+- $( p : \iota )$
+
+The conclusion is
+
+$$
+0 \lt L \thinspace Q \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma L_pos
+    (hQ : ∀ p, 1 < Q p)
+    (p : ι) :
+    0 < L Q p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SeriesAndEntireFunctions"]
+    m1["LandauDerivatives"]
+    m2["LandauExtension"]
+    m3["GammaUpperBound"]
+    m4["LandauLemma"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[DirichletAnalysis.SeriesAndEntireFunctions](../../DirichletAnalysis/SeriesAndEntireFunctions.lean) · [DirichletAnalysis.LandauDerivatives](LandauDerivatives.lean) · [DirichletAnalysis.LandauExtension](LandauExtension.lean) · [DirichletAnalysis.GammaUpperBound](GammaUpperBound.lean) · [DirichletAnalysis.LandauLemma](LandauLemma.lean)
 
 ## Files here
 
@@ -67,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanConverse | 4 | [DirichletAnalysis/GammaUpperBound](GammaUpperBound.lean) → [EntireFunctions/Orders](../ArchimedeanConverse/EntireFunctions/Orders.lean) |
 | ArchimedeanWhittakerIntegrals | 1 | [DirichletAnalysis/GammaUpperBound](GammaUpperBound.lean) → [GammaFactors/InverseGammaBound](../ArchimedeanWhittakerIntegrals/GammaFactors/InverseGammaBound.lean) |
 | EveryPlace | 1 | [DirichletAnalysis/InverseGammaBound](InverseGammaBound.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

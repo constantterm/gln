@@ -16,17 +16,50 @@ One exit from this directory is [TwoFixedVertices](TwoFixedVertices.lean), impor
 
 [ProfiniteTree/TwoFixedVertices](TwoFixedVertices.lean) → [Functoriality/Rigidity](../../NodalSurfaceGroups/Functoriality/Rigidity.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TwoFixedVertices.lean](TwoFixedVertices.lean#L18) at line 18
+## Statement of `tr_conj_inv`
 
-~~~lean
-theorem tr_star_main : FixesTwoVerticesFixesEdge p := by
-~~~
+In this directory, [ProfiniteTree.CuspElementsInVertexGroups](CuspElementsInVertexGroups.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OpenNormalLimits.lean](OpenNormalLimits.lean#L45) at line 45
+- $( c \thinspace t \thinspace h : F )$
 
-~~~lean
-theorem tr_closed (W : Subgroup F) (hWc : IsClosed (W : Set F)) (f h : X → X) (hf : Continuous f)
-~~~
+- $( \mathsf{hh} : h \in \mathsf{Cyc} \thinspace ( t \cdot c \cdot t^{-1} ) )$
+
+The conclusion is
+
+$$
+t^{-1} \cdot h \cdot t \in \mathsf{Cyc} \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tr_conj_inv
+    (c t h : F)
+    (hh : h ∈ Cyc (t * c * t⁻¹)) :
+    t⁻¹ * h * t ∈ Cyc c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EdgeMeasure"]
+    m1["CuspElements<br/>InVertexGroups"]
+    m2["Reduction"]
+    m3["StabiliserImages"]
+    m4["TwoFixedVertices"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[ProfiniteTree.EdgeMeasure](EdgeMeasure.lean) · [ProfiniteTree.CuspElementsInVertexGroups](CuspElementsInVertexGroups.lean) · [Assembly.Reduction](../Assembly/Reduction.lean) · [DoubleFunctoriality.StabiliserImages](../../NodalCurves/DoubleFunctoriality/StabiliserImages.lean) · [ProfiniteTree.TwoFixedVertices](TwoFixedVertices.lean)
 
 ## Files here
 
@@ -66,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | VertexGroupSides | 2 | [ProfiniteTree/FixedOrbit](FixedOrbit.lean) → [VertexGroupSides/Main](../VertexGroupSides/Main.lean) |
 | LevelComparison | 1 | [ProfiniteTree/TwoFixedVertices](TwoFixedVertices.lean) → [GraphContraction/FixedEdges](../../LevelComparison/GraphContraction/FixedEdges.lean) |
 | NodalDataConverse | 1 | [ProfiniteTree/TwoFixedVertices](TwoFixedVertices.lean) → [VertexGroupInjectivity/FixedEdges](../../NodalDataConverse/VertexGroupInjectivity/FixedEdges.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

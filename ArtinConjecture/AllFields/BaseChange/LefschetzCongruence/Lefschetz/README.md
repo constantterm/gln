@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [AllFields/Assemb
 
 [Lefschetz/Main](Main.lean) → [Assembly/PatchedChains](../../../Assembly/PatchedChains.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `cl_eq`
 
-~~~lean
-theorem TraceOperator.congruence (H : TraceOperator p κ) (h2 : p ≠ 2) : TraceCongruence p κ := by
-~~~
+In this directory, [Lefschetz.FullerTensorInduction](FullerTensorInduction.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L116) at line 116
+- $\lbrace s \thinspace s^{\prime} : \mathsf{Seq} \thinspace y \thinspace m \thinspace n \rbrace$
 
-~~~lean
-theorem fixι_comp (g : Aut X) : fixι g ≫ g.hom = fixι g := by ext n x; exact x.2
-~~~
+The conclusion is
+
+$$
+\mathsf{cl} \thinspace s = \mathsf{cl} \thinspace s^{\prime} \leftrightarrow \mathsf{Rel} \thinspace y \thinspace m \thinspace n \thinspace s \thinspace s^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cl_eq
+    {s s' : Seq y m n} :
+    cl s = cl s' ↔ Rel y m n s s'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteDimension"]
+    m1["FullerTensorInduction"]
+    m2["FullerFixedLoci"]
+    m3["RootOfOperator"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Spaces.FiniteDimension](../Spaces/FiniteDimension.lean) · [Lefschetz.FullerTensorInduction](FullerTensorInduction.lean) · [Lefschetz.FullerFixedLoci](FullerFixedLoci.lean) · [Lefschetz.RootOfOperator](RootOfOperator.lean)
 
 ## Files here
 
@@ -73,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Layers | 5 | [Lefschetz/LayerDefs](LayerDefs.lean) → [Layers/Evaluation](../Layers/Evaluation.lean) |
 | Spaces | 2 | [Lefschetz/Defs](Defs.lean) → [Spaces/CyclicTowerDefs](../Spaces/CyclicTowerDefs.lean) |
 | SphereSpectrum | 2 | [Lefschetz/LayerCongruence](LayerCongruence.lean) → [SphereSpectrum/Join](../../../SphereSpectrum/Join.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

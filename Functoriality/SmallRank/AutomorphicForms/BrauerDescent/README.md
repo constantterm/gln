@@ -16,17 +16,49 @@ One exit from this directory is [FrobeniusData](FrobeniusData.lean), imported by
 
 [BrauerDescent/FrobeniusData](FrobeniusData.lean) → [ConjugateSelfDual/ModelOverSubfield](../../GaloisRepresentations/ConjugateSelfDual/ModelOverSubfield.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FrobeniusData.lean](FrobeniusData.lean#L475) at line 475
+## Statement of `exN`
 
-~~~lean
-theorem biquadraticCMDescent_of_inputs (dn : TotallyRealFunctoriality.Down) (ga : AutomorphyLifting.GaloisRepresentationExistsOddRank) (smo : BaseChangeAndInduction.UnitaryIsobaricStrongMultiplicityOne)…
-~~~
+In this directory, [BrauerDescent.FrobeniusData](FrobeniusData.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L1328) at line 1328
+- $( B : \mathsf{Finset} \thinspace \mathbb{N} )$
 
-~~~lean
-theorem nilpotentDescent_of_towerDescent (dt : TowerDescent₂) : NilpotentDescent := by
-~~~
+The conclusion is
+
+$$
+\exists N : \mathbb{N} , N \ne 0 \land \forall P : \mathsf{Ideal} \thinspace \mathsf{Zb} , ( N : \mathsf{Zb} ) \notin P \to \mathsf{Off} \thinspace B \thinspace P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exN
+    (B : Finset ℕ) :
+    ∃ N : ℕ, N ≠ 0 ∧ ∀ P : Ideal Zb, (N : Zb) ∉ P → Off B P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["FrobeniusData"]
+    m2["DegreeOnePlaces"]
+    m3["GaloisActionOnPlaces"]
+    m4["Main"]
+    m5["ModelOverSubfield"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[BrauerDescent.Statement](Statement.lean) · [BrauerDescent.FrobeniusData](FrobeniusData.lean) · [CyclicBaseChange.DegreeOnePlaces](../CyclicBaseChange/DegreeOnePlaces.lean) · [UnitarityOfLifts.GaloisActionOnPlaces](../UnitarityOfLifts/GaloisActionOnPlaces.lean) · [BrauerDescent.Main](Main.lean) · [ConjugateSelfDual.ModelOverSubfield](../../GaloisRepresentations/ConjugateSelfDual/ModelOverSubfield.lean)
 
 ## Files here
 
@@ -69,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DworkAutomorphy | 3 | [BrauerDescent/Statement](Statement.lean) → [DworkAutomorphy/GrothendieckQuasiUnipotence](../DworkAutomorphy/GrothendieckQuasiUnipotence.lean) |
 | ArtinConjecture | 2 | [BrauerDescent/GaloisStepData](GaloisStepData.lean) → [CyclicDescent/Matching](../../../../ArtinConjecture/GaloisFields/AutomorphicForms/CyclicDescent/Matching.lean) |
 | SystemsOfForms | 1 | [BrauerDescent/Statement](Statement.lean) → [SystemsOfForms/Restriction](../SystemsOfForms/Restriction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

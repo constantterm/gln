@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [InnerNilpotentPart/Main](Main.lean) → [AllJets/Main](../AllJets/Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L20) at line 20
+## Statement of `exists_cap_one_cusp_genus_eq_atEveryPrime`
 
-~~~lean
-theorem depthThreeInnerOfUniform_holds_atEveryPrime : DepthThreeInnerOfUniformAtEveryPrime p :=
-~~~
+In this subtree, [SurfaceGroups.OpenSubgroups](SurfaceGroups/OpenSubgroups.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DerivativeBasics/Basic.lean](DerivativeBasics/Basic.lean#L104) at line 104
+- $( B : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem basicProperties_derivative_of_prime_atEveryPrime (p : ℕ) [Fact p.Prime] : BasicProperties₂AtEveryPrime p := fun B c _ hT _ hV =>
-~~~
+Here $\mathbf{N1}$ denotes `BaseAtEveryPrime`, $\mathbf{N2}$ denotes `CapAtEveryPrime`, $\mathbf{N3}$ denotes `OneAtEveryPrime`.
+
+The conclusion is
+
+$$
+\exists c : \mathbf{N2} \thinspace p \thinspace B , \mathbf{N3} \thinspace c \land c . g = B . g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_cap_one_cusp_genus_eq_atEveryPrime
+    (B : BaseAtEveryPrime p) :
+    ∃ c : CapAtEveryPrime p B, OneAtEveryPrime c ∧ c.g = B.g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GroupStatements"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>InnerNilpotentPart.SurfaceGroups.OpenSubgroups"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>InnerNilpotentPart.SurfaceGroups.OpenSubgroups"]
+    m3["UniformWeights"]
+    m4["Levels"]
+    m5["FreeGroupPassage"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[InnerNilpotentPart.GroupStatements](GroupStatements.lean) · [SurfaceGroups.OpenSubgroups](SurfaceGroups/OpenSubgroups.lean) · [SurfaceGroups.OpenSubgroups](../../../AbsoluteGrothendieckConjecture/InnerNilpotentPart/SurfaceGroups/OpenSubgroups.lean) · [OpenSubgroups.UniformWeights](../Splitting/OpenSubgroups/UniformWeights.lean) · [SurfaceGroups.Levels](SurfaceGroups/Levels.lean) · [SurfaceGroups.FreeGroupPassage](SurfaceGroups/FreeGroupPassage.lean)
 
 ## Subdirectories
 
@@ -70,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllJets | 23 | [InnerNilpotentPart/Main](Main.lean) → [AllJets/Main](../AllJets/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

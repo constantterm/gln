@@ -16,17 +16,51 @@ One exit from this directory is [MainTheoremsReduction](MainTheoremsReduction.le
 
 [ConverseTheorem/MainTheoremsReduction](MainTheoremsReduction.lean) → [LocalConstants/InducedCharacterStatements](../LocalConstants/InducedCharacterStatements.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MainTheoremsReduction.lean](MainTheoremsReduction.lean#L10) at line 10
+## Statement of `mem_Am`
 
-~~~lean
-def LocalTwistFactorExchange : Prop := AllL fun _ ε r => AllF fun F _ _ => ∀ (τ : RamanujanSelberg.Form F) (φ : Fam F) (S : Finset (RamanujanSelberg.Pl F))
-~~~
+In a related module on the import path, [RankinSelberg.GlobalChoices](../../../SolubleLayers/AutomorphicForms/RankinSelberg/GlobalChoices.lean#L73) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FamilyCount.lean](FamilyCount.lean#L14) at line 14
+- $\lbrace x : \mathbf{N1} . \mathsf{Ad} \thinspace k \rbrace$
 
-~~~lean
-structure LocalWhittakerBounds : Prop where
-~~~
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`, $\mathbf{N2}$ denotes `AntiInvariantAdeles`.
+
+The conclusion is
+
+$$
+x \in \mathbf{N2} \thinspace c \leftrightarrow c \thinspace x = - x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_Am
+    {x : RamanujanSelberg.Ad k} :
+    x ∈ AntiInvariantAdeles c ↔ c x = -x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FamilyCount"]
+    m1["GlobalChoices"]
+    m2["FamilyMoments"]
+    m3["Defs"]
+    m4["Statement"]
+    m5["AdmissibleTranslations"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[ConverseTheorem.FamilyCount](FamilyCount.lean) · [RankinSelberg.GlobalChoices](../../../SolubleLayers/AutomorphicForms/RankinSelberg/GlobalChoices.lean) · [InducedDatum.FamilyMoments](../InducedDatum/FamilyMoments.lean) · [FamilySystems.Defs](../FamilySystems/Defs.lean) · [EllipticRepresentations.Statement](../../PadicGroups/EllipticRepresentations/Statement.lean) · [ConverseTheorem.AdmissibleTranslations](AdmissibleTranslations.lean)
 
 ## Files here
 
@@ -79,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 6 | [ConverseTheorem/AdmissibleTranslations](AdmissibleTranslations.lean) → [ThetaSpectralDecomposition/Statement](../../AutomorphicForms/ThetaSpectralDecomposition/Statement.lean) |
 | SolubleLayers | 5 | [ConverseTheorem/FamilyCount](FamilyCount.lean) → [RankinSelberg/AsaiTwist](../../../SolubleLayers/AutomorphicForms/RankinSelberg/AsaiTwist.lean) |
 | ThetaSystems | 5 | [ConverseTheorem/AdmissibleTranslations](AdmissibleTranslations.lean) → [ThetaSystems/UniformThetaBounds](../ThetaSystems/UniformThetaBounds.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

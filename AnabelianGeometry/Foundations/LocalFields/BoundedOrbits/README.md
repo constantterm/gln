@@ -16,17 +16,57 @@ One exit from this directory is [Main](Main.lean), imported by [Curves/Ultrafilt
 
 [BoundedOrbits/Main](Main.lean) → [UltrafilterLimits/ValuesUnderAction](../../Curves/UltrafilterLimits/ValuesUnderAction.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L125) at line 125
+## Statement of `fin_ext`
 
-~~~lean
-theorem Kf_of (hAx : AxLemma₄) (hU : U0) : Kf := by
-~~~
+In this directory, [BoundedOrbits.FiniteExtension](FiniteExtension.lean#L80) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteNet.lean](FiniteNet.lean#L29) at line 29
+- $( k : \mathbf{N1} \thinspace l )$
 
-~~~lean
-theorem net (hAx : AxLemma₄) (hU : U0) (k : FinitePadicSubfield l) (N : ℕ) (ε : ℝ) (hε : 0 < ε) :
-~~~
+- $( A : \mathsf{Finset} \thinspace \mathbb{C} \mathbf{N2} [ l ] )$
+
+$$
+( \mathsf{hA} : \forall x \in A , \exists p : \mathbb{C} \mathbf{N2} [ l ] [ X ] , p . \mathsf{Monic} \land ( \forall m , p . \mathsf{coeff} \thinspace m \in k . 1 ) \land p . \mathsf{eval} \thinspace x = 0 )
+$$
+
+Here $\mathbf{N1}$ denotes `FinitePadicSubfield`, $\mathbf{N2}$ denotes `_`.
+
+The conclusion is
+
+$$
+\exists k_{1} : \mathbf{N1} \thinspace l , k . 1 \le k_{1} . 1 \land \forall x \in A , x \in k_{1} . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fin_ext
+    (k : FinitePadicSubfield l)
+    (A : Finset ℂ_[l])
+    (hA : ∀ x ∈ A, ∃ p : ℂ_[l][X], p.Monic ∧ (∀ m, p.coeff m ∈ k.1) ∧ p.eval x = 0) :
+    ∃ k₁ : FinitePadicSubfield l, k.1 ≤ k₁.1 ∧ ∀ x ∈ A, x ∈ k₁.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["FiniteExtension"]
+    m2["GaloisFixedVectors"]
+    m3["RepresentationFromTrace"]
+    m4["FiniteNet"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [BoundedOrbits.FiniteExtension](FiniteExtension.lean) · [HodgeTate.GaloisFixedVectors](../../PadicHodgeTheory/HodgeTate/GaloisFixedVectors.lean) · [HodgeTate.RepresentationFromTrace](../../PadicHodgeTheory/HodgeTate/RepresentationFromTrace.lean) · [BoundedOrbits.FiniteNet](FiniteNet.lean)
 
 ## Files here
 
@@ -54,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Curves | 1 | [BoundedOrbits/Main](Main.lean) → [UltrafilterLimits/ValuesUnderAction](../../Curves/UltrafilterLimits/ValuesUnderAction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

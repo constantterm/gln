@@ -16,17 +16,45 @@ One exit from this directory is [TopologicalGeneration](TopologicalGeneration.le
 
 [FrobeniusDensity/TopologicalGeneration](TopologicalGeneration.lean) → [InvariantCharacters/Part03](../../FundamentalGroups/InvariantCharacters/Part03.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TopologicalGeneration.lean](TopologicalGeneration.lean#L61) at line 61
+## Statement of `km_le_km_mul`
 
-~~~lean
-theorem galoisDensityAndGeneration_holds : GaloisDensityAndGeneration := by
-~~~
+In this directory, [FrobeniusDensity.ConstantExtension](ConstantExtension.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AutomorphismsCommute.lean](AutomorphismsCommute.lean#L7) at line 7
+- $( m \thinspace j : \mathbb{N} )$
 
-~~~lean
-theorem ringAut_comm_of_pow_char_pow_eq {Ω : Type} [Field Ω] [IsAlgClosed Ω] (p : ℕ) [hp : Fact p.Prime]
-~~~
+The conclusion is
+
+$$
+\mathsf{km} \thinspace \mathsf{ka} \thinspace K \thinspace m \le \mathsf{km} \thinspace \mathsf{ka} \thinspace K \thinspace ( m \cdot j )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem km_le_km_mul
+    (m j : ℕ) :
+    km ka K m ≤ km ka K (m * j)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrobeniusPowers"]
+    m1["ConstantExtension"]
+    m2["ConstantsBound"]
+    m3["FiniteLevel"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ArtinSystems.FrobeniusPowers](../../GaloisRepresentations/ArtinSystems/FrobeniusPowers.lean) · [FrobeniusDensity.ConstantExtension](ConstantExtension.lean) · [FrobeniusDensity.ConstantsBound](ConstantsBound.lean) · [FrobeniusDensity.FiniteLevel](FiniteLevel.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FundamentalGroups | 1 | [FrobeniusDensity/TopologicalGeneration](TopologicalGeneration.lean) → [InvariantCharacters/Part03](../../FundamentalGroups/InvariantCharacters/Part03.lean) |
 | GaloisRepresentations | 1 | [FrobeniusDensity/AutomorphismsCommute](AutomorphismsCommute.lean) → [ArtinSystems/GeometricSubgroupClosed](../../GaloisRepresentations/ArtinSystems/GeometricSubgroupClosed.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

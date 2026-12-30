@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [MarkedGroups/Ine
 
 [WeakMarkings/Main](Main.lean) → [InertiaAndFiniteOrbits/ExactCase](../../ProPGrothendieckConjecture/MarkedGroups/InertiaAndFiniteOrbits/ExactCase.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L19) at line 19
+## Statement of `levelGroup_add_le_atEveryPrime`
 
-~~~lean
-theorem nodeGivesChiOnH2_holds_atEveryPrime : NodeGivesChiOnH2AtEveryPrime p := VertexStabilisers.nodeGivesChiOnH2_of_weakHypothesesSuffice_atEveryPrime p (weakHypothesesSuffice_holds₂_atEveryPrime p)
-~~~
+In this subtree, [LevelTower.ChainCount](CrossedProducts/Towers/LevelTower/ChainCount.lean#L57) gives the following theorem. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L13) at line 13
+The conclusion is
 
-~~~lean
-def WeakMarkingCharacterEqChiOnOpenAtEveryPrime : Prop := 2 ≤ p → ∀ (Γ : Subgroup (padicAbsGaloisGroup p)) (E : Type) [Group E] [TopologicalSpace E]
-~~~
+$$
+\forall ( e \thinspace j : \mathbb{N} ) , \Phi . V \thinspace ( j + e ) \le \Phi . V \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem levelGroup_add_le_atEveryPrime :
+    ∀ (e j : ℕ), Φ.V (j + e) ≤ Φ.V j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussPointClasses"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Weak<br/>Markings.CrossedProducts.Towers.LevelTower.ChainCount"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.Weak<br/>Markings.CrossedProducts.Towers.LevelTower.ChainCount"]
+    m3["ClusterShift"]
+    m4["IndexLowerBound"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[GaussFields.GaussPointClasses](CrossedProducts/Towers/GaussFields/GaussPointClasses.lean) · [LevelTower.ChainCount](CrossedProducts/Towers/LevelTower/ChainCount.lean) · [LevelTower.ChainCount](../../../AbsoluteGrothendieckConjecture/WeakMarkings/CrossedProducts/Towers/LevelTower/ChainCount.lean) · [LevelTower.ClusterShift](CrossedProducts/Towers/LevelTower/ClusterShift.lean) · [LevelTower.IndexLowerBound](CrossedProducts/Towers/LevelTower/IndexLowerBound.lean)
 
 ## Subdirectories
 
@@ -64,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ProPGrothendieckConjecture | 1 | [WeakMarkings/Main](Main.lean) → [InertiaAndFiniteOrbits/ExactCase](../../ProPGrothendieckConjecture/MarkedGroups/InertiaAndFiniteOrbits/ExactCase.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

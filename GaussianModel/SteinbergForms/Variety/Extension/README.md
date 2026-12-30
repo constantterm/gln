@@ -16,17 +16,47 @@ One exit from this directory is [Embeddings](Embeddings.lean), imported by [Stei
 
 [Extension/Embeddings](Embeddings.lean) → [Variety/Similarity](../Similarity.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Embeddings.lean](Embeddings.lean#L99) at line 99
+## Statement of `fits_iff`
 
-~~~lean
-theorem image_le (b) : (f.image b).GroundFieldLe F' := ⟨f.emb.range_le.2 fun _ _ _ => f.const, Set.image_subset_iff.2 fun _ => f.mem⟩
-~~~
+In this directory, [Extension.Basic](Basic.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Ultraproduct.lean](Ultraproduct.lean#L68) at line 68
+- $( m : T \in S . \mathsf{frames} )$
 
-~~~lean
-theorem exists_of_limits {s} (h : s ⊆ limits 𝒰 t S) (e : ∀ {w : Width}, w.Pos → ∃ U ∈ s, U.width = w) (a : ∀ {U}, U ∈ s → ∀ g, U.translate g ∈ s)
-~~~
+The conclusion is
+
+$$
+S^{\prime} . \mathsf{Fits} \thinspace ( e . \mathsf{frame} \thinspace T ) \thinspace \psi \leftrightarrow S . \mathsf{Fits} \thinspace T \thinspace \psi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fits_iff
+    (m : T ∈ S.frames) :
+    S'.Fits (e.frame T) ψ ↔ S.Fits T ψ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FunctionField"]
+    m1["Basic"]
+    m2["GenericPoints"]
+    m3["Similarity"]
+    m4["Generation"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Variety.FunctionField](../FunctionField.lean) · [Extension.Basic](Basic.lean) · [Extension.GenericPoints](GenericPoints.lean) · [Variety.Similarity](../Similarity.lean) · [RationalFrames.Generation](../RationalFrames/Generation.lean)
 
 ## Files here
 
@@ -67,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Extension.lean | 2 | [Extension/Embeddings](Embeddings.lean) → [Variety/Extension](../Extension.lean) |
 | Frames | 2 | [Extension/Ultraproduct](Ultraproduct.lean) → [ScalarSections/Transport](../../Frames/ScalarSections/Transport.lean) |
 | Similarity.lean | 2 | [Extension/Basic](Basic.lean) → [Variety/Similarity](../Similarity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

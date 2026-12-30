@@ -16,11 +16,63 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [DepthFour/Main](Main.lean) → [AllJets/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L25) at line 25
+## Statement of `of_pos`
 
-~~~lean
-theorem depthFour_of_nilpotentPartIsDerivation_atEveryPrime (p : ℕ) [Fact p.Prime] (hS : SemisimplePartExists) (hT : SenOperatorWeightFactsAtEveryPrime p) (hG : GenericOrGeneratorStatementAtEveryPrime p…
-~~~
+In a related module on the import path, [DepthFour.Main](../../../../AbsoluteGrothendieckConjecture/AllJets/DepthFour/Main.lean#L64) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace f : F \to \mathbb{C} \mathbf{N1} [ p ] \rbrace$
+
+- $( \mathsf{hf} : f \in \mathbf{N2} \thinspace p \thinspace \rho \thinspace V \thinspace ( \mathbf{N3} \thinspace 3 \thinspace 2 ) )$
+
+- $\lbrace k : \mathbb{N} \rbrace$
+
+- $( \mathsf{h0} : k \ne 0 )$
+
+- $( \mathsf{hk} : f \in T . \mathbf{N4} \thinspace ( k : \mathbb{C} \mathbf{N1} [ p ] ) )$
+
+Here $\mathbf{N1}$ denotes `_`, $\mathbf{N2}$ denotes `QuotientBidegreeFunctionals`, $\mathbf{N3}$ denotes `TotalAndWeightOneDegreeBelow`, $\mathbf{N4}$ denotes `maxGenEigenspace`, $\mathbf{N5}$ denotes `of_E`.
+
+The conclusion is
+
+$$
+\forall z \in V , \mathbf{N5} \thinspace T \thinspace y \thinspace f \thinspace z = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem of_pos
+    {f : F → ℂ_[p]}
+    (hf : f ∈ QuotientBidegreeFunctionals p ρ V (TotalAndWeightOneDegreeBelow 3 2))
+    {k : ℕ}
+    (h0 : k ≠ 0)
+    (hk : f ∈ T.maxGenEigenspace (k : ℂ_[p])) :
+    ∀ z ∈ V, of_E T y f z = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.AllJets.DepthFour.Main"]
+    m1["AtEveryPrime.AbsoluteGrothendieck<br/>Conjecture.AllJets.DepthFour.Main"]
+    m2["FunctionStatements"]
+    m3["Basic"]
+    m4["AllJets.Main"]
+    m5["Products"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[DepthFour.Main](../../../../AbsoluteGrothendieckConjecture/AllJets/DepthFour/Main.lean) · [DepthFour.Main](Main.lean) · [AllJets.FunctionStatements](../FunctionStatements.lean) · [DerivativeBasics.Basic](../../InnerNilpotentPart/DerivativeBasics/Basic.lean) · [AllJets.Main](../Main.lean) · [DepthFour.Products](../../../../AbsoluteGrothendieckConjecture/AllJets/DepthFour/Products.lean)
 
 ## Files here
 
@@ -47,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [DepthFour/Main](Main.lean) → [AllJets/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

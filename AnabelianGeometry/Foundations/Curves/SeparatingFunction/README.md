@@ -16,17 +16,59 @@ One exit from this directory is [Lemmas](Lemmas.lean), imported by [Curves/Reduc
 
 [SeparatingFunction/Lemmas](Lemmas.lean) → [ReductionRiemannRoch/ValuesAtPlaces](../ReductionRiemannRoch/ValuesAtPlaces.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Lemmas.lean](Lemmas.lean#L67) at line 67
+## Statement of `GrdNineDChooseA_avoid`
 
-~~~lean
-theorem adm_of {O : ValuationSubring k₁} {V : ValuationSubring L}
-~~~
+In this directory, [SeparatingFunction.PrimitivePolynomial](PrimitivePolynomial.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L11) at line 11
+- $\lbrace K \thinspace \sigma : \mathsf{Type} \rbrace$
 
-~~~lean
-def ExistsSeparatingFunctionNonempty : Prop :=
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $[ \mathsf{Infinite} \thinspace K ]$
+
+- $( \Phi : \mathsf{MvPolynomial} \thinspace \sigma \thinspace K )$
+
+- $( h : \Phi \ne 0 )$
+
+The conclusion is
+
+$$
+\exists x : \sigma \to K , \mathsf{eval} \thinspace x \thinspace \Phi \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem GrdNineDChooseA_avoid
+    {K σ : Type}
+    [Field K]
+    [Infinite K]
+    (Φ : MvPolynomial σ K)
+    (h : Φ ≠ 0) :
+    ∃ x : σ → K, eval x Φ ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["PrimitivePolynomial"]
+    m2["AvoidingZeros"]
+    m3["ChoiceOfConstants"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [SeparatingFunction.PrimitivePolynomial](PrimitivePolynomial.lean) · [SeparatingFunction.AvoidingZeros](AvoidingZeros.lean) · [SeparatingFunction.ChoiceOfConstants](ChoiceOfConstants.lean) · [Conditional.Main](../../../../Reciprocity/FontaineMazur/Automorphy/Conditional/Main.lean)
 
 ## Files here
 
@@ -74,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ReductionGenusBound | 2 | [SeparatingFunction/Main](Main.lean) → [ReductionGenusBound/Assembly](../ReductionGenusBound/Assembly.lean) |
 | FundamentalGroups | 1 | [SeparatingFunction/Lemmas](Lemmas.lean) → [SpecializationMap/ActionOnReductions](../../FundamentalGroups/SpecializationMap/ActionOnReductions.lean) |
 | GoodReductionLayer | 1 | [SeparatingFunction/Main](Main.lean) → [GoodReductionLayer/ReductionIsGood](../GoodReductionLayer/ReductionIsGood.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

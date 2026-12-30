@@ -16,17 +16,53 @@ One exit from this directory is [CharacteristicSymmetries](CharacteristicSymmetr
 
 [ThetaTransformation/CharacteristicSymmetries](CharacteristicSymmetries.lean) → [Statements/Main](../Statements/Main.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CharacteristicSymmetries.lean](CharacteristicSymmetries.lean#L72) at line 72
+## Statement of `siegel_mem_siegelDomain`
 
-~~~lean
-theorem thetaCharSymmetries_holds : ThetaCharSymmetries := fun _ =>
-~~~
+In this directory, [ThetaTransformation.TwistContinuity](TwistContinuity.lean#L17) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Congruence.lean](Congruence.lean#L178) at line 178
+- $\lbrace g : \mathbb{N} \rbrace$
 
-~~~lean
-theorem thetaCongruenceOf_holds : ThetaCongruenceOf := by
-~~~
+- $\lbrace \tau : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace g ) \thinspace ( \mathsf{Fin} \thinspace g ) \thinspace \mathbb{C} \rbrace$
+
+- $( h \tau : \mathsf{Siegel} \thinspace \tau )$
+
+The conclusion is
+
+$$
+\tau \in \mathsf{siegelDomain} \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma siegel_mem_siegelDomain
+    {g : ℕ}
+    {τ : Matrix (Fin g) (Fin g) ℂ}
+    (hτ : Siegel τ) :
+    τ ∈ siegelDomain g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SiegelBound"]
+    m1["TwistContinuity"]
+    m2["Main"]
+    m3["GoodLevel"]
+    m4["ImaginaryPartDeterminant"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Statements.SiegelBound](../Statements/SiegelBound.lean) · [ThetaTransformation.TwistContinuity](TwistContinuity.lean) · [Statements.Main](../Statements/Main.lean) · [ThetaHeightComparison.GoodLevel](../../../../../ZilberPink/Siegel/ThetaHeightComparison/GoodLevel.lean) · [SymplecticGroup.ImaginaryPartDeterminant](../SymplecticGroup/ImaginaryPartDeterminant.lean)
 
 ## Files here
 
@@ -60,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Statements | 9 | [ThetaTransformation/CharacteristicSymmetries](CharacteristicSymmetries.lean) → [Statements/Main](../Statements/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [HyperbolicCurves
 
 [PullbackOfRepresentations/Main](Main.lean) → [HomTheorem/Statement](../HomTheorem/Statement.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L18) at line 18
+## Statement of `exists_mem_closure_generators_mul_inv_mem`
 
-~~~lean
-theorem pullbackFamilyExists_of_formRules (co : RestrictionCompositionFormRules) : PullbackFamilyExists := by
-~~~
+In a related module on the import path, [ProperCurves.UniversalCocycle](../ProperCurves/UniversalCocycle.lean#L70) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( N : \mathsf{OpenSubgroup} \thinspace Y . Q )$
+
+- $\lbrace u : Y . Q \rbrace$
+
+- $( \mathsf{hu} : u \in O )$
+
+The conclusion is
+
+$$
+\exists w \in \mathsf{Subgroup} . \mathsf{closure} \thinspace ( \mathsf{Set} . \mathsf{range} \thinspace x ) , u \cdot w^{-1} \in N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_closure_generators_mul_inv_mem
+    (N : OpenSubgroup Y.Q)
+    {u : Y.Q}
+    (hu : u ∈ O) :
+    ∃ w ∈ Subgroup.closure (Set.range x), u * w⁻¹ ∈ N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PullbackOf<br/>Representations.Main"]
+    m1["UniversalCocycle"]
+    m2["WeightCriterion.Main"]
+    m3["Assembly.Main"]
+    m4["UnramifiedMap"]
+    m5["Statement"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[PullbackOfRepresentations.Main](Main.lean) · [ProperCurves.UniversalCocycle](../ProperCurves/UniversalCocycle.lean) · [WeightCriterion.Main](../../SurfaceGroupActions/WeightCriterion/Main.lean) · [Assembly.Main](../../SurfaceGroupActions/PadicSimpson/Assembly/Main.lean) · [Reductions.UnramifiedMap](../Reductions/UnramifiedMap.lean) · [HomTheorem.Statement](../HomTheorem/Statement.lean)
 
 ## Files here
 
@@ -47,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | HomTheorem | 1 | [PullbackOfRepresentations/Main](Main.lean) → [HomTheorem/Statement](../HomTheorem/Statement.lean) |
 | ProperCurves | 1 | [PullbackOfRepresentations/Main](Main.lean) → [ProperCurves/UniversalCocycle](../ProperCurves/UniversalCocycle.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

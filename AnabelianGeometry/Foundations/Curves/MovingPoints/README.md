@@ -16,17 +16,58 @@ One exit from this directory is [LocalParameter](LocalParameter.lean), imported 
 
 [MovingPoints/LocalParameter](LocalParameter.lean) → [DerivationExistence/Finiteness](../DerivationExistence/Finiteness.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalParameter.lean](LocalParameter.lean#L98) at line 98
+## Statement of `OOpMvB_lt_aux`
 
-~~~lean
-theorem cofiniteShiftIsParameter_of (h0 : LocalFormsCharZero) : CofiniteShiftIsParameter := by
-~~~
+In this directory, [MovingPoints.PlacesBelow](PlacesBelow.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Admissibility.lean](Admissibility.lean#L72) at line 72
+- $\lbrace L : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem finite_not_admissible_movingPoints [IsAlgClosed k] (hF : IsFunField k F) (hK : IsFunField k K₁) {N : ℕ}
-~~~
+- $[ \mathsf{Field} \thinspace L ]$
+
+- $( B : \mathbf{N1} \thinspace L )$
+
+- $( y : L )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+B . \mathsf{valuation} \thinspace y \lt 1 \leftrightarrow ( y = 0 \lor y^{-1} \notin B )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem OOpMvB_lt_aux
+    {L : Type}
+    [Field L]
+    (B : ValuationSubring L)
+    (y : L) :
+    B.valuation y < 1 ↔ (y = 0 ∨ y⁻¹ ∉ B)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CorrespondingPairs"]
+    m1["PlacesBelow"]
+    m2["JetVanishing"]
+    m3["FinitelyManyPlaces"]
+    m4["PowerFixesPlace"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[FieldMap.CorrespondingPairs](../FieldMap/CorrespondingPairs.lean) · [MovingPoints.PlacesBelow](PlacesBelow.lean) · [MovingPoints.JetVanishing](JetVanishing.lean) · [KummerLayers.FinitelyManyPlaces](../../FieldTheory/KummerLayers/FinitelyManyPlaces.lean) · [FrobeniusPower.PowerFixesPlace](../../FundamentalGroups/FrobeniusPower/PowerFixesPlace.lean)
 
 ## Files here
 
@@ -73,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FundamentalGroups | 3 | [MovingPoints/PlacesBelow](PlacesBelow.lean) → [FrobeniusPower/PowerFixesPlace](../../FundamentalGroups/FrobeniusPower/PowerFixesPlace.lean) |
 | ChebotarevDegree | 2 | [MovingPoints/Admissibility](Admissibility.lean) → [ChebotarevDegree/FibreBound](../ChebotarevDegree/FibreBound.lean) |
 | FieldTheory | 2 | [MovingPoints/PlacesBelow](PlacesBelow.lean) → [KummerLayers/FinitelyManyPlaces](../../FieldTheory/KummerLayers/FinitelyManyPlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

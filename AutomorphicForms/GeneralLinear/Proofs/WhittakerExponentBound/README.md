@@ -16,17 +16,47 @@ One exit from this directory is [Bound](Bound.lean), imported by [GeneralLinear/
 
 [WhittakerExponentBound/Bound](Bound.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Bound.lean](Bound.lean#L10) at line 10
+## Statement of `tensor_add₂`
 
-~~~lean
-theorem main : WhittakerRays.TotallyRealWhittakerExponentBound → WhittakerExponentBound.ExponentHeightBoundDegreeOne → WhittakerExponentBound.St_t10 := by
-~~~
+In this subtree, [Doubling.NonvanishingCuspidal](Doubling/NonvanishingCuspidal.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Denominators/GodementJacquet.lean](Denominators/GodementJacquet.lean#L69) at line 69
+- $( a \thinspace x \thinspace y : \mathsf{Multiset} \thinspace \mathbb{C} )$
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → SatakeUniqueness.SatakeParametersUnique₂ → LocalZetaFunction.EigenformClassNonempty → LocalZetaFunction.OrdersUnique → WhittakerRays.St_o0 → WhittakerRays.St_o1 …
-~~~
+The conclusion is
+
+$$
+\mathsf{ten} \thinspace a \thinspace ( x + y ) = \mathsf{ten} \thinspace a \thinspace x + \mathsf{ten} \thinspace a \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tensor_add₂
+    (a x y : Multiset ℂ) :
+    ten a (x + y) = ten a x + ten a y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DoublingInequality"]
+    m1["NonvanishingCuspidal"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m4["RankOne"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[WhittakerExponentBound.DoublingInequality](../../WhittakerExponentBound/DoublingInequality.lean) · [Doubling.NonvanishingCuspidal](Doubling/NonvanishingCuspidal.lean) · [EveryPlace.Assembly](../../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean) · [Doubling.RankOne](Doubling/RankOne.lean)
 
 ## Subdirectories
 
@@ -69,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GlobalArchimedeanVectors | 1 | [Induction/InducedParameters](Induction/InducedParameters.lean) → [GlobalArchimedeanVectors/EulerSums](../GlobalArchimedeanVectors/EulerSums.lean) |
 | ProductsFromTransfers | 1 | [SolubleExtensions/GaloisClosure](SolubleExtensions/GaloisClosure.lean) → [ProductsFromTransfers/ProductsOverExtensions](../ProductsFromTransfers/ProductsOverExtensions.lean) |
 | SolubleTowerLemmas | 1 | [SolubleExtensions/NormalSubgroups](SolubleExtensions/NormalSubgroups.lean) → [SolubleTowerLemmas/SolubleTower](../SolubleTowerLemmas/SolubleTower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [ApproximateSurjection](ApproximateSurjection.le
 
 [FiniteSlope/ApproximateSurjection](ApproximateSurjection.lean) → [BlockStep/PositiveSlope](../../../AllFields/EveryField/BlockStep/PositiveSlope.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ApproximateSurjection.lean](ApproximateSurjection.lean#L210) at line 210
+## Statement of `d_d`
 
-~~~lean
-theorem near_chase {𝔒 : Type} [CommRing 𝔒] [IsDomain 𝔒] [IsDiscreteValuationRing 𝔒] [ArtinSoluble.CA.IsCNL 𝔒] {𝔄 : Type 1} [Ring 𝔄] [Algebra (DiscRing₂ 𝔒) 𝔄] {ϖ : 𝔒} (irr : Irreducible ϖ) {C' C : ArtinA…
-~~~
+In this directory, [FiniteSlope.Subquotients](Subquotients.lean#L91) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CayleyHamiltonEnd.lean](CayleyHamiltonEnd.lean#L11) at line 11
+- $\lbrace i \thinspace j \thinspace l : \mathbb{Z} \rbrace$
 
-~~~lean
-theorem ends {𝔒 : Type} [CommRing 𝔒] [IsDomain 𝔒] [IsDiscreteValuationRing 𝔒] [ArtinSoluble.CA.IsCNL 𝔒] {L : Type} [Field L] [Algebra 𝔒 L] [IsFractionRing 𝔒 L] {𝔄 : Type 1} [Ring 𝔄] [Algebra (DiscRing₂ …
-~~~
+- $( x : M . X \thinspace i )$
+
+The conclusion is
+
+$$
+( M . d \thinspace j \thinspace l ) . \mathsf{hom} \thinspace ( ( M . d \thinspace i \thinspace j ) . \mathsf{hom} \thinspace x ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem d_d
+    {i j l : ℤ}
+    (x : M.X i) :
+    (M.d j l).hom ((M.d i j).hom x) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Subquotients"]
+    m2["PositiveSlope"]
+    m3["OneTrait"]
+    m4["CayleyHamiltonEnd"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[FiniteSlope.Defs](Defs.lean) · [FiniteSlope.Subquotients](Subquotients.lean) · [BlockStep.PositiveSlope](../../../AllFields/EveryField/BlockStep/PositiveSlope.lean) · [DiscFibreChangeOfRings.OneTrait](../../EveryField/DiscFibreChangeOfRings/OneTrait.lean) · [FiniteSlope.CayleyHamiltonEnd](CayleyHamiltonEnd.lean)
 
 ## Files here
 
@@ -63,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 7 | [FiniteSlope/ApproximateSurjection](ApproximateSurjection.lean) → [BlockStep/PositiveSlope](../../../AllFields/EveryField/BlockStep/PositiveSlope.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

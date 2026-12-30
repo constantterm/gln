@@ -16,17 +16,53 @@ One exit from this directory is [TangentVectors](TangentVectors.lean), imported 
 
 [DiagonalTangent/TangentVectors](TangentVectors.lean) → [RankInduction/LocalSpaces](../../../AllFields/EveryField/RankInduction/LocalSpaces.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TangentVectors.lean](TangentVectors.lean#L28) at line 28
+## Statement of `isUnit_iff`
 
-~~~lean
-theorem exists_tan_diag (f : 𝕃 O F n →ₐ[O] B) [IsLocalHom f]
-~~~
+In this directory, [DiagonalTangent.QuadraticRings](QuadraticRings.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CoordinateLift.lean](CoordinateLift.lean#L14) at line 14
+- $[ \mathsf{IsLocalRing} \thinspace B ]$
 
-~~~lean
-theorem exists_lift (hp : (p : B') ∈ maximalIdeal B') (φ : B' →+* B) [IsLocalHom φ] (sur : Surjective φ) {T' : B'}
-~~~
+- $( \mathsf{hT} : T \in \mathsf{maximalIdeal} \thinspace B )$
+
+- $( x : Q \thinspace T )$
+
+The conclusion is
+
+$$
+\mathsf{IsUnit} \thinspace x \leftrightarrow \mathsf{IsUnit} \thinspace x . \mathsf{re}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isUnit_iff
+    [IsLocalRing B]
+    (hT : T ∈ maximalIdeal B)
+    (x : Q T) :
+    IsUnit x ↔ IsUnit x.re
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Completeness"]
+    m1["QuadraticRings"]
+    m2["Defs"]
+    m3["Continuity"]
+    m4["CoordinateLift"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CompleteLocalRings.Completeness](../../../SolubleLayers/Algebra/CompleteLocalRings/Completeness.lean) · [DiagonalTangent.QuadraticRings](QuadraticRings.lean) · [CompleteLocalRings.Defs](../../../SolubleLayers/Algebra/CompleteLocalRings/Defs.lean) · [Cochains.Continuity](../../../SolubleLayers/SelmerGroups/Cochains/Continuity.lean) · [DiagonalTangent.CoordinateLift](CoordinateLift.lean)
 
 ## Files here
 
@@ -54,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [DiagonalTangent/TangentVectors](TangentVectors.lean) → [RankInduction/LocalSpaces](../../../AllFields/EveryField/RankInduction/LocalSpaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

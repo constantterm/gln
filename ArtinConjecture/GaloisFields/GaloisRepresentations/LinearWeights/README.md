@@ -16,17 +16,45 @@ One exit from this directory is [Existence](Existence.lean), imported by [Linear
 
 [LinearWeights/Existence](Existence.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L6) at line 6
+## Statement of `omega_cast_eq_one_or_neg_one`
 
-~~~lean
-theorem ArtinGalois.BNodes15.i8LinEx_holds : ArtinGalois.BNodes15.I8LinEx :=
-~~~
+In this directory, [LinearWeights.WeightFunction](WeightFunction.lean#L77) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L5) at line 5
+- $( g : \mathsf{AbsGaloisRat} )$
 
-~~~lean
-theorem ArtinGalois.BNodes15.linearWeights_holds : ArtinGalois.BNodes15.LinearDataExistenceReduction := by
-~~~
+The conclusion is
+
+$$
+( \mathsf{d2} . \omega \thinspace g : \mathsf{ZMod} \thinspace p ) = 1 \lor ( \mathsf{d2} . \omega \thinspace g : \mathsf{ZMod} \thinspace p ) = - 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma omega_cast_eq_one_or_neg_one
+    (g : AbsGaloisRat) :
+    (d2.ω g : ZMod p) = 1 ∨ (d2.ω g : ZMod p) = -1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EmbeddingsAtPlace"]
+    m1["WeightFunction"]
+    m2["WeightConditions"]
+    m3["OppositeCondition"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[LinearWeights.EmbeddingsAtPlace](EmbeddingsAtPlace.lean) · [LinearWeights.WeightFunction](WeightFunction.lean) · [LinearWeights.WeightConditions](WeightConditions.lean) · [LinearWeights.OppositeCondition](OppositeCondition.lean)
 
 ## Files here
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 2 | [LinearWeights/Existence](Existence.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

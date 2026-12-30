@@ -16,17 +16,54 @@ One exit from this directory is [FieldIsomorphismParameters](FieldIsomorphismPar
 
 [Transport/FieldIsomorphismParameters](FieldIsomorphismParameters.lean) → [Assembly/Blocks](../Assembly/Blocks.lean) → … 12 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [FieldIsomorphismParameters.lean](FieldIsomorphismParameters.lean#L26) at line 26
+## Statement of `comp_mem_iff`
 
-~~~lean
-theorem trPar : TrPar := by
-~~~
+In this directory, [Transport.FieldIsomorphismModules](FieldIsomorphismModules.lean#L152) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Twist.lean](Twist.lean#L26) at line 26
+- $\lbrace U : \mathsf{Submodule} \thinspace \mathbb{C} \thinspace ( \mathsf{Fa} \thinspace K \thinspace n ) \rbrace$
 
-~~~lean
-theorem twC : TwistCompatibility := fun hG k _ =>
-~~~
+- $\lbrace \varphi : \mathsf{Fa} \thinspace K \thinspace n \rbrace$
+
+Here $\mathbf{N1}$ denotes `FontaineMazurTheory`.
+
+The conclusion is
+
+$$
+\varphi \thinspace \circ \mathsf{cjG} \thinspace \sigma . \mathsf{symm} \in \mathbf{N1} . \mathsf{pu} \thinspace \sigma \thinspace U \leftrightarrow \varphi \in U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem comp_mem_iff
+    {U : Submodule ℂ (Fa K n)}
+    {φ : Fa K n} :
+    φ ∘ cjG σ.symm ∈ FontaineMazurTheory.pu σ U ↔ φ ∈ U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdelicTopology"]
+    m1["FieldIsomorphismModules"]
+    m2["IsotypicModules"]
+    m3["AssemblyDefs"]
+    m4["FieldIsomorphismForms"]
+    m5["FieldIsomorphism<br/>LocalComponents"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalComponents.AdelicTopology](../../SmallRank/AutomorphicForms/LocalComponents/AdelicTopology.lean) · [Transport.FieldIsomorphismModules](FieldIsomorphismModules.lean) · [LocalComponents.IsotypicModules](../../SmallRank/AutomorphicForms/LocalComponents/IsotypicModules.lean) · [Statements.AssemblyDefs](../Statements/AssemblyDefs.lean) · [Transport.FieldIsomorphismForms](FieldIsomorphismForms.lean) · [Transport.FieldIsomorphismLocalComponents](FieldIsomorphismLocalComponents.lean)
 
 ## Files here
 
@@ -60,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 2 | [Transport/FieldIsomorphismParameters](FieldIsomorphismParameters.lean) → [Assembly/Blocks](../Assembly/Blocks.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

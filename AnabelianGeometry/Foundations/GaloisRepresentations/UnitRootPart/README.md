@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Unramif
 
 [UnitRootPart/Main](Main.lean) → [UnramifiedCorrespondence/DworkStatements](../../Assembly/UnramifiedCorrespondence/DworkStatements.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `isUnit_of_mem_unitPart`
 
-~~~lean
-theorem j8d_holds : J8d := by
-~~~
+In this directory, [UnitRootPart.SlopeBounds](SlopeBounds.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AlgebraicEigenvalues.lean](AlgebraicEigenvalues.lean#L43) at line 43
+- $( c : \mathbb{N} )$
 
-~~~lean
-theorem core (ke : ExponentialSumFacts) (ks : CurveSystemFacts) (j : HR.Qb →+* PadicAlgCl l) (PP : ValuationSubring HR.Qb) (ok : IsAdmissibleCurveCoordinates C ka S) (hl : l ≠ C.p)
-~~~
+- $( A : \mathsf{Multiset} \thinspace \mathsf{Qb} )$
+
+The conclusion is
+
+$$
+\forall a \in \mathsf{un} \thinspace \mathsf{PP} \thinspace p \thinspace c \thinspace A , \mathsf{IsUnit} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isUnit_of_mem_unitPart
+    (c : ℕ)
+    (A : Multiset Qb) :
+    ∀ a ∈ un PP p c A, IsUnit a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenNormalKernel"]
+    m1["SlopeBounds"]
+    m2["EigenvaluesOfPowers"]
+    m3["FrobeniusPower"]
+    m4["OpenSubgroups"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[VirtualRepresentations.OpenNormalKernel](../VirtualRepresentations/OpenNormalKernel.lean) · [UnitRootPart.SlopeBounds](SlopeBounds.lean) · [FiniteExtension.EigenvaluesOfPowers](../FiniteExtension/EigenvaluesOfPowers.lean) · [FiniteExtension.FrobeniusPower](../FiniteExtension/FrobeniusPower.lean) · [UnitRootPart.OpenSubgroups](OpenSubgroups.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [UnitRootPart/Main](Main.lean) → [UnramifiedCorrespondence/DworkStatements](../../Assembly/UnramifiedCorrespondence/DworkStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

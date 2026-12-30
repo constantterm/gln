@@ -16,17 +16,47 @@ One exit from this directory is [GaloisRestrictionSurjective](GaloisRestrictionS
 
 [Embedding/GaloisRestrictionSurjective](GaloisRestrictionSurjective.lean) → [GaussPointBase/Embedding](../Embedding.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [GaloisRestrictionSurjective.lean](GaloisRestrictionSurjective.lean#L179) at line 179
+## Statement of `padicAlgClAction_one`
 
-~~~lean
-theorem c_onto [CompleteSpace H] (hiK : ∀ x, ‖iK x‖ = ‖x‖)
-~~~
+In this directory, [Embedding.GaloisRestriction](GaloisRestriction.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaloisRestriction.lean](GaloisRestriction.lean#L139) at line 139
+- $( a : \mathsf{PadicAlgCl} \thinspace p )$
 
-~~~lean
-theorem b_equiv (hiK : ∀ x, ‖iK x‖ = ‖x‖) (σ : Cl.F.G) (x : ℂ_[p]) :
-~~~
+Here $\mathbf{N1}$ denotes `padicAlgClAction`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace \mathsf{Cl} \thinspace \mathsf{iK} \thinspace 1 \thinspace a = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem padicAlgClAction_one
+    (a : PadicAlgCl p) :
+    padicAlgClAction Cl iK 1 a = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IsometricEmbedding"]
+    m1["GaloisRestriction"]
+    m2["GaloisRestriction<br/>Surjective"]
+    m3["Embedding"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Embedding.IsometricEmbedding](IsometricEmbedding.lean) · [Embedding.GaloisRestriction](GaloisRestriction.lean) · [Embedding.GaloisRestrictionSurjective](GaloisRestrictionSurjective.lean) · [GaussPointBase.Embedding](../Embedding.lean)
 
 ## Files here
 
@@ -53,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Embedding.lean | 1 | [Embedding/GaloisRestrictionSurjective](GaloisRestrictionSurjective.lean) → [GaussPointBase/Embedding](../Embedding.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

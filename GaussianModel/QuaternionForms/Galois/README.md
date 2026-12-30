@@ -16,17 +16,49 @@ One exit from this directory is [UltrapowerClosed](UltrapowerClosed.lean), impor
 
 [Galois/UltrapowerClosed](UltrapowerClosed.lean) → [Cover/Completion](../Cover/Completion.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [UltrapowerClosed.lean](UltrapowerClosed.lean#L11) at line 11
+## Statement of `mem_range_ofFixed`
 
-~~~lean
-theorem algClosed_of_limit [∀ i, AlgClosed (k i)] (𝒰 : Ultrafilter I) [Unbounded (𝒰 : Filter I)] (π : (∀ i, k i) →+* K) (s : Surjective π)
-~~~
+In this directory, [Galois.Defs](Defs.lean#L59) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L82) at line 82
+- $\lbrace x \rbrace$
 
-~~~lean
-theorem faithful_quotAction [IsTopologicalGroup Δ] [CompactSpace Δ] (f : ρ.Faithful) (c : IsClosed (H : Set Δ)) : (o.quotAction H).Faithful :=
-~~~
+The conclusion is
+
+$$
+x \in \mathsf{range} \thinspace ( o . \mathsf{ofFixed} \thinspace H ) \leftrightarrow \forall d \in H , \rho \thinspace d \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_range_ofFixed
+    {x} :
+    x ∈ range (o.ofFixed H) ↔ ∀ d ∈ H, ρ d x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Ultrapower"]
+    m1["Defs"]
+    m2["ValuedField"]
+    m3["Main"]
+    m4["UltrapowerClosed"]
+    m5["DirectIntegral"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Series.Ultrapower](../../Foundations/Laurent/Series/Ultrapower.lean) · [Galois.Defs](Defs.lean) · [Foundations.ValuedField](../Foundations/ValuedField.lean) · [GaloisGroup.Main](../../Foundations/Laurent/GaloisGroup/Main.lean) · [Galois.UltrapowerClosed](UltrapowerClosed.lean) · [Galois.DirectIntegral](DirectIntegral.lean)
 
 ## Files here
 
@@ -57,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Cover | 6 | [Galois/UltrapowerClosed](UltrapowerClosed.lean) → [Cover/Completion](../Cover/Completion.lean) |
 | Completion | 1 | [Galois/DirectIntegral](DirectIntegral.lean) → [PeriodicPoints/Roots](../Completion/PeriodicPoints/Roots.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

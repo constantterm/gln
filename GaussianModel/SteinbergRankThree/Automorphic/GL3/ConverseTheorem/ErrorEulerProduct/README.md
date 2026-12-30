@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [GL3/ConverseTheo
 
 [ErrorEulerProduct/Main](Main.lean) → [ConverseTheorem/FromFamily](../FromFamily.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L79) at line 79
+## Statement of `mem_level`
 
-~~~lean
-theorem converseTheorem [IsImaginaryQuadratic k] (P : F.ImaginaryQuadraticCuspFormHypotheses) (average : F.AverageTheorem) (sieves : HasSieves F) :
-~~~
+In this directory, [ErrorEulerProduct.NoEulerFactors](NoEulerFactors.lean#L135) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LFunctionTypes.lean](LFunctionTypes.lean#L97) at line 97
+- $\lbrace m \thinspace n : \mathsf{Power} \thinspace k \rbrace$
 
-~~~lean
-theorem twistsWell_sum [IsImaginaryQuadratic k] (P : F.ImaginaryQuadraticCuspFormHypotheses) (hη : 0 < η) (l : Multiset F.Form) {r N : ℕ}
-~~~
+The conclusion is
+
+$$
+m \in \mathsf{level} \thinspace n \leftrightarrow \mathsf{size} \thinspace m = \mathsf{size} \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_level
+    {m n : Power k} :
+    m ∈ level n ↔ size m = size n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LFunctionProperties"]
+    m1["NoEulerFactors"]
+    m2["PhaseComparison"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ErrorEulerProduct.LFunctionProperties](LFunctionProperties.lean) · [ErrorEulerProduct.NoEulerFactors](NoEulerFactors.lean) · [ErrorEulerProduct.PhaseComparison](PhaseComparison.lean) · [ErrorEulerProduct.Main](Main.lean)
 
 ## Files here
 
@@ -61,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FromFamily.lean | 1 | [ErrorEulerProduct/Main](Main.lean) → [ConverseTheorem/FromFamily](../FromFamily.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

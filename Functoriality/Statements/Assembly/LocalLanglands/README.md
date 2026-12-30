@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Automor
 
 [LocalLanglands/Main](Main.lean) → [AutomorphicRepresentations/Hypotheses](../AutomorphicRepresentations/Hypotheses.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `part_succ`
 
-~~~lean
-theorem llc_all_of_GA1 (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : LLC ∧ Checks ∧ Harmonic ∧ Further ∧ LocalLanglandsLocalField.LocalLanglandsCorrespondence₅ :=
-~~~
+In this directory, [LocalLanglands.TransposeInverse](TransposeInverse.lean#L179) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TransposeInverse.lean](TransposeInverse.lean#L408) at line 408
+- $( d : \mathsf{Fin} \thinspace k \to \mathbb{N} )$
 
-~~~lean
-theorem furtherS (S : AutomorphicRepresentationsGL.SupercuspidalCorrespondenceExists) : Further :=
-~~~
+- $( i : \mathsf{Fin} \thinspace k )$
+
+The conclusion is
+
+$$
+\mathsf{part} \thinspace d \thinspace ( i . 1 + 1 ) = \mathsf{part} \thinspace d \thinspace i . 1 + d \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem part_succ
+    (d : Fin k → ℕ)
+    (i : Fin k) :
+    part d (i.1 + 1) = part d i.1 + d i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["TransposeInverse"]
+    m2["ParameterOperations"]
+    m3["FiniteExtensions"]
+    m4["Main"]
+    m5["HarrisTaylor"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RankOne.Lemmas](../../../SmallRank/AutomorphicForms/RankOne/Lemmas.lean) · [LocalLanglands.TransposeInverse](TransposeInverse.lean) · [RankOne.ParameterOperations](../../../SmallRank/GaloisRepresentations/RankOne/ParameterOperations.lean) · [LocalLanglands.FiniteExtensions](../../../../Reciprocity/RegularWeight/PadicGroups/LocalLanglands/FiniteExtensions.lean) · [LocalLanglands.Main](Main.lean) · [LocalLanglands.HarrisTaylor](HarrisTaylor.lean)
 
 ## Files here
 
@@ -65,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinConjecture | 24 | [LocalLanglands/Main](Main.lean) → [Chebotarev/ClassicalStatements](../../../../ArtinConjecture/SolubleLayers/AutomorphicForms/Chebotarev/ClassicalStatements.lean) |
 | AutomorphicRepresentations | 3 | [LocalLanglands/Main](Main.lean) → [AutomorphicRepresentations/Hypotheses](../AutomorphicRepresentations/Hypotheses.lean) |
 | AutomorphicForms | 1 | [LocalLanglands/TransposeInverse](TransposeInverse.lean) → [AdjointLift/LocalLifts](../../AutomorphicForms/AdjointLift/LocalLifts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

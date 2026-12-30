@@ -16,17 +16,57 @@ One exit from this directory is [Main](Main.lean), imported by [PotentialDiagona
 
 [RationalData/Main](Main.lean) → [Connection/UnbrokenSameClassProof](../Connection/UnbrokenSameClassProof.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `inc_comp`
 
-~~~lean
-theorem exists_isAttachedWithin_and_connectsWithin (B : Base p) {E : PadicCoeffField p} [FiniteDimensional ℚ_[p] E] (ϖ : OE E) (hE : IsSplittingCoefficientField B E ϖ) {E' : PadicCoeffField p} [FiniteDi…
-~~~
+In a related module on the import path, [DatumUniqueness.Basic](../../../PotentialDiagonalizability/DatumUniqueness/Basic.lean#L77) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Approximation.lean](Approximation.lean#L10) at line 10
+- $\lbrace E \thinspace E^{\prime} \thinspace E^{\prime \prime} : \mathbf{N1} \thinspace p \rbrace$
 
-~~~lean
-theorem ratApprox (B : Base p) {E : PadicCoeffField p} [FiniteDimensional ℚ_[p] E] (ϖ : OE E) (hE : IsSplittingCoefficientField B E ϖ)
-~~~
+- $( h : E \le E^{\prime} )$
+
+- $( h^{\prime} : E^{\prime} \le E^{\prime \prime} )$
+
+Here $\mathbf{N1}$ denotes `PadicCoeffField`.
+
+The conclusion is
+
+$$
+( \mathsf{inc} \thinspace h^{\prime} ) . \mathsf{comp} \thinspace ( \mathsf{inc} \thinspace h ) = \mathsf{inc} \thinspace ( h . \mathsf{trans} \thinspace h^{\prime} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inc_comp
+    {E E' E'' : PadicCoeffField p}
+    (h : E ≤ E')
+    (h' : E' ≤ E'') :
+    (inc h').comp (inc h) = inc (h.trans h')
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Functoriality"]
+    m1["Basic"]
+    m2["Frame"]
+    m3["Interpolation"]
+    m4["SamePeriodMatrixLine"]
+    m5["SamePeriodMatrix"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m5 --> m1
+```
+
+[RationalData.Functoriality](Functoriality.lean) · [DatumUniqueness.Basic](../../../PotentialDiagonalizability/DatumUniqueness/Basic.lean) · [AuxiliaryFields.Frame](../AuxiliaryFields/Frame.lean) · [RationalData.Interpolation](Interpolation.lean) · [RationalData.SamePeriodMatrixLine](SamePeriodMatrixLine.lean) · [RationalData.SamePeriodMatrix](SamePeriodMatrix.lean)
 
 ## Files here
 
@@ -65,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Connection | 4 | [RationalData/Main](Main.lean) → [Connection/UnbrokenSameClassProof](../Connection/UnbrokenSameClassProof.lean) |
 | Attached | 1 | [RationalData/Functoriality](Functoriality.lean) → [Attached/CoefficientExtension](../Attached/CoefficientExtension.lean) |
 | CrystallinePoints | 1 | [RationalData/Main](Main.lean) → [CrystallinePoints/FrobeniusMatrix](../CrystallinePoints/FrobeniusMatrix.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

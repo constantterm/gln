@@ -16,17 +16,47 @@ One exit from this directory is [Defs](Defs.lean), imported by [Place/Primes/Mai
 
 [Cover/Defs](Defs.lean) → [Primes/Main](../../GaussPoints/Place/Primes/Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L11) at line 11
+## Statement of `Prime.pnorm_eq`
 
-~~~lean
-structure Exhausts (N : Cover Θ Z) (div : Place E → L.Div) (l : Filter (Prime W)) : Prop where
-~~~
+In this directory, [Cover.Main](Main.lean#L67) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L83) at line 83
+- $( x : \mathsf{Prime} \thinspace W )$
 
-~~~lean
-theorem congruenceIn (a : Constants.Arithmetic N (W.artin embE) div) (all : Exhausts N div l) {d : ℕ} (pos : 0 < d)
-~~~
+The conclusion is
+
+$$
+\mathsf{pnorm} \thinspace x . v = x . p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Prime.pnorm_eq
+    (x : Prime W) :
+    pnorm x.v = x.p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Cover.Main"]
+    m2["Basic"]
+    m3["Congruence"]
+    m4["Frobenius.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Cover.Defs](Defs.lean) · [Cover.Main](Main.lean) · [CompactLieGroups.Basic](../../../Foundations/CompactLieGroups/Basic.lean) · [Automorphic.Congruence](../../Automorphic/Congruence.lean) · [Frobenius.Main](../Main.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GaussPoints | 1 | [Cover/Defs](Defs.lean) → [Primes/Main](../../GaussPoints/Place/Primes/Main.lean) |
 | Main.lean | 1 | [Cover/Main](Main.lean) → [Frobenius/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

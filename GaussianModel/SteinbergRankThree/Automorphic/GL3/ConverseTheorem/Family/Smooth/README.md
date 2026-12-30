@@ -16,17 +16,47 @@ One exit from this directory is [Basic](Basic.lean), imported by [ConverseTheore
 
 [Smooth/Basic](Basic.lean) → [Family/Smooth](../Smooth.lean) → … 7 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L168) at line 168
+## Statement of `derivs_zero`
 
-~~~lean
-theorem isSmooth_integral_left [MeasurableSpace ι] {μ : Measure ι} (h : IsSmooth φ) {a : ι → G k n} (ha : Measurable a)
-~~~
+In this directory, [Smooth.Flow](Flow.lean#L107) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Flow.lean](Flow.lean#L160) at line 160
+- $( L )$
 
-~~~lean
-theorem derivs_smul_cons (s : ℝ) (X L) (φ : G k n → ℂ) : derivs (s • X :: L) φ = (s : ℂ) • derivs (X :: L) φ := by
-~~~
+The conclusion is
+
+$$
+\mathsf{derivs} \thinspace L \thinspace ( 0 : G \thinspace k \thinspace n \to \mathbb{C} ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem derivs_zero
+    (L) :
+    derivs L (0 : G k n → ℂ) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Flow"]
+    m2["AdelicGroup"]
+    m3["Basic"]
+    m4["Smooth"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Smooth.Defs](Defs.lean) · [Smooth.Flow](Flow.lean) · [Family.AdelicGroup](../AdelicGroup.lean) · [Smooth.Basic](Basic.lean) · [Family.Smooth](../Smooth.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Smooth.lean | 4 | [Smooth/Basic](Basic.lean) → [Family/Smooth](../Smooth.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

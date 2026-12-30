@@ -16,17 +16,46 @@ One exit from this directory is [AutomorphismDegree](AutomorphismDegree.lean), i
 
 [TowerInstance/AutomorphismDegree](AutomorphismDegree.lean) → [FunctionFieldBaseChange/CommonElement](../../GaloisRepresentations/FunctionFieldBaseChange/CommonElement.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AutomorphismDegree.lean](AutomorphismDegree.lean#L154) at line 154
+## Statement of `toZModPow_cLim`
 
-~~~lean
-theorem fr_apply {g : HE.GK K} {u : ValuationSubring (HE.Cl K)} {d : ℕ} (hFr : HE.Fr p g u d)
-~~~
+In this directory, [TowerInstance.LAdicLimit](LAdicLimit.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Constants.lean](Constants.lean#L75) at line 75
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem finite_fixedPoints_gk_iterate {g : HE.GK K} {u : ValuationSubring (HE.Cl K)} {d : ℕ} (hF : HE.Fr p g u d)
-~~~
+- $( x : \mathsf{cSeq} \thinspace l )$
+
+The conclusion is
+
+$$
+\mathsf{PadicInt} . \mathsf{toZModPow} \thinspace n \thinspace ( \mathsf{cLim} \thinspace l \thinspace x ) = x . 1 \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem toZModPow_cLim
+    (n : ℕ)
+    (x : cSeq l) :
+    PadicInt.toZModPow n (cLim l x) = x.1 n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LAdicLimit"]
+    m1["CompatibleLimit"]
+    m2["DualFamily"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[TowerInstance.LAdicLimit](LAdicLimit.lean) · [AdicCharacters.CompatibleLimit](../../ProfiniteGroups/AdicCharacters/CompatibleLimit.lean) · [AdicCharacters.DualFamily](../../ProfiniteGroups/AdicCharacters/DualFamily.lean)
 
 ## Files here
 
@@ -69,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Valuations | 2 | [TowerInstance/AutomorphismDegree](AutomorphismDegree.lean) → [FrobeniusElements/LeastDegree](../../Valuations/FrobeniusElements/LeastDegree.lean) |
 | CanonicalInertiaGenerators | 1 | [TowerInstance/PlaceConjugacy](PlaceConjugacy.lean) → [CanonicalInertiaGenerators/Conjugacy](../CanonicalInertiaGenerators/Conjugacy.lean) |
 | Combinatorics | 1 | [TowerInstance/CuspNormaliser](CuspNormaliser.lean) → [IntegralTraces/PointsFromChains](../../Combinatorics/IntegralTraces/PointsFromChains.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

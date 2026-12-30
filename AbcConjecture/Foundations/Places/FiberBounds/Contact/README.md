@@ -16,17 +16,51 @@ One exit from this directory is [Fiber](Fiber.lean), imported by [Effective/Nume
 
 [Contact/Fiber](Fiber.lean) → [NumericalConstants/Remainder](../../../../NumberFields/Effective/NumericalConstants/Remainder.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Fiber.lean](Fiber.lean#L138) at line 138
+## Statement of `selectionMatrix_mul_mulFirstVarMatrix`
 
-~~~lean
-theorem le_b_fib (h₀ : E.Off (0, 1)) (hu : u ≠ 0) (hoff : E.Off (u, 1)) (fin : A.Fin' z) (hz : IsIntegerLabel z R) :
-~~~
+In this directory, [Contact.TorsionSum](TorsionSum.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TorsionSum.lean](TorsionSum.lean#L108) at line 108
+- $( e : \mathbb{N} )$
 
-~~~lean
-theorem sum_evalZeroTorsion_le_of_deg_Gamma {C₀ C : ℝ} (hC₀ : d.GamRedLaw C₀) (hC : C₀ + 96 ≤ C) (h₀ : E.Off (0, 1))
-~~~
+Here $\mathbf{N1}$ denotes `selectionMatrix`, $\mathbf{N2}$ denotes `mulFirstVarMatrix`.
+
+The conclusion is
+
+$$
+\mathbf{N1}_{2} \thinspace \mathbb{Z} \thinspace ( \mathsf{Fin} . \mathsf{succ} : \mathsf{Fin} \thinspace e \to \mathsf{Fin} \thinspace ( e + 1 ) ) \cdot \mathbf{N2} \thinspace e = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem selectionMatrix_mul_mulFirstVarMatrix
+    (e : ℕ) :
+    selectionMatrix₂ ℤ (Fin.succ : Fin e → Fin (e + 1)) * mulFirstVarMatrix e = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SingleDegreeLattices"]
+    m1["TorsionSum"]
+    m2["SectionHeight"]
+    m3["Local"]
+    m4["Remainder"]
+    m5["Contact"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Contact.SingleDegreeLattices](SingleDegreeLattices.lean) · [Contact.TorsionSum](TorsionSum.lean) · [FiberBounds.SectionHeight](../SectionHeight.lean) · [FiltrationHeights.Local](../../FiltrationHeights/Local.lean) · [NumericalConstants.Remainder](../../../../NumberFields/Effective/NumericalConstants/Remainder.lean) · [FiberBounds.Contact](../Contact.lean)
 
 ## Files here
 
@@ -59,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Contact.lean | 2 | [Contact/Fiber](Fiber.lean) → [FiberBounds/Contact](../Contact.lean) |
 | NumberFields | 2 | [Contact/Fiber](Fiber.lean) → [NumericalConstants/Remainder](../../../../NumberFields/Effective/NumericalConstants/Remainder.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

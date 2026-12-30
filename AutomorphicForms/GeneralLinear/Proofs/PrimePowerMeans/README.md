@@ -16,17 +16,48 @@ One exit from this directory is [Domination](Domination.lean), imported by [Gene
 
 [PrimePowerMeans/Domination](Domination.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Domination.lean](Domination.lean#L10) at line 10
+## Statement of `main`
 
-~~~lean
-theorem main : DirichletAnalysis.UltrafilterLimitRules → ConvergentSeriesMeanZero := by
-~~~
+In this directory, [PrimePowerMeans.HeckeOrbits](HeckeOrbits.lean#L19) gives the following theorem. Section variables and instances remain in scope.
 
-From [MeanValue/Part01.lean](MeanValue/Part01.lean#L10) at line 10
+Here $\mathbf{N1}$ denotes `SymmetricFunctions`, $\mathbf{N2}$ denotes `St_cos`, $\mathbf{N3}$ denotes `HeckeOperatorLinearity`.
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → DirichletAnalysis.DirichletMeanRules → DirichletAnalysis.St_mean → PrimePowerMeanLinearCombination := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} . \mathbf{N2} \to \mathbf{N3}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem main :
+    SymmetricFunctions.St_cos → HeckeOperatorLinearity
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HeckeLinearity"]
+    m1["HeckeOrbits"]
+    m2["Statement"]
+    m3["HeckeSpan"]
+    m4["CompactMean"]
+    m5["HeckeRelations"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[PrimePowerMeans.HeckeLinearity](../../PrimePowerMeans/HeckeLinearity.lean) · [PrimePowerMeans.HeckeOrbits](HeckeOrbits.lean) · [SymmetricFunctions.Statement](../../SymmetricFunctions/Statement.lean) · [SphericalVectors.HeckeSpan](../SphericalVectors/HeckeSpan.lean) · [ClassicalMaassForms.CompactMean](../ClassicalMaassForms/CompactMean.lean) · [SphericalVectors.HeckeRelations](../SphericalVectors/HeckeRelations.lean)
 
 ## Subdirectories
 
@@ -64,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SphericalVectors | 2 | [PrimePowerMeans/HeckeOrbits](HeckeOrbits.lean) → [SphericalVectors/HeckeSpan](../SphericalVectors/HeckeSpan.lean) |
 | ClassicalMaassForms | 1 | [PrimePowerMeans/HeckeOrbits](HeckeOrbits.lean) → [ClassicalMaassForms/CompactMean](../ClassicalMaassForms/CompactMean.lean) |
 | EisensteinSums | 1 | [PrimePowerMeans/NormSquareExpansion](NormSquareExpansion.lean) → [PrimePowerMeans/Diagonal](../EisensteinSums/PrimePowerMeans/Diagonal.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

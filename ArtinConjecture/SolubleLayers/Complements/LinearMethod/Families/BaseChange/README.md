@@ -16,17 +16,52 @@ One exit from this directory is [Limits](Limits.lean), imported by [LinearMethod
 
 [BaseChange/Limits](Limits.lean) → [SphericalEigenvalues/Tower](../../SphericalEigenvalues/Tower.lean) → … 13 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Limits.lean](Limits.lean#L92) at line 92
+## Statement of `exists_mid`
 
-~~~lean
-theorem generic : Generic B W L π₁ 1 := fun v hv => by
-~~~
+In this directory, [BaseChange.RankOne](RankOne.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RankOne.lean](RankOne.lean#L79) at line 79
+- $( \mathsf{le} : \pi_{1} . G \le G )$
 
-~~~lean
-theorem isSumAt {n γ} (s : π.IsSumAt B.ι v (n := n) γ) : π₁.IsSumAt B.ι v γ := by
-~~~
+- $( r^{\prime} : \mathsf{Reach} \thinspace \pi . G \thinspace G )$
+
+The conclusion is
+
+$$
+\exists \pi^{\prime} : \mathsf{Form} , \pi^{\prime} . G = G \land \pi . \mathsf{IsBC} \thinspace \pi^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mid
+    (le : π₁.G ≤ G)
+    (r' : Reach π.G G) :
+    ∃ π' : Form, π'.G = G ∧ π.IsBC π'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Ascent"]
+    m1["RankOne"]
+    m2["BaseChangeRoots"]
+    m3["InducedUnramified"]
+    m4["Limits"]
+    m5["BasicForm"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[BaseChange.Ascent](Ascent.lean) · [BaseChange.RankOne](RankOne.lean) · [Multivectors.BaseChangeRoots](../../Multivectors/BaseChangeRoots.lean) · [ZetaCocycles.InducedUnramified](../../../ZetaCocycles/InducedUnramified.lean) · [BaseChange.Limits](Limits.lean) · [Slices.BasicForm](../../Slices/BasicForm.lean)
 
 ## Files here
 
@@ -61,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFieldsProofs | 1 | [BaseChange/Ascent](Ascent.lean) → [Descent/LocalWeilGroup](../../../../../AllFieldsProofs/AutomorphicForms/Descent/LocalWeilGroup.lean) |
 | Slices | 1 | [BaseChange/RankOne](RankOne.lean) → [Slices/BasicForm](../../Slices/BasicForm.lean) |
 | SphericalEigenvalues | 1 | [BaseChange/Limits](Limits.lean) → [SphericalEigenvalues/Tower](../../SphericalEigenvalues/Tower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

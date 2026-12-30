@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [FormsAsCovers/Bo
 
 [TriangularPlaces/Main](Main.lean) → [Boundary/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L255) at line 255
+## Statement of `le_block`
 
-~~~lean
-theorem apart [Divisors P] (units : HasUnits S.chain) (fixed : ∀ p, (S.chain p).IsFixed) (whole : ∀ p, Whole (S.chain p)) (hw : 0 < w) {x v : AdelicVector n}
-~~~
+In this directory, [TriangularPlaces.FramesOverField](FramesOverField.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AdelicInvariance.lean](AdelicInvariance.lean#L42) at line 42
+- $\lbrace i : \mathsf{Fin} \thinspace n \rbrace$
 
-~~~lean
-theorem upto_smul_mirror (c : Chain n) (g : GL (Fin n) 𝔸) (z : φ 0 = 0) (s) :
-~~~
+The conclusion is
+
+$$
+k \le \mathsf{block} \thinspace i \leftrightarrow k \cdot \mathsf{fdeg} \thinspace n \le i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_block
+    {i : Fin n} :
+    k ≤ block i ↔ k * fdeg n ≤ i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FlagReduction"]
+    m1["FramesOverField"]
+    m2["InductionStages"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[TriangularPlaces.FlagReduction](FlagReduction.lean) · [TriangularPlaces.FramesOverField](FramesOverField.lean) · [Boundary.InductionStages](../InductionStages.lean) · [TriangularPlaces.Main](Main.lean)
 
 ## Files here
 
@@ -76,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FormalLimit | 2 | [TriangularPlaces/Main](Main.lean) → [FormalLimit/HorocycleFamily](../FormalLimit/HorocycleFamily.lean) |
 | FinitePlaceVanishing | 1 | [TriangularPlaces/Main](Main.lean) → [FinitePlaceVanishing/Main](../FinitePlaceVanishing/Main.lean) |
 | GoodPrimes | 1 | [TriangularPlaces/MassComparison](MassComparison.lean) → [GoodPrimes/FrameChange](../GoodPrimes/FrameChange.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [GaussPoints/Main](Main.lean) → [DifferentialModules/ProductConnection](../ProductConnection.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L30) at line 30
+## Statement of `gaussPoint_ev_ik_eq_zero_iff`
 
-~~~lean
-theorem edgeThicknessClass2_of_substitution_inclusion (p : ℕ) (CC : Type) [NontriviallyNormedField CC] [IsUltrametricDist CC] [CompleteSpace CC]
-~~~
+In this directory, [GaussPoints.ConvergentSeries](ConvergentSeries.lean#L184) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConvergentSeries.lean](ConvergentSeries.lean#L246) at line 246
+- $\lbrace f : \mathsf{PS} \thinspace m \thinspace \mathsf{CC} \rbrace$
 
-~~~lean
-theorem matrix_mul_apply_mem_L {ι ι' ι'' : Type} [Fintype ι'] (M : Matrix ι ι' (LeafSeriesFractionField m CC)) (N : Matrix ι' ι'' (LeafSeriesFractionField m CC))
-~~~
+- $( \mathsf{hf} : \mathsf{Cv} \thinspace S \thinspace \rho \thinspace f )$
+
+The conclusion is
+
+$$
+x . \mathsf{ev} \thinspace ( \mathsf{ik} \thinspace f ) = 0 \leftrightarrow \mathsf{kill} \thinspace S \thinspace f = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gaussPoint_ev_ik_eq_zero_iff
+    {f : PS m CC}
+    (hf : Cv S ρ f) :
+    x.ev (ik f) = 0 ↔ kill S f = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussNorm"]
+    m1["ConvergentSeries"]
+    m2["FamilyOfPoints"]
+    m3["ContinuousExtension"]
+    m4["VectorFields"]
+    m5["LocalRing"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[TateAlgebra.GaussNorm](../../PadicPeriodAnalysis/TateAlgebra/GaussNorm.lean) · [GaussPoints.ConvergentSeries](ConvergentSeries.lean) · [DifferentialModules.FamilyOfPoints](../FamilyOfPoints.lean) · [GaussPoints.ContinuousExtension](ContinuousExtension.lean) · [GaussPoints.VectorFields](VectorFields.lean) · [GaussPoints.LocalRing](LocalRing.lean)
 
 ## Files here
 
@@ -67,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AlmostInvariantElements | 1 | [GaussPoints/ConvergentSeries](ConvergentSeries.lean) → [AlmostInvariantElements/LowElements](../AlmostInvariantElements/LowElements.lean) |
 | ClosedSubfields | 1 | [GaussPoints/ConvergentSeries](ConvergentSeries.lean) → [ClosedSubfields/Main](../ClosedSubfields/Main.lean) |
 | FamilyToConnection | 1 | [GaussPoints/ConvergentSeries](ConvergentSeries.lean) → [FamilyToConnection/FaceSeries](../FamilyToConnection/FaceSeries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

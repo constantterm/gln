@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [NodeTowers/Main](Main.lean) → [NodalSurfaceGroups/NodeTower](../NodeTower.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L51) at line 51
+## Statement of `tow_of_atEveryPrime`
 
-~~~lean
-theorem tow_of_atEveryPrime (h : NodalTheoremClosedAtEveryPrime p) : ClosedSurfaceTowers.N.NodalStatementAtEveryPrime p := by
-~~~
+In this directory, [NodeTowers.Main](Main.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwoForms.lean](TwoForms.lean#L31) at line 31
+- $( h : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem tw_two_atEveryPrime (T : FinitelyRamifiedPretowerAtEveryPrime A) {J : Type} [Finite J] (y : J → X.F) {g d : X.F} {m : ℕ} {N : Subgroup X.F}
-~~~
+Here $\mathbf{N1}$ denotes `NodalTheoremClosedAtEveryPrime`, $\mathbf{N2}$ denotes `ClosedSurfaceTowers`, $\mathbf{N3}$ denotes `NodalStatementAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N2} . N . \mathbf{N3} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tow_of_atEveryPrime
+    (h : NodalTheoremClosedAtEveryPrime p) :
+    ClosedSurfaceTowers.N.NodalStatementAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CurveTower"]
+    m1["Main"]
+    m2["HomomorphismExtension"]
+    m3["SemidirectProduct"]
+    m4["NodeTower"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[NodeTowers.CurveTower](CurveTower.lean) · [NodeTowers.Main](Main.lean) · [NodeTowers.HomomorphismExtension](HomomorphismExtension.lean) · [NodeTowers.SemidirectProduct](SemidirectProduct.lean) · [NodalSurfaceGroups.NodeTower](../NodeTower.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | NodeTower.lean | 1 | [NodeTowers/Main](Main.lean) → [NodalSurfaceGroups/NodeTower](../NodeTower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

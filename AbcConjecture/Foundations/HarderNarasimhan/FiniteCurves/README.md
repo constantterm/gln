@@ -16,17 +16,48 @@ One exit from this directory is [Approximation](Approximation.lean), imported by
 
 [FiniteCurves/Approximation](Approximation.lean) → [HarderNarasimhan/FibersOfCurves](../FibersOfCurves.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Approximation.lean](Approximation.lean#L82) at line 82
+## Statement of `le_deg₀_iff`
 
-~~~lean
-theorem eventually_exists_curve_degree_le {ξ : CurveFiltration Λ M} (h : ξ.HasFiniteCurveDegree) {ε : ℝ} (hε : 0 < ε) :
-~~~
+In this directory, [FiniteCurves.Degree](Degree.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Chains.lean](Chains.lean#L117) at line 117
+- $\lbrace x : \mathsf{Cv} \thinspace \Lambda \thinspace M \rbrace$
 
-~~~lean
-theorem eventually_chain' (s : Finset (Cv Λ M)) (chain : IsChain (· ≤ ·) (s : Set (Cv Λ M)))
-~~~
+- $\lbrace c : \mathsf{EReal} \rbrace$
+
+The conclusion is
+
+$$
+c \le \mathsf{deg}_{0} \thinspace x \leftrightarrow c \le 0 \land x . \mathsf{dg} \le ( - c ) . \mathsf{toENNReal}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_deg₀_iff
+    {x : Cv Λ M}
+    {c : EReal} :
+    c ≤ deg₀ x ↔ c ≤ 0 ∧ x.dg ≤ (-c).toENNReal
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteSteps"]
+    m1["Degree"]
+    m2["CurveFiltrations"]
+    m3["Chains"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Filtrations.FiniteSteps](../../Preliminaries/Filtrations/FiniteSteps.lean) · [FiniteCurves.Degree](Degree.lean) · [HarderNarasimhan.CurveFiltrations](../CurveFiltrations.lean) · [FiniteCurves.Chains](Chains.lean)
 
 ## Files here
 
@@ -54,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FibersOfCurves.lean | 1 | [FiniteCurves/Approximation](Approximation.lean) → [HarderNarasimhan/FibersOfCurves](../FibersOfCurves.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

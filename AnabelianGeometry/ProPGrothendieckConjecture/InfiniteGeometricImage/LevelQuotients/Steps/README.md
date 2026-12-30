@@ -16,17 +16,67 @@ One exit from this directory is [Part02](Part02.lean), imported by [Part20/Lemma
 
 [Steps/Part02](Part02.lean) → [Lemmas/Part05](../../../LemmasTwo/Part20/Lemmas/Part05.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part02.lean](Part02.lean#L7) at line 7
+## Statement of `hm_unique`
 
-~~~lean
-theorem levelQuotients_step_holds : MarkExponentIsMultiplier := by
-~~~
+In this directory, [Steps.Part08](Part08.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part10.lean](Part10.lean#L8) at line 8
+- $\lbrace Y : \mathbf{N1} \thinspace p \rbrace$
 
-~~~lean
-theorem pa_of_l0_pk_bh_if_lp (l0 : A.L0) (pk : GeometricOrbitsForPrimeSet) (bh : IR.LevelsDetermineUnderLargerGroup) (iff : IR.IrreducibleLayersCriterion) (lp : SO.CurveIffNoFiniteOrbit) : M.ArithmeticI…
-~~~
+- $\lbrace k : \mathsf{MulAut} \thinspace Y . Q \rbrace$
+
+- $\lbrace u \thinspace v \rbrace$
+
+$$
+( a : \mathsf{HasMultiplier}_{2} \thinspace k \thinspace u )
+$$
+
+$$
+( b : \mathsf{HasMultiplier}_{2} \thinspace k \thinspace v )
+$$
+
+Here $\mathbf{N1}$ denotes `ClosedProPSurfaceGroup`.
+
+The conclusion is
+
+$$
+u = v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hm_unique
+    {Y : ClosedProPSurfaceGroup p}
+    {k : MulAut Y.Q}
+    {u v}
+    (a : HasMultiplier₂ k u)
+    (b : HasMultiplier₂ k v) :
+    u = v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProfiniteGroups"]
+    m1["Part08"]
+    m2["Part07.Part01"]
+    m3["FormOfFamily"]
+    m4["Part10"]
+    m5["Steps.Part01"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Statements.ProfiniteGroups](../../../MeasureValuedCocycles/Statements/ProfiniteGroups.lean) · [Steps.Part08](Part08.lean) · [Part07.Part01](../../../Part07/Part01.lean) · [Centralizers.FormOfFamily](../../Centralizers/FormOfFamily.lean) · [Steps.Part10](Part10.lean) · [Steps.Part01](Part01.lean)
 
 ## Files here
 
@@ -68,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | UnramifiedExtensions | 2 | [Steps/Part10](Part10.lean) → [UnramifiedExtensions/Main](../../UnramifiedExtensions/Main.lean) |
 | LemmasTwo | 1 | [Steps/Part02](Part02.lean) → [Lemmas/Part05](../../../LemmasTwo/Part20/Lemmas/Part05.lean) |
 | TowerLevels.lean | 1 | [Steps/Part08](Part08.lean) → [LevelQuotients/TowerLevels](../TowerLevels.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

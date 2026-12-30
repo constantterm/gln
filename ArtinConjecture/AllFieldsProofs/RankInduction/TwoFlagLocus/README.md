@@ -16,17 +16,49 @@ One exit from this directory is [Basic](Basic.lean), imported by [EveryField/Ran
 
 [TwoFlagLocus/Basic](Basic.lean) → [RankInduction/GaloisRibbon](../../../AllFields/EveryField/RankInduction/GaloisRibbon.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L158) at line 158
+## Statement of `lo_or_hi`
 
-~~~lean
-theorem blockMap_X (h : b + 2 * D.b ≤ n) (a : BlockCoordinate D) :
-~~~
+In this directory, [TwoFlagLocus.Blocks](Blocks.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AdjoinEquations.lean](AdjoinEquations.lean#L58) at line 58
+- $( a : \mathsf{Fin} \thinspace ( k + k + 1 + 1 ) )$
 
-~~~lean
-theorem fn_cont [IsCNL (Ser O τ ⧸ I)] (l : I ≤ I') (m : I' ≤ 𝔭) (q : 𝔭.IsPrime) {lf : Ser O τ → Ser O τ ⧸ 𝔭}
-~~~
+The conclusion is
+
+$$
+( \exists i , \mathsf{lo} \thinspace i = a ) \lor \exists i , \mathsf{hi} \thinspace i = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lo_or_hi
+    (a : Fin (k + k + 1 + 1)) :
+    (∃ i, lo i = a) ∨ ∃ i, hi i = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Summand"]
+    m1["Blocks"]
+    m2["TwoFlags"]
+    m3["TurnedFlag"]
+    m4["FrameChange"]
+    m5["TriangularLifts"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Summands.Summand](../../../AllFields/EveryField/RankInduction/Summands/Summand.lean) · [TwoFlagLocus.Blocks](Blocks.lean) · [RankInduction.TwoFlags](../../../AllFields/EveryField/RankInduction/TwoFlags.lean) · [TwoFlagLocus.TurnedFlag](TurnedFlag.lean) · [TwoFlagLocus.FrameChange](FrameChange.lean) · [TwoFlags.TriangularLifts](../../../AllFields/EveryField/Compressions/TwoFlags/TriangularLifts.lean)
 
 ## Files here
 
@@ -102,5 +134,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 14 | [TwoFlagLocus/AdjoinEquations](AdjoinEquations.lean) → [RankInduction/GaloisRibbon](../../../AllFields/EveryField/RankInduction/GaloisRibbon.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

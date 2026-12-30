@@ -16,17 +16,57 @@ One exit from this directory is [UnramifiedLimit](UnramifiedLimit.lean), importe
 
 [LimitSections/UnramifiedLimit](UnramifiedLimit.lean) → [ArithmeticStage/LimitHypotheses](../ArithmeticStage/LimitHypotheses.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UnramifiedLimit.lean](UnramifiedLimit.lean#L36) at line 36
+## Statement of `index_le_card_of_separates_cosets`
 
-~~~lean
-theorem pureGroupConclusion_of_pureGroupHypothesis (hT : ThmCPure) (p : ℕ) [Fact p.Prime] (hp : 5 ≤ p) (g : ℕ)
-~~~
+In this directory, [LimitSections.RebasedAction](RebasedAction.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RigidFormStatement.lean](RigidFormStatement.lean#L6) at line 6
+- $\lbrace X : \mathsf{Type} \rbrace$
 
-~~~lean
-def SectionsUnramifiedLimitRigid : Prop :=
-~~~
+- $[ \mathsf{Finite} \thinspace X ]$
+
+- $( K : \mathsf{Subgroup} \thinspace \Gamma )$
+
+- $( \varphi : \Gamma \to X )$
+
+- $( h : \forall a \thinspace b , \varphi \thinspace a = \varphi \thinspace b \to a^{-1} \cdot b \in K )$
+
+The conclusion is
+
+$$
+K . \mathsf{index} \le \mathsf{Nat} . \mathsf{card} \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem index_le_card_of_separates_cosets
+    {X : Type}
+    [Finite X]
+    (K : Subgroup Γ)
+    (φ : Γ → X)
+    (h : ∀ a b, φ a = φ b → a⁻¹ * b ∈ K) :
+    K.index ≤ Nat.card X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CocycleIdentities"]
+    m1["RebasedAction"]
+    m2["BoundedIndexSubgroups"]
+    m3["Continuity"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[LimitSections.CocycleIdentities](CocycleIdentities.lean) · [LimitSections.RebasedAction](RebasedAction.lean) · [LimitSections.BoundedIndexSubgroups](BoundedIndexSubgroups.lean) · [TripodSections.Continuity](../../FundamentalGroups/TripodSections/Continuity.lean)
 
 ## Files here
 
@@ -68,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NumberFields | 2 | [LimitSections/UnramifiedLimit](UnramifiedLimit.lean) → [FrobeniusPlaces/HermiteFrobeniusStatement](../../NumberFields/FrobeniusPlaces/HermiteFrobeniusStatement.lean) |
 | DivisorClasses | 1 | [LimitSections/UnramifiedLimit](UnramifiedLimit.lean) → [DivisorClasses/TateModule](../DivisorClasses/TateModule.lean) |
 | FunctionFields | 1 | [LimitSections/RigidFormStatement](RigidFormStatement.lean) → [FinitenessOfPoints/GeneralPrime](../../FunctionFields/FinitenessOfPoints/GeneralPrime.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

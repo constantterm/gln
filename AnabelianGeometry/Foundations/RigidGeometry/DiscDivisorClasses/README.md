@@ -16,17 +16,49 @@ One exit from this directory is [ProductOfFunction](ProductOfFunction.lean), imp
 
 [DiscDivisorClasses/ProductOfFunction](ProductOfFunction.lean) → [LineDataEvaluation/ClassOfProduct](../LineDataEvaluation/ClassOfProduct.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ProductOfFunction.lean](ProductOfFunction.lean#L53) at line 53
+## Statement of `pole_of_parameter`
 
-~~~lean
-theorem principalDivisorClassZero_isAwayFromConstantTerms : DiscFunctionOneUnit → PrincipalDivisorClassZero := by
-~~~
+In this directory, [DiscDivisorClasses.PoleOfParameter](PoleOfParameter.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L8) at line 8
+- $( i : \mathsf{Fin} \thinspace M . n )$
 
-~~~lean
-theorem discExpansionEmbeddingProperty_of_parts : M1 → M2 → M3 → ModelConstantsStatement → M4 → N1 → W1 → DiscDivisorClassComparison := fun h1 h2 h3 hc h4 hN hW =>
-~~~
+The conclusion is
+
+$$
+\exists W : \mathsf{HPlace} \thinspace \kappa \thinspace ( M . \mathsf{Fb} \thinspace i ) , M . \mathsf{red} \thinspace i \thinspace M . t \notin W . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pole_of_parameter
+    (i : Fin M.n) :
+    ∃ W : HPlace κ (M.Fb i), M.red i M.t ∉ W.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConstantReduction"]
+    m1["PoleOfParameter"]
+    m2["PrescribedVanishing"]
+    m3["SeparatingFunction"]
+    m4["AddConstant"]
+    m5["IntegralChart"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[DiscDivisorClasses.ConstantReduction](ConstantReduction.lean) · [DiscDivisorClasses.PoleOfParameter](PoleOfParameter.lean) · [DiscDivisorClasses.PrescribedVanishing](PrescribedVanishing.lean) · [DiscDivisorClasses.SeparatingFunction](SeparatingFunction.lean) · [IntegralFunctions.AddConstant](../../Curves/IntegralFunctions/AddConstant.lean) · [MovingDivisors.IntegralChart](../../Curves/MovingDivisors/IntegralChart.lean)
 
 ## Files here
 
@@ -88,5 +120,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DiscExpansion | 1 | [DiscDivisorClasses/Main](Main.lean) → [DiscExpansion/Main](../DiscExpansion/Main.lean) |
 | FiniteOverTateAlgebra | 1 | [DiscDivisorClasses/PoleOfParameter](PoleOfParameter.lean) → [FiniteOverTateAlgebra/Uniqueness](../FiniteOverTateAlgebra/Uniqueness.lean) |
 | LineDataEvaluation | 1 | [DiscDivisorClasses/ProductOfFunction](ProductOfFunction.lean) → [LineDataEvaluation/ClassOfProduct](../LineDataEvaluation/ClassOfProduct.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

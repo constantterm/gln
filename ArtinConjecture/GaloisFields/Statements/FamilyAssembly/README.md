@@ -16,17 +16,46 @@ One exit from this directory is [Implications](Implications.lean), imported by [
 
 [FamilyAssembly/Implications](Implications.lean) → [LocalComponents/Rationality](../../../SolubleLayers/AutomorphicForms/LocalComponents/Rationality.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Implications.lean](Implications.lean#L17) at line 17
+## Statement of `beta_succ`
 
-~~~lean
-def CoefficientRingImplication : Prop := ∀ [CanP], CoefficientRingProperties
-~~~
+In a related module on the import path, [BlockPolynomials.Main](../../Families/BlockPolynomials/Main.lean#L15) gives the following theorem. Section variables and instances remain in scope.
 
-From [Conclusions.lean](Conclusions.lean#L11) at line 11
+The conclusion is
 
-~~~lean
-def FirstConclusionOfLocalGlobal : Prop := DescentLocalParameters.InducedLocalGlobalCompatAboveP → F8_cen.N_Units → F8B_hk2.CenParC → Out1
-~~~
+$$
+\exists m , D . \beta = m + 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem beta_succ :
+    ∃ m, D.β = m + 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Implications"]
+    m1["BlockPolynomials.Main"]
+    m2["CyclicExtension.<br/>Statements"]
+    m3["SliceRings.Statements"]
+    m4["IntermediateStatements"]
+    m5["FamilyAssembly.Main"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[FamilyAssembly.Implications](Implications.lean) · [BlockPolynomials.Main](../../Families/BlockPolynomials/Main.lean) · [CyclicExtension.Statements](../../Families/CyclicExtension/Statements.lean) · [SliceRings.Statements](../../Families/SliceRings/Statements.lean) · [Statements.IntermediateStatements](../../Families/Statements/IntermediateStatements.lean) · [FamilyAssembly.Main](Main.lean)
 
 ## Files here
 
@@ -75,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 14 | [FamilyAssembly/Implications](Implications.lean) → [Rationality/Main02](../../AutomorphicForms/Rationality/Main02.lean) |
 | GaloisRepresentations | 7 | [FamilyAssembly/Implications](Implications.lean) → [DihedralInduction/DiagonalElement](../../GaloisRepresentations/DihedralInduction/DiagonalElement.lean) |
 | HeckeAlgebras | 2 | [FamilyAssembly/Implications](Implications.lean) → [BaseChangeMap/PlacesBelow](../../HeckeAlgebras/BaseChangeMap/PlacesBelow.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

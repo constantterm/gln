@@ -16,17 +16,49 @@ One exit from this directory is [Control](Control.lean), imported by [Analysis/B
 
 [Slope/Control](Control.lean) → [Block/SmallSlopeClassicality](../Block/SmallSlopeClassicality.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Control.lean](Control.lean#L95) at line 95
+## Statement of `has_iff`
 
-~~~lean
-theorem control (dv : (p : ℤ) ^ 2 - 1 ∣ (w : ℤ)) (hw : ∀ u σ, (𝒲 u σ).hw = 𝒱.hw + Pi.single 0 (ell (V.s u) w σ)) {E : PField p} {Λ : EveryFieldAutomorphy.Dom E} (b : Λ.Pt) (r : ∀ n, Λ →+* R n)
-~~~
+In this directory, [Slope.Eigenvalues](Eigenvalues.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Eigenvalues.lean](Eigenvalues.lean#L134) at line 134
+- $( e : \mathsf{Eqv} \thinspace a \thinspace b )$
 
-~~~lean
-theorem eig_iff (ae : FactorsThroughGerm x) {θ} : Eig x y B α θ ↔ EigensystemOccurs₃ (ι := {v // v ∉ S.primes} × ℕ) (fun i => θ i.1 i.2) x y B (fun i => D.hecke N S _ i.1 i.2) α := by
-~~~
+The conclusion is
+
+$$
+\mathsf{Has} \thinspace t \thinspace a \leftrightarrow \mathsf{Has} \thinspace t \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem has_iff
+    (e : Eqv a b) :
+    Has t a ↔ Has t b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DomainFamilies"]
+    m1["Eigenvalues"]
+    m2["Semicontinuity"]
+    m3["Nakayama"]
+    m4["Control"]
+    m5["Annihilator"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Automorphy.DomainFamilies](../../Automorphy/DomainFamilies.lean) · [Slope.Eigenvalues](Eigenvalues.lean) · [Multiplicities.Semicontinuity](../../PatchedComplexes/Multiplicities/Semicontinuity.lean) · [Weights.Nakayama](../../PatchedComplexes/Weights/Nakayama.lean) · [Slope.Control](Control.lean) · [Support.Annihilator](../../Automorphy/CriticalPoints/Support/Annihilator.lean)
 
 ## Files here
 
@@ -69,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Automorphy | 1 | [Slope/Eigenvalues](Eigenvalues.lean) → [Support/Annihilator](../../Automorphy/CriticalPoints/Support/Annihilator.lean) |
 | Block | 1 | [Slope/Control](Control.lean) → [Block/SmallSlopeClassicality](../Block/SmallSlopeClassicality.lean) |
 | MatrixCoefficients | 1 | [Slope/Koszul](Koszul.lean) → [PatchedHomology/Exactness](../MatrixCoefficients/PatchedHomology/Exactness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

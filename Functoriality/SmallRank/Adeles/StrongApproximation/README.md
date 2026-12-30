@@ -16,11 +16,49 @@ One exit from this directory is [TotallyComplexField](TotallyComplexField.lean),
 
 [StrongApproximation/TotallyComplexField](TotallyComplexField.lean) → [RelativeLieCohomology/HarmonicCochain](../../RealGroups/RelativeLieCohomology/HarmonicCochain.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TotallyComplexField.lean](TotallyComplexField.lean#L1724) at line 1724
+## Statement of `ac_zero`
 
-~~~lean
-theorem noFix {Pi : Cusp E (Fin (1 + 1))} (hZ : u.d.g.π.IrrSub (u.d.Zs Pi)) {T : X.E →L[ℂ] u.d.g.π.E} (hT : T ∈ BoundedIntertwiners X u.d.g.π u.d.g.j1)
-~~~
+In this directory, [StrongApproximation.TotallyComplexField](TotallyComplexField.lean#L751) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( M : \mathsf{Matrix} \thinspace ( \mathsf{Finset} \thinspace \iota ) \thinspace ( \mathsf{Finset} \thinspace \iota ) \thinspace \mathbb{R} )$
+
+The conclusion is
+
+$$
+\mathsf{ac} \thinspace M \thinspace ( 0 : \mathsf{Finset} \thinspace \iota \to V ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ac_zero
+    (M : Matrix (Finset ι) (Finset ι) ℝ) :
+    ac M (0 : Finset ι → V) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdelicGroup"]
+    m1["TotallyComplexField"]
+    m2["BaseChangeIdentity"]
+    m3["Existence"]
+    m4["HarmonicCochain"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CuspidalBasics.AdelicGroup](../../AutomorphicForms/CuspidalBasics/AdelicGroup.lean) · [StrongApproximation.TotallyComplexField](TotallyComplexField.lean) · [SimpleTraceFormula.BaseChangeIdentity](../../Assembly/SimpleTraceFormula/BaseChangeIdentity.lean) · [LatticeDatum.Existence](../../AutomorphicForms/LatticeDatum/Existence.lean) · [RelativeLieCohomology.HarmonicCochain](../../RealGroups/RelativeLieCohomology/HarmonicCochain.lean) · [CohomologyGL2.Main](../../AutomorphicForms/CohomologyGL2/Main.lean)
 
 ## Files here
 
@@ -50,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | RealGroups | 2 | [StrongApproximation/TotallyComplexField](TotallyComplexField.lean) → [RelativeLieCohomology/HarmonicCochain](../../RealGroups/RelativeLieCohomology/HarmonicCochain.lean) |
 | AutomorphicForms | 1 | [StrongApproximation/TotallyComplexField](TotallyComplexField.lean) → [CohomologyGL2/Main](../../AutomorphicForms/CohomologyGL2/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

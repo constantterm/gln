@@ -16,17 +16,50 @@ One exit from this directory is [Defs](Defs.lean), imported by [GaussianModel/La
 
 [HardSubspaces/Defs](Defs.lean) → [LanglandsGroup/Statement](../Statement.lean) → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L33) at line 33
+## Statement of `projection_le_iff`
 
-~~~lean
-structure HardFlag [Sited L] (k : SubField L) (C : ℝ) (n : ℕ) (ε : ℝ) where
-~~~
+In this directory, [HardSubspaces.Flags](Flags.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HardFieldExists.lean](HardFieldExists.lean#L15) at line 15
+- $\lbrace A \rbrace$
 
-~~~lean
-theorem exists_large_hard_constants : ∃ (L : Lin) (_ : World L), Integers.Large L ∧ Nonempty (Integers.Theta L) ∧ Hard (constants L) := by
-~~~
+- $\lbrace X \thinspace Y : L . \mathsf{Sub} \thinspace \mathsf{Unit} \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{projection} \thinspace Q \thinspace A \thinspace X \le Y \leftrightarrow \mathsf{proj} \thinspace Q \thinspace A \in \mathsf{into} \thinspace X \thinspace Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem projection_le_iff
+    {A}
+    {X Y : L.Sub Unit} :
+    projection Q A X ≤ Y ↔ proj Q A ∈ into X Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Shuffle"]
+    m1["Flags"]
+    m2["Width"]
+    m3["Separating"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[HardSubspaces.Shuffle](Shuffle.lean) · [HardSubspaces.Flags](Flags.lean) · [HardSubspaces.Width](Width.lean) · [HardSubspaces.Separating](Separating.lean) · [HardSubspaces.Main](Main.lean)
 
 ## Files here
 
@@ -73,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Germs | 1 | [HardSubspaces/Defs](Defs.lean) → [Germs/Statement](../Germs/Statement.lean) |
 | IntermediateStatements.lean | 1 | [HardSubspaces/Defs](Defs.lean) → [LanglandsGroup/IntermediateStatements](../IntermediateStatements.lean) |
 | Merit | 1 | [HardSubspaces/DiagonalDisplacement](DiagonalDisplacement.lean) → [Merit/SubspaceFromEquations](../Merit/SubspaceFromEquations.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

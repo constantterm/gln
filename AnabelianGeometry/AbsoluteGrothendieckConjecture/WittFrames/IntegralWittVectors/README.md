@@ -16,17 +16,52 @@ One exit from this directory is [FrameChange](FrameChange.lean), imported by [Ab
 
 [IntegralWittVectors/FrameChange](FrameChange.lean) → [WittFrames/FrameExistence](../FrameExistence.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FrameChange.lean](FrameChange.lean#L68) at line 68
+## Statement of `mem_wittSubringOfCoeffs`
 
-~~~lean
-theorem fr_mul {K : Type} [NormedField K] [IsUltrametricDist K] {h : ℕ}
-~~~
+In this directory, [IntegralWittVectors.Subring](Subring.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Saturation.lean](Saturation.lean#L157) at line 157
+- $\lbrace S : \mathsf{Subring} \thinspace K \rbrace$
 
-~~~lean
-theorem integral_matrix_of_eventually_smul [CharP K p] [PerfectRing K p] {h : ℕ} (η : ℕ → WittVector p K) (hη : ∀ j : ℕ, η j ∈ WittSubringOfCoeffs p (OO K))
-~~~
+- $\lbrace x : \mathsf{WittVector} \thinspace p \thinspace K \rbrace$
+
+Here $\mathbf{N1}$ denotes `WittSubringOfCoeffs`.
+
+The conclusion is
+
+$$
+x \in \mathbf{N1} \thinspace p \thinspace S \leftrightarrow \forall n : \mathbb{N} , x . \mathsf{coeff} \thinspace n \in S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_wittSubringOfCoeffs
+    {S : Subring K}
+    {x : WittVector p K} :
+    x ∈ WittSubringOfCoeffs p S ↔ ∀ n : ℕ, x.coeff n ∈ S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["Subring"]
+    m2["Saturation"]
+    m3["FrameChange"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[WittFrames.IntermediateStatements](../IntermediateStatements.lean) · [IntegralWittVectors.Subring](Subring.lean) · [IntegralWittVectors.Saturation](Saturation.lean) · [IntegralWittVectors.FrameChange](FrameChange.lean) · [HahnSeries.Main](../HahnSeries/Main.lean)
 
 ## Files here
 
@@ -57,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FrameKeyLemma | 1 | [IntegralWittVectors/FrameChange](FrameChange.lean) → [FrameKeyLemma/Main](../FrameKeyLemma/Main.lean) |
 | FrobeniusSolutions | 1 | [IntegralWittVectors/FrameChange](FrameChange.lean) → [FrobeniusSolutions/LinearIndependence](../FrobeniusSolutions/LinearIndependence.lean) |
 | SphericallyCompleteFrames | 1 | [IntegralWittVectors/Saturation](Saturation.lean) → [SphericallyCompleteFrames/NestedBalls](../SphericallyCompleteFrames/NestedBalls.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [PeriodRings/Main](PeriodRings/Main.lean), impor
 
 [PeriodRings/Main](PeriodRings/Main.lean) → [Results/Definitions](../../Definitions.lean) → [Results/All](../../All.lean)
 
-From [PeriodRings/Main.lean](PeriodRings/Main.lean#L33) at line 33
+## Statement of `R_dec`
 
-~~~lean
-theorem functors : Functors := fun p _ _ K ρ h =>
-~~~
+In this subtree, [PeriodRings.LogarithmTranscendental](PeriodRings/LogarithmTranscendental.lean#L132) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PeriodRingComparison/Applications.lean](PeriodRingComparison/Applications.lean#L23) at line 23
+- $\lbrace s : \mathsf{BdRPlus} \thinspace p \rbrace$
 
-~~~lean
-theorem weights : MainClauses.ArithmeticGeometry.Words ∧ Rings ∧ Functors ∧ FontaineDefinitionsAgree ∧ Weights :=
-~~~
+- $( h : s \in R \thinspace p )$
+
+The conclusion is
+
+$$
+\exists a , \exists y \in R \thinspace p , s = \mathsf{aD} \thinspace p \thinspace a + Z . \mathsf{x0} \thinspace p \cdot y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem R_dec
+    {s : BdRPlus p}
+    (h : s ∈ R p) :
+    ∃ a, ∃ y ∈ R p, s = aD p a + Z.x0 p * y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Steps"]
+    m1["LogarithmTranscendental"]
+    m2["Main"]
+    m3["Definitions"]
+    m4["OperatorLaws"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[PeriodRings.Steps](PeriodRings/Steps.lean) · [PeriodRings.LogarithmTranscendental](PeriodRings/LogarithmTranscendental.lean) · [PeriodRings.Main](PeriodRings/Main.lean) · [Results.Definitions](../../Definitions.lean) · [PeriodRings.OperatorLaws](PeriodRings/OperatorLaws.lean)
 
 ## Subdirectories
 
@@ -59,5 +92,3 @@ theorem weights : MainClauses.ArithmeticGeometry.Words ∧ Rings ∧ Functors �
 | LFunctions | 2 | [HodgeNumbers/Main](HodgeNumbers/Main.lean) → [Varieties/HodgeNumbersMain](../LFunctions/Varieties/HodgeNumbersMain.lean) |
 | NumberFields | 2 | [HodgeNumbers/Statement](HodgeNumbers/Statement.lean) → [HasseWeilTransport/Defs](../NumberFields/HasseWeilTransport/Defs.lean) |
 | AnabelianGeometry | 1 | [PeriodRingComparison/Main](PeriodRingComparison/Main.lean) → [DeRham/RingFontaine](../../../AnabelianGeometry/ReciprocityLaw/DeRham/RingFontaine.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

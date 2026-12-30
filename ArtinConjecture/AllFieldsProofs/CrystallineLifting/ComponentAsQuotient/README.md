@@ -16,11 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [DeformationCompo
 
 [ComponentAsQuotient/Main](Main.lean) → [Components/Smoothness](../../DeformationComponents/Components/Smoothness.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L114) at line 114
+## Statement of `Dom.Pt.finite`
 
-~~~lean
-theorem comp_eq_quot (kr : KisinCrystallineLiftingRing 𝒦 n m E) (X : Dom E) (ρ : 𝒦.fixingSubgroup → Mat n X) (hX : IsComp 𝒦 m X ρ) :
-~~~
+In a related module on the import path, [Automorphy.DomainFamilies](../../../AllFields/EveryField/Automorphy/DomainFamilies.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace B : \mathsf{Dom} \thinspace E \rbrace$
+
+- $( b : B . \mathsf{Pt} )$
+
+Here $\mathbf{N1}$ denotes `FiniteDimensional`, $\mathbf{N2}$ denotes `_`.
+
+The conclusion is
+
+$$
+\exists E^{\prime} \ge E , \mathbf{N1} \thinspace \mathbb{Q} \mathbf{N2} [ p ] \thinspace E^{\prime} \land \forall a , b . f \thinspace a \in E^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Dom.Pt.finite
+    {B : Dom E}
+    (b : B.Pt) :
+    ∃ E' ≥ E, FiniteDimensional ℚ_[p] E' ∧ ∀ a, b.f a ∈ E'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DomainFamilies"]
+    m1["Main"]
+    m2["ComponentExistence"]
+    m3["Smoothness"]
+    m4["MemLp"]
+    m5["EmbeddingsKrasner"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m4 --> m0
+    m5 --> m0
+```
+
+[Automorphy.DomainFamilies](../../../AllFields/EveryField/Automorphy/DomainFamilies.lean) · [ComponentAsQuotient.Main](Main.lean) · [Statements.ComponentExistence](../../DeformationComponents/Statements/ComponentExistence.lean) · [Components.Smoothness](../../DeformationComponents/Components/Smoothness.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [TameInertiaWeights.EmbeddingsKrasner](../../../../Functoriality/SmallRank/PadicHodgeTheory/TameInertiaWeights/EmbeddingsKrasner.lean)
 
 ## Files here
 
@@ -46,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 1 | [ComponentAsQuotient/Main](Main.lean) → [Components/Smoothness](../../DeformationComponents/Components/Smoothness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

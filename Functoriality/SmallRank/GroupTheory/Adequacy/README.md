@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [GaloisRepresenta
 
 [Adequacy/Main](Main.lean) → [AutomorphyLifting/WeightMonodromyVariants](../../GaloisRepresentations/AutomorphyLifting/WeightMonodromyVariants.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L33) at line 33
+## Statement of `inv_mem_zClosure_inv`
 
-~~~lean
-theorem monodromyLiftingIrreducible₂ : MonodromyLiftingIrreducible := monodromyLiftingIrreducible_of_bigImage big_of_irreducible
-~~~
+In this directory, [Adequacy.SquareZeroPerturbation](SquareZeroPerturbation.lean#L259) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TruncatedExpLog.lean](TruncatedExpLog.lean#L1762) at line 1762
+- $\lbrace S : \mathsf{Set} \thinspace ( \mathsf{GL} \thinspace \iota \thinspace K ) \rbrace$
 
-~~~lean
-theorem propB_of (h1b : JordanDecompositionUnipotents) (hS : SemisimpleElementsDense) (hCas : CasimirCoboundary) (hCl : PropCl) (hT : PropT)
-~~~
+- $( h : \forall g \in S , g . \mathsf{val} . \mathsf{det} = 1 )$
+
+The conclusion is
+
+$$
+\forall a \in \mathsf{zClosure} \thinspace S , a^{-1} \in \mathsf{zClosure} \thinspace S^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inv_mem_zClosure_inv
+    {S : Set (GL ι K)}
+    (h : ∀ g ∈ S, g.val.det = 1) :
+    ∀ a ∈ zClosure S, a⁻¹ ∈ zClosure S⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["SquareZeroPerturbation"]
+    m2["Main"]
+    m3["TruncatedExpLog"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Adequacy.Statement](Statement.lean) · [Adequacy.SquareZeroPerturbation](SquareZeroPerturbation.lean) · [Adequacy.Main](Main.lean) · [Adequacy.TruncatedExpLog](TruncatedExpLog.lean)
 
 ## Files here
 
@@ -67,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reciprocity | 7 | [Adequacy/Burnside](Burnside.lean) → [ExactWeights/DistinctWeightsLimit](../../../../Reciprocity/RegularWeight/PadicHodgeTheory/ExactWeights/DistinctWeightsLimit.lean) |
 | GaloisRepresentations | 5 | [Adequacy/Main](Main.lean) → [AutomorphyLifting/WeightMonodromyVariants](../../GaloisRepresentations/AutomorphyLifting/WeightMonodromyVariants.lean) |
 | Statements | 1 | [Adequacy/Main](Main.lean) → [FontaineMazur/Main](../../Statements/FontaineMazur/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

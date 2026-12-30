@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Ramanuj
 
 [TemperednessGL2/Main](Main.lean) → [RamanujanSelbergGL2/FromCohomology](../../Assembly/RamanujanSelbergGL2/FromCohomology.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `hi_iff`
 
-~~~lean
-theorem c3twoCoh (h : UnitarySimilitudeShimura.HasCoh) : C3two := c3_coh asmTop quadratic_baseChange_gl2_totallyComplex ArchimedeanWhittakerTheory.Coef.coefI h
-~~~
+In this directory, [TemperednessGL2.CentralCharacter](CentralCharacter.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FromBaseChange.lean](FromBaseChange.lean#L16) at line 16
+- $( \chi : \mathsf{Hecke} \thinspace k )$
 
-~~~lean
-theorem c3_coh (T : AsmTop) (B : QuadraticBaseChangeGL2Exists) (c : ArchimedeanWhittakerTheory.SectionCoefficientVector) (h : UnitarySimilitudeShimura.HasCoh) : C3two :=
-~~~
+- $( q : \mathbf{N1} \thinspace k )$
+
+- $( p : \mathbf{N2} \thinspace k )$
+
+Here $\mathbf{N1}$ denotes `ArchimedeanDiscreteParameter`, $\mathbf{N2}$ denotes `ArchimedeanContinuousParameter`, $\mathbf{N3}$ denotes `HasInfinityType`, $\mathbf{N4}$ denotes `ArchimedeanWhittakerTheory`, $\mathbf{N5}$ denotes `HasHeckeInfinityType`.
+
+The conclusion is
+
+$$
+\mathbf{N3}_{4} \thinspace \chi \thinspace q \thinspace p \leftrightarrow \mathbf{N4} . \mathbf{N5} \thinspace \chi \thinspace q . 1 \thinspace p . 1 \thinspace q . 2 \thinspace p . 2
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hi_iff
+    (χ : Hecke k)
+    (q : ArchimedeanDiscreteParameter k)
+    (p : ArchimedeanContinuousParameter k) :
+    HasInfinityType₄ χ q p ↔ ArchimedeanWhittakerTheory.HasHeckeInfinityType χ q.1 p.1 q.2 p.2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["CentralCharacter"]
+    m2["SphericalComponents"]
+    m3["HeckeInfinityType"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TemperednessGL2.Defs](Defs.lean) · [TemperednessGL2.CentralCharacter](CentralCharacter.lean) · [QuadraticBaseChange.SphericalComponents](../QuadraticBaseChange/SphericalComponents.lean) · [ArchimedeanTemperedness.HeckeInfinityType](../../RealGroups/ArchimedeanTemperedness/HeckeInfinityType.lean) · [TemperednessGL2.Main](Main.lean)
 
 ## Files here
 
@@ -65,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [TemperednessGL2/Main](Main.lean) → [RamanujanSelbergGL2/FromCohomology](../../Assembly/RamanujanSelbergGL2/FromCohomology.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

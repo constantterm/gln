@@ -16,17 +16,43 @@ One exit from this directory is [Instance](Instance.lean), imported by [SphereSp
 
 [StableCategory/Instance](Instance.lean) → [PatchedLimit/Main](../../SphereSpectrum/PatchedLimit/Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Instance.lean](Instance.lean#L8) at line 8
+## Statement of `dist_rotate`
 
-~~~lean
-theorem stable (hp : p ≠ 2) : Stable p where
-~~~
+In this directory, [StableCategory.Triangles](Triangles.lean#L62) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Existence.lean](Existence.lean#L20) at line 20
+- $( A : \mathsf{Triangle} \thinspace T )$
 
-~~~lean
-theorem Stab.family (S : Stab p I) {J : Type} (A : J → S.T) (n : ℤ) (h : ∀ j, (S.ch.obj (A j)).IsLE n) :
-~~~
+The conclusion is
+
+$$
+\mathsf{Dist} \thinspace P \thinspace A \leftrightarrow \mathsf{Dist} \thinspace P \thinspace A . \mathsf{rotate}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma dist_rotate
+    (A : Triangle T) :
+    Dist P A ↔ Dist P A.rotate
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Triangles"]
+    m1["Cone"]
+    m2["Chains"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[StableCategory.Triangles](Triangles.lean) · [StableCategory.Cone](Cone.lean) · [StableCategory.Chains](Chains.lean)
 
 ## Files here
 
@@ -69,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFieldsProofs | 1 | [StableCategory/Defs](Defs.lean) → [StableWeakPullback/WeakPullback](../../../AllFieldsProofs/GammaSpaces/StableWeakPullback/WeakPullback.lean) |
 | Picard | 1 | [StableCategory/Existence](Existence.lean) → [Picard/ExactProduct](../Picard/ExactProduct.lean) |
 | Products | 1 | [StableCategory/Defs](Defs.lean) → [Products/StableCategory](../Products/StableCategory.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

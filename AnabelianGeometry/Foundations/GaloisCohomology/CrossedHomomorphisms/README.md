@@ -16,17 +16,65 @@ One exit from this directory is [InfiniteTorsionFree](InfiniteTorsionFree.lean),
 
 [CrossedHomomorphisms/InfiniteTorsionFree](InfiniteTorsionFree.lean) → [RootOrientation/OnePointLemmas](../../FundamentalGroups/RootOrientation/OnePointLemmas.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InfiniteTorsionFree.lean](InfiniteTorsionFree.lean#L70) at line 70
+## Statement of `inducedFiberSum_refl`
 
-~~~lean
-theorem quotientInfiniteTorsionFree_holds : ∀ l : ℕ, QuotientInfiniteTorsionFree l := by
-~~~
+In this directory, [CrossedHomomorphisms.FiniteLevel](FiniteLevel.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L9) at line 9
+- $\lbrace G : \mathsf{Type} \rbrace$
 
-~~~lean
-def IsCrossedHomThrough (π : P →* D) (f : P → A) : Prop :=
-~~~
+- $[ \mathsf{Group} \thinspace G ]$
+
+- $\lbrace N : \mathsf{Subgroup} \thinspace G \rbrace$
+
+- $( \mathsf{hN} : N \le N )$
+
+- $\lbrace B : \mathsf{Type} \rbrace$
+
+- $[ \mathsf{AddCommGroup} \thinspace B ]$
+
+- $( \varphi : \mathbf{N1} \thinspace G \thinspace N \thinspace B )$
+
+Here $\mathbf{N1}$ denotes `InducedCosetFunctions`, $\mathbf{N2}$ denotes `inducedFiberSum`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace \mathsf{hN} \thinspace \varphi = \varphi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inducedFiberSum_refl
+    {G : Type}
+    [Group G]
+    {N : Subgroup G}
+    (hN : N ≤ N)
+    {B : Type}
+    [AddCommGroup B]
+    (φ : InducedCosetFunctions G N B) :
+    inducedFiberSum hN φ = φ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteLevelStatements"]
+    m1["FiniteLevel"]
+    m2["PrimaryLevel"]
+    m3["Part02"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[CrossedHomomorphisms.FiniteLevelStatements](FiniteLevelStatements.lean) · [CrossedHomomorphisms.FiniteLevel](FiniteLevel.lean) · [CrossedHomomorphisms.PrimaryLevel](PrimaryLevel.lean) · [InverseLimit.Part02](../InverseLimit/Part02.lean)
 
 ## Files here
 
@@ -71,5 +119,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InverseLimit | 2 | [CrossedHomomorphisms/Defs](Defs.lean) → [InverseLimit/Defs](../InverseLimit/Defs.lean) |
 | ProfiniteGroups | 2 | [CrossedHomomorphisms/Defs](Defs.lean) → [CentralLifting/InvariantsVanishStatement](../../ProfiniteGroups/CentralLifting/InvariantsVanishStatement.lean) |
 | FundamentalGroups | 1 | [CrossedHomomorphisms/InfiniteTorsionFree](InfiniteTorsionFree.lean) → [RootOrientation/OnePointLemmas](../../FundamentalGroups/RootOrientation/OnePointLemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,55 @@ One exit from this directory is [InductionMatching](InductionMatching.lean), imp
 
 [ArtinFamilies/InductionMatching](InductionMatching.lean) → [AutomorphicRepresentations/Functoriality](../../Assembly/AutomorphicRepresentations/Functoriality.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InductionMatching.lean](InductionMatching.lean#L664) at line 664
+## Statement of `actsAsPowerModulo_restrictScalars_iff`
 
-~~~lean
-theorem mainOf (k : AutomorphicRepComparison.AutomorphicHypotheses) (d : AutomorphicRepComparison.AdmissibleModelClauses) (l : LocalCorrespondence.LLC) (t : AdmissibleTransfers) (b : SolubleTowers.BaseC…
-~~~
+In this directory, [ArtinFamilies.RestrictionMatching](RestrictionMatching.lean#L87) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Descent.lean](Descent.lean#L143) at line 143
+- $\lbrace \sigma : \mathsf{Gal} ( L / K ) \rbrace$
 
-~~~lean
-theorem desc : TransferCuspidality.CuspidalityInputs → TransferCuspidality.AdjunctionInExtensions → TransferCuspidality.PrimeCyclicExtensions → TransferCuspidality.StrongArtinSoluble → TransferCuspidali…
-~~~
+- $\lbrace w : \mathsf{Pl} \thinspace L \rbrace$
+
+- $\lbrace m : \mathbb{N} \rbrace$
+
+Here $\mathbf{N1}$ denotes `restrictScalars`.
+
+The conclusion is
+
+$$
+\mathsf{Fr} \thinspace \sigma \thinspace w \thinspace m \leftrightarrow \mathsf{Fr} \thinspace ( \sigma . \mathbf{N1} \thinspace F ) \thinspace w \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem actsAsPowerModulo_restrictScalars_iff
+    {σ : Gal(L/K)}
+    {w : Pl L}
+    {m : ℕ} :
+    Fr σ w m ↔ Fr (σ.restrictScalars F) w m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["RestrictionMatching"]
+    m2["ArtinMackeyStatements"]
+    m3["Fibres"]
+    m4["InductionMatching"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ArtinConjecture.IntermediateStatements](../../../SmallRank/LFunctions/ArtinConjecture/IntermediateStatements.lean) · [ArtinFamilies.RestrictionMatching](RestrictionMatching.lean) · [Cuspidality.ArtinMackeyStatements](../../Statements/Cuspidality/ArtinMackeyStatements.lean) · [Places.Fibres](../../NumberFields/Places/Fibres.lean) · [ArtinFamilies.InductionMatching](InductionMatching.lean)
 
 ## Files here
 
@@ -64,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AdmissibleClasses | 8 | [ArtinFamilies/InductionMatching](InductionMatching.lean) → [CuspidalityCriteria/Assembly](../../../AdmissibleClasses/CuspidalityCriteria/Assembly.lean) |
 | Assembly | 1 | [ArtinFamilies/InductionMatching](InductionMatching.lean) → [AutomorphicRepresentations/Functoriality](../../Assembly/AutomorphicRepresentations/Functoriality.lean) |
 | RepresentationTheory | 1 | [ArtinFamilies/ClassFunctions](ClassFunctions.lean) → [FiniteGroups/ProjectiveImageOrder](../../RepresentationTheory/FiniteGroups/ProjectiveImageOrder.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

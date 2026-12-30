@@ -16,17 +16,53 @@ One exit from this directory is [Tuning](Tuning.lean), imported by [Resolution/I
 
 [MaximalContact/Tuning](Tuning.lean) → [Isolation/ChartInputs](../Isolation/ChartInputs.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Tuning.lean](Tuning.lean#L146) at line 146
+## Statement of `exists_ne_zero_of_one_le_tuneWeight`
 
-~~~lean
-theorem TunedSheafOrderStatement.orderLE (h : TunedSheafOrderStatement.{u}) (k : Type u) [Field k]
-~~~
+In this directory, [MaximalContact.TuningIdeal](TuningIdeal.lean#L333) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BalancedInvariant.lean](BalancedInvariant.lean#L72) at line 72
+- $\lbrace m : \mathbb{N} \rbrace$
 
-~~~lean
-theorem isMaxContactInvariant_of_mul_le {I : X.IdealSheafData} {m : ℕ}
-~~~
+- $\lbrace c : \mathbb{N} \to \mathbb{N} \rbrace$
+
+- $( \mathsf{hc} : 1 \le \mathsf{tuneWeight} \thinspace m \thinspace c )$
+
+The conclusion is
+
+$$
+\exists j \in \mathsf{Finset} . \mathsf{range} \thinspace m , c \thinspace j \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ne_zero_of_one_le_tuneWeight
+    {m : ℕ}
+    {c : ℕ → ℕ}
+    (hc : 1 ≤ tuneWeight m c) :
+    ∃ j ∈ Finset.range m, c j ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DerivativeIdeal"]
+    m1["TuningIdeal"]
+    m2["TuningChart"]
+    m3["TuningBalanced"]
+    m4["OrderRedBodyAssembly"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Derivations.DerivativeIdeal](../Derivations/DerivativeIdeal.lean) · [MaximalContact.TuningIdeal](TuningIdeal.lean) · [MaximalContact.TuningChart](TuningChart.lean) · [MaximalContact.TuningBalanced](TuningBalanced.lean) · [OrderReduction.OrderRedBodyAssembly](../Principalization/OrderReduction/OrderRedBodyAssembly.lean)
 
 ## Files here
 
@@ -75,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Isolation | 4 | [MaximalContact/Tuning](Tuning.lean) → [Isolation/ChartInputs](../Isolation/ChartInputs.lean) |
 | Resolution | 4 | [MaximalContact/Tuning](Tuning.lean) → [Resolution/AffineCentersSing](../Resolution/AffineCentersSing.lean) |
 | Derivations | 2 | [MaximalContact/BalancedInvariant](BalancedInvariant.lean) → [Derivations/DerivFieldBaseChange](../Derivations/DerivFieldBaseChange.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

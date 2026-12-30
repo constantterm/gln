@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [ConjugateConnect
 
 [GaussLemma/Main](Main.lean) → [Relations/SizeBounds](../Relations/SizeBounds.lean) → … 11 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L104) at line 104
+## Statement of `mul_hasseDeriv_mem`
 
-~~~lean
-theorem galochkin_of_relations (e : F →+* ℂ) {q : F[X]} {A : Matrix μ μ F[X]} {y : μ → F⟦X⟧} (hq : q ≠ 0)
-~~~
+In this directory, [GaussLemma.Lemmas](Lemmas.lean#L83) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Lemmas.lean](Lemmas.lean#L95) at line 95
+- $\lbrace f \thinspace g : F [ X ] \rbrace$
 
-~~~lean
-theorem exists_cancel {g : F[X]} {r : ℝ} (hg : g ≠ 0) (h : Hull.Low r fun k => g.coeff k) :
-~~~
+- $( h : f \cdot g \in O )$
+
+- $( j : \mathbb{N} )$
+
+The conclusion is
+
+$$
+f \cdot \mathsf{hasseDeriv} \thinspace j \thinspace g \in O
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mul_hasseDeriv_mem
+    {f g : F[X]}
+    (h : f * g ∈ O)
+    (j : ℕ) :
+    f * hasseDeriv j g ∈ O
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Lemmas"]
+    m2["Main"]
+    m3["ParallelTransport"]
+    m4["SizeBounds"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ConjugateConnections.Basic](../Basic.lean) · [GaussLemma.Lemmas](Lemmas.lean) · [GaussLemma.Main](Main.lean) · [ConjugateConnections.ParallelTransport](../ParallelTransport.lean) · [Relations.SizeBounds](../Relations/SizeBounds.lean)
 
 ## Files here
 
@@ -53,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Relations | 2 | [GaussLemma/Main](Main.lean) → [Relations/BoundedCombinations](../Relations/BoundedCombinations.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

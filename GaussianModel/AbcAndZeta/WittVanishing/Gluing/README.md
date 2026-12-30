@@ -16,17 +16,50 @@ One exit from this directory is [Pullback](Pullback.lean), imported by [AbcAndZe
 
 [Gluing/Pullback](Pullback.lean) → [WittVanishing/ForcedRelation](../ForcedRelation.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Pullback.lean](Pullback.lean#L235) at line 235
+## Statement of `X_mem`
 
-~~~lean
-theorem InVanishingRange.exists_vanishingChain {g : ℝ} (range : InVanishingRange R a s n Y Λ H)
-~~~
+In this directory, [Gluing.Defs](Defs.lean#L98) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PartitionOfUnity.lean](PartitionOfUnity.lean#L77) at line 77
+- $\lbrace \eta : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem exists_partition_of_unity [HasBasesInIntervals F] {Φ : Type} [Fintype Φ]
-~~~
+- $( l : \eta )$
+
+The conclusion is
+
+$$
+X \thinspace l \in \mathsf{smallPolysOver} \thinspace Y \thinspace ( R . \mathsf{logHouseBall} \thinspace \Lambda ) \thinspace \eta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem X_mem
+    {η : Type}
+    (l : η) :
+    X l ∈ smallPolysOver Y (R.logHouseBall Λ) η
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PartitionOfUnity"]
+    m1["Defs"]
+    m2["LemmasPart03"]
+    m3["Homogenize"]
+    m4["GluedSystem"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Gluing.PartitionOfUnity](PartitionOfUnity.lean) · [Gluing.Defs](Defs.lean) · [Compatibility02.LemmasPart03](../../../../ForMathlib/Compatibility02/LemmasPart03.lean) · [Polynomial.Homogenize](../../../../ForMathlib/Elimination/Polynomial/Homogenize.lean) · [Gluing.GluedSystem](GluedSystem.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ForcedRelation.lean | 1 | [Gluing/Pullback](Pullback.lean) → [WittVanishing/ForcedRelation](../ForcedRelation.lean) |
 | VanishingRange.lean | 1 | [Gluing/Pullback](Pullback.lean) → [WittVanishing/VanishingRange](../VanishingRange.lean) |
 | Vojta | 1 | [Gluing/PartitionOfUnity](PartitionOfUnity.lean) → [Abc/OrderApproximation](../../Vojta/Abc/OrderApproximation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

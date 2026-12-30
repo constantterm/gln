@@ -16,17 +16,49 @@ One exit from this directory is [SatakeTwists](SatakeTwists.lean), imported by [
 
 [UnitarityOfLifts/SatakeTwists](SatakeTwists.lean) → [SolubleTransfers/PlaceComparison](../SolubleTransfers/PlaceComparison.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SatakeTwists.lean](SatakeTwists.lean#L210) at line 210
+## Statement of `eval_eulerPoly_zero`
 
-~~~lean
-theorem poleOrder_eq_zero_of_re_ne_one {n m : ℕ} (π : Cusp K (Fin n)) (π' : Cusp K (Fin m)) (c : ℂ) (hc : c.re ≠ 1) : od π π' c = 0 := by
-~~~
+In this directory, [UnitarityOfLifts.WeakInduction](WeakInduction.lean#L459) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaloisActionOnPlaces.lean](GaloisActionOnPlaces.lean#L213) at line 213
+- $( S : \mathsf{Multiset} \thinspace \mathbb{C} )$
 
-~~~lean
-theorem eul_eq_expand_eulerPolynomial_conjugates (hG : Glob) (hE : LocalExponentBounds) (C : CycExt k k' d s σ η) (A' : Isob k') (uA' : AutomorphicTensorProduct.Unit A') (v : AutomorphicTensorProduct.Pl k)
-~~~
+Here $\mathbf{N1}$ denotes `eulerPolynomial`.
+
+The conclusion is
+
+$$
+( \mathbf{N1}_{2} \thinspace S ) . \mathsf{eval} \thinspace 0 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eval_eulerPoly_zero
+    (S : Multiset ℂ) :
+    (eulerPolynomial₂ S).eval 0 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisActionOnPlaces"]
+    m1["WeakInduction"]
+    m2["NonvanishingRightOfHalf"]
+    m3["Unramified<br/>CharacterCounts"]
+    m4["InductionAdjunction"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[UnitarityOfLifts.GaloisActionOnPlaces](GaloisActionOnPlaces.lean) · [UnitarityOfLifts.WeakInduction](WeakInduction.lean) · [RankinSelbergData.NonvanishingRightOfHalf](../../LFunctions/RankinSelbergData/NonvanishingRightOfHalf.lean) · [SolubleTransfers.UnramifiedCharacterCounts](../SolubleTransfers/UnramifiedCharacterCounts.lean) · [PrimeRankBaseChange.InductionAdjunction](../PrimeRankBaseChange/InductionAdjunction.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reciprocity | 4 | [UnitarityOfLifts/WeakInduction](WeakInduction.lean) → [Reciprocity/TotallyRealCharacters](../../../../Reciprocity/RegularWeight/Assembly/Reciprocity/TotallyRealCharacters.lean) |
 | SolubleTransfers | 4 | [UnitarityOfLifts/GaloisActionOnPlaces](GaloisActionOnPlaces.lean) → [SolubleTransfers/TowerTransfers](../SolubleTransfers/TowerTransfers.lean) |
 | CMBaseChange | 3 | [UnitarityOfLifts/WeakInduction](WeakInduction.lean) → [CMBaseChange/BrauerScalarProducts](../CMBaseChange/BrauerScalarProducts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

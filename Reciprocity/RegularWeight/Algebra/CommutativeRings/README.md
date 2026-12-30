@@ -16,17 +16,47 @@ One exit from this directory is [CoherentRings](CoherentRings.lean), imported by
 
 [CommutativeRings/CoherentRings](CoherentRings.lean) → [IntegralDuality/LevelChangeMap](../../HomologicalAlgebra/IntegralDuality/LevelChangeMap.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CoherentRings.lean](CoherentRings.lean#L863) at line 863
+## Statement of `kills_iff`
 
-~~~lean
-theorem vanQ_of (hF : FinTop) (hP : FinPres) : CohomologySeparatedness := by
-~~~
+In this directory, [CommutativeRings.CoherentRings](CoherentRings.lean#L281) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UniversalResultant.lean](UniversalResultant.lean#L1336) at line 1336
+- $( I : \mathsf{Ideal} \thinspace T )$
 
-~~~lean
-theorem locSatB_of (hN : LocSatN) (hI : SatakeGeneratorStatements.LocSatInv) : SatakeGeneratorStatements.LocSatB := by
-~~~
+The conclusion is
+
+$$
+\mathsf{Kills} \thinspace I \thinspace B \leftrightarrow I \le \mathsf{Module} . \mathsf{annihilator} \thinspace T \thinspace B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem kills_iff
+    (I : Ideal T) :
+    Kills I B ↔ I ≤ Module.annihilator T B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FormalProperties"]
+    m1["CoherentRings"]
+    m2["LevelChangeMap"]
+    m3["BoundedLevel"]
+    m4["ChainComplexComparison"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ArithmeticCohomology.FormalProperties](../../Statements/ArithmeticCohomology/FormalProperties.lean) · [CommutativeRings.CoherentRings](CoherentRings.lean) · [IntegralDuality.LevelChangeMap](../../HomologicalAlgebra/IntegralDuality/LevelChangeMap.lean) · [EigensystemFiniteness.BoundedLevel](../../../../ArtinConjecture/GaloisFields/AutomorphicForms/EigensystemFiniteness/BoundedLevel.lean) · [FiniteType.ChainComplexComparison](../../HomologicalAlgebra/FiniteType/ChainComplexComparison.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HomologicalAlgebra | 5 | [CommutativeRings/CoherentRings](CoherentRings.lean) → [IntegralDuality/LevelChangeMap](../../HomologicalAlgebra/IntegralDuality/LevelChangeMap.lean) |
 | RepresentationTheory | 4 | [CommutativeRings/UniversalResultant](UniversalResultant.lean) → [Branching/VanishingIdealSums](../../RepresentationTheory/Branching/VanishingIdealSums.lean) |
 | Assembly | 2 | [CommutativeRings/CoherentRings](CoherentRings.lean) → [Cohomology/ConditionalLifts](../../Assembly/Cohomology/ConditionalLifts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

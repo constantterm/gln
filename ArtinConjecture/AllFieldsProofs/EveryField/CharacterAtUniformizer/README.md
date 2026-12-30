@@ -16,11 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [TwistedOrder/Con
 
 [CharacterAtUniformizer/Main](Main.lean) → [Continuation/Twist](../TwistedOrder/Continuation/Twist.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `nonunits_field`
 
-~~~lean
-theorem eta_p {p : ℕ} [Fact p.Prime] {K : PField p} [FiniteDimensional ℚ_[p] K] (𝒯₂ : An.Torus K) {R : Type} [CommRing R]
-~~~
+In a related module on the import path, [RetractionNonvanishing.RepresentationHypotheses](../RetractionNonvanishing/RepresentationHypotheses.lean#L160) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{fld} : \mathsf{IsField} \thinspace A )$
+
+- $\lbrace a : A \rbrace$
+
+The conclusion is
+
+$$
+a \in \mathsf{nonunits} \thinspace A \leftrightarrow a = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nonunits_field
+    (fld : IsField A)
+    {a : A} :
+    a ∈ nonunits A ↔ a = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GlobalTwistDefs"]
+    m1["RepresentationHypotheses"]
+    m2["Main"]
+    m3["Rules"]
+    m4["Twist"]
+    m5["Annihilation"]
+    m0 --> m1
+    m0 --> m2
+    m3 --> m2
+    m2 --> m4
+    m5 --> m1
+```
+
+[Companions.GlobalTwistDefs](../../../AllFields/EveryField/Companions/GlobalTwistDefs.lean) · [RetractionNonvanishing.RepresentationHypotheses](../RetractionNonvanishing/RepresentationHypotheses.lean) · [CharacterAtUniformizer.Main](Main.lean) · [Continuation.Rules](../../../AllFields/EveryField/Analysis/Continuation/Rules.lean) · [Continuation.Twist](../TwistedOrder/Continuation/Twist.lean) · [MainConjecture.Annihilation](../../../AllFields/EveryField/MainConjecture/Annihilation.lean)
 
 ## Files here
 
@@ -45,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TwistedOrder | 1 | [CharacterAtUniformizer/Main](Main.lean) → [Continuation/Twist](../TwistedOrder/Continuation/Twist.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

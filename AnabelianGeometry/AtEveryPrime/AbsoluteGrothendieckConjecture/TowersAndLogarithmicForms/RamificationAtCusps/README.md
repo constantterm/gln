@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [RamificationAtCusps/Main](Main.lean) → [TowersAndLogarithmicForms/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L81) at line 81
+## Statement of `inertiaGenerator_mem_atEveryPrime`
 
-~~~lean
-theorem lam_main_atEveryPrime (hG : GaloisTheoryStatementAtEveryPrime p) (hD : DifferentialOfPadicHom₄AtEveryPrime p) (hC : Cus_Cut_atEveryPrime p) : GaussPointLambdaExistsAtEveryPrime p := by
-~~~
+In this directory, [RamificationAtCusps.Representatives](Representatives.lean#L63) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BranchPointSum.lean](BranchPointSum.lean#L67) at line 67
+- $( O : \mathsf{Place} \thinspace ( \mathsf{Qb} \thinspace p ) \thinspace T . \mathsf{KK} )$
 
-~~~lean
-theorem sum_inertiaExponent_eq_index_mul_atEveryPrime (hC : Cus_Cut_atEveryPrime p) (hD : DifferentialOfPadicHom₄AtEveryPrime p) {B : Finset (Place (Qb p) T.KK)}
-~~~
+The conclusion is
+
+$$
+\mathsf{gnAtEveryPrime} \thinspace T \thinspace V \thinspace O \in V \land T . \mathsf{MapsPlaceTo}_{3} \thinspace ( \mathsf{gnAtEveryPrime} \thinspace T \thinspace V \thinspace O ) \thinspace O \thinspace O
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inertiaGenerator_mem_atEveryPrime
+    (O : Place (Qb p) T.KK) :
+    gnAtEveryPrime T V O ∈ V ∧ T.MapsPlaceTo₃ (gnAtEveryPrime T V O) O O
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GeneratorPowers"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.TowersAnd<br/>LogarithmicForms.RamificationAtCusps.Representatives"]
+    m2["Logarithmic<br/>FormStatements"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.Towers<br/>AndLogarithmicForms.RamificationAtCusps.Representatives"]
+    m4["BranchPointSum"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[RamificationAtCusps.GeneratorPowers](GeneratorPowers.lean) · [RamificationAtCusps.Representatives](Representatives.lean) · [TowersAndLogarithmicForms.LogarithmicFormStatements](../LogarithmicFormStatements.lean) · [RamificationAtCusps.Representatives](../../../../AbsoluteGrothendieckConjecture/TowersAndLogarithmicForms/RamificationAtCusps/Representatives.lean) · [RamificationAtCusps.BranchPointSum](BranchPointSum.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | CuspStabilizers | 1 | [RamificationAtCusps/BranchPointSum](BranchPointSum.lean) → [CuspStabilizers/NormalSubgroup](../CuspStabilizers/NormalSubgroup.lean) |
 | Main.lean | 1 | [RamificationAtCusps/Main](Main.lean) → [TowersAndLogarithmicForms/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

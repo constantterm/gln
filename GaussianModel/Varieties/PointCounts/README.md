@@ -16,17 +16,53 @@ One exit from this directory is [IntegralModel](IntegralModel.lean), imported by
 
 [PointCounts/IntegralModel](IntegralModel.lean) → [VarietiesOverRationals/CohomologyRepresentation](../../../AutomorphicForms/GeneralLinear/NumberFields/Motives/VarietiesOverRationals/CohomologyRepresentation.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [IntegralModel.lean](IntegralModel.lean#L78) at line 78
+## Statement of `near_trans`
 
-~~~lean
-theorem exists_points {S : Set (MvPolynomial (Fin (d + c + 1)) ℤ)} (s : SmoothEquations (toℚ '' S) c) : ∃ X : Factor, X.d = d ∧
-~~~
+In this directory, [PointCounts.GeneralCoordinates](GeneralCoordinates.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L35) at line 35
+- $\lbrace x : \iota \to K \rbrace$
 
-~~~lean
-theorem theorem3 : TateAndRiemannHypothesis acts.theorem1 := Tate.theorem3 acts.points acts.symm (coordinatesAreTests_ofCycles acts) theorem2
-~~~
+- $\lbrace I \thinspace g \rbrace$
+
+- $( h : S \subseteq \mathsf{near} \thinspace x \thinspace I )$
+
+The conclusion is
+
+$$
+g \in \mathsf{near} \thinspace x \thinspace ( \mathsf{span} \thinspace S ) \to g \in \mathsf{near} \thinspace x \thinspace I
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem near_trans
+    {x : ι → K}
+    {I g}
+    (h : S ⊆ near x I) :
+    g ∈ near x (span S) → g ∈ near x I
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["GeneralCoordinates"]
+    m2["IntegralModel"]
+    m3["Classical"]
+    m4["CohomologyRepresentation"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Weil.Statement](../../Cohomology/Weil/Statement.lean) · [PointCounts.GeneralCoordinates](GeneralCoordinates.lean) · [PointCounts.IntegralModel](IntegralModel.lean) · [Statement.Classical](../Statement/Classical.lean) · [VarietiesOverRationals.CohomologyRepresentation](../../../AutomorphicForms/GeneralLinear/NumberFields/Motives/VarietiesOverRationals/CohomologyRepresentation.lean)
 
 ## Files here
 
@@ -65,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 2 | [PointCounts/IntegralModel](IntegralModel.lean) → [Varieties/Main](../Main.lean) |
 | AutomorphicForms | 1 | [PointCounts/IntegralModel](IntegralModel.lean) → [VarietiesOverRationals/CohomologyRepresentation](../../../AutomorphicForms/GeneralLinear/NumberFields/Motives/VarietiesOverRationals/CohomologyRepresentation.lean) |
 | Product | 1 | [PointCounts/IntegralModel](IntegralModel.lean) → [Product/Tensor](../Product/Tensor.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

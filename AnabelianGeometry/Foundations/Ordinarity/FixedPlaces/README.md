@@ -16,17 +16,45 @@ One exit from this directory is [SinglePoleFunction](SinglePoleFunction.lean), i
 
 [FixedPlaces/SinglePoleFunction](SinglePoleFunction.lean) → [Torsion/EquivalentHypotheses](../Torsion/EquivalentHypotheses.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SinglePoleFunction.lean](SinglePoleFunction.lean#L26) at line 26
+## Statement of `singlePole_sub_algebraMap_ne_zero`
 
-~~~lean
-theorem exists_fixed_function_pole_order_odd (iB : CurveBasicProperties.{u}) (iRR : RiemannRochAlgClosed.{u}) (iL : LangSemilinearFixedVectorsSpan.{u}) (q : ℕ)
-~~~
+In this directory, [FixedPlaces.DisjointFibres](DisjointFibres.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Existence.lean](Existence.lean#L30) at line 30
+- $( y : k )$
 
-~~~lean
-theorem TExPts_of (iB : CurveBasicProperties.{u}) (iRR : RiemannRochAlgClosed.{u}) (iL : LangSemilinearFixedVectorsSpan.{u}) :
-~~~
+The conclusion is
+
+$$
+w - \mathsf{algebraMap} \thinspace k \thinspace F \thinspace y \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem singlePole_sub_algebraMap_ne_zero
+    (y : k) :
+    w - algebraMap k F y ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FibreDivisor"]
+    m1["DisjointFibres"]
+    m2["FibreFrobenius"]
+    m3["FixedZero"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[FixedPlaces.FibreDivisor](FibreDivisor.lean) · [FixedPlaces.DisjointFibres](DisjointFibres.lean) · [FixedPlaces.FibreFrobenius](FibreFrobenius.lean) · [FixedPlaces.FixedZero](FixedZero.lean)
 
 ## Files here
 
@@ -61,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Existence | 2 | [FixedPlaces/Existence](Existence.lean) → [Existence/Main](../Existence/Main.lean) |
 | Torsion | 1 | [FixedPlaces/SinglePoleFunction](SinglePoleFunction.lean) → [Torsion/EquivalentHypotheses](../Torsion/EquivalentHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

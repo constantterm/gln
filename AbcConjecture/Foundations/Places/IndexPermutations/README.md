@@ -16,17 +16,47 @@ One exit from this directory is [Splitting](Splitting.lean), imported by [Founda
 
 [IndexPermutations/Splitting](Splitting.lean) → [Places/Groups](../Groups.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Splitting.lean](Splitting.lean#L110) at line 110
+## Statement of `fine_iff_restrict`
 
-~~~lean
-theorem exists_perm_of_card_fiber {X α : Type} [Fintype X] [DecidableEq α] (f f' : X → α)
-~~~
+In this directory, [IndexPermutations.Splitting](Splitting.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Swaps.lean](Swaps.lean#L119) at line 119
+- $\lbrace \omega \thinspace \omega^{\prime} : \mathsf{Omega} \thinspace N \rbrace$
 
-~~~lean
-theorem exists_perm_extending (I : Finset Name) (f : Name → Name) (hf : Set.InjOn f I)
-~~~
+The conclusion is
+
+$$
+\mathsf{fine} \thinspace I \thinspace \omega \thinspace \omega^{\prime} \leftrightarrow \mathsf{restrict} \thinspace I \thinspace \omega = \mathsf{restrict} \thinspace I \thinspace \omega^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fine_iff_restrict
+    {ω ω' : Omega N} :
+    fine I ω ω' ↔ restrict I ω = restrict I ω'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Support"]
+    m1["Splitting"]
+    m2["Groups"]
+    m3["InequalitySystem"]
+    m4["EvenCover"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[ProbabilityLemmas.Support](../../Preliminaries/ProbabilityLemmas/Support.lean) · [IndexPermutations.Splitting](Splitting.lean) · [Places.Groups](../Groups.lean) · [InvariantDegree.InequalitySystem](../DegreeExistence/InvariantDegree/InequalitySystem.lean) · [Tiling.EvenCover](../../Tiling/EvenCover.lean)
 
 ## Files here
 
@@ -52,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Groups.lean | 2 | [IndexPermutations/Splitting](Splitting.lean) → [Places/Groups](../Groups.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

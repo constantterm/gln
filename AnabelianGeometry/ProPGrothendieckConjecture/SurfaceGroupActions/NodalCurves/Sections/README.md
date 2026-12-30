@@ -16,17 +16,55 @@ One exit from this directory is [GenusNodes](GenusNodes.lean), imported by [ProP
 
 [Sections/GenusNodes](GenusNodes.lean) → [SurfaceGroupActions/Main](../../Main.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [GenusNodes.lean](GenusNodes.lean#L166) at line 166
+## Statement of `gen_res_zero`
 
-~~~lean
-theorem dualisingSheafSections_of_flowExistence : FlowExistence → DualisingSheafSections := by
-~~~
+In this directory, [Sections.ResidueDimension](ResidueDimension.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AllSections.lean](AllSections.lean#L9) at line 9
+- $( V : \mathsf{Place} \thinspace k \thinspace F )$
 
-~~~lean
-theorem all_sections_of_dualisingSheafSections : DualisingSheafSections → ReductionCombinedStatement := by
-~~~
+- $\lbrace f : F \rbrace$
+
+$$
+( h : - 1 \le \mathsf{formOrder}_{2} \thinspace V \thinspace f )
+$$
+
+The conclusion is
+
+$$
+\mathsf{placeResidue} \thinspace V \thinspace f = 0 \leftrightarrow 0 \le \mathsf{formOrder}_{2} \thinspace V \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gen_res_zero
+    (V : Place k F)
+    {f : F}
+    (h : -1 ≤ formOrder₂ V f) :
+    placeResidue V f = 0 ↔ 0 ≤ formOrder₂ V f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RiemannRoch"]
+    m1["ResidueDimension"]
+    m2["Reduction<br/>StatementsPart02"]
+    m3["GenusNodes"]
+    m4["Lagrangian"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[FunctionFields.RiemannRoch](../../../../AbsoluteGrothendieckConjecture/FunctionFields/RiemannRoch.lean) · [Sections.ResidueDimension](ResidueDimension.lean) · [SurfaceGroupActions.ReductionStatementsPart02](../../ReductionStatementsPart02.lean) · [Sections.GenusNodes](GenusNodes.lean) · [Sections.Lagrangian](Lagrangian.lean)
 
 ## Files here
 
@@ -67,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 8 | [Sections/AllSections](AllSections.lean) → [SurfaceGroupActions/Main](../../Main.lean) |
 | ChowForm | 2 | [Sections/GenusNodes](GenusNodes.lean) → [ChowForm/Existence](../ChowForm/Existence.lean) |
 | Reduction | 1 | [Sections/GenusNodes](GenusNodes.lean) → [Reduction/Differentials](../Reduction/Differentials.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

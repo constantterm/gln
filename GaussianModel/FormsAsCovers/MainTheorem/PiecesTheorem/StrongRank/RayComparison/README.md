@@ -16,17 +16,50 @@ One exit from this directory is [TermRanks](TermRanks.lean), imported by [Quotie
 
 [RayComparison/TermRanks](TermRanks.lean) → [Assembly/FunctionalsAndRank](../../../Robustness/QuotientComparison/Assembly/FunctionalsAndRank.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [TermRanks.lean](TermRanks.lean#L51) at line 51
+## Statement of `SlopedWallSystem.Bears.pulled`
 
-~~~lean
-theorem exists_term : ∀ᶠ J : ℕ in atTop, ∀ᶠ N : ℕ in atTop, ∀ {P : Type} [Divisors P] {X : Summit.Model P d} {H} [Fact (X.IsBig H.1)] {z W U h : Deg H} {t Θ 𝓦 o k a σ S}
-~~~
+In this directory, [RayComparison.RayChanges](RayChanges.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RayChanges.lean](RayChanges.lean#L98) at line 98
+- $( b : \mathsf{Bears} \thinspace E \thinspace i \thinspace j \thinspace \kappa \thinspace \delta \thinspace \Lambda \thinspace n \thinspace h \thinspace s )$
 
-~~~lean
-theorem exists_joined : ∀ᶠ J : ℕ in atTop, ∀ o : ℕ, ∀ᶠ N : ℕ in atTop, ∀ {P : Type} [Divisors P] {X : Summit.Model P d} {H} [Fact (X.IsBig H.1)] {z W U g G : Deg H} {e₁ e₂ : ℕ → Deg H} {t Θ 𝓦 k a σ S}
-~~~
+- $( m )$
+
+The conclusion is
+
+$$
+\mathsf{Cvx} \thinspace ( h \thinspace m ) \land 0 \le ( h \thinspace m ) . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem SlopedWallSystem.Bears.pulled
+    (b : Bears E i j κ δ Λ n h s)
+    (m) :
+    Cvx (h m) ∧ 0 ≤ (h m).1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RaysOnLine"]
+    m1["RayComparison.RayChanges"]
+    m2["SmallSlopes"]
+    m3["IteratedDoubling"]
+    m4["Assembly.RayChanges"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[RayComparison.RaysOnLine](RaysOnLine.lean) · [RayComparison.RayChanges](RayChanges.lean) · [RayComparison.SmallSlopes](SmallSlopes.lean) · [RayComparison.IteratedDoubling](IteratedDoubling.lean) · [Assembly.RayChanges](../../../Robustness/QuotientComparison/Assembly/RayChanges.lean)
 
 ## Files here
 
@@ -70,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Robustness | 4 | [RayComparison/TermRanks](TermRanks.lean) → [Assembly/FunctionalsAndRank](../../../Robustness/QuotientComparison/Assembly/FunctionalsAndRank.lean) |
 | Edge | 1 | [RayComparison/TermRanks](TermRanks.lean) → [Edge/LongRayRank](../Edge/LongRayRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

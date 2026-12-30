@@ -16,17 +16,55 @@ One exit from this directory is [Defs](Defs.lean), imported by [LFunctions/Poles
 
 [SerreGammaFactor/Defs](Defs.lean) → [Poles/Statement](../../../../../Results/Clauses/LFunctions/Poles/Statement.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L7) at line 7
+## Statement of `HasWeightsAt.unique`
 
-~~~lean
-noncomputable def serreGamma (w : ℕ) (hodge : Multiset ℕ) (plus minus : ℕ) (s : ℂ) : ℂ :=
-~~~
+In this subtree, [HodgeTate.Local](HodgeTate/Local.lean#L102) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HodgeTate/Defs.lean](HodgeTate/Defs.lean#L9) at line 9
+- $\lbrace h \thinspace h^{\prime} \rbrace$
 
-~~~lean
-def HasTateWeights (e : Ω →+* PadicAlgCl ℓ) (h : Multiset ℕ) : Prop :=
-~~~
+- $( a : \mathsf{HasWeightsAt} \thinspace \tau \thinspace e \thinspace h )$
+
+- $( b : \mathsf{HasWeightsAt} \thinspace \tau \thinspace e \thinspace h^{\prime} )$
+
+The conclusion is
+
+$$
+h = h^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem HasWeightsAt.unique
+    {h h'}
+    (a : HasWeightsAt τ e h)
+    (b : HasWeightsAt τ e h') :
+    h = h'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Local"]
+    m2["Periods"]
+    m3["TateMultiplicity"]
+    m4["Rational"]
+    m5["HodgeTateWeights"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[HodgeTate.Defs](HodgeTate/Defs.lean) · [HodgeTate.Local](HodgeTate/Local.lean) · [HodgeTate.Periods](HodgeTate/Periods.lean) · [Pole.TateMultiplicity](../../../Character/Pole/TateMultiplicity.lean) · [HodgeTate.Rational](HodgeTate/Rational.lean) · [LocalGlobalCompatibility.HodgeTateWeights](../../../../AllWeights/PadicHodgeTheory/LocalGlobalCompatibility/HodgeTateWeights.lean)
 
 ## Subdirectories
 
@@ -66,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllWeights | 2 | [HodgeTate/Local](HodgeTate/Local.lean) → [LocalGlobalCompatibility/HodgeTateWeights](../../../../AllWeights/PadicHodgeTheory/LocalGlobalCompatibility/HodgeTateWeights.lean) |
 | Comparison | 1 | [HodgeTate/Defs](HodgeTate/Defs.lean) → [HasseWeil/Weights](../../../Comparison/HasseWeil/Weights.lean) |
 | Weights | 1 | [HodgeTate/Local](HodgeTate/Local.lean) → [Weights/SignedWeights](../../Weights/SignedWeights.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

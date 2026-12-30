@@ -16,17 +16,55 @@ One exit from this directory is [CompletionIntegersAdicComplete](CompletionInteg
 
 [DedekindDomains/CompletionIntegersAdicComplete](CompletionIntegersAdicComplete.lean) → [DedekindConjecture/LocalStatements](../../../../../Functoriality/SmallRank/LFunctions/DedekindConjecture/LocalStatements.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CompletionIntegersAdicComplete.lean](CompletionIntegersAdicComplete.lean#L121) at line 121
+## Statement of `mem_latticeSpan_iff`
 
-~~~lean
-theorem IsDedekindDomain.HeightOneSpectrum.isAdicComplete_adicCompletionIntegers
-~~~
+In a related module on the import path, [DedekindConjecture.LocalStatements](../../../../../Functoriality/SmallRank/LFunctions/DedekindConjecture/LocalStatements.lean#L970) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CompletionResidueCardAbsNorm.lean](CompletionResidueCardAbsNorm.lean#L37) at line 37
+- $( H : \mathsf{Hyp} \thinspace b \thinspace \theta \thinspace \gamma \thinspace S )$
 
-~~~lean
-theorem IsDedekindDomain.HeightOneSpectrum.natCard_adicCompletionIntegers_quot_span_eq_absNorm
-~~~
+- $( \mathsf{hx} : \mathsf{Cond} \thinspace b \thinspace \gamma \thinspace S \thinspace x )$
+
+- $( \alpha : K )$
+
+The conclusion is
+
+$$
+\alpha \in \mathsf{LatticeSpan} \thinspace b \thinspace x \leftrightarrow \alpha \in \mathsf{Lam} \thinspace b \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_latticeSpan_iff
+    (H : Hyp b θ γ S)
+    (hx : Cond b γ S x)
+    (α : K) :
+    α ∈ LatticeSpan b x ↔ α ∈ Lam b x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompletionIntegers<br/>AdicComplete"]
+    m1["LocalStatements"]
+    m2["OpenCommand"]
+    m3["IsogenyLifting"]
+    m4["AdelicAutomorphisms"]
+    m5["LocalField"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m5 --> m1
+```
+
+[DedekindDomains.CompletionIntegersAdicComplete](CompletionIntegersAdicComplete.lean) · [DedekindConjecture.LocalStatements](../../../../../Functoriality/SmallRank/LFunctions/DedekindConjecture/LocalStatements.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [HeckeAction.IsogenyLifting](../../../../../Functoriality/SmallRank/ModuliSpaces/HeckeAction/IsogenyLifting.lean) · [GaloisAction.AdelicAutomorphisms](../../../../../ArtinConjecture/GaloisFields/Families/GaloisAction/AdelicAutomorphisms.lean) · [AdelicGroups.LocalField](../../../../../Functoriality/SmallRank/Adeles/AdelicGroups/LocalField.lean)
 
 ## Files here
 
@@ -59,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reciprocity | 4 | [DedekindDomains/CompletionIntegersAdicComplete](CompletionIntegersAdicComplete.lean) → [CohomologyVanishing/CompletedIntegers](../../../../../Reciprocity/RegularWeight/AutomorphicForms/CohomologyVanishing/CompletedIntegers.lean) |
 | ArtinConjecture | 3 | [DedekindDomains/CompletionIntegersAdicComplete](CompletionIntegersAdicComplete.lean) → [GaloisAction/AdelicAutomorphisms](../../../../../ArtinConjecture/GaloisFields/Families/GaloisAction/AdelicAutomorphisms.lean) |
 | Proofs | 2 | [DedekindDomains/PrincipalPrimeOfMap](PrincipalPrimeOfMap.lean) → [WeilPairing/WeierstrassNondegeneracy](../../../Proofs/WeilPairing/WeierstrassNondegeneracy.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

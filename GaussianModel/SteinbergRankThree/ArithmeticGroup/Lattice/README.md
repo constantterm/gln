@@ -16,17 +16,47 @@ One exit from this directory is [HaarMeasure](HaarMeasure.lean), imported by [St
 
 [Lattice/HaarMeasure](HaarMeasure.lean) → [ArithmeticGroups/LatticeMean](../../../SteinbergForms/ArithmeticGroups/LatticeMean.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HaarMeasure.lean](HaarMeasure.lean#L79) at line 79
+## Statement of `G.char_eq_one`
 
-~~~lean
-theorem isInvInvariant [μ.IsMulRightInvariant] : μ.IsInvInvariant := by
-~~~
+In this directory, [Lattice.UnramifiedCharacters](UnramifiedCharacters.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnramifiedCharacters.lean](UnramifiedCharacters.lean#L62) at line 62
+- $( g : G )$
 
-~~~lean
-theorem Addr.volume_smul (z : Scalˣ) (s : Set Addr) : volume ((z.1 • ·) '' s) = .ofReal (inorm (Away.idele z) ^ 9) * volume s := by
-~~~
+The conclusion is
+
+$$
+\chi \thinspace g = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem G.char_eq_one
+    (g : G) :
+    χ g = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HaarMeasure"]
+    m1["UnramifiedCharacters"]
+    m2["FullAdeles"]
+    m3["LocalPlaces"]
+    m4["Modulus"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Lattice.HaarMeasure](HaarMeasure.lean) · [Lattice.UnramifiedCharacters](UnramifiedCharacters.lean) · [ArithmeticGroup.FullAdeles](../FullAdeles.lean) · [ArithmeticGroup.LocalPlaces](../LocalPlaces.lean) · [ArithmeticGroup.Modulus](../Modulus.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SteinbergForms | 5 | [Lattice/HaarMeasure](HaarMeasure.lean) → [ArithmeticGroups/LatticeMean](../../../SteinbergForms/ArithmeticGroups/LatticeMean.lean) |
 | Lamination | 1 | [Lattice/HaarMeasure](HaarMeasure.lean) → [FrameRank/LowerBounds](../../Lamination/FrameRank/LowerBounds.lean) |
 | Modulus.lean | 1 | [Lattice/UnramifiedCharacters](UnramifiedCharacters.lean) → [ArithmeticGroup/Modulus](../Modulus.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

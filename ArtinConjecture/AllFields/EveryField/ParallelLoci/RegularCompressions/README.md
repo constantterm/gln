@@ -16,17 +16,52 @@ One exit from this directory is [ThetaValues](ThetaValues.lean), imported by [Co
 
 [RegularCompressions/ThetaValues](ThetaValues.lean) → [ThinPolynomials/CompressionUniqueness](../../Compressions/ThinPolynomials/CompressionUniqueness.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ThetaValues.lean](ThetaValues.lean#L104) at line 104
+## Statement of `val_null`
 
-~~~lean
-theorem theta_mul {s : 𝒰 (OO W) D.K n →+* k} (e : RingHom.ker s = 𝔭) {val} (h : 𝔞.IsTheta 𝔶 s val) :
-~~~
+In this directory, [RegularCompressions.EigenlineSplitting](EigenlineSplitting.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TriangleLines.lean](TriangleLines.lean#L66) at line 66
+- $( c : \mathsf{Vec} \thinspace Y \thinspace j )$
 
-~~~lean
-theorem exists_comp [Ring Ω] [IsLocalRing A] [IsLocalRing R] {φ : A →+* R} (inj : Function.Injective φ) (nil : ∀ a, residue R (φ a) = 0 → IsNilpotent a)
-~~~
+- $( h : \mathsf{RankAt} \thinspace ( . \mathsf{id} \thinspace A ) \thinspace f \thinspace j \thinspace 0 )$
+
+The conclusion is
+
+$$
+c . \mathsf{val} \thinspace f = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem val_null
+    (c : Vec Y j)
+    (h : RankAt (.id A) f j 0) :
+    c.val f = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MatrixCoefficients"]
+    m1["EigenlineSplitting"]
+    m2["LongExactSequences"]
+    m3["Rank"]
+    m4["TriangleLines"]
+    m5["PolynomialProjector"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ThetaCoefficients.MatrixCoefficients](../../RankInduction/ThetaCoefficients/MatrixCoefficients.lean) · [RegularCompressions.EigenlineSplitting](EigenlineSplitting.lean) · [Complexes.LongExactSequences](../../RankInduction/Complexes/LongExactSequences.lean) · [Summand.Rank](../../../RigidSpaces/Summand/Rank.lean) · [RegularCompressions.TriangleLines](TriangleLines.lean) · [CompressionExistence.PolynomialProjector](../../Compressions/ThinPolynomials/CompressionExistence/PolynomialProjector.lean)
 
 ## Files here
 
@@ -60,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Compressions | 13 | [RegularCompressions/LocalRings](LocalRings.lean) → [ThinPolynomials/CompressionUniqueness](../../Compressions/ThinPolynomials/CompressionUniqueness.lean) |
 | RankInduction | 4 | [RegularCompressions/RegularAtPurePoint](RegularAtPurePoint.lean) → [ArcLemmas/FaceIntersection](../../RankInduction/Purity/ArcLemmas/FaceIntersection.lean) |
 | AllFieldsProofs | 2 | [RegularCompressions/LocalRings](LocalRings.lean) → [ParallelPointConditions/PurityAtPoint](../../../../AllFieldsProofs/EveryField/ParallelPointConditions/PurityAtPoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

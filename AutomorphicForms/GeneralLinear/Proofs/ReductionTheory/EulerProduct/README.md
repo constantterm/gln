@@ -16,17 +16,60 @@ One exit from this directory is [AllPlaces](AllPlaces.lean), imported by [Archim
 
 [EulerProduct/AllPlaces](AllPlaces.lean) → [GlobalZetaIntegrals/EulerFactorisation](../../ArchimedeanConverse/GlobalZetaIntegrals/EulerFactorisation.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AllPlaces.lean](AllPlaces.lean#L96) at line 96
+## Statement of `unipotentCompact_mul_left_iff`
 
-~~~lean
-theorem main : AdelicAnalysis.St_cmp → St_mat → St_eu1 → St_eu := by
-~~~
+In this directory, [EulerProduct.AllPlaces](AllPlaces.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CellIntegral.lean](CellIntegral.lean#L69) at line 69
+- $( \mathsf{hm} : \mathbf{N1} )$
 
-~~~lean
-theorem pieceL (hi : LocalIwasawaDecomposition₃) (hm : St_mat) (hmod : St_mod) (hb : AdeleComponentProperties k) (hl : IdeleLogNormProperties k) (hc : AdelicGLComponentProperties k n) (v : Pl k) (hq : 0…
-~~~
+- $( v : \mathsf{Pl} \thinspace k )$
+
+- $( y \thinspace g : G \thinspace k \thinspace n )$
+
+$$
+( \mathsf{hy} : \mathbf{N2}_{2} \thinspace 0 \thinspace y )
+$$
+
+Here $\mathbf{N1}$ denotes `St_mat`, $\mathbf{N2}$ denotes `IsUnipotentTrivialColumns`.
+
+The conclusion is
+
+$$
+\mathsf{NK} \thinspace v \thinspace ( y \cdot g ) \leftrightarrow \mathsf{NK} \thinspace v \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unipotentCompact_mul_left_iff
+    (hm : St_mat)
+    (v : Pl k)
+    (y g : G k n)
+    (hy : IsUnipotentTrivialColumns₂ 0 y) :
+    NK v (y * g) ↔ NK v g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["AllPlaces"]
+    m2["EulerFactorisation"]
+    m3["Main"]
+    m4["ZetaIntegrability"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ReductionTheory.Part01](../../../ReductionTheory/Part01.lean) · [EulerProduct.AllPlaces](AllPlaces.lean) · [GlobalZetaIntegrals.EulerFactorisation](../../ArchimedeanConverse/GlobalZetaIntegrals/EulerFactorisation.lean) · [InducedSystems.Main](../../../InducedSystems/Main.lean) · [TestFunctions.ZetaIntegrability](../../GammaMultiplicativity/TestFunctions/ZetaIntegrability.lean)
 
 ## Files here
 
@@ -59,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InducedSystems | 2 | [EulerProduct/AllPlaces](AllPlaces.lean) → [InducedSystems/Main](../../../InducedSystems/Main.lean) |
 | ArchimedeanConverse | 1 | [EulerProduct/AllPlaces](AllPlaces.lean) → [GlobalZetaIntegrals/EulerFactorisation](../../ArchimedeanConverse/GlobalZetaIntegrals/EulerFactorisation.lean) |
 | MatrixZetaIntegrals | 1 | [EulerProduct/IwasawaCells](IwasawaCells.lean) → [MatrixZetaIntegrals/EulerProduct](../../MatrixZetaIntegrals/EulerProduct.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

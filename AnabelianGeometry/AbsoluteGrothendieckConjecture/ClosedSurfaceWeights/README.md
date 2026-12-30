@@ -16,17 +16,49 @@ One exit from this directory is [UniformWeights/OpenSubgroupRank](UniformWeights
 
 [UniformWeights/OpenSubgroupRank](UniformWeights/OpenSubgroupRank.lean) → [WeightCriterion/AffineCocycle](../../ProPGrothendieckConjecture/SurfaceGroupActions/WeightCriterion/AffineCocycle.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [UniformWeights/OpenSubgroupRank.lean](UniformWeights/OpenSubgroupRank.lean#L209) at line 209
+## Statement of `cyc_le_cyc_iff_mem₂`
 
-~~~lean
-theorem riemannHurwitzSurfaceGroup_holds : riemannHurwitzSurfaceGroup p := by
-~~~
+In this subtree, [ProcyclicSubgroups.FiniteLevels](OrthogonalProcyclicFiniteness/ProcyclicSubgroups/FiniteLevels.lean#L133) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UniformWeights/WeightOrthogonality.lean](UniformWeights/WeightOrthogonality.lean#L197) at line 197
+- $\lbrace x \thinspace y : F \rbrace$
 
-~~~lean
-theorem u0_h2_iso : WeightsOrthogonalOfSumNeOne p := by
-~~~
+The conclusion is
+
+$$
+\mathsf{Cyc} \thinspace x \le \mathsf{Cyc} \thinspace y \leftrightarrow x \in \mathsf{Cyc} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cyc_le_cyc_iff_mem₂
+    {x y : F} :
+    Cyc x ≤ Cyc y ↔ x ∈ Cyc y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["FiniteLevels"]
+    m2["ProcyclicCosets"]
+    m3["FrattiniAutomorphisms"]
+    m4["DescentKey"]
+    m5["SurfaceGroup<br/>Homomorphisms"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ProcyclicSubgroups.Basic](OrthogonalProcyclicFiniteness/ProcyclicSubgroups/Basic.lean) · [ProcyclicSubgroups.FiniteLevels](OrthogonalProcyclicFiniteness/ProcyclicSubgroups/FiniteLevels.lean) · [SupportOnEigenvectors.ProcyclicCosets](../SecondMomentCircles/SupportOnEigenvectors/ProcyclicCosets.lean) · [ProPAutomorphisms.FrattiniAutomorphisms](../SenOperatorSurfaceGroup/ProPAutomorphisms/FrattiniAutomorphisms.lean) · [ProcyclicSubgroups.DescentKey](OrthogonalProcyclicFiniteness/ProcyclicSubgroups/DescentKey.lean) · [SharpCount.SurfaceGroupHomomorphisms](../PuncturedSurfaceWeights/SharpCount/SurfaceGroupHomomorphisms.lean)
 
 ## Subdirectories
 
@@ -72,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedSurfaceGroups | 25 | [Coboundary/ProcyclicOpenIntersection](OrthogonalProcyclicFiniteness/Coboundary/ProcyclicOpenIntersection.lean) → [Assembly/OpenSubgroups](../ClosedSurfaceGroups/Assembly/OpenSubgroups.lean) |
 | ProPGrothendieckConjecture | 19 | [UniformWeights/ConjugationCosetSums](UniformWeights/ConjugationCosetSums.lean) → [WeightCriterion/AffineCocycle](../../ProPGrothendieckConjecture/SurfaceGroupActions/WeightCriterion/AffineCocycle.lean) |
 | ProPTrees | 15 | [QuadraticRoots/InvariantBilinearForms](OrthogonalProcyclicFiniteness/QuadraticRoots/InvariantBilinearForms.lean) → [ProfiniteTree/EdgeMeasure](../ProPTrees/ProfiniteTree/EdgeMeasure.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

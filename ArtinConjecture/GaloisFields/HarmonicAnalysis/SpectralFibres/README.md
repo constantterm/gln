@@ -16,17 +16,46 @@ One exit from this directory is [MainKey](MainKey.lean), imported by [LinearMeth
 
 [SpectralFibres/MainKey](MainKey.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MainKey.lean](MainKey.lean#L4) at line 4
+## Statement of `rationalPoints_countable`
 
-~~~lean
-theorem ArtinGalois.ConditionalImplications.fibrewiseOfMeasurableFibreFamily_holds : ArtinGalois.ConditionalImplications.FibrewiseOfMeasurableFibreFamily := by
-~~~
+In this directory, [SpectralFibres.SmoothingAdjointKey](SmoothingAdjointKey.lean#L21) gives the following theorem. Section variables and instances remain in scope.
 
-From [FibreEquationKey.lean](FibreEquationKey.lean#L221) at line 221
+Here $\mathbf{N1}$ denotes `RationalGeneralLinear`.
 
-~~~lean
-theorem kfVer : ArtinGalois.AutomorphicHeckeAnalysis.FibreFamily.MeasurableFibreFamilyExists := kfVer_of kfGr kfEq
-~~~
+The conclusion is
+
+$$
+\mathsf{Countable} \thinspace ( \mathbf{N1} \thinspace k \thinspace r )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rationalPoints_countable :
+    Countable (RationalGeneralLinear k r)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AssemblyKey"]
+    m1["SmoothingAdjointKey"]
+    m2["MemLp"]
+    m3["ConvolutionEigenfunction"]
+    m4["KernelEvaluationKey"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SpectralFibres.AssemblyKey](AssemblyKey.lean) · [SpectralFibres.SmoothingAdjointKey](SmoothingAdjointKey.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [EigenfunctionModule.ConvolutionEigenfunction](../../AutomorphicForms/EigenfunctionModule/ConvolutionEigenfunction.lean) · [SpectralFibres.KernelEvaluationKey](KernelEvaluationKey.lean)
 
 ## Files here
 
@@ -65,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SolubleLayers | 1 | [SpectralFibres/MainKey](MainKey.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
 | TraceFormula | 1 | [SpectralFibres/FibreEquationKey](FibreEquationKey.lean) → [LocalOrbitalIntegral/KernelIdentity](../../TraceFormula/LocalOrbitalIntegral/KernelIdentity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

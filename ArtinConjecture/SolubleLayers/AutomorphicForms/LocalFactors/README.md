@@ -16,17 +16,49 @@ One exit from this directory is [InvarianceOfFactors](InvarianceOfFactors.lean),
 
 [LocalFactors/InvarianceOfFactors](InvarianceOfFactors.lean) → [RankOne/TateGammaInductivity](../../../AllFields/RankOne/TateGammaInductivity.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InvarianceOfFactors.lean](InvarianceOfFactors.lean#L120) at line 120
+## Statement of `unr_iff`
 
-~~~lean
-theorem fac_equiv (L : IsLocalLanglandsData a ε r) {f : K ≃+* K'} {v : RamanujanSelberg.Pl K} {w : RamanujanSelberg.Pl K'} (o : AutomorphicRepresentationsGL.Over f v w) (c : (lf v).K ≃+* (lf w).K) (cont…
-~~~
+In this directory, [LocalFactors.InvarianceOfFactors](InvarianceOfFactors.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RankOneCompatibility.lean](RankOneCompatibility.lean#L23) at line 23
+- $\lbrace V : \mathsf{WD} \thinspace x \thinspace n \rbrace$
 
-~~~lean
-theorem avatarLocalAgreement_holds : ArtinGalois.ZZ.AvatarLocalAgreement := fun p _ B _ α χ v _ A ne => by
-~~~
+The conclusion is
+
+$$
+V . \mathsf{Unr} \leftrightarrow V . N = 0 \land \forall w , \mathsf{deg} \thinspace w = 0 \to V . \rho \thinspace w = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unr_iff
+    {V : WD x n} :
+    V.Unr ↔ V.N = 0 ∧ ∀ w, deg w = 0 → V.ρ w = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Gamma"]
+    m1["InvarianceOfFactors"]
+    m2["LocalFactorsIndependent"]
+    m3["TwistParameter"]
+    m4["ConjugateTransport"]
+    m5["Model"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TateFactors.Gamma](../../CharacterMainConjecture/Zeta/TateFactors/Gamma.lean) · [LocalFactors.InvarianceOfFactors](InvarianceOfFactors.lean) · [CriticalFunctionalEquation.LocalFactorsIndependent](../../../GaloisFields/LFunctions/CriticalFunctionalEquation/LocalFactorsIndependent.lean) · [ZetaCocycles.TwistParameter](../../ZetaCocycles/TwistParameter.lean) · [LocalFactors.ConjugateTransport](ConjugateTransport.lean) · [Induction.Model](Induction/Model.lean)
 
 ## Subdirectories
 
@@ -77,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LinearMethod | 11 | [LocalFactors/AlgebraicCharacters](AlgebraicCharacters.lean) → [Hypotheses/CuspForms](../../LinearMethod/Families/Hypotheses/CuspForms.lean) |
 | AllFieldsProofs | 8 | [LocalFactors/Dual](Dual.lean) → [AlgebraicHeckeCharacters/RankOneTwistAvatar](../../../AllFieldsProofs/ClassFieldTheory/AlgebraicHeckeCharacters/RankOneTwistAvatar.lean) |
 | AllFields | 1 | [LocalFactors/InvarianceOfFactors](InvarianceOfFactors.lean) → [RankOne/TateGammaInductivity](../../../AllFields/RankOne/TateGammaInductivity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

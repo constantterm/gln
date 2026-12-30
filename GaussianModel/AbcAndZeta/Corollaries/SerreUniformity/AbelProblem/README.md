@@ -16,17 +16,47 @@ One exit from this directory is [Weight](Weight.lean), imported by [Corollaries/
 
 [AbelProblem/Weight](Weight.lean) → [SerreUniformity/Hyperplanes](../Hyperplanes.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Weight.lean](Weight.lean#L97) at line 97
+## Statement of `mem_diagonals`
 
-~~~lean
-theorem sum_isogenyWeight_multiples_le (hn : 1 ≤ n) (hnp : n ^ 4 ≤ p) (hψ : ψ ≠ 0) {c d : ℕ}
-~~~
+In this directory, [AbelProblem.Series](Series.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Zeros.lean](Zeros.lean#L279) at line 279
+- $\lbrace x : \mathbb{N} \times \mathbb{N} \rbrace$
 
-~~~lean
-theorem exists_orderAt_le_of_sum_isogenyWeight_le {W : ℝ} (hW : 0 ≤ W)
-~~~
+The conclusion is
+
+$$
+x \in F . \mathsf{diagonals} \leftrightarrow x . 1 \cdot x . 2 \ne 0 \land x . 1 \cdot x . 2 \le F . m_{0}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_diagonals
+    {x : ℕ × ℕ} :
+    x ∈ F.diagonals ↔ x.1 * x.2 ≠ 0 ∧ x.1 * x.2 ≤ F.m₀
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HeckeRelation"]
+    m1["Series"]
+    m2["LemmasPart03"]
+    m3["Hecke"]
+    m4["Pole"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AbelProblem.HeckeRelation](HeckeRelation.lean) · [AbelProblem.Series](Series.lean) · [Compatibility02.LemmasPart03](../../../../../ForMathlib/Compatibility02/LemmasPart03.lean) · [Forms.Hecke](../../../../../ForMathlib/Modular/Forms/Hecke.lean) · [AbelProblem.Pole](Pole.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | HeckeDivisorBounds.lean | 1 | [AbelProblem/Zeros](Zeros.lean) → [SerreUniformity/HeckeDivisorBounds](../HeckeDivisorBounds.lean) |
 | Hyperplanes.lean | 1 | [AbelProblem/Weight](Weight.lean) → [SerreUniformity/Hyperplanes](../Hyperplanes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

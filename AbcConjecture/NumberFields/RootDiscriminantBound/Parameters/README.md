@@ -16,17 +16,53 @@ One exit from this directory is [AuxiliaryPrime](AuxiliaryPrime.lean), imported 
 
 [Parameters/AuxiliaryPrime](AuxiliaryPrime.lean) → [RootDiscriminantBound/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AuxiliaryPrime.lean](AuxiliaryPrime.lean#L110) at line 110
+## Statement of `zero_le_logRootDisc`
 
-~~~lean
-theorem auxPrimeOf : AuxPrimeOf := by
-~~~
+In this directory, [Parameters.RemovalBounds](RemovalBounds.lean#L7) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Existence.lean](Existence.lean#L204) at line 204
+- $( F : \mathsf{Type} )$
 
-~~~lean
-theorem paramsExistOf : ParamsExistOf := by
-~~~
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $[ \mathsf{NumberField} \thinspace F ]$
+
+The conclusion is
+
+$$
+0 \le \mathsf{logRootDisc} \thinspace F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem zero_le_logRootDisc
+    (F : Type)
+    [Field F]
+    [NumberField F] :
+    0 ≤ logRootDisc F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StageHypotheses"]
+    m1["RemovalBounds"]
+    m2["Main"]
+    m3["Calculus"]
+    m4["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[RootDiscriminantBound.StageHypotheses](../StageHypotheses.lean) · [Parameters.RemovalBounds](RemovalBounds.lean) · [RootDiscriminantBound.Main](../Main.lean) · [RelativeDiscriminant.Calculus](../../RelativeDiscriminant/Calculus.lean) · [RootDiscriminantBound.Assembly](../Assembly.lean)
 
 ## Files here
 
@@ -62,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 8 | [Parameters/AuxiliaryPrime](AuxiliaryPrime.lean) → [RootDiscriminantBound/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

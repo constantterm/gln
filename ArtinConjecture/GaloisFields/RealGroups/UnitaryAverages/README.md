@@ -16,17 +16,47 @@ One exit from this directory is [TestFunctionAverage](TestFunctionAverage.lean),
 
 [UnitaryAverages/TestFunctionAverage](TestFunctionAverage.lean) → [LocalTheory/InfinitePlace](../../Assembly/LocalTheory/InfinitePlace.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TestFunctionAverage.lean](TestFunctionAverage.lean#L64) at line 64
+## Statement of `one_mem_L1`
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.unitaryAveragePeriodFubiniClaim_holds : ArtinGalois.EllipticWhittakerLocal.UnitaryAveragePeriodFubiniClaim := by
-~~~
+In this directory, [UnitaryAverages.FiniteAverage](FiniteAverage.lean#L18) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Decay.lean](Decay.lean#L4) at line 4
+- $( N : \mathbb{N} )$
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.unitaryAverageDecayClaim_holds : ArtinGalois.EllipticWhittakerLocal.UnitaryAverageDecayClaim := by
-~~~
+Here $\mathbf{N1}$ denotes `UnitaryMatrixGroup`.
+
+The conclusion is
+
+$$
+( 1 : \mathbf{N1}_{3} \thinspace N \to \mathbb{C} ) \in \mathsf{L1} \thinspace N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma one_mem_L1
+    (N : ℕ) :
+    (1 : UnitaryMatrixGroup₃ N → ℂ) ∈ L1 N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmoothAverage"]
+    m1["FiniteAverage"]
+    m2["PrincipalSeriesAverage"]
+    m3["InfinitePlace"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[UnitaryAverages.SmoothAverage](SmoothAverage.lean) · [UnitaryAverages.FiniteAverage](FiniteAverage.lean) · [UnitaryAverages.PrincipalSeriesAverage](PrincipalSeriesAverage.lean) · [LocalTheory.InfinitePlace](../../Assembly/LocalTheory/InfinitePlace.lean)
 
 ## Files here
 
@@ -69,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 4 | [UnitaryAverages/Decay](Decay.lean) → [LocalTheory/InfinitePlace](../../Assembly/LocalTheory/InfinitePlace.lean) |
 | LFunctions | 1 | [UnitaryAverages/Assembly](Assembly.lean) → [FlickerIntegrals/CutoffAssembly](../../LFunctions/FlickerIntegrals/CutoffAssembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

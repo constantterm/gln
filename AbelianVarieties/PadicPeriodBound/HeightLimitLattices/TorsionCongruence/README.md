@@ -16,17 +16,54 @@ One exit from this directory is [General](General.lean), imported by [AnabelianG
 
 [TorsionCongruence/General](General.lean) → [ProPReciprocityLaw/Main](../../../../AnabelianGeometry/ProPReciprocityLaw/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [General.lean](General.lean#L7) at line 7
+## Statement of `pow_between`
 
-~~~lean
-theorem coreGen : MumfordTateTateForms.CoreGen := by
-~~~
+In this directory, [TorsionCongruence.ChoiceOfScales](ChoiceOfScales.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LimitInequalityStatements.lean](LimitInequalityStatements.lean#L16) at line 16
+- $\lbrace l : \mathbb{N} \rbrace$
 
-~~~lean
-structure Stage (A : Arith) {n m : ℕ} (Ψ e : (Fin m → Fin n) → ℤ) {ι κ : Type} (J : ℕ)
-~~~
+- $( \mathsf{hl} : 2 \le l )$
+
+- $\lbrace y : \mathbb{R} \rbrace$
+
+- $( \mathsf{hy} : 0 \le y )$
+
+The conclusion is
+
+$$
+\exists c : \mathbb{N} , 1 \le c \land y \le c \cdot \mathsf{Real} . \mathsf{log} \thinspace l \land c \cdot \mathsf{Real} . \mathsf{log} \thinspace l \le y + \mathsf{Real} . \mathsf{log} \thinspace l
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pow_between
+    {l : ℕ}
+    (hl : 2 ≤ l)
+    {y : ℝ}
+    (hy : 0 ≤ y) :
+    ∃ c : ℕ, 1 ≤ c ∧ y ≤ c * Real.log l ∧ c * Real.log l ≤ y + Real.log l
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LevelDataStatements"]
+    m1["ChoiceOfScales"]
+    m2["ShortFixedVectors"]
+    m3["TwistedAction"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[TorsionCongruence.LevelDataStatements](LevelDataStatements.lean) · [TorsionCongruence.ChoiceOfScales](ChoiceOfScales.lean) · [TorsionCongruence.ShortFixedVectors](ShortFixedVectors.lean) · [TorsionCongruence.TwistedAction](TwistedAction.lean)
 
 ## Files here
 
@@ -69,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LimitInequality | 2 | [TorsionCongruence/LimitInequalityStatements](LimitInequalityStatements.lean) → [LimitInequality/Operators](../LimitInequality/Operators.lean) |
 | ValuedLattices | 2 | [TorsionCongruence/FourierOperatorStatements](FourierOperatorStatements.lean) → [ValuedLattices/Folner](../ValuedLattices/Folner.lean) |
 | AnabelianGeometry | 1 | [TorsionCongruence/General](General.lean) → [ProPReciprocityLaw/Main](../../../../AnabelianGeometry/ProPReciprocityLaw/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

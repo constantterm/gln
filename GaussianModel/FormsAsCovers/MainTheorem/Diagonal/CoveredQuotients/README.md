@@ -16,17 +16,50 @@ One exit from this directory is [GroundModuleConversion](GroundModuleConversion.
 
 [CoveredQuotients/GroundModuleConversion](GroundModuleConversion.lean) → [FineSheaves/FullNorm](../../Robustness/FineSheaves/FullNorm.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [GroundModuleConversion.lean](GroundModuleConversion.lean#L93) at line 93
+## Statement of `mem_spanned`
 
-~~~lean
-theorem exists_converted (d : ℕ) [NeZero d] : ∃ (K : ℕ), ∃ C ≥ (0 : ℝ), ∀ {P : Type} [Divisors P] {X : Model P d} {H} [Fact (X.IsBig H.1)] {𝕋 : EvenSiteBaseChange X.self} {h : Deg H}
-~~~
+In this directory, [CoveredQuotients.WideModule](WideModule.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L18) at line 18
+- $\lbrace v \rbrace$
 
-~~~lean
-def PartialClassEmbedding.Test.lin (T : PartialClassEmbedding.Test (X.self.all.axes H)) : Transport.Test H := ∑ a ∈ T.t.support, T.t a • .proj a
-~~~
+- $( m : v \in U \thinspace a )$
+
+The conclusion is
+
+$$
+\mathsf{products} \thinspace R \thinspace a \thinspace v \in ( \mathsf{spanned} \thinspace R \thinspace U ) . \mathsf{row} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_spanned
+    {v}
+    (m : v ∈ U a) :
+    products R a v ∈ (spanned R U).row a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BaseChange"]
+    m1["WideModule"]
+    m2["LinkedQuotient"]
+    m3["Subquotients"]
+    m4["JoiningModule"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Sheaves.BaseChange](../Sheaves/BaseChange.lean) · [CoveredQuotients.WideModule](WideModule.lean) · [RankFunctions.LinkedQuotient](../../Robustness/RankFunctions/LinkedQuotient.lean) · [Robustness.Subquotients](../../Robustness/Subquotients.lean) · [CoveredQuotients.JoiningModule](JoiningModule.lean)
 
 ## Files here
 
@@ -66,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FineSheaves | 1 | [CoveredQuotients/Defs](Defs.lean) → [FineSheaves/Main](../FineSheaves/Main.lean) |
 | FiniteTest.lean | 1 | [CoveredQuotients/Defs](Defs.lean) → [Diagonal/FiniteTest](../FiniteTest.lean) |
 | PiecesTheorem | 1 | [CoveredQuotients/JoiningModule](JoiningModule.lean) → [RankDescent/ConversionLimitApproximation](../../PiecesTheorem/StrongRank/RankDescent/ConversionLimitApproximation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

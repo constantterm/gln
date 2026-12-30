@@ -16,17 +16,55 @@ One exit from this directory is [CohomologyShortVectors](CohomologyShortVectors.
 
 [FundamentalClass/CohomologyShortVectors](CohomologyShortVectors.lean) → [EquivariantCells/MajorantComparison](../../Topology/EquivariantCells/MajorantComparison.lean) → … 22 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CohomologyShortVectors.lean](CohomologyShortVectors.lean#L17) at line 17
+## Statement of `boundarySimplex_cons`
 
-~~~lean
-structure Base (K : Type) [Field K] [NumberField K] (p : ℕ) where
-~~~
+In a related module on the import path, [BarycentricSubdivision.HomotopyBoundary](../../Topology/BarycentricSubdivision/HomotopyBoundary.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AlexanderSpanierSubdivision.lean](AlexanderSpanierSubdivision.lean#L9) at line 9
+- $\lbrace k : \mathbb{N} \rbrace$
 
-~~~lean
-def bary {k : ℕ} (t : Fin (k + 1) → V) : V := ((k : ℝ) + 1)⁻¹ • ∑ i, t i
-~~~
+- $( b : V )$
+
+- $( t : \mathsf{Fin} \thinspace ( k + 2 ) \to V )$
+
+The conclusion is
+
+$$
+\mathsf{bdS} \thinspace ( \mathsf{Fin} . \mathsf{cons} \thinspace b \thinspace t : \mathsf{Fin} \thinspace ( k + 3 ) \to V ) = \mathsf{single} \thinspace t \thinspace 1 - \mathsf{coneC} \thinspace b \thinspace ( \mathsf{bdS} \thinspace t )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem boundarySimplex_cons
+    {k : ℕ}
+    (b : V)
+    (t : Fin (k + 2) → V) :
+    bdS (Fin.cons b t : Fin (k + 3) → V) = single t 1 - coneC b (bdS t)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AlexanderSpanier<br/>Subdivision"]
+    m1["HomotopyBoundary"]
+    m2["FineTriangulation"]
+    m3["Boundary"]
+    m4["ConvexHull"]
+    m5["ChainAlgebra"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m1 --> m5
+```
+
+[FundamentalClass.AlexanderSpanierSubdivision](AlexanderSpanierSubdivision.lean) · [BarycentricSubdivision.HomotopyBoundary](../../Topology/BarycentricSubdivision/HomotopyBoundary.lean) · [FundamentalClass.FineTriangulation](FineTriangulation.lean) · [BarycentricSubdivision.Boundary](../../Topology/BarycentricSubdivision/Boundary.lean) · [BarycentricSubdivision.ConvexHull](../../Topology/BarycentricSubdivision/ConvexHull.lean) · [Subdivision.ChainAlgebra](../../Topology/Subdivision/ChainAlgebra.lean)
 
 ## Files here
 
@@ -57,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Topology | 7 | [FundamentalClass/CohomologyShortVectors](CohomologyShortVectors.lean) → [EquivariantCells/MajorantComparison](../../Topology/EquivariantCells/MajorantComparison.lean) |
 | HermitianSpaces | 1 | [FundamentalClass/CohomologyShortVectors](CohomologyShortVectors.lean) → [HermitianSpaces/SchwartzFunctions](../HermitianSpaces/SchwartzFunctions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

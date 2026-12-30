@@ -16,17 +16,60 @@ One exit from this directory is [CuspClassRelation](CuspClassRelation.lean), imp
 
 [FreeSystems/CuspClassRelation](CuspClassRelation.lean) → [Weights/ZeroOrOne](../../ProPCurveGroup/Weights/ZeroOrOne.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CuspClassRelation.lean](CuspClassRelation.lean#L17) at line 17
+## Statement of `basis_free_interp`
 
-~~~lean
-theorem alpha_main : SingleRelationModP p := alpha_of p (AbsoluteGrothendieck.CuspedSurfaceGroupWeights.SurfaceGroupDouble.dbl_main p) (AbsoluteGrothendieck.GenusZeroAndOpenSubgroups.CuspWreathProduct.w…
-~~~
+In this directory, [FreeSystems.Main](Main.lean#L63) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CountInDouble.lean](CountInDouble.lean#L170) at line 170
+- $\lbrace R : \mathbb{N} \rbrace$
 
-~~~lean
-theorem alpha_count (hUPW : WreathExtensionOfMaps p) (hP : ProP p F) {g n G m : ℕ} {α β : Fin g → F}
-~~~
+- $\lbrace a : \mathsf{Fin} \thinspace R \to X \rbrace$
+
+- $( h : \mathbf{N1} \thinspace p \thinspace X \thinspace R \thinspace a )$
+
+- $( \alpha : \mathsf{Fin} \thinspace R \to \mathsf{ZMod} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `basis_Free`, $\mathbf{N2}$ denotes `locallyConstantHomsZMod`.
+
+The conclusion is
+
+$$
+\exists l \in \mathbf{N2} \thinspace p \thinspace X , \forall j , l \thinspace ( a \thinspace j ) = \alpha \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem basis_free_interp
+    {R : ℕ}
+    {a : Fin R → X}
+    (h : basis_Free p X R a)
+    (α : Fin R → ZMod p) :
+    ∃ l ∈ locallyConstantHomsZMod p X, ∀ j, l (a j) = α j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LinearCount"]
+    m1["FreeSystems.Main"]
+    m2["IndexPInduction.Main"]
+    m3["CountInDouble"]
+    m4["ExtensionByZero"]
+    m5["OpenRetract"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[FreeSystems.LinearCount](LinearCount.lean) · [FreeSystems.Main](Main.lean) · [IndexPInduction.Main](../../OpenSubgroups/IndexPInduction/Main.lean) · [FreeSystems.CountInDouble](CountInDouble.lean) · [VertexGaloisAction.ExtensionByZero](../../ClosedSurfaceGroups/VertexGaloisAction/ExtensionByZero.lean) · [OpenSubgroupClasses.OpenRetract](../../ProPTrees/OpenSubgroupClasses/OpenRetract.lean)
 
 ## Files here
 
@@ -62,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedSurfaceGroups | 1 | [FreeSystems/Main](Main.lean) → [VertexGaloisAction/ExtensionByZero](../../ClosedSurfaceGroups/VertexGaloisAction/ExtensionByZero.lean) |
 | DeterminantFactorization | 1 | [FreeSystems/CuspClassRelation](CuspClassRelation.lean) → [CuspidalDouble/OpenSubgroupType](../../DeterminantFactorization/CuspidalDouble/OpenSubgroupType.lean) |
 | OpenSubgroupType | 1 | [FreeSystems/CountInDouble](CountInDouble.lean) → [OpenSubgroupType/Main](../OpenSubgroupType/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

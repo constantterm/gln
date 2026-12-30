@@ -16,17 +16,50 @@ One exit from this directory is [ExtensionByZero](ExtensionByZero.lean), importe
 
 [WeightFrames/ExtensionByZero](ExtensionByZero.lean) → [OrderOne/ExtensionByZero](../OrderOne/ExtensionByZero.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ExtensionByZero.lean](ExtensionByZero.lean#L50) at line 50
+## Statement of `bdeg_zero₂`
 
-~~~lean
-theorem extendByZero_weight {V : Subgroup F} {H H' : Subgroup (padicInertiaSubgroup p)} (hH0 : H ≤ H0)
-~~~
+In this directory, [WeightFrames.MonomialBidegree](MonomialBidegree.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaloisStability.lean](GaloisStability.lean#L8) at line 8
+- $\lbrace R : \mathbb{N} \rbrace$
 
-~~~lean
-theorem frame_gal_of (hFr : FrameExists p) : GaloisActionStep p := by
-~~~
+- $( w : \mathsf{Fin} \thinspace R \to \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `exponentBidegree`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace w \thinspace 0 = ( 0 , 0 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bdeg_zero₂
+    {R : ℕ}
+    (w : Fin R → ℕ) :
+    exponentBidegree w 0 = (0, 0)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeightHomomorphisms"]
+    m1["MonomialBidegree"]
+    m2["SupportDescription"]
+    m3["Monomials"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[WeightFrames.WeightHomomorphisms](WeightHomomorphisms.lean) · [WeightFrames.MonomialBidegree](MonomialBidegree.lean) · [WeightFrames.SupportDescription](SupportDescription.lean) · [Frame.Monomials](../../FirstOrderJets/PolynomialDifferences/Frame/Monomials.lean)
 
 ## Files here
 
@@ -63,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [WeightFrames/GaloisStability](GaloisStability.lean) → [Assembly/Part01](../Assembly/Part01.lean) |
 | OrderOne | 2 | [WeightFrames/ExtensionByZero](ExtensionByZero.lean) → [OrderOne/ExtensionByZero](../OrderOne/ExtensionByZero.lean) |
 | ClosedSurfaceGroups | 1 | [WeightFrames/AlgebraicIndependence](AlgebraicIndependence.lean) → [ModuleJets/NewtonPolynomials](../../ClosedSurfaceGroups/ModuleJets/NewtonPolynomials.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

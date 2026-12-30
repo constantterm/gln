@@ -16,17 +16,44 @@ One exit from this directory is [Examples/SmithForm](Examples/SmithForm.lean), i
 
 [Examples/SmithForm](Examples/SmithForm.lean) → [HarishChandra/Main](../../../FormsAsCovers/FormsAtInfinity/CuspFormClass/Resonant/HarishChandra/Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Examples/SmithForm.lean](Examples/SmithForm.lean#L126) at line 126
+## Statement of `mem_ball`
 
-~~~lean
-theorem isSmith_singular (a : Matrix n n ℂ) : IsSmith a fun j => singular a j :=
-~~~
+In this subtree, [SpectralParts.LatticeSummands](SpectralParts/LatticeSummands.lean#L26) gives the following theorem. Section variables and instances remain in scope.
 
-From [SpectralParts/LatticeOnFrame.lean](SpectralParts/LatticeOnFrame.lean#L69) at line 69
+The conclusion is
 
-~~~lean
-theorem Converges.apart {e : ℕ → E} (h : Converges e X) (o : 0 ≤ v X) (p : ∀ j, 0 ≤ v (e j)) (d : Pairwise (Disjoint on C))
-~~~
+$$
+x \in \mathsf{ball} \thinspace E \thinspace s \leftrightarrow ( - s : \mathbb{R} ) \le v \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_ball :
+    x ∈ ball E s ↔ (-s : ℝ) ≤ v x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Theorems"]
+    m1["LatticeSummands"]
+    m2["Rings.Main"]
+    m3["ValuedField.Main"]
+    m4["Graphs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Length.Theorems](../../Length/Theorems.lean) · [SpectralParts.LatticeSummands](SpectralParts/LatticeSummands.lean) · [Rings.Main](../../Rings/Main.lean) · [ValuedField.Main](../../ValuedField/Main.lean) · [SpectralParts.Graphs](SpectralParts/Graphs.lean)
 
 ## Subdirectories
 
@@ -54,5 +81,3 @@ theorem Converges.apart {e : ℕ → E} (h : Converges e X) (o : 0 ≤ v X) (p :
 | --- | ---: | --- |
 | FormsAsCovers | 2 | [Examples/SmithForm](Examples/SmithForm.lean) → [HarishChandra/Main](../../../FormsAsCovers/FormsAtInfinity/CuspFormClass/Resonant/HarishChandra/Main.lean) |
 | Arakelov | 1 | [SpectralParts/LatticeOnFrame](SpectralParts/LatticeOnFrame.lean) → [CycleModels/LatticeTensorProducts](../../../Arakelov/Currents/CycleModels/LatticeTensorProducts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

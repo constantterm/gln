@@ -16,17 +16,44 @@ One exit from this directory is [CuspForms](CuspForms.lean), imported by [Teichm
 
 [TowerComponents/CuspForms](CuspForms.lean) → [Moduli/TowerComponents](../TowerComponents.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CuspForms.lean](CuspForms.lean#L249) at line 249
+## Statement of `mem_cuspForms_iff`
 
-~~~lean
-theorem Transversal.mem_cuspForms (T : Transversal 𝒳) (support : ∀ X ∉ orbit 𝒳, ψ X = 0)
-~~~
+In this directory, [TowerComponents.CuspForms](CuspForms.lean#L173) gives the following theorem. Section variables and instances remain in scope.
 
-From [Tower.lean](Tower.lean#L68) at line 68
+The conclusion is
 
-~~~lean
-theorem GenericCurve.exists_tower [Rigidity.RiemannExistence] (hg : 2 ≤ g) (hP : IsProSurfaceGroup p g P)
-~~~
+$$
+\varphi \in \mathsf{cuspForms} \thinspace g \thinspace P \thinspace k \leftrightarrow \mathsf{IsCuspForm} \thinspace k \thinspace \varphi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_cuspForms_iff :
+    φ ∈ cuspForms g P k ↔ IsCuspForm k φ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Components"]
+    m1["CuspForms"]
+    m2["Translates"]
+    m3["Bounded"]
+    m4["TowerComponents"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TowerComponents.Components](Components.lean) · [TowerComponents.CuspForms](CuspForms.lean) · [Rigidity.Translates](../../Rigidity/Translates.lean) · [Moduli.Bounded](../Bounded.lean) · [Moduli.TowerComponents](../TowerComponents.lean)
 
 ## Files here
 
@@ -58,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TowerComponents.lean | 2 | [TowerComponents/CuspForms](CuspForms.lean) → [Moduli/TowerComponents](../TowerComponents.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

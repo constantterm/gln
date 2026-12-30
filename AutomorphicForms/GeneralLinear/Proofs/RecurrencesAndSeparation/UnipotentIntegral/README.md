@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [UnipotentIntegral/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L74) at line 74
+## Statement of `unit_tri`
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → AdelicAnalysis.St_psi → GodementJacquet.AdicCompletionProperMeasure → GodementJacquet.St_lcF2 → GodementJacquet.St_lin → LocalZetaFunction.…
-~~~
+In this directory, [UnipotentIntegral.TriangularCoordinates](TriangularCoordinates.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PartialFourierTransform.lean](PartialFourierTransform.lean#L11) at line 11
+- $( b : \mathsf{Tri} \thinspace n \to K )$
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → AdelicAnalysis.St_psi → GodementJacquet.AdicCompletionProperMeasure → GodementJacquet.St_lcF2 → GodementJacquet.St_lin → LocalZetaFunction.…
-~~~
+The conclusion is
+
+$$
+\mathsf{IsUnit} \thinspace ( \mathsf{tri} \thinspace b ) \leftrightarrow \forall i , b \thinspace ( \mathsf{dgT} \thinspace i ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unit_tri
+    (b : Tri n → K) :
+    IsUnit (tri b) ↔ ∀ i, b (dgT i) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WhittakerCutoff"]
+    m1["TriangularCoordinates"]
+    m2["TestFunction"]
+    m3["Measurability"]
+    m4["SatakeParameters"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[RecurrencesAndSeparation.WhittakerCutoff](../../../RecurrencesAndSeparation/WhittakerCutoff.lean) · [UnipotentIntegral.TriangularCoordinates](TriangularCoordinates.lean) · [UnipotentIntegral.TestFunction](TestFunction.lean) · [UnipotentIntegral.Measurability](Measurability.lean) · [InverseTranspose.SatakeParameters](../../GammaMultiplicativity/InverseTranspose/SatakeParameters.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 2 | [UnipotentIntegral/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

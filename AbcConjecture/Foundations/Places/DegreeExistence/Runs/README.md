@@ -16,17 +16,50 @@ One exit from this directory is [Chain](Chain.lean), imported by [Places/DegreeE
 
 [Runs/Chain](Chain.lean) → [DegreeExistence/Runs](../Runs.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Chain.lean](Chain.lean#L166) at line 166
+## Statement of `mem_pow_unit`
 
-~~~lean
-theorem Unfolded.chain_le_sum_length_add_binEntropy {U : ι → A.M.Sub Unit} (hU : ∀ j, U j ∈ A.steps) {a : ι → ℝ} {c : ι → ℕ} {X : ℝ≥0∞}
-~~~
+In this directory, [Runs.ColumnQuotient](ColumnQuotient.lean#L84) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ColumnQuotient.lean](ColumnQuotient.lean#L182) at line 182
+- $\lbrace U : M . \mathsf{Sub} \thinspace \mathsf{Unit} \rbrace$
 
-~~~lean
-theorem Split.length_comap₃ (h : Split s r c d) (M : FiniteLengthSystem.{u} R) (hc : Fintype.card ι = Fintype.card κ + 1)
-~~~
+- $\lbrace x : \mathsf{Unit} \to M . W \rbrace$
+
+The conclusion is
+
+$$
+x \in ( U . \mathsf{pow} \thinspace \mathsf{Unit} ) . 1 \leftrightarrow x \in U . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_pow_unit
+    {U : M.Sub Unit}
+    {x : Unit → M.W} :
+    x ∈ (U.pow Unit).1 ↔ x ∈ U.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HadamardValuedLattices"]
+    m1["ColumnQuotient"]
+    m2["Chain"]
+    m3["FiltrationModel"]
+    m4["Runs"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Foundations.HadamardValuedLattices](../../../HadamardValuedLattices.lean) · [Runs.ColumnQuotient](ColumnQuotient.lean) · [Runs.Chain](Chain.lean) · [Models.FiltrationModel](../../../Models/FiltrationModel.lean) · [DegreeExistence.Runs](../Runs.lean)
 
 ## Files here
 
@@ -55,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Runs.lean | 1 | [Runs/Chain](Chain.lean) → [DegreeExistence/Runs](../Runs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,55 @@ One exit from this directory is [Defs](Defs.lean), imported by [JetTheory/Graded
 
 [RankTwo/Defs](Defs.lean) → [GradedStructure/Defs](../GradedStructure/Defs.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L14) at line 14
+## Statement of `exists_best`
 
-~~~lean
-def lineDegree₂ (f g : k[X]) : ℕ := max f.natDegree g.natDegree
-~~~
+In this directory, [RankTwo.Splitting](Splitting.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Splitting.lean](Splitting.lean#L78) at line 78
+- $( a : \mathsf{OnePoint} \thinspace k \to \mathbb{N} )$
 
-~~~lean
-theorem lineGap_lip (a a' : OnePoint k → ℕ) (N : Finset (OnePoint k)) (f g : k[X]) :
-~~~
+- $( \mathsf{ha} : \forall v , \mathsf{Even} \thinspace ( a \thinspace v ) )$
+
+- $( N : \mathsf{Finset} \thinspace ( \mathsf{OnePoint} \thinspace k ) )$
+
+The conclusion is
+
+$$
+\exists f \thinspace g , \mathsf{IsBest} \thinspace a \thinspace N \thinspace f \thinspace g \land 0 \le \mathsf{lineGap} \thinspace a \thinspace N \thinspace f \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_best
+    (a : OnePoint k → ℕ)
+    (ha : ∀ v, Even (a v))
+    (N : Finset (OnePoint k)) :
+    ∃ f g, IsBest a N f g ∧ 0 ≤ lineGap a N f g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Splitting"]
+    m2["LineDegree"]
+    m3["Frobenius"]
+    m4["Bundle"]
+    m5["DestabilizingLine"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[RankTwo.Defs](Defs.lean) · [RankTwo.Splitting](Splitting.lean) · [RankTwoSections.LineDegree](../../HarderNarasimhan/RankTwoSections/LineDegree.lean) · [RankTwo.Frobenius](Frobenius.lean) · [GradedStructure.Bundle](../GradedStructure/Bundle.lean) · [LevelLimit.DestabilizingLine](../../HarderNarasimhan/LevelLimit/DestabilizingLine.lean)
 
 ## Files here
 
@@ -58,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HarderNarasimhan | 11 | [RankTwo/Mobius](Mobius.lean) → [LevelLimit/DestabilizingLine](../../HarderNarasimhan/LevelLimit/DestabilizingLine.lean) |
 | GradedStructure | 2 | [RankTwo/Defs](Defs.lean) → [GradedStructure/Defs](../GradedStructure/Defs.lean) |
 | RankTwo.lean | 1 | [RankTwo/WeightIntervals](WeightIntervals.lean) → [JetTheory/RankTwo](../RankTwo.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

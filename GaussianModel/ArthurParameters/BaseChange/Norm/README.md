@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [ArthurParameters
 
 [Norm/Main](Main.lean) → [BaseChange/Comparison](../Comparison.lean) → … 2 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L24) at line 24
+## Statement of `adeleMap_mem_integral`
 
-~~~lean
-theorem exists_lifts : ∃ N : ℕ, ∀ (E F : Type) [Field E] [NumberField E] [Field F] [NumberField F] [Algebra E F] (v : Place E) (w : Place F)
-~~~
+In this directory, [Norm.Hilbert90](Hilbert90.lean#L87) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L271) at line 271
+- $\lbrace x \rbrace$
 
-~~~lean
-theorem norm_sub_one {x} (h : Valued.v (x.1 - 1) < 1) : Valued.v ((c.norm x).1 - 1) < 1 := by
-~~~
+The conclusion is
+
+$$
+\mathsf{adeleMap} \thinspace f \thinspace x \in \mathsf{integral} \thinspace F \leftrightarrow x \in \mathsf{integral} \thinspace E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem adeleMap_mem_integral
+    {x} :
+    adeleMap f x ∈ integral F ↔ x ∈ integral E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdelesOfExtension"]
+    m1["Hilbert90"]
+    m2["CyclicNorm"]
+    m3["Completion"]
+    m4["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Norm.AdelesOfExtension](AdelesOfExtension.lean) · [Norm.Hilbert90](Hilbert90.lean) · [Norm.CyclicNorm](CyclicNorm.lean) · [Arithmetic.Completion](../../Arithmetic/Completion.lean) · [Norm.Defs](Defs.lean)
 
 ## Files here
 
@@ -74,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Comparison.lean | 1 | [Norm/Main](Main.lean) → [BaseChange/Comparison](../Comparison.lean) |
 | Cusp | 1 | [Norm/Defs](Defs.lean) → [Cusp/IdempotentSplitting](../Cusp/IdempotentSplitting.lean) |
 | HasseNorm | 1 | [Norm/Defs](Defs.lean) → [HasseNorm/Main](../HasseNorm/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

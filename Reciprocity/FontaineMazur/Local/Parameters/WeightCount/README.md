@@ -16,17 +16,47 @@ One exit from this directory is [WeilCharacters](WeilCharacters.lean), imported 
 
 [WeightCount/WeilCharacters](WeilCharacters.lean) → [EulerFactors/Places](../../../Automorphy/HasseWeil/EulerFactors/Places.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [WeilCharacters.lean](WeilCharacters.lean#L114) at line 114
+## Statement of `flip_mul`
 
-~~~lean
-theorem eq_of_primitive_le [IsAlgClosed Ω] (h : IsTemperedCharacter t n) (h' : IsWeilFunction t')
-~~~
+In this directory, [WeightCount.PowerSums](PowerSums.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L14) at line 14
+- $( a \thinspace \beta : \mathbb{C} )$
 
-~~~lean
-structure IsWeilFunction (t : ℕ → 𝔓.group → ℂ) : Prop where
-~~~
+The conclusion is
+
+$$
+\mathsf{flip} \thinspace ( a \cdot \beta ) = \mathsf{flip} \thinspace a \cdot \mathsf{flip} \thinspace \beta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem flip_mul
+    (a β : ℂ) :
+    flip (a * β) = flip a * flip β
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PowerSums"]
+    m1["WeilCharacters"]
+    m2["Monodromy"]
+    m3["Main"]
+    m4["Places"]
+    m0 --> m1
+    m0 --> m2
+    m2 --> m3
+    m1 --> m4
+```
+
+[WeightCount.PowerSums](PowerSums.lean) · [WeightCount.WeilCharacters](WeilCharacters.lean) · [WeightCount.Monodromy](Monodromy.lean) · [WeightCount.Main](Main.lean) · [EulerFactors.Places](../../../Automorphy/HasseWeil/EulerFactors/Places.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEll | 1 | [WeightCount/WeilCharacters](WeilCharacters.lean) → [AtEll/InertiaAverage](../AtEll/InertiaAverage.lean) |
 | Automorphy | 1 | [WeightCount/WeilCharacters](WeilCharacters.lean) → [EulerFactors/Places](../../../Automorphy/HasseWeil/EulerFactors/Places.lean) |
 | Separation.lean | 1 | [WeightCount/AuxiliaryField](AuxiliaryField.lean) → [Parameters/Separation](../Separation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

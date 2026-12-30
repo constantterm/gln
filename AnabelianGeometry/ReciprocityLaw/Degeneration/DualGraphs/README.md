@@ -16,17 +16,50 @@ One exit from this directory is [StableReduction](StableReduction.lean), importe
 
 [DualGraphs/StableReduction](StableReduction.lean) → [UnrestrictedRamification/Composition](../../UnrestrictedRamification/Composition.lean) → [ReciprocityLaw/StrongMain](../../StrongMain.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [StableReduction.lean](StableReduction.lean#L37) at line 37
+## Statement of `Matches.mem_iff`
 
-~~~lean
-theorem hasUnitClass (hX : X.IsClosedSurface) (weights : ∀ᶠ u in cofinite, X.WeightsAt u) (ℓ : ℕ)
-~~~
+In this directory, [DualGraphs.SubquotientCharacters](SubquotientCharacters.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L14) at line 14
+- $( M : \mathsf{Matches} \thinspace j \thinspace f \thinspace U \thinspace U^{\prime} )$
 
-~~~lean
-structure IsTame (U : Subgroup X.E) (ℓ : ℕ) : Prop where
-~~~
+- $\lbrace x : E \rbrace$
+
+The conclusion is
+
+$$
+f \thinspace x \in U^{\prime} \leftrightarrow j \thinspace x \in U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Matches.mem_iff
+    (M : Matches j f U U')
+    {x : E} :
+    f x ∈ U' ↔ j x ∈ U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DoubleCosetsCharacters"]
+    m1["SubquotientCharacters"]
+    m2["FromSkeleton"]
+    m3["BettiNumbers"]
+    m4["Existence"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[DualGraphs.DoubleCosetsCharacters](DoubleCosetsCharacters.lean) · [DualGraphs.SubquotientCharacters](SubquotientCharacters.lean) · [DualGraphs.FromSkeleton](FromSkeleton.lean) · [DualGraphs.BettiNumbers](BettiNumbers.lean) · [DualGraphs.Existence](Existence.lean)
 
 ## Files here
 
@@ -69,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SurfaceGroupCuts | 1 | [DualGraphs/Defs](Defs.lean) → [SurfaceGroupCuts/Degenerate](../../SurfaceGroupCuts/Degenerate.lean) |
 | UnrestrictedRamification | 1 | [DualGraphs/StableReduction](StableReduction.lean) → [UnrestrictedRamification/Composition](../../UnrestrictedRamification/Composition.lean) |
 | VanishingCycles | 1 | [DualGraphs/Defs](Defs.lean) → [VanishingCycles/WeightZero](../VanishingCycles/WeightZero.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

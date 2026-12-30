@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [QuotientTower/Main](Main.lean) → [ProPIsomorphisms/Deductions](../Deductions.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `index_pos_of_isOpen_atEveryPrime`
 
-~~~lean
-theorem tower_quotient_open_normal_atEveryPrime (h : InAtEveryPrime p) (hZ : Zen_Cut_atEveryPrime p) (hP : Plc_Cut p) (hR : RiemannHurwitzWithPoints) : Quot_Cut_atEveryPrime p := by
-~~~
+In this directory, [QuotientTower.Stabilisers](Stabilisers.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenusAndBranchPoints.lean](GenusAndBranchPoints.lean#L37) at line 37
+- $\lbrace V : \mathsf{Subgroup} \thinspace X . F \rbrace$
 
-~~~lean
-theorem genus_quotient_le_atEveryPrime (h : InAtEveryPrime p) (hZ : Zen_Cut_atEveryPrime p) (hR : RiemannHurwitzWithPoints) (T : Pre0AtEveryPrime A) (hF : IsFullTowerAtEveryPrime T)
-~~~
+- $( \mathsf{hV} : \mathsf{IsOpen} \thinspace ( V : \mathsf{Set} \thinspace X . F ) )$
+
+The conclusion is
+
+$$
+0 \lt V . \mathsf{index}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem index_pos_of_isOpen_atEveryPrime
+    {V : Subgroup X.F}
+    (hV : IsOpen (V : Set X.F)) :
+    0 < V.index
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["Stabilisers"]
+    m2["PlacesOverCusps"]
+    m3["PlaceCount"]
+    m4["GenusAndBranchPoints"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TowersToLine.Main](../../TowersToLine/Main.lean) · [QuotientTower.Stabilisers](Stabilisers.lean) · [CoordinateOnTheLine.PlacesOverCusps](../../TowersAndLogarithmicForms/CoordinateOnTheLine/PlacesOverCusps.lean) · [RiemannHurwitz.PlaceCount](../../GenusBound/RiemannHurwitz/PlaceCount.lean) · [QuotientTower.GenusAndBranchPoints](GenusAndBranchPoints.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Deductions.lean | 1 | [QuotientTower/Main](Main.lean) → [ProPIsomorphisms/Deductions](../Deductions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

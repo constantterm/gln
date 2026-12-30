@@ -16,17 +16,57 @@ One exit from this directory is [Main](Main.lean), imported by [FontaineMazur/Pr
 
 [RiemannHypothesis/Main](Main.lean) → [Primes/Chebotarev](../../../../Reciprocity/FontaineMazur/Primes/Chebotarev.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `NumberField.riemannHypothesis`
 
-~~~lean
-theorem NumberField.riemannHypothesis (K : Type) [Field K] [NumberField K] :
-~~~
+In this directory, [RiemannHypothesis.Main](Main.lean#L7) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ErrorTerms.lean](ErrorTerms.lean#L69) at line 69
+- $( K : \mathsf{Type} )$
 
-~~~lean
-theorem CastelnuovoSeveri.exists_primeError_le_linear {Q : ℕ} (hQ : (2 * q) ^ 2 ≤ Q)
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $[ \mathsf{NumberField} \thinspace K ]$
+
+Here $\mathbf{N1}$ denotes `RiemannHypothesis`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem NumberField.riemannHypothesis
+    (K : Type)
+    [Field K]
+    [NumberField K] :
+    RiemannHypothesis K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ErrorTerms"]
+    m1["Main"]
+    m2["ValuationRing"]
+    m3["OneSidedBound"]
+    m4["Chebotarev"]
+    m5["Dedekind"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RiemannHypothesis.ErrorTerms](ErrorTerms.lean) · [RiemannHypothesis.Main](Main.lean) · [Place.ValuationRing](../../../../ForMathlib/NumberField/Place/ValuationRing.lean) · [Artin.OneSidedBound](../../../../ForMathlib/LFunction/Artin/OneSidedBound.lean) · [Primes.Chebotarev](../../../../Reciprocity/FontaineMazur/Primes/Chebotarev.lean) · [Zeta.Dedekind](../../../../Reciprocity/FontaineMazur/WeilPairing/Zeta/Dedekind.lean)
 
 ## Files here
 
@@ -54,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Reciprocity | 2 | [RiemannHypothesis/Main](Main.lean) → [Primes/Chebotarev](../../../../Reciprocity/FontaineMazur/Primes/Chebotarev.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

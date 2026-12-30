@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [KummerCocycles/Main](Main.lean) → [NodalDataProfiniteIntegers/Main](../Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `geometric_act_functionField_eq_self`
 
-~~~lean
-theorem edge_group_of_cusp_groups (hC : Cusp_Cut p) : Edge_Cut p := edge_group_of_kummerCocycle_of_cusp_groups cyclotomicCharacterLaws_holds (parameterKummerCocycle_holds p) hC
-~~~
+In this directory, [KummerCocycles.CurveWithTower](CurveWithTower.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ThicknessClass.lean](ThicknessClass.lean#L32) at line 32
+- $( \mathsf{hI} : \mathbf{N1} \thinspace C \thinspace \varepsilon \thinspace \iota \thinspace \mathsf{pr} \thinspace y \thinspace h \thinspace g )$
 
-~~~lean
-theorem edgeThicknessClass_of_parameterKummerCocycle (hK : KummerCocycleProperties p) (hS : Stab_Cut p) : EdgeThicknessClass₂ p := by
-~~~
+- $( d : F )$
+
+- $( z : C . M )$
+
+Here $\mathbf{N1}$ denotes `IsMaximalUnramifiedTower`.
+
+The conclusion is
+
+$$
+C . a \thinspace ( \iota \thinspace d ) \thinspace z = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem geometric_act_functionField_eq_self
+    (hI : IsMaximalUnramifiedTower C ε ι pr y h g)
+    (d : F)
+    (z : C.M) :
+    C.a (ι d) z = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProfinitePowers"]
+    m1["CurveWithTower"]
+    m2["PlaceStabiliser<br/>Normaliser"]
+    m3["FixedUniformiser"]
+    m4["CanonicalGenerator"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[NodalDataProfiniteIntegers.ProfinitePowers](../ProfinitePowers.lean) · [KummerCocycles.CurveWithTower](CurveWithTower.lean) · [KummerCocycle.PlaceStabiliserNormaliser](../../NodalCurves/KummerCocycle/PlaceStabiliserNormaliser.lean) · [KummerCocycles.FixedUniformiser](FixedUniformiser.lean) · [KummerCocycles.CanonicalGenerator](CanonicalGenerator.lean)
 
 ## Files here
 
@@ -72,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedProfiniteNodal | 3 | [KummerCocycles/Main](Main.lean) → [ThicknessClass/Main](../../ClosedProfiniteNodal/ThicknessClass/Main.lean) |
 | Classification | 1 | [KummerCocycles/UniformiserRoots](UniformiserRoots.lean) → [Classification/ChangeOfParameters](../Classification/ChangeOfParameters.lean) |
 | Main.lean | 1 | [KummerCocycles/Main](Main.lean) → [NodalDataProfiniteIntegers/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

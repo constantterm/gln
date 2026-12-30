@@ -16,17 +16,51 @@ One exit from this directory is [FiniteLocalHeckeRing](FiniteLocalHeckeRing.lean
 
 [UnitaryU22/FiniteLocalHeckeRing](FiniteLocalHeckeRing.lean) → [ChevalleyCongruence/DegreeOneModuli](../../ClassFieldTheory/ChevalleyCongruence/DegreeOneModuli.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteLocalHeckeRing.lean](FiniteLocalHeckeRing.lean#L983) at line 983
+## Statement of `mem_prod`
 
-~~~lean
-theorem runEx2_of (hA : ShapeEx) (hB : OpsEx') (hC : SubEx) (hS : SatAlg) : RunEx2 :=
-~~~
+In this directory, [UnitaryU22.IwahoriSystem](IwahoriSystem.lean#L160) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IwahoriSystem.lean](IwahoriSystem.lean#L423) at line 423
+- $\lbrace g : \mathsf{UUa} \thinspace F \rbrace$
 
-~~~lean
-theorem ArithmeticGroupCohomology.unitarySystemExists_of_local (hA : ArithmeticGroupCohomology.ActMk) (hG : ArithmeticGroupCohomology.LocGlob) (hC : ArithmeticGroupCohomology.LocComm) (hS : ArithmeticGr…
-~~~
+Here $\mathbf{N1}$ denotes `unitaryProductLevel`, $\mathbf{N2}$ denotes `unitaryComponent`.
+
+The conclusion is
+
+$$
+g \in \mathbf{N1}_{3} \thinspace D . J \leftrightarrow \forall w , \mathbf{N2} \thinspace w \thinspace g \in D . J \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_prod
+    {g : UUa F} :
+    g ∈ unitaryProductLevel₃ D.J ↔ ∀ w, unitaryComponent w g ∈ D.J w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SiegelParabolic"]
+    m1["IwahoriSystem"]
+    m2["IwahoriCharacter"]
+    m3["SphericalOperators"]
+    m4["DegreeOneModuli"]
+    m5["MiddleDegreeCuspForm"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[UnitaryU22.SiegelParabolic](../../AutomorphicForms/UnitaryU22/SiegelParabolic.lean) · [UnitaryU22.IwahoriSystem](IwahoriSystem.lean) · [PGL2Cohomology.IwahoriCharacter](../../AutomorphicForms/PGL2Cohomology/IwahoriCharacter.lean) · [UnitaryU22.SphericalOperators](SphericalOperators.lean) · [ChevalleyCongruence.DegreeOneModuli](../../ClassFieldTheory/ChevalleyCongruence/DegreeOneModuli.lean) · [UnitaryU22.MiddleDegreeCuspForm](../../AutomorphicForms/UnitaryU22/MiddleDegreeCuspForm.lean)
 
 ## Files here
 
@@ -62,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Adeles | 1 | [UnitaryU22/FiniteLocalHeckeRing](FiniteLocalHeckeRing.lean) → [UnitaryU22/SkewLatticeBounds](../../Adeles/UnitaryU22/SkewLatticeBounds.lean) |
 | DegreeShifting | 1 | [UnitaryU22/FiniteLocalHeckeRing](FiniteLocalHeckeRing.lean) → [DegreeShifting/RayClassProductFormula](../DegreeShifting/RayClassProductFormula.lean) |
 | DegreeShiftingUnramified | 1 | [UnitaryU22/FiniteLocalHeckeRing](FiniteLocalHeckeRing.lean) → [DegreeShiftingUnramified/SubquotientExistence](../DegreeShiftingUnramified/SubquotientExistence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

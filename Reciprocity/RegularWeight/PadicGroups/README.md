@@ -16,17 +16,49 @@ One exit from this directory is [LocalLanglands/FiniteExtensions](LocalLanglands
 
 [LocalLanglands/FiniteExtensions](LocalLanglands/FiniteExtensions.lean) → [WeilDeligne/Readings](../../../Results/AllFields/WeilDeligne/Readings.lean) → [WeilDeligne/Main](../../../Results/AllFields/WeilDeligne/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [LocalLanglands/FiniteExtensions.lean](LocalLanglands/FiniteExtensions.lean#L1413) at line 1413
+## Statement of `inv_top`
 
-~~~lean
-theorem blocksToQuotient_holds : BlocksToQuotient := fun _ _ β _ σ f z τ h =>
-~~~
+In this subtree, [LocalLanglands.WeilDeligneComparison](LocalLanglands/WeilDeligneComparison.lean#L1026) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalLanglands/InductionAndRestriction.lean](LocalLanglands/InductionAndRestriction.lean#L1828) at line 1828
+- $( V : \mathsf{WD} \thinspace x \thinspace n )$
 
-~~~lean
-theorem pInd : LocalCorrespondence.ParameterInductionCompat := WeilDeligneDictionary.pInd flat pIso pSum ovFact inducedWeilDeligneExistence_holds indPar
-~~~
+The conclusion is
+
+$$
+V . \mathsf{inv} = \top \leftrightarrow \forall w , \mathsf{deg} \thinspace w = 0 \to V . \rho \thinspace w = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inv_top
+    (V : WD x n) :
+    V.inv = ⊤ ↔ ∀ w, deg w = 0 → V.ρ w = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Models"]
+    m1["WeilDeligneComparison"]
+    m2["SatakeNormalisation"]
+    m3["AdelicGroup"]
+    m4["InductionAndRestriction"]
+    m5["SymmetricPowerTwists"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalLanglands.Models](LocalLanglands/Models.lean) · [LocalLanglands.WeilDeligneComparison](LocalLanglands/WeilDeligneComparison.lean) · [LocalLanglands.SatakeNormalisation](LocalLanglands/SatakeNormalisation.lean) · [CuspidalBasics.AdelicGroup](../../../Functoriality/SmallRank/AutomorphicForms/CuspidalBasics/AdelicGroup.lean) · [LocalLanglands.InductionAndRestriction](LocalLanglands/InductionAndRestriction.lean) · [LocalGlobal.SymmetricPowerTwists](../../../Functoriality/Statements/Assembly/LocalGlobal/SymmetricPowerTwists.lean)
 
 ## Subdirectories
 
@@ -63,5 +95,3 @@ theorem pInd : LocalCorrespondence.ParameterInductionCompat := WeilDeligneDictio
 | AutomorphicForms | 32 | [SupercuspidalTypes/LatticeFiltration](SupercuspidalTypes/LatticeFiltration.lean) → [QuasiSplitUnitary/SphericalOperators](../AutomorphicForms/QuasiSplitUnitary/SphericalOperators.lean) |
 | Families | 20 | [Iwahori/BruhatDecomposition](Iwahori/BruhatDecomposition.lean) → [Classicality/BinomialInterpolation](../Families/Classicality/BinomialInterpolation.lean) |
 | HeckeAlgebras | 20 | [ParahoricVectors/FixedVectors](ParahoricVectors/FixedVectors.lean) → [ParahoricLevel/GoodLevel](../HeckeAlgebras/ParahoricLevel/GoodLevel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

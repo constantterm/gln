@@ -16,17 +16,45 @@ One exit from this directory is [Basic](Basic.lean), imported by [AllFields/Galo
 
 [UnitTriples/Basic](Basic.lean) → [GaloisPoints/CollisionUnit](../../../AllFields/GaloisPoints/CollisionUnit.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L133) at line 133
+## Statement of `exists_reg`
 
-~~~lean
-theorem sum_div_ne {ι R : Type} [CommRing R] {y z : Point R} (l : y.ker ≤ z.ker) (s : Finset ι) (N D : ι → R)
-~~~
+In this directory, [UnitTriples.SpanningPoint](SpanningPoint.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L142) at line 142
+- $( \mathsf{hs} : z . \mathsf{pt} . \mathsf{Spans} )$
 
-~~~lean
-theorem exists_unit (hT : T.Full) (l : S ≤ T) (ok : Ok n b S) (sp : ∀ v ∈ T.primes, v ∉ S.primes → Deep v ∧ z.pt.Apart v)
-~~~
+The conclusion is
+
+$$
+\exists g , F . \varepsilon \thinspace g = 1 \land \mathsf{cR} \thinspace z . \mathsf{pt} \thinspace j \thinspace g \ne 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_reg
+    (hs : z.pt.Spans) :
+    ∃ g, F.ε g = 1 ∧ cR z.pt j g ≠ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cocycle"]
+    m1["SpanningPoint"]
+    m2["OpenConditions"]
+    m3["WildLocalTerm"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[UnitTriples.Cocycle](Cocycle.lean) · [UnitTriples.SpanningPoint](SpanningPoint.lean) · [UnitTriples.OpenConditions](OpenConditions.lean) · [UnitTriples.WildLocalTerm](WildLocalTerm.lean)
 
 ## Files here
 
@@ -56,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 2 | [UnitTriples/Basic](Basic.lean) → [GaloisPoints/CollisionUnit](../../../AllFields/GaloisPoints/CollisionUnit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

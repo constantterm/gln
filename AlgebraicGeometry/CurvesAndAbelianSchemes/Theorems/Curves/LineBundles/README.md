@@ -16,11 +16,52 @@ One exit from this directory is [PresentationsLinearlyEquivalent](PresentationsL
 
 [LineBundles/PresentationsLinearlyEquivalent](PresentationsLinearlyEquivalent.lean) → [RelativePicard/ChartVanishingH1](../RelativePicard/ChartVanishingH1.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PresentationsLinearlyEquivalent.lean](PresentationsLinearlyEquivalent.lean#L529) at line 529
+## Statement of `exists_separating_finset`
 
-~~~lean
-theorem AlgebraicGeometry.Scheme.Modules.exists_eq_mul_and_eq_add_ord_of_presentations
-~~~
+In this directory, [LineBundles.PresentationsLinearlyEquivalent](PresentationsLinearlyEquivalent.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $[ \mathsf{DecidableEq} \thinspace ( \mathsf{Place} \thinspace K \thinspace F ) ]$
+
+- $( T : \mathsf{Finset} \thinspace ( \mathsf{Place} \thinspace K \thinspace F ) )$
+
+The conclusion is
+
+$$
+\exists t : F , t \ne 0 \land v . \mathsf{ord} \thinspace t = 1 \land \forall w \in T , w \ne v \to w . \mathsf{ord} \thinspace t = - 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_separating_finset
+    [DecidableEq (Place K F)]
+    (T : Finset (Place K F)) :
+    ∃ t : F, t ≠ 0 ∧ v.ord t = 1 ∧ ∀ w ∈ T, w ≠ v → w.ord t = -1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdelicIndex"]
+    m1["Presentations<br/>LinearlyEquivalent"]
+    m2["DivisorClassGroup"]
+    m3["IsCurveOver"]
+    m4["ChartVanishingH1"]
+    m5["PrincipalDivisor<br/>PointPower"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AlgebraicCurve.AdelicIndex](../../../Definitions/AlgebraicCurve/AdelicIndex.lean) · [LineBundles.PresentationsLinearlyEquivalent](PresentationsLinearlyEquivalent.lean) · [AlgebraicCurve.DivisorClassGroup](../../../Definitions/AlgebraicCurve/DivisorClassGroup.lean) · [AlgebraicCurve.IsCurveOver](../../../Definitions/AlgebraicCurve/IsCurveOver.lean) · [RelativePicard.ChartVanishingH1](../RelativePicard/ChartVanishingH1.lean) · [InvertibleSheaf.PrincipalDivisorPointPower](../InvertibleSheaf/PrincipalDivisorPointPower.lean)
 
 ## Files here
 
@@ -50,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | InvertibleSheaf | 1 | [LineBundles/PresentationsLinearlyEquivalent](PresentationsLinearlyEquivalent.lean) → [InvertibleSheaf/PrincipalDivisorPointPower](../InvertibleSheaf/PrincipalDivisorPointPower.lean) |
 | RelativePicard | 1 | [LineBundles/PresentationsLinearlyEquivalent](PresentationsLinearlyEquivalent.lean) → [RelativePicard/ChartVanishingH1](../RelativePicard/ChartVanishingH1.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

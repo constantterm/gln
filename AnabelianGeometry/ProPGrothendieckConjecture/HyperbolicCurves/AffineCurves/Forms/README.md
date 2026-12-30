@@ -16,17 +16,49 @@ One exit from this directory is [FourIndependentForms](FourIndependentForms.lean
 
 [Forms/FourIndependentForms](FourIndependentForms.lean) → [Assembly/Part02](../../Assembly/Part02.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FourIndependentForms.lean](FourIndependentForms.lean#L115) at line 115
+## Statement of `i4_mem`
 
-~~~lean
-theorem independentForms_statement_of_curveDuality (hP : CharactersCocyclesFromValues ∧ RingLawsAndGerms ∧ FX ∧ SmallGrowthVanishing ∧ FreeLineConnected ∧ TT ∧ SL ∧ RestrictionCompositionFormRules ∧ Inf…
-~~~
+In this directory, [Forms.BasePoints](BasePoints.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PointsAndLines.lean](PointsAndLines.lean#L55) at line 55
+- $( x : L )$
 
-~~~lean
-theorem mapOfEqualKernels_of (hP : ProPGrothendieck.HyperbolicCurves.CharactersCocyclesFromValues ∧ ProPGrothendieck.HyperbolicCurves.RingLawsAndGerms ∧ ProPGrothendieck.HyperbolicCurves.FX ∧ ProPGrothe…
-~~~
+The conclusion is
+
+$$
+x . 1 \in W \leftrightarrow 0 \le \mathsf{ord} \thinspace P \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem i4_mem
+    (x : L) :
+    x.1 ∈ W ↔ 0 ≤ ord P x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["BasePoints"]
+    m2["Main"]
+    m3["SimplePoleForms"]
+    m4["BasePointsAssembly"]
+    m5["TwistedCanonical<br/>MovingPart"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Reductions.Part01](../../Reductions/Part01.lean) · [Forms.BasePoints](BasePoints.lean) · [Assembly.Main](../../../SurfaceGroupActions/PadicSimpson/Assembly/Main.lean) · [Homomorphisms.SimplePoleForms](../../../SurfaceGroupActions/PadicSimpson/Homomorphisms/SimplePoleForms.lean) · [Forms.BasePointsAssembly](BasePointsAssembly.lean) · [Forms.TwistedCanonicalMovingPart](../../MetabelianUnipotent/Forms/TwistedCanonicalMovingPart.lean)
 
 ## Files here
 
@@ -69,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MetabelianUnipotent | 4 | [Forms/UnramifiedParameter](UnramifiedParameter.lean) → [DoubleZero/OrderAtZero](../../MetabelianUnipotent/DoubleZero/OrderAtZero.lean) |
 | DiscBounds | 3 | [Forms/ZerosAssembly](ZerosAssembly.lean) → [DiscBounds/FormInjectivity](../../DiscBounds/FormInjectivity.lean) |
 | NormalizedGraphs | 3 | [Forms/FourIndependentForms](FourIndependentForms.lean) → [NormalizedGraphs/TrivialOnHomomorphisms](../../NormalizedGraphs/TrivialOnHomomorphisms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [Axioms](Axioms.lean), imported by [AbsoluteGrot
 
 [OrbitSums/Axioms](Axioms.lean) → [SecondMomentCircles/LevelSeparationConsequences](../LevelSeparationConsequences.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LatticeOrbitBound.lean](LatticeOrbitBound.lean#L27) at line 27
+## Statement of `invPrimePow_le_of_exponent_le`
 
-~~~lean
-theorem latticeOrbitBound_of_principalUnitSeparation (hIND : TopologicalExistenceClaim p) (hD2 : D2_Cut p) (hSEP : SeparationProperty p) : LatticeOrbitBound p := by
-~~~
+In this directory, [OrbitSums.LatticeLinearMaps](LatticeLinearMaps.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OrbitSum.lean](OrbitSum.lean#L67) at line 67
+- $\lbrace m \thinspace m^{\prime} : \mathbb{N} \rbrace$
 
-~~~lean
-theorem freeOrbitSumBound_holds : FreeOrbitSumBound p := by
-~~~
+- $( h : m \le m^{\prime} )$
+
+The conclusion is
+
+$$
+\mathsf{InvPrimePow}_{2} \thinspace p \thinspace m^{\prime} \le \mathsf{InvPrimePow}_{2} \thinspace p \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem invPrimePow_le_of_exponent_le
+    {m m' : ℕ}
+    (h : m ≤ m') :
+    InvPrimePow₂ p m' ≤ InvPrimePow₂ p m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CommutingPermutations"]
+    m1["LatticeLinearMaps"]
+    m2["LatticeOrbitBound"]
+    m3["LocalToGlobal"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[OrbitSums.CommutingPermutations](CommutingPermutations.lean) · [OrbitSums.LatticeLinearMaps](LatticeLinearMaps.lean) · [OrbitSums.LatticeOrbitBound](LatticeOrbitBound.lean) · [ThreeFormsVanishing.LocalToGlobal](../ThreeFormsVanishing/LocalToGlobal.lean)
 
 ## Files here
 
@@ -57,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProcyclicMoments | 7 | [OrbitSums/LatticeOrbitBound](LatticeOrbitBound.lean) → [GrowthDescent/OrderOneOnLattice](../../ProcyclicMoments/GrowthDescent/OrderOneOnLattice.lean) |
 | LevelSeparationConsequences.lean | 1 | [OrbitSums/Axioms](Axioms.lean) → [SecondMomentCircles/LevelSeparationConsequences](../LevelSeparationConsequences.lean) |
 | ThreeFormsVanishing | 1 | [OrbitSums/LatticeLinearMaps](LatticeLinearMaps.lean) → [ThreeFormsVanishing/LocalToGlobal](../ThreeFormsVanishing/LocalToGlobal.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

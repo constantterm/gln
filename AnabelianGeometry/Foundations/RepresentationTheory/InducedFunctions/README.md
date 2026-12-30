@@ -16,17 +16,44 @@ One exit from this directory is [ConjugatorSpan](ConjugatorSpan.lean), imported 
 
 [InducedFunctions/ConjugatorSpan](ConjugatorSpan.lean) → [Parts/Part06](../../Parts/Part06.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConjugatorSpan.lean](ConjugatorSpan.lean#L57) at line 57
+## Statement of `span_holds`
 
-~~~lean
-theorem span_holds : Span := by
-~~~
+In this directory, [InducedFunctions.ConjugatorSpan](ConjugatorSpan.lean#L57) gives the following theorem. Section variables and instances remain in scope.
 
-From [Orthogonality.lean](Orthogonality.lean#L24) at line 24
+The conclusion is
 
-~~~lean
-theorem orth {E : Type} [Field E] {C : Type} [Group C] [Finite C] [DecidableEq C] (η : C →* Eˣ)
-~~~
+$$
+\mathsf{Span}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem span_holds :
+    Span
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Orthogonality"]
+    m1["ConjugatorSpan"]
+    m2["Statement"]
+    m3["Part06"]
+    m4["ClassFunctionLimit"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[InducedFunctions.Orthogonality](Orthogonality.lean) · [InducedFunctions.ConjugatorSpan](ConjugatorSpan.lean) · [LAdicLogarithm.Statement](../../LocalFields/LAdicLogarithm/Statement.lean) · [Parts.Part06](../../Parts/Part06.lean) · [RootNumber.ClassFunctionLimit](../../LFunctions/RootNumber/ClassFunctionLimit.lean)
 
 ## Files here
 
@@ -53,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LFunctions | 1 | [InducedFunctions/ConjugatorSpan](ConjugatorSpan.lean) → [RootNumber/ClassFunctionLimit](../../LFunctions/RootNumber/ClassFunctionLimit.lean) |
 | Parts | 1 | [InducedFunctions/ConjugatorSpan](ConjugatorSpan.lean) → [Parts/Part06](../../Parts/Part06.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [RankTwo/GenericS
 
 [FunctionField/Main](Main.lean) → [GenericSurface/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L15) at line 15
+## Statement of `exists_flip`
 
-~~~lean
-theorem Coordinate.exists_presurface {Ω : Lin} [Tensor Ω] {S : Members Ω} (R : S.Realises Y) (h : Y.HasDegree)
-~~~
+In this directory, [FunctionField.LetterSymmetries](LetterSymmetries.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UltraproductTypes.lean](UltraproductTypes.lean#L32) at line 32
+- $( o : P . \alpha = 0 )$
 
-~~~lean
-theorem map_eval (σ : SitedFieldEmbedding Ω (FieldUltraproduct 𝒰 E)) (c : ∀ (ι : Type) [Finite ι] (X : Ω.Sub ι), k X → σ X = ulim 𝒰 (j · X)) (h : ∀ g, σ (A g) = ulim 𝒰 (B · g))
-~~~
+The conclusion is
+
+$$
+\exists Q : \mathsf{Problem} , Q . \alpha = 0 \land \mathsf{flip} \thinspace Q = P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_flip
+    (o : P.α = 0) :
+    ∃ Q : Problem, Q.α = 0 ∧ flip Q = P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LegSymmetries"]
+    m1["LetterSymmetries"]
+    m2["CoordinateHypotheses"]
+    m3["FarLineHeight"]
+    m4["ProductHull"]
+    m5["GenericValueField"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[FunctionField.LegSymmetries](LegSymmetries.lean) · [FunctionField.LetterSymmetries](LetterSymmetries.lean) · [GenericSurface.CoordinateHypotheses](../CoordinateHypotheses.lean) · [FunctionField.FarLineHeight](FarLineHeight.lean) · [FunctionField.ProductHull](ProductHull.lean) · [FunctionField.GenericValueField](GenericValueField.lean)
 
 ## Files here
 
@@ -71,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SecondReduction | 2 | [FunctionField/LetterSymmetries](LetterSymmetries.lean) → [TwoPrimes/SystemAtTwoPrimes](../../SecondReduction/TwoPrimes/SystemAtTwoPrimes.lean) |
 | UltrapowerEmbedding.lean | 2 | [FunctionField/LegSymmetries](LegSymmetries.lean) → [GenericSurface/UltrapowerEmbedding](../UltrapowerEmbedding.lean) |
 | Degree | 1 | [FunctionField/LegSymmetries](LegSymmetries.lean) → [Degree/LetterCongruences](../Degree/LetterCongruences.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

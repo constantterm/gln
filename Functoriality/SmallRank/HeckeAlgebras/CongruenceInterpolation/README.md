@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/TensorP
 
 [CongruenceInterpolation/Main](Main.lean) → [TensorProduct/FromCohomology](../../Assembly/TensorProduct/FromCohomology.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `mapCoeff_zero`
 
-~~~lean
-theorem interpolationModPower_holds : T.InterpolationModPower := interpolationModPower_of T.formsFreeBaseChange_holds T.localisationIdempotentBaseChange₂ h1 T.rc PolarisedDeformation.D.hMext
-~~~
+In this directory, [CongruenceInterpolation.SphericalAtGoodPlaces](SphericalAtGoodPlaces.lean#L421) gives the following theorem. Section variables and instances remain in scope.
 
-From [SphericalAtGoodPlaces.lean](SphericalAtGoodPlaces.lean#L541) at line 541
+The conclusion is
 
-~~~lean
-theorem cong (hFm : T.FormsFiniteFreeBaseChange) (hSD : TaylorWilesLevels.SplitDense) : T.Cong := by
-~~~
+$$
+\mathsf{pf} \thinspace \varphi \thinspace ( 0 : \Gamma \to \iota \to A ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mapCoeff_zero :
+    pf φ (0 : Γ → ι → A) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DoubleCosetCount"]
+    m1["SphericalAtGoodPlaces"]
+    m2["LocalFieldParahorics"]
+    m3["AuxiliaryPrimeChoice"]
+    m4["Congruence"]
+    m5["MainTheorem"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AutomorphyLifting.DoubleCosetCount](../../GaloisRepresentations/AutomorphyLifting/DoubleCosetCount.lean) · [CongruenceInterpolation.SphericalAtGoodPlaces](SphericalAtGoodPlaces.lean) · [ParahoricTypes.LocalFieldParahorics](../../PadicGroups/ParahoricTypes/LocalFieldParahorics.lean) · [AutomorphyLifting.AuxiliaryPrimeChoice](../../GaloisRepresentations/AutomorphyLifting/AuxiliaryPrimeChoice.lean) · [CongruenceInterpolation.Congruence](Congruence.lean) · [DefiniteUnitaryGroups.MainTheorem](../../AutomorphicForms/DefiniteUnitaryGroups/MainTheorem.lean)
 
 ## Files here
 
@@ -66,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TaylorWilesSystems | 5 | [CongruenceInterpolation/CommonEigenvector](CommonEigenvector.lean) → [TaylorWilesSystems/ChangeOfCoefficients](../TaylorWilesSystems/ChangeOfCoefficients.lean) |
 | AutomorphicForms | 3 | [CongruenceInterpolation/SphericalAtGoodPlaces](SphericalAtGoodPlaces.lean) → [DefiniteUnitaryGroups/MainTheorem](../../AutomorphicForms/DefiniteUnitaryGroups/MainTheorem.lean) |
 | AutomorphicSystems | 3 | [CongruenceInterpolation/CommonEigenvector](CommonEigenvector.lean) → [AutomorphicSystems/TameCharacters](../AutomorphicSystems/TameCharacters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

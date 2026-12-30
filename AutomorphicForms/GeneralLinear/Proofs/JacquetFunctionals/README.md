@@ -16,17 +16,47 @@ One exit from this directory is [AlgebraicRelations/FirstStep](AlgebraicRelation
 
 [AlgebraicRelations/FirstStep](AlgebraicRelations/FirstStep.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AlgebraicRelations/FirstStep.lean](AlgebraicRelations/FirstStep.lean#L12) at line 12
+## Statement of `int_cases`
 
-~~~lean
-theorem main : InducedSpaceStability → PartitionOfUnityLeibnizRule → St_left → ExponentListShiftRules → JacquetIntegralRecursion := by
-~~~
+In this subtree, [Sorting.Unlinked](Sorting/Unlinked.lean#L58) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AlgebraicRelations/OperatorRelation.lean](AlgebraicRelations/OperatorRelation.lean#L111) at line 111
+- $( j : \mathbb{Z} )$
 
-~~~lean
-theorem main : InducedSpaceStability → PartitionOfUnityLeibnizRule → JacquetIntegralRecursion → ExponentListShiftRules → St_alg := by
-~~~
+Here $\mathbf{N1}$ denotes `IsPositiveNatCast`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace ( j : \mathbb{C} ) \lor j = 0 \lor \mathbf{N1} \thinspace ( - ( j : \mathbb{C} ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma int_cases
+    (j : ℤ) :
+    IsPositiveNatCast (j : ℂ) ∨ j = 0 ∨ IsPositiveNatCast (-(j : ℂ))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Unlinked"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ArchimedeanWhittaker.Statement](../../ArchimedeanWhittaker/Statement.lean) · [Sorting.Unlinked](Sorting/Unlinked.lean) · [EveryPlace.Assembly](../../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean)
 
 ## Subdirectories
 
@@ -78,5 +108,3 @@ theorem main : InducedSpaceStability → PartitionOfUnityLeibnizRule → Jacquet
 | ArchimedeanRankinSelberg | 26 | [JacquetIntegral/IntegrationByParts](JacquetIntegral/IntegrationByParts.lean) → [IwasawaBounds/GramDeterminants](../ArchimedeanRankinSelberg/IwasawaBounds/GramDeterminants.lean) |
 | ArchimedeanBounds | 2 | [Intertwiners/TorusAction](Intertwiners/TorusAction.lean) → [ArchimedeanBounds/ImprovedDecayLemmas](../ArchimedeanBounds/ImprovedDecayLemmas.lean) |
 | ArchimedeanConverse | 2 | [CellBounds/CharacterBounds](CellBounds/CharacterBounds.lean) → [LocalZetaIntegrals/WhittakerClass](../ArchimedeanConverse/LocalZetaIntegrals/WhittakerClass.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

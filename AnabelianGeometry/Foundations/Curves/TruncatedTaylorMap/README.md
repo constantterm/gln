@@ -16,17 +16,57 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Implica
 
 [TruncatedTaylorMap/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L15) at line 15
+## Statement of `closure_subset_specialization_ring`
 
-~~~lean
-theorem exists_taylorMap_genericValueRing (hGv : GenericValuesStatement) (hLD : PlaceDivisorFirstStatement) : TensorTaylorMap := by
-~~~
+In this directory, [TruncatedTaylorMap.TruncatedPolynomialUnit](TruncatedPolynomialUnit.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TruncatedPolynomialUnit.lean](TruncatedPolynomialUnit.lean#L57) at line 57
+- $\lbrace \Omega : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem isUnit_truncated_of_constCoeff_ne_zero {Ω : Type} [Field Ω] {g M : ℕ} (q : MvPolynomial (Fin g) Ω)
-~~~
+- $[ \mathsf{Field} \thinspace \Omega ]$
+
+- $( S : \mathsf{Set} \thinspace \Omega )$
+
+- $( \mathsf{sp} : \mathsf{Sp} \thinspace \Omega )$
+
+- $( h : \forall a \in S , a \in \mathsf{sp} . w )$
+
+The conclusion is
+
+$$
+\forall a \in \mathsf{Subring} . \mathsf{closure} \thinspace S , a \in \mathsf{sp} . w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem closure_subset_specialization_ring
+    {Ω : Type}
+    [Field Ω]
+    (S : Set Ω)
+    (sp : Sp Ω)
+    (h : ∀ a ∈ S, a ∈ sp.w) :
+    ∀ a ∈ Subring.closure S, a ∈ sp.w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RegularFunctions"]
+    m1["TruncatedPolynomialUnit"]
+    m2["ValuesLinear"]
+    m3["GeneratorsAgree"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ExactFormsSpecialization.RegularFunctions](../ExactFormsSpecialization/RegularFunctions.lean) · [TruncatedTaylorMap.TruncatedPolynomialUnit](TruncatedPolynomialUnit.lean) · [LogarithmicDifferentialPTorsion.ValuesLinear](../../AbelianVarieties/LogarithmicDifferentialPTorsion/ValuesLinear.lean) · [ExactFormsSpecialization.GeneratorsAgree](../ExactFormsSpecialization/GeneratorsAgree.lean)
 
 ## Files here
 
@@ -65,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [TruncatedTaylorMap/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) |
 | ExactFormsSpecialization | 1 | [TruncatedTaylorMap/TruncatedPolynomialUnit](TruncatedPolynomialUnit.lean) → [ExactFormsSpecialization/GeneratorsAgree](../ExactFormsSpecialization/GeneratorsAgree.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [EveryField/Local
 
 [GrunwaldWang/Main](Main.lean) → [LocalCharacters/GrunwaldWang](../LocalCharacters/GrunwaldWang.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L135) at line 135
+## Statement of `epsMod_inv_of`
 
-~~~lean
-theorem ramified {p : ℕ} [hp : Fact p.Prime] (v : QPlace) (hv : v.char ≠ p)
-~~~
+In this directory, [GrunwaldWang.TotallyComplex](TotallyComplex.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TotallyComplex.lean](TotallyComplex.lean#L15) at line 15
+- $\lbrace x : \mathsf{GQ} \rbrace$
 
-~~~lean
-theorem grunwald_wang_totallyComplex (hp2 : p ≠ 2) {U : Subgroup GQ} (hU : IsOpen (U : Set GQ)) (hc : ∀ g : GQ, g * Qb.conj * g⁻¹ ∉ U)
-~~~
+- $( h : \mathsf{epsMod} \thinspace p \thinspace x = 1 )$
+
+The conclusion is
+
+$$
+\mathsf{epsMod} \thinspace p \thinspace x^{-1} = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem epsMod_inv_of
+    {x : GQ}
+    (h : epsMod p x = 1) :
+    epsMod p x⁻¹ = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CharacterExtension"]
+    m1["TotallyComplex"]
+    m2["Main"]
+    m3["GrunwaldWang"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[GrunwaldWang.CharacterExtension](CharacterExtension.lean) · [GrunwaldWang.TotallyComplex](TotallyComplex.lean) · [GrunwaldWang.Main](Main.lean) · [LocalCharacters.GrunwaldWang](../LocalCharacters/GrunwaldWang.lean)
 
 ## Files here
 
@@ -54,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LocalCharacters | 1 | [GrunwaldWang/Main](Main.lean) → [LocalCharacters/GrunwaldWang](../LocalCharacters/GrunwaldWang.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

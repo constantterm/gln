@@ -16,17 +16,48 @@ One exit from this directory is [RandomDistribution](RandomDistribution.lean), i
 
 [Analysis/RandomDistribution](RandomDistribution.lean) → [Values/UnitOrders](../UnitOrders.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RandomDistribution.lean](RandomDistribution.lean#L72) at line 72
+## Statement of `exists_add_eq_of_convolution_ne_zero`
 
-~~~lean
-theorem exists_isOrder {I : Type} [MeasurableSpace I] {μ : Measure I} {g : Exponent n → I → ℝ} (m : ∀ φ, Measurable (g φ))
-~~~
+In this directory, [Analysis.Convolution](Convolution.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L79) at line 79
+- $\lbrace x \rbrace$
 
-~~~lean
-theorem exists_countable_forall_exists_chain_val_eq (n : ℕ) [NeZero n] : ∃ t : Set (Linked n), t.Countable ∧
-~~~
+- $( h : \mathsf{cv} \thinspace \varphi \thinspace \psi \thinspace x \ne 0 )$
+
+The conclusion is
+
+$$
+\exists y , \varphi \thinspace y \ne 0 \land \exists z , \psi \thinspace z \ne 0 \land y + z = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_add_eq_of_convolution_ne_zero
+    {x}
+    (h : cv φ ψ x ≠ 0) :
+    ∃ y, φ y ≠ 0 ∧ ∃ z, ψ z ≠ 0 ∧ y + z = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PartialIntegrals"]
+    m1["Convolution"]
+    m2["RandomDistribution"]
+    m3["CountableQuotients"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[TestFunctions.PartialIntegrals](../../TestFunctions/PartialIntegrals.lean) · [Analysis.Convolution](Convolution.lean) · [Analysis.RandomDistribution](RandomDistribution.lean) · [Analysis.CountableQuotients](CountableQuotients.lean)
 
 ## Files here
 
@@ -62,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | OnePlace.lean | 1 | [Analysis/Main](Main.lean) → [Values/OnePlace](../OnePlace.lean) |
 | UnitOrders.lean | 1 | [Analysis/RandomDistribution](RandomDistribution.lean) → [Values/UnitOrders](../UnitOrders.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

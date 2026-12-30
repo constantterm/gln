@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [GL3/ConverseTheo
 
 [CuspFormIndependence/Main](Main.lean) → [ConverseTheorem/FromFamily](../FromFamily.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L72) at line 72
+## Statement of `log_Nm_le_deg`
 
-~~~lean
-theorem hasDualSums (h : ZeroRepulsion P) : HasDualSums F := (Dual.hasEntries P (Dual.hasFormula P) h).hasDualSums P
-~~~
+In this directory, [CuspFormIndependence.GramMatrix](GramMatrix.lean#L97) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LogDerivativeContinuation.lean](LogDerivativeContinuation.lean#L79) at line 79
+- $( n : \mathsf{Power} \thinspace k )$
 
-~~~lean
-theorem exists_remainder [IsImaginaryQuadratic k] (K : ℕ) : ∃ r > 1, ∃ d : ℕ, ∀ᶠ T : ℝ in atTop, ∀ σ ∈ F.small K T, ∀ τ ∈ F.small K T,
-~~~
+Here $\mathbf{N1}$ denotes `ResidueFieldSize`.
+
+The conclusion is
+
+$$
+\mathsf{log} \thinspace ( \mathbf{N1} \thinspace n . 1 ) \le \mathsf{deg} \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem log_Nm_le_deg
+    (n : Power k) :
+    log (ResidueFieldSize n.1) ≤ deg n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RieszRepresentation"]
+    m1["GramMatrix"]
+    m2["TestPolynomials"]
+    m3["Basic"]
+    m4["HermitianEntries"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CuspFormIndependence.RieszRepresentation](RieszRepresentation.lean) · [CuspFormIndependence.GramMatrix](GramMatrix.lean) · [CuspFormIndependence.TestPolynomials](TestPolynomials.lean) · [ConverseTheorem.Basic](../Basic.lean) · [CuspFormIndependence.HermitianEntries](HermitianEntries.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FromFamily.lean | 1 | [CuspFormIndependence/Main](Main.lean) → [ConverseTheorem/FromFamily](../FromFamily.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

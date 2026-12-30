@@ -16,17 +16,49 @@ One exit from this directory is [PolarisedCase](PolarisedCase.lean), imported by
 
 [IwahoriCongruence/PolarisedCase](PolarisedCase.lean) → [Reciprocity/Main](../../Assembly/Reciprocity/Main.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PolarisedCase.lean](PolarisedCase.lean#L48) at line 48
+## Statement of `ordTr_perm`
 
-~~~lean
-theorem charpolyFrobeniusIwahori_of_eichlerShimura (hE : EichlerShimuraIwahoriAnyRank) (hI : IwahoriCharpolyStatements.ApproximantIrreducible) (hG : NonPolarizableAndCovers.GeoPol) : CharpolyFrobeniusIw…
-~~~
+In this directory, [IwahoriCongruence.PolarisedStatement](PolarisedStatement.lean#L337) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PolarisedStatement.lean](PolarisedStatement.lean#L419) at line 419
+- $( u \thinspace w : \mathsf{Fin} \thinspace n_{0} \to \mathbb{Z} )$
 
-~~~lean
-theorem pair_lt_iff {u v : Fin n₀ → ℤ} {m G : ℕ} {S : Finset (Fin n₀)} (hu : ClAt u m G S) (hv : ClAt v m G S)
-~~~
+The conclusion is
+
+$$
+\exists \pi : \mathsf{Equiv} . \mathsf{Perm} \thinspace ( \mathsf{Fin} \thinspace n_{0} ) , \mathsf{ordTr} \thinspace u \thinspace w = w \thinspace \circ \pi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ordTr_perm
+    (u w : Fin n₀ → ℤ) :
+    ∃ π : Equiv.Perm (Fin n₀), ordTr u w = w ∘ π
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["PolarisedStatement"]
+    m2["GammaVerticalStrips"]
+    m3["GeneralLinearGroup"]
+    m4["CliffordPrimeRank"]
+    m5["RankReduction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[IwahoriCongruence.Statement](Statement.lean) · [IwahoriCongruence.PolarisedStatement](PolarisedStatement.lean) · [IntegralTransforms.GammaVerticalStrips](../../../../Functoriality/SmallRank/Analysis/IntegralTransforms/GammaVerticalStrips.lean) · [Characters.GeneralLinearGroup](../../../../Functoriality/SmallRank/PadicGroups/Characters/GeneralLinearGroup.lean) · [IwahoriCongruence.CliffordPrimeRank](CliffordPrimeRank.lean) · [IwahoriCongruence.RankReduction](RankReduction.lean)
 
 ## Files here
 
@@ -75,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 3 | [IwahoriCongruence/PolarisedCase](PolarisedCase.lean) → [Reciprocity/Main](../../Assembly/Reciprocity/Main.lean) |
 | LocalData | 3 | [IwahoriCongruence/PolarisedStatement](PolarisedStatement.lean) → [LocalData/DecompositionGroupTwist](../LocalData/DecompositionGroupTwist.lean) |
 | RegularElements | 3 | [IwahoriCongruence/CliffordPrimeRank](CliffordPrimeRank.lean) → [RegularElements/SenPolynomialScalar](../RegularElements/SenPolynomialScalar.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

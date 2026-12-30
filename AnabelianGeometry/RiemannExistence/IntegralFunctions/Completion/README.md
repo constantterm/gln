@@ -16,17 +16,59 @@ One exit from this directory is [Main](Main.lean), imported by [RiemannExistence
 
 [Completion/Main](Main.lean) → [Assembly/ChartAndCompletion](../../Assembly/ChartAndCompletion.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L49) at line 49
+## Statement of `artinReesFibreSeparation_ev_apply`
 
-~~~lean
-theorem artinReesReduction_proof : ArtinReesReduction := by
-~~~
+In this directory, [Completion.ArtinRees](ArtinRees.lean#L227) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L129) at line 129
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem completion_lemma22 : VanishingOrderMemIdealPow := by
-~~~
+- $( x : \mathsf{Fin} \thinspace n \to \mathbb{C} )$
+
+- $( N : \mathbb{N} )$
+
+- $( w : \mathsf{Fin} \thinspace n \to \mathbb{C} )$
+
+- $( g : \mathsf{TaylorRing} \thinspace x \thinspace N )$
+
+The conclusion is
+
+$$
+\mathsf{taylorRingEval} \thinspace x \thinspace N \thinspace w \thinspace g = ( g : ( \mathsf{Fin} \thinspace n \to \mathbb{C} ) \to \mathbb{C} ) \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem artinReesFibreSeparation_ev_apply
+    {n : ℕ}
+    (x : Fin n → ℂ)
+    (N : ℕ)
+    (w : Fin n → ℂ)
+    (g : TaylorRing x N) :
+    taylorRingEval x N w g = (g : (Fin n → ℂ) → ℂ) w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FibreCardinality"]
+    m1["ArtinRees"]
+    m2["PrimitiveElement<br/>Statements"]
+    m3["CramerIdentity"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[IntegralFunctions.FibreCardinality](../FibreCardinality.lean) · [Completion.ArtinRees](ArtinRees.lean) · [RiemannExistence.PrimitiveElementStatements](../../PrimitiveElementStatements.lean) · [CharacteristicPolynomial.CramerIdentity](../CharacteristicPolynomial/CramerIdentity.lean) · [Completion.Main](Main.lean)
 
 ## Files here
 
@@ -61,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 3 | [Completion/Main](Main.lean) → [Assembly/ChartAndCompletion](../../Assembly/ChartAndCompletion.lean) |
 | CoprimeDiscriminantStatements.lean | 1 | [Completion/Statement](Statement.lean) → [RiemannExistence/CoprimeDiscriminantStatements](../../CoprimeDiscriminantStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

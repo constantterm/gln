@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [DeRham/Integrali
 
 [Algebraic/Main](Main.lean) → [Integrality/Main](../Integrality/Main.lean) → [DeRham/Main](../Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L51) at line 51
+## Statement of `mem_ker_modulo`
 
-~~~lean
-theorem isAlgebraic_trace {R : Rep} {O : Size.Order ℤ_[R.ℓ]} {C : ℕ} (sizes : ∀ x, R.SizesLE O x ((x + 2) ^ C))
-~~~
+In this subtree, [Ranks.SeedPolynomials](Ranks/SeedPolynomials.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ResidueSets.lean](ResidueSets.lean#L10) at line 10
+- $\lbrace I \thinspace v \rbrace$
 
-~~~lean
-structure Doubling {G : Type} [AddCommGroup G] (κ : ℝ) (Ψ : Set G) : Prop where
-~~~
+The conclusion is
+
+$$
+v \in ( c . \mathsf{modulo} \thinspace I ) . \mathsf{ker} \leftrightarrow \forall x , c . \kappa \thinspace ( v \thinspace x ) \in I
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_ker_modulo
+    {I v} :
+    v ∈ (c.modulo I).ker ↔ ∀ x, c.κ (v x) ∈ I
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TraceAtPrimePowers"]
+    m1["SeedPolynomials"]
+    m2["Defs"]
+    m3["LargeRankPoints"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Boxes.TraceAtPrimePowers](Boxes/TraceAtPrimePowers.lean) · [Ranks.SeedPolynomials](Ranks/SeedPolynomials.lean) · [Ranks.Defs](Ranks/Defs.lean) · [Ranks.LargeRankPoints](Ranks/LargeRankPoints.lean)
 
 ## Subdirectories
 
@@ -66,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Integrality | 1 | [Algebraic/Main](Main.lean) → [Integrality/Main](../Integrality/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

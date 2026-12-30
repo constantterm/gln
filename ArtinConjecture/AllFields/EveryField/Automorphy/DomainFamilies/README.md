@@ -16,17 +16,60 @@ One exit from this directory is [IntegralExtensions](IntegralExtensions.lean), i
 
 [DomainFamilies/IntegralExtensions](IntegralExtensions.lean) → [Automorphy/DomainFamilies](../DomainFamilies.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [IntegralExtensions.lean](IntegralExtensions.lean#L129) at line 129
+## Statement of `res_iff`
 
-~~~lean
-theorem exists_fld {ι : Type} [Finite ι] (m : ι → Mat n (PadicAlgCl p)) (E : PField p) [FiniteDimensional ℚ_[p] E] :
-~~~
+In this directory, [DomainFamilies.Disc](Disc.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Disc.lean](Disc.lean#L103) at line 103
+- $\lbrace R : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem exists_enlarge {E' : PField p} [FiniteDimensional ℚ_[p] E'] (le : E ≤ E') (B : Dom E) (b : B.Pt) : ∃ (B' : Dom E') (i : B →+* B') (b' : B'.Pt),
-~~~
+- $[ \mathsf{CommRing} \thinspace R ]$
+
+- $[ \mathsf{IsLocalRing} \thinspace R ]$
+
+- $\lbrace m : \mathsf{Mat} \thinspace n \thinspace R \rbrace$
+
+Here $\mathbf{N1}$ denotes `IsResiduallyTrivial`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace m \leftrightarrow m . \mathsf{map} \thinspace ( \mathsf{residue} \thinspace R ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem res_iff
+    {R : Type}
+    [CommRing R]
+    [IsLocalRing R]
+    {m : Mat n R} :
+    IsResiduallyTrivial m ↔ m.map (residue R) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cartan"]
+    m1["Disc"]
+    m2["DomainFamilies"]
+    m3["FrameChange"]
+    m4["Dilation"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[DomainFamilies.Cartan](Cartan.lean) · [DomainFamilies.Disc](Disc.lean) · [Automorphy.DomainFamilies](../DomainFamilies.lean) · [Automorphy.FrameChange](../FrameChange.lean) · [DeepDilation.Dilation](../../../../AllFieldsProofs/CrystallineLifting/DeepDilation/Dilation.lean) · [UniversalFamilyImage.Main](../../../../AllFieldsProofs/CrystallineLifting/UniversalFamilyImage/Main.lean)
 
 ## Files here
 
@@ -57,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFieldsProofs | 7 | [DomainFamilies/IntegralExtensions](IntegralExtensions.lean) → [DilationRing/UniversalProperty](../../../../AllFieldsProofs/CrystallineLifting/DilationRing/UniversalProperty.lean) |
 | DomainFamilies.lean | 1 | [DomainFamilies/IntegralExtensions](IntegralExtensions.lean) → [Automorphy/DomainFamilies](../DomainFamilies.lean) |
 | FrameChange.lean | 1 | [DomainFamilies/Disc](Disc.lean) → [Automorphy/FrameChange](../FrameChange.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

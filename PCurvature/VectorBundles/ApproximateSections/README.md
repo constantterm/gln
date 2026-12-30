@@ -16,11 +16,49 @@ One exit from this directory is [SmoothSection](SmoothSection.lean), imported by
 
 [ApproximateSections/SmoothSection](SmoothSection.lean) → [VectorBundles/ApproximateSections](../ApproximateSections.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [SmoothSection.lean](SmoothSection.lean#L31) at line 31
+## Statement of `far_le`
 
-~~~lean
-theorem exists_smooth (hK : IsCompact K) {i : α → Chart P} (hU : ∀ a, IsOpen (U a) ∧ U a ⊆ (i a).set) (cover : K ⊆ ⋃ a, U a) :
-~~~
+In a related module on the import path, [LiftingSections.SmoothSplitting](../LiftingSections/SmoothSplitting.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( z : \mathbb{C} )$
+
+The conclusion is
+
+$$
+\mathsf{far} \thinspace z \le 3 \cdot \mathsf{fubini} \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem far_le
+    (z : ℂ) :
+    far z ≤ 3 * fubini z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HolomorphicApproximation"]
+    m1["SmoothSplitting"]
+    m2["ApproximateSections.<br/>SmoothSection"]
+    m3["ApproximateSections"]
+    m4["Cusps.SmoothSection"]
+    m5["Representations"]
+    m0 --> m1
+    m0 --> m2
+    m2 --> m3
+    m4 --> m1
+    m5 --> m1
+```
+
+[VectorBundles.HolomorphicApproximation](../HolomorphicApproximation.lean) · [LiftingSections.SmoothSplitting](../LiftingSections/SmoothSplitting.lean) · [ApproximateSections.SmoothSection](SmoothSection.lean) · [VectorBundles.ApproximateSections](../ApproximateSections.lean) · [Cusps.SmoothSection](../../Cusps/SmoothSection.lean) · [LiftingSections.Representations](../LiftingSections/Representations.lean)
 
 ## Files here
 
@@ -45,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ApproximateSections.lean | 1 | [ApproximateSections/SmoothSection](SmoothSection.lean) → [VectorBundles/ApproximateSections](../ApproximateSections.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

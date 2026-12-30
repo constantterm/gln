@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [Families/Ordinar
 
 [DisjointSupport/Main](Main.lean) → [OrdinaryOperators/DistinctPlacesCommute](../../Families/OrdinaryOperators/DistinctPlacesCommute.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L4) at line 4
+## Statement of `scAct_comm`
 
-~~~lean
-theorem ArtinGalois.Fam.distinctPlacesCommuteAllBases_holds : ArtinGalois.Fam.DistinctPlacesCommuteAllBases := by
-~~~
+In this directory, [DisjointSupport.SupportedElements](SupportedElements.lean#L42) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OperatorExpansion.lean](OperatorExpansion.lean#L90) at line 90
+- $( r \thinspace r^{\prime} : \mathsf{Ql} \thinspace B . p )$
 
-~~~lean
-theorem main : OperatorsAtDistinctPlacesCommute (B := B) := by
-~~~
+- $( g \thinspace g^{\prime} : \mathbf{N1} \thinspace D )$
+
+- $( h : g \cdot g^{\prime} = g^{\prime} \cdot g )$
+
+Here $\mathbf{N1}$ denotes `PadicGeneralLinearProduct`.
+
+The conclusion is
+
+$$
+\mathsf{scAct} \thinspace D \thinspace \mathsf{Lt} \thinspace A \thinspace r \thinspace g \cdot \mathsf{scAct} \thinspace D \thinspace \mathsf{Lt} \thinspace A \thinspace r^{\prime} \thinspace g^{\prime} = \mathsf{scAct} \thinspace D \thinspace \mathsf{Lt} \thinspace A \thinspace r^{\prime} \thinspace g^{\prime} \cdot \mathsf{scAct} \thinspace D \thinspace \mathsf{Lt} \thinspace A \thinspace r \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma scAct_comm
+    (r r' : Ql B.p)
+    (g g' : PadicGeneralLinearProduct D)
+    (h : g * g' = g' * g) :
+    scAct D Lt A r g * scAct D Lt A r' g' = scAct D Lt A r' g' * scAct D Lt A r g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RightInvariance"]
+    m1["SupportedElements"]
+    m2["SupportRepresentatives"]
+    m3["Expansion"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SphericalCommutativity.RightInvariance](../SphericalCommutativity/RightInvariance.lean) · [DisjointSupport.SupportedElements](SupportedElements.lean) · [OperatorExistence.SupportRepresentatives](../OperatorExistence/SupportRepresentatives.lean) · [DisjointSupport.Expansion](Expansion.lean)
 
 ## Files here
 
@@ -57,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Families | 7 | [DisjointSupport/Main](Main.lean) → [OrdinaryOperators/DistinctPlacesCommute](../../Families/OrdinaryOperators/DistinctPlacesCommute.lean) |
 | SolubleLayers | 2 | [DisjointSupport/Expansion](Expansion.lean) → [Ordinary/Transfer](../../../SolubleLayers/LinearMethod/PatchedFamilies/Ordinary/Transfer.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

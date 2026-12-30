@@ -16,17 +16,49 @@ One exit from this directory is [NumberFields/MarkedLine/Main](NumberFields/Mark
 
 [MarkedLine/Main](NumberFields/MarkedLine/Main.lean) → [Scale/CodesOfRescaling](../CodesOfRescaling.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [NumberFields/MarkedLine/Main.lean](NumberFields/MarkedLine/Main.lean#L74) at line 74
+## Statement of `mem_unmarkedPoints₃`
 
-~~~lean
-theorem exists_fieldCode {C} (charges : Marks.HasCharges L C) (hc : ∀ n, ∃ k : ℕ, c n = (n + 1)! * k) {g : K ≃ₐ[ℚ] K} (ne : g ≠ 1) :
-~~~
+In this directory, [Theta.Defs](Defs.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NumberFields/Model/Main.lean](NumberFields/Model/Main.lean#L24) at line 24
+- $\lbrace a \rbrace$
 
-~~~lean
-theorem Base.eventually_theta (B : Base L) : ∀ᶠ c in atTop, ∀ {𝒰} {L' : Lin} [World L'] (Λ : ModelUltralimit 𝒰 (fun _ => L) c L'),
-~~~
+The conclusion is
+
+$$
+a \in X . \mathsf{unmarkedPoints}_{3} \leftrightarrow a \in X . \mathsf{pts} \land X . \mathsf{mark} \thinspace a = \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_unmarkedPoints₃
+    {a} :
+    a ∈ X.unmarkedPoints₃ ↔ a ∈ X.pts ∧ X.mark a = ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BlockMatrices"]
+    m1["Scale.Theta.Defs"]
+    m2["Foundations.Theta.Defs"]
+    m3["NumberFields.Defs"]
+    m4["TestFunctions"]
+    m5["AdmissibleReduction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Theta.BlockMatrices](BlockMatrices.lean) · [Theta.Defs](Defs.lean) · [Theta.Defs](../../../../Foundations/Theta/Defs.lean) · [NumberFields.Defs](NumberFields/Defs.lean) · [Theta.TestFunctions](TestFunctions.lean) · [LocalSolutions.AdmissibleReduction](LocalSolutions/AdmissibleReduction.lean)
 
 ## Subdirectories
 
@@ -73,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | CodesOfRescaling.lean | 3 | [MarkedLine/Main](NumberFields/MarkedLine/Main.lean) → [Scale/CodesOfRescaling](../CodesOfRescaling.lean) |
 | LargeMatrices.lean | 1 | [Theta/Matrices](Matrices.lean) → [Scale/LargeMatrices](../LargeMatrices.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

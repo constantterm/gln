@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [RankInduction/Li
 
 [LinkingTargetSmooth/Main](Main.lean) → [Linking/Statements](../Linking/Statements.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L115) at line 115
+## Statement of `loc_map_map`
 
-~~~lean
-theorem smooth_tgt (h : IsBase A 𝔶) (C : Cut n) (_X : Finset D.K.Prime) : ∀ᶠ S in far A,
-~~~
+In this directory, [LinkingTargetSmooth.LocalSummands](LocalSummands.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalSummands.lean](LocalSummands.lean#L38) at line 38
+- $( P : \mathsf{Loc} \thinspace F \thinspace n \thinspace R )$
 
-~~~lean
-theorem ends_other {n : ℕ} (C : Cut n) (j : Fin n) (hj : j.1 ∈ ends C.c' C.k') : j.1 = C.edge := by
-~~~
+- $( f : R \to R^{\prime} )$
+
+- $\lbrace R^{\prime \prime} : \mathsf{Type} \rbrace$
+
+- $( g : R^{\prime} \to R^{\prime \prime} )$
+
+The conclusion is
+
+$$
+( P . \mathsf{map} \thinspace f ) . \mathsf{map} \thinspace g = P . \mathsf{map} \thinspace ( g \thinspace \circ f )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem loc_map_map
+    (P : Loc F n R)
+    (f : R → R')
+    {R'' : Type}
+    (g : R' → R'') :
+    (P.map f).map g = P.map (g ∘ f)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SummandsAndTwists"]
+    m1["LocalSummands"]
+    m2["Representability"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RankInduction.SummandsAndTwists](../../../AllFields/EveryField/RankInduction/SummandsAndTwists.lean) · [LinkingTargetSmooth.LocalSummands](LocalSummands.lean) · [RankInduction.Representability](../../../AllFields/EveryField/RankInduction/Representability.lean) · [LinkingTargetSmooth.Main](Main.lean)
 
 ## Files here
 
@@ -55,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Linking | 1 | [LinkingTargetSmooth/Main](Main.lean) → [Linking/Statements](../Linking/Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

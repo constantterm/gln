@@ -16,17 +16,54 @@ One exit from this directory is [WeightOneBasis](WeightOneBasis.lean), imported 
 
 [WeightOneBases/WeightOneBasis](WeightOneBasis.lean) → [OpenCurves/IndependentCoefficients](../IndependentCoefficients.lean) → … 4 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [WeightOneBasis.lean](WeightOneBasis.lean#L53) at line 53
+## Statement of `form_eq_zero_of_weightZero`
 
-~~~lean
-theorem u5_b (t0 : A₀.IsProPGroupOfCurve₂) (q : IsInjectiveLinearOnHoms A₀ A u) {r} (rk : A.HasRank₂ ⊤ r) : ∃ (n : ℕ) (l : Fin n → Q → ℂ_[p]) (g G : Fin n → X.Ω), r ≤ n ∧ u5_B A₀ A u l g G := by
-~~~
+In this directory, [WeightOneBases.WeightOneBasis](WeightOneBasis.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L52) at line 52
+- $\lbrace e \rbrace$
 
-~~~lean
-theorem u5_holds : U5 := u5_of openFrequentParallelPair_holds
-~~~
+$$
+( w : A . \mathsf{HasWeight}_{2} \thinspace \top \thinspace 0 \thinspace e )
+$$
+
+The conclusion is
+
+$$
+A . \mathsf{bz} \thinspace 1 \thinspace e = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem form_eq_zero_of_weightZero
+    {e}
+    (w : A.HasWeight₂ ⊤ 0 e) :
+    A.bz 1 e = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GenericForms"]
+    m1["WeightOneBasis"]
+    m2["Surjectivity"]
+    m3["WeightOneInjective"]
+    m4["Relations"]
+    m5["RemovingCuspPreimages"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[WeightOneClasses.GenericForms](../../InvariantSurjection/WeightOneClasses/GenericForms.lean) · [WeightOneBases.WeightOneBasis](WeightOneBasis.lean) · [WeightOneClasses.Surjectivity](../../InvariantSurjection/WeightOneClasses/Surjectivity.lean) · [WeightOneClasses.WeightOneInjective](../../InvariantSurjection/WeightOneClasses/WeightOneInjective.lean) · [WeightOneBases.Relations](Relations.lean) · [WeightOneBases.RemovingCuspPreimages](RemovingCuspPreimages.lean)
 
 ## Files here
 
@@ -60,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | IndependentCoefficients.lean | 1 | [WeightOneBases/WeightOneBasis](WeightOneBasis.lean) → [OpenCurves/IndependentCoefficients](../IndependentCoefficients.lean) |
 | OpenCurveAbove.lean | 1 | [WeightOneBases/WeightOneBasis](WeightOneBasis.lean) → [OpenCurves/OpenCurveAbove](../OpenCurveAbove.lean) |
 | ParameterIndependenceLemmas.lean | 1 | [WeightOneBases/WeightOneBasis](WeightOneBasis.lean) → [OpenCurves/ParameterIndependenceLemmas](../ParameterIndependenceLemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

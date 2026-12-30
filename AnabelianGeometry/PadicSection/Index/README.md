@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [AnabelianGeometr
 
 [Index/Main](Main.lean) → [PadicSection/Main](../Main.lean) → [Statement/Main](../../SectionConjecture/Statement/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L53) at line 53
+## Statement of `exists_isRadical`
 
-~~~lean
-theorem stixStep : StixIndexTheorem := by
-~~~
+In this directory, [Index.HilbertTame](HilbertTame.lean#L90) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Roquette.lean](Roquette.lean#L68) at line 68
+- $( \mathsf{ha} : \mathsf{IsCharacter} \thinspace a )$
 
-~~~lean
-theorem exists_rationalClass {n r : ℕ} (hn : n.Prime) {e} (he : IsWeilPairing (Y := Y) e)
-~~~
+The conclusion is
+
+$$
+\exists \alpha \ne 0 , \mathsf{IsRadical} \thinspace \psi \thinspace a \thinspace \alpha
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_isRadical
+    (ha : IsCharacter a) :
+    ∃ α ≠ 0, IsRadical ψ a α
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TameCharacters"]
+    m1["HilbertTame"]
+    m2["HilbertNinety"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Index.TameCharacters](TameCharacters.lean) · [Index.HilbertTame](HilbertTame.lean) · [CupProductNonvanishing.HilbertNinety](../../AbsoluteGrothendieckConjecture/SteinbergSymbols/CupProductNonvanishing/HilbertNinety.lean) · [Index.Main](Main.lean)
 
 ## Files here
 
@@ -83,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Index/Main](Main.lean) → [PadicSection/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

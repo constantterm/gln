@@ -16,17 +16,49 @@ One exit from this directory is [SenOperatorFamily](SenOperatorFamily.lean), imp
 
 [SenTheory/SenOperatorFamily](SenOperatorFamily.lean) → [GaussProlongation/UnitBall](../../Valuations/GaussProlongation/UnitBall.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SenOperatorFamily.lean](SenOperatorFamily.lean#L8) at line 8
+## Statement of `T2a_chi_mul`
 
-~~~lean
-def Iso (σ : Au l) : Prop := ∀ z, ‖σ z‖ = ‖z‖
-~~~
+In a related module on the import path, [Decompletion.CyclotomicKernel](../../PadicHodgeTheory/Decompletion/CyclotomicKernel.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L60) at line 60
+- $( \sigma \thinspace \tau : \mathsf{Au} \thinspace l )$
 
-~~~lean
-structure JD (ψ : Au l → PruferNode l 2 → ℂ_[l]) (A B : PruferGroup l →+ PruferGroup l) : Prop where
-~~~
+The conclusion is
+
+$$
+\mathsf{chi} \thinspace ( \sigma \cdot \tau ) = \mathsf{chi} \thinspace \sigma \cdot \mathsf{chi} \thinspace \tau
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem T2a_chi_mul
+    (σ τ : Au l) :
+    chi (σ * τ) = chi σ * chi τ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SenOperatorFamily"]
+    m1["CyclotomicKernel"]
+    m2["Defs"]
+    m3["UnitBall"]
+    m4["Variant"]
+    m5["Degree"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[SenTheory.SenOperatorFamily](SenOperatorFamily.lean) · [Decompletion.CyclotomicKernel](../../PadicHodgeTheory/Decompletion/CyclotomicKernel.lean) · [SenTheory.Defs](Defs.lean) · [GaussProlongation.UnitBall](../../Valuations/GaussProlongation/UnitBall.lean) · [AxSenTate.Variant](../../PadicHodgeTheory/AxSenTate/Variant.lean) · [CyclotomicTower.Degree](../../LocalFields/CyclotomicTower/Degree.lean)
 
 ## Files here
 
@@ -57,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RigidGeometry | 5 | [SenTheory/SenOperatorFamily](SenOperatorFamily.lean) → [LocalExpansion/Main](../../RigidGeometry/LocalExpansion/Main.lean) |
 | FundamentalGroups | 4 | [SenTheory/SenOperatorFamily](SenOperatorFamily.lean) → [SectionDatum/OrbitSums](../../FundamentalGroups/SectionDatum/OrbitSums.lean) |
 | ArtinSchreierPicard | 1 | [SenTheory/Extensions](Extensions.lean) → [ArtinSchreierPicard/Part01](../ArtinSchreierPicard/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

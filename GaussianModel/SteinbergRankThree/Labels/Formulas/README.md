@@ -16,17 +16,49 @@ One exit from this directory is [GenericFilter](GenericFilter.lean), imported by
 
 [Formulas/GenericFilter](GenericFilter.lean) → [Separation/GenericPeriods](../../Coordinates/Separation/GenericPeriods.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GenericFilter.lean](GenericFilter.lean#L78) at line 78
+## Statement of `onSpace_const`
 
-~~~lean
-theorem tendsto_generic_snd : Tendsto Prod.snd (generic (P × Q)) (generic Q) :=
-~~~
+In this directory, [Formulas.Basic](Basic.lean#L116) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L152) at line 152
+- $( X : K . \mathsf{Sub} \thinspace \kappa )$
 
-~~~lean
-theorem exists_swap [IsRich K] (a : IsSlow A) {g : Equiv.Perm Site} (s : S.Countable) (f : ∀ s ∈ S, g s = s) (ρ) (p : 0 < ε) :
-~~~
+The conclusion is
+
+$$
+( \mathsf{const} \thinspace P \thinspace X ) . \mathsf{onSpace} \thinspace R \thinspace \mu = X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem onSpace_const
+    (X : K.Sub κ) :
+    (const P X).onSpace R μ = X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SlowlyVaryingFamilies"]
+    m1["Basic"]
+    m2["SubfieldConstants"]
+    m3["Defs"]
+    m4["Main"]
+    m5["ThickJetFilter"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Formulas.SlowlyVaryingFamilies](SlowlyVaryingFamilies.lean) · [Formulas.Basic](Basic.lean) · [RichFields.SubfieldConstants](../../../MaassForms/RichFields/SubfieldConstants.lean) · [Leaves.Defs](../Leaves/Defs.lean) · [Formulas.Main](Main.lean) · [Approximate.ThickJetFilter](../Approximate/ThickJetFilter.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Approximate | 3 | [Formulas/Main](Main.lean) → [Approximate/LeafField](../Approximate/LeafField.lean) |
 | Leaves | 3 | [Formulas/AnalyticMatrices](AnalyticMatrices.lean) → [Leaves/FunctionalMatrices](../Leaves/FunctionalMatrices.lean) |
 | SteinbergForms | 1 | [Formulas/GenericFilter](GenericFilter.lean) → [Grid/EtaleCover](../../../SteinbergForms/Deformation/Grid/EtaleCover.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

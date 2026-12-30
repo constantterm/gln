@@ -16,17 +16,49 @@ One exit from this directory is [GlobalHypotheses](GlobalHypotheses.lean), impor
 
 [AutomorphyLifting/GlobalHypotheses](GlobalHypotheses.lean) → [AutomorphyLifting/CMCompositum](../../GaloisRepresentations/AutomorphyLifting/CMCompositum.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GlobalHypotheses.lean](GlobalHypotheses.lean#L14) at line 14
+## Statement of `Frame.mem_hat`
 
-~~~lean
-structure AutomorphyTheorems : Prop where
-~~~
+In a related module on the import path, [DefiniteUnitaryGroups.UnitaryGroupDefs](../../AutomorphicForms/DefiniteUnitaryGroups/UnitaryGroupDefs.lean#L1098) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AdelicHecke.lean](AdelicHecke.lean#L18) at line 18
+- $\lbrace x \rbrace$
 
-~~~lean
-structure AdConj where
-~~~
+The conclusion is
+
+$$
+x \in F . \mathsf{hat} \leftrightarrow \forall w , \mathsf{pr} \thinspace B \thinspace w \thinspace x \in F . O \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Frame.mem_hat
+    {x} :
+    x ∈ F.hat ↔ ∀ w, pr B w x ∈ F.O w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdelicHecke"]
+    m1["UnitaryGroupDefs"]
+    m2["Statement"]
+    m3["GaloisModel"]
+    m4["DoubleCosetCount"]
+    m5["SupercuspidalConjugation"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m1 --> m5
+```
+
+[AutomorphyLifting.AdelicHecke](AdelicHecke.lean) · [DefiniteUnitaryGroups.UnitaryGroupDefs](../../AutomorphicForms/DefiniteUnitaryGroups/UnitaryGroupDefs.lean) · [Congruences.Statement](../../HeckeAlgebras/Congruences/Statement.lean) · [AutomorphyLifting.GaloisModel](GaloisModel.lean) · [AutomorphyLifting.DoubleCosetCount](../../GaloisRepresentations/AutomorphyLifting/DoubleCosetCount.lean) · [DivisionAlgebraRepresentations.SupercuspidalConjugation](../../PadicGroups/DivisionAlgebraRepresentations/SupercuspidalConjugation.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FontaineMazur | 6 | [AutomorphyLifting/Polarised](Polarised.lean) → [FontaineMazur/OddRankTwo](../FontaineMazur/OddRankTwo.lean) |
 | AutomorphicForms | 2 | [AutomorphyLifting/AdelicHecke](AdelicHecke.lean) → [DefiniteUnitaryGroups/UnitaryGroupDefs](../../AutomorphicForms/DefiniteUnitaryGroups/UnitaryGroupDefs.lean) |
 | Assembly | 1 | [AutomorphyLifting/GlobalHypotheses](GlobalHypotheses.lean) → [GaloisComparison/Statement](../../Assembly/GaloisComparison/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

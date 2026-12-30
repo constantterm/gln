@@ -16,11 +16,50 @@ One exit from this directory is [Analytic](Analytic.lean), imported by [ThetaIma
 
 [ArchimedeanNorm/Analytic](Analytic.lean) → [ThetaCone/HalfPeriodsNoCommonZero](../../ThetaImage/ThetaCone/HalfPeriodsNoCommonZero.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Analytic.lean](Analytic.lean#L440) at line 440
+## Statement of `volume_periodDomain_one`
 
-~~~lean
-theorem lintegral_abs_det_le_lintegral_tsum_fiber {E : Type*} [NormedAddCommGroup E]
-~~~
+In this directory, [ArchimedeanNorm.Analytic](Analytic.lean#L359) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace \tau : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace g ) \thinspace ( \mathsf{Fin} \thinspace g ) \thinspace \mathbb{C} \rbrace$
+
+- $( h \tau : \mathsf{Siegel} \thinspace \tau )$
+
+The conclusion is
+
+$$
+\mathsf{volume} \thinspace ( \mathsf{periodDomain} \thinspace \tau \thinspace 1 ) = \mathsf{ENNReal} . \mathsf{ofReal} \thinspace ( \tau . \mathsf{map} \thinspace \mathsf{Complex} . \mathsf{im} ) . \mathsf{det}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem volume_periodDomain_one
+    {τ : Matrix (Fin g) (Fin g) ℂ}
+    (hτ : Siegel τ) :
+    volume (periodDomain τ 1) = ENNReal.ofReal (τ.map Complex.im).det
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ThetaStatements"]
+    m1["Analytic"]
+    m2["HalfPeriodsNoCommonZero"]
+    m3["Immersion"]
+    m4["ComplexCharacteristics"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[FaltingsThetaComparison.ThetaStatements](../ThetaStatements.lean) · [ArchimedeanNorm.Analytic](Analytic.lean) · [ThetaCone.HalfPeriodsNoCommonZero](../../ThetaImage/ThetaCone/HalfPeriodsNoCommonZero.lean) · [Torus.Immersion](../../ThetaImage/Torus/Immersion.lean) · [Transformation.ComplexCharacteristics](../../ThetaImage/Transformation/ComplexCharacteristics.lean)
 
 ## Files here
 
@@ -48,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ThetaImage | 3 | [ArchimedeanNorm/Analytic](Analytic.lean) → [ThetaCone/HalfPeriodsNoCommonZero](../../ThetaImage/ThetaCone/HalfPeriodsNoCommonZero.lean) |
 | Torus | 2 | [ArchimedeanNorm/Analytic](Analytic.lean) → [Torus/BiconeDimensionBound](../../Torus/BiconeDimensionBound.lean) |
 | Presentations | 1 | [ArchimedeanNorm/Analytic](Analytic.lean) → [Presentations/JacobianSingleValued](../Presentations/JacobianSingleValued.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

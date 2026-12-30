@@ -16,17 +16,53 @@ One exit from this directory is [Summability](Summability.lean), imported by [Ri
 
 [BoundedSeries/Summability](Summability.lean) → [PolarFunctions/ValueTransport](../PolarFunctions/ValueTransport.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Summability.lean](Summability.lean#L29) at line 29
+## Statement of `ev_add`
 
-~~~lean
-theorem summable_mul_pow_of_bounded {B : Type} [NormedField B] [CompleteSpace B] {g : ℕ → B} {C : ℝ} (hg : ∀ n, ‖g n‖ ≤ C) {z : B}
-~~~
+In this directory, [BoundedSeries.DivisionAtZero](DivisionAtZero.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EvaluationNonzero.lean](EvaluationNonzero.lean#L42) at line 42
+- $\lbrace f \thinspace g : \mathsf{PowerSeries} \thinspace B \rbrace$
 
-~~~lean
-theorem ev_ne_zero (hk1 : ∀ c : κ, c ≠ 0 → ‖algebraMap κ B c‖ = 1) (hz0 : z ≠ 0) {f : PowerSeries κ} (hf : f ≠ 0) :
-~~~
+- $( \mathsf{hf} : \mathsf{Bd} \thinspace f )$
+
+- $( \mathsf{hg} : \mathsf{Bd} \thinspace g )$
+
+The conclusion is
+
+$$
+\mathsf{ev} \thinspace z \thinspace ( f + g ) = \mathsf{ev} \thinspace z \thinspace f + \mathsf{ev} \thinspace z \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ev_add
+    {f g : PowerSeries B}
+    (hf : Bd f)
+    (hg : Bd g) :
+    ev z (f + g) = ev z f + ev z g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Summability"]
+    m1["DivisionAtZero"]
+    m2["InfiniteDivisibility"]
+    m3["LaurentShift"]
+    m4["OrderCancellation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[BoundedSeries.Summability](Summability.lean) · [BoundedSeries.DivisionAtZero](DivisionAtZero.lean) · [BoundedSeries.InfiniteDivisibility](InfiniteDivisibility.lean) · [LocalExpansion.LaurentShift](../LocalExpansion/LaurentShift.lean) · [BoundedSeries.OrderCancellation](OrderCancellation.lean)
 
 ## Files here
 
@@ -61,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PolarFunctions | 2 | [BoundedSeries/Summability](Summability.lean) → [PolarFunctions/ValueTransport](../PolarFunctions/ValueTransport.lean) |
 | DiscPoints | 1 | [BoundedSeries/EvaluationNonzero](EvaluationNonzero.lean) → [DiscPoints/ValueAtPoint](../DiscPoints/ValueAtPoint.lean) |
 | LocalFactorisation | 1 | [BoundedSeries/ProductBound](ProductBound.lean) → [LocalFactorisation/UnitsAwayFromPoint](../LocalFactorisation/UnitsAwayFromPoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [Hadamard](Hadamard.lean), imported by [Lattices
 
 [ShortRegion/Hadamard](Hadamard.lean) → [ShortVectors/LatticeVectorAnnihilator](../ShortVectors/LatticeVectorAnnihilator.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Hadamard.lean](Hadamard.lean#L145) at line 145
+## Statement of `gl_one_entry_ne_zero₃`
 
-~~~lean
-theorem ArtinGalois.FundamentalChainRealization.boundarySimplexLabelsNotSpanning_holds : ArtinGalois.FundamentalChainRealization.BoundarySimplexLabelsNotSpanning := by
-~~~
+In this directory, [ShortRegion.DeterminantBound](DeterminantBound.lean#L13) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EmptyRankOne.lean](EmptyRankOne.lean#L9) at line 9
+- $\lbrace L : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem shortEmpty1 : ShortEmpty1 := by
-~~~
+- $[ \mathsf{Field} \thinspace L ]$
+
+- $( g : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace 1 ) \thinspace L )$
+
+The conclusion is
+
+$$
+g . \mathsf{val} \thinspace 0 \thinspace 0 \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma gl_one_entry_ne_zero₃
+    {L : Type}
+    [Field L]
+    (g : GL (Fin 1) L) :
+    g.val 0 0 ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CutOff"]
+    m1["DeterminantBound"]
+    m2["MemLp"]
+    m3["ArithmeticGeometricMean"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ShortRegion.CutOff](CutOff.lean) · [ShortRegion.DeterminantBound](DeterminantBound.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [ShortRegion.ArithmeticGeometricMean](ArithmeticGeometricMean.lean)
 
 ## Files here
 
@@ -60,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Topology | 2 | [ShortRegion/EmptyRankOne](EmptyRankOne.lean) → [ChainIndependence/ShortVerticesNonSpanning](../../Topology/ChainIndependence/ShortVerticesNonSpanning.lean) |
 | BumpFunction | 1 | [ShortRegion/ArithmeticGeometricMean](ArithmeticGeometricMean.lean) → [BumpFunction/TriangularForm](../BumpFunction/TriangularForm.lean) |
 | ShortVectors | 1 | [ShortRegion/Hadamard](Hadamard.lean) → [ShortVectors/LatticeVectorAnnihilator](../ShortVectors/LatticeVectorAnnihilator.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

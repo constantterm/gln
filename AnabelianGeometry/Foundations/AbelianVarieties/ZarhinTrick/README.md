@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Implica
 
 [ZarhinTrick/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `e_eInv`
 
-~~~lean
-theorem zKa_of (hZKm : ZKm) (hTlE : ExistsTorsionBasisWithWeilPairing) (hGs : AutomorphismMatrixIsSimilitude) (hHn : AdjointClosedUnderOperations) (hTk : ExistsTransposeMulEqNegOne) (hTk2 : ZarhinTrickS…
-~~~
+In this directory, [ZarhinTrick.BlockRanges](BlockRanges.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InclusionsAndProjections.lean](InclusionsAndProjections.lean#L70) at line 70
+- $( z : ( \mathsf{Fin} \thinspace 4 \to n \to F ) \times ( \mathsf{Fin} \thinspace 4 \to n \to F ) )$
 
-~~~lean
-theorem hasMatrix_squareInclusion (ι : (n → ℚ_[l]) →+ ThetaQuotientGroup T) (b : Bool) :
-~~~
+The conclusion is
+
+$$
+\mathsf{eF} \thinspace ( \mathsf{eInv} \thinspace z ) = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem e_eInv
+    (z : (Fin 4 → n → F) × (Fin 4 → n → F)) :
+    eF (eInv z) = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EightfoldBlocks"]
+    m1["BlockRanges"]
+    m2["Main"]
+    m3["Part07"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ZarhinTrick.EightfoldBlocks](EightfoldBlocks.lean) · [ZarhinTrick.BlockRanges](BlockRanges.lean) · [ZarhinTrick.Main](Main.lean) · [Implications.Part07](../../Assembly/Implications/Part07.lean)
 
 ## Files here
 
@@ -55,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 2 | [ZarhinTrick/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

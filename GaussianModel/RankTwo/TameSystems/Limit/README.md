@@ -16,17 +16,49 @@ One exit from this directory is [UniformlyTameTerms](UniformlyTameTerms.lean), i
 
 [Limit/UniformlyTameTerms](UniformlyTameTerms.lean) → [LosTheorem/SubsheafTerms](../../HybridCorrelationCriterion/EigenvalueCorrelation/LosTheorem/SubsheafTerms.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UniformlyTameTerms.lean](UniformlyTameTerms.lean#L173) at line 173
+## Statement of `Converges.tame`
 
-~~~lean
-theorem NormLe.exists_tame_terms (x : 𝓕.NormLe (fun n => sys (N n) (A n)) b) (p : 0 < b) :
-~~~
+In this directory, [Limit.ClassConvergence](ClassConvergence.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClassConvergence.lean](ClassConvergence.lean#L119) at line 119
+- $( x : S . \mathsf{Converges} \thinspace X )$
 
-~~~lean
-theorem Converges.tendsto_dot (x : 𝓕.Converges X) (y : 𝓕.Converges Y) :
-~~~
+The conclusion is
+
+$$
+S . \mathsf{Tame} \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Converges.tame
+    (x : S.Converges X) :
+    S.Tame X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["ClassConvergence"]
+    m2["UniformConvergence"]
+    m3["Volumes"]
+    m4["UniformlyTameTerms"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Limit.Defs](Defs.lean) · [Limit.ClassConvergence](ClassConvergence.lean) · [Limit.UniformConvergence](UniformConvergence.lean) · [Limits.Volumes](../../../MaassForms/Variety/Axiomatic/Limits/Volumes.lean) · [Limit.UniformlyTameTerms](UniformlyTameTerms.lean) · [Multipliers.Main](../../Multipliers/Main.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Descent | 5 | [Limit/ClassConvergence](ClassConvergence.lean) → [Classes/Projection](../../Descent/Classes/Projection.lean) |
 | Algebraicity | 2 | [Limit/ClassConvergence](ClassConvergence.lean) → [Gauss/TruncatedHeightBound](../../Algebraicity/Gauss/TruncatedHeightBound.lean) |
 | HybridCorrelationCriterion | 2 | [Limit/UniformlyTameTerms](UniformlyTameTerms.lean) → [LosTheorem/SubsheafTerms](../../HybridCorrelationCriterion/EigenvalueCorrelation/LosTheorem/SubsheafTerms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

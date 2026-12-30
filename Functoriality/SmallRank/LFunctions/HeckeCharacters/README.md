@@ -16,17 +16,49 @@ One exit from this directory is [EpsilonStability](EpsilonStability.lean), impor
 
 [HeckeCharacters/EpsilonStability](EpsilonStability.lean) → [LocalFactors/DeligneConstants](../../../../Reciprocity/LocalLanglands/LocalFactors/DeligneConstants.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EpsilonStability.lean](EpsilonStability.lean#L418) at line 418
+## Statement of `conductor_eq_zero_iff_unramifiedAt`
 
-~~~lean
-theorem L_stab {σ : x.W →* Mat n ℂ} (h : Smooth σ) : ∀ᶠ N : ℕ in atTop, ∀ α : x.Kˣ →* ℂˣ, Continuous α → N ≤ cond x α →
-~~~
+In this directory, [HeckeCharacters.UnitaryCharacters](UnitaryCharacters.lean#L41) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L9) at line 9
+- $\lbrace v \rbrace$
 
-~~~lean
-theorem exists_JF_rankOne (K : SymmetricPowerDeduction.TotallyRealSubfield) (π π' : AutomorphicRepresentationsGL.Cusp K.K (Fin 1)) : ∃ P Pd ε, AutomorphicRepresentationsGL.AreRankinSelbergLocalFactors π…
-~~~
+The conclusion is
+
+$$
+\mathsf{cond} \thinspace ( \mathsf{ptV} \thinspace k \thinspace v ) \thinspace ( \mathsf{lc} \thinspace \omega \thinspace v ) = 0 \leftrightarrow \mathsf{UnrAt} \thinspace \omega \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma conductor_eq_zero_iff_unramifiedAt
+    {v} :
+    cond (ptV k v) (lc ω v) = 0 ↔ UnrAt ω v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ThetaIntegral"]
+    m1["UnitaryCharacters"]
+    m2["Lemmas"]
+    m3["Defs"]
+    m4["FunctionalEquation"]
+    m5["StabilityStatements"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[HeckeCharacters.ThetaIntegral](ThetaIntegral.lean) · [HeckeCharacters.UnitaryCharacters](UnitaryCharacters.lean) · [RankOne.Lemmas](../../AutomorphicForms/RankOne/Lemmas.lean) · [RankOne.Defs](../../AutomorphicForms/RankOne/Defs.lean) · [HeckeCharacters.FunctionalEquation](FunctionalEquation.lean) · [GodementJacquet.StabilityStatements](../GodementJacquet/StabilityStatements.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinConjecture | 1 | [HeckeCharacters/EpsilonStability](EpsilonStability.lean) → [EpsilonStability/Irreducible](../../../../ArtinConjecture/GaloisFields/LFunctions/EpsilonStability/Irreducible.lean) |
 | EllipticCurves | 1 | [HeckeCharacters/Main](Main.lean) → [Conductor/CasselmanNewVector](../../EllipticCurves/Conductor/CasselmanNewVector.lean) |
 | GodementJacquet | 1 | [HeckeCharacters/UnitaryCharacters](UnitaryCharacters.lean) → [GodementJacquet/StabilityStatements](../GodementJacquet/StabilityStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

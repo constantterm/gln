@@ -16,17 +16,52 @@ One exit from this directory is [IwahoriTestFunctions](IwahoriTestFunctions.lean
 
 [CharacterTraces/IwahoriTestFunctions](IwahoriTestFunctions.lean) → [UnitaryGroups/DefiniteGroup](../../Assembly/UnitaryGroups/DefiniteGroup.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IwahoriTestFunctions.lean](IwahoriTestFunctions.lean#L1835) at line 1835
+## Statement of `perm_lt`
 
-~~~lean
-theorem iND : CharacterIndependencePositivity := fun hO _ E _ N _ => ⟨fun S ι _ z σ g h i₀ => IndicatorTracePositivity.many hO S z σ g h i₀, fun u => ⟨IndicatorTracePositivity.fk u N,
-~~~
+In this directory, [CharacterTraces.IwahoriTestFunctions](IwahoriTestFunctions.lean#L1314) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IndicatorTraces.lean](IndicatorTraces.lean#L390) at line 390
+- $\lbrace \sigma : \mathsf{Equiv} . \mathsf{Perm} \thinspace ( \mathsf{Fin} \thinspace n ) \rbrace$
 
-~~~lean
-theorem exp_pos {ι : Type} (s : Finset ι) (r : ι → ℝ) (Z : ι → Multiset ℂ) (h : ∀ i ∈ s, 0 ≤ r i ∧ 0 ∉ Z i)
-~~~
+- $( h : \sigma \ne 1 )$
+
+The conclusion is
+
+$$
+\exists i , i \lt \sigma \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem perm_lt
+    {σ : Equiv.Perm (Fin n)}
+    (h : σ ≠ 1) :
+    ∃ i, i < σ i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IndicatorTraces"]
+    m1["IwahoriTestFunctions"]
+    m2["MemLp"]
+    m3["QuotientIntegral"]
+    m4["DefiniteGroup"]
+    m5["LevelFixedVector"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CharacterTraces.IndicatorTraces](IndicatorTraces.lean) · [CharacterTraces.IwahoriTestFunctions](IwahoriTestFunctions.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [LocalRankinSelberg.QuotientIntegral](../../LFunctions/LocalRankinSelberg/QuotientIntegral.lean) · [UnitaryGroups.DefiniteGroup](../../Assembly/UnitaryGroups/DefiniteGroup.lean) · [DefiniteUnitary.LevelFixedVector](../../../../Reciprocity/RegularWeight/AutomorphicForms/DefiniteUnitary/LevelFixedVector.lean)
 
 ## Files here
 
@@ -57,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Reciprocity | 3 | [CharacterTraces/IwahoriTestFunctions](IwahoriTestFunctions.lean) → [DefiniteUnitary/LevelFixedVector](../../../../Reciprocity/RegularWeight/AutomorphicForms/DefiniteUnitary/LevelFixedVector.lean) |
 | Assembly | 1 | [CharacterTraces/IwahoriTestFunctions](IwahoriTestFunctions.lean) → [UnitaryGroups/DefiniteGroup](../../Assembly/UnitaryGroups/DefiniteGroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

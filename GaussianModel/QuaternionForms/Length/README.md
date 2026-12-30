@@ -16,17 +16,52 @@ One exit from this directory is [Defs](Defs.lean), imported by [QuaternionForms/
 
 [Length/Defs](Defs.lean) → [Statement/Discs](../Statement/Discs.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L125) at line 125
+## Statement of `le_v`
 
-~~~lean
-theorem img_mul (a : Matrix ι κ A) (b : Matrix κ μ A) : Mx.img (a * b) = (Mx.img b).map (lin a) := by rw [Mx.img, lin_mul, LinearMap.range_comp]; rfl
-~~~
+In this directory, [Length.Defs](Defs.lean#L109) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaugeConstruction.lean](GaugeConstruction.lean#L247) at line 247
+- $\lbrace t : \mathsf{EReal} \rbrace$
 
-~~~lean
-theorem real_map_add_ker (f : M →ₗ[Λ] N) (X : Submodule Λ M) (fin : G X ⊥ ≠ ∞ := by finiteness) :
-~~~
+- $\lbrace a : \mathsf{Matrix} \thinspace \iota \thinspace \kappa \thinspace E \rbrace$
+
+The conclusion is
+
+$$
+t \le \mathsf{Mx} . v \thinspace a \leftrightarrow \forall i \thinspace j , t \le v \thinspace ( a \thinspace i \thinspace j )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_v
+    {t : EReal}
+    {a : Matrix ι κ E} :
+    t ≤ Mx.v a ↔ ∀ i j, t ≤ v (a i j)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaugeConstruction"]
+    m1["Defs"]
+    m2["ValuedField"]
+    m3["RightIdeal"]
+    m4["Basic"]
+    m5["Columns"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Length.GaugeConstruction](GaugeConstruction.lean) · [Length.Defs](Defs.lean) · [Foundations.ValuedField](../Foundations/ValuedField.lean) · [Rings.RightIdeal](../Rings/RightIdeal.lean) · [Packing.Basic](Packing/Basic.lean) · [Rank.Columns](Rank/Columns.lean)
 
 ## Subdirectories
 
@@ -70,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Arakelov | 8 | [Packing/Main](Packing/Main.lean) → [InfinitePlaces/GenericRanks](../../Arakelov/InfinitePlaces/GenericRanks.lean) |
 | Disc | 8 | [Length/Theorems](Theorems.lean) → [Disc/Defs](../Disc/Defs.lean) |
 | TheoremOfTheSquare | 4 | [Length/Defs](Defs.lean) → [PowerSeries/CommutingFamily](../TheoremOfTheSquare/PowerSeries/CommutingFamily.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

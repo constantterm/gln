@@ -16,17 +16,42 @@ One exit from this directory is [Uniformisation](Uniformisation.lean), imported 
 
 [Elliptic/Uniformisation](Uniformisation.lean) → [Hecke/Isogeny](../Modular/Hecke/Isogeny.lean) → … 5 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [Uniformisation.lean](Uniformisation.lean#L259) at line 259
+## Statement of `point_eq_zero_iff`
 
-~~~lean
-@[simp] theorem weierstrassCurve_Δ : (weierstrassCurve τ).Δ = discriminant τ := by
-~~~
+In this directory, [Elliptic.Uniformisation](Uniformisation.lean#L105) gives the following theorem. Section variables and instances remain in scope.
 
-From [WeierstrassFunction.lean](WeierstrassFunction.lean#L107) at line 107
+The conclusion is
 
-~~~lean
-theorem weierstrassP_mul (z : ℂ) : ℘[L'] (c * z) = ℘[L] z / c ^ 2 := by
-~~~
+$$
+h . \mathsf{point} \thinspace z = 0 \leftrightarrow z \in L . \mathsf{lattice}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem point_eq_zero_iff :
+    h.point z = 0 ↔ z ∈ L.lattice
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeierstrassFunction"]
+    m1["Uniformisation"]
+    m2["LemmasPart03"]
+    m3["Isogeny"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Elliptic.WeierstrassFunction](WeierstrassFunction.lean) · [Elliptic.Uniformisation](Uniformisation.lean) · [Compatibility02.LemmasPart03](../Compatibility02/LemmasPart03.lean) · [Hecke.Isogeny](../Modular/Hecke/Isogeny.lean)
 
 ## Files here
 
@@ -52,5 +77,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Modular | 1 | [Elliptic/Uniformisation](Uniformisation.lean) → [Hecke/Isogeny](../Modular/Hecke/Isogeny.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

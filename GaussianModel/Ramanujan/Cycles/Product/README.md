@@ -16,17 +16,44 @@ One exit from this directory is [SheafPullback](SheafPullback.lean), imported by
 
 [Product/SheafPullback](SheafPullback.lean) → [Chow/Degree](../../../ArthurParameters/Chow/Degree.lean) → … 6 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SheafPullback.lean](SheafPullback.lean#L122) at line 122
+## Statement of `isMax_prod`
 
-~~~lean
-theorem like_tor_right (i : ℕ) : Like .univ (((Map.id X).prodMap f').tor (V.box V') i) (V.box (f'.tor V' i)) := by
-~~~
+In this directory, [Product.Subvarieties](Subvarieties.lean#L39) gives the following theorem. Section variables and instances remain in scope.
 
-From [Subvarieties.lean](Subvarieties.lean#L41) at line 41
+The conclusion is
 
-~~~lean
-theorem prod_pt (h : IsMax z) : ((X.fst Y).pt z).prod ((X.snd Y).pt z) = z := by
-~~~
+$$
+\mathsf{IsMax} \thinspace ( x . \mathsf{prod} \thinspace y ) \leftrightarrow \mathsf{IsMax} \thinspace x \land \mathsf{IsMax} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isMax_prod :
+    IsMax (x.prod y) ↔ IsMax x ∧ IsMax y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Constructions"]
+    m1["Subvarieties"]
+    m2["ClosedPoints"]
+    m3["ExternalProduct"]
+    m4["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Dimension.Constructions](../../Variety/Dimension/Constructions.lean) · [Product.Subvarieties](Subvarieties.lean) · [Dimension.ClosedPoints](../../Variety/Dimension/ClosedPoints.lean) · [Product.ExternalProduct](ExternalProduct.lean) · [Chow.Defs](../../../ArthurParameters/Chow/Defs.lean)
 
 ## Files here
 
@@ -57,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ArthurParameters | 2 | [Product/SheafPullback](SheafPullback.lean) → [Chow/Degree](../../../ArthurParameters/Chow/Degree.lean) |
 | HodgeSign | 1 | [Product/ExternalProduct](ExternalProduct.lean) → [HodgeSign/Product](../../HodgeSign/Product.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

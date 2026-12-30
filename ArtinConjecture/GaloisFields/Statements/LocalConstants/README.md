@@ -16,17 +16,49 @@ One exit from this directory is [InducedCharacterStatements](InducedCharacterSta
 
 [LocalConstants/InducedCharacterStatements](InducedCharacterStatements.lean) → [AutomorphicFamilies/WeilTraceSum](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/WeilTraceSum.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InducedCharacterStatements.lean](InducedCharacterStatements.lean#L7) at line 7
+## Statement of `nrm_add`
 
-~~~lean
-def InductionLemmaOfLocalConstants : Prop := DeligneLocalConstants.Loc → Main → Base → Ops → MackeyF → FunGam → FunSum → ParameterEqOfGammaFactorEq → IndChar → L2c → InducibleCompositumStep
-~~~
+In a related module on the import path, [InducedConductors.TwistsSumsInductions](../../LocalFields/InducedConductors/TwistsSumsInductions.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Propositions.lean](Propositions.lean#L9) at line 9
+- $( a \thinspace b : \mathbb{C} )$
 
-~~~lean
-def DictionaryClaim : Prop := WeakTransferIffDataEq
-~~~
+The conclusion is
+
+$$
+( \mathsf{nrm} \thinspace ( a + b ) : x . W \to \mathbb{C} ) = \mathsf{nrm} \thinspace a \cdot \mathsf{nrm} \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nrm_add
+    (a b : ℂ) :
+    (nrm (a + b) : x.W → ℂ) = nrm a * nrm b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NodesWithLocalConstants"]
+    m1["TwistsSumsInductions"]
+    m2["Consistency"]
+    m3["ParameterComparison"]
+    m4["MainTheoremsReduction"]
+    m5["BrauerOrthogonality"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[LocalConstants.NodesWithLocalConstants](NodesWithLocalConstants.lean) · [InducedConductors.TwistsSumsInductions](../../LocalFields/InducedConductors/TwistsSumsInductions.lean) · [LocalLanglands.Consistency](../../../../Functoriality/Statements/Statements/LocalLanglands/Consistency.lean) · [BaseChange.ParameterComparison](../BaseChange/ParameterComparison.lean) · [ConverseTheorem.MainTheoremsReduction](../ConverseTheorem/MainTheoremsReduction.lean) · [LocalConstants.BrauerOrthogonality](BrauerOrthogonality.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunctions | 31 | [LocalConstants/NodesWithLocalConstants](NodesWithLocalConstants.lean) → [ArtinDedekind/Main](../../LFunctions/ArtinDedekind/Main.lean) |
 | ConditionalStatements | 16 | [LocalConstants/InducedCharacterStatements](InducedCharacterStatements.lean) → [ConditionalStatements/LocalTheory](../ConditionalStatements/LocalTheory.lean) |
 | Assembly | 9 | [LocalConstants/Propositions](Propositions.lean) → [BaseChange/DegreeOneTowers](../../Assembly/BaseChange/DegreeOneTowers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

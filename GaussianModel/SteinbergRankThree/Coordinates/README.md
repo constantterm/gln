@@ -16,17 +16,49 @@ One exit from this directory is [Algebraic/GroundField](Algebraic/GroundField.le
 
 [Algebraic/GroundField](Algebraic/GroundField.lean) → [Frames/Main](../Frames/Main.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Algebraic/GroundField.lean](Algebraic/GroundField.lean#L25) at line 25
+## Statement of `ofShift_add`
 
-~~~lean
-theorem presents (S : Surface 𝔊.K 𝔾 Lam.Point) (f : Lam.frames 𝔊.K ⊆ S.frames) : Presents S :=
-~~~
+In this directory, [Coordinates.Laminations](Laminations.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Algebraic/FaithfulAction.lean](Algebraic/FaithfulAction.lean#L36) at line 36
+- $( d \thinspace e : D )$
 
-~~~lean
-theorem Presents.exists_act_ne {g : G} (n : g ≠ 1) :
-~~~
+The conclusion is
+
+$$
+\mathsf{ofShift} \thinspace ( d + e ) = \mathsf{ofShift} \thinspace d \cdot \mathsf{ofShift} \thinspace e
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ofShift_add
+    (d e : D) :
+    ofShift (d + e) = ofShift d * ofShift e
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Interpolation.Defs"]
+    m1["Laminations"]
+    m2["Labels.Defs"]
+    m3["Functions"]
+    m4["GenericPeriods"]
+    m5["IsolatingFunctions"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Interpolation.Defs](Interpolation/Defs.lean) · [Coordinates.Laminations](Laminations.lean) · [Labels.Defs](../Labels/Defs.lean) · [PadicHalfSpace.Functions](../PadicHalfSpace/Functions.lean) · [Separation.GenericPeriods](Separation/GenericPeriods.lean) · [Theta.IsolatingFunctions](Algebraic/Theta/IsolatingFunctions.lean)
 
 ## Subdirectories
 
@@ -74,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Generation | 3 | [Algebraic/FaithfulAction](Algebraic/FaithfulAction.lean) → [Generation/Main](../Generation/Main.lean) |
 | Shimura | 3 | [CoordinateFunctions/Main](Algebraic/CoordinateFunctions/Main.lean) → [Shimura/ShimuraReciprocity](../Shimura/ShimuraReciprocity.lean) |
 | Lamination | 1 | [Coordinates/Laminations](Laminations.lean) → [Lamination/Space](../Lamination/Space.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

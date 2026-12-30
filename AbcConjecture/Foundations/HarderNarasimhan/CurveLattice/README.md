@@ -16,17 +16,48 @@ One exit from this directory is [LatticeOperations](LatticeOperations.lean), imp
 
 [CurveLattice/LatticeOperations](LatticeOperations.lean) → [HarderNarasimhan/LatticeCompleteness](../LatticeCompleteness.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LatticeOperations.lean](LatticeOperations.lean#L138) at line 138
+## Statement of `val_ev`
 
-~~~lean
-theorem exists_isLUB (S : Set (Cv Λ M)) : ∃ b, IsLUB S b := by
-~~~
+In this directory, [CurveLattice.GenericPoint](GenericPoint.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenericPoint.lean](GenericPoint.lean#L110) at line 110
+- $( x : \mathsf{Cv} \thinspace \Lambda \thinspace M )$
 
-~~~lean
-theorem exists_generic {g : OnePoint K → M.Sub Unit}
-~~~
+- $( s : \mathsf{OnePoint} \thinspace K )$
+
+The conclusion is
+
+$$
+\mathsf{val} \thinspace ( x . 1 \thinspace s ) = x . \mathsf{rk}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem val_ev
+    (x : Cv Λ M)
+    (s : OnePoint K) :
+    val (x.1 s) = x.rk
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Inequalities"]
+    m1["GenericPoint"]
+    m2["LatticeOfCurves"]
+    m3["LatticeOperations"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ValuedLattices.Inequalities](../../Preliminaries/ValuedLattices/Inequalities.lean) · [CurveLattice.GenericPoint](GenericPoint.lean) · [HarderNarasimhan.LatticeOfCurves](../LatticeOfCurves.lean) · [CurveLattice.LatticeOperations](LatticeOperations.lean)
 
 ## Files here
 
@@ -53,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LatticeCompleteness.lean | 1 | [CurveLattice/LatticeOperations](LatticeOperations.lean) → [HarderNarasimhan/LatticeCompleteness](../LatticeCompleteness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

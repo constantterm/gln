@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [Blocks/Main](Main.lean) → [BlocksAndHolonomy/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `mem_cap_iff`
 
-~~~lean
-theorem blockAssembly_holds : BlockAssembly p := by
-~~~
+In this directory, [Blocks.Subquotients](Subquotients.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Properties.lean](Properties.lean#L27) at line 27
+- $\lbrace \mathsf{La} : \mathsf{Submodule} \thinspace k \thinspace V \rbrace$
 
-~~~lean
-theorem nicePlane_block_properties (hOM : TwistsAndConjugatesExist) (hOCC : SubquotientProperties) (hPU : SubquotientTransport) (hD : SimpleFactorDescent) (hLB : GenericPointBlockLemma)
-~~~
+- $\lbrace W : \mathsf{Submodule} \thinspace K \thinspace V \rbrace$
+
+- $\lbrace v : V \rbrace$
+
+The conclusion is
+
+$$
+v \in \mathsf{cap} \thinspace \mathsf{La} \thinspace W \leftrightarrow v \in \mathsf{La} \land v \in W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_cap_iff
+    {La : Submodule k V}
+    {W : Submodule K V}
+    {v : V} :
+    v ∈ cap La W ↔ v ∈ La ∧ v ∈ W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DifferentialModuleDefs"]
+    m1["Subquotients"]
+    m2["SemilinearSymmetries"]
+    m3["FieldAutomorphisms"]
+    m4["LinkOrbits"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[BlocksAndHolonomy.DifferentialModuleDefs](../DifferentialModuleDefs.lean) · [Blocks.Subquotients](Subquotients.lean) · [Blocks.SemilinearSymmetries](SemilinearSymmetries.lean) · [Blocks.FieldAutomorphisms](FieldAutomorphisms.lean) · [BlockHolonomy.LinkOrbits](../BlockHolonomy/LinkOrbits.lean)
 
 ## Files here
 
@@ -58,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Blocks/Main](Main.lean) → [BlocksAndHolonomy/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

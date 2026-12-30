@@ -16,17 +16,47 @@ One exit from this directory is [Bound/Estimate](Bound/Estimate.lean), imported 
 
 [Bound/Estimate](Bound/Estimate.lean) → [Slices/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Bound/Estimate.lean](Bound/Estimate.lean#L141) at line 141
+## Statement of `exists_not`
 
-~~~lean
-theorem bounded_of_mem (h : P ∈ Submodule.span ℝ {P | C.IsHilbert P}) : Bounded P T t G := by
-~~~
+In this directory, [Local.GradedPrimes](GradedPrimes.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FineSliceRelations.lean](FineSliceRelations.lean#L117) at line 117
+- $( d )$
 
-~~~lean
-theorem exists_stage {B : Set (MvPolynomial C.Net ℝ)} (ne : B.Nonempty)
-~~~
+The conclusion is
+
+$$
+\exists s \in C . \mathsf{sec} \thinspace ( C . \mathsf{line} \thinspace d ) , \neg Z \thinspace d \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_not
+    (d) :
+    ∃ s ∈ C.sec (C.line d), ¬Z d s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["GradedPrimes"]
+    m2["FineSliceRelations"]
+    m3["GridDerivatives"]
+    m4["Estimate"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Local.Defs](Defs.lean) · [Local.GradedPrimes](GradedPrimes.lean) · [Local.FineSliceRelations](FineSliceRelations.lean) · [Bound.GridDerivatives](Bound/GridDerivatives.lean) · [Bound.Estimate](Bound/Estimate.lean)
 
 ## Subdirectories
 
@@ -69,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Bound/Estimate](Bound/Estimate.lean) → [Slices/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

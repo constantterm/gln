@@ -16,17 +16,48 @@ One exit from this directory is [ProjPresentation](ProjPresentation.lean), impor
 
 [ProjectiveSpace/ProjPresentation](ProjPresentation.lean) → [LineBundles/JacobianExistenceOfFiniteBySections](../../Theorems/AbelianVarieties/LineBundles/JacobianExistenceOfFiniteBySections.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ProjPresentation.lean](ProjPresentation.lean#L74) at line 74
+## Statement of `Twist.mem_negSupp`
 
-~~~lean
-theorem pointOfProjZero_preimage_basicOpen :
-~~~
+In this directory, [ProjectiveSpace.CechTwist](CechTwist.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwistingSheaf.lean](TwistingSheaf.lean#L585) at line 585
+- $\lbrace a : \mathsf{Twist} . \mathsf{MonExp} \thinspace n \rbrace$
 
-~~~lean
-@[simp] theorem twistGradeEquiv_apply_val (π : X ⟶ Spec (.of A)) {d : ℤ} (hd : 0 ≤ d) (f : twistGrade φ π d) :
-~~~
+- $\lbrace j : \mathsf{Fin} \thinspace ( n + 1 ) \rbrace$
+
+The conclusion is
+
+$$
+j \in \mathsf{Twist} . \mathsf{negSupp} \thinspace n \thinspace a \leftrightarrow a \thinspace j \lt 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Twist.mem_negSupp
+    {a : Twist.MonExp n}
+    {j : Fin (n + 1)} :
+    j ∈ Twist.negSupp n a ↔ a j < 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CechTwist"]
+    m1["CechGradedModule"]
+    m2["StructureSheafProjective"]
+    m3["CohomologyOfSaturatedMap"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[ProjectiveSpace.CechTwist](CechTwist.lean) · [ProjectiveSpace.CechGradedModule](CechGradedModule.lean) · [CechFiniteness.StructureSheafProjective](../../Theorems/Schemes/CechFiniteness/StructureSheafProjective.lean) · [ProjectiveSpaceCech.CohomologyOfSaturatedMap](../../Theorems/Schemes/ProjectiveSpaceCech/CohomologyOfSaturatedMap.lean)
 
 ## Files here
 
@@ -65,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Proofs | 2 | [ProjectiveSpace/Basic](Basic.lean) → [Schemes/ProjectiveImmersionFiniteFree](../../Proofs/Schemes/ProjectiveImmersionFiniteFree.lean) |
 | Results | 2 | [ProjectiveSpace/TwistingSheaf](TwistingSheaf.lean) → [AbelianVarieties/FiniteOverProjectiveSpace](../../../../Results/AllFields/AbelianVarieties/FiniteOverProjectiveSpace.lean) |
 | AbelianSchemes | 1 | [ProjectiveSpace/ProjPresentation](ProjPresentation.lean) → [AbelianSchemes/PolarisedAbelianScheme](../AbelianSchemes/PolarisedAbelianScheme.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

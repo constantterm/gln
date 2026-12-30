@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [HybridCorrelatio
 
 [Stepanov/Main](Main.lean) → [EigenvalueCorrelation/Correlation](../../HybridCorrelationCriterion/EigenvalueCorrelation/Correlation.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `chain_succ`
 
-~~~lean
-instance residues {L : Lin} [World L] [Sheaves L] [Places L] [HasCopies L] {Θ : Integers.Theta L} (Q : Square Θ) [Q.Crossings] [Q.Taylor] :
-~~~
+In this directory, [Stepanov.AuxiliaryPolynomials](AuxiliaryPolynomials.lean#L82) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ResidueFields/BoundedDensity.lean](ResidueFields/BoundedDensity.lean#L86) at line 86
+- $( U \thinspace i )$
 
-~~~lean
-theorem exists_share (ℓ) (e : 0 < ε) : ∃ a > 0, ∀ᶠ σ in atTop, ∀ t (S : Set (PrimePlace L)),
-~~~
+The conclusion is
+
+$$
+s . \mathsf{chain} \thinspace U \thinspace ( i + 1 ) \le s . \mathsf{chain} \thinspace U \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem chain_succ
+    (U i) :
+    s.chain U (i + 1) ≤ s.chain U i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BoxCovering"]
+    m1["AuxiliaryPolynomials"]
+    m2["LiouvilleInequality"]
+    m3["SectionsTaylorTests"]
+    m4["ZerosAndPoles"]
+    m5["FlagValues"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Stepanov.BoxCovering](BoxCovering.lean) · [Stepanov.AuxiliaryPolynomials](AuxiliaryPolynomials.lean) · [FarImages.LiouvilleInequality](../../Square/FarImages/LiouvilleInequality.lean) · [FarImages.SectionsTaylorTests](../../Square/FarImages/SectionsTaylorTests.lean) · [Stepanov.ZerosAndPoles](ZerosAndPoles.lean) · [Stepanov.FlagValues](FlagValues.lean)
 
 ## Subdirectories
 
@@ -72,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 4 | [ResidueFields/PositiveUltrafilters](ResidueFields/PositiveUltrafilters.lean) → [Assembly/BaseFields](../Assembly/BaseFields.lean) |
 | SignComparison | 2 | [Stepanov/Main](Main.lean) → [AlgebraicClasses/NonOrthogonality](../../SignComparison/AlgebraicClasses/NonOrthogonality.lean) |
 | HybridCorrelationCriterion | 1 | [Stepanov/Main](Main.lean) → [EigenvalueCorrelation/Correlation](../../HybridCorrelationCriterion/EigenvalueCorrelation/Correlation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

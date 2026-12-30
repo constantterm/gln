@@ -16,17 +16,47 @@ One exit from this directory is [Ground](Ground.lean), imported by [MovingFamily
 
 [JetTransfer/Ground](Ground.lean) → [Family/Main](../DeRham/MovingFamily/Family/Main.lean) → [DeRham/Main](../DeRham/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Ground.lean](Ground.lean#L64) at line 64
+## Statement of `dependence_anti`
 
-~~~lean
-theorem exists_exactGround {κ : Type} [Countable κ] (F : κ → Type) [∀ k, Field (F k)] [∀ k, NumberField (F k)] [∀ k, IsGalois ℚ (F k)]
-~~~
+In this directory, [JetTransfer.Basic](Basic.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExactContact/Different.lean](ExactContact/Different.lean#L184) at line 184
+- $( \mathsf{le} : \forall \gamma \in s , U \thinspace \gamma \le V \thinspace \gamma )$
 
-~~~lean
-theorem differentExponent_eq {ℓ : ℕ} (prime : ℓ.Prime) (mem : 𝔩 ∈ primeSupport (ℓ : 𝓞 F)) :
-~~~
+The conclusion is
+
+$$
+\mathsf{dependence} \thinspace s \thinspace V \le \mathsf{dependence} \thinspace s \thinspace U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dependence_anti
+    (le : ∀ γ ∈ s, U γ ≤ V γ) :
+    dependence s V ≤ dependence s U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Basic"]
+    m2["ContactOrder"]
+    m3["FamilyGeneratesFibres"]
+    m4["Colength"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[JetTransfer.Defs](Defs.lean) · [JetTransfer.Basic](Basic.lean) · [JetTransfer.ContactOrder](ContactOrder.lean) · [JetTransfer.FamilyGeneratesFibres](FamilyGeneratesFibres.lean) · [Loss.Colength](../DeRham/Loss/Colength.lean)
 
 ## Subdirectories
 
@@ -72,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeRham | 8 | [JetTransfer/Ground](Ground.lean) → [Family/Main](../DeRham/MovingFamily/Family/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

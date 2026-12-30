@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [SliceLevel/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `kap_cases`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.L9.referenceLevelBoundOfUnimodular_holds : ArtinGalois.AutomorphicHeckeAnalysis.L9.ReferenceLevelBoundOfUnimodular :=
-~~~
+In this directory, [SliceLevel.LocalFactorBound](LocalFactorBound.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BasePoint.lean](BasePoint.lean#L60) at line 60
+- $( v : ( \mathsf{places} \thinspace k ) . V )$
 
-~~~lean
-theorem blockSwapMatrix_mem_symmetricSpace (hr : 2 * r ≤ N) : g.InAdelicSymmetricSpace (GlobalChoices.un (((blockSwapMatrix N r : Matrix (Fin N) (Fin N) k)).map (algebraMap k (RamanujanSelberg.Ad k)))) …
-~~~
+The conclusion is
+
+$$
+\mathsf{kap} \thinspace v = 1 \lor \mathsf{kap} \thinspace v = 2
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem kap_cases
+    (v : (places k).V) :
+    kap v = 1 ∨ kap v = 2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ColumnIntegrality"]
+    m1["LocalFactorBound"]
+    m2["ResidueCardinality<br/>Products"]
+    m3["DivisorPlaces"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SliceLevel.ColumnIntegrality](ColumnIntegrality.lean) · [SliceLevel.LocalFactorBound](LocalFactorBound.lean) · [SliceLevel.ResidueCardinalityProducts](ResidueCardinalityProducts.lean) · [SliceLevel.DivisorPlaces](DivisorPlaces.lean)
 
 ## Files here
 
@@ -81,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SolubleLayers | 1 | [SliceLevel/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
 | SplitIntegrandSplitting | 1 | [SliceLevel/BasePoint](BasePoint.lean) → [SplitIntegrandSplitting/UnipotentAgreement](../SplitIntegrandSplitting/UnipotentAgreement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

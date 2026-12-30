@@ -16,17 +16,51 @@ One exit from this directory is [StrongLifting](StrongLifting.lean), imported by
 
 [ArthurClozel/StrongLifting](StrongLifting.lean) → [TwistedDescent/GeneralCase](../../../../Results/Clauses/AutomorphicForms/TwistedDescent/GeneralCase.lean) → [TwistedDescent/Main](../../../../Results/Clauses/AutomorphicForms/TwistedDescent/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [StrongLifting.lean](StrongLifting.lean#L142) at line 142
+## Statement of `holomorphicExponents_neg`
 
-~~~lean
-theorem cyclicBaseChangeStrong_of_weak (H : LocalLanglandsGL) (W : WeilGroupTheorems) (A : CyclicBaseChangeWeak) (S : WeakLiftingIsStrong) : ArthurClozelCyclicBaseChange := fun k k' _ _ d s σ η C hd => by
-~~~
+In this directory, [ArthurClozel.InfinitesimalCharacters](InfinitesimalCharacters.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InfinitesimalCharacters.lean](InfinitesimalCharacters.lean#L122) at line 122
+- $( \varphi )$
 
-~~~lean
-theorem cc' {v w M X} (hM : Comp (jC v) π.1 M) (hX : Q.IsComplexPlaceComponent w X) : (IsGKModuleIso M X → π.parC v = ∑ i, (Q.c i).parC w) ∧
-~~~
+Here $\mathbf{N1}$ denotes `antiholomorphicExponents`.
+
+The conclusion is
+
+$$
+\mathsf{pz} \thinspace ( \mathsf{ng} \thinspace \varphi ) = \mathbf{N1} \thinspace \varphi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem holomorphicExponents_neg
+    (φ) :
+    pz (ng φ) = antiholomorphicExponents φ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InducedModules"]
+    m1["InfinitesimalCharacters"]
+    m2["Twisting"]
+    m3["Statement"]
+    m4["RamifiedCharacter"]
+    m5["KFiniteVectors"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ArthurClozel.InducedModules](InducedModules.lean) · [ArthurClozel.InfinitesimalCharacters](InfinitesimalCharacters.lean) · [LanglandsClassification.Twisting](../../RealGroups/LanglandsClassification/Twisting.lean) · [LocalBaseChange.Statement](../LocalBaseChange/Statement.lean) · [Patching.RamifiedCharacter](../../GaloisRepresentations/Patching/RamifiedCharacter.lean) · [Capelli.KFiniteVectors](../../RealGroups/Capelli/KFiniteVectors.lean)
 
 ## Files here
 
@@ -62,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RealGroups | 3 | [ArthurClozel/InfinitesimalCharacters](InfinitesimalCharacters.lean) → [Capelli/KFiniteVectors](../../RealGroups/Capelli/KFiniteVectors.lean) |
 | TraceFormula | 3 | [ArthurClozel/StrongLifting](StrongLifting.lean) → [TwistedSpectralSide/CuspidalData](../../TraceFormula/TwistedSpectralSide/CuspidalData.lean) |
 | Results | 2 | [ArthurClozel/StrongLifting](StrongLifting.lean) → [TwistedDescent/GeneralCase](../../../../Results/Clauses/AutomorphicForms/TwistedDescent/GeneralCase.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

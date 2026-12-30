@@ -16,17 +16,55 @@ One exit from this directory is [FieldExtension](FieldExtension.lean), imported 
 
 [ConstantExtension/FieldExtension](FieldExtension.lean) → [PadicCurves/ClosedConstants](../../Birational/PadicCurves/ClosedConstants.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FieldExtension.lean](FieldExtension.lean#L68) at line 68
+## Statement of `exists_algebraMap_eq_of_isAlgClosed`
 
-~~~lean
-theorem exists_constant_extension_trdeg_one {k k' K : Type} [Field k] [IsAlgClosed k] [Field k'] [IsAlgClosed k'] [Field K] [Algebra k K] (ι : k →+* k') :
-~~~
+In this directory, [ConstantExtension.FieldExtension](FieldExtension.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CosetSums.lean](CosetSums.lean#L70) at line 70
+- $[ \mathsf{IsAlgClosed} \thinspace k ]$
 
-~~~lean
-theorem finsum_quotient_comap_conjNormal {G G' A : Type} [Group G] [Group G'] [AddCommGroup A] (r : G' →* G) (hr : Function.Surjective r) (N : Subgroup G) [N.Normal]
-~~~
+- $\lbrace y : K \rbrace$
+
+- $( \mathsf{hy} : \mathsf{IsAlgebraic} \thinspace k \thinspace y )$
+
+The conclusion is
+
+$$
+\exists c , \mathsf{algebraMap} \thinspace k \thinspace K \thinspace c = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_algebraMap_eq_of_isAlgClosed
+    [IsAlgClosed k]
+    {y : K}
+    (hy : IsAlgebraic k y) :
+    ∃ c, algebraMap k K c = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Constants<br/>QuadraticExtension"]
+    m1["FieldExtension"]
+    m2["Part05"]
+    m3["TensorProductMap"]
+    m4["CosetSums"]
+    m5["ClosedConstants"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CurveGroupHomomorphisms.ConstantsQuadraticExtension](../../CurveGroupHomomorphisms/ConstantsQuadraticExtension.lean) · [ConstantExtension.FieldExtension](FieldExtension.lean) · [ConstantExtension.Part05](../../FunctionFieldTowers/ConstantExtension/Part05.lean) · [ConstantExtension.TensorProductMap](../../FunctionFieldTowers/ConstantExtension/TensorProductMap.lean) · [ConstantExtension.CosetSums](CosetSums.lean) · [PadicCurves.ClosedConstants](../../Birational/PadicCurves/ClosedConstants.lean)
 
 ## Files here
 
@@ -61,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 2 | [ConstantExtension/FieldExtension](FieldExtension.lean) → [Part03/Part06](../../Curves/Part03/Part06.lean) |
 | HyperbolicCurves | 2 | [ConstantExtension/FieldExtension](FieldExtension.lean) → [LinearRepresentations/FreeGroupSurjection](../../HyperbolicCurves/LinearRepresentations/FreeGroupSurjection.lean) |
 | CyclotomicCharacter | 1 | [ConstantExtension/CosetSums](CosetSums.lean) → [CyclotomicCharacter/CoverLift](../CyclotomicCharacter/CoverLift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

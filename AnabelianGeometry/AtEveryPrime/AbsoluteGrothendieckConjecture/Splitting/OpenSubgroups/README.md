@@ -16,11 +16,51 @@ One exit from this directory is [UniformWeights](UniformWeights.lean), imported 
 
 [OpenSubgroups/UniformWeights](UniformWeights.lean) → [SenOperator/SurfaceOpenSubgroups](../../ClosedGroupsModuloCusps/SenOperator/SurfaceOpenSubgroups.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [UniformWeights.lean](UniformWeights.lean#L15) at line 15
+## Statement of `exists_cap_one_cusp_genus_eq_atEveryPrime`
 
-~~~lean
-theorem uniform_weights_restrict_index_mul_atEveryPrime (hG : SurfaceGroupGaloisHypothesesAtEveryPrime p H0 F ρ) {s : ℤ → ℕ} (hU : Unif p ρ s) (hV : IsOpen (V : Set F))
-~~~
+In a related module on the import path, [SurfaceGroups.OpenSubgroups](../../InnerNilpotentPart/SurfaceGroups/OpenSubgroups.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( B : \mathbf{N1} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `BaseAtEveryPrime`, $\mathbf{N2}$ denotes `CapAtEveryPrime`, $\mathbf{N3}$ denotes `OneAtEveryPrime`.
+
+The conclusion is
+
+$$
+\exists c : \mathbf{N2} \thinspace p \thinspace B , \mathbf{N3} \thinspace c \land c . g = B . g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_cap_one_cusp_genus_eq_atEveryPrime
+    (B : BaseAtEveryPrime p) :
+    ∃ c : CapAtEveryPrime p B, OneAtEveryPrime c ∧ c.g = B.g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>Splitting.OpenSubgroups.UniformWeights"]
+    m1["OpenSubgroups"]
+    m2["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.Splitting.OpenSubgroups.UniformWeights"]
+    m3["WeightZero"]
+    m4["SurfaceOpenSubgroups"]
+    m5["GroupStatements"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m5 --> m1
+```
+
+[OpenSubgroups.UniformWeights](UniformWeights.lean) · [SurfaceGroups.OpenSubgroups](../../InnerNilpotentPart/SurfaceGroups/OpenSubgroups.lean) · [OpenSubgroups.UniformWeights](../../../../AbsoluteGrothendieckConjecture/Splitting/OpenSubgroups/UniformWeights.lean) · [Assembly.WeightZero](../../WeightMultiplicities/Assembly/WeightZero.lean) · [SenOperator.SurfaceOpenSubgroups](../../ClosedGroupsModuloCusps/SenOperator/SurfaceOpenSubgroups.lean) · [InnerNilpotentPart.GroupStatements](../../InnerNilpotentPart/GroupStatements.lean)
 
 ## Files here
 
@@ -47,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ClosedGroupsModuloCusps | 1 | [OpenSubgroups/UniformWeights](UniformWeights.lean) → [SenOperator/SurfaceOpenSubgroups](../../ClosedGroupsModuloCusps/SenOperator/SurfaceOpenSubgroups.lean) |
 | InnerNilpotentPart | 1 | [OpenSubgroups/UniformWeights](UniformWeights.lean) → [SurfaceGroups/OpenSubgroups](../../InnerNilpotentPart/SurfaceGroups/OpenSubgroups.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

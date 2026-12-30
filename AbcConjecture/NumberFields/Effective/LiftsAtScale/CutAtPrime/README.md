@@ -16,17 +16,54 @@ One exit from this directory is [TwoSidedOrder](TwoSidedOrder.lean), imported by
 
 [CutAtPrime/TwoSidedOrder](TwoSidedOrder.lean) → [LiftsAtScale/CutAtPrime](../CutAtPrime.lean) → … 15 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TwoSidedOrder.lean](TwoSidedOrder.lean#L46) at line 46
+## Statement of `T_4n`
 
-~~~lean
-theorem _root_.AbcNumberFields.LiftsT.four_core : ∃ z : W.M.F, Fix (pair B.X B.Y) z ∧
-~~~
+In a related module on the import path, [LiftsAtScale.Scale](../Scale.lean#L67) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FirstShadow.lean](FirstShadow.lean#L86) at line 86
+- $( x : \mathbb{R} )$
 
-~~~lean
-theorem _root_.AbcNumberFields.LiftsT.one_core : ∃ z : W.M.F, Fix (pair B.X B.Y) z ∧
-~~~
+- $[ \mathsf{hx} : \mathsf{Bd} \thinspace x ]$
+
+Here $\mathbf{N1}$ denotes `LiftLevelAtScale`.
+
+The conclusion is
+
+$$
+4 \cdot n \cdot x \le \mathbf{N1} . T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem T_4n
+    (x : ℝ)
+    [hx : Bd x] :
+    4 * n * x ≤ LiftLevelAtScale.T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Scale"]
+    m1["BoxSizes"]
+    m2["BoxShifts"]
+    m3["Stability"]
+    m4["FirstShadow"]
+    m5["PrimeCounting"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[LiftsAtScale.Scale](../Scale.lean) · [CutAtPrime.BoxSizes](BoxSizes.lean) · [CutAtOnePrime.BoxShifts](../../../../Foundations/JetTheory/Lifts/CutAtOnePrime/BoxShifts.lean) · [CutAtOnePrime.Stability](../../../../Foundations/JetTheory/Lifts/CutAtOnePrime/Stability.lean) · [CutAtPrime.FirstShadow](FirstShadow.lean) · [Lifts.PrimeCounting](../../../../Foundations/JetTheory/Lifts/PrimeCounting.lean)
 
 ## Files here
 
@@ -55,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | CutAtPrime.lean | 1 | [CutAtPrime/TwoSidedOrder](TwoSidedOrder.lean) → [LiftsAtScale/CutAtPrime](../CutAtPrime.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

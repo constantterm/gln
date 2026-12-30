@@ -16,17 +16,54 @@ One exit from this directory is [EigensystemAssembly](EigensystemAssembly.lean),
 
 [CompactEigenclasses/EigensystemAssembly](EigensystemAssembly.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EigensystemAssembly.lean](EigensystemAssembly.lean#L10) at line 10
+## Statement of `comp_val`
 
-~~~lean
-theorem ArtinGalois.HarmonicCochainModel.core2Of3_holds : ArtinGalois.HarmonicCochainModel.Core2Of3 := by
-~~~
+In this directory, [CompactEigenclasses.LevelConjugation](LevelConjugation.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CompactRepresentatives.lean](CompactRepresentatives.lean#L5) at line 5
+$$
+( g : \mathsf{FiniteAdelicGL}_{11} \thinspace D )
+$$
 
-~~~lean
-theorem ArtinGalois.HarmonicCochainModel.cptRepOf_holds : ArtinGalois.HarmonicCochainModel.CptRepOf := by
-~~~
+- $( w : \mathbf{N1} . \mathsf{Pl} \thinspace D . K )$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+\mathsf{comp} \thinspace D \thinspace g \thinspace w = ( \mathsf{atW} \thinspace D \thinspace w \thinspace g ) . \mathsf{val}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem comp_val
+    (g : FiniteAdelicGL₁₁ D)
+    (w : RamanujanSelberg.Pl D.K) :
+    comp D g w = (atW D w g).val
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Irreducibility"]
+    m1["CompactEigenclasses.<br/>LevelConjugation"]
+    m2["GlobalOperatorExistence"]
+    m3["CohomologyModel.<br/>LevelConjugation"]
+    m4["EigensystemAssembly"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LocalComponents.Irreducibility](../LocalComponents/Irreducibility.lean) · [CompactEigenclasses.LevelConjugation](LevelConjugation.lean) · [SelectedVectors.GlobalOperatorExistence](../../HeckeAlgebras/SelectedVectors/GlobalOperatorExistence.lean) · [CohomologyModel.LevelConjugation](../../Statements/CohomologyModel/LevelConjugation.lean) · [CompactEigenclasses.EigensystemAssembly](EigensystemAssembly.lean)
 
 ## Files here
 
@@ -67,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFieldsProofs | 2 | [CompactEigenclasses/GeneralisedEigenspaceInverse](GeneralisedEigenspaceInverse.lean) → [HarmonicEigenclasses/CompactRepresentativesLemmas](../../../AllFieldsProofs/AutomorphicForms/HarmonicEigenclasses/CompactRepresentativesLemmas.lean) |
 | SignLemma | 2 | [CompactEigenclasses/CompactRepresentatives](CompactRepresentatives.lean) → [SignLemma/FromHypotheses](../SignLemma/FromHypotheses.lean) |
 | DegreeDecomposition | 1 | [CompactEigenclasses/EigensystemAssemblyLemmas](EigensystemAssemblyLemmas.lean) → [DegreeDecomposition/IntegralLevel](../DegreeDecomposition/IntegralLevel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

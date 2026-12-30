@@ -16,17 +16,50 @@ One exit from this directory is [CharactersWithLocalConditions/InertiaLifting](C
 
 [CharactersWithLocalConditions/InertiaLifting](CharactersWithLocalConditions/InertiaLifting.lean) → [Conductor/StatementComparison](../EllipticCurves/Conductor/StatementComparison.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [CharactersWithLocalConditions/InertiaLifting.lean](CharactersWithLocalConditions/InertiaLifting.lean#L723) at line 723
+## Statement of `mem_Gal`
 
-~~~lean
-theorem splitAt_iff {k N : Fld} [NumberField k] [FiniteDimensional ℚ N]
-~~~
+In this subtree, [CharactersWithLocalConditions.InertiaLifting](CharactersWithLocalConditions/InertiaLifting.lean#L13) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PlacesInExtensions/HeckeCharacterComponents.lean](PlacesInExtensions/HeckeCharacterComponents.lean#L393) at line 393
+- $\lbrace k : \mathsf{Fld} \rbrace$
 
-~~~lean
-theorem orbUniq (LG : GammaComparisonOverExtensions) (hgl : Glob) (hP : P1) (WO : WeakLiftFormalProperties) {d s σ η} (C : CycExt k k' d s σ η) (dp : d.Prime)
-~~~
+- $\lbrace g : G \rbrace$
+
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace k \leftrightarrow \forall x \in k , g \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mem_Gal
+    {k : Fld}
+    {g : G} :
+    g ∈ Gal k ↔ ∀ x ∈ k, g x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["InertiaLifting"]
+    m2["SplitAndUnramifiedPlaces"]
+    m3["Hermite"]
+    m4["InductiveStep"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[CharactersWithLocalConditions.Statement](CharactersWithLocalConditions/Statement.lean) · [CharactersWithLocalConditions.InertiaLifting](CharactersWithLocalConditions/InertiaLifting.lean) · [QuadraticCMExtensions.SplitAndUnramifiedPlaces](QuadraticCMExtensions/SplitAndUnramifiedPlaces.lean) · [SUnits.Hermite](SUnits/Hermite.lean) · [CharactersWithLocalConditions.InductiveStep](CharactersWithLocalConditions/InductiveStep.lean)
 
 ## Subdirectories
 
@@ -67,5 +100,3 @@ theorem orbUniq (LG : GammaComparisonOverExtensions) (hgl : Glob) (hP : P1) (WO 
 | GaloisRepresentations | 118 | [BiquadraticExtensions/DisjointQuadraticSteps](BiquadraticExtensions/DisjointQuadraticSteps.lean) → [Patching/QuadraticFields](../GaloisRepresentations/Patching/QuadraticFields.lean) |
 | ArtinConjecture | 49 | [CMFields/CMChainDegree](CMFields/CMChainDegree.lean) → [RankinSelberg/CentralCharacter](../../../ArtinConjecture/SolubleLayers/AutomorphicForms/RankinSelberg/CentralCharacter.lean) |
 | EllipticCurves | 49 | [CharactersWithLocalConditions/InertiaLifting](CharactersWithLocalConditions/InertiaLifting.lean) → [Conductor/StatementComparison](../EllipticCurves/Conductor/StatementComparison.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

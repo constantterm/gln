@@ -16,17 +16,46 @@ One exit from this directory is [Devissage](Devissage.lean), imported by [EveryF
 
 [CrystallineLifts/Devissage](Devissage.lean) → [LocalAtP/PeriodFamilyDefs](../../../../AllFields/EveryField/LocalAtP/PeriodFamilyDefs.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Devissage.lean](Devissage.lean#L96) at line 96
+## Statement of `Rel.unique`
 
-~~~lean
-theorem r_unit {a} (h : R.r a ≠ 0) : IsUnit a := by
-~~~
+In this directory, [CrystallineLifts.PolarParts](PolarParts.lean#L84) gives the following theorem. Section variables and instances remain in scope.
 
-From [DimensionCount.lean](DimensionCount.lean#L36) at line 36
+The conclusion is
 
-~~~lean
-theorem seed_ann {B : S.Blocks} (laws : B.Laws) {ξ} (sp : S.Special i ξ) (j) : ∃ (n : ℕ) (k : Fin n → S.H S.v → C),
-~~~
+$$
+\mathsf{Rel} \thinspace l \thinspace b \thinspace x \to \mathsf{Rel} \thinspace l \thinspace b \thinspace y \to x = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Rel.unique :
+    Rel l b x → Rel l b y → x = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Characters"]
+    m1["PolarParts"]
+    m2["PolarPart"]
+    m3["Periods"]
+    m4["CrystallineCharacters"]
+    m5["Core"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Rank.Characters](../../Blocks/Rank/Characters.lean) · [CrystallineLifts.PolarParts](PolarParts.lean) · [PeriodRings.PolarPart](../../Characters/PeriodRings/PolarPart.lean) · [CrystallineLifts.Periods](Periods.lean) · [CrystallineLifts.CrystallineCharacters](CrystallineCharacters.lean) · [TriangularTransfer.Core](../../../../AllFieldsProofs/CrystallineLifting/TriangularTransfer/Core.lean)
 
 ## Files here
 
@@ -66,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CrystallineLifts.lean | 2 | [CrystallineLifts/DimensionCount](DimensionCount.lean) → [Crystalline/CrystallineLifts](../CrystallineLifts.lean) |
 | AllFields | 1 | [CrystallineLifts/Devissage](Devissage.lean) → [LocalAtP/PeriodFamilyDefs](../../../../AllFields/EveryField/LocalAtP/PeriodFamilyDefs.lean) |
 | AllFieldsProofs | 1 | [CrystallineLifts/PolarParts](PolarParts.lean) → [TriangularTransfer/Core](../../../../AllFieldsProofs/CrystallineLifting/TriangularTransfer/Core.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

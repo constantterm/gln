@@ -16,17 +16,45 @@ One exit from this directory is [ConnectedPart01](ConnectedPart01.lean), importe
 
 [ConfigurationSpaces/ConnectedPart01](ConnectedPart01.lean) → [GrothendieckTeichmuller/Main](../../Assembly/GrothendieckTeichmuller/Main.lean) → [Ihara/IharaIsomorphism](../../../TeichmullerForms/Ihara/IharaIsomorphism.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConnectedPart01.lean](ConnectedPart01.lean#L5) at line 5
+## Statement of `lx_lt_iff_lex`
 
-~~~lean
-theorem connected_of (completionFactA : Cnn) :
-~~~
+In this directory, [ConfigurationSpaces.BraidPart06](BraidPart06.lean#L6) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Covering.lean](Covering.lean#L95) at line 95
+- $( z \thinspace w : \mathbb{C} )$
 
-~~~lean
-theorem covering_profinite_of (hCovD : UniquePathLifting) (hPiHat : PiHat) (hUBas : UBas) (hINJ : P1.CompletionInjectivityTest) (hLEX : P1.CompletionLeftExact) :
-~~~
+The conclusion is
+
+$$
+\mathsf{lx} \thinspace z \lt \mathsf{lx} \thinspace w \leftrightarrow z . \mathsf{re} \lt w . \mathsf{re} \lor ( z . \mathsf{re} = w . \mathsf{re} \land z . \mathsf{im} \lt w . \mathsf{im} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lx_lt_iff_lex
+    (z w : ℂ) :
+    lx z < lx w ↔ z.re < w.re ∨ (z.re = w.re ∧ z.im < w.im)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part03"]
+    m1["BraidPart06"]
+    m2["Part04"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+```
+
+[ProfiniteCompletion.Part03](../../ProfiniteGroups/ProfiniteCompletion/Part03.lean) · [ConfigurationSpaces.BraidPart06](BraidPart06.lean) · [ProfiniteCompletion.Part04](../../ProfiniteGroups/ProfiniteCompletion/Part04.lean) · [GrothendieckTeichmuller.Main](../../Assembly/GrothendieckTeichmuller/Main.lean)
 
 ## Files here
 
@@ -72,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProfiniteGroups | 16 | [ConfigurationSpaces/BraidPart01](BraidPart01.lean) → [ProfiniteCompletion/Part04](../../ProfiniteGroups/ProfiniteCompletion/Part04.lean) |
 | Assembly | 4 | [ConfigurationSpaces/ConnectedPart01](ConnectedPart01.lean) → [GrothendieckTeichmuller/Main](../../Assembly/GrothendieckTeichmuller/Main.lean) |
 | FundamentalGroups | 3 | [ConfigurationSpaces/BraidPart03](BraidPart03.lean) → [CoveringLemmas/FreePart05](../../FundamentalGroups/CoveringLemmas/FreePart05.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

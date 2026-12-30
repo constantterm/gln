@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [FiniteCovers/Cos
 
 [Markings/Main](Main.lean) → [CostFunction/Main](../Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L18) at line 18
+## Statement of `form_apply`
 
-~~~lean
-theorem Target.marksFit : T.MarksFit G a := by
-~~~
+In this directory, [Markings.DigitLevels](DigitLevels.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Induction.lean](Induction.lean#L138) at line 138
+- $( \zeta : \mathbb{C} )$
 
-~~~lean
-theorem climbs : ∃ A, Climbs (Ladder G T a) 1 A := by
-~~~
+- $( \omega : \mathsf{Arr} \thinspace a )$
+
+The conclusion is
+
+$$
+\mathsf{form} \thinspace \zeta \thinspace \omega = \mathsf{sigma} \thinspace ( \mathsf{monom} \thinspace \zeta^{-1} \cdot \omega )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem form_apply
+    (ζ : ℂ)
+    (ω : Arr a) :
+    form ζ ω = sigma (monom ζ⁻¹ * ω)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WordsAndCarries"]
+    m1["DigitLevels"]
+    m2["Carries"]
+    m3["Arrays"]
+    m4["ThinVectors"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Markings.WordsAndCarries](WordsAndCarries.lean) · [Markings.DigitLevels](DigitLevels.lean) · [Preliminaries.Carries](../../IsolatedValues/Preliminaries/Carries.lean) · [CostFunction.Arrays](../Arrays.lean) · [Markings.ThinVectors](ThinVectors.lean)
 
 ## Files here
 
@@ -69,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GenericPrime | 6 | [Markings/Induction](Induction.lean) → [Marks/LowerSum](../../GenericPrime/Marks/LowerSum.lean) |
 | Main.lean | 1 | [Markings/Main](Main.lean) → [CostFunction/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

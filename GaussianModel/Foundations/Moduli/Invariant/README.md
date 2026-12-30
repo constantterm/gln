@@ -16,17 +16,46 @@ One exit from this directory is [Line](Line.lean), imported by [Varieties/Pascal
 
 [Invariant/Line](Line.lean) → [Pascal/Invariants](../../../Varieties/Pascal/Invariants.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Line.lean](Line.lean#L133) at line 133
+## Statement of `isModuli_iff`
 
-~~~lean
-theorem invariants_eq (k : SubField Ω) : invariants k A = (TripodRankType.lim atTop (truncate A)).field k := by
-~~~
+In this directory, [Invariant.Defs](Defs.lean#L69) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L101) at line 101
+The conclusion is
 
-~~~lean
-theorem flowing_of_regularity [Regularity c] : c.Flowing M := c.isModuli_iff.1 h ▸ c.flowing_moduli
-~~~
+$$
+c . \mathsf{IsModuli} \thinspace M \leftrightarrow M = c . \mathsf{moduli}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isModuli_iff :
+    c.IsModuli M ↔ M = c.moduli
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Line"]
+    m1["Defs"]
+    m2["Basic"]
+    m3["Tangent"]
+    m4["FlowAction"]
+    m5["Points"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Invariant.Line](Line.lean) · [Invariant.Defs](Defs.lean) · [Convergence.Basic](../Germ/Convergence/Basic.lean) · [Tripod.Tangent](../Tripod/Tangent.lean) · [Invariant.FlowAction](FlowAction.lean) · [Invariant.Points](Points.lean)
 
 ## Files here
 
@@ -67,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Varieties | 2 | [Invariant/Line](Line.lean) → [Pascal/Invariants](../../../Varieties/Pascal/Invariants.lean) |
 | Main.lean | 1 | [Invariant/Main](Main.lean) → [Moduli/Main](../Main.lean) |
 | RankTwo | 1 | [Invariant/Line](Line.lean) → [Words/FibreTests](../../../RankTwo/Planes/Words/FibreTests.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

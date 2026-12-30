@@ -16,17 +16,58 @@ One exit from this directory is [FibreAnnihilator](FibreAnnihilator.lean), impor
 
 [ModuleAnnihilators/FibreAnnihilator](FibreAnnihilator.lean) → [ModulusChange/PolynomialRelations](../ModulusChange/PolynomialRelations.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [FibreAnnihilator.lean](FibreAnnihilator.lean#L121) at line 121
+## Statement of `prime`
 
-~~~lean
-theorem exists_form (h : Betti u Y r) (T : P →ₗ[R] (Y ⟶ Y)) (τ : P →ₗ[R] k)
-~~~
+In this directory, [ModuleAnnihilators.PrimeIdeals](PrimeIdeals.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PrimeIdeals.lean](PrimeIdeals.lean#L161) at line 161
+- $( s : M . \mathsf{Simple} )$
 
-~~~lean
-theorem nil_of_chain [IsNoetherian R (Pol R L ⧸ M.ker)] (l : M.ker ≤ M'.ker) (l' : M'.ker ≤ M''.ker) {y t : R} (y₀ : M.g y ≠ 0) (y₁ : M'.g y = 0) (t₁ : M'.g t ≠ 0)
-~~~
+- $\lbrace a \thinspace b \rbrace$
+
+- $( i : a \notin M . \mathsf{ker} )$
+
+- $( j : b \notin M . \mathsf{ker} )$
+
+The conclusion is
+
+$$
+\exists x , a \cdot x \cdot b \notin M . \mathsf{ker}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem prime
+    (s : M.Simple)
+    {a b}
+    (i : a ∉ M.ker)
+    (j : b ∉ M.ker) :
+    ∃ x, a * x * b ∉ M.ker
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["PrimeIdeals"]
+    m2["LetterModulesDefs"]
+    m3["ConstituentModules"]
+    m4["PerfectComplex"]
+    m5["CoefficientAnnihilator"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../../../ForMathlib/Compatibility/MemLp.lean) · [ModuleAnnihilators.PrimeIdeals](PrimeIdeals.lean) · [Purity.LetterModulesDefs](../LetterModulesDefs.lean) · [Purity.ConstituentModules](../ConstituentModules.lean) · [Flatness.PerfectComplex](../Flatness/PerfectComplex.lean) · [Linkage.CoefficientAnnihilator](../../../Compressions/LinkedModules/Linkage/CoefficientAnnihilator.lean)
 
 ## Files here
 
@@ -58,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Flatness | 2 | [ModuleAnnihilators/PrimeIdeals](PrimeIdeals.lean) → [Flatness/PerfectComplex](../Flatness/PerfectComplex.lean) |
 | BlockStep | 1 | [ModuleAnnihilators/PrimeIdeals](PrimeIdeals.lean) → [Constituents/FiniteCoverPoint](../../../BlockStep/Constituents/FiniteCoverPoint.lean) |
 | CancellationLemmas | 1 | [ModuleAnnihilators/PrimeIdeals](PrimeIdeals.lean) → [CancellationLemmas/GenericSimpleModules](../CancellationLemmas/GenericSimpleModules.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

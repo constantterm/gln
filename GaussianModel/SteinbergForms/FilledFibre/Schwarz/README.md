@@ -16,17 +16,47 @@ One exit from this directory is [AffinoidVertices](AffinoidVertices.lean), impor
 
 [Schwarz/AffinoidVertices](AffinoidVertices.lean) → [GaussUnits/NearlyPlurisubharmonic](../../HodgeMetric/GaussUnits/NearlyPlurisubharmonic.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AffinoidVertices.lean](AffinoidVertices.lean#L118) at line 118
+## Statement of `exists_piece`
 
-~~~lean
-theorem Readable.cusps (h : Readable v V) (p : 0 ≤ μ) {g} {q : ℚ} (an : Analytic V g) (e : Edge {z ∈ v.piece 1 μ | pw q ≤ ‖g z‖₊} V ∅) (c : Chamber v 1 μ U C) :
-~~~
+In this directory, [Schwarz.GenericStep](GenericStep.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L117) at line 117
+- $( h : T \in v . \mathsf{generic} )$
 
-~~~lean
-theorem schwarz (two : 2 ≤ m) (v : Leaf.Vertex m) (A₀ : Leaf.Annulus) {V₀ : Finset Rim} (_ : V₀.Nonempty) {Y : Set (Pt (m + 1))} (b : Leaf.Bounded Y) {W}
-~~~
+The conclusion is
+
+$$
+\exists F , \mathsf{Primitive} \thinspace F \land v . \mathsf{piece} \thinspace F \thinspace 0 \subseteq T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_piece
+    (h : T ∈ v.generic) :
+    ∃ F, Primitive F ∧ v.piece F 0 ⊆ T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GenericNeighbourhood"]
+    m1["GenericStep"]
+    m2["Basic"]
+    m3["Main"]
+    m4["PlurisubharmonicWeights"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Schwarz.GenericNeighbourhood](GenericNeighbourhood.lean) · [Schwarz.GenericStep](GenericStep.lean) · [Lists.Basic](../../Leaf/Lists/Basic.lean) · [Schwarz.Main](Main.lean) · [Schwarz.PlurisubharmonicWeights](PlurisubharmonicWeights.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Cells | 2 | [Schwarz/PlurisubharmonicWeights](PlurisubharmonicWeights.lean) → [DiagonalSchwarz/SchwarzStep](../Cells/DiagonalSchwarz/SchwarzStep.lean) |
 | Chow | 2 | [Schwarz/Main](Main.lean) → [Chow/AffinoidWeights](../Chow/AffinoidWeights.lean) |
 | HodgeMetric | 1 | [Schwarz/AffinoidVertices](AffinoidVertices.lean) → [GaussUnits/NearlyPlurisubharmonic](../../HodgeMetric/GaussUnits/NearlyPlurisubharmonic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

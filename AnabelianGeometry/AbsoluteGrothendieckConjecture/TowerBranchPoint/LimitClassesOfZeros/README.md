@@ -16,17 +16,49 @@ One exit from this directory is [ConjugateCocycles](ConjugateCocycles.lean), imp
 
 [LimitClassesOfZeros/ConjugateCocycles](ConjugateCocycles.lean) → [LimitClassesOfZeros/ConjugateCocycles](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TowerBranchPoint/LimitClassesOfZeros/ConjugateCocycles.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConjugateCocycles.lean](ConjugateCocycles.lean#L64) at line 64
+## Statement of `three_le_prime`
 
-~~~lean
-theorem left_conj_inl (m : X.F) (e1 : ArithSemidirectProduct₂ A) (u : X.H0) (hu : ((e1.right : A.G1) : padicAbsGaloisGroup p) = ((u : padicInertiaSubgroup p) : padicAbsGaloisGroup p)) :
-~~~
+In this directory, [LimitClassesOfZeros.Main](Main.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DistinctClasses.lean](DistinctClasses.lean#L28) at line 28
+- $( X : \mathsf{Ctx} \thinspace p )$
 
-~~~lean
-theorem conjugate_zero_classes_ne_of_chain (h : In p) (hch : ChainOpenNormalCofinal p) : AuxiliaryStatement p := by
-~~~
+The conclusion is
+
+$$
+3 \le p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem three_le_prime
+    (X : Ctx p) :
+    3 ≤ p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StabiliserIndex"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>TowerBranchPoint.LimitClassesOfZeros.Main"]
+    m2["LimitPlace"]
+    m3["ConjugateCocycles"]
+    m4["ConjugateSectionClasses"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>TowerBranchPoint.LimitClassesOfZeros.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[LimitClassesOfZeros.StabiliserIndex](StabiliserIndex.lean) · [LimitClassesOfZeros.Main](Main.lean) · [CuspClasses.LimitPlace](../../TowersToLine/CuspClasses/LimitPlace.lean) · [LimitClassesOfZeros.ConjugateCocycles](ConjugateCocycles.lean) · [TowerBranchPoint.ConjugateSectionClasses](../ConjugateSectionClasses.lean) · [LimitClassesOfZeros.Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TowerBranchPoint/LimitClassesOfZeros/Main.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 10 | [LimitClassesOfZeros/ConjugateCocycles](ConjugateCocycles.lean) → [LimitClassesOfZeros/ConjugateCocycles](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TowerBranchPoint/LimitClassesOfZeros/ConjugateCocycles.lean) |
 | BranchPointFromStatements.lean | 1 | [LimitClassesOfZeros/DistinctClasses](DistinctClasses.lean) → [TowerBranchPoint/BranchPointFromStatements](../BranchPointFromStatements.lean) |
 | ConjugateSectionClasses.lean | 1 | [LimitClassesOfZeros/Main](Main.lean) → [TowerBranchPoint/ConjugateSectionClasses](../ConjugateSectionClasses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

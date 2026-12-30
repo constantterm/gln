@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/In
 
 [Triangular/Main](Main.lean) → [InducedSystems/Main](../../../InducedSystems/Main.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L19) at line 19
+## Statement of `towerTransitivity_holds`
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → AdelicAnalysis.AllIdeleLogNormProperties → AdelicAnalysis.St_pow → St_tri := by
-~~~
+In a related module on the import path, [InducedSystems.Main](../../../InducedSystems/Main.lean#L184) gives the following theorem. Section variables and instances remain in scope.
 
-From [DeterminantNearOne.lean](DeterminantNearOne.lean#L39) at line 39
+Here $\mathbf{N1}$ denotes `GeneralLinearForms`, $\mathbf{N2}$ denotes `TowerTransitivity`.
 
-~~~lean
-theorem det_sub_one_le {n : Type} [Fintype n] [DecidableEq n] (Y : Matrix n n K) {δ : ℝ} (hδ : 0 ≤ δ)
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} . \mathsf{TowerSystems} . \mathbf{N2}_{2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem towerTransitivity_holds :
+    GeneralLinearForms.TowerSystems.TowerTransitivity₂
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Triangular.Main"]
+    m1["InducedSystems.Main"]
+    m2["DeterminantNearOne"]
+    m3["RootsOfUnityInertia"]
+    m4["Basic"]
+    m5["Part05"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m1
+    m4 --> m1
+    m1 --> m5
+```
+
+[Triangular.Main](Main.lean) · [InducedSystems.Main](../../../InducedSystems/Main.lean) · [Triangular.DeterminantNearOne](DeterminantNearOne.lean) · [InducedSystems.RootsOfUnityInertia](../../../InducedSystems/RootsOfUnityInertia.lean) · [Adeles.Basic](../../AdelicAnalysis/Adeles/Basic.lean) · [SolubleTowerLemmas.Part05](../../SolubleTowerLemmas/Part05.lean)
 
 ## Files here
 
@@ -54,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GammaMultiplicativity | 1 | [Triangular/DeterminantNearOne](DeterminantNearOne.lean) → [Stages/VanishingCaseRamified](../../GammaMultiplicativity/Stages/VanishingCaseRamified.lean) |
 | InducedSystems | 1 | [Triangular/Main](Main.lean) → [InducedSystems/Main](../../../InducedSystems/Main.lean) |
 | RecurrencesAndSeparation | 1 | [Triangular/DeterminantNearOne](DeterminantNearOne.lean) → [ZetaIntegral/CompactSupportIntegrable](../../RecurrencesAndSeparation/ZetaIntegral/CompactSupportIntegrable.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

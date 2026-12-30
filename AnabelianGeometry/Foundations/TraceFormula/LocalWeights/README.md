@@ -16,17 +16,55 @@ One exit from this directory is [LocalCharacters](LocalCharacters.lean), importe
 
 [LocalWeights/LocalCharacters](LocalCharacters.lean) → [BaseChange/Part04](../../Assembly/BaseChange/Part04.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalCharacters.lean](LocalCharacters.lean#L76) at line 76
+## Statement of `exists_unit_eq_one_add_of_nil`
 
-~~~lean
-theorem localWeightCharacters_of_premises : E0 → ClosureApproximationDescent → WeightLiftsMatch := by
-~~~
+In this directory, [LocalWeights.FrobeniusOrder](FrobeniusOrder.lean#L116) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LevelCharacter.lean](LevelCharacter.lean#L149) at line 149
+- $( \mathsf{hJ} : \mathsf{Nil} \thinspace x \thinspace J )$
 
-~~~lean
-theorem relIndex_Kb_onePlusExtendedSubalgebra_ne_zero (br : ClosureApproximationDescent) (fr : IsGlobalCharacterFrame ka K Om gen K0 om ψ) (un : B.IsUnif x (π : K)) {N} {J : NonUnitalMatrixSubalgebra ka…
-~~~
+- $\lbrace y \rbrace$
+
+- $( \mathsf{hy} : y \in J )$
+
+The conclusion is
+
+$$
+\exists g : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace k ) \thinspace K , g . \mathsf{val} = 1 + y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_unit_eq_one_add_of_nil
+    (hJ : Nil x J)
+    {y}
+    (hy : y ∈ J) :
+    ∃ g : GL (Fin k) K, g.val = 1 + y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConstantFieldSpan"]
+    m1["FrobeniusOrder"]
+    m2["Part01"]
+    m3["DegreeCharacter"]
+    m4["NilpotentCase"]
+    m5["NormInvariance"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalWeights.ConstantFieldSpan](ConstantFieldSpan.lean) · [LocalWeights.FrobeniusOrder](FrobeniusOrder.lean) · [ConverseTheorem.Part01](../../Curves/ConverseTheorem/Part01.lean) · [TameDescent.DegreeCharacter](../../ClassFieldTheory/TameDescent/DegreeCharacter.lean) · [LocalWeights.NilpotentCase](NilpotentCase.lean) · [LocalWeights.NormInvariance](NormInvariance.lean)
 
 ## Files here
 
@@ -79,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 2 | [LocalWeights/FrobeniusOrder](FrobeniusOrder.lean) → [CuspidalTypes/ResidueClasses](../../AutomorphicForms/CuspidalTypes/ResidueClasses.lean) |
 | LiftedWeights | 2 | [LocalWeights/LocalCharacters](LocalCharacters.lean) → [LiftedWeights/Part03](../LiftedWeights/Part03.lean) |
 | ModuleCounting | 2 | [LocalWeights/IndicatorFunctions](IndicatorFunctions.lean) → [ModuleCounting/LinearFormExtension](../ModuleCounting/LinearFormExtension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

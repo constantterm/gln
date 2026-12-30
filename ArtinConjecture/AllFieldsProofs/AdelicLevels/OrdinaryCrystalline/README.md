@@ -16,17 +16,60 @@ One exit from this directory is [Triangularity](Triangularity.lean), imported by
 
 [OrdinaryCrystalline/Triangularity](Triangularity.lean) → [AutomorphicCount/OrdinaryFlag](../../RankInduction/AutomorphicCount/OrdinaryFlag.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Triangularity.lean](Triangularity.lean#L242) at line 242
+## Statement of `ex_slopes`
 
-~~~lean
-theorem tri : ∀ (m : ℕ) (H : Subgroup (Γ p)) (W : LocalGaloisMatrixFunction p m) (v : Fin m → ℤ), StrictMono v → IsCrystallineRep H W →
-~~~
+In this directory, [OrdinaryCrystalline.Triangularity](Triangularity.lean#L79) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Slopes.lean](Slopes.lean#L56) at line 56
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem slopes_mem (b κ : ℕ) (hκ : 0 < κ) (hev : 2 ∣ κ) {H : Subgroup (Γ p)} (U : LocalGaloisMatrixFunction p (2 * b + 1)) (hcr : IsCrystallineRep H U)
-~~~
+- $\lbrace H : \mathsf{Subgroup} \thinspace ( \Gamma \thinspace p ) \rbrace$
+
+- $\lbrace W : \mathbf{N1} \thinspace p \thinspace n \rbrace$
+
+- $( \mathsf{hc} : \mathbf{N2} \thinspace H \thinspace W )$
+
+Here $\mathbf{N1}$ denotes `LocalGaloisMatrixFunction`, $\mathbf{N2}$ denotes `IsCrystallineRep`.
+
+The conclusion is
+
+$$
+\exists s , \mathsf{Slopes} \thinspace H \thinspace W \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex_slopes
+    {n : ℕ}
+    {H : Subgroup (Γ p)}
+    {W : LocalGaloisMatrixFunction p n}
+    (hc : IsCrystallineRep H W) :
+    ∃ s, Slopes H W s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Triangularity"]
+    m2["Existence"]
+    m3["FrobeniusCoefficients"]
+    m4["Slopes"]
+    m5["OrdinaryFlag"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AutomorphicCount.Statement](../../RankInduction/AutomorphicCount/Statement.lean) · [OrdinaryCrystalline.Triangularity](Triangularity.lean) · [UnramifiedRepresentation.Existence](../../../GaloisFields/GaloisRepresentations/UnramifiedRepresentation/Existence.lean) · [BreakCriterion.FrobeniusCoefficients](../../../GaloisFields/PadicHodgeTheory/BreakCriterion/FrobeniusCoefficients.lean) · [OrdinaryCrystalline.Slopes](Slopes.lean) · [AutomorphicCount.OrdinaryFlag](../../RankInduction/AutomorphicCount/OrdinaryFlag.lean)
 
 ## Files here
 
@@ -53,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 2 | [OrdinaryCrystalline/Slopes](Slopes.lean) → [AutomorphicCount/OrdinaryFlag](../../RankInduction/AutomorphicCount/OrdinaryFlag.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

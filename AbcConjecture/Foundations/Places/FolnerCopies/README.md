@@ -16,17 +16,50 @@ One exit from this directory is [Family](Family.lean), imported by [Places/Folne
 
 [FolnerCopies/Family](Family.lean) → [Folner/Powers](../Folner/Powers.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Family.lean](Family.lean#L183) at line 183
+## Statement of `off_iff`
 
-~~~lean
-theorem ap_power (hx : ∀ j, (x j).IsOn (c.I j)) : W.ap (c.pow x) = (power W c).ap (power W c).s x := by
-~~~
+In this directory, [FolnerCopies.Blocks](Blocks.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Sets.lean](Sets.lean#L150) at line 150
+- $\lbrace I : \mathsf{Finset} \thinspace \mathsf{Name} \rbrace$
 
-~~~lean
-theorem eventually_absorbs {q : ℕ} (hq : 0 < q) {δ : ℝ} (hδ : 0 < δ) :
-~~~
+- $\lbrace \omega \thinspace \omega^{\prime} : \mathsf{Omega} \thinspace \mathsf{Name} \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{off} \thinspace I \thinspace \omega \thinspace \omega^{\prime} \leftrightarrow \forall n \notin I , \omega \thinspace n = \omega^{\prime} \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem off_iff
+    {I : Finset Name}
+    {ω ω' : Omega Name} :
+    off I ω ω' ↔ ∀ n ∉ I, ω n = ω' n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Variable<br/>FiltrationCalculus"]
+    m1["Blocks"]
+    m2["Family"]
+    m3["Powers"]
+    m4["InequalitySystem"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Places.VariableFiltrationCalculus](../VariableFiltrationCalculus.lean) · [FolnerCopies.Blocks](Blocks.lean) · [FolnerCopies.Family](Family.lean) · [Folner.Powers](../Folner/Powers.lean) · [InvariantDegree.InequalitySystem](../DegreeExistence/InvariantDegree/InequalitySystem.lean)
 
 ## Files here
 
@@ -54,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Folner | 2 | [FolnerCopies/Family](Family.lean) → [Folner/Powers](../Folner/Powers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [Estimate](Estimate.lean), imported by [FatPoint
 
 [Colength/Estimate](Estimate.lean) → [FatDiagonals/Colength](../Colength.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Estimate.lean](Estimate.lean#L102) at line 102
+## Statement of `mixed_le_add`
 
-~~~lean
-theorem le_mass (g : (K.scaled u).Line G) (vol : (K.scaled u).vol ((K.scaled u).cls G) = v) (v0 : 0 < v) (q : IsBoundedRankRational u Q) (rank : ∀ n, (Q n).rank = ρ) (r0 : 0 < ρ)
-~~~
+In this directory, [Colength.MovingIdealHulls](MovingIdealHulls.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [QuotientComparison.lean](QuotientComparison.lean#L103) at line 103
+- $( l : 0 \le \Lambda )$
 
-~~~lean
-theorem exists_image {T : MovingFatPoint₂ O B u} (x : T.Serves X) (y : T.Serves (X * Q)) (e : 0 < ε) : ∀ᶠ n in hyperfilter ℕ, letI q := T.probe n;
-~~~
+- $( N \thinspace H \thinspace A : ( \mathsf{Fun} \thinspace K . k ) . \mathsf{Sub} \thinspace \mathsf{Unit} )$
+
+The conclusion is
+
+$$
+\mathsf{mixed} \thinspace \Lambda \thinspace N \thinspace A \le \mathsf{mixed} \thinspace \Lambda \thinspace H \thinspace A + \mathsf{exc} \thinspace N \thinspace H
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mixed_le_add
+    (l : 0 ≤ Λ)
+    (N H A : (Fun K.k).Sub Unit) :
+    mixed Λ N A ≤ mixed Λ H A + exc N H
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmallDegreeFrames"]
+    m1["MovingIdealHulls"]
+    m2["QuotientComparison"]
+    m3["Estimate"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Colength.SmallDegreeFrames](SmallDegreeFrames.lean) · [Colength.MovingIdealHulls](MovingIdealHulls.lean) · [Colength.QuotientComparison](QuotientComparison.lean) · [Colength.Estimate](Estimate.lean)
 
 ## Files here
 
@@ -57,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Colength.lean | 1 | [Colength/Estimate](Estimate.lean) → [FatDiagonals/Colength](../Colength.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [GaloisRepresenta
 
 [CompactMatrixGroups/Main](Main.lean) → [Purity/MainTheorems](../Purity/MainTheorems.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `k1t`
 
-~~~lean
-theorem compactMatrixGroup_lemma_holds : PadicSections.G.FunctionFieldLanglands.ProductFormulaTraceTheory.RepresentationOffPlacesProperty := by
-~~~
+In a related module on the import path, [ProductFormula.Part05](../../LFunctions/ProductFormula/Part05.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MaximalDeterminant.lean](MaximalDeterminant.lean#L64) at line 64
+- $( f : \mathbf{N1} \thinspace ( \mathsf{GK} \thinspace K ) \thinspace R \thinspace d )$
 
-~~~lean
-theorem one {A : Matrix (Fin d) (Fin d) F} (hA : ∀ i j, ‖(A - 1) i j‖ < 1)
-~~~
+- $( W : \mathbf{N1} \thinspace ( \mathsf{GK} \thinspace K ) \thinspace R \thinspace d^{\prime} )$
+
+Here $\mathbf{N1}$ denotes `MatrixValuedFunction`, $\mathbf{N2}$ denotes `ProductFormulaTraceTheory`.
+
+The conclusion is
+
+$$
+\mathsf{k1} \thinspace ( \mathbf{N2} . \mathsf{tn} \thinspace f \thinspace W ) = \mathsf{k2} \thinspace f \thinspace W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem k1t
+    (f : MatrixValuedFunction (GK K) R d)
+    (W : MatrixValuedFunction (GK K) R d') :
+    k1 (ProductFormulaTraceTheory.tn f W) = k2 f W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MaximalDeterminant"]
+    m1["Part05"]
+    m2["Main"]
+    m3["MemLp"]
+    m4["FiniteImageExtension"]
+    m5["CongruenceComparison"]
+    m0 --> m1
+    m0 --> m2
+    m3 --> m1
+    m4 --> m1
+    m1 --> m5
+```
+
+[CompactMatrixGroups.MaximalDeterminant](MaximalDeterminant.lean) · [ProductFormula.Part05](../../LFunctions/ProductFormula/Part05.lean) · [CompactMatrixGroups.Main](Main.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [Duality.FiniteImageExtension](../../LFunctions/Duality/FiniteImageExtension.lean) · [ProductFormula.CongruenceComparison](../../LFunctions/ProductFormula/CongruenceComparison.lean)
 
 ## Files here
 
@@ -57,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FiniteDeterminantTwist | 1 | [CompactMatrixGroups/Main](Main.lean) → [FiniteDeterminantTwist/Main](../FiniteDeterminantTwist/Main.lean) |
 | FunctionFieldEulerCharacteristic | 1 | [CompactMatrixGroups/Main](Main.lean) → [FunctionFieldEulerCharacteristic/FromReciprocity](../FunctionFieldEulerCharacteristic/FromReciprocity.lean) |
 | Purity | 1 | [CompactMatrixGroups/Main](Main.lean) → [Purity/MainTheorems](../Purity/MainTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

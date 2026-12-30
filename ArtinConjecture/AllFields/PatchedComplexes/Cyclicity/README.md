@@ -16,17 +16,48 @@ One exit from this directory is [IdealDefs](IdealDefs.lean), imported by [Patche
 
 [Cyclicity/IdealDefs](IdealDefs.lean) → [Points/InitialPointDefs](../Points/InitialPointDefs.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IdealDefs.lean](IdealDefs.lean#L11) at line 11
+## Statement of `exists_map_some`
 
-~~~lean
-structure IsRoot [IsLocalRing A] (s : A) : Prop where
-~~~
+In this directory, [Cyclicity.ExteriorValue](ExteriorValue.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Curve.lean](Curve.lean#L28) at line 28
+- $\lbrace \eta : \mathsf{List} \thinspace ( \mathsf{Cap} \thinspace r ) \rbrace$
 
-~~~lean
-theorem exists_vector {𝔠 : Ideal A} [𝔠.IsPrime] (le : 𝔠 ≤ 𝔓) (fix : ∀ x, s x - x ∈ 𝔓) (off : ∃ x, s x - x ∉ 𝔠) :
-~~~
+- $( h : \mathsf{none} \notin \eta )$
+
+The conclusion is
+
+$$
+\exists l : \mathsf{List} \thinspace ( \mathsf{Fin} \thinspace ( r + 1 ) ) , l . \mathsf{map} \thinspace \mathsf{some} = \eta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_map_some
+    {η : List (Cap r)}
+    (h : none ∉ η) :
+    ∃ l : List (Fin (r + 1)), l.map some = η
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OneModule"]
+    m1["ExteriorValue"]
+    m2["ExteriorFunctional"]
+    m3["Exterior"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Cyclicity.OneModule](OneModule.lean) · [Cyclicity.ExteriorValue](ExteriorValue.lean) · [Cyclicity.ExteriorFunctional](ExteriorFunctional.lean) · [Cyclicity.Exterior](Exterior.lean)
 
 ## Files here
 
@@ -69,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFieldsProofs | 1 | [Cyclicity/IdealDefs](IdealDefs.lean) → [GroupRingLinkage/Linkage](../../../AllFieldsProofs/PatchedComplexes/GroupRingLinkage/Linkage.lean) |
 | CommonCurve | 1 | [Cyclicity/IdealDefs](IdealDefs.lean) → [CommonCurve/Depth](../CommonCurve/Depth.lean) |
 | Compression | 1 | [Cyclicity/Defs](Defs.lean) → [Compression/BoundedAbove](../Compression/BoundedAbove.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

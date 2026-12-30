@@ -16,17 +16,51 @@ One exit from this directory is [GaussPoints/Statement](GaussPoints/Statement.le
 
 [GaussPoints/Statement](GaussPoints/Statement.lean) → [IwasawaAlgebraModules/Statement](../IwasawaAlgebraModules/Statement.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [GaussPoints/Statement.lean](GaussPoints/Statement.lean#L18) at line 18
+## Statement of `polydiscPolyGauss_eq_zero`
 
-~~~lean
-structure liesOverOpenImage (d e : ℕ)
-~~~
+In this subtree, [TranslatedNorms.Polynomials](GaussPoints/TranslatedNorms/Polynomials.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CleanQuotient/TorsionCoset/TaylorSeries.lean](CleanQuotient/TorsionCoset/TaylorSeries.lean#L107) at line 107
+- $( f : \mathbf{N1} \thinspace S )$
 
-~~~lean
-theorem taylorShift_X {r : ℝ} (hr : 0 < r) {z : Fin g → ℂ_[p]} (hz : ∀ i, ‖z i‖ ≤ r) (i : Fin g) :
-~~~
+Here $\mathbf{N1}$ denotes `polydiscPolyRing`, $\mathbf{N2}$ denotes `polydiscPolyGauss`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace S \thinspace f = 0 \leftrightarrow f = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem polydiscPolyGauss_eq_zero
+    (f : polydiscPolyRing S) :
+    polydiscPolyGauss S f = 0 ↔ f = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AbsoluteValues"]
+    m1["Polynomials"]
+    m2["AlgebraicIndependence"]
+    m3["MemLp"]
+    m4["MonomialLowerBound"]
+    m5["FunctionField"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TranslatedNorms.AbsoluteValues](GaussPoints/TranslatedNorms/AbsoluteValues.lean) · [TranslatedNorms.Polynomials](GaussPoints/TranslatedNorms/Polynomials.lean) · [TranslatedNorms.AlgebraicIndependence](GaussPoints/TranslatedNorms/AlgebraicIndependence.lean) · [Compatibility.MemLp](../../../ForMathlib/Compatibility/MemLp.lean) · [TranslatedNorms.MonomialLowerBound](GaussPoints/TranslatedNorms/MonomialLowerBound.lean) · [TranslatedNorms.FunctionField](GaussPoints/TranslatedNorms/FunctionField.lean)
 
 ## Subdirectories
 
@@ -60,5 +94,3 @@ theorem taylorShift_X {r : ℝ} (hr : 0 < r) {z : Fin g → ℂ_[p]} (hz : ∀ i
 | LeafFromCurves | 5 | [CleanQuotient/FormalExponential](CleanQuotient/FormalExponential.lean) → [LogarithmOverBase/Main](../LeafFromCurves/LogarithmOverBase/Main.lean) |
 | AlmostOrthogonalBases | 4 | [Decomposition/FullRankPoint](GaussPoints/Decomposition/FullRankPoint.lean) → [AlmostOrthogonalBases/Corollaries](../AlmostOrthogonalBases/Corollaries.lean) |
 | ConstantClasses | 3 | [GaussPoints/TranslationExponentialSums](GaussPoints/TranslationExponentialSums.lean) → [LeafRestriction/Substitution](../ConstantClasses/LeafRestriction/Substitution.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

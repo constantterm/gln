@@ -16,17 +16,48 @@ One exit from this directory is [KernelFiniteness](KernelFiniteness.lean), impor
 
 [ArtinSchreierCurves/KernelFiniteness](KernelFiniteness.lean) → [MainTheorems/GeometricRank](../MainTheorems/GeometricRank.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [KernelFiniteness.lean](KernelFiniteness.lean#L103) at line 103
+## Statement of `a1_fac`
 
-~~~lean
-theorem upperHalfVerticesAnyOrder_holds : UpperHalfVerticesAnyOrder := by
-~~~
+In this directory, [ArtinSchreierCurves.CurveEquation](CurveEquation.lean#L71) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PlaceOverThree.lean](PlaceOverThree.lean#L87) at line 87
+- $( I : \mathsf{Ideal} \thinspace ( \mathsf{Rb} \thinspace \kappa ) )$
 
-~~~lean
-theorem exists_place_over_three_algebraicClosure : IsAlgClosure ℚ (AlgebraicClosure ℚ) ∧ ∃ W : ValuationSubring (AlgebraicClosure ℚ), W.valuation ((3 : ℕ) : AlgebraicClosure ℚ) < 1 := by
-~~~
+- $( h : I \ne \bot )$
+
+The conclusion is
+
+$$
+\exists E , 0 \le E \land \mathsf{mE} \thinspace E = I
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem a1_fac
+    (I : Ideal (Rb κ))
+    (h : I ≠ ⊥) :
+    ∃ E, 0 ≤ E ∧ mE E = I
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["CurveEquation"]
+    m2["DegreeFiltration"]
+    m3["TorsionClassRank"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ArtinSchreierCurves.Defs](Defs.lean) · [ArtinSchreierCurves.CurveEquation](CurveEquation.lean) · [ArtinSchreierCurves.DegreeFiltration](DegreeFiltration.lean) · [ArtinSchreierCurves.TorsionClassRank](TorsionClassRank.lean)
 
 ## Files here
 
@@ -66,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | InfiniteGeometricImage | 1 | [ArtinSchreierCurves/PlaceOverThree](PlaceOverThree.lean) → [CyclotomicWeights/LocalOpenImage](../../InfiniteGeometricImage/CyclotomicWeights/LocalOpenImage.lean) |
 | MainTheorems | 1 | [ArtinSchreierCurves/KernelFiniteness](KernelFiniteness.lean) → [MainTheorems/GeometricRank](../MainTheorems/GeometricRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

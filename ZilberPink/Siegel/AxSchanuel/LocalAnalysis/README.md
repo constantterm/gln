@@ -16,17 +16,53 @@ One exit from this directory is [InjectiveDerivative](InjectiveDerivative.lean),
 
 [LocalAnalysis/InjectiveDerivative](InjectiveDerivative.lean) → [Assembly/Main](../../Assembly/Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InjectiveDerivative.lean](InjectiveDerivative.lean#L59) at line 59
+## Statement of `deriv_deriv_nonpos_of_isLocalMax`
 
-~~~lean
-theorem C0_holds : C0 := by
-~~~
+In this directory, [LocalAnalysis.SecondDerivative](SecondDerivative.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LineRestriction.lean](LineRestriction.lean#L19) at line 19
+- $( g : \mathbb{R} \to \mathbb{R} )$
 
-~~~lean
-theorem nonvanishing_locus_connected : C2o := by
-~~~
+- $( \mathsf{hc} : \mathsf{ContinuousAt} \thinspace g \thinspace 0 )$
+
+- $( \mathsf{hg} : \mathsf{IsLocalMax} \thinspace g \thinspace 0 )$
+
+The conclusion is
+
+$$
+\mathsf{deriv} \thinspace ( \mathsf{deriv} \thinspace g ) \thinspace 0 \le 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deriv_deriv_nonpos_of_isLocalMax
+    (g : ℝ → ℝ)
+    (hc : ContinuousAt g 0)
+    (hg : IsLocalMax g 0) :
+    deriv (deriv g) 0 ≤ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["SecondDerivative"]
+    m2["Assembly.Main"]
+    m3["OptimalSubvarieties.Main"]
+    m4["ComplexStructure"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Statements.Part01](../Statements/Part01.lean) · [LocalAnalysis.SecondDerivative](SecondDerivative.lean) · [Assembly.Main](../../Assembly/Main.lean) · [OptimalSubvarieties.Main](../../../SiegelEffective/OptimalSubvarieties/Main.lean) · [SiegelSpace.ComplexStructure](../Lemmas/SiegelSpace/ComplexStructure.lean)
 
 ## Files here
 
@@ -54,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 4 | [LocalAnalysis/InjectiveDerivative](InjectiveDerivative.lean) → [Assembly/Main](../../Assembly/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [InductionAdjunction/Main](Main.lean) → [ConductorBounds/StepBound](../../../SolubleLayers/AutomorphicForms/ConductorBounds/StepBound.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L104) at line 104
+## Statement of `conv_iff`
 
-~~~lean
-theorem adj_holds : Adj := fun F K _ _ _ _ _ =>
-~~~
+In this directory, [InductionAdjunction.ProjectionFormula](ProjectionFormula.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProjectionFormula.lean](ProjectionFormula.lean#L242) at line 242
+- $( a : \mathsf{Dat} \thinspace F )$
 
-~~~lean
-theorem ind_mul (b : Dat K) (a : Dat F) (v : RamanujanSelberg.Pl F) (m : ℕ) :
-~~~
+The conclusion is
+
+$$
+\mathsf{Conv} \thinspace a \leftrightarrow \forall x : \mathbb{R} , 0 \lt x \to \mathsf{Summable} \thinspace ( \mathsf{wt} \thinspace a \thinspace x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conv_iff
+    (a : Dat F) :
+    Conv a ↔ ∀ x : ℝ, 0 < x → Summable (wt a x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NumberTheoreticLemmas"]
+    m1["ProjectionFormula"]
+    m2["PowerSums"]
+    m3["Main"]
+    m4["SumOfFamilies"]
+    m5["Places"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[CuspFormVectors.NumberTheoreticLemmas](../../../../Functoriality/SmallRank/AutomorphicForms/CuspFormVectors/NumberTheoreticLemmas.lean) · [InductionAdjunction.ProjectionFormula](ProjectionFormula.lean) · [RankinSelbergPairing.PowerSums](../RankinSelbergPairing/PowerSums.lean) · [InductionAdjunction.Main](Main.lean) · [SolvableTowerCompatibility.SumOfFamilies](../../AutomorphicForms/SolvableTowerCompatibility/SumOfFamilies.lean) · [OperationsExistence.Places](../../GaloisRepresentations/OperationsExistence/Places.lean)
 
 ## Files here
 
@@ -57,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 3 | [InductionAdjunction/Main](Main.lean) → [CyclicBaseChange/PointSequence](../../Assembly/CyclicBaseChange/PointSequence.lean) |
 | GaloisRepresentations | 3 | [InductionAdjunction/ProjectionFormula](ProjectionFormula.lean) → [OperationsExistence/Places](../../GaloisRepresentations/OperationsExistence/Places.lean) |
 | SolubleLayers | 2 | [InductionAdjunction/Main](Main.lean) → [ConductorBounds/StepBound](../../../SolubleLayers/AutomorphicForms/ConductorBounds/StepBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [SmoothCase](SmoothCase.lean), imported by [Gene
 
 [LipschitzBounds/SmoothCase](SmoothCase.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SmoothCase.lean](SmoothCase.lean#L48) at line 48
+## Statement of `n2_nonneg`
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.St_r1 → ConverseTheoremPreliminaries.SliceMeasureIntegration → ConverseTheoremPreliminaries.ConvolutionPairingAdjoint → RealPlaceAdelicEmbedding → Translation…
-~~~
+In this directory, [LipschitzBounds.Telescoping](Telescoping.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NearIdentity.lean](NearIdentity.lean#L23) at line 23
+- $( F : G \thinspace k \thinspace n \to \mathbb{C} )$
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.St_base → ConverseTheoremPreliminaries.SliceMeasureIntegration → ConverseTheoremPreliminaries.ConvolutionPairingAdjoint → St_dec → St_lip → St_near := by
-~~~
+The conclusion is
+
+$$
+0 \le \mathsf{n2} \thinspace F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem n2_nonneg
+    (F : G k n → ℂ) :
+    0 ≤ n2 F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SphericalSquareEstimates"]
+    m1["Telescoping"]
+    m2["NearIdentity"]
+    m3["LeadingCoefficients"]
+    m4["NearbyCuspForm"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[GodementJacquet.SphericalSquareEstimates](../../../GodementJacquet/SphericalSquareEstimates.lean) · [LipschitzBounds.Telescoping](Telescoping.lean) · [LipschitzBounds.NearIdentity](NearIdentity.lean) · [ColumnDeterminant.LeadingCoefficients](../ColumnDeterminant/LeadingCoefficients.lean) · [LaplaceEigenvalues.NearbyCuspForm](../../LaplaceEigenvalues/NearbyCuspForm.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LaplaceEigenvalues | 2 | [LipschitzBounds/NearIdentity](NearIdentity.lean) → [LaplaceEigenvalues/NearbyCuspForm](../../LaplaceEigenvalues/NearbyCuspForm.lean) |
 | EveryPlace | 1 | [LipschitzBounds/SmoothCase](SmoothCase.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

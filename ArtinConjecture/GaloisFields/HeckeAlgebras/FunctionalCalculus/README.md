@@ -16,17 +16,48 @@ One exit from this directory is [MainKey](MainKey.lean), imported by [LinearMeth
 
 [FunctionalCalculus/MainKey](MainKey.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MainKey.lean](MainKey.lean#L8) at line 8
+## Statement of `mapsTo_closedSpan`
 
-~~~lean
-theorem ArtinGalois.ConditionalImplications.xInv_holds : ArtinGalois.ConditionalImplications.SphericalClosureInvarianceClaim := ArtinGaloisProofs.ClosedSpanOperatorsKey.xInv_direct
-~~~
+In this directory, [FunctionalCalculus.ClosedSpanOperatorsKey](ClosedSpanOperatorsKey.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SmoothingCommutesKey.lean](SmoothingCommutesKey.lean#L101) at line 101
+- $( A : E \to L [ \mathbb{C} ] \thinspace E )$
 
-~~~lean
-theorem smoothingCommutesHecke_holds : ArtinGalois.AutomorphicHeckeAnalysis.HeckeSpectralCalculusStatements.SmoothingCommutesHecke := by
-~~~
+$$
+( h : \forall s \in S , A \thinspace s \in \mathsf{ClosedSpan}_{2} \thinspace S )
+$$
+
+The conclusion is
+
+$$
+\forall w \in \mathsf{ClosedSpan}_{2} \thinspace S , A \thinspace w \in \mathsf{ClosedSpan}_{2} \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mapsTo_closedSpan
+    (A : E →L[ℂ] E)
+    (h : ∀ s ∈ S, A s ∈ ClosedSpan₂ S) :
+    ∀ w ∈ ClosedSpan₂ S, A w ∈ ClosedSpan₂ S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClosedSpanOperatorsKey"]
+    m1["AssemblyKey"]
+    m2["SmoothingCommutesKey"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[FunctionalCalculus.ClosedSpanOperatorsKey](ClosedSpanOperatorsKey.lean) · [FunctionalCalculus.AssemblyKey](AssemblyKey.lean) · [FunctionalCalculus.SmoothingCommutesKey](SmoothingCommutesKey.lean)
 
 ## Files here
 
@@ -66,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 2 | [FunctionalCalculus/SmoothingCommutesKey](SmoothingCommutesKey.lean) → [UnramifiedTestFunctions/WhittakerTransformUnit](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/UnramifiedTestFunctions/WhittakerTransformUnit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

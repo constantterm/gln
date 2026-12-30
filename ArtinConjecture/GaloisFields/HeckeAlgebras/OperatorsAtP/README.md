@@ -16,17 +16,51 @@ One exit from this directory is [Commutativity](Commutativity.lean), imported by
 
 [OperatorsAtP/Commutativity](Commutativity.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Commutativity.lean](Commutativity.lean#L78) at line 78
+## Statement of `pPart_mul`
 
-~~~lean
-theorem upOperatorsCommuteForUniformisers_holds : ArtinGalois.Fam.UpOperatorsCommuteForUniformisers := by
-~~~
+In this directory, [OperatorsAtP.Commutativity](Commutativity.lean#L12) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DiagonalCommutation.lean](DiagonalCommutation.lean#L82) at line 82
+$$
+( x \thinspace y : \mathsf{FiniteAdelicGL}_{11} \thinspace D )
+$$
 
-~~~lean
-theorem comm_z (c : Coef B) (W0 : BasicWeightData D) (n : ℕ) (𝔞 : Ideal (LevelWeightDiamondAlgebra D c n)) (cc : ℕ)
-~~~
+The conclusion is
+
+$$
+\mathsf{pPart} \thinspace D \thinspace ( x \cdot y ) = \mathsf{pPart} \thinspace D \thinspace x \cdot \mathsf{pPart} \thinspace D \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma pPart_mul
+    (x y : FiniteAdelicGL₁₁ D) :
+    pPart D (x * y) = pPart D x * pPart D y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GlobalFactorization"]
+    m1["Commutativity"]
+    m2["MemLp"]
+    m3["Families"]
+    m4["FixedPrimesPreliminaries"]
+    m5["AuxiliaryHeckeAlgebra"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[OperatorsAtP.GlobalFactorization](GlobalFactorization.lean) · [OperatorsAtP.Commutativity](Commutativity.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [Assembly.Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) · [Assembly.FixedPrimesPreliminaries](../../../SolubleLayers/LinearMethod/Assembly/FixedPrimesPreliminaries.lean) · [Assembly.AuxiliaryHeckeAlgebra](../../../SolubleLayers/LinearMethod/Assembly/AuxiliaryHeckeAlgebra.lean)
 
 ## Files here
 
@@ -66,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SolubleLayers | 10 | [OperatorsAtP/Commutativity](Commutativity.lean) → [Assembly/AuxiliaryHeckeAlgebra](../../../SolubleLayers/LinearMethod/Assembly/AuxiliaryHeckeAlgebra.lean) |
 | Families | 9 | [OperatorsAtP/DiagonalCommutation](DiagonalCommutation.lean) → [HeckeOperators/Existence](../../Families/HeckeOperators/Existence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

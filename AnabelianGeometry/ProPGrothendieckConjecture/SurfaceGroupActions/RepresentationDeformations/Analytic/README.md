@@ -16,17 +16,49 @@ One exit from this directory is [Averaging](Averaging.lean), imported by [Repres
 
 [Analytic/Averaging](Averaging.lean) → [Assembly/Part03](../Assembly/Part03.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Averaging.lean](Averaging.lean#L7) at line 7
+## Statement of `a2_gen`
 
-~~~lean
-theorem averaging_of_layerCohomology (ha : LayerCohomology) (tf : InvariantHomomorphismsExtend) : AV := by
-~~~
+In this directory, [Analytic.Stability](Stability.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LogarithmBound.lean](LogarithmBound.lean#L250) at line 250
+- $( \mathsf{hO} : \mathsf{IsOpen} \thinspace ( O : \mathsf{Set} \thinspace X . Q ) )$
 
-~~~lean
-theorem a1_main (hl : PadicCharacterCoordinates) : A1 := fun p _ X => by
-~~~
+The conclusion is
+
+$$
+\exists G : \mathsf{Set} \thinspace X . Q , G . \mathsf{Finite} \land G \subseteq O \land \forall D : \mathsf{Subgroup} \thinspace X . Q , \mathsf{IsClosed} \thinspace ( D : \mathsf{Set} \thinspace X . Q ) \to G \subseteq D \to O \le D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem a2_gen
+    (hO : IsOpen (O : Set X.Q)) :
+    ∃ G : Set X.Q, G.Finite ∧ G ⊆ O ∧ ∀ D : Subgroup X.Q, IsClosed (D : Set X.Q) → G ⊆ D → O ≤ D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GoodThickening"]
+    m1["AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroup<br/>Actions.RepresentationDeformations.Analytic.Stability"]
+    m2["SimilitudeLifting"]
+    m3["SubfieldBasis"]
+    m4["AtEveryPrime.ProPGrothendieckConjecture.SurfaceGroup<br/>Actions.RepresentationDeformations.Analytic.Stability"]
+    m5["Part13"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Assembly.GoodThickening](../Assembly/GoodThickening.lean) · [Analytic.Stability](Stability.lean) · [CocycleClause.SimilitudeLifting](../CocycleClause/SimilitudeLifting.lean) · [MatrixLogarithm.SubfieldBasis](../../../VirtuallySolubleAction/Logarithms/MatrixLogarithm/SubfieldBasis.lean) · [Analytic.Stability](../../../../AtEveryPrime/ProPGrothendieckConjecture/SurfaceGroupActions/RepresentationDeformations/Analytic/Stability.lean) · [LemmasPart06.Part13](../../../Monodromy/LemmasPart06/Part13.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | VirtuallySolubleAction | 3 | [Analytic/Stability](Stability.lean) → [MatrixLogarithm/SubfieldBasis](../../../VirtuallySolubleAction/Logarithms/MatrixLogarithm/SubfieldBasis.lean) |
 | AtEveryPrime | 2 | [Analytic/LogarithmBound](LogarithmBound.lean) → [Analytic/LogarithmBound](../../../../AtEveryPrime/ProPGrothendieckConjecture/SurfaceGroupActions/RepresentationDeformations/Analytic/LogarithmBound.lean) |
 | UnipotentFunctions | 2 | [Analytic/LogarithmBound](LogarithmBound.lean) → [UnipotentFunctions/Analyticity](../../UnipotentFunctions/Analyticity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

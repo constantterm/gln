@@ -16,17 +16,47 @@ One exit from this directory is [BranchJets](BranchJets.lean), imported by [Asse
 
 [BranchTransfer/BranchJets](BranchJets.lean) → [LegendreFamily/LevelThree](../../Assembly/LegendreFamily/LevelThree.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BranchJets.lean](BranchJets.lean#L187) at line 187
+## Statement of `fr_eq`
 
-~~~lean
-theorem branch_jets_of_nodeBranches (B : NodeBranchesStatement) : BranchTransferFirstStatement := fun k A dg 𝒮 𝒮₁ => (B k A dg 𝒮 𝒮₁).mono fun _ B K₀ n g Φ K _ l δ Ax _ _ c e₁ e₂ e₃ e₄ e₅ _ _ _ _ _ _ _ _…
-~~~
+In this directory, [BranchTransfer.BranchJets](BranchJets.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BranchValues.lean](BranchValues.lean#L17) at line 17
+- $( x )$
 
-~~~lean
-theorem _root_.TranscendenceDegreeOne.E.thinMapOnBranches_of_moveTrivialOffSmallPart (T : MoveTrivialOffSmallPart) : ThinMapOnBranches := thn xiQ T
-~~~
+The conclusion is
+
+$$
+\exists f , c . \mathsf{iso} \thinspace j \thinspace ( . C \thinspace f ) = c . \mathsf{cov} . \mathsf{fr} \thinspace j \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fr_eq
+    (x) :
+    ∃ f, c.iso j (.C f) = c.cov.fr j x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdaptedFrame"]
+    m1["BranchJets"]
+    m2["HurwitzSeries"]
+    m3["ScalarProjector"]
+    m4["LevelThree"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[BranchTransfer.AdaptedFrame](AdaptedFrame.lean) · [BranchTransfer.BranchJets](BranchJets.lean) · [NodeJets.HurwitzSeries](../../FormalGeometry/NodeJets/HurwitzSeries.lean) · [NodeJets.ScalarProjector](../../FormalGeometry/NodeJets/ScalarProjector.lean) · [LegendreFamily.LevelThree](../../Assembly/LegendreFamily/LevelThree.lean)
 
 ## Files here
 
@@ -69,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 4 | [BranchTransfer/BranchJets](BranchJets.lean) → [LegendreFamily/LevelThree](../../Assembly/LegendreFamily/LevelThree.lean) |
 | StablePoints | 3 | [BranchTransfer/BlockMatrices](BlockMatrices.lean) → [StablePoints/Main](../StablePoints/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

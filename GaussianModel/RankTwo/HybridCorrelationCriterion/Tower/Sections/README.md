@@ -16,17 +16,47 @@ One exit from this directory is [Mass/ConvolutionBound](Mass/ConvolutionBound.le
 
 [Mass/ConvolutionBound](Mass/ConvolutionBound.lean) → [Tower/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Mass/ConvolutionBound.lean](Mass/ConvolutionBound.lean#L31) at line 31
+## Statement of `low_congr`
 
-~~~lean
-theorem prod_le_mass : ∏ j ∈ s, (O.of j).weight (rung B s.card 0) ≤ O.mass u s B := by
-~~~
+In this directory, [Sections.FlagSums](FlagSums.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Existence.lean](Existence.lean#L18) at line 18
+- $( h : \forall j \in s , c \thinspace j = c^{\prime} \thinspace j )$
 
-~~~lean
-theorem exists_sections {K F : Ground} (O : Origin K) (e : K.Hom F) {D : F.S.Prim} {ε : ℝ} (x : Surf.Nef (1 / 2, D)) (x' : Surf.Nef (1 / 2, -D)) (p : 0 < ε) :
-~~~
+The conclusion is
+
+$$
+\mathsf{low} \thinspace c \thinspace s \thinspace r = \mathsf{low} \thinspace c^{\prime} \thinspace s \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem low_congr
+    (h : ∀ j ∈ s, c j = c' j) :
+    low c s r = low c' s r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SiteRelations"]
+    m1["FlagSums"]
+    m2["Systems"]
+    m3["ConditionCount"]
+    m4["StaircaseHull"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[RichFields.SiteRelations](../../../../MaassForms/RichFields/SiteRelations.lean) · [Sections.FlagSums](FlagSums.lean) · [Variety.Systems](../../../../MaassForms/Variety/Systems.lean) · [Sections.ConditionCount](ConditionCount.lean) · [Mass.StaircaseHull](Mass/StaircaseHull.lean)
 
 ## Subdirectories
 
@@ -75,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SteinbergRankThree | 22 | [Factor/Main](Factor/Main.lean) → [Sections/Existence](../../../../SteinbergRankThree/Descent/Tower/Construction/Existence/Sections/Existence.lean) |
 | Main.lean | 2 | [Sections/Existence](Existence.lean) → [Tower/Main](../Main.lean) |
 | BallIntersectionNumbers.lean | 1 | [Sections/Defs](Defs.lean) → [Tower/BallIntersectionNumbers](../BallIntersectionNumbers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

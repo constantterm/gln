@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [HarmonicEigenclasses/Main](Main.lean) → [BettiBound/HarmonicForms](../BettiBound/HarmonicForms.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L58) at line 58
+## Statement of `ThetaMeasures.Z.harmonicClassComparison_holds`
 
-~~~lean
-theorem ThetaMeasures.Z.harmonicClassComparison_holds : ThetaMeasures.Z.HarmonicClassComparison :=
-~~~
+In this directory, [HarmonicEigenclasses.Main](Main.lean#L58) gives the following theorem. Section variables and instances remain in scope.
 
-From [Model.lean](Model.lean#L15) at line 15
+Here $\mathbf{N1}$ denotes `HarmonicClassComparison`.
 
-~~~lean
-structure WeightModel (Q : ThetaMeasures.NumberFieldWithRank) [IsTotallyComplex Q.K] (Uw : ∀ w : RamanujanSelberg.Pl Q.K, Subgroup (GL (Fin Q.N) (w.adicCompletion Q.K)))
-~~~
+The conclusion is
+
+$$
+\mathsf{ThetaMeasures} . Z . \mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ThetaMeasures.Z.harmonicClassComparison_holds :
+    ThetaMeasures.Z.HarmonicClassComparison
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Representing<br/>MapUniqueness"]
+    m1["Main"]
+    m2["PositivePairing"]
+    m3["HarmonicForms"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[HarmonicEigenclasses.RepresentingMapUniqueness](RepresentingMapUniqueness.lean) · [HarmonicEigenclasses.Main](Main.lean) · [HarmonicCochains.PositivePairing](../../../GaloisFields/AutomorphicForms/HarmonicCochains/PositivePairing.lean) · [BettiBound.HarmonicForms](../BettiBound/HarmonicForms.lean)
 
 ## Files here
 
@@ -73,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | BettiBound | 2 | [HarmonicEigenclasses/Main](Main.lean) → [BettiBound/HarmonicForms](../BettiBound/HarmonicForms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

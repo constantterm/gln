@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [ArthurParameters
 
 [FormalScheme/Main](Main.lean) → [AmbientVariety/Main](../Main.lean) → … 4 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L49) at line 49
+## Statement of `mem_up`
 
-~~~lean
-theorem eventually_embeds [Formal.IsLocallyFinite 𝔖.k 𝔖.F.p] :
-~~~
+In this directory, [FormalScheme.Disconnected](Disconnected.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SectionValues.lean](SectionValues.lean#L204) at line 204
+- $\lbrace x : C \rbrace$
 
-~~~lean
-theorem Sheet.exists_function (C : 𝔅.Sheet U) (h : z ∈ U) (m : z ∈ V) :
-~~~
+The conclusion is
+
+$$
+x . 1 \in \mathsf{up} \thinspace U \leftrightarrow x \in U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_up
+    {x : C} :
+    x.1 ∈ up U ↔ x ∈ U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CartierTrace.Main"]
+    m1["Disconnected"]
+    m2["ProjectiveModel.Main"]
+    m3["FormalScheme.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CartierTrace.Main](../../../Ramanujan/FormalSchemes/CartierTrace/Main.lean) · [FormalScheme.Disconnected](Disconnected.lean) · [ProjectiveModel.Main](../../../Ramanujan/FormalSchemes/ProjectiveModel/Main.lean) · [FormalScheme.Main](Main.lean)
 
 ## Files here
 
@@ -72,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [FormalScheme/Main](Main.lean) → [AmbientVariety/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

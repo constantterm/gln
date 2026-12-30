@@ -16,17 +16,49 @@ One exit from this directory is [Induction](Induction.lean), imported by [Fontai
 
 [Divisor/Induction](Induction.lean) → [Cover/Curve](../Curve.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Induction.lean](Induction.lean#L9) at line 9
+## Statement of `base_mono`
 
-~~~lean
-theorem IsDivisor.admissible_induction (hD : IsDivisor D) (d0 : 0 < d) {p : (Pt K → ℝ) → Prop}
-~~~
+In this directory, [Divisor.Basic](Basic.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Approximation.lean](Approximation.lean#L239) at line 239
+- $( h : c \le c^{\prime} )$
 
-~~~lean
-theorem isTest_of_sheets [Finite K] (h : ∀ κ, Weil.IsTest fun u => D ⟨u, κ⟩) : IsTest D := by
-~~~
+The conclusion is
+
+$$
+( \mathsf{base} \thinspace c : \mathsf{Pt} \thinspace K \to \mathbb{R} ) \le \mathsf{base} \thinspace c^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem base_mono
+    (h : c ≤ c') :
+    (base c : Pt K → ℝ) ≤ base c'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Divisor.Defs"]
+    m1["Divisor.Basic"]
+    m2["BaseCurve.Defs"]
+    m3["TestFunctions"]
+    m4["Dilation"]
+    m5["FreeDivisor.Basic"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Divisor.Defs](Defs.lean) · [Divisor.Basic](Basic.lean) · [BaseCurve.Defs](../../BaseCurve/Defs.lean) · [Divisor.TestFunctions](TestFunctions.lean) · [WeakCurve.Dilation](../WeakCurve/Dilation.lean) · [FreeDivisor.Basic](../FreeDivisor/Basic.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Local | 5 | [Divisor/TestFunctions](TestFunctions.lean) → [Towers/Quotient](../../Local/Towers/Quotient.lean) |
 | WeakCurve | 5 | [Divisor/Approximation](Approximation.lean) → [WeakCurve/Basic](../WeakCurve/Basic.lean) |
 | FarFibre | 4 | [Divisor/PartitionOfUnity](PartitionOfUnity.lean) → [FarFibre/Specialisation](../FarFibre/Specialisation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

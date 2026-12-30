@@ -16,17 +16,52 @@ One exit from this directory is [LemmasPart03/Main](LemmasPart03/Main.lean), imp
 
 [LemmasPart03/Main](LemmasPart03/Main.lean) → [Weights/WeightsAndLocalLaw](../../ProPReciprocityLaw/ReciprocityAtEveryPrime/Weights/WeightsAndLocalLaw.lean) → [ReciprocityAtEveryPrime/ProPReciprocityAtEveryPrime](../../ProPReciprocityLaw/ReciprocityAtEveryPrime/ProPReciprocityAtEveryPrime.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [LemmasPart03/Main.lean](LemmasPart03/Main.lean#L14) at line 14
+## Statement of `mem_iff_wedge_eq_zero`
 
-~~~lean
-theorem en_pre (t3 : T3) : MonodromyFinalStatementVariant := monodromy_final_of_lemmas ProPGrothendieck.MotivicMarkedExtensions.T1.Top.c1_head.1 (layer_action_of_root_lemmas (layerActionLemma4_of mainRe…
-~~~
+In this subtree, [FiniteOrderPoints.Part01](FiniteOrderPoints/Part01.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StatementPart02.lean](StatementPart02.lean#L8) at line 8
+- $\lbrace \delta : ( \mathsf{Fin} \thinspace r \to n ) \to k \rbrace$
 
-~~~lean
-def ForallSixMonodromyConditions (R : (_ _ _ _ _ _ : Prop) → Prop) : Prop := E.AA fun p _ _ _ P _ _ _ _ _ _ _ _ _ _ j π => (∃ g, E.IsSurfaceGroupOfGenus P g) →
-~~~
+- $\lbrace w \rbrace$
+
+Here $\mathbf{N1}$ denotes `DecomposableVectorSpace`.
+
+The conclusion is
+
+$$
+w \in \mathbf{N1} \thinspace \delta \leftrightarrow \mathsf{We} \thinspace \delta \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_iff_wedge_eq_zero
+    {δ : (Fin r → n) → k}
+    {w} :
+    w ∈ DecomposableVectorSpace δ ↔ We δ w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DecomposableVector"]
+    m1["Part01"]
+    m2["TangentFormSimilitude"]
+    m3["Main"]
+    m4["BigImageOfMagnus<br/>Representation"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[FiniteOrderPoints.DecomposableVector](FiniteOrderPoints/DecomposableVector.lean) · [FiniteOrderPoints.Part01](FiniteOrderPoints/Part01.lean) · [FiniteOrderPoints.TangentFormSimilitude](FiniteOrderPoints/TangentFormSimilitude.lean) · [LemmasPart06.Main](LemmasPart06/Main.lean) · [BigMonodromy.BigImageOfMagnusRepresentation](../../ProPReciprocityLaw/ReciprocityAtEveryPrime/BigMonodromy/BigImageOfMagnusRepresentation.lean)
 
 ## Subdirectories
 
@@ -87,5 +122,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BigImage | 35 | [FiniteOrderPoints/Nilpotence](FiniteOrderPoints/Nilpotence.lean) → [BigImage/BigImageTheorems](../BigImage/BigImageTheorems.lean) |
 | ProPReciprocityLaw | 17 | [LemmasPart03/Main](LemmasPart03/Main.lean) → [Weights/WeightsAndLocalLaw](../../ProPReciprocityLaw/ReciprocityAtEveryPrime/Weights/WeightsAndLocalLaw.lean) |
 | ReciprocityLaw | 14 | [Monodromy/Part02](Part02.lean) → [HodgeTateWeights/AbelianWeightsUnconditional](../../ReciprocityLaw/HodgeTateWeights/AbelianWeightsUnconditional.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

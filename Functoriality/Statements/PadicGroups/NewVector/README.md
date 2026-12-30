@@ -16,17 +16,53 @@ One exit from this directory is [Defs](Defs.lean), imported by [LocalFields/Weil
 
 [NewVector/Defs](Defs.lean) → [WeilDeligneConductor/Defs](../../LocalFields/WeilDeligneConductor/Defs.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L27) at line 27
+## Statement of `exists_Xs_eq_of_ne_zero`
 
-~~~lean
-structure SphericalVectorData (ψ : AddChar (Fv F v) Circle) (z : Fin m → ℂ) (Λ' : (UnramifiedPrincipalSeries₂ v z).Y →ₗ[ℂ] ℂ) (y' : (UnramifiedPrincipalSeries₂ v z).Y) : Prop where
-~~~
+In this directory, [NewVector.SymmetricLaurentPolynomials](SymmetricLaurentPolynomials.lean#L128) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L129) at line 129
+- $( v : \mathsf{Pl} \thinspace F )$
 
-~~~lean
-theorem newVector : AutomorphicRepresentationsGL.SupercuspidalCorrespondenceExists → LocalCorrespondence.MOD → GenericNewVector.NewVectorTheorem → NewOne → AdditiveCharacterLevelComparison → (∀ a ε r, L…
-~~~
+- $\lbrace u : \mathbb{C} \rbrace$
+
+- $( h : u \ne 0 )$
+
+The conclusion is
+
+$$
+\exists s , \mathsf{Xs} \thinspace v \thinspace s = u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_Xs_eq_of_ne_zero
+    (v : Pl F)
+    {u : ℂ}
+    (h : u ≠ 0) :
+    ∃ s, Xs v s = u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["SymmetricLaurent<br/>Polynomials"]
+    m2["LocalConverseTheorem"]
+    m3["GammaComparison"]
+    m4["SphericalWhittaker"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[NewVector.Defs](Defs.lean) · [NewVector.SymmetricLaurentPolynomials](SymmetricLaurentPolynomials.lean) · [LocalRankinSelberg.LocalConverseTheorem](../../../SmallRank/LFunctions/LocalRankinSelberg/LocalConverseTheorem.lean) · [LocalRankinSelberg.GammaComparison](../../../SmallRank/LFunctions/LocalRankinSelberg/GammaComparison.lean) · [NewVector.SphericalWhittaker](SphericalWhittaker.lean)
 
 ## Files here
 
@@ -66,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 3 | [NewVector/Main](Main.lean) → [LocalGlobal/Conductors](../../Assembly/LocalGlobal/Conductors.lean) |
 | ArtinConjecture | 1 | [NewVector/Main](Main.lean) → [EpsilonStability/UnramifiedTwist](../../../../ArtinConjecture/GaloisFields/LFunctions/EpsilonStability/UnramifiedTwist.lean) |
 | LocalFields | 1 | [NewVector/Defs](Defs.lean) → [WeilDeligneConductor/Defs](../../LocalFields/WeilDeligneConductor/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

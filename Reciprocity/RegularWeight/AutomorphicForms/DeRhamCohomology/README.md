@@ -16,17 +16,49 @@ One exit from this directory is [Defs](Defs.lean), imported by [Statements/Local
 
 [DeRhamCohomology/Defs](Defs.lean) → [LocalGlobalCompatibility/HeckeRingsGaloisPoints](../../Statements/LocalGlobalCompatibility/HeckeRingsGaloisPoints.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L1330) at line 1330
+## Statement of `dExt_inv`
 
-~~~lean
-theorem pair_eq_sum_twv_mul_conj (m n : Matrix δ δ ℂ) (h : n * m = 1) (v v' : Finset ι × δ → ℂ) :
-~~~
+In this directory, [DeRhamCohomology.FrameCalculus](FrameCalculus.lean#L369) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Smoothing.lean](Smoothing.lean#L786) at line 786
+- $( h : \forall \gamma \in \Gamma , \forall x , c \thinspace ( \gamma \cdot x ) = c \thinspace x )$
 
-~~~lean
-theorem cuspidalLevelClassesHarmonic_holds : CuspidalLevelClassesHarmonic := by
-~~~
+The conclusion is
+
+$$
+\forall \gamma \in \Gamma , \forall x , \mathsf{dExt} \thinspace w \thinspace c \thinspace ( \gamma \cdot x ) = \mathsf{dExt} \thinspace w \thinspace c \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dExt_inv
+    (h : ∀ γ ∈ Γ, ∀ x, c (γ * x) = c x) :
+    ∀ γ ∈ Γ, ∀ x, dExt w c (γ * x) = dExt w c x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["FrameCalculus"]
+    m2["FirstOrderOperators"]
+    m3["Smoothing"]
+    m4["FlatFrame"]
+    m5["Families"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[DeRhamCohomology.Defs](Defs.lean) · [DeRhamCohomology.FrameCalculus](FrameCalculus.lean) · [LocallySymmetricDeRham.FirstOrderOperators](../../../../Functoriality/SmallRank/RealGroups/LocallySymmetricDeRham/FirstOrderOperators.lean) · [DeRhamCohomology.Smoothing](Smoothing.lean) · [DeRhamCohomology.FlatFrame](FlatFrame.lean) · [Assembly.Families](../../../../ArtinConjecture/SolubleLayers/LinearMethod/Assembly/Families.lean)
 
 ## Files here
 
@@ -69,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | QuasiSplitUnitary | 9 | [DeRhamCohomology/Defs](Defs.lean) → [QuasiSplitUnitary/ParabolicSubgroups](../QuasiSplitUnitary/ParabolicSubgroups.lean) |
 | HomologicalAlgebra | 7 | [DeRhamCohomology/Defs](Defs.lean) → [DegreeShifting/HeckeActionStatements](../../HomologicalAlgebra/DegreeShifting/HeckeActionStatements.lean) |
 | HeckeAlgebras | 4 | [DeRhamCohomology/Defs](Defs.lean) → [TaylorWilesLevel/TameSums](../../HeckeAlgebras/TaylorWilesLevel/TameSums.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

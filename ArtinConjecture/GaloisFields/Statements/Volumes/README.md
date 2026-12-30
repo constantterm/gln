@@ -16,17 +16,51 @@ One exit from this directory is [AdelicTopology](AdelicTopology.lean), imported 
 
 [Volumes/AdelicTopology](AdelicTopology.lean) → [DeterminantTopology/CornerEmbedding](../../Adeles/DeterminantTopology/CornerEmbedding.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AdelicTopology.lean](AdelicTopology.lean#L15) at line 15
+## Statement of `fp_eq`
 
-~~~lean
-def abF {k : Fld} [NumberField k] {r : ℕ} (a : RamanujanSelberg.G k r) : ℝ := ∏ᶠ w, localAbsDet a w
-~~~
+In a related module on the import path, [ThetaConvergence.Reduction](../../AutomorphicForms/ThetaConvergence/Reduction.lean#L64) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PeterssonSeparation.lean](PeterssonSeparation.lean#L7) at line 7
+- $\lbrace x \thinspace y : \mathbf{N1} . G \thinspace k \thinspace N \rbrace$
 
-~~~lean
-def PeterssonOrthogonalOfUnitarySatakeNe : Prop := ArtinGalois.AdelicMeasuresSpectralDensities.Unimod → ∀ (k : DworkFamily.St.Fld) [NumberField k] [IsCMField k] (g : ArtinGalois.SliceCentralCharacter.Gl…
-~~~
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+\mathsf{fp} \thinspace x = \mathsf{fp} \thinspace y \leftrightarrow \forall i \thinspace j , ( x . \mathsf{val} \thinspace i \thinspace j ) . 2 = ( y . \mathsf{val} \thinspace i \thinspace j ) . 2
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fp_eq
+    {x y : RamanujanSelberg.G k N} :
+    fp x = fp y ↔ ∀ i j, (x.val i j).2 = (y.val i j).2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Reduction"]
+    m1["AdelicTopology"]
+    m2["DecayReduction"]
+    m3["LocalConstancy"]
+    m4["KernelContinuity"]
+    m5["CornerEmbedding"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m4 --> m1
+    m1 --> m5
+```
+
+[ThetaConvergence.Reduction](../../AutomorphicForms/ThetaConvergence/Reduction.lean) · [Volumes.AdelicTopology](AdelicTopology.lean) · [Slices.DecayReduction](../../AutomorphicForms/Slices/DecayReduction.lean) · [ThetaConvergence.LocalConstancy](../../AutomorphicForms/ThetaConvergence/LocalConstancy.lean) · [Slices.KernelContinuity](../Slices/KernelContinuity.lean) · [DeterminantTopology.CornerEmbedding](../../Adeles/DeterminantTopology/CornerEmbedding.lean)
 
 ## Files here
 
@@ -55,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Adeles | 2 | [Volumes/AdelicTopology](AdelicTopology.lean) → [DeterminantTopology/CornerEmbedding](../../Adeles/DeterminantTopology/CornerEmbedding.lean) |
 | AutomorphicForms | 2 | [Volumes/PeterssonSeparation](PeterssonSeparation.lean) → [PeterssonProduct/HeckeOrthogonality](../../AutomorphicForms/PeterssonProduct/HeckeOrthogonality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

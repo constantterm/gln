@@ -16,17 +16,47 @@ One exit from this directory is [ConjugationNaturality](ConjugationNaturality.le
 
 [Levels/ConjugationNaturality](ConjugationNaturality.lean) → [Levels/Nodes](../../ClosedSurfaceLevels/Levels/Nodes.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConjugationNaturality.lean](ConjugationNaturality.lean#L93) at line 93
+## Statement of `conjCyc_iff_exists_conj_eq`
 
-~~~lean
-theorem level_tree_conj_naturality (hPs : Pres_Cut p) (h0 : GraphOfGroupsFunctoriality p) (hp : p ≠ 2) (H : IsMarkedProfiniteSurfaceExtension p π α β x) (h : L.IsProPLevelWithTree π) (h2 : L2.IsProPLeve…
-~~~
+In this directory, [Levels.Functoriality](Functoriality.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SingleLevelTheorem.lean](SingleLevelTheorem.lean#L7) at line 7
+- $\lbrace a \thinspace b : F \rbrace$
 
-~~~lean
-theorem oneCuspOpenSubgroup_of_levelTrees (hL : LevelTrees p) : OneCaseStatement p := oneCuspOpenSubgroup_of_presentation p (MarkedGraphOfGroups.graphPresentation_holds p) (MarkedGraphOfGroups.graphOfGr…
-~~~
+The conclusion is
+
+$$
+\mathsf{ConjCyc} \thinspace a \thinspace b \leftrightarrow \exists t : F , \mathsf{Cyc} \thinspace b = \mathsf{cj} \thinspace t \thinspace ( \mathsf{Cyc} \thinspace a )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conjCyc_iff_exists_conj_eq
+    {a b : F} :
+    ConjCyc a b ↔ ∃ t : F, Cyc b = cj t (Cyc a)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Marking"]
+    m1["Functoriality"]
+    m2["CuspGroupsModKernel"]
+    m3["MarkedSystems"]
+    m4["ConjugationNaturality"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Levels.Marking](Marking.lean) · [Levels.Functoriality](Functoriality.lean) · [Malnormality.CuspGroupsModKernel](../../ProfiniteSurfaceGroup/Malnormality/CuspGroupsModKernel.lean) · [VertexCurves.MarkedSystems](../../NodalCurves/VertexCurves/MarkedSystems.lean) · [Levels.ConjugationNaturality](ConjugationNaturality.lean)
 
 ## Files here
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedSurfaceLevels | 8 | [Levels/ConjugationNaturality](ConjugationNaturality.lean) → [Levels/Nodes](../../ClosedSurfaceLevels/Levels/Nodes.lean) |
 | Main.lean | 1 | [Levels/SingleLevelTheorem](SingleLevelTheorem.lean) → [LevelComparison/Main](../Main.lean) |
 | NodalDataProfiniteIntegers | 1 | [Levels/ConjugationNaturality](ConjugationNaturality.lean) → [GraphFunctoriality/CorrespondingCusps](../../NodalDataProfiniteIntegers/GraphFunctoriality/CorrespondingCusps.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

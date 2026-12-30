@@ -16,17 +16,58 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [StableOpenSubgroup/Main](Main.lean) → [ProPIsomorphisms/Deductions](../Deductions.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `exists_open_normal_stable_le_atEveryPrime`
 
-~~~lean
-theorem exists_stable_open_subgroup_two_cusps_atEveryPrime (h : InAtEveryPrime p) (hZ : Zen_Cut_atEveryPrime p) : Sub_Cut_atEveryPrime p := by
-~~~
+In this directory, [StableOpenSubgroup.ProcyclicAndRank](ProcyclicAndRank.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Cusps.lean](Cusps.lean#L71) at line 71
+- $\lbrace X : \mathbf{N1} \thinspace p \rbrace$
 
-~~~lean
-theorem two_le_card_cusps_atEveryPrime (A : ArithAtEveryPrime X) (hCus : Cus_Cut_atEveryPrime p) (hV : IsOpen (V : Set X.F)) {N : Subgroup X.F} (hN : V ≤ N)
-~~~
+- $( A : \mathbf{N2} \thinspace X )$
+
+- $( N : \mathsf{Subgroup} \thinspace X . F )$
+
+- $( \mathsf{hN} : \mathsf{IsOpen} \thinspace ( N : \mathsf{Set} \thinspace X . F ) )$
+
+Here $\mathbf{N1}$ denotes `CtxAtEveryPrime`, $\mathbf{N2}$ denotes `ArithAtEveryPrime`.
+
+The conclusion is
+
+$$
+\exists V : \mathsf{Subgroup} \thinspace X . F , \mathsf{IsOpen} \thinspace ( V : \mathsf{Set} \thinspace X . F ) \land V . \mathsf{Normal} \land V \le N \land \forall \sigma : A . \mathsf{G1} , \forall v \in V , A . \rho 1 \thinspace \sigma \thinspace v \in V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_open_normal_stable_le_atEveryPrime
+    {X : CtxAtEveryPrime p}
+    (A : ArithAtEveryPrime X)
+    (N : Subgroup X.F)
+    (hN : IsOpen (N : Set X.F)) :
+    ∃ V : Subgroup X.F, IsOpen (V : Set X.F) ∧ V.Normal ∧ V ≤ N ∧ ∀ σ : A.G1, ∀ v ∈ V, A.ρ1 σ v ∈ V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussPointClasses"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.ProP<br/>Isomorphisms.StableOpenSubgroup.ProcyclicAndRank"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>ProPIsomorphisms.StableOpenSubgroup.ProcyclicAndRank"]
+    m3["Main"]
+    m4["OpenSubgroup"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[GenusZero.GaussPointClasses](../../GenusZero/GaussPointClasses.lean) · [StableOpenSubgroup.ProcyclicAndRank](ProcyclicAndRank.lean) · [StableOpenSubgroup.ProcyclicAndRank](../../../../AbsoluteGrothendieckConjecture/ProPIsomorphisms/StableOpenSubgroup/ProcyclicAndRank.lean) · [StableOpenSubgroup.Main](Main.lean) · [Assembly.OpenSubgroup](../Assembly/OpenSubgroup.lean)
 
 ## Files here
 
@@ -58,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 2 | [StableOpenSubgroup/Cusps](Cusps.lean) → [Assembly/OpenSubgroup](../Assembly/OpenSubgroup.lean) |
 | Deductions.lean | 1 | [StableOpenSubgroup/Main](Main.lean) → [ProPIsomorphisms/Deductions](../Deductions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

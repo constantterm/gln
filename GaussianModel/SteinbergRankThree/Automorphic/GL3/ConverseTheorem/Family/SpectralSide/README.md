@@ -16,17 +16,55 @@ One exit from this directory is [CuspidalSpace](CuspidalSpace.lean), imported by
 
 [SpectralSide/CuspidalSpace](CuspidalSpace.lean) → [CuspidalSpectrum/AdelicComparison](../../../../../../FormsAsCovers/Correspondence/CuspidalSpectrum/AdelicComparison.lean) → … 8 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [CuspidalSpace.lean](CuspidalSpace.lean#L153) at line 153
+## Statement of `petersson_self_pos`
 
-~~~lean
-theorem period_right (hn : 2 ≤ n) (h : φ ∈ cusp k n) {a : G k n} (ha : a ∈ real k n ⊓ Kmax k n) :
-~~~
+In this directory, [SpectralSide.CuspidalSpace](CuspidalSpace.lean#L122) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TestFunction.lean](TestFunction.lean#L81) at line 81
+- $( \mathsf{hn} : 2 \le n )$
 
-~~~lean
-theorem exists_test (hψ : IsChar p₀ ψ) (h₀ : Splits k p₀) (h₁ : Splits k p₁) (ne : p₀ ≠ p₁) (hn : 3 ≤ n) :
-~~~
+- $( h : \varphi \in \mathsf{cusp} \thinspace k \thinspace n )$
+
+- $( \mathsf{ne} : \varphi \ne 0 )$
+
+The conclusion is
+
+$$
+\exists t : \mathbb{R} , 0 \lt t \land \mathsf{petersson} \thinspace \varphi \thinspace \varphi = t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem petersson_self_pos
+    (hn : 2 ≤ n)
+    (h : φ ∈ cusp k n)
+    (ne : φ ≠ 0) :
+    ∃ t : ℝ, 0 < t ∧ petersson φ φ = t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["CuspidalSpace"]
+    m2["Haar"]
+    m3["Smooth"]
+    m4["TestFunction"]
+    m5["Expansion"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SpectralSide.Defs](Defs.lean) · [SpectralSide.CuspidalSpace](CuspidalSpace.lean) · [Family.Haar](../Haar.lean) · [Family.Smooth](../Smooth.lean) · [SpectralSide.TestFunction](TestFunction.lean) · [SpectralSide.Expansion](Expansion.lean)
 
 ## Subdirectories
 
@@ -75,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SpectralSide.lean | 2 | [SpectralSide/TestFunction](TestFunction.lean) → [Family/SpectralSide](../SpectralSide.lean) |
 | FormsAsCovers | 1 | [SpectralSide/CuspidalSpace](CuspidalSpace.lean) → [CuspidalSpectrum/AdelicComparison](../../../../../../FormsAsCovers/Correspondence/CuspidalSpectrum/AdelicComparison.lean) |
 | Spherical.lean | 1 | [Phase/AsaiResidue](Phase/AsaiResidue.lean) → [Family/Spherical](../Spherical.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

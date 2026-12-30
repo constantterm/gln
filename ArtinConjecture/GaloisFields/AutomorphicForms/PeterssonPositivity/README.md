@@ -16,17 +16,45 @@ One exit from this directory is [ArchimedeanMain](ArchimedeanMain.lean), importe
 
 [PeterssonPositivity/ArchimedeanMain](ArchimedeanMain.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ArchimedeanMain.lean](ArchimedeanMain.lean#L6) at line 6
+## Statement of `ainf_mul`
 
-~~~lean
-theorem ArtinGalois.ConditionalImplications.tensorFormOfWhittakerInjective_holds : ArtinGalois.ConditionalImplications.TensorFormOfWhittakerInjective :=
-~~~
+In this directory, [PeterssonPositivity.ArchimedeanCentre](ArchimedeanCentre.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ArchimedeanCentre.lean](ArchimedeanCentre.lean#L71) at line 71
+- $( s \thinspace t : \mathbb{R} )$
 
-~~~lean
-theorem cenMove_holds : CenMove := by
-~~~
+The conclusion is
+
+$$
+\mathsf{ainf} \thinspace k \thinspace s \cdot \mathsf{ainf} \thinspace k \thinspace t = \mathsf{ainf} \thinspace k \thinspace ( s \cdot t )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ainf_mul
+    (s t : ℝ) :
+    ainf k s * ainf k t = ainf k (s * t)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegralPart"]
+    m1["ArchimedeanCentre"]
+    m2["SphericalCuspidal"]
+    m3["ArchimedeanMain"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[PeterssonPositivity.IntegralPart](IntegralPart.lean) · [PeterssonPositivity.ArchimedeanCentre](ArchimedeanCentre.lean) · [CuspFormSpan.SphericalCuspidal](../CuspFormSpan/SphericalCuspidal.lean) · [PeterssonPositivity.ArchimedeanMain](ArchimedeanMain.lean)
 
 ## Files here
 
@@ -61,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [PeterssonPositivity/ArchimedeanMain](ArchimedeanMain.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

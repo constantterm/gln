@@ -16,17 +16,49 @@ One exit from this directory is [TowerClosure](TowerClosure.lean), imported by [
 
 [WhittakerFamilies/TowerClosure](TowerClosure.lean) → [GlobalIntegral/Reduction](../GlobalIntegral/Reduction.lean) → … 10 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [TowerClosure.lean](TowerClosure.lean#L124) at line 124
+## Statement of `exponentBound_nonneg`
 
-~~~lean
-theorem tow_span {𝕜 : Type} [RCLike 𝕜] {C : CF 𝕜} {b : Bool} {n : ℕ} {M : Multiset (PP C)} {W : Fn 𝕜 n}
-~~~
+In this directory, [WhittakerFamilies.TowerClosure](TowerClosure.lean#L86) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Averages.lean](Averages.lean#L69) at line 69
+- $( M : \mathsf{Multiset} \thinspace ( \mathsf{PP} \thinspace C ) )$
 
-~~~lean
-theorem whittakerFamilyProperties_holds : FamilyClosure := by
-~~~
+Here $\mathbf{N1}$ denotes `characterExponentBound`.
+
+The conclusion is
+
+$$
+0 \le \mathbf{N1} \thinspace M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exponentBound_nonneg
+    (M : Multiset (PP C)) :
+    0 ≤ characterExponentBound M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalFunctionalEquation"]
+    m1["TowerClosure"]
+    m2["TowersPairFamilies"]
+    m3["PureTower<br/>FunctionalEquation"]
+    m4["Reduction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[GodementSections.LocalFunctionalEquation](../../SmallRank/RealGroups/GodementSections/LocalFunctionalEquation.lean) · [WhittakerFamilies.TowerClosure](TowerClosure.lean) · [Statements.TowersPairFamilies](../Statements/TowersPairFamilies.lean) · [WhittakerFamilies.PureTowerFunctionalEquation](PureTowerFunctionalEquation.lean) · [GlobalIntegral.Reduction](../GlobalIntegral/Reduction.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GlobalIntegral | 4 | [WhittakerFamilies/Averages](Averages.lean) → [GlobalIntegral/Reduction](../GlobalIntegral/Reduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

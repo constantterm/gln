@@ -16,17 +16,50 @@ One exit from this directory is [ProjectionFormula](ProjectionFormula.lean), imp
 
 [InducedParameters/ProjectionFormula](ProjectionFormula.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ProjectionFormula.lean](ProjectionFormula.lean#L10) at line 10
+## Statement of `card_nth`
 
-~~~lean
-theorem main : GeneralLinearForms.NumberFieldPlaces.St_q1 → GeneralLinearForms.NumberFieldPlaces.St_up → GeneralLinearForms.GodementJacquet.St_fib → St_prj := by
-~~~
+In this directory, [InducedParameters.UnramifiedPlaces](UnramifiedPlaces.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnramifiedPlaces.lean](UnramifiedPlaces.lean#L115) at line 115
+- $( f : \mathbb{N} )$
 
-~~~lean
-theorem unram' (k K : Type) [Field k] [NumberField k] [Field K] [NumberField K] [Algebra k K] (w : Pl K)
-~~~
+- $( z : \mathbb{C} )$
+
+The conclusion is
+
+$$
+\mathsf{Multiset} . \mathsf{card} \thinspace ( \mathsf{nthRoots} \thinspace f \thinspace z ) = f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem card_nth
+    (f : ℕ)
+    (z : ℂ) :
+    Multiset.card (nthRoots f z) = f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InducedParameters.<br/>Statement"]
+    m1["UnramifiedPlaces"]
+    m2["ProjectionFormula"]
+    m3["TemperedProducts.<br/>Statement"]
+    m4["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[InducedParameters.Statement](../../InducedParameters/Statement.lean) · [InducedParameters.UnramifiedPlaces](UnramifiedPlaces.lean) · [InducedParameters.ProjectionFormula](ProjectionFormula.lean) · [TemperedProducts.Statement](../../TemperedProducts/Statement.lean) · [EveryPlace.Assembly](../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -52,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 1 | [InducedParameters/ProjectionFormula](ProjectionFormula.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

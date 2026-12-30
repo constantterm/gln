@@ -16,17 +16,50 @@ One exit from this directory is [FromFunctionField](FromFunctionField.lean), imp
 
 [KummerPicardTorsion/FromFunctionField](FromFunctionField.lean) → [ReciprocityCover/RamificationIndexOne](../../ClassFieldTheory/ReciprocityCover/RamificationIndexOne.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FromFunctionField.lean](FromFunctionField.lean#L14) at line 14
+## Statement of `restrictScalarsAut_one₂`
 
-~~~lean
-theorem kummerPicardCorrespondence_of_functionField (hF : FunctionFieldOverClosureConstants) (hC : KummerPicardMapExists) : KummerPicardCorrespondence :=
-~~~
+In this directory, [KummerPicardTorsion.GeometricGroupAutomorphisms](GeometricGroupAutomorphisms.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Decomposition.lean](Decomposition.lean#L43) at line 43
+- $( L : \mathsf{Subfield} \thinspace ( \mathsf{Cl} \thinspace K ) )$
 
-~~~lean
-theorem kummerPicardCorrespondence_of_constantsClosed (hS : ConstantsClosedAndFunctionField) (hC : KummerPicardMapExists) : KummerPicardCorrespondence := by
-~~~
+- $( \mathsf{hK} : \forall a : K , \mathsf{algebraMap} \thinspace K \thinspace ( \mathsf{Cl} \thinspace K ) \thinspace a \in L )$
+
+Here $\mathbf{N1}$ denotes `RestrictScalarsAut`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace L \thinspace \mathsf{hK} \thinspace 1 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem restrictScalarsAut_one₂
+    (L : Subfield (Cl K))
+    (hK : ∀ a : K, algebraMap K (Cl K) a ∈ L) :
+    RestrictScalarsAut L hK 1 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KummerStatements"]
+    m1["GeometricGroup<br/>Automorphisms"]
+    m2["DiscreteLogarithm<br/>RootsOfUnity"]
+    m3["KummerRoots"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[KummerPicardTorsion.KummerStatements](KummerStatements.lean) · [KummerPicardTorsion.GeometricGroupAutomorphisms](GeometricGroupAutomorphisms.lean) · [KummerPicardTorsion.DiscreteLogarithmRootsOfUnity](DiscreteLogarithmRootsOfUnity.lean) · [KummerPicardTorsion.KummerRoots](KummerRoots.lean)
 
 ## Files here
 
@@ -75,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PicardFrobenius | 5 | [KummerPicardTorsion/FromFunctionField](FromFunctionField.lean) → [PicardFrobenius/PowersOnTorsion](../PicardFrobenius/PowersOnTorsion.lean) |
 | GaloisCohomology | 4 | [KummerPicardTorsion/FromFunctionField](FromFunctionField.lean) → [KummerTheory/AlgebraicClosureCase](../../GaloisCohomology/KummerTheory/AlgebraicClosureCase.lean) |
 | GaloisRepresentations | 4 | [KummerPicardTorsion/UnramifiedCongruence](UnramifiedCongruence.lean) → [CompatibleCharacters/FirstClauseFromFrobenius](../../GaloisRepresentations/CompatibleCharacters/FirstClauseFromFrobenius.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

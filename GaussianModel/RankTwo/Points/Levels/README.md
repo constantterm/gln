@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Points/Grid/Main
 
 [Levels/Main](Main.lean) → [Grid/Main](../Grid/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L33) at line 33
+## Statement of `exists_ball_le`
 
-~~~lean
-theorem typical_columns_prod : ∀ᶠ F in typicalFar W, ∀ s, ColumnsFromRows Λ R F (S.prod s) :=
-~~~
+In this directory, [Levels.LengthsFromTests](LengthsFromTests.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FixedColumn.lean](FixedColumn.lean#L121) at line 121
+- $( d : \kappa \to \mathbb{R} )$
 
-~~~lean
-theorem typical_fixed : ∀ᶠ F in typicalFar W, ∀ᶠ y in (F.slope.pow n).ae,
-~~~
+- $( f : \mathsf{Mat} \thinspace \iota \thinspace \kappa )$
+
+The conclusion is
+
+$$
+\exists \theta \gt 0 , ( \mathsf{ball} \thinspace \theta : K . \mathsf{Mod} \thinspace \iota ) \le ( \mathsf{balls} \thinspace d ) . \mathsf{comap} \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ball_le
+    (d : κ → ℝ)
+    (f : Mat ι κ) :
+    ∃ θ > 0, (ball θ : K.Mod ι) ≤ (balls d).comap f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NormalForm"]
+    m1["LengthsFromTests"]
+    m2["ReducedTests"]
+    m3["Metric"]
+    m4["TypicalPlace"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Classes.NormalForm](../../../Foundations/Classes/NormalForm.lean) · [Levels.LengthsFromTests](LengthsFromTests.lean) · [LatticeBases.ReducedTests](../../Foundations/LatticeBases/ReducedTests.lean) · [ValuedFields.Metric](../../Foundations/ValuedFields/Metric.lean) · [Levels.TypicalPlace](TypicalPlace.lean)
 
 ## Files here
 
@@ -77,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Grid | 1 | [Levels/Main](Main.lean) → [Grid/Main](../Grid/Main.lean) |
 | RandomPoints | 1 | [Levels/LegCube](LegCube.lean) → [MirrorSymmetry/Members](../RandomPoints/MirrorSymmetry/Members.lean) |
 | Square | 1 | [Levels/Statement](Statement.lean) → [Reciprocity/ImageLength](../../Square/Reciprocity/ImageLength.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Transport/Completions](Transport/Completions.le
 
 [Transport/Completions](Transport/Completions.lean) → [WeilDeligne/Readings](../../../Results/AllFields/WeilDeligne/Readings.lean) → [WeilDeligne/Main](../../../Results/AllFields/WeilDeligne/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Transport/Completions.lean](Transport/Completions.lean#L99) at line 99
+## Statement of `artin_iff₂`
 
-~~~lean
-theorem fields (h : All) (h1 : TPe) : Fields := ⟨fun K _ _ _ _ _ => CompletionIsLocalField.first h K, fun x =>
-~~~
+In this subtree, [Transport.Defs](Transport/Defs.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeilDeligneConductor/Defs.lean](WeilDeligneConductor/Defs.lean#L10) at line 10
+- $( a : \mathsf{ArtinMapFamily} )$
 
-~~~lean
-structure Glue (M : LocalFieldModel x) (N : Fld) (L : IntermediateField x.K x.Kb) : Prop where
-~~~
+The conclusion is
+
+$$
+\mathsf{IsArt} \thinspace a \leftrightarrow \forall x , \mathsf{IsArtinMapAt}_{3} \thinspace a \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem artin_iff₂
+    (a : ArtinMapFamily) :
+    IsArt a ↔ ∀ x, IsArtinMapAt₃ a x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Consistency"]
+    m1["Defs"]
+    m2["LocalFields"]
+    m3["ArtinMap"]
+    m4["EpsilonInduction"]
+    m5["HenniartUniqueness"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalLanglands.Consistency](../Statements/LocalLanglands/Consistency.lean) · [Transport.Defs](Transport/Defs.lean) · [LocalLanglands.LocalFields](../Statements/LocalLanglands/LocalFields.lean) · [Transport.ArtinMap](Transport/ArtinMap.lean) · [Transport.EpsilonInduction](Transport/EpsilonInduction.lean) · [Transport.HenniartUniqueness](Transport/HenniartUniqueness.lean)
 
 ## Subdirectories
 
@@ -59,5 +91,3 @@ structure Glue (M : LocalFieldModel x) (N : Fld) (L : IntermediateField x.K x.Kb
 | TensorProducts | 2 | [Transport/HarrisTaylor](Transport/HarrisTaylor.lean) → [Assembly/TensorRigidity](../../TensorProducts/Assembly/TensorRigidity.lean) |
 | AdmissibleClasses | 1 | [Transport/HarrisTaylor](Transport/HarrisTaylor.lean) → [MainClauses/Clauses](../../AdmissibleClasses/MainClauses/Clauses.lean) |
 | AutomorphicForms | 1 | [WeilDeligneConductor/Defs](WeilDeligneConductor/Defs.lean) → [Level/Defs](../AutomorphicForms/Level/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

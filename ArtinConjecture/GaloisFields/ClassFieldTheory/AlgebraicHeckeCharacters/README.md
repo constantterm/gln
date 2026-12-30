@@ -16,17 +16,52 @@ One exit from this directory is [Algebraicity](Algebraicity.lean), imported by [
 
 [AlgebraicHeckeCharacters/Algebraicity](Algebraicity.lean) → [HidaFamilies/FirstConclusion](../../Assembly/HidaFamilies/FirstConclusion.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Algebraicity.lean](Algebraicity.lean#L8) at line 8
+## Statement of `emb_ne`
 
-~~~lean
-theorem ArtinGalois.Fam.HeckeCoefficientField.heckeCharSatakeAlgebraicReduction_holds : ArtinGalois.Fam.HeckeCoefficientField.HeckeCharSatakeAlgebraicReduction := by
-~~~
+In this directory, [AlgebraicHeckeCharacters.InfinityProduct](InfinityProduct.lean#L59) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ValueAtP.lean](ValueAtP.lean#L41) at line 41
+- $\lbrace w : \mathsf{InfinitePlace} \thinspace K \rbrace$
 
-~~~lean
-theorem ArtinGalois.Fam.HeckeValueAtP.heckeValueAtPReduction_holds : ArtinGalois.Fam.HeckeValueAtP.HeckeValueAtPReduction := by
-~~~
+- $( \mathsf{hw} : w . \mathsf{IsComplex} )$
+
+Here $\mathbf{N1}$ denotes `ComplexEmbedding`.
+
+The conclusion is
+
+$$
+w . \mathsf{embedding} \ne \mathbf{N1} . \mathsf{conjugate} \thinspace w . \mathsf{embedding}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem emb_ne
+    {w : InfinitePlace K}
+    (hw : w.IsComplex) :
+    w.embedding ≠ ComplexEmbedding.conjugate w.embedding
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PrincipalIdele"]
+    m1["InfinityProduct"]
+    m2["ArchimedeanCharacters"]
+    m3["NormParameters"]
+    m4["ValueAtP"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AlgebraicHeckeCharacters.PrincipalIdele](PrincipalIdele.lean) · [AlgebraicHeckeCharacters.InfinityProduct](InfinityProduct.lean) · [LocalParameters.ArchimedeanCharacters](../../AutomorphicForms/LocalParameters/ArchimedeanCharacters.lean) · [HeckeCharacters.NormParameters](../HeckeCharacters/NormParameters.lean) · [AlgebraicHeckeCharacters.ValueAtP](ValueAtP.lean)
 
 ## Files here
 
@@ -65,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Statements | 2 | [AlgebraicHeckeCharacters/Statement](Statement.lean) → [FamilyAssembly/FirstHypotheses](../../Statements/FamilyAssembly/FirstHypotheses.lean) |
 | Families | 1 | [AlgebraicHeckeCharacters/Statement](Statement.lean) → [AxisValues/NumberFieldOfValues](../../Families/AxisValues/NumberFieldOfValues.lean) |
 | SolubleLayers | 1 | [AlgebraicHeckeCharacters/Algebraicity](Algebraicity.lean) → [Assembly/FixedPrimesPreliminaries](../../../SolubleLayers/LinearMethod/Assembly/FixedPrimesPreliminaries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

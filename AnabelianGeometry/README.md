@@ -18,17 +18,56 @@ One exit from this directory is [ProPReciprocityLaw/Statement](ProPReciprocityLa
 
 [ProPReciprocityLaw/Statement](ProPReciprocityLaw/Statement.lean) → [Results/Definitions](../Results/Definitions.lean) → [Results/All](../Results/All.lean)
 
-From [ProPReciprocityLaw/Statement.lean](ProPReciprocityLaw/Statement.lean#L11) at line 11
+### Which valuation witnesses good reduction?
 
-~~~lean
-def IsProSurfaceGroup (g : ℕ) (P : Type) [Group P] [TopologicalSpace P] : Prop :=
-~~~
+[HasGoodReduction](PadicSection/Statement.lean#L12) asks for a valuation subring $V$ of $F$ extending the prescribed valuation on the base. If $i$ denotes the composite through $k$, the same $V$ must satisfy both tests
 
-From [ProPReciprocityLaw/Cusps/Statement.lean](ProPReciprocityLaw/Cusps/Statement.lean#L24) at line 24
+$$
+\forall a\in\mathbb Q_p,\quad i(a)\in V\quad \Longleftrightarrow\quad |a|_p\le 1,
+\qquad g(k,F)\le g_{\mathrm{res}}(V).
+$$
 
-~~~lean
-structure IsProHyperbolic : Prop where
-~~~
+The second genus uses the algebraic closure of the prime subfield **inside** the residue field. The definition specifies the base for that comparison explicitly.
+
+## Statement of `lx_ofReal_lt_iff`
+
+In this subtree, [CoveringLemmas.LemmasPart10](GrothendieckTeichmuller/FundamentalGroups/CoveringLemmas/LemmasPart10.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( x \thinspace y : \mathbb{R} )$
+
+The conclusion is
+
+$$
+\mathsf{lx} \thinspace ( x : \mathbb{C} ) \lt \mathsf{lx} \thinspace ( y : \mathbb{C} ) \leftrightarrow x \lt y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lx_ofReal_lt_iff
+    (x y : ℝ) :
+    lx (x : ℂ) < lx (y : ℂ) ↔ x < y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part03"]
+    m1["LemmasPart10"]
+    m2["Part10"]
+    m3["LemmasPart08"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ProfiniteCompletion.Part03](GrothendieckTeichmuller/ProfiniteGroups/ProfiniteCompletion/Part03.lean) · [CoveringLemmas.LemmasPart10](GrothendieckTeichmuller/FundamentalGroups/CoveringLemmas/LemmasPart10.lean) · [CompletionLemmas.Part10](GrothendieckTeichmuller/ProfiniteGroups/CompletionLemmas/Part10.lean) · [CoveringLemmas.LemmasPart08](GrothendieckTeichmuller/FundamentalGroups/CoveringLemmas/LemmasPart08.lean)
 
 ## Subdirectories
 
@@ -68,5 +107,3 @@ structure IsProHyperbolic : Prop where
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Results | 59 | [AsymmetricCurves/Existence](CoveringTowers/Exact/AsymmetricCurves/Existence.lean) → [Results/Main](../Results/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

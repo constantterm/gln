@@ -16,17 +16,58 @@ One exit from this directory is [Main](Main.lean), imported by [FiniteCovers/Con
 
 [GlobalFlags/Main](Main.lean) → [Converse/CharactersAtInfinity](../CharactersAtInfinity.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L13) at line 13
+## Statement of `slab_pos_iff_mem`
 
-~~~lean
-structure Fine (q : Onto Z Z') (j : ℕ) (H : Subgroup GalQ) (o : ℝ) (m : Z → L.SubspaceFlag) : Prop where
-~~~
+In this directory, [GlobalFlags.SharpCells](SharpCells.lean#L59) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Existence.lean](Existence.lean#L98) at line 98
+- $\lbrace h : \mathbb{R} \rbrace$
 
-~~~lean
-theorem eventually_large (A : ℕ) : ∀ᶠ j : ℕ in atTop, Large j (j ^ (A + 13)) ((j : ℝ) ^ A)⁻¹ := by
-~~~
+- $( p : 0 \lt h )$
+
+- $\lbrace U : \mathsf{Set} \thinspace Z \rbrace$
+
+- $\lbrace z \rbrace$
+
+Here $\mathbf{N1}$ denotes `constIndicatorProfile`.
+
+The conclusion is
+
+$$
+0 \lt \mathbf{N1} \thinspace h \thinspace U \thinspace z \leftrightarrow z \in U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem slab_pos_iff_mem
+    {h : ℝ}
+    (p : 0 < h)
+    {U : Set Z}
+    {z} :
+    0 < constIndicatorProfile h U z ↔ z ∈ U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SubbundleProportion"]
+    m1["SharpCells"]
+    m2["TestProfileCells"]
+    m3["Counts"]
+    m4["RemoteTestProfile"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[GlobalFlags.SubbundleProportion](SubbundleProportion.lean) · [GlobalFlags.SharpCells](SharpCells.lean) · [GlobalFlags.TestProfileCells](TestProfileCells.lean) · [GlobalFlags.Counts](Counts.lean) · [GlobalFlags.RemoteTestProfile](RemoteTestProfile.lean)
 
 ## Subdirectories
 
@@ -80,5 +121,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Boxes | 1 | [GlobalFlags/Defs](Defs.lean) → [Boxes/MarkingSequences](../Boxes/MarkingSequences.lean) |
 | CharactersAtInfinity.lean | 1 | [GlobalFlags/Main](Main.lean) → [Converse/CharactersAtInfinity](../CharactersAtInfinity.lean) |
 | Tubes | 1 | [GlobalFlags/Defs](Defs.lean) → [Tubes/Defs](../Tubes/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

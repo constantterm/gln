@@ -16,17 +16,44 @@ One exit from this directory is [Part01](Part01.lean), imported by [ThetaFunctio
 
 [Ramification/Part01](Part01.lean) → [AlgebraicTheta/Part01](../AlgebraicTheta/Part01.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L178) at line 178
+## Statement of `one_lt_p`
 
-~~~lean
-theorem exists_pow_close : ∃ N : ℕ, N ≠ 0 ∧ ¬ p ∣ N ∧ p ∣ N + 1 ∧
-~~~
+In this directory, [Ramification.Part01](Part01.lean#L51) gives the following theorem. Section variables and instances remain in scope.
 
-From [InertiaField.lean](InertiaField.lean#L117) at line 117
+The conclusion is
 
-~~~lean
-theorem inertiaField : InertiaField := by
-~~~
+$$
+( 1 : \mathbb{R} ) \lt p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_lt_p :
+    (1 : ℝ) < p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Unramified"]
+    m1["Ramification.Part01"]
+    m2["PrimeOfPlace"]
+    m3["SeparatingEmbeddings"]
+    m4["AlgebraicTheta.Part01"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Ramification.Unramified](Unramified.lean) · [Ramification.Part01](Part01.lean) · [Ramification.PrimeOfPlace](PrimeOfPlace.lean) · [Ramification.SeparatingEmbeddings](SeparatingEmbeddings.lean) · [AlgebraicTheta.Part01](../AlgebraicTheta/Part01.lean)
 
 ## Files here
 
@@ -65,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reduction | 2 | [Ramification/EventuallyIntegral](EventuallyIntegral.lean) → [Reduction/Lipschitz](../Reduction/Lipschitz.lean) |
 | AlgebraicTheta | 1 | [Ramification/Part01](Part01.lean) → [AlgebraicTheta/Part01](../AlgebraicTheta/Part01.lean) |
 | ThetaModels | 1 | [Ramification/InertiaField](InertiaField.lean) → [ThetaModels/PadicMaximum](../ThetaModels/PadicMaximum.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

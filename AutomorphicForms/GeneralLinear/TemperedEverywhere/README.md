@@ -16,17 +16,61 @@ One exit from this directory is [Statement](Statement.lean), imported by [Proofs
 
 [TemperedEverywhere/Statement](Statement.lean) → [TemperedEverywhere/UnitCharacters](../Proofs/TemperedEverywhere/UnitCharacters.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L14) at line 14
+## Statement of `par`
 
-~~~lean
-def DistinctOnUnits {k : Type} [Field k] [NumberField k] (u : Pl k) (m : ℕ) (ξ : ℕ → (u.adicCompletion k)ˣ →* ℂˣ) : Prop := ∀ a < m, ∀ b < m, a ≠ b → ∃ x : (u.adicCompletion k)ˣ, ‖x.val‖ = 1 ∧ ξ a x ≠ ξ…
-~~~
+In a related module on the import path, [TemperedEverywhere.Conclusions](../Proofs/TemperedEverywhere/Conclusions.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L35) at line 35
+- $\lbrace k : \mathsf{Type} \rbrace$
 
-~~~lean
-structure HarishChandraFunctionProperties (d : ℕ) (Ξ : GL (Fin (m + 1)) K → ℝ) : Prop where
-~~~
+- $[ \mathsf{Field} \thinspace k ]$
+
+- $[ \mathsf{NumberField} \thinspace k ]$
+
+- $( f : \mathsf{Form} \thinspace k )$
+
+- $( h : \mathsf{Eigen} \thinspace f )$
+
+The conclusion is
+
+$$
+\exists S \thinspace a , \mathsf{Par} \thinspace f \thinspace S \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem par
+    {k : Type}
+    [Field k]
+    [NumberField k]
+    (f : Form k)
+    (h : Eigen f) :
+    ∃ S a, Par f S a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TemperedEverywhere.<br/>Statement"]
+    m1["Conclusions"]
+    m2["Archimedean<br/>Bounds.Statement"]
+    m3["FiniteTemperedness.<br/>Statement"]
+    m4["PoincareParseval.<br/>Statement"]
+    m5["UnitCharacters"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[TemperedEverywhere.Statement](Statement.lean) · [TemperedEverywhere.Conclusions](../Proofs/TemperedEverywhere/Conclusions.lean) · [ArchimedeanBounds.Statement](../ArchimedeanBounds/Statement.lean) · [FiniteTemperedness.Statement](../FiniteTemperedness/Statement.lean) · [PoincareParseval.Statement](../PoincareParseval/Statement.lean) · [TemperedEverywhere.UnitCharacters](../Proofs/TemperedEverywhere/UnitCharacters.lean)
 
 ## Files here
 
@@ -60,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [TemperedEverywhere/Statement](Statement.lean) → [Statements/RationalField](../Assembly/Statements/RationalField.lean) |
 | BoundedCoefficients | 1 | [TemperedEverywhere/Statement](Statement.lean) → [BoundedCoefficients/OneFinitePlace](../BoundedCoefficients/OneFinitePlace.lean) |
 | ExactTransfers | 1 | [TemperedEverywhere/Statement](Statement.lean) → [ExactTransfers/Statement](../ExactTransfers/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,44 @@ One exit from this directory is [BigLevelsOfWeilLayers](BigLevelsOfWeilLayers.le
 
 [BigMonodromy/BigLevelsOfWeilLayers](BigLevelsOfWeilLayers.lean) → [ReciprocityAtEveryPrime/ProPReciprocityAtEveryPrime](../ProPReciprocityAtEveryPrime.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BigLevelsOfWeilLayers.lean](BigLevelsOfWeilLayers.lean#L12) at line 12
+## Statement of `ringAut_inner`
 
-~~~lean
-theorem weilHasBigLevels (framed : Weights.WeilIsFramed p) : WeilHasBigLevels p := by
-~~~
+In this directory, [BigMonodromy.BilinearFormsOnAlexanderModule](BilinearFormsOnAlexanderModule.lean#L30) gives the following theorem. Section variables and instances remain in scope.
 
-From [BigMonodromyOfGenericMembers.lean](BigMonodromyOfGenericMembers.lean#L33) at line 33
+The conclusion is
 
-~~~lean
-theorem membersAreBig (library : WeilHasBigLevels p) : MembersAreBig p := by
-~~~
+$$
+X . \sigma \thinspace e = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ringAut_inner :
+    X.σ e = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LemmasPart02.Part05"]
+    m1["BilinearFormsOn<br/>AlexanderModule"]
+    m2["Part08"]
+    m3["LemmasPart05.Part05"]
+    m4["BigImageOfMagnus<br/>Representation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LemmasPart02.Part05](../../../AtEveryPrime/ProPGrothendieckConjecture/Monodromy/LemmasPart02/Part05.lean) · [BigMonodromy.BilinearFormsOnAlexanderModule](BilinearFormsOnAlexanderModule.lean) · [LemmasPart02.Part08](../../../AtEveryPrime/ProPGrothendieckConjecture/Monodromy/LemmasPart02/Part08.lean) · [LemmasPart05.Part05](../../../AtEveryPrime/ProPGrothendieckConjecture/Monodromy/LemmasPart05/Part05.lean) · [BigMonodromy.BigImageOfMagnusRepresentation](BigImageOfMagnusRepresentation.lean)
 
 ## Files here
 
@@ -62,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ProPReciprocityAtEveryPrime.lean | 2 | [BigMonodromy/BigLevelsOfWeilLayers](BigLevelsOfWeilLayers.lean) → [ReciprocityAtEveryPrime/ProPReciprocityAtEveryPrime](../ProPReciprocityAtEveryPrime.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

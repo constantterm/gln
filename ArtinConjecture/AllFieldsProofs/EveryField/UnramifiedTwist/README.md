@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [EveryField/LiftO
 
 [UnramifiedTwist/Main](Main.lean) → [LiftObstruction/GlobalHypotheses](../LiftObstruction/GlobalHypotheses.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `IsFrob.isDeep_iff`
 
-~~~lean
-theorem twist_main (hp2 : p ≠ 2) {H : LimitField p} (fxH : IsFixedField H.toSubgroup) (hC : TotallyComplex H.toSubgroup)
-~~~
+In a related module on the import path, [LimitFields.Main](../../../SolubleLayers/SelmerGroups/LimitFields/Main.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalCharacters.lean](LocalCharacters.lean#L41) at line 41
+- $( \mathsf{hw} : w \notin \mathsf{pPlaces} \thinspace p )$
 
-~~~lean
-theorem loc_ext (tor : ∀ t : A, p • t = 0) {K₁ : Subgroup (𝔾 p)} (oK₁ : IsOpen (K₁ : Set (𝔾 p)))
-~~~
+- $( h : w . \mathsf{IsFrob} \thinspace K \thinspace \varphi )$
+
+The conclusion is
+
+$$
+w . \mathsf{IsDeep} \thinspace K \leftrightarrow \mathsf{eps} \thinspace p \thinspace \varphi = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsFrob.isDeep_iff
+    (hw : w ∉ pPlaces p)
+    (h : w.IsFrob K φ) :
+    w.IsDeep K ↔ eps p φ = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LimitFields.Main"]
+    m1["LocalCharacters"]
+    m2["RealTowers"]
+    m3["UnramifiedComplex"]
+    m4["UnramifiedTwist.Main"]
+    m5["Global"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[LimitFields.Main](../../../SolubleLayers/SelmerGroups/LimitFields/Main.lean) · [UnramifiedTwist.LocalCharacters](LocalCharacters.lean) · [Automorphy.RealTowers](../../../AllFields/EveryField/Automorphy/RealTowers.lean) · [LocalCohomology.UnramifiedComplex](../../../SolubleLayers/SelmerGroups/LocalCohomology/UnramifiedComplex.lean) · [UnramifiedTwist.Main](Main.lean) · [Chebotarev.Global](../../../SolubleLayers/SelmerGroups/Chebotarev/Global.lean)
 
 ## Files here
 
@@ -53,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LiftObstruction | 1 | [UnramifiedTwist/Main](Main.lean) → [LiftObstruction/GlobalHypotheses](../LiftObstruction/GlobalHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

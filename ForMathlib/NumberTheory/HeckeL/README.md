@@ -16,17 +16,47 @@ One exit from this directory is [Defs](Defs.lean), imported by [NumberTheory/Ray
 
 [HeckeL/Defs](Defs.lean) → [RayClassFields/LFunction](../RayClassFields/LFunction.lean) → … 10 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L16) at line 16
+## Statement of `heckeE_principal_one`
 
-~~~lean
-def idealCoeff (f : Ideal (𝓞 K) → ℂ) (n : ℕ) : ℂ :=
-~~~
+In this directory, [HeckeL.Theorems](Theorems.lean#L140) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Theorems.lean](Theorems.lean#L158) at line 158
+- $( \mathsf{hq} : q \ne \bot )$
 
-~~~lean
-theorem norm_heckeL_le (hq : q ≠ ⊥) (h : IsRayClassCharacter q χ) (hχ : χ ≠ principal q) :
-~~~
+The conclusion is
+
+$$
+\exists \kappa : \mathbb{R} , 0 \lt \kappa \land \mathsf{heckeE} \thinspace ( \mathsf{principal} \thinspace q ) \thinspace 1 = \kappa
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem heckeE_principal_one
+    (hq : q ≠ ⊥) :
+    ∃ κ : ℝ, 0 < κ ∧ heckeE (principal q) 1 = κ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClassSum"]
+    m1["Theorems"]
+    m2["Continuation"]
+    m3["Series"]
+    m4["LFunction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[HeckeL.ClassSum](ClassSum.lean) · [HeckeL.Theorems](Theorems.lean) · [HeckeL.Continuation](Continuation.lean) · [HeckeL.Series](Series.lean) · [PrimeIdealTheorem.LFunction](../PrimeIdealTheorem/LFunction.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | PrimeIdealTheorem | 2 | [HeckeL/Theorems](Theorems.lean) → [PrimeIdealTheorem/LFunction](../PrimeIdealTheorem/LFunction.lean) |
 | RayClassFields | 1 | [HeckeL/Defs](Defs.lean) → [RayClassFields/LFunction](../RayClassFields/LFunction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

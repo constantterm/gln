@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [AxSenTateTilt/Main](Main.lean) → [TwistFamilies/BoundaryValueHypotheses](../../../SolubleLayers/AutomorphicForms/TwistFamilies/BoundaryValueHypotheses.lean) → … 23 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `l_mem`
 
-~~~lean
-theorem ArtinGalois.PadicHodgeTateDualityStatements.axSenTateTiltAllPrimes_holds : ArtinGalois.PadicHodgeTateDualityStatements.AxSenTateTiltAllPrimes := by
-~~~
+In this directory, [AxSenTateTilt.CyclotomicIntegers](CyclotomicIntegers.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DigitByDigitSplitting.lean](DigitByDigitSplitting.lean#L145) at line 145
+- $( l : \mathsf{Qp} \thinspace p )$
 
-~~~lean
-theorem Fx_of_mem_OE {x : Fl p} (hx : x ∈ ArtinGalois.CyclotomicTiltDescent.OE (p := p)) : IsFixedByCyclotomicKernel₄ x := fun g hg => hx g (ker_of_chi hg)
-~~~
+Here $\mathbf{N1}$ denotes `PadicIntAdjoinSubring`.
+
+The conclusion is
+
+$$
+l \in \mathbf{N1} \thinspace l
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem l_mem
+    (l : Qp p) :
+    l ∈ PadicIntAdjoinSubring l
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Tilt.CyclotomicIntegers"]
+    m1["AxSenTateTilt.<br/>CyclotomicIntegers"]
+    m2["AxSenTate"]
+    m3["ApproximationModP"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Tilt.CyclotomicIntegers](../../../SolubleLayers/LinearMethod/Blocks/Tilt/CyclotomicIntegers.lean) · [AxSenTateTilt.CyclotomicIntegers](CyclotomicIntegers.lean) · [FrobeniusAnnulus.AxSenTate](../FrobeniusAnnulus/AxSenTate.lean) · [AxSenTateTilt.ApproximationModP](ApproximationModP.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | CyclotomicDescent | 1 | [AxSenTateTilt/DigitByDigitSplitting](DigitByDigitSplitting.lean) → [CyclotomicDescent/TwistedActionIdentity](../CyclotomicDescent/TwistedActionIdentity.lean) |
 | SolubleLayers | 1 | [AxSenTateTilt/Main](Main.lean) → [TwistFamilies/BoundaryValueHypotheses](../../../SolubleLayers/AutomorphicForms/TwistFamilies/BoundaryValueHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

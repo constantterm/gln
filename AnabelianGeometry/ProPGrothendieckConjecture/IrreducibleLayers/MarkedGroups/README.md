@@ -16,17 +16,48 @@ One exit from this directory is [ClosedQuotient](ClosedQuotient.lean), imported 
 
 [MarkedGroups/ClosedQuotient](ClosedQuotient.lean) → [Part23/Part17](../../LemmasTwo/Part23/Part17.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ClosedQuotient.lean](ClosedQuotient.lean#L125) at line 125
+## Statement of `characterOnLevelsReferenceCurve_holds`
 
-~~~lean
-theorem characterOnLevelsReferenceCurve_holds : ProPGrothendieck.IR.CharacterOnLevelsReferenceCurve := by
-~~~
+In this directory, [MarkedGroups.ClosedQuotient](ClosedQuotient.lean#L125) gives the following theorem. Section variables and instances remain in scope.
 
-From [ReferenceCurve.lean](ReferenceCurve.lean#L89) at line 89
+Here $\mathbf{N1}$ denotes `ProPGrothendieck`, $\mathbf{N2}$ denotes `CharacterOnLevelsReferenceCurve`.
 
-~~~lean
-theorem Rf_of_Mc_reference_curve (hp : p ≠ 2) {P : Set ℕ} (hm : p ∈ P) {F Ω : Type} [Field F] [Field Ω] [Algebra F Ω] [IsAlgClosed Ω] (sp : IsSubPadic p F) {M : IntermediateField F Ω} {C} {h : Ge M →* Q…
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} . \mathsf{IR} . \mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem characterOnLevelsReferenceCurve_holds :
+    ProPGrothendieck.IR.CharacterOnLevelsReferenceCurve
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ReferenceCurve"]
+    m1["ClosedQuotient"]
+    m2["SurfaceGroups.Part02"]
+    m3["BasePoint"]
+    m4["Part17"]
+    m5["Steps.Part02"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[MarkedGroups.ReferenceCurve](ReferenceCurve.lean) · [MarkedGroups.ClosedQuotient](ClosedQuotient.lean) · [SurfaceGroups.Part02](../../CuspidalExtensions/SurfaceGroups/Part02.lean) · [UniformAction.BasePoint](../../SurfaceGroupActions/RepresentationDeformations/UniformAction/BasePoint.lean) · [Part23.Part17](../../LemmasTwo/Part23/Part17.lean) · [Steps.Part02](../../InfiniteGeometricImage/LevelQuotients/Steps/Part02.lean)
 
 ## Files here
 
@@ -58,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InfiniteGeometricImage | 3 | [MarkedGroups/ReferenceCurve](ReferenceCurve.lean) → [LevelQuotients/GenusZero](../../InfiniteGeometricImage/LevelQuotients/GenusZero.lean) |
 | LemmasTwo | 1 | [MarkedGroups/ClosedQuotient](ClosedQuotient.lean) → [Part23/Part17](../../LemmasTwo/Part23/Part17.lean) |
 | Towers | 1 | [MarkedGroups/ReferenceCurve](ReferenceCurve.lean) → [Towers/Level](../Towers/Level.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,50 @@ One exit from this directory is [ChevalleyReplicas](ChevalleyReplicas.lean), imp
 
 [Replicas/ChevalleyReplicas](ChevalleyReplicas.lean) → [Functoriality/ArtinAutomorphy](../../Statements/Functoriality/ArtinAutomorphy.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ChevalleyReplicas.lean](ChevalleyReplicas.lean#L994) at line 994
+## Statement of `exists_log_of_unipotent`
 
-~~~lean
-theorem galP (alg : WeilDeligneTheory.LocAlg) : GalP :=
-~~~
+In this directory, [Replicas.ChevalleyReplicas](ChevalleyReplicas.lean#L392) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace u : A \rbrace$
+
+- $( \mathsf{hu} : \mathsf{IsNilpotent} \thinspace ( u - 1 ) )$
+
+The conclusion is
+
+$$
+\exists n \in \mathsf{Algebra} . \mathsf{adjoin} \thinspace K \thinspace \lbrace u \rbrace , \mathsf{IsNilpotent} \thinspace n \land \mathsf{ex} \thinspace K \thinspace n = u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_log_of_unipotent
+    {u : A}
+    (hu : IsNilpotent (u - 1)) :
+    ∃ n ∈ Algebra.adjoin K {u}, IsNilpotent n ∧ ex K n = u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GelfandKazhdan"]
+    m1["ChevalleyReplicas"]
+    m2["ShalikaGenericity"]
+    m3["Main"]
+    m4["ArtinAutomorphy"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[GenericRepresentations.GelfandKazhdan](../../PadicGroups/GenericRepresentations/GelfandKazhdan.lean) · [Replicas.ChevalleyReplicas](ChevalleyReplicas.lean) · [GenericRepresentations.ShalikaGenericity](../../PadicGroups/GenericRepresentations/ShalikaGenericity.lean) · [FlathNumberField.Main](../../AutomorphicForms/FlathNumberField/Main.lean) · [Functoriality.ArtinAutomorphy](../../Statements/Functoriality/ArtinAutomorphy.lean)
 
 ## Files here
 
@@ -49,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Statements | 1 | [Replicas/ChevalleyReplicas](ChevalleyReplicas.lean) → [Functoriality/ArtinAutomorphy](../../Statements/Functoriality/ArtinAutomorphy.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

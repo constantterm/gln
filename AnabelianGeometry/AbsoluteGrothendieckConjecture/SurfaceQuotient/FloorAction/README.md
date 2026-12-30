@@ -16,17 +16,53 @@ One exit from this directory is [RelatorCrossedHoms](RelatorCrossedHoms.lean), i
 
 [FloorAction/RelatorCrossedHoms](RelatorCrossedHoms.lean) → [CharacterVarieties/Part03](../../../ProPGrothendieckConjecture/InfiniteGeometricImage/CharacterVarieties/Part03.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RelatorCrossedHoms.lean](RelatorCrossedHoms.lean#L147) at line 147
+## Statement of `ac_onto`
 
-~~~lean
-theorem ac_link (hy : FloorHypotheses L) (a : L.P) (ha : a ⬝ᵥ L.rel = 0) :
-~~~
+In this directory, [FloorAction.Cycles](Cycles.lean#L98) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SurfaceRelator.lean](SurfaceRelator.lean#L127) at line 127
+- $( \mathsf{hy} : \mathbf{N1} \thinspace L )$
 
-~~~lean
-theorem exists_eq_smul_of_koszul_degree_one {ι : Type} [Fintype ι] (ρ : ι → MvPowerSeries (Fin h) K) {a b : Fin h} (hab : a ≠ b)
-~~~
+- $( k : L . P )$
+
+- $( \mathsf{hk} : L . d \thinspace k = 0 )$
+
+Here $\mathbf{N1}$ denotes `FloorHypotheses`, $\mathbf{N2}$ denotes `IsCrossedHomChain`.
+
+The conclusion is
+
+$$
+\exists y : W , L . \mathsf{ab} \thinspace y = 0 \land L . \mathbf{N2} \thinspace y \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ac_onto
+    (hy : FloorHypotheses L)
+    (k : L.P)
+    (hk : L.d k = 0) :
+    ∃ y : W, L.ab y = 0 ∧ L.IsCrossedHomChain y k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Conjugations"]
+    m1["Cycles"]
+    m2["KoszulRelations"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[FloorAction.Conjugations](Conjugations.lean) · [FloorAction.Cycles](Cycles.lean) · [FloorAction.KoszulRelations](KoszulRelations.lean) · [FloorAction.Main](Main.lean)
 
 ## Files here
 
@@ -65,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedGroupsModuloCusps | 1 | [FloorAction/SurfaceRelator](SurfaceRelator.lean) → [Projectors/TrivialCharacterIndicator](../../ClosedGroupsModuloCusps/Projectors/TrivialCharacterIndicator.lean) |
 | Main.lean | 1 | [FloorAction/Main](Main.lean) → [SurfaceQuotient/Main](../Main.lean) |
 | ProPGrothendieckConjecture | 1 | [FloorAction/RelatorCrossedHoms](RelatorCrossedHoms.lean) → [CharacterVarieties/Part03](../../../ProPGrothendieckConjecture/InfiniteGeometricImage/CharacterVarieties/Part03.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

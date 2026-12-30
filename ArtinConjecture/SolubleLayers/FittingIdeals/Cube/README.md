@@ -16,17 +16,56 @@ One exit from this directory is [LayersAtPoint](LayersAtPoint.lean), imported by
 
 [Cube/LayersAtPoint](LayersAtPoint.lean) → [Bundles/ResidualForms](../../LinearMethod/Bundles/ResidualForms.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LayersAtPoint.lean](LayersAtPoint.lean#L23) at line 23
+## Statement of `conj_eq_one`
 
-~~~lean
-theorem mem_layers_bot {B L : D.Layer} {Q : Finset D.Probe} :
-~~~
+In this directory, [Cube.Homomorphisms](Homomorphisms.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Units.lean](Units.lean#L110) at line 110
+- $( h : \mathsf{HomOn} \thinspace H \thinspace f )$
 
-~~~lean
-theorem isUnit_kuriharaNumber_of_isUnit_base [X.Principal] (hX : X.Laws) (hB : X.SafeAt B Q y) (hL : L ∈ layers B Q (harmlessSet y)) (sL : L.Safe)
-~~~
+- $\lbrace a \thinspace b : G \rbrace$
+
+- $( \mathsf{ha} : a \in H )$
+
+- $( \mathsf{hb} : b \in H )$
+
+The conclusion is
+
+$$
+f \thinspace ( a \cdot b \cdot a^{-1} ) = 1 \leftrightarrow f \thinspace b = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_eq_one
+    (h : HomOn H f)
+    {a b : G}
+    (ha : a ∈ H)
+    (hb : b ∈ H) :
+    f (a * b * a⁻¹) = 1 ↔ f b = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Homomorphisms"]
+    m1["Arithmetic"]
+    m2["Lifting"]
+    m3["Main"]
+    m4["Maps"]
+    m0 --> m1
+    m0 --> m2
+    m1 --> m3
+    m2 --> m4
+```
+
+[Cube.Homomorphisms](Homomorphisms.lean) · [Cube.Arithmetic](Arithmetic.lean) · [Cube.Lifting](Lifting.lean) · [Cube.Main](Main.lean) · [Cube.Maps](Maps.lean)
 
 ## Files here
 
@@ -67,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Lagrangian | 2 | [Cube/LayersAtPoint](LayersAtPoint.lean) → [Lagrangian/Modules](../Lagrangian/Modules.lean) |
 | LinearMethod | 2 | [Cube/LayersAtPoint](LayersAtPoint.lean) → [Bundles/ResidualForms](../../LinearMethod/Bundles/ResidualForms.lean) |
 | StrictSystems | 1 | [Cube/Identity](Identity.lean) → [StrictSystems/HigmanLemmas](../StrictSystems/HigmanLemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

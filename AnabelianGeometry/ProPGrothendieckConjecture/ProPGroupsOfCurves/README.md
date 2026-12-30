@@ -16,17 +16,44 @@ One exit from this directory is [NonabelianLevel](NonabelianLevel.lean), importe
 
 [ProPGroupsOfCurves/NonabelianLevel](NonabelianLevel.lean) → [InertiaGroups/UnramifiedCharacters](../HyperbolicCurves/InertiaGroups/UnramifiedCharacters.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [NonabelianLevel.lean](NonabelianLevel.lean#L65) at line 65
+## Statement of `centralElement_zero`
 
-~~~lean
-theorem bl : ExistsLevelOfGenusTwoLE := by
-~~~
+In this directory, [ProPGroupsOfCurves.InfiniteIndexSubgroupsFree](InfiniteIndexSubgroupsFree.lean#L12) gives the following theorem. Section variables and instances remain in scope.
 
-From [FinitelyGeneratedSubgroups.lean](FinitelyGeneratedSubgroups.lean#L26) at line 26
+The conclusion is
 
-~~~lean
-theorem fg_subgroup_trichotomy_of_infiniteIndexSubgroupsFree (df : InfiniteIndexSubgroupsFree) : AbelianImagesAreCyclic := by
-~~~
+$$
+\mathsf{centralElement} \thinspace \zeta \thinspace 0 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem centralElement_zero :
+    centralElement ζ 0 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SchreierFormula"]
+    m1["InfiniteIndex<br/>SubgroupsFree"]
+    m2["SurfaceOpenSubgroups"]
+    m3["ElementaryQuotients"]
+    m4["ProcyclicSubgroups"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[OpenImageReduction.SchreierFormula](../OpenImageReduction/SchreierFormula.lean) · [ProPGroupsOfCurves.InfiniteIndexSubgroupsFree](InfiniteIndexSubgroupsFree.lean) · [OpenImageReduction.SurfaceOpenSubgroups](../OpenImageReduction/SurfaceOpenSubgroups.lean) · [HomConjecture.ElementaryQuotients](../HomConjecture/ElementaryQuotients.lean) · [InertiaGroups.ProcyclicSubgroups](../HyperbolicCurves/InertiaGroups/ProcyclicSubgroups.lean)
 
 ## Files here
 
@@ -61,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | HyperbolicCurves | 5 | [ProPGroupsOfCurves/FinitelyGeneratedSubgroups](FinitelyGeneratedSubgroups.lean) → [InertiaGroups/ProcyclicSubgroups](../HyperbolicCurves/InertiaGroups/ProcyclicSubgroups.lean) |
 | SurfaceGroupActions | 1 | [ProPGroupsOfCurves/PadicCharacters](PadicCharacters.lean) → [UnipotentFunctions/HomomorphismAction](../SurfaceGroupActions/UnipotentFunctions/HomomorphismAction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

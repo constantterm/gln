@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [TorsionPointZeros/Main](Main.lean) → [SurfaceGroupDuality/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `dividedDifference_singleton`
 
-~~~lean
-theorem torsionZerosProportionBound_prime (p : ℕ) [Fact p.Prime] : TorsionZerosProportionBound p :=
-~~~
+In this directory, [TorsionPointZeros.DividedDifference](DividedDifference.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ZeroProportion.lean](ZeroProportion.lean#L6) at line 6
+- $( a : K )$
 
-~~~lean
-theorem card_torsion_zeros_mul_prime_pow_le (p : ℕ) [hpF : Fact p.Prime] (d : ℕ) (f : (Fin d →₀ ℕ) → ℂ_[p]) (m0 : Fin d →₀ ℕ)
-~~~
+- $( \varphi : K \to K )$
+
+Here $\mathbf{N1}$ denotes `dividedDifference`.
+
+The conclusion is
+
+$$
+\mathbf{N1}_{2} \thinspace \lbrace a \rbrace \thinspace \varphi = \varphi \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dividedDifference_singleton
+    (a : K)
+    (φ : K → K) :
+    dividedDifference₂ {a} φ = φ a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DividedDifference"]
+    m1["DividedDifferencePowers"]
+    m2["PolynomialFactors"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[TorsionPointZeros.DividedDifference](DividedDifference.lean) · [TorsionPointZeros.DividedDifferencePowers](DividedDifferencePowers.lean) · [TorsionPointZeros.PolynomialFactors](PolynomialFactors.lean)
 
 ## Files here
 
@@ -64,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 1 | [TorsionPointZeros/Main](Main.lean) → [SurfaceGroupDuality/Main](../Main.lean) |
 | Splitting | 1 | [TorsionPointZeros/Main](Main.lean) → [PowerSeriesFactorial/ZeroCount](../../Splitting/PowerSeriesFactorial/ZeroCount.lean) |
 | TransportRankOne | 1 | [TorsionPointZeros/Main](Main.lean) → [NonvanishingOnLine/ValuesOnLine](../../TransportRankOne/TorsionTranslates/NonvanishingOnLine/ValuesOnLine.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

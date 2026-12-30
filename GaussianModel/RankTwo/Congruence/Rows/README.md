@@ -16,17 +16,47 @@ One exit from this directory is [Block/EventualRowBlocks](Block/EventualRowBlock
 
 [Block/EventualRowBlocks](Block/EventualRowBlocks.lean) → [Types/MirrorBlocks](../FibreToQuadrics/Types/MirrorBlocks.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Block/EventualRowBlocks.lean](Block/EventualRowBlocks.lean#L37) at line 37
+## Statement of `one_le_close`
 
-~~~lean
-theorem typical_isRow {Y : Coordinate W} (u : Line.UnitDegree Y.toRules) (Φ : Frame W (.N τ)) (off : Disjoint Φ.sites Y.sites) :
-~~~
+In this subtree, [Bound.PolynomialRoots](Bound/PolynomialRoots.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Block/Main.lean](Block/Main.lean#L32) at line 32
+- $\lbrace c : \mathsf{Fld} \rbrace$
 
-~~~lean
-theorem typical_rowBlock {Y : Coordinate W} (u : Line.UnitDegree Y.toRules) (Φ : Frame W (.N τ))
-~~~
+The conclusion is
+
+$$
+1 \le \mathsf{close} \thinspace p \thinspace x \thinspace c \leftrightarrow p . \mathsf{abv} \thinspace ( x - c ) \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_le_close
+    {c : Fld} :
+    1 ≤ close p x c ↔ p.abv (x - c) < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SlopeClasses"]
+    m1["PolynomialRoots"]
+    m2["LatticePair"]
+    m3["LineInequalities"]
+    m4["JensenOnMostLines"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[MarkedPoints.SlopeClasses](MarkedPoints/SlopeClasses.lean) · [Bound.PolynomialRoots](Bound/PolynomialRoots.lean) · [Bound.LatticePair](Bound/LatticePair.lean) · [Bound.LineInequalities](Bound/LineInequalities.lean) · [Jensen.JensenOnMostLines](../../SecondReduction/Jensen/JensenOnMostLines.lean)
 
 ## Subdirectories
 
@@ -76,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FibreToQuadrics | 6 | [Block/EventualRowBlocks](Block/EventualRowBlocks.lean) → [Types/MirrorBlocks](../FibreToQuadrics/Types/MirrorBlocks.lean) |
 | Counting | 4 | [Rows/CellSums](CellSums.lean) → [Counting/SequenceOfPrimes](../Counting/SequenceOfPrimes.lean) |
 | Fibre | 1 | [Block/Main](Block/Main.lean) → [WindowFilling/Main](../Fibre/GaussFibre/Lines/WindowFilling/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

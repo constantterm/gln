@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Exact/Translatio
 
 [Span/Main](Main.lean) → [Translation/Main](../Translation/Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L54) at line 54
+## Statement of `coefficients_ne_zero`
 
-~~~lean
-theorem spanStep (h : Setting ρ Φ) : SpanStep Φ := by
-~~~
+In this directory, [Span.Coefficients](Coefficients.lean#L142) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Transvections.lean](Transvections.lean#L132) at line 132
+- $\lbrace B : \mathsf{Bilinear} \thinspace \Phi \rbrace$
 
-~~~lean
-theorem exists_transvection {F : Form M} (hF : IsTrilinear σ F) (h0 : F ≠ 0) (O : OpenSubgroup Φ.group) :
-~~~
+The conclusion is
+
+$$
+\mathsf{coefficients} \thinspace P \thinspace B \ne 0 \leftrightarrow \exists s , B \thinspace s \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coefficients_ne_zero
+    {B : Bilinear Φ} :
+    coefficients P B ≠ 0 ↔ ∃ s, B s ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Measures"]
+    m1["Coefficients"]
+    m2["Matlis"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Span.Measures](Measures.lean) · [Span.Coefficients](Coefficients.lean) · [Basic.Matlis](../Basic/Matlis.lean) · [Span.Main](Main.lean)
 
 ## Files here
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Translation | 1 | [Span/Main](Main.lean) → [Translation/Main](../Translation/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

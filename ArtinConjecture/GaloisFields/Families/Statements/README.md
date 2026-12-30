@@ -16,17 +16,52 @@ One exit from this directory is [IntermediateStatements](IntermediateStatements.
 
 [Statements/IntermediateStatements](IntermediateStatements.lean) → [Main/Defs](../../../SolubleLayers/Main/Defs.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IntermediateStatements.lean](IntermediateStatements.lean#L24) at line 24
+## Statement of `mem_gal`
 
-~~~lean
-structure Cx.OperatorEigenvalueHypotheses {H : Type} (C : Cx D c H) : Prop where
-~~~
+In a related module on the import path, [DescentBaseChange.PrimeDegreeSteps](../../AutomorphicForms/DescentBaseChange/PrimeDegreeSteps.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L19) at line 19
+- $\lbrace X : \mathsf{Fld} \rbrace$
 
-~~~lean
-structure Base where
-~~~
+- $\lbrace g : \mathsf{AbsGaloisRat} \rbrace$
+
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace X \leftrightarrow \forall x \in X , g \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_gal
+    {X : Fld}
+    {g : AbsGaloisRat} :
+    g ∈ Gal X ↔ ∀ x ∈ X, g x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["PrimeDegreeSteps"]
+    m2["Statement"]
+    m3["TowerBaseChange.Defs"]
+    m4["GoodPoints"]
+    m5["Main.Defs"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[Statements.IntermediateStatements](IntermediateStatements.lean) · [DescentBaseChange.PrimeDegreeSteps](../../AutomorphicForms/DescentBaseChange/PrimeDegreeSteps.lean) · [SolubleDescent.Statement](../SolubleDescent/Statement.lean) · [TowerBaseChange.Defs](../TowerBaseChange/Defs.lean) · [Families.GoodPoints](../../Statements/Families/GoodPoints.lean) · [Main.Defs](../../../SolubleLayers/Main/Defs.lean)
 
 ## Files here
 
@@ -63,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ScalarOperators | 4 | [Statements/IntermediateStatements](IntermediateStatements.lean) → [ScalarOperators/OneFamily](../ScalarOperators/OneFamily.lean) |
 | SolubleDescent | 4 | [Statements/BaseChangeAndAxis](BaseChangeAndAxis.lean) → [SolubleDescent/Statement](../SolubleDescent/Statement.lean) |
 | AutomorphicForms | 3 | [Statements/IntermediateStatements](IntermediateStatements.lean) → [ToralBaseChange/WeakOfBaseChange](../../AutomorphicForms/ToralBaseChange/WeakOfBaseChange.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

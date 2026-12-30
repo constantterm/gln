@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Implica
 
 [EndomorphismSemisimplicity/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L17) at line 17
+## Statement of `PadicSections.G.AssembledImplicationsFourth.holds`
 
-~~~lean
-theorem endomorphism_semisimplicity_of (hRk : HomFinitelyGeneratedIntegral) (hHn : AdjointClosedUnderOperations) (hHt : HeightStatement) (hH0 : H0) (hPl : ParallelogramBiadditivity) (hMx1 : TorsionMapsH…
-~~~
+In a related module on the import path, [Implications.Part04](../../Assembly/Implications/Part04.lean#L34) gives the following theorem. Section variables and instances remain in scope.
 
-From [SemisimpleSubalgebra.lean](SemisimpleSubalgebra.lean#L15) at line 15
+Here $\mathbf{N1}$ denotes `HypothesisConjunction`, $\mathbf{N2}$ denotes `TheoremConjunctionFourth`.
 
-~~~lean
-theorem semis (E : Subalgebra ℚ (Matrix n n ℚ_[l])) [FiniteDimensional ℚ E]
-~~~
+The conclusion is
+
+$$
+\mathsf{PadicSections} . G . \mathbf{N1} . \mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem PadicSections.G.AssembledImplicationsFourth.holds :
+    PadicSections.G.HypothesisConjunction.TheoremConjunctionFourth
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["Part04"]
+    m2["HeightPairing"]
+    m3["MatrixRepresentation"]
+    m4["RationalSubalgebra"]
+    m5["Part07"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[EndomorphismSemisimplicity.Main](Main.lean) · [Implications.Part04](../../Assembly/Implications/Part04.lean) · [EndomorphismSemisimplicity.HeightPairing](HeightPairing.lean) · [EndomorphismSemisimplicity.MatrixRepresentation](MatrixRepresentation.lean) · [EndomorphismSemisimplicity.RationalSubalgebra](RationalSubalgebra.lean) · [Implications.Part07](../../Assembly/Implications/Part07.lean)
 
 ## Files here
 
@@ -58,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 2 | [EndomorphismSemisimplicity/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [LocalField](LocalField.lean), imported by [Loca
 
 [AdelicGroups/LocalField](LocalField.lean) → [Conjugates/ParabolicInduction](../../../../Reciprocity/LocalLanglands/Conjugates/ParabolicInduction.lean) → [RankTwo/ClozelConjugation](../../../../GaussianModel/RankTwo/ClozelConjugation.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalField.lean](LocalField.lean#L157) at line 157
+## Statement of `mem_ΓG`
 
-~~~lean
-theorem tendsto_residueCard_cofinite_atTop : Tendsto (qv : Pl F → ℝ) cofinite atTop := by
-~~~
+In this directory, [AdelicGroups.Embeddings](Embeddings.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MatrixGroups.lean](MatrixGroups.lean#L1217) at line 1217
+- $\lbrace g : \mathsf{GA} \thinspace F \thinspace \mathsf{S0} \thinspace n \rbrace$
 
-~~~lean
-theorem IsSec.smul {P : Submodule ℂ (GL (Fin n) (Fv F v) → ℂ)} {s : ℂ} {f} (h : IsSec M P s f) (c : ℂ) :
-~~~
+The conclusion is
+
+$$
+g \in \Gamma G \thinspace \mathsf{S0} \thinspace n \leftrightarrow \exists \gamma , \iota G \thinspace \mathsf{S0} \thinspace \gamma = g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_ΓG
+    {g : GA F S0 n} :
+    g ∈ ΓG S0 n ↔ ∃ γ, ιG S0 γ = g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MatrixGroups"]
+    m1["Embeddings"]
+    m2["GeneralLinearStatements"]
+    m3["SectionStatements"]
+    m4["ProductMeasures"]
+    m5["ProductFormula"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AdelicGroups.MatrixGroups](MatrixGroups.lean) · [AdelicGroups.Embeddings](Embeddings.lean) · [SymplecticTransfer.GeneralLinearStatements](../../Statements/SymplecticTransfer/GeneralLinearStatements.lean) · [SymplecticTransfer.SectionStatements](../../Statements/SymplecticTransfer/SectionStatements.lean) · [AdelicGroups.ProductMeasures](ProductMeasures.lean) · [AdelicGroups.ProductFormula](ProductFormula.lean)
 
 ## Files here
 
@@ -69,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reciprocity | 74 | [AdelicGroups/LocalField](LocalField.lean) → [Conjugates/ParabolicInduction](../../../../Reciprocity/LocalLanglands/Conjugates/ParabolicInduction.lean) |
 | PadicGroups | 42 | [AdelicGroups/HaarMeasures](HaarMeasures.lean) → [JacquetModules/Admissibility](../../PadicGroups/JacquetModules/Admissibility.lean) |
 | LFunctions | 38 | [AdelicGroups/IwasawaDecomposition](IwasawaDecomposition.lean) → [EpsilonFactors/Statement](../../LFunctions/EpsilonFactors/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,48 @@ One exit from this directory is [Transport](Transport.lean), imported by [Genera
 
 [ArchimedeanPlaces/Transport](Transport.lean) → [EveryPlace/Assembly](../../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Transport.lean](Transport.lean#L42) at line 42
+## Statement of `everyPlace_mkch_holds`
 
-~~~lean
-theorem main : GeneralLinearForms.ArchimedeanParameters.TotallyRealArchimedeanIdentification → GeneralLinearForms.ArchimedeanParameters.FieldWithSingleComplexPlace → NumberFieldWithOneInfinitePlace := by
-~~~
+In a related module on the import path, [EveryPlace.Assembly](../../../../EveryPlace/Assembly.lean#L2222) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `GeneralLinearForms`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathsf{Rq} . \mathsf{Group01Def1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem everyPlace_mkch_holds :
+    GeneralLinearForms.Rq.Group01Def1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Transport"]
+    m1["Assembly"]
+    m2["Convolved<br/>WhittakerFunctions"]
+    m3["Statement"]
+    m4["Additivity"]
+    m5["Conclusion"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m1
+    m5 --> m1
+```
+
+[ArchimedeanPlaces.Transport](Transport.lean) · [EveryPlace.Assembly](../../../../EveryPlace/Assembly.lean) · [ArchimedeanModels.ConvolvedWhittakerFunctions](../../../../ArchimedeanModels/ConvolvedWhittakerFunctions.lean) · [ArchimedeanParameters.Statement](../../../../ArchimedeanParameters/Statement.lean) · [AdditiveExponents.Additivity](../../../AdditiveExponents/Additivity.lean) · [AdditiveExponents.Conclusion](../../../AdditiveExponents/Conclusion.lean)
 
 ## Files here
 
@@ -46,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 1 | [ArchimedeanPlaces/Transport](Transport.lean) → [EveryPlace/Assembly](../../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

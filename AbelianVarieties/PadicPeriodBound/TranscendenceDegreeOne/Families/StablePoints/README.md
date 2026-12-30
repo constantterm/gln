@@ -16,17 +16,45 @@ One exit from this directory is [HigherJets](HigherJets.lean), imported by [Asse
 
 [StablePoints/HigherJets](HigherJets.lean) → [LegendreFamily/LevelThree](../../Assembly/LegendreFamily/LevelThree.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [HigherJets.lean](HigherJets.lean#L243) at line 243
+## Statement of `allBranches_map_eq_via`
 
-~~~lean
-theorem move_keeps_higher_jets (hR : RegisterStatement) (hM : StablePointsAreSplitModules) : BranchTransferFifthStatement := (move_keeps_node_point_and_higher_jets hR hM).2
-~~~
+In this directory, [StablePoints.AllBranches](AllBranches.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L194) at line 194
+- $( t )$
 
-~~~lean
-theorem _root_.TranscendenceDegreeOne.E.lift_of_move : BranchTransferPhiStatement := fun _ _ _ _ _ => .of_forall fun _ _ _ _ _ _ _ _ _ _ _ _ c _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ =>
-~~~
+The conclusion is
+
+$$
+\mathsf{vH} \thinspace R \thinspace \beta \thinspace p \thinspace a \thinspace o \thinspace t = \mathsf{via} \thinspace ( \mathsf{ch} \thinspace p \thinspace a \thinspace o ) \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem allBranches_map_eq_via
+    (t) :
+    vH R β p a o t = via (ch p a o) t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrobeniusOnJets"]
+    m1["AllBranches"]
+    m2["Commutant"]
+    m3["BranchValues"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[StablePoints.FrobeniusOnJets](FrobeniusOnJets.lean) · [StablePoints.AllBranches](AllBranches.lean) · [StablePoints.Commutant](Commutant.lean) · [BranchTransfer.BranchValues](../BranchTransfer/BranchValues.lean)
 
 ## Files here
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 2 | [StablePoints/HigherJets](HigherJets.lean) → [LegendreFamily/LevelThree](../../Assembly/LegendreFamily/LevelThree.lean) |
 | BranchTransfer | 1 | [StablePoints/AllBranches](AllBranches.lean) → [BranchTransfer/BranchValues](../BranchTransfer/BranchValues.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

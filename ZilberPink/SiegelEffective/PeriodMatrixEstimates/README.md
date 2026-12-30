@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [ZilberPink/Siege
 
 [PeriodMatrixEstimates/Main](Main.lean) → [SiegelEffective/EffectiveBound](../EffectiveBound.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `nn_real`
 
-~~~lean
-theorem thetaQuotientEstimateOfInputs_holds : ThetaQuotientEstimateOfInputs := fun mom tm es g M hM => by
-~~~
+In this directory, [PeriodMatrixEstimates.SymmetricMatrices](SymmetricMatrices.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BlockDecomposition.lean](BlockDecomposition.lean#L15) at line 15
+- $( g : \mathbb{N} )$
 
-~~~lean
-theorem blocks {D H Ψ : SymmetricCoordinateSpace g → Pt g} (hD : Mx (-15) 0 (-1) D) (hH : Mx (-14) (-1) (-1) H) (hΨ : Mx (-15) 0 0 Ψ) :
-~~~
+The conclusion is
+
+$$
+( 2 : \mathbb{R} ) \cdot g \le \mathsf{nn} \thinspace g \land ( 16 : \mathbb{R} ) \le \mathsf{nn} \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nn_real
+    (g : ℕ) :
+    (2 : ℝ) * g ≤ nn g ∧ (16 : ℝ) ≤ nn g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["SymmetricMatrices"]
+    m2["IndependentVectorFields"]
+    m3["WeightedBounds"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ThetaDerivatives.Basic](../ThetaDerivatives/Basic.lean) · [PeriodMatrixEstimates.SymmetricMatrices](SymmetricMatrices.lean) · [PeriodMatrixEstimates.IndependentVectorFields](IndependentVectorFields.lean) · [PeriodMatrixEstimates.WeightedBounds](WeightedBounds.lean)
 
 ## Files here
 
@@ -56,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EffectiveBound.lean | 1 | [PeriodMatrixEstimates/Main](Main.lean) → [SiegelEffective/EffectiveBound](../EffectiveBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

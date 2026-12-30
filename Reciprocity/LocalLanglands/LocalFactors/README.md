@@ -16,17 +16,50 @@ One exit from this directory is [Conductors](Conductors.lean), imported by [Gaus
 
 [LocalFactors/Conductors](Conductors.lean) → [RankTwo/LocalFactorComparison](../../../GaussianModel/RankTwo/LocalFactorComparison.lean) → [RankTwo/ClozelConjugation](../../../GaussianModel/RankTwo/ClozelConjugation.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Conductors.lean](Conductors.lean#L20) at line 20
+## Statement of `unique`
 
-~~~lean
-theorem s_conductors : St_conductors := fun x p i a ε par W T K S θ φ β P h f => by
-~~~
+In this directory, [LocalFactors.FactorsOfParameters](FactorsOfParameters.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DeligneConstants.lean](DeligneConstants.lean#L65) at line 65
+- $( h : \mathsf{AreFactors} \thinspace \varphi \thinspace \beta \thinspace P )$
 
-~~~lean
-theorem s_constants : St_constants := fun x p i a ε par W T K S d σ h => by
-~~~
+- $( h^{\prime} : \mathsf{AreFactors} \thinspace \varphi \thinspace \beta^{\prime} \thinspace P^{\prime} )$
+
+The conclusion is
+
+$$
+\beta = \beta^{\prime} \land P = P^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unique
+    (h : AreFactors φ β P)
+    (h' : AreFactors φ β' P') :
+    β = β' ∧ P = P'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Propositions"]
+    m1["FactorsOfParameters"]
+    m2["RankinSelbergFactors"]
+    m3["GodementJacquetFactors"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LocalFactors.Propositions](Propositions.lean) · [LocalFactors.FactorsOfParameters](FactorsOfParameters.lean) · [GodementJacquet.RankinSelbergFactors](../GodementJacquet/RankinSelbergFactors.lean) · [CuspFormCorrespondence.GodementJacquetFactors](../../../Results/Clauses/AutomorphicForms/CuspFormCorrespondence/GodementJacquetFactors.lean) · [LocalFactors.Main](Main.lean)
 
 ## Files here
 
@@ -62,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GaussianModel | 6 | [LocalFactors/Conductors](Conductors.lean) → [RankTwo/LocalFactorComparison](../../../GaussianModel/RankTwo/LocalFactorComparison.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

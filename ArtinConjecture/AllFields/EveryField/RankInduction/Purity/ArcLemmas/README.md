@@ -16,17 +16,53 @@ One exit from this directory is [NonZeroDivisors/CharacterSums](NonZeroDivisors/
 
 [NonZeroDivisors/CharacterSums](NonZeroDivisors/CharacterSums.lean) → [Faces/ThetaNonZeroDivisor](../../../Compressions/Faces/ThetaNonZeroDivisor.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [NonZeroDivisors/CharacterSums.lean](NonZeroDivisors/CharacterSums.lean#L222) at line 222
+## Statement of `mem_boundaries_iff_class_eq_zero`
 
-~~~lean
-theorem exists_denom (r : Ready 𝔱 A 𝔶 S) (inn : RankInduction₂.Inner (Cond.locus {} 𝔶 S) 𝔮 𝔶) : ∃ a : (𝔱.fr n S).Ops 𝔱.𝔫 → _, a 1 ∉ hecke 𝔮 ∧
-~~~
+In this directory, [ArcLemmas.CrossingDeformation](CrossingDeformation.lean#L69) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FaceIntersection.lean](FaceIntersection.lean#L84) at line 84
+- $\lbrace y : P . X \thinspace j \rbrace$
 
-~~~lean
-theorem exists_meet (ed : 𝔞.AtEdge 𝔶 b C 𝔦) (no : IsEmpty (Meet σ 𝔞 .comp ((𝔱.fr n S).ord 𝔱.𝔫))) (𝔞') : ∃ m : Meet σ 𝔞' .crit (𝔱.crit n (C.c + b) S), m.G (uT _ _ n).w ≠ 0 := by
-~~~
+- $\lbrace c \rbrace$
+
+- $( h : \mathsf{Cls} \thinspace P \thinspace y \thinspace c )$
+
+The conclusion is
+
+$$
+y \in \mathsf{boundary}_{2} \thinspace P \thinspace \bot \thinspace j \leftrightarrow c = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_boundaries_iff_class_eq_zero
+    {y : P.X j}
+    {c}
+    (h : Cls P y c) :
+    y ∈ boundary₂ P ⊥ j ↔ c = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["CrossingDeformation"]
+    m2["TriangleLines"]
+    m3["Basic"]
+    m4["FaceIntersection"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ArcLemmas.Defs](Defs.lean) · [ArcLemmas.CrossingDeformation](CrossingDeformation.lean) · [RegularCompressions.TriangleLines](../../../ParallelLoci/RegularCompressions/TriangleLines.lean) · [Join.Basic](../../Exchange/Join/Basic.lean) · [ArcLemmas.FaceIntersection](FaceIntersection.lean)
 
 ## Subdirectories
 
@@ -82,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArcGluing.lean | 2 | [ArcLemmas/FaceIntersection](FaceIntersection.lean) → [Purity/ArcGluing](../ArcGluing.lean) |
 | CancellationLemmas | 2 | [NonZeroDivisors/IndependentTranslates](NonZeroDivisors/IndependentTranslates.lean) → [CancellationLemmas/ProductFormula](../CancellationLemmas/ProductFormula.lean) |
 | Compressions | 2 | [NonZeroDivisors/CharacterSums](NonZeroDivisors/CharacterSums.lean) → [Faces/ThetaNonZeroDivisor](../../../Compressions/Faces/ThetaNonZeroDivisor.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

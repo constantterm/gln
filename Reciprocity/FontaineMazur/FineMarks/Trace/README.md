@@ -16,17 +16,49 @@ One exit from this directory is [SheetsExist](SheetsExist.lean), imported by [Co
 
 [Trace/SheetsExist](SheetsExist.lean) → [Sheets/Main](../../Character/Cover/Sheets/Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SheetsExist.lean](SheetsExist.lean#L46) at line 46
+## Statement of `exists_rounding`
 
-~~~lean
-theorem IsList.exists_isSteadyCoverFamily {Ω : Type} [Field Ω] [CharZero Ω] [IsGalois ℚ Ω] [IsAlgClosed Ω] {ℓ : ℕ} [Fact ℓ.Prime]
-~~~
+In this directory, [Trace.PlacesOverPrime](PlacesOverPrime.lean#L165) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TraceFunction.lean](TraceFunction.lean#L169) at line 169
+- $( \mathsf{pos} : 0 \lt \varepsilon )$
 
-~~~lean
-theorem ae_eq (separated : F.Separates G p {1}ᶜ) (i : ℕ) (U : OpenNormalSubgroup _) (hU : inertiaOutside Ω bad ≤ U.toSubgroup) :
-~~~
+The conclusion is
+
+$$
+\exists r : \mathsf{SimpleFunc} \thinspace K \thinspace K , \forall k , \mathsf{dist} \thinspace k \thinspace ( r \thinspace k ) \lt \varepsilon
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_rounding
+    (pos : 0 < ε) :
+    ∃ r : SimpleFunc K K, ∀ k, dist k (r k) < ε
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Model"]
+    m1["PlacesOverPrime"]
+    m2["Pairing"]
+    m3["CanonicalApproximants"]
+    m4["ReadingTheorem"]
+    m5["FrobeniusSheetReading"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Registers.Model](../../Registers/Model.lean) · [Trace.PlacesOverPrime](PlacesOverPrime.lean) · [Traces.Pairing](../../Traces/Pairing.lean) · [Pairing.CanonicalApproximants](../../Ground/Pairing/CanonicalApproximants.lean) · [Trace.ReadingTheorem](ReadingTheorem.lean) · [Trace.FrobeniusSheetReading](FrobeniusSheetReading.lean)
 
 ## Files here
 
@@ -77,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Character | 3 | [Trace/SheetsExist](SheetsExist.lean) → [Sheets/Main](../../Character/Cover/Sheets/Main.lean) |
 | Reading | 3 | [Trace/PolesAndAgreement](PolesAndAgreement.lean) → [Reading/FormAndMark](../Reading/FormAndMark.lean) |
 | MonodromyGroup | 1 | [Trace/HahnBadPlaces](HahnBadPlaces.lean) → [Galois/ContactAtMostPlaces](../../MonodromyGroup/Galois/ContactAtMostPlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

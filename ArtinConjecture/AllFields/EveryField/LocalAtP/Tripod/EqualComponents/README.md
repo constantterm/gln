@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [LocalAtP/Tripod/
 
 [EqualComponents/Main](Main.lean) → [Tripod/ParallelPoint](../ParallelPoint.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L520) at line 520
+## Statement of `tripodIndex_inj`
 
-~~~lean
-theorem Fib.point {C : Type} [Field C] [CharZero C] [IsAlgClosed C] [Algebra O C] {v₀ : L₁ O D →ₐ[O] C} (H : Fib S 𝔔 B (RingHom.ker v₀)) (fin : Module.Finite O v₀.range)
-~~~
+In this directory, [EqualComponents.LocalData](LocalData.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GeneralClosedPoints.lean](GeneralClosedPoints.lean#L152) at line 152
+- $\lbrace a \thinspace b \thinspace i \thinspace k \rbrace$
 
-~~~lean
-theorem general_fibre {f : Ser O σ →ₐ[O] Ser O τ} {𝔠 I 𝔭} (h : SmoothAt f 𝔠 I 𝔭) (m : 𝔭.comap f = maximalIdeal _) {r} (ne : r ∉ sat I 𝔭) :
-~~~
+The conclusion is
+
+$$
+\mathsf{vx} \thinspace D \thinspace a \thinspace i = \mathsf{vx} \thinspace D \thinspace b \thinspace k \leftrightarrow a = b \land i = k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tripodIndex_inj
+    {a b i k} :
+    vx D a i = vx D b k ↔ a = b ∧ i = k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MonomialDivision"]
+    m1["LocalData"]
+    m2["Lemmas"]
+    m3["Jet"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[EqualComponents.MonomialDivision](MonomialDivision.lean) · [EqualComponents.LocalData](LocalData.lean) · [Monodromy.Lemmas](../../../../Monodromy/Lemmas.lean) · [ParallelLoci.Jet](../../ParallelLoci/Jet.lean) · [EqualComponents.Main](Main.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFieldsProofs | 2 | [EqualComponents/GeneralClosedPoints](GeneralClosedPoints.lean) → [ArcExistence/CentreClosedPoint](../../../../../AllFieldsProofs/EveryField/ArcExistence/CentreClosedPoint.lean) |
 | Automorphy | 1 | [EqualComponents/GeneralClosedPoints](GeneralClosedPoints.lean) → [GeneralPoints/AlgebraicPoints](../../../Automorphy/CriticalPoints/GeneralPoints/AlgebraicPoints.lean) |
 | ParallelPoint.lean | 1 | [EqualComponents/Main](Main.lean) → [Tripod/ParallelPoint](../ParallelPoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

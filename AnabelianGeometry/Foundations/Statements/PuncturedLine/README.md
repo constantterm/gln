@@ -16,17 +16,47 @@ One exit from this directory is [AllPlaces](AllPlaces.lean), imported by [Assemb
 
 [PuncturedLine/AllPlaces](AllPlaces.lean) → [Sections/ExistenceOverFixedField](../../Assembly/Sections/ExistenceOverFixedField.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AllPlaces.lean](AllPlaces.lean#L28) at line 28
+## Statement of `puncturedLineAllPlacesRestricted_of_allPlaces`
 
-~~~lean
-theorem of_law0 (h : HR.Law0Core) : PuncturedLineAllPlaces := by
-~~~
+In this directory, [PuncturedLine.AllPlacesFirstStage](AllPlacesFirstStage.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PointsTwistedMatch.lean](PointsTwistedMatch.lean#L56) at line 56
+- $( h : \mathbf{N1} )$
 
-~~~lean
-theorem pointsOfExtensionAlternatives_of_fr3 (hC : twistedTupleMatchDichotomy) (hKC : kummerConstantCaseOfConstantMatch) (hKN : kummerFormOfTwistedMatch) (hA : alignmentOfTwistedMatch) :
-~~~
+Here $\mathbf{N1}$ denotes `PuncturedLineAllPlaces`, $\mathbf{N2}$ denotes `PuncturedLineAllPlacesRestricted`.
+
+The conclusion is
+
+$$
+\mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem puncturedLineAllPlacesRestricted_of_allPlaces
+    (h : PuncturedLineAllPlaces) :
+    PuncturedLineAllPlacesRestricted
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AllPlaces"]
+    m1["AllPlacesFirstStage"]
+    m2["KummerFamily"]
+    m3["RootsOfUnityAlignment"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[PuncturedLine.AllPlaces](AllPlaces.lean) · [PuncturedLine.AllPlacesFirstStage](AllPlacesFirstStage.lean) · [PuncturedLine.KummerFamily](KummerFamily.lean) · [PuncturedLine.RootsOfUnityAlignment](RootsOfUnityAlignment.lean)
 
 ## Files here
 
@@ -67,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [PuncturedLine/AllPlaces](AllPlaces.lean) → [Sections/ExistenceOverFixedField](../../Assembly/Sections/ExistenceOverFixedField.lean) |
 | Curves | 1 | [PuncturedLine/PointsTwistedMatch](PointsTwistedMatch.lean) → [Alignment/Statement](../../Curves/Alignment/Statement.lean) |
 | FieldTheory | 1 | [PuncturedLine/KummerFamily](KummerFamily.lean) → [FrobeniusLimit/Statement](../../FieldTheory/FrobeniusLimit/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

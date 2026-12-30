@@ -16,17 +16,51 @@ One exit from this directory is [GenericLift](GenericLift.lean), imported by [Ev
 
 [MeasureDivisibility/GenericLift](GenericLift.lean) → [Compressions/Main](../Main.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [GenericLift.lean](GenericLift.lean#L107) at line 107
+## Statement of `MemLp.and`
 
-~~~lean
-theorem regular [IsDomain B] (h : Based S) {s : 𝒰 O D.K n →ₐ[O] B} {P : PlainUniversalRing O D Empty n →ₐ[O] B} (l : IsLift S s (P.comp (toK O D Empty n))) (le : ker s ≤ 𝔶)
-~~~
+In a related module on the import path, [Compatibility.MemLp](../../../../../ForMathlib/Compatibility/MemLp.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DivisibilityDescent.lean](DivisibilityDescent.lean#L81) at line 81
+- $( h : \mathsf{MemLp} \thinspace f \thinspace p \thinspace \mu )$
 
-~~~lean
-theorem assoc_descend [IsDomain Λ] {f : C →+* R} [IsLocalHom f] (fin : f.Finite) (inj : Injective f) (σ : C →+* Λ) [IsLocalHom σ] {θ Ξ : 𝔸 C G} {Θ Ξ' a} (ne : σ a ≠ 0)
-~~~
+Here $\mathbf{N1}$ denotes `AEStronglyMeasurable`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace f \thinspace \mu \land \mathsf{eLpNorm} \thinspace f \thinspace p \thinspace \mu \lt \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem MemLp.and
+    (h : MemLp f p μ) :
+    AEStronglyMeasurable f μ ∧ eLpNorm f p μ < ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["DivisibilityDescent"]
+    m2["Ring"]
+    m3["Compressions.Main"]
+    m4["Lemmas"]
+    m5["Conditional.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m4 --> m0
+    m0 --> m5
+```
+
+[Compatibility.MemLp](../../../../../ForMathlib/Compatibility/MemLp.lean) · [MeasureDivisibility.DivisibilityDescent](DivisibilityDescent.lean) · [MainConjecture.Ring](../../MainConjecture/Ring.lean) · [Compressions.Main](../Main.lean) · [Compatibility.Lemmas](../../../../../ForMathlib/Compatibility/Lemmas.lean) · [Conditional.Main](../../../../../Reciprocity/FontaineMazur/Automorphy/Conditional/Main.lean)
 
 ## Files here
 
@@ -57,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 3 | [MeasureDivisibility/DivisibilityDescent](DivisibilityDescent.lean) → [Compressions/Main](../Main.lean) |
 | Companions | 1 | [MeasureDivisibility/GenericLift](GenericLift.lean) → [ParallelLocusPoints/InnerPoint](../../Companions/ParallelLocusPoints/InnerPoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

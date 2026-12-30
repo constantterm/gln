@@ -16,17 +16,59 @@ One exit from this directory is [AutomorphismActionOnForm](AutomorphismActionOnF
 
 [SecondHomologyWeight/AutomorphismActionOnForm](AutomorphismActionOnForm.lean) → [DeRham/Duality](../../../ReciprocityLaw/DeRham/Duality.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AutomorphismActionOnForm.lean](AutomorphismActionOnForm.lean#L53) at line 53
+## Statement of `wt_uniq`
 
-~~~lean
-theorem wt_step {W : Subgroup F} (hW : IsOpen (W : Set F)) {g : ℕ} {a b : Fin g → W}
-~~~
+In this directory, [SecondHomologyWeight.Main](Main.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CharacterFromWeights.lean](CharacterFromWeights.lean#L28) at line 28
+- $( \mathsf{hp} : p \ne 2 )$
 
-~~~lean
-theorem h2ActionTrivialOrChi_of_stableLine_of_secondStep (hA : InertiaStableLineFixed p) (hT : VertexKernelSecondStep p) : H2ActionTrivialOrChi p := by
-~~~
+- $( \mathsf{hS} : \mathsf{SurfSys} \thinspace p \thinspace \top \thinspace g \thinspace A \thinspace B )$
+
+- $\lbrace w \thinspace w^{\prime} : \mathbb{Z} \rbrace$
+
+- $( h : \mathsf{H2O} \thinspace p \thinspace \rho \thinspace A \thinspace B \thinspace w )$
+
+- $( h^{\prime} : \mathsf{H2O} \thinspace p \thinspace \rho \thinspace A \thinspace B \thinspace w^{\prime} )$
+
+The conclusion is
+
+$$
+w^{\prime} = w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wt_uniq
+    (hp : p ≠ 2)
+    (hS : SurfSys p ⊤ g A B)
+    {w w' : ℤ}
+    (h : H2O p ρ A B w)
+    (h' : H2O p ρ A B w') :
+    w' = w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AutomorphismActionOnForm"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>HomologyCharacter.SecondHomologyWeight.Main"]
+    m2["SplitCase"]
+    m3["CharacterFromWeights"]
+    m4["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>HomologyCharacter.SecondHomologyWeight.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[SecondHomologyWeight.AutomorphismActionOnForm](AutomorphismActionOnForm.lean) · [SecondHomologyWeight.Main](Main.lean) · [HomologyCharacter.SplitCase](../SplitCase.lean) · [SecondHomologyWeight.CharacterFromWeights](CharacterFromWeights.lean) · [SecondHomologyWeight.Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/HomologyCharacter/SecondHomologyWeight/Main.lean)
 
 ## Files here
 
@@ -62,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ReciprocityLaw | 2 | [SecondHomologyWeight/AutomorphismActionOnForm](AutomorphismActionOnForm.lean) → [DeRham/Duality](../../../ReciprocityLaw/DeRham/Duality.lean) |
 | Main.lean | 1 | [SecondHomologyWeight/CharacterFromWeights](CharacterFromWeights.lean) → [HomologyCharacter/Main](../Main.lean) |
 | NodalTheorems | 1 | [SecondHomologyWeight/CircleWithSection](CircleWithSection.lean) → [NodalTheorems/FromWeightsAndCircles](../NodalTheorems/FromWeightsAndCircles.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

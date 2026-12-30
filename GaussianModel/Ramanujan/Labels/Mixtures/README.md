@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Ramanujan/Labels
 
 [Mixtures/Main](Main.lean) → [Labels/Main](../Main.lean) → … 5 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L115) at line 115
+## Statement of `exists_step_pi`
 
-~~~lean
-theorem HasLogarithmicTests.exists_densities (h : HasLogarithmicTests L a μ) (meas : ∀ γ g, MeasurableSet {ω | a γ ω = g}) (cocycle : ∀ γ δ ω, a (γ * δ) ω = a γ (δ • ω) * a δ ω)
-~~~
+In this directory, [Mixtures.Main](Main.lean#L109) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L176) at line 176
+- $\lbrace \alpha : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem gibbs_sum_le {p : U → ℝ} (l : ∀ u, f u ⊤ ≤ p u) :
-~~~
+- $( s : Y \to \mathsf{SimpleFunc} \thinspace \Omega \thinspace \alpha )$
+
+The conclusion is
+
+$$
+\exists t : \mathsf{SimpleFunc} \thinspace \Omega \thinspace ( Y \to \alpha ) , \forall \omega \thinspace y , t \thinspace \omega \thinspace y = s \thinspace y \thinspace \omega
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_step_pi
+    {α : Type}
+    (s : Y → SimpleFunc Ω α) :
+    ∃ t : SimpleFunc Ω (Y → α), ∀ ω y, t ω y = s y ω
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Rounding"]
+    m1["Mixtures.Main"]
+    m2["Grading"]
+    m3["Levels"]
+    m4["Labels.Main"]
+    m5["Mixtures"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Mixtures.Rounding](Rounding.lean) · [Mixtures.Main](Main.lean) · [Pigeonhole.Grading](../../Pigeonhole/Grading.lean) · [States.Levels](../States/Levels.lean) · [Labels.Main](../Main.lean) · [ConstantLabels.Mixtures](../../../SteinbergForms/ConstantLabels/Mixtures.lean)
 
 ## Files here
 
@@ -62,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 1 | [Mixtures/Main](Main.lean) → [Labels/Main](../Main.lean) |
 | States | 1 | [Mixtures/Basic](Basic.lean) → [States/Levels](../States/Levels.lean) |
 | SteinbergForms | 1 | [Mixtures/Main](Main.lean) → [ConstantLabels/Mixtures](../../../SteinbergForms/ConstantLabels/Mixtures.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

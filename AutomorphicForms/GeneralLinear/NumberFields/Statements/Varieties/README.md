@@ -16,17 +16,53 @@ One exit from this directory is [EllipticCurves](EllipticCurves.lean), imported 
 
 [Varieties/EllipticCurves](EllipticCurves.lean) → [Complements/Theorem](../Complements/Theorem.lean) → [Newforms/Main](../../../../../Results/Clauses/AutomorphicForms/Newforms/Main.lean) → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [EllipticCurves.lean](EllipticCurves.lean#L99) at line 99
+## Statement of `unique`
 
-~~~lean
-theorem onGood [Footing] (K : Type) [Field K] [NumberField K] (g : Good K) : OnGood Good K := by
-~~~
+In this directory, [Varieties.EllipticCurves](EllipticCurves.lean#L65) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Theorem.lean](Theorem.lean#L10) at line 10
+- $\lbrace \mu \thinspace \mu^{\prime} \thinspace d \thinspace d^{\prime} \rbrace$
 
-~~~lean
-theorem onGood [Footing] (K : Type) [Field K] [NumberField K] (g : Good K) : OnGood Good K := by
-~~~
+- $( h : \mathsf{HasType} \thinspace E \thinspace \mu \thinspace d )$
+
+- $( h^{\prime} : \mathsf{HasType} \thinspace E \thinspace \mu^{\prime} \thinspace d^{\prime} )$
+
+The conclusion is
+
+$$
+d = d^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unique
+    {μ μ' d d'}
+    (h : HasType E μ d)
+    (h' : HasType E μ' d') :
+    d = d'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EllipticCurvesStatement"]
+    m1["EllipticCurves"]
+    m2["Footing"]
+    m3["Transfers"]
+    m4["Theorem"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Varieties.EllipticCurvesStatement](EllipticCurvesStatement.lean) · [Varieties.EllipticCurves](EllipticCurves.lean) · [Parts.Footing](../../Parts/Footing.lean) · [Complements.Transfers](../Complements/Transfers.lean) · [Complements.Theorem](../Complements/Theorem.lean)
 
 ## Files here
 
@@ -64,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Parameters | 2 | [Varieties/SatakePointCounts](SatakePointCounts.lean) → [Parameters/Theorem](../Parameters/Theorem.lean) |
 | Results | 1 | [Varieties/EllipticCurvesStatement](EllipticCurvesStatement.lean) → [Modularity/Statement](../../../../../Results/Clauses/EllipticCurves/Modularity/Statement.lean) |
 | SatoTate | 1 | [Varieties/FrobeniusPointCounts](FrobeniusPointCounts.lean) → [SatoTate/Statement](../SatoTate/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

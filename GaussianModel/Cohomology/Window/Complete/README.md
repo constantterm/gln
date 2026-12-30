@@ -16,17 +16,45 @@ One exit from this directory is [Commutant](Commutant.lean), imported by [Cohomo
 
 [Complete/Commutant](Commutant.lean) → [Window/Complete](../Complete.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Commutant.lean](Commutant.lean#L45) at line 45
+## Statement of `IsCornerOf.regular`
 
-~~~lean
-theorem Pairing.exists_commutant [OpField F] [Algebra k F] (P : Pairing k F R N) (u : Matrix ι ι k →ₐ[k] F) :
-~~~
+In this directory, [Complete.Corner](Corner.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Corner.lean](Corner.lean#L114) at line 114
+- $( h : \mathsf{IsCornerOf} \thinspace \psi \thinspace V \thinspace U \thinspace i \thinspace p )$
 
-~~~lean
-theorem isKernel {u : FormMatrixWithCoefficients X B} (h : u.IsKernel d) : (matrix ψ u).IsKernel d' := by
-~~~
+The conclusion is
+
+$$
+( \mathsf{test} \thinspace \psi \thinspace d ) . \mathsf{Regular} \thinspace V \leftrightarrow d . \mathsf{Regular} \thinspace U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsCornerOf.regular
+    (h : IsCornerOf ψ V U i p) :
+    (test ψ d).Regular V ↔ d.Regular U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Sheaf"]
+    m1["Corner"]
+    m2["Complete"]
+    m3["PositiveTestSheaves"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Window.Sheaf](../Sheaf.lean) · [Complete.Corner](Corner.lean) · [Window.Complete](../Complete.lean) · [Window.PositiveTestSheaves](../PositiveTestSheaves.lean)
 
 ## Files here
 
@@ -58,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Complete.lean | 3 | [Complete/Commutant](Commutant.lean) → [Window/Complete](../Complete.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

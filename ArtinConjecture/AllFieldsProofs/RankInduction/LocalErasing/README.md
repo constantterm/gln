@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [RankInduction/Er
 
 [LocalErasing/Main](Main.lean) → [ErasingExistence/SymmetricConditions](../ErasingExistence/SymmetricConditions.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L105) at line 105
+## Statement of `eraseMat_apply_self`
 
-~~~lean
-theorem smooth_erase_of (H : ExistHalfGoal (F := F) (n := n) O) (𝔠 : Cond F) (hv : 𝔠.Valid n) (f1 : F.F1)
-~~~
+In this directory, [LocalErasing.EraseEntries](EraseEntries.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExistenceStatement.lean](ExistenceStatement.lean#L14) at line 14
+- $( Z : \mathsf{Set} \thinspace \mathbb{N} )$
 
-~~~lean
-def FreeErased (𝔠 : Cond F) (Z : WildPrime F → Set ℕ) (v : WildPrime F) (i k : Fin (n + 1)) : Prop :=
-~~~
+- $( y : \mathsf{Mat} \thinspace n \thinspace R )$
+
+- $( i : \mathsf{Fin} \thinspace ( n + 1 ) )$
+
+Here $\mathbf{N1}$ denotes `eraseEntriesAcross`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace Z \thinspace y \thinspace i \thinspace i = y \thinspace i \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eraseMat_apply_self
+    (Z : Set ℕ)
+    (y : Mat n R)
+    (i : Fin (n + 1)) :
+    eraseEntriesAcross Z y i i = y i i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ErasingSubstitution"]
+    m1["EraseEntries"]
+    m2["Points"]
+    m3["ConditionInclusion"]
+    m4["Erasing"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[LocalPresentation.ErasingSubstitution](../LocalPresentation/ErasingSubstitution.lean) · [LocalErasing.EraseEntries](EraseEntries.lean) · [LocalPresentation.Points](../LocalPresentation/Points.lean) · [LocalErasing.ConditionInclusion](ConditionInclusion.lean) · [LocalBlockLemma.Erasing](../LocalBlockLemma/Erasing.lean)
 
 ## Files here
 
@@ -58,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ErasingExistence | 3 | [LocalErasing/Main](Main.lean) → [ErasingExistence/SymmetricConditions](../ErasingExistence/SymmetricConditions.lean) |
 | LocalBlockLemma | 2 | [LocalErasing/Main](Main.lean) → [LocalBlockLemma/ErasingMap](../LocalBlockLemma/ErasingMap.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

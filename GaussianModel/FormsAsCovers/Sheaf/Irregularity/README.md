@@ -16,17 +16,45 @@ One exit from this directory is [KoszulLength](KoszulLength.lean), imported by [
 
 [Irregularity/KoszulLength](KoszulLength.lean) → [Model/Algebra](../../MainTheorem/Model/Algebra.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [KoszulLength.lean](KoszulLength.lean#L115) at line 115
+## Statement of `totEquiv_of`
 
-~~~lean
-theorem exists_defect {A : Type*} [Category A] [Abelian A] (M : GrMod 𝒜 A) (a b c : G) : ∃ H : A, ∀ {R : Type} [Ring R] [BigLength R]
-~~~
+In this directory, [Irregularity.CoordinateAction](CoordinateAction.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Cones.lean](Cones.lean#L73) at line 73
+- $( k \thinspace m )$
 
-~~~lean
-theorem exists_rounding_le [FineAxes 𝔸] (e : ℕ) : ∃ b C c, ∀ (R : Type) [Ring R] [Algebra ℚ R] [BigLength R],
-~~~
+The conclusion is
+
+$$
+\mathsf{totEquiv} \thinspace M \thinspace N \thinspace e \thinspace ( \mathsf{Tot} . \mathsf{of} \thinspace M \thinspace k \thinspace m ) = \mathsf{Tot} . \mathsf{of} \thinspace N \thinspace k \thinspace ( e \thinspace k \thinspace m )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem totEquiv_of
+    (k m) :
+    totEquiv M N e (Tot.of M k m) = Tot.of N k (e k m)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KoszulLength"]
+    m1["CoordinateAction"]
+    m2["RoundingOnCones"]
+    m3["Cones"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Irregularity.KoszulLength](KoszulLength.lean) · [Irregularity.CoordinateAction](CoordinateAction.lean) · [NearlyRegularModules.RoundingOnCones](../../ShtukaSquare/NearlyRegularModules/RoundingOnCones.lean) · [Irregularity.Cones](Cones.lean)
 
 ## Files here
 
@@ -57,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GenericFibre | 2 | [Irregularity/Cones](Cones.lean) → [TestFunctions/Defs](../../GenericFibre/TestFunctions/Defs.lean) |
 | MainTheorem | 2 | [Irregularity/KoszulLength](KoszulLength.lean) → [Model/Algebra](../../MainTheorem/Model/Algebra.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

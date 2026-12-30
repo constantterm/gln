@@ -16,11 +16,52 @@ One exit from this directory is [Lemmas](Lemmas.lean), imported by [EveryField/N
 
 [NewtonGluing/Lemmas](Lemmas.lean) → [NewtonLemma/Gluing](../NewtonLemma/Gluing.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Lemmas.lean](Lemmas.lean#L626) at line 626
+## Statement of `res1_iff`
 
-~~~lean
-theorem congruenceCoefficients_spec (j : ℕ) (y : Arc p n) (τ φ : 𝔾 p) (h : y τ ≠ 1 → ∃ c : Fin (n + 1) → PowerSeries (ZMod p),
-~~~
+In this directory, [NewtonGluing.Lemmas](Lemmas.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $[ \mathsf{IsLocalRing} \thinspace R ]$
+
+- $( M : \mathsf{Mat} \thinspace n \thinspace R )$
+
+Here $\mathbf{N1}$ denotes `IsResiduallyTrivial`, $\mathbf{N2}$ denotes `MatrixCongruent`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace M \leftrightarrow \mathbf{N2} \thinspace ( \mathsf{maximalIdeal} \thinspace R ) \thinspace M \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem res1_iff
+    [IsLocalRing R]
+    (M : Mat n R) :
+    IsResiduallyTrivial M ↔ MatrixCongruent (maximalIdeal R) M 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DomainFamilies"]
+    m1["Lemmas"]
+    m2["LargeLevels"]
+    m3["Defs"]
+    m4["Gluing"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Automorphy.DomainFamilies](../../../AllFields/EveryField/Automorphy/DomainFamilies.lean) · [NewtonGluing.Lemmas](Lemmas.lean) · [GaloisPoints.LargeLevels](../../../AllFields/GaloisPoints/LargeLevels.lean) · [NewtonLemma.Defs](../NewtonLemma/Defs.lean) · [NewtonLemma.Gluing](../NewtonLemma/Gluing.lean)
 
 ## Files here
 
@@ -46,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | NewtonLemma | 1 | [NewtonGluing/Lemmas](Lemmas.lean) → [NewtonLemma/Gluing](../NewtonLemma/Gluing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

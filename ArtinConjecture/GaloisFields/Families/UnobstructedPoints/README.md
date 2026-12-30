@@ -16,17 +16,46 @@ One exit from this directory is [Openness](Openness.lean), imported by [LinearMe
 
 [UnobstructedPoints/Openness](Openness.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Openness.lean](Openness.lean#L64) at line 64
+## Statement of `one_mem_imgs`
 
-~~~lean
-theorem ArtinGalois.Fam.summandFibresOfZeroDifferential_holds : ArtinGalois.Fam.SummandFibresOfZeroDifferential := by
-~~~
+In this directory, [UnobstructedPoints.VanishingDifferential](VanishingDifferential.lean#L20) gives the following theorem. Section variables and instances remain in scope.
 
-From [VanishingDifferential.lean](VanishingDifferential.lean#L119) at line 119
+The conclusion is
 
-~~~lean
-theorem ArtinGalois.Fam.unobstructedDifferentialVanishes_holds : ArtinGalois.Fam.UnobstructedDifferentialVanishes := by
-~~~
+$$
+( 1 : \forall i , \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace ( q \thinspace i ) ) \thinspace ( \mathsf{Fin} \thinspace ( q \thinspace i ) ) \thinspace K ) \in \mathsf{chainMapImages}_{2} \thinspace \rho \thinspace d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_mem_imgs :
+    (1 : ∀ i, Matrix (Fin (q i)) (Fin (q i)) K) ∈ chainMapImages₂ ρ d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CayleyHamilton"]
+    m1["VanishingDifferential"]
+    m2["FamilyEntries"]
+    m3["MinimalComplexElement"]
+    m4["Part02"]
+    m5["Families"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[UnobstructedPoints.CayleyHamilton](CayleyHamilton.lean) · [UnobstructedPoints.VanishingDifferential](VanishingDifferential.lean) · [UnobstructedPoints.FamilyEntries](FamilyEntries.lean) · [UnobstructedPoints.MinimalComplexElement](MinimalComplexElement.lean) · [Assembly.Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) · [Assembly.Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean)
 
 ## Files here
 
@@ -61,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SolubleLayers | 8 | [UnobstructedPoints/Openness](Openness.lean) → [Assembly/AuxiliaryHeckeAlgebra](../../../SolubleLayers/LinearMethod/Assembly/AuxiliaryHeckeAlgebra.lean) |
 | SimplePoints | 1 | [UnobstructedPoints/CohomologyOperators](CohomologyOperators.lean) → [SimplePoints/ExtensionOfVectors](../SimplePoints/ExtensionOfVectors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

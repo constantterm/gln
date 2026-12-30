@@ -16,17 +16,53 @@ One exit from this directory is [Formula](Formula.lean), imported by [AbsoluteGr
 
 [RiemannHurwitz/Formula](Formula.lean) → [FunctionFields/RiemannHurwitz](../RiemannHurwitz.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Formula.lean](Formula.lean#L30) at line 30
+## Statement of `derivation_eq_zero_of_apply_X_eq_zero`
 
-~~~lean
-theorem riemannHurwitzFormula_holds₃ : RiemannHurwitzFormula k F := by
-~~~
+In this directory, [RiemannHurwitz.ChainRule](ChainRule.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ChainRule.lean](ChainRule.lean#L50) at line 50
+- $( D : \mathsf{Derivation} \thinspace k \thinspace F \thinspace F^{\prime} )$
 
-~~~lean
-theorem dx_algebraMap_chain_rule (a : F) : dx k F' (algebraMap F F' a) =
-~~~
+- $( \mathsf{hx} : D \thinspace ( \mathsf{algebraMap} \thinspace ( \mathsf{RatFunc} \thinspace k ) \thinspace F \thinspace \mathsf{RatFunc} . X ) = 0 )$
+
+- $( a : F )$
+
+The conclusion is
+
+$$
+D \thinspace a = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem derivation_eq_zero_of_apply_X_eq_zero
+    (D : Derivation k F F')
+    (hx : D (algebraMap (RatFunc k) F RatFunc.X) = 0)
+    (a : F) :
+    D a = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OrderAtPlace"]
+    m1["ChainRule"]
+    m2["Formula"]
+    m3["DerivationExtension"]
+    m4["KaehlerDifferentials"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[FunctionFields.OrderAtPlace](../OrderAtPlace.lean) · [RiemannHurwitz.ChainRule](ChainRule.lean) · [RiemannHurwitz.Formula](Formula.lean) · [LimitTower.DerivationExtension](../../../ProPGrothendieckConjecture/SurfaceGroupActions/LimitTower/DerivationExtension.lean) · [FunctionFieldComparison.KaehlerDifferentials](../../../Foundations/Curves/Curves/FunctionFieldComparison/KaehlerDifferentials.lean)
 
 ## Files here
 
@@ -56,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Foundations | 1 | [RiemannHurwitz/ChainRule](ChainRule.lean) → [FunctionFieldComparison/KaehlerDifferentials](../../../Foundations/Curves/Curves/FunctionFieldComparison/KaehlerDifferentials.lean) |
 | ProPGrothendieckConjecture | 1 | [RiemannHurwitz/ChainRule](ChainRule.lean) → [LimitTower/DerivationExtension](../../../ProPGrothendieckConjecture/SurfaceGroupActions/LimitTower/DerivationExtension.lean) |
 | RiemannHurwitz.lean | 1 | [RiemannHurwitz/Formula](Formula.lean) → [FunctionFields/RiemannHurwitz](../RiemannHurwitz.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Flat/Matrices/We
 
 [Slabs/Main](Main.lean) → [Matrices/Weights](../Weights.lean) → … 15 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `In.exists_countable`
 
-~~~lean
-theorem exists_slabs {J : Type} {N : ℕ} {j : Fin N → J} (onto : j.Surjective) {δ : ℝ} (pos : 0 < δ) : ∃ ε > 0,
-~~~
+In this directory, [Slabs.Grading](Grading.lean#L93) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Padding.lean](Padding.lean#L27) at line 27
+- $( h : \gamma . \mathsf{In} \thinspace ( \mathsf{On} \thinspace P ) )$
 
-~~~lean
-theorem exists_pads (e : SitedFieldEmbedding K F) (p : P.Countable) (i : P.Infinite) (l : 1 ≤ (L : ℝ)) (Z : Fin N → K.Sub Unit) {M : F.Sub Unit} (o : On Pᶜ M)
-~~~
+The conclusion is
+
+$$
+\exists S \subseteq P , S . \mathsf{Countable} \land \gamma . \mathsf{In} \thinspace ( \mathsf{On} \thinspace S )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem In.exists_countable
+    (h : γ.In (On P)) :
+    ∃ S ⊆ P, S.Countable ∧ γ.In (On S)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SemistableExtensions"]
+    m1["Grading"]
+    m2["Padding"]
+    m3["Module"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Matrices.SemistableExtensions](../SemistableExtensions.lean) · [Slabs.Grading](Grading.lean) · [Slabs.Padding](Padding.lean) · [Matrices.Module](../Module.lean) · [Slabs.Main](Main.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Weights.lean | 1 | [Slabs/Main](Main.lean) → [Matrices/Weights](../Weights.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

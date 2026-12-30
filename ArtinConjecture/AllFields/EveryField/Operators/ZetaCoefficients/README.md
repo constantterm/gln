@@ -16,17 +16,54 @@ One exit from this directory is [AlgebraLift](AlgebraLift.lean), imported by [Ev
 
 [ZetaCoefficients/AlgebraLift](AlgebraLift.lean) → [Operators/Zeta](../Zeta.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AlgebraLift.lean](AlgebraLift.lean#L117) at line 117
+## Statement of `add_evAt`
 
-~~~lean
-protected theorem IsOrdLift.hecke (le : T ⊆ S) (lev : IsLev p T) {v} (hv : v ∉ T) (i) :
-~~~
+In this directory, [ZetaCoefficients.Coinduction](Coinduction.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NaturalHomotopy.lean](NaturalHomotopy.lean#L136) at line 136
+- $( a \thinspace b : A )$
 
-~~~lean
-theorem zetaGen_congr_nat : NatHtpy (fun C : X.Coef N R T => X.zetaGen S U₁ U₂ Φ c la (X.sys (coef S U₂ C.π) C.A) (X.sys (coef S U₁ C.π) C.A))
-~~~
+$$
+( F : \mathbf{N1}_{3} \thinspace R \thinspace A \thinspace W )
+$$
+
+Here $\mathbf{N1}$ denotes `CoinducedModule`.
+
+The conclusion is
+
+$$
+\mathsf{evAt} \thinspace ( a + b ) \thinspace F = \mathsf{evAt} \thinspace a \thinspace F + \mathsf{evAt} \thinspace b \thinspace F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem add_evAt
+    (a b : A)
+    (F : CoinducedModule₃ R A W) :
+    evAt (a + b) F = evAt a F + evAt b F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ZetaNaturality"]
+    m1["Coinduction"]
+    m2["ConvolutionFunctions"]
+    m3["AlgebraLift"]
+    m4["CoefficientsNaturality"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[OrdinaryChains.ZetaNaturality](../../../Complexes/OrdinaryChains/ZetaNaturality.lean) · [ZetaCoefficients.Coinduction](Coinduction.lean) · [OrdinaryChains.ConvolutionFunctions](../../../Complexes/OrdinaryChains/ConvolutionFunctions.lean) · [ZetaCoefficients.AlgebraLift](AlgebraLift.lean) · [Boundary.CoefficientsNaturality](../Boundary/CoefficientsNaturality.lean)
 
 ## Files here
 
@@ -60,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Zeta.lean | 2 | [ZetaCoefficients/AlgebraLift](AlgebraLift.lean) → [Operators/Zeta](../Zeta.lean) |
 | EulerCycles | 1 | [ZetaCoefficients/AlgebraLift](AlgebraLift.lean) → [ZetaCorrespondence/SmoothReduction](../EulerCycles/ZetaCorrespondence/SmoothReduction.lean) |
 | TestOperator.lean | 1 | [ZetaCoefficients/NaturalHomotopy](NaturalHomotopy.lean) → [Operators/TestOperator](../TestOperator.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

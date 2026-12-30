@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Generation/Trans
 
 [TestChoice/Main](Main.lean) → [Transfer/Points](../Points.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L52) at line 52
+## Statement of `exists_gamma_of_shift`
 
-~~~lean
-theorem exists_trials {r : ℝ} (p : 0 < r) (R₀ W) : ∃ (m : ℕ) (t : Fin m → Trial) (E : Set Gt) (b : ℕ),
-~~~
+In this directory, [TestChoice.Grids](Grids.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Grids.lean](Grids.lean#L104) at line 104
+- $\lbrace g \thinspace g^{\prime} \thinspace g^{\prime \prime} \thinspace \delta \rbrace$
 
-~~~lean
-theorem exists_patch {r : ℝ} (p : 0 < r) (W) (g : G) : ∃ γ : Γ, ∀ R, ∃ (t : Fin 2 → Trial) (b : ℕ) (K : ℝ≥0), (∀ k, (t k).Good r W) ∧
-~~~
+- $( h : \mathsf{shift} \thinspace g \thinspace g^{\prime} \thinspace \delta \cdot ( G . \mathsf{toGt} \thinspace g^{\prime \prime} )^{-1} \in \mathsf{range} \thinspace G . \mathsf{toGt} )$
+
+The conclusion is
+
+$$
+\exists \gamma : \Gamma , \gamma . 1 = \delta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_gamma_of_shift
+    {g g' g'' δ}
+    (h : shift g g' δ * (G.toGt g'')⁻¹ ∈ range G.toGt) :
+    ∃ γ : Γ, γ.1 = δ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SparseWeights"]
+    m1["Grids"]
+    m2["PairOrbits"]
+    m3["GridTests.Main"]
+    m4["TestChoice.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TestChoice.SparseWeights](SparseWeights.lean) · [TestChoice.Grids](Grids.lean) · [ArithmeticGroup.PairOrbits](../../../ArithmeticGroup/PairOrbits.lean) · [GridTests.Main](../../GridTests/Main.lean) · [TestChoice.Main](Main.lean)
 
 ## Files here
 
@@ -56,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Points.lean | 1 | [TestChoice/Main](Main.lean) → [Transfer/Points](../Points.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

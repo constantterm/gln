@@ -16,17 +16,51 @@ One exit from this directory is [Degrees](Degrees.lean), imported by [Towers/Nor
 
 [IntegralDirections/Degrees](Degrees.lean) → [NormalFields/IntegralDirections](../IntegralDirections.lean) → … 6 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Degrees.lean](Degrees.lean#L192) at line 192
+## Statement of `totalDegree_pderiv_le`
 
-~~~lean
-theorem degrees_le {ρ : Fin r → MvPolynomial (σ ⊕ Fin r) ℤ} {a g : ℕ} (hg : 𝒮.Size ρ g) (hs : s ≤ card σ)
-~~~
+In this directory, [IntegralDirections.Degrees](Degrees.lean#L72) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Generic.lean](Generic.lean#L276) at line 276
+- $\lbrace \tau : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem isIntegral_generic (hLog : Bertini.LogPlace) (hDual : Bertini.DualDerivations)
-~~~
+- $( m : \tau )$
+
+- $( b : \mathsf{MvPolynomial} \thinspace \tau \thinspace \mathbb{Z} )$
+
+The conclusion is
+
+$$
+( \mathsf{pderiv} \thinspace m \thinspace b ) . \mathsf{totalDegree} \le b . \mathsf{totalDegree}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem totalDegree_pderiv_le
+    {τ : Type}
+    (m : τ)
+    (b : MvPolynomial τ ℤ) :
+    (pderiv m b).totalDegree ≤ b.totalDegree
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Slopes"]
+    m1["Degrees"]
+    m2["IntegralDirections"]
+    m3["GenericWitness"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[IntegralDirections.Slopes](Slopes.lean) · [IntegralDirections.Degrees](Degrees.lean) · [NormalFields.IntegralDirections](../IntegralDirections.lean) · [NormalFields.GenericWitness](../GenericWitness.lean)
 
 ## Files here
 
@@ -53,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | IntegralDirections.lean | 2 | [IntegralDirections/Degrees](Degrees.lean) → [NormalFields/IntegralDirections](../IntegralDirections.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

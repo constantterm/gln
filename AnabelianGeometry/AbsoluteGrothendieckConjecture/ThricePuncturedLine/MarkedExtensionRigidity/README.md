@@ -16,17 +16,55 @@ One exit from this directory is [GeneratorAtInfinity](GeneratorAtInfinity.lean),
 
 [MarkedExtensionRigidity/GeneratorAtInfinity](GeneratorAtInfinity.lean) → [Classification/Instances](../../NodalDataProfiniteIntegers/Classification/Instances.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GeneratorAtInfinity.lean](GeneratorAtInfinity.lean#L64) at line 64
+## Statement of `exists_compatible_rootsOfUnity`
 
-~~~lean
-theorem exists_compatible_rootsOfUnity (k : Type) [Field k] [CharZero k] : ∃ ε : ℕ+ → Kb k, Eps ε := by
-~~~
+In this directory, [MarkedExtensionRigidity.GeneratorAtInfinity](GeneratorAtInfinity.lean#L64) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConjugatePlaces.lean](ConjugatePlaces.lean#L42) at line 42
+- $( k : \mathsf{Type} )$
 
-~~~lean
-theorem places_over_prime_conj_cyclotomic (l : ℕ) [hl : Fact l.Prime] : on_Uni l := by
-~~~
+- $[ \mathsf{Field} \thinspace k ]$
+
+- $[ \mathsf{CharZero} \thinspace k ]$
+
+The conclusion is
+
+$$
+\exists \varepsilon : \mathbb{N} + \to \mathsf{Kb} \thinspace k , \mathsf{Eps} \thinspace \varepsilon
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_compatible_rootsOfUnity
+    (k : Type)
+    [Field k]
+    [CharZero k] :
+    ∃ ε : ℕ+ → Kb k, Eps ε
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MarkAtInfinityStatements"]
+    m1["GeneratorAtInfinity"]
+    m2["GaloisActionOnGenerators"]
+    m3["ProjectiveLineInstance"]
+    m4["Instances"]
+    m5["UnitExponents"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[GenusZeroGluing.MarkAtInfinityStatements](../../GenusZeroGluing/MarkAtInfinityStatements.lean) · [MarkedExtensionRigidity.GeneratorAtInfinity](GeneratorAtInfinity.lean) · [MarkedExtensions.GaloisActionOnGenerators](../../GenusZeroGluing/MarkedExtensions/GaloisActionOnGenerators.lean) · [MarkedExtensionRigidity.ProjectiveLineInstance](ProjectiveLineInstance.lean) · [Classification.Instances](../../NodalDataProfiniteIntegers/Classification/Instances.lean) · [SurfaceGroups.UnitExponents](../../ClosedProfiniteNodal/SurfaceGroups/UnitExponents.lean)
 
 ## Files here
 
@@ -65,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Theorems.lean | 2 | [MarkedExtensionRigidity/ConjugatePlaces](ConjugatePlaces.lean) → [ThricePuncturedLine/Theorems](../Theorems.lean) |
 | ClosedProfiniteNodal | 1 | [MarkedExtensionRigidity/GeneratorAtInfinity](GeneratorAtInfinity.lean) → [SurfaceGroups/UnitExponents](../../ClosedProfiniteNodal/SurfaceGroups/UnitExponents.lean) |
 | NodalDataProfiniteIntegers | 1 | [MarkedExtensionRigidity/GeneratorAtInfinity](GeneratorAtInfinity.lean) → [Classification/Instances](../../NodalDataProfiniteIntegers/Classification/Instances.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

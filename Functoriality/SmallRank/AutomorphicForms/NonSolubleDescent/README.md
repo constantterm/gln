@@ -16,17 +16,49 @@ One exit from this directory is [GeometricSideVanishing](GeometricSideVanishing.
 
 [NonSolubleDescent/GeometricSideVanishing](GeometricSideVanishing.lean) → [CMHeckeCharacters/PrescribedNorm](../../ClassFieldTheory/CMHeckeCharacters/PrescribedNorm.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GeometricSideVanishing.lean](GeometricSideVanishing.lean#L920) at line 920
+## Statement of `qk_eq_one_iff_mem_Gal`
 
-~~~lean
-theorem mk : DeterminantMultiplierProperties := by
-~~~
+In this directory, [NonSolubleDescent.TraceFunctionsOnWeilElements](TraceFunctionsOnWeilElements.lean#L1108) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProductFunctionOperator.lean](ProductFunctionOperator.lean#L612) at line 612
+- $( g : \mathsf{Gal} \thinspace k )$
 
-~~~lean
-theorem hCj : HCj := fun k _ σ χ => ⟨cjC σ χ, fun x => by
-~~~
+The conclusion is
+
+$$
+\mathsf{qk} \thinspace \mathsf{hle} \thinspace \mathsf{hk} \thinspace g = 1 \leftrightarrow ( g : G ) \in \mathsf{Gal} \thinspace M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem qk_eq_one_iff_mem_Gal
+    (g : Gal k) :
+    qk hle hk g = 1 ↔ (g : G) ∈ Gal M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TraceFunctionFormalism"]
+    m1["TraceFunctions<br/>OnWeilElements"]
+    m2["LocalField"]
+    m3["FieldIsomorphism<br/>Transport"]
+    m4["ProductFunctionOperator"]
+    m5["GeometricSideVanishing"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[NonSolubleDescent.TraceFunctionFormalism](TraceFunctionFormalism.lean) · [NonSolubleDescent.TraceFunctionsOnWeilElements](TraceFunctionsOnWeilElements.lean) · [AdelicGroups.LocalField](../../Adeles/AdelicGroups/LocalField.lean) · [CuspidalBasics.FieldIsomorphismTransport](../CuspidalBasics/FieldIsomorphismTransport.lean) · [NonSolubleDescent.ProductFunctionOperator](ProductFunctionOperator.lean) · [NonSolubleDescent.GeometricSideVanishing](GeometricSideVanishing.lean)
 
 ## Files here
 
@@ -72,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 3 | [NonSolubleDescent/ProductFunctionOperator](ProductFunctionOperator.lean) → [Patching/RamifiedCharacter](../../GaloisRepresentations/Patching/RamifiedCharacter.lean) |
 | Reciprocity | 3 | [NonSolubleDescent/ProductFunctionOperator](ProductFunctionOperator.lean) → [BaseChange/PoleCounts](../../../../Reciprocity/RegularWeight/AutomorphicForms/BaseChange/PoleCounts.lean) |
 | ClassFieldTheory | 2 | [NonSolubleDescent/GeometricSideVanishing](GeometricSideVanishing.lean) → [CMHeckeCharacters/PrescribedNorm](../../ClassFieldTheory/CMHeckeCharacters/PrescribedNorm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

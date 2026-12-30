@@ -16,17 +16,49 @@ One exit from this directory is [DeterminantDivisors](DeterminantDivisors.lean),
 
 [Divisors/DeterminantDivisors](DeterminantDivisors.lean) → [GeometricRank/BaseDivisorRoot](../../StrongRank/GeometricRank/BaseDivisorRoot.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [DeterminantDivisors.lean](DeterminantDivisors.lean#L111) at line 111
+## Statement of `cut_cases`
 
-~~~lean
-theorem follows_cut : Follows (X.det o) (X.T.place · |>.1.det) (X.cut o) := fun p =>
-~~~
+In this directory, [Divisors.DeterminantDivisors](DeterminantDivisors.lean#L67) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConvexLimitDegree.lean](ConvexLimitDegree.lean#L53) at line 53
+- $( p )$
 
-~~~lean
-theorem eventually_hasDegrees : ∀ᶠ C : Choices G in choices G, C.HasDegrees := by
-~~~
+The conclusion is
+
+$$
+( X . \mathsf{least} \thinspace o \thinspace p = 0 \land ( X . T . \mathsf{place} \thinspace p ) . 1 . \mathsf{det} . G = 0 \land \forall u , X . \mathsf{cut} \thinspace o \thinspace u \thinspace p = 0 ) \lor X . \mathsf{least} \thinspace o \thinspace p \ne 0 \land \forall u , X . \mathsf{cut} \thinspace o \thinspace u \thinspace p = u \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cut_cases
+    (p) :
+    (X.least o p = 0 ∧ (X.T.place p).1.det.G = 0 ∧ ∀ u, X.cut o u p = 0) ∨ X.least o p ≠ 0 ∧ ∀ u, X.cut o u p = u p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BaseMajorant"]
+    m1["DeterminantDivisors"]
+    m2["CommonBase"]
+    m3["JetAction"]
+    m4["ConvexLimitDegree"]
+    m5["BaseDivisorRoot"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ExactTests.BaseMajorant](../../../ExactTests/BaseMajorant.lean) · [Divisors.DeterminantDivisors](DeterminantDivisors.lean) · [ConcreteModel.CommonBase](../../Matrices/ConcreteModel/CommonBase.lean) · [Subquotient.JetAction](../../../Fibres/Refinement/Subquotient/JetAction.lean) · [Divisors.ConvexLimitDegree](ConvexLimitDegree.lean) · [GeometricRank.BaseDivisorRoot](../../StrongRank/GeometricRank/BaseDivisorRoot.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | StrongRank | 1 | [Divisors/DeterminantDivisors](DeterminantDivisors.lean) → [GeometricRank/BaseDivisorRoot](../../StrongRank/GeometricRank/BaseDivisorRoot.lean) |
 | Terms | 1 | [Divisors/ConvexLimitDegree](ConvexLimitDegree.lean) → [Terms/CommonAtlasCountable](../../Terms/CommonAtlasCountable.lean) |
 | TestFunctionals | 1 | [Divisors/UnitInversePoles](UnitInversePoles.lean) → [TestFunctionals/RationalPositionBand](../../TestFunctionals/RationalPositionBand.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

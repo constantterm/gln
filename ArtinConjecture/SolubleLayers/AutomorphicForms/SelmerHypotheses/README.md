@@ -16,11 +16,44 @@ One exit from this directory is [SelmerStatements](SelmerStatements.lean), impor
 
 [SelmerHypotheses/SelmerStatements](SelmerStatements.lean) → [Assembly/FixedPrimesPreliminaries](../../LinearMethod/Assembly/FixedPrimesPreliminaries.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SelmerStatements.lean](SelmerStatements.lean#L4) at line 4
+## Statement of `selmerHypotheses_holds`
 
-~~~lean
-theorem selmerHypotheses_holds : ArtinGalois.ReciprocityTheoremAssembly.SIn := ⟨
-~~~
+In this directory, [SelmerHypotheses.SelmerStatements](SelmerStatements.lean#L4) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `ReciprocityTheoremAssembly`.
+
+The conclusion is
+
+$$
+\mathsf{ArtinGalois} . \mathbf{N1} . \mathsf{SIn}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem selmerHypotheses_holds :
+    ArtinGalois.ReciprocityTheoremAssembly.SIn
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LimitFieldTheorems"]
+    m1["SelmerStatements"]
+    m2["FixedPrimesPreliminaries"]
+    m3["FixedPrimes"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[GaloisFamilies.LimitFieldTheorems](../../../GaloisFields/Statements/GaloisFamilies/LimitFieldTheorems.lean) · [SelmerHypotheses.SelmerStatements](SelmerStatements.lean) · [Assembly.FixedPrimesPreliminaries](../../LinearMethod/Assembly/FixedPrimesPreliminaries.lean) · [Assembly.FixedPrimes](../../Complements/LinearMethod/Assembly/FixedPrimes.lean)
 
 ## Files here
 
@@ -45,5 +78,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LinearMethod | 1 | [SelmerHypotheses/SelmerStatements](SelmerStatements.lean) → [Assembly/FixedPrimesPreliminaries](../../LinearMethod/Assembly/FixedPrimesPreliminaries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

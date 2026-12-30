@@ -16,17 +16,52 @@ One exit from this directory is [PlaceAvoidance](PlaceAvoidance.lean), imported 
 
 [Charts/PlaceAvoidance](PlaceAvoidance.lean) → [TripodFreeFactor/PlaceBelow](../../../HyperbolicCurves/PuncturedCurves/TripodFreeFactor/PlaceBelow.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PlaceAvoidance.lean](PlaceAvoidance.lean#L200) at line 200
+## Statement of `valuation_lt_one_iff_eq_zero_or_inv_notMem₃`
 
-~~~lean
-theorem exists_valuation_lt_one_avoiding_places [Infinite k] (hk : ∀ a, algebraMap k Ω a ∈ W) {Z : Set (ValuationSubring Ω)} (fz : Z.Finite)
-~~~
+In this directory, [Charts.PlaceAvoidance](PlaceAvoidance.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaussNorm.lean](GaussNorm.lean#L53) at line 53
+- $( V : \mathbf{N1} \thinspace \Omega )$
 
-~~~lean
-theorem gauss_norm_coeff_mul_pow_le_norm_eval_of_generic (P : K[X]) (z : K) (h : ∀ a ∈ P.roots, ‖z‖ ≤ ‖z - a‖) (i : ℕ) : ‖P.coeff i‖ * ‖z‖ ^ i ≤ ‖P.eval z‖ := by
-~~~
+- $( x : \Omega )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+V . \mathsf{valuation} \thinspace x \lt 1 \leftrightarrow x = 0 \lor x^{-1} \notin V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_lt_one_iff_eq_zero_or_inv_notMem₃
+    (V : ValuationSubring Ω)
+    (x : Ω) :
+    V.valuation x < 1 ↔ x = 0 ∨ x⁻¹ ∉ V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TraceOneStatements"]
+    m1["PlaceAvoidance"]
+    m2["Places"]
+    m3["PlaceBelow"]
+    m4["CoordinateLifting"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[SurfaceGroupActions.TraceOneStatements](../../TraceOneStatements.lean) · [Charts.PlaceAvoidance](PlaceAvoidance.lean) · [Charts.Places](Places.lean) · [TripodFreeFactor.PlaceBelow](../../../HyperbolicCurves/PuncturedCurves/TripodFreeFactor/PlaceBelow.lean) · [PuncturedCurves.CoordinateLifting](../../../HyperbolicCurves/PuncturedCurves/CoordinateLifting.lean)
 
 ## Files here
 
@@ -72,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AlmostPurity | 4 | [Charts/ChartRing](ChartRing.lean) → [AlmostPurity/Main](../AlmostPurity/Main.lean) |
 | Assembly | 4 | [Charts/ConjugateValuations](ConjugateValuations.lean) → [Assembly/Main](../Assembly/Main.lean) |
 | HyperbolicCurves | 3 | [Charts/PlaceAvoidance](PlaceAvoidance.lean) → [TripodFreeFactor/PlaceBelow](../../../HyperbolicCurves/PuncturedCurves/TripodFreeFactor/PlaceBelow.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

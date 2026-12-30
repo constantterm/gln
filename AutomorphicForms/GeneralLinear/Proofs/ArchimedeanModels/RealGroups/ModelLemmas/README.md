@@ -16,17 +16,44 @@ One exit from this directory is [BlockMatrices](BlockMatrices.lean), imported by
 
 [ModelLemmas/BlockMatrices](BlockMatrices.lean) → [EveryPlace/Assembly](../../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [BlockMatrices.lean](BlockMatrices.lean#L97) at line 97
+## Statement of `main`
 
-~~~lean
-theorem main : St_blk := fun 𝕜 _ l => ⟨c1, c2, c3, c4, c5, c6, c7⟩
-~~~
+In this directory, [ModelLemmas.EntriesAtPlace](EntriesAtPlace.lean#L32) gives the following theorem. Section variables and instances remain in scope.
 
-From [EntriesAtPlace.lean](EntriesAtPlace.lean#L32) at line 32
+Here $\mathbf{N1}$ denotes `St_bTs`.
 
-~~~lean
-theorem main : St_bTs := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem main :
+    St_bTs
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ArchimedeanFactors"]
+    m1["EntriesAtPlace"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ArchimedeanModels.ArchimedeanFactors](../../../../ArchimedeanModels/ArchimedeanFactors.lean) · [ModelLemmas.EntriesAtPlace](EntriesAtPlace.lean) · [EveryPlace.Assembly](../../../../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean)
 
 ## Files here
 
@@ -57,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 5 | [ModelLemmas/BlockMatrices](BlockMatrices.lean) → [EveryPlace/Assembly](../../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

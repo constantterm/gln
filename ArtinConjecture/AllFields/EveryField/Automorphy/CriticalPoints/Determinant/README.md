@@ -16,17 +16,60 @@ One exit from this directory is [LubinTateCharacter](LubinTateCharacter.lean), i
 
 [Determinant/LubinTateCharacter](LubinTateCharacter.lean) → [CriticalPoints/Determinant](../Determinant.lean) → … 6 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [LubinTateCharacter.lean](LubinTateCharacter.lean#L58) at line 58
+## Statement of `side_iff`
 
-~~~lean
-theorem IsLT.det {v : DistinguishedWildPrimes D} {χ : Dec v.1.1 → Ser O Unit} (h : IsLT C χ) {R : Type} [CommRing R] [Algebra C R] [Algebra O R] [IsScalarTower O C R] {y : 𝔹 O D →ₐ[O] R}
-~~~
+In this directory, [Determinant.IdeleNorm](IdeleNorm.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IdeleNorm.lean](IdeleNorm.lean#L141) at line 141
+- $[ \mathsf{HasQuad} \thinspace K ]$
 
-~~~lean
-theorem norm_movingNorm_recip_sq : ‖nm true (Blk.recip w).val‖ ^ 2 = (p : ℝ) ^ (-Blk.deg w.1) := by
-~~~
+- $\lbrace \tau : \mathsf{Emb} \thinspace p \thinspace K \rbrace$
+
+$$
+\lbrace a : \mathbf{N1}_{2} \thinspace p \rbrace
+$$
+
+- $( h : \forall x , \tau \thinspace x = a \thinspace x )$
+
+Here $\mathbf{N1}$ denotes `PadicAbsoluteGaloisGroup`.
+
+The conclusion is
+
+$$
+L . \mathsf{side} \thinspace \tau \leftrightarrow B . \mathsf{dec}_{0} \thinspace a \in B . E_{0}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem side_iff
+    [HasQuad K]
+    {τ : Emb p K}
+    {a : PadicAbsoluteGaloisGroup₂ p}
+    (h : ∀ x, τ x = a x) :
+    L.side τ ↔ B.dec₀ a ∈ B.E₀
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Existence"]
+    m1["IdeleNorm"]
+    m2["SmallLattice"]
+    m3["AnalyticCoordinates"]
+    m4["LubinTateCharacter"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Block.Existence](../../../Analysis/Block/Existence.lean) · [Determinant.IdeleNorm](IdeleNorm.lean) · [WeightCharacter.SmallLattice](../../../Analysis/WeightCharacter/SmallLattice.lean) · [Boundary.AnalyticCoordinates](../../../../../SolubleLayers/LinearMethod/Multivectors/Boundary/AnalyticCoordinates.lean) · [Determinant.LubinTateCharacter](LubinTateCharacter.lean)
 
 ## Files here
 
@@ -57,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Determinant.lean | 1 | [Determinant/LubinTateCharacter](LubinTateCharacter.lean) → [CriticalPoints/Determinant](../Determinant.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

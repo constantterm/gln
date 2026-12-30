@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/ZetaCoc
 
 [ShuffleTriangulation/Main](Main.lean) → [ZetaCocycle/Conclusion](../../Assembly/ZetaCocycle/Conclusion.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L18) at line 18
+## Statement of `mem_iff_shuffleIndex_lt`
 
-~~~lean
-theorem ArtinGalois.Z.dominatedParametricIntegralSmooth_holds : ArtinGalois.Z.DominatedParametricIntegralSmooth := by
-~~~
+In this directory, [ShuffleTriangulation.ShuffleIndices](ShuffleIndices.lean#L71) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DifferentialForms.lean](DifferentialForms.lean#L44) at line 44
+- $\lbrace m : \mathbb{N} \rbrace$
 
-~~~lean
-theorem tri_main {O : Set E} (q q' : ℕ) (β : E → E [⋀^Fin (q + q')]→L[ℝ] ℂ)
-~~~
+- $( \mathsf{hmn} : m \lt q + q^{\prime} )$
+
+The conclusion is
+
+$$
+m \in A \leftrightarrow \mathsf{shuffleIndex} \thinspace q \thinspace A \thinspace m \lt q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_iff_shuffleIndex_lt
+    {m : ℕ}
+    (hmn : m < q + q') :
+    m ∈ A ↔ shuffleIndex q A m < q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ShuffleIndices"]
+    m1["UniqueShuffle"]
+    m2["SimplexCoordinates"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[ShuffleTriangulation.ShuffleIndices](ShuffleIndices.lean) · [ShuffleTriangulation.UniqueShuffle](UniqueShuffle.lean) · [ShuffleTriangulation.SimplexCoordinates](SimplexCoordinates.lean)
 
 ## Files here
 
@@ -60,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [ShuffleTriangulation/Main](Main.lean) → [ZetaCocycle/Conclusion](../../Assembly/ZetaCocycle/Conclusion.lean) |
 | SegmentHomotopy | 1 | [ShuffleTriangulation/Main](Main.lean) → [SegmentHomotopy/Main](../SegmentHomotopy/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

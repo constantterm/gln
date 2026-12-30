@@ -16,17 +16,53 @@ One exit from this directory is [Statement](Statement.lean), imported by [Absolu
 
 [GenusBound/Statement](Statement.lean) → [ProPCurveGroup/Statement](../ProPCurveGroup/Statement.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L12) at line 12
+## Statement of `exists_fin_ne_and_ne`
 
-~~~lean
-structure In : Prop where
-~~~
+In this subtree, [CuspsOfOpenSubgroups.FormsWithCuspValues](CuspsOfOpenSubgroups/FormsWithCuspValues.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L53) at line 53
+- $\lbrace N : \mathbb{N} \rbrace$
 
-~~~lean
-theorem localTheoremOpenSubgroup_of_towerHasBranchPoint (h : TowerHasBranchPoint p) : LocalTheoremOpenSubgroup p := localTheoremReduction_genusBound p (W71.w71_Ex p) (local_theorem_of_towerHasBranchPoin…
-~~~
+- $( \mathsf{hN} : 3 \le N )$
+
+- $( \mathsf{i0} \thinspace \mathsf{i1} : \mathsf{Fin} \thinspace N )$
+
+The conclusion is
+
+$$
+\exists \mathsf{i2} : \mathsf{Fin} \thinspace N , \mathsf{i2} \ne \mathsf{i0} \land \mathsf{i2} \ne \mathsf{i1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_fin_ne_and_ne
+    {N : ℕ}
+    (hN : 3 ≤ N)
+    (i0 i1 : Fin N) :
+    ∃ i2 : Fin N, i2 ≠ i0 ∧ i2 ≠ i1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FormsNearBranchPoint"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>GenusBound.CuspsOfOpenSubgroups.FormsWithCuspValues"]
+    m2["RatioStabiliser<br/>KeepsCusps"]
+    m3["CuspStability"]
+    m4["AtEveryPrime.AbsoluteGrothendieckConjecture.Genus<br/>Bound.CuspsOfOpenSubgroups.FormsWithCuspValues"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[CuspsOfOpenSubgroups.FormsNearBranchPoint](CuspsOfOpenSubgroups/FormsNearBranchPoint.lean) · [CuspsOfOpenSubgroups.FormsWithCuspValues](CuspsOfOpenSubgroups/FormsWithCuspValues.lean) · [CuspsOfOpenSubgroups.RatioStabiliserKeepsCusps](CuspsOfOpenSubgroups/RatioStabiliserKeepsCusps.lean) · [FormRatios.CuspStability](../ProPIsomorphisms/FormRatios/CuspStability.lean) · [CuspsOfOpenSubgroups.FormsWithCuspValues](../../AtEveryPrime/AbsoluteGrothendieckConjecture/GenusBound/CuspsOfOpenSubgroups/FormsWithCuspValues.lean)
 
 ## Subdirectories
 
@@ -79,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProPIsomorphisms | 7 | [GenusBound/Main](Main.lean) → [ProPIsomorphisms/HypothesesFromConverse](../ProPIsomorphisms/HypothesesFromConverse.lean) |
 | UnramifiedTowers | 3 | [GenusBound/Statement](Statement.lean) → [UnramifiedTowers/FreeQuotientStatements](../UnramifiedTowers/FreeQuotientStatements.lean) |
 | CompleteCurvesLocalTheorem | 2 | [GenusBound/Hypotheses](Hypotheses.lean) → [TowerPoints/Main](../CompleteCurvesLocalTheorem/TowerPoints/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

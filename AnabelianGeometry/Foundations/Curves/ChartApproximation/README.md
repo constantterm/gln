@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CurveMo
 
 [ChartApproximation/Main](Main.lean) → [CurveModels/Part01](../../Assembly/CurveModels/Part01.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `ch_eq_t_or_inv`
 
-~~~lean
-theorem chartApproximation_of_noDefect (h0 : M0) (hND : NoDefect₂) (h1 : M1) (h2 : M2) : M3x :=
-~~~
+In this directory, [ChartApproximation.LocalFractions](LocalFractions.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Conditional.lean](Conditional.lean#L25) at line 25
+- $( w : M . \mathbf{N1} )$
 
-~~~lean
-theorem chartApproximation_of_chart_independence (hND : NoDefect₂) (hM1 : M1) (hM2 : M2) (hV : ChartChangeTransfer) : M3x := by
-~~~
+Here $\mathbf{N1}$ denotes `SpecialFibrePlace`.
+
+The conclusion is
+
+$$
+M . \mathsf{ch} \thinspace w = M . t \lor M . \mathsf{ch} \thinspace w = M . t^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ch_eq_t_or_inv
+    (w : M.SpecialFibrePlace) :
+    M.ch w = M.t ∨ M.ch w = M.t⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["LocalFractions"]
+    m2["TransferStatement"]
+    m3["Multiplier"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SpecialFibreConductor.Main](../SpecialFibreConductor/Main.lean) · [ChartApproximation.LocalFractions](LocalFractions.lean) · [ChartChange.TransferStatement](../ChartChange/TransferStatement.lean) · [ChartApproximation.Multiplier](Multiplier.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [ChartApproximation/Main](Main.lean) → [CurveModels/Part01](../../Assembly/CurveModels/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

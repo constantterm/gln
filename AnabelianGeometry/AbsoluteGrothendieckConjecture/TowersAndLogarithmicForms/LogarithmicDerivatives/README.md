@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [TowersAndLogarit
 
 [LogarithmicDerivatives/Main](Main.lean) → [FormsOfHomomorphisms/MoebiusLogarithmicDerivatives](../FormsOfHomomorphisms/MoebiusLogarithmicDerivatives.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L79) at line 79
+## Statement of `pl_C_eq_algebraMap`
 
-~~~lean
-theorem core : Core k M := by
-~~~
+In this directory, [LogarithmicDerivatives.ValuesAtPlaces](ValuesAtPlaces.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SimplePoleForms.lean](SimplePoleForms.lean#L113) at line 113
+- $( c : k )$
 
-~~~lean
-theorem ordw_om_ge_neg_one_and_resF_om_eq_ite {Q P : Place k M} (hQ : ¬ LiesOverInfty Q) (hP : ¬ LiesOverInfty P) :
-~~~
+The conclusion is
+
+$$
+\mathsf{pl} \thinspace M \thinspace ( C \thinspace c ) = \mathsf{algebraMap} \thinspace k \thinspace M \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pl_C_eq_algebraMap
+    (c : k) :
+    pl M (C c) = algebraMap k M c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["ValuesAtPlaces"]
+    m2["PlaceStabilizer"]
+    m3["Traces"]
+    m4["SimplePoleForms"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LogarithmicDerivatives.Statement](Statement.lean) · [LogarithmicDerivatives.ValuesAtPlaces](ValuesAtPlaces.lean) · [FunctionFields.PlaceStabilizer](../../FunctionFields/PlaceStabilizer.lean) · [FunctionFields.Traces](../../FunctionFields/Traces.lean) · [LogarithmicDerivatives.SimplePoleForms](SimplePoleForms.lean)
 
 ## Files here
 
@@ -55,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FormsOfHomomorphisms | 1 | [LogarithmicDerivatives/Main](Main.lean) → [FormsOfHomomorphisms/MoebiusLogarithmicDerivatives](../FormsOfHomomorphisms/MoebiusLogarithmicDerivatives.lean) |
 | HodgeTateWeights | 1 | [LogarithmicDerivatives/Main](Main.lean) → [LogarithmicForms/LogarithmicDerivativesModuloFinite](../../HodgeTateWeights/SemilinearTower/LogarithmicForms/LogarithmicDerivativesModuloFinite.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

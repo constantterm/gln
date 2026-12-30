@@ -16,17 +16,49 @@ One exit from this directory is [CuspidalDivisorRoots](CuspidalDivisorRoots.lean
 
 [CuspCoordinates/CuspidalDivisorRoots](CuspidalDivisorRoots.lean) → [Lemmas/Part03](../../LemmasTwo/Part26/Part11/Lemmas/Part03.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CuspidalDivisorRoots.lean](CuspidalDivisorRoots.lean#L159) at line 159
+## Statement of `exists_algebraMap_eq_of_algebraic_constant`
 
-~~~lean
-theorem ker_fixes_root_of_cuspidal_divisor (a0 : ∀ (U : Subgroup (Ge M)) e, IsOpen (U : Set (Ge M)) → (U.subgroupOf (O.comap h)).Normal → U.relIndex (O.comap h) = p ^ e →
-~~~
+In this directory, [CuspCoordinates.CuspidalDivisorRoots](CuspidalDivisorRoots.lean#L96) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L74) at line 74
+- $( o : \mathsf{IsAlgebraic} \thinspace k \thinspace z )$
 
-~~~lean
-theorem at_of (ly : LayersGenusZero) (mb : RationalGeneratorsMoebiusRelated) (g0 : G0) (a1 : A1) (a2 : A2) : LayerCoordinateSystemExists := at_join (cuspCoordinateValuation_of ly mb g0 a1 a2) (cuspCoord…
-~~~
+The conclusion is
+
+$$
+\exists c , \mathsf{algebraMap} \thinspace k \thinspace F \thinspace c = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_algebraMap_eq_of_algebraic_constant
+    (o : IsAlgebraic k z) :
+    ∃ c, algebraMap k F c = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DescentSteps"]
+    m1["CuspidalDivisorRoots"]
+    m2["TameInertia"]
+    m3["CrossRatioCovering"]
+    m4["Generator"]
+    m5["Part03"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AbsoluteGenusZero.DescentSteps](../DescentSteps.lean) · [CuspCoordinates.CuspidalDivisorRoots](CuspidalDivisorRoots.lean) · [MarkedLine.TameInertia](../../MarkedLine/TameInertia.lean) · [AbsoluteGenusZero.CrossRatioCovering](../CrossRatioCovering.lean) · [CuspCoordinates.Generator](Generator.lean) · [Lemmas.Part03](../../LemmasTwo/Part26/Part11/Lemmas/Part03.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FourPuncturedLine | 1 | [CuspCoordinates/CuspidalDivisorRoots](CuspidalDivisorRoots.lean) → [KummerCovering/KummerCharacters](../../FourPuncturedLine/KummerCovering/KummerCharacters.lean) |
 | LemmasTwo | 1 | [CuspCoordinates/CuspidalDivisorRoots](CuspidalDivisorRoots.lean) → [Lemmas/Part03](../../LemmasTwo/Part26/Part11/Lemmas/Part03.lean) |
 | PowerCorollary.lean | 1 | [CuspCoordinates/CuspidalDivisorRoots](CuspidalDivisorRoots.lean) → [AbsoluteGenusZero/PowerCorollary](../PowerCorollary.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

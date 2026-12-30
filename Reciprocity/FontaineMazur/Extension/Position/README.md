@@ -16,17 +16,44 @@ One exit from this directory is [DirectIntegral](DirectIntegral.lean), imported 
 
 [Position/DirectIntegral](DirectIntegral.lean) → [Extension/Position](../Position.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DirectIntegral.lean](DirectIntegral.lean#L161) at line 161
+## Statement of `across_halve`
 
-~~~lean
-theorem exists_scalars {h : 0 < δ} (Y : G.Red h) : ∃ Q : ℝ → G.Red h, Antitone Q ∧
-~~~
+In this directory, [Position.DirectIntegral](DirectIntegral.lean#L78) gives the following theorem. Section variables and instances remain in scope.
 
-From [Distributivity.lean](Distributivity.lean#L71) at line 71
+The conclusion is
 
-~~~lean
-theorem Ground.distributes_rename_lat (G : Ground Λ) (X Y Z : G.Lat) :
-~~~
+$$
+\mathsf{across} \thinspace y \thinspace ( \mathsf{halve} \thinspace x ) = \mathsf{across} \thinspace y \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem across_halve :
+    across y (halve x) = across y x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Distributivity"]
+    m1["DirectIntegral"]
+    m2["AbstractPairings"]
+    m3["Reduction"]
+    m4["Position"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Position.Distributivity](Distributivity.lean) · [Position.DirectIntegral](DirectIntegral.lean) · [Pairing.AbstractPairings](../../Ground/Pairing/AbstractPairings.lean) · [Product.Reduction](../../Ground/Product/Reduction.lean) · [Extension.Position](../Position.lean)
 
 ## Files here
 
@@ -52,5 +79,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Position.lean | 1 | [Position/DirectIntegral](DirectIntegral.lean) → [Extension/Position](../Position.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Existence](Existence.lean), imported by [Automo
 
 [ConjugateDual/Existence](Existence.lean) → [AutomorphicFamilies/AsaiValuePositive](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/AsaiValuePositive.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L32) at line 32
+## Statement of `multiset_sum_map_neg`
 
-~~~lean
-theorem starEx (hg : ArtinGalois.AutomorphicHeckeAnalysis.GalConj) (hd : ArtinGalois.AutomorphicHeckeAnalysis.ComplexConjugateFormExists) : ArtinGalois.AutomorphicHeckeAnalysis.StarEx := by
-~~~
+In this directory, [ConjugateDual.ComplexConjugateData](ComplexConjugateData.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L5) at line 5
+- $( s : \mathsf{Multiset} \thinspace \mathbb{C} )$
 
-~~~lean
-theorem ArtinGalois.ConditionalImplications.familySystemOfConductorRestriction_holds : ArtinGalois.ConditionalImplications.FamilySystemOfConductorRestriction :=
-~~~
+The conclusion is
+
+$$
+( s . \mathsf{map} \thinspace \mathsf{Neg} . \mathsf{neg} ) . \mathsf{sum} = - s . \mathsf{sum}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem multiset_sum_map_neg
+    (s : Multiset ℂ) :
+    (s.map Neg.neg).sum = -s.sum
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ComplexConjugateForm"]
+    m1["ComplexConjugateData"]
+    m2["GeneralizedEigenspaces"]
+    m3["BlockDiagonal"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ConjugateDual.ComplexConjugateForm](ComplexConjugateForm.lean) · [ConjugateDual.ComplexConjugateData](ComplexConjugateData.lean) · [ConjugateDual.GeneralizedEigenspaces](GeneralizedEigenspaces.lean) · [ConjugateDual.BlockDiagonal](BlockDiagonal.lean)
 
 ## Files here
 
@@ -80,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 2 | [ConjugateDual/NearlyEquivalentFormsConductor](NearlyEquivalentFormsConductor.lean) → [FamilyMembers/SatakeRoots](../../AutomorphicForms/FamilyMembers/SatakeRoots.lean) |
 | LFunctions | 1 | [ConjugateDual/Main](Main.lean) → [ConjugateDual/Existence](../../LFunctions/ConjugateDual/Existence.lean) |
 | SolubleLayers | 1 | [ConjugateDual/Existence](Existence.lean) → [AutomorphicFamilies/AsaiValuePositive](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/AsaiValuePositive.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

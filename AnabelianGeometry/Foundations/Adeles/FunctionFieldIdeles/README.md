@@ -16,17 +16,52 @@ One exit from this directory is [DivisorsAndWeilDifferentials](DivisorsAndWeilDi
 
 [FunctionFieldIdeles/DivisorsAndWeilDifferentials](DivisorsAndWeilDifferentials.lean) → [PlacesAndDivisors/SameDivisor](../../Curves/PlacesAndDivisors/SameDivisor.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DivisorsAndWeilDifferentials.lean](DivisorsAndWeilDifferentials.lean#L14) at line 14
+## Statement of `mem_riemannRochSpace_iff₃`
 
-~~~lean
-def IsIdDiv (x : Ide ka K) (D : B.HDiv ka K) : Prop :=
-~~~
+In a related module on the import path, [PlacesAndDivisors.SameDivisor](../../Curves/PlacesAndDivisors/SameDivisor.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HeckeCharacters.lean](HeckeCharacters.lean#L56) at line 56
+- $\lbrace D : \mathsf{HDiv} \thinspace \mathsf{ka} \thinspace K \rbrace$
 
-~~~lean
-theorem resLift_ne_zero (v : B.HPlace ka K) (r : (PlaceResidueField ka K v)ˣ) :
-~~~
+- $\lbrace f : K \rbrace$
+
+The conclusion is
+
+$$
+f \in \mathsf{LSp} \thinspace D \leftrightarrow \mathsf{InL} \thinspace D \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_riemannRochSpace_iff₃
+    {D : HDiv ka K}
+    {f : K} :
+    f ∈ LSp D ↔ InL D f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DivisorsAndWeil<br/>Differentials"]
+    m1["SameDivisor"]
+    m2["HeckeCharacters"]
+    m3["Main"]
+    m4["PrincipalDegreeZero"]
+    m5["ValuationLemmas"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m5 --> m1
+```
+
+[FunctionFieldIdeles.DivisorsAndWeilDifferentials](DivisorsAndWeilDifferentials.lean) · [PlacesAndDivisors.SameDivisor](../../Curves/PlacesAndDivisors/SameDivisor.lean) · [FunctionFieldIdeles.HeckeCharacters](HeckeCharacters.lean) · [WeilDifferentials.Main](../../Curves/WeilDifferentials/Main.lean) · [FunctionFieldPlaces.PrincipalDegreeZero](../../Curves/FunctionFieldPlaces/PrincipalDegreeZero.lean) · [PlacesAndDivisors.ValuationLemmas](../../Curves/PlacesAndDivisors/ValuationLemmas.lean)
 
 ## Files here
 
@@ -57,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClassFieldTheory | 5 | [FunctionFieldIdeles/DivisorsAndWeilDifferentials](DivisorsAndWeilDifferentials.lean) → [IdeleRayGroup/InfinitelyManyPlaces](../../ClassFieldTheory/IdeleRayGroup/InfinitelyManyPlaces.lean) |
 | AutomorphicForms | 2 | [FunctionFieldIdeles/DivisorsAndWeilDifferentials](DivisorsAndWeilDifferentials.lean) → [WhittakerSums/Statement](../../AutomorphicForms/WhittakerSums/Statement.lean) |
 | FundamentalGroups | 1 | [FunctionFieldIdeles/HeckeCharacters](HeckeCharacters.lean) → [HondaTateConverse/FunctionFieldData](../../FundamentalGroups/HondaTateConverse/FunctionFieldData.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

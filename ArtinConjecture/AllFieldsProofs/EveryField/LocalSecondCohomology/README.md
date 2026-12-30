@@ -16,17 +16,45 @@ One exit from this directory is [Family](Family.lean), imported by [EveryField/A
 
 [LocalSecondCohomology/Family](Family.lean) → [Automorphy/TriangularFamily](../../../AllFields/EveryField/Automorphy/TriangularFamily.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Family.lean](Family.lean#L166) at line 166
+## Statement of `ι_mul`
 
-~~~lean
-theorem family_local_second_cohomology {E₁ : ImagQuad p} {F : ArtinAllFields.Fld E₁} {E : PField p} [FiniteDimensional ℚ_[p] E] :
-~~~
+In this directory, [LocalSecondCohomology.FiniteLevel](FiniteLevel.lean#L79) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteLevel.lean](FiniteLevel.lean#L131) at line 131
+- $( a \thinspace b : \mathsf{LG} \thinspace K \thinspace w )$
 
-~~~lean
-theorem finite_cocycles {Q : Type} [CommRing Q] [Finite Q] {n₀ : ℕ} (hQ : (p : Q) ^ n₀ = 0)
-~~~
+The conclusion is
+
+$$
+X . \iota \thinspace ( a \cdot b ) = X . \iota \thinspace a \cdot X . \iota \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ι_mul
+    (a b : LG K w) :
+    X.ι (a * b) = X.ι a * X.ι b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CocycleCount"]
+    m1["FiniteLevel"]
+    m2["LocalInvariant"]
+    m3["Family"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Models.CocycleCount](../../../SolubleLayers/SelmerGroups/Models/CocycleCount.lean) · [LocalSecondCohomology.FiniteLevel](FiniteLevel.lean) · [Duality.LocalInvariant](../../../SolubleLayers/SelmerGroups/Duality/LocalInvariant.lean) · [LocalSecondCohomology.Family](Family.lean)
 
 ## Files here
 
@@ -54,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [LocalSecondCohomology/Family](Family.lean) → [Automorphy/TriangularFamily](../../../AllFields/EveryField/Automorphy/TriangularFamily.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

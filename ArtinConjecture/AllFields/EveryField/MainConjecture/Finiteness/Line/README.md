@@ -16,17 +16,51 @@ One exit from this directory is [TopDegree](TopDegree.lean), imported by [MainCo
 
 [Line/TopDegree](TopDegree.lean) → [Finiteness/Line](../Line.lean) → … 12 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [TopDegree.lean](TopDegree.lean#L23) at line 23
+## Statement of `word_mem`
 
-~~~lean
-theorem Last.exists_wild {Λ : Type} [CommRing Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [Algebra ℤ_[p] Λ] [Algebra (Witt p) Λ] {y : Sh.Datum (n + 1) Λ S} {x' : StageRingProduct (TruncatedStageRing Λ) →+* …
-~~~
+In this directory, [Line.Koszul](Koszul.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Measure.lean](Measure.lean#L110) at line 110
+- $\lbrace r \rbrace$
 
-~~~lean
-theorem Tow.exists_ops (t : Tow ϖ (fun j => algebraMap O (TruncatedStageRing O j)) φ) : ∃ (H : HeckeIndex₂ Q → compat (n + 1) φ 𝔫.X (𝔫.lev Q 0)) (Z : ThetaCoefficientIndex F → compat (n + 1) φ 𝔫.X (𝔫.le…
-~~~
+- $( e : \mathsf{algebraMapInv} \thinspace r = 1 )$
+
+- $\lbrace v \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{word} \thinspace A \thinspace \rho \thinspace r \thinspace v \in \mathsf{rels} \thinspace A \thinspace \rho \leftrightarrow v \in \mathsf{rels} \thinspace A \thinspace \rho
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem word_mem
+    {r}
+    (e : algebraMapInv r = 1)
+    {v} :
+    word A ρ r v ∈ rels A ρ ↔ v ∈ rels A ρ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Semicontinuity"]
+    m1["Koszul"]
+    m2["Level"]
+    m3["MatrixRow"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Multiplicities.Semicontinuity](../../../PatchedComplexes/Multiplicities/Semicontinuity.lean) · [Line.Koszul](Koszul.lean) · [Line.Level](Level.lean) · [Line.MatrixRow](MatrixRow.lean)
 
 ## Files here
 
@@ -64,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Descent | 1 | [Line/Measure](Measure.lean) → [Theta/Limit](../../Descent/Theta/Limit.lean) |
 | Line.lean | 1 | [Line/TopDegree](TopDegree.lean) → [Finiteness/Line](../Line.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

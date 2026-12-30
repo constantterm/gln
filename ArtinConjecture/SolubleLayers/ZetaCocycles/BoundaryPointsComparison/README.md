@@ -16,17 +16,50 @@ One exit from this directory is [ContinuousPoints](ContinuousPoints.lean), impor
 
 [BoundaryPointsComparison/ContinuousPoints](ContinuousPoints.lean) → [LayerFamilies/ScalarConstants](../../Main/LayerFamilies/ScalarConstants.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ContinuousPoints.lean](ContinuousPoints.lean#L72) at line 72
+## Statement of `ell_apply`
 
-~~~lean
-theorem cont_jet {C R : Type} [NormedField C] [NormedAlgebra (Qp p) C] [NormedCommRing R] [NormedAlgebra C R] (J : Y.Jet)
-~~~
+In this directory, [BoundaryPointsComparison.Tori](Tori.lean#L151) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Tori.lean](Tori.lean#L291) at line 291
+- $\lbrace l \rbrace$
 
-~~~lean
-theorem isEll (le : 𝒯.S ⊆ T) : F.IsEll T (ell (𝒯.l 𝒯.ell)) := by
-~~~
+- $( h : l \in \mathsf{Homs} \thinspace L . K \thinspace S )$
+
+The conclusion is
+
+$$
+\forall g , ( \mathsf{ell} \thinspace l \thinspace g ) . \mathsf{toAdd} = l \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ell_apply
+    {l}
+    (h : l ∈ Homs L.K S) :
+    ∀ g, (ell l g).toAdd = l g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalGroups"]
+    m1["Tori"]
+    m2["BoundaryExistence"]
+    m3["Tame"]
+    m4["BoundaryAssembly"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Local.LocalGroups](../../BoundaryPoints/Local/LocalGroups.lean) · [BoundaryPointsComparison.Tori](Tori.lean) · [PadicPeriods.BoundaryExistence](../../PadicPeriods/BoundaryExistence.lean) · [BoundaryPoints.Tame](../../BoundaryPoints/Tame.lean) · [ZetaCocycles.BoundaryAssembly](../BoundaryAssembly.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | BoundaryAssembly.lean | 2 | [BoundaryPointsComparison/ContinuousPoints](ContinuousPoints.lean) → [ZetaCocycles/BoundaryAssembly](../BoundaryAssembly.lean) |
 | Main | 2 | [BoundaryPointsComparison/ContinuousPoints](ContinuousPoints.lean) → [LayerFamilies/ScalarConstants](../../Main/LayerFamilies/ScalarConstants.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

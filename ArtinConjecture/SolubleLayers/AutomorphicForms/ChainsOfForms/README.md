@@ -16,17 +16,52 @@ One exit from this directory is [BaseChangeOfForms/Conductor](BaseChangeOfForms/
 
 [BaseChangeOfForms/Conductor](BaseChangeOfForms/Conductor.lean) → [Assembly/Part01](../../LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BaseChangeOfForms/Conductor.lean](BaseChangeOfForms/Conductor.lean#L87) at line 87
+## Statement of `mem_places`
 
-~~~lean
-theorem tower (hI : AutomorphicInputs) [IsTotallyComplex K] {C : Fld} (t : PrimeDegreeTower K C) (c) : ∀ [NumberField C] (w : RamanujanSelberg.Pl C),
-~~~
+In this directory, [ChainsOfForms.FormsAlongChains](FormsAlongChains.lean#L78) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StrongMultiplicityOne.lean](StrongMultiplicityOne.lean#L15) at line 15
+- $\lbrace m \thinspace v \rbrace$
 
-~~~lean
-theorem SMOInf_holds : ArtinGalois.StrongMultiplicityOneWeights.SMOInf := by
-~~~
+- $( \mathsf{m0} : m \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `AuxiliaryPlaceSet`.
+
+The conclusion is
+
+$$
+v \in \mathsf{places} \thinspace D \thinspace m \leftrightarrow v \in \uparrow D . \mathsf{S0} \cup D . \mathbf{N1}_{2} \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_places
+    {m v}
+    (m0 : m ≠ 0) :
+    v ∈ places D m ↔ v ∈ ↑D.S0 ∪ D.AuxiliaryPlaceSet₂ m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Conductor"]
+    m1["FormsAlongChains"]
+    m2["Ordinary"]
+    m3["StepBound"]
+    m4["HidaTower"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[BaseChangeOfForms.Conductor](BaseChangeOfForms/Conductor.lean) · [ChainsOfForms.FormsAlongChains](FormsAlongChains.lean) · [BaseChangeOfForms.Ordinary](BaseChangeOfForms/Ordinary.lean) · [ConductorBounds.StepBound](../ConductorBounds/StepBound.lean) · [Assembly.HidaTower](../../LinearMethod/Assembly/HidaTower.lean)
 
 ## Subdirectories
 
@@ -66,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LinearMethod | 3 | [ChainsOfForms/FormsAlongChains](FormsAlongChains.lean) → [Assembly/HidaTower](../../LinearMethod/Assembly/HidaTower.lean) |
 | AutomorphicFamilies | 2 | [ChainsOfForms/StrongMultiplicityOne](StrongMultiplicityOne.lean) → [AutomorphicFamilies/TowerOfLevels](../AutomorphicFamilies/TowerOfLevels.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

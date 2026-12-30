@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [RuledSurface/Pac
 
 [Nagata/Main](Main.lean) → [Packings/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L56) at line 56
+## Statement of `Fixed.exists_section`
 
-~~~lean
-theorem nagata (l : F.GroundLe v.toGround) (f : F.frames = v.frames) (i : F.Independent z) (r : ∀ n, v.Rational (z n)) :
-~~~
+In this directory, [Nagata.ExpectedVolume](ExpectedVolume.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L8) at line 8
+- $( r : o . \mathsf{Fixed} \thinspace R )$
 
-~~~lean
-structure Fresh (v : S.Var) (z : P) where
-~~~
+The conclusion is
+
+$$
+\exists g : \mathsf{Sys} \thinspace \Omega , g . \mathsf{IsSub} \thinspace o . \mathsf{old} . \mathsf{const} \thinspace R \land g . \mathsf{rank} = R . \mathsf{rank} \land v . \mathsf{variety} . \mathsf{cls} \thinspace g = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Fixed.exists_section
+    (r : o.Fixed R) :
+    ∃ g : Sys Ω, g.IsSub o.old.const R ∧ g.rank = R.rank ∧ v.variety.cls g = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["VolumeIncrement"]
+    m1["ExpectedVolume"]
+    m2["Extension"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Nagata.VolumeIncrement](VolumeIncrement.lean) · [Nagata.ExpectedVolume](ExpectedVolume.lean) · [Surface.Extension](../../../../Surface/Extension.lean) · [Nagata.Main](Main.lean)
 
 ## Files here
 
@@ -60,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 1 | [Nagata/Main](Main.lean) → [Packings/Main](../Main.lean) |
 | VanishingSubsystemsCost | 1 | [Nagata/Defs](Defs.lean) → [VanishingSubsystemsCost/VanishingModuloSubspace](../VanishingSubsystemsCost/VanishingModuloSubspace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

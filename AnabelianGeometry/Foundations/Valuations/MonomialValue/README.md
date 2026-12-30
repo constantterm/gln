@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CurveMo
 
 [MonomialValue/Main](Main.lean) → [CurveModels/Part18](../../Assembly/CurveModels/Part18.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `sub_algebraMap_ne_zero_of_transcendental₃`
 
-~~~lean
-theorem finiteFunctionsForValuationRings_holds : FiniteFunctionsForValuationRings := by
-~~~
+In this directory, [MonomialValue.Basic](Basic.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FactorialPower.lean](FactorialPower.lean#L34) at line 34
+- $\lbrace t : F \rbrace$
 
-~~~lean
-theorem exists_hasMonomialValue_pow_factorial [IsAlgClosed Ω] {t : F} (ht : Transcendental Ω t) [FiniteDimensional Ω⟮t⟯ F]
-~~~
+- $( \mathsf{ht} : \mathsf{Transcendental} \thinspace \Omega \thinspace t )$
+
+- $( a : \Omega )$
+
+The conclusion is
+
+$$
+t - \mathsf{algebraMap} \thinspace \Omega \thinspace F \thinspace a \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sub_algebraMap_ne_zero_of_transcendental₃
+    {t : F}
+    (ht : Transcendental Ω t)
+    (a : Ω) :
+    t - algebraMap Ω F a ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ValuationRings"]
+    m1["Basic"]
+    m2["FiniteOverTranscendental"]
+    m3["FactorialPower"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Models.ValuationRings](../../Statements/Models/ValuationRings.lean) · [MonomialValue.Basic](Basic.lean) · [SupremumNorm.FiniteOverTranscendental](../SupremumNorm/FiniteOverTranscendental.lean) · [MonomialValue.FactorialPower](FactorialPower.lean)
 
 ## Files here
 
@@ -55,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [MonomialValue/Main](Main.lean) → [CurveModels/Part18](../../Assembly/CurveModels/Part18.lean) |
 | Curves | 1 | [MonomialValue/Main](Main.lean) → [LocalPowerRoots/Main](../../Curves/LocalPowerRoots/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

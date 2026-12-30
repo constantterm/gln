@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [MainTheorem/Main
 
 [Tempered/Main](Main.lean) → [MainTheorem/EigenformChoices](../MainTheorem/EigenformChoices.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L15) at line 15
+## Statement of `leibniz_conv`
 
-~~~lean
-theorem KnownAtInfinity.isAllowed (H : KnownAtInfinity) (two : Module.finrank ℚ E = 2) (e : ∀ w g a b, (ι g a b).2 w = g a b) (pos : N ≠ 0) {μ φ S α}
-~~~
+In this subtree, [NewtonSeries.Leibniz](NewtonSeries/Leibniz.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExponentBound/Hypotheses.lean](ExponentBound/Hypotheses.lean#L12) at line 12
+- $( k : \mathsf{Kernel} \thinspace n \thinspace \Omega )$
 
-~~~lean
-structure Cusp (E : Type) [Field E] [NumberField E] where
-~~~
+The conclusion is
+
+$$
+\exists T^{\prime} \in \mathsf{mild} \thinspace n , \mathsf{Leibniz} \thinspace ( \mathsf{conv} \thinspace k ) \thinspace T^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem leibniz_conv
+    (k : Kernel n Ω) :
+    ∃ T' ∈ mild n, Leibniz (conv k) T'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EulerDerivative"]
+    m1["Leibniz"]
+    m2["Projection"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[NewtonSeries.EulerDerivative](NewtonSeries/EulerDerivative.lean) · [NewtonSeries.Leibniz](NewtonSeries/Leibniz.lean) · [NewtonSeries.Projection](NewtonSeries/Projection.lean) · [Projector.Main](Projector/Main.lean)
 
 ## Subdirectories
 
@@ -67,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AutomorphicForms | 9 | [ExponentBound/Hypotheses](ExponentBound/Hypotheses.lean) → [CompactGroupLifts/Statement](../../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/CompactGroupLifts/Statement.lean) |
 | MainTheorem | 1 | [Tempered/Main](Main.lean) → [MainTheorem/EigenformChoices](../MainTheorem/EigenformChoices.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

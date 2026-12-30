@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Implica
 
 [RationalSpan/Main](Main.lean) → [Implications/Part01](../../Assembly/Implications/Part01.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `curve_valuation_algebraMap_le_one`
 
-~~~lean
-theorem Jp_of_Cf (hCf : CurveWithFormSecondClause) : RationalSpanStatement :=
-~~~
+In this directory, [RationalSpan.Constants](Constants.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PointAtInfinity.lean](PointAtInfinity.lean#L10) at line 10
+$$
+( V : C . \mathsf{CurvePlace}_{2} )
+$$
 
-~~~lean
-theorem infinityRationalBaseChange_of_coefficients (hCf : CurveWithFormSecondClause) : InfinityRationalBaseChange := by
-~~~
+- $( c : \Omega )$
+
+The conclusion is
+
+$$
+V . 1 . \mathsf{valuation} \thinspace ( \mathsf{algebraMap} \thinspace \Omega \thinspace C . F \thinspace c ) \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem curve_valuation_algebraMap_le_one
+    (V : C.CurvePlace₂)
+    (c : Ω) :
+    V.1.valuation (algebraMap Ω C.F c) ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Constants"]
+    m2["CoefficientInduction"]
+    m3["KernelSpan"]
+    m4["ChangeOfData"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[CurveWithForm.Defs](../CurveWithForm/Defs.lean) · [RationalSpan.Constants](Constants.lean) · [RationalSpan.CoefficientInduction](CoefficientInduction.lean) · [RationalSpan.KernelSpan](KernelSpan.lean) · [ThetaTensorSpan.ChangeOfData](../../AbelianVarieties/ThetaTensorSpan/ChangeOfData.lean)
 
 ## Files here
 
@@ -75,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RationalDivisors | 3 | [RationalSpan/Main](Main.lean) → [RationalDivisors/SubgroupMain](../RationalDivisors/SubgroupMain.lean) |
 | Assembly | 2 | [RationalSpan/Main](Main.lean) → [Implications/Part01](../../Assembly/Implications/Part01.lean) |
 | AbelianVarieties | 1 | [RationalSpan/Constants](Constants.lean) → [ThetaTensorSpan/ChangeOfData](../../AbelianVarieties/ThetaTensorSpan/ChangeOfData.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

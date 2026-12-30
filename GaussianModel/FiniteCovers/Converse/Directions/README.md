@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [FiniteCovers/Con
 
 [Directions/Main](Main.lean) → [Converse/CharactersAtInfinity](../CharactersAtInfinity.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L55) at line 55
+## Statement of `hide_eq_iff`
 
-~~~lean
-theorem HasCommon.fewCharacters (h : K.HasCommon G ι) : K.FewCharacters ι := fun X H => by
-~~~
+In this directory, [Directions.ChartCoordinates](ChartCoordinates.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RoundedCoordinates.lean](RoundedCoordinates.lean#L103) at line 103
+- $\lbrace x \thinspace y \rbrace$
 
-~~~lean
-theorem blind_eventually_le_fst_or_le_snd (s m : ℕ) {J} (many : 0 < J) (pos : 0 ≤ C) : ∀ᶠ η in atTop, ∀ {n : ℕ} {δ b step e W c S} (a : Fin s → ℤ_[2])
-~~~
+The conclusion is
+
+$$
+\mathsf{hide} \thinspace S \thinspace k \thinspace x = \mathsf{hide} \thinspace S \thinspace k \thinspace y \leftrightarrow \forall p \notin S , k \thinspace x \thinspace p = k \thinspace y \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hide_eq_iff
+    {x y} :
+    hide S k x = hide S k y ↔ ∀ p ∉ S, k x p = k y p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Bounds"]
+    m1["ChartCoordinates"]
+    m2["RoundedCoordinates"]
+    m3["Main"]
+    m4["Defs"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[FlagCalculus.Bounds](../../Entropy/FlagCalculus/Bounds.lean) · [Directions.ChartCoordinates](ChartCoordinates.lean) · [Directions.RoundedCoordinates](RoundedCoordinates.lean) · [Directions.Main](Main.lean) · [Entropy.Defs](../../Entropy/Defs.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | CharactersAtInfinity.lean | 1 | [Directions/Main](Main.lean) → [Converse/CharactersAtInfinity](../CharactersAtInfinity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

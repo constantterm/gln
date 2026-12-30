@@ -16,17 +16,58 @@ One exit from this directory is [PlaceValue](PlaceValue.lean), imported by [Curv
 
 [PlaceReduction/PlaceValue](PlaceValue.lean) → [NonHyperelliptic/Part01](../NonHyperelliptic/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PlaceValue.lean](PlaceValue.lean#L70) at line 70
+## Statement of `specialization_eq_zero_iff_valuation_lt_one`
 
-~~~lean
-theorem inv_mem_and_placeValue_inv_eq_zero_of_notMem (hF : B.IsFunField Ω C.F) (hΩ : IsAlgClosed Ω) (V : C.CurvePlace₂) {f : C.F}
-~~~
+In this directory, [PlaceReduction.NonconstantElement](NonconstantElement.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DivisorPushforward.lean](DivisorPushforward.lean#L47) at line 47
+- $\lbrace \Omega : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem mapDomain_divisor_apply_eq_sum_filter (rp : B.HPlace Ω F → B.HPlace Ω F) (D : B.HDiv Ω F) (y : B.HPlace Ω F) :
-~~~
+- $[ \mathsf{Field} \thinspace \Omega ]$
+
+- $( s : \mathsf{Sp} \thinspace \Omega )$
+
+- $( a : s . w )$
+
+The conclusion is
+
+$$
+s . \rho \thinspace a = 0 \leftrightarrow s . w . \mathsf{valuation} \thinspace ( a : \Omega ) \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem specialization_eq_zero_iff_valuation_lt_one
+    {Ω : Type}
+    [Field Ω]
+    (s : Sp Ω)
+    (a : s.w) :
+    s.ρ a = 0 ↔ s.w.valuation (a : Ω) < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["NonconstantElement"]
+    m2["ValueOfUnit"]
+    m3["LinearExtension"]
+    m4["Existence"]
+    m5["LinearDisjointness"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PlaceReduction.Defs](Defs.lean) · [PlaceReduction.NonconstantElement](NonconstantElement.lean) · [PlaceReduction.ValueOfUnit](ValueOfUnit.lean) · [PlaceReduction.LinearExtension](LinearExtension.lean) · [PlaceReduction.Existence](Existence.lean) · [PlaceReduction.LinearDisjointness](LinearDisjointness.lean)
 
 ## Files here
 
@@ -71,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelianVarieties | 2 | [PlaceReduction/PlaceValue](PlaceValue.lean) → [GeneratingCurves/DependenceOfValues](../../AbelianVarieties/GeneratingCurves/DependenceOfValues.lean) |
 | LogarithmicDerivative | 2 | [PlaceReduction/PlaceValue](PlaceValue.lean) → [LogarithmicDerivative/ResidueFormula](../LogarithmicDerivative/ResidueFormula.lean) |
 | PlaceSpecialization | 2 | [PlaceReduction/PlaceValue](PlaceValue.lean) → [PlaceSpecialization/GenericPointConjugacy](../PlaceSpecialization/GenericPointConjugacy.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,67 @@ One exit from this directory is [Main](Main.lean), imported by [Valuations/TameG
 
 [DiscreteExtension/Main](Main.lean) → [TameGenerator/Main](../TameGenerator/Main.lean) → … 21 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `parameterAfterFiniteAdjoin_holds`
 
-~~~lean
-theorem parameterAfterFiniteAdjoin_holds (p : ℕ) (ka E A : Type) [Field ka] [Field E] [Field A] [Algebra E A]
-~~~
+In this directory, [DiscreteExtension.Main](Main.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DegreeBound.lean](DegreeBound.lean#L24) at line 24
+- $( p : \mathbb{N} )$
 
-~~~lean
-theorem exists_uniform_degree_bound_constantsAdjoin (p : ℕ) (E A : Type) [Field E] [Field A] [Algebra E A]
-~~~
+- $( \mathsf{ka} \thinspace E \thinspace A : \mathsf{Type} )$
+
+- $[ \mathsf{Field} \thinspace \mathsf{ka} ]$
+
+- $[ \mathsf{Field} \thinspace E ]$
+
+- $[ \mathsf{Field} \thinspace A ]$
+
+- $[ \mathsf{Algebra} \thinspace E \thinspace A ]$
+
+- $[ \mathsf{Algebra} \thinspace \mathsf{ka} \thinspace E ]$
+
+Here $\mathbf{N1}$ denotes `ParameterAfterFiniteAdjoin`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p \thinspace \mathsf{ka} \thinspace E \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem parameterAfterFiniteAdjoin_holds
+    (p : ℕ)
+    (ka E A : Type)
+    [Field ka]
+    [Field E]
+    [Field A]
+    [Algebra E A]
+    [Algebra ka E] :
+    ParameterAfterFiniteAdjoin p ka E A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CyclicValueGroup"]
+    m1["DiscreteExtension.Main"]
+    m2["DegreeBound"]
+    m3["TwoDominantTerms"]
+    m4["TameGenerator.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[DiscreteExtension.CyclicValueGroup](CyclicValueGroup.lean) · [DiscreteExtension.Main](Main.lean) · [DiscreteExtension.DegreeBound](DegreeBound.lean) · [DiscreteExtension.TwoDominantTerms](TwoDominantTerms.lean) · [TameGenerator.Main](../TameGenerator/Main.lean)
 
 ## Files here
 
@@ -54,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TameGenerator | 1 | [DiscreteExtension/Main](Main.lean) → [TameGenerator/Main](../TameGenerator/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

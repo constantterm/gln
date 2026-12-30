@@ -16,17 +16,47 @@ One exit from this directory is [Part02](Part02.lean), imported by [Part26/Main/
 
 [FirstLemmas/Part02](Part02.lean) → [Main/Part02](../../Main/Part02.lean) → … 5 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Part02.lean](Part02.lean#L61) at line 61
+## Statement of `levelReduction_div`
 
-~~~lean
-theorem EF_of_KM_TL_RC_RK_VB (km : Z.TowerLayersStatement) (tl : LayersOverTameLayer) (_ : LayerLevelsStatement) (rC : CurvesPositiveChar.ReductionBasicStatement) (_ : CurvesPositiveChar.ReductionExists…
-~~~
+In this directory, [FirstLemmas.Part20](Part20.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part19.lean](Part19.lean#L94) at line 94
+- $( \mathsf{b1} : X . v \thinspace b = 1 )$
 
-~~~lean
-theorem formsModP_of (km : Z.TowerLayersStatement) (ly : LayerLevelsStatement) (tl : LayersOverTameLayer) (tg : InertiaProPTameLayersGood) (_ : ClassesAndPairing) (n1 : CurvesPositiveChar.N1) : FormsMod…
-~~~
+The conclusion is
+
+$$
+X . v \thinspace ( a / b ) \le 1 \land r \thinspace ( a / b ) = r \thinspace a / r \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem levelReduction_div
+    (b1 : X.v b = 1) :
+    X.v (a / b) ≤ 1 ∧ r (a / b) = r a / r b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas.Part03"]
+    m1["Part20"]
+    m2["Part05"]
+    m3["SecondLemmas.Part03"]
+    m4["Main.Part03"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Lemmas.Part03](../../Lemmas/Part03.lean) · [FirstLemmas.Part20](Part20.lean) · [AuxiliaryLemmas.Part05](../../Part13/AuxiliaryLemmas/Part05.lean) · [SecondLemmas.Part03](../SecondLemmas/Part03.lean) · [Main.Part03](../../Main/Part03.lean)
 
 ## Files here
 
@@ -80,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ThirdLemmas | 3 | [FirstLemmas/Part02](Part02.lean) → [ThirdLemmas/Part10](../ThirdLemmas/Part10.lean) |
 | Part01 | 2 | [FirstLemmas/Part02](Part02.lean) → [Lemmas/Part02](../../Part01/Lemmas/Part02.lean) |
 | Part07 | 1 | [FirstLemmas/Part13](Part13.lean) → [Lemmas/Part05](../../Part07/Lemmas/Part05.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

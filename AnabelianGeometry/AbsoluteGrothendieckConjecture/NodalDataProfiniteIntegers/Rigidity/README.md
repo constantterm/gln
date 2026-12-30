@@ -16,17 +16,53 @@ One exit from this directory is [CuspGroups](CuspGroups.lean), imported by [Abso
 
 [Rigidity/CuspGroups](CuspGroups.lean) → [NodalDataProfiniteIntegers/Main](../Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CuspGroups.lean](CuspGroups.lean#L11) at line 11
+## Statement of `cyc_sub`
 
-~~~lean
-theorem hyperbolic_cusp_groups : Cusp_Cut p := by
-~~~
+In this directory, [Rigidity.FlagGroupsAtVertex](FlagGroupsAtVertex.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L13) at line 13
+- $\lbrace D : \mathsf{Subgroup} \thinspace F \rbrace$
 
-~~~lean
-theorem profinite_graph_rigidity : Rig_Cut p := by
-~~~
+- $( \mathsf{hD} : \mathsf{IsClosed} \thinspace ( D : \mathsf{Set} \thinspace F ) )$
+
+- $\lbrace y \thinspace a : D \rbrace$
+
+The conclusion is
+
+$$
+a \in \mathsf{Cyc} \thinspace y \leftrightarrow ( a : F ) \in \mathsf{Cyc} \thinspace ( y : F )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cyc_sub
+    {D : Subgroup F}
+    (hD : IsClosed (D : Set F))
+    {y a : D} :
+    a ∈ Cyc y ↔ (a : F) ∈ Cyc (y : F)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NodalDataProfinite<br/>Integers.Rigidity.Coverings"]
+    m1["FlagGroupsAtVertex"]
+    m2["CoveringVertices"]
+    m3["Main"]
+    m4["ClosedProfiniteNodal.<br/>Rigidity.Coverings"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Rigidity.Coverings](Coverings.lean) · [Rigidity.FlagGroupsAtVertex](FlagGroupsAtVertex.lean) · [Rigidity.CoveringVertices](CoveringVertices.lean) · [Rigidity.Main](Main.lean) · [Rigidity.Coverings](../../ClosedProfiniteNodal/Rigidity/Coverings.lean)
 
 ## Files here
 
@@ -61,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ClosedProfiniteNodal | 3 | [Rigidity/Main](Main.lean) → [Rigidity/Main](../../ClosedProfiniteNodal/Rigidity/Main.lean) |
 | Main.lean | 2 | [Rigidity/CuspGroups](CuspGroups.lean) → [NodalDataProfiniteIntegers/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

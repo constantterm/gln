@@ -16,17 +16,45 @@ One exit from this directory is [NullClasses](NullClasses.lean), imported by [Al
 
 [Complexes/NullClasses](NullClasses.lean) → [HodgeSign/VarietyPowers](../HodgeSign/VarietyPowers.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [NullClasses.lean](NullClasses.lean#L237) at line 237
+## Statement of `exists_exp_eq`
 
-~~~lean
-theorem chi_null [Algebra ℚ R] (h : ζ ∈ 𝒜.null) : S.chi ζ = 0 := by
-~~~
+In this directory, [Complexes.HilbertPolynomialAction](HilbertPolynomialAction.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LiftableClasses.lean](LiftableClasses.lean#L94) at line 94
+- $( h : \mathsf{IsNilpotent} \thinspace a )$
 
-~~~lean
-theorem Lift.liftable {ι : Type} [Fintype ι] [DecidableEq ι] (τ : ι → E) (i : ι) {D D' q} (d : IsEffective D) (d' : IsEffective D') (e : D + D' = Sign.poles (τ i))
-~~~
+The conclusion is
+
+$$
+\exists c , \mathsf{exp} \thinspace a = 1 + a \cdot ( 1 + a \cdot c )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_exp_eq
+    (h : IsNilpotent a) :
+    ∃ c, exp a = 1 + a * (1 + a * c)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Polynomial"]
+    m1["HilbertPolynomialAction"]
+    m2["Defs"]
+    m3["DivisorPolynomialAction"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Sheaf.Polynomial](../../Ramanujan/Sheaf/Polynomial.lean) · [Complexes.HilbertPolynomialAction](HilbertPolynomialAction.lean) · [Complexes.Defs](Defs.lean) · [SheafTests.DivisorPolynomialAction](../../FormsAsCovers/SheafTests/DivisorPolynomialAction.lean)
 
 ## Files here
 
@@ -78,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 1 | [Complexes/TopDegreeNullClasses](TopDegreeNullClasses.lean) → [TopDegree/InjectiveSection](../Families/TopDegree/InjectiveSection.lean) |
 | HodgeSign | 1 | [Complexes/NullClasses](NullClasses.lean) → [HodgeSign/VarietyPowers](../HodgeSign/VarietyPowers.lean) |
 | LefschetzLift | 1 | [Complexes/LiftableClasses](LiftableClasses.lean) → [LefschetzLift/Main](../LefschetzLift/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

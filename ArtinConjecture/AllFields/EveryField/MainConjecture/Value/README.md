@@ -16,17 +16,50 @@ One exit from this directory is [Fibre](Fibre.lean), imported by [EveryField/Mai
 
 [Value/Fibre](Fibre.lean) → [MainConjecture/LValues](../LValues.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Fibre.lean](Fibre.lean#L253) at line 253
+## Statement of `rel_aeval`
 
-~~~lean
-theorem mult_map [IsCNL R] [IsDomain R] [Algebra ℤ_[p] R] (s : Function.Surjective c) (φ : Λ →+* R) [IsLocalHom (φ.comp c)] {𝒜} (h : 𝒜 = ⊥ ∨ 𝒜 = ⊤) :
-~~~
+In this directory, [Value.Rigid](Rigid.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Line.lean](Line.lean#L128) at line 128
+- $( h : ( M , w ) \in \mathsf{rel} \thinspace Z \thinspace \pi )$
 
-~~~lean
-theorem graph_fg [IsNoetherianRing A] [Algebra A K] [Algebra A R] (al : ∀ a, algebraMap A _ a ∈ graph g s) {N : Submodule A K} (fg : N.FG) (I : Ideal A) :
-~~~
+- $( q : K [ X ] )$
+
+The conclusion is
+
+$$
+( \mathsf{aeval} \thinspace M \thinspace q , \mathsf{aeval} \thinspace w \thinspace q ) \in \mathsf{rel} \thinspace Z \thinspace \pi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rel_aeval
+    (h : (M, w) ∈ rel Z π)
+    (q : K[X]) :
+    (aeval M q, aeval w q) ∈ rel Z π
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CuspLineDefs"]
+    m1["Rigid"]
+    m2["Patching"]
+    m3["GeneralisedEigenspace"]
+    m4["Line"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PatchedComplexes.CuspLineDefs](../../PatchedComplexes/CuspLineDefs.lean) · [Value.Rigid](Rigid.lean) · [PatchedComplexes.Patching](../../PatchedComplexes/Patching.lean) · [Multiplicities.GeneralisedEigenspace](../../PatchedComplexes/Multiplicities/GeneralisedEigenspace.lean) · [Value.Line](Line.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LValues.lean | 1 | [Value/Fibre](Fibre.lean) → [MainConjecture/LValues](../LValues.lean) |
 | PatchedComplexes | 1 | [Value/Fibre](Fibre.lean) → [AutomorphicLocus/PureSpecialisation](../../PatchedComplexes/AutomorphicLocus/PureSpecialisation.lean) |
 | Propagation | 1 | [Value/Fibre](Fibre.lean) → [Theta/RankOneNumber](../Propagation/Theta/RankOneNumber.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

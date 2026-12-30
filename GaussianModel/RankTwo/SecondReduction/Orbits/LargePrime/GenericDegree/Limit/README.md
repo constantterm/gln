@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [SecondReduction/
 
 [Limit/Main](Main.lean) → [TwoPrimes/Leaves](../../../../TwoPrimes/Leaves.lean) → … 10 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L36) at line 36
+## Statement of `exists_product`
 
-~~~lean
-theorem sharp_member (m : Member) (apart : Disjoint P.low.sites Y.sites) : P.Sharp (F.value Y.toRules · m) (1 - rk (S.member m)) (ht (S.line.emb (S.member m))) ∧
-~~~
+In this directory, [Limit.ValuesAtPrimes](ValuesAtPrimes.lean#L54) gives the following theorem. Section variables and instances remain in scope.
 
-From [AbstractLeaf.lean](AbstractLeaf.lean#L52) at line 52
+The conclusion is
 
-~~~lean
-theorem nearly {o : Qbar → F.I → Qbar} {e : P.Agrees 𝒜} {O : F.Origins o} {J b S} (u : (P.cover e O).IsSurface (fun g a => ValuedField.red (A (F.dir g (o a)))) J (rank A) b S)
-~~~
+$$
+\exists e : R . \mathsf{Expr} \thinspace \mathsf{Unit} , R . \mathsf{generic} \thinspace e = \mathsf{kernel} \thinspace p \thinspace m \thinspace S . \mathsf{member} \land \forall P , R . \mathsf{eval} \thinspace e \thinspace P = \mathsf{product} \thinspace Y . \mathsf{toRules} \thinspace p \thinspace m \thinspace P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_product :
+    ∃ e : R.Expr Unit, R.generic e = kernel p m S.member ∧ ∀ P, R.eval e P = product Y.toRules p m P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UniformRankBound"]
+    m1["ValuesAtPrimes"]
+    m2["UltrapowerEmbedding"]
+    m3["LetterSymmetries"]
+    m4["GenericRank"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Limit.UniformRankBound](UniformRankBound.lean) · [Limit.ValuesAtPrimes](ValuesAtPrimes.lean) · [GenericSurface.UltrapowerEmbedding](../../../../../GenericSurface/UltrapowerEmbedding.lean) · [FunctionField.LetterSymmetries](../../../../../GenericSurface/FunctionField/LetterSymmetries.lean) · [Limit.GenericRank](GenericRank.lean)
 
 ## Files here
 
@@ -61,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Frames | 1 | [Limit/AbstractLeaf](AbstractLeaf.lean) → [Frames/TorsionDegree](../../../../Frames/TorsionDegree.lean) |
 | TwoPrimes | 1 | [Limit/Main](Main.lean) → [TwoPrimes/Leaves](../../../../TwoPrimes/Leaves.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [KernelEigenvalue](KernelEigenvalue.lean), impor
 
 [Summands/KernelEigenvalue](KernelEigenvalue.lean) → [Values/Operator](../Values/Operator.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [KernelEigenvalue.lean](KernelEigenvalue.lean#L96) at line 96
+## Statement of `incl_comp`
 
-~~~lean
-theorem unit_eq (ε : ℤˣ) (z t : ℂ_[p]ˣ) (l u : ℂ_[p]) (e : ℕ) {q : ℕ} (h : (q : ℂ_[p]) ≠ 0) :
-~~~
+In this directory, [Summands.KernelMatrix](KernelMatrix.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HighestWeight.lean](HighestWeight.lean#L176) at line 176
+- $( x )$
 
-~~~lean
-theorem tensorMatrix_smul_eq_prod_smul (c : I → L) (A : ∀ i, Matrix (α i) (β i) L) : tensorMatrix₂ (fun i => c i • A i) = (∏ i, c i) • tensorMatrix₂ A := by ext; simp [tensorMatrix₂, Finset.prod_mul_dis…
-~~~
+The conclusion is
+
+$$
+\mathsf{incl} \thinspace y \thinspace I \thinspace n \thinspace ( y \thinspace \circ x ) = \mathsf{bc} \thinspace y \thinspace ( I \thinspace n \thinspace x ) . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem incl_comp
+    (x) :
+    incl y I n (y ∘ x) = bc y (I n x).1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Retraction"]
+    m1["KernelMatrix"]
+    m2["StandardTests"]
+    m3["NebentypusDependence"]
+    m4["ReadingDefs"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Summands.Retraction](Retraction.lean) · [Summands.KernelMatrix](KernelMatrix.lean) · [ZetaOperator.StandardTests](../../ZetaOperator/StandardTests.lean) · [Summands.NebentypusDependence](NebentypusDependence.lean) · [Germ.ReadingDefs](../../Multivectors/Germ/ReadingDefs.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Complements | 1 | [Summands/KernelEigenvalue](KernelEigenvalue.lean) → [Smoothing/Kernel](../../../Complements/LinearMethod/Families/Smoothing/Kernel.lean) |
 | Multivectors | 1 | [Summands/KernelMatrix](KernelMatrix.lean) → [Germ/ReadingDefs](../../Multivectors/Germ/ReadingDefs.lean) |
 | Values | 1 | [Summands/KernelEigenvalue](KernelEigenvalue.lean) → [Values/Operator](../Values/Operator.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

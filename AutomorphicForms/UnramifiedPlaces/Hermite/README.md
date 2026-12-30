@@ -16,17 +16,49 @@ One exit from this directory is [GaloisCovers](GaloisCovers.lean), imported by [
 
 [Hermite/GaloisCovers](GaloisCovers.lean) → [LocalGroups/WeightOne](../LocalGroups/WeightOne.lean) → … 9 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [GaloisCovers.lean](GaloisCovers.lean#L154) at line 154
+## Statement of `square_mem`
 
-~~~lean
-theorem hasTower (eq : LanglandsGroupTheory.Equipped Λ) (Θ : Integers.Theta Λ) : HasTower Θ := by
-~~~
+In this directory, [Hermite.Positivity](Positivity.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L24) at line 24
+- $( a : A \in \mathbf{N1} \thinspace Z )$
 
-~~~lean
-theorem eventually_mem_of_unramified (eq : Equipped L) (abs : IsAbsolute N) {S : Set Nat.Primes} (fin : S ∈ cofinite) {n : ℕ} (ne : n ≠ 0) :
-~~~
+Here $\mathbf{N1}$ denotes `flowTestFunctions`.
+
+The conclusion is
+
+$$
+\mathsf{square} \thinspace A \in \mathbf{N1} \thinspace Z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem square_mem
+    (a : A ∈ flowTestFunctions Z) :
+    square A ∈ flowTestFunctions Z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Positivity"]
+    m2["Existence"]
+    m3["Theorems"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Hermite.Defs](Defs.lean) · [Hermite.Positivity](Positivity.lean) · [Margin.Existence](../../../GaussianModel/Foundations/Zeros/Margin/Existence.lean) · [Cone.Theorems](../../../GaussianModel/QuaternionForms/Cone/Theorems.lean) · [Hermite.Main](Main.lean)
 
 ## Files here
 
@@ -57,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LocalGroups | 2 | [Hermite/GaloisCovers](GaloisCovers.lean) → [LocalGroups/LocalLanglandsGroups](../LocalGroups/LocalLanglandsGroups.lean) |
 | GaussianModel | 1 | [Hermite/Main](Main.lean) → [Hermite/HermiteTheorem](../../../GaussianModel/FormsAsCovers/Correspondence/Hermite/HermiteTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

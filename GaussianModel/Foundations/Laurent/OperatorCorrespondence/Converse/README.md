@@ -16,17 +16,42 @@ One exit from this directory is [Main](Main.lean), imported by [Field/Hardness/F
 
 [Converse/Main](Main.lean) → [Hardness/Flags](../../../../Cohomology/Field/Hardness/Flags.lean) → … 2 modules … → [Results/Definitions](../../../../../Results/Definitions.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L87) at line 87
+## Statement of `mem_line`
 
-~~~lean
-theorem ofOp_surjective : Surjective (ofOp R) := fun x => ⟨_, ofOp_toOp x⟩
-~~~
+In this directory, [Converse.LinearAlgebra](LinearAlgebra.lean#L37) gives the following theorem. Section variables and instances remain in scope.
 
-From [TensorProducts.lean](TensorProducts.lean#L111) at line 111
+The conclusion is
 
-~~~lean
-theorem perm_eq : perm g X = g • X := rfl
-~~~
+$$
+w \in \mathsf{line} \thinspace v \leftrightarrow \exists a , \forall i , v \thinspace i \cdot a = w \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_line :
+    w ∈ line v ↔ ∃ a, ∀ i, v i * a = w i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Modules"]
+    m1["LinearAlgebra"]
+    m2["Metric"]
+    m3["TensorProducts"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Converse.Modules](Modules.lean) · [Converse.LinearAlgebra](LinearAlgebra.lean) · [Classes.Metric](../../../Classes/Metric.lean) · [Converse.TensorProducts](TensorProducts.lean)
 
 ## Files here
 
@@ -60,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllRanks | 1 | [Converse/Main](Main.lean) → [Weight/Operators](../../../../AllRanks/Weight/Operators.lean) |
 | Cohomology | 1 | [Converse/Main](Main.lean) → [Hardness/Flags](../../../../Cohomology/Field/Hardness/Flags.lean) |
 | GeneratedSubfields.lean | 1 | [Converse/Main](Main.lean) → [OperatorCorrespondence/GeneratedSubfields](../GeneratedSubfields.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Statements](Statements.lean), imported by [Galo
 
 [WeightZeroFormsCM/Statements](Statements.lean) → [ResidualHypotheses/SimultaneousAvoidance](../ResidualHypotheses/SimultaneousAvoidance.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L15) at line 15
+## Statement of `lift_rep`
 
-~~~lean
-structure Rb (k : Fld) (ρb : Rep 2 (kl l)) : Prop where
-~~~
+In this directory, [WeightZeroFormsCM.IntegralHeckePolynomial](IntegralHeckePolynomial.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntegralHeckePolynomial.lean](IntegralHeckePolynomial.lean#L294) at line 294
+- $( \rho b : \mathsf{Rep} \thinspace 2 \thinspace ( \mathsf{kl} \thinspace l ) )$
 
-~~~lean
-theorem trQ (dn : RamanujanSelberg.Dn) (tr : RamanujanSelberg.Tr) (ez : RamanujanSelberg.HalfIntegralExponentsVanish) (cc : TotallyRealModularity.CentralCharacterFromSatake) : TrQ := by
-~~~
+The conclusion is
+
+$$
+\exists R : \mathsf{Rep} \thinspace 2 \thinspace ( \mathsf{Ol} \thinspace l ) , \mathsf{red} \thinspace R = \rho b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lift_rep
+    (ρb : Rep 2 (kl l)) :
+    ∃ R : Rep 2 (Ol l), red R = ρb
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["IntegralHeckePolynomial"]
+    m2["DualImage"]
+    m3["TransportStatements"]
+    m4["FieldExtensionData"]
+    m5["CongruencePolynomials"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[WeightZeroFormsCM.Statements](Statements.lean) · [WeightZeroFormsCM.IntegralHeckePolynomial](IntegralHeckePolynomial.lean) · [ModularityLiftingCM.DualImage](../ModularityLiftingCM/DualImage.lean) · [ModularityLiftingCM.TransportStatements](../ModularityLiftingCM/TransportStatements.lean) · [ModularityOverCMFields.FieldExtensionData](../../EllipticCurves/ModularityOverCMFields/FieldExtensionData.lean) · [TraceComparisonCM.CongruencePolynomials](../TraceComparisonCM/CongruencePolynomials.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [WeightZeroFormsCM/ResidualHypotheses](ResidualHypotheses.lean) → [LiftingOverCMFields/Main](../../Assembly/LiftingOverCMFields/Main.lean) |
 | FontaineMazurCM | 1 | [WeightZeroFormsCM/IrreducibilityFromTraces](IrreducibilityFromTraces.lean) → [FontaineMazurCM/GaloisClosure](../FontaineMazurCM/GaloisClosure.lean) |
 | HeckeAlgebras | 1 | [WeightZeroFormsCM/Statements](Statements.lean) → [DegreeShiftingUnramified/Defs](../../HeckeAlgebras/DegreeShiftingUnramified/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

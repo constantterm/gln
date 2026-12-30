@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [EigensectionsModuloSubmodule/Main](Main.lean) → [ClosedSurfaceGroups/TowerAssembly](../TowerAssembly.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `eqv_zero_iff_hol_es`
 
-~~~lean
-theorem minorLogDerivIndependent_holds₂ : MinorLogDerivIndependent p := minorLogDerivIndependent_of_derivation p (W71.discFunctionProperties_holds₃ p) (Der.transportDerivationReduction_holds p (W71.disc…
-~~~
+In this directory, [EigensectionsModuloSubmodule.Coordinates](Coordinates.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SolutionIsEigensectionKey.lean](SolutionIsEigensectionKey.lean#L17) at line 17
+$$
+( H : \mathbf{N1}_{2} \thinspace \beta )
+$$
 
-~~~lean
-theorem sc_key (H : holomorphicClosureProperties₂ β) (hB : EigBasis p β T xs ws) {a : Fin q → CC} (hW : ∀ j, IsEig β T (a j) fun r => W r j)
-~~~
+- $\lbrace y : \mathsf{CC} \rbrace$
+
+Here $\mathbf{N1}$ denotes `holomorphicClosureProperties`.
+
+The conclusion is
+
+$$
+\mathsf{Eqv} \thinspace \beta \thinspace 0 \thinspace y \leftrightarrow \mathsf{Hol} \thinspace \beta \thinspace ( \mathsf{es} \thinspace y )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eqv_zero_iff_hol_es
+    (H : holomorphicClosureProperties₂ β)
+    {y : CC} :
+    Eqv β 0 y ↔ Hol β (es y)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FreeModuleStatements"]
+    m1["Coordinates"]
+    m2["MinorOfValues"]
+    m3["SolutionIs<br/>EigensectionKey"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ClosedSurfaceGroups.FreeModuleStatements](../FreeModuleStatements.lean) · [EigensectionsModuloSubmodule.Coordinates](Coordinates.lean) · [EigensectionSubspace.MinorOfValues](../../TransportRankOne/EigensectionSubspace/MinorOfValues.lean) · [EigensectionsModuloSubmodule.SolutionIsEigensectionKey](SolutionIsEigensectionKey.lean)
 
 ## Files here
 
@@ -61,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | PointBlocks | 1 | [EigensectionsModuloSubmodule/SolutionIsEigensectionKey](SolutionIsEigensectionKey.lean) → [PointBlocks/SaturationKernelMatrix](../PointBlocks/SaturationKernelMatrix.lean) |
 | TowerAssembly.lean | 1 | [EigensectionsModuloSubmodule/Main](Main.lean) → [ClosedSurfaceGroups/TowerAssembly](../TowerAssembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

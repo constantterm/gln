@@ -16,17 +16,48 @@ One exit from this directory is [ActionOnPlaces](ActionOnPlaces.lean), imported 
 
 [GaloisOrbits/ActionOnPlaces](ActionOnPlaces.lean) → [ResiduePairingSpecialization/FiniteTranscendenceDegree](../ResiduePairingSpecialization/FiniteTranscendenceDegree.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ActionOnPlaces.lean](ActionOnPlaces.lean#L65) at line 65
+## Statement of `lift_one`
 
-~~~lean
-theorem mem_galoisPlaceAction_iff_of_fixed (σ : Ω ≃ₐ[K] Ω) (V : C.CurvePlace₂) {f : C.F} (hf : (C.lift σ).σ f = f) :
-~~~
+In this directory, [GaloisOrbits.ActionOnDivisors](ActionOnDivisors.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DecompositionTheorem.lean](DecompositionTheorem.lean#L13) at line 13
+- $( \mathsf{hC} : C . \mathsf{IsCurveModel} )$
 
-~~~lean
-theorem coDec_of : CoDec := by
-~~~
+- $( x : C . F )$
+
+The conclusion is
+
+$$
+( C . \mathsf{lift} \thinspace 1 ) . \sigma \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lift_one
+    (hC : C.IsCurveModel)
+    (x : C.F) :
+    (C.lift 1).σ x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisAction"]
+    m1["ActionOnDivisors"]
+    m2["EffectivePartFixed"]
+    m3["OrbitRelation"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[CurveWithForm.GaloisAction](../CurveWithForm/GaloisAction.lean) · [GaloisOrbits.ActionOnDivisors](ActionOnDivisors.lean) · [GaloisOrbits.EffectivePartFixed](EffectivePartFixed.lean) · [GaloisOrbits.OrbitRelation](OrbitRelation.lean)
 
 ## Files here
 
@@ -68,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EmbeddingCount | 2 | [GaloisOrbits/GenericPointInfiniteOrbit](GenericPointInfiniteOrbit.lean) → [EmbeddingCount/OrbitComparison](../EmbeddingCount/OrbitComparison.lean) |
 | AbelianVarieties | 1 | [GaloisOrbits/GenericPointInfiniteOrbit](GenericPointInfiniteOrbit.lean) → [CartierThetaSections/GenericValues](../../AbelianVarieties/CartierThetaSections/GenericValues.lean) |
 | CorrespondenceEquivariance | 1 | [GaloisOrbits/ActionOnPlaces](ActionOnPlaces.lean) → [CorrespondenceEquivariance/ConjugateReduction](../CorrespondenceEquivariance/ConjugateReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

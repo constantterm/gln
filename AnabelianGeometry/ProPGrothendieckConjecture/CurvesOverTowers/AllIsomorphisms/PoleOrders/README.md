@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [CurvesOverTowers
 
 [PoleOrders/Main](Main.lean) → [MainTheorems/AllIsomorphisms](../../MainTheorems/AllIsomorphisms.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L39) at line 39
+## Statement of `dim_riemannRochSpace_add_single_le`
 
-~~~lean
-theorem onePoleHighOrderZero_holds : OnePoleHighOrderZero := by
-~~~
+In this directory, [PoleOrders.RiemannRoch](RiemannRoch.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RiemannRoch.lean](RiemannRoch.lean#L45) at line 45
+- $( E : \mathsf{Dv} \thinspace k \thinspace F )$
 
-~~~lean
-theorem exists_function_one_pole_maximal_zero {P P' : Place k F} (ne : P ≠ P') (N : ℕ) : ∃ (f : F) (m n : ℕ), f ≠ 0 ∧ N ≤ m ∧ 1 ≤ m ∧ n ≤ m + gen k F ∧ ord P' f = m ∧ -(n : ℤ) ≤ ord P f ∧ ord P f < 0 ∧ …
-~~~
+- $( P : \mathsf{Place} \thinspace k \thinspace F )$
+
+The conclusion is
+
+$$
+\mathsf{dm} \thinspace k \thinspace ( \mathsf{LL} \thinspace ( E + \mathsf{Finsupp} . \mathsf{single} \thinspace P \thinspace 1 ) ) \le \mathsf{dm} \thinspace k \thinspace ( \mathsf{LL} \thinspace E ) + 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dim_riemannRochSpace_add_single_le
+    (E : Dv k F)
+    (P : Place k F) :
+    dm k (LL (E + Finsupp.single P 1)) ≤ dm k (LL E) + 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FunctionWithOnePole"]
+    m1["RiemannRoch"]
+    m2["PoleOrders.Main"]
+    m3["AllIsomorphisms"]
+    m4["WeightCriterion.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[WeightCriterion.FunctionWithOnePole](../../../SurfaceGroupActions/WeightCriterion/FunctionWithOnePole.lean) · [PoleOrders.RiemannRoch](RiemannRoch.lean) · [PoleOrders.Main](Main.lean) · [MainTheorems.AllIsomorphisms](../../MainTheorems/AllIsomorphisms.lean) · [WeightCriterion.Main](../../../SurfaceGroupActions/WeightCriterion/Main.lean)
 
 ## Files here
 
@@ -54,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MainTheorems | 1 | [PoleOrders/Main](Main.lean) → [MainTheorems/AllIsomorphisms](../../MainTheorems/AllIsomorphisms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

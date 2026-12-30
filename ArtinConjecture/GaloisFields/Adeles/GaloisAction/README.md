@@ -16,11 +16,46 @@ One exit from this directory is [InfiniteAdeleMap](InfiniteAdeleMap.lean), impor
 
 [GaloisAction/InfiniteAdeleMap](InfiniteAdeleMap.lean) → [SignLemma/FromHypotheses](../../AutomorphicForms/SignLemma/FromHypotheses.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InfiniteAdeleMap.lean](InfiniteAdeleMap.lean#L59) at line 59
+## Statement of `gamEx_holds`
 
-~~~lean
-theorem gamEx_holds : ArtinGalois.HarmonicFormComparison.GamEx := by
-~~~
+In this directory, [GaloisAction.InfiniteAdeleMap](InfiniteAdeleMap.lean#L59) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `HarmonicFormComparison`.
+
+The conclusion is
+
+$$
+\mathsf{ArtinGalois} . \mathbf{N1} . \mathsf{GamEx}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gamEx_holds :
+    ArtinGalois.HarmonicFormComparison.GamEx
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompletionMaps"]
+    m1["InfiniteAdeleMap"]
+    m2["GaloisHeckeAction"]
+    m3["FromHypotheses"]
+    m4["AdeleCoordinate"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[HeckeCharacters.CompletionMaps](../HeckeCharacters/CompletionMaps.lean) · [GaloisAction.InfiniteAdeleMap](InfiniteAdeleMap.lean) · [CochainModel.GaloisHeckeAction](../../Statements/CochainModel/GaloisHeckeAction.lean) · [SignLemma.FromHypotheses](../../AutomorphicForms/SignLemma/FromHypotheses.lean) · [HarmonicForms.AdeleCoordinate](../../AutomorphicForms/HarmonicForms/AdeleCoordinate.lean)
 
 ## Files here
 
@@ -46,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AutomorphicForms | 2 | [GaloisAction/InfiniteAdeleMap](InfiniteAdeleMap.lean) → [SignLemma/FromHypotheses](../../AutomorphicForms/SignLemma/FromHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

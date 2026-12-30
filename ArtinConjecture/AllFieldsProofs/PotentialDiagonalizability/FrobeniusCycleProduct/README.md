@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [PotentialDiagona
 
 [FrobeniusCycleProduct/Main](Main.lean) → [Unbroken/FrobeniusComparison](../../RankInduction/PotentialDiagonalizability/Unbroken/FrobeniusComparison.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `M0_dec`
 
-~~~lean
-theorem left (C : ArtinAllFields.EF.Const p) (w : ℕ) (B : Base p) {E : PadicCoeffField p} [FiniteDimensional ℚ_[p] E] (ϖ : OE E)
-~~~
+In a related module on the import path, [PeriodRings.AinfCompleteness](../../../../Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/AinfCompleteness.lean#L1302) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ValueAtZeroDefs.lean](ValueAtZeroDefs.lean#L9) at line 9
+- $( y : \mathsf{M0} \thinspace p \thinspace A )$
 
-~~~lean
-abbrev tensorAinfValueAtZero (E : PadicCoeffField p) : IntegersTensorAinf E →ₐ[ℤ_[p]] IntegersTensorAinf E :=
-~~~
+The conclusion is
+
+$$
+\exists r \thinspace y^{\prime} , y = \mathsf{a0} \thinspace p \thinspace A \thinspace r + \mathsf{T0} \thinspace p \thinspace A \cdot y^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem M0_dec
+    (y : M0 p A) :
+    ∃ r y', y = a0 p A r + T0 p A * y'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AinfCompleteness"]
+    m1["ValueAtZero"]
+    m2["Defs"]
+    m3["Main"]
+    m4["TateTheorem"]
+    m5["TiltNorm"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m4 --> m0
+    m5 --> m0
+```
+
+[PeriodRings.AinfCompleteness](../../../../Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/AinfCompleteness.lean) · [FrobeniusCycleProduct.ValueAtZero](ValueAtZero.lean) · [FrobeniusCycleProduct.Defs](Defs.lean) · [FrobeniusCycleProduct.Main](Main.lean) · [PeriodRings.TateTheorem](../../../../Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/TateTheorem.lean) · [PeriodRings.TiltNorm](../../../../Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/TiltNorm.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CycleProductMinors | 2 | [FrobeniusCycleProduct/ValueAtZeroDefs](ValueAtZeroDefs.lean) → [CycleProductMinors/CycleReduction](../CycleProductMinors/CycleReduction.lean) |
 | CycleProductIntegrality | 1 | [FrobeniusCycleProduct/ValueAtZeroDefs](ValueAtZeroDefs.lean) → [CycleProductIntegrality/Main](../CycleProductIntegrality/Main.lean) |
 | RankInduction | 1 | [FrobeniusCycleProduct/Main](Main.lean) → [Unbroken/FrobeniusComparison](../../RankInduction/PotentialDiagonalizability/Unbroken/FrobeniusComparison.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

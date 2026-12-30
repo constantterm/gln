@@ -16,17 +16,48 @@ One exit from this directory is [Statement](Statement.lean), imported by [Absolu
 
 [SenOperatorFreeGroup/Statement](Statement.lean) → [PuncturedSurfaceWeights/Statement](../PuncturedSurfaceWeights/Statement.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L12) at line 12
+## Statement of `galoisTheoryStatement_holds_atEveryPrime`
 
-~~~lean
-def FreeProPGaloisHypothesesAtEveryPrime (H0 : Subgroup (padicInertiaSubgroup p)) (F : Type) [Group F] [TopologicalSpace F]
-~~~
+In this directory, [SenOperatorFreeGroup.Main](Main.lean#L19) gives the following theorem. Section variables and instances remain in scope.
 
-From [OperatorExistence/Main.lean](OperatorExistence/Main.lean#L12) at line 12
+Here $\mathbf{N1}$ denotes `GaloisTheoryStatementAtEveryPrime`.
 
-~~~lean
-theorem th_main_atEveryPrime : AbsoluteGrothendieck.SenOperatorFreeProP.TH_Cut_atEveryPrime p := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem galoisTheoryStatement_holds_atEveryPrime :
+    GaloisTheoryStatementAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConditionalTheorem"]
+    m1["AtEveryPrime.AbsoluteGrothendieck<br/>Conjecture.SenOperatorFreeGroup.Main"]
+    m2["Equivariance"]
+    m3["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.SenOperatorFreeGroup.Main"]
+    m4["Basic"]
+    m5["ClopenVanishing.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SenOperatorFreeGroup.ConditionalTheorem](ConditionalTheorem.lean) · [SenOperatorFreeGroup.Main](Main.lean) · [GaloisTransport.Equivariance](GaloisTransport/Equivariance.lean) · [SenOperatorFreeGroup.Main](../../../AbsoluteGrothendieckConjecture/SenOperatorFreeGroup/Main.lean) · [NonzeroUniformWeights.Basic](../ClosedSurfaceWeights/NonzeroUniformWeights/Basic.lean) · [ClopenVanishing.Main](../ClosedSurfaceWeights/ClopenVanishing/Main.lean)
 
 ## Subdirectories
 
@@ -73,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DeterminantFactorization | 1 | [SenOperatorFreeGroup/Statement](Statement.lean) → [WeightDecompositionBounds/TransferSum](../DeterminantFactorization/WeightDecompositionBounds/TransferSum.lean) |
 | GenusZeroAndOpenSubgroups | 1 | [OperatorExistence/FiniteDimension](OperatorExistence/FiniteDimension.lean) → [WeightOneMultiplicity/LowerBound](../GenusZeroAndOpenSubgroups/WeightOneMultiplicity/LowerBound.lean) |
 | ProPTrees | 1 | [SenOperatorFreeGroup/Statement](Statement.lean) → [VertexGroupAction/RetractSubgroups](../ProPTrees/VertexGroupAction/RetractSubgroups.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [BasedRings/AdjointPolynomial](BasedRings/Adjoin
 
 [BasedRings/AdjointPolynomial](BasedRings/AdjointPolynomial.lean) → [ArtinFamilies/InductionMatching](../GaloisRepresentations/ArtinFamilies/InductionMatching.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [BasedRings/AdjointPolynomial.lean](BasedRings/AdjointPolynomial.lean#L254) at line 254
+## Statement of `tower_succ_mul_succ`
 
-~~~lean
-theorem poly : CuspidalityInputs → AdmissibleTransfers → MOD → BasedRingDictionaryHolds → BasedRingBasicLemmas → TowerClebschGordanLaws → Core → SymM → AdjointTracePolynomial := by
-~~~
+In this subtree, [BasedRings.ClebschGordan](BasedRings/ClebschGordan.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BasedRings/IcosahedralPair.lean](BasedRings/IcosahedralPair.lean#L186) at line 186
+- $( h : B . \mathsf{Tow} \thinspace \pi \thinspace \omega \thinspace S )$
 
-~~~lean
-theorem icoPair : CuspidalityInputs → AdmissibleTransfers → MOD → BasedRingDictionaryHolds → BasedRingBasicLemmas → TowerClebschGordanLaws → Core → SymM → SymDec → IcoPair := by
-~~~
+- $( b : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\forall a , S \thinspace ( a + 1 ) \cdot S \thinspace ( b + 1 ) = S \thinspace ( a + b + 2 ) + \omega \cdot ( S \thinspace a \cdot S \thinspace b )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tower_succ_mul_succ
+    (h : B.Tow π ω S)
+    (b : ℕ) :
+    ∀ a, S (a + 1) * S (b + 1) = S (a + b + 2) + ω * (S a * S b)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BasedRings"]
+    m1["ClebschGordan"]
+    m2["GaloisConjugate"]
+    m3["Main"]
+    m4["Defs"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Cuspidality.BasedRings](../Statements/Cuspidality/BasedRings.lean) · [BasedRings.ClebschGordan](BasedRings/ClebschGordan.lean) · [BaseChangeCuspidality.GaloisConjugate](../AutomorphicForms/BaseChangeCuspidality/GaloisConjugate.lean) · [Cuspidality.Main](../AutomorphicForms/Cuspidality/Main.lean) · [Cuspidality.Defs](../AutomorphicForms/Cuspidality/Defs.lean)
 
 ## Subdirectories
 
@@ -52,5 +85,3 @@ theorem icoPair : CuspidalityInputs → AdmissibleTransfers → MOD → BasedRin
 | --- | ---: | --- |
 | AutomorphicForms | 8 | [BasedRings/ClebschGordan](BasedRings/ClebschGordan.lean) → [BaseChangeCuspidality/GaloisConjugate](../AutomorphicForms/BaseChangeCuspidality/GaloisConjugate.lean) |
 | GaloisRepresentations | 2 | [BasedRings/AdjointPolynomial](BasedRings/AdjointPolynomial.lean) → [ArtinFamilies/InductionMatching](../GaloisRepresentations/ArtinFamilies/InductionMatching.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [Limit](Limit.lean), imported by [Foundations/Ti
 
 [PatternTensors/Limit](Limit.lean) → [Tiling/Holders](../Holders.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Limit.lean](Limit.lean#L159) at line 159
+## Statement of `IsPatternTensor.exists_eq`
 
-~~~lean
-theorem tendsto_frameEnd_rank {𝒰 : Filter ℕ} (h𝒰 : 𝒰 ≤ atTop) {r : HeightedRankFunction _ _} (hr : IsRk F 𝒰 1 (signedFrameEnd n e) (signedFrameEnd n e) r)
-~~~
+In this directory, [PatternTensors.Basic](Basic.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Left.lean](Left.lean#L253) at line 253
+- $( h : \mathbf{N1} \thinspace a \thinspace \mu \thinspace \varphi )$
 
-~~~lean
-theorem ex_generalPencil_left [Nonempty (Regs n)] {δ : ℝ} (hδ : 0 < δ) (hz : ∀ k r, 0 ≤ z k r) (hx : ∀ i r, 0 ≤ x i r) :
-~~~
+- $\lbrace x \rbrace$
+
+- $( \mathsf{hx} : a . T \thinspace x \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `IsPatternTensor`.
+
+The conclusion is
+
+$$
+\exists s , x = \varphi \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsPatternTensor.exists_eq
+    (h : IsPatternTensor a μ φ)
+    {x}
+    (hx : a.T x ≠ 0) :
+    ∃ s, x = φ s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeightedTensorLaws"]
+    m1["Basic"]
+    m2["LabelTransfer"]
+    m3["Ends"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Tiling.WeightedTensorLaws](../WeightedTensorLaws.lean) · [PatternTensors.Basic](Basic.lean) · [PatternTensors.LabelTransfer](LabelTransfer.lean) · [PatternTensors.Ends](Ends.lean)
 
 ## Files here
 
@@ -58,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Holders.lean | 1 | [PatternTensors/Limit](Limit.lean) → [Tiling/Holders](../Holders.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

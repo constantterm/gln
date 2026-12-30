@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CurveMo
 
 [RationalEndomorphisms/Main](Main.lean) → [CurveModels/Part02](../../Assembly/CurveModels/Part02.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L127) at line 127
+## Statement of `val_def`
 
-~~~lean
-theorem _root_.PadicSections.G.LocalCurveModels.T0_of (hKE : GenericPointStatement₄) (hIz : PointMapFibreStatement) (hE2 : E2) (hE3 : E3) : T0 := by
-~~~
+In this directory, [RationalEndomorphisms.AdditiveAgreement](AdditiveAgreement.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AdditiveAgreement.lean](AdditiveAgreement.lean#L247) at line 247
+- $\lbrace f : L \rbrace$
 
-~~~lean
-theorem agree {G : Type} [AddCommGroup G] [Infinite G] (f g : G → G) (A : G →+ G) (c : G)
-~~~
+- $\lbrace c : K \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{Val} \thinspace Q \thinspace f \thinspace c \leftrightarrow Q . 1 . \mathsf{valuation} \thinspace ( f - \mathsf{algebraMap} \thinspace K \thinspace L \thinspace c ) \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem val_def
+    {f : L}
+    {c : K} :
+    Val Q f c ↔ Q.1.valuation (f - algebraMap K L c) < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OrderBound"]
+    m1["AdditiveAgreement"]
+    m2["Iterate"]
+    m3["RationalPointAddition"]
+    m4["PowerCoordinates"]
+    m5["Nonvanishing"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[SpecialFibreConductor.OrderBound](../../Curves/SpecialFibreConductor/OrderBound.lean) · [RationalEndomorphisms.AdditiveAgreement](AdditiveAgreement.lean) · [SupersingularFrobenius.Iterate](../SupersingularFrobenius/Iterate.lean) · [RationalEndomorphisms.RationalPointAddition](RationalPointAddition.lean) · [DualSystems.PowerCoordinates](../DualSystems/PowerCoordinates.lean) · [DualBases.Nonvanishing](../DualBases/Nonvanishing.lean)
 
 ## Files here
 
@@ -61,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [RationalEndomorphisms/Main](Main.lean) → [CurveModels/Part02](../../Assembly/CurveModels/Part02.lean) |
 | DualSystems | 1 | [RationalEndomorphisms/AdditiveAgreement](AdditiveAgreement.lean) → [DualSystems/PowerCoordinates](../DualSystems/PowerCoordinates.lean) |
 | EndomorphismBaseChange | 1 | [RationalEndomorphisms/Main](Main.lean) → [EndomorphismBaseChange/PointHomomorphism](../EndomorphismBaseChange/PointHomomorphism.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

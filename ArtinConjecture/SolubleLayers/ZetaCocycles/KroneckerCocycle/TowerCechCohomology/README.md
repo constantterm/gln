@@ -16,17 +16,48 @@ One exit from this directory is [LevelCochains](LevelCochains.lean), imported by
 
 [TowerCechCohomology/LevelCochains](LevelCochains.lean) → [ResidueDiscCovers/PairingSemilocalRing](../ResidueDiscCovers/PairingSemilocalRing.lean) → … 16 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LevelCochains.lean](LevelCochains.lean#L173) at line 173
+## Statement of `IsLevelChart.add_mem`
 
-~~~lean
-theorem bEx_of_one (hS : ∀ s (a : ℂ_[p]), ∀ F ∈ S s, a • F ∈ S s) (h0 : ∀ s, 0 ∈ S s)
-~~~
+In this directory, [TowerCechCohomology.FourierDecomposition](FourierDecomposition.lean#L67) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TubeDescent.lean](TubeDescent.lean#L164) at line 164
+- $( h : \mathsf{IsLevelChart} \thinspace L \thinspace g \thinspace \tau \thinspace U )$
 
-~~~lean
-theorem _root_.ArtinSoluble.Z.K.CMTypeData.exactAt_affine {U₀ : Set (n → Af k)} {U : I → Set (n → Af k)} (hR : R = Witt p ∨ R = ⊤) (h₀ : X.IsTube U₀)
-~~~
+- $( l : \mathsf{Lev} \thinspace L \thinspace B )$
+
+The conclusion is
+
+$$
+\forall x \in U , \forall b \in B , x + b \in U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsLevelChart.add_mem
+    (h : IsLevelChart L g τ U)
+    (l : Lev L B) :
+    ∀ x ∈ U, ∀ b ∈ B, x + b ∈ U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LevelCochains"]
+    m1["FourierDecomposition"]
+    m2["ChartNorm"]
+    m3["Acyclicity"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[TowerCechCohomology.LevelCochains](LevelCochains.lean) · [TowerCechCohomology.FourierDecomposition](FourierDecomposition.lean) · [TowerCechCohomology.ChartNorm](ChartNorm.lean) · [TowerCechCohomology.Acyclicity](Acyclicity.lean)
 
 ## Files here
 
@@ -63,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PadicKroneckerClass | 1 | [TowerCechCohomology/TubeDescent](TubeDescent.lean) → [PadicKroneckerClass/Refinement](../PadicKroneckerClass/Refinement.lean) |
 | ResidueDiscCovers | 1 | [TowerCechCohomology/LevelCochains](LevelCochains.lean) → [ResidueDiscCovers/PairingSemilocalRing](../ResidueDiscCovers/PairingSemilocalRing.lean) |
 | TowerCechCohomology.lean | 1 | [TowerCechCohomology/Acyclicity](Acyclicity.lean) → [KroneckerCocycle/TowerCechCohomology](../TowerCechCohomology.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,62 @@ One exit from this directory is [MultiplicativeIntegrals](MultiplicativeIntegral
 
 [ThetaFace/MultiplicativeIntegrals](MultiplicativeIntegrals.lean) → [Operators/Theta](../../../AllFields/EveryField/Operators/Theta.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MultiplicativeIntegrals.lean](MultiplicativeIntegrals.lean#L43) at line 43
+## Statement of `isUnit_integ_of_mul`
 
-~~~lean
-theorem integ_units_smul {Y Y' R : Type} [TopologicalSpace Y'] [CommRing R] {μ : Set Y → R} {μ' : Set Y' → R} {σ : Y → Y'} (u : ℤˣ)
-~~~
+In this directory, [ThetaFace.MultiplicativeIntegrals](MultiplicativeIntegrals.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace \kappa : \mathsf{Set} \thinspace Z \to B \rbrace$
+
+- $( h \kappa : \mathsf{IsUnitDist} \thinspace \kappa )$
+
+- $\lbrace \chi : Z \to B \rbrace$
+
+- $( \mathsf{sm} : \mathbf{N1} \thinspace \chi )$
+
+- $( \mathsf{one} : \chi \thinspace 1 = 1 )$
+
+- $( \mathsf{mul} : \forall z \thinspace w , \chi \thinspace ( z \cdot w ) = \chi \thinspace z \cdot \chi \thinspace w )$
+
+Here $\mathbf{N1}$ denotes `IsLocallyConstant`.
+
+The conclusion is
+
+$$
+\mathsf{IsUnit} \thinspace ( \mathsf{integ} \thinspace \kappa \thinspace \chi )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isUnit_integ_of_mul
+    {κ : Set Z → B}
+    (hκ : IsUnitDist κ)
+    {χ : Z → B}
+    (sm : IsLocallyConstant χ)
+    (one : χ 1 = 1)
+    (mul : ∀ z w, χ (z * w) = χ z * χ w) :
+    IsUnit (integ κ χ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdicIntegral"]
+    m1["MultiplicativeIntegrals"]
+    m2["Operators.Theta"]
+    m3["MainConjecture.Theta"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[LocalMeasure.AdicIntegral](../../../AllFields/EveryField/Operators/LocalMeasure/AdicIntegral.lean) · [ThetaFace.MultiplicativeIntegrals](MultiplicativeIntegrals.lean) · [Operators.Theta](../../../AllFields/EveryField/Operators/Theta.lean) · [MainConjecture.Theta](../../../AllFields/EveryField/MainConjecture/Theta.lean)
 
 ## Files here
 
@@ -45,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [ThetaFace/MultiplicativeIntegrals](MultiplicativeIntegrals.lean) → [Operators/Theta](../../../AllFields/EveryField/Operators/Theta.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

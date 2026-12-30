@@ -16,17 +16,55 @@ One exit from this directory is [BoundedFamilies](BoundedFamilies.lean), importe
 
 [LimitsOfForms/BoundedFamilies](BoundedFamilies.lean) → [SplitForms/Main](../SplitForms/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BoundedFamilies.lean](BoundedFamilies.lean#L9) at line 9
+## Statement of `lm_bi_supp`
 
-~~~lean
-theorem cpt_main : BoundedFamilyUltralimitExists p := by
-~~~
+In this directory, [LimitsOfForms.UltrafilterLimits](UltrafilterLimits.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L9) at line 9
+- $\lbrace n \thinspace \delta : \mathbb{N} \rbrace$
 
-~~~lean
-theorem lim_main : LimitProperties p := by
-~~~
+- $\lbrace P : \mathbf{N1} \thinspace p \thinspace n \rbrace$
+
+$$
+( h : \mathbf{N2}_{2} \thinspace p \thinspace \delta \thinspace P )
+$$
+
+Here $\mathbf{N1}$ denotes `BigradedPolynomial`, $\mathbf{N2}$ denotes `IsBihomogeneous`, $\mathbf{N3}$ denotes `boundedExponentFinset`.
+
+The conclusion is
+
+$$
+P . \mathsf{support} \subseteq \mathbf{N3} \thinspace n \thinspace \delta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lm_bi_supp
+    {n δ : ℕ}
+    {P : BigradedPolynomial p n}
+    (h : IsBihomogeneous₂ p δ P) :
+    P.support ⊆ boundedExponentFinset n δ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LimitStatements"]
+    m1["UltrafilterLimits"]
+    m2["Basic"]
+    m3["RootBounds"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[TowersAndLogarithmicForms.LimitStatements](../LimitStatements.lean) · [LimitsOfForms.UltrafilterLimits](UltrafilterLimits.lean) · [SplitForms.Basic](../SplitForms/Basic.lean) · [LimitsOfForms.RootBounds](RootBounds.lean)
 
 ## Files here
 
@@ -60,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SplitForms | 2 | [LimitsOfForms/BoundedFamilies](BoundedFamilies.lean) → [SplitForms/Main](../SplitForms/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

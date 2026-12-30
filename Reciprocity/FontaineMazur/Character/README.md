@@ -16,17 +16,52 @@ One exit from this directory is [Pole/PoleOrderImplication](Pole/PoleOrderImplic
 
 [Pole/PoleOrderImplication](Pole/PoleOrderImplication.lean) → [Definitions/ChosenObjects](../../../Results/Clauses/Statements/Definitions/ChosenObjects.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Pole/PoleOrderImplication.lean](Pole/PoleOrderImplication.lean#L23) at line 23
+## Statement of `unramified_of_mem`
 
-~~~lean
-theorem RiemannHypothesisWithOrderOfPole.forPureRepresentations (h : RiemannHypothesisWithOrderOfPole) :
-~~~
+In this directory, [Character.Galois](Galois.lean#L78) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L47) at line 47
+- $( h : \mathsf{IsPureTrace} \thinspace \mathsf{bad} \thinspace H \thinspace w \thinspace \tau )$
 
-~~~lean
-theorem riemannHypothesisForPureRepresentations : RiemannHypothesisForPureRepresentations :=
-~~~
+- $( \mathsf{mem} : \tau^{\prime} \in \mathsf{translates} \thinspace \tau )$
+
+The conclusion is
+
+$$
+\forall \sigma \in \mathsf{inertiaOutside} \thinspace \Omega \thinspace \mathsf{bad} , \forall g , \tau^{\prime} \thinspace ( g \cdot \sigma ) = \tau^{\prime} \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unramified_of_mem
+    (h : IsPureTrace bad H w τ)
+    (mem : τ' ∈ translates τ) :
+    ∀ σ ∈ inertiaOutside Ω bad, ∀ g, τ' (g * σ) = τ' g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Inertia"]
+    m1["Galois"]
+    m2["Eigenvalues"]
+    m3["Cyclotomic"]
+    m4["DigitBase"]
+    m5["TateMultiplicity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Galois.Inertia](Galois/Inertia.lean) · [Character.Galois](Galois.lean) · [Galois.Eigenvalues](Galois/Eigenvalues.lean) · [Galois.Cyclotomic](../Traces/Galois/Cyclotomic.lean) · [Lattice.DigitBase](Lattice/DigitBase.lean) · [Pole.TateMultiplicity](Pole/TateMultiplicity.lean)
 
 ## Subdirectories
 
@@ -82,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FineMarks | 7 | [Character/Galois](Galois.lean) → [Mark/WeilPolynomials](../FineMarks/Mark/WeilPolynomials.lean) |
 | SatoTate | 6 | [Character/Means](Means.lean) → [SatoTate/Arithmetic](../SatoTate/Arithmetic.lean) |
 | AllWeights | 5 | [Character/Reduction](Reduction.lean) → [JannsenWeightMonodromy/PurityAlongEmbedding](../../AllWeights/PadicHodgeTheory/JannsenWeightMonodromy/PurityAlongEmbedding.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

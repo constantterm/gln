@@ -16,17 +16,55 @@ One exit from this directory is [ArtinDedekind](ArtinDedekind.lean), imported by
 
 [MainTheorems/ArtinDedekind](ArtinDedekind.lean) → [EveryField/Statement](../../../AllFields/EveryField/Statement.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ArtinDedekind.lean](ArtinDedekind.lean#L9) at line 9
+## Statement of `spectralNorm_le_one_of_isIntegral₂`
 
-~~~lean
-def ArtinAll : Prop := ∀ (F L : Type) [Field F] [NumberField F] [Field L] [Algebra F L] [IsGalois F L]
-~~~
+In a related module on the import path, [MainTheorems.AlgebraicClosurePlaces](../../Assembly/MainTheorems/AlgebraicClosurePlaces.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SmoothInfinitesimalParameter.lean](SmoothInfinitesimalParameter.lean#L11) at line 11
+- $\lbrace x : \mathsf{LF} \rbrace$
 
-~~~lean
-def InfPar' : Prop := ∀ (F : Type) [Field F] [NumberField F] (n : ℕ) (φ : RamanujanSelberg.G F n → ℂ), RamanujanSelberg.IsCuspForm φ → Sph φ →
-~~~
+- $\lbrace a : x . \mathsf{Kb} \rbrace$
+
+- $( h : \mathsf{IsIntegral} \thinspace \mathbb{Z} \thinspace a )$
+
+The conclusion is
+
+$$
+\mathsf{spectralNorm} \thinspace x . K \thinspace x . \mathsf{Kb} \thinspace a \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem spectralNorm_le_one_of_isIntegral₂
+    {x : LF}
+    {a : x.Kb}
+    (h : IsIntegral ℤ a) :
+    spectralNorm x.K x.Kb a ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MainTheorems.<br/>Implications"]
+    m1["AlgebraicClosurePlaces"]
+    m2["ExactReciprocity"]
+    m3["Consistency"]
+    m4["PrimeRankDefs"]
+    m5["BaseChange.Implications"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[MainTheorems.Implications](Implications.lean) · [MainTheorems.AlgebraicClosurePlaces](../../Assembly/MainTheorems/AlgebraicClosurePlaces.lean) · [MainTheorems.ExactReciprocity](ExactReciprocity.lean) · [AutomorphicRepresentations.Consistency](../../../../Functoriality/Statements/Statements/AutomorphicRepresentations/Consistency.lean) · [Towers.PrimeRankDefs](../../AutomorphicForms/Towers/PrimeRankDefs.lean) · [BaseChange.Implications](../BaseChange/Implications.lean)
 
 ## Files here
 
@@ -64,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BaseChange | 4 | [MainTheorems/ExactReciprocity](ExactReciprocity.lean) → [BaseChange/ParameterComparison](../BaseChange/ParameterComparison.lean) |
 | SolubleLayers | 4 | [MainTheorems/ArtinDedekind](ArtinDedekind.lean) → [Layers/Statement](../../../SolubleLayers/Main/Layers/Statement.lean) |
 | AutomorphicForms | 3 | [MainTheorems/SmoothInfinitesimalParameter](SmoothInfinitesimalParameter.lean) → [InfinitesimalCharacter/RankZero](../../AutomorphicForms/InfinitesimalCharacter/RankZero.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

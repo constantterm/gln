@@ -16,17 +16,55 @@ One exit from this directory is [IsobaricArithmeticPoint](IsobaricArithmeticPoin
 
 [OccurringSystems/IsobaricArithmeticPoint](IsobaricArithmeticPoint.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IsobaricArithmeticPoint.lean](IsobaricArithmeticPoint.lean#L3) at line 3
+## Statement of `exists_esymm`
 
-~~~lean
-theorem ArtinGalois.Fam.h9_iso_N2_holds : ArtinGalois.Fam.H9_iso_N2 := by
-~~~
+In this directory, [OccurringSystems.SatakeParametersOfPoint](SatakeParametersOfPoint.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IsobaricLevelZero.lean](IsobaricLevelZero.lean#L8) at line 8
+- $( N : \mathbb{N} )$
 
-~~~lean
-theorem ArtinGalois.Fam.isobaric_levelZero_holds : ArtinGalois.Fam.LevelZeroIsobaricReduction := by
-~~~
+- $( e : \mathbb{N} \to \mathbb{C} )$
+
+- $( \mathsf{he} : e \thinspace 0 = 1 )$
+
+The conclusion is
+
+$$
+\exists a : \mathsf{Multiset} \thinspace \mathbb{C} , a . \mathsf{card} = N \land \forall j \le N , a . \mathsf{esymm} \thinspace j = e \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_esymm
+    (N : ℕ)
+    (e : ℕ → ℂ)
+    (he : e 0 = 1) :
+    ∃ a : Multiset ℂ, a.card = N ∧ ∀ j ≤ N, a.esymm j = e j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SystemAtLevelZero"]
+    m1["SatakeParametersOfPoint"]
+    m2["NonAbelianNotEisenstein"]
+    m3["Main"]
+    m4["IsobaricArithmeticPoint"]
+    m5["HeckeRootPowers"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[OccurringSystems.SystemAtLevelZero](SystemAtLevelZero.lean) · [OccurringSystems.SatakeParametersOfPoint](SatakeParametersOfPoint.lean) · [EisensteinPoints.NonAbelianNotEisenstein](../EisensteinPoints/NonAbelianNotEisenstein.lean) · [CoefficientRings.Main](../../LocalFields/CoefficientRings/Main.lean) · [OccurringSystems.IsobaricArithmeticPoint](IsobaricArithmeticPoint.lean) · [CyclicTwist.HeckeRootPowers](../CyclicTwist/HeckeRootPowers.lean)
 
 ## Files here
 
@@ -67,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CyclicTwist | 2 | [OccurringSystems/ParameterUniqueness](ParameterUniqueness.lean) → [CyclicTwist/CuspidalSystem](../CyclicTwist/CuspidalSystem.lean) |
 | OrdinaryDescent | 2 | [OccurringSystems/FiniteOrderExponents](FiniteOrderExponents.lean) → [OrdinaryDescent/Main](../OrdinaryDescent/Main.lean) |
 | Approximants | 1 | [OccurringSystems/FiniteOrderExponents](FiniteOrderExponents.lean) → [Approximants/LevelForms](../Approximants/LevelForms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [CupProduct](CupProduct.lean), imported by [Line
 
 [LocalCohomology/CupProduct](CupProduct.lean) → [Crystalline/LocalCohomology](../LocalCohomology.lean) → … 15 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CupProduct.lean](CupProduct.lean#L242) at line 242
+## Statement of `rel_eq_zero`
 
-~~~lean
-theorem coll (h : S.Special i χ₀) : Nonempty (S.Coll i P) := (coll' P h).nonempty
-~~~
+In this directory, [LocalCohomology.FoxCharacter](FoxCharacter.lean#L75) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basis.lean](Basis.lean#L123) at line 123
+- $( h : \mathsf{IsChar} \thinspace p \thinspace \alpha )$
 
-~~~lean
-theorem basis (h : χ₀ ∈ S.clean) {b : S.β} (k : ∃ g, χ₀ (S.π b.1 g) * S.ψ₀ b g ≠ S.eps (S.π b.1 g)) : Nonempty (S.Basis b χ₀) := by
-~~~
+The conclusion is
+
+$$
+D . \mathsf{rel} \thinspace \alpha = 0 \leftrightarrow \alpha = \varepsilon
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rel_eq_zero
+    (h : IsChar p α) :
+    D.rel α = 0 ↔ α = ε
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FoxCalculus"]
+    m1["FoxCharacter"]
+    m2["Basis"]
+    m3["CupProduct"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[LocalCohomology.FoxCalculus](FoxCalculus.lean) · [LocalCohomology.FoxCharacter](FoxCharacter.lean) · [LocalCohomology.Basis](Basis.lean) · [LocalCohomology.CupProduct](CupProduct.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Blocks | 1 | [LocalCohomology/Basis](Basis.lean) → [Blocks/RegularSections](../Blocks/RegularSections.lean) |
 | LocalCohomology.lean | 1 | [LocalCohomology/CupProduct](CupProduct.lean) → [Crystalline/LocalCohomology](../LocalCohomology.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

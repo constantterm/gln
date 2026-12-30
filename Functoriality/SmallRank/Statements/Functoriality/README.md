@@ -16,17 +16,49 @@ One exit from this directory is [ArtinAutomorphy](ArtinAutomorphy.lean), importe
 
 [Functoriality/ArtinAutomorphy](ArtinAutomorphy.lean) → [CuspForms/Main](../../Assembly/CuspForms/Main.lean) → [Conclusions/Automorphy](../../../../Reciprocity/FontaineMazur/Conclusions/Automorphy.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ArtinAutomorphy.lean](ArtinAutomorphy.lean#L1352) at line 1352
+## Statement of `tn_add_left₂`
 
-~~~lean
-theorem artinAutomorphy_holds (I : In) : AutomorphicRepresentationsGL.C5 :=
-~~~
+In this directory, [Functoriality.ArtinAutomorphy](ArtinAutomorphy.lean#L752) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MainTheorems.lean](MainTheorems.lean#L7) at line 7
+- $( a \thinspace b \thinspace c : M )$
 
-~~~lean
-structure Fam (k : Fld) [NumberField k] where
-~~~
+The conclusion is
+
+$$
+\mathsf{tn} \thinspace ( a + b ) \thinspace c = \mathsf{tn} \thinspace a \thinspace c + \mathsf{tn} \thinspace b \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma tn_add_left₂
+    (a b c : M) :
+    tn (a + b) c = tn a c + tn b c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MainTheorems"]
+    m1["ArtinAutomorphy"]
+    m2["ParameterAlgebra"]
+    m3["Statement"]
+    m4["Main"]
+    m5["InductionAndRestriction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Functoriality.MainTheorems](MainTheorems.lean) · [Functoriality.ArtinAutomorphy](ArtinAutomorphy.lean) · [SymmetricPowerDeduction.ParameterAlgebra](../../AutomorphicForms/SymmetricPowerDeduction/ParameterAlgebra.lean) · [WeilDeligne.Statement](../../GaloisRepresentations/WeilDeligne/Statement.lean) · [CuspForms.Main](../../Assembly/CuspForms/Main.lean) · [LocalLanglands.InductionAndRestriction](../../../../Reciprocity/RegularWeight/PadicGroups/LocalLanglands/InductionAndRestriction.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Statements | 8 | [Functoriality/MainTheorems](MainTheorems.lean) → [LocalGlobal/SymmetricPowerTwists](../../../Statements/Assembly/LocalGlobal/SymmetricPowerTwists.lean) |
 | LFunctions | 4 | [Functoriality/MainTheorems](MainTheorems.lean) → [ArtinConjecture/FiniteGroupAveraging](../../LFunctions/ArtinConjecture/FiniteGroupAveraging.lean) |
 | Results | 3 | [Functoriality/ArtinAutomorphy](ArtinAutomorphy.lean) → [LanglandsParameters/SpecialRepresentation](../../../../Results/Clauses/AutomorphicForms/LanglandsParameters/SpecialRepresentation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

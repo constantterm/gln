@@ -16,17 +16,45 @@ One exit from this directory is [TripleProduct](TripleProduct.lean), imported by
 
 [SelmerMatrices/TripleProduct](TripleProduct.lean) → [GaloisPoints/DiamondRationalFunction](../DiamondRationalFunction.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TripleProduct.lean](TripleProduct.lean#L133) at line 133
+## Statement of `elim_zero`
 
-~~~lean
-theorem pull {F' : Fld E} {S' : F'.Lev} (γ : 𝔾 p) (hγ : ∀ x ∈ F'.G, γ * x * γ⁻¹ ∈ F.G) (π : F'.G →* F.G)
-~~~
+In this directory, [SelmerMatrices.MatrixEquivalence](MatrixEquivalence.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Kummer.lean](Kummer.lean#L159) at line 159
+- $\lbrace x \thinspace y : n \to k \rbrace$
 
-~~~lean
-theorem lifts_triple (fk : IsField k) : (∃ x', B.map d *ᵥ x = mvec B x') ↔ ∀ c s' e, IsArrow A S (ρ.base k).dual c s' true →
-~~~
+The conclusion is
+
+$$
+\mathsf{Sum} . \mathsf{elim} \thinspace x \thinspace y = 0 \leftrightarrow x = 0 \land y = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem elim_zero
+    {x y : n → k} :
+    Sum.elim x y = 0 ↔ x = 0 ∧ y = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MatrixEquivalence"]
+    m1["Versality"]
+    m2["LiftingCriterion"]
+    m3["GenericRank"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[SelmerMatrices.MatrixEquivalence](MatrixEquivalence.lean) · [SelmerMatrices.Versality](Versality.lean) · [SelmerMatrices.LiftingCriterion](LiftingCriterion.lean) · [SelmerCorank.GenericRank](../../EveryField/RankInduction/Purity/SelmerCorank/GenericRank.lean)
 
 ## Files here
 
@@ -65,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EisensteinDivisor | 2 | [SelmerMatrices/DualNumbers](DualNumbers.lean) → [Filling/LinkSmoothPoint](../../EisensteinDivisor/Ladder/Filling/LinkSmoothPoint.lean) |
 | EveryField | 2 | [SelmerMatrices/MatrixEquivalence](MatrixEquivalence.lean) → [SelmerCorank/GenericRank](../../EveryField/RankInduction/Purity/SelmerCorank/GenericRank.lean) |
 | DiamondRationalFunction.lean | 1 | [SelmerMatrices/TripleProduct](TripleProduct.lean) → [GaloisPoints/DiamondRationalFunction](../DiamondRationalFunction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

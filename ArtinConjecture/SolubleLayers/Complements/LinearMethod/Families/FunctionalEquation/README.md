@@ -16,17 +16,61 @@ One exit from this directory is [CrossRelation](CrossRelation.lean), imported by
 
 [FunctionalEquation/CrossRelation](CrossRelation.lean) → [Families/ThetaInvolution](../ThetaInvolution.lean) → … 15 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [CrossRelation.lean](CrossRelation.lean#L49) at line 49
+## Statement of `gamma_eq`
 
-~~~lean
-theorem cross (hX : AllLims W X) (hc : X.Polarised c) (h₀ : c ∉ B.E₀) (hS : ∀ w, c • w ∈ S ↔ w ∈ T) (le : X.S₀ ⊆ S) (fx : IsFix ν)
-~~~
+In this directory, [FunctionalEquation.RootNumber](RootNumber.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RootNumber.lean](RootNumber.lean#L121) at line 121
+- $( \mathsf{tc} : \mathsf{ArtinGalois} . Z . \mathbf{N1} \thinspace \pi )$
 
-~~~lean
-theorem exists_root (hχ : HasWt B (grp K) χ k) (T : Set QPlace) : ∃ g ∈ grp K, ∀ (π : Form) ξ ν r r', π.G = grp K → π.G ≤ B.E →
-~~~
+- $\lbrace b \thinspace z \rbrace$
+
+- $( \mathsf{hb} : b \in \mathbf{N2} \thinspace w )$
+
+- $( \mathsf{ne} : z \ne 1 )$
+
+- $( e : \forall i , \mu \thinspace i \thinspace b = z )$
+
+Here $\mathbf{N1}$ denotes `IsOverTotallyComplexField`, $\mathbf{N2}$ denotes `CompletionUnits`.
+
+The conclusion is
+
+$$
+\pi . \mathsf{gamma} \thinspace w = \mathsf{epsF} \thinspace \pi \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gamma_eq
+    (tc : ArtinGalois.Z.IsOverTotallyComplexField π)
+    {b z}
+    (hb : b ∈ CompletionUnits w)
+    (ne : z ≠ 1)
+    (e : ∀ i, μ i b = z) :
+    π.gamma w = epsF π w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalExactness"]
+    m1["Functional<br/>Equation.RootNumber"]
+    m2["EpsilonFactorTwist"]
+    m3["Dual"]
+    m4["Sign.RootNumber"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Assembly.LocalExactness](../../Assembly/LocalExactness.lean) · [FunctionalEquation.RootNumber](RootNumber.lean) · [FunctionalEquation.EpsilonFactorTwist](../../../../LinearMethod/Families/FunctionalEquation/EpsilonFactorTwist.lean) · [FunctionalEquation.Dual](Dual.lean) · [Sign.RootNumber](../Sign/RootNumber.lean)
 
 ## Files here
 
@@ -61,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Sign | 1 | [FunctionalEquation/RootNumber](RootNumber.lean) → [Sign/RootNumber](../Sign/RootNumber.lean) |
 | ThetaInvolution.lean | 1 | [FunctionalEquation/CrossRelation](CrossRelation.lean) → [Families/ThetaInvolution](../ThetaInvolution.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

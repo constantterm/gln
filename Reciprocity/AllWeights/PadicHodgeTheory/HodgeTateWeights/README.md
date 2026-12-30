@@ -16,17 +16,47 @@ One exit from this directory is [PeriodSheafCohomology](PeriodSheafCohomology.le
 
 [HodgeTateWeights/PeriodSheafCohomology](PeriodSheafCohomology.lean) → [DeRhamComparison/LatticeWeights](../DeRhamComparison/LatticeWeights.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PeriodSheafCohomology.lean](PeriodSheafCohomology.lean#L16) at line 16
+## Statement of `cls_surj`
 
-~~~lean
-theorem IsModel.hasWeights {d N : ℕ} {X : Scheme.{0}} {f : X ⟶ Spec (.of ℤ_[p])} (h : IsModel d N f) (k i : ℕ) :
-~~~
+In this directory, [HodgeTateWeights.SpectralSequencePages](SpectralSequencePages.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SenFontaineTheory.lean](SenFontaineTheory.lean#L186) at line 186
+- $( y : ( M . \mathsf{sq} \thinspace Z \thinspace B \thinspace \mathsf{hZ} \thinspace \mathsf{hB} ) . X )$
 
-~~~lean
-theorem deRham_of_kills {ρ : PadicAbsoluteGaloisGroup₃ p →* Matrix d d ℤ_[p]} (cont : Continuous ρ) {i : ℕ} (h : ∀ k : ℕ, Kills ρ (Finset.Ico (-i : ℤ) k) k) :
-~~~
+The conclusion is
+
+$$
+\exists x \thinspace h , \mathsf{cls} \thinspace x \thinspace h = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cls_surj
+    (y : (M.sq Z B hZ hB).X) :
+    ∃ x h, cls x h = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KernelCokernelTwist"]
+    m1["SpectralSequencePages"]
+    m2["SpectralSequence"]
+    m3["Decalage"]
+    m4["FiniteEtaleTwist"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[TateSenTheory.KernelCokernelTwist](../TateSenTheory/KernelCokernelTwist.lean) · [HodgeTateWeights.SpectralSequencePages](SpectralSequencePages.lean) · [HodgeTateWeights.SpectralSequence](SpectralSequence.lean) · [CohomologyWithOperators.Decalage](../../HomologicalAlgebra/CohomologyWithOperators/Decalage.lean) · [Normalisation.FiniteEtaleTwist](../../RigidGeometry/Normalisation/FiniteEtaleTwist.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DeRhamComparison | 3 | [HodgeTateWeights/PeriodSheafCohomology](PeriodSheafCohomology.lean) → [DeRhamComparison/LatticeWeights](../DeRhamComparison/LatticeWeights.lean) |
 | PeriodSheaf | 1 | [HodgeTateWeights/TwistDefs](TwistDefs.lean) → [PeriodSheaf/SiteCoefficients](../PeriodSheaf/SiteCoefficients.lean) |
 | Results | 1 | [HodgeTateWeights/PeriodSheafCohomology](PeriodSheafCohomology.lean) → [DeRham/PeriodSheafDefs](../../../../Results/AllFields/DeRham/PeriodSheafDefs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

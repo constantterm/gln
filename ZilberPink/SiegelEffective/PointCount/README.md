@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [ZilberPink/Siege
 
 [PointCount/Main](Main.lean) → [SiegelEffective/EffectiveBound](../EffectiveBound.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L23) at line 23
+## Statement of `cs`
 
-~~~lean
-theorem cnt_holds : PointCountBound :=
-~~~
+In this directory, [PointCount.CurveSelectionWeierstrass](CurveSelectionWeierstrass.lean#L168) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Count.lean](Count.lean#L15) at line 15
+- $( \mathsf{wd} : \mathbf{N1} )$
 
-~~~lean
-theorem cnt_of (wca : ComplexFunctionCalculus) (cw : ModularEffective.EffectivePointCount) (m0c : M0c) (j3 : J3) : PointCountBound := by
-~~~
+- $( \kappa : \mathsf{Type} )$
+
+- $[ \mathsf{Fintype} \thinspace \kappa ]$
+
+Here $\mathbf{N1}$ denotes `WeierstrassDivisionConvergent`, $\mathbf{N2}$ denotes `AnalyticCurveSelection`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace ( \kappa \to \mathbb{C} ) \thinspace U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cs
+    (wd : WeierstrassDivisionConvergent)
+    (κ : Type)
+    [Fintype κ] :
+    AnalyticCurveSelection (κ → ℂ) U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NewtonPuiseux"]
+    m1["CurveSelection<br/>Weierstrass"]
+    m2["CurveSelection"]
+    m3["ArcGerms"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[PointCount.NewtonPuiseux](NewtonPuiseux.lean) · [PointCount.CurveSelectionWeierstrass](CurveSelectionWeierstrass.lean) · [PointCount.CurveSelection](CurveSelection.lean) · [PointCount.ArcGerms](ArcGerms.lean)
 
 ## Files here
 
@@ -62,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EffectiveBound.lean | 1 | [PointCount/Main](Main.lean) → [SiegelEffective/EffectiveBound](../EffectiveBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

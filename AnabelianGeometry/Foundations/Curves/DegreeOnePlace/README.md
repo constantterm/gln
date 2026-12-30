@@ -16,17 +16,68 @@ One exit from this directory is [Table](Table.lean), imported by [Curves/GoodRed
 
 [DegreeOnePlace/Table](Table.lean) → [GoodReductionSpreading/SinglePoleFunctions](../GoodReductionSpreading/SinglePoleFunctions.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Table.lean](Table.lean#L14) at line 14
+## Statement of `exists_single_pole_of_deg_one`
 
-~~~lean
-theorem nonempty_table_of_place_deg_one {L FL : Type} [Field L] [CharZero L] [Field FL] [Algebra L FL]
-~~~
+In this directory, [DegreeOnePlace.SinglePole](SinglePole.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SinglePole.lean](SinglePole.lean#L13) at line 13
+- $\lbrace L \thinspace \mathsf{FL} : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem exists_single_pole_of_deg_one {L FL : Type} [Field L] [CharZero L] [Field FL] [Algebra L FL]
-~~~
+- $[ \mathsf{Field} \thinspace L ]$
+
+- $[ \mathsf{CharZero} \thinspace L ]$
+
+- $[ \mathsf{Field} \thinspace \mathsf{FL} ]$
+
+- $[ \mathsf{Algebra} \thinspace L \thinspace \mathsf{FL} ]$
+
+- $( \mathsf{hF} : \mathsf{IsFunField} \thinspace L \thinspace \mathsf{FL} )$
+
+- $( P : \mathsf{HPlace} \thinspace L \thinspace \mathsf{FL} )$
+
+- $( \mathsf{hP} : P . \mathsf{deg} = 1 )$
+
+The conclusion is
+
+$$
+\exists x : \mathsf{FL} , ( \forall V : \mathsf{HPlace} \thinspace L \thinspace \mathsf{FL} , V \ne P \to x \in V . 1 ) \land x \notin P . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_single_pole_of_deg_one
+    {L FL : Type}
+    [Field L]
+    [CharZero L]
+    [Field FL]
+    [Algebra L FL]
+    (hF : IsFunField L FL)
+    (P : HPlace L FL)
+    (hP : P.deg = 1) :
+    ∃ x : FL, (∀ V : HPlace L FL, V ≠ P → x ∈ V.1) ∧ x ∉ P.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RegularFunctionsConstant"]
+    m1["SinglePole"]
+    m2["SinglePoleFunction"]
+    m3["ResidueFieldFinite"]
+    m4["Table"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PoleOrders.RegularFunctionsConstant](../Curves/PoleOrders/RegularFunctionsConstant.lean) · [DegreeOnePlace.SinglePole](SinglePole.lean) · [PoleOrders.SinglePoleFunction](../Curves/PoleOrders/SinglePoleFunction.lean) · [DiscretePlaces.ResidueFieldFinite](../Valuations/DiscretePlaces/ResidueFieldFinite.lean) · [DegreeOnePlace.Table](Table.lean)
 
 ## Files here
 
@@ -55,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GoodReductionSpreading | 1 | [DegreeOnePlace/Table](Table.lean) → [GoodReductionSpreading/SinglePoleFunctions](../GoodReductionSpreading/SinglePoleFunctions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

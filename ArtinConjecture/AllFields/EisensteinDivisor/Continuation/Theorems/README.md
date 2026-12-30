@@ -16,17 +16,49 @@ One exit from this directory is [SheetDefs](SheetDefs.lean), imported by [AllFie
 
 [Theorems/SheetDefs](SheetDefs.lean) → [Complexes/Transitions](../../../Complexes/Transitions.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SheetDefs.lean](SheetDefs.lean#L7) at line 7
+## Statement of `self_mem`
 
-~~~lean
-structure IsSheet {S : F.Lev} {N : ℕ} {B X : Type} [CommRing B] [CommRing X] [IsLocalRing X] (δ : Pt O (S.Tor N) B)
-~~~
+In this directory, [Theorems.Level](Level.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JointDefs.lean](JointDefs.lean#L10) at line 10
+- $( r : \mathsf{Ready} \thinspace n \thinspace b \thinspace S )$
 
-~~~lean
-structure Pencil {Λ : Type} [CommRing Λ] (𝓔 : Eis Λ S.U₀) (m : ℕ) : Type 1 where
-~~~
+Here $\mathbf{N1}$ denotes `auxiliaryLevels`.
+
+The conclusion is
+
+$$
+S \in \mathbf{N1} \thinspace n \thinspace b \thinspace S \thinspace Q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem self_mem
+    (r : Ready n b S) :
+    S ∈ auxiliaryLevels n b S Q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["Level"]
+    m2["Galois"]
+    m3["InitialPoints"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Compatibility.MemLp](../../../../../ForMathlib/Compatibility/MemLp.lean) · [Theorems.Level](Level.lean) · [Refinement.Galois](../Refinement/Galois.lean) · [Main.InitialPoints](../../../BaseChange/Main/InitialPoints.lean) · [Refinement.Main](../Refinement/Main.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | WildCollision | 3 | [Theorems/Conormal](Conormal.lean) → [WildCollision/Preliminaries](../WildCollision/Preliminaries.lean) |
 | Collisions | 2 | [Theorems/Family](Family.lean) → [Collisions/Existence](../Collisions/Existence.lean) |
 | Cone | 2 | [Theorems/Defs](Defs.lean) → [Cone/SchurReduction](../Cone/SchurReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

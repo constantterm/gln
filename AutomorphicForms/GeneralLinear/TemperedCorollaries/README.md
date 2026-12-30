@@ -16,17 +16,52 @@ One exit from this directory is [RiemannHypothesisForPairs](RiemannHypothesisFor
 
 [TemperedCorollaries/RiemannHypothesisForPairs](RiemannHypothesisForPairs.lean) → [TemperedCorollaries/RiemannHypothesisProducts](../Proofs/TemperedCorollaries/RiemannHypothesisProducts.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [RiemannHypothesisForPairs.lean](RiemannHypothesisForPairs.lean#L11) at line 11
+## Statement of `exists_nd_mul_le_of_isCompact`
 
-~~~lean
-def RiemannHypothesisForPairs : Prop := ∀ (k : Type) [Field k] [NumberField k], (∀ S : Finset (Pl k), ProductsExactOff S) → (∀ (f : Form k) v a, Sat v f.φ a → ∀ z ∈ a, ‖z‖ = 1) → RiemannHypothesisCuspFo…
-~~~
+In a related module on the import path, [BoundedCoefficients.XiMajorant](../Proofs/BoundedCoefficients/XiMajorant.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TotallyRealFields.lean](TotallyRealFields.lean#L12) at line 12
+- $( \Omega : \mathsf{Set} \thinspace ( \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace ( m + 1 ) ) \thinspace K ) )$
 
-~~~lean
-def TotallyRealTemperednessStatement : Prop := LastEvT
-~~~
+- $( h \Omega : \mathsf{IsCompact} \thinspace \Omega )$
+
+The conclusion is
+
+$$
+\exists a : \mathbb{R} , 0 \lt a \land \forall z \in \Omega , \forall g , \mathsf{nd} \thinspace ( z \cdot g ) \le a \cdot \mathsf{nd} \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_nd_mul_le_of_isCompact
+    (Ω : Set (GL (Fin (m + 1)) K))
+    (hΩ : IsCompact Ω) :
+    ∃ a : ℝ, 0 < a ∧ ∀ z ∈ Ω, ∀ g, nd (z * g) ≤ a * nd g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OneFinitePlace"]
+    m1["XiMajorant"]
+    m2["ClassicalMaassForms"]
+    m3["Statement"]
+    m4["MaassFormsEveryRank"]
+    m5["ClassicalForms"]
+    m0 --> m1
+    m0 --> m2
+    m3 --> m2
+    m4 --> m2
+    m2 --> m5
+```
+
+[BoundedCoefficients.OneFinitePlace](../BoundedCoefficients/OneFinitePlace.lean) · [BoundedCoefficients.XiMajorant](../Proofs/BoundedCoefficients/XiMajorant.lean) · [TemperedCorollaries.ClassicalMaassForms](ClassicalMaassForms.lean) · [ExactTransfers.Statement](../ExactTransfers/Statement.lean) · [Background.MaassFormsEveryRank](../Background/MaassFormsEveryRank.lean) · [TemperedCorollaries.ClassicalForms](../Proofs/TemperedCorollaries/ClassicalForms.lean)
 
 ## Files here
 
@@ -56,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Proofs | 6 | [TemperedCorollaries/ClassicalMaassForms](ClassicalMaassForms.lean) → [TemperedCorollaries/ClassicalForms](../Proofs/TemperedCorollaries/ClassicalForms.lean) |
 | EveryPlace | 3 | [TemperedCorollaries/ClassicalMaassForms](ClassicalMaassForms.lean) → [EveryPlace/UnramifiedToEveryPlaceReduction](../EveryPlace/UnramifiedToEveryPlaceReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

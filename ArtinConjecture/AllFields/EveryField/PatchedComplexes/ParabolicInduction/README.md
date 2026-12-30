@@ -16,17 +16,47 @@ One exit from this directory is [InductionInStages](InductionInStages.lean), imp
 
 [ParabolicInduction/InductionInStages](InductionInStages.lean) → [PatchedComplexes/InducedModules](../InducedModules.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [InductionInStages.lean](InductionInStages.lean#L104) at line 104
+## Statement of `localValue_eq_iff`
 
-~~~lean
-theorem split : ∃ e : (par X (T \ Q) δ B).obj V ⊗ ps X Q δ ≅ (par X T δ B).obj V,
-~~~
+In this directory, [ParabolicInduction.ParabolicGroup](ParabolicGroup.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CompactSection.lean](CompactSection.lean#L165) at line 165
+- $\lbrace x \thinspace y \rbrace$
 
-~~~lean
-theorem exists_parabolicInduction_baseChange (φ : R →+* R') {δ' : Fin N → (Af K)ˣ →* R'ˣ} (e : ∀ i a, δ' i (part T a) = φ (δ i (part T a))) {V'} (h : IsSmoothRep V) (w : Semi φ V V') :
-~~~
+The conclusion is
+
+$$
+\mathsf{nv} \thinspace X \thinspace v \thinspace x = \mathsf{nv} \thinspace X \thinspace v \thinspace y \leftrightarrow \mathsf{evU} \thinspace v \thinspace x = \mathsf{evU} \thinspace v \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem localValue_eq_iff
+    {x y} :
+    nv X v x = nv X v y ↔ evU v x = evU v y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["ParabolicGroup"]
+    m2["CompactSection"]
+    m3["CentralCharacters"]
+    m4["InducedModules"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[PatchedComplexes.Defs](../Defs.lean) · [ParabolicInduction.ParabolicGroup](ParabolicGroup.lean) · [ParabolicInduction.CompactSection](CompactSection.lean) · [Centre.CentralCharacters](../Centre/CentralCharacters.lean) · [Twist.InducedModules](../Twist/InducedModules.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BlockStep | 3 | [ParabolicInduction/ParabolicGroup](ParabolicGroup.lean) → [Duality/ChainDuality](../../BlockStep/Duality/ChainDuality.lean) |
 | RankInduction | 3 | [ParabolicInduction/CompactSection](CompactSection.lean) → [BigCell/FrobeniusReciprocity](../../RankInduction/Exchange/UnipotentRadical/BigCell/FrobeniusReciprocity.lean) |
 | Centre | 1 | [ParabolicInduction/ParabolicGroup](ParabolicGroup.lean) → [Centre/CentralCharacters](../Centre/CentralCharacters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [Tower/Main](Main.lean) → [MetabelianJets/HolonomyTheorem](../../HolonomyTheorem.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L42) at line 42
+## Statement of `tw_le`
 
-~~~lean
-theorem tw_main (p : ℕ) [Fact p.Prime] : ReductionToTower p := by
-~~~
+In this directory, [Tower.Successor](Successor.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Successor.lean](Successor.lean#L103) at line 103
+- $( X : \mathbf{N1} . \mathsf{TM} . \mathsf{Ctx} \thinspace p )$
 
-~~~lean
-theorem tw_step (hE : AbsoluteGrothendieck.TM.MetabelianModulesExist p) (X : AbsoluteGrothendieck.TM.Ctx p) (W : Subgroup X.F) (hW : IsOpen (W : Set X.F)) (v : X.F)
-~~~
+- $( W : \mathsf{Subgroup} \thinspace X . F )$
+
+Here $\mathbf{N1}$ denotes `AbsoluteGrothendieck`.
+
+The conclusion is
+
+$$
+\mathsf{nxt} \thinspace p \thinspace X . \rho \thinspace W \le W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tw_le
+    (X : AbsoluteGrothendieck.TM.Ctx p)
+    (W : Subgroup X.F) :
+    nxt p X.ρ W ≤ W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Forms"]
+    m1["Successor"]
+    m2["Tower.Main"]
+    m3["GradedLattices.Main"]
+    m4["HolonomyTheorem"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[GradedLattices.Forms](../GradedLattices/Forms.lean) · [Tower.Successor](Successor.lean) · [Tower.Main](Main.lean) · [GradedLattices.Main](../GradedLattices/Main.lean) · [MetabelianJets.HolonomyTheorem](../../HolonomyTheorem.lean)
 
 ## Files here
 
@@ -53,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | HolonomyTheorem.lean | 1 | [Tower/Main](Main.lean) → [MetabelianJets/HolonomyTheorem](../../HolonomyTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [RankInduction/Ar
 
 [TwistedSolution/Main](Main.lean) → [ArtinianLifting/Correction](../ArtinianLifting/Correction.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L24) at line 24
+## Statement of `exists_rep`
 
-~~~lean
-theorem correct_core {R₀ : Type} [CommRing R₀] [IsCNL R₀] (φ : R₀ →+* 𝒰 O D.K n ⧸ 𝔶) (X : D.K.G →* MatrixVectorAlgebra n R₀) (l₀ : R₀)
-~~~
+In this directory, [TwistedSolution.TwistedRing](TwistedRing.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwistedKernel.lean](TwistedKernel.lean#L71) at line 71
+- $( x : \mathbf{N1} \thinspace N \thinspace l )$
 
-~~~lean
-theorem span_chart [Nontrivial (TwistedSquareZeroRing N l)] (ht : ∀ j, ∀ z ∈ N, t j * z = 0) (hsm : ∀ r : R₀, ∃ c, ∀ z : N, ((r • z : N) : C) = c * z)
-~~~
+Here $\mathbf{N1}$ denotes `TwistedSquareZeroRing`.
+
+The conclusion is
+
+$$
+\exists a \thinspace z , x = \iota T \thinspace N \thinspace l \thinspace a + \varepsilon T \thinspace N \thinspace l \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_rep
+    (x : TwistedSquareZeroRing N l) :
+    ∃ a z, x = ιT N l a + εT N l z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Obstruction<br/>Vanishing.TwistedRing"]
+    m1["TwistedSolution.<br/>TwistedRing"]
+    m2["FirstOrderGroup"]
+    m3["TwistedKernel"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ObstructionVanishing.TwistedRing](../ObstructionVanishing/TwistedRing.lean) · [TwistedSolution.TwistedRing](TwistedRing.lean) · [GeneratorsRelations.FirstOrderGroup](../../../AllFields/GaloisPoints/GeneratorsRelations/FirstOrderGroup.lean) · [TwistedSolution.TwistedKernel](TwistedKernel.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ArtinianLifting | 1 | [TwistedSolution/Main](Main.lean) → [ArtinianLifting/Correction](../ArtinianLifting/Correction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

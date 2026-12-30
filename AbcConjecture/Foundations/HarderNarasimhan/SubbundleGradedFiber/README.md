@@ -16,17 +16,42 @@ One exit from this directory is [Functoriality](Functoriality.lean), imported by
 
 [SubbundleGradedFiber/Functoriality](Functoriality.lean) → [HarderNarasimhan/GradedSubbundleFiber](../GradedSubbundleFiber.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Functoriality.lean](Functoriality.lean#L67) at line 67
+## Statement of `mem_st_iff`
 
-~~~lean
-theorem gradedFiber_pull (𝔟 : Subbundle₂ M) (c : Cells M) (Λ : Lev K) (s : OnePoint K) :
-~~~
+In this directory, [SubbundleGradedFiber.Projections](Projections.lean#L66) gives the following theorem. Section variables and instances remain in scope.
 
-From [NearLattices.lean](NearLattices.lean#L132) at line 132
+The conclusion is
 
-~~~lean
-theorem dist_gradedFiber_le₂ {g : Matrix (Fin 2) (Fin 2) K} (hg : g.det ≠ 0) (𝔟 : Subbundle₂ M) (c c' : Cells M)
-~~~
+$$
+w \in ( \mathsf{st} \thinspace c . z \thinspace m ) . \mathsf{el} \leftrightarrow \forall l \lt m , \mathsf{pr} \thinspace c \thinspace l \thinspace w = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_st_iff :
+    w ∈ (st c.z m).el ↔ ∀ l < m, pr c l w = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Contact"]
+    m1["Projections"]
+    m2["UnderlyingSubmodule"]
+    m3["JetTruncation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[HarderNarasimhan.Contact](../Contact.lean) · [SubbundleGradedFiber.Projections](Projections.lean) · [DefinableSubmodules.UnderlyingSubmodule](../../Preliminaries/DefinableSubmodules/UnderlyingSubmodule.lean) · [SubbundleGradedFiber.JetTruncation](JetTruncation.lean)
 
 ## Files here
 
@@ -59,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GradedSubbundleFiber.lean | 3 | [SubbundleGradedFiber/Functoriality](Functoriality.lean) → [HarderNarasimhan/GradedSubbundleFiber](../GradedSubbundleFiber.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

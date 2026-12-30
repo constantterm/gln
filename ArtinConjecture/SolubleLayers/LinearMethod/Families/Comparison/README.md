@@ -16,17 +16,47 @@ One exit from this directory is [PrimitivityAscent](PrimitivityAscent.lean), imp
 
 [Comparison/PrimitivityAscent](PrimitivityAscent.lean) → [Theta/Statement](../Theta/Statement.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PrimitivityAscent.lean](PrimitivityAscent.lean#L43) at line 43
+## Statement of `mem_or`
 
-~~~lean
-theorem through_prod {A : Type} [CommRing A] [IsLocalRing A] [IsNoetherianRing A] [PComplete p A] (h : L ≤ D.K) {x} {y : ℕ → _}
-~~~
+In this directory, [Comparison.ResidualTwists](ResidualTwists.lean#L76) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Primitivity.lean](Primitivity.lean#L47) at line 47
+- $( h : x \cdot y \in \mathsf{ideal} \thinspace E \thinspace X \thinspace A )$
 
-~~~lean
-theorem through_spec (j : A →+* A₁) [IsLocalHom j] : Through D Z 𝓛 ((edge D.B D.K S).spec j Θ) ↔ Through D Z 𝓛 Θ := by
-~~~
+The conclusion is
+
+$$
+x \in \mathsf{ideal} \thinspace E \thinspace X \thinspace A \lor y \in \mathsf{ideal} \thinspace E \thinspace X \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_or
+    (h : x * y ∈ ideal E X A) :
+    x ∈ ideal E X A ∨ y ∈ ideal E X A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Maps"]
+    m1["ResidualTwists"]
+    m2["Primitivity"]
+    m3["Diagonal"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[BoundaryRing.Maps](../../BoundaryRing/Maps.lean) · [Comparison.ResidualTwists](ResidualTwists.lean) · [Comparison.Primitivity](Primitivity.lean) · [LinearForm.Diagonal](../../../../AllFields/EveryField/Analysis/LinearForm/Diagonal.lean) · [Primitivity.Main](../Primitivity/Main.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Purity | 3 | [Comparison/Primitivity](Primitivity.lean) → [Model/Defs](../../Purity/Model/Defs.lean) |
 | FixedPrimes | 2 | [Comparison/Primitivity](Primitivity.lean) → [FixedPrimes/Primitivity](../../FixedPrimes/Primitivity.lean) |
 | Galois | 2 | [Comparison/Levels](Levels.lean) → [Galois/Induction](../Galois/Induction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

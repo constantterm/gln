@@ -16,17 +16,46 @@ One exit from this directory is [Residue](Residue.lean), imported by [Heights/Co
 
 [Sizes/Residue](Residue.lean) → [Contact/FixedDigitsCost](../Contact/FixedDigitsCost.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Residue.lean](Residue.lean#L101) at line 101
+## Statement of `exists_prime_above_exp`
 
-~~~lean
-theorem cost_penalisedHeight_add_residue {p E r : ℕ} [hp : Fact p.Prime] (unramified : ¬(p : ℤ) ∣ discr F) {t Λ Λ' : ℝ} {C : ℝ≥0}
-~~~
+In this directory, [Sizes.Chains](Chains.lean#L85) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Chains.lean](Chains.lean#L85) at line 85
+- $\lbrace L : \mathbb{N} \rbrace$
 
-~~~lean
-theorem exists_prime_above_exp {L : ℕ} (hL : 4 ≤ L) :
-~~~
+- $( \mathsf{hL} : 4 \le L )$
+
+The conclusion is
+
+$$
+\exists p : \mathbb{N} , p . \mathsf{Prime} \land L \lt p \land L \le p \cdot \mathsf{Real} . \mathsf{exp} \thinspace ( - L ) \land \mathsf{Real} . \mathsf{log} \thinspace p \le L^{2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_prime_above_exp
+    {L : ℕ}
+    (hL : 4 ≤ L) :
+    ∃ p : ℕ, p.Prime ∧ L < p ∧ L ≤ p * Real.exp (-L) ∧ Real.log p ≤ L ^ 2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Chains"]
+    m1["Sizes"]
+    m2["Excess"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[Sizes.Chains](Chains.lean) · [Heights.Sizes](../Sizes.lean) · [Heights.Excess](../Excess.lean)
 
 ## Files here
 
@@ -56,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Sizes.lean | 2 | [Sizes/Chains](Chains.lean) → [Heights/Sizes](../Sizes.lean) |
 | Contact | 1 | [Sizes/Residue](Residue.lean) → [Contact/FixedDigitsCost](../Contact/FixedDigitsCost.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

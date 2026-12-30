@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Vojta/TripleExpo
 
 [OneSidedEstimates/Main](Main.lean) → [TripleExponential/SectionFormulaAssembly](../Vojta/TripleExponential/SectionFormulaAssembly.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L36) at line 36
+## Statement of `cubic_le`
 
-~~~lean
-theorem deficiencyLe_of (h : Sharp.DeficiencyOf) : Sharp.DeficiencyLe (12 : ℕ) (78 : ℕ) :=
-~~~
+In this directory, [OneSidedEstimates.LinearScale](LinearScale.lean#L69) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LinearScale.lean](LinearScale.lean#L80) at line 80
+- $( j : \mathbb{N} )$
 
-~~~lean
-theorem towerBoundOf : TowerBoundOf := by
-~~~
+The conclusion is
+
+$$
+j^{2} \cdot ( j + 300 ) \le 2^{( 15 + 3 \cdot ( j / 11 ) )}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cubic_le
+    (j : ℕ) :
+    j ^ 2 * (j + 300) ≤ 2 ^ (15 + 3 * (j / 11))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["LinearScale"]
+    m2["TowerBound"]
+    m3["Existence"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[OneSidedEstimates.Main](Main.lean) · [OneSidedEstimates.LinearScale](LinearScale.lean) · [TwoParameters.TowerBound](../AllDegrees/TwoParameters/TowerBound.lean) · [Parameters.Existence](../RootDiscriminantBound/Parameters/Existence.lean)
 
 ## Files here
 
@@ -58,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllDegrees | 2 | [OneSidedEstimates/LinearScale](LinearScale.lean) → [TwoParameters/TowerBound](../AllDegrees/TwoParameters/TowerBound.lean) |
 | RootDiscriminantBound | 1 | [OneSidedEstimates/LinearScale](LinearScale.lean) → [Parameters/Existence](../RootDiscriminantBound/Parameters/Existence.lean) |
 | Vojta | 1 | [OneSidedEstimates/Main](Main.lean) → [TripleExponential/SectionFormulaAssembly](../Vojta/TripleExponential/SectionFormulaAssembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

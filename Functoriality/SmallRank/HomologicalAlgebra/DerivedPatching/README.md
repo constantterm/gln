@@ -16,17 +16,49 @@ One exit from this directory is [FreeComplexes](FreeComplexes.lean), imported by
 
 [DerivedPatching/FreeComplexes](FreeComplexes.lean) → [PGL2Cohomology/Defs](../../AutomorphicForms/PGL2Cohomology/Defs.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FreeComplexes.lean](FreeComplexes.lean#L1343) at line 1343
+## Statement of `degreeProj_zero`
 
-~~~lean
-theorem DerivedPatching.noDivM (l : ℕ) [Fact l.Prime] (E : LocalLiftingRing.Cf l) (fd : FiniteDimensional ℚ_[l] E) :
-~~~
+In this directory, [DerivedPatching.FreeComplexes](FreeComplexes.lean#L447) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MinimalModels.lean](MinimalModels.lean#L962) at line 962
+- $( k : \mathbb{Z} )$
 
-~~~lean
-theorem Cmp.ker_pX_reduction_modulo_ideal {𝔟 : Ideal S} (hb : 𝔟.FG) {L₂ : Level S 𝒢} {a₂ : L₂.Act T}
-~~~
+The conclusion is
+
+$$
+\mathsf{pr} \thinspace \mathsf{dg} \thinspace k \thinspace ( 0 : \mathsf{Fin} \thinspace n \to A ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem degreeProj_zero
+    (k : ℤ) :
+    pr dg k (0 : Fin n → A) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["FreeComplexes"]
+    m2["Defs"]
+    m3["PowerSeriesGroupRings"]
+    m4["MinimalModels"]
+    m5["GaussianElimination"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalLiftingRings.Statement](../../GaloisRepresentations/LocalLiftingRings/Statement.lean) · [DerivedPatching.FreeComplexes](FreeComplexes.lean) · [PatchingAlgebra.Defs](../../Algebra/PatchingAlgebra/Defs.lean) · [Patching.PowerSeriesGroupRings](../../GaloisRepresentations/Patching/PowerSeriesGroupRings.lean) · [DerivedPatching.MinimalModels](MinimalModels.lean) · [DerivedPatching.GaussianElimination](GaussianElimination.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 7 | [DerivedPatching/FreeComplexes](FreeComplexes.lean) → [PGL2Cohomology/Defs](../../AutomorphicForms/PGL2Cohomology/Defs.lean) |
 | GaloisCohomology | 1 | [DerivedPatching/InjectiveModulesPID](InjectiveModulesPID.lean) → [GreenbergWiles/CMField](../../GaloisCohomology/GreenbergWiles/CMField.lean) |
 | HeckeAlgebras | 1 | [DerivedPatching/InjectiveModulesPID](InjectiveModulesPID.lean) → [DegreeShiftingUnramified/AuxiliaryPlaces](../../HeckeAlgebras/DegreeShiftingUnramified/AuxiliaryPlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

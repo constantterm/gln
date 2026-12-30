@@ -16,17 +16,45 @@ One exit from this directory is [Perturbation](Perturbation.lean), imported by [
 
 [TraceLifting/Perturbation](Perturbation.lean) → [Ladder/Lift](../../../AllFields/EisensteinDivisor/Ladder/Lift.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Perturbation.lean](Perturbation.lean#L227) at line 227
+## Statement of `toMat_trace`
 
-~~~lean
-theorem exists_limit [Monoid Γ] (x : ConeRepresentation n Γ Ω) (hx : ∃ f, frameDet (full x) f ≠ 0) (T : Γ → Ω⟦X⟧)
-~~~
+In this directory, [TraceLifting.Perturbation](Perturbation.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MatrixTraces.lean](MatrixTraces.lean#L123) at line 123
+- $( a : \mathsf{Cone} \thinspace n \thinspace t )$
 
-~~~lean
-theorem trace_part_matrix [Nontrivial ι] {N : ι} (A : Matrix ι ι Ω⟦X⟧)
-~~~
+The conclusion is
+
+$$
+( \mathsf{toMat} \thinspace t \thinspace a ) . \mathsf{trace} = a . m . \mathsf{trace}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem toMat_trace
+    (a : Cone n t) :
+    (toMat t a).trace = a.m.trace
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MatrixTraces"]
+    m1["Perturbation"]
+    m2["Cone"]
+    m3["Lift"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[TraceLifting.MatrixTraces](MatrixTraces.lean) · [TraceLifting.Perturbation](Perturbation.lean) · [Ladder.Cone](../../../AllFields/EisensteinDivisor/Ladder/Cone.lean) · [Ladder.Lift](../../../AllFields/EisensteinDivisor/Ladder/Lift.lean)
 
 ## Files here
 
@@ -52,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [TraceLifting/Perturbation](Perturbation.lean) → [Ladder/Lift](../../../AllFields/EisensteinDivisor/Ladder/Lift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

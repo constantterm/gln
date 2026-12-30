@@ -16,17 +16,58 @@ One exit from this directory is [Main](Main.lean), imported by [ProPGrothendieck
 
 [Splitting/Main](Main.lean) → [MarkedExtensions/Part02](../Part02.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L140) at line 140
+## Statement of `exists_pow_prime_pow_mem_nhds_one`
 
-~~~lean
-theorem spl_holds : SectionWithFixedClass := by
-~~~
+In this directory, [Splitting.OpenComplement](OpenComplement.lean#L115) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OpenComplement.lean](OpenComplement.lean#L136) at line 136
+$$
+( h : \mathsf{IsProPGroup}_{3} \thinspace p \thinspace P )
+$$
 
-~~~lean
-theorem spl_key (hP : IsProPGroup₃ p P) (hi : Function.Injective j) (hk : ∀ y, t y = 1 ↔ ∃ x, j x = y) {x : Fin g ⊕ Fin g ⊕ Fin n → P} (hx : ∀ i, t (x i) = surfaceGeneratorFamily S i)
-~~~
+- $( x : P )$
+
+- $\lbrace O : \mathsf{Set} \thinspace P \rbrace$
+
+- $( \mathsf{hO} : O \in \mathsf{nhds} \thinspace 1 )$
+
+The conclusion is
+
+$$
+\exists k , x^{( p^{k} )} \in O
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_pow_prime_pow_mem_nhds_one
+    (h : IsProPGroup₃ p P)
+    (x : P)
+    {O : Set P}
+    (hO : O ∈ nhds 1) :
+    ∃ k, x ^ p ^ k ∈ O
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClopenClassStatements"]
+    m1["OpenComplement"]
+    m2["Main"]
+    m3["Part22"]
+    m4["Part01"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[MarkedExtensions.ClopenClassStatements](../ClopenClassStatements.lean) · [Splitting.OpenComplement](OpenComplement.lean) · [Splitting.Main](Main.lean) · [Part01.Part22](../../Curves/Part01/Part01/Part22.lean) · [MarkedExtensions.Part01](../Part01.lean)
 
 ## Files here
 
@@ -54,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 1 | [Splitting/OpenComplement](OpenComplement.lean) → [Part01/Part22](../../Curves/Part01/Part01/Part22.lean) |
 | Part01.lean | 1 | [Splitting/OpenComplement](OpenComplement.lean) → [MarkedExtensions/Part01](../Part01.lean) |
 | Part02.lean | 1 | [Splitting/Main](Main.lean) → [MarkedExtensions/Part02](../Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

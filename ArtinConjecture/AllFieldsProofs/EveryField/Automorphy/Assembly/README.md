@@ -16,17 +16,49 @@ One exit from this directory is [ConstantLift](ConstantLift.lean), imported by [
 
 [Assembly/ConstantLift](ConstantLift.lean) → [Automorphy/AutomorphicPoints](../../../../AllFields/EveryField/Automorphy/AutomorphicPoints.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ConstantLift.lean](ConstantLift.lean#L188) at line 188
+## Statement of `ultralimitHom₂_apply`
 
-~~~lean
-theorem frameLift_holds : FrameLift := fun p _ D 𝔫 V S deep 𝒱' δ x _ _ _ hΨ => by
-~~~
+In this directory, [Assembly.ConstantLift](ConstantLift.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PatchedOccurrence.lean](PatchedOccurrence.lean#L42) at line 42
+$$
+( a : \mathbb{N} \to \mathsf{IntegerSubring}_{2} \thinspace E )
+$$
 
-~~~lean
-theorem occurringLiftIsPresent_holds : OccurringLiftIsPresent := by
-~~~
+The conclusion is
+
+$$
+\mathsf{ultralimitHom}_{2} \thinspace a = \mathsf{ulim} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ultralimitHom₂_apply
+    (a : ℕ → IntegerSubring₂ E) :
+    ultralimitHom₂ a = ulim a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["ConstantLift"]
+    m2["SupportsClosed"]
+    m3["DomainFamilies"]
+    m4["AutomorphicPoints"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Assembly.Statements](Statements.lean) · [Assembly.ConstantLift](ConstantLift.lean) · [Block.SupportsClosed](../../../../AllFields/EveryField/Analysis/Block/SupportsClosed.lean) · [Automorphy.DomainFamilies](../../../../AllFields/EveryField/Automorphy/DomainFamilies.lean) · [Automorphy.AutomorphicPoints](../../../../AllFields/EveryField/Automorphy/AutomorphicPoints.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LatticeReduction | 3 | [Assembly/Statements](Statements.lean) → [LatticeReduction/Defs](../LatticeReduction/Defs.lean) |
 | AllFields | 2 | [Assembly/ConstantLift](ConstantLift.lean) → [Automorphy/AutomorphicPoints](../../../../AllFields/EveryField/Automorphy/AutomorphicPoints.lean) |
 | CohomologyComparison | 1 | [Assembly/Statements](Statements.lean) → [CohomologyComparison/Statements](../CohomologyComparison/Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

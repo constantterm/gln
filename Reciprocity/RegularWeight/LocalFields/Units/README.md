@@ -16,11 +16,55 @@ One exit from this directory is [PrincipalUnits](PrincipalUnits.lean), imported 
 
 [Units/PrincipalUnits](PrincipalUnits.lean) → [CMFields/GaloisCompositum](../../NumberFields/CMFields/GaloisCompositum.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PrincipalUnits.lean](PrincipalUnits.lean#L891) at line 891
+## Statement of `entry_natCast`
 
-~~~lean
-theorem iter {I : Ideal R} {p : ℕ} {X : Matrix ι ι R} (hp : (p : R) ∈ I) (hX : EntIn I 1 X) :
-~~~
+In this directory, [Units.PrincipalUnits](PrincipalUnits.lean#L873) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( M : \mathsf{Matrix} \thinspace \iota \thinspace \iota \thinspace R )$
+
+- $( c : \mathbb{N} )$
+
+- $( a \thinspace b : \iota )$
+
+The conclusion is
+
+$$
+( M \cdot ( c : \mathsf{Matrix} \thinspace \iota \thinspace \iota \thinspace R ) ) \thinspace a \thinspace b = M \thinspace a \thinspace b \cdot c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem entry_natCast
+    (M : Matrix ι ι R)
+    (c : ℕ)
+    (a b : ι) :
+    (M * (c : Matrix ι ι R)) a b = M a b * c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ShortNames"]
+    m1["PrincipalUnits"]
+    m2["Statement"]
+    m3["Statements"]
+    m4["GaloisCompositum"]
+    m5["RootRatios"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.ShortNames](../../../../ForMathlib/Compatibility/ShortNames.lean) · [Units.PrincipalUnits](PrincipalUnits.lean) · [LocalLiftingRings.Statement](../../../../Functoriality/SmallRank/GaloisRepresentations/LocalLiftingRings/Statement.lean) · [Classicality.Statements](../../Families/Classicality/Statements.lean) · [CMFields.GaloisCompositum](../../NumberFields/CMFields/GaloisCompositum.lean) · [GenericRoots.RootRatios](../../Families/GenericRoots/RootRatios.lean)
 
 ## Files here
 
@@ -49,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 3 | [Units/PrincipalUnits](PrincipalUnits.lean) → [GenericRoots/RootRatios](../../Families/GenericRoots/RootRatios.lean) |
 | GaloisRepresentations | 2 | [Units/PrincipalUnits](PrincipalUnits.lean) → [DeformationPaths/GramAndRootLemmas](../../GaloisRepresentations/DeformationPaths/GramAndRootLemmas.lean) |
 | NumberFields | 1 | [Units/PrincipalUnits](PrincipalUnits.lean) → [CMFields/GaloisCompositum](../../NumberFields/CMFields/GaloisCompositum.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

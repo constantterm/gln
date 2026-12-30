@@ -16,17 +16,51 @@ One exit from this directory is [InducedLimitForms](InducedLimitForms.lean), imp
 
 [InducedAxis/InducedLimitForms](InducedLimitForms.lean) → [Theta/HeckeAlgebra](../Theta/HeckeAlgebra.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [InducedLimitForms.lean](InducedLimitForms.lean#L69) at line 69
+## Statement of `toAbsoluteGalois_mem_grpM`
 
-~~~lean
-theorem exists_seed : ∃ π : Form, π.IsUnitaryFormOf G.φ0 ∧ ∀ v, π.Unr v := by
-~~~
+In this directory, [InducedAxis.InducedLimitForms](InducedLimitForms.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AbstractAxis.lean](AbstractAxis.lean#L137) at line 137
+- $( g : ( \mathbf{N1} \thinspace M . \mathsf{setting} ) . \mathsf{toSubgroup} )$
 
-~~~lean
-theorem through_induce {F : (edge D.B (RotationKernelField D) S).𝔸 A₁} (h : Through D Z 𝓛 (down D.B (rotationKernelField_le D) (subset_refl S) (.id _) F))
-~~~
+Here $\mathbf{N1}$ denotes `RotationKernelField`, $\mathbf{N2}$ denotes `toAbsoluteGalois`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace J . p \thinspace g \in \mathsf{grpM} \thinspace G
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem toAbsoluteGalois_mem_grpM
+    (g : (RotationKernelField M.setting).toSubgroup) :
+    toAbsoluteGalois J.p g ∈ grpM G
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AbstractAxis"]
+    m1["InducedLimitForms"]
+    m2["LocalComponents"]
+    m3["ContinuityAndLevel"]
+    m4["ClassicalPointLimitForms"]
+    m5["HeckeAlgebra"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[InducedAxis.AbstractAxis](AbstractAxis.lean) · [InducedAxis.InducedLimitForms](InducedLimitForms.lean) · [InducedAxis.LocalComponents](LocalComponents.lean) · [HeckeFamily.ContinuityAndLevel](../../../FittingIdeals/HeckeFamily/ContinuityAndLevel.lean) · [InducedAxis.ClassicalPointLimitForms](ClassicalPointLimitForms.lean) · [Theta.HeckeAlgebra](../Theta/HeckeAlgebra.lean)
 
 ## Files here
 
@@ -66,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Complements | 3 | [InducedAxis/AbstractAxis](AbstractAxis.lean) → [Axis/Algebra](../../../Complements/LinearMethod/Families/Axis/Algebra.lean) |
 | Crystalline | 3 | [InducedAxis/FamilyStatements](FamilyStatements.lean) → [Jets/SatakeVertices](../../Crystalline/Jets/SatakeVertices.lean) |
 | FamilySlices | 3 | [InducedAxis/FamilyStatements](FamilyStatements.lean) → [FamilySlices/Main](../../FamilySlices/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

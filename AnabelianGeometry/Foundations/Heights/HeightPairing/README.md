@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Implica
 
 [HeightPairing/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `class_add`
 
-~~~lean
-theorem heightPairing_of_height_properties (hXs : PlaceDivisorTenthStatement) (hHt : HeightStatement) (hHtp : HeightAdditiveOnProducts) : AdjointClosedUnderOperations :=
-~~~
+In this directory, [HeightPairing.Pairing](Pairing.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Pairing.lean](Pairing.lean#L76) at line 76
+- $( T : \mathbf{N1} \thinspace K \thinspace \Omega )$
 
-~~~lean
-theorem heightPairing_symm (hHt : HeightStatement) (hp : p.Prime) (hU : IsUniversalDomain p K k Ω) (hT : T.IsThetaVariety p k h)
-~~~
+- $( a \thinspace b : T . M )$
+
+Here $\mathbf{N1}$ denotes `ThetaVarietyData`.
+
+The conclusion is
+
+$$
+\mathsf{cl} \thinspace T \thinspace ( a + b ) = \mathsf{cl} \thinspace T \thinspace a + \mathsf{cl} \thinspace T \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem class_add
+    (T : ThetaVarietyData K Ω)
+    (a b : T.M) :
+    cl T (a + b) = cl T a + cl T b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HeightSymmetry"]
+    m1["Pairing"]
+    m2["Adjoint"]
+    m3["AdjointOfInclusions"]
+    m4["Multiples"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[HeightPairing.HeightSymmetry](HeightSymmetry.lean) · [HeightPairing.Pairing](Pairing.lean) · [HeightPairing.Adjoint](Adjoint.lean) · [HeightPairing.AdjointOfInclusions](AdjointOfInclusions.lean) · [QuotientPigeonhole.Multiples](../../AbelianVarieties/QuotientPigeonhole/Multiples.lean)
 
 ## Files here
 
@@ -60,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelianVarieties | 2 | [HeightPairing/Pairing](Pairing.lean) → [QuotientPigeonhole/Multiples](../../AbelianVarieties/QuotientPigeonhole/Multiples.lean) |
 | Assembly | 2 | [HeightPairing/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) |
 | FieldTheory | 1 | [HeightPairing/PointsOverCurve](PointsOverCurve.lean) → [FixedFields/TranscendentalElementMoved](../../FieldTheory/FixedFields/TranscendentalElementMoved.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [StraightSimplexDeRhamMap](StraightSimplexDeRham
 
 [DeRhamDuality/StraightSimplexDeRhamMap](StraightSimplexDeRhamMap.lean) → [LocallySymmetricSpaces/CapPoincareDuality](../../Assembly/LocallySymmetricSpaces/CapPoincareDuality.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [StraightSimplexDeRhamMap.lean](StraightSimplexDeRhamMap.lean#L10) at line 10
+## Statement of `mem_iff_top`
 
-~~~lean
-abbrev VertexCochain (n : ℕ) : Type := FiniteAdelicGeneralLinear₂ K N → (Fin (n + 1) → X.H) → X.δ → ℂ
-~~~
+In a related module on the import path, [StokesOnSimplices.StandardSimplex](../../Analysis/StokesOnSimplices/StandardSimplex.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DualCycles.lean](DualCycles.lean#L9) at line 9
+- $( k : \mathsf{Fin} \thinspace ( n + 1 ) )$
 
-~~~lean
-def FinDimQ : Prop := ∀ (K : IntermediateField ℚ Qb) [NumberField K] [IsTotallyComplex K] (N : ℕ) (X : Setup K N),
-~~~
+- $( s : \mathsf{Fin} \thinspace n \to \mathbb{R} )$
+
+The conclusion is
+
+$$
+s \in \mathsf{Setup} . \mathsf{simp} \thinspace n \leftrightarrow \forall i , 0 \le \mathsf{top} \thinspace k \thinspace s \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_iff_top
+    (k : Fin (n + 1))
+    (s : Fin n → ℝ) :
+    s ∈ Setup.simp n ↔ ∀ i, 0 ≤ top k s i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StraightSimplexDeRhamMap"]
+    m1["StandardSimplex"]
+    m2["SimplicialCycles"]
+    m3["FundamentalClass"]
+    m4["Nondegeneracy"]
+    m5["CupProductOnCone"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[DeRhamDuality.StraightSimplexDeRhamMap](StraightSimplexDeRhamMap.lean) · [StokesOnSimplices.StandardSimplex](../../Analysis/StokesOnSimplices/StandardSimplex.lean) · [ZetaCocycle.SimplicialCycles](../ZetaCocycle/SimplicialCycles.lean) · [LocallySymmetricSpaces.FundamentalClass](../LocallySymmetricSpaces/FundamentalClass.lean) · [DeRhamDuality.Nondegeneracy](Nondegeneracy.lean) · [DeRhamDuality.CupProductOnCone](CupProductOnCone.lean)
 
 ## Files here
 
@@ -69,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 5 | [DeRhamDuality/StraightSimplexDeRhamMap](StraightSimplexDeRhamMap.lean) → [LocallySymmetricSpaces/CapPoincareDuality](../../Assembly/LocallySymmetricSpaces/CapPoincareDuality.lean) |
 | HomologicalAlgebra | 4 | [DeRhamDuality/WhitneyForms](WhitneyForms.lean) → [ListCochains/AcyclicHomotopy](../../HomologicalAlgebra/ListCochains/AcyclicHomotopy.lean) |
 | LocallySymmetricSpaces | 3 | [DeRhamDuality/Nondegeneracy](Nondegeneracy.lean) → [LocallySymmetricSpaces/CapSurjectivity](../LocallySymmetricSpaces/CapSurjectivity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

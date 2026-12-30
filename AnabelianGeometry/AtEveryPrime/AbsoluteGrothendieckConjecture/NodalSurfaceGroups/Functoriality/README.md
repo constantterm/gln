@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [Functoriality/Main](Main.lean) → [NodalSurfaceGroups/TreeAndCurves](../TreeAndCurves.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `rig_main_atEveryPrime`
 
-~~~lean
-theorem closedSurfaceGroupFunctoriality_holds_atEveryPrime : ClosedSurfaceGroupFunctorialityAtEveryPrime p := by
-~~~
+In this directory, [Functoriality.Rigidity](Rigidity.lean#L11) gives the following theorem. Section variables and instances remain in scope.
 
-From [VertexCurves.lean](VertexCurves.lean#L12) at line 12
+Here $\mathbf{N1}$ denotes `NodeGraphRigidityAtEveryPrime`.
 
-~~~lean
-theorem vertex_curves_holds_atEveryPrime : ExistsCurvesAtVerticesAtEveryPrime p := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rig_main_atEveryPrime :
+    NodeGraphRigidityAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>NodalSurfaceGroups.Functoriality.Rigidity"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>NodalSurfaceGroups.Functoriality.Rigidity"]
+    m2["IntermediateStatements"]
+    m3["EdgelessGraph"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Functoriality.Rigidity](../../../../AbsoluteGrothendieckConjecture/NodalSurfaceGroups/Functoriality/Rigidity.lean) · [Functoriality.Rigidity](Rigidity.lean) · [NodalSurfaceGroups.IntermediateStatements](../IntermediateStatements.lean) · [ProPTree.EdgelessGraph](../../NodalCurves/ProPTree/EdgelessGraph.lean) · [Functoriality.Main](Main.lean)
 
 ## Files here
 
@@ -58,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TreeAndCurves.lean | 2 | [Functoriality/Main](Main.lean) → [NodalSurfaceGroups/TreeAndCurves](../TreeAndCurves.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

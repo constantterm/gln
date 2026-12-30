@@ -16,17 +16,45 @@ One exit from this directory is [Inertia](Inertia.lean), imported by [Automorphi
 
 [LocalFields/Inertia](Inertia.lean) → [CompactGroupLifts/SlicesOverRationals](../../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/CompactGroupLifts/SlicesOverRationals.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Inertia.lean](Inertia.lean#L193) at line 193
+## Statement of `gauss_le_iff`
 
-~~~lean
-theorem exists_inertia_eq [FiniteDimensional ℚ_[p] M] {σ : PadicAbsoluteGaloisGroup p} (h : ∀ x ∈ M, ‖x‖ ≤ 1 → ‖σ x - x‖ < 1) : ∃ w ∈ 𝕀, ∀ x ∈ M, gal w x = σ x := by
-~~~
+In this directory, [LocalFields.TateLemma](TateLemma.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UpperNumbering.lean](UpperNumbering.lean#L177) at line 177
+- $( \mathsf{pos} : 0 \lt s )$
 
-~~~lean
-theorem _root_.QuaternionForms.Local.exists_ram_iff (M : IntermediateField ℚ_[p] (PadicAlgCl p)) [FiniteDimensional ℚ_[p] M] (σ : PadicAbsoluteGaloisGroup p) {t : ℝ} (pos : 0 < t) :
-~~~
+The conclusion is
+
+$$
+\mathsf{gauss} \thinspace J \thinspace x \thinspace r \le \mathsf{gauss} \thinspace J \thinspace x \thinspace s \leftrightarrow r \le s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gauss_le_iff
+    (pos : 0 < s) :
+    gauss J x r ≤ gauss J x s ↔ r ≤ s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Uniformiser"]
+    m1["TateLemma"]
+    m2["UpperNumbering"]
+    m3["Statement"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[LocalFields.Uniformiser](Uniformiser.lean) · [LocalFields.TateLemma](TateLemma.lean) · [LocalFields.UpperNumbering](UpperNumbering.lean) · [Conductor.Statement](../../../../AutomorphicForms/GeneralLinear/NumberFields/LFunctions/Conductor/Statement.lean)
 
 ## Files here
 
@@ -64,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AutomorphicForms | 4 | [LocalFields/Inertia](Inertia.lean) → [CompactGroupLifts/SlicesOverRationals](../../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/CompactGroupLifts/SlicesOverRationals.lean) |
 | ClassicalTheorems.lean | 1 | [LocalFields/LocalClassFieldTheory](LocalClassFieldTheory.lean) → [Ramification/ClassicalTheorems](../ClassicalTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

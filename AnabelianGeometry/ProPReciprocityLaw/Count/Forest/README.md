@@ -16,17 +16,59 @@ One exit from this directory is [Schur](Schur.lean), imported by [TranscendenceD
 
 [Forest/Schur](Schur.lean) → [Forest/LocalMapsAreGlobal](../../PrimeTwo/TranscendenceDegreeCount/Forest/LocalMapsAreGlobal.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Schur.lean](Schur.lean#L27) at line 27
+## Statement of `exists_linksAreShorterThan`
 
-~~~lean
-theorem eventually_eq_smul (h : IsFull F ρ) (hF : F ≤ F') (hl : IsLinked F' ρ ρ')
-~~~
+In this directory, [Forest.Pairs](Pairs.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L10) at line 10
+- $( \mathsf{hE} : \mathbf{N1} )$
 
-~~~lean
-theorem localMapsAreGlobal_of {p : ℕ} [Fact p.Prime] {ι : ℂ ≃+* ℂ_[p]} (hp : p ≠ 2) :
-~~~
+- $( \mathsf{hL} : \mathbf{N2} )$
+
+- $\lbrace r : \mathbb{N} \rbrace$
+
+- $( \mathsf{hr} : 2 \le r )$
+
+- $( d : \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `EdgesAreIndependent`, $\mathbf{N2}$ denotes `LinksGiveRelations`, $\mathbf{N3}$ denotes `LinksAreShorterThan`.
+
+The conclusion is
+
+$$
+\exists K , \mathbf{N3} \thinspace \iota \thinspace r \thinspace d \thinspace K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_linksAreShorterThan
+    (hE : EdgesAreIndependent)
+    (hL : LinksGiveRelations)
+    {r : ℕ}
+    (hr : 2 ≤ r)
+    (d : ℕ) :
+    ∃ K, LinksAreShorterThan ι r d K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Germs"]
+    m1["Pairs"]
+    m2["Algebraic"]
+    m3["Transcendental"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Count.Germs](../Germs.lean) · [Forest.Pairs](Pairs.lean) · [Forest.Algebraic](Algebraic.lean) · [Forest.Transcendental](Transcendental.lean)
 
 ## Files here
 
@@ -60,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PrimeTwo | 2 | [Forest/Schur](Schur.lean) → [Forest/LocalMapsAreGlobal](../../PrimeTwo/TranscendenceDegreeCount/Forest/LocalMapsAreGlobal.lean) |
 | Assembly.lean | 1 | [Forest/Main](Main.lean) → [Count/Assembly](../Assembly.lean) |
 | Eigenforms | 1 | [Forest/Stars](Stars.lean) → [AbelianSummands/Forest](../../Eigenforms/AbelianSummands/Forest.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

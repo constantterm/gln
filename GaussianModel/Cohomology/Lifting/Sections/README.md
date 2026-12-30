@@ -16,17 +16,42 @@ One exit from this directory is [ConstantFamily](ConstantFamily.lean), imported 
 
 [Sections/ConstantFamily](ConstantFamily.lean) → [State/Duality](../../State/Duality.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConstantFamily.lean](ConstantFamily.lean#L30) at line 30
+## Statement of `mem_colon`
 
-~~~lean
-theorem exists_wild_class [X.IsSmooth] : ∃ C > (0 : ℝ), ∀ (R : Type) [Ring R] [Algebra k R] [Norm R] [Neumann R] (μ : ClassSpace X R →L[ℝ] ℝ), ‖μ‖ ≤ 1 →
-~~~
+In this directory, [Sections.UniformRegularity](UniformRegularity.lean#L13) gives the following theorem. Section variables and instances remain in scope.
 
-From [Corank.lean](Corank.lean#L63) at line 63
+The conclusion is
 
-~~~lean
-theorem linearMapRealRank_push [Norm N] [Neumann N] (mem : ∀ j i, d j i ∈ X.O.timesDeg S δ) (e : δ + g' = g) (f : Map Y X) [f.Linear] (E : Y.Rep R) :
-~~~
+$$
+a \in \mathsf{colon} \thinspace t \thinspace I \leftrightarrow t \cdot a \in I
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_colon :
+    a ∈ colon t I ↔ t * a ∈ I
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GoodDegrees"]
+    m1["UniformRegularity"]
+    m2["ClosedSubscheme"]
+    m3["Thickening"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CechCohomology.GoodDegrees](../../../Ramanujan/Variety/CechCohomology/GoodDegrees.lean) · [Sections.UniformRegularity](UniformRegularity.lean) · [CechCohomology.ClosedSubscheme](../../../Ramanujan/Variety/CechCohomology/ClosedSubscheme.lean) · [Sections.Thickening](Thickening.lean)
 
 ## Files here
 
@@ -71,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Formal | 2 | [Sections/Corank](Corank.lean) → [Formal/Cokernel](../Formal/Cokernel.lean) |
 | State | 1 | [Sections/ConstantFamily](ConstantFamily.lean) → [State/Duality](../../State/Duality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

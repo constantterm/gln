@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [GaussianModel/Al
 
 [GeneratingSeries/Main](Main.lean) → [AllRanks/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L153) at line 153
+## Statement of `z_mem_avoid`
 
-~~~lean
-theorem local_log (i j γ) : ∃ (w : P → ℂ) (Y : Class P),
-~~~
+In this directory, [GeneratingSeries.Bracket](Bracket.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PoissonConverse/Lemmas.lean](PoissonConverse/Lemmas.lean#L144) at line 144
+- $( E : P \to \mathbb{R} )$
 
-~~~lean
-theorem integral_expTwoPiI {N : ℝ} (p : 0 < N) (m : ι → ℤ) :
-~~~
+The conclusion is
+
+$$
+\mathsf{cls} \thinspace ( z : P \to \mathbb{R} ) \in \mathsf{avoid} \thinspace E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem z_mem_avoid
+    (E : P → ℝ) :
+    cls (z : P → ℝ) ∈ avoid E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlaceSymmetries"]
+    m1["Bracket"]
+    m2["Product"]
+    m3["SupportedClasses"]
+    m4["LocalPolynomialFactors"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Limit.PlaceSymmetries](../Limit/PlaceSymmetries.lean) · [GeneratingSeries.Bracket](Bracket.lean) · [LabelsAndSlopes.Product](../LabelsAndSlopes/Product.lean) · [LabelsAndSlopes.SupportedClasses](../LabelsAndSlopes/SupportedClasses.lean) · [GeneratingSeries.LocalPolynomialFactors](LocalPolynomialFactors.lean)
 
 ## Subdirectories
 
@@ -91,5 +121,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LabelsAndSlopes | 1 | [PoissonConverse/Lemmas](PoissonConverse/Lemmas.lean) → [LabelsAndSlopes/ArrivalTimes](../LabelsAndSlopes/ArrivalTimes.lean) |
 | Main.lean | 1 | [GeneratingSeries/Main](Main.lean) → [AllRanks/Main](../Main.lean) |
 | Zeros | 1 | [GeneratingSeries/RapidDecay](RapidDecay.lean) → [Zeros/SparseCounting](../Zeros/SparseCounting.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

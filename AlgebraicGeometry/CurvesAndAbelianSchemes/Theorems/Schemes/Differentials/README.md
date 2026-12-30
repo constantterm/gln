@@ -16,17 +16,56 @@ One exit from this directory is [TopDifferentialsAffineSections](TopDifferential
 
 [Differentials/TopDifferentialsAffineSections](TopDifferentialsAffineSections.lean) → [NeronModels/TranslationExtensionMinimalModel](../../AbelianVarieties/NeronModels/TranslationExtensionMinimalModel.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TopDifferentialsAffineSections.lean](TopDifferentialsAffineSections.lean#L649) at line 649
+## Statement of `exists_affineOpen_le`
 
-~~~lean
-theorem AlgebraicGeometry.Scheme.Hom.topToSections_bijective_of_isAffineOpen
-~~~
+In this directory, [Differentials.TopDifferentialsBaseChange](TopDifferentialsBaseChange.lean#L522) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KaehlerAffineSections.lean](KaehlerAffineSections.lean#L256) at line 256
+- $\lbrace X : \mathsf{Scheme} . \lbrace u \rbrace \rbrace$
 
-~~~lean
-theorem AlgebraicGeometry.Scheme.Hom.kaehlerToSections_bijective_of_isAffineOpen
-~~~
+- $( O : X . \mathsf{Opens} )$
+
+- $( x : X )$
+
+- $( \mathsf{hx} : x \in O )$
+
+The conclusion is
+
+$$
+\exists W : X . \mathsf{Opens} , \mathsf{IsAffineOpen} \thinspace W \land x \in W \land W \le O
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_affineOpen_le
+    {X : Scheme.{u}}
+    (O : X.Opens)
+    (x : X)
+    (hx : x ∈ O) :
+    ∃ W : X.Opens, IsAffineOpen W ∧ x ∈ W ∧ W ≤ O
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KaehlerAffineSections"]
+    m1["TopDifferentials<br/>BaseChange"]
+    m2["KaehlerLocalBasis"]
+    m3["SectionsTensor"]
+    m4["JacobianInvariant<br/>TopFormOnOpens"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Differentials.KaehlerAffineSections](KaehlerAffineSections.lean) · [Differentials.TopDifferentialsBaseChange](TopDifferentialsBaseChange.lean) · [Differentials.KaehlerLocalBasis](KaehlerLocalBasis.lean) · [SheavesOfModules.SectionsTensor](../../../Definitions/SheavesOfModules/SectionsTensor.lean) · [RelativeGroupLaw.JacobianInvariantTopFormOnOpens](../RelativeGroupLaw/JacobianInvariantTopFormOnOpens.lean)
 
 ## Files here
 
@@ -63,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AbelianVarieties | 7 | [Differentials/TopDifferentialsAffineSections](TopDifferentialsAffineSections.lean) → [NeronModels/TranslationExtensionMinimalModel](../../AbelianVarieties/NeronModels/TranslationExtensionMinimalModel.lean) |
 | RelativeGroupLaw | 6 | [Differentials/SmoothLocallyFree](SmoothLocallyFree.lean) → [RelativeGroupLaw/JacobianInvariantTopFormOnOpens](../RelativeGroupLaw/JacobianInvariantTopFormOnOpens.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

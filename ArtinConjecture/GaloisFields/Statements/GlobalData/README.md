@@ -16,17 +16,52 @@ One exit from this directory is [Basic](Basic.lean), imported by [AutomorphicFor
 
 [GlobalData/Basic](Basic.lean) → [CyclicDescent/Main02](../../AutomorphicForms/CyclicDescent/Main02.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L12) at line 12
+## Statement of `stable_of_finiteGalois`
 
-~~~lean
-def ForAllGlobalDataNine (X : ∀ (p : ℕ) [Fact p.Prime] (d1 : I1) (d2 : I2 d1) (d3 : I3 p d1 d2) (d4 : I4 d3) (d5 : I5 d4) (d6 : I6 d5)
-~~~
+In this directory, [GlobalData.SmallerField](SmallerField.lean#L147) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BrauerHassePrinciple.lean](BrauerHassePrinciple.lean#L12) at line 12
+- $( \mathsf{L0} : \mathsf{Fld} )$
 
-~~~lean
-def HassePrincipleH2Odd : Prop := ∀ (F : Fld), FiniteDimensional ℚ F → ∀ (l : ℕ), l.Prime → l ≠ 2 → ∀ (d : ℕ)
-~~~
+- $( \mathsf{hL0} : \mathsf{FinGal} \thinspace \mathsf{L0} )$
+
+The conclusion is
+
+$$
+\forall g : \mathsf{AbsGaloisRat} , \forall x \in \mathsf{L0} , g \thinspace x \in \mathsf{L0}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem stable_of_finiteGalois
+    (L0 : Fld)
+    (hL0 : FinGal L0) :
+    ∀ g : AbsGaloisRat, ∀ x ∈ L0, g x ∈ L0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["SmallerField"]
+    m2["InductiveStep"]
+    m3["CrystallineLiftingRings"]
+    m4["CMField"]
+    m5["DerivedSeries"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GlobalData.Basic](Basic.lean) · [GlobalData.SmallerField](SmallerField.lean) · [CharactersWithLocalConditions.InductiveStep](../../../../Functoriality/SmallRank/NumberFields/CharactersWithLocalConditions/InductiveStep.lean) · [GaloisDeformations.CrystallineLiftingRings](../GaloisDeformations/CrystallineLiftingRings.lean) · [AuxiliaryData.CMField](../../NumberFields/AuxiliaryData/CMField.lean) · [AuxiliaryData.DerivedSeries](../../NumberFields/AuxiliaryData/DerivedSeries.lean)
 
 ## Files here
 
@@ -72,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 7 | [GlobalData/AxisData](AxisData.lean) → [AutomorphyLifting/Part03](../../Assembly/AutomorphyLifting/Part03.lean) |
 | ClassFieldTheory | 7 | [GlobalData/AlgebraicCharacter](AlgebraicCharacter.lean) → [AlgebraicCharacterExistence/CharacterLemma](../../ClassFieldTheory/AlgebraicCharacterExistence/CharacterLemma.lean) |
 | GaloisCohomology | 6 | [GlobalData/BrauerHassePrinciple](BrauerHassePrinciple.lean) → [CocycleApproximation/Main](../../GaloisCohomology/CocycleApproximation/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

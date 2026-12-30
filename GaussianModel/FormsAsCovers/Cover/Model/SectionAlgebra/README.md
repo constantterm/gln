@@ -16,17 +16,52 @@ One exit from this directory is [Towers](Towers.lean), imported by [Model/Flat/N
 
 [SectionAlgebra/Towers](Towers.lean) → [Flat/NoCommonZero](../../../MainTheorem/Model/Flat/NoCommonZero.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Towers.lean](Towers.lean#L94) at line 94
+## Statement of `isFree_iff`
 
-~~~lean
-theorem Bounded.mem_sec (b : Bounded F) {big big'} {s : (tower S big).Ring} {s' : (tower S' big').Ring} (zero : s = 0 → s' = 0)
-~~~
+In this directory, [SectionAlgebra.Scalars](Scalars.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Scalars.lean](Scalars.lean#L49) at line 49
+- $[ \mathsf{Consts} \thinspace F \thinspace G ]$
 
-~~~lean
-theorem Independent.norm_le {x : AddChar E G} {x' : AddChar E G'} (h : Independent j x) (h' : Independent j' x') (c : ∀ k s, Commute (x k) s)
-~~~
+- $\lbrace x : E \to G \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{IsFree} \thinspace F \thinspace x \leftrightarrow \mathsf{Independent} \thinspace ( \mathsf{emb} \thinspace F \thinspace G ) \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isFree_iff
+    [Consts F G]
+    {x : E → G} :
+    IsFree F x ↔ Independent (emb F G) x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ScalarVariables"]
+    m1["Scalars"]
+    m2["GeneratedSubfields"]
+    m3["Independence"]
+    m4["CompositumVarieties"]
+    m5["GradingVariables"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SectionAlgebra.ScalarVariables](ScalarVariables.lean) · [SectionAlgebra.Scalars](Scalars.lean) · [OperatorCorrespondence.GeneratedSubfields](../../../../Foundations/Laurent/OperatorCorrespondence/GeneratedSubfields.lean) · [TotalSpace.Independence](../../../FibrePowers/TotalSpace/Independence.lean) · [SectionAlgebra.CompositumVarieties](CompositumVarieties.lean) · [FreeAction.GradingVariables](../../../MainTheorem/Transport/FreeAction/GradingVariables.lean)
 
 ## Files here
 
@@ -62,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | MainTheorem | 6 | [SectionAlgebra/Towers](Towers.lean) → [Flat/NoCommonZero](../../../MainTheorem/Model/Flat/NoCommonZero.lean) |
 | Main.lean | 1 | [SectionAlgebra/Main](Main.lean) → [Model/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

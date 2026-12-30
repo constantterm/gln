@@ -16,17 +16,53 @@ One exit from this directory is [DirectSums](DirectSums.lean), imported by [Cros
 
 [Depth/DirectSums](DirectSums.lean) → [Stokes/ModuleCopies](../Stokes/ModuleCopies.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DirectSums.lean](DirectSums.lean#L83) at line 83
+## Statement of `window_of_hom`
 
-~~~lean
-theorem Piece.exists_copies : ∃ C : ℕ, ∀ {K : Lin} [Tensor K] [ValuedField K] {α : Type} [Fintype α] [DecidableEq α] {A : Nets (Fin 2) n} {P : Unit → A.Parts} {ν}
-~~~
+In this directory, [Depth.DirectSums](DirectSums.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ModuleNumbers.lean](ModuleNumbers.lean#L230) at line 230
+- $\lbrace a \thinspace b \thinspace s \thinspace L \rbrace$
 
-~~~lean
-theorem number_add (φ : ∀ i, (M i).Hom (N i)) (long : ∀ i, (F i).IsLong) (p : Regular l u fun i => (φ i).kernel) (q : Regular l u fun i => (φ i).image) :
-~~~
+- $( m : s \in A . \mathsf{hom} \thinspace a \thinspace b )$
+
+- $( l : b \in \mathsf{window} \thinspace ( \mathsf{Fin} \thinspace 2 ) \thinspace L )$
+
+The conclusion is
+
+$$
+s = 0 \lor a \in \mathsf{window} \thinspace ( \mathsf{Fin} \thinspace 2 ) \thinspace L
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem window_of_hom
+    {a b s L}
+    (m : s ∈ A.hom a b)
+    (l : b ∈ window (Fin 2) L) :
+    s = 0 ∨ a ∈ window (Fin 2) L
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ImageQuotient"]
+    m1["DirectSums"]
+    m2["ModuleCopies"]
+    m3["MeanOfNumbers"]
+    m4["ScaledApproximate<br/>Isomorphisms"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Stokes.ImageQuotient](../Stokes/ImageQuotient.lean) · [Depth.DirectSums](DirectSums.lean) · [Stokes.ModuleCopies](../Stokes/ModuleCopies.lean) · [Gauge.MeanOfNumbers](../Gauge/MeanOfNumbers.lean) · [Sections.ScaledApproximateIsomorphisms](../Sections/ScaledApproximateIsomorphisms.lean)
 
 ## Files here
 
@@ -62,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Gauge | 2 | [Depth/DirectSums](DirectSums.lean) → [Gauge/MeanOfNumbers](../Gauge/MeanOfNumbers.lean) |
 | Lifting | 2 | [Depth/ModuleNumbers](ModuleNumbers.lean) → [AbsoluteField/PackedTestNumber](../../Lifting/AbsoluteField/PackedTestNumber.lean) |
 | Stokes | 2 | [Depth/DirectSums](DirectSums.lean) → [Stokes/ModuleCopies](../Stokes/ModuleCopies.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

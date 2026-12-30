@@ -16,17 +16,49 @@ One exit from this directory is [Basic](Basic.lean), imported by [InnerNilpotent
 
 [AdjointOperator/Basic](Basic.lean) → [RankBound/ClosedGroupPassage](../RankBound/ClosedGroupPassage.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L113) at line 113
+## Statement of `intersectionForm_antisymm`
 
-~~~lean
-theorem ad_D {H0 : Subgroup (padicInertiaSubgroup p)} {ρ : H0 →* MulAut F} {T : Module.End ℂ_[p] (F → ℂ_[p])} {V : Subgroup F}
-~~~
+In this directory, [AdjointOperator.GoodPairs](GoodPairs.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GoodPairs.lean](GoodPairs.lean#L79) at line 79
+- $( \varphi \thinspace \psi : V \to \mathbb{C} \mathbf{N1} [ p ] )$
 
-~~~lean
-theorem ad_sup (hB : Bas p ρ T V) (hS : IsSurfaceGroupQuotient p ρ V g α β) (hg : 8 ≤ g) {l : (V → ℂ_[p]) →ₗ[ℂ_[p]] ℂ_[p]}
-~~~
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\mathsf{om} \thinspace p \thinspace \alpha \thinspace \beta \thinspace \varphi \thinspace \psi = - \mathsf{om} \thinspace p \thinspace \alpha \thinspace \beta \thinspace \psi \thinspace \varphi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem intersectionForm_antisymm
+    (φ ψ : V → ℂ_[p]) :
+    om p α β φ ψ = -om p α β ψ φ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClassUniqueness"]
+    m1["GoodPairs"]
+    m2["StablePair"]
+    m3["WholeGroupCase"]
+    m4["QuadraticFunctions"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[AdjointOperator.ClassUniqueness](ClassUniqueness.lean) · [AdjointOperator.GoodPairs](GoodPairs.lean) · [AdjointOperator.StablePair](StablePair.lean) · [TwistedClasses.WholeGroupCase](../TwistedClasses/WholeGroupCase.lean) · [KoszulAlgebra.QuadraticFunctions](../KoszulAlgebra/QuadraticFunctions.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Transfer | 2 | [AdjointOperator/Basic](Basic.lean) → [Transfer/ConjugationInvariance](../Transfer/ConjugationInvariance.lean) |
 | TwistedClasses | 2 | [AdjointOperator/GoodPairs](GoodPairs.lean) → [TwistedClasses/WholeGroupCase](../TwistedClasses/WholeGroupCase.lean) |
 | AllJets | 1 | [AdjointOperator/Basic](Basic.lean) → [NilpotentDerivation/PolynomialWeights](../../AllJets/NilpotentDerivation/PolynomialWeights.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

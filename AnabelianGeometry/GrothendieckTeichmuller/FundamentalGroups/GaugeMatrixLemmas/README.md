@@ -16,17 +16,47 @@ One exit from this directory is [Part16](Part16.lean), imported by [FundamentalG
 
 [GaugeMatrixLemmas/Part16](Part16.lean) → [GaugeMatrix/Main](../GaugeMatrix/Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part16.lean](Part16.lean#L16) at line 16
+## Statement of `lattice_one_iff_exists_intVector`
 
-~~~lean
-theorem gaugeMatrix_fifth_lemma (l : BaseFacts) (hRK : ForgetTransportLiftCompatibility) (hJ0 : J0) (hK4 : K4) (hCO : UniformizationAuxStatement) (_hK0 : K0) : T2 := by
-~~~
+In this directory, [GaugeMatrixLemmas.Part13](Part13.lean#L153) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part10.lean](Part10.lean#L79) at line 79
+- $( v : V )$
 
-~~~lean
-theorem qn1_of_qn0_c2_k2_k4_rk (l : BaseFacts) (hQN0 : PointFollowsPoint) (hC2 : C2) (hK2 : K2) (hK4 : K4) (hRK : ForgetTransportLiftCompatibility) : TwistNameFact1 := by
-~~~
+The conclusion is
+
+$$
+\mathsf{Lat} \thinspace 1 \thinspace v \leftrightarrow \exists q , v = \mathsf{rv} \thinspace q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lattice_one_iff_exists_intVector
+    (v : V) :
+    Lat 1 v ↔ ∃ q, v = rv q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part02"]
+    m1["Part13"]
+    m2["GaugeMatrix.Main"]
+    m3["Part07"]
+    m4["Grothendieck<br/>Teichmuller.Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Uniformization.Part02](../../EllipticCurves/Uniformization/Part02.lean) · [GaugeMatrixLemmas.Part13](Part13.lean) · [GaugeMatrix.Main](../GaugeMatrix/Main.lean) · [RationalLemmas.Part07](../RationalLemmas/Part07.lean) · [GrothendieckTeichmuller.Main](../../Assembly/GrothendieckTeichmuller/Main.lean)
 
 ## Files here
 
@@ -73,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GaugeMatrix | 19 | [GaugeMatrixLemmas/Part01](Part01.lean) → [GaugeMatrix/MatrixAssembly](../GaugeMatrix/MatrixAssembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

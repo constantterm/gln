@@ -16,17 +16,48 @@ One exit from this directory is [Conjunction](Conjunction.lean), imported by [As
 
 [Hypotheses/Conjunction](Conjunction.lean) → [Implications/Part07](../Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Conjunction.lean](Conjunction.lean#L133) at line 133
+## Statement of `trdeg_bot`
 
-~~~lean
-theorem join (hHt : PHt) (hB : TheoremConjunctionSecond) (hC : TheoremConjunctionThird) (hD : TheoremConjunctionFourth) (hZarhinCorrespondenceImplication : ConjunctImplication) (hCo : PadicSections.G.Za…
-~~~
+In a related module on the import path, [CurveWithForm.ZeroGroup](../../Curves/CurveWithForm/ZeroGroup.lean#L29) gives the following theorem. Section variables and instances remain in scope.
 
-From [Bundle.lean](Bundle.lean#L38) at line 38
+Here $\mathbf{N1}$ denotes `IntermediateField`.
 
-~~~lean
-structure PadicSections.G.AssembledHypothesisBundle.P : Prop where
-~~~
+The conclusion is
+
+$$
+\mathsf{Algebra} . \mathsf{trdeg} \thinspace K \thinspace ( \bot : \mathbf{N1} \thinspace K \thinspace \Omega ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem trdeg_bot :
+    Algebra.trdeg K (⊥ : IntermediateField K Ω) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ZeroGroup"]
+    m1["Conjunction"]
+    m2["Constants"]
+    m3["DegreeBoundStatements"]
+    m4["QuadraticAnd<br/>SpecializationDefs"]
+    m5["Part07"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m4 --> m1
+    m1 --> m5
+```
+
+[CurveWithForm.ZeroGroup](../../Curves/CurveWithForm/ZeroGroup.lean) · [Hypotheses.Conjunction](Conjunction.lean) · [ThetaStatements.Constants](../../AbelianVarieties/ThetaStatements/Constants.lean) · [NormalisedValues.DegreeBoundStatements](../../AbelianVarieties/NormalisedValues/DegreeBoundStatements.lean) · [ThetaFunctions.QuadraticAndSpecializationDefs](../../AbelianVarieties/ThetaFunctions/QuadraticAndSpecializationDefs.lean) · [Implications.Part07](../Implications/Part07.lean)
 
 ## Files here
 
@@ -55,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Implications | 7 | [Hypotheses/Bundle](Bundle.lean) → [Implications/Part07](../Implications/Part07.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

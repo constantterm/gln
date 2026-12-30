@@ -16,17 +16,45 @@ One exit from this directory is [PrimeChains](PrimeChains.lean), imported by [Al
 
 [KunzHeightFormula/PrimeChains](PrimeChains.lean) → [RigidSpaces/Tangent](../../../AllFields/RigidSpaces/Tangent.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PrimeChains.lean](PrimeChains.lean#L121) at line 121
+## Statement of `val_mul`
 
-~~~lean
-theorem primeClosureDim_eq_main {A : Type} [CommRing A] [IsNoetherianRing A] [ArtinAllFields.FFinite p A]
-~~~
+In this directory, [KunzHeightFormula.DimensionOne](DimensionOne.lean#L115) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DimensionOne.lean](DimensionOne.lean#L317) at line 317
+- $( x \thinspace y : \mathsf{Fr} \thinspace p \thinspace R )$
 
-~~~lean
-theorem ring_main {R K : Type} [CommRing R] [IsDomain R] [IsLocalRing R] [IsNoetherianRing R]
-~~~
+The conclusion is
+
+$$
+\mathsf{val} \thinspace p \thinspace R \thinspace ( x \cdot y ) = \mathsf{val} \thinspace p \thinspace R \thinspace x \cdot \mathsf{val} \thinspace p \thinspace R \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem val_mul
+    (x y : Fr p R) :
+    val p R (x * y) = val p R x * val p R y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrobeniusDegree"]
+    m1["DimensionOne"]
+    m2["PrimeChains"]
+    m3["Tangent"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[KunzHeightFormula.FrobeniusDegree](FrobeniusDegree.lean) · [KunzHeightFormula.DimensionOne](DimensionOne.lean) · [KunzHeightFormula.PrimeChains](PrimeChains.lean) · [RigidSpaces.Tangent](../../../AllFields/RigidSpaces/Tangent.lean)
 
 ## Files here
 
@@ -53,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [KunzHeightFormula/PrimeChains](PrimeChains.lean) → [RigidSpaces/Tangent](../../../AllFields/RigidSpaces/Tangent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

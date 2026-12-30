@@ -16,17 +16,48 @@ One exit from this directory is [Bound](Bound.lean), imported by [GeneralLinear/
 
 [InducedPairing/Bound](Bound.lean) → [EveryPlace/Assembly](../../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Bound.lean](Bound.lean#L19) at line 19
+## Statement of `getD_fst_eq_mir_getD_fst`
 
-~~~lean
-theorem main : ArchimedeanWhittakerIntegrals.ModulusCharacterKernelRules → ArchimedeanModels.St_top → SmoothVectorTranslationBound → UnitaryIntegralInvariance → CoefficientJointContinuity → PrincipalSer…
-~~~
+In this directory, [InducedPairing.NonvanishingStep](NonvanishingStep.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Convolution.lean](Convolution.lean#L10) at line 10
+- $( L : \mathsf{List} \thinspace \mathsf{CharacterEntry} )$
 
-~~~lean
-theorem main : JacquetFunctionals.St_k1 → JacquetFunctionals.InducedSpaceStability → SmoothVectorsStableUnderDerivatives → SmoothVectorTranslationBound → GroupIntegralInversionInvariant → St_int → Princ…
-~~~
+- $( j : \mathbb{N} )$
+
+The conclusion is
+
+$$
+( L . \mathsf{getD} \thinspace j \thinspace 0 ) . 1 = ( ( \mathsf{mir} \thinspace L ) . \mathsf{getD} \thinspace j \thinspace 0 ) . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem getD_fst_eq_mir_getD_fst
+    (L : List CharacterEntry)
+    (j : ℕ) :
+    (L.getD j 0).1 = ((mir L).getD j 0).1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NonzeroAlmostEverywhere"]
+    m1["NonvanishingStep"]
+    m2["NonvanishingInduction"]
+    m3["Nonvanishing"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[InducedPairing.NonzeroAlmostEverywhere](NonzeroAlmostEverywhere.lean) · [InducedPairing.NonvanishingStep](NonvanishingStep.lean) · [InducedPairing.NonvanishingInduction](NonvanishingInduction.lean) · [InducedPairing.Nonvanishing](Nonvanishing.lean)
 
 ## Files here
 
@@ -78,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryPlace | 8 | [InducedPairing/Bound](Bound.lean) → [EveryPlace/Assembly](../../../../EveryPlace/Assembly.lean) |
 | LFunctions | 2 | [InducedPairing/ConjugateLinearity](ConjugateLinearity.lean) → [PoissonSummation/CoefficientBound](../../LFunctions/PoissonSummation/CoefficientBound.lean) |
 | AutomorphicForms | 1 | [InducedPairing/UnitarySupNorm](UnitarySupNorm.lean) → [RieszRepresentation/DenseSubspace](../../AutomorphicForms/RieszRepresentation/DenseSubspace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

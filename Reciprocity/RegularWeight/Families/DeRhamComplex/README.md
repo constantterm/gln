@@ -16,17 +16,51 @@ One exit from this directory is [Charts](Charts.lean), imported by [Families/Cla
 
 [DeRhamComplex/Charts](Charts.lean) → [Classicality/ClassicalityFromGauge](../Classicality/ClassicalityFromGauge.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Charts.lean](Charts.lean#L542) at line 542
+## Statement of `pullback_zero`
 
-~~~lean
-theorem subsingleton_forms_of_card_lt (k : ℕ) (hk : Fintype.card (PositiveRootVariables L S) < k) (M : ProfiniteCoefficientModule A L.IwahoriTorusMonoid)
-~~~
+In this directory, [DeRhamComplex.WeightedBounds](WeightedBounds.lean#L338) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FormKernel.lean](FormKernel.lean#L90) at line 90
+- $( y : \iota \to \mathbf{N1} \thinspace I \thinspace \iota )$
 
-~~~lean
-theorem reprD : PartialFormKernelRepresents := by
-~~~
+Here $\mathbf{N1}$ denotes `RestrictedSeriesSubalgebra`.
+
+The conclusion is
+
+$$
+\mathsf{pbR} \thinspace I \thinspace y \thinspace ( 0 : \mathsf{Finset} \thinspace \iota \to \mathbf{N1} \thinspace I \thinspace \iota ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pullback_zero
+    (y : ι → RestrictedSeriesSubalgebra I ι) :
+    pbR I y (0 : Finset ι → RestrictedSeriesSubalgebra I ι) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CartanHomotopy"]
+    m1["WeightedBounds"]
+    m2["Derivatives"]
+    m3["WeightedSubstitution"]
+    m4["Charts"]
+    m5["FormMatrices"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[DeRhamComplex.CartanHomotopy](CartanHomotopy.lean) · [DeRhamComplex.WeightedBounds](WeightedBounds.lean) · [TateSeries.Derivatives](../../RigidGeometry/TateSeries/Derivatives.lean) · [WeightChange.WeightedSubstitution](../../Statements/WeightChange/WeightedSubstitution.lean) · [DeRhamComplex.Charts](Charts.lean) · [DeRhamComplex.FormMatrices](FormMatrices.lean)
 
 ## Files here
 
@@ -64,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Classicality | 6 | [DeRhamComplex/Charts](Charts.lean) → [Classicality/ClassicalityFromGauge](../Classicality/ClassicalityFromGauge.lean) |
 | WeightFlag | 3 | [DeRhamComplex/Charts](Charts.lean) → [WeightFlag/CoordinateDerivatives](../WeightFlag/CoordinateDerivatives.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

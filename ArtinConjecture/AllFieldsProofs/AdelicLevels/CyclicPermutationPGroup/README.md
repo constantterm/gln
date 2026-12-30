@@ -16,17 +16,45 @@ One exit from this directory is [Frame](Frame.lean), imported by [AutomorphicCou
 
 [CyclicPermutationPGroup/Frame](Frame.lean) → [Count/PGroup](../../RankInduction/AutomorphicCount/Count/PGroup.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Frame.lean](Frame.lean#L206) at line 206
+## Statement of `commonEigenvector_ne_zero`
 
-~~~lean
-theorem exists_pgroup (k : Type) [Field k] [NumberField k] [IsCMField k] (n : ℕ) (unr : UnitaryLift.Unr k)
-~~~
+In this directory, [CyclicPermutationPGroup.CommonEigenvectors](CommonEigenvectors.lean#L352) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CommonEigenvectors.lean](CommonEigenvectors.lean#L364) at line 364
+- $( x : \mathbf{N1} \thinspace p \thinspace m )$
 
-~~~lean
-theorem exists_diag : ∃ P : GL (CyclicBlockIndex p m) K,
-~~~
+Here $\mathbf{N1}$ denotes `CyclicBlockIndex`.
+
+The conclusion is
+
+$$
+\mathsf{uv} \thinspace b \thinspace \varphi \thinspace \psi \thinspace x \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem commonEigenvector_ne_zero
+    (x : CyclicBlockIndex p m) :
+    uv b φ ψ x ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CommonEigenvectors"]
+    m1["Frame"]
+    m2["PGroup"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[CyclicPermutationPGroup.CommonEigenvectors](CommonEigenvectors.lean) · [CyclicPermutationPGroup.Frame](Frame.lean) · [Count.PGroup](../../RankInduction/AutomorphicCount/Count/PGroup.lean)
 
 ## Files here
 
@@ -53,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 1 | [CyclicPermutationPGroup/Frame](Frame.lean) → [Count/PGroup](../../RankInduction/AutomorphicCount/Count/PGroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Defs](Defs.lean), imported by [Operators/TestVe
 
 [InducedModule/Defs](Defs.lean) → [TestVectors/CoefficientMaps](../CoefficientMaps.lean) → … 12 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L22) at line 22
+## Statement of `β_β`
 
-~~~lean
-@[simp] theorem coeffTest_apply (la : (Af K)ˣ → A) (ℓ : A →+ R) (e : V →ₗ[R] W) (x f) (a : GA K N) (b) : coeffTest la ℓ e x f a b = ℓ (la x * b) • e (f a) := rfl
-~~~
+In this directory, [InducedModule.LocalOperator](LocalOperator.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalOperator.lean](LocalOperator.lean#L126) at line 126
+- $( b \thinspace b^{\prime} \thinspace w )$
 
-~~~lean
-theorem loc_int (k : IsInt J σ r v m) (w) : (IsSch .univ fun g => I.β 1 (I.act g⁻¹ w)) ∧ ∀ D, I.loc r v D w = integ (m D) fun g => I.β 1 (I.act g⁻¹ w) := by
-~~~
+The conclusion is
+
+$$
+I . \beta \thinspace b \thinspace ( I . \beta \thinspace b^{\prime} \thinspace w ) = I . \beta \thinspace ( b \cdot b^{\prime} ) \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem β_β
+    (b b' w) :
+    I.β b (I.β b' w) = I.β (b * b') w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["VectorIntegral"]
+    m1["LocalOperator"]
+    m2["LocalGroup"]
+    m3["Value"]
+    m4["IdeleDependence"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[TestVectors.VectorIntegral](../VectorIntegral.lean) · [InducedModule.LocalOperator](LocalOperator.lean) · [TestVectors.LocalGroup](../LocalGroup.lean) · [BoundedChains.Value](../../../Analysis/MatrixCoefficients/BoundedChains/Value.lean) · [TestVectors.IdeleDependence](../IdeleDependence.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | IdeleDependence.lean | 1 | [InducedModule/LocalOperator](LocalOperator.lean) → [TestVectors/IdeleDependence](../IdeleDependence.lean) |
 | IdelicFormFamily.lean | 1 | [InducedModule/Main](Main.lean) → [TestVectors/IdelicFormFamily](../IdelicFormFamily.lean) |
 | LocalGroup.lean | 1 | [InducedModule/Defs](Defs.lean) → [TestVectors/LocalGroup](../LocalGroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

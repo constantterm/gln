@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [ProPReciprocityL
 
 [Theta/Main](Main.lean) → [BaseCases/Main](../Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `exists_denominator`
 
-~~~lean
-theorem curveStep (hF : FormsStep) : CurveStep := Theta.curveStep_of_inRow hF (inRow_of stk)
-~~~
+In this directory, [Theta.Lattice](Lattice.lean#L160) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Curve.lean](Curve.lean#L140) at line 140
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem curveStep_of_inRow (hF : FormsStep) (hI : InRow) : CurveStep := by
-~~~
+- $( A : \mathsf{Mat} \thinspace \mathbb{Q} \thinspace n )$
+
+The conclusion is
+
+$$
+\exists ( D : \mathbb{N} ) \thinspace ( B : \mathsf{Mat} \thinspace \mathbb{Z} \thinspace n ) , D \ne 0 \land \forall i \thinspace j , A \thinspace i \thinspace j = B \thinspace i \thinspace j / D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_denominator
+    {n : ℕ}
+    (A : Mat ℚ n) :
+    ∃ (D : ℕ) (B : Mat ℤ n), D ≠ 0 ∧ ∀ i j, A i j = B i j / D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Jacobi"]
+    m1["Lattice"]
+    m2["CurveSteps"]
+    m3["SectionSums"]
+    m4["Level"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Theta.Jacobi](Jacobi.lean) · [Theta.Lattice](Lattice.lean) · [BaseCases.CurveSteps](../CurveSteps.lean) · [ThetaSections.SectionSums](../../../../AbelianVarieties/MumfordTate/TateForms/AbelianVarieties/ThetaSections/SectionSums.lean) · [Theta.Level](Level.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Theta/Main](Main.lean) → [BaseCases/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

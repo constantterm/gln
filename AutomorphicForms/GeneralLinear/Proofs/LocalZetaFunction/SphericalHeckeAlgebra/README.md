@@ -16,17 +16,48 @@ One exit from this directory is [Annihilation](Annihilation.lean), imported by [
 
 [SphericalHeckeAlgebra/Annihilation](Annihilation.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Annihilation.lean](Annihilation.lean#L118) at line 118
+## Statement of `le_of_mem_vars_sg`
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.St_base → SymmetricFunctions.LocalIwasawaDecomposition₃ → GodementJacquet.AllBlockMatrixIdentities → AdelicAnalysis.St_bas → ConverseTheoremPreliminaries.Sphe…
-~~~
+In this directory, [SphericalHeckeAlgebra.VariableTruncation](VariableTruncation.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Eigenvalues.lean](Eigenvalues.lean#L41) at line 41
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem main : SphericalHeckeScalarAction := by
-~~~
+- $( F : \mathsf{MvPolynomial} \thinspace \mathbb{N} \thinspace \mathbb{C} )$
+
+The conclusion is
+
+$$
+\forall j \in ( \mathsf{sg} \thinspace n \thinspace F ) . \mathsf{vars} , j \le n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_of_mem_vars_sg
+    (n : ℕ)
+    (F : MvPolynomial ℕ ℂ) :
+    ∀ j ∈ (sg n F).vars, j ≤ n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SphericalHeckeOperators"]
+    m1["VariableTruncation"]
+    m2["TwoVariableRelation"]
+    m3["BlockRestriction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LocalZetaFunction.SphericalHeckeOperators](../../../LocalZetaFunction/SphericalHeckeOperators.lean) · [SphericalHeckeAlgebra.VariableTruncation](VariableTruncation.lean) · [HeckeRelation.TwoVariableRelation](../../GodementJacquet/HeckeRelation/TwoVariableRelation.lean) · [SphericalHeckeAlgebra.BlockRestriction](BlockRestriction.lean)
 
 ## Files here
 
@@ -66,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LocalLevelBound | 3 | [SphericalHeckeAlgebra/CommutingOperators](CommutingOperators.lean) → [LocalLevelBound/CommonLevel](../../LocalLevelBound/CommonLevel.lean) |
 | GammaMultiplicativity | 1 | [SphericalHeckeAlgebra/DoubleCosets](DoubleCosets.lean) → [InverseTranspose/HeckeCosetBijection](../../GammaMultiplicativity/InverseTranspose/HeckeCosetBijection.lean) |
 | GammaPoleCount | 1 | [SphericalHeckeAlgebra/DoubleCosets](DoubleCosets.lean) → [GammaPoleCount/DualFunctions](../../GammaPoleCount/DualFunctions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

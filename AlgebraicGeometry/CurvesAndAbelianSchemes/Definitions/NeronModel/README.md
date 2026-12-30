@@ -16,17 +16,48 @@ One exit from this directory is [WeakNeronModel](WeakNeronModel.lean), imported 
 
 [NeronModel/WeakNeronModel](WeakNeronModel.lean) → [NeronModels/JacobianExistenceHenselian](../../Theorems/AbelianVarieties/NeronModels/JacobianExistenceHenselian.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WeakNeronModel.lean](WeakNeronModel.lean#L131) at line 131
+## Statement of `subalgebra_eq_adjoin`
 
-~~~lean
-theorem not_catchesIndexOnePoints_empty [IsDomain R] [IsDiscreteValuationRing R] [IsFractionRing R K]
-~~~
+In this directory, [NeronModel.AffineDilatation](AffineDilatation.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SmoothnessDefect.lean](SmoothnessDefect.lean#L68) at line 68
+- $( I : \mathsf{Ideal} \thinspace A )$
 
-~~~lean
-theorem smoothnessDefect_id {R' : Type u} [CommRing R'] [IsLocalRing R']
-~~~
+- $( a : A )$
+
+The conclusion is
+
+$$
+\mathsf{subalgebra} \thinspace I \thinspace a = \mathsf{Algebra} . \mathsf{adjoin} \thinspace A \thinspace ( \mathsf{gen} \thinspace I \thinspace a )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem subalgebra_eq_adjoin
+    (I : Ideal A)
+    (a : A) :
+    subalgebra I a = Algebra.adjoin A (gen I a)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AffineDilatation"]
+    m1["SmoothnessDefectDecrease"]
+    m2["Smoothness<br/>DefectDilatation"]
+    m3["Localization"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[NeronModel.AffineDilatation](AffineDilatation.lean) · [NeronModels.SmoothnessDefectDecrease](../../Theorems/AbelianVarieties/NeronModels/SmoothnessDefectDecrease.lean) · [NeronModels.SmoothnessDefectDilatation](../../Theorems/AbelianVarieties/NeronModels/SmoothnessDefectDilatation.lean) · [AffineDilatation.Localization](../../Theorems/Algebra/AffineDilatation/Localization.lean)
 
 ## Files here
 
@@ -56,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Theorems | 52 | [NeronModel/SmoothnessDefect](SmoothnessDefect.lean) → [NeronModels/JacobianExistenceHenselian](../../Theorems/AbelianVarieties/NeronModels/JacobianExistenceHenselian.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

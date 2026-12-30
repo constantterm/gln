@@ -16,17 +16,52 @@ One exit from this directory is [FiniteAlgebraLocalDecomposition](FiniteAlgebraL
 
 [HenselianRings/FiniteAlgebraLocalDecomposition](FiniteAlgebraLocalDecomposition.lean) → [Limits/ClopenCover](../../../../../Functoriality/SmallRank/EtaleCohomology/Limits/ClopenCover.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FiniteAlgebraLocalDecomposition.lean](FiniteAlgebraLocalDecomposition.lean#L230) at line 230
+## Statement of `degree_poly_lt`
 
-~~~lean
-theorem HenselianLocalRing.exists_completeOrthogonalIdempotents_forall_isLocalRing_quotient_of_moduleFinite
-~~~
+In this directory, [HenselianRings.IdempotentLifting](IdempotentLifting.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteDomainIsLocal.lean](FiniteDomainIsLocal.lean#L150) at line 150
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem HenselianLocalRing.isLocalRing_of_isDomain_of_moduleFinite
-~~~
+- $( c : \mathsf{Fin} \thinspace n \to T )$
+
+The conclusion is
+
+$$
+( \mathsf{poly} \thinspace c ) . \mathsf{degree} \lt n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem degree_poly_lt
+    {n : ℕ}
+    (c : Fin n → T) :
+    (poly c).degree < n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EtaleSectionLift"]
+    m1["IdempotentLifting"]
+    m2["OpenCommand"]
+    m3["FiniteAlgebra<br/>LocalDecomposition"]
+    m4["FiniteDomainIsLocal"]
+    m5["JacobianBijective<br/>HomomorphismCharZero"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[HenselianRings.EtaleSectionLift](EtaleSectionLift.lean) · [HenselianRings.IdempotentLifting](IdempotentLifting.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [HenselianRings.FiniteAlgebraLocalDecomposition](FiniteAlgebraLocalDecomposition.lean) · [HenselianRings.FiniteDomainIsLocal](FiniteDomainIsLocal.lean) · [AlgebraicGroupStructure.JacobianBijectiveHomomorphismCharZero](../../Schemes/AlgebraicGroupStructure/JacobianBijectiveHomomorphismCharZero.lean)
 
 ## Files here
 
@@ -63,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelianVarieties | 2 | [HenselianRings/OfFiniteExtension](OfFiniteExtension.lean) → [BirationalGroupLaws/NeronFiniteEtaleDescent](../../AbelianVarieties/BirationalGroupLaws/NeronFiniteEtaleDescent.lean) |
 | ArtinConjecture | 1 | [HenselianRings/OfAdicComplete](OfAdicComplete.lean) → [UnramifiedExtension/TeichmullerLifts](../../../../../ArtinConjecture/GaloisFields/LocalFields/UnramifiedExtension/TeichmullerLifts.lean) |
 | Motives | 1 | [HenselianRings/OfAdicComplete](OfAdicComplete.lean) → [NeronOggShafarevich/CompletionIntegralClosure](../../../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/NeronOggShafarevich/CompletionIntegralClosure.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

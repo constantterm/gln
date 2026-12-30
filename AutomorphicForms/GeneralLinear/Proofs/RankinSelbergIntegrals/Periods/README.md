@@ -16,17 +16,56 @@ One exit from this directory is [HeckeOrbits](HeckeOrbits.lean), imported by [Lo
 
 [Periods/HeckeOrbits](HeckeOrbits.lean) → [SatakeParameters/CosetValues](../../LocalZetaFunction/SatakeParameters/CosetValues.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [HeckeOrbits.lean](HeckeOrbits.lean#L42) at line 42
+## Statement of `v_eq_one`
 
-~~~lean
-theorem valuation_det_dia_uniformizer {v : Pl k} {i : ℕ} (hi : i ≤ n) {ϖ : (v.adicCompletion k)ˣ} (hϖ : Unif v ϖ) :
-~~~
+In this directory, [Periods.HeckeOrbits](HeckeOrbits.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AsaiLocalElements.lean](AsaiLocalElements.lean#L71) at line 71
+- $\lbrace x \thinspace y : \mathsf{WithZero} \thinspace ( \mathsf{Multiplicative} \thinspace \mathbb{Z} ) \rbrace$
 
-~~~lean
-theorem ln_det_jFin_dia_eq_neg_mul_log (hb : AdeleComponentProperties k) (hc : AdelicGLComponentProperties k 1) (v : Pl k) (t : (v.adicCompletion k)ˣ) (j : ℤ)
-~~~
+- $( \mathsf{hx} : x \le 1 )$
+
+- $( \mathsf{hy} : y \le 1 )$
+
+- $( h : x \cdot y = 1 )$
+
+The conclusion is
+
+$$
+x = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem v_eq_one
+    {x y : WithZero (Multiplicative ℤ)}
+    (hx : x ≤ 1)
+    (hy : y ≤ 1)
+    (h : x * y = 1) :
+    x = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AsaiHeckeTransport"]
+    m1["HeckeOrbits"]
+    m2["AsaiHeckeAction"]
+    m3["CosetValues"]
+    m4["UnramifiedTranslation"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Periods.AsaiHeckeTransport](AsaiHeckeTransport.lean) · [Periods.HeckeOrbits](HeckeOrbits.lean) · [Periods.AsaiHeckeAction](AsaiHeckeAction.lean) · [SatakeParameters.CosetValues](../../LocalZetaFunction/SatakeParameters/CosetValues.lean) · [Sections.UnramifiedTranslation](../../EisensteinSums/Sections/UnramifiedTranslation.lean)
 
 ## Files here
 
@@ -66,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LocalZetaFunction | 2 | [Periods/HeckeOrbits](HeckeOrbits.lean) → [SatakeParameters/CosetValues](../../LocalZetaFunction/SatakeParameters/CosetValues.lean) |
 | PeriodLemmas | 2 | [Periods/HeckeOrbits](HeckeOrbits.lean) → [PeriodLemmas/PeriodBound](../../PeriodLemmas/PeriodBound.lean) |
 | EigenvectorFromZeros | 1 | [Periods/LocalDeterminant](LocalDeterminant.lean) → [BandPairing/ElementarySymmetricAdjoint](../../EigenvectorFromZeros/BandPairing/ElementarySymmetricAdjoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [IntegralStructures/LatticesOverPID](IntegralStr
 
 [IntegralStructures/LatticesOverPID](IntegralStructures/LatticesOverPID.lean) → [CrystallineBox/Statements](../PadicHodgeTheory/CrystallineBox/Statements.lean) → … 14 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [IntegralStructures/LatticesOverPID.lean](IntegralStructures/LatticesOverPID.lean#L545) at line 545
+## Statement of `finite_bound`
 
-~~~lean
-theorem ker_fac (hT : TateDataModulo l C d ι) (h : Res l' C d φ₀ c φ π) (t : M →ₗ[IntegralGroupRing₂ Γ] P1 l π)
-~~~
+In this subtree, [GeometryOfNumbers.ShortVectorsTheorem](GeometryOfNumbers/ShortVectorsTheorem.lean#L283) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntegralStructures/StableLattice.lean](IntegralStructures/StableLattice.lean#L20) at line 20
+- $( c : \mathsf{InfinitePlace} \thinspace F \to \mathbb{R} )$
 
-~~~lean
-theorem latGen {Γ : Type} [Group Γ] (ι : Ql l ≃+* ℂ) (E : Cf l) (fd : FiniteDimensional ℚ_[l] E) {δ : Type}
-~~~
+The conclusion is
+
+$$
+\exists C : \mathbb{R} , \forall w , c \thinspace w \le C
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem finite_bound
+    (c : InfinitePlace F → ℝ) :
+    ∃ C : ℝ, ∀ w, c w ≤ C
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ShortNames"]
+    m1["ShortVectorsTheorem"]
+    m2["MatrixInequalities"]
+    m3["StabiliserUnit"]
+    m4["MinkowskiIntegerVectors"]
+    m5["CoframeAction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.ShortNames](../../../ForMathlib/Compatibility/ShortNames.lean) · [GeometryOfNumbers.ShortVectorsTheorem](GeometryOfNumbers/ShortVectorsTheorem.lean) · [HermitianMatrices.MatrixInequalities](../Analysis/HermitianMatrices/MatrixInequalities.lean) · [UnitaryCusps.StabiliserUnit](../AutomorphicForms/UnitaryCusps/StabiliserUnit.lean) · [GeometryOfNumbers.MinkowskiIntegerVectors](GeometryOfNumbers/MinkowskiIntegerVectors.lean) · [AutomorphyFactor.CoframeAction](../ModuliSpaces/AutomorphyFactor/CoframeAction.lean)
 
 ## Subdirectories
 
@@ -59,5 +91,3 @@ theorem latGen {Γ : Type} [Group Γ] (ι : Ql l ≃+* ℂ) (E : Cf l) (fd : Fin
 | ModuliSpaces | 4 | [Flags/FlagAdaptedLatticeBasis](Flags/FlagAdaptedLatticeBasis.lean) → [IwahoriModels/Main](../ModuliSpaces/IwahoriModels/Main.lean) |
 | AbelianVarieties | 3 | [Flags/FlagAdaptedLatticeBasis](Flags/FlagAdaptedLatticeBasis.lean) → [IsogenyChains/Transversality](../AbelianVarieties/IsogenyChains/Transversality.lean) |
 | Schemes | 3 | [GeometryOfNumbers/LocalisedLattice](GeometryOfNumbers/LocalisedLattice.lean) → [OrdinaryLocusCover/Defs](../Schemes/OrdinaryLocusCover/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

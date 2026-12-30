@@ -16,11 +16,51 @@ One exit from this directory is [Statement](Statement.lean), imported by [Adeles
 
 [IntegrandMajorant/Statement](Statement.lean) → [IntegrandMajorant/ArchimedeanBound](../../Adeles/IntegrandMajorant/ArchimedeanBound.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L13) at line 13
+## Statement of `exists_adelicDenominatorBound`
 
-~~~lean
-def InfiniteComponentWeight (y : InfiniteAdeleRing k) : ℝ := ∏ w : InfinitePlace k, (1 + ‖y w‖) ^ (-3 : ℝ)
-~~~
+In a related module on the import path, [IntegrandMajorant.SupportCovering](../../Adeles/IntegrandMajorant/SupportCovering.lean#L94) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( x : \mathbf{N1} . \mathsf{Ad} \thinspace k )$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`, $\mathbf{N2}$ denotes `HasBoundedDenominator`.
+
+The conclusion is
+
+$$
+\exists D : \mathbb{N} , 0 \lt D \land \mathbf{N2} \thinspace D \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_adelicDenominatorBound
+    (x : RamanujanSelberg.Ad k) :
+    ∃ D : ℕ, 0 < D ∧ HasBoundedDenominator D x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["SupportCovering"]
+    m2["KernelContinuity"]
+    m3["ArchimedeanBound"]
+    m4["FiniteBound"]
+    m5["ArchimedeanNeighbourhood"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[IntegrandMajorant.Statement](Statement.lean) · [IntegrandMajorant.SupportCovering](../../Adeles/IntegrandMajorant/SupportCovering.lean) · [Slices.KernelContinuity](../Slices/KernelContinuity.lean) · [IntegrandMajorant.ArchimedeanBound](../../Adeles/IntegrandMajorant/ArchimedeanBound.lean) · [IntegrandMajorant.FiniteBound](../../Adeles/IntegrandMajorant/FiniteBound.lean) · [IntegrandMajorant.ArchimedeanNeighbourhood](../../Adeles/IntegrandMajorant/ArchimedeanNeighbourhood.lean)
 
 ## Files here
 
@@ -45,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Adeles | 4 | [IntegrandMajorant/Statement](Statement.lean) → [IntegrandMajorant/ArchimedeanBound](../../Adeles/IntegrandMajorant/ArchimedeanBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

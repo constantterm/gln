@@ -16,17 +16,46 @@ One exit from this directory is [ShortIntervalPrimes](ShortIntervalPrimes.lean),
 
 [Crossings/ShortIntervalPrimes](ShortIntervalPrimes.lean) → [GenericPrime/WindowWeight](../../GenericPrime/GenericPrime/WindowWeight.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ShortIntervalPrimes.lean](ShortIntervalPrimes.lean#L170) at line 170
+## Statement of `exists_large`
 
-~~~lean
-theorem sum_short : ∃ A : ℝ, ∀ δ ∈ Ioc (0 : ℝ) (1 / 2), ∀ u ≥ A * (1 + Real.log δ⁻¹), ∃ s : Finset Nat.Primes,
-~~~
+In this directory, [Crossings.ShortIntervalPrimes](ShortIntervalPrimes.lean#L141) gives the following theorem. Section variables and instances remain in scope.
 
-From [Scale.lean](Scale.lean#L75) at line 75
+The conclusion is
 
-~~~lean
-theorem eventually_crossed [Linear Z] : ∀ᶠ x : ℝ in atTop, T.Crossed x (T.crossing x) := by
-~~~
+$$
+\exists u : \mathbb{R} , \forall p : \mathsf{Nat} . \mathsf{Primes} , u \lt \mathsf{Real} . \mathsf{log} \thinspace p \to T . \mathsf{Large} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_large :
+    ∃ u : ℝ, ∀ p : Nat.Primes, u < Real.log p → T.Large p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Energy"]
+    m1["ShortIntervalPrimes"]
+    m2["Defs"]
+    m3["LowCostFlags"]
+    m4["TestProfileDivisors"]
+    m5["WindowWeight"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Cells.Energy](../../Cells/Energy.lean) · [Crossings.ShortIntervalPrimes](ShortIntervalPrimes.lean) · [CostFunction.Defs](../Defs.lean) · [Crossings.LowCostFlags](LowCostFlags.lean) · [Crossings.TestProfileDivisors](TestProfileDivisors.lean) · [GenericPrime.WindowWeight](../../GenericPrime/GenericPrime/WindowWeight.lean)
 
 ## Files here
 
@@ -66,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenericPrime | 3 | [Crossings/ShortIntervalPrimes](ShortIntervalPrimes.lean) → [GenericPrime/WindowWeight](../../GenericPrime/GenericPrime/WindowWeight.lean) |
 | Locality | 1 | [Crossings/LowCostFlags](LowCostFlags.lean) → [Locality/GateCost](../Locality/GateCost.lean) |
 | LowCostFlags.lean | 1 | [Crossings/Scale](Scale.lean) → [CostFunction/LowCostFlags](../LowCostFlags.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

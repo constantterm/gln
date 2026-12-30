@@ -16,17 +16,47 @@ One exit from this directory is [Herbrand](Herbrand.lean), imported by [LFunctio
 
 [Tree/Herbrand](Herbrand.lean) → [Conductor/SwanIntegrand](../../../AutomorphicForms/GeneralLinear/NumberFields/LFunctions/Conductor/SwanIntegrand.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Herbrand.lean](Herbrand.lean#L175) at line 175
+## Statement of `unique`
 
-~~~lean
-theorem sum_min_lower (h : IsFiltration R) (f : (R 0 : Set D).Finite) (s : ℝ) :
-~~~
+In this directory, [Tree.GenericPoints](GenericPoints.lean#L198) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InvariantProbabilities.lean](InvariantProbabilities.lean#L215) at line 215
+- $( k : \mathsf{Generic} \thinspace \Delta \thinspace V \thinspace y \thinspace a \thinspace s \thinspace q )$
 
-~~~lean
-theorem integral_spread {f : D → ℝ} {S : Set ℝ} (i : Integrable f (spread L S)) : ∫ σ, f σ ∂spread L S = ∫ r in S, ∫ σ, f σ ∂prob (L r) := by
-~~~
+The conclusion is
+
+$$
+\exists \sigma : \mathsf{inertia} \thinspace D , \mathsf{mv} \thinspace S \thinspace V \thinspace \sigma \thinspace p = q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unique
+    (k : Generic Δ V y a s q) :
+    ∃ σ : inertia D, mv S V σ p = q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Overlap"]
+    m1["Tree.GenericPoints"]
+    m2["Theorems"]
+    m3["Circles"]
+    m4["StandardRepresentation.<br/>GenericPoints"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Tree.Overlap](Overlap.lean) · [Tree.GenericPoints](GenericPoints.lean) · [Potential.Theorems](../Disc/Potential/Theorems.lean) · [Tree.Circles](Circles.lean) · [StandardRepresentation.GenericPoints](../Cone/StandardRepresentation/GenericPoints.lean)
 
 ## Files here
 
@@ -70,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Cone | 2 | [Tree/Results](Results.lean) → [Cone/PeriodicPlaces](../Cone/PeriodicPlaces.lean) |
 | AutomorphicForms | 1 | [Tree/Herbrand](Herbrand.lean) → [Conductor/SwanIntegrand](../../../AutomorphicForms/GeneralLinear/NumberFields/LFunctions/Conductor/SwanIntegrand.lean) |
 | Statement | 1 | [Tree/InvariantProbabilities](InvariantProbabilities.lean) → [Statement/WeilMeasure](../Statement/WeilMeasure.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

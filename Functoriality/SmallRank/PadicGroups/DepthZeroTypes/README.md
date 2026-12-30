@@ -16,17 +16,54 @@ One exit from this directory is [ConjugateUnramifiedTwist](ConjugateUnramifiedTw
 
 [DepthZeroTypes/ConjugateUnramifiedTwist](ConjugateUnramifiedTwist.lean) → [TensorProduct/FromCohomology](../../Assembly/TensorProduct/FromCohomology.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConjugateUnramifiedTwist.lean](ConjugateUnramifiedTwist.lean#L349) at line 349
+## Statement of `inner_ne_zero_iff`
 
-~~~lean
-theorem b3c (b3l : B3l) (b3ab : DepthZeroTypeSupercuspidal) (seed : Seed) (jl : SimpleTraceFormula.LocalJacquetLanglandsTransfer) (dv : SimpleTraceFormula.DivisionAlgebraUnitsProperties) (fl : Polarised…
-~~~
+In this directory, [DepthZeroTypes.TowerScalarProduct](TowerScalarProduct.lean#L37) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InertialCharacters.lean](InertialCharacters.lean#L156) at line 156
+- $\lbrace x : \mathbf{N1} . \mathsf{Pt} \rbrace$
 
-~~~lean
-theorem depthZeroTypeSupercuspidal_of_unramifiedTwist (h₁ : UnitaryIsobaricStrongMultiplicityOne) (h₂ : WeakLiftFormalProperties) (h₃ : WeakLiftNonSplitProperties) (h₄ : BCw) (h₅ : WeakLiftSplitExactnes…
-~~~
+- $\lbrace S \thinspace T : \mathsf{Multiset} \thinspace ( \mathsf{Cl} \thinspace x ) \rbrace$
+
+Here $\mathbf{N1}$ denotes `WeilDeligneTheory`, $\mathbf{N2}$ denotes `BaseChangeAndInduction`.
+
+The conclusion is
+
+$$
+\mathbf{N2} . \mathsf{ip} \thinspace S \thinspace T \ne 0 \leftrightarrow \exists a \in S , a \in T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma inner_ne_zero_iff
+    {x : WeilDeligneTheory.Pt}
+    {S T : Multiset (Cl x)} :
+    BaseChangeAndInduction.ip S T ≠ 0 ↔ ∃ a ∈ S, a ∈ T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConjugateClass"]
+    m1["TowerScalarProduct"]
+    m2["CharacterLPolynomials"]
+    m3["Statement"]
+    m4["ConjugateUnramifiedTwist"]
+    m5["InertialCharacters"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[DepthZeroTypes.ConjugateClass](ConjugateClass.lean) · [DepthZeroTypes.TowerScalarProduct](TowerScalarProduct.lean) · [QuadraticInduction.CharacterLPolynomials](../../AutomorphicForms/QuadraticInduction/CharacterLPolynomials.lean) · [HarrisTrick.Statement](../../GaloisRepresentations/HarrisTrick/Statement.lean) · [DepthZeroTypes.ConjugateUnramifiedTwist](ConjugateUnramifiedTwist.lean) · [DepthZeroTypes.InertialCharacters](InertialCharacters.lean)
 
 ## Files here
 
@@ -61,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 8 | [DepthZeroTypes/ConjugateUnramifiedTwist](ConjugateUnramifiedTwist.lean) → [TensorProduct/FromCohomology](../../Assembly/TensorProduct/FromCohomology.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

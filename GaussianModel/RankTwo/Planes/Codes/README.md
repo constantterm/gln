@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [RankTwo/Planes/M
 
 [Codes/Main](Main.lean) → [Planes/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `mem_cell`
 
-~~~lean
-theorem spellings : Spellings := inferInstance
-~~~
+In this directory, [Codes.Cells](Cells.lean#L159) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ColouredPlaneWords.lean](ColouredPlaneWords.lean#L11) at line 11
+- $\lbrace t \thinspace a \rbrace$
 
-~~~lean
-structure Spelling (F : Frame W (area τ)) (Γ Γ₀ : Grid) (S : Set Site) (Y : Γ.Tile n → L.Sub Unit) (A : ℝ) where
-~~~
+The conclusion is
+
+$$
+a \in \Gamma . \mathsf{cell} \thinspace P \thinspace N \thinspace t \leftrightarrow \Gamma . \mathsf{In} \thinspace t \thinspace ( \mathsf{site} \thinspace P \thinspace N \thinspace a )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_cell
+    {t a} :
+    a ∈ Γ.cell P N t ↔ Γ.In t (site P N a)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Colouring"]
+    m1["Cells"]
+    m2["Defs"]
+    m3["ColouredCells"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ColouredLattices.Colouring](../ColouredLattices/Colouring.lean) · [Codes.Cells](Cells.lean) · [PascalLattice.Defs](../PascalLattice/Defs.lean) · [Codes.ColouredCells](ColouredCells.lean)
 
 ## Files here
 
@@ -76,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Lines | 1 | [Codes/Count](Count.lean) → [Lines/RegularLines](../Lines/RegularLines.lean) |
 | Main.lean | 1 | [Codes/Main](Main.lean) → [Planes/Main](../Main.lean) |
 | Sheets | 1 | [Codes/Count](Count.lean) → [Sheets/WordsAtStages](../Sheets/WordsAtStages.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

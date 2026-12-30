@@ -16,17 +16,54 @@ One exit from this directory is [CommonComponent](CommonComponent.lean), importe
 
 [LocalLiftingRings/CommonComponent](CommonComponent.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CommonComponent.lean](CommonComponent.lean#L19) at line 19
+## Statement of `exists_forall_ge_pow_lt`
 
-~~~lean
-theorem ArtinGalois.DeformationLinkStatements.n_b54_holds : ArtinGalois.DeformationLinkStatements.N_b54 := by
-~~~
+In this directory, [LocalLiftingRings.TensorEvaluation](TensorEvaluation.lean#L85) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L9) at line 9
+- $\lbrace r \thinspace \varepsilon : \mathbb{R} \rbrace$
 
-~~~lean
-theorem n_b55_holds : ArtinGalois.DeformationLinkStatements.N_b55 := ArtinGaloisProofs.PointRingEvaluation.b55
-~~~
+- $( \mathsf{hr0} : 0 \le r )$
+
+- $( \mathsf{hr1} : r \lt 1 )$
+
+- $( h \varepsilon : 0 \lt \varepsilon )$
+
+The conclusion is
+
+$$
+\exists N : \mathbb{N} , \forall t \ge N , r^{t} \lt \varepsilon
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_forall_ge_pow_lt
+    {r ε : ℝ}
+    (hr0 : 0 ≤ r)
+    (hr1 : r < 1)
+    (hε : 0 < ε) :
+    ∃ N : ℕ, ∀ t ≥ N, r ^ t < ε
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CohenNormalization"]
+    m1["TensorEvaluation"]
+    m2["TensorDomain"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+```
+
+[LocalLiftingRings.CohenNormalization](CohenNormalization.lean) · [LocalLiftingRings.TensorEvaluation](TensorEvaluation.lean) · [LocalLiftingRings.TensorDomain](TensorDomain.lean) · [LocalLiftingRings.Main](Main.lean)
 
 ## Files here
 
@@ -60,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 2 | [LocalLiftingRings/CommonComponent](CommonComponent.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

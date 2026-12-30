@@ -16,17 +16,51 @@ One exit from this directory is [SplitKernel](SplitKernel.lean), imported by [St
 
 [Reduction/SplitKernel](SplitKernel.lean) → [Comparison/Main](../Comparison/Main.lean) → … 19 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SplitKernel.lean](SplitKernel.lean#L87) at line 87
+## Statement of `isDifferentialGraded_edge`
 
-~~~lean
-theorem red_edge {A : Type} [CommRing A] {𝔟 : Ideal A} {φ : A →+* R} {W Y : ArtinAllFields.CyclicPatchedModules.Cx A} (hφ : ∀ b ∈ 𝔟, φ b = 0) (H : Hyp n R X S) (ok : H.Ok 1)
-~~~
+In this directory, [Reduction.SplitKernel](SplitKernel.lean#L85) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EndOperators.lean](EndOperators.lean#L47) at line 47
+- $( H : \mathsf{Hyp} \thinspace n \thinspace R \thinspace X \thinspace S )$
 
-~~~lean
-theorem hBf_of [NeZero n] {S : Set (Pl K)} {δ : Fin (n + 1) → (Af K)ˣ →* Rˣ} {𝔟 : Ideal R} {V : Rep.{0} R (GroupTimesTorus n M K)}
-~~~
+Here $\mathbf{N1}$ denotes `IsDifferentialGraded`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace R \thinspace ( H . \mathsf{edge} \thinspace 1 \thinspace \mathsf{false} ) . \mathsf{Ch}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isDifferentialGraded_edge
+    (H : Hyp n R X S) :
+    IsDifferentialGraded R (H.edge 1 false).Ch
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GradedReduction"]
+    m1["SplitKernel"]
+    m2["ChangeOfRings"]
+    m3["BasicTestDefs"]
+    m4["EndOperators"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FrameConstruction.GradedReduction](../../../../AllFields/Complexes/ZetaOperator/FrameConstruction/GradedReduction.lean) · [Reduction.SplitKernel](SplitKernel.lean) · [ZetaOperator.ChangeOfRings](../../../../AllFields/Complexes/ZetaOperator/ChangeOfRings.lean) · [BlockStep.BasicTestDefs](../../../../AllFields/EveryField/BlockStep/BasicTestDefs.lean) · [Reduction.EndOperators](EndOperators.lean) · [Comparison.Main](../Comparison/Main.lean)
 
 ## Files here
 
@@ -59,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Comparison | 4 | [Reduction/EndOperators](EndOperators.lean) → [Comparison/Main](../Comparison/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

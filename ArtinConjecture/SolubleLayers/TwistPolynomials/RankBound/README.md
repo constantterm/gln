@@ -16,17 +16,47 @@ One exit from this directory is [Specialisation](Specialisation.lean), imported 
 
 [RankBound/Specialisation](Specialisation.lean) → [CanonicalMatrices/Lifting](../CanonicalMatrices/Lifting.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Specialisation.lean](Specialisation.lean#L119) at line 119
+## Statement of `R.ne_zero`
 
-~~~lean
-theorem exists_small [Uncountable K] [Finite σ] (y : σ → K) :
-~~~
+In this directory, [RankBound.Specialisation](Specialisation.lean#L63) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Lemmas.lean](Lemmas.lean#L87) at line 87
+- $( h : S . R \thinspace a \thinspace a^{\prime} )$
 
-~~~lean
-theorem exists_const (hU : IsUniv id r U) {S : Sp K K'} {G : Matrix I I K} (s : S.M G (U true)) {d : I → K}
-~~~
+The conclusion is
+
+$$
+a^{\prime} \ne 0 \to a \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem R.ne_zero
+    (h : S.R a a') :
+    a' ≠ 0 → a ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Specialisation"]
+    m2["LinearAlgebra"]
+    m3["Lifting"]
+    m4["DominantTwistsAlgebra"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[TwistPolynomials.Basic](../Basic.lean) · [RankBound.Specialisation](Specialisation.lean) · [RankBound.LinearAlgebra](LinearAlgebra.lean) · [CanonicalMatrices.Lifting](../CanonicalMatrices/Lifting.lean) · [Slice.DominantTwistsAlgebra](../../LinearMethod/Slice/DominantTwistsAlgebra.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LinearMethod | 5 | [RankBound/Lemmas](Lemmas.lean) → [Rigidity/RelativeGaugeLemmas](../../LinearMethod/Rigidity/RelativeGaugeLemmas.lean) |
 | CanonicalMatrices | 1 | [RankBound/Specialisation](Specialisation.lean) → [CanonicalMatrices/Lifting](../CanonicalMatrices/Lifting.lean) |
 | RankBound.lean | 1 | [RankBound/Bound](Bound.lean) → [TwistPolynomials/RankBound](../RankBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

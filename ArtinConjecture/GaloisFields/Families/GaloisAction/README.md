@@ -16,17 +16,47 @@ One exit from this directory is [Orientation](Orientation.lean), imported by [Fa
 
 [GaloisAction/Orientation](Orientation.lean) → [CuspidalPoints/CuspidalPoint](../CuspidalPoints/CuspidalPoint.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Orientation.lean](Orientation.lean#L118) at line 118
+## Statement of `map_le_iff`
 
-~~~lean
-theorem str_flip {hγ : GalK D γ} {w w' : RamanujanSelberg.Pl D.K} (hr : Rel hγ w w') (hne : ¬ FixesBaseFieldPointwise (B := B) γ) {n : ℕ}
-~~~
+In this directory, [GaloisAction.AdelicAutomorphisms](AdelicAutomorphisms.lean#L146) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalOperators.lean](LocalOperators.lean#L106) at line 106
+- $( x : w . \mathsf{adicCompletion} \thinspace K )$
 
-~~~lean
-theorem p_op (hw : D.LiesAbovePlaceSet₂ D.P w) {π : w.adicCompletion D.K} {π' : w'.adicCompletion D.K} (hπ : IsUnif π) (hπ' : IsUnif π')
-~~~
+The conclusion is
+
+$$
+\mathsf{Valued} . v \thinspace ( \varphi \thinspace x ) \le 1 \leftrightarrow \mathsf{Valued} . v \thinspace x \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem map_le_iff
+    (x : w.adicCompletion K) :
+    Valued.v (φ x) ≤ 1 ↔ Valued.v x ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompletionIntegers<br/>AdicComplete"]
+    m1["AdelicAutomorphisms"]
+    m2["PlacesBelow"]
+    m3["LocalStatements"]
+    m4["Orientation"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[DedekindDomains.CompletionIntegersAdicComplete](../../../../AlgebraicGeometry/CurvesAndAbelianSchemes/Theorems/Algebra/DedekindDomains/CompletionIntegersAdicComplete.lean) · [GaloisAction.AdelicAutomorphisms](AdelicAutomorphisms.lean) · [GaloisAction.PlacesBelow](PlacesBelow.lean) · [DedekindConjecture.LocalStatements](../../../../Functoriality/SmallRank/LFunctions/DedekindConjecture/LocalStatements.lean) · [GaloisAction.Orientation](Orientation.lean)
 
 ## Files here
 
@@ -78,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeckeAlgebras | 4 | [GaloisAction/LocalOperators](LocalOperators.lean) → [ConvolutionOperators/OperatorExistence](../../HeckeAlgebras/ConvolutionOperators/OperatorExistence.lean) |
 | OperatorsBaseChange | 4 | [GaloisAction/LevelStability](LevelStability.lean) → [OperatorsBaseChange/GaloisAction](../OperatorsBaseChange/GaloisAction.lean) |
 | SignComparison | 4 | [GaloisAction/LevelStability](LevelStability.lean) → [SignComparison/GaloisOperators](../SignComparison/GaloisOperators.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

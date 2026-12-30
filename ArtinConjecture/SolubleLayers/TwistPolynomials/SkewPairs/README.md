@@ -16,17 +16,50 @@ One exit from this directory is [NormalForm](NormalForm.lean), imported by [Twis
 
 [SkewPairs/NormalForm](NormalForm.lean) → [GroundField/Ampleness](../GroundField/Ampleness.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NormalForm.lean](NormalForm.lean#L176) at line 176
+## Statement of `left_inv`
 
-~~~lean
-theorem exists_both [Infinite K] (F G : MvPolynomial (ι × κ) K) {f g : Matrix ι κ K → K}
-~~~
+In this directory, [SkewPairs.NormalForm](NormalForm.lean#L75) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FormalCurves.lean](FormalCurves.lean#L173) at line 173
+- $\lbrace P : \mathsf{Matrix} \thinspace \iota \thinspace \nu \thinspace K \rbrace$
 
-~~~lean
-theorem aeval_curve [Infinite K] {σ τ : Type} [Fintype σ] {W : σ → Type} [∀ s, Fintype (W s)] [∀ s, DecidableEq (W s)]
-~~~
+- $( h : \mathsf{Fintype} . \mathsf{card} \thinspace \nu \le P . \mathsf{rank} )$
+
+The conclusion is
+
+$$
+\exists L : \mathsf{Matrix} \thinspace \nu \thinspace \iota \thinspace K , L \cdot P = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem left_inv
+    {P : Matrix ι ν K}
+    (h : Fintype.card ν ≤ P.rank) :
+    ∃ L : Matrix ν ι K, L * P = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["NormalForm"]
+    m2["FormalCurves"]
+    m3["Spanning"]
+    m4["Ampleness"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[TwistPolynomials.Basic](../Basic.lean) · [SkewPairs.NormalForm](NormalForm.lean) · [SkewPairs.FormalCurves](FormalCurves.lean) · [SkewPairs.Spanning](Spanning.lean) · [GroundField.Ampleness](../GroundField/Ampleness.lean)
 
 ## Files here
 
@@ -54,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GroundField | 2 | [SkewPairs/NormalForm](NormalForm.lean) → [GroundField/Ampleness](../GroundField/Ampleness.lean) |
 | SkewPairs.lean | 2 | [SkewPairs/FormalCurves](FormalCurves.lean) → [TwistPolynomials/SkewPairs](../SkewPairs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

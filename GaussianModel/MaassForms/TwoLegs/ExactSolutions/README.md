@@ -16,17 +16,52 @@ One exit from this directory is [CoordinateRanks](CoordinateRanks.lean), importe
 
 [ExactSolutions/CoordinateRanks](CoordinateRanks.lean) → [Matrices/Frame](../../../RankTwo/Planes/Matrices/Frame.lean) → … 4 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CoordinateRanks.lean](CoordinateRanks.lean#L109) at line 109
+## Statement of `Marked.mem_support`
 
-~~~lean
-theorem exists_chart (h : τ.Poly fun i => card (ι i)) (n : ∀ᶠ i in τ.𝒰, Nonempty (ι i)) {S : Set Site} (c : S.Countable) :
-~~~
+In this directory, [ExactSolutions.Defs](Defs.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L37) at line 37
+- $\lbrace X : \mathsf{Marked} \thinspace F \thinspace L \rbrace$
 
-~~~lean
-@[simp] theorem Marked.mem_support {X : Marked F L} {a} : a ∈ X.support ↔ X a ≠ ⊤ := X.finite.mem_toFinset
-~~~
+- $\lbrace a \rbrace$
+
+The conclusion is
+
+$$
+a \in X . \mathsf{support} \leftrightarrow X \thinspace a \ne \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Marked.mem_support
+    {X : Marked F L}
+    {a} :
+    a ∈ X.support ↔ X a ≠ ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["ExactSolutions.Defs"]
+    m2["LargeMatrices.Defs"]
+    m3["Stack"]
+    m4["BlockComparison"]
+    m5["FrameAction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Slopes.Main](../../../Foundations/Slopes/Main.lean) · [ExactSolutions.Defs](Defs.lean) · [LargeMatrices.Defs](../../AdicConstants/LargeMatrices/Defs.lean) · [RichFields.Stack](../../RichFields/Stack.lean) · [ExactSolutions.BlockComparison](BlockComparison.lean) · [ExactSolutions.FrameAction](FrameAction.lean)
 
 ## Subdirectories
 
@@ -75,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Flow | 3 | [ExactSolutions/BlockComparison](BlockComparison.lean) → [Flow/CountInvariance](../Flow/CountInvariance.lean) |
 | Patterns | 3 | [ExactSolutions/BlockComparison](BlockComparison.lean) → [Patterns/SolutionCount](../Patterns/SolutionCount.lean) |
 | RankTwo | 2 | [ExactSolutions/CoordinateRanks](CoordinateRanks.lean) → [Matrices/Frame](../../../RankTwo/Planes/Matrices/Frame.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

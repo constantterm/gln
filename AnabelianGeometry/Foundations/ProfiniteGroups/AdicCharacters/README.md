@@ -16,17 +16,60 @@ One exit from this directory is [DualFamily](DualFamily.lean), imported by [Galo
 
 [AdicCharacters/DualFamily](DualFamily.lean) → [KummerCocycles/InertiaGenerators](../../GaloisCohomology/KummerCocycles/InertiaGenerators.lean) → … 20 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DualFamily.lean](DualFamily.lean#L54) at line 54
+## Statement of `dlog_ex`
 
-~~~lean
-theorem chF_isDualCharacterFamily [CompactSpace G] [TotallyDisconnectedSpace G]
-~~~
+In this directory, [AdicCharacters.DiscreteLogarithm](DiscreteLogarithm.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DualCharacterLimit.lean](DualCharacterLimit.lean#L16) at line 16
+- $\lbrace L : \mathbb{N} \rbrace$
 
-~~~lean
-theorem padicDualCharacters_holds : PadicDualCharacters := by
-~~~
+- $[ \mathsf{NeZero} \thinspace L ]$
+
+- $\lbrace \zeta : F \rbrace$
+
+- $( h \zeta : \mathbf{N1} \thinspace \zeta \thinspace L )$
+
+- $\lbrace u : F \rbrace$
+
+- $( \mathsf{hu} : u^{L} = 1 )$
+
+Here $\mathbf{N1}$ denotes `IsPrimitiveRoot`.
+
+The conclusion is
+
+$$
+\exists j : \mathbb{N} , u = \zeta^{j}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dlog_ex
+    {L : ℕ}
+    [NeZero L]
+    {ζ : F}
+    (hζ : IsPrimitiveRoot ζ L)
+    {u : F}
+    (hu : u ^ L = 1) :
+    ∃ j : ℕ, u = ζ ^ j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DiscreteLogarithm"]
+    m1["RootStabilizer"]
+    m2["DualCharacterLimit"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[AdicCharacters.DiscreteLogarithm](DiscreteLogarithm.lean) · [AdicCharacters.RootStabilizer](RootStabilizer.lean) · [AdicCharacters.DualCharacterLimit](DualCharacterLimit.lean)
 
 ## Files here
 
@@ -57,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GaloisCohomology | 2 | [AdicCharacters/DualCharacterLimit](DualCharacterLimit.lean) → [KummerCocycles/InertiaGenerators](../../GaloisCohomology/KummerCocycles/InertiaGenerators.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

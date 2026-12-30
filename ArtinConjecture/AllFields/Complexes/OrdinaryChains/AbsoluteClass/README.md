@@ -16,17 +16,49 @@ One exit from this directory is [Defs](Defs.lean), imported by [SphereSpectrum/E
 
 [AbsoluteClass/Defs](Defs.lean) → [EquivariantOperator/KroneckerKernel](../../../SphereSpectrum/EquivariantOperator/KroneckerKernel.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L11) at line 11
+## Statement of `moveMatrix_mem_invertibles_iff`
 
-~~~lean
-def Side.absSite : Kron.Site (GeneralLinearOver K N × GeneralLinearOver K N) (Mat K N N) R :=
-~~~
+In this directory, [AbsoluteClass.Basic](Basic.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L148) at line 148
+- $\lbrace \gamma \thinspace y \rbrace$
 
-~~~lean
-theorem isCocycle (cl : ∀ r U, IsTest (invs N S) U → cob (μ · U) r = 0) : (big X S 𝒮 𝔉 Ψ).IsCocycle (X.sys 𝒮 ∅) Prod.fst (q ·.1) g (pushforwardIntegral μ) :=
-~~~
+The conclusion is
+
+$$
+X . \mathsf{mvMat} \thinspace \gamma \thinspace y \in \mathsf{invs} \thinspace N \thinspace S \leftrightarrow y \in \mathsf{invs} \thinspace N \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem moveMatrix_mem_invertibles_iff
+    {γ y} :
+    X.mvMat γ y ∈ invs N S ↔ y ∈ invs N S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Components"]
+    m1["Basic"]
+    m2["Zeta"]
+    m3["Integration"]
+    m4["KernelPrimitive"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Local.Components](../Local/Components.lean) · [AbsoluteClass.Basic](Basic.lean) · [OrdinaryChains.Zeta](../Zeta.lean) · [Local.Integration](../Local/Integration.lean) · [AbsoluteClass.KernelPrimitive](KernelPrimitive.lean) · [KernelFaces.Main](../../../EveryField/Operators/KernelFaces/Main.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SphereSpectrum | 2 | [AbsoluteClass/Defs](Defs.lean) → [EquivariantOperator/KroneckerKernel](../../../SphereSpectrum/EquivariantOperator/KroneckerKernel.lean) |
 | AbsoluteClass.lean | 1 | [AbsoluteClass/Homotopies](Homotopies.lean) → [OrdinaryChains/AbsoluteClass](../AbsoluteClass.lean) |
 | EveryField | 1 | [AbsoluteClass/Basic](Basic.lean) → [KernelFaces/Main](../../../EveryField/Operators/KernelFaces/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

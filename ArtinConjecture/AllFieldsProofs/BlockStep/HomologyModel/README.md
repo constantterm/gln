@@ -16,17 +16,47 @@ One exit from this directory is [EulerRelations](EulerRelations.lean), imported 
 
 [HomologyModel/EulerRelations](EulerRelations.lean) → [BlockStep/FreeModel](../../../AllFields/EveryField/BlockStep/FreeModel.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EulerRelations.lean](EulerRelations.lean#L20) at line 20
+## Statement of `ι_eq_zero`
 
-~~~lean
-theorem euler (pos : n ≠ 0) (ch : (p : k) = 0) {y : Datum n (StageRingProduct 𝔯'.R) C.S} (ok : y.Ok) (nb : y.Numbered) (disc : f' (𝔯'.x y.disc) ≠ 0) {h : ℕ} {Z : ZetaOperators h F 𝔯'.Λ} {c : 𝔯'.Λ} (hc :…
-~~~
+In this directory, [HomologyModel.RankFactorisation](RankFactorisation.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Existence.lean](Existence.lean#L13) at line 13
+- $( a : R )$
 
-~~~lean
-theorem exists_rep (pos : n ≠ 0) (ch : (p : k) = 0) {y : Datum n (StageRingProduct 𝔯'.R) C.S} (ok : y.Ok) (nb : y.Numbered) (disc : f' (𝔯'.x y.disc) ≠ 0) :
-~~~
+The conclusion is
+
+$$
+\iota \thinspace x \thinspace a = 0 \leftrightarrow x \thinspace a = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ι_eq_zero
+    (a : R) :
+    ι x a = 0 ↔ x a = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LinearAlgebra"]
+    m1["RankFactorisation"]
+    m2["StageTransfer"]
+    m3["LinearMapBaseChange"]
+    m4["OneDegree"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[HomologyModel.LinearAlgebra](LinearAlgebra.lean) · [HomologyModel.RankFactorisation](RankFactorisation.lean) · [HomologyModel.StageTransfer](StageTransfer.lean) · [HomologyModel.LinearMapBaseChange](LinearMapBaseChange.lean) · [HomologyModel.OneDegree](OneDegree.lean)
 
 ## Files here
 
@@ -82,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 8 | [HomologyModel/EulerRelations](EulerRelations.lean) → [BlockStep/FreeModel](../../../AllFields/EveryField/BlockStep/FreeModel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

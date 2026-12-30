@@ -16,17 +16,46 @@ One exit from this directory is [VertexCurveTransport](VertexCurveTransport.lean
 
 [VertexCurves/VertexCurveTransport](VertexCurveTransport.lean) → [Functoriality/VertexCurves](../../NodalSurfaceGroups/Functoriality/VertexCurves.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [VertexCurveTransport.lean](VertexCurveTransport.lean#L14) at line 14
+## Statement of `nodes_main_atEveryPrime`
 
-~~~lean
-theorem exists_curve_at_vertex_atEveryPrime (hI : InAtEveryPrime p) (v : Fin (G.r + 1)) (hv : VertexStabiliser₂ G v ⊓ π.ker = (G.D v).map π.ker.subtype)
-~~~
+In this directory, [VertexCurves.Nodes](Nodes.lean#L12) gives the following theorem. Section variables and instances remain in scope.
 
-From [Curves.lean](Curves.lean#L11) at line 11
+Here $\mathbf{N1}$ denotes `MarkedExtensionNodesExistAtEveryPrime`.
 
-~~~lean
-theorem vertexCurves_holds_atEveryPrime : VertexCurvesExistAtEveryPrime p := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nodes_main_atEveryPrime :
+    MarkedExtensionNodesExistAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["AtEveryPrime.AbsoluteGrothendieck<br/>Conjecture.NodalCurves.VertexCurves.Nodes"]
+    m2["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.NodalCurves.VertexCurves.Nodes"]
+    m3["Weights"]
+    m4["TreeAndVertexCurves"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Assembly.Main](../../ProPTrees/Assembly/Main.lean) · [VertexCurves.Nodes](Nodes.lean) · [VertexCurves.Nodes](../../../../AbsoluteGrothendieckConjecture/NodalCurves/VertexCurves/Nodes.lean) · [InertiaSection.Weights](../../NonsplitLocalTheorem/InertiaSection/Weights.lean) · [NodalCurves.TreeAndVertexCurves](../TreeAndVertexCurves.lean)
 
 ## Files here
 
@@ -58,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | TreeAndVertexCurves.lean | 2 | [VertexCurves/Curves](Curves.lean) → [NodalCurves/TreeAndVertexCurves](../TreeAndVertexCurves.lean) |
 | NodalSurfaceGroups | 1 | [VertexCurves/VertexCurveTransport](VertexCurveTransport.lean) → [Functoriality/VertexCurves](../../NodalSurfaceGroups/Functoriality/VertexCurves.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

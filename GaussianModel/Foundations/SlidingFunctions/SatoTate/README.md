@@ -16,17 +16,47 @@ One exit from this directory is [Examples](Examples.lean), imported by [Foundati
 
 [SatoTate/Examples](Examples.lean) → [SlidingFunctions/AllResults](../AllResults.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Examples.lean](Examples.lean#L20) at line 20
+## Statement of `mem_kernel`
 
-~~~lean
-theorem cyclotomic (j : ℕ) : ∃ S : System k ℓ, S.r = 1 ∧ (∀ σ, (S.ρ σ).map ι = cyclo ι σ ^ j • 1) ∧ OneWeight S ι (2 * j) ∧ ∀ H, IsGroup S ι H → H = ⊥ := by
-~~~
+In this directory, [SatoTate.Kernel](Kernel.lean#L143) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Representations.lean](Representations.lean#L121) at line 121
+- $\lbrace g \rbrace$
 
-~~~lean
-theorem IsForm.exists_tensor {G : Submonoid (Mat n)} {H} (f : IsForm G (mats H)) {m} (π : H →ₜ* Mat m) (i : Fin m) :
-~~~
+The conclusion is
+
+$$
+g \in \mathsf{kernel} \thinspace S \thinspace \iota \leftrightarrow g . 1 \in \mathsf{core} \thinspace S \thinspace \iota \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_kernel
+    {g} :
+    g ∈ kernel S ι ↔ g.1 ∈ core S ι w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Representations"]
+    m1["Kernel"]
+    m2["Orthogonality"]
+    m3["Mostow"]
+    m4["IrreduciblesAndMotives"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SatoTate.Representations](Representations.lean) · [SatoTate.Kernel](Kernel.lean) · [SatoTate.Orthogonality](Orthogonality.lean) · [Chevalley.Mostow](../Systems/Chevalley/Mostow.lean) · [SatoTate.IrreduciblesAndMotives](IrreduciblesAndMotives.lean)
 
 ## Files here
 
@@ -70,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Corollaries | 1 | [SatoTate/Representations](Representations.lean) → [SatoTate/WeylCriterion](../../../Corollaries/SatoTate/WeylCriterion.lean) |
 | Motives | 1 | [SatoTate/ChevalleyReplicas](ChevalleyReplicas.lean) → [AbelianVarieties/PolarDecomposition](../../../../Motives/AbelianVarieties/PolarDecomposition.lean) |
 | SteinbergForms | 1 | [SatoTate/Representations](Representations.lean) → [Spin/ClassFunctionRank](../../../SteinbergForms/TrueCovers/Spin/ClassFunctionRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

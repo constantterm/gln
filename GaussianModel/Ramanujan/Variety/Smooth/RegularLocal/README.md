@@ -16,17 +16,45 @@ One exit from this directory is [FlatMaps](FlatMaps.lean), imported by [Variety/
 
 [RegularLocal/FlatMaps](FlatMaps.lean) → [Smooth/RegularAlong](../RegularAlong.lean) → … 5 modules … → [Results/Beyond](../../../../../Results/Beyond.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FlatMaps.lean](FlatMaps.lean#L26) at line 26
+## Statement of `Params.mem`
 
-~~~lean
-theorem Map.flatOn_of_isWeaklyRegular [IsNoetherianRing X.A] (f : Map Y X) {S : Set Y.Point} (hY : ∀ y ∈ S, IsNoetherianRing y.Ring)
-~~~
+In this directory, [RegularLocal.EmbeddingDimension](EmbeddingDimension.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalFlatnessCriterion.lean](LocalFlatnessCriterion.lean#L155) at line 155
+- $( h : \mathsf{Params} \thinspace l )$
 
-~~~lean
-theorem flat_of_isWeaklyRegular [IsLocalRing R] [IsLocalHom (algebraMap R S)] (e : .ofList l = maximalIdeal R) (h : IsWeaklyRegular N l) :
-~~~
+The conclusion is
+
+$$
+\forall a \in l , a \in \mathsf{maximalIdeal} \thinspace R
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Params.mem
+    (h : Params l) :
+    ∀ a ∈ l, a ∈ maximalIdeal R
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Depth"]
+    m1["EmbeddingDimension"]
+    m2["Basic"]
+    m3["RegularLocalRings"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[RegularLocal.Depth](Depth.lean) · [RegularLocal.EmbeddingDimension](EmbeddingDimension.lean) · [RegularLocal.Basic](Basic.lean) · [Smooth.RegularLocalRings](../RegularLocalRings.lean)
 
 ## Files here
 
@@ -61,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RegularLocalRings.lean | 2 | [RegularLocal/Basic](Basic.lean) → [Smooth/RegularLocalRings](../RegularLocalRings.lean) |
 | Module | 1 | [RegularLocal/ProjectiveDimension](ProjectiveDimension.lean) → [Free/FiniteResolution](../../../Module/Free/FiniteResolution.lean) |
 | RegularAlong.lean | 1 | [RegularLocal/FlatMaps](FlatMaps.lean) → [Smooth/RegularAlong](../RegularAlong.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

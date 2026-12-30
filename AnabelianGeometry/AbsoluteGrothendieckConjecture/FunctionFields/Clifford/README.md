@@ -16,17 +16,51 @@ One exit from this directory is [EqualityCase](EqualityCase.lean), imported by [
 
 [Clifford/EqualityCase](EqualityCase.lean) → [FunctionFields/Clifford](../Clifford.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EqualityCase.lean](EqualityCase.lean#L133) at line 133
+## Statement of `principal_of_deg_zero_of_dim_pos`
 
-~~~lean
-theorem cliffordEqualityCase_holds : CliffordEqualityCase k F := by
-~~~
+In this directory, [Clifford.Inequality](Inequality.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Inequality.lean](Inequality.lean#L63) at line 63
+- $\lbrace E : \mathsf{Dv} \thinspace k \thinspace F \rbrace$
 
-~~~lean
-theorem cl_single_apply_nonneg (P V : Place k F) : 0 ≤ (Finsupp.single P (1 : ℤ)) V := by
-~~~
+- $( \mathsf{hd} : \mathsf{deg} \thinspace E = 0 )$
+
+- $( \mathsf{hl} : 0 \lt \mathsf{dm} \thinspace k \thinspace ( \mathsf{LL} \thinspace E ) )$
+
+The conclusion is
+
+$$
+\exists f : F , f \ne 0 \land \forall V : \mathsf{Place} \thinspace k \thinspace F , \mathsf{ord} \thinspace V \thinspace f = - E \thinspace V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem principal_of_deg_zero_of_dim_pos
+    {E : Dv k F}
+    (hd : deg E = 0)
+    (hl : 0 < dm k (LL E)) :
+    ∃ f : F, f ≠ 0 ∧ ∀ V : Place k F, ord V f = -E V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DimensionAdditivity"]
+    m1["Inequality"]
+    m2["EqualityCase"]
+    m3["Clifford"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Clifford.DimensionAdditivity](DimensionAdditivity.lean) · [Clifford.Inequality](Inequality.lean) · [Clifford.EqualityCase](EqualityCase.lean) · [FunctionFields.Clifford](../Clifford.lean)
 
 ## Files here
 
@@ -54,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Clifford.lean | 1 | [Clifford/EqualityCase](EqualityCase.lean) → [FunctionFields/Clifford](../Clifford.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

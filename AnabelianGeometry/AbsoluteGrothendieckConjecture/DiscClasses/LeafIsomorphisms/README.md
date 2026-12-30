@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [LeafIsomorphisms/Main](Main.lean) → [DiscClasses/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L91) at line 91
+## Statement of `leafIsoMap_dK`
 
-~~~lean
-theorem leaf_isomorphism_properties (p : ℕ) [Fact p.Prime] : IsomorphismOfParts p := by
-~~~
+In this directory, [LeafIsomorphisms.Inverse](Inverse.lean#L93) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Inverse.lean](Inverse.lean#L156) at line 156
+- $( y : L . \mathsf{Iso} )$
 
-~~~lean
-theorem is_symm_map (y : L.Iso) (x : CC) : (is_symm y).map (y.map x) = x := by
-~~~
+The conclusion is
+
+$$
+\mathsf{ism} \thinspace L \thinspace y \thinspace L . \mathsf{dK} = L . \mathsf{dK}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem leafIsoMap_dK
+    (y : L.Iso) :
+    ism L y L.dK = L.dK
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Growth"]
+    m1["Inverse"]
+    m2["LeafIsomorphisms.Main"]
+    m3["DiscClasses.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[LeafIsomorphisms.Growth](Growth.lean) · [LeafIsomorphisms.Inverse](Inverse.lean) · [LeafIsomorphisms.Main](Main.lean) · [DiscClasses.Main](../Main.lean)
 
 ## Files here
 
@@ -54,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [LeafIsomorphisms/Main](Main.lean) → [DiscClasses/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

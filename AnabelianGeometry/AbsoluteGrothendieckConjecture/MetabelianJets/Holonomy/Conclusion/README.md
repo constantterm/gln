@@ -16,11 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [Conclusion/Main](Main.lean) → [MetabelianJets/HolonomyTheorem](../../HolonomyTheorem.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L45) at line 45
+## Statement of `notFiniteExponentAction_holds₂`
 
-~~~lean
-theorem notFiniteExponentAction_holds₂ : NotFiniteExponentAction p := by
-~~~
+In this directory, [Conclusion.Main](Main.lean#L45) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `NotFiniteExponentAction`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem notFiniteExponentAction_holds₂ :
+    NotFiniteExponentAction p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeightsOnInertia"]
+    m1["Main"]
+    m2["TateVanishing"]
+    m3["Forms"]
+    m4["HolonomyTheorem"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PointExistence.WeightsOnInertia](../../../SenDataSplitting/PointExistence/WeightsOnInertia.lean) · [Conclusion.Main](Main.lean) · [WeightOneOccurrence.TateVanishing](../../../OpenGroupSplitting/WeightOneOccurrence/TateVanishing.lean) · [GradedLattices.Forms](../GradedLattices/Forms.lean) · [MetabelianJets.HolonomyTheorem](../../HolonomyTheorem.lean)
 
 ## Files here
 
@@ -47,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | HolonomyTheorem.lean | 1 | [Conclusion/Main](Main.lean) → [MetabelianJets/HolonomyTheorem](../../HolonomyTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

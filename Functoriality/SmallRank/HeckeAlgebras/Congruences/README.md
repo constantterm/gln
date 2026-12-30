@@ -16,17 +16,52 @@ One exit from this directory is [InducedPrime](InducedPrime.lean), imported by [
 
 [Congruences/InducedPrime](InducedPrime.lean) → [Automorphy/QuadraticDescent](../../GaloisRepresentations/Automorphy/QuadraticDescent.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InducedPrime.lean](InducedPrime.lean#L45) at line 45
+## Statement of `exists_dec`
 
-~~~lean
-theorem iotaInduces : IotaInduces := by
-~~~
+In this directory, [Congruences.DoubleCosets](DoubleCosets.lean#L146) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CommonPrime.lean](CommonPrime.lean#L196) at line 196
+- $( \Gamma \thinspace K : \mathsf{Subgroup} \thinspace G )$
 
-~~~lean
-lemma glue {O : Type} [CommRing O] [IsDedekindDomain O] [Algebra.IsIntegral ℤ O] [Algebra O ℂ]
-~~~
+- $( x : G )$
+
+The conclusion is
+
+$$
+\exists k : K , \exists \gamma \in \Gamma , x = \gamma \cdot ( \mathsf{DoubleCoset} . \mathsf{mk} \thinspace \Gamma \thinspace K \thinspace x ) . \mathsf{out} \cdot k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma exists_dec
+    (Γ K : Subgroup G)
+    (x : G) :
+    ∃ k : K, ∃ γ ∈ Γ, x = γ * (DoubleCoset.mk Γ K x).out * k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CommonPrime"]
+    m1["DoubleCosets"]
+    m2["Statement"]
+    m3["WeightedAdjoint"]
+    m4["Main"]
+    m5["CongruentCharacters"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Congruences.CommonPrime](CommonPrime.lean) · [Congruences.DoubleCosets](DoubleCosets.lean) · [Congruences.Statement](Statement.lean) · [Congruences.WeightedAdjoint](WeightedAdjoint.lean) · [Congruences.Main](Main.lean) · [Congruences.CongruentCharacters](CongruentCharacters.lean)
 
 ## Files here
 
@@ -55,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reciprocity | 11 | [Congruences/InducedPrime](InducedPrime.lean) → [Reciprocity/TotallyRealCharacters](../../../../Reciprocity/RegularWeight/Assembly/Reciprocity/TotallyRealCharacters.lean) |
 | EllipticCurves | 5 | [Congruences/InducedPrime](InducedPrime.lean) → [Conductor/SatakeTransport](../../EllipticCurves/Conductor/SatakeTransport.lean) |
 | ArtinConjecture | 2 | [Congruences/InducedPrime](InducedPrime.lean) → [AuxiliaryData/PrimeDataNonempty](../../../../ArtinConjecture/GaloisFields/NumberFields/AuxiliaryData/PrimeDataNonempty.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

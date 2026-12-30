@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [SteinbergForms/C
 
 [Averaging/Main](Main.lean) → [Crossing/FarClassesAgree](../FarClassesAgree.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L89) at line 89
+## Statement of `fn_terms`
 
-~~~lean
-theorem eq_smul_of_value (basis : ∀ a, ∃ t, W.Bundle (B.y a) size t S) {ξ ξ' c}
-~~~
+In this directory, [Averaging.ConjugateBasis](ConjugateBasis.lean#L149) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConjugateBasis.lean](ConjugateBasis.lean#L154) at line 154
+- $( b : W . \mathsf{Bundle} \thinspace y \thinspace \mathsf{size} \thinspace t \thinspace S )$
 
-~~~lean
-theorem Lifts.fn {φ s} (h : W.Lifts φ s) (y σ t) : 𝓕.act φ (W.fn y t) = W.fn (y.sym (𝓜₀.sym s) σ) (𝓕.base φ t) := by
-~~~
+- $( i )$
+
+The conclusion is
+
+$$
+b . \mathsf{terms} . \mathsf{fn} \thinspace i = W . \mathsf{fn} \thinspace y \thinspace ( t \thinspace i )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fn_terms
+    (b : W.Bundle y size t S)
+    (i) :
+    b.terms.fn i = W.fn y (t i)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmallToMiddleFibre"]
+    m1["ConjugateBasis"]
+    m2["ModelClasses"]
+    m3["BaseChange"]
+    m4["ZeroBundle"]
+    m5["WidthPullback"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Averaging.SmallToMiddleFibre](SmallToMiddleFibre.lean) · [Averaging.ConjugateBasis](ConjugateBasis.lean) · [Crossing.ModelClasses](../ModelClasses.lean) · [Variety.BaseChange](../../Variety/BaseChange.lean) · [Vectors.ZeroBundle](../Vectors/ZeroBundle.lean) · [Fibres.WidthPullback](../Fibres/WidthPullback.lean)
 
 ## Files here
 
@@ -64,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Definite | 1 | [Averaging/Main](Main.lean) → [FarClasses/Classes](../../Definite/FarClasses/Classes.lean) |
 | FarClassesAgree.lean | 1 | [Averaging/Main](Main.lean) → [Crossing/FarClassesAgree](../FarClassesAgree.lean) |
 | Fibres | 1 | [Averaging/ConjugateBasis](ConjugateBasis.lean) → [Fibres/WidthPullback](../Fibres/WidthPullback.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

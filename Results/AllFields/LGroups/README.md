@@ -16,17 +16,45 @@ One exit from this directory is [Forms](Forms.lean), imported by [AllFields/Tran
 
 [LGroups/Forms](Forms.lean) → [Transfers/Main](../Transfers/Main.lean) → [Results/Main](../../Main.lean) → [Results/All](../../All.lean)
 
-From [Forms.lean](Forms.lean#L113) at line 113
+## Statement of `transitive`
 
-~~~lean
-theorem otherForms (R : Gr.Result) (Q : Result) : OtherForms := fun a ε rec L D d c F _ _ k _ σ J lies s E _ _ _ n ψ iso => by
-~~~
+In this directory, [LGroups.ShapiroUnitarianTrick](ShapiroUnitarianTrick.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GeometricSemisimplification.lean](GeometricSemisimplification.lean#L98) at line 98
+- $( i \thinspace t )$
 
-~~~lean
-theorem a_geometrics (R : Result) : GeometricRepresentationsStep := fun x ε rec L F _ _ s E _ _ _ n ℓ _ j ι ρ => by
-~~~
+The conclusion is
+
+$$
+\exists z , \mathsf{act} \thinspace ( \varphi \thinspace z ) . \mathsf{right} \thinspace ( t_{0} \thinspace i ) = t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem transitive
+    (i t) :
+    ∃ z, act (φ z).right (t₀ i) = t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FormsStatement"]
+    m1["ShapiroUnitarianTrick"]
+    m2["ChartLemmas"]
+    m3["GlobalParameters"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LGroups.FormsStatement](FormsStatement.lean) · [LGroups.ShapiroUnitarianTrick](ShapiroUnitarianTrick.lean) · [LHomomorphisms.ChartLemmas](../LHomomorphisms/ChartLemmas.lean) · [LGroups.GlobalParameters](GlobalParameters.lean)
 
 ## Files here
 
@@ -74,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LHomomorphisms | 4 | [LGroups/Main](Main.lean) → [LHomomorphisms/TransferEntries](../LHomomorphisms/TransferEntries.lean) |
 | Transfers | 4 | [LGroups/Forms](Forms.lean) → [Transfers/Main](../Transfers/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

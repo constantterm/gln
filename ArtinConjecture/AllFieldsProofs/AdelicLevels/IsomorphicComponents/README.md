@@ -16,11 +16,61 @@ One exit from this directory is [Supercuspidality](Supercuspidality.lean), impor
 
 [IsomorphicComponents/Supercuspidality](Supercuspidality.lean) → [Count/Descent](../../RankInduction/AutomorphicCount/Count/Descent.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Supercuspidality.lean](Supercuspidality.lean#L63) at line 63
+## Statement of `irreducible_of_iso`
 
-~~~lean
-theorem sc_of_iso₂ {K : Type} [Field K] [NumberField K] {v : AdelicSymplecticBasics.Pl K} {n : ℕ}
-~~~
+In this directory, [IsomorphicComponents.Supercuspidality](Supercuspidality.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace H : \mathsf{Type} \rbrace$
+
+- $[ \mathsf{Group} \thinspace H ]$
+
+- $\lbrace \sigma \thinspace \sigma^{\prime} : \mathbf{N1} . \mathsf{Rp} \thinspace H \rbrace$
+
+- $( h : \mathbf{N2} . \mathbf{N3} \thinspace \sigma \thinspace \sigma^{\prime} )$
+
+- $( \mathsf{hs} : \mathbf{N4} . \mathsf{Irred} \thinspace \sigma . \pi )$
+
+Here $\mathbf{N1}$ denotes `AutomorphicComparison`, $\mathbf{N2}$ denotes `AutomorphicRepresentationsGL`, $\mathbf{N3}$ denotes `IsIsomorphicRep`, $\mathbf{N4}$ denotes `SymplecticTransfer`.
+
+The conclusion is
+
+$$
+\mathbf{N4} . \mathsf{Irred} \thinspace \sigma^{\prime} . \pi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem irreducible_of_iso
+    {H : Type}
+    [Group H]
+    {σ σ' : AutomorphicComparison.Rp H}
+    (h : AutomorphicRepresentationsGL.IsIsomorphicRep σ σ')
+    (hs : SymplecticTransfer.Irred σ.π) :
+    SymplecticTransfer.Irred σ'.π
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DescentOfConstituents"]
+    m1["Supercuspidality"]
+    m2["Descent"]
+    m3["GroupingAssembly"]
+    m4["LocalComponentIso"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[BaseChangeMultiplicity.DescentOfConstituents](../../../GaloisFields/AutomorphicForms/BaseChangeMultiplicity/DescentOfConstituents.lean) · [IsomorphicComponents.Supercuspidality](Supercuspidality.lean) · [Count.Descent](../../RankInduction/AutomorphicCount/Count/Descent.lean) · [Count.GroupingAssembly](../../RankInduction/AutomorphicCount/Count/GroupingAssembly.lean) · [BaseChangeMultiplicity.LocalComponentIso](../../../GaloisFields/AutomorphicForms/BaseChangeMultiplicity/LocalComponentIso.lean)
 
 ## Files here
 
@@ -45,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 1 | [IsomorphicComponents/Supercuspidality](Supercuspidality.lean) → [Count/Descent](../../RankInduction/AutomorphicCount/Count/Descent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

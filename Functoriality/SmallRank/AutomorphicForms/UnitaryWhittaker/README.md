@@ -16,17 +16,49 @@ One exit from this directory is [FlathStatements](FlathStatements.lean), importe
 
 [UnitaryWhittaker/FlathStatements](FlathStatements.lean) → [UnitaryPoincareSeries/CosetIntegrals](../UnitaryPoincareSeries/CosetIntegrals.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FlathStatements.lean](FlathStatements.lean#L1214) at line 1214
+## Statement of `rep_cov`
 
-~~~lean
-theorem absEuler : ∃ c : ℝ, 0 < c ∧ ∀ (Φ f : X → ℂ) (F : ∀ v, G v → ℂ), Continuous (fun y : Gi => f y.1) →
-~~~
+In this directory, [UnitaryWhittaker.FlathStatements](FlathStatements.lean#L318) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FlathHypotheses.lean](FlathHypotheses.lean#L1731) at line 1731
+- $( g : G )$
 
-~~~lean
-theorem intertwiner_adjoint_mem_smoothedVectorSubspace (H : Hyp ψ m) (hσ : IsCusp m σ) {E' : URep (ArchimedeanUnitarySubgroup E n)} (j e : JSp E' (ur (piS H hσ)) FlathDecomposition.j1 FlathDecomposition…
-~~~
+The conclusion is
+
+$$
+\exists x \in N , \exists k \in K , g = x \cdot \mathsf{rep} \thinspace N \thinspace K \thinspace g \cdot k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rep_cov
+    (g : G) :
+    ∃ x ∈ N, ∃ k ∈ K, g = x * rep N K g * k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["FlathStatements"]
+    m2["HaarMeasures"]
+    m3["Topology"]
+    m4["FlathHypotheses"]
+    m5["SmoothVectors"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [UnitaryWhittaker.FlathStatements](FlathStatements.lean) · [AdelicGroups.HaarMeasures](../../Adeles/AdelicGroups/HaarMeasures.lean) · [AdelicGroups.Topology](../../Adeles/AdelicGroups/Topology.lean) · [UnitaryWhittaker.FlathHypotheses](FlathHypotheses.lean) · [UnitaryWhittaker.SmoothVectors](SmoothVectors.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | UnitaryPoincareSeries | 2 | [UnitaryWhittaker/FlathHypotheses](FlathHypotheses.lean) → [UnitaryPoincareSeries/FamilyDefs](../UnitaryPoincareSeries/FamilyDefs.lean) |
 | Adeles | 1 | [UnitaryWhittaker/FlathStatements](FlathStatements.lean) → [UnitaryGroups/LocalEmbeddings](../../Adeles/UnitaryGroups/LocalEmbeddings.lean) |
 | BorelEisenstein | 1 | [UnitaryWhittaker/FlathStatements](FlathStatements.lean) → [BorelEisenstein/AdelicHaarMeasure](../BorelEisenstein/AdelicHaarMeasure.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

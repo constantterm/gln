@@ -16,17 +16,52 @@ One exit from this directory is [FixedField](FixedField.lean), imported by [Abso
 
 [RatioField/FixedField](FixedField.lean) → [CompleteCurvesLocal/Theorems](../Theorems.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FixedField.lean](FixedField.lean#L87) at line 87
+## Statement of `M_top_le_atEveryPrime`
 
-~~~lean
-theorem fixedFieldIsRatioField_of_dim_atEveryPrime (hG : GaloisTheoryStatementAtEveryPrime p) (hO : DifferentialOfCharacterAtEveryPrime p) (hI : DifferentialInjectiveAtEveryPrime p) (hD : DimensionState…
-~~~
+In this directory, [RatioField.PlaceImages](PlaceImages.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RiemannHurwitz.lean](RiemannHurwitz.lean#L16) at line 16
+- $( T : \mathbf{N1} \thinspace A )$
 
-~~~lean
-theorem riemannHurwitzFormula_of_galoisTheory_atEveryPrime (hG : GaloisTheoryStatementAtEveryPrime p) : RiemannHurwitzFormulaAtEveryPrime p := by
-~~~
+- $( V : \mathsf{Subgroup} \thinspace X . F )$
+
+Here $\mathbf{N1}$ denotes `Pre0AtEveryPrime`.
+
+The conclusion is
+
+$$
+T . M \thinspace \top \le T . M \thinspace V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem M_top_le_atEveryPrime
+    (T : Pre0AtEveryPrime A)
+    (V : Subgroup X.F) :
+    T.M ⊤ ≤ T.M V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>CompleteCurvesLocal.RatioField.PlaceImages"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>CompleteCurvesLocal.RatioField.PlaceImages"]
+    m2["PlaceStabilizers"]
+    m3["PlaceFibres"]
+    m4["UnionOfRatioFields"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[RatioField.PlaceImages](../../../../AbsoluteGrothendieckConjecture/CompleteCurvesLocal/RatioField/PlaceImages.lean) · [RatioField.PlaceImages](PlaceImages.lean) · [SurfaceGroupTowers.PlaceStabilizers](../SurfaceGroupTowers/PlaceStabilizers.lean) · [RatioField.PlaceFibres](PlaceFibres.lean) · [RatioFieldUnion.UnionOfRatioFields](../Hyperelliptic/RatioFieldUnion/UnionOfRatioFields.lean)
 
 ## Files here
 
@@ -58,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Theorems.lean | 2 | [RatioField/FixedField](FixedField.lean) → [CompleteCurvesLocal/Theorems](../Theorems.lean) |
 | Hyperelliptic | 1 | [RatioField/PlaceImages](PlaceImages.lean) → [RatioFieldUnion/UnionOfRatioFields](../Hyperelliptic/RatioFieldUnion/UnionOfRatioFields.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

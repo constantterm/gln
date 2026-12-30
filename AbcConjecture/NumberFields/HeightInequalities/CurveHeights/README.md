@@ -16,17 +16,51 @@ One exit from this directory is [BalancedDenominator](BalancedDenominator.lean),
 
 [CurveHeights/BalancedDenominator](BalancedDenominator.lean) → [RelativeDiscriminant/Assembly](../../RelativeDiscriminant/Assembly.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BalancedDenominator.lean](BalancedDenominator.lean#L127) at line 127
+## Statement of `exists_nat_mul_isIntegral`
 
-~~~lean
-theorem balancedDenominatorOfElement : BalancedDenominatorOfElement := by
-~~~
+In this directory, [CurveHeights.BalancedDenominator](BalancedDenominator.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L5) at line 5
+- $\lbrace \iota : \mathsf{Type} \rbrace$
 
-~~~lean
-def BalancedDenominatorOfElement : Prop := DegreeFree.BalancedDenominatorOf
-~~~
+- $( s : \mathsf{Finset} \thinspace \iota )$
+
+- $( x : \iota \to F )$
+
+The conclusion is
+
+$$
+\exists n : \mathbb{N} , n \ne 0 \land \forall i \in s , \mathsf{IsIntegral} \thinspace \mathbb{Z} \thinspace ( ( n : F ) \cdot x \thinspace i )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_nat_mul_isIntegral
+    {ι : Type}
+    (s : Finset ι)
+    (x : ι → F) :
+    ∃ n : ℕ, n ≠ 0 ∧ ∀ i ∈ s, IsIntegral ℤ ((n : F) * x i)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["BalancedDenominator"]
+    m2["Assembly"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[CurveHeights.Statement](Statement.lean) · [CurveHeights.BalancedDenominator](BalancedDenominator.lean) · [RelativeDiscriminant.Assembly](../../RelativeDiscriminant/Assembly.lean) · [RelativeDiscriminant.Main](../../RelativeDiscriminant/Main.lean)
 
 ## Files here
 
@@ -53,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RelativeDiscriminant | 1 | [CurveHeights/BalancedDenominator](BalancedDenominator.lean) → [RelativeDiscriminant/Assembly](../../RelativeDiscriminant/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,45 @@ One exit from this directory is [Defs](Defs.lean), imported by [NumberTheory/Spl
 
 [Roots/Defs](Defs.lean) → [SplitGroups/Defs](../Defs.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L47) at line 47
+## Statement of `inversions_subset`
 
-~~~lean
-theorem inversions_refl [P.IsReduced] {a : ι} (ha : a ∈ b.support) : inversions b (refl P a) = {a} := by
-~~~
+In this directory, [Roots.Defs](Defs.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( w : G )$
+
+The conclusion is
+
+$$
+\mathsf{inversions} \thinspace b \thinspace w \subseteq \mathsf{posRoots} \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inversions_subset
+    (w : G) :
+    inversions b w ⊆ posRoots b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RootSystem.Defs"]
+    m1["Roots.Defs"]
+    m2["SplitGroups.Defs"]
+    m3["Whittaker"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[RootSystem.Defs](../../../Lie/RootSystem/Defs.lean) · [Roots.Defs](Defs.lean) · [SplitGroups.Defs](../Defs.lean) · [SphericalFunctions.Whittaker](../../SphericalFunctions/Whittaker.lean)
 
 ## Files here
 
@@ -45,5 +79,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Defs.lean | 1 | [Roots/Defs](Defs.lean) → [SplitGroups/Defs](../Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

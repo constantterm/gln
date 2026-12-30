@@ -16,17 +16,49 @@ One exit from this directory is [StatementsPart03](StatementsPart03.lean), impor
 
 [Part01/StatementsPart03](StatementsPart03.lean) → [Part05/StatementsPart03](../Part05/StatementsPart03.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [StatementsPart03.lean](StatementsPart03.lean#L9) at line 9
+## Statement of `section12_lemma24`
 
-~~~lean
-def IsQuaternionOrthogonalLines : Prop := q.IsSymm ∧ (∀ x ≠ 0, 0 < q x x) ∧ o 0 * o 1 = -(o 1 * o 0) ∧ aeval (o 2) (cyclotomic p ℤ) = 0 ∧ (∀ x y, q (o 2 x) (o 2 y) = q x y) ∧ (∀ s ≠ 2, IsUnit (o s) ∧ Co…
-~~~
+In a related module on the import path, [Section12.Kita](../../../Curves/LemmasTwenty/Section12/Kita.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StatementsPart01.lean](StatementsPart01.lean#L9) at line 9
+- $( z : T . \mathsf{KK} )$
 
-~~~lean
-def IsCommutatorLine (μ : G → ℤ_[p]) (C s : ℕ) (B : Subgroup G) (d : G → ZMod p) : Prop := B.Normal ∧ (∀ b ∈ B, ∀ b' ∈ B, d (b * b') = d b + d b') ∧ (∀ g ∉ B, ∃ b ∈ B, d (g * b * g⁻¹) ≠ d b) ∧ ∃ a : G →…
-~~~
+The conclusion is
+
+$$
+z \in \mathsf{fx} \thinspace k \thinspace T . \mathsf{af} \thinspace \top \leftrightarrow \forall d : Q , T . \mathsf{af} \thinspace d \thinspace z = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem section12_lemma24
+    (z : T.KK) :
+    z ∈ fx k T.af ⊤ ↔ ∀ d : Q, T.af d z = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part05"]
+    m1["Kita"]
+    m2["StatementsPart02"]
+    m3["StatementsPart03"]
+    m4["FiniteBranchPoints"]
+    m5["LocalCoordinate"]
+    m0 --> m1
+    m0 --> m2
+    m2 --> m3
+    m4 --> m1
+    m5 --> m1
+```
+
+[LemmasTwenty.Part05](../../../Curves/LemmasTwenty/Part05.lean) · [Section12.Kita](../../../Curves/LemmasTwenty/Section12/Kita.lean) · [Part01.StatementsPart02](StatementsPart02.lean) · [Part01.StatementsPart03](StatementsPart03.lean) · [OpenImageFamilies.FiniteBranchPoints](../../../SurfaceGroupActions/OpenImageFamilies/FiniteBranchPoints.lean) · [OpenImageFamilies.LocalCoordinate](../../../SurfaceGroupActions/OpenImageFamilies/LocalCoordinate.lean)
 
 ## Files here
 
@@ -54,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Part05 | 1 | [Part01/StatementsPart03](StatementsPart03.lean) → [Part05/StatementsPart03](../Part05/StatementsPart03.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

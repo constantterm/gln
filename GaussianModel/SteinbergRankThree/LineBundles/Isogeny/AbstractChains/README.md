@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [Isogeny/LimitShe
 
 [AbstractChains/Main](Main.lean) → [LimitSheaf/Main](../LimitSheaf/Main.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L97) at line 97
+## Statement of `moments`
 
-~~~lean
-theorem exists_forget {J : Type*} {N : J → Type} [∀ j, Fintype (N j)] [∀ j, DecidableEq (N j)] (S : ∀ j, Chains (N j)) (L : ∀ j, (S j).Lawful)
-~~~
+In this directory, [AbstractChains.GaussianVectors](GaussianVectors.lean#L87) gives the following theorem. Section variables and instances remain in scope.
 
-From [ConvexCone.lean](ConvexCone.lean#L130) at line 130
+The conclusion is
 
-~~~lean
-theorem continuous {X : Type} [TopologicalSpace X] {u : X → Cls ι} (c : Continuous u) (p : ∀ x, (u x).Nonneg) :
-~~~
+$$
+\mathsf{moment} \thinspace 2 = 1 \land \mathsf{moment} \thinspace 4 = 3
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem moments :
+    moment 2 = 1 ∧ moment 4 = 3
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FinitelyAdditiveMeans"]
+    m1["GaussianVectors"]
+    m2["RandomCoordinates"]
+    m3["EnsembleLimits"]
+    m4["FullVariance"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[AbstractChains.FinitelyAdditiveMeans](FinitelyAdditiveMeans.lean) · [AbstractChains.GaussianVectors](GaussianVectors.lean) · [AbstractChains.RandomCoordinates](RandomCoordinates.lean) · [AbstractChains.EnsembleLimits](EnsembleLimits.lean) · [AbstractChains.FullVariance](FullVariance.lean)
 
 ## Files here
 
@@ -55,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Sheaves | 4 | [AbstractChains/ConvexCone](ConvexCone.lean) → [Sheaves/IncrementAndSpread](../Sheaves/IncrementAndSpread.lean) |
 | LimitSheaf | 2 | [AbstractChains/Main](Main.lean) → [LimitSheaf/Main](../LimitSheaf/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

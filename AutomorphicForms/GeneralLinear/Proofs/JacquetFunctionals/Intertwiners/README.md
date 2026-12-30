@@ -16,17 +16,53 @@ One exit from this directory is [BorelEquivariance](BorelEquivariance.lean), imp
 
 [Intertwiners/BorelEquivariance](BorelEquivariance.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BorelEquivariance.lean](BorelEquivariance.lean#L24) at line 24
+## Statement of `getD_ofFn`
 
-~~~lean
-theorem main : InducedSpaceStability → ExponentListShiftRules → St_flat → JacquetFunctionals.St_hs → SimpleRootFunctionalEntire → SimpleRootIntertwiningIntegral → IntertwiningIntegralBorelLaw → SimpleRo…
-~~~
+In this directory, [Intertwiners.BorelEquivariance](BorelEquivariance.lean#L12) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Continuity.lean](Continuity.lean#L12) at line 12
+- $\lbrace m : \mathbb{N} \rbrace$
 
-~~~lean
-theorem main : St_psi → TateZetaBumpBound → SimpleRootFunctionalBounded := by
-~~~
+- $( f : \mathsf{Fin} \thinspace m \to \mathsf{CharacterEntry} )$
+
+- $( i : \mathsf{Fin} \thinspace m )$
+
+The conclusion is
+
+$$
+( \mathsf{List} . \mathsf{ofFn} \thinspace f ) . \mathsf{getD} \thinspace i \thinspace 0 = f \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma getD_ofFn
+    {m : ℕ}
+    (f : Fin m → CharacterEntry)
+    (i : Fin m) :
+    (List.ofFn f).getD i 0 = f i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SimpleRootFunctional"]
+    m1["BorelEquivariance"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m4["RankOneReduction"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[JacquetFunctionals.SimpleRootFunctional](../../../JacquetFunctionals/SimpleRootFunctional.lean) · [Intertwiners.BorelEquivariance](BorelEquivariance.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean) · [Intertwining.RankOneReduction](../Intertwining/RankOneReduction.lean)
 
 ## Files here
 
@@ -67,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanBounds | 1 | [Intertwiners/TorusAction](TorusAction.lean) → [ArchimedeanBounds/ImprovedDecayLemmas](../../ArchimedeanBounds/ImprovedDecayLemmas.lean) |
 | ArchimedeanModels | 1 | [Intertwiners/TorusAction](TorusAction.lean) → [InfinitesimalCharacter/BorelEquivariance](../../ArchimedeanModels/RealGroups/InfinitesimalCharacter/BorelEquivariance.lean) |
 | SphericalVectors | 1 | [Intertwiners/Homogeneity](Homogeneity.lean) → [Archimedean/Rotations](../../SphericalVectors/Archimedean/Rotations.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

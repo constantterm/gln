@@ -16,17 +16,63 @@ One exit from this directory is [CrossedMapGluing](CrossedMapGluing.lean), impor
 
 [TreeExactnessGluing/CrossedMapGluing](CrossedMapGluing.lean) → [ConnectingMap/Conclusion](../ConnectingMap/Conclusion.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CrossedMapGluing.lean](CrossedMapGluing.lean#L6) at line 6
+## Statement of `df_ker_ext`
 
-~~~lean
-theorem df_glue_main : StabilizerHomsGlue := by
-~~~
+In this directory, [TreeExactnessGluing.ExactnessModPrimePower](ExactnessModPrimePower.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExactnessModPrimePower.lean](ExactnessModPrimePower.lean#L93) at line 93
+- $\lbrace M : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem df_exact_main : AbsoluteGrothendieck.ProPTreeDecomposition.ConnectingMap.TreeExactModPPow p := by
-~~~
+- $[ \mathsf{Zero} \thinspace M ]$
+
+$$
+( \mathsf{hK} : \forall f : \mathbf{N1} \thinspace V \thinspace ( \mathsf{ZMod} \thinspace p ) , ( \forall e , f \thinspace ( t \thinspace e ) = f \thinspace ( o \thinspace e ) ) \to \exists s , \forall v , f \thinspace v = s )
+$$
+
+- $( f : \mathbf{N1} \thinspace V \thinspace M )$
+
+- $( \mathsf{hf} : \forall e , f \thinspace ( t \thinspace e ) = f \thinspace ( o \thinspace e ) )$
+
+Here $\mathbf{N1}$ denotes `LocallyConstant`.
+
+The conclusion is
+
+$$
+\exists s , \forall v , f \thinspace v = s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem df_ker_ext
+    {M : Type}
+    [Zero M]
+    (hK : ∀ f : LocallyConstant V (ZMod p), (∀ e, f (t e) = f (o e)) → ∃ s, ∀ v, f v = s)
+    (f : LocallyConstant V M)
+    (hf : ∀ e, f (t e) = f (o e)) :
+    ∃ s, ∀ v, f v = s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["ExactnessModPrimePower"]
+    m2["Conclusion"]
+    m3["Main"]
+    m4["ProcyclicCharacter"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[ConnectingMap.Defs](../ConnectingMap/Defs.lean) · [TreeExactnessGluing.ExactnessModPrimePower](ExactnessModPrimePower.lean) · [ConnectingMap.Conclusion](../ConnectingMap/Conclusion.lean) · [Assembly.Main](../Assembly/Main.lean) · [ConnectingMap.ProcyclicCharacter](../ConnectingMap/ProcyclicCharacter.lean)
 
 ## Files here
 
@@ -53,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ConnectingMap | 2 | [TreeExactnessGluing/CrossedMapGluing](CrossedMapGluing.lean) → [ConnectingMap/Conclusion](../ConnectingMap/Conclusion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

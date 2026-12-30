@@ -16,17 +16,47 @@ One exit from this directory is [Global](Global.lean), imported by [Complexes/Or
 
 [Tori/Global](Global.lean) → [OrdinaryChains/Trace](../Trace.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Global.lean](Global.lean#L95) at line 95
+## Statement of `exists_prim`
 
-~~~lean
-theorem isTrace (c : Y₀ → List I → Set Q → R)
-~~~
+In this directory, [Tori.Coboundary](Coboundary.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L254) at line 254
+- $( f : \mathbb{Z} \to B )$
 
-~~~lean
-theorem local_eq (ac : Φ.act = (· • ·)) (ad : IsAdic p e) {y₀ : Y₀} {t₀ : Fin g → Δ} (st : Std e L₀ (hom (k.dense y₀)) (Additive.ofMul ∘ t₀))
-~~~
+The conclusion is
+
+$$
+\exists F : \mathbb{Z} \to B , \forall n , F \thinspace ( n + 1 ) - F \thinspace n = f \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_prim
+    (f : ℤ → B) :
+    ∃ F : ℤ → B, ∀ n, F (n + 1) - F n = f n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Prisms"]
+    m1["Coboundary"]
+    m2["Main"]
+    m3["LatticeDilation"]
+    m4["AcyclicCover"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Euler.Prisms](../../KroneckerClass/Euler/Prisms.lean) · [Tori.Coboundary](Coboundary.lean) · [Tori.Main](Main.lean) · [Annihilation.LatticeDilation](../../../EveryField/RankInduction/Exchange/UnipotentRadical/Annihilation/LatticeDilation.lean) · [UnipotentRadical.AcyclicCover](../../../EveryField/RankInduction/Exchange/UnipotentRadical/AcyclicCover.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFieldsProofs | 1 | [Tori/Main](Main.lean) → [Fibres/CubesAndLattices](../../../../AllFieldsProofs/EveryField/BlockStrata/Fibres/CubesAndLattices.lean) |
 | ShearGroups.lean | 1 | [Tori/Main](Main.lean) → [OrdinaryChains/ShearGroups](../ShearGroups.lean) |
 | Trace.lean | 1 | [Tori/Global](Global.lean) → [OrdinaryChains/Trace](../Trace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

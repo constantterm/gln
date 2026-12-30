@@ -16,17 +16,48 @@ One exit from this directory is [Approximation](Approximation.lean), imported by
 
 [TotallyRamified/Approximation](Approximation.lean) → [CyclotomicKernelFixedField/FixedElements](../../SenDataFromTilt/CyclotomicKernelFixedField/FixedElements.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Approximation.lean](Approximation.lean#L86) at line 86
+## Statement of `normPowFinrankMemValueGroup_holds`
 
-~~~lean
-theorem residueFieldApproximation_holds : residueFieldApproximation p := by
-~~~
+In this directory, [TotallyRamified.SpectralNorm](SpectralNorm.lean#L59) gives the following theorem. Section variables and instances remain in scope.
 
-From [SpectralNorm.lean](SpectralNorm.lean#L59) at line 59
+Here $\mathbf{N1}$ denotes `normPowFinrankMemValueGroup`.
 
-~~~lean
-theorem normPowFinrankMemValueGroup_holds : normPowFinrankMemValueGroup p := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem normPowFinrankMemValueGroup_holds :
+    normPowFinrankMemValueGroup p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["SpectralNorm"]
+    m2["Continuity"]
+    m3["Isometry"]
+    m4["Approximation"]
+    m5["FixedElements"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TotallyRamified.Statement](Statement.lean) · [TotallyRamified.SpectralNorm](SpectralNorm.lean) · [GaloisActionOnCp.Continuity](../../MultiplicativeFormalGroupLeaf/GaloisActionOnCp/Continuity.lean) · [Embeddings.Isometry](../../LeafBundles/TraceDecomposition/Embeddings/Isometry.lean) · [TotallyRamified.Approximation](Approximation.lean) · [CyclotomicKernelFixedField.FixedElements](../../SenDataFromTilt/CyclotomicKernelFixedField/FixedElements.lean)
 
 ## Files here
 
@@ -58,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaussFieldsAbelConverse | 1 | [TotallyRamified/Main](Main.lean) → [GaloisRestriction/FixedField](../../GaussFieldsAbelConverse/GaloisRestriction/FixedField.lean) |
 | RankOneLeafTheorem | 1 | [TotallyRamified/Main](Main.lean) → [RankOneLeafTheorem/GaloisPreliminaries](../RankOneLeafTheorem/GaloisPreliminaries.lean) |
 | RankOneSenTheory | 1 | [TotallyRamified/Approximation](Approximation.lean) → [CoboundaryVanishing/LevelSubgroups](../../RankOneSenTheory/AbelRelation/CoboundaryVanishing/LevelSubgroups.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

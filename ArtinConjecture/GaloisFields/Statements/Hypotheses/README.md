@@ -16,17 +16,49 @@ One exit from this directory is [DeligneLocalConstants](DeligneLocalConstants.le
 
 [Hypotheses/DeligneLocalConstants](DeligneLocalConstants.lean) → [LocalConstants/InducedCharacterStatements](../LocalConstants/InducedCharacterStatements.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DeligneLocalConstants.lean](DeligneLocalConstants.lean#L8) at line 8
+## Statement of `co_conj`
 
-~~~lean
-def EpsPsi : Prop := AllL fun a ε _ => ∀ (x : LocalCorrespondence.LF) (D D' : LocalCorrespondence.Ms x), ∃ b : x.Kˣ, (∀ y, D'.ψ y = D.ψ (b * y)) ∧
-~~~
+In a related module on the import path, [UnitaryTraceFormula.AdelicModel](../../../SolubleLayers/AutomorphicForms/RankinSelberg/UnitaryTraceFormula/AdelicModel.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GlobalAnalytic.lean](GlobalAnalytic.lean#L135) at line 135
+- $( w \thinspace x )$
 
-~~~lean
-structure Tree : Prop where
-~~~
+The conclusion is
+
+$$
+\mathsf{co} \thinspace w \thinspace ( c \thinspace x ) = \mathsf{star} \thinspace ( \mathsf{co} \thinspace w \thinspace x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem co_conj
+    (w x) :
+    co w (c x) = star (co w x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnitaryBaseChange"]
+    m1["AdelicModel"]
+    m2["GlobalAnalytic"]
+    m3["Defs"]
+    m4["SpectralMeasure"]
+    m5["DoubleCosetSum"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[Hypotheses.UnitaryBaseChange](UnitaryBaseChange.lean) · [UnitaryTraceFormula.AdelicModel](../../../SolubleLayers/AutomorphicForms/RankinSelberg/UnitaryTraceFormula/AdelicModel.lean) · [Hypotheses.GlobalAnalytic](GlobalAnalytic.lean) · [Towers.Defs](../../AutomorphicForms/Towers/Defs.lean) · [PoincareSeries.SpectralMeasure](../../AutomorphicForms/PoincareSeries/SpectralMeasure.lean) · [SatakeIsomorphism.DoubleCosetSum](../../HeckeAlgebras/SatakeIsomorphism/DoubleCosetSum.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Adeles | 3 | [Hypotheses/Compatibility](Compatibility.lean) → [HeckeCharacters/FormOfCharacter](../../Adeles/HeckeCharacters/FormOfCharacter.lean) |
 | AutomorphicForms | 3 | [Hypotheses/GlobalAnalytic](GlobalAnalytic.lean) → [Twists/SatakeCharacter](../../AutomorphicForms/Twists/SatakeCharacter.lean) |
 | BaseChange | 3 | [Hypotheses/Compatibility](Compatibility.lean) → [BaseChange/ParameterComparison](../BaseChange/ParameterComparison.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

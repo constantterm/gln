@@ -16,17 +16,45 @@ One exit from this directory is [Convergence/Basic](Convergence/Basic.lean), imp
 
 [Convergence/Basic](Convergence/Basic.lean) → [Integers/CurvesMeet](../Integers/CurvesMeet.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Convergence/Basic.lean](Convergence/Basic.lean#L120) at line 120
+## Statement of `forall_four`
 
-~~~lean
-theorem ValidStage.valid (v : c.ValidStage s) : (c.tripod s x).Valid := by
-~~~
+In this subtree, [Strip.TreeEvents](Strip/TreeEvents.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Convergence/Packing.lean](Convergence/Packing.lean#L66) at line 66
+- $\lbrace P : \mathsf{Fin} \thinspace 4 \to \mathsf{Prop} \rbrace$
 
-~~~lean
-theorem close_of_packed₂ [Complete Ω] {S} (h : IsPacking Φ) (h' : IsPacking Φ') (o : On S Φ) (o' : On Sᶜ Φ') {V : Slabs (Ω.Sub ι)} {V' : Slabs (Ω.Sub κ)}
-~~~
+The conclusion is
+
+$$
+( \forall i , P \thinspace i ) \leftrightarrow P \thinspace 0 \land P \thinspace 1 \land P \thinspace 2 \land P \thinspace 3
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem forall_four
+    {P : Fin 4 → Prop} :
+    (∀ i, P i) ↔ P 0 ∧ P 1 ∧ P 2 ∧ P 3
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["TreeEvents"]
+    m2["Volume"]
+    m3["Plane"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Germ.Defs](Defs.lean) · [Strip.TreeEvents](Strip/TreeEvents.lean) · [Strip.Volume](Strip/Volume.lean) · [Strip.Plane](Strip/Plane.lean)
 
 ## Subdirectories
 
@@ -76,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Invariant | 1 | [Convergence/Basic](Convergence/Basic.lean) → [Invariant/Defs](../Invariant/Defs.lean) |
 | Main.lean | 1 | [Germ/Main](Main.lean) → [Moduli/Main](../Main.lean) |
 | QuaternionForms | 1 | [Convergence/Packing](Convergence/Packing.lean) → [Triangle/TwoFactors](../../../QuaternionForms/GlobalCurve/Cover/Triangle/TwoFactors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

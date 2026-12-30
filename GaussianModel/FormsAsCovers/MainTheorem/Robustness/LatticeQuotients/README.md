@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Square/Inductive
 
 [LatticeQuotients/Main](Main.lean) → [InductiveStep/BoundedCore](../../FarBound/Wild/Square/InductiveStep/BoundedCore.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L82) at line 82
+## Statement of `has_values`
 
-~~~lean
-theorem blurs : Blurs c X := by
-~~~
+In this directory, [LatticeQuotients.Presentation](Presentation.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L10) at line 10
+- $( t \thinspace b )$
 
-~~~lean
-inductive Input.Sheet.IsBuilt {N T m} {far : Bool} {E : Scene c X N far} {D : Input E T m} : D.Sheet → Prop
-~~~
+The conclusion is
+
+$$
+\exists V : ( D . \mathsf{ambient} \thinspace b ) . \mathsf{Values} \thinspace t , V . \mathsf{ker} = D . \mathsf{lim} \thinspace ( D . \mathsf{nil} \thinspace t ) \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem has_values
+    (t b) :
+    ∃ V : (D.ambient b).Values t, V.ker = D.lim (D.nil t) b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Presentation"]
+    m2["Statement"]
+    m3["RowLimits"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[LatticeQuotients.Defs](Defs.lean) · [LatticeQuotients.Presentation](Presentation.lean) · [LatticeQuotients.Statement](Statement.lean) · [LatticeQuotients.RowLimits](RowLimits.lean)
 
 ## Files here
 
@@ -70,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FarBound | 3 | [LatticeQuotients/Main](Main.lean) → [InductiveStep/BoundedCore](../../FarBound/Wild/Square/InductiveStep/BoundedCore.lean) |
 | Covers | 1 | [LatticeQuotients/Defs](Defs.lean) → [Covers/CoverSequence](../Covers/CoverSequence.lean) |
 | FineSheaves | 1 | [LatticeQuotients/Defs](Defs.lean) → [FineSheaves/InteriorLengths](../FineSheaves/InteriorLengths.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

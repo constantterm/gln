@@ -16,17 +16,47 @@ One exit from this directory is [CodeFrame](CodeFrame.lean), imported by [Number
 
 [Presentations/CodeFrame](CodeFrame.lean) → [RootDiscriminantBound/RemovalExistence](../RemovalExistence.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CodeFrame.lean](CodeFrame.lean#L422) at line 422
+## Statement of `mem_relations_iff`
 
-~~~lean
-theorem codeFrame : CodeFrame := by
-~~~
+In this directory, [Presentations.PowerOfRelations](PowerOfRelations.lean#L108) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CommonDenominator.lean](CommonDenominator.lean#L393) at line 393
+- $( P : \mathsf{MvPolynomial} \thinspace ( \mathsf{Fin} \thinspace r ) \thinspace \mathbb{Z} )$
 
-~~~lean
-theorem commonDenominator_holds : CommonDenominator := commonDenominator
-~~~
+The conclusion is
+
+$$
+P \in \mathsf{relations} \thinspace s \leftrightarrow \mathsf{evalInField} \thinspace s \thinspace P = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_relations_iff
+    (P : MvPolynomial (Fin r) ℤ) :
+    P ∈ relations s ↔ evalInField s P = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["JetFlag"]
+    m1["PowerOfRelations"]
+    m2["RemovalExistence"]
+    m3["RemovalAssembly"]
+    m4["Calculus"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[RootDiscriminantBound.JetFlag](../JetFlag.lean) · [Presentations.PowerOfRelations](PowerOfRelations.lean) · [RootDiscriminantBound.RemovalExistence](../RemovalExistence.lean) · [RootDiscriminantBound.RemovalAssembly](../RemovalAssembly.lean) · [RelativeDiscriminant.Calculus](../../RelativeDiscriminant/Calculus.lean)
 
 ## Files here
 
@@ -108,5 +138,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RemovalExistence.lean | 40 | [Presentations/CodeFrame](CodeFrame.lean) → [RootDiscriminantBound/RemovalExistence](../RemovalExistence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

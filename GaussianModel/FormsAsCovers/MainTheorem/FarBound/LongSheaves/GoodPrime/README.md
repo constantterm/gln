@@ -16,17 +16,48 @@ One exit from this directory is [FibreTests](FibreTests.lean), imported by [Boun
 
 [GoodPrime/FibreTests](FibreTests.lean) → [Factors/Defs](../../../Boundary/Factors/Defs.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [FibreTests.lean](FibreTests.lean#L166) at line 166
+## Statement of `dominatedPointCostConstant_pos`
 
-~~~lean
-theorem IsStrict.on_boundary (null : Boundary.VanishesOn X B Z (k.map (·.2) ++ l) y u Φ) (y0 : 0 < y) : letI L := k.map (·.2) ++ l
-~~~
+In this directory, [GoodPrime.FibreTests](FibreTests.lean#L65) gives the following theorem. Section variables and instances remain in scope.
 
-From [NearNullDecomposition.lean](NearNullDecomposition.lean#L130) at line 130
+Here $\mathbf{N1}$ denotes `dominatedPointCostConstant`.
 
-~~~lean
-theorem cost_exists_null_upTo_power_norm : ∃ G : Q → ℝ, IsConvex G ∧ ∀ (d : ℕ) [NeZero d] ⦃φ ρ g⦄, Cusp.IsTame (E := Fld n) (k := frank n) N φ → IsCutoff 0 ρ → IsTempered g → ∀ A : Finset ℂ, ∀ τ > 0, ∀ …
-~~~
+The conclusion is
+
+$$
+0 \lt \mathbf{N1} \thinspace d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dominatedPointCostConstant_pos :
+    0 < dominatedPointCostConstant d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ModulusBound"]
+    m1["FibreTests"]
+    m2["NearNullDecomposition"]
+    m3["FibreTransport"]
+    m4["Defs"]
+    m5["LineFrobenius"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GoodPrime.ModulusBound](ModulusBound.lean) · [GoodPrime.FibreTests](FibreTests.lean) · [GoodPrime.NearNullDecomposition](NearNullDecomposition.lean) · [Boundary.FibreTransport](../../../Boundary/FibreTransport.lean) · [Factors.Defs](../../../Boundary/Factors/Defs.lean) · [LongSheaves.LineFrobenius](../LineFrobenius.lean)
 
 ## Files here
 
@@ -62,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LevelLimit.lean | 1 | [GoodPrime/ModulusBound](ModulusBound.lean) → [LongSheaves/LevelLimit](../LevelLimit.lean) |
 | LineFrobenius.lean | 1 | [GoodPrime/FibreTests](FibreTests.lean) → [LongSheaves/LineFrobenius](../LineFrobenius.lean) |
 | TorsionSheavesShort | 1 | [GoodPrime/ModulusBound](ModulusBound.lean) → [TorsionSheavesShort/BoundTransfer](../../TorsionSheavesShort/BoundTransfer.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

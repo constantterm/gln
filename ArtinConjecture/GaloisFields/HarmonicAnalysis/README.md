@@ -16,17 +16,47 @@ One exit from this directory is [SpectralDisintegration/MainKey](SpectralDisinte
 
 [SpectralDisintegration/MainKey](SpectralDisintegration/MainKey.lean) → [Assembly/Part01](../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [SpectralDisintegration/MainKey.lean](SpectralDisintegration/MainKey.lean#L5) at line 5
+## Statement of `one_mem_polynomialSpace`
 
-~~~lean
-theorem ArtinGalois.ConditionalImplications.weakEigenfunctionOfSphericalClosure_holds : ArtinGalois.ConditionalImplications.WeakEigenfunctionOfSphericalClosure := by
-~~~
+In this subtree, [CompactGroupPolynomials.CoordinateMonomials](CompactGroupPolynomials/CoordinateMonomials.lean#L26) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SpectralFibres/MainKey.lean](SpectralFibres/MainKey.lean#L4) at line 4
+- $( j : \mathbb{N} )$
 
-~~~lean
-theorem ArtinGalois.ConditionalImplications.fibrewiseOfMeasurableFibreFamily_holds : ArtinGalois.ConditionalImplications.FibrewiseOfMeasurableFibreFamily := by
-~~~
+The conclusion is
+
+$$
+( 1 : \mathsf{grp} \thinspace n \thinspace \mathsf{sp} \to \mathbb{C} ) \in \mathsf{PS} \thinspace n \thinspace \mathsf{sp} \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma one_mem_polynomialSpace
+    (j : ℕ) :
+    (1 : grp n sp → ℂ) ∈ PS n sp j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Balance"]
+    m1["CoordinateMonomials"]
+    m2["Continuity"]
+    m3["Grading"]
+    m4["TensorProjector"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[MeanValueTheory.Balance](../Statements/MeanValueTheory/Balance.lean) · [CompactGroupPolynomials.CoordinateMonomials](CompactGroupPolynomials/CoordinateMonomials.lean) · [CompactGroupPolynomials.Continuity](CompactGroupPolynomials/Continuity.lean) · [CompactGroupPolynomials.Grading](CompactGroupPolynomials/Grading.lean) · [BoundedLengthProjection.TensorProjector](../RepresentationTheory/BoundedLengthProjection/TensorProjector.lean)
 
 ## Subdirectories
 
@@ -68,5 +98,3 @@ theorem ArtinGalois.ConditionalImplications.fibrewiseOfMeasurableFibreFamily_hol
 | Assembly | 3 | [HessenbergFourier/Main](HessenbergFourier/Main.lean) → [ZetaCocycle/GodementJacquetGeneric](../Assembly/ZetaCocycle/GodementJacquetGeneric.lean) |
 | TraceFormula | 3 | [SpectralFibres/FibreEquationKey](SpectralFibres/FibreEquationKey.lean) → [LocalOrbitalIntegral/KernelIdentity](../TraceFormula/LocalOrbitalIntegral/KernelIdentity.lean) |
 | Analysis | 1 | [ThetaPoisson/DecayAtZero](ThetaPoisson/DecayAtZero.lean) → [GaussianCocycle/CombinationOfForms](../Analysis/GaussianCocycle/CombinationOfForms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/HidaFam
 
 [GaussNorm/Main](Main.lean) → [HidaFamilies/Algebra](../../Assembly/HidaFamilies/Algebra.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `nn_le`
 
-~~~lean
-theorem gauss_norm_lemma_holds : ArtinGalois.FA.PointsOverMixedCharacteristicDVR := by
-~~~
+In this directory, [GaussNorm.ApproximatingPoints](ApproximatingPoints.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ApproximatingPoints.lean](ApproximatingPoints.lean#L86) at line 86
+- $( i : \mathsf{Fin} \thinspace e )$
 
-~~~lean
-theorem points (hpW : (p : W) ∈ IsLocalRing.maximalIdeal W) (hvp : v (p : K) = (p : NNReal)⁻¹)
-~~~
+- $( j : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\mathsf{nn} \thinspace i \thinspace j + 1 \le \mathsf{NN} \thinspace e \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nn_le
+    (i : Fin e)
+    (j : ℕ) :
+    nn i j + 1 ≤ NN e j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MonomialOrder"]
+    m1["ApproximatingPoints"]
+    m2["Main"]
+    m3["Algebra"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[GaussNorm.MonomialOrder](MonomialOrder.lean) · [GaussNorm.ApproximatingPoints](ApproximatingPoints.lean) · [GaussNorm.Main](Main.lean) · [HidaFamilies.Algebra](../../Assembly/HidaFamilies/Algebra.lean)
 
 ## Files here
 
@@ -58,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [GaussNorm/Main](Main.lean) → [HidaFamilies/Algebra](../../Assembly/HidaFamilies/Algebra.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

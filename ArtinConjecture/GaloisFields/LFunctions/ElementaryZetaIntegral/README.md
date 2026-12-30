@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/ZetaCoc
 
 [ElementaryZetaIntegral/Main](Main.lean) → [ZetaCocycle/GodementJacquetGeneric](../../Assembly/ZetaCocycle/GodementJacquetGeneric.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L5) at line 5
+## Statement of `inK_iff_cong`
 
-~~~lean
-theorem ArtinGalois.LocalZetaUnfolding.elementaryZetaIdentity_holds : ArtinGalois.LocalZetaUnfolding.ElementaryZetaIdentity := by
-~~~
+In this directory, [ElementaryZetaIntegral.Support](Support.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntegralIdentity.lean](IntegralIdentity.lean#L78) at line 78
+- $( m : \mathbb{N} )$
 
-~~~lean
-theorem sd1_eq_const_mul_psiJ {σ : Irr x n} {D : Ms x} {W : x.G n → ℂ} {f : x.K → ℂ} {m : ℕ} {Φ : Fn x n} (hn : 2 ≤ n)
-~~~
+- $( j : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace x . K )$
+
+Here $\mathbf{N1}$ denotes `InPrincipalCongruenceSubgroup`, $\mathbf{N2}$ denotes `SymplecticTransfer`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace m \thinspace j \leftrightarrow \mathbf{N2} . \mathsf{Cong} \thinspace x . v \thinspace m \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inK_iff_cong
+    (m : ℕ)
+    (j : Matrix (Fin n) (Fin n) x.K) :
+    InPrincipalCongruenceSubgroup m j ↔ SymplecticTransfer.Cong x.v m j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["Support"]
+    m2["ZetaIntegralGL1"]
+    m3["DiagonalEmbedding"]
+    m4["AveragingOverUnits"]
+    m5["DiagonalValue"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [ElementaryZetaIntegral.Support](Support.lean) · [GodementJacquet.ZetaIntegralGL1](../GodementJacquet/ZetaIntegralGL1.lean) · [GodementJacquetTestFunction.DiagonalEmbedding](../GodementJacquetTestFunction/DiagonalEmbedding.lean) · [ElementaryZetaIntegral.AveragingOverUnits](AveragingOverUnits.lean) · [ElementaryZetaIntegral.DiagonalValue](DiagonalValue.lean)
 
 ## Files here
 
@@ -64,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | WhittakerUnipotentIntegral | 2 | [ElementaryZetaIntegral/AveragingOverUnits](AveragingOverUnits.lean) → [WhittakerUnipotentIntegral/PositiveIntegrand](../WhittakerUnipotentIntegral/PositiveIntegrand.lean) |
 | Assembly | 1 | [ElementaryZetaIntegral/Main](Main.lean) → [ZetaCocycle/GodementJacquetGeneric](../../Assembly/ZetaCocycle/GodementJacquetGeneric.lean) |
 | SolubleLayers | 1 | [ElementaryZetaIntegral/Main](Main.lean) → [Assembly/GodementJacquet](../../../SolubleLayers/LinearMethod/Assembly/GodementJacquet.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

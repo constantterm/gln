@@ -16,11 +16,49 @@ One exit from this directory is [Properties](Properties.lean), imported by [AllF
 
 [KatzMeasureRankOne/Properties](Properties.lean) → [RankOne/PadicAvatar](../../../AllFields/RankOne/PadicAvatar.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Properties.lean](Properties.lean#L81) at line 81
+## Statement of `field_symm`
 
-~~~lean
-theorem rankOneKatzMeasure_of_katzMeasureTheorem₂ (hKF : KatzInterpolationSigma) (hKT : KatzInterpolationSigmaBar) (hUF : UniqueF) (hUT : UniqueT) (hR : Rational) (hD : NatDegree)
-~~~
+In a related module on the import path, [KatzMeasureRankOne.FieldExtensionTransport](../../LFunctions/KatzMeasureRankOne/FieldExtensionTransport.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( h : \forall g , a \cdot g \cdot a^{-1} \in G_{2} \leftrightarrow g \in G )$
+
+The conclusion is
+
+$$
+\forall g , a^{-1} \cdot g \cdot a^{-1 -1} \in G \leftrightarrow g \in G_{2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem field_symm
+    (h : ∀ g, a * g * a⁻¹ ∈ G₂ ↔ g ∈ G) :
+    ∀ g, a⁻¹ * g * a⁻¹⁻¹ ∈ G ↔ g ∈ G₂
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Properties"]
+    m1["FieldExtensionTransport"]
+    m2["Statement"]
+    m3["Defs"]
+    m4["PadicAvatar"]
+    m5["Sigma"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[KatzMeasureRankOne.Properties](Properties.lean) · [KatzMeasureRankOne.FieldExtensionTransport](../../LFunctions/KatzMeasureRankOne/FieldExtensionTransport.lean) · [GaloisKatzMeasure.Statement](../../LFunctions/GaloisKatzMeasure/Statement.lean) · [RankOneKatzMeasure.Defs](../../LFunctions/RankOneKatzMeasure/Defs.lean) · [RankOne.PadicAvatar](../../../AllFields/RankOne/PadicAvatar.lean) · [KatzMeasureExistence.Sigma](../../LFunctions/KatzMeasureExistence/Sigma.lean)
 
 ## Files here
 
@@ -46,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LFunctions | 19 | [KatzMeasureRankOne/Properties](Properties.lean) → [KatzMeasureExistence/Sigma](../../LFunctions/KatzMeasureExistence/Sigma.lean) |
 | AllFields | 1 | [KatzMeasureRankOne/Properties](Properties.lean) → [RankOne/PadicAvatar](../../../AllFields/RankOne/PadicAvatar.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

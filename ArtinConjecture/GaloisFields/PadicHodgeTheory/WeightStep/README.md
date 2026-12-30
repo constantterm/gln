@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [WeightStep/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `ArtinGalois.AutomorphyLiftingGlobalData.stepHodgeTateOfReciprocity_holds`
 
-~~~lean
-theorem ArtinGalois.AutomorphyLiftingGlobalData.stepHodgeTateOfReciprocity_holds : ArtinGalois.AutomorphyLiftingGlobalData.StepHodgeTateOfReciprocity := by
-~~~
+In this directory, [WeightStep.Main](Main.lean#L6) gives the following theorem. Section variables and instances remain in scope.
 
-From [WeightsUnderEmbeddings.lean](WeightsUnderEmbeddings.lean#L72) at line 72
+Here $\mathbf{N1}$ denotes `AutomorphyLiftingGlobalData`, $\mathbf{N2}$ denotes `StepHodgeTateOfReciprocity`.
 
-~~~lean
-theorem wt_eq {μ : Multiset ℤ} {b κ : ℕ}
-~~~
+The conclusion is
+
+$$
+\mathsf{ArtinGalois} . \mathbf{N1} . \mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ArtinGalois.AutomorphyLiftingGlobalData.stepHodgeTateOfReciprocity_holds :
+    ArtinGalois.AutomorphyLiftingGlobalData.StepHodgeTateOfReciprocity
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeightsUnderEmbeddings"]
+    m1["WeightStep.Main"]
+    m2["Part02"]
+    m3["HodgeTateWeights.Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[WeightStep.WeightsUnderEmbeddings](WeightsUnderEmbeddings.lean) · [WeightStep.Main](Main.lean) · [Assembly.Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) · [HodgeTateWeights.Main](../../../AllFieldsProofs/AdelicLevels/HodgeTateWeights/Main.lean)
 
 ## Files here
 
@@ -55,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllFieldsProofs | 1 | [WeightStep/Main](Main.lean) → [HodgeTateWeights/Main](../../../AllFieldsProofs/AdelicLevels/HodgeTateWeights/Main.lean) |
 | SolubleLayers | 1 | [WeightStep/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

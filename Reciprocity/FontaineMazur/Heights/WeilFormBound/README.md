@@ -16,11 +16,49 @@ One exit from this directory is [ContactSum](ContactSum.lean), imported by [Font
 
 [WeilFormBound/ContactSum](ContactSum.lean) → [Heights/WeilFormBound](../WeilFormBound.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ContactSum.lean](ContactSum.lean#L34) at line 34
+## Statement of `exists_of_ofLog_ne_zero`
 
-~~~lean
-theorem exists_primes_form_le (P : ℕ) (hP : 0 < P) (hA : Regular A) (hB : Regular B) (A₀ : 0 ≤ A) (B₀ : 0 ≤ B)
-~~~
+In a related module on the import path, [Heights.LogFrequency](../LogFrequency.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( h : \mathsf{ofLog} \thinspace D \thinspace \mu \ne 0 )$
+
+The conclusion is
+
+$$
+\exists u , \mu = \mathsf{exp} \thinspace u \land D \thinspace u \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_of_ofLog_ne_zero
+    (h : ofLog D μ ≠ 0) :
+    ∃ u, μ = exp u ∧ D u ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LogFrequency"]
+    m1["ContactSum"]
+    m2["ExplicitFormula"]
+    m3["WeilFormBound"]
+    m4["Defs"]
+    m5["Divisor"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m4 --> m0
+    m5 --> m0
+```
+
+[Heights.LogFrequency](../LogFrequency.lean) · [WeilFormBound.ContactSum](ContactSum.lean) · [WeilPairing.ExplicitFormula](../../WeilPairing/ExplicitFormula.lean) · [Heights.WeilFormBound](../WeilFormBound.lean) · [WeilPairing.Defs](../../WeilPairing/Defs.lean) · [Heights.Divisor](../Divisor.lean)
 
 ## Files here
 
@@ -46,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | WeilFormBound.lean | 1 | [WeilFormBound/ContactSum](ContactSum.lean) → [Heights/WeilFormBound](../WeilFormBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [SphericalLine](SphericalLine.lean), imported by
 
 [ParabolicInduction/SphericalLine](SphericalLine.lean) → [RestrictedTensorProducts/FinitePlace](../../../../Results/AllFields/RestrictedTensorProducts/FinitePlace.lean) → [RestrictedTensorProducts/Main](../../../../Results/AllFields/RestrictedTensorProducts/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SphericalLine.lean](SphericalLine.lean#L338) at line 338
+## Statement of `mem_Zav`
 
-~~~lean
-theorem InducedModule.sphericalOutsideVectors_holds : InducedModule.SphericalOutsideVectors := fun K _ _ n hn π S _ h0 =>
-~~~
+In this directory, [ParabolicInduction.IsotypicModules](IsotypicModules.lean#L151) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CyclicSection.lean](CyclicSection.lean#L625) at line 625
+- $\lbrace x \rbrace$
 
-~~~lean
-theorem fgFin : InducedModule.FgFin := fun K _ _ v n β ρ hg => by
-~~~
+The conclusion is
+
+$$
+x \in \mathsf{Zav} \thinspace \mathsf{hs} \thinspace \mathsf{hJ} \leftrightarrow \forall g , \mathsf{ej} \thinspace \mathsf{hs} \thinspace \mathsf{hJ} \thinspace ( \pi \thinspace g \thinspace x ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_Zav
+    {x} :
+    x ∈ Zav hs hJ ↔ ∀ g, ej hs hJ (π g x) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ParabolicSubgroups"]
+    m1["IsotypicModules"]
+    m2["Parameters.<br/>LocalComponent"]
+    m3["ParabolicInduction.<br/>LocalComponent"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[JacquetModules.ParabolicSubgroups](../../../SmallRank/PadicGroups/JacquetModules/ParabolicSubgroups.lean) · [ParabolicInduction.IsotypicModules](IsotypicModules.lean) · [Parameters.LocalComponent](../../AutomorphicForms/Parameters/LocalComponent.lean) · [ParabolicInduction.LocalComponent](LocalComponent.lean)
 
 ## Files here
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Results | 3 | [ParabolicInduction/SphericalLine](SphericalLine.lean) → [RestrictedTensorProducts/FinitePlace](../../../../Results/AllFields/RestrictedTensorProducts/FinitePlace.lean) |
 | TensorProducts | 2 | [ParabolicInduction/SphericalLine](SphericalLine.lean) → [SphericalComponent/CompactAverage](../../../TensorProducts/SphericalComponent/CompactAverage.lean) |
 | RepresentationTheory | 1 | [ParabolicInduction/SphericalLine](SphericalLine.lean) → [SimpleModules/Isotypic](../../RepresentationTheory/SimpleModules/Isotypic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

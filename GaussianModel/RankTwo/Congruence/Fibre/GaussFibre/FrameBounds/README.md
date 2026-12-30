@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [Fibre/GaussFibre
 
 [FrameBounds/Main](Main.lean) → [GaussFibre/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `exists_away`
 
-~~~lean
-theorem typical_rules [Levels.Reciprocal Θ Y.toRules] [Levels.SmallExcess Y.toRules] (same : ∀ p, Θ.primes.div p = W.primes.div p) (quadrics : HasQuadrics R) :
-~~~
+In this directory, [FrameBounds.Subsequences](Subsequences.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RowColumnBounds.lean](RowColumnBounds.lean#L85) at line 85
+- $( s : S . \mathsf{Countable} )$
 
-~~~lean
-theorem typical_supplied : ∀ᶠ F in typicalFar W, ∀ f, F.Embeds R f → F.surface.Fits (F.sample R f) → Supplied (Q := F.sample R f) F.surface (IsListed F R f) := by
-~~~
+- $( t : T . \mathsf{Countable} )$
+
+- $( u : U . \mathsf{Countable} )$
+
+The conclusion is
+
+$$
+\exists g : \mathsf{Equiv} . \mathsf{Perm} \thinspace \mathsf{Site} , ( \forall x \in S , g \thinspace x = x ) \land \forall x \in T , x \notin S \to g \thinspace x \notin U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_away
+    (s : S.Countable)
+    (t : T.Countable)
+    (u : U.Countable) :
+    ∃ g : Equiv.Perm Site, (∀ x ∈ S, g x = x) ∧ ∀ x ∈ T, x ∉ S → g x ∉ U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CountableParts"]
+    m1["Subsequences"]
+    m2["Operators"]
+    m3["FarSurface"]
+    m4["RowColumnBounds"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Galois.CountableParts](../../../../SecondReduction/Orbits/Galois/CountableParts.lean) · [FrameBounds.Subsequences](Subsequences.lean) · [LatticeBases.Operators](../../../../Foundations/LatticeBases/Operators.lean) · [Frames.FarSurface](../../../../MainComponent/Frames/FarSurface.lean) · [FrameBounds.RowColumnBounds](RowColumnBounds.lean)
 
 ## Files here
 
@@ -62,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [FrameBounds/Main](Main.lean) → [GaussFibre/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

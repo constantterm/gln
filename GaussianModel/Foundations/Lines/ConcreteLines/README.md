@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Line
 
 [ConcreteLines/Main](Main.lean) → [Lines/Main](../Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L145) at line 145
+## Statement of `exists_third_element`
 
-~~~lean
-theorem theorem2 (one : 1 < q) : A.RescalingIsomorphismCriterion q :=
-~~~
+In this directory, [ConcreteLines.Field](Field.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Field.lean](Field.lean#L170) at line 170
+- $[ \mathsf{Infinite} \thinspace K ]$
 
-~~~lean
-theorem Line.Models.exists_ringEquiv {N : Type} [Finite N] [Nonempty N] {E : N × Fin 8 → Space Ω} [∀ i, Nontrivial (E i).Sub] {r : N}
-~~~
+The conclusion is
+
+$$
+\exists z : K , z \ne 0 \land z \ne 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_third_element
+    [Infinite K] :
+    ∃ z : K, z ≠ 0 ∧ z ≠ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LinesOfPrimes"]
+    m1["Field"]
+    m2["Closure.MainResults"]
+    m3["Isomorphisms.MainResults"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Statement.LinesOfPrimes](../../Statement/LinesOfPrimes.lean) · [ConcreteLines.Field](Field.lean) · [Closure.MainResults](../Closure/MainResults.lean) · [Isomorphisms.MainResults](../Isomorphisms/MainResults.lean) · [ConcreteLines.Main](Main.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [ConcreteLines/Main](Main.lean) → [Lines/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

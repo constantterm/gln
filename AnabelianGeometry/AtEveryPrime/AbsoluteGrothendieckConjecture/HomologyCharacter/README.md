@@ -16,17 +16,44 @@ One exit from this directory is [CompleteCurves](CompleteCurves.lean), imported 
 
 [HomologyCharacter/CompleteCurves](CompleteCurves.lean) → [InertiaAndFiniteOrbits/ExactCase](../../ProPGrothendieckConjecture/MarkedGroups/InertiaAndFiniteOrbits/ExactCase.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CompleteCurves.lean](CompleteCurves.lean#L10) at line 10
+## Statement of `levelSubgroup_add_le₃_atEveryPrime`
 
-~~~lean
-theorem globalChiOnH2FromWeights_holds_atEveryPrime : GlobalChiOnH2FromWeightsAtEveryPrime p := H2E_of_atEveryPrime p (completeCurveLocalTheorem_holds_atEveryPrime p)
-~~~
+In this subtree, [ChainStabilisers.CongruentImages](ClosedSurfaceGroups/ChainStabilisers/CongruentImages.lean#L614) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L25) at line 25
+The conclusion is
 
-~~~lean
-theorem H2E_of_atEveryPrime (h : CompleteCurveLocalTheoremFromWeightsAtEveryPrime p) : GlobalChiOnH2FromWeightsAtEveryPrime p := NodalTheorems.ex_h2e_atEveryPrime h
-~~~
+$$
+\forall ( e \thinspace j : \mathbb{N} ) , \Phi . V \thinspace ( j + e ) \le \Phi . V \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem levelSubgroup_add_le₃_atEveryPrime :
+    ∀ (e j : ℕ), Φ.V (j + e) ≤ Φ.V j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Homology<br/>Character.ClosedSurfaceGroups.ChainStabilisers.CongruentImages"]
+    m2["ClosedGroupPair"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.Homology<br/>Character.ClosedSurfaceGroups.ChainStabilisers.CongruentImages"]
+    m4["FreeChains"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LevelTower.Statement](ClosedSurfaceGroups/LevelTower/Statement.lean) · [ChainStabilisers.CongruentImages](ClosedSurfaceGroups/ChainStabilisers/CongruentImages.lean) · [ClosedSurfaceGroups.ClosedGroupPair](../ClosedSurfaceGroups/ClosedGroupPair.lean) · [ChainStabilisers.CongruentImages](../../../AbsoluteGrothendieckConjecture/HomologyCharacter/ClosedSurfaceGroups/ChainStabilisers/CongruentImages.lean) · [ChainStabilisers.FreeChains](ClosedSurfaceGroups/ChainStabilisers/FreeChains.lean)
 
 ## Subdirectories
 
@@ -72,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ProPGrothendieckConjecture | 6 | [HomologyCharacter/CompleteCurves](CompleteCurves.lean) → [InertiaAndFiniteOrbits/ExactCase](../../ProPGrothendieckConjecture/MarkedGroups/InertiaAndFiniteOrbits/ExactCase.lean) |
 | WeakMarkings | 1 | [HomologyCharacter/Main](Main.lean) → [VertexStabilisers/Main](../WeakMarkings/VertexStabilisers/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

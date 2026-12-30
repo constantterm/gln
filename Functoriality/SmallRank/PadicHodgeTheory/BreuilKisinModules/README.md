@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [BreuilKisinModules/Main](Main.lean) → [RankOne/Lemmas](../../AutomorphicForms/RankOne/Lemmas.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L23) at line 23
+## Statement of `ex_iff`
 
-~~~lean
-theorem tameRatio (m : ℕ) : LarsenPink.TameRatio m (PadicHodge.cris m) (PadicHodge.eta m) := LarsenPink.tameRatio eg m
-~~~
+In this directory, [BreuilKisinModules.Filtrations](Filtrations.lean#L1287) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Filtrations.lean](Filtrations.lean#L1480) at line 1480
+- $( \mathsf{hv} : \mathsf{nF} \thinspace v \lt 1 )$
 
-~~~lean
-theorem eg : PadicHodge.EmertonGeeBreuilKisinModules p := mainStatement_of_hypotheses₂ (rg p) (iv' p) (sf' p) wkR (proj wkR) (ops p) (desc' p) (int' p)
-~~~
+- $\lbrace x : \mathsf{Fl} \thinspace p \rbrace$
+
+The conclusion is
+
+$$
+x \in \mathsf{c0} \thinspace^{\prime \prime} \thinspace \mathsf{Sfr} \thinspace K \thinspace v \leftrightarrow \mathsf{Ex} \thinspace K \thinspace v \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex_iff
+    (hv : nF v < 1)
+    {x : Fl p} :
+    x ∈ c0 '' Sfr K v ↔ Ex K v x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Filtrations"]
+    m2["DivisionByXi"]
+    m3["Freeness"]
+    m4["Main"]
+    m5["Transport"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[BreuilKisinModules.Defs](Defs.lean) · [BreuilKisinModules.Filtrations](Filtrations.lean) · [BreuilKisinModules.DivisionByXi](DivisionByXi.lean) · [BreuilKisinModules.Freeness](Freeness.lean) · [BreuilKisinModules.Main](Main.lean) · [FontaineLaffaille.Transport](../FontaineLaffaille/Transport.lean)
 
 ## Files here
 
@@ -67,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 9 | [BreuilKisinModules/Main](Main.lean) → [Adequacy/TameCase](../../GaloisRepresentations/Adequacy/TameCase.lean) |
 | FontaineLaffaille | 5 | [BreuilKisinModules/PeriodRingTensorProducts](PeriodRingTensorProducts.lean) → [FontaineLaffaille/CrystallineLattices](../FontaineLaffaille/CrystallineLattices.lean) |
 | FontaineLaffailleRankTwo | 3 | [BreuilKisinModules/DeformedFamily](DeformedFamily.lean) → [FontaineLaffailleRankTwo/FrobeniusDegreeKernel](../FontaineLaffailleRankTwo/FrobeniusDegreeKernel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

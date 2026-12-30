@@ -16,17 +16,50 @@ One exit from this directory is [Model](Model.lean), imported by [Purity/Model/M
 
 [Boundary/Model](Model.lean) → [Model/Main](../Model/Main.lean) → … 17 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Model.lean](Model.lean#L32) at line 32
+## Statement of `blk_triv`
 
-~~~lean
-theorem boundary [Finite σ] {N L : Subgroup (𝔾 p)} {v} (hχ : P.Twist L S χ) (ok : P.Ok N) (wide : P.Wide N S) (le : N ≤ L) (hv : v ∈ pPlaces p)
-~~~
+In this directory, [Boundary.Multivector](Multivector.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IdentityTheorems.lean](IdentityTheorems.lean#L74) at line 74
+- $( h : \mathsf{loc} \thinspace v = 1 )$
 
-~~~lean
-theorem scaled_zero {E : Edge p G} (hD : E.D = ⊤) {ι τ : Type} {f : τ × ι → Chars G C → C} (hf : ∀ b, E.OverFun (f b))
-~~~
+- $( \chi : \mathsf{Chars} \thinspace G \thinspace C )$
+
+The conclusion is
+
+$$
+\mathsf{blk} \thinspace \beta \thinspace \mathsf{loc} \thinspace \chi \thinspace v = \beta \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem blk_triv
+    (h : loc v = 1)
+    (χ : Chars G C) :
+    blk β loc χ v = β v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IdentityTheorems"]
+    m1["Multivector"]
+    m2["WeightLemmas"]
+    m3["Sections"]
+    m4["LimitField"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Boundary.IdentityTheorems](IdentityTheorems.lean) · [Boundary.Multivector](Multivector.lean) · [LinearMethod.WeightLemmas](../../WeightLemmas.lean) · [Blocks.Sections](../../Blocks/Sections.lean) · [Boundary.LimitField](LimitField.lean)
 
 ## Files here
 
@@ -60,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Model | 2 | [Boundary/GoodTwists](GoodTwists.lean) → [Model/HolomorphyChart](../Model/HolomorphyChart.lean) |
 | Multivectors | 1 | [Boundary/IdentityTheorems](IdentityTheorems.lean) → [BalancedPairs/BlochKatoExponential](../../Multivectors/BalancedPairs/BlochKatoExponential.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

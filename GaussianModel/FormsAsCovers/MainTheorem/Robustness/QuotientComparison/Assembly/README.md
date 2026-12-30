@@ -16,17 +16,51 @@ One exit from this directory is [Conclusion](Conclusion.lean), imported by [Main
 
 [Assembly/Conclusion](Conclusion.lean) → [MainTheorem/TermEstimates](../../../MainTheorem/TermEstimates.lean) → … 7 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Conclusion.lean](Conclusion.lean#L38) at line 38
+## Statement of `turned_one`
 
-~~~lean
-theorem Internal.decides_of (G : Given)
-~~~
+In this directory, [Assembly.Main](Main.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FunctionalsAndRank.lean](FunctionalsAndRank.lean#L76) at line 76
+- $\lbrace d \rbrace$
 
-~~~lean
-theorem exists_spreads (l m ν : ℕ) : ∃ c : Rays.Rows (d + 1) l → ℝ, ∀ {P : Type} [Divisors P] {X : Summit.Model P d} {H} [Fact (X.IsBig H.1)] {h g : Deg H} {u : Fin l → Deg H}, IsLow h h 1 →
-~~~
+- $\lbrace H : ( \mathsf{convex} \thinspace ( P \times \mathbb{R} ) ) . \mathsf{Convex} \rbrace$
+
+- $( t : \mathsf{Transport} . \mathsf{Test} \thinspace H )$
+
+The conclusion is
+
+$$
+\mathsf{Prime} . \mathsf{Strong} . \mathsf{turned} \thinspace d \thinspace 1 \thinspace 0 \thinspace t = t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem turned_one
+    {d}
+    {H : (convex (P × ℝ)).Convex}
+    (t : Transport.Test H) :
+    Prime.Strong.turned d 1 0 t = t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BaseInclusion"]
+    m1["Main"]
+    m2["Rays"]
+    m3["TermFunctionals"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Assembly.BaseInclusion](BaseInclusion.lean) · [Assembly.Main](Main.lean) · [Assembly.Rays](Rays.lean) · [Assembly.TermFunctionals](TermFunctionals.lean)
 
 ## Files here
 
@@ -74,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Decision | 3 | [Assembly/FunctionalsAndRank](FunctionalsAndRank.lean) → [Decision/Main](../Decision/Main.lean) |
 | UniformModulus | 2 | [Assembly/FunctionalsAndRank](FunctionalsAndRank.lean) → [UniformModulus/LastClausesDefs](../UniformModulus/LastClausesDefs.lean) |
 | MainTheorem | 1 | [Assembly/Conclusion](Conclusion.lean) → [MainTheorem/TermEstimates](../../../MainTheorem/TermEstimates.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

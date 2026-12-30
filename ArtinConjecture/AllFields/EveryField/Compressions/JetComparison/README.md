@@ -16,17 +16,50 @@ One exit from this directory is [SegmentForms](SegmentForms.lean), imported by [
 
 [JetComparison/SegmentForms](SegmentForms.lean) → [Compressions/ChoiceOfForms](../ChoiceOfForms.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SegmentForms.lean](SegmentForms.lean#L108) at line 108
+## Statement of `unit_iff`
 
-~~~lean
-theorem sound (anti : Antitone X.V) (pos : 0 < m) (s : Spot b S (X.B.Z 0 n b S) X) (sub : (X.B.Z 0 n b S).comap (subSolutionHom _ D _ 0 n) = X.B.P 0 n b S)
-~~~
+In this directory, [JetComparison.MeasureRatio](MeasureRatio.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GermDescent.lean](GermDescent.lean#L80) at line 80
+- $( x : \mathsf{Tay} \thinspace E \thinspace B \thinspace R )$
 
-~~~lean
-theorem inner : RankInduction₂.Inner (Cond.locus {} 𝔶 S) ((RankInduction₂.blk D b).locus 𝔶 S) 𝔶 := by
-~~~
+- $\lbrace a \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{IsUnit} \thinspace ( x . f \thinspace a ) \leftrightarrow x . \mathsf{pt} \thinspace a \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unit_iff
+    (x : Tay E B R)
+    {a} :
+    IsUnit (x.f a) ↔ x.pt a ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OrdinaryRatio"]
+    m1["MeasureRatio"]
+    m2["Jets"]
+    m3["Neighbourhoods"]
+    m4["SelectingPolynomial"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[LocalAtP.OrdinaryRatio](../../LocalAtP/OrdinaryRatio.lean) · [JetComparison.MeasureRatio](MeasureRatio.lean) · [RealPair.Jets](../../LocalAtP/RealPair/Jets.lean) · [JetComparison.Neighbourhoods](Neighbourhoods.lean) · [ThinPolynomials.SelectingPolynomial](../ThinPolynomials/SelectingPolynomial.lean)
 
 ## Files here
 
@@ -61,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Automorphy | 1 | [JetComparison/Neighbourhoods](Neighbourhoods.lean) → [CriticalZero/GeneralPoint](../../Automorphy/TrivialZeros/CriticalZero/GeneralPoint.lean) |
 | ChoiceOfForms.lean | 1 | [JetComparison/SegmentForms](SegmentForms.lean) → [Compressions/ChoiceOfForms](../ChoiceOfForms.lean) |
 | LinkedModules | 1 | [JetComparison/GermDescent](GermDescent.lean) → [LinkedModules/ThinPolynomial](../LinkedModules/ThinPolynomial.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

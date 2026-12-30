@@ -16,17 +16,60 @@ One exit from this directory is [KummerRoots](KummerRoots.lean), imported by [Su
 
 [Inertia/KummerRoots](KummerRoots.lean) → [KodairaSpencer/NonzeroFunctionCase](../../KodairaSpencer/NonzeroFunctionCase.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [KummerRoots.lean](KummerRoots.lean#L89) at line 89
+## Statement of `exists_perm_reps_inv_mul_mem`
 
-~~~lean
-theorem kummerCocyclesFixedFields_of_hypothesis : W0 → KummerCocyclesFixedFields := fun w p _ X hp => by
-~~~
+In this directory, [Inertia.RamificationIndex](RamificationIndex.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LayerGroup.lean](LayerGroup.lean#L98) at line 98
+- $[ \mathsf{Finite} \thinspace \iota ]$
 
-~~~lean
-theorem corner_uniform_bound_of_base : W0 → CocyclesWithGivenValues → FieldNaturality → GG → CornerUniformBound := fun _ _ hf gg p _ _ h2 => ⟨p ^ 12, fun _ _ _ _ _ _ _ _ _ _ x hp hs _ => radius_mul_norm…
-~~~
+$$
+( h : \mathbf{N1}_{2} \thinspace H \thinspace N \thinspace r )
+$$
+
+- $\lbrace g : G \rbrace$
+
+- $( \mathsf{hg} : g \in H )$
+
+Here $\mathbf{N1}$ denotes `IsCosetRepresentativeSystem`.
+
+The conclusion is
+
+$$
+\exists \sigma : \iota \simeq \iota , \forall q , ( r \thinspace ( \sigma \thinspace q ) )^{-1} \cdot ( g \cdot r \thinspace q ) \in N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_perm_reps_inv_mul_mem
+    [Finite ι]
+    (h : IsCosetRepresentativeSystem₂ H N r)
+    {g : G}
+    (hg : g ∈ H) :
+    ∃ σ : ι ≃ ι, ∀ q, (r (σ q))⁻¹ * (g * r q) ∈ N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCocycle"]
+    m1["RamificationIndex"]
+    m2["BoundedUnramified"]
+    m3["GraphClassStatements"]
+    m4["RationalApproximation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Charts.OpenCocycle](../Charts/OpenCocycle.lean) · [Inertia.RamificationIndex](RamificationIndex.lean) · [FixedRing.BoundedUnramified](../FixedRing/BoundedUnramified.lean) · [SurfaceGroupActions.GraphClassStatements](../../GraphClassStatements.lean) · [CocycleTraces.RationalApproximation](../CocycleTraces/RationalApproximation.lean)
 
 ## Files here
 
@@ -70,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Rows | 4 | [Inertia/CurveGroupMap](CurveGroupMap.lean) → [Rows/Main](../Rows/Main.lean) |
 | Curves | 3 | [Inertia/ClassCount](ClassCount.lean) → [Section02/Part02](../../../Curves/LemmasTwenty/Section02/Part02.lean) |
 | SmoothFibreTowers | 2 | [Inertia/ClassCount](ClassCount.lean) → [SmoothFibreTowers/DerivativeOne](../../SmoothFibreTowers/DerivativeOne.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

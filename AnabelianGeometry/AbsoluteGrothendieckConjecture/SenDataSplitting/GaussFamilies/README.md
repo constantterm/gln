@@ -16,17 +16,51 @@ One exit from this directory is [ArithmeticForms](ArithmeticForms.lean), importe
 
 [GaussFamilies/ArithmeticForms](ArithmeticForms.lean) → [SenDataSplitting/GaussFieldsAndJets](../GaussFieldsAndJets.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ArithmeticForms.lean](ArithmeticForms.lean#L40) at line 40
+## Statement of `multiset_map_prod_nonneg_and_le_one`
 
-~~~lean
-theorem exists_dense_arithmetic_forms : ArithmeticFormsExistDense p := by
-~~~
+In this directory, [GaussFamilies.GaussElement](GaussElement.lean#L96) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EmbeddingExtension.lean](EmbeddingExtension.lean#L75) at line 75
+- $( m : \mathsf{Multiset} \thinspace \mathsf{CC} )$
 
-~~~lean
-theorem gh_emb : EmbeddingStatement p := fun g g' G G' σ N N' hN hN' h =>
-~~~
+- $( f : \mathsf{CC} \to \mathbb{R} )$
+
+- $( h : \forall x \in m , 0 \le f \thinspace x \land f \thinspace x \le 1 )$
+
+The conclusion is
+
+$$
+0 \le ( m . \mathsf{map} \thinspace f ) . \mathsf{prod} \land ( m . \mathsf{map} \thinspace f ) . \mathsf{prod} \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem multiset_map_prod_nonneg_and_le_one
+    (m : Multiset CC)
+    (f : CC → ℝ)
+    (h : ∀ x ∈ m, 0 ≤ f x ∧ f x ≤ 1) :
+    0 ≤ (m.map f).prod ∧ (m.map f).prod ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussNorms"]
+    m1["GaussElement"]
+    m2["TraceNormsKey"]
+    m3["GaussElementClosure"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[GaussFamilies.GaussNorms](GaussNorms.lean) · [GaussFamilies.GaussElement](GaussElement.lean) · [OrthonormalBases.TraceNormsKey](../../PadicPeriodAnalysis/OrthonormalBases/TraceNormsKey.lean) · [GaussFamilies.GaussElementClosure](GaussElementClosure.lean)
 
 ## Files here
 
@@ -70,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EigensectionClasses | 1 | [GaussFamilies/DerivationsLinearForms](DerivationsLinearForms.lean) → [EigensectionClasses/HiggsComponents](../EigensectionClasses/HiggsComponents.lean) |
 | SectionToBlock | 1 | [GaussFamilies/ArithmeticForms](ArithmeticForms.lean) → [SectionToBlock/RestrictionOpen](../SectionToBlock/RestrictionOpen.lean) |
 | TowerBranchPoint | 1 | [GaussFamilies/ClosureAlgebraicallyClosed](ClosureAlgebraicallyClosed.lean) → [TowerEnlargement/Points](../../TowerBranchPoint/TowerEnlargement/Points.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

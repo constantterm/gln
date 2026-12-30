@@ -16,17 +16,69 @@ One exit from this directory is [Statements](Statements.lean), imported by [Curv
 
 [LiftingForms/Statements](Statements.lean) → [GoodReduction/TorsionKummerForms](../GoodReduction/TorsionKummerForms.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L86) at line 86
+## Statement of `exists_kaehlerDifferential_D_ne_zero`
 
-~~~lean
-theorem differentialFormsReduction_of_reduceInto_of_surjective (hI : IntegralFormsReduceInto) (hO : FormReductionSurjectiveOfDimEq) : DifferentialFormsReduction.{0} :=
-~~~
+In this directory, [LiftingForms.Surjectivity](Surjectivity.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LiftToDiscRing.lean](LiftToDiscRing.lean#L28) at line 28
+- $( \mathsf{hUS} : \mathbf{N1} )$
 
-~~~lean
-theorem regularFunctionLiftsToDisc_of_liftingDivisor (hL : RiemannRochSpaceReductionEqualChar.{0}) (hD : DiscLiftingDivisorExists) (hR : RegularOfMemRiemannRoch) :
-~~~
+- $( k \thinspace \mathsf{Fb} : \mathsf{Type} )$
+
+- $[ \mathsf{Field} \thinspace k ]$
+
+- $[ \mathsf{IsAlgClosed} \thinspace k ]$
+
+- $[ \mathsf{Field} \thinspace \mathsf{Fb} ]$
+
+- $[ \mathsf{Algebra} \thinspace k \thinspace \mathsf{Fb} ]$
+
+- $( \mathsf{hF} : \mathsf{IsFunField} \thinspace k \thinspace \mathsf{Fb} )$
+
+Here $\mathbf{N1}$ denotes `UniformizerDifferentialNeZero`, $\mathbf{N2}$ denotes `KaehlerDifferential`.
+
+The conclusion is
+
+$$
+\exists s : \mathsf{Fb} , \mathbf{N2} . D \thinspace k \thinspace \mathsf{Fb} \thinspace s \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_kaehlerDifferential_D_ne_zero
+    (hUS : UniformizerDifferentialNeZero)
+    (k Fb : Type)
+    [Field k]
+    [IsAlgClosed k]
+    [Field Fb]
+    [Algebra k Fb]
+    (hF : IsFunField k Fb) :
+    ∃ s : Fb, KaehlerDifferential.D k Fb s ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["Surjectivity"]
+    m2["BasicProperties"]
+    m3["LiftRiemannRochSpace"]
+    m4["FromDerivative"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LiftingForms.Statements](Statements.lean) · [LiftingForms.Surjectivity](Surjectivity.lean) · [Curves.BasicProperties](../../CurvesGoodReduction/Curves/BasicProperties.lean) · [ReductionOfPlaces.LiftRiemannRochSpace](../ReductionOfPlaces/LiftRiemannRochSpace.lean) · [LiftingForms.FromDerivative](FromDerivative.lean) · [LiftingForms.Main](Main.lean)
 
 ## Files here
 
@@ -70,5 +122,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GoodReduction | 14 | [LiftingForms/DiscUniformizers](DiscUniformizers.lean) → [GoodReduction/TorsionKummerForms](../GoodReduction/TorsionKummerForms.lean) |
 | TorsionInjectivity | 3 | [LiftingForms/Statements](Statements.lean) → [TorsionInjectivity/DiscParameter](../TorsionInjectivity/DiscParameter.lean) |
 | ReductionOfForms | 2 | [LiftingForms/Statements](Statements.lean) → [ReductionOfForms/DerivativeCommutes](../ReductionOfForms/DerivativeCommutes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

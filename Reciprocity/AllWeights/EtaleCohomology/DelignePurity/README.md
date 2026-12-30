@@ -16,17 +16,47 @@ One exit from this directory is [SpectralMapping](SpectralMapping.lean), importe
 
 [DelignePurity/SpectralMapping](SpectralMapping.lean) → [CuspFormCorrespondence/ArtinRepresentations](../../../../Results/Clauses/AutomorphicForms/CuspFormCorrespondence/ArtinRepresentations.lean) → [CuspFormCorrespondence/GaloisMain](../../../../Results/Clauses/AutomorphicForms/CuspFormCorrespondence/GaloisMain.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SpectralMapping.lean](SpectralMapping.lean#L112) at line 112
+## Statement of `etale_zero`
 
-~~~lean
-theorem sq_mem_roots (A : Matrix n n ℂ) {a : ℂ} (h : a ∈ A.charpoly.roots) :
-~~~
+In this directory, [DelignePurity.FrobeniusEigenvalues](FrobeniusEigenvalues.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TraceDuality.lean](TraceDuality.lean#L40) at line 40
+- $( i : \mathbb{N} )$
 
-~~~lean
-theorem etale_dual (h : IsVariety d f) {res : R →+* K} (δ : IsDatum ℓ φ res g) (i j : ℕ) (sum : i + j = 2 * d) :
-~~~
+The conclusion is
+
+$$
+0 \notin \mathsf{etale} \thinspace \iota \thinspace f \thinspace \varphi \thinspace g \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem etale_zero
+    (i : ℕ) :
+    0 ∉ etale ι f φ g i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisAction"]
+    m1["FrobeniusEigenvalues"]
+    m2["Kunneth"]
+    m3["PairingEigenvalues"]
+    m4["TraceDuality"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[DelignePurity.GaloisAction](GaloisAction.lean) · [DelignePurity.FrobeniusEigenvalues](FrobeniusEigenvalues.lean) · [DelignePurity.Kunneth](Kunneth.lean) · [DelignePurity.PairingEigenvalues](PairingEigenvalues.lean) · [DelignePurity.TraceDuality](TraceDuality.lean)
 
 ## Files here
 
@@ -87,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Results | 13 | [DelignePurity/GoodReduction](GoodReduction.lean) → [Projectors/LefschetzTraceFormula](../../../../Results/Clauses/Motives/Projectors/LefschetzTraceFormula.lean) |
 | Assembly | 3 | [DelignePurity/Main](Main.lean) → [WeightMonodromy/AllPrimes](../../Assembly/WeightMonodromy/AllPrimes.lean) |
 | Schemes | 2 | [DelignePurity/Defs](Defs.lean) → [Bertini/Hyperplane](../../Schemes/Bertini/Hyperplane.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

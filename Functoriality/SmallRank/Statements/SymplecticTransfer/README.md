@@ -16,17 +16,52 @@ One exit from this directory is [Defs](Defs.lean), imported by [Adeles/AdelicGro
 
 [SymplecticTransfer/Defs](Defs.lean) → [AdelicGroups/LocalField](../../Adeles/AdelicGroups/LocalField.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L92) at line 92
+## Statement of `theoremA3_of`
 
-~~~lean
-structure URep (H : Type) [Group H] [TopologicalSpace H] where
-~~~
+In this directory, [SymplecticTransfer.ThetaEisensteinStatements](ThetaEisensteinStatements.lean#L145) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TestFunctionHypotheses.lean](TestFunctionHypotheses.lean#L87) at line 87
+- $( \mathsf{hA} : \mathsf{TheoremA} )$
 
-~~~lean
-structure InputsAB (ψ : GlobalAddCharacter F S0) (m : SymplecticMeasureData F S0 n) : Prop where
-~~~
+- $( \mathsf{h3} : \mathbf{N1} )$
+
+Here $\mathbf{N1}$ denotes `GammaProportionalityTier`.
+
+The conclusion is
+
+$$
+\mathsf{TheoremA3}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem theoremA3_of
+    (hA : TheoremA)
+    (h3 : GammaProportionalityTier) :
+    TheoremA3
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ThetaEisenstein<br/>Hypotheses"]
+    m1["ThetaEisenstein<br/>Statements"]
+    m2["ReducedHypotheses"]
+    m3["ContragredientInvolution"]
+    m4["LocalLemmas"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[SymplecticTransfer.ThetaEisensteinHypotheses](ThetaEisensteinHypotheses.lean) · [SymplecticTransfer.ThetaEisensteinStatements](ThetaEisensteinStatements.lean) · [SymplecticTransfer.ReducedHypotheses](ReducedHypotheses.lean) · [Unfolding.ContragredientInvolution](../../LFunctions/Unfolding/ContragredientInvolution.lean) · [CuspFormSeparation.LocalLemmas](../../AutomorphicForms/CuspFormSeparation/LocalLemmas.lean)
 
 ## Files here
 
@@ -79,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Adeles | 13 | [SymplecticTransfer/Defs](Defs.lean) → [AdelicGroups/LocalField](../../Adeles/AdelicGroups/LocalField.lean) |
 | Assembly | 6 | [SymplecticTransfer/LocalHypotheses](LocalHypotheses.lean) → [AnalyticHypotheses/FourierJacobiUniqueness](../../Assembly/AnalyticHypotheses/FourierJacobiUniqueness.lean) |
 | LFunctions | 5 | [SymplecticTransfer/GeneralLinearStatements](GeneralLinearStatements.lean) → [UnitaryConverse/SemilocalStatements](../../LFunctions/UnitaryConverse/SemilocalStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

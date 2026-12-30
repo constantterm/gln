@@ -16,17 +16,48 @@ One exit from this directory is [DerivativeOfLogarithm](DerivativeOfLogarithm.le
 
 [LogarithmicDerivative/DerivativeOfLogarithm](DerivativeOfLogarithm.lean) → [SectionOne/Part09](../../../ProPGrothendieckConjecture/LemmasOne/SectionOne/Part09.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DerivativeOfLogarithm.lean](DerivativeOfLogarithm.lean#L70) at line 70
+## Statement of `exists_coeffs_of_mem_span_pair`
 
-~~~lean
-theorem coeffDerivation_log (h1 : L1) (h3 : L3) (n3 : N3) (W : DoubleSeries S S') (u wi : W.K) (hu : U1 u) (hwi : u * wi = 1) :
-~~~
+In this directory, [LogarithmicDerivative.InverseFamily](InverseFamily.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LowCoefficientBound.lean](LowCoefficientBound.lean#L54) at line 54
+- $( \mathsf{e1} \thinspace \mathsf{e2} \thinspace x : K )$
 
-~~~lean
-theorem exists_uniform_bound_low_coeff (a : LaurentCoefficientFamily r ℂ_[l]) (hat : ∀ j, Tendsto (a j) atBot (nhds 0)) (s : Fin (r + 1) → ℤ) (hs : ∀ j, 0 ≤ s j)
-~~~
+- $( \mathsf{hx} : x \in \mathsf{Submodule} . \mathsf{span} \thinspace A \thinspace ( \lbrace \mathsf{e1} , \mathsf{e2} \rbrace : \mathsf{Set} \thinspace K ) )$
+
+The conclusion is
+
+$$
+\exists \mathsf{c1} \in A , \exists \mathsf{c2} \in A , x = \mathsf{c1} \cdot \mathsf{e1} + \mathsf{c2} \cdot \mathsf{e2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_coeffs_of_mem_span_pair
+    (e1 e2 x : K)
+    (hx : x ∈ Submodule.span A ({e1, e2} : Set K)) :
+    ∃ c1 ∈ A, ∃ c2 ∈ A, x = c1 * e1 + c2 * e2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Constants"]
+    m1["InverseFamily"]
+    m2["Part01"]
+    m3["Part05"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[LogarithmicDerivative.Constants](Constants.lean) · [LogarithmicDerivative.InverseFamily](InverseFamily.lean) · [LogarithmicDerivative.Part01](Part01.lean) · [LogarithmicDerivative.Part05](Part05.lean)
 
 ## Files here
 
@@ -78,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [LogarithmicDerivative/Main](Main.lean) → [CurveModels/Part05](../../Assembly/CurveModels/Part05.lean) |
 | LimitDifferential | 1 | [LogarithmicDerivative/ClosedSubring](ClosedSubring.lean) → [LimitDifferential/LogarithmicDerivative](../LimitDifferential/LogarithmicDerivative.lean) |
 | LogarithmCancellation | 1 | [LogarithmicDerivative/DerivativeOfLogarithm](DerivativeOfLogarithm.lean) → [LogarithmCancellation/LogarithmVanishing](../LogarithmCancellation/LogarithmVanishing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

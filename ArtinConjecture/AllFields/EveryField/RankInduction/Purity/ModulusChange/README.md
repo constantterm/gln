@@ -16,17 +16,49 @@ One exit from this directory is [AdmissibleModulus](AdmissibleModulus.lean), imp
 
 [ModulusChange/AdmissibleModulus](AdmissibleModulus.lean) → [Faces/CurveOperators](../../../Compressions/Faces/CurveOperators.lean) → … 7 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [AdmissibleModulus.lean](AdmissibleModulus.lean#L50) at line 50
+## Statement of `hAlg_zero`
 
-~~~lean
-theorem ZetaOperatorFamily.reg_prim [MC.Ints p W] [MC.Fits p W] (dp : S.IsDeep) (hS : S.Large) {j} (l : (𝔷.𝔬 j).X ⊔ S ≤ T)
-~~~
+In this directory, [ModulusChange.LevelChange](LevelChange.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EulerNormRelation.lean](EulerNormRelation.lean#L207) at line 207
+- $\lbrace f : \mathsf{End} \thinspace Y \rbrace$
 
-~~~lean
-theorem push_op (le : S ≤ T) {l : 𝔷.Kind × MC.ThetaCoefficientIndex D.K} (h : 𝔷.X l.1 ⊔ T ≤ l.2.S) :
-~~~
+The conclusion is
+
+$$
+\mathsf{hAlg} \thinspace j \thinspace Y \thinspace f = 0 \leftrightarrow \mathsf{homologyMap} \thinspace f \thinspace j = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hAlg_zero
+    {f : End Y} :
+    hAlg j Y f = 0 ↔ homologyMap f j = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Constituents"]
+    m1["LevelChange"]
+    m2["Eigenvalue"]
+    m3["KoszulComplex"]
+    m4["LevelDescent"]
+    m5["ForcedFactors"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Purity.Constituents](../Constituents.lean) · [ModulusChange.LevelChange](LevelChange.lean) · [Duality.Eigenvalue](../../../MainConjecture/Duality/Eigenvalue.lean) · [KoszulRetracts.KoszulComplex](../../../PatchedComplexes/KoszulRetracts/KoszulComplex.lean) · [ModulusChange.LevelDescent](LevelDescent.lean) · [EdgeLemmas.ForcedFactors](../EdgeLemmas/ForcedFactors.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Analysis | 1 | [ModulusChange/EulerFactorCancellation](EulerFactorCancellation.lean) → [TrivialZeros/Measures](../../../Analysis/TrivialZeros/Measures.lean) |
 | BlockStep | 1 | [ModulusChange/EulerNormRelation](EulerNormRelation.lean) → [Sheet/ValueRing](../../../BlockStep/Sheet/ValueRing.lean) |
 | EdgeLemmas | 1 | [ModulusChange/LevelChange](LevelChange.lean) → [EdgeLemmas/ForcedFactors](../EdgeLemmas/ForcedFactors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

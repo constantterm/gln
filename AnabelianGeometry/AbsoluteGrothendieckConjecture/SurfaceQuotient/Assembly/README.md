@@ -16,17 +16,51 @@ One exit from this directory is [GroupStatement](GroupStatement.lean), imported 
 
 [Assembly/GroupStatement](GroupStatement.lean) → [SurfaceQuotient/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GroupStatement.lean](GroupStatement.lean#L54) at line 54
+## Statement of `surfaceRelator_floor_units_eq_one`
 
-~~~lean
-theorem as_grp (hCv : SurfaceGroupFreeCoverExists p) (hDL : CorestrictedCupProductUnitMulForm p) (hLam : Lam_Cut p) (hTF : FixedClassFamilyModPNonzero p) (hOne : One_Cut p)
-~~~
+In this directory, [Assembly.Rank](Rank.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SecondCohomology.lean](SecondCohomology.lean#L18) at line 18
+- $( L : \mathbf{N1} \thinspace p \thinspace \rho \thinspace W )$
 
-~~~lean
-theorem as_h2 : H2_Cut := by
-~~~
+Here $\mathbf{N1}$ denotes `SurfaceTowerFloor`, $\mathbf{N2}$ denotes `ProPSurfaceGroupDuality`.
+
+The conclusion is
+
+$$
+\mathbf{N2} . \mathsf{surfaceRelator}_{4} \thinspace L . u = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem surfaceRelator_floor_units_eq_one
+    (L : SurfaceTowerFloor p ρ W) :
+    ProPSurfaceGroupDuality.surfaceRelator₄ L.u = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Chain"]
+    m1["Rank"]
+    m2["Covering"]
+    m3["Main"]
+    m4["Demushkin"]
+    m5["IntersectionForm"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Assembly.Chain](Chain.lean) · [Assembly.Rank](Rank.lean) · [Assembly.Covering](Covering.lean) · [SurfaceGroupDuality.Main](../../SurfaceGroupDuality/Main.lean) · [Assembly.Demushkin](Demushkin.lean) · [GramMatrix.IntersectionForm](../GramMatrix/IntersectionForm.lean)
 
 ## Files here
 
@@ -64,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | IntegralClasses | 1 | [Assembly/GroupStatement](GroupStatement.lean) → [IntegralClasses/LimitOverLevels](../IntegralClasses/LimitOverLevels.lean) |
 | RelatorObstruction | 1 | [Assembly/GroupStatement](GroupStatement.lean) → [RelatorObstruction/RelatorValue](../RelatorObstruction/RelatorValue.lean) |
 | TorsionFree | 1 | [Assembly/SecondCohomology](SecondCohomology.lean) → [TorsionFree/Main](../TorsionFree/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

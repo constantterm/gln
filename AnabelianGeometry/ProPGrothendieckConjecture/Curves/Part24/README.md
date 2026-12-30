@@ -16,17 +16,50 @@ One exit from this directory is [Lemmas/Part03](Lemmas/Part03.lean), imported by
 
 [Lemmas/Part03](Lemmas/Part03.lean) → [Reduction/Part05](../../LemmasTwo/Part26/Reduction/Part05.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Lemmas/Part03.lean](Lemmas/Part03.lean#L8) at line 8
+## Statement of `af_mem_regularAtPlacesSubring`
 
-~~~lean
-def LevelSubgroupAt (k : ℕ) : Subgroup Q := (Ideal.span {(p : ℤ_[p]) ^ k}).toAddSubgroup.toSubgroup.comap τ
-~~~
+In this subtree, [Part01.Part10](Part01/Part10.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Lemmas/Part01.lean](Lemmas/Part01.lean#L13) at line 13
+- $( m : a \in \mathbf{N1} \thinspace P )$
 
-~~~lean
-def ForAllGroupsWithCharacter (R : ∀ (p : ℕ) [Fact p.Prime] (Y : A.P.Su p), Lw Y → Subgroup Y.Q → (Y.Q →* Multiplicative ℤ_[p]) → Prop) : Prop := ∀ (p : ℕ) [Fact p.Prime] (Y : A.P.Su p) (a b : Fin Y.g →…
-~~~
+- $( d : Y . Q )$
+
+Here $\mathbf{N1}$ denotes `regularAtPlacesSubring`.
+
+The conclusion is
+
+$$
+T . \mathsf{af} \thinspace d \thinspace a \in \mathbf{N1} \thinspace P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem af_mem_regularAtPlacesSubring
+    (m : a ∈ regularAtPlacesSubring P)
+    (d : Y.Q) :
+    T.af d a ∈ regularAtPlacesSubring P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["Part10"]
+    m2["Part35"]
+    m3["Part11"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [Part01.Part10](Part01/Part10.lean) · [Section12.Part35](../LemmasTwenty/Section12/Part35.lean) · [Part01.Part11](Part01/Part11.lean)
 
 ## Subdirectories
 
@@ -67,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LemmasTwo | 23 | [Lemmas/Part03](Lemmas/Part03.lean) → [Reduction/Part05](../../LemmasTwo/Part26/Reduction/Part05.lean) |
 | Part06 | 17 | [Lemmas/Part06](Lemmas/Part06.lean) → [Part06/Part05](../Part06/Part05.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

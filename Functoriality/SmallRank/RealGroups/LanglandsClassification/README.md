@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AllFields/Archim
 
 [LanglandsClassification/Main](Main.lean) → [ArchimedeanComponents/CoefficientDecay](../../../../Results/AllFields/ArchimedeanComponents/CoefficientDecay.lean) → [ArchimedeanComponents/Main](../../../../Results/AllFields/ArchimedeanComponents/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L30) at line 30
+## Statement of `DD_mem_WW`
 
-~~~lean
-theorem parR_iff {K : Type} [Field K] [NumberField K] {n : ℕ} (π : Cusp K (Fin n)) (w) (φ) :
-~~~
+In this directory, [LanglandsClassification.SL2Algebra](SL2Algebra.lean#L579) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L1661) at line 1661
+- $( Y : \mathsf{Sk} \thinspace n )$
 
-~~~lean
-theorem DP_fin (u : PrincipalSubmoduleCarrier h) : ∃ S : Submodule ℂ (PrincipalSubmoduleCarrier h), FiniteDimensional ℂ S ∧ u ∈ S ∧ ∀ i, ∀ w ∈ S, LieAlgebraActionOnModule h (yy i) w ∈ S :=
-~~~
+- $( v : P )$
+
+The conclusion is
+
+$$
+\forall w \in \mathsf{WW} \thinspace v , \mathsf{DD} \thinspace \mathsf{hP} \thinspace Y . 1 \thinspace w \in \mathsf{WW} \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem DD_mem_WW
+    (Y : Sk n)
+    (v : P) :
+    ∀ w ∈ WW v, DD hP Y.1 w ∈ WW v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["SL2Algebra"]
+    m2["IsotypicModules"]
+    m3["Main"]
+    m4["QuotientComposition"]
+    m5["PolynomialSections"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[LanglandsClassification.Statement](Statement.lean) · [LanglandsClassification.SL2Algebra](SL2Algebra.lean) · [LocalComponents.IsotypicModules](../../AutomorphicForms/LocalComponents/IsotypicModules.lean) · [LanglandsClassification.Main](Main.lean) · [LanglandsQuotients.QuotientComposition](../../../Statements/RealGroups/LanglandsQuotients/QuotientComposition.lean) · [ArchimedeanRankinSelberg.PolynomialSections](../../LFunctions/ArchimedeanRankinSelberg/PolynomialSections.lean)
 
 ## Files here
 
@@ -74,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunctions | 22 | [LanglandsClassification/Main](Main.lean) → [GodementJacquet/ArchimedeanOperators](../../LFunctions/GodementJacquet/ArchimedeanOperators.lean) |
 | JacquetIntegrals | 9 | [LanglandsClassification/SphericalFunctions](SphericalFunctions.lean) → [JacquetIntegrals/Injectivity](../JacquetIntegrals/Injectivity.lean) |
 | ArchimedeanZetaIntegrals | 8 | [LanglandsClassification/Statement](Statement.lean) → [ArchimedeanZetaIntegrals/ConeSections](../ArchimedeanZetaIntegrals/ConeSections.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

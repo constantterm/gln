@@ -16,17 +16,55 @@ One exit from this directory is [ChainStatements](ChainStatements.lean), importe
 
 [BranchPoint/ChainStatements](ChainStatements.lean) → [CrossedProductTower/BranchPoint](../../CrossedProductTower/BranchPoint.lean) → … 6 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [ChainStatements.lean](ChainStatements.lean#L164) at line 164
+## Statement of `fixedField_M_antitone_atEveryPrime`
 
-~~~lean
-theorem cuspClassesMultiplicityOne_of_in₂_atEveryPrime (h : TowerFormsPoints.InAtEveryPrime p) : CuspClassesMultiplicityOneAtEveryPrime p := by
-~~~
+In this directory, [BranchPoint.PlaceCaseReduction](PlaceCaseReduction.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L65) at line 65
+- $( T : \mathbf{N1} \thinspace A )$
 
-~~~lean
-theorem picardReductionImplication_holds₆_atEveryPrime : NonsplitBranchPointMainStatementAtEveryPrime p := fun h hc =>
-~~~
+- $\lbrace U \thinspace W : \mathsf{Subgroup} \thinspace X . F \rbrace$
+
+- $( \mathsf{hWU} : W \le U )$
+
+Here $\mathbf{N1}$ denotes `Pre0AtEveryPrime`.
+
+The conclusion is
+
+$$
+T . M \thinspace U \le T . M \thinspace W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fixedField_M_antitone_atEveryPrime
+    (T : Pre0AtEveryPrime A)
+    {U W : Subgroup X.F}
+    (hWU : W ≤ U) :
+    T.M U ≤ T.M W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ZeroNotConstant"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Nonsplit<br/>LocalTheorem.Towers.BranchPoint.PlaceCaseReduction"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.Nonsplit<br/>LocalTheorem.Towers.BranchPoint.PlaceCaseReduction"]
+    m3["FormPullback"]
+    m4["PlaceCase"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[BranchPoint.ZeroNotConstant](ZeroNotConstant.lean) · [BranchPoint.PlaceCaseReduction](PlaceCaseReduction.lean) · [BranchPoint.PlaceCaseReduction](../../../../../AbsoluteGrothendieckConjecture/NonsplitLocalTheorem/Towers/BranchPoint/PlaceCaseReduction.lean) · [TowersToLine.FormPullback](../TowersToLine/FormPullback.lean) · [BranchPoint.PlaceCase](PlaceCase.lean)
 
 ## Files here
 
@@ -81,5 +119,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | CrossedProductTower | 2 | [BranchPoint/ChainStatements](ChainStatements.lean) → [CrossedProductTower/BranchPoint](../../CrossedProductTower/BranchPoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

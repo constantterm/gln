@@ -16,17 +16,55 @@ One exit from this directory is [ReducedHypotheses02](ReducedHypotheses02.lean),
 
 [SymplecticTransfer/ReducedHypotheses02](ReducedHypotheses02.lean) → [UnitaryLift/LiftStatements](../../AutomorphicForms/UnitaryLift/LiftStatements.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ReducedHypotheses02.lean](ReducedHypotheses02.lean#L181) at line 181
+## Statement of `exists_unipotentRepresentatives_containing`
 
-~~~lean
-theorem theoremA5 : SymplecticTransferReduced := by
-~~~
+In this directory, [SymplecticTransfer.GeneratingFamily](GeneratingFamily.lean#L223) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntegralSumExchange.lean](IntegralSumExchange.lean#L1914) at line 1914
+- $\lbrace \mathsf{Rep} : ( \mathsf{Fin} \thinspace n \to F ) \to \mathsf{Set} \thinspace ( \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace F ) \rbrace$
 
-~~~lean
-theorem theoremA_of (sm : TSm) (a : TestWhittakerDecayObligation) (gam : GammaObligation) (k : LocalDataObligation) (cnt : TCount) (de : TDense) (b : TestOperatorCuspObligation)
-~~~
+- $( h : \mathsf{IsReps} \thinspace \mathsf{Rep} )$
+
+- $( r )$
+
+The conclusion is
+
+$$
+\exists \mathsf{Rp} , \mathsf{IsRepsN} \thinspace \mathsf{Rp} \land \forall a \in \mathsf{Rep} \thinspace r , \mathsf{mS} \thinspace a \in \mathsf{Rp}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_unipotentRepresentatives_containing
+    {Rep : (Fin n → F) → Set (GL (Fin n) F)}
+    (h : IsReps Rep)
+    (r) :
+    ∃ Rp, IsRepsN Rp ∧ ∀ a ∈ Rep r, mS a ∈ Rp
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegralSumExchange"]
+    m1["GeneratingFamily"]
+    m2["FiniteDifferences"]
+    m3["MinkowskiPairingBruhat"]
+    m4["ReducedHypotheses"]
+    m5["IntermediateStatements"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SymplecticTransfer.IntegralSumExchange](IntegralSumExchange.lean) · [SymplecticTransfer.GeneratingFamily](GeneratingFamily.lean) · [ConstantTerms.FiniteDifferences](../../AutomorphicForms/ConstantTerms/FiniteDifferences.lean) · [PoincareSeries.MinkowskiPairingBruhat](../../AutomorphicForms/PoincareSeries/MinkowskiPairingBruhat.lean) · [SymplecticTransfer.ReducedHypotheses](ReducedHypotheses.lean) · [TemperedForms.IntermediateStatements](../../AutomorphicForms/TemperedForms/IntermediateStatements.lean)
 
 ## Files here
 
@@ -62,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicComparison | 1 | [SymplecticTransfer/ReducedHypotheses](ReducedHypotheses.lean) → [AutomorphicComparison/Assembly](../AutomorphicComparison/Assembly.lean) |
 | PadicHodgeTheory | 1 | [SymplecticTransfer/ReducedHypotheses02](ReducedHypotheses02.lean) → [PotentialDiagonalisability/MainConclusions](../../PadicHodgeTheory/PotentialDiagonalisability/MainConclusions.lean) |
 | Statements | 1 | [SymplecticTransfer/IntegralSumExchange](IntegralSumExchange.lean) → [SymplecticTransfer/ThetaEisensteinDefs](../../Statements/SymplecticTransfer/ThetaEisensteinDefs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

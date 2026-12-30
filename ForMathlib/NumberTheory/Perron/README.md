@@ -16,17 +16,48 @@ One exit from this directory is [Abstract](Abstract.lean), imported by [NumberTh
 
 [Perron/Abstract](Abstract.lean) → [PrimeIdealTheorem/Psi](../PrimeIdealTheorem/Psi.lean) → … 10 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Abstract.lean](Abstract.lean#L29) at line 29
+## Statement of `pi_div_two_sub_arctan_le`
 
-~~~lean
-theorem norm_sum_sub_le_of_exceptionalZero {θ c₀ : ℝ} (A D K : ℝ) (hθ : θ < 1) (hc₀ : 0 < c₀) :
-~~~
+In this directory, [Perron.Shift](Shift.lean#L7) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Removable.lean](Removable.lean#L37) at line 37
+- $\lbrace T : \mathbb{R} \rbrace$
 
-~~~lean
-theorem norm_sum_sub_le_of_logDeriv (c K D B : ℝ) (hc : 0 < c) :
-~~~
+- $( \mathsf{hT} : 0 \lt T )$
+
+The conclusion is
+
+$$
+\mathsf{Real} . \mathsf{pi} / 2 - \mathsf{Real} . \mathsf{arctan} \thinspace T \le 1 / T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma pi_div_two_sub_arctan_le
+    {T : ℝ}
+    (hT : 0 < T) :
+    Real.pi / 2 - Real.arctan T ≤ 1 / T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Riesz"]
+    m1["Shift"]
+    m2["Explicit"]
+    m3["Region"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Perron.Riesz](Riesz.lean) · [Perron.Shift](Shift.lean) · [Perron.Explicit](Explicit.lean) · [Perron.Region](Region.lean)
 
 ## Subdirectories
 
@@ -67,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PrimeIdealTheorem | 1 | [Perron/Abstract](Abstract.lean) → [PrimeIdealTheorem/Psi](../PrimeIdealTheorem/Psi.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

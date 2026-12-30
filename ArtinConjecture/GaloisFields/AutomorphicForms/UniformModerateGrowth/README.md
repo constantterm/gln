@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [UniformModerateGrowth/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L5) at line 5
+## Statement of `Q_add`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.Mo.smoothOfGoodTransportClaim_holds : ArtinGalois.AutomorphicHeckeAnalysis.Mo.SmoothOfGoodTransportClaim := by
-~~~
+In this directory, [UniformModerateGrowth.OneParameterSubgroups](OneParameterSubgroups.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OpenLevel.lean](OpenLevel.lean#L48) at line 48
+- $( a : W \times \mathsf{I0} \thinspace r )$
 
-~~~lean
-theorem smoothOfGoodTransport_of (hL : ArtinGalois.AutomorphicHeckeAnalysis.LevelSubgroupOpen.LevelNeighbourhoodOpen) : ArtinGalois.AutomorphicHeckeAnalysis.Mo.SmoothOfGoodTransport := by
-~~~
+- $( s \thinspace t : \mathbb{R} )$
+
+The conclusion is
+
+$$
+Q \thinspace a \thinspace ( s + t ) = Q \thinspace a \thinspace s \cdot Q \thinspace a \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Q_add
+    (a : W × I0 r)
+    (s t : ℝ) :
+    Q a (s + t) = Q a s * Q a t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01Key06"]
+    m1["OneParameterSubgroups"]
+    m2["ProductDerivative"]
+    m3["CoordinatesNearOne"]
+    m4["Part01Key08"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Parts.Part01Key06](../../Parts/Part01Key06.lean) · [UniformModerateGrowth.OneParameterSubgroups](OneParameterSubgroups.lean) · [UniformModerateGrowth.ProductDerivative](ProductDerivative.lean) · [UniformModerateGrowth.CoordinatesNearOne](CoordinatesNearOne.lean) · [Parts.Part01Key08](../../Parts/Part01Key08.lean)
 
 ## Files here
 
@@ -67,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [UniformModerateGrowth/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

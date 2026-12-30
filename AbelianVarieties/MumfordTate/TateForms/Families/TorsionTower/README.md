@@ -16,17 +16,55 @@ One exit from this directory is [Generic](Generic.lean), imported by [Index/Tayl
 
 [TorsionTower/Generic](Generic.lean) → [Taylor/Main](../../../../../AnabelianGeometry/ProPReciprocityLaw/Index/Taylor/Main.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Generic.lean](Generic.lean#L118) at line 118
+## Statement of `exists_thetaJet_zero_ne_zero`
 
-~~~lean
-theorem genericTower_holds : GenericTorsionTowerProperty := fun _ _ _ _ _ _ _ a b c _ ν => tow_gen ⟨a, b, c⟩ ν
-~~~
+In this directory, [TorsionTower.LevelInvertible](LevelInvertible.lean#L215) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LevelInvertible.lean](LevelInvertible.lean#L272) at line 272
+- $( h : \Phi . \mathsf{Fam} \thinspace l )$
 
-~~~lean
-theorem inv_reg (h : Φ.Fam l) (ν : ℕ) : ∃ u ∈ RegK Φ K, u * ((2 * l ^ ν : ℕ) : BaseFunction Φ) = 1 := by
-~~~
+- $( m )$
+
+- $( \tau : \Phi . T )$
+
+The conclusion is
+
+$$
+\exists i , \mathsf{dz} \thinspace \Phi \thinspace N \thinspace m \thinspace i \thinspace 0 \thinspace \tau \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_thetaJet_zero_ne_zero
+    (h : Φ.Fam l)
+    (m)
+    (τ : Φ.T) :
+    ∃ i, dz Φ N m i 0 τ ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["LevelInvertible"]
+    m2["DifferentialClosure"]
+    m3["DerivativeRelations"]
+    m4["GenericFixedRing"]
+    m5["IsogenyGerm"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[TorsionTower.Defs](Defs.lean) · [TorsionTower.LevelInvertible](LevelInvertible.lean) · [AnalyticFunctions.DifferentialClosure](../AnalyticFunctions/DifferentialClosure.lean) · [TorsionTower.DerivativeRelations](DerivativeRelations.lean) · [TorsionTower.GenericFixedRing](GenericFixedRing.lean) · [Isogenies.IsogenyGerm](../../../../PadicPeriodBound/SiegelFamilies/Isogenies/IsogenyGerm.lean)
 
 ## Files here
 
@@ -67,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TowerSizes | 5 | [TorsionTower/Generic](Generic.lean) → [TowerSizes/Main](../TowerSizes/Main.lean) |
 | TowerFrames | 4 | [TorsionTower/DerivativeRelations](DerivativeRelations.lean) → [TowerFrames/Main](../TowerFrames/Main.lean) |
 | FunctionField | 2 | [TorsionTower/IntegrallyClosed](IntegrallyClosed.lean) → [FunctionField/IntegralScaling](../FunctionField/IntegralScaling.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

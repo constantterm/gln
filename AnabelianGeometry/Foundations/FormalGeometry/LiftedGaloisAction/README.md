@@ -16,17 +16,66 @@ One exit from this directory is [Existence](Existence.lean), imported by [Assemb
 
 [LiftedGaloisAction/Existence](Existence.lean) → [FrobeniusModels/FromFibrePoints](../../Assembly/FrobeniusModels/FromFibrePoints.lean) → … 20 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L23) at line 23
+## Statement of `fixed_in`
 
-~~~lean
-theorem action_exists : PadicSections.G.GeoOfGalS.ActEx := by
-~~~
+In this directory, [LiftedGaloisAction.Part01](Part01.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Extensionality.lean](Extensionality.lean#L12) at line 12
+- $[ \mathsf{Finite} \thinspace k ]$
 
-~~~lean
-theorem akext_holds : PadicSections.G.GeoOfGalS.LiftedRingHomExt := by
-~~~
+- $\lbrace L : \mathsf{Type} \rbrace$
+
+- $[ \mathsf{Field} \thinspace L ]$
+
+- $[ \mathsf{Algebra} \thinspace k \thinspace L ]$
+
+- $( q : \mathbb{N} )$
+
+- $( \mathsf{hq} : q = \mathsf{Nat} . \mathsf{card} \thinspace k )$
+
+- $( x : L )$
+
+- $( \mathsf{hx} : x^{q} = x )$
+
+The conclusion is
+
+$$
+\exists a : k , \mathsf{algebraMap} \thinspace k \thinspace L \thinspace a = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fixed_in
+    [Finite k]
+    {L : Type}
+    [Field L]
+    [Algebra k L]
+    (q : ℕ)
+    (hq : q = Nat.card k)
+    (x : L)
+    (hx : x ^ q = x) :
+    ∃ a : k, algebraMap k L a = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TeichmuellerUnit"]
+    m1["Part01"]
+    m2["ResiduePart02"]
+    m3["UnitsFromReduction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[WittLift.TeichmuellerUnit](../../Algebra/WittLift/TeichmuellerUnit.lean) · [LiftedGaloisAction.Part01](Part01.lean) · [TeichmullerRing.ResiduePart02](../../LocalFields/TeichmullerRing/ResiduePart02.lean) · [LiftedGaloisAction.UnitsFromReduction](UnitsFromReduction.lean)
 
 ## Files here
 
@@ -65,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [LiftedGaloisAction/Existence](Existence.lean) → [FrobeniusModels/FromFibrePoints](../../Assembly/FrobeniusModels/FromFibrePoints.lean) |
 | Algebra | 1 | [LiftedGaloisAction/Extensionality](Extensionality.lean) → [FibreFrobeniusTrace/PointPairs](../../Algebra/FibreFrobeniusTrace/PointPairs.lean) |
 | Curves | 1 | [LiftedGaloisAction/Extensionality](Extensionality.lean) → [AffinePoints/Homomorphisms](../../Curves/AffinePoints/Homomorphisms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,44 @@ One exit from this directory is [CurveTower](CurveTower.lean), imported by [Abso
 
 [CurveTowers/CurveTower](CurveTower.lean) → [ConstantExtensionStabilizers/MainPart02](../../AbsoluteGenusZero/ConstantExtensionStabilizers/MainPart02.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CurveTower.lean](CurveTower.lean#L7) at line 7
+## Statement of `curveTower_CM_atEveryPrime`
 
-~~~lean
-theorem curveTower_F0_atEveryPrime : TowerOfCurveHasGroupTypeAtEveryPrime := fun p _ P K Ω Q _ _ _ _ _ _ _ _ _ _ _ M C h hp hm hι hC hc hs hk T e hT =>
-~~~
+In this directory, [CurveTowers.EqualGenusRamification](EqualGenusRamification.lean#L11) gives the following theorem. Section variables and instances remain in scope.
 
-From [EqualGenusRamification.lean](EqualGenusRamification.lean#L11) at line 11
+Here $\mathbf{N1}$ denotes `CyclicStabilizersFixedPointCount`, $\mathbf{N2}$ denotes `EqualGenusEqualRamificationAtEveryPrime`.
 
-~~~lean
-theorem curveTower_CM_atEveryPrime : FX → CyclicStabilizersFixedPointCount → EqualGenusEqualRamificationAtEveryPrime := by
-~~~
+The conclusion is
+
+$$
+\mathsf{FX} \to \mathbf{N1} \to \mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem curveTower_CM_atEveryPrime :
+    FX → CyclicStabilizersFixedPointCount → EqualGenusEqualRamificationAtEveryPrime
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.ProPGrothendieckConjecture.Surface<br/>GroupActions.CurveTowers.EqualGenusRamification"]
+    m1["AtEveryPrime.ProPGrothendieckConjecture.Surface<br/>GroupActions.CurveTowers.EqualGenusRamification"]
+    m2["Levels"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CurveTowers.EqualGenusRamification](../../../../ProPGrothendieckConjecture/SurfaceGroupActions/CurveTowers/EqualGenusRamification.lean) · [CurveTowers.EqualGenusRamification](EqualGenusRamification.lean) · [Statements.Levels](../Statements/Levels.lean) · [ConstantExtensionStabilizers.Main](../../AbsoluteGenusZero/ConstantExtensionStabilizers/Main.lean)
 
 ## Files here
 
@@ -58,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AbsoluteGenusZero | 2 | [CurveTowers/CurveTower](CurveTower.lean) → [ConstantExtensionStabilizers/MainPart02](../../AbsoluteGenusZero/ConstantExtensionStabilizers/MainPart02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

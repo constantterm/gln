@@ -16,17 +16,49 @@ One exit from this directory is [TameSheafPolynomials](TameSheafPolynomials.lean
 
 [NearlyRegular/TameSheafPolynomials](TameSheafPolynomials.lean) → [FarTests/FrameRules](../../Fibres/FarTests/FrameRules.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TameSheafPolynomials.lean](TameSheafPolynomials.lean#L213) at line 213
+## Statement of `isTestOn_empty`
 
-~~~lean
-theorem exists_shift (d : ℕ) [NeZero d] : ∃ ε > (0 : ℝ), ∀ K ≥ (1 : ℝ), ∃ C ≥ 0, ∀ {P : Type} [Divisors P] {X : Summit.Model P d} {H} {h k g : Deg H} {t A B κ D}, X.IsBig H →
-~~~
+In this directory, [NearlyRegular.TameSheafPolynomials](TameSheafPolynomials.lean#L211) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L51) at line 51
+- $\lbrace t \thinspace A \thinspace B \rbrace$
 
-~~~lean
-@[simp] theorem shift_apply (s : Deg H) (p a) : shift s p a = p (a + s) := rfl
-~~~
+The conclusion is
+
+$$
+\mathsf{IsTestOn} \thinspace X \thinspace \varnothing \thinspace t \thinspace k \thinspace A \thinspace B \thinspace \kappa \leftrightarrow \mathsf{IsTest} \thinspace X \thinspace t \thinspace k \thinspace A \thinspace B \thinspace \kappa
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isTestOn_empty
+    {t A B} :
+    IsTestOn X ∅ t k A B κ ↔ IsTest X t k A B κ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["TameSheafPolynomials"]
+    m2["Main"]
+    m3["SmallPolynomialLimit"]
+    m4["Basic"]
+    m5["FrameRules"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[NearlyRegular.Defs](Defs.lean) · [NearlyRegular.TameSheafPolynomials](TameSheafPolynomials.lean) · [StabilityConditions.Main](../../Transport/StabilityConditions/Main.lean) · [NearlyRegular.SmallPolynomialLimit](SmallPolynomialLimit.lean) · [NearlyRegular.Basic](Basic.lean) · [FarTests.FrameRules](../../Fibres/FarTests/FrameRules.lean)
 
 ## Files here
 
@@ -92,5 +124,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Robustness | 9 | [NearlyRegular/KoszulHomology](KoszulHomology.lean) → [RankFunctions/SubquotientRank](../../Robustness/RankFunctions/SubquotientRank.lean) |
 | Fibres | 3 | [NearlyRegular/TameSheafPolynomials](TameSheafPolynomials.lean) → [FarTests/FrameRules](../../Fibres/FarTests/FrameRules.lean) |
 | GenericPoint | 3 | [NearlyRegular/ChangeOfStep](ChangeOfStep.lean) → [GenericPoint/RoundedQuotient](../GenericPoint/RoundedQuotient.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

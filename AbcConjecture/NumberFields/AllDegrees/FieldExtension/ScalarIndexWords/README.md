@@ -16,17 +16,58 @@ One exit from this directory is [Character](Character.lean), imported by [AllDeg
 
 [ScalarIndexWords/Character](Character.lean) → [FieldExtension/ScalarIndexWords](../ScalarIndexWords.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Character.lean](Character.lean#L59) at line 59
+## Statement of `sumLogRowSupport_le`
 
-~~~lean
-theorem tau_scalarMatrix_eq (char : NormCharacter) (hS : A.Word (E.st.e ι S)) {a : 𝓞 𝔽} (ha : a ≠ 0) :
-~~~
+In this directory, [ScalarIndexWords.RegularRepresentation](RegularRepresentation.lean#L176) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PowerSplitting.lean](PowerSplitting.lean#L15) at line 15
+- $\lbrace \kappa \thinspace \mu : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem exists_pow_eq_mul_primePart (ℓ : ℕ) (hℓ : ℓ.Prime) {a : 𝓞 𝔽} (ha : a ≠ 0) :
-~~~
+- $[ \mathsf{Fintype} \thinspace \kappa ]$
+
+- $[ \mathsf{Fintype} \thinspace \mu ]$
+
+- $( g : \mathsf{Matrix} \thinspace \kappa \thinspace \mu \thinspace \mathbb{Z} )$
+
+Here $\mathbf{N1}$ denotes `sumLogRowSupport`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace g \le \mathsf{Fintype} . \mathsf{card} \thinspace \kappa \cdot \mathsf{Real} . \mathsf{log} \thinspace ( 1 + \mathsf{Fintype} . \mathsf{card} \thinspace \mu )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sumLogRowSupport_le
+    {κ μ : Type}
+    [Fintype κ]
+    [Fintype μ]
+    (g : Matrix κ μ ℤ) :
+    sumLogRowSupport g ≤ Fintype.card κ * Real.log (1 + Fintype.card μ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ScalarExtension"]
+    m1["RegularRepresentation"]
+    m2["Character"]
+    m3["ScalarIndexWords"]
+    m4["FrobeniusLaw"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[AllDegrees.ScalarExtension](../../ScalarExtension.lean) · [ScalarIndexWords.RegularRepresentation](RegularRepresentation.lean) · [ScalarIndexWords.Character](Character.lean) · [FieldExtension.ScalarIndexWords](../ScalarIndexWords.lean) · [FieldExtension.FrobeniusLaw](../FrobeniusLaw.lean)
 
 ## Files here
 
@@ -54,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ScalarIndexWords.lean | 2 | [ScalarIndexWords/Character](Character.lean) → [FieldExtension/ScalarIndexWords](../ScalarIndexWords.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

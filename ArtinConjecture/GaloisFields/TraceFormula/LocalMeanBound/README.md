@@ -16,17 +16,55 @@ One exit from this directory is [DataAsRoots](DataAsRoots.lean), imported by [Me
 
 [LocalMeanBound/DataAsRoots](DataAsRoots.lean) → [LocalMean/Main](../../MeasureTheory/LocalMean/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DataAsRoots.lean](DataAsRoots.lean#L44) at line 44
+## Statement of `sqrt_pow'`
 
-~~~lean
-theorem local_data_as_roots : DatumIsPowerSumOfRoots := by
-~~~
+In this directory, [LocalMeanBound.DataAsRoots](DataAsRoots.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Assembly.lean](Assembly.lean#L62) at line 62
+- $( q : \mathbb{R} )$
 
-~~~lean
-theorem ArtinGaloisProofs.LocalTraceVariables.localFactor_assembly : ArtinGalois.AutomorphicHeckeAnalysis.Lc.LocalMeanOfBoundAndRoots := fun hC hR =>
-~~~
+- $( \mathsf{hq} : 0 \le q )$
+
+- $( m : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\mathsf{Real} . \mathsf{sqrt} \thinspace ( q^{m} ) = \mathsf{Real} . \mathsf{sqrt} \thinspace q^{m}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sqrt_pow'
+    (q : ℝ)
+    (hq : 0 ≤ q)
+    (m : ℕ) :
+    Real.sqrt (q ^ m) = Real.sqrt q ^ m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PowerSumRootBound"]
+    m1["DataAsRoots"]
+    m2["ConjugatePlaces"]
+    m3["PairsAbovePlace"]
+    m4["Main"]
+    m5["ReductionToLocal"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalMeanBound.PowerSumRootBound](PowerSumRootBound.lean) · [LocalMeanBound.DataAsRoots](DataAsRoots.lean) · [SatakePowerSums.ConjugatePlaces](../../LFunctions/SatakePowerSums/ConjugatePlaces.lean) · [LocalMean.PairsAbovePlace](../../MeasureTheory/LocalMean/PairsAbovePlace.lean) · [LocalMean.Main](../../MeasureTheory/LocalMean/Main.lean) · [WeylIntegralMean.ReductionToLocal](../../RepresentationTheory/WeylIntegralMean/ReductionToLocal.lean)
 
 ## Files here
 
@@ -57,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MeasureTheory | 2 | [LocalMeanBound/Assembly](Assembly.lean) → [LocalMean/Main](../../MeasureTheory/LocalMean/Main.lean) |
 | RepresentationTheory | 2 | [LocalMeanBound/Assembly](Assembly.lean) → [WeylIntegralMean/ReductionToLocal](../../RepresentationTheory/WeylIntegralMean/ReductionToLocal.lean) |
 | Statements | 1 | [LocalMeanBound/DataAsRoots](DataAsRoots.lean) → [ThetaSystems/LocalPolynomialMean](../../Statements/ThetaSystems/LocalPolynomialMean.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

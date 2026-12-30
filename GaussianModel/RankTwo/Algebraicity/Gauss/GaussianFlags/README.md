@@ -16,17 +16,55 @@ One exit from this directory is [SubsheafFlags](SubsheafFlags.lean), imported by
 
 [GaussianFlags/SubsheafFlags](SubsheafFlags.lean) → [Gauss/ProductReading](../ProductReading.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SubsheafFlags.lean](SubsheafFlags.lean#L6) at line 6
+## Statement of `dot_proj_le`
 
-~~~lean
-theorem Ground.amplify (A : Ground) {Y : (Fun A.k).Sub Unit} {ε : ℝ} (y : A.S.V.Subsheaf Y) (e : 0 < ε) :
-~~~
+In this directory, [GaussianFlags.TruncatedHeights](TruncatedHeights.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClassInvariance.lean](ClassInvariance.lean#L7) at line 7
+- $( a : \mathsf{Nef} \thinspace \alpha )$
 
-~~~lean
-theorem Ground.gaussian_flag_class_stable (A : Ground) {x X} {ε : ℝ} (s : IsStack A.S.V.const x 0 1 X) (b : x.LawSupportedIn (.Icc 0 1)) (y : A.S.V.Subsheaf X) (e : 0 < ε) :
-~~~
+- $\lbrace \xi \thinspace \eta \rbrace$
+
+- $( l : \mathsf{Varieties} . \mathsf{NumLe} \thinspace \xi \thinspace \eta )$
+
+The conclusion is
+
+$$
+\mathsf{dot} \thinspace \alpha \thinspace ( S . \mathsf{proj} \thinspace \xi ) \le \mathsf{dot} \thinspace \alpha \thinspace ( S . \mathsf{proj} \thinspace \eta )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dot_proj_le
+    (a : Nef α)
+    {ξ η}
+    (l : Varieties.NumLe ξ η) :
+    dot α (S.proj ξ) ≤ dot α (S.proj η)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["TruncatedHeights"]
+    m2["Limits"]
+    m3["HeightConvergence"]
+    m4["ClassInvariance"]
+    m5["Height"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GaussianFlags.Defs](Defs.lean) · [GaussianFlags.TruncatedHeights](TruncatedHeights.lean) · [ClassCalculus.Limits](../../../BaseChange/ClassCalculus/Limits.lean) · [Sheaf.HeightConvergence](../../../TameSystems/Sheaf/HeightConvergence.lean) · [GaussianFlags.ClassInvariance](ClassInvariance.lean) · [Slopes.Height](../../../../SteinbergRankThree/Descent/Walls/Slopes/Height.lean)
 
 ## Files here
 
@@ -65,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Planes | 1 | [GaussianFlags/StacksAndSums](StacksAndSums.lean) → [Words/MixtureFibres](../../../Planes/Words/MixtureFibres.lean) |
 | ProductReading.lean | 1 | [GaussianFlags/SubsheafFlags](SubsheafFlags.lean) → [Gauss/ProductReading](../ProductReading.lean) |
 | SecondReduction | 1 | [GaussianFlags/ClassInvariance](ClassInvariance.lean) → [RetractionInequality/SubsheafGrowth](../../../SecondReduction/TwoPrimes/ValuationExtension/RetractionInequality/SubsheafGrowth.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/HidaFam
 
 [IwasawaAlgebra/Main](Main.lean) → [HidaFamilies/HypothesisFreePart](../../Assembly/HidaFamilies/HypothesisFreePart.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `inl'_of`
 
-~~~lean
-theorem ArtinGalois.Fam.weightRingImplication_holds : ArtinGalois.Fam.WeightRingImplication := by
-~~~
+In this directory, [IwasawaAlgebra.SectionLift](SectionLift.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeightGroup.lean](WeightGroup.lean#L112) at line 112
+- $( w : W )$
 
-~~~lean
-theorem exists_weightGroup_equiv_padicInt_pi : ArtinSoluble.IsFiniteZpModule B.p (WeightGroup D) ∧ ∃ m, Nonempty (WeightGroup D ≃ₜ* Multiplicative (Fin m → ℤ_[B.p])) := by
-~~~
+The conclusion is
+
+$$
+\mathsf{inl}^{\prime} \thinspace O \thinspace W \thinspace \Delta \thinspace ( \mathsf{of} \thinspace O \thinspace w ) = \mathsf{of} \thinspace O \thinspace ( w , 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inl'_of
+    (w : W) :
+    inl' O W Δ (of O w) = of O (w, 1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UltrafilterLimits"]
+    m1["SectionLift"]
+    m2["LimitMap"]
+    m3["FrobeniusPolynomial"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[IwasawaAlgebra.UltrafilterLimits](UltrafilterLimits.lean) · [IwasawaAlgebra.SectionLift](SectionLift.lean) · [IwasawaAlgebra.LimitMap](LimitMap.lean) · [ClassicalPointSelection.FrobeniusPolynomial](../ClassicalPointSelection/FrobeniusPolynomial.lean)
 
 ## Files here
 
@@ -67,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 4 | [IwasawaAlgebra/Main](Main.lean) → [ChainsOfForms/HidaFamiliesNormal](../../../SolubleLayers/AutomorphicForms/ChainsOfForms/HidaFamiliesNormal.lean) |
 | SplitWeightSpace | 4 | [IwasawaAlgebra/WeightGroup](WeightGroup.lean) → [SplitWeightSpace/GlobalUnitsDense](../SplitWeightSpace/GlobalUnitsDense.lean) |
 | HeckeOperators | 2 | [IwasawaAlgebra/ArithmeticCharacterExt](ArithmeticCharacterExt.lean) → [HeckeOperators/OpenIdeals](../HeckeOperators/OpenIdeals.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

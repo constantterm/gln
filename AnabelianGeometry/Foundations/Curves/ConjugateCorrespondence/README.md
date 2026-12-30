@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CurveMo
 
 [ConjugateCorrespondence/Main](Main.lean) → [CurveModels/Part27](../../Assembly/CurveModels/Part27.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L39) at line 39
+## Statement of `push_mk`
 
-~~~lean
-theorem conjugateCorrespondence_holds : CorrespondenceStatementC := by
-~~~
+In this directory, [ConjugateCorrespondence.Main](Main.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part04.lean](Part04.lean#L27) at line 27
+$$
+( s : \mathbf{N1}_{3} \thinspace \Omega \thinspace F )
+$$
 
-~~~lean
-theorem ext_aut [CharZero Ω] (hF : IsFunField Ω F) (hF' : IsFunField Ω F') (hL : IsFunField Ω L) (p : F →ₐ[Ω] L)
-~~~
+- $( D : \mathsf{HDiv} \thinspace \Omega \thinspace F )$
+
+Here $\mathbf{N1}$ denotes `ConstantPreservingAut`, $\mathbf{N2}$ denotes `QuotientAddGroup`.
+
+The conclusion is
+
+$$
+\mathsf{Pic} . \mathsf{push} \thinspace s \thinspace ( \mathbf{N2} . \mathsf{mk} \thinspace D : \mathsf{Pic} \thinspace \Omega \thinspace F ) = \mathbf{N2} . \mathsf{mk} \thinspace ( \mathsf{HDiv} . \mathsf{push} \thinspace s \thinspace D )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem push_mk
+    (s : ConstantPreservingAut₃ Ω F)
+    (D : HDiv Ω F) :
+    Pic.push s (QuotientAddGroup.mk D : Pic Ω F) = QuotientAddGroup.mk (HDiv.push s D)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["Main"]
+    m2["Part04"]
+    m3["Part08"]
+    m4["Part27"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ConjugateCorrespondence.Part01](Part01.lean) · [ConjugateCorrespondence.Main](Main.lean) · [ConjugateCorrespondence.Part04](Part04.lean) · [CurveModels.Part08](../../Statements/CurveModels/Part08.lean) · [CurveModels.Part27](../../Assembly/CurveModels/Part27.lean)
 
 ## Files here
 
@@ -58,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [ConjugateCorrespondence/Main](Main.lean) → [CurveModels/Part27](../../Assembly/CurveModels/Part27.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

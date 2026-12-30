@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Monodromy/Lemmas
 
 [LemmasPart06/Main](Main.lean) → [LemmasPart05/Main](../LemmasPart05/Main.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L18) at line 18
+## Statement of `sd_of_atEveryPrime`
 
-~~~lean
-theorem sp_of_ls_atEveryPrime (ls : M.SimpleAtGeneralPointsAtEveryPrime) : WeightsGiveSimplePartsAtEveryPrime := have ta := auxiliary_claim_of_inputs_atEveryPrime saturatedLatticeQuotients_holds; have f…
-~~~
+In this directory, [LemmasPart06.Part11](Part11.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part07.lean](Part07.lean#L52) at line 52
+- $( \mathsf{fa} : \mathsf{FormsOnDisc} )$
 
-~~~lean
-theorem trace_eq_one_along_fixed_curve_atEveryPrime (fk : D.ConeFrameCocyclesAtEveryPrime) {r} {δ : (Fin (r + 1) → _) → _} (dm : IsAlternatingDecomposableInKer δ X.ρ X.d) (z : e0 p _ ∘ δ = 0) {F} (sb : …
-~~~
+- $( \mathsf{ta} : \mathsf{TAAtEveryPrime} )$
+
+Here $\mathbf{N1}$ denotes `StableLatticesLargeAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sd_of_atEveryPrime
+    (fa : FormsOnDisc)
+    (ta : TAAtEveryPrime) :
+    StableLatticesLargeAtEveryPrime
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["AtEveryPrime.ProPGrothendieck<br/>Conjecture.Monodromy.LemmasPart06.Part11"]
+    m2["AnabelianGeometry.ProPGrothendieck<br/>Conjecture.Monodromy.LemmasPart06.Part11"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LemmasPart06.Statement](Statement.lean) · [LemmasPart06.Part11](Part11.lean) · [LemmasPart06.Part11](../../../../ProPGrothendieckConjecture/Monodromy/LemmasPart06/Part11.lean) · [LemmasPart06.Main](Main.lean)
 
 ## Files here
 
@@ -67,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LemmasPart05 | 1 | [LemmasPart06/Main](Main.lean) → [LemmasPart05/Main](../LemmasPart05/Main.lean) |
 | ProPReciprocityLaw | 1 | [LemmasPart06/Part07](Part07.lean) → [BigMonodromy/BilinearFormsOnAlexanderModule](../../../../ProPReciprocityLaw/ReciprocityAtEveryPrime/BigMonodromy/BilinearFormsOnAlexanderModule.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

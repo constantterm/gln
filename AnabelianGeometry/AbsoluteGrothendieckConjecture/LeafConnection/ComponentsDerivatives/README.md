@@ -16,17 +16,47 @@ One exit from this directory is [PadicExponents](PadicExponents.lean), imported 
 
 [ComponentsDerivatives/PadicExponents](PadicExponents.lean) → [SpectralNormBound/LatticeConstants](../../ClosedGroupsModuloCusps/SpectralNormBound/LatticeConstants.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PadicExponents.lean](PadicExponents.lean#L104) at line 104
+## Statement of `linearExponent_add`
 
-~~~lean
-lemma exists_sum_of_mem_closure_union_image {R A : Type} [CommRing R] [AddCommGroup A] (Λ : Subring R) (b : A → R) (hb0 : b 0 = 1)
-~~~
+In this directory, [ComponentsDerivatives.NormedFieldEmbedding](NormedFieldEmbedding.lean#L36) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FractionValuation.lean](FractionValuation.lean#L68) at line 68
+- $( \mathsf{hL} : \mathsf{Lin} \thinspace \mathsf{io} \thinspace \beta )$
 
-~~~lean
-lemma fractionRingAbsoluteValue_apply [Nontrivial R] (h : isMulUltrametricNorm ν) (x : FractionRing R) : fractionRingAbsoluteValue₂ h x = (fractionRingValuation h x : ℝ) := rfl
-~~~
+The conclusion is
+
+$$
+\forall i \thinspace a \thinspace b , \beta \thinspace i \thinspace ( a + b ) = \beta \thinspace i \thinspace a + \beta \thinspace i \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma linearExponent_add
+    (hL : Lin io β) :
+    ∀ i a b, β i (a + b) = β i a + β i b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PadicExponents"]
+    m1["NormedFieldEmbedding"]
+    m2["CompletionDensity"]
+    m3["PartialDerivative"]
+    m4["FractionClosure"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ComponentsDerivatives.PadicExponents](PadicExponents.lean) · [ComponentsDerivatives.NormedFieldEmbedding](NormedFieldEmbedding.lean) · [ComponentsDerivatives.CompletionDensity](CompletionDensity.lean) · [ThickLeafFunctions.PartialDerivative](../../SenOperatorWeights/ThickLeafFunctions/PartialDerivative.lean) · [ComponentsDerivatives.FractionClosure](FractionClosure.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedGroupsModuloCusps | 2 | [ComponentsDerivatives/PadicExponents](PadicExponents.lean) → [SpectralNormBound/LatticeConstants](../../ClosedGroupsModuloCusps/SpectralNormBound/LatticeConstants.lean) |
 | CoordinatesAndNorms.lean | 1 | [ComponentsDerivatives/Main](Main.lean) → [LeafConnection/CoordinatesAndNorms](../CoordinatesAndNorms.lean) |
 | GridBound | 1 | [ComponentsDerivatives/QuotientStatement](QuotientStatement.lean) → [GridBound/CoordinateQuotient](../GridBound/CoordinateQuotient.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

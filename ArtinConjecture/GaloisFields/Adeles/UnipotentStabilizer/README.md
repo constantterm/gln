@@ -16,17 +16,47 @@ One exit from this directory is [Unimodular](Unimodular.lean), imported by [Asse
 
 [UnipotentStabilizer/Unimodular](Unimodular.lean) → [HidaFamilies/Vanishing](../../Assembly/HidaFamilies/Vanishing.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Unimodular.lean](Unimodular.lean#L5) at line 5
+## Statement of `mem_lie`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.OBd.stabUni_holds : ArtinGalois.AutomorphicHeckeAnalysis.OBd.StabUni := by
-~~~
+In this directory, [UnipotentStabilizer.LieAlgebraAction](LieAlgebraAction.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InversionInvariance.lean](InversionInvariance.lean#L58) at line 58
+$$
+\lbrace X : \mathsf{AdelicMatrix}_{4} \thinspace k \thinspace N \rbrace
+$$
 
-~~~lean
-theorem stab_inv (hcs : ArtinGalois.BaseChangeLemmaOfInputs.ConjStd) (g : ArtinGalois.SliceCentralCharacter.GlobalChoices k) (s : RamanujanSelberg.G k N) (H : Subgroup (ArtinGalois.AdelicMeasuresSpectra…
-~~~
+The conclusion is
+
+$$
+X \in \mathsf{Lie} \thinspace c \thinspace S \leftrightarrow \mathsf{SU} \thinspace X \land S \cdot \mathsf{cm} \thinspace c \thinspace X = X \cdot S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_lie
+    {X : AdelicMatrix₄ k N} :
+    X ∈ Lie c S ↔ SU X ∧ S * cm c X = X * S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StrictlyUpperTriangular"]
+    m1["LieAlgebraAction"]
+    m2["ModulusPolynomialGrowth"]
+    m3["UnipotentGrowth"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[UnipotentStabilizer.StrictlyUpperTriangular](StrictlyUpperTriangular.lean) · [UnipotentStabilizer.LieAlgebraAction](LieAlgebraAction.lean) · [UnipotentStabilizer.ModulusPolynomialGrowth](ModulusPolynomialGrowth.lean) · [UnipotentStabilizer.UnipotentGrowth](UnipotentGrowth.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [UnipotentStabilizer/Unimodular](Unimodular.lean) → [HidaFamilies/Vanishing](../../Assembly/HidaFamilies/Vanishing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

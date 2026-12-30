@@ -16,17 +16,52 @@ One exit from this directory is [GroupTheory](GroupTheory.lean), imported by [Ra
 
 [FieldTowers/GroupTheory](GroupTheory.lean) → [InnerPoints/InvariantTraces](../../../EveryField/RankInduction/InnerPoints/InvariantTraces.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [GroupTheory.lean](GroupTheory.lean#L67) at line 67
+## Statement of `ramDeg_mul`
 
-~~~lean
-theorem exists_extend {D : Subgroup G} (f : D → A) : ∃ f' : G → A, f = fun g : D => f' g :=
-~~~
+In this directory, [FieldTowers.Termination](Termination.lean#L128) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Descent.lean](Descent.lean#L71) at line 71
+- $( \mathsf{le} : K \le F )$
 
-~~~lean
-theorem descends (onto : ∃ g ∈ F.G, γ g = 1) (thin : IsThin S G₀ {g | γ g = 0}) (hk : 0 < k) (exp : ∀ g ∈ F.G, g ^ p ^ k ∈ G₀) :
-~~~
+- $( \mathsf{le}^{\prime} : K^{\prime} \le K )$
+
+The conclusion is
+
+$$
+\mathsf{ramDeg} \thinspace w \thinspace F \thinspace K^{\prime} = \mathsf{ramDeg} \thinspace w \thinspace F \thinspace K \cdot \mathsf{ramDeg} \thinspace w \thinspace K \thinspace K^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ramDeg_mul
+    (le : K ≤ F)
+    (le' : K' ≤ K) :
+    ramDeg w F K' = ramDeg w F K * ramDeg w K K'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GroupTheory"]
+    m1["Termination"]
+    m2["Lemmas"]
+    m3["AuxiliarySteps"]
+    m4["LayerExistence"]
+    m5["OneStep"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FieldTowers.GroupTheory](GroupTheory.lean) · [FieldTowers.Termination](Termination.lean) · [Monodromy.Lemmas](../../../Monodromy/Lemmas.lean) · [Ladder.AuxiliarySteps](../AuxiliarySteps.lean) · [FieldTowers.LayerExistence](LayerExistence.lean) · [FieldTowers.OneStep](OneStep.lean)
 
 ## Files here
 
@@ -62,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Masses | 2 | [FieldTowers/OneStep](OneStep.lean) → [Masses/Family](../Masses/Family.lean) |
 | Tower.lean | 2 | [FieldTowers/Descent](Descent.lean) → [Ladder/Tower](../Tower.lean) |
 | BaseChange | 1 | [FieldTowers/GroupTheory](GroupTheory.lean) → [ConicCount/AuxiliaryPrime](../../../BaseChange/ConicCount/AuxiliaryPrime.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,55 @@ One exit from this directory is [SymmetricFunctions](SymmetricFunctions.lean), i
 
 [ChartTorusWellDefined/SymmetricFunctions](SymmetricFunctions.lean) → [ChartLocalOperators/TorusOperatorFormula](../ChartLocalOperators/TorusOperatorFormula.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SymmetricFunctions.lean](SymmetricFunctions.lean#L145) at line 145
+## Statement of `part_singleton_dia_eq`
 
-~~~lean
-theorem chartT_mk (h : IsChart p g η I) (j : ι) (i : Fin N) (x : perm R (iwQ p N g)) :
-~~~
+In this directory, [ChartTorusWellDefined.SymmetricFunctions](SymmetricFunctions.lean#L72) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( h : \mathsf{IsChart} \thinspace p \thinspace g \thinspace \eta \thinspace I )$
+
+- $( j : \iota )$
+
+- $( s : \mathsf{Finset} \thinspace ( \mathsf{Fin} \thinspace N ) )$
+
+Here $\mathbf{N1}$ denotes `subsetTorusElement`.
+
+The conclusion is
+
+$$
+\mathsf{part} \thinspace \lbrace ( g \thinspace j ) . w \rbrace \thinspace ( \mathbf{N1} \thinspace g \thinspace j \thinspace s ) = \mathbf{N1} \thinspace g \thinspace j \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem part_singleton_dia_eq
+    (h : IsChart p g η I)
+    (j : ι)
+    (s : Finset (Fin N)) :
+    part {(g j).w} (subsetTorusElement g j s) = subsetTorusElement g j s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["SymmetricFunctions"]
+    m2["TorusOperatorFormula"]
+    m3["LatticeIdentification"]
+    m4["BaseChange"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ChartLocalOperators.Basic](../ChartLocalOperators/Basic.lean) · [ChartTorusWellDefined.SymmetricFunctions](SymmetricFunctions.lean) · [ChartLocalOperators.TorusOperatorFormula](../ChartLocalOperators/TorusOperatorFormula.lean) · [ChartSpecialFibre.LatticeIdentification](../ChartSpecialFibre/LatticeIdentification.lean) · [ChartBaseChange.BaseChange](../ChartBaseChange/BaseChange.lean)
 
 ## Files here
 
@@ -45,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ChartLocalOperators | 1 | [ChartTorusWellDefined/SymmetricFunctions](SymmetricFunctions.lean) → [ChartLocalOperators/TorusOperatorFormula](../ChartLocalOperators/TorusOperatorFormula.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

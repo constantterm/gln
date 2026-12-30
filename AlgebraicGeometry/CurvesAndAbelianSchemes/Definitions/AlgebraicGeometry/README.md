@@ -16,11 +16,49 @@ One exit from this directory is [TwoChartCechSections](TwoChartCechSections.lean
 
 [AlgebraicGeometry/TwoChartCechSections](TwoChartCechSections.lean) → [FibreSections/OverField](../../Theorems/Schemes/FibreSections/OverField.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TwoChartCechSections.lean](TwoChartCechSections.lean#L74) at line 74
+## Statement of `exists_ge_ge`
 
-~~~lean
-theorem sectionsOf_r1_apply (x : Γ(M, 𝒱.U1)) :
-~~~
+In a related module on the import path, [RelativePicard.RepresentabilityReducedBase](../../Theorems/Curves/RelativePicard/RepresentabilityReducedBase.lean#L690) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( i \thinspace j : \iota )$
+
+The conclusion is
+
+$$
+\exists k , i \le k \land j \le k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ge_ge
+    (i j : ι) :
+    ∃ k, i ≤ k ∧ j ≤ k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TwoChartCechSections"]
+    m1["Representability<br/>ReducedBase"]
+    m2["TwoAffineOpenCover"]
+    m3["OverField"]
+    m4["OfModules"]
+    m5["PicardH0Positive<br/>OfTensorPower"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[AlgebraicGeometry.TwoChartCechSections](TwoChartCechSections.lean) · [RelativePicard.RepresentabilityReducedBase](../../Theorems/Curves/RelativePicard/RepresentabilityReducedBase.lean) · [CechCohomology.TwoAffineOpenCover](../CechCohomology/TwoAffineOpenCover.lean) · [FibreSections.OverField](../../Theorems/Schemes/FibreSections/OverField.lean) · [ModulePresheaf.OfModules](../ModulePresheaf/OfModules.lean) · [LineBundleCohomology.PicardH0PositiveOfTensorPower](../../Theorems/AbelianVarieties/LineBundleCohomology/PicardH0PositiveOfTensorPower.lean)
 
 ## Files here
 
@@ -46,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Theorems | 57 | [AlgebraicGeometry/TwoChartCechSections](TwoChartCechSections.lean) → [LineBundleCohomology/PicardH0PositiveOfTensorPower](../../Theorems/AbelianVarieties/LineBundleCohomology/PicardH0PositiveOfTensorPower.lean) |
 | ModulePresheaf | 1 | [AlgebraicGeometry/TwoChartCechSections](TwoChartCechSections.lean) → [ModulePresheaf/OfModules](../ModulePresheaf/OfModules.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

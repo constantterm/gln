@@ -16,17 +16,50 @@ One exit from this directory is [Approximation](Approximation.lean), imported by
 
 [BumpFunctions/Approximation](Approximation.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Approximation.lean](Approximation.lean#L10) at line 10
+## Statement of `matrixAction_mul₂`
 
-~~~lean
-theorem main : St_lcR → St_lin → RealPlaceAdelicEmbedding → RealConvolutionSmoothing → ExistsBumpNearIdentityMatrix → RealConvolutionSobolevSmoothing → SphericalFormApproximation := by
-~~~
+In this directory, [BumpFunctions.Cutoff](Cutoff.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Cutoff.lean](Cutoff.lean#L109) at line 109
+- $( \kappa \thinspace \kappa^{\prime} : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace K )$
 
-~~~lean
-theorem main : St_nu → St_cut := by
-~~~
+- $( x : \mathsf{Mx} \thinspace n \thinspace K )$
+
+The conclusion is
+
+$$
+\mathsf{mm} \thinspace \kappa \thinspace ( \mathsf{mm} \thinspace \kappa^{\prime} \thinspace x ) = \mathsf{mm} \thinspace ( \kappa \cdot \kappa^{\prime} ) \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem matrixAction_mul₂
+    (κ κ' : GL (Fin n) K)
+    (x : Mx n K) :
+    mm κ (mm κ' x) = mm (κ * κ') x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalMeasures"]
+    m1["Cutoff"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m4["FinitePlace"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[GodementJacquet.LocalMeasures](../../../GodementJacquet/LocalMeasures.lean) · [BumpFunctions.Cutoff](Cutoff.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean) · [LocalTestFunctions.FinitePlace](../LocalTestFunctions/FinitePlace.lean)
 
 ## Files here
 
@@ -65,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClassicalMaassForms | 1 | [BumpFunctions/InvariantConvolution](InvariantConvolution.lean) → [ClassicalMaassForms/SmoothingInvariance](../../ClassicalMaassForms/SmoothingInvariance.lean) |
 | IdeleNorms | 1 | [BumpFunctions/InvariantConvolution](InvariantConvolution.lean) → [IdeleNorms/ScalarDeterminant](../IdeleNorms/ScalarDeterminant.lean) |
 | LaplaceEigenvalues | 1 | [BumpFunctions/InvariantConvolution](InvariantConvolution.lean) → [LaplaceEigenvalues/SmoothApproximation](../../LaplaceEigenvalues/SmoothApproximation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [CuspLimits](CuspLimits.lean), imported by [Thet
 
 [Degeneration/CuspLimits](CuspLimits.lean) → [ThetaRelations/Family](../Family.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CuspLimits.lean](CuspLimits.lean#L148) at line 148
+## Statement of `card_siegelIndex_family`
 
-~~~lean
-theorem tendsto_thetaConstant_blockMatrix_one (hM : 3 ≤ M) {τ : Matrix (Fin g) (Fin g) ℂ} (hτ : Siegel τ)
-~~~
+In a related module on the import path, [ThetaRelations.Family](../Family.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LowestComponent.lean](LowestComponent.lean#L42) at line 42
+- $( g : \mathbb{N} )$
 
-~~~lean
-theorem aeval_lowestComponent_eq_zero {α β : Type} [Fintype α] [Fintype β] {P : MvPolynomial (α ⊕ β) ℤ}
-~~~
+The conclusion is
+
+$$
+\mathsf{Fintype} . \mathsf{card} \thinspace ( \mathsf{SiegelIndex} \thinspace g ) = g \cdot ( g + 1 ) / 2
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem card_siegelIndex_family
+    (g : ℕ) :
+    Fintype.card (SiegelIndex g) = g * (g + 1) / 2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CuspLimits"]
+    m1["Family"]
+    m2["LatticeSumSplitting"]
+    m3["Derivatives"]
+    m4["LowestComponent"]
+    m5["Basic"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m1
+    m5 --> m1
+```
+
+[Degeneration.CuspLimits](CuspLimits.lean) · [ThetaRelations.Family](../Family.lean) · [Degeneration.LatticeSumSplitting](LatticeSumSplitting.lean) · [ThetaSeries.Derivatives](../../ThetaSeries/Derivatives.lean) · [Degeneration.LowestComponent](LowestComponent.lean) · [ThetaRelations.Basic](../Basic.lean)
 
 ## Files here
 
@@ -55,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Family.lean | 2 | [Degeneration/CuspLimits](CuspLimits.lean) → [ThetaRelations/Family](../Family.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

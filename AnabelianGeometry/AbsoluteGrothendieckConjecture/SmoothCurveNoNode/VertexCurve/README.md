@@ -16,17 +16,59 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [VertexCurve/Main](Main.lean) → [SmoothCurveNoNode/Main](../Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L99) at line 99
+## Statement of `conj_mem_cusp`
 
-~~~lean
-theorem vertex_curve_of_places (hP : ProPCurveIsomorphisms.Plc_Cut p) (hZ : ProPCurveIsomorphisms.Zen_Cut p) : Vtx_Cut p := by
-~~~
+In this directory, [VertexCurve.VertexPlaces](VertexPlaces.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SubgroupTower.lean](SubgroupTower.lean#L109) at line 109
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem subgroupActionTower_mv (h : closedSubgroupActionData M E Φ) (d : X.F) (hd : ((semidirectKernelEquiv A.ρ1 d : (galoisSemidirectRight A.ρ1).ker) : galoisSemidirect A.ρ1) ∈ E)
-~~~
+- $\lbrace x : \mathsf{Fin} \thinspace n \to F \rbrace$
+
+- $\lbrace d : F \rbrace$
+
+- $( s : F )$
+
+- $( h : d \in \mathsf{Cusp} \thinspace x )$
+
+The conclusion is
+
+$$
+s \cdot d \cdot s^{-1} \in \mathsf{Cusp} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_mem_cusp
+    {n : ℕ}
+    {x : Fin n → F}
+    {d : F}
+    (s : F)
+    (h : d ∈ Cusp x) :
+    s * d * s⁻¹ ∈ Cusp x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["VertexPlaces"]
+    m2["Malnormality"]
+    m3["NormalisesCuspGroup"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SmoothCurveNoNode.IntermediateStatements](../IntermediateStatements.lean) · [VertexCurve.VertexPlaces](VertexPlaces.lean) · [CuspGroups.Malnormality](../../PuncturedSurfaceWeights/CuspGroups/Malnormality.lean) · [CuspClasses.NormalisesCuspGroup](../../TowersToLine/CuspClasses/NormalisesCuspGroup.lean) · [VertexCurve.Main](Main.lean)
 
 ## Files here
 
@@ -58,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LocalSection | 1 | [VertexCurve/SubgroupTower](SubgroupTower.lean) → [LocalSection/FaithfulFieldActions](../LocalSection/FaithfulFieldActions.lean) |
 | Main.lean | 1 | [VertexCurve/Main](Main.lean) → [SmoothCurveNoNode/Main](../Main.lean) |
 | NodalSurfaceGroups | 1 | [VertexCurve/Main](Main.lean) → [NodeTowers/SubgroupTower](../../NodalSurfaceGroups/NodeTowers/SubgroupTower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

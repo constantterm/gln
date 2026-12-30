@@ -16,17 +16,47 @@ One exit from this directory is [SteinbergForms](SteinbergForms.lean), imported 
 
 [Congruence/SteinbergForms](SteinbergForms.lean) → [Models/GL3](../../LanglandsGroup/Models/GL3.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [SteinbergForms.lean](SteinbergForms.lean#L23) at line 23
+## Statement of `SteinbergForm.congruence`
 
-~~~lean
-theorem Statement.Eigenform.congruence (f : Eigenform E D) (h : f.Steinberg lam) : Full.Congruence f.α :=
-~~~
+In this directory, [Congruence.SteinbergForms](SteinbergForms.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BaseFields.lean](BaseFields.lean#L32) at line 32
+- $( f : \mathsf{SteinbergForm} )$
 
-~~~lean
-theorem nonempty_start {O : Origin} (theta : ∀ t, RankTwoForms.finitary (O.codes.Θ.A t)) : Nonempty (Start O) := by
-~~~
+The conclusion is
+
+$$
+\mathsf{Full} . \mathsf{Congruence} \thinspace f . \alpha
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem SteinbergForm.congruence
+    (f : SteinbergForm) :
+    Full.Congruence f.α
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AlgebraicClasses"]
+    m1["SteinbergForms"]
+    m2["LaminationModel"]
+    m3["NormTwist"]
+    m4["GL3"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Congruence.AlgebraicClasses](AlgebraicClasses.lean) · [Congruence.SteinbergForms](SteinbergForms.lean) · [Congruence.LaminationModel](LaminationModel.lean) · [Congruence.NormTwist](NormTwist.lean) · [Models.GL3](../../LanglandsGroup/Models/GL3.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LanglandsGroup | 1 | [Congruence/SteinbergForms](SteinbergForms.lean) → [Models/GL3](../../LanglandsGroup/Models/GL3.lean) |
 | SteinbergForms | 1 | [Congruence/BaseFields](BaseFields.lean) → [Crossing/Choices](../../SteinbergForms/Crossing/Choices.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

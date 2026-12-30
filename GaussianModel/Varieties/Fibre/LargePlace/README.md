@@ -16,17 +16,48 @@ One exit from this directory is [ResidueRings](ResidueRings.lean), imported by [
 
 [LargePlace/ResidueRings](ResidueRings.lean) → [Fibre/Residues](../Residues.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ResidueRings.lean](ResidueRings.lean#L34) at line 34
+## Statement of `_root_.GaussianVarieties.Fibre.twist_twist`
 
-~~~lean
-theorem isLargePrimePlace_of (one : v.q = 1) (scale : Tendsto v.N v.filter (γ.filter.map γ.n)) (kill : res v.π = 0) (coef : R →ₐ[Qbar] v.Coef) (prime : (RingHom.ker (number res)).IsPrime)
-~~~
+In this directory, [LargePlace.IntersectionNumbers](IntersectionNumbers.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PermutationVanishing.lean](PermutationVanishing.lean#L110) at line 110
+- $( M : X . \mathsf{Mod} )$
 
-~~~lean
-theorem perms_of_giant (C : Variety A) [Embedded C (curve.blocks false)] [Jets.Base C] (g : Good (X.prod X) γ Sum.isLeft curve) (const)
-~~~
+- $( g \thinspace h )$
+
+The conclusion is
+
+$$
+( M . \mathsf{twist} \thinspace g ) . \mathsf{twist} \thinspace h = M . \mathsf{twist} \thinspace ( h + g )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem _root_.GaussianVarieties.Fibre.twist_twist
+    (M : X.Mod)
+    (g h) :
+    (M.twist g).twist h = M.twist (h + g)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrobeniusPullback"]
+    m1["IntersectionNumbers"]
+    m2["Twist"]
+    m3["SmoothedGraph"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LargePlace.FrobeniusPullback](FrobeniusPullback.lean) · [LargePlace.IntersectionNumbers](IntersectionNumbers.lean) · [LargePlace.Twist](Twist.lean) · [LargePlace.SmoothedGraph](SmoothedGraph.lean)
 
 ## Files here
 
@@ -68,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Residues.lean | 1 | [LargePlace/ResidueRings](ResidueRings.lean) → [Fibre/Residues](../Residues.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

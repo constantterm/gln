@@ -16,17 +16,49 @@ One exit from this directory is [LocalModerateGrowth](LocalModerateGrowth.lean),
 
 [GaugeBounds/LocalModerateGrowth](LocalModerateGrowth.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LocalModerateGrowth.lean](LocalModerateGrowth.lean#L9) at line 9
+## Statement of `one_le_archimedeanNorm`
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → GodementJacquet.St_ht → EisensteinSums.FourierCoefficientSlowlyIncreasing → LocalWhittakerFactorModerateGrowth := by
-~~~
+In this directory, [GaugeBounds.DifferenceBound](DifferenceBound.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Monotonicity.lean](Monotonicity.lean#L97) at line 97
+- $( y : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace ( m + 1 ) ) \thinspace ( \mathsf{EE} \thinspace k ) )$
 
-~~~lean
-theorem main : AdelicAnalysis.St_cmp → ReductionTheory.St_mat → AdelicAnalysis.St_box → AdelicAnalysis.St_bas → AdelicAnalysis.AllIdeleLogNormProperties → GaugeLinearCombination := by
-~~~
+The conclusion is
+
+$$
+1 \le \mathsf{nm} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_le_archimedeanNorm
+    (y : GL (Fin (m + 1)) (EE k)) :
+    1 ≤ nm y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WhittakerCoefficient"]
+    m1["DifferenceBound"]
+    m2["SmoothingProduct"]
+    m3["Adelic"]
+    m4["TorusDecay"]
+    m5["Kernel"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[EisensteinSums.WhittakerCoefficient](../../../EisensteinSums/WhittakerCoefficient.lean) · [GaugeBounds.DifferenceBound](DifferenceBound.lean) · [GammaMultiplicativity.SmoothingProduct](../../../GammaMultiplicativity/SmoothingProduct.lean) · [Heights.Adelic](../../GodementJacquet/Heights/Adelic.lean) · [GaugeBounds.TorusDecay](TorusDecay.lean) · [TestFunctions.Kernel](../TestFunctions/Kernel.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 6 | [GaugeBounds/LocalModerateGrowth](LocalModerateGrowth.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | TestFunctions | 1 | [GaugeBounds/DifferenceBound](DifferenceBound.lean) → [TestFunctions/Kernel](../TestFunctions/Kernel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

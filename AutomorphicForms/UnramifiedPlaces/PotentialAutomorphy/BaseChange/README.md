@@ -16,17 +16,45 @@ One exit from this directory is [Descent](Descent.lean), imported by [PotentialA
 
 [BaseChange/Descent](Descent.lean) → [Assembly/FromLatticeTheorem](../Assembly/FromLatticeTheorem.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Descent.lean](Descent.lean#L236) at line 236
+## Statement of `exists_list`
 
-~~~lean
-theorem s_down : St_down := by
-~~~
+In this directory, [BaseChange.LocalInequalities](LocalInequalities.lean#L98) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RankAtLeastThree.lean](RankAtLeastThree.lean#L80) at line 80
+- $( a : \mathsf{Multiset} \thinspace \mathbb{C} )$
 
-~~~lean
-theorem s_high : St_high := by
-~~~
+The conclusion is
+
+$$
+\exists ( n : \mathbb{N} ) \thinspace ( \alpha : \mathsf{Fin} \thinspace n \to \mathbb{C} ) , \mathsf{Finset} . \mathsf{univ} . \mathsf{val} . \mathsf{map} \thinspace \alpha = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_list
+    (a : Multiset ℂ) :
+    ∃ (n : ℕ) (α : Fin n → ℂ), Finset.univ.val.map α = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LatticeTheoremDefs"]
+    m1["LocalInequalities"]
+    m2["Descent"]
+    m3["GenericCuspidalSystem"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[BasedRings.LatticeTheoremDefs](../BasedRings/LatticeTheoremDefs.lean) · [BaseChange.LocalInequalities](LocalInequalities.lean) · [BaseChange.Descent](Descent.lean) · [BaseChange.GenericCuspidalSystem](GenericCuspidalSystem.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 3 | [BaseChange/Descent](Descent.lean) → [Assembly/FromLatticeTheorem](../Assembly/FromLatticeTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Flags](Flags.lean), imported by [Automorphy/Dev
 
 [Cuts/Flags](Flags.lean) → [Devissage/Defs](../../../AllFieldsProofs/EveryField/Automorphy/Devissage/Defs.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Flags.lean](Flags.lean#L76) at line 76
+## Statement of `pre_eq`
 
-~~~lean
-theorem cut_bd (lo : 0 < i) (hi : i < m) (t) : (fib K N m).bd t → (cut m F i).bd t := by
-~~~
+In this directory, [Cuts.Flags](Flags.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PeriodicDuality.lean](PeriodicDuality.lean#L236) at line 236
+- $( \gamma : \mathsf{par} \thinspace F )$
 
-~~~lean
-theorem Triple.isDual {𝔚 𝔄 ℭ : Fib G I} (T : Triple 𝔚 𝔄 ℭ) (vw : 𝔚.Valid) (va : 𝔄.Valid) (vc : ℭ.Valid) (h : ℭ.IsDual Δ (D + 1) c) :
-~~~
+The conclusion is
+
+$$
+\mathsf{pre} \thinspace \gamma . 1 \thinspace E = F \leftrightarrow E = F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pre_eq
+    (γ : par F) :
+    pre γ.1 E = F ↔ E = F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PiecesAndFaces"]
+    m1["Flags"]
+    m2["Collar"]
+    m3["Defs"]
+    m4["SuccessiveMinima"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Cuts.PiecesAndFaces](PiecesAndFaces.lean) · [Cuts.Flags](Flags.lean) · [Cuts.Collar](Collar.lean) · [Devissage.Defs](../../../AllFieldsProofs/EveryField/Automorphy/Devissage/Defs.lean) · [PoincareDuality.SuccessiveMinima](../PoincareDuality/SuccessiveMinima.lean)
 
 ## Files here
 
@@ -69,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFieldsProofs | 1 | [Cuts/Flags](Flags.lean) → [Devissage/Defs](../../../AllFieldsProofs/EveryField/Automorphy/Devissage/Defs.lean) |
 | Duality.lean | 1 | [Cuts/Main](Main.lean) → [Chains/Duality](../Duality.lean) |
 | EveryField | 1 | [Cuts/Flags](Flags.lean) → [ZetaCorrespondence/CocycleCoefficients](../../EveryField/Operators/EulerCycles/ZetaCorrespondence/CocycleCoefficients.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

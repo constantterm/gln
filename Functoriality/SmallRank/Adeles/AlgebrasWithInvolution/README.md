@@ -16,17 +16,49 @@ One exit from this directory is [HyperspecialFrame](HyperspecialFrame.lean), imp
 
 [AlgebrasWithInvolution/HyperspecialFrame](HyperspecialFrame.lean) → [UnitaryGroups/Main](../../GaloisRepresentations/UnitaryGroups/Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HyperspecialFrame.lean](HyperspecialFrame.lean#L6) at line 6
+## Statement of `sep_iff`
 
-~~~lean
-theorem exists_hyperspecial_frame_inert : TameTaylorWilesSystems.HyperspecialFrameExists := by
-~~~
+In this directory, [AlgebrasWithInvolution.Landherr](Landherr.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrameExistence.lean](FrameExistence.lean#L7) at line 7
+- $( p : \mathbb{C} [ X ] )$
 
-~~~lean
-theorem soft : Soft := fun _ _ _ _ _ _ _ _ _ _ _ A hN =>
-~~~
+The conclusion is
+
+$$
+p . \mathsf{Separable} \leftrightarrow \forall z , p . \mathsf{eval} \thinspace z = 0 \to ( \mathsf{derivative} \thinspace p ) . \mathsf{eval} \thinspace z \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sep_iff
+    (p : ℂ[X]) :
+    p.Separable ↔ ∀ z, p.eval z = 0 → (derivative p).eval z ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NonSplitPlaces"]
+    m1["Landherr"]
+    m2["MatrixGroups"]
+    m3["ShortNames"]
+    m4["LocalComponents"]
+    m5["SystemOfLevels"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AlgebrasWithInvolution.NonSplitPlaces](NonSplitPlaces.lean) · [AlgebrasWithInvolution.Landherr](Landherr.lean) · [AdelicGroups.MatrixGroups](../AdelicGroups/MatrixGroups.lean) · [Compatibility.ShortNames](../../../../ForMathlib/Compatibility/ShortNames.lean) · [AlgebrasWithInvolution.LocalComponents](LocalComponents.lean) · [DefiniteUnitaryGroups.SystemOfLevels](../../AutomorphicForms/DefiniteUnitaryGroups/SystemOfLevels.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 4 | [AlgebrasWithInvolution/StrongApproximation](StrongApproximation.lean) → [UnitaryGroups/GeometricSide](../../Assembly/UnitaryGroups/GeometricSide.lean) |
 | ArtinConjecture | 2 | [AlgebrasWithInvolution/FrameExistence](FrameExistence.lean) → [TypeMultiplicity/IsotypicVectors](../../../../ArtinConjecture/AllFieldsProofs/AdelicLevels/TypeMultiplicity/IsotypicVectors.lean) |
 | Reciprocity | 2 | [AlgebrasWithInvolution/MatrixFrames](MatrixFrames.lean) → [GroupCohomology/TwistedComplex](../../../../Reciprocity/RegularWeight/HomologicalAlgebra/GroupCohomology/TwistedComplex.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

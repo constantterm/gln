@@ -16,17 +16,49 @@ One exit from this directory is [NoCommonZero](NoCommonZero.lean), imported by [
 
 [Flat/NoCommonZero](NoCommonZero.lean) → [FirstSlices/GeneralCoordinates](../../Products/FirstSlices/GeneralCoordinates.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [NoCommonZero.lean](NoCommonZero.lean#L109) at line 109
+## Statement of `mem_wideSec`
 
-~~~lean
-theorem isProper_flat : (Y.flatMap H).IsProper := by
-~~~
+In this directory, [Flat.LimitRing](LimitRing.lean#L137) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LimitRing.lean](LimitRing.lean#L194) at line 194
+- $( c : \mathsf{IsConvex} \thinspace D )$
 
-~~~lean
-theorem koszul_wide {x} (h : Y.all.IsChart U x) (u : IsConvex U) (v : IsConvex D) {c : Finset (Fin (d + 1)) → Y.flat.Fn} (m : ∀ T, c T ∈ Y.wideSec (D + #T • U))
-~~~
+The conclusion is
+
+$$
+s \in Y . \mathsf{wideSec} \thinspace D \leftrightarrow Y . \mathsf{IsWide} \thinspace D \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_wideSec
+    (c : IsConvex D) :
+    s ∈ Y.wideSec D ↔ Y.IsWide D s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ApproximateSections"]
+    m1["LimitRing"]
+    m2["Basic"]
+    m3["NoCommonZero"]
+    m4["Action"]
+    m5["TwistedBaseChange"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Free.ApproximateSections](../Free/ApproximateSections.lean) · [Flat.LimitRing](LimitRing.lean) · [Model.Basic](../Basic.lean) · [Flat.NoCommonZero](NoCommonZero.lean) · [Flat.Action](Action.lean) · [FreeAction.TwistedBaseChange](../../Transport/FreeAction/TwistedBaseChange.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FarBound | 3 | [Flat/Action](Action.lean) → [Line/DefectRanks](../../FarBound/Local/Line/DefectRanks.lean) |
 | Free | 3 | [Flat/Sheaf](Sheaf.lean) → [Free/GeneratorGraph](../Free/GeneratorGraph.lean) |
 | Products | 3 | [Flat/NoCommonZero](NoCommonZero.lean) → [FirstSlices/GeneralCoordinates](../../Products/FirstSlices/GeneralCoordinates.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

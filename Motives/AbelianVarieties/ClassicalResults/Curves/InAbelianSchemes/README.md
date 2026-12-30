@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/MainThe
 
 [InAbelianSchemes/Main](Main.lean) → [MainTheorems/Moduli](../../Assembly/MainTheorems/Moduli.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L119) at line 119
+## Statement of `lin_aff`
 
-~~~lean
-theorem witness_hasCurves' {ℓ : ℕ} [Fact ℓ.Prime] (W : VersalFamily.Witness ℓ 3) {g : ℕ} (hg : 0 < g) : Curves.HasCurves' (W.family g) :=
-~~~
+In this directory, [InAbelianSchemes.ParameterInverse](ParameterInverse.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TowerTranslations.lean](TowerTranslations.lean#L90) at line 90
+- $( m : V \thinspace n \thinspace R )$
 
-~~~lean
-theorem hasReal_of (hM : M.IsModel g) (hB : RepBasic M) (hE : PencilExpand M g) (hL : HasLim M g ℓ) : HasReal M g ℓ := by
-~~~
+- $( z : E \thinspace g )$
+
+The conclusion is
+
+$$
+\mathsf{lin} \thinspace \varphi \thinspace m \thinspace ( \mathsf{aff} \thinspace u \thinspace l \thinspace z ) = \mathsf{sec} \thinspace u \thinspace m \thinspace z / \mathsf{sec} \thinspace u \thinspace l \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lin_aff
+    (m : V n R)
+    (z : E g) :
+    lin φ m (aff u l z) = sec u m z / sec u l z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["ParameterInverse"]
+    m2["Main"]
+    m3["InvariantDifferentials"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[InAbelianSchemes.Basic](Basic.lean) · [InAbelianSchemes.ParameterInverse](ParameterInverse.lean) · [InAbelianSchemes.Main](Main.lean) · [InAbelianSchemes.InvariantDifferentials](InvariantDifferentials.lean)
 
 ## Files here
 
@@ -82,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TowerOfCovers | 4 | [InAbelianSchemes/Basic](Basic.lean) → [TowerOfCovers/CongruentMembers](../TowerOfCovers/CongruentMembers.lean) |
 | AbelianVarieties | 3 | [InAbelianSchemes/Main](Main.lean) → [PeriodTheorem/MasserWustholzFamily](../../AbelianVarieties/PeriodTheorem/MasserWustholzFamily.lean) |
 | Assembly | 1 | [InAbelianSchemes/Main](Main.lean) → [MainTheorems/Moduli](../../Assembly/MainTheorems/Moduli.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

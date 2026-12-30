@@ -16,17 +16,43 @@ One exit from this directory is [Main](Main.lean), imported by [SlidingFunctions
 
 [Scrambling/Main](Main.lean) → [Recurrence/Main](../../Recurrence/Main.lean) → … 4 modules … → [Results/Definitions](../../../../../Results/Definitions.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L58) at line 58
+## Statement of `wave_add`
 
-~~~lean
-theorem hides_mark {e} (h : IsPairing C Λ) (i : Ignores R S Λ) (inf : S.Infinite) (v : IsVariable N (coefficient 0 n b)) (f : Finitary δ)
-~~~
+In this directory, [Scrambling.ErdosTuranFejer](ErdosTuranFejer.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L42) at line 42
+- $( s \thinspace t )$
 
-~~~lean
-theorem response_le_moved (τ : Aut L) (Y y : L.SubspaceFlag) : response v a Y y ≤ response v a Y (τ • y) + rampDist v a (τ • Y) Y * ‖y‖ := by
-~~~
+The conclusion is
+
+$$
+\mathsf{wave} \thinspace ( s + t ) = \mathsf{wave} \thinspace s \cdot \mathsf{wave} \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wave_add
+    (s t) :
+    wave (s + t) = wave s * wave t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ErdosTuranFejer"]
+    m1["Criteria"]
+    m2["Bessel"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[Scrambling.ErdosTuranFejer](ErdosTuranFejer.lean) · [Scrambling.Criteria](Criteria.lean) · [Scrambling.Bessel](Bessel.lean)
 
 ## Files here
 
@@ -63,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Recurrence | 2 | [Scrambling/Main](Main.lean) → [Recurrence/Main](../../Recurrence/Main.lean) |
 | FiniteCovers | 1 | [Scrambling/Criteria](Criteria.lean) → [Rigidity/Marks](../../../../FiniteCovers/Rigidity/Marks.lean) |
 | Main.lean | 1 | [Scrambling/Main](Main.lean) → [Digits/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

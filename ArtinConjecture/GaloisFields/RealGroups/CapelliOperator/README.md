@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [CapelliOperator/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L5) at line 5
+## Statement of `one_le_Kc`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.L4.yArchCap_holds : ArtinGalois.AutomorphicHeckeAnalysis.L4.YArchCap := by
-~~~
+In this directory, [CapelliOperator.Words](Words.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BorelEigenvalue.lean](BorelEigenvalue.lean#L16) at line 16
+- $( p : \mathsf{InfinitePlace} \thinspace k )$
 
-~~~lean
-theorem archCap_of_capMeas (hCM : CapMeas) : ArtinGalois.AutomorphicHeckeAnalysis.L4.ArchCap := by
-~~~
+- $( \mathsf{cj} : \mathsf{Bool} )$
+
+- $( u : \mathbb{C} )$
+
+Here $\mathbf{N1}$ denotes `CapelliCoefficientBound`.
+
+The conclusion is
+
+$$
+1 \le \mathbf{N1} \thinspace r \thinspace p \thinspace \mathsf{cj} \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_le_Kc
+    (p : InfinitePlace k)
+    (cj : Bool)
+    (u : ℂ) :
+    1 ≤ CapelliCoefficientBound r p cj u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IteratedDerivatives"]
+    m1["Words"]
+    m2["BorelEigenvalue"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[CapelliOperator.IteratedDerivatives](IteratedDerivatives.lean) · [CapelliOperator.Words](Words.lean) · [CapelliOperator.BorelEigenvalue](BorelEigenvalue.lean) · [CapelliOperator.Main](Main.lean)
 
 ## Files here
 
@@ -58,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [CapelliOperator/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

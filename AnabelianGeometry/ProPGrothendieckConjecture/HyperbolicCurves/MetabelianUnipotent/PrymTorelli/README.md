@@ -16,17 +16,63 @@ One exit from this directory is [TraceStatements](TraceStatements.lean), importe
 
 [PrymTorelli/TraceStatements](TraceStatements.lean) → [MultiplicityOne/TraceMatchingStatements](../../../MultiplicityOne/TraceMatchingStatements.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TraceStatements.lean](TraceStatements.lean#L12) at line 12
+## Statement of `strongMultiplicityOne_and_frobenius_of_premises`
 
-~~~lean
-abbrev CharacterDisc := CharacterSpace₂ p (⊤ : Subgroup Q)
-~~~
+In a related module on the import path, [MultiplicityOne.TraceMatchingStatements](../../../MultiplicityOne/TraceMatchingStatements.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PrymTorelliStatement.lean](PrymTorelliStatement.lean#L7) at line 7
+- $( \mathsf{nr} : \mathbf{N1} )$
 
-~~~lean
-def IsContinuousTwistedCocycle₃ (c : Q → ℂ_[p]) : Prop := Continuous c ∧ ∀ x y, c (x * y) = c x + ψ x * c y
-~~~
+- $( \mathsf{ds} : \mathbf{N2} )$
+
+- $( \mathsf{co} : \mathbf{N3} )$
+
+- $( \mathsf{eb} : \mathbf{N4} )$
+
+- $( \mathsf{fr} : \mathbf{N5} )$
+
+Here $\mathbf{N1}$ denotes `ConjugateNearOneOfDenselyConjugate`, $\mathbf{N2}$ denotes `FormOfConjugateNearOne`, $\mathbf{N3}$ denotes `ConjugateNearOneOfForm`, $\mathbf{N4}$ denotes `EmbedsInPadicFieldOfFinitelyGenerated`, $\mathbf{N5}$ denotes `DenselyConjugateOfFrobeniusConjugate`, $\mathbf{N6}$ denotes `StrongMultiplicityOne`, $\mathbf{N7}$ denotes `MultiplicityOneAtFrobenius`.
+
+The conclusion is
+
+$$
+\mathbf{N6}_{5} \land \mathbf{N7}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem strongMultiplicityOne_and_frobenius_of_premises
+    (nr : ConjugateNearOneOfDenselyConjugate)
+    (ds : FormOfConjugateNearOne)
+    (co : ConjugateNearOneOfForm)
+    (eb : EmbedsInPadicFieldOfFinitelyGenerated)
+    (fr : DenselyConjugateOfFrobeniusConjugate) :
+    StrongMultiplicityOne₅ ∧ MultiplicityOneAtFrobenius
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TraceStatements"]
+    m1["TraceMatchingStatements"]
+    m2["PrymTorelliStatement"]
+    m3["ProfiniteGroups"]
+    m4["NormalizedRows"]
+    m5["Part04"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m5 --> m1
+```
+
+[PrymTorelli.TraceStatements](TraceStatements.lean) · [MultiplicityOne.TraceMatchingStatements](../../../MultiplicityOne/TraceMatchingStatements.lean) · [PrymTorelli.PrymTorelliStatement](PrymTorelliStatement.lean) · [Statements.ProfiniteGroups](../../../MeasureValuedCocycles/Statements/ProfiniteGroups.lean) · [Propositions.NormalizedRows](../Propositions/NormalizedRows.lean) · [Part03.Part04](../../../Curves/Part03/Part04.lean)
 
 ## Files here
 
@@ -54,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MultiplicityOne | 1 | [PrymTorelli/TraceStatements](TraceStatements.lean) → [MultiplicityOne/TraceMatchingStatements](../../../MultiplicityOne/TraceMatchingStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [Membership](Membership.lean), imported by [Curv
 
 [RiemannRochDuality/Membership](Membership.lean) → [RiemannRoch/Main](../RiemannRoch/Main.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Membership.lean](Membership.lean#L76) at line 76
+## Statement of `mem_LSp_iff_inL₃`
 
-~~~lean
-theorem mulMapsOrderBoundedSum_holds : MulMapsOrderBoundedSum.{u} := by
-~~~
+In this directory, [RiemannRochDuality.Membership](Membership.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CanonicalDivisor.lean](CanonicalDivisor.lean#L11) at line 11
+- $( D : \mathsf{HDiv} \thinspace k \thinspace F )$
 
-~~~lean
-theorem exists_maximal_divisor_linear_form (hM : MemOrderBoundedSubmodules.{u}) (hT : OrderBoundedSumTopOfLargeDegree.{u}) (hD : CodimEqIndexOfSpeciality.{u})
-~~~
+- $( f : F )$
+
+The conclusion is
+
+$$
+f \in \mathsf{LSp} \thinspace D \leftrightarrow \mathsf{InL} \thinspace D \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_LSp_iff_inL₃
+    (D : HDiv k F)
+    (f : F) :
+    f ∈ LSp D ↔ InL D f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Membership"]
+    m2["DegreeZeroClasses"]
+    m3["OnePointStep"]
+    m4["Surjectivity"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[RiemannRochDuality.Defs](Defs.lean) · [RiemannRochDuality.Membership](Membership.lean) · [DivisorClasses.DegreeZeroClasses](../../../FinitenessOfRationalPoints/DivisorClasses/DegreeZeroClasses.lean) · [RiemannRochDuality.OnePointStep](OnePointStep.lean) · [RiemannRochDuality.Surjectivity](Surjectivity.lean) · [RiemannRoch.Main](../RiemannRoch/Main.lean)
 
 ## Files here
 
@@ -60,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RiemannRoch | 8 | [RiemannRochDuality/CanonicalDivisor](CanonicalDivisor.lean) → [RiemannRoch/Main](../RiemannRoch/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

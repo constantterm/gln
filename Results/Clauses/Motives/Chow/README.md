@@ -16,17 +16,47 @@ One exit from this directory is [HomologicalMotives](HomologicalMotives.lean), i
 
 [Chow/HomologicalMotives](HomologicalMotives.lean) → [HomologicalMotives/ChowMain](../HomologicalMotives/ChowMain.lean) → [Results/Main](../../../Main.lean) → [Results/All](../../../All.lean)
 
-From [HomologicalMotives.lean](HomologicalMotives.lean#L232) at line 232
+## Statement of `mem_alg`
 
-~~~lean
-theorem automorphy_of (res : Result) (hyper : St_hyper) (push : St_push) : Automorphy := by
-~~~
+In this directory, [Chow.HomologicalMotives](HomologicalMotives.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DegreeZeroCorrespondences.lean](DegreeZeroCorrespondences.lean#L128) at line 128
+- $\lbrace u : \mathsf{Fam} \thinspace E \thinspace X \thinspace Y \rbrace$
 
-~~~lean
-theorem idempotent {K V T : Type} [Field K] [AddCommMonoid V] [Module K V] [AddCommMonoid T] [Module K T] {ι : V →ₗ[K] T} (inj : Function.Injective ι)
-~~~
+The conclusion is
+
+$$
+u \in \mathsf{alg} \thinspace E \thinspace X \thinspace Y \thinspace r \leftrightarrow \mathsf{Family} . \mathsf{IsAlgebraic} \thinspace r \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_alg
+    {u : Fam E X Y} :
+    u ∈ alg E X Y r ↔ Family.IsAlgebraic r u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DegreeZero<br/>Correspondences"]
+    m1["HomologicalMotives"]
+    m2["TateTwists"]
+    m3["ChowStatement"]
+    m4["ChowMain"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Chow.DegreeZeroCorrespondences](DegreeZeroCorrespondences.lean) · [Chow.HomologicalMotives](HomologicalMotives.lean) · [PureRepresentations.TateTwists](../../GaloisRepresentations/PureRepresentations/TateTwists.lean) · [HomologicalMotives.ChowStatement](../HomologicalMotives/ChowStatement.lean) · [HomologicalMotives.ChowMain](../HomologicalMotives/ChowMain.lean)
 
 ## Files here
 
@@ -67,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CorrespondenceRing | 1 | [Chow/DivisorProduct](DivisorProduct.lean) → [CorrespondenceRing/ChowMain](../CorrespondenceRing/ChowMain.lean) |
 | HomologicalMotives | 1 | [Chow/HomologicalMotives](HomologicalMotives.lean) → [HomologicalMotives/ChowMain](../HomologicalMotives/ChowMain.lean) |
 | Schemes | 1 | [Chow/Defs](Defs.lean) → [ProjectiveSpace/GenericSmoothness](../../Schemes/ProjectiveSpace/GenericSmoothness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

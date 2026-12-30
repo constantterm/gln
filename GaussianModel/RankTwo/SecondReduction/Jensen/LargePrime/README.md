@@ -16,17 +16,47 @@ One exit from this directory is [JetDilates](JetDilates.lean), imported by [Seco
 
 [LargePrime/JetDilates](JetDilates.lean) → [TwoPrimes/SystemAtTwoPrimes](../../TwoPrimes/SystemAtTwoPrimes.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [JetDilates.lean](JetDilates.lean#L27) at line 27
+## Statement of `exists_act`
 
-~~~lean
-theorem injective_dilate (P : F.Polys) {c : F.I → ℤ} {m} (unit : ∀ᶠ i in F.𝒰, ¬((F.q i : ℕ) : ℤ) ∣ c i) :
-~~~
+In this directory, [LargePrime.WideFrame](WideFrame.lean#L76) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L46) at line 46
+- $( k \thinspace l )$
 
-~~~lean
-theorem algebraic (h : Through V x P.frame) {shapes old} (named : ShapesDefinedOverSubfield P.frame Λ S shapes old)
-~~~
+The conclusion is
+
+$$
+\exists a , ( \forall i \thinspace u \thinspace v , a \thinspace i \thinspace u \thinspace v = 0 \lor a \thinspace i \thinspace u \thinspace v = 1 ) \land w . \mathsf{unit} \thinspace k \thinspace l = C . \mathsf{act} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_act
+    (k l) :
+    ∃ a, (∀ i u v, a i u v = 0 ∨ a i u v = 1) ∧ w.unit k l = C.act a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BlockSplitting"]
+    m1["WideFrame"]
+    m2["Diagonal"]
+    m3["TensorFactors"]
+    m4["WideFrameValues"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LargePrime.BlockSplitting](BlockSplitting.lean) · [LargePrime.WideFrame](WideFrame.lean) · [Jensen.Diagonal](../Diagonal.lean) · [Frobenius.TensorFactors](../../Frobenius/TensorFactors.lean) · [LargePrime.WideFrameValues](WideFrameValues.lean)
 
 ## Files here
 
@@ -67,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TwoPrimes | 1 | [LargePrime/JetDilates](JetDilates.lean) → [TwoPrimes/SystemAtTwoPrimes](../../TwoPrimes/SystemAtTwoPrimes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

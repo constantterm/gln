@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [PointExistence/Main](Main.lean) → [SenDataSplitting/GaussFieldsAndJets](../GaussFieldsAndJets.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L16) at line 16
+## Statement of `inertiaPartOfInf₂_le_atEveryPrime`
 
-~~~lean
-theorem ex_main_atEveryPrime (he : isCompatibleRootsOfUnity p (eps p)) (hG : ∀ g : ℕ, Nonempty (GaussField₂ p g)) : GenusZeroDataExistAtEveryPrime p :=
-~~~
+In this directory, [PointExistence.RestrictionToInertia](RestrictionToInertia.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeightsOnInertia.lean](WeightsOnInertia.lean#L11) at line 11
+- $( H : \mathsf{Subgroup} \thinspace ( \mathbf{N1} \thinspace p ) )$
 
-~~~lean
-theorem coeff_eq_zero_of_weight_ne_one_atEveryPrime (hT : TateTwistNoInvariantsAtEveryPrime p) (hp : 2 ≤ p) {Y : Type} (a : padicInertiaSubgroup p → Y → Y)
-~~~
+Here $\mathbf{N1}$ denotes `padicAbsGaloisGroup`, $\mathbf{N2}$ denotes `inertiaPartOfInf`.
+
+The conclusion is
+
+$$
+\mathbf{N2}_{2} \mathsf{AtEveryPrime} \thinspace A \thinspace H \le X . \mathsf{H0}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inertiaPartOfInf₂_le_atEveryPrime
+    (H : Subgroup (padicAbsGaloisGroup p)) :
+    inertiaPartOfInf₂AtEveryPrime A H ≤ X.H0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussPointClasses"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Sen<br/>DataSplitting.PointExistence.RestrictionToInertia"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>SenDataSplitting.PointExistence.RestrictionToInertia"]
+    m3["OpenSubgroupForms"]
+    m4["ModuleAlgebraicPoint"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[GenusZero.GaussPointClasses](../../GenusZero/GaussPointClasses.lean) · [PointExistence.RestrictionToInertia](RestrictionToInertia.lean) · [PointExistence.RestrictionToInertia](../../../../AbsoluteGrothendieckConjecture/SenDataSplitting/PointExistence/RestrictionToInertia.lean) · [PointExistence.OpenSubgroupForms](OpenSubgroupForms.lean) · [FormLattice.ModuleAlgebraicPoint](../../UnramifiedTowers/FormLattice/ModuleAlgebraicPoint.lean)
 
 ## Files here
 
@@ -76,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaussFieldsAndJets.lean | 1 | [PointExistence/Main](Main.lean) → [SenDataSplitting/GaussFieldsAndJets](../GaussFieldsAndJets.lean) |
 | HomologyCharacter | 1 | [PointExistence/WeightsOnInertia](WeightsOnInertia.lean) → [Classes/AlgebraicPoints](../../HomologyCharacter/ClosedSurfaceGroups/Classes/AlgebraicPoints.lean) |
 | UnramifiedTowers | 1 | [PointExistence/RestrictionToInertia](RestrictionToInertia.lean) → [FormLattice/ModuleAlgebraicPoint](../../UnramifiedTowers/FormLattice/ModuleAlgebraicPoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,54 @@ One exit from this directory is [Statement](Statement.lean), imported by [SenDat
 
 [SenOperatorTilt/Statement](Statement.lean) → [SenData/Defs](../../SenDataFromTilt/SenData/Defs.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L23) at line 23
+## Statement of `teichmuller_mem_completedMaxUnramified`
 
-~~~lean
-structure CyclotomicTiltData (Cb : Type) [NontriviallyNormedField Cb] [IsUltrametricDist Cb]
-~~~
+In a related module on the import path, [CyclotomicKernelFixedField.FixedElements](../../SenDataFromTilt/CyclotomicKernelFixedField/FixedElements.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace c : \mathbb{C} \mathbf{N1} [ p ] \rbrace$
+
+- $( \mathsf{hc} : c \in \mathbf{N2} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `_`, $\mathbf{N2}$ denotes `teichmullerSetCp`, $\mathbf{N3}$ denotes `completedMaxUnramified`.
+
+The conclusion is
+
+$$
+c \in \mathbf{N3} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem teichmuller_mem_completedMaxUnramified
+    {c : ℂ_[p]}
+    (hc : c ∈ teichmullerSetCp p) :
+    c ∈ completedMaxUnramified p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SenOperator<br/>Tilt.Statement"]
+    m1["FixedElements"]
+    m2["UnramifiedExtension"]
+    m3["BoundedMatrices.<br/>Statement"]
+    m4["SenModuleBundle.Defs"]
+    m5["SenData.Defs"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[SenOperatorTilt.Statement](Statement.lean) · [CyclotomicKernelFixedField.FixedElements](../../SenDataFromTilt/CyclotomicKernelFixedField/FixedElements.lean) · [GaloisActionOnCp.UnramifiedExtension](../../MultiplicativeFormalGroupLeaf/GaloisActionOnCp/UnramifiedExtension.lean) · [BoundedMatrices.Statement](../../PadicPeriodAnalysis/BoundedMatrices/Statement.lean) · [SenModuleBundle.Defs](../../SenModuleBundle/Defs.lean) · [SenData.Defs](../../SenDataFromTilt/SenData/Defs.lean)
 
 ## Files here
 
@@ -47,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SenDataFromTilt | 6 | [SenOperatorTilt/Statement](Statement.lean) → [SenData/Defs](../../SenDataFromTilt/SenData/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

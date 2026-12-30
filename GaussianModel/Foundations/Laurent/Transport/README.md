@@ -16,17 +16,49 @@ One exit from this directory is [Defs](Defs.lean), imported by [Foundations/Laur
 
 [Transport/Defs](Defs.lean) → [Laurent/Statements](../Statements.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L22) at line 22
+## Statement of `tame_expand_iff`
 
-~~~lean
-structure SlopeLE (σ : ℝ) : Prop where
-~~~
+In this directory, [Transport.Slope](Slope.lean#L182) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Slope.lean](Slope.lean#L187) at line 187
+- $( z : ( n : \mathsf{Scalar} \thinspace F ) \ne 0 )$
 
-~~~lean
-theorem Meromorphic.tame_of_iso (h : Y.Meromorphic) (i : Y.image (Ser.expand n) ≋ Y) (z : (n : Scalar F) ≠ 0) (o : n ≠ 1) : Y.Tame :=
-~~~
+The conclusion is
+
+$$
+( Y . \mathsf{image} \thinspace ( \mathsf{expand} \thinspace n ) ) . \mathsf{Tame} \leftrightarrow Y . \mathsf{Tame}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tame_expand_iff
+    (z : (n : Scalar F) ≠ 0) :
+    (Y.image (expand n)).Tame ↔ Y.Tame
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Slope"]
+    m2["Slopes"]
+    m3["GenericPointRadius"]
+    m4["Main"]
+    m5["Sheets"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Transport.Basic](Basic.lean) · [Transport.Slope](Slope.lean) · [Transport.Slopes](Slopes.lean) · [TwoVariables.GenericPointRadius](../TwoVariables/GenericPointRadius.lean) · [Transport.Main](Main.lean) · [Dirichlet.Sheets](../Dirichlet/Sheets.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Dirichlet | 2 | [Transport/Slope](Slope.lean) → [Dirichlet/Sheets](../Dirichlet/Sheets.lean) |
 | Residue | 1 | [Transport/Main](Main.lean) → [Residue/Basic](../Residue/Basic.lean) |
 | Statements.lean | 1 | [Transport/Defs](Defs.lean) → [Laurent/Statements](../Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

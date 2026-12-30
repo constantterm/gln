@@ -16,17 +16,52 @@ One exit from this directory is [Basic](Basic.lean), imported by [Algebraicity/F
 
 [Averages/Basic](Basic.lean) → [Fan/Transfer](../Fan/Transfer.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L119) at line 119
+## Statement of `height_add_le₂_ne_top`
 
-~~~lean
-theorem translateAverage_oplus (h : IsMarking W.Split C) (k : IsMarking W.Split C') (s : ℝ) (σ : G) :
-~~~
+In this directory, [Averages.Properties](Properties.lean#L160) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Properties.lean](Properties.lean#L421) at line 421
+- $( h : \mathsf{height} \thinspace y \ne \infty )$
 
-~~~lean
-theorem continuous_translateAverage (h : IsMarking Split C) (σ : G) : Continuous fun ξ => translateAverage C (Real.exp ξ) σ :=
-~~~
+- $( k : \mathsf{height} \thinspace z \ne \infty )$
+
+The conclusion is
+
+$$
+\mathsf{height} \thinspace ( y + z ) \ne \infty
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem height_add_le₂_ne_top
+    (h : height y ≠ ∞)
+    (k : height z ≠ ∞) :
+    height (y + z) ≠ ∞
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalTerms"]
+    m1["Properties"]
+    m2["Product"]
+    m3["Basic"]
+    m4["MaximalDegreeFlag"]
+    m5["SlopeAdditivity"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Averages.LocalTerms](LocalTerms.lean) · [Averages.Properties](Properties.lean) · [Chart.Product](../Shtukas/Chart/Product.lean) · [Averages.Basic](Basic.lean) · [NeutralBundle.MaximalDegreeFlag](../NeutralBundle/MaximalDegreeFlag.lean) · [NeutralBundle.SlopeAdditivity](../NeutralBundle/SlopeAdditivity.lean)
 
 ## Files here
 
@@ -59,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Fan | 2 | [Averages/Basic](Basic.lean) → [Fan/Transfer](../Fan/Transfer.lean) |
 | FunctionWithPoles | 2 | [Averages/Basic](Basic.lean) → [Seesaw/ShearGates](../FunctionWithPoles/Seesaw/ShearGates.lean) |
 | Noise | 2 | [Averages/Basic](Basic.lean) → [Noise/Height](../Noise/Height.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

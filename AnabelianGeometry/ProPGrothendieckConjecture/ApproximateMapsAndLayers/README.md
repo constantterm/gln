@@ -16,17 +16,52 @@ One exit from this directory is [StatementsLayers](StatementsLayers.lean), impor
 
 [ApproximateMapsAndLayers/StatementsLayers](StatementsLayers.lean) → [Affinoids/GroupLawSteps](../Affinoids/GroupLawSteps.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [StatementsLayers.lean](StatementsLayers.lean#L11) at line 11
+## Type of `ContinuousCharactersMod`
 
-~~~lean
-structure Ap (N : FiniteGaloisSubextension K L) (l : LaurentSeries k → L) (r : ℝ) : Prop where
-~~~
+In a related module on the import path, [Affinoids.FixedFieldSteps](../Affinoids/FixedFieldSteps.lean#L14) gives the following def. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StatementsPart02.lean](StatementsPart02.lean#L8) at line 8
+- $( n : \mathbb{N} )$
 
-~~~lean
-def IsCompactGroupOfLifts (t : C) (E : Subgroup (IsometricAut k C)) : Prop := Gd k t ∧ IsCompactIsometricSubgroup E ∧ IsometricStabilizer k t ≤ E ∧ ∀ g ∈ E, g • t ∈ LaurentSubfield k t
-~~~
+- $( U : \mathsf{Subgroup} \thinspace G )$
+
+The result has type
+
+$$
+\mathsf{AddSubgroup} \thinspace ( G \to \mathsf{ZMod} \thinspace n )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+def ContinuousCharactersMod
+    (n : ℕ)
+    (U : Subgroup G) :
+    AddSubgroup (G → ZMod n)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FixedFieldSteps"]
+    m1["GroupLawSteps"]
+    m2["StatementsLayers"]
+    m3["ApproximateMapsAnd<br/>Layers.Statement"]
+    m4["StatementsPart02"]
+    m5["Affinoids.Statement"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m2
+    m4 --> m2
+    m5 --> m0
+```
+
+[Affinoids.FixedFieldSteps](../Affinoids/FixedFieldSteps.lean) · [Affinoids.GroupLawSteps](../Affinoids/GroupLawSteps.lean) · [ApproximateMapsAndLayers.StatementsLayers](StatementsLayers.lean) · [ApproximateMapsAndLayers.Statement](Statement.lean) · [ApproximateMapsAndLayers.StatementsPart02](StatementsPart02.lean) · [Affinoids.Statement](../Affinoids/Statement.lean)
 
 ## Files here
 
@@ -47,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Affinoids | 1 | [ApproximateMapsAndLayers/StatementsLayers](StatementsLayers.lean) → [Affinoids/GroupLawSteps](../Affinoids/GroupLawSteps.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

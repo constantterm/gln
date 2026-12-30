@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [PadicHodgeTheory
 
 [DiscPoints/Main](Main.lean) → [TiltedCover/Main](../../PadicHodgeTheory/TiltedCover/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L21) at line 21
+## Statement of `unique_place_over_centre_holds`
 
-~~~lean
-theorem local_series_lemma_mu_holds : LocalSeriesLemmaMu := local_series_lemma_mu_of (local_series_lemma_of exists_disc_series_map_holds (disc_uniformiser_of disc_parameter_division_holds) (order_of_ser…
-~~~
+In this directory, [DiscPoints.PlaceOverCentre](PlaceOverCentre.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ValueAtPoint.lean](ValueAtPoint.lean#L28) at line 28
+- $( \mathsf{hX1} : \mathsf{X1} )$
 
-~~~lean
-theorem value_at_disc_point_holds : ValueAtDiscPoint := by
-~~~
+Here $\mathbf{N1}$ denotes `UniquePlaceOverCentre`.
+
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unique_place_over_centre_holds
+    (hX1 : X1) :
+    UniquePlaceOverCentre
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CentreStatement"]
+    m1["PlaceOverCentre"]
+    m2["OffBadPlaces"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[DiscPoints.CentreStatement](CentreStatement.lean) · [DiscPoints.PlaceOverCentre](PlaceOverCentre.lean) · [FrobeniusKernel.OffBadPlaces](../../PadicHodgeTheory/FrobeniusKernel/OffBadPlaces.lean) · [DiscPoints.Main](Main.lean)
 
 ## Files here
 
@@ -71,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DiscExpansion | 1 | [DiscPoints/ValueAtPoint](ValueAtPoint.lean) → [DiscExpansion/FractionsOfSpan](../DiscExpansion/FractionsOfSpan.lean) |
 | EllipticCurves | 1 | [DiscPoints/Main](Main.lean) → [LegendreLift/Main](../../EllipticCurves/LegendreLift/Main.lean) |
 | LocalDivisibility | 1 | [DiscPoints/ValueAtPoint](ValueAtPoint.lean) → [LocalDivisibility/Main](../LocalDivisibility/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

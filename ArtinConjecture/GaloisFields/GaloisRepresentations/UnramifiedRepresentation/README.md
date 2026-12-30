@@ -16,17 +16,43 @@ One exit from this directory is [Existence](Existence.lean), imported by [Linear
 
 [UnramifiedRepresentation/Existence](Existence.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L18) at line 18
+## Statement of `bp_one_eq_one_add_X`
 
-~~~lean
-theorem ArtinGalois.AutomorphyLiftingGlobalData.unrRepEx_holds : ArtinGalois.AutomorphyLiftingGlobalData.UnrRepEx := by
-~~~
+In this directory, [UnramifiedRepresentation.MatrixFamily](MatrixFamily.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Characters.lean](Characters.lean#L44) at line 44
+- $( m : \mathbb{N} )$
 
-~~~lean
-theorem exists_continuous_additive_degree {f : ℕ} (f0 : 0 < f) {γ : Γ p} (hd : Deg γ 0 f) : ∃ z : Γ p → Qp p,
-~~~
+The conclusion is
+
+$$
+\mathsf{bp} \thinspace ( m + 2 ) \thinspace ( 1 : K ) = 1 + X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bp_one_eq_one_add_X
+    (m : ℕ) :
+    bp (m + 2) (1 : K) = 1 + X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MatrixFamily"]
+    m1["Existence"]
+    m2["Part02"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[UnramifiedRepresentation.MatrixFamily](MatrixFamily.lean) · [UnramifiedRepresentation.Existence](Existence.lean) · [Assembly.Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean)
 
 ## Files here
 
@@ -55,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllFieldsProofs | 2 | [UnramifiedRepresentation/Existence](Existence.lean) → [OrdinaryCrystalline/Triangularity](../../../AllFieldsProofs/AdelicLevels/OrdinaryCrystalline/Triangularity.lean) |
 | SolubleLayers | 1 | [UnramifiedRepresentation/Existence](Existence.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

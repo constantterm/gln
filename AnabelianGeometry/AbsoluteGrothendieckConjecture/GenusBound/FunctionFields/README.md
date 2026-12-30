@@ -16,17 +16,51 @@ One exit from this directory is [Clifford](Clifford.lean), imported by [Absolute
 
 [FunctionFields/Clifford](Clifford.lean) → [GenusBound/Main](../Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Clifford.lean](Clifford.lean#L7) at line 7
+## Statement of `ne_inv_zero`
 
-~~~lean
-theorem cliffordRegularForms_of_finiteDimensional (k : Type) [Field k] [CharZero k] [IsAlgClosed k] (M : Type) [Field M]
-~~~
+In this subtree, [ZerosNearPlace.ValuesAtPlaces](ZerosNearPlace/ValuesAtPlaces.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HyperplaneSpan.lean](HyperplaneSpan.lean#L6) at line 6
+- $( Q : \mathsf{Place} \thinspace K \thinspace F )$
 
-~~~lean
-theorem general_hyperplane_section_spans (k : Type) [Field k] [CharZero k] [IsAlgClosed k] (M : Type) [Field M]
-~~~
+- $\lbrace f : F \rbrace$
+
+- $( \mathsf{hf} : f \notin Q . 1 )$
+
+The conclusion is
+
+$$
+Q . 1 . \mathsf{valuation} \thinspace ( f^{-1} - \mathsf{algebraMap} \thinspace K \thinspace F \thinspace 0 ) \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ne_inv_zero
+    (Q : Place K F)
+    {f : F}
+    (hf : f ∉ Q.1) :
+    Q.1.valuation (f⁻¹ - algebraMap K F 0) < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Values"]
+    m1["ValuesAtPlaces"]
+    m2["ResidueSum"]
+    m3["UltrafilterLimitPlace"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Residues.Values](../../ResiduesAndForms/Foundations/Residues/Values.lean) · [ZerosNearPlace.ValuesAtPlaces](ZerosNearPlace/ValuesAtPlaces.lean) · [CuspClasses.ResidueSum](../../TowersToLine/CuspClasses/ResidueSum.lean) · [ZerosNearPlace.UltrafilterLimitPlace](ZerosNearPlace/UltrafilterLimitPlace.lean)
 
 ## Subdirectories
 
@@ -65,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 4 | [FunctionFields/Clifford](Clifford.lean) → [GenusBound/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

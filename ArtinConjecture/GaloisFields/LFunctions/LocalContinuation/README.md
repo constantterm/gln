@@ -16,17 +16,45 @@ One exit from this directory is [MeanContinuity](MeanContinuity.lean), imported 
 
 [LocalContinuation/MeanContinuity](MeanContinuity.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MeanContinuity.lean](MeanContinuity.lean#L5) at line 5
+## Statement of `kS_ne_zero`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.LocalContinuationWithRank.evCont9c_holds : ArtinGalois.AutomorphicHeckeAnalysis.LocalContinuationWithRank.EvCont9c := by
-~~~
+In this directory, [LocalContinuation.Nonvanishing](Nonvanishing.lean#L120) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProductRepresentation.lean](ProductRepresentation.lean#L88) at line 88
+- $( \mathsf{hQ} : 1 \lt Q )$
 
-~~~lean
-theorem rep_split (hBd : RootBd) (hLo : ArtinGalois.AutomorphicHeckeAnalysis.StripContinuationRootBounds.RootLo) (T : ArtinGalois.TwistedNonvanishingTowers₂.Twist k k' L K hS) (Tw : Tower2 k)
-~~~
+The conclusion is
+
+$$
+\forall k , \mathsf{sS} \thinspace \mathsf{xs} \thinspace \mathsf{ys} \thinspace k = \mathsf{false} \to \mathsf{kS} \thinspace Q \thinspace \mathsf{xs} \thinspace \mathsf{ys} \thinspace k \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem kS_ne_zero
+    (hQ : 1 < Q) :
+    ∀ k, sS xs ys k = false → kS Q xs ys k ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalFactorFormula"]
+    m1["Nonvanishing"]
+    m2["Uniqueness"]
+    m3["Existence"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LocalContinuation.LocalFactorFormula](LocalFactorFormula.lean) · [LocalContinuation.Nonvanishing](Nonvanishing.lean) · [LocalContinuation.Uniqueness](Uniqueness.lean) · [LocalContinuation.Existence](Existence.lean)
 
 ## Files here
 
@@ -66,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SolubleLayers | 2 | [LocalContinuation/ProductRepresentation](ProductRepresentation.lean) → [EpsilonFactors/AnalyticContinuation](../../../SolubleLayers/AutomorphicForms/EpsilonFactors/AnalyticContinuation.lean) |
 | AutomorphicForms | 1 | [LocalContinuation/ConjugateDualRank](ConjugateDualRank.lean) → [LocalComponents/ConjugateDualSatake](../../AutomorphicForms/LocalComponents/ConjugateDualSatake.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

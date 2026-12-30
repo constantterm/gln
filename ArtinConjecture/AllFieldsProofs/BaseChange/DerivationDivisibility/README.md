@@ -16,11 +16,47 @@ One exit from this directory is [Basic](Basic.lean), imported by [BaseChange/Con
 
 [DerivationDivisibility/Basic](Basic.lean) → [ConicCount/Simple](../../../AllFields/BaseChange/ConicCount/Simple.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L360) at line 360
+## Statement of `aug_gr`
 
-~~~lean
-theorem dvdAt_of_invariant {ψ : F.G → ℤ_[p]} (hψ : ψ ∈ T.homs ℤ_[p]) {υ θ Θ Θ' u u' : Iwasawa W T.LevelClassGroup}
-~~~
+In this directory, [DerivationDivisibility.Basic](Basic.lean#L226) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( x : \mathsf{Iwasawa} \thinspace A \thinspace G )$
+
+The conclusion is
+
+$$
+\mathsf{aug} \thinspace ( \mathsf{Iwasawa} \thinspace A \thinspace G ) \thinspace Q \thinspace ( \mathsf{gr} \thinspace A \thinspace q \thinspace x ) = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem aug_gr
+    (x : Iwasawa A G) :
+    aug (Iwasawa A G) Q (gr A q x) = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["Basic"]
+    m2["InitialPointLemmas"]
+    m3["Main"]
+    m4["Simple"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [DerivationDivisibility.Basic](Basic.lean) · [Monodromy.InitialPointLemmas](../../../AllFields/Monodromy/InitialPointLemmas.lean) · [IwasawaAlgebra.Main](../../../SolubleLayers/Algebra/IwasawaAlgebra/Main.lean) · [ConicCount.Simple](../../../AllFields/BaseChange/ConicCount/Simple.lean)
 
 ## Files here
 
@@ -47,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [DerivationDivisibility/Basic](Basic.lean) → [ConicCount/Simple](../../../AllFields/BaseChange/ConicCount/Simple.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

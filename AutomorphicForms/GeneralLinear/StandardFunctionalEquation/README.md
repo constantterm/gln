@@ -16,11 +16,49 @@ One exit from this directory is [Statement](Statement.lean), imported by [Proofs
 
 [StandardFunctionalEquation/Statement](Statement.lean) → [FunctionalEquationLevel/RightZetaIntegral](../Proofs/FunctionalEquationLevel/RightZetaIntegral.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L21) at line 21
+## Statement of `weightAux`
 
-~~~lean
-def ExistsClosedSpaceOfFormsOfLevel : Prop := ∀ (k : Type) [Field k] [NumberField k] [TrivialFieldCondition k] [AdeleTopologyProperties k] (f : Form k) (S : Finset (Pl k)) (a : Sys k), Par f S a → ∃ (M …
-~~~
+In a related module on the import path, [FunctionalEquationLevel.GammaRecurrence](../Proofs/FunctionalEquationLevel/GammaRecurrence.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( i : \mathbb{Z} )$
+
+The conclusion is
+
+$$
+\mathsf{wt} \thinspace \mathbb{R} \thinspace ( - i ) = \mathsf{wt} \thinspace \mathbb{R} \thinspace i \land ( ( \mathsf{wt} \thinspace \mathbb{R} \thinspace i : \mathbb{C} ) = 0 \lor ( \mathsf{wt} \thinspace \mathbb{R} \thinspace i : \mathbb{C} ) = 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem weightAux
+    (i : ℤ) :
+    wt ℝ (-i) = wt ℝ i ∧ ((wt ℝ i : ℂ) = 0 ∨ (wt ℝ i : ℂ) = 1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["GammaRecurrence"]
+    m2["SelfDualMeasures"]
+    m3["UnitaryWeakLifts"]
+    m4["GodementJacquetLevelOne"]
+    m5["RightZetaIntegral"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[StandardFunctionalEquation.Statement](Statement.lean) · [FunctionalEquationLevel.GammaRecurrence](../Proofs/FunctionalEquationLevel/GammaRecurrence.lean) · [ArchimedeanParameters.SelfDualMeasures](../ArchimedeanParameters/SelfDualMeasures.lean) · [ArchimedeanParameters.UnitaryWeakLifts](../ArchimedeanParameters/UnitaryWeakLifts.lean) · [EisensteinSums.GodementJacquetLevelOne](../EisensteinSums/GodementJacquetLevelOne.lean) · [FunctionalEquationLevel.RightZetaIntegral](../Proofs/FunctionalEquationLevel/RightZetaIntegral.lean)
 
 ## Files here
 
@@ -51,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Proofs | 10 | [StandardFunctionalEquation/Statement](Statement.lean) → [FunctionalEquationLevel/GammaRecurrence](../Proofs/FunctionalEquationLevel/GammaRecurrence.lean) |
 | LocalLevelBound | 1 | [StandardFunctionalEquation/Statement](Statement.lean) → [LocalLevelBound/Statement](../LocalLevelBound/Statement.lean) |
 | SelbergClass | 1 | [StandardFunctionalEquation/Statement](Statement.lean) → [SelbergClass/Statement](../SelbergClass/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

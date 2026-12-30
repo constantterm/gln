@@ -16,17 +16,47 @@ One exit from this directory is [MaximalProPKernel](MaximalProPKernel.lean), imp
 
 [Presentations/MaximalProPKernel](MaximalProPKernel.lean) → [LimitFields/Defs](../../SelmerGroups/LimitFields/Defs.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MaximalProPKernel.lean](MaximalProPKernel.lean#L75) at line 75
+## Statement of `mem_B_succ`
 
-~~~lean
-theorem IsGalPExt.isPGroup (h : IsGalPExt p H U) [(U.subgroupOf H).Normal] :
-~~~
+In this directory, [Presentations.CochainComplexes](CochainComplexes.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Demushkin.lean](Demushkin.lean#L230) at line 230
+- $\lbrace x : C . X \thinspace ( n + 1 ) \rbrace$
 
-~~~lean
-theorem exists_pres_field [CompactSpace G] (E : Euler χ ε n) (hε : ∀ g, χ g - ε g ∈ maximalIdeal Λ) :
-~~~
+The conclusion is
+
+$$
+x \in C . B \thinspace ( n + 1 ) \leftrightarrow \exists y , C . d \thinspace n \thinspace y = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_B_succ
+    {x : C.X (n + 1)} :
+    x ∈ C.B (n + 1) ↔ ∃ y, C.d n y = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CochainComplexes"]
+    m1["HomogeneousCochains"]
+    m2["HomotopyPullback"]
+    m3["CechComplex"]
+    m4["SelmerComplex"]
+    m0 --> m1
+    m0 --> m2
+    m2 --> m3
+    m1 --> m4
+```
+
+[Presentations.CochainComplexes](CochainComplexes.lean) · [Cochains.HomogeneousCochains](../../SelmerGroups/Cochains/HomogeneousCochains.lean) · [Cech.HomotopyPullback](../Cech/HomotopyPullback.lean) · [Cech.CechComplex](../Cech/CechComplex.lean) · [Cochains.SelmerComplex](../../SelmerGroups/Cochains/SelmerComplex.lean)
 
 ## Files here
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FittingIdeals | 3 | [Presentations/FittingIdealRelations](FittingIdealRelations.lean) → [Divisibility/FittingIdeal](../../FittingIdeals/Divisibility/FittingIdeal.lean) |
 | AllFieldsProofs | 2 | [Presentations/Demushkin](Demushkin.lean) → [DecompositionGroups/FreeCocycleValues](../../../AllFieldsProofs/GaloisPoints/DecompositionGroups/FreeCocycleValues.lean) |
 | CharacterMainConjecture | 2 | [Presentations/Demushkin](Demushkin.lean) → [LocalDuality/TateDuality](../../CharacterMainConjecture/Zeta/FlippedTypes/LocalDuality/TateDuality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

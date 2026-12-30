@@ -16,17 +16,46 @@ One exit from this directory is [Expansion](Expansion.lean), imported by [Genera
 
 [CapelliIdentity/Expansion](Expansion.lean) → [EveryPlace/Assembly](../../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Expansion.lean](Expansion.lean#L82) at line 82
+## Statement of `main`
 
-~~~lean
-theorem main : NormalOrderedSumEqDetMulDet := by
-~~~
+In this directory, [CapelliIdentity.RowDeterminant](RowDeterminant.lean#L45) gives the following theorem. Section variables and instances remain in scope.
 
-From [Induction.lean](Induction.lean#L8) at line 8
+Here $\mathbf{N1}$ denotes `CapelliIdentityColumns`, $\mathbf{N2}$ denotes `CapelliIdentityRows`.
 
-~~~lean
-theorem main : CapelliOneColumnStep → ColumnDeterminantNormalOrdering := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \to \mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem main :
+    CapelliIdentityColumns → CapelliIdentityRows
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CapelliIdentity"]
+    m1["RowDeterminant"]
+    m2["Assembly"]
+    m3["Induction"]
+    m4["Dihedral"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ArchimedeanModels.CapelliIdentity](../../../../ArchimedeanModels/CapelliIdentity.lean) · [CapelliIdentity.RowDeterminant](RowDeterminant.lean) · [EveryPlace.Assembly](../../../../EveryPlace/Assembly.lean) · [CapelliIdentity.Induction](Induction.lean) · [EigenvalueQuarter.Dihedral](../../../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean)
 
 ## Files here
 
@@ -58,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 7 | [CapelliIdentity/Expansion](Expansion.lean) → [EveryPlace/Assembly](../../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

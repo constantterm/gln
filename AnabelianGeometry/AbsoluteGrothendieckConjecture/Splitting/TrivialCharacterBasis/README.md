@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [TrivialCharacterBasis/Main](Main.lean) → [Splitting/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `lin_th_sub_one`
 
-~~~lean
-theorem co_cons (p : ℕ) [Fact p.Prime] : co_Cut p := by
-~~~
+In this directory, [TrivialCharacterBasis.LatticeLinearForms](LatticeLinearForms.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L10) at line 10
+- $( z : \mathsf{Fin} \thinspace A . h \to \mathbb{Z} \mathbf{N1} [ p ] )$
 
-~~~lean
-def co_Cut : Prop := ∀ (A : ChainFormData p) (act : OpenInertiaAction p A.h), A.Ok → A.Plus act →
-~~~
+- $( l : \mathsf{Fin} \thinspace A . h )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\mathsf{lin} \thinspace p \thinspace ( \mathsf{th} \thinspace p \thinspace z - 1 ) \thinspace l = z \thinspace l
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lin_th_sub_one
+    (z : Fin A.h → ℤ_[p])
+    (l : Fin A.h) :
+    lin p (th p z - 1) l = z l
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["LatticeLinearForms"]
+    m2["IndependentFamilies"]
+    m3["Annihilator"]
+    m4["AdaptedBasis"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TrivialCharacterBasis.Statement](Statement.lean) · [TrivialCharacterBasis.LatticeLinearForms](LatticeLinearForms.lean) · [TrivialCharacterBasis.IndependentFamilies](IndependentFamilies.lean) · [CharacterSplitting.Annihilator](../CharacterSplitting/Annihilator.lean) · [TrivialCharacterBasis.AdaptedBasis](AdaptedBasis.lean)
 
 ## Files here
 
@@ -58,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | RadicalRank | 2 | [TrivialCharacterBasis/Main](Main.lean) → [RadicalRank/Main](../RadicalRank/Main.lean) |
 | Main.lean | 1 | [TrivialCharacterBasis/Main](Main.lean) → [Splitting/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

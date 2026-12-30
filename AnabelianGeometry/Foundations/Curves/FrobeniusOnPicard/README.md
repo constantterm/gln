@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Curves/PicardFro
 
 [FrobeniusOnPicard/Main](Main.lean) → [PicardFrobeniusEigenpart/CompositeAutomorphism](../PicardFrobeniusEigenpart/CompositeAutomorphism.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L51) at line 51
+## Statement of `hasDegreeZeroRepresentative_of_mem_closure`
 
-~~~lean
-theorem py_of_d3_of_b1_of_b3_of_rd_of_fb (hD3 : D3) (hB1 : B1) (hB3 : B3) (hRD : ReductionOfClasses) (hFB : ArtinSchreierPicard.FrobeniusLiftExists₂) : AuxiliaryPrimeStatement := by
-~~~
+In this directory, [FrobeniusOnPicard.DegreeZeroClasses](DegreeZeroClasses.lean#L118) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ResidueAutomorphism.lean](ResidueAutomorphism.lean#L136) at line 136
+- $( S : \mathsf{Set} \thinspace ( \mathsf{Pic} \thinspace \Omega \thinspace F ) )$
 
-~~~lean
-theorem map_aeval_toIntLinearMap_of_semiconj {G H : Type} [AddCommGroup G] [AddCommGroup H] (A : G →+ G) (B : H →+ H) (Φ : G →+ H)
-~~~
+- $( \mathsf{hS} : \forall x \in S , \mathbf{N1} \thinspace x )$
+
+Here $\mathbf{N1}$ denotes `HasDegreeZeroRepresentative`.
+
+The conclusion is
+
+$$
+\forall x \in \mathsf{AddSubgroup} . \mathsf{closure} \thinspace S , \mathbf{N1} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hasDegreeZeroRepresentative_of_mem_closure
+    (S : Set (Pic Ω F))
+    (hS : ∀ x ∈ S, HasDegreeZeroRepresentative x) :
+    ∀ x ∈ AddSubgroup.closure S, HasDegreeZeroRepresentative x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Automorphisms<br/>PreserveDegree"]
+    m1["DegreeZeroClasses"]
+    m2["BasicProperties"]
+    m3["SaturationTransfer"]
+    m4["SubgroupInclusion"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[DivisorClasses.AutomorphismsPreserveDegree](../../FinitenessOfRationalPoints/DivisorClasses/AutomorphismsPreserveDegree.lean) · [FrobeniusOnPicard.DegreeZeroClasses](DegreeZeroClasses.lean) · [Curves.BasicProperties](../../CurvesGoodReduction/Curves/BasicProperties.lean) · [WeilGroupCommutator.SaturationTransfer](../../GaloisRepresentations/WeilGroupCommutator/SaturationTransfer.lean) · [FrobeniusOnPicard.SubgroupInclusion](SubgroupInclusion.lean)
 
 ## Files here
 
@@ -60,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EllipticCurves | 1 | [FrobeniusOnPicard/ResidueAutomorphism](ResidueAutomorphism.lean) → [GaloisEquivariance/Part01](../../EllipticCurves/GaloisEquivariance/Part01.lean) |
 | PicardFrobeniusEigenpart | 1 | [FrobeniusOnPicard/Main](Main.lean) → [PicardFrobeniusEigenpart/CompositeAutomorphism](../PicardFrobeniusEigenpart/CompositeAutomorphism.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [ExactProducts/Ba
 
 [Tame/Main](Main.lean) → [Basic/Main](../Basic/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L71) at line 71
+## Statement of `near_mono`
 
-~~~lean
-theorem Family.Tame.defect_piece_le (tame : X.Tame) (s : Bool) (pos : 0 < mass (X.ray w) s) :
-~~~
+In this directory, [Tame.IntegralFormulaLimits](IntegralFormulaLimits.lean#L63) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HadamardBound.lean](HadamardBound.lean#L56) at line 56
+- $\lbrace C \thinspace C^{\prime} : \mathbb{R} \rbrace$
 
-~~~lean
-theorem Family.Tame.defect_piece_le_of_subset (tame : X.Tame) (s : Bool) :
-~~~
+- $\lbrace r \thinspace r^{\prime} : \iota \to \mathbb{R} \rbrace$
+
+- $( \mathsf{hC} : C \le C^{\prime} )$
+
+- $( \mathsf{hr} : \forall i , r \thinspace i \le r^{\prime} \thinspace i )$
+
+The conclusion is
+
+$$
+\mathsf{Near} \thinspace L \thinspace C \thinspace r \subseteq \mathsf{Near} \thinspace L \thinspace C^{\prime} \thinspace r^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem near_mono
+    {C C' : ℝ}
+    {r r' : ι → ℝ}
+    (hC : C ≤ C')
+    (hr : ∀ i, r i ≤ r' i) :
+    Near L C r ⊆ Near L C' r'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["IntegralFormulaLimits"]
+    m2["BoundedLatticeFamilies"]
+    m3["BoundedRays"]
+    m4["LogVolumes"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Tame.Defs](Defs.lean) · [Tame.IntegralFormulaLimits](IntegralFormulaLimits.lean) · [Tame.BoundedLatticeFamilies](BoundedLatticeFamilies.lean) · [Tame.BoundedRays](BoundedRays.lean) · [Tame.LogVolumes](LogVolumes.lean)
 
 ## Files here
 
@@ -66,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Basic | 1 | [Tame/Main](Main.lean) → [Basic/Main](../Basic/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

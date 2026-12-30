@@ -16,17 +16,47 @@ One exit from this directory is [ContinuousPoints](ContinuousPoints.lean), impor
 
 [SharpPoints/ContinuousPoints](ContinuousPoints.lean) → [Isotropic/DiagonalSequence](../Isotropic/DiagonalSequence.lean) → … 3 modules … → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [ContinuousPoints.lean](ContinuousPoints.lean#L151) at line 151
+## Statement of `tr_const`
 
-~~~lean
-theorem continuous_of_neutral (m : Λ.K (P line)) (n : Neutral (P line)) : Λ.Continuous P :=
-~~~
+In this directory, [SharpPoints.LimitField](LimitField.lean#L148) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Subrepresentation.lean](Subrepresentation.lean#L49) at line 49
+- $( z )$
 
-~~~lean
-theorem Sharp.exists_limit (s : h.Sharp P u) :
-~~~
+The conclusion is
+
+$$
+\Lambda . C \thinspace Y \to \Lambda . \mathsf{tr} \thinspace z \thinspace Y = Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tr_const
+    (z) :
+    Λ.C Y → Λ.tr z Y = Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TermwiseAction"]
+    m1["LimitField"]
+    m2["Defs"]
+    m3["Sections"]
+    m4["UltrafilterField"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[SharpPoints.TermwiseAction](TermwiseAction.lean) · [SharpPoints.LimitField](LimitField.lean) · [ProfileCalculus.Defs](../ProfileCalculus/Defs.lean) · [SharpPoints.Sections](Sections.lean) · [Isotropic.UltrafilterField](../Isotropic/UltrafilterField.lean)
 
 ## Files here
 
@@ -75,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SquareVolumes | 5 | [SharpPoints/Subrepresentation](Subrepresentation.lean) → [SquareVolumes/Main](../SquareVolumes/Main.lean) |
 | Smearing | 3 | [SharpPoints/Subrepresentation](Subrepresentation.lean) → [Smearing/Main](../Smearing/Main.lean) |
 | Isotropic | 2 | [SharpPoints/ContinuousPoints](ContinuousPoints.lean) → [Isotropic/DiagonalSequence](../Isotropic/DiagonalSequence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

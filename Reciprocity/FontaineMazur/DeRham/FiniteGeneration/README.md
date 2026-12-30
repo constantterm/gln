@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [FontaineMazur/De
 
 [FiniteGeneration/Main](Main.lean) → [DeRham/Main](../Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L101) at line 101
+## Statement of `mem_reaching`
 
-~~~lean
-theorem exists_sizesLE (weights : Kummer.WeightsIn w ρ) :
-~~~
+In this directory, [FiniteGeneration.RiemannRochWindows](RiemannRochWindows.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RiemannRochWindows.lean](RiemannRochWindows.lean#L113) at line 113
+- $( \mathsf{hA} : 0 \lt A )$
 
-~~~lean
-theorem eventually_dist_truncate_le (k : ℕ) : ∀ᶠ R : ℝ in atTop, ∀ {Λ : DepthSpace} {G : Ground Λ} [Registers G]
-~~~
+- $\lbrace p : \mathbb{N} \rbrace$
+
+The conclusion is
+
+$$
+p \in \mathsf{reaching} \thinspace u \thinspace r \thinspace A \leftrightarrow p . \mathsf{Prime} \land \mathsf{log} \thinspace A - \mathsf{log} \thinspace p \in \mathsf{Ioc} \thinspace u \thinspace ( u + r )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_reaching
+    (hA : 0 < A)
+    {p : ℕ} :
+    p ∈ reaching u r A ↔ p.Prime ∧ log A - log p ∈ Ioc u (u + r)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Barycentres"]
+    m1["RiemannRochWindows"]
+    m2["Defs"]
+    m3["Registers.Main"]
+    m4["Cancellation.Main"]
+    m5["RanksToLocalTerms"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FiniteGeneration.Barycentres](Barycentres.lean) · [FiniteGeneration.RiemannRochWindows](RiemannRochWindows.lean) · [FiniteGeneration.Defs](Defs.lean) · [Registers.Main](../../Registers/Main.lean) · [Cancellation.Main](Cancellation/Main.lean) · [Bezout.RanksToLocalTerms](Bezout/RanksToLocalTerms.lean)
 
 ## Subdirectories
 
@@ -72,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [FiniteGeneration/Main](Main.lean) → [DeRham/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

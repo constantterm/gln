@@ -16,17 +16,51 @@ One exit from this directory is [Part03](Part03.lean), imported by [Assembly/Cus
 
 [DoubleCosetMass/Part03](Part03.lean) → [CuspFormsGLn/Part04](../../Assembly/CuspFormsGLn/Part04.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part03.lean](Part03.lean#L106) at line 106
+## Statement of `mem_iff_inv_mul_mul_mem`
 
-~~~lean
-theorem level_change_holds : DoubleCosetMass.MassLevelChange := by
-~~~
+In this directory, [DoubleCosetMass.Stabilizers](Stabilizers.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part04.lean](Part04.lean#L56) at line 56
+- $\lbrace x : G \rbrace$
 
-~~~lean
-theorem orbit_decomposition_holds : DoubleCosetMass.MassOrbitDecomposition := by
-~~~
+- $( \mathsf{hx} : x \in \Gamma )$
+
+- $( a : G )$
+
+The conclusion is
+
+$$
+a \in \Gamma \leftrightarrow x^{-1} \cdot a \cdot x \in \Gamma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_iff_inv_mul_mul_mem
+    {x : G}
+    (hx : x ∈ Γ)
+    (a : G) :
+    a ∈ Γ ↔ x⁻¹ * a * x ∈ Γ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HoweMean"]
+    m1["Stabilizers"]
+    m2["Part01"]
+    m3["Part02"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[CuspFormsGLn.HoweMean](../../Statements/CuspFormsGLn/HoweMean.lean) · [DoubleCosetMass.Stabilizers](Stabilizers.lean) · [DoubleCosetMass.Part01](Part01.lean) · [CuspFormsGLn.Part02](../../Assembly/CuspFormsGLn/Part02.lean)
 
 ## Files here
 
@@ -62,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 8 | [DoubleCosetMass/Part03](Part03.lean) → [CuspFormsGLn/Part04](../../Assembly/CuspFormsGLn/Part04.lean) |
 | AutomorphicForms | 3 | [DoubleCosetMass/SubgroupDecomposition](SubgroupDecomposition.lean) → [Unfolding/Part02](../../AutomorphicForms/Unfolding/Part02.lean) |
 | LFunctions | 1 | [DoubleCosetMass/Part06](Part06.lean) → [GodementJacquet/Part02](../../LFunctions/GodementJacquet/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

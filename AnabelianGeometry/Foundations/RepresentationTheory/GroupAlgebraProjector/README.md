@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [RepresentationTh
 
 [GroupAlgebraProjector/Main](Main.lean) → [CommutatorSubmodule/RankOneCase](../CommutatorSubmodule/RankOneCase.lean) → … 22 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L38) at line 38
+## Statement of `monoidAlgebraMulRight_apply`
 
-~~~lean
-theorem K8_holds : K8 := by
-~~~
+In this directory, [GroupAlgebraProjector.Averaging](Averaging.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Existence.lean](Existence.lean#L12) at line 12
+- $( a : \mathsf{MonoidAlgebra} \thinspace W \thinspace G )$
 
-~~~lean
-theorem exists_monoidAlgebra_matrix_scaled_projector {W G : Type} [CommRing W] [IsDomain W] [IsDiscreteValuationRing W]
-~~~
+- $( v : \mathsf{Fin} \thinspace n \to \mathsf{MonoidAlgebra} \thinspace W \thinspace G )$
+
+- $( c : \mathsf{Fin} \thinspace n )$
+
+Here $\mathbf{N1}$ denotes `MonoidAlgebraMulRight`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace a \thinspace v \thinspace c = v \thinspace c \cdot a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem monoidAlgebraMulRight_apply
+    (a : MonoidAlgebra W G)
+    (v : Fin n → MonoidAlgebra W G)
+    (c : Fin n) :
+    MonoidAlgebraMulRight a v c = v c * a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Averaging"]
+    m1["Existence"]
+    m2["Main"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[GroupAlgebraProjector.Averaging](Averaging.lean) · [GroupAlgebraProjector.Existence](Existence.lean) · [GroupAlgebraProjector.Main](Main.lean)
 
 ## Files here
 
@@ -55,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | CommutatorSubmodule | 2 | [GroupAlgebraProjector/Main](Main.lean) → [CommutatorSubmodule/RankOneCase](../CommutatorSubmodule/RankOneCase.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

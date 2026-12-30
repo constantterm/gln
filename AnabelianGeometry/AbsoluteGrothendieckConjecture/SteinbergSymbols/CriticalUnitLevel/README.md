@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [PadicSection/Ind
 
 [CriticalUnitLevel/Main](Main.lean) → [Index/HilbertWild](../../../PadicSection/Index/HilbertWild.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L57) at line 57
+## Statement of `artinSchreierLift_one`
 
-~~~lean
-theorem filtrationPartBOfBase_holds : FiltrationPartBOfBase p := by
-~~~
+In this directory, [CriticalUnitLevel.ArtinSchreierMap](ArtinSchreierMap.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RootCount.lean](RootCount.lean#L45) at line 45
+- $( B : \mathsf{Base} \thinspace p \thinspace K \thinspace \rho \thinspace e \thinspace \zeta )$
 
-~~~lean
-theorem range_card (B : Base p K ρ e ζ) : Nat.card (residueToPowerClasses B).range ≤ p := by
-~~~
+Here $\mathbf{N1}$ denotes `artinSchreierLift`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p \thinspace \zeta \thinspace 1 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem artinSchreierLift_one
+    (B : Base p K ρ e ζ) :
+    artinSchreierLift p ζ 1 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NewtonRoot"]
+    m1["ArtinSchreierMap"]
+    m2["MemLp"]
+    m3["Additivity"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CriticalUnitLevel.NewtonRoot](NewtonRoot.lean) · [CriticalUnitLevel.ArtinSchreierMap](ArtinSchreierMap.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [CriticalUnitLevel.Additivity](Additivity.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PadicSection | 1 | [CriticalUnitLevel/Main](Main.lean) → [Index/HilbertWild](../../../PadicSection/Index/HilbertWild.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

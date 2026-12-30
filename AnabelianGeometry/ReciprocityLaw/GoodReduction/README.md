@@ -16,17 +16,55 @@ One exit from this directory is [Kummer](Kummer.lean), imported by [AnabelianGeo
 
 [GoodReduction/Kummer](Kummer.lean) → [ReciprocityLaw/ComplementsMain](../ComplementsMain.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Kummer.lean](Kummer.lean#L103) at line 103
+## Statement of `Represents.eq_zero_iff_fixed`
 
-~~~lean
-theorem kummer : Kummer := by
-~~~
+In this directory, [GoodReduction.Kummer](Kummer.lean#L72) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Composition.lean](Composition.lean#L33) at line 33
+- $\lbrace y : C . \Omega \rbrace$
 
-~~~lean
-theorem compatibleOfCurve_of (base : Step.BaseChange) (ramified : HomologyFinitelyRamified)
-~~~
+- $\lbrace x : \mathsf{To} \thinspace \kappa \thinspace F \rbrace$
+
+- $( \mathsf{hy} : \mathsf{Represents} \thinspace i \thinspace y \thinspace x )$
+
+The conclusion is
+
+$$
+x = 0 \leftrightarrow \forall s \in C . \mathsf{geometric} , s \thinspace y = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Represents.eq_zero_iff_fixed
+    {y : C.Ω}
+    {x : To κ F}
+    (hy : Represents i y x) :
+    x = 0 ↔ ∀ s ∈ C.geometric, s y = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KummerDivisors"]
+    m1["Kummer"]
+    m2["KummerInertia"]
+    m3["KummerLimit"]
+    m4["Main"]
+    m5["ComplementsMain"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GoodReduction.KummerDivisors](KummerDivisors.lean) · [GoodReduction.Kummer](Kummer.lean) · [GoodReduction.KummerInertia](KummerInertia.lean) · [GoodReduction.KummerLimit](KummerLimit.lean) · [GoodReduction.Main](Main.lean) · [ReciprocityLaw.ComplementsMain](../ComplementsMain.lean)
 
 ## Files here
 
@@ -75,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProPReciprocityLaw | 3 | [GoodReduction/KummerField](KummerField.lean) → [Motives/LevelCurves](../../ProPReciprocityLaw/Motives/LevelCurves.lean) |
 | Prym | 3 | [GoodReduction/Main](Main.lean) → [Prym/Main](../Prym/Main.lean) |
 | UnrestrictedRamification | 3 | [GoodReduction/Composition](Composition.lean) → [UnrestrictedRamification/LocalCurveDeterminants](../UnrestrictedRamification/LocalCurveDeterminants.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

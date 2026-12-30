@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [Selmer/WildDeter
 
 [ModPCharacterExtension/Main](Main.lean) → [WildDeterminant/ModPExtension](../WildDeterminant/ModPExtension.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L21) at line 21
+## Statement of `wild_mem`
 
-~~~lean
-theorem ext_modp' {D : Setting p} {S : D.K.Lev} (hS : S.L1) (hd : S.IsDeep)
-~~~
+In this directory, [ModPCharacterExtension.WildPlaces](WildPlaces.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WildPlaces.lean](WildPlaces.lean#L19) at line 19
+- $\lbrace E : \mathsf{ImagQuad} \thinspace p \rbrace$
 
-~~~lean
-theorem wild_not_deep {E : ImagQuad p} {F : Fld E} (v : WildPrime F) : ¬ v.1.place.IsDeep F.G :=
-~~~
+- $\lbrace F : \mathsf{Fld} \thinspace E \rbrace$
+
+- $( S : F . \mathsf{Lev} )$
+
+- $( v : \mathsf{WildPrime} \thinspace F )$
+
+The conclusion is
+
+$$
+v . 1 \in S . \mathsf{primes}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wild_mem
+    {E : ImagQuad p}
+    {F : Fld E}
+    (S : F.Lev)
+    (v : WildPrime F) :
+    v.1 ∈ S.primes
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FullLevel"]
+    m1["WildPlaces"]
+    m2["Defs"]
+    m3["Character"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Units.FullLevel](../../../AllFields/BaseChange/Units/FullLevel.lean) · [ModPCharacterExtension.WildPlaces](WildPlaces.lean) · [VersalDeformation.Defs](../../RankInduction/VersalDeformation/Defs.lean) · [Descent.Character](../../../AllFields/EveryField/MainConjecture/Descent/Character.lean) · [ModPCharacterExtension.Main](Main.lean)
 
 ## Files here
 
@@ -54,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | WildDeterminant | 1 | [ModPCharacterExtension/Main](Main.lean) → [WildDeterminant/ModPExtension](../WildDeterminant/ModPExtension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

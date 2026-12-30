@@ -16,17 +16,50 @@ One exit from this directory is [Determinant](Determinant.lean), imported by [Fo
 
 [Torsion/Determinant](Determinant.lean) → [Places/Torsion](../Torsion.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Determinant.lean](Determinant.lean#L65) at line 65
+## Statement of `map_window_le_window`
 
-~~~lean
-theorem rel_o_det {p : Matrix ι ι ℤ} (hp : p.det ≠ 0) :
-~~~
+In this directory, [Torsion.Shifts](Shifts.lean#L70) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Shifts.lean](Shifts.lean#L148) at line 148
+- $( t : \mathsf{Matrix} \thinspace \kappa \thinspace \iota \thinspace \mathbb{Z} )$
 
-~~~lean
-theorem rel_piPow_map_add (t : Matrix κ ι ℤ) {X : T.toPP.Sub ι} (hX : T.Pure X) (hK : T.Pure (X ⊓ comap t ⊥))
-~~~
+- $( \varphi : \mathbb{R} )$
+
+The conclusion is
+
+$$
+( \mathsf{win} \thinspace T \thinspace \varphi \thinspace \iota ) . \mathsf{map} \thinspace t \le \mathsf{win} \thinspace T \thinspace \varphi \thinspace \kappa
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem map_window_le_window
+    (t : Matrix κ ι ℤ)
+    (φ : ℝ) :
+    (win T φ ι).map t ≤ win T φ κ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClosedSubobjects"]
+    m1["Shifts"]
+    m2["RelativeLength"]
+    m3["Determinant"]
+    m4["LocalIndices"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Places.ClosedSubobjects](../ClosedSubobjects.lean) · [Torsion.Shifts](Shifts.lean) · [DefinableSubmodules.RelativeLength](../../Preliminaries/DefinableSubmodules/RelativeLength.lean) · [Torsion.Determinant](Determinant.lean) · [Contact.LocalIndices](../FiberBounds/Contact/LocalIndices.lean)
 
 ## Files here
 
@@ -56,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelianVarieties | 1 | [Torsion/Determinant](Determinant.lean) → [JetGap/FiniteLengthIntervals](../../../../AbelianVarieties/PadicPeriodBound/JetGap/FiniteLengthIntervals.lean) |
 | FiberBounds | 1 | [Torsion/Shifts](Shifts.lean) → [Contact/LocalIndices](../FiberBounds/Contact/LocalIndices.lean) |
 | Torsion.lean | 1 | [Torsion/Determinant](Determinant.lean) → [Places/Torsion](../Torsion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

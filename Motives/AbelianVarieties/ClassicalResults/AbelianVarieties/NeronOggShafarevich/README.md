@@ -16,17 +16,47 @@ One exit from this directory is [AmpleLineBundle](AmpleLineBundle.lean), importe
 
 [NeronOggShafarevich/AmpleLineBundle](AmpleLineBundle.lean) → [AbelianVarieties/Projectivity](../../../../../Results/AllFields/AbelianVarieties/Projectivity.lean) → [AbelianVarieties/Main](../../../../../Results/AllFields/AbelianVarieties/Main.lean) → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AmpleLineBundle.lean](AmpleLineBundle.lean#L58) at line 58
+## Statement of `denominator`
 
-~~~lean
-theorem ample : LAmple := by
-~~~
+In this directory, [NeronOggShafarevich.RationalSections](RationalSections.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AmplenessSpecialisation.lean](AmplenessSpecialisation.lean#L61) at line 61
+- $( k : D . K^{\prime} )$
 
-~~~lean
-theorem special : LSpecial := by
-~~~
+The conclusion is
+
+$$
+\exists ( r : R ) \thinspace ( x : D . R^{\prime} ) , r \ne 0 \land \mathsf{algebraMap} \thinspace R \thinspace D . K^{\prime} \thinspace r \cdot k = \mathsf{algebraMap} \thinspace D . R^{\prime} \thinspace D . K^{\prime} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem denominator
+    (k : D.K') :
+    ∃ (r : R) (x : D.R'), r ≠ 0 ∧ algebraMap R D.K' r * k = algebraMap D.R' D.K' x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StepStatements"]
+    m1["RationalSections"]
+    m2["MorphismFromSections"]
+    m3["FrameOfLinearCombination"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[NeronOggShafarevich.StepStatements](StepStatements.lean) · [NeronOggShafarevich.RationalSections](RationalSections.lean) · [ProjectiveEmbeddings.MorphismFromSections](../../../../../AlgebraicGeometry/CurvesAndAbelianSchemes/Theorems/Schemes/ProjectiveEmbeddings/MorphismFromSections.lean) · [Frames.FrameOfLinearCombination](../../../../../AlgebraicGeometry/CurvesAndAbelianSchemes/Theorems/Schemes/Frames/FrameOfLinearCombination.lean) · [NeronOggShafarevich.Main](Main.lean)
 
 ## Files here
 
@@ -75,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Results | 6 | [NeronOggShafarevich/AmpleLineBundle](AmpleLineBundle.lean) → [AbelianVarieties/Projectivity](../../../../../Results/AllFields/AbelianVarieties/Projectivity.lean) |
 | AnabelianGeometry | 4 | [NeronOggShafarevich/DivisionField](DivisionField.lean) → [Jacobians/NeronOggShafarevich](../../../../../AnabelianGeometry/SectionConjecture/Jacobians/NeronOggShafarevich.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

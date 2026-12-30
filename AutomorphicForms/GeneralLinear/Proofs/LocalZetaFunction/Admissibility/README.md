@@ -16,17 +16,49 @@ One exit from this directory is [TranslateSums](TranslateSums.lean), imported by
 
 [Admissibility/TranslateSums](TranslateSums.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TranslateSums.lean](TranslateSums.lean#L15) at line 15
+## Statement of `scalar_det_GL1`
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → GodementJacquet.St_ht → NumberFieldPlaces.St_q1 → GodementJacquet.AdicCompletionProperMeasure → GodementJacquet.St_lcF2 → GodementJacquet.S…
-~~~
+In this directory, [Admissibility.UnramifiedCharacter](UnramifiedCharacter.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SatakeOfTranslates.lean](SatakeOfTranslates.lean#L17) at line 17
+- $( y : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace 1 ) \thinspace R )$
 
-~~~lean
-theorem satake_localMeasureAction (hcmp : AdelicAnalysis.St_cmp) (v u : Pl k) (huv : u ≠ v) (m : GL (Fin n) (v.adicCompletion k) →₀ ℂ) (Φ : G k n → ℂ) (a : Multiset ℂ) (ha : Sat u Φ a) : Sat u (aJ v m Φ…
-~~~
+Here $\mathbf{N1}$ denotes `blockScalarDiagonal`, $\mathbf{N2}$ denotes `GeneralLinearGroup`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace 1 \thinspace ( \mathbf{N2} . \mathsf{det} \thinspace y ) = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem scalar_det_GL1
+    (y : GL (Fin 1) R) :
+    blockScalarDiagonal 1 (GeneralLinearGroup.det y) = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RankOne"]
+    m1["UnramifiedCharacter"]
+    m2["AutomorphicModels"]
+    m3["ProductDichotomy"]
+    m4["Twists"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Admissibility.RankOne](RankOne.lean) · [Admissibility.UnramifiedCharacter](UnramifiedCharacter.lean) · [LocalZetaFunction.AutomorphicModels](../../../LocalZetaFunction/AutomorphicModels.lean) · [TestFunctions.ProductDichotomy](../../GammaMultiplicativity/TestFunctions/ProductDichotomy.lean) · [Admissibility.Twists](Twists.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanConverse | 1 | [Admissibility/TranslateFactorisation](TranslateFactorisation.lean) → [CuspidalSubspaces/ClassTranslates](../../ArchimedeanConverse/CuspidalSubspaces/ClassTranslates.lean) |
 | Characters | 1 | [Admissibility/Twists](Twists.lean) → [Characters/UnramifiedClassNumber](../Characters/UnramifiedClassNumber.lean) |
 | EveryPlace | 1 | [Admissibility/TranslateSums](TranslateSums.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

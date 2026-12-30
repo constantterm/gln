@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [InfiniteGeometri
 
 [RootOrbits/Main](Main.lean) → [AffineAction/Main](../../Main.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L39) at line 39
+## Statement of `isInverseRootOnFloors_iff`
 
-~~~lean
-theorem rootOrbitsPermuted_of_rootTower (fr : AffineActionFrame) (ro : RootsMapOntoRoots) (tx : RootTowerProperties) (r2 : R2) : RootOrbitsPermuted := rootOrbit_join fr tx (finiteRootOrbits_of_rootTower…
-~~~
+In this directory, [RootOrbits.Surjectivity](Surjectivity.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Powers.lean](Powers.lean#L17) at line 17
+- $\lbrace a : Y . Q \rbrace$
 
-~~~lean
-theorem rootsMovedToRoots_of_rootTower (tx : RootTowerProperties) : RootsMovedToRoots := by
-~~~
+Here $\mathbf{N1}$ denotes `isInverseRootOnFloors`, $\mathbf{N2}$ denotes `inverseRootsOnFloor`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace X \thinspace O \thinspace t \thinspace u \thinspace a \leftrightarrow \forall i , a \in \mathbf{N2} \thinspace X \thinspace O \thinspace t \thinspace u \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isInverseRootOnFloors_iff
+    {a : Y.Q} :
+    isInverseRootOnFloors X O t u a ↔ ∀ i, a ∈ inverseRootsOnFloor X O t u i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClosedImage"]
+    m1["Surjectivity"]
+    m2["InverseRoots"]
+    m3["OrbitBound"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[RootOrbits.ClosedImage](ClosedImage.lean) · [RootOrbits.Surjectivity](Surjectivity.lean) · [RootOrbits.InverseRoots](InverseRoots.lean) · [RootOrbits.OrbitBound](OrbitBound.lean)
 
 ## Files here
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 1 | [RootOrbits/Main](Main.lean) → [AffineAction/Main](../../Main.lean) |
 | Preliminaries.lean | 1 | [RootOrbits/Powers](Powers.lean) → [AffineAction/Preliminaries](../../Preliminaries.lean) |
 | Tower | 1 | [RootOrbits/CommutingKernels](CommutingKernels.lean) → [Tower/Equivariance](../Tower/Equivariance.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

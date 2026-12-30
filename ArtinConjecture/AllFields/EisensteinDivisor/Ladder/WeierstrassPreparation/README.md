@@ -16,17 +16,52 @@ One exit from this directory is [MassesAsIntegrals](MassesAsIntegrals.lean), imp
 
 [WeierstrassPreparation/MassesAsIntegrals](MassesAsIntegrals.lean) → [Ladder/WeierstrassPolynomials](../WeierstrassPolynomials.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [MassesAsIntegrals.lean](MassesAsIntegrals.lean#L88) at line 88
+## Statement of `series_div`
 
-~~~lean
-theorem agree_of [IsLocalRing R] [IsAddTorsionFree R] (hc : AxisBy T γ c) (hx : S.Over 𝔰 x)
-~~~
+In this directory, [WeierstrassPreparation.LocalizationCompletion](LocalizationCompletion.lean#L62) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Polynomial.lean](Polynomial.lean#L182) at line 182
+- $( h : f . \mathbf{N1} \thinspace I )$
 
-~~~lean
-lemma w_deg {Ξ : S.BoundedMeasures 𝔰} (hΞ : Reduces Ξ) (o : S.Over 𝔰 y.fst) : (θ.weier c y).natDegree = (Ξ.weier c y).natDegree := by
-~~~
+- $( s : \mathsf{PowerSeries} \thinspace B )$
+
+Here $\mathbf{N1}$ denotes `IsDistinguishedAt`.
+
+The conclusion is
+
+$$
+\exists ( P : B [ X ] ) \thinspace ( q : \mathsf{PowerSeries} \thinspace B ) , P + q \cdot f = s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma series_div
+    (h : f.IsDistinguishedAt I)
+    (s : PowerSeries B) :
+    ∃ (P : B[X]) (q : PowerSeries B), P + q * f = s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NaturalFunctions"]
+    m1["LocalizationCompletion"]
+    m2["Polynomial"]
+    m3["Invariance"]
+    m4["WeierstrassDivision"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[CharacterSpaces.NaturalFunctions](../../../CharacterSpaces/NaturalFunctions.lean) · [WeierstrassPreparation.LocalizationCompletion](LocalizationCompletion.lean) · [WeierstrassPreparation.Polynomial](Polynomial.lean) · [InitialPoints.Invariance](../../../PatchedComplexes/InitialPoints/Invariance.lean) · [MeasureSequences.WeierstrassDivision](../../../PatchedComplexes/MeasureSequences/WeierstrassDivision.lean)
 
 ## Files here
 
@@ -57,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PatchedComplexes | 2 | [WeierstrassPreparation/Polynomial](Polynomial.lean) → [MeasureSequences/WeierstrassDivision](../../../PatchedComplexes/MeasureSequences/WeierstrassDivision.lean) |
 | TriplePole | 1 | [WeierstrassPreparation/MassesAsIntegrals](MassesAsIntegrals.lean) → [TriplePole/Main](../TriplePole/Main.lean) |
 | WeierstrassPolynomials.lean | 1 | [WeierstrassPreparation/MassesAsIntegrals](MassesAsIntegrals.lean) → [Ladder/WeierstrassPolynomials](../WeierstrassPolynomials.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

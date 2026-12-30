@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [HybridCorrelatio
 
 [BlindFields/Main](Main.lean) → [EigenvalueCorrelation/Correlation](../Correlation.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L43) at line 43
+## Statement of `Typical.pull`
 
-~~~lean
-theorem exists_projection [Projections] {K F : Ground} (e : K.Hom F) {D} (t : IsTrue D) : ∃ E, IsTrue E ∧ ∀ V, ⟪e.prim V, D⟫ = ⟪V, E⟫ := by
-~~~
+In this directory, [BlindFields.TypicalPoints](TypicalPoints.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Flags.lean](Flags.lean#L67) at line 67
+- $( h : \mathsf{Typical} \thinspace p )$
 
-~~~lean
-theorem exists_all {Q : Residue (j.comp e)} (h : Dense {Y | Averaged e.emb (Q.far.emb.comp j.emb) (Q.near.emb Y)}) : ∃ Q' : Residue (j.comp e), IsLimit Q' ∧
-~~~
+- $( g : M . \mathsf{Hom} \thinspace M )$
+
+- $( c : e . \mathsf{comp} \thinspace K . \mathsf{id} = g . \mathsf{comp} \thinspace e )$
+
+The conclusion is
+
+$$
+\mathsf{Typical} \thinspace ( \mathsf{pull} \thinspace p \thinspace g \thinspace c )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Typical.pull
+    (h : Typical p)
+    (g : M.Hom M)
+    (c : e.comp K.id = g.comp e) :
+    Typical (pull p g c)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["TypicalPoints"]
+    m2["Main"]
+    m3["TypicalStates"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[BlindFields.Defs](Defs.lean) · [BlindFields.TypicalPoints](TypicalPoints.lean) · [Blinding.Main](../../../Algebraicity/Blinding/Main.lean) · [BlindFields.TypicalStates](TypicalStates.lean)
 
 ## Files here
 
@@ -60,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Correlation.lean | 1 | [BlindFields/Main](Main.lean) → [EigenvalueCorrelation/Correlation](../Correlation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AllRanks/MirrorA
 
 [ResidueFields/Main](Main.lean) → [MirrorAutomorphism/ResiduePrimeFieldModels](../../MirrorAutomorphism/ResiduePrimeFieldModels.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L115) at line 115
+## Statement of `redLoss_nonneg`
 
-~~~lean
-theorem exists_levels {T : Set Site} (c : T.Countable) : ∃ Λ : Levels W, Disjoint T Λ.sites ∧ ∀ (p) (𝕜 : Residue W p), ∃ Λ' : 𝕜.ordinary.Levels,
-~~~
+In this directory, [ResidueFields.Count](Count.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Count.lean](Count.lean#L55) at line 55
+- $( o : \mathsf{PosDiv} \thinspace V )$
 
-~~~lean
-theorem exists_value_lt [HasCopies L] {J : Type} [Fintype J] (t : J → RankTest k B Λ) (j : SitedFieldEmbedding k L) {T : J → ℕ → B → Λ → L.Sub Unit} {d : J → ℝ} (z : 0 < θ)
-~~~
+The conclusion is
+
+$$
+0 \le t . \mathsf{redLoss} \thinspace j \thinspace T \thinspace V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem redLoss_nonneg
+    (o : PosDiv V) :
+    0 ≤ t.redLoss j T V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["Count"]
+    m2["ErrorTermRules"]
+    m3["FrameComparison"]
+    m4["CrossingLift"]
+    m5["CountPreservation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ResidueFields.Main](Main.lean) · [ResidueFields.Count](Count.lean) · [AmbientModel.ErrorTermRules](../ErrorTermRules.lean) · [ShtukaField.FrameComparison](../../ShtukaField/FrameComparison.lean) · [MirrorAutomorphism.CrossingLift](../../MirrorAutomorphism/CrossingLift.lean) · [MirrorAutomorphism.CountPreservation](../../MirrorAutomorphism/CountPreservation.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FormsAsCovers | 1 | [ResidueFields/Defs](Defs.lean) → [GaussPoints/Schwarz](../../../FormsAsCovers/ShtukaSquare/GaussPoints/Schwarz.lean) |
 | Growth | 1 | [ResidueFields/Main](Main.lean) → [Growth/RegularReduction](../../Growth/RegularReduction.lean) |
 | Heights | 1 | [ResidueFields/Main](Main.lean) → [Pencil/ResidueField](../../Heights/Pencil/ResidueField.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

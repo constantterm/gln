@@ -16,17 +16,51 @@ One exit from this directory is [CoverIsomorphism](CoverIsomorphism.lean), impor
 
 [Tower/CoverIsomorphism](CoverIsomorphism.lean) → [LocalDuality/CauchyBinet](../../Zeta/FlippedTypes/LocalDuality/CauchyBinet.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CoverIsomorphism.lean](CoverIsomorphism.lean#L138) at line 138
+## Statement of `sharp_surj`
 
-~~~lean
-theorem nonempty_iso [NeZero j] {G S : Cover p K (Fin j)} {r b} (hG : G.IsInd f r b) (hS : S.IsStd U) : Nonempty (G.Iso S) := by
-~~~
+In this directory, [Tower.Tilt](Tilt.lean#L87) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StandardCovers.lean](StandardCovers.lean#L137) at line 137
+- $( u : \mathbb{C} \mathbf{N1} [ p ] )$
 
-~~~lean
-theorem exists_std (U : Unif p K) (h0 : j ≠ 0) (h : j < Module.finrank ℚ_[p] K) : ∃ G : Cover p K (Fin j), G.IsStd U ∧ Homog G :=
-~~~
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\exists x , \mathsf{sharp} \thinspace x = u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sharp_surj
+    (u : ℂ_[p]) :
+    ∃ x, sharp x = u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Boundary.Tilt"]
+    m1["Tower.Tilt"]
+    m2["CompleteDiscrete<br/>ValuationRing"]
+    m3["Logarithm"]
+    m4["TiltedDisc"]
+    m5["DworkCongruence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Boundary.Tilt](../../../PadicPeriods/Boundary/Tilt.lean) · [Tower.Tilt](Tilt.lean) · [LocalFields.CompleteDiscreteValuationRing](../LocalFields/CompleteDiscreteValuationRing.lean) · [HondaFormalModule.Logarithm](../../../PadicPeriods/HondaFormalModule/Logarithm.lean) · [Tower.TiltedDisc](TiltedDisc.lean) · [EllipticFunctions.DworkCongruence](../../../LinearMethod/ZetaOperator/EllipticFunctions/DworkCongruence.lean)
 
 ## Files here
 
@@ -71,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Zeta | 2 | [Tower/CoverIsomorphism](CoverIsomorphism.lean) → [LocalDuality/CauchyBinet](../../Zeta/FlippedTypes/LocalDuality/CauchyBinet.lean) |
 | FourierTransform | 1 | [Tower/PointEstimates](PointEstimates.lean) → [FourierTransform/NormalisedPairing](../FourierTransform/NormalisedPairing.lean) |
 | LubinTate | 1 | [Tower/Curve](Curve.lean) → [LubinTate/Coordinate](../LubinTate/Coordinate.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

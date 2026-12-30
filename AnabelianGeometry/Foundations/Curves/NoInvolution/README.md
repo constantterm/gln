@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Implica
 
 [NoInvolution/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L15) at line 15
+## Statement of `value_algebraMap_eq`
 
-~~~lean
-theorem curveModelSecondProperty_of (hNI : NIc) (hBI : TateMapOnPicard) (hB2 : B2) (hB3 : B3') (hKta : Kta) (hKtb : Ktb)
-~~~
+In this directory, [NoInvolution.ConjugateValue](ConjugateValue.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CorrespondingPointField.lean](CorrespondingPointField.lean#L27) at line 27
+$$
+( V : C . \mathsf{CurvePlace}_{2} )
+$$
 
-~~~lean
-theorem invCore (hCf : CurveWithFormSecondClause) (hGn : PlaceDivisorTowerClause) (hGv : GenericValuesStatement) (hExt : FieldMapExtensionStatement.Ext) (hA : GenericPartnerFieldEq) :
-~~~
+- $( a : \Omega )$
+
+The conclusion is
+
+$$
+C . \mathsf{vl} \thinspace V \thinspace ( \mathsf{algebraMap} \thinspace \Omega \thinspace C . F \thinspace a ) = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem value_algebraMap_eq
+    (V : C.CurvePlace₂)
+    (a : Ω) :
+    C.vl V (algebraMap Ω C.F a) = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Involution"]
+    m1["ConjugateValue"]
+    m2["FunctionField<br/>Automorphism"]
+    m3["ResidueFieldPBasis"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[NoInvolution.Involution](Involution.lean) · [NoInvolution.ConjugateValue](ConjugateValue.lean) · [NoInvolution.FunctionFieldAutomorphism](FunctionFieldAutomorphism.lean) · [GenericPointPairs.ResidueFieldPBasis](../GenericPointPairs/ResidueFieldPBasis.lean)
 
 ## Files here
 
@@ -78,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GenericPointPairs | 5 | [NoInvolution/CorrespondingPointField](CorrespondingPointField.lean) → [GenericPointPairs/ResidueFieldEquality](../GenericPointPairs/ResidueFieldEquality.lean) |
 | Assembly | 1 | [NoInvolution/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

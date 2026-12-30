@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [ShtukaSquare/Thi
 
 [SpreadLaw/Main](Main.lean) → [ThickPoint/Main](../Main.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L122) at line 122
+## Statement of `box_pos`
 
-~~~lean
-theorem exists_isSpread (two : 2 ≤ frank n) (𝓖 : Setting L n) {β : Set (Diagonal.Label n)} (cell : β ∈ 𝓝 1) : ∃ μ : Law L n, μ.Within β ∧ μ.IsSpread 𝓖 := by
-~~~
+In this directory, [SpreadLaw.LimitLaw](LimitLaw.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InnerLimit.lean](InnerLimit.lean#L96) at line 96
+- $( S : \mathsf{Gauss} . \mathsf{Stage} \thinspace ( \mathsf{matrices} \thinspace L ) \thinspace n \thinspace \sigma \thinspace \beta \thinspace \gamma \thinspace C \thinspace R )$
 
-~~~lean
-theorem exists_inner (card : Fintype.card σ + 1 = frank n) (m : γ ∈ linearGL n) {x} {P : Datum L n → Prop} (h : ∃ᶠ b in batchFilter L σ β γ C R, ∃ ω, PairMeetsCondition b x ω ∧ P (pair b ω)) :
-~~~
+The conclusion is
+
+$$
+0 \lt S . B \land 0 \lt S . M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem box_pos
+    (S : Gauss.Stage (matrices L) n σ β γ C R) :
+    0 < S.B ∧ 0 < S.M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PairLimits"]
+    m1["LimitLaw"]
+    m2["Main"]
+    m3["FreeBox"]
+    m4["PairValues"]
+    m5["ThinWords"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[SpreadLaw.PairLimits](PairLimits.lean) · [SpreadLaw.LimitLaw](LimitLaw.lean) · [Lines.Main](../Lines/Main.lean) · [SpreadLaw.FreeBox](FreeBox.lean) · [SpreadLaw.PairValues](PairValues.lean) · [SpreadLaw.ThinWords](ThinWords.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [SpreadLaw/Main](Main.lean) → [ThickPoint/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

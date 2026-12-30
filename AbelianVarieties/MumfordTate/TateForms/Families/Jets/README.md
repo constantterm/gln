@@ -16,17 +16,50 @@ One exit from this directory is [SimpleRootEquation](SimpleRootEquation.lean), i
 
 [Jets/SimpleRootEquation](SimpleRootEquation.lean) → [TruncatedSections/CompletionOfField](../../Heights/TruncatedSections/CompletionOfField.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SimpleRootEquation.lean](SimpleRootEquation.lean#L157) at line 157
+## Statement of `exists_jetGrowth_taylorSeries`
 
-~~~lean
-theorem a_eq (h : Std Φ K l) : ∃ A : Polynomial (MvPolynomial (Fin n) K), ∀ τ : Φ.T, A.eval₂ (MvPolynomial.aeval (Φ.y τ)).toRingHom (Φ.a τ) = 0 ∧
-~~~
+In this directory, [Jets.PeriodGrowth](PeriodGrowth.lean#L157) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Norm.lean](Norm.lean#L207) at line 207
+- $( F : ( \mathsf{Fin} \thinspace n \to \mathbb{C} ) \to \mathbb{C} )$
 
-~~~lean
-theorem exists_mul_eq_nonvanishing_polynomial (h : Std Φ K l) (X : Tow Φ K N) (z : Φ.T) (hz : Φ.fld z ≤ K) (f₀ : X.S) (H : ∀ φ, LiesOverAndFixes X z φ → φ f₀ ≠ 0) :
-~~~
+- $( \mathsf{hF} : \mathsf{AnalyticAt} \thinspace \mathbb{C} \thinspace F \thinspace 0 )$
+
+The conclusion is
+
+$$
+\exists H : \mathbb{R} , 1 \le H \land \forall W , \mathsf{JGr} \thinspace H \thinspace W \thinspace ( \mathsf{tc} \thinspace F )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_jetGrowth_taylorSeries
+    (F : (Fin n → ℂ) → ℂ)
+    (hF : AnalyticAt ℂ F 0) :
+    ∃ H : ℝ, 1 ≤ H ∧ ∀ W, JGr H W (tc F)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["PeriodGrowth"]
+    m2["Translation"]
+    m3["JetsOnBranches"]
+    m4["FrameSizes"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Jets.Defs](Defs.lean) · [Jets.PeriodGrowth](PeriodGrowth.lean) · [ThetaQuotients.Translation](../../AbelianVarieties/ThetaQuotients/Translation.lean) · [Jets.JetsOnBranches](../../../../PadicPeriodBound/TranscendenceDegreeOne/Analysis/Jets/JetsOnBranches.lean) · [Carriers.FrameSizes](../../../../PadicPeriodBound/TranscendenceDegreeOne/Analysis/Carriers/FrameSizes.lean)
 
 ## Files here
 
@@ -67,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PadicPeriodBound | 12 | [Jets/AlgebraicIntegerSize](AlgebraicIntegerSize.lean) → [Jets/JetsOnBranches](../../../../PadicPeriodBound/TranscendenceDegreeOne/Analysis/Jets/JetsOnBranches.lean) |
 | Heights | 1 | [Jets/SimpleRootEquation](SimpleRootEquation.lean) → [TruncatedSections/CompletionOfField](../../Heights/TruncatedSections/CompletionOfField.lean) |
 | LocalFields | 1 | [Jets/Norm](Norm.lean) → [PadicPoints/BranchHomomorphisms](../../LocalFields/PadicPoints/BranchHomomorphisms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

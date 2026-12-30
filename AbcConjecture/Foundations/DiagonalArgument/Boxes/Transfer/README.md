@@ -16,17 +16,48 @@ One exit from this directory is [Assembly](Assembly.lean), imported by [Diagonal
 
 [Transfer/Assembly](Assembly.lean) → [Boxes/Transfer](../Transfer.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Assembly.lean](Assembly.lean#L151) at line 151
+## Statement of `exists_org_eq_of_ty_false`
 
-~~~lean
-theorem lc_cut (γ0 : 0 ≤ γ) (α : J × ((Bool × Bool) ⊕ S) → F) :
-~~~
+In this directory, [Transfer.GreedyMatching](GreedyMatching.lean#L90) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PermutationCut.lean](PermutationCut.lean#L132) at line 132
+- $\lbrace x \rbrace$
 
-~~~lean
-theorem perm_cut (hk : card J ≤ 2 ^ k) (γ0 : 0 ≤ γ) (h : Host D i p γ A) (hc : EncodesPermutation c π)
-~~~
+- $( h : \mathsf{ty} \thinspace c \thinspace x \thinspace \mathsf{false} )$
+
+The conclusion is
+
+$$
+\exists y , \mathsf{hs} \thinspace g \thinspace D \thinspace c \thinspace y \land \mathsf{org} \thinspace g \thinspace D \thinspace c \thinspace y = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma exists_org_eq_of_ty_false
+    {x}
+    (h : ty c x false) :
+    ∃ y, hs g D c y ∧ org g D c y = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Involutions"]
+    m1["GreedyMatching"]
+    m2["Control"]
+    m3["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Transfer.Involutions](Involutions.lean) · [Transfer.GreedyMatching](GreedyMatching.lean) · [Transfer.Control](Control.lean) · [Transfer.Assembly](Assembly.lean)
 
 ## Files here
 
@@ -61,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Transfer.lean | 1 | [Transfer/Assembly](Assembly.lean) → [Boxes/Transfer](../Transfer.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [CompactInductionStatements](CompactInductionSta
 
 [TensorLattice/CompactInductionStatements](CompactInductionStatements.lean) → [Automorphy/Main](../../../Assembly/Automorphy/Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CompactInductionStatements.lean](CompactInductionStatements.lean#L13) at line 13
+## Statement of `mem_grp_part`
 
-~~~lean
-def grp (T₁ T₂ : Set (Pl K)) (J₁ J₂ : Subgroup (GA K N)) : Subgroup (GA K N) where
-~~~
+In this directory, [TensorLattice.CompactInductionTensor](CompactInductionTensor.lean#L182) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L95) at line 95
+- $( a : \mathsf{GA} \thinspace K \thinspace N )$
 
-~~~lean
-theorem S1OffLat_holds : ArtinAllFieldsProofs.EfAuto.AlgebraicModule.S1OffLat :=
-~~~
+The conclusion is
+
+$$
+\mathsf{part} \thinspace ( T_{1} \cup T_{2} ) \thinspace a \in \mathsf{grp} \thinspace T_{1} \thinspace T_{2} \thinspace J_{1} \thinspace J_{2} \leftrightarrow \mathsf{part} \thinspace T_{1} \thinspace a \in J_{1} \land \mathsf{part} \thinspace T_{2} \thinspace a \in J_{2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_grp_part
+    (a : GA K N) :
+    part (T₁ ∪ T₂) a ∈ grp T₁ T₂ J₁ J₂ ↔ part T₁ a ∈ J₁ ∧ part T₂ a ∈ J₂
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["CompactInductionTensor"]
+    m2["InducedModules"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[TensorLattice.Defs](Defs.lean) · [TensorLattice.CompactInductionTensor](CompactInductionTensor.lean) · [PatchedComplexes.InducedModules](../../../../AllFields/EveryField/PatchedComplexes/InducedModules.lean) · [TensorLattice.Main](Main.lean)
 
 ## Files here
 
@@ -61,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 2 | [TensorLattice/CompactInductionStatements](CompactInductionStatements.lean) → [Automorphy/Main](../../../Assembly/Automorphy/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

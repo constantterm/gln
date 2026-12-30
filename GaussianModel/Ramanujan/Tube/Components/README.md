@@ -16,17 +16,46 @@ One exit from this directory is [Display](Display.lean), imported by [Tube/Forma
 
 [Components/Display](Display.lean) → [FormalScheme/Main](../FormalScheme/Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Display.lean](Display.lean#L170) at line 170
+## Statement of `pair_eq_iff`
 
-~~~lean
-theorem exists_gauge (same : w.Same w') : ∃ h : 𝔖.Gauge 𝔖.k, P.display w = h • P.display w' ∧
-~~~
+In this directory, [Components.Display](Display.lean#L165) gives the following theorem. Section variables and instances remain in scope.
 
-From [Frame.lean](Frame.lean#L19) at line 19
+The conclusion is
 
-~~~lean
-theorem map (h : Keeps I M) {f : S → T} (z : f 0 = 0) : Keeps I (M.map f) := fun i a j b => by simp [h i a j b, z]
-~~~
+$$
+P . \mathsf{pair} \thinspace w = P . \mathsf{pair} \thinspace w^{\prime} \leftrightarrow w . \mathsf{Same} \thinspace w^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pair_eq_iff :
+    P.pair w = P.pair w' ↔ w.Same w'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Display"]
+    m2["DisplayLeg"]
+    m3["Basic"]
+    m4["TangentSpace"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Components.Defs](Defs.lean) · [Components.Display](Display.lean) · [Components.DisplayLeg](DisplayLeg.lean) · [Display.Basic](../Display/Basic.lean) · [Components.TangentSpace](TangentSpace.lean) · [FormalScheme.Main](../FormalScheme/Main.lean)
 
 ## Files here
 
@@ -64,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GramIntersectionMatrix | 3 | [Components/BlockMatrices](BlockMatrices.lean) → [Frames/BlockDiagonal](../../GramIntersectionMatrix/Frames/BlockDiagonal.lean) |
 | FormalScheme | 1 | [Components/Display](Display.lean) → [FormalScheme/Main](../FormalScheme/Main.lean) |
 | Primitive | 1 | [Components/Frame](Frame.lean) → [Primitive/FramesIrreducible](../../Primitive/FramesIrreducible.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

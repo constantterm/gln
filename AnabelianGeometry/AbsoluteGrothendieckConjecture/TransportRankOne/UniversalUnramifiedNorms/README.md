@@ -16,17 +16,49 @@ One exit from this directory is [PeriodHomomorphism](PeriodHomomorphism.lean), i
 
 [UniversalUnramifiedNorms/PeriodHomomorphism](PeriodHomomorphism.lean) → [TransportOfEta/GaussFieldPairing](../TransportOfEta/GaussFieldPairing.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PeriodHomomorphism.lean](PeriodHomomorphism.lean#L54) at line 54
+## Statement of `sz_three`
 
-~~~lean
-theorem sz_P_hom (hC : ClassesOfPoint p) {X : Ctx p} {M : Mod X} (z : Pt M) (x : z.G.CC) (hx : z.Cl x)
-~~~
+In this directory, [UniversalUnramifiedNorms.Main](Main.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L55) at line 55
+- $( X : \mathsf{Ctx} \thinspace p )$
 
-~~~lean
-theorem sz_S0 : StableSubspaceFromParts p := by
-~~~
+The conclusion is
+
+$$
+3 \le p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sz_three
+    (X : Ctx p) :
+    3 ≤ p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FlatSubmodule"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>TransportRankOne.UniversalUnramifiedNorms.Main"]
+    m2["LimitAlongCharacters"]
+    m3["Naturality"]
+    m4["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>TransportRankOne.UniversalUnramifiedNorms.Main"]
+    m5["PolydiscAction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[UniversalUnramifiedNorms.FlatSubmodule](FlatSubmodule.lean) · [UniversalUnramifiedNorms.Main](Main.lean) · [UniversalUnramifiedNorms.LimitAlongCharacters](LimitAlongCharacters.lean) · [HiggsField.Naturality](../../GaussFieldsAbelConverse/HiggsField/Naturality.lean) · [UniversalUnramifiedNorms.Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TransportRankOne/UniversalUnramifiedNorms/Main.lean) · [FlatConnection.PolydiscAction](../FlatConnection/PolydiscAction.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeisenbergCoverOperators | 2 | [UniversalUnramifiedNorms/PeriodHomomorphism](PeriodHomomorphism.lean) → [HeisenbergCoverOperators/LatticeMapPullback](../HeisenbergCoverOperators/LatticeMapPullback.lean) |
 | EigensectionSubspace | 1 | [UniversalUnramifiedNorms/Main](Main.lean) → [EigensectionSubspace/HolomorphicVectors](../EigensectionSubspace/HolomorphicVectors.lean) |
 | FlatConnection | 1 | [UniversalUnramifiedNorms/Main](Main.lean) → [FlatConnection/PolydiscAction](../FlatConnection/PolydiscAction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,55 @@ One exit from this directory is [KrullDimensionTranscendenceDegree](KrullDimensi
 
 [Dimension/KrullDimensionTranscendenceDegree](KrullDimensionTranscendenceDegree.lean) → [TameLiftingRings/Completion](../../../../../Functoriality/SmallRank/GaloisRepresentations/TameLiftingRings/Completion.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [KrullDimensionTranscendenceDegree.lean](KrullDimensionTranscendenceDegree.lean#L141) at line 141
+## Statement of `ringKrullDim_mvPolynomial_fin`
 
-~~~lean
-theorem Algebra.ringKrullDim_eq_toENat_trdeg_of_finiteType
-~~~
+In this directory, [Dimension.KrullDimensionTranscendenceDegree](KrullDimensionTranscendenceDegree.lean#L65) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [QuotientTranscendenceDegree.lean](QuotientTranscendenceDegree.lean#L93) at line 93
+- $( k : \mathsf{Type} \thinspace u )$
 
-~~~lean
-theorem Algebra.trdeg_quotient_lt {K : Type u} {R : Type v} [Field K] [CommRing R] [IsDomain R]
-~~~
+- $[ \mathsf{Field} \thinspace k ]$
+
+- $( s : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\mathsf{ringKrullDim} \thinspace ( \mathsf{MvPolynomial} \thinspace ( \mathsf{Fin} \thinspace s ) \thinspace k ) = s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ringKrullDim_mvPolynomial_fin
+    (k : Type u)
+    [Field k]
+    (s : ℕ) :
+    ringKrullDim (MvPolynomial (Fin s) k) = s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["KrullDimension<br/>TranscendenceDegree"]
+    m2["Declarations"]
+    m3["Completion"]
+    m4["Admissible<br/>GeometricPoints"]
+    m5["ResidueField<br/>TranscendenceDegree"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [Dimension.KrullDimensionTranscendenceDegree](KrullDimensionTranscendenceDegree.lean) · [Compatibility.Declarations](../../../../../ForMathlib/Compatibility/Declarations.lean) · [TameLiftingRings.Completion](../../../../../Functoriality/SmallRank/GaloisRepresentations/TameLiftingRings/Completion.lean) · [UnitaryShimuraModels.AdmissibleGeometricPoints](../../../../../Functoriality/SmallRank/ModuliSpaces/UnitaryShimuraModels/AdmissibleGeometricPoints.lean) · [KrullDimension.ResidueFieldTranscendenceDegree](../../Schemes/KrullDimension/ResidueFieldTranscendenceDegree.lean)
 
 ## Files here
 
@@ -57,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Functoriality | 2 | [Dimension/KrullDimensionTranscendenceDegree](KrullDimensionTranscendenceDegree.lean) → [TameLiftingRings/Completion](../../../../../Functoriality/SmallRank/GaloisRepresentations/TameLiftingRings/Completion.lean) |
 | AbelianVarieties | 1 | [Dimension/QuotientTranscendenceDegree](QuotientTranscendenceDegree.lean) → [MultiplicationMap/JacobianFlatOfQuasiFinite](../../AbelianVarieties/MultiplicationMap/JacobianFlatOfQuasiFinite.lean) |
 | HopfAlgebras | 1 | [Dimension/LaurentPolynomialKrullDimension](LaurentPolynomialKrullDimension.lean) → [HopfAlgebras/GroupLikeRankBound](../HopfAlgebras/GroupLikeRankBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

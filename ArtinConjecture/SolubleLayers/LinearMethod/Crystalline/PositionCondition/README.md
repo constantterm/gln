@@ -16,17 +16,43 @@ One exit from this directory is [UniversalCocycles](UniversalCocycles.lean), imp
 
 [PositionCondition/UniversalCocycles](UniversalCocycles.lean) → [InitialGaloisForm/LeadingForm](../../Multivectors/InitialGaloisForm/LeadingForm.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [UniversalCocycles.lean](UniversalCocycles.lean#L195) at line 195
+## Statement of `exists_pl_eq_mul_of_mem_span`
 
-~~~lean
-theorem exists_large (h : χ ∈ S.clean) {e : n → Ω S} (he : Coords X χ e) {Z} (hZ : IsPrimeSet X.K Z) :
-~~~
+In this directory, [PositionCondition.PluckerVectors](PluckerVectors.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L83) at line 83
+- $( h : \forall k , y^{\prime} \thinspace k \in \mathsf{Submodule} . \mathsf{span} \thinspace R \thinspace ( . \mathsf{range} \thinspace y ) )$
 
-~~~lean
-theorem isTest : F.blocks.IsTest X.W.ι M := by
-~~~
+The conclusion is
+
+$$
+\exists u , \forall I , \mathsf{pl} \thinspace y^{\prime} \thinspace I = u \cdot \mathsf{pl} \thinspace y \thinspace I
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_pl_eq_mul_of_mem_span
+    (h : ∀ k, y' k ∈ Submodule.span R (.range y)) :
+    ∃ u, ∀ I, pl y' I = u * pl y I
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PluckerVectors"]
+    m1["Matrices"]
+    m2["EnoughLines"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[PositionCondition.PluckerVectors](PluckerVectors.lean) · [PositionCondition.Matrices](Matrices.lean) · [PositionCondition.EnoughLines](EnoughLines.lean)
 
 ## Files here
 
@@ -67,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Kurihara | 1 | [PositionCondition/BoundaryRing](BoundaryRing.lean) → [Kurihara/GenericPoint](../Kurihara/GenericPoint.lean) |
 | Multivectors | 1 | [PositionCondition/UniversalCocycles](UniversalCocycles.lean) → [InitialGaloisForm/LeadingForm](../../Multivectors/InitialGaloisForm/LeadingForm.lean) |
 | PositionCondition.lean | 1 | [PositionCondition/Main](Main.lean) → [Crystalline/PositionCondition](../PositionCondition.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [ConstantClasses/
 
 [TateBound/Main](Main.lean) → [Nonpersistence/NoPersistentClass](../Nonpersistence/NoPersistentClass.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L87) at line 87
+## Statement of `mem_leafConstants_iff_atEveryPrime`
 
-~~~lean
-theorem tateBound_holds_atEveryPrime (p : ℕ) [Fact p.Prime] : TateBoundNoTwistedInvariants₃AtEveryPrime p := by
-~~~
+In this directory, [TateBound.GaussFieldApproximation](GaussFieldApproximation.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaussFieldBound.lean](GaussFieldBound.lean#L11) at line 11
+- $( s : \mathbf{N1} \thinspace z )$
 
-~~~lean
-theorem tate_bound_gaussField₂_atEveryPrime (hp3 : 2 ≤ p) (s : SrcAtEveryPrime z) (H : Subgroup s.Γ) (hH : IsOpen (H : Set s.Γ)) : s.TateBoundCyclotomicPowers₂ H := by
-~~~
+- $( x : s . G . \mathsf{CC} )$
+
+Here $\mathbf{N1}$ denotes `SrcAtEveryPrime`.
+
+The conclusion is
+
+$$
+x \in s . S . C \leftrightarrow x \in s . G . C^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_leafConstants_iff_atEveryPrime
+    (s : SrcAtEveryPrime z)
+    (x : s.G.CC) :
+    x ∈ s.S.C ↔ x ∈ s.G.C'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StepStatements"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>ConstantClasses.TateBound.GaussFieldApproximation"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>ConstantClasses.TateBound.GaussFieldApproximation"]
+    m3["GaussFieldBound"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ConstantClasses.StepStatements](../StepStatements.lean) · [TateBound.GaussFieldApproximation](GaussFieldApproximation.lean) · [TateBound.GaussFieldApproximation](../../../../AbsoluteGrothendieckConjecture/ConstantClasses/TateBound/GaussFieldApproximation.lean) · [TateBound.GaussFieldBound](GaussFieldBound.lean)
 
 ## Files here
 
@@ -56,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Nonpersistence | 1 | [TateBound/Main](Main.lean) → [Nonpersistence/NoPersistentClass](../Nonpersistence/NoPersistentClass.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

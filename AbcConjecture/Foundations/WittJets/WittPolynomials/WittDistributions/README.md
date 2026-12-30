@@ -16,17 +16,47 @@ One exit from this directory is [LowDegree](LowDegree.lean), imported by [WittJe
 
 [WittDistributions/LowDegree](LowDegree.lean) → [WittPolynomials/LowDegreeDistributions](../LowDegreeDistributions.lean) → … 17 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LowDegree.lean](LowDegree.lean#L61) at line 61
+## Statement of `btw_add`
 
-~~~lean
-theorem exists_level [CharP K p] [Infinite K] {c : ℕ → ℕ} (hc : IsArtinHasseCoeff p c) (hN : N ≤ p) :
-~~~
+In this directory, [WittDistributions.Annihilators](Annihilators.lean#L128) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Generators.lean](Generators.lean#L175) at line 175
+- $( a \thinspace b : \mathsf{Mon} \thinspace \mathsf{dep} )$
 
-~~~lean
-theorem constantCoeff_ePt (hc : c 0 = 1) (z : ι → ℤ) : constantCoeff (ePt p dep c K z) = 1 := by
-~~~
+The conclusion is
+
+$$
+\mathsf{btw} \thinspace p \thinspace ( a + b ) = \mathsf{btw} \thinspace p \thinspace a + \mathsf{btw} \thinspace p \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem btw_add
+    (a b : Mon dep) :
+    btw p (a + b) = btw p a + btw p b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MonomialCount"]
+    m1["Annihilators"]
+    m2["Generators"]
+    m3["PowerInBase"]
+    m4["LowDegree"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[WittPolynomials.MonomialCount](../MonomialCount.lean) · [WittDistributions.Annihilators](Annihilators.lean) · [WittDistributions.Generators](Generators.lean) · [Elimination.PowerInBase](../../../../NumberFields/Elimination/PowerInBase.lean) · [WittDistributions.LowDegree](LowDegree.lean)
 
 ## Files here
 
@@ -54,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LowDegreeDistributions.lean | 1 | [WittDistributions/LowDegree](LowDegree.lean) → [WittPolynomials/LowDegreeDistributions](../LowDegreeDistributions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [Kernel](Kernel.lean), imported by [Assembly/Gro
 
 [BraidRelations/Kernel](Kernel.lean) → [GrothendieckTeichmuller/Main](../../Assembly/GrothendieckTeichmuller/Main.lean) → [Ihara/IharaIsomorphism](../../../TeichmullerForms/Ihara/IharaIsomorphism.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Kernel.lean](Kernel.lean#L122) at line 122
+## Statement of `cen_y`
 
-~~~lean
-theorem kerOf_holds : KerOf := by
-~~~
+In this directory, [BraidRelations.Hexagon](Hexagon.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Hexagon.lean](Hexagon.lean#L126) at line 126
+- $( h : \mathsf{Cen} )$
 
-~~~lean
-theorem hexagonOf_holds : HexagonOf := by
-~~~
+- $\lbrace g : \mathsf{F2} \rbrace$
+
+- $( c : \mathsf{Commute} \thinspace g \thinspace \mathsf{fy} )$
+
+The conclusion is
+
+$$
+\exists k , \mathsf{zp} \thinspace \mathsf{fy} \thinspace k = g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cen_y
+    (h : Cen)
+    {g : F2}
+    (c : Commute g fy) :
+    ∃ k, zp fy k = g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["Hexagon"]
+    m2["Cyclic"]
+    m3["Main"]
+    m4["Part17"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[GrothendieckTeichmuller.Part01](../../ProfiniteGroups/GrothendieckTeichmuller/Part01.lean) · [BraidRelations.Hexagon](Hexagon.lean) · [BraidRelations.Cyclic](Cyclic.lean) · [GrothendieckTeichmuller.Main](../../Assembly/GrothendieckTeichmuller/Main.lean) · [GaugeMatrixLemmas.Part17](../../FundamentalGroups/GaugeMatrixLemmas/Part17.lean)
 
 ## Files here
 
@@ -70,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 14 | [BraidRelations/Action](Action.lean) → [GrothendieckTeichmuller/Main](../../Assembly/GrothendieckTeichmuller/Main.lean) |
 | ArtinCoxeter | 6 | [BraidRelations/Hexagon](Hexagon.lean) → [ArtinCoxeter/Part03](../ArtinCoxeter/Part03.lean) |
 | FundamentalGroups | 1 | [BraidRelations/Hexagon](Hexagon.lean) → [GaugeMatrixLemmas/Part17](../../FundamentalGroups/GaugeMatrixLemmas/Part17.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

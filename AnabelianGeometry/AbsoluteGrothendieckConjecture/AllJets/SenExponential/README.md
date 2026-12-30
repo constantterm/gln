@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [SenExponential/Main](Main.lean) → [AllJets/AuxiliaryTheorems](../AuxiliaryTheorems.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L20) at line 20
+## Statement of `cyclotomicCharCp_mul`
 
-~~~lean
-theorem senExponentialVectorsSpan_holds₂ : SenExponentialVectorsSpan p := by
-~~~
+In this directory, [SenExponential.CyclotomicLogarithm](CyclotomicLogarithm.lean#L72) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeightZero.lean](WeightZero.lean#L37) at line 37
+- $( \sigma \thinspace \tau : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem mem_span_senExponentialVectors_weight_zero (hp : p ≠ 2) {H : Subgroup (padicInertiaSubgroup p)} (hH : IsOpen (H : Set (padicInertiaSubgroup p)))
-~~~
+Here $\mathbf{N1}$ denotes `padicInertiaSubgroup`, $\mathbf{N2}$ denotes `cyclotomicCharCp`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace p \thinspace ( \sigma \cdot \tau ) = \mathbf{N2} \thinspace p \thinspace \sigma \cdot \mathbf{N2} \thinspace p \thinspace \tau
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cyclotomicCharCp_mul
+    (σ τ : padicInertiaSubgroup p) :
+    cyclotomicCharCp p (σ * τ) = cyclotomicCharCp p σ * cyclotomicCharCp p τ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Twist"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>AllJets.SenExponential.CyclotomicLogarithm"]
+    m2["DiscSubgroup"]
+    m3["TranslationProduct"]
+    m4["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>AllJets.SenExponential.CyclotomicLogarithm"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[MagnusExpansion.Twist](../../DepthTwo/MagnusExpansion/Twist.lean) · [SenExponential.CyclotomicLogarithm](CyclotomicLogarithm.lean) · [WeightZero.DiscSubgroup](../../RankOneSenTheory/AbelRelation/TorsionValues/WeightZero/DiscSubgroup.lean) · [SenExponential.TranslationProduct](TranslationProduct.lean) · [SenExponential.CyclotomicLogarithm](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/AllJets/SenExponential/CyclotomicLogarithm.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 5 | [SenExponential/Main](Main.lean) → [SenExponential/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/AllJets/SenExponential/Main.lean) |
 | AuxiliaryTheorems.lean | 1 | [SenExponential/Main](Main.lean) → [AllJets/AuxiliaryTheorems](../AuxiliaryTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,49 @@ One exit from this directory is [Statement](Statement.lean), imported by [LocalS
 
 [TwistsAndConjugates/Statement](Statement.lean) → [GeometricIntegral/Main](../Proofs/LocalSphericalIntegrals/GeometricIntegral/Main.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L10) at line 10
+## Statement of `eqc`
 
-~~~lean
-def UniformiserAndDetCompatibility : Prop := ∀ (k : Type) [Field k] [NumberField k] (n : ℕ) (v : Pl k), (∃ ϖ, Unif v ϖ) ∧
-~~~
+In a related module on the import path, [EulerProductPoles.AnalyticOrderLemmas](../Proofs/EulerProductPoles/AnalyticOrderLemmas.lean#L65) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( w \thinspace y \thinspace v : \mathbb{R} )$
+
+The conclusion is
+
+$$
+( ( 1 : \mathbb{C} ) + ( w : \mathbb{C} ) = 1 + ( y : \mathbb{C} ) + ( v : \mathbb{C} ) \cdot I ) \leftrightarrow ( w - y = 0 \land v = 0 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eqc
+    (w y v : ℝ) :
+    ((1 : ℂ) + (w : ℂ) = 1 + (y : ℂ) + (v : ℂ) * I) ↔ (w - y = 0 ∧ v = 0)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TwistsAnd<br/>Conjugates.Statement"]
+    m1["AnalyticOrderLemmas"]
+    m2["NumberField<br/>Places.Statement"]
+    m3["GeometricIntegral.Main"]
+    m4["BorelVector"]
+    m5["RootChain.Main"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[TwistsAndConjugates.Statement](Statement.lean) · [EulerProductPoles.AnalyticOrderLemmas](../Proofs/EulerProductPoles/AnalyticOrderLemmas.lean) · [NumberFieldPlaces.Statement](../NumberFieldPlaces/Statement.lean) · [GeometricIntegral.Main](../Proofs/LocalSphericalIntegrals/GeometricIntegral/Main.lean) · [GindikinKarpelevich.BorelVector](../Proofs/LocalSphericalIntegrals/GindikinKarpelevich/BorelVector.lean) · [RootChain.Main](../Proofs/LocalSphericalIntegrals/RootChain/Main.lean)
 
 ## Files here
 
@@ -49,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | IsobaricUniqueness | 1 | [TwistsAndConjugates/Statement](Statement.lean) → [IsobaricUniqueness/IsobaricSums](../IsobaricUniqueness/IsobaricSums.lean) |
 | PrimeOrderCharacters | 1 | [TwistsAndConjugates/Statement](Statement.lean) → [PrimeOrderCharacters/CyclotomicExtensions](../PrimeOrderCharacters/CyclotomicExtensions.lean) |
 | RankinSelbergIntegrals | 1 | [TwistsAndConjugates/Statement](Statement.lean) → [RankinSelbergIntegrals/PartialLFunctions](../RankinSelbergIntegrals/PartialLFunctions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

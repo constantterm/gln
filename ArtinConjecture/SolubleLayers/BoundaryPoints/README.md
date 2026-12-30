@@ -16,17 +16,47 @@ One exit from this directory is [Local/LocalGroups](Local/LocalGroups.lean), imp
 
 [Local/LocalGroups](Local/LocalGroups.lean) → [SpreadingOut/Chart](../CharacterMainConjecture/SpreadingOut/Chart.lean) → … 9 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Local/LocalGroups.lean](Local/LocalGroups.lean#L118) at line 118
+## Statement of `mem_both`
 
-~~~lean
-theorem exists_localHom {M : Type} [AddCommGroup M] [TopologicalSpace M] {l : Γ p → M} (h : P.IsHom (L.H g) l) :
-~~~
+In this directory, [BoundaryPoints.SplitLineStep](SplitLineStep.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Setting.lean](Setting.lean#L73) at line 73
+- $\lbrace Z \rbrace$
 
-~~~lean
-theorem K_mono {L L' : D.TotallyRealLayer} (h : L'.F ≤ L.F) : L'.K.toSubgroup ≤ L.K.toSubgroup := fun _ k => ⟨k.1, h k.2⟩
-~~~
+The conclusion is
+
+$$
+q \in \mathsf{both} \thinspace g \thinspace Z \leftrightarrow \exists z \in Z , q = z \lor q = \mathsf{bar} \thinspace g \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_both
+    {Z} :
+    q ∈ both g Z ↔ ∃ z ∈ Z, q = z ∨ q = bar g z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Hypotheses"]
+    m1["SplitLineStep"]
+    m2["LayersAndTori"]
+    m3["Enlargement"]
+    m4["NormRelations"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[BoundaryPoints.Hypotheses](Hypotheses.lean) · [BoundaryPoints.SplitLineStep](SplitLineStep.lean) · [BoundaryPoints.LayersAndTori](LayersAndTori.lean) · [BoundaryPoints.Enlargement](Enlargement.lean) · [ArtinFormalism.NormRelations](ArtinFormalism/NormRelations.lean)
 
 ## Subdirectories
 
@@ -94,5 +124,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ZetaCocycles | 6 | [BoundaryPoints/Setting](Setting.lean) → [BoundaryPointsComparison/ContinuousPoints](../ZetaCocycles/BoundaryPointsComparison/ContinuousPoints.lean) |
 | AllFieldsProofs | 3 | [Local/GrunwaldWangLayers](Local/GrunwaldWangLayers.lean) → [CongruenceLift/GrunwaldWang](../../AllFieldsProofs/EveryField/CongruenceLift/GrunwaldWang.lean) |
 | AutomorphicForms | 3 | [LocalPairing/MomentBoundaryValues](LocalPairing/MomentBoundaryValues.lean) → [TwistFamilies/Family](../AutomorphicForms/TwistFamilies/Family.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

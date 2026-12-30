@@ -16,17 +16,47 @@ One exit from this directory is [TangentVectors](TangentVectors.lean), imported 
 
 [IwasawaQuotients/TangentVectors](TangentVectors.lean) → [DirectSummands/SmoothSheetStep](../DirectSummands/SmoothSheetStep.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TangentVectors.lean](TangentVectors.lean#L131) at line 131
+## Statement of `div_mem_ones`
 
-~~~lean
-theorem exists_pres [Fintype α] [DecidableEq α] {Z} (fl : FlatOver I Z) (u : α → Γ) {d : ℕ} (dim : ringKrullDim (_ ⧸ I) = (Fintype.card α + d + 1 : ℕ))
-~~~
+In this directory, [IwasawaQuotients.Coordinates](Coordinates.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Coordinates.lean](Coordinates.lean#L201) at line 201
+- $\lbrace s : \Gamma \rbrace$
 
-~~~lean
-theorem Pres.exists_groupRing (Y : Subgroup Γ) (hY : Y ≤ CommGroup.torsion Γ) :
-~~~
+The conclusion is
+
+$$
+s / t \in \mathsf{ones} \thinspace J \leftrightarrow \mathsf{of} \thinspace W \thinspace s - \mathsf{of} \thinspace W \thinspace t \in J
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem div_mem_ones
+    {s : Γ} :
+    s / t ∈ ones J ↔ of W s - of W t ∈ J
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Completeness"]
+    m1["Coordinates"]
+    m2["PointsAndMoments"]
+    m3["Dimension"]
+    m4["TangentVectors"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CompleteLocalRings.Completeness](../../../SolubleLayers/Algebra/CompleteLocalRings/Completeness.lean) · [IwasawaQuotients.Coordinates](Coordinates.lean) · [Monodromy.PointsAndMoments](../../Monodromy/PointsAndMoments.lean) · [CohenMacaulay.Dimension](../../../SolubleLayers/Algebra/CohenMacaulay/Dimension.lean) · [IwasawaQuotients.TangentVectors](TangentVectors.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DirectSummands | 1 | [IwasawaQuotients/TangentVectors](TangentVectors.lean) → [DirectSummands/SmoothSheetStep](../DirectSummands/SmoothSheetStep.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

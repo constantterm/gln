@@ -16,17 +16,54 @@ One exit from this directory is [InducedTraces](InducedTraces.lean), imported by
 
 [OperationsPreservation/InducedTraces](InducedTraces.lean) → [Assembly/VaryingPrime](../../../AllFields/EveryField/Assembly/VaryingPrime.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InducedTraces.lean](InducedTraces.lean#L91) at line 91
+## Statement of `deg_one_ex`
 
-~~~lean
-theorem ind_trace (h : LocalCorrespondence.LLC) {ι : Type} [Fintype ι] {y : ι → LF} (e : ∀ i, Ext x (y i)) {m n : ℕ}
-~~~
+In this directory, [OperationsPreservation.InducedTraces](InducedTraces.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SmallFiniteParameters.lean](SmallFiniteParameters.lean#L128) at line 128
+- $( h : \mathbf{N1} . \mathsf{LLC} )$
 
-~~~lean
-theorem small_ind {ι : Type} [Fintype ι] {y : ι → LF} (e : ∀ i, Ext x (y i)) {m : ℕ} {V : ∀ i, WD (y i) m}
-~~~
+- $( x : \mathsf{LF} )$
+
+Here $\mathbf{N1}$ denotes `LocalCorrespondence`.
+
+The conclusion is
+
+$$
+\exists T : x . W , \mathsf{deg} \thinspace T = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deg_one_ex
+    (h : LocalCorrespondence.LLC)
+    (x : LF) :
+    ∃ T : x.W, deg T = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Determinants"]
+    m1["InducedTraces"]
+    m2["DegreeOneTowers"]
+    m3["InducedHeckeCharacters"]
+    m4["TraceGrowth"]
+    m5["VaryingPrime"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[OperationsPreservation.Determinants](Determinants.lean) · [OperationsPreservation.InducedTraces](InducedTraces.lean) · [BaseChange.DegreeOneTowers](../../Assembly/BaseChange/DegreeOneTowers.lean) · [BrauerInduction.InducedHeckeCharacters](../../RepresentationTheory/BrauerInduction/InducedHeckeCharacters.lean) · [OperationsPreservation.TraceGrowth](TraceGrowth.lean) · [Assembly.VaryingPrime](../../../AllFields/EveryField/Assembly/VaryingPrime.lean)
 
 ## Files here
 
@@ -67,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 3 | [OperationsPreservation/Main](Main.lean) → [ConductorBounds/StepBound](../../../SolubleLayers/AutomorphicForms/ConductorBounds/StepBound.lean) |
 | AllFields | 1 | [OperationsPreservation/InducedTraces](InducedTraces.lean) → [Assembly/VaryingPrime](../../../AllFields/EveryField/Assembly/VaryingPrime.lean) |
 | Assembly | 1 | [OperationsPreservation/Main](Main.lean) → [InductionBaseChange/Main](../../Assembly/InductionBaseChange/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

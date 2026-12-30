@@ -16,17 +16,47 @@ One exit from this directory is [FoxDerivatives](FoxDerivatives.lean), imported 
 
 [FoxCalculus/FoxDerivatives](FoxDerivatives.lean) → [FoxKernel/CoefficientFiltration](../../TransportRankOne/Cofinality/FoxKernel/CoefficientFiltration.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FoxDerivatives.lean](FoxDerivatives.lean#L36) at line 36
+## Statement of `semidirectProjection_apply`
 
-~~~lean
-theorem locallyConstant_hom_ext_of_free_basis {G : Type} [Group G] [TopologicalSpace G] {h : ℕ} {a : Fin h → (⊤ : Subgroup G)}
-~~~
+In this directory, [FoxCalculus.SemidirectProduct](SemidirectProduct.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SemidirectProduct.lean](SemidirectProduct.lean#L87) at line 87
+$$
+( x : \mathbf{N1}_{2} \thinspace M \thinspace Q )
+$$
 
-~~~lean
-theorem sum_ite_sub_ite_generator {Q M : Type} [Group Q] [DecidableEq Q] [AddCommGroupWithOne M] {h : ℕ}
-~~~
+Here $\mathbf{N1}$ denotes `functionSemidirect`, $\mathbf{N2}$ denotes `functionSemidirectProj`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace x = x . q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem semidirectProjection_apply
+    (x : functionSemidirect₂ M Q) :
+    functionSemidirectProj x = x.q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SemidirectProduct"]
+    m1["FoxDerivatives"]
+    m2["CoefficientFiltration"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[FoxCalculus.SemidirectProduct](SemidirectProduct.lean) · [FoxCalculus.FoxDerivatives](FoxDerivatives.lean) · [FoxKernel.CoefficientFiltration](../../TransportRankOne/Cofinality/FoxKernel/CoefficientFiltration.lean)
 
 ## Files here
 
@@ -55,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenusZeroGluing | 2 | [FoxCalculus/FoxDerivatives](FoxDerivatives.lean) → [NormalisedAutomorphisms/CentreAndDualBasis](../../GenusZeroGluing/NormalisedAutomorphisms/CentreAndDualBasis.lean) |
 | HodgeTateWeights | 1 | [FoxCalculus/FoxDerivatives](FoxDerivatives.lean) → [KummerCharacters/FieldAction](../../HodgeTateWeights/KummerCharacters/FieldAction.lean) |
 | TransportRankOne | 1 | [FoxCalculus/FoxDerivatives](FoxDerivatives.lean) → [FoxKernel/CoefficientFiltration](../../TransportRankOne/Cofinality/FoxKernel/CoefficientFiltration.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

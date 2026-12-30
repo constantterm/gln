@@ -16,17 +16,50 @@ One exit from this directory is [EndpointAtPrime](EndpointAtPrime.lean), importe
 
 [ShortVariables/EndpointAtPrime](EndpointAtPrime.lean) → [EqualityCaseToChain/Chain](../../TranscendenceDegreeOne/Heights/EqualityCaseToChain/Chain.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EndpointAtPrime.lean](EndpointAtPrime.lean#L95) at line 95
+## Statement of `bij_inv`
 
-~~~lean
-theorem Sh.endpoint_at_prime_inner_bound {K : Type} [Field K] {W : LeveledPartitionPartyModel K} (z : FzLaws W) {p P b β κ J : ℕ} (c : CompanionConfiguration β (P * b)) (J0 : 0 < J) (p0 : 0 < p) (P0 : 0…
-~~~
+In this directory, [ShortVariables.DisjointSums](DisjointSums.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Mean.lean](Mean.lean#L61) at line 61
+- $\lbrace t : \mathsf{Matrix} \thinspace \iota \thinspace \iota \thinspace K \rbrace$
 
-~~~lean
-theorem mean_statement_of_oneLevelLaws (hK : OneLevelLawsStatement) : MeanStatement := fun {A} dg => by
-~~~
+- $( h : \mathsf{Bij} \thinspace t )$
+
+The conclusion is
+
+$$
+\mathsf{Bij} \thinspace t^{-1} \land t^{-1} \cdot t = 1 \land t \cdot t^{-1} = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bij_inv
+    {t : Matrix ι ι K}
+    (h : Bij t) :
+    Bij t⁻¹ ∧ t⁻¹ * t = 1 ∧ t * t⁻¹ = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EndpointAtPrime"]
+    m1["DisjointSums"]
+    m2["Rounding"]
+    m3["Core"]
+    m4["Mass"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[ShortVariables.EndpointAtPrime](EndpointAtPrime.lean) · [ShortVariables.DisjointSums](DisjointSums.lean) · [RationalFiltrations.Rounding](../../../../AbcConjecture/Foundations/JetTheory/Lifts/RationalFiltrations/Rounding.lean) · [ShortVariables.Core](Core.lean) · [ShortVariables.Mass](Mass.lean)
 
 ## Files here
 
@@ -65,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GhostLifts | 2 | [ShortVariables/Mean](Mean.lean) → [GhostLifts/DistanceReduction](../GhostLifts/DistanceReduction.lean) |
 | JetHull | 1 | [ShortVariables/Main](Main.lean) → [JetHull/Main](../JetHull/Main.lean) |
 | JetLines | 1 | [ShortVariables/Mean](Mean.lean) → [JetLines/Values](../JetLines/Values.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

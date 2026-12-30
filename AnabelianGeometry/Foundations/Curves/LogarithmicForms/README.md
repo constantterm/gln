@@ -16,17 +16,53 @@ One exit from this directory is [FiniteExtensionFunctionField](FiniteExtensionFu
 
 [LogarithmicForms/FiniteExtensionFunctionField](FiniteExtensionFunctionField.lean) → [MobiusCoordinate/Frobenius](../MobiusCoordinate/Frobenius.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteExtensionFunctionField.lean](FiniteExtensionFunctionField.lean#L42) at line 42
+## Statement of `PointSumDivisor.pts_apply`
 
-~~~lean
-theorem finite_algebraicClosure_of_isFunField {k L M : Type} [Field k] [Finite k] [Field L] [Field M] [Algebra k L]
-~~~
+In this directory, [LogarithmicForms.PointAssembly](PointAssembly.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PBasisJets.lean](PBasisJets.lean#L50) at line 50
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem hCore_of_leaves (h : HCoreLeaves) : ExistsPointsOfNonspecial := by
-~~~
+- $( z : \mathsf{Fin} \thinspace n \to \mathsf{HPlace} \thinspace k \thinspace F )$
+
+- $( V : \mathsf{HPlace} \thinspace k \thinspace F )$
+
+Here $\mathbf{N1}$ denotes `DivisorOfPlaces`.
+
+The conclusion is
+
+$$
+0 \le \mathbf{N1} \thinspace z \thinspace V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem PointSumDivisor.pts_apply
+    {n : ℕ}
+    (z : Fin n → HPlace k F)
+    (V : HPlace k F) :
+    0 ≤ DivisorOfPlaces z V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["PointAssembly"]
+    m2["LocalData"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ThetaSetProper.Statements](../ThetaSetProper/Statements.lean) · [LogarithmicForms.PointAssembly](PointAssembly.lean) · [LogarithmicForms.LocalData](LocalData.lean) · [ThetaSetProper.Main](../ThetaSetProper/Main.lean)
 
 ## Files here
 
@@ -73,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NonspecialDivisorExpansions | 3 | [LogarithmicForms/PBasisJets](PBasisJets.lean) → [NonspecialDivisorExpansions/LocalData](../NonspecialDivisorExpansions/LocalData.lean) |
 | JetsAtPlace | 2 | [LogarithmicForms/PBasisJets](PBasisJets.lean) → [JetsAtPlace/PBasisCoordinates](../JetsAtPlace/PBasisCoordinates.lean) |
 | Assembly | 1 | [LogarithmicForms/Main](Main.lean) → [WeakChebotarevDischarged/FromThreeHypotheses](../../Assembly/WeakChebotarevDischarged/FromThreeHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

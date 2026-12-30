@@ -16,17 +16,50 @@ One exit from this directory is [InertiaAtPlace](InertiaAtPlace.lean), imported 
 
 [IrreducibleLayer/InertiaAtPlace](InertiaAtPlace.lean) → [SectionOne/Part24](../../LemmasTwo/SectionOne/Part24.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InertiaAtPlace.lean](InertiaAtPlace.lean#L104) at line 104
+## Statement of `exists_algebraMap_eq_of_isAlgebraic₆`
 
-~~~lean
-theorem exists_place_inertia_of_point_inertia [IsAlgClosed F] (A : Finset Ω) {t : Ω} (ht : t ∈ A) (n : Transcendental F t) [Algebra.IsAlgebraic F⟮t⟯ Ω] (m : Ideal (integralClosure (Algebra.adjoin F (A :…
-~~~
+In this directory, [IrreducibleLayer.IntegralOrder](IntegralOrder.lean#L89) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statements.lean](Statements.lean#L17) at line 17
+- $\lbrace c : \Omega \rbrace$
 
-~~~lean
-def ConjugatesActionBy (s : Ω → Ω) (c : MulAut Q) : Prop := Continuous c ∧ ∀ e, ∃ e', (∀ z, π e' (s z) = s (π e z)) ∧ ∀ y y', j y' = e * j y * e⁻¹ → j (c y') = e' * j (c y) * e'⁻¹
-~~~
+- $( h : \mathsf{IsAlgebraic} \thinspace k \thinspace c )$
+
+The conclusion is
+
+$$
+\exists b , \mathsf{algebraMap} \thinspace k \thinspace \Omega \thinspace b = c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_algebraMap_eq_of_isAlgebraic₆
+    {c : Ω}
+    (h : IsAlgebraic k c) :
+    ∃ b, algebraMap k Ω b = c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["IntegralOrder"]
+    m2["Part05"]
+    m3["TameInertia"]
+    m4["DiscLocalRing"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[IrreducibleLayer.Statements](Statements.lean) · [IrreducibleLayer.IntegralOrder](IntegralOrder.lean) · [AffineModels.Part05](../../MarkedExtensions/AffineModels/Part05.lean) · [MarkedLine.TameInertia](../../MarkedLine/TameInertia.lean) · [IrreducibleLayer.DiscLocalRing](DiscLocalRing.lean)
 
 ## Subdirectories
 
@@ -94,5 +127,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ReciprocityLaw | 2 | [Family/Part01](Family/Part01.lean) → [UnrestrictedRamification/HeckeWeilWeight](../../../ReciprocityLaw/UnrestrictedRamification/HeckeWeilWeight.lean) |
 | AtEveryPrime | 1 | [IrreducibleLayer/BaseWeights](BaseWeights.lean) → [IrreducibleLayer/BaseWeights](../../../AtEveryPrime/ProPGrothendieckConjecture/IrreducibleLayers/IrreducibleLayer/BaseWeights.lean) |
 | Semisimplicity | 1 | [IrreducibleLayer/Statements](Statements.lean) → [Semisimplicity/CurveLayersStatements](../../Semisimplicity/CurveLayersStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,57 @@ One exit from this directory is [TwistedTateBound/OpenSubgroup](TwistedTateBound
 
 [TwistedTateBound/OpenSubgroup](TwistedTateBound/OpenSubgroup.lean) → [PowerSeriesLift/TateBound](../RankOneSenTheory/TwoTateTwists/PowerSeriesLift/TateBound.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TwistedTateBound/OpenSubgroup.lean](TwistedTateBound/OpenSubgroup.lean#L11) at line 11
+## Statement of `actB_eq_one_of_res_eq_one_atEveryPrime`
 
-~~~lean
-theorem tate_bound_cyclotomic_pow_openSubgroup_atEveryPrime (hp3 : 2 ≤ p) {i : ℕ} (hi : 1 ≤ i) (U : Subgroup (padicInertiaSubgroup p))
-~~~
+In a related module on the import path, [ConstantClasses.TateBoundBase](../ClosedSurfaceGroups/FreeModules/ConstantClasses/TateBoundBase.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwistedTateBound/Representation.lean](TwistedTateBound/Representation.lean#L19) at line 19
+- $( s : \mathbf{N1} \thinspace z )$
 
-~~~lean
-theorem tateBoundTwisted_holds_atEveryPrime (hp3 : 2 ≤ p) {i : ℕ} (hi : 1 ≤ i) : tateBoundTwisted (p := p) i :=
-~~~
+- $( \sigma : s . \Gamma )$
+
+- $( h \sigma : s . O . \mathsf{res} \thinspace \sigma = 1 )$
+
+Here $\mathbf{N1}$ denotes `SrcAtEveryPrime`.
+
+The conclusion is
+
+$$
+s . \mathsf{actB} \thinspace \sigma = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem actB_eq_one_of_res_eq_one_atEveryPrime
+    (s : SrcAtEveryPrime z)
+    (σ : s.Γ)
+    (hσ : s.O.res σ = 1) :
+    s.actB σ = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AtEveryPrime.AbsoluteGrothendieckConjecture.Almost<br/>OrthogonalBases.TwistedTateBound.Representation"]
+    m1["TateBoundBase"]
+    m2["OpenSubgroup"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>AlmostOrthogonalBases.TwistedTateBound.Representation"]
+    m4["IntegralMatrixIdentity"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[TwistedTateBound.Representation](TwistedTateBound/Representation.lean) · [ConstantClasses.TateBoundBase](../ClosedSurfaceGroups/FreeModules/ConstantClasses/TateBoundBase.lean) · [TwistedTateBound.OpenSubgroup](TwistedTateBound/OpenSubgroup.lean) · [TwistedTateBound.Representation](../../../AbsoluteGrothendieckConjecture/AlmostOrthogonalBases/TwistedTateBound/Representation.lean) · [TateBound.IntegralMatrixIdentity](../SingleWeightOne/TateBound/IntegralMatrixIdentity.lean) · [GaussFieldGalois.Main](../LeafConnection/GaussFieldGalois/Main.lean)
 
 ## Subdirectories
 
@@ -55,5 +95,3 @@ theorem tateBoundTwisted_holds_atEveryPrime (hp3 : 2 ≤ p) {i : ℕ} (hi : 1 �
 | ConstantClasses | 1 | [TwistedTateBound/Representation](TwistedTateBound/Representation.lean) → [TateBound/ConstantField](../ConstantClasses/TateBound/ConstantField.lean) |
 | LeafConnection | 1 | [TwistedTateBound/Representation](TwistedTateBound/Representation.lean) → [GaussFieldGalois/Main](../LeafConnection/GaussFieldGalois/Main.lean) |
 | RankOneSenTheory | 1 | [TwistedTateBound/OpenSubgroup](TwistedTateBound/OpenSubgroup.lean) → [PowerSeriesLift/TateBound](../RankOneSenTheory/TwoTateTwists/PowerSeriesLift/TateBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

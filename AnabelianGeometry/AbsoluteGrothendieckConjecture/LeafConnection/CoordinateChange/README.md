@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [CoordinateChange/Main](Main.lean) → [LeafConnection/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L157) at line 157
+## Statement of `coordChangeVec_surjective`
 
-~~~lean
-theorem coordinateChangeSplitting_of_normProperties (hN : CoordinateNormProperties p) (_ : IndependenceStatement p) : CoordinateChangeSplitting p := of_nu hN
-~~~
+In this directory, [CoordinateChange.Main](Main.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProductConnection.lean](ProductConnection.lean#L45) at line 45
+- $\lbrace k : \mathbb{N} \rbrace$
 
-~~~lean
-theorem mapMatrix_coordChange_smul {k : ℕ} (c : PS m Z.G.CC) (M : Matrix (Fin k) (Fin k) (PS m Z.G.CC)) :
-~~~
+- $( y : \mathsf{Fin} \thinspace k \to \mathbf{N1} \thinspace m \thinspace Z . G . \mathsf{CC} )$
+
+Here $\mathbf{N1}$ denotes `LeafSeriesFractionField`.
+
+The conclusion is
+
+$$
+\exists x , \mathsf{coordChangeVec} \thinspace Z \thinspace x = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coordChangeVec_surjective
+    {k : ℕ}
+    (y : Fin k → LeafSeriesFractionField m Z.G.CC) :
+    ∃ x, coordChangeVec Z x = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProductConnection"]
+    m1["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.LeafConnection.CoordinateChange.Main"]
+    m2["LeafConnection.Main"]
+    m3["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>LeafConnection.CoordinateChange.Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[CoordinateChange.ProductConnection](ProductConnection.lean) · [CoordinateChange.Main](Main.lean) · [LeafConnection.Main](../Main.lean) · [CoordinateChange.Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/LeafConnection/CoordinateChange/Main.lean)
 
 ## Files here
 
@@ -64,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedGroupsModuloCusps | 1 | [CoordinateChange/OneVariableSeries](OneVariableSeries.lean) → [SpectralNormBound/DerivativeNorm](../../ClosedGroupsModuloCusps/SpectralNormBound/DerivativeNorm.lean) |
 | LevelDescent | 1 | [CoordinateChange/OneVariableSeries](OneVariableSeries.lean) → [LevelDescent/CoordinateNorm](../LevelDescent/CoordinateNorm.lean) |
 | Main.lean | 1 | [CoordinateChange/Main](Main.lean) → [LeafConnection/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

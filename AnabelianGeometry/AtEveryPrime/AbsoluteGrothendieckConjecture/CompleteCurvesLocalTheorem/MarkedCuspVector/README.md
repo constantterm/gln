@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [MarkedCuspVector/Main](Main.lean) → [CompleteCurvesLocalTheorem/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `markedCuspVector_of_cuspStatement_atEveryPrime`
 
-~~~lean
-theorem markedCuspVector_of_cuspStatement_atEveryPrime (hE : ClosedGroupDataExist₂AtEveryPrime p) (hC : CuspStatementAtEveryPrime p) : CuspVectorLinearTermPairingAtEveryPrime p := by
-~~~
+In this directory, [MarkedCuspVector.Main](Main.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Orthogonality.lean](Orthogonality.lean#L12) at line 12
+$$
+( \mathsf{hE} : \mathbf{N1}_{2} \mathsf{AtEveryPrime} \thinspace p )
+$$
 
-~~~lean
-theorem eq_zero_of_orthogonal_weight_one_atEveryPrime (X : ClosedSurfaceGroupGalois.L0.BaseAtEveryPrime p) {V : Subgroup X.F} (hV : IsOpen (V : Set X.F)) {g : ℕ} {a b : Fin g → V}
-~~~
+- $( \mathsf{hC} : \mathbf{N2} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `ClosedGroupDataExist`, $\mathbf{N2}$ denotes `CuspStatementAtEveryPrime`, $\mathbf{N3}$ denotes `CuspVectorLinearTermPairingAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N3} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem markedCuspVector_of_cuspStatement_atEveryPrime
+    (hE : ClosedGroupDataExist₂AtEveryPrime p)
+    (hC : CuspStatementAtEveryPrime p) :
+    CuspVectorLinearTermPairingAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlanePairing"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>CompleteCurvesLocalTheorem.MarkedCuspVector.Main"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>CompleteCurvesLocalTheorem.MarkedCuspVector.Main"]
+    m3["OneCuspDefs"]
+    m4["CompleteCurves<br/>LocalTheorem.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[MarkedCuspVector.PlanePairing](PlanePairing.lean) · [MarkedCuspVector.Main](Main.lean) · [MarkedCuspVector.Main](../../../../AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/MarkedCuspVector/Main.lean) · [ConstantClasses.OneCuspDefs](../ConstantClasses/OneCuspDefs.lean) · [CompleteCurvesLocalTheorem.Main](../Main.lean)
 
 ## Files here
 
@@ -58,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | HomologyCharacter | 1 | [MarkedCuspVector/Orthogonality](Orthogonality.lean) → [ConstantClasses/PlanePair](../../HomologyCharacter/ClosedSurfaceGroups/ConstantClasses/PlanePair.lean) |
 | Main.lean | 1 | [MarkedCuspVector/Main](Main.lean) → [CompleteCurvesLocalTheorem/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [FromGeneratorBound](FromGeneratorBound.lean), i
 
 [LevelZeroFiniteness/FromGeneratorBound](FromGeneratorBound.lean) → [LimitsOfCurves/BoundedOrderGroups](../../ModuliSpaces/LimitsOfCurves/BoundedOrderGroups.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FromGeneratorBound.lean](FromGeneratorBound.lean#L90) at line 90
+## Statement of `afr_succ_le_afr`
 
-~~~lean
-theorem levelZeroFiniteness_of_generator_and_torsion_bounds (hOp : FrattiniOpenness.FrattiniSeriesIsOpen) (hGen : TopologicalGeneratorBound) (hRk : PicardTorsionOrderBound) :
-~~~
+In this directory, [LevelZeroFiniteness.FrattiniIndexBound](FrattiniIndexBound.lean#L18) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FromOrderBound.lean](FromOrderBound.lean#L58) at line 58
+- $( G : \mathsf{Type} )$
 
-~~~lean
-theorem fin0Leaf_of (hOp : FrattiniOpenness.FrattiniSeriesIsOpen) (hGp : FrattiniQuotientOrderBound) (hRk : PicardTorsionOrderBound) : Fin0Leaf := by
-~~~
+- $[ \mathsf{Group} \thinspace G ]$
+
+- $( l \thinspace j : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\mathsf{afr} \thinspace G \thinspace l \thinspace ( j + 1 ) \le \mathsf{afr} \thinspace G \thinspace l \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma afr_succ_le_afr
+    (G : Type)
+    [Group G]
+    (l j : ℕ) :
+    afr G l (j + 1) ≤ afr G l j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrattiniIndexBound"]
+    m1["FromGeneratorBound"]
+    m2["FrattiniSeries"]
+    m3["BoundedOrderGroups"]
+    m4["GroupProperties"]
+    m0 --> m1
+    m0 --> m2
+    m1 --> m3
+    m2 --> m4
+```
+
+[LevelZeroFiniteness.FrattiniIndexBound](FrattiniIndexBound.lean) · [LevelZeroFiniteness.FromGeneratorBound](FromGeneratorBound.lean) · [MultiplicityOneTower.FrattiniSeries](../MultiplicityOneTower/FrattiniSeries.lean) · [LimitsOfCurves.BoundedOrderGroups](../../ModuliSpaces/LimitsOfCurves/BoundedOrderGroups.lean) · [MultiplicityOneTower.GroupProperties](../MultiplicityOneTower/GroupProperties.lean)
 
 ## Files here
 
@@ -66,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ModuliSpaces | 3 | [LevelZeroFiniteness/FromGeneratorBound](FromGeneratorBound.lean) → [LimitsOfCurves/BoundedOrderGroups](../../ModuliSpaces/LimitsOfCurves/BoundedOrderGroups.lean) |
 | Assembly | 2 | [LevelZeroFiniteness/FromGeneratorBound](FromGeneratorBound.lean) → [FiniteClasses/LimitsAndFiniteness](../../Assembly/FiniteClasses/LimitsAndFiniteness.lean) |
 | MultiplicityOneTower | 2 | [LevelZeroFiniteness/GeneratorBound](GeneratorBound.lean) → [MultiplicityOneTower/GroupProperties](../MultiplicityOneTower/GroupProperties.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

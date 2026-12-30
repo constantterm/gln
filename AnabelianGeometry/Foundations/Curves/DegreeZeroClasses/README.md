@@ -16,17 +16,67 @@ One exit from this directory is [FamilyStatement](FamilyStatement.lean), importe
 
 [DegreeZeroClasses/FamilyStatement](FamilyStatement.lean) → [FibreDifference/Main](../../Assembly/FibreDifference/Main.lean) → … 25 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FamilyStatement.lean](FamilyStatement.lean#L51) at line 51
+## Statement of `SaOMove_deg_nonneg`
 
-~~~lean
-theorem SaO2Out_of (hG : GoodDivisorSetsNonempty) (hMv : GoodDivisorSetsMeet) (hFn : CommonReducedMemberExists) (hOp : GoodDivisorSetOpen)
-~~~
+In this directory, [DegreeZeroClasses.MovingStep](MovingStep.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PolynomialCondition.lean](PolynomialCondition.lean#L21) at line 21
+- $\lbrace k \thinspace F : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem SaOOpH_ident {k F : Type} [Field k] [Field F] [Algebra k F] (D₀ J X B : HDiv k F)
-~~~
+- $[ \mathsf{Field} \thinspace k ]$
+
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $[ \mathsf{Algebra} \thinspace k \thinspace F ]$
+
+- $( \mathsf{hd1} : \forall V : \mathsf{HPlace} \thinspace k \thinspace F , V . \mathsf{deg} = 1 )$
+
+- $( Q : \mathsf{HDiv} \thinspace k \thinspace F )$
+
+- $( \mathsf{hQ} : 0 \le Q )$
+
+The conclusion is
+
+$$
+0 \le Q . \mathsf{deg}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem SaOMove_deg_nonneg
+    {k F : Type}
+    [Field k]
+    [Field F]
+    [Algebra k F]
+    (hd1 : ∀ V : HPlace k F, V.deg = 1)
+    (Q : HDiv k F)
+    (hQ : 0 ≤ Q) :
+    0 ≤ Q.deg
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FamilyStatement"]
+    m1["MovingStep"]
+    m2["MovingLemma"]
+    m3["PrincipalDegreeZero"]
+    m4["DegreeZeroClasses.Main"]
+    m5["FibreDifference.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[DegreeZeroClasses.FamilyStatement](FamilyStatement.lean) · [DegreeZeroClasses.MovingStep](MovingStep.lean) · [RiemannRoch.MovingLemma](../Curves/RiemannRoch/MovingLemma.lean) · [RiemannRoch.PrincipalDegreeZero](../Curves/RiemannRoch/PrincipalDegreeZero.lean) · [DegreeZeroClasses.Main](Main.lean) · [FibreDifference.Main](../../Assembly/FibreDifference/Main.lean)
 
 ## Files here
 
@@ -64,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FibreDifference | 18 | [DegreeZeroClasses/FamilyStatement](FamilyStatement.lean) → [FibreDifference/AlmostEveryPlace](../FibreDifference/AlmostEveryPlace.lean) |
 | Assembly | 10 | [DegreeZeroClasses/BaseCase](BaseCase.lean) → [FibreDifference/Main](../../Assembly/FibreDifference/Main.lean) |
 | ReducedDivisors | 2 | [DegreeZeroClasses/BaseCase](BaseCase.lean) → [ReducedDivisors/Main03](../ReducedDivisors/Main03.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

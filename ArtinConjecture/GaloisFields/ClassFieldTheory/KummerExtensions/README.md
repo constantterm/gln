@@ -16,17 +16,50 @@ One exit from this directory is [KernelRotation](KernelRotation.lean), imported 
 
 [KummerExtensions/KernelRotation](KernelRotation.lean) → [FixedPrimes/FamilyTheorems](../../../SolubleLayers/LinearMethod/FixedPrimes/FamilyTheorems.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [KernelRotation.lean](KernelRotation.lean#L152) at line 152
+## Statement of `exists_rot`
 
-~~~lean
-theorem vFacts_holds : VFacts := fun _ _ _ D D' he hK =>
-~~~
+In this directory, [KummerExtensions.KernelRotation](KernelRotation.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ChebotarevFixedPlaces.lean](ChebotarevFixedPlaces.lean#L26) at line 26
+- $( D : \mathsf{Setting} \thinspace p )$
 
-~~~lean
-theorem chebFix_holds : ChebFix := by
-~~~
+- $( a : \mathsf{ZMod} \thinspace p )$
+
+The conclusion is
+
+$$
+\exists h \in D . K \omega , \mathsf{eps} \thinspace p \thinspace h = 1 \land D . \mathsf{rot} \thinspace h = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_rot
+    (D : Setting p)
+    (a : ZMod p) :
+    ∃ h ∈ D.Kω, eps p h = 1 ∧ D.rot h = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Representation"]
+    m1["KernelRotation"]
+    m2["GaloisSide"]
+    m3["FamilyTheorems"]
+    m4["Assembly"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[BasicData.Representation](../../../SolubleLayers/FittingIdeals/BasicData/Representation.lean) · [KummerExtensions.KernelRotation](KernelRotation.lean) · [GaloisFamilies.GaloisSide](../../Statements/GaloisFamilies/GaloisSide.lean) · [FixedPrimes.FamilyTheorems](../../../SolubleLayers/LinearMethod/FixedPrimes/FamilyTheorems.lean) · [CyclicExtension.Assembly](../../GaloisRepresentations/CyclicExtension/Assembly.lean)
 
 ## Files here
 
@@ -64,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 2 | [KummerExtensions/ClassGroupAndUnits](ClassGroupAndUnits.lean) → [RamificationAndTwists/ConjugationLemmas](../../Families/RamificationAndTwists/ConjugationLemmas.lean) |
 | GrunwaldWang | 2 | [KummerExtensions/ChebotarevFixedPlaces](ChebotarevFixedPlaces.lean) → [GrunwaldWang/TotallyRamifiedCyclic](../GrunwaldWang/TotallyRamifiedCyclic.lean) |
 | SolubleLayers | 1 | [KummerExtensions/KernelRotation](KernelRotation.lean) → [FixedPrimes/FamilyTheorems](../../../SolubleLayers/LinearMethod/FixedPrimes/FamilyTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

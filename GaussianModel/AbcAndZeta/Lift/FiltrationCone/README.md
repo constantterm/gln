@@ -16,17 +16,49 @@ One exit from this directory is [LocalPairing](LocalPairing.lean), imported by [
 
 [FiltrationCone/LocalPairing](LocalPairing.lean) → [Height/Limit](../Height/Limit.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalPairing.lean](LocalPairing.lean#L253) at line 253
+## Statement of `one_le_dyadicScale`
 
-~~~lean
-theorem coneAdd (clean : P.PreservesInner x z) (clean' : P.PreservesInner x' z) :
-~~~
+In this directory, [FiltrationCone.Defs](Defs.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CenteredPoints.lean](CenteredPoints.lean#L137) at line 137
+- $( k : \mathbb{N} )$
 
-~~~lean
-theorem isConeEmbedding_reduce_centered : IsConeEmbedding fun ξ : centered G => G.reduce ξ.1 :=
-~~~
+The conclusion is
+
+$$
+1 \le \mathsf{dyadicScale} \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_le_dyadicScale
+    (k : ℕ) :
+    1 ≤ dyadicScale k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteSum"]
+    m1["FiltrationCone.Defs"]
+    m2["Main"]
+    m3["HarderNarasimhan.Defs"]
+    m4["GenericReduction"]
+    m5["Reduction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CatZeroCone.FiniteSum](../../../../ForMathlib/CatZeroCone/FiniteSum.lean) · [FiltrationCone.Defs](Defs.lean) · [Adelic.Main](../../Model/Adelic/Main.lean) · [HarderNarasimhan.Defs](../../ModuloPrime/ParabolicBundle/HarderNarasimhan/Defs.lean) · [FiltrationCone.GenericReduction](GenericReduction.lean) · [Pencil.Reduction](../Pencil/Reduction.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Pencil | 2 | [FiltrationCone/Defs](Defs.lean) → [Pencil/Reduction](../Pencil/Reduction.lean) |
 | Height | 1 | [FiltrationCone/LocalPairing](LocalPairing.lean) → [Height/Limit](../Height/Limit.lean) |
 | Zeta | 1 | [FiltrationCone/LocalPairing](LocalPairing.lean) → [FixedPrime/IndependentVariables](../../Zeta/FixedPrime/IndependentVariables.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

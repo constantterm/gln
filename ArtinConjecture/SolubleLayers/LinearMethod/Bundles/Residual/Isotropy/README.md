@@ -16,17 +16,45 @@ One exit from this directory is [BilinearForm](BilinearForm.lean), imported by [
 
 [Isotropy/BilinearForm](BilinearForm.lean) → [Residual/Isotropy](../Isotropy.lean) → … 16 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [BilinearForm.lean](BilinearForm.lean#L84) at line 84
+## Statement of `C_mono`
 
-~~~lean
-theorem bilinearForm_eq_zero_on_ker (t : Bool) (par : ∀ Q, B.Splits Q → ∃ Q' ⊇ Q, B.Splits Q' ∧ ∃ N : Mod X Q' S η, ∀ J J' : Finset Q', Odd (J.card + J'.card) →
-~~~
+In this directory, [Isotropy.BilinearForm](BilinearForm.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaussPointCharts.lean](GaussPointCharts.lean#L125) at line 125
+- $( \mathsf{le} : Q \subseteq Q^{\prime} )$
 
-~~~lean
-theorem values (hT : IsPrimeSet D.K T) {h : Fin (rK D) → D.GK → ZMod p → A} (hh : ∀ i, h i ∈ (rep X η).cocycles Ω T)
-~~~
+The conclusion is
+
+$$
+C \thinspace X \thinspace Q \thinspace S \thinspace \eta \le C \thinspace X \thinspace Q^{\prime} \thinspace S \thinspace \eta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem C_mono
+    (le : Q ⊆ Q') :
+    C X Q S η ≤ C X Q' S η
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussPointCharts"]
+    m1["BilinearForm"]
+    m2["Isotropy"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Isotropy.GaussPointCharts](GaussPointCharts.lean) · [Isotropy.BilinearForm](BilinearForm.lean) · [Residual.Isotropy](../Isotropy.lean) · [Residual.Main](../Main.lean)
 
 ## Files here
 
@@ -55,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Isotropy.lean | 1 | [Isotropy/BilinearForm](BilinearForm.lean) → [Residual/Isotropy](../Isotropy.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

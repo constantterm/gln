@@ -16,11 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [PotentialDiagona
 
 [PointDatum/Main](Main.lean) → [PointData/DatumOfPoint](../../RankInduction/PotentialDiagonalizability/PointData/DatumOfPoint.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L761) at line 761
+## Statement of `constantTerm_galois_ainf`
 
-~~~lean
-theorem ptDat_main {n : ℕ} (B : Base p) {E : PadicCoeffField p} [FiniteDimensional ℚ_[p] E] (ϖ : OE E) (hE : IsSplittingCoefficientField B E ϖ)
-~~~
+In this directory, [PointDatum.Main](Main.lean#L244) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( g : \Gamma \thinspace p )$
+
+- $( a : \mathsf{Ainf} \thinspace p )$
+
+The conclusion is
+
+$$
+\mathsf{piA} \thinspace p \thinspace ( \sigma A \thinspace g \thinspace a ) = \sigma A \thinspace g \thinspace ( \mathsf{piA} \thinspace p \thinspace a )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem constantTerm_galois_ainf
+    (g : Γ p)
+    (a : Ainf p) :
+    piA p (σA g a) = σA g (piA p a)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Frame"]
+    m1["Main"]
+    m2["GaloisTwist"]
+    m3["SmithForm"]
+    m4["DatumOfPoint"]
+    m5["FixedMatrix"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AuxiliaryFields.Frame](../../RankInduction/PotentialDiagonalizability/AuxiliaryFields/Frame.lean) · [PointDatum.Main](Main.lean) · [Perturbation.GaloisTwist](../../RankInduction/PotentialDiagonalizability/Perturbation/GaloisTwist.lean) · [PointData.SmithForm](../../RankInduction/PotentialDiagonalizability/PointData/SmithForm.lean) · [PointData.DatumOfPoint](../../RankInduction/PotentialDiagonalizability/PointData/DatumOfPoint.lean) · [LocalPath.FixedMatrix](../../../AllFields/EveryField/Automorphy/LocalPath/FixedMatrix.lean)
 
 ## Files here
 
@@ -46,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllFields | 1 | [PointDatum/Main](Main.lean) → [LocalPath/FixedMatrix](../../../AllFields/EveryField/Automorphy/LocalPath/FixedMatrix.lean) |
 | RankInduction | 1 | [PointDatum/Main](Main.lean) → [PointData/DatumOfPoint](../../RankInduction/PotentialDiagonalizability/PointData/DatumOfPoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

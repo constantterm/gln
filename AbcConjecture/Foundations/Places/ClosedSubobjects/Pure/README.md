@@ -16,17 +16,50 @@ One exit from this directory is [IndexFunction](IndexFunction.lean), imported by
 
 [Pure/IndexFunction](IndexFunction.lean) → [SlabBounds/Spans](../../SlabBounds/Spans.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [IndexFunction.lean](IndexFunction.lean#L177) at line 177
+## Statement of `exists_isLUB_terms`
 
-~~~lean
-theorem rel_uniformizerPow_of_pure (h : T.Pure S) {t : ℝ} (ht : 0 ≤ t) :
-~~~
+In this directory, [Pure.ChainJoin](ChainJoin.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Join.lean](Join.lean#L42) at line 42
+- $( \mathsf{hA} : \forall b , T . \mathsf{Pure} \thinspace ( A \thinspace b ) )$
 
-~~~lean
-theorem exists_isLUB {G : Set (T.Sub ι)} (hG : ∀ g ∈ G, g ∈ T.C ι) {φ : ℝ} (hφ : T.pw φ (T.o.pow ι) ∈ G)
-~~~
+- $( a \thinspace c : \mathbb{R} )$
+
+The conclusion is
+
+$$
+\exists N \in T . L \thinspace \iota , \mathsf{IsLUB} \thinspace ( \mathsf{terms} \thinspace A \thinspace a \thinspace c ) \thinspace N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_isLUB_terms
+    (hA : ∀ b, T.Pure (A b))
+    (a c : ℝ) :
+    ∃ N ∈ T.L ι, IsLUB (terms A a c) N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Join"]
+    m1["ChainJoin"]
+    m2["Increments"]
+    m3["Pure"]
+    m4["GridAverage"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Pure.Join](Join.lean) · [Pure.ChainJoin](ChainJoin.lean) · [Real.Increments](../../../Preliminaries/Real/Increments.lean) · [ClosedSubobjects.Pure](../Pure.lean) · [SlabBounds.GridAverage](../../SlabBounds/GridAverage.lean)
 
 ## Files here
 
@@ -56,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SlabBounds | 3 | [Pure/IndexFunction](IndexFunction.lean) → [SlabBounds/Spans](../../SlabBounds/Spans.lean) |
 | Pure.lean | 2 | [Pure/ChainJoin](ChainJoin.lean) → [ClosedSubobjects/Pure](../Pure.lean) |
 | WittJets | 1 | [Pure/IndexFunction](IndexFunction.lean) → [RelativeLengths/RelativeLength](../../../WittJets/LiouvillePoints/RelativeLengths/RelativeLength.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

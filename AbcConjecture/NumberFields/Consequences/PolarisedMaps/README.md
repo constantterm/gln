@@ -16,17 +16,49 @@ One exit from this directory is [AbsoluteSiegelLemma](AbsoluteSiegelLemma.lean),
 
 [PolarisedMaps/AbsoluteSiegelLemma](AbsoluteSiegelLemma.lean) → [Minkowski/Statements](../../Polarised/Hull/Minkowski/Statements.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AbsoluteSiegelLemma.lean](AbsoluteSiegelLemma.lean#L14) at line 14
+## Statement of `vojtaWeak_of_strong`
 
-~~~lean
-structure Gauge (K : Type) [Field K] [NumberField K] (n : ℕ) where
-~~~
+In a related module on the import path, [WeakDiscriminant.ProductFormulas](../../Vojta/WeakDiscriminant/ProductFormulas.lean#L104) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LimitSystem.lean](LimitSystem.lean#L35) at line 35
+- $( h : \mathsf{VojtaStrong} )$
 
-~~~lean
-structure Scale : Type 1 where
-~~~
+The conclusion is
+
+$$
+\mathsf{VojtaWeak}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem vojtaWeak_of_strong
+    (h : VojtaStrong) :
+    VojtaWeak
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProductFormulas"]
+    m1["LimitSystem"]
+    m2["PolarisedMaps.Statement"]
+    m3["Defs"]
+    m4["AbsoluteSiegelLemma"]
+    m5["WeakDiscriminant.<br/>Statement"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[WeakDiscriminant.ProductFormulas](../../Vojta/WeakDiscriminant/ProductFormulas.lean) · [PolarisedMaps.LimitSystem](LimitSystem.lean) · [PolarisedMaps.Statement](Statement.lean) · [SharpDiscriminant.Defs](../../Vojta/SharpDiscriminant/Defs.lean) · [PolarisedMaps.AbsoluteSiegelLemma](AbsoluteSiegelLemma.lean) · [WeakDiscriminant.Statement](../../Vojta/WeakDiscriminant/Statement.lean)
 
 ## Files here
 
@@ -55,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Polarised | 1 | [PolarisedMaps/AbsoluteSiegelLemma](AbsoluteSiegelLemma.lean) → [Minkowski/Statements](../../Polarised/Hull/Minkowski/Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

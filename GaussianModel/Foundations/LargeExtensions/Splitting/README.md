@@ -16,17 +16,47 @@ One exit from this directory is [Completion](Completion.lean), imported by [Diff
 
 [Splitting/Completion](Completion.lean) → [Marginals/Limit](../../../FiniteCovers/Diffusion/Marginals/Limit.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Completion.lean](Completion.lean#L104) at line 104
+## Statement of `Tilt.hasSlopes_iff`
 
-~~~lean
-theorem FreeC4.exists_completion_keepsSlopes (c : FreeC4 L) : ∃ (K : Lin) (_ : World K) (φ : Ext L K), IsCompletion φ ∧ KeepsSlopes φ ∧ C4 K :=
-~~~
+In this directory, [Splitting.FreeObjectsToBundles](FreeObjectsToBundles.lean#L91) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L31) at line 31
+- $\lbrace \mu \rbrace$
 
-~~~lean
-theorem exists_extension_neutral_of_infinite_primes (π : PrimeDivisors L ℕ) : ∃ (L' : Lin) (_ : World L') (φ : Ext L L') (τ : PartialFieldEmb N L'), φ.Keeps ∧ (Neutral : Class L').HasSwaps ∧
-~~~
+The conclusion is
+
+$$
+t . \mathsf{HasSlopes} \thinspace D \thinspace \mu \leftrightarrow t . \mathsf{law} \thinspace D = \mu
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Tilt.hasSlopes_iff
+    {μ} :
+    t.HasSlopes D μ ↔ t.law D = μ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["FreeObjectsToBundles"]
+    m2["LimitStability"]
+    m3["AlgebraicSubspaces"]
+    m4["SummandSlopes"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Splitting.Defs](Defs.lean) · [Splitting.FreeObjectsToBundles](FreeObjectsToBundles.lean) · [Splitting.LimitStability](LimitStability.lean) · [Splitting.AlgebraicSubspaces](AlgebraicSubspaces.lean) · [Splitting.SummandSlopes](SummandSlopes.lean)
 
 ## Files here
 
@@ -71,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MaassForms | 1 | [Splitting/Completion](Completion.lean) → [Depth/LocalEstimates](../../../MaassForms/RemoteFields/Depth/LocalEstimates.lean) |
 | Main.lean | 1 | [Splitting/Main](Main.lean) → [Foundations/Main](../../Main.lean) |
 | RankTwo | 1 | [Splitting/Twist](Twist.lean) → [Minkowski/Semistable](../../../RankTwo/SecondReduction/Series/Minkowski/Semistable.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

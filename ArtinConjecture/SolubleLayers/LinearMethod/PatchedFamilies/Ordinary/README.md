@@ -16,17 +16,46 @@ One exit from this directory is [ScalarOperators](ScalarOperators.lean), importe
 
 [Ordinary/ScalarOperators](ScalarOperators.lean) → [PatchedFamilies/EulerOrdinary](../EulerOrdinary.lean) → … 15 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ScalarOperators.lean](ScalarOperators.lean#L115) at line 115
+## Statement of `cls_zero`
 
-~~~lean
-theorem exists_unit (hp) (z : Ql J.p) : ∃ z', ‖z'‖ = 1 ∧ ∀ cc k (f : AbstractLevelHeckeAlgebra D c n →+* _), OrdVal cc f W0 k w hp ϖ (D.N - 1) z → OrdVal cc f W0 k w hp ϖ (D.N - 1) z' ∨ cc = 0 := by
-~~~
+In this directory, [Ordinary.ComplexBaseChange](ComplexBaseChange.lean#L78) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OrdinaryLine.lean](OrdinaryLine.lean#L43) at line 43
+- $\lbrace k \thinspace x \thinspace \xi \rbrace$
 
-~~~lean
-theorem euler {K : DworkFamily.St.Fld} [NumberField K] {φ : RamanujanSelberg.G K n → ℂ} {w σ a ε r Φ α v} {π : Z.Form} (L : LocalCorrespondence.IsLocalLanglandsData a ε r) (loc : ArtinGalois.Aut.Loc w φ σ)
-~~~
+- $( h : ( x , \xi ) \in \mathsf{cls} \thinspace X^{\prime} \thinspace ( k + 1 ) )$
+
+The conclusion is
+
+$$
+\xi = 0 \leftrightarrow \exists y , x = X^{\prime} . d \thinspace k \thinspace ( k + 1 ) \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cls_zero
+    {k x ξ}
+    (h : (x, ξ) ∈ cls X' (k + 1)) :
+    ξ = 0 ↔ ∃ y, x = X'.d k (k + 1) y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ComplexBaseChange"]
+    m1["CochainBaseChange"]
+    m2["Transfer"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[Ordinary.ComplexBaseChange](ComplexBaseChange.lean) · [Ordinary.CochainBaseChange](CochainBaseChange.lean) · [Ordinary.Transfer](Transfer.lean)
 
 ## Files here
 
@@ -68,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Complements | 2 | [Ordinary/OrdinaryLine](OrdinaryLine.lean) → [Ordinary/LocalValue](../../../Complements/LinearMethod/SphericalEigenvalues/Ordinary/LocalValue.lean) |
 | Assembly | 1 | [Ordinary/OrdinaryLine](OrdinaryLine.lean) → [Assembly/Ordinary](../../Assembly/Ordinary.lean) |
 | EulerOrdinary.lean | 1 | [Ordinary/ScalarOperators](ScalarOperators.lean) → [PatchedFamilies/EulerOrdinary](../EulerOrdinary.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

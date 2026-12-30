@@ -16,17 +16,58 @@ One exit from this directory is [Statements](Statements.lean), imported by [Thir
 
 [Part04/Statements](Statements.lean) → [Part06/Statements](../Part06/Statements.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L7) at line 7
+## Statement of `dn_s`
 
-~~~lean
-def ForallOrbitFibration (R : ∀ (G Y B : Type) [Group G] [TopologicalSpace G] [TopologicalSpace Y] [TopologicalSpace B] [MulAction G Y], (Y → B) → Set B → Prop) : Prop := ∀ (G Y B : Type) [Group G] [Top…
-~~~
+In this directory, [Part04.Part03](Part03.lean#L72) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L148) at line 148
+- $\lbrace P : \mathbf{N1} \thinspace F \thinspace \iota \rbrace$
 
-~~~lean
-theorem classesTransferBetweenPrimes_holds : ClassesTransferBetweenPrimes := classesTransferBetweenPrimes_of_padicSimpson (lp_of liftsExist_holds) puncturedLineGroupFree_holds liftingStatement_holds
-~~~
+- $( m : \mathbf{N2} \thinspace t \thinspace P \thinspace P )$
+
+- $( u )$
+
+- $( n : u \notin \mathsf{Set} . \mathsf{range} \thinspace \iota )$
+
+Here $\mathbf{N1}$ denotes `SphereValuedPlaces`, $\mathbf{N2}$ denotes `JoinedAmongEmbeddings`.
+
+The conclusion is
+
+$$
+\exists Q , \mathbf{N2} \thinspace t \thinspace P \thinspace Q \land Q . 1 \thinspace t = u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dn_s
+    {P : SphereValuedPlaces F ι}
+    (m : JoinedAmongEmbeddings t P P)
+    (u)
+    (n : u ∉ Set.range ι) :
+    ∃ Q, JoinedAmongEmbeddings t P Q ∧ Q.1 t = u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["Part03"]
+    m2["Part05"]
+    m3["Part08"]
+    m4["Part02"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Part04.Part01](Part01.lean) · [Part04.Part03](Part03.lean) · [Part04.Part05](Part05.lean) · [Part04.Part08](Part08.lean) · [Part04.Part02](Part02.lean)
 
 ## Files here
 
@@ -66,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FreeCase | 2 | [Part04/Part02](Part02.lean) → [FreeCase/Part03](../../../FreeCase/Part03.lean) |
 | Monodromy | 2 | [Part04/Part02](Part02.lean) → [LemmasPart09/Part06](../../../Monodromy/LemmasPart09/Part06.lean) |
 | Part06 | 1 | [Part04/Statements](Statements.lean) → [Part06/Statements](../Part06/Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

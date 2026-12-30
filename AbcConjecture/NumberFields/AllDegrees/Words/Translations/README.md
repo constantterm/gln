@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [AllDegrees/Words
 
 [Translations/Main](Main.lean) → [Words/Main](../Main.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L5) at line 5
+## Statement of `length_trace_le_one₂`
 
-~~~lean
-theorem moduleMoves : ModuleMoves := AbcNumberFields.DegreeFree.moduleMoves
-~~~
+In this directory, [Translations.GradedModule](GradedModule.lean#L113) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GradedModule.lean](GradedModule.lean#L227) at line 227
+- $( X : \mathsf{Geo} \thinspace p \thinspace \Omega \thinspace j \thinspace \kappa )$
 
-~~~lean
-theorem moduleMoves : ModuleMoves := by
-~~~
+- $( P : \mathsf{Par} )$
+
+- $( S : \Omega . \mathsf{Sub} \thinspace \mathsf{Unit} )$
+
+The conclusion is
+
+$$
+\mathsf{lg} \thinspace ( X . \mathsf{tr} \thinspace P \thinspace S ) \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem length_trace_le_one₂
+    (X : Geo p Ω j κ)
+    (P : Par)
+    (S : Ω.Sub Unit) :
+    lg (X.tr P S) ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WittPointCorrespondence"]
+    m1["GradedModule"]
+    m2["Translations.Main"]
+    m3["Correspondence"]
+    m4["Words.Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[AllDegrees.WittPointCorrespondence](../../WittPointCorrespondence.lean) · [Translations.GradedModule](GradedModule.lean) · [Translations.Main](Main.lean) · [TwoParameters.Correspondence](../../TwoParameters/Correspondence.lean) · [Words.Main](../Main.lean)
 
 ## Files here
 
@@ -52,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Translations/Main](Main.lean) → [Words/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

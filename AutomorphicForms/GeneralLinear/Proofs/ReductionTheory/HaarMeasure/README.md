@@ -16,17 +16,47 @@ One exit from this directory is [Unimodularity](Unimodularity.lean), imported by
 
 [HaarMeasure/Unimodularity](Unimodularity.lean) → [InfinitesimalCharacter/SmoothDual](../../ArchimedeanParameters/InfinitesimalCharacter/SmoothDual.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Unimodularity.lean](Unimodularity.lean#L103) at line 103
+## Statement of `chi_mul`
 
-~~~lean
-theorem main : St_mat → ReductionTheoryDef3 → St_iw → ReductionTheoryDef5 := by
-~~~
+In this directory, [HaarMeasure.RowHaarCharacter](RowHaarCharacter.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RowMeasure.lean](RowMeasure.lean#L11) at line 11
+- $( g \thinspace h : G \thinspace k \thinspace n )$
 
-~~~lean
-theorem main : GeneralLinearForms.AdelicAnalysis.St_box → GeneralLinearForms.AdelicAnalysis.AllIdeleLogNormProperties → GeneralLinearForms.AdelicAnalysis.St_scal → GeneralLinearForms.AdelicAnalysis.St_a…
-~~~
+The conclusion is
+
+$$
+\mathsf{chi} \thinspace ( g \cdot h ) = \mathsf{chi} \thinspace g \cdot \mathsf{chi} \thinspace h
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem chi_mul
+    (g h : G k n) :
+    chi (g * h) = chi g * chi h
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["RowHaarCharacter"]
+    m2["HaarCharacterBound"]
+    m3["RowMeasure"]
+    m4["TranslationInvariance"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[ReductionTheory.Part01](../../../ReductionTheory/Part01.lean) · [HaarMeasure.RowHaarCharacter](RowHaarCharacter.lean) · [HaarMeasure.HaarCharacterBound](HaarCharacterBound.lean) · [HaarMeasure.RowMeasure](RowMeasure.lean) · [DeterminantSlices.TranslationInvariance](../DeterminantSlices/TranslationInvariance.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanParameters | 1 | [HaarMeasure/Unimodularity](Unimodularity.lean) → [InfinitesimalCharacter/SmoothDual](../../ArchimedeanParameters/InfinitesimalCharacter/SmoothDual.lean) |
 | EigenvectorFromZeros | 1 | [HaarMeasure/Unimodularity](Unimodularity.lean) → [Preliminaries/Closure](../../EigenvectorFromZeros/Preliminaries/Closure.lean) |
 | GammaMultiplicativity | 1 | [HaarMeasure/Unimodularity](Unimodularity.lean) → [InverseTranspose/MeasureAndConvolution](../../GammaMultiplicativity/InverseTranspose/MeasureAndConvolution.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,43 @@ One exit from this directory is [Main](Main.lean), imported by [PCurvature/Frobe
 
 [StepanovMethod/Main](Main.lean) → [Frobenius/Main](../Frobenius/Main.lean) → … 2 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [Main.lean](Main.lean#L23) at line 23
+## Statement of `ev_C`
 
-~~~lean
-theorem Sys.Irred.algebraic_of_torsion {S : Sys K ι} (hS : S.Irred) {C m : ℕ} (hm : 0 < m)
-~~~
+In this directory, [StepanovMethod.PairPolynomials](PairPolynomials.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L13) at line 13
+- $( c )$
 
-~~~lean
-structure Sys.Reduction (S : Sys K ι) (C p : ℕ) [Fact p.Prime] where
-~~~
+The conclusion is
+
+$$
+\mathsf{ev} \thinspace g \thinspace x \thinspace w \thinspace Z \thinspace ( . C \thinspace c ) = g \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ev_C
+    (c) :
+    ev g x w Z (.C c) = g c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PairPolynomials"]
+    m1["DegreeBound"]
+    m2["FrobeniusProduct"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[StepanovMethod.PairPolynomials](PairPolynomials.lean) · [StepanovMethod.DegreeBound](DegreeBound.lean) · [StepanovMethod.FrobeniusProduct](FrobeniusProduct.lean)
 
 ## Files here
 
@@ -60,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Frobenius | 2 | [StepanovMethod/Main](Main.lean) → [Frobenius/Main](../Frobenius/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

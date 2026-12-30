@@ -16,17 +16,45 @@ One exit from this directory is [ProductMeasure](ProductMeasure.lean), imported 
 
 [UnipotentQuotient/ProductMeasure](ProductMeasure.lean) → [OrbitSum/FixedAdeleVolume](../OrbitSum/FixedAdeleVolume.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ProductMeasure.lean](ProductMeasure.lean#L13) at line 13
+## Statement of `mu_D0`
 
-~~~lean
-theorem prod_form (g : GlobalChoices k) (N : ℕ) (e : ConjFixedAdelicUnipotent g N × UnipotentSectionCoordinates g N ≃ᵐ AdelicUpperUnipotent k N) (he : IsCoord g N e) (μp : Measure (ConjFixedAdeles g))
-~~~
+In this directory, [UnipotentQuotient.VolumeOne](VolumeOne.lean#L70) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProductDecomposition.lean](ProductDecomposition.lean#L26) at line 26
+- $( g : \mathsf{GlobalChoices} \thinspace k )$
 
-~~~lean
-theorem orbitSum_of_haarProduct_of_volumeOne (ha : UnipotentFundamentalDomainIntegral) (he : UnipotentMeasurableCoordinates) (h1 : UnipotentHaarProduct) (h2 : UnipotentFundamentalDomainExists) (h3 : Uni…
-~~~
+The conclusion is
+
+$$
+g . \mu \thinspace ( \mathsf{GT} . \mathsf{San} . \mathsf{D0} \thinspace k ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mu_D0
+    (g : GlobalChoices k) :
+    g.μ (GT.San.D0 k) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FundamentalDomain"]
+    m1["VolumeOne"]
+    m2["ExactFundamentalDomain"]
+    m3["Additive<br/>FundamentalDomain"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[AdelicDefinitionsGL2.FundamentalDomain](../../../../Functoriality/SmallRank/AutomorphicForms/AdelicDefinitionsGL2/FundamentalDomain.lean) · [UnipotentQuotient.VolumeOne](VolumeOne.lean) · [OrbitSum.ExactFundamentalDomain](../OrbitSum/ExactFundamentalDomain.lean) · [UnipotentQuotient.AdditiveFundamentalDomain](AdditiveFundamentalDomain.lean)
 
 ## Files here
 
@@ -60,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | OrbitSum | 3 | [UnipotentQuotient/ProductMeasure](ProductMeasure.lean) → [OrbitSum/FixedAdeleVolume](../OrbitSum/FixedAdeleVolume.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

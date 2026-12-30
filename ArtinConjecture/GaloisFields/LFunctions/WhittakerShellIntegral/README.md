@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/ZetaCoc
 
 [WhittakerShellIntegral/Main](Main.lean) → [ZetaCocycle/GodementJacquetGeneric](../../Assembly/ZetaCocycle/GodementJacquetGeneric.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L4) at line 4
+## Statement of `det_unipotentLowerRightBlock`
 
-~~~lean
-theorem ArtinGalois.ShellFunctionIntegrals.swappedIntegralFubini_holds : ArtinGalois.ShellFunctionIntegrals.SwappedIntegralFubini := by
-~~~
+In this directory, [WhittakerShellIntegral.LeftInvariance](LeftInvariance.lean#L126) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ReductionToTorus.lean](ReductionToTorus.lean#L169) at line 169
+- $( v : \mathsf{UnipotentIndex} \thinspace ( m + 1 ) \to x . K )$
 
-~~~lean
-theorem ArtinGalois.ShellFunctionIntegrals.swappedFunctionIntegral_holds : ArtinGalois.ShellFunctionIntegrals.SwappedFunctionIntegral := by
-~~~
+Here $\mathbf{N1}$ denotes `UnipotentLowerRightBlock`.
+
+The conclusion is
+
+$$
+( \mathbf{N1} \thinspace v ) . \mathsf{det} = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem det_unipotentLowerRightBlock
+    (v : UnipotentIndex (m + 1) → x.K) :
+    (UnipotentLowerRightBlock v).det = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnipotentCoordinates"]
+    m1["LeftInvariance"]
+    m2["ZetaIntegral"]
+    m3["RowColumnUnfolding"]
+    m4["ReductionToTorus"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[WhittakerShellIntegral.UnipotentCoordinates](UnipotentCoordinates.lean) · [WhittakerShellIntegral.LeftInvariance](LeftInvariance.lean) · [LocalFunctionalEquation.ZetaIntegral](../LocalFunctionalEquation/ZetaIntegral.lean) · [UnipotentUnfolding.RowColumnUnfolding](../../PadicGroups/UnipotentUnfolding/RowColumnUnfolding.lean) · [WhittakerShellIntegral.ReductionToTorus](ReductionToTorus.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 2 | [WhittakerShellIntegral/Main](Main.lean) → [ZetaCocycle/GodementJacquetGeneric](../../Assembly/ZetaCocycle/GodementJacquetGeneric.lean) |
 | SolubleLayers | 2 | [WhittakerShellIntegral/Main](Main.lean) → [Assembly/GodementJacquet](../../../SolubleLayers/LinearMethod/Assembly/GodementJacquet.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

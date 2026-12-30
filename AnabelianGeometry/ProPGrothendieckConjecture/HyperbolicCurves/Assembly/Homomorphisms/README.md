@@ -16,17 +16,44 @@ One exit from this directory is [Part03](Part03.lean), imported by [HyperbolicCu
 
 [Homomorphisms/Part03](Part03.lean) → [Assembly/Part03](../Part03.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part03.lean](Part03.lean#L8) at line 8
+## Statement of `surjectionGeometricOnForms_and`
 
-~~~lean
-theorem surjectionGeometricOverBase_holds : SurjectionGeometricOverBase := by
-~~~
+In this directory, [Homomorphisms.Part01](Part01.lean#L5) gives the following theorem. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L9) at line 9
+Here $\mathbf{N1}$ denotes `SurjectionGeometricOnForms`, $\mathbf{N2}$ denotes `UnipotentCompletionExamples`.
 
-~~~lean
-theorem surjectionGeometricOnHomology_and : SurjectionGeometricOnHomology ∧ UnipotentCompletionExamples := ⟨surjectionGeometricOnHomology_of_onForms surjectionGeometricOnForms_and.1 (h1c_of o1_holds y7_…
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \land \mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem surjectionGeometricOnForms_and :
+    SurjectionGeometricOnForms ∧ UnipotentCompletionExamples
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Linear.Part01"]
+    m1["Homomorphisms.Part01"]
+    m2["RowCoefficients"]
+    m3["Part02"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Linear.Part01](../Linear/Part01.lean) · [Homomorphisms.Part01](Part01.lean) · [Jets.RowCoefficients](../../MetabelianUnipotent/Jets/RowCoefficients.lean) · [Homomorphisms.Part02](Part02.lean)
 
 ## Files here
 
@@ -54,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Part03.lean | 1 | [Homomorphisms/Part03](Part03.lean) → [Assembly/Part03](../Part03.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

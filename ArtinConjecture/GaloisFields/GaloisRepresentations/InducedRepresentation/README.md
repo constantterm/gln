@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [InducedRepresentation/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `W0_lt_iff_lt`
 
-~~~lean
-theorem ArtinGalois.AutomorphyLiftingGlobalData.t_tau_holds : ArtinGalois.AutomorphyLiftingGlobalData.T_tau := by
-~~~
+In this directory, [InducedRepresentation.CharacterWeights](CharacterWeights.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main02.lean](Main02.lean#L4) at line 4
+- $\lbrace \kappa : \mathbb{N} \rbrace$
 
-~~~lean
-theorem ArtinGalois.BNodes19.irreducibleOfConjugatesDistinct_holds : ArtinGalois.BNodes19.IrreducibleOfConjugatesDistinct := by
-~~~
+- $( h \kappa : 0 \lt \kappa )$
+
+- $\lbrace a \thinspace b : \mathsf{Fin} \thinspace p \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{W0} \thinspace \mathsf{d3} \thinspace \kappa \thinspace a \lt \mathsf{W0} \thinspace \mathsf{d3} \thinspace \kappa \thinspace b \leftrightarrow ( a : \mathbb{N} ) \lt b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem W0_lt_iff_lt
+    {κ : ℕ}
+    (hκ : 0 < κ)
+    {a b : Fin p} :
+    W0 d3 κ a < W0 d3 κ b ↔ (a : ℕ) < b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CosetsAndCocycle"]
+    m1["CharacterWeights"]
+    m2["LeastWeight"]
+    m3["Reduction"]
+    m4["WeightStep"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[InducedRepresentation.CosetsAndCocycle](CosetsAndCocycle.lean) · [InducedRepresentation.CharacterWeights](CharacterWeights.lean) · [InducedRepresentation.LeastWeight](LeastWeight.lean) · [InducedRepresentation.Reduction](Reduction.lean) · [InducedRepresentation.WeightStep](WeightStep.lean)
 
 ## Files here
 
@@ -70,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 2 | [InducedRepresentation/Main02](Main02.lean) → [AutomorphicFamilies/Gluing](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/Gluing.lean) |
 | Assembly | 1 | [InducedRepresentation/Main02](Main02.lean) → [PartnerRepresentation/Properties](../../Assembly/PartnerRepresentation/Properties.lean) |
 | InducedIrreducibility | 1 | [InducedRepresentation/MonomialMatrix](MonomialMatrix.lean) → [InducedIrreducibility/BurnsideMonomial](../InducedIrreducibility/BurnsideMonomial.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [Dual](Dual.lean), imported by [LinearMethod/Ass
 
 [FamilyEulerProduct/Dual](Dual.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Dual.lean](Dual.lean#L63) at line 63
+## Statement of `esymm_eq_of_powerSum_eq`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.Tf.xMatchD2_holds : ArtinGalois.AutomorphicHeckeAnalysis.Tf.XMatchD2 := by
-~~~
+In this directory, [FamilyEulerProduct.TensorData](TensorData.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConjugateForm.lean](ConjugateForm.lean#L121) at line 121
+- $\lbrace a \thinspace b : \mathsf{Multiset} \thinspace \mathbb{C} \rbrace$
 
-~~~lean
-theorem satakeData_conjForm_ae_eq_star (f : RamanujanSelberg.Form F) (h : ArtinGalois.Aut.Sph f.φ) :
-~~~
+- $\lbrace N : \mathbb{N} \rbrace$
+
+- $( h : \forall m , 1 \le m \to m \le N \to \mathsf{psm} \thinspace a \thinspace m = \mathsf{psm} \thinspace b \thinspace m )$
+
+The conclusion is
+
+$$
+\forall k \le N , a . \mathsf{esymm} \thinspace k = b . \mathsf{esymm} \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem esymm_eq_of_powerSum_eq
+    {a b : Multiset ℂ}
+    {N : ℕ}
+    (h : ∀ m, 1 ≤ m → m ≤ N → psm a m = psm b m) :
+    ∀ k ≤ N, a.esymm k = b.esymm k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConjugateForm"]
+    m1["TensorData"]
+    m2["SemisimpleDiagonalisable"]
+    m3["UnramifiedPlace"]
+    m4["UnramifiedTensorFactor"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[FamilyEulerProduct.ConjugateForm](ConjugateForm.lean) · [FamilyEulerProduct.TensorData](TensorData.lean) · [FamilyEulerProduct.SemisimpleDiagonalisable](SemisimpleDiagonalisable.lean) · [CentralCharacterLaws.UnramifiedPlace](../../AutomorphicForms/CentralCharacterLaws/UnramifiedPlace.lean) · [FamilyEulerProduct.UnramifiedTensorFactor](UnramifiedTensorFactor.lean)
 
 ## Files here
 
@@ -70,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 1 | [FamilyEulerProduct/ConjugateForm](ConjugateForm.lean) → [CentralCharacterLaws/UnramifiedPlace](../../AutomorphicForms/CentralCharacterLaws/UnramifiedPlace.lean) |
 | FamilyFunctionalEquation | 1 | [FamilyEulerProduct/Main](Main.lean) → [FamilyFunctionalEquation/Main](../FamilyFunctionalEquation/Main.lean) |
 | SolubleLayers | 1 | [FamilyEulerProduct/Dual](Dual.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

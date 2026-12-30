@@ -16,17 +16,51 @@ One exit from this directory is [Defs](Defs.lean), imported by [AbelianVarieties
 
 [Approximation/Defs](Defs.lean) → [HilbertIrreducibility/Branches](../../../../HilbertIrreducibility/Branches.lean) → … 2 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L66) at line 66
+## Statement of `exists_int`
 
-~~~lean
-theorem classes_iff {P : (σ → ℤ) → Prop} : (∀ᶠ t in classes σ, P t) ↔
-~~~
+In this directory, [Approximation.Fibres](Fibres.lean#L86) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Bertini.lean](Bertini.lean#L158) at line 158
+- $( p : v . p . \mathsf{Prime} )$
 
-~~~lean
-theorem exists_line {P : (MvPolynomial σ k)[X]} (mo : P.Monic) (ir : Irreducible P) : ∃ a b, Irreducible (P.map (line a b)) := by
-~~~
+- $\lbrace q : \mathbb{Q} \rbrace$
+
+- $( H : v . \mathsf{abs} \thinspace q \le 1 )$
+
+The conclusion is
+
+$$
+\exists n : \mathbb{Z} , v . \mathsf{abs} \thinspace ( q - n ) \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_int
+    (p : v.p.Prime)
+    {q : ℚ}
+    (H : v.abs q ≤ 1) :
+    ∃ n : ℤ, v.abs (q - n) < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Fibres"]
+    m2["Basic"]
+    m3["Assembly"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Approximation.Defs](Defs.lean) · [Approximation.Fibres](Fibres.lean) · [Abelian.Basic](../../Basic.lean) · [Approximation.Assembly](Assembly.lean)
 
 ## Files here
 
@@ -71,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HilbertIrreducibility | 4 | [Approximation/Bertini](Bertini.lean) → [HilbertIrreducibility/Branches](../../../../HilbertIrreducibility/Branches.lean) |
 | ClassicalResults | 3 | [Approximation/EmptyFibre](EmptyFibre.lean) → [Properties/HilbertIrreducibility](../../../../ClassicalResults/Families/Properties/HilbertIrreducibility.lean) |
 | Main.lean | 1 | [Approximation/Main](Main.lean) → [ReferenceVariety/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

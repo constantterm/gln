@@ -16,17 +16,57 @@ One exit from this directory is [LeftEigenvectors](LeftEigenvectors.lean), impor
 
 [Symmetry/LeftEigenvectors](LeftEigenvectors.lean) → [SenOperatorBound/DepthFour](../DepthFour.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LeftEigenvectors.lean](LeftEigenvectors.lean#L9) at line 9
+## Statement of `magnus_mul_length_one`
 
-~~~lean
-theorem covectorEigenform_holds : CovectorEigenform p := by
-~~~
+In this directory, [Symmetry.CubicFunction](CubicFunction.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L13) at line 13
+$$
+( h \mu : \mathsf{IsMagnusSeries}_{2} \thinspace p \thinspace b \thinspace \mu )
+$$
 
-~~~lean
-theorem symmetry_statement_holds : InertiaSubgroupProperty p := by
-~~~
+- $( x \thinspace y : F )$
+
+- $( a : \mathsf{Fin} \thinspace R )$
+
+The conclusion is
+
+$$
+\mu \thinspace ( x \cdot y ) \thinspace [ a ] = \mu \thinspace x \thinspace [ a ] + \mu \thinspace y \thinspace [ a ]
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem magnus_mul_length_one
+    (hμ : IsMagnusSeries₂ p b μ)
+    (x y : F)
+    (a : Fin R) :
+    μ (x * y) [a] = μ x [a] + μ y [a]
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Differences"]
+    m1["CubicFunction"]
+    m2["CoordinateProducts"]
+    m3["WeightZeroHomomorphisms"]
+    m4["Covector"]
+    m5["Jet"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Symmetry.Differences](Differences.lean) · [Symmetry.CubicFunction](CubicFunction.lean) · [PrimitiveElements.CoordinateProducts](../PrimitiveElements/CoordinateProducts.lean) · [Symmetry.WeightZeroHomomorphisms](WeightZeroHomomorphisms.lean) · [Symmetry.Covector](Covector.lean) · [Symmetry.Jet](Jet.lean)
 
 ## Files here
 
@@ -66,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 5 | [Symmetry/LeftEigenvectors](LeftEigenvectors.lean) → [Symmetry/LeftEigenvectors](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/SenOperatorBound/Symmetry/LeftEigenvectors.lean) |
 | DepthFour.lean | 2 | [Symmetry/LeftEigenvectors](LeftEigenvectors.lean) → [SenOperatorBound/DepthFour](../DepthFour.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,59 @@ One exit from this directory is [Main](Main.lean), imported by [DeformationCompo
 
 [CrystallineFamily/Main](Main.lean) → [AuxiliaryField/Main](../../DeformationComponents/AuxiliaryField/Main.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L56) at line 56
+## Statement of `dim_le`
 
-~~~lean
-theorem lemma7a_aux : ST.lemma7a (p := p) := by
-~~~
+In this directory, [CrystallineFamily.Subfamily](Subfamily.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrobeniusRoots.lean](FrobeniusRoots.lean#L53) at line 53
+- $\lbrace R \thinspace S : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem psiRoots_mul (C : Const p) (𝒦 : PField p) (w : ℕ) (z : Fin C.N → PadicAlgCl p) (x : Fin C.N → PadicAlgCl p)
-~~~
+- $[ \mathsf{CommRing} \thinspace R ]$
+
+- $[ \mathsf{CommRing} \thinspace S ]$
+
+- $[ \mathsf{Algebra} \thinspace R \thinspace S ]$
+
+- $[ \mathsf{Algebra} . \mathsf{IsIntegral} \thinspace R \thinspace S ]$
+
+The conclusion is
+
+$$
+\mathsf{ringKrullDim} \thinspace S \le \mathsf{ringKrullDim} \thinspace R
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dim_le
+    {R S : Type}
+    [CommRing R]
+    [CommRing S]
+    [Algebra R S]
+    [Algebra.IsIntegral R S] :
+    ringKrullDim S ≤ ringKrullDim R
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PowerSeriesExpansion"]
+    m1["Subfamily"]
+    m2["CrystallineFamily.Main"]
+    m3["AuxiliaryField.Main"]
+    m4["Dilation"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[CrystallineFamily.PowerSeriesExpansion](PowerSeriesExpansion.lean) · [CrystallineFamily.Subfamily](Subfamily.lean) · [CrystallineFamily.Main](Main.lean) · [AuxiliaryField.Main](../../DeformationComponents/AuxiliaryField/Main.lean) · [CrystallineFamily.Dilation](Dilation.lean)
 
 ## Files here
 
@@ -61,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 1 | [CrystallineFamily/Main](Main.lean) → [AuxiliaryField/Main](../../DeformationComponents/AuxiliaryField/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

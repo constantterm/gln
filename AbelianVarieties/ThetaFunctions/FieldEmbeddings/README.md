@@ -16,17 +16,64 @@ One exit from this directory is [ExtendAutomorphism](ExtendAutomorphism.lean), i
 
 [FieldEmbeddings/ExtendAutomorphism](ExtendAutomorphism.lean) → [Algebraization/Torus](../Algebraization/Torus.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ExtendAutomorphism.lean](ExtendAutomorphism.lean#L22) at line 22
+## Statement of `countable_of_isAlgebraic_field`
 
-~~~lean
-theorem exists_extend (e : Qb →+* Ω) (σ : RingAut Qb) :
-~~~
+In this directory, [FieldEmbeddings.CountableSubfield](CountableSubfield.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AlgebraicRange.lean](AlgebraicRange.lean#L11) at line 11
+- $( F \thinspace L : \mathsf{Type} )$
 
-~~~lean
-theorem mem_range (ι : Qb →+* ℂ) {x : ℂ} (h : IsAlgebraic ℚ x) : ∃ y, ι y = x := by
-~~~
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $[ \mathsf{Field} \thinspace L ]$
+
+- $[ \mathsf{Algebra} \thinspace F \thinspace L ]$
+
+- $[ \mathsf{Algebra} . \mathsf{IsAlgebraic} \thinspace F \thinspace L ]$
+
+- $[ \mathsf{Countable} \thinspace F ]$
+
+The conclusion is
+
+$$
+\mathsf{Countable} \thinspace L
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem countable_of_isAlgebraic_field
+    (F L : Type)
+    [Field F]
+    [Field L]
+    [Algebra F L]
+    [Algebra.IsAlgebraic F L]
+    [Countable F] :
+    Countable L
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ComplexAutomorphisms"]
+    m1["CountableSubfield"]
+    m2["Lemmas"]
+    m3["DifferentialsBaseChange"]
+    m4["ComplexEmbedding"]
+    m5["Homomorphisms"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FieldEmbeddings.ComplexAutomorphisms](ComplexAutomorphisms.lean) · [FieldEmbeddings.CountableSubfield](CountableSubfield.lean) · [Assembly.Lemmas](../Assembly/Lemmas.lean) · [Exponential.DifferentialsBaseChange](../Exponential/DifferentialsBaseChange.lean) · [FieldEmbeddings.ComplexEmbedding](ComplexEmbedding.lean) · [Assembly.Homomorphisms](../Assembly/Homomorphisms.lean)
 
 ## Files here
 
@@ -67,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 9 | [FieldEmbeddings/AlgebraicClosure](AlgebraicClosure.lean) → [Assembly/All](../Assembly/All.lean) |
 | TorusEmbedding | 6 | [FieldEmbeddings/ComplexEmbedding](ComplexEmbedding.lean) → [TorusEmbedding/ClosedSubgroupLines](../TorusEmbedding/ClosedSubgroupLines.lean) |
 | Exponential | 4 | [FieldEmbeddings/ComplexEmbedding](ComplexEmbedding.lean) → [Exponential/Conjugate](../Exponential/Conjugate.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

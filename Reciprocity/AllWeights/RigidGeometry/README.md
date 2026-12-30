@@ -16,17 +16,51 @@ One exit from this directory is [EtaleCharts/RationalCover](EtaleCharts/Rational
 
 [EtaleCharts/RationalCover](EtaleCharts/RationalCover.lean) → [DeRham/ClosedPieces](../../../Results/AllFields/DeRham/ClosedPieces.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [EtaleCharts/RationalCover.lean](EtaleCharts/RationalCover.lean#L33) at line 33
+## Statement of `exists_over`
 
-~~~lean
-theorem IsModel.exists_cover {d N : ℕ} {X : Scheme.{0}} {f : X ⟶ Spec (.of ℤ_[p])} (h : IsModel d N f) :
-~~~
+In this subtree, [DiscCover.DeckGroup](DiscCover/DeckGroup.lean#L112) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EtaleCharts/SchemeTheoreticClosure.lean](EtaleCharts/SchemeTheoreticClosure.lean#L12) at line 12
+$$
+( g : \mathbf{N1}_{3} \thinspace p )
+$$
 
-~~~lean
-theorem exists_closure {X : Scheme.{0}} {f : X ⟶ Spec (.of ℚ_[p])} {d : ℕ} (h : IsVariety d f) :
-~~~
+Here $\mathbf{N1}$ denotes `PadicAbsoluteGaloisGroup`.
+
+The conclusion is
+
+$$
+\exists h : \mathsf{Deck} \thinspace p , h . 1 . 2 = g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_over
+    (g : PadicAbsoluteGaloisGroup₃ p) :
+    ∃ h : Deck p, h.1.2 = g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegralClosure"]
+    m1["DeckGroup"]
+    m2["MemLp"]
+    m3["RootTower"]
+    m4["KummerRamification"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[DiscCover.IntegralClosure](DiscCover/IntegralClosure.lean) · [DiscCover.DeckGroup](DiscCover/DeckGroup.lean) · [Compatibility.MemLp](../../../ForMathlib/Compatibility/MemLp.lean) · [DiscCover.RootTower](DiscCover/RootTower.lean) · [DiscCover.KummerRamification](DiscCover/KummerRamification.lean)
 
 ## Subdirectories
 
@@ -60,5 +94,3 @@ theorem exists_closure {X : Scheme.{0}} {f : X ⟶ Spec (.of ℚ_[p])} {d : ℕ}
 | Schemes | 4 | [EtaleCharts/EtaleCoordinates](EtaleCharts/EtaleCoordinates.lean) → [IntegralModels/FibrePowers](../Schemes/IntegralModels/FibrePowers.lean) |
 | Results | 3 | [EtaleCharts/RationalCover](EtaleCharts/RationalCover.lean) → [DeRham/ClosedPieces](../../../Results/AllFields/DeRham/ClosedPieces.lean) |
 | EtaleCohomology | 1 | [BoundedFunctions/MeromorphicAlgebraicFunctions](BoundedFunctions/MeromorphicAlgebraicFunctions.lean) → [KisinLocalConstancy/VariableElimination](../EtaleCohomology/KisinLocalConstancy/VariableElimination.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

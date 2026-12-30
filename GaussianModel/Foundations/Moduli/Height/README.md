@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Modu
 
 [Height/Main](Main.lean) → [Moduli/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L140) at line 140
+## Statement of `SmoothCurve.Flowing.exists_bdl_dist_lt`
 
-~~~lean
-theorem SmoothCurve.Flowing.exists_bdl_dist_lt [Finiteness] (f : c.Flowing F) (x : F X) (pos : 0 < ε) : ∃ B, F B ∧ Bdl B ∧ dist X B < ε := by
-~~~
+In this directory, [Height.Main](Main.lean#L140) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConjugateKernels.lean](ConjugateKernels.lean#L98) at line 98
+- $[ \mathsf{Finiteness} ]$
 
-~~~lean
-theorem exists_conjugate_kernels_le (j : SitedFieldEmbedding L Ω) {N : SubField Ω} (le : c.field.image j ≤ N) (swaps : (c.consts.image j).Swaps N) {G : Type} [Fintype G]
-~~~
+- $( f : c . \mathsf{Flowing} \thinspace F )$
+
+- $( x : F \thinspace X )$
+
+- $( \mathsf{pos} : 0 \lt \varepsilon )$
+
+The conclusion is
+
+$$
+\exists B , F \thinspace B \land \mathsf{Bdl} \thinspace B \land \mathsf{dist} \thinspace X \thinspace B \lt \varepsilon
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem SmoothCurve.Flowing.exists_bdl_dist_lt
+    [Finiteness]
+    (f : c.Flowing F)
+    (x : F X)
+    (pos : 0 < ε) :
+    ∃ B, F B ∧ Bdl B ∧ dist X B < ε
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConjugateKernels"]
+    m1["Height.Main"]
+    m2["DirectImage"]
+    m3["Moduli.Main"]
+    m4["HeightUniqueness.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Height.ConjugateKernels](ConjugateKernels.lean) · [Height.Main](Main.lean) · [Height.DirectImage](DirectImage.lean) · [Moduli.Main](../Main.lean) · [HeightUniqueness.Main](../HeightUniqueness/Main.lean)
 
 ## Files here
 
@@ -60,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | HeightUniqueness | 1 | [Height/Main](Main.lean) → [HeightUniqueness/Main](../HeightUniqueness/Main.lean) |
 | Main.lean | 1 | [Height/Main](Main.lean) → [Moduli/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

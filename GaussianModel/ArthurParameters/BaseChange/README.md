@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [GaussianModel/Ar
 
 [BaseChange/Main](Main.lean) → [ArthurParameters/Main](../Main.lean) → [Results/Beyond](../../../Results/Beyond.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L86) at line 86
+## Statement of `proj_eq_self`
 
-~~~lean
-theorem baseChange : G.BaseChange :=
-~~~
+In this directory, [BaseChange.HilbertUnitaryRepresentations](HilbertUnitaryRepresentations.lean#L63) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Comparison.lean](Comparison.lean#L166) at line 166
+- $\lbrace x \rbrace$
 
-~~~lean
-theorem compare (orbits : Set.BijOn (fun p : Σ i, _ ⧸ (O i).Λ => (O p.1).emb p.2) .univ {x | spin G θ x = x}) (others : ∀ i, O i = principal G E F ∨ (O i).IsCompact)
-~~~
+The conclusion is
+
+$$
+\mathsf{proj} \thinspace \pi \thinspace I \thinspace x = x \leftrightarrow x \in \mathsf{fixed} \thinspace \pi \thinspace I
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem proj_eq_self
+    {x} :
+    proj π I x = x ↔ x ∈ fixed π I
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HilbertUnitary<br/>Representations"]
+    m1["Defs"]
+    m2["JointSpectrum"]
+    m3["OrbitMeans"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[BaseChange.HilbertUnitaryRepresentations](HilbertUnitaryRepresentations.lean) · [BaseChange.Defs](Defs.lean) · [BaseChange.JointSpectrum](JointSpectrum.lean) · [KatoIdentity.OrbitMeans](KatoIdentity/OrbitMeans.lean)
 
 ## Subdirectories
 
@@ -84,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Ramified | 20 | [Cusp/CellClosures](Cusp/CellClosures.lean) → [Steinberg/HallLittlewoodBound](../Ramified/Steinberg/HallLittlewoodBound.lean) |
 | DualGroup | 1 | [HasseNorm/FieldTower](HasseNorm/FieldTower.lean) → [DualGroup/Main](../DualGroup/Main.lean) |
 | Main.lean | 1 | [BaseChange/Main](Main.lean) → [ArthurParameters/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

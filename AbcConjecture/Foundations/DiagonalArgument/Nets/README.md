@@ -16,17 +16,47 @@ One exit from this directory is [Size](Size.lean), imported by [DiagonalArgument
 
 [Nets/Size](Size.lean) → [Diagonalization/CellRewriting](../Diagonalization/CellRewriting.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Size.lean](Size.lean#L131) at line 131
+## Statement of `ind_eq_one`
 
-~~~lean
-lemma fn [Fintype κ] (T0 : 10 ^ 8 ≤ T) {μ : Type} [Fintype μ] {Φ : I → (Bits T → ι ⊕ κ → F) → WeightRing} (H : HasAdviceCoverNet s α Φ)
-~~~
+In this directory, [Nets.Arithmetic](Arithmetic.lean#L141) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Arithmetic.lean](Arithmetic.lean#L189) at line 189
+- $\lbrace p : \mathsf{Prop} \rbrace$
 
-~~~lean
-lemma f01 (a : F) : a = 0 ∨ a = 1 := by revert a; decide
-~~~
+The conclusion is
+
+$$
+( \mathsf{ind} \thinspace p : F ) = 1 \leftrightarrow p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma ind_eq_one
+    {p : Prop} :
+    (ind p : F) = 1 ↔ p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UniversalNet"]
+    m1["Arithmetic"]
+    m2["Size"]
+    m3["AdderTreeThermometerCode"]
+    m4["BinaryLogarithms"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Nets.UniversalNet](UniversalNet.lean) · [Nets.Arithmetic](Arithmetic.lean) · [Nets.Size](Size.lean) · [Size.AdderTreeThermometerCode](Size/AdderTreeThermometerCode.lean) · [Parameters.BinaryLogarithms](../Diagonalization/Parameters/BinaryLogarithms.lean)
 
 ## Subdirectories
 
@@ -70,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Boxes | 5 | [Nets/Size](Size.lean) → [Boxes/InductiveStep](../Boxes/InductiveStep.lean) |
 | Splitting | 3 | [Nets/Arithmetic](Arithmetic.lean) → [Splitting/IndexFunctions](../Splitting/IndexFunctions.lean) |
 | CrossingsGadget | 2 | [Nets/Size](Size.lean) → [FourWordCrossing/Defs](../CrossingsGadget/FourWordCrossing/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

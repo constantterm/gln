@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Asse
 
 [Graphs/Main](Main.lean) → [Assembly/RiemannHypothesis](../Assembly/RiemannHypothesis.lean) → [Foundations/RiemannHypothesisAndCodes](../RiemannHypothesisAndCodes.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L14) at line 14
+## Statement of `exists_q_le`
 
-~~~lean
-theorem Curve.excess_sections_le_modulus [Graphs c] {X : L.Sub ι} (e : c.Expr X) (o : On c.σ.sitesᶜ X) {Θ : Set Z} (m : MeasurableSet Θ)
-~~~
+In this directory, [Graphs.Bump](Bump.lean#L77) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L12) at line 12
+- $( \mathsf{ht} : S . t_{1} \lt t )$
 
-~~~lean
-class Graphs.Units (c : Curve L Z) where
-~~~
+The conclusion is
+
+$$
+\exists H \gt 0 , \forall t^{\prime} \ge t , \forall \sigma , S . q \thinspace t^{\prime} \thinspace \sigma \le H
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_q_le
+    (ht : S.t₁ < t) :
+    ∃ H > 0, ∀ t' ≥ t, ∀ σ, S.q t' σ ≤ H
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Profile"]
+    m1["Bump"]
+    m2["Defs"]
+    m3["BumpSymmetry"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Boxes.Profile](Boxes/Profile.lean) · [Graphs.Bump](Bump.lean) · [Graphs.Defs](Defs.lean) · [Boxes.BumpSymmetry](Boxes/BumpSymmetry.lean)
 
 ## Subdirectories
 
@@ -82,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FormsAsCovers | 5 | [Boxes/Profile](Boxes/Profile.lean) → [Correspondence/PrimeMeans](../../FormsAsCovers/Correspondence/PrimeMeans.lean) |
 | RankTwo | 5 | [Graphs/Excess](Excess.lean) → [Values/Local](../../RankTwo/Arithmetic/Sampling/Values/Local.lean) |
 | CodesAndCurves | 3 | [Boxes/Main](Boxes/Main.lean) → [Rigidity/Main](../CodesAndCurves/Rigidity/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/MeanV
 
 [WickExpansion/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L106) at line 106
+## Statement of `one_mem`
 
-~~~lean
-theorem ArtinGalois.MeanValueTheory.meanCutExchange_holds : ArtinGalois.MeanValueTheory.MeanIntegralExchangeReduction := ArtinGaloisProofs.A6Wick.meanCutExchange
-~~~
+In this directory, [WickExpansion.MeanDerivative](MeanDerivative.lean#L136) gives the following lemma. Section variables and instances remain in scope.
 
-From [BoundFromLegs.lean](BoundFromLegs.lean#L187) at line 187
+The conclusion is
 
-~~~lean
-theorem integratedMeanBoundReduction_holds : ArtinGalois.MeanValueTheory.IntegratedMeanBoundReduction := by
-~~~
+$$
+( 1 : W . K \to \mathbb{C} ) \in W . \mathsf{LenK} \thinspace i \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma one_mem :
+    (1 : W.K → ℂ) ∈ W.LenK i 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BasicEstimates"]
+    m1["MeanDerivative"]
+    m2["CoefficientLength"]
+    m3["LegsAsDerivatives"]
+    m4["MeanCutExchange"]
+    m5["Continuity"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[MeanValueTheory.BasicEstimates](../../Statements/MeanValueTheory/BasicEstimates.lean) · [WickExpansion.MeanDerivative](MeanDerivative.lean) · [ExponentialSeries.CoefficientLength](../ExponentialSeries/CoefficientLength.lean) · [WickExpansion.LegsAsDerivatives](LegsAsDerivatives.lean) · [WickExpansion.MeanCutExchange](MeanCutExchange.lean) · [WickPairings.Continuity](../WickPairings/Continuity.lean)
 
 ## Files here
 
@@ -62,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AuxiliaryIntegrals | 1 | [WickExpansion/MeanCutExchange](MeanCutExchange.lean) → [AuxiliaryIntegrals/Linearity](../AuxiliaryIntegrals/Linearity.lean) |
 | TruncationTail | 1 | [WickExpansion/Main](Main.lean) → [TruncationTail/KernelNumerator](../TruncationTail/KernelNumerator.lean) |
 | WickPairings | 1 | [WickExpansion/MeanDerivative](MeanDerivative.lean) → [WickPairings/Continuity](../WickPairings/Continuity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

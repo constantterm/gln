@@ -16,17 +16,55 @@ One exit from this directory is [Defs](Defs.lean), imported by [RankTwo/HybridCo
 
 [DeFinetti/Defs](Defs.lean) → [HybridCorrelationCriterion/Defs](../../HybridCorrelationCriterion/Defs.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L14) at line 14
+## Statement of `eq_bot_or_exists_mem_Icc_le`
 
-~~~lean
-theorem Residue.comm_apply (Q : Residue e) {ι : Type} [Finite ι] (X : K.k.Sub ι) : Q.near.emb (Q.base.emb X) = Q.far.emb (e.emb X) :=
-~~~
+In this directory, [DeFinetti.Flags](Flags.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DirectSums.lean](DirectSums.lean#L191) at line 191
+- $( h : y . \mathsf{LawSupportedIn} \thinspace ( \mathsf{Icc} \thinspace a \thinspace b ) )$
 
-~~~lean
-theorem Single.exists_unpacked [IsRich F] [Nonempty κ] {G : SubField M} {Φ : F.Sub (κ ⊕ Unit)} {y} (h : Single j i G (pack (j Φ) T) y) (p : IsPacking Φ)
-~~~
+- $( l : a \le b )$
+
+- $( t )$
+
+The conclusion is
+
+$$
+y \thinspace t = \bot \lor \exists s \in \mathsf{Icc} \thinspace a \thinspace b , t \le s \land y \thinspace t \le y \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_bot_or_exists_mem_Icc_le
+    (h : y.LawSupportedIn (Icc a b))
+    (l : a ≤ b)
+    (t) :
+    y t = ⊥ ∨ ∃ s ∈ Icc a b, t ≤ s ∧ y t ≤ y s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Shadow.Defs"]
+    m1["Flags"]
+    m2["Limit"]
+    m3["Gauss.Defs"]
+    m4["ClosedConvexFlags"]
+    m5["TensorPowers"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Shadow.Defs](../../../Foundations/Nullstellensatz/Shadow/Defs.lean) · [DeFinetti.Flags](Flags.lean) · [Spins.Limit](../../../Foundations/Nullstellensatz/Spins/Limit.lean) · [Gauss.Defs](../Gauss/Defs.lean) · [DeFinetti.ClosedConvexFlags](ClosedConvexFlags.lean) · [DeFinetti.TensorPowers](TensorPowers.lean)
 
 ## Files here
 
@@ -74,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Blinding | 1 | [DeFinetti/Defs](Defs.lean) → [Blinding/Main](../Blinding/Main.lean) |
 | Gauss | 1 | [DeFinetti/Flags](Flags.lean) → [GaussianFlags/StacksAndSums](../Gauss/GaussianFlags/StacksAndSums.lean) |
 | Main.lean | 1 | [DeFinetti/Main](Main.lean) → [Algebraicity/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

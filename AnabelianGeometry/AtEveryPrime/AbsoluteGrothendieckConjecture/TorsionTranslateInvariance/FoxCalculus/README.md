@@ -16,17 +16,54 @@ One exit from this directory is [SublatticeRange](SublatticeRange.lean), importe
 
 [FoxCalculus/SublatticeRange](SublatticeRange.lean) → [Pairs/Main](../../VisiblePoints/Pairs/Main.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SublatticeRange.lean](SublatticeRange.lean#L16) at line 16
+## Statement of `exists_action_pair₄_atEveryPrime`
 
-~~~lean
-theorem range_comp_iff_exists_cong_atEveryPrime {X : CtxAtEveryPrime p} (M M' : ModAtEveryPrime X) (k : ℕ) (π : M'.B →ₗ[ℤ_[p]] M.B) (hV : M.IsModPowerKernel k M'.V)
-~~~
+In this directory, [FoxCalculus.SublatticeRange](SublatticeRange.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SenOperatorCompatibility.lean](SenOperatorCompatibility.lean#L14) at line 14
+- $\lbrace X : \mathbf{N1} \thinspace p \rbrace$
 
-~~~lean
-theorem foxColumns_intertwine_senOperator_atEveryPrime (hp : 2 ≤ p) (hEq : SenCommutesTwistedEquivariantMapAtEveryPrime p) (hO : RestrictionToSigmaRingHom p) {X : CtxAtEveryPrime p} (M M' : ModAtEveryPr…
-~~~
+- $( M : \mathbf{N2} \thinspace X )$
+
+Here $\mathbf{N1}$ denotes `CtxAtEveryPrime`, $\mathbf{N2}$ denotes `ModAtEveryPrime`, $\mathbf{N3}$ denotes `OpenInertiaAction`.
+
+The conclusion is
+
+$$
+\exists \mathsf{act} : \mathbf{N3} \thinspace p \thinspace M . h , \mathsf{Pair} \thinspace p \thinspace X . \rho \thinspace M . V \thinspace \mathsf{act} \thinspace M . \mathsf{ab}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_action_pair₄_atEveryPrime
+    {X : CtxAtEveryPrime p}
+    (M : ModAtEveryPrime X) :
+    ∃ act : OpenInertiaAction p M.h, Pair p X.ρ M.V act M.ab
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussPointClasses"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Torsion<br/>TranslateInvariance.FoxCalculus.SublatticeRange"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>TorsionTranslateInvariance.FoxCalculus.SublatticeRange"]
+    m3["FoxCalculus.Main"]
+    m4["Pairs.Main"]
+    m5["PairCompatibility"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[GenusZero.GaussPointClasses](../../GenusZero/GaussPointClasses.lean) · [FoxCalculus.SublatticeRange](SublatticeRange.lean) · [FoxCalculus.SublatticeRange](../../../../AbsoluteGrothendieckConjecture/TorsionTranslateInvariance/FoxCalculus/SublatticeRange.lean) · [FoxCalculus.Main](Main.lean) · [Pairs.Main](../../VisiblePoints/Pairs/Main.lean) · [FoxTheta.PairCompatibility](../FoxTheta/PairCompatibility.lean)
 
 ## Files here
 
@@ -62,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | VisiblePoints | 3 | [FoxCalculus/SenOperatorCompatibility](SenOperatorCompatibility.lean) → [EigensectionValues/LatticeMatricesAgree](../../VisiblePoints/EigensectionValues/LatticeMatricesAgree.lean) |
 | ClassesOnSublattice.lean | 1 | [FoxCalculus/Main](Main.lean) → [TorsionTranslateInvariance/ClassesOnSublattice](../ClassesOnSublattice.lean) |
 | TowerBranchPoint | 1 | [FoxCalculus/Main](Main.lean) → [CuspClasses/CuspClass](../../TowerBranchPoint/CuspClasses/CuspClass.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

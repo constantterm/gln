@@ -16,17 +16,62 @@ One exit from this directory is [Main](Main.lean), imported by [Families/SystemO
 
 [HeckeRingBaseChange/Main](Main.lean) → [SystemOverGroundFields/Main](../SystemOverGroundFields/Main.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L27) at line 27
+## Statement of `in_iff`
 
-~~~lean
-theorem ArtinGalois.ReciprocityTheoremAssembly.heckeRingBaseChange_holds : ArtinGalois.ReciprocityTheoremAssembly.BaseChangeMapOnModels := by
-~~~
+In this directory, [HeckeRingBaseChange.PlacesFromSequences](PlacesFromSequences.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PlacesFromSequences.lean](PlacesFromSequences.lean#L67) at line 67
+- $\lbrace B : \mathsf{Base} \rbrace$
 
-~~~lean
-theorem core {B : Base} (D : Datum B) (S : Setting B.p) (hF : ∀ g, g ∈ S.F ↔ toAbsoluteGalois B.p g ∈ DworkFamily.St.Gal D.F)
-~~~
+- $( D : \mathsf{Datum} \thinspace B )$
+
+- $\lbrace v : \mathsf{QPlace} \rbrace$
+
+- $\lbrace w : \mathbf{N1} . \mathsf{Pl} \thinspace D . K \rbrace$
+
+- $( \mathsf{hw} : \mathsf{Lies} \thinspace v . \mathsf{ideal} \thinspace w )$
+
+- $( Z : \mathsf{Set} \thinspace ( \mathbf{N1} . \mathsf{Pl} \thinspace D . F ) )$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`, $\mathbf{N2}$ denotes `LiesAbovePlaceSet`.
+
+The conclusion is
+
+$$
+D . \mathbf{N2}_{2} \thinspace Z \thinspace w \leftrightarrow \exists s \in Z , \mathsf{Lies} \thinspace v . \mathsf{ideal} \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem in_iff
+    {B : Base}
+    (D : Datum B)
+    {v : QPlace}
+    {w : RamanujanSelberg.Pl D.K}
+    (hw : Lies v.ideal w)
+    (Z : Set (RamanujanSelberg.Pl D.F)) :
+    D.LiesAbovePlaceSet₂ Z w ↔ ∃ s ∈ Z, Lies v.ideal s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FamilySystemLemmas"]
+    m1["PlacesFromSequences"]
+    m2["CoordinatesAndPlaces"]
+    m3["LowestField"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[GaloisFamilies.FamilySystemLemmas](../../Statements/GaloisFamilies/FamilySystemLemmas.lean) · [HeckeRingBaseChange.PlacesFromSequences](PlacesFromSequences.lean) · [HeckeRingBaseChange.CoordinatesAndPlaces](CoordinatesAndPlaces.lean) · [SystemOverGroundFields.LowestField](../SystemOverGroundFields/LowestField.lean)
 
 ## Files here
 
@@ -67,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Approximants | 1 | [HeckeRingBaseChange/ConstantSequenceOfPlaces](ConstantSequenceOfPlaces.lean) → [Approximants/EulerPolynomialConvergence](../Approximants/EulerPolynomialConvergence.lean) |
 | BaseChangePeriods | 1 | [HeckeRingBaseChange/CoordinatesAndPlaces](CoordinatesAndPlaces.lean) → [BaseChangePeriods/PrimeUnderTamePlace](../BaseChangePeriods/PrimeUnderTamePlace.lean) |
 | CoefficientEnlargement | 1 | [HeckeRingBaseChange/CoordinatesAndPlaces](CoordinatesAndPlaces.lean) → [CoefficientEnlargement/EnlargedAxis](../CoefficientEnlargement/EnlargedAxis.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

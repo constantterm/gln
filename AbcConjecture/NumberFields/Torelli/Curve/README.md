@@ -16,17 +16,53 @@ One exit from this directory is [Corollaries](Corollaries.lean), imported by [To
 
 [Curve/Corollaries](Corollaries.lean) → [Jacobian/Main](../Jacobian/Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Corollaries.lean](Corollaries.lean#L696) at line 696
+## Statement of `h_pos_iff_mem_sums`
 
-~~~lean
-theorem Curve.seesForm [kit : EnergyBoundLemmas] : SeesForm :=
-~~~
+In this directory, [Curve.Sys](Sys.lean#L9) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L68) at line 68
+- $( M : \mathsf{Sys} \thinspace X \thinspace A \thinspace G )$
 
-~~~lean
-theorem curveStages : CurveStages :=
-~~~
+- $( n : \mathbb{N} )$
+
+- $( a : A )$
+
+The conclusion is
+
+$$
+0 \lt M . h \thinspace n \thinspace a \leftrightarrow a \in \mathsf{sums} \thinspace M . \varphi \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma h_pos_iff_mem_sums
+    (M : Sys X A G)
+    (n : ℕ)
+    (a : A) :
+    0 < M.h n a ↔ a ∈ sums M.φ n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Corollaries"]
+    m1["Sys"]
+    m2["Curve.Main"]
+    m3["Jacobian.Main"]
+    m4["RiemannSurface"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Curve.Corollaries](Corollaries.lean) · [Curve.Sys](Sys.lean) · [Curve.Main](Main.lean) · [Jacobian.Main](../Jacobian/Main.lean) · [Prym.RiemannSurface](../../../../AnabelianGeometry/TeichmullerForms/Prym/RiemannSurface.lean)
 
 ## Subdirectories
 
@@ -82,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Jacobian | 32 | [Curve/Corollaries](Corollaries.lean) → [Jacobian/Main](../Jacobian/Main.lean) |
 | Theta | 7 | [Curve/Corollaries](Corollaries.lean) → [Theta/FrobeniusBasis](../Theta/FrobeniusBasis.lean) |
 | AnabelianGeometry | 5 | [Curve/Main](Main.lean) → [Prym/RiemannSurface](../../../../AnabelianGeometry/TeichmullerForms/Prym/RiemannSurface.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

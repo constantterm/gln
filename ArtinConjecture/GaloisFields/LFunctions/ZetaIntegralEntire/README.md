@@ -16,17 +16,42 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/ZetaCoc
 
 [ZetaIntegralEntire/Main](Main.lean) → [ZetaCocycle/Conclusion](../../Assembly/ZetaCocycle/Conclusion.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L5) at line 5
+## Statement of `hermitianMatrix_zero₅`
 
-~~~lean
-theorem ArtinGalois.Z.s1M_holds : ArtinGalois.Z.S1M := ArtinGaloisProofs.ThetaIntegralHolomorphy.s1M_holds'
-~~~
+In this directory, [ZetaIntegralEntire.FormScaling](FormScaling.lean#L23) gives the following lemma. Section variables and instances remain in scope.
 
-From [Integrability.lean](Integrability.lean#L137) at line 137
+The conclusion is
 
-~~~lean
-theorem s1M_holds' : S1M := s1M_of_thMeas_of_thFin thMeas thFin
-~~~
+$$
+\mathsf{hm} \thinspace ( 0 : \mathsf{Fin} \thinspace N \to \mathsf{Fin} \thinspace N \to \mathbb{R} ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma hermitianMatrix_zero₅ :
+    hm (0 : Fin N → Fin N → ℝ) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExtensionByZero"]
+    m1["FormScaling"]
+    m2["ThetaValueBound"]
+    m3["RadialDerivative"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ZetaIntegralEntire.ExtensionByZero](ExtensionByZero.lean) · [ZetaIntegralEntire.FormScaling](FormScaling.lean) · [ZetaIntegralEntire.ThetaValueBound](ThetaValueBound.lean) · [RayForm.RadialDerivative](../../Analysis/RayForm/RadialDerivative.lean)
 
 ## Files here
 
@@ -75,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 6 | [ZetaIntegralEntire/ExtensionByZero](ExtensionByZero.lean) → [ThetaFormEquivariance/Density](../../AutomorphicForms/ThetaFormEquivariance/Density.lean) |
 | Analysis | 1 | [ZetaIntegralEntire/FormScaling](FormScaling.lean) → [RayForm/RadialDerivative](../../Analysis/RayForm/RadialDerivative.lean) |
 | Assembly | 1 | [ZetaIntegralEntire/Main](Main.lean) → [ZetaCocycle/Conclusion](../../Assembly/ZetaCocycle/Conclusion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

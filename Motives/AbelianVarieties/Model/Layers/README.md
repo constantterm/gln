@@ -16,17 +16,50 @@ One exit from this directory is [Basic](Basic.lean), imported by [Shtukas/Model/
 
 [Layers/Basic](Basic.lean) → [Model/Layers](../../Shtukas/Model/Layers.lean) → … 5 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L137) at line 137
+## Statement of `redAt_ker`
 
-~~~lean
-theorem share_measurable (p) (t : ∀ ω : Site S, Tendsto (fun d => ω.share d p) (𝓝[>] 0) (𝓝 (ω.share 0 p))) :
-~~~
+In this directory, [Layers.Kernel](Kernel.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Limit.lean](Limit.lean#L11) at line 11
+- $( a : \mathbb{R} )$
 
-~~~lean
-theorem tendsto_share_zero (ω : Site S) {Δ : ℝ} (p) (h : Δ ≤ 0) : Tendsto (fun d => ω.share d p) (𝓝[>] 0) (𝓝 (ω.share Δ p)) := by
-~~~
+- $( f : \mathsf{Mat} \thinspace \iota \thinspace \kappa )$
+
+The conclusion is
+
+$$
+\mathsf{redAt} \thinspace v \thinspace a \thinspace ( \mathsf{ker} \thinspace f ) = \mathsf{ker} \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem redAt_ker
+    (a : ℝ)
+    (f : Mat ι κ) :
+    redAt v a (ker f) = ker f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Layer"]
+    m1["Kernel"]
+    m2["FreeSpace"]
+    m3["Limit"]
+    m4["Product"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Reductions.Layer](../../../../GaussianModel/Foundations/Motives/Reductions/Layer.lean) · [Layers.Kernel](Kernel.lean) · [Model.FreeSpace](../../Shtukas/Model/FreeSpace.lean) · [Layers.Limit](Limit.lean) · [Layers.Product](Product.lean)
 
 ## Files here
 
@@ -56,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Shtukas | 3 | [Layers/Basic](Basic.lean) → [Model/Layers](../../Shtukas/Model/Layers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

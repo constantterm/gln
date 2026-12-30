@@ -16,17 +16,62 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [FamilyComparison/Main](Main.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `deriv_zero`
 
-~~~lean
-theorem ArtinGalois.Fam.F12_three.n_join2_holds : ArtinGalois.Fam.F12_three.SeparatingHeckeElementOfParts := by
-~~~
+In this directory, [FamilyComparison.CombinationTransport](CombinationTransport.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SingleBaseFamily.lean](SingleBaseFamily.lean#L11) at line 11
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem comparison_single_seed_family [CanP] (hUp : Up) (hF : FamilyThroughAnchorTheorems) (K : Kap) (Lv : Lev) {B : Base} {D : Datum B} {c : Coef B}
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $( p \thinspace q \thinspace r : K [ X ] )$
+
+- $( z : K )$
+
+- $( \mathsf{hp} : p . \mathsf{eval} \thinspace z = 0 )$
+
+- $( \mathsf{hq} : q . \mathsf{eval} \thinspace z = 0 )$
+
+The conclusion is
+
+$$
+( \mathsf{derivative} \thinspace ( p \cdot q \cdot r ) ) . \mathsf{eval} \thinspace z = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deriv_zero
+    {K : Type}
+    [Field K]
+    (p q r : K[X])
+    (z : K)
+    (hp : p.eval z = 0)
+    (hq : q.eval z = 0) :
+    (derivative (p * q * r)).eval z = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["CombinationTransport"]
+    m2["GeneratedSubring"]
+    m3["IsomorphismFromPoints"]
+    m4["Statement"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[SeparatingHeckeElement.Defs](../SeparatingHeckeElement/Defs.lean) · [FamilyComparison.CombinationTransport](CombinationTransport.lean) · [FamilyComparison.GeneratedSubring](GeneratedSubring.lean) · [FamilyComparison.IsomorphismFromPoints](IsomorphismFromPoints.lean) · [SeparatingHeckeElement.Statement](../SeparatingHeckeElement/Statement.lean)
 
 ## Files here
 
@@ -58,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SolubleLayers | 2 | [FamilyComparison/Main](Main.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) |
 | Assembly | 1 | [FamilyComparison/Main](Main.lean) → [HidaFamilies/SecondConclusion](../../Assembly/HidaFamilies/SecondConclusion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

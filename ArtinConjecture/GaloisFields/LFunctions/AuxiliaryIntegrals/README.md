@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/MeanV
 
 [AuxiliaryIntegrals/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L18) at line 18
+## Statement of `iota_pos_and_le`
 
-~~~lean
-theorem ArtinGalois.AuxiliaryFactorMean.auxAllN_holds : ArtinGalois.AuxiliaryFactorMean.AuxAllN := by
-~~~
+In this directory, [AuxiliaryIntegrals.OneFactor](OneFactor.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AllFactors.lean](AllFactors.lean#L29) at line 29
+- $( \mathsf{ax} : W . \mathsf{Ax} \thinspace c )$
 
-~~~lean
-theorem all_i (hT : ArtinGalois.MeanValueTheory.BasicEstimatesConjunction) (ax : W.Ax c) (i : W.Fam) (hι : 0 < W.ι i) (hι' : W.ι i ≤ 2 * c.y) (e₂ : ℝ)
-~~~
+- $( i : W . \mathsf{Fam} )$
+
+- $( \mathsf{hT} : \mathsf{Real} . \mathsf{exp} \thinspace ( 1 / ( 2 \cdot c . y ) ) \le W . T \thinspace i )$
+
+The conclusion is
+
+$$
+0 \lt W . \iota \thinspace i \land W . \iota \thinspace i \le 2 \cdot c . y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem iota_pos_and_le
+    (ax : W.Ax c)
+    (i : W.Fam)
+    (hT : Real.exp (1 / (2 * c.y)) ≤ W.T i) :
+    0 < W.ι i ∧ W.ι i ≤ 2 * c.y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegrandContinuity"]
+    m1["OneFactor"]
+    m2["AllFactors"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[AuxiliaryIntegrals.IntegrandContinuity](IntegrandContinuity.lean) · [AuxiliaryIntegrals.OneFactor](OneFactor.lean) · [AuxiliaryIntegrals.AllFactors](AllFactors.lean) · [AuxiliaryIntegrals.Main](Main.lean)
 
 ## Files here
 
@@ -61,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MeanValueAssembly | 1 | [AuxiliaryIntegrals/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

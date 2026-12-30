@@ -16,17 +16,49 @@ One exit from this directory is [IntegralFormControl](IntegralFormControl.lean),
 
 [HidaControl/IntegralFormControl](IntegralFormControl.lean) → [ControlTheorem/OrdinaryControl](../ControlTheorem/OrdinaryControl.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IntegralFormControl.lean](IntegralFormControl.lean#L11) at line 11
+## Statement of `map_mem_tensorLattice`
 
-~~~lean
-def FullO2 (c : Coef B) {lam : RegularWeightTuple D} {W : LowestWeightDataChoice D lam} (Lt : Submodule c.O (AmbientWeightTensorSpace W)) : Prop :=
-~~~
+In a related module on the import path, [ChangeOfWeight.LatticeMaps](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/ChangeOfWeight/LatticeMaps.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HighestWeight.lean](HighestWeight.lean#L9) at line 9
+- $( h : \forall i , \forall x \in A \thinspace i , f \thinspace i \thinspace x \in A^{\prime} \thinspace i )$
 
-~~~lean
-abbrev PureTensorSpan₂ {B : Base} {D : Datum B} {lam : RegularWeightTuple D} (W : LowestWeightDataChoice D lam) : Submodule (Ql B.p) (AmbientWeightTensorSpace W) :=
-~~~
+The conclusion is
+
+$$
+\forall x \in \mathsf{tl} \thinspace A , \mathsf{map} \thinspace f \thinspace x \in \mathsf{tl} \thinspace A^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem map_mem_tensorLattice
+    (h : ∀ i, ∀ x ∈ A i, f i x ∈ A' i) :
+    ∀ x ∈ tl A, map f x ∈ tl A'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["QuotientFibres"]
+    m1["LatticeMaps"]
+    m2["CohomologyEmbedding"]
+    m3["PositiveLevel"]
+    m4["AdmissibleLoci"]
+    m5["Part02"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[HidaControl.QuotientFibres](QuotientFibres.lean) · [ChangeOfWeight.LatticeMaps](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/ChangeOfWeight/LatticeMaps.lean) · [HidaControl.CohomologyEmbedding](CohomologyEmbedding.lean) · [HidaControl.PositiveLevel](PositiveLevel.lean) · [HidaControl.AdmissibleLoci](AdmissibleLoci.lean) · [Embedding.Part02](../Embedding/Part02.lean)
 
 ## Files here
 
@@ -69,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FibreComparison | 2 | [HidaControl/NilpotenceLargeLevel](NilpotenceLargeLevel.lean) → [FibreComparison/Main02](../FibreComparison/Main02.lean) |
 | NaturalModels | 2 | [HidaControl/NaturalModel](NaturalModel.lean) → [NaturalModels/FiniteModel](../NaturalModels/FiniteModel.lean) |
 | Nebentypus | 2 | [HidaControl/PositiveLevel](PositiveLevel.lean) → [Nebentypus/PositiveLevel](../Nebentypus/PositiveLevel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

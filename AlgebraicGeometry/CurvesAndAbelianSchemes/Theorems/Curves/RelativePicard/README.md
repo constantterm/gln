@@ -16,17 +16,47 @@ One exit from this directory is [RepresentabilityAlgebraicallyClosed](Representa
 
 [RelativePicard/RepresentabilityAlgebraicallyClosed](RepresentabilityAlgebraicallyClosed.lean) → [InvertibleSheaf/CubePullbackFormula](../../AbelianVarieties/InvertibleSheaf/CubePullbackFormula.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [RepresentabilityAlgebraicallyClosed.lean](RepresentabilityAlgebraicallyClosed.lean#L763) at line 763
+## Statement of `exists_ge_ge`
 
-~~~lean
-theorem AlgebraicGeometry.RelPicard.exists_representsRelSubPic_algEquivZeroCut_of_isAlgClosed
-~~~
+In this directory, [RelativePicard.RepresentabilityReducedBase](RepresentabilityReducedBase.lean#L690) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SectionTwistBaseChange.lean](SectionTwistBaseChange.lean#L93) at line 93
+- $( i \thinspace j : \iota )$
 
-~~~lean
-theorem AlgebraicGeometry.RelPicard.nonempty_pullback_sectionTwist_iso
-~~~
+The conclusion is
+
+$$
+\exists k , i \le k \land j \le k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ge_ge
+    (i j : ι) :
+    ∃ k, i ≤ k ∧ j ≤ k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CartierOpenChart<br/>FromDivisors"]
+    m1["Representability<br/>ReducedBase"]
+    m2["ChartVanishingH1"]
+    m3["FibreEuler<br/>CharacteristicOne"]
+    m4["Representability<br/>AlgebraicallyClosed"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[RelativePicard.CartierOpenChartFromDivisors](CartierOpenChartFromDivisors.lean) · [RelativePicard.RepresentabilityReducedBase](RepresentabilityReducedBase.lean) · [RelativePicard.ChartVanishingH1](ChartVanishingH1.lean) · [RelativePicard.FibreEulerCharacteristicOne](FibreEulerCharacteristicOne.lean) · [RelativePicard.RepresentabilityAlgebraicallyClosed](RepresentabilityAlgebraicallyClosed.lean)
 
 ## Files here
 
@@ -86,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AnabelianGeometry | 1 | [RelativePicard/RepresentabilityAlgebraicallyClosed](RepresentabilityAlgebraicallyClosed.lean) → [Jacobians/PicardVariety](../../../../../AnabelianGeometry/SectionConjecture/Jacobians/PicardVariety.lean) |
 | Proofs | 1 | [RelativePicard/BaseChangePullbackSquare](BaseChangePullbackSquare.lean) → [Schemes/TwoAffineCoverBaseChange](../../../Proofs/Schemes/TwoAffineCoverBaseChange.lean) |
 | RelativeCartierDivisors | 1 | [RelativePicard/PointsMinusBasepoint](PointsMinusBasepoint.lean) → [RelativeCartierDivisors/TwistAlgebraicallyEquivalentZero](../RelativeCartierDivisors/TwistAlgebraicallyEquivalentZero.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

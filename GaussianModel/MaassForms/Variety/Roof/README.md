@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Descent/Classes/
 
 [Roof/Main](Main.lean) → [Classes/LongCutBound](../../../RankTwo/Descent/Classes/LongCutBound.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L64) at line 64
+## Statement of `Below.power_le`
 
-~~~lean
-theorem diskant {c : 𝓕.Chow} (x : Nef ξ) (y : Nef η) (l : ξ ≤ η) (p : 0 < 𝓕.vol η) (d : 0 ≤ δ)
-~~~
+In this directory, [Roof.Taylor](Taylor.lean#L130) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RiemannInequality.lean](RiemannInequality.lean#L122) at line 122
+- $( x : \mathsf{Below} \thinspace C \thinspace \xi )$
 
-~~~lean
-theorem sqrt_le_along (two : d = 2) (p : 0 ≤ 𝓕.inter (ξ * 𝓕.rulings)) (q : 0 ≤ 𝓕.inter (ξ * ξ)) (n : Nef η) :
-~~~
+The conclusion is
+
+$$
+\mathsf{power} \thinspace \xi \le \mathsf{bound} \thinspace \iota \thinspace C
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Below.power_le
+    (x : Below C ξ) :
+    power ξ ≤ bound ι C
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Taylor"]
+    m2["ResidualClass"]
+    m3["Main"]
+    m4["Existence"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Roof.Basic](Basic.lean) · [Roof.Taylor](Taylor.lean) · [Roof.ResidualClass](ResidualClass.lean) · [Variety.Main](../Main.lean) · [TameQuotient.Existence](../../../SteinbergRankThree/Descent/Tower/Boxes/TameQuotient/Existence.lean)
 
 ## Files here
 
@@ -70,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Axiomatic | 2 | [Roof/Basic](Basic.lean) → [Roofs/IndependentSums](../Axiomatic/Roofs/IndependentSums.lean) |
 | SteinbergRankThree | 2 | [Roof/Taylor](Taylor.lean) → [TameQuotient/Existence](../../../SteinbergRankThree/Descent/Tower/Boxes/TameQuotient/Existence.lean) |
 | Classes | 1 | [Roof/Main](Main.lean) → [Invariance/EffectiveClasses](../../Classes/Invariance/EffectiveClasses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

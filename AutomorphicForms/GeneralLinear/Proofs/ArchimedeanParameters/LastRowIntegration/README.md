@@ -16,17 +16,49 @@ One exit from this directory is [Determinant](Determinant.lean), imported by [Re
 
 [LastRowIntegration/Determinant](Determinant.lean) → [Admissibility/WhittakerFunctional](../../ArchimedeanModels/RealGroups/Admissibility/WhittakerFunctional.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Determinant.lean](Determinant.lean#L73) at line 73
+## Statement of `dn_ne`
 
-~~~lean
-theorem det_E (x : Mx m 𝕜) (b : Fin m → 𝕜) : (of (AppendLastRow el (AppendLastColumn₂ x b))).det = (of x).det := by
-~~~
+In a related module on the import path, [IwasawaDecomposition.DeterminantDensity](../../GodementJacquet/IwasawaDecomposition/DeterminantDensity.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntegrandComparison.lean](IntegrandComparison.lean#L61) at line 61
+- $( g : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace K )$
 
-~~~lean
-theorem f2_eq (hpos : ∀ x : 𝕜, x ≠ 0 → 0 < md x) (F : GL (Fin (m + 1)) 𝕜 → ℂ) (p : (Fin (m + 1) → 𝕜) × GL (Fin m) 𝕜 × (Fin m → 𝕜)) (h : ∀ i, p.2.2 i ≠ 0) :
-~~~
+The conclusion is
+
+$$
+\mathsf{dn} \thinspace g \ne 0 \land \mathsf{dn} \thinspace g \ne \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dn_ne
+    (g : GL (Fin n) K) :
+    dn g ≠ 0 ∧ dn g ≠ ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DeterminantDensity"]
+    m1["Determinant"]
+    m2["IwasawaDecomposition"]
+    m3["UnipotentFolding"]
+    m4["LocalRankinSelberg"]
+    m5["MatrixFubini"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m4 --> m1
+    m1 --> m5
+```
+
+[IwasawaDecomposition.DeterminantDensity](../../GodementJacquet/IwasawaDecomposition/DeterminantDensity.lean) · [LastRowIntegration.Determinant](Determinant.lean) · [ArchimedeanRankinSelberg.IwasawaDecomposition](../../../ArchimedeanRankinSelberg/IwasawaDecomposition.lean) · [ArchimedeanWhittakerIntegrals.UnipotentFolding](../../../ArchimedeanWhittakerIntegrals/UnipotentFolding.lean) · [ArchimedeanParameters.LocalRankinSelberg](../../../ArchimedeanParameters/LocalRankinSelberg.lean) · [LastRowIntegration.MatrixFubini](MatrixFubini.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | JacquetFunctionals | 2 | [LastRowIntegration/Determinant](Determinant.lean) → [Transitivity/SuperdiagonalContinuity](../../JacquetFunctionals/Transitivity/SuperdiagonalContinuity.lean) |
 | ArchimedeanConverse | 1 | [LastRowIntegration/Determinant](Determinant.lean) → [LocalZetaIntegrals/Duality](../../ArchimedeanConverse/LocalZetaIntegrals/Duality.lean) |
 | ArchimedeanModels | 1 | [LastRowIntegration/Determinant](Determinant.lean) → [Admissibility/WhittakerFunctional](../../ArchimedeanModels/RealGroups/Admissibility/WhittakerFunctional.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

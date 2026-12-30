@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [ClassesOfFields/Main](Main.lean) → [Transfers/StrongArtinConditional](../../Reciprocity/AllWeights/AutomorphicForms/Transfers/StrongArtinConditional.lean) → … 5 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [Main.lean](Main.lean#L80) at line 80
+## Statement of `ex_ne`
 
-~~~lean
-theorem all_of (h : ∀ a ε r, LocalCorrespondence.IsLocalLanglandsData a ε r → ∀ (F K : Type) [Field F] [NumberField F] [Field K] [NumberField K] [Algebra F K],
-~~~
+In this directory, [ClassesOfFields.SeparationOfCharacters](SeparationOfCharacters.lean#L123) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SelfTwistTempered.lean](SelfTwistTempered.lean#L77) at line 77
+- $\lbrace s : \mathsf{Set} \thinspace B \rbrace$
 
-~~~lean
-theorem tempered {𝒞} (cl : Cls 𝒞) {k : CharactersWithLocalConditions.Fld} [NumberField k] {K : Type} [Field K] [NumberField K] (σ : k ≃+* K) (ad : 𝒞 k)
-~~~
+- $( h : s \in \mathsf{cofinite} )$
+
+- $( r : B )$
+
+The conclusion is
+
+$$
+\exists p , X . b \thinspace p \in s \land X . b \thinspace p \ne r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex_ne
+    {s : Set B}
+    (h : s ∈ cofinite)
+    (r : B) :
+    ∃ p, X.b p ∈ s ∧ X.b p ≠ r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SeparationOfCharacters"]
+    m1["ProductsIn<br/>GaloisExtensions"]
+    m2["TransfersToModels"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[ClassesOfFields.SeparationOfCharacters](SeparationOfCharacters.lean) · [ClassesOfFields.ProductsInGaloisExtensions](ProductsInGaloisExtensions.lean) · [ClassesOfFields.TransfersToModels](TransfersToModels.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Reciprocity | 2 | [ClassesOfFields/Main](Main.lean) → [Transfers/InductionBaseChangeTensor](../../Reciprocity/AllWeights/AutomorphicForms/Transfers/InductionBaseChangeTensor.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

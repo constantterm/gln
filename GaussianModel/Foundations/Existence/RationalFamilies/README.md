@@ -16,17 +16,45 @@ One exit from this directory is [Embeddings](Embeddings.lean), imported by [Null
 
 [RationalFamilies/Embeddings](Embeddings.lean) → [Gates/FixedFields](../../Nullstellensatz/Gates/FixedFields.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Embeddings.lean](Embeddings.lean#L129) at line 129
+## Statement of `hasCoeffs_polynomials`
 
-~~~lean
-theorem along_graph [Functions 𝓕'] (K' : FunctionField N 𝓕') (p c h) {φ} (m : φ ∈ 𝓕) : K.along K' p c h (K.graph φ) = K'.graph (φ ∘ p) :=
-~~~
+In this directory, [RationalFamilies.Defs](Defs.lean#L78) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Families.lean](Families.lean#L127) at line 127
+- $\lbrace f : \mathbb{C} \to V \rbrace$
 
-~~~lean
-theorem val_graph {φ} (h : φ ∈ 𝓕) : K.HasVal (K.graph φ) fun x => image (fromRows (1 : Matrix Unit Unit N) (φ x • 1)) :=
-~~~
+The conclusion is
+
+$$
+\mathsf{HasCoeffs} \thinspace \mathsf{polynomials} \thinspace f \leftrightarrow \exists D , \mathsf{IsPoly} \thinspace D \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hasCoeffs_polynomials
+    {f : ℂ → V} :
+    HasCoeffs polynomials f ↔ ∃ D, IsPoly D f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Polynomials"]
+    m1["Defs"]
+    m2["Values"]
+    m3["FolnerCount"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RationalFamilies.Polynomials](Polynomials.lean) · [RationalFamilies.Defs](Defs.lean) · [RationalFamilies.Values](Values.lean) · [RationalFamilies.FolnerCount](FolnerCount.lean)
 
 ## Files here
 
@@ -57,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Nullstellensatz | 1 | [RationalFamilies/Embeddings](Embeddings.lean) → [Gates/FixedFields](../../Nullstellensatz/Gates/FixedFields.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

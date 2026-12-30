@@ -16,17 +16,55 @@ One exit from this directory is [FormalPoints](FormalPoints.lean), imported by [
 
 [Deformation/FormalPoints](FormalPoints.lean) → [GaloisRepresentations/Deformation](../Deformation.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FormalPoints.lean](FormalPoints.lean#L110) at line 110
+## Statement of `simple_reflect`
 
-~~~lean
-theorem divides {s b Θ} (hS : D.IsLarge S.S) (hc : D.CStable S.S)
-~~~
+In this directory, [Deformation.CharacterDeformation](CharacterDeformation.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LeadingForm.lean](LeadingForm.lean#L97) at line 97
+- $\lbrace P : \Lambda [ X ] \rbrace$
 
-~~~lean
-theorem det_series [Algebra (MvPowerSeries σ B) k] {e : MvPowerSeries σ k₁ →+* k} (inj : Function.Injective e)
-~~~
+- $\lbrace n : \mathbb{N} \rbrace$
+
+- $( h : P . \mathsf{natDegree} \le n )$
+
+The conclusion is
+
+$$
+\mathsf{Simple} \thinspace ( P . \mathsf{reflect} \thinspace n ) \leftrightarrow \mathsf{Simple} \thinspace P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem simple_reflect
+    {P : Λ[X]}
+    {n : ℕ}
+    (h : P.natDegree ≤ n) :
+    Simple (P.reflect n) ↔ Simple P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExpansionLemmas"]
+    m1["CharacterDeformation"]
+    m2["Amitsur"]
+    m3["MatrixLemmas"]
+    m4["Reduction"]
+    m5["Representation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Measures.ExpansionLemmas](../../../Algebra/Measures/ExpansionLemmas.lean) · [Deformation.CharacterDeformation](CharacterDeformation.lean) · [Determinants.Amitsur](../../../Algebra/Determinants/Amitsur.lean) · [Slice.MatrixLemmas](../../../FittingIdeals/Slice/MatrixLemmas.lean) · [Deformation.Reduction](Reduction.lean) · [Deformation.Representation](Representation.lean)
 
 ## Files here
 
@@ -60,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Deformation.lean | 2 | [Deformation/FormalPoints](FormalPoints.lean) → [GaloisRepresentations/Deformation](../Deformation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [DualsAndTrivialSummands](DualsAndTrivialSummand
 
 [Poles/DualsAndTrivialSummands](DualsAndTrivialSummands.lean) → [Integrality/Main](../Main.lean) → [DeRham/Main](../../Main.lean) → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [DualsAndTrivialSummands.lean](DualsAndTrivialSummands.lean#L86) at line 86
+## Statement of `IsQuotient.exists_nat`
 
-~~~lean
-theorem areSmallIntegers (hι : ∀ z : 𝓞 E, ι' z = ι z) (hc : 0 < c) (heights : Heights ι R.Good R.trace a)
-~~~
+In this directory, [Poles.QuotientsOfIntegers](QuotientsOfIntegers.lean#L71) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ModerateHeights.lean](ModerateHeights.lean#L124) at line 124
+- $( q : \mathsf{IsQuotient} \thinspace \iota \thinspace a \thinspace u \thinspace h )$
 
-~~~lean
-theorem exists_heights {R : Rep} (sizes : ∃ (O : Size.Order ℤ_[R.ℓ]) (C : ℕ), ∀ x, R.SizesLE O x ((x + 2) ^ C))
-~~~
+The conclusion is
+
+$$
+\exists d : \mathbb{N} , 0 \lt d \land \mathsf{log} \thinspace d \le \mathsf{degree} \thinspace E \cdot u \land \exists y , a \cdot d = \iota \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsQuotient.exists_nat
+    (q : IsQuotient ι a u h) :
+    ∃ d : ℕ, 0 < d ∧ log d ≤ degree E * u ∧ ∃ y, a * d = ι y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Eigenvalues"]
+    m1["QuotientsOfIntegers"]
+    m2["Growth.DigitSets"]
+    m3["HeightGrowth"]
+    m4["Characters"]
+    m5["Poles.DigitSets"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Deficiency.Eigenvalues](../../../Traces/Deficiency/Eigenvalues.lean) · [Poles.QuotientsOfIntegers](QuotientsOfIntegers.lean) · [Growth.DigitSets](../../../Traces/Growth/DigitSets.lean) · [Poles.HeightGrowth](HeightGrowth.lean) · [Poles.Characters](Characters.lean) · [Poles.DigitSets](DigitSets.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 2 | [Poles/DualsAndTrivialSummands](DualsAndTrivialSummands.lean) → [Integrality/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

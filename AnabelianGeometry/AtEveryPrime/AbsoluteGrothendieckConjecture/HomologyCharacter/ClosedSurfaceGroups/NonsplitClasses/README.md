@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [HomologyCharacte
 
 [NonsplitClasses/Main](Main.lean) → [InertiaLocalTheorem/SectionOverOpenSubgroup](../../InertiaLocalTheorem/SectionOverOpenSubgroup.lean) → … 4 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L92) at line 92
+## Statement of `inertiaPartInf_le_atEveryPrime`
 
-~~~lean
-theorem x_Out_atEveryPrime : OutAtEveryPrime p :=
-~~~
+In this directory, [NonsplitClasses.WeightOneFormsKey](WeightOneFormsKey.lean#L309) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L336) at line 336
+- $( H : \mathsf{Subgroup} \thinspace ( \mathbf{N1} \thinspace p ) )$
 
-~~~lean
-def NonsplitBasicObjectsExistAtEveryPrime : Prop :=
-~~~
+Here $\mathbf{N1}$ denotes `padicAbsGaloisGroup`, $\mathbf{N2}$ denotes `inertiaPartInfAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace A \thinspace H \le X . \mathsf{H0}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inertiaPartInf_le_atEveryPrime
+    (H : Subgroup (padicAbsGaloisGroup p)) :
+    inertiaPartInfAtEveryPrime A H ≤ X.H0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.HomologyCharacter.<br/>ClosedSurfaceGroups.NonsplitClasses.WeightOneFormsKey"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.Homology<br/>Character.ClosedSurfaceGroups.NonsplitClasses.WeightOneFormsKey"]
+    m3["Defs"]
+    m4["AlgebraicPointsKey"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[NonsplitClasses.Statement](Statement.lean) · [NonsplitClasses.WeightOneFormsKey](WeightOneFormsKey.lean) · [NonsplitClasses.WeightOneFormsKey](../../../../../AbsoluteGrothendieckConjecture/HomologyCharacter/ClosedSurfaceGroups/NonsplitClasses/WeightOneFormsKey.lean) · [SplitTowers.Defs](../SplitTowers/Defs.lean) · [NonsplitClasses.AlgebraicPointsKey](AlgebraicPointsKey.lean)
 
 ## Files here
 
@@ -68,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | TowerPoints | 2 | [NonsplitClasses/Statement](Statement.lean) → [TowerPoints/Statement](../TowerPoints/Statement.lean) |
 | InertiaLocalTheorem | 1 | [NonsplitClasses/Main](Main.lean) → [InertiaLocalTheorem/SectionOverOpenSubgroup](../../InertiaLocalTheorem/SectionOverOpenSubgroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

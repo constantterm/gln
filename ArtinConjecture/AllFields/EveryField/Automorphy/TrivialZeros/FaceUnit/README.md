@@ -16,17 +16,50 @@ One exit from this directory is [GlobalUnit](GlobalUnit.lean), imported by [Ever
 
 [FaceUnit/GlobalUnit](GlobalUnit.lean) → [Companions/SumsOfCharacters](../../../Companions/SumsOfCharacters.lean) → … 7 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [GlobalUnit.lean](GlobalUnit.lean#L16) at line 16
+## Statement of `cl_loc`
 
-~~~lean
-theorem push_glob_unit [IsDomain R] [CharZero R] [Algebra (Z2 p) R] (𝔬 : FieldChoices 𝔨 𝔫) (j : Witt p →+* R) [IsLocalHom j]
-~~~
+In this directory, [FaceUnit.Retraction](Retraction.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Reduction.lean](Reduction.lean#L18) at line 18
+- $( v : B . \mathsf{PrimesAboveP} \thinspace F . K )$
 
-~~~lean
-theorem continues_of_core [Algebra (Z2 p) R] (𝔬 : FieldChoices 𝔨 𝔫) (j : Witt p →+* R) (z2 : ∀ z : Z2 p, algebraMap _ R z = j (algebraMap _ _ z))
-~~~
+- $( g )$
+
+The conclusion is
+
+$$
+\mathsf{cl} \thinspace F . G \thinspace T . \mathsf{set} \thinspace ( B . \mathsf{dec} \thinspace v . \mathsf{emb} \thinspace g . 1 ) = T . \mathsf{toCl} \thinspace ( B . \mathsf{loc} \thinspace F . K \thinspace v . \mathsf{emb} \thinspace g )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cl_loc
+    (v : B.PrimesAboveP F.K)
+    (g) :
+    cl F.G T.set (B.dec v.emb g.1) = T.toCl (B.loc F.K v.emb g)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ParallelLocusDefs"]
+    m1["Retraction"]
+    m2["FaceUnit"]
+    m3["WildIdeles"]
+    m4["MeasureIdentity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Companions.ParallelLocusDefs](../../../Companions/ParallelLocusDefs.lean) · [FaceUnit.Retraction](Retraction.lean) · [Theta.FaceUnit](../../../MainConjecture/Propagation/Theta/FaceUnit.lean) · [BoundedChains.WildIdeles](../../../Analysis/MatrixCoefficients/BoundedChains/WildIdeles.lean) · [FaceUnit.MeasureIdentity](MeasureIdentity.lean)
 
 ## Files here
 
@@ -64,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | CentreOrder | 2 | [FaceUnit/GlobalUnit](GlobalUnit.lean) → [CentreOrder/FaceUnit](../CentreOrder/FaceUnit.lean) |
 | Companions | 1 | [FaceUnit/GlobalUnit](GlobalUnit.lean) → [Companions/SumsOfCharacters](../../../Companions/SumsOfCharacters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

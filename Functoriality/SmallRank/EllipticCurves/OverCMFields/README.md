@@ -16,17 +16,49 @@ One exit from this directory is [ConductorStatements](ConductorStatements.lean),
 
 [OverCMFields/ConductorStatements](ConductorStatements.lean) → [ModularityOverCMFields/FieldExtensionData](../ModularityOverCMFields/FieldExtensionData.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConductorStatements.lean](ConductorStatements.lean#L442) at line 442
+## Statement of `exists_nat`
 
-~~~lean
-theorem locMcOf : LocMcOf := by
-~~~
+In this directory, [OverCMFields.QuadraticOrderIsogeny](QuadraticOrderIsogeny.lean#L1352) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConductorExponents.lean](ConductorExponents.lean#L581) at line 581
+- $( c : \mathsf{kw} \thinspace u )$
 
-~~~lean
-theorem conductor_away_two_three_cm_field (pu : RamanujanSelberg.UnramifiedParameterSatakeMatch) (S : AutomorphicRepresentationsGL.SupercuspidalCorrespondenceExists) (I : AutomorphicTensorProduct.In) (T…
-~~~
+The conclusion is
+
+$$
+\exists n : \mathbb{N} , ( n : \mathsf{kw} \thinspace u ) = c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_nat
+    (c : kw u) :
+    ∃ n : ℕ, (n : kw u) = c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SubspaceProjections"]
+    m1["QuadraticOrderIsogeny"]
+    m2["KernelOrderDegree"]
+    m3["FiniteAlgebras"]
+    m4["OrdinaryCMPoints"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[UnitarySimilitude.SubspaceProjections](../../HeckeAlgebras/UnitarySimilitude/SubspaceProjections.lean) · [OverCMFields.QuadraticOrderIsogeny](QuadraticOrderIsogeny.lean) · [AbelianSchemes.KernelOrderDegree](../../AbelianVarieties/AbelianSchemes/KernelOrderDegree.lean) · [UnitaryShimuraModels.FiniteAlgebras](../../ModuliSpaces/UnitaryShimuraModels/FiniteAlgebras.lean) · [LocalTheory.OrdinaryCMPoints](../../../../Reciprocity/RegularWeight/AbelianVarieties/LocalTheory/OrdinaryCMPoints.lean) · [HeckeCorrespondences.Main](../../ModuliSpaces/HeckeCorrespondences/Main.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClassFieldTheory | 1 | [OverCMFields/TateModuleSaturatedLine](TateModuleSaturatedLine.lean) → [AlgebraicHeckeCharacters/InertiaAtSplitPlace](../../ClassFieldTheory/AlgebraicHeckeCharacters/InertiaAtSplitPlace.lean) |
 | LFunctions | 1 | [OverCMFields/ConductorStatements](ConductorStatements.lean) → [EllipticCurvesOverCMFields/ComplexGammaFactor](../../LFunctions/EllipticCurvesOverCMFields/ComplexGammaFactor.lean) |
 | Reciprocity | 1 | [OverCMFields/QuadraticOrderIsogeny](QuadraticOrderIsogeny.lean) → [LocalTheory/OrdinaryCMPoints](../../../../Reciprocity/RegularWeight/AbelianVarieties/LocalTheory/OrdinaryCMPoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Complexes/Ordina
 
 [AdicGroups/Main](Main.lean) → [OrdinaryChains/Trace](../Trace.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L140) at line 140
+## Statement of `mem_lat`
 
-~~~lean
-theorem main [IsTotallyComplex K] {g : ℕ} (T : J → Set (Pl K)) (Q : Submodule (Af K) (J → Af K)) (hQ : ∀ x, x ∈ Q ↔ ∀ j, idem (T j) * x j = x j)
-~~~
+In this directory, [AdicGroups.Main](Main.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Norm.lean](Norm.lean#L286) at line 286
+- $\lbrace x \rbrace$
 
-~~~lean
-theorem coe_eps (T : Set (Pl K)) (x) : ((eps p T ℤ_[p] x : ℤ_[p]) : ℚ_[p]) = C.cyc (part T x) := by
-~~~
+Here $\mathbf{N1}$ denotes `integralFiniteAdeles`.
+
+The conclusion is
+
+$$
+x \in \mathsf{lat} \thinspace K \thinspace J \leftrightarrow \forall j , x \thinspace j \in \mathbf{N1}_{8} \thinspace K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_lat
+    {x} :
+    x ∈ lat K J ↔ ∀ j, x j ∈ integralFiniteAdeles₈ K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Norm"]
+    m1["Main"]
+    m2["Epsilon"]
+    m3["TraceDefs"]
+    m4["Trace"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AdicGroups.Norm](Norm.lean) · [AdicGroups.Main](Main.lean) · [OrdinaryChains.Epsilon](../Epsilon.lean) · [OrdinaryChains.TraceDefs](../TraceDefs.lean) · [OrdinaryChains.Trace](../Trace.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Boundary | 1 | [AdicGroups/Modulus](Modulus.lean) → [LatticeCount/HaarMeasure](../../Boundary/LatticeCount/HaarMeasure.lean) |
 | EveryField | 1 | [AdicGroups/Norm](Norm.lean) → [StandardFlagCohomology/SupportFlags](../../../EveryField/Operators/StandardFlagCohomology/SupportFlags.lean) |
 | Trace.lean | 1 | [AdicGroups/Main](Main.lean) → [OrdinaryChains/Trace](../Trace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

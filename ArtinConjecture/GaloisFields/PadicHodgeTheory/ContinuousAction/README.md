@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [ContinuousAction/Main](Main.lean) → [TwistFamilies/BoundaryValueHypotheses](../../../SolubleLayers/AutomorphicForms/TwistFamilies/BoundaryValueHypotheses.lean) → … 23 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `teichmuller_mul_tilt₂`
 
-~~~lean
-theorem ArtinGalois.PadicHodgeTateDualityStatements.contMultC_holds : ArtinGalois.PadicHodgeTateDualityStatements.ContMultC := by
-~~~
+In this directory, [ContinuousAction.CompletionMap](CompletionMap.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ActionContinuity.lean](ActionContinuity.lean#L84) at line 84
+- $( x \thinspace y : \mathsf{Fl} \thinspace p )$
 
-~~~lean
-theorem act_cont (hX : PolynomialVariableImage p R ∣ (p : R)) (y : AnnulusBaseChange p R) (k : ℕ) (g₀ : Γ p) :
-~~~
+The conclusion is
+
+$$
+\mathsf{tm} \thinspace ( x \cdot y ) = \mathsf{tm} \thinspace x \cdot \mathsf{tm} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem teichmuller_mul_tilt₂
+    (x y : Fl p) :
+    tm (x * y) = tm x * tm y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cocycles"]
+    m1["CompletionMap"]
+    m2["PureTensors"]
+    m3["ActionContinuity"]
+    m4["MapToDeRham"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[FrobeniusAnnulus.Cocycles](../FrobeniusAnnulus/Cocycles.lean) · [ContinuousAction.CompletionMap](CompletionMap.lean) · [ContinuousAction.PureTensors](PureTensors.lean) · [ContinuousAction.ActionContinuity](ActionContinuity.lean) · [FrobeniusAnnulus.MapToDeRham](../FrobeniusAnnulus/MapToDeRham.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [ContinuousAction/Main](Main.lean) → [TwistFamilies/BoundaryValueHypotheses](../../../SolubleLayers/AutomorphicForms/TwistFamilies/BoundaryValueHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [Bezout](Bezout.lean), imported by [GaussPoints/
 
 [OrderCalculus/Bezout](Bezout.lean) → [Uniqueness/LocalCells](../Uniqueness/LocalCells.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Bezout.lean](Bezout.lean#L162) at line 162
+## Statement of `ord_eq_zero`
 
-~~~lean
-theorem Fills.scale {Γ : Cell F} {m : ℝ} (h : M.Fills Γ m) (v : Γ.Valid V.toPolarised) {t : ℝ≥0} (p : 0 < t) : M.Fills (.smul t Γ) (t ^ 2 * m) := by
-~~~
+In this directory, [OrderCalculus.Orders](Orders.lean#L21) gives the following theorem. Section variables and instances remain in scope.
 
-From [Orders.lean](Orders.lean#L115) at line 115
+The conclusion is
 
-~~~lean
-theorem Cell.Valid.finite_letters {Γ : Cell F} (v : Γ.Valid V.toPolarised) : Γ.letters.Finite V := by
-~~~
+$$
+w . \mathsf{ord} \thinspace r \thinspace A \thinspace Y = 0 \leftrightarrow r \le w . \mathsf{centre} . \mathsf{type} \thinspace ( A , Y )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ord_eq_zero :
+    w.ord r A Y = 0 ↔ r ≤ w.centre.type (A, Y)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Orders"]
+    m2["ReducedTests"]
+    m3["Basic"]
+    m4["Bezout"]
+    m5["Separation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[OrderCalculus.Defs](Defs.lean) · [OrderCalculus.Orders](Orders.lean) · [LatticeBases.ReducedTests](../../../RankTwo/Foundations/LatticeBases/ReducedTests.lean) · [PointTypes.Basic](../PointTypes/Basic.lean) · [OrderCalculus.Bezout](Bezout.lean) · [OrderCalculus.Separation](Separation.lean)
 
 ## Files here
 
@@ -61,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PeriodicPointCount | 2 | [OrderCalculus/IsolatedZeroTubes](IsolatedZeroTubes.lean) → [PeriodicPointCount/PeriodicTubeBound](../PeriodicPointCount/PeriodicTubeBound.lean) |
 | Frobenius | 1 | [OrderCalculus/Defs](Defs.lean) → [Radius/Defs](../../Frobenius/Radius/Defs.lean) |
 | ParabolicStabiliser | 1 | [OrderCalculus/Bezout](Bezout.lean) → [ParabolicStabiliser/Cells](../ParabolicStabiliser/Cells.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

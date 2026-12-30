@@ -16,17 +16,51 @@ One exit from this directory is [CompactAveragePositive](CompactAveragePositive.
 
 [LocalSeries/CompactAveragePositive](CompactAveragePositive.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CompactAveragePositive.lean](CompactAveragePositive.lean#L12) at line 12
+## Statement of `exists_nat_eq_sub_of_not_lt_neg`
 
-~~~lean
-theorem main : ReductionTheory.ReductionTheoryDef3 → ReductionTheory.ReductionTheoryDef5 → AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → IndicatorMeanNeZero := by
-~~~
+In this directory, [LocalSeries.PowerSeriesHolomorphic](PowerSeriesHolomorphic.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocallyConstant.lean](LocallyConstant.lean#L59) at line 59
+- $( K : \mathbb{N} )$
 
-~~~lean
-theorem main : ReductionTheory.ReductionTheoryDef3 → SymmetricFunctions.LocalIwasawaDecomposition₃ → AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → ReductionTheory.St_mat → ReductionTheory.ReductionThe…
-~~~
+- $( j : \mathbb{Z} )$
+
+- $( \mathsf{hj} : \neg j \lt - ( K : \mathbb{Z} ) )$
+
+The conclusion is
+
+$$
+\exists \nu : \mathbb{N} , j = ( \nu : \mathbb{Z} ) - K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_nat_eq_sub_of_not_lt_neg
+    (K : ℕ)
+    (j : ℤ)
+    (hj : ¬ j < -(K : ℤ)) :
+    ∃ ν : ℕ, j = (ν : ℤ) - K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Convergence"]
+    m1["PowerSeriesHolomorphic"]
+    m2["MultipleSeriesRegrouping"]
+    m3["ZetaAsSeries"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[LocalSeries.Convergence](Convergence.lean) · [LocalSeries.PowerSeriesHolomorphic](PowerSeriesHolomorphic.lean) · [LocalSeries.MultipleSeriesRegrouping](MultipleSeriesRegrouping.lean) · [LocalSeries.ZetaAsSeries](ZetaAsSeries.lean)
 
 ## Files here
 
@@ -65,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 4 | [LocalSeries/CompactAveragePositive](CompactAveragePositive.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | LocalIntertwining | 3 | [LocalSeries/CoefficientBound](CoefficientBound.lean) → [LocalIntertwining/CoefficientLowerBound](../../LocalIntertwining/CoefficientLowerBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

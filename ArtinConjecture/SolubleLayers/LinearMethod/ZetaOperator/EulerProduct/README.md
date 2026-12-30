@@ -16,17 +16,47 @@ One exit from this directory is [LocalHeckeOperators](LocalHeckeOperators.lean),
 
 [EulerProduct/LocalHeckeOperators](LocalHeckeOperators.lean) → [ToralForms/BoundedLevel](../ToralForms/BoundedLevel.lean) → … 16 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LocalHeckeOperators.lean](LocalHeckeOperators.lean#L100) at line 100
+## Statement of `lk_eq_bot_iff_isUnit`
 
-~~~lean
-theorem sum_inv {e : ℕ → ℂ} (h : ∀ j ≤ N, ∑ y ∈ orb (RamanujanSelberg.blockScalarDiagonal j ϖ), ρ y.out v = e j • v) (i) :
-~~~
+In this directory, [EulerProduct.TamagawaIdentity](TamagawaIdentity.lean#L77) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DeterminantDivisor.lean](DeterminantDivisor.lean#L129) at line 129
+- $\lbrace x : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace O \rbrace$
 
-~~~lean
-theorem sum_star (w : RamanujanSelberg.Pl K) (s : ℂ) {H : Polynomial ℂ} (d : H.natDegree = N) :
-~~~
+The conclusion is
+
+$$
+\mathsf{lk} \thinspace r \thinspace x = \bot \leftrightarrow \mathsf{IsUnit} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lk_eq_bot_iff_isUnit
+    {x : Matrix (Fin N) (Fin N) O} :
+    lk r x = ⊥ ↔ IsUnit x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Adeles"]
+    m1["TamagawaIdentity"]
+    m2["LocalHeckeOperators"]
+    m3["ArtinMapLemmas"]
+    m4["BoundedLevel"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ZetaOperator.Adeles](../Adeles.lean) · [EulerProduct.TamagawaIdentity](TamagawaIdentity.lean) · [EulerProduct.LocalHeckeOperators](LocalHeckeOperators.lean) · [ZetaOperator.ArtinMapLemmas](../ArtinMapLemmas.lean) · [ToralForms.BoundedLevel](../ToralForms/BoundedLevel.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Tamagawa.lean | 2 | [EulerProduct/DeterminantDivisor](DeterminantDivisor.lean) → [ZetaOperator/Tamagawa](../Tamagawa.lean) |
 | Multivectors | 1 | [EulerProduct/CosetSeries](CosetSeries.lean) → [Germ/ReadingSimpleModule](../../Multivectors/Germ/ReadingSimpleModule.lean) |
 | ToralForms | 1 | [EulerProduct/LocalHeckeOperators](LocalHeckeOperators.lean) → [ToralForms/BoundedLevel](../ToralForms/BoundedLevel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

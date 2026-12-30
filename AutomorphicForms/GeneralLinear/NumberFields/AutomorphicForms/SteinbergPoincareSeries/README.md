@@ -16,17 +16,49 @@ One exit from this directory is [FourierCoefficients](FourierCoefficients.lean),
 
 [SteinbergPoincareSeries/FourierCoefficients](FourierCoefficients.lean) → [SteinbergConverse/Assembly](../SteinbergConverse/Assembly.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FourierCoefficients.lean](FourierCoefficients.lean#L111) at line 111
+## Statement of `units_iff`
 
-~~~lean
-theorem s_ser (k : Type) [Field k] [NumberField k] [AdeleTopologyProperties k] : St_ser k where
-~~~
+In this directory, [SteinbergPoincareSeries.Kernel](Kernel.lean#L22) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HeightsFirstSuccessiveMinimum.lean](HeightsFirstSuccessiveMinimum.lean#L138) at line 138
+- $\lbrace y : G \thinspace k \thinspace m \rbrace$
 
-~~~lean
-theorem s_ht (k : Type) [Field k] [NumberField k] [GeneralLinearForms.RankinSelbergDefinitions.AdeleTopologyProperties k] : St_ht k where
-~~~
+The conclusion is
+
+$$
+y \in \mathsf{Grand} . \mathsf{Cusp} . \mathsf{unitsOff} \thinspace m \thinspace \varnothing \leftrightarrow \forall v , \mathsf{gv} \thinspace v \thinspace y \in \mathsf{KO} \thinspace v \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma units_iff
+    {y : G k m} :
+    y ∈ Grand.Cusp.unitsOff m ∅ ↔ ∀ v, gv v y ∈ KO v m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KernelConvolution"]
+    m1["Kernel"]
+    m2["Basic"]
+    m3["LocalHaarMeasure"]
+    m4["Assembly"]
+    m5["FromFourSteps"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SteinbergPoincareSeries.KernelConvolution](KernelConvolution.lean) · [SteinbergPoincareSeries.Kernel](Kernel.lean) · [SteinbergConverse.Basic](../SteinbergConverse/Basic.lean) · [CircleMethodZetaIntegrals.LocalHaarMeasure](../../LFunctions/CircleMethodZetaIntegrals/LocalHaarMeasure.lean) · [SteinbergConverse.Assembly](../SteinbergConverse/Assembly.lean) · [SupercuspidalConverse.FromFourSteps](../../LFunctions/SupercuspidalConverse/FromFourSteps.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SteinbergConverse | 5 | [SteinbergPoincareSeries/CoefficientOffShortLatticeVectors](CoefficientOffShortLatticeVectors.lean) → [SteinbergConverse/Assembly](../SteinbergConverse/Assembly.lean) |
 | SteinbergConverseBounds | 3 | [SteinbergPoincareSeries/CoefficientOffShortLatticeVectors](CoefficientOffShortLatticeVectors.lean) → [SteinbergConverseBounds/PointwiseBound](../SteinbergConverseBounds/PointwiseBound.lean) |
 | HeckeAlgebras | 2 | [SteinbergPoincareSeries/HeightsFirstSuccessiveMinimum](HeightsFirstSuccessiveMinimum.lean) → [SteinbergConverse/LowerBlockOperators](../../HeckeAlgebras/SteinbergConverse/LowerBlockOperators.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

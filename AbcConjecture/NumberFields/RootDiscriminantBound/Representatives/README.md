@@ -16,17 +16,45 @@ One exit from this directory is [BoundedFiltrations](BoundedFiltrations.lean), i
 
 [Representatives/BoundedFiltrations](BoundedFiltrations.lean) → [RootDiscriminantBound/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BoundedFiltrations.lean](BoundedFiltrations.lean#L161) at line 161
+## Statement of `two_le_ε`
 
-~~~lean
-theorem mildClosureOf_holds : MildClosureOf := fun transfer _ _ _ h => h.mildLaws transfer
-~~~
+In this directory, [Representatives.Rounding](Rounding.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Canonical.lean](Canonical.lean#L97) at line 97
+- $( h : L . \mathsf{Units} )$
 
-~~~lean
-theorem hasKOf : HasKOf := by
-~~~
+The conclusion is
+
+$$
+2 \le L . \varepsilon / 10
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem two_le_ε
+    (h : L.Units) :
+    2 ≤ L.ε / 10
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StageHypotheses"]
+    m1["Rounding"]
+    m2["UnitArithmetic"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RootDiscriminantBound.StageHypotheses](../StageHypotheses.lean) · [Representatives.Rounding](Rounding.lean) · [RootDiscriminantBound.UnitArithmetic](../UnitArithmetic.lean) · [RootDiscriminantBound.Main](../Main.lean)
 
 ## Files here
 
@@ -68,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 16 | [Representatives/BoundedFiltrations](BoundedFiltrations.lean) → [RootDiscriminantBound/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

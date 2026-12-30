@@ -16,17 +16,59 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [Clusters/Main](Main.lean) → [ClosedSurfaceGroups/FromExistence](../FromExistence.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L21) at line 21
+## Statement of `cl_ext`
 
-~~~lean
-theorem cl_main (hC : ClassesOfPoint p) (hCu : CuspStatement p) (hK : ExistsCuspKernelMatrix₂ p) (hI : KernelBoundedByPowerSpace p) (hN : CuspClassesNearAlongStep p) :
-~~~
+In this directory, [Clusters.Representatives](Representatives.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntermediateStatements.lean](IntermediateStatements.lean#L12) at line 12
+- $( \mathsf{hC} : \mathsf{ClassesOfPoint} \thinspace p )$
 
-~~~lean
-def ClosedEigensectionsKilledAtZero {CC : Type} [NontriviallyNormedField CC] [CharZero CC] {h R : ℕ} (β : (Fin h → ℤ_[p]) → CC)
-~~~
+- $( z : \mathsf{Pt} \thinspace M )$
+
+- $( S : \mathsf{Finset} \thinspace z . G . \mathsf{CC} )$
+
+- $( \mathsf{h1} : \forall x \in S , z . \mathbf{N1} \thinspace x )$
+
+- $( \mathsf{h2} : \forall x \in S , \forall x^{\prime} \in S , \mathsf{Eqv} \thinspace z . \beta \thinspace x \thinspace x^{\prime} \to x = x^{\prime} )$
+
+Here $\mathbf{N1}$ denotes `RepresentsMarkedClass`.
+
+The conclusion is
+
+$$
+\exists \mathsf{XX} , z . \mathsf{Reps} \thinspace \mathsf{XX} \land S \subseteq \mathsf{XX} \land \forall y \in \mathsf{XX} , y \notin S \to \forall x \in S , \neg \mathsf{Eqv} \thinspace z . \beta \thinspace x \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cl_ext
+    (hC : ClassesOfPoint p)
+    (z : Pt M)
+    (S : Finset z.G.CC)
+    (h1 : ∀ x ∈ S, z.RepresentsMarkedClass x)
+    (h2 : ∀ x ∈ S, ∀ x' ∈ S, Eqv z.β x x' → x = x') :
+    ∃ XX, z.Reps XX ∧ S ⊆ XX ∧ ∀ y ∈ XX, y ∉ S → ∀ x ∈ S, ¬ Eqv z.β x y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Count"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>ClosedSurfaceGroups.Clusters.Representatives"]
+    m2["FineStep"]
+    m3["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>ClosedSurfaceGroups.Clusters.Representatives"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Clusters.Count](Count.lean) · [Clusters.Representatives](Representatives.lean) · [Clusters.FineStep](FineStep.lean) · [Clusters.Representatives](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ClosedSurfaceGroups/Clusters/Representatives.lean)
 
 ## Files here
 
@@ -66,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedGroupsModuloCusps | 1 | [Clusters/MatrixRanks](MatrixRanks.lean) → [InductiveStep/ClusterCount](../../ClosedGroupsModuloCusps/InductiveStep/ClusterCount.lean) |
 | CuspClasses | 1 | [Clusters/IntermediateStatements](IntermediateStatements.lean) → [CuspClasses/Main](../CuspClasses/Main.lean) |
 | FromExistence.lean | 1 | [Clusters/Main](Main.lean) → [ClosedSurfaceGroups/FromExistence](../FromExistence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

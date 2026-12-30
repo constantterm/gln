@@ -16,17 +16,45 @@ One exit from this directory is [LanglandsKernelIntegrable](LanglandsKernelInteg
 
 [BesselFunctions/LanglandsKernelIntegrable](LanglandsKernelIntegrable.lean) → [RankinSelberg/EqualRankStatements](../../../../../Functoriality/SmallRank/LFunctions/RankinSelberg/EqualRankStatements.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LanglandsKernelIntegrable.lean](LanglandsKernelIntegrable.lean#L77) at line 77
+## Statement of `solution`
 
-~~~lean
-theorem LanglandsTunnell.ArchBessel.integrableOn_exp_neg_mul_add_inv_mul_cpow (ν : ℂ) (x : ℝ) (hx : 0 < x) :
-~~~
+In this directory, [BesselFunctions.LanglandsKernelNonzero](LanglandsKernelNonzero.lean#L442) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LanglandsKernelDerivative.lean](LanglandsKernelDerivative.lean#L143) at line 143
+- $( \nu : \mathbb{C} )$
 
-~~~lean
-theorem LanglandsTunnell.ArchBessel.hasDerivAt_besselKernel (ν : ℂ) (x : ℝ) (hx : 0 < x) :
-~~~
+The conclusion is
+
+$$
+\exists x : \mathbb{R} , 0 \lt x \land \mathsf{besselKernel} \thinspace \nu \thinspace x \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem solution
+    (ν : ℂ) :
+    ∃ x : ℝ, 0 < x ∧ besselKernel ν x ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["LanglandsKernelNonzero"]
+    m2["BesselKernel"]
+    m3["EqualRankStatements"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [BesselFunctions.LanglandsKernelNonzero](LanglandsKernelNonzero.lean) · [AutomorphicForm.BesselKernel](../../../Definitions/AutomorphicForm/BesselKernel.lean) · [RankinSelberg.EqualRankStatements](../../../../../Functoriality/SmallRank/LFunctions/RankinSelberg/EqualRankStatements.lean)
 
 ## Files here
 
@@ -56,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Functoriality | 5 | [BesselFunctions/LanglandsKernelDerivative](LanglandsKernelDerivative.lean) → [RankinSelberg/EqualRankStatements](../../../../../Functoriality/SmallRank/LFunctions/RankinSelberg/EqualRankStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

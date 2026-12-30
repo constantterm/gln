@@ -16,17 +16,47 @@ One exit from this directory is [PowerSaving](PowerSaving.lean), imported by [Fo
 
 [Height/PowerSaving](PowerSaving.lean) → [Windows/Height](../Height.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PowerSaving.lean](PowerSaving.lean#L82) at line 82
+## Statement of `len_le`
 
-~~~lean
-theorem exists_rampSharpHeightBound : ∃ c > (0 : ℝ), ∀ᶠ s : ℝ in atTop, RampSharpHeightBound X s (s ^ (-c)) := by
-~~~
+In this directory, [Height.TruncatedRampWeights](TruncatedRampWeights.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Halving.lean](Halving.lean#L120) at line 120
+- $( \mathsf{hl} : 0 \lt l )$
 
-~~~lean
-theorem tails_le (hl : 0 < l) (full : Full A l θ V) {R : ℝ≥0} (hR : (2 : ℝ) ^ 21 ≤ R) :
-~~~
+The conclusion is
+
+$$
+\mathsf{len} \thinspace l \thinspace \theta \le 2 \cdot l
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem len_le
+    (hl : 0 < l) :
+    len l θ ≤ 2 * l
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Windows.Halving"]
+    m1["TruncatedRampWeights"]
+    m2["Height.Halving"]
+    m3["Sheets"]
+    m4["PowerSaving"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Windows.Halving](../../Marks/Windows/Halving.lean) · [Height.TruncatedRampWeights](TruncatedRampWeights.lean) · [Height.Halving](Halving.lean) · [Windows.Sheets](../../Marks/Windows/Sheets.lean) · [Height.PowerSaving](PowerSaving.lean)
 
 ## Files here
 
@@ -54,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Height.lean | 1 | [Height/PowerSaving](PowerSaving.lean) → [Windows/Height](../Height.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

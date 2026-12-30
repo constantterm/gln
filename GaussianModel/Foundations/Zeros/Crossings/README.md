@@ -16,17 +16,47 @@ One exit from this directory is [SectionsOfSums](SectionsOfSums.lean), imported 
 
 [Crossings/SectionsOfSums](SectionsOfSums.lean) → [Surface/TranslationLengths](../../../FiniteCovers/Algebraicity/Surface/TranslationLengths.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SectionsOfSums.lean](SectionsOfSums.lean#L154) at line 154
+## Statement of `exists_box_eq_zero`
 
-~~~lean
-theorem Sec.len (h : Sec I N) (h' : Sec J N') (s : sat I ≤ sat J) : Tendsto (fun F => F.width * exc (N F) (N' F)) (wide C) (𝓝 (Sheaf.len I J)) :=
-~~~
+In this directory, [Crossings.Main](Main.lean#L64) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L110) at line 110
+- $( a : \mathbb{R} )$
 
-~~~lean
-theorem exists_crosses : ∃ κ, C.energy.Crosses κ := C.energy.exists_crosses fun _ _ _ a b c d =>
-~~~
+The conclusion is
+
+$$
+\exists c \gt 0 , C . \mathsf{box} \thinspace c \thinspace a \thinspace a = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_box_eq_zero
+    (a : ℝ) :
+    ∃ c > 0, C.box c a a = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TwistInvariance"]
+    m1["Main"]
+    m2["CrossingMeasure"]
+    m3["OrbitPiece"]
+    m4["Crossing"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Crossings.TwistInvariance](TwistInvariance.lean) · [Crossings.Main](Main.lean) · [Zeros.CrossingMeasure](../CrossingMeasure.lean) · [PeriodicPoints.OrbitPiece](../PeriodicPoints/OrbitPiece.lean) · [ProfileCalculus.Crossing](../../../RationalPoints/ProfileCalculus/Crossing.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FormsAsCovers | 1 | [Crossings/SectionsOfSums](SectionsOfSums.lean) → [Bands/Equation](../../../FormsAsCovers/FibrePowers/Bands/Equation.lean) |
 | PeriodicPoints | 1 | [Crossings/Main](Main.lean) → [PeriodicPoints/OrbitPiece](../PeriodicPoints/OrbitPiece.lean) |
 | RationalPoints | 1 | [Crossings/Main](Main.lean) → [ProfileCalculus/Crossing](../../../RationalPoints/ProfileCalculus/Crossing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

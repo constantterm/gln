@@ -16,17 +16,53 @@ One exit from this directory is [Statements/GaussianFieldTowers](Statements/Gaus
 
 [Statements/GaussianFieldTowers](Statements/GaussianFieldTowers.lean) → [Covers/BorelJacquetStatement](../../../Results/AllFields/Covers/BorelJacquetStatement.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statements/GaussianFieldTowers.lean](Statements/GaussianFieldTowers.lean#L29) at line 29
+## Statement of `Match.half`
 
-~~~lean
-structure Ring (R : Sys k → Prop) : Prop where
-~~~
+In this subtree, [Artin.Lemmas](Artin/Lemmas.lean#L88) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Towers/IdeleClassCharacters.lean](Towers/IdeleClassCharacters.lean#L29) at line 29
+- $\lbrace l \thinspace \mu \rbrace$
 
-~~~lean
-theorem s_chr : St_chr := by
-~~~
+- $( \mathsf{key} : \mathsf{Match} \thinspace l \thinspace \mu )$
+
+- $( h \mu : \mathsf{Half} \thinspace \mu )$
+
+The conclusion is
+
+$$
+\forall z \in l , \exists j : \mathbb{Z} , 2 \cdot z . \mathsf{re} = j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Match.half
+    {l μ}
+    (key : Match l μ)
+    (hμ : Half μ) :
+    ∀ z ∈ l, ∃ j : ℤ, 2 * z.re = j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RationalField"]
+    m1["Lemmas"]
+    m2["InfinitePlaces"]
+    m3["GammaShifts"]
+    m4["CompactModuloCentre"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Statements.RationalField](Statements/RationalField.lean) · [Artin.Lemmas](Artin/Lemmas.lean) · [Statements.InfinitePlaces](Statements/InfinitePlaces.lean) · [Artin.GammaShifts](Artin/GammaShifts.lean) · [WeilForms.CompactModuloCentre](../NumberFields/ClassFieldTheory/WeilForms/CompactModuloCentre.lean)
 
 ## Subdirectories
 
@@ -64,5 +100,3 @@ theorem s_chr : St_chr := by
 | NumberFields | 94 | [Towers/IdeleClassCharacters](Towers/IdeleClassCharacters.lean) → [WeilForms/HeckeCharacters](../NumberFields/ClassFieldTheory/WeilForms/HeckeCharacters.lean) |
 | UnramifiedPlaces | 18 | [Towers/AbelMeans](Towers/AbelMeans.lean) → [Chebotarev/Parameters](../../UnramifiedPlaces/PotentialAutomorphy/Chebotarev/Parameters.lean) |
 | Results | 2 | [Statements/GaussianFieldTowers](Statements/GaussianFieldTowers.lean) → [Covers/BorelJacquetStatement](../../../Results/AllFields/Covers/BorelJacquetStatement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [RiemannRochSpaces](RiemannRochSpaces.lean), imp
 
 [RationalClasses/RiemannRochSpaces](RiemannRochSpaces.lean) → [ReductionOfPlaces/ReductionIntoRiemannRochSpace](../../Curves/Curves/ReductionOfPlaces/ReductionIntoRiemannRochSpace.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RiemannRochSpaces.lean](RiemannRochSpaces.lean#L79) at line 79
+## Statement of `mem_lSp_iff_inL`
 
-~~~lean
-theorem exists_eq_algebraMap_mul_of_isDivOf (hL0 : Module.finrank k (LSp (0 : HDiv k F)) = 1) {f h : F} {E : HDiv k F}
-~~~
+In this directory, [RationalClasses.RiemannRochSpaces](RiemannRochSpaces.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SemilinearFixedVectorsSpan.lean](SemilinearFixedVectorsSpan.lean#L73) at line 73
+- $\lbrace D : \mathsf{HDiv} \thinspace k \thinspace F \rbrace$
 
-~~~lean
-theorem langSemilinearFixedSpan_holds (q : ℕ) : LangSemilinearFixedSpan.{u} q := by
-~~~
+- $\lbrace f : F \rbrace$
+
+The conclusion is
+
+$$
+f \in \mathsf{LSp} \thinspace D \leftrightarrow \mathsf{InL} \thinspace D \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_lSp_iff_inL
+    {D : HDiv k F}
+    {f : F} :
+    f ∈ LSp D ↔ InL D f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["RiemannRochSpaces"]
+    m2["InvolutionAction"]
+    m3["DegreesAndAutomorphisms"]
+    m4["SemilinearMap"]
+    m5["ReductionInto<br/>RiemannRochSpace"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[HyperellipticConstantFunctions.Basic](../../Curves/Curves/HyperellipticConstantFunctions/Basic.lean) · [RationalClasses.RiemannRochSpaces](RiemannRochSpaces.lean) · [HyperellipticConstantFunctions.InvolutionAction](../../Curves/Curves/HyperellipticConstantFunctions/InvolutionAction.lean) · [HyperellipticDivisors.DegreesAndAutomorphisms](../../Curves/Curves/HyperellipticDivisors/DegreesAndAutomorphisms.lean) · [RationalClasses.SemilinearMap](SemilinearMap.lean) · [ReductionOfPlaces.ReductionIntoRiemannRochSpace](../../Curves/Curves/ReductionOfPlaces/ReductionIntoRiemannRochSpace.lean)
 
 ## Files here
 
@@ -66,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | WildCovers | 3 | [RationalClasses/Finiteness](Finiteness.lean) → [Chart/PicardFrobeniusFixedClasses](../../WildCovers/Chart/PicardFrobeniusFixedClasses.lean) |
 | OrdinaryCover | 1 | [RationalClasses/SemilinearFixedVectorsSpan](SemilinearFixedVectorsSpan.lean) → [OrdinaryCover/Main](../OrdinaryCover/Main.lean) |
 | TraceLemmas | 1 | [RationalClasses/RiemannRochSpaces](RiemannRochSpaces.lean) → [TraceLemmas/Dimension](../TraceLemmas/Dimension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

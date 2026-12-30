@@ -16,17 +16,64 @@ One exit from this directory is [Main](Main.lean), imported by [FieldTheory/Fixe
 
 [RootTransport/Main](Main.lean) → [FixedRootCount/Main02](../../FieldTheory/FixedRootCount/Main02.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `exists_valuation_lt_one_of_prod_lt_one`
 
-~~~lean
-theorem rootCountTransferAtPlace_holds : PadicSections.G.RootCountTransferAtPlace := rc1Trans_of rc1Closed_holds
-~~~
+In this directory, [RootTransport.IntegralCoefficients](IntegralCoefficients.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FromClosedCase.lean](FromClosedCase.lean#L23) at line 23
+- $\lbrace E : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem rc1Trans_of (hC : ConstantsClosedUnderRoots) : RootCountTransferAtPlace := by
-~~~
+- $[ \mathsf{Field} \thinspace E ]$
+
+- $( W : \mathbf{N1} \thinspace E )$
+
+- $( s : \mathsf{Multiset} \thinspace E )$
+
+- $( \mathsf{hs} : \forall a \in s , a \in W )$
+
+- $( h : W . \mathsf{valuation} \thinspace s . \mathsf{prod} \lt 1 )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+\exists a \in s , W . \mathsf{valuation} \thinspace a \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_valuation_lt_one_of_prod_lt_one
+    {E : Type}
+    [Field E]
+    (W : ValuationSubring E)
+    (s : Multiset E)
+    (hs : ∀ a ∈ s, a ∈ W)
+    (h : W.valuation s.prod < 1) :
+    ∃ a ∈ s, W.valuation a < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalPowers"]
+    m1["IntegralCoefficients"]
+    m2["Valuation"]
+    m3["LocalCount"]
+    m4["FromClosedCase"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[FixedRootCount.LocalPowers](../../FieldTheory/FixedRootCount/LocalPowers.lean) · [RootTransport.IntegralCoefficients](IntegralCoefficients.lean) · [RootTransport.Valuation](Valuation.lean) · [FixedRootCount.LocalCount](../../FieldTheory/FixedRootCount/LocalCount.lean) · [RootTransport.FromClosedCase](FromClosedCase.lean)
 
 ## Files here
 
@@ -57,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FieldTheory | 1 | [RootTransport/Main](Main.lean) → [FixedRootCount/Main02](../../FieldTheory/FixedRootCount/Main02.lean) |
 | RootReduction | 1 | [RootTransport/Main](Main.lean) → [RootReduction/FixedRoots](../RootReduction/FixedRoots.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

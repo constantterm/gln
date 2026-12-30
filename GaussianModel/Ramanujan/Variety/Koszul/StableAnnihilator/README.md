@@ -16,17 +16,52 @@ One exit from this directory is [LocalSplitting](LocalSplitting.lean), imported 
 
 [StableAnnihilator/LocalSplitting](LocalSplitting.lean) → [Koszul/LocalSplitting](../LocalSplitting.lean) → … 5 modules … → [Results/Beyond](../../../../../Results/Beyond.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LocalSplitting.lean](LocalSplitting.lean#L79) at line 79
+## Statement of `exists_clear`
 
-~~~lean
-theorem exists_stable (hh : X.Polarises h) {g' : X.G} (reg : M.Regular h g') (deep : M.Deep D h g) {B : Finset X.G} (gen : M.spanDeg B = ⊤) :
-~~~
+In this directory, [StableAnnihilator.Main](Main.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L123) at line 123
+- $\lbrace I \thinspace J : \mathsf{Ideal} \thinspace A \rbrace$
 
-~~~lean
-theorem Stable.exists_kills (k : Type) {R : Type} [Field k] [CommRing R] [Algebra k R] [Algebra.FiniteType k R] (P : Ideal R) [P.IsPrime]
-~~~
+- $( h : \forall a \in I , \mathsf{algebraMap} \thinspace A \thinspace L \thinspace a \in J . \mathsf{map} \thinspace ( \mathsf{algebraMap} \thinspace A \thinspace L ) )$
+
+The conclusion is
+
+$$
+\exists e : T , \forall a \in I , e \cdot a \in J
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_clear
+    {I J : Ideal A}
+    (h : ∀ a ∈ I, algebraMap A L a ∈ J.map (algebraMap A L)) :
+    ∃ e : T, ∀ a ∈ I, e * a ∈ J
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Hypersurface"]
+    m1["Main"]
+    m2["JacobianCriterion"]
+    m3["RegularLocalRings"]
+    m4["LocalSplitting"]
+    m5["ThickDiagonalResolution"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[StableAnnihilator.Hypersurface](Hypersurface.lean) · [StableAnnihilator.Main](Main.lean) · [StableAnnihilator.JacobianCriterion](JacobianCriterion.lean) · [Smooth.RegularLocalRings](../../Smooth/RegularLocalRings.lean) · [StableAnnihilator.LocalSplitting](LocalSplitting.lean) · [Digits.ThickDiagonalResolution](../../../../Arakelov/Digits/ThickDiagonalResolution.lean)
 
 ## Files here
 
@@ -64,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Varieties | 2 | [StableAnnihilator/ExactUpToTorsion](ExactUpToTorsion.lean) → [Jets/HighSyzygies](../../../../Varieties/Jets/HighSyzygies.lean) |
 | Arakelov | 1 | [StableAnnihilator/Main](Main.lean) → [Digits/ThickDiagonalResolution](../../../../Arakelov/Digits/ThickDiagonalResolution.lean) |
 | LocalSplitting.lean | 1 | [StableAnnihilator/LocalSplitting](LocalSplitting.lean) → [Koszul/LocalSplitting](../LocalSplitting.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

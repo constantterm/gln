@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CurveMo
 
 [NormalizedTrace/Main](Main.lean) → [CurveModels/Main](../../Assembly/CurveModels/Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `subOneInverseProps_all`
 
-~~~lean
-theorem T3_of (hG0 : G0) (hG1 : G1) (hAx : AxLemma₄) : T3 := by
-~~~
+In this directory, [NormalizedTrace.CompositePreimage](CompositePreimage.lean#L71) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Extension.lean](Extension.lean#L21) at line 21
+- $( j : \mathbb{N} )$
 
-~~~lean
-theorem T3_prj (hG0 : G0) (hG1 : G1) (hAx : AxLemma₄) (ν N : ℕ) (hν : 2 ≤ ν) (hνN : ν ≤ N) (γ : Au l)
-~~~
+Here $\mathbf{N1}$ denotes `subOneInverseProps`.
+
+The conclusion is
+
+$$
+\forall N , \nu \le N \to \mathbf{N1} \thinspace \nu \thinspace \gamma \thinspace N \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem subOneInverseProps_all
+    (j : ℕ) :
+    ∀ N, ν ≤ N → subOneInverseProps ν γ N j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompositeProjection"]
+    m1["CompositePreimage"]
+    m2["Preimage"]
+    m3["Union"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[NormalizedTrace.CompositeProjection](CompositeProjection.lean) · [NormalizedTrace.CompositePreimage](CompositePreimage.lean) · [NormalizedTrace.Preimage](Preimage.lean) · [NormalizedTrace.Union](Union.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [NormalizedTrace/Main](Main.lean) → [CurveModels/Main](../../Assembly/CurveModels/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

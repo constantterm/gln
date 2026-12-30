@@ -16,17 +16,49 @@ One exit from this directory is [SheafRelations](SheafRelations.lean), imported 
 
 [Graded/SheafRelations](SheafRelations.lean) → [FormalSheaves/Defs](../../../MainTheorem/Robustness/FormalSheaves/Defs.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SheafRelations.lean](SheafRelations.lean#L238) at line 238
+## Statement of `lift_even`
 
-~~~lean
-theorem rank_left (h : IsModel X ν τ 𝓡 π) (θ : (consts X.Lim)ˣ) :
-~~~
+In this directory, [Graded.SheafRelations](SheafRelations.lean#L80) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RelationTransfer.lean](RelationTransfer.lean#L202) at line 202
+- $( J \thinspace s )$
 
-~~~lean
-theorem exists_moved [Fintype ι] [Finite κ] (le : 𝔾 ≤ Label n) (settles : NearlyContainsFixedTheta γ) {u : ι → V} (mu : ∀ l, (u l).1 ∈ thetas n) {g₀ : 𝔾} {D w : ℚ} {ε : ℝ} (pD : 0 ≤ D)
-~~~
+The conclusion is
+
+$$
+\mathsf{lift} \thinspace J \thinspace ( \mathsf{even} \thinspace s ) = \mathsf{even} \thinspace ( J \thinspace s )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lift_even
+    (J s) :
+    lift J (even s) = even (J s)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Approximate<br/>GeneratorBounds"]
+    m1["SheafRelations"]
+    m2["Separation"]
+    m3["FreeModulesThick"]
+    m4["ReductionToConstants"]
+    m5["RowCommutation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Graded.ApproximateGeneratorBounds](ApproximateGeneratorBounds.lean) · [Graded.SheafRelations](SheafRelations.lean) · [ThickDiagonal.Separation](../../ThickDiagonal/Separation.lean) · [ModuleRanks.FreeModulesThick](../FreeModulesThick.lean) · [Graded.ReductionToConstants](ReductionToConstants.lean) · [Graded.RowCommutation](RowCommutation.lean)
 
 ## Files here
 
@@ -74,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | MainTheorem | 13 | [Graded/RelationTransfer](RelationTransfer.lean) → [DiagonalPresentation/JointPresentationBounds](../../../MainTheorem/Robustness/DiagonalPresentation/JointPresentationBounds.lean) |
 | KernelFormula | 1 | [Graded/RationalGenerators](RationalGenerators.lean) → [KernelFormula/RationalDegrees](../KernelFormula/RationalDegrees.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

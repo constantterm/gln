@@ -16,17 +16,49 @@ One exit from this directory is [FixedVectors](FixedVectors.lean), imported by [
 
 [ToralForms/FixedVectors](FixedVectors.lean) → [HidaFamilies/HypothesisFreePart](../../Assembly/HidaFamilies/HypothesisFreePart.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FixedVectors.lean](FixedVectors.lean#L112) at line 112
+## Statement of `nil_one`
 
-~~~lean
-theorem ArtinGalois.Fam.F8B_lev.n_join_holds : ArtinGalois.Fam.F8B_lev.N_join := by
-~~~
+In this directory, [ToralForms.LFactorZero](LFactorZero.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L92) at line 92
+- $( W : \mathsf{WD} \thinspace x \thinspace 1 )$
 
-~~~lean
-theorem ArtinGalois.Fam.n_InTor_holds : ArtinGalois.Fam.N_InTor := by
-~~~
+The conclusion is
+
+$$
+W . N = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nil_one
+    (W : WD x 1) :
+    W.N = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeilDeligneTwists"]
+    m1["LFactorZero"]
+    m2["GammaDeterminesFactors"]
+    m3["Main"]
+    m4["TwoBlocks"]
+    m5["AllCases"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalGlobal.WeilDeligneTwists](../../../../Reciprocity/RegularWeight/GaloisRepresentations/LocalGlobal/WeilDeligneTwists.lean) · [ToralForms.LFactorZero](LFactorZero.lean) · [WeilDeligne.GammaDeterminesFactors](../../GaloisRepresentations/WeilDeligne/GammaDeterminesFactors.lean) · [ToralForms.Main](Main.lean) · [BlockPolynomials.TwoBlocks](../../Families/BlockPolynomials/TwoBlocks.lean) · [LocalTrace.AllCases](../../PadicGroups/LocalTrace/AllCases.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 2 | [ToralForms/FixedVectors](FixedVectors.lean) → [ChainsOfForms/FormsAlongChains](../../../SolubleLayers/AutomorphicForms/ChainsOfForms/FormsAlongChains.lean) |
 | BaseChangeSupport | 1 | [ToralForms/Main](Main.lean) → [BaseChangeSupport/RankOneSum](../BaseChangeSupport/RankOneSum.lean) |
 | LocalComponents | 1 | [ToralForms/LFactorComparison](LFactorComparison.lean) → [LocalComponents/SphericalWhittakerModel](../LocalComponents/SphericalWhittakerModel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

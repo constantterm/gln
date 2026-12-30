@@ -16,17 +16,60 @@ One exit from this directory is [ProPGroupOfCurve](ProPGroupOfCurve.lean), impor
 
 [Converse/ProPGroupOfCurve](ProPGroupOfCurve.lean) → [ProfiniteSurfaceGroupLocalTheorem/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ProPGroupOfCurve.lean](ProPGroupOfCurve.lean#L16) at line 16
+## Statement of `proPLocalConverse_three_conditions_of_noNode`
 
-~~~lean
-theorem proPLocalConverse_three_conditions_of_noNode (hC : ClosedSurfaceTowers.LocalTheoremConverse p) (hN : ClosedSurfaceTowers.N.SmoothCurveGroupNoNode p) (hS : SmoothCurveNoNode.NoStableClassFormsEqu…
-~~~
+In this directory, [Converse.ProPGroupOfCurve](ProPGroupOfCurve.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SemilinearActionOnForm.lean](SemilinearActionOnForm.lean#L91) at line 91
+- $( \mathsf{hC} : \mathbf{N1} . \mathbf{N2} \thinspace p )$
 
-~~~lean
-theorem secondHomology_condition_of_complete_curve (hp : p ≠ 2) {Γ : Subgroup (padicAbsGaloisGroup p)} {E : Type} [Group E] [TopologicalSpace E]
-~~~
+- $( \mathsf{hN} : \mathbf{N1} . N . \mathbf{N3} \thinspace p )$
+
+- $( \mathsf{hS} : \mathbf{N4} . \mathbf{N5} \thinspace p )$
+
+- $( \mathsf{hW} : \mathbf{N4} . \mathbf{N6} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `ClosedSurfaceTowers`, $\mathbf{N2}$ denotes `LocalTheoremConverse`, $\mathbf{N3}$ denotes `SmoothCurveGroupNoNode`, $\mathbf{N4}$ denotes `SmoothCurveNoNode`, $\mathbf{N5}$ denotes `NoStableClassFormsEquivalent`, $\mathbf{N6}$ denotes `ExtensionHypothesisOfSection`, $\mathbf{N7}$ denotes `ProPLocalConverse`.
+
+The conclusion is
+
+$$
+\mathbf{N7} \thinspace p \thinspace ( \mathsf{cS} \thinspace p ) \land \mathbf{N7} \thinspace p \thinspace ( \mathsf{cG} \thinspace p ) \land \mathbf{N7} \thinspace p \thinspace ( \mathsf{cW} \thinspace p )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem proPLocalConverse_three_conditions_of_noNode
+    (hC : ClosedSurfaceTowers.LocalTheoremConverse p)
+    (hN : ClosedSurfaceTowers.N.SmoothCurveGroupNoNode p)
+    (hS : SmoothCurveNoNode.NoStableClassFormsEquivalent p)
+    (hW : SmoothCurveNoNode.ExtensionHypothesisOfSection p) :
+    ProPLocalConverse p (cS p) ∧ ProPLocalConverse p (cG p) ∧ ProPLocalConverse p (cW p)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SemilinearActionOnForm"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.Profinite<br/>SurfaceGroupLocalTheorem.Converse.ProPGroupOfCurve"]
+    m2["Chain"]
+    m3["Statement"]
+    m4["Main"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.Profinite<br/>SurfaceGroupLocalTheorem.Converse.ProPGroupOfCurve"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Converse.SemilinearActionOnForm](SemilinearActionOnForm.lean) · [Converse.ProPGroupOfCurve](ProPGroupOfCurve.lean) · [TowerChain.Chain](../../ProfiniteSurfaceGroup/TowerChain/Chain.lean) · [NoNode.Statement](../../CompleteCurvesLocal/NoNode/Statement.lean) · [ProfiniteSurfaceGroupLocalTheorem.Main](../Main.lean) · [Converse.ProPGroupOfCurve](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ProfiniteSurfaceGroupLocalTheorem/Converse/ProPGroupOfCurve.lean)
 
 ## Files here
 
@@ -57,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 2 | [Converse/ProPGroupOfCurve](ProPGroupOfCurve.lean) → [Converse/ProPGroupOfCurve](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ProfiniteSurfaceGroupLocalTheorem/Converse/ProPGroupOfCurve.lean) |
 | Main.lean | 1 | [Converse/ProPGroupOfCurve](ProPGroupOfCurve.lean) → [ProfiniteSurfaceGroupLocalTheorem/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

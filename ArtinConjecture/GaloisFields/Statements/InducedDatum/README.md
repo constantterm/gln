@@ -16,17 +16,49 @@ One exit from this directory is [Approximation](Approximation.lean), imported by
 
 [InducedDatum/Approximation](Approximation.lean) → [Twists/Main](../../AutomorphicForms/Twists/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Approximation.lean](Approximation.lean#L12) at line 12
+## Statement of `Z_eq`
 
-~~~lean
-def InducedPairContinuation (B : RamanujanSelberg.Form K) : Prop :=
-~~~
+In a related module on the import path, [LandauLemma.OrdersOfPoles](../../LFunctions/LandauLemma/OrdersOfPoles.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FamilyMoments.lean](FamilyMoments.lean#L8) at line 8
+- $( a \thinspace a^{\prime} : \mathsf{Dat} \thinspace F )$
 
-~~~lean
-def WtE : Prop := ∀ (k : DworkFamily.St.Fld) [NumberField k] [IsCMField k], FieldTowers.BaseField' k →
-~~~
+The conclusion is
+
+$$
+Z \thinspace a \thinspace a^{\prime} = \mathsf{ser} \thinspace ( \mathsf{cf} \thinspace a \thinspace a^{\prime} ) \thinspace \mathsf{lg}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Z_eq
+    (a a' : Dat F) :
+    Z a a' = ser (cf a a') lg
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Approximation"]
+    m1["OrdersOfPoles"]
+    m2["PrimeRankDefs"]
+    m3["PowerSums"]
+    m4["FamilyMoments"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[InducedDatum.Approximation](Approximation.lean) · [LandauLemma.OrdersOfPoles](../../LFunctions/LandauLemma/OrdersOfPoles.lean) · [Towers.PrimeRankDefs](../../AutomorphicForms/Towers/PrimeRankDefs.lean) · [RankinSelbergPairing.PowerSums](../../LFunctions/RankinSelbergPairing/PowerSums.lean) · [InducedDatum.FamilyMoments](FamilyMoments.lean) · [Twists.Main](../../AutomorphicForms/Twists/Main.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Analysis | 2 | [InducedDatum/Approximation](Approximation.lean) → [EntireFunctionBounds/Approximation](../../Analysis/EntireFunctionBounds/Approximation.lean) |
 | BaseChange | 2 | [InducedDatum/FamilyMoments](FamilyMoments.lean) → [BaseChange/Implications](../BaseChange/Implications.lean) |
 | AllFieldsProofs | 1 | [InducedDatum/Approximation](Approximation.lean) → [Count/TowerConditions](../../../AllFieldsProofs/RankInduction/AutomorphicCount/Count/TowerConditions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

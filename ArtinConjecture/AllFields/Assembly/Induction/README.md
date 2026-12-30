@@ -16,17 +16,47 @@ One exit from this directory is [FlagsLatticesDefs](FlagsLatticesDefs.lean), imp
 
 [Induction/FlagsLatticesDefs](FlagsLatticesDefs.lean) → [PrincipalSeries/AdelicMatrices](../PrincipalSeries/AdelicMatrices.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FlagsLatticesDefs.lean](FlagsLatticesDefs.lean#L45) at line 45
+## Statement of `d_cycle`
 
-~~~lean
-theorem left_mem {f : GLa K N → M} (hf : f ∈ c.ind M) (x : GLa K N) : (fun g => f (x * g)) ∈ c.ind M := by
-~~~
+In this directory, [Induction.Retracts](Retracts.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CoefficientModules.lean](CoefficientModules.lean#L32) at line 32
+- $( z : X . \mathsf{cycles} \thinspace k )$
 
-~~~lean
-theorem Chr.Absent.descend {R O : Type} [CommRing R] [CommRing O] [IsDomain O] [IsLocalRing O] [Finite (ResidueField O)]
-~~~
+The conclusion is
+
+$$
+X . d \thinspace k \thinspace ( k - 1 ) \thinspace ( X . \mathsf{iCycles} \thinspace k \thinspace z ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem d_cycle
+    (z : X.cycles k) :
+    X.d k (k - 1) (X.iCycles k z) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GroupChains"]
+    m1["Retracts"]
+    m2["Descent"]
+    m3["Levels"]
+    m4["BarComparison"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[NullHomotopy.GroupChains](../NullHomotopy/GroupChains.lean) · [Induction.Retracts](Retracts.lean) · [Induction.Descent](Descent.lean) · [Control.Levels](../../Lifts/Classicality/Control/Levels.lean) · [Chains.BarComparison](../../Chains/BarComparison.lean)
 
 ## Files here
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryField | 1 | [Induction/CoefficientModules](CoefficientModules.lean) → [CuspForms/Defs](../../EveryField/PatchedComplexes/CuspForms/Defs.lean) |
 | SingleStage.lean | 1 | [Induction/CoefficientModules](CoefficientModules.lean) → [Assembly/SingleStage](../SingleStage.lean) |
 | StageAnnihilator | 1 | [Induction/CoefficientModules](CoefficientModules.lean) → [StageAnnihilator/TorusModule](../StageAnnihilator/TorusModule.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

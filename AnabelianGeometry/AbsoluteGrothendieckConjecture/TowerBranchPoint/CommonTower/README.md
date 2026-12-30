@@ -16,17 +16,64 @@ One exit from this directory is [FormsNonvanishing](FormsNonvanishing.lean), imp
 
 [CommonTower/FormsNonvanishing](FormsNonvanishing.lean) → [TowerBranchPoint/BranchPointFromStatements](../BranchPointFromStatements.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FormsNonvanishing.lean](FormsNonvanishing.lean#L76) at line 76
+## Statement of `classHasFormOfTowerZero_of_statements`
 
-~~~lean
-theorem gt_g2 (h : In p) (h23 : ClassHasFormOfTowerZero p) (hef : PointFormValueAtZero p) (hd : UltrafilterTowerDatumConstant p) (hr : ThirdPartStatement p)
-~~~
+In this directory, [CommonTower.TowerForAllPoints](TowerForAllPoints.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TowerForAllPoints.lean](TowerForAllPoints.lean#L56) at line 56
+- $( h : \mathsf{In} \thinspace p )$
 
-~~~lean
-theorem classHasFormOfTowerZero_of_statements (h : In p) (hc : VisibleClassFromTower p) (hef : PointFormValueAtZero p) (hd : UltrafilterTowerDatumConstant p) (hr : ThirdPartStatement p)
-~~~
+- $( \mathsf{hc} : \mathbf{N1} \thinspace p )$
+
+- $( \mathsf{hef} : \mathbf{N2} \thinspace p )$
+
+- $( \mathsf{hd} : \mathbf{N3} \thinspace p )$
+
+- $( \mathsf{hr} : \mathbf{N4} \thinspace p )$
+
+- $( \mathsf{hen} : \mathbf{N5} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `VisibleClassFromTower`, $\mathbf{N2}$ denotes `PointFormValueAtZero`, $\mathbf{N3}$ denotes `UltrafilterTowerDatumConstant`, $\mathbf{N4}$ denotes `ThirdPartStatement`, $\mathbf{N5}$ denotes `TowerEnlargementToStabilizer`, $\mathbf{N6}$ denotes `ClassHasFormOfTowerZero`.
+
+The conclusion is
+
+$$
+\mathbf{N6} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem classHasFormOfTowerZero_of_statements
+    (h : In p)
+    (hc : VisibleClassFromTower p)
+    (hef : PointFormValueAtZero p)
+    (hd : UltrafilterTowerDatumConstant p)
+    (hr : ThirdPartStatement p)
+    (hen : TowerEnlargementToStabilizer p) :
+    ClassHasFormOfTowerZero p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BlockLimit"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>TowerBranchPoint.CommonTower.TowerForAllPoints"]
+    m2["ScaledPointExponents"]
+    m3["FormsNonvanishing"]
+    m4["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>TowerBranchPoint.CommonTower.TowerForAllPoints"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[ClassesOfZeros.BlockLimit](../ClassesOfZeros/BlockLimit.lean) · [CommonTower.TowerForAllPoints](TowerForAllPoints.lean) · [ClassesOfZeros.ScaledPointExponents](../ClassesOfZeros/ScaledPointExponents.lean) · [CommonTower.FormsNonvanishing](FormsNonvanishing.lean) · [CommonTower.TowerForAllPoints](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TowerBranchPoint/CommonTower/TowerForAllPoints.lean)
 
 ## Files here
 
@@ -53,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 2 | [CommonTower/FormsNonvanishing](FormsNonvanishing.lean) → [CommonTower/FormsNonvanishing](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TowerBranchPoint/CommonTower/FormsNonvanishing.lean) |
 | BranchPointFromStatements.lean | 1 | [CommonTower/FormsNonvanishing](FormsNonvanishing.lean) → [TowerBranchPoint/BranchPointFromStatements](../BranchPointFromStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

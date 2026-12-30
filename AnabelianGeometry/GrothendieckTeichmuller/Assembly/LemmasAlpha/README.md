@@ -16,17 +16,59 @@ One exit from this directory is [Part10](Part10.lean), imported by [Assembly/Gro
 
 [LemmasAlpha/Part10](Part10.lean) → [GrothendieckTeichmuller/Main](../GrothendieckTeichmuller/Main.lean) → [Ihara/IharaIsomorphism](../../../TeichmullerForms/Ihara/IharaIsomorphism.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part10.lean](Part10.lean#L51) at line 51
+## Statement of `sep`
 
-~~~lean
-theorem t4 (l : BaseFacts) (ev : EVo) (rad : DiscComplementGroup) (arc2 : ArcsWithBaseTurns) : T4 := by
-~~~
+In this directory, [LemmasAlpha.Part06](Part06.lean#L69) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L8) at line 8
+- $[ \mathsf{Finite} \thinspace I ]$
 
-~~~lean
-structure GroupComparisonOnRoots (m : ProfiniteInt₃) (E : Fam) {I : Type} (a a' : M I) : Prop where
-~~~
+- $( f : I \to \mathbb{R} )$
+
+- $( r : \mathbb{R} )$
+
+- $( A : \mathsf{Set} \thinspace I )$
+
+- $( h : \forall i \in A , r \lt f \thinspace i )$
+
+The conclusion is
+
+$$
+\exists r^{\prime} , r \lt r^{\prime} \land \forall i \in A , r^{\prime} \lt f \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sep
+    [Finite I]
+    (f : I → ℝ)
+    (r : ℝ)
+    (A : Set I)
+    (h : ∀ i ∈ A, r < f i) :
+    ∃ r', r < r' ∧ ∀ i ∈ A, r' < f i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LemmasAlpha.Part01"]
+    m1["Part06"]
+    m2["Part02"]
+    m3["Part11"]
+    m4["LemmasGamma.Part01"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[LemmasAlpha.Part01](Part01.lean) · [LemmasAlpha.Part06](Part06.lean) · [LemmasAlpha.Part02](Part02.lean) · [LemmasTheta.Part11](../LemmasTheta/Part11.lean) · [LemmasGamma.Part01](../LemmasGamma/Part01.lean)
 
 ## Files here
 
@@ -65,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProfiniteGroups | 5 | [LemmasAlpha/Part10](Part10.lean) → [ProfiniteCompletion/AssemblyPart03](../../ProfiniteGroups/ProfiniteCompletion/AssemblyPart03.lean) |
 | GrothendieckTeichmuller | 2 | [LemmasAlpha/Part10](Part10.lean) → [GrothendieckTeichmuller/Main](../GrothendieckTeichmuller/Main.lean) |
 | FundamentalGroups | 1 | [LemmasAlpha/Part01](Part01.lean) → [LoopLemmas/Cut](../../FundamentalGroups/LoopLemmas/Cut.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

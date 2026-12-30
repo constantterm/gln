@@ -16,17 +16,51 @@ One exit from this directory is [Basic](Basic.lean), imported by [Statements/Fam
 
 [CuspidalCohomology/Basic](Basic.lean) → [Families/GoodPoints](../Families/GoodPoints.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L12) at line 12
+## Statement of `pPart_mul₂`
 
-~~~lean
-def IsCoefficientOfWeight (wt : (D.K →+* ℂ) → Fin D.N → ℤ) {V : Type} [AddCommGroup V] [Module ℂ V]
-~~~
+In a related module on the import path, [EigenvalueIntegrality.CohomologyLattice](../../Families/EigenvalueIntegrality/CohomologyLattice.lean#L37) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RegularAlgebraicWeight.lean](RegularAlgebraicWeight.lean#L6) at line 6
+$$
+( g \thinspace h : \mathsf{FiniteAdelicGL}_{11} \thinspace D )
+$$
 
-~~~lean
-def RegularAlgebraicModelOfHasWeight : Prop := ∀ {B : Base} (D : Datum B) (lam : RegularWeightTuple D) (f : RamanujanSelberg.Form D.K) (hn : f.n = D.N), ArtinGalois.Aut.Sph f.φ →
-~~~
+The conclusion is
+
+$$
+\mathsf{pPart} \thinspace D \thinspace ( g \cdot h ) = \mathsf{pPart} \thinspace D \thinspace g \cdot \mathsf{pPart} \thinspace D \thinspace h
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma pPart_mul₂
+    (g h : FiniteAdelicGL₁₁ D) :
+    pPart D (g * h) = pPart D g * pPart D h
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BottomDegree"]
+    m1["CohomologyLattice"]
+    m2["HarmonicFormHypotheses"]
+    m3["CompleteHypotheses"]
+    m4["AdmissibleLoci"]
+    m5["LocalHeckeTrace"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[CuspidalCohomology.BottomDegree](BottomDegree.lean) · [EigenvalueIntegrality.CohomologyLattice](../../Families/EigenvalueIntegrality/CohomologyLattice.lean) · [CuspidalCohomology.HarmonicFormHypotheses](HarmonicFormHypotheses.lean) · [CuspidalCohomology.CompleteHypotheses](CompleteHypotheses.lean) · [HidaFamilies.AdmissibleLoci](../HidaFamilies/AdmissibleLoci.lean) · [CohomologyComparison.LocalHeckeTrace](../../Families/CohomologyComparison/LocalHeckeTrace.lean)
 
 ## Files here
 
@@ -71,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeckeAlgebras | 6 | [CuspidalCohomology/Main](Main.lean) → [OrdinaryPart/AllData](../../HeckeAlgebras/OrdinaryPart/AllData.lean) |
 | CohomologyComparison | 4 | [CuspidalCohomology/RegularAlgebraicWeight](RegularAlgebraicWeight.lean) → [CohomologyComparison/CountGenericTwist](../CohomologyComparison/CountGenericTwist.lean) |
 | FamilyComplexes | 3 | [CuspidalCohomology/BottomDegree](BottomDegree.lean) → [FamilyComplexes/GaloisStableLevels](../FamilyComplexes/GaloisStableLevels.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

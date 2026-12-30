@@ -16,17 +16,52 @@ One exit from this directory is [ChowForm](ChowForm.lean), imported by [Complete
 
 [AbelConverse/ChowForm](ChowForm.lean) → [ClosedSurfaceGroups/TowerAssembly](../../TowerAssembly.lean) → … 8 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [ChowForm.lean](ChowForm.lean#L219) at line 219
+## Statement of `sectionBlock_beta_add`
 
-~~~lean
-theorem chowFormAnyGenus_of_abelRelation₃ (hC : InC p) (hG : GaussFieldCocycleHypotheses p) (hR : LevelEtaRankOne p) (h0 : AbelRelation p) : AnyGenusAbelChow.ChowFormAnyGenus p := by
-~~~
+In this directory, [AbelConverse.EtaWellDefined](EtaWellDefined.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClassCoboundary.lean](ClassCoboundary.lean#L10) at line 10
+- $( z : \mathsf{Pt} \thinspace M )$
 
-~~~lean
-theorem beta_period_eq_coboundary {X : Ctx p} {M : Mod X} (z : Pt M) {x : z.G.CC} {σ : z.G.De} (h : Eqv z.β x (σ.1 x)) :
-~~~
+- $( a \thinspace b : M . B )$
+
+The conclusion is
+
+$$
+z . \beta \thinspace ( a + b ) = z . \beta \thinspace a + z . \beta \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sectionBlock_beta_add
+    (z : Pt M)
+    (a b : M.B) :
+    z.β (a + b) = z.β a + z.β b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Tower"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocal<br/>Theorem.ClosedSurfaceGroups.TowerOfLevels.AbelConverse.EtaWellDefined"]
+    m2["Notation"]
+    m3["EtaMultiples"]
+    m4["LevelData"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.CompleteCurvesLocal<br/>Theorem.ClosedSurfaceGroups.TowerOfLevels.AbelConverse.EtaWellDefined"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Statements.Tower](../Statements/Tower.lean) · [AbelConverse.EtaWellDefined](EtaWellDefined.lean) · [Statements.Notation](../Statements/Notation.lean) · [AbelConverse.EtaMultiples](EtaMultiples.lean) · [AbelConverse.LevelData](LevelData.lean) · [AbelConverse.EtaWellDefined](../../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/ClosedSurfaceGroups/TowerOfLevels/AbelConverse/EtaWellDefined.lean)
 
 ## Files here
 
@@ -62,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HomologyCharacter | 6 | [AbelConverse/ChowForm](ChowForm.lean) → [AbelConverse/Main](../../../../HomologyCharacter/ClosedSurfaceGroups/AbelConverse/Main.lean) |
 | Persistence | 1 | [AbelConverse/ClassCoboundary](ClassCoboundary.lean) → [Persistence/EtaBound](../Persistence/EtaBound.lean) |
 | TowerAssembly.lean | 1 | [AbelConverse/ChowForm](ChowForm.lean) → [ClosedSurfaceGroups/TowerAssembly](../../TowerAssembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

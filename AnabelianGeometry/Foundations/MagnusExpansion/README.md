@@ -16,17 +16,46 @@ One exit from this directory is [RankThreeSurface](RankThreeSurface.lean), impor
 
 [MagnusExpansion/RankThreeSurface](RankThreeSurface.lean) → [FrobeniusCocycles/GroupTheorem](../FundamentalGroups/FrobeniusCocycles/GroupTheorem.lean) → … 15 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [RankThreeSurface.lean](RankThreeSurface.lean#L18) at line 18
+## Statement of `mem_succ`
 
-~~~lean
-theorem surf3M : RankThreeSurfaceWords :=
-~~~
+In this directory, [MagnusExpansion.AugmentationNilpotent](AugmentationNilpotent.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SurfaceFiltration.lean](SurfaceFiltration.lean#L26) at line 26
+- $\lbrace k : \mathbb{N} \rbrace$
 
-~~~lean
-theorem s2Step : SurfaceStepFiltration := s2Step_of s2Meet s2Onto
-~~~
+- $\lbrace v : R \rbrace$
+
+The conclusion is
+
+$$
+v \in A \thinspace u \thinspace ( k + 1 ) \leftrightarrow \forall q , ( u \thinspace q : R ) \cdot v - v \in A \thinspace u \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_succ
+    {k : ℕ}
+    {v : R} :
+    v ∈ A u (k + 1) ↔ ∀ q, (u q : R) * v - v ∈ A u k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AugmentationNilpotent"]
+    m1["SurfaceFiltration<br/>Separated"]
+    m2["SurfaceFiltration"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[MagnusExpansion.AugmentationNilpotent](AugmentationNilpotent.lean) · [MagnusExpansion.SurfaceFiltrationSeparated](SurfaceFiltrationSeparated.lean) · [MagnusExpansion.SurfaceFiltration](SurfaceFiltration.lean)
 
 ## Files here
 
@@ -109,5 +138,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MagnusRankThree | 35 | [MagnusExpansion/HyperbolicPair](HyperbolicPair.lean) → [AdaptedLetters/Main](../MagnusRankThree/AdaptedLetters/Main.lean) |
 | FinitenessOfRationalPoints | 1 | [MagnusExpansion/RankThreeDigitSymbols](RankThreeDigitSymbols.lean) → [SurfaceProPGroup/MagnusSurfaceWords](../FinitenessOfRationalPoints/SurfaceProPGroup/MagnusSurfaceWords.lean) |
 | FundamentalGroups | 1 | [MagnusExpansion/RankThreeSurface](RankThreeSurface.lean) → [FrobeniusCocycles/GroupTheorem](../FundamentalGroups/FrobeniusCocycles/GroupTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

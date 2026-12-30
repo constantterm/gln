@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [JetDeformations/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `mem_integralSubring_iff`
 
-~~~lean
-theorem ArtinGalois.Sel.s_jet_holds : ArtinGalois.Sel.S_jet := by
-~~~
+In this directory, [JetDeformations.IntegralModel](IntegralModel.lean#L92) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DecompositionGroupLimit.lean](DecompositionGroupLimit.lean#L131) at line 131
+- $\lbrace x : E \rbrace$
 
-~~~lean
-theorem loc_level (hF : FiniteDimensional ℚ F) {P : Ideal Zb} (hP : P.IsMaximal) (hloc : AutomorphyLiftingStatement.loc F P ≤ Gal (kF δ F))
-~~~
+Here $\mathbf{N1}$ denotes `IntegralSubring`.
+
+The conclusion is
+
+$$
+x \in \mathbf{N1} \thinspace E \leftrightarrow ( x : \mathsf{Ql} \thinspace p ) \in \mathsf{OE} \thinspace E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_integralSubring_iff
+    {x : E} :
+    x ∈ IntegralSubring E ↔ (x : Ql p) ∈ OE E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DeformationCocycle"]
+    m1["JetDeformations.<br/>IntegralModel"]
+    m2["ContinuousModelVanishing"]
+    m3["PolarisedLifts.<br/>IntegralModel"]
+    m4["UniformLimit"]
+    m5["TwistedCocycleIdentity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[JetDeformations.DeformationCocycle](DeformationCocycle.lean) · [JetDeformations.IntegralModel](IntegralModel.lean) · [Selmer.ContinuousModelVanishing](../../Statements/Selmer/ContinuousModelVanishing.lean) · [PolarisedLifts.IntegralModel](../PolarisedLifts/IntegralModel.lean) · [JetDeformations.UniformLimit](UniformLimit.lean) · [LevelCocycles.TwistedCocycleIdentity](../../GaloisCohomology/LevelCocycles/TwistedCocycleIdentity.lean)
 
 ## Files here
 
@@ -64,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GaloisCohomology | 2 | [JetDeformations/DecompositionGroupLimit](DecompositionGroupLimit.lean) → [LevelCocycles/LevelSmooth](../../GaloisCohomology/LevelCocycles/LevelSmooth.lean) |
 | SolubleLayers | 1 | [JetDeformations/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

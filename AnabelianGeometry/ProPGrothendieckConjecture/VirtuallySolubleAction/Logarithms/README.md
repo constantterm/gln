@@ -16,17 +16,52 @@ One exit from this directory is [MatrixLogarithm/LieAlgebra](MatrixLogarithm/Lie
 
 [MatrixLogarithm/LieAlgebra](MatrixLogarithm/LieAlgebra.lean) → [OuterAutomorphisms/GradedPairs](../../InfiniteGeometricImage/OuterAutomorphisms/GradedPairs.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MatrixLogarithm/LieAlgebra.lean](MatrixLogarithm/LieAlgebra.lean#L89) at line 89
+## Statement of `exists_fixed_vector_of_unipotent₂`
 
-~~~lean
-theorem nodalCurveReduction_holds₇ : LogarithmsOnPolynomialFunctions := by
-~~~
+In this directory, [Logarithms.GroupSpan](GroupSpan.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LeafAction/Cocycles.lean](LeafAction/Cocycles.lean#L151) at line 151
+- $[ \mathsf{Nontrivial} \thinspace V ]$
 
-~~~lean
-theorem le_op (e : lw θ x = 0) : ∃ E : Module.End ℂ_[p]⟦X⟧ (ContinuousTwistedCocycles Ψ), ∀ c d, lec (E c).1 d = lw θ (lec c.1 d) := by
-~~~
+- $( n : \forall c , \mathsf{IsNilpotent} \thinspace ( \rho \thinspace c - 1 ) )$
+
+The conclusion is
+
+$$
+\exists x \ne 0 , \forall c , \rho \thinspace c \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_fixed_vector_of_unipotent₂
+    [Nontrivial V]
+    (n : ∀ c, IsNilpotent (ρ c - 1)) :
+    ∃ x ≠ 0, ∀ c, ρ c x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["GroupSpan"]
+    m2["PolynomialLayers"]
+    m3["LogarithmAction"]
+    m4["IntegralIndex"]
+    m5["InvariantForm"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Lemmas.Part01](../CocyclePaths/Lemmas/Part01.lean) · [Logarithms.GroupSpan](GroupSpan.lean) · [Statements.PolynomialLayers](../Statements/PolynomialLayers.lean) · [Logarithms.LogarithmAction](LogarithmAction.lean) · [LeafAction.IntegralIndex](LeafAction/IntegralIndex.lean) · [LeafWeights.InvariantForm](LeafWeights/InvariantForm.lean)
 
 ## Subdirectories
 
@@ -89,5 +124,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BoundedFunctions | 8 | [Logarithms/BoundedSeriesOnDisc](BoundedSeriesOnDisc.lean) → [Pairs/GoodPair](../BoundedFunctions/Pairs/GoodPair.lean) |
 | LemmasTwo | 8 | [MatrixLogarithm/SubfieldBasis](MatrixLogarithm/SubfieldBasis.lean) → [SectionOne/Part39](../../LemmasTwo/SectionOne/Part39.lean) |
 | JumpDivisors | 4 | [MatrixLogarithm/SubfieldBasis](MatrixLogarithm/SubfieldBasis.lean) → [JumpDivisors/DivisorTraces](../JumpDivisors/DivisorTraces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

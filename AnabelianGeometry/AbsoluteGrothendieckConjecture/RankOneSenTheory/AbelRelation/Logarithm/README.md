@@ -16,17 +16,47 @@ One exit from this directory is [Values](Values.lean), imported by [DeterminantF
 
 [Logarithm/Values](Values.lean) → [IntegralLogarithm/PolydiscValues](../../../DeterminantFactorization/IntegralLogarithm/PolydiscValues.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Values.lean](Values.lean#L124) at line 124
+## Statement of `logDerivTruncation_self`
 
-~~~lean
-theorem eval_frobeniusLog_eq_tsum (hp : p ≠ 2) {c ν : padicIntMvPowerSeries p h} (h1 : isFrobeniusLog p c ν) (z : Fin h → ℂ_[p])
-~~~
+In this directory, [Logarithm.DerivativeIdentity](DerivativeIdentity.lean#L164) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L170) at line 170
+- $( K : \mathbb{N} )$
 
-~~~lean
-theorem isFrobeniusLog_galoisSubst (hp : p ≠ 2) (act : padicInertiaSubgroup p →* (padicRationalSpace p h ≃ₗ[ℚ_[p]] padicRationalSpace p h))
-~~~
+Here $\mathbf{N1}$ denotes `logDerivTruncation`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p \thinspace K \thinspace K = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem logDerivTruncation_self
+    (K : ℕ) :
+    logDerivTruncation p K K = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Series"]
+    m1["DerivativeIdentity"]
+    m2["AdditionFormula"]
+    m3["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Logarithm.Series](Series.lean) · [Logarithm.DerivativeIdentity](DerivativeIdentity.lean) · [FormalLogarithm.AdditionFormula](../../../MultiplicativeFormalGroupLeaf/FormalLogarithm/AdditionFormula.lean) · [Logarithm.Defs](Defs.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 2 | [Logarithm/Defs](Defs.lean) → [Logarithm/Defs](../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/RankOneSenTheory/AbelRelation/Logarithm/Defs.lean) |
 | DeterminantFactorization | 2 | [Logarithm/Values](Values.lean) → [IntegralLogarithm/PolydiscValues](../../../DeterminantFactorization/IntegralLogarithm/PolydiscValues.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Thet
 
 [Reduction/Main](Main.lean) → [Theta/Main](../../Theta/Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L141) at line 141
+## Statement of `mapsTo`
 
-~~~lean
-theorem exists_reduction (V : L.Div) : ∃ (K : Lin) (_ : Ranked K) (φ : Spec L K), Complete K ∧
-~~~
+In this directory, [Reduction.Specialisation](Specialisation.lean#L101) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Length.lean](Length.lean#L185) at line 185
+- $( r : \mathsf{Reduces} \thinspace \varphi \thinspace u \thinspace u^{\prime} )$
 
-~~~lean
-@[simp] theorem distAt_perm : distAt V (perm g X) (perm g Y) = distAt V X Y := by
-~~~
+- $( h : \forall x \in X , u \thinspace x \in Y )$
+
+The conclusion is
+
+$$
+\forall x \in \varphi \thinspace X , u^{\prime} \thinspace x \in \varphi \thinspace Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mapsTo
+    (r : Reduces φ u u')
+    (h : ∀ x ∈ X, u x ∈ Y) :
+    ∀ x ∈ φ X, u' x ∈ φ Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LinearRelations"]
+    m1["Specialisation"]
+    m2["Main"]
+    m3["Reduction.Basic"]
+    m4["Reductions.Basic"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Classes.LinearRelations](../../Classes/LinearRelations.lean) · [Reduction.Specialisation](Specialisation.lean) · [Reduction.Main](Main.lean) · [Reduction.Basic](Basic.lean) · [Reductions.Basic](../../Motives/Reductions/Basic.lean)
 
 ## Files here
 
@@ -66,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LanglandsGroup | 6 | [Reduction/Basic](Basic.lean) → [HardSubspaces/MeanWidthBound](../../../LanglandsGroup/HardSubspaces/MeanWidthBound.lean) |
 | AllRanks | 5 | [Reduction/Main](Main.lean) → [AmbientModel/Defs](../../../AllRanks/AmbientModel/Defs.lean) |
 | Motives | 5 | [Reduction/Main](Main.lean) → [BaseExistence/InfinitePlaces](../../../../Motives/AbelianVarieties/BaseExistence/InfinitePlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

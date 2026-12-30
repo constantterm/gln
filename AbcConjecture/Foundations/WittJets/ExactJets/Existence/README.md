@@ -16,17 +16,55 @@ One exit from this directory is [IntervalTiling](IntervalTiling.lean), imported 
 
 [Existence/IntervalTiling](IntervalTiling.lean) → [ExactJets/Existence](../Existence.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [IntervalTiling.lean](IntervalTiling.lean#L105) at line 105
+## Statement of `windows_subset`
 
-~~~lean
-theorem exists_tiled_exact {A : Arith} {d : Degree A} (hB : LiftsWith d fun p _ _ _ 𝒥 => HasExact (p := p) 𝒥) (n : ℕ)
-~~~
+In this directory, [Existence.IntervalTiling](IntervalTiling.lean#L71) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Perturbation.lean](Perturbation.lean#L114) at line 114
+- $( \mathsf{hL} : 27 \le L )$
 
-~~~lean
-theorem reduces_near (near : NearZeta S ζ) {E : ∀ p : ℕ × Nat.Primes, Unit → NameSampleSpace → ZMod ((p.2 : ℕ) ^ R.n)}
-~~~
+- $\lbrace p : \mathbb{N} \rbrace$
+
+- $( \mathsf{hp} : 2 \cdot L \le p )$
+
+The conclusion is
+
+$$
+\forall l \in \mathsf{windows} \thinspace \theta \thinspace \eta \thinspace L , \mathsf{win} \thinspace \eta \thinspace l \subseteq \mathsf{WindowInterval} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem windows_subset
+    (hL : 27 ≤ L)
+    {p : ℕ}
+    (hp : 2 * L ≤ p) :
+    ∀ l ∈ windows θ η L, win η l ⊆ WindowInterval p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lifts"]
+    m1["IntervalTiling"]
+    m2["TilingLaws"]
+    m3["Scale"]
+    m4["Existence"]
+    m5["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ExactJets.Lifts](../Lifts.lean) · [Existence.IntervalTiling](IntervalTiling.lean) · [JetTiling.TilingLaws](../../../Heights/JetTiling/TilingLaws.lean) · [LiftSum.Scale](../../../Heights/LiftSum/Scale.lean) · [ExactJets.Existence](../Existence.lean) · [ScaleStructure.Defs](../../../../NumberFields/Effective/ScaleStructure/Defs.lean)
 
 ## Files here
 
@@ -54,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Existence.lean | 2 | [Existence/IntervalTiling](IntervalTiling.lean) → [ExactJets/Existence](../Existence.lean) |
 | NumberFields | 2 | [Existence/IntervalTiling](IntervalTiling.lean) → [ScaleStructure/Defs](../../../../NumberFields/Effective/ScaleStructure/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Part01](Part01.lean), imported by [Part11/Lemma
 
 [Lemmas/Part01](Part01.lean) → [Lemmas/Part25](../../Part26/Part11/Lemmas/Part25.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L12) at line 12
+## Statement of `auxiliary_lemma_of`
 
-~~~lean
-theorem auxiliary_lemma_of (mq : QuotientCurves) : LL := by
-~~~
+In this directory, [Lemmas.Part01](Part01.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L10) at line 10
+- $( \mathsf{mq} : \mathsf{QuotientCurves} )$
 
-~~~lean
-theorem quotientCurves_holds : QuotientCurves := by
-~~~
+The conclusion is
+
+$$
+\mathsf{LL}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem auxiliary_lemma_of
+    (mq : QuotientCurves) :
+    LL
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part06"]
+    m1["Part01"]
+    m2["Part25"]
+    m3["Part14"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Statements.Part06](../../Statements/Part06.lean) · [Lemmas.Part01](Part01.lean) · [Lemmas.Part25](../../Part26/Part11/Lemmas/Part25.lean) · [Part23.Part14](../../Part23/Part14.lean)
 
 ## Files here
 
@@ -57,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Part23 | 2 | [Lemmas/Part01](Part01.lean) → [Part23/Part14](../../Part23/Part14.lean) |
 | Part26 | 1 | [Lemmas/Part01](Part01.lean) → [Lemmas/Part25](../../Part26/Part11/Lemmas/Part25.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

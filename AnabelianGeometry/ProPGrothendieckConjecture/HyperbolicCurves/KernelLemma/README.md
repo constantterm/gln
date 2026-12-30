@@ -16,11 +16,72 @@ One exit from this directory is [Main](Main.lean), imported by [MarkedGroups/Ine
 
 [KernelLemma/Main](Main.lean) → [InertiaPreservation/ExponentWeight](../../MarkedGroups/InertiaPreservation/ExponentWeight.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L50) at line 50
+## Statement of `d1_top`
 
-~~~lean
-theorem d1_of (co : ProPGrothendieck.HyperbolicCurves.RestrictionCompositionFormRules) : ProPGrothendieck.HyperbolicCurves.D1 := by
-~~~
+In this directory, [KernelLemma.Main](Main.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace k \thinspace E \thinspace I : \mathsf{Type} \rbrace$
+
+- $[ \mathsf{Field} \thinspace k ]$
+
+- $[ \mathsf{AddCommGroup} \thinspace E ]$
+
+- $[ \mathsf{Module} \thinspace k \thinspace E ]$
+
+- $[ \mathsf{Nonempty} \thinspace I ]$
+
+- $( S : I \to \mathsf{Submodule} \thinspace k \thinspace E )$
+
+- $( d : \forall i \thinspace j , \exists m , S \thinspace i \le S \thinspace m \land S \thinspace j \le S \thinspace m )$
+
+- $( h : \forall i \thinspace ( v : \mathsf{Fin} \thinspace 3 \to S \thinspace i ) , \neg \mathbf{N1} \thinspace k \thinspace v )$
+
+Here $\mathbf{N1}$ denotes `LinearIndependent`.
+
+The conclusion is
+
+$$
+\exists N , \forall i , S \thinspace i \le S \thinspace N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem d1_top
+    {k E I : Type}
+    [Field k]
+    [AddCommGroup E]
+    [Module k E]
+    [Nonempty I]
+    (S : I → Submodule k E)
+    (d : ∀ i j, ∃ m, S i ≤ S m ∧ S j ≤ S m)
+    (h : ∀ i (v : Fin 3 → S i), ¬ LinearIndependent k v) :
+    ∃ N, ∀ i, S i ≤ S N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BoundedFunctions"]
+    m1["Main"]
+    m2["UnramifiedMap"]
+    m3["ExponentWeight"]
+    m4["Statement"]
+    m5["ValuesDetermineClass"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Basic.BoundedFunctions](../../SurfaceGroupActions/SenTheory/Basic/BoundedFunctions.lean) · [KernelLemma.Main](Main.lean) · [Reductions.UnramifiedMap](../Reductions/UnramifiedMap.lean) · [InertiaPreservation.ExponentWeight](../../MarkedGroups/InertiaPreservation/ExponentWeight.lean) · [HomTheorem.Statement](../HomTheorem/Statement.lean) · [DoubleZero.ValuesDetermineClass](../MetabelianUnipotent/DoubleZero/ValuesDetermineClass.lean)
 
 ## Files here
 
@@ -50,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HomTheorem | 1 | [KernelLemma/Main](Main.lean) → [HomTheorem/Statement](../HomTheorem/Statement.lean) |
 | MarkedGroups | 1 | [KernelLemma/Main](Main.lean) → [InertiaPreservation/ExponentWeight](../../MarkedGroups/InertiaPreservation/ExponentWeight.lean) |
 | MetabelianUnipotent | 1 | [KernelLemma/Main](Main.lean) → [DoubleZero/ValuesDetermineClass](../MetabelianUnipotent/DoubleZero/ValuesDetermineClass.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

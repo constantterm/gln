@@ -16,17 +16,47 @@ One exit from this directory is [DeepTermRounding](DeepTermRounding.lean), impor
 
 [Rounding/DeepTermRounding](DeepTermRounding.lean) → [Interior/FaceMaps](../Interior/FaceMaps.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [DeepTermRounding.lean](DeepTermRounding.lean#L179) at line 179
+## Statement of `rank_onTuples`
 
-~~~lean
-theorem Tight.eventually (k : Tight R a b δ) (p : Cvx a.1) (q : Cvx b.1) (lt : δ < η) :
-~~~
+In this directory, [Rounding.MatrixModuleLift](MatrixModuleLift.lean#L87) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RowsInBall.lean](RowsInBall.lean#L31) at line 31
+- $( x : \mathsf{Matrix} \thinspace \gamma \thinspace \iota \thinspace K )$
 
-~~~lean
-theorem exists_centre : ∃ C, ∀ᶠ K : ℕ in atTop, ∀ (l : Stage d) [HasStandard l.𝔸] {R : Type} {L : CountableRowsSections l.G l.B → Type} [Ring R] [Algebra ℚ R] [BigLength R] [∀ q, Ring (L q)]
-~~~
+The conclusion is
+
+$$
+\mathsf{RamanujanBound} . \mathsf{rank} \thinspace ( \mathsf{onTuples} \thinspace x ) = \mathsf{Mx} . \mathsf{rk} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rank_onTuples
+    (x : Matrix γ ι K) :
+    RamanujanBound.rank (onTuples x) = Mx.rk x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ApproximateIsomorphism"]
+    m1["MatrixModuleLift"]
+    m2["Corners"]
+    m3["SectionRanks"]
+    m4["ConvexRows"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Functor.ApproximateIsomorphism](../Functor/ApproximateIsomorphism.lean) · [Rounding.MatrixModuleLift](MatrixModuleLift.lean) · [Matrices.Corners](../Matrices/Corners.lean) · [Matrices.SectionRanks](../Matrices/SectionRanks.lean) · [Quotients.ConvexRows](../Quotients/ConvexRows.lean)
 
 ## Files here
 
@@ -70,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Quotients | 2 | [Rounding/LiftOfRounding](LiftOfRounding.lean) → [Quotients/QuotientAndInterior](../Quotients/QuotientAndInterior.lean) |
 | Conclusion | 1 | [Rounding/RowsInBall](RowsInBall.lean) → [Conclusion/GenericHypotheses](../Conclusion/GenericHypotheses.lean) |
 | Functor | 1 | [Rounding/GroundFieldTest](GroundFieldTest.lean) → [Functor/StrongLifts](../Functor/StrongLifts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

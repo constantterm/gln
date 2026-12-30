@@ -16,17 +16,47 @@ One exit from this directory is [SquareRootField](SquareRootField.lean), importe
 
 [UnramifiedQuadraticCharacters/SquareRootField](SquareRootField.lean) → [WeightChoice/BaseFieldEquality](../../DeformationComponents/WeightChoice/BaseFieldEquality.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SquareRootField.lean](SquareRootField.lean#L9) at line 9
+## Statement of `k0_eq`
 
-~~~lean
-theorem k0_eq (C : ArtinAllFields.EF.Const p) : K0 p = UnramifiedQuadraticBase C := by
-~~~
+In this directory, [UnramifiedQuadraticCharacters.SquareRootField](SquareRootField.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LubinTateCharacter.lean](LubinTateCharacter.lean#L88) at line 88
+- $( C : \mathsf{ArtinAllFields} . \mathsf{EF} . \mathsf{Const} \thinspace p )$
 
-~~~lean
-theorem chi_exists (p : ℕ) [Fact p.Prime] : ∃ χ : PadicHodge.Γ p → (PadicHodge.Qp p)ˣ, IsChi χ := by
-~~~
+Here $\mathbf{N1}$ denotes `UnramifiedQuadraticBase`.
+
+The conclusion is
+
+$$
+\mathsf{K0} \thinspace p = \mathbf{N1} \thinspace C
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem k0_eq
+    (C : ArtinAllFields.EF.Const p) :
+    K0 p = UnramifiedQuadraticBase C
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CyclotomicField"]
+    m1["SquareRootField"]
+    m2["BaseFieldEquality"]
+    m3["Characters"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[UnramifiedQuadraticCharacters.CyclotomicField](CyclotomicField.lean) · [UnramifiedQuadraticCharacters.SquareRootField](SquareRootField.lean) · [WeightChoice.BaseFieldEquality](../../DeformationComponents/WeightChoice/BaseFieldEquality.lean) · [BasePointPeriods.Characters](../BasePointPeriods/Characters.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | DeformationComponents | 3 | [UnramifiedQuadraticCharacters/LubinTateCharacter](LubinTateCharacter.lean) → [WeightChoice/CharacterExists](../../DeformationComponents/WeightChoice/CharacterExists.lean) |
 | BasePointPeriods | 1 | [UnramifiedQuadraticCharacters/SquareRootField](SquareRootField.lean) → [BasePointPeriods/Characters](../BasePointPeriods/Characters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

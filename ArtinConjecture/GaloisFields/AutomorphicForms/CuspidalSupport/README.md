@@ -16,17 +16,57 @@ One exit from this directory is [LocalComponent](LocalComponent.lean), imported 
 
 [CuspidalSupport/LocalComponent](LocalComponent.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalComponent.lean](LocalComponent.lean#L126) at line 126
+## Statement of `m_pos`
 
-~~~lean
-theorem cuspidalSupport_of_inducedEmbeds (hI : InducedEmbedsInLocalComponent) : ArtinGalois.ConditionalImplications.SecondClauseOfDerivativeCommutation := cuspidalSupport_of_globalToLocal globalToLocalN…
-~~~
+In this directory, [CuspidalSupport.LocalSatake](LocalSatake.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalSatake.lean](LocalSatake.lean#L100) at line 100
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem cuspidalSupportLocal_holds : CuspidalSupportLocal := by
-~~~
+- $( l : \mathbf{N1} . \mathsf{Lev} \thinspace n )$
+
+- $( i : \mathsf{Fin} \thinspace l . \beta . r )$
+
+Here $\mathbf{N1}$ denotes `UnitaryConverseTheorem`.
+
+The conclusion is
+
+$$
+0 \lt l . m \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem m_pos
+    {n : ℕ}
+    (l : UnitaryConverseTheorem.Lev n)
+    (i : Fin l.β.r) :
+    0 < l.m i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Assembly"]
+    m1["LocalSatake"]
+    m2["MemLp"]
+    m3["FixedVectors"]
+    m4["Main"]
+    m5["Unique"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CuspidalSupport.Assembly](Assembly.lean) · [CuspidalSupport.LocalSatake](LocalSatake.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [TwistedSpectralSide.FixedVectors](../../../../Functoriality/SmallRank/TraceFormula/TwistedSpectralSide/FixedVectors.lean) · [CuspidalSupport.Main](Main.lean) · [WhittakerMeasure.Unique](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/WhittakerMeasure/Unique.lean)
 
 ## Files here
 
@@ -64,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SolubleLayers | 3 | [CuspidalSupport/LocalSatake](LocalSatake.lean) → [WhittakerMeasure/Unique](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/WhittakerMeasure/Unique.lean) |
 | GlobalIdentification | 1 | [CuspidalSupport/Main](Main.lean) → [GlobalIdentification/LocalStep](../GlobalIdentification/LocalStep.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

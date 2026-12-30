@@ -16,11 +16,47 @@ One exit from this directory is [Cancellation](Cancellation.lean), imported by [
 
 [DyadicMeans/Cancellation](Cancellation.lean) → [LimitSpace/CrossDefect](../LimitSpace/CrossDefect.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Cancellation.lean](Cancellation.lean#L50) at line 50
+## Statement of `lipschitz_cone_inner_sub_le_norm_mul_dist`
 
-~~~lean
-theorem dist_mean_box_le (j : ℕ) (a : ι → ℝ≥0) (b : Fin (2 ^ j) → ι → ℝ≥0) {N : ℝ}
-~~~
+In a related module on the import path, [Heights.Cones](../Cones.lean#L104) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( x \thinspace y \thinspace y^{\prime} : X )$
+
+The conclusion is
+
+$$
+\mathsf{ip} \thinspace x \thinspace y - \mathsf{ip} \thinspace x \thinspace y^{\prime} \le \mathsf{nrm} \thinspace x \cdot \mathsf{dist} \thinspace y \thinspace y^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lipschitz_cone_inner_sub_le_norm_mul_dist
+    (x y y' : X) :
+    ip x y - ip x y' ≤ nrm x * dist y y'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cones"]
+    m1["Cancellation"]
+    m2["CrossDefect"]
+    m3["HadamardValuedLattices"]
+    m4["Defs"]
+    m0 --> m1
+    m1 --> m2
+    m3 --> m0
+    m0 --> m4
+```
+
+[Heights.Cones](../Cones.lean) · [DyadicMeans.Cancellation](Cancellation.lean) · [LimitSpace.CrossDefect](../LimitSpace/CrossDefect.lean) · [Foundations.HadamardValuedLattices](../../HadamardValuedLattices.lean) · [LimitSpace.Defs](../LimitSpace/Defs.lean)
 
 ## Files here
 
@@ -45,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LimitSpace | 1 | [DyadicMeans/Cancellation](Cancellation.lean) → [LimitSpace/CrossDefect](../LimitSpace/CrossDefect.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

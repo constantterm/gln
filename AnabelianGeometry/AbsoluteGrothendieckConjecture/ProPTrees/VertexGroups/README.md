@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [ProPTrees/Assemb
 
 [VertexGroups/Main](Main.lean) → [Assembly/Reduction](../Assembly/Reduction.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `has_flag`
 
-~~~lean
-theorem vertexGroupsMarkedByEdges_of_steps (hREL : RelationStatement p) (hCNT : CountStatement p) (hKernelFiniteRank : VertexGroupRankSum p) (hconnectingJumps : ConnectingMapJumps p)
-~~~
+In this directory, [VertexGroups.Freeness](Freeness.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Freeness.lean](Freeness.lean#L40) at line 40
+- $( \mathsf{hT} : \mathbf{N1} \thinspace p \thinspace c \thinspace V \thinspace o \thinspace t )$
 
-~~~lean
-theorem vertex_stabilizer_free_two_le_rank (hLVL : TreeForOpenNormalSubgroup p) (hFreeFundamentalGroup : FreenessStep p) (hFD : FD_Cut p) (H : orthogonalProcyclicHypotheses p g a b c)
-~~~
+- $( \mathsf{hR} : \mathsf{Reps} \thinspace c \thinspace o \thinspace t \thinspace r \thinspace \omega s \thinspace \mathsf{xs} )$
+
+- $( \omega : \mathsf{Fin} \thinspace R )$
+
+Here $\mathbf{N1}$ denotes `isProfiniteTreeModP`.
+
+The conclusion is
+
+$$
+\exists f , \omega s \thinspace f = \omega
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem has_flag
+    (hT : isProfiniteTreeModP p c V o t)
+    (hR : Reps c o t r ωs xs)
+    (ω : Fin R) :
+    ∃ f, ωs f = ω
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CharacterRankTwo"]
+    m1["Freeness"]
+    m2["MarkedVertexGroup"]
+    m3["StabiliserNotOpen"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[VertexGroups.CharacterRankTwo](CharacterRankTwo.lean) · [VertexGroups.Freeness](Freeness.lean) · [VertexGroups.MarkedVertexGroup](MarkedVertexGroup.lean) · [VertexGroups.StabiliserNotOpen](StabiliserNotOpen.lean) · [VertexGroups.Main](Main.lean)
 
 ## Files here
 
@@ -61,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [VertexGroups/Main](Main.lean) → [Assembly/Reduction](../Assembly/Reduction.lean) |
 | AtEveryPrime | 1 | [VertexGroups/Main](Main.lean) → [VertexGroups/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ProPTrees/VertexGroups/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

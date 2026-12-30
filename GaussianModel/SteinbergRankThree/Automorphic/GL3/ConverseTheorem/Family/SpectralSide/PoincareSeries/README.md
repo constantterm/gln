@@ -16,17 +16,50 @@ One exit from this directory is [JacquetCuspidality](JacquetCuspidality.lean), i
 
 [PoincareSeries/JacquetCuspidality](JacquetCuspidality.lean) → [SpectralSide/PoincareSeries](../PoincareSeries.lean) → … 13 modules … → [Results/Main](../../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../../Results/All.lean)
 
-From [JacquetCuspidality.lean](JacquetCuspidality.lean#L103) at line 103
+## Statement of `exists_mem_Rad`
 
-~~~lean
-theorem integral_radical_eq_zero (hψ : IsChar p₀ ψ) (h₀ : Splits k p₀) (hq : ¬p₀ ∣ q) {φ : G k n → ℂ} (cont : Continuous φ)
-~~~
+In this directory, [PoincareSeries.JacquetCuspidality](JacquetCuspidality.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Unfolding.lean](Unfolding.lean#L22) at line 22
+- $\lbrace M : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Adele} \thinspace k ) \rbrace$
 
-~~~lean
-theorem petersson_eq_zero (hψ : IsChar p₀ ψ) (hn : 0 < n) (h : IsSeed ψ f) (hφ : φ ∈ cusp k n)
-~~~
+- $( h : \forall i \thinspace j : \mathsf{Fin} \thinspace n , \neg ( i \lt r \land r \le j ) \to M \thinspace i \thinspace j = 0 )$
+
+The conclusion is
+
+$$
+\exists u \in \mathsf{Rad} \thinspace k \thinspace n \thinspace r , u . 1 = 1 + M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_Rad
+    {M : Matrix (Fin n) (Fin n) (Adele k)}
+    (h : ∀ i j : Fin n, ¬(i < r ∧ r ≤ j) → M i j = 0) :
+    ∃ u ∈ Rad k n r, u.1 = 1 + M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LeadingPositions"]
+    m1["JacquetCuspidality"]
+    m2["Haar"]
+    m3["AdelicGroup"]
+    m4["PoincareSeries"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PoincareSeries.LeadingPositions](LeadingPositions.lean) · [PoincareSeries.JacquetCuspidality](JacquetCuspidality.lean) · [Family.Haar](../../Haar.lean) · [Family.AdelicGroup](../../AdelicGroup.lean) · [SpectralSide.PoincareSeries](../PoincareSeries.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PoincareSeries.lean | 2 | [PoincareSeries/JacquetCuspidality](JacquetCuspidality.lean) → [SpectralSide/PoincareSeries](../PoincareSeries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

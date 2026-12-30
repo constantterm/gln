@@ -16,17 +16,50 @@ One exit from this directory is [IwasawaAlgebraLift](IwasawaAlgebraLift.lean), i
 
 [KatzSpecialisation/IwasawaAlgebraLift](IwasawaAlgebraLift.lean) → [RankOneKatzMeasure/SpecialisedTheorem](../RankOneKatzMeasure/SpecialisedTheorem.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IwasawaAlgebraLift.lean](IwasawaAlgebraLift.lean#L90) at line 90
+## Statement of `two_notMem`
 
-~~~lean
-theorem lift_holds : ArtinAllFieldsProofs.C.Spec.Lift := by
-~~~
+In this directory, [KatzSpecialisation.QuadraticLift](QuadraticLift.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalHomomorphism.lean](LocalHomomorphism.lean#L27) at line 27
+- $( \mathsf{hp} : p \ne 2 )$
 
-~~~lean
-theorem ArtinAllFieldsProofs.C.Spec.local_holds : ArtinAllFieldsProofs.C.Spec.Local := by
-~~~
+- $( \mathsf{hm} : ( p : R ) \in \mathsf{maximalIdeal} \thinspace R )$
+
+The conclusion is
+
+$$
+( 2 : R ) \notin \mathsf{maximalIdeal} \thinspace R
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem two_notMem
+    (hp : p ≠ 2)
+    (hm : (p : R) ∈ maximalIdeal R) :
+    (2 : R) ∉ maximalIdeal R
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["QuadraticLift"]
+    m2["SpecialisedTheorem"]
+    m3["KatzSpecialisation.Main"]
+    m4["RankOneKatzMeasure.Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[KatzSpecialisation.Statement](Statement.lean) · [KatzSpecialisation.QuadraticLift](QuadraticLift.lean) · [RankOneKatzMeasure.SpecialisedTheorem](../RankOneKatzMeasure/SpecialisedTheorem.lean) · [KatzSpecialisation.Main](Main.lean) · [RankOneKatzMeasure.Main](../RankOneKatzMeasure/Main.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | RankOneKatzMeasure | 5 | [KatzSpecialisation/IwasawaAlgebraLift](IwasawaAlgebraLift.lean) → [RankOneKatzMeasure/SpecialisedTheorem](../RankOneKatzMeasure/SpecialisedTheorem.lean) |
 | KatzFixedField | 1 | [KatzSpecialisation/Statement](Statement.lean) → [KatzFixedField/Main](../KatzFixedField/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

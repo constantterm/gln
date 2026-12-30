@@ -16,17 +16,47 @@ One exit from this directory is [InvolutionAxis](InvolutionAxis.lean), imported 
 
 [BoundaryData/InvolutionAxis](InvolutionAxis.lean) → [Main/Hypotheses](../Hypotheses.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InvolutionAxis.lean](InvolutionAxis.lean#L146) at line 146
+## Statement of `K_normal`
 
-~~~lean
-theorem Second.exists (h : Second d1) (H : InOmega d10 d9.F) {r c : GQ} (hr : ∀ x ∈ d9.K ⊔ d10.Ω, (r : GQ) x = Qb.conj x) (hc : d9.IsAdaptedConjugation c)
-~~~
+In this directory, [BoundaryData.InvolutionAxis](InvolutionAxis.lean#L65) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PlacesAbovePrime.lean](PlacesAbovePrime.lean#L152) at line 152
+- $( G : R . \mathsf{Construct} . \mathsf{Ground} \thinspace p )$
 
-~~~lean
-theorem loc_mem (c7 : d7.Claims) {Bz : Z.Base p} {g : GQ} (h : LieOverSamePlace d2.E (Bz.inducedPlace g).ideal d3.P) (s) :
-~~~
+The conclusion is
+
+$$
+\forall g \in G . F , \forall x \in G . K , g \cdot x \cdot g^{-1} \in G . K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem K_normal
+    (G : R.Construct.Ground p) :
+    ∀ g ∈ G.F, ∀ x ∈ G.K, g * x * g⁻¹ ∈ G.K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlacesAbovePrime"]
+    m1["InvolutionAxis"]
+    m2["WideLevels"]
+    m3["Fields"]
+    m4["Hypotheses"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[BoundaryData.PlacesAbovePrime](PlacesAbovePrime.lean) · [BoundaryData.InvolutionAxis](InvolutionAxis.lean) · [Levels.WideLevels](../../CharacterMainConjecture/Levels/WideLevels.lean) · [BoundaryData.Fields](Fields.lean) · [Main.Hypotheses](../Hypotheses.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFieldsProofs | 1 | [BoundaryData/InitialFormSlopes](InitialFormSlopes.lean) → [LinkedRepresentations/Basic](../../../AllFieldsProofs/AdelicLevels/LinkedRepresentations/Basic.lean) |
 | BoundaryPoints | 1 | [BoundaryData/Fields](Fields.lean) → [BoundaryPoints/Family](../BoundaryPoints/Family.lean) |
 | Hypotheses.lean | 1 | [BoundaryData/InvolutionAxis](InvolutionAxis.lean) → [Main/Hypotheses](../Hypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

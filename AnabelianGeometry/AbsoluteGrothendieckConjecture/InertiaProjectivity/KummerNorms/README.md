@@ -16,17 +16,49 @@ One exit from this directory is [NormSymmetry](NormSymmetry.lean), imported by [
 
 [KummerNorms/NormSymmetry](NormSymmetry.lean) → [InertiaProjectivity/ProjectivityFromCohomologyVanishing](../ProjectivityFromCohomologyVanishing.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NormSymmetry.lean](NormSymmetry.lean#L9) at line 9
+## Statement of `mul_aeval_eq_aeval_mul_of_semiconjBy`
 
-~~~lean
-theorem kummerSymbolOnInertiaFixedField_holds₂ : InertiaSubgroupProperty p := by
-~~~
+In this directory, [KummerNorms.SemilinearOperator](SemilinearOperator.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnitsAreNorms.lean](UnitsAreNorms.lean#L134) at line 134
+- $\lbrace R \thinspace Y \thinspace Y^{\prime} : \mathsf{Module} . \mathsf{End} \thinspace F \thinspace V \rbrace$
 
-~~~lean
-theorem units_are_norms : UnitsAreNorms p := by
-~~~
+- $( h : \mathsf{SemiconjBy} \thinspace R \thinspace Y \thinspace Y^{\prime} )$
+
+- $( f : F [ X ] )$
+
+The conclusion is
+
+$$
+R \cdot \mathsf{aeval} \thinspace Y \thinspace f = \mathsf{aeval} \thinspace Y^{\prime} \thinspace f \cdot R
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mul_aeval_eq_aeval_mul_of_semiconjBy
+    {R Y Y' : Module.End F V}
+    (h : SemiconjBy R Y Y')
+    (f : F[X]) :
+    R * aeval Y f = aeval Y' f * R
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SemilinearOperator"]
+    m1["NormSymmetryGeneral"]
+    m2["NormSymmetry"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[KummerNorms.SemilinearOperator](SemilinearOperator.lean) · [KummerNorms.NormSymmetryGeneral](NormSymmetryGeneral.lean) · [KummerNorms.NormSymmetry](NormSymmetry.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ProjectivityFromCohomologyVanishing.lean | 2 | [KummerNorms/NormSymmetry](NormSymmetry.lean) → [InertiaProjectivity/ProjectivityFromCohomologyVanishing](../ProjectivityFromCohomologyVanishing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

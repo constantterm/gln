@@ -16,17 +16,51 @@ One exit from this directory is [Inert](Inert.lean), imported by [LinearMethod/A
 
 [WhittakerAverage/Inert](Inert.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Inert.lean](Inert.lean#L53) at line 53
+## Statement of `chain`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.CompactMirabolicSubgroup.mirabolicAverageOfNormalisation_holds : ArtinGalois.AutomorphicHeckeAnalysis.CompactMirabolicSubgroup.MirabolicAverageOfNormalisatio…
-~~~
+In this directory, [WhittakerAverage.KirillovNonvanishing](KirillovNonvanishing.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Split.lean](Split.lean#L18) at line 18
+- $\lbrace a : \mathsf{Fin} \thinspace m \to \mathbb{Z} \rbrace$
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.CompactMirabolicSubgroup.mirabolicKernelOfNormalisation_holds : ArtinGalois.AutomorphicHeckeAnalysis.CompactMirabolicSubgroup.MirabolicKernelOfNormalisation …
-~~~
+- $\lbrace C : \mathbb{N} \rbrace$
+
+- $( h : \forall i \thinspace j : \mathsf{Fin} \thinspace m , i . \mathsf{val} + 1 = j . \mathsf{val} \to - ( C : \mathbb{Z} ) \le a \thinspace i - a \thinspace j )$
+
+The conclusion is
+
+$$
+\forall ( d : \mathbb{N} ) \thinspace ( i \thinspace j : \mathsf{Fin} \thinspace m ) , i . \mathsf{val} + d = j . \mathsf{val} \to - ( ( d \cdot C : \mathbb{N} ) : \mathbb{Z} ) \le a \thinspace i - a \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem chain
+    {a : Fin m → ℤ}
+    {C : ℕ}
+    (h : ∀ i j : Fin m, i.val + 1 = j.val → -(C : ℤ) ≤ a i - a j) :
+    ∀ (d : ℕ) (i j : Fin m), i.val + d = j.val → -((d * C : ℕ) : ℤ) ≤ a i - a j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KirillovInjectivity"]
+    m1["KirillovNonvanishing"]
+    m2["LeftEquivariance"]
+    m3["Inert"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[WhittakerAverage.KirillovInjectivity](KirillovInjectivity.lean) · [WhittakerAverage.KirillovNonvanishing](KirillovNonvanishing.lean) · [WhittakerAverage.LeftEquivariance](LeftEquivariance.lean) · [WhittakerAverage.Inert](Inert.lean)
 
 ## Files here
 
@@ -65,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 3 | [WhittakerAverage/Inert](Inert.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
 | TraceFormula | 3 | [WhittakerAverage/ClosureUnderIntegrals](ClosureUnderIntegrals.lean) → [InertSpectralKernel/EquivariantUniqueness](../../TraceFormula/InertSpectralKernel/EquivariantUniqueness.lean) |
 | KirillovModel | 2 | [WhittakerAverage/LeftEquivariance](LeftEquivariance.lean) → [KirillovModel/KirillovNormNonzero](../KirillovModel/KirillovNormNonzero.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

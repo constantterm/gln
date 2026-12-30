@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [TwoLegs/Patterns
 
 [MarkedLine/Main](Main.lean) → [Patterns/SolutionCount](../../../Patterns/SolutionCount.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L67) at line 67
+## Statement of `index_inj`
 
-~~~lean
-theorem le_layer (X : Line 𝓜) (h : l + k ≤ m) (hρ : ρ ≠ 0) (hD : D + k * #X.pts + l * #X.unmarkedPoints₂ < α * #X.pts) :
-~~~
+In this directory, [MarkedLine.PolynomialModule](PolynomialModule.lean#L87) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Value.lean](Value.lean#L190) at line 190
+- $\lbrace N : \mathbb{N} \rbrace$
 
-~~~lean
-theorem sum_excess_step_le₂ (X : Line 𝓜) {Z : L.Sub Unit} (m D) (h : X.mark a = ⊤) (hZ : On 𝓜.sitesᶜ Z) :
-~~~
+- $\lbrace p \thinspace q : \mathsf{Fin} \thinspace N \rbrace$
+
+The conclusion is
+
+$$
+k \cdot N + p = l \cdot N + q \leftrightarrow k = l \land p = q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem index_inj
+    {N : ℕ}
+    {p q : Fin N} :
+    k * N + p = l * N + q ↔ k = l ∧ p = q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdmissiblePolynomials"]
+    m1["PolynomialModule"]
+    m2["Defs"]
+    m3["HermiteInterpolation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[MarkedLine.AdmissiblePolynomials](AdmissiblePolynomials.lean) · [MarkedLine.PolynomialModule](PolynomialModule.lean) · [Blocks.Defs](../Defs.lean) · [MarkedLine.HermiteInterpolation](HermiteInterpolation.lean)
 
 ## Files here
 
@@ -62,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Boxes | 1 | [MarkedLine/Main](Main.lean) → [Boxes/BlockMatching](../../../Boxes/BlockMatching.lean) |
 | Exchange.lean | 1 | [MarkedLine/DifferentialOperators](DifferentialOperators.lean) → [ExactSolutions/Exchange](../../Exchange.lean) |
 | Flow | 1 | [MarkedLine/Main](Main.lean) → [Flow/PolynomialDecomposition](../../../Flow/PolynomialDecomposition.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

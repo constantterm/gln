@@ -16,17 +16,44 @@ One exit from this directory is [Frobenius/AlgebraicOverPrimeField](Frobenius/Al
 
 [Frobenius/AlgebraicOverPrimeField](Frobenius/AlgebraicOverPrimeField.lean) → [FrobeniusEigenvectors/PicardTorsion](../FundamentalGroups/FrobeniusEigenvectors/PicardTorsion.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Frobenius/AlgebraicOverPrimeField.lean](Frobenius/AlgebraicOverPrimeField.lean#L21) at line 21
+## Statement of `jacobsonCoeff_eq_zero_of_lt`
 
-~~~lean
-theorem isCharZeroOrAlgOverFinite_of_pow_eq_self {k : Type} [Field k] (q : ℕ) (hq : q.Prime)
-~~~
+In this subtree, [CartierOperator.JacobsonFormula](CartierOperator/JacobsonFormula.lean#L30) gives the following theorem. Section variables and instances remain in scope.
 
-From [OrdinaryCover/FormsCartierOperator.lean](OrdinaryCover/FormsCartierOperator.lean#L24) at line 24
+The conclusion is
 
-~~~lean
-structure IsCartier (q : ℕ) (C : KaehlerDifferential k F →+ KaehlerDifferential k F) : Prop where
-~~~
+$$
+\forall n \thinspace m : \mathbb{N} , n \lt m \to \mathsf{bb} \thinspace \delta \thinspace x \thinspace n \thinspace m = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem jacobsonCoeff_eq_zero_of_lt :
+    ∀ n m : ℕ, n < m → bb δ x n m = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CyclicCoverNewForms"]
+    m1["JacobsonFormula"]
+    m2["LogarithmicForms"]
+    m3["ReductionToHypotheses"]
+    m4["PlacesAndForms"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[CartierOperator.CyclicCoverNewForms](../OrdinaryCovers/CartierOperator/CyclicCoverNewForms.lean) · [CartierOperator.JacobsonFormula](CartierOperator/JacobsonFormula.lean) · [CartierOperator.LogarithmicForms](CartierOperator/LogarithmicForms.lean) · [CartierOperator.ReductionToHypotheses](../OrdinaryCovers/CartierOperator/ReductionToHypotheses.lean) · [FunctionFields.PlacesAndForms](../WildCovers/FunctionFields/PlacesAndForms.lean)
 
 ## Subdirectories
 
@@ -72,5 +99,3 @@ structure IsCartier (q : ℕ) (C : KaehlerDifferential k F →+ KaehlerDifferent
 | OrdinaryCovers | 20 | [FunctionFields/DiscreteOfBound](FunctionFields/DiscreteOfBound.lean) → [CartierOperator/Main](../OrdinaryCovers/CartierOperator/Main.lean) |
 | FundamentalGroups | 5 | [Frobenius/AlgebraicOverPrimeField](Frobenius/AlgebraicOverPrimeField.lean) → [FrobeniusEigenvectors/PicardTorsion](../FundamentalGroups/FrobeniusEigenvectors/PicardTorsion.lean) |
 | TraceFormula | 3 | [Frobenius/AlgebraicOverPrimeField](Frobenius/AlgebraicOverPrimeField.lean) → [PicardTorsion/FromWeilPairing](../TraceFormula/PicardTorsion/FromWeilPairing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

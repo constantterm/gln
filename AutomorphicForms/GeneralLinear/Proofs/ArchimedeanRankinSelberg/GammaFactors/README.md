@@ -16,17 +16,45 @@ One exit from this directory is [BetaIntegral](BetaIntegral.lean), imported by [
 
 [GammaFactors/BetaIntegral](BetaIntegral.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BetaIntegral.lean](BetaIntegral.lean#L10) at line 10
+## Statement of `R2`
 
-~~~lean
-theorem main : ArchimedeanWhittakerIntegrals.St_sc → St_beta := by
-~~~
+In this directory, [GammaFactors.BlockCharacterIdentity](BlockCharacterIdentity.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BlockCharacterIdentity.lean](BlockCharacterIdentity.lean#L93) at line 93
+- $( w : \mathbb{C} )$
 
-~~~lean
-theorem main : BlockCharacterGammaIdentity := by
-~~~
+The conclusion is
+
+$$
+G \thinspace w \cdot G \thinspace ( 2 - w ) = \mathsf{sin} \thinspace ( \pi \cdot w / 2 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem R2
+    (w : ℂ) :
+    G w * G (2 - w) = sin (π * w / 2)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Continuation"]
+    m1["BlockCharacterIdentity"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ArchimedeanRankinSelberg.Continuation](../../../ArchimedeanRankinSelberg/Continuation.lean) · [GammaFactors.BlockCharacterIdentity](BlockCharacterIdentity.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean)
 
 ## Files here
 
@@ -58,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 4 | [GammaFactors/BetaIntegral](BetaIntegral.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | UniformBounds | 1 | [GammaFactors/Comparison](Comparison.lean) → [UniformBounds/CountableZeros](../UniformBounds/CountableZeros.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

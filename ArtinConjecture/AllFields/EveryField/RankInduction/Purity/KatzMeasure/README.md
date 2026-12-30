@@ -16,17 +16,50 @@ One exit from this directory is [BlockPoint](BlockPoint.lean), imported by [Rank
 
 [KatzMeasure/BlockPoint](BlockPoint.lean) → [Purity/RestrictionToFace](../RestrictionToFace.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [BlockPoint.lean](BlockPoint.lean#L125) at line 125
+## Statement of `mat_one`
 
-~~~lean
-theorem evp_algebraMap [Algebra B K] {ι : Type} (f : R → B) (v : ι → B) (z) : BlockStep₂.evalWords f (fun i => algebraMap B K (v i)) z = algebraMap B K (BlockStep₂.evalWords f v z) := by
-~~~
+In this directory, [KatzMeasure.RankOneRing](RankOneRing.lean#L119) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Product.lean](Product.lean#L148) at line 148
+- $( P : \mathsf{Sol} \thinspace D . K \thinspace 0 \thinspace U )$
 
-~~~lean
-theorem prod_mass (kc : ZetaOperatorFamily.KatzConst u) (bd : ZetaOperatorFamily.IsBd u C b d) (sm : SmoothAt (Algebra.ofId (OO W) _) ⊥ (sums (OO W) C (C.c + b) S) (sum C 𝔰))
-~~~
+- $( g )$
+
+The conclusion is
+
+$$
+( P . x \thinspace g ) . y \thinspace 0 \thinspace 0 = P . \mathsf{mat} \thinspace g \thinspace 0 \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mat_one
+    (P : Sol D.K 0 U)
+    (g) :
+    (P.x g).y 0 0 = P.mat g 0 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["RankOneRing"]
+    m2["Main"]
+    m3["Sums"]
+    m4["Product"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Compatibility.MemLp](../../../../../../ForMathlib/Compatibility/MemLp.lean) · [KatzMeasure.RankOneRing](RankOneRing.lean) · [EndLemmas.Main](../EndLemmas/Main.lean) · [Purity.Sums](../Sums.lean) · [KatzMeasure.Product](Product.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RestrictionToFace.lean | 1 | [KatzMeasure/BlockPoint](BlockPoint.lean) → [Purity/RestrictionToFace](../RestrictionToFace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

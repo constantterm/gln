@@ -16,17 +16,49 @@ One exit from this directory is [AdelicPoints](AdelicPoints.lean), imported by [
 
 [UnitaryGroups/AdelicPoints](AdelicPoints.lean) → [AutomorphicFamilies/FubiniImaginaryAdeles](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/FubiniImaginaryAdeles.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AdelicPoints.lean](AdelicPoints.lean#L26) at line 26
+## Statement of `cocpt`
 
-~~~lean
-@[fun_prop] lemma continuous_im : Continuous fun z : QuadraticAlgebra R a b => z.im :=
-~~~
+In a related module on the import path, [UnitaryGroups.DiscreteCocompact](../../Adeles/UnitaryGroups/DiscreteCocompact.lean#L94) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AutomorphicForms.lean](AutomorphicForms.lean#L34) at line 34
+- $( d : \mathsf{Kp} )$
 
-~~~lean
-theorem diaB_mem_levGL (β : Fin N → ℕ) (B i : ℕ) (t : Aˣ) : blockDiagonalElement β B i t ∈ BlockDiagonalLevi β A := by
-~~~
+The conclusion is
+
+$$
+\exists C : \mathsf{Set} \thinspace ( \mathsf{AKd} \thinspace d ) , \mathsf{IsCompact} \thinspace C \land \forall x , \exists q , x + \varphi d \thinspace d \thinspace q \in C
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cocpt
+    (d : Kp) :
+    ∃ C : Set (AKd d), IsCompact C ∧ ∀ x, ∃ q, x + φd d q ∈ C
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HeightProperties"]
+    m1["DiscreteCocompact"]
+    m2["QuasiSplitModel"]
+    m3["HeightAndSiegelSets"]
+    m4["FundamentalDomain"]
+    m5["UnimodularityFromLattice"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m4 --> m1
+    m5 --> m1
+```
+
+[UnitaryGroups.HeightProperties](HeightProperties.lean) · [UnitaryGroups.DiscreteCocompact](../../Adeles/UnitaryGroups/DiscreteCocompact.lean) · [UnitaryGroups.QuasiSplitModel](../../AutomorphicForms/UnitaryGroups/QuasiSplitModel.lean) · [UnitaryGroups.HeightAndSiegelSets](HeightAndSiegelSets.lean) · [AdelicDefinitionsGL2.FundamentalDomain](../../../../Functoriality/SmallRank/AutomorphicForms/AdelicDefinitionsGL2/FundamentalDomain.lean) · [UnitaryGroups.UnimodularityFromLattice](../../../../Functoriality/SmallRank/Adeles/UnitaryGroups/UnimodularityFromLattice.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeckeAlgebras | 2 | [UnitaryGroups/AutomorphicFormsProperties](AutomorphicFormsProperties.lean) → [UnitaryGroups/SatakeUniqueness](../../HeckeAlgebras/UnitaryGroups/SatakeUniqueness.lean) |
 | LFunctions | 1 | [UnitaryGroups/AutomorphicForms](AutomorphicForms.lean) → [Doubling/GlobalUnfolding](../../LFunctions/Doubling/GlobalUnfolding.lean) |
 | SolubleLayers | 1 | [UnitaryGroups/AdelicPoints](AdelicPoints.lean) → [AutomorphicFamilies/FubiniImaginaryAdeles](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/FubiniImaginaryAdeles.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

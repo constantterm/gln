@@ -16,17 +16,50 @@ One exit from this directory is [Part05](Part05.lean), imported by [Curves/Corre
 
 [Parts/Part05](Part05.lean) → [CorrespondenceAdditivity/VanishingOnForms](../Curves/CorrespondenceAdditivity/VanishingOnForms.lean) → … 11 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Part05.lean](Part05.lean#L48) at line 48
+## Statement of `trace_mul_idempotent_eq_trace_corner`
 
-~~~lean
-theorem ext_W (hDe2 : DerivationStatementTwo) {p : ℕ} {K k Ω : Type} [Field K] [Field k]
-~~~
+In this directory, [Parts.Part02](Part02.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part08.lean](Part08.lean#L17) at line 17
+- $( e \thinspace U : \mathsf{Module} . \mathsf{End} \thinspace R \thinspace M )$
 
-~~~lean
-theorem THEJ7cPfM_key : KeyFramesAndQuadraticFactor := by
-~~~
+- $( \mathsf{he} : e \cdot e = e )$
+
+The conclusion is
+
+$$
+\mathsf{LinearMap} . \mathsf{trace} \thinspace R \thinspace M \thinspace ( U \cdot e ) = \mathsf{LinearMap} . \mathsf{trace} \thinspace R \thinspace M \thinspace ( e \cdot U \cdot e )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem trace_mul_idempotent_eq_trace_corner
+    (e U : Module.End R M)
+    (he : e * e = e) :
+    LinearMap.trace R M (U * e) = LinearMap.trace R M (e * U * e)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ContinuousStatement"]
+    m1["Part02"]
+    m2["TraceIdentity"]
+    m3["Main"]
+    m4["CornerMonoidTheorem"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[CornerMonoid.ContinuousStatement](../RepresentationTheory/CornerMonoid/ContinuousStatement.lean) · [Parts.Part02](Part02.lean) · [CornerDescent.TraceIdentity](../RepresentationTheory/CornerDescent/TraceIdentity.lean) · [CornerDescent.Main](../RepresentationTheory/CornerDescent/Main.lean) · [WordOperators.CornerMonoidTheorem](../Assembly/WordOperators/CornerMonoidTheorem.lean)
 
 ## Files here
 
@@ -74,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunctions | 2 | [Parts/Part06](Part06.lean) → [RootDuality/InverseCharacterRoots](../LFunctions/RootDuality/InverseCharacterRoots.lean) |
 | ProfiniteGroups | 2 | [Parts/Part09](Part09.lean) → [AutomorphismFiltration/Part02](../ProfiniteGroups/AutomorphismFiltration/Part02.lean) |
 | AbelianVarieties | 1 | [Parts/Part04](Part04.lean) → [MultiplicationByP/Cofactors](../AbelianVarieties/MultiplicationByP/Cofactors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

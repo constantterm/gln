@@ -16,17 +16,47 @@ One exit from this directory is [Eigenform](Eigenform.lean), imported by [Ramanu
 
 [Lattice/Eigenform](Eigenform.lean) → [Automorphic/HeckeLatticeSums](../HeckeLatticeSums.lean) → … 4 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Eigenform.lean](Eigenform.lean#L57) at line 57
+## Statement of `exists_scale_le`
 
-~~~lean
-theorem isEigen_iff_down (ne : ∀ i, α i ≠ 0) : IsEigen α f ↔ ∀ j A, ∑ B ∈ down j A, f B = heckeValue (residues O) α⁻¹ j • f A := by
-~~~
+In this directory, [Lattice.Basic](Basic.lean#L173) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LatticePairOrbits.lean](LatticePairOrbits.lean#L68) at line 68
+- $( A \thinspace B : \mathsf{Lat} \thinspace O \thinspace K \thinspace n )$
 
-~~~lean
-theorem exists_sl_pair (h : B ∈ up j A) (h' : B' ∈ up j A') (e : A'.level = A.level) : ∃ γ : SL(n, K), γ • A = A' ∧ γ • B = B' := by
-~~~
+The conclusion is
+
+$$
+\exists a : \mathbb{N} , A . \mathsf{scale} \thinspace a \le B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_scale_le
+    (A B : Lat O K n) :
+    ∃ a : ℕ, A.scale a ≤ B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Level"]
+    m2["LocalField"]
+    m3["IntermediateLattices"]
+    m4["LocalFieldExists"]
+    m0 --> m1
+    m0 --> m2
+    m1 --> m3
+    m2 --> m4
+```
+
+[Lattice.Basic](Basic.lean) · [Lattice.Level](Level.lean) · [WittVectors.LocalField](../../Tube/WittVectors/LocalField.lean) · [Lattice.IntermediateLattices](IntermediateLattices.lean) · [Tube.LocalFieldExists](../../Tube/LocalFieldExists.lean)
 
 ## Files here
 
@@ -51,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Primitive | 3 | [Lattice/IntermediateLattices](IntermediateLattices.lean) → [Primitive/LatticeCount](../../Primitive/LatticeCount.lean) |
 | Lattice | 2 | [Lattice/Level](Level.lean) → [ArithmeticGroup/Minkowski](../../Lattice/ArithmeticGroup/Minkowski.lean) |
 | Defs.lean | 1 | [Lattice/Eigenform](Eigenform.lean) → [Automorphic/Defs](../Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

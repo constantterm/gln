@@ -16,11 +16,47 @@ One exit from this directory is [Basic](Basic.lean), imported by [DeformationCom
 
 [UniformFiltrationBound/Basic](Basic.lean) → [Statements/LeavingOrdinaryComponent](../../DeformationComponents/Statements/LeavingOrdinaryComponent.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L435) at line 435
+## Statement of `gal_root`
 
-~~~lean
-theorem fil_mono {m n : ℤ} (h : m ≤ n) {x : BdR p} (hx : x ∈ Fil p n) : x ∈ Fil p m := fil_le hx h
-~~~
+In this directory, [UniformFiltrationBound.Basic](Basic.lean#L88) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( g : \Gamma \thinspace p )$
+
+The conclusion is
+
+$$
+g \thinspace \zeta = \zeta \lor g \thinspace \zeta = \zeta^{p}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gal_root
+    (g : Γ p) :
+    g ζ = ζ ∨ g ζ = ζ ^ p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SpecialFibre"]
+    m1["Basic"]
+    m2["Weights"]
+    m3["Statement"]
+    m4["LeavingOrdinaryComponent"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PotentialDiagonalisability.SpecialFibre](../../../../Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/SpecialFibre.lean) · [UniformFiltrationBound.Basic](Basic.lean) · [LinearMethod.Weights](../../../SolubleLayers/LinearMethod/Weights.lean) · [CrystallineFrobenius.Statement](../../../../Reciprocity/RegularWeight/PadicHodgeTheory/CrystallineFrobenius/Statement.lean) · [Statements.LeavingOrdinaryComponent](../../DeformationComponents/Statements/LeavingOrdinaryComponent.lean)
 
 ## Files here
 
@@ -47,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 1 | [UniformFiltrationBound/Basic](Basic.lean) → [Statements/LeavingOrdinaryComponent](../../DeformationComponents/Statements/LeavingOrdinaryComponent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

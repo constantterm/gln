@@ -16,17 +16,47 @@ One exit from this directory is [Coefficients](Coefficients.lean), imported by [
 
 [PolynomialRepresentations/Coefficients](Coefficients.lean) → [WittPolynomials/PolynomialRepresentations](../PolynomialRepresentations.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Coefficients.lean](Coefficients.lean#L148) at line 148
+## Statement of `exists_mem_truncatedPoly`
 
-~~~lean
-theorem exists_mem_truncatedPoly (Q : O K dep) : ∃ N : ℝ, Q ∈ PolynomialsDegreeLT p dep K N := by
-~~~
+In this directory, [PolynomialRepresentations.Coefficients](Coefficients.lean#L148) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [VerschiebungTranslation.lean](VerschiebungTranslation.lean#L80) at line 80
+- $( Q : O \thinspace K \thinspace \mathsf{dep} )$
 
-~~~lean
-theorem ev_verschiebungPoint_top {S : Type} [CommRing S] [Algebra A S] (l : ι) (τ : S) (T : O A dep) :
-~~~
+Here $\mathbf{N1}$ denotes `PolynomialsDegreeLT`.
+
+The conclusion is
+
+$$
+\exists N : \mathbb{R} , Q \in \mathbf{N1} \thinspace p \thinspace \mathsf{dep} \thinspace K \thinspace N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_truncatedPoly
+    (Q : O K dep) :
+    ∃ N : ℝ, Q ∈ PolynomialsDegreeLT p dep K N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StructureConstants"]
+    m1["Coefficients"]
+    m2["DistributionDefs"]
+    m3["Polynomial<br/>Representations"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[PolynomialRepresentations.StructureConstants](StructureConstants.lean) · [PolynomialRepresentations.Coefficients](Coefficients.lean) · [WittPolynomials.DistributionDefs](../DistributionDefs.lean) · [WittPolynomials.PolynomialRepresentations](../PolynomialRepresentations.lean)
 
 ## Files here
 
@@ -54,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PolynomialRepresentations.lean | 2 | [PolynomialRepresentations/Coefficients](Coefficients.lean) → [WittPolynomials/PolynomialRepresentations](../PolynomialRepresentations.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

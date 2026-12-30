@@ -16,17 +16,54 @@ One exit from this directory is [FiniteZeros](FiniteZeros.lean), imported by [Cu
 
 [EigenvalueDifference/FiniteZeros](FiniteZeros.lean) → [FrobeniusDifferenceZeros/Divisors](../../Curves/FrobeniusDifferenceZeros/Divisors.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteZeros.lean](FiniteZeros.lean#L30) at line 30
+## Statement of `uMap_add`
 
-~~~lean
-theorem fin_zero {ka F : Type} [Field ka] [Finite ka] [Field F] [Algebra ka F]
-~~~
+In this directory, [EigenvalueDifference.TraceReduction](TraceReduction.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L10) at line 10
+- $( \mathsf{PP} : \mathbf{N1} \thinspace \mathsf{Qb} )$
 
-~~~lean
-def UnitMultisetGroupRingSum {k : Type} [Field k] (B : Multiset kˣ) : MonoidAlgebra ℤ kˣ :=
-~~~
+$$
+( x \thinspace y : \mathsf{UnitsGroupRing}_{2} )
+$$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+\mathsf{uMap} \thinspace \mathsf{PP} \thinspace ( x + y ) = \mathsf{uMap} \thinspace \mathsf{PP} \thinspace x + \mathsf{uMap} \thinspace \mathsf{PP} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem uMap_add
+    (PP : ValuationSubring Qb)
+    (x y : UnitsGroupRing₂) :
+    uMap PP (x + y) = uMap PP x + uMap PP y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["TraceReduction"]
+    m2["OrbitSum"]
+    m3["PermutationEigenvalues"]
+    m4["CharacterPowers"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[EigenvalueDifference.Statement](Statement.lean) · [EigenvalueDifference.TraceReduction](TraceReduction.lean) · [FrobeniusTraces.OrbitSum](../../Families/FrobeniusTraces/OrbitSum.lean) · [WeightPushforward.PermutationEigenvalues](../../Curves/WeightPushforward/PermutationEigenvalues.lean) · [FunctionFieldLanglands.CharacterPowers](../../Statements/FunctionFieldLanglands/CharacterPowers.lean)
 
 ## Files here
 
@@ -57,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 3 | [EigenvalueDifference/Statement](Statement.lean) → [FrobeniusTraces/Statement](../../Families/FrobeniusTraces/Statement.lean) |
 | Curves | 1 | [EigenvalueDifference/FiniteZeros](FiniteZeros.lean) → [FrobeniusDifferenceZeros/Divisors](../../Curves/FrobeniusDifferenceZeros/Divisors.lean) |
 | Statements | 1 | [EigenvalueDifference/Statement](Statement.lean) → [FunctionFieldLanglands/CharacterPowers](../../Statements/FunctionFieldLanglands/CharacterPowers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

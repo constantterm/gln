@@ -16,17 +16,46 @@ One exit from this directory is [Approximation](Approximation.lean), imported by
 
 [Gluing/Approximation](Approximation.lean) → [Assembly/Main](../Assembly/Main.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Approximation.lean](Approximation.lean#L49) at line 49
+## Statement of `exists_Af_mem_iff_inv_mem_Z`
 
-~~~lean
-theorem wi_of_ev_la_un_sn_cv_s1 : PlaceValuesAndConjugacy → LA → SenOperatorUnique → SenOperatorsOnChart → ChartCoverExists → S1 → ShiftInvarianceOverLine := by
-~~~
+In this directory, [Gluing.ChartImage](ChartImage.lean#L74) gives the following theorem. Section variables and instances remain in scope.
 
-From [ConnectedLine.lean](ConnectedLine.lean#L77) at line 77
+Here $\mathbf{N1}$ denotes `IsAffinoidOrLineDomain`.
 
-~~~lean
-theorem ml_of_m1 : M1 → RationalFunctionGluing := by
-~~~
+The conclusion is
+
+$$
+\exists Y , \mathbf{N1} \thinspace p \thinspace Y \land \forall z \ne 0 , z \in Y \leftrightarrow z^{-1} \in c . Z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_Af_mem_iff_inv_mem_Z :
+    ∃ Y, IsAffinoidOrLineDomain p Y ∧ ∀ z ≠ 0, z ∈ Y ↔ z⁻¹ ∈ c.Z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LinearFactor<br/>Specialisation"]
+    m1["ChartImage"]
+    m2["GaussNorm"]
+    m3["PolynomialGrowth"]
+    m4["CompletionCharts"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Basic.LinearFactorSpecialisation](../Basic/LinearFactorSpecialisation.lean) · [Gluing.ChartImage](ChartImage.lean) · [Charts.GaussNorm](../Charts/GaussNorm.lean) · [Gluing.PolynomialGrowth](PolynomialGrowth.lean) · [SmoothFibreTowers.CompletionCharts](../../SmoothFibreTowers/CompletionCharts.lean)
 
 ## Files here
 
@@ -67,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 5 | [Gluing/Approximation](Approximation.lean) → [Gluing/Approximation](../../../../AtEveryPrime/ProPGrothendieckConjecture/SurfaceGroupActions/SenTheory/Gluing/Approximation.lean) |
 | SmoothFibreTowers | 3 | [Gluing/Approximation](Approximation.lean) → [SmoothFibreTowers/AverageExtension](../../SmoothFibreTowers/AverageExtension.lean) |
 | Curves | 1 | [Gluing/ConnectedLine](ConnectedLine.lean) → [Section13/Part09](../../../Curves/LemmasTwentyOne/Section13/Part09.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

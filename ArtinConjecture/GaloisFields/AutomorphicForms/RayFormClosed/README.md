@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/ZetaCoc
 
 [RayFormClosed/Main](Main.lean) → [ZetaCocycle/FirstCyclePairing](../../Assembly/ZetaCocycle/FirstCyclePairing.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L92) at line 92
+## Statement of `Aof_e`
 
-~~~lean
-theorem ArtinGalois.RayForm.rayFormClosedOfTheta_holds : ArtinGalois.RayForm.RayFormClosedOfTheta := by
-~~~
+In this directory, [RayFormClosed.RayFormDifferentiable](RayFormDifferentiable.lean#L15) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DerivativeIntegrable.lean](DerivativeIntegrable.lean#L20) at line 20
+- $( W : \mathsf{Fin} \thinspace m \to J \to J \to \mathbb{C} )$
 
-~~~lean
-lemma term_int (hH : ArtinGalois.QuotientStokesForms.HolomorphicImpliesSmooth) (h2 : T2) (a a' : FiniteAdelicGeneralLinear₂ K N) (v' v : X.δ → ℂ) (V : Fin (X.q + X.q') → HermitianPairSpace X)
-~~~
+- $( k : \mathsf{Fin} \thinspace m )$
+
+The conclusion is
+
+$$
+\mathsf{Aof} \thinspace \mathsf{j0} \thinspace e \thinspace W \thinspace ( e \thinspace k ) = W \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma Aof_e
+    (W : Fin m → J → J → ℂ)
+    (k : Fin m) :
+    Aof j0 e W (e k) = W k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RayArgumentIndependence"]
+    m1["RayFormDifferentiable"]
+    m2["RayFormExterior<br/>Derivative"]
+    m3["InverseMatrixDerivative"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[RayFormClosed.RayArgumentIndependence](RayArgumentIndependence.lean) · [RayFormClosed.RayFormDifferentiable](RayFormDifferentiable.lean) · [RayFormClosed.RayFormExteriorDerivative](RayFormExteriorDerivative.lean) · [RayFormClosed.InverseMatrixDerivative](InverseMatrixDerivative.lean)
 
 ## Files here
 
@@ -67,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [RayFormClosed/Main](Main.lean) → [ZetaCocycle/FirstCyclePairing](../../Assembly/ZetaCocycle/FirstCyclePairing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

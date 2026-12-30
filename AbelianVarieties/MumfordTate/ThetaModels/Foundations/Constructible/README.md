@@ -16,17 +16,43 @@ One exit from this directory is [Cone](Cone.lean), imported by [Foundations/Comp
 
 [Constructible/Cone](Cone.lean) → [ComplexTorus/Conjugate](../ComplexTorus/Conjugate.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Cone.lean](Cone.lean#L371) at line 371
+## Statement of `exists_primitive_element_up_to_denominator`
 
-~~~lean
-theorem IsCompactImmersion.exists_relation (h : IsCompactImmersion U f) {κ : Type} [Fintype κ]
-~~~
+In this directory, [Constructible.FiniteProjection](FiniteProjection.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Chow.lean](Chow.lean#L414) at line 414
+- $[ \mathsf{CharZero} \thinspace A ]$
 
-~~~lean
-theorem VanishOnMultiples.exists_integral_equations (an : ∀ j,
-~~~
+The conclusion is
+
+$$
+\exists h : R , \forall x : R , \exists ( D : A ) \thinspace ( G : A [ X ] ) , D \ne 0 \land \mathsf{algebraMap} \thinspace A \thinspace R \thinspace D \cdot x = \mathsf{aeval} \thinspace h \thinspace G
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_primitive_element_up_to_denominator
+    [CharZero A] :
+    ∃ h : R, ∀ x : R, ∃ (D : A) (G : A[X]), D ≠ 0 ∧ algebraMap A R D * x = aeval h G
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteProjection"]
+    m1["Monodromy"]
+    m2["Chow"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[Constructible.FiniteProjection](FiniteProjection.lean) · [Constructible.Monodromy](Monodromy.lean) · [Constructible.Chow](Chow.lean)
 
 ## Files here
 
@@ -57,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ThetaFunction | 2 | [Constructible/Cone](Cone.lean) → [ThetaFunction/LocalQuotients](../ThetaFunction/LocalQuotients.lean) |
 | ComplexTorus | 1 | [Constructible/Cone](Cone.lean) → [ComplexTorus/Conjugate](../ComplexTorus/Conjugate.lean) |
 | ProjectiveModel | 1 | [Constructible/Chow](Chow.lean) → [ProjectiveModel/Projection](../ProjectiveModel/Projection.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

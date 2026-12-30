@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [AbelianVarieties
 
 [ThetaDivisorClass/Main](Main.lean) → [CartierThetaSections/PrincipalGenerator](../CartierThetaSections/PrincipalGenerator.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `thetaPullbackDegreeClause_holds`
 
-~~~lean
-theorem thetaPullback_exists_of_rationalReplacement (hR : ThetaDivisorRationalReplacement) : Kta := thetaDivisor_exists_of_family_of_replacement thetaDivisorFamilyExists_holds hR
-~~~
+In this directory, [ThetaDivisorClass.Main](Main.lean#L7) gives the following theorem. Section variables and instances remain in scope.
 
-From [ReductionToDegree.lean](ReductionToDegree.lean#L14) at line 14
+Here $\mathbf{N1}$ denotes `ThetaPullbackDegreeClause`.
 
-~~~lean
-theorem thetaPullback_class_of_degree (hdeg : ThetaPullbackDegreeClause) : Ktb := thetaPullback_class_of_finite_of_degree (thetaZeroPlacesFinite_of_hypotheses (placeDivisorEleventhStatement_of jR_holds)…
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem thetaPullbackDegreeClause_holds :
+    ThetaPullbackDegreeClause
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Degree"]
+    m1["Main"]
+    m2["GeometricExistence"]
+    m3["PrincipalGenerator"]
+    m4["GenericPointData"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[ThetaDivisorClass.Degree](Degree.lean) · [ThetaDivisorClass.Main](Main.lean) · [ThetaDivisorExistence.GeometricExistence](../ThetaDivisorExistence/GeometricExistence.lean) · [CartierThetaSections.PrincipalGenerator](../CartierThetaSections/PrincipalGenerator.lean) · [FamilyOfTwoForms.GenericPointData](../FamilyOfTwoForms/GenericPointData.lean)
 
 ## Files here
 
@@ -65,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FamilyOfTwoForms | 1 | [ThetaDivisorClass/Main](Main.lean) → [FamilyOfTwoForms/GenericPointData](../FamilyOfTwoForms/GenericPointData.lean) |
 | KummerPairing | 1 | [ThetaDivisorClass/ReductionToDegree](ReductionToDegree.lean) → [KummerPairing/KummerValueFixed](../KummerPairing/KummerValueFixed.lean) |
 | ThetaPullback | 1 | [ThetaDivisorClass/LeadingCoefficient](LeadingCoefficient.lean) → [ThetaPullback/EqualConstantTerms](../ThetaPullback/EqualConstantTerms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

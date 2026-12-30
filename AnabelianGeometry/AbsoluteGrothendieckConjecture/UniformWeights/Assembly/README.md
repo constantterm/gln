@@ -16,17 +16,51 @@ One exit from this directory is [Instances](Instances.lean), imported by [Absolu
 
 [Assembly/Instances](Instances.lean) → [UniformWeights/MarkedGroups](../MarkedGroups.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Instances.lean](Instances.lean#L29) at line 29
+## Statement of `IffP_of_CapP`
 
-~~~lean
-theorem as_instf {J : ActionCondition₂ p} (h : ConditionImplies p (cM p) J) (hI : SmoothCurveNoNode.ExistsCurveGroupInstance p) : ExistsInstanceOfLocalHypotheses p J := by
-~~~
+In this directory, [Assembly.Equivalences](Equivalences.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Equivalences.lean](Equivalences.lean#L40) at line 40
+- $( \mathsf{hC} : \mathbf{N1} \thinspace p \thinspace ( \mathsf{cM} \thinspace p ) )$
 
-~~~lean
-theorem IffP_of_CapP (hC : CappingForCondition p (cM p)) : LocalTheoremEquivalence₂ p (cM p) :=
-~~~
+Here $\mathbf{N1}$ denotes `CappingForCondition`, $\mathbf{N2}$ denotes `LocalTheoremEquivalence`.
+
+The conclusion is
+
+$$
+\mathbf{N2}_{2} \thinspace p \thinspace ( \mathsf{cM} \thinspace p )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IffP_of_CapP
+    (hC : CappingForCondition p (cM p)) :
+    LocalTheoremEquivalence₂ p (cM p)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CocycleTwist"]
+    m1["Equivalences"]
+    m2["Main"]
+    m3["CuspEquivalences"]
+    m4["Instances"]
+    m5["TensorInductionCapping"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Assembly.CocycleTwist](CocycleTwist.lean) · [Assembly.Equivalences](Equivalences.lean) · [ProPIsomorphisms.Main](../../ProPIsomorphisms/Main.lean) · [UniformWeights.CuspEquivalences](../CuspEquivalences.lean) · [Assembly.Instances](Instances.lean) · [UniformWeights.TensorInductionCapping](../TensorInductionCapping.lean)
 
 ## Files here
 
@@ -60,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MarkedGroups.lean | 1 | [Assembly/Instances](Instances.lean) → [UniformWeights/MarkedGroups](../MarkedGroups.lean) |
 | TensorInductionCapping.lean | 1 | [Assembly/Equivalences](Equivalences.lean) → [UniformWeights/TensorInductionCapping](../TensorInductionCapping.lean) |
 | TwistedJets | 1 | [Assembly/CocycleTwist](CocycleTwist.lean) → [TwistedJets/MarkedGroups](../TwistedJets/MarkedGroups.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

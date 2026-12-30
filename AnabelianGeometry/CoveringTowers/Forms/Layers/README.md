@@ -16,17 +16,50 @@ One exit from this directory is [Quotient](Quotient.lean), imported by [Covering
 
 [Layers/Quotient](Quotient.lean) → [Example/Assembly](../../Example/Assembly.lean) → [Example/Conclusion](../../Example/Conclusion.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Quotient.lean](Quotient.lean#L118) at line 118
+## Statement of `exists_level_geom_eq`
 
-~~~lean
-theorem layer_of_quotient (h : Y.HasType g 0) {Φ : GaloisAction K p g} (hΦ : Φ.IsQuotient Y)
-~~~
+In this directory, [Layers.Weil](Weil.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L29) at line 29
+- $\lbrace N : \mathsf{Subgroup} \thinspace \Phi . \mathsf{group} \rbrace$
 
-~~~lean
-theorem curveStep (law : AnabelianReciprocityLaw.ReciprocityLaw) (hR : ReciprocityStep K p) (hg : 2 ≤ g) :
-~~~
+- $( \mathsf{hN} : \mathsf{IsOpenIn} \thinspace N \thinspace \Phi . \mathsf{kernel} )$
+
+The conclusion is
+
+$$
+\exists Y : \Phi . \mathsf{toLaw} . \mathsf{Level} , Y . \mathsf{geom} = N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_level_geom_eq
+    {N : Subgroup Φ.group}
+    (hN : IsOpenIn N Φ.kernel) :
+    ∃ Y : Φ.toLaw.Level, Y.geom = N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Homology"]
+    m1["Weil"]
+    m2["Abelian"]
+    m3["Families"]
+    m4["Quotient"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Layers.Homology](Homology.lean) · [Layers.Weil](Weil.lean) · [GaloisRepresentations.Abelian](../../../ReciprocityLaw/GaloisRepresentations/Abelian.lean) · [Forms.Families](../Families.lean) · [Layers.Quotient](Quotient.lean)
 
 ## Files here
 
@@ -62,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProPReciprocityLaw | 2 | [Layers/Quotient](Quotient.lean) → [Towers/Layers](../../../ProPReciprocityLaw/Eigenforms/Towers/Layers.lean) |
 | Exact | 1 | [Layers/Frobenius](Frobenius.lean) → [Forms/Weights](../../Exact/Forms/Weights.lean) |
 | Main.lean | 1 | [Layers/Main](Main.lean) → [Forms/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Digits](Digits.lean), imported by [FundamentalG
 
 [RamifiedWittVectors/Digits](Digits.lean) → [TowerActions/Core](../../FundamentalGroups/TowerActions/Core.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Digits.lean](Digits.lean#L11) at line 11
+## Statement of `reduction_uniformizer`
 
-~~~lean
-def Eis : Prop := E.Monic ∧ 1 ≤ E.natDegree ∧ E.IsEisensteinAt (Ideal.span {(p : ℤ)})
-~~~
+In this directory, [RamifiedWittVectors.Reduction](Reduction.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Structure.lean](Structure.lean#L112) at line 112
+- $( \mathsf{hE} : \mathsf{Eis} \thinspace p \thinspace E )$
 
-~~~lean
-theorem W1_holds : W1 := by
-~~~
+The conclusion is
+
+$$
+\mathsf{red} \thinspace p \thinspace E \thinspace k \thinspace \mathsf{hE} \thinspace ( \mathsf{pw} \thinspace p \thinspace E \thinspace k ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem reduction_uniformizer
+    (hE : Eis p E) :
+    red p E k hE (pw p E k) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Digits"]
+    m1["Reduction"]
+    m2["EisensteinUnit"]
+    m3["Structure"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RamifiedWittVectors.Digits](Digits.lean) · [RamifiedWittVectors.Reduction](Reduction.lean) · [RamifiedWittVectors.EisensteinUnit](EisensteinUnit.lean) · [RamifiedWittVectors.Structure](Structure.lean)
 
 ## Files here
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Valuations | 2 | [RamifiedWittVectors/Digits](Digits.lean) → [OrderBounds/PBasisExpansion](../../Valuations/OrderBounds/PBasisExpansion.lean) |
 | FundamentalGroups | 1 | [RamifiedWittVectors/Digits](Digits.lean) → [TowerActions/Core](../../FundamentalGroups/TowerActions/Core.lean) |
 | TraceFormula | 1 | [RamifiedWittVectors/Digits](Digits.lean) → [Regulators/Statement](../../TraceFormula/Regulators/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

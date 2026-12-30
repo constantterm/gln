@@ -16,17 +16,50 @@ One exit from this directory is [ExpansionTail](ExpansionTail.lean), imported by
 
 [GeometricSide/ExpansionTail](ExpansionTail.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ExpansionTail.lean](ExpansionTail.lean#L12) at line 12
+## Statement of `T_one`
 
-~~~lean
-theorem tail10 (hLB0 : LiftB) (hSI0 : LiftIntegralIndepOfPlaces) (hT : Tree) (hN : ArtinGalois.BaseChangeIntermediate.NearPar) (hTr : TrMeas) (hF : ArtinGalois.BaseChangeLemmaOfInputs.FormOps) (hXM : Is…
-~~~
+In this directory, [GeometricSide.TotalMassBound](TotalMassBound.lean#L15) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Systems.lean](Systems.lean#L28) at line 28
+- $( \mathsf{Tw} : \mathsf{Tower2} \thinspace k )$
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.L12.geometric_side_systems_holds : ArtinGalois.AutomorphicHeckeAnalysis.L12.GeometricSideOfMomentBounds₂ := by
-~~~
+- $( e : \mathbb{N} )$
+
+The conclusion is
+
+$$
+1 \le \mathsf{Tw} . T \thinspace e
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma T_one
+    (Tw : Tower2 k)
+    (e : ℕ) :
+    1 ≤ Tw.T e
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ComplexDensityUnique"]
+    m1["TotalMassBound"]
+    m2["MemLp"]
+    m3["DirichletPolynomialTerms"]
+    m4["MonomialSplitting"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[GeometricSide.ComplexDensityUnique](ComplexDensityUnique.lean) · [GeometricSide.TotalMassBound](TotalMassBound.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [Moments.DirichletPolynomialTerms](../../LFunctions/Moments/DirichletPolynomialTerms.lean) · [GeometricSide.MonomialSplitting](MonomialSplitting.lean)
 
 ## Files here
 
@@ -67,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 2 | [GeometricSide/ExpansionTail](ExpansionTail.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [ArthurParameters
 
 [RoundBall/Main](Main.lean) → [HermitianCurveAlgebras/Main](../Main.lean) → … 4 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `exists_section`
 
-~~~lean
-theorem claim (k : Type) [Field k] [IsAlgClosed k] (p : ℕ) [Fact p.Prime] [CharP k p] (e κ : ℕ) (h : 3 ≤ p ^ e) : Claim k p (p ^ e) κ := by
-~~~
+In this directory, [RoundBall.ComponentIntersection](ComponentIntersection.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L22) at line 22
+- $( g : L . \mathsf{Gen} )$
 
-~~~lean
-structure Curve (p q κ m : ℕ) where
-~~~
+The conclusion is
+
+$$
+\exists z \in L . \Gamma , s . \varepsilon \cdot z \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_section
+    (g : L.Gen) :
+    ∃ z ∈ L.Γ, s.ε * z ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ComponentIdeal"]
+    m1["ComponentIntersection"]
+    m2["PartialFrobenius"]
+    m3["ProductModel"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[RoundBall.ComponentIdeal](ComponentIdeal.lean) · [RoundBall.ComponentIntersection](ComponentIntersection.lean) · [RoundBall.PartialFrobenius](PartialFrobenius.lean) · [RoundBall.ProductModel](ProductModel.lean)
 
 ## Subdirectories
 
@@ -80,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 1 | [RoundBall/Main](Main.lean) → [HermitianCurveAlgebras/Main](../Main.lean) |
 | Segre | 1 | [RoundBall/Defs](Defs.lean) → [Segre/HermitianCurve](../Segre/HermitianCurve.lean) |
 | Surface | 1 | [RoundBall/Defs](Defs.lean) → [Surface/MapsToHermitianCurve](../Surface/MapsToHermitianCurve.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

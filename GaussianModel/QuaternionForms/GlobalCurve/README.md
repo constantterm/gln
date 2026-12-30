@@ -16,17 +16,49 @@ One exit from this directory is [GaloisCovers/InfiniteProducts](GaloisCovers/Inf
 
 [GaloisCovers/InfiniteProducts](GaloisCovers/InfiniteProducts.lean) → [Pascal/Field](../../Varieties/Pascal/Field.lean) → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [GaloisCovers/InfiniteProducts.lean](GaloisCovers/InfiniteProducts.lean#L33) at line 33
+## Statement of `mem_periods`
 
-~~~lean
-theorem exchanges_constants (Λ : Lin) [World Λ] [HasCopies Λ] : Exchanges (constants Λ) .univ := by
-~~~
+In this directory, [GlobalCurve.TranslationsAndPeriods](TranslationsAndPeriods.lean#L76) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaloisCovers/Defs.lean](GaloisCovers/Defs.lean#L9) at line 9
+- $\lbrace z : \mathsf{Special} \thinspace L \thinspace E \rbrace$
 
-~~~lean
-structure OpsIn.Presents (φ : OpsIn L Λ) (F : SubField Λ) : Prop where
-~~~
+The conclusion is
+
+$$
+\sigma \in \alpha . \mathsf{periods} \thinspace z \leftrightarrow \forall a , z \thinspace ( \alpha \thinspace \sigma \thinspace a ) = z \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_periods
+    {z : Special L E} :
+    σ ∈ α.periods z ↔ ∀ a, z (α σ a) = z a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HaarVolume"]
+    m1["TranslationsAndPeriods"]
+    m2["Group.Defs"]
+    m3["Specialisation.Defs"]
+    m4["GaloisCovers.Defs"]
+    m5["GlobalCurve.Defs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Flow.HaarVolume](../../Foundations/Flow/HaarVolume.lean) · [GlobalCurve.TranslationsAndPeriods](TranslationsAndPeriods.lean) · [Group.Defs](../Disc/Group/Defs.lean) · [Specialisation.Defs](../Specialisation/Defs.lean) · [GaloisCovers.Defs](GaloisCovers/Defs.lean) · [GlobalCurve.Defs](Defs.lean)
 
 ## Subdirectories
 
@@ -71,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllRanks | 2 | [Basic/Corank](Basic/Corank.lean) → [Variety/StructureModule](../../AllRanks/Variety/StructureModule.lean) |
 | Varieties | 2 | [GaloisCovers/InfiniteProducts](GaloisCovers/InfiniteProducts.lean) → [Pascal/Field](../../Varieties/Pascal/Field.lean) |
 | Arakelov | 1 | [Basic/Corank](Basic/Corank.lean) → [CycleModels/SheafRanks](../../Arakelov/Currents/CycleModels/SheafRanks.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

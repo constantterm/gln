@@ -16,17 +16,49 @@ One exit from this directory is [SpacesOfReadings](SpacesOfReadings.lean), impor
 
 [PrimesAndReadings/SpacesOfReadings](SpacesOfReadings.lean) → [Average/Flags](../Average/Flags.lean) → … 5 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SpacesOfReadings.lean](SpacesOfReadings.lean#L134) at line 134
+## Statement of `flag_eq_map`
 
-~~~lean
-theorem flag_eq_map (y : S.Flag Ω) : f.flag y = GaussianFoundations.Flag.map y f.subFlagMap₂ := FiniteCoverTheory.Flags.flagImage_eq_map y f.subFlagMap₂
-~~~
+In this directory, [PrimesAndReadings.SpacesOfReadings](SpacesOfReadings.lean#L134) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L11) at line 11
+- $( y : S . \mathsf{Flag} \thinspace \Omega )$
 
-~~~lean
-structure Preworld extends System where
-~~~
+Here $\mathbf{N1}$ denotes `GaussianFoundations`.
+
+The conclusion is
+
+$$
+f . \mathsf{flag} \thinspace y = \mathbf{N1} . \mathsf{Flag} . \mathsf{map} \thinspace y \thinspace f . \mathsf{subFlagMap}_{2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem flag_eq_map
+    (y : S.Flag Ω) :
+    f.flag y = GaussianFoundations.Flag.map y f.subFlagMap₂
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AbelianVarieties.Flags"]
+    m1["SpacesOfReadings"]
+    m2["PrimesAndReadings.Defs"]
+    m3["Average.Flags"]
+    m4["Average.Defs"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[AbelianVarieties.Flags](../../Flags.lean) · [PrimesAndReadings.SpacesOfReadings](SpacesOfReadings.lean) · [PrimesAndReadings.Defs](Defs.lean) · [Average.Flags](../Average/Flags.lean) · [Average.Defs](../../Model/Average/Defs.lean)
 
 ## Files here
 
@@ -57,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Theta | 2 | [PrimesAndReadings/AlgebraicPrimes](AlgebraicPrimes.lean) → [Theta/AbelianFamily](../Theta/AbelianFamily.lean) |
 | Average | 1 | [PrimesAndReadings/SpacesOfReadings](SpacesOfReadings.lean) → [Average/Flags](../Average/Flags.lean) |
 | Basic | 1 | [PrimesAndReadings/Defs](Defs.lean) → [Basic/AnchoredPlaces](../Basic/AnchoredPlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

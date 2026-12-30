@@ -16,17 +16,50 @@ One exit from this directory is [Descent](Descent.lean), imported by [AbsoluteGr
 
 [Assembly/Descent](Descent.lean) → [ProPIsomorphisms/Deductions](../Deductions.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Descent.lean](Descent.lean#L11) at line 11
+## Statement of `mem_cyc_iff_coe_of_compactSpace_atEveryPrime`
 
-~~~lean
-theorem descentTheorem_of_groupIsoFromFieldIso_atEveryPrime (h : InAtEveryPrime p) (hP : Plc_Cut p) (hQ : CuspSectionOpenSubgroupAtEveryPrime p) (hI : GroupIsoFromFieldIsoAtEveryPrime p) : DescentTheore…
-~~~
+In this directory, [Assembly.Conjugation](Conjugation.lean#L65) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Isomorphism.lean](Isomorphism.lean#L18) at line 18
+- $[ \mathsf{CompactSpace} \thinspace V ]$
 
-~~~lean
-theorem cusp_generator_ne_one_atEveryPrime (h : InAtEveryPrime p) (hZ : Zen_Cut_atEveryPrime p) (hQ : CuspSectionOpenSubgroupAtEveryPrime p) (hp : 2 ≤ p) (hX : IsCurveW p ρ1 x g M b S π a ε)
-~~~
+- $( w \thinspace v : V )$
+
+The conclusion is
+
+$$
+v \in \mathsf{Cyc} \thinspace w \leftrightarrow ( v : X . F ) \in \mathsf{Cyc} \thinspace ( w : X . F )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_cyc_iff_coe_of_compactSpace_atEveryPrime
+    [CompactSpace V]
+    (w v : V) :
+    v ∈ Cyc w ↔ (v : X.F) ∈ Cyc (w : X.F)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>ProPIsomorphisms.Assembly.Conjugation"]
+    m2["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.ProPIsomorphisms.Assembly.Conjugation"]
+    m3["OneCuspLocal"]
+    m4["OneCuspTowerComparison"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[ProPIsomorphisms.IntermediateStatements](../IntermediateStatements.lean) · [Assembly.Conjugation](Conjugation.lean) · [Assembly.Conjugation](../../../../AbsoluteGrothendieckConjecture/ProPIsomorphisms/Assembly/Conjugation.lean) · [Assembly.OneCuspLocal](OneCuspLocal.lean) · [Assembly.OneCuspTowerComparison](OneCuspTowerComparison.lean)
 
 ## Files here
 
@@ -66,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CurveTower | 1 | [Assembly/TowerComparison](TowerComparison.lean) → [CurveTower/TowerFromActions](../CurveTower/TowerFromActions.lean) |
 | NonsplitLocalTheorem | 1 | [Assembly/Isomorphism](Isomorphism.lean) → [Descent/Main](../../NonsplitLocalTheorem/Descent/Main.lean) |
 | SmoothCurveNoNode | 1 | [Assembly/GeometricIsomorphism](GeometricIsomorphism.lean) → [Assembly/Main](../../SmoothCurveNoNode/Assembly/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

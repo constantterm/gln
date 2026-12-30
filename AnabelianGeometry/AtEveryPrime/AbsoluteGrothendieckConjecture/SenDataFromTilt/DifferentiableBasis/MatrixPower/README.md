@@ -16,17 +16,48 @@ One exit from this directory is [UnitLogarithm](UnitLogarithm.lean), imported by
 
 [MatrixPower/UnitLogarithm](UnitLogarithm.lean) → [TwistedCohomology/TwistedOperator](../../../GaussFieldsAbelConverse/TwistedCohomology/TwistedOperator.lean) → … 7 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [UnitLogarithm.lean](UnitLogarithm.lean#L22) at line 22
+## Statement of `padicIntPowLogProps_holds_atEveryPrime`
 
-~~~lean
-theorem padicIntPowLogProps_holds_atEveryPrime : padicIntPowLogPropsAtEveryPrime p := by
-~~~
+In this directory, [MatrixPower.UnitLogarithm](UnitLogarithm.lean#L22) gives the following theorem. Section variables and instances remain in scope.
 
-From [ScalarDerivative.lean](ScalarDerivative.lean#L10) at line 10
+Here $\mathbf{N1}$ denotes `padicIntPowLogPropsAtEveryPrime`.
 
-~~~lean
-theorem exists_padicPow_diff_quotient_limit_atEveryPrime (hp3 : 2 ≤ p) (u : ℤ_[p]) (L : ℕ) (hL : 2 ≤ L)
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem padicIntPowLogProps_holds_atEveryPrime :
+    padicIntPowLogPropsAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.SenData<br/>FromTilt.DifferentiableBasis.MatrixPower.UnitLogarithm"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.SenData<br/>FromTilt.DifferentiableBasis.MatrixPower.UnitLogarithm"]
+    m3["DensePowers"]
+    m4["ScalarDerivative"]
+    m5["TwistedOperator"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[MatrixPower.Statement](Statement.lean) · [MatrixPower.UnitLogarithm](UnitLogarithm.lean) · [MatrixPower.UnitLogarithm](../../../../../AbsoluteGrothendieckConjecture/SenDataFromTilt/DifferentiableBasis/MatrixPower/UnitLogarithm.lean) · [GammaModules.DensePowers](../../../SenOperatorRankOne/GammaModules/DensePowers.lean) · [MatrixPower.ScalarDerivative](ScalarDerivative.lean) · [TwistedCohomology.TwistedOperator](../../../GaussFieldsAbelConverse/TwistedCohomology/TwistedOperator.lean)
 
 ## Files here
 
@@ -56,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Frame | 1 | [MatrixPower/ScalarDerivative](ScalarDerivative.lean) → [Frame/DerivativeExtension](../Frame/DerivativeExtension.lean) |
 | GaussFieldsAbelConverse | 1 | [MatrixPower/UnitLogarithm](UnitLogarithm.lean) → [TwistedCohomology/TwistedOperator](../../../GaussFieldsAbelConverse/TwistedCohomology/TwistedOperator.lean) |
 | SingleWeightOne | 1 | [MatrixPower/ScalarDerivative](ScalarDerivative.lean) → [TateBound/FrameExtension](../../../SingleWeightOne/TateBound/FrameExtension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

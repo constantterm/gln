@@ -16,17 +16,44 @@ One exit from this directory is [Ultralimits](Ultralimits.lean), imported by [Ga
 
 [Ultrapatching/Ultralimits](Ultralimits.lean) → [LiftingRings/SteinbergLocus](../../GaloisRepresentations/LiftingRings/SteinbergLocus.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Ultralimits.lean](Ultralimits.lean#L1240) at line 1240
+## Statement of `cIdeal_le_a`
 
-~~~lean
-theorem endData_nonempty {O : Type u} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
-~~~
+In this directory, [Ultrapatching.Ultralimits](Ultralimits.lean#L665) gives the following theorem. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L20) at line 20
+The conclusion is
 
-~~~lean
-structure Level (l b q g s j : ℕ) where
-~~~
+$$
+\mathsf{cIdeal} \thinspace O \thinspace b \thinspace q \thinspace l \thinspace j \le \mathsf{aIdeal} \thinspace O \thinspace b \thinspace q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cIdeal_le_a :
+    cIdeal O b q l j ≤ aIdeal O b q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Ultralimits"]
+    m2["SteinbergLocus"]
+    m3["Defs"]
+    m4["ReducedHypotheses"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Ultrapatching.Statement](Statement.lean) · [Ultrapatching.Ultralimits](Ultralimits.lean) · [LiftingRings.SteinbergLocus](../../GaloisRepresentations/LiftingRings/SteinbergLocus.lean) · [PatchingAlgebra.Defs](../PatchingAlgebra/Defs.lean) · [SymplecticTransfer.ReducedHypotheses](../../Assembly/SymplecticTransfer/ReducedHypotheses.lean)
 
 ## Files here
 
@@ -48,5 +75,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 2 | [Ultrapatching/Ultralimits](Ultralimits.lean) → [LiftingRings/SteinbergLocus](../../GaloisRepresentations/LiftingRings/SteinbergLocus.lean) |
 | PatchingAlgebra | 2 | [Ultrapatching/Ultralimits](Ultralimits.lean) → [PatchingAlgebra/Defs](../PatchingAlgebra/Defs.lean) |
 | Assembly | 1 | [Ultrapatching/Ultralimits](Ultralimits.lean) → [SymplecticTransfer/ReducedHypotheses](../../Assembly/SymplecticTransfer/ReducedHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,56 @@ One exit from this directory is [Roots](Roots.lean), imported by [GaloisRepresen
 
 [LocalSystems/Roots](Roots.lean) → [Weights/LocalFactorRoots](../../GaloisRepresentations/Weights/LocalFactorRoots.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Roots.lean](Roots.lean#L5) at line 5
+## Statement of `big`
 
-~~~lean
-theorem localSystem_roots_holds : Rts := by
-~~~
+In this directory, [LocalSystems.Minimal](Minimal.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Induction.lean](Induction.lean#L95) at line 95
+- $\lbrace q \thinspace \delta : \mathbb{R} \rbrace$
 
-~~~lean
-theorem PadicSections.G.FunctionFieldLanglands.xInd_holds : PadicSections.G.FunctionFieldLanglands.ConjugateInductionRestriction := fun _ _ _ _ _ _ _ _ _ h hl R =>
-~~~
+- $( \mathsf{hq} : 1 \lt q )$
+
+- $( h \delta : 0 \lt \delta )$
+
+- $( c : \mathbb{R} )$
+
+The conclusion is
+
+$$
+\exists n_{0} , \forall n , n_{0} \le n \to c \cdot ( q^{n} )^{( 1 / 2 : \mathbb{R} )} \lt \delta \cdot ( q^{n} )^{1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem big
+    {q δ : ℝ}
+    (hq : 1 < q)
+    (hδ : 0 < δ)
+    (c : ℝ) :
+    ∃ n₀, ∀ n, n₀ ≤ n → c * (q ^ n) ^ (1 / 2 : ℝ) < δ * (q ^ n) ^ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SimpleSystemsOnChart"]
+    m1["Minimal"]
+    m2["Part06"]
+    m3["Part05"]
+    m4["ConjugateConstituents"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[LocalSystems.SimpleSystemsOnChart](SimpleSystemsOnChart.lean) · [LocalSystems.Minimal](Minimal.lean) · [UnramifiedCorrespondence.Part06](../../Assembly/UnramifiedCorrespondence/Part06.lean) · [UnramifiedCorrespondence.Part05](../../Assembly/UnramifiedCorrespondence/Part05.lean) · [CuspidalMatching.ConjugateConstituents](../../AutomorphicForms/CuspidalMatching/ConjugateConstituents.lean)
 
 ## Files here
 
@@ -67,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 2 | [LocalSystems/Induction](Induction.lean) → [CuspidalMatching/ConjugateConstituents](../../AutomorphicForms/CuspidalMatching/ConjugateConstituents.lean) |
 | ArtinSchreierTwist | 1 | [LocalSystems/Roots](Roots.lean) → [ArtinSchreierTwist/EigenvalueDuality](../ArtinSchreierTwist/EigenvalueDuality.lean) |
 | FieldTheory | 1 | [LocalSystems/Restriction](Restriction.lean) → [Fibration/AlgebraicClosureGenerators](../../FieldTheory/Fibration/AlgebraicClosureGenerators.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

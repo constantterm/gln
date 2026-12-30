@@ -16,17 +16,47 @@ One exit from this directory is [OddSubmodule](OddSubmodule.lean), imported by [
 
 [Functor/OddSubmodule](OddSubmodule.lean) → [PiecesTheorem/SmallRelations](../../SmallRelations.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [OddSubmodule.lean](OddSubmodule.lean#L191) at line 191
+## Statement of `unit`
 
-~~~lean
-theorem isLift (swaps : HasExchanges B) {e : ∀ m, Op (c'.Λ m).L} (o : ∀ m, Lies (range odd) (e m))
-~~~
+In this directory, [Functor.FiniteTestLift](FiniteTestLift.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LargestSubmodule.lean](LargestSubmodule.lean#L87) at line 87
+- $( Z )$
 
-~~~lean
-theorem exists_terms [Algebra ℚ (Op (c.Λ m).L)] {S : Type} [Ring S] [Algebra ℚ S] [RamanujanBound.BigLength S] {V : Grand.Lift.Carrier _ S} {T : Op (c.Λ m).L →+* L} (N : Kernels (τ.measure.via V) T)
-~~~
+The conclusion is
+
+$$
+\forall c \in k . \mathsf{support} . \mathsf{charts} , c . u \in ( \mathsf{kind} \thinspace X . \mathsf{self} \thinspace z \thinspace Z ) . \mathsf{unit}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unit
+    (Z) :
+    ∀ c ∈ k.support.charts, c.u ∈ (kind X.self z Z).unit
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TermOfCell"]
+    m1["FiniteTestLift"]
+    m2["ApproximateIsomorphism"]
+    m3["MatrixModuleLift"]
+    m4["LargestSubmodule"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Functor.TermOfCell](TermOfCell.lean) · [Functor.FiniteTestLift](FiniteTestLift.lean) · [Functor.ApproximateIsomorphism](ApproximateIsomorphism.lean) · [Rounding.MatrixModuleLift](../Rounding/MatrixModuleLift.lean) · [Functor.LargestSubmodule](LargestSubmodule.lean)
 
 ## Files here
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FirstTest | 1 | [Functor/Defs](Defs.lean) → [FirstTest/ModuleApproximation](../FirstTest/ModuleApproximation.lean) |
 | Matrices | 1 | [Functor/Basic](Basic.lean) → [Matrices/MatrixPencils](../Matrices/MatrixPencils.lean) |
 | Quotients | 1 | [Functor/NestedLifts](NestedLifts.lean) → [Quotients/ConvexRows](../Quotients/ConvexRows.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

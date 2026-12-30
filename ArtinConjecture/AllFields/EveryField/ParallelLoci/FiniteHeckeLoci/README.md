@@ -16,17 +16,47 @@ One exit from this directory is [HeckeRingFiniteness](HeckeRingFiniteness.lean),
 
 [FiniteHeckeLoci/HeckeRingFiniteness](HeckeRingFiniteness.lean) → [Propagation/Simple](../../MainConjecture/Propagation/Simple.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [HeckeRingFiniteness.lean](HeckeRingFiniteness.lean#L116) at line 116
+## Statement of `η_fibre`
 
-~~~lean
-theorem mult_le [IsNoetherianRing (𝕋 (OO W) F n ⧸ RingHom.ker g)] [CommRing Λ'] [IsCNL Λ'] [IsDomain Λ'] [Algebra ℤ_[p] Λ'] (g' : 𝕋 (OO W) F n →+* Λ') [IsLocalHom g']
-~~~
+In this directory, [FiniteHeckeLoci.FlaggedFamilies](FlaggedFamilies.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FlaggedFamilies.lean](FlaggedFamilies.lean#L64) at line 64
+- $( k \thinspace v \thinspace i )$
 
-~~~lean
-theorem multiplicitySumUpperBound_of_full [IsDomain R] [Algebra (OO W) R] [Algebra ℤ_[p] R] (zp : ∀ a, algebraMap ℤ_[p] R a = algebraMap _ R (padicIntHom p (OO W) a)) (dp : S.IsDeep)
-~~~
+The conclusion is
+
+$$
+( \mathsf{uT} \thinspace W \thinspace D . K \thinspace n ) . \eta \thinspace v \thinspace i \in \mathsf{ParallelLoci} . \mathsf{fibre} \thinspace W \thinspace n \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem η_fibre
+    (k v i) :
+    (uT W D.K n).η v i ∈ ParallelLoci.fibre W n k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HeckeRingFiniteness"]
+    m1["FlaggedFamilies"]
+    m2["SpacedWeights"]
+    m3["Scalar"]
+    m4["FiniteHeckeLoci"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FiniteHeckeLoci.HeckeRingFiniteness](HeckeRingFiniteness.lean) · [FiniteHeckeLoci.FlaggedFamilies](FlaggedFamilies.lean) · [FiniteHeckeLoci.SpacedWeights](SpacedWeights.lean) · [PatchedComplexes.Scalar](../../PatchedComplexes/Scalar.lean) · [ParallelLoci.FiniteHeckeLoci](../FiniteHeckeLoci.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BlockStep | 1 | [FiniteHeckeLoci/FiniteSubalgebras](FiniteSubalgebras.lean) → [SimpleZeros/NormVanishing](../../BlockStep/SimpleZeros/NormVanishing.lean) |
 | Compressions | 1 | [FiniteHeckeLoci/FiniteSubalgebras](FiniteSubalgebras.lean) → [RigidFaces/TruncationCharacterRing](../../Compressions/LinkedModules/RigidFaces/TruncationCharacterRing.lean) |
 | FiniteHeckeLoci.lean | 1 | [FiniteHeckeLoci/FlaggedFamilies](FlaggedFamilies.lean) → [ParallelLoci/FiniteHeckeLoci](../FiniteHeckeLoci.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

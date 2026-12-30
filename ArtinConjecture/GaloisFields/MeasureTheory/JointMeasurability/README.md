@@ -16,17 +16,64 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [JointMeasurability/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L5) at line 5
+## Statement of `exists_admissible_measureDatum`
 
-~~~lean
-theorem ArtinGalois.BaseChangeLemmaOfInputs.generalisedEigenfunctionClaim_holds : ArtinGalois.BaseChangeLemmaOfInputs.GeneralisedEigenfunctionClaim := by
-~~~
+In this directory, [JointMeasurability.BoundedIntegrable](BoundedIntegrable.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BoundedIntegrable.lean](BoundedIntegrable.lean#L40) at line 40
+- $( \mathsf{hCS} : \mathsf{ArtinGalois} . \mathbf{N1} . \mathsf{ConjStd} )$
 
-~~~lean
-theorem integrableOn_of_continuous_bounded {k : Fld} [NumberField k] {N : ℕ} {φ : RamanujanSelberg.G k N → ℂ} (hc : Continuous φ) (hb : ∃ C, ∀ x, ‖φ x‖ ≤ C)
-~~~
+- $\lbrace k : \mathsf{Fld} \rbrace$
+
+- $[ \mathsf{NumberField} \thinspace k ]$
+
+- $[ \mathsf{IsCMField} \thinspace k ]$
+
+- $( g : \mathsf{GlobalChoices} \thinspace k )$
+
+- $( N : \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `BaseChangeLemmaOfInputs`, $\mathbf{N2}$ denotes `UnfoldingMeasureData`, $\mathbf{N3}$ denotes `IsAdmissibleMeasureData`.
+
+The conclusion is
+
+$$
+\exists d : \mathbf{N2} \thinspace g \thinspace N , d . \mathbf{N3}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_admissible_measureDatum
+    (hCS : ArtinGalois.BaseChangeLemmaOfInputs.ConjStd)
+    {k : Fld}
+    [NumberField k]
+    [IsCMField k]
+    (g : GlobalChoices k)
+    (N : ℕ) :
+    ∃ d : UnfoldingMeasureData g N, d.IsAdmissibleMeasureData
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FixedPointIsomorphism"]
+    m1["BoundedIntegrable"]
+    m2["Assembly"]
+    m3["NonvanishingFiniteVolume"]
+    m4["NonzeroPeriod"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Conjugation.FixedPointIsomorphism](../../Adeles/Conjugation/FixedPointIsomorphism.lean) · [JointMeasurability.BoundedIntegrable](BoundedIntegrable.lean) · [KernelUnfolding.Assembly](../../TraceFormula/KernelUnfolding/Assembly.lean) · [Periods.NonvanishingFiniteVolume](../../Statements/Periods/NonvanishingFiniteVolume.lean) · [Unramified.NonzeroPeriod](../../../SolubleLayers/AutomorphicForms/RankinSelberg/Unramified/NonzeroPeriod.lean)
 
 ## Files here
 
@@ -55,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 2 | [JointMeasurability/BoundedIntegrable](BoundedIntegrable.lean) → [Unramified/NonzeroPeriod](../../../SolubleLayers/AutomorphicForms/RankinSelberg/Unramified/NonzeroPeriod.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

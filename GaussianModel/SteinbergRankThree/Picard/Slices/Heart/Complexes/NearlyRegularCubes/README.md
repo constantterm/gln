@@ -16,17 +16,51 @@ One exit from this directory is [EulerSequence](EulerSequence.lean), imported by
 
 [NearlyRegularCubes/EulerSequence](EulerSequence.lean) → [Complexes/NearlyRegularCubes](../NearlyRegularCubes.lean) → … 16 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [EulerSequence.lean](EulerSequence.lean#L60) at line 60
+## Statement of `gap_eq_zero`
 
-~~~lean
-theorem sum_gap_le (g : P ⟶ single.obj M) (_ : QuasiIso ((piece a).map g)) (_ : QuasiIso ((piece b).map g)) (s : Finset ℤ) {η : ℝ}
-~~~
+In this directory, [NearlyRegularCubes.CohomologyRanks](CohomologyRanks.lean#L79) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CohomologyRanks.lean](CohomologyRanks.lean#L88) at line 88
+- $\lbrace a : \iota \to \mathbb{N} \rbrace$
 
-~~~lean
-theorem exists_cut (m : ℤ) (E : Cls (Der ι 𝒜)) : ∃ A Q, Tri A E Q ∧ ∀ c n, (m < n → (betti c).r n A = 0) ∧ (n ≤ m → (betti c).r n Q = 0) := by
-~~~
+- $( h : \mathsf{QuasiIso} \thinspace ( ( \mathsf{piece} \thinspace a ) . \mathsf{map} \thinspace g ) )$
+
+- $( n : \mathbb{Z} )$
+
+The conclusion is
+
+$$
+\mathsf{gap} \thinspace g \thinspace a \thinspace n = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gap_eq_zero
+    {a : ι → ℕ}
+    (h : QuasiIso ((piece a).map g))
+    (n : ℤ) :
+    gap g a n = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["CohomologyRanks"]
+    m2["UnboundedComplexes"]
+    m3["EulerSequence"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Complexes.Basic](../Basic.lean) · [NearlyRegularCubes.CohomologyRanks](CohomologyRanks.lean) · [Complexes.UnboundedComplexes](../UnboundedComplexes.lean) · [NearlyRegularCubes.EulerSequence](EulerSequence.lean)
 
 ## Files here
 
@@ -54,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | NearlyRegularCubes.lean | 1 | [NearlyRegularCubes/EulerSequence](EulerSequence.lean) → [Complexes/NearlyRegularCubes](../NearlyRegularCubes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

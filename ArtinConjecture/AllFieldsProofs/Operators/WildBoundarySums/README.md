@@ -16,17 +16,45 @@ One exit from this directory is [Basic](Basic.lean), imported by [EveryField/Ope
 
 [WildBoundarySums/Basic](Basic.lean) → [Operators/SemilocalMeasure](../../../AllFields/EveryField/Operators/SemilocalMeasure.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConstantTermRowLemmas.lean](ConstantTermRowLemmas.lean#L258) at line 258
+## Statement of `levi_val`
 
-~~~lean
-theorem boundary_map_toQuadraticIntegers [Algebra ℤ_[p] A] (c : ℤ_[p]) :
-~~~
+In this directory, [WildBoundarySums.ConstantTermRowLemmas](ConstantTermRowLemmas.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AllWildPlaces.lean](AllWildPlaces.lean#L229) at line 229
+- $( l : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace a ) \thinspace K \times \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace b ) \thinspace K )$
 
-~~~lean
-theorem constantTerm_formalSum_of_contraction (hc : Contracts F s a b Λ 𝔟 χ) {D : Dual F (a + b)} {D'} (h : Const s D D') {f : ∀ v, GL (Fin (a + b)) (𝒦 v) → A} (hf : ∀ v, ArtinSoluble.L.Loc.IsCc (f v))
-~~~
+The conclusion is
+
+$$
+( \mathsf{levi} \thinspace l ) . \mathsf{val} = \mathsf{tri} \thinspace ( l . 1 . \mathsf{val} , l . 2 . \mathsf{val} ) \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem levi_val
+    (l : GL (Fin a) K × GL (Fin b) K) :
+    (levi l).val = tri (l.1.val, l.2.val) 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OneWildPlace"]
+    m1["ConstantTermRowLemmas"]
+    m2["ConstantTermRow"]
+    m3["TermOnBoxes"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[WildBoundarySums.OneWildPlace](OneWildPlace.lean) · [WildBoundarySums.ConstantTermRowLemmas](ConstantTermRowLemmas.lean) · [WildBoundarySums.ConstantTermRow](ConstantTermRow.lean) · [ValuesOnCycles.TermOnBoxes](../../../AllFields/EveryField/Operators/ValuesOnCycles/TermOnBoxes.lean)
 
 ## Files here
 
@@ -58,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 3 | [WildBoundarySums/Basic](Basic.lean) → [Operators/SemilocalMeasure](../../../AllFields/EveryField/Operators/SemilocalMeasure.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

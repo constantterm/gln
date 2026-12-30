@@ -16,17 +16,48 @@ One exit from this directory is [Limits](Limits.lean), imported by [Tempered/Mat
 
 [ThomForm/Limits](Limits.lean) → [MatrixCoefficients/LeadingTerm](../../MainTheorem/Tempered/MatrixCoefficients/LeadingTerm.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Limits.lean](Limits.lean#L138) at line 138
+## Statement of `glide_mem`
 
-~~~lean
-theorem integral : Bdd U w fun i x => ∫ v, F i (x, v) := by
-~~~
+In this directory, [ThomForm.WeaklyBoundedFamilies](WeaklyBoundedFamilies.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CompactSupportLimits.lean](CompactSupportLimits.lean#L255) at line 255
+- $( r \thinspace v )$
 
-~~~lean
-theorem diagonal_limit (h : A.WeakAtlasBound y₀) : ∀ᶠ a in atTop, ∀ {ht : Mat n → ℝ} {f Z T ω}, (∀ g, 0 ≤ ht g) → Reduces A.Γ ht a → Inside A y₀ Z →
-~~~
+- $( x : \mathsf{Point} \thinspace n )$
+
+The conclusion is
+
+$$
+\mathsf{glide} \thinspace r \thinspace v \thinspace x \in \mathsf{dom} \thinspace n \leftrightarrow x \in \mathsf{dom} \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem glide_mem
+    (r v)
+    (x : Point n) :
+    glide r v x ∈ dom n ↔ x ∈ dom n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Limits"]
+    m1["WeaklyBoundedFamilies"]
+    m2["SmoothKernels"]
+    m3["NewtonOperatorBounds"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ThomForm.Limits](Limits.lean) · [ThomForm.WeaklyBoundedFamilies](WeaklyBoundedFamilies.lean) · [NewtonPotential.SmoothKernels](../NewtonPotential/SmoothKernels.lean) · [ThomForm.NewtonOperatorBounds](NewtonOperatorBounds.lean)
 
 ## Files here
 
@@ -95,5 +126,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Capelli | 2 | [ThomForm/HadamardLemma](HadamardLemma.lean) → [Capelli/ProjectedExtension](../Capelli/ProjectedExtension.lean) |
 | NearClass | 2 | [ThomForm/Exterior](Exterior.lean) → [Archimedean/BaseFunctions](../../NearClass/Archimedean/BaseFunctions.lean) |
 | MainTheorem | 1 | [ThomForm/Limits](Limits.lean) → [MatrixCoefficients/LeadingTerm](../../MainTheorem/Tempered/MatrixCoefficients/LeadingTerm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

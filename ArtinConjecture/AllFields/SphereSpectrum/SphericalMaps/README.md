@@ -16,17 +16,48 @@ One exit from this directory is [FreeResolutions](FreeResolutions.lean), importe
 
 [SphericalMaps/FreeResolutions](FreeResolutions.lean) → [Patching/Functoriality](../Patching/Functoriality.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FreeResolutions.lean](FreeResolutions.lean#L35) at line 35
+## Statement of `germ_eq`
 
-~~~lean
-theorem Cx.Free.null_of_comp {g f} (fr : P.Free) (hg : IsMap v X Y e' g) (q : ∀ j, IsQuasiIsomorphism (g j)) (hf : IsMap u P X e f)
-~~~
+In this directory, [SphericalMaps.OpenStars](OpenStars.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KanExtension.lean](KanExtension.lean#L123) at line 123
+- $( m : a \in S )$
 
-~~~lean
-theorem lift_eq (h : IsKan u X Y f) (s : Sph u a b 0 f) : h.lift a = b := (h.sph (h.sph_lift a) (.id Y) s).eq
-~~~
+- $( n : b \in S )$
+
+The conclusion is
+
+$$
+h . \mathsf{germ} \thinspace a = h . \mathsf{germ} \thinspace b \leftrightarrow a - b \in Z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem germ_eq
+    (m : a ∈ S)
+    (n : b ∈ S) :
+    h.germ a = h.germ b ↔ a - b ∈ Z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FamilyDefs"]
+    m1["OpenStars"]
+    m2["KanFamilyHomotopyColimit"]
+    m3["CanonicalLift"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SphericalMaps.FamilyDefs](FamilyDefs.lean) · [SphericalMaps.OpenStars](OpenStars.lean) · [SphericalMaps.KanFamilyHomotopyColimit](KanFamilyHomotopyColimit.lean) · [IntegralLifts.CanonicalLift](../../GammaSpaces/IntegralLifts/CanonicalLift.lean)
 
 ## Subdirectories
 
@@ -84,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Patching | 6 | [SphericalMaps/FreeResolutions](FreeResolutions.lean) → [Patching/Functoriality](../Patching/Functoriality.lean) |
 | SphereTwists | 4 | [SphericalMaps/ExtVanishing](ExtVanishing.lean) → [SphereTwists/SphericalCocycles](../SphereTwists/SphericalCocycles.lean) |
 | EisensteinKronecker | 3 | [SphericalMaps/SphericalCochains](SphericalCochains.lean) → [EisensteinKronecker/Defs](../EisensteinKronecker/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [BasePoints](BasePoints.lean), imported by [Curv
 
 [DivisorNormalForm/BasePoints](BasePoints.lean) → [LocalExpansions/FunctionsOfEachOrder](../LocalExpansions/FunctionsOfEachOrder.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BasePoints.lean](BasePoints.lean#L51) at line 51
+## Statement of `riemannRochSpace_ne_bot_iff`
 
-~~~lean
-theorem finite_basePoints (hF : IsFunField k F) {X : HDiv k F} (hX : LSp X ≠ ⊥) :
-~~~
+In this directory, [DivisorNormalForm.Basic](Basic.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L27) at line 27
+- $\lbrace X : \mathsf{HDiv} \thinspace k \thinspace F \rbrace$
 
-~~~lean
-theorem existsNormalFormAvoiding_of (hG : ExistsReducedDivisorThroughPlace) : ExistsNormalFormAvoiding := by
-~~~
+The conclusion is
+
+$$
+\mathsf{LSp} \thinspace X \ne \bot \leftrightarrow \exists a : F , a \ne 0 \land \mathsf{InL} \thinspace X \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem riemannRochSpace_ne_bot_iff
+    {X : HDiv k F} :
+    LSp X ≠ ⊥ ↔ ∃ a : F, a ≠ 0 ∧ InL X a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BasicProperties"]
+    m1["Basic"]
+    m2["LargeDegree"]
+    m3["MovingLemma"]
+    m4["BasePoints"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Curves.BasicProperties](../../CurvesGoodReduction/Curves/BasicProperties.lean) · [DivisorNormalForm.Basic](Basic.lean) · [RiemannHurwitz.LargeDegree](../Curves/RiemannHurwitz/LargeDegree.lean) · [Curves.MovingLemma](../../CurvesGoodReduction/Curves/MovingLemma.lean) · [DivisorNormalForm.BasePoints](BasePoints.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | JetDeterminant | 1 | [DivisorNormalForm/BasePoints](BasePoints.lean) → [JetDeterminant/CartierKernelDimension](../JetDeterminant/CartierKernelDimension.lean) |
 | LocalExpansions | 1 | [DivisorNormalForm/BasePoints](BasePoints.lean) → [LocalExpansions/FunctionsOfEachOrder](../LocalExpansions/FunctionsOfEachOrder.lean) |
 | ModuliSpaces | 1 | [DivisorNormalForm/BasePoints](BasePoints.lean) → [LabelledCurves/PoleNumbers](../../ModuliSpaces/LabelledCurves/PoleNumbers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

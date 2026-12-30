@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [AllDegrees/TwoPa
 
 [Calculus/Main](Main.lean) → [TwoParameters/AdicCalculus](../AdicCalculus.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [StageAlgebra.lean](StageAlgebra.lean#L73) at line 73
+## Statement of `mem_wordSpace`
 
-~~~lean
-theorem algOfLeaves : AlgOfLeaves := by
-~~~
+In this directory, [Calculus.StageAlgebra](StageAlgebra.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RelationsModuloGrid.lean](RelationsModuloGrid.lean#L78) at line 78
+- $\lbrace w : \mathsf{LatticeWord} \thinspace ( \mathsf{Letter} \thinspace L \thinspace V ) \rbrace$
 
-~~~lean
-theorem copyStage [Size] : CopyStage := by
-~~~
+- $\lbrace Q : O \thinspace ( \mathsf{JetTheory} . \mathsf{Kb} \thinspace p ) \thinspace \mathsf{dep} \rbrace$
+
+The conclusion is
+
+$$
+Q \in \mathsf{wordSpace} \thinspace p \thinspace \mathsf{dep} \thinspace N \thinspace y \thinspace w \leftrightarrow \mathsf{InWord} \thinspace p \thinspace \mathsf{dep} \thinspace N \thinspace y \thinspace w \thinspace Q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_wordSpace
+    {w : LatticeWord (Letter L V)}
+    {Q : O (JetTheory.Kb p) dep} :
+    Q ∈ wordSpace p dep N y w ↔ InWord p dep N y w Q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["StageAlgebra"]
+    m2["SubmoduleDegrees"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Calculus.Statement](Statement.lean) · [Calculus.StageAlgebra](StageAlgebra.lean) · [Calculus.SubmoduleDegrees](../../../Calculus/SubmoduleDegrees.lean) · [Calculus.Main](Main.lean)
 
 ## Files here
 
@@ -60,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AdicCalculus.lean | 1 | [Calculus/Main](Main.lean) → [TwoParameters/AdicCalculus](../AdicCalculus.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

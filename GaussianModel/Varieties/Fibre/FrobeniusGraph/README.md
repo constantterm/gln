@@ -16,17 +16,45 @@ One exit from this directory is [TraceAtFinitePlaces](TraceAtFinitePlaces.lean),
 
 [FrobeniusGraph/TraceAtFinitePlaces](TraceAtFinitePlaces.lean) → [Fibre/Residues](../Residues.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TraceAtFinitePlaces.lean](TraceAtFinitePlaces.lean#L45) at line 45
+## Statement of `exists_component`
 
-~~~lean
-theorem trace_of_finite (C : Variety A) [Embedded C (curve.blocks false)] [Jets.Base C] (g : Good (X.prod X) γ Sum.isLeft curve) (const) (c : Equiv.Perm (Fin m) → ℝ)
-~~~
+In this directory, [FrobeniusGraph.GenericBasis](GenericBasis.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ThickGraph.lean](ThickGraph.lean#L143) at line 143
+- $( x : X . \mathsf{Point} )$
 
-~~~lean
-theorem jets_graph [NeZero m] {a b c₀} (T : Tight L Q (fun i => e.graph (p ^ j) 1 ^ ⌈δ * N i⌉₊) (Y.prod Y) p (b + a) x) (hδ : δ ∈ Set.Ioc 0 1) (two : 2 ≤ b) (pos : ∀ i, 0 < N i)
-~~~
+The conclusion is
+
+$$
+\exists c : X . \mathsf{Component} , c . 1 \le x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_component
+    (x : X.Point) :
+    ∃ c : X.Component, c.1 ≤ x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Ideal"]
+    m1["GenericBasis"]
+    m2["FrobeniusDegree"]
+    m3["ThickGraph"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[FrobeniusGraph.Ideal](Ideal.lean) · [FrobeniusGraph.GenericBasis](GenericBasis.lean) · [Weil.FrobeniusDegree](../../../Cohomology/Weil/FrobeniusDegree.lean) · [FrobeniusGraph.ThickGraph](ThickGraph.lean)
 
 ## Files here
 
@@ -66,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LargePlace | 1 | [FrobeniusGraph/ThickGraph](ThickGraph.lean) → [LargePlace/Rank](../LargePlace/Rank.lean) |
 | Residues.lean | 1 | [FrobeniusGraph/TraceAtFinitePlaces](TraceAtFinitePlaces.lean) → [Fibre/Residues](../Residues.lean) |
 | Value | 1 | [FrobeniusGraph/SubbundleReduction](SubbundleReduction.lean) → [Value/FlatIdealProduct](../Value/FlatIdealProduct.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

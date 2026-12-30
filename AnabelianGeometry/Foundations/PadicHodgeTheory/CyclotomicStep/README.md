@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [PadicHodgeTheory
 
 [CyclotomicStep/Main](Main.lean) → [NormalizedTrace/Coefficients](../NormalizedTrace/Coefficients.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `fin_eq_of_eq_add_mul`
 
-~~~lean
-theorem T3a_of_G1 (hG1 : G1) : T3a := by
-~~~
+In this directory, [CyclotomicStep.ActionBound](ActionBound.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExactActionNorm.lean](ExactActionNorm.lean#L9) at line 9
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem T3a_c4 (hG1 : G1) (ν M : ℕ) (hν : 2 ≤ ν) (hνM : ν ≤ M) (γ : Au l) (hγ : Iso γ)
-~~~
+- $( i \thinspace j : \mathsf{Fin} \thinspace n )$
+
+- $( t : \mathbb{Z} )$
+
+- $( h : ( ( i : \mathbb{N} ) : \mathbb{Z} ) = ( ( j : \mathbb{N} ) : \mathbb{Z} ) + ( n : \mathbb{Z} ) \cdot t )$
+
+The conclusion is
+
+$$
+i = j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fin_eq_of_eq_add_mul
+    (n : ℕ)
+    (i j : Fin n)
+    (t : ℤ)
+    (h : ((i : ℕ) : ℤ) = ((j : ℕ) : ℤ) + (n : ℤ) * t) :
+    i = j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ActionOnRoot"]
+    m1["ActionBound"]
+    m2["AlmostOrthogonalBasis"]
+    m3["PowerSpan"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[CyclotomicStep.ActionOnRoot](ActionOnRoot.lean) · [CyclotomicStep.ActionBound](ActionBound.lean) · [CyclotomicStep.AlmostOrthogonalBasis](AlmostOrthogonalBasis.lean) · [CyclotomicStep.PowerSpan](PowerSpan.lean)
 
 ## Files here
 
@@ -64,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | NormalizedTrace | 1 | [CyclotomicStep/Main](Main.lean) → [NormalizedTrace/Coefficients](../NormalizedTrace/Coefficients.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

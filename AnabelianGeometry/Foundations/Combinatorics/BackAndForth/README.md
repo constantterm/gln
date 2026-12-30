@@ -16,17 +16,53 @@ One exit from this directory is [GradedEquivalence](GradedEquivalence.lean), imp
 
 [BackAndForth/GradedEquivalence](GradedEquivalence.lean) → [MultiplicityOneTower/LevelsAndTraceFunctions](../../FundamentalGroups/MultiplicityOneTower/LevelsAndTraceFunctions.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GradedEquivalence.lean](GradedEquivalence.lean#L121) at line 121
+## Statement of `stage_l`
 
-~~~lean
-theorem bound_of_big (U : Ultrafilter ℕ) (Iso : (ℕ → O) → (ℕ → O) → Prop) (sz : O → ℕ)
-~~~
+In this directory, [BackAndForth.Stages](Stages.lean#L91) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteOrCofiniteBound.lean](FiniteOrCofiniteBound.lean#L18) at line 18
+- $( d : D \thinspace X \thinspace X^{\prime} )$
 
-~~~lean
-theorem bound_of_big (U : Ultrafilter ℕ) (Iso : (ℕ → O) → (ℕ → O) → Prop) (sz : O → ℕ)
-~~~
+- $( k : \mathbb{N} )$
+
+- $( s : \mathbf{N1} \thinspace d )$
+
+Here $\mathbf{N1}$ denotes `BackAndForthStage`.
+
+The conclusion is
+
+$$
+\exists x , ( \mathsf{stage} \thinspace d \thinspace k \thinspace s ) . l = s . l + + [ x ]
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma stage_l
+    (d : D X X')
+    (k : ℕ)
+    (s : BackAndForthStage d) :
+    ∃ x, (stage d k s).l = s.l ++ [x]
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Stages"]
+    m2["BackAndForth.Main"]
+    m3["BackAndForth<br/>Argument.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[BackAndForth.Statement](Statement.lean) · [BackAndForth.Stages](Stages.lean) · [BackAndForth.Main](Main.lean) · [BackAndForthArgument.Main](../../Families/BackAndForthArgument/Main.lean)
 
 ## Files here
 
@@ -63,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 3 | [BackAndForth/FiniteOrCofiniteBound](FiniteOrCofiniteBound.lean) → [FiniteClasses/AbstractFrame](../../Assembly/FiniteClasses/AbstractFrame.lean) |
 | Families | 3 | [BackAndForth/Main](Main.lean) → [BackAndForthArgument/Main](../../Families/BackAndForthArgument/Main.lean) |
 | FundamentalGroups | 3 | [BackAndForth/GradedEquivalence](GradedEquivalence.lean) → [MultiplicityOneTower/LevelsAndTraceFunctions](../../FundamentalGroups/MultiplicityOneTower/LevelsAndTraceFunctions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

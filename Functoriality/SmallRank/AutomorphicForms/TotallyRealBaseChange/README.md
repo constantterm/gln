@@ -16,17 +16,49 @@ One exit from this directory is [Induction](Induction.lean), imported by [Assemb
 
 [TotallyRealBaseChange/Induction](Induction.lean) → [CMFields/Main](../../Assembly/CMFields/Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Induction.lean](Induction.lean#L493) at line 493
+## Statement of `exL`
 
-~~~lean
-theorem weak_base_change_real_or_cm (I : AutomorphicTensorProduct.In) (hc : WeakInductionBaseChangeOverBase) (hb : BCN) (hd : DescentFromSplitSquares) (hv : V4) : WeakBaseChangeRealOrCM := by
-~~~
+In this directory, [TotallyRealBaseChange.RealPlaceInduction](RealPlaceInduction.lean#L293) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ArchimedeanData.lean](ArchimedeanData.lean#L151) at line 151
+- $( \varphi : \mathsf{Multiset} \thinspace ( \mathbb{Z} \times \mathbb{C} ) )$
 
-~~~lean
-theorem Pr_Kc_natAbs_half (m : ℤ) (U : ℂ) : IsProportional₂ (ComplexGammaRatio ((m : ℂ) / 2) U) (ComplexGammaRatio ((m.natAbs : ℂ) / 2) U) := by
-~~~
+The conclusion is
+
+$$
+\exists L : \mathbb{Z} , \forall a \in \varphi , 0 \lt a . 1 + L
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exL
+    (φ : Multiset (ℤ × ℂ)) :
+    ∃ L : ℤ, ∀ a ∈ φ, 0 < a.1 + L
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ArchimedeanSeparation"]
+    m1["RealPlaceInduction"]
+    m2["NonvanishingRightOfHalf"]
+    m3["Statement"]
+    m4["Functoriality"]
+    m5["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[TotallyRealBaseChange.ArchimedeanSeparation](ArchimedeanSeparation.lean) · [TotallyRealBaseChange.RealPlaceInduction](RealPlaceInduction.lean) · [RankinSelbergData.NonvanishingRightOfHalf](../../LFunctions/RankinSelbergData/NonvanishingRightOfHalf.lean) · [ArchimedeanExactness.Statement](../../../Statements/ArchimedeanExactness/Statement.lean) · [CMFields.Functoriality](../../Assembly/CMFields/Functoriality.lean) · [InfinitePlaces.Defs](../../../Icosahedral/InfinitePlaces/Defs.lean)
 
 ## Files here
 
@@ -71,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 7 | [TotallyRealBaseChange/Induction](Induction.lean) → [CMFields/Main](../../Assembly/CMFields/Main.lean) |
 | Reciprocity | 7 | [TotallyRealBaseChange/SupportCounts](SupportCounts.lean) → [GoodPrimes/Spherical](../../../../Reciprocity/FontaineMazur/Automorphy/GoodPrimes/Spherical.lean) |
 | CMBaseChange | 4 | [TotallyRealBaseChange/ArchimedeanFactors](ArchimedeanFactors.lean) → [CMBaseChange/Main](../CMBaseChange/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

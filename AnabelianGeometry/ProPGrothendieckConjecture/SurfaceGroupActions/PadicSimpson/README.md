@@ -16,17 +16,55 @@ One exit from this directory is [SeriesCocycles/AffineMaps](SeriesCocycles/Affin
 
 [SeriesCocycles/AffineMaps](SeriesCocycles/AffineMaps.lean) → [WeightCriterion/AffineCocycle](../WeightCriterion/AffineCocycle.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SeriesCocycles/AffineMaps.lean](SeriesCocycles/AffineMaps.lean#L179) at line 179
+## Statement of `overconvergent_common_bound`
 
-~~~lean
-theorem cocyclesWithGivenValues_of_hypothesis : W0 → CocyclesWithGivenValues := fun _ => cocyclesWithGivenValues_holds
-~~~
+In this subtree, [SeriesCocycles.PowerSeriesIdentity](SeriesCocycles/PowerSeriesIdentity.lean#L106) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Assembly/Main.lean](Assembly/Main.lean#L38) at line 38
+- $( \mathsf{h0} : 0 \le \rho )$
 
-~~~lean
-theorem p_head : CornerIsLinearForm ∧ CornerUniformBound ∧ CocycleSpanRankAndBound ∧ R1 ∧ R2 := ⟨padicSimpson_ht, ub_holds, fb_holds₃, padicSimpson_r1, padicSimpson_r2⟩
-~~~
+- $( H : \mathsf{MpB} \thinspace \rho \thinspace f )$
+
+- $( G : \mathsf{MpB} \thinspace \rho \thinspace g )$
+
+The conclusion is
+
+$$
+\exists R \gt \rho , \exists M , \mathsf{Bd} \thinspace R \thinspace M \thinspace f \land \mathsf{Bd} \thinspace R \thinspace M \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem overconvergent_common_bound
+    (h0 : 0 ≤ ρ)
+    (H : MpB ρ f)
+    (G : MpB ρ g) :
+    ∃ R > ρ, ∃ M, Bd R M f ∧ Bd R M g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussNorm"]
+    m1["PowerSeriesIdentity"]
+    m2["Growth"]
+    m3["GraphClassStatements"]
+    m4["BoundedTraces"]
+    m5["FibreSums"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Charts.GaussNorm](../SenTheory/Charts/GaussNorm.lean) · [SeriesCocycles.PowerSeriesIdentity](SeriesCocycles/PowerSeriesIdentity.lean) · [SeriesGrowth.Growth](../SeriesGrowth/Growth.lean) · [SurfaceGroupActions.GraphClassStatements](../GraphClassStatements.lean) · [SeriesCocycles.BoundedTraces](SeriesCocycles/BoundedTraces.lean) · [Rows.FibreSums](Rows/FibreSums.lean)
 
 ## Subdirectories
 
@@ -69,5 +107,3 @@ theorem p_head : CornerIsLinearForm ∧ CornerUniformBound ∧ CocycleSpanRankAn
 | Curves | 6 | [Inertia/ClassCount](Inertia/ClassCount.lean) → [Section02/Part02](../../Curves/LemmasTwenty/Section02/Part02.lean) |
 | SmoothFibreTowers | 5 | [FixedRing/BoundedUnramified](FixedRing/BoundedUnramified.lean) → [SmoothFibreTowers/InvariantFiltration](../SmoothFibreTowers/InvariantFiltration.lean) |
 | CurvesOverTowers | 4 | [Assembly/Main](Assembly/Main.lean) → [Corner/KummerClass](../../CurvesOverTowers/KummerClasses/Corner/KummerClass.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

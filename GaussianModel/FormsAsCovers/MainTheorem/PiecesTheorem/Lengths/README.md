@@ -16,17 +16,49 @@ One exit from this directory is [BandGroundField](BandGroundField.lean), importe
 
 [Lengths/BandGroundField](BandGroundField.lean) → [GeometricRank/Existence](../StrongRank/GeometricRank/Existence.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BandGroundField.lean](BandGroundField.lean#L109) at line 109
+## Statement of `mem_ring`
 
-~~~lean
-theorem exists_below : ∃ r, ∀ m, B.Below r m (‖(term c m).ρ ·‖) := c.below.imp fun _ h m x => by
-~~~
+In this directory, [Lengths.BandRing](BandRing.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GradedLayers.lean](GradedLayers.lean#L156) at line 156
+- $\lbrace x \rbrace$
 
-~~~lean
-theorem exists_density [IsTopologicalGroup G] [CompactSpace G] (x : B.ring) (b : ℕ) (p : 0 < ε) : ∃ f : C(Z, ℝ), (∀ g, B.act g x = x → ∀ σ, f (g • σ) = f σ) ∧
-~~~
+The conclusion is
+
+$$
+x \in R . \mathsf{ring} \leftrightarrow \forall \sigma , x \in \mathsf{integers} \thinspace ( R . \mathsf{val} \thinspace \sigma )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_ring
+    {x} :
+    x ∈ R.ring ↔ ∀ σ, x ∈ integers (R.val σ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CellUltrapower"]
+    m1["BandRing"]
+    m2["OneLeg"]
+    m3["Defs"]
+    m4["LocalEquations"]
+    m5["DeepBoxRanks"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PiecesTheorem.CellUltrapower](../CellUltrapower.lean) · [Lengths.BandRing](BandRing.lean) · [AlgebraicClosure.OneLeg](../AlgebraicClosure/OneLeg.lean) · [Base.Defs](../Base/Defs.lean) · [Lengths.LocalEquations](LocalEquations.lean) · [Base.DeepBoxRanks](../Base/DeepBoxRanks.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AlgebraicClosure | 1 | [Lengths/BandGroundField](BandGroundField.lean) → [TameField/BandTameField](../AlgebraicClosure/TameField/BandTameField.lean) |
 | Base | 1 | [Lengths/BandRing](BandRing.lean) → [Base/DeepBoxRanks](../Base/DeepBoxRanks.lean) |
 | OneBand.lean | 1 | [Lengths/CellLength](CellLength.lean) → [PiecesTheorem/OneBand](../OneBand.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [NewFormsAndChart](NewFormsAndChart.lean), impor
 
 [Frame/NewFormsAndChart](NewFormsAndChart.lean) → [Chart/ConstructionWithPairing](../Chart/ConstructionWithPairing.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NewFormsAndChart.lean](NewFormsAndChart.lean#L25) at line 25
+## Statement of `independenceStableUnderNatMul_holds`
 
-~~~lean
-theorem wildCoverExists_of_chart_and_pairing (h0 : BaseCaseTheorem) (h1 : PadicSections.K.ExistsFormsClassesInEigenpart) (h2 : ChartExistsOverNewFormsForPairing)
-~~~
+In a related module on the import path, [WildGroup.PowersAndScaling](../WildGroup/PowersAndScaling.lean#L23) gives the following theorem. Section variables and instances remain in scope.
 
-From [CurveData.lean](CurveData.lean#L15) at line 15
+Here $\mathbf{N1}$ denotes `IndependenceStableUnderNatMul`.
 
-~~~lean
-structure L0Data (K F : Type) [Field K] [NumberField K] [Field F] [Algebra K F] where
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem independenceStableUnderNatMul_holds :
+    IndependenceStableUnderNatMul
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PowersAndScaling"]
+    m1["MiddleStatement"]
+    m2["CurveStatement"]
+    m3["KummerPowers"]
+    m4["Assembly"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[WildGroup.PowersAndScaling](../WildGroup/PowersAndScaling.lean) · [Frame.MiddleStatement](MiddleStatement.lean) · [Frame.CurveStatement](CurveStatement.lean) · [WildGroup.KummerPowers](../WildGroup/KummerPowers.lean) · [Frame.Assembly](Assembly.lean)
 
 ## Files here
 
@@ -66,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FunctionFields | 4 | [Frame/DiscParameters](DiscParameters.lean) → [LocalDisc/DivisorReduction](../../FunctionFields/LocalDisc/DivisorReduction.lean) |
 | Chart | 3 | [Frame/NewFormsAndChart](NewFormsAndChart.lean) → [Chart/ConstructionWithPairing](../Chart/ConstructionWithPairing.lean) |
 | Curves | 3 | [Frame/CurveData](CurveData.lean) → [HolomorphicForms/WeilPairing](../../Curves/Curves/HolomorphicForms/WeilPairing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

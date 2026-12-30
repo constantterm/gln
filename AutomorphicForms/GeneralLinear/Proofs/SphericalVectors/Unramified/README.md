@@ -16,17 +16,46 @@ One exit from this directory is [Characters](Characters.lean), imported by [Gene
 
 [Unramified/Characters](Characters.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Characters.lean](Characters.lean#L11) at line 11
+## Statement of `Wt_zero`
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_psi → AdelicAnalysis.St_dif → LocalZetaFunction.ScaledCharacterConductor → UnramifiedLocalAdditiveCharacter := by
-~~~
+In this directory, [Unramified.SphericalValues](SphericalValues.lean#L37) gives the following theorem. Section variables and instances remain in scope.
 
-From [Functional.lean](Functional.lean#L31) at line 31
+Here $\mathbf{N1}$ denotes `HalfModulusTorusWeight`.
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → LocalZetaFunction.ScaledCharacterConductor → ReductionTheory.St_mat → GodementJacquet.AdicCompletionProperMeasure → LocalZetaFunction.LocallyConstantOfHasLevel → L…
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace v \thinspace ( 0 : \mathsf{Fin} \thinspace n \to \mathbb{Z} ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Wt_zero :
+    HalfModulusTorusWeight v (0 : Fin n → ℤ) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LongElementIntegral"]
+    m1["SphericalValues"]
+    m2["DeterminantUnit"]
+    m3["IwahoriSet"]
+    m4["Functional"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Matrices.LongElementIntegral](../../ConverseTheoremPreliminaries/Matrices/LongElementIntegral.lean) · [Unramified.SphericalValues](SphericalValues.lean) · [LaurentExpansion.DeterminantUnit](../../GammaMultiplicativity/LaurentExpansion/DeterminantUnit.lean) · [IwahoriEigenvectors.IwahoriSet](../../LocalZetaFunction/IwahoriEigenvectors/IwahoriSet.lean) · [Unramified.Functional](Functional.lean)
 
 ## Files here
 
@@ -63,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 6 | [Unramified/Characters](Characters.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

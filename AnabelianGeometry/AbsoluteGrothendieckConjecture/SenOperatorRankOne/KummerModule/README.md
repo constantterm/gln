@@ -16,17 +16,45 @@ One exit from this directory is [Derivative](Derivative.lean), imported by [Hodg
 
 [KummerModule/Derivative](Derivative.lean) → [RankOne/LogarithmOfFactor](../../HodgeTateWeightsFreeProP/RankOne/LogarithmOfFactor.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Derivative.lean](Derivative.lean#L22) at line 22
+## Statement of `oneSubDivPow_one`
 
-~~~lean
-theorem kummerCocycleDerivEqLog_holds : KummerCocycleDerivEqNegSmulLog := by
-~~~
+In this directory, [KummerModule.Quotient](Quotient.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Cocycle.lean](Cocycle.lean#L67) at line 67
+- $( k : \mathbb{N} )$
 
-~~~lean
-theorem kummerCocycleHypotheses_holds : kummerCocycleHypotheses := by
-~~~
+The conclusion is
+
+$$
+\mathsf{oneSubDivPow} \thinspace p \thinspace k \thinspace 1 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem oneSubDivPow_one
+    (k : ℕ) :
+    oneSubDivPow p k 1 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Quotient"]
+    m2["Derivative"]
+    m3["BinomialSeries"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[KummerModule.Statement](Statement.lean) · [KummerModule.Quotient](Quotient.lean) · [KummerModule.Derivative](Derivative.lean) · [KummerModule.BinomialSeries](BinomialSeries.lean)
 
 ## Files here
 
@@ -61,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HodgeTateRankTwoLattice | 2 | [KummerModule/Cocycle](Cocycle.lean) → [TwistedRankOneModule/CocycleGaloisData](../../HodgeTateRankTwoLattice/TwistedRankOneModule/CocycleGaloisData.lean) |
 | RankOneSenTheory | 2 | [KummerModule/Derivative](Derivative.lean) → [Instances/CoboundaryData](../../RankOneSenTheory/TwoTateTwists/Instances/CoboundaryData.lean) |
 | TaylorSeries | 2 | [KummerModule/Cocycle](Cocycle.lean) → [TaylorSeries/LogDerivatives](../../TaylorSeries/LogDerivatives.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

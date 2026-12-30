@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [PadicSection/Ind
 
 [UnitFiltration/Main](Main.lean) → [Index/HilbertWild](../../../PadicSection/Index/HilbertWild.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `finite_powerClasses_of_filtrationPartB`
 
-~~~lean
-theorem existsFiltration_of_filtrationPartBOfBase (hB : FiltrationPartBOfBase p) : ExistsFiltration p := by
-~~~
+In this directory, [UnitFiltration.FinitePowerClasses](FinitePowerClasses.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FinitePowerClasses.lean](FinitePowerClasses.lean#L16) at line 16
+- $( B : \mathsf{Base} \thinspace p \thinspace K \thinspace \rho \thinspace e \thinspace \zeta )$
 
-~~~lean
-theorem finite_powerClasses_of_filtrationPartB (B : Base p K ρ e ζ) (F : FilB p K ρ e) : Finite (UnitsModPowers K p) := by
-~~~
+- $( F : \mathsf{FilB} \thinspace p \thinspace K \thinspace \rho \thinspace e )$
+
+The conclusion is
+
+$$
+\mathsf{Finite} \thinspace ( \mathsf{UnitsModPowers} \thinspace K \thinspace p )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem finite_powerClasses_of_filtrationPartB
+    (B : Base p K ρ e ζ)
+    (F : FilB p K ρ e) :
+    Finite (UnitsModPowers K p)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DivisibleLevels"]
+    m1["FinitePowerClasses"]
+    m2["Main"]
+    m3["HilbertWild"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[UnitFiltration.DivisibleLevels](DivisibleLevels.lean) · [UnitFiltration.FinitePowerClasses](FinitePowerClasses.lean) · [UnitFiltration.Main](Main.lean) · [Index.HilbertWild](../../../PadicSection/Index/HilbertWild.lean)
 
 ## Files here
 
@@ -58,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PadicSection | 1 | [UnitFiltration/Main](Main.lean) → [Index/HilbertWild](../../../PadicSection/Index/HilbertWild.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

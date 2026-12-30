@@ -16,17 +16,47 @@ One exit from this directory is [StableRanks/MatrixPowersWords](StableRanks/Matr
 
 [StableRanks/MatrixPowersWords](StableRanks/MatrixPowersWords.lean) → [PiecesTheorem/AmalgamationClosure](../MainTheorem/PiecesTheorem/AmalgamationClosure.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [StableRanks/MatrixPowersWords.lean](StableRanks/MatrixPowersWords.lean#L68) at line 68
+## Statement of `keeps_range`
 
-~~~lean
-theorem exists_word_le {k : Lin} [Tensor k] [Complete k] [Products k] {M : Mod k} {f : Op k} {n : ℕ} {r ε : ℝ}
-~~~
+In this directory, [SheavesAsTuples.Basic](Basic.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StableRanks/ImageRanks.lean](StableRanks/ImageRanks.lean#L50) at line 50
+- $( i : p \cdot p = p )$
 
-~~~lean
-theorem img_mul_inf {b : Op L} (l : Lies S a) (l' : Lies Sᶜ b) (x : On S X) (y : On Sᶜ Y) : img (a * b) (X ⊓ Y) = img a X ⊓ img b Y := by
-~~~
+The conclusion is
+
+$$
+\mathsf{Keeps} \thinspace a \thinspace p . \mathsf{range} \leftrightarrow p \cdot ( a \cdot p ) = a \cdot p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem keeps_range
+    (i : p * p = p) :
+    Keeps a p.range ↔ p * (a * p) = a * p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Basic"]
+    m2["ImageRanks"]
+    m3["GradingAction"]
+    m4["ShadowSubspace"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[SheavesAsTuples.Defs](Defs.lean) · [SheavesAsTuples.Basic](Basic.lean) · [StableRanks.ImageRanks](StableRanks/ImageRanks.lean) · [SheavesAsTuples.GradingAction](GradingAction.lean) · [SheavesAsTuples.ShadowSubspace](ShadowSubspace.lean)
 
 ## Subdirectories
 
@@ -79,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HallTheorem | 4 | [SheavesAsTuples/MeanOfGradings](MeanOfGradings.lean) → [Gluing/NearlyIsomorphicTuples](../HallTheorem/Gluing/NearlyIsomorphicTuples.lean) |
 | Bounds | 3 | [SheavesAsTuples/Basic](Basic.lean) → [Base/LocalRing](../Bounds/Base/LocalRing.lean) |
 | Cover | 2 | [JointHeights/Main](JointHeights/Main.lean) → [ClassField/LagrangeGeneratedByConstants](../Cover/ClassField/LagrangeGeneratedByConstants.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

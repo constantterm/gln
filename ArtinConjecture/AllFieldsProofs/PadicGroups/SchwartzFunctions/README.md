@@ -16,17 +16,44 @@ One exit from this directory is [FiniteModule](FiniteModule.lean), imported by [
 
 [SchwartzFunctions/FiniteModule](FiniteModule.lean) → [Control/Main](../../../AllFields/Lifts/Classicality/Control/Main.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteModule.lean](FiniteModule.lean#L95) at line 95
+## Statement of `ArtinAllFieldsProofs.P3_11.l1Join2_holds`
 
-~~~lean
-theorem ArtinAllFieldsProofs.P3_11.l1Join2_holds : ArtinAllFieldsProofs.P3_11.L1Join2 := by
-~~~
+In this directory, [SchwartzFunctions.FiniteModule](FiniteModule.lean#L95) gives the following theorem. Section variables and instances remain in scope.
 
-From [FiniteModuleStatement.lean](FiniteModuleStatement.lean#L9) at line 9
+Here $\mathbf{N1}$ denotes `ArtinAllFieldsProofs`, $\mathbf{N2}$ denotes `P3_11`.
 
-~~~lean
-def FiniteCoeffSchwartz : Prop :=
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} . \mathbf{N2} . \mathsf{L1Join2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ArtinAllFieldsProofs.P3_11.l1Join2_holds :
+    ArtinAllFieldsProofs.P3_11.L1Join2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteModuleStatement"]
+    m1["FiniteModule"]
+    m2["Main"]
+    m3["Hecke"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SchwartzFunctions.FiniteModuleStatement](FiniteModuleStatement.lean) · [SchwartzFunctions.FiniteModule](FiniteModule.lean) · [Control.Main](../../../AllFields/Lifts/Classicality/Control/Main.lean) · [Control.Hecke](../../../AllFields/Lifts/TameLevel/Control/Hecke.lean)
 
 ## Files here
 
@@ -58,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeckeAlgebras | 3 | [SchwartzFunctions/FiniteModuleStatement](FiniteModuleStatement.lean) → [SchwartzLifting/SchwartzImageFinite](../../HeckeAlgebras/SchwartzLifting/SchwartzImageFinite.lean) |
 | RepresentationTheory | 2 | [SchwartzFunctions/TotallyComplexStatement](TotallyComplexStatement.lean) → [IntegralHighestWeight/IntegralComplexComparison](../../RepresentationTheory/IntegralHighestWeight/IntegralComplexComparison.lean) |
 | AllFields | 1 | [SchwartzFunctions/FiniteModule](FiniteModule.lean) → [Control/Main](../../../AllFields/Lifts/Classicality/Control/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

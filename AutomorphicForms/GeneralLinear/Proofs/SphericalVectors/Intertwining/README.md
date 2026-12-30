@@ -16,17 +16,56 @@ One exit from this directory is [Constant](Constant.lean), imported by [GeneralL
 
 [Intertwining/Constant](Constant.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Constant.lean](Constant.lean#L14) at line 14
+## Statement of `split`
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → LocalIntertwining.IntertwinerWhittakerCoefficient → UnramifiedGaussShellIntegrals → IntertwinerAdjacentEntries → IntertwinerUnramifiedCharacter := by
-~~~
+In this directory, [Intertwining.SphericalImage](SphericalImage.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FunctionalEquation.lean](FunctionalEquation.lean#L12) at line 12
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → LocalZetaFunction.ScaledCharacterConductor → ReductionTheory.St_mat → GodementJacquet.AdicCompletionProperMeasure → LocalZetaFunction.LocallyConstantOfHasLevel → L…
-~~~
+- $( \beta : \mathsf{Fin} \thinspace n \to \mathbb{C} )$
+
+- $( a \thinspace b : \mathsf{Fin} \thinspace n )$
+
+- $( h : a . \mathsf{val} + 1 = b . \mathsf{val} )$
+
+The conclusion is
+
+$$
+\exists A \thinspace C : \mathsf{List} \thinspace \mathbb{C} , A . \mathsf{length} = a . \mathsf{val} \land \mathsf{List} . \mathsf{ofFn} \thinspace \beta = A + + \beta \thinspace a : : \beta \thinspace b : : C
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem split
+    {n : ℕ}
+    (β : Fin n → ℂ)
+    (a b : Fin n)
+    (h : a.val + 1 = b.val) :
+    ∃ A C : List ℂ, A.length = a.val ∧ List.ofFn β = A ++ β a :: β b :: C
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CongruenceSubgroups"]
+    m1["SphericalImage"]
+    m2["TorusPointOfList"]
+    m3["WhittakerCutoff"]
+    m4["Assembly"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LocalZetaFunction.CongruenceSubgroups](../../../LocalZetaFunction/CongruenceSubgroups.lean) · [Intertwining.SphericalImage](SphericalImage.lean) · [LocalIntertwining.TorusPointOfList](../../LocalIntertwining/TorusPointOfList.lean) · [RecurrencesAndSeparation.WhittakerCutoff](../../../RecurrencesAndSeparation/WhittakerCutoff.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -59,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 6 | [Intertwining/Constant](Constant.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

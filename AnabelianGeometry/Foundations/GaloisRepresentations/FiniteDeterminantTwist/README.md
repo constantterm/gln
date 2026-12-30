@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [GaloisRepresenta
 
 [FiniteDeterminantTwist/Main](Main.lean) → [Purity/MainTheorems](../Purity/MainTheorems.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L20) at line 20
+## Statement of `rankOne_case_holds`
 
-~~~lean
-theorem finiteDeterminantTwist_holds : K0 := finiteDeterminantTwist_of_rankOne hCh_holds pts_holds curveAsChartDictionary_holds rankOne_case_holds
-~~~
+In this directory, [FiniteDeterminantTwist.Main](Main.lean#L17) gives the following theorem. Section variables and instances remain in scope.
 
-From [Reduction.lean](Reduction.lean#L4) at line 4
+Here $\mathbf{N1}$ denotes `WeightZeroRankOne`.
 
-~~~lean
-theorem finiteDeterminantTwist_of_rankOne (hc : HCh) (hp : Pts) (hD : CurveAsChartDictionary) (h1 : WeightZeroRankOne) : K0 := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rankOne_case_holds :
+    WeightZeroRankOne
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Reduction"]
+    m1["FiniteDeterminant<br/>Twist.Main"]
+    m2["SmoothFactoriality.Main"]
+    m3["Pushforward"]
+    m4["MainTheorems"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FiniteDeterminantTwist.Reduction](Reduction.lean) · [FiniteDeterminantTwist.Main](Main.lean) · [SmoothFactoriality.Main](../../Algebra/SmoothFactoriality/Main.lean) · [UnramifiedCorrespondence.Pushforward](../../Assembly/UnramifiedCorrespondence/Pushforward.lean) · [Purity.MainTheorems](../Purity/MainTheorems.lean)
 
 ## Files here
 
@@ -58,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Purity | 1 | [FiniteDeterminantTwist/Main](Main.lean) → [Purity/MainTheorems](../Purity/MainTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

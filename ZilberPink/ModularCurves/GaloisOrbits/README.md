@@ -16,17 +16,48 @@ One exit from this directory is [ModularRelationTransport](ModularRelationTransp
 
 [GaloisOrbits/ModularRelationTransport](ModularRelationTransport.lean) → [Reduction/FieldEmbeddings](../../Modular/Reduction/FieldEmbeddings.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ModularRelationTransport.lean](ModularRelationTransport.lean#L277) at line 277
+## Statement of `g_congr`
 
-~~~lean
-theorem modularRelTransport_holds : G1b := EtaleDerivationAndModularRelation.modularRelTransport_of_invariantsTransport invariantsTransport_holds
-~~~
+In this directory, [GaloisOrbits.CyclicSubgroup](CyclicSubgroup.lean#L147) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statements.lean](Statements.lean#L182) at line 182
+- $( L \thinspace L^{\prime} : \mathsf{PeriodPair} )$
 
-~~~lean
-theorem X2_nonneg (A : ℝ) (B d : ℕ) (C : ℝ) : 0 ≤ X2 A B d C := by
-~~~
+- $( h : L . \mathsf{lattice} = L^{\prime} . \mathsf{lattice} )$
+
+The conclusion is
+
+$$
+L . g_{2} = L^{\prime} . g_{2} \land L . g_{3} = L^{\prime} . g_{3}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem g_congr
+    (L L' : PeriodPair)
+    (h : L.lattice = L'.lattice) :
+    L.g₂ = L'.g₂ ∧ L.g₃ = L'.g₃
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["CyclicSubgroup"]
+    m2["Invariants<br/>DetermineLattice"]
+    m3["Rationality"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[GaloisOrbits.Statements](Statements.lean) · [GaloisOrbits.CyclicSubgroup](CyclicSubgroup.lean) · [JInvariant.InvariantsDetermineLattice](../JInvariant/InvariantsDetermineLattice.lean) · [GaloisOrbits.Rationality](Rationality.lean)
 
 ## Files here
 
@@ -76,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GeneralField | 7 | [GaloisOrbits/ModularRelationTransport](ModularRelationTransport.lean) → [GeneralField/Algebraicity](../GeneralField/Algebraicity.lean) |
 | Modular | 5 | [GaloisOrbits/ModularRelationTransport](ModularRelationTransport.lean) → [Reduction/FieldEmbeddings](../../Modular/Reduction/FieldEmbeddings.lean) |
 | ModularTori | 1 | [GaloisOrbits/ModularRelationTransport](ModularRelationTransport.lean) → [ModularTori/ModularPolynomials](../../ModularTori/ModularPolynomials.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,62 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/Riema
 
 [AllFields/Main](Main.lean) → [RiemannHypothesis/CompletionZeros](../NumberFields/LFunctions/RiemannHypothesis/CompletionZeros.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `eq_or_mul_eq_one_of_add_inv`
 
-~~~lean
-theorem allFields : GeneralLinearForms.Main.EveryPlaceOfFunctorialityAndTransfers :=
-~~~
+In this directory, [AllFields.DegreeOneField](DegreeOneField.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LiftsAndProducts.lean](LiftsAndProducts.lean#L128) at line 128
+- $\lbrace L : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem main' : St_real → GeneralLinearForms.Main.EveryPlaceOfFunctorialityAndTransfers := fun hR hC hW =>
-~~~
+- $[ \mathsf{Field} \thinspace L ]$
+
+- $\lbrace a \thinspace b : L \rbrace$
+
+- $( \mathsf{ha} : a \ne 0 )$
+
+- $( \mathsf{hb} : b \ne 0 )$
+
+- $( h : a + a^{-1} = b + b^{-1} )$
+
+The conclusion is
+
+$$
+a = b \lor a \cdot b = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_or_mul_eq_one_of_add_inv
+    {L : Type}
+    [Field L]
+    {a b : L}
+    (ha : a ≠ 0)
+    (hb : b ≠ 0)
+    (h : a + a⁻¹ = b + b⁻¹) :
+    a = b ∨ a * b = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DegreeOneFieldStatement"]
+    m1["DegreeOneField"]
+    m2["RootsOfUnityInertia"]
+    m3["PlacesInTowers"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AllFields.DegreeOneFieldStatement](DegreeOneFieldStatement.lean) · [AllFields.DegreeOneField](DegreeOneField.lean) · [InducedSystems.RootsOfUnityInertia](../InducedSystems/RootsOfUnityInertia.lean) · [RecurrencesAndSeparation.PlacesInTowers](../RecurrencesAndSeparation/PlacesInTowers.lean) · [AllFields.Main](Main.lean)
 
 ## Files here
 
@@ -58,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | NumberFields | 1 | [AllFields/Main](Main.lean) → [RiemannHypothesis/CompletionZeros](../NumberFields/LFunctions/RiemannHypothesis/CompletionZeros.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

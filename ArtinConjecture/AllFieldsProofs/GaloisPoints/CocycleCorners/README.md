@@ -16,17 +16,45 @@ One exit from this directory is [LocalPairingSum](LocalPairingSum.lean), importe
 
 [CocycleCorners/LocalPairingSum](LocalPairingSum.lean) → [GaloisPoints/LocalRelationsReciprocity](../../../AllFields/GaloisPoints/LocalRelationsReciprocity.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalPairingSum.lean](LocalPairingSum.lean#L125) at line 125
+## Statement of `prime_mem_iff`
 
-~~~lean
-theorem sum_pair_lift' {e : F.G → k} (he : IsCorner A S b c e) : ∃ u : ℤˣ, ∀ (Q : Finset F.Prime) (ξ : F.G → k) (b' : F.G → ι → k),
-~~~
+In this directory, [CocycleCorners.LocalPairingSum](LocalPairingSum.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GeneralCoefficients.lean](GeneralCoefficients.lean#L263) at line 263
+- $( w : \mathsf{Place} \thinspace p )$
 
-~~~lean
-theorem exists_cochain (hF : F.F1) (hS : S.L1) (hp : (p : A) ∈ nonunits A) {X : Type} [AddCommGroup X] [Module A X]
-~~~
+The conclusion is
+
+$$
+F . \mathsf{prime} \thinspace w \in S . \mathsf{primes} \leftrightarrow w \in S . \mathsf{set}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem prime_mem_iff
+    (w : Place p) :
+    F.prime w ∈ S.primes ↔ w ∈ S.set
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GeneralCoefficients"]
+    m1["LocalPairingSum"]
+    m2["PoitouTate"]
+    m3["LocalRelations<br/>Reciprocity"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CocycleCorners.GeneralCoefficients](GeneralCoefficients.lean) · [CocycleCorners.LocalPairingSum](LocalPairingSum.lean) · [Duality.PoitouTate](../../../SolubleLayers/SelmerGroups/Duality/PoitouTate.lean) · [GaloisPoints.LocalRelationsReciprocity](../../../AllFields/GaloisPoints/LocalRelationsReciprocity.lean)
 
 ## Files here
 
@@ -54,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [CocycleCorners/LocalPairingSum](LocalPairingSum.lean) → [GaloisPoints/LocalRelationsReciprocity](../../../AllFields/GaloisPoints/LocalRelationsReciprocity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

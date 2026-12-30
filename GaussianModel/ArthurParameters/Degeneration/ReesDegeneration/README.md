@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [ArthurParameters
 
 [ReesDegeneration/Main](Main.lean) → [Degeneration/Main](../Main.lean) → [ArthurParameters/Main](../../Main.lean) → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `mem_out`
 
-~~~lean
-theorem degenerates (p : ℕ) [h : Fact p.Prime] [CharP k p] (z : (T false).Detector) : 𝒦.Degenerates z := by
-~~~
+In this directory, [ReesDegeneration.Points](Points.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Points.lean](Points.lean#L210) at line 210
+- $( h : a \in R . \mathsf{part} \thinspace d )$
 
-~~~lean
-theorem Model.exists_dvd (R : 𝒦.Model) [R.Full] {z : (T c.1).Pt} {γ u} (h : u ∈ (T c.1).sec γ) (n : u ∉ z.ideal) :
-~~~
+The conclusion is
+
+$$
+a \in ( R . \mathsf{out} \thinspace x ) . \mathsf{ideal} \leftrightarrow R . \mathsf{val} \thinspace a \in \mathsf{van} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_out
+    (h : a ∈ R.part d) :
+    a ∈ (R.out x).ideal ↔ R.val a ∈ van x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteType"]
+    m1["Points"]
+    m2["SecondOrderJets"]
+    m3["SmoothDivisors"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ReesDegeneration.FiniteType](FiniteType.lean) · [ReesDegeneration.Points](Points.lean) · [ReesDegeneration.SecondOrderJets](SecondOrderJets.lean) · [ReesDegeneration.SmoothDivisors](SmoothDivisors.lean) · [Specialisation.Main](../Specialisation/Main.lean)
 
 ## Files here
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FormalChart | 1 | [ReesDegeneration/SmoothDivisors](SmoothDivisors.lean) → [FormalChart/SpecialisationDegree](../FormalChart/SpecialisationDegree.lean) |
 | Gluing | 1 | [ReesDegeneration/Defs](Defs.lean) → [Gluing/Covering](../Gluing/Covering.lean) |
 | Main.lean | 1 | [ReesDegeneration/Main](Main.lean) → [Degeneration/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

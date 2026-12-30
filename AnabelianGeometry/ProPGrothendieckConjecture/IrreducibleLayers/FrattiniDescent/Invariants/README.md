@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Curves/Part03/Pa
 
 [Invariants/Main](Main.lean) → [Part03/Part09](../../../Curves/Part03/Part09.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L18) at line 18
+## Statement of `r1_c1`
 
-~~~lean
-theorem r1_of (rl : ProPGrothendieck.IR.NormalSubgroupsSpanEqually) (b1 : ProPGrothendieck.IR.B1) (rk : ProPGrothendieck.IR.SurfaceRankInPowerSeriesRing) : ProPGrothendieck.IR.R1 := by
-~~~
+In this directory, [Invariants.ActionOnHomology](ActionOnHomology.lean#L102) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ActionOnHomology.lean](ActionOnHomology.lean#L112) at line 112
+- $( y : O )$
 
-~~~lean
-theorem r1_tau (u : IsUniversalSurfaceCharacter x χ) {N : Type} [Monoid N] [TopologicalSpace N] (g : N →* Monoid.End O) (cg : Continuous fun z : N × O => g z.1 z.2) :
-~~~
+The conclusion is
+
+$$
+\mathsf{constantCoeff} \thinspace ( \chi \thinspace y ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem r1_c1
+    (y : O) :
+    constantCoeff (χ y) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NormalSubgroup"]
+    m1["ActionOnHomology"]
+    m2["RationalPart"]
+    m3["InducedAction"]
+    m4["Main"]
+    m5["RepresentationLemmas"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Invariants.NormalSubgroup](NormalSubgroup.lean) · [Invariants.ActionOnHomology](ActionOnHomology.lean) · [SemilinearAction.RationalPart](../../SurfaceGroupCase/SemilinearAction/RationalPart.lean) · [Cohomology.InducedAction](../../SurfaceGroupCase/Cohomology/InducedAction.lean) · [Invariants.Main](Main.lean) · [Traces.RepresentationLemmas](../../../VirtuallySolubleAction/BoundedFunctions/Traces/RepresentationLemmas.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 1 | [Invariants/Main](Main.lean) → [Part03/Part09](../../../Curves/Part03/Part09.lean) |
 | IrreducibleLayer | 1 | [Invariants/Main](Main.lean) → [Normalizer/Part02](../../IrreducibleLayer/Normalizer/Part02.lean) |
 | Main.lean | 1 | [Invariants/Main](Main.lean) → [FrattiniDescent/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

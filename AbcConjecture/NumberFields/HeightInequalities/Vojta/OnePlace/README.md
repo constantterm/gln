@@ -16,17 +16,50 @@ One exit from this directory is [HeightLemmas](HeightLemmas.lean), imported by [
 
 [OnePlace/HeightLemmas](HeightLemmas.lean) → [AlgebraicPoints/MergingPlacesExplicit](../../AlgebraicPoints/MergingPlacesExplicit.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [HeightLemmas.lean](HeightLemmas.lean#L42) at line 42
+## Statement of `posLog_le_logHeight₁`
 
-~~~lean
-theorem heightFacts : HeightFacts := fun F _ _ =>
-~~~
+In this directory, [OnePlace.HeightLemmas](HeightLemmas.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LogarithmicProductFormula.lean](LogarithmicProductFormula.lean#L44) at line 44
+- $( x : F )$
 
-~~~lean
-theorem productFormulaLog : ProductFormulaLog := by
-~~~
+- $( v : \mathsf{InfinitePlace} \thinspace F )$
+
+The conclusion is
+
+$$
+\mathsf{Real} . \mathsf{posLog} \thinspace ( v \thinspace x ) \le \mathsf{Height} . \mathsf{logHeight}_{1} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem posLog_le_logHeight₁
+    (x : F)
+    (v : InfinitePlace F) :
+    Real.posLog (v x) ≤ Height.logHeight₁ x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["HeightLemmas"]
+    m2["MergingPlacesExplicit"]
+    m3["PolynomialConstants"]
+    m4["Logarithmic<br/>ProductFormula"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[OnePlace.Statements](Statements.lean) · [OnePlace.HeightLemmas](HeightLemmas.lean) · [AlgebraicPoints.MergingPlacesExplicit](../../AlgebraicPoints/MergingPlacesExplicit.lean) · [RelativeDiscriminant.PolynomialConstants](../../../RelativeDiscriminant/PolynomialConstants.lean) · [OnePlace.LogarithmicProductFormula](LogarithmicProductFormula.lean)
 
 ## Files here
 
@@ -53,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AlgebraicPoints | 2 | [OnePlace/HeightLemmas](HeightLemmas.lean) → [AlgebraicPoints/MergingPlacesExplicit](../../AlgebraicPoints/MergingPlacesExplicit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [InducedFunctionalEquation/Main](Main.lean) → [ConductorBounds/StepBound](../../../SolubleLayers/AutomorphicForms/ConductorBounds/StepBound.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L5) at line 5
+## Statement of `S_ne`
 
-~~~lean
-theorem ArtinGalois.ConditionalReductions.nIndFE_holds : ArtinGalois.ConditionalReductions.NIndFE := by
-~~~
+In this directory, [InducedFunctionalEquation.LocalEpsilonRatio](LocalEpsilonRatio.lean#L89) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EulerProductConvergence.lean](EulerProductConvergence.lean#L288) at line 288
+- $( V : \mathsf{WD} \thinspace x \thinspace n )$
 
-~~~lean
-theorem isLS_above_of_isLS_induced (hW : ArtinGalois.EL.WDc) {φ' : Fam K} {φ : Fam F} (h : Ind φ' φ) (hp : Poly φ') {Φ : ∀ v : RamanujanSelberg.Pl F, (lf v).W}
-~~~
+- $( \Phi : x . W )$
+
+Here $\mathbf{N1}$ denotes `ArtinGaloisProofs`, $\mathbf{N2}$ denotes `e_e22`.
+
+The conclusion is
+
+$$
+\forall l \in \mathbf{N1} . \mathbf{N2} . S \thinspace V \thinspace \Phi , l \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem S_ne
+    (V : WD x n)
+    (Φ : x.W) :
+    ∀ l ∈ ArtinGaloisProofs.e_e22.S V Φ, l ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlacesAbove"]
+    m1["LocalEpsilonRatio"]
+    m2["DegreeOneTowers"]
+    m3["LocalDegree"]
+    m4["TrivialFamily"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[InducedFunctionalEquation.PlacesAbove](PlacesAbove.lean) · [InducedFunctionalEquation.LocalEpsilonRatio](LocalEpsilonRatio.lean) · [BaseChange.DegreeOneTowers](../../Assembly/BaseChange/DegreeOneTowers.lean) · [Completions.LocalDegree](../../LocalFields/Completions/LocalDegree.lean) · [InducedFunctionalEquation.TrivialFamily](TrivialFamily.lean)
 
 ## Files here
 
@@ -66,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 6 | [InducedFunctionalEquation/Main](Main.lean) → [ConductorBounds/StepBound](../../../SolubleLayers/AutomorphicForms/ConductorBounds/StepBound.lean) |
 | Assembly | 1 | [InducedFunctionalEquation/Main](Main.lean) → [InductionBaseChange/Main](../../Assembly/InductionBaseChange/Main.lean) |
 | HeckeAlgebras | 1 | [InducedFunctionalEquation/EulerProductConvergence](EulerProductConvergence.lean) → [SphericalVectors/PowerSumRootBound](../../HeckeAlgebras/SphericalVectors/PowerSumRootBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Defs](Defs.lean), imported by [QuaternionForms/
 
 [Group/Defs](Defs.lean) → [GlobalCurve/TranslationsAndPeriods](../../GlobalCurve/TranslationsAndPeriods.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L207) at line 207
+## Statement of `le_def`
 
-~~~lean
-@[simp] theorem mass_zero : (0 : Profile D).mass = 0 := by simp [mass]
-~~~
+In this directory, [Group.Defs](Defs.lean#L154) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Haar.lean](Haar.lean#L143) at line 143
+- $\lbrace P \thinspace Q : \mathsf{Profile} \thinspace D \rbrace$
 
-~~~lean
-theorem Cyclic.map_pos (h : Cyclic D ℓ) : (haar D).map Scaled.pos = Measure.sum fun n : ℤ => .dirac (n * ℓ) := by
-~~~
+The conclusion is
+
+$$
+P \le Q \leftrightarrow \forall \sigma , P \thinspace \sigma \le Q \thinspace \sigma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_def
+    {P Q : Profile D} :
+    P ≤ Q ↔ ∀ σ, P σ ≤ Q σ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Basic"]
+    m2["TranslationsAndPeriods"]
+    m3["Scaling"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[Group.Defs](Defs.lean) · [Group.Basic](Basic.lean) · [GlobalCurve.TranslationsAndPeriods](../../GlobalCurve/TranslationsAndPeriods.lean) · [Disc.Scaling](../Scaling.lean)
 
 ## Files here
 
@@ -58,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Comparison | 1 | [Group/Theorems](Theorems.lean) → [Comparison/BorelProfiles](../Comparison/BorelProfiles.lean) |
 | Defs.lean | 1 | [Group/Theorems](Theorems.lean) → [Disc/Defs](../Defs.lean) |
 | FiniteCovers | 1 | [Group/Haar](Haar.lean) → [InfinitePlace/WeilFormulaBound](../../../FiniteCovers/InfinitePlace/WeilFormulaBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

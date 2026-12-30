@@ -16,17 +16,49 @@ One exit from this directory is [Zeros](Zeros.lean), imported by [LFunction/Arti
 
 [Dedekind/Zeros](Zeros.lean) → [Artin/Frobenius](../Artin/Frobenius.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Zeros.lean](Zeros.lean#L162) at line 162
+## Statement of `dedekindXi_eq_zero_iff`
 
-~~~lean
-theorem RiemannHypothesis.norm_iteratedDeriv_logDeriv_entireZeta_le (hF : RiemannHypothesis F)
-~~~
+In this directory, [Dedekind.Zeros](Zeros.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [VonMangoldtFunction.lean](VonMangoldtFunction.lean#L84) at line 84
+- $( \mathsf{hs} : 0 \lt s . \mathsf{re} )$
 
-~~~lean
-theorem isBigO_vonMangoldt : (fun n => (vonMangoldt F n : ℂ)) =O[⊤] ⇑Λ :=
-~~~
+The conclusion is
+
+$$
+\mathsf{dedekindXi} \thinspace F \thinspace s = 0 \leftrightarrow \mathsf{entireZeta} \thinspace F \thinspace s = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dedekindXi_eq_zero_iff
+    (hs : 0 < s.re) :
+    dedekindXi F s = 0 ↔ entireZeta F s = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Completed"]
+    m1["Zeros"]
+    m2["ShortNames"]
+    m3["LogDerivBound"]
+    m4["Frobenius"]
+    m5["Dedekind"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Dedekind.Completed](Completed.lean) · [Dedekind.Zeros](Zeros.lean) · [Compatibility.ShortNames](../../Compatibility/ShortNames.lean) · [Holomorphic.LogDerivBound](../../Complex/Holomorphic/LogDerivBound.lean) · [Artin.Frobenius](../Artin/Frobenius.lean) · [Zeta.Dedekind](../../../Reciprocity/FontaineMazur/WeilPairing/Zeta/Dedekind.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Artin | 1 | [Dedekind/Zeros](Zeros.lean) → [Artin/Frobenius](../Artin/Frobenius.lean) |
 | Hecke | 1 | [Dedekind/VonMangoldtFunction](VonMangoldtFunction.lean) → [Hecke/Series](../Hecke/Series.lean) |
 | Reciprocity | 1 | [Dedekind/Zeros](Zeros.lean) → [Zeta/Dedekind](../../../Reciprocity/FontaineMazur/WeilPairing/Zeta/Dedekind.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

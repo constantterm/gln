@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [Smoothness/Main](Main.lean) → [SignLemma/FromHypotheses](../../AutomorphicForms/SignLemma/FromHypotheses.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L4) at line 4
+## Statement of `exp_eval`
 
-~~~lean
-theorem ArtinGalois.HarmonicFormComparison.smoothP_holds : ArtinGalois.HarmonicFormComparison.SmoothP := by
-~~~
+In this directory, [Smoothness.ExponentialDerivative](ExponentialDerivative.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalGluing.lean](LocalGluing.lean#L39) at line 39
+- $( A : \mathbf{N1} \thinspace D \thinspace j )$
 
-~~~lean
-theorem glue {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-~~~
+- $( i : \mathsf{xPT} \thinspace D \thinspace j )$
+
+Here $\mathbf{N1}$ denotes `IndexedMatrixFamilies`.
+
+The conclusion is
+
+$$
+( \mathsf{exp} \thinspace A ) \thinspace i = \mathsf{exp} \thinspace ( A \thinspace i )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exp_eval
+    (A : IndexedMatrixFamilies D j)
+    (i : xPT D j) :
+    (exp A) i = exp (A i)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalGluing"]
+    m1["ExponentialDerivative"]
+    m2["ExponentialChart"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Smoothness.LocalGluing](LocalGluing.lean) · [Smoothness.ExponentialDerivative](ExponentialDerivative.lean) · [CochainModel.ExponentialChart](../../Statements/CochainModel/ExponentialChart.lean) · [Smoothness.Main](Main.lean)
 
 ## Files here
 
@@ -54,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AutomorphicForms | 2 | [Smoothness/Main](Main.lean) → [SignLemma/FromHypotheses](../../AutomorphicForms/SignLemma/FromHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

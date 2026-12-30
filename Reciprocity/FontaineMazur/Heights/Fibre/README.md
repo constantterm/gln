@@ -16,17 +16,53 @@ One exit from this directory is [Descent](Descent.lean), imported by [FontaineMa
 
 [Fibre/Descent](Descent.lean) → [Heights/Fibre](../Fibre.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Descent.lean](Descent.lean#L137) at line 137
+## Statement of `exists_profile_gain`
 
-~~~lean
-theorem absorbs_fibre_coneAdd {Δ : Type} [Fintype Δ] [Nonempty Δ] {r : ℝ≥0} (pos : 0 < r)
-~~~
+In this directory, [Fibre.Descent](Descent.lean#L108) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ModuloPrime.lean](ModuloPrime.lean#L181) at line 181
+- $\lbrace r : \mathbb{R} \rbrace$
 
-~~~lean
-theorem leAlong_jets {Θ : Type} [Fintype Θ] [Nonempty Θ] {z : Fin 4 → CenteredFamily W.M.Filtration Θ}
-~~~
+- $( \mathsf{pos} : 0 \lt r )$
+
+- $( l : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\exists \eta : \mathsf{DigitProfile} , \forall j \thinspace \mu , ( \eta \thinspace j \thinspace \mu : \mathbb{R} ) = \mathsf{max} \thinspace 0 \thinspace ( \mathsf{gain} \thinspace r \thinspace K \thinspace a \thinspace c \thinspace l \thinspace j \thinspace \mu )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_profile_gain
+    {r : ℝ}
+    (pos : 0 < r)
+    (l : ℕ) :
+    ∃ η : DigitProfile, ∀ j μ, (η j μ : ℝ) = max 0 (gain r K a c l j μ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ModuloPrime"]
+    m1["Descent"]
+    m2["Profiles"]
+    m3["Absorption"]
+    m4["Fibre"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Fibre.ModuloPrime](ModuloPrime.lean) · [Fibre.Descent](Descent.lean) · [Heights.Profiles](../Profiles.lean) · [Heights.Absorption](../Absorption.lean) · [Heights.Fibre](../Fibre.lean)
 
 ## Files here
 
@@ -57,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Fibre.lean | 1 | [Fibre/Descent](Descent.lean) → [Heights/Fibre](../Fibre.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

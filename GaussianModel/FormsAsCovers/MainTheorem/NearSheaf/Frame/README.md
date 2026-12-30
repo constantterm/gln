@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [MainTheorem/Main
 
 [Frame/Main](Main.lean) → [MainTheorem/FilteredMeans](../../MainTheorem/FilteredMeans.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L171) at line 171
+## Statement of `le_scales`
 
-~~~lean
-theorem exists_signals : ∀ᶠ C : Choices G in choices G, ∀ [C.HasGrids], C.IsUncorrelated → ∃ Φ : ℝ → ℝ, Continuous Φ ∧ HasCompactSupport Φ ∧ ∫ t, Φ t = 1 ∧ ∀ A : C.FilterPositions,
-~~~
+In this directory, [Frame.FrameSizes](FrameSizes.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LayerSizeLowerBoundSignal.lean](LayerSizeLowerBoundSignal.lean#L52) at line 52
+- $( n )$
 
-~~~lean
-theorem IsReady.exists_stages (ready : IsReady C) {u : ℝ} (p : 0 < u) (c : ℝ) (w : Point) : ∃ e ≤ C.dim, ∃ K s, ∀ a : Fin 2 → Choices.signs, ∀ᶠ H in polars C.Top,
-~~~
+The conclusion is
+
+$$
+\mathsf{exp} \thinspace ( F . L \thinspace n / 9 ) \cdot F . N \thinspace n \le ( \mathsf{scales} \thinspace F \thinspace n ) . w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_scales
+    (n) :
+    exp (F.L n / 9) * F.N n ≤ (scales F n).w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NearBand"]
+    m1["FrameSizes"]
+    m2["FrameVolumes"]
+    m3["SecondFactor"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Frame.NearBand](NearBand.lean) · [Frame.FrameSizes](FrameSizes.lean) · [DefinableSubspaces.FrameVolumes](../../Products/DefinableSubspaces/FrameVolumes.lean) · [Frame.SecondFactor](SecondFactor.lean)
 
 ## Files here
 
@@ -65,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MainTheorem | 2 | [Frame/Main](Main.lean) → [MainTheorem/FilteredMeans](../../MainTheorem/FilteredMeans.lean) |
 | Robustness | 2 | [Frame/PolytopeVolumeRatio](PolytopeVolumeRatio.lean) → [Assembly/EventualStepPolytopes](../../Robustness/QuotientComparison/Assembly/EventualStepPolytopes.lean) |
 | AutomorphicForms | 1 | [Frame/Main](Main.lean) → [EichlerShimura/NearSheaves](../../../../../AutomorphicForms/UnramifiedPlaces/PotentialAutomorphy/EichlerShimura/NearSheaves.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

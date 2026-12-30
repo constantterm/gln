@@ -16,11 +16,49 @@ One exit from this directory is [Conjugacy](Conjugacy.lean), imported by [Founda
 
 [VariableConjugacy/Conjugacy](Conjugacy.lean) → [Places/VariableFiltrationPartyModel](../VariableFiltrationPartyModel.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Conjugacy.lean](Conjugacy.lean#L74) at line 74
+## Statement of `off_iff`
 
-~~~lean
-theorem exists_disjoint_of_indep {I : Finset Name} {Y Y' : Var Name} (hY : Y.IsVariableOn I) (hY' : Y'.IsVariableOn I)
-~~~
+In a related module on the import path, [ProbabilityLemmas.Support](../../Preliminaries/ProbabilityLemmas/Support.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace \omega \thinspace \omega^{\prime} : \mathsf{Omega} \thinspace N \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{off} \thinspace I \thinspace \omega \thinspace \omega^{\prime} \leftrightarrow \forall n \notin I , \omega \thinspace n = \omega^{\prime} \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem off_iff
+    {ω ω' : Omega N} :
+    off I ω ω' ↔ ∀ n ∉ I, ω n = ω' n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Support"]
+    m1["Conjugacy"]
+    m2["Basic"]
+    m3["Independence"]
+    m4["VariableFiltration<br/>PartyModel"]
+    m5["DisjointTranslate"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ProbabilityLemmas.Support](../../Preliminaries/ProbabilityLemmas/Support.lean) · [VariableConjugacy.Conjugacy](Conjugacy.lean) · [VariableEntropy.Basic](../VariableEntropy/Basic.lean) · [Entropy.Independence](../../Preliminaries/Entropy/Independence.lean) · [Places.VariableFiltrationPartyModel](../VariableFiltrationPartyModel.lean) · [SymmetryLemma.DisjointTranslate](../../../NumberFields/Effective/SymmetryLemma/DisjointTranslate.lean)
 
 ## Files here
 
@@ -47,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | NumberFields | 1 | [VariableConjugacy/Conjugacy](Conjugacy.lean) → [SymmetryLemma/DisjointTranslate](../../../NumberFields/Effective/SymmetryLemma/DisjointTranslate.lean) |
 | VariableFiltrationPartyModel.lean | 1 | [VariableConjugacy/Conjugacy](Conjugacy.lean) → [Places/VariableFiltrationPartyModel](../VariableFiltrationPartyModel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

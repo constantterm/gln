@@ -16,17 +16,49 @@ One exit from this directory is [LabelHaarMeasure](LabelHaarMeasure.lean), impor
 
 [Points/LabelHaarMeasure](LabelHaarMeasure.lean) → [Vectors/GaussListTranslation](../../Crossing/Vectors/GaussListTranslation.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LabelHaarMeasure.lean](LabelHaarMeasure.lean#L134) at line 134
+## Statement of `mul_mem`
 
-~~~lean
-theorem exists_isLabel (i : OfLabels Γ J (· ∈ A)) (z : μ (frontier A) = 0) {S : Set Site} (c : S.Countable) :
-~~~
+In this directory, [Points.EquivariantFibres](EquivariantFibres.lean#L120) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PositiveWidth.lean](PositiveWidth.lean#L149) at line 149
+- $\lbrace h \thinspace k \rbrace$
 
-~~~lean
-theorem not_degenerate (j : Fin 2) : ¬Degenerate Y.toric φ j := by
-~~~
+The conclusion is
+
+$$
+h \in \mathsf{comps} \thinspace R \thinspace s \to k \in \mathsf{comps} \thinspace R \thinspace s \to h \cdot k \in \mathsf{comps} \thinspace R \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mul_mem
+    {h k} :
+    h ∈ comps R s → k ∈ comps R s → h * k ∈ comps R s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PairOrbit"]
+    m1["EquivariantFibres"]
+    m2["Approximations"]
+    m3["AutomorphicTwins"]
+    m4["PositionSeparation"]
+    m5["EquivariantTypeDichotomy"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[ArithmeticGroups.PairOrbit](../../ArithmeticGroups/PairOrbit.lean) · [Points.EquivariantFibres](EquivariantFibres.lean) · [ArithmeticGroups.Approximations](../../ArithmeticGroups/Approximations.lean) · [Points.AutomorphicTwins](AutomorphicTwins.lean) · [Points.PositionSeparation](PositionSeparation.lean) · [Separation.EquivariantTypeDichotomy](../../Canonical/Separation/EquivariantTypeDichotomy.lean)
 
 ## Files here
 
@@ -84,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Crossing | 4 | [Points/LabelHaarMeasure](LabelHaarMeasure.lean) → [Vectors/GaussListTranslation](../../Crossing/Vectors/GaussListTranslation.lean) |
 | Local | 3 | [Points/CoordinateContinuity](CoordinateContinuity.lean) → [SpecialPoints/LeafCoordinates](../../Local/SpecialPoints/LeafCoordinates.lean) |
 | Main.lean | 1 | [Points/PositiveWidth](PositiveWidth.lean) → [HodgeMetric/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

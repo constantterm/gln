@@ -16,17 +16,48 @@ One exit from this directory is [ErrorRate](ErrorRate.lean), imported by [TameSy
 
 [RiemannRoch/ErrorRate](ErrorRate.lean) → [Limit/UniformConvergence](../Limit/UniformConvergence.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ErrorRate.lean](ErrorRate.lean#L156) at line 156
+## Statement of `exists_common`
 
-~~~lean
-theorem NormLe.abs_hull_pow_sub_le (x : 𝓕.NormLe N b) (v : 𝓕.Box V fun _ => t) (p : 0 < b) (lo : b ≤ t) (hi : t ≤ k * b) (l : 0 ≤ Λ) :
-~~~
+In this directory, [RiemannRoch.PowerGrowth](PowerGrowth.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ChernClassAdditivity.lean](ChernClassAdditivity.lean#L214) at line 214
+- $( x : X . \mathsf{IsSub} \thinspace k \thinspace Z )$
 
-~~~lean
-theorem Subsheaf.chern_tensor (y : 𝓕.Subsheaf Y) (z : 𝓕.Subsheaf Z) (i : ∀ n, Indep (Y n) (Z n)) :
-~~~
+- $( y : Y . \mathsf{IsSub} \thinspace k \thinspace Z )$
+
+The conclusion is
+
+$$
+\exists C : \mathsf{Sys} \thinspace \Omega , C . \mathsf{IsSub} \thinspace k \thinspace X \land C . \mathsf{IsSub} \thinspace k \thinspace Y \land Y . \mathsf{size} - C . \mathsf{size} \le Z . \mathsf{size} - X . \mathsf{size}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_common
+    (x : X.IsSub k Z)
+    (y : Y.IsSub k Z) :
+    ∃ C : Sys Ω, C.IsSub k X ∧ C.IsSub k Y ∧ Y.size - C.size ≤ Z.size - X.size
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["PowerGrowth"]
+    m2["Basic"]
+    m3["TwoConditionsCost"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[IntersectionForm.Main](../../../MaassForms/Variety/IntersectionForm/Main.lean) · [RiemannRoch.PowerGrowth](PowerGrowth.lean) · [RiemannRoch.Basic](Basic.lean) · [RiemannRoch.TwoConditionsCost](TwoConditionsCost.lean)
 
 ## Files here
 
@@ -65,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaussianFlags | 1 | [RiemannRoch/ChernClassAdditivity](ChernClassAdditivity.lean) → [GaussianFlags/SubsheafHeights](../GaussianFlags/SubsheafHeights.lean) |
 | Limit | 1 | [RiemannRoch/ErrorRate](ErrorRate.lean) → [Limit/UniformConvergence](../Limit/UniformConvergence.lean) |
 | Multipliers | 1 | [RiemannRoch/ErrorRate](ErrorRate.lean) → [Nagata/BallMass](../../Multipliers/Nagata/BallMass.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,57 @@ One exit from this directory is [ChangeOfDivisor](ChangeOfDivisor.lean), importe
 
 [ThetaTensorBasis/ChangeOfDivisor](ChangeOfDivisor.lean) → [EquivariantJacobianMaps/Part04](../EquivariantJacobianMaps/Part04.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ChangeOfDivisor.lean](ChangeOfDivisor.lean#L63) at line 63
+## Statement of `pointField_le_constants`
 
-~~~lean
-theorem thetaPullback_mul_change_divisor (hp : p.Prime) (hU : IsUniversalDomain p K k Ω) {C : Cv K Ω} (hC : C.IsCurveModel) {π : C.CurvePlace₂ → ZarhinThetaJacobians.ThetaQuotientGroup T}
-~~~
+In this directory, [ThetaTensorBasis.ChangeOfDivisor](ChangeOfDivisor.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NormalizedData.lean](NormalizedData.lean#L61) at line 61
+- $\lbrace C : \mathsf{Cv} \thinspace K \thinspace \Omega \rbrace$
 
-~~~lean
-theorem ex_of (hN : NormalizedThetaTensorData) (hD : NormalizedThetaDataProperty) : ThetaTensorBasisPart01.NormalizedThetaDataExists := by
-~~~
+$$
+\lbrace V : C . \mathsf{CurvePlace}_{2} \rbrace
+$$
+
+- $( \mathsf{hV} : C . \mathbf{N1} \thinspace ( \mathsf{k0} \thinspace K \thinspace k \thinspace \Omega ) \thinspace V )$
+
+Here $\mathbf{N1}$ denotes `IsRationalPointOver`.
+
+The conclusion is
+
+$$
+C . \mathsf{ptF} \thinspace ( \mathsf{k0} \thinspace K \thinspace k \thinspace \Omega ) \thinspace V \le \mathsf{k0} \thinspace K \thinspace k \thinspace \Omega
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pointField_le_constants
+    {C : Cv K Ω}
+    {V : C.CurvePlace₂}
+    (hV : C.IsRationalPointOver (k0 K k Ω) V) :
+    C.ptF (k0 K k Ω) V ≤ k0 K k Ω
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NormalizedData"]
+    m1["ChangeOfDivisor"]
+    m2["Avoidance"]
+    m3["Main"]
+    m4["Part04"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ThetaTensorBasis.NormalizedData](NormalizedData.lean) · [ThetaTensorBasis.ChangeOfDivisor](ChangeOfDivisor.lean) · [GeneralPoints.Avoidance](../../Curves/GeneralPoints/Avoidance.lean) · [GenericValues.Main](../../Curves/GenericValues/Main.lean) · [EquivariantJacobianMaps.Part04](../EquivariantJacobianMaps/Part04.lean)
 
 ## Files here
 
@@ -65,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EquivariantJacobianMaps | 1 | [ThetaTensorBasis/ChangeOfDivisor](ChangeOfDivisor.lean) → [EquivariantJacobianMaps/Part04](../EquivariantJacobianMaps/Part04.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

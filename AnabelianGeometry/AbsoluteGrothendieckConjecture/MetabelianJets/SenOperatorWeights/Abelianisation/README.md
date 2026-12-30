@@ -16,17 +16,63 @@ One exit from this directory is [Main](Main.lean), imported by [UniformWeights/M
 
 [Abelianisation/Main](Main.lean) → [MaximalLeafSemisimplicity/Main](../../../UniformWeights/MaximalLeafSemisimplicity/Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L137) at line 137
+## Statement of `abelianisation_action_equivariant`
 
-~~~lean
-theorem ab_main : Ab_Cut p := by
-~~~
+In this directory, [Abelianisation.Forms](Forms.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OccurringWeights.lean](OccurringWeights.lean#L40) at line 40
+- $( \mathsf{hP} : \mathsf{Pair} \thinspace p \thinspace \rho \thinspace V \thinspace \mathsf{act} \thinspace \mathsf{ab} )$
 
-~~~lean
-theorem ab_pos : WeightOneOccurs p := by
-~~~
+- $( \sigma : \mathsf{H0} )$
+
+- $( h \sigma : ( \sigma : \mathbf{N1} \thinspace p ) \in \mathsf{act} . G )$
+
+- $\lbrace v : F \rbrace$
+
+- $( \mathsf{hv} : v \in V )$
+
+Here $\mathbf{N1}$ denotes `padicInertiaSubgroup`.
+
+The conclusion is
+
+$$
+\mathsf{ab} \thinspace ( \rho \thinspace \sigma \thinspace v ) = \mathsf{acZ} \thinspace p \thinspace \mathsf{act} \thinspace \sigma \thinspace ( \mathsf{ab} \thinspace v )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem abelianisation_action_equivariant
+    (hP : Pair p ρ V act ab)
+    (σ : H0)
+    (hσ : (σ : padicInertiaSubgroup p) ∈ act.G)
+    {v : F}
+    (hv : v ∈ V) :
+    ab (ρ σ v) = acZ p act σ (ab v)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PresentationsHeisenberg"]
+    m1["Forms"]
+    m2["FiniteDimension"]
+    m3["WeightsOnInertia"]
+    m4["Main"]
+    m5["ModuleData"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SupportOnEigenvectors.PresentationsHeisenberg](../../../SecondMomentCircles/SupportOnEigenvectors/PresentationsHeisenberg.lean) · [Abelianisation.Forms](Forms.lean) · [OperatorExistence.FiniteDimension](../../../SenOperatorSurfaceGroup/OperatorExistence/FiniteDimension.lean) · [PointExistence.WeightsOnInertia](../../../SenDataSplitting/PointExistence/WeightsOnInertia.lean) · [Abelianisation.Main](Main.lean) · [Abelianisation.ModuleData](ModuleData.lean)
 
 ## Files here
 
@@ -61,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SenOperatorTheorems.lean | 3 | [Abelianisation/Main](Main.lean) → [MetabelianJets/SenOperatorTheorems](../../SenOperatorTheorems.lean) |
 | UniformWeights | 2 | [Abelianisation/Main](Main.lean) → [MaximalLeafSemisimplicity/Main](../../../UniformWeights/MaximalLeafSemisimplicity/Main.lean) |
 | CosetComponents | 1 | [Abelianisation/Forms](Forms.lean) → [CosetComponents/InclusionMatrix](../CosetComponents/InclusionMatrix.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

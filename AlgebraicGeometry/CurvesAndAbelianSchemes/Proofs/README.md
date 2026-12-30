@@ -16,17 +16,48 @@ One exit from this directory is [OpenCommand](OpenCommand.lean), imported by [Cu
 
 [Proofs/OpenCommand](OpenCommand.lean) → [FunctionFields/CurveOfAlgebraicallyClosed](../Theorems/Curves/FunctionFields/CurveOfAlgebraicallyClosed.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [OpenCommand.lean](OpenCommand.lean#L45) at line 45
+## Statement of `rowMain`
 
-~~~lean
-def openNamespaceCore (s : String) : CommandElabM Unit := do
-~~~
+In this subtree, [Places.OrderZeroIff](Places/OrderZeroIff.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AlgebraicCurves/ResidueTheorem.lean](AlgebraicCurves/ResidueTheorem.lean#L8106) at line 8106
+- $\lbrace f : F \rbrace$
 
-~~~lean
-theorem solution
-~~~
+- $( \mathsf{hf} : f \ne 0 )$
+
+The conclusion is
+
+$$
+v . \mathsf{ord} \thinspace f = 0 \leftrightarrow v . \mathsf{adicValuation} \thinspace f = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rowMain
+    {f : F}
+    (hf : f ≠ 0) :
+    v.ord f = 0 ↔ v.adicValuation f = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["OrderZeroIff"]
+    m2["DivisorClassGroup"]
+    m3["FundamentalEquality"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Proofs.OpenCommand](OpenCommand.lean) · [Places.OrderZeroIff](Places/OrderZeroIff.lean) · [AlgebraicCurve.DivisorClassGroup](../Definitions/AlgebraicCurve/DivisorClassGroup.lean) · [PlaceExtensions.FundamentalEquality](../Theorems/Curves/PlaceExtensions/FundamentalEquality.lean)
 
 ## Subdirectories
 
@@ -77,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Theorems | 1,833 | [AlgebraicCurves/ResidueTheorem](AlgebraicCurves/ResidueTheorem.lean) → [RiemannRoch/AlgebraicallyClosed](../Theorems/Curves/RiemannRoch/AlgebraicallyClosed.lean) |
 | Functoriality | 2 | [Schemes/InvertibleTensorSection](Schemes/InvertibleTensorSection.lean) → [AbelianSurfaces/WeilBound](../../../Functoriality/SmallRank/AbelianVarieties/AbelianSurfaces/WeilBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Basic](Basic.lean), imported by [GaloisRepresen
 
 [SelmerConditions/Basic](Basic.lean) → [GaloisForms/Defs](../../LinearMethod/GaloisRepresentations/GaloisForms/Defs.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L210) at line 210
+## Statement of `lev_mono`
 
-~~~lean
-theorem pr_eq_zero_of_generators {U} (hx : Bd ρ v ⊔ Submodule.span R (Set.range x) = L) (hb : b ∈ (ρ.tate A).selmerCocyclesTrivialOn A T U)
-~~~
+In this directory, [SelmerConditions.Basic](Basic.lean#L73) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Point.lean](Point.lean#L175) at line 175
+- $( h : J \subseteq W )$
 
-~~~lean
-theorem dual_surj (hJ : AreLines ρ S ℓ e J) (h0 : SelmerCocycles₂ A ρ S L ℓ J ≤ range (cobd ρ.lin)) {m : ℕ} {x : Fin m → _}
-~~~
+The conclusion is
+
+$$
+\mathsf{lev} \thinspace K \thinspace S \thinspace J \subseteq \mathsf{lev} \thinspace K \thinspace S \thinspace W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lev_mono
+    (h : J ⊆ W) :
+    lev K S J ⊆ lev K S W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DeepPrimes"]
+    m1["SelmerConditions.Basic"]
+    m2["Bundles.Basic"]
+    m3["PoitouTate"]
+    m4["Point"]
+    m5["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Lines.DeepPrimes](../../SelmerGroups/Lines/DeepPrimes.lean) · [SelmerConditions.Basic](Basic.lean) · [Bundles.Basic](../../SelmerGroups/Bundles/Basic.lean) · [Duality.PoitouTate](../../SelmerGroups/Duality/PoitouTate.lean) · [SelmerConditions.Point](Point.lean) · [GaloisForms.Defs](../../LinearMethod/GaloisRepresentations/GaloisForms/Defs.lean)
 
 ## Files here
 
@@ -54,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LinearMethod | 5 | [SelmerConditions/Basic](Basic.lean) → [Crystalline/FormDefs](../../LinearMethod/Crystalline/FormDefs.lean) |
 | Conditions.lean | 1 | [SelmerConditions/Point](Point.lean) → [BoundaryPoints/Conditions](../Conditions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

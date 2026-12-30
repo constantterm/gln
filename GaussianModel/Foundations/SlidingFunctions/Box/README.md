@@ -16,17 +16,52 @@ One exit from this directory is [Crossing](Crossing.lean), imported by [SlidingF
 
 [Box/Crossing](Crossing.lean) → [Recurrence/Main](../Recurrence/Main.lean) → … 4 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Crossing.lean](Crossing.lean#L163) at line 163
+## Statement of `mem_cell`
 
-~~~lean
-theorem fixed_box [Ladder T c M] (N0 : 0 < N) (e : 0 < ε) : ∃ h > 0, ∀ᶠ n in atTop, ∀ t z, High n (Z.pos z) → ∀ p : Nat.Primes, M.Good p → ∀ k : ℕ,
-~~~
+In this directory, [Box.MainMarking](MainMarking.lean#L119) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L34) at line 34
+- $\lbrace \zeta \rbrace$
 
-~~~lean
-theorem box_theorem : Box T c B where
-~~~
+- $( h : B . \mathsf{strength} \thinspace \gamma \thinspace \zeta \ne 0 )$
+
+The conclusion is
+
+$$
+\exists i , \zeta \in B . \mathsf{cell} \thinspace \gamma \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_cell
+    {ζ}
+    (h : B.strength γ ζ ≠ 0) :
+    ∃ i, ζ ∈ B.cell γ i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["MainMarking"]
+    m2["Levels"]
+    m3["Constructions"]
+    m4["Basic"]
+    m5["GateDisplacement"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Box.Defs](Defs.lean) · [Box.MainMarking](MainMarking.lean) · [Systems.Levels](../Systems/Levels.lean) · [FunctionSpace.Constructions](../FunctionSpace/Constructions.lean) · [Box.Basic](Basic.lean) · [MaximumPrinciple.GateDisplacement](../MaximumPrinciple/GateDisplacement.lean)
 
 ## Files here
 
@@ -69,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RationalRelations | 2 | [Box/Basic](Basic.lean) → [RationalRelations/DimensionBound](../RationalRelations/DimensionBound.lean) |
 | Recurrence | 2 | [Box/Crossing](Crossing.lean) → [Recurrence/Main](../Recurrence/Main.lean) |
 | Assembly | 1 | [Box/Main](Main.lean) → [Assembly/Tower](../Assembly/Tower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

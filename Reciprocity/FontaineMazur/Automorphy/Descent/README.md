@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [FontaineMazur/Au
 
 [Descent/Main](Main.lean) → [Automorphy/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L101) at line 101
+## Statement of `primesAbove_rat`
 
-~~~lean
-theorem isCuspidal_rat [Borrowed] {σ : PadicAlgCl ℓ →+* ℂ} {w n : ℕ} {τ : Gal(Ω/ℚ) → PadicAlgCl ℓ} {a : ℕ → Fin n → ℂ}
-~~~
+In this directory, [Descent.Transfer](Transfer.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Transfer.lean](Transfer.lean#L106) at line 106
+- $( v : \mathsf{Place} \thinspace \mathbb{Q} )$
 
-~~~lean
-theorem IsBaseChange.exists_hasInner (h : IsBaseChange f g) (hf : f.IsTemperedAtAlmostAllPlaces) (hB : B.IsTemperedAtAlmostAllPlaces) :
-~~~
+The conclusion is
+
+$$
+\mathsf{primesAbove} \thinspace \mathbb{Q} \thinspace \lbrace v . \mathsf{residueChar} \rbrace = \lbrace v \rbrace
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem primesAbove_rat
+    (v : Place ℚ) :
+    primesAbove ℚ {v.residueChar} = {v}
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Orthogonality"]
+    m1["Transfer"]
+    m2["Induced"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Descent.Orthogonality](Orthogonality.lean) · [Descent.Transfer](Transfer.lean) · [Poles.Induced](../Poles/Induced.lean) · [Descent.Main](Main.lean)
 
 ## Files here
 
@@ -57,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Descent/Main](Main.lean) → [Automorphy/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

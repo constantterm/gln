@@ -16,17 +16,49 @@ One exit from this directory is [FiniteOrderTwists](FiniteOrderTwists.lean), imp
 
 [TwistedRanks/FiniteOrderTwists](FiniteOrderTwists.lean) → [Traces/AutomorphismClosure](../../VirtuallySolubleAction/BoundedFunctions/Traces/AutomorphismClosure.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteOrderTwists.lean](FiniteOrderTwists.lean#L55) at line 55
+## Statement of `binomialSeries_pi_single`
 
-~~~lean
-theorem a1_tw [IsTopologicalGroup G] (η : G →* ℤ_[p]) {h a : ℕ} (H : ∀ H : Subgroup G, IsOpen (H : Set G) → finrank ℂ_[p] (leftCocycleSubmodule ℂ_[p] (NumberFieldCase₂.padicIntToPadicComplex₆ p ∘ η) H) …
-~~~
+In this directory, [TwistedRanks.TorsionPointsContinuous](TorsionPointsContinuous.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteModuleDual.lean](FiniteModuleDual.lean#L98) at line 98
+- $( i : \mathsf{Fin} \thinspace r )$
 
-~~~lean
-theorem dual_induction_on_binomial_eigenvalues (td : FiniteOrderPointsDense₄) (tr : EigenvaluesFromTraces) [Module (IwasawaAlgebra₂ p 1) K] [Module.Finite (IwasawaAlgebra₂ p 1) K] (J : End (IwasawaAlgeb…
-~~~
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\mathsf{bn} \thinspace ( \mathsf{Pi} . \mathsf{single} \thinspace i \thinspace 1 : \mathsf{Fin} \thinspace r \to \mathbb{Z} \mathbf{N1} [ p ] ) = 1 + X \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem binomialSeries_pi_single
+    (i : Fin r) :
+    bn (Pi.single i 1 : Fin r → ℤ_[p]) = 1 + X i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RankOneFiniteOrder"]
+    m1["TorsionPointsContinuous"]
+    m2["PowerSeriesTranslation"]
+    m3["PlacesStatements"]
+    m4["GroupElementsOneVariable"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FrattiniLayer.RankOneFiniteOrder](../../IrreducibleLayers/FrattiniLayer/RankOneFiniteOrder.lean) · [TwistedRanks.TorsionPointsContinuous](TorsionPointsContinuous.lean) · [FrattiniDescent.PowerSeriesTranslation](../../IrreducibleLayers/FrattiniDescent/PowerSeriesTranslation.lean) · [IwasawaAlgebraRigidity.PlacesStatements](../PlacesStatements.lean) · [TwistedRanks.GroupElementsOneVariable](GroupElementsOneVariable.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 3 | [TwistedRanks/LimitCharacter](LimitCharacter.lean) → [Section15/Part04](../../Curves/LemmasTwentyTwo/Section15/Part04.lean) |
 | LemmasTwo | 2 | [TwistedRanks/FiniteModuleDual](FiniteModuleDual.lean) → [LemmasPart15/Part03](../../LemmasTwo/SectionTwo/LemmasPart15/Part03.lean) |
 | VirtuallySolubleAction | 2 | [TwistedRanks/FiniteOrderTwists](FiniteOrderTwists.lean) → [Traces/AutomorphismClosure](../../VirtuallySolubleAction/BoundedFunctions/Traces/AutomorphismClosure.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

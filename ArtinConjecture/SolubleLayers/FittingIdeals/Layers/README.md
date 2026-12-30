@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [GaloisRepresenta
 
 [Layers/Main](Main.lean) → [Points/BoundaryRing](../../LinearMethod/GaloisRepresentations/Points/BoundaryRing.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L171) at line 171
+## Statement of `push_add`
 
-~~~lean
-theorem sec_none : (C.W none).sec S B.sub Q S =
-~~~
+In this directory, [Layers.SumChart](SumChart.lean#L71) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Atlas.lean](Atlas.lean#L133) at line 133
+- $( a \thinspace b : I \to G \to O )$
 
-~~~lean
-theorem sum (h' : Atlas y B Q s F' Z') {κ : Type} [Fintype κ] [DecidableEq κ]
-~~~
+The conclusion is
+
+$$
+\mathsf{push} \thinspace f \thinspace ( a + b ) = \mathsf{push} \thinspace f \thinspace a + \mathsf{push} \thinspace f \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem push_add
+    (a b : I → G → O) :
+    push f (a + b) = push f a + push f b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Gluing"]
+    m1["SumChart"]
+    m2["FixedVectors"]
+    m3["ChartsAndRanks"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Layers.Gluing](Gluing.lean) · [Layers.SumChart](SumChart.lean) · [ConditionAtP.FixedVectors](../ConditionAtP/FixedVectors.lean) · [Layers.ChartsAndRanks](ChartsAndRanks.lean)
 
 ## Files here
 
@@ -65,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Comparison | 2 | [Layers/ResidualRank](ResidualRank.lean) → [Comparison/LatticeAtGaussPoint](../Comparison/LatticeAtGaussPoint.lean) |
 | Bundles | 1 | [Layers/ResidualRank](ResidualRank.lean) → [Bundles/Main](../Bundles/Main.lean) |
 | Divisibility | 1 | [Layers/Main](Main.lean) → [Divisibility/BlockMinors](../Divisibility/BlockMinors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

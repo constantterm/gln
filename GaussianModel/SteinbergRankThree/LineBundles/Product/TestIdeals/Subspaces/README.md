@@ -16,17 +16,49 @@ One exit from this directory is [Lemmas](Lemmas.lean), imported by [WildClass/Tr
 
 [Subspaces/Lemmas](Lemmas.lean) → [Trees/StepProfileDiagonal](../../../../Picard/WildClass/Trees/StepProfileDiagonal.lean) → … 13 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Lemmas.lean](Lemmas.lean#L101) at line 101
+## Statement of `mono_bare`
 
-~~~lean
-theorem exists_apart (i : Curve.sites I ⊆ S) (j : Curve.sites J ⊆ Sᶜ) : ∃ (D' : Grove T₀ I) (E' : Grove T₀ J), Disjoint D'.sites E'.sites ∧
-~~~
+In this directory, [Subspaces.Defs](Defs.lean#L113) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L208) at line 208
+- $( F )$
 
-~~~lean
-theorem active_union (c) : (D.union E d).active (D.unionEquiv E d c) = c.map D.active E.active := by simp
-~~~
+The conclusion is
+
+$$
+( \mathsf{bare} \thinspace \sigma \thinspace A ) . \mathsf{mono} \thinspace F = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mono_bare
+    (F) :
+    (bare σ A).mono F = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Weights"]
+    m1["Defs"]
+    m2["Forest"]
+    m3["Composition"]
+    m4["ExternalProducts"]
+    m5["TestNumbers"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Diagonals.Weights](../../../../Lamination/Diagonals/Weights.lean) · [Subspaces.Defs](Defs.lean) · [TestIdeals.Forest](../Forest.lean) · [Permutation.Composition](../../Permutation/Composition.lean) · [Subspaces.ExternalProducts](ExternalProducts.lean) · [Numbers.TestNumbers](../Numbers/TestNumbers.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BaseDegree.lean | 1 | [Subspaces/Lemmas](Lemmas.lean) → [TestIdeals/BaseDegree](../BaseDegree.lean) |
 | Numbers | 1 | [Subspaces/Defs](Defs.lean) → [Numbers/TestNumbers](../Numbers/TestNumbers.lean) |
 | Picard | 1 | [Subspaces/Lemmas](Lemmas.lean) → [Trees/StepProfileDiagonal](../../../../Picard/WildClass/Trees/StepProfileDiagonal.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

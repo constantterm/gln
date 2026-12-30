@@ -16,17 +16,45 @@ One exit from this directory is [Tensor/RealPowers](Tensor/RealPowers.lean), imp
 
 [Tensor/RealPowers](Tensor/RealPowers.lean) → [Rank/MatrixLayout](../../GaussianModel/AbcAndZeta/Model/Gaussian/Rank/MatrixLayout.lean) → … 16 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [Tensor/RealPowers.lean](Tensor/RealPowers.lean#L39) at line 39
+## Statement of `abv_lt_exp`
 
-~~~lean
-theorem exists_valuedPoint_abv_eq_valuation {K : Type} [Field K] [Algebra O K] (u : Valuation K ℝ≥0)
-~~~
+In this subtree, [Tensor.Scalars](Tensor/Scalars.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Tensor/Classes.lean](Tensor/Classes.lean#L204) at line 204
+- $\lbrace t : \mathbb{R} \rbrace$
 
-~~~lean
-theorem exists_push_le_push_add_sum_boolEdgeWire (a : Classes K V') : ∃ (Q : Finset V') (n : ℕ),
-~~~
+The conclusion is
+
+$$
+\mathsf{abv} \thinspace O \thinspace a \lt . \mathsf{exp} \thinspace t \leftrightarrow a = 0 \lor 0 \lt t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem abv_lt_exp
+    {t : ℝ} :
+    abv O a < .exp t ↔ a = 0 ∨ 0 < t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Scalars"]
+    m2["RealPowers"]
+    m3["Mass"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[AbsoluteValue.Basic](../Valuation/AbsoluteValue/Basic.lean) · [Tensor.Scalars](Tensor/Scalars.lean) · [Tensor.RealPowers](Tensor/RealPowers.lean) · [Tensor.Mass](Tensor/Mass.lean)
 
 ## Subdirectories
 
@@ -50,5 +78,3 @@ theorem exists_push_le_push_add_sum_boolEdgeWire (a : Classes K V') : ∃ (Q : F
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GaussianModel | 4 | [Tensor/RealPowers](Tensor/RealPowers.lean) → [Rank/MatrixLayout](../../GaussianModel/AbcAndZeta/Model/Gaussian/Rank/MatrixLayout.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

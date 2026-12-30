@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [SteinbergRankThr
 
 [RescaledLimit/Main](Main.lean) → [Labels/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `add_eq`
 
-~~~lean
-theorem exists_labelled (Λ : ModelUltralimit 𝒯 (fun _ => L) (fun n => e n) L') (free : (𝒱 : Filter ℕ) ≤ atTop) (ht : Tendsto t 𝒰 𝒯)
-~~~
+In this directory, [RescaledLimit.OperatorLimits](OperatorLimits.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DeepFields.lean](DeepFields.lean#L48) at line 48
+- $\lbrace L : \mathsf{Lin} \rbrace$
 
-~~~lean
-theorem IteratedLimitData.Field.exists_deep (D : ∀ i, Deep W π.𝒲 (K i)) (T : Tests L')
-~~~
+- $( f \thinspace g : L . \mathsf{Map} \thinspace \mathsf{Unit} \thinspace \mathsf{Unit} )$
+
+The conclusion is
+
+$$
+f + g = ( \mathsf{Lin} . \mathsf{Map} . \mathsf{ofMat} \thinspace ( . \mathsf{fst} + . \mathsf{snd} ) ) . \mathsf{comp} \thinspace ( ( f . \mathsf{prod} \thinspace g ) . \mathsf{comp} \thinspace ( . \mathsf{ofMat} \thinspace ( . \mathsf{pair} \thinspace 1 \thinspace 1 ) ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem add_eq
+    {L : Lin}
+    (f g : L.Map Unit Unit) :
+    f + g = (Lin.Map.ofMat (.fst + .snd)).comp ((f.prod g).comp (.ofMat (.pair 1 1)))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Ultrapower"]
+    m1["OperatorLimits"]
+    m2["BoundedOperators"]
+    m3["Defs"]
+    m4["Cuts"]
+    m5["Ultraproduct"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ValuedLimits.Ultrapower](../../../RankTwo/Foundations/ValuedLimits/Ultrapower.lean) · [RescaledLimit.OperatorLimits](OperatorLimits.lean) · [Adic.BoundedOperators](../../Adic/BoundedOperators.lean) · [Approximate.Defs](../Approximate/Defs.lean) · [RescaledLimit.Cuts](Cuts.lean) · [RescaledLimit.Ultraproduct](Ultraproduct.lean)
 
 ## Files here
 
@@ -62,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SteinbergForms | 6 | [RescaledLimit/Cuts](Cuts.lean) → [ConstantLabels/Transport](../../../SteinbergForms/ConstantLabels/Transport.lean) |
 | Main.lean | 1 | [RescaledLimit/Main](Main.lean) → [Labels/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

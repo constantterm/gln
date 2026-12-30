@@ -16,17 +16,56 @@ One exit from this directory is [TensorProductLift](TensorProductLift.lean), imp
 
 [DrinfeldLemma/TensorProductLift](TensorProductLift.lean) → [Purity/Part03](../../GaloisRepresentations/Purity/Part03.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TensorProductLift.lean](TensorProductLift.lean#L108) at line 108
+## Statement of `V_mul`
 
-~~~lean
-theorem lift (hb : Base ka kb l) (h : IsTensorProductOfAlgHoms fA fB) (hA : ExtendsAlgHomToClosure fA eA) (hB : ExtendsAlgHomToClosure fB eB) [Algebra.FiniteType ka B] (d : D) (hd : d ≠ 0) :
-~~~
+In this directory, [DrinfeldLemma.FixedElements](FixedElements.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L8) at line 8
+- $\lbrace t \thinspace x \thinspace y : \Omega \rbrace$
 
-~~~lean
-theorem rig_of (hp : Pts) (hc : Cheb) (hn : Nrm) (hf : CompactMatrixGroups.Fac) : Rig := by
-~~~
+- $\lbrace m \thinspace n : \mathbb{N} \rbrace$
+
+- $( a : x \in V \thinspace F \thinspace t \thinspace m )$
+
+- $( b : y \in V \thinspace F \thinspace t \thinspace n )$
+
+The conclusion is
+
+$$
+x \cdot y \in V \thinspace F \thinspace t \thinspace ( m + n )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem V_mul
+    {t x y : Ω}
+    {m n : ℕ}
+    (a : x ∈ V F t m)
+    (b : y ∈ V F t n) :
+    x * y ∈ V F t (m + n)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["FixedElements"]
+    m2["FixedVectorCount"]
+    m3["TensorProductLift"]
+    m4["FrobeniusDescent"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [DrinfeldLemma.FixedElements](FixedElements.lean) · [SemilinearMaps.FixedVectorCount](../../LinearAlgebra/SemilinearMaps/FixedVectorCount.lean) · [DrinfeldLemma.TensorProductLift](TensorProductLift.lean) · [DrinfeldLemma.FrobeniusDescent](FrobeniusDescent.lean)
 
 ## Files here
 
@@ -64,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GaloisRepresentations | 2 | [DrinfeldLemma/TensorProductLift](TensorProductLift.lean) → [Purity/Part03](../../GaloisRepresentations/Purity/Part03.lean) |
 | Assembly | 1 | [DrinfeldLemma/Main](Main.lean) → [UnramifiedCorrespondence/HigherDimensional](../../Assembly/UnramifiedCorrespondence/HigherDimensional.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

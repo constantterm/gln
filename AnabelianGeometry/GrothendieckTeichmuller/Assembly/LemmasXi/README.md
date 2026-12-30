@@ -16,17 +16,51 @@ One exit from this directory is [Part02](Part02.lean), imported by [ProfiniteGro
 
 [LemmasXi/Part02](Part02.lean) → [ProfiniteCompletion/AssemblyPart01](../../ProfiniteGroups/ProfiniteCompletion/AssemblyPart01.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part02.lean](Part02.lean#L54) at line 54
+## Statement of `discretePathClass_refl_eq_one₃`
 
-~~~lean
-theorem wz_holds₂ : DiscreteWindingNumbers := by
-~~~
+In this directory, [LemmasXi.Part02](Part02.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part05.lean](Part05.lean#L29) at line 29
+- $( x : Y )$
 
-~~~lean
-theorem xiClauseThree_holds : xiClauseThree := by
-~~~
+Here $\mathbf{N1}$ denotes `discretePathClass`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace ( \mathsf{Path} . \mathsf{refl} \thinspace x ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem discretePathClass_refl_eq_one₃
+    (x : Y) :
+    discretePathClass (Path.refl x) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["LemmasXi.Part02"]
+    m2["LoopRelations.Part02"]
+    m3["Part03"]
+    m4["Part04"]
+    m5["AssemblyPart01"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[LemmasXi.Part01](Part01.lean) · [LemmasXi.Part02](Part02.lean) · [LoopRelations.Part02](../../FundamentalGroups/LoopRelations/Part02.lean) · [LemmasXi.Part03](Part03.lean) · [LemmasXi.Part04](Part04.lean) · [ProfiniteCompletion.AssemblyPart01](../../ProfiniteGroups/ProfiniteCompletion/AssemblyPart01.lean)
 
 ## Files here
 
@@ -59,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProfiniteGroups | 5 | [LemmasXi/Part02](Part02.lean) → [ProfiniteCompletion/AssemblyPart01](../../ProfiniteGroups/ProfiniteCompletion/AssemblyPart01.lean) |
 | FundamentalGroups | 1 | [LemmasXi/Part01](Part01.lean) → [LoopRelations/Part03](../../FundamentalGroups/LoopRelations/Part03.lean) |
 | LemmasPhi | 1 | [LemmasXi/Part07](Part07.lean) → [LemmasPhi/Part08](../LemmasPhi/Part08.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

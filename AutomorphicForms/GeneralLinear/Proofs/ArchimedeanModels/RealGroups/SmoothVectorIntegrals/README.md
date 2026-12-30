@@ -16,17 +16,48 @@ One exit from this directory is [HahnBanach](HahnBanach.lean), imported by [Gene
 
 [SmoothVectorIntegrals/HahnBanach](HahnBanach.lean) → [EveryPlace/Assembly](../../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [HahnBanach.lean](HahnBanach.lean#L9) at line 9
+## Statement of `Dat.b1`
 
-~~~lean
-theorem main : SmoothVectorsStableUnderDerivatives → ContinuousFunctionalOfDerivatives := by
-~~~
+In this directory, [SmoothVectorIntegrals.Smoothness](Smoothness.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L56) at line 56
+- $( d : \mathsf{Dat} \thinspace \mathsf{lam} \thinspace X \thinspace a \thinspace b )$
 
-~~~lean
-theorem main : SmoothVectors₃.AllRightTranslationProperties → KernelOperatorPreservesInvariantSpace → SmoothVectorsStableUnderDerivatives → SmoothVectorTranslationBound → ContinuousFunctionalOfDerivativ…
-~~~
+- $( x : H )$
+
+The conclusion is
+
+$$
+1 \le b \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Dat.b1
+    (d : Dat lam X a b)
+    (x : H) :
+    1 ≤ b x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EquivariantDerivative"]
+    m1["Smoothness"]
+    m2["WeightedMeasure"]
+    m3["Bound"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SmoothVectorIntegrals.EquivariantDerivative](EquivariantDerivative.lean) · [SmoothVectorIntegrals.Smoothness](Smoothness.lean) · [SmoothVectorIntegrals.WeightedMeasure](WeightedMeasure.lean) · [InducedPairing.Bound](../InducedPairing/Bound.lean)
 
 ## Files here
 
@@ -62,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Admissibility | 1 | [SmoothVectorIntegrals/WeightedMeasure](WeightedMeasure.lean) → [Admissibility/ConjugationInvariance](../Admissibility/ConjugationInvariance.lean) |
 | ArchimedeanConverse | 1 | [SmoothVectorIntegrals/WeightedMeasure](WeightedMeasure.lean) → [Convolution/LebesgueMeasure](../../../ArchimedeanConverse/Convolution/LebesgueMeasure.lean) |
 | ClassPreservation | 1 | [SmoothVectorIntegrals/WeightedMeasure](WeightedMeasure.lean) → [ClassPreservation/EmbeddingContinuity](../ClassPreservation/EmbeddingContinuity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

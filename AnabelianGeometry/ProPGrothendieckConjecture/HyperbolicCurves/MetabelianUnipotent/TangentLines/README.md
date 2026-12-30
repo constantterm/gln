@@ -16,17 +16,59 @@ One exit from this directory is [Conclusion](Conclusion.lean), imported by [Hype
 
 [TangentLines/Conclusion](Conclusion.lean) → [Assembly/Part04](../../Assembly/Part04.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Conclusion.lean](Conclusion.lean#L7) at line 7
+## Statement of `exists_lw_bz_eq_ev_of_wv`
 
-~~~lean
-theorem g3_holds : G3 := g3_of primitivesFromValuesAndPairing_holds genericZerosParallelPair_holds
-~~~
+In this directory, [TangentLines.RatiosPreserved](RatiosPreserved.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L7) at line 7
+$$
+( \mathsf{tg} : A . \mathbf{N1}_{2} )
+$$
 
-~~~lean
-theorem g3_main (mv : ∀ {p : ℕ} [Fact p.Prime] {X : ClosedCurveField p} {Y : ClosedProPSurfaceGroup p} (A : Cu X Y.Q), A.IsProPGroupOfCurve₂ → (∀ V, ¬ A.IsCuspPlace V) → ∀ n (f : Fin n → X.Ω) (l : Fin n…
-~~~
+- $\lbrace l : Q \to \mathbb{C} \mathbf{N2} [ p ] \rbrace$
+
+$$
+( w : A . \mathsf{HasWeight}_{2} \thinspace \top \thinspace 1 \thinspace l )
+$$
+
+Here $\mathbf{N1}$ denotes `IsProPGroupOfCurve`, $\mathbf{N2}$ denotes `_`.
+
+The conclusion is
+
+$$
+\exists H , A . \mathsf{Lw} \thinspace \top \thinspace H \land \forall V , A . \mathsf{bz} \thinspace 1 \thinspace l \thinspace V = X . \mathsf{ev} \thinspace V \thinspace H
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_lw_bz_eq_ev_of_wv
+    (tg : A.IsProPGroupOfCurve₂)
+    {l : Q → ℂ_[p]}
+    (w : A.HasWeight₂ ⊤ 1 l) :
+    ∃ H, A.Lw ⊤ H ∧ ∀ V, A.bz 1 l V = X.ev V H
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TwistedAction"]
+    m1["RatiosPreserved"]
+    m2["MemLp"]
+    m3["NonHyperelliptic"]
+    m4["Conclusion"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TangentLines.TwistedAction](TwistedAction.lean) · [TangentLines.RatiosPreserved](RatiosPreserved.lean) · [Compatibility.MemLp](../../../../../ForMathlib/Compatibility/MemLp.lean) · [Forms.NonHyperelliptic](../Forms/NonHyperelliptic.lean) · [TangentLines.Conclusion](Conclusion.lean)
 
 ## Files here
 
@@ -66,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [TangentLines/Conclusion](Conclusion.lean) → [Assembly/Part04](../../Assembly/Part04.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

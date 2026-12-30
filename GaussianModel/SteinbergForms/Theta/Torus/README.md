@@ -16,17 +16,47 @@ One exit from this directory is [PolarisationClasses](PolarisationClasses.lean),
 
 [Torus/PolarisationClasses](PolarisationClasses.lean) → [Points/Basic](../../Legs/Points/Basic.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PolarisationClasses.lean](PolarisationClasses.lean#L186) at line 186
+## Statement of `pull_mem_above`
 
-~~~lean
-theorem Polarised.nonempty_basis (y : Polarised A) {w : ℝ} (τ) (h : 0 < w) : Nonempty (y.Basis τ w) :=
-~~~
+In this directory, [Torus.MonomialJetHeight](MonomialJetHeight.lean#L166) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L36) at line 36
+- $\lbrace \nu \thinspace f \rbrace$
 
-~~~lean
-theorem mem_ideal {ν f} : f ∈ y.ideal ν ↔ ∀ d : ι →₀ ℕ, Finsupp.weight y.weight d < ν → coeff d ((Germ.ofMatrix y.frame).pull f) = 0 := by simp [ideal]
-~~~
+The conclusion is
+
+$$
+y . \mathsf{pull} \thinspace f \in \mathsf{above} \thinspace y . \mathsf{weight} \thinspace \nu \leftrightarrow f \in y . \mathsf{ideal} \thinspace \nu
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pull_mem_above
+    {ν f} :
+    y.pull f ∈ above y.weight ν ↔ f ∈ y.ideal ν
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PolarisationClasses"]
+    m1["MonomialJetHeight"]
+    m2["Jets"]
+    m3["Radius"]
+    m4["Sections"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Torus.PolarisationClasses](PolarisationClasses.lean) · [Torus.MonomialJetHeight](MonomialJetHeight.lean) · [Adic.Jets](../Adic/Jets.lean) · [Adic.Radius](../Adic/Radius.lean) · [Adic.Sections](../Adic/Sections.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ManySolutions | 3 | [Torus/Main](Main.lean) → [ManySolutions/Defs](../ManySolutions/Defs.lean) |
 | Adic | 2 | [Torus/MonomialJetHeight](MonomialJetHeight.lean) → [Adic/Sections](../Adic/Sections.lean) |
 | Deformation | 1 | [Torus/PolarisationClasses](PolarisationClasses.lean) → [Sections/RealRayClasses](../../Deformation/Sections/RealRayClasses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

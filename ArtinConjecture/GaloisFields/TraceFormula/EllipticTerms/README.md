@@ -16,11 +16,48 @@ One exit from this directory is [Localization](Localization.lean), imported by [
 
 [EllipticTerms/Localization](Localization.lean) → [VerticalStripBounds/RamifiedPlacesConclusion](../../LFunctions/VerticalStripBounds/RamifiedPlacesConclusion.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Localization.lean](Localization.lean#L46) at line 46
+## Statement of `ell_loc`
 
-~~~lean
-theorem ArtinGalois.EntirenessBoundedConductor.ellLocN_holds : ArtinGalois.EntirenessBoundedConductor.EllLocN := by
-~~~
+In this directory, [EllipticTerms.Localization](Localization.lean#L20) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `EntirenessBoundedConductor`.
+
+The conclusion is
+
+$$
+\mathsf{ArtinGalois} . \mathbf{N1} . \mathsf{EllLoc}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ell_loc :
+    ArtinGalois.EntirenessBoundedConductor.EllLoc
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EllipticSupercuspidal"]
+    m1["Localization"]
+    m2["EllipticLocal"]
+    m3["RamifiedPlacesConclusion"]
+    m4["LocalConsequences"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalReciprocity.EllipticSupercuspidal](../../AutomorphicForms/LocalReciprocity/EllipticSupercuspidal.lean) · [EllipticTerms.Localization](Localization.lean) · [RankinSelberg.EllipticLocal](../../Statements/RankinSelberg/EllipticLocal.lean) · [VerticalStripBounds.RamifiedPlacesConclusion](../../LFunctions/VerticalStripBounds/RamifiedPlacesConclusion.lean) · [BoundedParameters.LocalConsequences](../../GaloisRepresentations/BoundedParameters/LocalConsequences.lean) · [WeilDeligneRestriction.Main](../../GaloisRepresentations/WeilDeligneRestriction/Main.lean)
 
 ## Files here
 
@@ -47,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GaloisRepresentations | 2 | [EllipticTerms/Localization](Localization.lean) → [BoundedParameters/LocalConsequences](../../GaloisRepresentations/BoundedParameters/LocalConsequences.lean) |
 | LFunctions | 1 | [EllipticTerms/Localization](Localization.lean) → [VerticalStripBounds/RamifiedPlacesConclusion](../../LFunctions/VerticalStripBounds/RamifiedPlacesConclusion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

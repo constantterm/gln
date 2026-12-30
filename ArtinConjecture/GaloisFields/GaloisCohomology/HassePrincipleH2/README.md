@@ -16,17 +16,50 @@ One exit from this directory is [LocalGlobalLemma](LocalGlobalLemma.lean), impor
 
 [HassePrincipleH2/LocalGlobalLemma](LocalGlobalLemma.lean) → [TowerCompletions/AbsoluteGaloisGroup](../../../AllFieldsProofs/EveryField/TowerCompletions/AbsoluteGaloisGroup.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalGlobalLemma.lean](LocalGlobalLemma.lean#L7) at line 7
+## Statement of `exists_fld`
 
-~~~lean
-theorem ArtinGalois.BNodes7.localGlobalCohomologyOfParts_holds : ArtinGalois.BNodes7.LocalGlobalCohomologyOfParts := by
-~~~
+In this directory, [HassePrincipleH2.Descent](Descent.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L6) at line 6
+- $\lbrace V : \mathsf{Subgroup} \thinspace \mathsf{AbsGaloisRat} \rbrace$
 
-~~~lean
-theorem ArtinGalois.BNodes9.hassePrincipleH2OfBrauerTwo_holds : ArtinGalois.BNodes9.HassePrincipleH2OfBrauerTwo := by
-~~~
+- $( \mathsf{hV} : \mathsf{IsOpen} \thinspace ( V : \mathsf{Set} \thinspace \mathsf{AbsGaloisRat} ) )$
+
+Here $\mathbf{N1}$ denotes `FiniteDimensional`.
+
+The conclusion is
+
+$$
+\exists K : \mathsf{Fld} , \mathbf{N1} \thinspace \mathbb{Q} \thinspace K \land \mathsf{Gal} \thinspace K = V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_fld
+    {V : Subgroup AbsGaloisRat}
+    (hV : IsOpen (V : Set AbsGaloisRat)) :
+    ∃ K : Fld, FiniteDimensional ℚ K ∧ Gal K = V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RestrictionInjective"]
+    m1["Descent"]
+    m2["HassePrinciple"]
+    m3["TrivializingSubgroup"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[HassePrincipleH2.RestrictionInjective](RestrictionInjective.lean) · [HassePrincipleH2.Descent](Descent.lean) · [GlobalData.HassePrinciple](../../Statements/GlobalData/HassePrinciple.lean) · [HassePrincipleH2.TrivializingSubgroup](TrivializingSubgroup.lean)
 
 ## Files here
 
@@ -60,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFieldsProofs | 2 | [HassePrincipleH2/LocalGlobalLemma](LocalGlobalLemma.lean) → [TowerCompletions/AbsoluteGaloisGroup](../../../AllFieldsProofs/EveryField/TowerCompletions/AbsoluteGaloisGroup.lean) |
 | AutomorphicForms | 2 | [HassePrincipleH2/LocalGlobalLemma](LocalGlobalLemma.lean) → [Towers/FieldLemmas](../../AutomorphicForms/Towers/FieldLemmas.lean) |
 | HassePrinciple | 1 | [HassePrincipleH2/OddPrime](OddPrime.lean) → [HassePrinciple/Cochains](../HassePrinciple/Cochains.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

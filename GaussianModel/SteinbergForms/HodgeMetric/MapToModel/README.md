@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [SteinbergForms/H
 
 [MapToModel/Main](Main.lean) → [HodgeMetric/Main](../Main.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L101) at line 101
+## Statement of `vertex_mem_means`
 
-~~~lean
-@[simp] theorem emb_mapped {ι : Type} [Finite ι] (y) (X : Fn.Sub ι) : (φ.mapped σ).emb y (σ.emb X) = (φ.pt y).emb X := by
-~~~
+In this directory, [MapToModel.Main](Main.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DenseOrbit.lean](DenseOrbit.lean#L14) at line 14
+- $( b \thinspace r )$
 
-~~~lean
-theorem Extends.dense {L} (e : 𝓜.Extends 𝓜' L) (h : ∃ᶠ x in 𝓜.S.generic, ∃ g : G, g • 𝓜.v.pt = x) : ∃ᶠ x in 𝓜'.S.generic, ∃ g : G, g • 𝓜'.v.pt = x :=
-~~~
+The conclusion is
+
+$$
+( T . \mathsf{vertex} \thinspace b \thinspace r ) . \mathsf{mean} \in T . \mathsf{means}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem vertex_mem_means
+    (b r) :
+    (T.vertex b r).mean ∈ T.means
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Variety"]
+    m1["MapToModel.Main"]
+    m2["BaseChange"]
+    m3["Defs"]
+    m4["HodgeMetric.Main"]
+    m5["ChowWeights"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[MapToModel.Variety](Variety.lean) · [MapToModel.Main](Main.lean) · [Variety.BaseChange](../../Variety/BaseChange.lean) · [FibreMap.Defs](../../FilledFibre/FibreMap/Defs.lean) · [HodgeMetric.Main](../Main.lean) · [CoveringMap.ChowWeights](../../Canonical/CoveringMap/ChowWeights.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Crossing | 1 | [MapToModel/DenseOrbit](DenseOrbit.lean) → [Fibres/PartialModel](../../Crossing/Fibres/PartialModel.lean) |
 | FilledFibre | 1 | [MapToModel/Main](Main.lean) → [FibreMap/Covering](../../FilledFibre/FibreMap/Covering.lean) |
 | Main.lean | 1 | [MapToModel/Main](Main.lean) → [HodgeMetric/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

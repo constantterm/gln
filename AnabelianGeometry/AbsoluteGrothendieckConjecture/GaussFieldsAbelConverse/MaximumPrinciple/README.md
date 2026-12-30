@@ -16,17 +16,54 @@ One exit from this directory is [IsometricExtension](IsometricExtension.lean), i
 
 [MaximumPrinciple/IsometricExtension](IsometricExtension.lean) → [GaloisTheoryOfTower/GaussPoints](../../TowersAndLogarithmicForms/GaloisTheoryOfTower/GaussPoints.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IsometricExtension.lean](IsometricExtension.lean#L133) at line 133
+## Statement of `ev_mem_FF0`
 
-~~~lean
-theorem exists_isometric_aut_conj_roots {p : ℕ} [Fact p.Prime] {CC : Type} [NontriviallyNormedField CC]
-~~~
+In this directory, [MaximumPrinciple.Density](Density.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Density.lean](Density.lean#L53) at line 53
+- $( S : \mathbf{N1} \thinspace p \thinspace \mathsf{CC} )$
 
-~~~lean
-theorem exists_isometric_conj_root_fixing_FF0 [CompleteSpace CC] [CharZero CC] [IsAlgClosed CC]
-~~~
+- $( P : \mathsf{MvPolynomial} \thinspace ( \mathsf{Fin} \thinspace S . g ) \thinspace S . C^{\prime} )$
+
+Here $\mathbf{N1}$ denotes `gaussFieldSetting`.
+
+The conclusion is
+
+$$
+\mathsf{ev} \thinspace S \thinspace P \in S . \mathsf{FF0}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ev_mem_FF0
+    (S : gaussFieldSetting p CC)
+    (P : MvPolynomial (Fin S.g) S.C') :
+    ev S P ∈ S.FF0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IsometricExtension"]
+    m1["Density"]
+    m2["GaussFieldDerivations"]
+    m3["MinimalPolynomial"]
+    m4["Existence"]
+    m5["SimpleExtensionClosed"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[MaximumPrinciple.IsometricExtension](IsometricExtension.lean) · [MaximumPrinciple.Density](Density.lean) · [Existence.GaussFieldDerivations](../../GaussFields/LogDerivativeLimits/Existence/GaussFieldDerivations.lean) · [MaximumPrinciple.MinimalPolynomial](MinimalPolynomial.lean) · [GaussFields.Existence](../../SenDataSplitting/GaussFields/Existence.lean) · [KummerKrasner.SimpleExtensionClosed](../KummerKrasner/SimpleExtensionClosed.lean)
 
 ## Files here
 
@@ -71,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | KummerKrasner | 3 | [MaximumPrinciple/Density](Density.lean) → [KummerKrasner/SimpleExtensionClosed](../KummerKrasner/SimpleExtensionClosed.lean) |
 | Main.lean | 3 | [MaximumPrinciple/IsometricExtension](IsometricExtension.lean) → [GaussFieldsAbelConverse/Main](../Main.lean) |
 | TheoremsRestated.lean | 3 | [MaximumPrinciple/IsometricExtension](IsometricExtension.lean) → [GaussFieldsAbelConverse/TheoremsRestated](../TheoremsRestated.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

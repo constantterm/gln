@@ -16,17 +16,48 @@ One exit from this directory is [EigenhomomorphismsKillCusps](Eigenhomomorphisms
 
 [CuspWeights/EigenhomomorphismsKillCusps](EigenhomomorphismsKillCusps.lean) → [PuncturedSurfaceWeights/Main](../Main.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [EigenhomomorphismsKillCusps.lean](EigenhomomorphismsKillCusps.lean#L11) at line 11
+## Statement of `eigenhomKillsCusps_holds_atEveryPrime`
 
-~~~lean
-theorem eigenhomKillsCusps_holds_atEveryPrime : EigenhomKillsCuspsAtEveryPrime p := by
-~~~
+In this directory, [CuspWeights.EigenhomomorphismsKillCusps](EigenhomomorphismsKillCusps.lean#L11) gives the following theorem. Section variables and instances remain in scope.
 
-From [GenusZeroWeights.lean](GenusZeroWeights.lean#L155) at line 155
+Here $\mathbf{N1}$ denotes `EigenhomKillsCuspsAtEveryPrime`.
 
-~~~lean
-theorem g0_of_atEveryPrime (hCuspFormOfCuspidalRep : CuspPropertiesAtEveryPrime p) (hLOC : LocalPropertyAtEveryPrime p) (hCW : EigenhomKillsCuspsAtEveryPrime p) (hTWO : TwofoldProperty p)
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eigenhomKillsCusps_holds_atEveryPrime :
+    EigenhomKillsCuspsAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeightsWellDefined"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Punctured<br/>SurfaceWeights.CuspWeights.EigenhomomorphismsKillCusps"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.Punctured<br/>SurfaceWeights.CuspWeights.EigenhomomorphismsKillCusps"]
+    m3["IntermediateStatements"]
+    m4["Main"]
+    m5["LowerBound"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Weights.WeightsWellDefined](../../HodgeTateWeightsFreeProP/Weights/WeightsWellDefined.lean) · [CuspWeights.EigenhomomorphismsKillCusps](EigenhomomorphismsKillCusps.lean) · [CuspWeights.EigenhomomorphismsKillCusps](../../../../AbsoluteGrothendieckConjecture/PuncturedSurfaceWeights/CuspWeights/EigenhomomorphismsKillCusps.lean) · [PuncturedSurfaceWeights.IntermediateStatements](../IntermediateStatements.lean) · [PuncturedSurfaceWeights.Main](../Main.lean) · [WeightOneMultiplicity.LowerBound](../../GenusZeroAndOpenSubgroups/WeightOneMultiplicity/LowerBound.lean)
 
 ## Files here
 
@@ -56,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 2 | [CuspWeights/EigenhomomorphismsKillCusps](EigenhomomorphismsKillCusps.lean) → [PuncturedSurfaceWeights/Main](../Main.lean) |
 | GenusZeroAndOpenSubgroups | 1 | [CuspWeights/EigenhomomorphismsKillCusps](EigenhomomorphismsKillCusps.lean) → [WeightOneMultiplicity/LowerBound](../../GenusZeroAndOpenSubgroups/WeightOneMultiplicity/LowerBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

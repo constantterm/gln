@@ -16,17 +16,45 @@ One exit from this directory is [Average](Average.lean), imported by [ForMathlib
 
 [Place/Average](Average.lean) → [Height/Absolute](../../Height/Absolute.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Average.lean](Average.lean#L259) at line 259
+## Statement of `isIntegral_iff_abs_finite_le_one`
 
-~~~lean
-theorem finrank_mul_placeAverage_log_abs {μ : Place K → K}
-~~~
+In this directory, [Place.Basic](Basic.lean#L268) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ValuationRing.lean](ValuationRing.lean#L193) at line 193
+- $\lbrace x : K \rbrace$
 
-~~~lean
-theorem comap_realValuation (w : HeightOneSpectrum (𝓞 L)) :
-~~~
+The conclusion is
+
+$$
+\mathsf{IsIntegral} \thinspace \mathbb{Z} \thinspace x \leftrightarrow \forall v , ( \mathsf{finite} \thinspace v ) . \mathsf{abs} \thinspace x \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isIntegral_iff_abs_finite_le_one
+    {x : K} :
+    IsIntegral ℤ x ↔ ∀ v, (finite v).abs x ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Order"]
+    m1["Basic"]
+    m2["Bounds"]
+    m3["Average"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[NumberField.Order](../Order.lean) · [Place.Basic](Basic.lean) · [Determinant.Bounds](../../LinearAlgebra/Determinant/Bounds.lean) · [Place.Average](Average.lean)
 
 ## Files here
 
@@ -65,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Padic | 2 | [Place/AbsoluteValue](AbsoluteValue.lean) → [Place/Basic](../../Padic/Place/Basic.lean) |
 | ClassField | 1 | [Place/AbsoluteValue](AbsoluteValue.lean) → [ClassField/RayClassGroup](../../ClassField/RayClassGroup.lean) |
 | Discriminant | 1 | [Place/ValuationRing](ValuationRing.lean) → [Discriminant/Different](../Discriminant/Different.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

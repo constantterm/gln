@@ -16,17 +16,45 @@ One exit from this directory is [NearlyConstant](NearlyConstant.lean), imported 
 
 [Cells/NearlyConstant](NearlyConstant.lean) → [Multiplicity/PartialPointExtension](../Multiplicity/PartialPointExtension.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NearlyConstant.lean](NearlyConstant.lean#L122) at line 122
+## Statement of `mono`
 
-~~~lean
-theorem exists_local (s : S.nhd ∈ 𝓝ˢ (tsupport ψ)) {𝒜 : Set (F.Sub Unit)} (a : IsCompact 𝒜) (d : 0 < δ) :
-~~~
+In this directory, [Cells.Words](Words.lean#L147) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L78) at line 78
+- $( h : \mathsf{Graded} \thinspace v \thinspace E \thinspace c \thinspace N \thinspace A \thinspace W )$
 
-~~~lean
-theorem exists_fills (top : v.field = ⊤) (s : tsupport ψ ⊆ S.nhd) (e : 0 < ε) : ∃ Δ : Cell F, Δ.Valid v.variety.toPolarised ∧
-~~~
+The conclusion is
+
+$$
+c \le c^{\prime} \to W^{\prime} \le W \to \mathsf{Graded} \thinspace v \thinspace E \thinspace c^{\prime} \thinspace N \thinspace A \thinspace W^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mono
+    (h : Graded v E c N A W) :
+    c ≤ c' → W' ≤ W → Graded v E c' N A W'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Systems"]
+    m1["Words"]
+    m2["FatPointVanishing"]
+    m3["GradedWords"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Variety.Systems](../../../MaassForms/Variety/Systems.lean) · [Cells.Words](Words.lean) · [Surface.FatPointVanishing](../../Surface/FatPointVanishing.lean) · [Ideals.GradedWords](../Multiplicity/Ideals/GradedWords.lean)
 
 ## Files here
 
@@ -65,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ParabolicStabiliser | 3 | [Cells/Embeddings](Embeddings.lean) → [ParabolicStabiliser/CentralFrobenius](../ParabolicStabiliser/CentralFrobenius.lean) |
 | PeriodicPointCount | 3 | [Cells/Main](Main.lean) → [PeriodicPointCount/TileMultiplicity](../PeriodicPointCount/TileMultiplicity.lean) |
 | Uniqueness | 1 | [Cells/Main](Main.lean) → [Uniqueness/LocalCells](../Uniqueness/LocalCells.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

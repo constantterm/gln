@@ -16,17 +16,56 @@ One exit from this directory is [Statement](Statement.lean), imported by [Curves
 
 [GenericPointLifts/Statement](Statement.lean) → [GoodReduction/BaseExtension](../../Curves/GoodReduction/BaseExtension.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L13) at line 13
+## Statement of `liftPreservesGeneratorConjugacy_lt`
 
-~~~lean
-def TowerAutomorphismExtension : Prop :=
-~~~
+In this directory, [GenericPointLifts.ConjugateLemmas](ConjugateLemmas.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RestrictionToTower.lean](RestrictionToTower.lean#L40) at line 40
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem restriction_preserves_tower_image : GenericPointIsoRestriction := by
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $( V : \mathbf{N1} \thinspace K )$
+
+- $( x : K )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+V . \mathsf{valuation} \thinspace x \lt 1 \leftrightarrow x = 0 \lor x^{-1} \notin V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem liftPreservesGeneratorConjugacy_lt
+    {K : Type}
+    [Field K]
+    (V : ValuationSubring K)
+    (x : K) :
+    V.valuation x < 1 ↔ x = 0 ∨ x⁻¹ ∉ V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RestrictionToTower"]
+    m1["ConjugateLemmas"]
+    m2["ConjugateUnderLift"]
+    m3["PointPushingCount"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[GenericPointLifts.RestrictionToTower](RestrictionToTower.lean) · [GenericPointLifts.ConjugateLemmas](ConjugateLemmas.lean) · [GenericPointLifts.ConjugateUnderLift](ConjugateUnderLift.lean) · [GoodReduction.PointPushingCount](../../Assembly/GoodReduction/PointPushingCount.lean)
 
 ## Files here
 
@@ -77,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | OuterActionFactoring | 3 | [GenericPointLifts/Statement](Statement.lean) → [OuterActionFactoring/StabilizerStable](../OuterActionFactoring/StabilizerStable.lean) |
 | Valuations | 3 | [GenericPointLifts/Statement](Statement.lean) → [TowerPlaces/Main](../../Valuations/TowerPlaces/Main.lean) |
 | Curves | 2 | [GenericPointLifts/Statement](Statement.lean) → [GoodReduction/BaseExtension](../../Curves/GoodReduction/BaseExtension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

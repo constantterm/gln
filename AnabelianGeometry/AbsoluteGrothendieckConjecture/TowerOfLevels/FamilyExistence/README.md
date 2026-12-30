@@ -16,17 +16,58 @@ One exit from this directory is [Existence](Existence.lean), imported by [Absolu
 
 [FamilyExistence/Existence](Existence.lean) → [TowerOfLevels/Results](../Results.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L34) at line 34
+## Statement of `top_beta_add`
 
-~~~lean
-theorem approximantFamilyExists_of_in₂ (hI : In p) : ApproximantFamilyExists p := by
-~~~
+In a related module on the import path, [TowerOfLevels.Main](../Main.lean#L73) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L34) at line 34
+- $\lbrace X : \mathsf{Ctx} \thinspace p \rbrace$
 
-~~~lean
-theorem approximantFamilyExists_holds₁₀ (hI : In p) : ApproximantFamilyExists p := by
-~~~
+- $\lbrace M : \mathsf{Mod} \thinspace X \rbrace$
+
+- $( z : \mathsf{Pt} \thinspace M )$
+
+- $( a \thinspace b : M . B )$
+
+The conclusion is
+
+$$
+z . \beta \thinspace ( a + b ) = z . \beta \thinspace a + z . \beta \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem top_beta_add
+    {X : Ctx p}
+    {M : Mod X}
+    (z : Pt M)
+    (a b : M.B) :
+    z.β (a + b) = z.β a + z.β b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.TowerOfLevels.FamilyExistence.FineStep"]
+    m2["Existence"]
+    m3["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>TowerOfLevels.FamilyExistence.FineStep"]
+    m4["Statement"]
+    m5["ClassStabiliser"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m4 --> m0
+    m0 --> m5
+```
+
+[TowerOfLevels.Main](../Main.lean) · [FamilyExistence.FineStep](FineStep.lean) · [FamilyExistence.Existence](Existence.lean) · [FamilyExistence.FineStep](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TowerOfLevels/FamilyExistence/FineStep.lean) · [TowerOfLevels.Statement](../Statement.lean) · [ClassPeriods.ClassStabiliser](../ClassPeriods/ClassStabiliser.lean)
 
 ## Files here
 
@@ -58,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FiniteCentres | 2 | [FamilyExistence/Existence](Existence.lean) → [FiniteCentres/FormKillsCentre](../FiniteCentres/FormKillsCentre.lean) |
 | Main02.lean | 1 | [FamilyExistence/Main](Main.lean) → [TowerOfLevels/Main02](../Main02.lean) |
 | Results.lean | 1 | [FamilyExistence/Existence](Existence.lean) → [TowerOfLevels/Results](../Results.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

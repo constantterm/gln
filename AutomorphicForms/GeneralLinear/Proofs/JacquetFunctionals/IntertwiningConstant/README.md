@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [IntertwiningConstant/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `fin`
 
-~~~lean
-theorem main : InducedSpaceStability → ElementaryMatricesGenerateUnipotent → SimpleRootIntertwiningIntegral → St_big1 → SignedSimpleRootBruhat → OneVariableTateIntegralFormula → ExistsBumpNonzeroIntegra…
-~~~
+In this directory, [IntertwiningConstant.Cancellation](Cancellation.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Cancellation.lean](Cancellation.lean#L49) at line 49
+- $( a \thinspace K \thinspace \mathsf{I0} \thinspace P : \mathbb{C} )$
 
-~~~lean
-theorem fin (a K I0 P : ℂ) (h0 : I0 ≠ 0) (hP : P ≠ 0) (h : K * I0 * P = a * (I0 * P)) : a = K := by
-~~~
+- $( \mathsf{h0} : \mathsf{I0} \ne 0 )$
+
+- $( \mathsf{hP} : P \ne 0 )$
+
+- $( h : K \cdot \mathsf{I0} \cdot P = a \cdot ( \mathsf{I0} \cdot P ) )$
+
+The conclusion is
+
+$$
+a = K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fin
+    (a K I0 P : ℂ)
+    (h0 : I0 ≠ 0)
+    (hP : P ≠ 0)
+    (h : K * I0 * P = a * (I0 * P)) :
+    a = K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntertwinerValue"]
+    m1["Cancellation"]
+    m2["Main"]
+    m3["WeylConjugation"]
+    m4["FunctionalNonzero"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[IntertwiningConstant.IntertwinerValue](IntertwinerValue.lean) · [IntertwiningConstant.Cancellation](Cancellation.lean) · [IntertwiningConstant.Main](Main.lean) · [BolIdentity.WeylConjugation](../BolIdentity/WeylConjugation.lean) · [Intertwining.FunctionalNonzero](../Intertwining/FunctionalNonzero.lean)
 
 ## Files here
 
@@ -60,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Intertwining | 1 | [IntertwiningConstant/Cancellation](Cancellation.lean) → [Intertwining/FunctionalNonzero](../Intertwining/FunctionalNonzero.lean) |
 | TateIntegrals | 1 | [IntertwiningConstant/Cancellation](Cancellation.lean) → [TateIntegrals/AdditiveKernel](../TateIntegrals/AdditiveKernel.lean) |
 | Transitivity | 1 | [IntertwiningConstant/Cancellation](Cancellation.lean) → [Transitivity/Holomorphy](../Transitivity/Holomorphy.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

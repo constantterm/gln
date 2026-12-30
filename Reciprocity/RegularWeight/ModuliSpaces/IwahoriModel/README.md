@@ -16,17 +16,49 @@ One exit from this directory is [MonogenicCotangent](MonogenicCotangent.lean), i
 
 [IwahoriModel/MonogenicCotangent](MonogenicCotangent.lean) → [IwahoriLevel/IntegralPoints](../IwahoriLevel/IntegralPoints.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MonogenicCotangent.lean](MonogenicCotangent.lean#L765) at line 765
+## Statement of `mem_jSub`
 
-~~~lean
-theorem ThDat.nu_θ (Θ : ThDat M ν val) (hν : NuAx ν) (v : Over k w) (p : T.Pt) (δ : UnitarySimilitudeGroupType B C) (a a' : Θ.A)
-~~~
+In this directory, [IwahoriModel.DoubleCosetSum](DoubleCosetSum.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Charts.lean](Charts.lean#L584) at line 584
+- $\lbrace g \thinspace a : G \rbrace$
 
-~~~lean
-theorem familyFrameDeterminants_of_rest (om : UnitaryShimuraModels.HodgeBundleExists₂) (ob : UnitaryShimuraModels.ModuliObjectBaseChange) (en : UnitaryShimuraModels.Entry) (h : IsogRest) : FamilyFrameDe…
-~~~
+The conclusion is
+
+$$
+a \in \mathsf{jSub} \thinspace H \thinspace g \leftrightarrow a \in H \land g^{-1} \cdot a \cdot g \in H
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_jSub
+    {g a : G} :
+    a ∈ jSub H g ↔ a ∈ H ∧ g⁻¹ * a * g ∈ H
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["DoubleCosetSum"]
+    m2["GenericFibre"]
+    m3["ModelsOverTrait"]
+    m4["RealValuation"]
+    m5["CentralMultiplier"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[IwahoriModel.Defs](Defs.lean) · [IwahoriModel.DoubleCosetSum](DoubleCosetSum.lean) · [IwahoriModel.GenericFibre](GenericFibre.lean) · [IwahoriModel.ModelsOverTrait](ModelsOverTrait.lean) · [IwahoriModel.RealValuation](RealValuation.lean) · [IwahoriModel.CentralMultiplier](CentralMultiplier.lean)
 
 ## Files here
 
@@ -83,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | IwahoriLevel | 19 | [IwahoriModel/Charts](Charts.lean) → [IwahoriLevel/IntegralPoints](../IwahoriLevel/IntegralPoints.lean) |
 | AbelianVarieties | 10 | [IwahoriModel/Charts](Charts.lean) → [HeckeIsogenies/IsogenyPoints](../../AbelianVarieties/HeckeIsogenies/IsogenyPoints.lean) |
 | Schemes | 1 | [IwahoriModel/Defs](Defs.lean) → [NormalisationTower/IntermediateStatements](../../Schemes/NormalisationTower/IntermediateStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

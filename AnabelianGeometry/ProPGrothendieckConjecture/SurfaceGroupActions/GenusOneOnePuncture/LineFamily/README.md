@@ -16,17 +16,49 @@ One exit from this directory is [Levels](Levels.lean), imported by [MarkedGroups
 
 [LineFamily/Levels](Levels.lean) → [AffineCurveTowers/UnramifiedSubfield](../../../MarkedGroups/AffineCurveTowers/UnramifiedSubfield.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Levels.lean](Levels.lean#L58) at line 58
+## Statement of `exists_isOpen_mem_fixed`
 
-~~~lean
-theorem gaussPointInertiaCentralises_holds : GaussPointInertiaCentralises := by
-~~~
+In this directory, [LineFamily.LocallyFiniteOrder](LocallyFiniteOrder.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocallyFiniteOrder.lean](LocallyFiniteOrder.lean#L73) at line 73
+- $( z : T . \mathsf{KK} )$
 
-~~~lean
-theorem loopCyclotomicPower_holds : LoopCyclotomicPower := by
-~~~
+The conclusion is
+
+$$
+\exists N : \mathsf{Subgroup} \thinspace Q , \mathsf{IsOpen} \thinspace ( N : \mathsf{Set} \thinspace Q ) \land z \in \mathsf{fx} \thinspace k \thinspace T . \mathsf{af} \thinspace N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_isOpen_mem_fixed
+    (z : T.KK) :
+    ∃ N : Subgroup Q, IsOpen (N : Set Q) ∧ z ∈ fx k T.af N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["LocallyFiniteOrder"]
+    m2["QuotientTower"]
+    m3["LocalCoordinate"]
+    m4["Lemmas"]
+    m5["Example"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LineFamily.Statement](Statement.lean) · [LineFamily.LocallyFiniteOrder](LocallyFiniteOrder.lean) · [CurveGroupHomomorphisms.QuotientTower](../../../CurveGroupHomomorphisms/QuotientTower.lean) · [OpenImageFamilies.LocalCoordinate](../../OpenImageFamilies/LocalCoordinate.lean) · [AffineCurveTowers.Lemmas](../../../MarkedGroups/AffineCurveTowers/Lemmas.lean) · [Assembly.Example](../Assembly/Example.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MarkedGroups | 6 | [LineFamily/Levels](Levels.lean) → [AffineCurveTowers/HyperellipticQuotient](../../../MarkedGroups/AffineCurveTowers/HyperellipticQuotient.lean) |
 | Curves | 1 | [LineFamily/InvolutionLevel](InvolutionLevel.lean) → [Part01/Part10](../../../Curves/Part01/Part01/Part10.lean) |
 | FourPuncturedLine | 1 | [LineFamily/LocallyFiniteOrder](LocallyFiniteOrder.lean) → [Tower/OneCoordinate](../../../FourPuncturedLine/Tower/OneCoordinate.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,60 @@ One exit from this directory is [Main](Main.lean), imported by [AllFields/Assemb
 
 [Support/Main](Main.lean) → [Assembly/PatchedChains](../PatchedChains.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L90) at line 90
+## Statement of `sees`
 
-~~~lean
-theorem sees {Th : Theory E O} (H : Pa.Imports) (h1 : Th.ComplexesTheorems) (gv : Pa.toEnds.Gives Th) : Sees Pa Th := by
-~~~
+In this directory, [Support.Main](Main.lean#L90) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L8) at line 8
+- $\lbrace \mathsf{Th} : \mathsf{Theory} \thinspace E \thinspace O \rbrace$
 
-~~~lean
-abbrev Terms (S : F.Lev) (R : Type) : Type := List (R × List ({w : F.Prime // w.place ∉ S} × ℕ))
-~~~
+- $( H : \mathsf{Pa} . \mathsf{Imports} )$
+
+- $( \mathsf{h1} : \mathsf{Th} . \mathbf{N1} )$
+
+- $( \mathsf{gv} : \mathsf{Pa} . \mathsf{toEnds} . \mathsf{Gives} \thinspace \mathsf{Th} )$
+
+Here $\mathbf{N1}$ denotes `ComplexesTheorems`.
+
+The conclusion is
+
+$$
+\mathsf{Sees} \thinspace \mathsf{Pa} \thinspace \mathsf{Th}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sees
+    {Th : Theory E O}
+    (H : Pa.Imports)
+    (h1 : Th.ComplexesTheorems)
+    (gv : Pa.toEnds.Gives Th) :
+    Sees Pa Th
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CohenMacaulayPoint"]
+    m1["Main"]
+    m2["Defs"]
+    m3["ResolutionHeight"]
+    m4["PatchedChains"]
+    m5["Stalk"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Support.CohenMacaulayPoint](CohenMacaulayPoint.lean) · [Support.Main](Main.lean) · [Support.Defs](Defs.lean) · [Support.ResolutionHeight](ResolutionHeight.lean) · [Assembly.PatchedChains](../PatchedChains.lean) · [KoszulRetracts.Stalk](../../EveryField/PatchedComplexes/KoszulRetracts/Stalk.lean)
 
 ## Files here
 
@@ -62,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | OrdinarySupport.lean | 1 | [Support/ResolutionHeight](ResolutionHeight.lean) → [Assembly/OrdinarySupport](../OrdinarySupport.lean) |
 | PatchedChains.lean | 1 | [Support/Main](Main.lean) → [Assembly/PatchedChains](../PatchedChains.lean) |
 | Patching.lean | 1 | [Support/ResolutionHeight](ResolutionHeight.lean) → [Assembly/Patching](../Patching.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

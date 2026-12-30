@@ -16,17 +16,47 @@ One exit from this directory is [Bockstein](Bockstein.lean), imported by [Compan
 
 [PositionSections/Bockstein](Bockstein.lean) → [Exponentials/DualNumbers](../../../Companions/Exponentials/DualNumbers.lean) → … 12 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Bockstein.lean](Bockstein.lean#L122) at line 122
+## Statement of `cst_mul`
 
-~~~lean
-theorem bockstein (hp : p ≠ 2) (d : G.dir ≠ 0) {o y v} (l : G.Lead (ofChar γ) o y v) (h : ∀ f ∈ G.far, cls (G.fib (ofChar γ) f) (G.ev f y) = 0) :
-~~~
+In this directory, [PositionSections.Basic](Basic.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L128) at line 128
+- $( \delta )$
 
-~~~lean
-theorem lead_mul (h : IsPeriod φ V U) {o y v} (l : G.Lead V o y v) : G.Lead U o (fun w => φ.map (up G) *ᵥ y w) fun w => φ *ᵥ v w := by
-~~~
+The conclusion is
+
+$$
+\mathsf{cst} \thinspace G \thinspace ( \gamma \cdot \delta ) = \mathsf{cst} \thinspace G \thinspace \gamma \cdot \mathsf{cst} \thinspace G \thinspace \delta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cst_mul
+    (δ) :
+    cst G (γ * δ) = cst G γ * cst G δ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Basic"]
+    m2["Bockstein"]
+    m3["DualExponentials"]
+    m4["PolarParts"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[GoodPosition.Defs](../Defs.lean) · [PositionSections.Basic](Basic.lean) · [PositionSections.Bockstein](Bockstein.lean) · [PositionSections.DualExponentials](DualExponentials.lean) · [Exponentials.PolarParts](../../../Companions/Exponentials/PolarParts.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Companions | 2 | [PositionSections/Bockstein](Bockstein.lean) → [Exponentials/DualNumbers](../../../Companions/Exponentials/DualNumbers.lean) |
 | FirstKindCurves.lean | 2 | [PositionSections/Bockstein](Bockstein.lean) → [GoodPosition/FirstKindCurves](../FirstKindCurves.lean) |
 | SecondKindTwists.lean | 1 | [PositionSections/DualExponentials](DualExponentials.lean) → [GoodPosition/SecondKindTwists](../SecondKindTwists.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

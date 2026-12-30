@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [ConstantClasses/
 
 [PlaneRestriction/Main](Main.lean) → [Nonpersistence/NoPersistentClass](../Nonpersistence/NoPersistentClass.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L41) at line 41
+## Statement of `op_neg_atEveryPrime`
 
-~~~lean
-theorem op_main_atEveryPrime (p : ℕ) [Fact p.Prime] : Onp_Cut_atEveryPrime p := by
-~~~
+In this directory, [PlaneRestriction.ActionInversion](ActionInversion.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ActionInversion.lean](ActionInversion.lean#L69) at line 69
+$$
+( b : s . \mathsf{BaseProperties}_{2} \thinspace H )
+$$
 
-~~~lean
-theorem op_sub_atEveryPrime (b : s.BaseProperties₂ H) (σ : s.Γ) (f : padicIntMvPowerSeries p M.h) :
-~~~
+- $( a : M . B )$
+
+The conclusion is
+
+$$
+s . \beta \thinspace ( - a ) = - s . \beta \thinspace a \land s . \gamma \thinspace ( - a ) = - s . \gamma \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem op_neg_atEveryPrime
+    (b : s.BaseProperties₂ H)
+    (a : M.B) :
+    s.β (-a) = -s.β a ∧ s.γ (-a) = -s.γ a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StepStatements"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>ConstantClasses.PlaneRestriction.ActionInversion"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>ConstantClasses.PlaneRestriction.ActionInversion"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ConstantClasses.StepStatements](../StepStatements.lean) · [PlaneRestriction.ActionInversion](ActionInversion.lean) · [PlaneRestriction.ActionInversion](../../../../AbsoluteGrothendieckConjecture/ConstantClasses/PlaneRestriction/ActionInversion.lean) · [PlaneRestriction.Main](Main.lean)
 
 ## Files here
 
@@ -53,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Nonpersistence | 1 | [PlaneRestriction/Main](Main.lean) → [Nonpersistence/NoPersistentClass](../Nonpersistence/NoPersistentClass.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

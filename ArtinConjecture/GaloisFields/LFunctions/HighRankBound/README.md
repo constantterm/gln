@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/MeanV
 
 [HighRankBound/Main](Main.lean) → [MeanValueAssembly/Main](../MeanValueAssembly/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L5) at line 5
+## Statement of `one_mem_lenK_one`
 
-~~~lean
-theorem ArtinGalois.MeanValueTheory.high_holds : ArtinGalois.MeanValueTheory.High := ArtinGaloisProofs.A6High.high_main ArtinGalois.FactorConvergenceClaims.fAbs_holds ArtinGalois.FactorConvergenceClaims…
-~~~
+In this directory, [HighRankBound.IntegrandHypotheses](IntegrandHypotheses.lean#L84) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ParametricIntegralHolomorphy.lean](ParametricIntegralHolomorphy.lean#L7) at line 7
+- $( i : W . \mathsf{Fam} )$
 
-~~~lean
-theorem diffOn_integral {α : Type*} [MeasurableSpace α] {μ : Measure α} {U : Set ℂ} (hU : IsOpen U)
-~~~
+The conclusion is
+
+$$
+( 1 : W . K \to \mathbb{C} ) \in W . \mathsf{LenK} \thinspace i \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma one_mem_lenK_one
+    (i : W.Fam) :
+    (1 : W.K → ℂ) ∈ W.LenK i 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FamilyBound"]
+    m1["IntegrandHypotheses"]
+    m2["LineWeightBound"]
+    m3["TermBoundEstimate"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[HighRankBound.FamilyBound](FamilyBound.lean) · [HighRankBound.IntegrandHypotheses](IntegrandHypotheses.lean) · [HighRankBound.LineWeightBound](LineWeightBound.lean) · [HighRankBound.TermBoundEstimate](TermBoundEstimate.lean)
 
 ## Files here
 
@@ -89,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GammaFactors | 1 | [HighRankBound/ParametricIntegralHolomorphy](ParametricIntegralHolomorphy.lean) → [GammaFactors/UnitTwistProducts](../GammaFactors/UnitTwistProducts.lean) |
 | MeanValueAssembly | 1 | [HighRankBound/Main](Main.lean) → [MeanValueAssembly/Main](../MeanValueAssembly/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

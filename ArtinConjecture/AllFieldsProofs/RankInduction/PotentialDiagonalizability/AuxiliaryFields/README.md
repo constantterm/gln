@@ -16,17 +16,55 @@ One exit from this directory is [DistinctHodgeWeights](DistinctHodgeWeights.lean
 
 [AuxiliaryFields/DistinctHodgeWeights](DistinctHodgeWeights.lean) → [Connection/Main](../Connection/Main.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [DistinctHodgeWeights.lean](DistinctHodgeWeights.lean#L16) at line 16
+## Statement of `hodge_inj`
 
-~~~lean
-theorem hodge_inj (C : Const p) (w : ℕ) (γ : PadicAbsoluteGaloisGroup₂ p) : Function.Injective (hodge C w γ) :=
-~~~
+In this directory, [AuxiliaryFields.DistinctHodgeWeights](DistinctHodgeWeights.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KummerTower.lean](KummerTower.lean#L8) at line 8
+- $( C : \mathsf{Const} \thinspace p )$
 
-~~~lean
-theorem kummer (𝒦 : PField p) (h : Plain 𝒦) (π : PadicAlgCl p) (hπ : IsUnifL 𝒦 π) (x : PadicHodge.Fl p)
-~~~
+- $( w : \mathbb{N} )$
+
+$$
+( \gamma : \mathbf{N1}_{2} \thinspace p )
+$$
+
+Here $\mathbf{N1}$ denotes `PadicAbsoluteGaloisGroup`.
+
+The conclusion is
+
+$$
+\mathsf{Function} . \mathsf{Injective} \thinspace ( \mathsf{hodge} \thinspace C \thinspace w \thinspace \gamma )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hodge_inj
+    (C : Const p)
+    (w : ℕ)
+    (γ : PadicAbsoluteGaloisGroup₂ p) :
+    Function.Injective (hodge C w γ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Potential<br/>DiagonalisabilityDefs"]
+    m1["DistinctHodgeWeights"]
+    m2["Main"]
+    m3["Potential<br/>Diagonalisability"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+```
+
+[Automorphy.PotentialDiagonalisabilityDefs](../../../../AllFields/EveryField/Automorphy/PotentialDiagonalisabilityDefs.lean) · [AuxiliaryFields.DistinctHodgeWeights](DistinctHodgeWeights.lean) · [Connection.Main](../Connection/Main.lean) · [Automorphy.PotentialDiagonalisability](../../../../AllFields/EveryField/Automorphy/PotentialDiagonalisability.lean)
 
 ## Files here
 
@@ -68,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RationalData | 8 | [AuxiliaryFields/Frame](Frame.lean) → [RationalData/Main](../RationalData/Main.lean) |
 | Perturbation | 7 | [AuxiliaryFields/Frame](Frame.lean) → [Perturbation/GaloisTwist](../Perturbation/GaloisTwist.lean) |
 | DiagonalEnds | 6 | [AuxiliaryFields/Frame](Frame.lean) → [DiagonalEnds/ConnectionToDiagonal](../DiagonalEnds/ConnectionToDiagonal.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

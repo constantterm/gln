@@ -16,17 +16,46 @@ One exit from this directory is [FibreSum](FibreSum.lean), imported by [CurvesOv
 
 [Transfer/FibreSum](FibreSum.lean) → [MainTheorems/AllIsomorphisms](../../MainTheorems/AllIsomorphisms.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FibreSum.lean](FibreSum.lean#L43) at line 43
+## Statement of `rc_zero`
 
-~~~lean
-theorem rc_of : SumsOverFibres := by
-~~~
+In this directory, [Transfer.FibreSum](FibreSum.lean#L14) gives the following theorem. Section variables and instances remain in scope.
 
-From [Cosets.lean](Cosets.lean#L43) at line 43
+Here $\mathbf{N1}$ denotes `PointwiseFixingSubgroup`.
 
-~~~lean
-theorem coset_transfer_pow (m : s ∈ G) (n : ℕ) : rcT J q e (s ^ n) = n • rcT J q e s := by
-~~~
+The conclusion is
+
+$$
+\forall s \in X . \mathbf{N1} \thinspace ( \mathsf{insert} \thinspace f \thinspace X . \mathsf{ConstantField}_{3} ) , \mathsf{rcT} \thinspace A . J \thinspace q \thinspace e \thinspace s = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rc_zero :
+    ∀ s ∈ X.PointwiseFixingSubgroup (insert f X.ConstantField₃), rcT A.J q e s = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cosets"]
+    m1["FibreSum"]
+    m2["ConstantFibreSum"]
+    m3["Part01"]
+    m4["AllIsomorphisms"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Transfer.Cosets](Cosets.lean) · [Transfer.FibreSum](FibreSum.lean) · [FibreSums.ConstantFibreSum](../../../SurfaceGroupActions/FibreSums/ConstantFibreSum.lean) · [Assembly.Part01](../../../SurfaceGroupActions/PadicSimpson/Assembly/Part01.lean) · [MainTheorems.AllIsomorphisms](../../MainTheorems/AllIsomorphisms.lean)
 
 ## Files here
 
@@ -54,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MainTheorems | 1 | [Transfer/FibreSum](FibreSum.lean) → [MainTheorems/AllIsomorphisms](../../MainTheorems/AllIsomorphisms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [SubspaceAsLine](SubspaceAsLine.lean), imported 
 
 [TensorForms/SubspaceAsLine](SubspaceAsLine.lean) → [MumfordTateGroup/IdealSpan](../../GaloisRepresentations/MumfordTateGroup/IdealSpan.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SubspaceAsLine.lean](SubspaceAsLine.lean#L138) at line 138
+## Statement of `tensorPolynomial_zero`
 
-~~~lean
-theorem exists_line (L : Submodule S ((Fin δ → Fin (n + 1)) → Ten S (Fin δ) (n + 1))) :
-~~~
+In this directory, [TensorForms.SubspaceAsLine](SubspaceAsLine.lean#L81) gives the following theorem. Section variables and instances remain in scope.
 
-From [Pluecker.lean](Pluecker.lean#L221) at line 221
+The conclusion is
 
-~~~lean
-theorem pluecker {S : Type} [Field S] {r : ℕ} (p : Fin r → Fin n → S) (hp : LinearIndependent S p) :
-~~~
+$$
+\mathsf{pw} \thinspace ( 0 : ( \mathsf{Fin} \thinspace \delta \to \mathsf{Fin} \thinspace ( n + 1 ) ) \to \mathsf{Ten} \thinspace S \thinspace ( \mathsf{Fin} \thinspace \delta ) \thinspace ( n + 1 ) ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tensorPolynomial_zero :
+    pw (0 : (Fin δ → Fin (n + 1)) → Ten S (Fin δ) (n + 1)) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InducedDerivation"]
+    m1["SubspaceAsLine"]
+    m2["Pluecker"]
+    m3["LieAlgebraBasis"]
+    m4["IdealSpan"]
+    m5["IdealZeros"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TensorForms.InducedDerivation](InducedDerivation.lean) · [TensorForms.SubspaceAsLine](SubspaceAsLine.lean) · [TensorForms.Pluecker](Pluecker.lean) · [StabilizerOrbits.LieAlgebraBasis](../../RealGroups/StabilizerOrbits/LieAlgebraBasis.lean) · [MumfordTateGroup.IdealSpan](../../GaloisRepresentations/MumfordTateGroup/IdealSpan.lean) · [MumfordTateGroup.IdealZeros](../../GaloisRepresentations/MumfordTateGroup/IdealZeros.lean)
 
 ## Files here
 
@@ -55,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GaloisRepresentations | 2 | [TensorForms/SubspaceAsLine](SubspaceAsLine.lean) → [MumfordTateGroup/IdealSpan](../../GaloisRepresentations/MumfordTateGroup/IdealSpan.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

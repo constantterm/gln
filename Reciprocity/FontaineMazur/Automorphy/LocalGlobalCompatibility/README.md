@@ -16,17 +16,54 @@ One exit from this directory is [AlmostAllPrimes](AlmostAllPrimes.lean), importe
 
 [LocalGlobalCompatibility/AlmostAllPrimes](AlmostAllPrimes.lean) → [CMFields/AttachedRepresentations](../CMFields/AttachedRepresentations.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AlmostAllPrimes.lean](AlmostAllPrimes.lean#L26) at line 26
+## Statement of `geometricRepresentationsMatchEverywhere`
 
-~~~lean
-theorem matchesAll {𝔔 : ∀ p, PrimeAbove (AlgebraicClosure ℚ) p} {𝒮 : Set (Parameter 𝔔)} (k : IsLocalLanglands 𝒮) : MatchesAll σ 𝒮 :=
-~~~
+In this directory, [LocalGlobalCompatibility.Main](Main.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L10) at line 10
+- $[ \mathsf{Automorphy} . \mathsf{Borrowed} ]$
 
-~~~lean
-theorem geometricRepresentationsMatchEverywhere [Automorphy.Borrowed] [Inputs.EllipticCurves] :
-~~~
+- $[ \mathsf{Inputs} . \mathsf{EllipticCurves} ]$
+
+Here $\mathbf{N1}$ denotes `GeometricRepresentationsMatchEverywhere`.
+
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem geometricRepresentationsMatchEverywhere
+    [Automorphy.Borrowed]
+    [Inputs.EllipticCurves] :
+    GeometricRepresentationsMatchEverywhere
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Assembly"]
+    m1["LocalGlobal<br/>Compatibility.Main"]
+    m2["DeRham.Main"]
+    m3["Automorphy.Main"]
+    m4["LocalGlobalCompatibility"]
+    m5["EveryPlace"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalGlobalCompatibility.Assembly](Assembly.lean) · [LocalGlobalCompatibility.Main](Main.lean) · [DeRham.Main](../../DeRham/Main.lean) · [Automorphy.Main](../Main.lean) · [Parameters.LocalGlobalCompatibility](../Parameters/LocalGlobalCompatibility.lean) · [Conclusions.EveryPlace](../../Conclusions/EveryPlace.lean)
 
 ## Files here
 
@@ -61,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CMFields | 1 | [LocalGlobalCompatibility/AlmostAllPrimes](AlmostAllPrimes.lean) → [CMFields/AttachedRepresentations](../CMFields/AttachedRepresentations.lean) |
 | Conclusions | 1 | [LocalGlobalCompatibility/Main](Main.lean) → [Conclusions/EveryPlace](../../Conclusions/EveryPlace.lean) |
 | HasseWeil | 1 | [LocalGlobalCompatibility/AlmostAllPrimes](AlmostAllPrimes.lean) → [EulerFactors/Main](../HasseWeil/EulerFactors/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [ParameterSteps](ParameterSteps.lean), imported 
 
 [ClassicalNewforms/ParameterSteps](ParameterSteps.lean) → [ClassicalNewformParameters/SymmetricPowerParameters](../ClassicalNewformParameters/SymmetricPowerParameters.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ParameterSteps.lean](ParameterSteps.lean#L20) at line 20
+## Statement of `translation_mem_Gamma0`
 
-~~~lean
-structure Base : Type 1 where
-~~~
+In this directory, [ClassicalNewforms.HeckeAdjoint](HeckeAdjoint.lean#L57) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L11) at line 11
+- $( j : \mathbb{Z} )$
 
-~~~lean
-inductive ArchimedeanType | hol (w : ℕ) | maass (t : ℝ)
-~~~
+The conclusion is
+
+$$
+\mathsf{tj} \thinspace j \in \mathsf{Gamma0} \thinspace N \land \mathsf{tj} \thinspace j \thinspace 1 \thinspace 1 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma translation_mem_Gamma0
+    (j : ℤ) :
+    tj j ∈ Gamma0 N ∧ tj j 1 1 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HeckeCommutation"]
+    m1["HeckeAdjoint"]
+    m2["HeckeOperators"]
+    m3["OldformSpan"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ClassicalNewforms.HeckeCommutation](HeckeCommutation.lean) · [ClassicalNewforms.HeckeAdjoint](HeckeAdjoint.lean) · [ClassicalNewforms.HeckeOperators](HeckeOperators.lean) · [ClassicalNewforms.OldformSpan](OldformSpan.lean)
 
 ## Files here
 
@@ -85,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunctions | 7 | [ClassicalNewforms/ParameterSteps](ParameterSteps.lean) → [ClassicalConverseTheorem/Statement](../../LFunctions/ClassicalConverseTheorem/Statement.lean) |
 | Examples | 3 | [ClassicalNewforms/Statement](Statement.lean) → [Examples/Statement](../Examples/Statement.lean) |
 | MaassNewformsLeastEigenvalue | 3 | [ClassicalNewforms/Main](Main.lean) → [MaassNewformsLeastEigenvalue/Main](../MaassNewformsLeastEigenvalue/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

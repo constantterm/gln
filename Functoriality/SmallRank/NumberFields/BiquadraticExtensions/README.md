@@ -16,17 +16,52 @@ One exit from this directory is [Existence](Existence.lean), imported by [Galois
 
 [BiquadraticExtensions/Existence](Existence.lean) → [Patching/QuadraticFields](../../GaloisRepresentations/Patching/QuadraticFields.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L215) at line 215
+## Statement of `ex_P`
 
-~~~lean
-theorem v4 : V4 := by
-~~~
+In this directory, [BiquadraticExtensions.Existence](Existence.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DisjointQuadraticSteps.lean](DisjointQuadraticSteps.lean#L105) at line 105
+- $\lbrace q : \mathbb{N} \rbrace$
 
-~~~lean
-theorem cm_of_good (K : Fld) [NumberField K] (hg : Good K) {c : G} (hc : IsCx c) (hn : c ∉ Gal K) : IsCMField K := by
-~~~
+- $( \mathsf{hp} : q . \mathsf{Prime} )$
+
+The conclusion is
+
+$$
+\exists P : \mathsf{Ideal} \thinspace \mathsf{Zb} , P . \mathsf{IsMaximal} \land ( q : \mathsf{Zb} ) \in P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex_P
+    {q : ℕ}
+    (hp : q.Prime) :
+    ∃ P : Ideal Zb, P.IsMaximal ∧ (q : Zb) ∈ P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DisjointQuadraticSteps"]
+    m1["Existence"]
+    m2["MemLp"]
+    m3["QuadraticSteps"]
+    m4["ImaginaryQuadraticFields"]
+    m5["QuadraticFields"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[BiquadraticExtensions.DisjointQuadraticSteps](DisjointQuadraticSteps.lean) · [BiquadraticExtensions.Existence](Existence.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [CMFields.QuadraticSteps](../../Statements/CMFields/QuadraticSteps.lean) · [BiquadraticExtensions.ImaginaryQuadraticFields](ImaginaryQuadraticFields.lean) · [Patching.QuadraticFields](../../GaloisRepresentations/Patching/QuadraticFields.lean)
 
 ## Files here
 
@@ -62,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reciprocity | 4 | [BiquadraticExtensions/DisjointQuadraticSteps](DisjointQuadraticSteps.lean) → [Reciprocity/TotallyRealCharacters](../../../../Reciprocity/RegularWeight/Assembly/Reciprocity/TotallyRealCharacters.lean) |
 | Statements | 4 | [BiquadraticExtensions/Existence](Existence.lean) → [AdmissibleFields/SatakeBounds](../../../Statements/AutomorphicForms/AdmissibleFields/SatakeBounds.lean) |
 | Assembly | 2 | [BiquadraticExtensions/ImaginaryQuadraticFields](ImaginaryQuadraticFields.lean) → [SolubleTransfers/ArtinAndTensorProducts](../../Assembly/SolubleTransfers/ArtinAndTensorProducts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

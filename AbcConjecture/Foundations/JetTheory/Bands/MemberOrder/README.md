@@ -16,17 +16,48 @@ One exit from this directory is [Legs](Legs.lean), imported by [Bands/LegFrames/
 
 [MemberOrder/Legs](Legs.lean) → [LegFrames/SignedProfiles](../LegFrames/SignedProfiles.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Legs.lean](Legs.lean#L69) at line 69
+## Statement of `formOff_spec`
 
-~~~lean
-theorem FreeLeg.dual (h : FreeLeg Z X) : FreeLeg Z.dual X.dual := by
-~~~
+In this directory, [MemberOrder.Difference](Difference.lean#L73) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Difference.lean](Difference.lean#L133) at line 133
+- $\lbrace d : \mathsf{Vec} \thinspace p \rbrace$
 
-~~~lean
-theorem FreeLeg.le (hf : FreeLeg Z X) (h : Compat Z X) : MemberLe X Z := by
-~~~
+- $( \mathsf{hd} : d \ne 0 )$
+
+The conclusion is
+
+$$
+\mathsf{FinForm} \thinspace p \thinspace ( \mathsf{formOff} \thinspace d ) \land \mathsf{formOff} \thinspace d \thinspace d \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem formOff_spec
+    {d : Vec p}
+    (hd : d ≠ 0) :
+    FinForm p (formOff d) ∧ formOff d d ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Legs"]
+    m1["Difference"]
+    m2["StepIntegrals"]
+    m3["Order"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[MemberOrder.Legs](Legs.lean) · [MemberOrder.Difference](Difference.lean) · [Filtrations.StepIntegrals](../../../Preliminaries/Filtrations/StepIntegrals.lean) · [Bands.Order](../Order.lean)
 
 ## Files here
 
@@ -57,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LegFrames | 2 | [MemberOrder/Legs](Legs.lean) → [LegFrames/Frame](../LegFrames/Frame.lean) |
 | Order.lean | 2 | [MemberOrder/Difference](Difference.lean) → [Bands/Order](../Order.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

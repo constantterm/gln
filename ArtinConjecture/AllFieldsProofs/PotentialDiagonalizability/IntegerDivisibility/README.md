@@ -16,11 +16,58 @@ One exit from this directory is [Lemmas](Lemmas.lean), imported by [PotentialDia
 
 [IntegerDivisibility/Lemmas](Lemmas.lean) → [CrystallinePoints/FrobeniusMatrix](../../RankInduction/PotentialDiagonalizability/CrystallinePoints/FrobeniusMatrix.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Lemmas.lean](Lemmas.lean#L50) at line 50
+## Statement of `map_mul_of_toLocalRep_mul`
 
-~~~lean
-theorem cont_of {E : PadicCoeffField p} (H : Subgroup (Γ p)) (V : LRep p n) (hV1 : IsRepL H V)
-~~~
+In this directory, [IntegerDivisibility.Lemmas](Lemmas.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace E : \mathbf{N1} \thinspace p \rbrace$
+
+- $( \rho : \Gamma \thinspace p \to \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{OE} \thinspace E ) )$
+
+- $( a \thinspace b : \Gamma \thinspace p )$
+
+- $( h : \mathsf{toL} \thinspace \rho \thinspace ( a \cdot b ) = \mathsf{toL} \thinspace \rho \thinspace a \cdot \mathsf{toL} \thinspace \rho \thinspace b )$
+
+Here $\mathbf{N1}$ denotes `PadicCoeffField`.
+
+The conclusion is
+
+$$
+\rho \thinspace ( a \cdot b ) = \rho \thinspace a \cdot \rho \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem map_mul_of_toLocalRep_mul
+    {E : PadicCoeffField p}
+    (ρ : Γ p → GL (Fin n) (OE E))
+    (a b : Γ p)
+    (h : toL ρ (a * b) = toL ρ a * toL ρ b) :
+    ρ (a * b) = ρ a * ρ b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Frame"]
+    m1["Lemmas"]
+    m2["FrobeniusMatrix"]
+    m3["Twist"]
+    m4["PointOfMatrix"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[AuxiliaryFields.Frame](../../RankInduction/PotentialDiagonalizability/AuxiliaryFields/Frame.lean) · [IntegerDivisibility.Lemmas](Lemmas.lean) · [CrystallinePoints.FrobeniusMatrix](../../RankInduction/PotentialDiagonalizability/CrystallinePoints/FrobeniusMatrix.lean) · [Connection.Twist](../../RankInduction/PotentialDiagonalizability/Connection/Twist.lean) · [CrystallinePoints.PointOfMatrix](../../RankInduction/PotentialDiagonalizability/CrystallinePoints/PointOfMatrix.lean)
 
 ## Files here
 
@@ -45,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 1 | [IntegerDivisibility/Lemmas](Lemmas.lean) → [CrystallinePoints/FrobeniusMatrix](../../RankInduction/PotentialDiagonalizability/CrystallinePoints/FrobeniusMatrix.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

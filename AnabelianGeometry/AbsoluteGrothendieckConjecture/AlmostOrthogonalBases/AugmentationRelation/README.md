@@ -16,17 +16,44 @@ One exit from this directory is [ClassSumsKey](ClassSumsKey.lean), imported by [
 
 [AugmentationRelation/ClassSumsKey](ClassSumsKey.lean) → [AlmostOrthogonalBases/AugmentationRelationMain](../AugmentationRelationMain.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ClassSumsKey.lean](ClassSumsKey.lean#L37) at line 37
+## Statement of `classEvalRep_rel`
 
-~~~lean
-theorem norm_sum_scaledCoord_le_of_classSums_key {α : Type*} (u : Finset α) (b : α → padicRationalSpace p S.h) (c : α → Cp)
-~~~
+In this directory, [AugmentationRelation.EvaluationMaps](EvaluationMaps.lean#L39) gives the following theorem. Section variables and instances remain in scope.
 
-From [RelationOnClass.lean](RelationOnClass.lean#L51) at line 51
+The conclusion is
 
-~~~lean
-theorem norm_constantCoeff_le_gauss {F : Subfield Cp} {f : S.PS} (hf : f ∈ S.PolydiscTateAlgebra F) :
-~~~
+$$
+\forall x \in \mathsf{Ideal} . \mathsf{span} \thinspace S . \mathsf{rel} , \mathsf{classEvalRep} \thinspace S \thinspace x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem classEvalRep_rel :
+    ∀ x ∈ Ideal.span S.rel, classEvalRep S x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmallExponentSubgroup"]
+    m1["EvaluationMaps"]
+    m2["RelationOnClass"]
+    m3["AugmentationRelationMain"]
+    m4["ComponentLemmas"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Invariants.SmallExponentSubgroup](../../PadicPeriodAnalysis/Invariants/SmallExponentSubgroup.lean) · [AugmentationRelation.EvaluationMaps](EvaluationMaps.lean) · [AugmentationRelation.RelationOnClass](RelationOnClass.lean) · [AlmostOrthogonalBases.AugmentationRelationMain](../AugmentationRelationMain.lean) · [Invariants.ComponentLemmas](../../PadicPeriodAnalysis/Invariants/ComponentLemmas.lean)
 
 ## Files here
 
@@ -54,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AugmentationRelationMain.lean | 2 | [AugmentationRelation/ClassSumsKey](ClassSumsKey.lean) → [AlmostOrthogonalBases/AugmentationRelationMain](../AugmentationRelationMain.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

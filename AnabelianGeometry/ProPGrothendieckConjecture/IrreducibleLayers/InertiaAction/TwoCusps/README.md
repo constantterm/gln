@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [InertiaAction/As
 
 [TwoCusps/Main](Main.lean) → [Assembly/Part04](../Assembly/Part04.lean) → … 17 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L112) at line 112
+## Statement of `IsTwoCuspAction.tp`
 
-~~~lean
-theorem openImageReduction_holds : IR.J2.TwoStepPuncturingDataExists := openImageReduction_of (twoCuspsFree_of auxiliary_claim_holds) mk_holds (fixesConjugateOfLastCusp_of invariantMeasuresOnCusp_holds …
-~~~
+In this directory, [TwoCusps.MassZero](MassZero.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part03.lean](Part03.lean#L35) at line 35
+- $\lbrace e \thinspace j \rbrace$
 
-~~~lean
-theorem lastCuspFixedPoints_of (si : InvariantMeasuresOnCusp) (su : SU) : LastCuspFixedPoints := by
-~~~
+- $( u : \chi \thinspace e = 1 )$
+
+- $( v : \sigma \thinspace e \thinspace ( A . c \thinspace 1 ) \cdot ( A . c \thinspace 1 )^{-1} \in \Lambda . H \thinspace j )$
+
+Here $\mathbf{N1}$ denotes `TwoCuspSubgroup`.
+
+The conclusion is
+
+$$
+\forall t \in \mathbf{N1} \thinspace A \thinspace x , \sigma \thinspace e \thinspace t \cdot t^{-1} \in \Lambda . H \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsTwoCuspAction.tp
+    {e j}
+    (u : χ e = 1)
+    (v : σ e (A.c 1) * (A.c 1)⁻¹ ∈ Λ.H j) :
+    ∀ t ∈ TwoCuspSubgroup A x, σ e t * t⁻¹ ∈ Λ.H j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["MassZero"]
+    m2["Part03"]
+    m3["CuspOverImage"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[TwoCusps.Part01](Part01.lean) · [TwoCusps.MassZero](MassZero.lean) · [TwoCusps.Part03](Part03.lean) · [TwoCusps.CuspOverImage](CuspOverImage.lean)
 
 ## Files here
 
@@ -58,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [TwoCusps/Main](Main.lean) → [Assembly/Part04](../Assembly/Part04.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

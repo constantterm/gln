@@ -16,17 +16,60 @@ One exit from this directory is [FormPullback](FormPullback.lean), imported by [
 
 [Lattice/FormPullback](FormPullback.lean) → [TowerClasses/ClassFromTower](../TowerClasses/ClassFromTower.lean) → … 8 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [FormPullback.lean](FormPullback.lean#L100) at line 100
+## Statement of `algebraic_functions_congr_atEveryPrime`
 
-~~~lean
-theorem form_pullback_mul_theta_eq₂_atEveryPrime (h : InAtEveryPrime p) (hsp : AlgebraicFormsSpanAtEveryPrime p) (T : PreAtEveryPrime A) (z : PtAtEveryPrime M) (hz : (ClosedSurfaceGroupGalois.L0.PtAtEve…
-~~~
+In this directory, [Lattice.FormPullback](FormPullback.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LatticeSpan.lean](LatticeSpan.lean#L52) at line 52
+- $\lbrace V : \mathsf{Subgroup} \thinspace X . F \rbrace$
 
-~~~lean
-theorem algebraicFormsSpan_holds₆_atEveryPrime (p : ℕ) [Fact p.Prime] (h : InAtEveryPrime p) : AlgebraicFormsSpanAtEveryPrime p := by
-~~~
+- $\lbrace w \thinspace w^{\prime} : X . F \to \mathbb{C} \mathbf{N1} [ p ] \rbrace$
+
+$$
+( \mathsf{hw} : w \in \mathsf{WeightOneHoms}_{2} \mathsf{AtEveryPrime} \thinspace A \thinspace V )
+$$
+
+- $( h : \forall v \in V , w \thinspace v = w^{\prime} \thinspace v )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+w^{\prime} \in \mathsf{WeightOneHoms}_{2} \mathsf{AtEveryPrime} \thinspace A \thinspace V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem algebraic_functions_congr_atEveryPrime
+    {V : Subgroup X.F}
+    {w w' : X.F → ℂ_[p]}
+    (hw : w ∈ WeightOneHoms₂AtEveryPrime A V)
+    (h : ∀ v ∈ V, w v = w' v) :
+    w' ∈ WeightOneHoms₂AtEveryPrime A V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.Complete<br/>CurvesLocalTheorem.CrossedProducts.Lattice.FormPullback"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Complete<br/>CurvesLocalTheorem.CrossedProducts.Lattice.FormPullback"]
+    m2["VisiblePoints"]
+    m3["HyperplanePoint"]
+    m4["ClassFromTower"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Lattice.FormPullback](../../../../../AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/CrossedProducts/Lattice/FormPullback.lean) · [Lattice.FormPullback](FormPullback.lean) · [Statements.VisiblePoints](../Statements/VisiblePoints.lean) · [Lattice.HyperplanePoint](HyperplanePoint.lean) · [TowerClasses.ClassFromTower](../TowerClasses/ClassFromTower.lean)
 
 ## Files here
 
@@ -57,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Towers | 3 | [Lattice/LatticeSpan](LatticeSpan.lean) → [Towers/TowerFromParts](../Towers/TowerFromParts.lean) |
 | TowerClasses | 1 | [Lattice/FormPullback](FormPullback.lean) → [TowerClasses/ClassFromTower](../TowerClasses/ClassFromTower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

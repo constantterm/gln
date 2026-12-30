@@ -16,11 +16,61 @@ One exit from this directory is [Main](Main.lean), imported by [FormsAsCovers/Pe
 
 [RelativeHermite/Main](Main.lean) → [Period/Uniform](../Uniform.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L24) at line 24
+## Statement of `exists_comp`
 
-~~~lean
-theorem exists_flow_of_lie (G : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] [T2Space G] [Lie.IsLie G] :
-~~~
+In a related module on the import path, [Hermite.Main](../../Correspondence/Hermite/Main.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace Y : \mathsf{Flow} \rbrace$
+
+- $\lbrace X : \mathsf{Type} \rbrace$
+
+- $\lbrace \pi : Z . \mathsf{Hom} \thinspace Y \rbrace$
+
+- $\lbrace f : Z \to X \rbrace$
+
+- $( h : \mathsf{ker} \thinspace \pi \le \mathsf{kernel} \thinspace f )$
+
+The conclusion is
+
+$$
+\exists g , f = g \thinspace \circ \pi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_comp
+    {Y : Flow}
+    {X : Type}
+    {π : Z.Hom Y}
+    {f : Z → X}
+    (h : ker π ≤ kernel f) :
+    ∃ g, f = g ∘ π
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Hermite.Main"]
+    m1["RelativeHermite.Main"]
+    m2["Uniform"]
+    m3["FiniteCover"]
+    m4["Inertia"]
+    m5["Cover"]
+    m0 --> m1
+    m1 --> m2
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[Hermite.Main](../../Correspondence/Hermite/Main.lean) · [RelativeHermite.Main](Main.lean) · [Period.Uniform](../Uniform.lean) · [Hermite.FiniteCover](../../Correspondence/Hermite/FiniteCover.lean) · [Hermite.Inertia](../../Correspondence/Hermite/Inertia.lean) · [Period.Cover](../Cover.lean)
 
 ## Files here
 
@@ -45,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Uniform.lean | 1 | [RelativeHermite/Main](Main.lean) → [Period/Uniform](../Uniform.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

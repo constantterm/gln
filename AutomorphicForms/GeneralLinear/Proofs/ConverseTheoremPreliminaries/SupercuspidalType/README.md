@@ -16,17 +16,50 @@ One exit from this directory is [CharacterContinuous](CharacterContinuous.lean),
 
 [SupercuspidalType/CharacterContinuous](CharacterContinuous.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CharacterContinuous.lean](CharacterContinuous.lean#L62) at line 62
+## Statement of `loc_ne`
 
-~~~lean
-theorem main : St_base → St_ty1 → SimpleTypeSubgroupCompact := fun hb h1 k _ _ m v δ ϖ hm hδ _ =>
-~~~
+In this directory, [SupercuspidalType.LocalWhittakerFunction](LocalWhittakerFunction.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CharacterMultiplicative.lean](CharacterMultiplicative.lean#L10) at line 10
+- $\lbrace g : H \rbrace$
 
-~~~lean
-theorem main : GeneralLinearForms.ConverseTheoremPreliminaries.St_base → GeneralLinearForms.ConverseTheoremPreliminaries.St_ty2 := by
-~~~
+- $( h : \mathsf{loc} \thinspace N \thinspace J \thinspace \psi \thinspace \chi \thinspace g \ne 0 )$
+
+The conclusion is
+
+$$
+\exists y \thinspace j , y \in N \land j \in J \land g = y \cdot j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem loc_ne
+    {g : H}
+    (h : loc N J ψ χ g ≠ 0) :
+    ∃ y j, y ∈ N ∧ j ∈ J ∧ g = y * j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SimpleSupercuspidalTypes"]
+    m1["LocalWhittakerFunction"]
+    m2["LocalEmbedding"]
+    m3["LastEntryCharacter"]
+    m4["RealPlaces"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ConverseTheoremPreliminaries.SimpleSupercuspidalTypes](../../../ConverseTheoremPreliminaries/SimpleSupercuspidalTypes.lean) · [SupercuspidalType.LocalWhittakerFunction](LocalWhittakerFunction.lean) · [SupercuspidalType.LocalEmbedding](LocalEmbedding.lean) · [RankinSelbergHolomorphy.LastEntryCharacter](../../EigenvectorFromZeros/RankinSelbergHolomorphy/LastEntryCharacter.lean) · [Automorphy.RealPlaces](../../ArchimedeanConverse/Automorphy/RealPlaces.lean)
 
 ## Files here
 
@@ -77,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EigenvectorFromZeros | 4 | [SupercuspidalType/UltrametricSums](UltrametricSums.lean) → [HermiteNormalForm/Main](../../EigenvectorFromZeros/HermiteNormalForm/Main.lean) |
 | IwahoriForms | 3 | [SupercuspidalType/IwahoriMatrices](IwahoriMatrices.lean) → [HeckeOperators/DigitExpansion](../../IwahoriForms/HeckeOperators/DigitExpansion.lean) |
 | GodementJacquet | 2 | [SupercuspidalType/LocalEmbedding](LocalEmbedding.lean) → [LocalEmbeddings/FinitePlace](../../GodementJacquet/LocalEmbeddings/FinitePlace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

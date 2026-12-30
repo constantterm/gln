@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [CoverDescent/Main](Main.lean) → [PuncturedLine/FreenessMarkingDescent](../FreenessMarkingDescent.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L19) at line 19
+## Statement of `dn_cst`
 
-~~~lean
-theorem dn_main : Dn_Cut := by
-~~~
+In this directory, [CoverDescent.SemilinearConjugation](SemilinearConjugation.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InvariantGaloisExtension.lean](InvariantGaloisExtension.lean#L23) at line 23
+- $( z : \Omega )$
 
-~~~lean
-theorem dn_fld {m : ℕ} (y : Fin m → K) (T : Finset (Geo K Ω))
-~~~
+- $( \mathsf{hz} : \mathsf{IsAlgebraic} \thinspace K \thinspace z )$
+
+The conclusion is
+
+$$
+\exists c : K , \mathsf{algebraMap} \thinspace K \thinspace \Omega \thinspace c = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dn_cst
+    (z : Ω)
+    (hz : IsAlgebraic K z) :
+    ∃ c : K, algebraMap K Ω c = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["SemilinearConjugation"]
+    m2["InvariantGaloisExtension"]
+    m3["Main"]
+    m4["Existence"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[PuncturedLine.Statement](../Statement.lean) · [CoverDescent.SemilinearConjugation](SemilinearConjugation.lean) · [CoverDescent.InvariantGaloisExtension](InvariantGaloisExtension.lean) · [CoverDescent.Main](Main.lean) · [FundamentalGroup.Existence](../FundamentalGroup/Existence.lean)
 
 ## Files here
 
@@ -62,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Foundations | 1 | [CoverDescent/Main](Main.lean) → [PicardTorsionCharZero/FunctionsWithDivisibleOrders](../../../Foundations/Curves/Curves/PicardTorsionCharZero/FunctionsWithDivisibleOrders.lean) |
 | FreenessMarkingDescent.lean | 1 | [CoverDescent/Main](Main.lean) → [PuncturedLine/FreenessMarkingDescent](../FreenessMarkingDescent.lean) |
 | Main.lean | 1 | [CoverDescent/Main](Main.lean) → [PuncturedLine/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

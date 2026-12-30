@@ -16,17 +16,48 @@ One exit from this directory is [Closure](Closure.lean), imported by [Assembly/U
 
 [BaseChange/Closure](Closure.lean) → [UnramifiedCorrespondence/DworkStatements](../UnramifiedCorrespondence/DworkStatements.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Closure.lean](Closure.lean#L12) at line 12
+## Statement of `rationalPointSumClosure_of_premise`
 
-~~~lean
-theorem rationalPointSumClosure_of_premise : CurveCutOutByPolynomials → RationalPointSumClosure := by
-~~~
+In this directory, [BaseChange.Closure](Closure.lean#L12) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L40) at line 40
+Here $\mathbf{N1}$ denotes `CurveCutOutByPolynomials`, $\mathbf{N2}$ denotes `RationalPointSumClosure`.
 
-~~~lean
-theorem baseChangeImplications_conjunction : FunctionFieldLFunctionRoots.WeilDifferentialExists → LocalSystemEquidistribution.Lan → Lo.Nrm → Lo.ZMu → ProductFormulaTraceTheory.Rec → B2.G1 → B2.LocalZeta…
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \to \mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rationalPointSumClosure_of_premise :
+    CurveCutOutByPolynomials → RationalPointSumClosure
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements.Base<br/>Change.Closure"]
+    m1["Assembly.Base<br/>Change.Closure"]
+    m2["SumClosureProperties"]
+    m3["Part02"]
+    m4["DworkStatements"]
+    m5["RationalSums"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[BaseChange.Closure](../../Statements/BaseChange/Closure.lean) · [BaseChange.Closure](Closure.lean) · [ModuleCounting.SumClosureProperties](../../TraceFormula/ModuleCounting/SumClosureProperties.lean) · [BaseChange.Part02](Part02.lean) · [UnramifiedCorrespondence.DworkStatements](../UnramifiedCorrespondence/DworkStatements.lean) · [ConstantFieldExtension.RationalSums](../../TraceFormula/ConstantFieldExtension/RationalSums.lean)
 
 ## Files here
 
@@ -67,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | UnramifiedCorrespondence | 2 | [BaseChange/Closure](Closure.lean) → [UnramifiedCorrespondence/DworkStatements](../UnramifiedCorrespondence/DworkStatements.lean) |
 | TraceFormula | 1 | [BaseChange/Closure](Closure.lean) → [ConstantFieldExtension/RationalSums](../../TraceFormula/ConstantFieldExtension/RationalSums.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

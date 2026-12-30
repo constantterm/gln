@@ -16,17 +16,45 @@ One exit from this directory is [ExtensionTransport](ExtensionTransport.lean), i
 
 [EdgelessCase/ExtensionTransport](ExtensionTransport.lean) → [Amalgamation/Stabilisers](../../NodalDataProfiniteIntegers/Amalgamation/Stabilisers.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ExtensionTransport.lean](ExtensionTransport.lean#L14) at line 14
+## Statement of `exists_equiv_legs_of_edgeless_connected`
 
-~~~lean
-theorem auxiliary_structure_property {F F' E E' : Type} [Group F] [TopologicalSpace F] [Group F'] [TopologicalSpace F']
-~~~
+In this directory, [EdgelessCase.EdgelessGraphOfGroups](EdgelessGraphOfGroups.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L17) at line 17
+- $( h : G . \mathsf{Conn} \thinspace p )$
 
-~~~lean
-theorem edgelessCase_of_localTheoremEquivalence (hIff : PuncturedLineGroup.LocalTheoremEquivalence p) (hKp : ProfiniteSurfaceGroupLocal.MarkedExtensionKeepsCuspClasses p) : EdgelessGraphOfGroupsCase p :…
-~~~
+The conclusion is
+
+$$
+\exists \sigma : \mathsf{Fin} \thinspace n \simeq \mathsf{Fin} \thinspace ( G . \mathsf{nv} \thinspace 0 ) , \forall j : \mathsf{Fin} \thinspace n , ( G . \mathsf{ev} \thinspace 0 \thinspace ( \sigma \thinspace j ) ) . 1 = \mathsf{Sum} . \mathsf{inr} \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_equiv_legs_of_edgeless_connected
+    (h : G.Conn p) :
+    ∃ σ : Fin n ≃ Fin (G.nv 0), ∀ j : Fin n, (G.ev 0 (σ j)).1 = Sum.inr j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GraphFixingElements"]
+    m1["EdgelessGraphOfGroups"]
+    m2["ProcyclicSubgroups"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[FaithfulTowerSystems.GraphFixingElements](../FaithfulTowerSystems/GraphFixingElements.lean) · [EdgelessCase.EdgelessGraphOfGroups](EdgelessGraphOfGroups.lean) · [TreeMatching.ProcyclicSubgroups](../TreeMatching/ProcyclicSubgroups.lean) · [EdgelessCase.Main](Main.lean)
 
 ## Files here
 
@@ -58,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | NodalDataProfiniteIntegers | 2 | [EdgelessCase/ExtensionTransport](ExtensionTransport.lean) → [Amalgamation/Stabilisers](../../NodalDataProfiniteIntegers/Amalgamation/Stabilisers.lean) |
 | Main.lean | 1 | [EdgelessCase/Main](Main.lean) → [NodalTheorem/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

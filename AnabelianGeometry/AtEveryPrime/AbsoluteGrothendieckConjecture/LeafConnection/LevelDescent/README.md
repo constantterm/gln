@@ -16,17 +16,44 @@ One exit from this directory is [BoundedGrowth](BoundedGrowth.lean), imported by
 
 [LevelDescent/BoundedGrowth](BoundedGrowth.lean) → [LeafSplitting/DirectImageGrowth](../../ClosedGroupsModuloCusps/LeafSplitting/DirectImageGrowth.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BoundedGrowth.lean](BoundedGrowth.lean#L60) at line 60
+## Statement of `leafRadius_nonneg_atEveryPrime`
 
-~~~lean
-theorem sm_bounded_atEveryPrime (hC : ComparisonStatementAtEveryPrime p) {n : ℕ} {a : Fin m → ℕ∞} (ok : FiniteEntriesLe n a) : ∃ C, 0 ≤ C ∧ ∀ x K,
-~~~
+In this directory, [LevelDescent.LevelRings](LevelRings.lean#L33) gives the following theorem. Section variables and instances remain in scope.
 
-From [LeafCoboundaries.lean](LeafCoboundaries.lean#L18) at line 18
+The conclusion is
 
-~~~lean
-theorem specializedExponent_add_atEveryPrime : ∀ i x y, zb a Z.β i (x + y) = zb a Z.β i x + zb a Z.β i y :=
-~~~
+$$
+\forall i , 0 \le \mathsf{rd} \thinspace p \thinspace Z . R \thinspace Z . \delta \thinspace n \thinspace a \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem leafRadius_nonneg_atEveryPrime :
+    ∀ i, 0 ≤ rd p Z.R Z.δ n a i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.LeafConnection.LevelDescent.LevelRings"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>LeafConnection.LevelDescent.LevelRings"]
+    m2["ClassSeparation"]
+    m3["LeafCoboundaries"]
+    m4["BoundedGrowth"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[LevelDescent.LevelRings](../../../../AbsoluteGrothendieckConjecture/LeafConnection/LevelDescent/LevelRings.lean) · [LevelDescent.LevelRings](LevelRings.lean) · [DirectImage.ClassSeparation](../DirectImage/ClassSeparation.lean) · [LevelDescent.LeafCoboundaries](LeafCoboundaries.lean) · [LevelDescent.BoundedGrowth](BoundedGrowth.lean)
 
 ## Files here
 
@@ -55,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ClosedGroupsModuloCusps | 3 | [LevelDescent/BoundedGrowth](BoundedGrowth.lean) → [LeafSplitting/DirectImageGrowth](../../ClosedGroupsModuloCusps/LeafSplitting/DirectImageGrowth.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

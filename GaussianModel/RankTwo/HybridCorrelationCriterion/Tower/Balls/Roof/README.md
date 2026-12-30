@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [Balls/SectionCou
 
 [Roof/Main](Main.lean) → [SectionCounting/NagataThicknessOne](../SectionCounting/NagataThicknessOne.lean) → … 13 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L35) at line 35
+## Statement of `hamming_pow_le_mul`
 
-~~~lean
-theorem Small.exists_isRoof (h : O.Small B) (ne : s.Nonempty) (pos : ∀ i, 0 < u i) (top : Tendsto u (hyperfilter ℕ) atTop) (p : 0 < l)
-~~~
+In this directory, [Roof.BallRescaling](BallRescaling.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExactRoofs.lean](ExactRoofs.lean#L73) at line 73
+- $( O : \mathsf{Origins} \thinspace A )$
 
-~~~lean
-theorem frequently_box_roof_of_nef (x : ξ.Nef) (o : ∀ j ∉ s, ∀ i, degree (j, i) ξ = 0) (ne : s.Nonempty) : ∃ t : ℝ, ∃ᶠ k in 𝒮, letI 𝓖 := A.scaled (u * k) n
-~~~
+- $( s : \mathsf{Finset} \thinspace ( \mathsf{Fin} \thinspace n ) )$
+
+- $( B \thinspace m \thinspace k )$
+
+The conclusion is
+
+$$
+O . \mathsf{ham} \thinspace s \thinspace B \thinspace m^{k} \le O . \mathsf{ham} \thinspace s \thinspace B \thinspace ( m \cdot k )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hamming_pow_le_mul
+    (O : Origins A)
+    (s : Finset (Fin n))
+    (B m k) :
+    O.ham s B m ^ k ≤ O.ham s B (m * k)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Ideal"]
+    m1["BallRescaling"]
+    m2["BallClassLimit"]
+    m3["ExactRoofs"]
+    m4["Rescaling"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Roof.Ideal](Ideal.lean) · [Roof.BallRescaling](BallRescaling.lean) · [Balls.BallClassLimit](../BallClassLimit.lean) · [Roof.ExactRoofs](ExactRoofs.lean) · [Roof.Rescaling](../../../../../SteinbergRankThree/Descent/Tower/Construction/Existence/ProductBalls/Roof/Rescaling.lean)
 
 ## Files here
 
@@ -64,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SteinbergRankThree | 4 | [Roof/CoprimeDivisors](CoprimeDivisors.lean) → [ProductBalls/Orthogonal](../../../../../SteinbergRankThree/Descent/Tower/Construction/Existence/ProductBalls/Orthogonal.lean) |
 | Orthogonal.lean | 2 | [Roof/CoprimeDivisors](CoprimeDivisors.lean) → [Balls/Orthogonal](../Orthogonal.lean) |
 | SectionCounting | 1 | [Roof/Main](Main.lean) → [SectionCounting/NagataThicknessOne](../SectionCounting/NagataThicknessOne.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

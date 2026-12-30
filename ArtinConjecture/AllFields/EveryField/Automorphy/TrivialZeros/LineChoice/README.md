@@ -16,17 +16,49 @@ One exit from this directory is [GenericUnit](GenericUnit.lean), imported by [Tr
 
 [LineChoice/GenericUnit](GenericUnit.lean) → [MeasureRatio/SimpleRoot](../MeasureRatio/SimpleRoot.lean) → … 7 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [GenericUnit.lean](GenericUnit.lean#L364) at line 364
+## Statement of `sep_iff`
 
-~~~lean
-theorem eventually_fits : ∀ᶠ a in σ.aims S N, ∀ r, a.Via P → ∀ τ, a.MatchesLineData τ → a.Fits P τ r := by
-~~~
+In this directory, [LineChoice.Eigenvalues](Eigenvalues.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Eigenvalues.lean](Eigenvalues.lean#L201) at line 201
+- $( M : \mathsf{Mat} \thinspace n \thinspace \kappa )$
 
-~~~lean
-theorem of_parallelLocus [IsNoetherianRing R] {𝔭 : Ideal (PlainUniversalRingEmpty O D n)} (q : 𝔭.IsPrime) {𝔠} (fin : z.Finite) (h : RingHom.ker z = parallelLocus 0 𝔭 𝔠 S) :
-~~~
+The conclusion is
+
+$$
+M . \mathsf{charpoly} . \mathsf{Separable} \leftrightarrow \mathsf{dsc} \thinspace M \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sep_iff
+    (M : Mat n κ) :
+    M.charpoly.Separable ↔ dsc M ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ParallelLoci"]
+    m1["Eigenvalues"]
+    m2["OrdinaryRatio"]
+    m3["RootPowers"]
+    m4["GenericUnit"]
+    m5["EulerFactor"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ParallelSolutions.ParallelLoci](../../../LocalAtP/ParallelSolutions/ParallelLoci.lean) · [LineChoice.Eigenvalues](Eigenvalues.lean) · [LocalAtP.OrdinaryRatio](../../../LocalAtP/OrdinaryRatio.lean) · [ZetaCocycles.RootPowers](../../../../../SolubleLayers/ZetaCocycles/RootPowers.lean) · [LineChoice.GenericUnit](GenericUnit.lean) · [MeasureRatio.EulerFactor](../MeasureRatio/EulerFactor.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MeasureRatio | 3 | [LineChoice/GenericUnit](GenericUnit.lean) → [MeasureRatio/SimpleRoot](../MeasureRatio/SimpleRoot.lean) |
 | GreenLemma | 1 | [LineChoice/Eigenvalues](Eigenvalues.lean) → [KuriharaRatio/Point](../GreenLemma/KuriharaRatio/Point.lean) |
 | LineChoice.lean | 1 | [LineChoice/GenericUnit](GenericUnit.lean) → [TrivialZeros/LineChoice](../LineChoice.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

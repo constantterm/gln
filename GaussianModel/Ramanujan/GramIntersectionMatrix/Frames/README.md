@@ -16,17 +16,50 @@ One exit from this directory is [Basic](Basic.lean), imported by [Tube/FormalSch
 
 [Frames/Basic](Basic.lean) → [FormalScheme/Main](../../Tube/FormalScheme/Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L158) at line 158
+## Statement of `Point.mul_mem_locally`
 
-~~~lean
-theorem minors_ne {w : Frame k r r' I} (h : u.Same w) (b) : value w (minors u b) ≠ 0 := by
-~~~
+In this directory, [Frames.Smoothness](Smoothness.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BlockDiagonal.lean](BlockDiagonal.lean#L97) at line 97
+- $\lbrace b \rbrace$
 
-~~~lean
-theorem exists_same (zero : 0 ∉ I₀) (hr : IsPower k r) (hr' : IsPower k r') {w : Frame k r r' I}
-~~~
+- $( n : b \notin x . \mathsf{ideal} )$
+
+The conclusion is
+
+$$
+a \cdot b \in x . \mathsf{locally} \thinspace J \leftrightarrow a \in x . \mathsf{locally} \thinspace J
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Point.mul_mem_locally
+    {b}
+    (n : b ∉ x.ideal) :
+    a * b ∈ x.locally J ↔ a ∈ x.locally J
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalExistence"]
+    m1["Smoothness"]
+    m2["Constructions"]
+    m3["RegularAlong"]
+    m4["ComponentFrames"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Frames.LocalExistence](LocalExistence.lean) · [Frames.Smoothness](Smoothness.lean) · [Dimension.Constructions](../../Variety/Dimension/Constructions.lean) · [Smooth.RegularAlong](../../Variety/Smooth/RegularAlong.lean) · [GramIntersectionMatrix.ComponentFrames](../ComponentFrames.lean)
 
 ## Files here
 
@@ -62,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ComponentFrames.lean | 1 | [Frames/Smoothness](Smoothness.lean) → [GramIntersectionMatrix/ComponentFrames](../ComponentFrames.lean) |
 | ComponentIntersection.lean | 1 | [Frames/BlockDiagonal](BlockDiagonal.lean) → [GramIntersectionMatrix/ComponentIntersection](../ComponentIntersection.lean) |
 | Tube | 1 | [Frames/Basic](Basic.lean) → [FormalScheme/Main](../../Tube/FormalScheme/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

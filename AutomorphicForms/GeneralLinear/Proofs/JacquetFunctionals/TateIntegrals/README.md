@@ -16,17 +16,58 @@ One exit from this directory is [ConditionalConvergence](ConditionalConvergence.
 
 [TateIntegrals/ConditionalConvergence](ConditionalConvergence.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ConditionalConvergence.lean](ConditionalConvergence.lean#L12) at line 12
+## Statement of `fin`
 
-~~~lean
-theorem main : ArchimedeanWhittakerIntegrals.St_f1 → ArchimedeanWhittakerIntegrals.St_z1 → ArchimedeanWhittakerIntegrals.St_t1 → OneVariableTateIntegralFormula := by
-~~~
+In a related module on the import path, [IntertwiningConstant.Cancellation](../IntertwiningConstant/Cancellation.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ZetaHolomorphy.lean](ZetaHolomorphy.lean#L11) at line 11
+- $( a \thinspace K \thinspace \mathsf{I0} \thinspace P : \mathbb{C} )$
 
-~~~lean
-theorem main : St_hint → ArchimedeanWhittakerIntegrals.St_f1 → ArchimedeanWhittakerIntegrals.St_z1 → ArchimedeanWhittakerIntegrals.St_t1 → TateZetaBumpBound → TateZetaBumpEntire := by
-~~~
+- $( \mathsf{h0} : \mathsf{I0} \ne 0 )$
+
+- $( \mathsf{hP} : P \ne 0 )$
+
+- $( h : K \cdot \mathsf{I0} \cdot P = a \cdot ( \mathsf{I0} \cdot P ) )$
+
+The conclusion is
+
+$$
+a = K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fin
+    (a K I0 P : ℂ)
+    (h0 : I0 ≠ 0)
+    (hP : P ≠ 0)
+    (h : K * I0 * P = a * (I0 * P)) :
+    a = K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cancellation"]
+    m1["AdditiveKernel"]
+    m2["RadialIntegrand"]
+    m3["OneVariableTransform"]
+    m4["FourierTranslation"]
+    m5["CellTranslation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[IntertwiningConstant.Cancellation](../IntertwiningConstant/Cancellation.lean) · [TateIntegrals.AdditiveKernel](AdditiveKernel.lean) · [Characters.RadialIntegrand](../../ArchimedeanWhittakerIntegrals/Characters/RadialIntegrand.lean) · [FourierAnalysis.OneVariableTransform](../../ArchimedeanWhittakerIntegrals/FourierAnalysis/OneVariableTransform.lean) · [TateIntegrals.FourierTranslation](FourierTranslation.lean) · [JacquetShalikaTransform.CellTranslation](../JacquetShalikaTransform/CellTranslation.lean)
 
 ## Files here
 
@@ -63,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryPlace | 2 | [TateIntegrals/ConditionalConvergence](ConditionalConvergence.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | Intertwiners | 1 | [TateIntegrals/MeanZeroConvolution](MeanZeroConvolution.lean) → [Intertwiners/TorusAction](../Intertwiners/TorusAction.lean) |
 | JacquetShalikaTransform | 1 | [TateIntegrals/AdditiveKernel](AdditiveKernel.lean) → [JacquetShalikaTransform/CellTranslation](../JacquetShalikaTransform/CellTranslation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

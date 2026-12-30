@@ -16,17 +16,54 @@ One exit from this directory is [FiniteLevel](FiniteLevel.lean), imported by [Ev
 
 [NewtonLevel/FiniteLevel](FiniteLevel.lean) → [NewtonLemma/ObstructionAnnihilation](../NewtonLemma/ObstructionAnnihilation.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteLevel.lean](FiniteLevel.lean#L504) at line 504
+## Statement of `exists_sections`
 
-~~~lean
-theorem kill_N [CA.IsCNL R] [Finite (IsLocalRing.ResidueField R)] (hN : ¬ p ∣ n + 1) (hp : ¬ IsUnit (p : R)) {u : R}
-~~~
+In this directory, [NewtonLevel.InverseLimit](InverseLimit.lean#L96) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InverseLimit.lean](InverseLimit.lean#L96) at line 96
+- $\lbrace X : \mathbb{N} \to \mathsf{Type} \rbrace$
 
-~~~lean
-theorem exists_sections {X : ℕ → Type} [∀ N, Finite (X N)] [∀ N, Nonempty (X N)] (π : ∀ N, X (N + 1) → X N) :
-~~~
+- $[ \forall N , \mathsf{Finite} \thinspace ( X \thinspace N ) ]$
+
+- $[ \forall N , \mathsf{Nonempty} \thinspace ( X \thinspace N ) ]$
+
+- $( \pi : \forall N , X \thinspace ( N + 1 ) \to X \thinspace N )$
+
+The conclusion is
+
+$$
+\exists s : \forall N , X \thinspace N , \forall N , \pi \thinspace N \thinspace ( s \thinspace ( N + 1 ) ) = s \thinspace N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_sections
+    {X : ℕ → Type}
+    [∀ N, Finite (X N)]
+    [∀ N, Nonempty (X N)]
+    (π : ∀ N, X (N + 1) → X N) :
+    ∃ s : ∀ N, X N, ∀ N, π N (s (N + 1)) = s N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UniformPrimes"]
+    m1["InverseLimit"]
+    m2["FiniteLevel"]
+    m3["ObstructionAnnihilation"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+```
+
+[NewtonLemma.UniformPrimes](../NewtonLemma/UniformPrimes.lean) · [NewtonLevel.InverseLimit](InverseLimit.lean) · [NewtonLevel.FiniteLevel](FiniteLevel.lean) · [NewtonLemma.ObstructionAnnihilation](../NewtonLemma/ObstructionAnnihilation.lean)
 
 ## Files here
 
@@ -54,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | NewtonLemma | 1 | [NewtonLevel/FiniteLevel](FiniteLevel.lean) → [NewtonLemma/ObstructionAnnihilation](../NewtonLemma/ObstructionAnnihilation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

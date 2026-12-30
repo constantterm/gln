@@ -16,17 +16,55 @@ One exit from this directory is [BracketTestApproximation](BracketTestApproximat
 
 [Lifts/BracketTestApproximation](BracketTestApproximation.lean) → [LiftData/Faces](../../Lift/LiftData/Faces.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [BracketTestApproximation.lean](BracketTestApproximation.lean#L110) at line 110
+## Statement of `length_obj_eq_of_isPole`
 
-~~~lean
-theorem exists_rounding {J} (s : ℤˣ) (O : CellChoice f c) (T : IsAlong R p f Θ') (μ : O.StrongRankData K Θ'.D C l L ε Θ'.Φ) (ρ : (T.weak S O).FiniteModuleReading (K + 2 * d + 2)) (ρ₀ : (T.weak S O).Fini…
-~~~
+In this directory, [Lifts.PolesAndSocle](PolesAndSocle.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FixedGridHypotheses.lean](FixedGridHypotheses.lean#L59) at line 59
+- $( p : \mathsf{IsPole} \thinspace Q \thinspace \pi )$
 
-~~~lean
-theorem exists_mapped (k N J : ℕ) : ∃ C > (0 : ℕ), ∃ S : ℕ, ∀ m ≥ 0, ∀ δ > 0, ∃ R : ℕ, ∀ᶠ η in nhdsWithin 0 (.Ioi 0), ∀ {P K : Type} [Divisors P] [GaussianFoundations.Laurent.OpField K] [Algebra ℚ Kᵐᵒᵖ]…
-~~~
+- $( \mathsf{cv} : \mathsf{IsConvex} \thinspace a . 1 )$
+
+- $( e : a + \pi = b )$
+
+The conclusion is
+
+$$
+\mathsf{elen} \thinspace ( Q . \mathsf{obj} \thinspace b ) = \mathsf{elen} \thinspace ( Q . \mathsf{obj} \thinspace a )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem length_obj_eq_of_isPole
+    (p : IsPole Q π)
+    (cv : IsConvex a.1)
+    (e : a + π = b) :
+    elen (Q.obj b) = elen (Q.obj a)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KoszulHomologyEuler"]
+    m1["PolesAndSocle"]
+    m2["RankHypotheses"]
+    m3["SubquotientRules"]
+    m4["FixedGridHypotheses"]
+    m5["TwistedSubquotientRanks"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Lifts.KoszulHomologyEuler](KoszulHomologyEuler.lean) · [Lifts.PolesAndSocle](PolesAndSocle.lean) · [TestFunctional.RankHypotheses](../../../Robustness/QuotientComparison/TestFunctional/RankHypotheses.lean) · [Rays.SubquotientRules](../Rays/SubquotientRules.lean) · [Lifts.FixedGridHypotheses](FixedGridHypotheses.lean) · [Lifts.TwistedSubquotientRanks](TwistedSubquotientRanks.lean)
 
 ## Files here
 
@@ -62,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Edge | 3 | [Lifts/BracketTestApproximation](BracketTestApproximation.lean) → [Edge/FirmCellProducts](../Edge/FirmCellProducts.lean) |
 | Lift | 2 | [Lifts/BracketTestApproximation](BracketTestApproximation.lean) → [LiftData/Faces](../../Lift/LiftData/Faces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

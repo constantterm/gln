@@ -16,17 +16,60 @@ One exit from this directory is [FreeActionCyclic](FreeActionCyclic.lean), impor
 
 [GoodReduction/FreeActionCyclic](FreeActionCyclic.lean) → [LeavesPreserved/Sl2Triple](../../VirtuallySolubleAction/Logarithms/LeavesPreserved/Sl2Triple.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FreeActionCyclic.lean](FreeActionCyclic.lean#L66) at line 66
+## Statement of `residue_inv_and_ne_zero`
 
-~~~lean
-theorem commutingBaseInertia_of_existsPowInertial : G0 → SurfaceActionWeightCriterion.TowerLevelFields → InertiaGeneratorPowers → ExistsPowInertial → InertiaEigenfunctionBound → SurfaceGroupQuotientExis…
-~~~
+In this directory, [GoodReduction.Directions](Directions.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrattiniSubgroup.lean](FrattiniSubgroup.lean#L114) at line 114
+$$
+( \mathsf{hr} : \mathsf{IsResidueMap}_{2} \thinspace R \thinspace r )
+$$
 
-~~~lean
-theorem gq_of_sy : SurfaceActionWeightCriterion.SystemsCocyclesSecondHomology → SurfaceGroupQuotientExists := by
-~~~
+- $\lbrace z : L \rbrace$
+
+- $( h : z \in R )$
+
+- $( h^{\prime} : z^{-1} \in R )$
+
+The conclusion is
+
+$$
+r \thinspace z^{-1} = ( r \thinspace z )^{-1} \land ( z \ne 0 \to r \thinspace z \ne 0 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem residue_inv_and_ne_zero
+    (hr : IsResidueMap₂ R r)
+    {z : L}
+    (h : z ∈ R)
+    (h' : z⁻¹ ∈ R) :
+    r z⁻¹ = (r z)⁻¹ ∧ (z ≠ 0 → r z ≠ 0)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Prolongation"]
+    m1["Directions"]
+    m2["FiniteBranchPoints"]
+    m3["CurveFamilies"]
+    m4["Main"]
+    m5["FiniteNormalLevel"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GaussValuation.Prolongation](../NodalCurves/GaussValuation/Prolongation.lean) · [GoodReduction.Directions](Directions.lean) · [OpenImageFamilies.FiniteBranchPoints](../OpenImageFamilies/FiniteBranchPoints.lean) · [Statements.CurveFamilies](../Statements/CurveFamilies.lean) · [GoodReduction.Main](Main.lean) · [TripodFreeFactor.FiniteNormalLevel](../../HyperbolicCurves/PuncturedCurves/TripodFreeFactor/FiniteNormalLevel.lean)
 
 ## Files here
 
@@ -81,5 +124,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbsoluteProP | 2 | [GoodReduction/Directions](Directions.lean) → [Cubics/RationalResidues](../../AbsoluteProP/Cubics/RationalResidues.lean) |
 | FieldOfDefinition | 2 | [GoodReduction/DecompositionExistence](DecompositionExistence.lean) → [FieldOfDefinition/Preliminaries](../FieldOfDefinition/Preliminaries.lean) |
 | OneFibre | 2 | [GoodReduction/Main](Main.lean) → [OneFibre/Main](../OneFibre/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

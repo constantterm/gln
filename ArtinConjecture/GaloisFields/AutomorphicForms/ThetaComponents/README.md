@@ -16,17 +16,53 @@ One exit from this directory is [CentralCharacter](CentralCharacter.lean), impor
 
 [ThetaComponents/CentralCharacter](CentralCharacter.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CentralCharacter.lean](CentralCharacter.lean#L39) at line 39
+## Statement of `esymm_eq`
 
-~~~lean
-theorem cen_of (hI : ArtinGaloisProofs.ThetaSpectralExpansion.Inv) : ArtinGalois.SliceCentralCharacter.SysCen → Cen := by
-~~~
+In this directory, [ThetaComponents.EigenfunctionIndependence](EigenfunctionIndependence.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConjugateSelfDual.lean](ConjugateSelfDual.lean#L5) at line 5
+- $\lbrace s \thinspace t : \mathsf{Multiset} \thinspace \mathbb{C} \rbrace$
 
-~~~lean
-theorem ArtinGalois.ConditionalImplications.periodConjSelfDualOfSmoothness_holds : ArtinGalois.ConditionalImplications.PeriodConjSelfDualOfSmoothness := by
-~~~
+- $( \mathsf{hc} : s . \mathsf{card} = t . \mathsf{card} )$
+
+- $( h : \forall j , 1 \le j \to j \le s . \mathsf{card} \to s . \mathsf{esymm} \thinspace j = t . \mathsf{esymm} \thinspace j )$
+
+The conclusion is
+
+$$
+s = t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem esymm_eq
+    {s t : Multiset ℂ}
+    (hc : s.card = t.card)
+    (h : ∀ j, 1 ≤ j → j ≤ s.card → s.esymm j = t.esymm j) :
+    s = t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HeckeWordsLinear"]
+    m1["Eigenfunction<br/>Independence"]
+    m2["SatakeTranslation"]
+    m3["PeterssonUnfolding"]
+    m4["DecompositionUniqueness"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[SpectralKernel.HeckeWordsLinear](../SpectralKernel/HeckeWordsLinear.lean) · [ThetaComponents.EigenfunctionIndependence](EigenfunctionIndependence.lean) · [ThetaComponents.SatakeTranslation](SatakeTranslation.lean) · [ThetaComponents.PeterssonUnfolding](PeterssonUnfolding.lean) · [ThetaComponents.DecompositionUniqueness](DecompositionUniqueness.lean)
 
 ## Files here
 
@@ -68,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SolubleLayers | 6 | [ThetaComponents/DecompositionUniqueness](DecompositionUniqueness.lean) → [AutomorphicFamilies/HeckeComponents](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/HeckeComponents.lean) |
 | LocalComponents | 1 | [ThetaComponents/DecompositionUniqueness](DecompositionUniqueness.lean) → [LocalComponents/EigenPartStabilisers](../LocalComponents/EigenPartStabilisers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

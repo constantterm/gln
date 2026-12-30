@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AllRanks/HodgeSi
 
 [Limit/Main](Main.lean) → [HodgeSign/Main](../HodgeSign/Main.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L23) at line 23
+## Statement of `tame_iff`
 
-~~~lean
-theorem exists_setting [HasField n] (hn : 2 ≤ frank n) (Y : Shtukas n) : ∃ P : Type, Nonempty (Setting n P) := by
-~~~
+In this directory, [Limit.TameDivisors](TameDivisors.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PlaceSymmetries.lean](PlaceSymmetries.lean#L93) at line 93
+- $\lbrace u : P \to \mathbb{R} \rbrace$
 
-~~~lean
-@[simp] theorem z'_mul_z' : cls (z' : P → ℝ) * cls (z' : P → ℝ) = 0 := by rw [← reflect_z, ← map_mul, z_mul_z, map_zero]
-~~~
+The conclusion is
+
+$$
+\mathsf{Tame} \thinspace u \leftrightarrow \forall k , \exists M , \mathsf{TameLE} \thinspace k \thinspace u \thinspace M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tame_iff
+    {u : P → ℝ} :
+    Tame u ↔ ∀ k, ∃ M, TameLE k u M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DivisorNorms"]
+    m1["TameDivisors"]
+    m2["DivisorSizes"]
+    m3["ToricLimits"]
+    m4["TameSeries"]
+    m5["Product"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Limit.DivisorNorms](DivisorNorms.lean) · [Limit.TameDivisors](TameDivisors.lean) · [Limit.DivisorSizes](DivisorSizes.lean) · [ToricClasses.ToricLimits](ToricClasses/ToricLimits.lean) · [Limit.TameSeries](TameSeries.lean) · [LabelsAndSlopes.Product](../LabelsAndSlopes/Product.lean)
 
 ## Subdirectories
 
@@ -85,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Chart | 9 | [Limit/Units](Units.lean) → [Chart/Multiplier](../Chart/Multiplier.lean) |
 | HodgeSign | 9 | [Limit/Main](Main.lean) → [HodgeSign/Main](../HodgeSign/Main.lean) |
 | GeneratingSeries | 5 | [Limit/Fibres](Fibres.lean) → [Twist/FiniteIdeles](../GeneratingSeries/Twist/FiniteIdeles.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

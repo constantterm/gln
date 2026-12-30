@@ -16,17 +16,45 @@ One exit from this directory is [IntegerAction](IntegerAction.lean), imported by
 
 [FormalGroup/IntegerAction](IntegerAction.lean) → [KroneckerCocycle/FormalGroup](../FormalGroup.lean) → … 15 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [IntegerAction.lean](IntegerAction.lean#L164) at line 164
+## Statement of `equiv`
 
-~~~lean
-theorem exists_square (hL : X.IsLevel L) : ∃ (L₁ : _) (E : ((Bool × n) × X.Φ → ℂ) ≃ₗ[ℂ] (n × X.Φ → ℂ) × (n × X.Φ → ℂ)),
-~~~
+In this directory, [FormalGroup.TateTraceFormula](TateTraceFormula.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AffineCharts.lean](AffineCharts.lean#L134) at line 134
+- $( k : \mathsf{Reps} \thinspace L \thinspace L^{\prime} \thinspace r^{\prime} )$
 
-~~~lean
-theorem exists_avoid (A B S : Finset (J → ℂ)) (t : ↑(A ∪ B) ⊆ tors L) (hA : ∀ a ∈ A, ∀ b ∈ B, a - b ∉ conn ι L) (hS : ∀ z ∈ S, ∀ b ∈ B, z - b ∉ L) :
-~~~
+The conclusion is
+
+$$
+\exists e : \alpha \simeq \beta , \forall i , r \thinspace i - r^{\prime} \thinspace ( e \thinspace i ) \in L
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem equiv
+    (k : Reps L L' r') :
+    ∃ e : α ≃ β, ∀ i, r i - r' (e i) ∈ L
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalParameters"]
+    m1["TateTraceFormula"]
+    m2["IntegerAction"]
+    m3["TorsionPointNorm"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[FormalGroup.LocalParameters](LocalParameters.lean) · [FormalGroup.TateTraceFormula](TateTraceFormula.lean) · [FormalGroup.IntegerAction](IntegerAction.lean) · [FormalGroup.TorsionPointNorm](TorsionPointNorm.lean)
 
 ## Files here
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FormalGroup.lean | 3 | [FormalGroup/AffineCharts](AffineCharts.lean) → [KroneckerCocycle/FormalGroup](../FormalGroup.lean) |
 | KatzMeasures | 2 | [FormalGroup/IntegerAction](IntegerAction.lean) → [KatzMeasures/BoundedFunctions](../KatzMeasures/BoundedFunctions.lean) |
 | ResidueDiscCovers | 2 | [FormalGroup/IntegerAction](IntegerAction.lean) → [ResidueDiscCovers/Germs](../ResidueDiscCovers/Germs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

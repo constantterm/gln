@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [ReciprocityLaw/L
 
 [ProSigmaHomConjecture/Main](Main.lean) → [Layers/MochizukiHomTheorem](../../ReciprocityLaw/Layers/MochizukiHomTheorem.lean) → [Statement/Main](../../SectionConjecture/Statement/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `isAlgebraic_iff_of_constantExtension`
 
-~~~lean
-theorem hs_main : HS := hs_of (homConjectureSinglePrime_of_hypothesis hv_holds) kl_main
-~~~
+In this directory, [ProSigmaHomConjecture.KernelAndConstants](KernelAndConstants.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KernelAndConstants.lean](KernelAndConstants.lean#L99) at line 99
+- $( x : \Omega )$
 
-~~~lean
-theorem homConjectureSinglePrime_of_hypothesis (hv : UnramifiedOnModelStatement) : HomConjectureSinglePrime := by
-~~~
+The conclusion is
+
+$$
+\mathsf{IsAlgebraic} \thinspace \mathsf{K1} \thinspace x \leftrightarrow \mathsf{IsAlgebraic} \thinspace K \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isAlgebraic_iff_of_constantExtension
+    (x : Ω) :
+    IsAlgebraic K1 x ↔ IsAlgebraic K x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Algebraic<br/>SubextensionFinite"]
+    m1["KernelAndConstants"]
+    m2["ProSigmaHomConjecture"]
+    m3["Main"]
+    m4["CountingHomomorphisms"]
+    m5["Part30"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[HomConjecture.AlgebraicSubextensionFinite](../HomConjecture/AlgebraicSubextensionFinite.lean) · [ProSigmaHomConjecture.KernelAndConstants](KernelAndConstants.lean) · [ProPGrothendieckConjecture.ProSigmaHomConjecture](../ProSigmaHomConjecture.lean) · [ProSigmaHomConjecture.Main](Main.lean) · [Automorphisms.CountingHomomorphisms](../HyperbolicCurves/AffineCurves/Automorphisms/CountingHomomorphisms.lean) · [Lemmas.Part30](../LemmasTwo/Part26/Part11/Lemmas/Part30.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LemmasTwo | 5 | [ProSigmaHomConjecture/KernelAndConstants](KernelAndConstants.lean) → [Lemmas/Part30](../LemmasTwo/Part26/Part11/Lemmas/Part30.lean) |
 | OpenImageReduction | 5 | [ProSigmaHomConjecture/Main](Main.lean) → [OpenImageReduction/Assembly](../OpenImageReduction/Assembly.lean) |
 | SurfaceGroupActions | 4 | [ProSigmaHomConjecture/LargestQuotientMain](LargestQuotientMain.lean) → [Statements/Levels](../SurfaceGroupActions/Statements/Levels.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

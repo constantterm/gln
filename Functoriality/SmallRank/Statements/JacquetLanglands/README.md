@@ -16,17 +16,54 @@ One exit from this directory is [Correspondence](Correspondence.lean), imported 
 
 [JacquetLanglands/Correspondence](Correspondence.lean) → [QuaternionToUnitary/UnitaryDatum](../../AutomorphicForms/QuaternionToUnitary/UnitaryDatum.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Correspondence.lean](Correspondence.lean#L1035) at line 1035
+## Statement of `left_invariant_of_mem_formsOfOpenLevel`
 
-~~~lean
-theorem avg {ι : Type} (K : Subgroup Γ) (hK : IsCompact (K : Set Γ)) (η : Γ → ℂ) (W : Submodule ℂ (Γ → ℂ))
-~~~
+In this directory, [JacquetLanglands.Correspondence](Correspondence.lean#L610) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TotallyRealFields.lean](TotallyRealFields.lean#L1384) at line 1384
+- $\lbrace f : \Gamma \to \mathbb{C} \rbrace$
 
-~~~lean
-theorem QuaternionJacquetLanglands.AdelicQuaternionEmbedding.jl (hI : JacquetLanglandsIsomorphism) (hH : HolomorphicFormsSemisimple) (hF : HolomorphicFormsFiniteDimensional) (hS : SimpleTraceFormula.Ade…
-~~~
+- $( \mathsf{hf} : f \in \mathbf{N1} \thinspace \Delta \thinspace \mathbb{C} )$
+
+Here $\mathbf{N1}$ denotes `FormsOfOpenLevel`.
+
+The conclusion is
+
+$$
+\forall \gamma \in \Delta , \forall x , f \thinspace ( \gamma \cdot x ) = f \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem left_invariant_of_mem_formsOfOpenLevel
+    {f : Γ → ℂ}
+    (hf : f ∈ FormsOfOpenLevel Δ ℂ) :
+    ∀ γ ∈ Δ, ∀ x, f (γ * x) = f x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdelicGroup"]
+    m1["Correspondence"]
+    m2["Defs"]
+    m3["UnitarySemisimplicity"]
+    m4["TotallyRealFields"]
+    m5["UnitaryDatum"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CuspidalBasics.AdelicGroup](../../AutomorphicForms/CuspidalBasics/AdelicGroup.lean) · [JacquetLanglands.Correspondence](Correspondence.lean) · [DefiniteQuaternionAlgebras.Defs](../../AutomorphicForms/DefiniteQuaternionAlgebras/Defs.lean) · [DefiniteQuaternionAlgebras.UnitarySemisimplicity](../../AutomorphicForms/DefiniteQuaternionAlgebras/UnitarySemisimplicity.lean) · [JacquetLanglands.TotallyRealFields](TotallyRealFields.lean) · [QuaternionToUnitary.UnitaryDatum](../../AutomorphicForms/QuaternionToUnitary/UnitaryDatum.lean)
 
 ## Files here
 
@@ -61,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TraceFormula | 4 | [JacquetLanglands/Correspondence](Correspondence.lean) → [TwistedUnfolding/HeightBound](../../TraceFormula/TwistedUnfolding/HeightBound.lean) |
 | GaloisRepresentations | 3 | [JacquetLanglands/Correspondence](Correspondence.lean) → [Patching/HeckeOperatorTransport](../../GaloisRepresentations/Patching/HeckeOperatorTransport.lean) |
 | ArtinConjecture | 1 | [JacquetLanglands/Correspondence](Correspondence.lean) → [AdditiveCharacter/ArchimedeanApproximation](../../../../ArtinConjecture/GaloisFields/Adeles/AdditiveCharacter/ArchimedeanApproximation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

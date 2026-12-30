@@ -16,17 +16,48 @@ One exit from this directory is [TameProduct](TameProduct.lean), imported by [Ne
 
 [FieldExtension/TameProduct](TameProduct.lean) → [SecondLift/OddLift](../SecondLift/OddLift.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TameProduct.lean](TameProduct.lean#L72) at line 72
+## Statement of `halfOddEmbedding_mem`
 
-~~~lean
-theorem thickOn [NeZero d] : FormsAsCovers.Near.ThickOn (Y.all.cox H) γ (h.cx M) := by
-~~~
+In this directory, [FieldExtension.RowFolding](RowFolding.lean#L28) gives the following theorem. Section variables and instances remain in scope.
 
-From [MatrixModules.lean](MatrixModules.lean#L101) at line 101
+Here $\mathbf{N1}$ denotes `halfOddEmbedding`.
 
-~~~lean
-theorem erank_eq (f : (E.wild M).obj a ⟶ (F.wild M).obj b) {A} (e : ∀ v, (f v).1 = mat M.φ A v.1) (one : A * E.one a = A) : erank f = moduleLength R M.V * .ofReal (Mx.rk A) := by
-~~~
+The conclusion is
+
+$$
+\forall t , \mathbf{N1} \thinspace t \in \mathsf{used}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem halfOddEmbedding_mem :
+    ∀ t, halfOddEmbedding t ∈ used
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LiftKernels"]
+    m1["RowFolding"]
+    m2["MatrixUnits"]
+    m3["Tensor"]
+    m4["SumsOfTwists"]
+    m5["SylvesterFunction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FieldExtension.LiftKernels](LiftKernels.lean) · [FieldExtension.RowFolding](RowFolding.lean) · [FieldExtension.MatrixUnits](MatrixUnits.lean) · [Packing.Tensor](../../../../QuaternionForms/Length/Packing/Tensor.lean) · [SecondLift.SumsOfTwists](../SecondLift/SumsOfTwists.lean) · [Matrices.SylvesterFunction](../../PiecesTheorem/Lift/Matrices/SylvesterFunction.lean)
 
 ## Files here
 
@@ -65,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SecondLift | 5 | [FieldExtension/TameProduct](TameProduct.lean) → [SecondLift/OddLift](../SecondLift/OddLift.lean) |
 | PiecesTheorem | 3 | [FieldExtension/LargerField](LargerField.lean) → [Constants/UncountableExchange](../../PiecesTheorem/Lift/Constants/UncountableExchange.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

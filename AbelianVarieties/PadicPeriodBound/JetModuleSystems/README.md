@@ -16,17 +16,49 @@ One exit from this directory is [ModuleSystems/AllLaws](ModuleSystems/AllLaws.le
 
 [ModuleSystems/AllLaws](ModuleSystems/AllLaws.lean) → [Window/AtFixedPlace](../TranscendenceDegreeOne/NumberFields/Window/AtFixedPlace.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ModuleSystems/AllLaws.lean](ModuleSystems/AllLaws.lean#L22) at line 22
+## Statement of `prj_fix`
 
-~~~lean
-theorem moduleSystem_all_laws : ModuleSystemLawsStatement ∧ ModuleSystemIntoStatement ∧ DirectSumPiecesStatement ∧ GradingProjectionStatement ∧ GenericModularStatement ∧ LayerGroundStatement ∧ LimitLaws…
-~~~
+In this subtree, [Truncation.Cones](Truncation/Cones.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ModuleSystems/GradingProjection.lean](ModuleSystems/GradingProjection.lean#L85) at line 85
+- $( x )$
 
-~~~lean
-theorem gradingProjectionStatement_holds : GradingProjectionStatement := fun D => D.laws
-~~~
+The conclusion is
+
+$$
+\forall g \in \Gamma , g \thinspace ( \mathsf{prj} \thinspace \Gamma \thinspace x ) = \mathsf{prj} \thinspace \Gamma \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem prj_fix
+    (x) :
+    ∀ g ∈ Γ, g (prj Γ x) = prj Γ x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LaurentMatrices"]
+    m1["Cones"]
+    m2["ProductsAndReading"]
+    m3["AllLaws"]
+    m4["AlmostDirectSums"]
+    m5["Weighted"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Levels.LaurentMatrices](Levels/LaurentMatrices.lean) · [Truncation.Cones](Truncation/Cones.lean) · [Cones.ProductsAndReading](../HeightLimitLattices/Cones/ProductsAndReading.lean) · [ModuleSystems.AllLaws](ModuleSystems/AllLaws.lean) · [JetSums.AlmostDirectSums](JetSums/AlmostDirectSums.lean) · [JetSums.Weighted](JetSums/Weighted.lean)
 
 ## Subdirectories
 
@@ -70,5 +102,3 @@ theorem gradingProjectionStatement_holds : GradingProjectionStatement := fun D =
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TranscendenceDegreeOne | 116 | [ModuleSystems/AllLaws](ModuleSystems/AllLaws.lean) → [Window/AtFixedPlace](../TranscendenceDegreeOne/NumberFields/Window/AtFixedPlace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

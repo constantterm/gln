@@ -16,17 +16,45 @@ One exit from this directory is [Part02](Part02.lean), imported by [Statements/G
 
 [FixedFieldsValuations/Part02](Part02.lean) → [GaloisAction/Assembly](../../Statements/GaloisAction/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part02.lean](Part02.lean#L28) at line 28
+## Statement of `gd_of_degree_le`
 
-~~~lean
-theorem fixedFieldValuationFact4_holds : FixedFieldValuationFact4 := fun w => by
-~~~
+In this directory, [FixedFieldsValuations.Part06](Part06.lean#L76) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part15.lean](Part15.lean#L119) at line 119
+- $( d : \mathbb{N} )$
 
-~~~lean
-theorem ringHomsConjugateOfAgree_of (a3 : FixedFieldValuationFact3) (g1 : FixedElementQuotientFact1) (g2 : FixedElementQuotientFact2) (t1 : TransitivityLemmaFirst) (t2 : TransitivityLemmaSecond) : RingH…
-~~~
+The conclusion is
+
+$$
+\forall Z : \mathsf{Set} \thinspace K , Z . \mathsf{Finite} \to ( \forall z \in Z , \mathsf{dg} \thinspace z \le d + 1 ) \to \mathsf{Gd} \thinspace Z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gd_of_degree_le
+    (d : ℕ) :
+    ∀ Z : Set K, Z.Finite → (∀ z ∈ Z, dg z ≤ d + 1) → Gd Z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Part06"]
+    m2["Statement"]
+    m3["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[FixedFieldsValuations.Defs](Defs.lean) · [FixedFieldsValuations.Part06](Part06.lean) · [FixedFieldsValuations.Statement](Statement.lean) · [GaloisAction.Assembly](../../Statements/GaloisAction/Assembly.lean)
 
 ## Files here
 
@@ -74,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Statements | 21 | [FixedFieldsValuations/Part01](Part01.lean) → [GaloisAction/Assembly](../../Statements/GaloisAction/Assembly.lean) |
 | FundamentalGroups | 2 | [FixedFieldsValuations/Statement](Statement.lean) → [Marking/Uniqueness](../../FundamentalGroups/Marking/Uniqueness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

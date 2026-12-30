@@ -16,17 +16,56 @@ One exit from this directory is [OneCuspBound](OneCuspBound.lean), imported by [
 
 [ConstantClasses/OneCuspBound](OneCuspBound.lean) → [Classes/LocalTheorem](../../HomologyCharacter/ClosedSurfaceGroups/Classes/LocalTheorem.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [OneCuspBound.lean](OneCuspBound.lean#L13) at line 13
+## Statement of `point_beta_neg₂_atEveryPrime`
 
-~~~lean
-theorem one_cusp_multiplicity_bounds_atEveryPrime (H : constantClassHypothesesAtEveryPrime p) (hC : ClassesOfPointAtEveryPrime p) (hCu : CuspStatementAtEveryPrime p) (hDu : ClassDualityAtEveryPrime p) (…
-~~~
+In this directory, [ConstantClasses.MultiplicityDrop](MultiplicityDrop.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PlaneFormStatement.lean](PlaneFormStatement.lean#L13) at line 13
+- $\lbrace X : \mathbf{N1} \thinspace p \rbrace$
 
-~~~lean
-def oneCuspPlaneFormAtEveryPrime : Prop := Up.L0.DualityThetaCompatibilityAtEveryPrime p → ClassDualityAtEveryPrime p → BaseChangeStatement p → FunAuxiliaryStatement p → Up.L0.ClassesOfPointAtEveryPrime…
-~~~
+- $\lbrace M : \mathbf{N2} \thinspace X \rbrace$
+
+- $( z : \mathsf{PtAtEveryPrime} \thinspace M )$
+
+- $( a : M . B )$
+
+Here $\mathbf{N1}$ denotes `CtxAtEveryPrime`, $\mathbf{N2}$ denotes `ModAtEveryPrime`.
+
+The conclusion is
+
+$$
+z . \beta \thinspace ( - a ) = - z . \beta \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem point_beta_neg₂_atEveryPrime
+    {X : CtxAtEveryPrime p}
+    {M : ModAtEveryPrime X}
+    (z : PtAtEveryPrime M)
+    (a : M.B) :
+    z.β (-a) = -z.β a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Closed<br/>SurfaceGroups.ConstantClasses.MultiplicityDrop"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>ClosedSurfaceGroups.ConstantClasses.MultiplicityDrop"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ClosedSurfaceGroups.Statement](../Statement.lean) · [ConstantClasses.MultiplicityDrop](MultiplicityDrop.lean) · [ConstantClasses.MultiplicityDrop](../../../../AbsoluteGrothendieckConjecture/ClosedSurfaceGroups/ConstantClasses/MultiplicityDrop.lean) · [ConstantClasses.Main](Main.lean)
 
 ## Files here
 
@@ -70,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Duality | 1 | [ConstantClasses/PlaneFormStatement](PlaneFormStatement.lean) → [Duality/PlaneForm](../Duality/PlaneForm.lean) |
 | FromExistence.lean | 1 | [ConstantClasses/Main](Main.lean) → [ClosedSurfaceGroups/FromExistence](../FromExistence.lean) |
 | HomologyCharacter | 1 | [ConstantClasses/OneCuspBound](OneCuspBound.lean) → [Classes/LocalTheorem](../../HomologyCharacter/ClosedSurfaceGroups/Classes/LocalTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

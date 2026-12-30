@@ -16,17 +16,47 @@ One exit from this directory is [IdealsAndIdempotents](IdealsAndIdempotents.lean
 
 [TestFunctions/IdealsAndIdempotents](IdealsAndIdempotents.lean) → [Powers/Main](../Isotropic/Powers/Main.lean) → … 2 modules … → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [IdealsAndIdempotents.lean](IdealsAndIdempotents.lean#L153) at line 153
+## Statement of `exists_closed`
 
-~~~lean
-theorem Minimal.energy (h : Minimal π e) : ∃ r : ℕ, 0 < r ∧ (e.val π).trace = r ∧ (e.val π.bar).trace = r ∧
-~~~
+In this directory, [TestFunctions.IdealsAndIdempotents](IdealsAndIdempotents.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Energy.lean](Energy.lean#L128) at line 128
+- $( s : \mathsf{Finset} \thinspace S . \mathsf{Zero} )$
 
-~~~lean
-theorem Gives.of_smooth {𝓔 : Energy Z} (G : S.Gives 𝓔) (h : Smooth ψ) (k : HasCompactSupport ψ) : 𝓔.Fin ψ ∧ 𝓔.E ψ = S.energy ψ := by
-~~~
+The conclusion is
+
+$$
+\exists t , s \subseteq t \land \forall \pi \in t , \pi . \mathsf{bar} \in t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_closed
+    (s : Finset S.Zero) :
+    ∃ t, s ⊆ t ∧ ∀ π ∈ t, π.bar ∈ t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteClass"]
+    m1["IdealsAndIdempotents"]
+    m2["MinimalIdempotentEnergy"]
+    m3["DivisorLifts"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[TestFunctions.FiniteClass](FiniteClass.lean) · [TestFunctions.IdealsAndIdempotents](IdealsAndIdempotents.lean) · [TestFunctions.MinimalIdempotentEnergy](MinimalIdempotentEnergy.lean) · [TestFunctions.DivisorLifts](DivisorLifts.lean) · [Powers.Main](../Isotropic/Powers/Main.lean)
 
 ## Files here
 
@@ -74,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Isotropic | 2 | [TestFunctions/IdealsAndIdempotents](IdealsAndIdempotents.lean) → [Powers/Main](../Isotropic/Powers/Main.lean) |
 | Duality | 1 | [TestFunctions/Main](Main.lean) → [Duality/Complements](../Duality/Complements.lean) |
 | Smearing | 1 | [TestFunctions/ZeroCountGrowth](ZeroCountGrowth.lean) → [Smearing/Main](../Smearing/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

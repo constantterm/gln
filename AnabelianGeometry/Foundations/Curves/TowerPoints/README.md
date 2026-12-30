@@ -16,17 +16,60 @@ One exit from this directory is [Chains](Chains.lean), imported by [GaloisRepres
 
 [TowerPoints/Chains](Chains.lean) → [OuterAction/DescentToRationals](../../GaloisRepresentations/OuterAction/DescentToRationals.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Chains.lean](Chains.lean#L17) at line 17
+## Statement of `reducedTowerLeResidueRange_of`
 
-~~~lean
-def Sim {K : Type} [Field K] {l : ℕ} (V V' : ValuationSubring (TM K l)) : Prop :=
-~~~
+In a related module on the import path, [ChainLifting.MoebiusCoordinate](../../FundamentalGroups/ChainLifting/MoebiusCoordinate.lean#L79) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ResiduePoints.lean](ResiduePoints.lean#L12) at line 12
+- $( \mathsf{hA} : \mathbf{N1} )$
 
-~~~lean
-def LiesOverResiduePoint {K : Type} [Field K] (l : ℕ) (u : ValuationSubring (HE.Cl K)) (V : ValuationSubring (TM K l))
-~~~
+- $( \mathsf{hC} : \mathbf{N2} )$
+
+- $( \mathsf{hS} : \mathbf{N3} )$
+
+- $( \mathsf{hL} : \mathbf{N4} )$
+
+Here $\mathbf{N1}$ denotes `TowerLeChainField`, $\mathbf{N2}$ denotes `ClosureResidueFieldIsAlgClosed`, $\mathbf{N3}$ denotes `RatFuncMemResidueRange`, $\mathbf{N4}$ denotes `ReducedChainMemResidueRange`, $\mathbf{N5}$ denotes `ReducedTowerLeResidueRange`.
+
+The conclusion is
+
+$$
+\mathbf{N5}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem reducedTowerLeResidueRange_of
+    (hA : TowerLeChainField)
+    (hC : ClosureResidueFieldIsAlgClosed)
+    (hS : RatFuncMemResidueRange)
+    (hL : ReducedChainMemResidueRange) :
+    ReducedTowerLeResidueRange
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MoebiusCoordinate"]
+    m1["Chains"]
+    m2["ResiduePoints"]
+    m3["HermiteFrobenius<br/>Statement"]
+    m4["SectionStatements"]
+    m5["DescentToRationals"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m4 --> m1
+    m1 --> m5
+```
+
+[ChainLifting.MoebiusCoordinate](../../FundamentalGroups/ChainLifting/MoebiusCoordinate.lean) · [TowerPoints.Chains](Chains.lean) · [TowerPoints.ResiduePoints](ResiduePoints.lean) · [FrobeniusPlaces.HermiteFrobeniusStatement](../../NumberFields/FrobeniusPlaces/HermiteFrobeniusStatement.lean) · [GenusZeroFiniteness.SectionStatements](../../FundamentalGroups/GenusZeroFiniteness/SectionStatements.lean) · [OuterAction.DescentToRationals](../../GaloisRepresentations/OuterAction/DescentToRationals.lean)
 
 ## Files here
 
@@ -57,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 4 | [TowerPoints/Chains](Chains.lean) → [OuterAction/DescentToRationals](../../GaloisRepresentations/OuterAction/DescentToRationals.lean) |
 | FundamentalGroups | 2 | [TowerPoints/ResiduePoints](ResiduePoints.lean) → [UnramifiedTowers/PlacesOffS](../../FundamentalGroups/UnramifiedTowers/PlacesOffS.lean) |
 | Statements | 2 | [TowerPoints/Chains](Chains.lean) → [TraceWeights/CuspEigenvalue](../../Statements/TraceWeights/CuspEigenvalue.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

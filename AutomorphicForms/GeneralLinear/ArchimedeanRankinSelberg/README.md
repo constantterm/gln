@@ -16,17 +16,55 @@ One exit from this directory is [IwasawaDecomposition](IwasawaDecomposition.lean
 
 [ArchimedeanRankinSelberg/IwasawaDecomposition](IwasawaDecomposition.lean) → [IwasawaBounds/IwasawaDecomposition](../Proofs/ArchimedeanRankinSelberg/IwasawaBounds/IwasawaDecomposition.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [IwasawaDecomposition.lean](IwasawaDecomposition.lean#L13) at line 13
+## Statement of `exists_blockDiag_mul_upperBlock`
 
-~~~lean
-def mG : Measure (GL (Fin n) 𝕜) := ((muM μ n n).withDensity fun x => ENNReal.ofReal ((md (of x).det)⁻¹ ^ n)).map gm
-~~~
+In a related module on the import path, [JacquetIntegrals.UnipotentBlockDecomposition](../Proofs/ArchimedeanRankinSelberg/JacquetIntegrals/UnipotentBlockDecomposition.lean#L76) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PrincipalSeries.lean](PrincipalSeries.lean#L14) at line 14
+- $( a : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace i ) \thinspace \mathbb{R} )$
 
-~~~lean
-def RankZeroWeakEquation : Prop := ∀ (𝕜 : Type) [RCLike 𝕜] [MeasurableSpace 𝕜] [BorelSpace 𝕜] (μ : Measure 𝕜), IsSelfDualMeasure μ → ∀ f : GL (Fin 0) 𝕜 → ℂ, GG μ (MonoidHom.id _) [] f
-~~~
+- $( d : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace l ) \thinspace \mathbb{R} )$
+
+- $( u : \mathsf{Fin} \thinspace i \to \mathsf{Fin} \thinspace l \to \mathbb{R} )$
+
+The conclusion is
+
+$$
+\exists u^{\prime} , \mathsf{bl} \thinspace a \thinspace d \cdot \mathsf{hi} \thinspace u = \mathsf{hi} \thinspace u^{\prime} \cdot \mathsf{bl} \thinspace a \thinspace d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_blockDiag_mul_upperBlock
+    (a : GL (Fin i) ℝ)
+    (d : GL (Fin l) ℝ)
+    (u : Fin i → Fin l → ℝ) :
+    ∃ u', bl a d * hi u = hi u' * bl a d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TorusBounds"]
+    m1["UnipotentBlock<br/>Decomposition"]
+    m2["GammaReflection"]
+    m3["Unfolding"]
+    m4["InductiveStep"]
+    m5["TorusBoundsConcatenation"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[ArchimedeanRankinSelberg.TorusBounds](TorusBounds.lean) · [JacquetIntegrals.UnipotentBlockDecomposition](../Proofs/ArchimedeanRankinSelberg/JacquetIntegrals/UnipotentBlockDecomposition.lean) · [ArchimedeanRankinSelberg.GammaReflection](GammaReflection.lean) · [ArchimedeanRankinSelberg.Unfolding](Unfolding.lean) · [JacquetFunctionals.InductiveStep](../JacquetFunctionals/InductiveStep.lean) · [ArchimedeanRankinSelberg.TorusBoundsConcatenation](TorusBoundsConcatenation.lean)
 
 ## Files here
 
@@ -77,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | JacquetFunctionals | 2 | [ArchimedeanRankinSelberg/BlockMeasures](BlockMeasures.lean) → [JacquetFunctionals/LastColumnCell](../JacquetFunctionals/LastColumnCell.lean) |
 | SphericalVectors | 2 | [ArchimedeanRankinSelberg/IwasawaDecomposition](IwasawaDecomposition.lean) → [SphericalVectors/ArchimedeanLocal](../SphericalVectors/ArchimedeanLocal.lean) |
 | ArchimedeanModels | 1 | [ArchimedeanRankinSelberg/Statement](Statement.lean) → [ArchimedeanModels/SmoothRepresentationDefs](../ArchimedeanModels/SmoothRepresentationDefs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

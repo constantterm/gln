@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Plac
 
 [Fibre/Main](Main.lean) → [Places/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L119) at line 119
+## Statement of `rk_image_move`
 
-~~~lean
-theorem exists_fibre (T : Thin L) : ∃ Φ : Fibre L, ∀ {ι : Type} [Finite ι] (F : L.Sheaf ι), letI := Φ.tensor; rk (Φ.image F) = T.r F :=
-~~~
+In this directory, [Fibre.Main](Main.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TorsionLinearAlgebra.lean](TorsionLinearAlgebra.lean#L140) at line 140
+- $( g )$
 
-~~~lean
-theorem Fills.le (h : N.Fills F r ε) (a : N.Avoids F) (y : N.Off F Y) (z : N.Off F Z) (l : Z ≤ Y) :
-~~~
+- $( F : L . \mathsf{Sheaf} \thinspace \iota )$
+
+The conclusion is
+
+$$
+\mathsf{rk} \thinspace ( R . \mathsf{image} \thinspace ( \mathsf{move} \thinspace g \thinspace F ) ) = T . r \thinspace F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rk_image_move
+    (g)
+    (F : L.Sheaf ι) :
+    rk (R.image (move g F)) = T.r F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Fibre.Main"]
+    m2["TorsionLinearAlgebra"]
+    m3["Values"]
+    m4["Places.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Fibre.Defs](Defs.lean) · [Fibre.Main](Main.lean) · [Fibre.TorsionLinearAlgebra](TorsionLinearAlgebra.lean) · [Fibre.Values](Values.lean) · [Places.Main](../Main.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Fibre/Main](Main.lean) → [Places/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

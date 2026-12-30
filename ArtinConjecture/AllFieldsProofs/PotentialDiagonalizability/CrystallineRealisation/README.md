@@ -16,11 +16,51 @@ One exit from this directory is [HodgeTate](HodgeTate.lean), imported by [Potent
 
 [CrystallineRealisation/HodgeTate](HodgeTate.lean) → [RationalData/DeRhamRealisation](../../RankInduction/PotentialDiagonalizability/RationalData/DeRhamRealisation.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HodgeTate.lean](HodgeTate.lean#L71) at line 71
+## Statement of `res_homeo`
 
-~~~lean
-theorem realCrys (𝒦 : PadicCoeffField p) (E E' : PadicCoeffField p) [FiniteDimensional ℚ_[p] E] (h : E ≤ E') (ϖ : OE E)
-~~~
+In a related module on the import path, [PotentialDiagonalisability.Main02](../../../../Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/Main02.lean#L67) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( h : \mathsf{Ind} \thinspace j \thinspace P )$
+
+Here $\mathbf{N1}$ denotes `IsClosedEmbedding`.
+
+The conclusion is
+
+$$
+\mathsf{Topology} . \mathbf{N1} \thinspace ( \mathsf{res} \thinspace j ) \land ( \mathsf{res} \thinspace j ) . \mathsf{range} = \mathsf{Dec} \thinspace P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem res_homeo
+    (h : Ind j P) :
+    Topology.IsClosedEmbedding (res j) ∧ (res j).range = Dec P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main02"]
+    m1["HodgeTate"]
+    m2["UnramifiedCrystalline"]
+    m3["FrobeniusMax<br/>ToCrystalline"]
+    m4["DeRhamRealisation"]
+    m5["HodgeNumbers"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PotentialDiagonalisability.Main02](../../../../Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/Main02.lean) · [CrystallineRealisation.HodgeTate](HodgeTate.lean) · [AdmissibleRepresentations.UnramifiedCrystalline](../../../../Functoriality/SmallRank/PadicHodgeTheory/AdmissibleRepresentations/UnramifiedCrystalline.lean) · [PeriodRings.FrobeniusMaxToCrystalline](../../../../Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/FrobeniusMaxToCrystalline.lean) · [RationalData.DeRhamRealisation](../../RankInduction/PotentialDiagonalizability/RationalData/DeRhamRealisation.lean) · [LocalPath.HodgeNumbers](../../../AllFields/EveryField/Automorphy/LocalPath/HodgeNumbers.lean)
 
 ## Files here
 
@@ -47,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllFields | 1 | [CrystallineRealisation/HodgeTate](HodgeTate.lean) → [LocalPath/HodgeNumbers](../../../AllFields/EveryField/Automorphy/LocalPath/HodgeNumbers.lean) |
 | RankInduction | 1 | [CrystallineRealisation/HodgeTate](HodgeTate.lean) → [RationalData/DeRhamRealisation](../../RankInduction/PotentialDiagonalizability/RationalData/DeRhamRealisation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

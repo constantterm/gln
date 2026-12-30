@@ -16,17 +16,47 @@ One exit from this directory is [Hypotheses](Hypotheses.lean), imported by [Stat
 
 [ExponentBound/Hypotheses](Hypotheses.lean) → [Statement/RationalField](../../../../../AutomorphicForms/GeneralLinear/NumberFields/Statements/Statement/RationalField.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Hypotheses.lean](Hypotheses.lean#L12) at line 12
+## Statement of `bare_eq_zero`
 
-~~~lean
-structure Cusp (E : Type) [Field E] [NumberField E] where
-~~~
+In this directory, [ExponentBound.GammaFactorPoles](GammaFactorPoles.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L11) at line 11
+- $( x )$
 
-~~~lean
-def IsBelow (ι : GL (Fin n) ℂ ≃ₜ* GL (Fin n) (mixedEmbedding.mixedSpace E)) (σ : ℝ) (φ : GA n E → ℂ) : Prop :=
-~~~
+The conclusion is
+
+$$
+\mathsf{bare} \thinspace A \thinspace f \thinspace g \thinspace q \thinspace \Lambda \thinspace ( - A . \mathsf{shift} \thinspace f \thinspace g \thinspace x ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bare_eq_zero
+    (x) :
+    bare A f g q Λ (-A.shift f g x) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Hypotheses"]
+    m1["GammaFactorPoles"]
+    m2["EulerProducts"]
+    m3["LandauVanishingOrder"]
+    m4["RiemannHypothesisFactors"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ExponentBound.Hypotheses](Hypotheses.lean) · [ExponentBound.GammaFactorPoles](GammaFactorPoles.lean) · [ExponentBound.EulerProducts](EulerProducts.lean) · [ExponentBound.LandauVanishingOrder](LandauVanishingOrder.lean) · [ExponentBound.RiemannHypothesisFactors](RiemannHypothesisFactors.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AutomorphicForms | 9 | [ExponentBound/Hypotheses](Hypotheses.lean) → [CompactGroupLifts/Statement](../../../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/CompactGroupLifts/Statement.lean) |
 | NewtonSeries | 2 | [ExponentBound/Main](Main.lean) → [NewtonSeries/AllEigenforms](../NewtonSeries/AllEigenforms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

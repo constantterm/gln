@@ -16,17 +16,51 @@ One exit from this directory is [Products](Products.lean), imported by [Assembly
 
 [ThetaFunctions/Products](Products.lean) → [Implications/Part04](../Implications/Part04.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Products.lean](Products.lean#L37) at line 37
+## Statement of `mv0`
 
-~~~lean
-theorem thetaProductStatement_holds : ThetaProductStatement := ThetaVarieties.ThetaProductStructure.thetaProductStatement_of_fourth ps s0a s0b
-~~~
+In this directory, [ThetaFunctions.Jacobian](Jacobian.lean#L80) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Jacobian.lean](Jacobian.lean#L82) at line 82
+- $( h : \mathbf{N1} )$
 
-~~~lean
-theorem jac_of (h : CurveWithFormFifthStatement) (hEv : GaloisActionSecondClause) (h13 : JacobianThirteenthClause) : Jac :=
-~~~
+Here $\mathbf{N1}$ denotes `CurveWithFormFifthStatement`, $\mathbf{N2}$ denotes `PlaceDivisorFourteenthStatement`.
+
+The conclusion is
+
+$$
+\mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mv0
+    (h : CurveWithFormFifthStatement) :
+    PlaceDivisorFourteenthStatement
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Jacobian<br/>Construction.Main"]
+    m1["Jacobian"]
+    m2["ThetaLevelOne.Main"]
+    m3["ThetaNetRationality.Main"]
+    m4["AbelJacobi"]
+    m5["AutomorphismAction.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[JacobianConstruction.Main](../../AbelianVarieties/JacobianConstruction/Main.lean) · [ThetaFunctions.Jacobian](Jacobian.lean) · [ThetaLevelOne.Main](../../AbelianVarieties/ThetaLevelOne/Main.lean) · [ThetaNetRationality.Main](../../AbelianVarieties/ThetaNetRationality/Main.lean) · [TorsionZeroCount.AbelJacobi](../../AbelianVarieties/TorsionZeroCount/AbelJacobi.lean) · [AutomorphismAction.Main](../../Curves/AutomorphismAction/Main.lean)
 
 ## Files here
 
@@ -59,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelianVarieties | 25 | [ThetaFunctions/Jacobian](Jacobian.lean) → [TorsionZeroCount/AbelJacobi](../../AbelianVarieties/TorsionZeroCount/AbelJacobi.lean) |
 | CurvesAndJacobians | 1 | [ThetaFunctions/Products](Products.lean) → [CurvesAndJacobians/Main](../CurvesAndJacobians/Main.lean) |
 | Implications | 1 | [ThetaFunctions/Products](Products.lean) → [Implications/Part04](../Implications/Part04.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

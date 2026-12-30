@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/ZetaCoc
 
 [WhittakerSpan/Main](Main.lean) → [ZetaCocycle/GodementJacquetGeneric](../../Assembly/ZetaCocycle/GodementJacquetGeneric.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L3) at line 3
+## Statement of `chi_one`
 
-~~~lean
-theorem ArtinGalois.Z.zSpanM_holds : ArtinGalois.Z.ZSpanM := ArtinGaloisProofs.ZetaIntegralSpan₂.main
-~~~
+In this directory, [WhittakerSpan.SchwartzConjugation](SchwartzConjugation.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AveragedIntegrals.lean](AveragedIntegrals.lean#L51) at line 51
+- $( g : x . G \thinspace n )$
 
-~~~lean
-theorem main : ZSpanM := by
-~~~
+Here $\mathbf{N1}$ denotes `distribHaarChar`, $\mathbf{N2}$ denotes `toGeneralLinearSynonym`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace ( \mathsf{Fin} \thinspace n \to \mathsf{Fin} \thinspace n \to x . K ) \thinspace ( \mathbf{N2} \thinspace g ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem chi_one
+    (g : x.G n) :
+    distribHaarChar (Fin n → Fin n → x.K) (toGeneralLinearSynonym g) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProductMeasures"]
+    m1["SchwartzConjugation"]
+    m2["GrowthAndConvergence"]
+    m3["FixingSubgroup"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[AdelicGroups.ProductMeasures](../../../../Functoriality/SmallRank/Adeles/AdelicGroups/ProductMeasures.lean) · [WhittakerSpan.SchwartzConjugation](SchwartzConjugation.lean) · [LocalZetaIntegrals.GrowthAndConvergence](../../Statements/LocalZetaIntegrals/GrowthAndConvergence.lean) · [WhittakerSpan.FixingSubgroup](FixingSubgroup.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [WhittakerSpan/Main](Main.lean) → [ZetaCocycle/GodementJacquetGeneric](../../Assembly/ZetaCocycle/GodementJacquetGeneric.lean) |
 | SolubleLayers | 1 | [WhittakerSpan/Main](Main.lean) → [Assembly/GodementJacquet](../../../SolubleLayers/LinearMethod/Assembly/GodementJacquet.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

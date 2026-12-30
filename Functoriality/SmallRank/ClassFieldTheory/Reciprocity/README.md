@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/Grand
 
 [Reciprocity/Main](Main.lean) → [GrandRiemannHypothesis/Assembly](../../../../Results/Clauses/LFunctions/GrandRiemannHypothesis/Assembly.lean) → [GrandRiemannHypothesis/Main](../../../../Results/Clauses/LFunctions/GrandRiemannHypothesis/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `hq_ne`
 
-~~~lean
-theorem main : WeilDeligneTheory.WeilDeligneInputs ∧ DefiniteUnitaryGroup.HasseNorm := ⟨reciprocity_main_statements, hasseNorm⟩
-~~~
+In this directory, [Reciprocity.Statement](Statement.lean#L118) gives the following lemma. Section variables and instances remain in scope.
 
-From [Chebotarev.lean](Chebotarev.lean#L34) at line 34
+The conclusion is
 
-~~~lean
-theorem chebotarev_holds₂ : WeilDeligneTheory.Cheb := S.cheb' firstInequality_holds heckeFunctionalEquation_holds₃
-~~~
+$$
+\mathsf{hq} \thinspace s \thinspace n \ne 0 \leftrightarrow \mathsf{h0} \thinspace s \thinspace n \cdot \mathsf{h1} \thinspace s \thinspace n \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma hq_ne :
+    hq s n ≠ 0 ↔ h0 s n * h1 s n ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GlobalNorm"]
+    m1["Statement"]
+    m2["LocalNormCompatibility"]
+    m3["UnramifiedTwist"]
+    m4["Chebotarev"]
+    m5["FirstInequality"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ArtinMap.GlobalNorm](../ArtinMap/GlobalNorm.lean) · [Reciprocity.Statement](Statement.lean) · [ArtinMap.LocalNormCompatibility](../ArtinMap/LocalNormCompatibility.lean) · [EpsilonFactors.UnramifiedTwist](../../LFunctions/EpsilonFactors/UnramifiedTwist.lean) · [Reciprocity.Chebotarev](Chebotarev.lean) · [Reciprocity.FirstInequality](FirstInequality.lean)
 
 ## Files here
 
@@ -67,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinConjecture | 32 | [Reciprocity/Chebotarev](Chebotarev.lean) → [LocalArtinMap/LocalExistence](../../../../ArtinConjecture/AllFieldsProofs/ClassFieldTheory/LocalArtinMap/LocalExistence.lean) |
 | AutomorphicForms | 23 | [Reciprocity/Main](Main.lean) → [RankOne/Lemmas](../../AutomorphicForms/RankOne/Lemmas.lean) |
 | EllipticCurves | 10 | [Reciprocity/FirstInequality](FirstInequality.lean) → [Conductor/StatementComparison](../../EllipticCurves/Conductor/StatementComparison.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

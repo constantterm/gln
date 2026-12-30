@@ -16,17 +16,58 @@ One exit from this directory is [CharacteristicPolynomial/TracesOfPowers](Charac
 
 [CharacteristicPolynomial/TracesOfPowers](CharacteristicPolynomial/TracesOfPowers.lean) → [LocalGlobalTorsion/Statements](../GaloisRepresentations/LocalGlobalTorsion/Statements.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [CharacteristicPolynomial/TracesOfPowers.lean](CharacteristicPolynomial/TracesOfPowers.lean#L1436) at line 1436
+## Statement of `residue_eq_iff_of_hasResidue`
 
-~~~lean
-theorem rels {H : Subgroup G} {X J : Type} {x : X → T.R} {t : G → T.R} {r : J → Rep 4 (Ol l)}
-~~~
+In this subtree, [CharacteristicPolynomial.TracesOfPowers](CharacteristicPolynomial/TracesOfPowers.lean#L1423) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CommutingMatrices/CommonEigenvectors.lean](CommutingMatrices/CommonEigenvectors.lean#L500) at line 500
+- $\lbrace a \thinspace a^{\prime} : T . R \rbrace$
 
-~~~lean
-theorem ptAlg_holds : PtAlg := by
-~~~
+- $\lbrace c \thinspace c^{\prime} : \mathsf{kl} \thinspace l \rbrace$
+
+- $( h : \mathsf{Rsd} \thinspace T \thinspace a \thinspace c )$
+
+- $( h^{\prime} : \mathsf{Rsd} \thinspace T \thinspace a^{\prime} \thinspace c^{\prime} )$
+
+The conclusion is
+
+$$
+\mathsf{residue} \thinspace T . R \thinspace a = \mathsf{residue} \thinspace T . R \thinspace a^{\prime} \leftrightarrow c = c^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem residue_eq_iff_of_hasResidue
+    {a a' : T.R}
+    {c c' : kl l}
+    (h : Rsd T a c)
+    (h' : Rsd T a' c') :
+    residue T.R a = residue T.R a' ↔ c = c'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InertiaLifting"]
+    m1["TracesOfPowers"]
+    m2["LocalStatements"]
+    m3["Statement"]
+    m4["PowerSumsPositive<br/>Characteristic"]
+    m5["CayleyHamiltonRankFour"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CharactersWithLocalConditions.InertiaLifting](../NumberFields/CharactersWithLocalConditions/InertiaLifting.lean) · [CharacteristicPolynomial.TracesOfPowers](CharacteristicPolynomial/TracesOfPowers.lean) · [LiftingRings.LocalStatements](../GaloisRepresentations/LiftingRings/LocalStatements.lean) · [LocalLiftingRings.Statement](../GaloisRepresentations/LocalLiftingRings/Statement.lean) · [CharacteristicPolynomial.PowerSumsPositiveCharacteristic](CharacteristicPolynomial/PowerSumsPositiveCharacteristic.lean) · [CharacteristicPolynomial.CayleyHamiltonRankFour](CharacteristicPolynomial/CayleyHamiltonRankFour.lean)
 
 ## Subdirectories
 
@@ -60,5 +101,3 @@ theorem ptAlg_holds : PtAlg := by
 | AutomorphicForms | 3 | [CharacteristicPolynomial/TracesOfPowers](CharacteristicPolynomial/TracesOfPowers.lean) → [PGL2Cohomology/Defs](../AutomorphicForms/PGL2Cohomology/Defs.lean) |
 | ModuliSpaces | 3 | [HermitianForms/LandherrRankFour](HermitianForms/LandherrRankFour.lean) → [IntegralModels/TorusHomomorphismLift](../ModuliSpaces/IntegralModels/TorusHomomorphismLift.lean) |
 | PadicHodgeTheory | 3 | [CharacteristicPolynomial/TracesOfPowers](CharacteristicPolynomial/TracesOfPowers.lean) → [FontaineLaffailleQuotients/TraceCriterion](../PadicHodgeTheory/FontaineLaffailleQuotients/TraceCriterion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

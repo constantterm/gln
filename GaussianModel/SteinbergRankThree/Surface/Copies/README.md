@@ -16,17 +16,45 @@ One exit from this directory is [Basic](Basic.lean), imported by [WildClass/Tree
 
 [Copies/Basic](Basic.lean) → [Trees/FullFrames](../../Picard/WildClass/Trees/FullFrames.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L202) at line 202
+## Statement of `Copying.stableBy_iff`
 
-~~~lean
-theorem exists_unit (T : Frame Ω G P) {u : ℝ} (p : 0 < u) (l : u * T.width ^ 2 ≤ 1) (c : R.Countable) :
-~~~
+In this directory, [Copies.CommonExpression](CommonExpression.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Ultraproducts.lean](Ultraproducts.lean#L66) at line 66
+- $\lbrace e : \Omega . \mathsf{Map} \thinspace \mathsf{Unit} \thinspace \mathsf{Unit} \rbrace$
 
-~~~lean
-theorem exact_ultrapower₂ [Countable I] {T U : Frame Ω G P} (h : T.IsCopy U) {𝒰 : Ultrafilter ℕ} (l : (𝒰 : Filter ℕ) ≤ atTop) (E : I → Key G P) :
-~~~
+The conclusion is
+
+$$
+\mathsf{stableBy} \thinspace e \thinspace X \leftrightarrow \mathsf{carry} \thinspace e . \mathsf{graph} \thinspace X \le X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Copying.stableBy_iff
+    {e : Ω.Map Unit Unit} :
+    stableBy e X ↔ carry e.graph X ≤ X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["CommonExpression"]
+    m2["Coordinatewise<br/>Isomorphism"]
+    m3["Ranks"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Copies.Basic](Basic.lean) · [Copies.CommonExpression](CommonExpression.lean) · [Copies.CoordinatewiseIsomorphism](CoordinatewiseIsomorphism.lean) · [Copies.Ranks](Ranks.lean)
 
 ## Files here
 
@@ -61,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Frames | 1 | [Copies/Basic](Basic.lean) → [Lamination/Ultrapower](../../Frames/Lamination/Ultrapower.lean) |
 | Picard | 1 | [Copies/Basic](Basic.lean) → [Trees/FullFrames](../../Picard/WildClass/Trees/FullFrames.lean) |
 | RationalFrames | 1 | [Copies/Ultraproducts](Ultraproducts.lean) → [RationalFrames/Ultrapower](../RationalFrames/Ultrapower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

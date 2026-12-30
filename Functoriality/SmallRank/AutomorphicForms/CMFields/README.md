@@ -16,17 +16,52 @@ One exit from this directory is [GlobalInduction](GlobalInduction.lean), importe
 
 [CMFields/GlobalInduction](GlobalInduction.lean) → [SatakeForm/UnramifiedInduction](../SatakeForm/UnramifiedInduction.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GlobalInduction.lean](GlobalInduction.lean#L134) at line 134
+## Statement of `indFin_add`
 
-~~~lean
-lemma Tg_fam_eq_Z_par (O : T.ParOps) {n : ℕ} (π : Cusp k (Fin n)) (t) {Q} (hQ : Q.IsMaximal) (g) :
-~~~
+In this directory, [CMFields.GlobalInduction](GlobalInduction.lean#L125) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L11) at line 11
+- $( h : k \le k^{\prime} )$
 
-~~~lean
-theorem finite_placeLiesOver (h : k ≤ k') (v : AdelicSymplecticBasics.Pl k) : {w | PlaceLiesOver₆ h v w}.Finite := by
-~~~
+- $( \varphi \thinspace \psi : \mathsf{Fam} \thinspace k^{\prime} )$
+
+The conclusion is
+
+$$
+\mathsf{indFin} \thinspace h \thinspace ( \varphi + \psi ) = \mathsf{indFin} \thinspace h \thinspace \varphi + \mathsf{indFin} \thinspace h \thinspace \psi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma indFin_add
+    (h : k ≤ k')
+    (φ ψ : Fam k') :
+    indFin h (φ + ψ) = indFin h φ + indFin h ψ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["GlobalInduction"]
+    m2["WeilDelignePurity"]
+    m3["InductionMackey"]
+    m4["UnramifiedInduction"]
+    m5["UnramifiedRestriction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CMFields.Statement](Statement.lean) · [CMFields.GlobalInduction](GlobalInduction.lean) · [Basics.WeilDelignePurity](../../GaloisRepresentations/Basics/WeilDelignePurity.lean) · [WeilDeligne.InductionMackey](../../GaloisRepresentations/WeilDeligne/InductionMackey.lean) · [SatakeForm.UnramifiedInduction](../SatakeForm/UnramifiedInduction.lean) · [SatakeForm.UnramifiedRestriction](../SatakeForm/UnramifiedRestriction.lean)
 
 ## Files here
 
@@ -60,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SatakeForm | 2 | [CMFields/GlobalInduction](GlobalInduction.lean) → [SatakeForm/UnramifiedInduction](../SatakeForm/UnramifiedInduction.lean) |
 | CyclicBaseChange | 1 | [CMFields/GlobalInduction](GlobalInduction.lean) → [CyclicBaseChange/Compositum](../CyclicBaseChange/Compositum.lean) |
 | GaloisRepresentations | 1 | [CMFields/Main](Main.lean) → [LocalGlobalCompatibility/Restriction](../../GaloisRepresentations/LocalGlobalCompatibility/Restriction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

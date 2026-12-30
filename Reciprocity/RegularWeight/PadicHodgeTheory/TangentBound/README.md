@@ -16,17 +16,55 @@ One exit from this directory is [Statements](Statements.lean), imported by [Padi
 
 [TangentBound/Statements](Statements.lean) → [CrystallineCharacters/DecompositionGroups](../CrystallineCharacters/DecompositionGroups.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L1155) at line 1155
+## Statement of `mem_top`
 
-~~~lean
-theorem nu_frob {g : _root_.PadicHodge.Γ p} {f : ℕ} (hg : Deg g 0 f) : UnramifiedAdditiveCharacter.nu g = -(f : ℤ_[p]) := by
-~~~
+In this directory, [TangentBound.DualNumberPeriods](DualNumberPeriods.lean#L895) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TorsionFreeQuotient.lean](TorsionFreeQuotient.lean#L749) at line 749
+- $( i : \mathbb{N} )$
 
-~~~lean
-theorem phiF (p : ℕ) [Fact p.Prime] : FrobeniusPowerDescent p := by
-~~~
+- $( \mathsf{hi} : i \le m )$
+
+- $( l : \mathsf{Fin} \thinspace m )$
+
+The conclusion is
+
+$$
+l \in ( \mathsf{top} \thinspace i \thinspace \mathsf{hi} ) . 1 \leftrightarrow l . \mathsf{val} \lt i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_top
+    (i : ℕ)
+    (hi : i ≤ m)
+    (l : Fin m) :
+    l ∈ (top i hi).1 ↔ l.val < i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["DualNumberPeriods"]
+    m2["ArtinSchreierWitt"]
+    m3["FrobeniusMax<br/>ToCrystalline"]
+    m4["AbstractEigenvectors"]
+    m5["CoboundaryLattice"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TangentBound.Statements](Statements.lean) · [TangentBound.DualNumberPeriods](DualNumberPeriods.lean) · [TangentBound.ArtinSchreierWitt](ArtinSchreierWitt.lean) · [PeriodRings.FrobeniusMaxToCrystalline](../../../../Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/FrobeniusMaxToCrystalline.lean) · [TangentBound.AbstractEigenvectors](AbstractEigenvectors.lean) · [DiagonalPoints.CoboundaryLattice](../DiagonalPoints/CoboundaryLattice.lean)
 
 ## Files here
 
@@ -65,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RefinedPoints | 9 | [TangentBound/Statements](Statements.lean) → [RefinedPoints/CrystallineLimit](../RefinedPoints/CrystallineLimit.lean) |
 | DiagonalPoints | 7 | [TangentBound/AbstractEigenvectors](AbstractEigenvectors.lean) → [DiagonalPoints/CoboundaryLattice](../DiagonalPoints/CoboundaryLattice.lean) |
 | ArtinConjecture | 6 | [TangentBound/ArtinSchreierWitt](ArtinSchreierWitt.lean) → [FrobeniusFixedPeriods/AinfToBmax](../../../../ArtinConjecture/GaloisFields/PadicHodgeTheory/FrobeniusFixedPeriods/AinfToBmax.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

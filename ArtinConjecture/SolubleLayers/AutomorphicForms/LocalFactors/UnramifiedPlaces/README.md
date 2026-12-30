@@ -16,17 +16,44 @@ One exit from this directory is [Inert](Inert.lean), imported by [AutomorphicFor
 
 [UnramifiedPlaces/Inert](Inert.lean) → [LocalFactors/PolarisedLocalData](../PolarisedLocalData.lean) → … 16 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Inert.lean](Inert.lean#L42) at line 42
+## Statement of `unr_iff`
 
-~~~lean
-theorem inert_one (pol : π.Polarised c) (ch : IsChar π.G .univ ω)
-~~~
+In this directory, [UnramifiedPlaces.SatakeParameters](SatakeParameters.lean#L54) gives the following theorem. Section variables and instances remain in scope.
 
-From [SatakeParameters.lean](SatakeParameters.lean#L243) at line 243
+The conclusion is
 
-~~~lean
-theorem twist_loc (t : π.IsTwist ι χ π') (ne : v.char ≠ p) : (∀ (n : Type) (γ : n → GQ → ℂ_[p]), π.IsSumAt ι v γ → π'.IsSumAt ι v fun i => γ i * χ) ∧
-~~~
+$$
+V . \mathsf{Unr} \leftrightarrow V . N = 0 \land \forall u , \mathsf{deg} \thinspace u = 0 \to V . \rho \thinspace u = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unr_iff :
+    V.Unr ↔ V.N = 0 ∧ ∀ u, deg u = 0 → V.ρ u = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeilDeligneComparison"]
+    m1["SatakeParameters"]
+    m2["LocalFactors<br/>StrongLifting"]
+    m3["ResiduesAndInertia"]
+    m4["PolarisedLocalData"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LocalLanglands.WeilDeligneComparison](../../../../../Reciprocity/RegularWeight/PadicGroups/LocalLanglands/WeilDeligneComparison.lean) · [UnramifiedPlaces.SatakeParameters](SatakeParameters.lean) · [GeneralLinearGroups.LocalFactorsStrongLifting](../../../../../Functoriality/SmallRank/AutomorphicForms/GeneralLinearGroups/LocalFactorsStrongLifting.lean) · [TateSen.ResiduesAndInertia](../../../../../Reciprocity/RegularWeight/PadicHodgeTheory/TateSen/ResiduesAndInertia.lean) · [LocalFactors.PolarisedLocalData](../PolarisedLocalData.lean)
 
 ## Files here
 
@@ -56,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PolarisedLocalData.lean | 2 | [UnramifiedPlaces/Inert](Inert.lean) → [LocalFactors/PolarisedLocalData](../PolarisedLocalData.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

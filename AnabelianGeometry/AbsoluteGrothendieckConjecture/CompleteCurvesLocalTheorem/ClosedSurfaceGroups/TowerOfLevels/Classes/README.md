@@ -16,17 +16,49 @@ One exit from this directory is [CofinalLevels](CofinalLevels.lean), imported by
 
 [Classes/CofinalLevels](CofinalLevels.lean) → [UniversalNorms/CofinalityAndRank](../../UniversalNorms/CofinalityAndRank.lean) → … 8 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [CofinalLevels.lean](CofinalLevels.lean#L71) at line 71
+## Statement of `et_add`
 
-~~~lean
-theorem cofinalLevels_of_cuspStatement (hC : AbsoluteGrothendieck.ClosedSurfaceClasses.L0.CuspStatement p) : Cof_Of p := by
-~~~
+In this directory, [Classes.ClassStabiliser](ClassStabiliser.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PeriodMapRank.lean](PeriodMapRank.lean#L145) at line 145
+- $( a \thinspace b : M . B )$
 
-~~~lean
-theorem exists_eta_eq_rank_one (hEx : ClosedGroupDataExist₂ p) (hC : ClassesOfPoint p) {X : Ctx p} {M : Mod X} (z : Pt M) (x : z.G.CC)
-~~~
+The conclusion is
+
+$$
+z . \beta \thinspace ( a + b ) = z . \beta \thinspace a + z . \beta \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem et_add
+    (a b : M.B) :
+    z.β (a + b) = z.β a + z.β b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Tower"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocal<br/>Theorem.ClosedSurfaceGroups.TowerOfLevels.Classes.ClassStabiliser"]
+    m2["Notation"]
+    m3["StepClusters"]
+    m4["EtaClosed"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.CompleteCurvesLocal<br/>Theorem.ClosedSurfaceGroups.TowerOfLevels.Classes.ClassStabiliser"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Statements.Tower](../Statements/Tower.lean) · [Classes.ClassStabiliser](ClassStabiliser.lean) · [Statements.Notation](../Statements/Notation.lean) · [Classes.StepClusters](StepClusters.lean) · [Visibility.EtaClosed](../Visibility/EtaClosed.lean) · [Classes.ClassStabiliser](../../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/ClosedSurfaceGroups/TowerOfLevels/Classes/ClassStabiliser.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | UniversalNorms | 2 | [Classes/CofinalLevels](CofinalLevels.lean) → [UniversalNorms/CofinalityAndRank](../../UniversalNorms/CofinalityAndRank.lean) |
 | HomologyCharacter | 1 | [Classes/CofinalLevels](CofinalLevels.lean) → [AbelConverse/Cofinality](../../../../HomologyCharacter/ClosedSurfaceGroups/AbelConverse/Cofinality.lean) |
 | SectionBlock | 1 | [Classes/BasisMultiplicityAction](BasisMultiplicityAction.lean) → [SectionBlock/OpenSubgroupHomomorphism](../../SectionBlock/OpenSubgroupHomomorphism.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

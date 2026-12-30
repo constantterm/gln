@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [EquivariantExtension/Main](Main.lean) → [SurfaceQuotient/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L146) at line 146
+## Statement of `action_cocycle_map_one`
 
-~~~lean
-theorem equivariantExtension_holds : HighFloorsToFiniteModules p := by
-~~~
+In this directory, [EquivariantExtension.Main](Main.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OpenSubgroup.lean](OpenSubgroup.lean#L16) at line 16
+- $\lbrace L : \mathbf{N1} \thinspace p \thinspace \rho \thinspace W \rbrace$
 
-~~~lean
-theorem equivariant_hom_extends_to_open_subgroup {G A : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
-~~~
+- $( A : \mathsf{Act} \thinspace L \thinspace V )$
+
+Here $\mathbf{N1}$ denotes `SurfaceTowerFloor`.
+
+The conclusion is
+
+$$
+A . D \thinspace 1 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem action_cocycle_map_one
+    {L : SurfaceTowerFloor p ρ W}
+    (A : Act L V) :
+    A.D 1 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenSubgroup"]
+    m1["Equivariant<br/>Extension.Main"]
+    m2["PresentationsHeisenberg"]
+    m3["GroupElements"]
+    m4["SurfaceQuotient.Main"]
+    m5["IntersectionForm"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[EquivariantExtension.OpenSubgroup](OpenSubgroup.lean) · [EquivariantExtension.Main](Main.lean) · [SupportOnEigenvectors.PresentationsHeisenberg](../../SecondMomentCircles/SupportOnEigenvectors/PresentationsHeisenberg.lean) · [IntegralLogarithm.GroupElements](../../DeterminantFactorization/IntegralLogarithm/GroupElements.lean) · [SurfaceQuotient.Main](../Main.lean) · [GramMatrix.IntersectionForm](../GramMatrix/IntersectionForm.lean)
 
 ## Files here
 
@@ -56,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GramMatrix | 1 | [EquivariantExtension/Main](Main.lean) → [GramMatrix/IntersectionForm](../GramMatrix/IntersectionForm.lean) |
 | Main.lean | 1 | [EquivariantExtension/Main](Main.lean) → [SurfaceQuotient/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,58 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Constan
 
 [GaloisClosureCompositum/Main](Main.lean) → [ConstantBaseChange/FromResidueFields](../../Assembly/ConstantBaseChange/FromResidueFields.lean) → … 21 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `valuation_eq_one_iff_mem_inv_mem₂`
 
-~~~lean
-theorem existsGaloisClosureRationalPlaces_of (hF : CompositumConstants) (hR : CompositumRationalPlaces) : ExistsGaloisClosureRationalPlaces :=
-~~~
+In this directory, [GaloisClosureCompositum.ResidueTransport](ResidueTransport.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L87) at line 87
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem galoisExtInsideClosure_of_compositum (hG : CompositumFiniteGalois) (hF : CompositumConstants)
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $( v : \mathbf{N1} \thinspace K )$
+
+- $( x : K )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+v . \mathsf{valuation} \thinspace x = 1 \leftrightarrow x \ne 0 \land x \in v \land x^{-1} \in v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_eq_one_iff_mem_inv_mem₂
+    {K : Type}
+    [Field K]
+    (v : ValuationSubring K)
+    (x : K) :
+    v.valuation x = 1 ↔ x ≠ 0 ∧ x ∈ v ∧ x⁻¹ ∈ v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Reduction"]
+    m1["ResidueTransport"]
+    m2["Transport"]
+    m3["RootsModuloLevel"]
+    m4["FourConditions"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[KummerReduction.Reduction](../../Assembly/KummerReduction/Reduction.lean) · [GaloisClosureCompositum.ResidueTransport](ResidueTransport.lean) · [GaloisClosureCompositum.Transport](Transport.lean) · [CharacterSums.RootsModuloLevel](../../LFunctions/CharacterSums/RootsModuloLevel.lean) · [GaloisClosureCompositum.FourConditions](FourConditions.lean)
 
 ## Files here
 
@@ -71,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Valuations | 4 | [GaloisClosureCompositum/Defs](Defs.lean) → [CompositumResidueFields/Defs](../../Valuations/CompositumResidueFields/Defs.lean) |
 | CompositumFunctionField | 3 | [GaloisClosureCompositum/DegreeZero](DegreeZero.lean) → [CompositumFunctionField/Constants](../CompositumFunctionField/Constants.lean) |
 | Assembly | 1 | [GaloisClosureCompositum/Main](Main.lean) → [ConstantBaseChange/FromResidueFields](../../Assembly/ConstantBaseChange/FromResidueFields.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

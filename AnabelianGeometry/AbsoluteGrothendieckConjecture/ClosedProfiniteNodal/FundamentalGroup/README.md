@@ -16,17 +16,58 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [FundamentalGroup/Main](Main.lean) → [ClosedProfiniteNodal/NodalTheorem](../NodalTheorem.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L18) at line 18
+## Statement of `exists_flag_at_vertex_of_isStableConnectedShape`
 
-~~~lean
-theorem graph_fundamental_group_property (p : ℕ) [Fact p.Prime] : Uni_Cut p := uni_isLevelOfNodalData hyperbolicPuncturedGroupsExist_holds p
-~~~
+In this directory, [FundamentalGroup.Injectivity](Injectivity.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Injectivity.lean](Injectivity.lean#L46) at line 46
+- $\lbrace k \thinspace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem vertexGroup_injective_fundamentalGroup : VertexGroupsInject₂ := by
-~~~
+- $\lbrace S : \mathbf{N1} \thinspace k \thinspace n \rbrace$
+
+- $( \mathsf{hS} : \mathbf{N2} \thinspace S )$
+
+- $( w : \mathsf{Fin} \thinspace ( S . r + 1 ) )$
+
+Here $\mathbf{N1}$ denotes `NodalGraphShape`, $\mathbf{N2}$ denotes `IsStableConnectedShape`.
+
+The conclusion is
+
+$$
+\exists b : \mathsf{GraphFlag} \thinspace k \thinspace n , S . \mathsf{vx} \thinspace b = w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_flag_at_vertex_of_isStableConnectedShape
+    {k n : ℕ}
+    {S : NodalGraphShape k n}
+    (hS : IsStableConnectedShape S)
+    (w : Fin (S.r + 1)) :
+    ∃ b : GraphFlag k n, S.vx b = w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConverseIntermediate<br/>Statements"]
+    m1["Injectivity"]
+    m2["Fundamental<br/>GroupExistence"]
+    m3["ImageGraph"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ClosedProfiniteNodal.ConverseIntermediateStatements](../ConverseIntermediateStatements.lean) · [FundamentalGroup.Injectivity](Injectivity.lean) · [Amalgamation.FundamentalGroupExistence](../../NodalDataProfiniteIntegers/Amalgamation/FundamentalGroupExistence.lean) · [Converse.ImageGraph](../../NodalDataProfiniteIntegers/Converse/ImageGraph.lean) · [FundamentalGroup.Main](Main.lean)
 
 ## Files here
 
@@ -59,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | NodalTheorem.lean | 1 | [FundamentalGroup/Main](Main.lean) → [ClosedProfiniteNodal/NodalTheorem](../NodalTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

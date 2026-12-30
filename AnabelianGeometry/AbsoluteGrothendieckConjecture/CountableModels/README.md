@@ -16,17 +16,55 @@ One exit from this directory is [CurveDescent](CurveDescent.lean), imported by [
 
 [CountableModels/CurveDescent](CurveDescent.lean) → [TorsionPoints/CharZeroCount](../PicardTorsionPairing/TorsionPoints/CharZeroCount.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [CurveDescent.lean](CurveDescent.lean#L44) at line 44
+## Statement of `ex_sub`
 
-~~~lean
-theorem model {k : Type} [Field k] [CharZero k] [IsAlgClosed k] (X : Cv k) {n : ℕ} (w : Fin n → X.F) (R : Set X.F)
-~~~
+In this directory, [CountableModels.CountableSubfields](CountableSubfields.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L16) at line 16
+- $\lbrace k : \mathsf{Type} \rbrace$
 
-~~~lean
-class IsAlgClosedCharZero (k : Type) [Field k] : Prop extends IsAlgClosed k, CharZero k
-~~~
+- $[ \mathsf{Field} \thinspace k ]$
+
+- $[ \mathsf{IsAlgClosed} \thinspace k ]$
+
+- $\lbrace c : \mathsf{Set} \thinspace k \rbrace$
+
+- $( \mathsf{hc} : c . \mathsf{Countable} )$
+
+The conclusion is
+
+$$
+\exists k_{0} : \mathsf{Subfield} \thinspace k , \mathsf{Countable} \thinspace k_{0} \land \mathsf{IsAlgClosed} \thinspace k_{0} \land c \subseteq k_{0}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex_sub
+    {k : Type}
+    [Field k]
+    [IsAlgClosed k]
+    {c : Set k}
+    (hc : c.Countable) :
+    ∃ k₀ : Subfield k, Countable k₀ ∧ IsAlgClosed k₀ ∧ c ⊆ k₀
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CountableSubfields"]
+    m1["CurveDescent"]
+    m2["CharZeroCount"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[CountableModels.CountableSubfields](CountableSubfields.lean) · [CountableModels.CurveDescent](CurveDescent.lean) · [TorsionPoints.CharZeroCount](../PicardTorsionPairing/TorsionPoints/CharZeroCount.lean)
 
 ## Files here
 
@@ -55,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | MattuckTheorem | 1 | [CountableModels/Statement](Statement.lean) → [NumberFields/PadicClosure](../MattuckTheorem/NumberFields/PadicClosure.lean) |
 | PicardTorsionPairing | 1 | [CountableModels/CurveDescent](CurveDescent.lean) → [TorsionPoints/CharZeroCount](../PicardTorsionPairing/TorsionPoints/CharZeroCount.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

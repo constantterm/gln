@@ -16,17 +16,47 @@ One exit from this directory is [Jets](Jets.lean), imported by [MaassForms/Curve
 
 [ChineseRemainder/Jets](Jets.lean) → [Curve/ChineseRemainder](../ChineseRemainder.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Jets.lean](Jets.lean#L69) at line 69
+## Statement of `shift_apply`
 
-~~~lean
-theorem rk_Γ_inf_point (m : T ∈ v.frames) (a : v.dom T A) (e : y.Extends σ) (ψ : Profile G) :
-~~~
+In this directory, [ChineseRemainder.Basic](Basic.lean#L113) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Separation.lean](Separation.lean#L98) at line 98
+- $( g : G )$
 
-~~~lean
-theorem card_special (a : v.field A) (b : v.field B) (p : 0 < ε) : ∀ᶠ α in thin G, ∃ N, ∀ {Ω' : Lin} [Tensor Ω'] (σ : PartialFieldEmb v.const Ω')
-~~~
+The conclusion is
+
+$$
+\mathsf{shift} \thinspace g \thinspace y \thinspace B = y \thinspace ( v . \mathsf{tr} \thinspace g \thinspace B )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem shift_apply
+    (g : G) :
+    shift g y B = y (v.tr g B)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SiteRelations"]
+    m1["Basic"]
+    m2["Values"]
+    m3["Product"]
+    m4["EnoughSections"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[RichFields.SiteRelations](../../RichFields/SiteRelations.lean) · [ChineseRemainder.Basic](Basic.lean) · [Curve.Values](../Values.lean) · [ChineseRemainder.Product](Product.lean) · [ChineseRemainder.EnoughSections](EnoughSections.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ChineseRemainder.lean | 2 | [ChineseRemainder/Jets](Jets.lean) → [Curve/ChineseRemainder](../ChineseRemainder.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

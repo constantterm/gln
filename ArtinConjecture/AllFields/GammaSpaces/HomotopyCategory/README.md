@@ -16,17 +16,48 @@ One exit from this directory is [EilenbergMacLane](EilenbergMacLane.lean), impor
 
 [HomotopyCategory/EilenbergMacLane](EilenbergMacLane.lean) → [Duality/Degree](../Duality/Degree.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EilenbergMacLane.lean](EilenbergMacLane.lean#L17) at line 17
+## Statement of `nonempty_preadditive`
 
-~~~lean
-theorem bijective_em (adj : lin (ZMod p) ⊣ em (ZMod p)) (X : I ⥤ GSp) (N : I ⥤ SimplicialObject (ModuleCat.{0} (ZMod p))) :
-~~~
+In this directory, [HomotopyCategory.Fractions](Fractions.lean#L109) gives the following theorem. Section variables and instances remain in scope.
 
-From [Fractions.lean](Fractions.lean#L147) at line 147
+Here $\mathbf{N1}$ denotes `HomotopyCategoryOfSpectra`.
 
-~~~lean
-theorem exists_desc {A B C E : I ⥤ GSp} {f : A ⟶ B} {g : A ⟶ C} {u : B ⟶ E} {v : C ⟶ E} [Mono f] (s : IsPushout f g u v)
-~~~
+The conclusion is
+
+$$
+\mathsf{Nonempty} \thinspace ( \mathsf{Preadditive} \thinspace ( \mathbf{N1} \thinspace p \thinspace I ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nonempty_preadditive :
+    Nonempty (Preadditive (HomotopyCategoryOfSpectra p I))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Operations"]
+    m1["Fractions"]
+    m2["PreadditiveLocalization"]
+    m3["SumsOnChains"]
+    m4["EilenbergMacLane"]
+    m5["Suspension"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Foundations.Operations](../Foundations/Operations.lean) · [HomotopyCategory.Fractions](Fractions.lean) · [HomotopySums.PreadditiveLocalization](../HomotopySums/PreadditiveLocalization.lean) · [HomotopySums.SumsOnChains](../HomotopySums/SumsOnChains.lean) · [HomotopyCategory.EilenbergMacLane](EilenbergMacLane.lean) · [HomotopyCategory.Suspension](Suspension.lean)
 
 ## Files here
 
@@ -62,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CyclicTower | 1 | [HomotopyCategory/EilenbergMacLane](EilenbergMacLane.lean) → [CyclicTower/ShiftsAndRoofs](../CyclicTower/ShiftsAndRoofs.lean) |
 | DayConvolution | 1 | [HomotopyCategory/EilenbergMacLane](EilenbergMacLane.lean) → [DayConvolution/HomotopyCategory](../DayConvolution/HomotopyCategory.lean) |
 | Duality | 1 | [HomotopyCategory/EilenbergMacLane](EilenbergMacLane.lean) → [Duality/Degree](../Duality/Degree.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

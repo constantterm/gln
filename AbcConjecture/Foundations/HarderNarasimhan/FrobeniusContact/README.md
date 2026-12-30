@@ -16,17 +16,47 @@ One exit from this directory is [HasseDerivatives](HasseDerivatives.lean), impor
 
 [FrobeniusContact/HasseDerivatives](HasseDerivatives.lean) → [HarderNarasimhan/ContactBound](../ContactBound.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HasseDerivatives.lean](HasseDerivatives.lean#L160) at line 160
+## Statement of `mass_fin`
 
-~~~lean
-theorem jet_le (D : Data M k) (hk : 2 ≤ k) {g : Matrix (Fin 2) (Fin 2) K} (hg : g.det ≠ 0)
-~~~
+In this directory, [FrobeniusContact.ContactLowerBound](ContactLowerBound.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrobeniusPullback.lean](FrobeniusPullback.lean#L94) at line 94
+- $( q : \mathbb{N} )$
 
-~~~lean
-theorem fib_frob (hq : FrobPow K q) (D D' : Data M k) (hg : ∀ v a, D.g v 0 a = D'.g v 0 a ^ q)
-~~~
+The conclusion is
+
+$$
+\mathsf{mass} \thinspace ( M . \mathsf{Sub} \thinspace ( \mathsf{Fin} \thinspace q ) ) = q \cdot M . \mathsf{mass}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mass_fin
+    (q : ℕ) :
+    mass (M.Sub (Fin q)) = q * M.mass
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HasseDerivatives"]
+    m1["ContactLowerBound"]
+    m2["Associativity"]
+    m3["Centering"]
+    m4["ContactBound"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FrobeniusContact.HasseDerivatives](HasseDerivatives.lean) · [FrobeniusContact.ContactLowerBound](ContactLowerBound.lean) · [Filtrations.Associativity](../../Preliminaries/Filtrations/Associativity.lean) · [Filtrations.Centering](../../Preliminaries/Filtrations/Centering.lean) · [HarderNarasimhan.ContactBound](../ContactBound.lean)
 
 ## Files here
 
@@ -55,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ContactBound.lean | 3 | [FrobeniusContact/ContactLowerBound](ContactLowerBound.lean) → [HarderNarasimhan/ContactBound](../ContactBound.lean) |
 | NumberFields | 1 | [FrobeniusContact/HasseDerivatives](HasseDerivatives.lean) → [Exact/Defs](../../../NumberFields/Effective/Exact/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

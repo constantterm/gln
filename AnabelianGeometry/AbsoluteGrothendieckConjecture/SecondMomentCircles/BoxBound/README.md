@@ -16,17 +16,48 @@ One exit from this directory is [Conclusion](Conclusion.lean), imported by [Abso
 
 [BoxBound/Conclusion](Conclusion.lean) → [SecondMomentCircles/Lemmas](../Lemmas.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Unconditional.lean](Unconditional.lean#L9) at line 9
+## Statement of `invPrimePow_le_of_le`
 
-~~~lean
-theorem planarPushforwardMeanBound_holds (p : ℕ) [Fact p.Prime] : PlanarPushforwardMeanBound p :=
-~~~
+In this directory, [BoxBound.PlaneBoxes](PlaneBoxes.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L33) at line 33
+- $\lbrace a \thinspace b : \mathbb{N} \rbrace$
 
-~~~lean
-theorem planarPushforwardMeanBound_of (hD1 : D1_Cut p) (hD1F : AddCharIntegerKernelFacts p) (hU3 : PrincipalUnitUniqueExponent p) (hD2L : LocallyConstantHasLevel p)
-~~~
+- $( h : a \le b )$
+
+The conclusion is
+
+$$
+\mathsf{InvPrimePow}_{2} \thinspace p \thinspace b \le \mathsf{InvPrimePow}_{2} \thinspace p \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem invPrimePow_le_of_le
+    {a b : ℕ}
+    (h : a ≤ b) :
+    InvPrimePow₂ p b ≤ InvPrimePow₂ p a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["PlaneBoxes"]
+    m2["TriangularMap"]
+    m3["BoxRelation"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[SecondMomentCircles.Defs](../Defs.lean) · [BoxBound.PlaneBoxes](PlaneBoxes.lean) · [BoxBound.TriangularMap](TriangularMap.lean) · [BoxBound.BoxRelation](BoxRelation.lean)
 
 ## Files here
 
@@ -64,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Lemmas.lean | 1 | [BoxBound/Conclusion](Conclusion.lean) → [SecondMomentCircles/Lemmas](../Lemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

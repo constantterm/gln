@@ -16,17 +16,42 @@ One exit from this directory is [Main](Main.lean), imported by [LongSheaves/Shea
 
 [IteratedAveraging/Main](Main.lean) → [SheafSequences/StripBound](../SheafSequences/StripBound.lean) → … 7 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L86) at line 86
+## Statement of `thrice_le`
 
-~~~lean
-theorem exists_twice (U : Far.Line.Widths ι d₀ d) {k₂} (short : 3 * Wide.radius U.z + d₀ + 6 ≤ U.N ∧ k₂ ≤ U.N) : ∃ (N₀ o : ℕ) (c₀ : ℝ), 0 ≤ c₀ ∧ ∀ K₁, ∀ᶠ K in atTop,
-~~~
+In this directory, [IteratedAveraging.SecondCoverEstimates](SecondCoverEstimates.lean#L61) gives the following theorem. Section variables and instances remain in scope.
 
-From [FiltrationSteps.lean](FiltrationSteps.lean#L18) at line 18
+The conclusion is
 
-~~~lean
-structure StepParameters where
-~~~
+$$
+e + ( w + e ) \le y \land e \le c . \eta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem thrice_le :
+    e + (w + e) ≤ y ∧ e ≤ c.η
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FirstCorners"]
+    m1["SecondCoverEstimates"]
+    m2["CornerModule"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[IteratedAveraging.FirstCorners](FirstCorners.lean) · [IteratedAveraging.SecondCoverEstimates](SecondCoverEstimates.lean) · [Thickening.CornerModule](../../Local/Subquotient/Thickening/CornerModule.lean) · [IteratedAveraging.Main](Main.lean)
 
 ## Files here
 
@@ -61,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SheafSequences | 3 | [IteratedAveraging/Main](Main.lean) → [SheafSequences/StripBound](../SheafSequences/StripBound.lean) |
 | Cone | 1 | [IteratedAveraging/FiltrationSteps](FiltrationSteps.lean) → [Cone/BaseSteps](../Cone/BaseSteps.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [IsogenyEstimate/
 
 [AuxiliaryFunction/Main](Main.lean) → [IsogenyEstimate/Lattice](../Lattice.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `mvNorm_totalDegree_le_one_of_isZeroOrVariable`
 
-~~~lean
-theorem auxiliaryFunction_holds : IsogenyEstimate.TranscendenceArgument.AuxiliaryFunctionExists₂ :=
-~~~
+In this directory, [AuxiliaryFunction.IntegerPolynomialNorm](IntegerPolynomialNorm.lean#L116) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Interpolation.lean](Interpolation.lean#L113) at line 113
+- $\lbrace s : \mathsf{MvPolynomial} \thinspace ( \mathsf{Fin} \thinspace 9 ) \thinspace \mathbb{Z} \rbrace$
 
-~~~lean
-theorem directional_derivative_interpolation : IsogenyEstimate.TranscendenceArgument.A.VanishingOfDirectionalVanishing := by
-~~~
+- $( h : \mathbf{N1} \thinspace s )$
+
+Here $\mathbf{N1}$ denotes `IsZeroOrVariable`.
+
+The conclusion is
+
+$$
+\mathsf{mvNorm} \thinspace s \le 1 \land s . \mathsf{totalDegree} \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mvNorm_totalDegree_le_one_of_isZeroOrVariable
+    {s : MvPolynomial (Fin 9) ℤ}
+    (h : IsZeroOrVariable s) :
+    mvNorm s ≤ 1 ∧ s.totalDegree ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegerPolynomialLift"]
+    m1["IntegerPolynomialNorm"]
+    m2["PolynomialNorms"]
+    m3["LiouvilleHeight"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[AuxiliaryFunction.IntegerPolynomialLift](IntegerPolynomialLift.lean) · [AuxiliaryFunction.IntegerPolynomialNorm](IntegerPolynomialNorm.lean) · [GeneralLemmas.PolynomialNorms](../../GeneralLemmas/PolynomialNorms.lean) · [AuxiliaryFunction.LiouvilleHeight](LiouvilleHeight.lean)
 
 ## Files here
 
@@ -74,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LatticeSizes.lean | 1 | [AuxiliaryFunction/Statements](Statements.lean) → [IsogenyEstimate/LatticeSizes](../LatticeSizes.lean) |
 | MainTheorems | 1 | [AuxiliaryFunction/Main](Main.lean) → [MainTheorems/IsogenyEstimate](../../MainTheorems/IsogenyEstimate.lean) |
 | Parts | 1 | [AuxiliaryFunction/Statements](Statements.lean) → [Parts/Items](../Parts/Items.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

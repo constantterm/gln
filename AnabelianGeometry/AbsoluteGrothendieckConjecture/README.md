@@ -16,17 +16,45 @@ One exit from this directory is [CurveGroupPresentation/Theorems](CurveGroupPres
 
 [CurveGroupPresentation/Theorems](CurveGroupPresentation/Theorems.lean) → [Layers/RiemannExistenceFunctionFields](../ReciprocityLaw/Layers/RiemannExistenceFunctionFields.lean) → [Statement/Main](../SectionConjecture/Statement/Main.lean) → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [CurveGroupPresentation/Theorems.lean](CurveGroupPresentation/Theorems.lean#L50) at line 50
+## Statement of `conj_mem_der`
 
-~~~lean
-theorem existsGraphMovingExtension_holds : ExistsMarkedExtensionInstance p := SurfaceGroupStructure.existsGraphMovingExtension_of_padicInstance p (curvePadicInstance_holds p) (curveModels_holds p)
-~~~
+In this subtree, [TruncatedExpansions.LocallyConstantMaps](InvariantCentralSubgroup/TruncatedExpansions/LocallyConstantMaps.lean#L114) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FunctionFields/RiemannRoch.lean](FunctionFields/RiemannRoch.lean#L64) at line 64
+- $( x : G )$
 
-~~~lean
-theorem isRiemannGenus_genus : IsRiemannGenus k F (gen k F) := by
-~~~
+The conclusion is
+
+$$
+\forall g \in \mathsf{Der} \thinspace G , x \cdot g \cdot x^{-1} \in \mathsf{Der} \thinspace G
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_mem_der
+    (x : G) :
+    ∀ g ∈ Der G, x * g * x⁻¹ ∈ Der G
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["LocallyConstantMaps"]
+    m2["MemLp"]
+    m3["EndomorphismMonoid"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[InvariantCentralSubgroup.IntermediateStatements](InvariantCentralSubgroup/IntermediateStatements.lean) · [TruncatedExpansions.LocallyConstantMaps](InvariantCentralSubgroup/TruncatedExpansions/LocallyConstantMaps.lean) · [Compatibility.MemLp](../../ForMathlib/Compatibility/MemLp.lean) · [TruncatedExpansions.EndomorphismMonoid](InvariantCentralSubgroup/TruncatedExpansions/EndomorphismMonoid.lean)
 
 ## Subdirectories
 
@@ -217,5 +245,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Foundations | 88 | [RiemannInequality/Main](ClassGroupTorsion/RiemannInequality/Main.lean) → [Curves/PlacesOfFiniteExtension](../Foundations/CurvesGoodReduction/Curves/PlacesOfFiniteExtension.lean) |
 | ReciprocityLaw | 64 | [CurveGroupPresentation/Theorems](CurveGroupPresentation/Theorems.lean) → [Layers/RiemannExistenceFunctionFields](../ReciprocityLaw/Layers/RiemannExistenceFunctionFields.lean) |
 | PadicSection | 60 | [NodalCurves/TreeAndVertexCurves](NodalCurves/TreeAndVertexCurves.lean) → [RationalPoint/NoNode](../PadicSection/RationalPoint/NoNode.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

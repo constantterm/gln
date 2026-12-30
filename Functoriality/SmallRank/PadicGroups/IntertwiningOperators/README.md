@@ -16,17 +16,49 @@ One exit from this directory is [LeviProjection](LeviProjection.lean), imported 
 
 [IntertwiningOperators/LeviProjection](LeviProjection.lean) → [JacquetModules/Admissibility](../JacquetModules/Admissibility.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LeviProjection.lean](LeviProjection.lean#L327) at line 327
+## Statement of `wtL_ep_mem_bounds`
 
-~~~lean
-theorem tendsto_bl_nhdsWithin_one (hl : 𝔣.Reg l) : Tendsto (bl 𝔣) (𝓝[parabolicSp v (𝔣.up l)] 1) (𝓝 1) := by
-~~~
+In this directory, [IntertwiningOperators.LeviProjection](LeviProjection.lean#L175) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AdjacentChambers.lean](AdjacentChambers.lean#L139) at line 139
+- $( a )$
 
-~~~lean
-theorem adj_AD {i j} {l l' : 𝔣.Ch} (h : 𝔣.Adj i j l l') : ∃ ν, AD (𝔣.up l) (𝔣.up l') ν (l i + l j) (l' i + l' j) ∧
-~~~
+The conclusion is
+
+$$
+- ( n : \mathbb{Z} ) \le \mathsf{wtL} \thinspace ( \mathsf{ep} \thinspace n ) \thinspace a \land \mathsf{wtL} \thinspace ( \mathsf{ep} \thinspace n ) \thinspace a \le n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wtL_ep_mem_bounds
+    (a) :
+    -(n : ℤ) ≤ wtL (ep n) a ∧ wtL (ep n) a ≤ n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Eventually<br/>ConstantIntegrals"]
+    m1["LeviProjection"]
+    m2["IwasawaDecomposition"]
+    m3["TensorRepresentation"]
+    m4["HeightFunctions"]
+    m5["Admissibility"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[IntertwiningOperators.EventuallyConstantIntegrals](EventuallyConstantIntegrals.lean) · [IntertwiningOperators.LeviProjection](LeviProjection.lean) · [IntertwiningOperators.IwasawaDecomposition](IwasawaDecomposition.lean) · [IntertwiningOperators.TensorRepresentation](TensorRepresentation.lean) · [IntertwiningOperators.HeightFunctions](HeightFunctions.lean) · [JacquetModules.Admissibility](../JacquetModules/Admissibility.lean)
 
 ## Files here
 
@@ -76,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Exponents | 3 | [IntertwiningOperators/AdjacentChambers](AdjacentChambers.lean) → [Exponents/JacquetModules](../Exponents/JacquetModules.lean) |
 | GenericIrreducibility | 3 | [IntertwiningOperators/TensorRepresentation](TensorRepresentation.lean) → [GenericIrreducibility/DensityAndComplements](../GenericIrreducibility/DensityAndComplements.lean) |
 | CasselmanShalika | 2 | [IntertwiningOperators/PolynomialFamilies](PolynomialFamilies.lean) → [CasselmanShalika/FunctionBounds](../CasselmanShalika/FunctionBounds.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

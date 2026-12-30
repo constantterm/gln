@@ -16,17 +16,47 @@ One exit from this directory is [CasimirCoordinates](CasimirCoordinates.lean), i
 
 [MaassForms/CasimirCoordinates](CasimirCoordinates.lean) → [ClassicalForms/Main](../ClassicalForms/Main.lean) → [Results/Main](../../Main.lean) → [Results/All](../../All.lean)
 
-From [CasimirCoordinates.lean](CasimirCoordinates.lean#L170) at line 170
+## Statement of `positive_iff`
 
-~~~lean
-theorem s_casimir (b : St_basic) (g : St_geometry) : St_casimir := by
-~~~
+In this directory, [MaassForms.UpperHalfPlane](UpperHalfPlane.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FormsOnGroup.lean](FormsOnGroup.lean#L207) at line 207
+- $( g : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace 2 ) \thinspace \mathbb{Q} )$
 
-~~~lean
-theorem s_group (m : St_mean) (b : St_basic) (g : St_geometry) (c : St_casimir) : St_group := by
-~~~
+The conclusion is
+
+$$
+\mathsf{Positive} \thinspace ( \mathsf{arch} \thinspace g ) \leftrightarrow 0 \lt g . \mathsf{val} . \mathsf{det}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem positive_iff
+    (g : GL (Fin 2) ℚ) :
+    Positive (arch g) ↔ 0 < g.val.det
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SlashAction"]
+    m1["UpperHalfPlane"]
+    m2["RationalFractionalIdeals"]
+    m3["OverRationals"]
+    m4["HolomorphicCuspForms"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[MaassForms.SlashAction](SlashAction.lean) · [MaassForms.UpperHalfPlane](UpperHalfPlane.lean) · [MaassForms.RationalFractionalIdeals](RationalFractionalIdeals.lean) · [MaassForms.OverRationals](OverRationals.lean) · [MaassForms.HolomorphicCuspForms](HolomorphicCuspForms.lean)
 
 ## Files here
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ClassicalForms | 3 | [MaassForms/CasimirCoordinates](CasimirCoordinates.lean) → [ClassicalForms/Main](../ClassicalForms/Main.lean) |
 | AdelicFamilies | 2 | [MaassForms/IwasawaDecomposition](IwasawaDecomposition.lean) → [AdelicFamilies/HeckeOperators](../AdelicFamilies/HeckeOperators.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

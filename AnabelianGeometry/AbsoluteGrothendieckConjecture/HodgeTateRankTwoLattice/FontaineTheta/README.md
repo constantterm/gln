@@ -16,17 +16,49 @@ One exit from this directory is [GaloisAction](GaloisAction.lean), imported by [
 
 [FontaineTheta/GaloisAction](GaloisAction.lean) → [CyclotomicCharacterPeriods/ConormalCyclotomicCharacter](../../CyclotomicCharacterPeriods/ConormalCyclotomicCharacter.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GaloisAction.lean](GaloisAction.lean#L158) at line 158
+## Statement of `thetaTiltLogEpsilon_ne`
 
-~~~lean
-theorem inv_period_solves_coboundary_of_ne_zero (hL : thetaTiltLogEpsilon p ≠ 0) : invSolvesKummerCoboundary p := by
-~~~
+In this directory, [FontaineTheta.Main](Main.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L39) at line 39
+- $( \mathsf{hp3} : 3 \le p )$
 
-~~~lean
-theorem existsRankTwoHodgeTateLattice_holds : AbsoluteGrothendieck.HodgeTateRankTwoLattice.Stmt.ExistsRankTwoHodgeTateLattice := fun p _ hp5 => exists_hodgeTate_avoidsOmegaPowers kummerExtPeriodNormEq_h…
-~~~
+Here $\mathbf{N1}$ denotes `thetaTiltLogEpsilon`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem thetaTiltLogEpsilon_ne
+    (hp3 : 3 ≤ p) :
+    thetaTiltLogEpsilon p ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisAction"]
+    m1["Main"]
+    m2["NormOfPeriod"]
+    m3["HodgeTateRank<br/>TwoLattice.Defs"]
+    m4["CyclotomicCharacter<br/>Periods.Defs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FontaineTheta.GaloisAction](GaloisAction.lean) · [FontaineTheta.Main](Main.lean) · [FontaineTheta.NormOfPeriod](NormOfPeriod.lean) · [HodgeTateRankTwoLattice.Defs](../Defs.lean) · [CyclotomicCharacterPeriods.Defs](../../CyclotomicCharacterPeriods/Defs.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | CyclotomicCharacterPeriods | 2 | [FontaineTheta/GaloisAction](GaloisAction.lean) → [CyclotomicCharacterPeriods/ConormalCyclotomicCharacter](../../CyclotomicCharacterPeriods/ConormalCyclotomicCharacter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

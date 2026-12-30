@@ -16,17 +16,47 @@ One exit from this directory is [Defs](Defs.lean), imported by [SteinbergRankThr
 
 [Interpolation/Defs](Defs.lean) → [Coordinates/Laminations](../Laminations.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L40) at line 40
+## Statement of `exists_mem_below`
 
-~~~lean
-theorem mem_matricesWithRowsInSubgroup {m : ℕ} {a} : a ∈ matricesWithRowsInSubgroup m ↔ ∀ j, a j ∈ levelSubgroup₈ m := Iff.rfl
-~~~
+In this directory, [Interpolation.HasseDerivative](HasseDerivative.lean#L69) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PolynomialSequences.lean](PolynomialSequences.lean#L229) at line 229
+- $( f : \mathsf{Pol} \thinspace R )$
 
-~~~lean
-theorem Vanishes.hasse (h : Vanishes z m ζ A f) {e : σ → Fin 3 →₀ ℕ} (l : ∀ᶠ i in σ.𝒰, (e i).degree ≤ δ * σ.N i) :
-~~~
+The conclusion is
+
+$$
+\exists d : \mathbb{N} , f \in \mathsf{below} \thinspace R \thinspace d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_below
+    (f : Pol R) :
+    ∃ d : ℕ, f ∈ below R d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["HasseDerivative"]
+    m2["GaussSeminorm"]
+    m3["DividedDifferences"]
+    m4["Newton"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Interpolation.Defs](Defs.lean) · [Interpolation.HasseDerivative](HasseDerivative.lean) · [Interpolation.GaussSeminorm](GaussSeminorm.lean) · [Interpolation.DividedDifferences](DividedDifferences.lean) · [Interpolation.Newton](Newton.lean)
 
 ## Files here
 
@@ -73,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Counts | 6 | [Interpolation/Independence](Independence.lean) → [Counts/LevelIndependence](../Counts/LevelIndependence.lean) |
 | SlowVariation | 4 | [Interpolation/HasseDerivative](HasseDerivative.lean) → [SlowVariation/CoefficientOrders](../SlowVariation/CoefficientOrders.lean) |
 | SpecialPoints | 4 | [Interpolation/GaussSeminorm](GaussSeminorm.lean) → [SpecialPoints/RationalCoordinates](../SpecialPoints/RationalCoordinates.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,64 @@ One exit from this directory is [Main](Main.lean), imported by [ClosedSurfaceGro
 
 [Line/Main](Main.lean) → [OneCuspVector/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `gn_cusp_minor_le`
 
-~~~lean
-theorem lineBoundsAtOrigin_of_almostOrthonormalBasis (p : ℕ) [Fact p.Prime] : Gfx_Cut → TateAlgebraModuleAlmostOrthonormalBasisLattice → originAndTorsionPointBounds p := by
-~~~
+In this directory, [Line.TorsionPointBound](TorsionPointBound.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LowCoefficients.lean](LowCoefficients.lean#L16) at line 16
+- $( D : \mathsf{PDc} \thinspace p \thinspace h \thinspace R )$
 
-~~~lean
-theorem eigensection_co_zero_eq_sum (D : PDc p h R) : ∃ CY : ℝ, 0 ≤ CY ∧ ∀ (n : ℕ) (Ξ : Finset (Fin h → ℤ_[p])), D.IsLevelTransversal n Ξ →
-~~~
+- $\lbrace n : \mathbb{N} \rbrace$
+
+- $\lbrace u : \mathsf{Fin} \thinspace R \to \mathbf{N1} \thinspace D . K \rbrace$
+
+- $\lbrace b : \mathbb{R} \rbrace$
+
+- $( \mathsf{hu} : \forall r , D . A \thinspace n \thinspace \top \thinspace ( u \thinspace r ) \land D . \mathsf{gn} \thinspace n \thinspace ( u \thinspace r ) \le b )$
+
+- $( k \thinspace r : \mathsf{Fin} \thinspace R )$
+
+Here $\mathbf{N1}$ denotes `IteratedPowerSeries`.
+
+The conclusion is
+
+$$
+D . \mathsf{gn} \thinspace n \thinspace ( D . \mathsf{cu} \thinspace k \cdot u \thinspace r - u \thinspace k \cdot D . \mathsf{cu} \thinspace r ) \le b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gn_cusp_minor_le
+    (D : PDc p h R)
+    {n : ℕ}
+    {u : Fin R → IteratedPowerSeries D.K}
+    {b : ℝ}
+    (hu : ∀ r, D.A n ⊤ (u r) ∧ D.gn n (u r) ≤ b)
+    (k r : Fin R) :
+    D.gn n (D.cu k * u r - u k * D.cu r) ≤ b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MinorJets"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.Closed<br/>SurfaceGroups.OneCuspVector.Line.TorsionPointBound"]
+    m2["TorsionPointValues"]
+    m3["Main"]
+    m4["AtEveryPrime.AbsoluteGrothendieckConjecture.Closed<br/>SurfaceGroups.OneCuspVector.Line.TorsionPointBound"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Line.MinorJets](MinorJets.lean) · [Line.TorsionPointBound](TorsionPointBound.lean) · [OneCuspVector.TorsionPointValues](../TorsionPointValues.lean) · [Line.Main](Main.lean) · [Line.TorsionPointBound](../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ClosedSurfaceGroups/OneCuspVector/Line/TorsionPointBound.lean)
 
 ## Files here
 
@@ -57,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 4 | [Line/Main](Main.lean) → [Line/Main](../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ClosedSurfaceGroups/OneCuspVector/Line/Main.lean) |
 | Main.lean | 1 | [Line/Main](Main.lean) → [OneCuspVector/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

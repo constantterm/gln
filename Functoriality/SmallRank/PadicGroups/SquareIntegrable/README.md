@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [GaloisRepresenta
 
 [SquareIntegrable/Main](Main.lean) → [RankOne/ParameterOperations](../../GaloisRepresentations/RankOne/ParameterOperations.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L108) at line 108
+## Statement of `rx_tG_comp`
 
-~~~lean
-theorem zelevinskyDiscreteSeriesSegmentClassification_of_generic (W : WeilGroupTheorems) (ht : LocalLanglandsExistsPerField) (za : SegmentProductGenericity) (zb : GenericEqUnlinkedSegmentProduct) : Zele…
-~~~
+In this directory, [SquareIntegrable.InvariantInnerProduct](InvariantInnerProduct.lean#L193) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InvariantInnerProduct.lean](InvariantInnerProduct.lean#L467) at line 467
+- $( e : \iota^{\prime} \simeq \iota )$
 
-~~~lean
-theorem eq_or_eq_of_higherBlockSum_eq {μ : Fin n → ℤ} {a0 a1 t} (h : ∀ y : Fin n → ℤ, (∀ a b, μ a = μ b → y a = y b) → HigherBlockSum μ a0 y = Lo μ a1 y)
-~~~
+- $( x : \iota \to \mathbb{Z} )$
+
+The conclusion is
+
+$$
+\mathsf{rx} \thinspace e \thinspace ( \mathsf{tG} \thinspace v \thinspace ( x \thinspace \circ e ) ) = \mathsf{tG} \thinspace v \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rx_tG_comp
+    (e : ι' ≃ ι)
+    (x : ι → ℤ) :
+    rx e (tG v (x ∘ e)) = tG v x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InducedEmbeddings"]
+    m1["InvariantInnerProduct"]
+    m2["LeviSubgroups"]
+    m3["GenericRepresentations.<br/>JacquetModules"]
+    m4["SquareIntegrable.<br/>JacquetModules"]
+    m5["GammaMultiplicativity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalLanglands.InducedEmbeddings](../LocalLanglands/InducedEmbeddings.lean) · [SquareIntegrable.InvariantInnerProduct](InvariantInnerProduct.lean) · [BernsteinBlocks.LeviSubgroups](../BernsteinBlocks/LeviSubgroups.lean) · [GenericRepresentations.JacquetModules](../GenericRepresentations/JacquetModules.lean) · [SquareIntegrable.JacquetModules](JacquetModules.lean) · [LocalRankinSelberg.GammaMultiplicativity](../../LFunctions/LocalRankinSelberg/GammaMultiplicativity.lean)
 
 ## Files here
 
@@ -61,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ZelevinskyClassification | 2 | [SquareIntegrable/Segments](Segments.lean) → [ZelevinskyClassification/TwistsAndDuals](../ZelevinskyClassification/TwistsAndDuals.lean) |
 | GaloisRepresentations | 1 | [SquareIntegrable/Main](Main.lean) → [RankOne/ParameterOperations](../../GaloisRepresentations/RankOne/ParameterOperations.lean) |
 | LocalLanglands | 1 | [SquareIntegrable/Main](Main.lean) → [LocalLanglands/GlobalInducedFamily](../LocalLanglands/GlobalInducedFamily.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

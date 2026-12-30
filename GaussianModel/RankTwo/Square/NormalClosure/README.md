@@ -16,17 +16,47 @@ One exit from this directory is [Graphs](Graphs.lean), imported by [Square/Kerne
 
 [NormalClosure/Graphs](Graphs.lean) → [Kernels/Existence](../Kernels/Existence.lean) → … 5 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Graphs.lean](Graphs.lean#L98) at line 98
+## Statement of `exists_proj`
 
-~~~lean
-theorem box_le {m a b : ℝ} : 0 ≤ m → 0 ≤ a → 0 ≤ b → GraphBoxes.ℓ R.curve m a b ≤ GraphBoxes.ℓ R.big m a b :=
-~~~
+In this directory, [NormalClosure.ProfilePullback](ProfilePullback.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProfilePullback.lean](ProfilePullback.lean#L135) at line 135
+- $( t )$
 
-~~~lean
-theorem Tame.E_eq_big (f : Q.Tame φ) : Q.E φ = Q.normal.big.square.E (Q.O.pull φ) := by
-~~~
+The conclusion is
+
+$$
+\exists u \in O . \mathsf{part} . S , O . \mathsf{proj} \thinspace u = t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_proj
+    (t) :
+    ∃ u ∈ O.part.S, O.proj u = t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Energy"]
+    m1["ProfilePullback"]
+    m2["Curve"]
+    m3["InducedRepresentations"]
+    m4["NormalClosureQuotient"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Kernels.Energy](../Kernels/Energy.lean) · [NormalClosure.ProfilePullback](ProfilePullback.lean) · [NormalClosure.Curve](Curve.lean) · [NormalClosure.InducedRepresentations](InducedRepresentations.lean) · [Crossings.NormalClosureQuotient](../Crossings/NormalClosureQuotient.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Defs.lean | 1 | [NormalClosure/Defs](Defs.lean) → [Square/Defs](../Defs.lean) |
 | Margins | 1 | [NormalClosure/InducedRepresentations](InducedRepresentations.lean) → [Margins/MarginBound](../Margins/MarginBound.lean) |
 | Zeros | 1 | [NormalClosure/InducedRepresentations](InducedRepresentations.lean) → [Zeros/Parseval](../Zeros/Parseval.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

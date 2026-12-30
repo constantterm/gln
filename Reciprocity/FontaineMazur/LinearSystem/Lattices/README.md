@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [FontaineMazur/Li
 
 [Lattices/Main](Main.lean) → [LinearSystem/Main](../Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L95) at line 95
+## Statement of `deg_act`
 
-~~~lean
-theorem IsPerfect.exists_ground : ∃ (G : Ground Λ) (_ : G.Perms), Nonempty (M.FiniteDegreeReading G) := by
-~~~
+In this directory, [Lattices.PresentationClasses](PresentationClasses.lean#L131) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Ground.lean](Ground.lean#L210) at line 210
+- $( m )$
 
-~~~lean
-theorem FontaineMazurTheory.PreGround.exists_ground {Λ : DepthSpace} (C : PreGround Λ) :
-~~~
+The conclusion is
+
+$$
+\forall Y : M . \mathsf{Loc} , \mathsf{deg} \thinspace ( \mathsf{act} \thinspace m \thinspace Y ) = \mathsf{deg} \thinspace Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deg_act
+    (m) :
+    ∀ Y : M.Loc, deg (act m Y) = deg Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Product"]
+    m1["PresentationClasses"]
+    m2["Intersection"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Lattices.Product](Product.lean) · [Lattices.PresentationClasses](PresentationClasses.lean) · [Lattices.Intersection](Intersection.lean) · [Lattices.Main](Main.lean)
 
 ## Files here
 
@@ -66,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Local | 2 | [Lattices/Ground](Ground.lean) → [ScalarPlaces/RayExtension](../../Local/ScalarPlaces/RayExtension.lean) |
 | Main.lean | 1 | [Lattices/Main](Main.lean) → [LinearSystem/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

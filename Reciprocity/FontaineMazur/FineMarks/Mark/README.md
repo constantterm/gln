@@ -16,17 +16,47 @@ One exit from this directory is [WeilPolynomials](WeilPolynomials.lean), importe
 
 [Mark/WeilPolynomials](WeilPolynomials.lean) → [Lattice/Trace](../../Character/Lattice/Trace.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WeilPolynomials.lean](WeilPolynomials.lean#L112) at line 112
+## Statement of `coeffSum_neg`
 
-~~~lean
-theorem isWeil_of_map_eq [NumberField E] (h : IsPureTrace bad ⊤ w τ) (rank : τ 1 = r) (hφ : IsGoodFrobenius bad p φ)
-~~~
+In this directory, [Mark.CoefficientPowerSum](CoefficientPowerSum.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L36) at line 36
+- $( B : R [ X ] )$
 
-~~~lean
-theorem isBarycentre_fineMark (R : L.Reader) (ι : InfinitePlace B.E) (w : ℕ) (a : Γ → 𝓞 B.E) (S : W.Stage)
-~~~
+The conclusion is
+
+$$
+\mathsf{coeffSum} \thinspace p \thinspace ( - B ) = \mathsf{coeffSum} \thinspace p \thinspace B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coeffSum_neg
+    (B : R[X]) :
+    coeffSum p (-B) = coeffSum p B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CoefficientPowerSum"]
+    m1["WeilPolynomials"]
+    m2["ExactCongruences"]
+    m3["LatticeVectors"]
+    m4["Trace"]
+    m0 --> m1
+    m0 --> m2
+    m2 --> m3
+    m1 --> m4
+```
+
+[Mark.CoefficientPowerSum](CoefficientPowerSum.lean) · [Mark.WeilPolynomials](WeilPolynomials.lean) · [Mark.ExactCongruences](ExactCongruences.lean) · [Mark.LatticeVectors](LatticeVectors.lean) · [Lattice.Trace](../../Character/Lattice/Trace.lean)
 
 ## Files here
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Limit | 4 | [Mark/Congruence](Congruence.lean) → [Limit/Fineness](../Limit/Fineness.lean) |
 | Character | 3 | [Mark/WeilPolynomials](WeilPolynomials.lean) → [Lattice/Trace](../../Character/Lattice/Trace.lean) |
 | Reading | 1 | [Mark/Defs](Defs.lean) → [Reading/TightMarkVector](../Reading/TightMarkVector.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

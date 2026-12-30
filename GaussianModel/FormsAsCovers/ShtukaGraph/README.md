@@ -16,17 +16,49 @@ One exit from this directory is [RankOneUnits/OrdinaryPrimesClosedOrbits](RankOn
 
 [RankOneUnits/OrdinaryPrimesClosedOrbits](RankOneUnits/OrdinaryPrimesClosedOrbits.lean) → [BaseExistence/ClosedOrbits](../../../Motives/AbelianVarieties/BaseExistence/ClosedOrbits.lean) → … 4 modules … → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [RankOneUnits/OrdinaryPrimesClosedOrbits.lean](RankOneUnits/OrdinaryPrimesClosedOrbits.lean#L79) at line 79
+## Statement of `Pair.isFinite_det`
 
-~~~lean
-theorem tendsto_ord (lie : Z.Lie) : Tendsto (fun p => ∫ v, |order ((primes R).div p) v - R.curve.ord p v|) cofinite (𝓝 0) := by
-~~~
+In this directory, [ShtukaGraph.PairFibres](PairFibres.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RankOneUnits/AnomaliesEqualLegs.lean](RankOneUnits/AnomaliesEqualLegs.lean#L129) at line 129
+- $( p : \mathsf{Pair} \thinspace n )$
 
-~~~lean
-theorem isUnitOf_second : Sht.IsUnitOf l (fun i => (x i).map (Sht.leg₂ L n)) (anomalyExponent a).exponentFieldMirror := fun s far => by
-~~~
+The conclusion is
+
+$$
+\mathsf{IsFinite} \thinspace p . \mathsf{det} \leftrightarrow \mathsf{IsFinite} \thinspace p . \mathsf{chain}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Pair.isFinite_det
+    (p : Pair n) :
+    IsFinite p.det ↔ IsFinite p.chain
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["PairFibres"]
+    m2["ChartProperties"]
+    m3["NullSetPrinciples"]
+    m4["SmallCharts"]
+    m5["Chamber"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Bands.Main](Bands/Main.lean) · [ShtukaGraph.PairFibres](PairFibres.lean) · [ShtukaGraph.ChartProperties](ChartProperties.lean) · [ShtukaGraph.NullSetPrinciples](NullSetPrinciples.lean) · [ShtukaGraph.SmallCharts](SmallCharts.lean) · [ShtukaGraph.Chamber](Chamber.lean)
 
 ## Subdirectories
 
@@ -90,5 +122,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TensorProducts | 17 | [JointVariety/OreFieldOfFractions](JointVariety/OreFieldOfFractions.lean) → [Transfer/SiegelLemma](../../TensorProducts/FibreProduct/Transfer/SiegelLemma.lean) |
 | Boundary | 14 | [Horoball/LatticeChains](Horoball/LatticeChains.lean) → [GoodPrimes/BoundedLatticeDuration](../Boundary/GoodPrimes/BoundedLatticeDuration.lean) |
 | Cover | 14 | [ShtukaGraph/Main](Main.lean) → [RankOneComparison/Main](../Cover/RankOneComparison/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

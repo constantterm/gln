@@ -16,17 +16,55 @@ One exit from this directory is [ThetaCone](ThetaCone.lean), imported by [Siegel
 
 [Level/ThetaCone](ThetaCone.lean) → [ThetaHeightExplicit/NullRelations](../../../../ZilberPink/Siegel/ThetaHeightExplicit/NullRelations.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ThetaCone.lean](ThetaCone.lean#L70) at line 70
+## Statement of `exists_analyticGood`
 
-~~~lean
-theorem nonempty_thetaCone_of_le : ∀ g : ℕ, 2 ≤ g → ∀ M : ℕ, 0 < M → thetaLevel g ≤ M → 4 ∣ M →
-~~~
+In this directory, [Level.GoodLevel](GoodLevel.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GoodLevel.lean](GoodLevel.lean#L58) at line 58
+- $( g : \mathbb{N} )$
 
-~~~lean
-theorem exists_levelGood (h : ExactReduction) (g : ℕ) :
-~~~
+- $\lbrace c : \mathbb{R} \rbrace$
+
+- $( \mathsf{hc} : 0 \lt c )$
+
+The conclusion is
+
+$$
+\exists M_{0} : \mathbb{N} , \forall M : \mathbb{N} , M_{0} \le M \to \mathsf{AnalyticGood} \thinspace g \thinspace c \thinspace M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_analyticGood
+    (g : ℕ)
+    {c : ℝ}
+    (hc : 0 < c) :
+    ∃ M₀ : ℕ, ∀ M : ℕ, M₀ ≤ M → AnalyticGood g c M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Level.Defs"]
+    m1["GoodLevel"]
+    m2["ThetaForms.Defs"]
+    m3["DominantTerm"]
+    m4["ThetaCone"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Level.Defs](Defs.lean) · [Level.GoodLevel](GoodLevel.lean) · [ThetaForms.Defs](../ThetaForms/Defs.lean) · [ThetaSeries.DominantTerm](../ThetaSeries/DominantTerm.lean) · [Level.ThetaCone](ThetaCone.lean) · [Vanishing.Main](../ThetaRing/Vanishing/Main.lean)
 
 ## Files here
 
@@ -61,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ThetaForms | 3 | [Level/GoodLevel](GoodLevel.lean) → [ThetaForms/TransversalProductsRadical](../ThetaForms/TransversalProductsRadical.lean) |
 | FrameJacobianBounds | 2 | [Level/Defs](Defs.lean) → [FrameJacobianBounds/LowerBound](../FrameJacobianBounds/LowerBound.lean) |
 | ThetaSeries | 2 | [Level/Defs](Defs.lean) → [ThetaSeries/DominantTerm](../ThetaSeries/DominantTerm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

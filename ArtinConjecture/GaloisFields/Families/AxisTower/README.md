@@ -16,17 +16,42 @@ One exit from this directory is [Chain](Chain.lean), imported by [Assembly/HidaF
 
 [AxisTower/Chain](Chain.lean) → [HidaFamilies/FirstConclusion](../../Assembly/HidaFamilies/FirstConclusion.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Chain.lean](Chain.lean#L14) at line 14
+## Statement of `chain_le`
 
-~~~lean
-theorem pChain_holds : ArtinGalois.Fam.F10_three.PChain := by
-~~~
+In this directory, [AxisTower.LimitSubfields](LimitSubfields.lean#L31) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L17) at line 17
+The conclusion is
 
-~~~lean
-theorem ArtinGalois.Fam.F10_three.n_join_holds : ArtinGalois.Fam.F10_three.N_join := by
-~~~
+$$
+\forall i \thinspace j , i \le j \to j \le k \to M \thinspace i \le M \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem chain_le :
+    ∀ i j, i ≤ j → j ≤ k → M i ≤ M j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["LimitSubfields"]
+    m2["QuadraticDatum"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[AxisTower.Statements](Statements.lean) · [AxisTower.LimitSubfields](LimitSubfields.lean) · [DihedralFamily.QuadraticDatum](../DihedralFamily/QuadraticDatum.lean) · [AxisTower.Main](Main.lean)
 
 ## Files here
 
@@ -65,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 3 | [AxisTower/Chain](Chain.lean) → [HidaFamilies/FirstConclusion](../../Assembly/HidaFamilies/FirstConclusion.lean) |
 | SolubleLayers | 2 | [AxisTower/Main](Main.lean) → [Assembly/FixedPrimesPreliminaries](../../../SolubleLayers/LinearMethod/Assembly/FixedPrimesPreliminaries.lean) |
 | Statements | 1 | [AxisTower/Statements](Statements.lean) → [FamilyAssembly/FirstHypotheses](../../Statements/FamilyAssembly/FirstHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

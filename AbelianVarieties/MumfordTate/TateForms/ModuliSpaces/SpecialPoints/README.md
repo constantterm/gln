@@ -16,17 +16,59 @@ One exit from this directory is [Density](Density.lean), imported by [Motives/Ta
 
 [SpecialPoints/Density](Density.lean) → [TateHodgeTensors/TateIffHodge](../../Motives/TateHodgeTensors/TateIffHodge.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Density.lean](Density.lean#L97) at line 97
+## Statement of `exists_rat_near_mem_stabilizer_algebra`
 
-~~~lean
-theorem exists_special {W : Submodule ℚ (Ten ℚ J (g + g))} {k : Mat ℝ (g + g)} (hk : IsSymplecticMatrix k)
-~~~
+In this directory, [SpecialPoints.Density](Density.lean#L63) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PolynomialCriterion.lean](PolynomialCriterion.lean#L35) at line 35
+- $( W : \mathsf{Submodule} \thinspace \mathbb{Q} \thinspace ( \mathsf{Ten} \thinspace \mathbb{Q} \thinspace J \thinspace ( g + g ) ) )$
 
-~~~lean
-theorem special_of_poly {k : Mat ℝ (g + g)} (hk : IsSymplecticMatrix k) {x : Mat ℚ (g + g)} (hx : IsInSymplecticLieAlgebra x)
-~~~
+- $\lbrace E : \mathsf{Mat} \thinspace \mathbb{R} \thinspace ( g + g ) \rbrace$
+
+- $( \mathsf{hE} : E \in \mathsf{stabL} \thinspace ( \mathsf{bc} \thinspace \mathbb{R} \thinspace W ) )$
+
+- $\lbrace \eta : \mathbb{R} \rbrace$
+
+- $( h \eta : 0 \lt \eta )$
+
+The conclusion is
+
+$$
+\exists x \in \mathsf{stabL} \thinspace W , \mathsf{nm} \thinspace ( \mathsf{qr} \thinspace x - E ) \le \eta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_rat_near_mem_stabilizer_algebra
+    (W : Submodule ℚ (Ten ℚ J (g + g)))
+    {E : Mat ℝ (g + g)}
+    (hE : E ∈ stabL (bc ℝ W))
+    {η : ℝ}
+    (hη : 0 < η) :
+    ∃ x ∈ stabL W, nm (qr x - E) ≤ η
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PolynomialCriterion"]
+    m1["Density"]
+    m2["StabiliserLogarithm"]
+    m3["Polynomial<br/>ComplexStructure"]
+    m4["TateIffHodge"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SpecialPoints.PolynomialCriterion](PolynomialCriterion.lean) · [SpecialPoints.Density](Density.lean) · [MatrixExponential.StabiliserLogarithm](../../LieTheory/MatrixExponential/StabiliserLogarithm.lean) · [ComplexStructures.PolynomialComplexStructure](../../LinearAlgebra/ComplexStructures/PolynomialComplexStructure.lean) · [TateHodgeTensors.TateIffHodge](../../Motives/TateHodgeTensors/TateIffHodge.lean)
 
 ## Files here
 
@@ -57,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Motives | 1 | [SpecialPoints/Density](Density.lean) → [TateHodgeTensors/TateIffHodge](../../Motives/TateHodgeTensors/TateIffHodge.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

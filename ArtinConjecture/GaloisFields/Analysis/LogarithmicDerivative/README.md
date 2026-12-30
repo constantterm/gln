@@ -16,11 +16,54 @@ One exit from this directory is [GramLinearFactorProduct](GramLinearFactorProduc
 
 [LogarithmicDerivative/GramLinearFactorProduct](GramLinearFactorProduct.lean) → [ExceptionalZero/OfLandauLemma](../../LFunctions/ExceptionalZero/OfLandauLemma.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GramLinearFactorProduct.lean](GramLinearFactorProduct.lean#L160) at line 160
+## Statement of `term_nonneg`
 
-~~~lean
-theorem ArtinGalois.LandauGramTools.gramJ_holds : ArtinGalois.LandauGramTools.GramEntryOfLandau := by
-~~~
+In this directory, [LogarithmicDerivative.GramLinearFactorProduct](GramLinearFactorProduct.lean#L33) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( x : \mathbb{R} )$
+
+- $( \rho : \mathbb{C} )$
+
+- $( \mathsf{hx} : 0 \lt x )$
+
+- $( h \rho : \rho . \mathsf{re} \le 0 )$
+
+The conclusion is
+
+$$
+0 \le x \cdot ( 1 / ( ( x : \mathbb{C} ) - \rho ) ) . \mathsf{re}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma term_nonneg
+    (x : ℝ)
+    (ρ : ℂ)
+    (hx : 0 < x)
+    (hρ : ρ.re ≤ 0) :
+    0 ≤ x * (1 / ((x : ℂ) - ρ)).re
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["GramLinearFactorProduct"]
+    m2["LandauLemma"]
+    m3["OfLandauLemma"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [LogarithmicDerivative.GramLinearFactorProduct](GramLinearFactorProduct.lean) · [RankinSelbergBounds.LandauLemma](../../LFunctions/RankinSelbergBounds/LandauLemma.lean) · [ExceptionalZero.OfLandauLemma](../../LFunctions/ExceptionalZero/OfLandauLemma.lean)
 
 ## Files here
 
@@ -46,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LFunctions | 1 | [LogarithmicDerivative/GramLinearFactorProduct](GramLinearFactorProduct.lean) → [ExceptionalZero/OfLandauLemma](../../LFunctions/ExceptionalZero/OfLandauLemma.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

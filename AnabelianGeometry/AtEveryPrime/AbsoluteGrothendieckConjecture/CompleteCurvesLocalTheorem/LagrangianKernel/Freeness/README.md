@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [CompleteCurvesLo
 
 [Freeness/Main](Main.lean) → [LagrangianKernel/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L50) at line 50
+## Statement of `exists_res0_cu_ne_zero_atEveryPrime`
 
-~~~lean
-theorem lagrangianKernel_freeness_holds_atEveryPrime (p : ℕ) [Fact p.Prime] : horizontalCyclesFree₂AtEveryPrime p := by
-~~~
+In this directory, [Freeness.WedgeMap](WedgeMap.lean#L20) gives the following theorem. Section variables and instances remain in scope.
 
-From [LineCoordinates.lean](LineCoordinates.lean#L41) at line 41
+The conclusion is
 
-~~~lean
-theorem exists_eigensection_coordinates_atEveryPrime {n N : ℕ} {xs : Fin N → D.K} {ws : Fin N → Fin R → PowerSeries D.K}
-~~~
+$$
+\exists r , \mathsf{restrictYZero} \thinspace ( D . \mathsf{cu} \thinspace r ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_res0_cu_ne_zero_atEveryPrime :
+    ∃ r, restrictYZero (D.cu r) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.Complete<br/>CurvesLocalTheorem.LagrangianKernel.Freeness.WedgeMap"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Complete<br/>CurvesLocalTheorem.LagrangianKernel.Freeness.WedgeMap"]
+    m2["Defs"]
+    m3["GlobalEigensections"]
+    m4["Rank"]
+    m5["Eigensections"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Freeness.WedgeMap](../../../../../AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/LagrangianKernel/Freeness/WedgeMap.lean) · [Freeness.WedgeMap](WedgeMap.lean) · [LagrangianKernel.Defs](../Defs.lean) · [EigensectionFreeness.GlobalEigensections](../../../ConstantClasses/EigensectionFreeness/GlobalEigensections.lean) · [Freeness.Rank](Rank.lean) · [Freeness.Eigensections](Eigensections.lean)
 
 ## Files here
 
@@ -64,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConstantClasses | 1 | [Freeness/LineCoordinates](LineCoordinates.lean) → [ConstantClasses/EigensectionBaseChange](../../ConstantClasses/EigensectionBaseChange.lean) |
 | FiniteDimension.lean | 1 | [Freeness/LineCoordinates](LineCoordinates.lean) → [LagrangianKernel/FiniteDimension](../FiniteDimension.lean) |
 | Main.lean | 1 | [Freeness/Main](Main.lean) → [LagrangianKernel/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

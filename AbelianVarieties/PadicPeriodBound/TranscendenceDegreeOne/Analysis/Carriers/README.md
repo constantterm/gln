@@ -16,17 +16,47 @@ One exit from this directory is [CentralMaps](CentralMaps.lean), imported by [He
 
 [Carriers/CentralMaps](CentralMaps.lean) → [EqualityCaseOverField/ThinCarrier](../../Heights/EqualityCaseOverField/ThinCarrier.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CentralMaps.lean](CentralMaps.lean#L126) at line 126
+## Statement of `spareCopy_notMem`
 
-~~~lean
-theorem central_map_property {M} (T : SideOperationFacts v e s M) (α : At (c := c) s M) {y w w'} (t : Thin v e s) (z : Cen h) (f : Fam e y) (u : CarriesTo v h w w') :
-~~~
+In this directory, [Carriers.SmallerModulus](SmallerModulus.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CellsAndAtoms.lean](CellsAndAtoms.lean#L127) at line 127
+- $( o : \forall x \in X^{\prime} , x \lt b )$
 
-~~~lean
-theorem carrierMove_carrier_one (M : More v) (s : IsSmallMatrixFamily h) (i : Inj ρ) : matrixMovePoint v h (km v N ν ρ B 1) = km v N ν ρ B h := by
-~~~
+The conclusion is
+
+$$
+\forall x \in X , \mathsf{sp} \thinspace b \thinspace a \thinspace x \notin X^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem spareCopy_notMem
+    (o : ∀ x ∈ X', x < b) :
+    ∀ x ∈ X, sp b a x ∉ X'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RowLemmas"]
+    m1["SmallerModulus"]
+    m2["Freeness"]
+    m3["InnerProductUpward"]
+    m4["LongMap"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Carriers.RowLemmas](RowLemmas.lean) · [Carriers.SmallerModulus](SmallerModulus.lean) · [Carriers.Freeness](Freeness.lean) · [Carriers.InnerProductUpward](InnerProductUpward.lean) · [PeriodBound.LongMap](../../Statements/PeriodBound/LongMap.lean)
 
 ## Files here
 
@@ -86,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 4 | [Carriers/CellsAndAtoms](CellsAndAtoms.lean) → [PeriodBound/Ties](../../Assembly/PeriodBound/Ties.lean) |
 | Statements | 4 | [Carriers/FullContainment](FullContainment.lean) → [PeriodBound/LongMap](../../Statements/PeriodBound/LongMap.lean) |
 | Jets | 1 | [Carriers/ProjectionsInCone](ProjectionsInCone.lean) → [Jets/Main](../Jets/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

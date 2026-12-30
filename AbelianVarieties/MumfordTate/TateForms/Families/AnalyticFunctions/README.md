@@ -16,17 +16,49 @@ One exit from this directory is [ResidueDisc](ResidueDisc.lean), imported by [Si
 
 [AnalyticFunctions/ResidueDisc](ResidueDisc.lean) → [Discs/Classes](../../../../PadicPeriodBound/SiegelFamilies/Discs/Classes.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ResidueDisc.lean](ResidueDisc.lean#L256) at line 256
+## Statement of `mem_map_sub`
 
-~~~lean
-theorem residueDisc_holds : TowerDiscProperty := by
-~~~
+In this directory, [AnalyticFunctions.ResidueDisc](ResidueDisc.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PeriodDeterminant.lean](PeriodDeterminant.lean#L364) at line 364
+- $( f : R )$
 
-~~~lean
-theorem per_det (h : Φ.Fam l) {τ} (hτ : τ ∈ Φ.T) : (Φ.per τ).det ≠ 0 := by
-~~~
+The conclusion is
+
+$$
+f . 1 \in A . \mathsf{map} \thinspace R . \mathsf{subtype} \leftrightarrow f \in A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_map_sub
+    (f : R) :
+    f.1 ∈ A.map R.subtype ↔ f ∈ A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["ResidueDisc"]
+    m2["RegularFunctionSize"]
+    m3["Classes"]
+    m4["ValueHomomorphism"]
+    m5["BaseOfModel"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[AnalyticFunctions.Part01](Part01.lean) · [AnalyticFunctions.ResidueDisc](ResidueDisc.lean) · [AnalyticFunctions.RegularFunctionSize](RegularFunctionSize.lean) · [Discs.Classes](../../../../PadicPeriodBound/SiegelFamilies/Discs/Classes.lean) · [TorsionTower.ValueHomomorphism](../../GaloisRepresentations/TorsionTower/ValueHomomorphism.lean) · [NormalisedTower.BaseOfModel](../../../../../AnabelianGeometry/ProPReciprocityLaw/PrimeTwo/PeriodBound/NormalisedTower/BaseOfModel.lean)
 
 ## Files here
 
@@ -69,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AnabelianGeometry | 7 | [AnalyticFunctions/PeriodDeterminant](PeriodDeterminant.lean) → [Conjugates/Main](../../../../../AnabelianGeometry/ProPReciprocityLaw/Comparison/Conjugates/Main.lean) |
 | Heights | 5 | [AnalyticFunctions/CoordinateIndependence](CoordinateIndependence.lean) → [TruncatedSections/CompletionOfField](../../Heights/TruncatedSections/CompletionOfField.lean) |
 | Coordinates | 3 | [AnalyticFunctions/RegularFunctionSize](RegularFunctionSize.lean) → [Coordinates/Defs](../Coordinates/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

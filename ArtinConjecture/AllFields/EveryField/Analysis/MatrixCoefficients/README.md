@@ -16,17 +16,47 @@ One exit from this directory is [TwoVariables/CosetParts](TwoVariables/CosetPart
 
 [TwoVariables/CosetParts](TwoVariables/CosetParts.lean) → [TrivialZeros/OrdinaryZero](../../Automorphy/TrivialZeros/OrdinaryZero.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TwoVariables/CosetParts.lean](TwoVariables/CosetParts.lean#L118) at line 118
+## Statement of `tri_stab`
 
-~~~lean
-theorem ext_twist [Algebra (Z2 p) R] (unr : ∀ g ∈ 𝒯.E.D, η g = 1) {s} {φ : GL (Fin N) K → R} {Θ} (x : 𝒯.Ext F s φ Θ) :
-~~~
+In this subtree, [BoundedChains.Retraction](BoundedChains/Retraction.lean#L103) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PatchedHomology/Continuation.lean](PatchedHomology/Continuation.lean#L120) at line 120
+- $( h : B . \mathsf{IsTri} \thinspace X \thinspace ( \mathsf{part} \thinspace ( \mathsf{wild} \thinspace p \thinspace K ) \thinspace b ) \thinspace m \thinspace t )$
 
-~~~lean
-theorem continues_map (hb : P.big ≤ b) (h : 𝒯.Continues F P.s b (P.hiIn A) ω Θ x f) {A' : Type} [CommRing A'] [IsCNL A'] [PComplete p A'] [Algebra (Z2 p) A']
-~~~
+The conclusion is
+
+$$
+b \in \mathsf{stab} \thinspace p \thinspace B \leftrightarrow m \in \mathsf{cong} \thinspace 1 \thinspace K \thinspace M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tri_stab
+    (h : B.IsTri X (part (wild p K) b) m t) :
+    b ∈ stab p B ↔ m ∈ cong 1 K M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Retraction"]
+    m2["Basic"]
+    m3["Main"]
+    m4["Places"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[BoundedChains.Defs](BoundedChains/Defs.lean) · [BoundedChains.Retraction](BoundedChains/Retraction.lean) · [FixedField.Basic](../../PatchedComplexes/FixedField/Basic.lean) · [BoundedChains.Main](../../Operators/BoundedChains/Main.lean) · [BoundedChains.Places](BoundedChains/Places.lean)
 
 ## Subdirectories
 
@@ -59,5 +89,3 @@ theorem continues_map (hb : P.big ≤ b) (h : 𝒯.Continues F P.s b (P.hiIn A) 
 | Companions | 3 | [PatchedHomology/GaloisWeilCharacters](PatchedHomology/GaloisWeilCharacters.lean) → [ParallelLocusPoints/GaloisRepresentation](../../Companions/ParallelLocusPoints/GaloisRepresentation.lean) |
 | Taylor | 2 | [TwoVariables/BoundaryTwist](TwoVariables/BoundaryTwist.lean) → [Taylor/MeasureSeries](../Taylor/MeasureSeries.lean) |
 | TrivialZeros | 2 | [TwoVariables/TestVectorLimit](TwoVariables/TestVectorLimit.lean) → [TrivialZeros/Dominance](../TrivialZeros/Dominance.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

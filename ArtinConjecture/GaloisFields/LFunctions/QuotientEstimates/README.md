@@ -16,17 +16,50 @@ One exit from this directory is [Continuity](Continuity.lean), imported by [Trac
 
 [QuotientEstimates/Continuity](Continuity.lean) → [SpectralCutoff/Main](../../TraceFormula/SpectralCutoff/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Continuity.lean](Continuity.lean#L8) at line 8
+## Statement of `add_one_ne`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.QuotientContinuityMean.qCont_holds : ArtinGalois.AutomorphicHeckeAnalysis.QuotientContinuityMean.QCont := by
-~~~
+In this directory, [QuotientEstimates.ContinuityLemmas](ContinuityLemmas.lean#L77) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MeanValue.lean](MeanValue.lean#L10) at line 10
+- $\lbrace z : \mathbb{C} \rbrace$
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.QuotientContinuityMean.qMean_holds : ArtinGalois.AutomorphicHeckeAnalysis.QuotientContinuityMean.QMean := by
-~~~
+- $( h : z . \mathsf{re} = 0 )$
+
+The conclusion is
+
+$$
+z + 1 \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem add_one_ne
+    {z : ℂ}
+    (h : z.re = 0) :
+    z + 1 ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part08"]
+    m1["ContinuityLemmas"]
+    m2["Continuity"]
+    m3["Main"]
+    m4["Finiteness"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Parts.Part08](../../Parts/Part08.lean) · [QuotientEstimates.ContinuityLemmas](ContinuityLemmas.lean) · [QuotientEstimates.Continuity](Continuity.lean) · [SpectralCutoff.Main](../../TraceFormula/SpectralCutoff/Main.lean) · [SpectralCutoff.Finiteness](../../TraceFormula/SpectralCutoff/Finiteness.lean)
 
 ## Files here
 
@@ -55,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TraceFormula | 2 | [QuotientEstimates/Continuity](Continuity.lean) → [SpectralCutoff/Main](../../TraceFormula/SpectralCutoff/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

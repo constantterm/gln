@@ -16,17 +16,53 @@ One exit from this directory is [Defs](Defs.lean), imported by [NumberTheory/Hec
 
 [HeckeCharacter/Defs](Defs.lean) → [HeckeLFunction/EulerProduct](../HeckeLFunction/EulerProduct.lean) → … 10 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L113) at line 113
+## Statement of `InfinityType.t_and_degree_eq_zero_of_eval_eq_one`
 
-~~~lean
-theorem isTrivialChar_iff_eq_one {ψ : Ideal (𝓞 K) →*₀ ℂ} : IsTrivialChar ψ ↔ ψ = 1 := by
-~~~
+In this directory, [HeckeCharacter.InfinityTypeUniqueness](InfinityTypeUniqueness.lean#L137) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OfRayCharacter.lean](OfRayCharacter.lean#L171) at line 171
+- $( T : \mathsf{InfinityType} \thinspace K )$
 
-~~~lean
-theorem exists_isRayCharacter_of_isHeckeCharacter (f : Ideal (𝓞 K)) (hf : f ≠ ⊥) (T : InfinityType K) (hT : IsFiniteOrderType T)
-~~~
+- $( h : \forall x : K , x \ne 0 \to T . \mathsf{eval} \thinspace x = 1 )$
+
+- $( w_{0} : \mathsf{InfinitePlace} \thinspace K )$
+
+The conclusion is
+
+$$
+T . t \thinspace w_{0} = 0 \land T . \mathsf{degree} \thinspace w_{0} = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem InfinityType.t_and_degree_eq_zero_of_eval_eq_one
+    (T : InfinityType K)
+    (h : ∀ x : K, x ≠ 0 → T.eval x = 1)
+    (w₀ : InfinitePlace K) :
+    T.t w₀ = 0 ∧ T.degree w₀ = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InfinityType"]
+    m1["InfinityTypeUniqueness"]
+    m2["Trivial"]
+    m3["Basic"]
+    m4["ConstantTerm"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[HeckeCharacter.InfinityType](InfinityType.lean) · [HeckeCharacter.InfinityTypeUniqueness](InfinityTypeUniqueness.lean) · [HeckeCharacter.Trivial](Trivial.lean) · [HeckeCharacter.Basic](Basic.lean) · [Theta.ConstantTerm](../HeckeLFunction/Theta/ConstantTerm.lean)
 
 ## Files here
 
@@ -62,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | HeckeLFunction | 6 | [HeckeCharacter/Defs](Defs.lean) → [HeckeLFunction/EulerProduct](../HeckeLFunction/EulerProduct.lean) |
 | RayClassFields | 1 | [HeckeCharacter/OfRayCharacter](OfRayCharacter.lean) → [RayClassFields/LFunction](../RayClassFields/LFunction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

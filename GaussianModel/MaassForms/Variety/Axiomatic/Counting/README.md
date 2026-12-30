@@ -16,17 +16,52 @@ One exit from this directory is [ExtremeSlopes](ExtremeSlopes.lean), imported by
 
 [Counting/ExtremeSlopes](ExtremeSlopes.lean) → [Sheaves/Slopes](../Sheaves/Slopes.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ExtremeSlopes.lean](ExtremeSlopes.lean#L110) at line 110
+## Statement of `above_iff`
 
-~~~lean
-theorem moved_mono {n : I} (l : 0 ≤ t) (c : 𝓕.field n (N n)) (a : 𝓕.field n (A n)) (c' : 𝓕.field n (N' n)) (a' : 𝓕.field n (A' n))
-~~~
+In this directory, [Counting.MultiplicityDistribution](MultiplicityDistribution.lean#L103) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LayersEntropy.lean](LayersEntropy.lean#L117) at line 117
+- $( x : k \thinspace X . \mathsf{source} )$
 
-~~~lean
-theorem exists_fine_layers (x : X.Over k F) (e : 0 < ε) : ∃ (m : ℕ) (P : _) (p : ℕ → ℝ), Pieces k X m P ∧ (∀ l < m, 0 < p l ∧ Above k (p l) (P l)) ∧
-~~~
+- $( l : 0 \le \Lambda )$
+
+The conclusion is
+
+$$
+\mathsf{Above} \thinspace k \thinspace \Lambda \thinspace X \leftrightarrow \Lambda \cdot X . \mathsf{rank} \le X . \mathsf{raw} \thinspace k \thinspace \Lambda
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem above_iff
+    (x : k X.source)
+    (l : 0 ≤ Λ) :
+    Above k Λ X ↔ Λ * X.rank ≤ X.raw k Λ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RandomVariables"]
+    m1["MultiplicityDistribution"]
+    m2["Tails"]
+    m3["Mixture"]
+    m4["LayersEntropy"]
+    m5["CountableBases"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Counting.RandomVariables](RandomVariables.lean) · [Counting.MultiplicityDistribution](MultiplicityDistribution.lean) · [Flag.Tails](../../../../Foundations/Flag/Tails.lean) · [Hull.Mixture](../../Hull/Mixture.lean) · [Counting.LayersEntropy](LayersEntropy.lean) · [FrameBounds.CountableBases](../../../../RankTwo/Congruence/Fibre/GaussFibre/FrameBounds/CountableBases.lean)
 
 ## Files here
 
@@ -58,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllRanks | 2 | [Counting/ExtremeSlopes](ExtremeSlopes.lean) → [Codes/Main](../../../../AllRanks/AmbientModel/Codes/Main.lean) |
 | RankTwo | 2 | [Counting/ExtremeSlopes](ExtremeSlopes.lean) → [Covers/Heights](../../../../RankTwo/BaseField/Covers/Heights.lean) |
 | Sheaves | 1 | [Counting/ExtremeSlopes](ExtremeSlopes.lean) → [Sheaves/Slopes](../Sheaves/Slopes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

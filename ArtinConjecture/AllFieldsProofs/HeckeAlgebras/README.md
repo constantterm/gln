@@ -16,17 +16,45 @@ One exit from this directory is [SchwartzHomology/AnnihilationStatement](Schwart
 
 [SchwartzHomology/AnnihilationStatement](SchwartzHomology/AnnihilationStatement.lean) → [Control/Hecke](../../AllFields/Lifts/Classicality/Control/Hecke.lean) → … 10 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [SchwartzHomology/AnnihilationStatement.lean](SchwartzHomology/AnnihilationStatement.lean#L8) at line 8
+## Statement of `ind_ne`
 
-~~~lean
-def IntegralWeightHeckeData.wtW {E : CharactersWithLocalConditions.Fld} {N : ℕ} (k : (E →+* ℂ) → Fin N → ℤ) : (E →+* ℂ) → Fin N → ℤ :=
-~~~
+In this subtree, [OrdinaryLine.AntiInvolutionCommutation](OrdinaryLine/AntiInvolutionCommutation.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SchwartzHomology/FinitenessStatement.lean](SchwartzHomology/FinitenessStatement.lean#L9) at line 9
+- $\lbrace t \thinspace g : \Gamma \rbrace$
 
-~~~lean
-def IntegralWeightHeckeData.Gam {G Γ : Type} [Group G] [Group Γ] (ι : Γ →* G) (J : Subgroup G) (g : G) : Subgroup Γ :=
-~~~
+The conclusion is
+
+$$
+\mathsf{ind} \thinspace J \thinspace t \thinspace g \ne 0 \leftrightarrow \exists a \in J , \exists b \in J , g = a \cdot t \cdot b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ind_ne
+    {t g : Γ} :
+    ind J t g ≠ 0 ↔ ∃ a ∈ J, ∃ b ∈ J, g = a * t * b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["AntiInvolution<br/>Commutation"]
+    m2["ShimuraVariety"]
+    m3["DominantDiagonal<br/>Operators"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[OrdinaryLine.Lemmas](OrdinaryLine/Lemmas.lean) · [OrdinaryLine.AntiInvolutionCommutation](OrdinaryLine/AntiInvolutionCommutation.lean) · [UnitaryShimura.ShimuraVariety](../../../Functoriality/SmallRank/Statements/UnitaryShimura/ShimuraVariety.lean) · [OrdinaryLine.DominantDiagonalOperators](OrdinaryLine/DominantDiagonalOperators.lean)
 
 ## Subdirectories
 
@@ -57,5 +85,3 @@ def IntegralWeightHeckeData.Gam {G Γ : Type} [Group G] [Group Γ] (ι : Γ →*
 | AllFields | 16 | [SchwartzHomology/AnnihilationStatement](SchwartzHomology/AnnihilationStatement.lean) → [Control/Hecke](../../AllFields/Lifts/Classicality/Control/Hecke.lean) |
 | AutomorphicForms | 8 | [OrdinaryLine/CommonEigenvector](OrdinaryLine/CommonEigenvector.lean) → [BettiBound/Main](../AutomorphicForms/BettiBound/Main.lean) |
 | PadicGroups | 4 | [SchwartzLifting/Defs](SchwartzLifting/Defs.lean) → [TriangularLevelData/Defs](../PadicGroups/TriangularLevelData/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [FinitePlaces](FinitePlaces.lean), imported by [
 
 [Cutoff/FinitePlaces](FinitePlaces.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FinitePlaces.lean](FinitePlaces.lean#L10) at line 10
+## Statement of `nm2`
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.St_base → WhittakerRays.St_cut → St_blk → TranslatedWeightAdmissible → CutoffWeightExists := by
-~~~
+In this directory, [Cutoff.LevelOfSum](LevelOfSum.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RealPlace.lean](RealPlace.lean#L10) at line 10
+- $\lbrace u \thinspace u^{\prime} \thinspace v : \mathsf{Pl} \thinspace k \rbrace$
 
-~~~lean
-theorem main : CutoffWhittakerIntegral := by
-~~~
+$$
+( h : v \notin ( ( ( \lbrace u , u^{\prime} \rbrace : \mathsf{Finset} \thinspace ( \mathsf{Pl} \thinspace k ) ) : \mathsf{Finset} \thinspace ( \mathsf{Pl} \thinspace k ) ) : \mathsf{Set} \thinspace ( \mathsf{Pl} \thinspace k ) ) )
+$$
+
+The conclusion is
+
+$$
+v \ne u \land v \ne u^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nm2
+    {u u' v : Pl k}
+    (h : v ∉ ((({u, u'} : Finset (Pl k)) : Finset (Pl k)) : Set (Pl k))) :
+    v ≠ u ∧ v ≠ u'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MirabolicDecomposition"]
+    m1["LevelOfSum"]
+    m2["Translation"]
+    m3["MirabolicTranslates.<br/>TwistedWeight"]
+    m4["Cutoff.TwistedWeight"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Cutoff.MirabolicDecomposition](MirabolicDecomposition.lean) · [Cutoff.LevelOfSum](LevelOfSum.lean) · [GluingTwoPlaces.Translation](../GluingTwoPlaces/Translation.lean) · [MirabolicTranslates.TwistedWeight](../MirabolicTranslates/TwistedWeight.lean) · [Cutoff.TwistedWeight](TwistedWeight.lean)
 
 ## Files here
 
@@ -66,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryPlace | 2 | [Cutoff/FinitePlaces](FinitePlaces.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | LevelCuts | 1 | [Cutoff/WhittakerCoefficient](WhittakerCoefficient.lean) → [LevelCuts/CutOnS](../../LevelCuts/CutOnS.lean) |
 | TestMeasure | 1 | [Cutoff/WhittakerCoefficient](WhittakerCoefficient.lean) → [TestMeasure/RightTranslates](../TestMeasure/RightTranslates.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

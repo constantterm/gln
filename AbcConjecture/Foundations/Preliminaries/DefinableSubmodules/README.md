@@ -16,17 +16,45 @@ One exit from this directory is [Calculus](Calculus.lean), imported by [HeightLi
 
 [DefinableSubmodules/Calculus](Calculus.lean) → [Heights/RationalMatrixIndex](../../../../AbelianVarieties/PadicPeriodBound/HeightLimitLattices/Heights/RationalMatrixIndex.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Calculus.lean](Calculus.lean#L142) at line 142
+## Statement of `exists_mul_mul_self`
 
-~~~lean
-theorem map_le_inf_comap (U : ι → M.Sub Unit) (j : ι) : (U j).map (selectionMatrix₂ R fun _ => j).transpose ≤
-~~~
+In this directory, [DefinableSubmodules.ExactSequences](ExactSequences.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Elements.lean](Elements.lean#L58) at line 58
+- $( t : \mathsf{Matrix} \thinspace \mu \thinspace \kappa \thinspace K )$
 
-~~~lean
-theorem eq_of_isEmpty [IsEmpty ι] (A B : M.Sub ι) : A = B :=
-~~~
+The conclusion is
+
+$$
+\exists b : \mathsf{Matrix} \thinspace \kappa \thinspace \mu \thinspace K , t \cdot b \cdot t = t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mul_mul_self
+    (t : Matrix μ κ K) :
+    ∃ b : Matrix κ μ K, t * b * t = t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Definable<br/>SubmoduleCalculus"]
+    m1["ExactSequences"]
+    m2["FormLaws"]
+    m3["Spans"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[HadamardValuedLattices.DefinableSubmoduleCalculus](../../HadamardValuedLattices/DefinableSubmoduleCalculus.lean) · [DefinableSubmodules.ExactSequences](ExactSequences.lean) · [HarderNarasimhan.FormLaws](../../HarderNarasimhan/FormLaws.lean) · [SectionSpans.Spans](../../HarderNarasimhan/SectionSpans/Spans.lean)
 
 ## Files here
 
@@ -73,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | JetTheory | 20 | [DefinableSubmodules/Calculus](Calculus.lean) → [BandMoments/Basic](../../JetTheory/BandMoments/Basic.lean) |
 | Tiling | 17 | [DefinableSubmodules/RelativeLength](RelativeLength.lean) → [RankRealization/Finite](../../Tiling/RankRealization/Finite.lean) |
 | WittJets | 14 | [DefinableSubmodules/LengthPreservingMaps](LengthPreservingMaps.lean) → [Words/Pullback](../../WittJets/ExactJets/Words/Pullback.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

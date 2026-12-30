@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [PadicGroups/Loca
 
 [ShiftedNonvanishing/Main](Main.lean) → [LocalLanglands/MainTheorems](../../PadicGroups/LocalLanglands/MainTheorems.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L292) at line 292
+## Statement of `tw_cancel`
 
-~~~lean
-theorem nonVanS_all (h : UnitaryBaseChange.ULiftK) (I : AutomorphicTensorProduct.In) (F : AutomorphicTensorProduct.Fl) : NonVanS := nonVanS I F tUnrE (_root_.UnitaryConverseTheorem.nonVanU h I F)
-~~~
+In this directory, [ShiftedNonvanishing.IrreducibleOnLine](IrreducibleOnLine.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statements.lean](Statements.lean#L12) at line 12
+- $( s : \mathbb{C} )$
 
-~~~lean
-def IsEntireDualZetaQuotient (ψ : Psi v) (𝔉 : FamilyOverPlaces n v) (𝒲 : Submodule ℂ (LocalOddUnitary n v → ℂ)) (ℓ : LTv n v) (y : ZZ 𝔉) : Prop :=
-~~~
+- $( W : \mathsf{FnL} \thinspace n \thinspace v )$
+
+The conclusion is
+
+$$
+\mathsf{tw} \thinspace s \thinspace ( \mathsf{tw} \thinspace ( - s ) \thinspace W ) = W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tw_cancel
+    (s : ℂ)
+    (W : FnL n v) :
+    tw s (tw (-s) W) = W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GoodPlaceRelation"]
+    m1["IrreducibleOnLine"]
+    m2["LaurentPolynomialOrder"]
+    m3["OrderOfVanishing"]
+    m4["Irreducible<br/>WhittakerModels"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[UnitaryLocalFactors.GoodPlaceRelation](../UnitaryLocalFactors/GoodPlaceRelation.lean) · [ShiftedNonvanishing.IrreducibleOnLine](IrreducibleOnLine.lean) · [UnitaryLocalFactors.LaurentPolynomialOrder](../UnitaryLocalFactors/LaurentPolynomialOrder.lean) · [ShiftedNonvanishing.OrderOfVanishing](OrderOfVanishing.lean) · [UnitaryConverse.IrreducibleWhittakerModels](../UnitaryConverse/IrreducibleWhittakerModels.lean)
 
 ## Files here
 
@@ -64,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanRankinSelberg | 1 | [ShiftedNonvanishing/Statements](Statements.lean) → [ArchimedeanRankinSelberg/ThreeCircles](../ArchimedeanRankinSelberg/ThreeCircles.lean) |
 | AutomorphicForms | 1 | [ShiftedNonvanishing/Main](Main.lean) → [TemperednessGL2/FromBaseChange](../../AutomorphicForms/TemperednessGL2/FromBaseChange.lean) |
 | NonVanishing | 1 | [ShiftedNonvanishing/Conditional](Conditional.lean) → [NonVanishing/NonVanishingReduction](../NonVanishing/NonVanishingReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

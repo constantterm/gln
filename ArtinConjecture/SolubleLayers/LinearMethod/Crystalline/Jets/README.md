@@ -16,17 +16,45 @@ One exit from this directory is [FamilyZeta](FamilyZeta.lean), imported by [Crys
 
 [Jets/FamilyZeta](FamilyZeta.lean) → [RootTower/LayerDefs](../../../Complements/LinearMethod/Crystalline/RootTower/LayerDefs.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Construction.lean](Construction.lean#L22) at line 22
+## Statement of `unit_iff`
 
-~~~lean
-theorem isPoint_const {p : ℕ} [Fact p.Prime] (O : Fam.Coef p) (C : Type) [NormedField C] [NormedAlgebra (Ultra ℂ_[p]) C] :
-~~~
+In this directory, [Jets.Unipotent](Unipotent.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Multivectors.lean](Multivectors.lean#L11) at line 11
+- $\lbrace x : A \rbrace$
 
-~~~lean
-theorem base_eq {p : ℕ} [Fact p.Prime] {D : Setting p} {S : D.Seed} {A₀ A : Type} [CommRing A₀] [Algebra (PadicAlgCl p) A₀] [NormedCommRing A]
-~~~
+The conclusion is
+
+$$
+\mathsf{IsUnit} \thinspace x \leftrightarrow r \thinspace x \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unit_iff
+    {x : A} :
+    IsUnit x ↔ r x ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Unipotent"]
+    m1["ScalarExtension"]
+    m2["VertexCharacters"]
+    m3["Construction"]
+    m0 --> m1
+    m0 --> m2
+    m1 --> m3
+```
+
+[Jets.Unipotent](Unipotent.lean) · [Jets.ScalarExtension](ScalarExtension.lean) · [Jets.VertexCharacters](VertexCharacters.lean) · [Jets.Construction](Construction.lean)
 
 ## Files here
 
@@ -79,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 1 | [Jets/SatakeUniversalPolynomials](SatakeUniversalPolynomials.lean) → [HidaTower/Point](../../../AutomorphicForms/AutomorphicFamilies/HidaTower/Point.lean) |
 | HeckeFamily.lean | 1 | [Jets/Application](Application.lean) → [Crystalline/HeckeFamily](../HeckeFamily.lean) |
 | Multivectors | 1 | [Jets/FamilyZeta](FamilyZeta.lean) → [InitialGaloisForm/FamilyComparison](../../Multivectors/InitialGaloisForm/FamilyComparison.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Rings/Tensor/Res
 
 [Action/Main](Main.lean) → [Tensor/Results](../Tensor/Results.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CommutingActions.lean](CommutingActions.lean#L230) at line 230
+## Statement of `cases`
 
-~~~lean
-theorem exists_joint₂ [Nominal B] (ρ : Act R B) (τ : Act R' B) (o : τ 1 = ρ 1) (c : ρ.Commutes τ) (h : ρ ⫫ z) (k : τ ⫫ z) :
-~~~
+In this directory, [Action.CommutingActions](CommutingActions.lean#L70) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Constructions.lean](Constructions.lean#L149) at line 149
+- $( s )$
 
-~~~lean
-theorem exists_act₁ [Nominal A] [Unique κ] (h : IsBasisMod C I e ι) (c : ∀ (g : 𝔖) b, g • C b = C (g • b)) {ρ : Act A Z} (p : ρ.Preserves I)
-~~~
+The conclusion is
+
+$$
+s \in \mathsf{range} \thinspace H . f \lor s \in \mathsf{range} \thinspace H . \mathsf{out}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cases
+    (s) :
+    s ∈ range H.f ∨ s ∈ range H.out
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Constructions"]
+    m1["CommutingActions"]
+    m2["Action.Main"]
+    m3["Tensor.Main"]
+    m4["SystemProducts"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Action.Constructions](Constructions.lean) · [Action.CommutingActions](CommutingActions.lean) · [Action.Main](Main.lean) · [Tensor.Main](../Tensor/Main.lean) · [Variety.SystemProducts](../../../AllRanks/Variety/SystemProducts.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Tensor | 2 | [Action/CommutingActions](CommutingActions.lean) → [Tensor/Main](../Tensor/Main.lean) |
 | Zeros | 2 | [Action/Defs](Defs.lean) → [Zeros/Defs](../../Zeros/Defs.lean) |
 | Cover | 1 | [Action/Main](Main.lean) → [Cover/OperatorMatrices](../../Cover/OperatorMatrices.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

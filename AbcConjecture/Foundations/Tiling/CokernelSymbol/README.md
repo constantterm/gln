@@ -16,17 +16,47 @@ One exit from this directory is [Columns](Columns.lean), imported by [Foundation
 
 [CokernelSymbol/Columns](Columns.lean) → [Tiling/CokernelSymbol](../CokernelSymbol.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Columns.lean](Columns.lean#L144) at line 144
+## Statement of `plain_ne`
 
-~~~lean
-theorem rawValue_row_le [Nonempty A] (hc : ∃ ω, c.T ω ≠ 0) {R : ℝ} (hR : c.rad ≤ R) :
-~~~
+In this directory, [CokernelSymbol.Lemmas](Lemmas.lean#L86) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Symbol.lean](Symbol.lean#L162) at line 162
+- $[ \mathsf{Nonempty} \thinspace A ]$
 
-~~~lean
-theorem rawValue_symbol_convex (hc : ∃ ω, c.T ω ≠ 0) {s t : ℝ} (hs : 0 ≤ s) (ht : 0 ≤ t) (hst : s + t = 1) :
-~~~
+The conclusion is
+
+$$
+\exists \omega , ( \mathsf{End} . \mathsf{plain} \thinspace A ) . T \thinspace \omega \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem plain_ne
+    [Nonempty A] :
+    ∃ ω, (End.plain A).T ω ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Pencil"]
+    m1["Lemmas"]
+    m2["StageLaws"]
+    m3["Products"]
+    m4["Symbol"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Tiling.Pencil](../Pencil.lean) · [CokernelSymbol.Lemmas](Lemmas.lean) · [PencilLaws.StageLaws](../PencilLaws/StageLaws.lean) · [WeightedTensors.Products](../WeightedTensors/Products.lean) · [CokernelSymbol.Symbol](Symbol.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | CokernelSymbol.lean | 1 | [CokernelSymbol/Columns](Columns.lean) → [Tiling/CokernelSymbol](../CokernelSymbol.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

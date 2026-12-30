@@ -16,17 +16,54 @@ One exit from this directory is [WeakZilberPinkData](WeakZilberPinkData.lean), i
 
 [Geometric/WeakZilberPinkData](WeakZilberPinkData.lean) → [Assembly/Main](../Assembly/Main.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [WeakZilberPinkData.lean](WeakZilberPinkData.lean#L288) at line 288
+## Statement of `algebraicClosure_le_of_isAlgebraic_mem`
 
-~~~lean
-theorem weakZilberPink_of_modularLogarithms : DifferentialDeformationProperty → RationalStatement → ModularLogarithms → EffectiveModularPolynomials → ZilberPinkAuxStatement := weakZilberPink_of_weakZilb…
-~~~
+In this directory, [Geometric.GenericPoint](GenericPoint.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenericPoint.lean](GenericPoint.lean#L249) at line 249
+- $\lbrace \mathsf{k0} : \mathbf{N1} \thinspace \mathbb{Q} \thinspace \mathbb{C} \rbrace$
 
-~~~lean
-theorem weaklyOptimalDegreeBound_of_primeRelationsBaseChange (hB : PrimeRelationsBaseChange) (hWZ : ZilberPinkAuxStatement) (_hPHI : EffectiveModularPolynomials) : WeaklyOptimalDegreeBound := by
-~~~
+- $( h : \forall z : \mathbb{C} , \mathsf{IsAlgebraic} \thinspace \mathsf{k0} \thinspace z \to z \in \mathsf{k0} )$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`, $\mathbf{N2}$ denotes `algebraicClosure`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace \mathbb{Q} \thinspace \mathbb{C} \le \mathsf{k0}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem algebraicClosure_le_of_isAlgebraic_mem
+    {k0 : IntermediateField ℚ ℂ}
+    (h : ∀ z : ℂ, IsAlgebraic k0 z → z ∈ k0) :
+    algebraicClosure ℚ ℂ ≤ k0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BaseChangeStatement"]
+    m1["GenericPoint"]
+    m2["Arcs"]
+    m3["Rank"]
+    m4["WeakZilberPink"]
+    m5["Reduction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Geometric.BaseChangeStatement](BaseChangeStatement.lean) · [Geometric.GenericPoint](GenericPoint.lean) · [Reduction.Arcs](../../Modular/Reduction/Arcs.lean) · [AxSchanuel.Rank](../../Modular/AxSchanuel/Rank.lean) · [Geometric.WeakZilberPink](WeakZilberPink.lean) · [Assembly.Reduction](../Assembly/Reduction.lean)
 
 ## Files here
 
@@ -59,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 3 | [Geometric/WeakZilberPinkData](WeakZilberPinkData.lean) → [Assembly/Main](../Assembly/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

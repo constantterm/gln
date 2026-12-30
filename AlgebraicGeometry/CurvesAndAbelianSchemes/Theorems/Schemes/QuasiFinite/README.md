@@ -16,17 +16,55 @@ One exit from this directory is [OfFormallyUnramified](OfFormallyUnramified.lean
 
 [QuasiFinite/OfFormallyUnramified](OfFormallyUnramified.lean) → [Lefschetz/TraceFormula](../../../../../Functoriality/SmallRank/EtaleCohomology/Lefschetz/TraceFormula.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [OfFormallyUnramified.lean](OfFormallyUnramified.lean#L23) at line 23
+## Statement of `exists_affine_integral_nbhd`
 
-~~~lean
-theorem AlgebraicGeometry.LocallyQuasiFinite.of_formallyUnramified_of_locallyOfFiniteType
-~~~
+In this directory, [QuasiFinite.OpenImmersionOverNormal](OpenImmersionOverNormal.lean#L162) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteFlatSurjective.lean](FiniteFlatSurjective.lean#L336) at line 336
+- $( y : Y )$
 
-~~~lean
-theorem AlgebraicGeometry.isFinite_and_flat_and_surjective_of_locallyQuasiFinite_of_smoothOfRelativeDimension
-~~~
+- $( O : Y . \mathsf{Opens} )$
+
+- $( \mathsf{hy} : y \in O )$
+
+The conclusion is
+
+$$
+\exists W : Y . \mathsf{Opens} , \mathsf{IsAffineOpen} \thinspace W \land y \in W \land W \le O \land \mathsf{IsIntegral} \thinspace ( W : \mathsf{Scheme} . \lbrace u \rbrace )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_affine_integral_nbhd
+    (y : Y)
+    (O : Y.Opens)
+    (hy : y ∈ O) :
+    ∃ W : Y.Opens, IsAffineOpen W ∧ y ∈ W ∧ W ≤ O ∧ IsIntegral (W : Scheme.{u})
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["OpenImmersionOverNormal"]
+    m2["IrreducibleComponentOpen"]
+    m3["IntegrallyClosedSections"]
+    m4["NeronGraphClosure"]
+    m5["NeronOpenImmersion<br/>OfQuasiFinite"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [QuasiFinite.OpenImmersionOverNormal](OpenImmersionOverNormal.lean) · [IntegralReduced.IrreducibleComponentOpen](../IntegralReduced/IrreducibleComponentOpen.lean) · [IntegralReduced.IntegrallyClosedSections](../IntegralReduced/IntegrallyClosedSections.lean) · [BirationalGroupLaws.NeronGraphClosure](../../AbelianVarieties/BirationalGroupLaws/NeronGraphClosure.lean) · [BirationalGroupLaws.NeronOpenImmersionOfQuasiFinite](../../AbelianVarieties/BirationalGroupLaws/NeronOpenImmersionOfQuasiFinite.lean)
 
 ## Files here
 
@@ -65,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Functoriality | 3 | [QuasiFinite/OfFormallyUnramified](OfFormallyUnramified.lean) → [Lefschetz/TraceFormula](../../../../../Functoriality/SmallRank/EtaleCohomology/Lefschetz/TraceFormula.lean) |
 | AlgebraicGroupStructure | 1 | [QuasiFinite/FiniteOfRelativeDimensionZero](FiniteOfRelativeDimensionZero.lean) → [AlgebraicGroupStructure/JacobianProperOfTrivialAffineSubgroups](../AlgebraicGroupStructure/JacobianProperOfTrivialAffineSubgroups.lean) |
 | Motives | 1 | [QuasiFinite/OfFormallyUnramified](OfFormallyUnramified.lean) → [ComplexMultiplication/HomomorphismDescent](../../../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/ComplexMultiplication/HomomorphismDescent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

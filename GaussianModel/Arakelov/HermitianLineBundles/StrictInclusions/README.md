@@ -16,17 +16,45 @@ One exit from this directory is [KoszulSerreVanishing](KoszulSerreVanishing.lean
 
 [StrictInclusions/KoszulSerreVanishing](KoszulSerreVanishing.lean) → [HermitianLineBundles/ToricSmallSections](../ToricSmallSections.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [KoszulSerreVanishing.lean](KoszulSerreVanishing.lean#L86) at line 86
+## Statement of `piece_apply`
 
-~~~lean
-theorem exists_coboundary [Fintype ι] {d} {b : Fin d → ι} {x : κ → Fin d} (inj : Injective x) (hx : ∀ s, b s = i ↔ s ∈ Set.range x) {M} (h : IsGraded b e M) (k : ℕ) :
-~~~
+In this directory, [StrictInclusions.HomogeneousLifting](HomogeneousLifting.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SupremumNorm.lean](SupremumNorm.lean#L131) at line 131
+- $( k )$
 
-~~~lean
-theorem exists_le_sup {n} [Algebra (MvPolynomial (Fin n) ℂ) A] [IsScalarTower ℂ (MvPolynomial (Fin n) ℂ) A] [Module.Finite (MvPolynomial (Fin n) ℂ) A] [IsReduced A]
-~~~
+The conclusion is
+
+$$
+\mathsf{piece} \thinspace b \thinspace e \thinspace g \thinspace x \thinspace k = \mathsf{part} \thinspace b \thinspace ( g - e \thinspace k ) \thinspace ( x \thinspace k )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem piece_apply
+    (k) :
+    piece b e g x k = part b (g - e k) (x k)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GradedModules"]
+    m1["HomogeneousLifting"]
+    m2["KoszulSerreVanishing"]
+    m3["GradedRing"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[StrictInclusions.GradedModules](GradedModules.lean) · [StrictInclusions.HomogeneousLifting](HomogeneousLifting.lean) · [StrictInclusions.KoszulSerreVanishing](KoszulSerreVanishing.lean) · [HermitianLineBundles.GradedRing](../GradedRing.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ToricSmallSections.lean | 2 | [StrictInclusions/KoszulSerreVanishing](KoszulSerreVanishing.lean) → [HermitianLineBundles/ToricSmallSections](../ToricSmallSections.lean) |
 | GradedRing.lean | 1 | [StrictInclusions/HomogeneousLifting](HomogeneousLifting.lean) → [HermitianLineBundles/GradedRing](../GradedRing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

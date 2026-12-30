@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [HeckeEigenDecomposition/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L5) at line 5
+## Statement of `esymm_sep`
 
-~~~lean
-theorem ArtinGalois.ConditionalImplications.spectralFinitenessOfHeckePairing_holds : ArtinGalois.ConditionalImplications.SpectralFinitenessOfHeckePairing := by
-~~~
+In this directory, [HeckeEigenDecomposition.ElementarySymmetric](ElementarySymmetric.lean#L97) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HeckePairing.lean](HeckePairing.lean#L40) at line 40
+- $\lbrace p \thinspace r : \mathsf{Multiset} \thinspace \mathbb{C} \rbrace$
 
-~~~lean
-theorem head_of (hH : HeckeAcrossPairing) : ArtinGalois.ConditionalImplications.SpectralFinitenessOfPairingFinite :=
-~~~
+- $( \mathsf{hp} : p . \mathsf{card} = N )$
+
+- $( \mathsf{hr} : r . \mathsf{card} = N )$
+
+- $( \mathsf{hne} : p \ne r )$
+
+The conclusion is
+
+$$
+\exists i \le N , p . \mathsf{esymm} \thinspace i \ne r . \mathsf{esymm} \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem esymm_sep
+    {p r : Multiset ℂ}
+    (hp : p.card = N)
+    (hr : r.card = N)
+    (hne : p ≠ r) :
+    ∃ i ≤ N, p.esymm i ≠ r.esymm i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["ElementarySymmetric"]
+    m2["Annihilation"]
+    m3["HeckePairing"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[HeckeEigenDecomposition.Statement](Statement.lean) · [HeckeEigenDecomposition.ElementarySymmetric](ElementarySymmetric.lean) · [HeckeEigenDecomposition.Annihilation](Annihilation.lean) · [HeckeEigenDecomposition.HeckePairing](HeckePairing.lean)
 
 ## Files here
 
@@ -58,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [HeckeEigenDecomposition/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

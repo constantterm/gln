@@ -16,17 +16,53 @@ One exit from this directory is [TreeMetricCuts](TreeMetricCuts.lean), imported 
 
 [Routing/TreeMetricCuts](TreeMetricCuts.lean) → [Spectral/Routing](../Routing.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TreeMetricCuts.lean](TreeMetricCuts.lean#L32) at line 32
+## Statement of `exists_edge`
 
-~~~lean
-theorem d_le_of_cuts {O : ThresholdClass} (h : ¬ NonTree O) {V E E' : Type} [Fintype V] [Fintype E] [Fintype E']
-~~~
+In this directory, [Routing.UnitTensorImage](UnitTensorImage.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CayleyExpander.lean](CayleyExpander.lean#L89) at line 89
+- $[ \mathsf{Nonempty} \thinspace P ]$
 
-~~~lean
-theorem exists_cayley (a : ℕ) : ∃ g : Fin (4 ^ a) → Fin (a * a) → F2, Submodule.span F2 (Set.range g) = ⊤ ∧
-~~~
+$$
+( \mathsf{hc} : \forall S : V \to \mathsf{Prop} , ( \forall p , S \thinspace ( \mathsf{en} \thinspace p \thinspace \mathsf{false} ) \leftrightarrow S \thinspace ( \mathsf{en} \thinspace p \thinspace \mathsf{true} ) ) \to \forall u \thinspace v , S \thinspace u \to S \thinspace v )
+$$
+
+- $( v : V )$
+
+The conclusion is
+
+$$
+\exists p \thinspace b , \mathsf{en} \thinspace p \thinspace b = v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_edge
+    [Nonempty P]
+    (hc : ∀ S : V → Prop, (∀ p, S (en p false) ↔ S (en p true)) → ∀ u v, S u → S v)
+    (v : V) :
+    ∃ p b, en p b = v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RatedStatements"]
+    m1["UnitTensorImage"]
+    m2["Tensor"]
+    m3["Permutation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[DiagonalArgument.RatedStatements](../../DiagonalArgument/RatedStatements.lean) · [Routing.UnitTensorImage](UnitTensorImage.lean) · [Spectral.Tensor](../Tensor.lean) · [Routing.Permutation](Permutation.lean)
 
 ## Files here
 
@@ -58,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Routing.lean | 3 | [Routing/CayleyExpander](CayleyExpander.lean) → [Spectral/Routing](../Routing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

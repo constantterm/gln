@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [CrystallineSlopes/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `const_of_der`
 
-~~~lean
-theorem ArtinGalois.AutomorphyLiftingGlobalData.slNonneg_holds : ArtinGalois.AutomorphyLiftingGlobalData.SlNonneg := ArtinGaloisProofs.UnramifiedSlopeZero.slNonneg ArtinGaloisProofs.UnramifiedSlopeZero.…
-~~~
+In this directory, [CrystallineSlopes.InversePeriodMatrix](InversePeriodMatrix.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DualRepresentation.lean](DualRepresentation.lean#L83) at line 83
+- $( f : ( \mathsf{TT} \thinspace p ) [ X ] )$
 
-~~~lean
-theorem crystallineSlopeLemma_of_nonneg_of_count (h1 : ArtinGalois.AutomorphyLiftingGlobalData.SlNonneg) (h2 : ArtinGalois.AutomorphyLiftingGlobalData.SlCount) : LemmaB1_4 := crystallineSlopeLemmaOfCoun…
-~~~
+- $( h : - \mathsf{derivative} \thinspace f = 0 )$
+
+The conclusion is
+
+$$
+f = C \thinspace ( f . \mathsf{coeff} \thinspace 0 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem const_of_der
+    (f : (TT p)[X])
+    (h : -derivative f = 0) :
+    f = C (f.coeff 0)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WittIdempotents"]
+    m1["InversePeriodMatrix"]
+    m2["WeilDeligneFrobenius"]
+    m3["IntegralPeriods"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[AdmissibleRepresentations.WittIdempotents](../../../../Functoriality/SmallRank/PadicHodgeTheory/AdmissibleRepresentations/WittIdempotents.lean) · [CrystallineSlopes.InversePeriodMatrix](InversePeriodMatrix.lean) · [CrystallineSlopes.WeilDeligneFrobenius](WeilDeligneFrobenius.lean) · [CrystallineSlopes.IntegralPeriods](IntegralPeriods.lean)
 
 ## Files here
 
@@ -63,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllFieldsProofs | 2 | [CrystallineSlopes/Main](Main.lean) → [OrdinaryCrystalline/Triangularity](../../../AllFieldsProofs/AdelicLevels/OrdinaryCrystalline/Triangularity.lean) |
 | SolubleLayers | 1 | [CrystallineSlopes/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

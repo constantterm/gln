@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AllRanks/Units/F
 
 [MirrorAutomorphism/Main](Main.lean) → [Units/FirstLegDensity](../Units/FirstLegDensity.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L74) at line 74
+## Statement of `rel_through`
 
-~~~lean
-theorem exists_twisted (h : Descent.IsOver x v) (w : Pos) : ∃ K : Divisor (TwistGroup n) ((Fin n → 𝔸) × 𝕋) → Ω.Sub Unit, (∀ E, v.field (K E)) ∧
-~~~
+In this directory, [MirrorAutomorphism.Maps](Maps.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenericCrossings.lean](GenericCrossings.lean#L39) at line 39
+- $\lbrace x \thinspace y \rbrace$
 
-~~~lean
-theorem exists_crossing (pos : 0 < ε) : ∀ᶠ B in atTop, ∃ (p : _) (𝕜 : Residue W p) (c : Crossing n p), (c.Apart B ∧ c.swap.Apart B) ∧
-~~~
+The conclusion is
+
+$$
+( \mathsf{through} \thinspace X \thinspace h \thinspace g ) . \mathsf{Rel} \thinspace y \thinspace x \leftrightarrow x \in X \land h \thinspace x = g \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rel_through
+    {x y} :
+    (through X h g).Rel y x ↔ x ∈ X ∧ h x = g y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExactIsomorphism"]
+    m1["Maps"]
+    m2["SiteRelations"]
+    m3["LangFrameKernel"]
+    m4["Restriction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[RichFields.ExactIsomorphism](../../MaassForms/RichFields/ExactIsomorphism.lean) · [MirrorAutomorphism.Maps](Maps.lean) · [RichFields.SiteRelations](../../MaassForms/RichFields/SiteRelations.lean) · [MirrorAutomorphism.LangFrameKernel](LangFrameKernel.lean) · [Lang.Restriction](../Twisted/Lang/Restriction.lean)
 
 ## Files here
 
@@ -88,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Growth | 4 | [MirrorAutomorphism/Defs](Defs.lean) → [Growth/DensePoints](../Growth/DensePoints.lean) |
 | ShtukaField | 2 | [MirrorAutomorphism/CrossingLift](CrossingLift.lean) → [ShtukaField/ReflectionExchange](../ShtukaField/ReflectionExchange.lean) |
 | ShtukaLowerBound | 2 | [MirrorAutomorphism/GenericCrossings](GenericCrossings.lean) → [ShtukaLowerBound/Main](../ShtukaLowerBound/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

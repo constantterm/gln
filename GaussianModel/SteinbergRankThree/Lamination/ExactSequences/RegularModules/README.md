@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Product/Odometer
 
 [RegularModules/Main](Main.lean) → [Odometer/DimensionMonomial](../../../LineBundles/Product/Odometer/DimensionMonomial.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L15) at line 15
+## Statement of `kos_singleton`
 
-~~~lean
-structure Scalars where
-~~~
+In this directory, [RegularModules.Koszul](Koszul.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L100) at line 100
+- $( c )$
 
-~~~lean
-theorem Regular.saturated (h : Q.Regular M) (a : Q.Regular A) (n : Q.Graded N) (l : M v ≤ A v) (k : N v ≤ A v) (p : 0 ≤ v)
-~~~
+The conclusion is
+
+$$
+\mathsf{kos} \thinspace q \thinspace f \thinspace \lbrace c \rbrace = q \thinspace c \thinspace ( f \thinspace \varnothing )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem kos_singleton
+    (c) :
+    kos q f {c} = q c (f ∅)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Koszul"]
+    m2["Basic"]
+    m3["KoszulComplexes"]
+    m4["SubspaceComplexes"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[RegularModules.Defs](Defs.lean) · [RegularModules.Koszul](Koszul.lean) · [RegularModules.Basic](Basic.lean) · [ThetaKoszul.KoszulComplexes](../../../LineBundles/Product/ThetaKoszul/KoszulComplexes.lean) · [Exactness.SubspaceComplexes](../../../Picard/Nets/Stars/Exactness/SubspaceComplexes.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Picard | 3 | [RegularModules/Koszul](Koszul.lean) → [Exactness/SubspaceComplexes](../../../Picard/Nets/Stars/Exactness/SubspaceComplexes.lean) |
 | Defs.lean | 1 | [RegularModules/Defs](Defs.lean) → [ExactSequences/Defs](../Defs.lean) |
 | Frames | 1 | [RegularModules/Basic](Basic.lean) → [Scalars/Generation](../../../Frames/Forms/Scalars/Generation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

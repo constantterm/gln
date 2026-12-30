@@ -16,17 +16,49 @@ One exit from this directory is [PowerSums](PowerSums.lean), imported by [LFunct
 
 [RankinSelbergPairing/PowerSums](PowerSums.lean) → [InductionAdjunction/Main](../InductionAdjunction/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PowerSums.lean](PowerSums.lean#L8) at line 8
+## Statement of `conv_iff`
 
-~~~lean
-abbrev Dat (F : Type) [Field F] [NumberField F] : Type := RamanujanSelberg.Pl F → ℕ → ℂ
-~~~
+In a related module on the import path, [InductionAdjunction.ProjectionFormula](../InductionAdjunction/ProjectionFormula.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwistNormalisation.lean](TwistNormalisation.lean#L5) at line 5
+- $( a : \mathsf{Dat} \thinspace F )$
 
-~~~lean
-def TwNorm : Prop := ∀ (F : Type) [Field F] [NumberField F] (f : RamanujanSelberg.Form F), ArtinGalois.Aut.Sph f.φ → ∃ (g : RamanujanSelberg.Form F) (t : ℝ),
-~~~
+The conclusion is
+
+$$
+\mathsf{Conv} \thinspace a \leftrightarrow \forall x : \mathbb{R} , 0 \lt x \to \mathsf{Summable} \thinspace ( \mathsf{wt} \thinspace a \thinspace x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conv_iff
+    (a : Dat F) :
+    Conv a ↔ ∀ x : ℝ, 0 < x → Summable (wt a x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PowerSums"]
+    m1["ProjectionFormula"]
+    m2["Defs"]
+    m3["Main"]
+    m4["GammaFactors"]
+    m5["NewtonUniqueness"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[RankinSelbergPairing.PowerSums](PowerSums.lean) · [InductionAdjunction.ProjectionFormula](../InductionAdjunction/ProjectionFormula.lean) · [AutomorphicForms.Defs](../../Statements/AutomorphicForms/Defs.lean) · [InductionAdjunction.Main](../InductionAdjunction/Main.lean) · [LocalParameters.GammaFactors](../../Families/LocalParameters/GammaFactors.lean) · [SatakeData.NewtonUniqueness](../../HeckeAlgebras/SatakeData/NewtonUniqueness.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 4 | [RankinSelbergPairing/TwistConductor](TwistConductor.lean) → [Twists/Normalisation](../../AutomorphicForms/Twists/Normalisation.lean) |
 | EnlargingPlaces | 2 | [RankinSelbergPairing/PowerSums](PowerSums.lean) → [EnlargingPlaces/EulerFactorExponential](../EnlargingPlaces/EulerFactorExponential.lean) |
 | HeckeAlgebras | 2 | [RankinSelbergPairing/PowerSums](PowerSums.lean) → [SatakeData/NewtonUniqueness](../../HeckeAlgebras/SatakeData/NewtonUniqueness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

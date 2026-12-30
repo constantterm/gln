@@ -16,17 +16,42 @@ One exit from this directory is [Main](Main.lean), imported by [PadicHodgeTheory
 
 [TeichmullerLift/Main](Main.lean) → [FrobeniusFixedField/Main](../FrobeniusFixedField/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `teichmuller_zero_of_wittLift`
 
-~~~lean
-theorem p3_holds : P3 :=
-~~~
+In this directory, [TeichmullerLift.Injectivity](Injectivity.lean#L38) gives the following theorem. Section variables and instances remain in scope.
 
-From [LinearIndependence.lean](LinearIndependence.lean#L8) at line 8
+The conclusion is
 
-~~~lean
-theorem uniformiserPowersFree_isAwayFromConstantTerms (hO : WittLiftExists) (hR : WittLiftTranslatesOrthogonal) : UniformiserPowersFree := by
-~~~
+$$
+\mathsf{te} \thinspace 0 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem teichmuller_zero_of_wittLift :
+    te 0 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WittDecomposition"]
+    m1["Injectivity"]
+    m2["TeichmullerNorm"]
+    m3["FrobeniusNorm"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[TeichmullerLift.WittDecomposition](WittDecomposition.lean) · [TeichmullerLift.Injectivity](Injectivity.lean) · [TeichmullerLift.TeichmullerNorm](TeichmullerNorm.lean) · [TeichmullerLift.FrobeniusNorm](FrobeniusNorm.lean)
 
 ## Files here
 
@@ -71,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FontaineTheta | 3 | [TeichmullerLift/LinearIndependence](LinearIndependence.lean) → [FontaineTheta/Frobenius](../FontaineTheta/Frobenius.lean) |
 | FrobeniusFixedField | 2 | [TeichmullerLift/Main](Main.lean) → [FrobeniusFixedField/Main](../FrobeniusFixedField/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

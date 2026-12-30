@@ -16,17 +16,55 @@ One exit from this directory is [Dual](Dual.lean), imported by [LinearMethod/Ass
 
 [LocalComponents/Dual](Dual.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Dual.lean](Dual.lean#L100) at line 100
+## Statement of `whittakerModel_subset_of_iso₃`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.MemK2.kDual_holds : ArtinGalois.AutomorphicHeckeAnalysis.MemK2.SupercuspidalUnitaryConjugateDual := by
-~~~
+In this directory, [LocalComponents.Isomorphism](Isomorphism.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Reduction.lean](Reduction.lean#L8) at line 8
+- $\lbrace \sigma \thinspace \tau : \mathbf{N1} . \mathsf{Irr} \thinspace x \thinspace n \rbrace$
 
-~~~lean
-theorem head_of_key2 (hD : SupercuspidalUnitaryConjugateDual) (hL : FiniteSupercuspidalList) : ArtinGalois.ConditionalImplications.MembershipOfSchurOrthogonality :=
-~~~
+- $( h : \sigma . \mathsf{Iso} \thinspace \tau )$
+
+- $( \psi : \mathsf{AddChar} \thinspace x . K \thinspace \mathsf{Circle} )$
+
+Here $\mathbf{N1}$ denotes `LocalCorrespondence`.
+
+The conclusion is
+
+$$
+\sigma . \mathsf{Wh} \thinspace \psi \subseteq \tau . \mathsf{Wh} \thinspace \psi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem whittakerModel_subset_of_iso₃
+    {σ τ : LocalCorrespondence.Irr x n}
+    (h : σ.Iso τ)
+    (ψ : AddChar x.K Circle) :
+    σ.Wh ψ ⊆ τ.Wh ψ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Equivalence"]
+    m1["Isomorphism"]
+    m2["CommonComponent"]
+    m3["CentralCharacter"]
+    m4["EpsilonValue"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[FamilyCount.Equivalence](../FamilyCount/Equivalence.lean) · [LocalComponents.Isomorphism](Isomorphism.lean) · [LocalComponents.CommonComponent](CommonComponent.lean) · [ThetaComponents.CentralCharacter](../../AutomorphicForms/ThetaComponents/CentralCharacter.lean) · [EpsilonFactors.EpsilonValue](../../../SolubleLayers/AutomorphicForms/EpsilonFactors/EpsilonValue.lean)
 
 ## Files here
 
@@ -62,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 6 | [LocalComponents/Tempered](Tempered.lean) → [EpsilonFactors/TemperedComponents](../../../SolubleLayers/AutomorphicForms/EpsilonFactors/TemperedComponents.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

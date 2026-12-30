@@ -16,17 +16,44 @@ One exit from this directory is [Grids](Grids.lean), imported by [Fibres/Polytop
 
 [Walls/Grids](Grids.lean) → [Polytope/Majorant](../Polytope/Majorant.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Grids.lean](Grids.lean#L27) at line 27
+## Statement of `nonneg`
 
-~~~lean
-theorem eventually_areWalls : ∀ᶠ o in atTop, ∀ {k} {Z : Positions T.P k × ℝ → ℝ}, IsBase o (fun x : _ × ℝ => (moved k (T.place · |>.1) x.1).det) Prod.snd Z →
-~~~
+In this directory, [Walls.LargeDegree](LargeDegree.lean#L24) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L65) at line 65
+The conclusion is
 
-~~~lean
-theorem isWall_abs {C s : ℝ} {u} (h : Summit.Cover.IsSized (fun p => (T.place p).1.det) (C * exp (-s)) C u) (pos : 0 < C) (A : T.counted.Atlas) :
-~~~
+$$
+\mathsf{IsBroad} \thinspace X \thinspace f \thinspace s \thinspace i \thinspace K \thinspace L \thinspace W \to 0 \le W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nonneg :
+    IsBroad X f s i K L W → 0 ≤ W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Polarisations"]
+    m1["LargeDegree"]
+    m2["TameSheaves"]
+    m3["Main"]
+    m4["Grids"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Walls.Polarisations](Polarisations.lean) · [Walls.LargeDegree](LargeDegree.lean) · [FarTests.TameSheaves](../FarTests/TameSheaves.lean) · [Polytope.Main](../Polytope/Main.lean) · [Walls.Grids](Grids.lean)
 
 ## Files here
 
@@ -67,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NearSheaf | 2 | [Walls/Main](Main.lean) → [Frame/PolytopeVolumeRatio](../../NearSheaf/Frame/PolytopeVolumeRatio.lean) |
 | Boundary | 1 | [Walls/Defs](Defs.lean) → [Factors/DivisorScales](../../Boundary/Factors/DivisorScales.lean) |
 | Polytope | 1 | [Walls/Grids](Grids.lean) → [Polytope/Majorant](../Polytope/Majorant.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

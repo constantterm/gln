@@ -16,17 +16,51 @@ One exit from this directory is [ProductXi](ProductXi.lean), imported by [Potent
 
 [StepDataExistence/ProductXi](ProductXi.lean) → [PointData/StepExistence](../../RankInduction/PotentialDiagonalizability/PointData/StepExistence.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ProductXi.lean](ProductXi.lean#L154) at line 154
+## Statement of `W_inv`
 
-~~~lean
-theorem prod_componentXiElement_associated_one_tmul_xi (B : Base p) {ϖ : OE E} (hE : IsSplittingCoefficientField B E ϖ) :
-~~~
+In this directory, [StepDataExistence.SpecialFibreDVR](SpecialFibreDVR.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SpecialFibreClosed.lean](SpecialFibreClosed.lean#L39) at line 39
+- $\lbrace w : \mathsf{Ainf} \thinspace p \rbrace$
 
-~~~lean
-theorem mem_specialFibre_of_adic_approx {z : Fl p} (h : ∀ D : ℕ, ∃ s ∈ BreuilKisinImageInTilt W u, u ^ D ∣ z - s) : z ∈ BreuilKisinImageInTilt W u := by
-~~~
+- $( \mathsf{hw} : w \in W )$
+
+- $( \mathsf{hu} : \mathsf{IsUnit} \thinspace w )$
+
+The conclusion is
+
+$$
+\exists w^{\prime} \in W , w \cdot w^{\prime} = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem W_inv
+    {w : Ainf p}
+    (hw : w ∈ W)
+    (hu : IsUnit w) :
+    ∃ w' ∈ W, w * w' = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["SpecialFibreDVR"]
+    m2["SpecialFibreClosed"]
+    m3["Defs"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[BreuilKisinModules.Main](../../../../Functoriality/SmallRank/PadicHodgeTheory/BreuilKisinModules/Main.lean) · [StepDataExistence.SpecialFibreDVR](SpecialFibreDVR.lean) · [StepDataExistence.SpecialFibreClosed](SpecialFibreClosed.lean) · [StepDataExistence.Defs](Defs.lean)
 
 ## Files here
 
@@ -62,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | StepDataBaseChange | 3 | [StepDataExistence/ProductXi](ProductXi.lean) → [StepDataBaseChange/EmbeddingsSameComponent](../StepDataBaseChange/EmbeddingsSameComponent.lean) |
 | RankInduction | 2 | [StepDataExistence/ProductXi](ProductXi.lean) → [PointData/StepExistence](../../RankInduction/PotentialDiagonalizability/PointData/StepExistence.lean) |
 | AllFields | 1 | [StepDataExistence/ProductXi](ProductXi.lean) → [LocalPath/Norm](../../../AllFields/EveryField/Automorphy/LocalPath/Norm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

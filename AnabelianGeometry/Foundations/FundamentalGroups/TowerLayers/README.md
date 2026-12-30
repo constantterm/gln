@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [FundamentalGroup
 
 [TowerLayers/Main](Main.lean) → [GenericTower/Eigenvalues](../GenericTower/Eigenvalues.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `valuation_eq_one_iff_mem_inv_mem`
 
-~~~lean
-theorem twLayer : LayerTowerEqTower := proLTower_layer_of_up_of_down proLTower_going_up proLTower_going_down
-~~~
+In this directory, [TowerLayers.ValuationTransport](ValuationTransport.lean#L6) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CanonicalGeneratorConjugation.lean](CanonicalGeneratorConjugation.lean#L12) at line 12
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem twCanConj : CanonicalGeneratorConj := by
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $( W : \mathbf{N1} \thinspace K )$
+
+- $( x : K )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+W . \mathsf{valuation} \thinspace x = 1 \leftrightarrow x \ne 0 \land x \in W \land x^{-1} \in W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_eq_one_iff_mem_inv_mem
+    {K : Type}
+    [Field K]
+    (W : ValuationSubring K)
+    (x : K) :
+    W.valuation x = 1 ↔ x ≠ 0 ∧ x ∈ W ∧ x⁻¹ ∈ W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ValuationTransport"]
+    m1["CanonicalGenerator<br/>Conjugation"]
+    m2["PowerCongruence"]
+    m3["UnramifiedBaseChange"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[TowerLayers.ValuationTransport](ValuationTransport.lean) · [TowerLayers.CanonicalGeneratorConjugation](CanonicalGeneratorConjugation.lean) · [TowerLayers.PowerCongruence](PowerCongruence.lean) · [TowerLayers.UnramifiedBaseChange](UnramifiedBaseChange.lean)
 
 ## Files here
 
@@ -74,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MarkedGroups | 2 | [TowerLayers/CanonicalGeneratorConjugation](CanonicalGeneratorConjugation.lean) → [MarkedGroups/Main](../MarkedGroups/Main.lean) |
 | UnramifiedTransfer | 2 | [TowerLayers/Main](Main.lean) → [UnramifiedTransfer/CommonOpenKernel](../UnramifiedTransfer/CommonOpenKernel.lean) |
 | Assembly | 1 | [TowerLayers/Main](Main.lean) → [FiniteClasses/BackAndForth](../../Assembly/FiniteClasses/BackAndForth.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Digits/Cells](Digits/Cells.lean), imported by [
 
 [Digits/Cells](Digits/Cells.lean) → [Symbols/Main](../Laminations/Symbols/Main.lean) → … 4 modules … → [Results/Beyond](../../../Results/Beyond.lean) → [Results/All](../../../Results/All.lean)
 
-From [Digits/Cells.lean](Digits/Cells.lean#L86) at line 86
+## Statement of `pull_mul`
 
-~~~lean
-theorem finiteEntropy {Ω : Type} [MeasurableSpace Ω] (𝒞 : Colours Ω) (Γ : Type) [Group Γ] [MulAction Γ Ω] [𝒞.Invariant Γ] [IsAdelic Γ Ω]
-~~~
+In this directory, [Labels.RankRings](RankRings.lean#L140) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L10) at line 10
+- $( \gamma \thinspace \delta : \Gamma )$
 
-~~~lean
-theorem exists_stateLabel {p : ℕ} [Fact p.Prime] (F : Fld p) [IsGaussian F.L] (k : Type) [Field k] [Algebra (ZMod p) k] [Algebra.IsAlgebraic (ZMod p) k]
-~~~
+- $( x : \mathsf{Random} \thinspace \mu \thinspace l \thinspace \nu )$
+
+The conclusion is
+
+$$
+\mathsf{pull} \thinspace ( \gamma \cdot \delta ) \thinspace x = \mathsf{pull} \thinspace \delta \thinspace ( \mathsf{pull} \thinspace \gamma \thinspace x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pull_mul
+    (γ δ : Γ)
+    (x : Random μ l ν) :
+    pull (γ * δ) x = pull δ (pull γ x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RankRings"]
+    m1["Statement"]
+    m2["GeneralPosition"]
+    m3["RandomOperators"]
+    m4["RescaledCopies"]
+    m0 --> m1
+    m0 --> m2
+    m1 --> m3
+    m2 --> m4
+```
+
+[Labels.RankRings](RankRings.lean) · [Labels.Statement](Statement.lean) · [Symbols.GeneralPosition](Symbols/GeneralPosition.lean) · [Symbols.RandomOperators](../Laminations/Symbols/RandomOperators.lean) · [States.RescaledCopies](States/RescaledCopies.lean)
 
 ## Subdirectories
 
@@ -72,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Automorphic | 2 | [Labels/Defs](Defs.lean) → [Automorphic/Defs](../Automorphic/Defs.lean) |
 | ArthurParameters | 1 | [Labels/Defs](Defs.lean) → [Arithmetic/AdelicCoordinates](../../ArthurParameters/Arithmetic/AdelicCoordinates.lean) |
 | HodgeSign | 1 | [Digits/ApproximateEigenvalues](Digits/ApproximateEigenvalues.lean) → [HodgeSign/AdelicAction](../HodgeSign/AdelicAction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

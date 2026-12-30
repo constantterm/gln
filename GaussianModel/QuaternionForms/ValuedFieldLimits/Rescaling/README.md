@@ -16,17 +16,49 @@ One exit from this directory is [Theorems](Theorems.lean), imported by [Cover/Va
 
 [Rescaling/Theorems](Theorems.lean) → [ValuationExtension/Hensel](../../Cover/ValuationExtension/Hensel.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L211) at line 211
+## Statement of `le_v_iff`
 
-~~~lean
-theorem Ultra.exists_scales [GaussianFoundations.Unbounded (U : Filter ι)] {φ : ∀ i, A i →ₒ B i} (h : ∀ i, Scales c (φ i)) :
-~~~
+In this directory, [Rescaling.Main](Main.lean#L64) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L8) at line 8
+- $( h : \mathsf{Scales} \thinspace c \thinspace \varphi )$
 
-~~~lean
-structure Scales (c : ℝ) (φ : E →ₒ F) : Prop where
-~~~
+The conclusion is
+
+$$
+s \le v \thinspace ( \varphi \thinspace a ) \leftrightarrow ( s / c : \mathbb{R} ) \le v \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_v_iff
+    (h : Scales c φ) :
+    s ≤ v (φ a) ↔ (s / c : ℝ) ≤ v a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Rescaling.Main"]
+    m2["Ultraproduct.Main"]
+    m3["Theorems"]
+    m4["UltraproductLimit"]
+    m5["Equations"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Rescaling.Defs](Defs.lean) · [Rescaling.Main](Main.lean) · [Ultraproduct.Main](../Ultraproduct/Main.lean) · [Rescaling.Theorems](Theorems.lean) · [Points.UltraproductLimit](../../../AllRanks/Weight/Points/UltraproductLimit.lean) · [ThickDiagonal.Equations](../../../FormsAsCovers/ShtukaSquare/ThickDiagonal/Equations.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Arakelov | 1 | [Rescaling/Main](Main.lean) → [InfinitePlaces/StabiliserSymmetry](../../../Arakelov/InfinitePlaces/StabiliserSymmetry.lean) |
 | Completion | 1 | [Rescaling/Theorems](Theorems.lean) → [Completion/Main](../Completion/Main.lean) |
 | Cover | 1 | [Rescaling/Theorems](Theorems.lean) → [ValuationExtension/Hensel](../../Cover/ValuationExtension/Hensel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [ProcyclicSubgroups](ProcyclicSubgroups.lean), i
 
 [CuspGroups/ProcyclicSubgroups](ProcyclicSubgroups.lean) → [VertexGroupPresentation/FiniteQuotientsDensity](../../NodalTheorem/VertexGroupPresentation/FiniteQuotientsDensity.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ProcyclicSubgroups.lean](ProcyclicSubgroups.lean#L137) at line 137
+## Statement of `grp_self`
 
-~~~lean
-theorem padicMulHom_cont (k : ℤ_[p]) : Continuous (padicMulHom p k) :=
-~~~
+In this directory, [CuspGroups.ProcyclicSubgroups](ProcyclicSubgroups.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Malnormality.lean](Malnormality.lean#L201) at line 201
+- $( x : F )$
 
-~~~lean
-theorem cusp_main_of (hDBL : ExistsSurfaceDouble p) : CuspProperties p := by
-~~~
+The conclusion is
+
+$$
+x \in \mathsf{Cyc} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem grp_self
+    (x : F) :
+    x ∈ Cyc x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MaximalExistence"]
+    m1["ProcyclicSubgroups"]
+    m2["OpenStabiliser"]
+    m3["PadicPowers"]
+    m4["Heis"]
+    m5["SectionRetraction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ProcyclicSubgroups.MaximalExistence](../../ClosedSurfaceWeights/OrthogonalProcyclicFiniteness/ProcyclicSubgroups/MaximalExistence.lean) · [CuspGroups.ProcyclicSubgroups](ProcyclicSubgroups.lean) · [UniformWeights.OpenStabiliser](../../ClosedSurfaceWeights/UniformWeights/OpenStabiliser.lean) · [UniformWeights.PadicPowers](../../ClosedSurfaceWeights/UniformWeights/PadicPowers.lean) · [CuspGroups.Heis](Heis.lean) · [CuspGroups.SectionRetraction](SectionRetraction.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenusZeroAndOpenSubgroups | 6 | [CuspGroups/Heis](Heis.lean) → [CuspFormNondegeneracy/HeisenbergMaps](../../GenusZeroAndOpenSubgroups/CuspFormNondegeneracy/HeisenbergMaps.lean) |
 | TowersAndLogarithmicForms | 5 | [CuspGroups/Malnormality](Malnormality.lean) → [CuspsOfOpenSubgroups/MarkingAndOrbits](../../TowersAndLogarithmicForms/CuspsOfOpenSubgroups/MarkingAndOrbits.lean) |
 | Main.lean | 4 | [CuspGroups/CuspConjugators](CuspConjugators.lean) → [PuncturedSurfaceWeights/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

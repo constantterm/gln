@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [ConstantFieldExtension/Main](Main.lean) → [FunctionFields/ConstantFieldExtension](../ConstantFieldExtension.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L113) at line 113
+## Statement of `ex_big`
 
-~~~lean
-theorem ex_ext : ExtensionStatement k F := by
-~~~
+In this directory, [ConstantFieldExtension.Main](Main.lean#L86) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DivisorExtension.lean](DivisorExtension.lean#L106) at line 106
+- $( h \iota : \mathsf{IsConstExt} \thinspace k \thinspace k^{\prime} \thinspace \iota )$
 
-~~~lean
-theorem image_formsWithDivisorGe_subset_constExt (hι : IsConstExt k k' ι) (D : Dv k F) : ι '' WW D ⊆ WW (ex_up hι D) := by
-~~~
+- $( D : \mathsf{Dv} \thinspace k \thinspace F )$
+
+The conclusion is
+
+$$
+\exists E : \mathsf{Dv} \thinspace k \thinspace F , D \le E \land 2 \cdot ( \mathsf{gen} \thinspace k^{\prime} \thinspace F^{\prime} : \mathbb{Z} ) - 1 \le \mathsf{deg} \thinspace E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex_big
+    (hι : IsConstExt k k' ι)
+    (D : Dv k F) :
+    ∃ E : Dv k F, D ≤ E ∧ 2 * (gen k' F' : ℤ) - 1 ≤ deg E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SpanIntersection"]
+    m1["Main"]
+    m2["ConstantFieldExtension"]
+    m3["SemilinearGenus"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ConstantFieldExtension.SpanIntersection](SpanIntersection.lean) · [ConstantFieldExtension.Main](Main.lean) · [FunctionFields.ConstantFieldExtension](../ConstantFieldExtension.lean) · [FieldIsomorphism.SemilinearGenus](../../CurveGroupIsomorphisms/FieldIsomorphism/SemilinearGenus.lean)
 
 ## Files here
 
@@ -57,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConstantFieldExtension.lean | 1 | [ConstantFieldExtension/Main](Main.lean) → [FunctionFields/ConstantFieldExtension](../ConstantFieldExtension.lean) |
 | CurveGroupIsomorphisms | 1 | [ConstantFieldExtension/Main](Main.lean) → [FieldIsomorphism/SemilinearGenus](../../CurveGroupIsomorphisms/FieldIsomorphism/SemilinearGenus.lean) |
 | Foundations | 1 | [ConstantFieldExtension/DivisorExtension](DivisorExtension.lean) → [PicardTorsionCharZero/ConstantExtensionInjective](../../../Foundations/Curves/Curves/PicardTorsionCharZero/ConstantExtensionInjective.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [ConjugationOnKernel](ConjugationOnKernel.lean),
 
 [CuspidalInertia/ConjugationOnKernel](ConjugationOnKernel.lean) → [SurfaceGroups/Part02](../SurfaceGroups/Part02.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConjugationOnKernel.lean](ConjugationOnKernel.lean#L148) at line 148
+## Statement of `cyc_le_cyc_iff_mem`
 
-~~~lean
-theorem key_exists_kernelConj_mul_inv_eq_conj (hCU : HyperbolicSurfaceCuspLemma) [Pf P'] (h : 2 < 2 * g + n) (J : Subgroup B') (β : P ≃* P') (hN : IsNormalisedCuspidalIso A A' β) (hE : IntertwinesKernel…
-~~~
+In this directory, [CuspidalInertia.OpenStabilizerOfCusps](OpenStabilizerOfCusps.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FilledGroup.lean](FilledGroup.lean#L80) at line 80
+- $\lbrace a \thinspace b : F \rbrace$
 
-~~~lean
-theorem addedCuspUniqueness_of : LF → HypothesisPassesToNextLevel → HyperbolicSurfaceCuspLemma → FilledCuspFiltrationLemma → FilteredGroupLemma2 → AddedCuspUniqueness := by
-~~~
+The conclusion is
+
+$$
+\mathsf{Cyc} \thinspace a \le \mathsf{Cyc} \thinspace b \leftrightarrow a \in \mathsf{Cyc} \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cyc_le_cyc_iff_mem
+    {a b : F} :
+    Cyc a ≤ Cyc b ↔ a ∈ Cyc b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FunctionFields"]
+    m1["OpenStabilizerOfCusps"]
+    m2["PadicContinuity"]
+    m3["FibreProduct"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Statements.FunctionFields](../Statements/FunctionFields.lean) · [CuspidalInertia.OpenStabilizerOfCusps](OpenStabilizerOfCusps.lean) · [Measures.PadicContinuity](../../MeasureValuedCocycles/Measures/PadicContinuity.lean) · [Extensions.FibreProduct](../Extensions/FibreProduct.lean)
 
 ## Files here
 
@@ -66,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 4 | [CuspidalInertia/FilledGroup](FilledGroup.lean) → [Assembly/UniquenessReduction](../Assembly/UniquenessReduction.lean) |
 | Curves | 4 | [CuspidalInertia/ConjugationOnKernel](ConjugationOnKernel.lean) → [Curves/Part01](../Curves/Part01.lean) |
 | LemmasTwo | 4 | [CuspidalInertia/ConjugationOnKernel](ConjugationOnKernel.lean) → [SectionOne/Part12](../../LemmasTwo/SectionOne/Part12.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [Theorem](Theorem.lean), imported by [Automorphi
 
 [Complements/Theorem](Theorem.lean) → [Newforms/Main](../../../../../Results/Clauses/AutomorphicForms/Newforms/Main.lean) → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Theorem.lean](Theorem.lean#L35) at line 35
+## Statement of `scene_L`
 
-~~~lean
-theorem final₂' : (∀ (F : Type) [Field F] [NumberField F], Good F) → Result ∧ AllFieldsComplements := fun g => theorem_and_complements_of_transfers (transfers_iff.2 g)
-~~~
+In this directory, [Complements.Basic](Basic.lean#L68) gives the following theorem. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L23) at line 23
+The conclusion is
 
-~~~lean
-structure UnconditionalComplements : Prop where
-~~~
+$$
+( W . \mathsf{scene} \thinspace t ) . L = W . L
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem scene_L :
+    (W.scene t).L = W.L
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FieldClass"]
+    m1["Basic"]
+    m2["Footing"]
+    m3["Theorem"]
+    m4["ModelExistence"]
+    m5["Transfers"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Complements.FieldClass](FieldClass.lean) · [Complements.Basic](Basic.lean) · [Parts.Footing](../../Parts/Footing.lean) · [Representations.Theorem](../Representations/Theorem.lean) · [Complements.ModelExistence](ModelExistence.lean) · [Complements.Transfers](Transfers.lean)
 
 ## Files here
 
@@ -66,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Parameters | 4 | [Complements/Basic](Basic.lean) → [Parameters/Reciprocity](../Parameters/Reciprocity.lean) |
 | Varieties | 4 | [Complements/Transfers](Transfers.lean) → [Varieties/EllipticCurves](../Varieties/EllipticCurves.lean) |
 | WeilGroup | 4 | [Complements/Basic](Basic.lean) → [WeilGroup/StatementComparison](../WeilGroup/StatementComparison.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

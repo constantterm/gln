@@ -16,17 +16,63 @@ One exit from this directory is [TriangularLifts](TriangularLifts.lean), importe
 
 [WildPlaces/TriangularLifts](TriangularLifts.lean) → [LiftingRing/LocalLifts](../LocalLifts.lean) → … 17 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TriangularLifts.lean](TriangularLifts.lean#L74) at line 74
+## Statement of `mul_top`
 
-~~~lean
-theorem exists_wild [ResFin p A] [IsLocalRing R] [IsArtinianRing R] [IsLocalRing R'] {b : Base F} {S} {f : 𝒴 n b S →+* R'} {t : Fin n → R} {κ : F.Prime → El n R}
-~~~
+In this directory, [WildPlaces.TriangularLifts](TriangularLifts.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalCohomologyVanishing.lean](LocalCohomologyVanishing.lean#L114) at line 114
+- $( \mathsf{inj} : \mathsf{Injective} \thinspace w )$
 
-~~~lean
-theorem van [Module R N] [IsScalarTower A R N] : Van A N χ := by
-~~~
+- $\lbrace m \rbrace$
+
+- $\lbrace x \thinspace y : \mathsf{Matrix} \thinspace \iota \thinspace \iota \thinspace R \rbrace$
+
+- $( a : \forall i \thinspace k , w \thinspace k \lt w \thinspace i \to x \thinspace i \thinspace k = 0 )$
+
+- $( b : \forall i \thinspace k , w \thinspace k \lt w \thinspace i + m \to y \thinspace i \thinspace k = 0 )$
+
+- $\lbrace i \thinspace k \rbrace$
+
+- $( \mathsf{le} : w \thinspace k \le w \thinspace i + m )$
+
+The conclusion is
+
+$$
+( x \cdot y ) \thinspace i \thinspace k = x \thinspace i \thinspace i \cdot y \thinspace i \thinspace k \land ( y \cdot x ) \thinspace i \thinspace k = y \thinspace i \thinspace k \cdot x \thinspace k \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mul_top
+    (inj : Injective w)
+    {m}
+    {x y : Matrix ι ι R}
+    (a : ∀ i k, w k < w i → x i k = 0)
+    (b : ∀ i k, w k < w i + m → y i k = 0)
+    {i k}
+    (le : w k ≤ w i + m) :
+    (x * y) i k = x i i * y i k ∧ (y * x) i k = y i k * x k k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalCohomologyVanishing"]
+    m1["TriangularLifts"]
+    m2["LocalLifts"]
+    m3["TorusMap"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[WildPlaces.LocalCohomologyVanishing](LocalCohomologyVanishing.lean) · [WildPlaces.TriangularLifts](TriangularLifts.lean) · [LiftingRing.LocalLifts](../LocalLifts.lean) · [LiftingRing.TorusMap](../TorusMap.lean)
 
 ## Files here
 
@@ -53,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LocalLifts.lean | 1 | [WildPlaces/TriangularLifts](TriangularLifts.lean) → [LiftingRing/LocalLifts](../LocalLifts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

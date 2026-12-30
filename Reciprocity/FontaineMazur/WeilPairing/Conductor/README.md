@@ -16,17 +16,49 @@ One exit from this directory is [DedekindExplicitFormula](DedekindExplicitFormul
 
 [Conductor/DedekindExplicitFormula](DedekindExplicitFormula.lean) → [Zeros/GaloisPairingConductor](../../Zeros/GaloisPairingConductor.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DedekindExplicitFormula.lean](DedekindExplicitFormula.lean#L157) at line 157
+## Statement of `exists_bothWays_eq_zero`
 
-~~~lean
-theorem le_fieldPairing {K M : ℝ} (hD : IsTest D) (h0 : 0 ≤ D) (hK : 1 ≤ K) (hM : D 0 ≤ M) (h : ∀ v, D 0 - D v ≤ M * (K * |v|)) :
-~~~
+In this directory, [Conductor.DedekindExplicitFormula](DedekindExplicitFormula.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ContinuousSpectrum.lean](ContinuousSpectrum.lean#L110) at line 110
+- $( \mathsf{hD} : \mathsf{IsTest} \thinspace D )$
 
-~~~lean
-theorem exists_density (hB : IsTestLinear B) {K : ℝ} (le : ∀ D, IsTest D → (∀ v, |D v| ≤ wide v) → B D ≤ K) :
-~~~
+The conclusion is
+
+$$
+\exists N , \forall k \ge N , \mathsf{bothWays} \thinspace D \thinspace k = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_bothWays_eq_zero
+    (hD : IsTest D) :
+    ∃ N, ∀ k ≥ N, bothWays D k = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NoContinuousSpectrum"]
+    m1["DedekindExplicitFormula"]
+    m2["ExplicitFormula"]
+    m3["GaloisPairingConductor"]
+    m4["Main"]
+    m5["ExplicitFormulaMeasure"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Conductor.NoContinuousSpectrum](NoContinuousSpectrum.lean) · [Conductor.DedekindExplicitFormula](DedekindExplicitFormula.lean) · [WeilPairing.ExplicitFormula](../ExplicitFormula.lean) · [Zeros.GaloisPairingConductor](../../Zeros/GaloisPairingConductor.lean) · [Spectrum.Main](../../Zeros/Spectrum/Main.lean) · [WeilGroups.ExplicitFormulaMeasure](../../Local/WeilGroups/ExplicitFormulaMeasure.lean)
 
 ## Files here
 
@@ -56,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Zeros | 3 | [Conductor/DedekindExplicitFormula](DedekindExplicitFormula.lean) → [Zeros/GaloisPairingConductor](../../Zeros/GaloisPairingConductor.lean) |
 | Local | 1 | [Conductor/DedekindExplicitFormula](DedekindExplicitFormula.lean) → [WeilGroups/ExplicitFormulaMeasure](../../Local/WeilGroups/ExplicitFormulaMeasure.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,60 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/GoodRed
 
 [KummerPlaceSeparation/Main](Main.lean) → [GoodReduction/KummerFromHurwitz](../../Assembly/GoodReduction/KummerFromHurwitz.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `valuation_lt_one_iff_eq_zero_or_inv_notMem₁₂`
 
-~~~lean
-theorem kummer_reduction_separates_places_of_restricts (hRU : Api_RedUnit5G.{0}) (hPl : KummerReductionRestricts) : KummerReductionSeparatesPlaces := by
-~~~
+In this directory, [KummerPlaceSeparation.UnitEigenvalue](UnitEigenvalue.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RootIntegral.lean](RootIntegral.lean#L36) at line 36
+- $\lbrace L : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem mem_of_pow_eq_algebraMap_of_comap_eq {F F' : Type} [Field F] [Field F'] [Algebra F F'] (A : ValuationSubring F)
-~~~
+- $[ \mathsf{Field} \thinspace L ]$
+
+- $( Q : \mathbf{N1} \thinspace L )$
+
+- $( x : L )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+Q . \mathsf{valuation} \thinspace x \lt 1 \leftrightarrow x = 0 \lor x^{-1} \notin Q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_lt_one_iff_eq_zero_or_inv_notMem₁₂
+    {L : Type}
+    [Field L]
+    (Q : ValuationSubring L)
+    (x : L) :
+    Q.valuation x < 1 ↔ x = 0 ∨ x⁻¹ ∉ Q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FunctionFieldStatement"]
+    m1["UnitEigenvalue"]
+    m2["ValuationRingsAbove"]
+    m3["UniqueRingPreserved"]
+    m4["DiscreteDenominators"]
+    m5["ComplementaryFactor"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[MainTheorem.FunctionFieldStatement](../../FinitenessOfRationalPoints/MainTheorem/FunctionFieldStatement.lean) · [KummerPlaceSeparation.UnitEigenvalue](UnitEigenvalue.lean) · [Tower.ValuationRingsAbove](../../CurvesGoodReduction/Tower/ValuationRingsAbove.lean) · [KummerPlaceSeparation.UniqueRingPreserved](UniqueRingPreserved.lean) · [KummerPlaceSeparation.DiscreteDenominators](DiscreteDenominators.lean) · [KummerPlaceSeparation.ComplementaryFactor](ComplementaryFactor.lean)
 
 ## Files here
 
@@ -72,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [KummerPlaceSeparation/Main](Main.lean) → [GoodReduction/KummerFromHurwitz](../../Assembly/GoodReduction/KummerFromHurwitz.lean) |
 | KummerGenus | 1 | [KummerPlaceSeparation/RootIntegral](RootIntegral.lean) → [KummerGenus/RootsFixedLemmas](../KummerGenus/RootsFixedLemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

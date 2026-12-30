@@ -16,17 +16,60 @@ One exit from this directory is [Section](Section.lean), imported by [NodalCurve
 
 [SectionConsequences/Section](Section.lean) → [VertexCurves/MarkedSystems](../../NodalCurves/VertexCurves/MarkedSystems.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Section.lean](Section.lean#L68) at line 68
+## Statement of `act_mem_iff_of_mem_cocycleCongruenceInertia`
 
-~~~lean
-theorem twistedActionsComparison_of_inertiaProjectiveProP (hP : InertiaProjectiveProP p) : SecAuxiliaryStatement p := by
-~~~
+In this directory, [SectionConsequences.Independence](Independence.lean#L134) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SpecialLiftConsequence.lean](SpecialLiftConsequence.lean#L11) at line 11
+- $( V : \mathsf{Subgroup} \thinspace F )$
 
-~~~lean
-theorem u0h_of (hL : LiftingStatement p) : UnderNoStableClassCyclotomicH2 p := by
-~~~
+- $( \sigma : \mathsf{H0} )$
+
+- $( h \sigma : ( \sigma : \mathbf{N1} \thinspace p ) \in \mathbf{N2} \thinspace p \thinspace \rho \thinspace k \thinspace \mathsf{hcoc} \thinspace V )$
+
+- $( u : F )$
+
+Here $\mathbf{N1}$ denotes `padicInertiaSubgroup`, $\mathbf{N2}$ denotes `cocycleCongruenceInertia`.
+
+The conclusion is
+
+$$
+\rho^{\prime} \thinspace \sigma \thinspace u \in V \leftrightarrow u \in V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem act_mem_iff_of_mem_cocycleCongruenceInertia
+    (V : Subgroup F)
+    (σ : H0)
+    (hσ : (σ : padicInertiaSubgroup p) ∈ cocycleCongruenceInertia p ρ k hcoc V)
+    (u : F) :
+    ρ' σ u ∈ V ↔ u ∈ V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SectionStatements"]
+    m1["Independence"]
+    m2["CuspConjugators"]
+    m3["ClosedCase"]
+    m4["ProjectivityFrom<br/>CohomologyVanishing"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[InertiaProjectivity.SectionStatements](../SectionStatements.lean) · [SectionConsequences.Independence](Independence.lean) · [CuspGroups.CuspConjugators](../../PuncturedSurfaceWeights/CuspGroups/CuspConjugators.lean) · [SectionConsequences.ClosedCase](ClosedCase.lean) · [InertiaProjectivity.ProjectivityFromCohomologyVanishing](../ProjectivityFromCohomologyVanishing.lean) · [GenusZeroExtensions.Main](../GenusZeroExtensions/Main.lean)
 
 ## Files here
 
@@ -61,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProPTrees | 2 | [SectionConsequences/Section](Section.lean) → [VertexGroups/Basic](../../ProPTrees/VertexGroups/Basic.lean) |
 | AtEveryPrime | 1 | [SectionConsequences/SpecialLiftConsequence](SpecialLiftConsequence.lean) → [SectionConsequences/SpecialLiftConsequence](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/InertiaProjectivity/SectionConsequences/SpecialLiftConsequence.lean) |
 | CompleteCurvesLocal | 1 | [SectionConsequences/Independence](Independence.lean) → [RatioField/SectionIndependence](../../CompleteCurvesLocal/RatioField/SectionIndependence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

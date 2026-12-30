@@ -16,17 +16,51 @@ One exit from this directory is [UniformizerRatio](UniformizerRatio.lean), impor
 
 [OperatorExistence/UniformizerRatio](UniformizerRatio.lean) → [HeckeOperators/Existence](../../Families/HeckeOperators/Existence.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UniformizerRatio.lean](UniformizerRatio.lean#L135) at line 135
+## Statement of `mem_tameLocalLevelSubgroup`
 
-~~~lean
-lemma unif_ratio {w : RamanujanSelberg.Pl D.K} {π π' : w.adicCompletion D.K} (h : IsUnif π) (h' : IsUnif π') :
-~~~
+In this directory, [OperatorExistence.RestrictToPlaces](RestrictToPlaces.lean#L131) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RamifiedPlaces.lean](RamifiedPlaces.lean#L15) at line 15
+$$
+\lbrace u : \mathsf{FiniteAdelicGL}_{11} \thinspace D \rbrace
+$$
 
-~~~lean
-theorem heckeAlgebraOperatorsExistAllBases_holds : HeckeAlgebraOperatorsExistAllBases := fun _ => heckeAlgebraOperatorsExist_holds
-~~~
+Here $\mathbf{N1}$ denotes `TameLocalLevelSubgroup`, $\mathbf{N2}$ denotes `LocalLevelProductSet`.
+
+The conclusion is
+
+$$
+u \in \mathbf{N1} \thinspace D \leftrightarrow u \in \mathbf{N2} \thinspace D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_tameLocalLevelSubgroup
+    {u : FiniteAdelicGL₁₁ D} :
+    u ∈ TameLocalLevelSubgroup D ↔ u ∈ LocalLevelProductSet D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClosedForms"]
+    m1["RestrictToPlaces"]
+    m2["SupportRepresentatives"]
+    m3["AuxiliaryFamily"]
+    m4["OrdinaryParameter"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[CochainOperators.ClosedForms](../../Statements/CochainOperators/ClosedForms.lean) · [OperatorExistence.RestrictToPlaces](RestrictToPlaces.lean) · [OperatorExistence.SupportRepresentatives](SupportRepresentatives.lean) · [Parts.AuxiliaryFamily](../../Parts/AuxiliaryFamily.lean) · [OrdinaryPart.OrdinaryParameter](../../Families/OrdinaryPart/OrdinaryParameter.lean)
 
 ## Files here
 
@@ -64,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DisjointSupport | 3 | [OperatorExistence/ConvolutionOperator](ConvolutionOperator.lean) → [DisjointSupport/Expansion](../DisjointSupport/Expansion.lean) |
 | AuxiliaryOperators | 2 | [OperatorExistence/ConvolutionOperator](ConvolutionOperator.lean) → [AuxiliaryOperators/UnitPartResidue](../AuxiliaryOperators/UnitPartResidue.lean) |
 | BlockIdempotents | 2 | [OperatorExistence/RamifiedPlaces](RamifiedPlaces.lean) → [BlockIdempotents/QuasiIdempotentOperator](../BlockIdempotents/QuasiIdempotentOperator.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

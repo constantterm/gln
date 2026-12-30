@@ -16,17 +16,58 @@ One exit from this directory is [InverseProduct](InverseProduct.lean), imported 
 
 [GaussSums/InverseProduct](InverseProduct.lean) → [Purity/MainTheorems](../../GaloisRepresentations/Purity/MainTheorems.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InverseProduct.lean](InverseProduct.lean#L58) at line 58
+## Statement of `mul_le_mul_iff_left_of_ne_zero`
 
-~~~lean
-theorem gaussSumInverseCharacterProduct_holds : GaussSumInverseCharacterProduct := by
-~~~
+In this directory, [GaussSums.UniformizerPowers](UniformizerPowers.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L42) at line 42
+- $\lbrace \Gamma : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem gaussSumProductFormula_holds : GaussSumProductFormula := by
-~~~
+- $[ \mathbf{N1} \thinspace \Gamma ]$
+
+- $\lbrace c \thinspace a \thinspace b : \Gamma \rbrace$
+
+- $( \mathsf{hc} : c \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `LinearOrderedCommGroupWithZero`.
+
+The conclusion is
+
+$$
+c \cdot a \le c \cdot b \leftrightarrow a \le b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mul_le_mul_iff_left_of_ne_zero
+    {Γ : Type}
+    [LinearOrderedCommGroupWithZero Γ]
+    {c a b : Γ}
+    (hc : c ≠ 0) :
+    c * a ≤ c * b ↔ a ≤ b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CongruenceSubgroups"]
+    m1["UniformizerPowers"]
+    m2["ValuationRingQuotients"]
+    m3["Subgroup"]
+    m4["RingModuloDivisor"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[GaussSums.CongruenceSubgroups](CongruenceSubgroups.lean) · [GaussSums.UniformizerPowers](UniformizerPowers.lean) · [GaussSums.ValuationRingQuotients](ValuationRingQuotients.lean) · [IdeleRayGroup.Subgroup](../../ClassFieldTheory/IdeleRayGroup/Subgroup.lean) · [GaussSums.RingModuloDivisor](RingModuloDivisor.lean)
 
 ## Files here
 
@@ -84,5 +125,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PoissonSummation | 3 | [GaussSums/FiniteRing](FiniteRing.lean) → [PoissonSummation/TwoSides](../PoissonSummation/TwoSides.lean) |
 | ArtinInduction | 2 | [GaussSums/ExtensionOfLocal](ExtensionOfLocal.lean) → [ArtinInduction/Main](../ArtinInduction/Main.lean) |
 | Assembly | 2 | [GaussSums/OfResidueNorm](OfResidueNorm.lean) → [FunctionalEquation/Part04](../../Assembly/FunctionalEquation/Part04.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

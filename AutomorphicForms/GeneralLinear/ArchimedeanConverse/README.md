@@ -16,17 +16,49 @@ One exit from this directory is [EulerFactorisation](EulerFactorisation.lean), i
 
 [ArchimedeanConverse/EulerFactorisation](EulerFactorisation.lean) → [GlobalZetaIntegrals/CrudeBound](../Proofs/ArchimedeanConverse/GlobalZetaIntegrals/CrudeBound.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [EulerFactorisation.lean](EulerFactorisation.lean#L11) at line 11
+## Statement of `weight_eq_zero_or_one`
 
-~~~lean
-def RankinSelbergEulerFactorisation : Prop := ∀ (k : Type) [Field k] [NumberField k] [AdeleTopologyProperties k] (n : ℕ) (S : Finset (Pl k)) (H : G k n → ℂ) (E : Pl k → ℂ) (L : ℂ), Measurable H → IsInva…
-~~~
+In a related module on the import path, [GammaFactors.ProductFormula](../Proofs/ArchimedeanConverse/GammaFactors/ProductFormula.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FactorisableVectors.lean](FactorisableVectors.lean#L12) at line 12
+- $( i : \mathbb{Z} )$
 
-~~~lean
-def cvR (W κ : GL (Fin n) ℝ → ℂ) (g : GL (Fin n) ℝ) : ℂ := GeneralLinearIntegral volume fun x => W (g * x) * κ x
-~~~
+The conclusion is
+
+$$
+( \mathsf{wt} \thinspace \mathbb{R} \thinspace i : \mathbb{C} ) = 0 \lor ( \mathsf{wt} \thinspace \mathbb{R} \thinspace i : \mathbb{C} ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem weight_eq_zero_or_one
+    (i : ℤ) :
+    (wt ℝ i : ℂ) = 0 ∨ (wt ℝ i : ℂ) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RealQuadraticExtension"]
+    m1["ProductFormula"]
+    m2["WeakProductsAndTheta"]
+    m3["RealGammaFactors"]
+    m4["ProjectionFormula"]
+    m5["RationalSquares"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[ArchimedeanConverse.RealQuadraticExtension](RealQuadraticExtension.lean) · [GammaFactors.ProductFormula](../Proofs/ArchimedeanConverse/GammaFactors/ProductFormula.lean) · [ArchimedeanConverse.WeakProductsAndTheta](WeakProductsAndTheta.lean) · [ArchimedeanParameters.RealGammaFactors](../ArchimedeanParameters/RealGammaFactors.lean) · [ArchimedeanConverse.ProjectionFormula](ProjectionFormula.lean) · [Approximation.RationalSquares](../Proofs/ArchimedeanConverse/Approximation/RationalSquares.lean)
 
 ## Files here
 
@@ -91,5 +123,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SphericalZetaIntegral | 2 | [ArchimedeanConverse/FactorisableVectors](FactorisableVectors.lean) → [SphericalZetaIntegral/ZetaIntegral](../SphericalZetaIntegral/ZetaIntegral.lean) |
 | ArchimedeanParameters | 1 | [ArchimedeanConverse/ReducedGammaFactors](ReducedGammaFactors.lean) → [ArchimedeanParameters/RankOne](../ArchimedeanParameters/RankOne.lean) |
 | ComplexPlaces | 1 | [ArchimedeanConverse/WeakProductsAndTheta](WeakProductsAndTheta.lean) → [ComplexPlaces/InfinitesimalCharacters](../ComplexPlaces/InfinitesimalCharacters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

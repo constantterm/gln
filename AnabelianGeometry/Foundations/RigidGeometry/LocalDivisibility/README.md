@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [RigidGeometry/Di
 
 [LocalDivisibility/Main](Main.lean) → [DiscPoints/Main](../DiscPoints/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L23) at line 23
+## Statement of `mem_goodSubalgebra`
 
-~~~lean
-theorem disc_parameter_division_holds : DiscParameterDivision := by
-~~~
+In this directory, [LocalDivisibility.SimpleRoots](SimpleRoots.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OneDisc.lean](OneDisc.lean#L19) at line 19
+- $\lbrace h : A \rbrace$
 
-~~~lean
-theorem span_parameter_division_of (h : DiscParameterDivision) : SpanParameterDivision := by
-~~~
+The conclusion is
+
+$$
+h \in \mathsf{GoodSubalgebra} \thinspace \mathsf{ev} \thinspace T \leftrightarrow \mathsf{Gd} \thinspace \mathsf{ev} \thinspace T \thinspace h
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_goodSubalgebra
+    {h : A} :
+    h ∈ GoodSubalgebra ev T ↔ Gd ev T h
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SimpleRoots"]
+    m1["FromGenerators"]
+    m2["CommonDenominators"]
+    m3["SeparableGenerators"]
+    m4["Main"]
+    m0 --> m1
+    m0 --> m2
+    m2 --> m3
+    m1 --> m4
+```
+
+[LocalDivisibility.SimpleRoots](SimpleRoots.lean) · [LocalDivisibility.FromGenerators](FromGenerators.lean) · [LocalDivisibility.CommonDenominators](CommonDenominators.lean) · [LocalDivisibility.SeparableGenerators](SeparableGenerators.lean) · [LocalDivisibility.Main](Main.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | DiscExpansion | 1 | [LocalDivisibility/OneDisc](OneDisc.lean) → [DiscExpansion/OneDiscOnePoint](../DiscExpansion/OneDiscOnePoint.lean) |
 | DiscPoints | 1 | [LocalDivisibility/Main](Main.lean) → [DiscPoints/Main](../DiscPoints/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

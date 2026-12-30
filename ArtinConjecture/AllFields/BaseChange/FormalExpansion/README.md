@@ -16,17 +16,48 @@ One exit from this directory is [Points](Points.lean), imported by [AllFields/Sp
 
 [FormalExpansion/Points](Points.lean) → [SphereSpectrum/Towers](../../SphereSpectrum/Towers.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Points.lean](Points.lean#L52) at line 52
+## Statement of `cont_le`
 
-~~~lean
-theorem mem_sheet_of_points {Th : Theory E O} (P : Th.ComplexesTheorems) (hS : S.Large) {x : Pt O (S.Tor (n + 1)) B} {𝔰 𝔱} (h𝔰 : S.IsSeedPt 𝔰)
-~~~
+In this directory, [FormalExpansion.RemainderVanishingKey](RemainderVanishingKey.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L228) at line 228
+- $\lbrace f : \mathsf{MvPowerSeries} \thinspace \sigma \thinspace D \rbrace$
 
-~~~lean
-theorem associated_of_points {Th : Theory E O} (P : Th.ComplexesTheorems) (hS : S.Large) {𝔰 𝔱 : Ideal (S.𝔸 O (n + 1))} (h𝔰 : S.IsSeedPt 𝔰)
-~~~
+- $\lbrace J \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{cont} \thinspace f \le J \leftrightarrow \forall d , \mathsf{coeff} \thinspace d \thinspace f \in J
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cont_le
+    {f : MvPowerSeries σ D}
+    {J} :
+    cont f ≤ J ↔ ∀ d, coeff d f ∈ J
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FlatRegularElements"]
+    m1["RemainderVanishingKey"]
+    m2["WeierstrassRemainder"]
+    m3["Coordinates"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[CohenMacaulay.FlatRegularElements](../../../SolubleLayers/Algebra/CohenMacaulay/FlatRegularElements.lean) · [FormalExpansion.RemainderVanishingKey](RemainderVanishingKey.lean) · [FormalExpansion.WeierstrassRemainder](WeierstrassRemainder.lean) · [FormalExpansion.Coordinates](Coordinates.lean)
 
 ## Files here
 
@@ -66,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryField | 4 | [FormalExpansion/Main](Main.lean) → [ModulusChange/PrimitiveModulus](../../EveryField/RankInduction/Purity/ModulusChange/PrimitiveModulus.lean) |
 | Artin | 3 | [FormalExpansion/Expansion](Expansion.lean) → [Artin/Norm](../Artin/Norm.lean) |
 | SphereSpectrum | 1 | [FormalExpansion/Points](Points.lean) → [SphereSpectrum/Towers](../../SphereSpectrum/Towers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

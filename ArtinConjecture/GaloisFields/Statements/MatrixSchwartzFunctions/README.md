@@ -16,11 +16,58 @@ One exit from this directory is [EquivariantMap](EquivariantMap.lean), imported 
 
 [MatrixSchwartzFunctions/EquivariantMap](EquivariantMap.lean) → [MatrixSchwartzFunctions/CongruenceBoxesRank](../../LocalFields/MatrixSchwartzFunctions/CongruenceBoxesRank.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EquivariantMap.lean](EquivariantMap.lean#L13) at line 13
+## Statement of `E_bot`
 
-~~~lean
-structure Gen (R : Type) [CommRing R] [Algebra ℂ R] (X : Type) [AddCommGroup X] [Module R X] (ψ : x.Kˣ →* Rˣ) : Prop where
-~~~
+In a related module on the import path, [MatrixSchwartzFunctions.CongruenceBoxesRank](../../LocalFields/MatrixSchwartzFunctions/CongruenceBoxesRank.lean#L67) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace r : \mathbb{N} \rbrace$
+
+- $\lbrace i : \mathsf{Fin} \thinspace n \rbrace$
+
+- $( \mathsf{hi} : r \le i . \mathsf{val} )$
+
+- $( j : \mathsf{Fin} \thinspace n )$
+
+The conclusion is
+
+$$
+E \thinspace x \thinspace n \thinspace r \thinspace i \thinspace j = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem E_bot
+    {r : ℕ}
+    {i : Fin n}
+    (hi : r ≤ i.val)
+    (j : Fin n) :
+    E x n r i j = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EquivariantMap"]
+    m1["CongruenceBoxesRank"]
+    m2["Statement"]
+    m3["GodementJacquet"]
+    m4["Completions"]
+    m5["ConductorMonotone"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m4 --> m1
+    m1 --> m5
+```
+
+[MatrixSchwartzFunctions.EquivariantMap](EquivariantMap.lean) · [MatrixSchwartzFunctions.CongruenceBoxesRank](../../LocalFields/MatrixSchwartzFunctions/CongruenceBoxesRank.lean) · [LocalLanglands.Statement](../../../../Reciprocity/RegularWeight/PadicGroups/LocalLanglands/Statement.lean) · [LocalZetaIntegrals.GodementJacquet](../LocalZetaIntegrals/GodementJacquet.lean) · [ArtinMap.Completions](../../../../Functoriality/SmallRank/ClassFieldTheory/ArtinMap/Completions.lean) · [CongruentFormsLowerBound.ConductorMonotone](../../AutomorphicForms/CongruentFormsLowerBound/ConductorMonotone.lean)
 
 ## Files here
 
@@ -46,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LocalFields | 1 | [MatrixSchwartzFunctions/EquivariantMap](EquivariantMap.lean) → [MatrixSchwartzFunctions/CongruenceBoxesRank](../../LocalFields/MatrixSchwartzFunctions/CongruenceBoxesRank.lean) |
 | LocalZetaIntegrals | 1 | [MatrixSchwartzFunctions/EquivariantMap](EquivariantMap.lean) → [LocalZetaIntegrals/GodementJacquet](../LocalZetaIntegrals/GodementJacquet.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

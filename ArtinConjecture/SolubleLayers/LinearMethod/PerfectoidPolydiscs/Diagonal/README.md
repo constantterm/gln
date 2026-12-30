@@ -16,17 +16,52 @@ One exit from this directory is [RadialPushforward](RadialPushforward.lean), imp
 
 [Diagonal/RadialPushforward](RadialPushforward.lean) → [PerfectoidPolydiscs/Diagonal](../Diagonal.lean) → … 22 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [RadialPushforward.lean](RadialPushforward.lean#L23) at line 23
+## Statement of `exists_core`
 
-~~~lean
-theorem IsEmbeddingClass.push [NeZero N] (hε : ∀ k, IsLocallyConstant (ε k)) (hϑ : IsLocallyConstant ϑ) {B} (h : IsEmbeddingClass Λ (fun k => ε k * ϑ) σ B) (u o) :
-~~~
+In this directory, [Diagonal.DiagonalEntry](DiagonalEntry.lean#L68) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExtensionAndSorting.lean](ExtensionAndSorting.lean#L93) at line 93
+- $\lbrace q \rbrace$
 
-~~~lean
-theorem continuous_sort (j) : Continuous fun ρ => sort σ o ρ j :=
-~~~
+- $( h : q \in \mathsf{tubes} \thinspace \Lambda \thinspace \sigma \thinspace 0 )$
+
+The conclusion is
+
+$$
+\exists u , \mathsf{AreUnits} \thinspace u \land \mathsf{core} \thinspace \Lambda \thinspace \sigma \thinspace u = q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_core
+    {q}
+    (h : q ∈ tubes Λ σ 0) :
+    ∃ u, AreUnits u ∧ core Λ σ u = q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExtensionAndSorting"]
+    m1["DiagonalEntry"]
+    m2["OpenMapping"]
+    m3["TriangularClasses"]
+    m4["SortedRadii"]
+    m5["EmbeddingClass"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Diagonal.ExtensionAndSorting](ExtensionAndSorting.lean) · [Diagonal.DiagonalEntry](DiagonalEntry.lean) · [Diagonal.OpenMapping](OpenMapping.lean) · [Diagonal.TriangularClasses](TriangularClasses.lean) · [Diagonal.SortedRadii](SortedRadii.lean) · [Diagonal.EmbeddingClass](EmbeddingClass.lean)
 
 ## Files here
 
@@ -67,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TriangularLocus.lean | 2 | [Diagonal/ExtensionAndSorting](ExtensionAndSorting.lean) → [PerfectoidPolydiscs/TriangularLocus](../TriangularLocus.lean) |
 | ContourIntegrals | 1 | [Diagonal/ExtensionAndSorting](ExtensionAndSorting.lean) → [ContourIntegrals/Flags](../ContourIntegrals/Flags.lean) |
 | Diagonal.lean | 1 | [Diagonal/RadialPushforward](RadialPushforward.lean) → [PerfectoidPolydiscs/Diagonal](../Diagonal.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

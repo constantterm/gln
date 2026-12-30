@@ -16,11 +16,49 @@ One exit from this directory is [FibreBound](FibreBound.lean), imported by [Patc
 
 [MinimalComplexRank/FibreBound](FibreBound.lean) → [ChartFiniteness/GroupRingModelRank](../../PatchedComplexes/ChartFiniteness/GroupRingModelRank.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FibreBound.lean](FibreBound.lean#L179) at line 179
+## Statement of `pi_kap`
 
-~~~lean
-theorem exists_through {G : ArtinAllFields.OperatorCalculus.Cx A} (actG : P → (G ⟶ G))
-~~~
+In a related module on the import path, [BlockPresentation.ExactFunctor](../BlockPresentation/ExactFunctor.lean#L187) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( t )$
+
+The conclusion is
+
+$$
+\mathsf{piLin} \thinspace \varphi \thinspace h \varphi \thinspace ( \mathsf{kapLin} \thinspace W \thinspace t ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pi_kap
+    (t) :
+    piLin φ hφ (kapLin W t) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BlockDefs"]
+    m1["ExactFunctor"]
+    m2["FibreBound"]
+    m3["GroupRingModelRank"]
+    m4["BlockFunctor"]
+    m5["FixedFieldDefs"]
+    m0 --> m1
+    m0 --> m2
+    m2 --> m3
+    m1 --> m4
+    m5 --> m0
+```
+
+[ChartFiniteness.BlockDefs](../../PatchedComplexes/ChartFiniteness/BlockDefs.lean) · [BlockPresentation.ExactFunctor](../BlockPresentation/ExactFunctor.lean) · [MinimalComplexRank.FibreBound](FibreBound.lean) · [ChartFiniteness.GroupRingModelRank](../../PatchedComplexes/ChartFiniteness/GroupRingModelRank.lean) · [BlockPresentation.BlockFunctor](../BlockPresentation/BlockFunctor.lean) · [PatchedComplexes.FixedFieldDefs](../../../AllFields/EveryField/PatchedComplexes/FixedFieldDefs.lean)
 
 ## Files here
 
@@ -45,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PatchedComplexes | 1 | [MinimalComplexRank/FibreBound](FibreBound.lean) → [ChartFiniteness/GroupRingModelRank](../../PatchedComplexes/ChartFiniteness/GroupRingModelRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

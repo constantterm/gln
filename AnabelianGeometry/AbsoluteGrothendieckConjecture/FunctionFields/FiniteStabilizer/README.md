@@ -16,17 +16,50 @@ One exit from this directory is [RootsOfUnitySurjection](RootsOfUnitySurjection.
 
 [FiniteStabilizer/RootsOfUnitySurjection](RootsOfUnitySurjection.lean) → [FunctionFields/FiniteStabilizer](../FiniteStabilizer.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RootsOfUnitySurjection.lean](RootsOfUnitySurjection.lean#L116) at line 116
+## Statement of `G_zero_iff`
 
-~~~lean
-theorem exists_stabilisesPlace_of_pow_eq_one {W : Place k E} {V : Place k F} (h : W.1.comap (algebraMap F E) = V.1) {t : F} (ht : IsUnif V t)
-~~~
+In this directory, [FiniteStabilizer.OrderInvariance](OrderInvariance.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FaithfulAction.lean](FaithfulAction.lean#L90) at line 90
+- $( V : \mathsf{Place} \thinspace k \thinspace F )$
 
-~~~lean
-theorem eq_one_of_hasValueAt_ratio_one {W : Place k E} {s : E} (hs : IsUnif W s) (σ : E ≃ₐ[F] E) (hσ : stabilisesPlace W σ)
-~~~
+- $( a : F )$
+
+Here $\mathbf{N1}$ denotes `vanishesToOrder`.
+
+The conclusion is
+
+$$
+\mathbf{N1}_{2} \thinspace V \thinspace 0 \thinspace a \leftrightarrow a \in V . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem G_zero_iff
+    (V : Place k F)
+    (a : F) :
+    vanishesToOrder₂ V 0 a ↔ a ∈ V.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OrderAtPlace"]
+    m1["OrderInvariance"]
+    m2["FaithfulAction"]
+    m3["Part03"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[FunctionFields.OrderAtPlace](../OrderAtPlace.lean) · [FiniteStabilizer.OrderInvariance](OrderInvariance.lean) · [FiniteStabilizer.FaithfulAction](FaithfulAction.lean) · [Section21.Part03](../../../ProPGrothendieckConjecture/Curves/LemmasTwenty/Section21/Part03.lean)
 
 ## Files here
 
@@ -56,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ProPGrothendieckConjecture | 2 | [FiniteStabilizer/OrderInvariance](OrderInvariance.lean) → [Section21/Part03](../../../ProPGrothendieckConjecture/Curves/LemmasTwenty/Section21/Part03.lean) |
 | FiniteStabilizer.lean | 1 | [FiniteStabilizer/RootsOfUnitySurjection](RootsOfUnitySurjection.lean) → [FunctionFields/FiniteStabilizer](../FiniteStabilizer.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

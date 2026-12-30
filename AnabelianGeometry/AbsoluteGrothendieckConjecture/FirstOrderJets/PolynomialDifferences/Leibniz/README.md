@@ -16,17 +16,61 @@ One exit from this directory is [Main](Main.lean), imported by [FirstOrderJets/P
 
 [Leibniz/Main](Main.lean) → [PolynomialDifferences/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `polyDifference_mono_of_frame`
 
-~~~lean
-theorem directional_leibniz_rule_of (hEXT : AuxiliaryIntermediateStatement p) (hALG : AlgebraicStep p) (hWT : WeightVectorIsEigenvector p) (hsenEquivariant : SenOperatorEquivariance p)
-~~~
+In this directory, [Leibniz.DegreeCriterion](DegreeCriterion.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OperatorStability.lean](OperatorStability.lean#L21) at line 21
+- $( \mathsf{hFr} : \mathsf{Frame} \thinspace p \thinspace \rho \thinspace V \thinspace H \thinspace x \thinspace w )$
 
-~~~lean
-theorem senOperator_stable_of_leibniz (hFr : Frame p ρ V H x w) (j : ℕ) (c : (Fin R →₀ ℕ) → V →₀ ℂ_[p])
-~~~
+- $\lbrace D \thinspace D^{\prime} : \mathsf{Set} \thinspace ( \mathbb{N} \times \mathbb{N} ) \rbrace$
+
+- $( h : D \subseteq D^{\prime} )$
+
+- $( f : F \to \mathbb{C} \mathbf{N1} [ p ] )$
+
+- $( \mathsf{hf} : f \in \mathbf{N2} \thinspace p \thinspace \rho \thinspace V \thinspace D )$
+
+Here $\mathbf{N1}$ denotes `_`, $\mathbf{N2}$ denotes `CuspQuotientBidegreeFunctionals`.
+
+The conclusion is
+
+$$
+f \in \mathbf{N2} \thinspace p \thinspace \rho \thinspace V \thinspace D^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem polyDifference_mono_of_frame
+    (hFr : Frame p ρ V H x w)
+    {D D' : Set (ℕ × ℕ)}
+    (h : D ⊆ D')
+    (f : F → ℂ_[p])
+    (hf : f ∈ CuspQuotientBidegreeFunctionals p ρ V D) :
+    f ∈ CuspQuotientBidegreeFunctionals p ρ V D'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Polynomial<br/>DifferenceStatements"]
+    m1["DegreeCriterion"]
+    m2["SupportCriterion"]
+    m3["CoefficientOperators"]
+    m4["OperatorStability"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FirstOrderJets.PolynomialDifferenceStatements](../../PolynomialDifferenceStatements.lean) · [Leibniz.DegreeCriterion](DegreeCriterion.lean) · [LeibnizRule.SupportCriterion](../../../SenOperatorOnFunctions/LeibnizRule/SupportCriterion.lean) · [LeibnizRule.CoefficientOperators](../../../SenOperatorOnFunctions/LeibnizRule/CoefficientOperators.lean) · [Leibniz.OperatorStability](OperatorStability.lean)
 
 ## Files here
 
@@ -56,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 2 | [Leibniz/Main](Main.lean) → [Leibniz/Main](../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/FirstOrderJets/PolynomialDifferences/Leibniz/Main.lean) |
 | Main.lean | 1 | [Leibniz/Main](Main.lean) → [PolynomialDifferences/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

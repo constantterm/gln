@@ -16,17 +16,49 @@ One exit from this directory is [InductionPoleOrders](InductionPoleOrders.lean),
 
 [SolubleTowers/InductionPoleOrders](InductionPoleOrders.lean) → [SolubleTowerLemmas/Part02](../Proofs/SolubleTowerLemmas/Part02.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [InductionPoleOrders.lean](InductionPoleOrders.lean#L11) at line 11
+## Statement of `card_fold`
 
-~~~lean
-def WeakInductionPoleOrderSum : Prop := ∀ (F E : Type) [Field F] [NumberField F] [TrivialFieldCondition F] [AdeleTopologyProperties F] [Field E] [NumberField E] [TrivialFieldCondition E] [AdeleTopologyP…
-~~~
+In a related module on the import path, [SelbergMembership.Products](../Proofs/SelbergMembership/Products.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IsobaricSums.lean](IsobaricSums.lean#L14) at line 14
+- $( l : \mathsf{List} \thinspace ( \mathsf{Multiset} \thinspace \mathbb{C} ) )$
 
-~~~lean
-def ShiftedIsobaricSumsCombine : Prop := ∀ (k : Type) [Field k] [NumberField k] (r : ℕ) (D : Fin r → RealIsobaricSum k) (x : Fin r → ℝ), ∃ Y : RealIsobaricSum k, (∀ v (a : Fin r → Multiset ℂ), (∀ j, (D …
-~~~
+The conclusion is
+
+$$
+( l . \mathsf{foldr} \thinspace \mathsf{ten} \thinspace \lbrace 1 \rbrace ) . \mathsf{card} = ( l . \mathsf{map} \thinspace \mathsf{Multiset} . \mathsf{card} ) . \mathsf{prod}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem card_fold
+    (l : List (Multiset ℂ)) :
+    (l.foldr ten {1}).card = (l.map Multiset.card).prod
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IsobaricSums"]
+    m1["Products"]
+    m2["PlacesEulerProducts"]
+    m3["Estimates"]
+    m4["RiemannHypothesisAscent"]
+    m5["DegreeOneLifts"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[SolubleTowers.IsobaricSums](IsobaricSums.lean) · [SelbergMembership.Products](../Proofs/SelbergMembership/Products.lean) · [CayleyRelation.PlacesEulerProducts](../CayleyRelation/PlacesEulerProducts.lean) · [JacquetShalikaBound.Estimates](../JacquetShalikaBound/Estimates.lean) · [ProductsFromTransfers.RiemannHypothesisAscent](../ProductsFromTransfers/RiemannHypothesisAscent.lean) · [SolubleTowers.DegreeOneLifts](DegreeOneLifts.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProductsFromTransfers | 1 | [SolubleTowers/DegreeOneLifts](DegreeOneLifts.lean) → [ProductsFromTransfers/SolubleExtensions](../ProductsFromTransfers/SolubleExtensions.lean) |
 | SphericalVectors | 1 | [SolubleTowers/SolubleInduction](SolubleInduction.lean) → [SphericalVectors/DegreeOneInductions](../SphericalVectors/DegreeOneInductions.lean) |
 | TraceMeans | 1 | [SolubleTowers/IsobaricSums](IsobaricSums.lean) → [TraceMeans/Statement](../TraceMeans/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

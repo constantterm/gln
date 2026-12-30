@@ -16,17 +16,45 @@ One exit from this directory is [Charts](Charts.lean), imported by [HeightLimitL
 
 [NumberFieldCharts/Charts](Charts.lean) → [ComplexReduction/Main](../ComplexReduction/Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Charts.lean](Charts.lean#L162) at line 162
+## Statement of `re_blk`
 
-~~~lean
-theorem chartLaws (L : Type) [Field L] [NumberField L] : ChartLaws L where
-~~~
+In this directory, [NumberFieldCharts.EmbeddingCoordinates](EmbeddingCoordinates.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Laws.lean](Laws.lean#L8) at line 8
+- $( m : \mathsf{Matrix} \thinspace ( B \thinspace L ) \thinspace ( B \thinspace L ) \thinspace \mathbb{Q} )$
 
-~~~lean
-theorem fieldLaws {A : Arith} {dg : Degree A} {C : ℝ} (F : FormLaws) (T : TauLaws dg) (H : HtLaws dg C)
-~~~
+The conclusion is
+
+$$
+\mathsf{re} \thinspace ( \mathsf{blk} \thinspace G \thinspace m ) = \mathsf{blk} \thinspace G \thinspace ( \mathsf{re} \thinspace m )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem re_blk
+    (m : Matrix (B L) (B L) ℚ) :
+    re (blk G m) = blk G (re m)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Laws"]
+    m1["EmbeddingCoordinates"]
+    m2["ScalarIndex"]
+    m3["ReductionOverField"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Heights.Laws](../Heights/Laws.lean) · [NumberFieldCharts.EmbeddingCoordinates](EmbeddingCoordinates.lean) · [NumberFieldCharts.ScalarIndex](ScalarIndex.lean) · [ConeSystems.ReductionOverField](../../ConeSystems/ReductionOverField.lean)
 
 ## Files here
 
@@ -62,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ComplexReduction | 2 | [NumberFieldCharts/Charts](Charts.lean) → [ComplexReduction/Main](../ComplexReduction/Main.lean) |
 | ConeSystems | 1 | [NumberFieldCharts/EmbeddingCoordinates](EmbeddingCoordinates.lean) → [ConeSystems/ReductionOverField](../../ConeSystems/ReductionOverField.lean) |
 | LimitCones | 1 | [NumberFieldCharts/Charts](Charts.lean) → [LimitCones/LimitLatticeStatements](../LimitCones/LimitLatticeStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

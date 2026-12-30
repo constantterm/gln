@@ -16,17 +16,54 @@ One exit from this directory is [PointsAndPlaces](PointsAndPlaces.lean), importe
 
 [UnramifiedCorrespondence/PointsAndPlaces](PointsAndPlaces.lean) → [CuspFormsGLn/HoweMean](../CuspFormsGLn/HoweMean.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PointsAndPlaces.lean](PointsAndPlaces.lean#L9) at line 9
+## Statement of `frobeniusTwist_frobeniusTwist`
 
-~~~lean
-def PointsAndPlaces : Prop := (∀ n, 1 ≤ n → (RationalChartPoints C S n).Finite ∧ ∀ z ∈ RationalChartPoints C S n, th C 1 z ∈ RationalChartPoints C S n ∧ (∀ i, z ∈ RationalChartPoints C S (n * i)) ∧ ∃! V…
-~~~
+In a related module on the import path, [MomentMethod.GoodPoints](../../TraceFormula/MomentMethod/GoodPoints.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ArtinHasseSeries.lean](ArtinHasseSeries.lean#L5) at line 5
+- $( a \thinspace b : \mathbb{N} )$
 
-~~~lean
-def IsArtinHasseSeries (p : ℕ) {R : Type} [CommRing R] (E : PowerSeries R) : Prop := PowerSeries.constantCoeff E = 1 ∧
-~~~
+- $( z : \mathbf{N1} \thinspace C )$
+
+Here $\mathbf{N1}$ denotes `ClosureCoordinateTuple`.
+
+The conclusion is
+
+$$
+\mathsf{th} \thinspace C \thinspace a \thinspace ( \mathsf{th} \thinspace C \thinspace b \thinspace z ) = \mathsf{th} \thinspace C \thinspace ( b + a ) \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem frobeniusTwist_frobeniusTwist
+    (a b : ℕ)
+    (z : ClosureCoordinateTuple C) :
+    th C a (th C b z) = th C (b + a) z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PointsAndPlaces"]
+    m1["GoodPoints"]
+    m2["CompactGroupWithDegree"]
+    m3["Correspondence"]
+    m4["HoweMean"]
+    m5["ArtinSchreier"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[UnramifiedCorrespondence.PointsAndPlaces](PointsAndPlaces.lean) · [MomentMethod.GoodPoints](../../TraceFormula/MomentMethod/GoodPoints.lean) · [UnitRoot.CompactGroupWithDegree](../UnitRoot/CompactGroupWithDegree.lean) · [FunctionFieldLanglands.Correspondence](../FunctionFieldLanglands/Correspondence.lean) · [CuspFormsGLn.HoweMean](../CuspFormsGLn/HoweMean.lean) · [BigMonodromy.ArtinSchreier](../../GaloisRepresentations/BigMonodromy/ArtinSchreier.lean)
 
 ## Files here
 
@@ -60,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BaseChange | 1 | [UnramifiedCorrespondence/ArtinHasseSeries](ArtinHasseSeries.lean) → [BaseChange/SumsInFreeVariables](../BaseChange/SumsInFreeVariables.lean) |
 | CuspFormsGLn | 1 | [UnramifiedCorrespondence/PointsAndPlaces](PointsAndPlaces.lean) → [CuspFormsGLn/HoweMean](../CuspFormsGLn/HoweMean.lean) |
 | GaloisRepresentations | 1 | [UnramifiedCorrespondence/PointsAndPlaces](PointsAndPlaces.lean) → [BigMonodromy/ArtinSchreier](../../GaloisRepresentations/BigMonodromy/ArtinSchreier.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

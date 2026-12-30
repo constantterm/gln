@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Implica
 
 [JacobianHomomorphisms/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `jacobianHomomorphismExistence_of_approximable`
 
-~~~lean
-theorem jacobianHomomorphismExistence_of_parts (hBase : PadicSections.V.CurveBasicProperties.{0}) (hHw : FunctionFieldRiemannHurwitz) (hGnB : GnB) (hMdE : MdE) (hJac : Jac)
-~~~
+In this directory, [JacobianHomomorphisms.Reduction](Reduction.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Correspondence.lean](Correspondence.lean#L37) at line 37
+- $( \mathsf{hA} : \mathsf{PadicSections} . G . \mathbf{N1} . \mathbf{N2} )$
 
-~~~lean
-theorem cR1_of (hBase : PadicSections.V.CurveBasicProperties.{0}) (hHw : FunctionFieldRiemannHurwitz) (hGnB : GnB) (hMdE : MdE) (hJac : Jac)
-~~~
+- $( \mathsf{hHm} : \mathbf{N3} . \mathbf{N4} )$
+
+Here $\mathbf{N1}$ denotes `TateBasisMatrixApproximation`, $\mathbf{N2}$ denotes `TateMatrixApproximable`, $\mathbf{N3}$ denotes `ZarhinThetaJacobians`, $\mathbf{N4}$ denotes `HomClosedUnderOperations`, $\mathbf{N5}$ denotes `JacobianHomomorphismExistence`.
+
+The conclusion is
+
+$$
+\mathbf{N5}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem jacobianHomomorphismExistence_of_approximable
+    (hA : PadicSections.G.TateBasisMatrixApproximation.TateMatrixApproximable)
+    (hHm : ZarhinThetaJacobians.HomClosedUnderOperations) :
+    JacobianHomomorphismExistence
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LadicCombination"]
+    m1["Reduction"]
+    m2["TateApproximation<br/>Statement"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[JacobianHomomorphisms.LadicCombination](LadicCombination.lean) · [JacobianHomomorphisms.Reduction](Reduction.lean) · [JacobianHomomorphisms.TateApproximationStatement](TateApproximationStatement.lean) · [JacobianHomomorphisms.Main](Main.lean)
 
 ## Files here
 
@@ -61,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [JacobianHomomorphisms/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

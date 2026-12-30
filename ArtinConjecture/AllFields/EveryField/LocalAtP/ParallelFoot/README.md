@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [EveryField/Paral
 
 [ParallelFoot/Main](Main.lean) → [ParallelLoci/ParallelBasePoints](../../ParallelLoci/ParallelBasePoints.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L153) at line 153
+## Statement of `mem_I`
 
-~~~lean
-theorem footed_Z (un : B.Under 𝔜) (le : b + 2 * D.b ≤ n) (m : c ∈ [b, n + 1 + b]) : HasUniversalFoot B 𝔜 a c (B.Z a n b) := by
-~~~
+In this directory, [ParallelFoot.Sum](Sum.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UniversalLift.lean](UniversalLift.lean#L71) at line 71
+- $\lbrace s \thinspace i \rbrace$
 
-~~~lean
-theorem summand_lifts (h : Based S) (le : c + k ≤ n) (q : 𝔞.IsPrime) (g : Good S 𝔞) (g' : Good S (𝔞.comap (sb O D n c k))) (fl : Cond.all O k {} S ≤ summand (lifts S 𝔞) c k) :
-~~~
+The conclusion is
+
+$$
+C . \mathsf{emb} \thinspace s \thinspace i \in C . I \leftrightarrow s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_I
+    {s i} :
+    C.emb s i ∈ C.I ↔ s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ParallelLoci.Sum"]
+    m1["ParallelFoot.Sum"]
+    m2["JetExtension"]
+    m3["Block"]
+    m4["Summands"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[ParallelLoci.Sum](../ParallelLoci/Sum.lean) · [ParallelFoot.Sum](Sum.lean) · [ParallelFoot.JetExtension](JetExtension.lean) · [ParallelFoot.Block](Block.lean) · [ParallelLoci.Summands](../ParallelLoci/Summands.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ParallelLoci | 1 | [ParallelFoot/Main](Main.lean) → [ParallelLoci/ParallelBasePoints](../../ParallelLoci/ParallelBasePoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

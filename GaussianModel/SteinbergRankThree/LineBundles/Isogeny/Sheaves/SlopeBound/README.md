@@ -16,17 +16,45 @@ One exit from this directory is [PrimitiveLine](PrimitiveLine.lean), imported by
 
 [SlopeBound/PrimitiveLine](PrimitiveLine.lean) → [Sheaves/SlopeBound](../SlopeBound.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [PrimitiveLine.lean](PrimitiveLine.lean#L38) at line 38
+## Statement of `ray_plus`
 
-~~~lean
-theorem dim_le_primitive (a : Algebraic V A) (b : Algebraic V B) (l : A ≤ B) (hw : w ⬝ᵥ s = -1) (hn : ∀ i, 0 < (V i).deg f s + n) (c : ℂ) {y : α → ℂ}
-~~~
+In this directory, [SlopeBound.LineMultipleSplitting](LineMultipleSplitting.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenericConditions.lean](GenericConditions.lean#L46) at line 46
+- $( t \thinspace u : \mathbb{C} )$
 
-~~~lean
-theorem exists_value [Complete K] {f s n} (p : ∀ i, 0 < (V i).deg f s + n) (c : Form ν) (y : α → Form ν) (U : α → Subsheaf K ν ι)
-~~~
+The conclusion is
+
+$$
+x + \mathsf{ray} \thinspace f \thinspace s \thinspace t + \mathsf{ray} \thinspace f \thinspace s \thinspace u = x + \mathsf{ray} \thinspace f \thinspace s \thinspace ( t + u )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ray_plus
+    (t u : ℂ) :
+    x + ray f s t + ray f s u = x + ray f s (t + u)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MultiplicationDivision"]
+    m1["LineMultipleSplitting"]
+    m2["DirectImage"]
+    m3["PrimitiveLine"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SlopeBound.MultiplicationDivision](MultiplicationDivision.lean) · [SlopeBound.LineMultipleSplitting](LineMultipleSplitting.lean) · [ThetaFunctions.DirectImage](../../ThetaFunctions/DirectImage.lean) · [SlopeBound.PrimitiveLine](PrimitiveLine.lean)
 
 ## Files here
 
@@ -58,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SlopeBound.lean | 1 | [SlopeBound/PrimitiveLine](PrimitiveLine.lean) → [Sheaves/SlopeBound](../SlopeBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

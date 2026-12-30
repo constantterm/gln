@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [WeightMultiplici
 
 [InertiaProjectivity/Main](Main.lean) → [Assembly/WeightZero](../WeightMultiplicities/Assembly/WeightZero.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `noStableClassCyclotomicH2_holds_atEveryPrime`
 
-~~~lean
-theorem noStableClassCyclotomicH2_holds_atEveryPrime : UnderNoStableClassCyclotomicH2AtEveryPrime p := SectionConsequences.u0h_of_atEveryPrime p (special_lift_exists p)
-~~~
+In this directory, [InertiaProjectivity.Main](Main.lean#L7) gives the following theorem. Section variables and instances remain in scope.
 
-From [SectionStatements.lean](SectionStatements.lean#L11) at line 11
+Here $\mathbf{N1}$ denotes `UnderNoStableClassCyclotomicH2AtEveryPrime`.
 
-~~~lean
-def UnderNoStableClassCyclotomicH2AtEveryPrime : Prop := ∀ (H0 : Subgroup (padicInertiaSubgroup p)) (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F]
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem noStableClassCyclotomicH2_holds_atEveryPrime :
+    UnderNoStableClassCyclotomicH2AtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SpecialLiftConsequence"]
+    m1["AtEveryPrime.AbsoluteGrothendieck<br/>Conjecture.InertiaProjectivity.Main"]
+    m2["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.InertiaProjectivity.Main"]
+    m3["WeightZero"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SectionConsequences.SpecialLiftConsequence](SectionConsequences/SpecialLiftConsequence.lean) · [InertiaProjectivity.Main](Main.lean) · [InertiaProjectivity.Main](../../../AbsoluteGrothendieckConjecture/InertiaProjectivity/Main.lean) · [Assembly.WeightZero](../WeightMultiplicities/Assembly/WeightZero.lean)
 
 ## Subdirectories
 
@@ -60,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | WeightMultiplicities | 1 | [InertiaProjectivity/Main](Main.lean) → [Assembly/WeightZero](../WeightMultiplicities/Assembly/WeightZero.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

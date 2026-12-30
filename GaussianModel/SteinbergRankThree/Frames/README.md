@@ -16,17 +16,47 @@ One exit from this directory is [ExactModel](ExactModel.lean), imported by [Stei
 
 [Frames/ExactModel](ExactModel.lean) → [Congruence/LaminationModel](../Congruence/LaminationModel.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ExactModel.lean](ExactModel.lean#L42) at line 42
+## Statement of `monomialExponent_inj`
 
-~~~lean
-theorem exists_model : ∃ 𝓜 : Model W σ, Nonempty (𝓜.ComesFrom N) := by
-~~~
+In this subtree, [Casimir.MonomialMatrices](Forms/Casimir/MonomialMatrices.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Lamination.lean](Lamination.lean#L26) at line 26
+- $\lbrace e \thinspace f : \mathsf{Mono} \thinspace d \rbrace$
 
-~~~lean
-theorem laminated : ∃ L : 𝓜.base.LaminationFrames j, L.S = S₀ := by
-~~~
+The conclusion is
+
+$$
+\mathsf{expo} \thinspace e = \mathsf{expo} \thinspace f \leftrightarrow e = f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem monomialExponent_inj
+    {e f : Mono d} :
+    expo e = expo f ↔ e = f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["MonomialMatrices"]
+    m2["Eigenvalues"]
+    m3["Polarisation"]
+    m4["TraceBound"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Casimir.Defs](Forms/Casimir/Defs.lean) · [Casimir.MonomialMatrices](Forms/Casimir/MonomialMatrices.lean) · [Casimir.Eigenvalues](Forms/Casimir/Eigenvalues.lean) · [Casimir.Polarisation](Forms/Casimir/Polarisation.lean) · [Casimir.TraceBound](Forms/Casimir/TraceBound.lean)
 
 ## Subdirectories
 
@@ -89,5 +119,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaussPoints | 5 | [Frames/Classes](Classes.lean) → [Place/Defs](../GaussPoints/Place/Defs.lean) |
 | Congruence | 4 | [Frames/ExactModel](ExactModel.lean) → [Congruence/LaminationModel](../Congruence/LaminationModel.lean) |
 | Picard | 4 | [FrameInclusion/LocalOperators](Forms/FrameInclusion/LocalOperators.lean) → [FullFrames/Rescaling](../Picard/WildClass/Trees/FullFrames/Rescaling.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

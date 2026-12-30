@@ -16,17 +16,52 @@ One exit from this directory is [Defs](Defs.lean), imported by [GaloisRepresenta
 
 [GaloisImage/Defs](Defs.lean) → [Patching/RamifiedCharacter](../../GaloisRepresentations/Patching/RamifiedCharacter.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L1884) at line 1884
+## Statement of `exP`
 
-~~~lean
-lemma complexConjugation_mem_gal_of_totallyReal {K : Fld} (hK : TR K) {c : G} (h : IsComplexConjugation₄ c) : c ∈ Gal K := by
-~~~
+In this directory, [GaloisImage.Defs](Defs.lean#L475) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L20) at line 20
+- $\lbrace P : \mathsf{Ideal} \thinspace \mathsf{Zb} \rbrace$
 
-~~~lean
-theorem setup_coh (hc : UnitarySimilitudeShimura.HasCoh) : TotallyRealModularity.Setup :=
-~~~
+- $( \mathsf{hP} : P . \mathsf{IsMaximal} )$
+
+The conclusion is
+
+$$
+\exists p : \mathbb{N} , p . \mathsf{Prime} \land ( p : \mathsf{Zb} ) \in P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exP
+    {P : Ideal Zb}
+    (hP : P.IsMaximal) :
+    ∃ p : ℕ, p.Prime ∧ (p : Zb) ∈ P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["Defs"]
+    m2["InertiaLifting"]
+    m3["SteinbergCondition"]
+    m4["Main"]
+    m5["AuxiliaryPlaces"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [GaloisImage.Defs](Defs.lean) · [CharactersWithLocalConditions.InertiaLifting](../../NumberFields/CharactersWithLocalConditions/InertiaLifting.lean) · [GaloisComparison.SteinbergCondition](../../Assembly/GaloisComparison/SteinbergCondition.lean) · [GaloisImage.Main](Main.lean) · [GaloisImage.AuxiliaryPlaces](AuxiliaryPlaces.lean)
 
 ## Files here
 
@@ -68,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LocalGlobalCompatibility | 11 | [GaloisImage/Defs](Defs.lean) → [LocalGlobalCompatibility/AuxiliaryField](../LocalGlobalCompatibility/AuxiliaryField.lean) |
 | Reciprocity | 9 | [GaloisImage/InertTraceZeroPlace](InertTraceZeroPlace.lean) → [Reciprocity/GaloisRepresentations](../../../../Reciprocity/RegularWeight/Assembly/Reciprocity/GaloisRepresentations.lean) |
 | AbelianVarieties | 5 | [GaloisImage/Defs](Defs.lean) → [AbelianSurfaces/GroupObjectPullback](../../AbelianVarieties/AbelianSurfaces/GroupObjectPullback.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [SeriesRepresentation](SeriesRepresentation.lean
 
 [EllipticFunctions/SeriesRepresentation](SeriesRepresentation.lean) → [ZetaOperator/Kernel](../Kernel.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SeriesRepresentation.lean](SeriesRepresentation.lean#L49) at line 49
+## Statement of `verschiebung_exists_shift_eq_prime_mul`
 
-~~~lean
-theorem IsParam.exists_unit (h : IsParam Q s Ω) {m : ℕ} {F : ℂ → ℂ} (hF : IsQuasi Q s m 0 F) (hF' : IsQuasi Q s m 0 F⁻¹) (h0 : F 0 = 1) :
-~~~
+In this directory, [EllipticFunctions.Cartier](Cartier.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TraceDuality.lean](TraceDuality.lean#L33) at line 33
+- $( h : b \in N )$
 
-~~~lean
-theorem exists_glue (e : ℕ → ℕ → (Q2 p → ℂ_[p]) →ₗ[ℂ_[p]] ℂ_[p]) (h : ℕ → ℂ_[p]⟦X⟧) (hh : ∀ n, SeriesBoundedBy (h n) C)
-~~~
+The conclusion is
+
+$$
+\exists a \in N , a \thinspace 0 = 0 \land \forall k , a \thinspace ( k + 1 ) = p \cdot b \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem verschiebung_exists_shift_eq_prime_mul
+    (h : b ∈ N) :
+    ∃ a ∈ N, a 0 = 0 ∧ ∀ k, a (k + 1) = p * b k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Logarithm"]
+    m1["Cartier"]
+    m2["EulerFormalGroup"]
+    m3["Descent"]
+    m4["Weil"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[HondaFormalModule.Logarithm](../../../PadicPeriods/HondaFormalModule/Logarithm.lean) · [EllipticFunctions.Cartier](Cartier.lean) · [EllipticFunctions.EulerFormalGroup](EulerFormalGroup.lean) · [EllipticFunctions.Descent](Descent.lean) · [HondaFormalModule.Weil](../../../PadicPeriods/HondaFormalModule/Weil.lean)
 
 ## Files here
 
@@ -89,5 +119,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Kernel | 3 | [EllipticFunctions/TraceDuality](TraceDuality.lean) → [Kernel/Value](../Kernel/Value.lean) |
 | EisensteinKronecker.lean | 2 | [EllipticFunctions/DworkCongruence](DworkCongruence.lean) → [ZetaOperator/EisensteinKronecker](../EisensteinKronecker.lean) |
 | Kernel.lean | 2 | [EllipticFunctions/SeriesRepresentation](SeriesRepresentation.lean) → [ZetaOperator/Kernel](../Kernel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

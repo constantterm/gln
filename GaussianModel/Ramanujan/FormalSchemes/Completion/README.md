@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [GaussianModel/Ra
 
 [Completion/Main](Main.lean) → [Ramanujan/MainTheorems](../../MainTheorems.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L84) at line 84
+## Statement of `exists_units`
 
-~~~lean
-theorem Variety.Covering.isCarrier_of_cut [IsAlgClosed k] (p : ℕ) [Fact p.Prime] [CharP k p] [Formal.IsLocallyFinite k p] [X.Projective] [IsDomain X.A]
-~~~
+In this directory, [Completion.Chart](Chart.lean#L68) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeakLefschetz.lean](WeakLefschetz.lean#L100) at line 100
+- $( c : s . \mathsf{IsChart} )$
 
-~~~lean
-theorem weakLefschetz_of_ample (smooth : X.RegularAlong ⊥) (hh : X.Ample h) {c : ℕ} {t : Fin c → X.Form} (deg : ∀ j, ∃ e > 0, (t j).deg = e • h)
-~~~
+- $( n : \mathbb{Z} )$
+
+The conclusion is
+
+$$
+\exists u \in \mathsf{piece} \thinspace w \thinspace ( \mathsf{opens} \thinspace I \thinspace s ) \thinspace n , \mathsf{IsUnit} \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_units
+    (c : s.IsChart)
+    (n : ℤ) :
+    ∃ u ∈ piece w (opens I s) n, IsUnit u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdicCompletion"]
+    m1["Chart"]
+    m2["AffineSections"]
+    m3["LaurentChart"]
+    m4["Space"]
+    m5["GermCharts"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Completion.AdicCompletion](AdicCompletion.lean) · [Completion.Chart](Chart.lean) · [Completion.AffineSections](AffineSections.lean) · [Smooth.LaurentChart](../../Variety/Smooth/LaurentChart.lean) · [Completion.Space](Space.lean) · [Algebraization.GermCharts](../../../ArthurParameters/ShtukaModuli/Algebraization/GermCharts.lean)
 
 ## Files here
 
@@ -65,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ArthurParameters | 3 | [Completion/Main](Main.lean) → [Lefschetz/Completion](../../../ArthurParameters/ShtukaModuli/Lefschetz/Completion.lean) |
 | MainTheorems.lean | 1 | [Completion/Main](Main.lean) → [Ramanujan/MainTheorems](../../MainTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

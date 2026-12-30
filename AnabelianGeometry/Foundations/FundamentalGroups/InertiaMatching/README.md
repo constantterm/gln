@@ -16,17 +16,69 @@ One exit from this directory is [Main](Main.lean), imported by [FundamentalGroup
 
 [InertiaMatching/Main](Main.lean) → [GeometricReconstruction/Main](../GeometricReconstruction/Main.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `layerTwoPlaceApproximation_one`
 
-~~~lean
-theorem placesMatchedByInertia_holds : PlacesMatchedByInertia :=
-~~~
+In this directory, [InertiaMatching.ApproximationReduction](ApproximationReduction.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TrivialResidueAction.lean](TrivialResidueAction.lean#L11) at line 11
+- $\lbrace F : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem stabilizerTrivialOnResidue_holds : StabilizerTrivialOnResidue :=
-~~~
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $( U : \mathbf{N1} \thinspace F )$
+
+- $\lbrace x : F \rbrace$
+
+- $( \mathsf{hx} : x \ne 0 )$
+
+- $( \mathsf{h1} : x \in U )$
+
+- $( \mathsf{h2} : x^{-1} \in U )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+U . \mathsf{valuation} \thinspace x = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem layerTwoPlaceApproximation_one
+    {F : Type}
+    [Field F]
+    (U : ValuationSubring F)
+    {x : F}
+    (hx : x ≠ 0)
+    (h1 : x ∈ U)
+    (h2 : x⁻¹ ∈ U) :
+    U.valuation x = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KummerReduction"]
+    m1["ApproximationReduction"]
+    m2["MinimalDivisor<br/>IsPoleDivisor"]
+    m3["Reduction"]
+    m4["RestrictionNontrivial"]
+    m5["Discrete<br/>ValuationOverring"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[InertiaMatching.KummerReduction](KummerReduction.lean) · [InertiaMatching.ApproximationReduction](ApproximationReduction.lean) · [ReductionOfPlaces.MinimalDivisorIsPoleDivisor](../../Curves/Curves/ReductionOfPlaces/MinimalDivisorIsPoleDivisor.lean) · [CharacteristicTwo.Reduction](../CharacteristicTwo/Reduction.lean) · [InertiaMatching.RestrictionNontrivial](RestrictionNontrivial.lean) · [InertiaMatching.DiscreteValuationOverring](DiscreteValuationOverring.lean)
 
 ## Files here
 
@@ -75,5 +127,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | KummerUnit | 4 | [InertiaMatching/KummerReduction](KummerReduction.lean) → [KummerUnit/OrderPrimeToL](../KummerUnit/OrderPrimeToL.lean) |
 | Curves | 1 | [InertiaMatching/KummerReduction](KummerReduction.lean) → [UnramifiedCharacters/InertiaMovesRoot](../../Curves/UnramifiedCharacters/InertiaMovesRoot.lean) |
 | GeometricReconstruction | 1 | [InertiaMatching/Main](Main.lean) → [GeometricReconstruction/Main](../GeometricReconstruction/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

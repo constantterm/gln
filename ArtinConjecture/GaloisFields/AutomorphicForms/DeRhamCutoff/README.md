@@ -16,17 +16,43 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [DeRhamCutoff/Main](Main.lean) → [Assembly/FixedPrimesPreliminaries](../../../SolubleLayers/LinearMethod/Assembly/FixedPrimesPreliminaries.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `of_mat`
 
-~~~lean
-theorem ArtinGalois.HarmonicFormComparison.smoothCutoffExists_holds : ArtinGalois.HarmonicFormComparison.SmoothCutoffExists := by
-~~~
+In this directory, [DeRhamCutoff.MatrixCutoff](MatrixCutoff.lean#L68) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CutoffSmoothness.lean](CutoffSmoothness.lean#L189) at line 189
+- $( M : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace \mathbb{C} )$
 
-~~~lean
-theorem chi_smooth (x : RamanujanSelberg.G D.K D.N) :
-~~~
+The conclusion is
+
+$$
+\mathsf{Matrix} . \mathsf{of} \thinspace ( M : \mathsf{Fin} \thinspace n \to \mathsf{Fin} \thinspace n \to \mathbb{C} ) = M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem of_mat
+    (M : Matrix (Fin n) (Fin n) ℂ) :
+    Matrix.of (M : Fin n → Fin n → ℂ) = M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MatrixCutoff"]
+    m1["MatrixSmoothness"]
+    m2["CutoffSmoothness"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[DeRhamCutoff.MatrixCutoff](MatrixCutoff.lean) · [DeRhamCutoff.MatrixSmoothness](MatrixSmoothness.lean) · [DeRhamCutoff.CutoffSmoothness](CutoffSmoothness.lean)
 
 ## Files here
 
@@ -58,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SignLemma | 1 | [DeRhamCutoff/Main](Main.lean) → [SignLemma/FromHypotheses](../SignLemma/FromHypotheses.lean) |
 | SolubleLayers | 1 | [DeRhamCutoff/Main](Main.lean) → [Assembly/FixedPrimesPreliminaries](../../../SolubleLayers/LinearMethod/Assembly/FixedPrimesPreliminaries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

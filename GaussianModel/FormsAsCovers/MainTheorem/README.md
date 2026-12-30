@@ -16,17 +16,47 @@ One exit from this directory is [MainTheorem/Main](MainTheorem/Main.lean), impor
 
 [MainTheorem/Main](MainTheorem/Main.lean) → [Clauses/MainTheorems](../../../Results/Clauses/MainTheorems.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [MainTheorem/Main.lean](MainTheorem/Main.lean#L16) at line 16
+## Statement of `mem_mix`
 
-~~~lean
-theorem every_form (known : Tempered.KnownAtInfinity) : Gaussian ∧ Rational :=
-~~~
+In this subtree, [ExactRegularisation.CornerRelations](Robustness/ExactRegularisation/CornerRelations.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MainTheorem/EigenformChoices.lean](MainTheorem/EigenformChoices.lean#L50) at line 50
+- $\lbrace v \rbrace$
 
-~~~lean
-theorem geometry_of (h : ∀ {G} {U : Universe G}, U.IsUncorrelated → ¬Persists fun 𝔭 => (∑ i, G.α 𝔭 i).re ^ 2) (rank : 3 ≤ m) (allowed : Allowed f) : Geometry f := by
-~~~
+The conclusion is
+
+$$
+v \in \mathsf{mix} \thinspace E \thinspace X \leftrightarrow \forall j , E \thinspace j \thinspace j \thinspace v \in X \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_mix
+    {v} :
+    v ∈ mix E X ↔ ∀ j, E j j v ∈ X j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AlmostIsomorphisms"]
+    m1["CornerRelations"]
+    m2["CyclicShifts"]
+    m3["Defs"]
+    m4["ComparableProducts"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ExactRegularisation.AlmostIsomorphisms](Robustness/ExactRegularisation/AlmostIsomorphisms.lean) · [ExactRegularisation.CornerRelations](Robustness/ExactRegularisation/CornerRelations.lean) · [ExactRegularisation.CyclicShifts](Robustness/ExactRegularisation/CyclicShifts.lean) · [Covers.Defs](Robustness/Covers/Defs.lean) · [ExactRegularisation.ComparableProducts](Robustness/ExactRegularisation/ComparableProducts.lean)
 
 ## Subdirectories
 
@@ -66,5 +96,3 @@ theorem geometry_of (h : ∀ {G} {U : Universe G}, U.IsUncorrelated → ¬Persis
 | --- | ---: | --- |
 | AutomorphicForms | 19 | [MainTheorem/Main](MainTheorem/Main.lean) → [GaussianField/Theorem](../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/GaussianField/Theorem.lean) |
 | Results | 1 | [MainTheorem/Main](MainTheorem/Main.lean) → [Clauses/MainTheorems](../../../Results/Clauses/MainTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

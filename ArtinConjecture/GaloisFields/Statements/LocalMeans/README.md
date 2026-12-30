@@ -16,17 +16,49 @@ One exit from this directory is [LocalValues](LocalValues.lean), imported by [Au
 
 [LocalMeans/LocalValues](LocalValues.lean) → [EpsilonFactors/UnitaryNorm](../../../SolubleLayers/AutomorphicForms/EpsilonFactors/UnitaryNorm.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalValues.lean](LocalValues.lean#L12) at line 12
+## Statement of `deg_mul`
 
-~~~lean
-def ParEx : Prop := ∀ (k : Fld) [NumberField k] [IsCMField k] (k' L K : Fld) [NumberField K] [NumberField L]
-~~~
+In a related module on the import path, [SupercuspidalPlaces.UnramifiedReducible](../../LFunctions/SupercuspidalPlaces/UnramifiedReducible.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UniquenessFixedParameters.lean](UniquenessFixedParameters.lean#L11) at line 11
+- $( w \thinspace w^{\prime} : x . W )$
 
-~~~lean
-def LamEx : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k] (G : Glob F k)
-~~~
+The conclusion is
+
+$$
+\mathsf{deg} \thinspace ( w \cdot w^{\prime} ) = \mathsf{deg} \thinspace w + \mathsf{deg} \thinspace w^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deg_mul
+    (w w' : x.W) :
+    deg (w * w') = deg w + deg w'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalValuesSupercuspidal"]
+    m1["UnramifiedReducible"]
+    m2["LocalValuesStrip"]
+    m3["LocalValuesWithConstant"]
+    m4["Main"]
+    m5["ConstantOnRamifiedPlaces"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[LocalMeans.LocalValuesSupercuspidal](LocalValuesSupercuspidal.lean) · [SupercuspidalPlaces.UnramifiedReducible](../../LFunctions/SupercuspidalPlaces/UnramifiedReducible.lean) · [LocalMeans.LocalValuesStrip](LocalValuesStrip.lean) · [LocalMeans.LocalValuesWithConstant](LocalValuesWithConstant.lean) · [LocalValues.Main](../../LFunctions/LocalValues/Main.lean) · [EpsilonFactors.ConstantOnRamifiedPlaces](../EpsilonFactors/ConstantOnRamifiedPlaces.lean)
 
 ## Files here
 
@@ -75,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 4 | [LocalMeans/EvaluationContinuityRank](EvaluationContinuityRank.lean) → [EpsilonFactors/Continuation](../../../SolubleLayers/AutomorphicForms/EpsilonFactors/Continuation.lean) |
 | TraceFormula | 4 | [LocalMeans/LocalIdentityProductLimit](LocalIdentityProductLimit.lean) → [LocalMeans/FactorisedContinuation](../../TraceFormula/LocalMeans/FactorisedContinuation.lean) |
 | EpsilonFactors | 3 | [LocalMeans/UniquenessFixedParameters](UniquenessFixedParameters.lean) → [EpsilonFactors/RamifiedPlacesGeneric](../EpsilonFactors/RamifiedPlacesGeneric.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

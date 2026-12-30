@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [SenOperatorTrace/Main](Main.lean) → [ClosedSurfaceWeights/Main](../Main.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `gt_haar_atEveryPrime`
 
-~~~lean
-theorem galois_senOperatorTraceEqOne_holds_atEveryPrime : GaloisSenOperatorTraceEqOneAtEveryPrime p := galois_senOperatorTraceEqOne_of_lefschetz_atEveryPrime p (AbsoluteGrothendieck.ProcyclicUniformWeig…
-~~~
+In this directory, [SenOperatorTrace.HaarDistribution](HaarDistribution.lean#L63) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Interpolation.lean](Interpolation.lean#L143) at line 143
+- $( \mathsf{hLef} : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem galois_senOperatorTraceEqOne_of_lefschetz_atEveryPrime (hLef : LefschetzTraceEqTwo p) : GaloisSenOperatorTraceEqOneAtEveryPrime p :=
-~~~
+Here $\mathbf{N1}$ denotes `LefschetzTraceEqTwo`, $\mathbf{N2}$ denotes `existsHaarDistributionAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gt_haar_atEveryPrime
+    (hLef : LefschetzTraceEqTwo p) :
+    existsHaarDistributionAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Closed<br/>SurfaceWeights.SenOperatorTrace.HaarDistribution"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>ClosedSurfaceWeights.SenOperatorTrace.HaarDistribution"]
+    m3["ConditionalTheorem"]
+    m4["Interpolation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SenOperatorTrace.Statements](Statements.lean) · [SenOperatorTrace.HaarDistribution](HaarDistribution.lean) · [SenOperatorTrace.HaarDistribution](../../../../AbsoluteGrothendieckConjecture/ClosedSurfaceWeights/SenOperatorTrace/HaarDistribution.lean) · [SenOperatorSurfaceGroup.ConditionalTheorem](../../SenOperatorSurfaceGroup/ConditionalTheorem.lean) · [SenOperatorTrace.Interpolation](Interpolation.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [SenOperatorTrace/Main](Main.lean) → [ClosedSurfaceWeights/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

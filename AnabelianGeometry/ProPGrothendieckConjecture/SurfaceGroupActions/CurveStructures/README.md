@@ -16,17 +16,49 @@ One exit from this directory is [CurveStructure](CurveStructure.lean), imported 
 
 [CurveStructures/CurveStructure](CurveStructure.lean) → [DecompositionGroups/Main](../../HyperbolicCurves/DecompositionGroups/Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CurveStructure.lean](CurveStructure.lean#L70) at line 70
+## Statement of `exists_fixedField_image_eq_apply`
 
-~~~lean
-theorem curveRestriction_T0 : T0 := fun p _ Y X M h q => by
-~~~
+In this directory, [CurveStructures.IdentityAndTwist](IdentityAndTwist.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L9) at line 9
+- $( z : \mathsf{fx} \thinspace ( \mathbf{N1} \thinspace K \thinspace \Omega ) \thinspace T . \mathsf{af} \thinspace N )$
 
-~~~lean
-theorem l_head : SurfaceActionLimitTower.GeometricIsomorphismCriterion ∧ SurfaceActionLimitTower.GeometricIsomorphismExamples := ⟨tl_of_t0_t1_t2 curveRestriction_T0 placeModelReduction_holds₂ (curveRest…
-~~~
+Here $\mathbf{N1}$ denotes `algebraicClosure`.
+
+The conclusion is
+
+$$
+\exists y : \mathsf{fx} \thinspace ( \mathbf{N1} \thinspace K \thinspace \Omega ) \thinspace T . \mathsf{af} \thinspace N , e \thinspace y = s \thinspace ( e \thinspace z )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_fixedField_image_eq_apply
+    (z : fx (algebraicClosure K Ω) T.af N) :
+    ∃ y : fx (algebraicClosure K Ω) T.af N, e y = s (e z)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BilinearCommutator"]
+    m1["IdentityAndTwist"]
+    m2["HyperellipticGenus"]
+    m3["TowerTheorems"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SurfaceGroups.BilinearCommutator](../RepresentationDeformations/SurfaceGroups/BilinearCommutator.lean) · [CurveStructures.IdentityAndTwist](IdentityAndTwist.lean) · [WeightCriterion.HyperellipticGenus](../WeightCriterion/HyperellipticGenus.lean) · [LimitTower.TowerTheorems](../LimitTower/TowerTheorems.lean) · [CurveStructures.Main](Main.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbsoluteGenusZero | 1 | [CurveStructures/Extension](Extension.lean) → [CoveringCorrespondences/CyclotomicTwistForms](../../AbsoluteGenusZero/CoveringCorrespondences/CyclotomicTwistForms.lean) |
 | Curves | 1 | [CurveStructures/CurveStructure](CurveStructure.lean) → [Part03/Part17](../../Curves/Part01/Part03/Part17.lean) |
 | LemmasTwo | 1 | [CurveStructures/Main](Main.lean) → [LocalAction/Statement](../../LemmasTwo/Part26/Part03/LocalAction/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

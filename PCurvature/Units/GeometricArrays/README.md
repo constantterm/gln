@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [PCurvature/Units
 
 [GeometricArrays/Main](Main.lean) → [Units/Main](../Main.lean) → [PCurvature/Main](../../Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L142) at line 142
+## Statement of `padic_mem_ratios`
 
-~~~lean
-theorem GeoOp.algHom_const {ρ : MvPolynomial J ℂ_[p] →ₐ[ℂ_[p]] Module.End ℂ_[p] (MvPolynomial ι ℂ_[p])} (h : ∀ ν, GeoOp fun _ : X => ρ (.X ν)) (f) :
-~~~
+In this directory, [GeometricArrays.FactorialsBinomials](FactorialsBinomials.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FactorialsBinomials.lean](FactorialsBinomials.lean#L62) at line 62
+- $( c : \mathbb{Z} \mathbf{N1} [ p ] )$
 
-~~~lean
-theorem Geo.natCast_pow (c : ℕ) (ha : Lin a) : Geo fun x => (c : ℂ_[p]) ^ a x := const_pow (natCast_mem _ c) ha
-~~~
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\mathsf{algebraMap} \thinspace \mathbb{Z} \mathbf{N1} [ p ] \thinspace \mathbb{C} \mathbf{N1} [ p ] \thinspace c \in \mathsf{ratios} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem padic_mem_ratios
+    (c : ℤ_[p]) :
+    algebraMap ℤ_[p] ℂ_[p] c ∈ ratios p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClosureProperties"]
+    m1["FactorialsBinomials"]
+    m2["UniversalOperator"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[GeometricArrays.ClosureProperties](ClosureProperties.lean) · [GeometricArrays.FactorialsBinomials](FactorialsBinomials.lean) · [Units.UniversalOperator](../UniversalOperator.lean) · [GeometricArrays.Main](Main.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 1 | [GeometricArrays/Main](Main.lean) → [Units/Main](../Main.lean) |
 | OperatorAction | 1 | [GeometricArrays/Main](Main.lean) → [OperatorAction/TaylorCorner](../OperatorAction/TaylorCorner.lean) |
 | ScalarEquation | 1 | [GeometricArrays/Main](Main.lean) → [ScalarEquation/UniversalFamily](../ScalarEquation/UniversalFamily.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [CompactInduction](CompactInduction.lean), impor
 
 [UnitaryUniqueness/CompactInduction](CompactInduction.lean) → [UnitaryLift/Main](../../AutomorphicForms/UnitaryLift/Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CompactInduction.lean](CompactInduction.lean#L792) at line 792
+## Statement of `vw_map_zero`
 
-~~~lean
-theorem tUniq' (hIwa : IwasawaPropertiesAll) : LocalUniquenessAll := by
-~~~
+In this directory, [UnitaryUniqueness.CompactInduction](CompactInduction.lean#L237) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IwahoriFactorisation.lean](IwahoriFactorisation.lean#L257) at line 257
+- $( w : \mathsf{Ov} \thinspace v )$
 
-~~~lean
-theorem unitaryRadical_eq_subgroupOf (μ : LocalCocharacter n v) : contractedUnipotentRadical μ = (semilocalUnipotentRadical (fun w => wtM μ w)).subgroupOf (UG (OddFormMatrix n (SemilocalCompletion v))) …
-~~~
+The conclusion is
+
+$$
+\mathsf{vw} \thinspace w \thinspace ( 0 : \mathsf{Fin} \thinspace n \to \mathsf{Fv} \thinspace E \thinspace w . 1 ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem vw_map_zero
+    (w : Ov v) :
+    vw w (0 : Fin n → Fv E w.1) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IwahoriFactorisation"]
+    m1["CompactInduction"]
+    m2["UnitaryUniqueness.Main"]
+    m3["Statements02"]
+    m4["UnitaryLift.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[UnitaryUniqueness.IwahoriFactorisation](IwahoriFactorisation.lean) · [UnitaryUniqueness.CompactInduction](CompactInduction.lean) · [UnitaryUniqueness.Main](Main.lean) · [UnitaryZetaIntegrals.Statements02](../../LFunctions/UnitaryZetaIntegrals/Statements02.lean) · [UnitaryLift.Main](../../AutomorphicForms/UnitaryLift/Main.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AutomorphicForms | 1 | [UnitaryUniqueness/CompactInduction](CompactInduction.lean) → [UnitaryLift/Main](../../AutomorphicForms/UnitaryLift/Main.lean) |
 | TraceFormula | 1 | [UnitaryUniqueness/IwahoriFactorisation](IwahoriFactorisation.lean) → [UnitaryDescent/SmallLevels](../../TraceFormula/UnitaryDescent/SmallLevels.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

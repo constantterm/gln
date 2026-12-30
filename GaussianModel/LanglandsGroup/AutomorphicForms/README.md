@@ -16,17 +16,46 @@ One exit from this directory is [GL1](GL1.lean), imported by [FiniteCovers/Assem
 
 [AutomorphicForms/GL1](GL1.lean) → [Assembly/CuspForms](../../FiniteCovers/Assembly/CuspForms.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [GL1.lean](GL1.lean#L23) at line 23
+## Statement of `card`
 
-~~~lean
-theorem represents_character (h : HasClassFields Θ div) : Statement.IsCharacter α → Represents Θ α := by
-~~~
+In this subtree, [RepresentationOperations.UnitarySpectra](RepresentationOperations/UnitarySpectra.lean#L45) gives the following theorem. Section variables and instances remain in scope.
 
-From [GL2.lean](GL2.lean#L13) at line 13
+The conclusion is
 
-~~~lean
-theorem represents_cuspForm {Γ : RayClassTheory.Ground W} {i : E →+* Motives.Qbar} {f : RankTwoForms.Statement.Eigenform E}
-~~~
+$$
+\exists d , \forall g , ( e \thinspace g ) . \mathsf{card} = d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem card :
+    ∃ d, ∀ g, (e g).card = d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SymmetricExteriorPowers"]
+    m1["UnitarySpectra"]
+    m2["Characters"]
+    m3["RegularRepresentation"]
+    m4["Induction"]
+    m5["ModelOverNumberField"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RepresentationOperations.SymmetricExteriorPowers](RepresentationOperations/SymmetricExteriorPowers.lean) · [RepresentationOperations.UnitarySpectra](RepresentationOperations/UnitarySpectra.lean) · [Covers.Characters](../../RankTwo/Automorphic/Covers/Characters.lean) · [Arithmetic.RegularRepresentation](../../Foundations/Motives/Arithmetic/RegularRepresentation.lean) · [RepresentationOperations.Induction](RepresentationOperations/Induction.lean) · [LanglandsGroupUniqueness.ModelOverNumberField](../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/LanglandsGroupUniqueness/ModelOverNumberField.lean)
 
 ## Subdirectories
 
@@ -73,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FiniteCovers | 6 | [AutomorphicForms/GL1](GL1.lean) → [Assembly/CuspForms](../../FiniteCovers/Assembly/CuspForms.lean) |
 | Models | 6 | [AutomorphicForms/GL1](GL1.lean) → [Models/Main](../Models/Main.lean) |
 | FormsAsCovers | 5 | [RepresentationOperations/Induction](RepresentationOperations/Induction.lean) → [Correspondence/Irreducible](../../FormsAsCovers/Correspondence/Irreducible.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

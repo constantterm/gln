@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [Untwisting/Main](Main.lean) → [Assembly/FixedPrimesPreliminaries](../../../SolubleLayers/LinearMethod/Assembly/FixedPrimesPreliminaries.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L110) at line 110
+## Statement of `realInclusionCLM_apply`
 
-~~~lean
-theorem ArtinGalois.HarmonicFormComparison.untwistByCoefficients_holds : ArtinGalois.HarmonicFormComparison.UntwistByCoefficients := by
-~~~
+In this directory, [Untwisting.ExponentialDerivative](ExponentialDerivative.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExponentialDerivative.lean](ExponentialDerivative.lean#L146) at line 146
+- $( Y : \mathbf{N1} \thinspace D \thinspace j )$
 
-~~~lean
-theorem fderiv_mul_co [Module.Finite ℂ V] (hext : IsArchimedeanExtension D j σ ρi) (ℓ : Module.Dual ℂ V)
-~~~
+Here $\mathbf{N1}$ denotes `RealLieAlgebraCoordinates`.
+
+The conclusion is
+
+$$
+\mathsf{rlC} \thinspace j \thinspace Y = \mathsf{rl} \thinspace D \thinspace j \thinspace Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem realInclusionCLM_apply
+    (Y : RealLieAlgebraCoordinates D j) :
+    rlC j Y = rl D j Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Augmentation"]
+    m1["ExponentialDerivative"]
+    m2["PoincareLemma"]
+    m3["Main"]
+    m4["CompactEquivariance"]
+    m5["KFiniteMembership"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[GaloisChainMap.Augmentation](../GaloisChainMap/Augmentation.lean) · [Untwisting.ExponentialDerivative](ExponentialDerivative.lean) · [CochainModel.PoincareLemma](../../Statements/CochainModel/PoincareLemma.lean) · [Untwisting.Main](Main.lean) · [RepresentativeIndependence.CompactEquivariance](../RepresentativeIndependence/CompactEquivariance.lean) · [KFiniteSmoothness.KFiniteMembership](../KFiniteSmoothness/KFiniteMembership.lean)
 
 ## Files here
 
@@ -56,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RepresentativeIndependence | 1 | [Untwisting/ExponentialDerivative](ExponentialDerivative.lean) → [RepresentativeIndependence/CompactEquivariance](../RepresentativeIndependence/CompactEquivariance.lean) |
 | SignLemma | 1 | [Untwisting/Main](Main.lean) → [SignLemma/FromHypotheses](../SignLemma/FromHypotheses.lean) |
 | SolubleLayers | 1 | [Untwisting/Main](Main.lean) → [Assembly/FixedPrimesPreliminaries](../../../SolubleLayers/LinearMethod/Assembly/FixedPrimesPreliminaries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

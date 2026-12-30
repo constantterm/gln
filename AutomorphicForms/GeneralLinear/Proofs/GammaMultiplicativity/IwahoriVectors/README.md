@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [IwahoriVectors/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L55) at line 55
+## Statement of `VV_le_span`
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → ReductionTheory.St_mat → TwistsAndConjugates.UniformiserAndDetCompatibility → ConverseTheoremPreliminaries.St_f1 → ClassAdmissibility.Class…
-~~~
+In this directory, [IwahoriVectors.FiniteDimensionality](FiniteDimensionality.lean#L73) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OperatorProduct.lean](OperatorProduct.lean#L54) at line 54
+- $( C : \mathbf{N1} \thinspace k \thinspace n )$
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → ReductionTheory.St_mat → IwahoriSumOnBorelEquivariant := by
-~~~
+- $( \varphi : G \thinspace k \thinspace n \to \mathbb{C} )$
+
+Here $\mathbf{N1}$ denotes `AdelicGLComponentProperties`, $\mathbf{N2}$ denotes `LocalTranslateSpan`.
+
+The conclusion is
+
+$$
+\mathbf{N2}_{3} \thinspace v \thinspace \varphi \le \mathsf{spn} \thinspace \lbrace v \rbrace \thinspace \varphi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem VV_le_span
+    (C : AdelicGLComponentProperties k n)
+    (φ : G k n → ℂ) :
+    LocalTranslateSpan₃ v φ ≤ spn {v} φ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FixedVectorExistence"]
+    m1["FiniteDimensionality"]
+    m2["Main"]
+    m3["InnerProductOnSpan"]
+    m4["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[IwahoriVectors.FixedVectorExistence](FixedVectorExistence.lean) · [IwahoriVectors.FiniteDimensionality](FiniteDimensionality.lean) · [IwahoriVectors.Main](Main.lean) · [LocalIntertwining.InnerProductOnSpan](../../LocalIntertwining/InnerProductOnSpan.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -62,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 4 | [IwahoriVectors/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | LocalIntertwining | 1 | [IwahoriVectors/FixedVectorExistence](FixedVectorExistence.lean) → [LocalIntertwining/InnerProductOnSpan](../../LocalIntertwining/InnerProductOnSpan.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

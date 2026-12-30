@@ -16,17 +16,48 @@ One exit from this directory is [FreeGroup](FreeGroup.lean), imported by [Teichm
 
 [Cusps/FreeGroup](FreeGroup.lean) → [LGroup/Cusps](../Cusps.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FreeGroup.lean](FreeGroup.lean#L57) at line 57
+## Statement of `exists_liftsFreely`
 
-~~~lean
-theorem isCyclic_of_isFreeGroup {G : Type} [Group G] [IsFreeGroup G] (h : ∀ x y : G, x * y = y * x) :
-~~~
+In this directory, [Cusps.Letters](Letters.lean#L63) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Letters.lean](Letters.lean#L137) at line 137
+- $( \mathsf{hyp} : 2 \lt 2 \cdot g + n )$
 
-~~~lean
-theorem malnormal {x γ : Completion Γ} (hx : x ≠ 1) (hxi : x ∈ (Subgroup.zpowers (η (s i))).topologicalClosure)
-~~~
+- $( i \thinspace j : \mathsf{Fin} \thinspace n )$
+
+The conclusion is
+
+$$
+\exists S , \mathsf{LiftsFreely} \thinspace ( \mathsf{letter} \thinspace g \thinspace n ) \thinspace S \land . \mathsf{inr} \thinspace ( . \mathsf{inr} \thinspace i ) \in S \land . \mathsf{inr} \thinspace ( . \mathsf{inr} \thinspace j ) \in S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_liftsFreely
+    (hyp : 2 < 2 * g + n)
+    (i j : Fin n) :
+    ∃ S, LiftsFreely (letter g n) S ∧ .inr (.inr i) ∈ S ∧ .inr (.inr j) ∈ S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Heisenberg"]
+    m1["Letters"]
+    m2["Cusps"]
+    m3["Classification"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[LGroup.Heisenberg](../Heisenberg.lean) · [Cusps.Letters](Letters.lean) · [LGroup.Cusps](../Cusps.lean) · [Covers.Classification](../Covers/Classification.lean)
 
 ## Files here
 
@@ -53,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Cusps.lean | 2 | [Cusps/FreeGroup](FreeGroup.lean) → [LGroup/Cusps](../Cusps.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

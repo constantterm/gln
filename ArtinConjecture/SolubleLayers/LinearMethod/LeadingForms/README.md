@@ -16,17 +16,48 @@ One exit from this directory is [Compatibility](Compatibility.lean), imported by
 
 [LeadingForms/Compatibility](Compatibility.lean) → [Assembly/Bundles](../GaloisRepresentations/Assembly/Bundles.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Compatibility.lean](Compatibility.lean#L42) at line 42
+## Statement of `blkLv_spec`
 
-~~~lean
-theorem Meas.Layers.fits (hM : M.Layers) : M.Fits hM.tower := by
-~~~
+In this directory, [LeadingForms.Tower](Tower.lean#L17) gives the following theorem. Section variables and instances remain in scope.
 
-From [GoodPrimes.lean](GoodPrimes.lean#L14) at line 14
+Here $\mathbf{N1}$ denotes `IsRamifiedLevel`.
 
-~~~lean
-theorem branch_frob (A : Type) [CommRing A] (b) {φ ψ : D.GK} {g} (hg : g ∈ D.K) (h : w.IsFrob D.K φ) (k : (g • w).IsFrob D.K ψ) :
-~~~
+The conclusion is
+
+$$
+S . S \subseteq ( \mathsf{blkLv} \thinspace L \thinspace S ) . S \land \mathbf{N1} \thinspace L \thinspace ( \mathsf{blkLv} \thinspace L \thinspace S )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem blkLv_spec :
+    S.S ⊆ (blkLv L S).S ∧ IsRamifiedLevel L (blkLv L S)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GroupRingElement"]
+    m1["Tower"]
+    m2["SliceData"]
+    m3["Compatibility"]
+    m4["AnalyticTower"]
+    m5["SplittingLeadingForms"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[LeadingForms.GroupRingElement](GroupRingElement.lean) · [LeadingForms.Tower](Tower.lean) · [Bundles.SliceData](../Bundles/SliceData.lean) · [LeadingForms.Compatibility](Compatibility.lean) · [Bundles.AnalyticTower](../Bundles/AnalyticTower.lean) · [Bundles.SplittingLeadingForms](../Bundles/SplittingLeadingForms.lean)
 
 ## Files here
 
@@ -72,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Purity | 3 | [LeadingForms/NormRelationExpansion](NormRelationExpansion.lean) → [SliceTransfer/LeadingCoefficients](../Purity/SliceTransfer/LeadingCoefficients.lean) |
 | Crystalline | 2 | [LeadingForms/GoodPrimes](GoodPrimes.lean) → [Kurihara/Chart](../Crystalline/Kurihara/Chart.lean) |
 | KuriharaNumbers | 2 | [LeadingForms/BoundaryRings](BoundaryRings.lean) → [KuriharaNumbers/Expansions](../KuriharaNumbers/Expansions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,44 @@ One exit from this directory is [GroundRing](GroundRing.lean), imported by [Coho
 
 [BaseChange/GroundRing](GroundRing.lean) → [Motive/ScalarExtension](../../Motive/ScalarExtension.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GroundRing.lean](GroundRing.lean#L147) at line 147
+## Statement of `zero_iff`
 
-~~~lean
-theorem comp (h : f.Changes φ) (h' : f'.Changes ψ) : (f.comp f').Changes (ψ.comp φ) :=
-~~~
+In this directory, [BaseChange.SplitSequences](SplitSequences.lean#L33) gives the following theorem. Section variables and instances remain in scope.
 
-From [Induced.lean](Induced.lean#L155) at line 155
+The conclusion is
 
-~~~lean
-theorem exists_contraction {C : ℕ → Type} [∀ p, AddCommGroup (C p)] [∀ p, Module R (C p)] [∀ p, Module.Projective R (C p)] (d : ∀ p, C p →ₗ[R] C (p + 1))
-~~~
+$$
+E . \mathsf{KoszulExact} \thinspace s \thinspace 0 \thinspace g \leftrightarrow \mathsf{Injective} \thinspace ( d \thinspace E \thinspace s \thinspace g \thinspace 0 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem zero_iff :
+    E.KoszulExact s 0 g ↔ Injective (d E s g 0)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Sheaf"]
+    m1["SplitSequences"]
+    m2["CohomologyInDegree"]
+    m3["Main"]
+    m4["RegularOnRay"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[BaseChange.Sheaf](Sheaf.lean) · [BaseChange.SplitSequences](SplitSequences.lean) · [Sheaf.CohomologyInDegree](../Sheaf/CohomologyInDegree.lean) · [BaseChange.Main](Main.lean) · [Limit.RegularOnRay](../../Complexes/Limit/RegularOnRay.lean)
 
 ## Files here
 
@@ -66,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Varieties | 2 | [BaseChange/FiniteCoefficients](FiniteCoefficients.lean) → [Sheaf/Free](../../../Varieties/Heart/Sheaf/Free.lean) |
 | Lifting | 1 | [BaseChange/Induced](Induced.lean) → [Sections/FreeCovers](../../Lifting/Sections/FreeCovers.lean) |
 | Motive | 1 | [BaseChange/GroundRing](GroundRing.lean) → [Motive/ScalarExtension](../../Motive/ScalarExtension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

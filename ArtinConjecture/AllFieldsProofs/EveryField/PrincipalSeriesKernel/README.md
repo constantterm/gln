@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [PatchedComplexes
 
 [PrincipalSeriesKernel/Main](Main.lean) → [ChartPrincipalSeries/ProjectionKernel](../../PatchedComplexes/ChartPrincipalSeries/ProjectionKernel.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L277) at line 277
+## Statement of `Tame.baseVec_val`
 
-~~~lean
-theorem main [IsSt p R] (X : Side p K) (δ : Fin N → (Af K)ˣ →* Rˣ) (h : IsChart p g η I) (hδ : ∀ i a, (δ i a : R) - 1 ∈ I)
-~~~
+In this directory, [PrincipalSeriesKernel.KernelAtQ](KernelAtQ.lean#L200) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TorusOperators.lean](TorusOperators.lean#L131) at line 131
+- $( h : \mathsf{Tame} \thinspace p \thinspace X \thinspace g \thinspace \delta )$
 
-~~~lean
-theorem tame_of_chart (X : Side p K) (h : IsChart p g η I) (hδ : ∀ i a, (δ i a : R) - 1 ∈ I) : Tame p X g δ where
-~~~
+The conclusion is
+
+$$
+( \mathsf{baseVec} \thinspace X \thinspace g \thinspace \delta ) . 1 = \mathsf{baseFn} \thinspace X \thinspace g \thinspace \delta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Tame.baseVec_val
+    (h : Tame p X g δ) :
+    (baseVec X g δ).1 = baseFn X g δ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LevelProduct"]
+    m1["KernelAtQ"]
+    m2["Defs"]
+    m3["TorusOperators"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[PrincipalSeriesKernel.LevelProduct](LevelProduct.lean) · [PrincipalSeriesKernel.KernelAtQ](KernelAtQ.lean) · [ChartPrincipalSeries.Defs](../../PatchedComplexes/ChartPrincipalSeries/Defs.lean) · [PrincipalSeriesKernel.TorusOperators](TorusOperators.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PatchedComplexes | 1 | [PrincipalSeriesKernel/Main](Main.lean) → [ChartPrincipalSeries/ProjectionKernel](../../PatchedComplexes/ChartPrincipalSeries/ProjectionKernel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

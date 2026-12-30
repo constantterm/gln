@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [GenericPrime/Twi
 
 [Strips/Main](Main.lean) → [TwistedFlags/MarksAndTests](../TwistedFlags/MarksAndTests.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L51) at line 51
+## Statement of `mul_side_mem`
 
-~~~lean
-theorem exists_twists_isTest (l : ℓ ∈ Ioc 0 (1 / 2)) (b : ℕ) (e : 0 < ε) {w : ℕ} (n : 0 < w) : ∃ ε' > 0, ∀ R ≥ 1, ∀ᶠ h in 𝓝[>] 0, ∀ ξ S (𝓕 : Z → ℕ → L.SubspaceFlag) x, Wide ξ S →
-~~~
+In this directory, [Strips.UnitStrip](UnitStrip.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnitStrip.lean](UnitStrip.lean#L129) at line 129
+- $\lbrace p \rbrace$
 
-~~~lean
-theorem exists_unit (l : ℓ ∈ Ioc 0 (1 / 2)) (b : ℕ) {ε : ℝ} (e : 0 < ε) : ∃ ε' > 0, ∀ R ≥ 1, ∃ R' ≥ 1, ∀ ξ S (𝓕 : Z → ℕ → L.SubspaceFlag), Wide ξ S → Twistable T ξ R ε' 𝓕 →
-~~~
+The conclusion is
+
+$$
+z \cdot ( \mathsf{side} \thinspace T \thinspace p )^{-1} \in T . H \leftrightarrow ( z \in T . H \leftrightarrow p )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mul_side_mem
+    {p} :
+    z * (side T p)⁻¹ ∈ T.H ↔ (z ∈ T.H ↔ p)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RoundedFlags"]
+    m1["UnitStrip"]
+    m2["Energy"]
+    m3["FlagApproximation"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Strips.RoundedFlags](RoundedFlags.lean) · [Strips.UnitStrip](UnitStrip.lean) · [Cells.Energy](../../Cells/Energy.lean) · [CostFunction.FlagApproximation](../../CostFunction/FlagApproximation.lean) · [Strips.Main](Main.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TwistedFlags | 1 | [Strips/Main](Main.lean) → [TwistedFlags/MarksAndTests](../TwistedFlags/MarksAndTests.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

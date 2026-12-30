@@ -16,17 +16,49 @@ One exit from this directory is [CuspsOfOpenSubgroups/MarkingAndOrbits](CuspsOfO
 
 [CuspsOfOpenSubgroups/MarkingAndOrbits](CuspsOfOpenSubgroups/MarkingAndOrbits.lean) → [CyclotomicCharacter/CurveGroup](../WeakMarkings/CyclotomicCharacter/CurveGroup.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [CuspsOfOpenSubgroups/MarkingAndOrbits.lean](CuspsOfOpenSubgroups/MarkingAndOrbits.lean#L66) at line 66
+## Statement of `mem_cyc_conj_iff_conj_mem_cyc`
 
-~~~lean
-theorem subgroupCusp_eq_of_cyc_generator_conj (hp : p ≠ 2) (hP : ProP p F) (hFr : IsFreeProP p (⊤ : Subgroup F)) (hM : MarkSys p α β x)
-~~~
+In this subtree, [CuspsOfOpenSubgroups.MarkingAndOrbits](CuspsOfOpenSubgroups/MarkingAndOrbits.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CappedGroup/ProcyclicSubgroups.lean](CappedGroup/ProcyclicSubgroups.lean#L76) at line 76
+- $( t \thinspace a \thinspace z : F )$
 
-~~~lean
-theorem mul_comm_of_mem_procyclic₄ [T2Space F] (e : Multiplicative ℤ_[p] →* F) (he : Continuous e) (x : F)
-~~~
+The conclusion is
+
+$$
+z \in \mathsf{Cyc} \thinspace ( t \cdot a \cdot t^{-1} ) \leftrightarrow t^{-1} \cdot z \cdot t \in \mathsf{Cyc} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_cyc_conj_iff_conj_mem_cyc
+    (t a z : F) :
+    z ∈ Cyc (t * a * t⁻¹) ↔ t⁻¹ * z * t ∈ Cyc a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Representatives"]
+    m1["MarkingAndOrbits"]
+    m2["Main"]
+    m3["Statement"]
+    m4["HomomorphismLifting"]
+    m5["CurveGroup"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CuspsOfOpenSubgroups.Representatives](CuspsOfOpenSubgroups/Representatives.lean) · [CuspsOfOpenSubgroups.MarkingAndOrbits](CuspsOfOpenSubgroups/MarkingAndOrbits.lean) · [WeightOfLifts.Main](../PuncturedSurfaceWeights/WeightOfLifts/Main.lean) · [GenusZeroAndOpenSubgroups.Statement](../GenusZeroAndOpenSubgroups/Statement.lean) · [CuspsOfOpenSubgroups.HomomorphismLifting](CuspsOfOpenSubgroups/HomomorphismLifting.lean) · [CyclotomicCharacter.CurveGroup](../WeakMarkings/CyclotomicCharacter/CurveGroup.lean)
 
 ## Subdirectories
 
@@ -91,5 +123,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenusBound | 10 | [CoordinateOnTheLine/ActionOnFunctionField](CoordinateOnTheLine/ActionOnFunctionField.lean) → [Conclusion/Main](../GenusBound/Conclusion/Main.lean) |
 | SmoothCurveNoNode | 8 | [CuspsOfOpenSubgroups/Main](CuspsOfOpenSubgroups/Main.lean) → [IndependentForms/Main](../SmoothCurveNoNode/IndependentForms/Main.lean) |
 | TowerOfLevels | 8 | [TowersAndLogarithmicForms/LimitStatements](LimitStatements.lean) → [TowerOfLevels/Statement](../TowerOfLevels/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

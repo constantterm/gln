@@ -16,17 +16,47 @@ One exit from this directory is [FixedVectorProjection](FixedVectorProjection.le
 
 [WhittakerAsymptotics/FixedVectorProjection](FixedVectorProjection.lean) → [UnitaryRepresentations/HilbertStatement](../../RepresentationTheory/UnitaryRepresentations/HilbertStatement.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FixedVectorProjection.lean](FixedVectorProjection.lean#L89) at line 89
+## Statement of `psi_ne`
 
-~~~lean
-theorem exists_proj (hs : Smooth π) {J : Subgroup H} (hJ : IsCompact (J : Set H)) :
-~~~
+In this directory, [WhittakerAsymptotics.Symplectic](Symplectic.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CentralCharacter.lean](CentralCharacter.lean#L171) at line 171
+- $( h \psi : \psi \ne 1 )$
 
-~~~lean
-theorem Pi_cen (hA : InAdm 𝔣) (z) (s : ℤ) : ∃ κ : ℂ, ‖κ‖ = qv v ^ (-((s : ℝ) * ∑ a, (z (𝔣.β.blk a)).re)) ∧
-~~~
+The conclusion is
+
+$$
+\exists x , ( \psi \thinspace x : \mathbb{C} ) \ne 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem psi_ne
+    (hψ : ψ ≠ 1) :
+    ∃ x, (ψ x : ℂ) ≠ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SupportAndBounds"]
+    m1["Symplectic"]
+    m2["GeneralLinear"]
+    m3["CasselmanCriterion"]
+    m4["DiagonalConjugation"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[WhittakerAsymptotics.SupportAndBounds](SupportAndBounds.lean) · [WhittakerAsymptotics.Symplectic](Symplectic.lean) · [WhittakerAsymptotics.GeneralLinear](GeneralLinear.lean) · [SymplecticLocalCoefficients.CasselmanCriterion](../SymplecticLocalCoefficients/CasselmanCriterion.lean) · [UnitaryLift.DiagonalConjugation](../../AutomorphicForms/UnitaryLift/DiagonalConjugation.lean)
 
 ## Files here
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | JacquetModules | 2 | [WhittakerAsymptotics/CentralCharacter](CentralCharacter.lean) → [JacquetModules/CuspidalSupport](../JacquetModules/CuspidalSupport.lean) |
 | WhittakerTensorProducts | 2 | [WhittakerAsymptotics/GeneralLinearBounds](GeneralLinearBounds.lean) → [WhittakerTensorProducts/GeneralLinearLocalCase](../WhittakerTensorProducts/GeneralLinearLocalCase.lean) |
 | Assembly | 1 | [WhittakerAsymptotics/Main](Main.lean) → [SymplecticTransfer/GeneratingFamily](../../Assembly/SymplecticTransfer/GeneratingFamily.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

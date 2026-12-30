@@ -16,17 +16,52 @@ One exit from this directory is [NaturalWidth](NaturalWidth.lean), imported by [
 
 [StarDimension/NaturalWidth](NaturalWidth.lean) → [Wronskians/Main](../Main.lean) → … 16 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [NaturalWidth.lean](NaturalWidth.lean#L101) at line 101
+## Statement of `kernels_anti`
 
-~~~lean
-theorem eventually_upper (z : 0 < h) : ∀ᶠ n : ℕ in atTop, ∀ {t : Width} {s s' : ℝ}, t.Pos → 0 < s → 0 < s' → ∀ᶠ ψ in 𝔾.plateau t, ∀ᶠ α : Cell 𝔾 in 𝔾.thin,
-~~~
+In a related module on the import path, [Stars.ThinCellJets](../../../Variety/Stars/ThinCellJets.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Dimension.lean](Dimension.lean#L39) at line 39
+- $( l : \forall i , \varphi \thinspace i \le \alpha \thinspace i )$
 
-~~~lean
-theorem dim_star_le (k : j.Keeps (piWeight fun b => metric (w b))) (q : 0 ≤ X) (h : ∀ b, IsStepFunctionCorners (G := 𝔾) (ψ b))
-~~~
+- $( x : P )$
+
+The conclusion is
+
+$$
+\mathsf{kernels} \thinspace L \thinspace \alpha \thinspace x \le \mathsf{kernels} \thinspace L \thinspace \varphi \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem kernels_anti
+    (l : ∀ i, φ i ≤ α i)
+    (x : P) :
+    kernels L α x ≤ kernels L φ x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ThinCellJets"]
+    m1["NaturalWidth"]
+    m2["Dimension"]
+    m3["SpanningCount"]
+    m4["Main"]
+    m5["SiteRelations"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[Stars.ThinCellJets](../../../Variety/Stars/ThinCellJets.lean) · [StarDimension.NaturalWidth](NaturalWidth.lean) · [StarDimension.Dimension](Dimension.lean) · [StarDimension.SpanningCount](SpanningCount.lean) · [Wronskians.Main](../Main.lean) · [RichFields.SiteRelations](../../../../MaassForms/RichFields/SiteRelations.lean)
 
 ## Files here
 
@@ -58,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [StarDimension/NaturalWidth](NaturalWidth.lean) → [Wronskians/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

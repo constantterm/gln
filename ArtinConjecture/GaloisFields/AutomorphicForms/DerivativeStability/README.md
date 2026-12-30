@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicFamil
 
 [DerivativeStability/Main](Main.lean) → [WhittakerMeasure/Exists](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/WhittakerMeasure/Exists.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `Pt_zero`
 
-~~~lean
-theorem ArtinGalois.BaseChangeLemmaOfInputs.stableUnderDerivativesClaim_holds₂ : ArtinGalois.BaseChangeLemmaOfInputs.StableUnderDerivativesClaim :=
-~~~
+In this directory, [DerivativeStability.TranslationIsometry](TranslationIsometry.lean#L151) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PoincareSeries.lean](PoincareSeries.lean#L179) at line 179
+- $( a : \mathbf{N1} \thinspace k \thinspace r )$
 
-~~~lean
-theorem poincareMeasurableAdditive_holds : ArtinGalois.AutomorphicHeckeAnalysis.PoincareMeasurableAdditive := by
-~~~
+Here $\mathbf{N1}$ denotes `LieAlgebraBasisIndex`.
+
+The conclusion is
+
+$$
+\mathsf{Pt} \thinspace a \thinspace 0 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Pt_zero
+    (a : LieAlgebraBasisIndex k r) :
+    Pt a 0 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["TranslationIsometry"]
+    m2["SpectralComparison"]
+    m3["Part01Key06"]
+    m4["Assembly"]
+    m5["SpectralNorms"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Unimodularity.Main](../../Adeles/Unimodularity/Main.lean) · [DerivativeStability.TranslationIsometry](TranslationIsometry.lean) · [SpectralTheory.SpectralComparison](../../Statements/SpectralTheory/SpectralComparison.lean) · [Parts.Part01Key06](../../Parts/Part01Key06.lean) · [DerivativeStability.Assembly](Assembly.lean) · [NoShifts.SpectralNorms](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/NoShifts/SpectralNorms.lean)
 
 ## Files here
 
@@ -61,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 2 | [DerivativeStability/Main](Main.lean) → [WhittakerMeasure/Exists](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/WhittakerMeasure/Exists.lean) |
 | ApproximateIdentity | 1 | [DerivativeStability/PoincareSeries](PoincareSeries.lean) → [ApproximateIdentity/LevelSubspace](../ApproximateIdentity/LevelSubspace.lean) |
 | CapelliSpectralMeasure | 1 | [DerivativeStability/Main](Main.lean) → [CapelliSpectralMeasure/Subspace](../CapelliSpectralMeasure/Subspace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

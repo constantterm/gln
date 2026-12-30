@@ -16,17 +16,47 @@ One exit from this directory is [ConjugatePrimes](ConjugatePrimes.lean), importe
 
 [Places/ConjugatePrimes](ConjugatePrimes.lean) → [Algebraization/GroupStructure](../Algebraization/GroupStructure.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ConjugatePrimes.lean](ConjugatePrimes.lean#L30) at line 30
+## Statement of `prime_eq`
 
-~~~lean
-theorem exists_conj (P Q : Ideal (𝓞 Qb)) [P.IsPrime] [Q.IsPrime]
-~~~
+In this directory, [Places.ValuationOfEmbedding](ValuationOfEmbedding.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L41) at line 41
+- $( E : \mathsf{Emb} \thinspace w )$
 
-~~~lean
-theorem exists_over {n : ℕ} (hn : n ≠ 0) : ∃ S : Finset (FinitePrime₄ K), (∀ w, w ∈ S ↔ PlaceDivides₂ w n) ∧
-~~~
+Here $\mathbf{N1}$ denotes `ArithmeticLemmas`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathsf{prime} \thinspace ( E . e . \mathsf{comp} \thinspace ( \mathsf{algebraMap} \thinspace K \thinspace \mathsf{Qb} ) ) = w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem prime_eq
+    (E : Emb w) :
+    ArithmeticLemmas.prime (E.e.comp (algebraMap K Qb)) = w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["ValuationOfEmbedding"]
+    m2["Part01"]
+    m3["All"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[GeometricPoints.Defs](../GeometricPoints/Defs.lean) · [Places.ValuationOfEmbedding](ValuationOfEmbedding.lean) · [Ramification.Part01](../Ramification/Part01.lean) · [Assembly.All](../Assembly/All.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GeometricPoints | 1 | [Places/ConjugatePrimes](ConjugatePrimes.lean) → [GeometricPoints/FixedField](../GeometricPoints/FixedField.lean) |
 | PrincipalTorus | 1 | [Places/Basic](Basic.lean) → [PrincipalTorus/GoodReductionUnramified](../PrincipalTorus/GoodReductionUnramified.lean) |
 | Uniformization | 1 | [Places/RamifiedPlaces](RamifiedPlaces.lean) → [Uniformization/UnramifiedTwoTorsion](../Uniformization/UnramifiedTwoTorsion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

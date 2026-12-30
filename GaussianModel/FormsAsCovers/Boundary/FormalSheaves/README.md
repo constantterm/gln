@@ -16,17 +16,45 @@ One exit from this directory is [Germs](Germs.lean), imported by [Boundary/UnitH
 
 [FormalSheaves/Germs](Germs.lean) → [UnitHalves/RationalCoordinates](../UnitHalves/RationalCoordinates.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Germs.lean](Germs.lean#L78) at line 78
+## Statement of `exists_dom`
 
-~~~lean
-theorem Bounds.coe_germ {x : ι → ℝ} (h : Z.Bounds x) : (Z.germ x).1 = x := by simp [germ, h]
-~~~
+In this directory, [FormalSheaves.EffectiveDivisors](EffectiveDivisors.lean#L95) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L9) at line 9
+- $( d : \forall u \in l , S . \mathsf{IsDiv} \thinspace u )$
 
-~~~lean
-structure Cones where
-~~~
+The conclusion is
+
+$$
+\exists H , S . \mathsf{Convex} \thinspace H \land \forall u \in l , S . \mathsf{Dom} \thinspace H \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_dom
+    (d : ∀ u ∈ l, S.IsDiv u) :
+    ∃ H, S.Convex H ∧ ∀ u ∈ l, S.Dom H u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["EffectiveDivisors"]
+    m2["RadonMeasures"]
+    m3["Support"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Boundary.Basic](../Basic.lean) · [FormalSheaves.EffectiveDivisors](EffectiveDivisors.lean) · [WhittakerInduction.RadonMeasures](../WhittakerInduction/RadonMeasures.lean) · [FormalSheaves.Support](Support.lean)
 
 ## Files here
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FinitePlaceVanishing | 1 | [FormalSheaves/Main](Main.lean) → [FinitePlaceVanishing/WeightedCycleDegree](../FinitePlaceVanishing/WeightedCycleDegree.lean) |
 | GenericSheaves | 1 | [FormalSheaves/Defs](Defs.lean) → [Algebra/FinitePlaces](../GenericSheaves/Algebra/FinitePlaces.lean) |
 | UnitHalves | 1 | [FormalSheaves/Germs](Germs.lean) → [UnitHalves/RationalCoordinates](../UnitHalves/RationalCoordinates.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

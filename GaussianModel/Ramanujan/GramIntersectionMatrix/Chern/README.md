@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [GramIntersection
 
 [Chern/Main](Main.lean) → [Cocycle/ChernClasses](../Cocycle/ChernClasses.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L98) at line 98
+## Statement of `mk_eq_zero`
 
-~~~lean
-theorem euler_eq_integral (h : X.BundleOfRank E e) (d : X.dim ≤ e) :
-~~~
+In this directory, [Chern.Ring](Ring.lean#L69) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ChernCharacter.lean](ChernCharacter.lean#L84) at line 84
+- $\lbrace a : \mathsf{MvPolynomial} \thinspace ( \mathsf{Bundles} \thinspace X ) \thinspace \mathbb{C} \rbrace$
 
-~~~lean
-theorem map_total {ι : Type} [Fintype ι] {a : BundleGrothendieckRing X} (f : Map Y X) (g : ι → Y.G)
-~~~
+The conclusion is
+
+$$
+\mathsf{mk} \thinspace a = 0 \leftrightarrow \mathsf{act} \thinspace a \thinspace ( \mathsf{test} \thinspace X . O ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mk_eq_zero
+    {a : MvPolynomial (Bundles X) ℂ} :
+    mk a = 0 ↔ act a (test X.O) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Rank"]
+    m1["Ring"]
+    m2["VectorBundle"]
+    m3["BundleProducts"]
+    m4["Smooth"]
+    m5["Descent"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Bundles.Rank](../../Variety/Smooth/Bundles/Rank.lean) · [Chern.Ring](Ring.lean) · [Smooth.VectorBundle](../../Variety/Smooth/VectorBundle.lean) · [Cycles.BundleProducts](../../Cycles/BundleProducts.lean) · [Chern.Smooth](Smooth.lean) · [Chern.Descent](Descent.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Cocycle | 1 | [Chern/Main](Main.lean) → [Cocycle/ChernClasses](../Cocycle/ChernClasses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

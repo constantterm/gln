@@ -16,17 +16,51 @@ One exit from this directory is [LatticeCase](LatticeCase.lean), imported by [Ab
 
 [LeafTheorem/LatticeCase](LatticeCase.lean) → [SenModuleBundle/Statement](../../SenModuleBundle/Statement.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LatticeCase.lean](LatticeCase.lean#L23) at line 23
+## Statement of `leafTheoremOfLatticeTate_imp`
 
-~~~lean
-theorem leaf_theorem_via_latticeTate : leafBundleSplittingTheorem := leafTheoremOfLatticeTate_imp top_LB
-~~~
+In this directory, [LeafTheorem.LatticeCase](LatticeCase.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L34) at line 34
+- $( h : \mathbf{N1} )$
 
-~~~lean
-theorem leafTheoremOfInvariance_holds : leafTheoremOfInvariance :=
-~~~
+Here $\mathbf{N1}$ denotes `leafTheoremOfLatticeTate`, $\mathbf{N2}$ denotes `leafBundleSplittingTheorem`.
+
+The conclusion is
+
+$$
+\mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem leafTheoremOfLatticeTate_imp
+    (h : leafTheoremOfLatticeTate) :
+    leafBundleSplittingTheorem
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LeafTheorem.Main"]
+    m1["LatticeCase"]
+    m2["SingleRepresentation<br/>Invariance.Main"]
+    m3["Statement"]
+    m4["Instance"]
+    m5["FromLatticeBound"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[LeafTheorem.Main](Main.lean) · [LeafTheorem.LatticeCase](LatticeCase.lean) · [SingleRepresentationInvariance.Main](../SingleRepresentationInvariance/Main.lean) · [SenModuleBundle.Statement](../../SenModuleBundle/Statement.lean) · [LeafTheoremInstance.Instance](../LeafTheoremInstance/Instance.lean) · [RankOneLeafTheorem.FromLatticeBound](../../PadicGaloisTowers/RankOneLeafTheorem/FromLatticeBound.lean)
 
 ## Files here
 
@@ -59,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PadicGaloisTowers | 1 | [LeafTheorem/LatticeCase](LatticeCase.lean) → [RankOneLeafTheorem/FromLatticeBound](../../PadicGaloisTowers/RankOneLeafTheorem/FromLatticeBound.lean) |
 | SenModuleBundle | 1 | [LeafTheorem/LatticeCase](LatticeCase.lean) → [SenModuleBundle/Statement](../../SenModuleBundle/Statement.lean) |
 | SenOperatorRankOne | 1 | [LeafTheorem/LatticeCase](LatticeCase.lean) → [Statements/VanishingClauses](../../SenOperatorRankOne/Statements/VanishingClauses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

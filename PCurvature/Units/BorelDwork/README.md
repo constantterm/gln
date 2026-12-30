@@ -16,17 +16,43 @@ One exit from this directory is [Main](Main.lean), imported by [Units/Borel/Main
 
 [BorelDwork/Main](Main.lean) → [Borel/Main](../Borel/Main.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L35) at line 35
+## Statement of `Value.constantCoeff`
 
-~~~lean
-theorem integral_of_zero {D : ℂ_[p]⟦X⟧} (hD : ∀ R : ℝ, 0 < R → ∃ b, ∀ m, ‖coeff m D‖ * R ^ m ≤ b) (h0 : constantCoeff D = 1)
-~~~
+In this directory, [BorelDwork.Entire](Entire.lean#L120) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RationalityCriterion.lean](RationalityCriterion.lean#L51) at line 51
+- $( h : \mathsf{Value} \thinspace 0 \thinspace a \thinspace f )$
 
-~~~lean
-theorem rational (hK : ∀ t : ℤ, t ≠ 0 → 1 ≤ |(t : ℝ)| * ‖(t : K)‖) (hd : 0 < d) (hB : 1 ≤ B) (hU : ∀ m, Size d (B ^ m) (coeff m U))
-~~~
+The conclusion is
+
+$$
+\mathsf{constantCoeff} \thinspace f = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Value.constantCoeff
+    (h : Value 0 a f) :
+    constantCoeff f = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Entire"]
+    m1["RationalityCriterion"]
+    m2["Main"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[BorelDwork.Entire](Entire.lean) · [BorelDwork.RationalityCriterion](RationalityCriterion.lean) · [BorelDwork.Main](Main.lean)
 
 ## Files here
 
@@ -46,5 +72,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Borel | 1 | [BorelDwork/Main](Main.lean) → [Borel/Main](../Borel/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

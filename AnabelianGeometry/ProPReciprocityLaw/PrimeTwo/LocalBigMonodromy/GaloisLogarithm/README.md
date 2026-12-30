@@ -16,17 +16,49 @@ One exit from this directory is [ActionOnLeafCohomology](ActionOnLeafCohomology.
 
 [GaloisLogarithm/ActionOnLeafCohomology](ActionOnLeafCohomology.lean) → [LocalBigMonodromy/GaloisLogarithm](../GaloisLogarithm.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ActionOnLeafCohomology.lean](ActionOnLeafCohomology.lean#L153) at line 153
+## Statement of `cyclotomicValue_ne_zero`
 
-~~~lean
-theorem exists_lieSum_eq_mul [IsTopologicalGroup G] [CompactSpace G] (cartan : Cartan p) (B : L.Frame ψ)
-~~~
+In this directory, [GaloisLogarithm.HodgeTateGrading](HodgeTateGrading.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HodgeTateGrading.lean](HodgeTateGrading.lean#L59) at line 59
+- $( \sigma : \mathsf{LocalGroup} \thinspace p )$
 
-~~~lean
-theorem lie_mem_of_semiInvariant (tate : AxSenTate p) (hι : Filter.map ι (𝓝 1) = 𝓝 1) (hH : IsFiniteSpace p G H)
-~~~
+Here $\mathbf{N1}$ denotes `cyclotomicValue`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace \sigma \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cyclotomicValue_ne_zero
+    (σ : LocalGroup p) :
+    cyclotomicValue σ ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteDimensional<br/>FunctionSpaces"]
+    m1["HodgeTateGrading"]
+    m2["GaloisLogarithm"]
+    m3["BigMonodromyAtTwo"]
+    m4["ActionOnLeafCohomology"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[GaloisLogarithm.FiniteDimensionalFunctionSpaces](FiniteDimensionalFunctionSpaces.lean) · [GaloisLogarithm.HodgeTateGrading](HodgeTateGrading.lean) · [LocalBigMonodromy.GaloisLogarithm](../GaloisLogarithm.lean) · [LocalBigMonodromy.BigMonodromyAtTwo](../BigMonodromyAtTwo.lean) · [GaloisLogarithm.ActionOnLeafCohomology](ActionOnLeafCohomology.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GaloisLogarithm.lean | 2 | [GaloisLogarithm/ActionOnLeafCohomology](ActionOnLeafCohomology.lean) → [LocalBigMonodromy/GaloisLogarithm](../GaloisLogarithm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

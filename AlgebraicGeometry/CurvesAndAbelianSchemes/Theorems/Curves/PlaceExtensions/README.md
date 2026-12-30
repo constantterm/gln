@@ -16,17 +16,48 @@ One exit from this directory is [ComapValuationSubring](ComapValuationSubring.le
 
 [PlaceExtensions/ComapValuationSubring](ComapValuationSubring.lean) → [RiemannRoch/FromHypotheses](../../../../../AnabelianGeometry/SectionConjecture/RiemannRoch/FromHypotheses.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ComapValuationSubring.lean](ComapValuationSubring.lean#L216) at line 216
+## Statement of `exists_place_of_mem`
 
-~~~lean
-theorem AlgebraicCurve.Place.exists_toValuationSubring_eq_comap_ringHom_of_isSeparable {K F F' : Type*} [Field K] [Field F] [Field F']
-~~~
+In this directory, [PlaceExtensions.ComapValuationSubring](ComapValuationSubring.lean#L138) gives the following theorem. Section variables and instances remain in scope.
 
-From [FiniteResidueExtension.lean](FiniteResidueExtension.lean#L98) at line 98
+Here $\mathbf{N1}$ denotes `toValuationSubring`.
 
-~~~lean
-theorem AlgebraicCurve.Place.finite_residueField_of_finiteDimensional {K F F' : Type*} [Field K] [Field F] [Field F'] [Algebra K F] [Algebra K F'] [Algebra F F'] [IsScalarTower K F F'] [FiniteDimensiona…
-~~~
+The conclusion is
+
+$$
+\exists v : \mathsf{Place} \thinspace K \thinspace F , v . \mathbf{N1} = A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_place_of_mem :
+    ∃ v : Place K F, v.toValuationSubring = A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DivisorClassGroup"]
+    m1["ComapValuationSubring"]
+    m2["OpenCommand"]
+    m3["FromHypotheses"]
+    m4["Places"]
+    m5["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[AlgebraicCurve.DivisorClassGroup](../../../Definitions/AlgebraicCurve/DivisorClassGroup.lean) · [PlaceExtensions.ComapValuationSubring](ComapValuationSubring.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [RiemannRoch.FromHypotheses](../../../../../AnabelianGeometry/SectionConjecture/RiemannRoch/FromHypotheses.lean) · [Jacobians.Places](../../../../../AnabelianGeometry/SectionConjecture/Jacobians/Places.lean) · [MoretBailly.Defs](../../../../../Functoriality/SmallRank/Curves/MoretBailly/Defs.lean)
 
 ## Files here
 
@@ -61,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RationalFunctionField | 2 | [PlaceExtensions/FundamentalEquality](FundamentalEquality.lean) → [RationalFunctionField/StichtenothGenusExists](../RationalFunctionField/StichtenothGenusExists.lean) |
 | CurveModel | 1 | [PlaceExtensions/ComapValuationSubring](ComapValuationSubring.lean) → [CurveModel/MorphismOfHolomorphicMap](../CurveModel/MorphismOfHolomorphicMap.lean) |
 | Divisors | 1 | [PlaceExtensions/FundamentalEqualityFiberOver](FundamentalEqualityFiberOver.lean) → [Divisors/PrincipalDivisorsSeparableExtension](../Divisors/PrincipalDivisorsSeparableExtension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

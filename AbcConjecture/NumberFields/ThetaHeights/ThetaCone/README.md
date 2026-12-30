@@ -16,17 +16,53 @@ One exit from this directory is [Existence](Existence.lean), imported by [ThetaH
 
 [ThetaCone/Existence](Existence.lean) → [Level/ThetaCone](../Level/ThetaCone.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L29) at line 29
+## Statement of `exists_frameForm_ne_zero_of_levelGood`
 
-~~~lean
-theorem thetaConeExists_of (hN : Ring.GradedNormalisation) (hN2 : Ring.NormalCodimTwoRegular)
-~~~
+In this directory, [ThetaCone.CodimensionTwo](CodimensionTwo.lean#L254) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrameJacobianAlgebraic.lean](FrameJacobianAlgebraic.lean#L163) at line 163
+- $\lbrace g \thinspace M : \mathbb{N} \rbrace$
 
-~~~lean
-theorem frameAlgebraicOut (hf : ModularFacts) : FrameAlgebraicOut :=
-~~~
+- $\lbrace c : \mathbb{R} \rbrace$
+
+- $( \mathsf{hL} : \mathsf{LevelGood} \thinspace g \thinspace c \thinspace M )$
+
+The conclusion is
+
+$$
+\exists f : \mathsf{Frame} \thinspace g \thinspace M , \mathsf{frameForm} \thinspace M \thinspace f \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_frameForm_ne_zero_of_levelGood
+    {g M : ℕ}
+    {c : ℝ}
+    (hL : LevelGood g c M) :
+    ∃ f : Frame g M, frameForm M f ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BoundaryRadical"]
+    m1["CodimensionTwo"]
+    m2["TranscendenceDegree"]
+    m3["GoodLevel"]
+    m4["Existence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ThetaCone.BoundaryRadical](BoundaryRadical.lean) · [ThetaCone.CodimensionTwo](CodimensionTwo.lean) · [ThetaCone.TranscendenceDegree](TranscendenceDegree.lean) · [Level.GoodLevel](../Level/GoodLevel.lean) · [ThetaCone.Existence](Existence.lean)
 
 ## Files here
 
@@ -77,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Level | 2 | [ThetaCone/Existence](Existence.lean) → [Level/ThetaCone](../Level/ThetaCone.lean) |
 | EffectiveFaltingsHeight | 1 | [ThetaCone/Statement](Statement.lean) → [EffectiveFaltingsHeight/Statements](../EffectiveFaltingsHeight/Statements.lean) |
 | GradedThetaFamily | 1 | [ThetaCone/Defs](Defs.lean) → [GradedThetaFamily/Base](../GradedThetaFamily/Base.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

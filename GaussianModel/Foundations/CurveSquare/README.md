@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Inte
 
 [CurveSquare/Main](Main.lean) → [Integers/Main](../Integers/Main.lean) → … 2 modules … → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L50) at line 50
+## Statement of `mass_le`
 
-~~~lean
-theorem ht_K_eq_energy (h : c.square.Fin ψ) (m : mass ψ < w) (l : w ≤ k) : ht (c.K k ψ ⊓ c.σ.T k w) = (w - mass ψ) * comass ψ + c.square.E ψ := by
-~~~
+In this directory, [CurveSquare.Profile](Profile.lean#L156) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Energy.lean](Energy.lean#L77) at line 77
+- $( Z : \mathsf{Flow} )$
 
-~~~lean
-theorem rk_inf_K {ι : Type} (s : Finset ι) (F : ι → Factor C) (d : Pairwise fun i j => Disjoint (F i).sites (F j).sites) {φ : ι → Z → ℝ} {w : ι → ℝ}
-~~~
+- $( h \varepsilon : 0 \lt \varepsilon )$
+
+The conclusion is
+
+$$
+\exists \delta \gt 0 , \forall ( z : Z ) \thinspace \alpha , \mathsf{Thin} \thinspace \delta \thinspace z \thinspace \alpha \to \mathsf{mass} \thinspace \alpha \le \varepsilon
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mass_le
+    (Z : Flow)
+    (hε : 0 < ε) :
+    ∃ δ > 0, ∀ (z : Z) α, Thin δ z α → mass α ≤ ε
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Profile"]
+    m2["Convexity.Convolution"]
+    m3["Factor"]
+    m4["Composition.Convolution"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[CurveSquare.Defs](Defs.lean) · [CurveSquare.Profile](Profile.lean) · [Convexity.Convolution](Convexity/Convolution.lean) · [CurveSquare.Factor](Factor.lean) · [Composition.Convolution](Composition/Convolution.lean)
 
 ## Subdirectories
 
@@ -79,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RankTwo | 8 | [Smoothing/Basic](Smoothing/Basic.lean) → [FarImages/ReducedExcess](../../RankTwo/Square/FarImages/ReducedExcess.lean) |
 | Zeros | 7 | [CurveSquare/Main](Main.lean) → [Zeros/Main](../Zeros/Main.lean) |
 | Motives | 6 | [Convexity/Convolution](Convexity/Convolution.lean) → [Reductions/Curve](../Motives/Reductions/Curve.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Defs](Defs.lean), imported by [QuaternionForms/
 
 [Completion/Defs](Defs.lean) → [Statement/LocalGroups](../Statement/LocalGroups.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L41) at line 41
+## Statement of `const_mem`
 
-~~~lean
-theorem mem_D_smul : τ ∈ (σ • o).D ↔ σ⁻¹ * τ * σ ∈ o.D := o.periods_comp
-~~~
+In this directory, [Completion.Defs](Defs.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OrbitVolume/Main.lean](OrbitVolume/Main.lean#L81) at line 81
+- $( \sigma : Z )$
 
-~~~lean
-theorem IsCut.mass (c : IsCut D w) : w.mass = covolume D := by
-~~~
+The conclusion is
+
+$$
+\forall c \in \mathsf{consts} \thinspace L , \alpha \thinspace \sigma \thinspace c \in o . z . \mathsf{finite}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem const_mem
+    (σ : Z) :
+    ∀ c ∈ consts L, α σ c ∈ o.z.finite
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PowerSeries.Defs"]
+    m1["Completion.Defs"]
+    m2["TranslationsAndPeriods"]
+    m3["Main"]
+    m4["Basic"]
+    m5["LocalGroups"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PowerSeries.Defs](../Disc/PowerSeries/Defs.lean) · [Completion.Defs](Defs.lean) · [GlobalCurve.TranslationsAndPeriods](../GlobalCurve/TranslationsAndPeriods.lean) · [Place.Main](../Specialisation/Place/Main.lean) · [Completion.Basic](Basic.lean) · [Statement.LocalGroups](../Statement/LocalGroups.lean)
 
 ## Subdirectories
 
@@ -71,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Cone | 2 | [Completion/Theorems](Theorems.lean) → [Cone/PeriodicPlaces](../Cone/PeriodicPlaces.lean) |
 | GlobalCurve | 1 | [OrbitVolume/Main](OrbitVolume/Main.lean) → [RiemannRoch/KernelTransfer](../GlobalCurve/Cover/RiemannRoch/KernelTransfer.lean) |
 | Statement | 1 | [Completion/Defs](Defs.lean) → [Statement/LocalGroups](../Statement/LocalGroups.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

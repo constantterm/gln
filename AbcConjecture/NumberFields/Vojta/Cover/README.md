@@ -16,17 +16,48 @@ One exit from this directory is [Statement](Statement.lean), imported by [Effect
 
 [Cover/Statement](Statement.lean) → [ProductFormula/PlaceClasses](../Effective/ProductFormula/PlaceClasses.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L139) at line 139
+## Statement of `one_mem_traceSpan`
 
-~~~lean
-theorem coverOf_of (sum : WeightSum) (base : BaseExists) (form : FormDescends) (lift : ConclusionLifts) : CoverOf := by
-~~~
+In this directory, [Cover.PowerSums](PowerSums.lean#L138) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JetSpans.lean](JetSpans.lean#L109) at line 109
+- $\lbrace N : \mathbb{N} \rbrace$
 
-~~~lean
-theorem spanLaws : SpanLaws := by
-~~~
+- $( e : \mathsf{Fin} \thinspace N \to S )$
+
+The conclusion is
+
+$$
+( 1 : \mathsf{Fin} \thinspace N \to S ) \in \mathsf{traceSpan} \thinspace K \thinspace n \thinspace x \thinspace e \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_mem_traceSpan
+    {N : ℕ}
+    (e : Fin N → S) :
+    (1 : Fin N → S) ∈ traceSpan K n x e 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["PowerSums"]
+    m2["Main"]
+    m3["TraceForm"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Cover.Statement](Statement.lean) · [Cover.PowerSums](PowerSums.lean) · [Cover.Main](Main.lean) · [ProductFormula.TraceForm](../TripleExponential/ProductFormula/TraceForm.lean)
 
 ## Files here
 
@@ -71,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SharpDiscriminant | 2 | [Cover/RootJets](RootJets.lean) → [EffectiveDescent/PrimeIdentity](../../SharpDiscriminant/EffectiveDescent/PrimeIdentity.lean) |
 | AllDegrees | 1 | [Cover/Statement](Statement.lean) → [Vojta/FromProductFormula](../../AllDegrees/Vojta/FromProductFormula.lean) |
 | Effective | 1 | [Cover/Statement](Statement.lean) → [ProductFormula/PlaceClasses](../Effective/ProductFormula/PlaceClasses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [FamilyFibre](FamilyFibre.lean), imported by [As
 
 [ClassicalModules/FamilyFibre](FamilyFibre.lean) → [Reciprocity/ParahoricLifting](../../Assembly/Reciprocity/ParahoricLifting.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FamilyFibre.lean](FamilyFibre.lean#L549) at line 549
+## Statement of `one_mem`
 
-~~~lean
-theorem core (hCl : T.ClRelC) (hPr : T.ProductIndependence) (hCx : T.IndependenceBaseChange)
-~~~
+In this directory, [ClassicalModules.FibreVanishing](FibreVanishing.lean#L1119) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StandardLattice.lean](StandardLattice.lean#L916) at line 916
+- $( a : \mathsf{Fin} \thinspace m \to \mathbb{N} )$
 
-~~~lean
-theorem stdLatHolds : T.StdLat := by
-~~~
+Here $\mathbf{N1}$ denotes `UpperUnitriangularMatrix`, $\mathbf{N2}$ denotes `MinorMonomialSpan`.
+
+The conclusion is
+
+$$
+( 1 : \mathbf{N1} \thinspace m \thinspace F \to F ) \in \mathbf{N2} \thinspace O \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_mem
+    (a : Fin m → ℕ) :
+    (1 : UpperUnitriangularMatrix m F → F) ∈ MinorMonomialSpan O a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CoefficientModule"]
+    m1["FibreVanishing"]
+    m2["AlgebraicFormsDefs"]
+    m3["LocalizationQuotient"]
+    m4["StandardLattice"]
+    m5["FamilyFibre"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ClassicalModules.CoefficientModule](CoefficientModule.lean) · [ClassicalModules.FibreVanishing](FibreVanishing.lean) · [DefiniteUnitaryGroups.AlgebraicFormsDefs](../../../../Functoriality/SmallRank/AutomorphicForms/DefiniteUnitaryGroups/AlgebraicFormsDefs.lean) · [CompleteLocalRings.LocalizationQuotient](../../Algebra/CompleteLocalRings/LocalizationQuotient.lean) · [ClassicalModules.StandardLattice](StandardLattice.lean) · [ClassicalModules.FamilyFibre](FamilyFibre.lean)
 
 ## Files here
 
@@ -66,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Classicality | 3 | [ClassicalModules/CoefficientModule](CoefficientModule.lean) → [Classicality/ClassicalQuotient](../Classicality/ClassicalQuotient.lean) |
 | GaloisRepresentations | 3 | [ClassicalModules/FamilyFibre](FamilyFibre.lean) → [PatchingBase/LevelsAndOperators](../../GaloisRepresentations/PatchingBase/LevelsAndOperators.lean) |
 | Analysis | 2 | [ClassicalModules/LatticeFiniteness](LatticeFiniteness.lean) → [BinomialWeights/LeftInverseOverPID](../../Analysis/BinomialWeights/LeftInverseOverPID.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [AlgebraicPointsKey](AlgebraicPointsKey.lean), i
 
 [SurfaceGroupClasses/AlgebraicPointsKey](AlgebraicPointsKey.lean) → [NonsplitCompleteCurves/CrossedProductTower](../../CrossedProductTower.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AlgebraicPointsKey.lean](AlgebraicPointsKey.lean#L80) at line 80
+## Statement of `inertiaPartInf_le`
 
-~~~lean
-theorem exists_algebraic_point_of_isFull (hG : ∀ g : ℕ, Nonempty (GaussField₂ p g)) (M : Mod X) (hF : M.IsFull) : ∃ z : Pt M, (ClosedSurfaceGroupGalois.L0.Pt.Alg z) A := by
-~~~
+In this directory, [SurfaceGroupClasses.WeightOneFormsKey](WeightOneFormsKey.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L12) at line 12
+- $( H : \mathsf{Subgroup} \thinspace ( \mathbf{N1} \thinspace p ) )$
 
-~~~lean
-def BasicObjectsExist : Prop :=
-~~~
+Here $\mathbf{N1}$ denotes `padicAbsGaloisGroup`.
+
+The conclusion is
+
+$$
+\mathsf{inertiaPartInf} \thinspace A \thinspace H \le X . \mathsf{H0}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inertiaPartInf_le
+    (H : Subgroup (padicAbsGaloisGroup p)) :
+    inertiaPartInf A H ≤ X.H0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["WeightOneFormsKey"]
+    m2["Part01"]
+    m3["AlgebraicPointsKey"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SurfaceGroupClasses.Statement](Statement.lean) · [SurfaceGroupClasses.WeightOneFormsKey](WeightOneFormsKey.lean) · [Notation.Part01](../Notation/Part01.lean) · [SurfaceGroupClasses.AlgebraicPointsKey](AlgebraicPointsKey.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClassVanishing | 5 | [SurfaceGroupClasses/Statement](Statement.lean) → [ClassVanishing/Main](../ClassVanishing/Main.lean) |
 | GaussPoint | 5 | [SurfaceGroupClasses/Statement](Statement.lean) → [GaussPoint/FormPullbackTheorem](../GaussPoint/FormPullbackTheorem.lean) |
 | LimitForm | 5 | [SurfaceGroupClasses/Statement](Statement.lean) → [LimitForm/Hyperplanes](../LimitForm/Hyperplanes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

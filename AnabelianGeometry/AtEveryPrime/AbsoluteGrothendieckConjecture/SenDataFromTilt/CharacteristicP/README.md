@@ -16,17 +16,48 @@ One exit from this directory is [Theorem](Theorem.lean), imported by [HodgeTateW
 
 [CharacteristicP/Theorem](Theorem.lean) → [SenMatrix/PolydiscOperator](../../HodgeTateWeightsFreeProP/SenMatrix/PolydiscOperator.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Theorem.lean](Theorem.lean#L10) at line 10
+## Statement of `charP_tilt_descent_basis_atEveryPrime`
 
-~~~lean
-theorem charP_tilt_descent_basis_atEveryPrime : CharPNormalCosetFamilyAtEveryPrime := by
-~~~
+In this directory, [CharacteristicP.Theorem](Theorem.lean#L10) gives the following theorem. Section variables and instances remain in scope.
 
-From [TateSenConditions.lean](TateSenConditions.lean#L13) at line 13
+Here $\mathbf{N1}$ denotes `CharPNormalCosetFamilyAtEveryPrime`.
 
-~~~lean
-theorem tiltTateSenConditions_of_laurentUnionDense_atEveryPrime (hp3 : 2 ≤ p) (hEm : normFieldLevelProps p TD) (hdense : laurentUnionDense p TD)
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem charP_tilt_descent_basis_atEveryPrime :
+    CharPNormalCosetFamilyAtEveryPrime
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Decompletion.Main"]
+    m1["Theorem"]
+    m2["CharacteristicP.Main"]
+    m3["TateSenConditions"]
+    m4["PolydiscOperator"]
+    m5["TiltComparison"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Decompletion.Main](Decompletion/Main.lean) · [CharacteristicP.Theorem](Theorem.lean) · [CharacteristicP.Main](Main.lean) · [CharacteristicP.TateSenConditions](TateSenConditions.lean) · [SenMatrix.PolydiscOperator](../../HodgeTateWeightsFreeProP/SenMatrix/PolydiscOperator.lean) · [Cocycle.TiltComparison](../../SenOperatorBound/Cocycle/TiltComparison.lean)
 
 ## Subdirectories
 
@@ -66,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HodgeTateWeights | 1 | [CharacteristicP/Theorem](Theorem.lean) → [SenOperator/PowerSeriesOperator](../../HodgeTateWeights/SenOperator/PowerSeriesOperator.lean) |
 | HodgeTateWeightsFreeProP | 1 | [CharacteristicP/Theorem](Theorem.lean) → [SenMatrix/PolydiscOperator](../../HodgeTateWeightsFreeProP/SenMatrix/PolydiscOperator.lean) |
 | OpenGroupSplitting | 1 | [CharacteristicP/Theorem](Theorem.lean) → [PowerSeries/Main](../../OpenGroupSplitting/SenOperator/PowerSeries/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

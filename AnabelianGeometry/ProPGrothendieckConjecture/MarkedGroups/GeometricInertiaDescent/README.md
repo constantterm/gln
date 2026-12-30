@@ -16,11 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [Monodromy/Lemmas
 
 [GeometricInertiaDescent/Main](Main.lean) → [LemmasPart07/Part02](../../Monodromy/LemmasPart07/Part02.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L54) at line 54
+## Statement of `p0_holds`
 
-~~~lean
-theorem p0_member : ∃ Θ, EventuallyMatrixRelation Set.univ id (1 : padicAbsGaloisGroup 3 →* Matrix Unit Unit ℚ_[3]) (SurfaceGroupOuterActions.C.SenExponentialRelation Θ) :=
-~~~
+In this directory, [GeometricInertiaDescent.Main](Main.lean#L44) gives the following theorem. Section variables and instances remain in scope.
+
+The conclusion is
+
+$$
+\mathsf{P0}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem p0_holds :
+    P0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DoubleDefs"]
+    m1["AnabelianGeometry.ProPGrothendieckConjecture.<br/>MarkedGroups.GeometricInertiaDescent.Main"]
+    m2["OrbitBound"]
+    m3["PointOperator"]
+    m4["Part02"]
+    m5["AtEveryPrime.ProPGrothendieckConjecture.<br/>MarkedGroups.GeometricInertiaDescent.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[MarkedGroups.DoubleDefs](../DoubleDefs.lean) · [GeometricInertiaDescent.Main](Main.lean) · [PolynomialFunctions.OrbitBound](../../SurfaceGroupActions/RepresentationDeformations/PolynomialFunctions/OrbitBound.lean) · [UniformAction.PointOperator](../../SurfaceGroupActions/RepresentationDeformations/UniformAction/PointOperator.lean) · [LemmasPart07.Part02](../../Monodromy/LemmasPart07/Part02.lean) · [GeometricInertiaDescent.Main](../../../AtEveryPrime/ProPGrothendieckConjecture/MarkedGroups/GeometricInertiaDescent/Main.lean)
 
 ## Files here
 
@@ -50,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InertiaAndFiniteOrbits | 1 | [GeometricInertiaDescent/Main](Main.lean) → [InertiaAndFiniteOrbits/FiniteOrbitsDouble](../InertiaAndFiniteOrbits/FiniteOrbitsDouble.lean) |
 | LemmasTwo | 1 | [GeometricInertiaDescent/Main](Main.lean) → [Part23/Part38](../../LemmasTwo/Part23/Part38.lean) |
 | Monodromy | 1 | [GeometricInertiaDescent/Main](Main.lean) → [LemmasPart07/Part02](../../Monodromy/LemmasPart07/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Evaluation](Evaluation.lean), imported by [Perf
 
 [Covers/Evaluation](Evaluation.lean) → [DeterminantResidueClass/CriticalVector](../DeterminantResidueClass/CriticalVector.lean) → … 22 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Evaluation.lean](Evaluation.lean#L119) at line 119
+## Statement of `rad_eq_zero`
 
-~~~lean
-theorem actLegFactor_bijective : Function.Bijective (actLegFactor Λ u w) :=
-~~~
+In this directory, [Covers.Polydisc](Polydisc.lean#L70) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L135) at line 135
+- $\lbrace o : X \rbrace$
 
-~~~lean
-theorem isCover_one : IsCover ((rhoL Λ N).comp (LegGrp.prod K _).ker.subtype) (prY Λ N) (𝔅.X {1} (Apart Λ _)) (𝔅.DistinctLegsLocus N) :=
-~~~
+The conclusion is
+
+$$
+D . \mathsf{rad} \thinspace o = 0 \leftrightarrow \forall i , D . T \thinspace o \thinspace i \thinspace 1 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rad_eq_zero
+    {o : X} :
+    D.rad o = 0 ↔ ∀ i, D.T o i 1 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Evaluation"]
+    m1["Polydisc"]
+    m2["Continuity"]
+    m3["Sections"]
+    m4["RadialClass"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Covers.Evaluation](Evaluation.lean) · [Covers.Polydisc](Polydisc.lean) · [Covers.Continuity](Continuity.lean) · [Covers.Sections](Sections.lean) · [Sheets.RadialClass](../Sheets/RadialClass.lean)
 
 ## Files here
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Diagonal | 3 | [Covers/Evaluation](Evaluation.lean) → [Diagonal/TorusAction](../Diagonal/TorusAction.lean) |
 | Sheets | 3 | [Covers/Main](Main.lean) → [Sheets/Descent](../Sheets/Descent.lean) |
 | TraceEstimate | 3 | [Covers/Main](Main.lean) → [TraceEstimate/Main](../TraceEstimate/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

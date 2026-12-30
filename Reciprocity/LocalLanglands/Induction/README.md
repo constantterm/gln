@@ -16,17 +16,65 @@ One exit from this directory is [InducedRepresentation](InducedRepresentation.le
 
 [Induction/InducedRepresentation](InducedRepresentation.lean) → [LGroup/Representations](../../../Results/Clauses/GaloisRepresentations/LGroup/Representations.lean) → [LGroup/Main](../../../Results/Clauses/GaloisRepresentations/LGroup/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [InducedRepresentation.lean](InducedRepresentation.lean#L71) at line 71
+## Statement of `loc_gal`
 
-~~~lean
-theorem s_indRep : St_indRep := by
-~~~
+In this directory, [Induction.InducedRepresentation](InducedRepresentation.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Burnside.lean](Burnside.lean#L111) at line 111
+- $\lbrace D : \mathsf{Datum} \rbrace$
 
-~~~lean
-theorem exists_frames {n : ℕ} (M : Set (Matrix (Fin n) (Fin n) ℂ)) (hM : ∀ X ∈ M, Xᴴ ∈ M) (V : Submodule ℂ (Fin n → ℂ))
-~~~
+- $( B : \mathsf{Base} \thinspace D )$
+
+- $\lbrace p : \mathsf{Nat} . \mathsf{Primes} \rbrace$
+
+- $\lbrace x : D . Z \rbrace$
+
+- $\lbrace \sigma : \mathsf{GQ} \rbrace$
+
+- $( h \sigma : \sigma \in \mathsf{WW} \thinspace k \thinspace ( D . \mathsf{prime} \thinspace p \thinspace x ) )$
+
+- $( c : \mathsf{SU2} )$
+
+The conclusion is
+
+$$
+D . \mathsf{gal} \thinspace ( D . \mathsf{loc} \thinspace p \thinspace x \thinspace \sigma \thinspace c ) = \sigma \land D . H \thinspace ( \mathsf{inc} \thinspace k ) \thinspace ( D . \mathsf{loc} \thinspace p \thinspace x \thinspace \sigma \thinspace c )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem loc_gal
+    {D : Datum}
+    (B : Base D)
+    {p : Nat.Primes}
+    {x : D.Z}
+    {σ : GQ}
+    (hσ : σ ∈ WW k (D.prime p x))
+    (c : SU2) :
+    D.gal (D.loc p x σ c) = σ ∧ D.H (inc k) (D.loc p x σ c)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Propositions"]
+    m1["InducedRepresentation"]
+    m2["MackeyFormula"]
+    m3["Representations"]
+    m4["BaseChange"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Compatibility.Propositions](../Compatibility/Propositions.lean) · [Induction.InducedRepresentation](InducedRepresentation.lean) · [Induction.MackeyFormula](MackeyFormula.lean) · [LGroup.Representations](../../../Results/Clauses/GaloisRepresentations/LGroup/Representations.lean) · [Consequences.BaseChange](../Consequences/BaseChange.lean)
 
 ## Files here
 
@@ -58,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Compatibility | 3 | [Induction/UnitaryRepresentations](UnitaryRepresentations.lean) → [Compatibility/Main](../Compatibility/Main.lean) |
 | Results | 2 | [Induction/InducedRepresentation](InducedRepresentation.lean) → [LGroup/Representations](../../../Results/Clauses/GaloisRepresentations/LGroup/Representations.lean) |
 | Consequences | 1 | [Induction/InducedRepresentation](InducedRepresentation.lean) → [Consequences/BaseChange](../Consequences/BaseChange.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

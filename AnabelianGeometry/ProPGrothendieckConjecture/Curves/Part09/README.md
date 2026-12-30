@@ -16,17 +16,45 @@ One exit from this directory is [Part05](Part05.lean), imported by [Curves/Lemma
 
 [Part09/Part05](Part05.lean) → [LemmasTwentyTwo/Part05](../LemmasTwentyTwo/Part05.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part05.lean](Part05.lean#L24) at line 24
+## Statement of `exists_mul_mem_or_inv_mul_mem`
 
-~~~lean
-theorem kummerRootsExist_holds : KummerRootsExist₂ := by
-~~~
+In this directory, [Part09.Part52](Part52.lean#L88) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part03.lean](Part03.lean#L168) at line 168
+- $( w : F )$
 
-~~~lean
-theorem eq_par (vc : ∀ c : Qb p, v (algebraMap _ F c) = ‖c‖) (P : IsSpecialFibrePoint₂ p v W) {B : Subring F} (l : ∀ b ∈ B, b ∈ W) (iv : ∀ a ∈ B, W.valuation a = 1 → a⁻¹ ∈ B) {s r : F} (rB : r ∈ B) (u :…
-~~~
+The conclusion is
+
+$$
+\exists b : R , \varphi \thinspace b \ne 0 \land ( w \cdot b \in R \lor w^{-1} \cdot b \in R )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mul_mem_or_inv_mul_mem
+    (w : F) :
+    ∃ b : R, φ b ≠ 0 ∧ (w * b ∈ R ∨ w⁻¹ * b ∈ R)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["Part52"]
+    m2["PointOverLargerField"]
+    m3["Part51"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [Part09.Part52](Part52.lean) · [OneFibre.PointOverLargerField](../../SurfaceGroupActions/OneFibre/PointOverLargerField.lean) · [Part09.Part51](Part51.lean)
 
 ## Files here
 
@@ -76,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Part02 | 11 | [Part09/Part07](Part07.lean) → [Part02/Part15](../Part02/Part15.lean) |
 | LemmasTwo | 4 | [Part09/Part03](Part03.lean) → [BasePoints/MemberOrder](../../LemmasTwo/Part26/CurvesPositiveCharacteristic/BasePoints/MemberOrder.lean) |
 | LemmasTwentyTwo | 1 | [Part09/Part05](Part05.lean) → [LemmasTwentyTwo/Part05](../LemmasTwentyTwo/Part05.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

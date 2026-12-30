@@ -16,17 +16,49 @@ One exit from this directory is [Part02](Part02.lean), imported by [EllipticCurv
 
 [RootInDisc/Part02](Part02.lean) → [ChordFunction/Main](../../EllipticCurves/ChordFunction/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part02.lean](Part02.lean#L99) at line 99
+## Statement of `laurentOfPowerSeries_C`
 
-~~~lean
-theorem boundedSeriesUnitCriterion_holds : BoundedSeriesUnitCriterion := by
-~~~
+In this directory, [RootInDisc.Part02](Part02.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [QuotientByLinearFactor.lean](QuotientByLinearFactor.lean#L56) at line 56
+- $( s : S )$
 
-~~~lean
-theorem weierstrassPreparationDegreeOne_holds : WeierstrassPreparationDegreeOne := by
-~~~
+Here $\mathbf{N1}$ denotes `LaurentOfPowerSeries`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace L \thinspace ( C \thinspace s ) = L . c \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem laurentOfPowerSeries_C
+    (s : S) :
+    LaurentOfPowerSeries L (C s) = L.c s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PowerSeriesNorm"]
+    m1["Part02"]
+    m2["QuotientByLinearFactor"]
+    m3["Main"]
+    m4["ChordUnit"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[RootInDisc.PowerSeriesNorm](PowerSeriesNorm.lean) · [RootInDisc.Part02](Part02.lean) · [RootInDisc.QuotientByLinearFactor](QuotientByLinearFactor.lean) · [ChordFunction.Main](../../EllipticCurves/ChordFunction/Main.lean) · [PointsNearOrigin.ChordUnit](../../EllipticCurves/PointsNearOrigin/ChordUnit.lean)
 
 ## Files here
 
@@ -55,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EllipticCurves | 6 | [RootInDisc/Part02](Part02.lean) → [ChordFunction/Main](../../EllipticCurves/ChordFunction/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

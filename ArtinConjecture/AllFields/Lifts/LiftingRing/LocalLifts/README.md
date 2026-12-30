@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Lifts/LiftingRin
 
 [LocalLifts/Main](Main.lean) → [LiftingRing/LocalLifts](../LocalLifts.lean) → … 17 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L161) at line 161
+## Statement of `eq_iff_elementCoord_eq`
 
-~~~lean
-theorem existsUnique_chart (c : b.Chart v) (r : Regular (pt ((residue R').comp f)) v) {Φ X : Mat n R} (e : triangularAlgebraMul t Φ X = triangularAlgebraMul t X Φ)
-~~~
+In this directory, [LocalLifts.ProPSubgroup](ProPSubgroup.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalHomomorphisms.lean](LocalHomomorphisms.lean#L196) at line 196
+- $\lbrace g \thinspace h : \mathsf{El} \thinspace n \thinspace R \rbrace$
 
-~~~lean
-theorem lift_tame (m : v ∈ b.ram) {φ : F.G} (fr : v.place.IsFrob F.G φ) {Φ X Z} (T : IsTame b t v φ Φ X Z)
-~~~
+The conclusion is
+
+$$
+g = h \leftrightarrow \forall i , \mathsf{cd} \thinspace g \thinspace i = \mathsf{cd} \thinspace h \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_iff_elementCoord_eq
+    {g h : El n R} :
+    g = h ↔ ∀ i, cd g i = cd h i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PadicPowers"]
+    m1["ProPSubgroup"]
+    m2["MemLp"]
+    m3["FirstOrderGroup"]
+    m4["LocalHomomorphisms"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LocalLifts.PadicPowers](PadicPowers.lean) · [LocalLifts.ProPSubgroup](ProPSubgroup.lean) · [Compatibility.MemLp](../../../../../ForMathlib/Compatibility/MemLp.lean) · [GeneratorsRelations.FirstOrderGroup](../../../GaloisPoints/GeneratorsRelations/FirstOrderGroup.lean) · [LocalLifts.LocalHomomorphisms](LocalHomomorphisms.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LocalLifts.lean | 1 | [LocalLifts/Main](Main.lean) → [LiftingRing/LocalLifts](../LocalLifts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

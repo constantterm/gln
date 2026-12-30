@@ -16,17 +16,60 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/HidaFam
 
 [FixedComponent/Main](Main.lean) → [HidaFamilies/FirstConclusion](../../Assembly/HidaFamilies/FirstConclusion.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `eq_levelwiseGaloisAction_of_actRel`
 
-~~~lean
-theorem ArtinGalois.Fam.simplePointUniqueComponentImplication_holds : ArtinGalois.Fam.SimplePointUniqueComponentImplication := by
-~~~
+In this directory, [FixedComponent.OccurringPoints](OccurringPoints.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OccurringPoints.lean](OccurringPoints.lean#L164) at line 164
+- $\lbrace a : \mathsf{AbsGaloisRat} \rbrace$
 
-~~~lean
-theorem occurs_comp_levelwiseGaloisAction {a : AbsGaloisRat} (ha : GalK D a) {i : ℕ} (h : C.OccursInDegree i z) : C.OccursInDegree i (z.comp (levelwiseGaloisAction ha)) := by
-~~~
+- $( \mathsf{ha} : \mathsf{GalK} \thinspace D \thinspace a )$
+
+- $\lbrace t \thinspace t^{\prime} : \mathsf{bT} \thinspace D \thinspace c \rbrace$
+
+- $( h : \mathsf{ActRel} \thinspace a \thinspace t \thinspace t^{\prime} )$
+
+Here $\mathbf{N1}$ denotes `levelwiseGaloisAction`.
+
+The conclusion is
+
+$$
+t^{\prime} = \mathbf{N1} \thinspace \mathsf{ha} \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_levelwiseGaloisAction_of_actRel
+    {a : AbsGaloisRat}
+    (ha : GalK D a)
+    {t t' : bT D c}
+    (h : ActRel a t t') :
+    t' = levelwiseGaloisAction ha t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OccurrenceByKernel"]
+    m1["OccurringPoints"]
+    m2["GaloisAction"]
+    m3["MatrixOperators"]
+    m4["LocalQuotient"]
+    m5["Places"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AuxiliaryFamilies.OccurrenceByKernel](../AuxiliaryFamilies/OccurrenceByKernel.lean) · [FixedComponent.OccurringPoints](OccurringPoints.lean) · [InvariantForms.GaloisAction](../InvariantForms/GaloisAction.lean) · [ComplexIndependence.MatrixOperators](../ComplexIndependence/MatrixOperators.lean) · [FixedComponent.LocalQuotient](LocalQuotient.lean) · [GaloisInvariance.Places](../GaloisInvariance/Places.lean)
 
 ## Files here
 
@@ -60,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [FixedComponent/Main](Main.lean) → [HidaFamilies/FirstConclusion](../../Assembly/HidaFamilies/FirstConclusion.lean) |
 | GaloisInvariance | 1 | [FixedComponent/OccurringPoints](OccurringPoints.lean) → [GaloisInvariance/Places](../GaloisInvariance/Places.lean) |
 | SolubleLayers | 1 | [FixedComponent/Main](Main.lean) → [Assembly/FixedPrimesPreliminaries](../../../SolubleLayers/LinearMethod/Assembly/FixedPrimesPreliminaries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

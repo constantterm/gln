@@ -16,17 +16,47 @@ One exit from this directory is [DeepPrimeLift](DeepPrimeLift.lean), imported by
 
 [TameLift/DeepPrimeLift](DeepPrimeLift.lean) → [ObstructionCocycle/TameTriviality](../ObstructionCocycle/TameTriviality.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DeepPrimeLift.lean](DeepPrimeLift.lean#L157) at line 157
+## Statement of `frob_mem_dec`
 
-~~~lean
-theorem exists_localLift {D : Setting p} {A : D.Cls} {S : D.K.Lev} (hSA : D.IsLevel A.set S) (L : Dom E) (c : Cmp D.K n L)
-~~~
+In this directory, [TameLift.IdealLinearMaps](IdealLinearMaps.lean#L190) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L28) at line 28
+- $( v : F . \mathsf{Prime} )$
 
-~~~lean
-theorem tame_of_hasLocalLift {D : Setting p} {S : D.K.Lev} (L : Dom E) (c : Cmp D.K n L) (hc : ∀ v, IsLift (c v))
-~~~
+The conclusion is
+
+$$
+\mathsf{frob} \thinspace v \in \mathsf{Dec} \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem frob_mem_dec
+    (v : F.Prime) :
+    frob v ∈ Dec v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SetTheoreticLift"]
+    m1["IdealLinearMaps"]
+    m2["Continuity"]
+    m3["CorrectedLift"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ObstructionCocycle.SetTheoreticLift](../ObstructionCocycle/SetTheoreticLift.lean) · [TameLift.IdealLinearMaps](IdealLinearMaps.lean) · [TameLift.Continuity](Continuity.lean) · [ObstructionCocycle.CorrectedLift](../ObstructionCocycle/CorrectedLift.lean) · [TameLift.Main](Main.lean)
 
 ## Files here
 
@@ -55,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ObstructionCocycle | 2 | [TameLift/DeepPrimeLift](DeepPrimeLift.lean) → [ObstructionCocycle/TameTriviality](../ObstructionCocycle/TameTriviality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

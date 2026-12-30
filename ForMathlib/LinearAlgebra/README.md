@@ -16,17 +16,53 @@ One exit from this directory is [Nilpotent/Basic](Nilpotent/Basic.lean), importe
 
 [Nilpotent/Basic](Nilpotent/Basic.lean) → [Galois/UnipotentFiniteImage](../../Reciprocity/FontaineMazur/Traces/Galois/UnipotentFiniteImage.lean) → … 4 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [Nilpotent/Basic.lean](Nilpotent/Basic.lean#L48) at line 48
+## Statement of `elim_eq_zero_iff`
 
-~~~lean
-theorem pow_eq_zero_of_isNilpotent_of_card_le (hM : IsNilpotent M) {k : ℕ}
-~~~
+In this directory, [LinearAlgebra.MatrixOnTuples](MatrixOnTuples.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Rank/Basic.lean](Rank/Basic.lean#L130) at line 130
+- $[ \mathsf{Zero} \thinspace \gamma ]$
 
-~~~lean
-theorem exists_leftInverse_of_injOn [Fintype α] {V : Submodule K (ι → K)} {A : Matrix α ι K}
-~~~
+- $\lbrace x : \alpha \to \gamma \rbrace$
+
+- $\lbrace y : \beta \to \gamma \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{Sum} . \mathsf{elim} \thinspace x \thinspace y = 0 \leftrightarrow x = 0 \land y = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem elim_eq_zero_iff
+    [Zero γ]
+    {x : α → γ}
+    {y : β → γ} :
+    Sum.elim x y = 0 ↔ x = 0 ∧ y = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["MatrixOnTuples"]
+    m2["JetMatrix"]
+    m3["KroneckerRowNorms"]
+    m4["Premodule"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Compatibility02.Lemmas](../Compatibility02/Lemmas.lean) · [LinearAlgebra.MatrixOnTuples](MatrixOnTuples.lean) · [ProjectiveLine.JetMatrix](../Polynomial/ProjectiveLine/JetMatrix.lean) · [Twists.KroneckerRowNorms](../../AutomorphicForms/EigenvalueOneQuarter/ExactProducts/Twists/KroneckerRowNorms.lean) · [RankModule.Premodule](../../GaussianModel/AbcAndZeta/Foundations/RankModule/Premodule.lean)
 
 ## Subdirectories
 
@@ -80,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GeometryOfNumbers | 5 | [Determinant/MaximalDeterminantBasis](Determinant/MaximalDeterminantBasis.lean) → [GeometryOfNumbers/Minkowski](../GeometryOfNumbers/Minkowski.lean) |
 | NumberField | 5 | [Determinant/Bounds](Determinant/Bounds.lean) → [House/Bounds](../NumberField/House/Bounds.lean) |
 | Analysis | 4 | [CayleyTransform/Defs](CayleyTransform/Defs.lean) → [Proof/Defs](../Analysis/WeylIntegration/Proof/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

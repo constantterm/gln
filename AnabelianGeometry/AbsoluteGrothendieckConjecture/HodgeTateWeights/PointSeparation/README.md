@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [PointSeparation/Main](Main.lean) → [HodgeTateWeights/EigensectionCount](../EigensectionCount.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `constantsEmbedding_mem_constants`
 
-~~~lean
-theorem points_separated_by_forms : Sep_Cut p := by
-~~~
+In this directory, [PointSeparation.TranscendentalEvaluation](TranscendentalEvaluation.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PlacesOverPoint.lean](PlacesOverPoint.lean#L41) at line 41
+- $( s : \mathsf{Qb} \thinspace p )$
 
-~~~lean
-theorem dx_local_parameter_eq_one [FiniteDimensional (RatFunc (Qb p)) (T.M V)] (a : Qb p) :
-~~~
+Here $\mathbf{N1}$ denotes `constantsEmbedding`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace G \thinspace s \in G . C^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem constantsEmbedding_mem_constants
+    (s : Qb p) :
+    constantsEmbedding G s ∈ G.C'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TranscendentalValuations"]
+    m1["TranscendentalEvaluation"]
+    m2["Statement"]
+    m3["EmbeddingsOnConstants"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[PointSeparation.TranscendentalValuations](TranscendentalValuations.lean) · [PointSeparation.TranscendentalEvaluation](TranscendentalEvaluation.lean) · [SemilinearTower.Statement](../SemilinearTower/Statement.lean) · [PointSeparation.EmbeddingsOnConstants](EmbeddingsOnConstants.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 4 | [PointSeparation/Main](Main.lean) → [PointSeparation/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/HodgeTateWeights/PointSeparation/Main.lean) |
 | EigensectionCount.lean | 1 | [PointSeparation/Main](Main.lean) → [HodgeTateWeights/EigensectionCount](../EigensectionCount.lean) |
 | MarkedLineExtensions | 1 | [PointSeparation/TranscendentalValuations](TranscendentalValuations.lean) → [CuspExponent/PolynomialInvariants](../../MarkedLineExtensions/CuspExponent/PolynomialInvariants.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/Verti
 
 [BoundedParameters/Main](Main.lean) → [VerticalStripBounds/RamifiedPlacesSupport](../../LFunctions/VerticalStripBounds/RamifiedPlacesSupport.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L39) at line 39
+## Statement of `exPhi`
 
-~~~lean
-theorem ArtinGalois.BoundedStepLemmas.boundedParameters_holds : ArtinGalois.BoundedStepLemmas.BoundedImageNoMonodromy := by
-~~~
+In this directory, [BoundedParameters.FrobeniusExists](FrobeniusExists.lean#L6) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Support.lean](Support.lean#L10) at line 10
+- $( x : \mathbf{N1} . \mathsf{LF} )$
 
-~~~lean
-theorem ArtinGalois.StepBoundSupport.bdSupp_holds : ArtinGalois.StepBoundSupport.BdSupp := by
-~~~
+Here $\mathbf{N1}$ denotes `LocalCorrespondence`.
+
+The conclusion is
+
+$$
+\exists \Phi : x . W , \mathbf{N1} . \mathsf{LF} . \mathsf{deg} \thinspace \Phi = - 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exPhi
+    (x : LocalCorrespondence.LF) :
+    ∃ Φ : x.W, LocalCorrespondence.LF.deg Φ = -1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteExtensions"]
+    m1["FrobeniusExists"]
+    m2["WeilGroupDegree"]
+    m3["CongruenceElements"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[LocalLanglands.FiniteExtensions](../../../../Reciprocity/RegularWeight/PadicGroups/LocalLanglands/FiniteExtensions.lean) · [BoundedParameters.FrobeniusExists](FrobeniusExists.lean) · [BoundedParameters.WeilGroupDegree](WeilGroupDegree.lean) · [ConductorBounds.CongruenceElements](../../GaloisRepresentations/ConductorBounds/CongruenceElements.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 3 | [BoundedParameters/Main](Main.lean) → [BoundedParameters/LocalConsequences](../../GaloisRepresentations/BoundedParameters/LocalConsequences.lean) |
 | LFunctions | 2 | [BoundedParameters/Main](Main.lean) → [VerticalStripBounds/RamifiedPlacesSupport](../../LFunctions/VerticalStripBounds/RamifiedPlacesSupport.lean) |
 | AutomorphicForms | 1 | [BoundedParameters/Main](Main.lean) → [Towers/TopFieldAssembly](../../AutomorphicForms/Towers/TopFieldAssembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

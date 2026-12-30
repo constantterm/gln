@@ -16,17 +16,56 @@ One exit from this directory is [AdditiveLimits](AdditiveLimits.lean), imported 
 
 [Purity/AdditiveLimits](AdditiveLimits.lean) → [Rigidity/Statement](../Statement.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AdditiveLimits.lean](AdditiveLimits.lean#L27) at line 27
+## Statement of `IsRate.bound`
 
-~~~lean
-theorem exists_limits (S : Stage L Z) {M : Frame Z} (h : M.Integral S.T) {x y} (a : IsIntegralIn S.T E (M.val x)) (b : IsIntegralIn S.T E (M.val y)) :
-~~~
+In this directory, [Purity.Growth](Growth.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CayleyHamilton.lean](CayleyHamilton.lean#L78) at line 78
+- $( h : \mathsf{IsRate} \thinspace C \thinspace \beta \thinspace t )$
 
-~~~lean
-theorem norm_map_sum_le {s : Multiset ℂ} {σ : ℂ →+* ℂ} {B : ℝ} (h : ∀ α ∈ s, ‖σ α‖ ≤ B) : ‖σ s.sum‖ ≤ s.card * B := by
-~~~
+- $( c : 0 \lt C )$
+
+- $\lbrace \gamma \rbrace$
+
+- $( l : \beta \lt \gamma )$
+
+The conclusion is
+
+$$
+\exists K , \forall \xi \thinspace y , \mathsf{Typical} \thinspace C \thinspace t \thinspace \xi \thinspace ( \mathsf{exp} \thinspace y ) \to y \le \gamma \cdot \xi + K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsRate.bound
+    (h : IsRate C β t)
+    (c : 0 < C)
+    {γ}
+    (l : β < γ) :
+    ∃ K, ∀ ξ y, Typical C t ξ (exp y) → y ≤ γ * ξ + K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlaceFilter"]
+    m1["Growth"]
+    m2["IsolationHypotheses"]
+    m3["PowerSums"]
+    m4["PurityTheorem"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Purity.PlaceFilter](PlaceFilter.lean) · [Purity.Growth](Growth.lean) · [Rigidity.IsolationHypotheses](../IsolationHypotheses.lean) · [IntegerTraces.PowerSums](../../../Foundations/SlidingFunctions/IntegerTraces/PowerSums.lean) · [Purity.PurityTheorem](PurityTheorem.lean)
 
 ## Files here
 
@@ -64,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Frames.lean | 2 | [Purity/Kronecker](Kronecker.lean) → [Rigidity/Frames](../Frames.lean) |
 | Main.lean | 2 | [Purity/FrobeniusClasses](FrobeniusClasses.lean) → [Rigidity/Main](../Main.lean) |
 | Companions | 1 | [Purity/PlaceFilter](PlaceFilter.lean) → [Residues/OverlappingIntervals](../../Companions/Residues/OverlappingIntervals.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Convolution](Convolution.lean), imported by [As
 
 [IwahoriKernels/Convolution](Convolution.lean) → [Reciprocity/ParahoricLifting](../../Assembly/Reciprocity/ParahoricLifting.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Convolution.lean](Convolution.lean#L563) at line 563
+## Statement of `psi_in`
 
-~~~lean
-theorem iwahoriCommutation_holds : ChangeOfWeight.IwahoriHeckeAction.HeckeOperatorsCommute₃ := by
-~~~
+In this directory, [IwahoriKernels.KernelExistence](KernelExistence.lean#L200) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IwahoriIndicator.lean](IwahoriIndicator.lean#L424) at line 424
+- $( i : \mathbb{N} )$
 
-~~~lean
-theorem torusOperatorHecke_holds : UtH := by
-~~~
+The conclusion is
+
+$$
+\mathsf{psi} \thinspace F \thinspace \mu \thinspace i \in E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem psi_in
+    (i : ℕ) :
+    psi F μ i ∈ E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClearingDenominators"]
+    m1["KernelExistence"]
+    m2["IwahoriSplitting"]
+    m3["Statements"]
+    m4["ConstantsAndPolynomials"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[IwahoriKernels.ClearingDenominators](ClearingDenominators.lean) · [IwahoriKernels.KernelExistence](KernelExistence.lean) · [IwahoriKernels.IwahoriSplitting](IwahoriSplitting.lean) · [IwahoriKernels.Statements](Statements.lean) · [KernelOperators.ConstantsAndPolynomials](../KernelOperators/ConstantsAndPolynomials.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 3 | [IwahoriKernels/Convolution](Convolution.lean) → [Reciprocity/ParahoricLifting](../../Assembly/Reciprocity/ParahoricLifting.lean) |
 | Families | 2 | [IwahoriKernels/Convolution](Convolution.lean) → [Patching/ProductOverPlacesKilling](../../Families/Patching/ProductOverPlacesKilling.lean) |
 | KernelOperators | 2 | [IwahoriKernels/ClearingDenominators](ClearingDenominators.lean) → [KernelOperators/ConstantsAndPolynomials](../KernelOperators/ConstantsAndPolynomials.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

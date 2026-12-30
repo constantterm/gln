@@ -16,17 +16,46 @@ One exit from this directory is [SphericalAlmostEverywhere](SphericalAlmostEvery
 
 [BaseChangeSupport/SphericalAlmostEverywhere](SphericalAlmostEverywhere.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SphericalAlmostEverywhere.lean](SphericalAlmostEverywhere.lean#L29) at line 29
+## Statement of `ArtinGalois.Fam.toralParameterOfSupportToral_holds`
 
-~~~lean
-theorem ArtinGalois.Fam.toralParameterOfSupportToral_holds : ArtinGalois.Fam.ToralParameterOfSupportToral := by
-~~~
+In this directory, [BaseChangeSupport.SphericalAlmostEverywhere](SphericalAlmostEverywhere.lean#L29) gives the following theorem. Section variables and instances remain in scope.
 
-From [SupportFromBelow.lean](SupportFromBelow.lean#L155) at line 155
+Here $\mathbf{N1}$ denotes `ToralParameterOfSupportToral`.
 
-~~~lean
-theorem perm (hT : ArtinGalois.Fam.SuppTor) (hn : 0 < n) (hv : und h w = v) (u : π.Unitary) (u' : p.Unitary)
-~~~
+The conclusion is
+
+$$
+\mathsf{ArtinGalois} . \mathsf{Fam} . \mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ArtinGalois.Fam.toralParameterOfSupportToral_holds :
+    ArtinGalois.Fam.ToralParameterOfSupportToral
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SupportFromBelow"]
+    m1["SphericalAlmost<br/>Everywhere"]
+    m2["Part02"]
+    m3["Families"]
+    m4["Part04"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[BaseChangeSupport.SupportFromBelow](SupportFromBelow.lean) · [BaseChangeSupport.SphericalAlmostEverywhere](SphericalAlmostEverywhere.lean) · [Assembly.Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) · [Assembly.Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) · [Assembly.Part04](../../../SolubleLayers/LinearMethod/Assembly/Part04.lean)
 
 ## Files here
 
@@ -61,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 5 | [BaseChangeSupport/SphericalAlmostEverywhere](SphericalAlmostEverywhere.lean) → [Assembly/AuxiliaryHeckeAlgebra](../../../SolubleLayers/LinearMethod/Assembly/AuxiliaryHeckeAlgebra.lean) |
 | Assembly | 1 | [BaseChangeSupport/SphericalAlmostEverywhere](SphericalAlmostEverywhere.lean) → [HidaFamilies/AutomorphicHypotheses02](../../Assembly/HidaFamilies/AutomorphicHypotheses02.lean) |
 | CyclicStep | 1 | [BaseChangeSupport/SphericalAlmostEverywhere](SphericalAlmostEverywhere.lean) → [CyclicStep/BoundednessOfSums](../CyclicStep/BoundednessOfSums.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

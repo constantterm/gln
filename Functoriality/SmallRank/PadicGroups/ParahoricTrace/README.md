@@ -16,17 +16,49 @@ One exit from this directory is [ParahoricCells](ParahoricCells.lean), imported 
 
 [ParahoricTrace/ParahoricCells](ParahoricCells.lean) → [UnitaryGroups/FromShimuraVariety](../../GaloisRepresentations/UnitaryGroups/FromShimuraVariety.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ParahoricCells.lean](ParahoricCells.lean#L1106) at line 1106
+## Statement of `m1_lt`
 
-~~~lean
-theorem l3' (h1 : L1) : L3 := l3 h1 (SimpleTraceFormula.iwahoriDoubleCosetTrace_of_smoothOperatorCalculus SimpleTraceFormula.operatorDatum)
-~~~
+In this directory, [ParahoricTrace.ParahoricCells](ParahoricCells.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LeviDoubleCosets.lean](LeviDoubleCosets.lean#L1466) at line 1466
+- $\lbrace a \thinspace b : \mathsf{Fin} \thinspace N \rbrace$
 
-~~~lean
-theorem l1 : L1 := by
-~~~
+The conclusion is
+
+$$
+\mathsf{m1} \thinspace N \thinspace a \lt \mathsf{m1} \thinspace N \thinspace b \leftrightarrow a \ne 0 \land b = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem m1_lt
+    {a b : Fin N} :
+    m1 N a < m1 N b ↔ a ≠ 0 ∧ b = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GeneralLinearGroup"]
+    m1["ParahoricCells"]
+    m2["GroupAlgebraOperators"]
+    m3["ConvolutionOperators"]
+    m4["FromShimuraVariety"]
+    m5["SphericalUniqueness"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Characters.GeneralLinearGroup](../Characters/GeneralLinearGroup.lean) · [ParahoricTrace.ParahoricCells](ParahoricCells.lean) · [WeightCongruences.GroupAlgebraOperators](../../AutomorphicForms/WeightCongruences/GroupAlgebraOperators.lean) · [Characters.ConvolutionOperators](../Characters/ConvolutionOperators.lean) · [UnitaryGroups.FromShimuraVariety](../../GaloisRepresentations/UnitaryGroups/FromShimuraVariety.lean) · [SphericalOperators.SphericalUniqueness](../../HeckeAlgebras/SphericalOperators/SphericalUniqueness.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reciprocity | 2 | [ParahoricTrace/IntegralMatrixReduction](IntegralMatrixReduction.lean) → [OrdinaryCount/CosetCount](../../../../Reciprocity/RegularWeight/HeckeAlgebras/OrdinaryCount/CosetCount.lean) |
 | ArtinConjecture | 1 | [ParahoricTrace/ParahoricCells](ParahoricCells.lean) → [SatakeIsomorphism/HeckeEigenvalues](../../../../ArtinConjecture/GaloisFields/HeckeAlgebras/SatakeIsomorphism/HeckeEigenvalues.lean) |
 | HeckeAlgebras | 1 | [ParahoricTrace/ParahoricCells](ParahoricCells.lean) → [SphericalOperators/SphericalUniqueness](../../HeckeAlgebras/SphericalOperators/SphericalUniqueness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

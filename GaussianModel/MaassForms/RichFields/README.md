@@ -16,17 +16,49 @@ One exit from this directory is [Mixture](Mixture.lean), imported by [LanglandsG
 
 [RichFields/Mixture](Mixture.lean) → [HardSubspaces/Defs](../../LanglandsGroup/HardSubspaces/Defs.lean) → [LanglandsGroup/Statement](../../LanglandsGroup/Statement.lean) → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [Mixture.lean](Mixture.lean#L392) at line 392
+## Statement of `projAlong_eq_iff`
 
-~~~lean
-theorem _root_.GaussianFoundations.Galois.SubField.HasPackings.exists_uniform (h : k.HasPackings) (α : Type*) [Fintype α] [Nonempty α] (c : S.Countable) :
-~~~
+In this directory, [RichFields.ExactIsomorphism](ExactIsomorphism.lean#L95) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AmbientField.lean](AmbientField.lean#L35) at line 35
+- $\lbrace x \thinspace y \rbrace$
 
-~~~lean
-theorem ht_down (e' : Neutral E') (x : Bdl X) (o : On c.newᶜ X) (lo : E'.pow κ ≤ X) (hi : X ≤ E.pow κ) : ht (c.down X) = ht X / (rk E - rk E') := by
-~~~
+The conclusion is
+
+$$
+\mathsf{projAlong} \thinspace i \thinspace x = y \leftrightarrow y \in X \land x - y \in C
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem projAlong_eq_iff
+    {x y} :
+    projAlong i x = y ↔ y ∈ X ∧ x - y ∈ C
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Complement"]
+    m1["ExactIsomorphism"]
+    m2["Transport"]
+    m3["Cancellation"]
+    m4["GenericMaps"]
+    m5["FaceEmbedding"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[RichFields.Complement](Complement.lean) · [RichFields.ExactIsomorphism](ExactIsomorphism.lean) · [Classes.Transport](../../Foundations/Classes/Transport.lean) · [RichFields.Cancellation](Cancellation.lean) · [RichFields.GenericMaps](GenericMaps.lean) · [Charges.FaceEmbedding](../HardSubspace/Charges/FaceEmbedding.lean)
 
 ## Subdirectories
 
@@ -94,5 +126,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SteinbergForms | 126 | [RichFields/CompositumEmbedding](CompositumEmbedding.lean) → [Model/FreeComposita](../../SteinbergForms/Model/FreeComposita.lean) |
 | AllRanks | 58 | [RichFields/AmbientField](AmbientField.lean) → [AmbientModel/Defs](../../AllRanks/AmbientModel/Defs.lean) |
 | TwoLegs | 22 | [RichFields/Point](Point.lean) → [Ideles/Main](../TwoLegs/Ideles/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

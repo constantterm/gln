@@ -16,17 +16,51 @@ One exit from this directory is [ChartHypotheses](ChartHypotheses.lean), importe
 
 [Forms/ChartHypotheses](ChartHypotheses.lean) → [LimitComparison/Charts](../LimitComparison/Charts.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ChartHypotheses.lean](ChartHypotheses.lean#L39) at line 39
+## Statement of `exists_width`
 
-~~~lean
-theorem Forms.farSides_mem {m W} (h : m ≤ W) (q p) : farSides (m + 1) q p ∈ Nets.within _ W := by
-~~~
+In this directory, [Forms.MatrixLengths](MatrixLengths.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L10) at line 10
+- $[ \mathsf{Finite} \thinspace a ]$
 
-~~~lean
-theorem numbers (large : m ≤ W) : ∃ s₀, ∀ {C : Bool → Chart (m + 1)} [∀ p, letI := (C p).datum; HasRationals (C p).K] {Q : Rational C} {q : Bool → ℕ} [∀ p, NeZero (q p)] {Z}
-~~~
+- $[ \mathsf{Finite} \thinspace b ]$
+
+- $( f : \mathsf{Matrix} \thinspace a \thinspace b \thinspace A )$
+
+The conclusion is
+
+$$
+\exists t \ge 0 , \forall i \thinspace j , f \thinspace i \thinspace j \in \mathsf{form} \thinspace ( \mathsf{dg} \thinspace t )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_width
+    [Finite a]
+    [Finite b]
+    (f : Matrix a b A) :
+    ∃ t ≥ 0, ∀ i j, f i j ∈ form (dg t)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Independence"]
+    m1["MatrixLengths"]
+    m2["PermutationAction"]
+    m3["FormAxioms"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[OperatorsAndLabels.Independence](../../../Foundations/Laurent/OperatorsAndLabels/Independence.lean) · [Forms.MatrixLengths](MatrixLengths.lean) · [Rounding.PermutationAction](../../Cycles/Rounding/PermutationAction.lean) · [Forms.FormAxioms](FormAxioms.lean)
 
 ## Files here
 
@@ -91,5 +125,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LimitComparison | 4 | [Forms/ChartHypotheses](ChartHypotheses.lean) → [LimitComparison/Charts](../LimitComparison/Charts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

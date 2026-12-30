@@ -16,17 +16,49 @@ One exit from this directory is [Closure/Main](Closure/Main.lean), imported by [
 
 [Closure/Main](Closure/Main.lean) → [Descent/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Closure/Main.lean](Closure/Main.lean#L44) at line 44
+## Statement of `fn_eq`
 
-~~~lean
-theorem DegreeOneModuleWithFarModel.exists_model (h : HasDiagonals S) {v} (W : DegreeOneModuleWithFarModel F v) :
-~~~
+In this directory, [DirectImage.Basic](Basic.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AuxiliarySystems/FlatProducts.lean](AuxiliarySystems/FlatProducts.lean#L126) at line 126
+- $( A : \Omega . \mathsf{Sub} \thinspace \mathsf{Unit} )$
 
-~~~lean
-theorem hull_mem (o : X.Over V.const V.field) (y0 : 0 < y) (l : 0 ≤ Λ) : V.hull X (fun _ => y) Λ ∈ Set.Icc 0 Λ :=
-~~~
+The conclusion is
+
+$$
+\mathsf{fn} \thinspace S \thinspace f \thinspace A = \mathsf{up} \thinspace f \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fn_eq
+    (A : Ω.Sub Unit) :
+    fn S f A = up f A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["DirectImage.Basic"]
+    m2["SectionCount"]
+    m3["Modules.Basic"]
+    m4["ImageTerm"]
+    m5["LatticePlacement"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[DirectImage.Defs](Defs.lean) · [DirectImage.Basic](Basic.lean) · [DirectImage.SectionCount](SectionCount.lean) · [Modules.Basic](../Modules/Basic.lean) · [DirectImage.ImageTerm](ImageTerm.lean) · [Sides.LatticePlacement](../Sides/LatticePlacement.lean)
 
 ## Subdirectories
 
@@ -79,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Frames | 2 | [AuxiliarySystems/DegreeAdditivity](AuxiliarySystems/DegreeAdditivity.lean) → [Frames/HullBase](../Frames/HullBase.lean) |
 | Pairing | 2 | [DirectImage/Basic](Basic.lean) → [Pairing/LowerBoundTransport](../Pairing/LowerBoundTransport.lean) |
 | SecondReduction | 2 | [AuxiliarySystems/FlatProducts](AuxiliarySystems/FlatProducts.lean) → [RetractionInequality/SubsheafGrowth](../../SecondReduction/TwoPrimes/ValuationExtension/RetractionInequality/SubsheafGrowth.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

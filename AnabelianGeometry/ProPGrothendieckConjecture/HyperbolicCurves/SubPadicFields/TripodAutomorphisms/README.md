@@ -16,17 +16,47 @@ One exit from this directory is [SixMaps](SixMaps.lean), imported by [Hyperbolic
 
 [TripodAutomorphisms/SixMaps](SixMaps.lean) → [InertiaGroups/UnramifiedCharacters](../../InertiaGroups/UnramifiedCharacters.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SixMaps.lean](SixMaps.lean#L59) at line 59
+## Statement of `conjugationGraphRel_iff_apply_eq`
 
-~~~lean
-theorem mem_anharmonic_orbit_of_valuation_eq_one (g : K⟮x⟯ = L) (u : ∀ V, IsPlaceTrivialOnConstants K V → V.valuation (t * (1 - t)) = 1 → V.valuation (x * (1 - x)) = 1) :
-~~~
+In this directory, [TripodAutomorphisms.Graph](Graph.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L111) at line 111
+- $\lbrace u \thinspace v : \Gamma \rbrace$
 
-~~~lean
-theorem n6_of (gs : SubPadicGaloisFieldClass) (sm : TrivialCentraliserInfiniteImageUp) (cf : TrivialActionPreservesCusps) (nf : FullGroupMapsGeometric) : N6 := (fun _ : TrivialActionPreservesCusps => n6…
-~~~
+Here $\mathbf{N1}$ denotes `conjugationGraphRel`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace \Gamma \thinspace \kappa \thinspace z \thinspace u \thinspace v \leftrightarrow z \thinspace ( h \thinspace u ) = h \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conjugationGraphRel_iff_apply_eq
+    {u v : Γ} :
+    conjugationGraphRel Γ κ z u v ↔ z (h u) = h v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FieldClass"]
+    m1["Graph"]
+    m2["Main"]
+    m3["MapOfLine"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Reductions.FieldClass](../../Reductions/FieldClass.lean) · [TripodAutomorphisms.Graph](Graph.lean) · [TripodAutomorphisms.Main](Main.lean) · [GaloisTowers.MapOfLine](../../BigImage/GaloisTowers/MapOfLine.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PuncturedCurves | 3 | [TripodAutomorphisms/Main](Main.lean) → [PuncturedCurves/Assembly](../../PuncturedCurves/Assembly.lean) |
 | FourPuncturedLine | 2 | [TripodAutomorphisms/SixMaps](SixMaps.lean) → [FourPuncturedLine/KummerRoots](../../../FourPuncturedLine/KummerRoots.lean) |
 | AbsoluteProP | 1 | [TripodAutomorphisms/SixMaps](SixMaps.lean) → [Families/KummerBasis](../../../AbsoluteProP/Families/KummerBasis.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [CoverOrbits](CoverOrbits.lean), imported by [Ra
 
 [Reductive/CoverOrbits](CoverOrbits.lean) → [Tempered/Main](../../Ramified/Tempered/Main.lean) → [Ramified/Main](../../Ramified/Main.lean) → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CoverOrbits.lean](CoverOrbits.lean#L70) at line 70
+## Statement of `exists_factors`
 
-~~~lean
-theorem exists_fibre (μ : Measure (G.Space E)) [SigmaFinite μ] [SMulInvariantMeasure (G.points 𝔸[E]) _ μ] {f f' : G.Space E → ℝ≥0∞}
-~~~
+In this directory, [Reductive.SimplyConnectedCover](SimplyConnectedCover.lean#L108) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L92) at line 92
+- $( x : G . \mathsf{points} \thinspace R )$
 
-~~~lean
-theorem arthur_of_cover (h : (G.cover F).Arthur) : G.Arthur := fun E _ _ v _ s => ⟨s.central, h E v _ (s.cover F)⟩
-~~~
+The conclusion is
+
+$$
+\exists z \thinspace s , G . \mathsf{tor} \thinspace z \cdot G . \mathsf{proj} \thinspace F \thinspace s = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_factors
+    (x : G.points R) :
+    ∃ z s, G.tor z * G.proj F s = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Product"]
+    m1["SimplyConnectedCover"]
+    m2["Reductive"]
+    m3["Points"]
+    m4["CoverHecke"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ChevalleyGroup.Product](../../ChevalleyGroup/Product.lean) · [Reductive.SimplyConnectedCover](SimplyConnectedCover.lean) · [Statement.Reductive](../../Statement/Reductive.lean) · [Arithmetic.Points](../../Arithmetic/Points.lean) · [Reductive.CoverHecke](CoverHecke.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 1 | [Reductive/Main](Main.lean) → [Spectrum/Main](../Main.lean) |
 | Ramified | 1 | [Reductive/CoverOrbits](CoverOrbits.lean) → [Tempered/Main](../../Ramified/Tempered/Main.lean) |
 | Results | 1 | [Reductive/CoverOrbits](CoverOrbits.lean) → [SplitGroups/AdelicQuotientTopology](../../../../Results/AllFields/SplitGroups/AdelicQuotientTopology.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Local/HodgeTate/
 
 [Windows/Main](Main.lean) → [HodgeTate/ArithmeticTraceDivisibility](../../HodgeTate/ArithmeticTraceDivisibility.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L35) at line 35
+## Statement of `interval_le`
 
-~~~lean
-theorem exists_ideals [IsAlgClosed L] {M : Models} (windows : HasWindows G T.places M) :
-~~~
+In this directory, [Windows.WindowLaws](WindowLaws.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AboveDepth.lean](AboveDepth.lean#L72) at line 72
+- $( \mathsf{lower} : a \le a^{\prime} )$
 
-~~~lean
-theorem IsBlindLowDigitIndependent.collapse {W : ReceivesPaths X G V} {δ : Λ} (blind : IsBlindLowDigitIndependent W δ) (pos : 0 < δ)
-~~~
+- $( \mathsf{upper} : a^{\prime} + l^{\prime} \le a + l )$
+
+The conclusion is
+
+$$
+\mathsf{interval} \thinspace a^{\prime} \thinspace l^{\prime} \le \mathsf{interval} \thinspace a \thinspace l
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem interval_le
+    (lower : a ≤ a')
+    (upper : a' + l' ≤ a + l) :
+    interval a' l' ≤ interval a l
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["WindowLaws"]
+    m2["Ground"]
+    m3["BlindLowDigits"]
+    m4["Progressions"]
+    m5["Residue"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Windows.Defs](Defs.lean) · [Windows.WindowLaws](WindowLaws.lean) · [WittVectors.Ground](../../../WittVectors/Ground.lean) · [Windows.BlindLowDigits](BlindLowDigits.lean) · [Windows.Progressions](Progressions.lean) · [Windows.Residue](Residue.lean)
 
 ## Files here
 
@@ -69,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | HodgeTate | 1 | [Windows/Main](Main.lean) → [HodgeTate/ArithmeticTraceDivisibility](../../HodgeTate/ArithmeticTraceDivisibility.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

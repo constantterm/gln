@@ -16,17 +16,57 @@ One exit from this directory is [Main](Main.lean), imported by [Part02/Lemmas/Pa
 
 [WildIndex/Main](Main.lean) → [Lemmas/Part28](../../../LemmasTwo/Part20/Part02/Lemmas/Part28.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L118) at line 118
+## Statement of `relIndex_ne_zero_of_isOpen_galois`
 
-~~~lean
-theorem ne_holds : ExponentNonzeroOnLine := by
-~~~
+In this directory, [WildIndex.RamificationBound](RamificationBound.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RamificationBound.lean](RamificationBound.lean#L175) at line 175
+- $\lbrace H : \mathsf{Subgroup} \thinspace ( \mathbf{N1} \thinspace p ) \rbrace$
 
-~~~lean
-theorem ne_E {S B : Subgroup (padicAbsGaloisGroup p)} (c : IsClosed (S : Set (padicAbsGaloisGroup p))) (b : B ≤ WildInertia₂ p) (i : S.relIndex B = 0) (R : ℕ) :
-~~~
+- $( o : \mathsf{IsOpen} \thinspace ( H : \mathsf{Set} \thinspace ( \mathbf{N1} \thinspace p ) ) )$
+
+- $( D : \mathsf{Subgroup} \thinspace ( \mathbf{N1} \thinspace p ) )$
+
+Here $\mathbf{N1}$ denotes `padicAbsGaloisGroup`.
+
+The conclusion is
+
+$$
+H . \mathsf{relIndex} \thinspace D \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem relIndex_ne_zero_of_isOpen_galois
+    {H : Subgroup (padicAbsGaloisGroup p)}
+    (o : IsOpen (H : Set (padicAbsGaloisGroup p)))
+    (D : Subgroup (padicAbsGaloisGroup p)) :
+    H.relIndex D ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SuccessiveApproximation"]
+    m1["RamificationBound"]
+    m2["WildInertia"]
+    m3["Basic"]
+    m4["Main"]
+    m5["Part03"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SenTheory.SuccessiveApproximation](../../../SurfaceGroupActions/RepresentationDeformations/SenTheory/SuccessiveApproximation.lean) · [WildIndex.RamificationBound](RamificationBound.lean) · [AffineCurveAndLocalFields.WildInertia](../../AffineCurveAndLocalFields/WildInertia.lean) · [TateAlgebra.Basic](../TateAlgebra/Basic.lean) · [WildIndex.Main](Main.lean) · [LargeGroupOfPairs.Part03](../../LargeGroupOfPairs/Part03.lean)
 
 ## Files here
 
@@ -59,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LargeGroupOfPairs | 3 | [WildIndex/Main](Main.lean) → [LargeGroupOfPairs/IntegersModuloPrimePower](../../LargeGroupOfPairs/IntegersModuloPrimePower.lean) |
 | LemmasTwo | 2 | [WildIndex/Main](Main.lean) → [Lemmas/Part22](../../../LemmasTwo/Part20/Part02/Lemmas/Part22.lean) |
 | MainTheorems | 2 | [WildIndex/Main](Main.lean) → [MainTheorems/BoundedCharacters](../../MainTheorems/BoundedCharacters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [AxSenTate/Main](Main.lean) → [HomologyCharacter/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `galois_apply_padicIntToPadicAlgCl`
 
-~~~lean
-theorem adm_main : AbsoluteGrothendieck.CharacterOnH2FromWeights.InertiaStableLineFixed p := by
-~~~
+In this directory, [AxSenTate.AlgebraicApproximation](AlgebraicApproximation.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EigenCharacter.lean](EigenCharacter.lean#L43) at line 43
+- $( \sigma : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem adm_top {G : Subgroup (padicInertiaSubgroup p)} {η : G →* ℤ_[p]} {c : ℂ_[p]}
-~~~
+- $( a : \mathbb{Z} \mathbf{N2} [ p ] )$
+
+Here $\mathbf{N1}$ denotes `padicAbsGaloisGroup`, $\mathbf{N2}$ denotes `_`, $\mathbf{N3}$ denotes `padicIntToPadicAlgCl`.
+
+The conclusion is
+
+$$
+\sigma \thinspace ( \mathbf{N3}_{2} \thinspace a ) = \mathbf{N3}_{2} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem galois_apply_padicIntToPadicAlgCl
+    (σ : padicAbsGaloisGroup p)
+    (a : ℤ_[p]) :
+    σ (padicIntToPadicAlgCl₂ a) = padicIntToPadicAlgCl₂ a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AxLemma"]
+    m1["AlgebraicApproximation"]
+    m2["CongruenceSubgroups"]
+    m3["UnramifiedExtension"]
+    m4["EigenCharacter"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AxSenTate.AxLemma](AxLemma.lean) · [AxSenTate.AlgebraicApproximation](AlgebraicApproximation.lean) · [AxSenTate.CongruenceSubgroups](CongruenceSubgroups.lean) · [GaloisActionOnCp.UnramifiedExtension](../../MultiplicativeFormalGroupLeaf/GaloisActionOnCp/UnramifiedExtension.lean) · [AxSenTate.EigenCharacter](EigenCharacter.lean)
 
 ## Files here
 
@@ -65,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 1 | [AxSenTate/Main](Main.lean) → [AxSenTate/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/HomologyCharacter/AxSenTate/Main.lean) |
 | Main.lean | 1 | [AxSenTate/Main](Main.lean) → [HomologyCharacter/Main](../Main.lean) |
 | ReciprocityLaw | 1 | [AxSenTate/Main](Main.lean) → [UnrestrictedRamification/HeckeInertia](../../../ReciprocityLaw/UnrestrictedRamification/HeckeInertia.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

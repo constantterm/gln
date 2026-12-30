@@ -16,17 +16,48 @@ One exit from this directory is [FiniteLength](FiniteLength.lean), imported by [
 
 [RelativeLength/FiniteLength](FiniteLength.lean) → [HadamardValuedLattices/FiniteLengthLattices](../FiniteLengthLattices.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteLength.lean](FiniteLength.lean#L112) at line 112
+## Statement of `mem_limClass`
 
-~~~lean
-theorem map_iInf_of_val {J : Sort*} (a : J → L) : f (⨅ j, a j) = ⨅ j, f (a j) := by
-~~~
+In this directory, [RelativeLength.Completion](Completion.lean#L75) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Completion.lean](Completion.lean#L161) at line 161
+- $[ i : \mathsf{Fintype} \thinspace \iota ]$
 
-~~~lean
-theorem exists_completion (M : PreLen.{u} R) : ∃ (N : Len.{u} R) (φ : M.toPP.Hom N.toPP),
-~~~
+- $\lbrace X : Q . \mathsf{toPP} . \mathsf{Sub} \thinspace \iota \rbrace$
+
+The conclusion is
+
+$$
+X . 1 \in \mathsf{limClass} \thinspace \varphi \thinspace \iota \leftrightarrow \mathsf{IsLim} \thinspace \varphi \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_limClass
+    [i : Fintype ι]
+    {X : Q.toPP.Sub ι} :
+    X.1 ∈ limClass φ ι ↔ IsLim φ X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StrictForm"]
+    m1["Completion"]
+    m2["RelativeLengthLemmas"]
+    m3["HadamardValuedLattices"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[RelativeLength.StrictForm](StrictForm.lean) · [RelativeLength.Completion](Completion.lean) · [HadamardValuedLattices.RelativeLengthLemmas](../RelativeLengthLemmas.lean) · [Foundations.HadamardValuedLattices](../../HadamardValuedLattices.lean)
 
 ## Files here
 
@@ -62,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NumberFields | 1 | [RelativeLength/Calculus](Calculus.lean) → [FieldExtension/ScalarIndexMembers](../../../NumberFields/AllDegrees/FieldExtension/ScalarIndexMembers.lean) |
 | Places | 1 | [RelativeLength/FiniteLength](FiniteLength.lean) → [Places/FormalWords](../../Places/FormalWords.lean) |
 | RelativeLengthLemmas.lean | 1 | [RelativeLength/Completion](Completion.lean) → [HadamardValuedLattices/RelativeLengthLemmas](../RelativeLengthLemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.
